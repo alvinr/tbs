@@ -31,12 +31,16 @@ import os
 
 from tbs_constants import LT_HANDLE_STILE_L, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_DRILL_D
 from tbs_constants import LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
+from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD, LT_TLOCK_NUT_AF,
+                           LT_TLOCK_NUT_H, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, LT_TLOCK_KNOB_TOP, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L,
+                           LT_TLOCK_BLK_TOP, LT_TLOCK_BLK_H, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, LT_TLOCK_ENGAGE,
+                           LT_TLOCK_WELD, LT_HUB_RUN_GAP)
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_HOLDER_RIVET_PITCH, LT_HOLDER_WASHER_T, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_constants import LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
 import tbs_drawing
 from tbs_drawing import (fmt_tube, fmt_shape, fmt_stock, 
     draw_dim_h, draw_dim_v, draw_rect, draw_circle, draw_cl_v, draw_cl_h,
-    leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in,
+    leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, hatch_rect,
 )
 from tbs_title_block import title_block
 
@@ -364,6 +368,15 @@ def draw_sheet1():
     ax.text(stile_x - 10, z_so + 10, f"{fmt_stock(HP_PULL_HANDLE_STANDOFF)}\nstandoff", ha="right", va="bottom",
             fontsize=6.5, color=C_DIM, **FONT, zorder=15)
     draw_dim_v(ax, GX - hd / 2 - 150, Z_CAP_B, LT_DRUM_HANDLE_Z, f"{fmt_mm(LT_DRUM_HANDLE_Z - Z_CAP_B)}\n(cap inner edge → grip CL)", fs=6.5, font=FONT)
+
+    # Drum transport lock: the plunger sits on the axle-beam line, behind the section plane → hidden outline
+    # projected onto the axis (knob in its rest notch on the drum floor).
+    for zz, ww, hh in ((Z_CAP_B, LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H),
+                       (Z_CAP_B + LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H)):
+        ax.add_patch(mpatches.Rectangle((X_AX - ww / 2, zz), ww, hh, fill=False, ec="#A03020", lw=0.9, ls=(0, (2, 1.5)), zorder=9))
+    leader(ax, X_AX - LT_TLOCK_KNOB_D / 2, Z_CAP_B + LT_TLOCK_KNOB_TOP - 4, HO_L - 60, 130,
+           f"DRUM TRANSPORT LOCK (hidden — on the axle-beam line,\nR{fmt_mm(LT_TLOCK_R)} off the axis): lock-out plunger in the bottom cap,\nreceiver block each side on the bottom beam — Sheet 8 DETAIL L",
+           fs=6.0, color="#A03020", ha="right", arrow_style="->", font=FONT)
 
     # (The pull-handle mount detail — handle → stile → cap plug joint — is drawn to scale on its
     #  own Sheet 11; the GA above shows only the assembled arrangement + a reference.)
@@ -1312,9 +1325,16 @@ def draw_sheet6():
     draw_circle(ax, ccx, ccz, rrc, lw=0.7, color=C_CL, ls="--", zorder=6)
     draw_cl_h(ax, ccx - cr - 20, ccx + cr + 20, ccz)
     draw_cl_v(ax, ccx, ccz - cr - 20, ccz + cr + 20)
+    lk_z = ccz - LT_TLOCK_R * scc                                                         # drum-lock tapped hole: bottom cap only,
+    draw_circle(ax, ccx, lk_z, LT_TLOCK_THREAD / 2 * scc * 1.6, lw=1.0, color=C_CL, zorder=8)   # 90° off the opening centerline (opening = the rivet gap, right)
+    draw_dim_v(ax, ccx - 40, lk_z, ccz, f"R{fmt_mm(LT_TLOCK_R)}", fs=6.4, font=FONT)
+    leader(ax, ccx + 8, lk_z - 4, ccx + cr + 40, ccz - cr + 30,
+           f"BOTTOM CAP ONLY: M16×1.5 THRU at R{fmt_mm(LT_TLOCK_R)},\n90° off the opening centerline (rivet gap) —\ndrum-lock plunger, Sheet 8 DETAIL L",
+           fs=6.4, color=C_CL, ha="left", arrow_style="->", font=FONT)
+    ax.text(ccx + cr + 24, ccz, "OPENING CL", ha="left", va="center", fontsize=6.4, color=C_DIM, **FONT, zorder=9)
     draw_dim_h(ax, ccx - cr, ccx + cr, ccz + cr + 6, f"{fmt_dia(LT_CAP_OD)} OD", fs=7, font=FONT)
     ax.text(ccx, ccz - cr - 14,
-            f"TOP: {LT_STUB_FLANGE_BOLT_N}× Ø9 CSK on {fmt_dia(LT_STUB_FLANGE_PCD)} PCD (→ tapped flange)\nBOTTOM (blue): {fmt_dia(LT_LSTUB_SPIGOT_D)} H7 spigot bore + {LT_LSTUB_BOLT_N}× Ø9 CSK on {fmt_dia(LT_LSTUB_PCD)} PCD (→ stub end face) · {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al\n"
+            f"TOP: {LT_STUB_FLANGE_BOLT_N}× Ø9 CSK on {fmt_dia(LT_STUB_FLANGE_PCD)} PCD (→ tapped flange)\nBOTTOM (blue): {fmt_dia(LT_LSTUB_SPIGOT_D)} H7 spigot bore + {LT_LSTUB_BOLT_N}× Ø9 CSK on {fmt_dia(LT_LSTUB_PCD)} PCD (→ stub end face) + M16×1.5 lock hole · {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al\n"
             f"{fmt_num(n_rim)}× {fmt_dia(LT_RIVET_HOLE)} rim-rivet holes @ {fmt_mm(LT_RIM_RIVET_PITCH)} on the 280° arc",
             ha="center", va="top", fontsize=7.5, color=C_OUT, **FONT, zorder=9)
 
@@ -1602,6 +1622,18 @@ def draw_sheet8():
     # stub shafts on the axis (flange → bearing; the bearing decouples them from the fixed beam)
     rrect(fe(CY - LT_BRG_BORE / 2, Z_DTOP + _FL), LT_BRG_BORE, (z_ubrg + LT_BRG_W) - (Z_DTOP + _FL), fc="#9BA0A8", lw=0.8, zorder=7)
     rrect(fe(CY - LT_BRG_BORE / 2, Z_DBOT - LT_STUB_BOT_L), LT_BRG_BORE, LT_STUB_BOT_L, fc="#9BA0A8", lw=0.8, zorder=7)
+    # DRUM TRANSPORT LOCK — receiver blocks on the bottom-beam top (both sides) + the plunger in the bottom cap,
+    # shown over the far block (the drum is drawn in its ENTER pose); detail L.
+    for yd in LT_TLOCK_YD:
+        rrect(fe(yd - LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1), LT_TLOCK_BLK_L, LT_TLOCK_BLK_H, fc="#E8B0A8", lw=1.0, zorder=8)
+    _pl = LT_TLOCK_YD[1]
+    _fl = Z_DBOT + LT_CAP_BOT_T
+    rrect(fe(_pl - LT_TLOCK_NUT_AF / 2, _fl), LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H, fc="#707078", lw=0.8, zorder=8)
+    rrect(fe(_pl - LT_TLOCK_KNOB_D / 2, _fl + LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL), LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, fc="#C0392B", lw=0.8, zorder=8)
+    lock_lbl_dx, lock_lbl_dz = 420, 330                                       # callout spot, clear of the drum outline
+    leader(ax, *fe(_pl, _fl + LT_TLOCK_KNOB_TOP), *fe(cyr - lock_lbl_dx, Z_CBOT + lock_lbl_dz),
+           f"DRUM TRANSPORT LOCK — plunger in the bottom cap at R{fmt_mm(LT_TLOCK_R)}\n+ receiver block each side on the bottom beam\n(Yd {LT_TLOCK_YD[0]} / {LT_TLOCK_YD[1]}) — DETAIL L",
+           fs=6.3, color="#A03020", ha="center", arrow_style="->", font=FONT, lbl_bg=True)
     draw_cl_v(ax, fe(CY, 0)[0], fe(CY, Z_CBOT)[1] - 80, fe(CY, Z_CTOP)[1] + 80)
     # panel-rail tie context (ghost above/below the cage)
     for z0 in (Z_CTOP + 6, Z_CBOT - 55):
@@ -1669,6 +1701,9 @@ def draw_sheet8():
             weld_tri(cX, cY, sx, sy)
     weld_tri(CX - LT_AXLE_BEAM_W / 2, cyl + RHS, LT_AXLE_BEAM_W, wsp)      # axle beam ↔ near rail
     weld_tri(CX - LT_AXLE_BEAM_W / 2, cyr - RHS, LT_AXLE_BEAM_W, -wsp)     # axle beam ↔ far rail
+    for yd in LT_TLOCK_YD:                                                 # drum-lock receiver blocks on the bottom beam
+        rrect(fp(CX - LT_TLOCK_BLK_W / 2, yd - LT_TLOCK_BLK_L / 2), LT_TLOCK_BLK_W, LT_TLOCK_BLK_L, fc="#E8B0A8", lw=1.0, zorder=9)
+        draw_dim_v(ax, fp(CX - 110, 0)[0], fp(0, CY)[1], fp(0, yd)[1], f"{fmt_mm(LT_TLOCK_R)}", fs=6.3, font=FONT)
     draw_dim_h(ax, fp(CX - LT_AXLE_BEAM_W / 2, cyr)[0], fp(CX + LT_AXLE_BEAM_W / 2, cyr)[0],
                fp(0, cyr)[1] + 40, f"{fmt_stock(LT_AXLE_BEAM_W)} AXLE BEAM W (at drum axis X)", fs=6.5, font=FONT)
     draw_circle(ax, hc[0], hc[1], LT_BRG_OD / 2, lw=1.2, color=C_OUT, fill=True,
@@ -1748,6 +1783,92 @@ def draw_sheet8():
     ax.text(bxi + LT_BRG_PLATE_OD * PSC / 2, szi + LT_BRG_PLATE_T * SCi + 30,
             f"{fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} STEEL bearing mount plate (×2)\nwelded across the beam · ring/collar bolt to it", ha="center",
             va="bottom", fontsize=6.5, color=C_OUT, **FONT, zorder=9)
+
+    # ── DETAIL L — drum transport lock, section on the axle-beam line (X = drum axis) seen from inside ──
+    DL_S = 3.0                                             # 3:1
+    DL_Y0, DL_Y1 = LT_TLOCK_YD[0] - 90, LT_TLOCK_YD[0] + 80   # Yd window round the near block
+    DL_Z0, DL_Z1 = Z_CBOT - 10, Z_DBOT + 75                   # Z window: bottom beam → knob
+    DL_W = (DL_Y1 - DL_Y0) * DL_S
+    DL_GAP = 130
+    DL_X0, DL_ZB = PX + 40, -560                              # left panel origin (page)
+    ax.text(DL_X0 + DL_W + DL_GAP / 2, DL_ZB + (DL_Z1 - DL_Z0) * DL_S + 70,
+            "DETAIL L — DRUM TRANSPORT LOCK  (3:1 · section on the axle-beam line, seen from inside)",
+            ha="center", va="bottom", fontsize=8, color=TITLE_COL, fontweight="bold", **FONT, zorder=15)
+    SEC_RED = "#A03020"
+    hz = LT_TLOCK_YD[0]
+    floor = Z_DBOT + LT_CAP_BOT_T
+
+    def dl_panel(x0, engaged, caption):
+        def g(yd, z):
+            return (x0 + (yd - DL_Y0) * DL_S, DL_ZB + (z - DL_Z0) * DL_S)
+
+        def box(yd0, z0, w, h, **kw):
+            p = g(yd0, z0)
+            draw_rect(ax, p[0], p[1], w * DL_S, h * DL_S, **kw)
+        # bottom axle beam, cut along its length (top + bottom walls)
+        box(DL_Y0, Z_CBOT, DL_Y1 - DL_Y0, LT_BBEAM_H, fc=BG, lw=0.6, zorder=4)
+        for zw in (Z_CBOT, LT_BBEAM_Z1 - LT_AXLE_BEAM_T):
+            hatch_rect(ax, *g(DL_Y0, zw), (DL_Y1 - DL_Y0) * DL_S, LT_AXLE_BEAM_T * DL_S, color=C_STEEL, zorder=5)
+        # housing skin, foam end seal, drum shell, bottom cap + rim angle (near side of the drum)
+        box(CY - HR, LT_BBEAM_Z1, LT_HOUSING_T, DL_Z1 - LT_BBEAM_Z1, fc="#DDE4EC", lw=0.6, zorder=5)
+        box(CY - HR + LT_HOUSING_T, Z_DBOT, HR - LT_HOUSING_T - LT_DRUM_OR, LT_END_SEAL_W, fc="#222222", lw=0.4, zorder=5)
+        box(CY - LT_DRUM_OR, Z_DBOT, LT_DRUM_T, DL_Z1 - Z_DBOT, fc=C_LT_DRUM, lw=0.6, zorder=5)
+        cap_y0 = CY - LT_CAP_OD / 2
+        hatch_rect(ax, *g(cap_y0, Z_DBOT), (DL_Y1 - cap_y0) * DL_S, LT_CAP_BOT_T * DL_S, color=C_ALUM, hatch="\\\\\\", zorder=5)
+        box(cap_y0, floor, LT_RIM_LEG, LT_RIM_T, fc=C_ALUM, lw=0.5, zorder=5)
+        box(cap_y0, floor, LT_RIM_T, LT_RIM_LEG, fc=C_ALUM, lw=0.5, zorder=5)
+        # receiver block + match-drilled hole + fillet welds
+        hatch_rect(ax, *g(hz - LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1), LT_TLOCK_BLK_L * DL_S, LT_TLOCK_BLK_H * DL_S, color="#E8B0A8", zorder=6)
+        box(hz - LT_TLOCK_HOLE_D / 2, LT_TLOCK_BLK_TOP - LT_TLOCK_HOLE_DEPTH, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, fc=BG, lw=0.6, zorder=7)
+        for sgn in (-1, 1):
+            px_, pz_ = g(hz + sgn * LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1)
+            ax.add_patch(mpatches.Polygon([(px_, pz_), (px_ + sgn * LT_TLOCK_WELD * DL_S * 2, pz_), (px_, pz_ + LT_TLOCK_WELD * DL_S * 2)],
+                                          closed=True, fc="#CC4422", ec="#CC4422", zorder=8))
+        # plunger: body through the cap, jam nut, stem + knob, pin
+        box(hz - LT_TLOCK_THREAD / 2, Z_DBOT, LT_TLOCK_THREAD, LT_CAP_BOT_T + LT_TLOCK_NUT_H, fc="#5A5A60", lw=0.7, zorder=9)
+        box(hz - LT_TLOCK_NUT_AF / 2, floor, LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H, fc="#707078", lw=0.7, zorder=10)
+        lift = 0 if engaged else LT_TLOCK_TRAVEL
+        k0 = floor + LT_TLOCK_NUT_H + lift
+        if lift:
+            box(hz - LT_TLOCK_PIN_D / 2, floor + LT_TLOCK_NUT_H, LT_TLOCK_PIN_D, lift, fc="#C8C8D0", lw=0.6, zorder=10)
+        box(hz - LT_TLOCK_KNOB_D / 2, k0, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, fc="#C0392B", lw=0.8, zorder=10)
+        tip = Z_DBOT - (LT_TLOCK_TRAVEL if engaged else 0)
+        if engaged:
+            box(hz - LT_TLOCK_PIN_D / 2, tip, LT_TLOCK_PIN_D, Z_DBOT - tip, fc="#C8C8D0", lw=0.7, zorder=10)
+        # dimensions
+        xr = g(hz + LT_TLOCK_BLK_L / 2 + 14, 0)[0]
+        if engaged:
+            draw_dim_v(ax, xr, g(0, tip)[1], g(0, LT_TLOCK_BLK_TOP)[1], f"{fmt_mm(LT_TLOCK_ENGAGE)} ENGAGED", fs=6.0, right=True, font=FONT)
+            draw_dim_v(ax, g(hz - LT_TLOCK_BLK_L / 2 - 14, 0)[0], g(0, LT_TLOCK_BLK_TOP - LT_TLOCK_HOLE_DEPTH)[1], g(0, LT_TLOCK_BLK_TOP)[1],
+                       f"{fmt_dia(LT_TLOCK_HOLE_D)} × {fmt_mm(LT_TLOCK_HOLE_DEPTH)}", fs=6.0, font=FONT)
+        else:
+            xr2 = g(hz + LT_TLOCK_BLK_L / 2 + 34, 0)[0]
+            draw_dim_v(ax, xr, g(0, LT_BBEAM_Z1)[1], g(0, LT_TLOCK_BLK_TOP)[1], f"{fmt_mm(LT_TLOCK_BLK_H)}", fs=6.0, right=True, font=FONT)
+            draw_dim_v(ax, xr2, g(0, LT_TLOCK_BLK_TOP)[1], g(0, Z_DBOT)[1], f"{fmt_mm(LT_HUB_RUN_GAP)} GAP", fs=6.0, right=True, font=FONT)
+            draw_dim_v(ax, g(hz + LT_TLOCK_BLK_L / 2 + 56, 0)[0], g(0, floor)[1], g(0, floor + LT_TLOCK_KNOB_TOP)[1],
+                       f"{fmt_mm(LT_TLOCK_KNOB_TOP)} KNOB", fs=6.0, right=True, font=FONT)
+            draw_dim_h(ax, g(hz - LT_TLOCK_BLK_L / 2, 0)[0], g(hz + LT_TLOCK_BLK_L / 2, 0)[0], g(0, Z_CBOT)[1] - 14,
+                       f"{fmt_stock(LT_TLOCK_BLK_L)}", fs=6.0, above=False, font=FONT)
+        ax.text(x0 + DL_W / 2, DL_ZB - 70, caption, ha="center", va="top", fontsize=6.8, color=SEC_RED if engaged else "#2E6B3A",
+                fontweight="bold", **FONT, zorder=15)
+        return g
+
+    g_run = dl_panel(DL_X0, False, "RUN — knob held up in its rest notch,\npin flush with the cap underside; drum turns")
+    g_tr = dl_panel(DL_X0 + DL_W + DL_GAP, True, f"TRANSPORT — knob twisted out of the notch,\npin {fmt_mm(LT_TLOCK_ENGAGE)} into the block; drum locked")
+    dl_lbl_dx, dl_lbl_up, dl_lbl_blk = 30, 20, 290                            # Detail L callout column / heights
+    leader(ax, *g_run(hz - LT_TLOCK_KNOB_D / 2, floor + LT_TLOCK_KNOB_TOP - 6), DL_X0 - dl_lbl_dx, DL_ZB + (DL_Z1 - DL_Z0) * DL_S + dl_lbl_up,
+           f"LOCK-OUT INDEXING PLUNGER — {fmt_dia(LT_TLOCK_PIN_D)} pin, {fmt_mm(LT_TLOCK_TRAVEL)} travel,\nM16×1.5 body tapped through the {fmt_stock(LT_CAP_BOT_T)} cap + jam nut,\nbedded in DP8010 (light-tight); stainless, captive",
+           fs=6.0, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    leader(ax, *g_run(hz - LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1 + LT_TLOCK_BLK_H * 0.4), DL_X0 - dl_lbl_dx, DL_ZB + dl_lbl_blk,
+           f"RECEIVER BLOCK ×2 — {fmt_stock(LT_TLOCK_BLK_L)} (Yd) × {fmt_stock(LT_TLOCK_BLK_W)} (X)\n× {fmt_mm(LT_TLOCK_BLK_H)}, 1 × 1-1/2in 1018 bar; {fmt_mm(LT_TLOCK_WELD)} fillet all\nround on the bottom-beam top, Yd {LT_TLOCK_YD[0]} + {LT_TLOCK_YD[1]}\n(R{fmt_mm(LT_TLOCK_R)} each side of the hub)",
+           fs=6.0, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    draw_notes(ax, [
+        "DETAIL L — DRUM TRANSPORT LOCK (transport only)",
+        f"The plunger is tapped through the BOTTOM cap at R{fmt_mm(LT_TLOCK_R)}, 90° off the opening centerline (Sheet 6), so it sits over a block at EXIT (opening → walkway, the transport pose) and at ENTER. Pin {fmt_dia(LT_TLOCK_PIN_D)}, ≥{fmt_mm(LT_TLOCK_TRAVEL)} travel; knob ≤{fmt_dia(LT_TLOCK_KNOB_D)}, {fmt_mm(LT_TLOCK_KNOB_TOP)} above the drum floor in the rest notch (the rim lip stands {fmt_stock(LT_RIM_LEG)}).",
+        f"FIT-UP: weld both blocks undrilled → drill the cap Ø14.5 (M16×1.5 tap drill) → set the drum at EXIT and transfer-drill {fmt_dia(LT_TLOCK_HOLE_D)} × {fmt_mm(LT_TLOCK_HOLE_DEPTH)} into the near block through a Ø14.5/{fmt_dia(LT_TLOCK_HOLE_D)} drill bushing; turn 180° and drill the far block → tap the cap → body thread trimmed flush with the cap underside, bedded in DP8010, jam nut on the floor side.",
+        "LOAD: design 122 N·m (3 × the swing-stop case) → ~380 N on the pin — ~5 MPa shear, ~5 MPa bearing on the cap. The pin slides along Z in its hole, so it adds no axial load to the hub.",
+        "LIGHT: the sealed body is the only penetration; the drum bore already meets the space under the cap round the cap edge, so the hole opens no new path.",
+    ], DL_X0 - 20, DL_ZB - 200, 30, fs=5.8, font=FONT, width=2 * DL_W + DL_GAP + 40, wrap=118, title_color=TITLE_COL)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
@@ -2336,6 +2457,8 @@ def draw_sheet13():
         ("Housing rivet-ring segment", "1×1×1/8in A36 angle", LT_HOUSING_RING_N, f"{round(LT_HOUSING_RING_SEG_L)} arc",
          f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {LT_HOUSING_RING_ARC:.1f}° each (Sheet 9)"),
         ("Handle stile (inside the drum)", f"{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS", 1, f"{LT_HANDLE_STILE_L}", "cap inner face → cap inner face; tapped plug each end (Sheet 1)"),
+        ("Drum-lock receiver block", f"{fmt_in(LT_TLOCK_BLK_L)[:-2]} × 1-1/2in 1018 flat bar", len(LT_TLOCK_YD), f"{fmt_num(LT_TLOCK_BLK_H)}",
+         f"bottom axle beam, Yd {LT_TLOCK_YD[0]} + {LT_TLOCK_YD[1]} (Sheet 8 Detail L)"),
         ("ALUMINUM", None),
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
         ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
@@ -2373,7 +2496,7 @@ def draw_sheet13():
         "3. H-mullions and channel-support angles: drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
         f"the arc panels (rivet pitch {LT_HOUSING_RIVET_PITCH}mm nominal along each arc, Sheet 9).",
         "4. HDPE skins and the drum shell are cut from Sheets 2 and 3; the caps and stubs are machined to Sheet 6.",
-    ], 0, 33, 3.0, fs=6.4, font=FONT, width=98, wrap=200, title_color=TITLE_COL)
+    ], 0, 30, 3.0, fs=6.4, font=FONT, width=98, wrap=200, title_color=TITLE_COL)
     title_block(ax, f"SHEET 13 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="CUT LIST — CAGE · AXLE BEAMS · RIVET RING · H-MULLIONS · CHANNELS · ANGLES",
                 scale_note="TABLE · ALL DIMS IN mm",

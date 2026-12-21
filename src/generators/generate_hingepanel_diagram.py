@@ -3263,6 +3263,7 @@ def sheet17():
         "2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3022T875 316 SS HOOK end (RH) at the panel ring and a 3001T714 LH jaw end at the wall eye (5/8in pin, spacer washers), 2995T902 jam nuts. The ring self-aligns to the stay line.",
         "3. D-ring weld detail, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
         "4. ENGAGE the stays only after the panel is swung + latched at the transport angle (hook onto the ring); RELEASE both before swinging back.",
+        "5. The revolving drum is locked separately BEFORE the swing (opening facing the walkway): lock-out plunger in its bottom cap → receiver block on the bottom axle beam — Light-Trap Sheet 8 DETAIL L.",
     ], 15, -104, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=136, border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 17 OF {HP_SHEETS}",

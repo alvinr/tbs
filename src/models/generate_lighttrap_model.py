@@ -655,6 +655,7 @@ def drum_rotor(cx=0, cy=0):
                           STILE_W, STILE_W, z_stile1 - z_stile0, color=C_STEEL))
     # Off-the-shelf McMaster 1871A65 round pull handle, screwed through its two flat end tabs (2 screws each) into rivnuts in the stile.
     parts += pull_handle_1871a65("LT Pull handle", stile_x, -1, cy, LT_DRUM_HANDLE_Z, C_STEEL)
+    parts.append(drum_lock_plunger(cx, cy))
     # Running-gap light-seal WIPER — N vertical 74405T126 strip brushes, each in an 8813T426
     # center-channel holder: the flat flange bonds + rivets to the drum OD, the channel hangs below
     # it and the bristles cross the gap to the fixed housing bore. Spaced 93° on the 280° wall
@@ -676,6 +677,37 @@ def drum_rotor(cx=0, cy=0):
         parts.append(draw.ruby_prism(f"LT Drum wiper brush ({math.degrees(sa) % 360:.0f}°)",
                                    pts, zb0, zb1 - zb0, color="#202020"))
     return '\n'.join(parts)
+
+
+def drum_lock_plunger(cx=0, cy=0):
+    """Drum TRANSPORT LOCK, rotating half: lock-out indexing plunger tapped M16×1.5 through the BOTTOM cap at
+    r LT_TLOCK_R, 90° off the opening (on the axle-beam line at EXIT and ENTER), jam nut on the drum floor,
+    knob held up in its rest notch (RUN pose — pin retracted, flush with the cap underside)."""
+    from tbs_constants import (LT_TLOCK_R, LT_TLOCK_ANG, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD,
+                               LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, LT_CAP_BOT_T)
+    a = math.radians(LT_TLOCK_ANG)
+    px, py = cx + LT_TLOCK_R * math.cos(a), cy + LT_TLOCK_R * math.sin(a)
+    floor = LT_DRUM_Z_BOT + LT_CAP_BOT_T
+    nut_top = floor + LT_TLOCK_NUT_H
+    c = "#5A5A60"
+    return '\n'.join([
+        ruby_cylinder("LT Drum-lock plunger body (M16×1.5, in the bottom cap)", px, py, LT_DRUM_Z_BOT, LT_TLOCK_THREAD / 2,
+                      LT_CAP_BOT_T + LT_TLOCK_NUT_H, color=c, axis="z"),
+        draw.ruby_hex_nut("LT Drum-lock jam nut M16", px, py, floor, LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H, axis="z", color=c),
+        ruby_cylinder("LT Drum-lock plunger stem (rest notch)", px, py, nut_top, LT_TLOCK_PIN_D / 2, LT_TLOCK_TRAVEL,
+                      color=C_STEEL, axis="z"),
+        ruby_cylinder("LT Drum-lock knob", px, py, nut_top + LT_TLOCK_TRAVEL, LT_TLOCK_KNOB_D / 2, LT_TLOCK_KNOB_H,
+                      color="#C0392B", axis="z"),
+    ])
+
+
+def drum_lock_blocks():
+    """Drum TRANSPORT LOCK, fixed half: a receiver block welded on the bottom axle-beam top each side of the hub
+    (Yd LT_TLOCK_YD), top LT_HUB_RUN_GAP under the bottom cap; the plunger pin drops into its match-drilled hole."""
+    from tbs_constants import LT_TLOCK_YD, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L, LT_TLOCK_BLK_H
+    return '\n'.join(ruby_box(f"Drum-lock receiver block (Yd {yd})", DRUM_CX - LT_TLOCK_BLK_W / 2, yd - LT_TLOCK_BLK_L / 2,
+                              LT_BBEAM_Z1, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L, LT_TLOCK_BLK_H, color=C_STEEL)
+                     for yd in LT_TLOCK_YD)
 
 
 def drum():
@@ -880,6 +912,7 @@ def drum_frame():
     p.append(draw.ruby_arc_wall("Drum lower bearing collar (Ø240 steel)", DRUM_CX, DRUM_CY, LT_COLLAR_OD / 2, RCr,
                               LT_COLLAR_H, gap_center_deg=0, gap_deg=0, color=c, z0=LT_COLLAR_Z0))
     p.append(ruby_cylinder("Drum lower bearing (SKF 6215, floating)", DRUM_CX, DRUM_CY, LT_LBRG_Z0, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))
+    p.append(drum_lock_blocks())
     return '\n'.join(p)
 
 

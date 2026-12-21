@@ -268,6 +268,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Lap-joint fasteners | **Shell→cap** (rotating drum): rolled 25×25×3 6061-T6 Al rim-angle + **1/8" (Ø3.18mm) 18-8 SS blind rivets** @ ~60mm (drill Ø3.3 / #30) + 3M DP8010 structural bond (light-tight lap), grip 6.2mm → [McMaster 97525A425](https://www.mcmaster.com/97525A425/); the rim angle's flat leg → cap (11.1mm), the drum opening-edge channels and the housing H-mullions take a 1/8in 18-8 SS blind rivet with a 0.375–0.500in grip. **Housing→frame**: the skin's top and bottom rows rivet to the rolled steel rivet ring (row below) — SS blind rivets @ ~150mm (no bond), grip 8.2mm (5mm HDPE + 1/8in ring leg, inside the 0.313–0.375in range of [McMaster 97525A435](https://www.mcmaster.com/97525A435/)); light-tightness is carried by the drum + running-gap wipers, so the skin edge is a structural fix, not a light seal. |
 | Housing rivet ring | **1×1×1/8in A36 steel angle, rolled leg-in** so its heel sits on the housing bore, in four segments — one behind each 100° arc at the top and at the bottom, the ends stopping just short of the H-mullion flanges. The top segments hang under the top axle beam, the bottom segments sit on the bottom beam, and each is fillet-welded to its beam at mid-arc; the skin rivets through its upright leg. It sits above the drum's top cap and below its bottom cap, clear of the rotating drum and the running-gap seals, and stays inside the housing arcs, clear of both openings. Section, plan and dimensions on Light-Trap Sheet 9; rivet rows on the Sheet 2 cut sheet |
 | Opening-edge H-mullions + support strips | The housing's 4 opening edges are **Al H-mullions** ([Eagle SGN-113 H-divider](https://eagle-aluminum.com/product/aluminum-h-divider-1-38-for-316-material/)) — the two arc panels slide into one slot, the sill/header bands into the other (no welded seam); riveted thru the flange + HDPE. (The **drum**'s 2 opening edges keep a riveted 6063-T5 Al U-channel.) The 4 H-mullion ends bolt (1× M8/end via L-clip) to **4 Al angle support strips** (1×1×1/8in) — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Light-Trap Sheets 8 and 9). |
+| Transport lock | The drum is locked against rotation for the move by a lock-out (rest-notch) indexing plunger tapped through the **bottom cap**: Ø10 pin, ≥12mm travel, M16×1.5 stainless body, bedded in DP8010 with a jam nut on the floor side. It sits on the axle-beam line, 90° off the opening centerline. Twisted out of its rest notch, the pin drops into a **receiver block** (1 × 1-1/2in 1018 bar) fillet-welded on the bottom axle beam. There is one block each side of the hub, so the drum locks with its opening facing the walkway (the transport pose) or the exterior. In the rest notch the pin sits flush with the cap underside and the drum turns freely; the knob stands near the wall, lower than an ankle. The plunger is captive, so there is no loose pin to lose, and a plunger left engaged stops the drum at once. The design torque, three times the swing-stop case for the drum's 3.5 kg·m unbalance, puts ~380 N on the pin. The sealed body adds no light path: the bore already meets the space under the cap round the cap edge. Detail L on Light-Trap Sheet 8; the tapped hole is on Sheet 6. |
 
 ### 3.5 Light Path and Access
 
@@ -394,6 +395,7 @@ near-deck section lift out** before the swing; all are re-seated to datum afterw
 |-------|--------|
 | Operational (0°) | 2 × interior cam latches (§4, opening edge) compress the EPDM perimeter (all four edges) + cut seals against the door frame and its top landing |
 | Transport (swung <!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->°) | Top + bottom **wall stays** — a turnbuckle hooked onto a weld-on **D-ring** on the exterior face of the swinging frame's **near bay top / bottom beam** (2×2×0.120in steel SHS) and pinned to an anchor on the near wall, the pair forming a couple. Engaged after the swing, released before swing-back. |
+| Drum, for transport | The drum-lock plunger in the bottom cap drops into its receiver block on the bottom axle beam, with the drum opening facing the walkway (§3.4). Engaged before the swing, released before the first session. |
 
 > **Stay rings land on steel, not the skin.** The transport-stay couple carries real tension, so both D-rings weld to the **near bay beams** of the swinging frame — *not* the 1/8" HDPE plastic skin, which is cut out around each ring base. The rings sit at Yd300, inboard along the beams, so the folded ring clears the fixed left box; the beams are welded steel into the free-edge stile and the drum cage.
 
@@ -465,8 +467,8 @@ so **no floor-leg post is demounted**.
 The conversion is a single-person operation. Every part that sits in the swing path is
 designed to be removed by hand without tools: the left walkway + door-end near-deck lift out,
 the left film rails release from their clamp bars and saddles, and the two pull-out apron
-strips release from their draw latches and chamfer seats. The drum is pinned against rotation
-for the move, and the muslin screen and its demountable brace cage (saddle/thumbscrew portals)
+strips release from their draw latches and chamfer seats. Before the swing the drum is turned until its
+opening faces the walkway and locked by its bottom-cap plunger (§3.4), and the muslin screen and its demountable brace cage (saddle/thumbscrew portals)
 come down because the screen cannot travel mounted. The swing itself is assisted and balanced
 about the vertical axis (no gravity torque), and the swung frame clears the closed ISO cargo
 doors by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_clearance_mm --> mm. The step sequence is in the
@@ -552,10 +554,10 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,109<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,174<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,839<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,531<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,914<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,676<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,614<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,165<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,241<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,531<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,803<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,401<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,878<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,546<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

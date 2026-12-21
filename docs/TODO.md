@@ -48,7 +48,9 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 **Parts-coverage audit (2026-12-18) — blueprints/3D vs parts.py; decide + fix (one re-send at the end)**
 
-- [ ] Design + draw the drum transport pin (where it engages drum↔housing/cage, how it's stored when not in use; owner wants a before/after proposal diagram) — part is an estimate until then (`ll-drum-transport-pin`, $25–60).
+- [ ] Source the drum-lock plunger (ll-drum-lock-plunger): stainless lock-out indexing plunger, Ø10 pin, ≥12mm travel, M16×1.5 ~16mm thread, rest notch, knob ≤Ø25 + jam nut. Confirm travel + thread length against the datasheet — LT_TLOCK_TRAVEL and the body length set the receiver-block height.
+- [ ] Light-trap end spaces leak (found 2026-12-20, pre-existing): the drum-end foam bands cover only the two 100° housing arcs, so at both 80° openings a 16–20mm slot behind the sill band (Z178–258) and header band (Z2033–2183) joins each end space to both openings at every rotation — a multi-bounce path off the bare aluminum cap undersides. Fix candidate: extend the foam across the sill + header bands (4 × 80° arcs).
+- [ ] Overnight panel swing (manual 5.3.1): drum left unlocked (transport-only reading) — confirm, or lock it for every swing.
 - [ ] Confirm the Eagle SGN-113 web/flange wall on receipt: the H-mullion L-clip rivets (97525A425, grip 4.78–6.35mm) assume clip 3.2 + web 3.0mm; a wall over ~3.1mm needs a longer-grip rivet. Detail B shows the web faces inside the slots — confirm where the clip leg lands at the mullion end (clear of the panel/band edges).
 
 **Queued — parts simplification pass (requested 2026-12-18)**

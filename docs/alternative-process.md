@@ -612,30 +612,28 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 #### A4.3 Drying
 **White light or daylight.**
 
-- [ ] A4.3.1 — Park the **drum** in its closed position.
-- [ ] A4.3.2 — Pin its rotation.
-- [ ] A4.3.3 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
-- [ ] A4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
-- [ ] A4.3.5 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
-- [ ] A4.3.6 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
-- [ ] A4.3.7 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
-- [ ] A4.3.8 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A4.3.9 — Release the four **1590A13 draw latches** on each apron strip.
-- [ ] A4.3.10 — Lift each **strip** off its chamfer.
-- [ ] A4.3.11 — Stow both **strips** inside.
-- [ ] A4.3.12 — Release both **1619A74 cam latches** on the panel.
-- [ ] A4.3.13 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A4.3.14 — Control its momentum at the stop.
-- [ ] A4.3.15 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A4.3.16 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A4.3.17 — Tension the top **turnbuckle**.
-- [ ] A4.3.18 — Carry the muslin out through the door opening, wearing gloves. ◆
-- [ ] A4.3.19 — Hang it to dry, horizontal if possible (poles or a rope line).
-- [ ] A4.3.20 — Hang it where no one will brush against it. ◆
-- [ ] A4.3.21 — Once dry, label it as made with dichromate (§6.4). ◆
-- [ ] A4.3.22 — Allow 20–60 minutes to dry.
-- [ ] A4.3.23 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] A4.3.24 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.32.
+- [ ] A4.3.1 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] A4.3.2 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] A4.3.3 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
+- [ ] A4.3.4 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
+- [ ] A4.3.5 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
+- [ ] A4.3.6 — Lift out the **left walkway** and the door-end near-deck section.
+- [ ] A4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
+- [ ] A4.3.8 — Lift each **strip** off its chamfer.
+- [ ] A4.3.9 — Stow both **strips** inside.
+- [ ] A4.3.10 — Release both **1619A74 cam latches** on the panel.
+- [ ] A4.3.11 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A4.3.12 — Control its momentum at the stop.
+- [ ] A4.3.13 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A4.3.14 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A4.3.15 — Tension the top **turnbuckle**.
+- [ ] A4.3.16 — Carry the muslin out through the door opening, wearing gloves. ◆
+- [ ] A4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
+- [ ] A4.3.18 — Hang it where no one will brush against it. ◆
+- [ ] A4.3.19 — Once dry, label it as made with dichromate (§6.4). ◆
+- [ ] A4.3.20 — Allow 20–60 minutes to dry.
+- [ ] A4.3.21 — Allow ~30 more minutes after touch-dry for the final color.
+- [ ] A4.3.22 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.32.
 <!-- END altproc:phase4 -->
 
 ### 7.7 Extended Deployment — On-Site Water Top-Up (optional)
@@ -703,7 +701,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
 
 #### A5.3 Securing the Container Overnight
-- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.8 to A5.5.39 (cooler, solar panels and shade canopy in; top stay on).
+- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.12 to A5.5.41 (cooler, solar panels and shade canopy in; top stay on — the drum stays unlocked).
 - [ ] A5.3.2 — Close and latch the **cargo doors**.
 - [ ] A5.3.3 — Next session: set up again from A5.6.
 
@@ -733,52 +731,54 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] A5.5.6 — Knock down the **demountable brace cage**.
 - [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.
-- [ ] A5.5.8 — Park the **drum** in its closed position.
-- [ ] A5.5.9 — Pin its rotation.
-- [ ] A5.5.10 — Pull the **flex duct's coupling** out of the cooler inlet.
-- [ ] A5.5.11 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
-- [ ] A5.5.12 — Drain the **cooler reservoir** completely.
-- [ ] A5.5.13 — Unplug and stow the **cooler's cord**.
-- [ ] A5.5.14 — Open switch 3, the **Circuit-E disconnect**.
-- [ ] A5.5.15 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
-- [ ] A5.5.16 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
-- [ ] A5.5.17 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
-- [ ] A5.5.18 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
-- [ ] A5.5.19 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
-- [ ] A5.5.20 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A5.5.21 — Release the four **1590A13 draw latches** on each apron strip.
-- [ ] A5.5.22 — Lift each **strip** off its chamfer.
-- [ ] A5.5.23 — Stow both **strips** strapped inside.
-- [ ] A5.5.24 — Release both **1619A74 cam latches** on the panel.
-- [ ] A5.5.25 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A5.5.26 — Control its momentum at the stop.
-- [ ] A5.5.27 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A5.5.28 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.29 — Tension the top **turnbuckle**.
-- [ ] A5.5.30 — Tighten both **jam nuts** on the top turnbuckle.
-- [ ] A5.5.31 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
-- [ ] A5.5.32 — Set it on its ply base on the near-walkway wide section.
-- [ ] A5.5.33 — Strap it down with the 2 ratchet straps.
-- [ ] A5.5.34 — Check the anti-slide cleats.
-- [ ] A5.5.35 — Stow the **flex duct** alongside.
-- [ ] A5.5.36 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
-- [ ] A5.5.37 — Set the two **end chocks** on the deck at each end of the stack.
-- [ ] A5.5.38 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
-- [ ] A5.5.39 — Take down the **shade canopy** and carry it in.
-- [ ] A5.5.40 — Hook the bottom **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A5.5.41 — Pin the jaw end to the bottom wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.42 — Tension the bottom **turnbuckle**.
-- [ ] A5.5.43 — Tighten both **jam nuts** on the bottom turnbuckle.
-- [ ] A5.5.44 — Close and latch the **cargo doors**.
-- [ ] A5.5.45 — Switch off all circuits except the safelight standby.
-- [ ] A5.5.46 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
-- [ ] A5.5.47 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
-- [ ] A5.5.48 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
-- [ ] A5.5.49 — Tighten the 4 strap **ratchets** at the front rings.
-- [ ] A5.5.50 — Re-check their tension after the first 50 km.
-- [ ] A5.5.51 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] A5.5.52 — Check **BV-02** and **BV-07** are closed.
-- [ ] A5.5.53 — Check **S-05** and **S-03** are OFF.
+- [ ] A5.5.8 — Turn the **drum** until its opening faces the walkway.
+- [ ] A5.5.9 — Twist the **drum-lock knob** (red, on the drum floor) out of its rest notch.
+- [ ] A5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.
+- [ ] A5.5.11 — Tug the **drum** both ways: it must not move.
+- [ ] A5.5.12 — Pull the **flex duct's coupling** out of the cooler inlet.
+- [ ] A5.5.13 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
+- [ ] A5.5.14 — Drain the **cooler reservoir** completely.
+- [ ] A5.5.15 — Unplug and stow the **cooler's cord**.
+- [ ] A5.5.16 — Open switch 3, the **Circuit-E disconnect**.
+- [ ] A5.5.17 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] A5.5.18 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] A5.5.19 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
+- [ ] A5.5.20 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
+- [ ] A5.5.21 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
+- [ ] A5.5.22 — Lift out the **left walkway** and the door-end near-deck section.
+- [ ] A5.5.23 — Release the four **1590A13 draw latches** on each apron strip.
+- [ ] A5.5.24 — Lift each **strip** off its chamfer.
+- [ ] A5.5.25 — Stow both **strips** strapped inside.
+- [ ] A5.5.26 — Release both **1619A74 cam latches** on the panel.
+- [ ] A5.5.27 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A5.5.28 — Control its momentum at the stop.
+- [ ] A5.5.29 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A5.5.30 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.31 — Tension the top **turnbuckle**.
+- [ ] A5.5.32 — Tighten both **jam nuts** on the top turnbuckle.
+- [ ] A5.5.33 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
+- [ ] A5.5.34 — Set it on its ply base on the near-walkway wide section.
+- [ ] A5.5.35 — Strap it down with the 2 ratchet straps.
+- [ ] A5.5.36 — Check the anti-slide cleats.
+- [ ] A5.5.37 — Stow the **flex duct** alongside.
+- [ ] A5.5.38 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
+- [ ] A5.5.39 — Set the two **end chocks** on the deck at each end of the stack.
+- [ ] A5.5.40 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
+- [ ] A5.5.41 — Take down the **shade canopy** and carry it in.
+- [ ] A5.5.42 — Hook the bottom **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A5.5.43 — Pin the jaw end to the bottom wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.44 — Tension the bottom **turnbuckle**.
+- [ ] A5.5.45 — Tighten both **jam nuts** on the bottom turnbuckle.
+- [ ] A5.5.46 — Close and latch the **cargo doors**.
+- [ ] A5.5.47 — Switch off all circuits except the safelight standby.
+- [ ] A5.5.48 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
+- [ ] A5.5.49 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] A5.5.50 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
+- [ ] A5.5.51 — Tighten the 4 strap **ratchets** at the front rings.
+- [ ] A5.5.52 — Re-check their tension after the first 50 km.
+- [ ] A5.5.53 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] A5.5.54 — Check **BV-02** and **BV-07** are closed.
+- [ ] A5.5.55 — Check **S-05** and **S-03** are OFF.
 
 #### A5.6 Operational Mode Conversion (Setting Up)
 Follow [Operating Manual §1.3](operating-manual.md#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (Operating Manual §1.7.3) and do the dark-adaptation check (Operating Manual §1.4.5).

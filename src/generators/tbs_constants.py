@@ -941,12 +941,12 @@ LT_CAGE_TOP_CLR  = 15    # cage top → hinged-panel top-rail underside (HP_TOP_
 LT_CAGE_TOP      = 2234  # cage/top-beam TOP Z (mm) = HP_TOP_RAIL_Z0 2249.2 − ~15
 LT_CAGE_BOT      = 140   # cage/bottom-beam BOTTOM Z (mm) — rides over the left-walkway floor-leg
                          # cantilever posts (top Z115) in the transport swing (check_swing_sweep.py)
-LT_TBEAM_Z0      = LT_CAGE_TOP - LT_AXLE_BEAM_H          # 2184 — top-beam underside (= housing top)
-LT_BBEAM_Z1      = LT_CAGE_BOT + LT_BBEAM_H              # 180 — bottom-beam top (the mount plate sits on it)
+LT_TBEAM_Z0      = LT_CAGE_TOP - LT_AXLE_BEAM_H          # 2183.2 — top-beam underside (= housing top)
+LT_BBEAM_Z1      = LT_CAGE_BOT + LT_BBEAM_H              # 178.1 — bottom-beam top (the mount plate sits on it)
 # Fixed housing (outer light-seal skin) spans BEAM-TO-BEAM (top-beam under face → bottom-beam top
 # face): it rivets to the rolled rivet ring on the two beams (LT_HOUSING_RING_*) and skirts the hub gaps.
-LT_HOUSING_Z_BOT = LT_BBEAM_Z1                  # 180 — bottom-beam top face (housing bottom)
-LT_HOUSING_Z_TOP = LT_TBEAM_Z0                  # 2167 — top-beam under face (housing top)
+LT_HOUSING_Z_BOT = LT_BBEAM_Z1                  # 178.1 — bottom-beam top face (housing bottom)
+LT_HOUSING_Z_TOP = LT_TBEAM_Z0                  # 2183.2 — top-beam under face (housing top)
 # Housing OPENING-EDGE stiffener (2026-08-23; RIVET-ONLY 2026-09-08) — replaces the steel
 # jamb posts. Each of the fixed housing's two openings (EXT+INT) leaves two free vertical
 # HDPE edges; a 6063-T5 aluminum U-channel caps each edge (stiffener + rivet anchor) and
@@ -1105,6 +1105,37 @@ LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — opera
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
 LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
+# ── Drum TRANSPORT LOCK — a lock-out (rest-notch) indexing plunger tapped through the BOTTOM cap drops
+# into a receiver block welded on the bottom axle beam. It sits on the beam line (90° off the opening
+# centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the transport pose)
+# or ENTER (the as-modelled pose). Captive — never removed. Design torque 3 × the 41 N·m swing-stop case
+# (drum unbalance 3.5 kg·m, I ≈ 4.2 kg·m²) → ~380 N on the Ø10 pin at r320: ~5 MPa pin shear, ~5 MPa
+# bearing on the 5/16in cap. The pin is a sliding fit along Z, so it adds no axial load to the hub.
+LT_TLOCK_R        = 320    # plunger axis radius from the drum axis
+LT_TLOCK_ANG      = 90     # drum-local angle (deg from +X, as-modelled ENTER pose: opening centred on 180°)
+LT_TLOCK_YD       = (DRUM_CY - LT_TLOCK_R, DRUM_CY + LT_TLOCK_R)   # 861 / 1501 — the two receiver blocks
+LT_TLOCK_PIN_D    = 10     # plunger pin Ø
+LT_TLOCK_TRAVEL   = 12     # plunger pin travel (minimum to source)
+LT_TLOCK_THREAD   = 16     # M16×1.5 body, tapped through the cap
+LT_TLOCK_NUT_AF   = 24     # M16 thin jam nut (ISO 4035) across flats
+LT_TLOCK_NUT_H    = 8      # jam nut height — body thread = cap + nut, trimmed flush with the cap underside
+LT_TLOCK_KNOB_D   = 25     # pull knob Ø (maximum to source)
+LT_TLOCK_KNOB_H   = 18     # pull knob height
+LT_TLOCK_KNOB_TOP = LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL + LT_TLOCK_KNOB_H   # 38 — knob top above the drum floor, knob in the rest notch
+LT_TLOCK_BLK_W    = 38.1   # receiver block along X — 1 × 1-1/2in 1018 flat bar, the 1-1/2in face across the beam
+LT_TLOCK_BLK_L    = 25.4   # receiver block along Yd
+LT_TLOCK_BLK_TOP  = LT_DRUM_Z_BOT - LT_HUB_RUN_GAP     # 223.45 — the plunger body ends flush with the cap underside
+LT_TLOCK_BLK_H    = LT_TLOCK_BLK_TOP - LT_BBEAM_Z1     # 45.35 — welded on the bottom-beam top
+LT_TLOCK_HOLE_D   = LT_TLOCK_PIN_D + 0.5               # match-drilled through the cap's tap-drill hole, drum at the lock pose
+LT_TLOCK_HOLE_DEPTH = 15
+LT_TLOCK_ENGAGE   = LT_TLOCK_TRAVEL - LT_HUB_RUN_GAP   # 7 — pin depth in the block
+LT_TLOCK_WELD     = 3      # fillet leg, block → beam all round (the 0.120in wall limits it)
+assert LT_TLOCK_ENGAGE >= 6, LT_TLOCK_ENGAGE
+assert LT_TLOCK_HOLE_DEPTH >= LT_TLOCK_ENGAGE + 3, LT_TLOCK_HOLE_DEPTH
+assert LT_TLOCK_R + max(LT_TLOCK_KNOB_D / 2, LT_TLOCK_NUT_AF / math.sqrt(3)) + 3 <= LT_CAP_OD / 2 - LT_RIM_LEG, "plunger hits the rim-angle flat leg"
+assert LT_TLOCK_R + LT_TLOCK_BLK_L / 2 + 5 <= LT_HOUSING_RING_R - LT_HOUSING_RING_LEG, "block hits the housing rivet ring"
+assert LT_TLOCK_R - LT_TLOCK_BLK_L / 2 >= LT_BRG_PLATE_OD / 2 + 20, "block crowds the bearing mount plate"
+assert LT_TLOCK_BLK_W + 2 * LT_TLOCK_WELD <= LT_AXLE_BEAM_W, "no fillet room on the beam top"
 LT_HANDLE_STILE_T      = 3.05 # handle stile wall (mm) — 1.500 × 1.500 × 0.120in stainless RHS stock
 LT_HANDLE_STILE_PLUG_H = 40   # solid tapped plug in each stile end, depth (mm); section = the stile bore
 LT_HANDLE_STILE_BOLT_ENGAGE = 26   # M10 CSK cap bolt thread engagement into the plug (mm)

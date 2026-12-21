@@ -621,19 +621,23 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A4.3.8 — Lift each **strip** off its chamfer.
 - [ ] A4.3.9 — Stow both **strips** inside.
-- [ ] A4.3.10 — Release both **1619A74 cam latches** on the panel.
-- [ ] A4.3.11 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A4.3.12 — Control its momentum at the stop.
-- [ ] A4.3.13 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A4.3.14 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A4.3.15 — Tension the top **turnbuckle**.
-- [ ] A4.3.16 — Carry the muslin out through the door opening, wearing gloves. ◆
-- [ ] A4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
-- [ ] A4.3.18 — Hang it where no one will brush against it. ◆
-- [ ] A4.3.19 — Once dry, label it as made with dichromate (§6.4). ◆
-- [ ] A4.3.20 — Allow 20–60 minutes to dry.
-- [ ] A4.3.21 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] A4.3.22 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.32.
+- [ ] A4.3.10 — Turn the **drum** until its opening faces the walkway.
+- [ ] A4.3.11 — Twist the **drum-lock knob** (red, on the drum floor) out of its rest notch.
+- [ ] A4.3.12 — Nudge the **drum** until the pin clicks into its receiver block.
+- [ ] A4.3.13 — Tug the **drum** both ways: it must not move.
+- [ ] A4.3.14 — Release both **1619A74 cam latches** on the panel.
+- [ ] A4.3.15 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A4.3.16 — Control its momentum at the stop.
+- [ ] A4.3.17 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A4.3.18 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A4.3.19 — Tension the top **turnbuckle**.
+- [ ] A4.3.20 — Carry the muslin out through the door opening, wearing gloves. ◆
+- [ ] A4.3.21 — Hang it to dry, horizontal if possible (poles or a rope line).
+- [ ] A4.3.22 — Hang it where no one will brush against it. ◆
+- [ ] A4.3.23 — Once dry, label it as made with dichromate (§6.4). ◆
+- [ ] A4.3.24 — Allow 20–60 minutes to dry.
+- [ ] A4.3.25 — Allow ~30 more minutes after touch-dry for the final color.
+- [ ] A4.3.26 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.32.
 <!-- END altproc:phase4 -->
 
 ### 7.7 Extended Deployment — On-Site Water Top-Up (optional)
@@ -701,7 +705,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
 
 #### A5.3 Securing the Container Overnight
-- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.12 to A5.5.41 (cooler, solar panels and shade canopy in; top stay on — the drum stays unlocked).
+- [ ] A5.3.1 — Lock the drum and bring the exterior equipment in: do A5.5.8 to A5.5.41 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's Operating Manual §1.3 unlocks it (Operating Manual §1.3.31).
 - [ ] A5.3.2 — Close and latch the **cargo doors**.
 - [ ] A5.3.3 — Next session: set up again from A5.6.
 

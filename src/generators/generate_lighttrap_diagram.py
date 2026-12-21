@@ -34,7 +34,7 @@ from tbs_constants import LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
 from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD, LT_TLOCK_NUT_AF,
                            LT_TLOCK_NUT_H, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, LT_TLOCK_KNOB_TOP, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L,
                            LT_TLOCK_BLK_TOP, LT_TLOCK_BLK_H, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, LT_TLOCK_ENGAGE,
-                           LT_TLOCK_WELD, LT_HUB_RUN_GAP)
+                           LT_TLOCK_WELD, LT_HUB_RUN_GAP, LT_END_SEAL_R, LT_END_SEAL_STRIPS)
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_HOLDER_RIVET_PITCH, LT_HOLDER_WASHER_T, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_constants import LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
 import tbs_drawing
@@ -369,13 +369,13 @@ def draw_sheet1():
             fontsize=6.5, color=C_DIM, **FONT, zorder=15)
     draw_dim_v(ax, GX - hd / 2 - 150, Z_CAP_B, LT_DRUM_HANDLE_Z, f"{fmt_mm(LT_DRUM_HANDLE_Z - Z_CAP_B)}\n(cap inner edge → grip CL)", fs=6.5, font=FONT)
 
-    # Drum transport lock: the plunger sits on the axle-beam line, behind the section plane → hidden outline
+    # Drum lock: the plunger sits on the axle-beam line, behind the section plane → hidden outline
     # projected onto the axis (knob in its rest notch on the drum floor).
     for zz, ww, hh in ((Z_CAP_B, LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H),
                        (Z_CAP_B + LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H)):
         ax.add_patch(mpatches.Rectangle((X_AX - ww / 2, zz), ww, hh, fill=False, ec="#A03020", lw=0.9, ls=(0, (2, 1.5)), zorder=9))
     leader(ax, X_AX - LT_TLOCK_KNOB_D / 2, Z_CAP_B + LT_TLOCK_KNOB_TOP - 4, HO_L - 60, 130,
-           f"DRUM TRANSPORT LOCK (hidden — on the axle-beam line,\nR{fmt_mm(LT_TLOCK_R)} off the axis): lock-out plunger in the bottom cap,\nreceiver block each side on the bottom beam — Sheet 8 DETAIL L",
+           f"DRUM LOCK (hidden — on the axle-beam line,\nR{fmt_mm(LT_TLOCK_R)} off the axis): lock-out plunger in the bottom cap,\nreceiver block each side on the bottom beam — Sheet 8 DETAIL L",
            fs=6.0, color="#A03020", ha="right", arrow_style="->", font=FONT)
 
     # (The pull-handle mount detail — handle → stile → cap plug joint — is drawn to scale on its
@@ -1453,6 +1453,7 @@ def draw_sheet7():
         "never reach both at once. The housing's solid wall always covers the opening the drum",
         "isn't aligned with — light enters the bore but never exits to the interior. A fixed",
         "housing (the seal is the housing geometry, not the panel aperture) does the work.",
+        "Foam end-seal RINGS cut the spaces beyond the caps off both openings (panel C).",
     ]):
         ax.text(v_x + 20, v_y + v_h - 72 - i * 44, line, ha="left", va="center", fontsize=8, color="#16361f", **FONT)
 
@@ -1463,9 +1464,9 @@ def draw_sheet7():
     Rd, ORd = HR * bs, DR * bs
     for bx, (da, ttl, desc) in zip(
             [370, 1090, 1810],
-            [(270, "1 · ENTER", "exterior open; interior\ncovered by drum →\nlight enters bore, no exit"),
-             (0,   "2 · TRANSIT", "drum opening at the side;\nboth openings covered →\nfully sealed"),
-             (90,  "3 · EXIT", "interior open to walkway;\nexterior covered by drum →\nno daylight enters")]):
+            [(270, "1 · ENTER", "exterior open; interior\ncovered by drum →\nlight enters bore + end\nspaces, no exit"),
+             (0,   "2 · TRANSIT", "drum opening at the side;\nboth openings covered →\nbore + end spaces sealed"),
+             (90,  "3 · EXIT", "interior open to walkway;\nexterior covered by drum →\nno daylight in the bore\nor the end spaces")]):
         zones(bx, Bcy, Rd + 58)
         arc(bx, Bcy, Rd, [(90, OD), (270, OD)], 5, HOUS, 5)
         arc(bx, Bcy, ORd, [(da, OD)], 4, DRUMC, 6)
@@ -1497,18 +1498,44 @@ def draw_sheet7():
         ax.text(lx + 85, lz, lab, ha="left", va="center", fontsize=7.5, color=C_OUT, **FONT, zorder=9)
         lx += 560
 
-    ax.text(1815, -640,
+    ax.text(1815, -900,
             "SEAL CROSS-SECTIONS\n\nrunning-gap brush (radial)\n→ SHEET 4 HOLDER PROFILE\n\ntop-end foam seal\n→ SHEET 12 (drawn 1.5:1)",
             ha="center", va="center", fontsize=9, color=TITLE_COL, fontweight="bold",
             **FONT, zorder=9,
             bbox=dict(boxstyle="round,pad=0.9", fc="#EEF3F8", ec=C_OUT, lw=1.4))
+
+    # END SPACES — plan of the foam end-seal ring (drum at ENTER): the space beyond each cap is cut off
+    # from both housing openings; its only link is to the drum bore, past the cap edge at the drum opening.
+    Ecx, Ecy, es = 1480, -500, 0.44
+    Rh, Rdr, Rf = HR * es, DR * es, (HR + DR) / 2 * es
+    ax.text(Ecx, Ecy + Rh + 70, "END SPACES — FOAM END-SEAL RING (plan, drum at ENTER)", ha="center", fontsize=8.5,
+            fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(mpatches.Circle((Ecx, Ecy), Rdr - 2, fc="#F3EEE4", ec="none", zorder=2))
+    arc(Ecx, Ecy, Rh, [(90, OD), (270, OD)], 5, HOUS, 5)
+    arc(Ecx, Ecy, Rdr, [(270, OD)], 4, DRUMC, 6)
+    arc(Ecx, Ecy, Rf, [], 3.2, "#111111", 7)
+    for ang in (90, 270):
+        ax.plot([Ecx + Rf * math.cos(math.radians(ang))], [Ecy + Rf * math.sin(math.radians(ang))], marker="x", ms=8, mew=2.2,
+                color=GREEN, zorder=9)
+    sun(Ecx - Rh - 40, Ecy - Rh * 0.6, s=18)
+    ax.annotate("", xy=(Ecx, Ecy - Rdr * 0.55), xytext=(Ecx, Ecy - Rh - 30),
+                arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=1.6), zorder=9)
+    leader(ax, Ecx + 8, Ecy + Rf + 4, Ecx + Rh + 50, Ecy + Rh + 10,
+           "both openings sealed\nfrom the end space", fs=6.5, color=GREEN, ha="left", arrow_style="->", font=FONT)
+    leader(ax, Ecx + Rf, Ecy, Ecx + Rh + 50, Ecy + 10,
+           f"FOAM RING: {int(round(180 - LT_OPENING_DEG))}° arcs on the\nhousing + {LT_OPENING_DEG}° across each\nopening (sill / header band)",
+           fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    leader(ax, Ecx + Rdr * 0.3, Ecy - Rdr * 0.85, Ecx + Rh + 50, Ecy - Rh + 10,
+           "only link: drum bore ↔ end\nspace, past the cap edge\nat the drum opening", fs=6.5, color=AMBER, ha="left",
+           arrow_style="->", font=FONT)
 
     notes = [
         "SEALS & LIGHT-PATH",
         "Amber rays = the light path — daylight enters an aligned opening and is stopped by the drum's opaque wall before it can reach the far opening; at mid-rotation both openings are blocked at entry.",
         f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A425, ONE row @ {LT_HOLDER_RIVET_PITCH}mm along one side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
         f"Strip count: {LT_WIPER_SPACING:.0f}° spacing ≤ the {int(round(180 - LT_OPENING_DEG))}° housing material arc, so ≥1 strip always sits in each arc between the openings at every rotation → the annular gap can never carry light EXT↔INT.",
-        f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam band bonded to the fixed housing bore and compressed by the drum OD closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam bands seal its ends.",
+        f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam RING at each end — the two {int(round(180 - LT_OPENING_DEG))}° arcs on the fixed housing bore + a {LT_OPENING_DEG}° arc across each opening on the sill / header band — compressed by the drum OD, closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam rings seal its ends.",
+        f"End spaces (above the top cap, below the bottom cap): the ring shuts them off both housing openings, so each reaches only the drum bore, round the cap edge where the drum opening passes ({fmt_mm(LT_END_SEAL_R - LT_END_SEAL_T - LT_CAP_OD / 2)} clear of the free foam face) — and the bore faces at most one opening. No EXT↔INT path runs through them at any rotation.",
         f"Light-tight by geometry: each opening {LT_OPENING_DEG}° (<90°); the drum's {LT_SHELL_ARC}° wall bridges the two 180°-apart housing openings at every rotation. Interior flat-black; residual scatter killed at the matte wall. ALL DIMS IN mm.",
     ]
     draw_notes(ax, notes, -80, -280, 34, fs=7, font=FONT, width=1200, wrap=120,
@@ -1622,7 +1649,7 @@ def draw_sheet8():
     # stub shafts on the axis (flange → bearing; the bearing decouples them from the fixed beam)
     rrect(fe(CY - LT_BRG_BORE / 2, Z_DTOP + _FL), LT_BRG_BORE, (z_ubrg + LT_BRG_W) - (Z_DTOP + _FL), fc="#9BA0A8", lw=0.8, zorder=7)
     rrect(fe(CY - LT_BRG_BORE / 2, Z_DBOT - LT_STUB_BOT_L), LT_BRG_BORE, LT_STUB_BOT_L, fc="#9BA0A8", lw=0.8, zorder=7)
-    # DRUM TRANSPORT LOCK — receiver blocks on the bottom-beam top (both sides) + the plunger in the bottom cap,
+    # DRUM LOCK — receiver blocks on the bottom-beam top (both sides) + the plunger in the bottom cap,
     # shown over the far block (the drum is drawn in its ENTER pose); detail L.
     for yd in LT_TLOCK_YD:
         rrect(fe(yd - LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1), LT_TLOCK_BLK_L, LT_TLOCK_BLK_H, fc="#E8B0A8", lw=1.0, zorder=8)
@@ -1632,7 +1659,7 @@ def draw_sheet8():
     rrect(fe(_pl - LT_TLOCK_KNOB_D / 2, _fl + LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL), LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, fc="#C0392B", lw=0.8, zorder=8)
     lock_lbl_dx, lock_lbl_dz = 420, 330                                       # callout spot, clear of the drum outline
     leader(ax, *fe(_pl, _fl + LT_TLOCK_KNOB_TOP), *fe(cyr - lock_lbl_dx, Z_CBOT + lock_lbl_dz),
-           f"DRUM TRANSPORT LOCK — plunger in the bottom cap at R{fmt_mm(LT_TLOCK_R)}\n+ receiver block each side on the bottom beam\n(Yd {LT_TLOCK_YD[0]} / {LT_TLOCK_YD[1]}) — DETAIL L",
+           f"DRUM LOCK — plunger in the bottom cap at R{fmt_mm(LT_TLOCK_R)}\n+ receiver block each side on the bottom beam\n(Yd {LT_TLOCK_YD[0]} / {LT_TLOCK_YD[1]}) — DETAIL L",
            fs=6.3, color="#A03020", ha="center", arrow_style="->", font=FONT, lbl_bg=True)
     draw_cl_v(ax, fe(CY, 0)[0], fe(CY, Z_CBOT)[1] - 80, fe(CY, Z_CTOP)[1] + 80)
     # panel-rail tie context (ghost above/below the cage)
@@ -1784,7 +1811,7 @@ def draw_sheet8():
             f"{fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} STEEL bearing mount plate (×2)\nwelded across the beam · ring/collar bolt to it", ha="center",
             va="bottom", fontsize=6.5, color=C_OUT, **FONT, zorder=9)
 
-    # ── DETAIL L — drum transport lock, section on the axle-beam line (X = drum axis) seen from inside ──
+    # ── DETAIL L — drum lock, section on the axle-beam line (X = drum axis) seen from inside ──
     DL_S = 3.0                                             # 3:1
     DL_Y0, DL_Y1 = LT_TLOCK_YD[0] - 90, LT_TLOCK_YD[0] + 80   # Yd window round the near block
     DL_Z0, DL_Z1 = Z_CBOT - 10, Z_DBOT + 75                   # Z window: bottom beam → knob
@@ -1792,7 +1819,7 @@ def draw_sheet8():
     DL_GAP = 130
     DL_X0, DL_ZB = PX + 40, -560                              # left panel origin (page)
     ax.text(DL_X0 + DL_W + DL_GAP / 2, DL_ZB + (DL_Z1 - DL_Z0) * DL_S + 70,
-            "DETAIL L — DRUM TRANSPORT LOCK  (3:1 · section on the axle-beam line, seen from inside)",
+            "DETAIL L — DRUM LOCK  (3:1 · section on the axle-beam line, seen from inside)",
             ha="center", va="bottom", fontsize=8, color=TITLE_COL, fontweight="bold", **FONT, zorder=15)
     SEC_RED = "#A03020"
     hz = LT_TLOCK_YD[0]
@@ -1854,7 +1881,7 @@ def draw_sheet8():
         return g
 
     g_run = dl_panel(DL_X0, False, "RUN — knob held up in its rest notch,\npin flush with the cap underside; drum turns")
-    g_tr = dl_panel(DL_X0 + DL_W + DL_GAP, True, f"TRANSPORT — knob twisted out of the notch,\npin {fmt_mm(LT_TLOCK_ENGAGE)} into the block; drum locked")
+    g_tr = dl_panel(DL_X0 + DL_W + DL_GAP, True, f"LOCKED (every swing) — knob twisted out of the\nnotch, pin {fmt_mm(LT_TLOCK_ENGAGE)} into the block")
     dl_lbl_dx, dl_lbl_up, dl_lbl_blk = 30, 20, 290                            # Detail L callout column / heights
     leader(ax, *g_run(hz - LT_TLOCK_KNOB_D / 2, floor + LT_TLOCK_KNOB_TOP - 6), DL_X0 - dl_lbl_dx, DL_ZB + (DL_Z1 - DL_Z0) * DL_S + dl_lbl_up,
            f"LOCK-OUT INDEXING PLUNGER — {fmt_dia(LT_TLOCK_PIN_D)} pin, {fmt_mm(LT_TLOCK_TRAVEL)} travel,\nM16×1.5 body tapped through the {fmt_stock(LT_CAP_BOT_T)} cap + jam nut,\nbedded in DP8010 (light-tight); stainless, captive",
@@ -1863,11 +1890,11 @@ def draw_sheet8():
            f"RECEIVER BLOCK ×2 — {fmt_stock(LT_TLOCK_BLK_L)} (Yd) × {fmt_stock(LT_TLOCK_BLK_W)} (X)\n× {fmt_mm(LT_TLOCK_BLK_H)}, 1 × 1-1/2in 1018 bar; {fmt_mm(LT_TLOCK_WELD)} fillet all\nround on the bottom-beam top, Yd {LT_TLOCK_YD[0]} + {LT_TLOCK_YD[1]}\n(R{fmt_mm(LT_TLOCK_R)} each side of the hub)",
            fs=6.0, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     draw_notes(ax, [
-        "DETAIL L — DRUM TRANSPORT LOCK (transport only)",
-        f"The plunger is tapped through the BOTTOM cap at R{fmt_mm(LT_TLOCK_R)}, 90° off the opening centerline (Sheet 6), so it sits over a block at EXIT (opening → walkway, the transport pose) and at ENTER. Pin {fmt_dia(LT_TLOCK_PIN_D)}, ≥{fmt_mm(LT_TLOCK_TRAVEL)} travel; knob ≤{fmt_dia(LT_TLOCK_KNOB_D)}, {fmt_mm(LT_TLOCK_KNOB_TOP)} above the drum floor in the rest notch (the rim lip stands {fmt_stock(LT_RIM_LEG)}).",
+        "DETAIL L — DRUM LOCK — engaged for every panel swing (the transport move and the overnight close-up)",
+        f"The plunger is tapped through the BOTTOM cap at R{fmt_mm(LT_TLOCK_R)}, 90° off the opening centerline (Sheet 6), so it sits over a block at EXIT (opening → walkway, the lock pose for every swing) and at ENTER. Pin {fmt_dia(LT_TLOCK_PIN_D)}, ≥{fmt_mm(LT_TLOCK_TRAVEL)} travel; knob ≤{fmt_dia(LT_TLOCK_KNOB_D)}, {fmt_mm(LT_TLOCK_KNOB_TOP)} above the drum floor in the rest notch (the rim lip stands {fmt_stock(LT_RIM_LEG)}).",
         f"FIT-UP: weld both blocks undrilled → drill the cap Ø14.5 (M16×1.5 tap drill) → set the drum at EXIT and transfer-drill {fmt_dia(LT_TLOCK_HOLE_D)} × {fmt_mm(LT_TLOCK_HOLE_DEPTH)} into the near block through a Ø14.5/{fmt_dia(LT_TLOCK_HOLE_D)} drill bushing; turn 180° and drill the far block → tap the cap → body thread trimmed flush with the cap underside, bedded in DP8010, jam nut on the floor side.",
         "LOAD: design 122 N·m (3 × the swing-stop case) → ~380 N on the pin — ~5 MPa shear, ~5 MPa bearing on the cap. The pin slides along Z in its hole, so it adds no axial load to the hub.",
-        "LIGHT: the sealed body is the only penetration; the drum bore already meets the space under the cap round the cap edge, so the hole opens no new path.",
+        "LIGHT: the sealed body is the only penetration; the space under the cap reaches only the drum bore (round the cap edge — the foam end-seal ring shuts it off both openings, Sheet 7), so the hole opens no new path.",
     ], DL_X0 - 20, DL_ZB - 200, 30, fs=5.8, font=FONT, width=2 * DL_W + DL_GAP + 40, wrap=118, title_color=TITLE_COL)
 
     # ── Notes ────────────────────────────────────────────────────────────────
@@ -2412,7 +2439,7 @@ def draw_sheet12():
 
     notes = [
         "TOP-END SEAL DETAIL  (enlarged from Sheet 7)",
-        f"Top + bottom ends of the running gap: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam band — McMaster 93375K29 (1/2in) with 93375K27 (1/4in) adhered on top — {fmt_in(LT_END_SEAL_W)} wide, PSA-bonded to the FIXED housing bore at the drum's top and bottom (one band per 100° housing arc, 4 in all) + a silicone bead along its edges. The rotating drum OD compresses it ~{100 * (LT_END_SEAL_T - LT_RUN_GAP) / LT_END_SEAL_T:.0f}% as it turns, closing the gap so a ray can't bypass the brushes over the top or under the bottom.",
+        f"Top + bottom ends of the running gap: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam band — McMaster 93375K29 (1/2in) with 93375K27 (1/4in) adhered on top — {fmt_in(LT_END_SEAL_W)} wide, PSA-bonded to the FIXED bore at the drum's top and bottom as a continuous RING (each end: the two 100° housing arcs + an 80° arc across each opening on the sill / header band — 8 arcs in all, {LT_END_SEAL_STRIPS} × 10 ft strips per layer) + a silicone bead along its edges. The ring also shuts the spaces beyond the caps off both openings (Sheet 7, panel C). The rotating drum OD compresses it ~{100 * (LT_END_SEAL_T - LT_RUN_GAP) / LT_END_SEAL_T:.0f}% as it turns, closing the gap so a ray can't bypass the brushes over the top or under the bottom.",
         f"The {LT_WIPER_N}× strip brushes stop short of the foam bands; their radial section (8813T426 holder on the drum OD) is the HOLDER PROFILE inset on Sheet 4 — not duplicated here.",
         f"NOT TO SCALE — the radial running gap is exaggerated so the seal path reads clearly (a true {fmt_mm(LT_RUN_GAP)} gap would be a hairline here); vertical members ≈ 1.5×. See Sheet 4 for the to-scale (7:1) holder profile and Sheet 7 for the rotation/light-path plans A–C.",
     ]

@@ -842,9 +842,20 @@ LT_HOLDER_RIVET_PITCH = 120 # holder flange → drum OD blind rivets: ONE row al
 LT_HOLDER_WASHER_T = 0.43  # #4 18-8 backup washer under each holder rivet's bulb, 0.017in (92141A005) — part of the rivet grip
 # Drum-end light seal — a black closed-cell foam band bonded to the housing bore at the top and
 # bottom of the drum, wiped by the drum OD; closes the ends of the running gap. Thicker than
-# the gap so it stays compressed. Four arcs (the housing's two 100° arcs, top + bottom).
+# the gap so it stays compressed. A CONTINUOUS RING at each end: the housing's two 100° arcs plus
+# an 80° arc across each opening on the sill (bottom) / header (top) band, so the space above the
+# top cap and below the bottom cap reaches only the drum bore (round the cap edge at the drum
+# opening) — never a housing opening — and the bore never faces both openings at once.
 LT_END_SEAL_T      = 12.7 + 6.35   # 3/4in = 1/2in + 1/4in stacked foam (McMaster 93375K29 + 93375K27); compressed ≈16% in the 16mm gap
 LT_END_SEAL_W      = 25.4   # 1in band (along Z)
+LT_END_SEAL_R      = LT_HOUSING_R - LT_HOUSING_T                         # 395 — bonded on the housing / band bore
+LT_END_SEAL_HOUS_L = math.radians(LT_HOUSING_ARC / 2) * LT_END_SEAL_R    # 689.4 — one 100° housing arc
+LT_END_SEAL_OPEN_L = math.radians(LT_OPENING_DEG) * LT_END_SEAL_R        # 551.5 — one 80° arc across an opening
+LT_END_SEAL_LEN    = 2 * (2 * LT_END_SEAL_HOUS_L + 2 * LT_END_SEAL_OPEN_L)   # 4963.7 — both rings, per foam layer
+LT_END_SEAL_STOCK  = 3048   # 10 ft strip (93375K29 / 93375K27)
+LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 2 per layer
+assert 2 * LT_END_SEAL_HOUS_L + 3 * LT_END_SEAL_OPEN_L <= LT_END_SEAL_STOCK, "end-seal arcs don't nest in two 10 ft strips"
+assert LT_END_SEAL_R - LT_END_SEAL_T > LT_CAP_OD / 2, "free foam face (drum opening passing) fouls the cap edge"
 LT_WIPER_SPACING   = LT_SHELL_ARC / (LT_WIPER_N - 1)   # 93.3° between strips on the 280° drum wall
 
 # ── B2 punch-out bay (rev9) — the hinge-panel center zone protrudes forward,
@@ -1107,7 +1118,7 @@ LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening 
 LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
 # ── Drum TRANSPORT LOCK — a lock-out (rest-notch) indexing plunger tapped through the BOTTOM cap drops
 # into a receiver block welded on the bottom axle beam. It sits on the beam line (90° off the opening
-# centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the transport pose)
+# centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the lock pose for every panel swing)
 # or ENTER (the as-modelled pose). Captive — never removed. Design torque 3 × the 41 N·m swing-stop case
 # (drum unbalance 3.5 kg·m, I ≈ 4.2 kg·m²) → ~380 N on the Ø10 pin at r320: ~5 MPa pin shear, ~5 MPa
 # bearing on the 5/16in cap. The pin is a sliding fit along Z, so it adds no axial load to the hub.

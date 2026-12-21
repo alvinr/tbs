@@ -31,6 +31,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Optional single-sourcing: SAFE_XS safelight X positions (3D only, sheets repeat them); FP lift-out dowel offset 9mm (F2, F9 View D, 3D x + 9); alternate pinholes Ø1.5 / Ø3.0 constants.
 
 **Open — sourcing follow-ups**
+- [ ] At fit-up: check the drum-end foam ring where it laps the H-mullion inner flanges (local compression ~45%; the original 100° arcs lap the same way).
 - [ ] Source (est. in parts, 2026-12-20): J5 M6×10 18-8 flat-head ×16 (fp-j5-screw) + M6 18-8 flush press-fit nuts ×16 for ≥2.3mm panel (fp-j5-nut); pump-to-shirt #8 × 1in 18-8 pan-head wood screws + #8 washers ×16 (corridor-pump-screws).
 - [ ] Tray pickup may draw air: the Boshart foot valve stands upright (Ø32 × 85.6mm, 50.8mm screen from ~Z5), but once the tray drains the water stands only to the gutter floor (~Z7.9) and the 6.4mm well — most of the screen is in air at the end of every drain. Pre-existing (the old well was ~1mm). Decide: a low-profile bottom-draw pickup (strainer plate in the well) vs accepting P-04 losing prime at the end of the drain. Current part: tray-foot-valve, US Plastic Corp 20155 (Boshart 17FVSS-050), $23.77 — owner looking for an alternative (2026-12-20). Waterra SS-13 checked 2026-12-20 — rejected (0.5 gpm inertial-pump valve, threads into 3/8 × 1/2in tubing, no strainer). P-04 is a self-priming diaphragm pump with integral checks, so the pickup needs only a ≥3.5 GPM low-profile strainer at the well floor, no foot valve.
 - [ ] Tray pan sheet — OUTSTANDING (Metal Supermarkets site down, 2026-12-20): quote 3 × 304 16 ga 2B 72 × 120in sheets (est. $350–490 each; confirm a 72in-wide 16 ga 304 sheet is stocked) and the fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900).
@@ -49,8 +50,6 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 **Parts-coverage audit (2026-12-18) — blueprints/3D vs parts.py; decide + fix (one re-send at the end)**
 
 - [ ] Source the drum-lock plunger (ll-drum-lock-plunger): stainless lock-out indexing plunger, Ø10 pin, ≥12mm travel, M16×1.5 ~16mm thread, rest notch, knob ≤Ø25 + jam nut. Confirm travel + thread length against the datasheet — LT_TLOCK_TRAVEL and the body length set the receiver-block height.
-- [ ] Light-trap end spaces leak (found 2026-12-20, pre-existing): the drum-end foam bands cover only the two 100° housing arcs, so at both 80° openings a 16–20mm slot behind the sill band (Z178–258) and header band (Z2033–2183) joins each end space to both openings at every rotation — a multi-bounce path off the bare aluminum cap undersides. Fix candidate: extend the foam across the sill + header bands (4 × 80° arcs).
-- [ ] Overnight panel swing (manual 5.3.1): drum left unlocked (transport-only reading) — confirm, or lock it for every swing.
 - [ ] Confirm the Eagle SGN-113 web/flange wall on receipt: the H-mullion L-clip rivets (97525A425, grip 4.78–6.35mm) assume clip 3.2 + web 3.0mm; a wall over ~3.1mm needs a longer-grip rivet. Detail B shows the web faces inside the slots — confirm where the clip leg lands at the mullion end (clear of the panel/band edges).
 
 **Queued — parts simplification pass (requested 2026-12-18)**

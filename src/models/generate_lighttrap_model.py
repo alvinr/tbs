@@ -531,6 +531,12 @@ def drum_housing(cx, cy):
             parts.append(draw.ruby_arc_wall("LT Drum-end light seal (foam)", cx, cy, HOUSING_R - HOUSING_T,
                                           LT_RUN_GAP, LT_END_SEAL_W, gap_center_deg=(ac + 180) % 360,
                                           gap_deg=360 - (180 - od), color="#1A1A1A", z0=zs))
+        # across each opening, on the sill (bottom) / header (top) band bore: closes the ring, so the
+        # space beyond each cap reaches only the drum bore, never a housing opening
+        for oc in (0, 180):
+            parts.append(draw.ruby_arc_wall("LT Drum-end light seal (foam, across the opening)", cx, cy, HOUSING_R - HOUSING_T,
+                                          LT_RUN_GAP, LT_END_SEAL_W, gap_center_deg=(oc + 180) % 360,
+                                          gap_deg=360 - od, color="#1A1A1A", z0=zs))
     # SKIN EXTENSION (2026-09-08) — extend the fixed skin from the beam INNER faces out to
     # their OUTER faces to close the top/bottom gap: top HZT(2184)→top-beam-top(2234),
     # bottom HZB(180)→bottom-beam-bottom(140). The two central axle beams pass through the skin at 90° + 270° (mid-arc) so

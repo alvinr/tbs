@@ -407,7 +407,8 @@ listing ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame)):
 
 - **Clear opening:** at least 2,250mm high and 2,340mm wide. Published 20ft doorways are 2,292 × 2,340mm ([OIA container specifications](https://www.oiaglobal.com/wp-content/uploads/2023/02/OIA-Ocean-Container-Specifications-1.pdf)) and 2,280 × 2,340mm ([SeaCube 20' standard](https://seacubecontainers.com/wp-content/uploads/SeaCube_SpecSheet_20_Standard_Dry.pdf)).
 - **Door header:** how far its inside face stands into the room. It must stop at least 23mm outboard of the light-trap panel, which sits 55mm inside the closed doors.
-- **Corner posts:** how far their inboard edges run into the room, and the thickness of the post and header steel.
+- **Corner posts:** how far their inboard edges run into the room. They must stop 55mm inside the closed doors, where the light-trap panel starts.
+- **Header and door sill:** the thickness of their steel. The frame's rivet nuts take a 3.8–7.9mm header, its self-drilling screws a sill up to 5.3mm.
 - **Top side rails**, along the top of both side walls: how far the inner face stands in from the wall, and the height of the underside above the floor. The film rails' top ends and the pivot post's roof bracket fit beside them ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport)). They are drawn for 30mm in and 2,328mm up; other sizes change those parts, not the choice of container.
 
 A field inspection visit is strongly preferred for any unit over $2,500.

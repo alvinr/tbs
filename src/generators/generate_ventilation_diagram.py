@@ -375,7 +375,7 @@ def draw_sheet1():
     ax.text(TN_CX, TN_CY,
             "TRANSPORT (rev10): strike the LEFT film rails + lift out\n"
             f"the left walkway → cargo panel + drum SWING ~{SWING_LOCK_DEG}° about\n"
-            f"the pivot post, clearing the door (closed-door inner face +{fmt_mm(SWUNG_DOOR_CLEARANCE_MM)})",
+            f"the pivot post, {fmt_mm(SWUNG_DOOR_CLEARANCE_MM)} clear of the closed doors",
             ha="center", va="center", fontsize=6.2, color="#0D47A1",
             fontweight="bold", zorder=12)
     # Leader arrow from note top to drum box bottom-center

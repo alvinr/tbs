@@ -755,23 +755,22 @@ LT_STAY_BOLT_D   = 16   # M16 through-bolt (mm)
 LT_STAY_BOLT_L   = 90   # M16×90 — grip = 2 plates + sheet + crush sleeve; extra length absorbs corrugation-depth variation
 LT_STAY_SLEEVE_OD = 34.9   # mm — 1-3/8in OD DOM steel tube (crush sleeve in the corrugation hollow)
 LT_STAY_SLEEVE_ID = 22.2   # mm — 1/4in wall (SF ≥2 on the M16 preload at mild-steel yield); clears the M16 shank
-# Panel-side receiver: a welded steel eye lug on the swinging frame's left 2×2×0.120 RHS stile
-# — the turnbuckle jaw clevis-pins to it (the mate of the wall anchor above). Shared by the 3D
-# frame_hooks() and hingepanel Sheet 17.
-# Wall-anchor stay EYE: a 304 stainless plate welded edge-on to the CENTER of the inside anchor plate,
-# lying HORIZONTAL (thin in Z) so the jaw pin stands vertical and the stay's ~4° plan angle (anchor X
-# clamped clear of the EP) swings freely about it. Sized to the 3001T514/714 jaw (5/8in pin, 0.938in
-# inside width, 1.844in throat) and checked to AISC 360-16 D5 (hingepanel report §5.2). Shared by the 3D
-# wall_anchors()/stay_rods() and hingepanel Sheet 18 Detail D.
+# Stay EYE — ONE part, 4 off: a 304 stainless plate welded edge-on, lying HORIZONTAL (thin in Z) so the jaw pin stands
+# vertical and the stay swings in plan about it. Two go on the CENTERS of the inside wall-anchor plates, two on the exterior
+# face of the near bay top + bottom beams (Yd LT_STAY_PANEL_YD). A jaw is pinned at both ends, so each stay pushes as well as
+# pulls. Sized to the 3001T514/714 jaw (5/8in pin, 0.938in inside width, 1.844in throat) and checked to AISC 360-16 D5
+# (door_end_load.py, hingepanel report §5.2). Shared by the 3D frame_hooks()/wall_anchors()/stay_rods() and hingepanel Sheets 17/18.
 LT_STAY_EYE_T    = 9.525   # 3/8in 304 plate: + two 1/4in spacer washers = 22.2mm in the 23.8mm jaw (1.6mm play)
 LT_STAY_EYE_W    = 52      # eye width (X): hole center → side edge 26mm = 1.53× the hole Ø
 LT_STAY_EYE_HOLE = 17      # Ø17 — clears the 5/8in (15.9mm) jaw pin (3001T714)
-LT_STAY_EYE_PIN  = 48      # pin center off the inside-plate face (Yd): the jaw ears (~18mm behind the pin) clear the root weld
+LT_STAY_EYE_PIN  = 40      # pin center off the welded face: at the panel the jaw stands ~35° off the eye's axis and its ears still clear the face by ~15mm; short enough that 4 eyes nest in one 12in bar
 LT_STAY_EYE_TIP  = 32      # pin center → eye tip (Yd): AISC D5.2 a ≥ 1.33·b_e (23.5 ≥ 23.3mm); inside the 46.8mm jaw throat
-LT_STAY_EYE_L    = LT_STAY_EYE_PIN + LT_STAY_EYE_TIP   # 80 — projection off the inside plate
-LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the inside plate (ER309L, 304 → A36)
+LT_STAY_EYE_L    = LT_STAY_EYE_PIN + LT_STAY_EYE_TIP   # 72 — projection off the welded face
+LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the wall anchor's inside plate (ER309L, 304 → A36)
+LT_STAY_EYE_WELD_PANEL = 3 # … and onto the bay beam: the most its 0.120in wall can take (ER309L)
+assert 4 * LT_STAY_EYE_L + 3 * 3 <= 12 * 25.4, "the 4 stay eyes (3mm kerfs) no longer nest in one 12in 8992K537 bar"
 # Wall-anchor heights (Z AFF, mm) — (bottom, top): the near-wall anchor plates + eyes (unchanged 2026-12-15 when the
-# panel end moved to D-rings on the bay beams; the stays slope a few mm to the ring heights, LT_STAY_Z).
+# panel end moved to the bay beams; the stays slope a few mm to the beam centers, LT_STAY_Z).
 LT_STAY_ANCHOR_Z = (310, 2210)
 PIVOT_POST_OD  = 88.9   # pivot post OD (mm) — 3.500in OD × 0.250in wall welded mild-steel tube (Metal Supermarkets, 2026-12-17); carries the ~3.6kN·m swing cantilever, σ≈113 MPa
 PIVOT_POST_T   = 6.35   # pivot post wall (mm) — 0.250in
@@ -907,11 +906,11 @@ DOOR_FRAME_FIT   = 4                                 # shim + sealant gap, stile
 DOOR_FRAME_YD0   = DOOR_REVEAL + DOOR_FRAME_FIT      # 15 — near stile outer face
 DOOR_FRAME_YD1   = C_WID - DOOR_FRAME_YD0            # 2347 — far stile outer face
 DOOR_FRAME_W     = DOOR_FRAME_YD1 - DOOR_FRAME_YD0   # 2332 — threshold length = header plate length
-# Closed ISO cargo-door LEAF thickness (X) — ~40mm corrugation depth + peripheral tube frame ≈ 60mm.
-# The closed leaf straddles the door plane (X=0), so its INNER face sits +CARGO_DOOR_LEAF_T/2 inboard;
-# that is the surface the swung transport panel must clear (see SWUNG_DOOR_CLEARANCE_MM). Single-sourced
-# here for the light-trap model's ghosted door leaf.
+# Closed ISO cargo-door LEAF: ~40mm corrugation depth + peripheral tube frame ≈ 60mm thick, hung OUTBOARD of the panel plane
+# (X0). Its inner face is what the door frame and the swung transport panel must clear. The real face isn't flat (docs/TODO.md).
 CARGO_DOOR_LEAF_T = 60               # mm
+DOOR_HINGE_X      = -85              # closed leaf mid-plane (X)
+CARGO_DOOR_INNER_X = DOOR_HINGE_X + CARGO_DOOR_LEAF_T / 2    # −55 — closed leaf inner face
 BRACE_Z_BOT = RAIL_OFF_BOT           # 150mm — bottom cross-beam Z (raised +50 to clear the Z130 walkway)
 BRACE_Z_TOP = C_HGT - RAIL_OFF_TOP   # 2244mm — top cross-beam Z (dropped 44mm with the film-plane top rail)
 # End portals sit at the rail travel limits (already defined): FP_Y_MIN, FP_Y.
@@ -1207,15 +1206,12 @@ HP_RIVNUT_FLANGE_D, HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L = 12.7, 0.
 HP_RIVNUT_DRILL_D = 10    # M6 rivnut hole (catalog drill size)
 LT_FRAME_WELD  = 6   # fillet leg (mm) — cage member junctions + bearing mount plate → beam
 
-# Transport swung-panel door clearance — the bay front-right corner (BAY_FRONT_X, PANEL_CORNER_YD_R),
-# the outermost point of the swept assembly, rotated SWING_LOCK_DEG about the pivot lands at this X
-# (=58.6mm inboard of the door plane). The TRUE clearance is to the CLOSED-DOOR INNER FACE, which sits
-# CARGO_DOOR_LEAF_T/2 (=30mm) inboard of the door plane — so subtract it. COMPUTED so it can't drift.
-# = 29 (precise 28.6). NB: this is a design figure; construction starts from actual measurements and
-# adjusts (the re-measure step in the construction sequence).
+# Transport swung-panel door clearance — the bay front-right corner (BAY_FRONT_X, PANEL_CORNER_YD_R), the outermost point of
+# the swept assembly, rotated SWING_LOCK_DEG about the pivot lands at this X (58.6mm inboard of the panel plane, X0). The
+# closed cargo doors' inner face is outboard of that plane, so its offset adds. A design figure: the doors are measured at fit-up.
 SWUNG_FRAME_MIN_X = (PIVOT_X + (BAY_FRONT_X - PIVOT_X) * math.cos(math.radians(SWING_LOCK_DEG))
                      - (PANEL_CORNER_YD_R - PIVOT_YD) * math.sin(math.radians(SWING_LOCK_DEG)))
-SWUNG_DOOR_CLEARANCE_MM = round(SWUNG_FRAME_MIN_X - CARGO_DOOR_LEAF_T / 2)
+SWUNG_DOOR_CLEARANCE_MM = round(SWUNG_FRAME_MIN_X - CARGO_DOOR_INNER_X)     # 114 — to the closed doors' inner face (the nearer door frame: SWUNG_HEADER_CLEARANCE_MM)
 
 # Evaporative cooler — external mount (rev 7: was interior on pinhole wall)
 # Cooler ground-placed outside container, connected via 200mm flex duct
@@ -2681,20 +2677,43 @@ LT_FRAME_RIVNUT_FL_T  = 0.9    # flange thickness — sits between the frame and
 LT_FRAME_RIVNUT_BODY_D = 13.5  # body Ø = drill Ø
 LT_FRAME_RIVNUT_SET_L = 10.8   # installed length under the flange (3.8–7.9mm grip)
 LT_FRAME_POST_WALL    = 6      # container rear corner-post wall — nominal; MEASURE before drilling (3.8–7.9mm for 95105A207)
-# Stile anchors: M10×75 SIDEWAYS (along Yd) through the 2in depth of each stile into the corner post's reveal face, heads inside
-# the doorway. They hold the stiles against the cam-latch pull; no panel weight comes on them. The rivet nut needs the post
-# to carry on inboard past the bolt line, which no published drawing confirms — MEASURE (Sheet 19 note; docs/TODO.md).
-DOOR_STILE_ANCHOR_ZS  = (300, 900, 1500, 2100)
-DOOR_STILE_ANCHOR_L   = 75                   # 91280A652
-DOOR_STILE_ANCHOR_SHANK = 49                 # plain shank under the head, at most (75 less the 26mm minimum thread, datasheet)
-DOOR_STILE_ANCHOR_X   = DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2                 # −27.7 — stile centerline
-DOOR_STILE_ANCHOR_EDGE = round(1.5 * LT_FRAME_RIVNUT_BODY_D)       # 20 — post steel needed inboard of the bolt line (1.5 × the Ø13.5 hole)
-DOOR_POST_X_MIN = DOOR_STILE_ANCHOR_X + DOOR_STILE_ANCHOR_EDGE               # −7.7 — the post's inboard edge must reach at least here
-DOOR_POST_X_MAX = 0                                                          # … and stop at the fixed boxes' exterior wall
+# The rest of the frame's fixings (hingepanel Sheet 19; loads: door_end_load.py). Nothing goes into the corner posts.
+# TABS: a ¼in plate on the near side wall at each cam latch, welded to the fixed left box's room face at its wall-side edge, takes
+# the latch pull into the wall in its own plane. 2× M12×75 through the wall as every other near-wall joint: a crush sleeve fills
+# the corrugation hollow and a plate backs the outside, so either wall flat will do. The bolt line is set at install, anywhere in
+# DOOR_TAB_BOLT_X_RANGE, where a flat is; lengthen the tab if the measured wall has none there.
+DOOR_TAB_T, DOOR_TAB_H = HEADER_PLATE_T, HEADER_PLATE_H   # ¼ × 4in, from the header-plate bar
+DOOR_TAB_ZS     = HP_LATCH_ZS
+DOOR_TAB_X0     = PANEL_CORNER_T - HP_FIXED_PLY_T         # 28 — box room face
+DOOR_TAB_L      = 152                                     # X28 → X180
+DOOR_TAB_BOLT_DZ = 30                                     # bolts at ± this about the latch height
+DOOR_TAB_BOLT_X  = 90                                     # as drawn
+DOOR_TAB_BOLT_X_RANGE = (62, DOOR_TAB_X0 + DOOR_TAB_L - 18)   # (62, 162)
+DOOR_TAB_WELD   = 4                                       # fillet leg, room side, ends returned
+DOOR_TAB_BACK_W, DOOR_TAB_BACK_T = 100, 8                 # outside backing plate, 100 × 100 × 8
+DOOR_TAB_PLY_NOTCH = (14, 114)                            # fixed-ply notch over each tab's weld: Yd from the wall, Z
+# TIE BOLT: the latch pulls the box ~120mm off the wall, which twists it. The closed box carries the twist to its top, where one
+# M10×50 through the header plate, beside the stile bolts' line, takes it out as a couple.
+DOOR_TIE_YD, DOOR_TIE_Z = HP_LATCH_YD, 2276
+DOOR_TIE_SPACER_N, DOOR_TIE_HEAD_N = 7, 4                 # M10 washers: across the EPDM gap (with the rivet-nut flange = the 15mm spacer) · under the head (keeps the tip off the box's room wall)
+# SILL SCREWS: #14 × 3½in self-drillers (90822A536) down through the threshold into the door sill.
+DOOR_SILL_SCREW_L, DOOR_SILL_SCREW_D, DOOR_SILL_SCREW_HEAD_D, DOOR_SILL_SCREW_HEAD_H = 88.9, 6.15, 13.2, 6.1   # datasheet
+DOOR_SILL_SCREW_DRILL_MAX = 5.3                           # thickest steel its tip drills
+DOOR_SILL_T     = 4.5                                     # container door-sill plate — ASSUMED, measure
+DOOR_SILL_SCREW_N, DOOR_SILL_SCREW_END = 6, 75            # count; first and last, in from the threshold's ends
+DOOR_SILL_SCREW_P = (DOOR_FRAME_W - 2 * DOOR_SILL_SCREW_END) / (DOOR_SILL_SCREW_N - 1)   # 436.4
+DOOR_SILL_SCREW_YDS = tuple(DOOR_FRAME_YD0 + DOOR_SILL_SCREW_END + i * DOOR_SILL_SCREW_P for i in range(DOOR_SILL_SCREW_N))
+DOOR_STILE_X    = DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2    # −27.7 — stile + threshold centerline
+DOOR_POST_X_MAX = 0                                       # the corner post must stop here: the fixed boxes start at X0
+SWUNG_HEADER_CLEARANCE_MM = round(math.hypot(SWUNG_FRAME_MIN_X + HP_EPDM_GAP, HEADER_PLATE_Z0 - LT_CAGE_TOP))   # 78 — swung drum bay → header plate, the nearest fixed part (74 in X, 27 in Z)
 DOOR_HEADER_X_MAX = HEADER_PLATE_X0 - LT_FRAME_RIVNUT_FL_T                   # −22.25 — the header's inside face must stop here or further out
 LATCH_PULL_N = 1000            # cam-latch pull, each — ASSUMED (hand-turned latch; no rating published for the 1619A74)
-assert LT_FRAME_WASHER_T + DOOR_FRAME_FACE + DOOR_FRAME_FIT + LT_FRAME_RIVNUT_SET_L + 5 <= DOOR_STILE_ANCHOR_L     # through the set nut
-assert DOOR_STILE_ANCHOR_SHANK < LT_FRAME_WASHER_T + DOOR_FRAME_FACE + DOOR_FRAME_FIT - LT_FRAME_RIVNUT_FL_T        # the plain shank stops short of the nut's thread
+assert DOOR_TAB_H / 2 - DOOR_TAB_BOLT_DZ >= 1.5 * M12_D and DOOR_TAB_X0 + DOOR_TAB_L - DOOR_TAB_BOLT_X_RANGE[1] >= 1.5 * M12_D
+assert abs(DOOR_TIE_SPACER_N * LT_FRAME_WASHER_T + LT_FRAME_RIVNUT_FL_T - HP_EPDM_GAP) <= 0.2                          # the washer stack = the closed EPDM gap
+assert LT_FRAME_ANCHOR_L - DOOR_TIE_HEAD_N * LT_FRAME_WASHER_T - HEADER_PLATE_T - HP_EPDM_GAP <= DOOR_TAB_X0 - HP_FIXED_BOX_T - 3   # tip clear of the box's room wall
+assert LT_FRAME_ANCHOR_L - DOOR_TIE_HEAD_N * LT_FRAME_WASHER_T - HEADER_PLATE_T - HP_EPDM_GAP >= LT_FRAME_RIVNUT_SET_L + 5          # … and through the set nut
+assert DOOR_TIE_Z - HEADER_PLATE_Z0 >= 1.5 * LT_FRAME_ANCHOR_D and DOOR_TIE_Z + LT_FRAME_WASHER_OD / 2 < DOOR_OPENING_H - 5          # edge distance; head below the container's header
+assert DOOR_SILL_SCREW_L - DOOR_FRAME_FACE - DOOR_SILL_T >= 10 and DOOR_SILL_T <= DOOR_SILL_SCREW_DRILL_MAX
 assert LT_FRAME_WASHER_T + HEADER_PLATE_T + LT_FRAME_RIVNUT_FL_T + LT_FRAME_RIVNUT_SET_L + 5 <= LT_FRAME_ANCHOR_L
 assert HEADER_PLATE_BOLT_Z - LT_FRAME_WASHER_OD / 2 >= PANEL_Z_TOP + 10                      # heads clear the leaf top, closed and swinging
 assert min(HEADER_PLATE_Z1 - HEADER_PLATE_BOLT_Z, HEADER_PLATE_BOLT_Z - DOOR_OPENING_H) >= 1.5 * LT_FRAME_ANCHOR_D
@@ -2731,7 +2750,7 @@ assert M12_SPLIT_T + PIVOT_ROOF_CAP_T + PIVOT_ROOF_PLUG_T <= PIVOT_FLOOR_BOLT_L 
 assert math.hypot(PIVOT_ROOF_W / 2, PIVOT_ROOF_CAP_YD[1] - PIVOT_YD) + 25 < PIVOT_X - (HP_STILE_X0 + HP_STILE_W)   # bracket inside the swinging leaf's 125mm inner radius
 assert PIVOT_X + PIVOT_ROOF_W / 2 + 5 <= FP_X_L - FP_RAIL_FLANGE / 2                                # clear of the film plane's top-left rail stub (web outer face X241)
 # fixed left box → door-frame stile: M8 bolts through the stile + a spacer sleeve across the EPDM zone into a weld nut
-# inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
+# inside the box's exterior wall (welded in before the box is closed). On the stile CL.
 HP_BOX_BOLT_D       = 8
 HP_BOX_BOLT_L       = 60     # M8×60: stile (25.4) + sleeve (15) + box wall (4) + weld nut (6.5) = 50.9, + thread past the nut
 HP_BOX_SLEEVE_OD    = 16     # spacer OD — McMaster 92871A844 18-8 SS M8 spacer, 16 OD × 15 (fits inside the HP_EPDM_W strip)
@@ -2741,18 +2760,16 @@ HP_BOX_NUT_W        = 14     # M8 square weld nut width
 HP_BOX_BOLT_YD      = DOOR_FRAME_YD0 + DOOR_FRAME_FACE / 2   # 40.4 — stile CL
 HP_BOX_BOLT_P       = 300
 HP_BOX_BOLT_ZS      = tuple(z for z in range(HP_BOX_BOLT_P * 3 // 2, PANEL_Z_TOP, HP_BOX_BOLT_P)
-                            if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the anchors + the strike doublers
+                            if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the strike doublers + tabs
 assert HP_BOX_BOLT_L >= DOOR_FRAME_DEPTH + HP_BOX_SLEEVE_L + HP_FIXED_BOX_T + HP_BOX_NUT_H
 assert HP_BOX_BOLT_YD + HP_BOX_NUT_W / 2 < C_WID - HP_FAR_BOX_YD0 - HP_FIXED_BOX_T - 5       # weld nuts clear the far box's swing-side web
 assert HP_BOX_BOLT_YD + HP_BOX_SLEEVE_OD / 2 <= DOOR_FRAME_YD0 + HP_EPDM_W                   # sleeves stay inside the EPDM strip
-assert all(abs(z - a) > 50 for z in HP_BOX_BOLT_ZS for a in DOOR_STILE_ANCHOR_ZS)            # box bolts miss the sideways anchors inside the stile
-# Transport-stay PANEL end: a weld-on D-ring (McMaster 3028T31, the IBC-frame ibcf-dring) on the exterior (X0) face of each
-# near bay beam, base horizontal along Yd so the ring folds flat down by gravity; the turnbuckle HOOK end takes it.
-LT_STAY_RING_YD     = 300      # ring base CL (Yd) — inboard along the beam so the folded ring clears the fixed left box
+LT_STAY_PANEL_YD    = 300      # panel eye CL (Yd) on the near bay top + bottom beams — inboard along the beam, clear of the fixed left box through the swing
 LT_STAY_EP_CLR      = 30       # wall-anchor plate edge → the EP plywood backboard (mm)
 EP_PLY_MARGIN       = 12       # EP plywood backboard overhang past the electrical column each side (mm)
-LT_STAY_ANCHOR_X    = EP_X - EP_PLY_MARGIN - LT_STAY_EP_CLR - LT_STAY_PLATE_HW   # 1712 — wall-anchor plate CL (X from the door-end frame): as far toward the panel's swung hook as the EP backboard allows
-LT_STAY_RING_BASE_L = 50.8     # 2in base (along Yd)
+LT_STAY_ANCHOR_X    = EP_X - EP_PLY_MARGIN - LT_STAY_EP_CLR - LT_STAY_PLATE_HW   # 1712 — wall-anchor plate CL (X from the door-end frame): as far toward the panel's swung eye as the EP backboard allows
+# Weld-on D-ring, McMaster 3028T31 (the IBC tote-strap rings, ibcf-dring)
+LT_STAY_RING_BASE_L = 50.8     # 2in base
 LT_STAY_RING_BASE_W = 23.8     # 15/16in base width
 LT_STAY_RING_ROD    = 9.525    # 3/8in rod
 LT_STAY_RING_W      = 84.1     # 3-5/16in ring width overall
@@ -2785,9 +2802,8 @@ def ibc_endwall_ring_x(ring_yd):
     """X of the end-wall D-ring's mounting face: the inside plate's face where it is plated, else the wall."""
     return C_LEN - (IBC_ENDWALL_PLATE_T if ring_yd in IBC_ENDWALL_PLATED_YDS else 0)
 LT_STAY_RING_CORNER_R = 5      # D-ring rod-centerline radius at the two straight-leg corners (scaled from the McMaster drawing)
-LT_STAY_RING_WLL_KN = round(DRING_3028T31_WLL_LB * 4.44822 / 1000, 1)   # 8.9 kN — McMaster 3028T31 weight capacity
-LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the ring is centered on the tube by eye
-assert LT_STAY_RING_YD - LT_STAY_RING_W / 2 > HP_FIXED_BOX_YD1 + 50   # the folded ring clears the fixed left box with margin
+LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the eye is centered on the tube by eye
+assert LT_STAY_PANEL_YD - LT_STAY_EYE_W / 2 > HP_FIXED_BOX_YD1 + 50   # the panel eye clears the fixed left box with margin
 LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)
 LT_BAY_EDGE_L_T     = 3      # bay side-wall edge L-angle thickness
 LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis

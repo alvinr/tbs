@@ -81,19 +81,20 @@ from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FAC
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
 from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FRAME_STILE_L, DOOR_OPENING_H, DOOR_OPENING_W, DOOR_REVEAL,
-                           DOOR_STILE_ANCHOR_ZS, DOOR_STILE_ANCHOR_L, DOOR_STILE_ANCHOR_X, HEADER_PLATE_T, HEADER_PLATE_H, HEADER_PLATE_Z0,
+                           DOOR_HINGE_X, DOOR_STILE_X, DOOR_SILL_SCREW_L, DOOR_SILL_SCREW_D, DOOR_SILL_SCREW_HEAD_D, DOOR_SILL_SCREW_HEAD_H, DOOR_SILL_SCREW_YDS,
+                           DOOR_TAB_T, DOOR_TAB_H, DOOR_TAB_ZS, DOOR_TAB_X0, DOOR_TAB_L, DOOR_TAB_BOLT_DZ, DOOR_TAB_BOLT_X, DOOR_TAB_BACK_W, DOOR_TAB_BACK_T, DOOR_TAB_PLY_NOTCH,
+                           DOOR_TIE_YD, DOOR_TIE_Z, DOOR_TIE_SPACER_N, DOOR_TIE_HEAD_N, HEADER_PLATE_T, HEADER_PLATE_H, HEADER_PLATE_Z0,
                            HEADER_PLATE_X0, HEADER_PLATE_BOLT_Z, HEADER_PLATE_BOLT_YDS, LT_FRAME_ANCHOR_L, LT_FRAME_ANCHOR_D,
                            LT_FRAME_WASHER_OD, LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D, LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D,
                            LT_FRAME_RIVNUT_SET_L)
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
-from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
+from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_PANEL_YD
 
-# Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
+# Cargo-door hinge X (DOOR_HINGE_X: vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
 # this hinge so a Dynamic-Component RotZ swings it open/closed.
-DOOR_HINGE_X = -85
 PANEL_FLOOR_GAP_SIDE = PANEL_FLOOR_GAP_SIDE   # 282 — corner-zone stepped bottom (clears the bare walkway cantilever legs; hingepanel Sheet 15)
 from tbs_constants import APRON_FIX_W   # far-pivot fixed-stub width (Yd): no pull-out strip there (would foul the Ø89 pivot post)
 YD_L, YD_R = ov.PANEL_CORNER_YD_L, ov.PANEL_CORNER_YD_R   # 653, 1709 step lines
@@ -160,7 +161,7 @@ def _rot_pt(x, y, deg):
     return PIVOT_X + (x - PIVOT_X) * c - (y - PIVOT_YD) * s, PIVOT_YD + (x - PIVOT_X) * s + (y - PIVOT_YD) * c
 
 
-SOCKET = _rot_pt(LOCK_BOLT[0], LOCK_BOLT[1], LOCK)  # transport position of the frame hook (1814, 994)
+SOCKET = _rot_pt(LOCK_BOLT[0], LOCK_BOLT[1], LOCK)  # transport position of the free-edge stile (1814, 994)
 
 TAGS = ["Context", "Door Frame", "Pivot Axle",
         "Processing Tray", "Walkways", "Film Plane Rails",
@@ -304,19 +305,10 @@ def door_frame(include_seal=True):
             ruby_cylinder("Door Frame header rivet nut M10", HEADER_PLATE_X0 - LT_FRAME_RIVNUT_FL_T - LT_FRAME_RIVNUT_SET_L, yb, zb,
                           LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, axis="x", color=brass),
         ]
-    # stile → corner post: M10×75 sideways through the stile, heads inside the doorway, into rivet nuts in the reveal face
-    xa, L = DOOR_STILE_ANCHOR_X, DOOR_STILE_ANCHOR_L
-    for za in DOOR_STILE_ANCHOR_ZS:
-        for tag, yf, sg in (("near", y0 + FW, 1), ("far", y1 - FW, -1)):       # yf = stile inner face; the bolt runs from it toward −sg Yd
-            yh = yf + sg * LT_FRAME_WASHER_T
-            yr = DOOR_REVEAL if sg > 0 else C_WID - DOOR_REVEAL
-            parts += [
-                draw.ruby_bolt(f"Door Frame stile anchor M10 {tag}", xa, min(yh, yh - sg * L), za, L, radius=d / 2, axis="y", color=dark,
-                               head="far" if sg > 0 else "base", nut=None),
-                ruby_cylinder(f"Door Frame stile anchor washer M10 {tag}", xa, min(yf, yh), za, LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, axis="y", color=zinc),
-                ruby_cylinder(f"Door Frame stile rivet nut M10 {tag}", xa, min(yr, yr - sg * LT_FRAME_RIVNUT_SET_L), za,
-                              LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, axis="y", color=brass),
-            ]
+    # threshold → container door sill: self-drilling screws straight down
+    for yb in DOOR_SILL_SCREW_YDS:
+        parts += [ruby_cylinder("Door Frame sill screw #14", DOOR_STILE_X, yb, FW - DOOR_SILL_SCREW_L, DOOR_SILL_SCREW_D / 2, DOOR_SILL_SCREW_L, axis="z", n=8, color=dark),
+                  ruby_cylinder("Door Frame sill screw #14 head", DOOR_STILE_X, yb, FW, DOOR_SILL_SCREW_HEAD_D / 2, DOOR_SILL_SCREW_HEAD_H, axis="z", n=12, color=dark)]
 
     # ── Interface 2: drum-housing surround → frame EPDM ring (built by
     # housing_surround_seal()). It is bonded to the housing, so the transport
@@ -850,14 +842,33 @@ def near_leaf(seals=True):
         box.append(ruby_cylinder("Box→frame bolt M8", DOOR_FRAME_X0, HP_BOX_BOLT_YD, bz, HP_BOX_BOLT_D / 2, HP_BOX_BOLT_L, axis="x", n=8, color="#40444A"))
         box.append(ruby_cylinder("Box→frame spacer sleeve", -HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, bz, HP_BOX_SLEEVE_OD / 2, HP_BOX_SLEEVE_L, axis="x", n=12, color=C_STEEL))
         box.append(ruby_box("Box→frame weld nut M8", FWT, HP_BOX_BOLT_YD - HP_BOX_NUT_W / 2, bz - HP_BOX_NUT_W / 2, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_NUT_W, color="#40444A"))
+    # header plate → box: the tie bolt that takes the box's twist, its washer stack standing in for the spacer sleeve
+    d, wt = LT_FRAME_ANCHOR_D, LT_FRAME_WASHER_T
+    xt = HEADER_PLATE_X0 - DOOR_TIE_HEAD_N * wt                       # bolt head's bearing face
+    box += [draw.ruby_bolt("Box tie bolt M10", xt, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_ANCHOR_L, radius=d / 2, axis="x", color="#40444A", head="base", nut=None),
+            ruby_cylinder("Box tie bolt washers M10 (head)", xt, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_WASHER_OD / 2, DOOR_TIE_HEAD_N * wt, axis="x", color="#9AA0A8"),
+            ruby_cylinder("Box tie bolt washers M10 (spacer)", -HP_EPDM_GAP, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_WASHER_OD / 2, DOOR_TIE_SPACER_N * wt, axis="x", color="#9AA0A8"),
+            ruby_cylinder("Box tie bolt rivet nut M10", FWT, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L - FWT, axis="x", color="#C08040")]
+    # wall TABS at the latch heights: welded to the box's room face at its wall edge, 2× M12 through the near side wall
+    for lz in DOOR_TAB_ZS:
+        zt, xb = lz - DOOR_TAB_H / 2, DOOR_TAB_BOLT_X
+        box += [ruby_box("Fixed left box wall tab (¼in)", DOOR_TAB_X0, 0, zt, DOOR_TAB_L, DOOR_TAB_T, DOOR_TAB_H, color=C_STEEL),
+                ruby_box("Fixed left box wall tab OUTSIDE plate", xb - DOOR_TAB_BACK_W / 2, -WALL_T - DOOR_TAB_BACK_T, lz - DOOR_TAB_BACK_W / 2, DOOR_TAB_BACK_W, DOOR_TAB_BACK_T, DOOR_TAB_BACK_W, color=C_STEEL)]
+        for dz in (-DOOR_TAB_BOLT_DZ, DOOR_TAB_BOLT_DZ):
+            box.append(draw.ruby_bolt("Fixed left box wall tab bolt M12", xb, -WALL_T - DOOR_TAB_BACK_T, lz + dz, WALL_T + DOOR_TAB_BACK_T + DOOR_TAB_T,
+                                      radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
     # cam-latch STRIKE DOUBLERS under the interior flange at the 2 latch heights — the cam bears on them
     for lz in HP_LATCH_ZS:
         box.append(ruby_box("Cam-latch strike doubler", PLY_X0 - FWT - HP_LATCH_STRIKE_T, HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H // 2,
                             HP_LATCH_STRIKE_T, CUT - FWT - (HP_LATCH_YD - HP_LATCH_STRIKE_IN), HP_LATCH_H, color="#8890A0"))
+    # 12mm ply with a 45° chamfered inboard edge (Yd CUT) — the swing panel butts + the cut EPDM seals it. One sheet, notched at
+    # its wall edge over each tab's weld (drawn as bands).
+    ny, nz = DOOR_TAB_PLY_NOTCH
+    zc = [z0] + [q for lz in DOOR_TAB_ZS for q in (lz - nz / 2, lz + nz / 2)] + [z1]
+    for k, (za, zb) in enumerate(zip(zc, zc[1:])):
+        y = ny if k % 2 else 0
+        box.append(draw.ruby_prism(f"Fixed left ply (Yd0-{CUT:g})", [(PLY_X0, y), (PLY_X0, CUT), (PANEL_CORNER_T, CUT - CHAM), (PANEL_CORNER_T, y)], za, zb - za, color="#C8A060", alpha=1.0))
     box += [
-        # 12mm ply with a 45° chamfered inboard edge (Yd CUT) — the swing panel butts + the cut EPDM seals it.
-        draw.ruby_prism(f"Fixed left ply (Yd0-{CUT:g})", [(PLY_X0, 0), (PLY_X0, CUT), (40, CUT - CHAM), (40, 0)],
-                      z0, z1 - z0, color="#C8A060", alpha=1.0),
         ruby_box("EPDM cut seal (fixed-swing joint)", 0, CUT, z0, 40, HP_CUT_SEAL_W, z1 - z0, color=C_GASKT),
     ]
     # perimeter EPDM + lip cleat: overview/construction draw their own (light_seal, panel_pivot)
@@ -968,30 +979,22 @@ def drum_frame():
 STILE_RHS = 50.8                                    # 2×2×0.120in free-edge stile (report §5.2)
 
 
-def stay_ring(z, name="Transport D-ring 3028T31"):
-    """Weld-on D-ring (McMaster 3028T31) on the exterior (X0) face of a near bay beam, base horizontal along Yd,
-    ring folded flat DOWN against the face by gravity (closed pose). Hingepanel Sheets 17/18."""
-    from tbs_constants import LT_STAY_RING_BASE_H
-    from tbs_drawing import d_ring_path
-    y, r = LT_STAY_RING_YD, LT_STAY_RING_ROD
-    xr = -LT_STAY_RING_BASE_H / 2                             # ring plane: the straight leg runs through the clip's middle
-    cl = d_ring_path(0.0, n_arc=12)                           # the bought ring's rod centerline (u along Yd, v down from the leg)
-    pts = [(xr, y + u, z - v) for u, v in cl]
-    p = [ruby_box(f"{name} clip", -LT_STAY_RING_BASE_H, y - LT_STAY_RING_BASE_L / 2, z - LT_STAY_RING_BASE_W / 2,
-                  LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, color=C_STEEL)]
-    p += [draw.ruby_pipe(f"{name} rod", a, b, r / 2, color=C_STEEL, n=10) for a, b in zip(pts, pts[1:])]
-    p.append(draw.ruby_pipe(f"{name} straight leg", pts[-1], pts[0], r / 2, color=C_STEEL, n=10))
-    return '\n'.join(p)
+def panel_eye(z):
+    """Transport-stay PANEL eye: the same ⅜in 304 eye as the wall anchors', welded edge-on to the exterior (X0) face of a near bay
+    beam, horizontal, pointing outboard at LT_STAY_PANEL_YD (hingepanel Sheets 17/18). Fixed, so the pinned jaw pushes as well as pulls."""
+    y, rad, tip = LT_STAY_PANEL_YD, EYE_W / 2, EYE_L - EYE_W / 2
+    arc = [(-tip - rad * math.sin(math.radians(a)), y + rad * math.cos(math.radians(a))) for a in range(0, 181, 15)]
+    return draw.ruby_prism("Transport eye (304)", [(0, y - rad), (0, y + rad)] + arc, z - EYE_T / 2, EYE_T, color=C_STEEL, holes=[(-EYE_PIN, y, EYE_HOLE / 2)])
 
 
 def frame_hooks():
     """The swinging leaf's free-edge (swing-cut) vertical STILE (2×2×0.120in RHS) + the two transport-stay
-    D-RINGS welded to the exterior face of the near bay top + bottom beams (report §5.2, hingepanel Sheets 17/18).
+    EYES welded to the exterior face of the near bay top + bottom beams (report §5.2, hingepanel Sheets 17/18).
     Swing DC child → moves with the leaf, visible in both states."""
     _, by = LOCK_BOLT                                # by = stile centre Yd (at the swing cut)
     p = [ruby_box("Leaf free-edge stile (2×2×0.120 RHS)", 0, by - STILE_RHS / 2, PANEL_FLOOR_GAP_SIDE,
                   STILE_RHS, STILE_RHS, PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE, color=C_STEEL)]
-    p += [stay_ring(z) for z in STAY_Z]
+    p += [panel_eye(z) for z in STAY_Z]
     return '\n'.join(p)
 
 
@@ -1002,12 +1005,12 @@ from tbs_constants import (LT_STAY_PLATE_HW as PLATE_HW, LT_STAY_PLATE_T as PLAT
                            LT_STAY_BOLT_OFF as BOLT_OFF, LT_STAY_BOLT_D as BOLT_D,
                            LT_STAY_EYE_T as EYE_T, LT_STAY_EYE_W as EYE_W, LT_STAY_EYE_HOLE as EYE_HOLE,
                            LT_STAY_EYE_PIN as EYE_PIN, LT_STAY_EYE_L as EYE_L)
-# Wall-anchor X: inboard of the hook's transport X, but CLAMPED so the plate right edge
-# clears the electrical panel (EP) on the same pinhole wall — the relocated top stay
-# (hooks on the perimeter stile) would otherwise overlap the EP left edge by a few mm.
-# The panel end is a D-ring + hook, which self-aligns to the resulting plan angle. Shared by stay_rods().
+# Wall-anchor X: inboard of the stile's transport X, but CLAMPED so the plate right edge
+# clears the electrical panel (EP) on the same pinhole wall — the top stay's
+# plate would otherwise overlap the EP left edge by a few mm.
+# Both ends pin, so the stay takes up the resulting plan angle. Shared by stay_rods().
 from tbs_constants import LT_STAY_ANCHOR_X
-ANCHOR_X = min(SOCKET[0], LT_STAY_ANCHOR_X)                # the EP clamp governs (the swung hook X is further toward the panel)
+ANCHOR_X = min(SOCKET[0], LT_STAY_ANCHOR_X)                # the EP clamp governs (the swung stile X is further toward the panel)
 assert ANCHOR_X == LT_STAY_ANCHOR_X, "wall-anchor X no longer set by the EP clamp — update LT_STAY_ANCHOR_X"
 
 
@@ -1041,10 +1044,10 @@ def wall_anchors():
 
 
 # Transport STAY RODS — the 3/4in jaw-jaw turnbuckle stays (top + bottom), drawn in the
-# TRANSPORT (swung) pose: a straight rod from each frame hook (at SOCKET) down to its wall-
+# TRANSPORT (swung) pose: a straight rod from each panel eye to its wall-
 # anchor eye, with a turnbuckle barrel mid-span. Built here in transport (axis-aligned along
 # Yd) coords; generate_ruby adds it as a Panel-Swing DC CHILD with a -LOCK° pre-rotation so
-# the parent's +LOCK°·swing cancels it at swing=1 (rod meets hook + eye exactly), and HIDES
+# the parent's +LOCK°·swing cancels it at swing=1 (rod meets both eyes exactly), and HIDES
 # it until swung — the stays are engaged AFTER the swing and removed before the swing-back.
 ROD_R, TURN_R = 9.5, 14                               # Ø19 (3/4in) jaw threads, ~Ø28 turnbuckle body (1-1/8in hex)
 
@@ -1070,40 +1073,36 @@ def _ruby_rod(name, p0, p1, radius, color, alpha=1.0, n=16):
 
 
 def stay_geometry():
-    """Per stay (bottom, top): the wall-eye pin E, the D-ring hinge B (transport pose), the hook bearing point H on the
-    ring pulled out along the stay, and the pin-to-hook span. The ring self-aligns to the stay line."""
-    out = []
+    """Per stay (bottom, top): the wall-eye pin E and the panel-eye pin H (transport pose), and the pin-to-pin span L."""
     ex, ey = ANCHOR_X, PLATE_T + EYE_PIN                       # wall-eye pin (anchor X clamped clear of the EP)
-    bx, by = _rot_pt(0, LT_STAY_RING_YD, LOCK)                # ring hinge on the beam's exterior face, transport pose
-    reach = LT_STAY_RING_H - LT_STAY_RING_ROD                 # hinge → the far rod the hook bears on
-    for zr, ze in zip(STAY_Z, LT_STAY_ANCHOR_Z):
-        d = (ex - bx, ey - by, ze - zr)
-        n = math.sqrt(sum(c * c for c in d))
-        u = tuple(c / n for c in d)
-        hk = (bx + u[0] * reach, by + u[1] * reach, zr + u[2] * reach)
-        out.append(dict(E=(ex, ey, ze), B=(bx, by, zr), H=hk, L=n - reach,
-                        plan_deg=math.degrees(math.atan2(d[1], d[0])), slope_deg=math.degrees(math.asin(u[2]))))
-    return out
+    hx, hy = _rot_pt(-EYE_PIN, LT_STAY_PANEL_YD, LOCK)
+    return [dict(E=(ex, ey, ze), H=(hx, hy, zp), L=math.dist((ex, ey, ze), (hx, hy, zp))) for zp, ze in zip(STAY_Z, LT_STAY_ANCHOR_Z)]
 
 
 def stay_rods():
-    """The 3/4in hook-jaw turnbuckle stays in the TRANSPORT pose: LH jaw on the wall eye, RH hook on the panel D-ring
-    (drawn pulled out along the stay)."""
+    """The 3/4in jaw-jaw turnbuckle stays in the TRANSPORT pose: LH jaw on the wall eye, RH jaw on the panel eye."""
     cR, cT = "#8A8A92", "#6A6A72"                     # rod / turnbuckle barrel
     TURN_L = 362                                       # 2996T533 body, 14-1/4in
+    JAW, EAR_T, EAR_R = 49, 12.7, 17.5                 # jaw across its ears (1.938in), ear thickness, reach + half-width
+    PIN_R, PIN_L = 7.9, 61                             # 5/8in clevis pin
     p = []
     for g in stay_geometry():
-        (ex, ey, ze), (bx, by, zr), H, L = g["E"], g["B"], g["H"], g["L"]
-        u = tuple((H[k] - g["E"][k]) / L for k in range(3))
+        (ex, ey, ze), (hx, hy, zp), L = g["E"], g["H"], g["L"]
+        u = tuple((g["H"][k] - g["E"][k]) / L for k in range(3))
         pt = lambda t: tuple(g["E"][k] + u[k] * t for k in range(3))
         b0 = (L - TURN_L) / 2                          # body centered between the two ends
         p += [
-            ruby_box("Stay clevis (eye end)", ex - 12, ey - 12, ze - 12, 24, 24, 24, color=C_STEEL),
-            _ruby_rod("Stay rod (eye side)", pt(0), pt(b0), ROD_R, cR),
+            _ruby_rod("Stay rod (wall side)", pt(EYE_L), pt(b0), ROD_R, cR),
             _ruby_rod("Turnbuckle barrel", pt(b0), pt(b0 + TURN_L), TURN_R, cT),
-            _ruby_rod("Stay rod (hook side)", pt(b0 + TURN_L), H, ROD_R, cR),
-            _ruby_rod("Stay D-ring (pulled out)", (bx, by, zr), H, LT_STAY_RING_ROD / 2, C_STEEL),
+            _ruby_rod("Stay rod (panel side)", pt(b0 + TURN_L), pt(L - EYE_L), ROD_R, cR),
         ]
+        for end, (x, y, z), sg in (("wall", g["E"], 1), ("panel", g["H"], -1)):
+            for zz in (z - JAW / 2, z + JAW / 2 - EAR_T):       # the two ears, above and below the eye, + the pin
+                a, b = (x - sg * u[0] * EAR_R, y - sg * u[1] * EAR_R), (x + sg * u[0] * EYE_L, y + sg * u[1] * EYE_L)
+                n = (-u[1] * EAR_R, u[0] * EAR_R)
+                p.append(draw.ruby_prism(f"Stay clevis ear ({end} end)", [(a[0] - n[0], a[1] - n[1]), (b[0] - n[0], b[1] - n[1]), (b[0] + n[0], b[1] + n[1]), (a[0] + n[0], a[1] + n[1])],
+                                         zz, EAR_T, color=C_STEEL))
+            p.append(ruby_cylinder(f"Stay clevis pin ({end} end)", x, y, z - PIN_L / 2, PIN_R, PIN_L, axis="z", color=C_VALVE))
     return '\n'.join(p)
 
 
@@ -1634,7 +1633,7 @@ def panel_pivot():
     parts.append(near_leaf(seals=False))
     parts.append(fan_b_mount_panel(0.6))   # shared builder (same swinging panel lighttrap swings)
     # Transport-lock support brackets (top + bottom): the near-wall stay anchors
-    # (sandwiched inside/outside plates + eye + 4× M16) and the frame-side stay hooks.
+    # (sandwiched inside/outside plates + eye + 4× M16) and the frame-side stay eyes.
     # The stay ROD/turnbuckle itself is left out — only the permanent brackets are shown.
     parts.append(wall_anchors())
     parts.append(frame_hooks())
@@ -1684,7 +1683,7 @@ def generate_ruby():
 
     # Moving assembly → the Panel Swing DC. Everything that swings lives here: the SPLIT
     # panel (trimmed to PANEL_CUT..PIVOT, the full-width seals erased below) + bay +
-    # housing + drum cage + Fan B + the moving hub + stay hooks.
+    # housing + drum cage + Fan B + the moving hub + stay eyes.
     dc_body = '\n'.join([
         hinge_panel(),
         # Fan B corner: 18mm PLYWOOD mount band (leaf bottom up to PANEL_FAN_BAND_Z); the HDPE corner skins sit above it.
@@ -1798,7 +1797,7 @@ lw_inst.set_attribute("dynamic_attributes", "_hidden_formula", "PanelSwing!swing
 # ── Transport stay rods — a CHILD DC component inside the swing def: SHOWN only when the
 #    panel is swung open (the turnbuckle stays are engaged AFTER the swing). Built in
 #    TRANSPORT (swung) coords, then added with a -LOCK° pre-rotation about the pivot so the
-#    parent's +LOCK°·swing cancels it at swing=1 → the rod lands exactly on the frame hook
+#    parent's +LOCK°·swing cancels it at swing=1 → the rod lands exactly on the panel eye
 #    (which also swings to SOCKET) and the static wall-anchor eye. A child, so its
 #    `_hidden_formula` (ancestor ref PanelSwing!swing) re-evaluates as the panel animates. ──
 sr_defn = model.definitions.add("Transport Stay Rods")

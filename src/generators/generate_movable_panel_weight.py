@@ -196,8 +196,8 @@ def _post_ends(loads):
 
 
 def transport_cases(sm):
-    """Panel swung and stayed on the road: gravity plus one CTU Code acceleration at a time. The stays lie along Yd and only
-    pull (toward the near wall), so they take the torque about the pivot only where it would swing the panel further in."""
+    """Panel swung and stayed on the road: gravity plus one CTU Code acceleration at a time. The stays lie along Yd, pinned at
+    both ends, so they take the torque about the pivot either way: pulling (−Yd) or pushing (+Yd)."""
     zb = _bush_z()
     a = math.radians(k.SWING_LOCK_DEG)
     ox, oy = sm["cg"]
@@ -211,7 +211,7 @@ def transport_cases(sm):
             f = {"x": 0.0, "yd": 0.0}
             f[ax] = sgn * g * W
             torque = cg["x"] * f["yd"] - cg["yd"] * f["x"]
-            stay = -max(torque, 0.0) / (k.LT_STAY_ANCHOR_X - k.PIVOT_X)
+            stay = -torque / (k.LT_STAY_ANCHOR_X - k.PIVOT_X)
             loads = {}
             for u in ("x", "yd"):
                 fs = stay if u == "yd" else 0.0
@@ -257,8 +257,8 @@ def table_md():
             f"{sm['roof_v_kn']:.1f} kN of shear and the floor moment is negligible.",
             "",
             f"**Road loads.** Swung and stayed, the panel is checked with the [CTU Code]({CTU_URL}) road accelerations, "
-            f"{ROAD_G['x']:g} g along the container and {ROAD_G['yd']:g} g across it, one at a time with gravity; the stays are "
-            f"credited only where the load puts them in tension. The post pulls the roof bracket with up to "
+            f"{ROAD_G['x']:g} g along the container and {ROAD_G['yd']:g} g across it, one at a time with gravity; the stays "
+            f"push or pull as each load needs. The post pulls the roof bracket with up to "
             f"**{worst['roof_v'] / 1e3:.1f} kN** ({abs(worst['roof']['yd']) / 1e3:.1f} kN away from the far wall, "
             f"{abs(worst['roof']['x']) / 1e3:.1f} kN along it), so each of its {n} M10 carries {t:.1f} kN of tension and "
             f"{v:.1f} kN of shear (M10 Gr.8.8 proof load {M10_PROOF_KN:.1f} kN). The assumed {k.CONTAINER_TOP_RAIL_T}mm rail wall is the "

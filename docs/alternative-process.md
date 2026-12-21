@@ -627,10 +627,10 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.13 — Tug the **drum** both ways: it must not move.
 - [ ] A4.3.14 — Release both **1619A74 cam latches** on the panel.
 - [ ] A4.3.15 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A4.3.16 — Control its momentum at the stop.
-- [ ] A4.3.17 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A4.3.18 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A4.3.19 — Tension the top **turnbuckle**.
+- [ ] A4.3.16 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] A4.3.17 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] A4.3.18 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] A4.3.19 — Turn the top **turnbuckle** until the slack is out of both pins.
 - [ ] A4.3.20 — Carry the muslin out through the door opening, wearing gloves. ◆
 - [ ] A4.3.21 — Hang it to dry, horizontal if possible (poles or a rope line).
 - [ ] A4.3.22 — Hang it where no one will brush against it. ◆
@@ -755,10 +755,10 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.25 — Stow both **strips** strapped inside.
 - [ ] A5.5.26 — Release both **1619A74 cam latches** on the panel.
 - [ ] A5.5.27 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A5.5.28 — Control its momentum at the stop.
-- [ ] A5.5.29 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A5.5.30 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.31 — Tension the top **turnbuckle**.
+- [ ] A5.5.28 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] A5.5.29 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] A5.5.30 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] A5.5.31 — Turn the top **turnbuckle** until the slack is out of both pins.
 - [ ] A5.5.32 — Tighten both **jam nuts** on the top turnbuckle.
 - [ ] A5.5.33 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
 - [ ] A5.5.34 — Set it on its ply base on the near-walkway wide section.
@@ -769,9 +769,9 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.39 — Set the two **end chocks** on the deck at each end of the stack.
 - [ ] A5.5.40 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
 - [ ] A5.5.41 — Take down the **shade canopy** and carry it in.
-- [ ] A5.5.42 — Hook the bottom **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] A5.5.43 — Pin the jaw end to the bottom wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.44 — Tension the bottom **turnbuckle**.
+- [ ] A5.5.42 — Pin the bottom **stay** to the bottom wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] A5.5.43 — Turn the **turnbuckle** until the other jaw lines up with the bottom panel eye, then pin it: spacer washers, cotter in.
+- [ ] A5.5.44 — Turn the bottom **turnbuckle** until the slack is out of both pins.
 - [ ] A5.5.45 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] A5.5.46 — Close and latch the **cargo doors**.
 - [ ] A5.5.47 — Switch off all circuits except the safelight standby.

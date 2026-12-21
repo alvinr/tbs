@@ -324,7 +324,7 @@ FASTENERS = [
     ("WF6", "Crush sleeve in the corrugation, every wall bolt (WF1–WF3)", f"Ø{k.WALL_SLEEVE_OD}/Ø{k.WALL_SLEEVE_ID} DOM steel tube × {k.WALL_SLEEVE_L} mm, cut to measured depth",
      "1020 DOM", f"{WF1_BOLTS + WF2_BOLTS + k.WF3_WALL_BOLTS}", "—", "—", "—"),
     ("WF4a", "Floor-anchor sub-plate → sill + cross-members (§5.2)", "#14×3½″ hex-washer-head self-driller",
-     "zinc steel", "container-dependent (~20)", "driven to seat (no torque spec)", "bonded washer", "thread-forming (self-locking)"),
+     "410 stainless", "container-dependent (~20)", "driven to seat (no torque spec)", "bonded washer", "thread-forming (self-locking)"),
     ("WF4b", "Floor-leg foot plate → sub-plate (tapped boss)", "M12×30 into tapped boss (tip into a floor-ply relief hole)",
      "Gr.8.8 zinc", "4/foot × 5 = 20", "snug + locker", "split-lock under head", "thread-locker (tapped boss)"),
     ("WF5", "Grating hold-down clip → bracket arm / long beam (closed tube)",

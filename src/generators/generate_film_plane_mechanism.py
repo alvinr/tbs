@@ -2101,17 +2101,28 @@ def sheet_e8():
     leader(axA, cx - 38, C_WID - fl_t + 2, PIVOT_X + PIVOT_POST_OD / 2 + 4, 2316, f"M12 bolts CLEAR\nthe Ø{PIVOT_POST_OD} post", ha="left", fs=5, color=OUT, font=FONT)
     axA.text(230, 2426, "VIEW A — PLAN (looking down, rear-left corner)", fontsize=7, ha="center", fontweight="bold", color=ANNO, **FONT)
 
-    # ── VIEW B — SECTION (Yd–Z at the rail plane) — BROKEN: TOP (TL↔roof mount) + BOTTOM (BL↔floor mount) ──
+    # ── VIEW B — SECTION (Yd–Z at the rail plane) — BROKEN: TOP (TL↔roof bracket + container top side rail) + BOTTOM (BL↔floor mount) ──
+    from tbs_constants import (PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_CAP_YD, PIVOT_ROOF_EAR_YD0, PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_Z1,
+                               CONTAINER_TOP_RAIL, TOP_RAIL_YD0, TOP_RAIL_Z0)
+
     def _sec(ax, zlo, zhi, botf, tag, mnt_z0, mnt_z1, mnt_lbl, edge_z, edge_lbl, clr_a, clr_b):
         ax.set_facecolor(BG); ax.axis("off"); ax.set_aspect("equal")
         ax.set_xlim(2150, 2436); ax.set_ylim(zlo, zhi)
         ax.add_patch(Rectangle((C_WID, zlo), WALL_T, zhi - zlo, fc="#EAEAEE", ec=OUT, lw=0.8, zorder=2))
-        ax.add_patch(Rectangle((PIVOT_YD - PIVOT_POST_OD / 2, zlo), PIVOT_POST_OD, zhi - zlo, fc="none", ec=C_POST, lw=1.0, ls=(0, (4, 3)), zorder=3))
+        top = edge_lbl == "CEILING"
+        ax.add_patch(Rectangle((PIVOT_YD - PIVOT_POST_OD / 2, zlo), PIVOT_POST_OD, (mnt_z0 if top else zhi) - zlo, fc="none", ec=C_POST, lw=1.0, ls=(0, (4, 3)), zorder=3))
         ax.text(PIVOT_YD, (zlo + botf) / 2, f"{fmt_dia(round(PIVOT_POST_OD))} post\n(behind, X{PIVOT_X})", fontsize=4.8, ha="center", va="center", color=DIM, **FONT, zorder=6)
-        ax.add_patch(Rectangle((PIVOT_YD - PIVOT_PLATE_D / 2, mnt_z0), PIVOT_PLATE_D, mnt_z1 - mnt_z0, fc=C_MNT, ec=OUT, lw=0.8, zorder=4))
+        if top:                                                                   # roof bracket (behind the rail) + the assumed container rail it bolts to
+            y0, y1 = PIVOT_ROOF_CAP_YD
+            for y, z, w, h in ((y0, mnt_z0, y1 - y0, mnt_z1 - mnt_z0), (PIVOT_ROOF_EAR_YD0, mnt_z1, PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_Z1 - mnt_z1)):
+                ax.add_patch(Rectangle((y, z), w, h, fc="none", ec=OUT, lw=0.8, ls=(0, (3, 2)), zorder=7))
+            ax.add_patch(Rectangle((TOP_RAIL_YD0, TOP_RAIL_Z0), CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL, fc="none", ec=ANNO, lw=1.0, ls=(0, (4, 2)), zorder=9))
+            leader(ax, TOP_RAIL_YD0, C_HGT - 8, 2296, C_HGT + 9, "container TOP SIDE RAIL (assumed — measure)", ha="right", fs=5.0, color=ANNO, font=FONT)
+        else:
+            ax.add_patch(Rectangle((PIVOT_YD - PIVOT_PLATE_D / 2, mnt_z0), PIVOT_PLATE_D, mnt_z1 - mnt_z0, fc=C_MNT, ec=OUT, lw=0.8, zorder=4))
         if edge_lbl == "FLOOR":                                                   # left floor-anchor sub-plate under it
             ax.add_patch(Rectangle((2150, 0), C_WID - FLOOR_SUBPLATE_WALL_GAP - 2150, FLOOR_PLATE_T, fc=C_MNT, ec=OUT, lw=0.6, hatch="////", zorder=4))
-        ax.text(PIVOT_YD - 30, (mnt_z0 + mnt_z1) / 2 + (14 if edge_lbl == "FLOOR" else -14), mnt_lbl, fontsize=5.0, ha="center", va="center", color=DIM, **FONT, zorder=6)
+        ax.text(PIVOT_YD - 30, PIVOT_ROOF_EAR_Z1 - 14 if top else (mnt_z0 + mnt_z1) / 2 + 14, mnt_lbl, fontsize=5.0, ha="center", va="center", color=DIM, **FONT, zorder=6)
         ax.plot([2150, 2436], [edge_z, edge_z], color=OUT, lw=1.2, ls=(0, (6, 3)) if edge_lbl == "CEILING" else "-")
         ax.text(2155, edge_z + (-18 if edge_lbl == "CEILING" else 14), edge_lbl, fontsize=5.2, ha="left", color=DIM, **FONT)
         fz0, fh = botf - 10, web + 20
@@ -2127,14 +2138,14 @@ def sheet_e8():
             ax.add_patch(Rectangle((C_WID + WALL_T + ext_t + M12_WASHER_T + M12_SPLIT_T, bz - M12_NUT_AF / 2), M12_NUT_H, M12_NUT_AF,
                                    fc="#6A6A72", ec=OUT, lw=0.6, zorder=8))                                       # NUT — OUTSIDE (washer + split)
         ax.text(2172, botf + web + 22, f"{tag} rail", fontsize=5.6, ha="left", color=OUT, **FONT, zorder=8)
-        ax.text((2168 + C_WID - fl_t) / 2, botf + web / 2, "M12 bolts straddle the\nchannel in X (clear · View C)", fontsize=4.4, ha="center", va="center", color=DIM, style="italic", **FONT, zorder=9)
-        draw_dim_v(ax, 2424, clr_a, clr_b, f"{int(round(clr_b - clr_a))}mm clr", fs=5.0, font=FONT)
+        ax.text((2168 + C_WID - fl_t) / 2, botf + (9 if top else web / 2), "M12 bolts straddle the\nchannel in X (clear · View C)", fontsize=4.4, ha="center", va="center", color=DIM, style="italic", **FONT, zorder=9)
+        draw_dim_v(ax, 2432 if top else 2424, clr_a, clr_b, f"{int(round(clr_b - clr_a))}mm {'overlap' if top else 'clr'}", fs=5.0, font=FONT, right=top)
     axBt = fig.add_axes([0.52, 0.685, 0.46, 0.27])
-    _sec(axBt, 2175, 2405, botf_top, "TL", C_HGT - PIVOT_PLATE_T, C_HGT, "roof mount plate", C_HGT, "CEILING", botf_top + web + 5, C_HGT - PIVOT_PLATE_T)
+    _sec(axBt, 2175, 2405, botf_top, "TL", PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_CAP_Z1, "roof bracket\n(behind)", C_HGT, "CEILING", TOP_RAIL_Z0, botf_top + web + 10)
     axBb = fig.add_axes([0.52, 0.395, 0.46, 0.27])
     _pz1 = FLOOR_PLATE_T + PIVOT_PLATE_T
     _sec(axBb, -45, 385, botf_bot, "BL", FLOOR_PLATE_T, _pz1, "floor mount plate", 0, "FLOOR", _pz1, botf_bot - 5)
-    fig.text(0.75, 0.668, f"┆   {fmt_dia(round(PIVOT_POST_OD))} pivot post continuous  floor → ceiling   ┆", fontsize=6, ha="center", color=DIM, **FONT)
+    fig.text(0.75, 0.668, f"┆   {fmt_dia(round(PIVOT_POST_OD))} pivot post continuous between the two views   ┆", fontsize=6, ha="center", color=DIM, **FONT)
     fig.text(0.75, 0.965, "VIEW B — SECTION (broken; looking along the rail axis)", fontsize=7, ha="center", fontweight="bold", color=ANNO, **FONT)
 
     # ── VIEW C — VERTICAL SECTION (X–Z through the bolt plane): bolt ↔ rail ↔ post clearance ──
@@ -2174,15 +2185,16 @@ def sheet_e8():
     axN = fig.add_axes([0.05, 0.06, 0.90, 0.24]); axN.set_xlim(0, 100); axN.set_ylim(0, 100); axN.axis("off")
     draw_notes(axN, [
         "FAR-LEFT (REAR) FILM-RAIL BRACKET → PIVOT POST + FAR WALL:",
-        f"Each rear rail end (TL top + BL bottom) lands at the {fmt_dia(round(PIVOT_POST_OD))} pivot post — the film far-left post, which runs "
-        f"floor-to-ceiling and CARRIES the rail's vertical weight (the ~{fmt_mm((C_WID - FP_RAIL_END_FLANGE_T) - LEFT_CUT_YD)} stub is anchored to it). So the bracket "
+        f"Each rear rail end (TL top + BL bottom) lands at the {fmt_dia(round(PIVOT_POST_OD))} pivot post — the film far-left post, which stands "
+        f"beside it and CARRIES the rail's vertical weight (the ~{fmt_mm((C_WID - FP_RAIL_END_FLANGE_T) - LEFT_CUT_YD)} stub is anchored to it). So the bracket "
         "here is a LATERAL WALL TIE, not a load-bearing seat — no seat/gusset (unlike the pinhole-wall saddles).",
         f"ATTACHMENT:  the rail END butts the INNER face of a {FP_RAIL_END_FLANGE_T}mm flange plate; the flange + an {FP_CORNER_SEAT_PLATE_T}mm EXTERIOR backing "
         "plate sandwich the corrugated far wall, drawn up by 4× M12×75 through-bolts (hex heads INSIDE so only washer + head stand proud of the flange — the carriage plate meets the rack stop first; nut + split washer outside; the 50mm grip "
         "takes the same M12×75 91280A734 as every wall bolt, here with no shims), each with a steel crush sleeve in the corrugation hollow. The bolt "
         f"gauge is narrowed to 76mm (X222 / X298) so the bolts CLEAR the {fmt_dia(round(PIVOT_POST_OD))} post (X{fmt_num(round(PIVOT_X - PIVOT_POST_OD / 2))}–{fmt_num(round(PIVOT_X + PIVOT_POST_OD / 2))}).",
-        f"CLEARANCES:  the TL (top) bracket sits just BELOW the Z{fmt_num(round(C_HGT - PIVOT_PLATE_T))} roof-mount plate; the BL (bottom) bracket sits "
-        f"ABOVE the Z{FLOOR_PLATE_T}–{fmt_num(FLOOR_PLATE_T + PIVOT_PLATE_T)} floor-mount plate (on the floor-anchor sub-plate). A full 150-tall saddle would foul the roof-mount plate — which is why "
+        f"CLEARANCES:  the TL (top) flange overlaps the ASSUMED container top side rail (underside Z{fmt_num(TOP_RAIL_Z0)}) — MEASURE the rail before cutting this flange. "
+        f"Its bolts sit below the pivot post's roof bracket (Hinged Panel Sheet 18 Detail F). The BL (bottom) bracket sits "
+        f"ABOVE the Z{FLOOR_PLATE_T}–{fmt_num(FLOOR_PLATE_T + PIVOT_PLATE_T)} floor-mount plate (on the floor-anchor sub-plate). A full 150-tall saddle would foul the roof bracket — which is why "
         "the rear ends carry the shallower flange bracket, not a saddle.",
     ], 10, 97, spacing=4.6, fs=7, title_fs=7.6, color=DIM, title_color=ANNO, font=FONT, width=60, wrap=125)
 

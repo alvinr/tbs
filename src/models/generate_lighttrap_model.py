@@ -730,20 +730,29 @@ def drum():
 # docs/superpowers/specs/2026-06-08-cargo-door-rotating-panel-design.md
 
 def axle():
-    """FIXED pivot: a Ø89 post (3.500in OD × 0.250in wall welded tube; the film far-left upright reused), floor-to-roof,
-    bolted at both ends + a thrust collar the assembly rests on. Carries the swing
-    cantilever (σ≈113 MPa, SF≈3.1 on a 355 MPa yield)."""
+    """FIXED pivot: a Ø89 post (3.500in OD × 0.250in wall welded tube; the film far-left upright reused), its floor plate
+    bolted to the sub-plate + a thrust collar the assembly rests on. A bracket bolted on the post top ties it to the
+    container's top side rail (M10 rivet nuts in the rail face; the rail itself is container steel, not drawn). Carries the
+    swing cantilever (σ≈113 MPa, SF≈3.1 on a 355 MPa yield)."""
     from tbs_constants import (PIVOT_PLATE_W as PW, PIVOT_PLATE_D as PD, PIVOT_PLATE_T as PT,
                                PIVOT_PLATE_BOLT_DX as BDX, PIVOT_PLATE_BOLT_DY as BDY, FLOOR_PLATE_T,
-                               M12_SPLIT_T, PIVOT_FLOOR_BOLT_L, PIVOT_WELD_NUT_H, PIVOT_WELD_NUT_AF)
+                               M12_SPLIT_T, PIVOT_FLOOR_BOLT_L, PIVOT_WELD_NUT_H, PIVOT_WELD_NUT_AF,
+                               PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_CAP_T, PIVOT_ROOF_CAP_YD, PIVOT_ROOF_W,
+                               PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_YD0, PIVOT_ROOF_EAR_YD1, PIVOT_ROOF_EAR_Z1, PIVOT_ROOF_BOLT_Z,
+                               PIVOT_ROOF_BOLT_DXS, PIVOT_ROOF_BOLT_L, PIVOT_ROOF_SHIM_N, PIVOT_ROOF_CAP_BOLTS, TOP_RAIL_YD0,
+                               LT_FRAME_ANCHOR_D, LT_FRAME_WASHER_OD, LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D,
+                               LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D, LT_FRAME_RIVNUT_SET_L)
     c = C_STEEL
     r = ov.PIVOT_POST_OD / 2.0                       # 44.5
     z0 = FLOOR_PLATE_T                               # post + floor plate stand ON the left floor-anchor sub-plate
     x0, y0 = PIVOT_X - PW / 2, PIVOT_YD - PD / 2
     p = [
-        ruby_cylinder("Pivot post (Ø89 CHS)", PIVOT_X, PIVOT_YD, z0, r, C_HGT - z0, color=c, axis="z"),
+        ruby_cylinder("Pivot post (Ø89 CHS)", PIVOT_X, PIVOT_YD, z0, r, PIVOT_ROOF_CAP_Z0 - z0, color=c, axis="z"),
         ruby_box("Pivot floor mount plate", x0, y0, z0, PW, PD, PT, color=c),
-        ruby_box("Pivot roof mount plate", x0, y0, C_HGT - PT, PW, PD, PT, color=c),
+        ruby_box("Pivot roof bracket cap", PIVOT_X - PIVOT_ROOF_W / 2, PIVOT_ROOF_CAP_YD[0], PIVOT_ROOF_CAP_Z0,
+                 PIVOT_ROOF_W, PIVOT_ROOF_CAP_YD[1] - PIVOT_ROOF_CAP_YD[0], PIVOT_ROOF_CAP_T, color=c),
+        ruby_box("Pivot roof bracket ear", PIVOT_X - PIVOT_ROOF_W / 2, PIVOT_ROOF_EAR_YD0, PIVOT_ROOF_CAP_Z1,
+                 PIVOT_ROOF_W, PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_Z1 - PIVOT_ROOF_CAP_Z1, color=c),
         ruby_cylinder("Pivot thrust collar", PIVOT_X, PIVOT_YD, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD // 2, PIVOT_COLLAR_H, color=c, axis="z"),
     ]
     for dx in (-BDX, BDX):                           # 4× M12×45 through the mount plate + sub-plate into a weld nut under it
@@ -754,6 +763,24 @@ def axle():
                                     head="far", nut=None))
             p.append(draw.ruby_hex_nut("Pivot floor weld nut M12 (DIN 929)", bx, by, -PIVOT_WELD_NUT_H,
                                        PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, axis="z", color="#3A3A42"))
+    for dx, dy in PIVOT_ROOF_CAP_BOLTS:              # 3× M12×45 down through the cap into the tapped plug in the post end
+        p.append(draw.ruby_bolt("Pivot roof bracket cap bolt M12", PIVOT_X + dx, PIVOT_YD + dy,
+                                PIVOT_ROOF_CAP_Z1 + M12_SPLIT_T - PIVOT_FLOOR_BOLT_L, PIVOT_FLOOR_BOLT_L,
+                                radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42", head="far", nut=None))
+    zb, head_y = PIVOT_ROOF_BOLT_Z, PIVOT_ROOF_EAR_YD0 - LT_FRAME_WASHER_T
+    for dx in PIVOT_ROOF_BOLT_DXS:                   # 3× M10×50 through the ear into rivet nuts in the rail's inner face
+        bx = PIVOT_X + dx
+        p += [
+            draw.ruby_bolt("Pivot roof bracket rail bolt M10", bx, head_y, zb, PIVOT_ROOF_BOLT_L,
+                           radius=LT_FRAME_ANCHOR_D / 2, axis="y", color="#3A3A42", head="base", nut=None),
+            ruby_cylinder("Pivot roof bracket washer M10", bx, head_y, zb, LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, color="#9AA0A8", axis="y"),
+            ruby_cylinder("Pivot roof bracket shim washers M10", bx, PIVOT_ROOF_EAR_YD1, zb, LT_FRAME_WASHER_OD / 2,
+                          PIVOT_ROOF_SHIM_N * LT_FRAME_WASHER_T, color="#9AA0A8", axis="y"),
+            ruby_cylinder("Pivot roof bracket rivet nut M10 flange", bx, TOP_RAIL_YD0 - LT_FRAME_RIVNUT_FL_T, zb,
+                          LT_FRAME_RIVNUT_FL_D / 2, LT_FRAME_RIVNUT_FL_T, color="#C08040", axis="y"),
+            ruby_cylinder("Pivot roof bracket rivet nut M10 body", bx, TOP_RAIL_YD0, zb,
+                          LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, color="#C08040", axis="y"),
+        ]
     return '\n'.join(p)
 
 

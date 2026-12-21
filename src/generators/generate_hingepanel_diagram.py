@@ -57,6 +57,13 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
 from tbs_constants import DOOR_FRAME_T
 from tbs_constants import (PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, PIVOT_SUBPLATE_HOLE_D, PIVOT_CBORE_D, PIVOT_CBORE_DEPTH, PIVOT_FLOOR_BOLT_L,
     PIVOT_FLOOR_BOLT_PAST, M12_SPLIT_T, M12_SPLIT_OD, M12_HEAD_AF, M12_HEAD_H, CONTAINER_FLOOR_PLY_T)
+from tbs_constants import (PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_CAP_T, PIVOT_ROOF_CAP_YD, PIVOT_ROOF_W, PIVOT_ROOF_EAR_T,
+    PIVOT_ROOF_EAR_WELD, PIVOT_ROOF_EAR_YD0, PIVOT_ROOF_EAR_YD1, PIVOT_ROOF_EAR_Z1, PIVOT_ROOF_BOLT_Z, PIVOT_ROOF_BOLT_DXS,
+    PIVOT_ROOF_BOLT_HOLE_D, PIVOT_ROOF_BOLT_L, PIVOT_ROOF_SHIM_N, PIVOT_ROOF_PLUG_D, PIVOT_ROOF_PLUG_T,
+    PIVOT_ROOF_CAP_BOLTS, CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL_T, CONTAINER_ROOF_CORR_DEPTH, CONTAINER_ROOF_SHEET_T,
+    CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, TOP_RAIL_YD0, TOP_RAIL_Z0, LT_FRAME_ANCHOR_D, LT_FRAME_ANCHOR_HEAD_K,
+    LT_FRAME_ANCHOR_HEAD_S, LT_FRAME_WASHER_OD, LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D, LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D,
+    LT_FRAME_RIVNUT_SET_L)
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
@@ -2147,8 +2154,8 @@ def sheet9(): _frame_ga(mirror=True)    # Sheet 9 — steel frame GA, exterior m
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 10  —  Pivot-Post Assembly (documents the modeled swing pivot)
-#   LEFT: vertical section on the swing axis — fixed Ø89 CHS post floor→roof, floor
-#   + roof bolted Ø220 mount plates, 51118 thrust bearing at the base (carries the
+#   LEFT: vertical section on the swing axis — fixed Ø89 CHS post, bolted floor mount
+#   plate, bolted roof bracket to the container's top side rail (Sheet 18 Detail F), 51118 thrust bearing at the base (carries the
 #   ~330 kg vertical), 2× iglide journal bushings (react the overturning couple),
 #   the MOVING hub tube, and 3 frame→hub hinge brackets. The floor mount plate is
 #   dimensioned on Sheet 18; the frame→hub bracket on Sheet 14.
@@ -2158,10 +2165,11 @@ def sheet10():
                                PIVOT_BUSH_Z, FLOOR_PLATE_T, PIVOT_X, PIVOT_HUB_OD, HP_STILE_X0, HP_STILE_W, PIVOT_HUB_Z, PIVOT_BUSH_L, PIVOT_BUSH_OD,
                                HP_HINGE_BRKT_ZS, HP_HINGE_BRKT_H, HP_HINGE_BRKT_L, PANEL_Z_TOP, HP_STILE_Z0)
     R = PIVOT_POST_OD / 2                   # 44.5 — post radius
+    PTOP = PIVOT_ROOF_CAP_Z0                # 2281 — post top, under the roof bracket's cap
     PW, PD, PT, ST = PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T
     BUSH_H = PIVOT_BUSH_L
     cx = 250                                # post-axis canvas X
-    HGT = C_HGT                             # 2388 — floor→roof
+    HGT = C_HGT                             # 2388 — floor→ceiling
     LX = -250                               # left-label column (text center X)
 
     fig, ax = plt.subplots(figsize=(13.5, 13))
@@ -2173,14 +2181,20 @@ def sheet10():
     # ── pivot section (true scale) ────────────────────────────────────────────
     ax.plot([cx, cx], [-40, HGT + 40], color=C_CL, lw=0.8, ls=(0, (8, 4)), zorder=2)   # axis
     # fixed post (3.500in OD × 0.750in wall tube)
-    ax.add_patch(Rectangle((cx - R, ST), 2 * R, HGT - ST, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=4))
-    ax.add_patch(Rectangle((cx - R + PIVOT_POST_T, ST), 2 * R - 2 * PIVOT_POST_T, HGT - ST, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    _leader(ax, cx - R, 1620, LX, 1620, f"FIXED Ø89 POST — {fmt_in(PIVOT_POST_OD)[:-2]}in OD ×\n{PIVOT_POST_T / 25.4:.3f}in WALL TUBE, floor→roof —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)", color=C_OUT, font=FONT_B)
-    # floor-anchor sub-plate (on the floor) + floor/roof mount plates (section across X)
+    ax.add_patch(Rectangle((cx - R, ST), 2 * R, PTOP - ST, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=4))
+    ax.add_patch(Rectangle((cx - R + PIVOT_POST_T, ST), 2 * R - 2 * PIVOT_POST_T, PTOP - PIVOT_ROOF_PLUG_T - ST, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
+    _leader(ax, cx - R, 1620, LX, 1620, f"FIXED Ø89 POST — {fmt_in(PIVOT_POST_OD)[:-2]}in OD ×\n{PIVOT_POST_T / 25.4:.3f}in WALL TUBE —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)", color=C_OUT, font=FONT_B)
+    # floor-anchor sub-plate (on the floor) + floor mount plate (section across X)
     SP_HANG = 60                            # sub-plate + floor ply drawn this far past the mount plate each side (section is cut off there)
     ax.add_patch(Rectangle((cx - PW / 2 - SP_HANG, 0), PW + 2 * SP_HANG, ST, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="////", zorder=5))
     ax.add_patch(Rectangle((cx - PW / 2, ST), PW, PT, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
-    ax.add_patch(Rectangle((cx - PW / 2, HGT - PT), PW, PT, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
+    # roof bracket (Sheet 18 Detail F), seen face-on: cap on the post end, ear up the far top side rail's inner face
+    ax.plot([cx - PW, cx + PW], [HGT, HGT], color=C_OUT, lw=1.3, zorder=3)
+    ax.add_patch(Rectangle((cx - PW, TOP_RAIL_Z0), 2 * PW, HGT - TOP_RAIL_Z0, fc="none", ec=C_OUT, lw=0.7, ls=(0, (4, 3)), zorder=3))
+    ax.add_patch(Rectangle((cx - PIVOT_ROOF_W / 2, PIVOT_ROOF_CAP_Z1), PIVOT_ROOF_W, PIVOT_ROOF_EAR_Z1 - PIVOT_ROOF_CAP_Z1, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))
+    ax.add_patch(Rectangle((cx - PIVOT_ROOF_W / 2, PTOP), PIVOT_ROOF_W, PIVOT_ROOF_CAP_T, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
+    for dx in PIVOT_ROOF_BOLT_DXS:
+        ax.add_patch(Circle((cx + dx, PIVOT_ROOF_BOLT_Z), LT_FRAME_ANCHOR_HEAD_S / 2, fc="#3A3A42", ec=C_OUT, lw=0.6, zorder=6))
     ax.add_patch(Rectangle((cx - PW / 2 - SP_HANG, -CONTAINER_FLOOR_PLY_T), PW + 2 * SP_HANG, CONTAINER_FLOOR_PLY_T, fc=C_WOOD, ec=C_OUT, lw=0.8, zorder=4))   # container floor ply
     for sgn in (-1, 1):                     # 2 of the 4 M12 (section through one bolt row): through plate + sub-plate into a weld nut
         bx = cx + sgn * PIVOT_PLATE_BOLT_DX
@@ -2193,7 +2207,8 @@ def sheet10():
            f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
-    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE\n{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8, bolted\nto the roof rail", color=C_OUT)
+    _leader(ax, cx - PIVOT_ROOF_W / 2, PTOP + PIVOT_ROOF_CAP_T / 2, LX - 20, HGT - 170, f"ROOF BRACKET — cap bolted\nto the post end, ear on\n{len(PIVOT_ROOF_BOLT_DXS)}× M10 rivet nuts in the\ncontainer's top side rail\n(Sheet 18 Detail F)", color=C_OUT)
+    _leader(ax, cx - PW + 14, HGT - 14, LX, HGT + 40, f"CONTAINER TOP SIDE RAIL, beyond\n(assumed {CONTAINER_TOP_RAIL} × {CONTAINER_TOP_RAIL} × {fmt_mm(CONTAINER_TOP_RAIL_T)} RHS — measure)", color=C_DIM)
     # thrust collar (clamped on the post) + 51118 thrust bearing directly under the hub tube
     _tz = PIVOT_HUB_Z[0] - PIVOT_THRUST_H
     ax.add_patch(Rectangle((cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0), PIVOT_COLLAR_OD, PIVOT_COLLAR_H, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
@@ -2218,7 +2233,10 @@ def sheet10():
     _leader(ax, _sx + HP_STILE_W, 1600, cx + 690, 1600, "LEAF PIVOT-EDGE STILE\n(2×2 RHS, travels\nwith the leaf)", color=C_OUT)
     _leader(ax, cx + PIVOT_HUB_OD / 2 + HP_HINGE_BRKT_L / 2, HP_HINGE_BRKT_ZS[2] + HP_HINGE_BRKT_H, cx + 520, 2160,
            f"3× HINGE BRACKET {fmt_mm(HP_HINGE_BRKT_H)} tall\n(hub → stile) — Sheet 14", color=C_OUT, font=FONT_B)
-    draw_dim_v(ax, cx - 180, 0, HGT, f"{fmt_mm(HGT)} floor→roof", fs=6.6, font=FONT)
+    draw_dim_v(ax, cx - 180, 0, HGT, f"{fmt_mm(HGT)} floor→ceiling", fs=6.6, font=FONT)
+    x_post = cx - 130                       # post-length dim station
+    draw_dim_v(ax, x_post, ST, PTOP, f"{fmt_mm(PTOP - ST)} post", fs=6.2, font=FONT, right=True)
+    ax.plot([cx - R, x_post - 2], [PTOP, PTOP], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
     # diameters (dim_h) + component lengths (dim_v) on the pivot post
     draw_dim_h(ax, cx - R, cx + R, HGT + 60, f"{fmt_in(PIVOT_POST_OD)} OD ({fmt_dia(PIVOT_POST_OD)}) post", fs=6.4, font=FONT)
     draw_dim_h(ax, cx - PIVOT_HUB_OD / 2, cx + PIVOT_HUB_OD / 2, 1000, f"{fmt_dia(PIVOT_HUB_OD)} hub tube", fs=6.2, font=FONT, lbl_bg=True)  # plate size is dimensioned on Sheet 18
@@ -2246,7 +2264,7 @@ def sheet10():
 
     title_block(ax, f"SHEET 10 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="PIVOT-POST ASSEMBLY — SECTION (floor plate: Sheet 18)",
+                subtitle="PIVOT-POST ASSEMBLY — SECTION (floor plate + roof bracket: Sheet 18)",
                 scale_note="SECTION 1:20 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet10.png"), dpi=DIAGRAM_DPI,
@@ -3282,6 +3300,135 @@ def sheet17():
 #   single-part blueprints at true mm. A: pivot floor mount plate (plan).
 #   B: transport-stay D-ring on a bay beam (face view + section). C: near-wall anchor plate.
 # ═══════════════════════════════════════════════════════════════════════════════
+def _sheet18_roof_bracket(ax):
+    """DETAIL F — pivot roof bracket: section on the swing axis (Yd–Z), elevation facing the far wall (X–Z), plan of the cap."""
+    TOP = -345                                                # canvas Y of the ceiling (C_HGT)
+    zy = lambda z: TOP + z - C_HGT
+    Y0, Y1 = PIVOT_ROOF_CAP_YD
+    OV, D1, D2 = 8, 10, 26                                    # center-line overshoot · first dim row · second dim column
+    dark, wit = "#3A3A42", dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    def box(x, y, w, h, fc=BG, z=5, **kw):
+        ax.add_patch(Rectangle((x, y), w, h, fc=fc, ec=C_OUT, lw=kw.pop("lw", 1.0), zorder=z, **kw))
+    ax.text(540, -288, "DETAIL F — PIVOT ROOF BRACKET (post top → container top side rail)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(540, -301, f"1 REQ · A36 · cap {fmt_stock(PIVOT_ROOF_CAP_T)} + ear {fmt_stock(PIVOT_ROOF_EAR_T)}, bolted to the post end and to rivet nuts in the rail · rail ASSUMED, measure on the container (note 6)",
+            ha="center", fontsize=6.3, color=C_DIM, **FONT)
+
+    # section on the swing axis, looking toward the cargo doors (far wall at right)
+    yx = lambda yd: yd - PIVOT_YD + 200
+    zc = zy(PIVOT_ROOF_BOLT_Z)
+    ax.text(yx(PIVOT_YD) + 15, TOP + 31, "SECTION ON THE SWING AXIS", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    zlo = PIVOT_ROOF_CAP_Z0 - 55                              # section is cut off here
+    r, pt = PIVOT_POST_OD / 2, PIVOT_POST_T
+    for y in (PIVOT_YD - r, PIVOT_YD + r - pt):
+        box(yx(y), zy(zlo), pt, PIVOT_ROOF_CAP_Z0 - zlo, fc=C_STEEL, hatch="////")
+    box(yx(PIVOT_YD - PIVOT_ROOF_PLUG_D / 2), zy(PIVOT_ROOF_CAP_Z0 - PIVOT_ROOF_PLUG_T), PIVOT_ROOF_PLUG_D, PIVOT_ROOF_PLUG_T, fc="none", hatch="\\\\\\")
+    box(yx(Y0), zy(PIVOT_ROOF_CAP_Z0), Y1 - Y0, PIVOT_ROOF_CAP_T, fc="none", hatch="///", lw=1.3)
+    box(yx(PIVOT_ROOF_EAR_YD0), zy(PIVOT_ROOF_CAP_Z1), PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_Z1 - PIVOT_ROOF_CAP_Z1, fc="none", hatch="\\\\\\", lw=1.3)
+    w = PIVOT_ROOF_EAR_WELD
+    for y, d in ((PIVOT_ROOF_EAR_YD0, -w), (PIVOT_ROOF_EAR_YD1, w)):
+        ax.add_patch(Polygon([(yx(y), zy(PIVOT_ROOF_CAP_Z1)), (yx(y) + d, zy(PIVOT_ROOF_CAP_Z1)), (yx(y), zy(PIVOT_ROOF_CAP_Z1) + w)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    # container: rail tube, wall sheet under it (valley here, crest beyond), roof sheet on it (trough here, crest beyond)
+    rw, rt = CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL_T
+    box(yx(TOP_RAIL_YD0), zy(TOP_RAIL_Z0), rw, rw, fc="#D9C7A0", z=4)
+    box(yx(TOP_RAIL_YD0) + rt, zy(TOP_RAIL_Z0) + rt, rw - 2 * rt, rw - 2 * rt, z=4, lw=0.6)
+    box(yx(C_WID), zy(zlo), CONTAINER_WALL_SHEET_T, TOP_RAIL_Z0 - zlo, fc="#D9C7A0", z=4, lw=0.7)
+    ax.plot([yx(C_WID + CONTAINER_CORRUGATION_DEPTH)] * 2, [zy(zlo), zy(TOP_RAIL_Z0)], color=C_OUT, lw=0.6, ls=(0, (4, 3)), zorder=3)
+    x_l = yx(Y0) - 22
+    box(x_l, TOP, yx(TOP_RAIL_YD0) + rw / 2 - x_l, CONTAINER_ROOF_SHEET_T, fc="#D9C7A0", z=4, lw=0.7)
+    ax.plot([x_l, yx(TOP_RAIL_YD0) - CONTAINER_ROOF_CORR_DEPTH, yx(TOP_RAIL_YD0)], [TOP + CONTAINER_ROOF_CORR_DEPTH] * 2 + [TOP + CONTAINER_ROOF_SHEET_T],
+            color=C_OUT, lw=0.6, ls=(0, (4, 3)), zorder=3)
+    # rail bolt: head + washer, ear, shim washers, rivet-nut flange, rail wall, set nut
+    hy = PIVOT_ROOF_EAR_YD0 - LT_FRAME_WASHER_T
+    d = LT_FRAME_ANCHOR_D
+    box(yx(hy) - LT_FRAME_ANCHOR_HEAD_K, zc - LT_FRAME_ANCHOR_HEAD_S / 2, LT_FRAME_ANCHOR_HEAD_K, LT_FRAME_ANCHOR_HEAD_S, fc=dark, z=8)
+    for i in range(PIVOT_ROOF_SHIM_N + 1):
+        y = hy if i == 0 else PIVOT_ROOF_EAR_YD1 + (i - 1) * LT_FRAME_WASHER_T
+        box(yx(y), zc - LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, LT_FRAME_WASHER_OD, fc="#B0B0B8", z=7, lw=0.6)
+    box(yx(TOP_RAIL_YD0 - LT_FRAME_RIVNUT_FL_T), zc - LT_FRAME_RIVNUT_FL_D / 2, LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_FL_D, fc="#C08040", z=7, lw=0.5)
+    box(yx(TOP_RAIL_YD0), zc - LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, LT_FRAME_RIVNUT_BODY_D, fc="#C08040", z=7, lw=0.7)
+    box(yx(hy), zc - d / 2, PIVOT_ROOF_BOLT_L, d, fc="#6E6E78", z=8, lw=0.8)
+    # cap bolt (the one on the section plane)
+    bx, tz = yx(PIVOT_YD + PIVOT_ROOF_CAP_BOLTS[0][1]), PIVOT_ROOF_CAP_Z1 + M12_SPLIT_T
+    box(bx - PIVOT_PLATE_BOLT_D / 2, zy(tz - PIVOT_FLOOR_BOLT_L), PIVOT_PLATE_BOLT_D, PIVOT_FLOOR_BOLT_L, fc="#6E6E78", z=8, lw=0.8)
+    box(bx - M12_SPLIT_OD / 2, zy(PIVOT_ROOF_CAP_Z1), M12_SPLIT_OD, M12_SPLIT_T, fc="#B0B0B8", z=8, lw=0.7)
+    box(bx - M12_HEAD_AF / 2, zy(tz), M12_HEAD_AF, M12_HEAD_H, fc=dark, z=8, lw=0.8)
+    ax.plot([yx(PIVOT_YD)] * 2, [zy(zlo) - OV, zy(PIVOT_ROOF_EAR_Z1) - 4 * OV], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=9)
+    ax.text(yx(PIVOT_YD), zy(zlo) - 12, "swing axis", ha="center", va="top", fontsize=5.6, color=C_CL, **FONT)
+    # labels: post + bracket on the left, container + rail joint on the right
+    xl, xr = yx(Y0) - 38, yx(C_WID + CONTAINER_CORRUGATION_DEPTH) + 32
+    _leader(ax, bx - M12_HEAD_AF / 2, zy(tz) + M12_HEAD_H / 2, xl, zy(PIVOT_ROOF_CAP_Z1) + 34, f"{len(PIVOT_ROOF_CAP_BOLTS)}× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 + split lock", color=C_OUT, fs=6.0, ha="right")
+    _leader(ax, yx(Y0), zy(PIVOT_ROOF_CAP_Z0) + PIVOT_ROOF_CAP_T / 2, xl, zy(PIVOT_ROOF_CAP_Z0) + PIVOT_ROOF_CAP_T / 2 + 2, f"CAP {fmt_stock(PIVOT_ROOF_CAP_T)}", color=C_OUT, fs=6.0, ha="right")
+    _leader(ax, yx(PIVOT_YD - PIVOT_ROOF_PLUG_D / 2) + 3, zy(PIVOT_ROOF_CAP_Z0) - PIVOT_ROOF_PLUG_T / 2, xl, zy(PIVOT_ROOF_CAP_Z0) - 14,
+            f"PLUG {fmt_dia(PIVOT_ROOF_PLUG_D)} × {fmt_stock(PIVOT_ROOF_PLUG_T)},\nwelded flush, tapped M12", color=C_OUT, fs=6.0, ha="right")
+    _leader(ax, yx(PIVOT_YD - r), zy(zlo) + 14, xl, zy(zlo) + 10, f"POST, top at Z{fmt_num(PIVOT_ROOF_CAP_Z0)}", color=C_OUT, fs=6.0, ha="right")
+    _leader(ax, yx(TOP_RAIL_YD0) + rw, zy(C_HGT) - 12, xr, zy(C_HGT) + 6, f"CONTAINER TOP SIDE RAIL\n(assumed {rw} × {rw} × {fmt_mm(rt)} RHS)", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, yx(TOP_RAIL_YD0) + LT_FRAME_RIVNUT_SET_L - 2, zc - LT_FRAME_RIVNUT_BODY_D / 2, xr, zy(TOP_RAIL_Z0) + 14,
+            f"{len(PIVOT_ROOF_BOLT_DXS)}× M10×{PIVOT_ROOF_BOLT_L} Gr.8.8 + washer into M10 RIVET NUT\n95105A199, set in the rail's inner face", color=C_OUT, fs=6.0, ha="left", relpos=(0, 0.5))
+    _leader(ax, yx(PIVOT_ROOF_EAR_YD1) + PIVOT_ROOF_SHIM_N * LT_FRAME_WASHER_T / 2, zc - LT_FRAME_WASHER_OD / 2, xr, zy(TOP_RAIL_Z0) - 12,
+            f"SHIM: M10 flat washers over the nut flange,\n{PIVOT_ROOF_SHIM_N} nominal, to the measured gap", color=C_OUT, fs=6.0, ha="left", relpos=(0, 0.5))
+    _leader(ax, yx(PIVOT_ROOF_EAR_YD1) + w / 2, zy(PIVOT_ROOF_CAP_Z1) + w / 2, xr, zy(PIVOT_ROOF_CAP_Z1) - 8, f"{fmt_mm(w)} fillet both sides, full width", color=C_OUT, fs=6.0, ha="left", relpos=(0, 0.5))
+    _leader(ax, yx(C_WID), zy(zlo) + 14, xr, zy(zlo) + 10, "FAR WALL sheet (crest beyond)", color=C_DIM, fs=6.0, ha="left")
+    _leader(ax, x_l + 12, TOP + CONTAINER_ROOF_SHEET_T, xl, TOP + 14, f"ROOF SHEET on the rail\n(crest beyond) — not touched", color=C_DIM, fs=6.0, ha="right")
+    y_gap = zy(zlo) + 24
+    draw_dim_h(ax, yx(PIVOT_YD), yx(TOP_RAIL_YD0), y_gap, fmt_mm(TOP_RAIL_YD0 - PIVOT_YD), fs=5.6, font=FONT, above=False, lbl_bg=True)
+    ax.plot([yx(TOP_RAIL_YD0)] * 2, [zy(TOP_RAIL_Z0), y_gap], **wit)
+
+    # elevation from inside, facing the far wall (door end at left)
+    xx = lambda x: x - PIVOT_X + 640
+    hw = PIVOT_ROOF_W / 2
+    ex0, ex1 = xx(PIVOT_X - hw), xx(PIVOT_X + hw)
+    ax.text(xx(PIVOT_X), TOP + 31, "ELEVATION facing the far wall (door end left)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    box(ex0 - 35, zy(TOP_RAIL_Z0), PIVOT_ROOF_W + 70, rw, fc="#D9C7A0", z=3, lw=0.8)
+    box(ex0, zy(PIVOT_ROOF_CAP_Z1), PIVOT_ROOF_W, PIVOT_ROOF_EAR_Z1 - PIVOT_ROOF_CAP_Z1, z=5, lw=1.3)
+    box(ex0, zy(PIVOT_ROOF_CAP_Z0), PIVOT_ROOF_W, PIVOT_ROOF_CAP_T, z=5, lw=1.3)
+    box(xx(PIVOT_X) - r, zy(zlo), 2 * r, PIVOT_ROOF_CAP_Z0 - zlo, fc=C_STEEL, z=4)
+    ax.text(ex0 - 33, zy(TOP_RAIL_Z0) + 5, "rail", fontsize=5.6, color=C_DIM, **FONT)
+    for dx in PIVOT_ROOF_BOLT_DXS:
+        ax.add_patch(Circle((xx(PIVOT_X + dx), zc), PIVOT_ROOF_BOLT_HOLE_D / 2, fc=BG, ec=C_OUT, lw=1.1, zorder=6))
+        ax.plot([xx(PIVOT_X + dx)] * 2, [zc, TOP + D1], **wit)
+    ax.plot([xx(PIVOT_X)] * 2, [zy(zlo) - OV, zc + 2 * OV], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=9)
+    stops = [ex0] + [xx(PIVOT_X + dx) for dx in PIVOT_ROOF_BOLT_DXS] + [ex1]
+    for a, b in zip(stops, stops[1:]):
+        draw_dim_h(ax, a, b, TOP + D1, fmt_mm(b - a), fs=5.6, font=FONT)
+    draw_dim_h(ax, ex0, ex1, zy(PIVOT_ROOF_CAP_Z0) - 14, fmt_mm(PIVOT_ROOF_W), fs=6.0, font=FONT, above=False, lbl_bg=True)
+    xd = ex1 + 50
+    for z in (PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_BOLT_Z, PIVOT_ROOF_EAR_Z1):
+        ax.plot([ex1, xd + D2], [zy(z)] * 2, **wit)
+    draw_dim_v(ax, xd, zy(PIVOT_ROOF_CAP_Z1), zc, fmt_mm(PIVOT_ROOF_BOLT_Z - PIVOT_ROOF_CAP_Z1), fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, xd, zc, zy(PIVOT_ROOF_EAR_Z1), fmt_mm(PIVOT_ROOF_EAR_Z1 - PIVOT_ROOF_BOLT_Z), fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, xd + D2, zy(PIVOT_ROOF_CAP_Z1), zy(PIVOT_ROOF_EAR_Z1), fmt_mm(PIVOT_ROOF_EAR_Z1 - PIVOT_ROOF_CAP_Z1), fs=6.0, font=FONT, right=True)
+    _leader(ax, xx(PIVOT_X + PIVOT_ROOF_BOLT_DXS[0]) - 4, zc - 4, ex0 - 40, zy(PIVOT_ROOF_CAP_Z1) + 4, f"{len(PIVOT_ROOF_BOLT_DXS)}× {fmt_dia(PIVOT_ROOF_BOLT_HOLE_D)}\n(M10)", color=C_OUT, fs=6.0, ha="right")
+
+    # plan of the cap (X across, Yd up — far wall at top), like Detail A
+    px, py = 905, -430
+    ax.text(px, TOP + 31, "PLAN OF THE CAP (far wall at top)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    lo, hi = py + Y0 - PIVOT_YD, py + Y1 - PIVOT_YD
+    box(px - hw, lo, PIVOT_ROOF_W, Y1 - Y0, lw=1.3)
+    box(px - hw, py + PIVOT_ROOF_EAR_YD0 - PIVOT_YD, PIVOT_ROOF_W, PIVOT_ROOF_EAR_T, fc="none", hatch="\\\\\\", z=6)
+    for rad in (r, PIVOT_ROOF_PLUG_D / 2):
+        ax.add_patch(Circle((px, py), rad, fc="none", ec=C_OUT, lw=0.9, ls=(0, (4, 2)), zorder=6))
+    ax.plot([px - hw - 8, px + hw + 8], [py, py], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=7)
+    ax.plot([px, px], [lo - 8, hi + 8], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=7)
+    for dx, dy in PIVOT_ROOF_CAP_BOLTS:
+        ax.add_patch(Circle((px + dx, py + dy), PIVOT_PLATE_HOLE_D / 2, fc=BG, ec=C_OUT, lw=1.1, zorder=8))
+    (_, b_lo), (b_x, b_hi) = PIVOT_ROOF_CAP_BOLTS[0], PIVOT_ROOF_CAP_BOLTS[-1]
+    xq = px + hw + 16
+    for y in (py + b_lo, py + b_hi):
+        ax.plot([px, xq + 3 * OV], [y, y], **wit)
+    draw_dim_v(ax, xq, py + b_lo, py, fmt_mm(-b_lo), fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, xq, py, py + b_hi, fmt_mm(b_hi), fs=5.6, font=FONT, right=True, perpendicular=True)
+    draw_dim_v(ax, xq + 34, lo, hi, fmt_mm(hi - lo), fs=6.0, font=FONT, right=True)
+    draw_dim_v(ax, px - hw - 14, py, hi, fmt_mm(hi - py), fs=5.6, font=FONT)
+    y_hole, x_ear = lo - 14, px - hw - 40
+    draw_dim_h(ax, px - b_x, px + b_x, y_hole, fmt_mm(2 * b_x), fs=5.6, font=FONT, above=False)
+    draw_dim_h(ax, px - hw, px + hw, lo - 36, fmt_mm(PIVOT_ROOF_W), fs=6.0, font=FONT, above=False)
+    for sx in (-b_x, b_x):
+        ax.plot([px + sx] * 2, [py + b_hi, y_hole], **wit)
+    draw_dim_v(ax, x_ear, py, py + PIVOT_ROOF_EAR_YD0 - PIVOT_YD, f"{PIVOT_ROOF_EAR_YD0 - PIVOT_YD:.0f}mm nom", fs=5.6, font=FONT)
+    ax.plot([px - hw, x_ear - 2], [py + PIVOT_ROOF_EAR_YD0 - PIVOT_YD] * 2, **wit)
+    _leader(ax, px + PIVOT_ROOF_CAP_BOLTS[0][0] + 4, py + b_lo - 5, px + hw + 8, lo - 22, f"{len(PIVOT_ROOF_CAP_BOLTS)}× {fmt_dia(PIVOT_PLATE_HOLE_D)} THRU (M12)", color=C_OUT, fs=6.0, ha="left")
+
+
 def sheet18():
     from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
                                PIVOT_PLATE_BOLT_DY, FLOOR_SUBPLATE_WALL_GAP,
@@ -3291,11 +3438,11 @@ def sheet18():
                                LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
                                LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
                                LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD, LT_STAY_RING_BASE_H)
-    fig, ax = plt.subplots(figsize=(18, 11))
+    fig, ax = plt.subplots(figsize=(18, 15))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(0, 1080)
-    ax.set_ylim(-470, 225)
+    ax.set_ylim(-735, 225)
     ln = dict(fc=BG, ec=C_OUT, lw=1.4, zorder=5)
     wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
 
@@ -3475,18 +3622,21 @@ def sheet18():
     draw_dim_v(ax, sub_x0 - 10, ey0 - CONTAINER_FLOOR_PLY_T, ey0, fmt_mm(CONTAINER_FLOOR_PLY_T), fs=5.6, font=FONT, right=False)
     draw_dim_h(ax, ebx - PIVOT_CBORE_D / 2, ebx + PIVOT_CBORE_D / 2, ey0 - CONTAINER_FLOOR_PLY_T - 10, fmt_dia(PIVOT_CBORE_D), fs=5.6, font=FONT, above=False)
 
+    _sheet18_roof_bracket(ax)
+
     draw_notes(ax, [
         "PLATE NOTES:",
         "1. Material A36 mild steel (Detail C: S355, metric 12mm plate; Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
-        f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 down through the left floor-anchor sub-plate into M12 hex weld nuts welded under it, each in a {fmt_dia(PIVOT_CBORE_D)} × {fmt_mm(PIVOT_CBORE_DEPTH)} counterbore in the floor ply (Detail E): the full {fmt_mm(PIVOT_WELD_NUT_H)} nut is engaged and the tip runs {PIVOT_FLOOR_BOLT_PAST:.1f}mm past it, clear of the cross-member under the ply (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
+        f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 down through the left floor-anchor sub-plate into M12 hex weld nuts welded under it, each in a {fmt_dia(PIVOT_CBORE_D)} × {fmt_mm(PIVOT_CBORE_DEPTH)} counterbore in the floor ply (Detail E): the full {fmt_mm(PIVOT_WELD_NUT_H)} nut is engaged and the tip runs {PIVOT_FLOOR_BOLT_PAST:.1f}mm past it, clear of the cross-member under the ply (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular.",
         f"3. Detail B: McMaster 3028T31 weld-on D-ring (2in × 15/16in base, {fmt_in(LT_STAY_RING_ROD)} rod, WLL {LT_STAY_RING_WLL_KN:g} kN), base horizontal along the near bay beam at Yd{fmt_num(LT_STAY_RING_YD)} on its exterior face (HDPE skin cut out around the base), 3mm fillet all round (= the 0.120in wall); the ring folds flat down by gravity and the turnbuckle hook end (3022T875) pulls it out along the stay.",
         f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_stock(LT_STAY_SLEEVE_OD)} OD × {fmt_stock((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(round(WALL_SLEEVE_L))}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
         f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 with the whole 1.5 kN transport load on one stay (an evenly tensioned pair shares it, 0.74 kN each), and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
-    ], 40, -290, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
+        f"6. Detail F: the container's top side rail is ASSUMED ({CONTAINER_TOP_RAIL} × {CONTAINER_TOP_RAIL} × {fmt_mm(CONTAINER_TOP_RAIL_T)} RHS, outer face flush with the wall crests, top at the ceiling): MEASURE its section, inner face and underside before the ear is welded to the cap, and set the ear to suit. Plug the post end first: plug welded all round, ground flush with the post end and the post OD so the hub passes over it. The hub goes on before the bracket. At install: bolt the bracket to the post, mark the 3 rail holes through the ear, take the bracket off, drill and set the rivet nuts (drill size from the nut's drawing), then refit with M10 flat washers over each nut flange to fill the gap. The bracket holds the post top in plan only; it stays clear of the roof sheet.",
+    ], 40, -540, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 18 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · STAY D-RING · NEAR-WALL ANCHOR · STAY EYE",
+                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · ROOF BRACKET · STAY D-RING · NEAR-WALL ANCHOR · STAY EYE",
                 scale_note="TRUE mm · DETAILS AT ONE SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet18.png"), dpi=DIAGRAM_DPI,

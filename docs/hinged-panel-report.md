@@ -140,7 +140,9 @@ is slightly lower than the whole-panel figure carried in the
 
 **By material:** steel 190 kg (71%), HDPE 68 kg (25%), plywood 4 kg (1%), EPDM/other 3 kg (1%), aluminum 2 kg (1%).
 
-**Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **268 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. With the post held at floor and roof, the floor end sees 1.5 kN shear and 0.22 kN·m, which loads each floor-plate M12 to 1.2 kN (M12 Gr.8.8 proof load 50.6 kN).
+**Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **268 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. The post is fixed at its floor plate and pinned at the roof bracket (§5.5): standing, each end takes 1.3 kN of shear and the floor moment is negligible.
+
+**Road loads.** Swung and stayed, the panel is checked with the [CTU Code](https://www.imo.org/en/OurWork/Safety/Pages/CTU-Code.aspx) road accelerations, 0.8 g along the container and 0.5 g across it, one at a time with gravity; the stays are credited only where the load puts them in tension. The post pulls the roof bracket with up to **2.4 kN** (1.7 kN away from the far wall, 1.7 kN along it), so each of its 3 M10 carries 0.6 kN of tension and 0.6 kN of shear (M10 Gr.8.8 proof load 34.8 kN). The assumed 3mm rail wall is the weak link: it starts to bend at about 9.8 kN (yield line, 4π·Fy·t²/4 with Fy 345 MPa), SF 5.7 with the whole pull on one nut. The floor plate sees up to 2.2 kN of shear and 0.43 kN·m; the moment loads each M12 to 2.4 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
 
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
@@ -306,7 +308,7 @@ whole panel swinging open.
 | Type | Vertical **Ø89 pivot post (3.500in OD × 0.250in wall welded tube)** (shared with the film plane's far-left rail ends) on a thrust bearing + top/bottom hub bushings (§5.5) — **STRUCTURAL SIGN-OFF REQUIRED** |
 | Quantity | 1 post (carries the full bay + housing + drum swing cantilever, ~3.6 kN·m, SF ≈ 3.1 against a 355 MPa yield) |
 | Position | Far-left panel edge |
-| Mounting | Post bolted at floor and roof (§5.5); the swinging frame rotates on the hub (vertical axis ⇒ balanced at any angle, no gravity torque) |
+| Mounting | Post bolted to the floor sub-plate and, through a roof bracket, to the container's top side rail (§5.5); the swinging frame rotates on the hub (vertical axis ⇒ balanced at any angle, no gravity torque) |
 | Swing | ~<!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->° inboard to the transport position (locked by the top + bottom wall stays); swings clear of the door plane for personnel/equipment access |
 
 Because the pivot axis is **vertical**, the assembly is balanced at any swing angle — no
@@ -477,18 +479,41 @@ doors by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_
 ### 5.5 Pivot-Post Assembly
 
 The whole movable assembly swings on a **fixed Ø89 post** (3.500in OD × 0.250in wall welded steel tube —
-shared with the film plane's far-left rail ends), running floor→roof and **bolted at both ends**
-to 170 × 140mm mount plates cut from ¾in (19.05mm) A36 plate. The post axis is only 75mm off the far wall, so the plates are
-rectangular to stay clear of it. The floor plate bolts down with 4× M12×45 Gr.8.8 through the
+shared with the film plane's far-left rail ends). Its foot is welded to a 170 × 140mm floor mount plate cut from ¾in (19.05mm) A36 plate,
+and a bolted **roof bracket** ties its top to the container. The post axis is only 75mm off the far wall, so the floor plate is
+rectangular to stay clear of it. It bolts down with 4× M12×45 Gr.8.8 through the
 **left floor-anchor sub-plate** into M12 hex weld nuts (McMaster 93337A700, pilot up in a Ø14.8 hole) welded under its holes; each nut sits in a
 Ø24 × 18mm counterbore drilled in the floor ply before the plate is laid, so the bolt engages the full 10mm nut
 and its tip stops in the counterbore, clear of the cross-member under the ply (Sheet 18 Detail E). The sub-plate is
  the same self-tapped strongback the five walkway legs use, run on
 to the far wall (§5.2 of the [Walkway Report](walkway-report.md#52-floor-anchoring-sub-plate-strongback)),
-because the container's cross-member stations aren't standardized. The roof plate is bolted to the
-roof rail. The post is a **structural positioning member** carrying the ~3.6 kN·m swing cantilever
-(σ ≈ 113 MPa, SF ≈ 3.1 against a 355 MPa yield); the floor-anchor loads are in §2.4. It is cut to the measured
-floor-to-ceiling height at install (about 2,380mm), since the container roof is not flat.
+because the container's cross-member stations aren't standardized. The post is a **structural positioning member** carrying the
+~3.6 kN·m swing cantilever (σ ≈ 113 MPa, SF ≈ 3.1 against a 355 MPa yield); the loads at both its ends are in §2.4.
+
+**Roof bracket.** The roof is a thin corrugated sheet that can't take a bolt, so the top of the post is held by the nearest
+structure, the far **top side rail**. The rail stands inboard of the wall and leaves no room for a plate at the ceiling, so the
+post stops short of it and the bracket reaches up: a ¾in cap bolted down onto the post end (3 × M12×45 into a tapped plug welded in
+the tube) carrying a ½in ear that stands against the rail's inner face. Three M10×50 bolts, from the door-frame pack, hold the ear
+to blind M10 rivet nuts in the rail, with flat washers as shims (Sheet 18 Detail F). The work is all from inside, with no hot work on the
+container and no hole through its skin. The bracket holds the post top in plan only: it carries no weight and stays clear of the
+roof sheet, so a flexing roof doesn't load the post.
+
+The rail is **assumed**: a 60 × 60 × 3mm tube, outer face flush with the wall crests, with the roof sheet lying on top. A square
+60 × 60mm tube with that arrangement is the section generally used ([US 12,703,564 B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12703564),
+background and Figs 1–2); the wall thickness and the exact position are not published there. Measure the rail's section, inner face
+and underside on the container before the ear is welded to the cap.
+
+**Assembly order.** The hub is a closed tube almost as tall as the post, and the room has no height to lower it over a
+standing one. The post, the hub and the leaf frame go into the container as one unit, and the bolted bracket is what makes that possible: the
+post's top end is no wider than the post until the unit is standing.
+
+1. In the shop, weld the floor plate and the top plug to the post, and grind the plug flush.
+2. Slide on the thrust collar and fix it, then the 51118 bearing, then the hub with the leaf frame and drum cage already welded to it.
+3. Strap the leaf frame to the post so the hub can't ride up, and bring the unit in with an engine crane or gantry (§2.4). The leaf top
+   is its highest point, so check it against the measured door header first.
+4. Stand the unit on the sub-plate, plumb the post and bolt the floor plate.
+5. Bolt the bracket to the post, mark the rail through the ear, take the bracket off, drill and set the rivet nuts, then refit and shim it.
+6. Swing the leaf in and fit the door frame, whose top seal landing hangs lower than the leaf top.
 
 The **moving hub** rides the post and swings with the frame: a **51118 single-direction
 thrust bearing** at the base carries the ~330 kg vertical load, and **two iglide J journal
@@ -499,7 +524,7 @@ with no bolts through the closed stile (Sheet 14). The hub is a 4-1/2in DOM tube
 bored Ø95 at each end for the bushings; it rests through the thrust bearing on a Ø150 × 25mm steel
 thrust collar fixed on the post (Sheet 10). The pivot post,
 its bearings, and the frame→hub bracket still require a **structural sign-off** before fab.
-The hinge-bracket weldment is Sheet 14 and the floor mount plate Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore) ([Appendix A](#appendix-a-fabrication-drawings)).
+The hinge-bracket weldment is Sheet 14 and the floor mount plate and roof bracket Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore; Detail F: the roof bracket) ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Sheet 10 — Pivot-Post Assembly (section on the swing axis)**
 ![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Assembly](assets/hingepanel-sheet10.png)
@@ -555,9 +580,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,088<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,142<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$5,131<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,838<!-- END costing:hp-housing-high --> |
-| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,594<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,144<!-- END costing:hp-swing-high --> |
+| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,602<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,152<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,190<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,490<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$12,003<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,614<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$12,011<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,622<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -622,7 +647,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top seal landing (3×1 RHS) welded under the frame top |
 | 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
-| 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay D-ring on a near bay beam; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye — outlines, hole patterns, thicknesses and welds |
+| 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay D-ring on a near bay beam; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye; Detail E: floor-plate bolt section; Detail F: pivot roof bracket — outlines, hole patterns, thicknesses and welds |
 | Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
 | Light-Trap 3 | Drum shell | C-shell flat pattern (single 80° opening) — cutting and rolling template — with the rivet line for the jamb-edge Al U-channels |
 | Light-Trap 4 | Drum shell-to-cap joint | Rolled rim-angle lip, stainless blind-rivet pattern and DP8010 bond; inset: brush-holder mount |

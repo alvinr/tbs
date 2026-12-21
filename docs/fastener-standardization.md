@@ -29,7 +29,8 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 |---|---|---|
 | M12 wall bolt | **M12×75 Gr.8.8 zinc PT, 91280A734** (11 × 10-pack) — the ONE wall-bolt length | IBC WH 16, film saddles 20 + far-left 8, walkway WF1/WF2 53 + WF3 12; 2 shim washers under the head (exterior) where the grip suits a 70 so the inside stick-out is unchanged (`WALL_BOLT_HEAD_SHIMS`) |
 | M12 nut lock | plain nut 90591A181 + split 91202A246 | every M12 through-bolt incl. the CJ (the class-10 nyloc retired) |
-| M12 pivot | M12×45 91280A722 | pivot floor + roof plates (the M12×40 25-pack retired) |
+| M12 pivot | M12×45 91280A722 | pivot floor plate 4 + roof-bracket cap 3 (the M12×40 25-pack retired) |
+| M10 hex | M10×50 Gr.8.8 zinc 91280A642 | door-frame anchors 14 + pivot roof bracket 3 |
 | M10 CSK | M10×50 91294A337 | light-trap F2 + F4 (stile plug 40 → 50mm, blind tap 45) |
 | M8 CSK | M8×20 18-8 FH 92125A284 | film J1 + light-trap F1 |
 | M8 hex | M8×20 Gr.8.8 zinc 91280A083 | mullion L-clips, shelf hinge cleat, Fan-B band |
@@ -170,7 +171,6 @@ the count/cost gap is tracked, not fabricated.
 |--------|-------|-------------------|
 | M4 grub ×3 | pinhole retaining ring | the ring counterbore depth (optics detail) |
 | M4×0.7 ×24 | toggle-clamp bases → carriage | the carriage mount detail (film-plane) |
-| M12 anchors ×12 | pivot floor/roof mount plates | the floor cross-member / roof-rail engagement (Sheet 10) |
 | M12 ×6 | pivot hinge brackets → jamb | likely an existing M12 length — confirm at blueprint |
 | M10 (all) | light-trap + door | **KEPT** (2026-09-07) — the light-trap's single CSK size; itemized as `ll-csk-m10x50` / `-x45` / `-x35` / `-x25` (ring, collar, stile, retainer) |
 

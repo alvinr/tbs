@@ -42,9 +42,13 @@ BBEAM_KG_PER_M = (k.LT_AXLE_BEAM_W * k.LT_BBEAM_H
                   - (k.LT_AXLE_BEAM_W - 2 * k.LT_AXLE_BEAM_T) * (k.LT_BBEAM_H - 2 * k.LT_AXLE_BEAM_T)) * 1e-6 * RHO_STEEL
 G = 9.81
 PIVOT_MOMENT_DESIGN_KNM = 3.6     # Ø89 post (3.500in OD × 0.250in wall) — SF ≈ 3.1 at this moment (report §5.5)
-THRUST_DESIGN_KG = 330
-M12_PROOF_KN = 84.3 * 600 / 1000  # tensile stress area × 8.8 proof stress            # 51118 thrust-bearing design load (report §5.5)
+THRUST_DESIGN_KG = 330            # 51118 thrust-bearing design load (report §5.5)
+M12_PROOF_KN = 84.3 * 600 / 1000  # tensile stress area × 8.8 proof stress
+M10_PROOF_KN = 58.0 * 600 / 1000
+RAIL_FY = 345                     # container top side rail, Corten (MPa)
+ROAD_G = {"x": 0.8, "yd": 0.5}    # CTU Code road accelerations: longitudinal / transverse (report §5.2)
 
+CTU_URL = "https://www.imo.org/en/OurWork/Safety/Pages/CTU-Code.aspx"
 _REPORT = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "hinged-panel-report.md")
 
 H = k.C_HGT / 1000.0          # panel height 2.388 m (matches whole-camera model)
@@ -167,20 +171,56 @@ def summary(rows):
     my = sum(kg * (at[1] - k.PIVOT_YD) for *_, kg, at in rows)
     lever_mm = math.hypot(mx, my) / total
     moment_knm = total * G * lever_mm / 1e6
-    # Post held at floor AND roof (fixed-fixed, the stiffer case for the floor end): the hub's two
-    # bushings put an opposing force pair F = M / bushing spacing on it; superpose the end reactions.
-    L = k.C_HGT - k.FLOOR_PLATE_T
-    zb = [z + k.PIVOT_BUSH_L / 2 - k.FLOOR_PLATE_T for z in k.PIVOT_BUSH_Z]   # bushing centers
-    F = moment_knm * 1e6 / (zb[1] - zb[0])                              # N
-    base_m = base_v = 0.0
-    for P, a in ((F, zb[0]), (-F, zb[1])):
-        b = L - a
-        base_m += P * a * b * b / L ** 2
-        base_v += P * b * b * (3 * a + b) / L ** 3
-    bolt_t = abs(base_m) / (2 * k.PIVOT_PLATE_BOLT_DY) / 2                # 2 bolts per row, weak axis
-    return dict(total=total, locks=sum(v for _, v in LOCKS), mats=mats,
+    zb = _bush_z()
+    F = moment_knm * 1e6 / (zb[1] - zb[0])                              # N — the hub's two bushings react the moment as a pair
+    base_v, base_m, roof = _post_ends({"x": (0.0, 0.0), "yd": (F, -F)})
+    return dict(total=total, locks=sum(v for _, v in LOCKS), mats=mats, cg=(mx / total, my / total),
                 lever_mm=lever_mm, moment_knm=moment_knm, bush_f_kn=F / 1e3,
-                base_m_knm=abs(base_m) / 1e6, base_v_kn=abs(base_v) / 1e3, bolt_t_kn=bolt_t / 1e3)
+                base_m_knm=base_m / 1e6, base_v_kn=base_v / 1e3, roof_v_kn=math.hypot(*roof.values()) / 1e3)
+
+
+def _bush_z():
+    """Hub bushing centers above the post's foot (the sub-plate top)."""
+    return [z + k.PIVOT_BUSH_L / 2 - k.FLOOR_PLATE_T for z in k.PIVOT_BUSH_Z]
+
+
+def _post_ends(loads):
+    """Post FIXED at the floor plate, PINNED at the roof bracket's bolt line, carrying (bottom, top) bushing loads per
+    axis (N): floor shear, floor moment, and the force the post puts into the container's top rail per axis."""
+    L = k.PIVOT_ROOF_BOLT_Z - k.FLOOR_PLATE_T
+    zb = _bush_z()
+    roof = {ax: sum(P * a * a * (3 * L - a) / (2 * L ** 3) for P, a in zip(ps, zb)) for ax, ps in loads.items()}
+    v = [sum(ps) - roof[ax] for ax, ps in loads.items()]
+    m = [sum(P * a for P, a in zip(ps, zb)) - roof[ax] * L for ax, ps in loads.items()]
+    return math.hypot(*v), math.hypot(*m), roof
+
+
+def transport_cases(sm):
+    """Panel swung and stayed on the road: gravity plus one CTU Code acceleration at a time. The stays lie along Yd and only
+    pull (toward the near wall), so they take the torque about the pivot only where it would swing the panel further in."""
+    zb = _bush_z()
+    a = math.radians(k.SWING_LOCK_DEG)
+    ox, oy = sm["cg"]
+    cg = {"x": ox * math.cos(a) - oy * math.sin(a), "yd": ox * math.sin(a) + oy * math.cos(a)}    # swung CG from the pivot
+    W = (sm["total"] + sm["locks"]) * G
+    z_cg = (k.LT_CAGE_BOT + k.PANEL_Z_TOP) / 2 - k.FLOOR_PLATE_T          # mid-height of the swinging assembly
+    z_stay = sum(k.LT_STAY_ANCHOR_Z) / 2 - k.FLOOR_PLATE_T
+    out = []
+    for ax, g in ROAD_G.items():
+        for sgn in (1, -1):
+            f = {"x": 0.0, "yd": 0.0}
+            f[ax] = sgn * g * W
+            torque = cg["x"] * f["yd"] - cg["yd"] * f["x"]
+            stay = -max(torque, 0.0) / (k.LT_STAY_ANCHOR_X - k.PIVOT_X)
+            loads = {}
+            for u in ("x", "yd"):
+                fs = stay if u == "yd" else 0.0
+                top = (z_cg * f[u] + z_stay * fs + W * cg[u] - zb[0] * (f[u] + fs)) / (zb[1] - zb[0])
+                loads[u] = (f[u] + fs - top, top)
+            v, m, roof = _post_ends(loads)
+            out.append(dict(ax=ax, g=sgn * g, stay=stay, v=v, m=m, roof=roof, roof_v=math.hypot(*roof.values()),
+                            bolt_t=m / (2 * k.PIVOT_PLATE_BOLT_DY) / 2))     # 2 bolts per row, weak axis
+    return out
 
 
 def table_md():
@@ -200,17 +240,31 @@ def table_md():
             out.append(f"| | **{letter} subtotal** | | **{sum(r[2] for r in items):.1f}** |")
     out.append(f"| | **MOVABLE TOTAL (carried-rotating)** | | **≈{sm['total']:.0f}** |")
     out.append(f"| | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +{sm['locks']:.0f} |")
-    t = sm["total"]
-    mat_txt = ", ".join(f"{m if m.split('/')[0].isupper() else m.lower()} {kg:.0f} kg ({kg / t * 100:.0f}%)"
+    cases = transport_cases(sm)
+    worst, fm = max(cases, key=lambda c: c["roof_v"]), max(cases, key=lambda c: c["m"])
+    n = len(k.PIVOT_ROOF_BOLT_DXS)
+    wall = 4 * math.pi * RAIL_FY * k.CONTAINER_TOP_RAIL_T ** 2 / 4 / 1e3      # circular yield-line fan about one nut, kN
+    mat_txt = ", ".join(f"{m if m.split('/')[0].isupper() else m.lower()} {kg:.0f} kg ({kg / sm['total'] * 100:.0f}%)"
                         for m, kg in sorted(sm["mats"].items(), key=lambda x: -x[1]))
+    t, v = abs(worst["roof"]["yd"]) / n / 1e3, abs(worst["roof"]["x"]) / n / 1e3
     out += ["", f"**By material:** {mat_txt}.", "",
             f"**Pivot loads.** The movable mass sits {sm['lever_mm'] / 1000:.2f}m from the swing axis "
             f"(mass-weighted plan centroid), so it puts **{sm['moment_knm']:.1f} kN·m** on the pivot post "
             f"against the {PIVOT_MOMENT_DESIGN_KNM} kN·m the post is sized for, and "
-            f"**{t:.0f} kg** on the thrust bearing against its {THRUST_DESIGN_KG} kg design load (§5.5). "
+            f"**{sm['total']:.0f} kg** on the thrust bearing against its {THRUST_DESIGN_KG} kg design load (§5.5). "
             f"The hub reacts that moment through its two bushings as a {sm['bush_f_kn']:.1f} kN force pair. "
-            f"With the post held at floor and roof, the floor end sees {sm['base_v_kn']:.1f} kN shear and "
-            f"{sm['base_m_knm']:.2f} kN·m, which loads each floor-plate M12 to {sm['bolt_t_kn']:.1f} kN "
+            f"The post is fixed at its floor plate and pinned at the roof bracket (§5.5): standing, each end takes "
+            f"{sm['roof_v_kn']:.1f} kN of shear and the floor moment is negligible.",
+            "",
+            f"**Road loads.** Swung and stayed, the panel is checked with the [CTU Code]({CTU_URL}) road accelerations, "
+            f"{ROAD_G['x']:g} g along the container and {ROAD_G['yd']:g} g across it, one at a time with gravity; the stays are "
+            f"credited only where the load puts them in tension. The post pulls the roof bracket with up to "
+            f"**{worst['roof_v'] / 1e3:.1f} kN** ({abs(worst['roof']['yd']) / 1e3:.1f} kN away from the far wall, "
+            f"{abs(worst['roof']['x']) / 1e3:.1f} kN along it), so each of its {n} M10 carries {t:.1f} kN of tension and "
+            f"{v:.1f} kN of shear (M10 Gr.8.8 proof load {M10_PROOF_KN:.1f} kN). The assumed {k.CONTAINER_TOP_RAIL_T}mm rail wall is the "
+            f"weak link: it starts to bend at about {wall:.1f} kN (yield line, 4π·Fy·t²/4 with Fy {RAIL_FY} MPa), SF "
+            f"{wall / (abs(worst['roof']['yd']) / 1e3):.1f} with the whole pull on one nut. The floor plate sees up to "
+            f"{max(c['v'] for c in cases) / 1e3:.1f} kN of shear and {fm['m'] / 1e6:.2f} kN·m; the moment loads each M12 to {fm['bolt_t'] / 1e3:.1f} kN "
             f"(M12 Gr.8.8 proof load {M12_PROOF_KN:.1f} kN)."]
     return "\n".join(out)
 
@@ -270,6 +324,11 @@ def main():
     print(f"  MOVABLE + transport locks:                   {grand + sm['locks']:6.1f} kg")
     print(f"\n  Swing moment on pivot post: {sm['moment_knm']:.2f} kN·m at {sm['lever_mm']:.0f} mm "
           f"(design {PIVOT_MOMENT_DESIGN_KNM} kN·m)")
+    print(f"  Post ends, standing: roof {sm['roof_v_kn']:.2f} kN; floor {sm['base_v_kn']:.2f} kN, {sm['base_m_knm']:.3f} kN·m")
+    print("  Post ends, road (swung + stayed; roof = force into the top rail):")
+    for c in transport_cases(sm):
+        print(f"      {c['g']:+.1f} g {c['ax']:2s}  roof {c['roof_v'] / 1e3:.2f} kN (x {c['roof']['x'] / 1e3:+.2f}, yd {c['roof']['yd'] / 1e3:+.2f})"
+              f"  floor {c['v'] / 1e3:.2f} kN, {c['m'] / 1e6:.2f} kN·m, {c['bolt_t'] / 1e3:.2f} kN/bolt  stays {c['stay'] / 1e3:+.2f} kN")
 
     print("\n  By material (movable assembly):")
     for m, kg in sorted(sm["mats"].items(), key=lambda x: -x[1]):

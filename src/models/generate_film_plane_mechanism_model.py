@@ -602,8 +602,9 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         # FAR-LEFT (rear) bracket WALL FIXING — exterior backing plate + 4× M12 through the far wall (# 2026-08-19). The flange (above) is the interior plate the rail butts; this adds the exterior plate +
         # bolts. 120×100 (Z-extent botf-14 .. botf+86; 96→100 per the 5mm cut rule, grown DOWN) — sized so the
         # 4× M12 get ≥18mm edge distance (1.5·D, edge lint) AND the TL flange top (2348, UNCHANGED — the extra
-        # 4mm went below) still clears the pivot ROOF-mount plate at Z2368 (a full 150-tall saddle would foul
-        # it, which is why the far-left carries a flange bracket).
+        # 4mm went below) stays under the pivot post's roof-bracket bolts (a full 150-tall saddle would foul the bracket's
+        # ear, which is why the far-left carries a flange bracket). It overlaps the ASSUMED container top side rail
+        # (underside TOP_RAIL_Z0, 2328) — measure the rail before cutting this flange (docs/TODO.md).
         _fp_t = ov.FP_CORNER_SEAT_PLATE_T
         P.append(draw.ruby_box(f"FP far-left EXT plate {tag}", cx - 60, ov.C_WID + ov.WALL_T, botf - 14, 120, _fp_t, sec_h + 24, color=C_STEEL))
         for _bx in (cx - 38, cx + 38):

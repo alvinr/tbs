@@ -22,13 +22,13 @@
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,183 | $1,243 | $1,333 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $5,131 | $5,484 | $5,838 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,797 | $3,289 | $3,796 |
-| **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,784 | $4,209 | $4,634 |
+| **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,792 | $4,217 | $4,642 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $3,088 | $3,115 | $3,142 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $290 | $297 | $302 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$38,807** | **$43,776** | **$57,155** |
+| **TOTAL (excl. own transport, lens)** | **$38,815** | **$43,784** | **$57,163** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -124,7 +124,7 @@ A view-camera-style movable film plane: a **fixed-size rigid** plane with four i
 
 The full itemized parts list is the [Film Plane Mechanism report Parts List](film-plane-mechanism-report.md), held in the parts registry. The cost roll-up is the [Section total](#section-total) below.
 
-**Wall-seat saddles** — each of the 8 rail ends anchors to the container: **4 on a standalone wall-seat saddle**, the **2 far-left ends on the pivot-post floor/roof mount plates**, and the **2 bottom-right (BR) ends on a corner plate shared with the right walkway**. The **right** rails are permanently bolted; the **left** rails drop into their saddles on knurled thumb screws so they lift out for the drum swing.
+**Wall-seat saddles** — each of the 8 rail ends anchors to the container: **4 on a standalone wall-seat saddle**, the **2 far-left ends on flange brackets through-bolted to the far wall beside the pivot post**, and the **2 bottom-right (BR) ends on a corner plate shared with the right walkway**. The **right** rails are permanently bolted; the **left** rails drop into their saddles on knurled thumb screws so they lift out for the drum swing.
 
 ### Section total
 
@@ -297,13 +297,13 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 <!-- BEGIN costing:swingpivot -->
 | Item | Low | Mid | High | Notes |
 |------|-----|-----|------|-------|
-| 3.500in OD × 0.250in wall welded tube pivot post (2,380mm) | $368 | $368 | $368 | carries ~3.6 kN·m swing cantilever; 2026-12-17: tube $368.23 firm (Metal Supermarkets 96in) + hub/collar est.; Metal Supermarkets / local fab |
+| 3.500in OD × 0.250in wall welded tube pivot post (2,273mm) | $368 | $368 | $368 | carries ~3.6 kN·m swing cantilever; 2026-12-17: tube $368.23 firm (Metal Supermarkets 96in) + hub/collar est.; Metal Supermarkets / local fab |
 | Pivot hub tube — 4-1/2in OD × 1/2in wall DOM, 76in (Ø112 finished) | $250 | $335 | $420 | 2026-12-18m: NEW — was lumped in the post line; est. |
 | Pivot thrust collar blank — 1 × 6 × 6in ground steel (1388K511, Ø150 × 25) | $68 | $68 | $68 | 2026-12-18m: NEW — est. |
 | Machine the pivot hub + thrust collar + post journal bands | $250 | $375 | $500 | 2026-12-18m: NEW — hub OD + Ø95 H7 bores, collar, journal polish; est., firm at quote |
 | Hub hinge-bracket blocks — 2 × 3in bar, 1 ft (8910K105, 3 blocks) | $100 | $100 | $99 | 2026-12-18m: NEW — est. |
-| Pivot plate bolts — roof + floor 8× M12×45 (91280A722, 10-pack) into 4 weld nuts (93337A700) + split locks (shared) | $25 | $25 | $25 | 2026-12-20: fastener consolidation — roof bolts onto the floor M12×45 10-pack (8 of 10; the 91280A720 25-pack retired −21.91) + the swing share of the split-lock pack (+1.22) (-20/-21/-21) |
-| Pivot floor/roof mount plates + 3 hinge brackets — cut, drill, weld (fab) | $70 | $95 | $120 | 2026-11-22: 200×140×20 rectangular plates (post 75mm off the wall), floor plate into the left floor-anchor sub-plate, 8× M12; 2026-08-28: + 3 welded hub brackets (previously uncosted); local fab / McMaster — Sheet 10 |
+| Pivot fasteners — 7× M12×45 (91280A722, 10-pack): 4 floor plate into weld nuts (93337A700), 3 roof-bracket cap; + split locks (shared) + 3 M10 rivet nuts (95105A199, 10-pack) | $33 | $33 | $33 | 2026-12-21: + M10 rivet nuts 95105A199 $8.12/10 for the roof bracket (its M10×50 bolts + washers come from the door-frame packs); M12×45 pack 7 of 10 |
+| Pivot floor mount plate + roof bracket + 3 hinge brackets — cut, drill, weld (fab) | $70 | $95 | $120 | 170×140mm × ¾in floor plate into the left floor-anchor sub-plate; roof bracket (¾in cap, ½in ear, tapped post plug) from stock already bought; 3 welded hub brackets; local fab — Sheets 10/18 |
 | Thrust ball bearing, 51118 (Ø90 bore, single-direction) | $80 | $80 | $80 | Bearings Direct $80.03 firm; SF>50 on the 3.24 kN axial |
 | iglide J flange bushings, Ø90 bore (×2) | $261 | $261 | $261 | igus JFM-9095-100 $130.53 ea, ships in days (replaced the $211/ea 3-mo-lead GGB DU) |
 | Drum support cage — cut + weld (2×2 SHS on the panel frame order) | $70 | $95 | $120 | Local fab |
@@ -514,13 +514,13 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,183 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $5,131 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,797 |
-| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,784 |
+| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,792 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,088 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $290 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$38,447** |
+| **Scenario A total** | **~$38,455** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -537,14 +537,14 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,243 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $5,484 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,289 |
-| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $4,209 |
+| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $4,217 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,115 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $297 |
 | Cyanotype chemistry + substrate (50 prints) | $1,480 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$44,576** |
+| **Scenario B total (excl. CDL)** | **~$44,584** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -552,11 +552,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $43,676 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $43,684 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$135,246–$165,246** |
+| **Scenario C total** | **~$135,254–$165,254** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

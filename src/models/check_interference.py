@@ -461,7 +461,7 @@ _SANCTIONED_SOLID = [
     ("long beam", "fp combined", "right long beam seated on the combined corner plate"),
     ("u-rail", "saddle seat", "film depth-rail bears on its wall-seat saddle (336)"),
     ("u-rail", "saddle upstand", "film depth-rail END butts/bolts to the saddle upstand (inside-face joint, 336)"),
-    ("pivot post", "roof mount plate", "pivot post seated in its roof mount"),
+    ("pivot post", "roof bracket", "roof bracket cap seated + bolted on the pivot post end"),
     # — Welded FRAME joints / bearing fits / one-piece parts — model-wide --solids pass (2026-10-22).
     #   Deliberately NOT here (left OPEN pending a seat/slot-depth design review): the light-trap HOUSING
     #   SKIN seats — H-mullion↔arc/band/cap, rim-angle↔cap/arc/edge-channel, edge-channel↔wiper.
@@ -782,6 +782,8 @@ _SANCTIONED_BOLT = [
      "the bolt threads through its own nyloc nut — the nut is not a member plate"),
     ("Cheek Through-Bolt", "Crush Tube", "EDGE",
      "the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge"),
+    ("Pivot roof bracket rail bolt", None, "PROJECT",
+     "M10×50 (door-frame pack) through the bracket ear into a blind rivet nut in the container's hollow top side rail — the rail is not drawn, the tail ends in its hollow"),
     ("X-way stop set screw", None, "FLOATING",
      "M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set"),
     ("Seat thumb screw", None, "FLOATING",

@@ -87,7 +87,7 @@ STEPS = [
                       cp.drains_ports(sump_on_skid=True, tote_side=("only", ("IBC-2",))), cp.frame(part="rails"), cp.tote_restraint())),
     (1, "1.8", "P1 Floor Sub-Plate", "Left-walkway floor-anchor sub-plate (strongback) — survey the cross-members, then lay + self-tap it before the pivot and framing bolt to it",  # before the hinge panel: the swing-pivot floor plate bolts to it (1.9); the Phase-3 floor-leg brackets (3.7) bolt to it too.  The IBC-frame sub-plate rides in with the frame posts (1.1).
         lambda: '\n'.join(wm.left_floor_cantilevers(part="plate"))),
-    (1, "1.9", "P1 Hinge Panel",   "Hinge panel (excl. light-trap drum)",
+    (1, "1.9", "P1 Hinge Panel",   "Hinge panel (excl. light-trap drum) — post, hub + leaf frame stood as one unit, then the pivot roof bracket and the door frame",
         lambda: _join(lt.door_frame(), ov.light_seal(), lt.panel_pivot())),
 
     # ── Phase 3 — Framing (Phase 2 = re-measure, no geometry) ──

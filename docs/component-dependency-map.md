@@ -347,7 +347,7 @@ Equipment in the IBC corridor is shadow-free.*
 | Swung door clearance | +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_clearance_mm -->mm (bay front-right corner, to the closed-door inner face) | — |
 
 *Components: Ø89 (3.500in OD × 0.250in wall) pivot post on a thrust collar + top/bottom hub bearings (51118 thrust +
-2× Ø90 journal), 170×140mm × ¾in floor/roof mount plates (floor plate on the left floor-anchor sub-plate),
+2× Ø90 journal), 170×140mm × ¾in floor mount plate on the left floor-anchor sub-plate, bolted roof bracket to the container's top side rail (`PIVOT_ROOF_*`, `TOP_RAIL_*`),
 drum support cage (2×2×0.120in steel SHS), top + bottom wall stays + 4-bolt wall anchor
 plates.*
 

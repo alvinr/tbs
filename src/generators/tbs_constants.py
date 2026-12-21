@@ -679,6 +679,13 @@ WALL_T            = 40    # container wall envelope depth (mm) — nominal solid
 # if the actual container measures shallower. MEASURE the real container to confirm before ordering.
 CONTAINER_CORRUGATION_DEPTH = 30   # mm — side-wall corrugation, conservative max of the 25–30mm ISO range
 CONTAINER_WALL_SHEET_T = 1.6      # mm — side-wall Corten sheet; ONE sheet, folded into the corrugation
+# Container top side rail + roof sheet — ASSUMED, MEASURE ON THE CONTAINER (docs/TODO.md): a 60 × 60 × 3 RHS along the top of
+# each side wall, its outer face flush with the wall crests, the roof sheet lying on its top face (so the rail top is at
+# the ceiling, the underside of the roof troughs). The square-tube rail + sheet-on-top arrangement: US 12,703,564 B2 Figs 1–2.
+CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL_T = 60, 3
+CONTAINER_ROOF_CORR_DEPTH, CONTAINER_ROOF_SHEET_T = 20, 2
+TOP_RAIL_YD0 = C_WID + CONTAINER_CORRUGATION_DEPTH - CONTAINER_TOP_RAIL   # 2332 — far rail inner face (stands 30mm inboard of the wall flats)
+TOP_RAIL_Z0  = C_HGT - CONTAINER_TOP_RAIL                                 # 2328 — rail underside
 # Side-wall corrugation profile (ISO 20ft trapezoid, as electrical Sheet 9 draws it): outer crest flat · web (plan run) ·
 # valley (the inner flat a wall bolt passes, its crush sleeve filling the hollow outside it). CONFIRM ON THE REAL WALL.
 CONTAINER_CORR_CREST, CONTAINER_CORR_WEB, CONTAINER_CORR_VALLEY = 72, 68, 70
@@ -2417,7 +2424,7 @@ LEFT_WK_CANT_WIDE_REACH = WALKWAY_LEFT_X + WALKWAY_LEFT_WIDE_W  # = 880 — wide
 FLOOR_SUBPLATE_WALL_GAP = 5
 LEFT_SUBPLATE_YD0 = min(LEFT_WK_CANT_LEG_YDS) - LEFT_WK_CANT_FOOT[1] // 2 - 30      # 190
 LEFT_SUBPLATE_YD1 = C_WID - FLOOR_SUBPLATE_WALL_GAP                                  # 2357
-# Pivot-post floor/roof mount plates: rectangular, since the post axis is only 75mm off the far wall
+# Pivot-post floor mount plate: rectangular, since the post axis is only 75mm off the far wall
 # (a round plate would run into it) and the floor plate must stay off the tray (X ≤ PROC_TRAY_X_L).
 PIVOT_PLATE_W  = 170    # X (mm) — 2026-11-24: 200→170 so the tray-side edge sits 20mm off the tray (was 5mm)
 PIVOT_PLATE_D  = 140    # Yd (mm) — wall-side edge at PIVOT_YD + 70 = 2357
@@ -2441,7 +2448,7 @@ assert PIVOT_X + PIVOT_PLATE_W / 2 <= PROC_TRAY_X_L
 
 # ── Hinged light-trap panel: detail values shared by the 2D set (generate_hingepanel_diagram.py) and the
 #    3D light-trap model (generate_lighttrap_model.py). Each was the same literal in both; one home here. ──
-PIVOT_PLATE_BOLT_D  = 12     # M12 — pivot floor/roof plate → sub-plate bolts
+PIVOT_PLATE_BOLT_D  = 12     # M12 — pivot floor plate → sub-plate bolts, and the roof bracket's cap → post-plug bolts
 PIVOT_PLATE_HOLE_D  = 14     # clearance hole for the M12 (floor mount plate, Sheet 18)
 # Floor plate → sub-plate: an 8mm plate holds only 8mm of M12 thread, so each of the 4 sub-plate holes is drilled to
 # the weld nut's pilot diameter (Ø14.8) and an M12 HEX weld nut is fillet-welded under it, pilot up in the hole; the nut sits in a counterbore in the floor ply.
@@ -2600,6 +2607,38 @@ LT_FRAME_RIVNUT_FL_T  = 0.9    # flange thickness — sits between the frame and
 LT_FRAME_RIVNUT_BODY_D = 13.5  # body Ø = drill Ø
 LT_FRAME_RIVNUT_SET_L = 10.8   # installed length under the flange (3.8–7.9mm grip)
 LT_FRAME_POST_WALL    = 6      # container rear corner-post wall — nominal; MEASURE before drilling (3.8–7.9mm for 95105A207)
+# Pivot-post ROOF bracket (hingepanel Sheet 18 Detail F): a cap bolted down onto the open end of the post + an upstanding ear
+# bolted to the container's top side rail through blind M10 rivet nuts. Bolted, not welded, to the post: the hub, bearing and
+# collar go on over the post top, and the post stands up under the ceiling without the bracket. The rail reaches 45mm short of
+# the post axis, so a flat plate at the ceiling would run into it — the post stops short and only the ear reaches the rail.
+# PINNED end: it holds the post top in plan (X + Yd), carries no weight and never touches the roof sheet.
+PIVOT_ROOF_CAP_Z0   = 2281     # post top = cap underside (Z)
+PIVOT_ROOF_CAP_T    = PIVOT_PLATE_T    # 19.05 — ¾in, from the second 9143K797 blank
+PIVOT_ROOF_CAP_Z1   = PIVOT_ROOF_CAP_Z0 + PIVOT_ROOF_CAP_T    # 2300
+PIVOT_ROOF_W        = 120      # cap + ear width (X), centered on the post axis
+PIVOT_ROOF_CAP_YD   = (PIVOT_YD - 45, PIVOT_YD + 47)     # covers the Ø88.9 post end; the far side also lands the ear's outer fillet
+PIVOT_ROOF_EAR_T    = 12.7     # ½in plate — the 7702N733 bearing-plate bar's offcut
+PIVOT_ROOF_EAR_WELD = 5        # fillet leg, ear → cap, both faces
+PIVOT_ROOF_EAR_BOLT_H = round(TOP_RAIL_Z0 + CONTAINER_TOP_RAIL / 2 - PIVOT_ROOF_CAP_Z1)   # 58 — cap top → bolt line, at mid-height of the rail face
+PIVOT_ROOF_EAR_H    = PIVOT_ROOF_EAR_BOLT_H + 20      # 78 — 2D of plate above the bolt line
+PIVOT_ROOF_BOLT_Z   = PIVOT_ROOF_CAP_Z1 + PIVOT_ROOF_EAR_BOLT_H   # 2358
+PIVOT_ROOF_BOLT_DXS = (-40, 0, 40)     # 3× M10 (X from the post axis); 20mm to each ear end
+PIVOT_ROOF_BOLT_HOLE_D = 11
+PIVOT_ROOF_EAR_Z1   = PIVOT_ROOF_CAP_Z1 + PIVOT_ROOF_EAR_H    # 2378 — 10mm under the ceiling
+PIVOT_ROOF_SHIM_N   = 2        # M10 flat washers (91166A280) over each rivet-nut flange — the shim across the ear → rail gap; add or remove to the measured gap
+PIVOT_ROOF_GAP      = LT_FRAME_RIVNUT_FL_T + PIVOT_ROOF_SHIM_N * LT_FRAME_WASHER_T    # 4.9 — ear face → rail face
+PIVOT_ROOF_EAR_YD1  = TOP_RAIL_YD0 - PIVOT_ROOF_GAP           # 2327.1 — ear outer face
+PIVOT_ROOF_EAR_YD0  = PIVOT_ROOF_EAR_YD1 - PIVOT_ROOF_EAR_T   # 2314.4
+PIVOT_ROOF_BOLT_L   = LT_FRAME_ANCHOR_L        # M10×50 — the door-frame anchor bolt pack
+PIVOT_ROOF_PLUG_D, PIVOT_ROOF_PLUG_T = 75.5, 12.7      # ½in disc welded flush in the post end (Ø76.2 bore), tapped M12 through
+PIVOT_ROOF_CAP_BOLTS = ((0, -22), (-19, 5), (19, 5))   # 3× M12×45 (dX, dYd from the post axis), clear of the ear's inner fillet
+assert PIVOT_ROOF_CAP_YD[0] <= PIVOT_YD - PIVOT_POST_OD / 2 and PIVOT_ROOF_CAP_YD[1] >= max(PIVOT_YD + PIVOT_POST_OD / 2, PIVOT_ROOF_EAR_YD1 + PIVOT_ROOF_EAR_WELD)
+assert PIVOT_ROOF_CAP_Z1 < TOP_RAIL_Z0 - 10 and PIVOT_ROOF_EAR_Z1 <= C_HGT - 5
+assert PIVOT_ROOF_W / 2 - PIVOT_ROOF_BOLT_DXS[-1] >= 1.5 * LT_FRAME_ANCHOR_D
+assert LT_FRAME_WASHER_T + PIVOT_ROOF_EAR_T + PIVOT_ROOF_GAP + LT_FRAME_RIVNUT_SET_L + 5 <= PIVOT_ROOF_BOLT_L <= LT_FRAME_WASHER_T + PIVOT_ROOF_EAR_T + PIVOT_ROOF_GAP + CONTAINER_TOP_RAIL - CONTAINER_TOP_RAIL_T - 5   # through the set nut, short of the rail's outer wall
+assert M12_SPLIT_T + PIVOT_ROOF_CAP_T + PIVOT_ROOF_PLUG_T <= PIVOT_FLOOR_BOLT_L                     # the M12×45 fills the plug's thread
+assert math.hypot(PIVOT_ROOF_W / 2, PIVOT_ROOF_CAP_YD[1] - PIVOT_YD) + 25 < PIVOT_X - (HP_STILE_X0 + HP_STILE_W)   # bracket inside the swinging leaf's 125mm inner radius
+assert PIVOT_X + PIVOT_ROOF_W / 2 + 5 <= FP_X_L - FP_RAIL_FLANGE / 2                                # clear of the film plane's top-left rail stub (web outer face X241)
 # fixed left box → door-frame stile: M8 bolts through the stile + a spacer sleeve across the EPDM zone into a weld nut
 # inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
 HP_BOX_BOLT_D       = 8

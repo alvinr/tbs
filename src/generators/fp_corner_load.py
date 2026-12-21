@@ -26,6 +26,7 @@ import tbs_constants as c
 # 304 stainless (annealed) — parts.py fp-cross-slide note: yield ~215 MPa.
 SY_304 = 215.0        # MPa, annealed yield
 WELD_ALLOW = 0.3 * 552.0   # MPa, AWS fillet allowable on the throat, E308L (80 ksi)
+WELD_ALLOW_E70 = 0.3 * 482.0   # MPa, AWS D1.1 fillet allowable on the throat, E70 (70 ksi) on A36
 E_304 = 193_000.0     # MPa, Young's modulus
 G = 9.81              # m/s²
 
@@ -280,6 +281,55 @@ def skate_guide_check(P_N=None):
     return r
 
 
+RHO_6061 = 2700e-9                    # kg/mm³
+SY_CORTEN = 345.0                     # MPa — container wall sheet yield (weathering steel)
+SHOCK_G = 2.0                         # downward transport / handling shock, as C5's uplift basis
+M8_PROOF_N, M12_PROOF_N = 36.6 * 450.0, 84.3 * 580.0   # N — M8 A2-70 seat screw; M12 class 8.8 wall bolt (stress area × proof stress)
+
+
+def stub_joint_check(P_N=None):
+    """C6 — the left rail STUB on its far-wall flange. The stub is a cantilever off the far wall: worst case the skate stands at
+    the removable/stub cut with the bottom corner's whole W/2 plus half the removable section, ×SHOCK_G. The seat's inboard
+    edge is the prop and the outer M8 the hold-down; the roll couple (C5) shares over both M8s against the flange toe.
+    TL carries less (its corner only guides), so BL governs. Asserts every margin; returns the figures."""
+    if P_N is None:
+        P_N = moving_mass_kg() * G / 2.0
+    t, tw, hw = c.FP_RAIL_WALL_T, c.FP_RAIL_WEB_T, c.FP_RAIL_FLANGE / 2
+    a_rail = 2 * c.FP_RAIL_FLANGE * t + (c.FP_RAIL_WEB - 2 * t) * tw
+    P = SHOCK_G * (P_N + a_rail * c.LEFT_CUT_YD * RHO_6061 * G / 2)
+    L = c.C_WID - c.FP_RAIL_END_FLANGE_T - c.LEFT_CUT_YD
+    seat, e1 = c.FP_STUB_SEAT_L, c.FP_BR_SEAT_SCREW_YD[0]
+    M = P * L
+    t_lever = P * (L - seat) / (seat - e1)                # outer M8, stub levering over the seat's inboard edge
+    t_roll = skate_guide_check(P_N)["M_Nm"] * 1000 / hw / len(c.FP_BR_SEAT_SCREW_YD)
+    T = t_lever + t_roll
+    x = hw - tw                                           # screw line → web: the bottom flange bends between them
+    sig_fl = T * x / ((16 + 2 * x) * t ** 2 / 6)          # Ø16 head, 45° spread
+    # coped TL section: web stub + bottom flange, as if the whole moment reached it (it sits over the seat, so it doesn't)
+    h = c.FP_JOINT_TOP_H - t
+    Aw, Af = h * tw, c.FP_RAIL_FLANGE * t
+    yb = (Aw * (t + h / 2) + Af * t / 2) / (Aw + Af)
+    I = Aw * (t + h / 2 - yb) ** 2 + tw * h ** 3 / 12 + Af * (yb - t / 2) ** 2 + c.FP_RAIL_FLANGE * t ** 3 / 12
+    sig_cope = M * (c.FP_JOINT_TOP_H - yb) / I
+    # weld group on the flange (5mm fillets): both sides of the gusset, the seat's underside either side of it, the seat's ends
+    th, gh, st, gt = 5 * 0.707, c.FP_STUB_GUSSET_H, c.FP_CORNER_SEAT_T, c.FP_CORNER_SEAT_PLATE_T
+    legs = [(2 * gh * th, gh / 2, 2 * th * gh ** 3 / 12), ((c.FP_STUB_SEAT_W - gt) * th, gh, 0.0), (2 * st * th, gh + st / 2, 2 * th * st ** 3 / 12)]
+    A = sum(q[0] for q in legs); zc = sum(q[0] * q[1] for q in legs) / A
+    Iw = sum(q[2] + q[0] * (q[1] - zc) ** 2 for q in legs)
+    sig_weld = math.hypot(M * max(zc, gh + st - zc) / Iw, P / A)
+    # wall: bolt tension about the flange's bottom edge; half the moment each way into the corrugated sheet over the plate's width
+    z1 = c.FP_FAR_FLANGE_H - c.FP_JOINT_BOLT_EDGE
+    z0 = z1 - c.FP_FAR_BOLT_DZ
+    t_bolt = M * z1 / (z1 ** 2 + z0 ** 2) / 2
+    hc = c.WALL_SLEEVE_L / 2                              # corrugation half-depth; half the sheet lies in the two flats, half in the slopes
+    s_wall = c.CONTAINER_WALL_SHEET_T * hc * (0.5 + 0.5 / 3)
+    sig_wall = M / 2 / (s_wall * (c.FP_FAR_FLANGE_X[1] - c.FP_FAR_FLANGE_X[0]))
+    r = dict(P=P, M_Nm=M / 1000, T=T, sf_screw=M8_PROOF_N / T, sf_flange=SY_6061 / sig_fl, sf_cope=SY_6061 / sig_cope,
+             sf_weld=WELD_ALLOW_E70 / sig_weld, t_bolt=t_bolt, sf_bolt=M12_PROOF_N / t_bolt, sig_wall=sig_wall, sf_wall=SY_CORTEN / sig_wall)
+    assert min(r["sf_flange"], r["sf_cope"], r["sf_weld"]) >= 1.3 and r["sf_screw"] >= 3 and r["sf_bolt"] >= 5 and r["sf_wall"] >= 3, f"far-left stub joint margin: {r}"
+    return r
+
+
 def main():
     m = moving_mass_kg()
     W = m * G
@@ -325,6 +375,11 @@ def main():
           f"load axle σ {g['sig_axle']:.0f} MPa with the brake locked (SF {g['sf_axle']:.1f})")
     print(f"  UPLIFT: the top guide ({c.FP_GUIDE_TOP_GAP:g}mm under the top flange, keepers {c.SKATE_KEEPER_CLR:.1f}mm) is the first stop — "
           f"{g['uplift']:.0f} N (2 g shock) on its outer ring vs ≈{GUIDE_C0_AXIAL:.0f} N static axial capacity (SF {g['sf_uplift']:.1f})")
+
+    j = stub_joint_check(P)
+    print(f"\nC6 — FAR-LEFT STUB JOINT (skate at the cut, {SHOCK_G:g} g): {j['P']:.0f} N → {j['M_Nm']:.0f} N·m at the flange; outer M8 {j['T']:.0f} N (SF {j['sf_screw']:.0f}); "
+          f"rail flange under its head SF {j['sf_flange']:.1f}; coped section SF {j['sf_cope']:.1f}; seat + gusset weld SF {j['sf_weld']:.1f}; "
+          f"upper M12 {j['t_bolt']:.0f} N each (SF {j['sf_bolt']:.0f}); wall sheet {j['sig_wall']:.0f} MPa (SF {j['sf_wall']:.0f})")
 
     print("\nRendering review sheet:")
     render_png()

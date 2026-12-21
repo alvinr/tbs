@@ -333,7 +333,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1 × 12 flat-head (90° countersunk) hex-drive screw, 316 SS — axle → plate + Z bar → J1 spacer](https://www.mcmaster.com/93395A354/) (93395A354) | 28 ea | McMaster-Carr | film | far-walkway | $19 |
 | [Acetal tube 5/8in OD × 3/8in ID, 2 ft — axle spacer sleeves (16, lathe: bore Ø10.1, turn OD Ø14)](https://www.mcmaster.com/1808T192/) (1808T192) | 1 2 ft tube | McMaster-Carr | film | far-walkway | $9 |
 | [M10 small-OD washer (DIN 433 class), 316 SS, Ø10.5 × Ø18 × 1.6mm — under the axle circlip](https://www.mcmaster.com/98690A115/) (98690A115) | 16 ea | McMaster-Carr | film | far-walkway | $8 |
-| [M8×1.25 × 12 flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail ends → seats](https://www.mcmaster.com/92125A280/) (92125A280) | 16 ea | McMaster-Carr | film | far-walkway | $17 |
+| [M8×1.25 × 12 flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail ends → seats](https://www.mcmaster.com/92125A280/) (92125A280) | 12 ea | McMaster-Carr | film | far-walkway | $17 |
 | [M4×0.7 × 8 flat-head (90° countersunk) hex-drive screw, 18-8 SS — seat angle → carriage plate](https://www.mcmaster.com/92125A188/) (92125A188) | 6 ea | McMaster-Carr | film | far-walkway | $9 |
 | [M4×0.7 threaded rod, 18-8 SS, 300mm (McMaster 90024A221) — lengthened rail-brake spindles (2 × 40mm)](https://www.mcmaster.com/90024A221/) (90024A221) | 1 300mm rod | McMaster-Carr | film | far-walkway | $6 |
 | [M6×1 × 25 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A242) — SP1 side board → L-bracket landing leg](https://www.mcmaster.com/92125A242/) (92125A242) | 20 ea | McMaster-Carr | film, water | right, far-walkway | $9 |

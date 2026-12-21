@@ -49,6 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
+from tbs_constants import FP_JOINT_TOP_H, FP_RAIL_COPE_D, FP_RAIL_COPE_YD, FP_SADDLE_RAIL_END, FP_JOINT_BOLT_EDGE, FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ, FP_SADDLE_EXT_H, FP_FAR_FLANGE_X, FP_FAR_FLANGE_H, FP_FAR_BOLT_X, FP_FAR_BOLT_DZ, FP_STUB_SEAT_W, FP_STUB_SEAT_L, FP_STUB_GUSSET_H
 from tbs_constants import C_WID, LEFT_CUT_YD, FP_LIFT_L_UP, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_CLEVIS_END_R, clevis_leg_profile, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIFT_FAR_THUMB_X, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_RAIL_BRAKE_PAD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_SKATE_YC, FP_RACK_STOP_T, FP_RACK_STOP_H, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_YD, FP_RACK_STOP_L, FP_RAIL_FLANGE, SKATE_ROLLER_SP, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SCREW_L, FP_ZBAR_X, FP_LIP_BAR, lip_pieces, FP_RACK_STOP_ZC, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_Z, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_LOAD_Z, SKATE_KEEPER_Z, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H, XSLIDE_X_CARR_FILM, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET, C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR, C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT
 
 C_CLAMP = "#3A3A40"  # toggle rail-brake (fp-cam-clamp, McMaster 5128A63)
@@ -105,17 +106,25 @@ CZ_F, CZ_C = 15, ov.C_HGT - 15       # (retained only for the faint floor/ceilin
 # combined corner plate). LEFT_CUT_YD (tbs_constants) clears the transport-swung panel. ──
 
 
-def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
+def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None, cope=(0, 0)):
     """BOTTOM rail — 6061 Al U-channel stood WEB-VERTICAL. Web is the OUTBOARD back (splice face);
     the two flanges project INBOARD, forming the wheel channel that opens toward the film. Deep web
-    (CD_BOT) resists bending. zc = web-centre Z."""
+    (CD_BOT) resists bending. zc = web-centre Z. `cope` = lengths cut from the top flange + web (FP_RAIL_COPE_D deep) at the
+    near and far ends, where the rail passes under a container top side rail."""
     P = []
     outx = cx - cin * CW_BOT / 2                    # outboard face
     web_x = min(outx, outx + cin * WEB_T)
     fl_x = min(outx, outx + cin * CW_BOT)
-    P.append(draw.ruby_box(f"{name} web {tag}", web_x, y0, zc - CD_BOT / 2, WEB_T, ylen, CD_BOT, color=draw.C_ALUM, alpha=alpha))
-    for fz in (zc + CD_BOT / 2 - HB_T, zc - CD_BOT / 2):
-        P.append(draw.ruby_box(f"{name} flange {tag} {int(fz)}", fl_x, y0, fz, CW_BOT, ylen, HB_T, color=draw.C_ALUM, alpha=alpha))
+    zb, zt, y1 = zc - CD_BOT / 2, zc + CD_BOT / 2, y0 + ylen
+    yc0, yc1, zk = y0 + cope[0], y1 - cope[1], zt - FP_RAIL_COPE_D
+    if any(cope):
+        prof = [(y0, zb), (y1, zb), (y1, zk), (yc1, zk), (yc1, zt), (yc0, zt), (yc0, zk), (y0, zk)]
+        prof = [q for i, q in enumerate(prof) if q != prof[i - 1]]
+        P.append(draw.ruby_prism(f"{name} web {tag}", prof, web_x, WEB_T, color=draw.C_ALUM, alpha=alpha, axis="x"))
+    else:
+        P.append(draw.ruby_box(f"{name} web {tag}", web_x, y0, zb, WEB_T, ylen, CD_BOT, color=draw.C_ALUM, alpha=alpha))
+    for fz, a, b in ((zt - HB_T, yc0, yc1), (zb, y0, y1)):
+        P.append(draw.ruby_box(f"{name} flange {tag} {int(fz)}", fl_x, a, fz, CW_BOT, b - a, HB_T, color=draw.C_ALUM, alpha=alpha))
     # rail LIPS (fab, F2 Detail L): ¼in square 6061 bar at the toe of each flange — the guide rollers run between them and the web
     in_edge = cx + cin * CW_BOT / 2
     for ly0, ly1 in lip_pieces(cin > 0):
@@ -551,7 +560,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     fcx = cx + cin * FILM_INSET                          # film-plane corner (frame heel)
     sp = corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc)  # SHARED corner assembly (slides/U-joint/stubs) — single source
     # BOTH corners web-vertical now — same rail + captured skate; only the Z position + stack direction differ.
-    rail = lambda nm, y0, yl, al=None: channel_v(nm, cx, zc, y0, yl, tag, cin, al)
+    rail = lambda nm, y0, yl, al=None, cope=(0, 0): channel_v(nm, cx, zc, y0, yl, tag, cin, al, cope)
     sec_h, chan_w = CD_BOT, CW_BOT
     botf = zc - sec_h / 2                                # section bottom Z
     splice_z = botf - 12                                 # length splice on the outboard web-back (both)
@@ -565,14 +574,17 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
                 for dy in FP_BR_SEAT_SCREW_YD:
                     P.append(draw.ruby_flat_head(f"BR rail screw M8 flat-head (flush) {tag} {int(y0)} {dy}", cx, y0 + din * dy, botf + HB_T - 12, 4, 12, axis="z", head_end=1, color=C_STEEL))
         else:                                            # TOP-RIGHT (TR): budgeted wall-seat saddle at BOTH walls; the rail
-            spt = ov.FP_CORNER_SEAT_PLATE_T              # ENDS align to the saddle plate INNER faces (butt the upstand) — no end flange (the saddle mounts + caps it)
-            P += rail("U-rail (FLANGED)", spt, ov.C_WID - 2 * spt)
+            # ENDS butt the saddle upstands — no end flange — and are coped under the container's top side rails
+            k = FP_RAIL_COPE_YD - FP_SADDLE_RAIL_END
+            P += rail("U-rail (FLANGED)", FP_SADDLE_RAIL_END, ov.C_WID - 2 * FP_SADDLE_RAIL_END, cope=(k, k))
             # the gimbal now sits INBOARD at the frame corner (fcx), clear of the wall saddle — so the far
             # seat no longer needs the input-stub cope nor the gusset notch the OLD outboard gimbal forced.
             P.append(film_plane_saddles({tag: (cx, zc)}))
     else:                                              # LEFT: parking stub + removable + welded bridge + support + gusset
-        P += rail("U-rail STUB (fixed, parks corner)", LEFT_CUT_YD, (ov.C_WID - FP_RAIL_END_FLANGE_T) - LEFT_CUT_YD)   # far end BUTTS the INNER face of the pivot-post flange plate (12mm), not through it (2026-08-19)
-        P += rail("U-rail REMOVABLE (out for transport)", ov.FP_CORNER_SEAT_PLATE_T, LEFT_CUT_YD - ov.FP_CORNER_SEAT_PLATE_T, 0.30)   # near end ALIGNED to the saddle plate INNER face (butts the upstand)
+        yf = ov.C_WID - FP_RAIL_END_FLANGE_T             # far flange inner face — the stub's end butts it
+        P += rail("U-rail STUB (fixed, parks corner)", LEFT_CUT_YD, yf - LEFT_CUT_YD, cope=(0, 0 if is_bot else FP_RAIL_COPE_YD - FP_RAIL_END_FLANGE_T))
+        P += rail("U-rail REMOVABLE (out for transport)", FP_SADDLE_RAIL_END, LEFT_CUT_YD - FP_SADDLE_RAIL_END, 0.30,   # near end butts the saddle upstand
+                  cope=(0 if is_bot else FP_RAIL_COPE_YD - FP_SADDLE_RAIL_END, 0))
         # the bridge is WELDED to the REMOVABLE beam and LAPS + BEARS on the stub (weight rides the bridge,
         # not the screw); a retaining SCREW into the STUB just holds it — drops straight in, then lock
         # BRIDGE welded to the REMOVABLE bears ON TOP of the stub (gravity-held) + a locating PIN (flush to the
@@ -594,22 +606,26 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(draw.ruby_cylinder(f"Rail joint thumb screw M6 knob 96016A501 (under the L) {tag}", tx_, ty_, botf - lt - FP_LIFT_THUMB_HEAD_H,
                                     FP_LIFT_THUMB_HEAD_D / 2, FP_LIFT_THUMB_HEAD_H, color="#2A2A2A", axis="z"))
         P.append(draw.ruby_cylinder(f"Rail joint thumb screw M6 stud {tag}", tx_, ty_, botf - lt, 3, FP_LIFT_THUMB_L, color=C_STEEL, axis="z"))   # tip 1.4mm under the roller track
-        # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
-        # far-left post) + the far wall, and the cut is only ~155mm cantilevered from it — the removable's
-        # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post
-        # (which would foul the sliding carriage) is unnecessary.
-        P.append(draw.ruby_box(f"Rail far flange (pivot post) {tag}", cx - 60, ov.C_WID - FP_RAIL_END_FLANGE_T, botf - 14, 120, FP_RAIL_END_FLANGE_T, sec_h + 24, color=C_CROSS))
-        # FAR-LEFT (rear) bracket WALL FIXING — exterior backing plate + 4× M12 through the far wall (# 2026-08-19). The flange (above) is the interior plate the rail butts; this adds the exterior plate +
-        # bolts. 120×100 (Z-extent botf-14 .. botf+86; 96→100 per the 5mm cut rule, grown DOWN) — sized so the
-        # 4× M12 get ≥18mm edge distance (1.5·D, edge lint) AND the TL flange top (2348, UNCHANGED — the extra
-        # 4mm went below) stays under the pivot post's roof-bracket bolts (a full 150-tall saddle would foul the bracket's
-        # ear, which is why the far-left carries a flange bracket). It overlaps the ASSUMED container top side rail
-        # (underside TOP_RAIL_Z0, 2328) — measure the rail before cutting this flange (docs/TODO.md).
+        # No floor post at the cut: the stub is cantilevered off the far wall by this flange — screwed down to a gusseted
+        # seat welded to it — and the removable's end rests on the L bracket under the stub. The pivot post beside it
+        # carries no rail load; a post at the cut would foul the sliding carriage.
+        # Flange + EXTERIOR plate share one outline and 4× M12 pattern, tops level with the coped TL rail (FP_JOINT_TOP_H);
+        # the head-side bolts are held with an open-end wrench (the pivot roof bracket's cap stands close in front, TL).
+        jt = botf + FP_JOINT_TOP_H
+        fx0, fw, fl_z0 = cx + FP_FAR_FLANGE_X[0], FP_FAR_FLANGE_X[1] - FP_FAR_FLANGE_X[0], jt - FP_FAR_FLANGE_H
+        P.append(draw.ruby_box(f"Rail far flange {tag}", fx0, yf, fl_z0, fw, FP_RAIL_END_FLANGE_T, FP_FAR_FLANGE_H, color=C_CROSS))
+        P.append(draw.ruby_box(f"Rail far flange seat {tag}", cx - FP_STUB_SEAT_W / 2, yf - FP_STUB_SEAT_L, botf - FP_CORNER_SEAT_T,
+                               FP_STUB_SEAT_W, FP_STUB_SEAT_L, FP_CORNER_SEAT_T, color=C_STEEL))
         _fp_t = ov.FP_CORNER_SEAT_PLATE_T
-        P.append(draw.ruby_box(f"FP far-left EXT plate {tag}", cx - 60, ov.C_WID + ov.WALL_T, botf - 14, 120, _fp_t, sec_h + 24, color=C_STEEL))
-        for _bx in (cx - 38, cx + 38):
-            for _bz in (botf + 8, botf + sec_h - 8):
-                P.append(draw.ruby_bolt(f"FP far-left bolt M12 {tag} X{int(_bx)} Z{int(_bz)}", _bx, ov.C_WID - FP_RAIL_END_FLANGE_T, _bz, ov.WALL_T + _fp_t + FP_RAIL_END_FLANGE_T, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))   # hex head INSIDE (clears the carriage plate at FP_Y), nut outside (far wall), nut inside
+        zg = botf - FP_CORNER_SEAT_T
+        P.append(draw.ruby_prism(f"Rail far flange gusset {tag}", [(yf, zg), (yf - FP_STUB_SEAT_L, zg), (yf, zg - FP_STUB_GUSSET_H)],
+                                 cx - _fp_t / 2, _fp_t, color=C_STEEL, axis="x"))
+        for dy in FP_BR_SEAT_SCREW_YD:                 # stub → seat: 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the seat
+            P.append(draw.ruby_flat_head(f"Rail far flange seat screw M8 flat-head (flush) {tag} {dy}", cx, yf - dy, botf + HB_T - 12, 4, 12, axis="z", head_end=1, color=C_STEEL))
+        P.append(draw.ruby_box(f"FP far-left EXT plate {tag}", fx0, ov.C_WID + ov.WALL_T, fl_z0, fw, _fp_t, FP_FAR_FLANGE_H, color=C_STEEL))
+        for dx in FP_FAR_BOLT_X:
+            for bz in (jt - FP_JOINT_BOLT_EDGE - FP_FAR_BOLT_DZ, jt - FP_JOINT_BOLT_EDGE):
+                P.append(draw.ruby_bolt(f"FP far-left bolt M12 {tag} X{int(cx + dx)} Z{int(bz)}", cx + dx, yf, bz, ov.WALL_T + _fp_t + FP_RAIL_END_FLANGE_T, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))   # hex head + washer INSIDE, nut + split washer OUTSIDE
         # WALL-SEAT SADDLES restored at BOTH left ends (items 330/336): the budgeted ICP-11 saddle
         # (back + exterior plate + seat + gusset + 4× M12 + M8 thumb-screw) the fpm redesign had dropped,
         # leaving a bare gusset/seat block with no wall fixing. Single-sourced from film_plane_saddles
@@ -1272,12 +1288,11 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
             yt = face_in + din * proj
             seat_top = z - FP_RAIL_WEB / 2                 # web-vertical rail: seat sits UNDER the rail bottom (not at the web-centre z)
             gusset_bot = seat_top - st - gh                # bottom of the triangular gusset's back (weld) edge
-            plate_z0 = min(z - pw / 2, gusset_bot)         # LENGTHEN the interior back-plate DOWN so the gusset welds FULLY to it (2026-08-19)
-            plate_h = (z + pw / 2) - plate_z0
+            jt = seat_top + FP_JOINT_TOP_H                 # plate + upstand top: under the container's top side rail at the TL / TR ends
             parts.append(ruby_box(f"Saddle back-plate {tag}",
-                         x - pw / 2, by_in, plate_z0, pw, pt, plate_h, color=C_STEEL))
-            parts.append(ruby_box(f"Saddle OUTSIDE plate {tag}",     # exterior plate carries only the 4 bolts → stays 150×150
-                         x - pw / 2, by_out, z - pw / 2, pw, pt, pw, color=C_STEEL))
+                         x - pw / 2, by_in, gusset_bot, pw, pt, jt - gusset_bot, color=C_STEEL))
+            parts.append(ruby_box(f"Saddle OUTSIDE plate {tag}",
+                         x - pw / 2, by_out, jt - FP_SADDLE_EXT_H, pw, pt, FP_SADDLE_EXT_H, color=C_STEEL))
             if (not near) and stub_clear is not None:
                 ymax, zmax = stub_clear
                 zb = seat_top - st
@@ -1294,7 +1309,7 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
             # + bolts to it (inside-face bearing, matches the fp_combined_corner_plate beam upstand; welded to
             # the seat + back-plate). This is what makes the rail join the INSIDE face, not the outer edge.
             parts.append(ruby_box(f"Saddle upstand {tag}",
-                         x - sw / 2, min(face_in, face_in + din * pt), seat_top, sw, pt, FP_RAIL_WEB, color=C_STEEL))
+                         x - sw / 2, min(face_in, face_in + din * pt), seat_top, sw, pt, FP_JOINT_TOP_H, color=C_STEEL))
             g_yt = yt
             if (not near) and gusset_clip_y is not None:   # notch the FAR gusset's inboard tip clear of the 4×4 corner-plate U-joint leg (TR)
                 g_yt = max(yt, gusset_clip_y)
@@ -1303,8 +1318,8 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
                          8, color=C_STEEL))
             blo, bhi = min(by_in, by_out), max(by_in, by_out) + pt
             hd, nt = ("base", "far") if near else ("far", "base")   # hex head OUTSIDE the container on BOTH walls (nut inside)
-            for bx in (x - 50, x + 50):
-                for bz in (z - 50, z + 50):
+            for bx in (x - FP_SADDLE_BOLT_DX, x + FP_SADDLE_BOLT_DX):
+                for bz in (jt - FP_JOINT_BOLT_EDGE - FP_SADDLE_BOLT_DZ, jt - FP_JOINT_BOLT_EDGE):
                     parts.append(ruby_bolt(f"Saddle wall bolt M12 {tag}",
                                  bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head=hd, nut=nt))
             if near and cid in liftout:                    # tool-free lift-out: 2 dowels locate, an M6 thumb screw through a welded side leg ties the rail (as the far joint)
@@ -1315,7 +1330,8 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
                 wo = x - CW_BOT / 2                                             # rail web's outer (cargo-door) face
                 yu = face_in + din * pt                                         # upstand inboard face
                 parts.append(draw.ruby_prism(f"Saddle side gusset A36 (left seat, welded to seat + upstand) {tag}",
-                                             [(yu, seat_top), (yu + din * FP_LIFT_NEAR_LEG_L, seat_top), (yu, seat_top + FP_LIFT_NEAR_LEG_H)],
+                                             [(yu, seat_top), (yu + din * FP_LIFT_NEAR_LEG_L, seat_top),
+                                              (yu + din * FP_LIFT_NEAR_LEG_L * (1 - FP_JOINT_TOP_H / FP_LIFT_NEAR_LEG_H), jt), (yu, jt)],
                                              wo - FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_T, color=C_STEEL, axis="x"))
                 tz_ = seat_top + FP_LIFT_THUMB_Z
                 parts.append(draw.ruby_cylinder(f"Seat thumb screw M6 knob 96016A501 (cargo-door side) {tag}", wo - FP_LIFT_NEAR_LEG_T - FP_LIFT_THUMB_HEAD_H, yt_, tz_,
@@ -1323,7 +1339,7 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
                 parts.append(draw.ruby_cylinder(f"Seat thumb screw M6 stud {tag}", wo - FP_LIFT_NEAR_LEG_T, yt_, tz_, 3, FP_LIFT_THUMB_L, color=C_STEEL, axis="x"))
             else:
                 for dy in FP_BR_SEAT_SCREW_YD:                 # rail → seat: 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the seat
-                    parts.append(draw.ruby_flat_head(f"Rail seat screw M8 flat-head (flush) {tag} {dy}", x, face_in + din * dy, seat_top + FP_RAIL_WALL_T - 12,
+                    parts.append(draw.ruby_flat_head(f"Rail seat screw M8 flat-head (flush) {tag} {dy}", x, face_in + din * (pt + dy), seat_top + FP_RAIL_WALL_T - 12,
                                                      4, 12, axis="z", head_end=1, color=C_STEEL))   # M8×12: thread stays inside the 10mm seat
     return '\n'.join(parts)
 def film_plane_mechanism(part="all"):

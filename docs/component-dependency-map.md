@@ -80,6 +80,10 @@ interchangeable pinhole/lens plate.*
 | Cross-slide X travel (swing) | ~263mm | `XSLIDE_X_TRAVEL` |
 | Cross-slide stroke (spec) | <!-- BEGIN cdm:XSLIDE_STROKE -->300<!-- END cdm:XSLIDE_STROKE -->mm | `XSLIDE_STROKE` |
 | Cross-slides total (2/corner) | <!-- BEGIN cdm:XSLIDE_N -->8<!-- END cdm:XSLIDE_N --> | `XSLIDE_N` |
+| Rail-end joint top above the rail's bottom face (saddles, far-left flanges, coped TL / TR ends) | <!-- BEGIN cdm:FP_JOINT_TOP_H -->50<!-- END cdm:FP_JOINT_TOP_H -->mm | `FP_JOINT_TOP_H`, `FP_RAIL_COPE_D` |
+| TL / TR end cope, from the wall's inner face | <!-- BEGIN cdm:FP_RAIL_COPE_YD -->36<!-- END cdm:FP_RAIL_COPE_YD -->mm | `FP_RAIL_COPE_YD` |
+| Rail-end joints → container top side rail (assumed): under it / short of its face | <!-- BEGIN cdm:FP_JOINT_RAIL_CLR -->16<!-- END cdm:FP_JOINT_RAIL_CLR -->mm / <!-- BEGIN cdm:FP_COPE_RAIL_CLR -->6<!-- END cdm:FP_COPE_RAIL_CLR -->mm | `FP_JOINT_RAIL_CLR`, `FP_COPE_RAIL_CLR` (from `TOP_RAIL_Z0`, `TOP_RAIL_YD0`) |
+| Far-left flange + exterior plate, seat under the stub | 135 × 100mm, 40 × 80mm | `FP_FAR_FLANGE_*`, `FP_FAR_BOLT_*`, `FP_STUB_SEAT_*`, `FP_STUB_GUSSET_H` |
 
 *Components (a fixed-size rigid plane on slide-and-clamp corners): 2"×2"×1/8" **plain-6061
 aluminum** angle frame (expendable) + corner L-brackets, 4× **3×1.5 6061 Al U-channel** depth rails

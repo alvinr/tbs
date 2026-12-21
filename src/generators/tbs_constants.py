@@ -210,7 +210,7 @@ FP_RAIL_STOW_YD    = (2080, 2170)  # their two lanes (web edge nearest the pinho
 FP_LIFT_NEAR_PIN_L = 20   # near dowels Ø8 × 20: pressed through the 10mm seat, 4.9mm proud above the bottom flange (mm)
 FP_LIFT_NEAR_LEG_T = 6    # near-end side gusset: A36 triangle in the seat/upstand corner at the cargo-door edge, welded bottom + upstand edge, inner face flush with the rail web (mm)
 FP_LIFT_NEAR_LEG_L = 100  # side gusset leg along the seat top, from the upstand face (fits the 102mm of seat) (mm)
-FP_LIFT_NEAR_LEG_H = 70   # side gusset leg up the upstand, from the seat top — the thumb hole's edge sits ≥20mm from the hypotenuse (mm)
+FP_LIFT_NEAR_LEG_H = 70   # side gusset leg up the upstand, from the seat top, before its tip is cut flat at the upstand top (FP_JOINT_TOP_H) — the thumb hole's edge sits ≥20mm from the slope (mm)
 FP_LIFT_THUMB_Z    = 21   # near thumb screw above the rail's bottom face (hole edge 21.9mm off the gusset's sloped edge) (mm)
 FP_LIFT_THUMB_HEAD_D = 38    # thumb screw 96016A501: plastic knob Ø38 × 12.2, M6 × 10 thread (datasheet) (mm)
 FP_LIFT_THUMB_HEAD_H = 12.2
@@ -372,7 +372,7 @@ FP_BRAKE_SEAT_SCREW_END = 6    # seat-leg M4 flat-heads in from each seat end al
 FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): through the ⅛in seat leg, 4.8mm thread in the ¼in carriage plate, tip 1.5mm short of its inboard face (mm)
 # RACK-BACK HARD STOP (2026-12-15) — one per rail at the far end: a 6061 block across the channel (web inner face → past the
 # carriage plate) with a bonded UHMW face; the carriage plate's far edge bears on it at FP_Y, so FP_Y is the repeatable
-# focus datum. Sits on the web centreline between the far-left flange's M12 nuts (zc ± 30) and inside the channel opening.
+# focus datum. Sits on the web centreline, between the wall bolts at the rail end, and inside the channel opening.
 FP_SKATE_YC         = 29       # skate (roller-pair + guide) centre past the corner's backing-side Y `ty` (mm) — with the 88mm plate it keeps the plate's far edge, so the rack-stop datum, at FP_Y
 FP_RACK_STOP_T      = 6.35     # block thickness along Yd = ¼ × 1in 6061 flat bar (mm)
 FP_RACK_STOP_H      = 13       # block height (Z), trimmed from the 1in bar; placed by FP_RACK_STOP_ZC between the load rollers' and keepers' reach at FP_Y
@@ -1951,11 +1951,11 @@ IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # the name misread as the IBC wall hanger, but this is the film-plane corner seat;
 # the IBC retaining-bar wall hanger is the separate 2-bolt / 60-wide unit in the
 # corridor model + the plate schedule, NOT these 150-wide / 4-bolt values).
-FP_RAIL_END_FLANGE_T     = 12    # rail end-flange plate thickness (mm): the BR rail end flanges on the combined corner plates + the far-left flange the left stub butts
+FP_RAIL_END_FLANGE_T     = 10    # far-left flange plate thickness (mm), cut from the saddle-seat plate; the left stub butts it
 FP_FARLEFT_BOLT_L        = 75    # far-left flange → far-wall through-bolt length, M12×75 (parts.py bolt-m12x75); head + washer inside, washer + split + nut outside
 # Rack-back stop block (¼in thick, FP_RACK_STOP_H tall): at FP_Y the far load roller and far keeper both reach past the stop
 # face (it is the plate's far edge), so the block sits in the band between them — the load roller passes beneath, the keeper
-# above — centred so both keep the same clearance; its top stays well under the far-left flange's inside M12 heads.
+# above — centred so both keep the same clearance. The wall bolts at the rail ends stand beside the block, not above it (FP_JOINT_BLOCK_CLR).
 def _reach(z, zc, r):
     """Yd reach of a roller (axis X, centre height zc, radius r) at height z, past its station."""
     return math.sqrt(max(0.0, r * r - (z - zc) ** 2))
@@ -1968,8 +1968,7 @@ FP_RACK_STOP_ZC = max(((z, min(_RS_ROOM - _reach(z - FP_RACK_STOP_H / 2, SKATE_L
                       key=lambda t: t[1])[0]                                       # ≈1 — block centre above the web centre (mm)
 FP_RACK_STOP_ROLLER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2)   # far load roller ↔ block (mm)
 FP_RACK_STOP_KEEPER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2)  # far keeper ↔ block (mm)
-FP_RACK_STOP_HEAD_CLR = (FP_RAIL_WEB / 2 - 8) - M12_HEAD_AF / math.sqrt(3) - (FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2)   # block top ↔ far-left M12 head (worst hex corner) (mm)
-assert min(FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_KEEPER_CLR, FP_RACK_STOP_HEAD_CLR) >= 2.5, "rack-back stop: block too close to a roller or the M12 heads"
+assert min(FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_KEEPER_CLR) >= 2.5, "rack-back stop: block too close to a roller"
 assert FP_RACK_STOP_H / 2 - FP_RACK_STOP_SCREW_DZ - 3.3 / 2 >= 1.2, "rack-back stop: M4 taps too near the block edge"
 FP_CORNER_SEAT_PLATE_W   = 150   # back-plate width along X (mm)
 FP_CORNER_SEAT_PLATE_T   = 8     # back-plate / gusset web thickness (mm)
@@ -1978,6 +1977,39 @@ FP_CORNER_SEAT_T    = 10    # seat plate thickness (mm)
 FP_CORNER_SEAT_GUSSET_H  = 120   # triangular gusset web depth down the back-plate (mm) — single source for the 2D Sheet 17 + 3D gusset (parts 110×120)
 FP_CORNER_SEAT_BOLT_D    = 12    # M12 wall anchor bolt — reserved (seat spec; not drawn per-feature)
 FP_CORNER_SEAT_BOLT_N    = 4     # wall bolts per bracket — reserved (seat spec; not drawn per-feature)
+# RAIL-END JOINTS (4 saddles + 2 far-left flanges): the TL and TR rail ends sit beside the container's top side rails, which stand
+# inboard of both walls (TOP_RAIL_YD0 / TOP_RAIL_Z0, assumed). Every plate, upstand and bolt stops FP_JOINT_TOP_H above the
+# rail's bottom face, and the top rails are coped to the same height over the last FP_RAIL_COPE_YD to the wall. One set of
+# parts serves top and bottom, so the BL ends use it too; the bottom rails are not coped.
+FP_JOINT_TOP_H     = 50    # top of every rail-end plate + upstand, above the rail's bottom face (mm)
+FP_RAIL_COPE_D     = FP_RAIL_WEB - FP_JOINT_TOP_H    # 26 — top flange + web cut away at the TL / TR rail ends (mm)
+FP_RAIL_COPE_YD    = 36    # the cope's reach from the wall's inner face (mm): short of the container rail, but past the far keeper's contact at FP_Y so the top flange still backs it
+FP_SADDLE_RAIL_END = 2 * FP_CORNER_SEAT_PLATE_T      # 16 — wall's inner face → saddle upstand's inboard face, where the rail end butts (mm)
+FP_JOINT_BOLT_EDGE = 19    # plate top edge → upper M12 row (mm)
+FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ = 55, 100       # saddle M12s: ± about the rail centreline; row pitch (mm)
+FP_SADDLE_EXT_H    = 140   # saddle exterior plate height (mm), top edge level with the back-plate's
+FP_FAR_FLANGE_X    = (-60, 75)     # far-left flange + exterior plate edges about the rail centreline (mm)
+FP_FAR_FLANGE_H    = 100   # far-left flange + exterior plate height (mm)
+FP_FAR_BOLT_X      = (-38, 54)     # far-left M12s about the rail centreline (mm): inside the pivot post on one side, past the rack-back stop block on the other
+FP_FAR_BOLT_DZ     = 60    # far-left M12 row pitch (mm)
+FP_STUB_SEAT_W, FP_STUB_SEAT_L = 40, 80              # seat welded to the far-left flange, under the stub: X width, projection (mm)
+FP_STUB_GUSSET_H   = FP_FAR_FLANGE_H - FP_JOINT_TOP_H - FP_CORNER_SEAT_T     # 40 — its gusset, down to the flange's bottom edge (mm)
+FP_JOINT_RAIL_CLR  = TOP_RAIL_Z0 - (FP_RAIL_ZC_TOP - FP_RAIL_WEB / 2 + FP_JOINT_TOP_H)   # 16 — joint top → container top side rail underside (mm)
+FP_COPE_RAIL_CLR   = FP_RAIL_COPE_YD - (C_WID - TOP_RAIL_YD0)                            # 6 — cope start → container top side rail inner face (mm)
+FP_JOINT_RAIL_MIN  = 5     # least clearance to the MEASURED top side rail (mm)
+FP_TOP_RAIL_Z_MIN  = TOP_RAIL_Z0 - (FP_JOINT_RAIL_CLR - FP_JOINT_RAIL_MIN)       # 2317 — lowest top-side-rail underside the joint takes unchanged (mm)
+FP_TOP_RAIL_IN_MAX = C_WID - TOP_RAIL_YD0 + FP_COPE_RAIL_CLR - FP_JOINT_RAIL_MIN  # 31 — furthest its inner face may stand inboard of the wall (mm); reserved: the measure list reads it
+_blk_x = FP_RACK_STOP_L - FP_RAIL_FLANGE / 2 + FP_RAIL_WEB_T                       # 38.2 — rack-back stop block end past the rail centreline (mm)
+FP_JOINT_BLOCK_CLR = min(FP_SADDLE_BOLT_DX, FP_FAR_BOLT_X[1]) - M12_WASHER_OD / 2 - _blk_x   # 3.8 — M12 washer ↔ stop block (mm)
+assert min(FP_JOINT_RAIL_CLR, FP_COPE_RAIL_CLR) >= FP_JOINT_RAIL_MIN, "rail-end joints: too close to the container top side rail"
+assert FP_JOINT_RAIL_CLR - (FP_LIFT_NEAR_PIN_L - FP_CORNER_SEAT_T) >= FP_JOINT_RAIL_MIN, "TL removable: can't lift off its dowels under the container top side rail"
+assert C_WID - FP_RAIL_COPE_YD >= FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2 + 4, "rail cope: the top flange no longer backs the far keeper at FP_Y"
+assert C_WID - FP_RAIL_COPE_YD >= FP_LIP_YD1 and FP_RAIL_COPE_YD <= FP_LIP_YD0, "rail cope reaches the lip bars"
+assert FP_JOINT_TOP_H - (FP_RAIL_WEB / 2 + FP_RACK_STOP_ZC + FP_RACK_STOP_SCREW_DZ) - 4.5 >= 2.5, "rail cope reaches the rack-stop screw countersinks"
+assert FP_FARLEFT_BOLT_L >= 2 * M12_WASHER_T + FP_RAIL_END_FLANGE_T + CONTAINER_CORRUGATION_DEPTH + FP_CORNER_SEAT_PLATE_T + M12_SPLIT_T + M12_NUT_H + 2 * 1.75, "far-left bolt too short: under 2 threads past the nut"
+assert FP_JOINT_BLOCK_CLR >= 2.5, "wall-bolt washers too near the rack-back stop block"
+assert min(FP_JOINT_BOLT_EDGE, FP_FAR_FLANGE_H - FP_JOINT_BOLT_EDGE - FP_FAR_BOLT_DZ, FP_SADDLE_EXT_H - FP_JOINT_BOLT_EDGE - FP_SADDLE_BOLT_DZ, FP_CORNER_SEAT_PLATE_W / 2 - FP_SADDLE_BOLT_DX,
+           FP_FAR_BOLT_X[0] - FP_FAR_FLANGE_X[0], FP_FAR_FLANGE_X[1] - FP_FAR_BOLT_X[1]) >= 1.5 * M12_D, "rail-end joints: M12 edge distance under 1.5D"
 # BR COMBINED corner plate (near + far wall, X = RAIL_X_R): the BR rail seat plate widened inboard to back the walkway right
 # beam (walkway model fp_combined_corner_plate, Sheet F11). Z positions hang off the walkway arm TOP (RWK_ARM_TOP, Z115).
 FP_BR_PLATE_W        = 201   # plate width (mm): outboard edge RAIL_X_R + 75, inboard edge 0.2mm past the walkway beam's inboard face

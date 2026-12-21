@@ -58,7 +58,7 @@
 
 ![TBS-001 Film Plane — Sheet E7: Rail Mounting + Transport Drop-In](assets/film-plane-e7.png)
 
-![TBS-001 Film Plane — Sheet E8: Far-Left (Rear) Rail Bracket → Pivot Post + Far Wall](assets/film-plane-e8.png)
+![TBS-001 Film Plane — Sheet E8: Far-Left (Rear) Rail Bracket → Far Wall, clear of the container top side rail](assets/film-plane-e8.png)
 
 ![TBS-001 Film Plane — Sheet E9: Muslin Magnetic Mount](assets/film-plane-e9.png)
 

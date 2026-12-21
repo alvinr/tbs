@@ -622,7 +622,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.8 — Lift each **strip** off its chamfer.
 - [ ] A4.3.9 — Stow both **strips** inside.
 - [ ] A4.3.10 — Turn the **drum** until its opening faces the walkway.
-- [ ] A4.3.11 — Twist the **drum-lock knob** (red, on the drum floor) out of its rest notch.
+- [ ] A4.3.11 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
 - [ ] A4.3.12 — Nudge the **drum** until the pin clicks into its receiver block.
 - [ ] A4.3.13 — Tug the **drum** both ways: it must not move.
 - [ ] A4.3.14 — Release both **1619A74 cam latches** on the panel.
@@ -736,7 +736,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.6 — Knock down the **demountable brace cage**.
 - [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] A5.5.8 — Turn the **drum** until its opening faces the walkway.
-- [ ] A5.5.9 — Twist the **drum-lock knob** (red, on the drum floor) out of its rest notch.
+- [ ] A5.5.9 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
 - [ ] A5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.
 - [ ] A5.5.11 — Tug the **drum** both ways: it must not move.
 - [ ] A5.5.12 — Pull the **flex duct's coupling** out of the cooler inlet.

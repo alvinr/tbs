@@ -31,10 +31,11 @@ import os
 
 from tbs_constants import LT_HANDLE_STILE_L, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_DRILL_D
 from tbs_constants import LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
-from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD, LT_TLOCK_NUT_AF,
-                           LT_TLOCK_NUT_H, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, LT_TLOCK_KNOB_TOP, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L,
+from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD, LT_TLOCK_THREAD_L,
+                           LT_TLOCK_COLLAR_D, LT_TLOCK_COLLAR_T, LT_TLOCK_NECK_D, LT_TLOCK_KNOB_L, LT_TLOCK_TIP_RUN,
+                           LT_TLOCK_RUN_CLR, LT_TLOCK_HANG, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_TOP, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L,
                            LT_TLOCK_BLK_TOP, LT_TLOCK_BLK_H, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, LT_TLOCK_ENGAGE,
-                           LT_TLOCK_WELD, LT_HUB_RUN_GAP, LT_END_SEAL_R, LT_END_SEAL_STRIPS)
+                           LT_TLOCK_WELD, LT_END_SEAL_R, LT_END_SEAL_STRIPS)
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_HOLDER_RIVET_PITCH, LT_HOLDER_WASHER_T, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_constants import LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
 import tbs_drawing
@@ -371,11 +372,13 @@ def draw_sheet1():
 
     # Drum lock: the plunger sits on the axle-beam line, behind the section plane → hidden outline
     # projected onto the axis (knob in its rest notch on the drum floor).
-    for zz, ww, hh in ((Z_CAP_B, LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H),
-                       (Z_CAP_B + LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H)):
+    _k0 = Z_CAP_B + LT_TLOCK_KNOB_TOP - LT_TLOCK_KNOB_L
+    for zz, ww, hh in ((Z_CAP_B, LT_TLOCK_COLLAR_D, LT_TLOCK_COLLAR_T),
+                       (Z_CAP_B + LT_TLOCK_COLLAR_T, LT_TLOCK_NECK_D, _k0 - Z_CAP_B - LT_TLOCK_COLLAR_T),
+                       (_k0, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_L)):
         ax.add_patch(mpatches.Rectangle((X_AX - ww / 2, zz), ww, hh, fill=False, ec="#A03020", lw=0.9, ls=(0, (2, 1.5)), zorder=9))
     leader(ax, X_AX - LT_TLOCK_KNOB_D / 2, Z_CAP_B + LT_TLOCK_KNOB_TOP - 4, HO_L - 60, 130,
-           f"DRUM LOCK (hidden — on the axle-beam line,\nR{fmt_mm(LT_TLOCK_R)} off the axis): lock-out plunger in the bottom cap,\nreceiver block each side on the bottom beam — Sheet 8 DETAIL L",
+           f"DRUM LOCK (hidden — on the axle-beam line,\nR{fmt_mm(LT_TLOCK_R)} off the axis): retractable plunger in the bottom cap,\nreceiver block each side on the bottom beam — Sheet 8 DETAIL L",
            fs=6.0, color="#A03020", ha="right", arrow_style="->", font=FONT)
 
     # (The pull-handle mount detail — handle → stile → cap plug joint — is drawn to scale on its
@@ -1655,8 +1658,10 @@ def draw_sheet8():
         rrect(fe(yd - LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1), LT_TLOCK_BLK_L, LT_TLOCK_BLK_H, fc="#E8B0A8", lw=1.0, zorder=8)
     _pl = LT_TLOCK_YD[1]
     _fl = Z_DBOT + LT_CAP_BOT_T
-    rrect(fe(_pl - LT_TLOCK_NUT_AF / 2, _fl), LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H, fc="#707078", lw=0.8, zorder=8)
-    rrect(fe(_pl - LT_TLOCK_KNOB_D / 2, _fl + LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL), LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, fc="#C0392B", lw=0.8, zorder=8)
+    _k0 = _fl + LT_TLOCK_KNOB_TOP - LT_TLOCK_KNOB_L
+    rrect(fe(_pl - LT_TLOCK_COLLAR_D / 2, _fl), LT_TLOCK_COLLAR_D, LT_TLOCK_COLLAR_T, fc="#8C929A", lw=0.8, zorder=8)
+    rrect(fe(_pl - LT_TLOCK_NECK_D / 2, _fl + LT_TLOCK_COLLAR_T), LT_TLOCK_NECK_D, _k0 - _fl - LT_TLOCK_COLLAR_T, fc="#8C929A", lw=0.8, zorder=8)
+    rrect(fe(_pl - LT_TLOCK_KNOB_D / 2, _k0), LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_L, fc="#8C929A", lw=0.8, zorder=8)
     lock_lbl_dx, lock_lbl_dz = 420, 330                                       # callout spot, clear of the drum outline
     leader(ax, *fe(_pl, _fl + LT_TLOCK_KNOB_TOP), *fe(cyr - lock_lbl_dx, Z_CBOT + lock_lbl_dz),
            f"DRUM LOCK — plunger in the bottom cap at R{fmt_mm(LT_TLOCK_R)}\n+ receiver block each side on the bottom beam\n(Yd {LT_TLOCK_YD[0]} / {LT_TLOCK_YD[1]}) — DETAIL L",
@@ -1814,7 +1819,7 @@ def draw_sheet8():
     # ── DETAIL L — drum lock, section on the axle-beam line (X = drum axis) seen from inside ──
     DL_S = 3.0                                             # 3:1
     DL_Y0, DL_Y1 = LT_TLOCK_YD[0] - 90, LT_TLOCK_YD[0] + 80   # Yd window round the near block
-    DL_Z0, DL_Z1 = Z_CBOT - 10, Z_DBOT + 75                   # Z window: bottom beam → knob
+    DL_Z0, DL_Z1 = Z_CBOT - 10, Z_DBOT + 85                   # Z window: bottom beam → knob
     DL_W = (DL_Y1 - DL_Y0) * DL_S
     DL_GAP = 130
     DL_X0, DL_ZB = PX + 40, -560                              # left panel origin (page)
@@ -1851,17 +1856,15 @@ def draw_sheet8():
             px_, pz_ = g(hz + sgn * LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1)
             ax.add_patch(mpatches.Polygon([(px_, pz_), (px_ + sgn * LT_TLOCK_WELD * DL_S * 2, pz_), (px_, pz_ + LT_TLOCK_WELD * DL_S * 2)],
                                           closed=True, fc="#CC4422", ec="#CC4422", zorder=8))
-        # plunger: body through the cap, jam nut, stem + knob, pin
-        box(hz - LT_TLOCK_THREAD / 2, Z_DBOT, LT_TLOCK_THREAD, LT_CAP_BOT_T + LT_TLOCK_NUT_H, fc="#5A5A60", lw=0.7, zorder=9)
-        box(hz - LT_TLOCK_NUT_AF / 2, floor, LT_TLOCK_NUT_AF, LT_TLOCK_NUT_H, fc="#707078", lw=0.7, zorder=10)
-        lift = 0 if engaged else LT_TLOCK_TRAVEL
-        k0 = floor + LT_TLOCK_NUT_H + lift
-        if lift:
-            box(hz - LT_TLOCK_PIN_D / 2, floor + LT_TLOCK_NUT_H, LT_TLOCK_PIN_D, lift, fc="#C8C8D0", lw=0.6, zorder=10)
-        box(hz - LT_TLOCK_KNOB_D / 2, k0, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_H, fc="#C0392B", lw=0.8, zorder=10)
-        tip = Z_DBOT - (LT_TLOCK_TRAVEL if engaged else 0)
+        # plunger (97158A120): thread through the cap + hanging below it, collar on the cap top, neck, knob, pin
+        box(hz - LT_TLOCK_THREAD / 2, LT_TLOCK_TIP_RUN, LT_TLOCK_THREAD, LT_TLOCK_THREAD_L, fc="#5A5A60", lw=0.7, zorder=9)
+        box(hz - LT_TLOCK_COLLAR_D / 2, floor, LT_TLOCK_COLLAR_D, LT_TLOCK_COLLAR_T, fc="#8C929A", lw=0.7, zorder=10)
+        k0 = floor + LT_TLOCK_KNOB_TOP - LT_TLOCK_KNOB_L - (LT_TLOCK_TRAVEL if engaged else 0)
+        box(hz - LT_TLOCK_NECK_D / 2, floor + LT_TLOCK_COLLAR_T, LT_TLOCK_NECK_D, k0 - floor - LT_TLOCK_COLLAR_T, fc="#B4B9C0", lw=0.6, zorder=10)
+        box(hz - LT_TLOCK_KNOB_D / 2, k0, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_L, fc="#8C929A", lw=0.8, zorder=10)
+        tip = LT_TLOCK_TIP_RUN - (LT_TLOCK_TRAVEL if engaged else 0)
         if engaged:
-            box(hz - LT_TLOCK_PIN_D / 2, tip, LT_TLOCK_PIN_D, Z_DBOT - tip, fc="#C8C8D0", lw=0.7, zorder=10)
+            box(hz - LT_TLOCK_PIN_D / 2, tip, LT_TLOCK_PIN_D, LT_TLOCK_TIP_RUN - tip, fc="#C8C8D0", lw=0.7, zorder=10)
         # dimensions
         xr = g(hz + LT_TLOCK_BLK_L / 2 + 14, 0)[0]
         if engaged:
@@ -1871,8 +1874,8 @@ def draw_sheet8():
         else:
             xr2 = g(hz + LT_TLOCK_BLK_L / 2 + 34, 0)[0]
             draw_dim_v(ax, xr, g(0, LT_BBEAM_Z1)[1], g(0, LT_TLOCK_BLK_TOP)[1], f"{fmt_mm(LT_TLOCK_BLK_H)}", fs=6.0, right=True, font=FONT)
-            draw_dim_v(ax, xr2, g(0, LT_TLOCK_BLK_TOP)[1], g(0, Z_DBOT)[1], f"{fmt_mm(LT_HUB_RUN_GAP)} GAP", fs=6.0, right=True, font=FONT)
-            draw_dim_v(ax, g(hz + LT_TLOCK_BLK_L / 2 + 56, 0)[0], g(0, floor)[1], g(0, floor + LT_TLOCK_KNOB_TOP)[1],
+            draw_dim_v(ax, xr2, g(0, LT_TLOCK_BLK_TOP)[1], g(0, LT_TLOCK_TIP_RUN)[1], f"{fmt_mm(LT_TLOCK_RUN_CLR)} CLEAR", fs=6.0, right=True, font=FONT)
+            draw_dim_v(ax, g(hz + LT_TLOCK_BLK_L / 2 + 50, 0)[0], g(0, floor)[1], g(0, floor + LT_TLOCK_KNOB_TOP)[1],
                        f"{fmt_mm(LT_TLOCK_KNOB_TOP)} KNOB", fs=6.0, right=True, font=FONT)
             draw_dim_h(ax, g(hz - LT_TLOCK_BLK_L / 2, 0)[0], g(hz + LT_TLOCK_BLK_L / 2, 0)[0], g(0, Z_CBOT)[1] - 14,
                        f"{fmt_stock(LT_TLOCK_BLK_L)}", fs=6.0, above=False, font=FONT)
@@ -1880,20 +1883,20 @@ def draw_sheet8():
                 fontweight="bold", **FONT, zorder=15)
         return g
 
-    g_run = dl_panel(DL_X0, False, "RUN — knob held up in its rest notch,\npin flush with the cap underside; drum turns")
+    g_run = dl_panel(DL_X0, False, f"RUN — knob up in its rest notch, pin\n{fmt_mm(LT_TLOCK_RUN_CLR)} over the block; drum turns")
     g_tr = dl_panel(DL_X0 + DL_W + DL_GAP, True, f"LOCKED (every swing) — knob twisted out of the\nnotch, pin {fmt_mm(LT_TLOCK_ENGAGE)} into the block")
     dl_lbl_dx, dl_lbl_up, dl_lbl_blk = 30, 20, 290                            # Detail L callout column / heights
     leader(ax, *g_run(hz - LT_TLOCK_KNOB_D / 2, floor + LT_TLOCK_KNOB_TOP - 6), DL_X0 - dl_lbl_dx, DL_ZB + (DL_Z1 - DL_Z0) * DL_S + dl_lbl_up,
-           f"LOCK-OUT INDEXING PLUNGER — {fmt_dia(LT_TLOCK_PIN_D)} pin, {fmt_mm(LT_TLOCK_TRAVEL)} travel,\nM16×1.5 body tapped through the {fmt_stock(LT_CAP_BOT_T)} cap + jam nut,\nbedded in DP8010 (light-tight); stainless, captive",
+           f"RETRACTABLE SPRING PLUNGER (McMaster 97158A120) —\n{fmt_dia(LT_TLOCK_PIN_D)} pin, {fmt_mm(LT_TLOCK_TRAVEL)} travel, {fmt_dia(LT_TLOCK_KNOB_D)} knob; M16×1.5 × {fmt_mm(LT_TLOCK_THREAD_L)}\nthread through the {fmt_stock(LT_CAP_BOT_T)} cap, collar bedded in\nDP8010 on the cap top (light-tight); stainless, captive",
            fs=6.0, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, *g_run(hz - LT_TLOCK_BLK_L / 2, LT_BBEAM_Z1 + LT_TLOCK_BLK_H * 0.4), DL_X0 - dl_lbl_dx, DL_ZB + dl_lbl_blk,
            f"RECEIVER BLOCK ×2 — {fmt_stock(LT_TLOCK_BLK_L)} (Yd) × {fmt_stock(LT_TLOCK_BLK_W)} (X)\n× {fmt_mm(LT_TLOCK_BLK_H)}, 1 × 1-1/2in 1018 bar; {fmt_mm(LT_TLOCK_WELD)} fillet all\nround on the bottom-beam top, Yd {LT_TLOCK_YD[0]} + {LT_TLOCK_YD[1]}\n(R{fmt_mm(LT_TLOCK_R)} each side of the hub)",
            fs=6.0, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     draw_notes(ax, [
         "DETAIL L — DRUM LOCK — engaged for every panel swing (the transport move and the overnight close-up)",
-        f"The plunger is tapped through the BOTTOM cap at R{fmt_mm(LT_TLOCK_R)}, 90° off the opening centerline (Sheet 6), so it sits over a block at EXIT (opening → walkway, the lock pose for every swing) and at ENTER. Pin {fmt_dia(LT_TLOCK_PIN_D)}, ≥{fmt_mm(LT_TLOCK_TRAVEL)} travel; knob ≤{fmt_dia(LT_TLOCK_KNOB_D)}, {fmt_mm(LT_TLOCK_KNOB_TOP)} above the drum floor in the rest notch (the rim lip stands {fmt_stock(LT_RIM_LEG)}).",
-        f"FIT-UP: weld both blocks undrilled → drill the cap Ø14.5 (M16×1.5 tap drill) → set the drum at EXIT and transfer-drill {fmt_dia(LT_TLOCK_HOLE_D)} × {fmt_mm(LT_TLOCK_HOLE_DEPTH)} into the near block through a Ø14.5/{fmt_dia(LT_TLOCK_HOLE_D)} drill bushing; turn 180° and drill the far block → tap the cap → body thread trimmed flush with the cap underside, bedded in DP8010, jam nut on the floor side.",
-        "LOAD: design 122 N·m (3 × the swing-stop case) → ~380 N on the pin — ~5 MPa shear, ~5 MPa bearing on the cap. The pin slides along Z in its hole, so it adds no axial load to the hub.",
+        f"The plunger is tapped through the BOTTOM cap at R{fmt_mm(LT_TLOCK_R)}, 90° off the opening centerline (Sheet 6), so it sits over a block at EXIT (opening → walkway, the lock pose for every swing) and at ENTER. Pin {fmt_dia(LT_TLOCK_PIN_D)}, {fmt_mm(LT_TLOCK_TRAVEL)} travel, split {fmt_mm(LT_TLOCK_RUN_CLR)} running clearance + {fmt_mm(LT_TLOCK_ENGAGE)} engagement; {fmt_dia(LT_TLOCK_KNOB_D)} knob, {fmt_mm(LT_TLOCK_KNOB_TOP)} above the drum floor in the rest notch ({fmt_mm(LT_TLOCK_KNOB_TOP - LT_TLOCK_TRAVEL)} locked).",
+        f"FIT-UP: weld both blocks undrilled → drill the cap Ø14.5 (M16×1.5 tap drill) → set the drum at EXIT and transfer-drill {fmt_dia(LT_TLOCK_HOLE_D)} × {fmt_mm(LT_TLOCK_HOLE_DEPTH)} into the near block through a Ø14.5/{fmt_dia(LT_TLOCK_HOLE_D)} drill bushing; turn 180° and drill the far block → tap the cap → screw the plunger in until its collar seats on the cap top, bedded in DP8010 (the {fmt_mm(LT_TLOCK_THREAD_L)} thread hangs {fmt_mm(LT_TLOCK_HANG)} below the cap).",
+        "LOAD: design 122 N·m (3 × the swing-stop case) → ~380 N on the pin — ~8 MPa shear, ~10 MPa bearing in the block. The pin slides along Z in its hole, so it adds no axial load to the hub.",
         "LIGHT: the sealed body is the only penetration; the space under the cap reaches only the drum bore (round the cap edge — the foam end-seal ring shuts it off both openings, Sheet 7), so the hole opens no new path.",
     ], DL_X0 - 20, DL_ZB - 200, 30, fs=5.8, font=FONT, width=2 * DL_W + DL_GAP + 40, wrap=118, title_color=TITLE_COL)
 

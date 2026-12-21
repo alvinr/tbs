@@ -1116,34 +1116,44 @@ LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — opera
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
 LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
-# ── Drum TRANSPORT LOCK — a lock-out (rest-notch) indexing plunger tapped through the BOTTOM cap drops
-# into a receiver block welded on the bottom axle beam. It sits on the beam line (90° off the opening
-# centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the lock pose for every panel swing)
-# or ENTER (the as-modelled pose). Captive — never removed. Design torque 3 × the 41 N·m swing-stop case
-# (drum unbalance 3.5 kg·m, I ≈ 4.2 kg·m²) → ~380 N on the Ø10 pin at r320: ~5 MPa pin shear, ~5 MPa
-# bearing on the 5/16in cap. The pin is a sliding fit along Z, so it adds no axial load to the hub.
+# ── Drum LOCK — a retractable (rest-notch) spring plunger, McMaster 97158A120 (eng-specs drawing), screwed through
+# the BOTTOM cap drops into a receiver block welded on the bottom axle beam. It sits on the beam line (90° off the
+# opening centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the lock pose for
+# every panel swing) or ENTER (the as-modelled pose). Captive — never removed. Its integral collar seats on the cap
+# top (no jam nut: the 12mm thread can't take the cap + a nut) and the thread hangs below the cap; the retracted pin
+# ends flush with the thread end. Design torque 3 × the 41 N·m swing-stop case (drum unbalance 3.5 kg·m,
+# I ≈ 4.2 kg·m²) → ~380 N on the Ø8 pin at r320: ~8 MPa pin shear, ~10 MPa bearing in the 1018 block. The pin
+# is a sliding fit along Z, so it adds no axial load to the hub.
 LT_TLOCK_R        = 320    # plunger axis radius from the drum axis
 LT_TLOCK_ANG      = 90     # drum-local angle (deg from +X, as-modelled ENTER pose: opening centred on 180°)
 LT_TLOCK_YD       = (DRUM_CY - LT_TLOCK_R, DRUM_CY + LT_TLOCK_R)   # 861 / 1501 — the two receiver blocks
-LT_TLOCK_PIN_D    = 10     # plunger pin Ø
-LT_TLOCK_TRAVEL   = 12     # plunger pin travel (minimum to source)
-LT_TLOCK_THREAD   = 16     # M16×1.5 body, tapped through the cap
-LT_TLOCK_NUT_AF   = 24     # M16 thin jam nut (ISO 4035) across flats
-LT_TLOCK_NUT_H    = 8      # jam nut height — body thread = cap + nut, trimmed flush with the cap underside
-LT_TLOCK_KNOB_D   = 25     # pull knob Ø (maximum to source)
-LT_TLOCK_KNOB_H   = 18     # pull knob height
-LT_TLOCK_KNOB_TOP = LT_TLOCK_NUT_H + LT_TLOCK_TRAVEL + LT_TLOCK_KNOB_H   # 38 — knob top above the drum floor, knob in the rest notch
+LT_TLOCK_PIN_D    = 8      # 97158A120 pin Ø8.000 −0.035
+LT_TLOCK_TRAVEL   = 8      # pin projection beyond the thread end, extended (97158A120 drawing) = its travel
+LT_TLOCK_THREAD   = 16     # M16×1.5 thread, tapped through the cap
+LT_TLOCK_THREAD_L = 12     # thread length, collar face → thread start
+LT_TLOCK_L        = 67.3   # thread start → knob end, pin extended
+LT_TLOCK_COLLAR_D = 23     # integral collar Ø, seats on the cap top (scaled from the drawing — confirm at receipt)
+LT_TLOCK_COLLAR_T = 2      # collar thickness (scaled — confirm at receipt)
+LT_TLOCK_NECK_D   = 16     # neck Ø between collar and knob (scaled — confirm at receipt)
+LT_TLOCK_KNOB_D   = 35     # knob Ø (97158A120 drawing)
+LT_TLOCK_KNOB_L   = 29.7   # knob length to the end (scaled — confirm at receipt)
+LT_TLOCK_HANG     = LT_TLOCK_THREAD_L - LT_CAP_BOT_T                    # 4.06 — thread below the cap underside
+LT_TLOCK_TIP_RUN  = LT_DRUM_Z_BOT - LT_TLOCK_HANG                       # 224.39 — retracted pin tip (= thread end)
+LT_TLOCK_RUN_CLR  = 3      # retracted pin / thread end → block top, the running clearance
+LT_TLOCK_KNOB_TOP = LT_TLOCK_L - LT_TLOCK_THREAD_L + LT_TLOCK_TRAVEL    # 63.3 — knob end above the drum floor, knob in the rest notch
 LT_TLOCK_BLK_W    = 38.1   # receiver block along X — 1 × 1-1/2in 1018 flat bar, the 1-1/2in face across the beam
 LT_TLOCK_BLK_L    = 25.4   # receiver block along Yd
-LT_TLOCK_BLK_TOP  = LT_DRUM_Z_BOT - LT_HUB_RUN_GAP     # 223.45 — the plunger body ends flush with the cap underside
-LT_TLOCK_BLK_H    = LT_TLOCK_BLK_TOP - LT_BBEAM_Z1     # 45.35 — welded on the bottom-beam top
-LT_TLOCK_HOLE_D   = LT_TLOCK_PIN_D + 0.5               # match-drilled through the cap's tap-drill hole, drum at the lock pose
+LT_TLOCK_BLK_TOP  = LT_TLOCK_TIP_RUN - LT_TLOCK_RUN_CLR                # 221.39
+LT_TLOCK_BLK_H    = LT_TLOCK_BLK_TOP - LT_BBEAM_Z1                     # 43.29 — welded on the bottom-beam top
+LT_TLOCK_HOLE_D   = LT_TLOCK_PIN_D + 0.5                                # match-drilled through the cap's tap-drill hole, drum at the lock pose
 LT_TLOCK_HOLE_DEPTH = 15
-LT_TLOCK_ENGAGE   = LT_TLOCK_TRAVEL - LT_HUB_RUN_GAP   # 7 — pin depth in the block
+LT_TLOCK_ENGAGE   = LT_TLOCK_TRAVEL - LT_TLOCK_RUN_CLR                  # 5 — pin depth in the block
 LT_TLOCK_WELD     = 3      # fillet leg, block → beam all round (the 0.120in wall limits it)
-assert LT_TLOCK_ENGAGE >= 6, LT_TLOCK_ENGAGE
+assert LT_TLOCK_ENGAGE >= 5, LT_TLOCK_ENGAGE
+assert LT_TLOCK_TIP_RUN - LT_TLOCK_BLK_TOP >= 3, "retracted pin drags on the block"
+assert LT_TLOCK_HANG > 0, "thread too short to pass the cap"
 assert LT_TLOCK_HOLE_DEPTH >= LT_TLOCK_ENGAGE + 3, LT_TLOCK_HOLE_DEPTH
-assert LT_TLOCK_R + max(LT_TLOCK_KNOB_D / 2, LT_TLOCK_NUT_AF / math.sqrt(3)) + 3 <= LT_CAP_OD / 2 - LT_RIM_LEG, "plunger hits the rim-angle flat leg"
+assert LT_TLOCK_R + max(LT_TLOCK_KNOB_D, LT_TLOCK_COLLAR_D) / 2 + 3 <= LT_CAP_OD / 2 - LT_RIM_LEG, "plunger hits the rim-angle flat leg"
 assert LT_TLOCK_R + LT_TLOCK_BLK_L / 2 + 5 <= LT_HOUSING_RING_R - LT_HOUSING_RING_LEG, "block hits the housing rivet ring"
 assert LT_TLOCK_R - LT_TLOCK_BLK_L / 2 >= LT_BRG_PLATE_OD / 2 + 20, "block crowds the bearing mount plate"
 assert LT_TLOCK_BLK_W + 2 * LT_TLOCK_WELD <= LT_AXLE_BEAM_W, "no fillet room on the beam top"

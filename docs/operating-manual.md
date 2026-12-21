@@ -233,7 +233,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.28 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset; TL from a step stool on the walkway).
 - [ ] 1.3.29 — Hand-tighten each far-end **thumb screw** up through the L bracket's bottom leg (check the rail's tapped hole is lined up first; TL from a step stool on the walkway).
 - [ ] 1.3.30 — Check the film plane is square and planar to datum.
-- [ ] 1.3.31 — Lift the **drum-lock knob** and twist it into its rest notch (transport lock off).
+- [ ] 1.3.31 — Lift the **drum-lock knob** and twist it into its rest notch (drum lock off).
 - [ ] 1.3.32 — Do the dark-adaptation check (§1.4.5).
 
 ### 1.4 Light Trap — Revolving Drum Panel
@@ -531,7 +531,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.8 — Lift each **strip** off its chamfer.
 - [ ] 4.3.9 — Stow both **strips** inside.
 - [ ] 4.3.10 — Turn the **drum** until its opening faces the walkway.
-- [ ] 4.3.11 — Twist the **drum-lock knob** (red, on the drum floor) out of its rest notch.
+- [ ] 4.3.11 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
 - [ ] 4.3.12 — Nudge the **drum** until the pin clicks into its receiver block.
 - [ ] 4.3.13 — Tug the **drum** both ways: it must not move.
 - [ ] 4.3.14 — Release both **1619A74 cam latches** on the panel.
@@ -640,7 +640,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.6 — Knock down the **demountable brace cage**.
 - [ ] 5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] 5.5.8 — Turn the **drum** until its opening faces the walkway.
-- [ ] 5.5.9 — Twist the **drum-lock knob** (red, on the drum floor) out of its rest notch.
+- [ ] 5.5.9 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
 - [ ] 5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.
 - [ ] 5.5.11 — Tug the **drum** both ways: it must not move.
 - [ ] 5.5.12 — Pull the **flex duct's coupling** out of the cooler inlet.

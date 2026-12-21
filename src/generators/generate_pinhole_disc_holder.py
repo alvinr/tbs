@@ -5,7 +5,7 @@
 generate_pinhole_disc_holder.py — Pinhole Disc Holder (front board), drawing series TBS-PDH.
 
 Quick-change disc holder: front plate + light-seal washer + interchangeable carrier + circular
-retaining ring + 4 thumb screws, mounted to a wall-frame adapter welded to the pinhole wall.
+retaining ring + 4 star knobs, mounted to a wall-frame adapter welded to the pinhole wall.
 
 Sheet 1 — General arrangement: front view (scene side).
 Sheet 2 — Fabrication: front plate (ICP-01), retaining ring (ICP-03), carrier (ICP-02) + tolerances.
@@ -24,7 +24,7 @@ from tbs_constants import (
     DIAGRAMS_DIR, DIAGRAM_DPI,
     PDH_PLATE_OD, PDH_PLATE_T, PDH_APERTURE, PDH_TAPER_BORE, PDH_DISC_OD, PDH_DISC_T,
     PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T,
-    PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_PINHOLE_D, PDH_CARRIER_CSK, PDH_CARRIER_CSK_D, PDH_CARRIER_BORE,
+    PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_TS_L, PDH_TS_KNOB_D, PDH_TS_KNOB_H, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_PINHOLE_D, PDH_CARRIER_CSK, PDH_CARRIER_CSK_D, PDH_CARRIER_BORE,
     PDH_MOUNT_BC as BOLT_BC, PDH_MOUNT_D as BOLT_D, PDH_MOUNT_N as BOLT_N,
     PDH_SEAL_D as SEAL_D, PDH_MOUNT_BOLT_L, PDH_SEAL_CS, PDH_SEAL_GROOVE_W, PDH_SEAL_GROOVE_DEP,
     PDH_ADAPT_OD, PDH_ADAPT_T, PDH_ADAPT_APT, PDH_WALL_APT,
@@ -53,7 +53,7 @@ def dia_stack(ax, cx, edge_y, dias_labels, dirn, step=48, fs=5, off=5):
         draw_dim_h(ax, cx - d / 2, cx + d / 2, y, lbl, above=(dirn > 0), fs=fs)
 
 
-def _thumb_screw_positions(cx, cy, pcd, s):
+def _star_knob_positions(cx, cy, pcd, s):
     for i in range(PDH_TS_N):
         a = np.radians(45 + i * 360.0 / PDH_TS_N)
         yield cx + s(pcd / 2) * np.cos(a), cy + s(pcd / 2) * np.sin(a)
@@ -82,29 +82,30 @@ def draw_sheet1():
         a = np.radians(45 + i * 360.0 / BOLT_N)
         draw_circle(axf, cx + s(BOLT_BC / 2) * np.cos(a), cy + s(BOLT_BC / 2) * np.sin(a),
                     s(BOLT_D / 2), lw=LW_MED, color=C_OUT, fill=True, fc='white')
-    # taper bore (hidden, behind the ring) + retaining ring + disc + pinhole + thumb screws
+    # taper bore (hidden, behind the ring) + retaining ring + disc + pinhole + star knobs
     draw_circle(axf, cx, cy, s(PDH_TAPER_BORE / 2), lw=LW_THIN, color=C_HID, ls='--')
     draw_circle(axf, cx, cy, s(PDH_RING_OD / 2), lw=LW_THICK, color=C_OUT, fill=True, fc=C_ALUM)   # ring OD
     draw_circle(axf, cx, cy, s(PDH_RING_ID / 2), lw=LW_MED, color=C_OUT, fill=True, fc=C_DISC)     # ring bore → disc shows
     draw_circle(axf, cx, cy, s(PDH_PINHOLE_D / 2) + 1.5, lw=0.6, color=C_OUT, fill=True, fc=C_PIN)  # pinhole (enlarged to read)
-    for tx, ty in _thumb_screw_positions(cx, cy, PDH_TS_PCD, s):
-        draw_circle(axf, tx, ty, s(PDH_TS_D / 2) + 0.6, lw=LW_MED, color=C_OUT, fill=True, fc='#404040')
+    for tx, ty in _star_knob_positions(cx, cy, PDH_TS_PCD, s):
+        draw_circle(axf, tx, ty, s(PDH_TS_KNOB_D / 2), lw=LW_MED, color=C_OUT, fill=True, fc='#404040')
+        draw_circle(axf, tx, ty, s(PDH_TS_HUB_D / 2), lw=0.5, color='#888888', ls='--')
     draw_cl(axf, cx, cy, r * 1.1)
 
     dia_stack(axf, cx, cy - r, [
-        (s(PDH_TS_PCD),  f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} THUMB SCREW'),
+        (s(PDH_TS_PCD),  f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} STAR KNOB'),
         (s(PDH_RING_OD), f'{fmt_dia(PDH_RING_OD)} RETAINING RING'),
         (s(BOLT_BC),     f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× M6 MOUNT BOLT'),
     ], dirn=-1, step=s(26))
     draw_dim_v(axf, cx + r + 18, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)}', right=True, fs=5)
-    leader(axf, cx + s(PDH_TS_PCD / 2) * 0.71, cy + s(PDH_TS_PCD / 2) * 0.71, cx + r - 100, cy + r * 1.1,
-           f'{PDH_TS_N}× M{PDH_TS_D} KNURLED\nTHUMB SCREW @ {fmt_dia(PDH_TS_PCD)}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
+    leader(axf, cx + s(PDH_TS_PCD + PDH_TS_KNOB_D) / 2 * 0.71, cy + s(PDH_TS_PCD + PDH_TS_KNOB_D) / 2 * 0.71, cx + r - 100, cy + r * 1.1,
+           f'{PDH_TS_N}× M{PDH_TS_D} STAR KNOB {fmt_dia(PDH_TS_KNOB_D)}\n@ {fmt_dia(PDH_TS_PCD)}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
     leader(axf, cx - s(PDH_RING_ID / 2) + 1, cy + 2, cx - r - 6, cy + 95, f'Ø{PDH_PINHOLE_D} PINHOLE\n(in the disc)', fs=4.6, color=C_DIM, arrow_style='->', ha='right')
-    axf.text(cx, cy - r - 182, 'FRONT VIEW — SCENE SIDE (2:1)\nSection through the mount is on Sheet 3', ha='center', fontsize=6.5, style='italic', color='#333')
+    axf.text(cx, cy - r - 182, 'FRONT VIEW — CAMERA SIDE (2:1)\nSection through the mount is on Sheet 3', ha='center', fontsize=6.5, style='italic', color='#333')
 
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.10]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     title_block(tb, "SHEET 1 OF 5", drawing_title="PINHOLE DISC HOLDER — GENERAL ARRANGEMENT",
-                subtitle="Front plate · washer · carrier · retaining ring · thumb screws (section on Sheet 3)",
+                subtitle="Front plate · washer · carrier · retaining ring · star knobs (section on Sheet 3)",
                 scale_note="FRONT VIEW 2:1", doc_id="TBS-PDH-01", height=0.82)
 
     out = os.path.join(DIAGRAMS_DIR, 'pinhole-disc-holder-sheet1.png')
@@ -138,13 +139,13 @@ def draw_sheet2():
     draw_circle(axp, cx, cy, s(PDH_DISC_SEAT_D / 2), lw=LW_MED, color=C_OUT)          # disc seat
     draw_circle(axp, cx, cy, s(PDH_TAPER_BORE / 2), lw=LW_THIN, color=C_HID, ls='--')  # taper bore (scene face)
     draw_circle(axp, cx, cy, s(PDH_APERTURE / 2), lw=LW_MED, color=C_OUT)             # Ø72 aperture
-    for tx, ty in _thumb_screw_positions(cx, cy, PDH_TS_PCD, s):
+    for tx, ty in _star_knob_positions(cx, cy, PDH_TS_PCD, s):
         draw_circle(axp, tx, ty, s(PDH_TS_D / 2), lw=0.7, color=C_OUT)
     draw_cl(axp, cx, cy, r * 1.08)
     dia_stack(axp, cx, cy - r, [
         (s(PDH_APERTURE),    f'{fmt_dia(PDH_APERTURE)} LIGHT APERTURE (THRU)'),
         (s(PDH_DISC_SEAT_D), f'{fmt_dia(PDH_DISC_SEAT_D)} × {fmt_mm(PDH_DISC_SEAT_DEP)} DEEP DISC SEAT (CAMERA FACE)'),
-        (s(PDH_TS_PCD),      f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP (THUMB SCREWS)'),
+        (s(PDH_TS_PCD),      f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP (STAR KNOBS)'),
         (s(SEAL_D),          f'{fmt_dia(SEAL_D)} SEAL GROOVE CL · {fmt_mm(PDH_SEAL_GROOVE_W)} WIDE × {fmt_mm(PDH_SEAL_GROOVE_DEP)} DEEP (ADAPTER FACE) · {fmt_mm(PDH_SEAL_CS)} O-RING'),
     ], dirn=-1, step=s(20), fs=4.4)
     draw_dim_v(axp, cx + r + 16, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)} OD', right=True, fs=5)
@@ -159,7 +160,7 @@ def draw_sheet2():
     rx, ry = 110, 175
     draw_circle(axr, rx, ry, s2(PDH_RING_OD / 2), lw=LW_THICK, color=C_OUT)
     draw_circle(axr, rx, ry, s2(PDH_RING_ID / 2), lw=LW_MED, color=C_OUT)
-    for tx, ty in _thumb_screw_positions(rx, ry, PDH_TS_PCD, s2):
+    for tx, ty in _star_knob_positions(rx, ry, PDH_TS_PCD, s2):
         draw_circle(axr, tx, ty, s2(PDH_TS_D / 2 + 0.5), lw=0.7, color=C_OUT)   # M6 clearance
     draw_cl(axr, rx, ry, s2(PDH_RING_OD / 2) * 1.1)
     dia_stack(axr, rx, ry - s2(PDH_RING_OD / 2), [
@@ -190,7 +191,7 @@ def draw_sheet2():
 
     _tol_block(fig, [0.03, 0.125, 0.94, 0.15], [
         f"Bores: {fmt_dia(PDH_DISC_SEAT_D)} disc seat H7 (+0.035/0) × {fmt_mm(PDH_DISC_SEAT_DEP)} deep +0.1/0 · {fmt_dia(PDH_APERTURE)} aperture +0.2/0 · {fmt_dia(PDH_RING_ID)} ring bore ±0.1",
-        f"PCDs: {fmt_dia(BOLT_BC)} mount ±0.15 · {fmt_dia(PDH_TS_PCD)} thumb-screw tap ±0.2 positional · tapped holes ⊥ to face 0.1",
+        f"PCDs: {fmt_dia(BOLT_BC)} mount ±0.15 · {fmt_dia(PDH_TS_PCD)} star-knob tap ±0.2 positional · tapped holes ⊥ to face 0.1",
         "Surfaces: mating/seal faces Ra 1.6 · bores Ra 3.2 · others Ra 6.3 · break sharp edges 0.3×45°",
         f"Datum A = plate camera face · B = {fmt_dia(PDH_DISC_SEAT_D)} seat axis · finish: black hard-anodize after machining",
     ])
@@ -270,12 +271,13 @@ def draw_sheet3():
         axsec.add_patch(mpatches.Rectangle((seat0 + sx(PDH_WASHER_T), min(ycar)), sx(PDH_DISC_T), abs(ycar[1] - ycar[0]), fc=C_DISC, ec=C_OUT, lw=0.6, zorder=7))
         yrg = (ry + sgn * sy(PDH_RING_ID / 2), ry + sgn * sy(PDH_RING_OD / 2))
         axsec.add_patch(mpatches.Rectangle((xp0 + pt, min(yrg)), sx(PDH_RING_T), abs(yrg[1] - yrg[0]), fc=C_ALUM, ec=C_OUT, lw=0.9, hatch='\\\\', zorder=6))
-        # M6 thumb screw holding the ring to the plate (Ø_TS_PCD) — to scale, as Sheet 1
+        # M6 star knob holding the ring to the plate (Ø_TS_PCD) — to scale, as Sheet 1: hub on the ring, star head beyond
         yts = ry + sgn * sy(PDH_TS_PCD / 2)
-        axsec.add_patch(mpatches.Rectangle((xp0 + pt - sx(10), yts - sy(PDH_TS_D / 2)), sx(10) + sx(PDH_RING_T), sy(PDH_TS_D),
+        axsec.add_patch(mpatches.Rectangle((xp0 + pt + sx(PDH_RING_T - PDH_TS_L), yts - sy(PDH_TS_D / 2)), sx(PDH_TS_L), sy(PDH_TS_D),
                         fc=C_STEEL, ec=C_OUT, lw=0.5, zorder=8))                     # Ø6 shaft (plate tap → through ring)
-        axsec.add_patch(mpatches.Rectangle((xp0 + pt + sx(PDH_RING_T), yts - sy(6)), sx(8), sy(12),
-                        fc='#404040', ec=C_OUT, lw=0.4, zorder=8))                   # Ø12 knurled head
+        for d_, h0, h1 in ((PDH_TS_HUB_D, 0, PDH_TS_HUB_H), (PDH_TS_KNOB_D, PDH_TS_HUB_H, PDH_TS_KNOB_H)):
+            axsec.add_patch(mpatches.Rectangle((xp0 + pt + sx(PDH_RING_T + h0), yts - sy(d_ / 2)), sx(h1 - h0), sy(d_),
+                            fc='#404040', ec=C_OUT, lw=0.4, zorder=8))
         # M6 mount bolt through plate into adapter (at Ø150)
         yb0 = ry + sgn * sy(BOLT_BC / 2)
         axsec.add_patch(mpatches.Rectangle((xp0 + pt, yb0 - sy(5)), sx(3), sy(10), fc='#3B3B42', ec=C_OUT, lw=0.4, zorder=8))
@@ -287,7 +289,7 @@ def draw_sheet3():
     leader(axsec, xa0 + at / 2, ry + sy(PDH_ADAPT_OD / 2) - 8, xa0 + 46, ry + rad + 22, f'WALL-FRAME ADAPTER (welded)\n{fmt_dia(PDH_ADAPT_APT)} apt · {BOLT_N}× M6 TAP @ {fmt_dia(BOLT_BC)}', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt, ry - sy(BOLT_BC / 2), xp0 + pt + 120, ry - rad - 6, f'{BOLT_N}× M6×{PDH_MOUNT_BOLT_L} PAN HEAD + WASHER\n(plate → adapter)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt + sx(PDH_RING_T), ry + sy(PDH_RING_ID / 2), xp0 + pt + 140, ry + rad - 80, 'RETAINING RING + CARRIER\n(pinhole / lens · swapped from inside)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
-    leader(axsec, xp0 + pt + sx(PDH_RING_T) + sx(4), ry - sy(PDH_TS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_TS_N}× M{PDH_TS_D} THUMB SCREW\n(ring → plate tap @ {fmt_dia(PDH_TS_PCD)})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
+    leader(axsec, xp0 + pt + sx(PDH_RING_T + PDH_TS_KNOB_H), ry - sy(PDH_TS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_TS_N}× M{PDH_TS_D} STAR KNOB (2907T56)\n(ring → plate tap @ {fmt_dia(PDH_TS_PCD)})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     axsec.text((xw0 + xp0) / 2 + 30, ry - rad - 46, 'SECTION THROUGH THE PINHOLE WALL\n(axial scale exaggerated · scene left → interior right)', ha='center', fontsize=5.5, style='italic', color='#333')
 
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.10]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)

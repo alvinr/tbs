@@ -217,6 +217,9 @@ FP_LIFT_THUMB_HEAD_H = 12.2
 FP_LIFT_THUMB_L    = 10   # thread length under the knob (mm)
 FP_LIFT_FAR_THUMB_X = 0   # far thumb screw: vertical, up through the L's bottom leg into a tap in the rail's bottom flange, ON the flange centerline (centered on the rail once the far dowel was dropped; the Ø38 knob then covers the flange width) — hole edge ~16mm from the L's free edge, > 1.5d (mm)
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
+FP_GIB_SCREW_N     = 2    # M6×8 flat-tip set screws per gib (92605A127, the end-stop screw), through the X carriage's film-side wall onto the brass gib
+FP_GIB_SCREW_X     = 18   # their stations, ± from the carriage centreline along its bar (mm)
+FP_GIB_SCREW_L     = 8    # (mm) — stands 4.4mm out of the 3.6mm wall with the tip on the gib
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
@@ -365,6 +368,8 @@ FP_TR_BRAKE_SEAT_W    = 30     # TR seat width along Yd (mm)
 FP_TR_BRAKE_LEDGE_OVER = 14    # ledge end past the stud axis (mm)
 FP_RAIL_BRAKE_PAD_X   = 8      # spindle / stud axis inboard of the rail center (mm) — over the top flange
 FP_RAIL_BRAKE_SPINDLE_DY = 11  # spindle / stud Yd past the skate center, toward the far wall (mm)
+FP_CLAMP_HOLE_DX      = 15.75  # 5128A63 toggle-clamp base slots: pitch across the base (0.62in, datasheet) (mm)
+FP_CLAMP_SCREW_L      = 12     # clamp-base M4 hex screws (91287A113), into M4 taps through the ⅛in ledge (mm)
 FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
 FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × 1½ × ⅛in, one leg trimmed (mm)
 FP_BRAKE_SEAT_SCREW_UP = 5     # seat-leg M4 flat-heads above the leg bottom (mm) — 2 per seat, match-drilled + tapped M4 into the plate
@@ -379,7 +384,7 @@ FP_RACK_STOP_H      = 13       # block height (Z), trimmed from the 1in bar; pla
 FP_RACK_STOP_OVER   = 2        # block end past the carriage plate's inboard face (mm)
 FP_RACK_STOP_SCREW_DZ = 3.5    # 2× M4 flat-heads through the web into the block end, at ± this about the block centre (mm)
 FP_RACK_STOP_SCREW_DEPTH = 10  # M4 tapped depth in the block end (mm)
-FP_RACK_STOP_SCREW_L = 10      # rack-stop M4 flat-head length (92125A190): 6.7mm thread past the 3.3mm web, 3.3mm short of the tapped depth (mm)
+FP_RACK_STOP_SCREW_L = 8       # rack-stop M4 flat-head length (92125A188): 4.7mm thread past the 3.3mm web, 5.3mm short of the tapped depth (mm)
 FP_RACK_STOP_YD = FP_Y + FP_SKATE_YC + CARRIAGE_PLATE_W / 2                    # 2335 — UHMW stop face Yd (= carriage-plate far edge at FP_Y)
 FP_RACK_STOP_L  = FP_RAIL_FLANGE / 2 - FP_RAIL_WEB_T + FP_CARRIAGE_INSET + CARRIAGE_PLATE_T / 2 + FP_RACK_STOP_OVER   # 53.9 — block length along X (mm)
 # RAIL LIPS + GUIDE ROLLERS (2026-12-20) — the skate's roll couple (the corner load acts ~121mm inboard of the rail) is
@@ -461,6 +466,9 @@ FP_RAIL_BRAKE_LEDGE_H = 13  # BL/BR toggle brake: seat-ledge top (= clamp base u
                             # spindle's neoprene tip lifts ~6mm under the ledge on release; the ledge stands proud of the carriage-plate top
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
 FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # left-rail lift-out L bracket → the STUB's bottom flange: 2× M6 flat-head, Yd from the cut
+FP_BRIDGE_SCREW_L      = 12           # their length (93395A354) (mm): down through the 5.08 flange into M6 taps in the ¼in L leg
+FP_BRIDGE_SCREW_TAIL   = round(FP_BRIDGE_SCREW_L - FP_RAIL_WALL_T - FP_LIFT_L_T, 2)   # 0.57 — tip below the L leg: the leg is threaded full depth (mm)
+assert 0 <= FP_BRIDGE_SCREW_TAIL < 2 and FP_LIFT_L_T >= 6, "lift-out L screws: full-depth thread ≥1d in the L leg"
 FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd from the rail end
 # J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
@@ -477,7 +485,7 @@ FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24i
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
-FP_J1_SPACER_TRIM = 2   # J1 spacer bottom above the carriage-plate bottom (mm) — keeps the spacer at Z144 now the plate is 173 tall (J1 M8s at Z162/184/218) (2026-12-14; was 14 on the 185 plate)
+FP_J1_SPACER_TRIM = 2   # J1 spacer bottom above the carriage-plate bottom (mm) — the spacer hangs level with the plate
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;
@@ -485,7 +493,7 @@ FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head
                                  # plate clears the ceiling (top ~37mm under the lid). Single-sources the 2D
                                  # hole pattern (Sheet 3) + the 3D carriage-plate placement so they can't drift.
 # 4 SHORT STUB axles (Ø SKATE_AXLE_OD) at ±SKATE_ROLLER_SP/2 (Yd) × 2 rows (load / keeper).
-FP_J1_SCREW_Z = (18, 40, 74)    # J1: 3× M8 in ONE column on the bar centreline, from the spacer bottom (mm) — between the M6 bar screws, clear of the plate's lower axle row; the lowest 20mm from the plate edge so its Ø18 csk rim keeps 11mm (2026-12-14; was 10/32/74)
+FP_J1_SCREW_Z = (18, 37, 74)    # J1: 3× M8 in ONE column on the bar centreline, from the spacer bottom (mm) — between the M6 bar screws at top and bottom corners alike (≥10mm between centres, the model asserts it), clear of the plate's lower axle row; the lowest 20mm from the plate edge so its Ø18 csk rim keeps 11mm
 FP_ZLOCK_OFFSET = 11   # Z-lock stud offset from the green bar centreline (toward the pinhole), clear of the Ø12 M6 bar-screw heads (mm)
 FP_ZLOCK_Y      = 16   # Z-lock M6 tap from the Z carriage's front face (mm, whole) — lands ~11mm off the green bar centreline
 FP_XLOCK_FROM_FILM = 29  # X-lock M6 tap from the X carriage's film-side face (mm, whole) — on the purple bar's centre (29.1)
@@ -497,6 +505,9 @@ FP_XLOCK_FROM_FILM = 29  # X-lock M6 tap from the X carriage's film-side face (m
 CORNER_PLATE_LEG = 100     # L-gusset arm width (mm)
 CORNER_PLATE_CUT = 150     # L-gusset overall span along each frame member (mm)
 CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
+FP_ACM_SCREW_L    = 8      # ACM → frame M4 flat-head (92125A188) (mm): flush in the ACM's image face, tapped through the ⅛in frame leg
+FP_ACM_SCREW_TAIL = round(FP_ACM_SCREW_L - DIBOND_T - FP_ANGLE_T, 2)   # 1.83 — tip behind the leg, inside the gusset's thickness (mm)
+assert 0 < FP_ACM_SCREW_TAIL < CORNER_PLATE_T, "ACM screw: through the leg, short of the corner gusset's back face"
 CORNER_PLATE_HOLE_EDGE = 25    # J5 bolts: from the gusset's outer (frame-heel) edge, on the 2in frame leg (mm) — 75mm to the arm's inner edge, 16mm end distance at the far bolt
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
 CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP
@@ -575,15 +586,22 @@ PDH_DISC_T        = PDH_DISC_SEAT_DEP - PDH_WASHER_T + 0.5  # carrier thickness 
 PDH_RING_OD       = 120   # circular retaining ring OD (6061-T6) — houses the Ø100 thumb screws with ~10mm outer edge margin
 PDH_RING_ID       = 70    # ring bore — smaller than the carrier OD so it clamps the rim; clears the light path
 PDH_RING_T        = 6     # ring thickness (stiffened for the lens clamp)
-PDH_TS_N          = 4     # 4 thumb screws hold the ring down
-PDH_TS_PCD        = 100   # thumb-screw bolt circle — taps 9mm clear of the Ø82 counterbore wall (≥1.5×M6 edge distance)
-PDH_TS_D          = 6     # M6 knurled thumb screws (clamp force for a lens board)
+PDH_TS_N          = 4     # 4 star-knob screws hold the ring down
+PDH_TS_PCD        = 100   # star-knob bolt circle — taps 9mm clear of the Ø82 counterbore wall (≥1.5×M6 edge distance)
+PDH_TS_D          = 6     # M6 star knobs, DIN 6336 (McMaster 2907T56 — the TR rail-brake knob), 18-8 stud
+PDH_TS_L          = 16    # stud length under the hub (mm)
+PDH_TS_KNOB_D, PDH_TS_KNOB_H = 32, 20     # star head Ø · hub + head height (mm)
+PDH_TS_HUB_D, PDH_TS_HUB_H   = 14, 10     # hub Ø × height, bearing on the ring (mm)
 # Pinhole carrier light bore: the SS-302 shim bonds over the bore on the carrier's CAMERA face; the bore is
 # a countersink opening toward the scene, so the converging cone from the film-plane corners is never
 # clipped by the 5mm carrier (a straight Ø6 bore cut off everything beyond ~21° off-axis).
 PDH_CARRIER_BORE  = 3     # Ø bore at the shim (camera) face — > the pinhole, inside the shim footprint
 PDH_CARRIER_CSK   = 100   # countersink included angle (°) — 50° half-angle > the ~47° film-corner ray at nominal depth
 PDH_CARRIER_CSK_D = round(PDH_CARRIER_BORE + 2 * PDH_DISC_T * math.tan(math.radians(PDH_CARRIER_CSK / 2)))  # = 15 at the scene face (14.9 exact; the csk is called up to a whole Ø)
+# The knobs stand inboard of the ring: the pinhole's widest ray (the carrier countersink) must pass their inner edge.
+PDH_KNOB_RAY_DEG  = math.degrees(math.atan((PDH_TS_PCD / 2 - PDH_TS_KNOB_D / 2) / (PDH_RING_T + PDH_TS_KNOB_H + 0.5)))   # 52.1° at the knob top
+assert PDH_KNOB_RAY_DEG > PDH_CARRIER_CSK / 2, "star knobs shadow the light cone"
+assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_TS_PCD - PDH_TS_KNOB_D) / 2 >= 2, "star knobs foul the mount-screw heads"
 # Wall-frame adapter — the flat steel plate welded to the interior crests of the corrugated pinhole wall (a long side wall); the Ø180 front plate
 # bolts to it (4× M6 @ PDH_MOUNT_BC). It presents the machined flat datum; every alignment starts here.
 PDH_ADAPT_OD      = 240   # adapter plate Ø (S275 steel, welded to the wall crests)
@@ -2074,6 +2092,16 @@ STEEL_ANGLE_T      = 4.8          # 1×1×3/16in steel angle — leg thickness (
 SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L = 6.35, 12.12, 3.89, 19.05   # 0.477in × 0.153in head (92485A705 listing)
 SP2_PILOT_D, SP2_CLEAR_D = 5.79, 6.53   # #1 (0.228in) through leg + post wall; leg opened to F (0.257in) clearance before countersinking
 assert SP2_SCREW_HEAD_H < STEEL_ANGLE_T
+SP1_SCREW_L      = 20                                    # M6 flat-head (92125A240), side board → bracket: csk flush in the leg, into the tee-nut from the ply's corridor face (mm)
+TEENUT_M6_L      = 12.1                                  # M6 pronged tee-nut (98965A320) installed length (mm)
+SP1_SCREW_ENGAGE = round(SP1_SCREW_L - (STEEL_ANGLE_T + EQPANEL_T - TEENUT_M6_L), 1)     # 9.3 — thread in the tee-nut (mm)
+assert 1.5 * 6 <= SP1_SCREW_ENGAGE <= TEENUT_M6_L, "SP1 screw: thread in the tee-nut / tip inside the ply"
+# Shared screws into 18mm ply. #14 × 3/4in rounded-head sheet-metal, zinc (90190A313): P-clips, rear-panel brackets (RP1), Fan-B louvre
+# plate. #8 × 1-1/4in flat-head wood (90031A201): pump feet, shirt spacer blocks (RP3), apron battens, Fan-B cleat. Datasheet sizes (mm).
+SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3
+SMS14_CLR_D, SMS14_PILOT_D = 6.8, 4.4                    # clearance hole (= the P-clip tab's 0.266in) · 11/64in pilot in ply
+WS8_D, WS8_L, WS8_HEAD_D = 4.17, 31.75, 8.43
+assert STEEL_ANGLE_LEG / 2 >= 2 * SMS14_D and SMS14_L - STEEL_ANGLE_T < EQPANEL_T - 2, "RP1: edge distance in the 1in leg / tip inside the rear panel"
 BV05_X             = PH_X - 150   # BV-05 selector + BV-06 on/off riser X on the pinhole wall — 150mm toward the EP of the pinhole centerline, clear of the tray-sump suction riser
 BV05_YD            = 0           # BV-05 spray selector on pinhole wall (Yd=0) — reserved (spec; not yet drawn)
 BV05_Z             = 700         # BV-05 spray selector (Blue/Brown) height on the pinhole wall (mm AFF) — below the pinhole assembly (Z1024+)
@@ -2900,6 +2928,18 @@ assert (WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L
         > -(WALKWAY_BRACKET_ARM_H - WALKWAY_BRACKET_ARM_T)), "clip screw bottoms out in the 1in support tube"
 assert WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L < -(WALKWAY_CLIP_RIVNUT_L - WALKWAY_CLIP_RIVNUT_FLANGE_T), \
     "clip screw doesn't reach through the rivet nut"
+# WF7 — right-walkway BEAM LOCKS (4), the grating-clip screw and the handle screw re-used. LEFT corners: M6×40 hex down through the
+# inner long beam (Ø6.6 both walls) into an M6 tap in the wall cleat's shelf. RIGHT corners: M6×20 hex from the outboard side through the
+# corner plate's upstand into an M6 rivet nut in the outer beam's side wall (blind), its flange in a spot-face on the upstand.
+RWK_SHELF_T, RWK_UPSTAND_T = 10, 8                       # wall-cleat shelf · corner-plate upstand (mm)
+RWK_LOCK_TOP_L, RWK_LOCK_SIDE_L = WALKWAY_CLIP_SCREW_L, 20                 # 91280A342 · 91287A137 (mm)
+RWK_LOCK_CLR_D = 6.6                                     # M6 clearance (ISO 273 medium)
+RWK_LOCK_YD_CLEAT, RWK_LOCK_YD_PLATE = 27, 38            # screw stations off the wall's inner face (mm)
+RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH = 14, 1             # upstand spot-face for the rivet-nut flange (mm)
+RWK_LOCK_TAIL = round(RWK_LOCK_TOP_L - RWK_AH - RWK_SHELF_T, 1)            # 4.6 — left screw's tip below the shelf (mm)
+assert 2 <= RWK_LOCK_TAIL <= 6, "left beam lock: full thread in the shelf, short tail below it"
+assert RWK_LOCK_SIDE_L - (RWK_UPSTAND_T - RWK_LOCK_SPOT_DEPTH) >= WALKWAY_CLIP_RIVNUT_L, "right beam lock doesn't reach through the rivet nut"
+assert WALKWAY_CLIP_RIVNUT_FLANGE_D <= RWK_AH - 4 * WALKWAY_BRACKET_ARM_T and WALKWAY_CLIP_RIVNUT_FLANGE_T < RWK_LOCK_SPOT_DEPTH, "rivet nut: flange on the flat of the beam's side wall / inside the spot-face"
 # CJ BEARING-TYPE end-plate.  BOTH M12 sit ABOVE the arm weld toe (Z120) as a tension bolt group; the taller
 # plate bears compression at the bottom against the upright.  This clears the 3-way corner congestion — the
 # corridor bottom frame X-rail (Z12–63) runs below with NO bolt near it, and neither bolt fouls the welded
@@ -3382,8 +3422,8 @@ assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (
 # 3mm 5052 adapter plate on the bench (studs trimmed, nuts behind the plate); the nuts drop into pockets routed
 # into the band and the plate screws to the ply at its corners — removable from outside, duct untouched.
 FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 3
-FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #10 SS wood-screw half-pitch (outside the louvre plate)
-FAN_B_ADAPT_SCR_L = 19.05                            # #10 × 3/4in: a 1in screw would come through the bare 18mm band
+FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #14 sheet-metal-screw half-pitch (outside the louvre plate)
+FAN_B_ADAPT_SCR_L = SMS14_L                          # #14 × 3/4in: a 1in screw would come through the bare 18mm band
 assert FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T < PANEL_FAN_PLY_T - 1
 LOUVRE_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louvre plate (mm)
 FAN_B_POCKET_D, FAN_B_POCKET_DEPTH = 14, 12          # nut pockets in the band (clear a 1/4-20 nut's corners)

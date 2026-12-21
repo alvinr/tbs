@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-The front board carries the pinhole in the scene-facing long side wall of the container. This report specifies a simple **quick-change disc/lens-board holder**: an interchangeable **Ø80 carrier** is clamped against a neoprene light-seal washer by a circular retaining ring held with four thumb screws. Carriers swap in seconds — a pinhole board (any diameter), or a **large-format lens board** taking a Copal/Compur 0, 1 or 3 shutter — with no tools beyond fingers, so one compact holder serves as both the pinhole and the lens mount.
+The front board carries the pinhole in the scene-facing long side wall of the container. This report specifies a simple **quick-change disc/lens-board holder**: an interchangeable **Ø80 carrier** is clamped against a neoprene light-seal washer by a circular retaining ring held with four star knobs. Carriers swap in seconds — a pinhole board (any diameter), or a **large-format lens board** taking a Copal/Compur 0, 1 or 3 shutter — with no tools beyond fingers, so one compact holder serves as both the pinhole and the lens mount.
 
 There is **no tilt or swing**. A pinhole is a point aperture: the image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane, and is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image (it only moves the pinhole point by the small pivot offset). All perspective and keystone control lives in the **film-plane mechanism** (the rear standard), where tilting the *film* plane genuinely changes the projection.
 
@@ -16,15 +16,15 @@ The body of the report covers what the holder is and why; the shop drawings for 
 
 The holder is a compact front board mounted to the wall-frame adapter with a small bolt pattern (the adapter is part of this design, so it carries the matching pattern). Five elements:
 
-- **ICP-01 Front plate** — **Ø180 round × 18mm** 6061-T6. Mounts to the wall-frame adapter (**4× M6 @ Ø150**); a Ø110 scene-side taper bore converging to a Ø72 light-aperture clearance bore; a Ø82 × 6mm counterbore that seats the carrier and reacts the weight of a lens; four M6 taps on a Ø100 circle (9mm clear of the counterbore wall) for the thumb screws.
+- **ICP-01 Front plate** — **Ø180 round × 18mm** 6061-T6. Mounts to the wall-frame adapter (**4× M6 @ Ø150**); a Ø110 scene-side taper bore converging to a Ø72 light-aperture clearance bore; a Ø82 × 6mm counterbore that seats the carrier and reacts the weight of a lens; four M6 taps on a Ø100 circle (9mm clear of the counterbore wall) for the star knobs.
 - **Light-seal washer** — Ø82 OD × Ø72 ID × 1.5mm neoprene. The carrier presses against it, sealing the aperture under the clamp.
 - **Interchangeable carrier (ICP-02)** — **Ø80 × 5mm** 6061 disc: either a pinhole carrier or a **large-format lens board** drilled for a Copal/Compur 0, 1 or 3 shutter (see §3). Every carrier shares this one envelope, so the retaining ring seats them all identically.
 - **Circular retaining ring (ICP-03)** — Ø120 OD × Ø70 bore × 6mm 6061-T6. The Ø70 bore is smaller than the carrier so the ring clamps its rim; it clears the light path.
-- **Four thumb screws** — M6 knurled, on the Ø100 circle, into the plate.
+- **Four star knobs** — Ø32 on an M6 × 16mm stainless stud ([McMaster 2907T56](https://www.mcmaster.com/2907T56/), the film plane's rail-brake knob), on the Ø100 circle, into the plate. They stand inside the camera, outside the light cone: the widest ray the carrier's 100° countersink passes clears their inner edge.
 
-**Quick-change:** the carrier is retained only by the ring and four finger-operated thumb screws, so a carrier swap takes about 30 seconds with no tools (§7).
+**Quick-change:** the carrier is retained only by the ring and four hand-turned star knobs, so a carrier swap takes about 30 seconds with no tools (§7).
 
-**Interactive 3D model** — the Ø180 front plate, neoprene washer, interchangeable carrier, retaining ring and thumb screws. Drag to orbit, scroll to zoom; **click the ring** to pull the retaining ring + thumb screws out along the optical axis and reveal the interchangeable carrier and the plate's four tapped holes (click again to re-seat).
+**Interactive 3D model** — the Ø180 front plate, neoprene washer, interchangeable carrier, retaining ring and star knobs. Drag to orbit, scroll to zoom; **click the ring** to pull the retaining ring + star knobs out along the optical axis and reveal the interchangeable carrier and the plate's four tapped holes (click again to re-seat).
 
 <!-- brochure:skip -->
 <div class="sketchfab-embed-wrapper">
@@ -67,7 +67,7 @@ Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-
 
 ![Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Mount](assets/pinhole-disc-holder-sheet4.png)
 
-**Carrying a lens's weight.** A large-format lens is cantilevered forward of the board, so the retention is designed to react its weight and tipping moment: the board seats **6mm deep** in the Ø82 counterbore (which takes the shear and the moment against its wall — not the clamp), and the Ø120 × 6mm ring is drawn down by **four M6 knurled thumb screws** for axial clamp force. For a heavy, permanently-mounted Copal 3 lens the thumb screws are simply run down firm; the seat, not the screws, carries the load.
+**Carrying a lens's weight.** A large-format lens is cantilevered forward of the board, so the retention is designed to react its weight and tipping moment: the board seats **6mm deep** in the Ø82 counterbore (which takes the shear and the moment against its wall — not the clamp), and the Ø120 × 6mm ring is drawn down by **four M6 star knobs** for axial clamp force. For a heavy, permanently-mounted Copal 3 lens the knobs are simply run down firm; the seat, not the knobs, carries the load.
 
 ---
 
@@ -85,7 +85,7 @@ The image is a central projection through the pinhole point. Tilt and swing are 
 
 ## 5. Light Sealing
 
-The neoprene washer, seated on the floor of the Ø82 counterbore, seals the carrier-to-plate joint. Without it, light through the aperture could leak around the carrier's perimeter — the Ø80 carrier sits in the Ø82 seat with a ~1mm radial gap all round — into the camera. Every carrier is a **Ø80 × 5mm** disc (§3), so it fills the 6mm seat and stands ~0.5mm proud on the 1.5mm washer; tightening the thumb screws draws the retaining ring flat, pressing the carrier rim and compressing the washer against the seat floor to block the perimeter path. It is a single static compression seal. The Ø110 taper bore on the scene side and the Ø72 clearance bore behind the carrier form the light path; the carrier is the only opening. The plate-to-adapter joint is light-sealed by a 2.5mm black nitrile O-ring in a Ø171 face groove on the plate's adapter face, outside the Ø150 bolt circle (Sheet 2).
+The neoprene washer, seated on the floor of the Ø82 counterbore, seals the carrier-to-plate joint. Without it, light through the aperture could leak around the carrier's perimeter — the Ø80 carrier sits in the Ø82 seat with a ~1mm radial gap all round — into the camera. Every carrier is a **Ø80 × 5mm** disc (§3), so it fills the 6mm seat and stands ~0.5mm proud on the 1.5mm washer; tightening the star knobs draws the retaining ring flat, pressing the carrier rim and compressing the washer against the seat floor to block the perimeter path. It is a single static compression seal. The Ø110 taper bore on the scene side and the Ø72 clearance bore behind the carrier form the light path; the carrier is the only opening. The plate-to-adapter joint is light-sealed by a 2.5mm black nitrile O-ring in a Ø171 face groove on the plate's adapter face, outside the Ø150 bolt circle (Sheet 2).
 
 ---
 
@@ -99,7 +99,7 @@ The pinhole wall (the scene-facing long side wall) is corrugated steel, so the f
 
 ## 7. Quick-Change
 
-The holder is designed for a tool-free carrier swap. The four M6 knurled thumb screws are the only fasteners between the carrier and the outside world: releasing them frees the retaining ring, and the carrier (pinhole board or lens board) lifts straight out of the Ø82 counterbore seat. The new carrier drops onto the washer in the same seat, and the ring, drawn down evenly by the thumb screws, re-clamps it. A swap takes about 30 seconds; the carrier-swap steps are an operating task ([Operating Manual — Changing the Front-Board Carrier](operating-manual.md#11-changing-the-front-board-carrier-pinhole-lens)). The whole front board can also be unbolted from the wall-frame adapter (4× M6) if the plate itself needs service.
+The holder is designed for a tool-free carrier swap. The four M6 star knobs are the only fasteners between the carrier and the outside world: releasing them frees the retaining ring, and the carrier (pinhole board or lens board) lifts straight out of the Ø82 counterbore seat. The new carrier drops onto the washer in the same seat, and the ring, drawn down evenly by the knobs, re-clamps it. A swap takes about 30 seconds; the carrier-swap steps are an operating task ([Operating Manual — Changing the Front-Board Carrier](operating-manual.md#11-changing-the-front-board-carrier-pinhole-lens)). The whole front board can also be unbolted from the wall-frame adapter (4× M6) if the plate itself needs service.
 
 ---
 
@@ -110,7 +110,7 @@ The holder is designed for a tool-free carrier swap. The four M6 knurled thumb s
 | Front-plate carrier counterbore Ø82 | Ø82.000 | H7: +0.035/0.000 | Carrier seats concentric with the optical axis; reacts a lens's weight/moment |
 | Carrier seat depth | 6.000mm | +0.1/0.0 | Positive location + moment reaction for a lens board |
 | Light-aperture bore Ø72 | Ø72.000 | +0.2/0.0 | Clearance only — clears a Copal 3 shutter barrel (Ø65), must not vignette |
-| Thumb-screw PCD Ø100 | Ø100.000 | ±0.2mm positional | Even clamp of the retaining ring; taps 9mm clear of the Ø82 counterbore wall |
+| Star-knob PCD Ø100 | Ø100.000 | ±0.2mm positional | Even clamp of the retaining ring; taps 9mm clear of the Ø82 counterbore wall |
 | Retaining-ring bore Ø70 | Ø70.000 | ±0.1mm | Clamps the carrier rim without fouling the light path |
 | Mount bolts M6 PCD | Ø150.000 | ±0.15mm positional | Must match the wall-frame adapter |
 
@@ -126,7 +126,7 @@ See the **[Master Shopping List, filtered to the front-board system](master-shop
 
 ## 10. Service Items
 
-The neoprene washer is the holder's main wearing part: it seals only while its seat is clean and unbroken, and it is a replaceable consumable once nicked or compression-set. The plate-to-adapter O-ring is static and long-lived; replace it whenever the plate is unbolted and the ring is nicked or flattened. The light seal also depends on the thumb screws holding the retaining ring flat. The SS-302 shim on a pinhole board is easily creased, so spare boards need flat, sleeved storage. The inspection schedule is an operating task ([Operating Manual — Maintenance](operating-manual.md)).
+The neoprene washer is the holder's main wearing part: it seals only while its seat is clean and unbroken, and it is a replaceable consumable once nicked or compression-set. The plate-to-adapter O-ring is static and long-lived; replace it whenever the plate is unbolted and the ring is nicked or flattened. The light seal also depends on the star knobs holding the retaining ring flat. The SS-302 shim on a pinhole board is easily creased, so spare boards need flat, sleeved storage. The inspection schedule is an operating task ([Operating Manual — Maintenance](operating-manual.md)).
 
 ---
 
@@ -138,7 +138,7 @@ The neoprene washer is the holder's main wearing part: it seals only while its s
 4. [S.K. Grimes — Lens Board Mountings](https://skgrimes.com/lens-board-mountings/) — how a Copal/Compur shutter mounts to a lens board (front flange + rear retaining ring); the Sheet 4 mount.
 5. [Film Plane Mechanism Report](film-plane-mechanism-report.md) — Rear standard (film-plane) tilt and swing.
 6. [Pinhole Wall & Front-Board Mount](pinhole-report.md) — the wall aperture and wall-frame adapter interface; pinhole optics are in the [Pinhole Optics Report](pinhole-optics-report.md).
-7. [McMaster-Carr — Knurled Thumb Screws](https://www.mcmaster.com/products/thumb-screws/) — M6 knurled thumb screws for the retaining ring.
+7. [McMaster-Carr 2907T56](https://www.mcmaster.com/2907T56/) — DIN 6336 star knobs, M6 × 16mm stainless stud, for the retaining ring.
 8. [McMaster-Carr — Neoprene Washers / Rubber Sheet](https://www.mcmaster.com/products/rubber/) — Light-seal washer stock.
 
 ---
@@ -149,7 +149,7 @@ Shop drawings for the machined holder parts, the wall-frame adapter and the lens
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 2 | Front plate (ICP-01), retaining ring (ICP-03), carrier (ICP-02) | Ø180 plate: Ø72 aperture, Ø82 × 6 seat, Ø100 thumb-screw and Ø150 mount PCDs, Ø171 O-ring groove; Ø120 ring: Ø70 bore, Ø7 clearance holes; Ø80 carrier: pinhole bore and countersink; tolerance block |
+| 2 | Front plate (ICP-01), retaining ring (ICP-03), carrier (ICP-02) | Ø180 plate: Ø72 aperture, Ø82 × 6 seat, Ø100 star-knob and Ø150 mount PCDs, Ø171 O-ring groove; Ø120 ring: Ø70 bore, Ø7 clearance holes; Ø80 carrier: pinhole bore and countersink; tolerance block |
 | 5 | Wall-frame adapter, lens board | Ø240 × 6mm S275 adapter: Ø120 aperture, 4× M6 tap on Ø150; Ø80 × 5mm lens board: Copal 0 / 1 / 3 hole options (drill one); tolerance block |
 
 ![Pinhole Disc Holder — Sheet 2: Fabrication](assets/pinhole-disc-holder-sheet2.png)

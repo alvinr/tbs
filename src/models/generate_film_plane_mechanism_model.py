@@ -50,6 +50,7 @@ ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
 from tbs_constants import FP_JOINT_TOP_H, FP_RAIL_COPE_D, FP_RAIL_COPE_YD, FP_SADDLE_RAIL_END, FP_JOINT_BOLT_EDGE, FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ, FP_SADDLE_EXT_H, FP_FAR_FLANGE_X, FP_FAR_FLANGE_H, FP_FAR_BOLT_X, FP_FAR_BOLT_DZ, FP_STUB_SEAT_W, FP_STUB_SEAT_L, FP_STUB_GUSSET_H
+from tbs_constants import FP_BRIDGE_SCREW_L, FP_GIB_SCREW_X, FP_GIB_SCREW_L
 from tbs_constants import C_WID, LEFT_CUT_YD, FP_LIFT_L_UP, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_CLEVIS_END_R, clevis_leg_profile, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIFT_FAR_THUMB_X, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_RAIL_BRAKE_PAD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_SKATE_YC, FP_RACK_STOP_T, FP_RACK_STOP_H, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_YD, FP_RACK_STOP_L, FP_RAIL_FLANGE, SKATE_ROLLER_SP, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SCREW_L, FP_ZBAR_X, FP_LIP_BAR, lip_pieces, FP_RACK_STOP_ZC, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_Z, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_LOAD_Z, SKATE_KEEPER_Z, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H, XSLIDE_X_CARR_FILM, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET, C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR, C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT
 
 C_CLAMP = "#3A3A40"  # toggle rail-brake (fp-cam-clamp, McMaster 5128A63)
@@ -317,6 +318,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
                           for zs in (g_top + sz * FP_STOP_EDGE, g_end - sz * FP_STOP_EDGE)] +
                          [("cyl", px[0] + px[1] - FP_STOP_EDGE if cin > 0 else px[0] + FP_STOP_EDGE, py0 - FP_STOP_PROUD, (pz[0] + pz[1]) / 2,
                            3, bar_t + FP_STOP_PROUD, None, C_STEEL, "y")],
+        "gib_screws":    [("cyl", jx + s * FP_GIB_SCREW_X, py0 + bar_t / 2, gz[1] if sz > 0 else gz[0] - FP_GIB_SCREW_L, 3, FP_GIB_SCREW_L, None, C_STEEL, "z") for s in (-1, 1)],
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
         # J5: 4× M6 countersunk from the plate side through the angle's in-plane leg, 2 per arm (flush both faces)
         "frame_bolts":   [("cyl", fcx + cin * u, ty - 3, fz + sz * v, 3, T + 3, None, C_STEEL, "y+")
@@ -340,6 +342,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         gbar_end = min(g_top, g_end) if sz > 0 else max(g_top, g_end)
         parts["zbar_screws"] = [("cyl", min(g_in, g_in - cin * 12), gy0 + bar_w / 2, gbar_end + sz * d, 3, 12, None, C_STEEL, "x+" if cin > 0 else "x-")
                                 for d in FP_ZBAR_SCREW_Z]
+        assert min(abs(j[3] - q[3]) for j in parts["j1_screws"] for q in parts["zbar_screws"]) >= 10, "J1 M8 and Z-bar M6 taps too close in the J1 spacer"
     return parts
 
 
@@ -599,9 +602,8 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(draw.ruby_prism(f"Rail joint L bracket 304 (thumb screw) {tag}",
                  [(web_out - lt, botf - lt), (web_out - lt + FP_LIFT_L_W, botf - lt), (web_out - lt + FP_LIFT_L_W, botf), (web_out, botf),
                   (web_out, botf + FP_LIFT_L_UP - lt), (web_out - lt, botf + FP_LIFT_L_UP - lt)], ly0, ly1 - ly0, color=C_STEEL, axis="y"))
-        for by in FP_BRIDGE_SCREW_YD_BOT:              # L bracket → STUB: M6 flat-head DOWN from inside the stub (flush on the track), nyloc below
-            P.append(draw.ruby_flat_head(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf + HB_T - 25, 3, 25, axis="z", head_end=1, color=C_STEEL))
-            P.append(draw.ruby_hex_nut(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - lt - 6, 10, 6, axis="z", color="#6A6A72"))
+        for by in FP_BRIDGE_SCREW_YD_BOT:              # L bracket → STUB: M6 flat-head DOWN from inside the stub (flush on the track), into taps in the L leg
+            P.append(draw.ruby_flat_head(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf + HB_T - FP_BRIDGE_SCREW_L, 3, FP_BRIDGE_SCREW_L, axis="z", head_end=1, color=C_STEEL))
         tx_, ty_ = cx + FP_LIFT_FAR_THUMB_X, LEFT_CUT_YD + FP_LIFT_THUMB_YD      # vertical: up through the L's bottom leg into the tapped bottom flange
         P.append(draw.ruby_cylinder(f"Rail joint thumb screw M6 knob 96016A501 (under the L) {tag}", tx_, ty_, botf - lt - FP_LIFT_THUMB_HEAD_H,
                                     FP_LIFT_THUMB_HEAD_D / 2, FP_LIFT_THUMB_HEAD_H, color="#2A2A2A", axis="z"))
@@ -684,6 +686,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.extend(emit_slide(f"J1 screw M8 flat-head (plate → spacer, flush) {tag}", q) for q in sp.get("j1_screws", []))
     P.extend(emit_slide(f"Z-bar screw M6 flat-head (bar → spacer, flush) {tag}", q) for q in sp.get("zbar_screws", []))
     P.extend(emit_slide(f"{'Z-way' if k < 2 else 'X-way'} stop set screw M6 {tag} {k}", q) for k, q in enumerate(sp["stops"]))
+    P.extend(emit_slide(f"X carriage gib set screw M6 {tag} {k}", q) for k, q in enumerate(sp["gib_screws"]))
     if not sp.get("rod_end"):
         P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))

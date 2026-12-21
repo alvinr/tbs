@@ -554,7 +554,7 @@ welded mild-steel recess box in the end wall, so nothing projects past the conta
 The **Corridor Plumbing Panel**'s rear panel is recessed into the back opening of the deep-box corridor frame, flush
 with the rear uprights' inside faces, and screws to six 1×1×3/16in steel angle brackets welded to those uprights (three
 per upright, at the shirt spacer-block heights). The pump shirt is tied back to the rear panel through two-ply 18mm
-spacer blocks at both edges; one screw per station runs from the corridor through shirt, block and rear panel. The frame provides rigid lateral restraint — neither board touches the container walls.
+spacer blocks at both edges: the blocks are screwed to the rear panel on the bench, and the shirt screws to the blocks from the corridor, so it comes off alone. The frame provides rigid lateral restraint — neither board touches the container walls.
 
 The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
 single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × 60 zinc pan-head machine screws** (+ an Ø18 oversized M6 washer spanning the 5/16-sized ear
@@ -564,8 +564,8 @@ space the housing off the ply so the sump bowl hangs free and clears for cartrid
 
 ### 6.2 Pump Mounting
 
-Each Shurflo 2088 screws to the pump shirt through the four 0.188in (Ø5) holes
-in its built-in rubber mounting feet ([Shurflo 2088-554-144 drawing](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) — no separate bracket: #8 × 1-1/4in zinc flat-head wood screws, a #8 finishing washer under each head so it bears on metal, not the rubber foot (the tip stands ~3mm proud of the shirt's back face, into the spacer gap). Pump body orientation
+Each Shurflo 2088 screws to its board (the pump shirt; the filter-skid ply for P-04) through the four 0.188in (Ø5) holes
+in its built-in rubber mounting feet ([Shurflo 2088-554-144 drawing](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) — no separate bracket: #8 × 1-1/4in zinc flat-head wood screws, a #8 finishing washer under each head so it bears on metal, not the rubber foot (the tip stands ~3mm proud of the ply's back face; behind the shirt that is the spacer gap). Pump body orientation
 is vertical with ports at the head (top), facing left and
 right. This orientation keeps the column inside the <!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm -->mm-wide
 shirt and allows gravity to assist with priming.

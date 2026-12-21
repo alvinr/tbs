@@ -74,7 +74,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 
 **Reuse (no new SKU — bump qty / material-exception only):**
 - **Tee-nuts** → `shelf-tnut`, M6 pronged, 6 off (hinge row + 2 spare) + `shelf-tnut-m8`, M8 pronged 98965A106, 2 off (front-corner eye bolts, Ø9.5 hole).
-- **Ply-attach machine screws** → the M6 ply-mount screw pattern (`bolt-m6x20`, M6 × 20 18-8 hex, 91287A137 — the spray/electrical pack) — hinge shelf-leaf screws; the wall leaf takes M6 × 8 (92005A418) into the cleat tapped M6.
+- **Ply-attach machine screws** → the M6 ply-mount screw pattern (`bolt-m6x20`, M6 × 20 18-8 hex, 91287A137 — the spray/electrical pack) — hinge screws on both leaves; the wall leaf's go into the cleat tapped M6, with Ø7 relief holes in the backing plate behind.
 - **Wall side** → the M8 group: M8×20 (91280A083) + zinc washer (91166A270), no nut, into the 5/16in backing
   plates (tapped M8) (hinge cleat + 2 chain wall anchors).
 - **Spill lip** → a 3/16in **HDPE offcut** of the light-trap housing sheet (`ll-hdpe-housing`) — no new material.
@@ -88,7 +88,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 5. **304 SS quick-links ×4** — McMaster **8947T25** ($2.90 ea).
 6. **Transport latch ×1** — reuse the hinged-panel **cam latch 1619A74** (standard-part reuse — retires the est zinc toggle).
 
-*Resolved:* the hinge-leaf screw is `shelf-hinge-screws` (M6 × 20 pan head, 4 off) + `shelf-wall-leaf-screws` (M6 × 8, 4 off, into the cleat tapped M6).
+*Resolved:* the hinge-leaf screw is `bolt-m6x20` on both leaves (8 off).
 
 **Review opens — RESOLVED (2026-10-14):**
 - **Lip material** → **HDPE on all 4 edges** (closed tray; inert in the splash zone — plywood would violate the dry/backing-only rule). Offcut of the light-trap HDPE stock, no new SKU.

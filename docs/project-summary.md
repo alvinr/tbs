@@ -45,7 +45,7 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 ## The Technology
 
 **The front board doesn't move — all the perspective control is in the film plane.**
-The pinhole disc clamps against a neoprene light-seal washer under a retaining ring on four thumb screws, so carriers swap in seconds: a different pinhole, or a large-format lens board (Copal/Compur) on the same Ø80 carrier. Why fixed? A pinhole is a single point, and the image is a projection *through* that point — so tilting it doesn't change the perspective. This is not a view camera, so all the perspective control is in the the film plane, which is not fixed.
+The pinhole disc clamps against a neoprene light-seal washer under a retaining ring on four star knobs, so carriers swap in seconds: a different pinhole, or a large-format lens board (Copal/Compur) on the same Ø80 carrier. Why fixed? A pinhole is a single point, and the image is a projection *through* that point — so tilting it doesn't change the perspective. This is not a view camera, so all the perspective control is in the the film plane, which is not fixed.
 
 **The film plane is where it earns its keep (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing).**
 Its four corners move independently — each can slide by hand in an aluminum depth rail and lock with a clamp — which buys the full vocabulary of a large-format view camera at pinhole focal lengths: Scheimpflug focus, twisted-plane projections, convergence control. The [distortion renders](distortion-renders.md) show what that looks like — geometry you can't get any other way.
@@ -84,7 +84,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
 | [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — <!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> threaded encased magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip, all four edges, parts list |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
-| [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
+| [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, star knobs, interchangeable discs/lens, drawings |
 | [Cost Breakdown](project-cost-breakdown.md) | Full itemized build cost — three scenarios, all sources cited |
 | [Chem Shopping List](chemistry-shopping-list.md) | 50-print quantities with supplier URLs and confirmed prices |
 | [Transportation](container-transport-options.md) | Commercial hire vs. self-haul analysis |

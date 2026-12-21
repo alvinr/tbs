@@ -6,7 +6,7 @@
 The former tilt-swing mechanism was retired (tilting a pinhole board is optically inert; perspective
 is the film-plane's job). This is the simple quick-change holder: a compact Ø180 front plate + a
 neoprene light-seal washer + an interchangeable disc (pinhole or lens cell) + a circular retaining
-ring clamped by 4 thumb screws. No tilt/swing, no dynamic component.
+ring clamped by 4 star knobs. No tilt/swing, no dynamic component.
 
 Geometry is single-sourced from tbs_constants.py (PDH_* — shared with generate_pinhole_disc_holder.py).
 Helpers/materials come from generate_sketchup_model (`ov`).
@@ -23,10 +23,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import tbs_draw as draw                          # shared drawing/material primitives
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
-from tbs_constants import PDH_PLATE_OD, PDH_PLATE_T, PDH_APERTURE, PDH_DISC_OD, PDH_DISC_T, PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T, PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_MOUNT_D, PDH_SEAL_D, PDH_SEAL_CS, PDH_SEAL_GROOVE_DEP, PDH_PINHOLE_D
+from tbs_constants import PDH_PLATE_OD, PDH_PLATE_T, PDH_APERTURE, PDH_DISC_OD, PDH_DISC_T, PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T, PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_TS_KNOB_D, PDH_TS_KNOB_H, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_MOUNT_D, PDH_SEAL_D, PDH_SEAL_CS, PDH_SEAL_GROOVE_DEP, PDH_PINHOLE_D
 
 mm = draw.mm
-TAGS = ["Plate", "O-ring", "Washer", "Disc", "Ring", "Thumb screws", "Labels"]
+TAGS = ["Plate", "O-ring", "Washer", "Disc", "Ring", "Star knobs", "Labels"]
 
 # ── Convention: the plate lies in the X-Z plane; the optical axis is +Y. Scene (exterior) at Y=0,
 #    camera/interior toward +Y. ────────────────────────────────────────────────────────────────
@@ -45,7 +45,7 @@ C_WASHER = "#5A3020"     # neoprene
 C_DISC   = "#2A2A2A"     # SS-302 disc
 C_PIN    = "#101010"     # pinhole
 C_RING   = "#BFC6D0"     # retaining ring (slightly cooler alu)
-C_TS     = "#3B3B42"     # knurled thumb screw
+C_TS     = "#3B3B42"     # M6 star knob (2907T56)
 C_STEEL  = draw.C_STEEL
 
 
@@ -107,7 +107,7 @@ def ruby_taper_ring(name, y0, y1, r_out, r_in0, r_in1, color, n=64):
 # ── Parts ─────────────────────────────────────────────────────────────────────
 def plate():
     """ICP-01 front plate — Ø180 × 18, Ø72 light aperture (thru), Ø110 scene taper (marker), Ø52
-    disc-seat counterbore (camera face), 4× M6 mount holes @ Ø150, 4× M6 thumb-screw tapped holes."""
+    disc-seat counterbore (camera face), 4× M6 mount holes @ Ø150, 4× M6 star-knob tapped holes."""
     out = [ruby_annulus("ICP-01 Front plate", 0, PLATE_Y0, 0, PDH_PLATE_OD / 2, PDH_APERTURE / 2,
                         PDH_PLATE_T, axis="y", color=C_PLATE, n=72)]
     # disc-seat counterbore (Ø52 recess on the camera face) — a shallow ring marker
@@ -121,7 +121,7 @@ def plate():
         out.append(draw.ruby_cylinder(f"M6 mount hole {i+1}", (PDH_MOUNT_BC / 2) * math.cos(a), PLATE_Y0,
                                     (PDH_MOUNT_BC / 2) * math.sin(a), PDH_MOUNT_D / 2, PDH_PLATE_T,
                                     axis="y", color="#5A5A5A", n=16))
-    # 4× M6 thumb-screw tapped holes (Ø74) — dark blind bores in the camera face, revealed when the
+    # 4× M6 star-knob tapped holes — dark blind bores in the camera face, revealed when the
     # ring + screws pull out in the DC
     for i in range(PDH_TS_N):
         a = math.radians(45 + i * 360.0 / PDH_TS_N)
@@ -164,16 +164,20 @@ def ring():
                            PDH_RING_ID / 2, RING_BORE_R1, C_RING, n=64)
 
 
-def thumb_screws():
-    """4× M6 knurled thumb-screw heads @ Ø74, seated on the retaining ring — they ride OUT with the
+def star_knobs():
+    """4× M6 star knobs (hub + 7-lobe head) seated on the retaining ring — they ride OUT with the
     ring in the DC (0.1 gap above the ring top so no coincident faces), revealing the plate's tapped
     holes."""
     out = []
     for i in range(PDH_TS_N):
         a = math.radians(45 + i * 360.0 / PDH_TS_N)
         tx, tz = (PDH_TS_PCD / 2) * math.cos(a), (PDH_TS_PCD / 2) * math.sin(a)
-        out.append(draw.ruby_cylinder(f"Knurled knob {i+1}", tx, RING_Y1 + 0.1, tz, 6, 6,
+        out.append(draw.ruby_cylinder(f"Star knob hub {i+1}", tx, RING_Y1 + 0.1, tz, PDH_TS_HUB_D / 2, PDH_TS_HUB_H,
                                     axis="y", color=C_TS, n=20))
+        lobes = [(tx + r * math.cos(b), tz + r * math.sin(b)) for n in range(14)          # 7-lobe star outline
+                 for r, b in ((PDH_TS_KNOB_D / 2 - (5 if n % 2 else 0), math.radians(n * 360 / 14)),)]
+        out.append(draw.ruby_prism(f"Star knob {i+1}", lobes, RING_Y1 + 0.1 + PDH_TS_HUB_H, PDH_TS_KNOB_H - PDH_TS_HUB_H,
+                                   axis="y", color=C_TS))
     return '\n'.join(out)
 
 
@@ -181,13 +185,13 @@ def retainer_dc():
     """Click DC — the ICP-03 retaining ring pulls OUT (+Y, camera side) to reveal the interchangeable
     pinhole disc, and click again to re-seat. Parent 'Retainer pull' carries the lone onclick; the
     child 'Retainer slider' (the ring) slides on its _y_formula (driver relayed one level up — DC
-    ancestor-refs resolve a single level). The thumb screws, plate, washer and disc stay put."""
+    ancestor-refs resolve a single level). The star knobs, plate, washer and disc stay put."""
     return f'''
   # ═══ Retainer DC — CLICK the ring to pull it out (+Y) and reveal the pinhole disc ═══
   rs_def = model.definitions.add("Retainer slider")
   ents = rs_def.entities
 {ring()}
-{thumb_screws()}
+{star_knobs()}
   rp_def = model.definitions.add("Retainer pull")
   rs_inst = rp_def.entities.add_instance(rs_def, Geom::Transformation.new)
   rs_inst.name = "Retainer slider"
@@ -220,7 +224,7 @@ def labels_ruby():
         return f'  t = entities.add_text("{text}", {p}, {v}); t.layer = model.layers["Labels"]'
     rows = [
         ("ICP-01 FRONT PLATE (Ø180)", (PDH_PLATE_OD / 2 - 15, PLATE_Y0, 0), (55, -20, 40)),
-        ("ICP-03 RETAINING RING\n+ 4 thumb screws", (PDH_RING_OD / 2, PLATE_Y1 + PDH_RING_T, 0), (60, 30, 40)),
+        ("ICP-03 RETAINING RING\n+ 4 star knobs", (PDH_RING_OD / 2, PLATE_Y1 + PDH_RING_T, 0), (60, 30, 40)),
         ("ICP-02 DISC — pinhole / lens\n(quick-change)", (0, DISC_Y0 + DISC_T, PDH_RING_ID / 2 - 4), (0, 45, 70)),   # disc front face, seen through the ring
         ("Ø72 LIGHT APERTURE", (0, PLATE_Y0, -PDH_APERTURE / 2), (-70, -20, -50)),
         ("O-RING 170 × 2.5 NBR\n(seals the plate to the wall adapter)", (0, PLATE_Y0, -PDH_SEAL_D / 2), (-60, -30, -60)),
@@ -234,13 +238,13 @@ def generate_ruby():
         draw.component("Plate O-ring", "O-ring", oring()),
         draw.component("Neoprene washer", "Washer", washer()),
         draw.component("ICP-02 Disc", "Disc", disc()),
-        retainer_dc(),   # retaining ring + thumb screws — click-to-pull-out DC (reveals the tapped holes)
+        retainer_dc(),   # retaining ring + star knobs — click-to-pull-out DC (reveals the tapped holes)
     ])
     tags_ruby = '\n'.join(f'  model.layers.add("{t}") unless model.layers["{t}"]' for t in TAGS)
     keep = '[' + ', '.join(f'"{t}"' for t in TAGS) + ']'
     scenes = [
-        ("Assembled", ["Plate", "O-ring", "Washer", "Disc", "Ring", "Thumb screws"]),
-        ("Labeled", ["Plate", "O-ring", "Washer", "Disc", "Ring", "Thumb screws", "Labels"]),
+        ("Assembled", ["Plate", "O-ring", "Washer", "Disc", "Ring", "Star knobs"]),
+        ("Labeled", ["Plate", "O-ring", "Washer", "Disc", "Ring", "Star knobs", "Labels"]),
     ]
     def slit(s):
         name, tags = s
@@ -251,7 +255,7 @@ def generate_ruby():
         "TBS-001 Pinhole Disc Holder",
         "The pinhole-wall front board of The Big Shoebox Project — a compact quick-change disc holder: "
         "an interchangeable pinhole disc (or lens cell) clamped against a light-seal washer by a "
-        "circular retaining ring with four thumb screws.",
+        "circular retaining ring with four star knobs.",
         draw.model_uid("pinhole-disc-holder"), "tbs sketchup pinhole", force_name=True)
 
     return f'''# SPDX-License-Identifier: AGPL-3.0-only

@@ -24,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle
 
-from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_CLEAR_D, SP2_SCREW_HEAD_D
+from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_CLEAR_D, SP2_SCREW_HEAD_D, SMS14_CLR_D
 from tbs_constants import (IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_EDGE, IBC_ENDWALL_BOLT_DZ,
                            IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_L, IBC_ENDWALL_DRING_OFF,
                            LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W)
@@ -79,10 +79,10 @@ SCREW_Z     = IBC_FRONT_BAR_W / 2      # self-drillers at the bar mid-height
 SCREWS      = f"{IBC_BC_SCREW_N}× #12-14 × ¾in hex-washer-head self-drillers"
 
 
-# Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #10 × 3/4in wood screw through the tab into
+# Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #14 × 3/4in sheet-metal screw through the tab into
 # the rear panel).
 TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×3/16 angle (bracket-angle-stock)
-TAB_HOLE_D            = 5.5       # Ø5.5 clearance for a #10 wood screw
+TAB_HOLE_D            = SMS14_CLR_D   # #14 clearance
 TAB_HOLE_TOP          = 25        # hole center down from the tab top
 
 # Side-panel L-bracket (1×1×3/16 angle, bracket-angle-stock; SP1: 1× M6 flat-head into a captive M6 tee-nut).
@@ -325,7 +325,7 @@ def sheet2():
                            f"W3: {IBC_WELD_LEG['W3']}mm fillet, top + bottom edges × {fmt_stock(S)} on the upright face",
                            "end section (L) · front-plate face (R) · plan (below)"])
 
-    # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× Ø5.5/#10) ──
+    # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× #14 clearance hole) ──
     _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16 angle · L{TAB_H} · ×{_QTY['Rear-panel bracket (RP)']}")
     tx, ty = 560, 130
     ax.add_patch(Polygon([(tx, ty), (tx + TAB_LEG, ty), (tx + TAB_LEG, ty + TAB_LEG), (tx + TAB_LEG - TAB_T, ty + TAB_LEG),
@@ -341,7 +341,7 @@ def sheet2():
     draw_dim_h(ax, fx2, fx2 + TAB_LEG, fy2 + TAB_H + 18, fmt_stock(TAB_LEG), fs=6, font=FONT)
     draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - TAB_HOLE_TOP, fy2 + TAB_H, fmt_mm(TAB_HOLE_TOP), fs=5.5, font=FONT)
     ax.text(fx2 + TAB_LEG/2, fy2 - 16, "TAB face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#10) — RP1 screw into the rear panel;",
+    _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#14) — RP1 screw into the rear panel;",
                             f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; 1×1×3/16 angle stock"])
 
     # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16 angle, 1× Ø6.6/M6) ──
@@ -374,7 +374,7 @@ def sheet2():
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
         "NOTES:",
-        f"1. Holes: Plate 4 Ø{cl.SCREW_CLR:g} (#12 self-drillers), Plate 5 {fmt_dia(TAB_HOLE_D)} (#10 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head, SP1) and 2× {fmt_dia(SP2_CLEAR_D)} + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
+        f"1. Holes: Plate 4 Ø{cl.SCREW_CLR:g} (#12 self-drillers), Plate 5 {fmt_dia(TAB_HOLE_D)} (#14 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head, SP1) and 2× {fmt_dia(SP2_CLEAR_D)} + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
         "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 front plate welds to the upright's front face, top + bottom edges (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
     ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860)
 

@@ -32,7 +32,7 @@ The adapter is drawn with the through-wall section on Disc Holder Sheet 3:
 
 ## 4. Front Board (the mount)
 
-The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-disc-holder-report.md)**: a Ø180 front plate that bolts to the adapter and clamps an interchangeable **Ø80 carrier** (a pinhole board, or a Copal/Compur lens board) with a retaining ring and four thumb screws. A carrier swap takes about 30 seconds without tools. The mechanism, drawings, tolerances and parts are in that report.
+The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-disc-holder-report.md)**: a Ø180 front plate that bolts to the adapter and clamps an interchangeable **Ø80 carrier** (a pinhole board, or a Copal/Compur lens board) with a retaining ring and four star knobs. A carrier swap takes about 30 seconds without tools. The mechanism, drawings, tolerances and parts are in that report.
 
 ---
 
@@ -56,7 +56,7 @@ The adapter plate and the aperture dark slide are in the **[Master Shopping List
 
 ## 7. See Also
 
-- [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) — the interchangeable pinhole/lens mount (Ø80 carrier, retaining ring, thumb screws) that bolts to the adapter.
+- [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) — the interchangeable pinhole/lens mount (Ø80 carrier, retaining ring, star knobs) that bolts to the adapter.
 - [Pinhole Optics Report](pinhole-optics-report.md) — pinhole diameter, f-number, exposure.
 - [Lens Options](lens-options.md) — large-format lens choices and coverage.
 - [Film Plane Mechanism](film-plane-mechanism-report.md) — the rear standard, where focus (for a lens) and all perspective movements live.

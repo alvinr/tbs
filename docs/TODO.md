@@ -28,6 +28,14 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Bottom-lip contact if the roll couple reverses (transport shock) is 438 MPa vs ~461 MPa yield onset (margin 1.05) — watch for lip marking after the first transport.
 - [ ] Optional single-sourcing: SAFE_XS safelight X positions (3D only, sheets repeat them); FP lift-out dowel offset 9mm (F2, F9 View D, 3D x + 9); alternate pinholes Ø1.5 / Ø3.0 constants.
 
+**Open — screws consolidation follow-ups (2026-12-21)**
+- [ ] No fixing drawn or sized yet: cooler baffle box → pinhole wall (the back plate has no outside flange, so the screws would go in from inside a closed box); Blue Sea 2301/2303 busbars (4× #10) and the 2 lighting relays inside the IP65 enclosure; the 2 pull-switch boxes on the ceiling (a screw through the 2mm roof sheet leaks: weld a tab or bond them); the 42 conduit clips + trunk straps that land on steel wall.
+- [ ] Toggle-clamp seat ledge (BL, BR): the M4 taps sit 3.9mm (1D) from the ledge's outboard edge, set by the 5128A63 base. Widening the ledge ~4mm would give 2D; check it against the wall side of the rail first.
+- [ ] Filter-skid ply: M6×60 filter screws, tee-nut flanges and the P-04 foot screws stand 1–6mm proud of its back, which is drawn hard on the pinhole wall. Confirm they land in corrugation valleys or add packers. Same check for the chem-shelf hinge screws + M8 cleat bolts (tails ~4mm behind the backing plate).
+- [ ] Chem-shelf Sheet 3 draws the hinge's wall leaf UP behind the folded board; Sheet 5 and the 3D put it DOWN below the fold. Decide which, then redraw Sheet 3.
+- [ ] Film-plane 3D draws the ACM on the gusset side of the frame leg; Sheet F8 puts it on the image side (the J5 gusset would clash). Correct the 3D ghost.
+- [ ] File the 2907T56 star-knob drawing (hub Ø14 × 10mm and overall 20mm are from the listing); spares are one each in the M6×20 flat-head and M6×8 set-screw packs.
+
 **Open — sourcing follow-ups**
 - [ ] Quote the ¼ × 4in A36 flat bar, 8 ft (door-header-plate; Metal Supermarkets, est. $50–90).
 - [ ] File the 95105A199 drawing (M10 rivet nut, thin grip): confirm grip range, drill size, installed length and strength. The drawings use the 95105A207 sizes meanwhile.
@@ -73,14 +81,14 @@ Everything drawn against an ASSUMED container dimension. Items 1–3 decide whet
 - [ ] **5. Top side rails, both walls: section, wall thickness, inner face, underside.** Sets `CONTAINER_TOP_RAIL`, `CONTAINER_TOP_RAIL_T`, `TOP_RAIL_YD0`, `TOP_RAIL_Z0` (60 × 60 × 3mm; inner face 30mm inboard of the wall; underside Z2328; all assumed). Measure at X≈175–335 and X≈4,550–4,700 on each wall, BEFORE:
   - welding the pivot roof bracket's ear to its cap: re-set the ear and shims (HP Sheet 18 Detail F); rivet nut 95105A199 up to 3.8mm wall, 95105A207 above;
   - cutting the **film-plane top rail ends**, saddles and far-left flanges (film-plane Sheets E8, F2 Detail K, F9, F10). The joints take an underside down to Z2317 (`FP_TOP_RAIL_Z_MIN`) and an inner face up to 31mm inboard of the wall (`FP_TOP_RAIL_IN_MAX`). Rail higher or further out: no change. Underside lower: cut `FP_JOINT_TOP_H` down with it, but not below 47mm (the rack-back stop's screws). Face further in: the cope can't follow it past the far keeper at FP_Y, so the rack-back stop has to move forward;
-  - cutting the TL / TR **cross-slide stack**: see the open decision below.
+  - cutting the TL / TR **cross-slide stack**: see the hold below.
 - [ ] **6. Roof sheet: corrugation depth and thickness, and whether it lies on or between the rails.** Sets `CONTAINER_ROOF_CORR_DEPTH`, `CONTAINER_ROOF_SHEET_T` (20mm, 2mm). Checks the pivot roof bracket's ear top and the 50mm over the TR rail brake (`FP_RAIL_CEIL_CLR`).
 - [ ] **7. Side-wall corrugation: rib pitch, depth, trough opening.** Sets `CONTAINER_CORRUGATION_DEPTH` (30mm, the maximum of the 25–30mm range) and `WALL_SLEEVE_L`; pitch 457mm nominal (not in ISO 668 or a US standard). Do this before ordering any wall fastener or plate. If the depth differs: cut every crush sleeve to the measured hollow (walkway WF6, IBC hangers, film-plane saddles and flanges, M16 stay anchors) and set the shim-washer count on the M12×75s (2 per bolt are in the BOM; the far-left flanges have none, so recheck their grip at 25mm). If the pitch differs: re-station the near / far walkway brackets, confirm each sleeve lands on a flat (the M16 sleeve is Ø34.9) and that the 100 / 120mm plates bridge the trough; re-run `walkway_load.py`.
 - [ ] **8. End-wall corrugation depth and the end-wall corner posts.** Sets `CONTAINER_END_CORRUGATION_DEPTH` (36mm) and `IBC_ENDWALL_SLEEVE_L`. The post must not occupy Yd 0–46, where the end-wall D-ring plates sit; if it does, move the plates inboard.
 - [ ] **9. Interior height, floor to ceiling, and interior width, at both ends.** Sets `C_HGT` (2,388) and `C_WID` (2,362). If the height differs: the pivot post length, film top rails (`FP_RAIL_ZC_TOP`), IBC stack clearance (55mm) and drum headroom all follow. If the width differs: rail cut lengths and the focal length follow.
 - [ ] **10. Floor cross-members, door-end sill, forklift pockets.** Sets the floor-anchor sub-plate sizes, the members they span and the TEK count (walkway §3.4a, IBC §5.1a; IBC 619 × 270 × 8 and walkway ~1,900 × 350 × 8 are representative). Survey the stations, then cut each plate and drill its TEK holes to the real steel (construction 1.8).
 
-**Open decision — the film-plane top corners reach the assumed top side rail when racked fully back.** At FP_Y the TL and TR X carriages and hangers reach Yd 2348.8 at up to Z2361, 17mm past the assumed rail face (Yd 2332) and 33mm above its underside; the carriage plate's top corner reaches 3mm past it and the far keeper passes about 2mm off its corner. The two top corners would stop about 17mm short of FP_Y. Options: (a) keep the design and measure first; (b) move the rack-back stop forward about 22mm (focal length 2,237.5 → about 2,215mm, −1%); (c) lower the top cross-slide stack about 40mm and notch the two carriage plates, keeping FP_Y.
+- [ ] **Film-plane top corners vs the top side rail, racked fully back — DECIDED 2026-12-21: measure first (item 5), and do not cut the top cross-slide stacks or the two top carriage plates until then.** At FP_Y the TL and TR X carriages and hangers reach Yd 2348.8 at up to Z2361, 17mm past the assumed rail face (Yd 2332) and 33mm above its underside; the carriage plate's top corner reaches 3mm past it and the far keeper passes about 2mm off its corner. The two top corners would stop about 17mm short of FP_Y. If the measured rail is as assumed, choose: (b) move the rack-back stop forward about 22mm (focal length 2,237.5 → about 2,215mm, −1%); (c) lower the top cross-slide stack about 40mm and notch the two carriage plates, keeping FP_Y.
 
 **Other parts drawn into the assumed near-wall top side rail (Yd 0–30, above Z2328)** — move or trim with item 5: cable trunking along the wall top (Z2363–2388) and its riser top; the 18mm plumbing backing ply (top Z2360; trim to about Z2320); filter caps F1–F3 (to Z2340, from Yd 9); the skid-pipe P-clip shim block (to Z2331); and, on both walls, the ends of the top tote straps (Yd 25 and Yd 2337 at Z2334, about 5mm in).
 
@@ -115,7 +123,7 @@ The 2026-10-21 corner rebuild moved the X (purple) and Z (green) slide bars + th
 the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/models/check_film_plane_motion.py`
 (steps tilt ±40° × swing ±28° about each U-joint, worst + centred take-up) FAILS on main (566 pairs).
 - [ ] Pinhole X/Z re-centre on the image (X 375–4509, centre X2442 — unchanged by the 2026-12-13 clearance resize) once the frame is final.
-- [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft) (2026-12-13). M4 flat-heads firmed 2026-12-16: seat M4×8 92125A188, rack stop M4×10 92125A190.
+- [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft) (2026-12-13). M4 flat-heads firmed: seat + rack stop M4×8 92125A188.
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
 
 ## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
@@ -379,8 +387,8 @@ walkway, hinged panel, light lock, electrical, optics, …)._
   - ~~**M5 → flange bolt + nyloc**~~ — **CLOSED (superseded):** the chem-shelf retired M5 via ¼-20 pronged tee-nuts, not a flange-bolt fold (prediction overtaken); no M5 remains. Chem-shelf fab-complete (tol block added 2026-10-14).
   - ~~**TSB registry merge** / **tilt-swing A4/316→304 downgrades**~~ — **CLOSED (moot):** both were gated on a
     "TSB blueprint review" that no longer exists — the tilt-swing board was **RETIRED 2026-09-21**. The successor
-    pinhole-disc-holder fasteners are already in the `parts.py` `front-board` system (4× M6 mount + 4× M6 thumb
-    screws, firm SKUs); no registry merge or material downgrade is outstanding.
+    pinhole-disc-holder fasteners are already in the `parts.py` `front-board` system (4× M6 mount + 4× M6 star
+    knobs, firm SKUs); no registry merge or material downgrade is outstanding.
   - **BOM-gap itemization** (M4 grubs, M4 cam-mounts, M12 pivot anchors/hinge brackets) — each blocked on a length dim; itemize per the owning sheet, don't assume.
   - **#14 TEK washer + M8×1.0×50 central SKUs** — SKU-pending items to firm at order.
 

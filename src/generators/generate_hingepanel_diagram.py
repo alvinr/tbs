@@ -36,6 +36,7 @@ from tbs_drawing import fmt_tube, fmt_shape, draw_dim_h, draw_dim_v, draw_notes,
 from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T
 from tbs_constants import FAN_B_BAND_H_CUT, PANEL_FAN_BAND_Z, FAN_B_BAND_YC, FAN_B_BAND_W_CUT, HP_CORNER_BAYS, hp_skin_gap, HP_RIB_W, HP_RIB_T, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF, HP_FIXED_BOX_T, HP_FIXED_PLY_T, HP_FIXED_BOX_YD1, HP_STILE_YD0
 from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP, LT_DRUM_Z_BOT
+from tbs_constants import SMS14_PILOT_D
 from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_ADAPT_SCR_L, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D,
@@ -2303,8 +2304,8 @@ def sheet11():
         ax.add_patch(Circle((x, y), FAN_B_POCKET_D / 2, fc="white", ec=C_OUT, lw=0.9, zorder=7))
         ax.add_patch(Circle((x, y), 3.6, fc=BG, ec=C_OUT, lw=0.6, zorder=7.5))
     screws = [(fcx + sy * FAN_B_ADAPT_SCR_Y, fcy + sz * FAN_B_ADAPT_SCR_Z) for sy in (-1, 1) for sz in (-1, 1)]
-    for x, y in screws:                              # #10 wood-screw pilots for the adapter plate
-        ax.add_patch(Circle((x, y), 1.8, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=7))
+    for x, y in screws:                              # #14 screw pilots for the adapter plate
+        ax.add_patch(Circle((x, y), SMS14_PILOT_D / 2, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=7))
     tn_off = DUCT_HEIGHT / 2 + 15                    # duct mounting flange M8 tee-nuts, top + bottom
     for y in (fcy - tn_off, fcy + tn_off):
         ax.add_patch(Circle((fcx, y), 11, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=7))
@@ -2315,7 +2316,7 @@ def sheet11():
     _leader(ax, fcx + LOUVRE_STUD_PX / 2, fcy + LOUVRE_STUD_PZ / 2, BW + 150, fcy + 300,
            f"6× {fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU", color=C_OUT, fs=6.0)
     _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW + 208, fcy - 400,
-           f"4× Ø3.6 × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#10 × {fmt_in(FAN_B_ADAPT_SCR_L)} zinc wood screw, adapter plate)", color=C_OUT, fs=6.0)
+           f"4× {fmt_dia(SMS14_PILOT_D)} × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#14 × {fmt_in(FAN_B_ADAPT_SCR_L)} zinc sheet-metal screw, adapter plate)", color=C_OUT, fs=6.0)
     _leader(ax, fcx - 5, fcy + tn_off, -225, fcy + 250,
            "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 hex bolt\n+ washer from inside (duct flange)", color="#8a5a1f", fs=6.0)
     ax.text(fcx, fcy - FAN_B_ADAPT_H / 2 - 12, f"adapter plate {fmt_num(FAN_B_ADAPT_W)} × {fmt_mm(FAN_B_ADAPT_H)} (ref.)", ha="center",

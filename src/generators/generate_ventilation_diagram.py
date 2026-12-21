@@ -16,6 +16,7 @@ import matplotlib.patches as mpatches
 import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
+from tbs_constants import SMS14_D, SMS14_CLR_D
 from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, LOUVRE_NUT_AF, LOUVRE_NUT_H
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
@@ -537,7 +538,7 @@ def draw_sheet2():
         lip_z = zc - FL_T if zc == HB else zc               # lip sits just OUTSIDE the airflow hole
         draw_rect(ax, WALL_X, lip_z, DX + FL_T - WALL_X, FL_T, fc=C_ALUM, lw=1.2, zorder=6)   # wrap lip: over the wall at the hole edge
         tek_screw(ax, DX + FL_T - 10, tz, 20, d=5, head=1)                                    # TEK self-drills into the wall face (clears the duct walls)
-    _leader(ax, DX + FL_T, wz0 + FL_OH * 0.45, DX + 125, wz0 - 55, "Wall mounting BRACKET (L-angle) — wraps\naround the hole edge; TEK self-drilling screws\ninto the wall (NO through-bolt)")
+    _leader(ax, DX + FL_T, wz0 + FL_OH * 0.45, DX + 125, wz0 - 55, "Wall mounting BRACKET (L-angle) — wraps\naround the hole edge; 4× #12 × 3/4in drilling\nscrews into the wall (NO through-bolt)")
 
     # ── Baffles ───────────────────────────────────────────────────────────────
     AIR_GAP = 75                            # airflow gap left by each baffle (S-path)
@@ -765,15 +766,15 @@ def draw_sheet3():
         draw_rect(ax, GX, sz - LOUVRE_NUT_AF / 2, LOUVRE_NUT_H, LOUVRE_NUT_AF, fc=C_STEEL, lw=0.9, zorder=10)
         for f in (-0.25, 0.25):                      # hex flats seen side-on
             ax.plot([GX, GX + LOUVRE_NUT_H], [sz + f * LOUVRE_NUT_AF] * 2, color=C_OUT, lw=0.5, zorder=11)
-    for sz in (FCZ - FAN_B_ADAPT_SCR_Y, FCZ + FAN_B_ADAPT_SCR_Y):    # adapter → ply: #10 wood screws (beyond the cut, at ±Z)
-        draw_bolt(ax, ax0 + FAN_B_ADAPT_SCR_L / 2, sz, FAN_B_ADAPT_SCR_L, d=4.8, vertical=False, head=-1, end="point", zb=6)
+    for sz in (FCZ - FAN_B_ADAPT_SCR_Y, FCZ + FAN_B_ADAPT_SCR_Y):    # adapter → ply: #14 sheet-metal screws (beyond the cut, at ±Z)
+        draw_bolt(ax, ax0 + FAN_B_ADAPT_SCR_L / 2, sz, FAN_B_ADAPT_SCR_L, d=SMS14_D, vertical=False, head=-1, end="point", zb=6)
     _leader(ax, lx0 - LOUVRE_HOOD, FCZ + 80, lx0 - 150, FCZ + 120, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}×{fmt_mm(LOUVRE_H)},\nmesh filter behind the hoods) bolted on the bench\n"
             f"to a {fmt_mm(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}")
     _leader(ax, GX + LOUVRE_NUT_H + 3, FCZ + LOUVRE_STUD_PX / 2, lx0 - 150, pz1 + 35, f"LOUVRE STUD — 6× 1/4in, fixed in the louvre flange, cut to {fmt_mm(LOUVRE_STUD_TRIM)};\n"
             f"passes through the adapter plate (mid pair shown)")
     _leader(ax, GX + LOUVRE_NUT_H / 2, FCZ - LOUVRE_STUD_PX / 2 - LOUVRE_NUT_AF / 2, lx0 - 150, FCZ - FAN_B_ADAPT_SCR_Y + 15, f"1/4-20 HEX NUT tightened on the plate's ply side,\nsunk in a "
             f"{fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} POCKET drilled in the band —\nso the plate lies flat on the ply")
-    _leader(ax, ax0, FCZ - FAN_B_ADAPT_SCR_Y, lx0 - 150, FCZ - FAN_B_ADAPT_SCR_Y - 40, f"4× #10 × {fmt_in(FAN_B_ADAPT_SCR_L)} 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside")
+    _leader(ax, ax0, FCZ - FAN_B_ADAPT_SCR_Y, lx0 - 150, FCZ - FAN_B_ADAPT_SCR_Y - 40, f"4× #14 × {fmt_in(FAN_B_ADAPT_SCR_L)} zinc rounded-head sheet-metal screw,\nplate corners ({fmt_dia(SMS14_CLR_D)}) → ply\n(beyond the cut) — louvre removable from outside")
     draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", fs=6.5, zorder=10, color=C_DIM, above=False)
 
     # ── Duct MOUNTING FLANGE on the ply interior face; 2× M8 from the interior through the flange into captive

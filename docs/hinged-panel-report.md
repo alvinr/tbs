@@ -345,7 +345,7 @@ mechanisms and are drawn on their own blueprints.
 | Parameter | Value |
 |-----------|-------|
 | Type | McMaster 1871A65 round pull handle (bent Ø0.5″ rod, flat end tabs, 2.06″ high) — the **same off-the-shelf part as the interior drum handle** |
-| Mounting | 4× M6 × 20 pan-head screws, 2 through each end tab, into **M6 twist-resistant rivet nuts** (Ø10 drill) set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
+| Mounting | 4× M6 × 20 hex screws, 2 through each end tab, into **M6 twist-resistant rivet nuts** (Ø10 drill) set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
 | Position | Interior face of the **swinging** panel, on the **near center-zone jamb** (grip at Yd<!-- BEGIN fact:hp_pull_handle_yd_mm -->683<!-- END fact:hp_pull_handle_yd_mm -->). The transport swing pivots on the **far** edge (§5), so this near-of-center jamb keeps the operator's leverage while landing the load on frame steel right beside the drum (rather than the unbacked HDPE skin) |
 | Finish | **Matte-black powder-coat** — the interior must stay optically dead (stray-light control for the pinhole), so the handle is not left bare/reflective |
 
@@ -604,11 +604,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,088<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,142<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,083<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,136<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$5,131<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,838<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,602<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,152<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,077<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,407<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,898<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,539<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,893<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,533<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

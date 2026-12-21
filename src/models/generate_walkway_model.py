@@ -622,7 +622,7 @@ def _rwk_inner_beam_cranked(x, cross_ranges, y_inset=0):
 
 def _rwk_wall_cleat(tag, x, wall_yd, din):
     """Plate 2 — the tray-facing walkway long-beam bracket. The beam RESTS on a horizontal SHELF and is
-    locked down by a TEK screw; the plate is through-bolted to the wall by 2 HORIZONTAL bolts placed
+    locked down by an M6 screw tapped into it (WF7); the plate is through-bolted to the wall by 2 HORIZONTAL bolts placed
     CLEAR of the beam (one below the shelf, one above the beam) so the wall anchors don't foul the beam
     edge (2026-08-18). Interior + exterior plate sandwich the wall."""
     bt = 8                                                   # plate thickness (Yd)
@@ -643,9 +643,9 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     assert len(wall_bz) == k.RWK_CLEAT_WALL_BOLTS
     for bz in wall_bz:
         out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
-    # TEK screw locking the beam DOWN onto the shelf — vertical self-driller through the shelf + beam.
-    out.append(ruby_bolt(f"RWk beam TEK screw ({tag})", x, shelf_y + 27, shelf_top - 10,
-                         (RWK_ARM_TOP + 4) - (shelf_top - 10), radius=3, axis="z", color="#3A3A42", head="far", nut=None))
+    # WF7: M6×40 hex DOWN through the beam into the tapped shelf, locking the beam on it.
+    out.append(ruby_bolt(f"RWk beam lock screw M6 ({tag})", x, wall_yd + din * k.RWK_LOCK_YD_CLEAT, RWK_ARM_TOP - k.RWK_LOCK_TOP_L,
+                         k.RWK_LOCK_TOP_L, radius=3, axis="z", color="#3A3A42", head="far", nut=None))
     return out
 
 
@@ -667,7 +667,7 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     sy = wall_yd + 10 if din > 0 else wall_yd - 10 - 55   # shelves PROJECT from the plate inboard face (Yd10) so they BUTT the plate (a seam shows), not bury into it
     # Plate WIDENED inboard by one bearer width (to x_in) so the walkway beam — pulled inboard to X4523
     # by F1 — is BACKED by the plate. The beam rests on the WELDED SHELF (right-beam seat) and is locked
-    # by 1 horizontal TEK screw (not bolted through). The plate's 4 wall through-bolts sit at the plate CORNERS, the
+    # by 1 horizontal M6 screw into a rivet nut in its side wall (WF7). The plate's 4 wall through-bolts sit at the plate CORNERS, the
     # LOW pair dropped BELOW the beam so they don't foul it; the outboard region carries the BR film rail
     # (seated + end-flanged). (F2 rework, 2026-08-18.)
     x_in = cx + pw / 2 - FP_BR_PLATE_W                     # plate inboard edge — whole-mm plate width, backs the walkway beam
@@ -678,7 +678,7 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
         ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
         ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
         ruby_prism(f"FP combined beam seat + upstand ({tag})",   # ONE L cleat: the shelf the beam sits on runs under the upstand its web screws to
-                   [(x_in, RWK_ARM_BOT - 12), (RWK_X_R + 8, RWK_ARM_BOT - 12), (RWK_X_R + 8, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
+                   [(x_in, RWK_ARM_BOT - 12), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT - 12), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
                     (RWK_X_R, RWK_ARM_BOT + FP_BR_CLEAT_UP_H), (RWK_X_R, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
                    sy, 55, color=C_STEEL, axis="y"),
         ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - 12, 60, 55, 12, color=C_STEEL),
@@ -689,9 +689,12 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     assert len(corner_bolts) == k.FP_BR_PLATE_WALL_BOLTS
     for bx, bz in corner_bolts:
         out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
-    # Beam locked to the upstand by 1 HORIZONTAL TEK screw (axis X) through the beam web + the upstand.
-    out.append(ruby_bolt(f"FP combined beam TEK screw ({tag})", x_in - 4, sy + 28, (RWK_ARM_BOT + RWK_ARM_TOP) / 2,
-                         RWK_BEARER_W + 16, radius=3, axis="x", color="#3A3A42", head="base", nut=None))
+    # WF7: M6×20 hex from OUTBOARD (axis X) through the upstand into a rivet nut in the beam's side wall.
+    ly, lz = wall_yd + din * k.RWK_LOCK_YD_PLATE, (RWK_ARM_BOT + RWK_ARM_TOP) / 2
+    out.append(ruby_bolt(f"FP combined beam lock screw M6 ({tag})", RWK_X_R + k.RWK_UPSTAND_T - k.RWK_LOCK_SIDE_L, ly, lz,
+                         k.RWK_LOCK_SIDE_L, radius=3, axis="x", color="#3A3A42", head="far", nut=None))
+    rn_l = k.WALKWAY_CLIP_RIVNUT_L - k.WALKWAY_CLIP_RIVNUT_FLANGE_T
+    out.append(ruby_cylinder(f"FP combined beam lock rivet nut M6 ({tag})", RWK_X_R - rn_l, ly, lz, k.WALKWAY_CLIP_RIVNUT_BODY_D / 2, rn_l, axis="x", color="#A8763A"))
     return out
 
 

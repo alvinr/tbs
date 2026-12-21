@@ -331,6 +331,10 @@ FASTENERS = [
      f"Type M saddle clip + M{k.WALKWAY_CLIP_SCREW_D}×{k.WALKWAY_CLIP_SCREW_L} zinc 8.8 hex screw into an M{k.WALKWAY_CLIP_SCREW_D} rivet nut "
      f"([95105A183](https://www.mcmaster.com/95105A183/), Ø{k.WALKWAY_CLIP_RIVNUT_DRILL} drill) in the tube top wall; tapped M{k.WALKWAY_CLIP_SCREW_D} in a solid flat-bar arm",
      "316 SS clip; zinc 8.8 screw + zinc steel rivet nut", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece", "snug (~5 N·m)", "—", "—"),
+    ("WF7", "Right-walkway beam locks — inner beam → wall-cleat shelf · outer beam → corner-plate upstand",
+     f"M6×{k.RWK_LOCK_TOP_L} hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf · M6×{k.RWK_LOCK_SIDE_L} hex "
+     f"([91287A137](https://www.mcmaster.com/91287A137/)) from outboard into an M6 rivet nut in the beam wall",
+     "zinc 8.8 · 18-8", "1/cleat × 2 + 1/plate × 2 = 4", "snug (~5 N·m)", "—", "Loctite 243"),
 ]
 
 
@@ -385,7 +389,7 @@ def weld_rows():
          f"root M {m_fl:.0f} N·m → {d6:.0f} N/mm vs {c6:.0f} N/mm, SF {sf6:.1f}"),
         ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm all-round",
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
-        ("WW8", "Wall cleat — back-plate + shelf", "5mm", "AWS D1.1 min; the long beam bears on the shelf, TEK-locked"),
+        ("WW8", "Wall cleat — back-plate + shelf", "5mm", "AWS D1.1 min; the long beam bears on the shelf, locked by an M6 screw (WF7)"),
         ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
         ("WW10", f"Cranked inner long beam — {k.RWK_CRANK_MITER_DEG:g}° miter butt joints at the 4 bends (right walkway)",
          "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),

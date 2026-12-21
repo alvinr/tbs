@@ -231,8 +231,8 @@ carry stiffly on the corner supports alone (load check: §9).
 
 | Corner | Support | Fixing |
 |--------|---------|--------|
-| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one #12 × 2in #5-point self-drilling screw (90420A612) |
-| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one #12 × 2in #5-point self-drilling screw (90420A612) |
+| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one M6×40 hex screw down through it into a tapped hole (WF7) |
+| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one M6×20 hex screw from outboard into a rivet nut in its side wall (WF7) |
 
 The **combined corner plate** is the key coupling: the walkway's right long beam
 and the film plane's bottom-right rail terminate at the same position, so a
@@ -502,6 +502,7 @@ practical fillets for the plate thickness.
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ hex-washer-head self-driller | 410 stainless | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
 | WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss (tip into a floor-ply relief hole) | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
 | WF5 | Grating hold-down clip → bracket arm / long beam (closed tube) | Type M saddle clip + M6×40 zinc 8.8 hex screw into an M6 rivet nut ([95105A183](https://www.mcmaster.com/95105A183/), Ø10 drill) in the tube top wall; tapped M6 in a solid flat-bar arm | 316 SS clip; zinc 8.8 screw + zinc steel rivet nut | 36: one at each corner of every clipped piece | snug (~5 N·m) | — | — |
+| WF7 | Right-walkway beam locks — inner beam → wall-cleat shelf · outer beam → corner-plate upstand | M6×40 hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf · M6×20 hex ([91287A137](https://www.mcmaster.com/91287A137/)) from outboard into an M6 rivet nut in the beam wall | zinc 8.8 · 18-8 | 1/cleat × 2 + 1/plate × 2 = 4 | snug (~5 N·m) | — | Loctite 243 |
 | CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×90 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
 <!-- END load:fasteners -->
 
@@ -517,7 +518,7 @@ practical fillets for the plate thickness.
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm all-round | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
-| WW8 | Wall cleat — back-plate + shelf | 5mm | AWS D1.1 min; the long beam bears on the shelf, TEK-locked |
+| WW8 | Wall cleat — back-plate + shelf | 5mm | AWS D1.1 min; the long beam bears on the shelf, locked by an M6 screw (WF7) |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
 | CJ/W (IBC-owned) | Half-lap seat + arm end-plate welds | 5mm | IBC-frame schedule — cross-ref, not scheduled here |

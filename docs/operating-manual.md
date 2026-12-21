@@ -716,7 +716,7 @@ fine Prussian blue particles irritate skin and eyes.
 | Before each session | Run P-04 for 2 minutes to verify filter flow; draw a sample at SV-01 and check pH of filtered output |
 | After each session | Run P-04 to evacuate residual tray water, with 3W-DV-02 set per §4.2 |
 | Monthly | Inspect all pipe joints for leaks; tighten compression fittings if needed |
-| Monthly | Check pump mounting bracket bolts for tightness |
+| Monthly | Check the four foot screws on each pump for tightness |
 | Monthly | Inspect filter housing clamp bands and mounting machine screws (tee-nut joints) |
 | Every ~40 prints | Replace F-03 (CTO carbon block) cartridge |
 | Every ~50 prints | Replace F-01 (5μm sediment) cartridge |
@@ -856,17 +856,17 @@ Use insulated tools at the busbar.
 | Interval | Task |
 |----------|------|
 | Each disc change | Inspect the neoprene washer for a clean, unbroken seat; replace if nicked or set |
-| Every 6 months | Check the thumb screws are finger-tight and the retaining ring seats flat |
+| Every 6 months | Check the star knobs are hand-tight and the retaining ring seats flat |
 | As needed | Store spare pinhole boards flat in a protective sleeve — the SS-302 shim is easily creased |
 
 ## 11. Changing the Front-Board Carrier (Pinhole ↔ Lens)
-No tools — finger-operated thumb screws ([Pinhole Disc Holder Report §7](pinhole-disc-holder-report.md)).
+No tools — hand-turned star knobs ([Pinhole Disc Holder Report §7](pinhole-disc-holder-report.md)).
 
-- [ ] FB.1 — Loosen the four **M6 knurled thumb screws**.
+- [ ] FB.1 — Loosen the four **star knobs** until they are free of the plate.
 - [ ] FB.2 — Lift the **circular retaining ring** off.
 - [ ] FB.3 — Remove the **carrier** from the Ø82 counterbore seat.
 - [ ] FB.4 — Fit the new **carrier** (a pinhole board, or a lens board) into the seat, against the washer.
-- [ ] FB.5 — Replace the **retaining ring** and finger-tighten the four thumb screws evenly. Swap time: about 30 seconds.
+- [ ] FB.5 — Replace the **retaining ring** and hand-tighten the four star knobs evenly. Swap time: about 30 seconds.
 
 ## 12. Exposure Adjustment Table
 *Full reference table for use in Phase 3.*

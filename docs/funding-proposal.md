@@ -36,7 +36,7 @@ The history of large-format photography is a history of increasing precision in 
 The project pairs a fixed, quick-change pinhole front board with a fully articulated film plane — the rear standard of a view camera, operating at pinhole focal lengths. No camera of this type is known to exist.
 
 ### Front Board: Quick-Change Pinhole Disc Holder
-The interchangeable pinhole disc is clamped against a neoprene light-seal washer by a circular retaining ring on four knurled thumb screws, so a disc swaps in about 30 seconds with no tools — a different pinhole diameter (from the Rayleigh optimum Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm to sharper or brighter apertures), or a large-format **lens board** (Copal/Compur 0/1/3) on the same Ø80 carrier to run the instrument as a lens optic.
+The interchangeable pinhole disc is clamped against a neoprene light-seal washer by a circular retaining ring on four star knobs, so a disc swaps in about 30 seconds with no tools — a different pinhole diameter (from the Rayleigh optimum Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm to sharper or brighter apertures), or a large-format **lens board** (Copal/Compur 0/1/3) on the same Ø80 carrier to run the instrument as a lens optic.
 
 **Why the board is fixed:** a pinhole is a point aperture. The image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane — it is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image. All perspective and geometric control is provided by the film plane.
 
@@ -86,7 +86,7 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$47,326<!-- END costing:fund-l1-total -->, Standard scenario)
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$47,175<!-- END costing:fund-l1-total -->, Standard scenario)
 Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$39,000–$57,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
@@ -95,19 +95,19 @@ Everything required to operate the camera for a first deployment. Figures are th
 | 20ft container (Cargo Worthy grade) + delivery | $3,300 |
 | Interior conversion (light-seal, paint, ventilation, door) | $235 |
 | Pinhole plate (precision laser-drilled, SS-302, interchangeable frame) | $52 |
-| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $5,480 |
-| Pinhole disc holder (front board) | $339 |
+| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $5,424 |
+| Pinhole disc holder (front board) | $320 |
 | Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $5,484 |
-| Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $10,197 |
-| Power & electrical (600W solar · LiFePO4 · MPPT · distribution · protection · lighting) | $4,374 |
+| Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $10,153 |
+| Power & electrical (600W solar · LiFePO4 · MPPT · distribution · protection · lighting) | $4,381 |
 | Ventilation & cooling (2 fans · evap cooler + 12V→120V inverter · light-safe ducting) | $1,246 |
-| Perimeter walkway (4 sections + drum-exit punch-out) | $3,308 |
+| Perimeter walkway (4 sections + drum-exit punch-out) | $3,298 |
 | Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $4,119 |
-| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,115 |
-| Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $297 |
+| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,110 |
+| Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $283 |
 | Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,480 |
-| Contingency (10%) | ~$4,300 |
-| **Level 1 total** | **~$47,326** |
+| Contingency (10%) | ~$4,290 |
+| **Level 1 total** | **~$47,175** |
 <!-- END costing:funding-level1 -->
 
 ### Level 2 — First Deployment (+$1,025–2,750)
@@ -130,7 +130,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,351–55,076<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,200–54,925<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
 
 ## 7. Timeline
 A 12-month build and deployment program:

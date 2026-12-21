@@ -53,6 +53,7 @@ from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
                            WALL_SLEEVE_L, WALL_BOLT_HEAD_SHIMS, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
+from tbs_constants import SMS14_L, WS8_L
 from tbs_constants import DRING_3028T31_WLL_LB, STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS, IBC_BC_SCREW_D,
                            IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N, IBC_MAT_N_STRIPS)
@@ -1266,8 +1267,8 @@ def sheet4():
 
     # ── DETAIL D — REAR-PANEL BRACKET, PLAN SECTION at a bracket height: ONE piece of angle, its leg on the back
     #    upright's inboard face toward the sealed end (welded W7), its upstand behind the rear panel.  RP1 screws the
-    #    upstand to the rear panel from the sealed-end side; RP3, from the corridor, runs shirt → 2-ply spacer block →
-    #    rear panel.  Drawn from the corridor-panel constants. ──
+    #    upstand to the rear panel from the sealed-end side; RP3 screws the shirt and the rear panel to the 2-ply spacer
+    #    block from each side (above and below this section).  Drawn from the corridor-panel constants. ──
     dx0, dy0 = 20, 60
     _dcell(ax, dx0, dy0, 420, 380, "DETAIL D — REAR-PANEL BRACKET, PLAN (RP1–3, ×6)")
     k, X0, Y0 = 2.0, cwp.SHIRT_X - 8, cwp.YD_NEAR + cwp.S
@@ -1297,8 +1298,9 @@ def sheet4():
                           P(rx1 + bt, Y0 + bl), P(rx1, Y0 + bl)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=7))   # ONE angle
     for X in (rx1, rx1 + bl):
         _weld_tick(ax, *P(X, Y0), side="down", size=5)                                              # W7 fillet, both leg edges
-    rp1 = screw(rx1 + bt, rx1 + bt - 19, Y0 + bl / 2, +1)                                           # #10 × 3/4in → rear panel
-    rp3 = screw(sx0, sx0 + 63.5, Y0 + cwp.SHIRT_CLEAT_W - 8, -1)                                    # #10 × 2-1/2in → rear panel
+    rp1 = screw(rx1 + bt, rx1 + bt - SMS14_L, Y0 + bl / 2, +1)                                      # #14 × 3/4in → rear panel
+    rp3 = screw(sx0, sx0 + WS8_L, Y0 + cwp.SHIRT_SCREW_YD, -1)                                      # #8 × 1-1/4in, shirt → block
+    screw(rx1, rx1 - WS8_L, Y0 + cwp.SHIRT_SCREW_YD, +1)                                            # … rear panel → block
     for X, Y, t in ((sx0 + cwp.EQT / 2, Y0 + 58, "SHIRT"), (rx0 + cwp.EQT / 2, Y0 + 58, "REAR\nPANEL")):
         ax.text(*P(X, Y), t, fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
@@ -1306,9 +1308,9 @@ def sheet4():
     leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 55, dy0 + 50,
            "ONE 1×1×3/16 ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
-           f"RP1: #10 × 3/4in\nwood screw from the\nsealed-end side:\nupstand ({fmt_dia(TAB_HOLE_D)}) →\nrear panel", fs=5.4, font=FONT, ha="left")
+           f"RP1: #14 × 3/4in\nrounded head, from\nthe sealed-end side:\nupstand ({fmt_dia(TAB_HOLE_D)}) →\nrear panel", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp3, dx0 + 14, dy0 + 32,
-           "RP3: #10 × 2-1/2in wood\nscrew from the corridor:\nshirt → block → rear panel", fs=5.4, font=FONT, ha="left", relpos=(0, 1))
+           f"RP3 (×{cwp.SHIRT_SCREW_N}): #8 × 1-1/4in,\nabove + below this cut:\nshirt → block and\nrear panel → block", fs=5.4, font=FONT, ha="left", relpos=(0, 1))
     ax.text(dx0 + 210, dy0 + 345, "corridor ← −X  ·  +X → sealed end", fontsize=5.2, ha="center", color=C_DIM, **FONT, zorder=6)
 
     # ── DETAIL E — SIDE-PANEL PIPE-RUN SUPPORT L-BRACKET (carries the pipe runs, NOT pumps) ──
@@ -1342,7 +1344,7 @@ def sheet4():
         f"1. All welds E70xx per §3.5 (W1–W9, Sheet 6); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: Sheet {TOTAL_SHEETS} + §3.7.",
         f"2. Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance; a crush sleeve spans the corrugation hollow and sealant beds every exterior penetration. The bar drops into the L-cleat welded to the inside plate (W5) — {IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall (BC-W).",
         f"3. Cleat (B): the corridor end drops into a {BC_PLATE} plate L-cleat whose front plate runs on across the upright's front face and is fillet-welded there top + bottom (W3, 2 × {fmt_stock(FRAME_RHS)}); {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in the front plate into the bar's front wall (BC-C) — nothing passes through the bar or past the tote face.",
-        "4. Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel, RP3 (corridor side) shirt → 2-ply block → rear panel. E side pipe-board L screwed (SP2, 2× 1/4in flat-head thread-cutting 92485A705 into a #1-drilled post wall, countersunk flush so the board butts the leg — no weld) → tee-nut + CSK (SP1).",
+        "4. Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel; RP3 screws the rear panel to the glued 2-ply blocks (on the bench), then the shirt to the blocks from the corridor. E side pipe-board L screwed (SP2, 2× 1/4in flat-head thread-cutting 92485A705 into a #1-drilled post wall, countersunk flush so the board butts the leg — no weld) → tee-nut + CSK (SP1).",
         "5. Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm); the end-plate is welded to the arm (W8), no weld on the frame → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
         f"6. Where used: A/B {N_BAR} retaining-bar ends each · C {N_LASH_RINGS} lash rings · D {ibc_frame_cutlist.geometry()['n_rear_brk']} rear-panel brackets · E {ibc_frame_cutlist.geometry()['n_side_brk']} side-panel pipe-run brackets · walkway-arm CJ ({ibc_frame_cutlist.geometry()['n_cj_bolts']}× M12) → Sheet 5.",
     ], 44, 40, spacing=24, fs=6.4, font=FONT, width=1300, wrap=150)

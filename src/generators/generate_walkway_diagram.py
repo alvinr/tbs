@@ -37,6 +37,7 @@ from tbs_constants import RWK_CRANK_DX, SWING_LOCK_DEG, LEFT_WK_CANT_LEG_X, LEFT
 from tbs_constants import RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y1, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS
 from tbs_constants import FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
 from tbs_constants import tray_floor_z, SPRAY_BAR_BEAM_BOT_RISE
+from tbs_constants import RWK_SHELF_T, RWK_LOCK_TOP_L, RWK_LOCK_YD_CLEAT, RWK_LOCK_TAIL
 from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_CLIP_CROWN_T, WALKWAY_CLIP_RIVNUT_FLANGE_D,
                            WALKWAY_CLIP_RIVNUT_FLANGE_T, WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L, WALKWAY_CLIP_RIVNUT_DRILL,
                            CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH,
@@ -83,13 +84,11 @@ RWK_CLEAT_T = WALKWAY_BRACKET_T          # wall-cleat back/ext plate (the 3D's b
 FP_COMBINED_PLATE_T = WALKWAY_WIDE_BRACKET_T   # combined corner plate (the 3D's 10mm plate = PLATE_BUTT)
 RWK_CLEAT_W = 90                         # wall-cleat plate width in X (the 3D's x ± 45)
 RWK_SHELF_D = 55                         # cleat shelf / combined-plate beam seat projection off the wall (Yd)
-RWK_SHELF_T = 10                         # wall-cleat shelf thickness (Z)
 FP_BR_SEAT_W = 60                        # BR film-rail seat width in X on the combined plate (the 3D's cx ± 30)
 RWK_CLEAT_BOLT_LO = RWK_ARM_BOT - RWK_SHELF_T - 30   # lower wall bolt, 30mm under the shelf (the 3D's bolt_lo)
 RWK_CLEAT_EDGE = 18                      # plate edge past each wall bolt (≥1.5·D)
 RWK_CLEAT_Z0 = RWK_CLEAT_BOLT_LO - RWK_CLEAT_EDGE
 RWK_CLEAT_Z1 = WALKWAY_BRACKET_UPPER_BOLT_Z + RWK_CLEAT_EDGE
-RWK_CLEAT_TEK_YD = 27                    # TEK screw station off the wall (the 3D's shelf_y + 27)
 # Right-walkway long beams as built (generate_walkway_model.right_walkway_cantilever): the inner beam butts the
 # cleat plates, each outer run runs from the combined plate to its cantilever arm.
 RWK_INNER_YD = (RWK_CLEAT_T, C_WID - RWK_CLEAT_T)
@@ -2923,9 +2922,11 @@ def sheet11():
                             fc="none", ec=C_GHOST, lw=1.0, ls=(0, (4, 3)), zorder=5))
     axC.text(SPANS2[1][1] - 14, (RWK_ARM_BOT + RWK_ARM_TOP) / 2, "INNER LONG BEAM\n(2×1 tube, ghost)",
              ha="right", va="center", fontsize=5, color=C_GHOST, **FONT, zorder=7)
-    axC.plot([RWK_CLEAT_TEK_YD, RWK_CLEAT_TEK_YD], [shelf_z0, RWK_ARM_TOP + 4], color=C_BOLT, lw=2.0, zorder=8)
-    leader(axC, RWK_CLEAT_TEK_YD, RWK_ARM_TOP + 4, RWK_CLEAT_TEK_YD + 40, RWK_ARM_TOP + 30,
-           "TEK SCREW — locks the beam\ndown onto the shelf",
+    sr, hr, hh = WALKWAY_CLIP_SCREW_D / 2, 5.0, 4.0                    # M6 shank radius · hex head half-width (10 A/F) × height (91280A342)
+    axC.add_patch(Rectangle((RWK_LOCK_YD_CLEAT - sr, RWK_ARM_TOP - RWK_LOCK_TOP_L), 2 * sr, RWK_LOCK_TOP_L, fc="#D8D8DC", ec=C_BOLT, lw=0.8, zorder=8))
+    axC.add_patch(Rectangle((RWK_LOCK_YD_CLEAT - hr, RWK_ARM_TOP), 2 * hr, hh, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=9))
+    leader(axC, RWK_LOCK_YD_CLEAT, RWK_ARM_TOP + hh, RWK_LOCK_YD_CLEAT + 40, RWK_ARM_TOP + 30,
+           f"WF7 · M6×{RWK_LOCK_TOP_L} zinc hex through\nthe beam (Ø6.6) into an M6\ntap in the shelf, Loctite 243",
            color=C_BOLT, fs=5.5, ha="left", va="center", arrow_style="-|>", font=FONT)
     for bz in (RWK_CLEAT_BOLT_LO, WALKWAY_BRACKET_UPPER_BOLT_Z):
         _wall_bolt_stack(axC, bz, ext_y, RWK_CLEAT_T, corr, wall_t)
@@ -2947,7 +2948,7 @@ def sheet11():
     draw_notes(axC, ["WALL CLEAT NOTES:",
                      f"1. {fmt_mm(RWK_CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
                      f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-                     f"2. The shelf is welded to the back-plate (WW8); the inner long beam bears on it and is TEK-locked.",
+                     f"2. The shelf is welded to the back-plate (WW8); the inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
                      "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
                      ], a2 + 5, -30, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
                wrap=70, width=b2 - a2 - 10)

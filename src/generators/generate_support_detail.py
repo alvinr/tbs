@@ -24,6 +24,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
 
+from tbs_constants import SP1_SCREW_L, SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H
 from tbs_constants import LC_3225T27, STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L, SP2_PILOT_D, SP2_CLEAR_D, DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock
 from tbs_title_block import title_block
@@ -307,7 +308,8 @@ def draw_flush_section(ax):
     # landing-leg side → captive pronged TEE-NUT in the ply corridor face.  Screw clamps leg→ply.
     bx = px1 + LT + (LL - LT) / 2                  # mid of the landing leg's free length, clear of the screw leg
     # shank through the landing leg + into the ply to the tee-nut barrel
-    ax.add_patch(Rectangle((bx - 2.5, yd_back - LT), 5, EQT + LT - 4, facecolor=C_CUSH, edgecolor="none", zorder=8))
+    r6 = 2.5                                        # M6 minor radius
+    ax.add_patch(Rectangle((bx - r6, yd_back - LT), 2 * r6, SP1_SCREW_L, facecolor=C_CUSH, edgecolor="none", zorder=8))
     # countersunk flat head, flush in the landing-leg back face (widens to the outer face)
     ax.add_patch(Polygon([(bx - 6, yd_back - LT), (bx + 6, yd_back - LT),
                           (bx + 2.5, yd_back - LT + 4), (bx - 2.5, yd_back - LT + 4)],
@@ -326,7 +328,7 @@ def draw_flush_section(ax):
     leader(ax, px1 + LL - 4, yd_back - LT + 3, X0 + 120, yd_back - 40,
            f"landing leg {fmt_in(LL)}\n(ply bolts here, SP1)", fs=6.0, color=C_OUT, ha="left", va="top", font=FONT, bbox=LBL_BG)
     leader(ax, bx, yd_back - LT + 1, px0 - 10, yd_back - 34,
-           "M6 × 25 flat-head screw\n(countersunk in leg, SP1)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
+           f"M6 × {SP1_SCREW_L} flat-head screw\n(countersunk in leg, SP1)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, bx + 9, yd_face + 1.3, X0 + 132, yd_face + 30,
            "pronged tee-nut\n(captive in ply)", fs=6.0, color=C_STEEL_D, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, X0, yd_back, px0 - 10, yd_post_far + 20,
@@ -370,7 +372,7 @@ def draw_pclip(ax):
 
     # fastener: #14 × 3/4in ROUNDED-HEAD sheet-metal screw, zinc (90190A313) — the 0.242in shank fills the 0.266in tab hole, so no washer; pipe
     # restraint only (near-zero load), so no captive tee-nut; 3/4in stays inside the 18mm board
-    SCR_D, SCR_HD, SCR_HH, SCR_L = 6.15, 12.1, 4.3, 19.05         # 90190A313: #14, shank 0.242in, head 0.476 × 0.169in, 3/4in long (datasheet)
+    SCR_D, SCR_HD, SCR_HH, SCR_L = SMS14_D, SMS14_HEAD_D, SMS14_HEAD_H, SMS14_L         # 90190A313: #14, shank 0.242in, head 0.476 × 0.169in, 3/4in long (datasheet)
     ht = bz1 + 2 * CT
     tipz = ht - SCR_L
     ax.add_patch(Polygon([(footx - SCR_HD / 2, ht), (footx + SCR_HD / 2, ht), (footx + SCR_HD / 2, ht + SCR_HH * 0.6),
@@ -419,7 +421,7 @@ def draw_sheet2():
     rows += [
         ("L-bracket", f"{n_brk}", f"{fmt_in(LL).removesuffix('in')}×{fmt_in(LL).removesuffix('in')}×{fmt_in(LT)} steel angle, {fmt_mm(LH)} long"),
         ("Bracket screw", f"{TEK_PER_BRACKET * n_brk}", f"1/4in-20 × 3/4in 82° flat-head thread-cutting (Type F), 410 SS, {TEK_PER_BRACKET} per bracket (SP2)"),
-        ("Board mount screw", "—", "M6 × 25 ISO 10642 flat-head, 18-8 (film-pack share) + captive M6 pronged tee-nut (SP1, board->bracket)"),
+        ("Board mount screw", "—", f"M6 × {SP1_SCREW_L} ISO 10642 flat-head, 18-8 (film-pack share) + captive M6 pronged tee-nut (SP1, board->bracket)"),
         ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
         ("P-clip screw", f"{n_clips}", "#14 × 3/4in zinc rounded-head sheet-metal screw, one per clip (fills the 3225T27 0.266in tab hole — no washer; pipe restraint only — no tee-nut; 3/4in stays inside the 18mm board)"),
     ]
@@ -440,7 +442,7 @@ def draw_sheet2():
     draw_notes(ax_nt, [
         "NOTES:",
         f"1. L-brackets screwed to the post inner faces (2× 1/4in-20 410 SS flat-head thread-cutting, Type F, SP2: drill #1 (Ø{SP2_PILOT_D}) through leg + post wall, open the leg to F (Ø{SP2_CLEAR_D}) and countersink 82° flush in the {fmt_in(LT)} leg; no weld); the board butts the screw legs; ply back face seats flush with the post wall-side face.",
-        "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a simple #12 pan-head wood screw with a #12 flat washer over the 0.266in clamp hole.",
+        "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a plain #14 × 3/4in rounded-head sheet-metal screw that fills the 0.266in clamp hole.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",
     ], 0.0, 1.0, 0.10, fs=6.9, title_fs=7.4, width=1.0, wrap=64, font=FONT)

@@ -188,7 +188,7 @@ def members():
                (("Wall Hanger L-leg (BC-W)", (bar_d, CLEAT_LEN_W, CLEAT_T), g["n_bars"]),
                 ("Wall Hanger L-front plate (BC-W/W)", (CLEAT_T, CLEAT_LEN_W, lv), g["n_bars"])), _kg(A_L, CLEAT_LEN_W)),
         Member("Rear-panel bracket (RP)", ANG, A36, f"{REAR_BRK_H} mm long", g["n_rear_brk"],
-               "leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw (Plate 5)",
+               "leg welded to the back upright (RP2 / W7), upstand drilled Ø6.8 for the RP1 screw (Plate 5)",
                (("Rear-panel bracket (1×1×3/16 angle)", (aL, aL, REAR_BRK_H), g["n_rear_brk"]),), _kg(A_ANG, REAR_BRK_H)),
         Member("Side-panel L-bracket (SP)", ANG, A36, f"{SIDE_BRK_H} mm long", g["n_side_brk"],
                "2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6)",

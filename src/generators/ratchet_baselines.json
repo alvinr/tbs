@@ -1,7 +1,7 @@
 {
  "inch_as_mm": {
   "src/generators/generate_film_plane_mechanism.py": 15,
-  "src/generators/generate_panel_layout.py": 2,
+  "src/generators/generate_panel_layout.py": 1,
   "src/generators/generate_spray_bar_diagram.py": 6,
   "src/generators/generate_ventilation_diagram.py": 1
  },
@@ -9,12 +9,12 @@
   "src/generators/component_glyphs.py": 6,
   "src/generators/fp_corner_load.py": 7,
   "src/generators/generate_assembly_fabrication.py": 8,
-  "src/generators/generate_assembly_overview.py": 28,
+  "src/generators/generate_assembly_overview.py": 27,
   "src/generators/generate_electrical_diagram.py": 77,
   "src/generators/generate_favicon.py": 3,
-  "src/generators/generate_film_plane_mechanism.py": 225,
+  "src/generators/generate_film_plane_mechanism.py": 224,
   "src/generators/generate_floor_anchor_map.py": 19,
-  "src/generators/generate_floorplan_diagram.py": 5,
+  "src/generators/generate_floorplan_diagram.py": 4,
   "src/generators/generate_hingepanel_diagram.py": 137,
   "src/generators/generate_ibc_frame_drawing.py": 62,
   "src/generators/generate_ibc_plate_schedule.py": 8,
@@ -28,7 +28,7 @@
   "src/generators/generate_mini_tbs_diagram.py": 15,
   "src/generators/generate_panel_layout.py": 38,
   "src/generators/generate_pinhole_disc_holder.py": 9,
-  "src/generators/generate_pinhole_wall_elevation.py": 12,
+  "src/generators/generate_pinhole_wall_elevation.py": 11,
   "src/generators/generate_plywood_cutsheets.py": 2,
   "src/generators/generate_portrait_viz.py": 5,
   "src/generators/generate_shelf_diagram.py": 24,

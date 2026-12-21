@@ -62,7 +62,7 @@ zones are flush-faced panels that seal against the fixed door frame.
 | Parameter | Value |
 |-----------|-------|
 | Frame material | 2×2×0.120in (50.8 × 3.05mm) steel SHS |
-| Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm wide. The panel is **not** floor-to-ceiling: the center zone runs Z<!-- BEGIN fact:hp_floor_gap_center_mm -->217<!-- END fact:hp_floor_gap_center_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm and the stepped corner zones Z<!-- BEGIN fact:hp_floor_gap_corner_mm -->282<!-- END fact:hp_floor_gap_corner_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm, inside the <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm door opening. The floor gap is closed by the pull-out apron and the top gap by the EPDM on the door-frame top seal landing (§6) |
+| Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm wide. The panel is **not** floor-to-ceiling: the center zone runs Z<!-- BEGIN fact:hp_floor_gap_center_mm -->217<!-- END fact:hp_floor_gap_center_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm and the stepped corner zones Z<!-- BEGIN fact:hp_floor_gap_corner_mm -->282<!-- END fact:hp_floor_gap_corner_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm, in a room <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm high. The floor gap is closed by the pull-out apron and the top by the EPDM on the door frame's header plate (§6) |
 | Frame members | Free-edge stile + pivot-edge vertical, a **top rail** between them (2×1×0.120in RHS standing on edge — 50.8mm tall × 25.4mm deep, exterior face flush, so the transport swing clears the left film-rail joint; it carries only the skins and ties the frame — no hinge or stay load — and the center jambs cut its free span to ~1,000mm; I ≈ 134,000mm⁴ vertical, 43,000mm⁴ lateral), two **center-zone jambs** (each butted and welded to a drum-cage back post's outboard face, so cage + frame are one weldment), and corner-zone bottom rails + top beams. The drum **header** and **sill** are the cage's own back top and bottom rails. Member schedule on Sheet 8 |
 | Skin (each face) | **1/8" HDPE plastic sheet** (same material as the drum/housing), set in U-channels — black-pigmented, light-tight, moisture/chemical-proof. **Exception:** an 18mm exterior-grade plywood band on the Fan B corner (bottom up to 1,225mm) for rigid fan/duct mounting + screw retention |
 | Interior finish | Black-pigmented sheet (HDPE) + flat-black touch-in — optically dead at visible wavelengths |
@@ -78,8 +78,8 @@ face and compresses to a 15mm closed gap (21%) against the 2in seal-landing face
 (2 × 1 × 0.120in RHS) when the two opening-edge cam latches engage. It seals all four edges:
 
 - **Vertical edges:** on the frame stiles (§6, path #1).
-- **Top edge:** on a 3 × 1 × 0.120in RHS landing welded under the frame's top rail, which brings the landing plane
-  down past the panel top (§6, path #4).
+- **Top edge:** on the frame's header plate, which hangs from the container's door header down past the panel top
+  (§6, path #4).
 - **Bottom edge:** on the pull-out corner apron, EPDM at every joint (§6, path #3).
 
 The panel swings away from the landings (+X), so the strips lift straight off. Within about 250mm of the pivot,
@@ -350,7 +350,7 @@ mechanisms and are drawn on their own blueprints.
 | Finish | **Matte-black powder-coat** — the interior must stay optically dead (stray-light control for the pinhole), so the handle is not left bare/reflective |
 
 See the [Master Shopping List](master-shopping-list.md?system=panel) for the part; the handle is also shown dashed (hidden) on the
-**Sheet 1** exterior elevation. The mounting detail is Sheet 5, and the cam-latch bridge tab and top seal landing are
+**Sheet 1** exterior elevation. The mounting detail is Sheet 5, and the cam-latch bridge tab and header plate are
 Sheet 12 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 4.4 Emergency Egress — Path Clearance
@@ -395,7 +395,7 @@ near-deck section lift out** before the swing; all are re-seated to datum afterw
 
 | State | Method |
 |-------|--------|
-| Operational (0°) | 2 × interior cam latches (§4, opening edge) compress the EPDM perimeter (all four edges) + cut seals against the door frame and its top landing |
+| Operational (0°) | 2 × interior cam latches (§4, opening edge) compress the EPDM perimeter (all four edges) + cut seals against the door frame and its header plate |
 | Transport (swung <!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->°) | Top + bottom **wall stays** — a turnbuckle hooked onto a weld-on **D-ring** on the exterior face of the swinging frame's **near bay top / bottom beam** (2×2×0.120in steel SHS) and pinned to an anchor on the near wall, the pair forming a couple. Engaged after the swing, released before swing-back. |
 | Drum, for every swing | The drum-lock plunger in the bottom cap drops into its receiver block on the bottom axle beam, with the drum opening facing the walkway (§3.4). Engaged before every panel swing — the transport move and the overnight close-up — and released at the next set-up. |
 
@@ -509,11 +509,12 @@ post's top end is no wider than the post until the unit is standing.
 
 1. In the shop, weld the floor plate and the top plug to the post, and grind the plug flush.
 2. Slide on the thrust collar and fix it, then the 51118 bearing, then the hub with the leaf frame and drum cage already welded to it.
-3. Strap the leaf frame to the post so the hub can't ride up, and bring the unit in with an engine crane or gantry (§2.4). The leaf top
-   is its highest point, so check it against the measured door header first.
-4. Stand the unit on the sub-plate, plumb the post and bolt the floor plate.
+3. Strap the leaf frame to the post so the hub can't ride up. The leaf top (Z2300) stands 8mm higher than the doorway, so bring the unit in
+   foot first with its top leaning out about 10°, on an engine crane or gantry (§2.4), before the door frame goes in. That passes a
+   2,292mm header with about 15mm to spare. Stand it up about 300mm inside, then slide it back to the door.
+4. Set the unit on the sub-plate, plumb the post and bolt the floor plate.
 5. Bolt the bracket to the post, mark the rail through the ear, take the bracket off, drill and set the rivet nuts, then refit and shim it.
-6. Swing the leaf in and fit the door frame, whose top seal landing hangs lower than the leaf top.
+6. Swing the leaf in and fit the door frame from outside (§7).
 
 The **moving hub** rides the post and swings with the frame: a **51118 single-direction
 thrust bearing** at the base carries the ~330 kg vertical load, and **two iglide J journal
@@ -538,10 +539,10 @@ position. Five light ingress paths are sealed:
 
 | # | Light path | Seal method |
 |---|-----------|-------------|
-| 1 | Panel perimeter (left/right) → door frame | 1-1/2 × 3/4in EPDM gasket (8694K97) on the panel's exterior face down each **vertical** edge, compressed to the 15mm closed gap by the 2 × McMaster 1619A74 lift-and-turn cam latches (opening edge, top + bottom) against the fixed door frame. (The top edge is path #4, the bottom path #3.) |
-| 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED boxes (the left box, Yd0–173.6, and the far box past the pivot, Yd2293–2362) along vertical cuts. Both are the same 4mm welded steel tube, bolted to the door-frame stiles across the EPDM gap. An EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. The fixed left box and its ply end 6mm short of the swinging stile, which dips about 3mm toward them in the first degree of swing; the seal bulb spans the gap. At the pivot end the leaf's pivot-edge stile swings away from the far box, so the same 6mm gap holds. (Sheet 3, Detail D.) |
+| 1 | Panel perimeter (left/right) → door frame | 1-1/2 × 3/4in EPDM gasket (8694K97) on the panel's exterior face down each **vertical** edge, compressed to the 15mm closed gap by the 2 × McMaster 1619A74 lift-and-turn cam latches (opening edge, top + bottom) against the fixed door frame's stiles. Round the outside of the stiles, the 4mm gap to each corner post is sealed full height with black silicone. (The top edge is path #4, the bottom path #3.) |
+| 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED boxes (the left box, Yd0–173.6, and the far box past the pivot, Yd2293–2362) along vertical cuts. Both are the same 4mm welded steel tube, bolted to the door-frame stiles across the EPDM gap; the strips and spacers sit on the stile faces, 15mm in from the side walls. An EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. The fixed left box and its ply end 6mm short of the swinging stile, which dips about 3mm toward them in the first degree of swing; the seal bulb spans the gap. At the pivot end the leaf's pivot-edge stile swings away from the far box, so the same 6mm gap holds. (Sheet 3, Detail D.) |
 | 3 | Panel bottom → 217mm floor gap | **Pull-out corner apron** (Sheet 16) — a **fixed full-width base** (Z8–130 on the floor-anchor sub-plate, continuous, never moves) + two **removable pull-out strips** at the corner zones (Z130–282, 18mm ext ply); the drum-bay center has no pull-out (the fixed base + the drum's own vertical cage seal it). Each strip locates in a 45° chamfer in the base and butts a ply **lip cleat B1** (a downstand under the leaf); **1590A13 draw latches** hold it — four per strip: two bottom latches (interior, one at each strip end) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its chamfer seat, and two exterior **span latches** (one at each strip end) bridge B1 and a second coplanar batten **B2** on the strip's exterior face, drawing it UP to the leaf/lip on the door side (so nothing projects into the darkroom — this clears the film-plane beam that an interior top latch fouled); the chamfer also gravity-seats the strip; released, nothing passes through the strip or lip, so the strip slips out of the chamfer. EPDM at every joint, flat-black interior. **The strips are removable, not fixed** — the panel swings as a pure horizontal rotation about the vertical pivot (the leaf bottom sweeps sideways at the seal plane, it never lifts), so a fixed apron reaching that plane would block the swing; the pull-out strip is simply absent during the swing (no fold arc) and stows strapped inside. Sheet 16 Details A–F. |
-| 4 | Panel top → door frame | The panel's EPDM top strip (on the leaf top rail, Z2262–2300) compresses on the **top seal landing**: a 3 × 1 × 0.120in RHS welded under the door-frame top rail between the stiles (Z2261–2337, face in the frame's landing plane), continuous fillet both sides so no light passes the joint. The landing clears the drum cage top (Z2234) by 27mm. (Sheet 3 Detail C, Sheet 12 Detail B.) |
+| 4 | Panel top → door frame | The panel's EPDM top strip (on the leaf top rail, Z2262–2300) compresses on the **header plate**, a ¼ × 4in bar (Z2261–2362.6, face in the frame's landing plane) that covers the gap below the container's door header. The plate is bedded on the header in black silicone, ends included, and welded light-tight to the stile tops. It clears the drum cage top (Z2234) by 27mm. (Sheet 3 Detail C, Sheet 12 Detail B.) |
 | 5 | Housing surround → door frame | The Ø800 light-trap housing carries the revolving drum and swings with the panel. A **second EPDM gasket** (same strip) rings the housing aperture (floor gap up to the housing top), concentric **inboard** of the panel-perimeter seal (#1), seated in the door plane. In the closed position it seals the housing surround to the frame all the way around the opening — light-tight. (3D: the `door_frame()` "Housing surround seal", in both the light-trap and overview models.) |
 
 **Seal verification:** The five seals are verified light-tight by a dark-adaptation check
@@ -555,18 +556,43 @@ inside the container with all seals engaged, after every mode conversion
 
 ## 7. Fixed Door Frame
 
-A fixed welded door frame provides the seal landing surface (perimeter, cut, and lip
-seals) for the swinging panel, and the structural anchor for the wall-stay eyes.
+A fixed welded door frame stands in the container's cargo doorway and gives the swinging panel its seal faces. It carries no panel
+weight: the pivot post does that.
+
+The doorway is smaller than the room behind it. Published 20ft figures are 2,292 × 2,340mm ([OIA container specifications](https://www.oiaglobal.com/wp-content/uploads/2023/02/OIA-Ocean-Container-Specifications-1.pdf))
+and 2,280 × 2,340mm ([SeaCube 20' standard](https://seacubecontainers.com/wp-content/uploads/SeaCube_SpecSheet_20_Standard_Dry.pdf)), against a 2,362mm wide, 2,388mm high interior here. A door header hangs about 100mm below the
+ceiling and a corner post narrows each side. The frame is drawn for 2,292 × 2,340mm, and the panel, the drum and their
+heights don't depend on it: the panel top (Z2300) sits just behind the header.
 
 | Parameter | Value |
 |-----------|-------|
-| Material | 2 × 1 × 0.120in (50.8 × 25.4 × 3.05mm) RHS mild steel, the same tube as the leaf top rail (2in seal-landing face) |
-| Position | X−40.4 to −15: one closed EPDM gap (15mm) exterior of the panel (X0), so the 3/4in perimeter EPDM compresses 21% between the frame's 2in face and the panel's exterior face. It clears the closed cargo-door leaves (inner face X−55) by 14.6mm. The door's inner face is not flat (lock rods, keepers, hinges), so the frame is set out from the actual door at install (construction Phase 1) |
-| Function | Seal landing for the swinging-panel perimeter EPDM (all four edges, the top on the landing) + cut seals + housing-surround EPDM |
-| Attachment | Bolted: 14 × M10×50, 7 up each stile at 300mm (none on the top or threshold), from the frame's inner face outward into M10 rivet nuts set in the container's steel cargo-door opening — no hot work on the container (Sheet 19). The fixed left box bolts to the left stile across the 15mm EPDM gap: 5 × M8 through the stile and a 15mm spacer sleeve (McMaster 92871A844, the EPDM compression stop) into weld nuts inside the box wall, between the M10 anchors (Sheet 8); the fixed far box bolts to the right stile the same way, so each stile carries 5 box bolts |
+| Members | One weldment: a 2,332mm threshold and two stiles in 2 × 1 × 0.120in (50.8 × 25.4 × 3.05mm) steel RHS, the same tube as the leaf top rail, and a ¼ × 4in flat-bar **header plate** across the stile tops (Sheet 19) |
+| Position | X−40.4 to −15: one closed EPDM gap (15mm) exterior of the panel (X0), so the 3/4in perimeter EPDM compresses 21% between the frame and the panel's exterior face. Each stile stands 4mm off its corner post, the gap shimmed and sealed. The frame clears the closed cargo-door leaves (inner face X−55) by 14.6mm; the leaves' inner face isn't flat (lock rods, keepers, hinges), so set the frame out from the actual door |
+| Function | Seal landing for the swinging-panel perimeter EPDM (stiles and header plate) + cut seals + housing-surround EPDM |
+| Header plate | Hangs below the container's door header, bolted to its inside face by 8 × M10×50 into blind rivet nuts, heads in the room and 17mm above the leaf top. Its room face is flush with the stiles, so the panel's top EPDM lands on it over its full width (§6 path #4, Sheet 12 Detail B) |
+| Stile anchors | 4 × M10×75 per stile, sideways through the stile into the corner post, in blind rivet nuts. No hot work on the container |
+| Fixed boxes | The fixed left box bolts to the near stile across the 15mm EPDM gap: 5 × M8 through the stile and a 15mm spacer sleeve (McMaster 92871A844, the EPDM compression stop) into weld nuts inside the box wall (Sheet 8); the fixed far box bolts to the far stile the same way |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |
 | Bottom light seal | **Pull-out corner apron** — fixed full-width base (Z8–130, on the sub-plate) + 2 removable pull-out strips (corner zones, Z130–282) held by 1590A13 draw latches (4 per strip: 2 bottom interior clamping to the chamfer seat + 2 exterior span latches bridging battens B1↔B2, door-side, clamping up to the leaf/lip); removed + stowed inside for transport (see §6 path #3, Sheet 16) |
-| Top seal landing | 3 × 1 × 0.120in RHS, one piece between the stiles, welded under the frame top rail with a continuous fillet both sides (light-tight), its 1in side in X flush with the frame's seal face; the panel's top EPDM compresses on it (see §6 path #4, Sheets 12 and 19) |
+
+**What the anchors carry.** Only the cam latches load the frame: they pull the fixed left box, and so the near stile, into the
+room. Taking 1 kN per latch (an assumption: the 1619A74 is hand-turned and has no published rating), the stile bends to 28 MPa and
+moves 0.2mm between anchors 600mm apart, SF 11 on 317 MPa yield. The fixed box runs at 17 MPa and the most loaded anchor carries 1.1 kN of shear.
+
+**Three things to measure before buying steel, or the container.** None is on a published drawing.
+
+- **The header's depth.** Its inside face must stop at least 23mm outboard of the panel plane, or the plate has no room behind the
+  panel's seal.
+- **The corner post's inboard edge.** A Ø13.5 rivet-nut hole needs about 20mm of post inboard of the bolt line (1.5 × the hole), and
+  the post must stop by the panel plane, where the fixed boxes start. So the post has to run further into the room than the header does.
+- **The doorway itself,** at several points: the frame leaves only 4mm each side.
+
+If the post is too short for the stile anchors, leave them out and tie the frame to the walls: ¼in tabs welded to the room side of the
+two fixed boxes, fixed to the container's side walls.
+
+**Order of work.** The plate hangs 39mm lower than the leaf top, so the post, hub and leaf unit (§5.5) goes in before the frame. The frame
+then comes in from outside with the leaf swung in: tip its top in under the header, walk the foot onto the sill, and draw the plate
+back against the header. It fits through because it is no wider than the doorway anywhere.
 
 ---
 
@@ -581,8 +607,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,088<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,142<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$5,131<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,838<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,602<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,152<!-- END costing:hp-swing-high --> |
-| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,233<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,523<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$12,054<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,655<!-- END costing:hp-total-high -->** |
+| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,077<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,407<!-- END costing:hp-doorframe-high --> |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,898<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,539<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -644,7 +670,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |
 | 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
 | 11 | Fan-B mount band | 18mm ply band: louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
-| 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top seal landing (3×1 RHS) welded under the frame top |
+| 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: header plate bolted to the container's door header, with the top seal |
 | 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
 | 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay D-ring on a near bay beam; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye; Detail E: floor-plate bolt section; Detail F: pivot roof bracket — outlines, hole patterns, thicknesses and welds |
@@ -674,7 +700,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 11 — Fan-B Mount Band: Fabrication (louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
-**Sheet 12 — Door-Frame Hardware: cam-latch keeper + top seal landing (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.
+**Sheet 12 — Door-Frame Hardware: cam-latch keeper + header plate (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.
 ![TBS-001 Hinged Panel — Sheet 12: Frame Hardware Attachments](assets/hingepanel-sheet12.png)
 
 **Sheet 13 — Fan-B Ply Band: frame tabs (Detail B) + the near skins' bottom edge on the band (Detail C)**
@@ -686,7 +712,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay D-ring, near-wall anchor plate, wall-anchor stay eye**
 ![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates](assets/hingepanel-sheet18.png)
 
-**Sheet 19 — Fixed door frame: cut list, corner welds, M10 anchor + M8 box-bolt drilling, top seal landing**
+**Sheet 19 — Fixed door frame: cut list, welds, header plate, M10 anchor + M8 box-bolt drilling**
 ![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling](assets/hingepanel-sheet19.png)
 
 **Sheet 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in Al U-channel, one vertical Al angle rib per skin riveted through slots**

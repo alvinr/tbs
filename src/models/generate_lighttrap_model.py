@@ -80,10 +80,15 @@ from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BOR
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
-from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
+from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FRAME_STILE_L, DOOR_OPENING_H, DOOR_OPENING_W, DOOR_REVEAL,
+                           DOOR_STILE_ANCHOR_ZS, DOOR_STILE_ANCHOR_L, DOOR_STILE_ANCHOR_X, HEADER_PLATE_T, HEADER_PLATE_H, HEADER_PLATE_Z0,
+                           HEADER_PLATE_X0, HEADER_PLATE_BOLT_Z, HEADER_PLATE_BOLT_YDS, LT_FRAME_ANCHOR_L, LT_FRAME_ANCHOR_D,
+                           LT_FRAME_WASHER_OD, LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D, LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D,
+                           LT_FRAME_RIVNUT_SET_L)
+from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
-from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
+from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -272,34 +277,46 @@ def housing_surround_seal():
 
 
 def door_frame(include_seal=True):
-    """2×1×0.120in RHS frame lining the cargo-door opening, X = DOOR_FRAME_X0..DOOR_FRAME_X0+DOOR_FRAME_DEPTH: one
-    compressed-EPDM gap (HP_EPDM_GAP) exterior of the panel, so the perimeter EPDM compresses between the frame's
-    2in face and the panel exterior face on all four edges — the top on the 3×1 landing under the top rail.
+    """Fixed door frame, one weldment inside the container's cargo doorway (DOOR_OPENING_W × DOOR_OPENING_H): a 2×1×0.120in
+    RHS threshold + two stiles at X DOOR_FRAME_X0..DOOR_FRAME_X0+DOOR_FRAME_DEPTH and a ¼×4in HEADER PLATE across the stile
+    tops, bolted to the inside face of the container's door header. Stiles + plate share one landing plane, one
+    compressed-EPDM gap (HP_EPDM_GAP) exterior of the panel, so the perimeter EPDM compresses on them (hingepanel Sheet 19).
 
     include_seal: append the interface-2 housing-surround EPDM ring (default True
     = operating; byte-identical). The transport model passes False and rebuilds
     that ring on the MOVING housing instead, so the seal retracts with it."""
-    FW, FD = DOOR_FRAME_FACE, DOOR_FRAME_DEPTH   # 50 seal-landing FACE (X0 plane) × 20 DEPTH into container
-    x0 = DOOR_FRAME_X0
-    # threshold rail runs full width — the suspended drum no longer reaches the
-    # floor, so the doorway sill needs no notch. 2×1×0.120in RHS (was 2×2×0.120): no longer weight-bearing
-    # (pivot post carries the panel) — only seal-compression + latch load. 50mm face keeps the seal landing.
+    FW, FD = DOOR_FRAME_FACE, DOOR_FRAME_DEPTH   # 2in seal-landing FACE (Yd) × 1in DEPTH (X)
+    x0, y0, y1 = DOOR_FRAME_X0, DOOR_FRAME_YD0, DOOR_FRAME_YD1
+    dark, zinc, brass, d = "#40444A", "#9AA0A8", "#C08040", LT_FRAME_ANCHOR_D
     parts = [
-        ruby_box("Door Frame threshold (2×1×0.120in RHS)", x0, 0, 0, FD, C_WID, FW, color=C_RAIL),
-        ruby_box("Door Frame top (2×1×0.120in RHS)", x0, 0, C_HGT - FW, FD, C_WID, FW, color=C_RAIL),
-        ruby_box("Door Frame left stile (2×1×0.120in RHS)", x0, 0, 0, FD, FW, C_HGT, color=C_RAIL),
-        ruby_box("Door Frame right stile (2×1×0.120in RHS)", x0, C_WID - FW, 0, FD, FW, C_HGT, color=C_RAIL),
+        ruby_box("Door Frame threshold (2×1×0.120in RHS)", x0, y0, 0, FD, DOOR_FRAME_W, FW, color=C_RAIL),
+        ruby_box("Door Frame left stile (2×1×0.120in RHS)", x0, y0, FW, FD, FW, DOOR_FRAME_STILE_L, color=C_RAIL),
+        ruby_box("Door Frame right stile (2×1×0.120in RHS)", x0, y1 - FW, FW, FD, FW, DOOR_FRAME_STILE_L, color=C_RAIL),
+        ruby_box("Door Frame header plate (¼×4in flat bar)", HEADER_PLATE_X0, y0, HEADER_PLATE_Z0, HEADER_PLATE_T, DOOR_FRAME_W, HEADER_PLATE_H, color=C_RAIL),
     ]
-    # BOLTED to the container's steel cargo-door opening — M10 @ ~300mm, heads on the interior face (through
-    # the frame into the container). Reversible; no hot work on the container. (Left stile also carries the
-    # fixed left box — see near_leaf.)
-    for zc in range(LT_FRAME_ANCHOR_PITCH, int(C_HGT) - 200, LT_FRAME_ANCHOR_PITCH):
-        for yc in (FW / 2, C_WID - FW / 2):
-            parts.append(ruby_cylinder("Door frame anchor M10", x0 - 6, yc, zc, 6, FD + 6, axis="x", n=8, color="#40444A"))   # head on the frame's inner face, shank OUT into the container steel
-    # TOP SEAL LANDING: 3×1×0.120in RHS welded under the frame top, between the stiles, its face in the frame's
-    # landing plane — the panel's EPDM top strip compresses on it (hingepanel Sheets 3 Detail C, 12 Detail B).
-    parts.append(ruby_box("Door Frame top seal landing (3×1×0.120in RHS)", x0, FW, HP_TOP_LANDING_Z0, FD, HP_TOP_LANDING_L,
-                          HP_TOP_LANDING_H, color=C_RAIL))
+    # header plate → container door header: M10×50, heads inside, into blind rivet nuts in the header's inside face
+    xh = -HP_EPDM_GAP + LT_FRAME_WASHER_T
+    for yb in HEADER_PLATE_BOLT_YDS:
+        zb = HEADER_PLATE_BOLT_Z
+        parts += [
+            draw.ruby_bolt("Door Frame header bolt M10", xh - LT_FRAME_ANCHOR_L, yb, zb, LT_FRAME_ANCHOR_L, radius=d / 2, axis="x", color=dark, head="far", nut=None),
+            ruby_cylinder("Door Frame header bolt washer M10", -HP_EPDM_GAP, yb, zb, LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, axis="x", color=zinc),
+            ruby_cylinder("Door Frame header rivet nut M10", HEADER_PLATE_X0 - LT_FRAME_RIVNUT_FL_T - LT_FRAME_RIVNUT_SET_L, yb, zb,
+                          LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, axis="x", color=brass),
+        ]
+    # stile → corner post: M10×75 sideways through the stile, heads inside the doorway, into rivet nuts in the reveal face
+    xa, L = DOOR_STILE_ANCHOR_X, DOOR_STILE_ANCHOR_L
+    for za in DOOR_STILE_ANCHOR_ZS:
+        for tag, yf, sg in (("near", y0 + FW, 1), ("far", y1 - FW, -1)):       # yf = stile inner face; the bolt runs from it toward −sg Yd
+            yh = yf + sg * LT_FRAME_WASHER_T
+            yr = DOOR_REVEAL if sg > 0 else C_WID - DOOR_REVEAL
+            parts += [
+                draw.ruby_bolt(f"Door Frame stile anchor M10 {tag}", xa, min(yh, yh - sg * L), za, L, radius=d / 2, axis="y", color=dark,
+                               head="far" if sg > 0 else "base", nut=None),
+                ruby_cylinder(f"Door Frame stile anchor washer M10 {tag}", xa, min(yf, yh), za, LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, axis="y", color=zinc),
+                ruby_cylinder(f"Door Frame stile rivet nut M10 {tag}", xa, min(yr, yr - sg * LT_FRAME_RIVNUT_SET_L), za,
+                              LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, axis="y", color=brass),
+            ]
 
     # ── Interface 2: drum-housing surround → frame EPDM ring (built by
     # housing_surround_seal()). It is bonded to the housing, so the transport
@@ -739,9 +756,7 @@ def axle():
                                M12_SPLIT_T, PIVOT_FLOOR_BOLT_L, PIVOT_WELD_NUT_H, PIVOT_WELD_NUT_AF,
                                PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_CAP_T, PIVOT_ROOF_CAP_YD, PIVOT_ROOF_W,
                                PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_YD0, PIVOT_ROOF_EAR_YD1, PIVOT_ROOF_EAR_Z1, PIVOT_ROOF_BOLT_Z,
-                               PIVOT_ROOF_BOLT_DXS, PIVOT_ROOF_BOLT_L, PIVOT_ROOF_SHIM_N, PIVOT_ROOF_CAP_BOLTS, TOP_RAIL_YD0,
-                               LT_FRAME_ANCHOR_D, LT_FRAME_WASHER_OD, LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D,
-                               LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D, LT_FRAME_RIVNUT_SET_L)
+                               PIVOT_ROOF_BOLT_DXS, PIVOT_ROOF_BOLT_L, PIVOT_ROOF_SHIM_N, PIVOT_ROOF_CAP_BOLTS, TOP_RAIL_YD0)
     c = C_STEEL
     r = ov.PIVOT_POST_OD / 2.0                       # 44.5
     z0 = FLOOR_PLATE_T                               # post + floor plate stand ON the left floor-anchor sub-plate
@@ -847,8 +862,9 @@ def near_leaf(seals=True):
     ]
     # perimeter EPDM + lip cleat: overview/construction draw their own (light_seal, panel_pivot)
     if seals:
-        box += [ruby_box("EPDM fixed-panel top", -gt, 0, z1 - gw, gt, CUT, gw, color=C_GASKT),
-                ruby_box("EPDM fixed-panel left", -gt, 0, z0, gt, gw, z1 - z0, color=C_GASKT),
+        ys = DOOR_FRAME_YD0                       # the strips lie on the stile + header plate, whose outer edge stands off the wall
+        box += [ruby_box("EPDM fixed-panel top", -gt, ys, z1 - gw, gt, CUT - ys, gw, color=C_GASKT),
+                ruby_box("EPDM fixed-panel left", -gt, ys, z0, gt, gw, z1 - z0, color=C_GASKT),
                 fixed_lip_cleat()]
     return '\n'.join(box)
 
@@ -869,8 +885,8 @@ def far_leaf():
         ruby_box("Fixed far box swing-side web", FWT, y0, zb, D - 2 * FWT, FWT, z1 - zb, color=C_STEEL, alpha=1.0),
         ruby_box("Fixed far box wall-side web", FWT, y1 - FWT, zb, D - 2 * FWT, FWT, z1 - zb, color=C_STEEL, alpha=1.0),
         ruby_box("EPDM far cut seal (fixed-swing joint)", 0, y0 - HP_CUT_SEAL_W, zb, D, HP_CUT_SEAL_W, z1 - zb, color=C_GASKT),
-        ruby_box("EPDM fixed-far right (far wall)", -gt, C_WID - gw, z0, gt, gw, z1 - z0, color=C_GASKT),
-        ruby_box("EPDM pivot-corner seal (past pivot)", -gt, PIVOT_YD, z1 - gw, gt, C_WID - PIVOT_YD, gw, color=C_GASKT),
+        ruby_box("EPDM fixed-far right (far wall)", -gt, DOOR_FRAME_YD1 - gw, z0, gt, gw, z1 - z0, color=C_GASKT),
+        ruby_box("EPDM pivot-corner seal (past pivot)", -gt, PIVOT_YD, z1 - gw, gt, DOOR_FRAME_YD1 - PIVOT_YD, gw, color=C_GASKT),
     ]
     by = C_WID - HP_BOX_BOLT_YD
     for bz in HP_BOX_BOLT_ZS:
@@ -1101,13 +1117,13 @@ def _rail_clamp_bar(ys, z):
 def door_leaf_local(side):
     """One ghosted ISO cargo-door leaf in LOCAL coords, origin at its vertical
     hinge. side 'near' (extends +Yd from the Yd=0 corner) or 'far' (extends -Yd
-    from the Yd=C_WID corner). At RotZ=0 the leaf lies CLOSED across the opening;
+    from the Yd=C_WID corner), hinged at the doorway's reveal. At RotZ=0 the leaf lies CLOSED across the opening;
     the DC swings it to ±180° (fully open, flat in the door-frame plane)."""
     dt = CARGO_DOOR_LEAF_T                     # leaf thickness (X at closed) — single-sourced
-    leaf_len = ov.C_WID / 2 - 3               # half width minus the center meeting gap
+    leaf_len = DOOR_OPENING_W / 2 - 3         # half the doorway minus the center meeting gap
     y0 = 0 if side == "near" else -leaf_len
     return ruby_box(f"Cargo door leaf {side}", -dt / 2, y0, 0,
-                    dt, leaf_len, ov.C_HGT, color=C_STEEL, alpha=0.25)
+                    dt, leaf_len, DOOR_OPENING_H, color=C_STEEL, alpha=0.25)
 
 
 # ── Fan B on the hinge panel (reused from Overview's shared builder) ─────────
@@ -1554,8 +1570,8 @@ def apron_strips_geom():
     Swing DC: SHOWN when closed, ABSENT (hidden) when swung; the strip + B2 + latches travel + hide together."""
     parts = []
     LAT_BAY, LAT_STILE = APRON_LATCH_IN_BAY, APRON_LATCH_IN_STILE   # inboard (drum-bay side) inset; OUTBOARD inset keeps the
-    #                                                    latch off the door-frame END stile (Yd0–50 near /
-    #                                                    Yd2312–2362 far) for screw purchase + access
+    #                                                    latch off the door-frame END stile (DOOR_FRAME_YD0/YD1 +
+    #                                                    its 2in face) for screw purchase + access
     for nm, (y0, y1), out_lo in (("near", _STRIP_NEAR, True), ("far", _STRIP_FAR, False)):
         parts.append(_prism_xz(f"Pull-out apron strip ({nm})",
                      [(APRON_X0, _Z_BODY), (40, APRON_BASE_TOP), (40, _STRIP_TOP), (APRON_X0, _STRIP_TOP)],
@@ -1698,7 +1714,7 @@ def generate_ruby():
     # colliding with the near_leaf()/far_leaf() PANEL builders above.
     door_near = door_leaf_local("near")
     door_far = door_leaf_local("far")
-    cwid = ov.C_WID
+    door_y0, door_y1 = DOOR_REVEAL, C_WID - DOOR_REVEAL      # leaf hinge lines, at the doorway's two reveals
 
     tags_ruby = '\n'.join(
         f'  model.layers.add("{t}") unless model.layers["{t}"]' for t in TAGS)
@@ -1889,13 +1905,13 @@ doors_ents = doors_defn.entities
 near_defn = model.definitions.add("Cargo Door Leaf Near")
 ents = near_defn.entities
 {door_near}
-near_inst = doors_ents.add_instance(near_defn, Geom::Transformation.translation([{DOOR_HINGE_X}.mm, 0, 0]))
+near_inst = doors_ents.add_instance(near_defn, Geom::Transformation.translation([{DOOR_HINGE_X}.mm, {door_y0}.mm, 0]))
 near_inst.name = "Leaf Near"
 
 far_defn = model.definitions.add("Cargo Door Leaf Far")
 ents = far_defn.entities
 {door_far}
-far_inst = doors_ents.add_instance(far_defn, Geom::Transformation.translation([{DOOR_HINGE_X}.mm, {cwid}.mm, 0]))
+far_inst = doors_ents.add_instance(far_defn, Geom::Transformation.translation([{DOOR_HINGE_X}.mm, {door_y1}.mm, 0]))
 far_inst.name = "Leaf Far"
 
 doors_inst = entities.add_instance(doors_defn, Geom::Transformation.new)

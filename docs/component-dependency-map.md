@@ -141,6 +141,8 @@ pull handle (McMaster 1871A65), housing-to-panel neoprene compression strip. Rep
 | Panel width | <!-- BEGIN cdm:C_WID -->2,362<!-- END cdm:C_WID -->mm | `C_WID` |
 | Panel height | <!-- BEGIN cdm:C_HGT -->2,388<!-- END cdm:C_HGT -->mm | `C_HGT` |
 | Panel thickness | 120mm | — (hardcoded in scripts) |
+| Container cargo doorway (assumed, measure) | 2,292 × 2,340mm | `DOOR_OPENING_H`, `DOOR_OPENING_W` |
+| Fixed door frame | 2,332mm wide; header plate Z2,261–2,362.6 | `DOOR_FRAME_*`, `HEADER_PLATE_*`, `DOOR_STILE_ANCHOR_*` |
 
 *Components: 2×2×0.120in steel frame, 1/8" HDPE plastic skins (both faces; 18mm-ply Fan-B mount band), 20mm EPDM compression
 gasket in machined channel + 2× vertical cut seals (Yd180/2287), vertical **Ø89 (3.500in OD × 0.250in wall) pivot

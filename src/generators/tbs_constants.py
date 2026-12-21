@@ -881,6 +881,14 @@ HP_LATCH_FACE_X = BRACE_RHS + HP_LATCH_STANDOFF + HP_LATCH_TAB_T   # 69.8 — ha
 DOOR_FRAME_FACE  = 50.8              # seal-landing face width (mm) — 2 × 1 × 0.120in RHS stock (= the leaf top-rail tube)
 DOOR_FRAME_DEPTH = 25.4              # section depth (mm) — the 1in side of the 2 × 1 × 0.120in RHS
 DOOR_FRAME_T     = 3.05              # wall (mm) — 0.120in stock
+# Container cargo DOORWAY (clear opening between the header, sill and rear corner posts) — ASSUMED, MEASURE ON THE CONTAINER
+# (docs/TODO.md). It is smaller than the interior: published 20ft figures are 2,292 × 2,340 (OIA) and 2,280 × 2,340 (SeaCube).
+DOOR_OPENING_H, DOOR_OPENING_W = 2292, 2340
+DOOR_REVEAL      = (C_WID - DOOR_OPENING_W) / 2      # 11 — corner-post reveal face, inboard of the side-wall line
+DOOR_FRAME_FIT   = 4                                 # shim + sealant gap, stile → corner post, each side
+DOOR_FRAME_YD0   = DOOR_REVEAL + DOOR_FRAME_FIT      # 15 — near stile outer face
+DOOR_FRAME_YD1   = C_WID - DOOR_FRAME_YD0            # 2347 — far stile outer face
+DOOR_FRAME_W     = DOOR_FRAME_YD1 - DOOR_FRAME_YD0   # 2332 — threshold length = header plate length
 # Closed ISO cargo-door LEAF thickness (X) — ~40mm corrugation depth + peripheral tube frame ≈ 60mm.
 # The closed leaf straddles the door plane (X=0), so its INNER face sits +CARGO_DOOR_LEAF_T/2 inboard;
 # that is the surface the swung transport panel must clear (see SWUNG_DOOR_CLEARANCE_MM). Single-sourced
@@ -2497,13 +2505,20 @@ HP_EPDM_T           = 19.05  # perimeter EPDM strip FREE thickness — McMaster 
 HP_EPDM_GAP         = 15     # closed (compressed) EPDM thickness = the frame face → panel exterior face gap, set by the box spacer sleeve (92871A844, 15mm)
 assert 0.15 <= 1 - HP_EPDM_GAP / HP_EPDM_T <= 0.30   # closed-cell light seal: ~15–30% compression (21% here)
 DOOR_FRAME_X0       = -(HP_EPDM_GAP + DOOR_FRAME_DEPTH)   # -40.4 — cargo-door frame exterior face; the perimeter EPDM compresses between the frame's landing face (X−HP_EPDM_GAP) and the panel exterior face (X0)
-# Top seal landing: a 3×1×0.120in RHS welded under the door-frame top rail, its 1in side in X flush with the frame, so the
-# panel's top EPDM strip (Z PANEL_Z_TOP−HP_EPDM_W..PANEL_Z_TOP) compresses on it like the vertical edges (hingepanel Sheets 3/12)
-HP_TOP_LANDING_H    = 76.2   # 3in face (Z)
-HP_TOP_LANDING_Z0   = C_HGT - DOOR_FRAME_FACE - HP_TOP_LANDING_H   # 2261 — landing bottom
-HP_TOP_LANDING_L    = C_WID - 2 * DOOR_FRAME_FACE                 # 2260.4 — between the frame stiles
-HP_TOP_WELD         = 3      # landing → frame-top fillet, continuous both sides (light-tight)
-assert HP_TOP_LANDING_Z0 <= PANEL_Z_TOP - HP_EPDM_W and HP_TOP_LANDING_Z0 >= LT_CAGE_TOP + 20   # covers the strip; clears the drum cage top
+# HEADER PLATE: a ¼ × 4in flat bar across the top of the frame, its seal face in the frame's landing plane (X −HP_EPDM_GAP), so
+# the panel's top EPDM strip compresses on it like the vertical edges. It hangs below the container's door header and bolts to
+# the header's INSIDE face (hingepanel Sheets 3 Detail C, 12 Detail B, 19). As long as the frame is wide, so the frame passes
+# the doorway in one piece and the plate clears corner posts that run further inboard than the header.
+HEADER_PLATE_T      = 6.35     # ¼in
+HEADER_PLATE_H      = 101.6    # 4in
+HEADER_PLATE_Z0     = 2261     # bottom edge = stile top
+HEADER_PLATE_Z1     = HEADER_PLATE_Z0 + HEADER_PLATE_H        # 2362.6
+HEADER_PLATE_X0     = -(HP_EPDM_GAP + HEADER_PLATE_T)         # −21.35 — back face, toward the header
+HEADER_PLATE_BOLT_Z = round((DOOR_OPENING_H + HEADER_PLATE_Z1) / 2)     # 2327 — mid-overlap with the header
+HEADER_PLATE_BOLT_P, HEADER_PLATE_BOLT_N = 300, 8                       # M10×50 pitch and count, centered on the plate
+HEADER_PLATE_BOLT_YDS = tuple(C_WID / 2 + (i - (HEADER_PLATE_BOLT_N - 1) / 2) * HEADER_PLATE_BOLT_P for i in range(HEADER_PLATE_BOLT_N))   # 131 … 2231
+DOOR_FRAME_STILE_L  = HEADER_PLATE_Z0 - DOOR_FRAME_FACE       # 2210.2 — threshold top → plate bottom
+assert HEADER_PLATE_Z0 <= PANEL_Z_TOP - HP_EPDM_W and HEADER_PLATE_Z0 >= LT_CAGE_TOP + 20   # covers the strip; clears the drum cage top
 # Corner-zone skins (hingepanel Sheet 20, 2026-12-16): each corner is skinned both faces in 1/8in HDPE whose edges
 # FLOAT in an Al U-channel bonded to the frame face; one vertical 1×1×1/8in Al angle rib per skin, on the corner's CL,
 # riveted through short vertical slots (one round datum hole at mid-height) so the skin can grow — HDPE moves ~10×
@@ -2594,8 +2609,7 @@ HP_LATCH_CAM_REACH  = 34     # cam reach below the axis (Yd)
 HP_LATCH_CAM_T      = 6      # cam plate thickness (X)
 HP_LATCH_ARM_L      = 44     # L-handle arm length (X), starting 10mm inside the head's outer face
 HP_LATCH_ARM_D      = 12     # L-handle arm Ø
-LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the stiles (mm)
-LT_FRAME_ANCHOR_L     = 50     # M10×50 hex head, class 8.8 zinc (91280A642): length under the head
+LT_FRAME_ANCHOR_L     = 50     # M10×50 hex head, class 8.8 zinc (91280A642): length under the head — header-plate bolts
 LT_FRAME_ANCHOR_D     = 10     # M10 shank
 LT_FRAME_RIVNUT_BULGE = 1.6    # set rivet nut's collapsed bulge behind the wall (drawn)
 LT_FRAME_ANCHOR_HEAD_K = 6.4   # hex head height (91280A642 datasheet)
@@ -2607,6 +2621,23 @@ LT_FRAME_RIVNUT_FL_T  = 0.9    # flange thickness — sits between the frame and
 LT_FRAME_RIVNUT_BODY_D = 13.5  # body Ø = drill Ø
 LT_FRAME_RIVNUT_SET_L = 10.8   # installed length under the flange (3.8–7.9mm grip)
 LT_FRAME_POST_WALL    = 6      # container rear corner-post wall — nominal; MEASURE before drilling (3.8–7.9mm for 95105A207)
+# Stile anchors: M10×75 SIDEWAYS (along Yd) through the 2in depth of each stile into the corner post's reveal face, heads inside
+# the doorway. They hold the stiles against the cam-latch pull; no panel weight comes on them. The rivet nut needs the post
+# to carry on inboard past the bolt line, which no published drawing confirms — MEASURE (Sheet 19 note; docs/TODO.md).
+DOOR_STILE_ANCHOR_ZS  = (300, 900, 1500, 2100)
+DOOR_STILE_ANCHOR_L   = 75                   # 91280A652
+DOOR_STILE_ANCHOR_SHANK = 49                 # plain shank under the head, at most (75 less the 26mm minimum thread, datasheet)
+DOOR_STILE_ANCHOR_X   = DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2                 # −27.7 — stile centerline
+DOOR_STILE_ANCHOR_EDGE = round(1.5 * LT_FRAME_RIVNUT_BODY_D)       # 20 — post steel needed inboard of the bolt line (1.5 × the Ø13.5 hole)
+DOOR_POST_X_MIN = DOOR_STILE_ANCHOR_X + DOOR_STILE_ANCHOR_EDGE               # −7.7 — the post's inboard edge must reach at least here
+DOOR_POST_X_MAX = 0                                                          # … and stop at the fixed boxes' exterior wall
+DOOR_HEADER_X_MAX = HEADER_PLATE_X0 - LT_FRAME_RIVNUT_FL_T                   # −22.25 — the header's inside face must stop here or further out
+LATCH_PULL_N = 1000            # cam-latch pull, each — ASSUMED (hand-turned latch; no rating published for the 1619A74)
+assert LT_FRAME_WASHER_T + DOOR_FRAME_FACE + DOOR_FRAME_FIT + LT_FRAME_RIVNUT_SET_L + 5 <= DOOR_STILE_ANCHOR_L     # through the set nut
+assert DOOR_STILE_ANCHOR_SHANK < LT_FRAME_WASHER_T + DOOR_FRAME_FACE + DOOR_FRAME_FIT - LT_FRAME_RIVNUT_FL_T        # the plain shank stops short of the nut's thread
+assert LT_FRAME_WASHER_T + HEADER_PLATE_T + LT_FRAME_RIVNUT_FL_T + LT_FRAME_RIVNUT_SET_L + 5 <= LT_FRAME_ANCHOR_L
+assert HEADER_PLATE_BOLT_Z - LT_FRAME_WASHER_OD / 2 >= PANEL_Z_TOP + 10                      # heads clear the leaf top, closed and swinging
+assert min(HEADER_PLATE_Z1 - HEADER_PLATE_BOLT_Z, HEADER_PLATE_BOLT_Z - DOOR_OPENING_H) >= 1.5 * LT_FRAME_ANCHOR_D
 # Pivot-post ROOF bracket (hingepanel Sheet 18 Detail F): a cap bolted down onto the open end of the post + an upstanding ear
 # bolted to the container's top side rail through blind M10 rivet nuts. Bolted, not welded, to the post: the hub, bearing and
 # collar go on over the post top, and the post stands up under the ceiling without the bracket. The rail reaches 45mm short of
@@ -2647,10 +2678,14 @@ HP_BOX_SLEEVE_OD    = 16     # spacer OD — McMaster 92871A844 18-8 SS M8 space
 HP_BOX_SLEEVE_L     = HP_EPDM_GAP   # = the compressed-EPDM gap (frame face → panel exterior face); the sleeve is the compression stop
 HP_BOX_NUT_H        = 6.5    # M8 square weld nut height — McMaster 93975A740
 HP_BOX_NUT_W        = 14     # M8 square weld nut width
-HP_BOX_BOLT_YD      = DOOR_FRAME_FACE / 2   # 25 — stile CL
-HP_BOX_BOLT_ZS      = tuple(z for z in range(LT_FRAME_ANCHOR_PITCH * 3 // 2, PANEL_Z_TOP, LT_FRAME_ANCHOR_PITCH)
+HP_BOX_BOLT_YD      = DOOR_FRAME_YD0 + DOOR_FRAME_FACE / 2   # 40.4 — stile CL
+HP_BOX_BOLT_P       = 300
+HP_BOX_BOLT_ZS      = tuple(z for z in range(HP_BOX_BOLT_P * 3 // 2, PANEL_Z_TOP, HP_BOX_BOLT_P)
                             if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the anchors + the strike doublers
 assert HP_BOX_BOLT_L >= DOOR_FRAME_DEPTH + HP_BOX_SLEEVE_L + HP_FIXED_BOX_T + HP_BOX_NUT_H
+assert HP_BOX_BOLT_YD + HP_BOX_NUT_W / 2 < C_WID - HP_FAR_BOX_YD0 - HP_FIXED_BOX_T - 5       # weld nuts clear the far box's swing-side web
+assert HP_BOX_BOLT_YD + HP_BOX_SLEEVE_OD / 2 <= DOOR_FRAME_YD0 + HP_EPDM_W                   # sleeves stay inside the EPDM strip
+assert all(abs(z - a) > 50 for z in HP_BOX_BOLT_ZS for a in DOOR_STILE_ANCHOR_ZS)            # box bolts miss the sideways anchors inside the stile
 # Transport-stay PANEL end: a weld-on D-ring (McMaster 3028T31, the IBC-frame ibcf-dring) on the exterior (X0) face of each
 # near bay beam, base horizontal along Yd so the ring folds flat down by gravity; the turnbuckle HOOK end takes it.
 LT_STAY_RING_YD     = 300      # ring base CL (Yd) — inboard along the beam so the folded ring clears the fixed left box

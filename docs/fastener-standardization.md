@@ -43,12 +43,12 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; film guides + walkway half-laps |
 | #8 wood FH | #8×1-1/4 90031A201 | apron battens, Fan-B cleat, pump-to-shirt |
 | #6 rounded | #6×5/8 91070A252 | apron latches, brush holder, pump-switch enclosures |
-| #12 drill | #12×3/4 zinc hex-washer drilling (SKU to source) | front-bar cleats, bonding lug, Fan-A box |
+| #12 drill | #12×3/4 410 SS flanged hex drilling 90822A580 | front-bar cleats, bonding lug, Fan-A box |
 
 Material rule: stainless only for the spray bar and film plane, plus a stainless pack another system shares at no
-extra cost; the tray seam (immersed) stays stainless by owner decision. Zinc SKUs to source: #14×3-1/2 drilling,
-#12×3/4 drilling, 1/4-20×3/4 Type F FH, #14×3/4 pan wood, M6×40 Gr.8.8 hex, M4×8 pan, 1/4-20 hex nut, and the
-6061 M8 compression spacer. The sections below are the earlier decision history.
+extra cost; the tray seam (immersed) stays stainless by owner decision. The self-drilling and thread-cutting screws
+(90822A536, 90822A580, 92485A705) and the M8 compression spacer (92871A844) are stainless because the zinc or
+aluminum equivalent costs more or is not sold in the size. The sections below are the earlier decision history.
 
 ## Target end state
 

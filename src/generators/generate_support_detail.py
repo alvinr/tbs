@@ -341,7 +341,7 @@ def draw_flush_section(ax):
 def draw_pclip(ax):
     """P-clip cross-section, drawn with the clip at RIGHT ANGLES to the board (board shown
     horizontal for the detail): cushioned clip around the Ø21 riser, screwed straight down to
-    the ply with a #14 zinc pan-head wood screw, no washer (pipe restraint only)."""
+    the ply with a #14 zinc rounded-head sheet-metal screw, no washer (pipe restraint only)."""
     ax.set_xlim(-42, 96)
     ax.set_ylim(-60, 46)
     ax.set_aspect("equal")
@@ -368,9 +368,9 @@ def draw_pclip(ax):
     ax.add_patch(Rectangle((tab_x0, bz1), pcx - tab_x0, 2 * CT, facecolor=C_CLIP, edgecolor=C_OUT, lw=0.5, zorder=6))   # double-layer tab ON the board
     footx = hx
 
-    # fastener: #14 × 3/4in PAN-HEAD wood screw, zinc — the 0.242in shank fills the 0.266in tab hole, so no washer; pipe
+    # fastener: #14 × 3/4in ROUNDED-HEAD sheet-metal screw, zinc (90190A313) — the 0.242in shank fills the 0.266in tab hole, so no washer; pipe
     # restraint only (near-zero load), so no captive tee-nut; 3/4in stays inside the 18mm board
-    SCR_D, SCR_HD, SCR_HH, SCR_L = 6.15, 13.5, 4.75, 19.05         # #14: shank 0.242in, pan head 0.532 × 0.187in (ASME B18.6.1 max), 3/4in long
+    SCR_D, SCR_HD, SCR_HH, SCR_L = 6.15, 12.1, 4.3, 19.05         # 90190A313: #14, shank 0.242in, head 0.476 × 0.169in, 3/4in long (datasheet)
     ht = bz1 + 2 * CT
     tipz = ht - SCR_L
     ax.add_patch(Polygon([(footx - SCR_HD / 2, ht), (footx + SCR_HD / 2, ht), (footx + SCR_HD / 2, ht + SCR_HH * 0.6),
@@ -387,7 +387,7 @@ def draw_pclip(ax):
     leader(ax, pcx, pcz, pcx + 30, pcz + 26, "Ø21 riser", fs=6.2, color=C_BROWN, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, pcx + RP + 2, pcz - 4, pcx + 34, pcz - 2, "EPDM cushion", fs=6.2, color=C_CUSH, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, pcx - rb, pcz + 4, pcx - 8, pcz + 30, '1/2" loop clamp\n(3225T27)', fs=6.2, color=C_CLIP, ha="left", va="center", font=FONT, bbox=LBL_BG)
-    leader(ax, footx + 2, bz0 + 8, footx - 28, bz0 - 4, "#14 × 3/4in zinc pan-head wood screw\nin the 0.266in tab hole, no washer\n(pipe restraint only — no tee-nut)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
+    leader(ax, footx + 2, bz0 + 8, footx - 28, bz0 - 4, "#14 × 3/4in zinc rounded-head sheet-metal screw\nin the 0.266in tab hole, no washer\n(pipe restraint only — no tee-nut)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
     ax.text(34, 40, "DETAIL B — P-CLIP, MOUNTED AT RIGHT ANGLES TO THE BOARD", ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
 
@@ -418,10 +418,10 @@ def draw_sheet2():
                      f"{len(board_clips(b))} P-clips" + (f", {nw} routed window{'s' if nw != 1 else ''}" if nw else "")))
     rows += [
         ("L-bracket", f"{n_brk}", f"{fmt_in(LL).removesuffix('in')}×{fmt_in(LL).removesuffix('in')}×{fmt_in(LT)} steel angle, {fmt_mm(LH)} long"),
-        ("Bracket screw", f"{TEK_PER_BRACKET * n_brk}", f"1/4in-20 × 3/4in 82° flat-head thread-cutting (Type F), zinc steel, {TEK_PER_BRACKET} per bracket (SP2)"),
+        ("Bracket screw", f"{TEK_PER_BRACKET * n_brk}", f"1/4in-20 × 3/4in 82° flat-head thread-cutting (Type F), 410 SS, {TEK_PER_BRACKET} per bracket (SP2)"),
         ("Board mount screw", "—", "M6 × 25 ISO 10642 flat-head, 18-8 (film-pack share) + captive M6 pronged tee-nut (SP1, board->bracket)"),
         ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
-        ("P-clip screw", f"{n_clips}", "#14 × 3/4in zinc pan-head wood screw, one per clip (fills the 3225T27 0.266in tab hole — no washer; pipe restraint only — no tee-nut; 3/4in stays inside the 18mm board)"),
+        ("P-clip screw", f"{n_clips}", "#14 × 3/4in zinc rounded-head sheet-metal screw, one per clip (fills the 3225T27 0.266in tab hole — no washer; pipe restraint only — no tee-nut; 3/4in stays inside the 18mm board)"),
     ]
     y = 0.93
     step = 0.86 / len(rows)
@@ -439,7 +439,7 @@ def draw_sheet2():
     ax_nt = fig.add_axes([0.60, 0.14, 0.36, 0.30]); ax_nt.axis("off")
     draw_notes(ax_nt, [
         "NOTES:",
-        f"1. L-brackets screwed to the post inner faces (2× 1/4in-20 zinc flat-head thread-cutting, Type F, SP2: drill #1 (Ø{SP2_PILOT_D}) through leg + post wall, open the leg to F (Ø{SP2_CLEAR_D}) and countersink 82° flush in the {fmt_in(LT)} leg; no weld); the board butts the screw legs; ply back face seats flush with the post wall-side face.",
+        f"1. L-brackets screwed to the post inner faces (2× 1/4in-20 410 SS flat-head thread-cutting, Type F, SP2: drill #1 (Ø{SP2_PILOT_D}) through leg + post wall, open the leg to F (Ø{SP2_CLEAR_D}) and countersink 82° flush in the {fmt_in(LT)} leg; no weld); the board butts the screw legs; ply back face seats flush with the post wall-side face.",
         "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a simple #12 pan-head wood screw with a #12 flat washer over the 0.266in clamp hole.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",

@@ -19,6 +19,7 @@ import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
+from tbs_constants import WS8_D, WS8_L, WS8_HEAD_D
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
@@ -1065,6 +1066,13 @@ SHIRT_CLEAT_H = 120                     # block Z height (mm)
 SHIRT_CLEAT_Z = (380, 920, 1560)        # block Z stations (= the rear-panel bracket heights), on the shirt (z325+), clear of the X3/X4 port runs (z1492+)
 SHIRT_CLEAT_Z_FAR = (380, 920, 1340)    # far edge: the top block drops under the X3 run, clear of the P-03 -> X4 drop down the Yd1241 lane
 SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z) * SHIRT_CLEAT_PLIES   # 2 Yd edges × 3 stations × 2 plies = 12 pieces, cut from one strip
+# RP3: #8 × 1-1/4in wood screws, 2 from the corridor (shirt → block) + 2 from the sealed-end side (rear panel → block, driven on the bench,
+# above and below the bracket). Each bites one ply of the block; the glue line joins the plies. The shirt comes off alone.
+SHIRT_SCREW_N    = 2 * 2 * len(SHIRT_CLEAT_Z) * 2       # 24 — edges × stations × 2 faces × 2 per face
+SHIRT_SCREW_YD   = 30                                   # from the block's frame-side edge (mm)
+SHIRT_SCREW_DZ   = 45                                   # ± from the block's mid-height (mm)
+SHIRT_SCREW_BITE = WS8_L - EQT                          # 13.75 — in the block (mm)
+assert SHIRT_SCREW_BITE < EQT - 2 and SHIRT_SCREW_DZ - WS8_HEAD_D / 2 > 60 / 2 + 5 and min(SHIRT_CLEAT_W - SHIRT_SCREW_YD, SHIRT_CLEAT_H / 2 - SHIRT_SCREW_DZ) >= 2 * WS8_D, "RP3: tip in one ply / clear of the 60mm bracket / edge distance"
 
 # ── #29 pump-flex run supports — two 18mm ply boards on the corridor SIDE walls ──────────────
 # Each board fills the WINDOW between the front and rear side-posts (X FRONT_X+S..BACK_X), recessed

@@ -1692,13 +1692,13 @@ def sheet6():
     axA.add_patch(Rectangle((fx0, pt), fl, ft, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))              # foot plate ON the sub-plate
     # Post 50x50 (sub-plate top to grate bottom) — cut shorter by the plate thickness
     axA.add_patch(Rectangle((legx - post / 2, post_z0), post, grate_bot - post_z0, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))
-    leader(axA, legx - post / 2, grate_bot * 0.55, legx - 120, grate_bot * 1.25,
+    leader(axA, legx - post / 2, grate_bot * 0.55, legx - 70, grate_bot * 1.25,
            f"2×2×0.120 STEEL\nSHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {_WW['WW7']}",
            color=C_OUT, fs=5.5, ha="center", va="center", arrow_style="-|>", font=FONT)
     # Cantilever arm (Z75-115) reaching to the grate inner edge (X470)
     axA.add_patch(Rectangle((arm_x0, arm_z0), std_reach - arm_x0, grate_bot - arm_z0,
                             fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=7))
-    leader(axA, 245, arm_z0 + 20, 220, arm_z0 + 75,
+    leader(axA, 245, arm_z0 + 20, 230, arm_z0 + 75,
            f"CANTILEVER ARM {LEG_TUBE}\n(top Z{fmt_num(grate_bot)}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {_WW['WW6']}",
            color=C_OUT, fs=5.5, ha="center", va="bottom", arrow_style="-|>", font=FONT)
     # Grate (sits on the arm/post tops)
@@ -1732,7 +1732,7 @@ def sheet6():
            f"WF4b M12×{FLOOR_BOLT_L} into the plate's tapped hole;\n{fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} RELIEF in the ply under each",
            color=C_OUT, fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
     # Load arrow at the arm tip
-    axA.annotate("", xy=(std_reach - 6, grate_bot + 4), xytext=(std_reach - 6, grate_bot + 30),
+    axA.annotate("", xy=(std_reach - 6, grate_top + 4), xytext=(std_reach - 6, grate_top + 30),
                  arrowprops=dict(arrowstyle="-|>", color="#208020", lw=2.0))
     # Key vertical dims
     draw_dim_v(axA, 95, 0, grate_bot, f"{fmt_mm(grate_bot)}", fs=6, right=False, font=FONT)

@@ -16,12 +16,10 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 **Side batch — spray-bar review fixes (2026-12-16, rides the same cascade)**
 - [ ] Jet wet footprint: coverage counts one pitch per jet, but a 90° cone from the 18mm orifice wets only ~36mm — confirm the 110B's real pattern at the bench (stripes between jets?)
-- [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Open — system 2 pile-2 decisions (2026-12-19)**
 
-- [ ] hingepanel-sheet2.png needs regenerating after the draw_legend fix (rides the next hingepanel regen).
-- [ ] Overview flags 3 model label tips off their part (NEAR WALKWAY, NEAR LIFT-OUT, FAR WALKWAY — nearest part is the optical cone): check those label anchors. (The clash report is back on construction, 2026-12-20.)
+- [ ] Overview label-tip check (NEAR WALKWAY / NEAR LIFT-OUT / FAR WALKWAY): a checker false positive — the decks are named groups built from unnamed pieces with no faces of their own; check_interference's label collector now bounds such parts (code done 2026-12-20). Confirm 0 at the next overview re-send.
 
 - [ ] Confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall (the end-wall D-ring plates sit there). (3028T31 off-axis pull — corridor 60°, side-gap 37° — accepted 2026-12-20: even at half the 2,000 lb rating the tie-down SF stays ≈1.9.)
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
@@ -33,13 +31,14 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] PUMP_H_LO / PUMP_H_HI (1370–2270) are stale against the 3D pump column (ACC-01 base Z355 → P-03 ~Z1950); they still feed line-of-sight, weight-analysis and assembly-fab, and the dependency map §1.10 'Height range 900–1,400mm' row is stale too. Derive them from the 3D column.
 - [ ] src/models/archive/generate_right_cantilever_study.py still reads k.EQPANEL_Z_HI (retired) — fails if run.
 - [ ] Container corrugation depth — DEFERRED until the container is bought (varies by manufacturer); the far-left bolts assume 30mm (at 25mm the bolt grip shortens; recheck the M12×75 length then).
-- [~] Skate roll reaction (~33 N·m per bottom corner, the load 121mm inboard of the rail) → OPTION A chosen 2026-12-20: offset rollers (keeper to the web side, load roller toward the toe) as steel cam followers, eccentric keeper set to zero gap, bottom lip stays as the inboard stop — design + cam-follower spec in progress.
+- [ ] Skate guides: quote the guide-bracket + lip fab. At assembly: open any 98089A344 shim whose ID won't pass the Ø12 pin (12.2mm drill), and check its 18mm OD doesn't rub the 6001 seal (turn to Ø16 if it does).
+- [ ] Bottom-lip contact if the roll couple reverses (transport shock) is 438 MPa vs ~461 MPa yield onset (margin 1.05) — watch for lip marking after the first transport.
 - [ ] Run check_film_plane_motion.py on the live model after the skate option-A re-send.
-- [ ] Optional single-sourcing: SAFE_XS safelight X positions (3D only, sheets repeat them); FP lift-out dowel offset 9mm (F2, F9 View D, 3D x + 9); alternate pinholes Ø1.5 / Ø3.0 constants. Electrical model comment '(D, G)' → (D, F) at its next re-send.
+- [ ] Optional single-sourcing: SAFE_XS safelight X positions (3D only, sheets repeat them); FP lift-out dowel offset 9mm (F2, F9 View D, 3D x + 9); alternate pinholes Ø1.5 / Ø3.0 constants.
 
 **Open — sourcing follow-ups**
 - [ ] Tray pickup may draw air: the Boshart foot valve stands upright (Ø32 × 85.6mm, 50.8mm screen from ~Z5), but once the tray drains the water stands only to the gutter floor (~Z7.9) and the 6.4mm well — most of the screen is in air at the end of every drain. Pre-existing (the old well was ~1mm). Decide: a low-profile bottom-draw pickup (strainer plate in the well) vs accepting P-04 losing prime at the end of the drain. Current part: tray-foot-valve, US Plastic Corp 20155 (Boshart 17FVSS-050), $23.77 — owner looking for an alternative (2026-12-20). Waterra SS-13 checked 2026-12-20 — rejected (0.5 gpm inertial-pump valve, threads into 3/8 × 1/2in tubing, no strainer). P-04 is a self-priming diaphragm pump with integral checks, so the pickup needs only a ≥3.5 GPM low-profile strainer at the well floor, no foot valve.
-- [ ] Gutter wheel bridge: the 3D sets its top on tray_floor_z (leg 7.1–7.5mm), Sheet 11 Detail B draws 7.0mm clear (= the offset) — sub-mm; align the 3D to tray_sheet_z at the next tray re-send.
+- [ ] Gutter wheel bridge 3D now sits on tray_sheet_z (leg = the 7.0mm offset, as Sheet 11) — code done 2026-12-20, lands with the next water/overview re-send.
 - [ ] Tray pan sheet — OUTSTANDING (Metal Supermarkets site down, 2026-12-20): quote 3 × 304 16 ga 2B 72 × 120in sheets (est. $350–490 each; confirm a 72in-wide 16 ga 304 sheet is stocked) and the fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900).
 - [ ] Spray beam arch: bench-accept at receipt — on its two carriage stations, dry, manifold fitted, mid-span rise 1.5 ±1mm to a string line (check_spray_sweep.py margins assume the +1 limit).
 

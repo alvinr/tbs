@@ -1,14 +1,14 @@
-routing-sources-sha: d6ad349433f1
+routing-sources-sha: a5112959c095
 model=overview  pipes=1898 solids=891  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4578,2265,218)  centerline 0mm < 14mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4578,2265,187)  centerline 0mm < 14mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4578,2265,2214)  centerline 0mm < 14mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4578,2265,2217)  centerline 0mm < 14mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (306,2265,218)  centerline 0mm < 14mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (306,2265,187)  centerline 0mm < 14mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (306,2265,2214)  centerline 0mm < 14mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (306,2265,2217)  centerline 0mm < 14mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4573,2265,198)  centerline 10mm < 16mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
@@ -18,20 +18,17 @@ pipe-on-pipe crossings=12
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (311,2265,2279)  centerline 10mm < 16mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (298,2265,184)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (298,2265,187)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (298,2265,2214)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (298,2265,2217)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4586,2265,184)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4586,2265,187)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4586,2265,2214)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4586,2265,2217)  centerline 16mm < 18mm
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0
-label tips off their part=3
-  LABEL NEAR WALKWAY                    tip (2400,150,140) 2575mm off it — nearest: Optical Cone
-  LABEL NEAR LIFT-OUT                   tip (710,150,140) 1256mm off it — nearest: Optical Cone
-  LABEL FAR WALKWAY                     tip (2400,2212,140) 2347mm off it — nearest: Optical Cone
+label tips off their part=0
 pipes through an electrical part=0
 parts inside a walkway cantilever=0
 film-plane parts in a walkway over the focus travel=0

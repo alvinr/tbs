@@ -47,7 +47,8 @@ from tbs_constants import C_HGT, FP_RAIL_ZC_TOP, FP_RAIL_WEB, XSLIDE_UHMW_T, XSL
 from tbs_constants import LT_HANDLE_STILE_L  # handle stile cut
 from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L, WHITE_LED_RUN_M, WHITE_LIGHT_W, WHITE_LIGHT_LM, WHITE_LIGHT_LUX  # Circuit F white runs
 from tbs_constants import IBC_CJ_SLEEVE_L  # CJ crush sleeve cut
-from tbs_constants import CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_AXLE_END, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, FP_LIP_YD0, FP_LIP_YD1, FP_LIP_SCREW_L, FP_LIP_SCREW_END, FP_LIP_SCREW_PITCH, FP_LIP_SPACER_CLR, FP_RAIL_WALL_T, SKATE_LIP_CLR, lip_pieces, lip_screw_yds  # film-plane skate plate, J1, rail lip
+from tbs_constants import SKATE_ROLLER_SP, SKATE_KEEPER_W, SKATE_KEEPER_CLR, FP_RACK_STOP_ZC, FP_GUIDE_PLAY_SET, FP_GUIDE_C0, FP_GUIDE_PIN_L, FP_GUIDE_ARM_W, FP_GUIDE_ARM_T, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP  # skate guide rollers
+from tbs_constants import CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_AXLE_END, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, FP_LIP_YD0, FP_LIP_YD1, FP_LIP_SCREW_L, FP_LIP_SCREW_END, FP_LIP_SCREW_PITCH, FP_LIP_SPACER_CLR, FP_RAIL_WALL_T, lip_pieces, lip_screw_yds  # film-plane skate plate, J1, rail lip
 from tbs_constants import (PROC_TRAY_PANEL_W, PROC_TRAY_BLANK_W_END, PROC_TRAY_BLANK_D, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SEAM_BOLT_N, PROC_TRAY_SEAM_LAP, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_SHEET_T, PROC_TRAY_GUTTER_SLOPE)  # tray pan
 from tbs_constants import LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_LSTUB_BOLT_N, LT_LSTUB_PCD, LT_STUB_BOT_L, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO, LT_STUB_BAR_D, LT_STUB_FILLET_R, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_STUB_FLANGE_BOLT_N, LT_STUB_FLANGE_BOLT_D, LT_DRUM_HEIGHT  # drum hub
 from tbs_constants import LT_HOUSING_RING_R, LT_HOUSING_RING_N, LT_HOUSING_RING_ARC, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_SEG_L  # housing rivet ring
@@ -1206,11 +1207,12 @@ PARTS: list[Part] = [
          url="https://www.mcmaster.com/8576K232/",
          spec="Load rollers — 2 per skate × 4 = 8, cut 20mm wide from one 1 ft 1-1/4\" OD (Ø31.75 ≈ Ø32) Delrin rod (8576K232, same stock as the spray skate), each drilled Ø10 bore to spin on the axle pin. Gravity-seated on the U-channel bottom flange.",
          datasheet="eng-specs/8576K232_Black Delrin® Acetal Resin Rod.PDF"),
-    Part("fp-skate-keeper", "3/4\" OD acetal keeper rollers — Delrin rod (cut ×8)", "bearings-motion",
-         "film", 1, "4 ft rod", 14.60, 14.60, "McMaster-Carr", part_no="8497K273",
-         url="https://www.mcmaster.com/8497K273/",
-         spec="Keeper rollers — 2 per skate × 4 = 8, cut 12mm wide (SKATE_KEEPER_W) from a 3/4\" OD (Ø19.05 ≈ Ø20) Delrin rod (8497K273, 4 ft — min stock, ample spare), each drilled Ø10 bore; captive under the U-channel top flange. $14.60/4ft firm.",
-         datasheet="eng-specs/8497K273_Acetal Rod.PDF"),
+    Part("fp-skate-keeper", "1⅛\" OD black Delrin keeper rollers — acetal rod, 1 ft (cut ×8)", "bearings-motion",
+         "film", 1, "1 ft rod", 9.81, 9.81, "McMaster-Carr", "Online Metals", part_no="8576K22", url="https://www.mcmaster.com/8576K22/",
+         datasheet="eng-specs/8576K221_Black Delrin® Acetal Resin Rod.pdf",
+         spec=f"Keeper rollers — 2 per skate × 4 = 8, cut {SKATE_KEEPER_W}mm wide from 1⅛in (Ø28.6, +0.005/−0in) black Delrin (acetal) rod — same family as the 8576K232 load-roller stock — each drilled Ø10 bore; captive {SKATE_KEEPER_CLR:.1f}mm under the U-channel top flange. "
+              "8 × 12 + kerfs ≈ 115 of 305mm. The keepers carry no static load (the guide rollers take the roll couple; the top guide is the uplift stop). "
+              "1⅛in (was ¾in 8497K273, retired 2026-12-20) so the keeper row sits low enough that its axle and spacer clear the top rail lip. McMaster 8576K22 $9.81/ft (checked 2026-12-20)."),
     Part("fp-skate-axle", "Ø10mm 304 SS rod, −0.036/0 (h9), 1½ ft — skate axles (fab: tapped M6 one end, DIN 471 groove the other)", "fasteners-hardware",
          "film", 2, "1.5 ft rod", 26.28, 26.28, "McMaster-Carr", part_no="1272T41", url="https://www.mcmaster.com/1272T41/",
          spec=f"16 axles: rod 1 → 8× load (SKATE_AXLE_LEN 44mm), rod 2 → 8× keeper (SKATE_KEEPER_AXLE_LEN 40mm), ~2mm kerf each, both < 457mm. Cold-worked 304, Rockwell B80, ASTM A276. FAB (lathe): face, drill + tap M6×1 × 10mm deep on the plate end, cut the Ø9.6 × 1.1 DIN 471 groove {SKATE_AXLE_END:g}mm from the free end (Sheet F3; the end length takes up the ¼in plate so both axles cut to whole mm). 2× 1½ ft ($52.56) beats one 3 ft ($57.35).", dims="Ø10 × 457mm ×2",
@@ -1225,7 +1227,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/90154A238_External Retaining Ring.pdf"),
     Part("fp-axle-washer", "M10 small-OD washer (DIN 433 class), 316 SS, Ø10.5 × Ø18 × 1.6mm — under the axle circlip", "fasteners-hardware",
          "film", 16, "ea", 7.77 / 16, 7.77 / 16, "McMaster-Carr", part_no="98690A115", url="https://www.mcmaster.com/98690A115/",
-         spec="Ø18 OD (not the Ø20 general-purpose) so the keeper axle's washer stays inside the Ø19.05 keeper roller and clear of the top flange. $7.77/50.",
+         spec="Ø18 OD (not the Ø20 general-purpose) so the washer stays inside the roller faces and clear of the top flange. $7.77/50.",
          datasheet="eng-specs/98690A115_316 Stainless Steel Undersized Washer.pdf"),
     Part("fp-axle-spacer", "Acetal tube 5/8in OD × 3/8in ID, 2 ft — axle spacer sleeves (16, lathe: bore Ø10.1, turn OD Ø14)", "fasteners-hardware",
          "film", 1, "2 ft tube", 8.76, 8.76, "McMaster-Carr", part_no="1808T192", url="https://www.mcmaster.com/1808T192/",
@@ -1238,7 +1240,7 @@ PARTS: list[Part] = [
               "0.250 ±0.012in × 3.500 ±0.034in × 36 +1/−0in, flatness 0.004in/in (datasheet). $39.09 (checked 2026-12-20)."),
     Part("fp-carriage-plate", "Skate carriage plate (×4) — fab (cut, rip, drill)", "steel-structural",
          "film", 4, "ea", 24, 49, "Local fab",
-         spec=f"One carriage plate per corner — carries the 4 rollers on their axles; the cross-slide stack bolts to it (J1). The only fab piece of the skate. FIRM DESIGN (Sheet F3 View B): {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}mm cut from ¼in ({CARRIAGE_PLATE_T}mm) 6061-T6 (min 171 tall for the keeper-axle edge distance; 173 so its bottom clears the left walkway grating over the whole focus travel, the lowest J1 M8 keeping a 12mm edge). Hole pattern: 4× Ø6.6 axle-screw holes (csk outer face) on a 40(Yd)×38(Z) grid + 3× Ø9 J1 (one column, csk rail-side face) + the M4 seat-screw taps; all holes ≥2×Ø from the edges. STOCK (imperial, 2026-12-20; was a 6mm metric plate, never sourced): 6061-T6511 rectangular bar ¼ × 3½in (6.35 × 88.9mm), 3 ft — 4 × {CARRIAGE_PLATE_H}mm + kerf ≈ 700 of 914mm; trim the width to {CARRIAGE_PLATE_W}mm. McMaster 'Multipurpose 6061 Aluminum' rectangular bar, ¼in thick × 3½in wide × 3 ft, ±0.010in thickness, T6511 — SKU TO CONFIRM (8975K-series; not queryable here); alternates Metal Supermarkets / Online Metals cut-to-size. ~$25–40 of bar inside this line's band. Est. cost — firm at fab quote."),
+         spec=f"One carriage plate per corner — carries the 4 rollers on their axles; the cross-slide stack bolts to it (J1). The only fab piece of the skate. FIRM DESIGN (Sheet F3 View B): {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}mm cut from ¼in ({CARRIAGE_PLATE_T}mm) 6061-T6 (its bottom clears the left walkway grating over the whole focus travel, the lowest J1 M8 keeping a 12mm edge). Hole pattern: 4× Ø6.6 axle-screw holes (csk outer face) on a {SKATE_ROLLER_SP}(Yd)×38(Z) grid + 3× Ø9 J1 (one column, csk rail-side face) + 2× Ø5.5 guide-bracket holes on the plate centre + the M4 seat-screw taps; all holes ≥2×Ø from the edges. STOCK (imperial, 2026-12-20; was a 6mm metric plate, never sourced): 6061-T6511 rectangular bar ¼ × 3½in (6.35 × 88.9mm), 3 ft — 4 × {CARRIAGE_PLATE_H}mm + kerf ≈ 700 of 914mm; trim the width to {CARRIAGE_PLATE_W}mm. McMaster 'Multipurpose 6061 Aluminum' rectangular bar, ¼in thick × 3½in wide × 3 ft, ±0.010in thickness, T6511 — SKU TO CONFIRM (8975K-series; not queryable here); alternates Metal Supermarkets / Online Metals cut-to-size. ~$25–40 of bar inside this line's band. Est. cost — firm at fab quote."),
     Part("fp-cross-slide", "304 flat-bar Z (tilt) + X (swing) cross-slides + UHMW pad + gib", "steel-structural",
          "film", 4, "set", 79, 129, "Metal Supermarkets", "McMaster-Carr",
          spec="One 2-axis cross-slide stack per corner — 304 flat-bar Z (tilt) + X (swing) slides (gib + pad stock now fp-gib-stock / fp-pad-stock). MOUNT DEEP: the 38.1mm bar dimension runs in the gravity/load direction, NOT flat (Sheet E10 load case at W/2 per bottom corner — deep SF≈4.7, 2.4 at 2×; flat SF 0.8 — fails even statically (fp_corner_load)). FLAT-BAR STOCK: 304 SS ¼\"×1½\" (6.35×38.1mm); 8 pieces (4× 530mm Z-tilt + 4× 390mm X-swing, XSLIDE_*_BAR_LEN) ≈ 3.68m cut length; each way carries M6 set-screw end stops (2 green, 1 purple) → order 2× 8ft lengths (sized to the corner travel inside the rail-depth combined tilt+swing limit, 2026-12-12). 304 (not 316) — the cyanotype wash has no chloride, so 316's pitting resistance is unused; 304 is adequate in the splash zone. FLAT BAR FIRM: Metal Supermarkets ¼×1½×8ft 304 $134.73 (2026-08-01); 2× 8ft = $269.46 = ~$67/set of bar. UHMW pad + brass-tip gib + cut/assemble fab still est — the $316–516 range brackets bar + those adds; get a fab quote to firm the balance. The X + Z carriages are separate lines (fp-xz-carriage-stock / -fab). The Z carriage is a C (T-slot): 3mm lips hook 5mm behind the green bar edges (F5)."),
@@ -1252,7 +1254,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/92605A127_Stainless Steel Flat-Tip Set Screw.pdf"),
     Part("fp-pad-stock", "UHMW strip ⅛in × 6in × 1 ft, adhesive-ready (etched one side) — cross-slide pads", "plastics-sheet",
          "film", 1, "1 ft strip", 11.44, 11.44, "McMaster-Carr", part_no="4196A14", url="https://www.mcmaster.com/4196A14/",
-         spec="8 X pads 60 × 38.1 + 4 Z pads 54 × 38.1 (Sheet F4 D/E) + 4 rack-back stop faces 53.9 × 31.75 (F2 Detail S) + the TR brake pad Ø18 (F3 View C) from one 152 × 305mm strip. Etched face bonds to the part.",
+         spec="8 X pads 60 × 38.1 + 4 Z pads 54 × 38.1 (Sheet F4 D/E) + 4 rack-back stop faces 53.9 × 22 (F2 Detail S) + the TR brake pad Ø18 (F3 View C) from one 152 × 305mm strip. Etched face bonds to the part.",
          datasheet="eng-specs/4196A14_Slippery UHMW Polyethylene Strip.pdf"),
     Part("fp-j1-spacer", "6061 aluminum bar ¾ × 1in, 2 ft — J1 spacers (4 × 148mm, plain)", "aluminum",
          "film", 1, "2 ft bar", 24.32, 24.32, "McMaster-Carr", part_no="8975K14", url="https://www.mcmaster.com/8975K14/",
@@ -1273,10 +1275,12 @@ PARTS: list[Part] = [
          "film", 2, "ea", 15, 30, "Local fab",
          spec=f"Fab, est. — quote pending. From fp-liftout-angle: cut 2 × {FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]}mm, trim the horizontal leg to {FP_LIFT_L_W}mm and the vertical leg to {FP_LIFT_L_UP}mm, "
               "drill 2× Ø6.6 for the stub screws (countersunk in the stub's flange, not the bracket) + 1× Ø6.6 for the far thumb screw, deburr (F10 A–C). With them: tap M6 in each removable's bottom flange (thumb) and drill + countersink the stub flanges."),
-    Part("fp-rack-stop", "6061 aluminum flat bar ¼ × 1¼in, 1 ft (McMaster 8975K597) — rack-back stop blocks (4 × 53.9mm)", "aluminum",
-         "film", 1, "1 ft bar", 5.65, 5.65, "McMaster-Carr", "Metal Supermarkets", part_no="8975K597", url="https://www.mcmaster.com/8975K597/", datasheet="eng-specs/8975K775_Multipurpose 6061 Aluminum Bar.pdf",
-         spec=f"$5.65 (checked 2026-12-19; the 8975K775 sheet is the family drawing, 0.250 × 1.250 × 12in). 6061-T6 flat bar ¼ × 1¼in (6.35 × 31.75mm), 1 ft. 4 blocks × {FP_RACK_STOP_L:g}mm + kerf (≈220 of 305mm), one per rail far end (Sheet F2 Detail S). "
-              f"UHMW face from fp-pad-stock; 2× fp-rack-stop-screw each."),
+    Part("fp-rack-stop", "6061 aluminum flat bar ¼ × 1in, 1 ft (McMaster 8975K596) — rack-back stop blocks (4 × 53.9mm, trimmed to 22mm)", "aluminum",
+         "film", 1, "1 ft bar", 5.19, 5.19, "McMaster-Carr", "Metal Supermarkets", part_no="8975K596", url="https://www.mcmaster.com/8975K596/",
+         datasheet="eng-specs/8975K768_Multipurpose 6061 Aluminum Bar.pdf", modeled_const="FP_RACK_STOP_T",
+         spec=f"$5.19 (checked 2026-12-20; the 8975K768 sheet is the family drawing). 4 blocks × {FP_RACK_STOP_L:g}mm + kerf (≈220 of 305mm), "
+              f"each trimmed to {FP_RACK_STOP_H:g}mm tall and set {FP_RACK_STOP_ZC:.1f}mm above the web centreline so the 60mm-pitch load rollers pass beneath and the far-left M12 heads stay above (Sheet F2 Detail S). "
+              f"Replaces the ¼ × 1¼in 8975K597 (2026-12-20, skate guide rollers). UHMW face from fp-pad-stock; 2× fp-rack-stop-screw each."),
     Part("fp-rack-stop-fab", "Rack-back stops — cut 4, drill/tap, bond UHMW, match-drill the webs (Sheet F2 Detail S)", "fabrication-labor",
          "film", 4, "ea", 8, 15, "Local fab",
          spec=f"Fab, est. — quote pending. Cut + square the block, 2× M4×0.7 tapped {FP_RACK_STOP_SCREW_DEPTH}mm deep in the web end at ±{FP_RACK_STOP_SCREW_DZ}mm, bond a {FP_RACK_STOP_L:g} × {FP_RACK_STOP_H:g} × {XSLIDE_UHMW_T:g}mm UHMW face; "
@@ -1364,21 +1368,49 @@ PARTS: list[Part] = [
          spec=f"12 of 25 (3 per corner): from the carriage plate's rail side, head flush in its 90° csk, into the 6061 J1 spacer tapped M8 {FP_J1_TAP_DEPTH}mm deep. "
               f"{FP_J1_SCREW_L}mm (was 12) gives {FP_J1_SCREW_ENGAGE:g}mm of thread in the aluminum (≥1.5d) through the ¼in plate; the 12mm left only ~0.7d. "
               "McMaster 92125A284: head Ø16 × 4.4mm, 5mm hex (datasheet). $19.42/25 (checked 2026-12-20)."),
-    Part("fp-rail-lip-bar", "6061-T6 aluminum square bar ¼ × ¼in, 8 ft — rail lips (one stick per rail)", "aluminum",
-         "film", 4, "8 ft bar", 12.12, 12.12, "McMaster-Carr", "Metal Supermarkets", part_no="9008K76", url="https://www.mcmaster.com/9008K76/",
+    Part("fp-rail-lip-bar", "6061-T6 aluminum square bar ¼ × ¼in, 8 ft — rail lips (one stick per lip, 2 lips per rail)", "aluminum",
+         "film", 8, "8 ft bar", 12.12, 12.12, "McMaster-Carr", "Metal Supermarkets", part_no="9008K76", url="https://www.mcmaster.com/9008K76/",
          datasheet="eng-specs/9008K101_Multipurpose 6061 Aluminum Bar.pdf",
-         spec=f"The plain 795M51 channel has no lip, so nothing inside it faces back toward the web: a ¼in square bar screwed along each rail's bottom flange at the toe is the skate's inboard (X) stop "
-              f"(F2 Detail L, E5 Section A-A). Pieces: BR, TR {FP_LIP_YD1 - FP_LIP_YD0}mm each; BL, TL removable {lip_pieces(True)[0][1] - lip_pieces(True)[0][0]}mm + stub {lip_pieces(True)[1][1] - lip_pieces(True)[1][0]}mm "
-              f"— one 8 ft (2,438mm) stick per rail. Load roller face → lip {SKATE_LIP_CLR:.2f}mm. McMaster 9008K76 multipurpose 6061 square bar ¼in (+0.012/−0.008in), 96in +0.125/−0 (datasheet). $12.12 per 8 ft (checked 2026-12-20)."),
-    Part("fp-rail-lip-screw", f"M3×0.5 × {FP_LIP_SCREW_L} flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail lip → bottom flange, 100-pack", "fasteners-hardware",
+         spec=f"Two lips per rail — one on the bottom flange at the toe, one hanging under the top flange — the faces the skate's guide rollers bear on (with the web) to react the roll couple both ways "
+              f"(F2 Detail L, E5 Sections A-A/B-B). Pieces per lip: BR, TR {FP_LIP_YD1 - FP_LIP_YD0}mm; BL, TL removable {lip_pieces(True)[0][1] - lip_pieces(True)[0][0]}mm + stub {lip_pieces(True)[1][1] - lip_pieces(True)[1][0]}mm "
+              f"— one 8 ft (2,438mm) stick per lip, 8 sticks (4 bought 2026-12-20 for the bottom lips; 4 more for the top lips). McMaster 9008K76 multipurpose 6061 square bar ¼in (+0.012/−0.008in), 96in +0.125/−0 (datasheet). $12.12 per 8 ft (checked 2026-12-20)."),
+    Part("fp-rail-lip-screw", f"M3×0.5 × {FP_LIP_SCREW_L} flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail lips → flanges, 100-pack", "fasteners-hardware",
          "film", 1, "pk", 8.77, 8.77, "McMaster-Carr", "Bolt Depot", part_no="92125A130", url="https://www.mcmaster.com/92125A130/",
          datasheet="eng-specs/92125A130_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf",
-         spec=f"{2 * sum(len(lip_screw_yds(a, b)) for left in (False, True) for a, b in lip_pieces(left))} of 100 (top + bottom rail each side): "
-              f"up through the bottom flange (Ø3.4, 90° csk Ø6.5 on the underside, head flush) into the lip bar tapped M3 thru; {FP_LIP_SCREW_END}mm from each piece end, ≤{FP_LIP_SCREW_PITCH}mm apart. "
+         spec=f"{4 * sum(len(lip_screw_yds(a, b)) for left in (False, True) for a, b in lip_pieces(left))} of 100 (2 lips × top + bottom rail each side): "
+              f"through each flange from its outer face (Ø3.4, 90° csk Ø6.5, head flush — up from below on the bottom lips, down from the top on the top lips) into the lip bar tapped M3 thru, the tip inside the bar; {FP_LIP_SCREW_END}mm from each piece end, ≤{FP_LIP_SCREW_PITCH}mm apart. "
               f"{FP_LIP_SCREW_L - FP_RAIL_WALL_T:.1f}mm of thread in the bar. Loctite 222. McMaster 92125A130 $8.77/100 (checked 2026-12-20)."),
-    Part("fp-rail-lip-fab", "Rail lips — cut 6, drill + countersink the flanges, match-drill + tap the bars (Sheet F2 Detail L)", "fabrication-labor",
-         "film", 6, "ea", 8, 15, "Local fab",
-         spec="Fab, est. — or by owner. Cut the 6 pieces, clamp each on its flange at the toe, drill Ø2.5 through flange + bar together, open the flange to Ø3.4 + csk Ø6.5 from below, tap the bar M3 thru, deburr, screw on."),
+    Part("fp-rail-lip-fab", "Rail lips — cut 12, match-drill at assembly with the guides fitted, countersink, tap (Sheet F2 Detail L)", "fabrication-labor",
+         "film", 12, "ea", 8, 15, "Local fab",
+         spec=f"Fab, est. — or by owner. Cut the 12 pieces. With the skate on its rail and both guide rollers fitted, clamp each lip against its guide over a feeler (guide play {FP_GUIDE_PLAY_SET[0]:g}–{FP_GUIDE_PLAY_SET[1]:g}mm), "
+              "drill Ø2.5 through flange + bar together, open the flange to Ø3.4 + csk Ø6.5 on its outer face, tap the bar M3 thru, deburr, screw on; move the skate along and repeat."),
+    Part("fp-guide-bearing", "Ball bearing 6001-2RS, 12mm bore × 28mm OD × 8mm wide, double sealed, 440C stainless (McMaster 4648K202) — skate guide rollers", "bearings-motion",
+         "film", 10, "ea", 32.90, 32.90, "McMaster-Carr", "VXB / Boca Bearing", part_no="4648K202", url="https://www.mcmaster.com/4648K202/",
+         datasheet="eng-specs/4648K202_440C Stainless Steel Ball Bearing for Food and Beverage.pdf", modeled_const="FP_GUIDE_OD/FP_GUIDE_ID/FP_GUIDE_W", dims="Ø12 −0.008 × Ø28 −0.009 × 8 −0.005",
+         spec=f"2 per skate (8) + 2 spare. Vertical axis, inside the channel between the web and a lip — they carry the roll couple (≈600 N each; static rating C0 ≈ {0.8 * FP_GUIDE_C0 / 1000:.1f} kN in 440C, fp_corner_load C5). "
+              "Bore 12.000 −0.008, OD 28.000 −0.009, width 8.000 −0.005mm (datasheet; no load rating on it — C0 is the generic 6001 figure ×0.8 for 440C). $32.90 each (checked 2026-12-20)."),
+    Part("fp-guide-pin-rod", "304 stainless rod Ø12mm, 1 ft (McMaster 1272T43) — guide-roller pins (8 × 20.5mm)", "fasteners-hardware",
+         "film", 1, "1 ft rod", 31.95, 31.95, "McMaster-Carr", "Online Metals", part_no="1272T43", url="https://www.mcmaster.com/1272T43/",
+         datasheet="eng-specs/1272T431_Multipurpose 304 Stainless Steel Rod.pdf", modeled_const="FP_GUIDE_PIN_D/FP_GUIDE_PIN_L",
+         spec=f"8 pins {FP_GUIDE_PIN_L:g}mm long. Ø12.000 / −0.043 (h9) — too loose to press, so each pin is BONDED into its arm bore (Ø12.00 +0.02/+0.05, Loctite 638) and the guide's inner ring bonded on it (Loctite 641). $31.95 (checked 2026-12-20)."),
+    Part("fp-guide-shim", "18-8 stainless shim washer 12mm ID × 18mm OD × 0.5mm, 25-pack — under each guide's inner ring", "fasteners-hardware",
+         "film", 1, "pk", 8.58, 8.58, "McMaster-Carr", "Bolt Depot", part_no="98089A344", url="https://www.mcmaster.com/98089A344/",
+         spec="8 of 25: between the bracket arm and the guide's inner ring, so the outer ring and seals run clear of the arm. 0.5 ±0.064mm thick, ID 12 ±0.3mm, OD 18 ±0.05mm (catalog). "
+              "An ID at the low end will not pass the Ø12 pin — open it with a 12.2mm drill at assembly. The 18mm OD reaches past the 6001 inner-ring land (~16.7mm): check at assembly that the shim face does not rub the seal; if it does, turn the OD to 16mm. $8.58/25 (checked 2026-12-20)."),
+    Part("fp-guide-bracket-bar", "6061 aluminum square bar 2 × 2in, 1 ft (McMaster 9008K53) — skate guide brackets (4 × 16mm slices)", "aluminum",
+         "film", 1, "1 ft bar", 55.83, 55.83, "McMaster-Carr", "Metal Supermarkets", part_no="9008K53", url="https://www.mcmaster.com/9008K53/",
+         datasheet="eng-specs/9008K531_Multipurpose 6061 Aluminum Bar.pdf", modeled_const="FP_GUIDE_ARM_W/FP_GUIDE_ARM_T",
+         spec=f"4 C brackets, each a {FP_GUIDE_ARM_W}mm slice milled to the Sheet F3 Detail G profile (two {FP_GUIDE_ARM_T}mm arms off a ¼in spine). $55.83 (checked 2026-12-20)."),
+    Part("fp-guide-bracket-fab", "Skate guide brackets — mill 4 C profiles, bore the pin holes, bond pins + guides (Sheet F3 Detail G)", "fabrication-labor",
+         "film", 4, "ea", 25, 50, "Local fab",
+         spec="Fab, est. — quote pending. Mill the C from the slice, bore 2× Ø12.00 +0.02/+0.05 pin holes square to the spine, drill + csk 2× Ø5.5 in the spine; bond the pins in (Loctite 638), then each 6001-2RS inner ring on its pin over the shim (Loctite 641)."),
+    Part("fp-guide-screw", f"M5×0.8 × {FP_GUIDE_SCREW_L} flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A216) — guide bracket → plate → J1 spacer, 50-pack", "fasteners-hardware",
+         "film", 1, "pk", 12.71, 12.71, "McMaster-Carr", "Bolt Depot", part_no="92125A216", url="https://www.mcmaster.com/92125A216/",
+         datasheet="eng-specs/92125A216_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf", modeled_const="FP_GUIDE_SCREW_L",
+         spec=f"8 of 50 (2 per skate): through the bracket spine (csk Ø10.4, head Ø10 × 2.8mm flush) and the carriage plate into the J1 spacer, tapped M5 {FP_GUIDE_SCREW_TAP}mm deep (F4 View F). $12.71/50 (checked 2026-12-20)."),
+    Part("fp-retaining-compound", "Loctite retaining compounds 641 (medium) + 638 (high strength), 10 mL each", "adhesives-finishes",
+         "film", 2, "bottle", 15, 25, "McMaster-Carr", "Grainger",
+         spec="641 bonds each guide roller's inner ring on its Ø12 pin (removable with heat); 638 bonds the h9 pins into the bracket arms (slip fit, Sheet F3 Detail G). SKU TO SOURCE; est."),
     Part("corner-l-plate", "Corner gusset 304 SS (clevis mount) — ¼in flat L-plate", "steel-structural",
          "film", 4, "ea", 25, 40, "Metal Supermarkets", "Online Metals", dims='¼in 304 plate, L-gusset ~152×152mm (4in arms)',
          spec='LASER/WATERJET-CUT ¼" 304 SS FLAT L-GUSSET (two 100mm arms, 150mm overall) — the frame-corner ↔ clevis mount, lying FLAT on the film-frame back and bolting to BOTH frame members (both legs coplanar in the frame plane). Supersedes the stock 4×4×¼ bent ANGLE (2026-10-21): the angle\'s second leg fouled the cross-slide/carriage packaging, so the mount is a FLAT plate in the frame plane. Carries the concentrated corner load in STEEL, not aluminum; stainless for the cyanotype splash zone + galvanic match to the stainless clevis. NOT expendable (the perimeter angle stays expendable 6061). Cut J5 (2× M6 to the frame, per member) + J4 (the clevis mount). MATERIAL est: a ~152×152 blank of ¼" 304 plate ≈ 0.25 ft² (MetalsDepot ¼" 304 ≈ $30/ft² → ~$8/pc) + 2D laser/waterjet cut — re-quote the cut at purchase (fab deferred).'),

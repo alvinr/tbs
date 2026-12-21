@@ -222,6 +222,64 @@ def j2_weld(P_N):
     return sig, WELD_ALLOW / sig, lever
 
 
+E_STEEL, NU_STEEL = 200_000.0, 0.30   # bearing steel (MPa)
+E_6061, NU_6061, SY_6061 = 69_000.0, 0.33, 276.0
+E_STAR = 1.0 / ((1 - NU_STEEL ** 2) / E_STEEL + (1 - NU_6061 ** 2) / E_6061)   # 57.3 GPa — Johnson line contact, steel on 6061
+P_YIELD_LINE = 1.67 * SY_6061   # MPa — line-contact onset of yield in the 6061 (Tresca, max shear 0.30·p0 at depth)
+GUIDE_C0_440C = 0.8 * c.FP_GUIDE_C0   # N — 440C stainless 6001-2RS static rating
+M5_PROOF_N = 14.2 * 450.0             # N — M5 A2-70 proof load (stress area × proof stress)
+SKATE_BRAKE_N = c.FP_TR_BRAKE_FORCE   # N — the rail-brake pinch the load rollers react when locked
+GUIDE_C0_AXIAL = 0.5 * GUIDE_C0_440C  # N — deep-groove ball bearing static axial capacity ≈ 0.5·C0
+UPLIFT_G_NET = 1.0                    # uplift case: a 2 g downward transport shock nets −1 g, lifting the bottom corner's full W/2
+
+
+def line_contact(F, R, L):
+    """Johnson line contact, cylinder (radius R) on a flat, length L: (p0 MPa, half-width b mm, approach δ mm).
+    p0 = √(F·E*/(π·R·L)); b = √(4·F·R/(π·L·E*)); δ ≈ 2F/(π·L·E*)·(ln(4R/b) − 0.5)."""
+    p0 = math.sqrt(F * E_STAR / (math.pi * R * L))
+    b = math.sqrt(4 * F * R / (math.pi * L * E_STAR))
+    return p0, b, 2 * F / (math.pi * L * E_STAR) * (math.log(4 * R / b) - 0.5)
+
+
+def skate_guide_check(P_N=None):
+    """C5 — the skate's ROLL COUPLE (the bottom corner's W/2 acting at the rod-end joint, inboard of the rail) reacted by
+    the two vertical-axis guide rollers as a horizontal couple. Asserts every margin; returns the figures the sheets
+    and the report quote."""
+    if P_N is None:
+        P_N = moving_mass_kg() * G / 2.0
+    off = c.FP_FRAME_X_L + c.FP_UJ_INSET - c.RAIL_X_L
+    M = P_N * off                                         # N·mm
+    F = M / c.FP_GUIDE_ARM                                # N per guide
+    R = c.FP_GUIDE_OD / 2
+    p_web, b_web, d_web = line_contact(F, R, c.FP_GUIDE_L_WEB)
+    p_lip, _, _ = line_contact(F, R, c.FP_GUIDE_L_LIP)
+    p_rev, _, _ = line_contact(F, R, c.FP_GUIDE_L_LIP_BOT)
+    lever = c.FP_GUIDE_SHIM_T + c.FP_GUIDE_W / 2          # pin root → guide centre
+    m_pin = F * lever
+    sig_pin = 32 * m_pin / (math.pi * c.FP_GUIDE_PIN_D ** 3)
+    arm_l = (c.FP_CARRIAGE_INSET - c.CARRIAGE_PLATE_T / 2 - c.FP_GUIDE_SPINE_T) - c.FP_GUIDE_X   # spine face → pin axis
+    i_arm = c.FP_GUIDE_ARM_W * c.FP_GUIDE_ARM_T ** 3 / 12
+    sig_arm = 6 * m_pin / (c.FP_GUIDE_ARM_W * c.FP_GUIDE_ARM_T ** 2)
+    tilt = m_pin * arm_l / (E_6061 * i_arm) + F * lever ** 2 / (2 * E_304 * math.pi * c.FP_GUIDE_PIN_D ** 4 / 64)
+    lift = tilt * c.FP_GUIDE_L_WEB
+    spine_z0 = c.FP_GUIDE_Z_BOT + c.FP_GUIDE_W / 2 + c.FP_GUIDE_SHIM_T            # spine bottom = bottom-arm underside
+    screw_t = F * (c.FP_GUIDE_Z_TOP - spine_z0) / (max(c.FP_GUIDE_SCREW_Z) - spine_z0)   # top screw, spine pivoting on its bottom edge
+    axle_m = (P_N / 2 + SKATE_BRAKE_N / 2) * (c.FP_CARRIAGE_INSET - c.CARRIAGE_PLATE_T / 2)   # load axle, brake locked
+    uplift = P_N * UPLIFT_G_NET                           # N — the top guide's outer ring is the first uplift stop
+    sig_axle = 32 * axle_m / (math.pi * c.SKATE_AXLE_OD ** 3)
+    r = dict(M_Nm=M / 1000, off=off, F=F, p_web=p_web, p_lip=p_lip, p_rev=p_rev, sf_web=P_YIELD_LINE / p_web,
+             sf_lip=P_YIELD_LINE / p_lip, sf_rev=P_YIELD_LINE / p_rev, sf_c0=GUIDE_C0_440C / F, sig_pin=sig_pin,
+             sf_pin=SY_304 / sig_pin, sig_arm=sig_arm, sf_arm=SY_6061 / sig_arm, tilt_deg=math.degrees(tilt), lift=lift,
+             approach=d_web, screw_t=screw_t, sf_screw=M5_PROOF_N / screw_t, sig_axle=sig_axle, sf_axle=SY_304 / sig_axle,
+             uplift=uplift, sf_uplift=GUIDE_C0_AXIAL / uplift)
+    assert r["sf_web"] >= 1.2 and r["sf_lip"] >= 1.2, f"guide contact on 6061 over the yield-onset margin: {r}"
+    assert r["sf_c0"] >= 2.5 and r["sf_pin"] >= 3 and r["sf_arm"] >= 3 and r["sf_screw"] >= 2, f"guide parts margin: {r}"
+    assert lift < d_web, f"guide pin tilt edge-loads the roller: lift {lift:.4f} ≥ approach {d_web:.4f} mm"
+    assert r["sf_axle"] >= 1.8, f"skate axle bending: {r}"
+    assert r["sf_uplift"] >= 2, f"top guide as the uplift stop: axial {uplift:.0f} N vs {GUIDE_C0_AXIAL:.0f} N"
+    return r
+
+
 def main():
     m = moving_mass_kg()
     W = m * G
@@ -257,6 +315,16 @@ def main():
     for label, Pmult in (("nominal", 1.0), ("+2× dynamic", 2.0)):
         sig, sf, lever = j2_weld(P * Pmult)
         print(f"\nC4 — J2 WELD ({c.J2_FILLET}mm fillet all round, lever {lever:.0f}mm) {label}: σ={sig:.0f} MPa  SF={sf:.1f}")
+
+    g = skate_guide_check(P)
+    print(f"\nC5 — SKATE ROLL COUPLE → GUIDE ROLLERS: {g['M_Nm']:.1f} N·m ({g['off']:.0f}mm inboard) over a {c.FP_GUIDE_ARM:.1f}mm arm = {g['F']:.0f} N per guide")
+    print(f"  Johnson line contact on 6061 (E* {E_STAR / 1000:.1f} GPa, onset {P_YIELD_LINE:.0f} MPa): web {g['p_web']:.0f} MPa (SF {g['sf_web']:.2f}), "
+          f"top lip {g['p_lip']:.0f} (SF {g['sf_lip']:.2f}), bottom lip if the couple reverses {g['p_rev']:.0f} (SF {g['sf_rev']:.2f})")
+    print(f"  6001-2RS 440C C0 SF {g['sf_c0']:.1f}; pin σ {g['sig_pin']:.0f} MPa (SF {g['sf_pin']:.0f}); arm σ {g['sig_arm']:.0f} MPa; "
+          f"tilt {g['tilt_deg']:.3f}° → edge lift {g['lift']:.4f} < approach {g['approach']:.4f} mm; M5 tension {g['screw_t']:.0f} N (SF {g['sf_screw']:.1f}); "
+          f"load axle σ {g['sig_axle']:.0f} MPa with the brake locked (SF {g['sf_axle']:.1f})")
+    print(f"  UPLIFT: the top guide ({c.FP_GUIDE_TOP_GAP:g}mm under the top flange, keepers {c.SKATE_KEEPER_CLR:.1f}mm) is the first stop — "
+          f"{g['uplift']:.0f} N (2 g shock) on its outer ring vs ≈{GUIDE_C0_AXIAL:.0f} N static axial capacity (SF {g['sf_uplift']:.1f})")
 
     print("\nRendering review sheet:")
     render_png()

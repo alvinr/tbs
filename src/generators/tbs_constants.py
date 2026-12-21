@@ -285,21 +285,22 @@ UJOINT_STUB_OD = 9.53  # 3/8" 304 stub-shaft OD (mm) — matches bore (parts.py 
 UJOINT_BOOT_OD  = 32.54  # integral-boot center OD (mm) = 1-9/32"
 # Acetal skate rollers on Ø10 304 axles (parts.py fp-skate-*):
 SKATE_ROLLER_OD = 31.75  # load roller OD (mm) = 1-1/4" Delrin (rides the U-channel bottom flange)
-SKATE_KEEPER_OD = 19.05  # keeper roller OD (mm) = 3/4" Delrin (captive under the top flange)
+SKATE_KEEPER_OD = 28.575 # keeper roller OD (mm) = 1⅛" Delrin (captive under the top flange) — big enough that the keeper row sits low and its axle + spacer clear the top lip by more than the keeper's lift (2026-12-20; was ¾")
 SKATE_ROLLER_W  = 20     # roller width (mm, cut)
 SKATE_AXLE_OD   = 10     # axle OD (mm) — Ø10 304 shaft, M6 tapped one end, DIN 471 circlip groove the other (F3)
 SKATE_KEEPER_W  = 12     # keeper roller width (mm, cut)
 SKATE_AXLE_WASHER_T = 1.6   # DIN 433 M10 washer under the circlip (mm)
 SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
 SKATE_AXLE_END_MIN  = 1.0   # least shaft left beyond the circlip groove (mm); SKATE_AXLE_END (below) tops it up to a whole-mm axle
-SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage plate (mm)
+SKATE_ROLLER_SP = 60     # load/keeper roller pitch along the rail (Yd) on the carriage plate (mm) — 60 (was 40, 2026-12-20) so the Ø28 guide roller fits between the load rollers
 # Skate carriage plate — ¼in 6061-T6 bar (imperial stock); the MOVING part the 4-wheel skate + Z-slide + rail brake mount to
 # (Sheet F3 View B). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance (CARRIAGE_PLATE_H).
-CARRIAGE_PLATE_W  = 80   # plate width along Yd (mm)
-CARRIAGE_PLATE_H  = 173  # plate height along Z (mm) — min 171 (keeper-axle edge); 173 so its bottom (Z142) clears the left walkway grating (top Z140) over the whole focus travel, the lowest J1 M8 keeping a 12mm (1.5d) edge (2026-12-14; was 185)
+CARRIAGE_PLATE_W  = 88   # plate width along Yd (mm) — the axle holes at ±SKATE_ROLLER_SP/2 keep ≥2×Ø6.6 to the edges; cut from the 3½in (88.9) bar
+CARRIAGE_PLATE_H  = 170  # plate height along Z (mm) — its bottom (Z145) clears the left walkway grating (top Z140) over the whole focus travel, the lowest J1 M8 keeping a 12mm (1.5d) edge (2026-12-20; was 173)
 CARRIAGE_PLATE_T  = 6.35 # plate thickness (mm) = ¼in 6061-T6 (2026-12-20; was 6mm metric, never sourced)
-CARRIAGE_AXLE_ROW_SP = 38  # Z gap between the load-axle row and the keeper-axle row (mm)
-CARRIAGE_PLATE_KEEPER_EDGE = 24  # keeper-axle row → plate TOP edge (mm, Sheet F3 View B), >2×Ø10. The plate's
+SKATE_KEEPER_GAP = 2.4    # keeper roller → top-flange underside, the lift before it engages (mm)
+CARRIAGE_AXLE_ROW_SP = round((FP_RAIL_WEB / 2 - FP_RAIL_WALL_T - SKATE_KEEPER_GAP - SKATE_KEEPER_OD / 2) - (-FP_RAIL_WEB / 2 + FP_RAIL_WALL_T + SKATE_ROLLER_OD / 2), 1)   # 33.3 — Z gap between the load-axle and keeper-axle rows (mm)
+CARRIAGE_PLATE_KEEPER_EDGE = 29  # keeper-axle row → plate TOP edge (mm, Sheet F3 View B), >2×Ø10 — 29 keeps the plate bottom 5mm over the walkway grating with the lower keeper row. The plate's
 # Skate axle lengths (mm): plate rail-side face → past the circlip on the free end (the axle butts the plate; the M6
 # flat-head through the plate clamps it, head flush in the outer face). Load roller centred on the rail, keeper too.
 # The shaft end past the groove takes up the plate's fractional thickness so both axles cut to whole mm.
@@ -372,35 +373,75 @@ FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): throu
 # RACK-BACK HARD STOP (2026-12-15) — one per rail at the far end: a 6061 block across the channel (web inner face → past the
 # carriage plate) with a bonded UHMW face; the carriage plate's far edge bears on it at FP_Y, so FP_Y is the repeatable
 # focus datum. Sits on the web centreline between the far-left flange's M12 nuts (zc ± 30) and inside the channel opening.
-FP_SKATE_YC         = 33       # skate (roller-pair) centre past the corner's backing-side Y `ty` (mm)
-FP_RACK_STOP_T      = 6.35     # block thickness along Yd = ¼ × 1¼in 6061 flat bar (mm)
-FP_RACK_STOP_H      = 31.75    # block height (Z), centred on the web centreline (mm)
+FP_SKATE_YC         = 29       # skate (roller-pair + guide) centre past the corner's backing-side Y `ty` (mm) — with the 88mm plate it keeps the plate's far edge, so the rack-stop datum, at FP_Y
+FP_RACK_STOP_T      = 6.35     # block thickness along Yd = ¼ × 1in 6061 flat bar (mm)
+FP_RACK_STOP_H      = 13       # block height (Z), trimmed from the 1in bar; placed by FP_RACK_STOP_ZC between the load rollers' and keepers' reach at FP_Y
 FP_RACK_STOP_OVER   = 2        # block end past the carriage plate's inboard face (mm)
-FP_RACK_STOP_SCREW_DZ = 8      # 2× M4 flat-heads through the web into the block end, at ± this about the web centreline (mm)
+FP_RACK_STOP_SCREW_DZ = 3.5    # 2× M4 flat-heads through the web into the block end, at ± this about the block centre (mm)
 FP_RACK_STOP_SCREW_DEPTH = 10  # M4 tapped depth in the block end (mm)
 FP_RACK_STOP_SCREW_L = 10      # rack-stop M4 flat-head length (92125A190): 6.7mm thread past the 3.3mm web, 3.3mm short of the tapped depth (mm)
 FP_RACK_STOP_YD = FP_Y + FP_SKATE_YC + CARRIAGE_PLATE_W / 2                    # 2335 — UHMW stop face Yd (= carriage-plate far edge at FP_Y)
 FP_RACK_STOP_L  = FP_RAIL_FLANGE / 2 - FP_RAIL_WEB_T + FP_CARRIAGE_INSET + CARRIAGE_PLATE_T / 2 + FP_RACK_STOP_OVER   # 53.9 — block length along X (mm)
-# RAIL LIP (2026-12-20) — the purchased 795M51 channel has plain flanges, so nothing inside it faces back toward the web:
-# without a stop the skate can walk inboard off the bottom flange. A ¼in square 6061 bar screwed along each rail's
-# bottom flange at the toe (outer face flush with the toe) is that stop; M3 flat-heads up from below, flush in the
-# flange underside so the rail still sits flat on its seats and brackets (Sheet F2 Detail L, Sheet E5 Section A-A).
+# RAIL LIPS + GUIDE ROLLERS (2026-12-20) — the skate's roll couple (the corner load acts ~121mm inboard of the rail) is
+# reacted as a HORIZONTAL couple by two vertical-axis guide rollers inside the channel, at the skate centre between the
+# load rollers: one just above the bottom flange, one just under the top flange. Each runs between the web and a ¼in
+# square 6061 LIP bar at that flange's toe (bottom lip on the bottom flange, top lip hanging under the top flange), so the
+# couple is held both ways with only the guide play. Lips: M3 flat-heads through the flange into the bar, heads flush on
+# the flange's outer face (Sheet F2 Detail L), match-drilled at assembly with the guides in place to set the play.
 FP_LIP_BAR        = 6.35   # lip bar section (mm) = ¼in square 6061-T6
 FP_LIP_X_IN       = FP_RAIL_FLANGE / 2 - FP_LIP_BAR   # 12.65 — lip inner face, inboard of the rail centre (mm)
-SKATE_LIP_CLR     = FP_LIP_X_IN - SKATE_ROLLER_W / 2  # 2.65 — load roller face → lip (the inboard X play)
-FP_LIP_SCREW_L    = 10     # M3 flat-head length incl. the head (mm): 4.9mm of thread in the bar
+SKATE_LIP_CLR     = FP_LIP_X_IN - SKATE_ROLLER_W / 2  # 2.65 — load roller face → bottom lip
+FP_LIP_SCREW_L    = 10     # M3 flat-head length incl. the head (mm): 4.9mm of thread in the bar, the tip inside it
 FP_LIP_SCREW_PITCH = 300   # max screw pitch along the lip (mm)
 FP_LIP_SCREW_END  = 25     # first / last screw from a lip end (mm)
 FP_LIP_JOINT_GAP  = 1      # left rails: each lip piece stops this short of the removable/stub cut (mm)
-FP_LIP_YD0 = math.floor(FP_Y_MIN + FP_SKATE_YC - SKATE_ROLLER_SP / 2 - SKATE_ROLLER_OD / 2) - 5   # 92 — 5mm past the rollers' nearest reach
-FP_LIP_YD1 = math.ceil(FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2 + SKATE_ROLLER_OD / 2) + 5        # 2336 — 5mm past their farthest reach (under the rack stop)
-FP_LIP_SPACER_CLR = SKATE_ROLLER_OD / 2 - 7 - FP_LIP_BAR   # 2.5 — Ø14 load-axle spacer (fp-axle-spacer) over the lip top
+FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W = 28, 12, 8   # guide roller = 6001-2RS ball bearing, vertical axis (mm)
+FP_GUIDE_EDGE_R   = 0.3    # outer-ring edge chamfer (6001 r_s min) — taken off the contact length (mm)
+FP_GUIDE_C0       = 2360   # 6001 static load rating C0 (N, catalogue chrome steel; 440C ≈ 0.8×)
+FP_GUIDE_BOT_GAP  = 2      # bottom guide above the bottom flange (mm)
+FP_GUIDE_TOP_GAP  = 0.5    # top guide below the top flange (mm) — the flange keeps a lifted outer ring captive
+FP_GUIDE_SHIM_T   = 0.5    # 98089A344 18-8 shim (12 × 18 × 0.5) between the arm and the guide's inner ring (mm)
+FP_GUIDE_ARM_T    = 12     # bracket arm thickness (Z) — stiff enough that the pin tilt stays under the contact approach (mm)
+FP_GUIDE_ARM_W    = 16     # bracket width along Yd = the slice of 2 × 2in bar (mm)
+FP_GUIDE_SPINE_T  = 6.35   # bracket spine thickness (X), on the carriage plate's rail-side face (mm)
+FP_GUIDE_PIN_D    = FP_GUIDE_ID
+FP_GUIDE_PIN_L    = FP_GUIDE_ARM_T + FP_GUIDE_SHIM_T + FP_GUIDE_W   # 20.5 — Ø12 h9 304 pin (1272T43), bonded into the arm (Loctite 638), inner ring bonded on it (641) (mm)
+FP_GUIDE_SCREW_L  = 25     # 2× M5 flat-head, spine → through the plate → J1 spacer tapped M5 (mm)
+FP_GUIDE_SCREW_TAP = 15    # M5 tapped depth in the J1 spacer (mm)
+FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D = 5, 5.5, 4.2   # M5 screw · plate clearance hole · tap drill (mm)
+FP_GUIDE_SCREW_Z  = (-5.0, 4.0)   # spine screws, Z from the web centre — between the arms, ≥8mm off the Z-bar M6 taps in the J1 spacer (mm)
+FP_GUIDE_PLAY_SET = (0.1, 0.2)    # guide play set at assembly by match-drilling the lips with the guides in place (mm)
+FP_GUIDE_GAP      = FP_LIP_X_IN - (-FP_RAIL_FLANGE / 2 + FP_RAIL_WEB_T)   # 28.35 — web inner face → lip inner face (mm)
+FP_GUIDE_PLAY_NOM = FP_GUIDE_GAP - FP_GUIDE_OD                            # 0.35 — nominal play before match-drilling (mm)
+FP_GUIDE_X        = -FP_RAIL_FLANGE / 2 + FP_RAIL_WEB_T + FP_GUIDE_OD / 2 + FP_GUIDE_PLAY_NOM / 2   # -1.5 — guide axis, from the rail centre (mm)
+FP_GUIDE_Z_BOT    = -FP_RAIL_WEB / 2 + FP_RAIL_WALL_T + FP_GUIDE_BOT_GAP + FP_GUIDE_W / 2   # -26.9 — bottom guide centre (mm)
+FP_GUIDE_Z_TOP    = FP_RAIL_WEB / 2 - FP_RAIL_WALL_T - FP_GUIDE_TOP_GAP - FP_GUIDE_W / 2    # 28.4 — top guide centre (mm)
+FP_GUIDE_ARM      = FP_GUIDE_Z_TOP - FP_GUIDE_Z_BOT                       # 55.3 — couple arm (mm)
+# contact length on each face = the band the guide shares with that face, less one edge chamfer (mm)
+FP_GUIDE_L_WEB    = FP_GUIDE_W - 2 * FP_GUIDE_EDGE_R                      # 7.4 — on the web (full width)
+FP_GUIDE_L_LIP    = FP_LIP_BAR - FP_GUIDE_TOP_GAP - FP_GUIDE_EDGE_R       # 5.55 — top guide on the top lip
+FP_GUIDE_L_LIP_BOT = FP_LIP_BAR - FP_GUIDE_BOT_GAP - FP_GUIDE_EDGE_R      # 4.05 — bottom guide on the bottom lip (reverse couple)
+_load_c = math.sqrt((SKATE_ROLLER_OD / 2) ** 2 - (FP_GUIDE_Z_BOT + FP_GUIDE_W / 2 - SKATE_LOAD_Z) ** 2)
+FP_GUIDE_ROLLER_CLR = SKATE_ROLLER_SP / 2 - _load_c - FP_GUIDE_OD / 2     # 1.25 — bottom guide ↔ load roller, along Yd (mm)
+assert FP_GUIDE_PLAY_NOM > max(FP_GUIDE_PLAY_SET) and FP_GUIDE_ROLLER_CLR >= 1, "guide rollers: play / fit between the load rollers"
+assert FP_GUIDE_L_LIP > 0.6 * FP_GUIDE_W and FP_GUIDE_L_LIP_BOT > 0.4 * FP_GUIDE_W, "guide rollers: too little bearing on the lips"
+_keep_c = math.sqrt((SKATE_KEEPER_OD / 2) ** 2 - (FP_GUIDE_Z_TOP - FP_GUIDE_W / 2 - SKATE_KEEPER_Z) ** 2)
+FP_GUIDE_KEEPER_CLR = SKATE_ROLLER_SP / 2 - _keep_c - FP_GUIDE_OD / 2     # 4.3 — top guide ↔ keeper roller, along Yd (mm)
+FP_LIP_KEEPER_CLR = (FP_RAIL_WEB / 2 - FP_RAIL_WALL_T - FP_LIP_BAR) - (SKATE_KEEPER_Z + 7)   # 3.3 — Ø14 keeper spacer ↔ top lip (mm)
+assert FP_GUIDE_KEEPER_CLR >= 2, "top guide roller fouls the keepers"
+assert FP_LIP_KEEPER_CLR > SKATE_KEEPER_CLR, "keeper spacer would reach the top lip before the keeper reaches the flange"
+# UPLIFT: the top guide sits FP_GUIDE_TOP_GAP under the top flange, less than the keeper gap, so on uplift the guide's outer ring
+# is the FIRST stop (its axial capacity is checked in fp_corner_load C5); the keepers are the backstop.
+assert FP_GUIDE_TOP_GAP < SKATE_KEEPER_CLR
+# lips run over the guides' travel (the guide sits at the skate centre), 5mm past each end
+FP_LIP_YD0 = math.floor(FP_Y_MIN + FP_SKATE_YC - FP_GUIDE_OD / 2) - 5    # 110
+FP_LIP_YD1 = math.ceil(FP_Y + FP_SKATE_YC + FP_GUIDE_OD / 2) + 5         # 2310
+FP_LIP_SPACER_CLR = SKATE_ROLLER_OD / 2 - 7 - FP_LIP_BAR   # 2.5 — Ø14 load-axle spacer (fp-axle-spacer) over the bottom lip's top
 assert SKATE_LIP_CLR > 0 and FP_LIP_SPACER_CLR > 1 and FP_LIP_SCREW_L - FP_RAIL_WALL_T < FP_LIP_BAR, "rail lip: roller / spacer / screw fit"
-assert FP_LIP_BAR < FP_RAIL_WEB / 2 - FP_RACK_STOP_H / 2 - FP_RAIL_WALL_T, "rail lip runs under the rack-back stop"
 
 
 def lip_pieces(left):
-    """(Yd0, Yd1) of each lip bar on a rail — the left rails split at the removable/stub cut."""
+    """(Yd0, Yd1) of each lip bar on a rail (top and bottom lips alike) — the left rails split at the removable/stub cut."""
     if not left:
         return [(FP_LIP_YD0, FP_LIP_YD1)]
     return [(FP_LIP_YD0, LEFT_CUT_YD - FP_LIP_JOINT_GAP), (LEFT_CUT_YD + FP_LIP_JOINT_GAP, FP_LIP_YD1)]
@@ -430,7 +471,8 @@ FP_J1_SCREW_L          = 20           # J1 M8 flat-head length incl. the head (m
 FP_J1_TAP_DEPTH        = 16           # J1 M8 tapped depth from the spacer's back face (mm)
 FP_J1_SCREW_ENGAGE     = FP_J1_SCREW_L - CARRIAGE_PLATE_T   # 13.65 thread in the spacer
 assert 1.5 * 8 <= FP_J1_SCREW_ENGAGE < FP_J1_TAP_DEPTH < FP_J1_SPACER_T, "J1 M8: ≥1.5d thread in 6061, blind in the spacer"
-FP_J1_COL_X            = 35           # J1 column (= the green bar centreline) from the carriage plate's frame-side edge (mm) — sets the whole Y stack of the cross-slides
+FP_ZBAR_YD             = 28           # green-bar centreline (= the J1 column) past the corner's backing-side Y `ty` (mm) — sets the whole Y stack of the cross-slides
+FP_J1_COL_X            = FP_ZBAR_YD - FP_SKATE_YC + CARRIAGE_PLATE_W / 2   # 43 — J1 column from the carriage plate's frame-side edge (mm)
 FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
@@ -1836,6 +1878,24 @@ IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # corridor model + the plate schedule, NOT these 150-wide / 4-bolt values).
 FP_RAIL_END_FLANGE_T     = 12    # rail end-flange plate thickness (mm): the BR rail end flanges on the combined corner plates + the far-left flange the left stub butts
 FP_FARLEFT_BOLT_L        = 75    # far-left flange → far-wall through-bolt length, M12×75 (parts.py bolt-m12x75); head + washer inside, washer + split + nut outside
+# Rack-back stop block (¼in thick, FP_RACK_STOP_H tall): at FP_Y the far load roller and far keeper both reach past the stop
+# face (it is the plate's far edge), so the block sits in the band between them — the load roller passes beneath, the keeper
+# above — centred so both keep the same clearance; its top stays well under the far-left flange's inside M12 heads.
+def _reach(z, zc, r):
+    """Yd reach of a roller (axis X, centre height zc, radius r) at height z, past its station."""
+    return math.sqrt(max(0.0, r * r - (z - zc) ** 2))
+
+
+_RS_ROOM = FP_RACK_STOP_YD - (FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2)   # 14 — far roller station → stop face (mm)
+_rz = [z / 100 for z in range(int(SKATE_LOAD_Z * 100), int(SKATE_KEEPER_Z * 100))]
+FP_RACK_STOP_ZC = max(((z, min(_RS_ROOM - _reach(z - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2),
+                               _RS_ROOM - _reach(z + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2))) for z in _rz),
+                      key=lambda t: t[1])[0]                                       # ≈1 — block centre above the web centre (mm)
+FP_RACK_STOP_ROLLER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2)   # far load roller ↔ block (mm)
+FP_RACK_STOP_KEEPER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2)  # far keeper ↔ block (mm)
+FP_RACK_STOP_HEAD_CLR = (FP_RAIL_WEB / 2 - 8) - M12_HEAD_AF / math.sqrt(3) - (FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2)   # block top ↔ far-left M12 head (worst hex corner) (mm)
+assert min(FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_KEEPER_CLR, FP_RACK_STOP_HEAD_CLR) >= 2.5, "rack-back stop: block too close to a roller or the M12 heads"
+assert FP_RACK_STOP_H / 2 - FP_RACK_STOP_SCREW_DZ - 3.3 / 2 >= 1.2, "rack-back stop: M4 taps too near the block edge"
 FP_CORNER_SEAT_PLATE_W   = 150   # back-plate width along X (mm)
 FP_CORNER_SEAT_PLATE_T   = 8     # back-plate / gusset web thickness (mm)
 FP_CORNER_SEAT_PROJ = 110   # horizontal seat projection into container (mm)

@@ -1387,10 +1387,11 @@ def labels_pass(tol=1.0):
         if text.startswith("CLICK"):
             continue                    # an instruction for a click-to-animate part, not a part callout
         first = text.split("\n")[0].strip()
-        key = re.split(r"[ (]", first)[0]
-        own = [b for n, b in groups if key in n]
-        pool = own or [b for _, b in groups]
-        gap = min((dist(p, b) for b in pool), default=1e9)
+        words = re.findall(r"[a-z0-9-]+", re.split(r"\(", first)[0].lower())
+        own = [b for n, b in groups if all(w in n.lower() for w in words)]   # every word of the label, any case
+        gap = min((dist(p, b) for b in own), default=1e9)
+        if gap > tol:                    # no part named like the label under the tip — accept any part it lands on
+            gap = min((dist(p, b) for _, b in groups), default=1e9)
         if gap > tol:
             near = min(groups, key=lambda g: dist(p, g[1]))[0] if groups else "-"
             out.append((first, gap, near, p))

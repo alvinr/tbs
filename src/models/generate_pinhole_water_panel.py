@@ -212,7 +212,7 @@ def processing_tray(alpha=None):
                                             color=draw.C_STEEL, alpha=alpha, n=6))
     # Gutter wheel bridges — top on the floor past the offset, one leg in the gutter against the near rim
     for nm, wx in (("Left", SPRAY_WHEEL_X_L), ("Right", SPRAY_WHEEL_X_R)):
-        bx0, zt = wx - PROC_TRAY_BRIDGE_W / 2, ov.tray_floor_z(wx, yg)
+        bx0, zt = wx - PROC_TRAY_BRIDGE_W / 2, tray_sheet_z(wx, yg + 0.01)   # on the dipped floor edge: leg = the gutter offset
         parts.append(draw.ruby_box(f"Gutter Wheel Bridge {nm} top", bx0, yn + rim_t, zt, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, t,
                                    color=draw.C_STEEL, alpha=alpha))
         parts.append(draw.ruby_box(f"Gutter Wheel Bridge {nm} leg", bx0, yn + rim_t, gz(wx), PROC_TRAY_BRIDGE_W, t, zt - gz(wx),

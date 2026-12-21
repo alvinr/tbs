@@ -31,6 +31,8 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
 from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
+from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
+from tbs_constants import FP_CARRIAGE_INSET, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_ARM, FP_GUIDE_BOT_GAP, FP_GUIDE_TOP_GAP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_PIN_L, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP, FP_GUIDE_SCREW_Z, FP_GUIDE_PLAY_SET, FP_GUIDE_PLAY_NOM, FP_RACK_STOP_ZC
 from tbs_constants import FP_LIP_BAR, FP_LIP_X_IN, SKATE_LIP_CLR, FP_LIP_SCREW_L, FP_LIP_SCREW_PITCH, FP_LIP_SCREW_END, FP_LIP_JOINT_GAP, lip_pieces, lip_screw_yds
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
@@ -81,6 +83,7 @@ from tbs_constants import (FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUM
 from tbs_constants import CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, M12_D, PIVOT_HUB_OD
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_STEEL
 from tbs_constants import C_FP_CARRIAGE as C_CAR, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_UJOINT as C_UJ, C_FP_FRAME as C_FRAME, C_FP_UHMW as C_POLY  # noqa: E402 — same colours as the 3D model
+C_GUIDE = "#B05A00"   # skate guide rollers + their bracket (Sections A-A/B-B, View A, Detail G)
 
 # Carriage travel limits
 D_NEAR = FP_Y_MIN
@@ -993,7 +996,7 @@ def view_a(ax):
     _PLATE_Z0 = FP_RAIL_ZC_BOT + CARRIAGE_PLATE_TOP_Z - CARRIAGE_PLATE_H             # plate bottom edge (true Z, single source w/ the 3D)
     _keeper_z = FP_RAIL_ZC_BOT + SKATE_KEEPER_Z                                      # keeper axle row — under the top flange
     _load_z   = FP_RAIL_ZC_BOT + SKATE_LOAD_Z                                        # load axle row — on the bottom flange
-    _rect(ax, 130, _PLATE_Z0, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, C_CAR, z=5)        # carriage plate (CARRIAGE_PLATE_W × _H, ¼in 6061-T6)
+    _rect(ax, 170 - CARRIAGE_PLATE_W / 2, _PLATE_Z0, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, C_CAR, z=5)   # carriage plate, centred on the skate (Yd 170)
     # ── carriage-plate HOLE PATTERN (located, ≥2×Ø edge distance) ─────────────────
     _ax_yd = (170 - SKATE_ROLLER_SP / 2, 170 + SKATE_ROLLER_SP / 2)                  # ±SKATE_ROLLER_SP/2
     _ax_z = (_load_z, _keeper_z)                                                     # load row / keeper row
@@ -1036,6 +1039,8 @@ def view_a(ax):
         ax.add_patch(plt.Circle((wx, _load_z), SKATE_ROLLER_OD / 2, fc="none", ec=OUT, lw=0.7, ls=(0, (3, 2)), zorder=10))  # load roller
         ax.add_patch(plt.Circle((wx, _keeper_z), SKATE_KEEPER_OD / 2, fc="none", ec=OUT, lw=0.6, ls=(0, (3, 2)), zorder=10))  # keeper
     ax.plot([_rc - _sp / 2, _rc + _sp / 2], [_load_z, _load_z], color=OUT, lw=0.6, dashes=(3, 2), zorder=10)   # axle (ghost)
+    for _gz in (FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP):                                     # guide rollers (vertical axis) between the roller pairs
+        ax.add_patch(plt.Rectangle((_rc - FP_GUIDE_OD / 2, FP_RAIL_ZC_BOT + _gz - FP_GUIDE_W / 2), FP_GUIDE_OD, FP_GUIDE_W, fc="none", ec=C_GUIDE, lw=0.7, ls=(0, (2, 1.5)), zorder=10))
     draw_dim_h(ax, _rc - _sp / 2, _rc + _sp / 2, 356, f"{fmt_mm(SKATE_ROLLER_SP)} roller pitch", fs=5.2, color=DIM, above=True, font=FONT)
     # section A-A cut through the bottom carriage
     ax.plot([170, 170], [232, 250], color=OUT, lw=0.6, zorder=11)
@@ -1053,7 +1058,7 @@ def view_a(ax):
 
     # ── leaders ──
     leader(ax, 60, 270, -30, 370, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 190, 253, 232, 262, f"4-wheel acetal skate — {fmt_dia(SKATE_ROLLER_OD)} LOAD rollers on the bottom flange\n+ {fmt_dia(SKATE_KEEPER_OD)} KEEPER rollers under the top flange (captive)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, 190 + 2, 253, 232, 262, f"4-wheel acetal skate — {fmt_dia(SKATE_ROLLER_OD)} LOAD rollers on the bottom flange\n+ {fmt_dia(SKATE_KEEPER_OD)} KEEPER rollers under the top flange (captive)\n+ 2 GUIDE rollers between them (dashed boxes, F3 Detail G)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 210, 210, 232, 210, "wide carriage plate (red) — hangs from the skate axles", ha="left", fs=5.8, color=C_CAR, font=FONT, bbox=LBL_BG)
     leader(ax, _hy1 + 6, _bb + 23, 232, 440, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along the rail:\nbase on a 304 seat angle, M4 spindle lengthened to the top flange,\nhandle toward the pinhole (end view: Section A-A)",
            ha="left", fs=5.4, color=C_CLAMP, font=FONT, bbox=LBL_BG)
@@ -1130,7 +1135,7 @@ def section_aa(ax, top=False):
     anti-lift capture for transport shock / load reversal — and a screwed-on ¼in square 6061 LIP bar at the bottom
     flange's toe stops the skate walking off in X (the plain channel has nothing facing back toward the web). Ø10 axles cantilever INBOARD to the
     carriage plate only (never cross the web); each is held by an M6 flat-head flush in the plate, washer + circlip on the free end."""
-    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -40, 142); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -54, 142); ax.set_aspect("equal"); ax.axis("off")
     # ── U-channel, web-vertical (outboard web at left; flanges project inboard/right) ──
     T = FP_RAIL_WALL_T
     zl, zk = FP_RAIL_WEB / 2 + SKATE_LOAD_Z, FP_RAIL_WEB / 2 + SKATE_KEEPER_Z      # load / keeper axle rows above the rail bottom
@@ -1143,6 +1148,22 @@ def section_aa(ax, top=False):
     lsx = lx0 + FP_LIP_BAR / 2               # M3 flat-head up from below, head flush in the flange underside
     ax.add_patch(Polygon([(lsx - 3, 0), (lsx + 3, 0), (lsx + 1.5, 1.5), (lsx + 1.5, FP_LIP_SCREW_L), (lsx - 1.5, FP_LIP_SCREW_L), (lsx - 1.5, 1.5)],
                          closed=True, fc=C_PIN, ec=OUT, lw=0.5, zorder=8))
+    tl0 = FP_RAIL_WEB - T - FP_LIP_BAR                                              # TOP lip hangs under the top flange; M3 down from the top
+    _uchan_hatch(ax, lx0, tl0, FP_LIP_BAR, FP_LIP_BAR)
+    ax.add_patch(Polygon([(lsx - 3, FP_RAIL_WEB), (lsx + 3, FP_RAIL_WEB), (lsx + 1.5, FP_RAIL_WEB - 1.5), (lsx + 1.5, FP_RAIL_WEB - FP_LIP_SCREW_L),
+                          (lsx - 1.5, FP_RAIL_WEB - FP_LIP_SCREW_L), (lsx - 1.5, FP_RAIL_WEB - 1.5)], closed=True, fc=C_PIN, ec=OUT, lw=0.5, zorder=8))
+    # GUIDE ROLLERS (6001-2RS, vertical axis) + their C bracket — at the skate centre, between the roller pairs (dashed here)
+    gz_b, gz_t = T + FP_GUIDE_BOT_GAP, FP_RAIL_WEB - T - FP_GUIDE_TOP_GAP - FP_GUIDE_W
+    gx0, gx1 = 5 + 0.3, lx0 - 0.3
+    gxc = (gx0 + gx1) / 2
+    for gz in (gz_b, gz_t):
+        ax.add_patch(Rectangle((gx0, gz), gx1 - gx0, FP_GUIDE_W, fc="#E4E4EA", ec=C_GUIDE, lw=0.9, ls=(0, (3, 1.5)), zorder=11))
+        ax.plot([gxc, gxc], [gz - 2, gz + FP_GUIDE_W + 2], color=C_GUIDE, lw=0.5, ls=(0, (6, 2, 1, 2)), zorder=11)
+    ab0, at1 = gz_b + FP_GUIDE_W + FP_GUIDE_SHIM_T, gz_t - FP_GUIDE_SHIM_T                 # bottom-arm underside / top-arm top
+    A_ = FP_GUIDE_ARM_T
+    PF = 50                                                                          # plate rail-side face (this schematic view)
+    ax.add_patch(Polygon([(PF, ab0), (gxc - 8, ab0), (gxc - 8, ab0 + A_), (PF - 4, ab0 + A_), (PF - 4, at1 - A_), (gxc - 8, at1 - A_), (gxc - 8, at1), (PF, at1)],
+                         closed=True, fc="none", ec=C_GUIDE, lw=0.9, ls=(0, (3, 1.5)), zorder=11))
     # ── Ø32 acetal LOAD roller, gravity-seated on the bottom flange (edge-on: axis = X, in-plane). WIDE
     #    FACE: nearly spans the flat running surface (web → lip = 34mm), ~4mm clearance to web + lip so it
     #    can't wander in X yet still rolls free. ──
@@ -1220,9 +1241,10 @@ def section_aa(ax, top=False):
     if not top:
         leader(ax, 11, 6, -35, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on {fmt_dia(SKATE_AXLE_OD)} axle —\nwide face, {fmt_mm(SKATE_WEB_CLR)}\nto web, {fmt_mm(SKATE_LIP_CLR)} to lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = uplift\nbackstop (the top guide\nmeets the flange first)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, lx0 + FP_LIP_BAR / 2, T + FP_LIP_BAR - 1, 80, 5, f"LIP — {fmt_in(FP_LIP_BAR)} sq 6061 bar, screwed\non from below (F2 Detail L):\nthe skate's only inboard stop", ha="left", fs=5.0, color=C_TILT, font=FONT, lbl_bg=True)
+        leader(ax, lx0 + FP_LIP_BAR / 2, T + FP_LIP_BAR - 1, 80, 5, f"LIPS — {fmt_in(FP_LIP_BAR)} sq 6061 bar at each\nflange toe (F2 Detail L); the guides\nrun between them and the web", ha="left", fs=5.0, color=C_TILT, font=FONT, lbl_bg=True)
+        leader(ax, gxc, gz_b + FP_GUIDE_W / 2, -35, -45, f"GUIDE ROLLERS 6001-2RS ×2 (dashed: at the skate centre,\nbetween the roller pairs) — bottom on the web, top on the\ntop lip: they carry the roll couple (F3 Detail G)", ha="left", fs=5.0, color=C_GUIDE, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, lbl_bg=True)
     leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, lbl_bg=True)
@@ -1458,12 +1480,15 @@ def sheet_e5():
         f"the TILT axis and turns freely; the ball tips ±{FP_ROD_END_SWIVEL / 2:g}° in its housing for swing (max {MAX_SWING_DEG:g}° used); boot 2435N203. "
         "Once set: throw the rail brakes (BL, BR, TR) and lock the 3 slide levers — X at BL, Z at BL + BR (Sheet F5); six locks fix the rigid plane, so the twist needs none. The plane's WEIGHT is carried by "
         "the BOTTOM rails; the TOP rails are the same web-vertical channel and skate (Section B-B) and mostly guide.",
-        "5. WHEEL CAPTURE: BOTTOM rail (opens inboard) — load rollers on the bottom flange, axle out the "
-        "OPENING to the carriage; + a KEEPER under the top flange (anti-lift) + a screwed-on LIP bar at the bottom "
-        "flange's toe (F2 Detail L) — the only inboard stop, so the skate can't walk off the flange. TOP rails: identical capture; only the carriage plate runs DOWN into the film. "
-        "(LEFT rails = a transport drop-in — see Sheet E7.)",
-        f"6. OVERTURNING COUPLE: the film-corner load acts {fmt_mm(_COUPLE[0])} INBOARD of the rail centerline (at the rod-end joint) — "
-        f"≈{_COUPLE[1]:.0f} N·m about the rail at each bottom corner, carried down the stack into the skate. Tightest link in the stack: "
+        "5. WHEEL CAPTURE: load rollers on the bottom flange and KEEPERS just under the top flange (the uplift backstop — the top guide meets the flange first), all on the rail "
+        f"centerline, axles out the OPENING to the carriage. Two GUIDE ROLLERS (6001-2RS, vertical axis, at the skate centre between the "
+        f"roller pairs) each run between the web and a {fmt_in(FP_LIP_BAR)} square LIP bar at a flange toe — the top lip hangs under the top flange — "
+        f"with {FP_GUIDE_PLAY_SET[0]:g}–{FP_GUIDE_PLAY_SET[1]:g}mm play set by match-drilling the lips (F2 Detail L); they locate the skate in X both ways. "
+        "TOP rails: identical; only the carriage plate runs DOWN into the film. (LEFT rails = a transport drop-in — see Sheet E7.)",
+        f"6. OVERTURNING COUPLE: the film-corner load acts {fmt_mm(_GUIDE['off'])} INBOARD of the rail centerline (at the rod-end joint) — "
+        f"≈{_GUIDE['M_Nm']:.0f} N·m about the rail at each bottom corner. The guides take it as a horizontal couple over a {fmt_mm(FP_GUIDE_ARM)} arm, "
+        f"≈{_GUIDE['F']:.0f} N each (Johnson line contact on 6061: top lip {_GUIDE['p_lip']:.0f}, web {_GUIDE['p_web']:.0f} MPa vs ≈{_P_YIELD:.0f} onset of yield); "
+        "the acetal rollers carry only the weight. Tightest link in the stack: "
         "the 304 cross-slide bar in bending — MOUNT DEEP "
         f"(the {fmt_mm(XSLIDE_BAR_W)} dimension ⟂ to the load, SF≈{_XBAR_SF[0]:.1f}, {_XBAR_SF[1]:.1f} at 2×; NOT flat — Sheet E10 load case); keep the stack compact.",
     ], 2, 99, 3.6, fs=5.4, title_fs=6.6, color=DIM, width=68, wrap=115, font=FONT)
@@ -1701,14 +1726,13 @@ def _xbar_sf():
 _XBAR_SF = _xbar_sf()
 
 
-def _corner_couple():
-    """(offset mm, N·m): the rod-end joint's X offset inboard of the rail centreline and the couple a bottom corner's W/2 makes about the rail."""
+def _guide_check():
+    """The skate roll couple → guide rollers (fp_corner_load C5, which asserts every margin)."""
     import fp_corner_load as fl
-    off = FP_FRAME_X_L + FP_UJ_INSET - RAIL_X_L
-    return off, fl.moving_mass_kg() * fl.G / 2.0 * off / 1000.0
+    return fl.skate_guide_check(), fl.P_YIELD_LINE
 
 
-_COUPLE = _corner_couple()
+_GUIDE, _P_YIELD = _guide_check()
 
 
 def _fpm():
@@ -1955,7 +1979,7 @@ def sheet_e6():
         "C = optical axis / film face.",
         "GENERAL:  linear ±0.5mm; machined mating faces ±0.15mm; angular ±0.5°.",
         "CRITICAL (per feature):  cross-slide ways // B (parallel) within 0.1; clevis bolt hole TP Ø0.2 to A-B; carriage "
-        f"+ corner-plate J5 holes TP Ø0.2; skate keeper → top-flange gap {fmt_mm(SKATE_KEEPER_CLR)} ±0.3 (load roller → web {fmt_mm(SKATE_WEB_CLR)}); U-channel web ⊥ A within 0.15.",
+        f"+ corner-plate J5 holes TP Ø0.2; skate keeper → top-flange gap {fmt_mm(SKATE_KEEPER_CLR)} ±0.3 (load roller → web {fmt_mm(SKATE_WEB_CLR)}); guide play {FP_GUIDE_PLAY_SET[0]:g}–{FP_GUIDE_PLAY_SET[1]:g} (lips match-drilled); U-channel web ⊥ A within 0.15.",
         "FINISH:  machined faces Ra 3.2; UHMW pad + gib bearing faces Ra 1.6.",
     ], 58, 97, spacing=4.5, fs=6.6, title_fs=7.2, color=DIM, title_color=ANNO, font=FONT, width=40, wrap=62)
     # title block
@@ -2269,7 +2293,7 @@ def sheet_f1():
         "A — BUILD SEQUENCE (per corner ×4 unless noted):",
         "1. Wall seats: bolt the wall-seat saddles (F9), the far-left flanges (F10) and the BR combined plates (F11) through the walls, M12 + crush sleeves.",
         "2. Depth rails (F2): screw the right rails to their seats; seat the left lift-outs (near dowels, far L) + thumb-screw (F9/F10).",
-        "3. Skate carriage (F3): axles, rollers, washers and circlips on the carriage plate; set it on the rail and fit the rail brakes (toggle at BL + BR, star knob at TR, none at TL).",
+        "3. Skate carriage (F3): axles, rollers, washers and circlips on the carriage plate; set it on the rail, fit the guide bracket through the channel opening (Detail G, M5 into the J1 spacer — fit the spacer first), match-drill the lips against the guides for 0.1–0.2mm play (F2 Detail L), then fit the rail brakes (toggle at BL + BR, star knob at TR, none at TL).",
         "4. Cross-slide (F4, F5): bolt the Z way to the carriage plate (J1, M8); fit the Z carriage with its welded X way (J2), then the X carriage; set the gibs and the way end stops.",
         "5. Hanger (F6): screw it into the X-carriage notch (M5 flat-head); run the rod end's ½-20 shank through its Ø13 hole, a jam nut each side, finger-tight.",
         "6. Frame corner (F7, F8, F12): bolt the gusset to the 6061 frame (J5), the clevis U to the gusset (flush M6), and pin the rod end into the clevis with the ½-13 bolt.",
@@ -2290,6 +2314,9 @@ def sheet_f1():
         (f"M6×{SKATE_AXLE_SCREW_L} flat-head", "axle → carriage plate (flush)", "4", "A4", "Sheet F3"),
         (f"M4×{FP_BRAKE_SEAT_SCREW_L} flat-head", "brake seat → carriage plate (flush)", "2", "18-8", "Sheet F3"),
         ("DIN 471 Ø10 + washer", "axle free end → roller", "4", "SS", "Sheet F3"),
+        (f"M5×{FP_GUIDE_SCREW_L} flat-head", "guide bracket → plate → J1 spacer (flush)", f"{len(FP_GUIDE_SCREW_Z)}", "18-8", "Sheet F3"),
+        ("6001-2RS on Ø12 pin", "guide rollers (pin 638 + ring 641, bonded)", "2", "440C / 304", "Sheet F3"),
+        (f"M3×{FP_LIP_SCREW_L} flat-head", "rail lips → flanges (flush)", f"{2 * sum(len(lip_screw_yds(*q)) for q in lip_pieces(True))}/left rail", "18-8", "Sheet F2"),
         ("M6", "J5 corner gusset → 6061 frame", "4", "304", f"{fmt_mm(CORNER_PLATE_HOLE_EDGE)} · Sh F7"),
         (f"M8×{FP_J1_SCREW_L} flat-head", "J1 carriage → J1 spacer (flush)", f"{len(FP_J1_SCREW_Z)}", "18-8", "Sheet F3/F4"),
         ("M6×12 flat-head", "Z bar → J1 spacer (flush)", f"{len(FP_ZBAR_SCREW_Z)}", "A4", "Sheet F4"),
@@ -2458,40 +2485,49 @@ def sheet_f2():
     draw_dim_v(axS, sL + 9, s2 + uT, s2 + uT + sT, fmt_mm(sT), fs=4.0, font=FONT, right=True)
     axS.text(0, s2 - 15, f"S2 plan: UHMW (dotted) faces the pinhole; 2× M4 tapped {FP_RACK_STOP_SCREW_DEPTH}mm deep", fontsize=4.0, color=OUT, va="top", **FONT)
     axS.set_title("DETAIL S — RACK-BACK STOP ×4", fontsize=6.0, fontweight="bold", color=OUT, loc="left", **FONT)
-    # ── DETAIL L — RAIL LIP (fab, all 4 rails): ¼in square 6061 bar on the bottom flange at the toe, M3 flat-heads up from below.
-    #    Section X × Z in rail-centre coordinates (x 0 = rail centreline, z 0 = bottom-flange top), true scale. ──
-    axL = fig.add_axes([0.69, 0.12, 0.11, 0.135]); axL.set_aspect("equal"); axL.axis("off")
-    toe, T, b = FP_RAIL_FLANGE / 2, FP_RAIL_WALL_T, FP_LIP_BAR
-    axL.set_xlim(SKATE_ROLLER_W / 2 - 3, toe + 6); axL.set_ylim(-T - 7, b + 8)
-    x0 = SKATE_ROLLER_W / 2 - 2
-    axL.add_patch(Rectangle((x0, -T), toe - x0, T, fc="white", ec=OUT, lw=1.0, hatch="////", zorder=3))      # bottom flange (cut)
-    axL.plot([x0 - 1, x0 + 1, x0 - 1], [-T - 1, -T / 2, 1], color=OUT, lw=0.6, zorder=4)                      # break toward the web
-    axL.add_patch(Rectangle((FP_LIP_X_IN, 0), b, b, fc="white", ec=OUT, lw=1.2, zorder=3))                   # the lip bar
+    # ── DETAIL L — RAIL LIPS (fab, all 4 rails): ¼in square 6061 bar at the toe of the bottom flange (M3 up from below) and
+    #    hanging under the top flange (M3 down from the top); the guide rollers run between each lip and the web. Section X × Z
+    #    in rail-centre coordinates (x 0 = rail centreline, z 0 = web centre), true scale; the web side is broken off. ──
+    axL = fig.add_axes([0.675, 0.095, 0.115, 0.175]); axL.set_aspect("equal"); axL.axis("off")
+    toe, T, b, hw = FP_RAIL_FLANGE / 2, FP_RAIL_WALL_T, FP_LIP_BAR, FP_RAIL_WEB / 2
+    wi = -FP_RAIL_FLANGE / 2 + FP_RAIL_WEB_T
+    axL.set_xlim(wi - 7, toe + 8); axL.set_ylim(-hw - 9, hw + 9)
+    axL.add_patch(Rectangle((wi - FP_RAIL_WEB_T, -hw), FP_RAIL_WEB_T, 2 * hw, fc="white", ec=OUT, lw=1.0, hatch="////", zorder=3))   # web
+    for zf in (-hw, hw - T):                                                                            # flanges (cut)
+        axL.add_patch(Rectangle((wi, zf), toe - wi, T, fc="white", ec=OUT, lw=1.0, hatch="////", zorder=3))
     xs = FP_LIP_X_IN + b / 2
-    axL.add_patch(Polygon([(xs - 3.25, -T), (xs + 3.25, -T), (xs + 1.5, -T + 1.75), (xs + 1.5, -T + FP_LIP_SCREW_L), (xs - 1.5, -T + FP_LIP_SCREW_L),
-                           (xs - 1.5, -T + 1.75)], closed=True, fc="#D8D8D8", ec=OUT, lw=0.6, zorder=5))     # M3 flat-head, flush below
-    axL.plot([SKATE_ROLLER_W / 2] * 2, [0, b + 6], color=OUT, lw=0.6, ls=(0, (3, 2)), zorder=4)              # load-roller face (ghost)
-    draw_dim_h(axL, FP_LIP_X_IN, toe, b + 3, fmt_stock(b), fs=4.2, font=FONT)
-    draw_dim_v(axL, toe + 2, 0, b, fmt_stock(b), fs=4.2, font=FONT, right=True)
-    draw_dim_h(axL, SKATE_ROLLER_W / 2, FP_LIP_X_IN, -T - 4, fmt_mm(SKATE_LIP_CLR), fs=4.2, font=FONT, above=False)
-    axL.set_title("DETAIL L — RAIL LIP ×6 (4 rails)", fontsize=6.0, fontweight="bold", color=OUT, loc="left", **FONT)
+    for z0, sgn in ((-hw + T, 1), (hw - T - b, -1)):                                                   # the lip bars + their M3 flat-heads
+        axL.add_patch(Rectangle((FP_LIP_X_IN, z0), b, b, fc="white", ec=OUT, lw=1.2, zorder=4))
+        zh = -hw if sgn > 0 else hw                                                                     # head flush on the flange's outer face
+        axL.add_patch(Polygon([(xs - 3.25, zh), (xs + 3.25, zh), (xs + 1.5, zh + sgn * 1.75), (xs + 1.5, zh + sgn * FP_LIP_SCREW_L),
+                               (xs - 1.5, zh + sgn * FP_LIP_SCREW_L), (xs - 1.5, zh + sgn * 1.75)], closed=True, fc="#D8D8D8", ec=OUT, lw=0.6, zorder=5))
+    for zg in (FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP):                                                         # guide rollers (dashed)
+        axL.add_patch(Rectangle((wi + FP_GUIDE_PLAY_NOM / 2, zg - FP_GUIDE_W / 2), FP_GUIDE_OD, FP_GUIDE_W, fc="none", ec=C_GUIDE, lw=0.8, ls=(0, (3, 1.5)), zorder=6))
+    draw_dim_h(axL, FP_LIP_X_IN, toe, hw + 2, fmt_stock(b), fs=4.0, font=FONT)
+    draw_dim_h(axL, wi, FP_LIP_X_IN, -hw - 4, f"{fmt_mm(FP_GUIDE_PLAY_NOM + FP_GUIDE_OD)} web → lip", fs=4.0, font=FONT, above=False)
+    axL.set_title("DETAIL L — RAIL LIPS ×12 (2 per rail)", fontsize=6.0, fontweight="bold", color=OUT, loc="left", **FONT)
     near = {"BR": WALKWAY_WIDE_BRACKET_T, "TR": FP_CORNER_SEAT_PLATE_T, "removable": FP_CORNER_SEAT_PLATE_T, "stub": LEFT_CUT_YD}
-    rows = [("BR (1 OFF)", lip_pieces(False)[0], near["BR"]), ("TR (1 OFF)", lip_pieces(False)[0], near["TR"]), ("BL/TL removable (2 OFF)", lip_pieces(True)[0], near["removable"]),
-            ("BL/TL stub (2 OFF)", lip_pieces(True)[1], near["stub"])]
-    lines = [f"{fmt_in(b)} sq 6061-T6 bar, outer face on the toe",
-             "(dashed = load-roller face).",
-             f"Start from the rail's near end · length · M3 screws",
+    rows = [("BR", lip_pieces(False)[0], near["BR"]), ("TR", lip_pieces(False)[0], near["TR"]), ("BL/TL removable", lip_pieces(True)[0], near["removable"]),
+            ("BL/TL stub", lip_pieces(True)[1], near["stub"])]
+    lines = [f"{fmt_in(b)} sq 6061-T6 bar, outer face on the toe; one lip on",
+             "the bottom flange, one under the top flange (dashed =",
+             "the guide rollers). Each rail: 2 identical lips —",
+             "start from the rail's near end · length · M3 screws",
              f"({FP_LIP_SCREW_END}mm in from each end, ≤{FP_LIP_SCREW_PITCH}mm apart):"]
     for nm, (y0, y1), yr in rows:
         yds = lip_screw_yds(y0, y1)
-        sp = (yds[-1] - yds[0]) / max(1, len(yds) - 1)
-        lines.append(f"  {nm}: {fmt_mm(y0 - yr)} · {fmt_mm(y1 - y0)} · {len(yds)}× at {fmt_mm(sp)}")
-    lines += [f"Flange: Ø3.4 thru, 90° csk Ø6.5 on the UNDERSIDE — heads",
-              "flush, so the rail still sits flat on its seats + L brackets.",
-              f"Bar: clamp in place, match-drill Ø2.5, tap M3×0.5 thru;",
+        sp_ = (yds[-1] - yds[0]) / max(1, len(yds) - 1)
+        lines.append(f" {nm}: {fmt_mm(y0 - yr)} · {fmt_mm(y1 - y0)} · {len(yds)}× @ {fmt_mm(sp_)}")
+    lines += ["Flange: Ø3.4 thru, 90° csk Ø6.5 on its OUTER face",
+              "(bottom: underside, top: top face) — heads flush.",
+              "Bar: tap M3×0.5 thru;",
               f"M3×{FP_LIP_SCREW_L} 18-8 flat-heads, Loctite 222. Left rails: each piece",
-              f"stops {FP_LIP_JOINT_GAP}mm short of the cut. Runs under the rack-back stop."]
-    fig.text(0.79, 0.245, "\n".join(lines), fontsize=4.4, color=DIM, ha="left", va="top", **FONT)
+              f"stops {FP_LIP_JOINT_GAP}mm short of the cut.",
+              "MATCH-DRILL AT ASSEMBLY: skate on the rail, guides fitted;",
+              f"clamp each lip against its guide over a {sum(FP_GUIDE_PLAY_SET) / 2:g}mm feeler, drill",
+              f"Ø2.5 through flange + bar, open + csk the flange → guide play",
+              f"{FP_GUIDE_PLAY_SET[0]:g}–{FP_GUIDE_PLAY_SET[1]:g}mm. Repeat along the travel (move the skate)."]
+    fig.text(0.778, 0.262, "\n".join(lines), fontsize=4.2, color=DIM, ha="left", va="top", **FONT)
     axA.text(-430, len(cuts) * pitch - 30, "A — CUT LIST  (web face; length compressed — section = 795M51 catalog profile, no fab)",
              fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
 
@@ -2509,9 +2545,9 @@ def sheet_f2():
         "onto 2× Ø8 dowels at its near end and its cut end rests on the L bracket; its thumb screws thread into an M6 tap in the web (near, Detail N) and in the bottom flange (far, Detail F).",
         "3. The left skate parks on the STUB and rolls across the cut when focusing closer — the L bracket (F10) carries the removable's end "
         "level with the stub and its upright stands against both webs, holding the two pieces in line; nothing stands proud inside the channel at the joint (thumb-screw tip under the roller track).",
-        f"4. RACK-BACK STOP (Detail S, every rail's far end): ¼ × 1¼in 6061 bar cut {fmt_mm(FP_RACK_STOP_L)}, {fmt_mm(XSLIDE_UHMW_T)} UHMW bonded on the pinhole face. "
-        f"Rack the skate to FP_Y, butt the block's UHMW face on the carriage plate's far edge (block centred on the web centerline, end on the web), "
-        f"match-drill 2× Ø4.5 through the web at ±{FP_RACK_STOP_SCREW_DZ}mm, countersink the web's outer face, M4×{FP_RACK_STOP_SCREW_L} flat-heads flush. FP_Y is then the focus datum.",
+        f"4. RACK-BACK STOP (Detail S, every rail's far end): ¼ × 1in 6061 bar cut {fmt_mm(FP_RACK_STOP_L)}, trimmed to {fmt_mm(FP_RACK_STOP_H)} tall, {fmt_mm(XSLIDE_UHMW_T)} UHMW bonded on the pinhole face. "
+        f"Rack the skate to FP_Y, butt the block's UHMW face on the carriage plate's far edge (block centre {fmt_mm(FP_RACK_STOP_ZC)} above the web centerline — the load rollers pass beneath, the far-left M12 heads stay above; end on the web), "
+        f"match-drill 2× Ø4.5 through the web at ±{FP_RACK_STOP_SCREW_DZ}mm about the block centre, countersink the web's outer face, M4×{FP_RACK_STOP_SCREW_L} flat-heads flush. FP_Y is then the focus datum.",
     ], 10, 98, 3.6, fs=6.2, title_fs=6.8, color=DIM, width=55, wrap=140, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.88, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -2672,18 +2708,65 @@ def sheet_f3():
         draw_dim_v(axB, -8, prev, dz, fmt_mm(dz - prev), fs=5.0, font=FONT)
         prev = dz
     leader(axB, ax_cols[1], zK2, PW + 30, zK2 + 6, "4× Ø6.6, 90° csk Ø12.4 on the OUTER face\n(M6 flat-head → axle; 2 load + 2 keeper)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    zg_rows = [z - (CARRIAGE_PLATE_TOP_Z - PH) for z in FP_GUIDE_SCREW_Z]            # guide-bracket M5s, from the plate bottom
+    for zg in zg_rows:
+        draw_circle(axB, cxp, zg, FP_GUIDE_SCREW_CLR_D / 2, lw=1.0, color=OUT, zorder=5)
+    draw_dim_v(axB, cxp + 9, zL2, zg_rows[0], fmt_mm(zg_rows[0] - zL2), fs=4.2, font=FONT, right=True)
+    draw_dim_v(axB, cxp + 9, zg_rows[0], zg_rows[1], fmt_mm(zg_rows[1] - zg_rows[0]), fs=4.2, font=FONT, right=True)
+    leader(axB, cxp + FP_GUIDE_SCREW_CLR_D / 2, zg_rows[1], PW + 30, zg_rows[1] - 18, f"2× Ø5.5 thru on the plate centre — guide bracket\n(M5×{FP_GUIDE_SCREW_L} flat-head → J1 spacer, Detail G)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axB, j1x, j1_rows[1], PW + 30, j1_rows[1], f"J1: 3× Ø9 in one column, 90° csk Ø18 on the RAIL-side\nface (M8×{FP_J1_SCREW_L} flat-head → J1 spacer, Sheet F4)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     axB.text(-58, PH + 14, f"B — CARRIAGE PLATE  ({fmt_in(CARRIAGE_PLATE_T)} 6061-T6; datum = bottom-left, all dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
+    # ── Detail G — GUIDE BRACKET (6061-T6 C, a 16mm slice of 2 × 2in bar) + guides, side view X × Z (x 0 = the spine's plate face) ──
+    axG = fig.add_axes([0.665, 0.075, 0.17, 0.215]); axG.set_aspect("equal"); axG.axis("off")
+    sT, aT = FP_GUIDE_SPINE_T, FP_GUIDE_ARM_T
+    reach = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 - FP_GUIDE_X                     # plate face → pin axis
+    xe = reach + FP_GUIDE_ARM_W / 2
+    zb0, zt1 = FP_GUIDE_Z_BOT + FP_GUIDE_W / 2 + FP_GUIDE_SHIM_T, FP_GUIDE_Z_TOP - FP_GUIDE_W / 2 - FP_GUIDE_SHIM_T
+    H_ = zt1 - zb0
+    axG.set_xlim(-34, xe + 12); axG.set_ylim(zb0 - 26, zt1 + 22)
+    prof = [(0, zb0), (xe, zb0), (xe, zb0 + aT), (sT, zb0 + aT), (sT, zt1 - aT), (xe, zt1 - aT), (xe, zt1), (0, zt1)]
+    axG.add_patch(Polygon(prof, closed=True, fc="white", ec=OUT, lw=1.3, zorder=3))
+    for zp0, zp1, zr in ((zb0 - FP_GUIDE_SHIM_T - FP_GUIDE_W, zb0 + aT, FP_GUIDE_Z_BOT), (zt1 - aT, zt1 + FP_GUIDE_SHIM_T + FP_GUIDE_W, FP_GUIDE_Z_TOP)):
+        axG.add_patch(Rectangle((reach - FP_GUIDE_ID / 2, zp0), FP_GUIDE_ID, zp1 - zp0, fc="#D8D8D8", ec=OUT, lw=0.7, zorder=4))   # Ø12 pin
+        axG.add_patch(Rectangle((reach - FP_GUIDE_OD / 2, zr - FP_GUIDE_W / 2), FP_GUIDE_OD, FP_GUIDE_W, fc="none", ec=C_GUIDE, lw=0.9, zorder=5))   # 6001-2RS
+        axG.plot([reach, reach], [zp0 - 3, zp1 + 3], color=DIM, lw=0.4, ls=(0, (6, 2, 1, 2)), zorder=2)
+    for zs_ in FP_GUIDE_SCREW_Z:                                                         # M5 csk in the spine's channel face, → plate → J1 spacer
+        axG.plot([sT, -CARRIAGE_PLATE_T - FP_GUIDE_SCREW_TAP], [zs_ + FP_GUIDE_SCREW_D / 2] * 2, color=OUT, lw=0.5, ls=(0, (2, 1.5)), zorder=4)
+        axG.plot([sT, -CARRIAGE_PLATE_T - FP_GUIDE_SCREW_TAP], [zs_ - FP_GUIDE_SCREW_D / 2] * 2, color=OUT, lw=0.5, ls=(0, (2, 1.5)), zorder=4)
+    gpad = 6                                                                         # ghost plate drawn past the arms
+    axG.add_patch(Rectangle((-CARRIAGE_PLATE_T, zb0 - gpad), CARRIAGE_PLATE_T, H_ + 2 * gpad, fc="none", ec=DIM, lw=0.6, ls=(0, (4, 2)), zorder=2))   # carriage plate (ghost)
+    draw_dim_v(axG, -CARRIAGE_PLATE_T - 6, zb0, zt1, fmt_mm(H_), fs=4.6, font=FONT)
+    draw_dim_h(axG, 0, reach, zt1 + 6, f"{fmt_mm(reach)} to the pin", fs=4.6, font=FONT)
+    draw_dim_h(axG, 0, sT, zb0 - 6, fmt_mm(sT), fs=4.4, font=FONT, above=False)
+    draw_dim_v(axG, xe + 4, zb0, zb0 + aT, fmt_mm(aT), fs=4.4, font=FONT, right=True)
+    draw_dim_v(axG, xe + 4, zb0 + aT, zt1 - aT, fmt_mm(H_ - 2 * aT), fs=4.4, font=FONT, right=True)
+    draw_dim_v(axG, sT + 3, FP_GUIDE_SCREW_Z[0], FP_GUIDE_SCREW_Z[1], fmt_mm(FP_GUIDE_SCREW_Z[1] - FP_GUIDE_SCREW_Z[0]), fs=4.2, font=FONT, right=True)
+    fig.text(0.838, 0.262, "\n".join([
+        f"6061-T6 C bracket ×4, a {FP_GUIDE_ARM_W}mm slice of",
+        "2 × 2in bar; arm ends R8 about the pin bore.",
+        f"Pin bores Ø12.00 +0.02/+0.05 thru the arms; Ø12 h9 304",
+        f"pins {fmt_mm(FP_GUIDE_PIN_L)} long, bonded in (Loctite 638), flush with",
+        "the arm's far face.",
+        f"Guides 6001-2RS (12 × 28 × 8, 440C), inner ring",
+        f"bonded on the pin (Loctite 641) over a {FP_GUIDE_SHIM_T:g}mm",
+        "12 × 18 shim (98089A344; drill the ID to Ø12.2 if tight).",
+        f"Spine: 2× Ø5.5, 90° csk Ø10.4 on the channel face;",
+        f"M5×{FP_GUIDE_SCREW_L} flat-heads through the plate into the",
+        f"J1 spacer, tapped M5 {FP_GUIDE_SCREW_TAP}mm deep (F4 View F).",
+        "Bottom guide 2mm over the bottom flange, top",
+        f"guide {FP_GUIDE_TOP_GAP:g}mm under the top flange (E5 A-A)."]), fontsize=4.3, color=DIM, ha="left", va="top", **FONT)
+    axG.set_title("G — GUIDE BRACKET + ROLLERS  (side view, 1:1)", fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
+
     # ── notes ──────────────────────────────────────────────────────────────────
-    ax_n = fig.add_axes([0.05, 0.075, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
+    ax_n = fig.add_axes([0.05, 0.075, 0.60, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
     draw_notes(ax_n, [
         "ACETAL SKATE — 4 OFF (one per corner), each a 4-wheel skate on a fab carriage plate:",
         "CLEARANCE DRILLS (carriage plate, close fit UNO): M8→Ø9, M6→Ø6.6 (axle holes countersunk 90° on the OUTER face), M4→Ø4.5.",
         f"1. LOAD rollers — 2/skate, {fmt_dia(SKATE_ROLLER_OD)} ({fmt_in(SKATE_ROLLER_OD)}, {SKATE_ROLLER_W}mm wide) cut from Delrin rod (McMaster 8576K232), "
         f"{fmt_dia(SKATE_AXLE_OD)} bore. Gravity-seated on the U-channel bottom flange — they carry the corner weight.",
-        f"2. KEEPER rollers — 2/skate, {fmt_dia(SKATE_KEEPER_OD)} ({fmt_in(SKATE_KEEPER_OD)}, {SKATE_KEEPER_W}mm wide) Delrin (McMaster 8497K273), {fmt_dia(SKATE_AXLE_OD)} bore. "
-        "Captive under the top flange — they take uplift / tilt reaction only, not gravity.",
+        f"2. KEEPER rollers — 2/skate, {fmt_dia(SKATE_KEEPER_OD)} ({fmt_in(SKATE_KEEPER_OD)}, {SKATE_KEEPER_W}mm wide) black Delrin rod (8576K22), {fmt_dia(SKATE_AXLE_OD)} bore. "
+        f"Captive {fmt_mm(SKATE_KEEPER_CLR)} under the top flange — the backstop on uplift: the top guide ({FP_GUIDE_TOP_GAP:g}mm under the flange) meets it first (fp_corner_load C5).",
         f"3. AXLES (View A) — {fmt_dia(SKATE_AXLE_OD)} 304 bar: load {fmt_mm(SKATE_AXLE_LEN)}, keeper {fmt_mm(SKATE_KEEPER_AXLE_LEN)}. Each butts the plate's "
         f"rail-side face; an M6×{SKATE_AXLE_SCREW_L} A4 flat-head from the OUTER face clamps it, head flush ({fmt_mm(SKATE_AXLE_SCREW_ENGAGE)} of thread in the axle; Loctite 243). Stack on the axle: spacer "
         "sleeve (Ø14 × Ø10) → roller → DIN 433 M10 washer → DIN 471 Ø10 circlip.",
@@ -2696,7 +2779,9 @@ def sheet_f3():
         f"{XSLIDE_UHMW_T}mm (bonded) → 304 pressure disc {fmt_dia(FP_TR_BRAKE_SPRING_OD)} × {FP_TR_BRAKE_DISC_T}mm → {ns} disc springs (S1892045, 1.4310), opposed, rims lightly greased → 304 thrust disc → stud tip. The knob hub "
         f"bottoms on the ledge with the stack at {fmt_mm(FP_TR_BRAKE_SPRING_H)} = {FP_TR_BRAKE_FORCE} N (C4); check at the bench with a scale, shim the pad to set. "
         f"Seat legs: 2× M4×{FP_BRAKE_SEAT_SCREW_L} flat-head each, head flush; match-drill + tap M4 into the carriage plate {fmt_mm(FP_BRAKE_SEAT_SCREW_UP)} above the leg bottom.",
-    ], 10, 98, 3.4, fs=6.2, title_fs=6.8, color=DIM, width=50, wrap=135, font=FONT)
+        f"7. GUIDE ROLLERS (Detail G): 2× 6001-2RS (440C, McMaster 4648K202) on Ø12 h9 304 pins bonded into the 6061 C bracket's arms (Loctite 638), inner rings bonded on the pins (Loctite 641), "
+        f"a {FP_GUIDE_SHIM_T:g}mm shim under each. Fit the bracket into the channel through the opening (2× M5×{FP_GUIDE_SCREW_L} flat-head → J1 spacer), then match-drill the lips (F2 Detail L).",
+    ], 2, 98, 3.4, fs=5.8, title_fs=6.4, color=DIM, width=80, wrap=118, font=FONT)
 
     ax_tb = fig.add_axes([0.05, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F3 OF F12", drawing_title="MOVEABLE FILM PLANE",
@@ -2794,7 +2879,15 @@ def sheet_f4():
     axF.text(sW + 12, -14, "M8 (J1)", fontsize=4.6, color=DIM, ha="center", **FONT)
     axF.text(sW + 30, -14, "M6 (ref)", fontsize=4.6, color=DIM, ha="center", **FONT)
     axF.text(0, sL + 14, f"F — J1 SPACER · 6061, {fmt_stock(sT)} thick ×4", fontsize=6.8, fontweight="bold", color=OUT, ha="left", **FONT)
-    axF.text(0, sL + 5, f"3× M8 tapped {FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed); 3× M6\ntransfer-tapped from the bar face (solid), between them", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
+    gzs = [fpm.PZ_HB_BOT + z - zs[3] for z in FP_GUIDE_SCREW_Z]   # guide-bracket M5s, from the spacer bottom
+    wx_g = sW + 48                                                                   # witness / dim line X for the guide M5s
+    for z in gzs:
+        draw_circle(axF, jy, z, FP_GUIDE_SCREW_TAP_D / 2, lw=0.8, color=C_GUIDE, ls=(0, (3, 2)), zorder=5)
+        axF.plot([jy, wx_g], [z, z], **WIT)
+    draw_dim_v(axF, wx_g, 0, gzs[0], fmt_mm(gzs[0]), fs=4.6, font=FONT, right=True)
+    draw_dim_v(axF, wx_g, gzs[0], gzs[1], fmt_mm(gzs[1] - gzs[0]), fs=4.6, font=FONT, right=True)
+    axF.text(sW + 48, -14, "M5 (G)", fontsize=4.6, color=C_GUIDE, ha="center", **FONT)
+    axF.text(0, sL + 5, f"3× M8 tapped {FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed); 2× M5 tapped {FP_GUIDE_SCREW_TAP}mm\ndeep from the BACK (guide bracket, F3 G); 3× M6 transfer-tapped from the bar face (solid)", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.88, 0.20]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")

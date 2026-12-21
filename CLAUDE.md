@@ -41,6 +41,7 @@ site/                    ← built output — gitignored, never commit
 - `skills/skill_model_consistency.md` — find 2D↔3D↔docs drift: failure-mode taxonomy + the `check_consistency.py` audit (run after any geometry/design change)
 - `skills/skill_fastener_convention.md` — how to draw a structural through-bolt correctly: the `ruby_bolt` axis/head/nut sign convention + the edge-distance/grip/orientation rules + the `check_interference.py --bolts` lint (read before adding/moving any fastener in a 3D model)
 - `skills/skill_mechanism_kinematics.md` — anything that MOVES (film-plane corners, swing panels, spray arms): joint DOF accounting (what each joint allows/locks), combined-pose angle + travel limits, swept clearance, sizing with `check_film_plane_motion.py` before building (read before designing or changing a moving joint)
+- `skills/skill_parts_consolidation.md` — collapse one-off SKUs per family (fasteners first) under the owner's substitution rules (up a size, longer + washer pack-out, SS only for spray bar + film plane), estimate savings and get sign-off BEFORE any design change, then cascade the approved list (read before any parts-simplification pass)
 - `skills/skill_report_writing.md` — house style for the report `.md` narrative: prose-vs-single-source-vs-diagram triage, placeholder-first, one-source-of-record (no duplication), no old-vs-new archaeology, source citation, terminology/spelling (read before writing or editing any report)
 
 ---

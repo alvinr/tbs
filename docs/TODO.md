@@ -32,7 +32,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] No fixing drawn or sized yet: cooler baffle box → pinhole wall (the back plate has no outside flange, so the screws would go in from inside a closed box); Blue Sea 2301/2303 busbars (4× #10) and the 2 lighting relays inside the IP65 enclosure; the 2 pull-switch boxes on the ceiling (a screw through the 2mm roof sheet leaks: weld a tab or bond them); the 42 conduit clips + trunk straps that land on steel wall.
 - [ ] Toggle-clamp seat ledge (BL, BR): the M4 taps sit 3.9mm (1D) from the ledge's outboard edge, set by the 5128A63 base. Widening the ledge ~4mm would give 2D; check it against the wall side of the rail first.
 - [ ] Filter-skid ply: M6×60 filter screws, tee-nut flanges and the P-04 foot screws stand 1–6mm proud of its back, which is drawn hard on the pinhole wall. Confirm they land in corrugation valleys or add packers. Same check for the chem-shelf hinge screws + M8 cleat bolts (tails ~4mm behind the backing plate).
-- [ ] Chem-shelf Sheet 3 draws the hinge's wall leaf UP behind the folded board; Sheet 5 and the 3D put it DOWN below the fold. Decide which, then redraw Sheet 3.
+- [x] Chem-shelf hinge: wall leaf DOWN (decided 2026-12-21); Sheet 3 redrawn (backing plate → cleat → leaf stack, knuckle on the board's top back corner).
+- [ ] Chem-shelf 3D: the hinge barrel sits under the board's back-BOTTOM corner; move it to the top back corner (with the next overview send).
 - [ ] Film-plane 3D draws the ACM on the gusset side of the frame leg; Sheet F8 puts it on the image side (the J5 gusset would clash). Correct the 3D ghost.
 - [ ] File the 2907T56 star-knob drawing (hub Ø14 × 10mm and overall 20mm are from the listing); spares are one each in the M6×20 flat-head and M6×8 set-screw packs.
 

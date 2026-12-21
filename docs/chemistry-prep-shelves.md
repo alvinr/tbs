@@ -81,13 +81,13 @@ inert in the splash zone.
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (M6 × 20 18-8 hex) into a row of ply
-tee-nuts; the wall leaf takes the same screws into a ¼in steel cleat tapped M6, their tails passing through Ø7 relief holes in the backing plate. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
+**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The knuckle sits on the board's top back corner: the shelf leaf lies on the board's top face and screws (M6 × 20 18-8 hex) into a row of ply
+tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws into a ¼in steel cleat tapped M6 (cleat top edge on the pin line), their tails passing through Ø7 relief holes in the backing plate. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
 corrugated, so the cleat (M8×20 bolts) and both chain anchors (M8 eye bolts) screw into **flat 5/16in steel backing plates
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
-The board swings between horizontal (deployed) and vertical (stowed); the chains slacken as it folds up.
+The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
 **Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M8 eye
 bolt** (4843T13, into an M8 tee-nut) in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends

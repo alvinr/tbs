@@ -24,7 +24,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
-from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
+from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
 from tbs_constants import SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T
 from chem_shelf_load import STAY_RISE
@@ -210,47 +210,72 @@ def sheet3():
                            fc="#E8E6DD", ec=C_OUT, lw=1.0, zorder=2))
     ax.text(-25, STAY_Z + 70, "PINHOLE WALL", fontsize=5.5, color=C_DIM, ha="center", va="top", rotation=90, **FONT)
 
-    # welded steel backing plates on the wall face (behind the hinge cleat + each stay anchor)
-    for (bz, bh) in [(SHELF_H - 8, 68), (STAY_Z - 14, 28)]:
-        ax.add_patch(Rectangle((-6, bz), BACKING_T, bh, fc="white", ec=C_OUT, lw=1.0, hatch="///", zorder=3))
-    leader(ax, -6, SHELF_H + 30, -60, SHELF_H + 60,
-           f"{fmt_in(BACKING_T)} BACKING PLATE (welded to wall)\n(flat load anchor — behind the\nhinge cleat + each chain\nwall anchor; TAPPED M8)",
+    # stack off the wall face: backing plate → cleat → wall leaf; the knuckle sits at the board's top-back corner
+    cl_x, lf_x = BACKING_T, BACKING_T + CLEAT_T
+    r = HINGE_BARREL / 2
+    kx, kz = lf_x + r, SHELF_H + r                                   # pin axis
+    bx = kx                                                          # board back edge on the pin line (Sheet 4 rows measure from it)
+    cl_z = kz - CLEAT_H                                              # cleat top edge on the pin line (Sheet 5)
+    hb_z = cl_z + CLEAT_M8_Z - HB_H / 2                              # hinge-backing plate: its M8 row on the cleat's
+    ax.add_patch(Rectangle((0, hb_z), BACKING_T, HB_H, fc="white", ec=C_OUT, lw=1.0, hatch="///", zorder=3))
+    ax.add_patch(Rectangle((0, STAY_Z - 14), BACKING_T, 28, fc="white", ec=C_OUT, lw=1.0, hatch="///", zorder=3))
+    leader(ax, 0, hb_z + HB_H - 6, -60, SHELF_H + 60,
+           f"{fmt_in(BACKING_T)} BACKING PLATES (welded to wall)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)",
+           color=C_OUT, fs=6, ha="right", font=FONT)
+    ax.add_patch(Rectangle((cl_x, cl_z), CLEAT_T, CLEAT_H, fc="#D0D0D6", ec=C_OUT, lw=1.0, zorder=4))
+    m8_z = cl_z + CLEAT_M8_Z
+    ax.plot([-4, cl_x + CLEAT_T + 4], [m8_z, m8_z], color=C_CL, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=6)
+    leader(ax, cl_x, m8_z, -60, m8_z - 50,
+           f"{fmt_in(CLEAT_T)} HINGE CLEAT, tapped M6 for the wall leaf;\n{TNUT_HINGE_N}× M8 bolts through it into the plate",
            color=C_OUT, fs=6, ha="right", font=FONT)
 
-    # hinge: wall leaf + knuckle + shelf leaf
-    ax.add_patch(Rectangle((0, SHELF_H - 4), 8, 60, fc=C_HINGE, ec=C_OUT, lw=1.0, zorder=4))   # wall leaf (up)
-    ax.add_patch(Circle((10, SHELF_H), 8, fc="#9098A0", ec=C_OUT, lw=1.0, zorder=6))            # knuckle
-    ax.add_patch(Rectangle((10, SHELF_H - SHELF_T), SHELF_DEPTH - 10, SHELF_T, fc=C_SHELF, ec=C_OUT, lw=1.2, zorder=5))  # shelf board (full deployed depth)
-    ax.add_patch(Rectangle((SHELF_DEPTH - SHELF_LIP_T, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip
-    leader(ax, 10, SHELF_H, 35, SHELF_H + 50, "PIANO HINGE\n(continuous, along the\nback edge)",
+    # hinge: wall leaf DOWN on the cleat, knuckle, shelf leaf on the board's top face
+    ax.add_patch(Rectangle((lf_x, kz - HINGE_LEAF), HINGE_LEAF_T, HINGE_LEAF, fc=C_HINGE, ec=C_OUT, lw=0.8, zorder=5))
+    ax.add_patch(Rectangle((kx, SHELF_H), HINGE_LEAF, HINGE_LEAF_T, fc=C_HINGE, ec=C_OUT, lw=0.8, zorder=6))
+    ax.add_patch(Circle((kx, kz), r, fc="#9098A0", ec=C_OUT, lw=1.0, zorder=7))
+    hs_z = kz - HINGE_GAUGE
+    ax.plot([-4, lf_x + HINGE_LEAF_T + 4], [hs_z, hs_z], color=C_CL, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=6)
+    ax.add_patch(Rectangle((bx, SHELF_H - SHELF_T), SHELF_DEPTH - bx, SHELF_T, fc=C_SHELF, ec=C_OUT, lw=1.2, zorder=5))
+    ax.add_patch(Rectangle((SHELF_DEPTH - SHELF_LIP_T, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
+    ax.add_patch(Rectangle((bx + HINGE_LEAF, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
+    leader(ax, kx, kz, 185, SHELF_H + 70,
+           f"PIANO HINGE 14835A33\nwall leaf DOWN on the cleat,\nshelf leaf on the board top",
            color=C_HINGE, fs=6.5, ha="left", font=FONT)
-    leader(ax, 65, SHELF_H - SHELF_T, 120, SHELF_H + SHELF_T - 60,
-           f"SHELF BOARD\n{fmt_mm(SHELF_T)} ply, ply-primary\n(no steel frame; tee-nut attach)", color="#5a4a18", fs=6.5, ha="left", font=FONT)
+    leader(ax, lf_x + HINGE_LEAF_T, hs_z, 40, SHELF_H - 75,
+           f"M6 × {fmt_mm(HINGE_SCREW_L)} hex into the tapped cleat\n(tail ends {fmt_mm(HINGE_SCREW_TAIL)} behind the plate)",
+           color=C_OUT, fs=6, ha="left", font=FONT)
+    leader(ax, bx + 180, SHELF_H - SHELF_T, 270, SHELF_H - SHELF_T - 30,
+           f"SHELF BOARD\n{fmt_mm(SHELF_T)} ply, no frame\n(tee-nut attach)", color="#5a4a18", fs=6.5, ha="left", font=FONT)
+    for wz in (hs_z, kz):
+        ax.plot([lf_x, 250], [wz, wz], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    draw_dim_v(ax, 250, hs_z, kz, fmt_mm(HINGE_GAUGE), fs=5.5, font=FONT)
 
-    # ghost: shelf folded UP (vertical, pivots at the hinge knuckle) for transport
-    ax.add_patch(Rectangle((10, SHELF_H), SHELF_T, SHELF_DEPTH, fc=C_SHELF, ec=C_OUT, lw=1.0,
+    # ghost: board folded UP about the pin (the hinge opens flat, 180°) — it stands in front of the knuckle
+    g_x0, g_x1 = kx + (kz - SHELF_H), kx + (kz - SHELF_H + SHELF_T)
+    g_z0 = kz + (bx - kx)
+    ax.add_patch(Rectangle((g_x0, g_z0), g_x1 - g_x0, SHELF_DEPTH - bx, fc=C_SHELF, ec=C_OUT, lw=1.0,
                            ls="--", alpha=0.3, zorder=3))
-    leader(ax, 10 + SHELF_T, SHELF_H + SHELF_DEPTH - 24, 60, SHELF_H + SHELF_DEPTH - 24,
-           "SHELF folded UP\n(transport — ghost;\npivots at the hinge)", color="#8a7a3a", fs=6, ha="left", font=FONT)
+    leader(ax, g_x1, kz + SHELF_DEPTH - 15, 75, kz + SHELF_DEPTH - 15,
+           "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color="#8a7a3a", fs=6, ha="left", font=FONT)
 
     # stay anchor + stay to the front
-    ax.add_patch(Rectangle((0, STAY_Z - 10), 16, 20, fc=C_HINGE, ec=C_OUT, lw=1.0, zorder=4))
-    ax.plot([8, SHELF_DEPTH - 10], [STAY_Z, SHELF_H], color=C_HINGE, lw=3.0, zorder=5)
+    ax.add_patch(Rectangle((BACKING_T, STAY_Z - 10), 16, 20, fc=C_HINGE, ec=C_OUT, lw=1.0, zorder=4))
+    ax.plot([BACKING_T + 8, SHELF_DEPTH - 10], [STAY_Z, SHELF_H], color=C_HINGE, lw=3.0, zorder=5)
     ax.add_patch(Circle((SHELF_DEPTH - 10, SHELF_H), 6, fc="#9098A0", ec=C_OUT, lw=0.8, zorder=6))
-    leader(ax, 8, STAY_Z, 70, STAY_Z + 40, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=C_HINGE, fs=6.5,
+    leader(ax, BACKING_T + 8, STAY_Z, 70, STAY_Z + 40, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=C_HINGE, fs=6.5,
            ha="left", font=FONT)
-    leader(ax, (8 + SHELF_DEPTH - 10) / 2, (STAY_Z + SHELF_H) / 2, SHELF_DEPTH - 60, (STAY_Z + SHELF_H) / 2 + 60,
+    leader(ax, (BACKING_T + 8 + SHELF_DEPTH - 10) / 2, (STAY_Z + SHELF_H) / 2, SHELF_DEPTH - 60, (STAY_Z + SHELF_H) / 2 + 60,
            "SS CHAIN STAY (tension)\ncarries the deployed load;\nslackens when shelf folds up",
            color=C_HINGE, fs=6.5, ha="left", font=FONT)
 
     rise_x = SHELF_DEPTH + 165
-    for (wx, wy) in [(16, STAY_Z), (SHELF_DEPTH, SHELF_H)]:
+    for (wx, wy) in [(BACKING_T + 16, STAY_Z), (SHELF_DEPTH, SHELF_H)]:
         ax.plot([wx, rise_x], [wy, wy], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
     draw_dim_v(ax, rise_x, SHELF_H, STAY_Z, f"{fmt_mm(STAY_RISE)} — chain anchor above the hinge line",
                fs=6, right=False, font=FONT)
 
     title_block(ax, "SHEET 3 OF 5", drawing_title="CHEMISTRY PREP SHELF",
-                subtitle="DETAIL — PIANO HINGE + STAY",
+                subtitle="DETAIL — PIANO HINGE (WALL LEAF DOWN) + STAY",
                 scale_note="Axes in mm · DETAIL", height=0.08)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "shelf-sheet3.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
@@ -274,6 +299,9 @@ BACKING_T     = SHELF_BACKING_T                    # welded wall backing plates 
 CLEAT_T       = SHELF_CLEAT_T                      # hinge wall cleat
 CLEAT_L       = SHELF_W                            # cleat + hinge-backing plate run the full hinge length
 CLEAT_M8_CLR_D = 9                                 # M8 clearance in the cleat (ISO 273 medium)
+CLEAT_H       = 60                                 # hinge cleat height; its top edge is the pin line
+CLEAT_M8_Z    = 14                                 # M8 cleat→backing row above the cleat's bottom edge, clear of the wall leaf
+HB_H          = 60                                 # hinge-backing plate height; its M8 row is centered
 
 
 def _datum(ax, x, y, letter, dx, dy):
@@ -402,9 +430,9 @@ def sheet5():
     ax.set_aspect("equal"); ax.axis("off")
 
     # ── Hinge cleat + its hinge-backing plate (drawn 1:1-ish, top zone) ──
-    cx0, cy0, CL_W, CL_H = 60, 640, CLEAT_L, 60
+    cx0, cy0, CL_W, CL_H = 60, 640, CLEAT_L, CLEAT_H
     HS_Y = cy0 + CL_H - TNUT_HINGE_YD                        # wall-leaf hinge-screw row: 25mm below the fold (top) edge
-    M8_Y = cy0 + 14                                          # M8 cleat→backing row: near the bottom, clear of the leaf
+    M8_Y = cy0 + CLEAT_M8_Z                                          # M8 cleat→backing row: near the bottom, clear of the leaf
     ax.add_patch(Rectangle((cx0, cy0), CL_W, CL_H, fc="white", ec=C_OUT, lw=1.2, zorder=3))
     for x in HINGE_XS:                                        # wall-leaf hinge-screw holes (tapped M6)
         ax.add_patch(Circle((cx0 + x, HS_Y), 3.0, fc="white", ec=C_OUT, lw=0.9, zorder=5))
@@ -427,7 +455,7 @@ def sheet5():
 
     # ── backing plates (mid zone) ──
     # hinge-backing plate (long)
-    hbx, hby, HB_W, HB_H = 60, 470, CLEAT_L, 60
+    hbx, hby, HB_W = 60, 470, CLEAT_L
     ax.add_patch(Rectangle((hbx, hby), HB_W, HB_H, fc="white", ec=C_OUT, lw=1.2, hatch="///", zorder=3))
     rel_y = HB_H / 2 + (HS_Y - M8_Y)                         # wall-leaf screw row, projected from the cleat through the shared M8 row
     for x in HINGE_XS:

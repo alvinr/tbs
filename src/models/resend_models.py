@@ -10,6 +10,7 @@ close. Stops at the first problem; never commits (commit the listed .skp + depen
     python3 src/models/resend_models.py --stale            # every model manifest.py --check flags
     python3 src/models/resend_models.py walkway water      # just these
     python3 src/models/resend_models.py --stale --dry-run  # print the plan, touch nothing
+    python3 src/models/resend_models.py --push-only a b    # upload the SAVED .skp as-is: open → push → close
     flags: --no-push (skip Sketchfab)  --close (close each doc after it's pushed; default leaves them open)
 
 SET-UP (once): close every SketchUp doc, then File > New — that blank doc is the ANCHOR that keeps a doc active
@@ -173,7 +174,7 @@ def park_backup(name):
             shutil.move(bak, os.path.join(dst, f"{name}~{int(time.time())}.{ext}"))
 
 
-def resend(name, push=True, keep_open=False, done=None):
+def resend(name, push=True, keep_open=False, done=None, push_only=False):
     entry = deps.ENTRIES[name]
     say(f"── {name}")
     park_backup(name)
@@ -187,6 +188,19 @@ def resend(name, push=True, keep_open=False, done=None):
     if mod:
         raise Abort(f"'{name}' opened with unsaved changes — not mine to overwrite")
     say("   open ✓")
+    if push_only:
+        run(["src/models/push_sketchfab.py", name])
+        if done is not None:
+            done.append(name)
+    else:
+        _rebuild(name, entry, push, done)
+    if keep_open:
+        say("   left open")
+        return
+    _close(name)
+
+
+def _rebuild(name, entry, push, done):
     run([entry["script"], "--save", "--send"])
     for cmd in POST.get(name, []):
         if cmd[0] in NO_REGRESS:
@@ -202,10 +216,10 @@ def resend(name, push=True, keep_open=False, done=None):
         run(["src/models/push_sketchfab.py", name])
     run(["src/generators/manifest.py", "--update", name])
     if done is not None:
-        done.append(name)                                   # saved + pushed + hashed — the close below is housekeeping
-    if keep_open:
-        say("   left open")
-        return
+        done.append(name)                                   # saved + pushed + hashed — the close is housekeeping
+
+
+def _close(name):
     front()
     wait_active(name, secs=20)
     act(f'm = Sketchup.active_model; raise "active is #{{m.title}}" unless m.title == {name!r}; '
@@ -226,6 +240,12 @@ def resend(name, push=True, keep_open=False, done=None):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    push_only = "--push-only" in sys.argv
+    if push_only:
+        import manifest
+        stale = sorted(set(args) & {n for n, _, _ in manifest.check()})
+        if stale:
+            sys.exit(f"--push-only: {stale} are stale vs source — re-send them first")
     if "--stale" in sys.argv:
         import manifest
         args += [n for n, _, _ in manifest.check()]
@@ -242,11 +262,12 @@ def main():
         anchor = preflight(names)
         say(f"anchor doc: '{anchor[0] or 'untitled'}'")
         for i, n in enumerate(names):                       # the LAST model stays open: never end a run with no active doc
-            resend(n, push="--no-push" not in sys.argv, keep_open="--close" not in sys.argv or i == len(names) - 1, done=done)
+            resend(n, push="--no-push" not in sys.argv, keep_open="--close" not in sys.argv or i == len(names) - 1, done=done,
+                   push_only=push_only)
     except (Abort, SketchupError) as e:
         say(f"\n✗ STOPPED: {e}")
     say(f"\ndone ({len(done)}/{len(names)}): {', '.join(done) or '-'}")
-    if done:
+    if done and not push_only:
         say("commit: git add " + " ".join(f"models/{n}.skp" for n in done) + " src/generators/dependencies.yml"
             + (" src/models/interference-report.txt" if "construction" in done else ""))
     sys.exit(0 if len(done) == len(names) else 1)

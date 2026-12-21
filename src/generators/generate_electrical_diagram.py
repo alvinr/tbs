@@ -21,7 +21,7 @@ import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
 from tbs_constants import MSW_DX, MSW_BOX_ZC
-from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
+from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_CLOSURE_T, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
@@ -31,7 +31,7 @@ from tbs_constants import PH_FNO  # noqa: E402
 from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L  # noqa: E402
 WL_TRAY_N, WL_CORR_N = len(WHITE_LED_TRAY_X), len(WHITE_LED_CORR_YD)
 WL_TRAY_XS = '/'.join(str(x) for x in WHITE_LED_TRAY_X)
-from tbs_constants import PULL_SW_X, PULL_SW_YD, DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
+from tbs_constants import PULL_SW_X, PULL_SW_YD, DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_WALL
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 # All shared palette names (C_OUT/C_CL/C_DIM/C_STEEL/C_ALUM/C_GASKT/C_WALL + equipment
@@ -1744,11 +1744,13 @@ def draw_sheet5():
 
     # ── IP65 enclosure (fuse block 5026 + busbars + charge fuse) at chest height ──
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
-    leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H - 20, LCX, 1395, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H, LCX, 1410, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless", fs=5.6, color=C_DIM, ha="right")
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
     import generate_electrical_model as em
     from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L, M6006_FACE
+    from tbs_constants import (RELAY_CX, RELAY_TAB_W, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_PACKER_N, M5_WASHER_OD, M5_PAN_HEAD_D,
+                               BUSBAR_DX, BUSBAR_HOLE_INSET, BUSBAR_HOLE_PITCH, BUSBAR_POS_STUD_INSET, BUSBAR_NEG_STUDS, BUSBAR_SCREW_L)
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
@@ -1788,15 +1790,28 @@ def draw_sheet5():
     ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
     ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS\nD·F", ha="center", va="center", fontsize=4.0,
             color="white", fontweight="bold", zorder=7.7)
+    for dx in RELAY_CX:                                   # each relay's one tab above the block, screwed to the cross-member
+        tcx = em.RM_X0 + ox + dx
+        ax.add_patch(R((tcx - RELAY_TAB_W / 2, em.RM_TOP), RELAY_TAB_W, RELAY_TAB_L, fc="#B8B8B8", ec=C_OUT, lw=0.5, zorder=7.6))
+        ax.add_patch(Circle((tcx, em.RM_TOP + RELAY_TAB_L - RELAY_TAB_HOLE_IN), M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=7.7))
+    leader(ax, em.RM_X0 + ox + RELAY_CX[1], em.RM_TOP + RELAY_TAB_L - RELAY_TAB_HOLE_IN, LCX, 1578,
+           "Relays D·F: one tab each, #6 × 5/8in screw + M5 washer\ninto the MPPT cross-member ({} M5 washers pack it out)".format(RELAY_PACKER_N),
+           fs=5.6, color=C_DIM, ha="right")
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1287, "A·B out the top edge as a ribbon\n(D·F via the relays on the MPPT cross-member);\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
-    ax.add_patch(R((15, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
-    ax.add_patch(R((15, bbn), BUSBAR_L, BUSBAR_H, fc="#2C2C2C", ec=C_OUT, lw=0.7, zorder=4))
-    ax.text(15 + BUSBAR_L / 2, bbp + BUSBAR_H / 2, "+", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
-    ax.text(15 + BUSBAR_L / 2, bbn + BUSBAR_H / 2, "−", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
-    leader(ax, 15, (bbp + bbn) / 2 + BUSBAR_H / 2, LCX, 1330, "+ / − distribution busbars", fs=5.6, color=C_DIM, ha="right")
+    ax.add_patch(R((BUSBAR_DX, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
+    ax.add_patch(R((BUSBAR_DX, bbn), BUSBAR_L, BUSBAR_H, fc="#2C2C2C", ec=C_OUT, lw=0.7, zorder=4))
+    ax.text(BUSBAR_DX + BUSBAR_L / 2, bbp + BUSBAR_H / 2, "+", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
+    ax.text(BUSBAR_DX + BUSBAR_L / 2, bbn + BUSBAR_H / 2, "−", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
+    for bz0, nst in ((bbp, [BUSBAR_POS_STUD_INSET, BUSBAR_L - BUSBAR_POS_STUD_INSET]), (bbn, BUSBAR_NEG_STUDS)):
+        for hx in (BUSBAR_HOLE_INSET, BUSBAR_L - BUSBAR_HOLE_INSET):     # M5 pan heads in the #10 mounting holes
+            ax.add_patch(Circle((BUSBAR_DX + hx, bz0 + BUSBAR_H / 2), M5_PAN_HEAD_D / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=5))
+        for sx_ in nst:                                                   # 1/4in studs
+            ax.add_patch(Circle((BUSBAR_DX + sx_, bz0 + BUSBAR_H / 2), 3.2, fc="#B0B0B0", ec=C_OUT, lw=0.4, zorder=5))
+    leader(ax, BUSBAR_DX + BUSBAR_HOLE_INSET, bbp + BUSBAR_H / 2, LCX, 1343,
+           f"+ / − busbars (2301 / 2303): 2× M5×{BUSBAR_SCREW_L} pan head each\nthrough the #10 holes + the box back plate", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.CHG_FUSE_X0 - EP_X, em.CHG_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # 5005 on the box back plate
     leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + 10, LCX, 1185, "60A charge fuse, Blue Sea 5005 (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
 
@@ -1813,8 +1828,8 @@ def draw_sheet5():
     _rx0, _rz0 = EP_RISER_X - EP_X - EP_RISER_W / 2, EP_RISER_JOG_Z + 10
     ax.add_patch(R((_rx0, _rz0), EP_RISER_W, eh1 + 60 - _rz0, fc="#E8E8E8", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=2.5))
     varrow(ax, _rx0 + EP_RISER_W / 2, eh1 + 40, eh1 + 85, col=C_OUT, lw=1.0)
-    ax.text(_rx0 + EP_RISER_W + 8, eh1 - 20, "40×25 PVC riser\ntrunk on the wall\n(behind the MPPT)\n→ ceiling trunk:\nCct A, B, C, D, F", ha="left", va="center",
-            fontsize=4.8, color=C_DIM, zorder=6, bbox=dict(fc="white", ec="none", pad=0.5))
+    ax.text(_rx0 + EP_RISER_W + 8, (top + em.RM_Z0) / 2, "40×25 PVC riser trunk\non the wall (behind\nthe MPPT) → ceiling:\nCct A, B, C, D, F", ha="left", va="center",
+            fontsize=4.4, color=C_DIM, zorder=6, bbox=dict(fc="white", ec="none", pad=0.5))
 
     # ── feed one-line ──
     _mcx = _mx + MRBF_L / 2
@@ -1856,6 +1871,7 @@ def draw_sheet5():
         "· Feed: Battery (+) → 200A MRBF → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
         "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
         "· Charge: PV array → MPPT 100/50 → busbars.  Layout mirrors the 3D model; ratings per Sheet 1.",
+        f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×{BUSBAR_SCREW_L} zinc pan head through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
     ], tx, botline - 50, spacing=32, fs=6, wrap=60, width=700)
 
     _mirror_panel(ax, -20, EP_COL_W + 20)                 # operator's view: from inside, facing the board
@@ -2083,10 +2099,10 @@ def draw_sheet6():
     corr_band(cut_top, sec_h + 24 + fl_draw, up=True)
     corr_band(-24 - fl_draw, cut_bot, up=False)
 
-    # ── Flange (on the crests) + flashing/silicone in the valleys under it ──
-    for (yy0, yy1) in [(cut_top, cut_top + fl_draw), (cut_bot - fl_draw, cut_bot)]:
-        ax_b.add_patch(mpatches.Rectangle((crest_x, yy0), wall_int - crest_x, yy1 - yy0,
-                       fc=C_GASKT, ec="none", alpha=0.55, zorder=3.5))
+    # ── Flange (on the crests) + a steel closure welded into each valley at the flange's outer edge ──
+    clo_draw = PWR_PANEL_CLOSURE_T * mm_v * 2               # drawn 2× like the pan walls
+    for yy0 in (cut_top + fl_draw - clo_draw, cut_bot - fl_draw):
+        draw_rect(ax_b, crest_x, yy0, valley_x - crest_x, clo_draw, fc=C_STEEL, color=C_OUT, lw=0.9, zorder=3.5)
     draw_rect(ax_b, crest_x - flange_t, cut_bot - fl_draw, flange_t, sec_h + 2 * (pan_t_draw + fl_draw),
               fc=C_STEEL, color=C_OUT, lw=1.3, zorder=6)
     # ── Pan walls (top + bottom) from the flange to the face plate, and the face plate ──
@@ -2150,8 +2166,9 @@ def draw_sheet6():
     leader(ax_b, face_x1 + hood_d - 1.5, plate_h_draw * 0.55, face_x1 + hood_d + 40, plate_h_draw * 0.62,
            f"COVER HOOD {fmt_mm(PWR_PANEL_COVER_T)}, {fmt_mm(PWR_PANEL_COVER_D)} deep\n(back + top + sides; open bottom)",
            fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax_b, (crest_x + wall_int) / 2, cut_bot - fl_draw * 0.5, -ext_pad + 20, cut_bot - fl_draw - 2,
-           "FLASHING + SILICONE in the valleys\n(water- + light-tight)", fs=6, color=C_GASKT, ha="left", va="top", arrow_style="-|>", font=FONT)
+    leader(ax_b, (crest_x + valley_x) / 2, cut_bot - fl_draw + clo_draw / 2, -ext_pad + 20, cut_bot - fl_draw - 2,
+           f"VALLEY CLOSURES {fmt_mm(PWR_PANEL_CLOSURE_T)} steel,\nwelded in at the flange edge;\nSikaflex-1a at the weld toes\n(water- + light-tight)",
+           fs=6, color=C_OUT, ha="left", va="top", arrow_style="-|>", font=FONT)
     draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{fmt_mm(PLATE_H)} PLATE", fs=6, right=True, font=FONT)
     ax_b.text(-ext_pad + 12, -60, f"Deepest device (shore-inlet cover, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope. Depth axis not to scale.",
               fontsize=5.6, color=C_DIM, ha="left", va="top", **FONT)
@@ -2642,8 +2659,9 @@ def draw_sheet9():
     ax.text(265, 458, "PANEL A — PAN, FLANGE + HOOD PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
 
     # ══ PANEL B — the pan through the corrugated wall (horizontal section at a pan side wall) ══
-    # The flange seats on the corrugation CRESTS and is welded there; flashing + silicone fill the valleys
-    # under it. The pan wall passes through the wall cutout to the face plate, just inside the room.
+    # The flange seats on the corrugation CRESTS and is welded there; where its top and bottom runs bridge a valley, a steel
+    # closure cut to this profile is welded in at the flange edge. The pan wall passes through the wall cutout to the face
+    # plate, just inside the room.
     axb = fig.add_subplot(gs[0, 1]); axb.set_aspect("equal"); axb.axis("off")
     ts, fex = 4.0, 2.0
     CDp = CONTAINER_CORRUGATION_DEPTH
@@ -2656,8 +2674,8 @@ def draw_sheet9():
         yq += length; half.append((xend, min(yq, YV))); i += 1
     axb.add_patch(mpatches.Polygon(half + [(x + ts, y) for (x, y) in half][::-1], closed=True,
                                    fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="xx", zorder=3))
-    axb.add_patch(mpatches.Polygon([(0, 0), (0, FL)] + [(x, y) for (x, y) in half if y <= FL] + [(0, 0)], closed=True,
-                                   fc=C_GASKT, ec="none", alpha=0.8, zorder=2))
+    axb.add_patch(mpatches.Polygon([(0, CR)] + [(x, y) for (x, y) in half if y > CR] + [(0, YV)], closed=True,
+                                   fc=C_STEEL, ec=C_OUT, lw=0.8, ls=(0, (3, 2)), alpha=0.45, zorder=2))   # closure template, beyond the section
     axb.add_patch(mpatches.Rectangle((-T * fex, -T * fex), T * fex, FL + T * fex, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=5))   # flange
     axb.add_patch(mpatches.Polygon([(0, FL), (0, FL + 6), (6, FL)], closed=True, fc=C_OUT, ec=C_OUT, zorder=6))                 # fillet weld
     axb.add_patch(mpatches.Rectangle((-T * fex, -T * fex), BD + T * fex, T * fex, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))   # pan wall
@@ -2665,10 +2683,10 @@ def draw_sheet9():
     axb.text(-36, YV + 32, "EXTERIOR", ha="left", fontsize=6.5, color=C_DIM, **FONT)
     axb.text(146, YV + 32, "INTERIOR", ha="right", fontsize=6.5, color=C_DIM, **FONT)
     leader(axb, -T * fex, FL * 0.6, -38, -40, f"{fmt_mm(FL)} FLANGE\non the crests,\nfillet-welded", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, CDp * 0.6, FL * 0.5, 60, FL + 40, "FLASHING + SILICONE\n(fills the valley under the flange)", fs=5.8, color=C_GASKT, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, CDp * 0.25, (CR + YV) / 2 + 10, 60, FL + 40, f"VALLEY CLOSURE (beyond): {fmt_mm(PWR_PANEL_CLOSURE_T)} plate cut to\nthe valley profile, welded in at the flange's\ntop + bottom edges; Sikaflex-1a at the toes", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(axb, BD * 0.5, -T * fex / 2, 60, -40, f"PAN WALL {fmt_mm(T)} through the wall cutout\n({fmt_mm(BD)}: skin → face plate)", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(axb, BD + FT * fex / 2, -70, 75, -82, f"FACE PLATE — {fmt_mm(PWR_PANEL_FACE_Y)} inside the\nwall's interior face", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, 0, YV * 0.75, 70, YV + 12, f"CORRUGATED WALL — crest 72 · web 68 · valley 70\n(depth {fmt_mm(CDp)}, to scale)", fs=5.5, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, CDp * (YV * 0.75 - CR) / WB + ts / 2, YV * 0.75, 70, YV + 12, f"CORRUGATED WALL — crest 72 · web 68 · valley 70\n(depth {fmt_mm(CDp)}, to scale)", fs=5.5, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     axb.text(55, YV + 44, "PANEL B — PAN THROUGH THE WALL (section at a pan side wall)", ha="center", fontsize=7.4, fontweight="bold", color=C_OUT, **FONT)
 
     # ══ notes ══
@@ -2677,7 +2695,7 @@ def draw_sheet9():
         "Linear ±0.5mm · hole positions ±0.4mm · deburr all cut edges",
         f"Material: mild steel — {fmt_mm(FT)} face plate, {fmt_mm(T)} pan walls + flange, {fmt_mm(CT)} hood · pan welds continuous",
         f"Recess: the face plate sits {fmt_mm(PWR_PANEL_FACE_Y)} inside the room; the deepest device ({fmt_mm(PWR_PANEL_PROUD)}) stops {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the wall skin (ISO envelope)",
-        f"Wall: cut a {fmt_num(W + 2 * T)}×{fmt_mm(H + 2 * T)} opening; flange welded to the crests, flashing + silicone in the valleys — water- AND light-tight",
+        f"Wall: cut a {fmt_num(W + 2 * T)}×{fmt_mm(H + 2 * T)} opening; flange welded to the crests; a {fmt_mm(PWR_PANEL_CLOSURE_T)} steel closure, cut to the measured corrugation profile, welded into every valley the flange's top and bottom runs bridge, at the flange edge; Sikaflex-1a bead along every weld toe — water- AND light-tight, all steel",
         "Finish: matte-black, LIGHT-TIGHT inside and out (pinhole camera — any leak fogs the print); paint the exterior to match",
         "Every device gasketed to the face plate with an opaque light-baffle behind its cavity; the hood closes the back.",
     ]

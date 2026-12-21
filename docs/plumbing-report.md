@@ -565,7 +565,7 @@ space the housing off the ply so the sump bowl hangs free and clears for cartrid
 ### 6.2 Pump Mounting
 
 Each Shurflo 2088 screws to the pump shirt through the four 0.188in (Ø5) holes
-in its built-in rubber mounting feet ([Shurflo 2088-554-144 drawing](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) — no separate bracket. Pump body orientation
+in its built-in rubber mounting feet ([Shurflo 2088-554-144 drawing](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) — no separate bracket: #8 × 1in stainless pan-head wood screws, a flat washer under each head so it doesn't cut the rubber. Pump body orientation
 is vertical with ports at the head (top), facing left and
 right. This orientation keeps the column inside the <!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm -->mm-wide
 shirt and allows gravity to assist with priming.

@@ -46,6 +46,14 @@ C_ZONE_R      = "#E8F3FF"   # right zone tint
 C_ZONE_OPT    = "#F0F8F0"   # optical zone tint
 
 WALL  = 40   # schematic wall thickness
+END_LBL_GAP = 40          # end-wall name, just outside the wall
+END_LBL_Y = C_WID * 0.8   # end-wall names sit clear of the drum inlet / fan penetrations at mid-width
+RAIL_LBL_DX = 350         # rail callout pulled back into the far walkway, under the rail
+EVAP_LBL_GAP = 40         # evap-duct callout just inboard of the near walkway
+SWUNG_LBL_DX, SWUNG_LBL_DY = 120, 140   # swung-drum callout off the ghost's lower-right edge
+PIVOT_LBL_DY = 70         # pivot name below its post marker
+FP_DIM_DX = 500           # film-plane depth dim stacked outboard of the interior-width dim
+EGRESS_LBL_DX, EGRESS_LBL_DY = 200, 90  # egress label in the door-side margin, under the arrow tip
 
 
 def equip_rect(ax, x, y, w, h, col, label, label_color="#FFFFFF", zorder=6, alpha=0.88):
@@ -134,9 +142,9 @@ def floor_plan():
             color=C_OUT, fontsize=7, ha="center", va="center", **FONT, zorder=4)
     ax.text(C_LEN/2, C_WID + WALL/2, "FAR WALL — IMAGE PLANE SIDE  (20ft LONG SIDE)",
             color=C_OUT, fontsize=7, ha="center", va="center", **FONT, zorder=4)
-    ax.text(-WALL/2, C_WID/2, "CARGO\nDOOR\nEND", color=C_OUT, fontsize=6,
+    ax.text(-WALL - END_LBL_GAP, END_LBL_Y, "CARGO DOOR END", color=C_OUT, fontsize=6,
             ha="center", va="center", **FONT, rotation=90, zorder=4)
-    ax.text(C_LEN + WALL/2 + 5, C_WID/2, "SEALED END", color=C_OUT, fontsize=6,
+    ax.text(C_LEN + WALL + END_LBL_GAP, END_LBL_Y, "SEALED END", color=C_OUT, fontsize=6,
             ha="center", va="center", **FONT, rotation=90, zorder=4)
 
     # Structural ribs
@@ -149,8 +157,9 @@ def floor_plan():
             color=C_RAIL, lw=2.5, zorder=5)
     ax.plot([RAIL_X_L, RAIL_X_L], [FP_Y_MIN, FP_Y + RAIL_W], color=C_RAIL, lw=2.0, zorder=5)
     ax.plot([RAIL_X_R, RAIL_X_R], [FP_Y_MIN, FP_Y + RAIL_W], color=C_RAIL, lw=2.0, zorder=5)
-    ax.text(RAIL_X_R + 80, FP_Y, f"FILM PLANE RAILS\n(X={RAIL_X_L}–{fmt_mm(RAIL_X_R)})",
-            color=C_RAIL, fontsize=6.5, ha="left", va="center", **FONT)
+    leader(ax, RAIL_X_R, FP_Y, RAIL_X_R - RAIL_LBL_DX, (WALKWAY_FAR_YD + FP_Y) / 2,
+           f"FILM PLANE RAILS (X={RAIL_X_L}–{fmt_mm(RAIL_X_R)})",
+           fs=6.5, color=C_RAIL, ha="right", va="center", font=FONT, lbl_bg=True)
 
     # ── Film fabric / muslin ──────────────────────────────────────────────────
     ax.plot([FP_X_L, FP_X_R], [FP_Y, FP_Y],
@@ -170,7 +179,7 @@ def floor_plan():
     ax.annotate("", xy=(PH_X, FP_Y - 40), xytext=(PH_X, 80),
                 arrowprops=dict(arrowstyle="->", color=C_OPT, lw=1.5,
                                 mutation_scale=10, ls="--"))
-    ax.text(PH_X + 50, C_WID/2 + 250, f"OPTICAL AXIS\n{fmt_mm(C_WID)}",
+    ax.text(PH_X + 50, C_WID/2 + 250, f"OPTICAL AXIS\nf = {fmt_mm(PH_F)}",
             color=C_OPT, fontsize=7, ha="left", va="center", **FONT)
 
     # ── LEFT END ZONE — equipment ─────────────────────────────────────────────
@@ -185,16 +194,17 @@ def floor_plan():
         (0, DRUM_FP_CY), DRUM_R, -90, 90,
         fc="#FFE8D0", ec=C_PINHOLE, lw=1.2, alpha=0.6, zorder=5)
     ax.add_patch(drum_fp)
-    ax.text(DRUM_R - 160, DRUM_FP_CY,
-            f"DRUM\nfootprint\n{fmt_dia(DRUM_D)}mm",
-            color=C_PINHOLE, fontsize=5.5, ha="left", va="center", **FONT, zorder=6)
+    ax.text(ZONE_L_END / 2, DRUM_FP_CY - DRUM_R * 0.6,
+            f"DRUM\nfootprint\n{fmt_dia(DRUM_D)}",
+            color=C_PINHOLE, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
     penetration(ax, 0, DRUM_FP_CY, r=80,
                 col=C_PINHOLE, label="DRUM\nINLET", label_offset=(-180, -30))
 
     # Evap duct penetration — cooler is external (rev 7)
-    penetration(ax, EVAP_DUCT_X, 0, r=EVAP_DUCT_D / 2, col=C_EVAP,
-                label=f"EVAP DUCT\n{fmt_dia(EVAP_DUCT_D)}\n(EXT. COOLER)",
-                label_offset=(0, EVAP_DUCT_D / 2 + 60))
+    penetration(ax, EVAP_DUCT_X, 0, r=EVAP_DUCT_D / 2, col=C_EVAP)
+    leader(ax, EVAP_DUCT_X, EVAP_DUCT_D / 2, EVAP_DUCT_X, WALKWAY_NEAR_YD + WALKWAY_W + EVAP_LBL_GAP,
+           f"EVAP DUCT\n{fmt_dia(EVAP_DUCT_D)}\n(EXT. COOLER)",
+           fs=6, color=C_EVAP, ha="center", va="bottom", font=FONT)
 
     # ── PINHOLE WALL (Y=0 face) — wall-mounted items ──────────────────────────
     # Electrical panel (thin strip at Y=0) — Z=1500–2100 (rev11: dropped 150 for brace-beam clearance)
@@ -278,14 +288,15 @@ def floor_plan():
     _dctr = _rot(DRUM_CX, C_WID / 2, _L)
     ax.add_patch(Circle(_dctr, DRUM_R, fc="none", ec=C_DIM, lw=1.0,
                         ls=GHOST_LS, zorder=4, alpha=GHOST_A))
-    ax.text(_dctr[0], _dctr[1], "PANEL + DRUM\n(SWUNG 56°,\nTRANSPORT)",
-            color=C_DIM, fontsize=5.5, ha="center", va="center", **FONT,
-            alpha=0.5, zorder=5)
+    _dtip = (_dctr[0] + DRUM_R * np.cos(np.radians(-45)), _dctr[1] + DRUM_R * np.sin(np.radians(-45)))
+    leader(ax, *_dtip, _dtip[0] + SWUNG_LBL_DX, _dtip[1] - SWUNG_LBL_DY,
+           f"PANEL + DRUM\n(SWUNG {int(SWING_LOCK_DEG)}°, TRANSPORT)",
+           fs=5.5, color=C_DIM, ha="left", va="top", font=FONT, zorder=5)
     # pivot post marker
     ax.add_patch(Circle((PIVOT_X, PIVOT_YD), 45, fc="none", ec=C_DIM, lw=1.2,
                         zorder=5, alpha=0.7))
-    ax.text(PIVOT_X + 75, PIVOT_YD, "PIVOT Ø89", color=C_DIM, fontsize=5,
-            ha="left", va="center", **FONT, alpha=0.55, zorder=5)
+    ax.text(PIVOT_X, PIVOT_YD - PIVOT_LBL_DY, "PIVOT Ø89", color=C_DIM, fontsize=5,
+            ha="center", va="top", **FONT, alpha=0.55, zorder=5)
     # rotation arc traced by the bay front-right corner (operational 0° → transport 56°)
     _arc = [_rot(BAY_FRONT_X, PANEL_CORNER_YD_R, dd) for dd in np.linspace(0, _L, 24)]
     ax.plot([p[0] for p in _arc], [p[1] for p in _arc], color=C_DIM, lw=0.7,
@@ -416,12 +427,12 @@ def floor_plan():
     # ── Dimension annotations ─────────────────────────────────────────────────
     draw_dim_h(ax, 0, C_LEN, C_WID + 300, f"{fmt_mm(C_LEN)}  ({C_LEN/304.8:.1f}ft)  INTERIOR LENGTH", font=FONT)
     draw_dim_v(ax, C_LEN + 200, 0, C_WID,
-          f"{fmt_mm(C_WID)}\nINTERIOR\nWIDTH\n(=FOCAL\nLENGTH)", right=True, font=FONT)
+          f"{fmt_mm(C_WID)}\nINTERIOR\nWIDTH", right=True, font=FONT)
     draw_dim_h(ax, 0, ZONE_L_END, -PAD_B + 600, f"{fmt_mm(ZONE_L_END)}\nLEFT ZONE", fs=6, font=FONT)
     draw_dim_h(ax, ZONE_L_END, ZONE_R_START, -PAD_B + 600, f"{fmt_mm(ZONE_R_START-ZONE_L_END)} OPTICAL ZONE", fs=6, font=FONT)
     draw_dim_h(ax, ZONE_R_START, C_LEN, -PAD_B + 600, f"{fmt_mm(C_LEN-ZONE_R_START)} RIGHT ZONE", fs=6, font=FONT)
     draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{fmt_mm(FP_W)}  FILM PLANE WIDTH", fs=6, font=FONT)
-    draw_dim_v(ax, PAD_L + 100, 0, FP_Y+100, f"Y={fmt_mm(FP_Y)}\nFILM PLANE\nDEPTH", fs=6, right=True, font=FONT)
+    draw_dim_v(ax, C_LEN + FP_DIM_DX, 0, FP_Y, f"Y={fmt_mm(FP_Y)}\nFILM PLANE\nDEPTH", fs=6, right=True, font=FONT)
 
     # ── Shadow-free proof callout ─────────────────────────────────────────────
 #     proof_x = C_LEN/2
@@ -508,9 +519,9 @@ def floor_plan():
                 arrowprops=dict(arrowstyle="->", color="#20A020", lw=2.0,
                                 linestyle="-", mutation_scale=12),
                 zorder=15)
-    ax.text(EGRESS_ARROW_X, EGRESS_MID_Y + 90,
-            f"EGRESS PATH — {fmt_mm(EGRESS_GAP)} CLEAR (FULL WIDTH)",
-            color="#20A020", fontsize=6.5, ha="center", va="bottom",
+    ax.text(-WALL - EGRESS_LBL_DX, EGRESS_MID_Y - EGRESS_LBL_DY,
+            f"EGRESS PATH\n{fmt_mm(EGRESS_GAP)} CLEAR (FULL WIDTH)",
+            color="#20A020", fontsize=6.5, ha="right", va="top",
             fontweight="bold", **FONT, zorder=10)
 
     title_block(ax, "SHEET 1 OF 1",

@@ -67,6 +67,9 @@ def _save(fig, name):
     fig.savefig(path, dpi=DIAGRAM_DPI, bbox_inches="tight"); plt.close(fig); print(f"  {path} saved")
 
 
+WELL_NOTE_DX, WELL_NOTE_DY = 200, 130   # pickup-well note in the open band left of the A/B cut letters
+
+
 # ── Sheet 1 — PLAN ────────────────────────────────────────────────────────────
 def sheet1():
     fig = plt.figure(figsize=(13, 8.4))
@@ -93,9 +96,10 @@ def sheet1():
     for wx in (SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R):
         ax.add_patch(Rectangle((wx - PROC_TRAY_BRIDGE_W / 2, YN), PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L,
                                facecolor=C_BRIDGE, edgecolor="#111", lw=0.9, zorder=6))
-    ax.text(XC + 110, YN - 130, f"single CENTER pickup well {PROC_TRAY_SUMP_W} × {fmt_mm(PROC_TRAY_SUMP_D)},\n"
-            f"pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter, bottom on Z0\n(P-04 suction rises through the walkway,\nup the pinhole wall to P-04)",
-            ha="left", va="top", fontsize=8.5, color=C_WATER, fontweight="bold")
+    leader(ax, WELL_XA, YN, XC - WELL_NOTE_DX, YN - WELL_NOTE_DY,
+           f"single CENTER pickup well {PROC_TRAY_SUMP_W} × {fmt_mm(PROC_TRAY_SUMP_D)},\n"
+           f"pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter, bottom on Z0\n(P-04 suction rises through the walkway,\nup the pinhole wall to P-04)",
+           fs=8.5, color=C_WATER, ha="right", va="top", arrow_style="->", font={"fontweight": "bold"}, relpos=(1, 1))
     ax.text(XC, YN + PROC_TRAY_GUTTER_W + 55, f"near-rim GUTTER ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} brake offset) falls 1:{GUT_RATIO} both ways → center",
             ha="center", fontsize=8.5, color=C_WATER, bbox=LBL_BG, zorder=7)
     s1, s2 = PROC_TRAY_SEAMS_X

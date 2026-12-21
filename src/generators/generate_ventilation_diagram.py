@@ -26,7 +26,7 @@ from tbs_constants import (
     DIAGRAMS_DIR,
     SWUNG_DOOR_CLEARANCE_MM,
 )
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, LBL_BG, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
 from tbs_constants import C_WID, FAN_B_H, FAN_B_YD, FAN_A_MARGIN, SWING_LOCK_DEG, cone_left
 from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
@@ -191,8 +191,8 @@ def draw_sheet1():
         ax.plot([pf_a_x0 + PF_T * 0.30, pf_a_x0 + PF_T * 0.70],
                 [FA_Y + sgn * R_PF * 0.30, FA_Y + sgn * R_PF * 0.80],
                 color=C_DIM, lw=1.0, alpha=0.5, zorder=6)
-    ax.text(FA_X, FA_Y + R_PF + 1.25, "A", ha="center", va="bottom",
-            fontsize=8.5, fontweight="bold", color=C_OUT, zorder=7)
+    ax.text(FA_X, FA_Y + R_PF + 4, "A", ha="center", va="bottom",
+            fontsize=8.5, fontweight="bold", color=C_OUT, zorder=7, bbox=LBL_BG)
 
     # Airflow: container → fan → baffle → grille → exterior left (leftward, out)
     ax.annotate("", xy=(CX - 40, FA_Y),
@@ -238,8 +238,8 @@ def draw_sheet1():
         ax.plot([pf_x0 + PF_T * 0.30, pf_x0 + PF_T * 0.70],
                 [FB_Y + sgn * R_PF * 0.30, FB_Y + sgn * R_PF * 0.80],
                 color=C_DIM, lw=1.0, alpha=0.5, zorder=6)
-    ax.text(FB_X, FB_Y + R_PF + 1.25, "B", ha="center", va="bottom",
-            fontsize=8.5, fontweight="bold", color=C_OUT, zorder=7)
+    ax.text(FB_X, FB_Y + R_PF + 4, "B", ha="center", va="bottom",
+            fontsize=8.5, fontweight="bold", color=C_OUT, zorder=7, bbox=LBL_BG)
 
     # Airflow: exterior right → grille → baffle → fan (leftward into container)
     ax.annotate("", xy=(CX + CW, FB_Y),
@@ -655,10 +655,10 @@ def draw_sheet2():
     # ── Dimension lines ───────────────────────────────────────────────────────
     draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{fmt_mm(DUCT_DEPTH)}  (duct depth)", fs=7.5, zorder=10, color=C_DIM)
     draw_dim_v(ax, DX + 50, DZ, DZ + DH, f"{fmt_mm(DUCT_HEIGHT)}", fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_h(ax, WALL_X, WALL_X + WALL_T, DZ + DH + 25, "wall", fs=7.5, zorder=10, color=C_DIM)
-    ax.plot([WALL_X, WALL_X], [DZ + DH, DZ + DH + 30],
+    draw_dim_h(ax, WALL_X, WALL_X + WALL_T, WZB - 20, "wall", fs=7.5, zorder=10, color=C_DIM, above=False)
+    ax.plot([WALL_X, WALL_X], [WZB, WZB - 25],
             color=C_DIM, lw=0.5, ls=":")
-    ax.plot([WALL_X + WALL_T, WALL_X + WALL_T], [DZ + DH, DZ + DH + 30],
+    ax.plot([WALL_X + WALL_T, WALL_X + WALL_T], [WZB, WZB - 25],
             color=C_DIM, lw=0.5, ls=":")
     draw_dim_h(ax, FB, FB + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", fs=7.5, zorder=10, color=C_DIM)
 
@@ -793,8 +793,8 @@ def draw_sheet3():
         draw_rect(ax, DX, ry, DD, SK, fc=C_STEEL, lw=0.8, zorder=4)
     ax.add_patch(mpatches.Rectangle((DX, DZ + SK), DD, int_h, fc="#2A2A2A", ec="none", zorder=2, alpha=0.12))
     AIR_GAP = 75
-    B1_X = DX + int_d * 0.30; B1_H = int_h - AIR_GAP; B1_Z = DZ + SK + int_h - B1_H
-    B2_X = DX + int_d * 0.70; B2_H = int_h - AIR_GAP; B2_Z = DZ + SK
+    B1_X = DX + int_d * 0.30; B1_H = int_h - AIR_GAP; B1_Z = DZ + SK                 # wall-side plate: body at low Yd (down — plan from above), as the 3D
+    B2_X = DX + int_d * 0.70; B2_H = int_h - AIR_GAP; B2_Z = DZ + SK + int_h - B2_H  # fan-side plate: body at high Yd
     draw_rect(ax, B1_X, B1_Z, BF_T, B1_H, fc=C_OUT, lw=0.5, zorder=5)
     draw_rect(ax, B2_X, B2_Z, BF_T, B2_H, fc=C_OUT, lw=0.5, zorder=5)
     ax.text(DX + DD / 2, DZ + SK + int_h * 0.5, "BAFFLE DUCT\nFLAT BLACK\n(light-tight S-path)",
@@ -904,8 +904,8 @@ def draw_sheet4():
     leader(ax, TEK, -TEK, FL / 2 + 30, -FL / 2 + 20, "4× Ø5.5 — #14 TEK → corrugation crests\n(back flange corners)", fs=8, color=C, arrow_style="->", ha="left")
     axx = CW / 2 - 30                      # cut through the louvre opening
     ax.plot([axx, axx], [-FL / 2 - 10, FL / 2 + 6], color=C, lw=0.9, ls=(0, (9, 3, 2, 3)))
-    ax.text(axx - 6, FL / 2 + 8, "A", ha="right", va="bottom", fontsize=9, fontweight="bold", color=C)
-    ax.text(axx - 6, -FL / 2 - 12, "A", ha="right", va="top", fontsize=9, fontweight="bold", color=C)
+    ax.text(axx - 6, FL / 2 + 3, "A", ha="right", va="bottom", fontsize=9, fontweight="bold", color=C)
+    ax.text(axx - 6, -FL / 2 - 3, "A", ha="right", va="top", fontsize=9, fontweight="bold", color=C)
     # ── SECTION A–A (hat profile; wall to the right) ──
     ax.text(SX - BD / 2, FL / 2 + 70, "SECTION A–A", ha="center", fontsize=12, fontweight="bold", color=C)
     HI = FC / 2 - BT
@@ -915,7 +915,7 @@ def draw_sheet4():
         draw_rect(ax, SX - BD, (CH / 2 if sg > 0 else -FC / 2), BT, FC / 2 - CH / 2, fc=C_ALUM, color=C, lw=1.2)  # face, cut through the opening
     ax.plot([SX, SX], [-FL / 2 - 30, FL / 2 + 30], color="#777", lw=1.0, ls=(0, (6, 3)))
     ax.text(SX + 6, FL / 2 + 26, "wall crests", fontsize=7, color="#555", va="top")
-    draw_dim_h(ax, SX - BD, SX, -FL / 2 - 22, f"{fmt_mm(BD)}", fs=8, color=C, above=False)
+    draw_dim_h(ax, SX - BD, SX, -FL / 2 - 22, f"{fmt_mm(BD)}", fs=8, color=C, above=False, lbl_bg=True)
     leader(ax, SX - BT / 2, FL / 2 - 10, SX + 60, FL / 2 - 60, f"{fmt_mm(BT)} 5052-H32 Al, folded\n+ corners welded or riveted", fs=7.5, color=C, arrow_style="->", ha="left")
     draw_notes(ax, [
         f"Material: {fmt_mm(FAN_A_BOX_T)} 5052-H32 aluminum sheet, hat section — {fmt_mm(FL)} sq. back flange, {fmt_mm(BD)} walls, {fmt_mm(FC)} sq. face. Deburr all edges.",
@@ -959,9 +959,9 @@ def draw_sheet5():
     ax.add_patch(mpatches.Rectangle((0, IZ - R - 6), EVAP_SEAT_L, 2 * R + 12, fc="none", ec=C, lw=1.2, hatch="////"))
     ax.add_patch(mpatches.Rectangle((-WALL_T - (EVAP_COUPLING_L - EVAP_COUPLING_IN), IZ - R + 1), EVAP_COUPLING_L, 2 * R - 2,
                                     fc="none", ec=C, lw=1.0, ls=(0, (6, 3))))
-    ax.text(-WALL_T - 30, IZ + R + 12, "push-in coupling\n(on the duct, removable)", ha="center", va="bottom", fontsize=7, color=C)
+    ax.text(-WALL_T - 5, IZ + R + 12, "push-in coupling\n(on the duct, removable)", ha="right", va="bottom", fontsize=7, color=C)
     for (x0, y0), (x1, y1) in (((8, IZ), (BY - 12, IZ)), ((BY / 2, IZ - R - 20), (BY / 2, GAP / 2 + 10)), ((BY / 2 + 8, GAP / 2), (BY + 30, GAP / 2)),
-                               ((BY + 52, GAP + 20), (BY + 52, H + 70))):
+                               ((BY + 52, GAP + 20), (BY + 52, H + 20))):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=CL, lw=1.4))
     ax.text(BY + 60, H + 76, "AIR OUT (top slot)", fontsize=8, color=CL)
     draw_dim_h(ax, 0, D, -40, f"{fmt_mm(D)}", fs=8, above=False)
@@ -981,7 +981,7 @@ def draw_sheet5():
     ax.add_patch(mpatches.Circle((FX + IX, IZ), R, fc="none", ec=C, lw=1.0, ls=(0, (6, 3))))
     ax.plot([FX + IX - R - 15, FX + IX + R + 15], [IZ, IZ], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)))
     ax.plot([FX + IX, FX + IX], [IZ - R - 15, IZ + R + 15], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)))
-    ax.text(FX + IX, IZ, "INLET Ø8in\n(behind)", ha="center", va="center", fontsize=8, color=C)
+    ax.text(FX + IX, IZ, "INLET Ø8in\n(behind)", ha="center", va="center", fontsize=8, color=C, bbox=LBL_BG)
     for sy in (-112, H + 60):
         ax.plot([FX + IX, FX + IX], [sy, sy + 22], color=C, lw=1.6)
         ax.text(FX + IX - 8, sy + 11, "A", ha="right", va="center", fontsize=10, fontweight="bold", color=C)

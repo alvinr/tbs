@@ -293,16 +293,8 @@ ax.text(sx(SUMP_X_L - 40), sz(TRAY_FLOOR_Z / 2 + 20),
         "SUMP WELL", ha="right", va="center",
         fontsize=4.5, color="#0D47A1", zorder=10, **FONT)
 
-ax.text(sx(TUBE_X - 40), sz(TRAY_RIM_TOP + 5),
-        "PICKUP TUBE", ha="right", va="bottom",
-        fontsize=4.5, color="#666666", zorder=10, **FONT)
-# Leader from pickup label to tube
-ax.plot([sx(TUBE_X - 35), sx(TUBE_X - 5)],
-        [sz(TRAY_RIM_TOP + 5), sz(TRAY_RIM_TOP + 5)],
-        color="#666666", lw=0.3, zorder=10)
-ax.plot([sx(TUBE_X - 5), sx(TUBE_X)],
-        [sz(TRAY_RIM_TOP + 5), sz(TUBE_Z_TOP - 5)],
-        color="#666666", lw=0.3, zorder=10)
+leader(ax, sx(TUBE_X), sz(TRAY_RIM_TOP + 5), sx(TUBE_X + 90), sz(TRAY_RIM_TOP + 5),
+       "PICKUP TUBE", fs=4.5, color="#666666", ha="right", zorder=10)
 
 # ── Zone labels for empty areas ───────────────────────────────────────────
 # Left end zone (X=0–260mm, cargo door / hinged panel)
@@ -339,8 +331,9 @@ equip_block(EVAP_STOW_X, EVAP_STOW_Z, EVAP_W, EVAP_H,
 
 # ── External power panel (penetration box, exterior — dashed outline) ──────
 equip_block(PWR_PANEL_X, PWR_PANEL_Z, PWR_PANEL_W, PWR_PANEL_H,
-            "EXT. POWER\nPANEL\n(FLUSH)", C_ALUM,
-            ls="--", alpha=0.4, label_fs=4.5)
+            "", C_ALUM, ls="--", alpha=0.4)
+ax.text(sx(PWR_PANEL_X + PWR_PANEL_W / 2), sz(PWR_PANEL_Z + PWR_PANEL_H * 0.3),      # low in the box: the shelf label sits above
+        "EXT. POWER\nPANEL\n(FLUSH)", ha="center", va="center", fontsize=4.5, color=C_OUT, zorder=6, **FONT)
 
 # ── Electrical panel (EP) ──────────────────────────────────────────────────
 equip_block(EP_X, EP_H_LO, EP_W, EP_H_HI - EP_H_LO,
@@ -546,7 +539,7 @@ ax.text(sx(TAP_X), sz(BV04_Z), "BV\n04",
 
 # Tap spout symbol (at the gooseneck outlet, over the shelf)
 leader(ax, sx(TAP_X + SPOUT_DX), sz(TAP_Z),
-       sx(TAP_X + SPOUT_DX + 180), sz(TAP_Z - 90),
+       sx(TAP_X - 35), sz(TAP_Z - 30),
        "TAP-01", fs=4.5, color=C_DIM, zorder=10)
 
 # ── Pull-cord switches ───────────────────────────────────────────────────
@@ -604,7 +597,7 @@ lx0 = C_LEN + 45
 
 # Pinhole height
 draw_dim_v(ax, lx0, sz(0), sz(PH_H),
-           f"{fmt_mm(PH_H)}\nContainer floor to Pinhole", fs=5, right=True)
+           f"{fmt_mm(PH_H)}\nContainer floor to Pinhole", fs=5, right=False)
 
 # ── Horizontal dims below floor ─────────────────────────────────────────────
 row1_z = -60     # first dim row, 60mm below floor
@@ -633,17 +626,17 @@ draw_dim_v(ax, rx1, sz(EP_H_HI), sz(C_HGT),
 # 6. X-POSITION ANNOTATIONS (absolute positions along top)
 # ═══════════════════════════════════════════════════════════════════════════
 ann_y = C_HGT + 45
-items = [
-    (EVAP_DUCT_X, f"DUCT\nX={EVAP_DUCT_X}"),
-    (EP_X, f"EP\nX={EP_X}"),
-    (BA_X, f"BAT\nX={BA_X}"),
-    (PH_X, f"PH\nX={PH_X}"),
-    (TAP_X, f"TAP\nX={TAP_X}"),
+items = [                                   # EP and BAT stand 6mm apart: their labels flank the pair (axis inverted)
+    (EVAP_DUCT_X, f"DUCT\nX={EVAP_DUCT_X}", "center", 0),
+    (EP_X, f"EP\nX={EP_X}", "left", -4),
+    (BA_X, f"BAT\nX={BA_X}", "right", 4),
+    (PH_X, f"PH\nX={PH_X}", "center", 0),
+    (TAP_X, f"TAP\nX={TAP_X}", "center", 0),
 ]
-for ix_mm, ilabel in items:
+for ix_mm, ilabel, iha, idx in items:
     ax.plot([sx(ix_mm), sx(ix_mm)], [C_HGT, ann_y],
             color=C_DIM, lw=0.3, ls=":", zorder=1)
-    ax.text(sx(ix_mm), ann_y + 15, ilabel, ha="center", va="bottom",
+    ax.text(sx(ix_mm + idx), ann_y + 15, ilabel, ha=iha, va="bottom",
             fontsize=4, color=C_DIM, zorder=10, **FONT)
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -656,8 +649,8 @@ notes = [
     " Chemistry tap branch (¾\") rises to shelf.",
     f"2. Evap cooler is EXTERNAL — its only presence on this wall is the {fmt_dia(EVAP_DUCT_D)}mm duct penetration at X={EVAP_DUCT_X}, Z={EVAP_DUCT_Z}.",
     "3. Pinhole wall carries the FILTER SKID: tray-drain P-04 + SV-02 + DV-02 (skid row under the filters),"
-    " the 3-stage Big Blue bank (F-01/F-02/F-03) high under the ceiling, SV-01 (raised beside F-03), and the",
-    " recycle-spray damper ACC-02 (center-bottom). Corridor pumps P-01/P-02/P-03/P-05 + ACC-01 + DV-01 are",
+    " the 3-stage Big Blue bank (F-01/F-02/F-03) high under the ceiling, SV-01 (raised beside F-03), and the"
+    " recycle-spray damper ACC-02 (center-bottom). Corridor pumps P-01/P-02/P-03/P-05 + ACC-01 + DV-01 are"
     " in the IBC corridor. See panel-layout / pinhole-panel detail.",
     "4. Ext. power panel (dashed) is a penetration box on the EXTERIOR face — no interior conflict.",
     f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{fmt_mm(SHELF_DEPTH)} into the near walkway zone.",
@@ -687,8 +680,9 @@ def plan_sy(yd_mm):
 
 def plan_block(xl, xr, yd_near, yd_far, label, fc, *,
                ec=C_OUT, lw=1.0, ls="-", alpha=0.75,
-               label_fs=4.5, label_color=C_OUT, zorder=5):
-    """Draw a component footprint rectangle on the plan view (ax2)."""
+               label_fs=4.5, label_color=C_OUT, zorder=5, label_at=None):
+    """Draw a component footprint rectangle on the plan view (ax2). `label_at` = (X, Yd) of the label
+    when the footprint's center is covered by another block."""
     y_draw = plan_sy(yd_far)
     h_draw = plan_sy(yd_near) - plan_sy(yd_far)
     ax2.add_patch(mpatches.FancyBboxPatch(
@@ -696,8 +690,8 @@ def plan_block(xl, xr, yd_near, yd_far, label, fc, *,
         boxstyle="square,pad=0", fc=fc, ec=ec,
         lw=lw, ls=ls, alpha=alpha, zorder=zorder))
     if label:
-        cx = sx((xl + xr) / 2)
-        cy = plan_sy((yd_near + yd_far) / 2)
+        lx, lyd = label_at or ((xl + xr) / 2, (yd_near + yd_far) / 2)
+        cx, cy = sx(lx), plan_sy(lyd)
         ax2.text(cx, cy, label, ha="center", va="center",
                 fontsize=label_fs, color=label_color,
                 zorder=zorder + 1, **FONT)
@@ -729,21 +723,25 @@ ax2.text(50, plan_sy(WALKWAY_W) - 18,
         fontsize=4.5, color=C_DIM, zorder=10, **FONT)
 
 # ── Component footprints ────────────────────────────────────────────────────
+# Last field: label X, name Yd, Z-range Yd. The battery overlaps the EP's low-X end, so the EP labels center
+# on its uncovered part, the battery name sits in its strip below the EP and its Z range just past its far edge.
+_EP_LBL_X = (BA_X + BA_W + EP_X + EP_W) / 2
 plan_comps = [
     ("ELECTRICAL\nPANEL", EP_X, EP_X + EP_W,
-     0, EP_DEPTH_YD, C_ELEC, f"Z = {EP_H_LO}–{EP_H_HI}"),
+     0, EP_DEPTH_YD, C_ELEC, f"Z = {EP_H_LO}–{EP_H_HI}", (_EP_LBL_X, EP_DEPTH_YD * 0.55, EP_DEPTH_YD * 0.2)),
     ("BATTERY\nBANK", BA_X, BA_X + BA_W,
-     0, BA_DEPTH_YD, C_BATT, f"Z = {BA_H_LO}–{BA_H_HI}"),
+     0, BA_DEPTH_YD, C_BATT, f"Z = {BA_H_LO}–{BA_H_HI}", (BA_X + BA_W / 2, (EP_DEPTH_YD + BA_DEPTH_YD) / 2, BA_DEPTH_YD * 1.2)),
     ("CHEMISTRY\nSHELF", SHELF_X_L, SHELF_X_R,
-     SHELF_YD_NEAR, SHELF_YD_NEAR + SHELF_DEPTH, C_SHELF, f"Z = {SHELF_H}"),
+     SHELF_YD_NEAR, SHELF_YD_NEAR + SHELF_DEPTH, C_SHELF, f"Z = {SHELF_H}",
+     ((SHELF_X_L + SHELF_X_R) / 2, SHELF_YD_NEAR + SHELF_DEPTH / 2, SHELF_YD_NEAR + SHELF_DEPTH * 0.2)),
 ]
 
 # Determine max-egress status: solid if no other component fully covers
 # this component's X range with deeper Yd; ghosted otherwise.
 comp_solid = []
-for i, (_, xl, xr, yn, yf, _, _) in enumerate(plan_comps):
+for i, (_, xl, xr, yn, yf, _, _, _) in enumerate(plan_comps):
     dominated = False
-    for j, (_, oxl, oxr, oyn, oyf, _, _) in enumerate(plan_comps):
+    for j, (_, oxl, oxr, oyn, oyf, _, _, _) in enumerate(plan_comps):
         if i == j:
             continue
         if oxl <= xl and oxr >= xr and oyn <= yn and oyf > yf:
@@ -753,7 +751,7 @@ for i, (_, xl, xr, yn, yf, _, _) in enumerate(plan_comps):
 
 # Draw ghosted components first, then solid on top
 for solid_pass in (False, True):
-    for k, (name, xl, xr, yn, yf, color, zr) in enumerate(plan_comps):
+    for k, (name, xl, xr, yn, yf, color, zr, (lbl_x, lbl_yd, _)) in enumerate(plan_comps):
         is_solid = comp_solid[k]
         if is_solid != solid_pass:
             continue
@@ -765,15 +763,13 @@ for solid_pass in (False, True):
         lbl_col = C_OUT if is_solid else "#999"
         plan_block(xl, xr, yn, yf, name, color,
                    lw=lw_c, ls=ls_c, alpha=alpha, zorder=zo,
-                   label_fs=lbl_fs, label_color=lbl_col)
+                   label_fs=lbl_fs, label_color=lbl_col, label_at=(lbl_x, lbl_yd))
 
 # Z range annotations inside solid components (wall-side portion)
-for k, (name, xl, xr, yn, yf, color, zr) in enumerate(plan_comps):
+for k, (name, xl, xr, yn, yf, color, zr, (lbl_x, _, z_yd)) in enumerate(plan_comps):
     if not comp_solid[k]:
         continue
-    cx = sx((xl + xr) / 2)
-    cy_bot = plan_sy(yn + (yf - yn) * 0.2)
-    ax2.text(cx, cy_bot, zr, ha="center", va="center",
+    ax2.text(sx(lbl_x), plan_sy(z_yd), zr, ha="center", va="center",
             fontsize=4, color="#666", zorder=6, **FONT)
 
 # ── Processing tray near rim (context) ──────────────────────────────────────
@@ -798,19 +794,24 @@ ax2.text((WALKWAY_NEAR_WIDE_X_L + WALKWAY_NEAR_WIDE_X_R) / 2,
 
 # ── Evap cooler transport stowage ghost (plan view) ───────────────────────
 plan_block(EVAP_STOW_X, EVAP_STOW_X + EVAP_W, 0, EVAP_D,
-           "EVAP COOLER\n(TRANSPORT ONLY)", C_EVAP,
+           "EVAP COOLER (TRANSPORT ONLY)", C_EVAP,
            ls="--", alpha=0.25, lw=1.0, zorder=3,
-           label_fs=4, label_color="#666666")
+           label_fs=4, label_color="#666666",
+           label_at=((EVAP_STOW_X + SHELF_X_R) / 2, (SHELF_YD_NEAR + SHELF_DEPTH + EVAP_D) / 2))
 
 # ── Depth dimension lines ───────────────────────────────────────────────────
+# Stacked in the clear walkway band beyond the EP's high-X edge, each traced to its block's far corner.
+PLAN_DIM_GAP = 70
 _dim_items = [
-    (EP_X + EP_W * 0.75, EP_DEPTH_YD, f"{fmt_mm(EP_DEPTH_YD)}", C_ELEC),
-    (BA_X + BA_W * 0.75, BA_DEPTH_YD, f"{fmt_mm(BA_DEPTH_YD)}", C_BATT),
+    (EP_X + EP_W + PLAN_DIM_GAP, EP_X + EP_W, EP_DEPTH_YD, f"{fmt_mm(EP_DEPTH_YD)}", "#9A7400"),
+    (EP_X + EP_W + 2 * PLAN_DIM_GAP, BA_X + BA_W, BA_DEPTH_YD, f"{fmt_mm(BA_DEPTH_YD)}", C_BATT),
 ]
-for _dx_mm, _yd_max, _dlabel, _dcolor in _dim_items:
+for _dx_mm, _x_feat, _yd_max, _dlabel, _dcolor in _dim_items:
+    ax2.plot([sx(_x_feat), sx(_dx_mm)], [plan_sy(_yd_max), plan_sy(_yd_max)],
+             color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
     draw_dim_v(ax2, _dx_mm, plan_sy(0), plan_sy(_yd_max),
                _dlabel, fs=4.5, color=_dcolor,
-               right=False, font=FONT)
+               right=False, font=FONT, lbl_bg=True)
 
 # ── Yd scale marks (right side = low X with inverted axis) ─────────────────
 _yd_scale_x = -60

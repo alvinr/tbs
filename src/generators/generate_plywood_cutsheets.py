@@ -178,6 +178,7 @@ _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NE
 
 CUT_MARGIN = 6       # saw kerf reserved between adjacent pieces (mm)
 BADGE_R = 40         # cut-order badge radius (mm on the sheet)
+BADGE_MASK = dict(boxstyle="square,pad=0", fc="white", ec="none")   # numeral sits on the badge's white disc, not the cut line
 FIT_TOL = 0          # a piece must fit its free rect exactly — any slack cuts it short at a sheet edge or into a
 #                      neighbor. The saw blade is separate: CUT_MARGIN reserves the kerf between pieces
 
@@ -575,10 +576,12 @@ _LBL_FS = 7.0              # in-box piece name
 _DIM_FS = 6.5              # in-box W×H
 _LEAD_FS = 7.0             # leader callout (name + W×H)
 _BADGE_FS = 6.0            # cut-order number
+_LBL_SHRINK = (1.0, 0.93, 0.86)   # in-box label font steps (7 → 6pt floor) when badges hem it in
 _HEAD_FS, _SUB_FS = 11.0, 7.5
 LEAD_WRAP = 20             # characters per leader-callout line (keeps the label column narrow)
 LEAD_STUB_PT = 10          # leader run from the sheet edge out to its label column
-SHEET_GAP_PT = 16          # clear space between a sheet (or its label column) and the next sheet
+LEAD_GAP_LINES = 1.0       # clear space between stacked leader callouts, in callout lines
+SHEET_GAP_PT = 22          # clear space between a sheet (or its label column) and the next sheet
 ROW_GAP_PT = 28            # clear space between rows of sheets
 _PAD_PT = 6                # breathing room inside a box before a label is deemed not to fit
 INF_COST = 1e9             # a leader crossing another leader outweighs any amount of leader length
@@ -654,7 +657,7 @@ def _clash(rect, rects, segs):
 
 
 def _slide_spot(box, bw, bh, rects, segs):
-    """Center for a bw×bh label inside piece `box`: the clearest spot, nearest the piece center first."""
+    """(clash, cx, cy) for a bw×bh label inside piece `box`: the clearest spot, nearest the piece center first."""
     x, y, w, h = box
     sx, sy = max(0, w - bw), max(0, h - bh)
     steps = (0, 0.08, -0.08, 0.16, -0.16, 0.25, -0.25, 0.33, -0.33, 0.42, -0.42, 0.5, -0.5)
@@ -667,7 +670,7 @@ def _slide_spot(box, bw, bh, rects, segs):
             best = (c, cx, cy)
         if c == 0:
             break
-    return best[1], best[2]
+    return best
 
 
 def _crosses(p1, p2, q1, q2):
@@ -822,7 +825,7 @@ def draw_sheet2():
             rects.append((bx - BADGE_R, by - BADGE_R, bx + BADGE_R, by + BADGE_R))
             ax.add_patch(Circle((bx, by), BADGE_R, fc="white", ec=C_CUT, lw=0.8, zorder=7))
             ax.text(bx, by, str(n), ha="center", va="center", fontsize=_BADGE_FS,
-                    fontweight="bold", color=C_CUT, zorder=8, **FONT)
+                    fontweight="bold", color=C_CUT, zorder=8, bbox=BADGE_MASK, **FONT)
         sub_y = oy + h0 + _SUB_FS * 0.6 * pt_mm
         ax.text(ox + w0 / 2, sub_y, f"{thick}mm · {w0}×{h0} · {util:.0f}% used · {ncuts} cuts",
                 ha="center", va="bottom", fontsize=_SUB_FS, color=C_DIM, **FONT)
@@ -837,28 +840,32 @@ def draw_sheet2():
         lx = ox + w0 + LEAD_STUB_PT * pt_mm
         stack = [(ox + tipx, oy + yb, h, txt, _block_wh(r, txt, _LEAD_FS)[1] * mm_px / 2) for tipx, yb, h, txt in leads]
         segs = []
-        for tip, ly, txt in _stack_leaders(stack, lx, _LEAD_FS * 0.5 * pt_mm, rects):
+        for tip, ly, txt in _stack_leaders(stack, lx, _LEAD_FS * LEAD_GAP_LINES * pt_mm, rects):
             segs.append((tip, (lx, ly)))
             leader(ax, *tip, lx, ly, txt, fs=_LEAD_FS, color=C_OUT, ha="left",
                    va="center", arrow_style="-", lw=0.6, font=FONT, relpos=(0, 0.5))
         for (x, yb, w, h, lines, dims, rotate) in inside:
             body = "\n".join(lines)
             pad = _PAD_PT * pt_mm
-            tw = max(_block_wh(r, body, _LBL_FS)[0], _txt_wh(r, dims, _DIM_FS)[0]) * mm_px + pad
-            body_h, dims_h = len(lines) * lh, lh * _DIM_FS / _LBL_FS
-            th = body_h + dims_h + pad
-            cx, cy = _slide_spot((ox + x, oy + yb, w, h), th if rotate else tw, tw if rotate else th, rects, segs)
+            for k in _LBL_SHRINK:                               # a label boxed in by badges steps its font down
+                lfs, dfs = _LBL_FS * k, _DIM_FS * k
+                tw = max(_block_wh(r, body, lfs)[0], _txt_wh(r, dims, dfs)[0]) * mm_px + pad
+                body_h, dims_h = len(lines) * lh * k, lh * k * _DIM_FS / _LBL_FS
+                th = body_h + dims_h + pad
+                c, cx, cy = _slide_spot((ox + x, oy + yb, w, h), th if rotate else tw, tw if rotate else th, rects, segs)
+                if c == 0:
+                    break
             split = (body_h - dims_h) / 2                       # name block above the split, W×H line below it
             if rotate:
                 ax.text(cx - split, cy, body, rotation=90, ha="left", va="center",
-                        linespacing=1.3, fontsize=_LBL_FS, color=C_OUT, **FONT)
+                        linespacing=1.3, fontsize=lfs, color=C_OUT, **FONT)
                 ax.text(cx - split, cy, dims, rotation=90, ha="right", va="center",
-                        fontsize=_DIM_FS, color=C_DIM, **FONT)
+                        fontsize=dfs, color=C_DIM, **FONT)
             else:
                 ax.text(cx, cy - split, body, ha="center", va="bottom",
-                        linespacing=1.3, fontsize=_LBL_FS, color=C_OUT, **FONT)
+                        linespacing=1.3, fontsize=lfs, color=C_OUT, **FONT)
                 ax.text(cx, cy - split, dims, ha="center", va="top",
-                        fontsize=_DIM_FS, color=C_DIM, **FONT)
+                        fontsize=dfs, color=C_DIM, **FONT)
 
     fig.text(0.5, 0.975, "PLYWOOD NESTING — OPTIMIZED CUT LAYOUT",
              ha="center", fontsize=14, fontweight="bold", color=C_OUT, **FONT)
@@ -942,7 +949,7 @@ def _band_panel(fig, band, row, notes):
             ax.plot([end, bx], [sy0, by], color=C_CUT, lw=0.8, ls=(0, (2, 2)), zorder=6)
         ax.add_patch(Circle((bx, by), br, fc="white", ec=C_CUT, lw=1.0, zorder=7))
         ax.text(bx, by, str(n), ha="center", va="center", fontsize=_D_BADGE_FS, fontweight="bold",
-                color=C_CUT, zorder=8, **FONT)
+                color=C_CUT, zorder=8, bbox=BADGE_MASK, **FONT)
         lo_y, hi_x = min(lo_y, by - br), max(hi_x, bx + br)
 
     # dimensions along the band's long side (each piece, then the band), the short side beside it

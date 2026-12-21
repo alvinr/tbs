@@ -19,6 +19,7 @@ import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
+from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
 from tbs_constants import IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
@@ -520,7 +521,7 @@ DV_REACH = 33                            # pipe end from the diverter center: 9m
 C_CHECK = "#8A2BE2"                      # PURPLE — one-way / check valves (vs YELLOW diverters)
 # UPRIGHT pump (filter-style): a vertical body + cap with BOTH ports out the TOP, exiting along
 # ±X (face dir), offset ±26 in Yd (OUT +Yd, IN −Yd).  All pumps (incl. the wall P-02) conform.
-PVB_R, PVB_H, PCAP_H = 50, 180, 30       # vertical body radius / height, head/cap height
+PVB_R, PVB_H, PCAP_H = 50, PUMP_BODY_H, PUMP_CAP_H   # vertical body radius / height, head/cap height
 PORT_REACH = PUMP_YD_SPAN / 2            # 63.5 — center → port tip (Shurflo 2088-554-144: 5.00in/127mm across the
                                          #   1/2in-14 NPSM male ports) → a 13.5mm port stub off the Ø100 body
 PORT_ADAPTER_L = 16.5                    # 1/2in FNPT×slip adapter threaded onto each port; the turn elbow seats on it
@@ -944,7 +945,7 @@ def _cap_inflow(p, nm, yd, approach, col, split=False):
 # Pumps in a SINGLE vertical column (like the filter row) at (PXC, CTR_Y); IN −Yd / OUT +Yd.
 # Order bottom → top: [ACC-01 dead-leg], P-01, P-04, P-05, P-03 (ACC sits BELOW P-01 — swapped to
 # drop the blue ACC knot to the column foot and lift the P-01 suction clear).
-PSTACK = {"P-01": 615, "P-04": 940, "P-05": 1340, "P-03": 1740}  # base Z (P-01 raised +75mm)
+PSTACK = CPANEL_PUMP_BASE_Z                                      # base Z per pump (tbs_constants)
 PIY, POY = CTR_Y - PORT_REACH, CTR_Y + PORT_REACH                # 1117.5 (IN) / 1244.5 (OUT) port-tip Yd
 def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a stack key
 
@@ -1046,7 +1047,7 @@ DV_Z   = 2145                              # 3W-DV-02 center Z — dropped 75mm 
 # DV02X is derived from SHIRT_X below (Phase-1 corridor DV-02 front-face X) — both defined after ACC_R.
 # ACC-01 — SeaFlo bladder accumulator: a single BOTTOM port, plumbed as a vertical DEAD-LEG teed
 # onto the Blue supply line (like the pumps/filters tee in, but the tank's only port is underneath).
-ACC_Z0, ACC_R = 355, 63.5                   # ACC-01 base Z (raised +75mm; column FOOT, below P-01 — swapped); Ø127 body
+ACC_Z0, ACC_R = CPANEL_ACC_Z0, 63.5         # ACC-01 base Z (column FOOT, below P-01); Ø127 body
 ACC_PZ = ACC_Z0 + 28                        # ACC-01 IN/OUT port Z — at the BOTTOM of the body (the
                                             # SeaFlo's ports are underneath); pump-shaped, ports low
 def acc_in():  return (PXC, CTR_Y + ACC_R + 30, ACC_PZ)   # +Yd (from P-01 OUT)

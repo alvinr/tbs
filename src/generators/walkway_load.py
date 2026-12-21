@@ -265,7 +265,7 @@ def _crank_weld():
 def crank_weld_check():
     m, span, svm, sf = _crank_weld()
     _row("Cranked inner beam — miter welds (WW10)", f"{m:.0f} N·m", f"{FY:.0f} MPa", f"{sf:.1f}",
-         f"300 lbf at the bend nearest midspan of the {span:.0f} mm far-arm → cleat span; {k.RWK_CRANK_DEG:.0f}° bend = bending + torsion, "
+         f"300 lbf at the bend nearest midspan of the {span:,.0f} mm far-arm → cleat span; {k.RWK_CRANK_DEG:.0f}° bend = bending + torsion, "
          f"{svm:.0f} MPa von Mises in the tube; CJP miter butt develops the tube")
     return ("\n## CRANKED INNER BEAM — MITER BUTT WELDS (WW10) ##\n"
             f"  bend moment {m:.0f} N·m (span {span:.0f} mm) -> {svm:.0f} MPa von Mises at the {k.RWK_CRANK_DEG:.0f}° miter: SF {sf:.1f} on Fy {FY:.0f} MPa")
@@ -449,7 +449,7 @@ def crank_pieces():
 def _miter_note(lp, sp):
     m = f"{k.RWK_CRANK_MITER_DEG:g}°"
     return (f"{m} miter both ends, parallel; {sp:.0f} mm each edge" if abs(lp - sp) < 0.5 else
-            f"{m} miter; long point {lp:.0f} / short point {sp:.0f} mm")
+            f"{m} miter; long point {lp:,.0f} / short point {sp:,.0f} mm")
 
 
 def cut_list_md():

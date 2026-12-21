@@ -148,7 +148,7 @@ def draw_sheet1():
     nb_x = LX + LW - 8.75
     ax.plot([nb_x, nb_x], [223.25, 140],
             color=C_STEEL, lw=1.5, linestyle="--", zorder=3)
-    wlabel(ax, nb_x + 3, 175, "NEG busbar  2/0 AWG", size=7.0)
+    wlabel(ax, nb_x + 3, 206.5, "NEG busbar  2/0 AWG", size=6.8)
 
     # 4. MRBF terminal fuse — on the battery (+) post, ≤180mm  y=7.82–8.29
     bx = LX + 30
@@ -229,12 +229,12 @@ def draw_sheet1():
     ax.annotate("", xy=(SC_X, es_y + es_h / 2), xytext=(bx + bw, 193),
                 arrowprops=dict(arrowstyle="-|>", color="#6A3DA8",
                                 lw=1.6, linestyle=(0, (4, 2))), zorder=7)
-    wlabel(ax, (bx + bw + SC_X) / 2 - 2.5, 188,
-           "Control 2× 12 AWG  |  pinhole-wall gland", ha="center", size=7.0)
+    wlabel(ax, (bx + bw + SC_X) / 2 - 2.5, 197.25,
+           "Control 2× 12 AWG\npinhole-wall gland\nparallel: either E-stop trips it", ha="center", size=6.8)
     # interior E-stop on the EP face — paralleled with the exterior one (kill from inside too).
     # Sits BELOW the distribution bus (y≈5.98) — the external E-stop is above it — so the bus runs
     # cleanly in the gap between the two E-stop boxes instead of straight through this one.
-    ies_y = 131.5
+    ies_y = 129.5
     rbox(ax, SC_X, ies_y, SC_W, es_h,
          "EMERGENCY CUT-OFF  (E-STOP) — interior EP",
          "Red IP65 mushroom on the EP face  →  also trips contactor OFF (2 of 2)",
@@ -242,8 +242,6 @@ def draw_sheet1():
     ax.annotate("", xy=(SC_X, ies_y + es_h / 2), xytext=(bx + bw, 187.5),
                 arrowprops=dict(arrowstyle="-|>", color="#6A3DA8",
                                 lw=1.6, linestyle=(0, (4, 2))), zorder=7)
-    wlabel(ax, (bx + bw + SC_X) / 2 - 2.5, 160.5,
-           "parallel — either E-stop trips it", ha="center", size=6.6)
 
     # ── LEGEND ────────────────────────────────────────────────────────────────
     lx, ly = SC_X, 35
@@ -371,7 +369,7 @@ def draw_sheet1():
         # Fuse symbol on tap line
         fc_cx = SP_X + 8.25
         ax.add_patch(mpatches.Rectangle(
-            (fc_cx - 3, tap_y - 3), 6, 6,
+            (fc_cx - 4, tap_y - 3), 8, 6,
             fc=C_WARN, ec=C_OUT, lw=1.0, zorder=5))
         ax.text(fc_cx, tap_y, fuse,
                 ha="center", va="center", fontsize=7.0,
@@ -409,7 +407,7 @@ def draw_sheet1():
         nw = CB_W - NOTE_OFF
         ax.add_patch(mpatches.Rectangle((nx, cy), nw, CB_H,
                      fc="white", ec=C_OUT, lw=0.8, zorder=3))
-        wrapped = textwrap.fill(note, width=40)
+        wrapped = textwrap.fill(note, width=34)
         ax.text(nx + nw / 2, tap_y, wrapped,
                 ha="center", va="center", fontsize=7.2, color=C_DIM,
                 linespacing=1.25, zorder=4)
@@ -622,7 +620,7 @@ def draw_sheet2():
     # Drum centerd at X=0 (spans cargo door wall); only draw interior half X=0–DRUM_R
     from tbs_constants import C_LT_DRUM
     equip(0, C_WID//2 - DRUM_R, DRUM_R, DRUM_D, "LT DRUM\n(partial)", C_LT_DRUM,
-          f"{fmt_dia(DRUM_D)}mm vertical axis  Yd={C_WID//2 - DRUM_R}–{C_WID//2 + DRUM_R}mm")
+          f"{fmt_dia(DRUM_D)}mm axis\nYd={C_WID//2 - DRUM_R}–{C_WID//2 + DRUM_R}mm")
 
     # ── Ghost: hinged panel + drum in TRANSPORT position (SWUNG ~56°) ────────
     # rev10: the panel + drum REVOLVE ~56° about the Ø89 pivot (PIVOT_X, PIVOT_YD)
@@ -680,7 +678,9 @@ def draw_sheet2():
 
     # CORRIDOR PUMPS (Yd=1046) — P-01/02/03/05 + ACC (P-04 + the filters are on the pinhole wall)
     equip(PUMP_X, CORRIDOR_YD_NEAR, CPANEL_ZONE_W, CORRIDOR_W,
-          "C", C_PUMP, "Corridor pumps")
+          "C", C_PUMP)
+    ax.text(ix(PUMP_X + CPANEL_ZONE_W) + 40, OY + wt + (CORRIDOR_YD_NEAR + CORRIDOR_W / 2) * S_yd, "Corridor pumps",
+            ha="left", va="center", fontsize=5.5, color=C_DIM, zorder=6)
 
     # RIGHT END ZONE — 4× IBC in 2×2 stack
     # Near column: Blue #1 on top, Brown on bottom
@@ -755,8 +755,8 @@ def draw_sheet2():
         sl_dy2 = OY + wt + sl_yd_max * S_yd
         ax.add_patch(mpatches.Rectangle((sl_dx, sl_dy1), sl_dw, sl_dy2 - sl_dy1,
                      fc="#FFD700", ec=C_OUT, lw=0.8, zorder=5))
-        ax.text(sl_dx + sl_dw + 30, (sl_dy1 + sl_dy2) / 2, "D",
-                ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_OUT)
+        ax.text(sl_dx - 30, (sl_dy1 + sl_dy2) / 2, "D",
+                ha="right", va="center", fontsize=6.5, fontweight="bold", color=C_OUT)
 
     # ── White LED strips (Circuit F) — 4× COB runs: 2 over the tray + 2 bracketing the corridor ──
     C_LED = "#FFFFF0"
@@ -770,8 +770,8 @@ def draw_sheet2():
         wl_dw = max(WL_STRIP_W * S_xi, 40)
         ax.add_patch(mpatches.Rectangle((wl_dx, wl_ty1), wl_dw, wl_ty2 - wl_ty1,
                      fc=C_LED, ec=C_OUT, lw=0.8, zorder=5, alpha=0.9))
-        ax.text(wl_dx + wl_dw / 2, wl_ty1 - 20, "F",
-                ha="center", va="top", fontsize=6.5, fontweight="bold",
+        ax.text(wl_dx + wl_dw + 30, wl_ty1 + 60, "F",
+                ha="left", va="center", fontsize=6.5, fontweight="bold",
                 color=C_OUT, zorder=6)
     # 2 corridor strips — thin E–W rectangles either side of the plumbing panel
     wl_cx0, wl_cx1 = ix(WL_CORR_X0), ix(WL_CORR_X1)
@@ -780,8 +780,8 @@ def draw_sheet2():
         wl_cy = OY + wt + wl_yd * S_yd
         ax.add_patch(mpatches.Rectangle((min(wl_cx0, wl_cx1), wl_cy), abs(wl_cx1 - wl_cx0), wl_cd,
                      fc=C_LED, ec=C_OUT, lw=0.8, zorder=5, alpha=0.9))
-    ax.text((wl_cx0 + wl_cx1) / 2, wl_cy + wl_cd + 15, "F",
-            ha="center", va="bottom", fontsize=6.5, fontweight="bold",
+    ax.text((wl_cx0 + wl_cx1) / 2, wl_cy - 15, "F",
+            ha="center", va="top", fontsize=6.5, fontweight="bold",
             color=C_OUT, zorder=6)
 
     # ── Pull-cord switches — pinhole wall side, near EP ────────────────────
@@ -811,9 +811,10 @@ def draw_sheet2():
     TK_X2 = OX + clen - wt - 25
     ax.plot([TK_X1, TK_X2], [TK_Y, TK_Y],
             color=C_PIPE, lw=4.5, solid_capstyle="round", zorder=6)
-    ax.text((TK_X1+TK_X2)/2 + 825, TK_Y + 120,
-            "40×25mm PVC cable trunking — pinhole wall face (Yd=0)\noutside optical cone",
-            ha="center", va="top", fontsize=7.0, color=C_PIPE, fontweight="bold")
+    TK_LBL_X = (TK_X1 + TK_X2) / 2 + 1400          # below the wall, right of the pinhole callout
+    leader(ax, TK_LBL_X, TK_Y, TK_LBL_X, OY - 40,
+           "40×25mm PVC cable trunking — pinhole wall face (Yd=0)\noutside optical cone",
+           fs=7.0, color=C_PIPE, ha="center", va="top")
 
     # ── Circuit runs off the trunk, in their circuit colors, from the 3D model's own route points (plan = X, Yd) ──
     DUCT_CX = ix(EVAP_DUCT_X)
@@ -838,7 +839,7 @@ def draw_sheet2():
     plan_run([(pw.DIST_BLOCK_X, em.CCT_TRUNK_YD["C1"]), (pw.DIST_BLOCK_X, cwp.CTR_Y)], C_CCT_C1, lw=2.2)   # C1: trunk → across to the corridor block
     plan_run([(pw.P04_DROP_X, 20), (pw.P04_DROP_X, 60), (pw.P04_BODY_X, 60), (pw.P04_BODY_X, pw.SROW_YD)], C_CCT_C2, lw=2.2)   # C2: P-04 branch
     ax.add_patch(mpatches.Rectangle((ix(pw.P04_BODY_X - 50), OY + wt + pw.SROW_YD - 30), 100, 60, fc=C_CCT_C2, ec=C_OUT, lw=0.8, zorder=6))
-    leader(ax, ix(pw.P04_BODY_X), OY + wt + pw.SROW_YD + 30, ix(pw.P04_BODY_X) + 380, OY + wt + 760,
+    leader(ax, ix(pw.P04_BODY_X), OY + wt + pw.SROW_YD + 30, ix(pw.P04_BODY_X) + 200, OY + wt + 760,
            "P-04 tray drain (Cct C2)\nfilter skid", fs=6.0, color=C_CCT_C2)
     plan_run([(p[0], p[1]) for p in em.cct_e_ac_points()], "#E8884A", lw=1.6)   # E: inverter AC line → external-panel GFCI
     ax.plot([ix(em.cct_e_ac_points()[-1][0]), DUCT_CX], [OY + wt / 2, OY + wt / 2], color="#E8884A", lw=1.6, ls="--", zorder=5)   # GFCI → cooler cord (outside)
@@ -976,14 +977,14 @@ def draw_sheet2():
         "DRAWING NOTES:",
         f"1. Pinhole at X={fmt_mm(TBS_PH_X)} on bottom long wall (recentered on new film plane). "
         f"Film plane X={FP_X_L}\u2013{fmt_mm(FP_X_R)} ({fmt_mm(FP_X_R-FP_X_L)} wide) at Yd={fmt_mm(FP_Y)} (racked back). f/{PH_FNO}.",
-        f"2. Shadow-free end zones: Left X=0\u2013{fmt_mm(FP_X_L)} (light trap), ",
+        f"2. Shadow-free end zones: Left X=0\u2013{fmt_mm(FP_X_L)} (light trap), "
         f"Right X={FP_X_R}\u2013{fmt_mm(C_LEN)} (IBCs only). Evap cooler external via "
         f"{fmt_dia(EVAP_DUCT_D)} duct at X={fmt_mm(EVAP_DUCT_X)}. Amber cone \u2014 keep entirely clear.",
         "3. Cable trunking (40\u00d725mm PVC) on pinhole wall face (Yd=0) \u2014 outside "
         "optical cone. Drop conduits (10mm corrugated) to each device.",
         f"4. Light trap (housed revolving door, {fmt_dia(DRUM_D)} vertical axis) in left end zone \u2014 "
         "integral to cargo-door hinged panel. See Hinged Panel drawings (\u00a712).",
-        "5. Circuit F (white LED strips) and Circuit D (safelight) are independently switched ",
+        "5. Circuit F (white LED strips) and Circuit D (safelight) are independently switched "
         "via pull-cord ceiling switches on the pinhole wall. White light must be off during operation.",
     ]
     draw_notes(ax, notes, 6200, Y_LO + 1250, spacing=80,
@@ -1136,7 +1137,7 @@ def draw_sheet3():
                  fc=C_PIPE, ec=C_OUT, lw=1.2, zorder=6, alpha=0.85))
     ax.text(OX + wlen / 2, tk_y + tk_h / 2,
             "40×25mm PVC CABLE TRUNKING — FULL LENGTH",
-            ha="center", va="center", fontsize=7.0, fontweight="bold",
+            ha="center", va="center", fontsize=6.0, fontweight="bold",
             color="white", zorder=7)
 
     # ── Helper: wall-mount equipment box ──────────────────────────────────────
@@ -1164,7 +1165,8 @@ def draw_sheet3():
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
     import generate_electrical_model as em
     import generate_pinhole_water_panel as pw
-    wall_equip(em._FANB_BOX_X - 40, FAN_B_H - 45, FAN_B_H + 45, 80, "B", "", em.CCT["B"][0])
+    wall_equip(em._FANB_BOX_X - 40, FAN_B_H - 45, FAN_B_H + 45, 80, "", "", em.CCT["B"][0])
+    ax.text(wx(em._FANB_BOX_X), FAN_B_H, "B", ha="center", va="center", fontsize=7.5, fontweight="bold", color=C_OUT, zorder=6)
     ax.text(wx(em._FANB_BOX_X), FAN_B_H - 75, "Fan B wall box\n(Cct B → coiled\ncord to the fan)",
             ha="center", va="top", fontsize=6.0, color=em.CCT["B"][0], zorder=6)
 
@@ -1175,7 +1177,7 @@ def draw_sheet3():
             fontsize=5.5, color="white", fontweight="bold", zorder=7)
     _ac = em.cct_e_ac_points()
     ax.plot([wx(q[0]) for q in _ac], [q[2] for q in _ac], color="#E8884A", lw=1.8, zorder=7)
-    ax.text(wx(_ac[-1][0]) + 25, PWR_PANEL_Z - 20, "120V AC line\n→ panel GFCI", ha="left", va="top", fontsize=5.5, color="#E8884A", zorder=7)
+    ax.text(wx(_ac[-1][0]) - 25, PWR_PANEL_Z - 20, "120V AC line\n→ panel GFCI", ha="right", va="top", fontsize=5.5, color="#E8884A", zorder=7)
 
     # ── Where circuits leave the trunk to cross the ceiling (into the page): A → Fan A, C1 → the corridor block ──
     for x_off, txt, col in ((em.LOADS["A"][0], "Cct A ⊗ across the ceiling\nto Fan A (end wall)", em.CCT["A"][0]),
@@ -1187,8 +1189,9 @@ def draw_sheet3():
 
     # ── P-04 (tray-drain pump) on the pinhole-wall FILTER SKID — its own Cct-C drop from the trunk ──
     # P-04 relocated to the skid (Phase-2), so it is a pinhole-wall load like the others and gets a drop.
-    wall_equip(PWP_FILTER_X1 - 50, PWP_SROW_Z0, PWP_SROW_Z0 + 180, 100,
-               "P-04", "tray drain\n(Cct C2 · filter skid)", C_PUMP_TINT)
+    wall_equip(PWP_FILTER_X1 - 50, PWP_SROW_Z0, PWP_SROW_Z0 + 180, 100, "", "", C_PUMP_TINT)
+    ax.text(wx(PWP_FILTER_X1 - 50) + 25, PWP_SROW_Z0 + 90, "P-04\ntray drain (Cct C2 · filter skid)",   # beside the box: too narrow to hold it
+            ha="left", va="center", fontsize=6.0, color=C_OUT, zorder=6)
 
     # ── External power panel (penetration box in wall) ────────────────────────
     # Centered vertically at ~EP mounting height
@@ -1223,8 +1226,8 @@ def draw_sheet3():
     ax.plot([duct_cx, duct_cx], [duct_cz + duct_r, tk_y],
             color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
     leader(ax, duct_cx + duct_r, duct_cz,
-           duct_cx + 480, duct_cz - 240,
-           f"DUCT PENETRATION\n{fmt_dia(EVAP_DUCT_D)}mm  (Cct E)\nEvap cooler external",
+           duct_cx + 190, duct_cz - 240,
+           f"DUCT PENETRATION\n{fmt_dia(EVAP_DUCT_D)}mm  (Cct E)\nEvap cooler\nexternal",
            fs=6.5, color=C_EVAP)
 
     # ── Electrical panel (wall-mounted) ───────────────────────────────────────
@@ -1232,8 +1235,9 @@ def draw_sheet3():
                "ELECTRICAL\nPANEL (EP)", "MPPT + fuse block", C_ELEC)
 
     # ── Battery bank (wall-mounted) ───────────────────────────────────────────
-    wall_equip(BA_X, BA_H_LO, BA_STACK_TOP, BA_W,
-               "BATTERY BANK", "1×100Ah LiFePO4 (+ 2nd-pack slot)", C_BATT)
+    wall_equip(BA_X, BA_H_LO, BA_STACK_TOP, BA_W, "", "", C_BATT)
+    ax.text(wx(BA_X) + 170, (BA_H_LO + BA_STACK_TOP) / 2, "BATTERY BANK\n1×100Ah LiFePO4\n(+ 2nd-pack slot)",   # past its height dims
+            ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_OUT, zorder=6)
 
     # (Pump manifold removed from pinhole wall — now on plumbing panel in IBC corridor)
 
@@ -1242,7 +1246,7 @@ def draw_sheet3():
     ph_z = (PH_H)
     ax.add_patch(plt.Circle((ph_x, ph_z), 48,
                  fc="black", ec=C_OUT, lw=1.0, zorder=8))
-    leader(ax, ph_x, ph_z, ph_x, ph_z + 320,
+    leader(ax, ph_x, ph_z, ph_x - 120, ph_z + 320,
            f"PINHOLE  Ø{PH_D}\nX={TBS_PH_X}  Z={fmt_mm(PH_H)}",
            fs=7.0, ha="center")
 
@@ -1291,7 +1295,7 @@ def draw_sheet3():
 
     # Pull switch label
     leader(ax, wx(PS_X_MM + sw_x_off), (CORD_HANG_Z),
-           wx(PS_X_MM) - 150, (CORD_HANG_Z) - 240,
+           wx(PS_X_MM) - 300, (CORD_HANG_Z) - 240,
            f"Pull-cord switches\nD = safelight (red)\nF = white light\nCords end ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF\n(above the deployed shelf)",
            fs=6.5, color="#606080")
 
@@ -1309,7 +1313,7 @@ def draw_sheet3():
         ax.add_patch(mpatches.Rectangle((lx, LED_Z), LED3_MARK_MM, LED_H_MM,
                      fc=C_LED, ec=C_OUT, lw=1.0, zorder=5))
         ax.text(lx + LED3_MARK_MM / 2, LED_Z + LED_H_MM / 2, "F",
-                ha="center", va="center", fontsize=6.0, fontweight="bold",
+                ha="center", va="center", fontsize=5.0, fontweight="bold",
                 color=C_OUT, zorder=6)
         ax.plot([lx + LED3_MARK_MM / 2, lx + LED3_MARK_MM / 2], [LED_Z + LED_H_MM, tk_y],
                 color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
@@ -1319,7 +1323,7 @@ def draw_sheet3():
     ax.add_patch(mpatches.Rectangle((corr_lx, LED_Z), corr_lw, LED_H_MM,
                  fc=C_LED, ec=C_OUT, lw=1.0, zorder=5))
     ax.text(corr_lx + corr_lw / 2, LED_Z + LED_H_MM / 2, "F",
-            ha="center", va="center", fontsize=6.0, fontweight="bold",
+            ha="center", va="center", fontsize=5.0, fontweight="bold",
             color=C_OUT, zorder=6)
     ax.plot([corr_lx + corr_lw / 2, corr_lx + corr_lw / 2], [LED_Z + LED_H_MM, tk_y],
             color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
@@ -1356,9 +1360,9 @@ def draw_sheet3():
     s3_ldr_x = wx(SL3_POSITIONS[0] + SL3_W_MM / 2)
     s3_ldr_z = (SL3_Z)
     leader(ax, s3_ldr_x, s3_ldr_z,
-           s3_ldr_x + 200, s3_ldr_z - 200,
+           s3_ldr_x - 60, s3_ldr_z - 120,
            f"Safelight (D)\n3× red LED strips\nceiling N–S\nX≈{', '.join(str(x) for x in SL3_POSITIONS)}",
-           fs=6.5, color="#B8960A")
+           fs=6.5, color="#B8960A", ha="right")
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     # Overall wall width
@@ -1370,16 +1374,16 @@ def draw_sheet3():
                f"{fmt_mm(TBS_C_HGT)}", fs=7.5)
 
     # EP height dimensions — dim line to the left of EP (mirrored)
-    ep_x_l = wx(EP_X)  # right edge in drawing (mirrored)
-    draw_dim_v(ax, ep_x_l, OY, (EP_H_LO),
+    ep_dim_x = wx(EP_X + EP_W) - 60  # chained just left of the EP (mirrored), clear of the battery below it
+    draw_dim_v(ax, ep_dim_x, OY, (EP_H_LO),
                f"{fmt_mm(EP_H_LO)}", fs=6.5)
-    draw_dim_v(ax, ep_x_l - 340, (EP_H_LO), (EP_H_HI),
+    draw_dim_v(ax, ep_dim_x, (EP_H_LO), (EP_H_HI),
                f"{fmt_mm(EP_H_HI - EP_H_LO)}", fs=6.5)
 
     # Battery height dimensions — dim line to the left of BAT (mirrored)
     ba_x_l = wx(BA_X)  # right edge in drawing (mirrored)
     draw_dim_v(ax, ba_x_l + 60, OY, (BA_H_LO),
-               f"{BA_H_LO}\nmm", fs=6.5)
+               f"{fmt_mm(BA_H_LO)}", fs=6.5, right=True)
     draw_dim_v(ax, ba_x_l + 60, (BA_H_LO), (BA_STACK_TOP),
                f"{fmt_mm(BA_STACK_TOP - BA_H_LO)}", fs=6.5, right=True)
 
@@ -1439,7 +1443,7 @@ def draw_sheet3():
     # ── Drawing notes ─────────────────────────────────────────────────────────
     notes = [
         "DRAWING NOTES:",
-        "1. Elevation looking toward pinhole wall (Yd=0) from inside the container. EP and battery wall-mounted; corridor pumps (P-01/02/03/05+ACC)",
+        "1. Elevation looking toward pinhole wall (Yd=0) from inside the container. EP and battery wall-mounted; corridor pumps (P-01/02/03/05+ACC) "
         f"in the IBC corridor (Yd={CORRIDOR_YD_NEAR}), P-04 + the 3-stage filters on the pinhole wall; evap cooler external via duct.",
         f"2. Cable trunking runs horizontally at the ceiling corner rail (Z\u2248{fmt_mm(TK_Z)}). Drop conduits (10mm corrugated, shown dashed) descend to each device.",
         f"3. Pull-cord switches at ceiling height, cords hang to ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF (clear above the deployed shelf). D=safelight (red), F=white light.",
@@ -1515,15 +1519,16 @@ def draw_sheet4():
     ax.add_patch(mpatches.FancyBboxPatch((pl.ACC_YD - pl.ACC_OD / 2, pl.ACC_Z), pl.ACC_OD, pl.ACC_LEN,
                  boxstyle="round,pad=0,rounding_size=16", fc="#AEB6BE", ec=C_OUT, lw=1.1, zorder=6))
     ax.text(pl.ACC_YD, pl.ACC_Z + pl.ACC_LEN / 2, "ACC-01", ha="center", va="center",
-            fontsize=6.6, fontweight="bold", zorder=8)
+            fontsize=5.6, fontweight="bold", zorder=8)
 
     # ── Pumps (single vertical column, real Z) ──
-    pumps = [("P-01", pl.P01_Z, "Blue supply"), ("P-02", pl.P04_Z, "Brown recycle"),
-             ("P-05", pl.P05_Z, "Brown drain"), ("P-03", pl.P03_Z, "Waste drain")]
+    pumps = [("P-01", pl.P01_Z, "Blue\nsupply"), ("P-02", pl.P04_Z, "Brown\nrecycle"),
+             ("P-05", pl.P05_Z, "Brown\ndrain"), ("P-03", pl.P03_Z, "Waste\ndrain")]
+    lbl_x = (EQPANEL_T + cwp.DSW_D + p_left + pw_) / 2   # centered on the body right of the S-05 / S-03 boxes, one column for all
     for nm, zb, sub in pumps:
         ax.add_patch(R((p_left, zb), pw_, ph, fc="#B4B4BC", ec=C_OUT, lw=1.3, zorder=6))
-        ax.text(pcx, zb + ph / 2 + 14, nm, ha="center", va="center", fontsize=9, fontweight="bold", zorder=8)
-        ax.text(pcx, zb + ph / 2 - 35, sub, ha="center", va="center", fontsize=5.4, color="#444", zorder=8)
+        ax.text(lbl_x, zb + ph / 2 + 14, nm, ha="center", va="center", fontsize=7, fontweight="bold", zorder=8)
+        ax.text(lbl_x + 8, zb + 45, sub, ha="center", va="center", fontsize=5.0, color="#444", zorder=8)   # low, clear of the back tap
 
     # ── 12V distribution block on the rear panel's front face, above the shirt ──
     _bx, by0, bz0, _bdx, bdy, bdz = pw.dist_block_box()
@@ -1722,9 +1727,9 @@ def draw_sheet5():
         ax.add_patch(mpatches.Circle((cx, cz), M6006_DIAL_D / 2, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=5.5))
         ax.add_patch(R((cx - M6006_PADDLE_W / 2, cz - M6006_DIAL_D / 2), M6006_PADDLE_W, M6006_DIAL_D, fc="#A81A22", ec=C_OUT, lw=0.5, zorder=5.6))
     _m6006(EP_MAIN_DX, dz)
-    ax.text(EP_MAIN_DX, dz - _h6 - 4, "MAIN DISC.", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=6)
+    ax.text(EP_MAIN_DX, dz - _h6 - 4, "MAIN DISC.", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=8, bbox=LBL_BG)
     _m6006(MSW_DX, MSW_BOX_ZC)                            # master pump switch: Blue Sea 6010 dual circuit (same m-Series body)
-    ax.text(MSW_DX, MSW_BOX_ZC - _h6 - 4, "PUMPS", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=6)
+    ax.text(MSW_DX, MSW_BOX_ZC - _h6 - 4, "PUMPS", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=8, bbox=LBL_BG)
     msw_x, msw_w, msw_h = MSW_DX - _h6, 2 * _h6, _h6         # body left edge / width; feed lands on its top (from the row)
     _pvx = PV_DISC_X - EP_X
     _m6006(_pvx, PV_DISC_Z + 35)
@@ -1758,7 +1763,7 @@ def draw_sheet5():
         ax.add_patch(R((x + ox - 2.3, zf - 8.5), 4.6, 17, fc=ccol[c] if c else "#9A9A9A", ec=C_OUT, lw=0.4, zorder=5))
         ax.add_patch(Circle((x + ox, zs), 2.4, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=6))
         if c:
-            ax.text(x + ox, zf, c, ha="center", va="center", rotation=90, fontsize=3.6, fontweight="bold", color="white", zorder=7)
+            ax.text(x + ox, zf, c, ha="center", va="center", rotation=90, fontsize=4.0, fontweight="bold", color="white", zorder=7)
     for col_ in range(3):
         for row in range(4):
             x, _, z = em.neg_screw(col_, row)
@@ -1781,10 +1786,10 @@ def draw_sheet5():
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol["E"], lw=1.1, zorder=7)
     leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, 900, "Cct E: 6006 disconnect (3rd in the row)\n+ 40A 5005 ANL below the fascia → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
-    ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS D·F", ha="center", va="center", fontsize=3.6,
+    ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS\nD·F", ha="center", va="center", fontsize=4.0,
             color="white", fontweight="bold", zorder=7.7)
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B out the top edge as a ribbon (D·F via the relays\non the MPPT cross-member); − returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1287, "A·B out the top edge as a ribbon\n(D·F via the relays on the MPPT cross-member);\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
     ax.add_patch(R((15, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
@@ -1793,12 +1798,13 @@ def draw_sheet5():
     ax.text(15 + BUSBAR_L / 2, bbn + BUSBAR_H / 2, "−", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
     leader(ax, 15, (bbp + bbn) / 2 + BUSBAR_H / 2, LCX, 1330, "+ / − distribution busbars", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.CHG_FUSE_X0 - EP_X, em.CHG_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # 5005 on the box back plate
-    leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + ANL_BLK_L - 10, LCX, 1480, "60A charge fuse, Blue Sea 5005 (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + 10, LCX, 1185, "60A charge fuse, Blue Sea 5005 (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
 
     # ── MPPT (top of the reachable stack — was ~1970) ──
     mz = eh1 - MPPT_H                                     # 1460
     ax.add_patch(R((15, mz), MPPT_W, MPPT_H, fc="#3A5BA0", ec=C_OUT, lw=1.1, zorder=4))
-    ax.text(15 + MPPT_W / 2, mz + MPPT_H / 2, "MPPT 100/50\n(display)", ha="center", va="center", fontsize=6.0, fontweight="bold", color="white", zorder=5)
+    ax.text(15 + MPPT_W / 2 + 50, mz + MPPT_H / 2, "MPPT\n100/50\n(display)",   # off the C1 riser that crosses its face
+            ha="center", va="center", fontsize=5.4, fontweight="bold", color="white", zorder=5)
     varrow(ax, 60, eh1 + 30, mz + MPPT_H, col=C_GND)
     ax.text(60, eh1 + 36, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
 
@@ -1814,7 +1820,7 @@ def draw_sheet5():
     _mcx = _mx + MRBF_L / 2
     for pts, lw in ((em.battery_pos_points(), 1.5), (em.main_feed_points(), 1.3)):   # batt(+) via MRBF → main disc → (+) bus
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#8B1A1A", lw=lw, zorder=3)
-    ax.text(_mcx + 8, (MRBF_Z + MRBF_H + em.MAIN_RUN_Z) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
+    ax.text(_mcx + 12, (MRBF_Z + MRBF_H + em.MAIN_RUN_Z) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
     ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")
     for cc in ("C1", "C2"):                                # fuse C1/C2 → master sw
         pts = em.cct_c_line_points(cc)
@@ -1981,35 +1987,42 @@ def draw_sheet6():
               color=C_OUT, **FONT)
 
     # Dimensions
-    draw_dim_h(ax_a, (0), (PLATE_W), (-30),
+    PLATE_DIM_OFF = -PAN_T - PAN_FL - 15            # outside the pan flange, traced back to the plate corners
+    draw_dim_h(ax_a, (0), (PLATE_W), PLATE_DIM_OFF,
                f"{fmt_mm(PLATE_W)}", fs=7, above=False, font=FONT)
-    draw_dim_v(ax_a, (-30), (0), (PLATE_H),
+    draw_dim_v(ax_a, PLATE_DIM_OFF, (0), (PLATE_H),
                f"{fmt_mm(PLATE_H)}", fs=7, font=FONT)
+    _wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    for _xe in (0, PLATE_W):
+        ax_a.plot([_xe, _xe], [0, PLATE_DIM_OFF], **_wit)
+    for _ye in (0, PLATE_H):
+        ax_a.plot([0, PLATE_DIM_OFF], [_ye, _ye], **_wit)
 
     # Leaders
+    FLANGE_MID_Z = PLATE_H + PAN_T + PAN_FL / 2      # the flange band above the plate: clear of the plate and the view title
     leader(ax_a, (MC4_X), (PP_MC4_ZS[-1] + MC4_R + 5),
-           (MC4_X - 25), (PLATE_H + 35),
+           -PAN_T - PAN_FL + 4, FLANGE_MID_Z,
            "SOLAR PV INPUTS (×3 PAIRS)\n3×200W array (parallel) → MPPT\nIP67 MC4 bulkheads",
-           fs=6.5, color=C_MC4, ha="center", arrow_style="-|>", font=FONT)
+           fs=6.5, color=C_MC4, ha="left", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (NEMA_X + NEMA_W + 5), (NEMA_Y + NEMA_H / 2),
-           (PLATE_W + 25), (NEMA_Y + NEMA_H / 2 + 10),
+           (PLATE_W + 40), (NEMA_Y + NEMA_H / 2 + 10),
            "NEMA 5-15P\nWEATHERPROOF INLET\n120V AC SHORE POWER",
            fs=6.5, color=C_AC, ha="left", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (DT_X + 20), (DT_Y),
-           (PLATE_W + 25), (DT_Y - 25),
+           (PLATE_W + 40), (DT_Y - 25),
            "WEATHERPROOF AC OUTLET\n(120V WR duplex + in-use cover;\nGFCI at inverter) — CIRCUIT E COOLER",
            fs=6, color=C_AC, ha="left", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (ESTOP_X), (ESTOP_Y + ESTOP_R + 3),
-           (ESTOP_X), (PLATE_H + 18),
+           ESTOP_X + 40, FLANGE_MID_Z,
            f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount · {fmt_in(ESTOP_BTN_D)} button · TRIPS BATTERY CONTACTOR",
            fs=6.5, color=C_ESTOP, ha="center", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (PLATE_W - MOUNT_INSET + MOUNT_HOLE_D),
            (PLATE_H - MOUNT_INSET),
-           (PLATE_W + 25), (PLATE_H + 30),
+           (PLATE_W + 40), (PLATE_H + 30),
            f"M{MOUNT_HOLE_D} COVER-HOOD\nSTUDS (×4)",
            fs=6, color=C_DIM, arrow_style="-|>", font=FONT)
 
@@ -2108,7 +2121,7 @@ def draw_sheet6():
     for k in (-1, 0, 1):
         ax_b.plot([face_x1 + conn_in, bus_x], [mc4_cy + k * mc4_dz, mc4_cy], color=C_MC4, lw=1.3, zorder=5)
     ax_b.add_patch(mpatches.Circle((bus_x, mc4_cy), 4 * mm_v, fc=C_MC4, ec=C_OUT, lw=0.8, zorder=6))
-    ax_b.text(bus_x + 4, mc4_cy + 8, "PV busbar", color=C_MC4, fontsize=5.5, ha="left", va="bottom", **FONT, zorder=7)
+    leader(ax_b, bus_x, mc4_cy, face_x1 + hood_d + 40, mc4_cy + 10, "PV busbar", fs=5.5, color=C_MC4, ha="left", font=FONT)
     ax_b.plot([bus_x, bus_x, lab_x - 4], [mc4_cy, -36, -36], color=C_MC4, lw=1.8, zorder=5)
     ax_b.text(lab_x, -36, "→ MPPT", color=C_MC4, fontsize=7, fontweight="bold", va="center", ha="left", **FONT, zorder=7)
     C_SHORE, C_SHORE_BODY   = C_AC, "#EBD494"
@@ -2126,7 +2139,7 @@ def draw_sheet6():
     ax_b.text(face_x1 + int_pad / 2, sec_h + 62, "INTERIOR", fontsize=9, fontweight="bold", color=C_DIM, ha="center", va="bottom", **FONT)
     ax_b.text((crest_x + face_x1 + hood_d) / 2, sec_h + 80, "VIEW B — CROSS-SECTION (RECESSED PAN)",
               ha="center", va="bottom", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax_b.text(face_x0 - conn_out - 4, es_cy, "E-STOP", color=C_ESTOP, fontsize=6.5, fontweight="bold", va="center", ha="right", **FONT, zorder=7)
+    ax_b.text(face_x0 - conn_out - 14, es_cy, "E-STOP", color=C_ESTOP, fontsize=6.5, fontweight="bold", va="center", ha="right", **FONT, zorder=7)
     ax_b.text(face_x1 + 2, -44, "cables enter the hood from below", color=C_DIM, fontsize=6, va="top", ha="left", **FONT, zorder=7)
     leader(ax_b, face_x0 + face_t / 2, plate_h_draw * 0.82, face_x1 + hood_d + 40, sec_h + 40,
            f"FACE PLATE {fmt_mm(PLATE_T)} — {fmt_mm(PWR_PANEL_FACE_Y)} inside the wall\n(devices surface-mounted + gasketed)",
@@ -2140,8 +2153,8 @@ def draw_sheet6():
     leader(ax_b, (crest_x + wall_int) / 2, cut_bot - fl_draw * 0.5, -ext_pad + 20, cut_bot - fl_draw - 2,
            "FLASHING + SILICONE in the valleys\n(water- + light-tight)", fs=6, color=C_GASKT, ha="left", va="top", arrow_style="-|>", font=FONT)
     draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{fmt_mm(PLATE_H)} PLATE", fs=6, right=True, font=FONT)
-    ax_b.text(-ext_pad + 12, -40, f"Deepest device (shore-inlet cover, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope. Depth axis not to scale.",
-              fontsize=5.6, color=C_DIM, ha="left", va="bottom", **FONT)
+    ax_b.text(-ext_pad + 12, -60, f"Deepest device (shore-inlet cover, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope. Depth axis not to scale.",
+              fontsize=5.6, color=C_DIM, ha="left", va="top", **FONT)
 
     # ═════════════════════════════════════════════════════════════════════════
     # VIEW C — Simplified Wiring Schematic
@@ -2192,7 +2205,7 @@ def draw_sheet6():
     sbox(ax_c, 100, row_top, 32, 9,
          "MPPT CONTROLLER", "Victron 100/50", fc="#FFF3CC")
     sarrow(ax_c, 132, row_top + 4.5, 145, col=C_CL)
-    sbox(ax_c, 145, row_top - 3, 30, 15,
+    sbox(ax_c, 145, row_top - 3, 34, 15,
          "BATTERY 1×100Ah", "std · 2nd pack: plug-in", fc="#E0E8F8")
 
     # Shore power path (bottom row)
@@ -2258,7 +2271,7 @@ def draw_sheet6():
     carrow(ax_c, 75, row_es + 4.5, 100)
     ax_c.text(87.5, row_es + 6.5, "control 2×12 AWG", fontsize=6, color=C_CTRL,
               ha="center", **FONT)
-    sbox(ax_c, 100, row_es, 32, 9,
+    sbox(ax_c, 100, row_es, 34, 9,
          "BATTERY CONTACTOR", "ML-RBS · in battery + feed", fc="#F6D6D2", tc=C_ESTOP)
     # contactor is in the main battery (+) feed — solid power link up to the bank
     ax_c.plot([132, bat_cx + 3], [row_es + 4.5, row_es + 4.5],
@@ -2372,7 +2385,7 @@ def draw_sheet7():
             ax.plot([x - w / 2, x + w / 2], [yy, yy], color=LN, lw=lw, zorder=5); yy -= 19
         wire([(x, y + 34), (x, y + 60)]); wire([(x, y - 40), (x, y - 62)])
         txt(x + 34, y + 50, "+", fs=11, w="bold"); txt(x + 34, y - 52, "−", fs=11, w="bold")
-        txt(x, y - 96, "BATTERY", fs=7, w="bold"); txt(x, y - 114, "100Ah 12V LiFePO₄", fs=5.6, c="#444")
+        txt(x + 14, y - 96, "BATTERY", fs=7, ha="left", w="bold"); txt(x + 14, y - 114, "100Ah 12V LiFePO₄", fs=5.6, ha="left", c="#444")   # right of the − lead
     def estop(x, y):                                      # NC pushbutton (horizontal contact)
         dot(x - 22, y); dot(x + 22, y)
         ax.plot([x - 22, x + 14], [y, y + 12], color=LN, lw=2.0, zorder=5)   # NC blade (opens on push)
@@ -2436,7 +2449,7 @@ def draw_sheet7():
 
     # ═══ SHORE CHARGER (optional AC backup) ═══
     box(230, 470, 190, 66, "SHORE CHARGER", "Victron IP65 12/15", fc="#F5E9C8")
-    txt(120, 470, "AC~", fs=8, w="bold"); wire([(135, 470), (135, 470)]); dot(135, 470); wire([(135, 470), (135, 470)])
+    txt(127, 470, "AC~", fs=8, ha="right", w="bold"); wire([(135, 470), (135, 470)]); dot(135, 470); wire([(135, 470), (135, 470)])
     ax.plot([128, 142], [470, 470], color=LN, lw=1.6, zorder=3)
     wire([(325, 470), (360, 470), (360, 700)]); dot(360, 700)   # DC out → charge node
 
@@ -2472,7 +2485,7 @@ def draw_sheet7():
         elif kind == "L":
             lamp(x, 640); nb = 613
         else:                                               # inverter → AC load
-            box(x, 700, 96, 44, "INV", "12→120V", fc="#EBF5FB", fs=6); motor(x, 590, "M", fc="#EBF5FB"); nb = 563
+            box(x, 700, 96, 50, "INV", "12→120V", fc="#EBF5FB", fs=6); motor(x, 590, "M", fc="#EBF5FB"); nb = 563
             wire([(x, 678), (x, 617)])
         wire([(x, 640 if kind != "INV" else 590), (x, 640 if kind != "INV" else 590)])
         wire([(x, nb), (x, NEG_Y)]); dot(x, NEG_Y)
@@ -2616,7 +2629,7 @@ def draw_sheet9():
         draw_dim_v(ax, x - 13, y, y + h * s_, fmt_mm(h), fs=5.6, font=FONT)
         ax.text(x, y + h * s_ + 10, title, ha="left", fontsize=6.1, fontweight="bold", color=C_OUT, **FONT)
 
-    piece(0, 300, W, H, f"1) FACE PLATE — {W}×{fmt_num(H)}×{fmt_mm(FT)} (cutouts: Sheet 8)")
+    piece(0, 300, W, H, f"1) FACE PLATE — {W}×{fmt_num(H)}×{fmt_mm(FT)}\n(cutouts: Sheet 8)")
     piece(200, 300, W + 2 * (T + FL), H + 2 * (T + FL), f"2) FLANGE — {fmt_mm(T)}, {fmt_mm(FL)} wide",
           hole=(FL, FL, W + 2 * T, H + 2 * T))
     piece(0, 175, W, BD, f"3) PAN TOP + BOTTOM — {W}×{BD} (×2)")
@@ -2624,7 +2637,7 @@ def draw_sheet9():
     piece(0, 30, W, H, f"5) HOOD BACK — {W}×{fmt_num(H)}×{fmt_mm(CT)}")
     piece(170, 30, W, CD - CT, f"6) HOOD TOP — {fmt_num(W)}×{fmt_num(CD - CT)}")
     piece(345, 30, H - CT, CD - CT, f"7) HOOD SIDE — {fmt_num(H - CT)}×{fmt_num(CD - CT)} (×2)")
-    ax.text(330, 175, f"Pan = face plate + 4 walls ({fmt_mm(T)}, {fmt_mm(BD)} deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({fmt_mm(CT)}) bolts to the plate's\n4× M{MD} studs ({fmt_mm(MI)} inset); bottom left OPEN.",
+    ax.text(342, 175, f"Pan = face plate + 4 walls ({fmt_mm(T)}, {fmt_mm(BD)} deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({fmt_mm(CT)}) bolts to the plate's\n4× M{MD} studs ({fmt_mm(MI)} inset); bottom left OPEN.",
             ha="left", va="bottom", fontsize=6.0, color=C_DIM, **FONT)
     ax.text(265, 458, "PANEL A — PAN, FLANGE + HOOD PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
 

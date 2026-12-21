@@ -10,7 +10,7 @@ Sheet 2 — Cross section — beam assembly (Yd-Z composite, looking along X)
 Sheet 3 — Plan view — walkways & slit positions (X-Yd, looking down)
 Sheet 4 — Detail A — beam end (longitudinal section, 2:1)
 Sheet 5 — Detail C — wheel attachment plan (X-Yd, looking down) — the reference carriage arrangement
-Sheet 6 — Detail D — wheel attachment plan (X-Yd, looking up from the tray)
+Sheet 6 — Detail D — wheel attachment plan (X-Yd, REFLECTED: looking up from the tray, drawn with Detail C's X/Yd)
 
 Output:
   docs/assets/spray-bar-sheet1.png … spray-bar-sheet8.png
@@ -1499,8 +1499,8 @@ def draw_sheet5():
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# SHEET 6 — Detail D: Wheel Attachment Plan
-# X-Yd looking UP from the tray at the LEFT beam end. Wheels drawn WHOLE (nearest), then the axle saddles with their
+# SHEET 6 — Detail D: Wheel Attachment Plan (REFLECTED)
+# X-Yd looking UP from the tray, reflected (drawn with Sheet 5's X/Yd, not mirrored, so the two register) at the LEFT beam end. Wheels drawn WHOLE (nearest), then the axle saddles with their
 # M6 bolt heads, the axle, the wings (with the wheel slots) and the beam-clamp BOTTOM plate with the M5 screw tips (tapped holes).
 # ═════════════════════════════════════════════════════════════════════════════
 
@@ -1525,11 +1525,11 @@ def draw_sheet6():
     ax_d.set_ylim(D_YD_LO, D_YD_HI)
 
     ax_d.text(0, D_YD_HI - 2,
-              "DETAIL D — WHEEL ATTACHMENT PLAN — FROM BELOW",
+              "DETAIL D — WHEEL ATTACHMENT PLAN — REFLECTED (LOOKING UP)",
               ha="center", va="top", fontsize=8, color="#AA6600",
               fontweight="bold", **FONT, zorder=20)
     ax_d.text(0, D_YD_HI - 10,
-              "(LOOKING UP FROM THE TRAY — AXES IN mm)",
+              "(SEEN FROM BELOW, DRAWN WITH DETAIL C'S X/Yd — NOT MIRRORED — AXES IN mm)",
               ha="center", va="top", fontsize=5, color=C_DIM,
               **FONT, zorder=20)
 
@@ -1666,7 +1666,7 @@ def draw_sheet6():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 6 OF {TOTAL_SHEETS}",
                 drawing_title="SPRAY BAR ASSEMBLY",
-                subtitle="DETAIL D — WHEEL ATTACHMENT PLAN, FROM BELOW (LOOKING UP FROM THE TRAY)",
+                subtitle="DETAIL D — WHEEL ATTACHMENT PLAN, REFLECTED (LOOKING UP FROM THE TRAY)",
                 scale_note="AXES IN mm",
                 height=0.7)
 

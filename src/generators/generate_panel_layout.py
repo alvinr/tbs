@@ -351,8 +351,9 @@ def draw_corridor_panel():
                                         lw=0.9, ls=(0, (3, 1.5)), zorder=9))
         ax.text(sx(SB_T + 4), sz(z0 + cwp.DSW_H - 4), f"{sw}\nSWITCH\nBOX", ha="left", va="top",
                 fontsize=4.0, color="#4A4F54", fontweight="bold", zorder=10, **FONT)
-    ax.text(sx(SB_T + 6), sz((P05_Z + PUMP_H + P03_Z) / 2), "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)",
-            ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
+    leader(ax, sx(SB_T / 2), sz((P05_Z + PUMP_H + P03_Z) / 2), sx(EXIT_L), sz((P05_Z + PUMP_H + P03_Z) / 2),
+           "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)", fs=4.0, color=C_PLY_EC,
+           ha="right", va="center", font=FONT)
     ax.text(sx(CORRIDOR_W + 8), sz(cwp.SB_FAR_Z[0] + 120), "FAR SIDE\nSUPPORT BOARDS\n(edge-on)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
 
@@ -436,9 +437,10 @@ def draw_corridor_panel():
                    ha="right" if side == "left" else "left", va="center", font=FONT)
         return ys[-1], zs[-1]
 
+    LBL_DODGE = 130                 # P-04's suction label drops below the two panel-height dim labels it would cross
     stacks = [("P-01", C_BLUE, "FROM IBC-1 (BLUE)\n−X, up past BV-01,\nbehind panel to IBC-1", None,
                "TO ACC-01 IN", None),
-              ("P-04", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-03\nto the IBC-3 draw tee", None,
+              ("P-04", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-03\nto the IBC-3 draw tee", cwp.PSTACK["P-04"] + PORT_ZOFF - LBL_DODGE,
                "TO ACC-02 (skid)\n−X, down the far board,\nunder-walkway ribbon", None),
               ("P-05", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-02,\nshirt riser to the draw tee", None,
                "TO X3 PORT\n+X behind the panel", None),
@@ -489,16 +491,16 @@ def draw_corridor_panel():
     draw_dim_h(ax, sx(CORR_PORT_IN), sx(CORR_PORT_OUT), sz(P01_Z + PUMP_H + 40),
                f"{fmt_mm(CORR_PORT_OUT - CORR_PORT_IN)} PORT TIPS", fs=5, color=C_DIM, font=FONT)
     draw_dim_h(ax, sx(LANE_IN), sx(CORR_PORT_IN), sz(_p1z - 45),
-               f"≈{round(CORR_PORT_IN - LANE_IN)}mm", fs=4.4, color=C_DIM, above=False, font=FONT)   # adapter + elbow stack (fittings set it)
+               f"≈{round(CORR_PORT_IN - LANE_IN)}mm", fs=4.4, color=C_DIM, above=False, font=FONT, lbl_bg=True)   # adapter + elbow stack (fittings set it)
     draw_dim_v(ax, sx(PUMP_COL_C + PUMP_W / 2 + 15),
                sz(P05_Z), sz(P05_Z + PUMP_H),
                f"{fmt_mm(PUMP_H)}", fs=5.5, color=C_DIM,
                right=True, font=FONT)
     draw_dim_v(ax, sx(-30), sz(CPANEL_Z0), sz(CPANEL_Z1),
-               f"{fmt_mm(PANEL_H)} REAR PANEL (Z={fmt_num(CPANEL_Z0)}–{fmt_num(CPANEL_Z1)})", fs=6.0, color=C_DIM,
+               f"{fmt_mm(PANEL_H)} REAR PANEL", fs=6.0, color=C_DIM,
                right=False, font=FONT)
     draw_dim_v(ax, sx(-52), sz(CPANEL_SHIRT_Z0), sz(CPANEL_SHIRT_Z1),
-               f"{fmt_mm(SHIRT_H)} SHIRT (Z={fmt_num(CPANEL_SHIRT_Z0)}–{fmt_num(CPANEL_SHIRT_Z1)})", fs=5.5, color=C_DIM,
+               f"{fmt_mm(SHIRT_H)} SHIRT", fs=5.5, color=C_DIM,
                right=False, font=FONT)
     ax.text(sx(CORRIDOR_W + 8), sz(0), "FLOOR\nZ=0", ha="left", va="center",
             fontsize=5.0, color=C_DIM, zorder=10, **FONT)
@@ -717,8 +719,9 @@ def draw_pinhole_panel():
     def pw_valve(x, z, label, color, half=22):
         valve_ball(ax_p, pwx(x), pwz(z), half, color, vert=True)
         lbl = label.replace("\n", "-")
-        ax_p.text(pwx(x) + half + 6, pwz(z), lbl, ha="left", va="center",
-                  fontsize=6, color=color, fontweight="bold", zorder=14, **FONT)
+        ax_p.text(pwx(x), pwz(z) + half + 6, lbl, ha="center", va="bottom",   # above the body, clear of the run it sits on
+                  fontsize=6, color=color, fontweight="bold", zorder=16,
+                  bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85), **FONT)
 
     # Title above the board
     pw_text((PW_XL + PW_XR) / 2, PW_ZT + 60,
@@ -738,7 +741,7 @@ def draw_pinhole_panel():
            f"{fmt_num(nbw)}×{fmt_mm(nbh)} notch\n(rail end flange)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
     leader(ax_p, pwx(BD_XR - ntw / 2), pwz(BD_ZT - nth / 2), pwx(BD_XR) - 60, pwz(BD_ZT - nth - 120),
            f"{fmt_num(ntw)}×{fmt_mm(nth)} notch\n(rail saddle plate)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
-    pw_text(4470, 2255,
+    pw_text(4380, 2255,
             f"{fmt_num(BD_XR - BD_XL)} × {fmt_mm(BD_ZT - BD_ZB)}\n18mm EXTERIOR PLY\n(pinhole wall)",
             ha="center", va="center", fontsize=6.5, color=C_PLY_EC, zorder=4)
 
@@ -774,7 +777,8 @@ def draw_pinhole_panel():
     pw_text(PWP_FILTER_X1, PWP_SROW_Z0 + 60, "TRAY\nDRAIN", ha="center", va="center", fontsize=5, color=C_PUMP_EC, zorder=8)
     pw_valve(PWP_FILTER_X2, PWP_SV02_Z, "SV\n02", C_BROWN, half=18)          # SV-02 sample, under F-02
     valve_3way(ax_p, pwx(PWP_FILTER_X3), pwz(PWP_DV02_Z), 22, "#B8860B", ports=("left", "up", "right"))  # DV-02, under F-03
-    pw_text(PWP_FILTER_X3, PWP_DV02_Z - 54, "DV-02\n3-WAY", ha="center", va="top", fontsize=6, color="#8A6D08", fontweight="bold", zorder=14)
+    ax_p.text(pwx(PWP_FILTER_X3) - 30, pwz(PWP_DV02_Z), "DV-02\n3-WAY", ha="right", va="center", fontsize=6, color="#8A6D08",
+              fontweight="bold", zorder=14, **FONT)
     # ── ACC-02 (recycle-spray damper) — center-bottom cylinder, fed from P-02 in the corridor ──
     pw_rect(PWP_ACC2_X - 63, PWP_ACC2_Z0, 126, 200, C_ACC, C_BLUE_EC, lw=1.2, zorder=6, alpha=0.85)
     for x0 in (PWP_ACC2_X - cwp.ACC_R - ACC_PORT_L, PWP_ACC2_X + cwp.ACC_R):
@@ -892,8 +896,8 @@ def draw_pinhole_panel():
 
     # SV-01 (in-line pH sample tap on the filtered drop)
     SV01_X, SV01_Z = PWP_SV01_X, PWP_SV01_Z
-    pw_valve(SV01_X, SV01_Z, "SV\n01", C_BROWN, half=20)
-    leader(ax_p, pwx(SV01_X), pwz(SV01_Z) + 22, pwx(4450), pwz(1780),
+    pw_valve(SV01_X, SV01_Z, "", C_BROWN, half=20)                 # tagged by the SV-01 leader below
+    leader(ax_p, pwx(SV01_X), pwz(SV01_Z) + 22, pwx(4500), pwz(1780),
            "SV-01 — pH sample tap\n(filtered line, before DV-01)",
            fs=6, color=C_BROWN, ha="left", va="bottom", font=FONT)
     HEAD_Z = (HEAD_ZB + HEAD_ZT) / 2
@@ -905,8 +909,8 @@ def draw_pinhole_panel():
     draw_dim_v(ax_p, pwx(BD_XL) + 40, pwz(BD_ZB), pwz(BD_ZT),
                f"{fmt_mm(BD_ZT - BD_ZB)}", fs=7, color=C_DIM,
                right=True, font=FONT)
-    ax_p.text(pwx(F3_CX) + 90, pwz(HEAD_Z) + 20,
-              f"FILTER HEAD\nZ={fmt_mm(HEAD_Z)} AFF", ha="left", va="bottom",
+    ax_p.text(pwx(F3_CX), pwz(BD_ZT) + 12,
+              f"FILTER HEAD\nZ={fmt_mm(HEAD_Z)} AFF", ha="center", va="bottom",
               fontsize=5.5, color=C_FILTER, zorder=10, **FONT)
     ax_p.text(pwx(F1_CX), pwz(SUMP_ZB) - 14,
               f"SUMP BOTTOM Z={SUMP_ZB}", ha="center", va="top",
@@ -946,11 +950,11 @@ def draw_pinhole_panel():
         f" clips to the ply on a {fmt_mm(cwp.CLIP_SHIM)} offcut block (grey), incl. the Z{SUMP_SUCTION_WALL_RUN_Z} tray-suction run and"
         " the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board.",
     ]
-    draw_notes(ax_p, notes, pwx(2600), pwz(1560), spacing=32,
+    draw_notes(ax_p, notes, pwx(2600), pwz(1530), spacing=32,
                fs=6.5, wrap=95, width=720, color=C_DIM, title_color=C_NEW, font=FONT)
 
     # ── SYMBOL KEY (clear left margin strip, X4500–5060) ────────────
-    draw_symbol_key(ax_p, 1600, pwz(2200), r=13, row=70, fs=6.5, w=375)
+    draw_symbol_key(ax_p, 1561, pwz(2200), r=13, row=70, fs=6.5, w=330)
 
     # ── TITLE BLOCK ─────────────────────────────────────────────────
     title_block(ax_p, "PINHOLE WALL PANEL",
@@ -973,7 +977,8 @@ def draw_pinhole_panel():
              fontsize=7, color=C_DIM, fontweight="bold", **FONT)
     axd.add_patch(mpatches.Rectangle((-18, -150), 18, 268, fc=C_PLY, ec=C_OUT, lw=1.3,
                   hatch="////", zorder=3))                                             # 18mm ply
-    axd.text(-9, -142, "18mm\nply", ha="center", va="bottom", fontsize=5.5, color=C_PLY_EC, zorder=7, **FONT)
+    axd.text(-9, -142, "18mm\nply", ha="center", va="bottom", fontsize=5.5, color=C_PLY_EC, zorder=7,
+             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85), **FONT)
     axd.add_patch(mpatches.Rectangle((0, 40), 25, 55, fc=C_PLY, ec=C_OUT, lw=1.1, zorder=5))    # 25mm ply-offcut standoff
     axd.add_patch(mpatches.Rectangle((25, 48), 9, 40, fc="#3A70B0", ec=C_OUT, lw=1.0, zorder=6)) # head mounting ear
     axd.add_patch(mpatches.Rectangle((34, 40), 95, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head
@@ -985,8 +990,8 @@ def draw_pinhole_panel():
     axd.add_patch(mpatches.Rectangle((30, 62), 5, 8, fc="#505058", ec=C_OUT, lw=0.5, zorder=9))  # screw head
     leader(axd, 14, 67, 52, 116, f"M6 × {fmt_mm(FILTER_SCREW_L)} pan-head + washer\ninto back-face M6 tee-nut",
            color="#505058", fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
-    leader(axd, 12, 55, -36, 96, "25mm ply\nstandoff",
-           color=C_PLY_EC, fs=5.3, ha="right", va="bottom", arrow_style="-|>", font=FONT)
+    leader(axd, 12, 40, 4, 30, "25mm ply\nstandoff",
+           color=C_PLY_EC, fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(axd, 30, 55, 74, 24, "FM25W-KIT bracket ear",
            color="#3A70B0", fs=5.3, ha="left", va="center", arrow_style="-|>", font=FONT)
     axd.annotate("", xy=(45, -105), xytext=(0, -105), arrowprops=dict(arrowstyle="<|-|>", color=C_DIM, lw=0.9), zorder=8)
@@ -1120,7 +1125,7 @@ def spine_view(side):
     # ── 18mm pump-mount shirt (in FRONT of the rear panel, −X) ───────────────
     _rect(SHIRTX0, SHIRT_ZB, SHIRTX1 - SHIRTX0, SHIRT_ZT - SHIRT_ZB,
           C_PLYB, lw=1.2, z0=6, alpha=0.85)
-    leader(axb, (SHIRTX0 + SHIRTX1) / 2, 480, 4200, 650,
+    leader(axb, (SHIRTX0 + SHIRTX1) / 2, 560, 5620, 600,
            f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + mounting detail live in Note 1
            color="#7A6A40", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks
@@ -1143,9 +1148,9 @@ def spine_view(side):
         axb.text((PUMP_FRONT_X + PUMP_BACK_X) / 2, zb + h / 2, lbl, fontsize=6,
                  ha="center", va="center", color="#202020", fontweight="bold", zorder=15,
                  bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85), **FB)
-    leader(axb, PUMP_FRONT_X, cwp.PSTACK["P-03"] + 90, 4570, 1980,
-           "PUMP COLUMN + ACC-01\n(P-01/P-02/P-05/P-03 + ACC-01,\nsame stack as the front elevation)",
-           color="#777", fs=5.3, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
+    leader(axb, PUMP_FRONT_X, cwp.PSTACK["P-03"] + 90, 4550, 1980,
+           "PUMP COLUMN + ACC-01\n(P-01/P-02/P-05/P-03\n+ ACC-01, same stack as\nthe front elevation)",
+           color="#777", fs=5.3, ha=_ha("right"), va="center", arrow_style="-|>", font=FB)
 
     # ── Drain-riser spine (18mm ply fin, teed off the rear panel into the corridor) ──
     # The spine plane separates the two faces: VIEW A draws the −Yd intake runs,
@@ -1263,7 +1268,7 @@ def spine_view(side):
              color=C_BLUEB, zorder=15, **FB)
     # X1 fill steps over the rear frame rail, drops at the corridor-front valve station to the fill tee, and the
     # two fill risers (BV-16 / BV-17) climb back up and run along Yd (end-on here) to the Blue top caps.
-    axb.text(X1X + 40, cwp.X1_CROSS_Z + 20, "X1 FILL → VALVE STATION\n(BV-16 IBC-1 · BV-17 IBC-2)", fontsize=5, ha="left",
+    axb.text(X1X + 40, cwp.X1_CROSS_Z + 20, "X1 FILL → VALVE STATION\n(BV-16 IBC-1 · BV-17 IBC-2)", fontsize=5, ha=_ha("left"),
              va="bottom", color=C_BLUEB, zorder=14, **FB)
     # IBC-4 merge tee — LOW on the DV-01 lane: run along Z (DV-02 in at the bottom, the waste riser out the top), branch −X (DV-01).
     mx, _, mz = cwp.MERGE4
@@ -1323,11 +1328,11 @@ def spine_view(side):
         # merge → ONE riser up the spine → +X at the spine-hole height, +Yd under the cage rail, −X over the bottle top, up and down into the cap
         ent = run3d("Waste merge -> IBC-4 top cap", C_WASTEB, zorder=11)
         ex, ez = ent[0][0][-1], ent[0][1][-1]
-        note(ex + 20, ez - 60, "→ IBC-4 top cap (+Yd in under\nthe cage rail, flex jumper)", C_WASTEB, va="top", fs=4.4)
+        note(ex + 35, ez - 60, "→ IBC-4 top cap (+Yd in under\nthe cage rail, flex jumper)", C_WASTEB, va="top", fs=4.4)
         # P-01 suction: IN → −X → up through BV-01 → +Yd to the draw plane → the Blue draw tee at the valve station
         run3d("Draw tee -> P-01 suction", C_BLUEB, zorder=10)
-        note(cwp.STN_DRAW_TEE_X + 15, cwp.STN_DRAW_TEE_Z - 25, "BLUE DRAW TEE\n(BV-12 / BV-13 above)",
-             C_BLUEB, ha="left", va="center", fs=4.4)
+        leader(axb, cwp.STN_DRAW_TEE_X, cwp.STN_DRAW_TEE_Z, PANX1 + 90, cwp.STN_DRAW_TEE_Z, "BLUE DRAW TEE\n(BV-12 / BV-13 above)",
+               color=C_BLUEB, fs=4.4, ha="left", va="center", arrow_style="-|>", font=FB, lbl_bg=True)
         # IBC-3 draw: dip tube in the top cap → down the near board through BV-14 → tee at the P-02 riser foot
         #   → P-02 (up the riser) / P-05 (+X, shirt riser)
         tx3, _, tz3 = cwp.IBC3_TEE
@@ -1338,8 +1343,8 @@ def spine_view(side):
         leader(axb, tx3 - 30, tz3, 4740, 470, "IBC-3 draw tee (dip tube via BV-14)\n→ P-02 (up) · P-05 (+X, shirt riser)",
                color=C_BROWNB, fs=4.2, ha=_ha("right"), va="center", arrow_style="-|>", font=FB)
         # IBC-4 draw: cap dip tube → up the spine → −X wrap through BV-15 → up through BV-07 → P-03 IN
-        run3d("IBC-4 dip tube -> BV-15 -> P-03", C_WASTEB, zorder=14)
-        note(cwp.SPINE_X_END - 380, 300, "from the IBC-4 cap dip tube\n→ up the spine → BV-15 → BV-07 → P-03", C_WASTEB)
+        dip = run3d("IBC-4 dip tube -> BV-15 -> P-03", C_WASTEB, zorder=14)
+        note(dip[0][0][-1] + 30, dip[0][1][-1] - 40, "from the IBC-4 cap\ndip tube → up the\nspine → BV-15 →\nBV-07 → P-03", C_WASTEB, va="top")
         # ACC-01 OUT → Blue supply trunk → −X to the ribbon slot → spray bar / TAP-01
         run3d("Blue supply trunk -> spray bar / TAP-01 (off-panel)", C_BLUEB, zorder=16, xmin=GAPX + 1)
         _flowhead(GAPX + 1, 200, "left", C_BLUEB)

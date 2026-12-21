@@ -19,26 +19,20 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 **Open — system 2 pile-2 decisions (2026-12-19)**
 
-- [ ] Overview label-tip check (NEAR WALKWAY / NEAR LIFT-OUT / FAR WALKWAY): a checker false positive — the decks are named groups built from unnamed pieces with no faces of their own; check_interference's label collector now bounds such parts (code done 2026-12-20). Confirm 0 at the next overview re-send.
 
 - [ ] Confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall (the end-wall D-ring plates sit there). (3028T31 off-axis pull — corridor 60°, side-gap 37° — accepted 2026-12-20: even at half the 2,000 lb rating the tie-down SF stays ≈1.9.)
 - [ ] File the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height. (Pivot floor bolts 91280A722 + weld nut 93337A700 sourced 2026-12-20; the weld nut's 1.4mm pilot needs the sub-plate holes drilled Ø14.8.)
 
-- [ ] Film-plane J5 (corner gusset → 6061 frame, 16× M6, 4 per corner) has no parts line and no nuts — choose length + grade.
 
 **Open — systems 4–6 decisions (2026-12-20 blueprint pass)**
-- [ ] Source the pump-to-shirt screws: 4 per Shurflo 2088 × 4 pumps = 16, through the Ø5 feet into 18mm ply — e.g. #8 × 1in 18-8 SS pan-head wood screws; no parts line yet.
-- [ ] PUMP_H_LO / PUMP_H_HI (1370–2270) are stale against the 3D pump column (ACC-01 base Z355 → P-03 ~Z1950); they still feed line-of-sight, weight-analysis and assembly-fab, and the dependency map §1.10 'Height range 900–1,400mm' row is stale too. Derive them from the 3D column.
-- [ ] src/models/archive/generate_right_cantilever_study.py still reads k.EQPANEL_Z_HI (retired) — fails if run.
 - [ ] Container corrugation depth — DEFERRED until the container is bought (varies by manufacturer); the far-left bolts assume 30mm (at 25mm the bolt grip shortens; recheck the M12×75 length then).
 - [ ] Skate guides: quote the guide-bracket + lip fab. At assembly: open any 98089A344 shim whose ID won't pass the Ø12 pin (12.2mm drill), and check its 18mm OD doesn't rub the 6001 seal (turn to Ø16 if it does).
 - [ ] Bottom-lip contact if the roll couple reverses (transport shock) is 438 MPa vs ~461 MPa yield onset (margin 1.05) — watch for lip marking after the first transport.
-- [ ] Run check_film_plane_motion.py on the live model after the skate option-A re-send.
 - [ ] Optional single-sourcing: SAFE_XS safelight X positions (3D only, sheets repeat them); FP lift-out dowel offset 9mm (F2, F9 View D, 3D x + 9); alternate pinholes Ø1.5 / Ø3.0 constants.
 
 **Open — sourcing follow-ups**
+- [ ] Source (est. in parts, 2026-12-20): J5 M6×10 18-8 flat-head ×16 (fp-j5-screw) + M6 18-8 flush press-fit nuts ×16 for ≥2.3mm panel (fp-j5-nut); pump-to-shirt #8 × 1in 18-8 pan-head wood screws + #8 washers ×16 (corridor-pump-screws).
 - [ ] Tray pickup may draw air: the Boshart foot valve stands upright (Ø32 × 85.6mm, 50.8mm screen from ~Z5), but once the tray drains the water stands only to the gutter floor (~Z7.9) and the 6.4mm well — most of the screen is in air at the end of every drain. Pre-existing (the old well was ~1mm). Decide: a low-profile bottom-draw pickup (strainer plate in the well) vs accepting P-04 losing prime at the end of the drain. Current part: tray-foot-valve, US Plastic Corp 20155 (Boshart 17FVSS-050), $23.77 — owner looking for an alternative (2026-12-20). Waterra SS-13 checked 2026-12-20 — rejected (0.5 gpm inertial-pump valve, threads into 3/8 × 1/2in tubing, no strainer). P-04 is a self-priming diaphragm pump with integral checks, so the pickup needs only a ≥3.5 GPM low-profile strainer at the well floor, no foot valve.
-- [ ] Gutter wheel bridge 3D now sits on tray_sheet_z (leg = the 7.0mm offset, as Sheet 11) — code done 2026-12-20, lands with the next water/overview re-send.
 - [ ] Tray pan sheet — OUTSTANDING (Metal Supermarkets site down, 2026-12-20): quote 3 × 304 16 ga 2B 72 × 120in sheets (est. $350–490 each; confirm a 72in-wide 16 ga 304 sheet is stocked) and the fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900).
 - [ ] Spray beam arch: bench-accept at receipt — on its two carriage stations, dry, manifold fitted, mid-span rise 1.5 ±1mm to a string line (check_spray_sweep.py margins assume the +1 limit).
 

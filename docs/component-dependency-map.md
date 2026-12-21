@@ -244,8 +244,8 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 | Pump column axis X | <!-- BEGIN cdm:CPANEL_PUMP_CX -->5,003<!-- END cdm:CPANEL_PUMP_CX -->mm | `CPANEL_PUMP_CX` |
 | Pump-zone front edge X | <!-- BEGIN cdm:PUMP_X -->4,946<!-- END cdm:PUMP_X -->mm | `PUMP_X` |
 | Pump-zone width (X, elevation) | <!-- BEGIN cdm:PUMP_W -->114<!-- END cdm:PUMP_W -->mm | `PUMP_W` |
-| Height range | 900–1,400mm | `PUMP_H_LO`, `PUMP_H_HI` |
-| Depth from pinhole wall | 1,046mm | `PUMP_YD` (= `CORRIDOR_YD_NEAR`) |
+| Height range (ACC-01 foot → P-03 head) | Z <!-- BEGIN cdm:PUMP_H_LO -->355<!-- END cdm:PUMP_H_LO -->–<!-- BEGIN cdm:PUMP_H_HI -->1,950<!-- END cdm:PUMP_H_HI -->mm | `PUMP_H_LO`, `PUMP_H_HI` |
+| Depth from pinhole wall | <!-- BEGIN cdm:PUMP_YD -->1,046<!-- END cdm:PUMP_YD -->mm | `PUMP_YD` (= `CORRIDOR_YD_NEAR`) |
 | Protrusion from panel | <!-- BEGIN cdm:PUMP_D -->114<!-- END cdm:PUMP_D -->mm | `PUMP_D` |
 
 *Components: 1/2" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,

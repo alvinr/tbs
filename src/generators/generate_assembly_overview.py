@@ -31,16 +31,17 @@ import os
 
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock, fmt_num
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 # ── Constants shared with previous session ────────────────────────────────────
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
-from tbs_constants import PH_F, LT_DRUM_HEIGHT  # noqa: E402
+from tbs_constants import PH_F, LT_DRUM_HEIGHT, LT_DRUM_Z_BOT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
 from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X, HP_FAR_BOX_YD0, HP_FAR_BOX_D
-DRUM_H_ELV = DRUM_H_LT   # drum top-cap Z in the elevation view (the drum's own height is LT_DRUM_HEIGHT)
+DRUM_Z0    = LT_DRUM_Z_BOT    # drum bottom-cap underside (sill); its top-cap top is DRUM_H_LT
+DRUM_H_ELV = LT_DRUM_HEIGHT   # drum overall height in elevation (DRUM_H_LT − LT_DRUM_Z_BOT)
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 C_INTERIOR = "#F4F4F4"
@@ -56,7 +57,7 @@ FS_MD = 8.5
 FS_LG = 10.0
 
 # ── Data range → figure size ──────────────────────────────────────────────────
-X_LO, X_HI = -500, 7900   # right edge must clear title block: TB_X+TB_W = C_LEN+420+1380 = 7693
+X_LO, X_HI = -1100, 7900  # left edge clears the drum (centered outboard of the door at DRUM_CX); right edge must clear title block: TB_X+TB_W = C_LEN+420+1380 = 7693
 Y_LO, Y_HI = -650, 3100
 
 FIG_W = 24.0
@@ -139,14 +140,14 @@ ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CENTER_T, C_HGT,
              facecolor="none", edgecolor=C_OUT, linewidth=0.6, ls=(0, (4, 3)),
              alpha=0.5, zorder=4))
 
-# Revolving drum: center at X=0 (outside edge of container), bottom at Y=RAIL_OFF
-# In this side elevation appears as a rectangle Ø800mm wide × 2100mm tall.
-ax.add_patch(mpatches.Rectangle((-DRUM_R, RAIL_OFF), DRUM_D, DRUM_H_ELV,
+# Revolving drum: center at DRUM_CX (outboard of the door, via the panel bay), sill at DRUM_Z0.
+# In this side elevation it appears as a rectangle DRUM_D wide × LT_DRUM_HEIGHT tall.
+ax.add_patch(mpatches.Rectangle((DRUM_CX - DRUM_R, DRUM_Z0), DRUM_D, DRUM_H_ELV,
              facecolor=C_LT_DRUM, edgecolor=C_OUT, linewidth=0.8, alpha=0.9, zorder=5))
 # Center line through drum
-ax.plot([DRUM_CX, DRUM_CX], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
+ax.plot([DRUM_CX, DRUM_CX], [DRUM_Z0, DRUM_Z0 + DRUM_H_ELV + 100],
         color=C_CL, lw=0.7, ls="--", dashes=(6, 3), zorder=6)
-leader(ax, DRUM_CX, RAIL_OFF + DRUM_H_ELV + 60, -200, PH_H + 1250,
+leader(ax, DRUM_CX, DRUM_Z0 + DRUM_H_ELV + 60, -200, PH_H + 1250,
        f"Hinged panel +\nRevolving drum  VERTICAL AXIS\n{fmt_dia(DRUM_D)} x {fmt_mm(LT_DRUM_HEIGHT)} H",
        ha="right", fs=FS_SM)
 
@@ -199,13 +200,15 @@ leader(ax, EQ_ZONE_X + EQ_ZONE_W, (CPANEL_Z0 + CPANEL_Z1)/2, EQ_ZONE_X + 1500, 7
 
 # Pinhole-wall filter panel — 3-stage Big Blue bank (F1/F2/F3) + P-02, high under the ceiling (Yd≈0)
 FLT_X0 = PWP_FILTER_X1 - BB_OD // 2
+FLT_LBL_DROP = 200   # filter-panel callout in the clear band under the panel (the ceiling band is full)
 FLT_W  = (PWP_FILTER_X3 + BB_OD // 2) - FLT_X0
 equip_rect(ax, FLT_X0, PWP_FILTER_BOT_Z, FLT_W, PWP_FILTER_TOP_Z - PWP_FILTER_BOT_Z, C_PUMP,
            alpha=0.50, ec=C_OUT, lw=0.7, zorder=3)
 ax.text(FLT_X0 + FLT_W/2, (PWP_FILTER_BOT_Z + PWP_FILTER_TOP_Z)/2, "Filter panel\n[Yd≈0]",
         ha="center", va="center", fontsize=FS_SM - 1, color=C_OUT, zorder=6)
-leader(ax, FLT_X0, PWP_FILTER_TOP_Z, FLT_X0 - 900, PWP_FILTER_TOP_Z + 60,
-       f"Pinhole-wall filter panel  (F1/F2/F3 + P-02, Yd\u22480)\nX={FLT_X0}\u2013{fmt_mm(FLT_X0+FLT_W)}", ha="right", fs=FS_SM)
+leader(ax, FLT_X0 + FLT_W / 2, PWP_FILTER_BOT_Z, FLT_X0 + FLT_W / 2, PWP_FILTER_BOT_Z - FLT_LBL_DROP,
+       f"Pinhole-wall filter panel\n(F1/F2/F3 + P-02, Yd\u22480)\nX={FLT_X0}\u2013{fmt_mm(FLT_X0+FLT_W)}",
+       ha="left", va="top", fs=FS_SM)
 
 # External power panel — penetration box on exterior of pinhole wall (ghost from this view)
 PP_CTR_H = (EP_H_LO + EP_H_HI) / 2
@@ -407,7 +410,9 @@ def mx(x):
 
 # Data range — same physical padding as diagram 1; title block on RIGHT side
 # (which is the cargo door end in mirrored coordinates).
-X2_LO, X2_HI = -500, 7900
+X2_LO, X2_HI = -500, 8600   # right edge clears the drum (outboard of the door) + the H dim + legend beside it
+DRUM2_OUT = mx(DRUM_CX - DRUM_R)   # drum outboard face, mirrored (right of the door line here)
+LEG2_X = DRUM2_OUT + 450           # legend column outboard of the drum and its H dim
 Y2_LO, Y2_HI = -650, 3100
 
 FIG2_W = 24.0
@@ -565,15 +570,15 @@ ax2.add_patch(mpatches.Rectangle((C_LEN - PANEL_CENTER_T, 0), PANEL_CENTER_T, C_
              alpha=0.4, zorder=4))
 
 # Revolving drum
-ax2.add_patch(mpatches.Rectangle((C_LEN - DRUM_D, RAIL_OFF), DRUM_D, DRUM_H_ELV,
+ax2.add_patch(mpatches.Rectangle((mx(DRUM_CX + DRUM_R), DRUM_Z0), DRUM_D, DRUM_H_ELV,
              facecolor=C_LT_DRUM, edgecolor=C_OUT, linewidth=0.8, alpha=0.9, zorder=5))
-ax2.plot([C_LEN, C_LEN], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
+ax2.plot([mx(DRUM_CX), mx(DRUM_CX)], [DRUM_Z0, DRUM_Z0 + DRUM_H_ELV + 100],
         color=C_CL, lw=0.7, ls="--", dashes=(6, 3), zorder=6)
 
 # (evap cooler removed — external unit with duct penetration at X=1200)
 # (waste drums eliminated in rev 5 — left zone is light trap only)
 
-ldr2(0, RAIL_OFF + DRUM_H_ELV * 0.3, -750, 900,
+ldr2(DRUM_CX - DRUM_R, DRUM_Z0 + DRUM_H_ELV * 0.3, mx(LEG2_X), 900,
     f"Hinged panel +\nRevolving drum  {fmt_dia(DRUM_D)} × {fmt_mm(LT_DRUM_HEIGHT)} H\n(cargo door, right in this view)",
     ha="left", fs=FS_SM)
 
@@ -661,7 +666,7 @@ ax2.text(C_LEN/2, C_HGT - 60, "Overhead safelight strip (Circuit D)",
 # ── Dimensions ────────────────────────────────────────────────────────────────
 DIM_TOP2   = C_HGT + 250
 DIM_BOT2   = -250
-DIM_LEFT2  = C_LEN + 350   # left in plot = far end (X=C_LEN) in real coords
+DIM_LEFT2  = DRUM2_OUT + 150   # outboard of the drum at the door end
 
 draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {fmt_mm(C_LEN)}", fs=FS_SM)
 
@@ -683,7 +688,6 @@ dim2h(0, ZONE_L_END, DIM_BOT2 - 80,
       f"Drum zone  {fmt_mm(ZONE_L_END)}", fs=FS_SM - 0.5, color="#805000")
 
 # ── Legend ────────────────────────────────────────────────────────────────────
-LEG2_X = C_LEN + 420
 LEG2_Y = 2200
 LEG_W2 = 600
 LEG_H2 = 60
@@ -756,6 +760,7 @@ TR_SWING_DEG = SWING_LOCK_DEG
 # Container exterior face and door thickness
 CONT_WALL = WALL_T
 DOOR_T    = CARGO_DOOR_LEAF_T
+DOOR_LBL_GAP = 25   # closed-door name just outside the leaves
 
 # Light trap drum center in Yd
 LT_DRUM_YD_CENTER = (PANEL_CORNER_YD_L + PANEL_CORNER_YD_R) / 2  # = 1181mm
@@ -871,14 +876,18 @@ def draw_light_trap_drum(ax, panel_x_outer, swing_deg=0):
 # (draw_waste_drums removed — drums eliminated in rev 5)
 
 
+PIVOT_POST_R = 55     # plan symbol radius for the pivot post
+PIVOT_LBL_DYD = 250   # post callout, inboard of the swung panel
+
+
 def draw_pivot_post(ax):
     """Draw the Ø89 vertical pivot post (the reused film far-left upright) about
     which the panel + drum swing for transport."""
-    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), 55,
+    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), PIVOT_POST_R,
                  facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=1.2, zorder=7))
-    ax.text(PIVOT_YD - 90, PIVOT_X, "Ø89 PIVOT POST",
-            ha="right", va="center", fontsize=FS_SM - 1, color=C_OUT,
-            fontweight="bold", zorder=8)
+    # inverted Yd axis: subtracting Yd moves screen-RIGHT, and ha="left" flows that way too
+    leader(ax, PIVOT_YD - PIVOT_POST_R, PIVOT_X, PIVOT_YD - PIVOT_LBL_DYD, PIVOT_X, "Ø89 PIVOT POST",
+           ha="left", va="center", fs=FS_SM - 1, color=C_OUT, font={"fontweight": "bold"}, zorder=8)
 
 
 # (draw_vgroove_tracks removed — dolly tracks eliminated in rev 5)
@@ -894,9 +903,9 @@ def draw_container_doors(ax, closed=True):
         ax.add_patch(mpatches.Rectangle(
             (C_WID / 2, -CONT_WALL - DOOR_T), C_WID / 2, DOOR_T,
             facecolor=C_CONT_DR, edgecolor=C_OUT, linewidth=1.0, zorder=4))
-        ax.text(C_WID / 2, -CONT_WALL - DOOR_T / 2,
+        ax.text(C_WID / 2, -CONT_WALL - DOOR_T - DOOR_LBL_GAP,
                 "ISO CONTAINER DOORS (CLOSED)",
-                ha="center", va="center", fontsize=FS_SM - 0.5, color=C_OUT,
+                ha="center", va="top", fontsize=FS_SM - 0.5, color=C_OUT,
                 fontweight="bold", zorder=5)
     else:
         # Doors open — swung flat against container sides
@@ -1003,7 +1012,7 @@ ax_op.text(C_WID - 160, 15, "EPDM seal",
 
 # Panel thickness dims
 draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X + HP_CORNER_X0,
-           OP_PANEL_X + HP_CORNER_X1, f"{fmt_stock(HP_CORNER_ENV_T)}", fs=FS_SM - 1)
+           OP_PANEL_X + HP_CORNER_X1, f"{fmt_stock(HP_CORNER_ENV_T)}", fs=FS_SM - 1, lbl_bg=True)
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
            OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}", fs=FS_SM - 1, right=True)
 

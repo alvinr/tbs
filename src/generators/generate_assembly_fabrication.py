@@ -32,13 +32,15 @@ import os
 
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl_h, draw_cl_v, hatch_rect, fmt_mm, fmt_dia, fmt_stock
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, HP_CORNER_X0, HP_CORNER_ENV_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, HP_CORNER_X0, HP_CORNER_ENV_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 from tbs_constants import RAIL_OFF   # floor/ceiling offset for all equipment (mm)
 from tbs_constants import DIAGRAM_DPI, BG, C_ALUM, C_STEEL
-DRUM_H_ELV = DRUM_H_LT  # 2100mm — drum height in elevation view
+from tbs_constants import LT_DRUM_Z_BOT, LT_DRUM_HEIGHT
+DRUM_Z0    = LT_DRUM_Z_BOT   # drum bottom-cap underside (sill); its top-cap top is DRUM_H_LT
+DRUM_H_ELV = LT_DRUM_HEIGHT  # drum overall height in elevation (DRUM_H_LT − LT_DRUM_Z_BOT)
 DRUM_CY    = C_WID // 2  # drum center in Y direction = container width center = 1181mm
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -72,7 +74,7 @@ def equip_blk(ax, x, y, w, h, fc, ec=C_OUT, lw=0.6, alpha=0.75, zorder=3):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def sheet1():
-    X_LO, X_HI = -600, 8400   # right edge must clear ref table: C_LEN+800+1380+200 = 8273
+    X_LO, X_HI = -1200, 8400  # left edge clears the drum (centered outside the door, at DRUM_CX) + its PH H dim; right edge clears the ref table
     Y_LO, Y_HI = -700, 3200
 
     FIG_W = 26.0
@@ -150,10 +152,10 @@ def sheet1():
                  facecolor="none", edgecolor=C_OUT, linewidth=0.6, ls=(0, (4, 3)),
                  alpha=0.5, zorder=4))
 
-    # Revolving drum: center at X=0, bottom at RAIL_OFF
-    equip_blk(ax, -DRUM_R, RAIL_OFF, DRUM_D, DRUM_H_ELV, C_LT_DRUM, lw=1.0, alpha=0.9, zorder=5)
-    draw_cl_v(ax, DRUM_CX, RAIL_OFF, RAIL_OFF+DRUM_H_ELV+150)
-    ax.text(DRUM_CX, RAIL_OFF+DRUM_H_ELV/2+175,
+    # Revolving drum: center at DRUM_CX (outboard of the door, via the panel bay), bottom at its sill DRUM_Z0
+    equip_blk(ax, DRUM_CX - DRUM_R, DRUM_Z0, DRUM_D, DRUM_H_ELV, C_LT_DRUM, lw=1.0, alpha=0.9, zorder=5)
+    draw_cl_v(ax, DRUM_CX, DRUM_Z0, DRUM_Z0+DRUM_H_ELV+150)
+    ax.text(DRUM_CX - DRUM_R / 2, DRUM_Z0+DRUM_H_ELV/2+175,
             f"REVOLVING DRUM\nVERTICAL AXIS\nO{DRUM_D}x{fmt_mm(DRUM_H_ELV)} H",
             ha="center", va="center", fontsize=FS_SM-1.5, color=C_OUT,
             style="italic", zorder=6)
@@ -166,10 +168,10 @@ def sheet1():
     DRUM_TRANSPORT_CX = (PIVOT_X + (DRUM_CX - PIVOT_X) * math.cos(_t)
                          - (DRUM_CY - PIVOT_YD) * math.sin(_t))
     ax.add_patch(mpatches.Rectangle(
-        (DRUM_TRANSPORT_CX - DRUM_R, RAIL_OFF), DRUM_D, DRUM_H_ELV,
+        (DRUM_TRANSPORT_CX - DRUM_R, DRUM_Z0), DRUM_D, DRUM_H_ELV,
         facecolor="none", edgecolor=C_OUT, linewidth=1.0,
         ls=(0, (5, 3)), alpha=0.35, zorder=4))
-    ax.text(DRUM_TRANSPORT_CX, RAIL_OFF + DRUM_H_ELV / 2,
+    ax.text(DRUM_TRANSPORT_CX, DRUM_Z0 + DRUM_H_ELV / 2,
             "DRUM\n(SWUNG 56°,\nTRANSPORT)",
             ha="center", va="center", fontsize=FS_SM - 2,
             color=C_DIM, style="italic", alpha=0.5, zorder=5)
@@ -196,8 +198,8 @@ def sheet1():
             ha="center", va="center", fontsize=FS_SM-2, color="white", zorder=5)
     # Pump manifold
     equip_blk(ax, PUMP_X, PUMP_H_LO, PUMP_W, PUMP_H_HI-PUMP_H_LO, C_PUMP, zorder=4)
-    ax.text(PUMP_X+PUMP_W/2, (PUMP_H_LO+PUMP_H_HI)/2, "PUMP",
-            ha="center", va="center", fontsize=FS_SM-2, color="white", zorder=5)
+    ax.text(PUMP_X+PUMP_W/2, (IBC_H_1000+PUMP_H_HI)/2, "PUMP", rotation=90,
+            ha="center", va="center", fontsize=FS_SM-2, color=C_OUT, zorder=6)
 
     # ── External power panel (penetration box in pinhole wall — ghost) ──────
     # Side elevation: penetration box in the pinhole wall (bottom wall, Y=0).
@@ -266,11 +268,11 @@ def sheet1():
         (PH_X,                    PH_H+350,              "1"),  # Pinhole
         (RAIL_X_L,                C_HGT-RAIL_OFF-200,    "2"),  # Rails (left)
         (RAIL_X_R,                RAIL_OFF+200,           "3"),  # Film plane mechanism
-        (EVAP_DUCT_X,             EVAP_DUCT_Z,            "4"),  # Duct penetration
-        (EP_X+EP_W/2,             (EP_H_LO+EP_H_HI)/2,   "5"),  # Electrical
-        (DRUM_CX,                 RAIL_OFF+DRUM_H_ELV/2,  "6"),  # Drum + panel
+        (EVAP_DUCT_X - duct_r - CALL_R * 1.5, EVAP_DUCT_Z, "4"),  # Duct penetration
+        (EP_X - CALL_R * 1.5,     (EP_H_LO+EP_H_HI)/2,   "5"),  # Electrical
+        (DRUM_CX,                 DRUM_Z0+DRUM_H_ELV/2,  "6"),  # Drum + panel
         (IBC_COL_X+IBC_W/2,      IBC_H_STK_1000/2,            "7"),  # IBCs (4× 2×2 stack)
-        (PUMP_X+PUMP_W/2,         (PUMP_H_LO+PUMP_H_HI)/2, "8"),  # Pump
+        (PUMP_X - CALL_R * 1.5,   (PUMP_H_LO+PUMP_H_HI)/2, "8"),  # Pump
         (-WALL_T/2, FAN_B_H,      "9"),  # Fan B intake (door panel, LOW)
         (C_LEN+WALL_T/2, FAN_A_H, "10"),  # Fan A exhaust (far end, HIGH)
         ((TRAY_X0+TRAY_X1)/2,     TRAY_H+180, "11"),  # Processing tray
@@ -282,7 +284,7 @@ def sheet1():
     # ── Dimensions ────────────────────────────────────────────────────────────
     DIM_TOP  = C_HGT + 400
     DIM_BOT  = -350
-    DIM_LEFT = -450
+    DIM_LEFT = DRUM_CX - DRUM_R - 200
 
     draw_dim_h(ax, 0, C_LEN, DIM_TOP - 150, f"Container interior  {fmt_mm(C_LEN)}", fs=FS_SM)
     draw_dim_h(ax, ZONE_L_END, ZONE_R_START, DIM_TOP,
@@ -302,7 +304,7 @@ def sheet1():
     REF_Y  = C_HGT - 80
     REF_DY = 115
     REF_W  = 1380
-    REF_H  = 13 * REF_DY + 80
+    REF_H  = 12 * REF_DY + 110
 
     ax.add_patch(mpatches.Rectangle((REF_X, REF_Y-REF_H), REF_W, REF_H,
                  facecolor="#F8F8FA", edgecolor=C_OUT, linewidth=0.8, zorder=5))
@@ -316,15 +318,15 @@ def sheet1():
         ("4",  "Evap duct penetration (Ø200mm, ext unit)", "TBS-EL01"),
         ("5",  "Electrical panel + battery bank",    "TBS-EL01"),
         ("6",  "Hinged panel + revolving drum",      "TBS-LT01"),
-        ("7",  "4× IBC 2×2 stack (right zone — Blue ×2 top, Brown + Waste bottom)","TBS-WS01"),
+        ("7",  "4× IBC 2×2 stack (Blue ×2 top, Brown + Waste bottom)", "TBS-WS01"),
         ("8",  "Pump manifold",                      "TBS-WS01"),
-        ("9",  "Exhaust fan",                        "TBS-EL01"),
-        ("10", "Intake fan",                         "TBS-EL01"),
+        ("9",  "Intake fan (Fan B, door panel)",     "TBS-EL01"),
+        ("10", "Exhaust fan (Fan A, sealed end)",    "TBS-EL01"),
         ("11", "Processing tray (304 SS, 2 panels)", "TBS-WS01"),
         ("12", "Ext power panel (penetration box, exterior)", "TBS-EL01"),
     ]
     for i, (num, desc, ref) in enumerate(refs):
-        yy = REF_Y - 75 - i*REF_DY
+        yy = REF_Y - 110 - i*REF_DY
         ax.text(REF_X+25,        yy, num,  ha="left",  va="center",
                 fontsize=FS_SM,   color=C_OUT, fontweight="bold", zorder=6)
         ax.text(REF_X+110,       yy, desc, ha="left",  va="center",
@@ -410,26 +412,26 @@ def sheet2():
 
     # ── Revolving drum (vertical axis, centered at CW/2) ───────────────────────
     # In this end elevation: horizontal axis = Y (container width = optical depth).
-    # Drum centered at CW/2=1181mm; vertical axis drum Ø800mm appears as rectangle.
-    DRUM_LEFT  = DRUM_CY - DRUM_R   # = 1181 - 450 = 731mm
-    DRUM_RIGHT = DRUM_CY + DRUM_R   # = 1181 + 450 = 1631mm
+    # Drum centered at CW/2 (DRUM_CY); the vertical-axis drum appears as a rectangle, sill (DRUM_Z0) to top cap.
+    DRUM_LEFT  = DRUM_CY - DRUM_R
+    DRUM_RIGHT = DRUM_CY + DRUM_R
 
-    equip_blk(ax, DRUM_LEFT, RAIL_OFF, DRUM_D, DRUM_H_ELV,
+    equip_blk(ax, DRUM_LEFT, DRUM_Z0, DRUM_D, DRUM_H_ELV,
               C_LT_DRUM, ec=C_OUT, lw=1.2, alpha=0.80, zorder=6)
 
     # Drum axis center line
-    draw_cl_v(ax, DRUM_CY, RAIL_OFF, RAIL_OFF+DRUM_H_ELV+150)
+    draw_cl_v(ax, DRUM_CY, DRUM_Z0, DRUM_Z0+DRUM_H_ELV+150)
 
     # Baffle slot lines
-    for h_baff in [RAIL_OFF+500, RAIL_OFF+1000, RAIL_OFF+1500]:
+    for h_baff in [DRUM_Z0+500, DRUM_Z0+1000, DRUM_Z0+1500]:
         ax.plot([DRUM_LEFT+40, DRUM_RIGHT-40], [h_baff, h_baff],
                 color=C_OUT, lw=0.6, ls="--", alpha=0.5, zorder=7)
 
-    # Entry threshold bar at floor level
-    ax.plot([DRUM_LEFT, DRUM_RIGHT], [RAIL_OFF, RAIL_OFF],
+    # Entry threshold bar at the drum sill
+    ax.plot([DRUM_LEFT, DRUM_RIGHT], [DRUM_Z0, DRUM_Z0],
             color=C_OUT, lw=1.5, zorder=7)
 
-    ax.text(DRUM_CY, RAIL_OFF+DRUM_H_ELV/2,
+    ax.text(DRUM_CY, DRUM_Z0 + DRUM_H_ELV * 0.4,
             f"REVOLVING DRUM\nVERTICAL AXIS\nO{DRUM_D}x{fmt_mm(DRUM_H_ELV)} H",
             ha="center", va="center", fontsize=FS_SM-0.5, color=C_OUT,
             style="italic", zorder=7)
@@ -494,7 +496,7 @@ def sheet2():
                f"Drum center  {fmt_mm(DRUM_CY)} (= CW/2)", fs=FS_SM)
 
     draw_dim_v(ax, DIM_R - 150, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
-    draw_dim_v(ax, DIM_R - 50, RAIL_OFF, RAIL_OFF+DRUM_H_ELV,
+    draw_dim_v(ax, DIM_R - 50, DRUM_Z0, DRUM_Z0+DRUM_H_ELV,
                f"Drum H  {fmt_mm(DRUM_H_ELV)}", fs=FS_SM)
     draw_dim_v(ax, DIM_LEFT+200, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}", fs=FS_SM)
 

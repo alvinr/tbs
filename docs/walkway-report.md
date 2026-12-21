@@ -454,7 +454,7 @@ so they cannot drift from the geometry.
 | Combined corner plate | 1612 N | 161856 N | 100 | 10 mm plate, 4× M12; shared with the BR film rail |
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
 | Soffit clearance — spray beam | beam top Z73–84 | soffit Z89.6 | — | min 5.1 mm at the far end of travel (Yd2280) |
-| Cranked inner beam — miter welds (WW10) | 354 N·m | 250 MPa | 2.5 | 300 lbf at the bend nearest midspan of the 1063 mm far-arm → cleat span; 45° bend = bending + torsion, 100 MPa von Mises in the tube; CJP miter butt develops the tube |
+| Cranked inner beam — miter welds (WW10) | 354 N·m | 250 MPa | 2.5 | 300 lbf at the bend nearest midspan of the 1,063 mm far-arm → cleat span; 45° bend = bending + torsion, 100 MPa von Mises in the tube; CJP miter butt develops the tube |
 | RWK long beam (cross-ref) | person + grate | SF 7.3 | 7.3 | ibc_frame_load.outer_beam_frame_check — two SS segments (open corridor bay), full section |
 | RWK arm half-lap notch (cross-ref) | 267 N·m | SF 2.13 | 2.13 | ibc_frame_load.arm_notch_check — solid-bar rebalanced split |
 | Arm→upright CJ (IBC-owned) | 418 N·m | SF 29 | 29 | ibc_frame_load.service_loads — drawn on IBC-frame Sheet 5, cross-ref only |
@@ -585,7 +585,7 @@ are in the **IBC-frame** cut list, not here.
 |--------|-------|-------------|-----|
 | Near/far bracket arm — standard | 2×1×0.120in tube | 302 | 11 |
 | Near/far bracket arm — widened | 3×1×0.120in tube | 500 | 5 |
-| Right-rectangle inner long beam — near run (22.5° miter; long point 1794 / short point 1773 mm) | 2×1×0.120in tube | 1794 | 1 |
+| Right-rectangle inner long beam — near run (22.5° miter; long point 1,794 / short point 1,773 mm) | 2×1×0.120in tube | 1794 | 1 |
 | Right-rectangle inner long beam — ramp-out (22.5° miter both ends, parallel; 141 mm each edge) | 2×1×0.120in tube | 141 | 1 |
 | Right-rectangle inner long beam — jog (22.5° miter; long point 192 / short point 150 mm) | 2×1×0.120in tube | 192 | 1 |
 | Right-rectangle inner long beam — ramp-in (22.5° miter both ends, parallel; 141 mm each edge) | 2×1×0.120in tube | 141 | 1 |

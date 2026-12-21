@@ -452,6 +452,7 @@ spray_beam_i_mm4:
 tray_panel_w_mm:
   constant: PROC_TRAY_PANEL_W
   unit: mm
+  display: comma
   owner: processing-tray-and-spray-bar.md
 
 tray_seam_lap_mm:
@@ -1133,3 +1134,14 @@ white_light_a:
   constant: WHITE_LIGHT_A
   unit: A
   owner: electrical-report.md
+
+lt_drum_z_bot_mm:
+  constant: LT_DRUM_Z_BOT
+  unit: mm
+  owner: hinged-panel-report.md
+
+lt_drum_cap_top_mm:
+  constant: DRUM_H_LT
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma

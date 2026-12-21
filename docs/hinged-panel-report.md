@@ -216,7 +216,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Housing openings | Two, **80° arc each, 180° apart** (full height) — one facing the exterior, one facing the interior/walkway |
 | Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap. The 280° blank is wider than a 48in sheet, so it is cut as two half-blanks joined by an extrusion-welded butt seam at mid-arc, clear of the brush-holder lines, welded flat before rolling (Light-Trap Sheet 3) |
 | Internal baffles | **None** — light-tightness is by the fixed-housing geometry (openings <90°, 180° apart; §3.5) |
-| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,889<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (229.65mm AFF) to top-cap top (2,118.85mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
+| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,889<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (<!-- BEGIN fact:lt_drum_z_bot_mm -->228.45<!-- END fact:lt_drum_z_bot_mm -->mm AFF) to top-cap top (<!-- BEGIN fact:lt_drum_cap_top_mm -->2,117<!-- END fact:lt_drum_cap_top_mm -->mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
 | Top cap | 5/16in (7.94mm) 6061-T651 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
@@ -416,7 +416,7 @@ cantilever posts** (Z115), which stay bolted during the swing and stand taller t
 processing-tray rim (Z70–81 on the sloped floor). The cage clears the posts by **25mm** and the
 tray rim by at least 59mm (the bottom axle beam uses a shallower section to win 10mm). The cage
 limits (Z140 bottom, Z2,234 top) are the inputs; the drum is derived from them through the two
-hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z229.65 and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm clear between
+hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z<!-- BEGIN fact:lt_drum_z_bot_mm -->228.45<!-- END fact:lt_drum_z_bot_mm --> and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm clear between
 the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->93.02<!-- END fact:lt_operator_headroom_mm -->mm.
 
 **Why the panel bottom is stepped (corner zones at 282mm).** The 217mm gap above is the *center*
@@ -570,7 +570,7 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Drum-end foam seal, 1/2″ + 1/4″ stacked × 1″ (~2.8m) | [McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/) | Black closed-cell, soft, acrylic adhesive back, −70 to 200°F; 10 ft each |
 | Silicone bead sealant | [Maxisil black natural-stone silicone, 10.5 oz (Home Depot RDX1001bl)](https://www.homedepot.com/p/331895623) | Black, UV-stable, neutral-cure |
 | Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf bent Ø0.5″ rod, flat end tabs with 2 × 1/4″ holes each (12.13″ outer holes); screws to the stile (interior face only) |
-| Matte-black weld touch-in | Rust-Oleum Stops Rust flat black aerosol 7776830 ×2 (Home Depot / Lowe's) | The HDPE is black-pigmented; only the welds are painted |
+| Matte-black weld touch-in | Rust-Oleum Stops Rust flat black aerosol (SKU 7776830) ×2 (Home Depot / Lowe's) | The HDPE is black-pigmented; only the welds are painted |
 | Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |
 
 The priced line items are in the Master Shopping List above and the [Project Cost Breakdown](project-cost-breakdown.md) §7.

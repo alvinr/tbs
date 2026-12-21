@@ -1085,7 +1085,7 @@ LT_UBRG_ZC   = LT_TBEAM_Z0 - LT_BRG_PLATE_T - LT_HUB_RING_ABOVE_UP   # 2151.35 �
 LT_LBRG_ZC   = LT_BBEAM_Z1 + LT_BRG_PLATE_T + LT_HUB_RING_ABOVE_LO   # 212.15 — lower bearing center
 LT_HUB_CAP_DZ    = LT_BRG_W / 2 + LT_HUB_RUN_GAP + LT_STUB_FLANGE_T  # 32.5 — upper bearing center → cap face
 LT_HUB_CAP_DZ_LO = LT_BRG_W / 2 + LT_HUB_RUN_GAP                     # 17.5 — lower bearing center → cap face
-DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ       # 2118.85 — drum CAP-TOP Z (top-cap top face)
+DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ       # 2117.35 — drum CAP-TOP Z (top-cap top face)
 LT_DRUM_Z_BOT = LT_LBRG_ZC + LT_HUB_CAP_DZ_LO    # 229.65 — drum BOTTOM Z (bottom-cap underside = drum sill)
 LT_BRG_STANDOFF  = LT_STUB_FLANGE_T + LT_HUB_RUN_GAP   # 20 — top cap → upper-bearing bottom
 LT_BEAM_STANDOFF = LT_TBEAM_Z0 - DRUM_H_LT             # 65.15 — top cap → top-beam underside
@@ -1099,7 +1099,7 @@ assert LT_DRUM_Z_BOT - (LT_COLLAR_Z0 + LT_COLLAR_H) >= LT_HUB_RUN_GAP - 1e-9    
 assert (LT_LBRG_Z0 - LT_CIRCLIP_GROOVE_W) - LT_COLLAR_Z0 >= LT_HUB_RUN_GAP - 1e-9                   # beam-side circlip → plate
 LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + LT_RETAINER_T + LT_RETAINER_SCREW_K)   # retainer screw head top → top-beam underside (in the plate hole)
 assert LT_RETAINER_CLR >= 3, LT_RETAINER_CLR
-LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1889.2 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1888.9 — drum overall: bottom-cap underside → top-cap top
 LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — standing clear height, cap inner face → cap inner face
 LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — operator head → top-cap underside
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
@@ -1389,8 +1389,6 @@ SAFELIGHT_W         = round(SAFELIGHT_W_PER_FT * SAFELIGHT_STRIP_M / 0.3048)   #
 BATTERY_AH_PER_PACK = 100                                    # LiFePO4 pack Ah (standard build = 1 pack; busbar provisioned for a 2nd parallel pack)
 BATTERY_V           = DC_BUS_V                               # battery nominal = bus voltage
 BATTERY_WH          = BATTERY_AH_PER_PACK * BATTERY_V        # = 1200 Wh usable per pack (LiFePO4 ~100% usable)
-PUMP_H_LO    = 1370    # pump zone bottom Z (mm) — above filter stack + 40mm gap [+50 walkway raise; was 1320]
-PUMP_H_HI    = 2270    # pump zone top Z (mm) — includes ACC-01 top [+50 walkway raise; was 2220]
 PUMP_YD      = CORRIDOR_YD_NEAR  # pump zone near edge Yd (mm) — near side of corridor
 # P-01 (Blue supply), P-02 (Brown recycle), P-04 (Tray drain) on equipment panel.
 # P-03 (waste evacuation) on X4 drain run in IBC plumbing corridor.
@@ -1725,6 +1723,12 @@ CPANEL_SHIRT_Z1    = 1900                                # pump shirt top: under
 CPANEL_SHIRT_H     = CPANEL_SHIRT_Z1 - CPANEL_SHIRT_Z0   # 1575 — pump shirt cut height
 CPANEL_PUMP_CX     = CPANEL_X - 120                      # 5003 — pump column axis X (P-01/02/05/03 + ACC-01, upright, on the corridor center)
 PUMP_X             = CPANEL_PUMP_CX - PUMP_D / 2         # 4946 — pump zone front (−X) edge for plan/elevation views (PUMP_W deep, centered on the column)
+# Corridor pump column (built by generate_corridor_water_panel.py): ACC-01 at the foot, then the 4 pumps upward.
+CPANEL_ACC_Z0      = 355                                # ACC-01 accumulator base Z (mm)
+CPANEL_PUMP_BASE_Z = {"P-01": 615, "P-04": 940, "P-05": 1340, "P-03": 1740}   # pump base Z (mm)
+PUMP_BODY_H, PUMP_CAP_H = 180, 30                       # Shurflo 2088 vertical body + head height as modeled (mm)
+PUMP_H_LO          = CPANEL_ACC_Z0                      # 355 — pump zone bottom Z (the ACC-01 foot)
+PUMP_H_HI          = max(CPANEL_PUMP_BASE_Z.values()) + PUMP_BODY_H + PUMP_CAP_H   # 1950 — top of P-03's head
 CPANEL_ZONE_W      = CPANEL_X + EQPANEL_T - PUMP_X       # 195 — corridor-panel equipment footprint in X: pump front → rear panel back face
 # Front transport-restraint bars (2 × ¾ × 0.120in RHS) — TWO per tote face (upper + lower), both in the
 # 20mm slot between the front-upright face (X4673) and the tote face (IBC_COL_X). Two per face because a

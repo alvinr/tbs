@@ -32,6 +32,7 @@ from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
 from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
 from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
+from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF, M12_NUT_H, M12_NUT_AF  # noqa: E402
 from tbs_constants import FP_CARRIAGE_INSET, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_ARM, FP_GUIDE_BOT_GAP, FP_GUIDE_TOP_GAP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_PIN_L, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP, FP_GUIDE_SCREW_Z, FP_GUIDE_PLAY_SET, FP_GUIDE_PLAY_NOM, FP_RACK_STOP_ZC
 from tbs_constants import FP_LIP_BAR, FP_LIP_X_IN, SKATE_LIP_CLR, FP_LIP_SCREW_L, FP_LIP_SCREW_PITCH, FP_LIP_SCREW_END, FP_LIP_JOINT_GAP, lip_pieces, lip_screw_yds
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
@@ -213,7 +214,7 @@ def sheet_e1():
 
     # Far wall (y=W)
     ax.add_patch(Rectangle((0, W), L, WALL_T, fc=STRUCT, ec=WHITE, lw=1.0, zorder=4))
-    ax.text(L/2, W + WALL_T/2, "FAR WALL", color=DIM, fontsize=7,
+    ax.text(L/2, W - WALL_T, "FAR WALL", color=DIM, fontsize=7,
             ha="center", va="center", **FONT, zorder=5)
 
     # End walls
@@ -248,13 +249,13 @@ def sheet_e1():
             # Leaders go left
             ax.annotate(f"CEILING RAIL  ({label_side})",
                         xy=(rx_ceil + RAIL_W * 0.4, rail_mid_y + 200),
-                        xytext=(rx_ceil - ldr_off, rail_mid_y + 200 + ldr_off),
+                        xytext=(-WALL_T - ldr_off, rail_mid_y + 2 * ldr_off),
                         fontsize=6.5, color=RAIL, ha="right", va="bottom", **FONT,
                         arrowprops=dict(arrowstyle="-", color=RAIL, lw=0.8),
                         zorder=15)
             ax.annotate(f"FLOOR RAIL  ({label_side})",
                         xy=(rx_floor + RAIL_W * 0.2, rail_mid_y - 200),
-                        xytext=(rx_floor - ldr_off, rail_mid_y - ldr_off),
+                        xytext=(-WALL_T - ldr_off, rail_mid_y - ldr_off),
                         fontsize=6.5, color=RAIL, ha="right", va="top", **FONT,
                         arrowprops=dict(arrowstyle="-", color=RAIL, lw=0.8),
                         zorder=15)
@@ -262,7 +263,7 @@ def sheet_e1():
             # Leaders go right
             ax.annotate(f"CEILING RAIL  ({label_side})",
                         xy=(rx_ceil + RAIL_W * 0.4, rail_mid_y + 200),
-                        xytext=(rx_ceil + ldr_off, rail_mid_y + 200 + ldr_off),
+                        xytext=(rx_ceil + ldr_off, rail_mid_y + 2 * ldr_off),
                         fontsize=6.5, color=RAIL, ha="left", va="bottom", **FONT,
                         arrowprops=dict(arrowstyle="-", color=RAIL, lw=0.8),
                         zorder=15)
@@ -294,7 +295,7 @@ def sheet_e1():
     # rev12: the bottom-right (BR) rail ends share a combined corner plate with
     # the right walkway right beam (replaces the 2 BR saddles).
     leader(ax, RAIL_X_R, proj,
-           RAIL_X_R - 700, proj + 200,
+           RAIL_X_R - 800, proj + 200,
            "BR rail ends sit on the combined corner\nplates, shared with the right walkway beam",
            color=STRUCT, ha="center", fs=6.5, font=FONT)
 
@@ -311,14 +312,14 @@ def sheet_e1():
             color=WHITE, fontsize=6.5, ha="center", va="center", **FONT)
 
     # Corner labels
-    for (cx, cy, lbl) in [
-        (RAIL_X_L, D_FAR,  "TL"),
-        (RAIL_X_R, D_FAR,  "TR"),
-        (RAIL_X_L, D_NEAR, "BL"),
-        (RAIL_X_R, D_NEAR, "BR"),
+    for (cx, cy, lbl, side) in [
+        (RAIL_X_L, D_FAR,  "TL", -1),
+        (RAIL_X_R, D_FAR,  "TR", 1),
+        (RAIL_X_L, D_NEAR, "BL", -1),
+        (RAIL_X_R, D_NEAR, "BR", 1),
     ]:
-        ax.text(cx, cy + 60, lbl, color=ANNO, fontsize=8, ha="center",
-                fontweight="bold", **FONT, zorder=9)
+        ax.text(cx + side * RAIL_X_L / 2, cy, lbl, color=ANNO, fontsize=8, ha="center",
+                va="center", fontweight="bold", **FONT, zorder=9)
 
     # ── FILM PLANE POSITIONS — rigid plane projected to plan for each config ──
     # Option A: the rigid plane rotates about its centre. SWING foreshortens the
@@ -369,9 +370,9 @@ def sheet_e1():
     # so the LEFT RAIL is continuous IN FILM MODE — no gap at the drum. (It still lifts
     # out at the transport cut for folding — Sheet E7.)
     leader(ax, RAIL_X_L, DRUM_CY,
-           RAIL_X_L - 600, DRUM_CY + 250,
+           -WALL_T - ldr_off, rail_mid_y,
            "LEFT RAIL — continuous in FILM MODE\n(drum offset out via panel bay, no drum gap);\nlifts out for TRANSPORT (Sheet E7)",
-           color=RAIL, ha="right", fs=6.5, font=FONT)
+           color=RAIL, ha="right", fs=6.5, font=FONT, relpos=(1, 0.5))
 
     # ── Annotations ───────────────────────────────────────────────────────────
     # Swing annotation arrow
@@ -380,7 +381,7 @@ def sheet_e1():
                 arrowprops=dict(arrowstyle="-|>", color=C_T2, lw=0.8, mutation_scale=5),
                 ha="left")
     ax.annotate("TILT moves\nboth rails\nat same end",
-                xy=(RAIL_X_L, (800+D_FAR)/2-800), xytext=(RAIL_X_L-750, (800+D_FAR)/2-800),
+                xy=(RAIL_X_L, (800+D_FAR)/2-800), xytext=(RAIL_X_L-750, (800+D_FAR)/2-800-ldr_off),
                 color=C_T1, fontsize=6.5, **FONT,
                 arrowprops=dict(arrowstyle="-|>", color=C_T1, lw=0.8, mutation_scale=5),
                 ha="right")
@@ -501,6 +502,8 @@ def sheet_e2():
     carr_w = 110      # acetal-skate carriage plate width (to scale)
     carr_h = 60       # skate carriage height (to scale — fits the true rail↔frame gap)
     x_mid = (RAIL_X_L + RAIL_X_R) / 2
+    tr_col_x = RAIL_X_R + 2 * carr_w                     # TR callout column, inside the right wall
+    tr_rows = (FH - 150, FH - 350, FH - 600)             # knob brake / rail / skate callout rows
 
     corners = [
         ("TL", RAIL_X_L, FH, "top",    "A"),
@@ -525,9 +528,15 @@ def sheet_e2():
         ax.add_patch(Circle((cam_cx, cam_cy), 7, fc=C_T3, ec=WHITE, lw=0.9, zorder=8))
         ax.plot([cam_cx, cam_cx + side * 55], [cam_cy, cam_cy + 48],
                 color=C_T3, lw=2.4, solid_capstyle="round", zorder=8)
-        ax.text(cam_cx + side * 60, cam_cy + 55, ("KNOB BRAKE " if label == "TR" else "TOGGLE BRAKE ") + cl_id,
-                color=DIM, fontsize=5.5, ha="left" if side > 0 else "right",
-                va="center", **FONT, zorder=8)
+        if label == "TR":
+            leader(ax, cam_cx + side * 55, cam_cy + 48, tr_col_x, tr_rows[0], "KNOB BRAKE " + cl_id,
+                   color=DIM, ha="left", fs=5.5, font=FONT, relpos=(0, 0.5))
+        elif label == "BL":
+            ax.text(cx + carr_w, cam_cy, "TOGGLE BRAKE " + cl_id,
+                    color=DIM, fontsize=5.5, ha="left", va="center", **FONT, zorder=8)
+        else:
+            ax.text(cam_cx + side * 60, cam_cy + 55, "TOGGLE BRAKE " + cl_id,
+                    color=DIM, fontsize=5.5, ha="left", va="center", **FONT, zorder=8)
         # Corner label inside carriage block
         ax.text(cx, cy + carr_h / 2, label, color=BG, fontsize=7,
                 ha="center", va="center", fontweight="bold", **FONT, zorder=7)
@@ -623,7 +632,7 @@ def sheet_e2():
             color=C_T3, fontsize=5.5, ha="center", va="center", **FONT, zorder=9)
 
     # ── Corner-joint note (full fabrication detail on Sheet F8) ─────────────────
-    ax.text(fp_right - 1520, fp_bot + 520,
+    ax.text(fp_right - 1900, fp_bot + 520,
             "CORNER JOINT (typ. 4): 45° miter, TIG fillet both legs\n— fabrication detail on Sheet F8 (frame weldment)",
             color=C_FLAT, fontsize=6, ha="left", va="top", fontweight="bold", **FONT, zorder=12)
 
@@ -643,15 +652,15 @@ def sheet_e2():
 
     # Carriage leader (from TR carriage)
     leader(ax, RAIL_X_R + carr_w / 2, FH - rail_h - carr_h / 2,
-           RAIL_X_R + 450, FH - rail_h - carr_h / 2 - 300,
-           "acetal SKATE\n(4-wheel, depth, per corner)",
-           color=MECH, ha="left", fs=6.5, font=FONT)
+           tr_col_x, tr_rows[2],
+           "acetal SKATE\n(4-wheel, depth,\nper corner)",
+           color=MECH, ha="left", fs=6.5, font=FONT, relpos=(0, 0.5))
 
     # Rail leader (from TR ceiling depth rail)
     leader(ax, RAIL_X_R + rail_len / 2, FH - rail_h / 2,
-           RAIL_X_R + 450, FH - 150,
+           tr_col_x, tr_rows[1],
            "3×1.5 6061 Al U-CHANNEL RAIL\n(into page)",
-           color=RAIL, ha="left", fs=6.5, font=FONT)
+           color=RAIL, ha="left", fs=6.5, font=FONT, relpos=(0, 0.5))
 
     # Frame leader (from right side midpoint)
     leader(ax, fp_right, fp_cz,
@@ -752,8 +761,6 @@ def sheet_e3():
     RAIL_H = 28
     ax.add_patch(Rectangle((0, 0), C_WID, RAIL_H,
                            fc=RAIL, ec=WHITE, lw=0.8, zorder=5, alpha=0.9))
-    ax.text(W/2, RAIL_H/2, "FLOOR DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (BL  +  BR — roll, toggle rail brakes, moved as a pair)",
-            color=BG, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
     ax.add_patch(Rectangle((0, H-RAIL_H), C_WID, RAIL_H,
                            fc=RAIL, ec=WHITE, lw=0.8, zorder=5, alpha=0.9))
     ax.text(W/2, H-RAIL_H/2, "CEILING DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (TL  +  TR — roll, TR knob brake, moved as a pair)",
@@ -773,6 +780,9 @@ def sheet_e3():
     CARRIAGE_W = 80
     CARRIAGE_H = 55
     PH_Y = H / 2
+    leader(ax, W / 2 + 2 * CARRIAGE_W, RAIL_H / 2, W / 2, -WALL_T - 2 * CARRIAGE_H,
+           "FLOOR DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (BL  +  BR — roll, toggle rail brakes, moved as a pair)",
+           color=OUT, ha="center", fs=5.5, font=FONT)
 
     # Tilt configs: use TL for top, BL for bottom (left-side section)
     # Option A: rigid AXIS tilt about the plane centre (mid-rail depth D_CTR). The
@@ -794,7 +804,7 @@ def sheet_e3():
         ax.add_patch(Rectangle((d_top - CARRIAGE_W/2, H - RAIL_H - CARRIAGE_H),
                                CARRIAGE_W, CARRIAGE_H, fc=col, ec=WHITE, lw=0.8,
                                alpha=0.45, zorder=zord))
-        ax.text(d_top, H - RAIL_H - CARRIAGE_H/2, "T", color=col, fontsize=5.5,
+        ax.text(d_top - CARRIAGE_W/4, H - RAIL_H - CARRIAGE_H/2, "T", color=col, fontsize=5.5,
                 ha="center", va="center", **FONT, zorder=zord+1)
         ax.plot([d_top, d_top], [H - RAIL_H, z_top], color=col, lw=1.6,
                 alpha=0.7, zorder=zord)
@@ -802,7 +812,7 @@ def sheet_e3():
         ax.add_patch(Rectangle((d_bot - CARRIAGE_W/2, RAIL_H),
                                CARRIAGE_W, CARRIAGE_H, fc=col, ec=WHITE, lw=0.8,
                                alpha=0.45, zorder=zord))
-        ax.text(d_bot, RAIL_H + CARRIAGE_H/2, "B", color=col, fontsize=5.5,
+        ax.text(d_bot - CARRIAGE_W/4, RAIL_H + CARRIAGE_H/2, "B", color=col, fontsize=5.5,
                 ha="center", va="center", **FONT, zorder=zord+1)
         ax.plot([d_bot, d_bot], [RAIL_H, z_bot], color=col, lw=1.6,
                 alpha=0.7, zorder=zord)
@@ -836,9 +846,9 @@ def sheet_e3():
                 arrowprops=dict(arrowstyle="<->", color=C_FLAT, lw=1.0, mutation_scale=7))
     ax.plot([0, 0], [fl_y - fl_tick, fl_y + fl_tick], color=C_FLAT, lw=0.6)
     ax.plot([D_CTR, D_CTR], [fl_y - fl_tick, fl_y + fl_tick], color=C_FLAT, lw=0.6)
-    ax.text(D_CTR/2, fl_y+35,
-            f"FLAT shown at mid-rail (axis tilt)  ·  back-focus {D_NEAR}–{D_FAR}mm  ·  max f = {fmt_num(FP_F_MAX)}mm at the far rail limit",
-            color=C_FLAT, fontsize=6, ha="center", **FONT)
+    ax.text(D_CTR/2, fl_y + CARRIAGE_H + RAIL_H,
+            f"FLAT shown at mid-rail (axis tilt)\nback-focus {D_NEAR}–{D_FAR}mm\nmax f = {fmt_num(FP_F_MAX)}mm at the far rail limit",
+            color=C_FLAT, fontsize=6, ha="center", va="bottom", **FONT)
 
     draw_dim_h(ax, 0, W, H+100, f"INTERIOR WIDTH (OPTICAL AXIS)  {W}mm", color=DIM, font=FONT)
     draw_dim_v(ax, W+210, 0, H, f"INTERIOR HEIGHT\n{H}mm", color=DIM, right=True, font=FONT)
@@ -882,11 +892,11 @@ def sheet_e3():
     for rx in [RAIL_X_L - RAIL_W_P//2, RAIL_X_R - RAIL_W_P//2]:
         ax.add_patch(Rectangle((rx, D_NEAR), RAIL_W_P, D_FAR-D_NEAR,
                                fc=RAIL, ec=WHITE, lw=0.9, zorder=5, alpha=0.8))
-    ax.text(RAIL_X_L, D_NEAR+(D_FAR-D_NEAR)*0.5, "CEIL\nRAIL\nLEFT",
-            color=BG, fontsize=5.5, ha="center", va="center", rotation=90,
+    ax.text(RAIL_X_L, D_NEAR+(D_FAR-D_NEAR)*0.75, "CEIL RAIL LEFT",
+            color=BG, fontsize=5, ha="center", va="center", rotation=90,
             **FONT, zorder=7)
-    ax.text(RAIL_X_R, D_NEAR+(D_FAR-D_NEAR)*0.5, "CEIL\nRAIL\nRIGHT",
-            color=BG, fontsize=5.5, ha="center", va="center", rotation=90,
+    ax.text(RAIL_X_R, D_NEAR+(D_FAR-D_NEAR)*0.25, "CEIL RAIL RIGHT",
+            color=BG, fontsize=5, ha="center", va="center", rotation=90,
             **FONT, zorder=7)
 
     # Swing configs — Option A rigid AXIS swing about the plane centre. The edge
@@ -931,13 +941,13 @@ def sheet_e3():
             ax.text(CX_PLANE + (arc_r+45)*np.cos(ma), D_CTR + (arc_r+45)*np.sin(ma),
                     f"{sdeg:.0f}°", color=col, fontsize=7, bbox = LBL_BG, ha="center",
                     va="center", **FONT, zorder=zord+2)
-        ax.text(L/2, (d_L + d_R)/2 + 250, name, color=col, fontsize=6.5,
-                ha="center", **FONT, zorder=zord+2, bbox = LBL_BG)
+        ax.text(RAIL_X_R + 2 * RAIL_W_P, d_R, name, color=col, fontsize=6.5,
+                ha="left", va="center", **FONT, zorder=zord+2, bbox = LBL_BG)
 
     draw_dim_h(ax, 0, L, W+180, f"INTERIOR LENGTH  {L}mm", color=DIM, fs=7, font=FONT)
     draw_dim_v(ax, L+230, 0, W, f"OPTICAL AXIS  {W}mm", color=DIM, fs=7, right=True, font=FONT)
     draw_dim_v(ax, RAIL_X_L - 120, D_NEAR, D_FAR,
-               f"RAIL\nTRAVEL\n{D_FAR-D_NEAR}mm", color=RAIL, fs=6.5, font=FONT)
+               f"RAIL TRAVEL  {D_FAR-D_NEAR}mm", color=RAIL, fs=6.5, font=FONT)
 
     ax.text(L/2, W+600, "VIEW B — CEILING CROSS-SECTION  (SWING)",
             color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
@@ -1058,10 +1068,10 @@ def view_a(ax):
 
     # ── leaders ──
     leader(ax, 60, 270, -30, 370, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 190 + 2, 253, 232, 262, f"4-wheel acetal skate — {fmt_dia(SKATE_ROLLER_OD)} LOAD rollers on the bottom flange\n+ {fmt_dia(SKATE_KEEPER_OD)} KEEPER rollers under the top flange (captive)\n+ 2 GUIDE rollers between them (dashed boxes, F3 Detail G)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, 190 + 2, 253, 232, 262, f"4-wheel acetal skate — {fmt_dia(SKATE_ROLLER_OD)} LOAD rollers on\nthe bottom flange + {fmt_dia(SKATE_KEEPER_OD)} KEEPER rollers under\nthe top flange (captive) + 2 GUIDE rollers\nbetween them (dashed boxes, F3 Detail G)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 210, 210, 232, 210, "wide carriage plate (red) — hangs from the skate axles", ha="left", fs=5.8, color=C_CAR, font=FONT, bbox=LBL_BG)
-    leader(ax, _hy1 + 6, _bb + 23, 232, 440, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along the rail:\nbase on a 304 seat angle, M4 spindle lengthened to the top flange,\nhandle toward the pinhole (end view: Section A-A)",
-           ha="left", fs=5.4, color=C_CLAMP, font=FONT, bbox=LBL_BG)
+    leader(ax, _hy1 + 6, _bb + 23, 210, 420, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along the rail:\nbase on a 304 seat angle, M4 spindle lengthened to the top flange,\nhandle toward the pinhole (end view: Section A-A)",
+           ha="left", fs=5.4, color=C_CLAMP, font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
     leader(ax, 170, 200, 232, 186, f"Z (TILT) way {XSLIDE_Z_BAR_LEN}mm — 304 flat bar on a J1 spacer, in front of the plate (green)", ha="left", fs=5.8, color=C_TILT, font=FONT, bbox=LBL_BG)
     ax.text(232, 140, f"Rod end, X (swing) way + both carriages and the frame corner are\n{FP_FRAME_SIDE_CLR}mm INBOARD of this cut, outside the frame sweep — Sheet E6", ha="left", va="center", fontsize=5.8, color=OUT, **FONT)
     leader(ax, 181, 300, 232, 375, "2x2 6061 Al frame angle + ACM/muslin — rises UP (the rigid plane)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
@@ -1230,7 +1240,7 @@ def section_aa(ax, top=False):
     # seating + lift arrows
     if not top:
         ax.annotate("", xy=(17, zl + rl + 1.5), xytext=(17, zk - rk - 1.5), arrowprops=dict(arrowstyle="->", color=OUT, lw=1.4))
-        ax.text(20, (zl + rl + zk - rk) / 2, "WEIGHT", fontsize=5.4, ha="left", va="center", color=OUT, **FONT)
+        ax.text(20, (zl + rl + zk - rk) / 2, "WEIGHT", fontsize=5.4, ha="left", va="center", color=OUT, **FONT, bbox=LBL_BG, zorder=12)
     # dims
     draw_dim_v(ax, -14, 0, FP_RAIL_WEB, f"{FP_RAIL_WEB}mm\n(3\")", fs=5.4, color=DIM, font=FONT)
     if not top:
@@ -1239,14 +1249,14 @@ def section_aa(ax, top=False):
     if not top:
         leader(ax, 2, 70, -35, 85, "WEB (outboard,\nsplice face)", ha="left", fs=5.0, color=OUT, font=FONT)
     if not top:
-        leader(ax, 11, 6, -35, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on {fmt_dia(SKATE_AXLE_OD)} axle —\nwide face, {fmt_mm(SKATE_WEB_CLR)}\nto web, {fmt_mm(SKATE_LIP_CLR)} to lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 11, 6, -35, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on\n{fmt_dia(SKATE_AXLE_OD)} axle — wide face,\n{fmt_mm(SKATE_WEB_CLR)} to web, {fmt_mm(SKATE_LIP_CLR)} to lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = uplift\nbackstop (the top guide\nmeets the flange first)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, lx0 + FP_LIP_BAR / 2, T + FP_LIP_BAR - 1, 80, 5, f"LIPS — {fmt_in(FP_LIP_BAR)} sq 6061 bar at each\nflange toe (F2 Detail L); the guides\nrun between them and the web", ha="left", fs=5.0, color=C_TILT, font=FONT, lbl_bg=True)
-        leader(ax, gxc, gz_b + FP_GUIDE_W / 2, -35, -45, f"GUIDE ROLLERS 6001-2RS ×2 (dashed: at the skate centre,\nbetween the roller pairs) — bottom on the web, top on the\ntop lip: they carry the roll couple (F3 Detail G)", ha="left", fs=5.0, color=C_GUIDE, font=FONT, bbox=LBL_BG)
+        leader(ax, gxc, gz_b + FP_GUIDE_W / 2, -35, -45, f"GUIDE ROLLERS 6001-2RS ×2 (dashed: at the skate centre,\nbetween the roller pairs) — bottom on the web, top on the\ntop lip: they carry the roll couple (F3 Detail G)", ha="left", fs=5.0, color=C_GUIDE, font=FONT, bbox=LBL_BG, relpos=(0.6, 1))
     if not top:
-        leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, lbl_bg=True)
+        leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, lbl_bg=True, relpos=(0, 0.5))
     leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, lbl_bg=True)
     ax.text(-26, 142, "SECTION B-B — TOP carriage (TR knob brake; TL none)" if top else "SECTION A-A — BOTTOM (weight) carriage",
             fontsize=6.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
@@ -1540,7 +1550,7 @@ def _stub_carrier(ax):
     for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):
         _rect(ax, dx - 3, -9.5, 6, 9.5 + t + 6, C_PIN, z=7)                                    # M6 flat-head + nyloc
     draw_dim_h(ax, -W / 2, W / 2, -12, f"{fmt_stock(W)} tube", fs=4.4, font=FONT, above=False)
-    draw_dim_h(ax, -gap, gap, t + 3, f"{fmt_mm(2 * gap)} inside (ref)", fs=4.4, font=FONT)
+    draw_dim_h(ax, -gap, gap, t + 9, f"{fmt_mm(2 * gap)} inside (ref)", fs=4.4, font=FONT, lbl_bg=True)
     draw_dim_v(ax, -W / 2 - 15, yc, yc + FP_ROD_END_CTR_LEN, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=4.4, font=FONT)
     leader(ax, gap + t / 2, W - 10, 30, 64, f"clevis U: {FP_CLEVIS_LEN}mm ring of\n{fmt_tube(FP_CLEVIS_W, FP_CLEVIS_W, FP_CLEVIS_T, mm=False)} 304 tube, one wall\ncut off (89825K87) — Sheet F12", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, 8, hy0 + FP_HANGER_T + 4, 16, 108, "shank ½-20 through a Ø13 hole;\na jam nut each side", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
@@ -2097,7 +2107,7 @@ def sheet_e8():
         ax.set_xlim(2150, 2436); ax.set_ylim(zlo, zhi)
         ax.add_patch(Rectangle((C_WID, zlo), WALL_T, zhi - zlo, fc="#EAEAEE", ec=OUT, lw=0.8, zorder=2))
         ax.add_patch(Rectangle((PIVOT_YD - PIVOT_POST_OD / 2, zlo), PIVOT_POST_OD, zhi - zlo, fc="none", ec=C_POST, lw=1.0, ls=(0, (4, 3)), zorder=3))
-        ax.text(PIVOT_YD, (zlo + zhi) / 2, f"{fmt_dia(round(PIVOT_POST_OD))} post\n(behind, X{PIVOT_X})", fontsize=4.8, ha="center", va="center", color=DIM, **FONT, zorder=6)
+        ax.text(PIVOT_YD, (zlo + botf) / 2, f"{fmt_dia(round(PIVOT_POST_OD))} post\n(behind, X{PIVOT_X})", fontsize=4.8, ha="center", va="center", color=DIM, **FONT, zorder=6)
         ax.add_patch(Rectangle((PIVOT_YD - PIVOT_PLATE_D / 2, mnt_z0), PIVOT_PLATE_D, mnt_z1 - mnt_z0, fc=C_MNT, ec=OUT, lw=0.8, zorder=4))
         if edge_lbl == "FLOOR":                                                   # left floor-anchor sub-plate under it
             ax.add_patch(Rectangle((2150, 0), C_WID - FLOOR_SUBPLATE_WALL_GAP - 2150, FLOOR_PLATE_T, fc=C_MNT, ec=OUT, lw=0.6, hatch="////", zorder=4))
@@ -2109,13 +2119,15 @@ def sheet_e8():
         ax.add_patch(Rectangle((C_WID - fl_t, fz0), fl_t, fh, fc=C_PL, ec=OUT, lw=1.1, zorder=6))                 # flange (interior)
         ax.add_patch(Rectangle((C_WID + WALL_T, fz0), ext_t, fh, fc=C_PL, ec=OUT, lw=1.1, zorder=6))             # exterior plate
         # The M12 bolts run in Yd through the flange plate + wall + exterior plate; at X222/X298 they STRADDLE the
-        # channel (clear in X — View C), so the whole shank is drawn: nut on the flange, head on the exterior plate.
+        # channel (clear in X — View C), so the whole shank is drawn: head on the flange, nut on the exterior plate.
         for bz in (botf + 8, botf + web - 8):
             ax.add_patch(Rectangle((C_WID - fl_t - 5.5, bz - 2.5), fl_t + WALL_T + ext_t + 5.5, 5, fc=C_BOLT, ec="none", zorder=7))   # shank: flange + wall + exterior plate
-            ax.add_patch(Rectangle((C_WID + WALL_T + ext_t, bz - 5.5), 5.5, 11, fc=C_BOLT, ec=OUT, lw=0.5, zorder=8))     # HEX HEAD — OUTSIDE
-            ax.add_patch(Rectangle((C_WID - fl_t - 5.5, bz - 5), 5.5, 10, fc="#6A6A72", ec=OUT, lw=0.6, zorder=8))        # NUT — INSIDE
+            ax.add_patch(Rectangle((C_WID - fl_t - M12_WASHER_T - M12_HEAD_H, bz - M12_HEAD_AF / 2), M12_HEAD_H, M12_HEAD_AF,
+                                   fc=C_BOLT, ec=OUT, lw=0.5, zorder=8))                                          # HEX HEAD — INSIDE (washer on the flange)
+            ax.add_patch(Rectangle((C_WID + WALL_T + ext_t + M12_WASHER_T + M12_SPLIT_T, bz - M12_NUT_AF / 2), M12_NUT_H, M12_NUT_AF,
+                                   fc="#6A6A72", ec=OUT, lw=0.6, zorder=8))                                       # NUT — OUTSIDE (washer + split)
         ax.text(2172, botf + web + 22, f"{tag} rail", fontsize=5.6, ha="left", color=OUT, **FONT, zorder=8)
-        ax.text(2300, botf + web / 2, "M12 bolts straddle the\nchannel in X (clear · View C)", fontsize=4.4, ha="center", va="center", color=DIM, style="italic", **FONT, zorder=9)
+        ax.text((2168 + C_WID - fl_t) / 2, botf + web / 2, "M12 bolts straddle the\nchannel in X (clear · View C)", fontsize=4.4, ha="center", va="center", color=DIM, style="italic", **FONT, zorder=9)
         draw_dim_v(ax, 2424, clr_a, clr_b, f"{int(round(clr_b - clr_a))}mm clr", fs=5.0, font=FONT)
     axBt = fig.add_axes([0.52, 0.685, 0.46, 0.27])
     _sec(axBt, 2175, 2405, botf_top, "TL", C_HGT - PIVOT_PLATE_T, C_HGT, "roof mount plate", C_HGT, "CEILING", botf_top + web + 5, C_HGT - PIVOT_PLATE_T)
@@ -2234,7 +2246,8 @@ def sheet_e9():
     ax.text(58, 60, "VIEW A — SIDE EDGE AT A MAGNET (SECTION, 1:1 · mm)", ha="center", fontsize=8,
             fontweight="bold", color=ANNO, **FONT)
 
-    # ── VIEW B — plan of the top-left corner (mm): tape under all edges, magnets at pitch ──
+    # ── VIEW B — front elevation of the top-left corner (image face seen from the pinhole, X right, Z up, mm):
+    #    tape under all edges, magnets at pitch ──
     ax2 = fig.add_axes([0.52, 0.42, 0.44, 0.48])
     ax2.set_facecolor(BG); ax2.set_aspect("equal"); ax2.axis("off")
     ax2.set_xlim(-60, 560); ax2.set_ylim(-470, 90)
@@ -2250,10 +2263,10 @@ def sheet_e9():
     draw_dim_h(ax2, mx + MAG_INSET, mx + MAG_INSET + MAG_SPACING, mz + 30, f"{MAG_SPACING}mm", fs=6, font=FONT)
     draw_dim_v(ax2, -48, mz - MAG_INSET - 2 * MAG_SPACING, mz - MAG_INSET - MAG_SPACING, f"{MAG_SPACING}mm", fs=6, font=FONT)
     draw_dim_h(ax2, -30, mx, mz + 30, f"{fmt_mm(edge_x)}", fs=6, font=FONT)
-    leader(ax2, 300, -200, 330, -260, f"muslin (cut to the frame less {MUSLIN_FRAME_INSET}mm a side)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax2, 300, -200, 280, -253, f"muslin (cut to the frame less {MUSLIN_FRAME_INSET}mm a side)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax2, 400, mz - MAG_TAPE_W / 2 + MAG_TAPE_OUT, 420, mz + 40, "strip under the muslin edge", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax2, 0, -400, 40, -420, "frame edge / ACM", fs=6, font=FONT, bbox=LBL_BG)
-    ax2.text(250, 88, "VIEW B — TOP-LEFT CORNER (PLAN · mm)", ha="center", fontsize=8,
+    ax2.text(250, 88, "VIEW B — TOP-LEFT CORNER (FRONT ELEVATION, FROM THE PINHOLE · mm)", ha="center", fontsize=8,
              fontweight="bold", color=ANNO, **FONT)
 
     ax_b = fig.add_axes([0.07, 0.11, 0.86, 0.27])
@@ -2265,15 +2278,15 @@ def sheet_e9():
         "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (film-clamp-mechanism-report.md §3.3). The 21 lbf rating is on bare iron in direct contact; pull-test a sample on the strip before buying the full set. A two-arm knob (McMaster 65035K26) on each stud places and lifts the magnet by feel.",
         f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too. Magnet + knob stand {fmt_mm(MAG_H + MAG_KNOB_L)} proud of the muslin, toward the pinhole, inside the frame upstand.",
     ]
-    draw_notes(ax_b, notes, 10, 96, spacing=10.5, fs=7.5, title_fs=8.5,
-               color=DIM, title_color=ANNO, font=FONT, width=80, wrap=150)
+    draw_notes(ax_b, notes, 3, 96, spacing=6, fs=7.5, title_fs=8.5, pad_x=2,
+               color=DIM, title_color=ANNO, font=FONT, width=94)
 
     ax_tb = fig.add_axes([0.04, 0.0, 0.92, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET E9 OF E10",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Muslin magnetic mount — receptive strip + threaded encased ceramic magnets with knobs (section, corner plan, spec)",
-                scale_note="VIEW A 1:1 · VIEW B PLAN · mm",
+                subtitle="Muslin magnetic mount — receptive strip + threaded encased ceramic magnets with knobs (section, corner elevation, spec)",
+                scale_note="VIEW A 1:1 · VIEW B FRONT ELEVATION · mm",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e9.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -2317,7 +2330,7 @@ def sheet_f1():
         (f"M5×{FP_GUIDE_SCREW_L} flat-head", "guide bracket → plate → J1 spacer (flush)", f"{len(FP_GUIDE_SCREW_Z)}", "18-8", "Sheet F3"),
         ("6001-2RS on Ø12 pin", "guide rollers (pin 638 + ring 641, bonded)", "2", "440C / 304", "Sheet F3"),
         (f"M3×{FP_LIP_SCREW_L} flat-head", "rail lips → flanges (flush)", f"{2 * sum(len(lip_screw_yds(*q)) for q in lip_pieces(True))}/left rail", "18-8", "Sheet F2"),
-        ("M6", "J5 corner gusset → 6061 frame", "4", "304", f"{fmt_mm(CORNER_PLATE_HOLE_EDGE)} · Sh F7"),
+        ("M6×10 flat-head + M6 flush nut", "J5 corner gusset → 6061 frame", "4", "18-8", f"{fmt_mm(CORNER_PLATE_HOLE_EDGE)} · Sh F7"),
         (f"M8×{FP_J1_SCREW_L} flat-head", "J1 carriage → J1 spacer (flush)", f"{len(FP_J1_SCREW_Z)}", "18-8", "Sheet F3/F4"),
         ("M6×12 flat-head", "Z bar → J1 spacer (flush)", f"{len(FP_ZBAR_SCREW_Z)}", "A4", "Sheet F4"),
         (f"{J2_FILLET}mm fillet weld", "J2 X way → Z carriage", "all round", "308L", "Sheet F5"),
@@ -2460,8 +2473,8 @@ def sheet_f2():
         return ax
     nh = [(d, FP_LIFT_PIN_D + 0.2, "dwl") for d in FP_LIFT_NEAR_PIN_YD]
     axN = _rem_detail([0.18, 0.265, 0.36, 0.15], "DETAIL N — REMOVABLE near end (true scale)", -10, 90, nh, web=FP_LIFT_NEAR_THUMB_YD)
-    leader(axN, FP_LIFT_NEAR_PIN_YD[1], t, 100, D - 6, grp_txt["dwl"].replace(" THRU", "\nTHRU").split(" (")[0] + "\n(near end only)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axN, FP_LIFT_NEAR_THUMB_YD + 3, FP_LIFT_THUMB_Z + 3, 100, 22, "M6×1 tapped THRU the web\n(thumb screw, as Detail F)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axN, FP_LIFT_NEAR_PIN_YD[1], t, 100, 18, grp_txt["dwl"].replace(" THRU", "\nTHRU").split(" (")[0] + "\n(near end only)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
+    leader(axN, FP_LIFT_NEAR_THUMB_YD + 3, FP_LIFT_THUMB_Z + 3, 100, D - 4, "M6×1 tapped THRU the web\n(thumb screw, as Detail F)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
     axF = _rem_detail([0.58, 0.265, 0.36, 0.15], "DETAIL F — REMOVABLE cut end (true scale)", remL - 80, remL + 10, [(remL + FP_LIFT_THUMB_YD, 5.0, "tap")])
     leader(axF, remL + FP_LIFT_THUMB_YD, t, remL + 22, D - 14, f"M6×1 tapped THRU the BOTTOM flange (Ø5 drill),\n{-FP_LIFT_FAR_THUMB_X}mm toward the web from its centerline —\nthe thumb screw comes up through the L (F10);\nno far dowel", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
     # ── DETAIL S — RACK-BACK HARD STOP (one per rail, far end): 6061 block + bonded UHMW face; S1 = face view (X × Z) from the
@@ -2628,7 +2641,7 @@ def sheet_f3():
     draw_dim_v(axC, -14, z0, z_lt, fmt_mm(z_lt - z0), fs=4.6, font=FONT)
     draw_dim_v(axC, sx + ro, cz0, z_lb, fmt_mm(z_lb - cz0), fs=4.6, font=FONT, right=True)
     draw_dim_h(axC, 0, lg, z_lb, fmt_mm(lg), fs=4.6, font=FONT)
-    leader(axC, sx, z_lt - lt_ / 2, sx - 4, z_lt + 11, "M6×1 tapped thru", ha="right", fs=4.6, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, sx, z_lt - lt_ / 2, sx + 4, z_lt + 7.6, "M6×1 tapped thru", ha="left", fs=4.6, color=OUT, font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
     leader(axC, sx + rb, cz0 + 2, sx + 4, z0 - 16, f"cup bore {fmt_dia(FP_TR_BRAKE_CUP_BORE)} +0.1/0 thru,\nfillet-welded under the ledge", ha="left", fs=4.6, color=OUT, font=FONT, bbox=LBL_BG)
     axC.text(-14, z_lt + 14, "C1 — TR SEAT + CUP  (section on the stud)", fontsize=6.0, fontweight="bold", color=OUT, ha="left", **FONT)
     # C2 — TR seat leg face (Yd × Z): width + the 2 M4 countersinks
@@ -2736,8 +2749,10 @@ def sheet_f3():
         axG.plot([sT, -CARRIAGE_PLATE_T - FP_GUIDE_SCREW_TAP], [zs_ - FP_GUIDE_SCREW_D / 2] * 2, color=OUT, lw=0.5, ls=(0, (2, 1.5)), zorder=4)
     gpad = 6                                                                         # ghost plate drawn past the arms
     axG.add_patch(Rectangle((-CARRIAGE_PLATE_T, zb0 - gpad), CARRIAGE_PLATE_T, H_ + 2 * gpad, fc="none", ec=DIM, lw=0.6, ls=(0, (4, 2)), zorder=2))   # carriage plate (ghost)
-    draw_dim_v(axG, -CARRIAGE_PLATE_T - 6, zb0, zt1, fmt_mm(H_), fs=4.6, font=FONT)
-    draw_dim_h(axG, 0, reach, zt1 + 6, f"{fmt_mm(reach)} to the pin", fs=4.6, font=FONT)
+    draw_dim_v(axG, -CARRIAGE_PLATE_T - 6, zb0, zt1, fmt_mm(H_), fs=4.6, font=FONT, lbl_bg=True)
+    z_reach = zt1 + FP_GUIDE_SHIM_T + FP_GUIDE_W + 4                                 # above the top guide
+    draw_dim_h(axG, 0, reach, z_reach, f"{fmt_mm(reach)} to the pin", fs=4.6, font=FONT)
+    axG.plot([0, 0], [zt1, z_reach], **WIT)
     draw_dim_h(axG, 0, sT, zb0 - 6, fmt_mm(sT), fs=4.4, font=FONT, above=False)
     draw_dim_v(axG, xe + 4, zb0, zb0 + aT, fmt_mm(aT), fs=4.4, font=FONT, right=True)
     draw_dim_v(axG, xe + 4, zb0 + aT, zt1 - aT, fmt_mm(H_ - 2 * aT), fs=4.4, font=FONT, right=True)
@@ -2969,13 +2984,13 @@ def sheet_f5():
         draw_dim_v(ax, -10, 0, D, fmt_mm(D), fs=5.6, font=FONT)
         draw_dim_h(ax, (L - FP_HANGER_W) / 2, (L + FP_HANGER_W) / 2, D + 8, f"NOTCH {fmt_mm(FP_HANGER_W)}", fs=5.4, font=FONT)
         draw_dim_v(ax, L + 10, 0, sy0, "", fs=5.2, font=FONT, right=True)
-        ax.text(L + 13, sy0 / 2, fmt_mm(sy0), ha="left", va="center", fontsize=5.2, color=DIM, **FONT)
+        ax.text(L + 13, sy0 / 2 - lbl_offset, fmt_mm(sy0), ha="left", va="center", fontsize=5.2, color=DIM, **FONT)
         draw_dim_v(ax, L + 10, sy0, sy0 + slot_w, f"SLOT {fmt_mm(slot_w)}", fs=5.2, font=FONT, right=True)
         draw_dim_v(ax, L + 10, nf, D, fmt_mm(D - nf), fs=5.4, font=FONT, right=True)
         draw_dim_v(ax, L + 30, 0, nf, fmt_mm(nf), fs=5.2, font=FONT, right=True)
         draw_dim_h(ax, L / 2 - FP_HANGER_BOLT_X, L / 2 + FP_HANGER_BOLT_X, -12, f"{fmt_mm(2 * FP_HANGER_BOLT_X)} (±{fmt_mm(FP_HANGER_BOLT_X)} on CL)",
                    fs=5.0, font=FONT, above=False)
-        draw_dim_h(ax, 0, L / 2 - FP_HANGER_BOLT_X, -12, fmt_mm(L / 2 - FP_HANGER_BOLT_X), fs=5.0, font=FONT, above=False)
+        draw_dim_h(ax, 0, L / 2 - FP_HANGER_BOLT_X, -12, fmt_mm(L / 2 - FP_HANGER_BOLT_X), fs=5.0, font=FONT, above=True)
         for x in (L / 2 - FP_HANGER_BOLT_X, L / 2 + FP_HANGER_BOLT_X):
             ax.plot([x, x], [nf - 12, -12], **WIT)
         draw_dim_v(ax, L / 2 + FP_HANGER_BOLT_X + 6, nf - 12, nf, "12mm", fs=4.6, font=FONT, right=True)
@@ -2983,7 +2998,7 @@ def sheet_f5():
         draw_dim_h(ax, 0, L / 2, -24, fmt_mm(L / 2), fs=5.2, font=FONT, above=False)
         leader(ax, L / 2 + 3, sy0 / 2, L + 8, -30, "M6 tapped THRU the front wall, on CL\n(X lock — Views A + B)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, L / 2 + FP_HANGER_BOLT_X + 2.1, nf - 6, L + 8, D + 30, "2× M5 × 10 deep (Ø4.2 drill × 12)\nin the notch floor, hidden — hanger screws", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, 6, sy0 + slot_w / 2, -6, -D - 14, "through-slot for the purple bar (dashed):\nbar + UHMW pad each face; gib on the film-side edge (F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 6, sy0 + slot_w / 2, -10, -D - 14, "through-slot for the purple bar (dashed):\nbar + UHMW pad each face; gib on the film-side edge (F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG, relpos=(0, 1))
 
     def xelev(ax):                                           # X carriage, end view looking along the purple bar (Y across, Z up)
         _outline(ax, [(0, 0), (D, 0), (D, H), (0, H)])
@@ -3024,7 +3039,7 @@ def sheet_f5():
         m6_thru(ax, zlock_y, zslot, zw, horiz=True)
         draw_dim_v(ax, XL - 28, 0, zlock_y, fmt_mm(zlock_y), fs=5.0, font=FONT)
         ax.plot([XL - 28, zw], [zlock_y] * 2, **WIT)
-        leader(ax, (zslot + zw) / 2, zlock_y - 3.5, zw + 6, -14, "M6 tapped THRU the inboard wall\n(Z lock, View D)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, (zslot + zw) / 2, zlock_y - 3.5, zw + 10, -10, "M6 tapped THRU the inboard wall\n(Z lock, View D)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
         leader(ax, zslot / 2, gy0 + bw * 0.9, 26, zd + 12, "C toward the J1 spacer: green bar edge-on\n+ UHMW pad; lips hook behind its edges", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         jy = sp["purple"][2] - zc[2]                         # purple bar's front face, from the carriage front face
         ax.add_patch(plt.Rectangle((zw, jy), 28, bt, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
@@ -3032,8 +3047,8 @@ def sheet_f5():
             ax.add_patch(Polygon([(zw, fy), (zw + J2_FILLET, fy), (zw, fy + sgn * J2_FILLET)], closed=True, fc=OUT, ec=OUT, lw=0.5, zorder=5))
         draw_dim_v(ax, zw + 40, 0, jy, fmt_mm(jy), fs=5.2, font=FONT)
         draw_dim_v(ax, zw + 40, jy, jy + bt, fmt_in(bt), fs=5.2, font=FONT)
-        leader(ax, zw + J2_FILLET / 3, jy - J2_FILLET / 3, zw + 6, -40,
-               f"J2: purple bar end butts the inboard\nface, {J2_FILLET}mm fillet weld ALL ROUND\n(dashed bar, F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, zw + J2_FILLET / 3, jy - J2_FILLET / 3, zw + 6, -44,
+               f"J2: purple bar end butts the inboard\nface, {J2_FILLET}mm fillet weld ALL ROUND\n(dashed bar, F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG, relpos=(0, 1))
 
     def zside(ax):                                           # Z carriage, inboard face (Y across, Z up): overall size + the Z-lock tap
         _outline(ax, [(0, 0), (zd, 0), (zd, zh), (0, zh)])

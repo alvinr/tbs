@@ -29,7 +29,7 @@ import math
 import textwrap
 import os
 
-from tbs_constants import LT_HANDLE_STILE_L, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_DRILL_D
+from tbs_constants import LT_HANDLE_STILE_L, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_DRILL_D, LT_STILE_SCREW_L, LT_STILE_TAP_DEPTH
 from tbs_constants import LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
 from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD, LT_TLOCK_THREAD_L,
                            LT_TLOCK_COLLAR_D, LT_TLOCK_COLLAR_T, LT_TLOCK_NECK_D, LT_TLOCK_KNOB_L, LT_TLOCK_TIP_RUN,
@@ -354,7 +354,7 @@ def draw_sheet1():
         draw_bolt(ax, stile_x + LT_HANDLE_STILE_W / 2, zc + hd_ * (LT_HANDLE_STILE_BOLT_ENGAGE - LT_CAP_TOP_T) / 2,
                   LT_CAP_TOP_T + LT_HANDLE_STILE_BOLT_ENGAGE, d=10, head=int(-hd_), end="tapped", csk=True, zb=8)  # M10 CSK from the cap outside face → plug
     leader(ax, stile_x + LT_HANDLE_STILE_W / 2, Z_CAP_T + 4, stile_x + 640, Z_CAP_T + 160,
-           "STILE → CAP: M10 countersunk bolt through\neach cap into a tapped plug in the RHS end (+ 2× M8\ngrub screws per plug, 4 in all) — see Sheet 11", fs=6.0, color=C_DIM,
+           f"STILE → CAP: M10×{LT_STILE_SCREW_L} countersunk screw through\neach cap into a blind-tapped plug in the RHS end (+ 2× M6\nset screws per plug, 4 in all) — see Sheet 11", fs=6.0, color=C_DIM,
            ha="right", arrow_style="->", font=FONT)
     GX = stile_x - HP_PULL_HANDLE_STANDOFF                                       # grip standoff, inboard of the stile
     GZ0, GZ1 = LT_DRUM_HANDLE_Z - HP_PULL_HANDLE_L / 2, LT_DRUM_HANDLE_Z + HP_PULL_HANDLE_L / 2
@@ -2329,8 +2329,8 @@ def draw_sheet11():
     # plug (driven from outside the cap = wrench-accessible; sealed for light-tightness).
     draw_bolt(ax, ax0, (AZ(LT_CAP_TOP_T) + AZ(-LT_HANDLE_STILE_BOLT_ENGAGE)) / 2, AZ(LT_CAP_TOP_T) - AZ(-LT_HANDLE_STILE_BOLT_ENGAGE),
               d=A * 10, head=1, end="tapped", csk=True, zb=10)
-    for zc in (-16, -30):                           # 2× GRUB (set) screws through the 5mm wall, seating on the plug
-        draw_rect(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(zc) - A * 4, A * 8, A * 8, fc="#606068", lw=0.7, zorder=9)    # M8×8 cup-point
+    for zc in (-16, -30):                           # 2× M6 flat-tip set screws through the wall, seating in a spot on the plug
+        draw_rect(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(zc) - A * 3, A * 8, A * 6, fc="#606068", lw=0.7, zorder=9)    # M6×8 flat tip
         ax.plot([AX(-LT_HANDLE_STILE_W / 2), AX(-LT_HANDLE_STILE_W / 2)], [AZ(zc) - A * 1.6, AZ(zc) + A * 1.6], color=C_OUT, lw=1.4, zorder=10)  # socket end
     for zz in (sbot + 6, sbot + 12):                # break marks (stile continues down)
         ax.plot([AX(-LT_HANDLE_STILE_W / 2) + 5, AX(LT_HANDLE_STILE_W / 2) - 5], [AZ(zz) - 5, AZ(zz) + 5], color=C_OUT, lw=0.8, zorder=9)
@@ -2340,13 +2340,13 @@ def draw_sheet11():
     draw_dim_h(ax, AX(-PLW / 2), AX(PLW / 2), AZ(-PLH) - 34, f"{fmt_mm(PLW)}", fs=6.0, above=False, font=FONT)
     leader(ax, AX(30), AZ(4), AX(66) + 46, AZ(4) - 20, f"TOP CAP — {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al", fs=6.5, color=C_DIM, ha="left", arrow_style="->", font=FONT)
     leader(ax, ax0, AZ(LT_CAP_TOP_T), AX(43) + 46, AZ(18),
-           "M10 COUNTERSUNK BOLT — driven from the cap's OUTSIDE\nface (wrench-accessible), THROUGH the cap into the TAPPED\nplug; sealed (DP8010) for light-tightness",
+           f"M10×{LT_STILE_SCREW_L} COUNTERSUNK SCREW — driven from the cap's OUTSIDE\nface (wrench-accessible), THROUGH the cap into the plug,\nBLIND-tapped {LT_STILE_TAP_DEPTH}mm (solid floor); sealed (DP8010)",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, AX(6), AZ(-37), AX(43) + 46, AZ(-66),
-           f"SOLID STEEL PLUG (TAPPED, ~{fmt_num(PLW)}×{fmt_num(PLW)}×{PLH}) fills the open\n{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} RHS end + carries the cap-bolt thread.\nLoad path: handle → tube → grub screws → plug →\ncap bolt → cap",
+           f"SOLID STEEL PLUG (TAPPED, ~{fmt_num(PLW)}×{fmt_num(PLW)}×{PLH}) fills the open\n{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} RHS end + carries the cap-bolt thread.\nLoad path: handle → tube → set screws → plug →\ncap bolt → cap",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(-16), AX(-43) - 64, AZ(-8),
-           "2× M8 GRUB SCREWS\nthru wall → seat on plug\n(lock + anti-rotation)",
+           "2× M6 FLAT-TIP SET SCREWS\nthru wall → Ø5 spot in plug\n(anti-rotation)",
            fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(sbot + 34), AX(-43) - 34, AZ(sbot + 78),
            f"STILE — {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS\n(spans cap → cap, {LT_HANDLE_STILE_L}mm)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
@@ -2375,9 +2375,9 @@ def draw_sheet11():
     notes = [
         "PULL-HANDLE MOUNT  (interior face only — no fastener pierces the drum wall / no light leak)",
         f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS, spans + fastens between the two {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
-        f"2. Each open RHS end takes a SOLID STEEL PLUG (~{PLW}×{PLW}×{PLH}), TAPPED, locked in the tube by 2× GRUB (set) screws through the wall — anti-rotation + retention; the open section gets a solid fastening body.",
-        "3. A single M10 COUNTERSUNK bolt is driven from the cap's OUTSIDE face (wrench-accessible), THROUGH the cap into the tapped plug — sealed with DP8010 for light-tightness. Pull load path: handle → tube → grub screws → plug → cap bolt → cap (lands in the structural cap, not the thin HDPE wall).",
-        f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bent rod, {fmt_stock(HP_PULL_HANDLE_L)} long, {fmt_stock(HP_PULL_HANDLE_STANDOFF)} high) screws on through its two flat end tabs — 4× M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} pan-head screws, ISO 7045 zinc (2 per tab, 1.00in apart) into M6 twist-resistant RIVET-NUTS (0.7–4.2mm grip, {fmt_dia(HP_RIVNUT_DRILL_D)} drill) set in the hollow RHS wall (View B). No welds anywhere.",
+        f"2. Each open RHS end takes a SOLID STEEL PLUG (~{PLW}×{PLW}×{PLH}), TAPPED, locked in the tube by 2× M6×8 flat-tip set screws (18-8, film pack) through the wall into Ø5 spots — anti-rotation; the open section gets a solid fastening body.",
+        f"3. A single M10×{LT_STILE_SCREW_L} COUNTERSUNK screw (the F2 SKU, 91294A337) is driven from the cap's OUTSIDE face (wrench-accessible), THROUGH the cap into the plug, BLIND-tapped {LT_STILE_TAP_DEPTH}mm so a solid floor stays under the thread — sealed with DP8010 for light-tightness. Pull load path: handle → tube → set screws → plug → cap bolt → cap (lands in the structural cap, not the thin HDPE wall).",
+        f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bent rod, {fmt_stock(HP_PULL_HANDLE_L)} long, {fmt_stock(HP_PULL_HANDLE_STANDOFF)} high) screws on through its two flat end tabs — 4× M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} hex screws, 18-8 (the spray/electrical pack; 2 per tab, 1.00in apart) into M6 twist-resistant RIVET-NUTS (0.7–4.2mm grip, {fmt_dia(HP_RIVNUT_DRILL_D)} drill) set in the hollow RHS wall (View B). No welds anywhere.",
     ]
     draw_notes(ax, notes, X_LO + 40, -320, 20, fs=7, font=FONT, width=1270, wrap=165, title_color=TITLE_COL)
 

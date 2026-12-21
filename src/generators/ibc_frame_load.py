@@ -73,7 +73,7 @@ WALL_T     = 1.6      # container corrugated side-wall sheet thickness (mm)
 
 # M12 fasteners (coarse 1.75): tensile stress area
 AS_M12   = 84.3       # mm^2
-N_HANGER_BOLTS = 2    # M12x70 Gr.8.8 per wall hanger (one identical hanger per bar)
+N_HANGER_BOLTS = 2    # M12x75 Gr.8.8 per wall hanger (one identical hanger per bar)
 # Bar -> upright (BC-C): the bar bears forward on the L-cleat's front plate, which is fillet-welded to the upright's
 # front face along its top + bottom edges (W3, 2 × the upright width). The self-drillers only keep the bar in the L.
 W3_LEN = 2 * IBC_FRAME_RHS   # mm of W3 fillet per joint
@@ -161,7 +161,7 @@ def _fmt(r):
         flag = "  <-- GOVERNS / FAIL" if sf < 1.0 else ("  <-- marginal" if sf < 1.5 else "")
         lines.append(f"  {name:<34}{d:>9.0f}{unit:<3}{c:>9.0f}{unit:<3}{sf:>7.2f}{flag}")
     row(f"front bar bending (Z={z:.0f}mm3, wk)", r["bar"], "Nm")
-    row("wall-hanger bolts (2x M12x70 8.8)", r["hanger_bolt"], "N")
+    row("wall-hanger bolts (2x M12x75 8.8)", r["hanger_bolt"], "N")
     row("wall bearing (1.6mm, 2 holes)", r["wall_bear"], "N")
     row(f"bar->upright cleat (W3 2x{fmt_num(IBC_FRAME_RHS)}mm)", r["cleat"], "N")
     row("tiedown straps (393.106(d))", r["strap"], "N")
@@ -511,7 +511,7 @@ def render_png(path=None):
         (f"Front retaining bars ×2/face ({CX_FWD} g, no mat)", f"{rL['bar'][0]:,.0f} N·m", f"{rL['bar'][1]:,.0f} N·m", rL['bar'][2], "gov"),
         (f"   … same bars + friction mat ({MU_MAT:.0%} credit)", f"{rLm['bar'][0]:,.0f} N·m", f"{rLm['bar'][1]:,.0f} N·m", rLm['bar'][2], ""),
         (f"   … same bars, WLL case ({CX_FWD_WLL} g, no mat)", f"{rLw['bar'][0]:,.0f} N·m", f"{rLw['bar'][1]:,.0f} N·m", rLw['bar'][2], ""),
-        ("Wall-hanger bolts WH (2× M12×70, shear)",      f"{rL['hanger_bolt'][0]:,.0f} N", f"{rL['hanger_bolt'][1]:,.0f} N", rL['hanger_bolt'][2], ""),
+        ("Wall-hanger bolts WH (2× M12×75, shear)",      f"{rL['hanger_bolt'][0]:,.0f} N", f"{rL['hanger_bolt'][1]:,.0f} N", rL['hanger_bolt'][2], ""),
         ("Corrugated-wall bearing (backing plate)",      f"{rL['wall_bear'][0]:,.0f} N", f"{rL['wall_bear'][1]:,.0f} N", rL['wall_bear'][2], ""),
         (f"Corridor cleat BC-C (W3 2× {fmt_num(IBC_FRAME_RHS)}mm fillet)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
         ("2× 2\" straps vs ½ tote weight (393.106(d))",   f"{rL['strap'][0]:,.0f} N", f"{rL['strap'][1]:,.0f} N", rL['strap'][2], ""),
@@ -582,7 +582,7 @@ def _transport_table():
         "|---|---|---|---|---|",
         f"| Front retaining bar — bending ({bar}, weak-axis) | {rL['bar'][0]:,.0f} N·m | {rL['bar'][1]:,.0f} N·m | **{rL['bar'][2]:.2f}** | **{rLm['bar'][2]:.2f}** |",
         f"| Front retaining bar — WLL case ({CX_FWD_WLL} g) | {rLw['bar'][0]:,.0f} N·m | {rLw['bar'][1]:,.0f} N·m | {rLw['bar'][2]:.2f} | — |",
-        f"| Wall-hanger bolts ({N_HANGER_BOLTS} × M12×70 Gr.8.8 per bar) | {rL['hanger_bolt'][0]:,.0f} N | {_sig(rL['hanger_bolt'][1])} N | {_sf(rL['hanger_bolt'][2])} | — |",
+        f"| Wall-hanger bolts ({N_HANGER_BOLTS} × M12×75 Gr.8.8 per bar) | {rL['hanger_bolt'][0]:,.0f} N | {_sig(rL['hanger_bolt'][1])} N | {_sf(rL['hanger_bolt'][2])} | — |",
         f"| Wall bearing ({wh_plate} plate, {WALL_T}mm wall, {N_HANGER_BOLTS} holes) | {rL['wall_bear'][0]:,.0f} N | {_sig(rL['wall_bear'][1])} N | {_sf(rL['wall_bear'][2])} | — |",
         f"| Bar → upright cleat (front plate W3, 2 × {fmt_num(IBC_FRAME_RHS)}mm × {IBC_WELD_LEG['W3']}mm fillet) | {rL['cleat'][0]:,.0f} N | {_sig(rL['cleat'][1])} N | {_sf(rL['cleat'][2])} | — |",
         f"| Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | {rL['strap'][0]:,.0f} N | {_sig(rL['strap'][1])} N | {_sf(rL['strap'][2])} | — |",

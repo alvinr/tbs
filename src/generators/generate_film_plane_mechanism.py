@@ -2179,7 +2179,7 @@ def sheet_e8():
         "here is a LATERAL WALL TIE, not a load-bearing seat — no seat/gusset (unlike the pinhole-wall saddles).",
         f"ATTACHMENT:  the rail END butts the INNER face of a {FP_RAIL_END_FLANGE_T}mm flange plate; the flange + an {FP_CORNER_SEAT_PLATE_T}mm EXTERIOR backing "
         "plate sandwich the corrugated far wall, drawn up by 4× M12×75 through-bolts (hex heads INSIDE so only washer + head stand proud of the flange — the carriage plate meets the rack stop first; nut + split washer outside; the 50mm grip "
-        "is too long for the M12×70), each with a steel crush sleeve in the corrugation hollow. The bolt "
+        "takes the same M12×75 91280A734 as every wall bolt, here with no shims), each with a steel crush sleeve in the corrugation hollow. The bolt "
         f"gauge is narrowed to 76mm (X222 / X298) so the bolts CLEAR the {fmt_dia(round(PIVOT_POST_OD))} post (X{fmt_num(round(PIVOT_X - PIVOT_POST_OD / 2))}–{fmt_num(round(PIVOT_X + PIVOT_POST_OD / 2))}).",
         f"CLEARANCES:  the TL (top) bracket sits just BELOW the Z{fmt_num(round(C_HGT - PIVOT_PLATE_T))} roof-mount plate; the BL (bottom) bracket sits "
         f"ABOVE the Z{FLOOR_PLATE_T}–{fmt_num(FLOOR_PLATE_T + PIVOT_PLATE_T)} floor-mount plate (on the floor-anchor sub-plate). A full 150-tall saddle would foul the roof-mount plate — which is why "
@@ -2339,7 +2339,7 @@ def sheet_f1():
         ("½-13 bolt + nyloc", "rod end → clevis (tilt axis)", "1", "Gr 5 / 18-8", "Sheet F12"),
         ("M6×20 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
         ("M6×8 set screw, flat tip", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
-        ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
+        ("M12×75 + sleeve, 2 head shims", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
         ("M8×12 flat-head", "rail end → seat (flush)", "2/end", "18-8", "Sheet F9/F11"),

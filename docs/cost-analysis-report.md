@@ -11,7 +11,7 @@ capital from recurring/consumable spend, and ranks the realistic savings levers.
 
 All figures are the **mid-column** estimates from the
 [Cost Breakdown](project-cost-breakdown.md) (the itemized source of truth); the build
-mid-total is **~<!-- BEGIN costing:ca-mid-total -->$44,114<!-- END costing:ca-mid-total -->**.
+mid-total is **~<!-- BEGIN costing:ca-mid-total -->$43,776<!-- END costing:ca-mid-total -->**.
 
 ---
 
@@ -24,13 +24,13 @@ recurs or is consumed — savings strategy is different for each.
 <!-- BEGIN costing:ca-buckets -->
 | Bucket | Mid | What it is |
 |---|--:|---|
-| **Capital build** (one-time hardware) | **$41,584** | The systems you build once — this is where build-savings live |
+| **Capital build** (one-time hardware) | **$41,246** | The systems you build once — this is where build-savings live |
 | Consumable (per 50-print batch) | $1,480 | Cyanotype chemistry + substrate (Standard ½-Ware) — recurs every batch |
 | Recurring (per deployment) | $750 | Commercial-hire transport |
 | Soft / regulatory | $300 | Licenses & permits |
 <!-- END costing:ca-buckets -->
 
-Build-savings work on the **<!-- BEGIN costing:ca-capital -->$41,584<!-- END costing:ca-capital --> capital**. The <!-- BEGIN costing:ca-consumable -->$1,480<!-- END costing:ca-consumable --> consumable is attacked
+Build-savings work on the **<!-- BEGIN costing:ca-capital -->$41,246<!-- END costing:ca-capital --> capital**. The <!-- BEGIN costing:ca-consumable -->$1,480<!-- END costing:ca-consumable --> consumable is attacked
 separately (bulk chemistry, cheaper substrate) because it repeats every batch and
 quickly dominates lifetime cost.
 
@@ -43,22 +43,22 @@ Capital systems ranked by mid cost:
 <!-- BEGIN costing:ca-ranking -->
 | System | Mid | % of capital | Notes |
 |---|--:|--:|---|
-| **Processing water system** | $10,267 | 25% | Tray (304 SS) + IBC frame dominate |
-| **Film-plane mechanism** | $5,522 | 13% | Carriages, Option-A 304 cross-slides, muslin spring clips, wall-seat saddles |
-| **Light lock** | $5,517 | 13% | Plastic-skin custom fabrication |
-| **Power & electrical** | $4,389 | 11% | Battery + solar + distribution + protection |
-| **Swing pivot** | $4,276 | 10% | Pivot post + bearings + cage + fixed RHS door frame |
-| **Perimeter walkway** | $3,326 | 8% | GRP grating + steel cantilevers |
+| **Processing water system** | $10,168 | 25% | Tray (304 SS) + IBC frame dominate |
+| **Light lock** | $5,484 | 13% | Plastic-skin custom fabrication |
+| **Film-plane mechanism** | $5,480 | 13% | Carriages, Option-A 304 cross-slides, muslin spring clips, wall-seat saddles |
+| **Power & electrical** | $4,374 | 11% | Battery + solar + distribution + protection |
+| **Swing pivot** | $4,209 | 10% | Pivot post + bearings + cage + fixed RHS door frame |
 | **Container + delivery** | $3,300 | 8% | Grade-dependent (CW vs WWT) |
-| **Hinged panel structure** | $3,141 | 8% | Stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay |
-| **Ventilation & cooling** | $1,229 | 3% | Fans + cooler + inverter + baffle-duct fab + canopy |
-| **Chemistry prep shelf** | $330 | 0.8% | Fold-down UV-white ply board + hinge/stays + tap extension |
+| **Perimeter walkway** | $3,289 | 8% | GRP grating + steel cantilevers |
+| **Hinged panel structure** | $3,115 | 8% | Stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay |
+| **Ventilation & cooling** | $1,243 | 3% | Fans + cooler + inverter + baffle-duct fab + canopy |
+| **Chemistry prep shelf** | $297 | 0.7% | Fold-down UV-white ply board + hinge/stays + tap extension |
 | **Interior conversion** | $235 | 0.6% | Insulation, sealing, safelight |
 | **Optics — pinhole** | $52 | 0.1% | Trivial (it is a pinhole) |
 <!-- END costing:ca-ranking -->
 
 The **water system is <!-- BEGIN costing:ca-water-pct -->25<!-- END costing:ca-water-pct -->% of the capital build** and the **304 SS processing tray is its
-single biggest line** (<!-- BEGIN costing:tray-low -->$2,776<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,647<!-- END costing:tray-high -->) — the same item that topped the weight study.
+single biggest line** (<!-- BEGIN costing:tray-low -->$2,778<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,649<!-- END costing:tray-high -->) — the same item that topped the weight study.
 
 ---
 
@@ -73,7 +73,7 @@ Ranked by dollar potential and ease.
 | 3 | **Valves / fittings value-engineering** | Water | ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> | Medium | Available |
 | 4 | **Processing tray: 304 SS → poly** | Water | ~<!-- BEGIN costing:ca-lever-tray-low -->$600<!-- END costing:ca-lever-tray-low -->–<!-- BEGIN costing:ca-lever-tray-high -->$1,000<!-- END costing:ca-lever-tray-high --> | Medium | **Not taken** — 304 SS is kept (§5) |
 
-Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$41,584<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->4<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
+Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$41,246<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->4<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
 The battery is not a lever: the standard is already one 100 Ah pack, which suffices because a deployment
 is limited by clean water, not power ([Electrical Report §3](electrical-report.md)); a second pack is a +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> upgrade.
 
@@ -98,7 +98,7 @@ Cost and weight do not always move together:
 
 - **Container shell** — already the cheapest large steel box; only the *grade* is a lever (#1).
 - **Light lock** — the custom build is the only option that fits the swinging panel
-  ([Light Trap Selection](light-trap-selection.md)); <!-- BEGIN costing:ca-lightlock-mid -->$5,517<!-- END costing:ca-lightlock-mid --> mid.
+  ([Light Trap Selection](light-trap-selection.md)); <!-- BEGIN costing:ca-lightlock-mid -->$5,484<!-- END costing:ca-lightlock-mid --> mid.
 - **Swing pivot, ventilation, optics** — small absolute spend; diminishing returns.
 - **IBC frame, pumps, filters** — load-bearing or commodity; little to cut safely.
 

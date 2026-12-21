@@ -19,6 +19,36 @@ confirm, not assume).
 
 ---
 
+## Current standard — consolidation pass (2026-12-20)
+
+Run per `skills/skill_parts_consolidation.md` (owner's six substitution rules) and cascaded through `parts.py`,
+`costing.py`, the 2D sheets and the 3D builders. **94 → 71 fastener SKUs, 134 → 110 packs, registry −$356/−$345.**
+The shared SKUs that now carry several systems (one key per physical part, each system its per-each share):
+
+| Family | Shared SKU | Carries |
+|---|---|---|
+| M12 wall bolt | **M12×75 Gr.8.8 zinc PT, 91280A734** (11 × 10-pack) — the ONE wall-bolt length | IBC WH 16, film saddles 20 + far-left 8, walkway WF1/WF2 53 + WF3 12; 2 shim washers under the head (exterior) where the grip suits a 70 so the inside stick-out is unchanged (`WALL_BOLT_HEAD_SHIMS`) |
+| M12 nut lock | plain nut 90591A181 + split 91202A246 | every M12 through-bolt incl. the CJ (the class-10 nyloc retired) |
+| M12 pivot | M12×45 91280A722 | pivot floor + roof plates (the M12×40 25-pack retired) |
+| M10 CSK | M10×50 91294A337 | light-trap F2 + F4 (stile plug 40 → 50mm, blind tap 45) |
+| M8 CSK | M8×20 18-8 FH 92125A284 | film J1 + light-trap F1 |
+| M8 hex | M8×20 Gr.8.8 zinc 91280A083 | mullion L-clips, shelf hinge cleat, Fan-B band |
+| M8 washer | zinc 16 OD 91166A270 | mullions, door box bolts, shelf, Fan-B |
+| M6 hex | M6×20 18-8 91287A137 | spray saddles, power panel, shelf hinge leaf, both pull handles |
+| M6 pan | M6×25 zinc 92005A430 | ply-mount joints, pinhole-plate mount |
+| M6 FH | M6×25 18-8 92125A242 | film lift-out brackets, SP1 side boards |
+| M6 set | M6×8 flat-tip 18-8 92605A127 | film way stops, light-trap stile-plug locks |
+| M6 nyloc / washer | 93625A250 / 93475A250 (18-8) | spray, electrical, film, tray seam (the serrated flange nut retired) |
+| M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; film guides + walkway half-laps |
+| #8 wood FH | #8×1-1/4 90031A201 | apron battens, Fan-B cleat, pump-to-shirt |
+| #6 rounded | #6×5/8 91070A252 | apron latches, brush holder, pump-switch enclosures |
+| #12 drill | #12×3/4 zinc hex-washer drilling (SKU to source) | front-bar cleats, bonding lug, Fan-A box |
+
+Material rule: stainless only for the spray bar and film plane, plus a stainless pack another system shares at no
+extra cost; the tray seam (immersed) stays stainless by owner decision. Zinc SKUs to source: #14×3-1/2 drilling,
+#12×3/4 drilling, 1/4-20×3/4 Type F FH, #14×3/4 pan wood, M6×40 Gr.8.8 hex, M4×8 pan, 1/4-20 hex nut, and the
+6061 M8 compression spacer. The sections below are the earlier decision history.
+
 ## Target end state
 
 Metric thread families **now 5** — **M4 · M6 · M8 · M10 · M12** — **M5 retired** via the chem-shelf design

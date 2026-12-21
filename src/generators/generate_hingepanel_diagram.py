@@ -1502,7 +1502,7 @@ def sheet5():
     hz = L / 2 - (L - HP_PULL_HANDLE_HOLE_SPAN) / 2
     _leader(ax, -SK - 8, hz, -150, hz + 40, "M6 RIVNUT (0.7–4.2mm grip)\n(set in the RHS wall from outside,\nbefore the skin goes on)", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, HP_PULL_HANDLE_FOOT_T + 4, hz - HP_PULL_HANDLE_HOLE_PITCH, 90, hz + 40,
-            f"M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} pan-head\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
+            f"M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} hex, 18-8\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
     _leader(ax, SO - D / 2, -20, 72, 25, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black", color=C_OUT, fs=6.4, ha="left", font=FONT_B)
     draw_dim_v(ax, 262, -L / 2, L / 2, f"{fmt_stock(L)} overall (scaled)", fs=6.2, font=FONT, right=True)
     draw_dim_v(ax, 232, -HP_PULL_HANDLE_HOLE_SPAN / 2, HP_PULL_HANDLE_HOLE_SPAN / 2, f"{fmt_stock(HP_PULL_HANDLE_HOLE_SPAN)} outer holes", fs=6.2, font=FONT, right=True, lbl_bg=True)
@@ -1528,7 +1528,7 @@ def sheet5():
         "PULL HANDLE — FIT + LOAD PATH",
         f"1. Bought, not made: McMaster 1871A65 (unthreaded-through-hole-mount round pull handle) — the same part as the drum handle (Light-Trap Sheet 11). The 12.13in hole span, 1.00in pitch, 0.27in tab and 2.06in height are from the McMaster drawing; the overall length and tab width are scaled from it — confirm at receipt.",
         f"2. Set 4× M6×1.0 twist-resistant steel rivnuts (0.7–4.2mm grip) in the jamb's interior RHS wall ({fmt_dia(HP_RIVNUT_DRILL_D)} drill) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
-        f"3. Screw the handle on with 4× M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} pan-head screws (ISO 7045, zinc) ({fmt_mm(round(HP_PULL_HANDLE_SCREW_L - HP_PULL_HANDLE_FOOT_T - SK - HP_RIVNUT_FLANGE_T))} of thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
+        f"3. Screw the handle on with 4× M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} pan-head screws (ISO 4017 hex head, 18-8 — the spray/electrical pack) ({fmt_mm(round(HP_PULL_HANDLE_SCREW_L - HP_PULL_HANDLE_FOOT_T - SK - HP_RIVNUT_FLANGE_T))} of thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
         "4. Matte black keeps the interior optically dead (stray-light control for the pinhole).",
     ], -300, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=780, wrap=172,
        border_color=C_DIM, font=FONT)
@@ -2193,7 +2193,7 @@ def sheet10():
            f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
-    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE\n{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×40 Gr.8.8, bolted\nto the roof rail", color=C_OUT)
+    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE\n{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8, bolted\nto the roof rail", color=C_OUT)
     # thrust collar (clamped on the post) + 51118 thrust bearing directly under the hub tube
     _tz = PIVOT_HUB_Z[0] - PIVOT_THRUST_H
     ax.add_patch(Rectangle((cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0), PIVOT_COLLAR_OD, PIVOT_COLLAR_H, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
@@ -2304,9 +2304,9 @@ def sheet11():
     _leader(ax, fcx + LOUVRE_STUD_PX / 2, fcy + LOUVRE_STUD_PZ / 2, BW + 150, fcy + 300,
            f"6× {fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU", color=C_OUT, fs=6.0)
     _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW + 208, fcy - 400,
-           f"4× Ø3.6 × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#10 × {fmt_in(FAN_B_ADAPT_SCR_L)} SS wood screw, adapter plate)", color=C_OUT, fs=6.0)
+           f"4× Ø3.6 × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#10 × {fmt_in(FAN_B_ADAPT_SCR_L)} zinc wood screw, adapter plate)", color=C_OUT, fs=6.0)
     _leader(ax, fcx - 5, fcy + tn_off, -225, fcy + 250,
-           "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 flange bolt\nfrom inside (duct flange)", color="#8a5a1f", fs=6.0)
+           "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 hex bolt\n+ washer from inside (duct flange)", color="#8a5a1f", fs=6.0)
     ax.text(fcx, fcy - FAN_B_ADAPT_H / 2 - 12, f"adapter plate {fmt_num(FAN_B_ADAPT_W)} × {fmt_mm(FAN_B_ADAPT_H)} (ref.)", ha="center",
             va="top", fontsize=5.8, color=C_DIM, **FONT, zorder=7)
     # opening located by its lower-left corner; hole patterns by center pitch (witness lines to the features)
@@ -2592,7 +2592,7 @@ def sheet13():
     _leader(ax, *dC(PLY / 2, zlo + 25), cx0 - 60, cz0 - 50, f"{fmt_mm(PLY)} Fan-B ply", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, *dC(PLY + HP_BAND_CLEAT_T - 6, Z0 - HP_BAND_CLEAT_H + 6), cx0 + 75, cz0 - 55,
             f"CLEAT {fmt_mm(HP_BAND_CLEAT_T)} × {fmt_stock(HP_BAND_CLEAT_H)} × {fmt_mm(FAN_B_BAND_W_CUT)}\n— a 2×4 ripped; G/flex-glued to the\nply, face FLUSH with the frame's\ninterior face", color=C_OUT, font=FONT_B, fs=6.2, ha="left")
-    _leader(ax, *dC(-4, Z0 - HP_BAND_CLEAT_H / 2), cx0 - 60, cz0 - 15, "4× #8 × 1-1/2in flat-head wood\nscrew from the exterior face", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, *dC(-4, Z0 - HP_BAND_CLEAT_H / 2), cx0 - 60, cz0 - 15, "4× #8 × 1-1/4in flat-head wood\nscrew from the exterior face", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, *dC(-HP_UCH_W / 2, Z0 - HP_UCH_H + 1), cx0 - 60, cz0 + 25, "9001K936 channel — inner leg\nG/flex-bonded to the PLY face", color=C_OUT, font=FONT_B, fs=6.2, ha="right")
     _leader(ax, *dC(R + HP_UCH_W / 2, Z0 - HP_UCH_H + 1), cx0 + 75, cz0 + 25, "9001K936 channel — inner leg\nG/flex-bonded to the CLEAT face", color=C_OUT, font=FONT_B, fs=6.2, ha="left")
     _leader(ax, *dC(R + HP_SKIN_STANDOFF + 1.5, Z0 + 50), cx0 + 75, cz0 + 58, "1/8in HDPE skins float in the\nchannels, as every edge (Sheet 20)", color=C_OUT, fs=6.2, ha="left")
@@ -3144,7 +3144,7 @@ def sheet16():
     _leader(ax, *gG(HX0 + HW, (APRON_BRUSH_SCREW_Z + ZCB) / 2), RXG, gG(0, (APRON_BRUSH_SCREW_Z + ZCB) / 2 - 4)[1],
            "Al HOLDER 8813T54 (Style C) — 5/8in\nflange on the base face, drill Ø4.5", color=C_OUT, font=FONT_B, fs=6, ha="left")
     _leader(ax, *gG(HX0 + HW + 1.5, APRON_BRUSH_SCREW_Z - 1), RXG, gG(0, GZ0 + 2)[1],
-           f"#8 × 5/8in pan-head screw (91555A118)\n@ {APRON_BRUSH_SCREW_PITCH}mm, pilot 5/64in", color=C_OUT, font=FONT_B, fs=6, ha="left")
+           f"#6 × 5/8in rounded-head screw (91070A252)\n@ {APRON_BRUSH_SCREW_PITCH}mm, pilot 1/16in", color=C_OUT, font=FONT_B, fs=6, ha="left")
     _leader(ax, *gG(AX0 + 5, GZ0 + 6), LXG, gG(0, GZ0 + 3)[1], f"FIXED BASE, 18mm\nply, top Z{fmt_num(BASE_TOP)}", color="#5A3F10", font=FONT_B, fs=6, ha="right")
     WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
     for z, x in ((APRON_BRUSH_Z0, BXC - APRON_BRUSH_BACKING / 2), (TIP, BXC - 1), (APRON_BRUSH_SCREW_Z, HX0)):
@@ -3600,8 +3600,8 @@ def sheet19():
         "door-opening steel at install (no hot work on the container).",
         f"4. Both stiles: {len(HP_BOX_BOLT_ZS)}× Ø9 thru both walls on the stile CL at "
         f"Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)} ({2 * len(HP_BOX_BOLT_ZS)} in all) — left stile → the fixed left box, right stile → the fixed far box. "
-        f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box bolts (91280A550) + washers (91455A130), Ø{HP_BOX_SLEEVE_OD} "
-        f"× {fmt_mm(HP_BOX_SLEEVE_L)} SS spacer (92871A844), M8 square weld nut (93975A740) inside each box (Sheet 8).",
+        f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box bolts (91280A550) + zinc washers (91166A270), Ø{HP_BOX_SLEEVE_OD} "
+        f"× {fmt_mm(HP_BOX_SLEEVE_L)} 6061 Al spacer, M8 square weld nut (93975A740) inside each box (Sheet 8).",
         f"5. Top seal landing: {fmt_tube(HP_TOP_LANDING_H, FD, t_wall)} RHS cut {round(HP_TOP_LANDING_L)}mm, set under the top member "
         f"between the stiles, its 1in side in X flush with the frame's seal face. {fmt_mm(HP_TOP_WELD)} fillet both sides to the top member, "
         "CONTINUOUS (light-tight), ends welded to the stiles. The panel's top EPDM compresses on it (Sheet 12 Detail B).",

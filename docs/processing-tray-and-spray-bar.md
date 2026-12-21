@@ -122,7 +122,7 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 The processing tray is permanently installed. The three panels are positioned between the film plane
 rails, the middle panel first, and each end panel laps **<!-- BEGIN fact:tray_seam_lap_mm -->41<!-- END fact:tray_seam_lap_mm -->mm** over it (bolt row 20mm in from the over-panel edge) —
 in the gutter the water runs toward the pickup well and sheets down over each lap step; on the floor the fall runs along
-the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + serrated flange nuts on the underside — one
+the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + an 18-8 washer and nyloc on the underside — one
 bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge. The over-panel's rim is
 notched over each lap so the under-panel's rim runs through; the corners are folded dog-ears, so the pan has no weld.
 A loose 16 ga 304 **gutter wheel bridge** sits over the gutter at each tray end, on the carriage wheel track: its top
@@ -217,7 +217,7 @@ manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -
 | Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
 | Carriage cheeks | 304 SS angle 1 × 1 × 1/8in, cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm: vertical leg on the beam face, horizontal leg on the wing top | 4 (one per wing) | Hold each wing to the beam; nothing under the beam |
 | Cheek through-bolts | M5 × 55mm 18-8 hex, washers + nyloc, through both cheeks and both beam walls over a 304 crush tube (5/16in OD × 34.8mm) | 4 (2 per carriage) | Clamp the cheek pair across the beam; the tube stops the 1.6mm walls crushing |
-| Cheek-to-wing bolts | M5 × 16mm 18-8 hex, head under the wing, nyloc on the cheek leg | 8 (2 per wing) | Fix each wing to its cheek |
+| Cheek-to-wing bolts | M5 × 16mm 18-8 flat head, countersunk flush in the wing's underside, nyloc on the cheek leg | 8 (2 per wing) | Fix each wing to its cheek |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
 | Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), slit at the bottom (Sheet 14) | 1 | Vertical arm from ball joint to pole |
@@ -373,7 +373,7 @@ under it.
   sit on the wing's centerline, so the slot and saddle holes are symmetric about it.
 - **Wheel slot:** 24 × 36mm, the wheel's 20 × 32mm plan footprint plus 2mm all round.
 - **Cheeks:** One 304 angle (1 × 1 × 1/8in) per wing, cut to the footprint. The horizontal leg lies on the wing
-  top and is bolted to it (2× M5, head under the wing, nyloc on the leg top); the vertical leg sits on the beam face. The
+  top and is bolted to it (2× M5 flat heads, countersunk flush in the wing's underside, nyloc on the leg top); the vertical leg sits on the beam face. The
   two cheeks of a carriage are clamped across the beam by 2× M5 through-bolts, each over a 304 crush tube
   inside the hollow beam so the 1.6mm walls are not crushed. The bolts sit mid the vertical leg's flat,
   12.7mm in from each end of the cheek.
@@ -447,7 +447,7 @@ carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tu
 
 1. Cut four 63.5mm lengths of the 1 × 1 × 1/8in 304 angle and deburr; drill the two Ø5.5mm wing-bolt holes in each horizontal leg.
 2. Cut four crush tubes, 34.8mm, from the 5/16in 304 tube and deburr.
-3. Bolt each cheek to its wing: 2× M5 × 16mm hex up through the wing and the leg, head under the wing, nyloc on the leg top.
+3. Bolt each cheek to its wing: 2× M5 × 16mm flat heads up through the countersunk wing and the leg, heads flush under the wing, nyloc on the leg top.
 
 **Beam attachment, Sheet 2**
 
@@ -606,9 +606,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$2,776<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,647<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$642<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$667<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,418<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,314<!-- END costing:tray-spray-total-high -->** |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,778<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,649<!-- END costing:tray-high --> |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$619<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$644<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,397<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,293<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

@@ -48,7 +48,7 @@ crest welds. Elements to check (each demand → capacity → SF), in a driftproo
 - **Chain + shelf-corner tee-nut** — chain angle ≈ 46° (front corner → anchor 230 mm up over 225 mm) →
   tension **~91 N/chain** (chem_shelf_load.py, chain SF 59; eyebolt SF 13; tee-nut pull-out SF 20).
 - **Piano-hinge back-edge reaction** — ~12.5 kg spread over 600 mm; per-tee-nut screw shear/pull-out.
-- **Wall backing-plate group** — M8×25 into the tapped plates + crest-weld throat vs the hinge + chain reactions.
+- **Wall backing-plate group** — M8×20 into the tapped plates + crest-weld throat vs the hinge + chain reactions.
 
 ## Blueprint deliverables (phases)
 
@@ -74,8 +74,8 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 
 **Reuse (no new SKU — bump qty / material-exception only):**
 - **Tee-nuts** → `shelf-tnut`, M6 pronged, 6 off (hinge row + 2 spare) + `shelf-tnut-m8`, M8 pronged 98965A106, 2 off (front-corner eye bolts, Ø9.5 hole).
-- **Ply-attach machine screws** → the M6 ply-mount screw pattern (`shelf-hinge-screws`, M6 × 20 pan head, 92005A428, zinc) — hinge shelf-leaf screws; the wall leaf takes M6 × 8 (92005A418) into the cleat tapped M6.
-- **Wall side** → the M8 group: M8×25 (91280A534) + washer (98689A673), no nut, into the 5/16in backing
+- **Ply-attach machine screws** → the M6 ply-mount screw pattern (`bolt-m6x20`, M6 × 20 18-8 hex, 91287A137 — the spray/electrical pack) — hinge shelf-leaf screws; the wall leaf takes M6 × 8 (92005A418) into the cleat tapped M6.
+- **Wall side** → the M8 group: M8×20 (91280A083) + zinc washer (91166A270), no nut, into the 5/16in backing
   plates (tapped M8) (hinge cleat + 2 chain wall anchors).
 - **Spill lip** → a 3/16in **HDPE offcut** of the light-trap housing sheet (`ll-hdpe-housing`) — no new material.
 - **Board** (`BPI6WUV2I`), **5/16in backing plates** (local fab) — existing.

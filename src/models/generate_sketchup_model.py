@@ -353,7 +353,7 @@ def pinhole_assembly():
                           PH_X - a / 2, PH_INBOARD, PH_H - a / 2,
                           a, 1, a,
                           color=C_PINHOLE))
-    # 4× M6×PDH_MOUNT_BOLT_L socket-head cap screws, driven from the camera side through a flat washer and the
+    # 4× M6×PDH_MOUNT_BOLT_L pan-head screws (zinc), driven from the camera side through a flat washer and the
     # plate into the tapped adapter; the tip stops short of the wall face (PDH_MOUNT_ENGAGE of thread).
     head_y = plate_in + PDH_MOUNT_WASHER_T             # underside of the head
     for i in range(PDH_MOUNT_N):

@@ -242,10 +242,8 @@ def _carriage(xend, side, din):
                                    SPRAY_CHEEK_L, cl, ct, color=C_CLAMP))
         for bx_ in clamp_xs:
             wy = GY + s_ * SPRAY_CHEEK_WING_Y
-            parts.append(draw.ruby_cylinder(f"Cheek Wing Bolt M5 {side}", bx_, wy, plate_z,
-                                            SPRAY_CHEEK_BOLT_D / 2, SPRAY_CHEEK_WING_BOLT_L, color=C_BOLT, axis="z"))
-            parts.append(draw.ruby_hex_nut(f"Cheek Wing Bolt Head M5 {side}", bx_, wy, plate_z - SPRAY_M5_HEAD_H,
-                                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, color=C_BOLT))
+            parts.append(draw.ruby_flat_head(f"Cheek Wing Bolt M5 {side}", bx_, wy, plate_z,
+                                             SPRAY_CHEEK_BOLT_D / 2, SPRAY_CHEEK_WING_BOLT_L, axis="z", head_end=-1, color=C_BOLT))   # flat head, csk flush in the wing underside
             parts.append(draw.ruby_hex_nut(f"Cheek Wing Nyloc M5 {side}", bx_, wy, cz0 + ct, SPRAY_M5_AF,
                                            SPRAY_M5_NYLOC_H, color=C_BOLT))
     bz = PROC_TRAY_FLOOR_Z_LOW + SPRAY_CHEEK_BOLT_RISE

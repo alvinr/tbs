@@ -87,13 +87,13 @@ Each bracket is a welded assembly — an 8mm steel plate (vertical mounting leg 
 
 ![TBS-001 Walkway — Sheet 2: Cross-Section with Bracket Detail](assets/walkway-sheet2.png)
 
-**Attachment:** 3× M12×70 through-bolts per bracket, in a triangular pattern. The container
+**Attachment:** 3× M12×75 through-bolts per bracket, in a triangular pattern. The container
 side wall is a single 1.6mm corrugated Corten sheet. The bracket leg (8mm) bolts against the
 inner face of a corrugation, and a 6mm exterior reinforcing plate (350×200mm) gives the bolt heads a bearing face: centered on the bolt
 valley, it spans both neighboring outer crest flats (278mm pitch + 72mm crest) and is stitch-welded to each
 (WW4, 2 × 50mm, top + bottom edge); where two neighboring brackets land one pitch apart, their plates are cut as one. Each bolt therefore passes
 through the leg, the wall sheet and the ~30mm corrugation depth to the plate: a 44mm grip (46mm
-on the widened bracket), which the M12×70 covers with a flat washer each end, a split-lock and
+on the widened bracket), which the M12×75 covers with a flat washer each end plus two shim washers under the head, a split-lock and
 the nut, with 6–8mm protruding (§9). A steel **crush sleeve** (1in OD × 0.188in wall DOM tube,
 WF6) on each bolt fills the corrugation hollow between the sheet and the plate, so the 90 N·m
 preload clamps plate, sleeve, sheet and leg instead of collapsing the corrugation. Each sleeve
@@ -411,7 +411,7 @@ hold-down-clip positions are dimensioned on the Sheet 10 grate cut-plan
 | Left (cargo door) | Gravity (floor-leg arms) | Floor-leg cantilever arms | Lift straight up — no fasteners |
 
 **Near and far walkways** use 316 SS Type M saddle clips that clamp the GRP panel down onto the bracket
-arm: the clip's crown bears on two grate bars and one A4 M6×40 screw drops between them into an M6 rivet
+arm: the clip's crown bears on two grate bars and one zinc class 8.8 M6×40 hex screw drops between them into an M6 rivet
 nut in the closed 2×1 tube's top wall. The tube has no flange to hook and no access for a nut, and the
 rivet-nut thread survives repeated removal (tapped M6 at the right-walkway flat-bar arms and the Sheet 8
 bearing plates). There is one clip at each corner of every clipped
@@ -446,7 +446,7 @@ so they cannot drift from the geometry.
 | Wall bolt tension (M12 8.8) | 3110 N | 60696 N | 20 | root-moment couple, 133 mm lever |
 | Reinforcing plate → outer crests (WW4) | 3110 N | 203616 N | 65 | 5 mm stitch welds, 200 mm (2 × 50 mm on each of the 2 bridged crests) |
 | Crush sleeve under preload | 122 MPa | 250 MPa | 2.05 | Ø25.4/Ø15.9 tube, 37.5 kN at 90 N·m; bears on the 1.6 mm sheet at SF 2.83 (Corten 345 MPa) |
-| Wall-bolt length (M12×70) | needs 68 mm | 70 mm | — | grip 44 mm std / 46 mm widened = 6 plate + 30 corrugation (one 1.6 mm sheet) + 8/10 leg; protrudes 5.7–7.7 mm past the nut |
+| Wall-bolt length (M12×75, 2 head shims) | needs 73 mm | 75 mm | — | grip 44 mm std / 46 mm widened = 6 plate + 30 corrugation (one 1.6 mm sheet) + 8/10 leg; protrudes 5.7–7.7 mm past the nut |
 | Floor-leg STD arm | 406 N·m | 838 N·m | 2.06 | 2×1×0.120, 305 mm cant. |
 | Floor-leg punch-out arm | 807 N·m | 1605 N·m | 1.99 | 4×1×0.120, 605 mm cant. |
 | Floor-leg post | 807 N·m | 2158 N·m | 2.68 | 2×2×0.120 SHS |
@@ -495,13 +495,13 @@ practical fillets for the plate thickness.
 <!-- BEGIN load:fasteners -->
 | Mark | Joint | Fastener | Grade | Qty | Torque | Washer | Locker |
 |------|-------|----------|-------|-----|--------|--------|--------|
-| WF1 | Standard bracket → wall rib | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 3/brkt × 11 = 33 | ~90 N·m | flat both ends | plain nut + split-lock |
-| WF2 | Widened bracket → wall rib | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 4/brkt × 5 = 20 | ~90 N·m | flat both ends | plain nut + split-lock |
-| WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×70 hex (cleats), [91280A732](https://www.mcmaster.com/91280A732/) · M12×75 (corner plates), [91280A734](https://www.mcmaster.com/91280A734/) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends | plain nut + split-lock |
+| WF1 | Standard bracket → wall rib | M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/) | Gr.8.8 zinc | 3/brkt × 11 = 33 | ~90 N·m | flat both ends + 2 shims under the head | plain nut + split-lock |
+| WF2 | Widened bracket → wall rib | M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/) | Gr.8.8 zinc | 4/brkt × 5 = 20 | ~90 N·m | flat both ends + 2 shims under the head | plain nut + split-lock |
+| WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/) (cleats + corner plates) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends (+ 2 head shims on the cleats) | plain nut + split-lock |
 | WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 65 | — | — | — |
-| WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
+| WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ hex-washer-head self-driller | zinc steel | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
 | WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss (tip into a floor-ply relief hole) | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
-| WF5 | Grating hold-down clip → bracket arm / long beam (closed tube) | Type M saddle clip + M6×40 A4 screw into an M6 rivet nut ([95105A183](https://www.mcmaster.com/95105A183/), Ø10 drill) in the tube top wall; tapped M6 in a solid flat-bar arm | 316 SS clip + A4 screw; zinc steel rivet nut | 36: one at each corner of every clipped piece | snug (~5 N·m) | — | — |
+| WF5 | Grating hold-down clip → bracket arm / long beam (closed tube) | Type M saddle clip + M6×40 zinc 8.8 hex screw into an M6 rivet nut ([95105A183](https://www.mcmaster.com/95105A183/), Ø10 drill) in the tube top wall; tapped M6 in a solid flat-bar arm | 316 SS clip; zinc 8.8 screw + zinc steel rivet nut | 36: one at each corner of every clipped piece | snug (~5 N·m) | — | — |
 | CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×90 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
 <!-- END load:fasteners -->
 

@@ -28,7 +28,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube, LBL_BG
 from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
-from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T, SPRAY_BAR_BEAM_W
+from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T, SPRAY_BAR_BEAM_W, IBC_WH_BOLT_L, WALL_BOLT_HEAD_SHIMS
 from tbs_constants import CONTAINER_FLOOR_PLY_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_BOLT_L, M12_D
 from tbs_constants import WALKWAY_BRACKET_BOLT_Z_LO_WIDE, WALKWAY_NEAR_LIFTOUT_X_R, RAIL_OFF_BOT, RWK_UP_YDS, RWK_ARM_W
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
@@ -70,11 +70,11 @@ _WW4_NOTE = (f"Centered on the bolt valley, the {fmt_mm(WALKWAY_REINF_W)} plate 
              f" {fmt_mm(CONTAINER_CORR_CREST)} crest) spans both neighboring outer crest flats in full; stitch-weld it to each"
              f" (WW4, {WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)}, top + bottom edge). Where two neighboring brackets"
              f" land one pitch apart, cut their plates as one. CONFIRM THE PROFILE ON THE REAL WALL.")
-_CLIP_NOTE = (f"Clips (WF5): Type M saddle clip, A4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} into an"
+_CLIP_NOTE = (f"Clips (WF5): Type M saddle clip, 8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} into an"
               f" M{WALKWAY_CLIP_SCREW_D} rivet nut (Ø{WALKWAY_CLIP_RIVNUT_DRILL} drill) in the arm top wall.")
 
 # WF1/WF2/WF3 M12 wall-bolt stack, from the purchased parts' datasheets (eng-specs/):
-M12_BOLT_L = 70          # 91280A732 M12×70 Gr 8.8 — length under the head
+M12_BOLT_L = IBC_WH_BOLT_L   # M12×75 91280A734 Gr 8.8, the one wall-bolt length — length under the head
 from tbs_constants import (M12_HEAD_H as M12_HEAD_K, M12_HEAD_AF as M12_HEX_AF, M12_NUT_H as M12_NUT_M,
                            M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T)
 
@@ -109,15 +109,15 @@ bbox = dict(boxstyle="round,pad=0.3", fc="white", ec="none", pad=1.5, alpha=0.85
 
 
 def _wall_bolt_stack(ax, bz, reinf_yd, plate_t, corr_depth, wall_t):
-    """One M12 wall through-bolt in section (Yd–Z, wall interior face at Yd0): hex head + flat washer on the
-    exterior reinforcing plate, crush sleeve across the corrugation hollow, then the bracket plate, flat washer,
+    """One M12 wall through-bolt in section (Yd–Z, wall interior face at Yd0): hex head + flat washer + the shim washers
+    (WALL_BOLT_HEAD_SHIMS, so the M12×75's inside tail matches the old M12×70's) on the exterior reinforcing plate, crush sleeve across the corrugation hollow, then the bracket plate, flat washer,
     split lock washer and plain nut on the inside; the shank runs its full purchased length from under the head.
     Returns (head outer face Yd, nut outer face Yd, shank end Yd)."""
     hw = M12_HEX_AF / 2
-    head_face = reinf_yd - M12_WASHER_T
+    head_face = reinf_yd - (1 + WALL_BOLT_HEAD_SHIMS) * M12_WASHER_T
     ax.add_patch(Rectangle((head_face - M12_HEAD_K, bz - hw), M12_HEAD_K, M12_HEX_AF,
                            fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))
-    ax.add_patch(Rectangle((head_face, bz - M12_WASHER_OD / 2), M12_WASHER_T, M12_WASHER_OD,
+    ax.add_patch(Rectangle((head_face, bz - M12_WASHER_OD / 2), (1 + WALL_BOLT_HEAD_SHIMS) * M12_WASHER_T, M12_WASHER_OD,
                            fc="#909098", ec=C_OUT, lw=0.6, zorder=11))
     ax.add_patch(Rectangle((-corr_depth, bz - WALL_SLEEVE_OD / 2), corr_depth - wall_t, WALL_SLEEVE_OD,
                            fc="#D0D0D8", ec=C_OUT, lw=0.8, zorder=9))
@@ -157,7 +157,7 @@ def _tray_pan(ax, rim_h, h1, floor_at, wall_t, pan_t, gutter=None):
 
 
 def _grate_clip(ax, x, grate_top, sup_top, solid=False):
-    """WF5 hold-down in section: the saddle clip's crown on the grate top, the A4 M6 screw down between the bars and
+    """WF5 hold-down in section: the saddle clip's crown on the grate top, the zinc 8.8 M6 screw down between the bars and
     the M6 rivet nut in the support tube's top wall (`solid` = tapped straight into a solid bar, no rivet nut)."""
     ct, sd = WALKWAY_CLIP_CROWN_T, WALKWAY_CLIP_SCREW_D
     crown_w = 4 * sd
@@ -833,7 +833,7 @@ def sheet2():
     # Bolt labels
     leader(ax, (reinf_yd - BOLT_HEAD - 2), (bolt_z_lo),
            (reinf_yd - BOLT_HEAD - 8), (bolt_z_lo + 32),
-           f"WF1 \u00b7 2\u00d7 M12\u00d7{M12_BOLT_L}\nGr 8.8 + WASHER\nAT Z={bolt_z_lo}\n(STRADDLE GUSSET\nIN X \u2014 SHEET 11)",
+           f"WF1 \u00b7 2\u00d7 M12\u00d7{M12_BOLT_L}\nGr 8.8 + 3 WASHERS\nAT Z={bolt_z_lo}\n(STRADDLE GUSSET\nIN X \u2014 SHEET 11)",
            color=C_DIM, fs=5.5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
     leader(ax, (reinf_yd - BOLT_HEAD - 2), (bolt_z_hi),
@@ -875,7 +875,7 @@ def sheet2():
     _grate_clip(ax, clip_yd, grate_top, brkt_arm_z)
     leader(ax, clip_yd - 2 * WALKWAY_CLIP_SCREW_D, grate_top + WALKWAY_CLIP_CROWN_T,
            clip_yd - 50, grate_top + 32,
-           f"WF5 · 316 SS SADDLE CLIP\nA4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} INTO M{WALKWAY_CLIP_SCREW_D} RIVET NUT\nIN THE ARM TOP WALL",
+           f"WF5 · 316 SS SADDLE CLIP\n8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} INTO M{WALKWAY_CLIP_SCREW_D} RIVET NUT\nIN THE ARM TOP WALL",
            color="#505058", fs=5.5, ha="center", va="center", arrow_style="-|>", font=FONT)
 
     # ── Clear tray area annotation ───────────────────────────────────────────
@@ -975,7 +975,7 @@ def sheet2():
         f"2. Cantilever brackets: {fmt_mm(BRKT_T)} plate (vert leg + gusset) + {ARM_TUBE} tube arm, bolted to wall ribs at {fmt_mm(WALKWAY_BRACKET_SPACING)} centers.",
         f"3. Wall is ONE {fmt_mm(CONTAINER_WALL_SHEET_T)} corrugated sheet. Path: head \u2192 flat washer \u2192 reinf plate \u2192 crush sleeve ({fmt_stock(WALL_SLEEVE_OD)} OD/"
         f"{fmt_dia(WALL_SLEEVE_ID)} \u00d7 \u2248{fmt_mm(round(WALL_SLEEVE_L))}, cut to measured depth) \u2192 wall sheet \u2192 bracket \u2192 flat washer \u2192 split lock \u2192 nut."
-        f" M12\u00d7{M12_BOLT_L} Gr 8.8; 1\u20132 extra flat washers pad the grip if the corrugation is shallower.",
+        f" M12\u00d7{M12_BOLT_L} Gr 8.8; {WALL_BOLT_HEAD_SHIMS} shim washers under the head; 1 more if the corrugation is shallower.",
         f"4. Reinforcing plate = the bolt-head bearing. {_WW4_NOTE}",
         f"5. Gusset reach stops before tray rim at {fmt_mm(PROC_TRAY_YD_NEAR)}.",
         "6. NO legs, NO beam — entire tray floor clear for film loading. Zero tray contact.",
@@ -1971,7 +1971,7 @@ def sheet7():
     _grate_clip(ax, clip_yd, grate_top, brkt_arm_z)
     leader(ax, clip_yd - 2 * WALKWAY_CLIP_SCREW_D, grate_top + WALKWAY_CLIP_CROWN_T / 2,
            clip_yd - 80, grate_top + 30,
-           f"WF5 · 316 SS SADDLE CLIP\nA4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} INTO M{WALKWAY_CLIP_SCREW_D} RIVET NUT",
+           f"WF5 · 316 SS SADDLE CLIP\n8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} INTO M{WALKWAY_CLIP_SCREW_D} RIVET NUT",
            color="#505058", fs=5.5, ha="center", va="center", arrow_style="-|>", font=FONT)
 
     # ── Clear tray annotation ────────────────────────────────────────────────
@@ -2045,7 +2045,7 @@ def sheet7():
         f"2. {fmt_mm(W_BRKT_VERT)} vertical leg (standard: {fmt_mm(BRKT_VERT)}).",
         f"3. {fmt_mm(W_ARM_W)} arm reach to the grate inner edge.",
         f"4. Gusset same {fmt_mm(W_GUSSET)} reach (tray rim limit).",
-        f"5. 4× M12×{M12_BOLT_L} rectangular pattern (2+2) vs 3× triangular on standard bracket; same stack as Sheet 2 (flat washer under the head, flat + split lock under the nut).",
+        f"5. 4× M12×{M12_BOLT_L} rectangular pattern (2+2) vs 3× triangular on standard bracket; same stack as Sheet 2 (flat washer + {WALL_BOLT_HEAD_SHIMS} shims under the head, flat + split lock under the nut).",
         f"6. {W_REINF_W}×{W_REINF_H}×{fmt_mm(REINF_T)} reinforcing plate, stitch-welded to 2 outer crests (WW4) — Sheet 2 note 4.",
         f"7. {n_wide} brackets, one per rib across the widened section; the 2 end ones carry the transition plate (Sheet 8).",
         "8. All other near/far brackets are standard (Sheet 2). Plate face: Sheet 11.",
@@ -2227,7 +2227,7 @@ def sheet8():
 
     # ── M saddle clips ───────────────────────────────────────────────────────
     # Clip sits on top of grating, centered over the bracket arm / bearing plate.
-    # A4 M6 screw goes DOWN through the clip crown → between the grating bars → into the arm: here M6 tapped
+    # zinc 8.8 M6 screw goes DOWN through the clip crown → between the grating bars → into the arm: here M6 tapped
     # through the welded bearing plate + tube top wall (elsewhere an M6 rivet nut in the tube wall, Sheet 2).
     # Clip long axis spans 2 bearing bars (X direction); centered on arm (X≈0).
     # One clip per grating section at this bracket, at different Yd positions.
@@ -2255,7 +2255,7 @@ def sheet8():
     bbox = dict(fc="white", ec="none", pad=1.5, alpha=0.85)
     leader(ax, (clip_positions[0][0]), (clip_positions[0][1]),
            (80), (-72),
-           f"WF5 · 316 SS SADDLE CLIP\nA4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L}, TAPPED M{WALKWAY_CLIP_SCREW_D}\nTHROUGH PLATE + ARM WALL\n(TYP. BOTH SIDES)",
+           f"WF5 · 316 SS SADDLE CLIP\n8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L}, TAPPED M{WALKWAY_CLIP_SCREW_D}\nTHROUGH PLATE + ARM WALL\n(TYP. BOTH SIDES)",
            color=C_DIM, fs=5.5, ha="right", va="top",
            arrow_style="-|>", font=FONT, lbl_bg=True)
 
@@ -2307,7 +2307,7 @@ def sheet8():
         f"1. TRANSITION BRACKET: WIDENED BRACKET, 3×1 TUBE ARM, {fmt_mm(ARM_LEN)} REACH, ARM SET DOWN {fmt_mm(BEARING_PLATE_T)}",
         f"2. BEARING PLATE: {fmt_mm(BEARING_PLATE_W)} × {fmt_mm(BEARING_PLATE_L)} × {fmt_mm(BEARING_PLATE_T)} FLAT BAR WELDED TO ARM TOP (TOP = DECK SEAT LEVEL)",
         f"3. WIDENED GRATING ({fmt_mm(WALKWAY_NEAR_WIDE_W)}) ENDS AT BRACKET — STANDARD ({fmt_mm(WALKWAY_W)}) BEGINS",
-        f"4. 316 SS SADDLE CLIPS (WF5) CLAMP THE GRP PANEL: A4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} SCREW, TAPPED M{WALKWAY_CLIP_SCREW_D} THROUGH THE BEARING PLATE + ARM TOP WALL ({fmt_mm(round(BEARING_PLATE_T + WALKWAY_BRACKET_ARM_T, 1))} OF THREAD); OFF THE PLATES AN M{WALKWAY_CLIP_SCREW_D} RIVET NUT (SHEET 2)",
+        f"4. 316 SS SADDLE CLIPS (WF5) CLAMP THE GRP PANEL: 8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} SCREW, TAPPED M{WALKWAY_CLIP_SCREW_D} THROUGH THE BEARING PLATE + ARM TOP WALL ({fmt_mm(round(BEARING_PLATE_T + WALKWAY_BRACKET_ARM_T, 1))} OF THREAD); OFF THE PLATES AN M{WALKWAY_CLIP_SCREW_D} RIVET NUT (SHEET 2)",
         f"5. GRATING SECTIONS BUTT AT BEARING PLATE — NO OVERLAP",
         f"6. OUTER {fmt_mm(ARM_LEN - (G0 + W_STD))} OF BRACKET ARM EXPOSED ON STANDARD SIDE",
         f"7. TRANSITION BRACKETS AT X{fmt_mm(WALKWAY_NEAR_WIDE_X_L)} AND X{fmt_mm(WALKWAY_NEAR_WIDE_X_R)}",
@@ -2648,7 +2648,7 @@ def sheet10():
         f"1. Material: {fmt_stock(WALKWAY_GRATE_T)} molded GRP, vinyl-ester, grit top (McNichols MS-S-100); ships 3'×10' (914×3048mm).",
         f"2. Only the far run ({fmt_mm(nf_len)}) exceeds the 3,048 panel: ONE seam, landed on a bracket. Near = 4 panels, right = 3; every joint on a support.",
         f"3. HOLD-DOWN CLIPS (WF5): 316 SS Type M saddle clips, ONE AT EACH CORNER of every clipped piece (■) — no intermediates, none shared across a joint: {WALKWAY_GRATE_CLIP_N} in all ({WALKWAY_GRATE_CLIP_N // 4} pieces × 4)."
-        f" Each takes an A4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} screw into an M{WALKWAY_CLIP_SCREW_D} rivet nut in the support tube's top wall (tapped M{WALKWAY_CLIP_SCREW_D} where the support is solid or carries a bearing plate) — Sheet 2.",
+        f" Each takes an 8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} screw into an M{WALKWAY_CLIP_SCREW_D} rivet nut in the support tube's top wall (tapped M{WALKWAY_CLIP_SCREW_D} where the support is solid or carries a bearing plate) — Sheet 2.",
         "4. LEFT walkway lifts out by gravity — NO clips (removed before panel transport).",
         f"5. WALL EDGES: every grate wall edge stands {fmt_mm(gap)} off the wall, clear of the bracket plates. Near/far keep the"
         f" full {fmt_mm(W)} ({fmt_mm(WW)} bump-out) depth, shifted inboard; left/right are trimmed to {fmt_mm(lr_len)} between the plates.",

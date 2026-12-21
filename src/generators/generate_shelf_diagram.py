@@ -299,7 +299,7 @@ HINGE_BARREL_IN = 0.400  # knuckle barrel Ø (in) — extra-clearance
 HINGE_BARREL  = HINGE_BARREL_IN * 25.4
 HINGE_GAUGE   = TNUT_HINGE_YD   # hole gauge from the pin line = the 25mm board row (mid-leaf)
 HINGE_DRILL_D = 6.6      # M6 clearance in each leaf (ISO 273 medium)
-HINGE_SCREW_SHELF_L, HINGE_SCREW_WALL_L = 20, 8   # M6 pan-head: leaf 1.9 + 18mm ply → tee-nut · leaf + ¼in tapped cleat (ends inside the cleat, no protrusion)
+HINGE_SCREW_SHELF_L, HINGE_SCREW_WALL_L = 20, 8   # M6 18-8 hex (shelf leaf, spray pack) / M6 pan (wall leaf): leaf 1.9 + 18mm ply → tee-nut · leaf + ¼in tapped cleat (ends inside the cleat, no protrusion)
 
 _TOL_ROWS = [
     "GENERAL TOLERANCES + DATUMS (unless noted)",
@@ -371,7 +371,7 @@ def sheet4():
         f"{fmt_mm(TNUT_HINGE_PITCH)} pitch, {fmt_mm(TNUT_MARGIN_X)} side margin — seat from the BACK face.",
         f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(HINGE_OPEN)} open / {fmt_in(HINGE_LEAF)} leaf. Hinge row sits "
         f"{fmt_mm(TNUT_HINGE_YD)} off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
-        f"both leaves to this pitch. M6 × {fmt_mm(HINGE_SCREW_SHELF_L)} pan-head screws (92005A428) into the tee-nuts.",
+        f"both leaves to this pitch. M6 × {fmt_mm(HINGE_SCREW_SHELF_L)} 18-8 hex screws (91287A137) into the tee-nuts.",
         f"SPILL LIP — {fmt_in(LIP_W)} × {fmt_mm(SHELF_LIP_H)} tall HDPE strip (light-trap housing sheet offcut) on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
         f"the {fmt_in(HINGE_LEAF)} hinge leaf; the strip under the leaf is the hinge-leaf zone. Front corners: {len(EYE_XS)}× "
         f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts "
@@ -477,7 +477,7 @@ def sheet5():
         f"HINGE DRILLING — drill BOTH leaves {TNUT_HINGE_N}× at {fmt_mm(TNUT_HINGE_PITCH)} pitch, "
         f"{fmt_mm(TNUT_MARGIN_X)} margin, gauge {fmt_mm(HINGE_GAUGE)} off the pin line (mid-leaf). Shelf leaf → board "
         "tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
-        f"M6 pan-head screws (ISO 7045): {fmt_mm(HINGE_SCREW_SHELF_L)} shelf leaf (92005A428), {fmt_mm(HINGE_SCREW_WALL_L)} wall leaf (92005A418). "
+        f"M6 screws: {fmt_mm(HINGE_SCREW_SHELF_L)} 18-8 hex on the shelf leaf (91287A137), {fmt_mm(HINGE_SCREW_WALL_L)} zinc pan head on the wall leaf (92005A418). "
         f"Open {fmt_in(HINGE_OPEN)} / leaf {fmt_in(HINGE_LEAF)} / barrel {HINGE_BARREL_IN:.3f}in (extra-clearance). "
         "Deburr; keep the knuckle clear.",
     ], 20, HY0 - HINGE_LEAF - 90, spacing=17, fs=6, width=1000, wrap=120, font=FONT)

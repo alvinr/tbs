@@ -53,7 +53,7 @@ model *before* dimensioning, because you cannot blueprint geometry that is about
 | Combined corner plate (right ×2) | 10 mm plate, 150 mm wide — carries the walkway right beam (70 mm seat) AND the film bottom/top rail (150 mm seat); 4× M12 permanent, interior+exterior sandwich (`fp_combined_corner_plate`) |
 | Wall cleat (left corners of right walkway ×2) | 8 mm back-plate + exterior plate + shelf; M12 through-bolt |
 | Floor-leg cantilever bracket (left walkway ×5) | 2×2×0.120in SHS post (~115 mm, `LEFT_WK_CANT_POST`) + arm (`LEFT_WK_CANT_ARM_*`): **2×1×0.120in** for the 2 std legs (reach X580, SF 2.06) / **4×1×0.120in** for the 3 drum-exit punch-out legs (reach X880, IBC/OSHA SF 1.99) + 165×60×8 foot plate (F3 outrigger, `LEFT_WK_CANT_FOOT`); **4× M12** each into a continuous floor-anchor **sub-plate** (self-tapped to the sill + cross-members; §5.1a) (`LEFT_WK_CANT_FOOT_BOLT_N`) |
-| Grate retention | 316 SS Type M saddle clips (near/far/right, one at each piece corner, `WALKWAY_GRATE_CLIP_N` = 36), each an A4 M6×40 into an M6 rivet nut in the support tube top wall (tapped M6 at solid bars / bearing plates); gravity lift-out (left) |
+| Grate retention | 316 SS Type M saddle clips (near/far/right, one at each piece corner, `WALKWAY_GRATE_CLIP_N` = 36), each a zinc 8.8 M6×40 into an M6 rivet nut in the support tube top wall (tapped M6 at solid bars / bearing plates); gravity lift-out (left) |
 | Grate cut features | spray-bar slits (30 mm, near+far), left drum-exit punch-out (600 mm, Yd800–1560), near bump-out (500 mm, X1055–3083), muslin notches (100×150, left+right) |
 
 ## Load basis — IBC 2021 / ASCE 7 / OSHA 1910.22
@@ -151,8 +151,8 @@ they can't drift.
 ## Phase B — Fastener + weld schedule
 
 - [x] **Fastener schedule WF1…WFn** (size/grade/torque/washer/locker, cited): std bracket wall bolt
-  (M12×70 91280A732); widened bracket wall bolt (M12×70); right cleat / combined-corner bolt (M12×70
-  91280A732); floor-anchor sub-plate → sill/cross-members (winged #14×3¼ 410 SS, WF4a) + floor-leg foot → sub-plate boss (M12×30, WF4b); grating clips. (The center-arm end-plate
+  (M12×75 91280A734); widened bracket wall bolt (M12×75); right cleat / combined-corner bolt (M12×75
+  91280A734); floor-anchor sub-plate → sill/cross-members (#14×3½ zinc self-driller, WF4a) + floor-leg foot → sub-plate boss (M12×30, WF4b); grating clips. (The center-arm end-plate
   bolt M12×90 + the half-lap hold-down screws that fix the two arms belong to the **IBC-frame** CJ
   schedule — cross-ref, not scheduled here.)
 - [x] **Weld schedule W1…Wn** (leg/symbol/extent): bracket gusset↔leg↔arm fillets; reinforcing-plate;

@@ -170,7 +170,7 @@ def members():
                f"{4 * k.IBC_FOOT_BOLT_N}× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8)",
                (("Floor-anchor sub-plate", (spL, spW, spT), 1),), _kg(spL * spW, spT)),
         Member("Exterior wall backing plate", f"{EXT_PLATE_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{EXT_PLATE_T} mm", g["n_bars"],
-               "one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2)",
+               "one per wall hanger, outside the side wall; spreads the M12×75 (WH) load into the corrugated wall (Plate 2)",
                (("IBC Wall Backing Plate (ext)", (WH_PLATE_W, EXT_PLATE_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, EXT_PLATE_T)),
         Member("Wall-hanger inside plate", f"{HANGER_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{HANGER_T} mm", g["n_bars"],
                "inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3)",

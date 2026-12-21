@@ -552,11 +552,11 @@ PDH_MOUNT_BC      = 150   # mount bolt circle to the wall-frame adapter
 PDH_MOUNT_N       = 4     # 4× M6 mount bolts
 PDH_MOUNT_D       = 7     # M6 clearance hole
 PDH_SEAL_D        = 171   # O-ring groove centerline Ø on the plate's adapter face — sized for a stock 170 ID × 2.5 O-ring (free CL Ø172.5, ~0.9% circumferential squeeze, so it presses on the outer wall and stays put); outside the Ø150 bolt circle so it also blocks light along the tapped holes; 5.3mm wall to the Ø7 mount holes, 2.8mm to the plate edge
-PDH_MOUNT_BOLT_L  = 25    # M6 SHCS length, plate → adapter (McMaster 91292A138)
+PDH_MOUNT_BOLT_L  = 25    # M6 pan-head screw length, plate → adapter (McMaster 92005A430, zinc — the ply-mount pack)
 PDH_MOUNT_WASHER_T = 1.6  # M6 flat washer under each head (McMaster 93475A250)
 PDH_MOUNT_WASHER_OD = 12
-PDH_MOUNT_HEAD_D  = 10    # M6 socket-head cap screw head Ø × height (ISO 4762)
-PDH_MOUNT_HEAD_H  = 6
+PDH_MOUNT_HEAD_D  = 12    # M6 pan head Ø × height (ISO 7045, 92005A430 datasheet)
+PDH_MOUNT_HEAD_H  = 4.6
 PDH_SEAL_CS       = 2.5   # O-ring cross-section (black NBR)
 PDH_SEAL_GROOVE_W = 3.4   # face-seal groove width
 PDH_SEAL_GROOVE_DEP = 1.9 # face-seal groove depth — ~25% squeeze on the 2.5mm section
@@ -1158,15 +1158,18 @@ assert LT_TLOCK_R + LT_TLOCK_BLK_L / 2 + 5 <= LT_HOUSING_RING_R - LT_HOUSING_RIN
 assert LT_TLOCK_R - LT_TLOCK_BLK_L / 2 >= LT_BRG_PLATE_OD / 2 + 20, "block crowds the bearing mount plate"
 assert LT_TLOCK_BLK_W + 2 * LT_TLOCK_WELD <= LT_AXLE_BEAM_W, "no fillet room on the beam top"
 LT_HANDLE_STILE_T      = 3.05 # handle stile wall (mm) — 1.500 × 1.500 × 0.120in stainless RHS stock
-LT_HANDLE_STILE_PLUG_H = 40   # solid tapped plug in each stile end, depth (mm); section = the stile bore
-LT_HANDLE_STILE_BOLT_ENGAGE = 26   # M10 CSK cap bolt thread engagement into the plug (mm)
+LT_HANDLE_STILE_PLUG_H = 50   # solid tapped plug in each stile end, depth (mm); section = the stile bore
+LT_STILE_SCREW_L       = 50   # F4 stile → cap M10×50 flat head (ll-csk-m10x50, shared with F2), length overall (mm)
+LT_HANDLE_STILE_BOLT_ENGAGE = LT_STILE_SCREW_L - LT_CAP_TOP_T   # 42.06 — M10 thread in the plug below the 5/16in cap (mm)
+LT_STILE_TAP_DEPTH     = 45   # blind M10 full-thread depth in the plug: a solid floor under it, so the thread opens no light path into the stile (mm)
+assert LT_HANDLE_STILE_BOLT_ENGAGE + 2 <= LT_STILE_TAP_DEPTH <= LT_HANDLE_STILE_PLUG_H - 5, "F4 screw bottoms or the tap breaks through the plug"
 HP_PULL_HANDLE_FOOT_T = 6.86 # 1871A65 flat end-tab thickness, 0.27in (datasheet)
 HP_PULL_HANDLE_FOOT_H = 56   # 1871A65 flat end-tab length on the mounting face (~2.2in, scaled from the McMaster drawing — confirm at receipt)
 HP_PULL_HANDLE_RAMP   = 45   # 1871A65 bend: tab end → start of the straight grip, along the handle (~1.75in, scaled)
 HP_PULL_HANDLE_HOLE_PITCH = 25.4  # 1871A65: 2 screw holes per tab, 1.00in apart (datasheet)
 HP_PULL_HANDLE_SCREW_D    = 6     # M6×1.0 — the handle's 1/4in screw holes pass it
-HP_PULL_HANDLE_SCREW_L    = 20    # M6 × 20 pan-head: tab 6.86 + ⅛in skin + rivnut flange → ~9mm into the M6 rivnut
-HP_PULL_HANDLE_SCREW_HEAD_D, HP_PULL_HANDLE_SCREW_HEAD_H = 12.0, 4.6   # ISO 7045 M6 pan head (dk, k max)
+HP_PULL_HANDLE_SCREW_L    = 20    # M6 × 20 18-8 hex (91287A137, the spray pack): tab 6.86 + ⅛in skin + rivnut flange → ~9mm into the M6 rivnut
+HP_PULL_HANDLE_SCREW_HEAD_D, HP_PULL_HANDLE_SCREW_HEAD_H = 11.5, 4.0   # ISO 4017 M6 hex head (across corners ≈ 11.5, k 4)
 HP_RIVNUT_FLANGE_D, HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L = 12.7, 0.8, 9.9, 14.7   # M6×1.0 twist-resistant steel rivnut, 0.7–4.2mm grip (McMaster catalog row; confirm on the SKU drawing)
 HP_RIVNUT_DRILL_D = 10    # M6 rivnut hole (catalog drill size)
 LT_FRAME_WELD  = 6   # fillet leg (mm) — cage member junctions + bearing mount plate → beam
@@ -1888,8 +1891,9 @@ def ibc_strap_pull_deg(path):
 IBC_CJ_PLATE_T    = 8      # end-plate + rear backing-plate thickness (X, mm)
 IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe each side
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
-# Bolt lengths (parts.py: bolt-m12x70 WH wall, bolt-m12x100 CJ)
-IBC_WH_BOLT_L = 70
+# Bolt lengths (parts.py: bolt-m12x75 WH wall, bolt-m12x90 CJ)
+IBC_WH_BOLT_L = 75   # M12×75 91280A734 — the one wall-bolt length (2026-12-20)
+WALL_BOLT_HEAD_SHIMS = 2   # M12 flat washers under the HEAD (exterior) of every M12×75 wall bolt whose grip the M12×70 suited, so the interior stick-out is unchanged
 IBC_CJ_BOLT_L = 90
 # CJ crush sleeve inside the front upright on each CJ bolt: cut from the WH wall-sleeve stock (1in OD × 0.188in wall DOM,
 # McMaster 7767T236 — Ø15.9 bore slides over the M12), length = the upright's inside width, so the preload bears on
@@ -2144,7 +2148,7 @@ PROC_TRAY_BLANK_D       = PROC_TRAY_D + 2 * PROC_TRAY_RIM   # 2300 — flat blan
 PROC_TRAY_BLANK_W_END   = PROC_TRAY_PANEL_W + PROC_TRAY_RIM # 1527 — an end panel also folds its side rim
 assert PROC_TRAY_BLANK_W_END <= PROC_TRAY_SHEET_STOCK[0] and PROC_TRAY_BLANK_D <= PROC_TRAY_SHEET_STOCK[1]
 assert all(b < PROC_TRAY_DRAIN_X - PROC_TRAY_SUMP_W / 2 or a > PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2 for a, b in PROC_TRAY_SEAMS_X), "a seam lap runs through the pickup well"
-# Seam bolts (M6×16 316, head up, serrated flange nut under): one in the gutter floor, the rest in a row from clear of the
+# Seam bolts (M6×16 316, head up, 18-8 washer + nyloc under): one in the gutter floor, the rest in a row from clear of the
 # gutter offset to the far rim. Yd measured from the near rim.
 PROC_TRAY_SEAM_BOLT_GUTTER = PROC_TRAY_GUTTER_W // 2   # 50 — the gutter bolt (clamps the gutter lap where the water runs)
 PROC_TRAY_SEAM_BOLT_Y0     = 140                       # first floor bolt, clear of the offset bend
@@ -2670,8 +2674,8 @@ APRON_HOLDER_CH_H   = 6.35     # brush channel at the flange top: 7/8in overall 
 APRON_HOLDER_LIP    = APRON_HOLDER_CH_H - APRON_HOLDER_WALL - APRON_BRUSH_BACKING   # 2.37 — channel lip above the backing top
 APRON_HOLDER_Z1     = APRON_BRUSH_Z0 + APRON_BRUSH_BACKING + APRON_HOLDER_LIP   # holder top
 APRON_HOLDER_Z0     = APRON_HOLDER_Z1 - APRON_HOLDER_H                          # holder bottom
-APRON_BRUSH_SCREW_PITCH = 150  # #8 × 5/8in pan-head screws (91555A118) through the holder flange into the ply face
-APRON_BRUSH_SCREW_L = 15.9     # #8 × 5/8in
+APRON_BRUSH_SCREW_PITCH = 150  # #6 × 5/8in rounded-head screws (91070A252, the latch pack) through the holder flange into the ply face
+APRON_BRUSH_SCREW_L = 15.9     # #6 × 5/8in
 APRON_BRUSH_SCREW_Z = (APRON_HOLDER_Z0 + APRON_BRUSH_Z0 - APRON_HOLDER_WALL) / 2   # screw row, in the flange below the channel
 APRON_CHAM          = APRON_STRIP_T             # 18 — 45° base↔strip chamfer across the thickness
 APRON_LIP_DROP      = 36     # lip batten B1 downstand below the corner leaf bottom (the strip-top register)
@@ -2983,7 +2987,9 @@ SPRAY_CHEEK_BOLT_L   = 55      # M5×55 hex through-bolt: the grip + washer + ny
 SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_ID = 7.94, 6.17                       # 5/16in OD × 0.035in wall 304 tube (spray-crush-tube)
 SPRAY_CRUSH_TUBE_L   = math.floor((SPRAY_BAR_BEAM_W - 2 * SPRAY_BAR_BEAM_T - 0.1) * 10) / 10   # = 34.8mm — wall to wall inside the beam, 0.1 short
 SPRAY_CHEEK_WING_Y   = 35      # wing bolts' Yd from the beam CL, on the horizontal leg
-SPRAY_CHEEK_WING_BOLT_L = 16   # M5×16 hex: head under the wing, up through wing + leg, nyloc on the leg top
+SPRAY_CHEEK_WING_BOLT_L = 16   # M5×16 flat head (92125A212, the film hanger pack), overall: countersunk flush in the wing's underside, up through wing + leg, nyloc on the leg top — ends where the old M5×16 hex (under-head) did
+SPRAY_M5_FH_HEAD_D, SPRAY_M5_FH_HEAD_H = 10, 2.8   # ISO 10642 M5 flat head Ø × height (92125A212 datasheet); the wing takes a 90° csk Ø10.4
+assert SPRAY_CARRIAGE_PLATE_T - SPRAY_M5_FH_HEAD_H >= 1.5, "wing too thin for the M5 flat-head countersink"
 SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H = 8, 3.5, 5        # M5 hex head / nyloc: 8mm A/F, head 3.5mm, nyloc 5mm (ISO 4017 / ISO 10511)
 assert SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_T + SPRAY_CRUSH_TUBE_OD / 2 < SPRAY_CHEEK_BOLT_RISE < SPRAY_BAR_BEAM_TOP_RISE - SPRAY_BAR_BEAM_T - SPRAY_CRUSH_TUBE_OD / 2
 assert SPRAY_CHEEK_BOLT_RISE - SPRAY_CHEEK_HOLE_D / 2 > SPRAY_CHEEK_Z0 + SPRAY_CHEEK_T, "through-bolt hole runs into the horizontal leg"
@@ -3008,6 +3014,7 @@ SPRAY_CARRIAGE_STRAP_RI   = SPRAY_CARRIAGE_AXLE_D / 2 + 1            # = 6mm —
 SPRAY_CARRIAGE_HOLE_D     = 6.6                                      # M6 clearance — saddle bolts (bolt-m6x20)
 SPRAY_CARRIAGE_BOLT_L     = 20                                       # M6×20 saddle bolt (bolt-m6x20)
 SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H = 10, 6                  # M6 nyloc, 10mm A/F × 6mm (nut-m6-nyloc)
+M6_WASHER_OD, M6_WASHER_T = 12, 1.6                               # M6 flat washer, 18-8 (93475A250): Ø12 × 1.4–1.8mm — the tray seam nylocs sit on one
 SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H = 6, 4                 # M6 shank · hex head 4mm high, 10mm A/F (eng-specs/91287A137 drawing)
 SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face, 6.9mm inside each wing edge
 SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle
@@ -3263,7 +3270,7 @@ LOUVRE_FILTER_D = 16                                # mesh filter + brackets beh
 # Fan A box frame: hat section in 3mm 5052 aluminum — back flange (FAN_A_EXT_FRAME sq) on the corrugation crests, 25mm walls,
 # a 340mm square face carrying the louvre. Deep enough for the studs + nuts and the filter (1mm short of the wall).
 FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE = 25, 3, 340
-FAN_A_BOX_TEK = 180     # #14 TEK half-pitch through the back flange corners (mm)
+FAN_A_BOX_TEK = 180     # #12 × 3/4in drilling-screw half-pitch through the back flange corners (mm)
 assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (from the face front) + filter stay inside the box
 # Fan B louvre on the hinge-panel ply band (ventilation Sheet 3, hingepanel Sheet 11): the louvre bolts to a
 # 3mm 5052 adapter plate on the bench (studs trimmed, nuts behind the plate); the nuts drop into pockets routed

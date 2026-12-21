@@ -325,7 +325,7 @@ def tote_restraint():
         p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, IBC_LASH_RING_BAR_Z + bar_h / 2, 16, 10,
                                   color=draw.C_STEEL, axis="x"))
     # Wall joist hangers — ONE identical 2-bolt hanger per bar (symmetric pair, fab-identical), each
-    # through-bolted (2× M12×70) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
+    # through-bolted (2× M12×75) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
     # penetrations (same as the old 4 hangers × 4 bolts); each bar-end carries only ¼ of the tote
     # thrust (~1.8 kN loaded) so a 2-bolt hanger runs SF ~9 (ibc_frame_load.py). The bolt is drawn as
     # a generic through-bolt cylinder; the M12×70 length spec lives in the 2D drawings + parts.py.

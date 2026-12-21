@@ -51,7 +51,7 @@ from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_
 from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W,
                            IBC_CJ_PLATE_DROP, IBC_WH_BOLT_L, IBC_CJ_BOLT_L, IBC_WELD_LEG, M12_CLR_D, M12_D,
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
-                           M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H, WALL_SLEEVE_L, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
+                           WALL_SLEEVE_L, WALL_BOLT_HEAD_SHIMS, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import DRING_3028T31_WLL_LB, STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS, IBC_BC_SCREW_D,
@@ -143,7 +143,8 @@ ARM_EP_Z1 = ARM_EP_Z0 + RWK_J6_EP_H                    # end-plate top Z (= the 
 ARM_BP_Z0 = cwp.FRAME_BASE_Z + IBC_FRAME_RHS           # rear backing plate bottom: rests on the bottom-ring X-rail
 CJ_GRIP   = 2 * ARM_EP_T + IBC_FRAME_RHS               # CJ bolt grip: end-plate + upright + backing plate
 ZN_WASHER = (M12_WASHER_OD, M12_WASHER_T)
-CJ_NUT    = (M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H)
+CJ_NUT    = (M12_NUT_AF, M12_NUT_H)
+WH_HEAD_SHIM = WALL_BOLT_HEAD_SHIMS * M12_WASHER_T   # shim washers under the WH bolt head (exterior) — the M12×75 tail inside matches the M12×70's
 
 # Floor flange foot (under each corridor upright)
 FOOT_PLATE   = IBC_FOOT_PLATE     # 150mm along X
@@ -530,8 +531,9 @@ def sheet1():
         _seg(ipf, lend, bz - CLEAT_T, CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9, zorder=8)                   # L horizontal leg (bar sits on it)
         _seg(ipf, lend, bz - CLEAT_T, IBC_FRONT_BAR_W + CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11)   # L front plate (bar FRONT)
         for zz in (bz - WH_BOLT_BELOW, bz + IBC_FRONT_BAR_W + WH_BOLT_ABOVE):                           # 2× WH, head out / nut in
-            _seg(hf, hf + din * IBC_WH_BOLT_L, zz - M12_D / 2, M12_D, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=12)
-            _seg(hf, hf - din * M12_HEAD_H, zz - M12_HEAD_AF / 2, M12_HEAD_AF, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=13)
+            hb = hf - din * WH_HEAD_SHIM                                                                 # head bears on the shims
+            _seg(hb, hb + din * IBC_WH_BOLT_L, zz - M12_D / 2, M12_D, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=12)
+            _seg(hb, hb - din * M12_HEAD_H, zz - M12_HEAD_AF / 2, M12_HEAD_AF, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=13)
             _seg(ipf, ipf + din * M12_NUT_H, zz - M12_NUT_AF / 2, M12_NUT_AF, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=13)
         _screws_end_on(ipf, din, SCREW_YD_W, bz + IBC_FRONT_BAR_W / 2)                                  # BC-W self-drillers, head-on
     for bz in IBC_BAR_ZS:
@@ -821,7 +823,7 @@ def sheet2():
               fc=C_ARM, alpha=0.9, zo=7)                                              # SOLID arm — ends one end-plate short of the post
     # CJ BEARING-TYPE (matches Sheet 5): an end-plate WELDED to the arm end (post FRONT face, W8) + a REAR backing
     # plate that rests on the bottom-ring X-rail, with 2× M12 through the post ABOVE the arm — each with a flat washer
-    # both ends, a crush sleeve inside the post and a nyloc on the backing plate.
+    # both ends, a crush sleeve inside the post and a split washer + plain nut on the backing plate.
     _rhs_rect(ax, FX_FRONT - ARM_EP_T, ARM_EP_Z0, ARM_EP_T, ARM_EP_Z1 - ARM_EP_Z0, fc=C_STEEL, alpha=0.85, zo=8)      # end-plate (front, welded to arm)
     _rhs_rect(ax, FX_FRONT + FRAME_RHS, ARM_BP_Z0, ARM_EP_T, ARM_EP_Z1 - ARM_BP_Z0, fc=C_STEEL, alpha=0.85, zo=8)     # rear backing plate
     for bz in RWK_J6_BOLT_ZS:                                                        # 2× M12 — HORIZONTAL, both ABOVE the arm
@@ -1122,8 +1124,8 @@ def sheet4():
     _weld_tick(ax, *PA(HANGER_T, -CLEAT_T / 2), side='right', size=5)                                       # L-cleat ↔ inside plate (W5)
     for bz_ in bolt_zs:
         boxA(-CORR, -SKIN, bz_ - WALL_SLEEVE_OD / 2, bz_ + WALL_SLEEVE_OD / 2, fc="#D0D0D8", ec=C_OUT, lw=0.8, zorder=7)   # crush sleeve
-        hx_, hy_ = PA(-CORR - EXT_T - M12_WASHER_T, bz_)
-        fastener(ax, hx_, hy_, IBC_WH_BOLT_L, EXT_T + WALL_SLEEVE_L + SKIN + HANGER_T, k=KA, w_head=(ZN_WASHER,),
+        hx_, hy_ = PA(-CORR - EXT_T - M12_WASHER_T - WH_HEAD_SHIM, bz_)
+        fastener(ax, hx_, hy_, IBC_WH_BOLT_L, EXT_T + WALL_SLEEVE_L + SKIN + HANGER_T, k=KA, w_head=(ZN_WASHER,) * (1 + WALL_BOLT_HEAD_SHIMS),
                  w_nut=(ZN_WASHER, (M12_SPLIT_OD, M12_SPLIT_T)), nut=(M12_NUT_AF, M12_NUT_H))
         for zz, sz in ((bz_ + M12_WASHER_OD / 2, 1), (bz_ - M12_WASHER_OD / 2, -1)):                          # sealant fillets: head washer + skin hole
             for y_, sy in ((-CORR - EXT_T - M12_WASHER_T, -1), (-SKIN, -1)):
@@ -1135,7 +1137,7 @@ def sheet4():
     ax.text(*PA(bar_end - IBC_FRONT_BAR_W / 2, IBC_FRONT_BAR_W / 2), "BAR →", fontsize=5.6, ha="center", va="center", **FONT, zorder=8)
     draw_dim_v(ax, wy - 74, PA(0, bolt_zs[0])[1], PA(0, bolt_zs[1])[1], fmt_mm(BACK_BOLT_PITCH), fs=5.6, font=FONT)
     leader(ax, *PA(HANGER_T + M12_WASHER_T + M12_SPLIT_T + M12_NUT_H, bolt_zs[1]), wy + 45, zb + 132,
-           f"2× M12×{IBC_WH_BOLT_L} (WH), head\nOUT; flat washer each\nend, split washer + nut\nINSIDE (+ up to 2 shims\nif shallower)", fs=5.0, font=FONT, ha="left", va="bottom")
+           f"2× M12×{IBC_WH_BOLT_L} (WH), head\nOUT on washer + {WALL_BOLT_HEAD_SHIMS}\nshims; flat washer, split\nwasher + nut INSIDE", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(-CORR - EXT_T / 2, pz1 - WH_EDGE * 3), ax0 + 6, zb + 75,
            f"{WH_PLATE}×{EXT_T}\nA36 backing\nplate", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(-CORR - EXT_T - M12_WASHER_T, bolt_zs[0] - M12_WASHER_OD / 2), ax0 + 6, zb - 15,
@@ -1453,10 +1455,10 @@ def sheet5():
     ax.add_patch(Rectangle((XUP + UPW, py - dw/2 - 6), ep_x, dw + 12, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=7))  # rear backing plate edge
     ax.add_patch(Rectangle((XUP + FRAME_T * KJ, py - IBC_CJ_SLEEVE_OD / 2 * KJ), IBC_CJ_SLEEVE_L * KJ, IBC_CJ_SLEEVE_OD * KJ,
                            fc="#D0D0D8", ec=C_OUT, lw=0.6, zorder=8.5))                                                 # crush sleeve
-    fastener(ax, XUP - ep_x - M12_WASHER_T * KJ, py, IBC_CJ_BOLT_L, CJ_GRIP, k=KJ, w_head=(ZN_WASHER,), w_nut=(ZN_WASHER,),
-             nut=CJ_NUT, zo=10)                                                                                          # M12×100: washer + end-plate + post (sleeve) + backing plate + washer + nyloc
+    fastener(ax, XUP - ep_x - M12_WASHER_T * KJ, py, IBC_CJ_BOLT_L, CJ_GRIP, k=KJ, w_head=(ZN_WASHER,), w_nut=(ZN_WASHER, (M12_SPLIT_OD, M12_SPLIT_T)),
+             nut=CJ_NUT, zo=10)                                                                                          # M12×90: washer + end-plate + post (sleeve) + backing plate + washer + split + nut
     leader(ax, XUP + UPW / 2, py + M12_D / 2 * KJ, XUP - 30, py + dw/2 + 26,
-           f"2× M12×{IBC_CJ_BOLT_L} Gr.8.8 (both project here):\nflat washer each end, crush sleeve in\nthe post, nyloc — Z's on the END-PLATE", fs=5.2, font=FONT, ha="right", va="bottom")
+           f"2× M12×{IBC_CJ_BOLT_L} Gr.8.8 (both project here):\nflat washer each end, crush sleeve in\nthe post, split + nut — Z's on the END-PLATE", fs=5.2, font=FONT, ha="right", va="bottom")
     draw_dim_v(ax, XUP - ep_x - 18, py - dw/2, py + dw/2, fmt_stock(RWK_ARM_W), fs=5.6, font=FONT)                # arm width = beam width
     zcp = py - dw/2 - 32                                                                            # chain-dim line (mirrors VIEW A)
     draw_dim_h(ax, XT, XIN1, zcp, fmt_stock(RWK_BEARER_W), fs=5.5, font=FONT, above=False)          # inner notch width
@@ -1548,7 +1550,7 @@ def sheet5():
         f"2. Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {fmt_mm(RWK_X_UP - RWK_X_R)} from the post, inner at the tip, {fmt_mm(GAP)} clear.",
         f"3. Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])};  POST (M≈{m_post:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['outer'])} (SF≈{sf_post:.1f}) — the beam's {fmt_mm(BEAM_KEEP['outer'])} notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
         f"4. HOLD-DOWN: 1× M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} flat-head per lap (×4), DOWN from the top through the beam's top wall (countersunk flush) into an M{RWK_HL_SCREW_D} tap in the solid arm — installs in place. Datum = arm TOP Z{fmt_num(RWK_ARM_TOP)} (grate seat); the {fmt_in(RWK_AH)} bar hangs below it.",
-        f"5. CJ (bearing-type): an end-plate WELDED to the arm end (W8, {IBC_WELD_LEG['W8']}mm all round) → 2× M12×{IBC_CJ_BOLT_L} Gr.8.8 (central column, BOTH above the arm; {fmt_dia(M12_CLR_D)} holes), flat washer each end, a {fmt_in(IBC_CJ_SLEEVE_OD)} OD × {fmt_dia(IBC_CJ_SLEEVE_ID)} bore DOM crush sleeve × {fmt_mm(IBC_CJ_SLEEVE_L)} inside the post (the WH sleeve stock), zinc nyloc → REAR backing plate on the bottom-ring X-rail — drawn on the END-PLATE detail.",
+        f"5. CJ (bearing-type): an end-plate WELDED to the arm end (W8, {IBC_WELD_LEG['W8']}mm all round) → 2× M12×{IBC_CJ_BOLT_L} Gr.8.8 (central column, BOTH above the arm; {fmt_dia(M12_CLR_D)} holes), flat washer each end, a {fmt_in(IBC_CJ_SLEEVE_OD)} OD × {fmt_dia(IBC_CJ_SLEEVE_ID)} bore DOM crush sleeve × {fmt_mm(IBC_CJ_SLEEVE_L)} inside the post (the WH sleeve stock), split washer + plain nut → REAR backing plate on the bottom-ring X-rail — drawn on the END-PLATE detail.",
     ], 30, -30, spacing=30, fs=6.2, font=FONT, width=1310, wrap=160)
 
     title_block(ax, f"SHEET 5 OF {TOTAL_SHEETS}",
@@ -1813,7 +1815,7 @@ def sheet7():
         f"1. All frame RHS: {RHS_IN} steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {IBC_WELD_LEG['W1']}mm, W2 foot↔upright {IBC_WELD_LEG['W2']}mm, W3 BC-C cleat front plate↔upright front face {IBC_WELD_LEG['W3']}mm (top + bottom), W4 lashing ring {IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {IBC_WELD_LEG['W8']}mm, W9 front bottom rail {IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
         f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
         f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {HANGER_T}mm inside wall plate, W5). Nothing passes through the bar or past the tote face.",
-        f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×{IBC_WH_BOLT_L} (WH, hex heads outside, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
+        f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×{IBC_WH_BOLT_L} (WH, hex heads outside on a flat washer + {WALL_BOLT_HEAD_SHIMS} shims, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
         f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Detail B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",
         "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Finish after welding: Rust-Oleum Stops Rust primer + enamel (§3.8).",
         f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every frame member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 + BC self-driller hardware + 8% weld/primer + the {IBC_MAT_N_STRIPS} friction-mat strips; the walkway arm weldments are carried in the walkway weight.",

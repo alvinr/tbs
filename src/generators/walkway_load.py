@@ -158,8 +158,9 @@ def wall_bolt_check():
 
 # ── Wall-bolt length: grip through ONE corrugated sheet ──────────────────────
 M12_WASHER_T, M12_SPLIT_T, M12_NUT_M, M12_PITCH = 2.5, 2.5, 10.8, 1.75   # ISO 7089 / DIN 127 / ISO 4032
-WALL_BOLT_L = 70
-WF3_CORNER_BOLT_L = 75   # combined corner plates: 10 + 30 + 10 grip (91280A734)
+WALL_BOLT_L = k.IBC_WH_BOLT_L   # M12×75 91280A734 — the one wall-bolt length (2026-12-20)
+WALL_BOLT_SHIMS = k.WALL_BOLT_HEAD_SHIMS   # shim washers under the head on the std/widened brackets (exterior), so the inside tail matches the M12×70's
+WF3_CORNER_BOLT_L = k.IBC_WH_BOLT_L   # combined corner plates: 10 + 30 + 10 grip — no shims
 
 
 def wall_bolt_grip_check():
@@ -169,14 +170,14 @@ def wall_bolt_grip_check():
     out = []
     for label, leg in (("std", k.WALKWAY_BRACKET_T), ("widened", k.WALKWAY_WIDE_BRACKET_T)):
         grip = k.WALKWAY_REINF_T + k.CONTAINER_CORRUGATION_DEPTH + leg
-        need = grip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
-        out.append((label, leg, grip, need, WALL_BOLT_L - (grip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M)))
+        need = grip + (2 + WALL_BOLT_SHIMS) * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
+        out.append((label, leg, grip, need, WALL_BOLT_L - (grip + (2 + WALL_BOLT_SHIMS) * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M)))
     cgrip = (k.FP_CORNER_SEAT_PLATE_T + 2) * 2 + k.CONTAINER_CORRUGATION_DEPTH          # WF3 combined corner plate: interior + exterior 10mm plates
     cneed = cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
     out_corner = (cgrip, cneed, WF3_CORNER_BOLT_L - (cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M))
     assert WF3_CORNER_BOLT_L >= cneed, out_corner
     worst = max(out, key=lambda r: r[3])
-    _row("Wall-bolt length (M12×70)", f"needs {worst[3]:.0f} mm", f"{WALL_BOLT_L} mm", "—",
+    _row(f"Wall-bolt length (M12×{WALL_BOLT_L}, {WALL_BOLT_SHIMS} head shims)", f"needs {worst[3]:.0f} mm", f"{WALL_BOLT_L} mm", "—",
          f"grip {out[0][2]:.0f} mm std / {out[1][2]:.0f} mm widened = {k.WALKWAY_REINF_T} plate + "
          f"{k.CONTAINER_CORRUGATION_DEPTH} corrugation (one 1.6 mm sheet) + {out[0][1]}/{out[1][1]} leg; "
          f"protrudes {out[1][4]:.1f}–{out[0][4]:.1f} mm past the nut")
@@ -314,22 +315,22 @@ def cross_refs():
 N_STD_BRK, N_WIDE_BRK = 11, 5   # 3 near + 8 far standard, 5 near widened (walkway §2)
 WF1_BOLTS, WF2_BOLTS = 3 * N_STD_BRK, 4 * N_WIDE_BRK
 FASTENERS = [
-    ("WF1", "Standard bracket → wall rib", "M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/)",
-     "Gr.8.8 zinc", f"3/brkt × {N_STD_BRK} = {WF1_BOLTS}", "~90 N·m", "flat both ends", "plain nut + split-lock"),
-    ("WF2", "Widened bracket → wall rib", "M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/)",
-     "Gr.8.8 zinc", f"4/brkt × {N_WIDE_BRK} = {WF2_BOLTS}", "~90 N·m", "flat both ends", "plain nut + split-lock"),
-    ("WF3", "Right-walkway wall cleat + combined corner plate → wall", "M12×70 hex (cleats), [91280A732](https://www.mcmaster.com/91280A732/) · M12×75 (corner plates), [91280A734](https://www.mcmaster.com/91280A734/)",
-     "Gr.8.8 zinc", f"{k.RWK_CLEAT_WALL_BOLTS}/cleat × 2 + {k.FP_BR_PLATE_WALL_BOLTS}/plate × 2 = {k.WF3_WALL_BOLTS}", "~90 N·m", "flat both ends", "plain nut + split-lock"),
+    ("WF1", "Standard bracket → wall rib", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/)",
+     "Gr.8.8 zinc", f"3/brkt × {N_STD_BRK} = {WF1_BOLTS}", "~90 N·m", f"flat both ends + {WALL_BOLT_SHIMS} shims under the head", "plain nut + split-lock"),
+    ("WF2", "Widened bracket → wall rib", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/)",
+     "Gr.8.8 zinc", f"4/brkt × {N_WIDE_BRK} = {WF2_BOLTS}", "~90 N·m", f"flat both ends + {WALL_BOLT_SHIMS} shims under the head", "plain nut + split-lock"),
+    ("WF3", "Right-walkway wall cleat + combined corner plate → wall", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/) (cleats + corner plates)",
+     "Gr.8.8 zinc", f"{k.RWK_CLEAT_WALL_BOLTS}/cleat × 2 + {k.FP_BR_PLATE_WALL_BOLTS}/plate × 2 = {k.WF3_WALL_BOLTS}", "~90 N·m", f"flat both ends (+ {WALL_BOLT_SHIMS} head shims on the cleats)", "plain nut + split-lock"),
     ("WF6", "Crush sleeve in the corrugation, every wall bolt (WF1–WF3)", f"Ø{k.WALL_SLEEVE_OD}/Ø{k.WALL_SLEEVE_ID} DOM steel tube × {k.WALL_SLEEVE_L} mm, cut to measured depth",
      "1020 DOM", f"{WF1_BOLTS + WF2_BOLTS + k.WF3_WALL_BOLTS}", "—", "—", "—"),
-    ("WF4a", "Floor-anchor sub-plate → sill + cross-members (§5.2)", "#14×3½″ self-driller (90822A536)",
-     "410 SS", "container-dependent (~20)", "driven to seat (no torque spec)", "bonded washer", "thread-forming (self-locking)"),
+    ("WF4a", "Floor-anchor sub-plate → sill + cross-members (§5.2)", "#14×3½″ hex-washer-head self-driller",
+     "zinc steel", "container-dependent (~20)", "driven to seat (no torque spec)", "bonded washer", "thread-forming (self-locking)"),
     ("WF4b", "Floor-leg foot plate → sub-plate (tapped boss)", "M12×30 into tapped boss (tip into a floor-ply relief hole)",
      "Gr.8.8 zinc", "4/foot × 5 = 20", "snug + locker", "split-lock under head", "thread-locker (tapped boss)"),
     ("WF5", "Grating hold-down clip → bracket arm / long beam (closed tube)",
-     f"Type M saddle clip + M{k.WALKWAY_CLIP_SCREW_D}×{k.WALKWAY_CLIP_SCREW_L} A4 screw into an M{k.WALKWAY_CLIP_SCREW_D} rivet nut "
+     f"Type M saddle clip + M{k.WALKWAY_CLIP_SCREW_D}×{k.WALKWAY_CLIP_SCREW_L} zinc 8.8 hex screw into an M{k.WALKWAY_CLIP_SCREW_D} rivet nut "
      f"([95105A183](https://www.mcmaster.com/95105A183/), Ø{k.WALKWAY_CLIP_RIVNUT_DRILL} drill) in the tube top wall; tapped M{k.WALKWAY_CLIP_SCREW_D} in a solid flat-bar arm",
-     "316 SS clip + A4 screw; zinc steel rivet nut", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece", "snug (~5 N·m)", "—", "—"),
+     "316 SS clip; zinc 8.8 screw + zinc steel rivet nut", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece", "snug (~5 N·m)", "—", "—"),
 ]
 
 

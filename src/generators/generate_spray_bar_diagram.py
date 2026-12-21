@@ -40,7 +40,7 @@ from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SP
                            SPRAY_CHEEK_HOLE_D, SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_BOLT_EDGE, SPRAY_CHEEK_BOLT_XP,
                            SPRAY_CHEEK_BOLT_RISE, SPRAY_CHEEK_GRIP, SPRAY_CHEEK_BOLT_L, SPRAY_CRUSH_TUBE_OD,
                            SPRAY_CRUSH_TUBE_ID, SPRAY_CRUSH_TUBE_L, SPRAY_CHEEK_WING_Y, SPRAY_CHEEK_WING_BOLT_L,
-                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H)
+                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H, SPRAY_M5_FH_HEAD_D, SPRAY_M5_FH_HEAD_H, M6_WASHER_OD, M6_WASHER_T)
 from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_CARRIAGE_X_C, SPRAY_CARRIAGE_SLOT_W,
                            SPRAY_CARRIAGE_SLOT_L, SPRAY_CARRIAGE_SLOT_CLR, SPRAY_CARRIAGE_STRAP_T, SPRAY_CARRIAGE_STRAP_W,
                            SPRAY_CARRIAGE_STRAP_RI, SPRAY_CARRIAGE_STRAP_FOOT, SPRAY_CARRIAGE_HOLE_D,
@@ -731,8 +731,9 @@ def draw_sheet2():
         wb_y = CARRIAGE_YD_CENTER + sign * SPRAY_CHEEK_WING_Y
         ax2.add_patch(Rectangle((wb_y - SPRAY_CHEEK_BOLT_D / 2, plate_bot_z),
                       SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_WING_BOLT_L, fc=C_BOLT, ec=C_FRAME, lw=0.4, zorder=11))
-        ax2.add_patch(Rectangle((wb_y - SPRAY_M5_AF / 2, plate_bot_z - SPRAY_M5_HEAD_H), SPRAY_M5_AF, SPRAY_M5_HEAD_H,
-                      fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
+        ax2.add_patch(Polygon([(wb_y - SPRAY_M5_FH_HEAD_D / 2, plate_bot_z), (wb_y + SPRAY_M5_FH_HEAD_D / 2, plate_bot_z),
+                               (wb_y + SPRAY_CHEEK_BOLT_D / 2, plate_bot_z + SPRAY_M5_FH_HEAD_H), (wb_y - SPRAY_CHEEK_BOLT_D / 2, plate_bot_z + SPRAY_M5_FH_HEAD_H)],
+                      closed=True, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))                                   # flat head, csk flush in the wing
         ax2.add_patch(Rectangle((wb_y - SPRAY_M5_AF / 2, ch_z0 + ch_t), SPRAY_M5_AF,
                       SPRAY_M5_NYLOC_H, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
     ax2.add_patch(Rectangle((CARRIAGE_YD_CENTER - SPRAY_CRUSH_TUBE_L / 2, tb_z - SPRAY_CRUSH_TUBE_OD / 2),
@@ -750,8 +751,8 @@ def draw_sheet2():
     leader(ax2, CARRIAGE_YD_CENTER - BEAM_W / 2 - ch_t / 2, ch_z0 + ch_leg * 0.4, CARRIAGE_YD_CENTER - 62, tb_z + 11,
            f"304 ANGLE CHEEK {fmt_in(ch_leg)}×{fmt_in(ch_leg)}×{fmt_in(ch_t)}\n(EACH SIDE, SHEET 12)",
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15, relpos=(1, 0.5))
-    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CHEEK_WING_Y, plate_bot_z - SPRAY_M5_HEAD_H, CARRIAGE_YD_CENTER - 4,
-           FLOOR_LOCAL + 7, f"M5×{SPRAY_CHEEK_WING_BOLT_L} CHEEK → WING\n(HEAD UNDER, NYLOC ON TOP)",
+    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CHEEK_WING_Y, plate_bot_z, CARRIAGE_YD_CENTER - 4,
+           FLOOR_LOCAL + 7, f"M5×{SPRAY_CHEEK_WING_BOLT_L} FLAT HEAD CHEEK → WING\n(CSK FLUSH UNDER, NYLOC ON TOP)",
            fs=4.5, color=C_BOLT, ha="center", font=FONT, zorder=15, lbl_bg=True)
 
     # 90° down-jet: barbs into the SIDE poly manifold and sprays DOWN-AND-IN over
@@ -2046,12 +2047,14 @@ def draw_sheet8():
     ax.add_patch(Polygon([(seam + LAP, z_l + T), (seam + LAP + 7, z_r), (seam + LAP, z_r)],
                  closed=True, fc=C_SIL, ec="none", zorder=6.5))
 
-    # M6×16 bolt PROC_TRAY_SEAM_BOLT_EDGE in from the over-panel edge, head UP + serrated flange nut underneath
+    # M6×16 bolt PROC_TRAY_SEAM_BOLT_EDGE in from the over-panel edge, head UP + 18-8 washer + nyloc underneath
     bx = seam + LAP - PROC_TRAY_SEAM_BOLT_EDGE
     ax.add_patch(Rectangle((bx - 1.6, z_r - T - 6), 3.2, (z_l + T) - (z_r - T - 6),
                  fc=C_BOLT_L, ec=C_FRAME, lw=0.5, zorder=7))            # shaft
     ax.add_patch(Rectangle((bx - 4, z_l + T), 8, 4, fc=C_BOLT_L, ec=C_FRAME, lw=0.8, zorder=8))   # head
-    ax.add_patch(Rectangle((bx - 6, z_r - T - 6), 12, 6, fc="#707078", ec=C_FRAME, lw=0.8, zorder=8))  # flange nut
+    ax.add_patch(Rectangle((bx - M6_WASHER_OD / 2, z_r - T - M6_WASHER_T), M6_WASHER_OD, M6_WASHER_T, fc="#909098", ec=C_FRAME, lw=0.6, zorder=8))  # M6 flat washer
+    ax.add_patch(Rectangle((bx - SPRAY_CARRIAGE_NUT_AF / 2, z_r - T - M6_WASHER_T - SPRAY_CARRIAGE_NUT_H), SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H,
+                 fc="#707078", ec=C_FRAME, lw=0.8, zorder=8))  # M6 nyloc
 
     # Gutter water: runs toward the center pickup and steps DOWN off the lap edge
     zw = z_l + T + 18
@@ -2070,7 +2073,7 @@ def draw_sheet8():
     leader(ax, seam + LAP * 0.8, z_r + SIL / 2, seam + 34, z_r - 22,
            "SILICONE BED (lap)\n+ top bead (step)", fs=6.5, color="#a04030", font=FONT)
     leader(ax, bx - 3, z_r - T - 6, bx - 34, z_r - T - 16,
-           f"M6×16 316 SS, head UP + serrated\nflange nut under — {len(yds)} per seam", fs=6.5, color=C_BOLT_L, font=FONT)
+           f"M6×16 316 SS, head UP + 18-8\nwasher + nyloc under — {len(yds)} per seam", fs=6.5, color=C_BOLT_L, font=FONT)
 
     # Dims
     draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, f"{fmt_mm(LAP)} LAP", fs=6, font=FONT)
@@ -2098,7 +2101,7 @@ def draw_sheet8():
         "near rim), so the lap edge is not a dam.",
         "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the over-panel's rim notch at "
         "each seam end is silicone-filled.",
-        f"5. {len(yds)}× M6×16 316 SS per seam ({PROC_TRAY_SEAM_BOLT_N} total), head UP, serrated flange nut underneath; "
+        f"5. {len(yds)}× M6×16 316 SS per seam ({PROC_TRAY_SEAM_BOLT_N} total), head UP, 18-8 washer + nyloc underneath; "
         f"Ø6.6 holes in a row {fmt_mm(PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd "
         f"{fmt_num(yds[0])} (gutter floor), {fmt_num(yds[1])}, {fmt_num(yds[2])} … {fmt_mm(yds[-1])} from the near rim "
         f"({fmt_mm(pitch)} pitch). Grip ≈ 4mm (2 × {fmt_mm(TRAY_FLOOR_Z)} sheet + bed).",
@@ -2576,7 +2579,7 @@ def draw_sheet11():
     # ── callouts ──
     leader(ax, (s1a + s1b) / 2, D * 0.62, s1a - 0.6 * ROW, D * 0.62,
            f"SEAM 1 — {fmt_mm(LAP)} SHINGLE LAP: LEFT END panel\nOVER the middle · silicone bed + top bead\n"
-           f"{len(yds)}× M6×16 316 SS, head UP, serrated\nflange nut under — SHEET 8",
+           f"{len(yds)}× M6×16 316 SS, head UP, 18-8\nwasher + nyloc under — SHEET 8",
            ha="right", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
     leader(ax, (s2a + s2b) / 2, D * 0.62, s2b + 3.6 * ROW, D * 0.62,
            f"SEAM 2 — {fmt_mm(LAP)} SHINGLE LAP: RIGHT END\npanel OVER the middle · same seal + bolts\n"
@@ -2793,7 +2796,7 @@ def draw_sheet11():
         f"{fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset {fmt_mm(GW)} in from the near edge; then the {fmt_mm(R)} rims "
         f"with dog-ear (pinch) corners — no cut, no weld.",
         f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it; silicone bed + top bead, "
-        f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + serrated flange nut under — SHEET 8.",
+        f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + 18-8 washer + nyloc under — SHEET 8.",
         f"6. Set on tapered HDPE shims: slope shims give the 1:{round(1 / PROC_TRAY_SLOPE)} Yd floor fall; the gutter "
         f"shim gives the 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} gutter fall (Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} → "
         f"Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)}); the sheet flexes to follow; the well bottom rests on Z0.",
@@ -2910,7 +2913,7 @@ def draw_sheet12():
         f"{n_cheek} REQ (one per wing). Deburr. Cut list: {n_cheek} × {fmt_mm(L)} + kerfs from a 1 ft length.",
         f"2. CRUSH TUBE: 304 tube 5/16in OD × 0.035in wall (spray-crush-tube), cut to {fmt_mm(TL)} (the beam's inside "
         f"width less 0.1mm) and deburr; {n_tube} REQ. It stops the through-bolt crushing the 1.6mm beam walls.",
-        f"3. ASSEMBLE: bolt each cheek's horizontal leg to its wing (2× M5×{SPRAY_CHEEK_WING_BOLT_L} hex, head under the wing, nyloc on the leg top). "
+        f"3. ASSEMBLE: bolt each cheek's horizontal leg to its wing (2× M5×{SPRAY_CHEEK_WING_BOLT_L} flat head, countersunk flush in the wing's underside (90° csk Ø10.4), nyloc on the leg top). "
         f"Clamp both cheeks on the beam at the station, match-drill {fmt_dia(H_D)} through cheek, both beam walls and "
         f"cheek in one pass; slide a crush tube in from the open beam end onto each hole (locate it with the bolt), then "
         f"fit 2× M5×{SPRAY_CHEEK_BOLT_L} hex through-bolts, washers, nyloc. Snug, not crushed.",

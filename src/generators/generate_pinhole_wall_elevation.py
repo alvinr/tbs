@@ -41,9 +41,10 @@ PS_X_D, PS_X_F = (x + 20 for x in PULL_SW_X)   # switch D / F cord X (tbs_consta
 PS_Z = C_HGT - 30           # 2358mm — ceiling-mounted switch body Z
 CORD_HANG_Z = PULL_CORD_BOTTOM_Z   # 1180 — cord bottom; clears the deployed chem shelf below
 
-# Cable trunking
-TK_H = 25                   # trunking height (mm)
-TK_Z = C_HGT - TK_H        # 2363mm — trunking bottom Z
+# Cable trunk on the near top side rail's inner face
+from tbs_constants import CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, TOP_RAIL_Z0  # noqa: E402
+TK_Z = CEIL_TRUNK_Z0                 # 2343mm — trunk bottom Z
+TK_H = CEIL_TRUNK_Z1 - CEIL_TRUNK_Z0   # its 40mm face on the rail
 
 # Power panel Z (penetration box, exterior — shown as dashed outline)
 PWR_PANEL_Z = 900              # external power panel bottom Z (fixed, not tied to EP height)
@@ -162,9 +163,11 @@ while rib_x < C_LEN:
 # ═══════════════════════════════════════════════════════════════════════════
 # 2. CABLE TRUNKING (ceiling, full length)
 # ═══════════════════════════════════════════════════════════════════════════
+equip_block(0, TOP_RAIL_Z0, C_LEN, C_HGT - TOP_RAIL_Z0, "", "#D8D8DC",
+            lw=0.4, zorder=2.5, alpha=0.6, label_fs=4)
 equip_block(0, TK_Z, C_LEN, TK_H, "", C_TRUNKING,
             lw=0.5, zorder=3, alpha=0.5, label_fs=4)
-ax.text(sx(C_LEN / 2), sz(TK_Z + TK_H / 2), "CABLE TRUNKING (40×25mm PVC)",
+ax.text(sx(C_LEN / 2), sz(TK_Z + TK_H / 2), "CABLE TRUNK (40×25mm PVC) ON THE NEAR TOP SIDE RAIL",
         ha="center", va="center", fontsize=4, color="white", zorder=4, **FONT)
 
 # ── Drop conduits (10mm corrugated flex) from trunking to devices ────────
@@ -654,7 +657,7 @@ notes = [
     " in the IBC corridor. See panel-layout / pinhole-panel detail.",
     "4. Ext. power panel (dashed) is a penetration box on the EXTERIOR face — no interior conflict.",
     f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{fmt_mm(SHELF_DEPTH)} into the near walkway zone.",
-    "6. Shelf hanger rods pass through cable trunking zone — requires grommets/slots in trunking lid.",
+    f"6. Cable trunk screwed to the near top side rail's inner face (rail underside Z{TOP_RAIL_Z0}, assumed — measure); every wall/roof clip sits on a CD-welded stud, no hole through the sheet.",
     f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
     f" left boundary (X={round(cone_left(BA_D))} at the pack face, Yd={BA_D}) by {fmt_mm(round(cone_left(BA_D)) - (BA_X + BA_W))}.",
     f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {fmt_mm(WALKWAY_NEAR_WIDE_W)} widened walkway below.",

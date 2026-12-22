@@ -804,16 +804,16 @@ def draw_sheet2():
            "Pull-cord switches\nD=safelight\nF=white",
            fs=6.5, color="#606080")
 
-    # ── Cable trunking — pinhole wall face, full interior length ──────────────
-    # Runs at Yd=0 on pinhole wall — physically on the wall, outside optical cone
-    TK_Y  = OY + wt + 35
+    # ── Cable trunk — on the near top side rail's inner face, outside the optical cone ──
+    from tbs_constants import CEIL_TRUNK_YD0, CEIL_TRUNK_YD1
+    TK_Y  = OY + wt + (CEIL_TRUNK_YD0 + CEIL_TRUNK_YD1) / 2
     TK_X1 = OX + wt + 25
     TK_X2 = OX + clen - wt - 25
     ax.plot([TK_X1, TK_X2], [TK_Y, TK_Y],
             color=C_PIPE, lw=4.5, solid_capstyle="round", zorder=6)
     TK_LBL_X = (TK_X1 + TK_X2) / 2 + 1400          # below the wall, right of the pinhole callout
     leader(ax, TK_LBL_X, TK_Y, TK_LBL_X, OY - 40,
-           "40×25mm PVC cable trunking — pinhole wall face (Yd=0)\noutside optical cone",
+           f"40×25mm PVC cable trunk — on the near top side rail (Yd{CEIL_TRUNK_YD0:g}–{CEIL_TRUNK_YD1:g})\noutside optical cone",
            fs=7.0, color=C_PIPE, ha="center", va="top")
 
     # ── Circuit runs off the trunk, in their circuit colors, from the 3D model's own route points (plan = X, Yd) ──
@@ -980,8 +980,8 @@ def draw_sheet2():
         f"2. Shadow-free end zones: Left X=0\u2013{fmt_mm(FP_X_L)} (light trap), "
         f"Right X={FP_X_R}\u2013{fmt_mm(C_LEN)} (IBCs only). Evap cooler external via "
         f"{fmt_dia(EVAP_DUCT_D)} duct at X={fmt_mm(EVAP_DUCT_X)}. Amber cone \u2014 keep entirely clear.",
-        "3. Cable trunking (40\u00d725mm PVC) on pinhole wall face (Yd=0) \u2014 outside "
-        "optical cone. Drop conduits (10mm corrugated) to each device.",
+        "3. Cable trunk (40\u00d725mm PVC) on the near top side rail's inner face \u2014 outside "
+        "the optical cone. Drops (10mm corrugated loom) to each device.",
         f"4. Light trap (housed revolving door, {fmt_dia(DRUM_D)} vertical axis) in left end zone \u2014 "
         "integral to cargo-door hinged panel. See Hinged Panel drawings (\u00a712).",
         "5. Circuit F (white LED strips) and Circuit D (safelight) are independently switched "
@@ -1014,6 +1014,99 @@ def draw_sheet2():
 #   Equipment mounted on the wall face is drawn at actual X and Z positions.
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _ceiling_fixing_details(ax, x0, ztop, width, zbot):
+    """Sheet 3 insets — DETAIL A: section through the pinhole-wall ceiling corner at the EP riser (the trunk on the near top
+    side rail, the riser cables stepping under the rail into it, a pull-switch box and the filter heads beyond); DETAIL B: a
+    cable P-clip on a CD-welded stud on the wall's inner flat. mm throughout, to scale."""
+    import generate_electrical_model as em
+    from tbs_constants import (TOP_RAIL_Z0, TOP_RAIL_NEAR_YD0, TOP_RAIL_NEAR_YD1, CONTAINER_TOP_RAIL_T, CONTAINER_ROOF_SHEET_T,
+                               CONTAINER_WALL_SHEET_T, CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1,
+                               CEIL_TRUNK_SCREW_Z, CEIL_TRUNK_SCREW_SP, IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H,
+                               EP_RISER_D, EP_RISER_Z1, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T,
+                               CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H,
+                               PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_FILTER_RAIL_CLR, BB_OD, PULL_SW_X, C_HGT)
+    fs, steel, pvc, ghost = 5.4, "#C8C8CE", "#9AA3AD", (0, (3, 2))
+    roof = C_HGT
+    # ── DETAIL A ──
+    wa = width * 0.42
+    axa = ax.inset_axes([x0, zbot, wa, ztop - zbot], transform=ax.transData)
+    axa.set_aspect("equal"); axa.axis("off")
+    ylo, yhi = TOP_RAIL_NEAR_YD0 - 30, PULL_SW_YD + 20 + MSW_BOX_EAR_SPAN / 2 + 40
+    zlo, zhi = EP_RISER_Z1 - 40, roof + 30
+    axa.set_xlim(ylo, yhi); axa.set_ylim(zlo, zhi)
+    rt, wt_, st = CONTAINER_TOP_RAIL_T, CONTAINER_WALL_SHEET_T, CONTAINER_ROOF_SHEET_T
+    axa.add_patch(mpatches.Rectangle((-wt_, zlo), wt_, TOP_RAIL_Z0 - zlo, fc=steel, ec=C_OUT, lw=0.8))           # wall inner flat
+    axa.plot([TOP_RAIL_NEAR_YD0, TOP_RAIL_NEAR_YD0], [zlo, TOP_RAIL_Z0], color=C_DIM, lw=0.6, ls=ghost)          # crest line beyond
+    axa.add_patch(mpatches.Rectangle((TOP_RAIL_NEAR_YD0, TOP_RAIL_Z0), TOP_RAIL_NEAR_YD1 - TOP_RAIL_NEAR_YD0, roof - TOP_RAIL_Z0,
+                                     fc=steel, ec=C_OUT, lw=1.0, hatch="////"))
+    axa.add_patch(mpatches.Rectangle((TOP_RAIL_NEAR_YD0 + rt, TOP_RAIL_Z0 + rt), TOP_RAIL_NEAR_YD1 - TOP_RAIL_NEAR_YD0 - 2 * rt,
+                                     roof - TOP_RAIL_Z0 - 2 * rt, fc="white", ec=C_OUT, lw=0.6))
+    axa.add_patch(mpatches.Rectangle((TOP_RAIL_NEAR_YD0, roof), yhi - TOP_RAIL_NEAR_YD0, st, fc=steel, ec=C_OUT, lw=0.8))   # roof sheet
+    axa.add_patch(mpatches.Rectangle((CEIL_TRUNK_YD0, CEIL_TRUNK_Z0), CEIL_TRUNK_YD1 - CEIL_TRUNK_YD0, CEIL_TRUNK_Z1 - CEIL_TRUNK_Z0,
+                                     fc="#E4E8EC", ec=C_OUT, lw=1.0))
+    sh = CEIL_TRUNK_YD0 + 1.5
+    axa.plot([sh - IBC_BC_SCREW_L, sh], [CEIL_TRUNK_SCREW_Z] * 2, color=C_OUT, lw=1.6, solid_capstyle="butt")
+    axa.add_patch(mpatches.Rectangle((sh, CEIL_TRUNK_SCREW_Z - IBC_BC_SCREW_HEAD_D / 2), IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_HEAD_D,
+                                     fc=C_OUT, ec=C_OUT))
+    axa.add_patch(mpatches.Rectangle((0, zlo), EP_RISER_D, EP_RISER_Z1 - zlo, fc="#E4E8EC", ec=C_OUT, lw=1.0))   # wall riser top
+    for c in ("C1", "F", "B", "D", "A"):
+        q = em.riser_top(c, zlo)
+        axa.plot([p[1] for p in q], [p[2] for p in q], color=em.CCT[c][0], lw=1.4, solid_joinstyle="round", zorder=4)
+    for c, ty in em.CCT_TRUNK_YD.items():
+        axa.add_patch(mpatches.Circle((ty, em.TRUNK_Z), em.CCT_WIRE_R, fc=em.CCT[c][0], ec=C_OUT, lw=0.3, zorder=5))
+    cy = PULL_SW_YD + 20                                                                         # a pull-switch box, beyond
+    axa.add_patch(mpatches.Rectangle((cy - MSW_BOX_H / 2, roof - MSW_BOX_D), MSW_BOX_H, MSW_BOX_D, fc="none", ec=C_OUT, lw=0.8, ls=ghost))
+    axa.add_patch(mpatches.Rectangle((cy - MSW_BOX_EAR_SPAN / 2, roof - MSW_BOX_EAR_T), MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, fc="none",
+                                     ec=C_OUT, lw=0.8, ls=ghost))
+    for sgn in (-1, 1):
+        sy = cy + sgn * (MSW_BOX_H + MSW_BOX_EAR_SPAN) / 4
+        axa.plot([sy, sy], [roof, roof - CD_STUD_M4_L], color=C_OUT, lw=CD_STUD_M4_D / 3)
+    fy0 = PWP_FILTER_YD - BB_OD / 2                                                              # the filter heads, beyond
+    axa.plot([fy0, fy0, yhi], [zlo, PWP_FILTER_TOP_Z, PWP_FILTER_TOP_Z], color=C_DIM, lw=0.8, ls=ghost)
+    draw_dim_v(axa, ylo + 8, TOP_RAIL_Z0, roof, fmt_mm(roof - TOP_RAIL_Z0), fs=fs)
+    draw_dim_v(axa, CEIL_TRUNK_YD1 + 6, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, fmt_mm(CEIL_TRUNK_Z1 - CEIL_TRUNK_Z0), fs=fs, right=True)
+    draw_dim_h(axa, CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, roof + st + 8, fmt_mm(CEIL_TRUNK_YD1 - CEIL_TRUNK_YD0), fs=fs, above=True)
+    fdx = CEIL_TRUNK_YD1 + 20
+    axa.plot([TOP_RAIL_NEAR_YD1, fdx + 4], [TOP_RAIL_Z0] * 2, color=C_DIM, lw=0.5, ls=(0, (1, 2)))
+    draw_dim_v(axa, fdx, PWP_FILTER_TOP_Z, TOP_RAIL_Z0, fmt_mm(PWP_FILTER_RAIL_CLR), fs=fs, right=True)
+    tx, lz = yhi + 6, [zhi - 8 - k * (zhi - zlo - 24) / 4 for k in range(5)]
+    for tip, ty_, txt in (((TOP_RAIL_NEAR_YD0 + rt, roof - rt), lz[0], "NEAR TOP SIDE RAIL 60×60×3 RHS (assumed — measure)"),
+                          ((CEIL_TRUNK_YD1, CEIL_TRUNK_Z1 - 6), lz[1],
+                           f"40×25 PVC TRUNK, base on the rail face — #12 410 SS drilling screw\nthrough the base into the rail, ~{CEIL_TRUNK_SCREW_SP}mm apart; no saddle straps"),
+                          ((EP_RISER_D, EP_RISER_Z1 - 10), lz[4],
+                           f"WALL RISER stops {fmt_mm(TOP_RAIL_Z0 - EP_RISER_Z1)} under the rail; each circuit\nsteps forward under the rail at its own Z into the trunk"),
+                          ((cy + MSW_BOX_H / 2, roof - MSW_BOX_D / 2), lz[2],
+                           f"PULL-SWITCH BOX (X{PULL_SW_X[0]}–{PULL_SW_X[1] + MSW_BOX_H}, beyond) on 2 CD-welded\nM4 studs on a roof flat, washer + nut under each ear"),
+                          ((yhi - 4, PWP_FILTER_TOP_Z), lz[3],
+                           f"FILTER HEADS (X3300–3976, beyond): top Z{fmt_mm(PWP_FILTER_TOP_Z)},\n{fmt_mm(PWP_FILTER_RAIL_CLR)} under the rail")):
+        leader(axa, *tip, tx, ty_, txt, fs=fs, color=C_OUT)
+    axa.text(ylo, zhi + 4, f"DETAIL A — CEILING CORNER, SECTION AT THE EP RISER (X{em.EP_RISER_X}), to scale",
+             ha="left", va="bottom", fontsize=6.6, fontweight="bold", color=C_OUT)
+    # ── DETAIL B ──
+    wb = width * 0.2
+    axb = ax.inset_axes([x0 + width - wb * 1.7, zbot + (ztop - zbot) * 0.3, wb, (ztop - zbot) * 0.62], transform=ax.transData)
+    axb.set_aspect("equal"); axb.axis("off")
+    r = em.CCT_WIRE_R
+    loop_r, band_t, pad = r + 3, 1.0, 10
+    zc, zs = 0.0, r + loop_r + CD_NUT_M5_FLANGE_D / 2
+    zb0, zb1 = zc - loop_r - pad, zs + CD_NUT_M5_FLANGE_D + pad
+    axb.set_xlim(-wt_ - pad, CD_STUD_M5_L + pad); axb.set_ylim(zb0, zb1)
+    axb.add_patch(mpatches.Rectangle((-wt_, zb0), wt_, zb1 - zb0, fc=steel, ec=C_OUT, lw=0.8))
+    axb.add_patch(mpatches.Rectangle((0, zs - CD_STUD_M5_D / 2), CD_STUD_M5_L, CD_STUD_M5_D, fc=steel, ec=C_OUT, lw=0.8))
+    axb.add_patch(mpatches.Rectangle((0, zc), band_t, zs + CD_NUT_M5_FLANGE_D / 2 - zc, fc="#55575E", ec=C_OUT, lw=0.5))
+    axb.add_patch(mpatches.Rectangle((band_t, zs - CD_NUT_M5_FLANGE_D / 2), CD_NUT_M5_H, CD_NUT_M5_FLANGE_D, fc=C_OUT, ec=C_OUT))
+    axb.add_patch(mpatches.Circle((em.CCT_WALL_YD, zc), loop_r, fc="#3A3A3A", ec=C_OUT, lw=0.5))
+    axb.add_patch(mpatches.Circle((em.CCT_WALL_YD, zc), r, fc=em.CCT["B"][0], ec=C_OUT, lw=0.4))
+    tx = CD_STUD_M5_L + 3
+    for tip, ty_, txt in (((CD_STUD_M5_L, zs), zs + 6, "M5×16 CD weld stud, ISO 13918 PT,\non the inner flat — no hole"),
+                          ((band_t + CD_NUT_M5_H, zs - 3), zs - 3, "M5 serrated flange nut, zinc"),
+                          ((em.CCT_WALL_YD + loop_r, zc), zc - 4, "cushioned (EPDM) P-clip\nround the cable / loom"),
+                          ((-wt_, zc - loop_r - 6), zc - loop_r - 8, f"wall sheet {fmt_mm(wt_)} (roof {fmt_mm(st)}: stud hangs)")):
+        leader(axb, *tip, tx, ty_, txt, fs=fs, color=C_OUT)
+    axb.text(-wt_ - pad, zb1, "DETAIL B — CABLE P-CLIP ON A\nCD-WELDED STUD (enlarged)", ha="left", va="bottom",
+             fontsize=6.6, fontweight="bold", color=C_OUT)
+
+
 def draw_sheet3():
     from tbs_constants import (
         C_LEN as TBS_C_LEN, C_HGT as TBS_C_HGT,
@@ -1043,7 +1136,7 @@ def draw_sheet3():
         return C_LEN - x_mm
 
     PAD_X_L = 800
-    PAD_X_R = 2900
+    PAD_X_R = 4600
     PAD_Z_BOT = 600
     PAD_Z_TOP = 950
     X_LO = OX - PAD_X_L
@@ -1052,7 +1145,7 @@ def draw_sheet3():
     Z_HI = OY + whgt + PAD_Z_TOP
     FIG_CX = (X_LO + X_HI) / 2
 
-    FW, FH = 24.0, 10.0
+    FW, FH = 28.0, 10.0
     fig, ax = plt.subplots(figsize=(FW, FH), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
@@ -1127,16 +1220,18 @@ def draw_sheet3():
             ha="center", va="center", fontsize=5.5, color="#606060",
             style="italic", zorder=4)
 
-    # ── Cable trunking — horizontal at ceiling corner ─────────────────────────
-    TK_H_MM = 25    # trunking height (mm)
-    TK_W_MM = 40    # trunking depth (mm) — shown as height on elevation
-    TK_Z = C_HGT - TK_H_MM   # bottom of trunking (Z=2363mm)
+    # ── Near top side rail + the cable trunk on its inner face ────────────────
+    from tbs_constants import TOP_RAIL_Z0, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1
+    TK_H_MM = CEIL_TRUNK_Z1 - CEIL_TRUNK_Z0   # the 40mm face of the 40×25 trunk, on the rail
+    TK_Z = CEIL_TRUNK_Z0
     tk_y = (TK_Z)
     tk_h = TK_H_MM
+    ax.add_patch(mpatches.Rectangle((OX, TOP_RAIL_Z0), wlen, C_HGT - TOP_RAIL_Z0,
+                 fc="#D8D8DC", ec=C_OUT, lw=0.6, hatch="////", zorder=5.5))
     ax.add_patch(mpatches.Rectangle((OX + 8, tk_y), wlen - 16, tk_h,
                  fc=C_PIPE, ec=C_OUT, lw=1.2, zorder=6, alpha=0.85))
     ax.text(OX + wlen / 2, tk_y + tk_h / 2,
-            "40×25mm PVC CABLE TRUNKING — FULL LENGTH",
+            "40×25mm PVC CABLE TRUNK — SCREWED TO THE TOP SIDE RAIL'S INNER FACE",
             ha="center", va="center", fontsize=6.0, fontweight="bold",
             color="white", zorder=7)
 
@@ -1392,8 +1487,8 @@ def draw_sheet3():
                f"{fmt_mm(PH_H)}", fs=6.5, right=True)
 
     # Trunking height callout
-    draw_dim_v(ax, OX - 200, (TK_Z), OY + whgt,
-               f"Trunking\n{fmt_mm(TK_H_MM)}", fs=6.0)
+    draw_dim_v(ax, OX - 200, TOP_RAIL_Z0, OY + whgt,
+               f"Top side rail\n{fmt_mm(C_HGT - TOP_RAIL_Z0)}", fs=6.0)
 
     # Pull switch cord length
     ps_dim_x = wx(PS_X_MM)  # mirrored offset
@@ -1420,7 +1515,7 @@ def draw_sheet3():
     ax.plot([KX, KX + 2400], [KY + 20, KY + 20], color=C_OUT, lw=1.0)
 
     key_items = [
-        (C_PIPE,    "CABLE TRUNKING",    "40×25mm PVC  |  Ceiling corner rail  |  Full length"),
+        (C_PIPE,    "CABLE TRUNKING",    f"40×25mm PVC  |  On the near top side rail  |  Z={fmt_mm(CEIL_TRUNK_Z0)}–{fmt_mm(CEIL_TRUNK_Z1)}  |  Detail A"),
         (C_ELEC,    "ELECTRICAL PANEL",  f"EP  |  X={EP_X}–{EP_X+EP_W}  |  Z={EP_H_LO}–{fmt_mm(EP_H_HI)}"),
         (C_BATT,    "BATTERY BANK",      f"BAT  |  X={BA_X}–{BA_X+BA_W}  |  Z={BA_H_LO}–{fmt_mm(BA_STACK_TOP)} (2 stacked)"),
         ("#F5C8A0", "WATER PUMPS",   f"Cct C1/C2  |  P-01/02/03/05 corridor (C1, Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_NEAR + CORRIDOR_W}) + P-04 tray drain (C2, filter skid)"),
@@ -1445,7 +1540,7 @@ def draw_sheet3():
         "DRAWING NOTES:",
         "1. Elevation looking toward pinhole wall (Yd=0) from inside the container. EP and battery wall-mounted; corridor pumps (P-01/02/03/05+ACC) "
         f"in the IBC corridor (Yd={CORRIDOR_YD_NEAR}), P-04 + the 3-stage filters on the pinhole wall; evap cooler external via duct.",
-        f"2. Cable trunking runs horizontally at the ceiling corner rail (Z\u2248{fmt_mm(TK_Z)}). Drop conduits (10mm corrugated, shown dashed) descend to each device.",
+        f"2. Cable trunk on the near top side rail (Z={fmt_mm(CEIL_TRUNK_Z0)}–{fmt_mm(CEIL_TRUNK_Z1)}, Detail A); drops in 10mm loom; wall/roof clips on CD studs (Detail B).",
         f"3. Pull-cord switches at ceiling height, cords hang to ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF (clear above the deployed shelf). D=safelight (red), F=white light.",
         f"4. LED strips (Circuit F) are ceiling-mounted — {WL_TRAY_N} over the processing tray + {WL_CORR_N} along the IBC/plumbing corridor. Connected to Circuit F via trunking. Non-operational only.",
     ]
@@ -1453,6 +1548,8 @@ def draw_sheet3():
     notes_y_top = key_bottom - 120
     draw_notes(ax, notes, -500, KY + 100, spacing=60,
                fs=7, wrap=150, width=3400, font={"fontfamily": "monospace"})
+
+    _ceiling_fixing_details(ax, KX, KY - 100 - len(key_items) * 220 - 40, X_HI - KX, Z_LO + 80)
 
     # ── Title block ───────────────────────────────────────────────────────────
     title_block(ax, "SHEET 3 OF 9",

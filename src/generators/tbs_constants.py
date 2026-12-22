@@ -704,6 +704,8 @@ CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL_T = 60, 3
 CONTAINER_ROOF_CORR_DEPTH, CONTAINER_ROOF_SHEET_T = 20, 2
 TOP_RAIL_YD0 = C_WID + CONTAINER_CORRUGATION_DEPTH - CONTAINER_TOP_RAIL   # 2332 — far rail inner face (stands 30mm inboard of the wall flats)
 TOP_RAIL_Z0  = C_HGT - CONTAINER_TOP_RAIL                                 # 2328 — rail underside
+TOP_RAIL_NEAR_YD1 = C_WID - TOP_RAIL_YD0                                  # 30 — near (pinhole-wall) rail inner face, the mirror of the far rail
+TOP_RAIL_NEAR_YD0 = TOP_RAIL_NEAR_YD1 - CONTAINER_TOP_RAIL                # -30 — near rail outer face (flush with the wall crests)
 # Side-wall corrugation profile (ISO 20ft trapezoid, as electrical Sheet 9 draws it): outer crest flat · web (plan run) ·
 # valley (the inner flat a wall bolt passes, its crush sleeve filling the hollow outside it). CONFIRM ON THE REAL WALL.
 CONTAINER_CORR_CREST, CONTAINER_CORR_WEB, CONTAINER_CORR_VALLEY = 72, 68, 70
@@ -1399,6 +1401,18 @@ IP65_ENCL_YD = 12                # back face off the wall (on the EP plywood)
 EP_RISER_X = EP_X + 205                                  # vertical trunk centerline X (right of fuse F, left of the Cct E AC riser)
 EP_RISER_W, EP_RISER_D = 25, 40                          # trunk X width × Yd depth (the ceiling trunk's 40×25 section)
 EP_RISER_JOG_Z = IP65_ENCL_Z0 + IP65_ENCL_H + 7          # cables cross the box top at this Z, back to the wall
+EP_RISER_Z1 = TOP_RAIL_Z0 - 40                           # 2288 — riser top, under the near top side rail: the cables leave its open top and bend forward under the rail into the ceiling trunk
+# Ceiling cable trunk (40×25 PVC) on the NEAR top side rail's inner face: base against the rail (Yd30), 25 deep, 40 tall,
+# fixed through its base into the closed tube with #12 drilling screws (no hole in the wall or roof sheet). It sits 5mm
+# under the roof and 5mm over the film-plane top depth rails it crosses (TR U-rail top, FP_RAIL_ZC_TOP + FP_RAIL_WEB/2).
+CEIL_TRUNK_YD0 = TOP_RAIL_NEAR_YD1                       # 30 — trunk base on the rail face
+CEIL_TRUNK_YD1 = CEIL_TRUNK_YD0 + EP_RISER_W             # 55 — trunk lid (room) face
+CEIL_TRUNK_Z1  = C_HGT - 5                               # 2383 — trunk top, 5mm under the roof
+CEIL_TRUNK_Z0  = CEIL_TRUNK_Z1 - EP_RISER_D              # 2343 — trunk bottom
+CEIL_TRUNK_SCREW_SP = 500                                # trunk-to-rail screw pitch (mm)
+CEIL_TRUNK_SCREW_Z = TOP_RAIL_Z0 + CONTAINER_TOP_RAIL / 2   # 2358 — screw line, mid-height of the rail face
+assert TOP_RAIL_Z0 <= CEIL_TRUNK_Z0 and CEIL_TRUNK_Z0 <= CEIL_TRUNK_SCREW_Z <= CEIL_TRUNK_Z1 <= C_HGT
+assert CEIL_TRUNK_Z0 - (FP_RAIL_ZC_TOP + FP_RAIL_WEB / 2) >= 5    # clear of the TR top depth rail it crosses
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
 MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
 CABLE_8AWG_R = 0.22 * 25.4 / 2   # 2.79 — 8 AWG battery wire radius: McMaster 6948K891 / 6948K892, 0.22in OD (Cct-E inverter feed)
@@ -1514,10 +1528,10 @@ PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the s
 PULL_SW_X  = (1150, 1205)  # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
                            # between the cooler-inlet take-off (X≤1140) and the power panel (X≥1250), clear of the 56° transport swing
                            # (which passes within ~60–80mm of the wall at the ceiling left of X~900 — check_swing_sweep.py)
-PULL_SW_YD = 65           # cord Yd − 20: each switch box is centered on its cord, ears along Yd clear of the ceiling trunk (Yd ≤ 40)
+PULL_SW_YD = 95           # cord Yd − 20: each switch box is centered on its cord, ears along Yd, the inner ear 18mm clear of the ceiling trunk lid (CEIL_TRUNK_YD1)
 # D + F lighting are RELAY-switched: each pull switch (McMaster 6969N11) only carries a relay coil (~0.155A), the relay
 # carries the circuit. Each switch sits in its own McMaster 6515N11 box (the master switch's enclosure, MSW_BOX_*)
-# screwed to the ceiling, cover down, the chain through a hole drilled in the cover. The 2 relays (McMaster 9672K112,
+# on 2 CD-welded M4 studs on a roof flat (one per ear), cover down, the chain through a hole drilled in the cover. The 2 relays (McMaster 9672K112,
 # 40A SPST-NO, tab mount, on 8228K14 wire-lead sockets — eng-specs/) stand on the floor of the EP IP65 enclosure.
 CORD_GRIP_D, CORD_GRIP_L = 19, 21.1                     # McMaster 69915K47 PG-7 cord grip: hex across corners · length proud of the wall (eng-specs/)
 RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H = 77, 36, 49      # 2× 9672K112 in 8228K14 sockets side by side (socket 1.41×1.30in, relay+socket ~1.93in tall)
@@ -1541,6 +1555,15 @@ MSW_DX = CCTE_DISC_DX - EP_SW_PITCH                    # 4 — master pump switc
 MSW_BOX_W, MSW_BOX_H, MSW_BOX_D = 50, 52, 35         # body width (X) × height (Z) × depth off the fascia (Yd)
 MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T = 83, 6              # ear-to-ear (Z) · ear plate thickness at the back (scaled from the 6515N11 side view)
 MSW_BOX_ZC = EP_DISC_Z                               # master pump switch center Z — on the switch row
+# Capacitor-discharge (CD) weld studs: every cable P-clip and pull-switch box on the bare wall or roof sheet sits on a stud
+# welded to an inner flat (no hole through the sheet — light + water tight). ISO 13918 type PT, copper-flashed mild steel.
+CD_STUD_M5_D, CD_STUD_M5_L = 5, 16                   # P-clip stud: clip tab (~1mm) + M5 serrated flange nut (5mm) + 4mm proud
+CD_NUT_M5_FLANGE_D, CD_NUT_M5_H = 11.8, 5            # M5 serrated flange nut (ISO 4161): flange Ø × height
+assert CD_STUD_M5_L >= 1.5 + CD_NUT_M5_H + 4         # through the trunk base (1.5mm PVC) or a clip tab, nut on, 4mm to spare
+CD_STUD_M4_D, CD_STUD_M4_L = 4, 12                   # pull-switch box stud: the 6mm ear + washer + nut, 2mm proud
+CD_STUD_M4_WASHER_D, CD_STUD_M4_WASHER_T = 9, 0.8    # M4 flat washer (ISO 7089)
+CD_STUD_M4_NUT_AF, CD_STUD_M4_NUT_H = 7, 3.2         # M4 hex nut (ISO 4032)
+assert MSW_BOX_EAR_T + CD_STUD_M4_WASHER_T + CD_STUD_M4_NUT_H < CD_STUD_M4_L
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]
@@ -1556,8 +1579,8 @@ TAP_WALL_T     = 3       # branch pipe wall thickness (mm) — reserved (spec; n
 # Big Blue 4.5"×10" housings (physical dimensions — 3× separate units)
 BB_OD          = 184     # housing outer diameter (mm) — real Big Blue 4.5x20 housing is Ø7.25"=184 (diameter is the same 10"↔20"; only length changes)
 BB_H           = 594     # housing total height (mm) — head + sump bowl (4.5×20 Big Blue = 23⅜"; per component-dimension-audit); was 340 for the 10" housing.
-#   Heads are pinned near the ceiling (Z2340), so the extra length hangs DOWN — the sump bottom drops to ~Z1746
-#   (~1,616mm walkway headroom, shoulder height for the 1.75m operator). Doubles filter media / interval; revert to 340 if the head clearance becomes an operational issue.
+#   Heads are pinned under the near top side rail (Z2320), so the extra length hangs DOWN — the sump bottom drops to ~Z1726
+#   (~1,596mm walkway headroom, shoulder height for the 1.75m operator). Doubles filter media / interval; revert to 340 if the head clearance becomes an operational issue.
 
 # ── Pinhole Wall Plumbing Panel — wet-end filter loop positions (SINGLE SOURCE) ──────────────
 # The pinhole-wall-mount refactor put the filter loop on the PINHOLE WALL (Yd≈0 side): the 3-stage
@@ -1571,14 +1594,15 @@ PWP_FILTER_X1     = 3300                        # F-01 center X (mm)
 PWP_FILTER_PITCH  = 338                         # F-01 -> F-02 -> F-03 center-to-center X spacing
 PWP_FILTER_X2     = PWP_FILTER_X1 + PWP_FILTER_PITCH        # = 3638
 PWP_FILTER_X3     = PWP_FILTER_X1 + 2 * PWP_FILTER_PITCH    # = 3976
-PWP_FILTER_TOP_Z  = C_HGT - 48                  # = 2340 — filter head top (pinned just under the ceiling)
-PWP_FILTER_BOT_Z  = PWP_FILTER_TOP_Z - BB_H     # = 1746 — filter sump bottom
-PWP_FILTER_HEAD_Z = PWP_FILTER_TOP_Z - 78       # = 2262 — head/sump split (cap height 78)
-PWP_FILTER_CAP_Z  = PWP_FILTER_TOP_Z - 39       # = 2301 — in-line port centerline (cap_h/2)
+PWP_FILTER_RAIL_CLR = 8                         # filter head top → near top side rail underside (the heads reach under the rail, Yd12–30)
+PWP_FILTER_TOP_Z  = TOP_RAIL_Z0 - PWP_FILTER_RAIL_CLR      # = 2320 — filter head top, just under the near top side rail
+PWP_FILTER_BOT_Z  = PWP_FILTER_TOP_Z - BB_H     # = 1726 — filter sump bottom
+PWP_FILTER_HEAD_Z = PWP_FILTER_TOP_Z - 78       # = 2242 — head/sump split (cap height 78)
+PWP_FILTER_CAP_Z  = PWP_FILTER_TOP_Z - 39       # = 2281 — in-line port centerline (cap_h/2)
 PWP_FILTER_YD     = BB_OD // 2 + 12             # = 104 — filter center Yd (sump back near the wall)
 PWP_P02_X         = PWP_FILTER_X1 - (BB_OD // 2 + 30) - 120  # = 3058 — P-02's old wall center; NOW the ACC-02 anchor (P-02 relocated to the corridor 2026-08-05)
 PWP_P02_H         = 180                          # P-02 body height (matches cp.PVB_H)
-PWP_P02_Z0        = PWP_FILTER_CAP_Z - (PWP_P02_H - 18)      # reserved — = 2139, P-02's old wall body bottom (P-02 relocated to the corridor 2026-08-05; kept as the vacated-spot reference)
+PWP_P02_Z0        = PWP_FILTER_CAP_Z - (PWP_P02_H - 18)      # reserved — = 2119, P-02's old wall body bottom (P-02 relocated to the corridor 2026-08-05; kept as the vacated-spot reference)
 PWP_SV01_X        = 4250                         # SV-01 pH sample tap X
 PWP_WAIST_Z       = 1000                         # DV-01 reach height (waist); was also SV-01 before the skid reorg
 PWP_SV01_Z        = 1610                          # SV-01 valve-center Z — raised beside F-3 in the 2026-08-04 skid reorg (was PWP_WAIST_Z)
@@ -1587,7 +1611,7 @@ PWP_PANEL_X0      = 2780                          # ply left edge (low X)
 PWP_PANEL_X1      = 4575                          # ply right edge (high X, walkway side)
 PWP_PANEL_Z0      = 200                           # ply bottom edge (Z AFF) — extended DOWN onto the near-walkway cantilever
 #   wall-plate tops (Z200) so the low runs (tray-sump suction Z230, the corridor drops) clip to the ply, not the bare wall
-PWP_PANEL_H       = 2360 - PWP_PANEL_Z0           # 2160 — ply backing height (Z 200→2360 AFF); full face, cut as 2 butt-jointed halves
+PWP_PANEL_H       = TOP_RAIL_Z0 - PWP_PANEL_Z0    # 2128 — ply backing height (Z 200 → the near top side rail underside); full face, cut as 2 butt-jointed halves
 PWP_PANEL_NOTCH_BR = (10, 120)                    # (W, H) bottom-right corner notch — clears the film-plane right-rail end flange (X4569+, Z227–313)
 PWP_PANEL_NOTCH_TR = (30, 235)                    # (W, H) top-right corner notch — clears the right-rail saddle back-plate (X4549+, Z2132+)
 PWP_SROW_Z0       = 1150                          # skid-row base Z (P-04·SV-02·DV-02 under the filters)

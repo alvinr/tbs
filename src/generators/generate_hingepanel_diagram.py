@@ -2508,7 +2508,7 @@ def sheet12():
     _leader(ax, *B(HP_TOP_RAIL_D / 2, PANEL_Z_TOP - BRACE_RHS / 2), lx, 58, f"leaf top rail (2×1 RHS on edge)\npanel top Z{fmt_num(PANEL_Z_TOP)}", color=C_OUT, fs=6)
     _leader(ax, *B(DOOR_FRAME_X0 + FD / 3, Z0B + 12), lx, 28, "stile beyond, top end capped", color=C_DIM, fs=6)
     ax.text(B(xcut, 0)[0] + 3, B(0, C_HGT)[1] - 14, "container DOOR\nHEADER (assumed)", ha="left", va="top", fontsize=5.6, color=C_OUT, zorder=9, bbox=tbs_drawing.LBL_BG, **FONT)
-    ax.text(Cx + 96, -24, f"The header must stop at least {math.ceil(-xh)}mm outboard of the panel plane (X0): MEASURE. Bed the plate in black sealant.\n"
+    ax.text(Cx + 96, -24, f"The header must stop at least {math.ceil(-xh)}mm outboard of the panel plane (X0): MEASURE. Bed the plate in Sikaflex-1a.\n"
             f"The plate clears the drum cage top (Z{fmt_num(LT_CAGE_TOP)}) by {fmt_mm(zp0 - LT_CAGE_TOP)}; the bottom edge seals on the pull-out apron (Sheet 16).",
             ha="center", fontsize=6, color=C_DIM, **FONT)
 
@@ -3848,7 +3848,7 @@ def sheet19():
         f"2. One weldment, {fmt_mm(HP_FRAME_WELD)} fillets all round. The plate stands on the stile tops with its room face flush with theirs (the seal plane). Cap the rest of "
         "each open stile end with box-plate offcut; every weld CONTINUOUS (light-tight). Diagonals equal within 2mm. Matte black finish.",
         f"3. Plate: {HEADER_PLATE_BOLT_N}× {fmt_dia(LT_FRAME_ANCHOR_D + 1)} at Z{zb}, M10×{LT_FRAME_ANCHOR_L} (91280A642) + washer, heads in the room, into M10 rivet nuts in the header's "
-        f"inside face. The header must stop at least {math.ceil(-DOOR_HEADER_X_MAX)}mm outboard of the panel plane (X0). Bed the plate and its ends in black sealant.",
+        f"inside face. The header must stop at least {math.ceil(-DOOR_HEADER_X_MAX)}mm outboard of the panel plane (X0). Bed the plate and its ends in Sikaflex-1a (black polyurethane; paints over).",
         f"4. Threshold: {len(DOOR_SILL_SCREW_YDS)}× Ø7 through both walls on the 1in side's centerline, #14 × 3½in self-drilling screws (90822A536) down into the door sill. They hold the foot of both stiles.",
         f"5. Box bolts, both stiles: {len(HP_BOX_BOLT_ZS)}× {fmt_dia(HP_BOX_BOLT_D + 1)} through both walls on the face centerline at Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)}: "
         f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} (91280A550) + zinc washer (91166A270), Ø{HP_BOX_SLEEVE_OD} × {fmt_mm(HP_BOX_SLEEVE_L)} 18-8 spacer (92871A844), weld nut (93975A740) in the box.",

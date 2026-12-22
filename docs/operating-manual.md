@@ -755,7 +755,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Every 6 months | Inspect the front lash-ring and end-wall D-ring welds for cracking; check the 4 end-wall D-ring plates' through-bolts are tight (~90 N·m) and their exterior sealant intact; load-test straps |
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |
 | Annually | Inspect frame welds (all joints) for fatigue cracking |
-| Annually | Touch up paint on frame where chipped or rusted |
+| Annually | Touch up the frame's powder coat where chipped or rusted (7776830 flat-black aerosol) |
 | Every 6 months | Inspect the friction pads (3 under each tote pallet runner) for tears, or pads crept out from under the runner |
 | Annually | Check the 2 self-drilling screws in each front-bar cleat are seated and tight |
 | Annually | Inspect the wall-hanger bolts and the upright floor-anchor bolts for loosening; re-torque to the [IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication) schedule |

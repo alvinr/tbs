@@ -26,8 +26,8 @@ the left-cantilever foot-X0 missed-cascade fix; all 6 affected models re-sent/sa
 (2) **Assembly / weld-sequence** notes — DONE 2026-08-16 (report §3.7: 4-phase shop-weld → bolt-on → install →
 load, with balanced-weld distortion control). (3) **Rendered load-case sheet** — DONE 2026-08-16
 (`ibc-frame-load-case.png` via `ibc_frame_load.py --png`: load-path elevation + EN 12195-1 method + the full
-demand/capacity/SF matrix; embedded in report §3.4). (4) **Coating / surface-finish spec** — deferred to the
-fab/quoting stage. **The IBC-frame blueprint is otherwise complete — ready to publish.**
+demand/capacity/SF matrix; embedded in report §3.4). (4) **Coating / surface-finish spec** — DECIDED 2026-12-21:
+one powder-coat batch with the walkway steel and the film saddles; paint fallback if it does not fit the oven (report §3.8). **The IBC-frame blueprint is otherwise complete — ready to publish.**
 
 ## Phase A outcome (R5 — approved 2026-08-14)
 

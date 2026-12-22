@@ -984,7 +984,7 @@ def sheet2():
         "8. Right walkway: CANTILEVER RECTANGLE off the IBC frame + combined corner plates. See Sheet 3.",
         "9. Left walkway: LIFT-OUT GRATE on 5 fixed floor-leg cantilever brackets. See Sheets 5/6.",
         f"10. Drilled plate face + bolt pattern: Sheet 11.",
-        "11. Finish: wire-brush, then Rust-Oleum Stops Rust primer + enamel on all walkway steel after welding (as the IBC frame).",
+        "11. Finish: powder coat, flat black, after welding + drilling (one batch with the IBC frame; mask threads + rivet-nut holes). Exterior plates + floor sub-plates: Clean Metal Primer + flat-black enamel.",
         "12. Seal every exterior wall-bolt hole + head with polyurethane sealant.",
     ]
     draw_notes(ax, notes, notes_x, notes_top, spacing=(5), fs=6, width=(130), font=FONT)

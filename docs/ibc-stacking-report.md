@@ -290,11 +290,11 @@ with no welding on-site.** Build in four phases:
    undersides stay coplanar to A (the frame's seat). Then add the smaller weldments — the bar-end cleats (W3),
    the weld-on lash-ring bases (W4), the ribbon cross-beams (W6) and the rear-panel brackets (W7).
 4. **Grind the zinc back at every weld zone** (galvanized/primed stock burns dirty), welds per §3.5 (E70xx).
-5. **Post-weld: re-check the §3.7 tolerances**, then coat — wire-brush, Rust-Oleum Stops Rust primer + enamel (the walkway steel takes the same finish).
+5. **Post-weld: re-check the §3.7 tolerances**, drill every hole, then coat: one powder-coat batch, flat black, with the walkway steel and the film-plane wall saddles (build the frame as bolt-up subassemblies that fit the coater's oven; mask the tapped threads and faying faces). If it will not fit the oven, prime with Rust-Oleum Stops Rust Clean Metal Primer and topcoat with 7776502 flat-black enamel, as the hinged panel.
 
 **Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** Screw the pipe-run L-brackets to the posts
 (SP2), then hang the side boards (SP1). Screw the spacer blocks to the rear panel on the bench (RP3), screw the panel to its welded brackets (RP1), then the shirt to the blocks (RP3). Because
-the SP2 screws are thread-cutting screws into a drilled post wall, those brackets can be located, adjusted, or replaced on the painted
+the SP2 screws are thread-cutting screws into a drilled post wall, those brackets can be located, adjusted, or replaced on the coated
 frame without touching a welder.
 
 **Phase 3 — Install + anchor in the container.** Survey the floor cross-member stations (§3.6), lay the floor-anchor
@@ -471,15 +471,15 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,506<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,098<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$2,807<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$3,399<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,106<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,698<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$3,407<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$3,999<!-- END costing:ibc-total-high -->** |
 
 ---
 
 ## 10. Maintenance Schedule
 
-The frame is a painted, shop-welded box whose field joints are all bolted or screwed (§3.8), so its upkeep is
+The frame is a powder-coated, shop-welded box whose field joints are all bolted or screwed (§3.8), so its upkeep is
 inspection and re-torque to the §3.5 schedule rather than rework. The wear items are the ratchet
 straps, the friction pads, the tote top-cap gaskets, the tote outlet caps and the camlock gaskets. The inspection schedule and procedures are in
 the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).

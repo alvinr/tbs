@@ -64,6 +64,8 @@ def context():
                          color=draw.C_SHELL, alpha=0.30))
     p.append(draw.ruby_box("Floor", bx, 0, -ov.WALL_T, bw, C_WID, ov.WALL_T,
                          color=draw.C_SHELL, alpha=0.16))
+    import generate_electrical_model as em
+    p.append(em.near_top_rail())                  # the filter heads and the skid ply top pass under it
     # (container ceiling omitted in this view)
     # (depth-reference plane at Yd=VIEW_DEPTH removed 2026-08-15 — it read as a stray blue rectangle in the
     #  plumbing deliverable; it was only a viewing scaffold, not a real part.)
@@ -265,9 +267,9 @@ def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
     fr = ov.BB_OD / 2          # 92
     BB_H, cap_h = ov.BB_H, 78
     f_top = ov.PWP_FILTER_TOP_Z
-    f_bot = f_top - BB_H       # 2000 — the high tier
+    f_bot = f_top - BB_H       # 1726 — the high tier
     fcy = ov.PWP_FILTER_YD     # 104 — filter center Yd (sump back near the wall)
-    cap_z = f_bot + BB_H - cap_h / 2   # 2301 — filter cap port centerline
+    cap_z = f_bot + BB_H - cap_h / 2   # 2281 — filter cap port centerline
     tie = cap_z                # ports are STRAIGHT/horizontal (in-line filter) — no down-elbow
     rp = ov.PUMP_PIPE_OD / 2   # 10.5
     rp1 = cp.PVC40_OD["1"] / 2  # the filter-skid inter-stage (F1 -> F2 -> F3) stays 1in at the Big Blue ports
@@ -574,7 +576,7 @@ def right_walkway():
 
 # ── "Labeled" scene callouts (point-anchored on the kit; instance-anchored on pinhole/elec) ──
 _FILT_FCY = ov.BB_OD / 2 + 12              # 104 — filter / P-02 body center Yd (sump back near the wall)
-_FILT_CZ  = ov.C_HGT - 48 - ov.BB_H / 2    # 2170 — Big-Blue filter body center Z
+_FILT_CZ  = ov.PWP_FILTER_TOP_Z - ov.BB_H / 2    # 2023 — Big-Blue filter body center Z
 # Phase-2 skid row (P-04 · SV-02 · DV-02, under the filters) — single-sourced for skid_row/plumbing/labels
 SROW_YD, SROW_Z0 = 104, ov.PWP_SROW_Z0   # Yd104 = the filter/P-02 wall lane (surface-mounted on the ply, like the other kit)
 SKID_FACE_YD = 18                          # skid-panel ply front face
@@ -757,36 +759,38 @@ def panel_power(include_switch=True, part="all"):
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg if it is in the way
         hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
-    feed = [(fx, fy, fz), (fx, em.C_FEED_YD, fz), (em.C_FEED_X, em.C_FEED_YD, fz),
-            *em.riser_points(em.C_FEED_X, em.C_FEED_YD, TY, em.C_FEED_JZ), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, up through the IP65 box top and the wall riser trunk to the ceiling
-            (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
+    head = [(fx, fy, fz), (fx, em.C_FEED_YD, fz), (em.C_FEED_X, em.C_FEED_YD, fz),
+            *em.riser_points(em.C_FEED_X, em.C_FEED_YD, "C1", em.C_FEED_JZ)]   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, up through the IP65 box top and the wall riser into the ceiling trunk
+    nh = len(head)
+    feed = head + [(pwr_edge_x, TY, TZ),
+            (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # along the trunk to the clear drop lane, +Yd to the block Yd, DROP to under the rail
             (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
     if part == "all":
         p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> corridor dist block)", feed, cr, color=PWR))
     else:
-        mid = ((feed[6][0] + feed[7][0]) / 2, TY, TZ)     # hand off mid-span on the ceiling, not at the corner (no butt corner)
+        mid = ((feed[nh - 1][0] + feed[nh][0]) / 2, TY, TZ)     # hand off mid-span on the ceiling, not at the corner (no butt corner)
         if do_link:
-            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:7] + [mid], cr, color=PWR))
+            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:nh] + [mid], cr, color=PWR))
         if do_corr:
-            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", [mid] + feed[7:], cr, color=PWR))
+            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", [mid] + feed[nh:], cr, color=PWR))
     if part == "all" or do_corr:
         # P-clip supports on the corridor-exposed part of the feed (the Yd-traverse + the drop onto the
         # dist block, out past the ceiling trunk) — mirrors the plumbing pipe-support-clips.
-        p.append(draw.ruby_clip_run("Cct C feed", feed[8:], r=cr))
+        p.append(draw.ruby_clip_run("Cct C feed", feed[nh + 1:], r=cr))
     # ── P-04 (tray-drain pump, relocated to the filter skid) taps the trunk off the master-switch
     #    feed → drops down the pinhole wall (Yd20, behind the skid) → into P-04's body from the wall
     #    side.  (P-02 is now a corridor-column pump — wired off the corridor bus below.) ──
     p4z  = SROW_Z0 + cp.PVB_R                         # P-04 body-center Z on the skid
     p4ty = SROW_YD - 14                               # just behind the surface-mounted P-04 body (wall side; clears the Yd104 skid plumbing in front)
     if do_corr:
-        # Route AROUND the filters: -X to the pinhole-side plywood edge, DROP the edge at the Yd20 wall
-        # lane (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under P-04, then tap
-        # +Yd into P-04's body.  Never passes through a filter or the Yd104 skid-plumbing plane.
-        fy04 = ov.EQPANEL_T + cr                      # on the backing's face (the Yd20 wall lane would sink 2mm into the 18mm ply)
-        _p04br = [(pwr_edge_x, fy04, TZ), (pwr_edge_x, fy04, p4z),
-                  (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
+        # Route AROUND the filters: down out of the ceiling trunk at the pinhole-side plywood edge, back under the top side
+        # rail onto the ply face, DROP the edge (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under
+        # P-04, then tap +Yd into P-04's body.  Never passes through a filter or the Yd104 skid-plumbing plane.
+        fy04 = ov.EQPANEL_T + cr                      # on the backing's face
+        _p04br = [(pwr_edge_x, TY, TZ), (pwr_edge_x, TY, em.WALL_DROP_Z), (pwr_edge_x, fy04, em.WALL_DROP_Z),
+                  (pwr_edge_x, fy04, p4z), (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
-        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), cp.RP), r=cr))
+        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br[2:], avoid=draw.run_boxes(p04_suction_pts(), cp.RP), r=cr))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
         p.append(draw.ruby_box("12V distribution block (Cct C, rear)", *dist_block_box(), color="#3A3A42"))   # on the rear panel's front face, facing the corridor
         # power bus down the back, with SMOOTH elbows turning into the TOP (P-03) and BOTTOM (P-01)
@@ -905,7 +909,7 @@ def skid_plumbing(part="all"):
                         cp.pvc_run("SV-02 -> DV-02", [sv2_out, (dv_in[0], SROW_YD, lz)], rp, color=draw.C_IBC_BROWN)]))
     # ── Leg 3a: DV-02 feed (z+ branch) → F1 IN — the RECYCLE leg into the filter train ──
     fr = ov.BB_OD / 2
-    f1_in = (ov.PWP_FILTER_X1 - (fr + 30), ov.PWP_FILTER_YD, ov.PWP_FILTER_TOP_Z - 39)   # (3178,104,2301) — matches f_in("F1")
+    f1_in = (ov.PWP_FILTER_X1 - (fr + 30), ov.PWP_FILTER_YD, ov.PWP_FILTER_TOP_Z - 39)   # (3178,104,2281) — matches f_in("F1")
     dv_feed = (ov.PWP_FILTER_X3, SROW_YD, lz + cp.DV_REACH)               # DV-02 +Z side port (feed to F1)
     edge_x = 2830        # near the panel's low-X (pinhole) edge
     p.append(cp.pvc_run("DV-02 feed -> F1 (recycle)",
@@ -1039,6 +1043,7 @@ def build():
     # Limited-depth view of the FULL pinhole wall: the wet-end kit + the OTHER wall-mounted
     # equipment (own layer/scene) + a shallow context slice (wall + floor/ceiling out to
     # 300mm past the walkway) + scale figure.  Two scenes: wet end / other equipment.
+    import generate_electrical_model as em
     comps, tags = [], set()
     # (name, tag, builder) — builders whose tag is in MUTE_TAGS build muted at source via draw.muted().
     for name, tag, builder in [("Context", "Context", context),
@@ -1068,6 +1073,7 @@ def build():
                          ("Corridor plumbing", "Corridor Plumbing", lambda: cp.plumbing(sump_on_skid=True)),
                          ("Corridor drains + X-ports", "Corridor Drains", lambda: cp.drains_ports(sump_on_skid=True)),
                          ("Circuit-C power + cabling (both panels)", "Power", lambda: panel_power(include_switch=False)),
+                         ("Ceiling cable trunk + wall riser (Cct C runs in it)", "Power", em.cable_trunking),
                          ("Ribbon support cross-beams", "Ribbon Supports", cp.ribbon_supports),
                          # SOLID (non-ghost) copy of the wall backing, on its own tag — shown only in the
                          # "Plumbing (labeled)" scene so it reads full-color there while the overview scenes

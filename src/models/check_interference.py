@@ -1150,6 +1150,10 @@ _RAIL_SANCTIONED = [   # (part-name pattern, reason) — triaged, by design
     (re.compile(r"^(U-rail .*\b(web|flange)\b.*\bT[LR]\b|Depth rail T[LR] (web|flange)\b)"),
      "the film-plane top depth rails' ends are coped under the side rails (FP_RAIL_COPE_YD, FP_COPE_RAIL_CLR) — the cope "
      "is not modeled, the drawn web runs full height to the wall"),
+    (re.compile(r"^IBC tote strap [14] run 3[ab]\b"),
+     "the wall-side straps' webbing is drawn as a flat triangle where it folds over the top tote's side edge; its corner "
+     "reaches ~4mm into the assumed rail, while the taut strap runs down the tote's side face ~14mm clear of it "
+     "(accepted 2026-12-21; recheck once the rail is measured)"),
 ]
 
 

@@ -290,6 +290,8 @@ def container_shell(floor=True, walls=True):
                           0, -WALL_T, 0,
                           C_LEN, WALL_T, C_HGT,
                           color=w, alpha=0.2, both_sides=True))
+    import generate_electrical_model as em
+    parts.append(em.near_top_rail())
 
     # (Film Plane Wall (Yd=max) — the wall OPPOSITE the pinhole — lives in its own component/tag
     #  (far_wall / "Shell Far") so a scene can hide it; the overview camera sits on the far-wall side
@@ -484,8 +486,8 @@ def shelf():
         parts.append(ruby_box("Chem Shelf lip (end)",
                               ex, back + lt, SHELF_H, lt, SHELF_YD_FAR - lt - back - lt, SHELF_LIP_H, color=C_SHELF))
     # piano hinge along the back edge on the pinhole wall
-    parts.append(ruby_cylinder("Chem Shelf piano hinge",                    # barrel under the board's back-bottom corner
-                               SHELF_X_L, SHELF_YD_NEAR + 6, SHELF_H - SHELF_T - 6, 6, SHELF_W,
+    parts.append(ruby_cylinder("Chem Shelf piano hinge",                    # knuckle on the board's top back corner; wall leaf hangs down
+                               SHELF_X_L, SHELF_YD_NEAR + 6, SHELF_H + 6, 6, SHELF_W,
                                color=C_STEEL, axis="x"))
     # two SS chain stays — wall eye bolt (above the hinge) down to a front-corner eye bolt (tension)
     stay_z = SHELF_H + SHELF_STAY_RISE
@@ -588,12 +590,10 @@ def fan_wiring(which="both", a_to_ep=False):
     cz = C_HGT
     # Conduits to the ventilation fans (orthogonal runs off the ceiling trunking,
     # per skill_plumbing_drawing — ruby_pipe_run with elbows, right-angle entry).
+    import generate_electrical_model as em           # em owns the ceiling trunk lanes + the wall-drop step under the top side rail
     fcr = 7                                          # conduit radius (Ø14)
-    czr = cz - 30                                    # conduit ceiling run height (2358)
-    ffy = 31                                         # ceiling-run Yd OFF the near wall — threads the narrow clear gap
-    #   between the top film-plane saddle-bolt nuts (TL/TR near, protrude to Yd≈18) and the Cct-C feed riser at the
-    #   master switch (Yd46): >28 clears the nuts, <32 stays >14mm off the riser (2026-08-19 / retuned); every
-    #   EP↔fan-tap ceiling feed runs at this Yd and only returns to the wall at a bolt-free X
+    czr, wdz = em.TRUNK_Z, em.WALL_DROP_Z - 2 * fcr  # run height in the ceiling trunk · wall drops step back under the rail here (the Ø14's bends clear it)
+    tya = tyb = (em.CEIL_TRUNK_YD0 + em.CEIL_TRUNK_YD1) / 2   # the Ø14 stand-in conduits run down the trunk's middle (clear of the rail face)
     # → Fan A (exhaust, Cct A): fixed on the far/sealed end wall (now far-Yd side,
     #   rev9/B2 swap), high near the ceiling. Tap the trunking, cross in Yd over the
     #   IBC stack (no moving parts at the sealed end), drop onto the fan-frame top
@@ -602,18 +602,18 @@ def fan_wiring(which="both", a_to_ep=False):
     fa_top = FAN_A_H + DUCT_HEIGHT / 2               # fan-housing top Z (2300)
     if which == "A":   # construction phase draws the grey load-side conduit; the overview ("both") uses em._run("A")
         parts.append(ruby_pipe_run("Conduit to Fan A (exhaust, Cct A)",
-                                   [(fa_x, 20, czr),
+                                   [(fa_x, tya, czr),
                                     (fa_x, FAN_A_YD, czr),
                                     (fa_x, FAN_A_YD, fa_top)],
                                    fcr, color=C_TRUNK))
     if which == "A" and a_to_ep:
         # Pre-run Cct-A along the pinhole-wall ceiling trunk from the Fan A tap to the EP column,
         # then DOWN the pinhole wall to the EP drop point (the EP itself lands in Phase 4).
-        ep_x = 2060
+        ep_x, ep_yd = em.LOOP_X + 20, fcr + 4          # just +X of the pull-switch loop's wall rise (it runs −X under the rail from there)
         parts.append(ruby_pipe_run("Fan A feed (Fan A tap -> pinhole-wall trunk to EP, Cct A)",
-                                   [(fa_x, 20, czr), (fa_x, ffy, czr), (ep_x, ffy, czr), (ep_x, 20, czr)], fcr, color=C_TRUNK))   # jog to ffy across the ceiling so it clears the TR saddle-bolt nuts; return to the wall at the bolt-free EP column X
+                                   [(fa_x, tya, czr), (ep_x, tya, czr)], fcr, color=C_TRUNK))
         parts.append(ruby_pipe_run("Fan A EP drop (down the pinhole wall to the EP, Cct A)",
-                                   [(ep_x, 20, czr), (ep_x, 20, EP_H_HI)], fcr, color=C_TRUNK))
+                                   [(ep_x, tya, czr), (ep_x, tya, wdz), (ep_x, ep_yd, wdz), (ep_x, ep_yd, EP_H_HI)], fcr, color=C_TRUNK))   # out of the trunk bottom, back under the rail, down the wall
     # → Fan B (intake, Cct B): in the NEAR corner by the pinhole wall (rev9/B2 swap).
     #   The rigid conduit taps the ceiling trunking and DROPS STRAIGHT DOWN THE PINHOLE
     #   WALL (Yd≈18) at X≈300 (near the door end, by Fan B) to a wall-mounted electrical
@@ -622,14 +622,14 @@ def fan_wiring(which="both", a_to_ep=False):
     #   Fan B on the swing panel (electrical-report §Circuit B, Deutsch DT — NOT
     #   modeled); it is UNPLUGGED before the panel swings ~56° for transport, so no
     #   wiring crosses the moving joint.
-    import generate_electrical_model as em           # em owns the Cct-B box + flex — single-source off it
     fb_drop_x = em._FANB_BOX_X                        # 420 — box X, shifted to clear the film-plane beams (em is the single source)
-    fb_wall_yd = 18                                  # conduit hugs the pinhole wall
+    fb_wall_yd = fcr + 4                             # conduit hugs the pinhole wall
     fb_box_z = FAN_B_H                               # wall electrical box at the fan's height
     if which in ("both", "B"):
         if which == "B":   # construction: the rigid Cct-B conduit to the wall box (overview uses em._run("B"))
             parts.append(ruby_pipe_run("Conduit to Fan B (intake, Cct B)",
-                                       [(fb_drop_x, fb_wall_yd, czr),
+                                       [(fb_drop_x, tyb, czr), (fb_drop_x, tyb, wdz),
+                                        (fb_drop_x, fb_wall_yd, wdz),
                                         (fb_drop_x, fb_wall_yd, fb_box_z + 45)],
                                        fcr, color=C_TRUNK))
         import generate_lighttrap_model as lt

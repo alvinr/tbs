@@ -39,12 +39,16 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
-from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R, BV05_Z, EP_PLY_MARGIN
+from tbs_constants import BV05_Z, EP_PLY_MARGIN
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
-from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
+from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z, EP_RISER_Z1
+from tbs_constants import CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, CEIL_TRUNK_SCREW_SP, CEIL_TRUNK_SCREW_Z, TOP_RAIL_Z0, TOP_RAIL_NEAR_YD0, CONTAINER_TOP_RAIL, CONTAINER_CORR_PITCH
+from tbs_constants import IP65_PLATE_YD, IP65_PLATE_T, IP65_PLATE_INSET, BUSBAR_BODY_INSET, BUSBAR_DX, BUSBAR_HOLE_INSET, BUSBAR_POS_STUD_INSET, BUSBAR_NEG_STUDS, BUSBAR_FLANGE_T, BUSBAR_SCREW_L
+from tbs_constants import M5_PAN_HEAD_D, M5_PAN_HEAD_H, M5_WASHER_OD, M5_WASHER_T, M5_NYLOC_AF, M5_NYLOC_H
+from tbs_constants import RELAY_TAB_W, RELAY_TAB_HOLE_D, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_TAB_T, RELAY_PACKER_N, RELAY_CX, RELAY_SCREW_L, RELAY_SCREW_HEAD_D, RELAY_SCREW_HEAD_H
 from tbs_constants import IBC_BC_SCREW_D, IBC_BC_SCREW_L, SMS14_D
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_WALL_BOLT_L, EVAP_WALL_WASHER_T, EVAP_WALL_BOLT_TAIL, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -121,7 +125,7 @@ _FANB_BOX_X = 420   # Fan B wall-box X — shifted +120mm toward the pinhole to 
 # Representative load endpoint for each single-load circuit (x, yd, z).
 LOADS = {
     "A": (_FAN_A_X, FAN_A_YD, _FAN_A_TOP),                          # Fan A, end wall
-    "B": (_FANB_BOX_X, 22.5, FAN_B_H + 45),                          # Fan B wall box (entry on Cct B's trunk lane — no ceiling jog)
+    "B": (_FANB_BOX_X, 6.5, FAN_B_H + 45),                           # Fan B wall box (entry on the wall lane its drop is clipped down — CCT_WALL_YD)
     "C1": (CPANEL_X, CPANEL_YD + CPANEL_W / 2, CPANEL_SHIRT_Z1),  # corridor rear panel, above the pump shirt (Cct-C block)
     "E": (INVERTER_X + INVERTER_W / 2, INVERTER_D / 2, INVERTER_Z + INVERTER_H / 2),
 }
@@ -132,7 +136,7 @@ LOADS = {
 FUSE_ORDER = ["A", "B", "C1", "C2", "D", "E", "F"]
 CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A", "SC": "20A"}
 _FBLK_X0 = EP_X + 27                        # fuse-block negative end (X); +12 is the most the C1/C2 drops to the master switch allow
-_FBLK_YD = 25                              # block back Yd inside the enclosure
+_FBLK_YD = IP65_PLATE_YD                   # block back Yd: on the enclosure's back plate
 _FBLK_Z0 = IP65_ENCL_Z0 + 10               # block bottom Z (the main feed passes under it)
 _FBLK_Z1 = _FBLK_Z0 + FUSEBLK_H
 _FBLK_FACE = _FBLK_YD + FUSEBLK_D          # screw heads + fuse tops
@@ -182,7 +186,7 @@ POS_STUDS = [(_FBLK_X0 + FUSEBLK_POS_STUD_X, _TERM_YD, _FBLK_Z1 - dz) for dz in 
 # heights to F's side, then step back (RIB_YD) behind the battery − cable. Their − returns form a second ribbon
 # directly behind (RET_YD) and drop down the block's negative end onto the bus screws.
 RIB_PITCH = (FUSEBLK_SLOT_X[5] - FUSEBLK_SLOT_X[4]) / 2   # 6.4 — half the slot pitch, so D's lane IS its screw
-RIB_X = {c: EP_X + 15 + BUSBAR_L + 11 + RIB_PITCH * k for c, k in (("A", 0), ("D", 1), ("B", 2), ("F", 3))}   # rise clear of the busbars' +X end
+RIB_X = {c: EP_X + BUSBAR_DX + BUSBAR_L + 11 + RIB_PITCH * k for c, k in (("A", 0), ("D", 1), ("B", 2), ("F", 3))}   # rise clear of the busbars' +X end
 RIB_YD, RET_YD = 47, 41
 RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 20), ("F", 11), ("B", 15.5), ("A", 24.5))}   # top→bottom A, D, B, F: the lowest jog takes the farthest-right lane, so no jog crosses a riser
 RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("F", 5), ("B", 10), ("D", 15), ("A", 20))}   # farthest-right lane turns lowest
@@ -190,7 +194,10 @@ RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   
 RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
 SHORE_NEG_SCREW = (0, 3)                   # the shore charger's black lead
 SHORE_LEAD_R = 2.5                         # the charger's factory leads (gauge unpublished; 12-10 AWG assumed)
-LOOP_X, LOOP_YD = EP_X + EP_COL_W - 69, 4            # pull-switch loop cable: up the wall here, then the trunk's back lane
+LOOP_X, LOOP_YD = EP_X + EP_COL_W - 69, 4            # pull-switch loop cable: up the wall here, then −X under the rail behind the riser
+LOOP_RUN_Z = EP_RISER_Z1 + 7                         # ... along the wall at this Z, over the riser top and behind the riser cables
+LOOP_STEP_X = EP_RISER_X - EP_RISER_W / 2 - 25       # ... forward under the rail into the trunk here, −X of the riser (never crosses its cables)
+LOOP_TRUNK_YD = 34                                   # its lane in the trunk, under the circuit lanes (Z = the D box cord grip)
 RET_R = 1.7                                # 12 AWG return conductor
 RET_BEND = 3 * RET_R                       # swept right-angle bend radius (an R = r bend renders as a ball)
 # D + F are RELAY-switched (the ceiling pull switches only carry the coils). The 2-relay block (F at −X, D at +X) is
@@ -218,16 +225,25 @@ CHG_FUSE_X0, CHG_FUSE_Z0 = EP_X + 233, IP65_ENCL_Z0 + 5
 CHG_FUSE_XC = CHG_FUSE_X0 + ANL_BLK_W / 2
 CHG_FUSE_STUD_Z = [CHG_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (1, -1)]   # top (MPPT in), bottom (out)
 CHG_FUSE_STUD_YD = _FBLK_YD + ANL_BLK_H
-TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
-TRUNK_Z = ov.C_HGT - 13
-# Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
-# with the ribbon order (A … F, then the Cct C pump feed — C1 — right of it), so no jog to the riser crosses another.
-CCT_TRUNK_YD = {"A": 10.5, "D": 16.5, "B": 22.5, "F": 28.5, "C1": 35}   # A clears the film-plane saddle back-plates (Yd ≤ 8)
-assert LOADS["B"][1] == CCT_TRUNK_YD["B"]          # Fan B box entry on its trunk lane
+TRUNK_Z = ov.C_HGT - 13        # the circuits' run height in the ceiling trunk (on the near top side rail's face), near its top so
+                               # the cross-outs to the ceiling loads leave through the lid at roof-clip height
+# Each ceiling circuit has its OWN Yd lane up the wall riser and its OWN Yd lane across the ceiling trunk. Riser lanes
+# rise with the ribbon order (A … F, then the Cct C pump feed — C1 — right of it), so no jog to the riser crosses another.
+CCT_RISER_YD = {"A": 10.5, "D": 16.5, "B": 22.5, "F": 28.5, "C1": 35}
+CCT_TRUNK_YD = {"A": 34, "D": 38, "B": 42, "F": 46, "C1": 51}     # inside the trunk (Yd30–55), same order; C1 steps 16mm to fit its two r8 bends
+# Riser → trunk: each cable leaves the riser's open top, steps forward UNDER the rail (Yd < 30 stops at TOP_RAIL_Z0) at its
+# own Z — the outermost lane lowest, so no step crosses another cable — and rises into the trunk through its bottom face.
+CCT_STEP_Z = {"C1": EP_RISER_Z1 + 4, "F": EP_RISER_Z1 + 11, "B": EP_RISER_Z1 + 18, "D": EP_RISER_Z1 + 25, "A": EP_RISER_Z1 + 32}
+assert max(CCT_STEP_Z.values()) + 2.5 < TOP_RAIL_Z0
+WALL_DROP_Z = TOP_RAIL_Z0 - 10     # a circuit dropping down the wall leaves the trunk bottom and steps back under the rail here
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
+CCT_WALL_YD = CCT_WIRE_R + 4   # a cable clipped flat to the wall's inner flat (P-clip loop round it)
+assert LOADS["B"][1] == CCT_WALL_YD
 CCT_BEND = 2 * CCT_WIRE_R      # every ceiling-circuit bend: the 2r project standard
 from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX  # noqa: E402
 from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC
+from tbs_constants import CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M4_WASHER_D, CD_STUD_M4_WASHER_T, CD_STUD_M4_NUT_AF, CD_STUD_M4_NUT_H
+from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, SMS14_L
 MSW_X = EP_X + MSW_DX                                 # master pump switch (Blue Sea 6010) center X, 4th in the fascia row
 # its two LINE studs (x, z) + the C1 LOAD stud, each through its own fascia hole
 MSW_LINE = {"C1": (MSW_X - 20, MSW_BOX_ZC + 18), "C2": (MSW_X + 20, MSW_BOX_ZC + 18)}   # its two LINE studs (upper pair of the 6010's four)
@@ -236,7 +252,9 @@ MSW_LINE_CROSS_YD = 52                                 # ... at this Yd, behind 
 MASTER_SW_POS = (MSW_X - 20, EP_CTRL_FACE_YD, MSW_BOX_ZC - 18)   # its C1 LOAD stud (rear, lower pair of the 6010) — the switched Cct-C feed leaves here
 MSW_LINE_YD = 75                                      # C1/C2 line lane just behind the fascia (back face Yd82)
 C_FEED_X, C_FEED_YD, C_FEED_JZ = FUSE_POS["C1"][0] - 25, 76, EP_RISER_JOG_Z + 13   # switched Cct-C feed rises in front of the 5026, −X of its C slots
-POS_BUS_STUD_X = (EP_X + 15 + 9, EP_X + 15 + BUSBAR_L - 9)   # the (+) 2301 busbar's two 1/4in studs (−X: main feed · +X: 5026 jumper + charge line)
+BUS_X0 = EP_X + BUSBAR_DX                  # both busbars' −X end
+BUS_YD_MID, BUS_YD_FACE = IP65_PLATE_YD + BUSBAR_W / 2, IP65_PLATE_YD + BUSBAR_W   # busbar mid-depth · front face (lugs land here)
+POS_BUS_STUD_X = (BUS_X0 + BUSBAR_POS_STUD_INSET, BUS_X0 + BUSBAR_L - BUSBAR_POS_STUD_INSET)   # the (+) 2301 busbar's two 1/4in studs (−X: main feed · +X: 5026 jumper + charge line)
 # Cct E (inverter, 40A) has its own branch off the busbars — a Blue Sea 6006 disconnect on the EP fascia (extended down for it, under
 # the interior E-stop; the fascia carries switches only) and its 5005 40A ANL fuse on the BACKBOARD in the open slot below the
 # fascia, standing upright just −X of the E-stop trip line, so it is replaced from the front without taking the fascia off.
@@ -252,8 +270,8 @@ INV_STUD_YD = ANL_BLK_H + 8                           # just proud of the 5005 s
 INV_FEED_X, INV_FEED_YD = EP_X + EP_MAIN_DX - 5, 48   # + feed drops here, between the main disconnect's two studs: between the PV lead (Yd32) and the battery − 2/0 (Yd68)
 INV_TERM_YD = EP_CTRL_FACE_YD - 25                    # the 6006 rear terminals + the leads' lane just behind the fascia
 INV_POS_X, INV_NEG_X = INVERTER_X + 120.3, EP_NEG_LANE_X   # inverter + terminal X · − lead down the battery − lane, BEHIND the 2/0 (Yd48)
-NEG_BUS_STUD_X = EP_X + 20 + 103                      # the (−) busbar stud the battery − 2/0 lands on (the inverter − stacks on it)
-MAIN_FEED_X, MAIN_FEED_YD = POS_BUS_STUD_X[0], 102              # main feed rises up the box's −X end, clear of the fuses, onto the −X stud   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
+NEG_BUS_STUD_X = BUS_X0 + BUSBAR_NEG_STUDS[3]         # the (−) busbar's +X stud: the battery − 2/0 lands on it (the inverter − stacks on it); the 5026 link takes stud 1
+MAIN_FEED_X, MAIN_FEED_YD = _FBLK_X0 - 3, 95       # main feed rises up the box's −X end, left of the fuse block and in front of the 5026 − link, then turns onto the −X stud from the −X side   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
 _DISC_X = EP_X + EP_MAIN_DX                # main disconnect center X (1st in the switch row)
 MAIN_TERM_X = (_DISC_X - 24, _DISC_X + 12)   # its rear LOAD (→ busbar) / LINE (battery +) terminals
 MAIN_RUN_YD, MAIN_RUN_Z = 45, EP_DISC_Z - 80   # main feed lane under the switch row: in front of the AC line + shore leads (Yd15/30), behind the Cct-E leads (Yd75)
@@ -341,13 +359,15 @@ def _run_points(cct, load):
     """The orthogonal fuse → trunk → load route (x, yd, z) for a single-load circuit — the 3D run and the
     2D wiring sheets both draw THIS."""
     lx, lyd, lz = load
-    fx, fy, fz = FUSE_POS[cct]
     tyd = CCT_TRUNK_YD[cct]         # this circuit's OWN lane across the trunk width (side-by-side bundle)
+    if lyd < CEIL_TRUNK_YD0:        # a wall load: down out of the trunk, back under the rail to the wall, down the wall
+        tail = [(lx, tyd, WALL_DROP_Z), (lx, lyd, WALL_DROP_Z), (lx, lyd, lz)]
+    else:                           # a room load: out through the lid toward it (Yd), drop perpendicular (Z)
+        tail = [(lx, lyd, TRUNK_Z), (lx, lyd, lz)]
     return _dedup([
-        *up_head(cct),              # off its screw, into the ribbon, out the box top, up the wall trunk
-        (lx, tyd, TRUNK_Z),         # run ALONG the ceiling to the load's X (X)
-        (lx, lyd, TRUNK_Z),         # cross out toward the load (Yd)
-        (lx, lyd, lz),              # drop perpendicular to the load (Z)
+        *up_head(cct),              # off its screw, into the ribbon, out the box top, up the wall riser into the trunk
+        (lx, tyd, TRUNK_Z),         # run ALONG the trunk to the load's X (X)
+        *tail,
     ])
 
 
@@ -365,13 +385,12 @@ def up_head(cct):
     lane = RIB_X[cct]
     if cct in RELAY_OUT:
         px, py = RELAY_OUT[cct], RELAY_OUT_YD
-        zo, ty, by, sx = EP_RISER_JOG_Z, CCT_TRUNK_YD[cct], RELAY_OUT_BACK_YD[cct], RELAY_OUT_STEP_X[cct]
-        return _dedup([(px, py, RM_Z0), (px, py, zo), (px, by, zo),
-                       (sx, by, zo), (sx, ty, zo), (EP_RISER_X, ty, zo), (EP_RISER_X, ty, TRUNK_Z)])
+        zo, ry, by, sx = EP_RISER_JOG_Z, CCT_RISER_YD[cct], RELAY_OUT_BACK_YD[cct], RELAY_OUT_STEP_X[cct]
+        return _dedup([(px, py, RM_Z0), (px, py, zo), (px, by, zo), (sx, by, zo), (sx, ry, zo), *riser_top(cct, zo)])
     x, y, z = FUSE_POS[cct]
     zj = RIB_JOG_Z[cct]
     return _dedup([(x, y, z), (x, y, zj), (lane, y, zj), (lane, RIB_YD, zj),
-                   *riser_points(lane, RIB_YD, CCT_TRUNK_YD[cct])])
+                   *riser_points(lane, RIB_YD, cct)])
 
 
 def return_points():
@@ -418,8 +437,8 @@ def bus_link_points():
     px, py, pz = POS_STUDS[0]
     pb = EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2                    # (+) busbar mid-height
     jx = POS_BUS_STUD_X[1]                               # off the (+) busbar's +X stud
-    return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, 30 + BUSBAR_W / 2, bz)],
-            "(+) busbar -> 5026 + stud jumper (4 AWG)": _dedup([(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px, 95, pb), (px, 95, pz), (px, py, pz)])}   # drops on the stud's X, left of the ribbon lanes
+    return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, BUS_YD_MID, bz)],
+            "(+) busbar -> 5026 + stud jumper (4 AWG)": _dedup([(jx, BUS_YD_MID, pb), (jx, 95, pb), (px, 95, pb), (px, 95, pz), (px, py, pz)])}   # drops on the stud's X, left of the ribbon lanes
 
 
 def terminal_lugs():
@@ -449,10 +468,32 @@ def terminal_lugs():
 def busbar_lug(tag, x, z, wire_r, post_r=4.0):
     """Right-angle ring terminal on the (−)/(+) busbar's front face: ring flat on the bar, barrel along the wire as it
     leaves the bar (+Yd)."""
-    yf = 30 + BUSBAR_W
+    yf = BUS_YD_FACE
     return '\n'.join([
         draw.ruby_cylinder(f"Lug: {tag} ring", x, yf, z, max(post_r + 2.4, wire_r + 1), 1.2, color="#C9A227", axis="y"),
         draw.ruby_cylinder(f"Lug: {tag} barrel", x, yf + 1.2, z, wire_r + 0.7, 9, color="#C9A227", axis="y")])
+
+
+def busbar_fixings():
+    """The IP65 box's removable back plate (ASSUMED size, thickness and standoff) and the 2 + 2 busbar screws: an M5 pan
+    head from the front through each bar's mounting flange and the plate, M5 washer + nylon-insert nut behind it."""
+    px0, pz0 = EP_X + IP65_ENCL_X + IP65_PLATE_INSET, IP65_ENCL_Z0 + IP65_PLATE_INSET
+    py0 = IP65_PLATE_YD - IP65_PLATE_T
+    p = [draw.ruby_box("IP65 back plate (removable, ASSUMED 2mm)", px0, py0, pz0, IP65_ENCL_W - 2 * IP65_PLATE_INSET,
+                       IP65_PLATE_T, IP65_ENCL_H - 2 * IP65_PLATE_INSET, color=draw.C_STEEL, alpha=0.35)]
+    head_y = IP65_PLATE_YD + BUSBAR_FLANGE_T
+    tail_y = head_y - BUSBAR_SCREW_L
+    for tag, dz in (("+", BUSBAR_POS_DZ), ("-", BUSBAR_NEG_DZ)):
+        z = EP_H_LO + dz + BUSBAR_H / 2
+        for x in (BUS_X0 + BUSBAR_HOLE_INSET, BUS_X0 + BUSBAR_L - BUSBAR_HOLE_INSET):
+            nm = f"Busbar ({tag}) mounting screw M5x{BUSBAR_SCREW_L} pan head"
+            p.append(draw.ruby_cylinder(nm, x, tail_y, z, 2.5, BUSBAR_SCREW_L, color=draw.C_STEEL, axis="y"))
+            p.append(draw.ruby_cylinder(f"{nm} head", x, head_y, z, M5_PAN_HEAD_D / 2, M5_PAN_HEAD_H, color=draw.C_STEEL, axis="y"))
+            p.append(draw.ruby_cylinder(f"Busbar ({tag}) M5 washer", x, py0 - M5_WASHER_T, z, M5_WASHER_OD / 2, M5_WASHER_T,
+                                        color=draw.C_STEEL, axis="y"))
+            p.append(draw.ruby_hex_nut(f"Busbar ({tag}) M5 nyloc", x, py0 - M5_WASHER_T - M5_NYLOC_H, z, M5_NYLOC_AF, M5_NYLOC_H,
+                                       axis="y", color=draw.C_STEEL))
+    return '\n'.join(p)
 
 
 def pull_switch_glands():
@@ -475,32 +516,50 @@ def pull_switch_jumper_points():
 def relay_coil_points():
     """{run: points} — the relay coils' wiring: the 2-relay block's coil ground onto a 5026 negative-bus terminal, and
     ONE 18/4 cable carrying both pull-switch loops: out the block's +X end, up out of the box top, back to the wall,
-    up behind the PV / E-stop runs (X2105) into the ceiling trunk's back lane (Yd4) and along to the pull-switch box."""
+    up behind the PV / E-stop runs, −X along the wall under the rail (over the riser top, behind its cables), forward
+    into the ceiling trunk's back lane and along to the pull-switch box."""
     nx, ny, nz = neg_screw(*RELAY_GND_SCREW)
     _, (gx, gy, gz), _, _ = pull_switch_glands()[0]          # the D box's loop cord grip
     lx, ly = RM_X0 + RELAY_MOD_W, RM_Y0 + RELAY_MOD_D / 2
-    lz = gz                                                   # along the trunk's floor, under the circuit lanes
+    lz = gz                                                   # along the trunk, under the circuit lanes
     cx, cy = RM_X0 + 6, RM_Y0 + 32                            # coil-ground terminal on the block's underside, −X end
     gyf, gzh, gyd = RM_FACE + 9, IP65_ENCL_Z0 + IP65_ENCL_H + 35, 120   # in front of the charge line, over the box top, down in front of the fuses
     return {"Relay coil ground (relay block -> 5026 neg bus)": [(cx, cy, RM_Z0), (cx, cy, gzh), (cx, gyf, gzh), (nx, gyf, gzh),
                                                                 (nx, gyd, gzh), (nx, gyd, nz), (nx, ny, nz)],
             "Pull-switch loop cable (18/4, relays -> pull-switch box)": [
                 (LOOP_X, RM_Y0 + RELAY_MOD_D / 2, RM_TOP), (LOOP_X, RM_Y0 + RELAY_MOD_D / 2, EP_H_HI + 60),
-                (LOOP_X, LOOP_YD, EP_H_HI + 60), (LOOP_X, LOOP_YD, lz), (gx - 14, LOOP_YD, lz),
-                (gx - 14, gy, lz), (gx - CORD_GRIP_L, gy, lz)]}      # out under the trunk lanes, into the D box's −X cord grip
+                (LOOP_X, LOOP_YD, EP_H_HI + 60), (LOOP_X, LOOP_YD, LOOP_RUN_Z), (LOOP_STEP_X, LOOP_YD, LOOP_RUN_Z),
+                (LOOP_STEP_X, LOOP_TRUNK_YD, LOOP_RUN_Z), (LOOP_STEP_X, LOOP_TRUNK_YD, lz), (gx - 14, LOOP_TRUNK_YD, lz),
+                (gx - 14, gy, lz), (gx - CORD_GRIP_L, gy, lz)]}      # out of the trunk lid under the circuit lanes, into the D box's −X cord grip
 
 
 def relays():
     """The 2-relay block (D + F) on the MPPT cross-member, its power legs (fuse → relay 30) and its coil wiring."""
     p = [draw.ruby_box("Relay block (Cct D + F, 2x 9672K112 in 8228K14 sockets)", RM_X0, RM_Y0, RM_Z0, RELAY_MOD_W, RELAY_MOD_D,
                        RELAY_MOD_H, color="#3A3F48")]
+    # Each relay's one tab rises past the body top, flat on the cross-member: a stack of M5 washers fills the ~5mm the
+    # larger socket holds it off the board, then a #6 × 5/8in rounded-head screw with an M5 washer under its head.
+    tab_y = RM_Y0 + RELAY_PACKER_N * M5_WASHER_T
+    head_y = tab_y + RELAY_TAB_T + M5_WASHER_T
+    for c, dx in zip(("F", "D"), RELAY_CX):
+        cx, hz = RM_X0 + dx, RM_TOP + RELAY_TAB_L - RELAY_TAB_HOLE_IN
+        p.append(draw.ruby_box(f"Relay {c} mounting tab", cx - RELAY_TAB_W / 2, tab_y, RM_TOP, RELAY_TAB_W, RELAY_TAB_T,
+                               RELAY_TAB_L, color="#B8B8B8", hole_axis="y", holes=[(cx, hz, RELAY_TAB_HOLE_D / 2)]))
+        p.append(draw.ruby_cylinder(f"Relay {c} tab packer ({RELAY_PACKER_N} M5 washers)", cx, RM_Y0, hz, M5_WASHER_OD / 2,
+                                    RELAY_PACKER_N * M5_WASHER_T, color=draw.C_STEEL, axis="y"))
+        p.append(draw.ruby_cylinder(f"Relay {c} M5 washer under the screw head", cx, tab_y + RELAY_TAB_T, hz, M5_WASHER_OD / 2,
+                                    M5_WASHER_T, color=draw.C_STEEL, axis="y"))
+        p.append(draw.ruby_cylinder(f"Relay {c} tab screw #6 x 5/8in", cx, head_y - RELAY_SCREW_L, hz, 1.75, RELAY_SCREW_L,
+                                    color=draw.C_STEEL, axis="y"))
+        p.append(draw.ruby_cylinder(f"Relay {c} tab screw head", cx, head_y, hz, RELAY_SCREW_HEAD_D / 2, RELAY_SCREW_HEAD_H,
+                                    color=draw.C_STEEL, axis="y"))
     for c in ("D", "F"):
         p.append(draw.ruby_pipe_run(f"Circuit {c} fuse -> relay", relay_feed_points(c), CCT_WIRE_R, color=CCT[c][0],
                                     elbow_r=CCT_BEND))
     (gn, gpts), (ln, lpts) = relay_coil_points().items()
     p.append(draw.ruby_pipe_run(gn, gpts, 1.2, color="#202020", elbow_r=3.6))
     p.append(draw.ruby_pipe_run(ln, lpts, 3, color="#6B7280", elbow_r=6))
-    p.append(draw.ruby_clip_run("Pull-switch loop", [lpts[2], lpts[3]], r=3))   # up the wall
+    p.append(draw.ruby_clip_run("Pull-switch loop", lpts[2:5], r=3))   # up the wall + along it under the rail
     return '\n'.join(p)
 
 
@@ -519,10 +578,18 @@ def circuit_returns():
     return '\n'.join(p)
 
 
-def riser_points(x0, y0, lane, jz=EP_RISER_JOG_Z):
+def riser_top(cct, jz=EP_RISER_JOG_Z):
+    """Circuit `cct` from its riser lane at height jz: up the wall riser, out of its open top, forward under the near top
+    side rail at its own step height, and up into the ceiling trunk to its trunk lane (x, yd, z)."""
+    ry, ty, sz = CCT_RISER_YD[cct], CCT_TRUNK_YD[cct], CCT_STEP_Z[cct]
+    return [(EP_RISER_X, ry, jz), (EP_RISER_X, ry, sz), (EP_RISER_X, ty, sz), (EP_RISER_X, ty, TRUNK_Z)]
+
+
+def riser_points(x0, y0, cct, jz=EP_RISER_JOG_Z):
     """From a cable at (x0, y0) inside the IP65 box: up through a box-top gland, back across the box top to its
-    wall lane, along to the wall trunk and up it to the ceiling — the shared wall riser (x, yd, z)."""
-    return [(x0, y0, jz), (x0, lane, jz), (EP_RISER_X, lane, jz), (EP_RISER_X, lane, TRUNK_Z)]
+    wall lane, along to the wall riser and up it into the ceiling trunk — the shared wall riser (x, yd, z)."""
+    ry = CCT_RISER_YD[cct]
+    return [(x0, y0, jz), (x0, ry, jz), *riser_top(cct, jz)]
 
 
 def _run(cct, load):
@@ -550,15 +617,19 @@ def _multi_run(cct, ends):
         draw.ruby_pipe_run(f"Circuit {cct} ceiling spine ({CCT[cct][1]})",     # the end fixtures' drops bend off the spine itself
                          _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), CCT_WIRE_R, color=col),
     ]
+    longest = {}
+    for (x, yd, z), br in zip(ends, brs):
+        if abs(yd - tyd) > abs(longest.get(x, (tyd, None))[0] - tyd):
+            longest[x] = (yd, br)
     for i, ((x, yd, z), br) in enumerate(zip(ends, brs)):
-        if len(br) > 1:
-            if 0 < i < len(ends) - 1:
-                p.append(draw.ruby_pipe_run(f"Circuit {cct} drop X{int(x)} ({CCT[cct][1]})",
-                                          br, CCT_WIRE_R, color=col))
-            # Clip only the LONG drops (the corridor light's cable crosses the corridor off the trunk);
-            # the tray/safelight fixtures sit at the ceiling so their stubs need no support.
-            if abs(yd - tyd) > 200:
-                p.append(draw.ruby_clip_run(f"Circuit {cct} drop", br, r=CCT_WIRE_R))
+        if len(br) > 1 and 0 < i < len(ends) - 1:
+            p.append(draw.ruby_pipe_run(f"Circuit {cct} drop X{int(x)} ({CCT[cct][1]})",
+                                      br, CCT_WIRE_R, color=col))
+    # Clip only the LONG drops (the corridor light's cable crosses the corridor off the trunk), once per X — two fixtures
+    # at one X share the stub, so only the longer branch is clipped; the tray/safelight stubs sit at the ceiling.
+    for x, (yd, br) in sorted(longest.items()):
+        if abs(yd - tyd) > 200:
+            p.append(draw.ruby_clip_run(f"Circuit {cct} drop", br, r=CCT_WIRE_R))
     return '\n'.join(p)
 
 
@@ -566,7 +637,7 @@ def context():
     """Full-length ghost container shell + faint ghost loads (the circuit endpoints
     that aren't modeled as their own components: fans, pump cluster, LED, safelight)."""
     t = WALL
-    # Shell reduced to Floor + Pinhole Wall only — the ceiling, the Far (film-plane) wall, and both end
+    # Shell reduced to Floor + Pinhole Wall + its top side rail — the ceiling, the Far (film-plane) wall, and both end
     # walls (cargo-door + sealed) are dropped so the model orbits freely without them occluding the
     # electrical gear, which all lives on the pinhole wall.
     p = [
@@ -574,6 +645,7 @@ def context():
                     color=draw.C_SHELL, alpha=0.22),
         draw.ruby_box("Pinhole Wall (context)", 0, -t, 0, ov.C_LEN, t, ov.C_HGT,
                     color=draw.C_SHELL, alpha=0.10),
+        near_top_rail(),
     ]
     return '\n'.join(p)
 
@@ -744,10 +816,11 @@ def power_core(external_links=True, links_only=False):
     # MASTER PUMP SWITCH — Cct-C single cutoff on the EP, at the Circuit-C fuse (red-lever disconnect,
     # mounted on the panel at Yd0). The switched Cct-C feed runs the ceiling trunk to the pump wireway.
     p.append(master_switch())
-    p.append(draw.ruby_box("Busbar (+)", EP_X + 15, 30, ez + BUSBAR_POS_DZ,
-                         BUSBAR_L, BUSBAR_W, BUSBAR_H, color="#C0392B"))
-    p.append(draw.ruby_box("Busbar (-)", EP_X + 15, 30, ez + BUSBAR_NEG_DZ,
-                         BUSBAR_L, BUSBAR_W, BUSBAR_H, color="#2C2C2C"))
+    for tag, dz, col in (("+", BUSBAR_POS_DZ, "#C0392B"), ("-", BUSBAR_NEG_DZ, "#2C2C2C")):   # base flange (mounting holes at its ends) + stud body
+        p.append(draw.ruby_box(f"Busbar ({tag}) base flange", BUS_X0, IP65_PLATE_YD, ez + dz, BUSBAR_L, BUSBAR_FLANGE_T, BUSBAR_H, color=col))
+        p.append(draw.ruby_box(f"Busbar ({tag})", BUS_X0 + BUSBAR_BODY_INSET, IP65_PLATE_YD + BUSBAR_FLANGE_T, ez + dz,
+                               BUSBAR_L - 2 * BUSBAR_BODY_INSET, BUSBAR_W - BUSBAR_FLANGE_T, BUSBAR_H, color=col))
+    p.append(busbar_fixings())
     p.append(m6006("Main Disconnect (m-Series)", _DISC_X, EP_DISC_Z, _ACCESS_YF))   # SURFACE-mounted on the access panel
     # Main disconnect → busbar(+) load link: the battery + feed lands on the disconnect LINE terminal
     # (battery()); it exits the LOAD terminal here to the (+) busbar. Both terminals are at the
@@ -866,7 +939,6 @@ def battery():
     p.append(draw.ruby_box("Battery + link bar (contactor -> MRBF, C110 1/8x3/4in)", mrbf_cx - _lw / 2, 30 - _lt / 2, _lz0 - 10,
                            _lw, _lt, _lz1 - _lz0 + 20, color="#B87333"))
     disc_x, disc_z = _DISC_X, EP_DISC_Z               # main disconnect center (matches power_core cluster)
-    bus_x = EP_X + 20
     # + leaves the MRBF, rises just BELOW the cluster row, then runs LEFT to the disconnect LINE terminal.
     # The disc moved to the cluster's LEFT end, so the riser stays left-of-centre — clear of the interior
     # E-stop at the cluster's RIGHT end (X+270) that the old right-lane route used to cover.
@@ -879,10 +951,10 @@ def battery():
                                       (EP_NEG_LANE_X, neg_y, INVERTER_Z + INVERTER_H + 29),   # +X over the inverter, under the contactor
                                       (EP_NEG_LANE_X, 68, INVERTER_Z + INVERTER_H + 29),     # toward the wall onto the right-edge lane
                                       (EP_NEG_LANE_X, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),
-                                      (bus_x + 103, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),    # −X into the IP65 box to the (−) busbar's +X end (clear of the Cct C feed + the circuit ribbon)
-                                      (bus_x + 103, 40, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2)]),  # onto the (−) busbar (Yd30-50)
+                                      (NEG_BUS_STUD_X, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),    # −X into the IP65 box to the (−) busbar's +X stud (clear of the Cct C feed + the circuit ribbon)
+                                      (NEG_BUS_STUD_X, BUS_YD_MID, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2)]),  # onto the (−) busbar
                               CABLE_2_0_R, color="#202020"))
-    p.append(busbar_lug("battery - on the (-) busbar", bus_x + 103, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2, CABLE_2_0_R, post_r=5))
+    p.append(busbar_lug("battery - on the (-) busbar", NEG_BUS_STUD_X, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2, CABLE_2_0_R, post_r=5))
     # lug flat on the battery − post (M8 post stub), the 2/0 barrel turned along the cable as it leaves sideways (+X)
     _ring_z = lug_z - CABLE_2_0_R - 1.2
     p.append(draw.ruby_cylinder("Lug: battery - post stud", neg_x, neg_y, BA_H_HI, 4, _ring_z - BA_H_HI, color="#8A8A8A"))
@@ -1064,8 +1136,10 @@ def inverter():
     p = [inverter_box()]
     _ac_pts = cct_e_ac_points()
     p.append(draw.ruby_pipe_run("Cct E AC line (inverter -> panel GFCI)", _ac_pts, 7, color="#E8884A"))
-    # P-clips along the orange AC line, incl. where it lands at the GFCI inside the external EP.
-    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts, r=7))
+    # P-clips along the orange AC line where it runs on a surface: up the EP, then along the wall to under the panel hood
+    # (over the EP top and inside the hood it is held by the cross-member top and the hood).
+    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts[:5], r=7))
+    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts[7:10], r=7, spacing=CONTAINER_CORR_PITCH))
     return '\n'.join(p)
 
 
@@ -1076,14 +1150,21 @@ def cct_e_ac_points():
     _ac_lane_x = CONTACTOR_X + CONTACTOR_W + 8   # just +X of the contactor: clear of it, the PV risers (X≤2067) + the interior E-stop
     _ac_top_z = EP_H_HI + 40                   # above the EP column top edge + clear of the cross-member top (penetrates the TOP, not the side)
     _inv_top = INVERTER_Z + INVERTER_H
+    _wall_x = EP_PLY_X0 - 25                   # just −X of the EP's shelf-side lip: back to the wall here
+    _wall_yd = 7 + 4                           # on the wall, its P-clips on the inner flats
+    _hood_z = PWR_PANEL_Z - 20                 # under the panel hood's open bottom
     _ac_pts = _dedup([(INVERTER_X + INVERTER_W / 2, 15, _inv_top),   # off the inverter at Yd15 (clear of the battery+ cable at Yd45)
                       (_ac_lane_x, 15, _inv_top),                    # +X to the riser slot
                       (_ac_lane_x, 15, EP_H_LO + 150),               # up at Yd15
                       (_ac_lane_x, 45, EP_H_LO + 150),               # shift to Yd45 (X clears the E-stop at X2099 by 21mm)
                       (_ac_lane_x, 45, _ac_top_z),                   # up and out the EP top
                       (_ac_lane_x, 85, _ac_top_z),                   # shift to Yd85 (clear of EVERY EP-top riser at Yd≤65: fan-feed, Cct-C, PV)
-                      (gfci_x, 85, _ac_top_z),                       # across the top (over the cross member) to the GFCI X
-                      (gfci_x, 85, gfci_z),                          # up to the GFCI height (Yd85 clears the green MC4 feed at Yd22)
+                      (_wall_x, 85, _ac_top_z),                      # −X over the cross member, past the EP lip
+                      (_wall_x, _wall_yd, _ac_top_z),                # back to the wall
+                      (gfci_x, _wall_yd, _ac_top_z),                 # along the wall to the GFCI X
+                      (gfci_x, _wall_yd, _hood_z),                   # up the wall to under the hood
+                      (gfci_x, 85, _hood_z),                         # forward into the hood's open bottom
+                      (gfci_x, 85, gfci_z),                          # up inside the hood to the GFCI height (Yd85 clears the green MC4 feed at Yd22)
                       (gfci_x, PP_IN_Y + 18, gfci_z)])               # jog to the GFCI terminal (above the green)
     return _ac_pts
     return '\n'.join(p)
@@ -1106,8 +1187,8 @@ def light_fixtures():
     for sx in SAFE_XS:
         p.append(draw.ruby_box("Safelight Strip (Cct D)", sx + (40 - LED_CH_W) / 2, 100, cz - LED_CH_H, LED_CH_W, 1667,
                              LED_CH_H, color=draw.C_SAFE, alpha=0.4))
-    # each pull switch (relay coil only) in its own 6515N11 box screwed to the ceiling, cover down, ears along Yd (clear of
-    # the trunk), the chain through a hole drilled in the cover; a close nipple links the two boxes for the loop wiring
+    # each pull switch (relay coil only) in its own 6515N11 box, cover down, ears along Yd (clear of the trunk), held by
+    # its ears on 2 CD-welded M4 studs on a roof flat (washer + nut under each ear); the chain through a hole in the cover
     for k, swx in enumerate(PULL_SW_X):
         cx, cy = swx + 20, PULL_SW_YD + 20
         nm = "Pull Switch (ceiling)" + ("" if k == 0 else " F")
@@ -1118,6 +1199,14 @@ def light_fixtures():
             p.append(draw.ruby_box(f"{nm} mounting ear", cx - MSW_BOX_W / 2 + 6, min(y0, y0 + sgn * (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2),
                                    cz - MSW_BOX_EAR_T, MSW_BOX_W - 12, (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2, MSW_BOX_EAR_T,
                                    color=draw.C_SWITCH))
+            sy = cy + sgn * (MSW_BOX_H + MSW_BOX_EAR_SPAN) / 4             # stud through the ear's hole, mid-ear
+            zn = cz - MSW_BOX_EAR_T - CD_STUD_M4_WASHER_T
+            p.append(draw.ruby_cylinder(f"{nm} CD weld stud M4", cx, sy, cz - CD_STUD_M4_L, CD_STUD_M4_D / 2, CD_STUD_M4_L,
+                                        color=draw.C_STEEL, axis="z", n=10))
+            p.append(draw.ruby_cylinder(f"{nm} stud washer M4", cx, sy, zn, CD_STUD_M4_WASHER_D / 2, CD_STUD_M4_WASHER_T,
+                                        color=draw.C_STEEL, axis="z", n=12))
+            p.append(draw.ruby_cylinder(f"{nm} stud nut M4", cx, sy, zn - CD_STUD_M4_NUT_H, CD_STUD_M4_NUT_AF / math.sqrt(3),
+                                        CD_STUD_M4_NUT_H, color=draw.C_STEEL, axis="z", n=6))
     for nm, (x, y, z), ax_, sgn in pull_switch_glands():        # 69915K47 PG-7 cord grips
         p.append(draw.ruby_cylinder(nm, x if sgn > 0 else x - CORD_GRIP_L, y if sgn > 0 or ax_ == "x" else y - CORD_GRIP_L,
                                     z, CORD_GRIP_D / 2, CORD_GRIP_L, color="#2B2B30", axis=ax_, n=6))
@@ -1143,12 +1232,13 @@ def main_feed_points():
     """Main disconnect LOAD → (+) busbar −X stud (2/0): back to the board, down under the switch row, −X along it, up the box's
     −X end. The 3D run and Sheet 5 both draw THIS."""
     lx, ez = MAIN_TERM_X[0], EP_H_LO
-    yb, sz = EP_CTRL_FACE_YD - 20, IP65_ENCL_Z0 - 10    # forward over the fascia top (a 2/0 bend needs the room), in front of the − busbar
+    yb, sz = MAIN_FEED_YD, IP65_ENCL_Z0 - 10    # forward over the fascia top (a 2/0 bend needs the room), in front of the − busbar
+    pb, yl = ez + BUSBAR_POS_DZ + BUSBAR_H / 2, BUS_YD_FACE + CABLE_2_0_R
     return _dedup([(lx, EP_CTRL_FACE_YD, EP_DISC_Z + 20), (lx, MAIN_RUN_YD, EP_DISC_Z + 20),
                    (lx, MAIN_RUN_YD, MAIN_RUN_Z), (MAIN_FEED_X, MAIN_RUN_YD, MAIN_RUN_Z),        # −X under the switch row
                    (MAIN_FEED_X, MAIN_RUN_YD, sz), (MAIN_FEED_X, yb, sz),
-                   (MAIN_FEED_X, yb, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),                          # up through the box floor
-                   (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)])         # onto the (+) busbar's −X stud
+                   (MAIN_FEED_X, yb, pb),                                                         # up through the box floor
+                   (MAIN_FEED_X, yl, pb), (POS_BUS_STUD_X[0], yl, pb)])                           # back to the bar face, +X onto the −X stud
 
 
 def battery_pos_points():
@@ -1185,60 +1275,78 @@ def cct_c_feed():
 
 
 
-def cable_trunking():
-    """The 40x25 PVC ceiling trunk bundling every circuit. SINGLE OWNER — circuit_runs() + the
-    overview model both call this. Spans ONLY the circuit range (door-end first tap → Fan A) so
-    there is no dead-end grey stub past the last drop (the overview used to draw it full-length)."""
+def trunk_span():
+    """X extent of the ceiling trunk: ONLY the circuit range (door-end first tap → Fan A), so there is no dead-end stub."""
     cxs = [LOADS[c][0] for c in ("A", "B", "C1", "E")] + \
           [e[0] for e in LED_ENDS + SAFE_ENDS] + [_FBLK_X0, _FBLK_X0 + FUSEBLK_W]
-    tx0, tx1 = min(cxs) - 40, max(cxs) + 40
-    segs, x = [], tx0                                   # step OUT over each film-plane saddle back-plate it meets
-    for j0, j1 in trunk_jogs(tx0, tx1):
-        segs += [(x, j0, 0), (j0, j1, FP_CORNER_SEAT_PLATE_T)]
-        x = j1
-    segs.append((x, tx1, 0))
-    return '\n'.join([draw.ruby_box("Cable Trunking (40x25 PVC)" + (" (jog over the rail seat)" if dy else ""), a, dy,
-                                    ov.C_HGT - 25, b - a, 40, 25, color=draw.C_TRUNK) for a, b, dy in segs if b > a] +
-                     [draw.ruby_box("Cable riser trunking (40x25 PVC, on the wall)", EP_RISER_X - EP_RISER_W / 2, 0,
-                                    EP_RISER_JOG_Z + 10, EP_RISER_W, EP_RISER_D, ov.C_HGT - 25 - (EP_RISER_JOG_Z + 10),
-                                    color=draw.C_TRUNK)])
+    return min(cxs) - 40, max(cxs) + 40
 
 
-def trunk_jogs(tx0, tx1):
-    """X spans where the ceiling trunk steps out over a film-plane rail saddle's back-plate on the pinhole wall (the
-    plates rise to the ceiling under the trunk). Saddle centers: the left and right rail-end corners (film-plane model)."""
-    h = FP_CORNER_SEAT_PLATE_W / 2 + 10
-    return sorted((c - h, c + h) for c in (FP_X_L, FP_X_R - 25) if tx0 < c + h and c - h < tx1)
+def trunk_screw_xs():
+    """X of each #12 drilling screw fixing the ceiling trunk's base to the near top side rail, ~CEIL_TRUNK_SCREW_SP apart."""
+    tx0, tx1 = trunk_span()
+    n = max(2, round((tx1 - tx0) / CEIL_TRUNK_SCREW_SP) + 1)
+    return [tx0 + 40 + (tx1 - tx0 - 80) * i / (n - 1) for i in range(n)]
+
+
+def cable_trunking():
+    """The 40x25 PVC ceiling trunk bundling every circuit, base on the near top side rail's inner face (no hole in the
+    wall or roof sheet), and the vertical riser up the wall from the IP65 box. SINGLE OWNER — circuit_runs() + the
+    overview model both call this."""
+    tx0, tx1 = trunk_span()
+    return '\n'.join([draw.ruby_box("Cable Trunking (40x25 PVC)", tx0, CEIL_TRUNK_YD0, CEIL_TRUNK_Z0, tx1 - tx0,
+                                    CEIL_TRUNK_YD1 - CEIL_TRUNK_YD0, CEIL_TRUNK_Z1 - CEIL_TRUNK_Z0, color=draw.C_TRUNK),
+                       draw.ruby_box("Cable riser trunking (40x25 PVC, on the wall)", EP_RISER_X - EP_RISER_W / 2, 0,
+                                     EP_RISER_JOG_Z + 10, EP_RISER_W, EP_RISER_D, EP_RISER_Z1 - (EP_RISER_JOG_Z + 10),
+                                     color=draw.C_TRUNK)])
+
+
+def near_top_rail():
+    """The container's near (pinhole-wall) top side rail, 60x60 RHS (tbs_constants TOP_RAIL_*, assumed — measure) —
+    context: the ceiling trunk is screwed to its inner face and the filter heads pass under it."""
+    return draw.ruby_box("Container near top side rail (context, 60x60 RHS)", 0, TOP_RAIL_NEAR_YD0, TOP_RAIL_Z0, ov.C_LEN,
+                         CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL, color=draw.C_SHELL, alpha=0.35)
 
 
 def conduit_clips():
-    """FIRST PASS — P-clip / saddle supports for the electrical conduits + cables, mirroring the
-    plumbing-panel pipe-support-clips (cushioned straps, #55575e). Trunk saddle straps fix the PVC
-    ceiling trunk to the pinhole wall at ~500mm centres; drop P-clips carry the long vertical
-    wall-drops (the Cct-B feed down to the Fan-B box) back to the wall at ~450mm centres. Review
-    target: spacing + which runs to add next (EP backboard cables, battery cable)."""
+    """The ceiling trunk's rail screws and the wall riser's base fixings. Every cable P-clip is emitted by its own run
+    (ruby_clip_run on the run's point-list), so it can't drift off the conductor."""
     C_CLIP = "#55575e"
     p = []
-    cxs = [LOADS[c][0] for c in ("A", "B", "C1", "E")] + \
-          [e[0] for e in LED_ENDS + SAFE_ENDS] + [_FBLK_X0, _FBLK_X0 + FUSEBLK_W]
-    tx0, tx1 = min(cxs) - 40, max(cxs) + 40
-    # Ceiling cable-trunk saddle straps — ~500mm centres, wrapping the 40x25 PVC trunk to the wall.
-    n = max(2, round((tx1 - tx0) / 500.0) + 1)
-    for i in range(n):
-        sx = tx0 + (tx1 - tx0) * i / (n - 1)
-        dy = FP_CORNER_SEAT_PLATE_T if any(j0 <= sx <= j1 for j0, j1 in trunk_jogs(tx0, tx1)) else 0
-        p.append(draw.ruby_box("Trunk saddle clip", sx - 6, -4 + dy, ov.C_HGT - 28,
-                               12, 48, 31, color=C_CLIP))
-    # Wall riser trunk saddle straps — ~500mm centres up the wall from the IP65 box to the ceiling trunk.
-    rz0, rz1 = EP_RISER_JOG_Z + 40, ov.C_HGT - 60
-    n = max(2, round((rz1 - rz0) / 500.0) + 1)
-    for i in range(n):
-        sz = rz0 + (rz1 - rz0) * i / (n - 1)
-        p.append(draw.ruby_box("Riser trunk saddle clip", EP_RISER_X - EP_RISER_W / 2 - 3, -4, sz - 6,
-                               EP_RISER_W + 6, EP_RISER_D + 8, 12, color=C_CLIP))
-    # (The circuit DROP clips — Fan A far-end cross/drop, Fan B wall drop — are emitted by _run()
-    # itself, on the run's own point-list, so they can't drift off the conductor.)
+    yh = CEIL_TRUNK_YD0 + 1.5                           # the screw head on the trunk base's inner face
+    for i, sx in enumerate(trunk_screw_xs()):
+        p.append(draw.ruby_bolt(f"Ceiling trunk screw #12 {i + 1} (into the top side rail)", sx, yh - IBC_BC_SCREW_L,
+                                CEIL_TRUNK_SCREW_Z, IBC_BC_SCREW_L, radius=IBC_BC_SCREW_D / 2, axis="y", color=C_CLIP,
+                                head="far", nut=None))
+    # The wall riser, fixed through its base at ~500mm up the wall from the IP65 box to its top: a #14 screw into the EP
+    # backboard where it crosses it, above that an M5 CD-welded stud on the wall's inner flat with a flange nut inside.
+    for i, sz in enumerate(riser_fix_zs()):
+        if sz <= EP_H_HI + 12:
+            p.append(draw.ruby_bolt(f"Riser trunk screw #14 {i + 1} (EP backboard)", EP_RISER_X, 1.5 - SMS14_L, sz, SMS14_L,
+                                    radius=SMS14_D / 2, axis="y", color=C_CLIP, head="far", nut=None))
+        else:
+            p += cd_stud_m5(f"Riser trunk {i + 1}", EP_RISER_X, 0, sz, "y", C_CLIP, base_t=1.5)
     return '\n'.join(p)
+
+
+def riser_fix_zs():
+    """Z of each wall-riser fixing, ~500mm apart from just over the IP65 box to just under the riser top."""
+    rz0, rz1 = EP_RISER_JOG_Z + 40, EP_RISER_Z1 - 20
+    n = max(2, round((rz1 - rz0) / 500.0) + 1)
+    return [rz0 + (rz1 - rz0) * i / (n - 1) for i in range(n)]
+
+
+def cd_stud_m5(tag, x, y, z, axis, color, base_t=1.0):
+    """An M5 CD-welded stud and its serrated flange nut over a base_t thick clip tab / trunk base: axis "y" stands it off
+    a wall flat at Yd y into the room; axis "z" hangs it from a roof flat at Z z."""
+    if axis == "y":
+        return [draw.ruby_cylinder(f"{tag} CD weld stud M5", x, y, z, CD_STUD_M5_D / 2, CD_STUD_M5_L, color=color, axis="y", n=10),
+                draw.ruby_cylinder(f"{tag} stud flange nut M5", x, y + base_t, z, CD_NUT_M5_FLANGE_D / 2, CD_NUT_M5_H,
+                                   color=color, axis="y", n=12)]
+    return [draw.ruby_cylinder(f"{tag} CD weld stud M5", x, y, z - CD_STUD_M5_L, CD_STUD_M5_D / 2, CD_STUD_M5_L, color=color,
+                               axis="z", n=10),
+            draw.ruby_cylinder(f"{tag} stud flange nut M5", x, y, z - base_t - CD_NUT_M5_H, CD_NUT_M5_FLANGE_D / 2, CD_NUT_M5_H,
+                               color=color, axis="z", n=12)]
 
 
 def cct_e_pos_points():
@@ -1252,7 +1360,7 @@ def cct_e_pos_points():
     lin, lout = INV_DISC_TERM_X
     sx, uz, hz = POS_BUS_STUD_X[1], EP_FASCIA_Z0 - 15, EP_FASCIA_Z0 + 16
     return {"Cct E + feed (8 AWG, (+) busbar -> 5005 40A)":
-                _dedup([(sx, 30 + BUSBAR_W, pb - 10), (sx, 65, pb - 10),                              # off the +X stud, under the 5026 jumper (clear of the PV lead, Yd49)
+                _dedup([(sx, BUS_YD_FACE, pb - 10), (sx, 65, pb - 10),                              # off the +X stud, under the 5026 jumper (clear of the PV lead, Yd49)
                         (INV_FEED_X, 65, pb - 10), (INV_FEED_X, INV_FEED_YD, pb - 10),
                         (INV_FEED_X, INV_FEED_YD, hz), (xc, INV_FEED_YD, hz),                       # down behind the fascia, over the fuse
                         (xc, fy, hz), (xc, fy, s_in), (xc, INV_STUD_YD, s_in)]),                   # down its face onto the top stud
@@ -1276,7 +1384,7 @@ def cct_e_feed():
          m6006("Inverter disconnect (Blue Sea 6006)", INV_DISC_CX, INV_DISC_CZ, EP_CTRL_FACE_YD)]
     p += [draw.ruby_pipe_run(nm, pts, r, color=col) for nm, pts in cct_e_pos_points().items()]
     p.append(draw.ruby_pipe_run("Cct E - return (8 AWG, (-) busbar -> inverter -)",
-                                _dedup([(NEG_BUS_STUD_X, 30 + BUSBAR_W, nb - 12), (NEG_BUS_STUD_X, 75, nb - 12),   # off the stud, under the battery − 2/0, in front of the 60A fuse
+                                _dedup([(NEG_BUS_STUD_X, BUS_YD_FACE, nb - 12), (NEG_BUS_STUD_X, 75, nb - 12),   # off the stud, under the battery − 2/0, in front of the 60A fuse
                                         (EP_X + EP_COL_W - 44, 75, nb - 12), (EP_X + EP_COL_W - 44, 48, nb - 12),          # back, left of the + lead
                                         (INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)]), r, color="#202020"))   # down behind the battery − 2/0
     p.append(draw.ruby_clip_run("Cct E - return", [(INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)], r=r))   # P-clips down the drop
@@ -1370,27 +1478,46 @@ def fan_b_flex_points():
 def cooler_inlet():
     """The evaporative cooler's supply inlet on the pinhole wall — owned here like the fans' baffle ducts (fans() /
     fan_duct()); the overview composes it. A fabricated light-trap BAFFLE BOX on the wall's inside face (Ventilation
-    Sheet 5): air enters through the gasket seat in the back plate, hits the baffle hung from the lid, runs DOWN the
+    Sheet 5): air enters through the Ø8in stub in the back plate, hits the baffle hung from the lid, runs DOWN the
     back channel, under the baffle and UP the front channel, out a slot in the top — two 180° turns, no line of sight.
-    Outside: the Ø200 flex rises off the cooler, turns 90° and plugs into the seat on a gasketed push-in coupling."""
+    The back plate's top + bottom flanges bolt (2× M8 each) into tapped flat bars stitch-welded to the wall's inner
+    flats, so the box stands off the wall by the bar thickness; the stub runs from the seat through the wall hole to
+    just inside the outer crests, sealed to the hole from outside. Outside: the Ø200 flex rises off the cooler, turns
+    90° and plugs into the stub on a gasketed push-in coupling."""
     x0, x1, z0, z1 = EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1
-    d, t, by, w = EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BOX_X1 - EVAP_BOX_X0
+    d, t, by, w, y0 = EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BOX_X1 - EVAP_BOX_X0, EVAP_BOX_YD0
+    fl, yi = EVAP_BOX_FLANGE, EVAP_BOX_YD0 + EVAP_BOX_T
     cx, cz, r = EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D / 2
     C = draw.C_DUCT
-    sq = 2 * r + 24                                         # gasket-seat collar block (square, round bore)
-    p = [draw.ruby_box("Cooler baffle box back plate", x0, 0, z0, w, t, z1 - z0, color=C, hole_axis="y", holes=[(cx, cz, r + 2)]),
-         draw.ruby_box("Cooler baffle box side (left)", x0, t, z0, t, d - t, z1 - z0, color=C),
-         draw.ruby_box("Cooler baffle box side (right)", x1 - t, t, z0, t, d - t, z1 - z0, color=C),
-         draw.ruby_box("Cooler baffle box floor", x0 + t, t, z0, w - 2 * t, d - 2 * t, t, color=C),
-         draw.ruby_box("Cooler baffle box front", x0 + t, d - t, z0, w - 2 * t, t, z1 - z0, color=C),
-         draw.ruby_box("Cooler baffle box lid (over the back channel)", x0 + t, t, z1 - t, w - 2 * t, by, t, color=C),
-         draw.ruby_box("Cooler baffle box baffle", x0 + t, by, z0 + EVAP_BAFFLE_GAP, w - 2 * t, t, z1 - z0 - EVAP_BAFFLE_GAP, color=C),
-         draw.ruby_box("Cooler baffle box gasket seat (Ø8in)", cx - sq / 2, t, cz - sq / 2, sq, EVAP_SEAT_L, sq, color=C,
-                       hole_axis="y", holes=[(cx, cz, r + 2)])]
-    # Outside: Ø200 flex off the cooler top → 90° → plugs into the seat on the gasketed push-in coupling.
+    p = [draw.ruby_box("Cooler baffle box back plate (+ wall flanges)", x0, y0, z0 - fl, w, t, z1 - z0 + 2 * fl, color=C,
+                       hole_axis="y", holes=[(cx, cz, EVAP_PLATE_HOLE_D / 2)]),
+         draw.ruby_box("Cooler baffle box side (left)", x0, yi, z0, t, d - t, z1 - z0, color=C),
+         draw.ruby_box("Cooler baffle box side (right)", x1 - t, yi, z0, t, d - t, z1 - z0, color=C),
+         draw.ruby_box("Cooler baffle box floor", x0 + t, yi, z0, w - 2 * t, d - 2 * t, t, color=C),
+         draw.ruby_box("Cooler baffle box front", x0 + t, y0 + d - t, z0, w - 2 * t, t, z1 - z0, color=C),
+         draw.ruby_box("Cooler baffle box lid (over the back channel)", x0 + t, yi, z1 - t, w - 2 * t, by, t, color=C),
+         draw.ruby_box("Cooler baffle box baffle", x0 + t, y0 + by, z0 + EVAP_BAFFLE_GAP, w - 2 * t, t,
+                       z1 - z0 - EVAP_BAFFLE_GAP, color=C)]
+    # Ø8in stub (seat → just inside the outer crests): a 1mm-wall tube drawn as a 48-gon with a round bore
+    ro, sy0 = EVAP_STUB_OD / 2, -(CONTAINER_CORRUGATION_DEPTH - EVAP_STUB_RECESS)
+    ring = [(cx + ro * math.cos(2 * math.pi * k / 48), cz + ro * math.sin(2 * math.pi * k / 48)) for k in range(48)]
+    p.append(draw.ruby_prism("Cooler inlet stub (Ø8in galvanized, seam-sealed to the back plate)", ring, sy0, EVAP_STUB_L,
+                             color=C, axis="y", holes=[(cx, cz, ro - 1)]))
+    # wall bars + flange bolts: a bar behind each flange, 2× M8×20 + washer from the room into its taps
+    bx0 = (x0 + x1) / 2 - EVAP_WALL_BAR_L / 2
+    for nm, zc in (("bottom", z0 - fl / 2), ("top", z1 + fl / 2)):
+        p.append(draw.ruby_box(f"Cooler box wall bar ({nm}, 5/16 x 1in, welded)", bx0, 0, zc - EVAP_WALL_BAR_W / 2,
+                               EVAP_WALL_BAR_L, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, color=draw.C_STEEL))
+        for sx in (-1, 1):
+            bx = (x0 + x1) / 2 + sx * EVAP_WALL_BOLT_DX
+            p.append(draw.ruby_cylinder("Cooler box flange washer M8", bx, yi, zc, 8, EVAP_WALL_WASHER_T,
+                                        color=draw.C_STEEL, axis="y"))
+            p.append(draw.ruby_bolt("Cooler box flange bolt M8x20", bx, -EVAP_WALL_BOLT_TAIL, zc, EVAP_WALL_BOLT_L,
+                                    radius=EVAP_WALL_BOLT_D / 2, axis="y", color="#3A3A42", head="far", nut=None))
+    # Outside: Ø200 flex off the cooler top → 90° → plugs into the stub on the gasketed push-in coupling.
     ext, cd, ch = -WALL_T, EVAP_D, EVAP_H
-    cpl_y0 = ext - (EVAP_COUPLING_L - EVAP_COUPLING_IN)
-    p.append(draw.ruby_cylinder("Cooler flex push-in coupling (8in, gasketed)", cx, cpl_y0, cz, r - 1, EVAP_COUPLING_L,
+    cpl_y0 = sy0 + EVAP_STUB_L - EVAP_COUPLING_L
+    p.append(draw.ruby_cylinder("Cooler flex push-in coupling (8in, gasketed)", cx, cpl_y0, cz, ro - 3, EVAP_COUPLING_L,
                                 color=draw.C_STEEL, axis="y"))
     p.append(draw.ruby_flex_run("Evap Flex Duct", [(cx, ext - 100 - cd / 2, ch), (cx, ext - 100 - cd / 2, cz), (cx, cpl_y0, cz)],
                                 r, color=C))

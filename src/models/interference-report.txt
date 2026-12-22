@@ -1,5 +1,5 @@
-routing-sources-sha: 3c43b9c18b4b
-model=construction  pipes=2480 solids=1567  interferences=0
+routing-sources-sha: 0829b2ab493c
+model=construction  pipes=2534 solids=1567  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4578,2265,184)  centerline 0mm < 14mm
@@ -36,6 +36,7 @@ cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 2 allowlisted
   [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2358)
   [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1114)
+parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
 grip-bolt orientation/grip flags: 37  (0 OPEN, 37 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)

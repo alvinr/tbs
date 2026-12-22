@@ -97,7 +97,7 @@ def _newell(P):
 
 
 def read(rb: str) -> dict:
-    """Parse model Ruby → {"g": [{n, p, tg, co, mn, mx, hidden}], "title": str}."""
+    """Parse model Ruby → {"g": [{n, p, tg, co, mn, mx, hidden, pts}], "title": str} (pts = the part's world vertices)."""
     defs = {}                         # defn var -> its CURRENT definition id (the var `defn` is reused per component)
     nid = 0
     groups, insts = [], []            # insts: (parent defn var | None, child defn var, transform, name, tag)
@@ -281,6 +281,6 @@ def read(rb: str) -> dict:
             continue
         for T, pname, ptag in paths.get(G["defn"], [(_IDENT, "root", "")]):
             P = [_apply(T, p) for p in G["pts"]] if T is not _IDENT else G["pts"]
-            out.append({"n": G["n"], "p": pname, "tg": G["tg"] or ptag, "co": G["co"], "hidden": G["hidden"],
+            out.append({"n": G["n"], "p": pname, "tg": G["tg"] or ptag, "co": G["co"], "hidden": G["hidden"], "pts": P,
                         "mn": [min(p[i] for p in P) for i in range(3)], "mx": [max(p[i] for p in P) for i in range(3)]})
     return {"title": title, "g": out}

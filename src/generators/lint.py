@@ -628,6 +628,25 @@ def warn_open_bolt_flags() -> tuple[bool, list[str]]:
     return True, []
 
 
+# ── WARNING: solids inside a plywood backing ─────────────────────────────────
+# check_interference.ply_pass flags any solid sharing material with a ply board (a clip, bracket, filter or plate
+# pushed into a backing — invisible to the pipe pass, which skips ply). Advisory while its first-run findings are
+# triaged: it rides the committed interference report like the --bolts flags, and lists every hit there.
+def warn_ply_intrusions() -> tuple[bool, list[str]]:
+    path = os.path.join(ROOT, _INTERFERENCE_REPORT)
+    if not os.path.exists(path):
+        return True, ["no interference report yet (the routing gate handles its presence)"]
+    rep = open(path, encoding="utf-8").read()
+    m = re.search(r"solids inside a plywood backing: (\d+)", rep)
+    if not m:
+        return True, ["interference report predates the plywood pass (next --write adds it)"]
+    if int(m.group(1)):
+        lines = rep[m.end():].splitlines()[1:1 + 2 * int(m.group(1))]
+        return False, ["solid(s) inside a plywood backing — move the part onto the face, or sanction it in "
+                       "check_interference._PLY_SANCTIONED with a reason:"] + ["  " + ln.strip() for ln in lines]
+    return True, []
+
+
 # ── WARNING: hardwired literal that should be a tbs_constants reference ──────
 # The "should have been a constant" drift class (Phase 4): a generator/model carries a numeric
 # literal that equals a tbs_constants value instead of importing it — so when the constant changes,
@@ -1937,6 +1956,7 @@ WARNINGS = [
     ("optional dep guards use except ImportError (arch/ABI-safe)", warn_narrow_dep_guard),
     ("no local redefinition of a tbs_constants palette color/FONT/BG", warn_local_palette_redef),
     ("grip-bolt orientation/grip flags triaged (--bolts, via interference report)", warn_open_bolt_flags),
+    ("no solid inside a plywood backing (via interference report)", warn_ply_intrusions),
     ("one-sided part change (registered part: 3D builder vs 2D sheets)", warn_one_sided_part_change),
     ("purchased parts drawn in 3D: modeled_const + eng-specs datasheet", warn_purchased_part_gaps),
 ]

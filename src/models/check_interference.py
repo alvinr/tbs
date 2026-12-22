@@ -16,6 +16,9 @@ group's world AABB, classifies them, and reports:
   3. VALVE CLASHES — every manual valve (BV-xx), diverter (3W-xx-xx), check valve (CV-x, the X1 one-way) and sampling valve (SV-xx) at catalog size: body, union nut, stem, handle and the
      hidden quarter-turn CLOSED-handle sweep, against boards, clips, frame, equipment, other valves and any
      pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
+  4. SOLIDS INSIDE A PLYWOOD BACKING (advisory) — any solid sharing material with a ply board: the pipe pass skips
+     ply as an obstacle, so a clip, bracket, filter or plate pushed into a backing was invisible.  Fasteners, pipe and
+     cable runs, a support board's routed windows and the triaged _PLY_SANCTIONED joints are exempt (see ply_pass).
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
     python3 src/models/check_interference.py --offline construction   # same audit, no SketchUp (regenerated .rb)
@@ -1074,6 +1077,7 @@ def main():
         print(f"  PIPE  {na:44.44s}")
         print(f"    +  PIPE  {nb:44.44s}  corner ({pt[0]},{pt[1]},{pt[2]})  no elbow/fitting")
     plate_hits = subplate_pass(data)
+    ply_pass(data)                    # advisory (see _PLY_SANCTIONED) — not in the exit code
     valve_hits = valves_pass(data)
     label_hits = labels_pass()
     elec_hits = electrical_pass()
@@ -1589,6 +1593,84 @@ def subplate_pass(data, tol=1.0):
         c = [round((max(P["mn"][i], S["mn"][i]) + min(P["mx"][i], S["mx"][i])) / 2) for i in range(3)]
         print(f"  PLATE {P['n']:42.42s} ({P['p']})")
         print(f"    x  {S['n']:44.44s} ({S['p']})  near ({c[0]},{c[1]},{c[2]})")
+    return len(out)
+
+
+# ── solids inside a plywood backing ──────────────────────────────────────────
+# The pipe pass skips ply as an obstacle (pipes pass through drilled holes in it, Rule 5) and the valve pass only sees
+# valves, so any other solid pushed into a backing board overlapped nothing: the pinhole-wall ply's corner notch ran
+# 42mm into the film-plane corner plate, and four Cct C cable clips sat 4mm inside its face, until 2026-12-22. This pass
+# flags every solid that shares more than `bite` of material with a ply part (ply-on-ply included). Not checked:
+# fasteners (screws, tee-nuts, bolts, shims and clip blocks are driven into or seated on the ply by design), pipe and
+# cable RUNS and their flex-jumper sleeves (their holes are Rule 5; a clip on a run IS checked), annotation, the room
+# shell, a valve seated in a notch cut for it (_VALVE_SEATED), and anything inside a support board's routed window.
+# Live, each box overlap is confirmed by sampling inside both solids, so a routed notch, slot or window clears it.
+# Offline (no faces) a box overlap counts only when a vertex of one part lies inside the other's box or one box spans
+# the other across two axes (a through-piercing) — that drops the bare-box hits of an angle's open corner, but a part
+# in a routed window still shows offline.
+# ADVISORY: the count line is printed without '=' so resend_models' no-regress compare and main()'s exit code ignore it
+# while the hits found on its first run (2026-12-22) are triaged; lint warns on any hit in the committed report.
+_PLY_NOT_OBSTACLE = ("container", "end wall", "side wall", "pinhole wall", "door wall", "floor slab", "ceiling",
+                     "roof", "tote", "ibc cage", "pallet", "swing", "zone", "envelope", "sweep", "clearance", "cone",
+                     "exclusion", "(movement ", "flex jumper",
+                     "cargo door leaf")   # the ghosted ISO door leaves are swung open by a DC (closed at its local pose)
+_PLY_SANCTIONED = [   # (solid pattern, ply pattern, reason) — triaged, by design
+    (re.compile(r"^(MPPT cross-member|EP access panel)"), re.compile(r"^Plywood side lip"),
+     "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Plywood side lip"), re.compile(r"^(MPPT cross-member|EP access panel)"),
+     "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Interior E-stop contact body"), re.compile(r"^EP access panel"),
+     "the contact body sits in the fascia's routed E-stop window, behind its steel mounting plate"),
+    (re.compile(r"^Cam latch 1619A74 shank"), re.compile(r"^Fixed left ply"),
+     "the 1619A74 quarter-turn cam latch mounts through its hole in the fixed left ply (body one side, cam the other)"),
+]
+
+
+def _ply_evidence(P, S, bite):
+    """Offline stand-in for the face test: a vertex of one part inside the other's box, or one box spanning the
+    other across two axes."""
+    def inside(p, g):
+        return all(g["mn"][i] + bite < p[i] < g["mx"][i] - bite for i in range(3))
+    if any(inside(p, P) for p in S.get("pts", ())) or any(inside(p, S) for p in P.get("pts", ())):
+        return True
+    for A, B in ((P, S), (S, P)):
+        if sum(A["mn"][i] <= B["mn"][i] and B["mx"][i] <= A["mx"][i] for i in range(3)) >= 2:
+            return True
+    return False
+
+
+def ply_pass(data, bite=1.0):
+    data = [g for g in data if g["p"] != "Cantilever Types" and not g["n"].startswith("Type ")]
+    plies = [g for g in data if _is_ply(g["n"]) and not any(k in g["n"].lower() for k in _NONSOLID_KEYS)]
+    others = [g for g in data if not is_fastener(g["n"])
+              and not (classify(g["n"])[0] == "pipe" and "clip" not in g["n"].lower())
+              and not any(k in g["n"].lower() for k in _NONSOLID_KEYS + _PLY_NOT_OBSTACLE)]
+    cands, seen = [], set()
+    for P in plies:
+        for S in others:
+            if S is P or S["n"] == P["n"]:
+                continue
+            if any(rs.search(S["n"]) and rp.search(P["n"]) for rs, rp, _ in _PLY_SANCTIONED):
+                continue
+            if any(S["n"].startswith(v) and P["n"] == o for v, o in _VALVE_SEATED):
+                continue
+            if not overlap(P, S, bite) or _in_board_cutout(S, P):
+                continue
+            k = (P["n"], S["n"])
+            if k in seen or (S["n"], P["n"]) in seen:
+                continue
+            if _OFFLINE is not None and not _ply_evidence(P, S, bite):
+                continue
+            seen.add(k)
+            cands.append((P, S))
+    real = _solid_overlap([[S["n"], S["mn"] + S["mx"], P["n"], P["mn"] + P["mx"]] for P, S in cands])
+    out = [(P, S) for (P, S), r in zip(cands, real) if r]
+    print(f"solids inside a plywood backing: {len(out)} (advisory)")
+    for P, S in out:
+        o = min(min(P["mx"][i], S["mx"][i]) - max(P["mn"][i], S["mn"][i]) for i in range(3))
+        c = [round((max(P["mn"][i], S["mn"][i]) + min(P["mx"][i], S["mx"][i])) / 2) for i in range(3)]
+        print(f"  PLY   {P['n']:44.44s}")
+        print(f"    x  {S['n']:44.44s} ({S['p']})  {o:.1f}mm deep near ({c[0]},{c[1]},{c[2]})")
     return len(out)
 
 

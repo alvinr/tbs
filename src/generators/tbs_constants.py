@@ -1707,16 +1707,14 @@ PWP_WAIST_Z       = 1000                         # DV-01 reach height (waist); w
 PWP_SV01_Z        = 1610                          # SV-01 valve-center Z — raised beside F-3 in the 2026-08-04 skid reorg (was PWP_WAIST_Z)
 # ── Filter-skid panel layout (2026-08-04 reorg) — single-sourced so the 2D panel diagrams match water.skp ──
 PWP_PANEL_X0      = 2780                          # ply left edge (low X)
-PWP_PANEL_X1      = 4575                          # ply right edge (high X, walkway side)
+PWP_PANEL_X1      = 4520                          # ply right edge (high X, walkway side) — one straight edge, 3mm short of the BR combined corner plate (asserted below)
 PWP_PANEL_Z0      = 200                           # ply bottom edge (Z AFF) — extended DOWN onto the near-walkway cantilever
 #   wall-plate tops (Z200) so the low runs (tray-sump suction Z230, the corridor drops) clip to the ply, not the bare wall
 PWP_PANEL_H       = TOP_RAIL_Z0 - PWP_PANEL_Z0    # 2128 — ply backing height (Z 200 → the near top side rail underside); full face, cut as 2 butt-jointed halves
-PWP_PANEL_NOTCH_BR = (10, 120)                    # (W, H) bottom-right corner notch — clears the film-plane right-rail end flange (X4569+, Z227–313)
-PWP_PANEL_NOTCH_TR = (30, 235)                    # (W, H) top-right corner notch — clears the right-rail saddle back-plate (X4549+, Z2132+)
 PWP_SROW_Z0       = 1150                          # skid-row base Z (P-04·SV-02·DV-02 under the filters)
 PWP_SV02_Z        = PWP_SROW_Z0 + 162             # 1312 — SV-02 valve-center Z (in-line ON the P-04→DV-02 row line; 60mm body, base 1282)
 PWP_DV02_Z        = PWP_SROW_Z0 + 162             # 1312 — DV-02 valve-center Z (= P-04 OUT / row line)
-PWP_ACC2_X        = (PWP_PANEL_X0 + PWP_PANEL_X1) // 2 + 180   # 3857 — ACC-02 (recycle-spray damper) center X
+PWP_ACC2_X        = 3857                          # ACC-02 (recycle-spray damper) center X — clears SV-02
 PWP_ACC2_Z0       = 970                           # ACC-02 base Z — raised 50mm (2026-12-08) so the stowed solar panels (top Z904) clear it by 66mm
 
 # Pump manifold pipe (1/2" PVC Sch-40)
@@ -2153,6 +2151,8 @@ assert min(FP_JOINT_BOLT_EDGE, FP_FAR_FLANGE_H - FP_JOINT_BOLT_EDGE - FP_FAR_BOL
 # BR COMBINED corner plate (near + far wall, X = RAIL_X_R): the BR rail seat plate widened inboard to back the walkway right
 # beam (walkway model fp_combined_corner_plate, Sheet F11). Z positions hang off the walkway arm TOP (RWK_ARM_TOP, Z115).
 FP_BR_PLATE_W        = 201   # plate width (mm): outboard edge RAIL_X_R + 75, inboard edge 0.2mm past the walkway beam's inboard face
+PWP_PANEL_EDGE_CLR   = RAIL_X_R + FP_CORNER_SEAT_PLATE_W / 2 - FP_BR_PLATE_W - PWP_PANEL_X1   # 3 — pinhole-wall ply right edge → the near BR corner plate inboard edge (X4523)
+assert PWP_PANEL_EDGE_CLR >= 3, "pinhole-wall ply edge runs into the BR combined corner plate"
 FP_BR_PLATE_ARM_DROP = 73    # plate bottom below the walkway arm top (mm) — the low bolt pair clears under the beam seat
 FP_BR_PLATE_BOLT_DROP = 55   # low wall-bolt row below the walkway arm top (mm) — 18mm above the plate bottom
 FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height above its seat (mm, whole — 0.4 under the 1in beam's top)

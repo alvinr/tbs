@@ -1193,8 +1193,8 @@ def sheet4():
     leader(ax, *PB(BD / 2, BW - BT / 2), bx0 + 185, by0 + 352,
            "BAR " + BAR_STOCK.replace(" (", "\n(") + f" RHS,\nfront face flush with the\nupright face; its back\n~{BAR_TOTE_GAP:.0f}mm off the tote face",
            fs=5.2, font=FONT, ha="left", va="top")
-    leader(ax, *PB(-CLEAT_T - IBC_BC_SCREW_HEAD_H, sz_), bx0 + 10, by0 + 62,
-           f"{IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} hex-washer-\nhead self-drillers (#3 point),\n15/64in (Ø{SCREW_CLR:.1f}) in the front plate,\ninto the bar's front wall only",
+    leader(ax, *PB(-CLEAT_T - IBC_BC_SCREW_HEAD_H, sz_), bx0 + 10, by0 + 76,
+           f"{IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} hex-\nwasher-head self-drillers\n(#3 point), 15/64in (Ø{SCREW_CLR:.1f})\nin the front plate, into\nthe bar's front wall only",
            fs=5.2, font=FONT, ha="left", va="top")
     leader(ax, *PB(BD * 0.7, -CLEAT_T), bx0 + 225, by0 + 62,
            f"{BC_PLATE}\nPLATE L: leg under\nthe bar + front\nplate (Plate 4)", fs=5.2, font=FONT, ha="left", va="top")

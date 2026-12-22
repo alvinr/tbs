@@ -39,6 +39,7 @@ os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 from tbs_constants import RAIL_OFF   # floor/ceiling offset for all equipment (mm)
 from tbs_constants import DIAGRAM_DPI, BG, C_ALUM, C_STEEL
 from tbs_constants import LT_DRUM_Z_BOT, LT_DRUM_HEIGHT
+from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_RIM, PROC_TRAY_PANEL_N
 DRUM_Z0    = LT_DRUM_Z_BOT   # drum bottom-cap underside (sill); its top-cap top is DRUM_H_LT
 DRUM_H_ELV = LT_DRUM_HEIGHT  # drum overall height in elevation (DRUM_H_LT − LT_DRUM_Z_BOT)
 DRUM_CY    = C_WID // 2  # drum center in Y direction = container width center = 1181mm
@@ -156,7 +157,7 @@ def sheet1():
     equip_blk(ax, DRUM_CX - DRUM_R, DRUM_Z0, DRUM_D, DRUM_H_ELV, C_LT_DRUM, lw=1.0, alpha=0.9, zorder=5)
     draw_cl_v(ax, DRUM_CX, DRUM_Z0, DRUM_Z0+DRUM_H_ELV+150)
     ax.text(DRUM_CX - DRUM_R / 2, DRUM_Z0+DRUM_H_ELV/2+175,
-            f"REVOLVING DRUM\nVERTICAL AXIS\nO{DRUM_D}x{fmt_mm(DRUM_H_ELV)} H",
+            f"REVOLVING DRUM\nVERTICAL AXIS\n{fmt_dia(DRUM_D)} × {fmt_mm(DRUM_H_ELV)} H",
             ha="center", va="center", fontsize=FS_SM-1.5, color=C_OUT,
             style="italic", zorder=6)
 
@@ -244,14 +245,14 @@ def sheet1():
     # (drums relocated to left zone — no drum column in right zone)
 
     # ── Processing tray (304 SS, optical zone floor) ─────────────────────────
-    TRAY_X0 = RAIL_X_L + 20     # 170mm — 20mm clearance inside rail
-    TRAY_X1 = RAIL_X_R - 20     # 4629mm
-    TRAY_H  = 50                # 50mm rim height
+    TRAY_X0 = PROC_TRAY_X_L
+    TRAY_X1 = PROC_TRAY_X_R
+    TRAY_H  = PROC_TRAY_RIM
     ax.add_patch(mpatches.Rectangle((TRAY_X0, 0), TRAY_X1 - TRAY_X0, TRAY_H,
                  facecolor=C_STEEL, edgecolor=C_OUT, linewidth=0.8,
                  alpha=0.6, zorder=4))
     ax.text((TRAY_X0 + TRAY_X1) / 2, TRAY_H / 2,
-            "PROCESSING TRAY (304 SS)  —  50mm rim  —  2 panels bolted at center",
+            f"PROCESSING TRAY (304 SS)  —  {fmt_mm(PROC_TRAY_RIM)} rim  —  {PROC_TRAY_PANEL_N} panels, lapped seams",
             ha="center", va="center", fontsize=FS_SM - 2, color=C_OUT,
             style="italic", zorder=5)
 
@@ -322,7 +323,7 @@ def sheet1():
         ("8",  "Pump manifold",                      "TBS-WS01"),
         ("9",  "Intake fan (Fan B, door panel)",     "TBS-EL01"),
         ("10", "Exhaust fan (Fan A, sealed end)",    "TBS-EL01"),
-        ("11", "Processing tray (304 SS, 2 panels)", "TBS-WS01"),
+        ("11", f"Processing tray (304 SS, {PROC_TRAY_PANEL_N} panels)", "TBS-WS01"),
         ("12", "Ext power panel (penetration box, exterior)", "TBS-EL01"),
     ]
     for i, (num, desc, ref) in enumerate(refs):
@@ -432,7 +433,7 @@ def sheet2():
             color=C_OUT, lw=1.5, zorder=7)
 
     ax.text(DRUM_CY, DRUM_Z0 + DRUM_H_ELV * 0.4,
-            f"REVOLVING DRUM\nVERTICAL AXIS\nO{DRUM_D}x{fmt_mm(DRUM_H_ELV)} H",
+            f"REVOLVING DRUM\nVERTICAL AXIS\n{fmt_dia(DRUM_D)} × {fmt_mm(DRUM_H_ELV)} H",
             ha="center", va="center", fontsize=FS_SM-0.5, color=C_OUT,
             style="italic", zorder=7)
 
@@ -491,7 +492,7 @@ def sheet2():
 
     draw_dim_h(ax, 0, C_WID, DIM_TOP - 150, f"Panel / container width  {fmt_mm(C_WID)}", fs=FS_SM)
     draw_dim_h(ax, DRUM_LEFT, DRUM_RIGHT, -150,
-               f"Drum O{fmt_mm(DRUM_D)}", fs=FS_SM, above=False)
+               f"Drum {fmt_dia(DRUM_D)}", fs=FS_SM, above=False)
     draw_dim_h(ax, 0, DRUM_CY, DIM_TOP-225,
                f"Drum center  {fmt_mm(DRUM_CY)} (= CW/2)", fs=FS_SM)
 

@@ -627,17 +627,18 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,086<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,135<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$5,130<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,837<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,808<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,515<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,556<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,106<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,078<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,413<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,850<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,491<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,528<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,169<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
 | Item | Supplier | Part / Notes |
 |------|----------|-------------|
 | 5mm (3/16in) UV-HDPE sheet (housing, ~7 m²) + 1/8" HDPE sheet (drum, ~7 m²) | [TAP Plastics](https://www.tapplastics.com/) / Curbell Plastics (SoCal); or Online Metals plastics | Housing = 2 rolled arc panels (H-mullion joints, no weld), one per sheet; drum = two half-blanks extrusion-welded at mid-arc, then rolled |
-| 5/16in 6061-T651 aluminum plate (2 caps, Ø749) + 1×1×1/8in 6061-T6 Al angle (2 rim rings) | [Online Metals](https://www.onlinemetals.com/) / Industrial Metal Supply (SoCal) | Water-jet the cap discs + hub bolt circle; roll the angle to R374.5 |
+| 5/16in 6061-T651 aluminum plate (2 caps, Ø749) | [Online Metals](https://www.onlinemetals.com/) / Industrial Metal Supply (SoCal) | Water-jet the cap discs + hub bolt circle |
+| 1×1×1/8in 6061-T6 Al angle, 8 ft (rim rings, channel strips + L-clips, corner-zone ribs: 7 sticks) | [Grainger 2EYP1](https://www.grainger.com/product/2EYP1) / Metal Supermarkets | Roll 2 sticks to R374.5 for the rim rings; store pickup (8 ft is oversize to ship) |
 | 1/8" 18-8 SS blind rivets — [97525A425](https://www.mcmaster.com/97525A425/) (shell→cap) + [97525A435](https://www.mcmaster.com/97525A435/) (housing→frame) — + 3M Scotch-Weld DP8010 adhesive | [McMaster-Carr](https://www.mcmaster.com/); [3M DP8010](https://www.3m.com/3M/en_US/p/d/b40071180/) | Shell→cap ~31/cap @ ~60mm; housing→frame ~12/edge @ ~150mm; drill Ø3.3 (#30); DP8010 is the structural bond + light seal for HDPE (low surface energy) |
 | SKF 6215-2RS1 bearing (×2) | Bearing World — Anaheim CA; or Applied Industrial Technologies | 75mm ID, sealed, C3 clearance |
 | 1045 round bar Ø5in × 6in — both stub shafts | [McMaster-Carr 8924K526](https://www.mcmaster.com/8924K526/) / Metal Supermarkets | One length turns the upper stub + flange and the plain lower stub |

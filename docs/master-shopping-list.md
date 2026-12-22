@@ -16,7 +16,7 @@ All prices USD.
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,892 | $5,971 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $9,581 | $11,064 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
-| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $5,130 | $5,837 |
+| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,808 | $5,515 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,634 | $4,519 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,825 | $3,789 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,086 | $3,135 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,172** | **~$48,536** |
+| **TOTAL (base build + 50-print run)** | **~$38,850** | **~$48,214** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 133 | $6,424–$7,195 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 131 | $12,103–$13,884 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 131 | $11,781–$13,562 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 93 | $5,549–$6,294 |
 | far-walkway | the film-plane wall, up to the far walkway | 76 | $5,192–$6,271 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,251–$5,112 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 56 | $6,357–$9,195 |
-| **Total** | | **557** | **$39,876–$47,951** |
+| **Total** | | **557** | **$39,554–$47,629** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -93,10 +93,10 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| 1 × 1 × 1/8in 6061-T6 Al angle, 84in length — ORDER 2 (one per rolled rim ring, R374.5) | 2 ea | Steel service center | lightlock | left | $113 |
+| [1 × 1 × 1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — ORDER 2 (one per rolled rim ring, R374.5)](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | lightlock | left | $24 |
 | [1"×1"×1/8" Al angle, 8 ft — corner-zone skin ribs](https://www.grainger.com/product/2EYP1) (2EYP1) | 3 ea | Grainger | panel | left | $37 |
 | [1/2 × 1/2 × 1/8in 6063-T5 Al U-channel, 8 ft — rotating-drum opening-edge stiffeners (×2)](https://www.mcmaster.com/9001K428/) (9001K428) | 2 ea | McMaster-Carr | lightlock | left | $53 |
-| 1×1×1/8in 6061-T6 Al angle — channel-support beams (×4) + rivets | 4 48in | Steel service center | lightlock | left | $258 |
+| [1×1×1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — channel-support beams (×4) + H-mullion L-clips](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | lightlock | left | $24 |
 | 5/16in (0.313in) 6061-T651 aluminum plate, 2 pieces 30 × 30in — 2 drum caps (Ø749) | 1 lot | Steel service center | lightlock | left | $885 |
 | [6061 aluminum bar ¼ × 3½in, 3 ft — skate carriage plates (×4)](https://www.mcmaster.com/8975K612/) (8975K612) | 1 3 ft bar | McMaster-Carr | film | far-walkway | $39 |
 | [6061 aluminum bar ¾ × 1in, 2 ft — J1 spacers (4 × 148mm, plain)](https://www.mcmaster.com/8975K14/) (8975K14) | 1 2 ft bar | McMaster-Carr | film | far-walkway | $24 |
@@ -115,7 +115,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | ICP-01 front-plate stock — 6061-T6 round bar Ø190×22 | 1 ea | Steel service center | front-board | pinhole-wall | $22 |
 | ICP-03 retaining-ring stock — 6061-T6 | 1 ea | Steel service center | front-board | pinhole-wall | $8 |
 | [Telescoping aluminum pool pole, 4–8 ft](https://www.amazon.com/dp/B0FHPSPD4T) (B0FHPSPD4T) | 1 ea | Amazon | spray | center | $15 |
-| **aluminum subtotal** | | | | | **$3,105–$3,221** |
+| **aluminum subtotal** | | | | | **$2,783–$2,899** |
 
 ### bearings-motion
 
@@ -696,7 +696,7 @@ Where each part lives in the container — the pinhole wall between the left and
 |----------|-----------|-------|-----------|
 | Local fab | 90 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,276–$9,421 |
 | McMaster-Carr | 271 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,892–$8,963 |
-| Steel service center | 43 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $6,362–$7,537 |
+| Steel service center | 41 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $5,992–$7,167 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |
 | Amazon | 39 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,081–$2,096 |
@@ -709,8 +709,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Powerwerx | 8 | electrical-distribution, electrical-power | $671 |
 | SoCal reconditioner | 1 | water-equipment | $600 |
 | Local machine shop | 1 | fabrication-labor | $250–$500 |
+| Grainger | 9 | aluminum, fasteners-hardware, seals-gaskets | $471 |
 | Metals Depot | 3 | steel-structural | $373–$441 |
-| Grainger | 7 | aluminum, fasteners-hardware, seals-gaskets | $422 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Fictiv | 1 | fabrication-labor | $150–$350 |

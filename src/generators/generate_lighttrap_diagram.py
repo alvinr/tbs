@@ -2494,7 +2494,7 @@ def draw_sheet13():
         ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
         ("H-mullion L-clip", "1×1×1/8in 6061-T6 angle (offcut)", 2 * LT_HBAR_N, f"{LT_HBAR_CLIP_L}", f"M{LT_HBAR_END_BOLT} to the strip, {LT_HBAR_CLIP_RIVETS}× rivets to the mullion (Sheet 9)"),
         ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"riveted @{LT_DRUM_CHAN_RIVET_PITCH} thru both legs + shell (Sheet 3)"),
-        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, f"{round(math.radians(LT_SHELL_ARC) * LT_CAP_OD / 2)} arc", f"rolled {LT_SHELL_ARC}° to R{fmt_num(LT_CAP_OD / 2)}, 1 × 84in stick each (Sheet 4)"),
+        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, f"{round(math.radians(LT_SHELL_ARC) * LT_CAP_OD / 2)} arc", f"rolled {LT_SHELL_ARC}° to R{fmt_num(LT_CAP_OD / 2)}, 1 × 8 ft stick each (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))
     fig.patch.set_facecolor(BG)

@@ -137,6 +137,37 @@ MX_L, MX_R, MZ_LO, MZ_HI = 200, 200, 250, 170
 SIDE_LABEL = {"BV-02 riser (P-05 suction)"}   # low risers labelled from the left, clear of the windows above them   # panel margins around each board (mm)
 
 
+def _board_outline(ax, box, cutouts, tol=0.5):
+    """The ply's true outline: the board rectangle less any span a notch opens onto it, plus each cutout's edges that
+    lie inside the board (a notch's open sides are free space, not an edge)."""
+    bx0, bx1, z0, z1 = box
+    kw = dict(color=C_PLY_E, lw=1.6, zorder=4, solid_capstyle="butt")
+
+    def gaps(lo, hi, spans):
+        segs, cur = [], lo
+        for s0, s1 in sorted(spans):
+            if s0 > cur:
+                segs.append((cur, s0))
+            cur = max(cur, s1)
+        if cur < hi:
+            segs.append((cur, hi))
+        return segs
+
+    for zc, side in ((z0, "lo"), (z1, "hi")):
+        spans = [(a0, a1) for a0, a1, c0, c1 in cutouts if abs((c0 if side == "lo" else c1) - zc) < tol]
+        for s0, s1 in gaps(bx0, bx1, spans):
+            ax.plot([s0, s1], [zc, zc], **kw)
+    for xc, side in ((bx0, "lo"), (bx1, "hi")):
+        spans = [(c0, c1) for a0, a1, c0, c1 in cutouts if abs((a0 if side == "lo" else a1) - xc) < tol]
+        for s0, s1 in gaps(z0, z1, spans):
+            ax.plot([xc, xc], [s0, s1], **kw)
+    for a0, a1, c0, c1 in cutouts:
+        for (xa, za), (xb, zb), on_edge in (((a0, c0), (a1, c0), abs(c0 - z0) < tol), ((a0, c1), (a1, c1), abs(c1 - z1) < tol),
+                                            ((a0, c0), (a0, c1), abs(a0 - bx0) < tol), ((a1, c0), (a1, c1), abs(a1 - bx1) < tol)):
+            if not on_edge:
+                ax.plot([xa, xb], [za, zb], color=C_PLY_E, lw=1.0, zorder=4, solid_capstyle="butt")
+
+
 def draw_board(ax, b):
     """One board, face-on (X across, Z up), straight from its spec: ply + routed windows + L-brackets +
     pipe runs + every P-clip, dimensioned."""
@@ -147,9 +178,10 @@ def draw_board(ax, b):
     ax.set_aspect("equal")
     ax.axis("off")
 
-    _rect(ax, bx0, z0, bw, h, C_PLY, ec=C_PLY_E, lw=1.6, z=2)
+    _rect(ax, bx0, z0, bw, h, C_PLY, ec="none", lw=0, z=2)
+    _board_outline(ax, (bx0, bx1, z0, z1), b["cutouts"])
     for a0, a1, c0, c1 in b["cutouts"]:            # routed windows (through)
-        _rect(ax, a0, c0, a1 - a0, c1 - c0, C_BG, ec=C_PLY_E, lw=1.0, z=3)
+        _rect(ax, a0, c0, a1 - a0, c1 - c0, C_BG, ec="none", lw=0, z=3)
         ax.text((a0 + a1) / 2, c0 - 6, f"{fmt_num(a1 - a0)}×{fmt_num(c1 - c0)}", ha="center", va="top",
                 fontsize=4.8, color=C_PLY_E, zorder=9, bbox=LBL_BG, **FONT)
 
@@ -247,7 +279,7 @@ def draw_sheet1():
     draw_notes(ax_n, [
         "NOTES:",
         f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(bw)} long to fit between the bracket screw legs in the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
-        f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16 angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
+        f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
         f"3. {n_clips} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions; pipes are drawn over their clamped length.",
         f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(by['far-upper']['run_clips'])} flush P-clips." if "far-upper" in by else "4. —",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(cp.DSW_H)}×{fmt_mm(cp.DSW_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",

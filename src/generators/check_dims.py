@@ -98,6 +98,30 @@ def _is_inch_stock(v) -> bool:
     return abs(v / _SIXTEENTH - round(v / _SIXTEENTH)) < 0.012
 
 
+_FRAC = r"(?:\d+-\d+/\d+|\d+/\d+|\d*[½¼¾⅛⅜⅝⅞]|\d+)"
+_STOCK_NOUNIT = re.compile(rf"(?<![\w./])(?:{_FRAC}\s*[×x]\s*){{1,2}}(?:{_FRAC}|0?\.\d{{2,3}})(?=[^\w/.\d\-×x\"”]|$)")
+
+
+def unitless_inch_stock(text: str) -> list[tuple[int, str]]:
+    """(line, size) for each imperial stock size in a string literal written with no unit — `1×1×3/16` or
+    `2×2×0.120` read as mm on a sheet that says ALL DIMS IN mm. A size counts as imperial when it carries a fraction
+    or a decimal-inch wall; it must be followed by `in` or `"` (fmt_stock / fmt_tube / fmt_in do this)."""
+    out = []
+    for i, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("#"):
+            continue
+        for lit in re.finditer(r'f?"(?:[^"\\\n]|\\.)*"|f?\'(?:[^\'\\\n]|\\.)*\'', line):
+            for m in _STOCK_NOUNIT.finditer(lit.group(0)):
+                g = m.group(0)
+                if not re.search(r"/|[½¼¾⅛⅜⅝⅞]|×\s*0?\.\d{2,3}$", g):
+                    continue
+                tail = lit.group(0)[m.end():m.end() + 6]
+                if re.match(r'\s*(?:in\b|\\?"|mm|”|-in|[×x]\s*[\d{½¼¾⅛⅜⅝⅞])', tail):
+                    continue
+                out.append((i, g))
+    return out
+
+
 def inch_as_mm(text: str) -> list[tuple[int, str]]:
     """(line, finding) for each fmt_mm / fmt_dia / fmt_num call fed an inch-stock tbs_constants value (directly, via an
     `import … as`, or a plain local alias) on a line that doesn't also print that name inch-first."""

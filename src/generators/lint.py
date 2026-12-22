@@ -1459,7 +1459,8 @@ def _inch_scan_tree() -> dict:
 
 def gate_inch_stock_labels() -> tuple[bool, list[str]]:
     """Purchased imperial stock is labelled inch-first (fmt_stock / fmt_tube / fmt_in, mm in brackets); a label that
-    prints an inch-stock constant through fmt_mm / fmt_dia / fmt_num may only fall, per staged generator (ratchet)."""
+    prints an inch-stock constant through fmt_mm / fmt_dia / fmt_num may only fall, per staged generator (ratchet).
+    A typed stock size with a fraction or decimal-inch wall and no unit (`1×1×3/16`, `2×2×0.120`) fails outright."""
     import check_dims
     files = sorted(f for f in _staged() if _inch_scope(f))
     if not files:
@@ -1470,6 +1471,10 @@ def gate_inch_stock_labels() -> tuple[bool, list[str]]:
         t = _index_text(f)
         if t is None:
             continue
+        bare = check_dims.unitless_inch_stock(t)
+        if bare:
+            issues.append(f"{f}: {len(bare)} imperial stock size(s) with no unit (reads as mm under ALL DIMS IN mm) — add in:")
+            issues += [f"    line {ln}: {g}" for ln, g in bare]
         hits = check_dims.inch_as_mm(t)
         b = base.get(f, 0)
         if len(hits) > b:

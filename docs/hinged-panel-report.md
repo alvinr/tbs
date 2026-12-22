@@ -107,7 +107,7 @@ is slightly lower than the whole-panel figure carried in the
 |-------|-----------|-------------|---:|
 | **A · Skins + frame** | Fan ply band (18mm) | Fan B corner, 0.415m × 0.89m, set into the bay | 4.0 |
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
-|  | Corner Al stiffener ribs | 1×1×1/8 6061 angle, 4 vertical, 5.62m | 2.3 |
+|  | Corner Al stiffener ribs | 1×1×1/8in 6061 angle, 4 vertical, 5.62m | 2.3 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE, Ø800 aperture deducted | 12.2 |
 | | **A subtotal** | | **81.6** |

@@ -2284,7 +2284,7 @@ def sheet_e9():
     _rect(ax, mag_cx - MAG_D / 2, y_c, MAG_D, MAG_H, C_MAG, z=7)                    # encased magnet
     _rect(ax, mag_cx - MAG_STUD_D / 2, y_c + MAG_H, MAG_STUD_D, MAG_STUD_L, C_STEEL, z=7)   # M6 stud
     _rect(ax, mag_cx - MAG_KNOB_W / 2, y_c + MAG_H, MAG_KNOB_W, MAG_KNOB_L, "#3A3A40", z=8)   # two-arm knob (65035K26)
-    leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8 Al)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8in Al)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, 110, 1.5, 104, -10, f"ACM backing ({DIBOND_T}mm)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, tape_x0 + MAG_TAPE_W - 3, DIBOND_T + MAG_TAPE_T * 0.5, 70, 14,
            f"receptive strip, rubber + iron oxide ({fmt_mm(MAG_TAPE_W)})", fs=6, font=FONT, bbox=LBL_BG)

@@ -1614,7 +1614,7 @@ def sheet5():
     notes = [
         "FLOOR-LEG CANTILEVER SUPPORT:",
         f"1. {len(LEFT_WK_CANT_LEG_YDS)} brackets bolted to BARE FLOOR (leg X{LEFT_WK_CANT_LEG_X}) - zero tray/wall contact.",
-        f"2. foot plate + 2×2×0.120 post + 2×1×0.120 arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(std)}.",
+        f"2. foot plate + 2×2×0.120in post + 2×1×0.120in arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(std)}.",
         f"3. 3 punch-out brackets EXTEND to X{fmt_num(wide)} on {LEG_TUBE_WIDE} arms (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. arms clear the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_MIN)}; zero tray contact.",
         f"5. DRUM-EXIT PUNCH-OUT: deck deepened to {fmt_mm(WALKWAY_LEFT_WIDE_W)} over Yd{WALKWAY_LEFT_WIDE_YD_L}–{WALKWAY_LEFT_WIDE_YD_R} — landing at the"
@@ -1693,7 +1693,7 @@ def sheet6():
     # Post 50x50 (sub-plate top to grate bottom) — cut shorter by the plate thickness
     axA.add_patch(Rectangle((legx - post / 2, post_z0), post, grate_bot - post_z0, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))
     leader(axA, legx - post / 2, grate_bot * 0.55, legx - 70, grate_bot * 1.25,
-           f"2×2×0.120 STEEL\nSHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {_WW['WW7']}",
+           f"2×2×0.120in STEEL\nSHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {_WW['WW7']}",
            color=C_OUT, fs=5.5, ha="center", va="center", arrow_style="-|>", font=FONT)
     # Cantilever arm (Z75-115) reaching to the grate inner edge (X470)
     axA.add_patch(Rectangle((arm_x0, arm_z0), std_reach - arm_x0, grate_bot - arm_z0,
@@ -1746,7 +1746,7 @@ def sheet6():
     notes = [
         f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
         f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
-        f"2. 2×2×0.120 steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
+        f"2. 2×2×0.120in steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
         f"3. Arm top Z{fmt_num(grate_bot)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. The arm soffit (Z{fmt_num(arm_z0)}) clears the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}"
         f" — worst at the Yd{yd_s} bracket, where the 1:200 pan floor is highest (drawn).",

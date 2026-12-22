@@ -514,7 +514,7 @@ def sheet2():
     # ── CENTER ZONE = B2 PUNCH-OUT BAY ───────────────────────────────────────
     # The center zone is a rigid box protruding forward (depth from the panel
     # interior face Y_INT out to BAY_FRONT_X) that encloses the offset Ø800 housing.
-    # The center-zone JAMBS (2×2×0.120 RHS, Sheet 8) sit in the panel depth, each butted + welded to a cage back
+    # The center-zone JAMBS (2×2×0.120in RHS, Sheet 8) sit in the panel depth, each butted + welded to a cage back
     # post's outboard face; the bay side walls are THIN 1/8″ HDPE that stop at the panel plane (drawn exaggerated
     # for visibility — true wall = BAY_WALL_T 3.18mm).
     for jy in (HP_JAMB_YD_L, HP_JAMB_YD_R):
@@ -1241,7 +1241,7 @@ def sheet3():
     LXB = 1283
     for (px, pz), (ty, txt) in [
             ((PANEL_FAN_PLY_T / 2, (_BZ0 + ZB_T) / 2), (ZB_T - 16, f"Fan-B ply band ({fmt_mm(PANEL_FAN_PLY_T)}, bare)\non the beam (Sheet 13)")),
-            ((BRACE_RHS / 2, PANEL_FLOOR_GAP_SIDE + BRACE_RHS / 2), (ZB_T - 62, "Leaf bottom beam — 2×2×0.120 RHS\n(corner bay bottom at the step line)")),
+            ((BRACE_RHS / 2, PANEL_FLOOR_GAP_SIDE + BRACE_RHS / 2), (ZB_T - 62, "Leaf bottom beam — 2×2×0.120in RHS\n(corner bay bottom at the step line)")),
             ((_AX0 - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - APRON_LIP_DROP / 2), (PANEL_FLOOR_GAP_SIDE - 5, "LIP cleat B1 (ply) — downstand under the\nleaf; the strip top butts it (Sheet 16)")),
             ((_AX0 - APRON_STRIP_T / 2, _B2_TOP - APRON_B2_H / 2), (_B2_TOP - 30, "B2 batten on the strip — door-side span\nlatches bridge B1 ↔ B2 (Sheet 16)")),
             ((PANEL_CORNER_T - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - 90), (APRON_BASE_TOP + 40, "PULL-OUT strip (removable) — lifts out\nof the chamfer for the transport swing")),
@@ -1302,8 +1302,8 @@ def sheet3():
             ((HEADER_PLATE_X0 + HEADER_PLATE_T, hB + 24), (hC - 29, f"HEADER PLATE — {fmt_in(HEADER_PLATE_T)[:-2]} × {fmt_in(HEADER_PLATE_H)} flat bar,\nZ{fmt_num(HEADER_PLATE_Z0)}–{fmt_num(HEADER_PLATE_Z1)} (Sheet 12 Detail B)")),
             ((xw + LT_FRAME_ANCHOR_HEAD_K, hB - 4), (hB - 12, f"M10×{LT_FRAME_ANCHOR_L} + rivet nut, {HEADER_PLATE_BOLT_N} along the header")),
             ((-HP_EPDM_GAP / 2, -HP_EPDM_W / 2), (-22, f"{fmt_shape(HP_EPDM_W, HP_EPDM_T)} EPDM,\ncompressed to {fmt_mm(HP_EPDM_GAP)}")),
-            ((HP_TOP_RAIL_D / 2, -BRACE_RHS / 2), (-55, "Leaf top rail — 2×1×0.120 RHS on edge (Sheet 8)")),
-            ((BRACE_RHS / 2, (hb0 + hb1) / 2), (-88, "Corner bay top beam — 2×2×0.120 RHS; the skins'\n9001K936 channels end just below (Sheet 20)"))]:
+            ((HP_TOP_RAIL_D / 2, -BRACE_RHS / 2), (-55, "Leaf top rail — 2×1×0.120in RHS on edge (Sheet 8)")),
+            ((BRACE_RHS / 2, (hb0 + hb1) / 2), (-88, "Corner bay top beam — 2×2×0.120in RHS; the skins'\n9001K936 channels end just below (Sheet 20)"))]:
         _leader(ax, CX(px), CY(ph), CX(92), CY(th), txt, color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -1346,7 +1346,7 @@ def sheet3():
     ax.plot([DDX(-45), DDX(-45)], [DDY(-52), DDY(52)], color=C_CL, lw=0.8, ls=(0, (6, 4)), zorder=20)
     _leader(ax, DDX(0), DDY(-30), DDX(40), DDY(-40), f"FIXED left box — {fmt_mm(HP_FIXED_BOX_T)} welded tube\n+ {fmt_mm(HP_FIXED_PLY_T)} ply (bolted to the door frame)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
     _leader(ax, DDX(0), DDY(0), DDX(40), DDY(2), f"EPDM cut-seal bulb across the {fmt_mm(HP_CUT_GAP)} running\ngap — bonded to the fixed edge, compressed\nby the shut stile (the stile dips {HP_CUT_DIP:.1f}mm\nin the first degree)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
-    _leader(ax, DDX(0), DDY(30), DDX(40), DDY(35), "Free-edge STILE, 2×2×0.120 RHS —\nswings (the joint opens)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
+    _leader(ax, DDX(0), DDY(30), DDX(40), DDY(35), "Free-edge STILE, 2×2×0.120in RHS —\nswings (the joint opens)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ── Title block (portrait sheet — taller box, smaller fonts, clipped) ──────
     title_block(ax, f"SHEET 3 OF {HP_SHEETS}",
@@ -2453,7 +2453,7 @@ def sheet12():
     _leader(ax, *P(2, 120), Ax + 2, 2, f"FIXED LEFT BOX\n({fmt_mm(FW)} welded plate)", color=C_OUT, fs=5.6)
     _leader(ax, *P(22, 112), Ax + 34, -20, f"STRIKE DOUBLER {fmt_mm(HP_LATCH_STRIKE_T)} under the\ninterior flange — the cam bears on it", color=C_OUT, fs=5.6)
     _leader(ax, *P(34, yc + sw / 2), Ax + 150, -40, f"{fmt_num(HP_LATCH_SLOT[0])} × {fmt_mm(HP_LATCH_SLOT[1])} VERTICAL SLOT (ply + flange + doubler):\nreleased, the cam turns UP into it and the leaf swings clear", color=C_OUT, fs=5.6)
-    _leader(ax, *P(12, cut + 40), Ax - 2, 168, "LEAF FREE-EDGE STILE\n(2×2×0.120 RHS)", color=C_OUT, fs=5.6)
+    _leader(ax, *P(12, cut + 40), Ax - 2, 168, "LEAF FREE-EDGE STILE\n(2×2×0.120in RHS)", color=C_OUT, fs=5.6)
     _leader(ax, *P(67, cut + 45), Ax + 130, 170, f"STAND-OFF BAR + {fmt_mm(HP_LATCH_TAB_T)} BRIDGE TAB\n(steel, welded to the stile; swings with the leaf)", color=C_OUT, fs=5.6)
     _leader(ax, *P(xc - 3, yc - 20), Ax - 16, 44, f"CAM ({fmt_mm(HP_LATCH_CAM_REACH)} reach) —\ndraws the leaf\nOUTWARD onto its stop", color=C_OUT, font=FONT_B, fs=5.6)
     _leader(ax, *P(xf + 50, yc + 6), Ax + 181, 115, "LIFT-AND-TURN HANDLE\n(interior face — egress)", color=C_OUT, font=FONT_B, fs=5.6)
@@ -2556,7 +2556,7 @@ def sheet13():
     ax.plot([bx0 - 10, bx0 + PLY + 10], [byy + R + g + 60] * 2, color=C_DIM, lw=0.6, ls=(0, (8, 3)))
     ax.text(bx0 - 22, byy - 6, "EXTERIOR", ha="center", fontsize=6.2, color=C_DIM, **FONT)
     ax.text(bx0 + R + 22, byy - 6, "INTERIOR", ha="center", fontsize=6.2, color=C_DIM, **FONT)
-    _leader(ax, *dB(R / 2, 6), bx0 - 40, byy + 20, "free-edge stile\n2×2×0.120 RHS", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, *dB(R / 2, 6), bx0 - 40, byy + 20, "free-edge stile\n2×2×0.120in RHS", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, *dB(PLY / 2, R + 50), bx0 - 40, byy + 130, f"{fmt_mm(PLY)} Fan-B ply (bare),\nexterior face FLUSH with\nthe frame's (Sheet 11)", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, *dB(PLY + T / 2, R + L - 4), bx0 + 110, byy + 120, f"tab {fmt_mm(T)} × {fmt_mm(L)} × {fmt_mm(HP_BAND_TAB_H)} steel,\nWELDED to the stile face,\nlies on the ply's interior face", color=C_OUT, font=FONT_B, fs=6.2)
     _leader(ax, *dB(PLY + T + 3, R + 3), bx0 + 110, byy + 20, "fillet weld\n(interior side)", color=C_OUT, fs=6.2)

@@ -1306,7 +1306,7 @@ def sheet4():
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)}\n(2 PLY)", fs=5, font=FONT, above=False, lbl_bg=True)
     leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 55, dy0 + 50,
-           "ONE 1×1×3/16 ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
+           "ONE 1×1×3/16in ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
            f"RP1: #14 × 3/4in\nrounded head, from\nthe sealed-end side:\nupstand ({fmt_dia(TAB_HOLE_D)}) →\nrear panel", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp3, dx0 + 14, dy0 + 32,
@@ -1331,7 +1331,7 @@ def sheet4():
     ax.add_patch(Rectangle((qx + 120, qy + 88), 18, 8, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=8))        # tee-nut rectangle (board back/top)
     ax.add_patch(Rectangle((qx + 125, qy + 60), 8, 32, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=8))       # screw shank up through the leg+board
     ax.fill([qx + 123, qx + 135, qx + 132, qx + 126], [qy + 60, qy + 60, qy + 66, qy + 66], color=C_BOLT, zorder=9)  # CSK head under the leg
-    leader(ax, qx + 90, qy + 60, qx + 40, qy - 60, "1×1×3/16 L → post:\n2× 1/4in flat-head thread-cutting\n(92485A705), CSK flush in the leg\n(SP2); the board butts the leg", fs=6, font=FONT, ha="left")
+    leader(ax, qx + 90, qy + 60, qx + 40, qy - 60, "1×1×3/16in L → post:\n2× 1/4in flat-head thread-cutting\n(92485A705), CSK flush in the leg\n(SP2); the board butts the leg", fs=6, font=FONT, ha="left")
     leader(ax, qx + 138, qy + 90, qx + 176, qy + 160, "board → tee-nut\n+ CSK (SP1)", fs=6, font=FONT, ha="left")
 
     # (DETAIL F removed — the walkway arm → upright CJ connection is fully drawn on Sheet 5: the VIEW A
@@ -1526,7 +1526,7 @@ def sheet5():
         ax.plot([hx - 4, hx + 4], [zt_, zt_ + 4], color=C_OUT, lw=0.5, zorder=10)          # thread ticks — in the tapped ARM
     ax.add_patch(Polygon([(hx - 12, zbt), (hx + 12, zbt), (hx + 4, zbt - wt), (hx - 4, zbt - wt)], closed=True, fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))  # flat head, countersunk flush
     leader(ax, hx + mw, (zab + zs) / 2, hx + mw + 14, (zab + zs) / 2, f"cantilever ARM (solid)\n— M{RWK_HL_SCREW_D} TAPPED", fs=5.0, font=FONT, ha="left")
-    leader(ax, hx + mw, zbt - 20, hx + mw + 14, zbt - 24, "walkway long beam — 2×1×0.120\nTUBE, bottom notched away\nat the lap (hollow)", fs=5.0, font=FONT, ha="left")
+    leader(ax, hx + mw, zbt - 20, hx + mw + 14, zbt - 24, "walkway long beam — 2×1×0.120in\nTUBE, bottom notched away\nat the lap (hollow)", fs=5.0, font=FONT, ha="left")
     leader(ax, hx - 10, zbt - 2, hx - 150, zbt + 22, f"M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} flat-head,\ncountersunk flush in the\ntop wall (grating sits flat)", fs=5.0, font=FONT, ha="right")
     ax.add_patch(Rectangle((hx - mw - 12, 214), 2 * mw + 24, 20, fc="#C8D8E8", ec=C_OUT, lw=1.0, alpha=0.5, zorder=4))  # spray beam (context, below)
     ax.text(hx, 200, "spray beam (context) — nothing below the arm", fontsize=4.6, ha="center", va="center", color=C_DIM, **FONT, zorder=8)

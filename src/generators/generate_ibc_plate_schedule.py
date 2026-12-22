@@ -81,11 +81,11 @@ SCREWS      = f"{IBC_BC_SCREW_N}× #12-14 × ¾in hex-washer-head self-drillers"
 
 # Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #14 × 3/4in sheet-metal screw through the tab into
 # the rear panel).
-TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×3/16 angle (bracket-angle-stock)
+TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×3/16in angle (bracket-angle-stock)
 TAB_HOLE_D            = SMS14_CLR_D   # #14 clearance
 TAB_HOLE_TOP          = 25        # hole center down from the tab top
 
-# Side-panel L-bracket (1×1×3/16 angle, bracket-angle-stock; SP1: 1× M6 flat-head into a captive M6 tee-nut).
+# Side-panel L-bracket (1×1×3/16in angle, bracket-angle-stock; SP1: 1× M6 flat-head into a captive M6 tee-nut).
 PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
 PRUN_HOLE_D                = 6.6  # Ø6.6 clearance for M6 (ISO 273 medium)
 SP2_HOLE_END = PRUN_LEN / 4                  # SP2 screw holes (screw leg): quarter points along the length …
@@ -270,7 +270,7 @@ def sheet2():
     # ── PLATE 4 — BAR-END L-CLEAT (BC-C): leg under the bar + a front plate lapping onto the upright, welded there (W3) ──
     S = IBC_FRAME_RHS
     _panel(ax, 20, 40, 420, 340, "PLATE 4 — BAR-END L-CLEAT (BC-C)",
-           f"A36 {fmt_in(CLEAT_T)} plate L · leg {CLEAT_LEG} + front plate {fmt_num(CLEAT_FP)} · ×{_QTY['Bar-end L-cleat — corridor (BC-C)']}")
+           f"A36 {fmt_in(CLEAT_T)} plate L · leg {fmt_mm(CLEAT_LEG)} + front plate {fmt_mm(CLEAT_FP)} · ×{_QTY['Bar-end L-cleat — corridor (BC-C)']}")
     barW, barH, barT = CLEAT_W, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T
     # END SECTION (looking along the bar): the L corner + the bar dropped in + one self-driller into its front wall
     cx, cy = 120, 165
@@ -325,8 +325,8 @@ def sheet2():
                            f"W3: {IBC_WELD_LEG['W3']}mm fillet, top + bottom edges × {fmt_stock(S)} on the upright face",
                            "end section (L) · front-plate face (R) · plan (below)"])
 
-    # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× #14 clearance hole) ──
-    _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16 angle · L{TAB_H} · ×{_QTY['Rear-panel bracket (RP)']}")
+    # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16in angle, 1× #14 clearance hole) ──
+    _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16in angle · {fmt_mm(TAB_H)} long · ×{_QTY['Rear-panel bracket (RP)']}")
     tx, ty = 560, 130
     ax.add_patch(Polygon([(tx, ty), (tx + TAB_LEG, ty), (tx + TAB_LEG, ty + TAB_LEG), (tx + TAB_LEG - TAB_T, ty + TAB_LEG),
                           (tx + TAB_LEG - TAB_T, ty + TAB_T), (tx, ty + TAB_T)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # L-section end — one piece of angle
@@ -342,10 +342,10 @@ def sheet2():
     draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - TAB_HOLE_TOP, fy2 + TAB_H, fmt_mm(TAB_HOLE_TOP), fs=5.5, font=FONT)
     ax.text(fx2 + TAB_LEG/2, fy2 - 16, "TAB face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#14) — RP1 screw into the rear panel;",
-                            f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; 1×1×3/16 angle stock"])
+                            f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; 1×1×3/16in angle stock"])
 
-    # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16 angle, 1× Ø6.6/M6) ──
-    _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16 angle · L{PRUN_LEN} · ×{_QTY['Side-panel L-bracket (SP)']}")
+    # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16in angle, 1× Ø6.6/M6) ──
+    _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16in angle · {fmt_mm(PRUN_LEN)} long · ×{_QTY['Side-panel L-bracket (SP)']}")
     lx, ly = 1000, 150
     ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
                           (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
@@ -369,7 +369,7 @@ def sheet2():
            fs=4.6, font=FONT, ha="left", va="top")
     ax.text(fx4 + PRUN_LEN / 2, fy4 + PRUN_LEG + 36, "screw leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head) — SP1 board fixing,",
-                             "mid-length, centered on the leg; 1×1×3/16 angle stock"])
+                             "mid-length, centered on the leg; 1×1×3/16in angle stock"])
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
@@ -411,7 +411,7 @@ def sheet3():
 
     # ── PLATE 7 — WALL-END L-CLEAT (BC-W) ──
     _panel(ax, 20, 420, 420, 340, "PLATE 7 — WALL-END L-CLEAT (BC-W)",
-           f"A36 {fmt_in(CLEAT_T)} plate L · {cl.CLEAT_LEN_W} long · ×{_QTY['Bar-end L-cleat — wall (BC-W)']}")
+           f"A36 {fmt_in(CLEAT_T)} plate L · {fmt_mm(cl.CLEAT_LEN_W)} long · ×{_QTY['Bar-end L-cleat — wall (BC-W)']}")
     ex, ey = 70, 520                                           # END SECTION (looking along the bar)
     ax.add_patch(Polygon([(ex, ey), (ex + lh, ey), (ex + lh, ey + CLEAT_T), (ex + CLEAT_T, ey + CLEAT_T),
                           (ex + CLEAT_T, ey + lv), (ex, ey + lv)], closed=True, **_MONO))
@@ -438,7 +438,7 @@ def sheet3():
     rw, rt = cl.RIBBON_BAR
     rL = _G["ribbon_L"]
     _panel(ax, 460, 420, 440, 340, "PLATE 9 — RIBBON CROSS-BEAM",
-           f"A36 {rw}×{rt} flat bar · {fmt_num(rL)} long · ×{_QTY['Ribbon cross-beam']}")
+           f"A36 {rw}×{rt}mm flat bar · {fmt_mm(rL)} long · ×{_QTY['Ribbon cross-beam']}")
     bx, by = 560, 580
     ax.add_patch(Rectangle((bx, by), rL, rw, **_MONO))          # face (plan)
     draw_dim_h(ax, bx, bx + rL, by + rw + 16, fmt_mm(rL), fs=5.8, font=FONT)
@@ -486,7 +486,7 @@ def sheet3():
     # ── PLATE 8 — FLOOR-ANCHOR SUB-PLATE (plan, near edge at the bottom) ──
     spL, spW, spT = _G["sub_plate"]
     _panel(ax, 20, -60, 880, 460, "PLATE 8 — FLOOR-ANCHOR SUB-PLATE (STRONGBACK)",
-           f"A36 · {spT} mm · {fmt_num(spL)}×{fmt_num(spW)} · ×{_QTY['Floor-anchor sub-plate']}")
+           f"A36 · {spT} mm · {fmt_num(spL)}×{fmt_num(spW)}mm · ×{_QTY['Floor-anchor sub-plate']}")
     px, py = 190, 100
     ax.add_patch(Rectangle((px, py), spL, spW, **_MONO))
     holes = _G["foot_bolts"]

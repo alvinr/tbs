@@ -2477,7 +2477,7 @@ def sheet10():
     muslin notches), its panel joints and FRP hold-down-clip positions (WF5, one at each piece corner).
     Molded GRP ships in 3'×10' (914×3048mm) panels: the near deck is 4 shorter panels, the far deck one
     run that splices at one seam, the right deck 3 sections split at the cantilever-arm centers."""
-    C_GRP = "#BFE3C9"; C_CUT = "#C03028"; C_CLIP = "#2060A0"
+    C_GRP = "#FFFFFF"; C_CUT = C_OUT; C_CLIP = C_OUT   # single-part cut plan: monochrome (house style)
     W, WW = WALKWAY_W, WALKWAY_NEAR_WIDE_W          # 300 / 500
     RW = WALKWAY_RIGHT_W                            # 245
     nf_len = WALKWAY_RIGHT_X - (WALKWAY_LEFT_X + WALKWAY_W)                 # 3749 — near/far end at the right walkway
@@ -2498,7 +2498,7 @@ def sheet10():
         ax.add_patch(Rectangle((slit_c - SPRAY_BAR_SLIT_W / 2, y0), SPRAY_BAR_SLIT_W, depth,
                                fc="#FFFFFF", ec=C_CUT, lw=1.1, zorder=6))
         for fx in (flL, flR):
-            ax.plot([fx], [y - 20], marker="^", ms=7, color="#208020", zorder=9)   # ▲ bears on a bracket
+            ax.plot([fx], [y - 20], marker="^", ms=7, color=C_OUT, zorder=9)   # ▲ bears on a bracket
     lw_l, lw_r = WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R             # punch-out 800-1560
     lw_w = WALKWAY_LEFT_WIDE_W                      # 600
     mn0, mnd, mnw = WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY  # 1902/100/150
@@ -2538,7 +2538,7 @@ def sheet10():
     ax.add_patch(Rectangle((0, y), lr_len, W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
     ax.add_patch(Rectangle((yd(lw_r), y + W), lw_r - lw_l, lw_w - W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))  # punch-out
     ax.text(yd((lw_l + lw_r) / 2), y + W + (lw_w - W) / 2, "DRUM-EXIT\nPUNCH-OUT\n600 deep",
-            ha="center", va="center", fontsize=6, color="#206020", fontweight="bold", **FONT, zorder=7)
+            ha="center", va="center", fontsize=6, color=C_OUT, fontweight="bold", **FONT, zorder=7)
     ax.add_patch(Rectangle((yd(mn0 + mnw), y + W - mnd), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))  # muslin notch
     ax.text(0, y + lw_w + 80, "LEFT WALKWAY GRATE (removable lift-out) — 1 pc, no clips (gravity) · from above: tray edge UP, far wall LEFT",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
@@ -2590,7 +2590,7 @@ def sheet10():
     ax.add_patch(Rectangle((0, y), nf_len, W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
     ax.add_patch(Rectangle((xoff_nw_l, y + W), xoff_nw_r - xoff_nw_l, WW - W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
     ax.text((xoff_nw_l + slit_c) / 2, y + W + (WW - W) / 2, f"BUMP-OUT to {WW} (EP/battery)",
-            ha="center", va="center", fontsize=6, color="#206020", fontweight="bold", **FONT, zorder=7)
+            ha="center", va="center", fontsize=6, color=C_OUT, fontweight="bold", **FONT, zorder=7)
     near_slit = WW - (PROC_TRAY_YD_NEAR - gap)               # inside the bump-out: inner edge → tray lip
     slit(y, y + WW - near_slit, near_slit)
     lift_c = WALKWAY_NEAR_LIFTOUT_X_R - (WALKWAY_LEFT_X + WALKWAY_W)
@@ -2630,7 +2630,7 @@ def sheet10():
     ax.add_patch(Rectangle((0, y), nf_len, W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
     far_slit = PROC_TRAY_YD_FAR - (C_WID - gap - W)
     slit(y, y, far_slit)   # drawn inner (tray) edge DOWN, as in plan: inner edge → tray lip
-    ax.plot([far_seam, far_seam], [y - 20, y + W + 20], color="#A040A0", lw=1.6, ls=(0, (5, 3)), zorder=8)
+    ax.plot([far_seam, far_seam], [y - 20, y + W + 20], color=C_OUT, lw=1.6, ls=(0, (8, 2, 1, 2)), zorder=8)
     nc = clips(0, far_seam, y, y + W) + clips(far_seam, nf_len, y, y + W)
     n_clips += nc
     assert n_clips == WALKWAY_GRATE_CLIP_N, (n_clips, WALKWAY_GRATE_CLIP_N)

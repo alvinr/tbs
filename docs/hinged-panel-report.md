@@ -190,10 +190,12 @@ surround is fastened to the **drum cage** (2×2×0.120in SHS) by a **lapped, bli
 stainless blind rivets on a regular pitch, with a DP8010 sealant bead along the lap for
 light-tightness. Because the **cage is welded to the panel's center-zone jambs** (one
 weldment), riveting to the cage ties the surround to the panel structure — it is not a
-floating skin. At each bay wall's **mouth edge** a 1 × 1 × 1/8in aluminum angle wraps the front cage
-post: its post leg rivets to the post's front face, and the HDPE rivets to its upstand **only**,
-12.7mm in from the mouth, through a Ø8 clearance drilled in the post wall behind each rivet so the
-tail sets clear of the steel (both stacks 0.245–0.250in, inside the rivet's grip; Sheets 2 and 6).
+floating skin. At each bay wall's **mouth edge** a 1 × 1 × 1/8in aluminum angle is an outside edge trim: the HDPE
+lies flat on the front cage post's side face, the angle's upstand laps the skin's outer face, and its
+post leg wraps round the post's front face, capping the skin's front edge. The post leg rivets to the
+post's front face; the upstand rivets to the HDPE **only**, 12.7mm in from the mouth, through a Ø8
+clearance drilled in the post wall behind each rivet so the tail sets clear of the steel (both stacks
+0.245–0.250in, inside the rivet's grip; Sheets 2 and 6).
 The same rivet family is used on the light-trap shell.
 
 The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).

@@ -2973,7 +2973,13 @@ LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS
 assert LT_STAY_PANEL_YD - LT_STAY_EYE_W / 2 > HP_FIXED_BOX_YD1 + 50   # the panel eye clears the fixed left box with margin
 LT_BAY_EDGE_L_LEG   = 25.4   # bay side-wall mouth-edge L-angle leg — 1 × 1 × 1/8in 6061-T6 (Grainger 2EYP1, the light trap's angle)
 LT_BAY_EDGE_L_T     = 0.125 * 25.4   # 3.175 — its thickness
-LT_BAY_EDGE_RIVET_IN = LT_BAY_EDGE_L_LEG / 2   # 12.7 — HDPE → upstand rivet row from the mouth, and the post-leg row from the post's outboard face (4D both ways)
+LT_BAY_EDGE_RIVET_IN = LT_BAY_EDGE_L_LEG / 2   # 12.7 — upstand → HDPE rivet row from the mouth (4D both ways)
+# The angle is an OUTSIDE edge trim: the HDPE lies flat on the post's side face (as along the rails), the upstand
+# laps the HDPE's outer face and the post leg wraps round the post's front face, capping the skin's front edge.
+LT_BAY_EDGE_POST_LAP = LT_BAY_EDGE_L_LEG - BAY_WALL_T - LT_BAY_EDGE_L_T   # 19.05 — post leg's lap onto the post's front face
+LT_BAY_EDGE_POST_RIVET_IN = LT_BAY_EDGE_POST_LAP / 2   # 9.5 — post-leg rivet row from the post's outboard face (mid-lap)
+assert LT_BAY_EDGE_POST_RIVET_IN >= 2 * LT_RIVET_D                                  # ≥2D to the leg's end
+assert LT_BAY_EDGE_POST_RIVET_IN - LT_RIVET_D / 2 >= 2 * LT_FRAME_T                 # hole clear of the RHS corner radius (~2t)
 LT_BAY_EDGE_TAIL_CLR = 8       # Ø clearance drilled through the cage post's side wall behind each HDPE → upstand rivet, so the set tail forms in it and the rivet grips the HDPE + angle only
 assert min(LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_L_LEG - LT_BAY_EDGE_RIVET_IN) >= 2 * LT_RIVET_D
 LT_RIVET_GRIP_425 = (0.188 * 25.4, 0.250 * 25.4)   # 97525A425 material-thickness range (datasheet), mm

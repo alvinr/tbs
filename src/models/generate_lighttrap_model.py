@@ -88,7 +88,7 @@ from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FR
                            HEADER_PLATE_X0, HEADER_PLATE_BOLT_Z, HEADER_PLATE_BOLT_YDS, LT_FRAME_ANCHOR_L, LT_FRAME_ANCHOR_D,
                            LT_FRAME_WASHER_OD, LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D, LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D,
                            LT_FRAME_RIVNUT_SET_L)
-from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
+from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_FRAME_T, LT_RIVET_D, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_POST_RIVET_IN, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
 from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_PANEL_YD
@@ -1321,48 +1321,53 @@ def bay_wall_cage_rivets():
     (Sheet 2: HDPE riveted straight to the cage posts). Item 1, 2026-09-02."""
     yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R
     z0, z1 = LT_CAGE_BOT, LT_CAGE_TOP
-    x_front = ov.DRUM_CAGE_X0 + LT_BAY_EDGE_RIVET_IN        # mouth-edge row: HDPE → the edge angle's upstand only (Ø LT_BAY_EDGE_TAIL_CLR tail clearance in the post wall behind); the skins stop at the panel plane, short of the back posts
+    x_front = ov.DRUM_CAGE_X0 + LT_BAY_EDGE_RIVET_IN        # mouth-edge row: the edge angle's upstand → HDPE only (Ø LT_BAY_EDGE_TAIL_CLR tail clearance in the post wall behind); the skins stop at the panel plane, short of the back posts
+    t, LT, HEAD = ov.BAY_WALL_T, LT_BAY_EDGE_L_T, 1
     rr = 5
     p = []
     nz = int((z1 - z0 - 120) // LT_RIVET_PITCH)
     for i in range(nz + 1):
         zc = z0 + 60 + i * LT_RIVET_PITCH
-        for xc in (x_front,):
-            p.append(draw.ruby_cylinder("Near wall mouth-edge rivet (HDPE to angle)", xc, yL - 6, zc, rr, 6, axis="y", n=8, color="#C9CCD2"))
-            p.append(draw.ruby_cylinder("Far wall mouth-edge rivet (HDPE to angle)", xc, yR + 6, zc, rr, 6, axis="y", n=8, color="#C9CCD2"))
+        for xc in (x_front,):   # factory head on the upstand's outer face, shank through upstand + HDPE, tail in the post-wall clearance
+            p.append(draw.ruby_cylinder("Near wall mouth-edge rivet (HDPE to angle)", xc, yL - t - LT - HEAD, zc, LT_RIVET_D / 2, HEAD + LT + t + LT_FRAME_T, axis="y", n=8, color="#C9CCD2"))
+            p.append(draw.ruby_cylinder("Far wall mouth-edge rivet (HDPE to angle)", xc, yR - LT_FRAME_T, zc, LT_RIVET_D / 2, HEAD + LT + t + LT_FRAME_T, axis="y", n=8, color="#C9CCD2"))
     # horizontal rows along the TOP + BOTTOM edge of each side wall (into the top/bottom cage rails)
     nx = int((BAY_BACK_X - ov.DRUM_CAGE_X0 - 80) // LT_RIVET_PITCH)
     for i in range(nx + 1):
         xc = ov.DRUM_CAGE_X0 + 40 + i * LT_RIVET_PITCH
         for zc in (z0 + 30, z1 - 30):
             p.append(draw.ruby_cylinder("Near wall cage rivet", xc, yL - 6, zc, rr, 6, axis="y", n=8, color="#C9CCD2"))
-            p.append(draw.ruby_cylinder("Far wall cage rivet", xc, yR + 6, zc, rr, 6, axis="y", n=8, color="#C9CCD2"))
+            p.append(draw.ruby_cylinder("Far wall cage rivet", xc, yR, zc, rr, 6, axis="y", n=8, color="#C9CCD2"))
     return '\n'.join(p)
 
 
 def bay_wall_edge_l_strips():
-    """L-angle fixing rails on the MOUTH (front) vertical edges of the near/far drum-cage HDPE side walls: the
-    POST leg rivets to the front cage post's front face, the UPSTAND leg backs the HDPE edge and the HDPE rivets to
-    the upstand only (bay_wall_cage_rivets' mouth row). The back edge stops at the panel plane against the
-    center-zone jamb (sealant bead), so it needs no angle."""
+    """L-angle edge trims on the MOUTH (front) vertical edges of the near/far drum-cage HDPE side walls. The HDPE
+    lies flat on the front cage post's side face (as it does along the rails); the angle's UPSTAND laps the HDPE's
+    outer face and its POST leg wraps round the post's front face, capping the skin's front edge. The post leg
+    rivets to the post's front face; the upstand rivets to the HDPE only (bay_wall_cage_rivets' mouth row). The
+    back edge stops at the panel plane against the center-zone jamb (sealant bead), so it needs no angle."""
     z0, z1 = LT_CAGE_BOT, LT_CAGE_TOP
     h = z1 - z0
     LEG, LT = LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T
+    t = ov.BAY_WALL_T
     c = C_ALUM
-    x0 = ov.BAY_FRONT_X                                       # -890 front edge
-    yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R            # 700 near-wall face, 1662 far-wall face
+    x0 = ov.BAY_FRONT_X                                       # -890 front edge = the posts' front faces
+    yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R            # 700 near-post outboard face, 1662 far
+    yNo, yFo = yL - t - LT, yR + t + LT                       # the angles' outer faces (the trim stands proud of the skin)
+    HEAD = 1
     nz = int((z1 - z0 - 120) // LT_RIVET_PITCH)             # same Z stations as the HDPE mouth row
-    post_leg_rivets = [draw.ruby_cylinder(f"Bay edge L post-leg rivet ({tag})", x0 - LT - 6, yc, z0 + 60 + i * LT_RIVET_PITCH,
-                                          5, 6, axis="x", n=8, color="#C9CCD2")
+    post_leg_rivets = [draw.ruby_cylinder(f"Bay edge L post-leg rivet ({tag})", x0 - LT - HEAD, yc, z0 + 60 + i * LT_RIVET_PITCH,
+                                          LT_RIVET_D / 2, HEAD + LT + LT_FRAME_T, axis="x", n=8, color="#C9CCD2")
                        for i in range(nz + 1)
-                       for tag, yc in (("near", yL + LT_BAY_EDGE_RIVET_IN), ("far", yR - LT_BAY_EDGE_RIVET_IN))]
+                       for tag, yc in (("near", yL + LT_BAY_EDGE_POST_RIVET_IN), ("far", yR - LT_BAY_EDGE_POST_RIVET_IN))]
     return '\n'.join([
-        # NEAR wall (HDPE now the OUTER skin at yL-t..yL): upstand INBOARD of the skin (behind it) + post leg
-        ruby_box("Bay edge L upstand (near-front)", x0, yL, z0, LEG, LT, h, color=c),
-        ruby_box("Bay edge L post-leg (near-front)", x0 - LT, yL, z0, LT, LEG, h, color=c),
-        # FAR wall (HDPE at yR..yR+t): mirror — upstand just INBOARD (yR-LT..yR) + post leg on the post
-        ruby_box("Bay edge L upstand (far-front)", x0, yR - LT, z0, LEG, LT, h, color=c),
-        ruby_box("Bay edge L post-leg (far-front)", x0 - LT, yR - LEG, z0, LT, LEG, h, color=c),
+        # NEAR wall (HDPE at yL-t..yL on the post): upstand OUTSIDE the skin + post leg across the post's front face
+        ruby_box("Bay edge L upstand (near-front)", x0, yNo, z0, LEG, LT, h, color=c),
+        ruby_box("Bay edge L post-leg (near-front)", x0 - LT, yNo, z0, LT, LEG, h, color=c),
+        # FAR wall (HDPE at yR..yR+t): mirror
+        ruby_box("Bay edge L upstand (far-front)", x0, yFo - LT, z0, LEG, LT, h, color=c),
+        ruby_box("Bay edge L post-leg (far-front)", x0 - LT, yFo - LEG, z0, LT, LEG, h, color=c),
     ] + post_leg_rivets)
 
 

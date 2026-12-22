@@ -1596,7 +1596,7 @@ def sheet5():
     leader(ax, yds[0], legx, yds[0] - 210, legx - 70,
            f"FLOOR-LEG CANTILEVER\nBRACKET (x5) - 2×2 post\non bare floor + 2×1 arm to X{fmt_num(std)}",
            color=C_SUPPORT, fs=6, ha="center", va="top", arrow_style="-|>", font=FONT)
-    leader(ax, 1180, (std + wide) / 2, 1000, arm_x0 - 130,
+    leader(ax, 1180 - LEFT_WK_CANT_ARM_W_WIDE / 2, arm_x0 + 60, 1000, arm_x0 - 130,
            f"{fmt_in(LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(WALKWAY_BRACKET_ARM_H)[:-2]} arm (punch-out)\nSF {ARM_SF['leg_wide']:.2f}",
            color=C_SUPPORT, fs=6, ha="center", va="top", arrow_style="-|>", font=FONT)
 

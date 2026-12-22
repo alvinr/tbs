@@ -1,4 +1,4 @@
-routing-sources-sha: 05de55f28713
+routing-sources-sha: 103fff1eb460
 model=construction  pipes=2534 solids=1567  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
@@ -39,7 +39,7 @@ unsupported spans (>500mm)=0 new, 2 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 36  (0 OPEN, 36 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 38  (0 OPEN, 38 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      FP combined beam lock screw M6 (near)    axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      FP combined beam lock screw M6 (far)     axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
@@ -69,8 +69,10 @@ grip-bolt orientation/grip flags: 36  (0 OPEN, 36 sanctioned)  (EDGE = hole < 1.
   FLOATING  Fan B (intake) tee-nut M8 barrel         axis Yd  pierces no structural member @ (6,416,585)  [OK] captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set
   FLOATING  Cage roof rivet                          axis Yd  pierces no structural member @ (-850,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cage floor rivet                         axis Yd  pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-865,697,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-865,1671,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Near wall mouth-edge rivet (HDPE to angl axis Z   pierces no structural member @ (-877,697,200)  [OK] B2 bay HDPE → mouth-edge L-angle upstand blind rivet (grips HDPE + angle only; tail sets in a clearance hole in the post wall) — the angle + skin are not in the structural solid set, a rivet, not a grip bolt
+  FLOATING  Far wall mouth-edge rivet (HDPE to angle axis Z   pierces no structural member @ (-877,1671,200)  [OK] B2 bay HDPE → mouth-edge L-angle upstand blind rivet (grips HDPE + angle only; tail sets in a clearance hole in the post wall) — the angle + skin are not in the structural solid set, a rivet, not a grip bolt
+  FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-850,697,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-850,1671,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4662,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design

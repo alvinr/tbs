@@ -24,7 +24,7 @@ from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
-from tbs_constants import IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
+from tbs_constants import IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_CLEAT_LEN, IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
 from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH
 from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
@@ -302,7 +302,7 @@ def tote_restraint():
     # loaded case: 1/tier fails SF 0.75, 2/tier gives SF 1.49 bar-alone / 3.97 with the friction mat).
     bar_zs = IBC_BAR_ZS                    # bottom tier pair + top tier pair; each bar has its
     #   OWN hanger, so the pair is spread ~450mm to give each hanger's straddling bolts wrench clearance
-    hp_t = 4                               # wall-hanger back-plate thickness (Yd) — bars butt it, not the wall
+    hp_t = IBC_WH_HANGER_T                 # wall-hanger back-plate thickness (Yd) — bars butt it, not the wall
     # Bars BUTT the corridor uprights (corridor end) AND the wall-hanger back plates (wall end) — each bar
     # ends at its mating face, not overlapping through, so both the cleated + hung joints read as joined.
     for i, (y0, y1) in enumerate(((hp_t, YD_NEAR), (YD_FAR, ov.C_WID - hp_t))):
@@ -334,10 +334,10 @@ def tote_restraint():
     # Backing plate is TALL (rotated 90°): the 2 through-bolts stack VERTICALLY, one ≥50mm BELOW the seat
     # and one ≥50mm ABOVE the bar, so there is wrench clearance to tighten them (the natural joist-hanger
     # pattern). The pocket back-plate + exterior backing plate both grow to span the bolt pair.
-    ext_pt, ext_pw = 8, 60                 # backing plate: 8 thick (Yd), 60 wide (X)
+    ext_pt, ext_pw = IBC_WH_BACKING_T, 60  # backing plate: 5/16in thick (Yd), 60 wide (X)
     for wall_yd, din in ((0, 1), (ov.C_WID, -1)):
         for bz in bar_zs:                  # 8 identical hangers — one per bar
-            ht, dep = hp_t, 70             # inside-plate thickness · L-cleat seat end, from the wall face
+            ht, dep = hp_t, hp_t + IBC_WH_CLEAT_LEN   # inside-plate thickness · L-cleat seat end, from the wall face
             bolt_lo = bz - 61             # bottom bolt: 50mm clear GAP below the seat (seat = bz-4..bz)
             bolt_hi = bz + bar_h + 58      # top bolt: ≥50mm clear GAP above the bar top (bz + bar_h) → 169 pitch, 60×205 plates
             plate_z0 = bolt_lo - 18        # plate spans both bolts + 18mm edge margin each end

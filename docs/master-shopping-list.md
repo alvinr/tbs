@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,889 | $5,988 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,887 | $12,378 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,892 | $12,386 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,530 | $5,267 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,265 | $4,194 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,555** | **~$49,113** |
+| **TOTAL (base build + 50-print run)** | **~$39,560** | **~$49,121** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 134 | $6,431–$7,222 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 130 | $11,136–$12,990 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 93 | $6,850–$7,595 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 92 | $6,855–$7,603 |
 | far-walkway | the film-plane wall, up to the far walkway | 77 | $5,189–$6,288 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,253–$5,114 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 58 | $6,403–$9,321 |
-| **Total** | | **560** | **$40,261–$48,530** |
+| **Total** | | **559** | **$40,266–$48,538** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -541,7 +541,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | 1/2 × 6in A36 hot-rolled flat bar, 3 ft — 4 wall-anchor plates 150 × 150mm | 1 3 ft bar | Steel service center | swing | left | $40–$80 |
 | [1018 steel bar, 1 × 1-1/2in, 1 ft (McMaster 8910K838) — drum-lock receiver blocks (×2)](https://www.mcmaster.com/8910K838/) (8910K838) | 1 1 ft bar | McMaster-Carr | lightlock | left | $35 |
 | [1045 steel round bar Ø5in × 6in long — BOTH drum stubs (upper stub+flange + plain lower stub)](https://www.mcmaster.com/8924K526/) (8924K526) | 1 ea | McMaster-Carr | lightlock | left | $138 |
-| 12mm steel plate, 150 × 100 cut | 4 ea | Steel service center | ibc-frame | right | $20–$40 |
 | 1×1×1/8in A36 steel angle, 10 ft — housing rivet ring (4 rolled segments) | 1 10ft | Steel service center | lightlock | left | $53 |
 | 2 × 1-1/2 × 0.120in mild-steel RHS, 36in — bottom axle beam (one 860mm cut) | 1 ea | Steel service center | swing | left | $82 |
 | 2 × ¾ × 0.120in steel RHS, A500 (24 ft sticks) — front retaining bars | 2 ea | Steel service center | ibc-frame | right | $680 |
@@ -578,17 +577,16 @@ Where each part lives in the container — the pinhole wall between the left and
 | [EMT canopy base plates + ground stakes (×4)](https://www.homedepot.com/p/317889187) (PDB-F-1-4) | 1 4-pack | Local fab | ventilation | pinhole-wall | $16 |
 | [EMT canopy corner pull elbows (×4)](https://www.homedepot.com/p/203776547) (94510) | 4 ea | Local fab | ventilation | pinhole-wall | $47 |
 | [EMT canopy fittings (couplings, corner ells, connectors)](https://www.homedepot.com/p/100135091) (12210) | 8 ea | Local fab | ventilation | pinhole-wall | $12 |
-| End-wall D-ring inside plate — A36 flat bar 7/8 × 1-1/2in | 2 ft | Steel service center | ibc-frame | right | $20–$36 |
+| End-wall D-ring inside plates + narrowed front rail — A36 flat bar 7/8 × 1-1/2in | 3 ft | Steel service center | ibc-frame | right | $30–$54 |
 | Fabricated recessed wall pan (face plate + pan walls + flange) + interior cover hood | 1 lot | Local fab | electrical | pinhole-wall | $70–$120 |
-| Floor-anchor sub-plate (strongback) — steel 619×270×8mm A36, 8× M12 tapped | 1 ea | Steel service center | ibc-frame | right | $25–$50 |
-| Floor-anchor sub-plate (strongback) — steel ~2,170×280×8mm A36 | 1 ea | Steel service center | walkway | left | $90–$180 |
+| Floor-anchor sub-plate (strongback) — 5/16in A36 steel plate 619×270mm, 8× M12 tapped | 1 ea | Steel service center | ibc-frame | right | $25–$50 |
+| Floor-anchor sub-plate (strongback) — 5/16in A36 steel plate ~2,170×280mm | 1 ea | Steel service center | walkway | left | $90–$180 |
 | Floor-leg cantilever bracket (left walkway, ×5) | 5 ea | Metals Depot | walkway | left | $65–$105 |
 | Front-bar L-cleat, 5/16in A36 plate (bar seat + front plate, BC-C/BC-W) | 16 ea | Steel service center | ibc-frame | right | $12–$40 |
 | Hinge wall cleat, ¼in steel flat bar | 1 lot | Local fab | shelf | pinhole-wall | $10 |
 | [Low-carbon steel bar 3/4 × 7 × 6in (McMaster 9143K797) — pivot floor mount plate + roof-bracket cap, ×2](https://www.mcmaster.com/9143K797/) (9143K797) | 2 ea | McMaster-Carr | swing | left | $109 |
 | [Low-carbon steel bar, 2 × 3in, 1 ft (McMaster 8910K105) — 3 hub hinge-bracket blocks](https://www.mcmaster.com/8910K105/) (8910K105) | 1 1 ft bar | McMaster-Carr | swing | left | $100 |
 | [Low-carbon steel square bar, 1-1/4in (31.75mm), 1 ft (McMaster 9143K22) — pull-handle stile end plugs (×2)](https://www.mcmaster.com/9143K22/) (9143K22) | 1 1 ft bar | McMaster-Carr | lightlock | left | $36 |
-| Narrowed front bottom rail — A36 bar 20×35mm, 168mm | 1 ea | Steel service center | ibc-frame | right | $5–$10 |
 | Pivot floor mount plate + roof bracket + 3 hinge brackets — cut, drill, weld | 1 lot | Local fab | swing | left | $70–$120 |
 | Reinforcing plate (exterior) | 16 ea | Local fab | walkway | whole-container | $144–$240 |
 | Right walkway cantilever frame (long + end beams) | 1 lot | Metals Depot | walkway | right | $125–$153 |
@@ -607,7 +605,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 4mm steel, 60×205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$8,199–$10,177** |
+| ½in steel plate, 150 × 100mm cut | 4 ea | Steel service center | ibc-frame | right | $20–$40 |
+| **steel-structural subtotal** | | | | | **$8,204–$10,185** |
 
 ### substrate-fabric
 
@@ -697,7 +696,7 @@ Where each part lives in the container — the pinhole wall between the left and
 |----------|-----------|-------|-----------|
 | Local fab | 89 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,211–$9,316 |
 | McMaster-Carr | 270 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,596–$8,687 |
-| Steel service center | 43 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $7,272–$8,461 |
+| Steel service center | 42 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $7,277–$8,469 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |
 | Amazon | 39 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,081–$2,096 |

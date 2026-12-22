@@ -172,14 +172,14 @@ def wall_bolt_grip_check():
         grip = k.WALKWAY_REINF_T + k.CONTAINER_CORRUGATION_DEPTH + leg
         need = grip + (2 + WALL_BOLT_SHIMS) * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
         out.append((label, leg, grip, need, WALL_BOLT_L - (grip + (2 + WALL_BOLT_SHIMS) * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M)))
-    cgrip = (k.FP_CORNER_SEAT_PLATE_T + 2) * 2 + k.CONTAINER_CORRUGATION_DEPTH          # WF3 combined corner plate: interior + exterior 10mm plates
+    cgrip = 2 * k.WALKWAY_WIDE_BRACKET_T + k.CONTAINER_CORRUGATION_DEPTH          # WF3 combined corner plate: interior + exterior plates
     cneed = cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
     out_corner = (cgrip, cneed, WF3_CORNER_BOLT_L - (cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M))
     assert WF3_CORNER_BOLT_L >= cneed, out_corner
     worst = max(out, key=lambda r: r[3])
     _row(f"Wall-bolt length (M12×{WALL_BOLT_L}, {WALL_BOLT_SHIMS} head shims)", f"needs {worst[3]:.0f} mm", f"{WALL_BOLT_L} mm", "—",
-         f"grip {out[0][2]:.0f} mm std / {out[1][2]:.0f} mm widened = {k.WALKWAY_REINF_T} plate + "
-         f"{k.CONTAINER_CORRUGATION_DEPTH} corrugation (one 1.6 mm sheet) + {out[0][1]}/{out[1][1]} leg; "
+         f"grip {out[0][2]:.0f} mm std / {out[1][2]:.0f} mm widened = {fmt_num(k.WALKWAY_REINF_T)} plate + "
+         f"{k.CONTAINER_CORRUGATION_DEPTH} corrugation (one 1.6 mm sheet) + {fmt_num(out[0][1])}/{fmt_num(out[1][1])} leg; "
          f"protrudes {out[1][4]:.1f}–{out[0][4]:.1f} mm past the nut")
     return ("\n## WALL-BOLT LENGTH (single corrugated sheet) ##\n" + "\n".join(
         f"  {lab}: grip {g:.0f} mm -> needs {n:.1f} mm of M12×{WALL_BOLT_L}; protrusion {pr:.1f} mm"
@@ -235,14 +235,14 @@ def corner_plate_check():
     # corner reaction = a person (300 lbf) standing at a corner + the corner's share of the deck.
     deck_uniform = LL * k.WALKWAY_RIGHT_W * k.C_WID  # N (whole deck)
     r_corner = P_CONC + deck_uniform / 6.0            # person + 1/6 of the deck (4 corners + 2 arms)
-    # 10 mm plate on 4× M12 to the wall: bolt shear governs; group cap is huge.
+    # combined corner plate on 4× M12 to the wall: bolt shear governs; group cap is huge.
     bolt_cap = 4 * 0.6 * FUB_88 * AS_M12
     sf = bolt_cap / r_corner
     _row("Combined corner plate", f"{r_corner:.0f} N", f"{bolt_cap:.0f} N", f"{sf:.0f}",
-         "10 mm plate, 4× M12; shared with the BR film rail")
+         f"{fmt_in(k.WALKWAY_WIDE_BRACKET_T)} plate, 4× M12; shared with the BR film rail")
     return ("\n## 10. COMBINED CORNER PLATE (right corners — shared with the bottom film rail) ##\n"
             f"  corner reaction ~{r_corner:.0f} N (person + deck share) vs 4× M12 shear {bolt_cap:.0f} N  SF {sf:.0f}\n"
-            "  10 mm plate, permanently bolted; non-governing.")
+            f"  {fmt_in(k.WALKWAY_WIDE_BRACKET_T)} plate, permanently bolted; non-governing.")
 
 
 # ── Cranked inner long beam — mitered butt welds at the 4 bends (WW10) ─────────
@@ -378,11 +378,11 @@ def weld_rows():
     # WW7 floor-leg post→foot: same base moment over the 50.8 post depth, top weld 50.8 long.
     d7, c7, sf7 = _moment_weld(m_fl, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST, 5)
     return [
-        ("WW1", "Std bracket 2×1 arm → 8mm leg (GOVERNING)", "5mm all-round",
+        ("WW1", f"Std bracket 2×1 arm → {fmt_in(k.WALKWAY_BRACKET_T)} leg (GOVERNING)", "5mm all-round",
          f"root M {P_CONC*k.WALKWAY_ARM_REACH/1e3:.0f} N·m → {d1:.0f} N/mm vs {c1:.0f} N/mm, SF {sf1:.1f}"),
-        ("WW2", "Widened 3×1 arm → 10mm leg (GOVERNING)", "5mm all-round",
+        ("WW2", f"Widened 3×1 arm → {fmt_in(k.WALKWAY_WIDE_BRACKET_T)} leg (GOVERNING)", "5mm all-round",
          f"root M {P_CONC*k.WALKWAY_ARM_REACH_WIDE/1e3:.0f} N·m → SF {sf2:.1f}"),
-        ("WW3", "Gusset → leg + gusset → arm", "5mm", "braces the arm root; AWS D1.1 min for 8/10mm plate"),
+        ("WW3", "Gusset → leg + gusset → arm", "5mm", f"braces the arm root; AWS D1.1 min for {fmt_in(k.WALKWAY_BRACKET_T)[:-2]} / {fmt_in(k.WALKWAY_WIDE_BRACKET_T)} plate"),
         ("WW4", "Reinforcing plate → outer corrugation crests", f"5mm stitched, {k.WALKWAY_WW4_STITCHES} × {k.WALKWAY_WW4_STITCH_L}mm on each of {k.WALKWAY_WW4_CRESTS} crests", "carries the wall-bolt tension into the wall (§9)"),
         ("WW5", "Rectangle long ↔ end-beam corners (right walkway)", "5mm", "closed-frame corners; AWS D1.1 min (tube ≤6mm)"),
         ("WW6", "Floor-leg 4×1 arm → 2×2 post (GOVERNING)", "5mm all-round",

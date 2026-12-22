@@ -373,7 +373,7 @@ def _rwk_arm_type_parts(x0):
     armb, armt, aw, ah = ov.RWK_ARM_BOT, ov.RWK_ARM_TOP, ov.RWK_ARM_W, ov.RWK_AH   # 89.6, 115, 50.8, 25.4
     s = ov.IBC_FRAME_RHS                                            # 50.8 upright RHS
     reach = ov.RWK_X_UP - ov.RWK_X_L                               # 325 — upright front → inner long beam
-    ep_t, ep_w, ep_h = 8, 65, ov.RWK_J6_EP_H                        # end-plate thickness / Yd width / Z height (155)
+    ep_t, ep_w, ep_h = k.IBC_CJ_PLATE_T, k.IBC_CJ_PLATE_W, ov.RWK_J6_EP_H                        # end-plate thickness / Yd width / Z height (155)
     ac_z = (armb + armt) / 2.0
     ep_bz = ac_z - 65.0                                            # end-plate bottom Z37 (mirrors the real builder)
     bp_bz = ov.FLOOR_PLATE_T + ov.IBC_FOOT_PLATE_T + ov.IBC_FRAME_RHS   # rear backing-plate bottom (butts the bottom rail, now raised onto the floor-anchor sub-plate)
@@ -453,10 +453,10 @@ def cantilever_type_labels():
          "WIDENED CANTILEVER (EP / battery zone)\n10mm plate / 200 leg / 3x1 tube arm\n4x M12 (rectangular)",
          200, -300, 850),
         (CT_RWK_CLEAT_X, 0, ov.RWK_ARM_TOP,
-         "RIGHT WALKWAY — WALL CLEAT (left corners)\n8mm back-plate + ext plate + shelf,\nthe long beam lands on it; M12 through-bolts",
+         "RIGHT WALKWAY — WALL CLEAT (left corners)\nback-plate + ext plate + shelf,\nthe long beam lands on it; M12 through-bolts",
          -150, -300, 800),
         (CT_RWK_PLATE_X, 0, k.FP_RAIL_ZC_BOT,
-         f"RIGHT WALKWAY — COMBINED CORNER PLATE (right corners)\n{PLATE_BUTT}mm, carries the walkway right beam (Z{RWK_ARM_BOT:g} seat)\n+ the BR film rail (web-vertical: Z232 seat / Z{FP_RAIL_ZC_BOT:g} bolt); 4x M12",
+         f"RIGHT WALKWAY — COMBINED CORNER PLATE (right corners)\ninterior + exterior plate, carries the walkway right beam (Z{RWK_ARM_BOT:g} seat)\n+ the BR film rail (web-vertical: Z232 seat / Z{FP_RAIL_ZC_BOT:g} bolt); 4x M12",
          0, -300, 850),
         (CT_RWK_ARM_X, 0, ov.RWK_ARM_TOP,
          "RIGHT WALKWAY — CENTER CANTILEVER ARM\nsolid 2x1 flat bar off an IBC corridor upright\n(half-lapped at the long beams); CJ end-plate, 2x M12",
@@ -625,9 +625,9 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     locked down by an M6 screw tapped into it (WF7); the plate is through-bolted to the wall by 2 HORIZONTAL bolts placed
     CLEAR of the beam (one below the shelf, one above the beam) so the wall anchors don't foul the beam
     edge (2026-08-18). Interior + exterior plate sandwich the wall."""
-    bt = 8                                                   # plate thickness (Yd)
+    bt, st = k.WALKWAY_BRACKET_T, k.RWK_SHELF_T              # back/ext plate · shelf thickness
     shelf_top = RWK_ARM_BOT                                  # beam bottom = shelf top (89.6)
-    bolt_lo = shelf_top - 10 - 30                            # 30mm below the shelf underside
+    bolt_lo = shelf_top - st - 30                            # 30mm below the shelf underside
     bolt_hi = k.WALKWAY_BRACKET_UPPER_BOLT_Z                  # 175 — M12 nut clears the grate deck by WALKWAY_BOLT_GRATE_CLEAR (as the cantilever brackets); well above the beam top (Z115)
     pz0, pz1 = bolt_lo - 18, bolt_hi + 18                    # plate spans both bolts + ≥1.5·D edge margin
     piy = wall_yd if din > 0 else wall_yd - bt
@@ -636,7 +636,7 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     out = [
         ruby_box(f"RWk wall cleat plate ({tag})", x - 45, piy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
         ruby_box(f"RWk wall cleat ext plate ({tag})", x - 45, poy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
-        ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - 10, 90, 55, 10, color=C_STEEL),
+        ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - st, 90, 55, st, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + bt
     wall_bz = (bolt_lo, bolt_hi)                             # 2 HORIZONTAL M12 wall bolts (WF3), both CLEAR of the beam
@@ -662,9 +662,10 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     if cx is None:
         cx = RAIL_X_R                                      # 4649 (real BR corner)
     tag = "near" if wall_yd == 0 else "far"
-    piy = wall_yd if din > 0 else wall_yd - 10
-    poy = -WALL_T - 10 if din > 0 else C_WID + WALL_T
-    sy = wall_yd + 10 if din > 0 else wall_yd - 10 - 55   # shelves PROJECT from the plate inboard face (Yd10) so they BUTT the plate (a seam shows), not bury into it
+    pt = k.WALKWAY_WIDE_BRACKET_T                         # interior + exterior plate thickness
+    piy = wall_yd if din > 0 else wall_yd - pt
+    poy = -WALL_T - pt if din > 0 else C_WID + WALL_T
+    sy = wall_yd + pt if din > 0 else wall_yd - pt - 55   # shelves PROJECT from the plate inboard face (Yd10) so they BUTT the plate (a seam shows), not bury into it
     # Plate WIDENED inboard by one bearer width (to x_in) so the walkway beam — pulled inboard to X4523
     # by F1 — is BACKED by the plate. The beam rests on the WELDED SHELF (right-beam seat) and is locked
     # by 1 horizontal M6 screw into a rivet nut in its side wall (WF7). The plate's 4 wall through-bolts sit at the plate CORNERS, the
@@ -675,15 +676,15 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     plate_w = FP_BR_PLATE_W                                # widened plate width (150 + the 2in beam, rounded to whole mm)
     z0, z1 = RWK_ARM_TOP - FP_BR_PLATE_ARM_DROP, rail_top + 5   # plate bottom located from the arm top (whole mm); top backs the rail end flange
     out = [
-        ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
-        ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
+        ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, pt, z1 - z0, color=C_STEEL),
+        ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, pt, z1 - z0, color=C_STEEL),
         ruby_prism(f"FP combined beam seat + upstand ({tag})",   # ONE L cleat: the shelf the beam sits on runs under the upstand its web screws to
                    [(x_in, RWK_ARM_BOT - 12), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT - 12), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
                     (RWK_X_R, RWK_ARM_BOT + FP_BR_CLEAT_UP_H), (RWK_X_R, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
                    sy, 55, color=C_STEEL, axis="y"),
         ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - 12, 60, 55, 12, color=C_STEEL),
     ]
-    blo, bhi = min(piy, poy), max(piy, poy) + 10
+    blo, bhi = min(piy, poy), max(piy, poy) + pt
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.
     corner_bolts = [(bx, bz) for bx in (x_in + 20, x_out - 20) for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15)]
     assert len(corner_bolts) == k.FP_BR_PLATE_WALL_BOLTS
@@ -706,7 +707,7 @@ def ibc_cantilever_arms(x_to=None):
     overview/walkway models and the focused IBC model stay in register.
     `x_to` is how far the arm reaches inward (default RWK_X_L — the inner long beam)."""
     x_to = RWK_X_L if x_to is None else x_to
-    ac_z, ep_t, ep_w, ep_h = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0, 8, 65, RWK_J6_EP_H   # arm mid-Z / end-plate thickness, width(Yd = arm 50.8 + weld toe) / height(Z, taller for bolts above)
+    ac_z, ep_t, ep_w, ep_h = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0, k.IBC_CJ_PLATE_T, k.IBC_CJ_PLATE_W, RWK_J6_EP_H   # arm mid-Z / end-plate thickness, width(Yd = arm 50.8 + weld toe) / height(Z, taller for bolts above)
     ep_bz = RWK_ARM_TOP - 78.0                                              # end-plate (FRONT) bottom Z37 (whole mm from the arm top) — covers the arm weld + bears against the upright front face (clear of any rail)
     # The REAR backing plate sits in the box-interior corner, where the corridor bottom-ring X-rail also
     # starts — so its bottom is raised to BUTT the rail top (no interpenetration, no fused seam). The bolt

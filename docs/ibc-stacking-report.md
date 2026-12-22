@@ -123,7 +123,7 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 | Exterior backing plates | 8 × 60 × 205 × 8mm steel (one per hanger), on the **outside** of the container side walls (hex heads outside) — spread the totes' transport thrust into the thin corrugated wall so the bolts can't pull through |
 | Weld-on lashing rings | 4 on the top tier's lower front bars (the strap front ends) + 4 on the end wall; 2,000 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL (2" strap-limited), 2 straps per stack |
 | Panel mount | the box carries the Corridor (pump) Plumbing Panel + drain-riser spine on the back uprights, and the right-walkway cantilever arms on the front uprights |
-| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->137<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 24 friction pads; see the [weight report](weight-distribution-report.md) |
+| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->138<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 24 friction pads; see the [weight report](weight-distribution-report.md) |
 | Joints | Welded (fillet weld throughout — sizes scheduled in §3.5); the front bars are screwed into their L-cleats (BC) and the walkway-arm connection is a bolted end-plate (CJ), not frame welds |
 
 ![TBS-001 IBC Frame — Sheet 2: Side Elevation](assets/ibc-frame-sheet2.png)
@@ -217,7 +217,7 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 | W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | <!-- BEGIN ibcload:w6_leg -->4 mm<!-- END ibcload:w6_leg --> | both ends | min fillet |
 | W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | <!-- BEGIN ibcload:w7_leg -->4 mm<!-- END ibcload:w7_leg --> | both leg edges | min fillet |
 | W8 | Walkway cantilever arm ↔ CJ end plate (×2) | <!-- BEGIN ibcload:w8_leg -->5 mm<!-- END ibcload:w8_leg --> | all-around | min fillet |
-| W9 | Narrowed front bottom rail (20×35 bar) ↔ front uprights (×2 rail ends) | <!-- BEGIN ibcload:w9_leg -->3 mm<!-- END ibcload:w9_leg --> | all-around | min fillet |
+| W9 | Narrowed front bottom rail (7/8 × 1-1/2in bar) ↔ front uprights (×2 rail ends) | <!-- BEGIN ibcload:w9_leg -->3 mm<!-- END ibcload:w9_leg --> | all-around | min fillet |
 
 The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side. RP3 screws the rear panel to the glued 2-ply spacer blocks on the bench (above and below each bracket), then the shirt to the blocks from the corridor, so the shirt comes off alone. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **two 1/4in flat-head thread-cutting screws** ([McMaster 92485A705](https://www.mcmaster.com/92485A705/), countersunk flush in the leg) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
@@ -319,13 +319,13 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 <!-- BEGIN cutlist -->
 | Member | Section / plate | Material | Cut size | Qty | Note |
 |--------|-----------------|----------|----------|-----|------|
-| Corner upright | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 2,260 mm | 4 | full height; stands on the foot plate (which sits on the floor sub-plate) |
+| Corner upright | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 2,259 mm | 4 | full height; stands on the foot plate (which sits on the floor sub-plate) |
 | Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168 mm | 3 | top ring ×2 + back bottom rail; butts between uprights |
-| Front bottom rail — Yd (narrowed) | 20×35 bar | A36 | 168 mm | 1 | 20 mm wide × 35 mm tall, flush with the front uprights' +X face — runs between the front foot bolts |
+| Front bottom rail — Yd (narrowed) | ⅞ × 1½in (22.2 × 38.1mm) bar | A36 | 168 mm | 1 | on edge, ⅞in wide × 1½in tall (cut from the end-wall plate bar), flush with the front uprights' +X face — runs between the front foot bolts |
 | Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
 | Front retaining bar | 2 × ¾ × 0.120in (50.8 × 19.1 × 3mm) RHS | A500 Gr.B | 1,042 mm | 8 | 2 per tote face; inside wall plate → upright (near + far columns identical length) |
-| Foot plate | 12 mm plate | A36 | 150×100×12 mm | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
-| Floor-anchor sub-plate | 8 mm plate | A36 | 619×270×8 mm | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
+| Foot plate | ½in plate | A36 | 150×100 mm × ½in | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
+| Floor-anchor sub-plate | 5/16in plate | A36 | 619×270 mm × 5/16in | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
 | Exterior wall backing plate | 8 mm plate | A36 | 60×205.8×8 mm | 8 | one per wall hanger, outside the side wall; spreads the M12×75 (WH) load into the corrugated wall (Plate 2) |
 | Wall-hanger inside plate | 4 mm plate | A36 | 60×205.8×4 mm | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
 | Bar-end L-cleat — corridor (BC-C) | 5/16in (7.9 mm) plate L (27×58.7) | A36 | leg 90 mm, front plate 140.8 mm | 8 | bar drops into the L; the front plate runs on across the upright's front face, fillet-welded top + bottom (W3); 2× Ø5.95 (15/64in drill) for #12-14 × ¾in self-drillers at 25 / 65 mm from the upright end (Plate 4) |
@@ -339,9 +339,9 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | End-wall D-ring backing plate | 8 mm plate | A36 | 60×154×8 mm | 4 | outside the end wall behind each inside plate (WH backing stock), 2× Ø14; M12×90 heads outside |
 | End-wall bolt crush sleeve | 1in OD DOM tube | steel | 34 mm | 8 | one per end-wall D-ring bolt, across the end-wall corrugation hollow; cut each to the MEASURED depth (ibc-wall-sleeve) |
 | WH wall-bolt crush sleeve | 1in OD DOM tube | steel | 28.4 mm | 16 | Ø25.4/Ø15.9 (1in × 0.188in wall); one per WH through-bolt, across the corrugation hollow (plate → sleeve → wall sheet); cut each to the MEASURED hollow depth (ibc-wall-sleeve) |
-| Walkway cantilever arm | 2×1in bar (50.8×25.4) | A36 | 336 mm | 2 | solid bar; tip at the inner long beam → the CJ end-plate; 2 half-lap notches (frame Sheet 5); counted in the walkway weight |
-| CJ end-plate | 8 mm plate | A36 | 65×190×8 mm | 2 | welded to the arm end (W8); 2× Ø13.5 on the CL (frame Sheet 5) |
-| CJ rear backing plate | 8 mm plate | A36 | 65×156.2×8 mm | 2 | behind the front upright, rests on the bottom-ring X-rail; 2× Ø13.5 (frame Sheet 5) |
+| Walkway cantilever arm | 2×1in bar (50.8×25.4) | A36 | 336.1 mm | 2 | solid bar; tip at the inner long beam → the CJ end-plate; 2 half-lap notches (frame Sheet 5); counted in the walkway weight |
+| CJ end-plate | 5/16in plate | A36 | 65×190 mm × 5/16in | 2 | welded to the arm end (W8); 2× Ø13.5 on the CL (frame Sheet 5) |
+| CJ rear backing plate | 5/16in plate | A36 | 65×155.6 mm × 5/16in | 2 | behind the front upright, rests on the bottom-ring X-rail; 2× Ø13.5 (frame Sheet 5) |
 | CJ crush sleeve | 1in OD DOM tube | steel | 44.7 mm | 4 | Ø25.4/Ø15.9 (1in × 0.188in wall, the WH sleeve stock); inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves) |
 
 **Stock (buy sticks; add saw kerf + ~10% drop):**
@@ -471,9 +471,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$2,807<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$3,399<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$2,812<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$3,407<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$3,407<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$3,999<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$3,412<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$4,007<!-- END costing:ibc-total-high -->** |
 
 ---
 

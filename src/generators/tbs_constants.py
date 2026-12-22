@@ -770,18 +770,18 @@ HP_LATCH_SLOT    = (18, 52)            # W × H vertical slot (ply + flange + do
 LT_STAY_PLATE_HW = 75   # anchor plate half-width (mm) → 150×150 A36 plate (shrunk from 200×200 2026-09-28
                         # to clear the EP plywood backing at X1817; the stay force fell with the longer
                         # 1900mm couple arm, and the panel is vertically balanced, so 150×150 has ample margin)
-LT_STAY_PLATE_T  = 12   # anchor plate thickness (mm)
+LT_STAY_PLATE_T  = 12.7 # anchor plate thickness (mm) — 1/2in A36 flat bar (bending stress ~4 MPa; was 12mm S355)
 LT_STAY_BOLT_OFF = 45   # M16 through-bolt offset from plate center (mm) → 90 square pattern (30mm edge dist kept)
 LT_STAY_BOLT_D   = 16   # M16 through-bolt (mm)
 LT_STAY_BOLT_L   = 90   # M16×90 — grip = 2 plates + sheet + crush sleeve; extra length absorbs corrugation-depth variation
 LT_STAY_SLEEVE_OD = 34.9   # mm — 1-3/8in OD DOM steel tube (crush sleeve in the corrugation hollow)
 LT_STAY_SLEEVE_ID = 22.2   # mm — 1/4in wall (SF ≥2 on the M16 preload at mild-steel yield); clears the M16 shank
-# Stay EYE — ONE part, 4 off: a 304 stainless plate welded edge-on, lying HORIZONTAL (thin in Z) so the jaw pin stands
+# Stay EYE — ONE part, 4 off: an A36 mild-steel plate welded edge-on, lying HORIZONTAL (thin in Z) so the jaw pin stands
 # vertical and the stay swings in plan about it. Two go on the CENTERS of the inside wall-anchor plates, two on the exterior
 # face of the near bay top + bottom beams (Yd LT_STAY_PANEL_YD). A jaw is pinned at both ends, so each stay pushes as well as
 # pulls. Sized to the 3001T514/714 jaw (5/8in pin, 0.938in inside width, 1.844in throat) and checked to AISC 360-16 D5
 # (door_end_load.py, hingepanel report §5.2). Shared by the 3D frame_hooks()/wall_anchors()/stay_rods() and hingepanel Sheets 17/18.
-LT_STAY_EYE_T    = 9.525   # 3/8in 304 plate: + two 1/4in spacer washers = 22.2mm in the 23.8mm jaw (1.6mm play)
+LT_STAY_EYE_T    = 9.525   # 3/8in A36 flat bar: + two 1/4in spacer washers = 22.2mm in the 23.8mm jaw (1.6mm play)
 LT_STAY_EYE_W    = 52      # eye width (X): hole center → side edge 26mm = 1.53× the hole Ø
 LT_STAY_EYE_HOLE = 17      # Ø17 — clears the 5/8in (15.9mm) jaw pin (3001T714)
 LT_STAY_TURN_L   = round(14.25 * 25.4)   # 362 — 2996T533 turnbuckle body length, 14-1/4in (datasheet) (mm)
@@ -789,9 +789,9 @@ LT_STAY_TURN_D   = 28      # turnbuckle body across, ~1-1/8in (mm)
 LT_STAY_EYE_PIN  = 40      # pin center off the welded face: at the panel the jaw stands ~35° off the eye's axis and its ears still clear the face by ~15mm; short enough that 4 eyes nest in one 12in bar
 LT_STAY_EYE_TIP  = 32      # pin center → eye tip (Yd): AISC D5.2 a ≥ 1.33·b_e (23.5 ≥ 23.3mm); inside the 46.8mm jaw throat
 LT_STAY_EYE_L    = LT_STAY_EYE_PIN + LT_STAY_EYE_TIP   # 72 — projection off the welded face
-LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the wall anchor's inside plate (ER309L, 304 → A36)
-LT_STAY_EYE_WELD_PANEL = 3 # … and onto the bay beam: the most its 0.120in wall can take (ER309L)
-assert 4 * LT_STAY_EYE_L + 3 * 3 <= 12 * 25.4, "the 4 stay eyes (3mm kerfs) no longer nest in one 12in 8992K537 bar"
+LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the wall anchor's inside plate (E70, A36 → A36)
+LT_STAY_EYE_WELD_PANEL = 3 # … and onto the bay beam: the most its 0.120in wall can take (E70)
+assert 4 * LT_STAY_EYE_L + 3 * 3 <= 12 * 25.4, "the 4 stay eyes (3mm kerfs) no longer nest in one 12in bar"
 # Wall-anchor heights (Z AFF, mm) — (bottom, top): the near-wall anchor plates + eyes (unchanged 2026-12-15 when the
 # panel end moved to the bay beams; the stays slope a few mm to the beam centers, LT_STAY_Z).
 LT_STAY_ANCHOR_Z = (310, 2210)
@@ -893,15 +893,14 @@ LT_HOLDER_WASHER_T = 0.43  # #4 18-8 backup washer under each holder rivet's bul
 # an 80° arc across each opening on the sill (bottom) / header (top) band, so the space above the
 # top cap and below the bottom cap reaches only the drum bore (round the cap edge at the drum
 # opening) — never a housing opening — and the bore never faces both openings at once.
-LT_END_SEAL_T      = 12.7 + 6.35   # 3/4in = 1/2in + 1/4in stacked foam (McMaster 93375K29 + 93375K27); compressed ≈16% in the 16mm gap
+LT_END_SEAL_T      = 0.75 * 25.4    # 3/4in — one 8694K97 EPDM strip slit to the band width (the panel's roll); compressed ≈16% in the 16mm gap
 LT_END_SEAL_W      = 25.4   # 1in band (along Z)
 LT_END_SEAL_R      = LT_HOUSING_R - LT_HOUSING_T                         # 395 — bonded on the housing / band bore
 LT_END_SEAL_HOUS_L = math.radians(LT_HOUSING_ARC / 2) * LT_END_SEAL_R    # 689.4 — one 100° housing arc
 LT_END_SEAL_OPEN_L = math.radians(LT_OPENING_DEG) * LT_END_SEAL_R        # 551.5 — one 80° arc across an opening
 LT_END_SEAL_LEN    = 2 * (2 * LT_END_SEAL_HOUS_L + 2 * LT_END_SEAL_OPEN_L)   # 4963.7 — both rings, per foam layer
-LT_END_SEAL_STOCK  = 3048   # 10 ft strip (93375K29 / 93375K27)
-LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 2 per layer
-assert 2 * LT_END_SEAL_HOUS_L + 3 * LT_END_SEAL_OPEN_L <= LT_END_SEAL_STOCK, "end-seal arcs don't nest in two 10 ft strips"
+LT_END_SEAL_STOCK  = 7620   # 25 ft 8694K97 roll
+LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 1 roll, slit 1in + a 1/2in offcut
 assert LT_END_SEAL_R - LT_END_SEAL_T > LT_CAP_OD / 2, "free foam face (drum opening passing) fouls the cap edge"
 LT_WIPER_SPACING   = LT_SHELL_ARC / (LT_WIPER_N - 1)   # 93.3° between strips on the 280° drum wall
 
@@ -1212,7 +1211,7 @@ assert LT_TLOCK_R + max(LT_TLOCK_KNOB_D, LT_TLOCK_COLLAR_D) / 2 + 3 <= LT_CAP_OD
 assert LT_TLOCK_R + LT_TLOCK_BLK_L / 2 + 5 <= LT_HOUSING_RING_R - LT_HOUSING_RING_LEG, "block hits the housing rivet ring"
 assert LT_TLOCK_R - LT_TLOCK_BLK_L / 2 >= LT_BRG_PLATE_OD / 2 + 20, "block crowds the bearing mount plate"
 assert LT_TLOCK_BLK_W + 2 * LT_TLOCK_WELD <= LT_AXLE_BEAM_W, "no fillet room on the beam top"
-LT_HANDLE_STILE_T      = 3.05 # handle stile wall (mm) — 1.500 × 1.500 × 0.120in stainless RHS stock
+LT_HANDLE_STILE_T      = 3.05 # handle stile wall (mm) — 1.500 × 1.500 × 0.120in mild-steel RHS stock
 LT_HANDLE_STILE_PLUG_H = 50   # solid tapped plug in each stile end, depth (mm); section = the stile bore
 LT_STILE_SCREW_L       = 50   # F4 stile → cap M10×50 flat head (ll-csk-m10x50, shared with F2), length overall (mm)
 LT_HANDLE_STILE_BOLT_ENGAGE = LT_STILE_SCREW_L - LT_CAP_TOP_T   # 42.06 — M10 thread in the plug below the 5/16in cap (mm)
@@ -2869,7 +2868,7 @@ assert PIVOT_X + PIVOT_ROOF_W / 2 + 5 <= FP_X_L - FP_RAIL_FLANGE / 2            
 # inside the box's exterior wall (welded in before the box is closed). On the stile CL.
 HP_BOX_BOLT_D       = 8
 HP_BOX_BOLT_L       = 60     # M8×60: stile (25.4) + sleeve (15) + box wall (4) + weld nut (6.5) = 50.9, + thread past the nut
-HP_BOX_SLEEVE_OD    = 16     # spacer OD — McMaster 92871A844 18-8 SS M8 spacer, 16 OD × 15 (fits inside the HP_EPDM_W strip)
+HP_BOX_SLEEVE_OD    = 25.4   # spacer OD — cut from the 7767T236 1in OD × 0.188in DOM sleeve stock, 15 long (fits inside the HP_EPDM_W strip)
 HP_BOX_SLEEVE_L     = HP_EPDM_GAP   # = the compressed-EPDM gap (frame face → panel exterior face); the sleeve is the compression stop
 HP_BOX_NUT_H        = 6.5    # M8 square weld nut height — McMaster 93975A740
 HP_BOX_NUT_W        = 14     # M8 square weld nut width

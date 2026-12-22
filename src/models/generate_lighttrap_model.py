@@ -1032,8 +1032,8 @@ def wall_anchors():
         p += [
             ruby_box("Stay inside plate", hx - PLATE_HW, 0, z - PLATE_HW, 2 * PLATE_HW, PLATE_T, 2 * PLATE_HW, color=C_STEEL),
             ruby_box("Stay outside plate", hx - PLATE_HW, -wt - PLATE_T, z - PLATE_HW, 2 * PLATE_HW, PLATE_T, 2 * PLATE_HW, color=C_STEEL),
-            # 304 eye, horizontal (pin vertical), welded edge-on to the inside plate center
-            draw.ruby_prism("Stay eye (304)", _eye_outline(hx), z - EYE_T / 2, EYE_T, color=C_STEEL,
+            # A36 eye, horizontal (pin vertical), welded edge-on to the inside plate center
+            draw.ruby_prism("Stay eye", _eye_outline(hx), z - EYE_T / 2, EYE_T, color=C_STEEL,
                             holes=[(hx, PLATE_T + EYE_PIN, EYE_HOLE / 2)]),
         ]
         # 4× M16 through the plate pair + wall: hex head OUTSIDE (base, −Yd), nut on the inside plate (far)

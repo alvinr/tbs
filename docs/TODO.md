@@ -29,7 +29,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Optional single-sourcing: SAFE_XS safelight X positions (3D only, sheets repeat them); FP lift-out dowel offset 9mm (F2, F9 View D, 3D x + 9); alternate pinholes Ø1.5 / Ø3.0 constants.
 
 **Open — screws consolidation follow-ups (2026-12-21)**
-- [ ] Ceiling fixings (2026-12-21): verify the new SKUs — cushioned zinc loop clamp 1/2in ID (conduit-support-clips), M5 × 16 + M4 × 12 CD weld studs, M5 serrated flange nuts, M4 zinc nuts + washers — and book the CD stud-welder day. Seven cable P-clips drawn on the PV / E-stop runs past the power panel (Yd 32–70) and several on the EP backboard runs (Yd 32–49) stand 20–60mm off their backing: re-route those runs onto the surface or add standoffs.
+- [ ] Ceiling fixings (2026-12-21): verify the new SKUs — cushioned zinc loop clamp 1/2in ID (conduit-support-clips), M5 × 16 + M4 × 12 CD weld studs (the M5 flange nuts and M4 nuts + washers sourced 2026-12-22) — and book the CD stud-welder day. Seven cable P-clips drawn on the PV / E-stop runs past the power panel (Yd 32–70) and several on the EP backboard runs (Yd 32–49) stand 20–60mm off their backing: re-route those runs onto the surface or add standoffs.
 - [x] Toggle-clamp seat ledge left uncut at 1½in → M4 tap edge 2.1D (8ace6737e).
 - [x] Pinhole-wall flush backs (cd4dd2479): filter M6×50 + counterbored tee-nuts, P-04 #8 × 1in, shelf hinge M6×16, cleat M8×16.
 - [x] Shelf cleat M8×16: two 91166A270 washers under each head → tip ≥0.74mm inside the plate at worst case, 0.8d engaged (b6d15eb6a).
@@ -53,7 +53,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.
 
 **Open — sourcing follow-ups**
-- [ ] Sourcing after the one-part split: confirm `inverter-dc-protection` (BOJACK ANL-40 ASIN), `led-connectors` (Super Bright LEDs 8mm strip connector SKU), `cd-stud-nut-m4` + `cd-stud-washer-m4` (zinc M4 packs).
+- [ ] Sourcing after the one-part split: confirm `inverter-dc-protection` (BOJACK ANL-40 ASIN), `led-connectors` (Super Bright LEDs 8mm strip connector SKU).
 - [ ] Quote the imperial re-specs at Metal Supermarkets (2026-12-22): `wall-seat-saddle-8mm` (now 5/16 × 24 × 22in A36 plate), `wall-seat-saddle-10mm` (now 3/8 × 24 × 7in A36), `ibcf-wall-backing` (5/16 × 2-1/2in × 6 ft A36 bar) — order lines in each row's dims.
 - [x] `ibcf-endwall-plate` re-quoted: Metal Supermarkets 1 × 1-1/2in × 3 ft $116.93 (2026-12-22).
 - [ ] Quote `ibcf-front-rail` (3/4 × 1-1/2in A36, 1 ft) and `ibcf-bar-packer` (1/4 × 2in A36, 2 ft) at Metal Supermarkets (est. $20–40 / $10–20).

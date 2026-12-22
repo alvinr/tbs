@@ -30,7 +30,7 @@ generators:
   line_of_sight: {script: src/generators/generate_line_of_sight.py, outputs: [docs/assets/line-of-sight.png]}
   mini_tbs_diagram: {script: src/generators/generate_mini_tbs_diagram.py, outputs: [docs/assets/mini-tbs-sheet1.png]}
   panel_layout: {script: src/generators/generate_panel_layout.py, outputs: [docs/assets/panel-layout.png, docs/assets/pinhole-panel.png, docs/assets/panel-spine-view-a.png, docs/assets/panel-spine-view-b.png]}
-  support_detail: {script: src/generators/generate_support_detail.py, outputs: [docs/assets/support-detail-sheet1.png, docs/assets/support-detail-sheet2.png]}
+  support_detail: {script: src/generators/generate_support_detail.py, outputs: [docs/assets/support-detail-sheet1.png, docs/assets/support-detail-sheet2.png, docs/assets/support-detail-sheet3.png]}
   pinhole_wall_elevation: {script: src/generators/generate_pinhole_wall_elevation.py, outputs: [docs/assets/pinhole-wall-elevation.png]}
   portrait_viz: {script: src/generators/generate_portrait_viz.py, outputs: [docs/assets/portrait-camera-schematic.png, docs/assets/portrait-scale-comparison.png]}
   shelf_diagram: {script: src/generators/generate_shelf_diagram.py, outputs: [docs/assets/shelf-sheet1.png, docs/assets/shelf-sheet2.png, docs/assets/shelf-sheet3.png, docs/assets/shelf-sheet4.png, docs/assets/shelf-sheet5.png]}

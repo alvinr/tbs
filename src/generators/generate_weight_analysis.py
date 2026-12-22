@@ -20,6 +20,7 @@ docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
 from tbs_constants import WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T
+from tbs_constants import PROC_TRAY_PAN_KG, PROC_TRAY_PAN_AREA_M2, PROC_TRAY_PANEL_N, PROC_TRAY_SHEET_T, SS304_RHO_KG_M3
 import os
 import math
 import dataclasses
@@ -439,11 +440,11 @@ def build_components():
                   0, DRUM_H_LT, color=C_LT_DRUM,
                   states=("ready",),
                   calc_note="1/8\" HDPE C-shell drum (Ø864, no baffles) + 2× 8mm Al caps + steel shafts/bearings + rotating steel pull-handle stile"),
-        Component("Processing tray", "structure", 114.0,
+        Component("Processing tray", "structure", float(PROC_TRAY_PAN_KG),
                   PROC_TRAY_X_L, PROC_TRAY_X_R,
                   PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR,
                   0, PROC_TRAY_RIM, color=C_PROC_ZONE,
-                  calc_note="304 SS 1.5mm, 2 panels × 57 kg (water-system-report.md; tray narrowed to 4,349mm when FP_X_L→260)"),
+                  calc_note=f"304 SS {PROC_TRAY_SHEET_T:g}mm, {PROC_TRAY_PANEL_N} lapped panels: {PROC_TRAY_PAN_AREA_M2:.1f} m² of blank × {SS304_RHO_KG_M3 / 1000:g} kg/m² per mm (shims, gutter bridges + seam bolts excluded)"),
         Component("Near walkway", "structure", near_far_wk,
                   PROC_OPEN_X_L, PROC_TRAY_X_R, 0, WALKWAY_W,
                   0, WALKWAY_H, color=C_STEEL,

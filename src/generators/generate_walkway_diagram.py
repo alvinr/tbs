@@ -1052,7 +1052,7 @@ def _crank_detail(ax, bounds):
            f"FAR RUN: LONG PT {fmt_mm(round(lp4))},\nSHORT PT {fmt_mm(round(sp4))}",
            color=C_DIM, fs=5, ha="right", va="center", arrow_style="-|>", font=FONT)
     leader(axd, (crank[1][0][0] + crank[1][1][0]) / 2, (crank[1][0][1] + crank[1][1][1]) / 2, lx, RWK_CRANK_N0 - 45,
-           f"WW10 (×4) · {_WW['WW10'].split(' (')[0]} BUTT\n{fmt_num(RWK_CRANK_MITER_DEG)}° MITER OFF SQUARE,\nEVERY CUT ({fmt_num(RWK_CRANK_DEG)}° BENDS)",
+           f"WW10 (×4) · {_WW['WW10'].split(' (')[0]}\nBUTT {fmt_num(RWK_CRANK_MITER_DEG)}° MITER OFF\nSQUARE, EVERY CUT\n({fmt_num(RWK_CRANK_DEG)}° BENDS)",
            color="#CC4400", fs=5, ha="right", va="center", arrow_style="-|>", font=FONT)
     axd.add_patch(Rectangle((axd.get_xlim()[0], axd.get_ylim()[0]), axd.get_xlim()[1] - axd.get_xlim()[0],
                             axd.get_ylim()[1] - axd.get_ylim()[0], fc="none", ec=C_DIM, lw=0.6, zorder=1))
@@ -1256,7 +1256,7 @@ def sheet3():
     for a_, b_ in zip(stations[:-1], stations[1:]):
         draw_dim_v(ax, ic_x, a_, b_, f"{fmt_mm(b_ - a_)}", fs=5.5, right=False, lbl_bg=True, font=FONT)
 
-    _crank_detail(ax, (IBC_COL_X + IBC_W + 90, -400, X_HI - 30 - (IBC_COL_X + IBC_W + 90), 840))
+    _crank_detail(ax, (IBC_COL_X + IBC_W + 100, -400, X_HI - 30 - (IBC_COL_X + IBC_W + 90) + 50, 840))
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [

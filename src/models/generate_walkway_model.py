@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import tbs_draw as draw                          # shared drawing/material primitives
 import tbs_constants as k                       # right-hanger constants ov doesn't re-export
-from tbs_constants import (FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W)   # walkway builders (Phase 1, moved from overview)
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W
 
 ruby_box = draw.ruby_box
 ruby_cylinder = draw.ruby_cylinder
@@ -744,11 +744,17 @@ def fp_combined_corner_plates():
 def near_fixed_deck_panels(x0):
     """[(suffix, outline (x, yd))] — the fixed near deck as THREE grate panels butted on the two transition brackets
     (X WALKWAY_NEAR_WIDE_X_L / _R): standard 300mm left, the 500mm widened EP/battery section, standard right. Each
-    butt joint bears on a transition plate welded on that bracket's arm. Shared by the 3D and the GRP cut plan."""
+    butt joint bears on a transition plate welded on that bracket's arm. The widened panel's outer band carries an
+    EAR past each joint (WALKWAY_NEAR_WIDE_EAR, half the transition arm) so the arm beyond the narrow panels' depth
+    is covered; it is notched round the narrow panels' ends. pts[0]/pts[1] are the wall-side corners (the riser-hole
+    filter reads them). Shared by the 3D and the GRP cut plan."""
     xr = WALKWAY_RIGHT_X
     wxl, wxr, ww = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W
+    e, yn, yw = k.WALKWAY_NEAR_WIDE_EAR, PLATE_BUTT + WALKWAY_W, PLATE_BUTT + ww
     rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, PLATE_BUTT + d), (a, PLATE_BUTT + d)]
-    return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", rect(wxl, wxr, ww)), ("right", rect(wxr, xr, WALKWAY_W))]
+    widened = [(wxl, PLATE_BUTT), (wxr, PLATE_BUTT), (wxr, yn), (wxr + e, yn), (wxr + e, yw),
+               (wxl - e, yw), (wxl - e, yn), (wxl, yn)]
+    return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", widened), ("right", rect(wxr, xr, WALKWAY_W))]
 
 
 def near_fixed_deck_grate(name, x0, z, t, color, alpha=None):
@@ -769,7 +775,7 @@ def left_liftout_pts():
     lx0 = WALKWAY_LEFT_X
     lx1 = lx0 + WALKWAY_W
     tab_x1 = lx1 + (WALKWAY_LEFT_WIDE_W - WALKWAY_W)
-    pyl, pyr = WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R
+    pyl, pyr = k.WALKWAY_LEFT_TAB_YD_L, k.WALKWAY_LEFT_TAB_YD_R
     nyd0 = WALKWAY_MUSLIN_NOTCH_YD0
     nyd1 = nyd0 + WALKWAY_MUSLIN_NOTCH_DY
     nx0 = WALKWAY_MUSLIN_NOTCH_L_X0
@@ -783,7 +789,7 @@ def left_liftout_pts():
 def left_liftout_grate(name, z, t, color, alpha=None):
     """The removable LEFT lift-out deck as ONE continuous piece: a WALKWAY_W-wide strip
     (X WALKWAY_LEFT_X..+WALKWAY_W, Yd 0..C_WID) with BOTH widenings integral — the drum-exit
-    punch-out tab (out to WALKWAY_LEFT_WIDE_W over Yd [_YD_L.._YD_R]) and the muslin-drop notch
+    punch-out tab (out to WALKWAY_LEFT_WIDE_W over Yd [WALKWAY_LEFT_TAB_YD_L.._R], covering the end extended arms) and the muslin-drop notch
     (bitten IN to WALKWAY_MUSLIN_NOTCH_L_X0 over Yd [_YD0 .. +_DY]) — so no butt joint or extra
     support is introduced at either feature. Both sit on the same inboard (tray-facing) edge."""
     return ruby_prism(name, left_liftout_pts(), z, t, color=color, alpha=alpha)

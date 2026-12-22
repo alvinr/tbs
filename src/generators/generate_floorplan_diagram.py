@@ -34,6 +34,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 import matplotlib.patches
 
+from tbs_constants import WALKWAY_NEAR_WIDE_EAR, WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import *
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_legend, leader, fmt_mm, fmt_dia, fmt_num
 
@@ -391,8 +392,9 @@ def floor_plan():
 
     # Near walkway widened section (EP/BAT zone, 500mm) — rev 7
     WIDE_EXTRA = WALKWAY_NEAR_WIDE_W - W  # extra 200mm beyond standard 300mm
-    ax.add_patch(Rectangle(
-        (WALKWAY_NEAR_WIDE_X_L, NY + W), WALKWAY_NEAR_WIDE_X_R - WALKWAY_NEAR_WIDE_X_L, WIDE_EXTRA,
+    ax.add_patch(Rectangle(   # the widened grate's outer band runs an ear past each transition joint, over the arm
+        (WALKWAY_NEAR_WIDE_X_L - WALKWAY_NEAR_WIDE_EAR, NY + W),
+        WALKWAY_NEAR_WIDE_X_R - WALKWAY_NEAR_WIDE_X_L + 2 * WALKWAY_NEAR_WIDE_EAR, WIDE_EXTRA,
         fc="#E8FFE8", ec="#66AA66", lw=1.0, ls="--", hatch=WK_HATCH,
         alpha=0.4, zorder=2))
     ax.text((WALKWAY_NEAR_WIDE_X_L + WALKWAY_NEAR_WIDE_X_R) / 2,
@@ -486,9 +488,9 @@ def floor_plan():
                             fc="none", ec="#408040", lw=2.0, ls=(0, (6, 3)),
                             zorder=13, alpha=0.85))
     # Drum-exit punch-out — deeper landing (X 580–880) in front of the light-lock exit.
-    ax.add_patch(Rectangle((LXR, WALKWAY_LEFT_WIDE_YD_L),
+    ax.add_patch(Rectangle((LXR, WALKWAY_LEFT_TAB_YD_L),
                             WALKWAY_LEFT_WIDE_W - W,
-                            WALKWAY_LEFT_WIDE_YD_R - WALKWAY_LEFT_WIDE_YD_L,
+                            WALKWAY_LEFT_TAB_YD_R - WALKWAY_LEFT_TAB_YD_L,
                             fc="#DCEEDC", ec="#408040", lw=1.8, ls=(0, (5, 3)),
                             zorder=13, alpha=0.7))
     ax.text(LXR + (WALKWAY_LEFT_WIDE_W - W) / 2,

@@ -2586,6 +2586,11 @@ LEFT_WK_CANT_ARM_W    = 50.8  # standard arm width in Yd (mm) — 2in of the 2×
 LEFT_WK_CANT_ARM_W_WIDE = 101.6  # widened (drum-exit punch-out) arm — 4×1×0.120in tube (4in face in Yd × 25.4 Z). REDESIGNED to US IBC/OSHA: the 605mm punch-out cantilever at 2×1 was only SF 1.04 under the 300 lbf tip load; 4×1 → SF 1.99 (walkway_load.py). Depth spray-bar-capped, so wider not deeper (2026-08-19).
 LEFT_WK_CANT_STD_REACH  = WALKWAY_LEFT_X + WALKWAY_W            # = 580 — standard arm tip (grate inner edge)
 LEFT_WK_CANT_WIDE_REACH = WALKWAY_LEFT_X + WALKWAY_LEFT_WIDE_W  # = 880 — widened arm tip (punch-out inner edge)
+# The punch-out TAB of the lift-out grate runs half an arm width past the end extended arms (Yd 800 / 1560 are
+# their centerlines), so the grate covers those arms fully. WALKWAY_LEFT_WIDE_YD_L/R still locate the brackets.
+WALKWAY_LEFT_TAB_EAR  = LEFT_WK_CANT_ARM_W_WIDE / 2                 # 50.8
+WALKWAY_LEFT_TAB_YD_L = WALKWAY_LEFT_WIDE_YD_L - WALKWAY_LEFT_TAB_EAR  # 749.2 — grate tab Yd start
+WALKWAY_LEFT_TAB_YD_R = WALKWAY_LEFT_WIDE_YD_R + WALKWAY_LEFT_TAB_EAR  # 1610.8 — grate tab Yd end
 # Left floor-anchor sub-plate (strongback): X0 → the tray near edge, Yd from just short of the first
 # leg foot to just short of the far wall, so the pivot post bolts into the same plate as the 5 legs.
 FLOOR_SUBPLATE_WALL_GAP = 5
@@ -2971,6 +2976,9 @@ WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left 
 WALKWAY_NEAR_WIDE_X_R = _CANT0 + 5 * CONTAINER_RIB_SPACING      # 3093 — right transition bracket
 WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it)
 WALKWAY_TRANSITION_PLATE_T = 5      # its thickness — the transition arm is set down by this so the deck stays level
+# The widened piece's outer band (Yd past the standard depth) runs half a transition-arm width past each joint, so it
+# covers the arm the narrow piece leaves bare; it is notched EAR × WALKWAY_W where it butts the narrow piece.
+WALKWAY_NEAR_WIDE_EAR = WALKWAY_BRACKET_ARM_W_WIDE / 2   # 38.1
 WALKWAY_WIDE_BRACKET_T = 10             # widened bracket plate thickness (mm) — heavier than std 8mm
 WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (mm) — taller for 4-bolt pattern
 # Every grate WALL edge stands off the wall by the widest wall plate (widened bracket / combined corner plate) so it

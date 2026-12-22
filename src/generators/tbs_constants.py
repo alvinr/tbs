@@ -374,7 +374,7 @@ FP_CLAMP_BASE_L       = 0.94 * 25.4   # 5128A63 base length, along the rail (dat
 FP_CLAMP_BASE_T       = 0.06 * 25.4   # 5128A63 base thickness (datasheet 0.06in) (mm)
 FP_CLAMP_SCREW_L      = 12     # clamp-base M4 hex screws (91287A113), into M4 taps through the ⅛in ledge (mm)
 FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
-FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × 1½ × ⅛in, one leg trimmed (mm)
+FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × 1½ × ⅛in, the plate-face leg trimmed (mm)
 FP_BRAKE_SEAT_SCREW_UP = 5     # seat-leg M4 flat-heads above the leg bottom (mm) — 2 per seat, match-drilled + tapped M4 into the plate
 FP_BRAKE_SEAT_SCREW_END = 6    # seat-leg M4 flat-heads in from each seat end along Yd (mm)
 FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): through the ⅛in seat leg, 4.8mm thread in the ¼in carriage plate, tip 1.5mm short of its inboard face (mm)
@@ -465,6 +465,9 @@ def lip_screw_yds(y0, y1):
 FP_BRAKE_SEAT_SCREW_HOLE_D = 4.5   # M4 clearance hole in the seat leg (mm)
 FP_BRAKE_SEAT_SCREW_CSK_D  = 8.4   # 90° countersink Ø for the M4 flat-head (ISO 10642 head Ø8.4) (mm)
 FP_TR_BRAKE_STUD_X    = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 - FP_RAIL_BRAKE_PAD_X   # 21.8 — stud axis from the plate's rail-side face (mm)
+FP_BRAKE_SEAT_LEG     = 1.5 * 25.4   # BL/BR toggle seat: the ledge is the angle's 1½in leg left UNCUT (8993K151), heel on the plate face (mm)
+FP_BRAKE_SEAT_TAP_EDGE = FP_BRAKE_SEAT_LEG - (FP_TR_BRAKE_STUD_X + FP_CLAMP_HOLE_DX / 2)   # 8.4 — outer M4 tap → the ledge's outboard edge (mm)
+assert FP_BRAKE_SEAT_TAP_EDGE >= 2 * 4, "toggle seat ledge: the clamp's M4 taps keep >= 2D edge distance"
 FP_RAIL_BRAKE_LEDGE_H = 13  # BL/BR toggle brake: seat-ledge top (= clamp base underside) above the top-flange top (mm) — the
                             # spindle's neoprene tip lifts ~6mm under the ledge on release; the ledge stands proud of the carriage-plate top
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43

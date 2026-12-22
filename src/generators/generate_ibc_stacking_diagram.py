@@ -514,7 +514,7 @@ def sheet2():
            f"CRUSH SLEEVE {fmt_in(WALL_SLEEVE_OD)} OD DOM × ≈{fmt_mm(IBC_ENDWALL_SLEEVE_L)},\ncut to the measured end-wall hollow", color=C_OUT, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0.5))
     leader(ax, *dp(C_LEN + cd + et, ew - 10), lx, dp(0, 44)[1],
-           f"BACKING PLATE {ew}×{fmt_mm(IBC_ENDWALL_PLATE_H)}×{fmt_mm(et)} (exterior, WH stock);\nsealant on the skin + round each head", color=C_OUT, fs=6,
+           f"BACKING PLATE {ew}×{fmt_mm(IBC_ENDWALL_PLATE_H)} × {fmt_in(et)} (exterior, WH stock);\nsealant on the skin + round each head", color=C_OUT, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0.5))
     leader(ax, *dp(C_LEN + cd + et + M12_HEAD_H, ryd), lx, dp(0, 2)[1],
            f"2× M12×{IBC_ENDWALL_BOLT_L} Gr 8.8, {fmt_mm(2 * IBC_ENDWALL_BOLT_DZ)} apart above + below the clip:\nhead outside, flat washer + split lock + nut inside", color=C_OUT, fs=6,
@@ -614,7 +614,7 @@ def sheet3():
             ax.add_patch(Circle((C_WID - ryd, rzr + dz), M12_HEAD_AF / 2, fc="#606068", ec=C_OUT, lw=0.6, zorder=7))
     cyd = IBC_ENDWALL_DRING_YDS[2]
     leader(ax, C_WID - cyd, IBC_ENDWALL_DRING_Z_CORR - ph / 2, C_WID - cyd + 260, IBC_ENDWALL_DRING_Z_CORR - 260,
-           f"4 D-RING BACKING PLATES {ew}×{fmt_mm(ph)}×{fmt_mm(IBC_ENDWALL_BACKING_T)},\n2× M12×{IBC_ENDWALL_BOLT_L} heads each (Sheet 2 Detail A)",
+           f"4 D-RING BACKING PLATES {ew}×{fmt_mm(ph)} × {fmt_in(IBC_ENDWALL_BACKING_T)},\n2× M12×{IBC_ENDWALL_BOLT_L} heads each (Sheet 2 Detail A)",
            color=C_OUT, fs=6, ha="left", arrow_style="-|>", font=FONT, lbl_bg=True)
 
     # ── Centerline ───────────────────────────────────────────────────────────

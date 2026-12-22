@@ -44,7 +44,7 @@ model *before* dimensioning, because you cannot blueprint geometry that is about
 |---|---|
 | Deck | 300 mm wide (`WALKWAY_W`), 140 mm high (`WALKWAY_H`) = Z115 arm/bracket top + 25 mm grate (`WALKWAY_GRATE_T`) |
 | Grating | 1" (25 mm) molded GRP, vinyl-ester grit — McNichols MS-S-100; 4 removable sections |
-| Near/far wall gusset bracket — standard | 8 mm plate (`WALKWAY_BRACKET_T`) vert leg 180 mm (`WALKWAY_BRACKET_H`) + gusset (70 mm reach) + a **2×1×0.120in tube arm** (`WALKWAY_BRACKET_ARM_*`, 310 mm `WALKWAY_ARM_REACH`, IBC/OSHA SF 2.03); **3× M12** through-bolt (2+1, ±27) at 457 mm rib centers (`WALKWAY_BRACKET_SPACING`); 100×180×6 exterior reinforcing plate (= the mounting-plate footprint) |
+| Near/far wall gusset bracket — standard | 5/16in plate (`WALKWAY_BRACKET_T`) vert leg 180 mm (`WALKWAY_BRACKET_H`) + gusset (70 mm reach) + a **2×1×0.120in tube arm** (`WALKWAY_BRACKET_ARM_*`, 310 mm `WALKWAY_ARM_REACH`, IBC/OSHA SF 2.03); **3× M12** through-bolt (2+1, ±27) at 457 mm rib centers (`WALKWAY_BRACKET_SPACING`); 100×180×6 exterior reinforcing plate (= the mounting-plate footprint) |
 | Near wall gusset bracket — widened | 10 mm plate (`WALKWAY_WIDE_BRACKET_T`) vert leg 200 mm (`WALKWAY_WIDE_BRACKET_H`) + gusset + a **3×1×0.120in tube arm** (510 mm, `WALKWAY_ARM_REACH_WIDE`, SF 1.80 defl-governed); **4× M12** (2+2, ±32); 120×200×6 reinforcing plate; ×5 over X1055–3083 |
 | Width-transition bearing plate | 40×500×5 flat bar, welded to arm top at each 300↔500 transition (×2) |
 | Right cantilever rectangle | 2×1×0.120in (50.8×25.4) A500 RHS closed frame: 2 long beams (`RWK_BEARER_W`, span `C_WID` 2362) + 2 end beams (~143, the 245 mm F1-shortened deck `WALKWAY_RIGHT_W`), soffit Z89.6 (`LEFT_WK_CANT_ARM_Z0`/`RWK_ARM_BOT`) clears the 1½ spray beam by 11.6 mm |
@@ -130,7 +130,7 @@ design force → capacity → SF, authoritative voice, every capacity/coefficien
 
 - [x] **Grate span** — MS-S-100 molded FRP between bearers under 2.87 kPa uniform + 1.33 kN
   concentrated; deflection + bearing.
-- [x] **Standard wall gusset bracket** — 8 mm plate arm (300 mm cantilever) bending/deflection at the
+- [x] **Standard wall gusset bracket** — 5/16in plate arm (300 mm cantilever) bending/deflection at the
   arm tip; gusset.
 - [x] **Widened wall gusset bracket** — 10 mm plate, 500 mm cantilever (governing wall bracket).
 - [x] **Wall bolt group** — 3× (std) / 4× (widened) M12 in shear + **reinforcing-plate bearing /

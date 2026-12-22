@@ -174,7 +174,7 @@ def sheet1():
 
     # ── PLATE 1 — IBC FLOOR FOOT (upright at the tote-side edge, 2× Ø14 in the corridor-side tab) ──
     FD = IBC_FOOT_PLATE_D
-    _panel(ax, 20, 40, 420, 340, "PLATE 1 — IBC FLOOR FOOT", f"A36 · {FOOT_T} mm · ×{_QTY['Foot plate']} (2 back + 2 front-offset)")
+    _panel(ax, 20, 40, 420, 340, "PLATE 1 — IBC FLOOR FOOT", f"A36 · {fmt_stock(FOOT_T)} · ×{_QTY['Foot plate']} (2 back + 2 front-offset)")
     cx, cy = 175, 205
     fdx = IBC_FRONT_FOOT_DX
     y0, y1 = cy - FD/2, cy + FD/2
@@ -205,7 +205,7 @@ def sheet1():
                             f"FRONT ×2: {fmt_mm(fdx)} to tray"])
 
     # ── PLATE 2 — WALL-HANGER BACKING (2× Ø14) ──
-    _panel(ax, 460, 40, 420, 340, "PLATE 2 — WALL-HANGER BACKING", f"A36 · {BACK_T} mm · ×{_QTY['Exterior wall backing plate']} (exterior)")
+    _panel(ax, 460, 40, 420, 340, "PLATE 2 — WALL-HANGER BACKING", f"A36 · {fmt_stock(BACK_T)} · ×{_QTY['Exterior wall backing plate']} (exterior)")
     bx, by = 590, 130
     ax.add_patch(Rectangle((bx, by), BACK_W, BACK_H, fc="white", ec=C_OUT, lw=1.6, zorder=4))
     hx = bx + BACK_W/2
@@ -219,7 +219,7 @@ def sheet1():
                             "WH wall through-bolts", "(hex heads OUTSIDE)"])
 
     # ── PLATE 3 — WALL HANGER (4mm inside plate face + the welded L-cleat's drilled front-plate face) ──
-    _panel(ax, 900, 40, 440, 340, "PLATE 3 — WALL HANGER", f"A36 · {POCK_T}mm inside plate + {fmt_in(CLEAT_T)} L-cleat (W5, PLATE 7) · ×{_QTY['Wall-hanger inside plate']}")
+    _panel(ax, 900, 40, 440, 340, "PLATE 3 — WALL HANGER", f"A36 · {fmt_stock(POCK_T)} inside plate + {fmt_in(CLEAT_T)} L-cleat (W5, PLATE 7) · ×{_QTY['Wall-hanger inside plate']}")
     # (1) INSIDE-PLATE face (60×205) — 2× WH holes on the vertical CL, SAME stock as Plate 2
     bpx, bpy = 950, 110
     ax.add_patch(Rectangle((bpx, bpy), POCK_W, POCK_H, fc="white", ec=C_OUT, lw=1.5, zorder=4))
@@ -432,7 +432,7 @@ def sheet3():
     ax.text(fx + cl.CLEAT_LEN_W / 2, fy - 66, "FRONT-PLATE FACE (plate end left)", fontsize=5.2, ha="center", **FONT, zorder=6)
     _specbox(ax, 40, 690, [f"{IBC_BC_SCREW_N}× Ø{cl.SCREW_CLR:g} (BC-W) — #12-14 self-drillers through the",
                            "front plate into the bar's front wall only; the L starts at the",
-                           f"{cl.HANGER_T}mm inside plate's face, fillet-welded to it (W5, PLATE 3)"])
+                           f"{fmt_in(cl.HANGER_T)} inside plate's face, fillet-welded to it (W5, PLATE 3)"])
 
     # ── PLATE 9 — RIBBON CROSS-BEAM ──
     rw, rt = cl.RIBBON_BAR
@@ -472,9 +472,9 @@ def sheet3():
     draw_dim_h(ax, ox - FLOOR_RELIEF_D / 2 * K, ox + FLOOR_RELIEF_D / 2 * K, oy - (ply + 6) * K, fmt_dia(FLOOR_RELIEF_D), fs=5.5, font=FONT, above=False)
     draw_dim_v(ax, ox - (half + 8) * K, oy + (pt + ft - FLOOR_BOLT_L) * K, oy + (pt + ft) * K, fmt_mm(FLOOR_BOLT_L), fs=5.5, font=FONT)
     leader(ax, ox + half * 0.8 * K, oy + (pt + ft * 0.6) * K, ox + (half + 14) * K, oy + (pt + ft + 22) * K,
-           f"FOOT PLATE {fmt_mm(ft)} (PLATE 1)", fs=5, font=FONT)
+           f"FOOT PLATE {fmt_stock(ft)} (PLATE 1)", fs=5, font=FONT)
     leader(ax, ox + half * K, oy + pt / 2 * K, ox + (half + 14) * K, oy + (pt + 4) * K,
-           f"SUB-PLATE {fmt_mm(pt)}, M12×1.75 TAPPED", fs=5, font=FONT)
+           f"SUB-PLATE {fmt_stock(pt)}, M12×1.75 TAPPED", fs=5, font=FONT)
     leader(ax, ox + half * K, oy - ply * 0.6 * K, ox + (half + 14) * K, oy - ply * 0.5 * K,
            f"FLOOR PLY {fmt_mm(ply)}", fs=5, font=FONT)
     leader(ax, ox + M12_D / 2 * K, oy - tail * 0.5 * K, ox + (half + 14) * K, oy - (ply + 4) * K,
@@ -516,7 +516,7 @@ def sheet3():
     # ── PLATE 10 — END-WALL D-RING INSIDE PLATE + EXTERIOR BACKING PLATE (drawn lying along X; vertical in service) ──
     p10x, p10y, p10w, p10h = 920, -165, 420, 240
     _panel(ax, p10x, p10y, p10w, p10h, "PLATE 10 — END-WALL D-RING PLATES",
-           f"inside A36 {fmt_in(IBC_ENDWALL_PLATE_W)} × {fmt_in(IBC_ENDWALL_PLATE_T)} bar · backing {IBC_ENDWALL_BACKING_T}mm · ×{_QTY['End-wall D-ring inside plate']} each")
+           f"inside A36 {fmt_in(IBC_ENDWALL_PLATE_W)} × {fmt_in(IBC_ENDWALL_PLATE_T)} bar · backing {fmt_in(IBC_ENDWALL_BACKING_T)} · ×{_QTY['End-wall D-ring inside plate']} each")
     L10, e10, dz10 = IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_EDGE, IBC_ENDWALL_BOLT_DZ
     ix, iy = p10x + 60, p10y + 132                                   # inside plate face (length along X)
     iw = IBC_ENDWALL_PLATE_W

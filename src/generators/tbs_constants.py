@@ -2035,6 +2035,9 @@ IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe eac
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
 # Bolt lengths (parts.py: bolt-m12x75 WH wall, bolt-m12x90 CJ)
 IBC_WH_BOLT_L = 75   # M12×75 91280A734 — the one wall-bolt length (2026-12-20)
+IBC_WH_HANGER_T  = 3/16 * 25.4   # 3/16in plate · wall-hanger inside plate (Yd) — the bars butt it
+IBC_WH_BACKING_T = 5/16 * 25.4   # 5/16in plate · exterior wall backing plate (Yd), 60 × 205
+IBC_WH_CLEAT_LEN = 65   # wall-end (BC-W) L-cleat length along the bar, from the inside plate's face (whole-mm cut)
 WALL_BOLT_HEAD_SHIMS = 2   # M12 flat washers under the HEAD (exterior) of every M12×75 wall bolt whose grip the M12×70 suited, so the interior stick-out is unchanged
 IBC_CJ_BOLT_L = 90
 # CJ crush sleeve inside the front upright on each CJ bolt: cut from the WH wall-sleeve stock (1in OD × 0.188in wall DOM,
@@ -2142,7 +2145,9 @@ assert min(FP_JOINT_BOLT_EDGE, FP_FAR_FLANGE_H - FP_JOINT_BOLT_EDGE - FP_FAR_BOL
 FP_BR_PLATE_W        = 201   # plate width (mm): outboard edge RAIL_X_R + 75, inboard edge 0.2mm past the walkway beam's inboard face
 FP_BR_PLATE_ARM_DROP = 73    # plate bottom below the walkway arm top (mm) — the low bolt pair clears under the beam seat
 FP_BR_PLATE_BOLT_DROP = 55   # low wall-bolt row below the walkway arm top (mm) — 18mm above the plate bottom
-FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height above its 12mm seat (mm, whole — 0.4 under the 1in beam's top)
+FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height above its seat (mm, whole — 0.4 under the 1in beam's top)
+FP_BR_RAIL_SEAT_T = 1/2 * 25.4   # ½in plate · BR film-rail seat block; its TOP is the rail datum (rail box bottom), so the plate grows downward
+FP_BR_BEAM_SEAT_T = 1/2 * 25.4   # ½in plate · walkway-beam seat (the L cleat's shelf); its top is RWK_ARM_BOT
 
 # Equipment-panel support frame — the wet-end panel is pushed back to butt the
 # film-plane (-X) face of the MIDDLE corridor upright station, which is extended
@@ -2941,9 +2946,9 @@ IBC_ENDWALL_PLATE_T = 22.23    # inside plate thickness (mm) — 7/8in (bending 
 IBC_ENDWALL_BOLT_DZ = math.ceil(LT_STAY_RING_W / 2 + M12_WASHER_OD / 2 + 2)   # 57 — bolt above/below the clip center
 IBC_ENDWALL_PLATE_EDGE = 20    # hole center to plate end (mm)
 IBC_ENDWALL_PLATE_H = 2 * (IBC_ENDWALL_BOLT_DZ + IBC_ENDWALL_PLATE_EDGE)   # 154
-IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 60, 8   # exterior backing plate — the WH backing-plate stock
+IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 60, IBC_WH_BACKING_T   # exterior backing plate — the WH backing-plate stock (5/16in)
 IBC_ENDWALL_SLEEVE_L = CONTAINER_END_CORRUGATION_DEPTH - CONTAINER_END_WALL_SHEET_T   # 34 — crush sleeve, cut to the measured hollow
-IBC_ENDWALL_BOLT_L = 90        # M12×90 (91280A737): grip 7/8in + 36 + 8 ≈ 66mm + 2 flat washers + split + nut + 2 pitches
+IBC_ENDWALL_BOLT_L = 90        # M12×90 (91280A737): grip 7/8in + 36 + 5/16in ≈ 66mm + 2 flat washers + split + nut + 2 pitches
 IBC_ENDWALL_PLATED_YDS = IBC_ENDWALL_DRING_YDS   # all four rings
 assert IBC_ENDWALL_PLATE_W < BLUE_IBC_Y and IBC_ENDWALL_PLATE_W / 2 >= 1.5 * IBC_FOOT_BOLT_D
 assert IBC_ENDWALL_PLATE_T + CONTAINER_END_CORRUGATION_DEPTH + IBC_ENDWALL_BACKING_T + 2 * 2.5 + 2.5 + 10.8 + 2 * 1.75 <= IBC_ENDWALL_BOLT_L

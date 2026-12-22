@@ -594,15 +594,15 @@ Where each part lives in the container — the pinhole wall between the left and
 | Shelf mount backing plates, 5/16in steel (welded, ×3) | 3 ea | Local fab | shelf | pinhole-wall | $18–$30 |
 | Skate carriage plate (×4) — fab (cut, rip, drill) | 4 ea | Local fab | film | far-walkway | $96–$196 |
 | Steel angle 1×1×3/16in, 60in — plywood mounting-bracket stock (rear-panel + side-board brackets) | 1 ea | Steel service center | water | right | $40 |
-| Steel backing plate 60×154×8mm (end wall, exterior) | 4 ea | Steel service center | ibc-frame | right | $16–$28 |
-| Steel backing plate 60×205×8mm | 8 ea | Steel service center | ibc-frame | right | $32–$56 |
+| Steel backing plate, 5/16in, 60 × 154mm (end wall, exterior) | 4 ea | Steel service center | ibc-frame | right | $16–$28 |
+| Steel backing plate, 5/16in, 60 × 205mm | 8 ea | Steel service center | ibc-frame | right | $32–$56 |
 | [Steel flat bar 25×3mm — ribbon support cross-brace](https://www.mcmaster.com/6775T373/) (6775T373) | 1 3ft bar | McMaster-Carr | water | pinhole-wall | $18 |
 | Transition bearing plate | 2 ea | Local fab | walkway | whole-container | $5–$10 |
 | Walkway-arm CJ crush sleeves | 4 ea | Local fab | ibc-frame | right | $0 |
 | Walkway-arm end + backing plates (CJ) | 4 ea | Local fab | ibc-frame | right | $12–$24 |
 | Wall cleat (left corners) | 2 ea | Local fab | walkway | right | $20–$35 |
 | Wall-frame adapter plate + weld | 1 ea | Steel service center | optics | pinhole-wall | $20–$40 |
-| Wall-hanger inside plate — 4mm steel, 60×205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
+| Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
 | ½in steel plate, 150 × 100mm cut | 4 ea | Steel service center | ibc-frame | right | $20–$40 |

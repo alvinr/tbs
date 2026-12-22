@@ -679,10 +679,10 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
         ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, pt, z1 - z0, color=C_STEEL),
         ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, pt, z1 - z0, color=C_STEEL),
         ruby_prism(f"FP combined beam seat + upstand ({tag})",   # ONE L cleat: the shelf the beam sits on runs under the upstand its web screws to
-                   [(x_in, RWK_ARM_BOT - 12), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT - 12), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
+                   [(x_in, RWK_ARM_BOT - k.FP_BR_BEAM_SEAT_T), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT - k.FP_BR_BEAM_SEAT_T), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
                     (RWK_X_R, RWK_ARM_BOT + FP_BR_CLEAT_UP_H), (RWK_X_R, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
                    sy, 55, color=C_STEEL, axis="y"),
-        ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - 12, 60, 55, 12, color=C_STEEL),
+        ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - k.FP_BR_RAIL_SEAT_T, 60, 55, k.FP_BR_RAIL_SEAT_T, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + pt
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.

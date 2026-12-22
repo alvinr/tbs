@@ -136,7 +136,7 @@ unrecovered residual — see [water-system report §3](water-system-report.md)).
 
 | State | Total (kg) | X_cg (mm) | Yd_cg (mm) | Z_cg (mm) | Front/Rear | Near/Far |
 |-------|-----------|-----------|------------|-----------|------------|----------|
-| Dry (Transport) | <!-- BEGIN weight:wt-dry-total -->3,619<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-dry-x -->2,753<!-- END weight:wt-dry-x --> | <!-- BEGIN weight:wt-dry-yd -->1,212<!-- END weight:wt-dry-yd --> | <!-- BEGIN weight:wt-dry-z -->1,087<!-- END weight:wt-dry-z --> | <!-- BEGIN weight:wt-dry-fr -->52.9<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.1<!-- END weight:wt-dry-rr -->% | <!-- BEGIN weight:wt-dry-nr -->48.2<!-- END weight:wt-dry-nr -->/<!-- BEGIN weight:wt-dry-fa -->51.8<!-- END weight:wt-dry-fa -->% |
+| Dry (Transport) | <!-- BEGIN weight:wt-dry-total -->3,619<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-dry-x -->2,753<!-- END weight:wt-dry-x --> | <!-- BEGIN weight:wt-dry-yd -->1,212<!-- END weight:wt-dry-yd --> | <!-- BEGIN weight:wt-dry-z -->1,087<!-- END weight:wt-dry-z --> | <!-- BEGIN weight:wt-dry-fr -->52.8<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.2<!-- END weight:wt-dry-rr -->% | <!-- BEGIN weight:wt-dry-nr -->48.2<!-- END weight:wt-dry-nr -->/<!-- BEGIN weight:wt-dry-fa -->51.8<!-- END weight:wt-dry-fa -->% |
 | Loaded Transport (Blue full) | <!-- BEGIN weight:wt-loadedtx-total -->5,419<!-- END weight:wt-loadedtx-total --> | <!-- BEGIN weight:wt-loadedtx-x -->3,597<!-- END weight:wt-loadedtx-x --> | <!-- BEGIN weight:wt-loadedtx-yd -->1,202<!-- END weight:wt-loadedtx-yd --> | <!-- BEGIN weight:wt-loadedtx-z -->1,311<!-- END weight:wt-loadedtx-z --> | <!-- BEGIN weight:wt-loadedtx-fr -->35.3<!-- END weight:wt-loadedtx-fr -->/<!-- BEGIN weight:wt-loadedtx-rr -->64.7<!-- END weight:wt-loadedtx-rr -->% | <!-- BEGIN weight:wt-loadedtx-nr -->48.8<!-- END weight:wt-loadedtx-nr -->/<!-- BEGIN weight:wt-loadedtx-fa -->51.2<!-- END weight:wt-loadedtx-fa -->% |
 | Camera Ready (Deployed) | <!-- BEGIN weight:wt-ready-total -->5,419<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-ready-x -->3,597<!-- END weight:wt-ready-x --> | <!-- BEGIN weight:wt-ready-yd -->1,189<!-- END weight:wt-ready-yd --> | <!-- BEGIN weight:wt-ready-z -->1,310<!-- END weight:wt-ready-z --> | <!-- BEGIN weight:wt-ready-fr -->35.3<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.7<!-- END weight:wt-ready-rr -->% | <!-- BEGIN weight:wt-ready-nr -->50.0<!-- END weight:wt-ready-nr -->/<!-- BEGIN weight:wt-ready-fa -->50.0<!-- END weight:wt-ready-fa -->% |
 | Materials Exhausted (Transport) | <!-- BEGIN weight:wt-exhausted-total -->4,879<!-- END weight:wt-exhausted-total --> | <!-- BEGIN weight:wt-exhausted-x -->3,409<!-- END weight:wt-exhausted-x --> | <!-- BEGIN weight:wt-exhausted-yd -->1,204<!-- END weight:wt-exhausted-yd --> | <!-- BEGIN weight:wt-exhausted-z -->927<!-- END weight:wt-exhausted-z --> | <!-- BEGIN weight:wt-exhausted-fr -->39.2<!-- END weight:wt-exhausted-fr -->/<!-- BEGIN weight:wt-exhausted-rr -->60.8<!-- END weight:wt-exhausted-rr -->% | <!-- BEGIN weight:wt-exhausted-nr -->48.7<!-- END weight:wt-exhausted-nr -->/<!-- BEGIN weight:wt-exhausted-fa -->51.3<!-- END weight:wt-exhausted-fa -->% |
@@ -252,7 +252,7 @@ plumbing rather than a near-side counterweight board.
 
 ### 6.3 Front-Rear Balance
 
-The dry/transport state has a front-biased split (<!-- BEGIN weight:wt-dry-fr -->52.9<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.1<!-- END weight:wt-dry-rr -->%), with CG at
+The dry/transport state has a front-biased split (<!-- BEGIN weight:wt-dry-fr -->52.8<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.2<!-- END weight:wt-dry-rr -->%), with CG at
 X=<!-- BEGIN weight:wt-dry-x -->2,753<!-- END weight:wt-dry-x -->mm. This front bias comes from the cargo doors (<!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg total) being
 in their closed position at X≈−70mm, pulling the CG toward the cargo door
 end. The hinged panel is also swung ~56° about the pivot, keeping its mass
@@ -266,7 +266,7 @@ zone (X=4,693–5,893mm). This creates a <!-- BEGIN weight:wt-ready-fr -->35.3<!
 1,000L totes sit at the sealed end.
 
 **Transport implication:** When loaded for transport (materials exhausted,
-doors closed), the container's CG is at <!-- BEGIN weight:wt-cg-lengthpct -->57.8<!-- END weight:wt-cg-lengthpct -->% of the length from the cargo
+doors closed), the container's CG is at <!-- BEGIN weight:wt-cg-lengthpct -->57.9<!-- END weight:wt-cg-lengthpct -->% of the length from the cargo
 door end, so the load balances on a trailer with the rear (sealed) end over or
 near the trailer axle(s).
 

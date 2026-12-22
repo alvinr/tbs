@@ -46,17 +46,17 @@ HOLE_CLR = 14            # Ø14 clearance for every M12 through-hole
 
 # Literals that live in the 3D builders (tote_restraint / frame / support_boards) — mirrored here and
 # policed by check_against_model(), so a 3D edit that changes one fails the check instead of drifting.
-HANGER_T = 4             # wall-hanger inside plate thickness (Yd)
+HANGER_T = k.IBC_WH_HANGER_T     # wall-hanger inside plate thickness (Yd) — 3/16in
 WH_PLATE_W = 60          # inside plate + exterior backing plate width (X)
-EXT_PLATE_T = 8          # exterior backing plate thickness
+EXT_PLATE_T = k.IBC_WH_BACKING_T  # exterior backing plate thickness — 5/16in
 WH_BOLT_BELOW = 61       # lower WH bolt below the bar seat
 WH_BOLT_ABOVE = 58       # upper WH bolt above the bar top
 WH_EDGE = 18             # WH hole centre from each plate end
 CLEAT_T = k.IBC_BC_CLEAT_T          # bar-end L-cleat plate thickness (5/16in)
 CLEAT_LEN_C = k.IBC_BC_CLEAT_LEN    # corridor-end (BC-C) L-cleat length along the bar
 CLEAT_FP_LEN_C = CLEAT_LEN_C + ov.IBC_FRAME_RHS   # its front plate: the L length + the upright's front face (W3 laps there)
-WH_SEAT_END = 70         # wall-end L-cleat's corridor end, from the wall face
-CLEAT_LEN_W = WH_SEAT_END - HANGER_T   # wall-end (BC-W) L-cleat length: from the inside plate's face (welded W5)
+WH_SEAT_END = HANGER_T + k.IBC_WH_CLEAT_LEN   # wall-end L-cleat's corridor end, from the wall face
+CLEAT_LEN_W = k.IBC_WH_CLEAT_LEN   # wall-end (BC-W) L-cleat length: from the inside plate's face (welded W5)
 # BC self-drillers: IBC_BC_SCREW_N side by side, IBC_BC_SCREW_PITCH apart, centered on each L's length along the bar
 SCREW_YD_C = tuple(CLEAT_LEN_C / 2 + s * k.IBC_BC_SCREW_PITCH / 2 for s in (-1, 1))   # from the upright end of the L
 SCREW_YD_W = tuple(CLEAT_LEN_W / 2 + s * k.IBC_BC_SCREW_PITCH / 2 for s in (-1, 1))   # from the plate (welded) end of the L
@@ -169,10 +169,10 @@ def members():
         Member("Floor-anchor sub-plate", f"{fmt_in(spT)} plate", A36, f"{fmt_num(spL)}×{fmt_num(spW)} mm × {fmt_in(spT)}", 1,
                f"{4 * k.IBC_FOOT_BOLT_N}× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8)",
                (("Floor-anchor sub-plate", (spL, spW, spT), 1),), _kg(spL * spW, spT)),
-        Member("Exterior wall backing plate", f"{EXT_PLATE_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{EXT_PLATE_T} mm", g["n_bars"],
+        Member("Exterior wall backing plate", f"{fmt_in(EXT_PLATE_T)} plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)} mm × {fmt_in(EXT_PLATE_T)}", g["n_bars"],
                "one per wall hanger, outside the side wall; spreads the M12×75 (WH) load into the corrugated wall (Plate 2)",
                (("IBC Wall Backing Plate (ext)", (WH_PLATE_W, EXT_PLATE_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, EXT_PLATE_T)),
-        Member("Wall-hanger inside plate", f"{HANGER_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{HANGER_T} mm", g["n_bars"],
+        Member("Wall-hanger inside plate", f"{fmt_in(HANGER_T)} plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)} mm × {fmt_in(HANGER_T)}", g["n_bars"],
                "inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3)",
                (("Wall Hanger Plate", (WH_PLATE_W, HANGER_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, HANGER_T)),
         Member("Bar-end L-cleat — corridor (BC-C)", LSEC, A36,
@@ -211,8 +211,8 @@ def members():
                f"{fmt_num(2 * k.IBC_ENDWALL_BOLT_DZ)} mm apart, {k.IBC_ENDWALL_PLATE_EDGE} mm from each end",
                (("End-wall D-ring inside plate", (k.IBC_ENDWALL_PLATE_T, k.IBC_ENDWALL_PLATE_W, k.IBC_ENDWALL_PLATE_H),
                  len(k.IBC_ENDWALL_PLATED_YDS)),), _kg(k.IBC_ENDWALL_PLATE_W * k.IBC_ENDWALL_PLATE_T, k.IBC_ENDWALL_PLATE_H)),
-        Member("End-wall D-ring backing plate", f"{k.IBC_ENDWALL_BACKING_T} mm plate", A36,
-               f"{k.IBC_ENDWALL_BACKING_W}×{fmt_num(k.IBC_ENDWALL_PLATE_H)}×{k.IBC_ENDWALL_BACKING_T} mm", len(k.IBC_ENDWALL_PLATED_YDS),
+        Member("End-wall D-ring backing plate", f"{fmt_in(k.IBC_ENDWALL_BACKING_T)} plate", A36,
+               f"{k.IBC_ENDWALL_BACKING_W}×{fmt_num(k.IBC_ENDWALL_PLATE_H)} mm × {fmt_in(k.IBC_ENDWALL_BACKING_T)}", len(k.IBC_ENDWALL_PLATED_YDS),
                f"outside the end wall behind each inside plate (WH backing stock), 2× Ø{HOLE_CLR}; M12×{k.IBC_ENDWALL_BOLT_L} heads outside",
                (("End-wall D-ring backing plate (ext)", (k.IBC_ENDWALL_BACKING_T, k.IBC_ENDWALL_BACKING_W, k.IBC_ENDWALL_PLATE_H),
                  len(k.IBC_ENDWALL_PLATED_YDS)),), _kg(k.IBC_ENDWALL_BACKING_W * k.IBC_ENDWALL_PLATE_H, k.IBC_ENDWALL_BACKING_T)),

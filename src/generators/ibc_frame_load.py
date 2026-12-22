@@ -37,11 +37,12 @@ from tbs_constants import (STRAP_WLL_LB, STRAP_ASSY_WLL_LB, DIAGRAM_DPI, C_STEEL
                            RWK_J6_BOLT_ZS, C_WID, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BOLT_DZ,
                            LT_STAY_RING_BASE_L)
 try:
-    from tbs_drawing import fmt_mm, fmt_num, fmt_tube  # noqa: E402
+    from tbs_drawing import fmt_mm, fmt_num, fmt_tube, fmt_in  # noqa: E402
 except ImportError:                          # dependency-free gate path (ImportError, not ModuleNotFoundError)
     def fmt_num(v): return f"{v:g}"
     def fmt_mm(v): return f"{v:g}mm"
     def fmt_tube(*d): return " × ".join(f"{v:g}" for v in d) + "mm"
+    def fmt_in(mm): return f"{mm / 25.4:g}in"
 
 # ── FMCSA 49 CFR 393.102 load basis ──────────────────────────────────────────
 G       = 9.81
@@ -576,7 +577,7 @@ def _transport_table():
     rLw = compute(M_LOADED, "loaded WLL", n_bars_per_tote=n, n_straps=2, cx=CX_FWD_WLL)
     bar = f"{n} × {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)}"
     import ibc_frame_cutlist as cl
-    wh_plate = f"{cl.WH_PLATE_W}×{fmt_num(cl.geometry()['wh_plate_h'])}×{cl.EXT_PLATE_T}"
+    wh_plate = f"{cl.WH_PLATE_W}×{fmt_num(cl.geometry()['wh_plate_h'])}mm × {fmt_in(cl.EXT_PLATE_T)}"
     rows = [
         "| Element | Demand (loaded, 0.8 g) | Capacity | SF (bar-alone) | SF (+ friction mat) |",
         "|---|---|---|---|---|",

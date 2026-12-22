@@ -187,7 +187,7 @@ The two lighting circuits are relay-switched. Each circuit's fused output feeds 
 | Switches | 2× [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch, one per circuit, each in its own [McMaster 6515N11](https://www.mcmaster.com/6515N11/) box held by its two ears on CD-welded M4 studs on a roof flat (washer + nut under each ear, no hole through the roof), cover down, chain through a hole drilled in the cover (Sheet 3 Detail A) |
 | Relays | 2× [McMaster 9672K112](https://www.mcmaster.com/9672K112/) (12V coil 155mA, 40A SPST-NO, partial surge suppression, tab mount) in [8228K14](https://www.mcmaster.com/8228K14/) wire-lead sockets, sockets down on the front face of the MPPT cross-member: fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
 | Relay fixing | Each relay's one tab (0.47in wide, Ø0.23in hole, 0.79in past the body end opposite the pins, per the [9672K112 drawing](https://www.mcmaster.com/9672K112/)) takes a #6 × 5/8in rounded-head plywood screw ([McMaster 91070A252](https://www.mcmaster.com/91070A252/)) into the 18mm ply, an M5 washer under the head. The socket is larger than the relay body and holds the tab about 5mm off the board, so 5 M5 washers pack it out |
-| Loop wiring | One thin 18/4 AWG CL2 cable from the relays up the wall, under the top side rail behind the riser and along the ceiling trunk into the D switch box; a short 18/2 jumper carries F's loop to the F box; each entry through a [McMaster 69915K47](https://www.mcmaster.com/69915K47/) PG-7 cord grip |
+| Loop wiring | One thin 18/4 AWG CL2 cable from the relays up the wall, under the top side rail behind the riser and along the ceiling trunk into the D switch box; a short jumper cut from the same 18/4 roll (2 of its 4 conductors) carries F's loop to the F box; each entry through a [McMaster 69915K47](https://www.mcmaster.com/69915K47/) PG-7 cord grip |
 | Circuits | D — safelight (red); F — white light |
 | Position | Pinhole wall, at the ceiling, reachable from the near walkway |
 
@@ -371,10 +371,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,526<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,513<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,004<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,991<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
-from tbs_constants import BV05_Z, EP_PLY_MARGIN
+from tbs_constants import BV05_Z, EP_PLY_MARGIN, SWITCH_LOOP_CABLE_OD
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z, EP_RISER_Z1
 from tbs_constants import CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, CEIL_TRUNK_SCREW_SP, CEIL_TRUNK_SCREW_Z, TOP_RAIL_Z0, TOP_RAIL_NEAR_YD0, CONTAINER_TOP_RAIL, CONTAINER_CORR_PITCH
@@ -558,7 +558,7 @@ def relays():
                                     elbow_r=CCT_BEND))
     (gn, gpts), (ln, lpts) = relay_coil_points().items()
     p.append(draw.ruby_pipe_run(gn, gpts, 1.2, color="#202020", elbow_r=3.6))
-    p.append(draw.ruby_pipe_run(ln, lpts, 3, color="#6B7280", elbow_r=6))
+    p.append(draw.ruby_pipe_run(ln, lpts, SWITCH_LOOP_CABLE_OD / 2, color="#6B7280", elbow_r=6))
     p.append(draw.ruby_clip_run("Pull-switch loop", lpts[2:5], r=3))   # up the wall + along it under the rail
     return '\n'.join(p)
 
@@ -1210,8 +1210,8 @@ def light_fixtures():
     for nm, (x, y, z), ax_, sgn in pull_switch_glands():        # 69915K47 PG-7 cord grips
         p.append(draw.ruby_cylinder(nm, x if sgn > 0 else x - CORD_GRIP_L, y if sgn > 0 or ax_ == "x" else y - CORD_GRIP_L,
                                     z, CORD_GRIP_D / 2, CORD_GRIP_L, color="#2B2B30", axis=ax_, n=6))
-    p.append(draw.ruby_pipe_run("Pull-switch jumper (18/2, D box -> F box)", pull_switch_jumper_points(), 2.2,
-                                color="#6B7280", elbow_r=4.4))
+    p.append(draw.ruby_pipe_run("Pull-switch jumper (18/4 cut from the loop roll, D box -> F box)", pull_switch_jumper_points(),
+                                SWITCH_LOOP_CABLE_OD / 2, color="#6B7280", elbow_r=4.4))
     for swx in PULL_SW_X:
         cordx, cordy = swx + 20, PULL_SW_YD + 20
         z0, z1 = PULL_CORD_BOTTOM_Z, cz - MSW_BOX_D      # bottom clears the deployed chem shelf below

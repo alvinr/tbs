@@ -1967,7 +1967,7 @@ PARTS: list[Part] = [
          "swing", 2, "pair", 10.32, 10.32, "McMaster-Carr", part_no="3000T757", url="https://www.mcmaster.com/3000T757/",
          spec="Grade 2 galvanized steel jam nuts, 1-1/8in wide × 27/64in high, sold as one left-hand + one right-hand pair — one pair per stay, locking each jaw against the turnbuckle body once the stay is tensioned. The galvanized pair to match the hot-dip galvanized 3001T514/714 jaws they thread onto (McMaster lists 3000T757 for its 3/4in-10 galvanized jaw turnbuckles; 2995T902 is the plain-steel pair). $10.32 per pair (catalog page 2026-12-22).",
          note="2026-12-22: 2995T902 plain-steel pair ×4 → 3000T757 galvanized pair ×2 (each SKU is already an RH + LH pair)",
-         datasheet="eng-specs/3000T757_Jam Nuts for Turnbuckles.pdf"),
+         datasheet="eng-specs/3000T757_Jam Nuts.pdf"),
     Part("sp-stay-spacer", "Spacer washer, 5/8in bore × 1/4in thick steel", "fasteners-hardware",
          "swing", 8, "ea", 2.19, 2.19, "Zoro", part_no="Z9186", url="https://www.zoro.com/ampg-flat-washer-for-screw-size-58-in-steel-plain-finish-z9186/i/G8766646/",
          spec="AMPG Z9186 plain steel flat washer for 5/8in: 1/4in thick × 1-1/4in OD, $2.19 ea (search listing 2026-12-11 — confirm the ID ≥16mm at order). Four per stay, one each side of the 3/8in (9.5mm) eye in each jaw's 0.938in (23.8mm) clevis, so the eye sits centered on the 5/8in pin. 2 stays × 2 jaws × 2 = 8. 5/8in (≥16mm) bore, ~1/4in (6mm) thick, ≥1-1/4in OD.", note="2026-12-21: 4 → 8 (a jaw at both ends)"),

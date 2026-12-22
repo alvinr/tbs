@@ -1,4 +1,4 @@
-routing-sources-sha: 52000b9481cd
+routing-sources-sha: a15487be3a86
 model=construction  pipes=2242 solids=2613  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0

@@ -1659,6 +1659,7 @@ PULL_SW_YD = 95           # cord Yd − 20: each switch box is centered on its c
 # The 2 relays (McMaster 9672K112, 40A SPST-NO, tab mount, on 8228K14 wire-lead sockets — eng-specs/) are screwed to the MPPT cross-member's front face
 # beside the MPPT, sockets down, each by its one tab.
 CORD_GRIP_D, CORD_GRIP_L = 19, 21.1                     # McMaster 69915K47 PG-7 cord grip: hex across corners · length proud of the wall (eng-specs/)
+SWITCH_LOOP_CABLE_OD = 5.0                               # Syston 5703-50WH 18/4 CMP loop cable OD (Zoro listing); the D → F jumper is cut from the same roll
 RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H = 77, 36, 49      # 2× 9672K112 in 8228K14 sockets side by side (socket 1.41×1.30in, relay+socket ~1.93in tall)
 # 9672K112 mounting tab (datasheet): 0.47in wide, Ø0.23in hole, 0.79in past the body end opposite the pins, flush with one
 # side face. The 8228K14 socket (1.30 × 1.41in) is larger than the 1.02in body, so with the socket on the board the tab

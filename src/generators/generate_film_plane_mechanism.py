@@ -2547,7 +2547,7 @@ def sheet_f2():
                 tx, ty = (L + 60, y0 + D - 22) if dia == 9 else (60, y0 + D + 24)
             else:
                 tx, ty = 420, y0 - 50
-            leader(axA, x0, y0, tx, ty,
+            leader(axA, x0, y0, tx - 250, ty,
                    f"{len(csk)}× {size} — BOTTOM flange, countersunk from INSIDE the channel (flush)",
                    ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG, **(dict(relpos=(0, 0)) if "STUB" in name else {}))
 

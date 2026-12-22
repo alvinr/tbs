@@ -3398,7 +3398,8 @@ SPRAY_CARRIAGE_STRAP_RI   = SPRAY_CARRIAGE_AXLE_D / 2 + 1            # = 6mm —
 SPRAY_CARRIAGE_HOLE_D     = 6.6                                      # M6 clearance — saddle bolts (bolt-m6x20)
 SPRAY_CARRIAGE_BOLT_L     = 20                                       # M6×20 saddle bolt (bolt-m6x20)
 SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H = 10, 6                  # M6 nyloc, 10mm A/F × 6mm (nut-m6-nyloc)
-M6_WASHER_OD, M6_WASHER_T = 12, 1.6                               # M6 flat washer, 18-8 (93475A250): Ø12 × 1.4–1.8mm — the tray seam nylocs sit on one
+M6_WASHER_OD, M6_WASHER_T = 12, 1.6                               # M6 flat washer, 18-8 (93475A250): Ø12 × 1.4–1.8mm
+TRAY_SEAM_WASHER_OD, TRAY_SEAM_WASHER_T = 18, 1.6                 # M6 oversized washer, 316 (95211A160): Ø18 × 1.4–1.8mm — under each tray seam nyloc
 SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H = 6, 4                 # M6 shank · hex head 4mm high, 10mm A/F (eng-specs/91287A137 drawing)
 SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face, 6.9mm inside each wing edge
 SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle

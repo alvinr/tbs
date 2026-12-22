@@ -40,7 +40,7 @@ from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SP
                            SPRAY_CHEEK_HOLE_D, SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_BOLT_EDGE, SPRAY_CHEEK_BOLT_XP,
                            SPRAY_CHEEK_BOLT_RISE, SPRAY_CHEEK_GRIP, SPRAY_CHEEK_BOLT_L, SPRAY_CRUSH_TUBE_OD,
                            SPRAY_CRUSH_TUBE_ID, SPRAY_CRUSH_TUBE_L, SPRAY_CHEEK_WING_Y, SPRAY_CHEEK_WING_BOLT_L,
-                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H, SPRAY_M5_FH_HEAD_D, SPRAY_M5_FH_HEAD_H, M6_WASHER_OD, M6_WASHER_T)
+                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H, SPRAY_M5_FH_HEAD_D, SPRAY_M5_FH_HEAD_H, TRAY_SEAM_WASHER_OD, TRAY_SEAM_WASHER_T)
 from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_CARRIAGE_X_C, SPRAY_CARRIAGE_SLOT_W,
                            SPRAY_CARRIAGE_SLOT_L, SPRAY_CARRIAGE_SLOT_CLR, SPRAY_CARRIAGE_STRAP_T, SPRAY_CARRIAGE_STRAP_W,
                            SPRAY_CARRIAGE_STRAP_RI, SPRAY_CARRIAGE_STRAP_FOOT, SPRAY_CARRIAGE_HOLE_D,
@@ -2047,13 +2047,13 @@ def draw_sheet8():
     ax.add_patch(Polygon([(seam + LAP, z_l + T), (seam + LAP + 7, z_r), (seam + LAP, z_r)],
                  closed=True, fc=C_SIL, ec="none", zorder=6.5))
 
-    # M6×16 bolt PROC_TRAY_SEAM_BOLT_EDGE in from the over-panel edge, head UP + 18-8 washer + nyloc underneath
+    # M6×16 bolt PROC_TRAY_SEAM_BOLT_EDGE in from the over-panel edge, head UP + 316 oversized washer + nyloc underneath
     bx = seam + LAP - PROC_TRAY_SEAM_BOLT_EDGE
     ax.add_patch(Rectangle((bx - 1.6, z_r - T - 6), 3.2, (z_l + T) - (z_r - T - 6),
                  fc=C_BOLT_L, ec=C_FRAME, lw=0.5, zorder=7))            # shaft
     ax.add_patch(Rectangle((bx - 4, z_l + T), 8, 4, fc=C_BOLT_L, ec=C_FRAME, lw=0.8, zorder=8))   # head
-    ax.add_patch(Rectangle((bx - M6_WASHER_OD / 2, z_r - T - M6_WASHER_T), M6_WASHER_OD, M6_WASHER_T, fc="#909098", ec=C_FRAME, lw=0.6, zorder=8))  # M6 flat washer
-    ax.add_patch(Rectangle((bx - SPRAY_CARRIAGE_NUT_AF / 2, z_r - T - M6_WASHER_T - SPRAY_CARRIAGE_NUT_H), SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H,
+    ax.add_patch(Rectangle((bx - TRAY_SEAM_WASHER_OD / 2, z_r - T - TRAY_SEAM_WASHER_T), TRAY_SEAM_WASHER_OD, TRAY_SEAM_WASHER_T, fc="#909098", ec=C_FRAME, lw=0.6, zorder=8))  # M6 oversized washer (316)
+    ax.add_patch(Rectangle((bx - SPRAY_CARRIAGE_NUT_AF / 2, z_r - T - TRAY_SEAM_WASHER_T - SPRAY_CARRIAGE_NUT_H), SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H,
                  fc="#707078", ec=C_FRAME, lw=0.8, zorder=8))  # M6 nyloc
 
     # Gutter water: runs toward the center pickup and steps DOWN off the lap edge

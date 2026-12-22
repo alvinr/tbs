@@ -1234,7 +1234,7 @@ SWUNG_DOOR_CLEARANCE_MM = round(SWUNG_FRAME_MIN_X - CARGO_DOOR_INNER_X)     # 11
 # Evaporative cooler — external mount (rev 7: was interior on pinhole wall)
 # Cooler ground-placed outside container, connected via 200mm flex duct
 # through pinhole wall, Z-centered with ext power panel, 150mm gap to its left.
-# PRODUCT (dimension-audit resolution): Hessaire MC18M, 120V AC 85W / 1300 CFM
+# PRODUCT (dimension-audit resolution): Hessaire MC18MT, 115V AC 82W / 1300 CFM
 # (run on LOW to match the Ø200 duct), fed by an internal 12V→120V inverter on
 # Circuit E.  Replaces the fictional "Portacool Jetstream 110 12V DC". 508×254×711.
 EVAP_DUCT_X  = 1000    # duct penetration center X (mm) — 150mm left of ext power panel edge
@@ -1308,10 +1308,10 @@ INVERTER_H   = 259.9   # height (mm), incl. the DC terminals at the top
 INVERTER_D   = 84.4    # protrusion from the backboard (Yd, mm)
 INVERTER_X   = math.floor(1829 + 400 - 6 - INVERTER_W)   # 2041 — left edge X (mm): against the EP column's right lip (EP_X + EP_COL_W − 6 − W), down to whole mm (EP_X/EP_COL_W defined below; asserted there)
 
-# Circuit E power — the Hessaire MC18M draws 85W AC; on the 12V battery bus through the
+# Circuit E power — the Hessaire MC18MT draws 82W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift
 # (was a literal COOLER_W=97 in calculate_energy_budget + restated raw in ~6 docs).
-EVAP_COOLER_W_AC    = 85      # Hessaire MC18M datasheet AC draw (run on low)
+EVAP_COOLER_W_AC    = 82      # Hessaire MC18MT AC draw — 82 W, 0.7 A at 115 V (Home Depot spec listing, 2026-12-21; was 85 W from the MC18M)
 INVERTER_EFFICIENCY = 0.88    # Victron Phoenix 12/375 pure-sine efficiency
 EVAP_COOLER_W_BUS   = round(EVAP_COOLER_W_AC / INVERTER_EFFICIENCY)   # = 97 (12V-bus draw)
 

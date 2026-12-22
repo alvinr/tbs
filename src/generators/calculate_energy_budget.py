@@ -24,7 +24,7 @@ from tbs_constants import (  # noqa: E402
 FAN_EXHAUST_W   = FAN_DRAW_W   # Circuit A — exhaust fan, sealed end wall high (Orion OD172SAP-12HB); source: tbs_constants
 FAN_INTAKE_W    = FAN_DRAW_W   # Circuit B — intake fan, cargo door panel low (Orion OD172SAP-12HB)
 PUMP_W          = PUMP_DRAW_W    # Circuit C — Shurflo 2088 datasheet peak current × 12V (one pump at a time); source: tbs_constants
-COOLER_W        = EVAP_COOLER_W_BUS   # Circuit E — Hessaire MC18M 85W AC ÷ 0.88 inverter = 97W on the 12V bus
+COOLER_W        = EVAP_COOLER_W_BUS   # Circuit E — Hessaire MC18MT AC draw ÷ the inverter efficiency, on the 12V bus
 
 # ── Battery bank ──────────────────────────────────────────────────────────────
 

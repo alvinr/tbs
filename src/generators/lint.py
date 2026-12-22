@@ -1811,6 +1811,8 @@ def _purchased_part_gaps() -> tuple[list[str], int]:
             gaps.append(f"{tag}: drawn in 3D but no modeled_const")
         elif not any(t in names or (t.endswith("*") and any(n.startswith(t[:-1]) for n in names)) for t in toks):
             gaps.append(f"{tag}: modeled_const {p.modeled_const!r} names no tbs_constants value")
+        if p.datasheet.strip().lower().startswith(("listing:", "none published:")):
+            continue                                           # vendor publishes dims only on its listing, or no sheet at all — recorded, not a gap
         files = [x.strip() for x in re.split(r"\s+\+\s+|;\s*", p.datasheet.strip()) if x.strip()]
         if not files or not files[0].startswith("eng-specs/"):
             gaps.append(f"{tag}: datasheet {p.datasheet!r} is not a file under eng-specs/")

@@ -599,7 +599,7 @@ def sheet3():
     ax.text((C_WID), (C_HGT + 30), "NEAR WALL (PINHOLE)",
             ha="left", va="bottom", fontsize=6, color=C_DIM,
             fontweight="bold", **FONT, rotation=0)
-    ax.text((C_WID / 2), (C_HGT + 30),
+    ax.text((C_WID / 2), (C_HGT + 50),
             "SEALED END WALL — EXTERIOR VIEW",
             ha="center", va="bottom", fontsize=9, color=C_OUT,
             fontweight="bold", **FONT, zorder=15)

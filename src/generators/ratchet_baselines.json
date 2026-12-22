@@ -51,7 +51,7 @@
   "src/models/generate_pinhole_water_panel.py": 12,
   "src/models/generate_sketchup_model.py": 4,
   "src/models/generate_spraybar_model.py": 3,
-  "src/models/generate_walkway_model.py": 9,
+  "src/models/generate_walkway_model.py": 7,
   "src/models/tbs_draw.py": 3
  },
  "purchased-part-gaps": 2

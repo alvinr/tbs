@@ -398,7 +398,7 @@ def sheet4():
 
     # notes (top — clear of the board + dims)
     draw_notes(ax, [
-        f"BOARD FAB — {fmt_mm(SHELF_T)} UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges.",
+        f"BOARD FAB — {fmt_mm(SHELF_T)} UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges with G/flex 650 epoxy (panel kit surplus).",
         f"HINGE ROW (back/bottom edge): {fmt_num(TNUT_HINGE_N)}× {fmt_dia(TNUT_HOLE_D)} M6 pronged tee-nut (98965A320) at "
         f"{fmt_mm(TNUT_HINGE_PITCH)} pitch, {fmt_mm(TNUT_MARGIN_X)} side margin — seat from the BACK face.",
         f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(HINGE_OPEN)} open / {fmt_in(HINGE_LEAF)} leaf. Hinge row sits "

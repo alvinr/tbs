@@ -154,7 +154,7 @@ acceptable because the shelf is down only while mixing.
 
 ## 6. Assembly Sequence
 
-1. Cut the 18 mm ply board to 600 × 225; seal the cut edges; fit the 3/16in HDPE spill lip (15 mm tall) to all four edges (the back lip butts the hinge leaf).
+1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); fit the 3/16in HDPE spill lip (15 mm tall) to all four edges (the back lip butts the hinge leaf).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
 3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×20 + washer into the tapped plate).
 4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 20 hex screws on both).

@@ -38,9 +38,10 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Film-plane 3D ACM on the image side of the frame leg, matching F8/E9 (34a04f8a3). Purchased-part gaps 6 → 2 (d9b3833a5); left: datasheet PDFs for spray-al-plate (6061-T6 3/16in sheet) and mppt-100-50 (Victron SmartSolar 100/50).
 
 **Open — systems 2–3 blueprint follow-ups (2026-12-21)**
-- [ ] IBC frame Sheets 4 and 7 are too dense (Sheet 7: 217 labels): split into more views.
-- [ ] Support-detail boards: dimension the P-clip positions (drawn as marks only).
-- [ ] Weight analysis: the processing-tray mass is a typed 114 kg with a stale '2 panels × 57 kg' note — derive it from the 3-panel pan (PROC_TRAY_PANEL_N, sheet gauge) and re-inject the weight report.
+- [x] IBC frame Sheets 4 and 7 split → Sheets 4 (bar ends), 7 (cut list), 8 (lash rings + corridor brackets, new), 9 (datums, tolerances, W1, fab notes, new); 0 label findings (2e59fadcb).
+- [x] Support detail Sheet 3 (new): all 44 P-clip screw holes ordinate-dimensioned from each board's datum, from support_board_specs (64637ec48).
+- [ ] Support-board P-clip screw edge distances: far-lower slit-riser clips 4.6mm from the 35mm slit edge (#14 leaves ~1.4mm of ply), far-upper draw IBC-1 clip 7.2mm from the board's left edge, the two X1 crossing clips 11.5mm from the top edge — move each clip or flip its tab in support_board_specs, then re-send water, construction, overview.
+- [x] Tray mass derived from the 3-panel pan: 124 kg empty / 181 kg operating (was typed 114 / 171); dry 3,629 kg, loaded 5,429 kg (09929eda8).
 - [x] Walkway + IBC plates to imperial stock (7a5a677ff): SFs unchanged, GRP ears unchanged (grate wall gap held at 10mm).
 - [x] Remaining IBC plates to imperial (be8b7fab1): hanger 3/16in, wall + end-wall backing 5/16in, BR rail + beam seats ½in (grown downward; rail datum unchanged); L-cleat 65mm. None had a spec sheet (mm-quoted estimates, cut from plate).
 - [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.

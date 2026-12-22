@@ -35,7 +35,7 @@ from tbs_constants import (M12_D, M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WA
 from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
                            IBC_FOOT_BOLT_N, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                            IBC_FRONT_FOOT_DX, DIAGRAM_DPI, FONT, BG, DIAGRAMS_DIR,
-                           C_OUT, C_DIM)
+                           C_OUT, C_DIM, C_STEEL)   # C_STEEL: fastener() washers, drawn on the color IBC frame sheets
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, leader, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube
 import ibc_frame_cutlist as cl
@@ -124,11 +124,11 @@ def fastener(ax, x, y, L, grip, *, k=1.0, sgn=1, head=(M12_HEAD_AF, M12_HEAD_H),
         ax.add_patch(Rectangle((min(a, b), y - h * k / 2), abs(b - a), h * k, ec=C_OUT, zorder=z, **kw))
     s = 0.0
     for od, t in w_head:
-        seg(s, s + t, od, zo, fc="white", lw=0.6)
+        seg(s, s + t, od, zo, fc=C_STEEL, lw=0.6)
         s += t
     s += grip
     for od, t in w_nut:
-        seg(s, s + t, od, zo, fc="white", lw=0.6)
+        seg(s, s + t, od, zo, fc=C_STEEL, lw=0.6)
         s += t
     seg(0, L, d, zo + 0.5, fc=C_SHANK, lw=0.6)
     seg(-head[1], 0, head[0], zo + 1, fc=C_BOLT, lw=0.8)

@@ -1848,6 +1848,7 @@ PVC40_EL90_H = {"1/2": 31.8, "1": 40.5}
 # ID, loop outside height H (the loop wall = (H - ID) / 2), overall length L, band width W, band thickness T, mounting hole
 # Ø and its distance from the loop center. 3225T27 = 1/2in pipe, 3225T251 = 3/4in pipe, 3225T34 = 1in pipe + the 1in hose.
 LC_3225T27 = {"ID": 22.2, "H": 28.9, "L": 43.1, "W": 12.7, "T": 0.8, "HOLE": 6.8, "HOLE_C": 22.2}
+SB_CLIP_SCREW_EDGE_MIN = 19   # pump-run support board: P-clip screw hole center to the nearest ply edge, slit or window (~3 × the 6.8mm hole)
 # McMaster 90295A218 nylon flat washer for 1/4in screw: ID 0.281in, OD 0.375in, 0.051-0.080in thick (25-pack).
 # Spaces a loop-clamp tab off its backing where the gap is too thin for a ply block (1 or 2 per clip).
 WASHER_90295A218 = {"ID": 7.14, "OD": 9.53, "T_MIN": 1.30, "T_MAX": 2.03}
@@ -1919,7 +1920,7 @@ CPANEL_YD          = CORRIDOR_YD_NEAR + IBC_FRAME_RHS    # 1096.8 — both board
 CPANEL_W           = round(CORRIDOR_W - 2 * IBC_FRAME_RHS) // 5 * 5   # 165 — board Yd width, cut to 5mm under the 168.4 opening
 CPANEL_YD_FAR      = CPANEL_YD + CPANEL_W                # 1261.8 — both boards' far edge
 CPANEL_Z0          = IBC_FRAME_RHS                       # 50.8 — rear panel bottom (opening edge)
-CPANEL_X1_BOARD_TOP_Z = 2200                             # far-upper pump-run board top: the X1 fill crossing rests on it, over the rear panel
+CPANEL_X1_BOARD_TOP_Z = 2200                             # X1 fill crossing underside, over the rear panel (the far-upper pump-run board stands past it so the crossing clips get screw edge distance)
 CPANEL_TOP_CLEAR   = 5                                   # rear panel top under the X1 crossing's soffit
 CPANEL_H           = round(CPANEL_X1_BOARD_TOP_Z - CPANEL_TOP_CLEAR - CPANEL_Z0) // 5 * 5   # 2140 — rear panel cut height
 CPANEL_Z1          = CPANEL_Z0 + CPANEL_H                # 2190.8 — rear panel top

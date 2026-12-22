@@ -3687,11 +3687,13 @@ def sheet19():
     Y0, Y1, t_wall = DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_T
     P0, P1, zb = HEADER_PLATE_Z0, HEADER_PLATE_Z1, HEADER_PLATE_BOLT_Z
     C_CONT = "#D9C7A0"                                            # container steel (assumed)
-    fig = plt.figure(figsize=(17, 10.6))
+    H0, BAND = 10.6, 3.0                                   # the section details sit in a band under the elevation, not inside the frame
+    fig = plt.figure(figsize=(17, H0 + BAND))
+    up = lambda r: [r[0], (r[1] * H0 + BAND) / (H0 + BAND), r[2], r[3] * H0 / (H0 + BAND)]
     fig.patch.set_facecolor(BG)
 
     # ── interior elevation ──
-    ax = fig.add_axes([0.02, 0.08, 0.60, 0.89])
+    ax = fig.add_axes(up([0.02, 0.08, 0.60, 0.89]))
     ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
     m, q, r1, r2, r3 = 45, 18, 90, 175, 270                       # layout: symbol sizes (header bolt, box bolt), dim rows off the frame
     ax.set_xlim(-560, W + 560); ax.set_ylim(-330, H + 330)
@@ -3760,7 +3762,7 @@ def sheet19():
         a.text(xlim[0], ylim[1], title, ha="left", va="top", fontsize=7, fontweight="bold", color=C_OUT, **FONT)
         return a
     x0, x1, xs = DOOR_FRAME_X0, DOOR_FRAME_X0 + FD, DOOR_STILE_X
-    a = inset([0.140, 0.215, 0.185, 0.25], (-72, 74), (-50, 94), "SILL SCREW (section X–Z)")
+    a = inset([0.090, 0.055, 0.215, 0.205], (-72, 74), (-50, 94), "SILL SCREW (section X–Z)")
     rect(a, x0, 0, FD, FW, fc=pal["steel"], hatch="///", lw=1.2); rect(a, x0 + t_wall, t_wall, FD - 2 * t_wall, FW - 2 * t_wall, lw=0.5)
     rect(a, x0 - FD / 2, -DOOR_SILL_T, 2 * FD, DOOR_SILL_T, fc=C_CONT, z=4, hatch="xx")
     d = DOOR_SILL_SCREW_D
@@ -3772,7 +3774,7 @@ def sheet19():
     _leader(a, x1, t_wall / 2, x1 + 6, 34, "threshold", color=C_OUT, fs=5.6, ha="left")
     _leader(a, x0 + 1.5 * FD - 3, -DOOR_SILL_T / 2, x1 + 6, -20, f"container DOOR SILL\n(assumed {fmt_mm(DOOR_SILL_T)}; the tip\ndrills {fmt_mm(DOOR_SILL_SCREW_DRILL_MAX)} at most)", color="#C02020", fs=5.6, ha="left")
     ti, tw = DOOR_TIE_Z, LT_FRAME_WASHER_T
-    a = inset([0.325, 0.215, 0.185, 0.25], (-66, 80), (ti - 44, ti + 100), "TIE BOLT (section X–Z)")
+    a = inset([0.345, 0.055, 0.215, 0.205], (-66, 80), (ti - 44, ti + 100), "TIE BOLT (section X–Z)")
     zt, xhd = PANEL_Z_TOP, HEADER_PLATE_X0 - DOOR_TIE_HEAD_N * tw
     rect(a, HEADER_PLATE_X0, P0, HEADER_PLATE_T, ti + 60 - P0, fc=pal["steel"], hatch="///", lw=1.2)
     rect(a, -HP_EPDM_GAP, zt - HP_EPDM_W, HP_EPDM_GAP, HP_EPDM_W, fc=C_GASKT, z=4)
@@ -3793,7 +3795,7 @@ def sheet19():
     _leader(a, xhd + LT_FRAME_ANCHOR_L - 2, ti - 3, rx, ti - 16, f"M10×{LT_FRAME_ANCHOR_L} (91280A642),\n{DOOR_TIE_HEAD_N} washers under\nthe head", color=C_OUT, fs=5.6, ha="left")
 
     # ── plan section at a wall tab: X across (doors LEFT → room RIGHT), Yd up ──
-    axs = fig.add_axes([0.63, 0.50, 0.36, 0.46])
+    axs = fig.add_axes(up([0.63, 0.50, 0.36, 0.46]))
     axs.set_facecolor(BG); axs.set_aspect("equal"); axs.axis("off")
     axs.set_xlim(-84, 236); axs.set_ylim(-82, 214)
     sbox = lambda x, y, w, h, fc=BG, z=5, **kw: rect(axs, x, y, w, h, fc=fc, z=z, **kw)
@@ -3838,7 +3840,7 @@ def sheet19():
     axs.text(-66, 212, "PLAN SECTION AT A WALL TAB (near side, at a cam latch)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
     # ── notes ──
-    axn = fig.add_axes([0.63, 0.075, 0.36, 0.42]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
+    axn = fig.add_axes(up([0.63, 0.075, 0.36, 0.42])); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
         "FIXED DOOR FRAME — CUT LIST + DRILLING:",
         f"1. {fmt_tube(FW, FD, t_wall)} steel RHS (the same tube as the leaf top rail): threshold 1× {round(DOOR_FRAME_W)}mm, stiles 2× {round(DOOR_FRAME_STILE_L)}mm "
@@ -3857,7 +3859,7 @@ def sheet19():
         "8. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
     ], 1, 99, spacing=2.7, fs=6, font=FONT, width=97, wrap=100)
 
-    ax_tb = fig.add_axes([0.02, 0.005, 0.96, 0.05])
+    ax_tb = fig.add_axes([0.02, 0.005 * H0 / (H0 + BAND), 0.96, 0.05 * H0 / (H0 + BAND)])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 19 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",

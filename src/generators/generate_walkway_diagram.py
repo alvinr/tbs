@@ -33,7 +33,7 @@ from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T
 from tbs_constants import CONTAINER_FLOOR_PLY_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_BOLT_L, M12_D
 from tbs_constants import WALKWAY_BRACKET_BOLT_Z_LO_WIDE, WALKWAY_NEAR_LIFTOUT_X_R, RAIL_OFF_BOT, RWK_UP_YDS, RWK_ARM_W
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
-from tbs_constants import tray_rim_top_z, spray_beam_top_z, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
+from tbs_constants import tray_rim_top_z, spray_beam_top_z, PROC_TRAY_SLOPE, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
 from tbs_constants import RWK_CRANK_DX, SWING_LOCK_DEG, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_H, WALKWAY_GRATE_T
 from tbs_constants import RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y1, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS
 from tbs_constants import FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
@@ -1505,7 +1505,7 @@ def sheet4():
         f"1. NO wall brackets \u2014 panel occupies end wall.",
         f"2. Inner edge (X={LEFT_WK_R}): carried by FLOOR-LEG CANTILEVER arms (5 brackets; 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the punch-out). See sheets 5/6.",
         f"3. Brackets bolted to BARE FLOOR outboard of the tray (X<{LEFT_WK_L}) \u2014 zero tray/wall contact.",
-        f"4. The arm soffit (Z{fmt_num(LEFT_WK_CANT_ARM_Z0)}) clears the spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_MIN)} over the sloped tray.",
+        f"4. The arm soffit (Z{fmt_num(LEFT_WK_CANT_ARM_Z0)}) clears the spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)} over the sloped tray.",
         f"5. Panel + drum swing {SWING_LOCK_DEG}\u00b0 about the pivot; the cage sweeps ~{fmt_mm(SWEEP_OVER)} past the X={LEFT_WK_R} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
         f"6. The grate lifts out before the swing; the floor brackets stay bolted (permanent). No kerb.",
         f"7. Section at Yd{fmt_num(SEC_YD)} (inboard of the near-rim gutter). Near-deck hold-down clips (WF5): Sheet 2 note 7.",
@@ -1621,7 +1621,7 @@ def sheet5():
         f"1. {len(LEFT_WK_CANT_LEG_YDS)} brackets bolted to BARE FLOOR (leg X{LEFT_WK_CANT_LEG_X}) - zero tray/wall contact.",
         f"2. foot plate + 2×2×0.120in post + 2×1×0.120in arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(std)}.",
         f"3. 3 punch-out brackets EXTEND to X{fmt_num(wide)} on {LEG_TUBE_WIDE} arms (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
-        f"4. arms clear the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_MIN)}; zero tray contact.",
+        f"4. arms clear the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}; zero tray contact.",
         f"5. DRUM-EXIT PUNCH-OUT: deck deepened to {fmt_mm(WALKWAY_LEFT_WIDE_W)} over Yd{fmt_num(WALKWAY_LEFT_TAB_YD_L)}–{fmt_num(WALKWAY_LEFT_TAB_YD_R)} — landing at the"
         f" light-lock exit, on the 3 extended (X{fmt_num(wide)}) brackets; the tab runs {fmt_stock(WALKWAY_LEFT_TAB_EAR)} past the end arms' centerlines (Yd{wyl} / {wyr}), covering them.",
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted."
@@ -1754,7 +1754,7 @@ def sheet6():
         f"2. 2×2×0.120in steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
         f"3. Arm top Z{fmt_num(grate_bot)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. The arm soffit (Z{fmt_num(arm_z0)}) clears the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}"
-        f" — worst at the Yd{yd_s} bracket, where the 1:200 pan floor is highest (drawn).",
+        f" — worst at the Yd{yd_s} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
         "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
     ]
     draw_notes(axA, notes, 4, -ply - 52, spacing=9, fs=6.5, ha="left", wrap=110, width=XW - 8, font=FONT)

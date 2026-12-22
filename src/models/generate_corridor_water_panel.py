@@ -20,6 +20,7 @@ import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
 from tbs_constants import WS8_D, WS8_L, WS8_HEAD_D
+from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
@@ -1048,7 +1049,7 @@ DV_Z   = 2145                              # 3W-DV-02 center Z — dropped 75mm 
 # DV02X is derived from SHIRT_X below (Phase-1 corridor DV-02 front-face X) — both defined after ACC_R.
 # ACC-01 — SeaFlo bladder accumulator: a single BOTTOM port, plumbed as a vertical DEAD-LEG teed
 # onto the Blue supply line (like the pumps/filters tee in, but the tank's only port is underneath).
-ACC_Z0, ACC_R = CPANEL_ACC_Z0, 63.5         # ACC-01 base Z (column FOOT, below P-01); Ø127 body
+ACC_Z0, ACC_R = CPANEL_ACC_Z0, ACC_D / 2    # ACC-01 base Z (column FOOT, below P-01); body radius
 ACC_PZ = ACC_Z0 + 28                        # ACC-01 IN/OUT port Z — at the BOTTOM of the body (the
                                             # SeaFlo's ports are underneath); pump-shaped, ports low
 def acc_in():  return (PXC, CTR_Y + ACC_R + 30, ACC_PZ)   # +Yd (from P-01 OUT)
@@ -1526,9 +1527,9 @@ def equipment(sump_on_skid=False, boards=("far", "near", "near-upper", "far-uppe
     # ACC-01 — SeaFlo SFAT-075-125-01 (0.75 L): Ø127 × 200mm overall (per component-dimension-audit).
     # Drawn like the filters/pumps: a vertical body with IN/OUT on OPPOSITE sides (IN +Yd from
     # P-01, OUT −Yd to the trunk), in line on the Blue supply.
-    acc_h = 174                                  # body 174 + 26 cap = 200 overall (to spec)
+    acc_h = ACC_BODY_H
     p.append(draw.ruby_cylinder("ACC-01 Accumulator", PXC, CTR_Y, ACC_Z0, ACC_R, acc_h, color=draw.C_ACC))
-    p.append(draw.ruby_cylinder("ACC-01 head", PXC, CTR_Y, ACC_Z0 + acc_h, ACC_R + 2, 26, color=CDK, axis="z"))
+    p.append(draw.ruby_cylinder("ACC-01 head", PXC, CTR_Y, ACC_Z0 + acc_h, ACC_R + 2, ACC_CAP_H, color=CDK, axis="z"))
     for tag, sd in (("in", +1), ("out", -1)):
         y0 = (CTR_Y + ACC_R) if sd > 0 else (CTR_Y - ACC_R - 30)
         p.append(draw.ruby_cylinder(f"ACC-01 {tag} port", PXC, y0, ACC_PZ, RP, 30, color=draw.C_PIPE_FITTING, axis="y"))

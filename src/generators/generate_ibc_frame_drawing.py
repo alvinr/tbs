@@ -833,10 +833,10 @@ def sheet2():
         fastener(ax, FX_FRONT - ARM_EP_T - M12_WASHER_T, bz, IBC_CJ_BOLT_L, CJ_GRIP, w_head=(ZN_WASHER,),
                  w_nut=(ZN_WASHER,), nut=CJ_NUT)
     _weld_tick(ax, FX_FRONT - ARM_EP_T + 2, ARM_Z1 - 4, side='up', size=6)           # end-plate ↔ arm weld (W8)
-    leader(ax, (FX_FRONT + FRAME_RHS / 2), max(RWK_J6_BOLT_ZS),
-           (FX_FRONT + FRAME_RHS + 40), (ARM_Z1 + 165),
+    leader(ax, (FX_FRONT - ARM_EP_T - M12_WASHER_T), max(RWK_J6_BOLT_ZS),
+           (FX_FRONT - 80), (ARM_Z1 + 250),
            f"CJ (bearing-type): 2× M12×{IBC_CJ_BOLT_L}\nrun THROUGH the post ABOVE\nthe arm → end-plate (front, W8)\n+ rear backing plate\n(see Sheet 5)",
-           color=C_OUT, fs=5.2, ha="left", va="bottom", arrow_style="-|>", font=FONT)
+           color=C_OUT, fs=5.2, ha="right", va="bottom", arrow_style="-|>", font=FONT)
     leader(ax, (ARM_X_TIP_L + 40), (ARM_Z1),
            (ARM_X_TIP_L - 10), (ARM_Z1 + 90),
            f"RIGHT-WALKWAY\nCANTILEVER ARM\n{fmt_in(RWK_ARM_W)[:-2]}×{fmt_in(RWK_AH)} SOLID steel bar (×2)\n(see note 5)",
@@ -870,17 +870,17 @@ def sheet2():
                right=True, font=FONT, lbl_bg=True)
 
     # ── Member labels ───────────────────────────────────────────────────────
-    # Short leader into the open upper-tier face just right of the post (rule 67).
-    leader(ax, (FX_FRONT + FRAME_RHS), (TOP_Z * 0.62),
-           (FX_FRONT + FRAME_RHS + 25), (TOP_Z * 0.62 + 50),
+    # Member labels in the open margin in front of the box; the 450mm bay between the posts stays clear.
+    leader(ax, (FX_FRONT), (TOP_Z * 0.55),
+           (FX_FRONT - 80), (TOP_Z * 0.55 - 40),
            f"DEEP-BOX UPRIGHTS\n{RHS_IN} steel,\nfloor to top (front + back\npair, ×2 across Yd = 4 legs)",
-           color=C_OUT, fs=5.5, ha="left", va="bottom",
+           color=C_OUT, fs=5.5, ha="right", va="bottom",
            arrow_style="-|>", font=FONT)
 
-    leader(ax, (FX_FRONT + IBC_FRONT_BAR_D), (IBC_BAR_ZS[2] + IBC_FRONT_BAR_W / 2),
-           (FX_FRONT + FRAME_RHS + 25), (1650),
+    leader(ax, (FX_FRONT - CLEAT_T - IBC_BC_SCREW_HEAD_H), (IBC_BAR_ZS[2] + IBC_FRONT_BAR_W / 2),
+           (FX_FRONT - 80), (IBC_BAR_ZS[2] + 160),
            f"FRONT RETAINING BARS\n(end-on, in their L-cleats) —\nZ{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]},\nslide-stop + lashing",
-           color=C_OUT, fs=5.5, ha="left", va="bottom",
+           color=C_OUT, fs=5.5, ha="right", va="bottom",
            arrow_style="-|>", font=FONT)
 
     # ── Notes ───────────────────────────────────────────────────────────────

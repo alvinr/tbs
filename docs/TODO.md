@@ -32,14 +32,10 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Ceiling fixings (2026-12-21): verify the new SKUs — cushioned zinc loop clamp 1/2in ID (conduit-support-clips), M5 × 16 + M4 × 12 CD weld studs, M5 serrated flange nuts, M4 zinc nuts + washers — and book the CD stud-welder day. Seven cable P-clips drawn on the PV / E-stop runs past the power panel (Yd 32–70) and several on the EP backboard runs (Yd 32–49) stand 20–60mm off their backing: re-route those runs onto the surface or add standoffs.
 - [ ] Toggle-clamp seat ledge (BL, BR): the M4 taps sit 3.9mm (1D) from the ledge's outboard edge, set by the 5128A63 base. Widening the ledge ~4mm would give 2D; check it against the wall side of the rail first.
 - [ ] Filter-skid ply: M6×60 filter screws, tee-nut flanges and the P-04 foot screws stand 1–6mm proud of its back, which is drawn hard on the pinhole wall. Confirm they land in corrugation valleys or add packers. Same check for the chem-shelf hinge screws + M8 cleat bolts (tails ~4mm behind the backing plate).
-- [x] Chem-shelf hinge: wall leaf DOWN (decided 2026-12-21); Sheet 3 redrawn (backing plate → cleat → leaf stack, knuckle on the board's top back corner).
-- [ ] Chem-shelf 3D: the hinge barrel sits under the board's back-BOTTOM corner; move it to the top back corner (with the next overview send).
 - [ ] Film-plane 3D draws the ACM on the gusset side of the frame leg; Sheet F8 puts it on the image side (the J5 gusset would clash). Correct the 3D ghost.
-- [ ] File the 2907T56 star-knob drawing (hub Ø14 × 10mm and overall 20mm are from the listing); spares are one each in the M6×20 flat-head and M6×8 set-screw packs.
 
 **Open — sourcing follow-ups**
-- [ ] Quote the ¼ × 4in A36 flat bar, 8 ft (door-header-plate; Metal Supermarkets, est. $50–90).
-- [ ] File the 95105A199 drawing (M10 rivet nut, thin grip): confirm grip range, drill size, installed length and strength. The drawings use the 95105A207 sizes meanwhile.
+- [ ] Quote the ¼ × 4in A36 flat bar, 9 ft (door-header-plate + the 2 wall tabs; Metal Supermarkets, est. $50–90).
 - [ ] At receipt: 90031A201 wood-screw finish (zinc?), 5708N17 louvre stud nuts included?
 - [ ] At fit-up: check the drum-end foam ring where it laps the H-mullion inner flanges (local compression ~45%; the original 100° arcs lap the same way).
 - [ ] Drum-lock plunger 97158A120: confirm the scaled collar Ø23 × 2 / neck Ø16 / knob length at receipt (block 8910K838 = drawing 8910K839, confirmed).

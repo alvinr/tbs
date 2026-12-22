@@ -13,7 +13,7 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,889 | $5,988 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,928 | $6,001 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,892 | $12,386 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,500 | $5,237 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,515** | **~$49,045** |
+| **TOTAL (base build + 50-print run)** | **~$39,554** | **~$49,058** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -55,10 +55,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 134 | $6,431–$7,222 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 130 | $11,090–$12,915 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 92 | $6,855–$7,603 |
-| far-walkway | the film-plane wall, up to the far walkway | 77 | $5,189–$6,288 |
+| far-walkway | the film-plane wall, up to the far walkway | 78 | $5,229–$6,302 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,253–$5,114 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 58 | $6,403–$9,321 |
-| **Total** | | **559** | **$40,221–$48,463** |
+| **Total** | | **560** | **$40,261–$48,477** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -74,8 +74,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Flat black enamel, 1 qt ×2 — Rust-Oleum Stops Rust Protective Enamel 7776502 (brush)](https://www.homedepot.com/p/Rust-Oleum-Stops-Rust-1-Qt-Protective-Enamel-Flat-Black-Interior-Exterior-Paint-7776502/100186061) (7776502) | 3 qt | Local fab | panel, walkway | left, whole-container | $55 |
 | GRP grating edge-seal kit | 1 kit | Fibergrate | walkway | whole-container | $40–$60 |
 | [Interior matte-black paint](https://www.homedepot.com/p/316173659) (PR31301) | 5 gal | Local fab | interior | whole-container | $125 |
-| Loctite 243 medium-strength (removable) threadlocker, 10 mL | 1 bottle | McMaster-Carr | film | far-walkway | $8–$14 |
-| Loctite retaining compounds 641 (medium) + 638 (high strength), 10 mL each | 2 bottle | McMaster-Carr | film | far-walkway | $30–$50 |
+| [Loctite 243 medium-strength (removable) threadlocker, 10 mL (0.34 fl oz)](https://www.mcmaster.com/91458A115/) (91458A115) | 1 bottle | McMaster-Carr | film | far-walkway | $18 |
+| [Loctite 638 high-strength retaining compound, 10 mL (0.34 fl oz)](https://www.mcmaster.com/91458A433/) (91458A433) | 1 bottle | McMaster-Carr | film | far-walkway | $25 |
+| [Loctite 641 medium-strength retaining compound, 10 mL (0.34 fl oz)](https://www.mcmaster.com/91458A520/) (91458A520) | 1 bottle | McMaster-Carr | film | far-walkway | $34 |
 | [Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)](https://www.mcmaster.com/1086N12/) (1086N12) | 4 ft | McMaster-Carr | clamp | far-walkway | $40 |
 | [Paintable sealant — one-part polyurethane, Sikaflex-1a black, 10.1 fl oz cartridge — door frame](https://www.mcmaster.com/6937T93/) (6937T93) | 1 ea | McMaster-Carr | door | left | $14 |
 | [Paintable seam sealer — one-part polyurethane, 10.1 fl oz cartridge](https://www.mcmaster.com/6937T93/) (6937T93) | 1 ea | McMaster-Carr | panel | left | $14 |
@@ -86,7 +87,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
 | [Titebond II Premium wood glue, 16 oz](https://www.homedepot.com/p/Titebond-II-16-oz-Premium-Wood-Glue-5004/100144210) (5004) | 1 16 oz | Local fab | panel | left | $9 |
 | [West System G/flex 650-8 toughened epoxy (two 4 fl oz bottles)](https://www.aircraftspruce.com/catalog/cspages/gflex3.php) (650-8) | 2 ea | Aircraft Spruce | panel, shelf | pinhole-wall, left | $32–$36 |
-| **adhesives-finishes subtotal** | | | | | **$1,706–$2,020** |
+| **adhesives-finishes subtotal** | | | | | **$1,746–$2,034** |
 
 ### aluminum
 
@@ -695,7 +696,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 89 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,211–$9,316 |
-| McMaster-Carr | 270 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,566–$8,658 |
+| McMaster-Carr | 271 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,606–$8,672 |
 | Steel service center | 41 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $7,237–$8,399 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |

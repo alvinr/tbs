@@ -43,7 +43,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Weight analysis: the processing-tray mass is a typed 114 kg with a stale '2 panels × 57 kg' note — derive it from the 3-panel pan (PROC_TRAY_PANEL_N, sheet gauge) and re-inject the weight report.
 - [x] Walkway + IBC plates to imperial stock (7a5a677ff): SFs unchanged, GRP ears unchanged (grate wall gap held at 10mm).
 - [ ] Remaining metric IBC plates — wall-hanger inside plates 4mm, exterior wall + end-wall backing plates 8mm, BR rail seat 12mm: go imperial too (5/16in hanger + backing)? Typed in generate_corridor_water_panel.py, so it rides with a routing send.
-- [ ] Offline check shows the Near 4 widened bracket inside the plywood side lip (10mm) and the EP backing (12mm) in construction/overview/water (identical on the base branch; the live report said 0) — confirm against the live interference report from the 2026-12-21 re-send.
+- [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.
 
 **Open — sourcing follow-ups**
 - [ ] Quote the ¼ × 4in A36 flat bar, 9 ft (door-header-plate + the 2 wall tabs; Metal Supermarkets, est. $50–90).

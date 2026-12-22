@@ -942,8 +942,10 @@ def sheet_e3():
             ax.add_patch(Arc((CX_PLANE, D_CTR), arc_r*2, arc_r*2, angle=0,
                              theta1=0, theta2=sdeg, color=col, lw=1.2,
                              alpha=0.8, zorder=zord))
-            ma = np.radians(sdeg/2)
-            ax.text(CX_PLANE + (arc_r+45)*np.cos(ma), D_CTR + (arc_r+45)*np.sin(ma),
+            # between this pose's line and the previous one's, so the value never sits on a plane line
+            ma = np.radians((sdeg + swing_configs[i - 1][1]) / 2)
+            lbl_r = arc_r + 160
+            ax.text(CX_PLANE + lbl_r*np.cos(ma), D_CTR + lbl_r*np.sin(ma),
                     f"{sdeg:.0f}°", color=col, fontsize=7, bbox = LBL_BG, ha="center",
                     va="center", **FONT, zorder=zord+2)
         ax.text(RAIL_X_R + 2 * RAIL_W_P, d_R, name, color=col, fontsize=6.5,

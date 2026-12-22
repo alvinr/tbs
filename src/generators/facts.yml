@@ -485,6 +485,28 @@ tray_gutter_z_center_mm:
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
+# Empty pan mass — derived from the 3 flat blanks × sheet gauge × 304 density (PROC_TRAY_PAN_KG); the weight
+# analysis reads the same constant. INJECTION-ONLY.
+tray_pan_kg:
+  constant: PROC_TRAY_PAN_KG
+  unit: kg
+  owner: processing-tray-and-spray-bar.md
+
+tray_pan_area_m2:
+  constant: PROC_TRAY_PAN_AREA_M2
+  unit: m2
+  owner: processing-tray-and-spray-bar.md
+
+tray_flood_l:
+  constant: TRAY_FLOOD_L
+  unit: L
+  owner: processing-tray-and-spray-bar.md
+
+tray_operating_kg:
+  constant: PROC_TRAY_OPERATING_KG
+  unit: kg
+  owner: processing-tray-and-spray-bar.md
+
 spray_beam_clr_mm:
   constant: SPRAY_BAR_BEAM_BOT_RISE
   unit: mm

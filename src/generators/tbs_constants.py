@@ -2391,6 +2391,9 @@ PROC_TRAY_SEAM_BOLT_YDS = (PROC_TRAY_SEAM_BOLT_GUTTER,) + tuple(
     for i in range(PROC_TRAY_SEAM_BOLT_N_FLOOR))       # 12 per seam: 50, 140, 335 … 2090 (195 pitch)
 PROC_TRAY_SEAM_BOLT_N   = len(PROC_TRAY_SEAM_BOLT_YDS) * (PROC_TRAY_PANEL_N - 1)   # 24
 PROC_TRAY_SEAM_BOLT_EDGE = 20                          # bolt row in from the over-panel's cut edge
+SS304_RHO_KG_M3         = 7930                         # 304 stainless density (kg/m³) — 7.93 g/cm³
+PROC_TRAY_PAN_AREA_M2   = round((2 * PROC_TRAY_BLANK_W_END + (PROC_TRAY_PANEL_N - 2) * PROC_TRAY_PANEL_W) * PROC_TRAY_BLANK_D / 1e6, 2)   # 10.42 — the flat blanks (2 end + middle), rims + dog-ears included
+PROC_TRAY_PAN_KG        = round(PROC_TRAY_PAN_AREA_M2 * PROC_TRAY_SHEET_T / 1000 * SS304_RHO_KG_M3)   # 124 — empty pan; HDPE shims, gutter bridges and seam bolts excluded (~2 kg)
 
 # ── Water throughput — prints per resupply (COMPUTED, never transcribed) ──────
 # "~15 prints per resupply" (and the ~30 gal/print, ~114 L/print figures derived from it)
@@ -2408,6 +2411,8 @@ BLUE_SUPPLY_L         = 1800    # usable clean-water (Blue) volume — 2× 900L 
 BLUE_FILL_PER_TOTE_L  = BLUE_SUPPLY_L // 2    # = 900L gravity fill per Blue tote (a FILL LEVEL, not the 1000L tote size)
 MAX_BLUE_FILL_PER_TOTE_L = 950                  # optional topped-up Blue fill per tote (~1,900L total) — weight report max-fill study
 TRAY_FLOOD_DEPTH_MM   = 6       # one process flood depth (¼") over the tray footprint
+TRAY_FLOOD_L          = round(PROC_TRAY_W * PROC_TRAY_D * TRAY_FLOOD_DEPTH_MM / 1e6)   # 57 — one flood over the footprint (L)
+PROC_TRAY_OPERATING_KG = PROC_TRAY_PAN_KG + TRAY_FLOOD_L   # 181 — pan + one flood (water 1 kg/L)
 BLUE_WASHES_PER_PRINT = 2       # wash 1 recycles Brown (the leaching wash); washes 2 & 3 draw Blue
 TRAY_FLOOD_GAL        = round(PROC_TRAY_W * PROC_TRAY_D * TRAY_FLOOD_DEPTH_MM / 1e6 / L_PER_GAL)  # 15.2 → 15 (injected via facts.yml tray_flood_gal)
 BLUE_PER_PRINT_GAL    = BLUE_WASHES_PER_PRINT * TRAY_FLOOD_GAL   # = 30 gal net Blue/print (injected via facts.yml blue_per_print_gal)

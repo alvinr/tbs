@@ -67,6 +67,7 @@ zones are flush-faced panels that seal against the fixed door frame.
 | Skin (each face) | **1/8" HDPE plastic sheet** (same material as the drum/housing), set in U-channels — black-pigmented, light-tight, moisture/chemical-proof. **Exception:** an 18mm exterior-grade plywood band on the Fan B corner (bottom up to 1,225mm) for rigid fan/duct mounting + screw retention |
 | Interior finish | Black-pigmented sheet (HDPE) + flat-black touch-in — optically dead at visible wavelengths |
 | Frame joints | Welded; the top rail butts between the verticals and the jambs butt under it |
+| Steel finish | Painted, not powder-coated: Rust-Oleum Stops Rust Clean Metal Primer + 7776502 flat-black enamel after welding. The W5 stitch gaps are filled with Sikaflex-1a before priming, which a powder cure would destroy; the door frame and pivot are cut, match-drilled and fitted on site, so they are painted too |
 | Panel weight (full panel: skins + Ø800 housing + B2 bay, excl. drum) | ~139 kg (first-principles: 96 kg framed skins + 22 kg housing + 21 kg B2 bay). See §2.4 for the movable breakdown |
 
 The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on Sheet 13 ([Appendix A](#appendix-a-fabrication-drawings)).

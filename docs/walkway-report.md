@@ -538,9 +538,12 @@ one-part polyurethane sealant. The floor-anchor sub-plate's self-drillers
 (WF4a) are driven to seat; each leg foot bolts to the plate's tapped bosses. Grating hold-down clips sit one at each corner of every clipped grate piece
 (WF5).
 
-**Finish.** All walkway steel — brackets, plates, the right cantilever frame, the cleats and corner plates, the
-floor-leg brackets and the floor sub-plate — is wire-brushed and painted after welding with Rust-Oleum Stops Rust
-primer + enamel, the same finish as the IBC frame ([ibc-stacking-report §3.8](ibc-stacking-report.md#38-assembly-weld-sequence)).
+**Finish.** The room-side walkway steel — brackets, reinforcing and transition plates, the right cantilever frame, the
+cleats and corner plates, the floor-leg brackets — is powder-coated flat black after welding and drilling, in one batch with
+the IBC frame and the film-plane wall saddles ([ibc-stacking-report §3.8](ibc-stacking-report.md#38-assembly-weld-sequence));
+the tapped threads, rivet-nut holes and bearing faces are masked. The exterior reinforcing plates (welded on site, over the
+container's paint system) and the TEK-screwed floor sub-plates are painted instead: Rust-Oleum Stops Rust Clean Metal Primer
+and 7776502 flat black. Site-drilled holes, chips and screw heads are touched up with the 7776830 flat-black aerosol.
 The GRP grating needs no coating; only its cut edges are sealed (the Fibergrate edge-seal kit).
 
 ### 10.3 Datums & Tolerances

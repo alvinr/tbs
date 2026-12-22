@@ -200,6 +200,6 @@ they can't drift.
 
 1. **F1 shortening target** — the exact new right-walkway right edge (derive from the film-plane
    bottom-rail bracket X; confirm IBC reach-in access survives). Settle in Phase 0.
-2. **Coating / surface-finish spec** — deferred to the fab/quoting stage (as with the IBC frame).
+2. **Coating / surface-finish spec** — DECIDED 2026-12-21: one powder-coat batch (flat black) with the IBC frame and the film saddles; exterior plates + floor sub-plates painted (walkway-report §10).
 3. **Rendered load-case sheet** — build `walkway-load-case.png` in Phase D if wanted (optional, like
    `ibc-frame-load-case.png`); Phase A lands as the §9 table regardless.

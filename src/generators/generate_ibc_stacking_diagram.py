@@ -403,11 +403,11 @@ def sheet2():
                                    fc="#C8C8D0", ec=C_OUT, lw=0.8, zorder=8.5))
         ax.add_patch(Rectangle((ryd - bw / 2, rzr - bl / 2), bw, bl, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=9))           # clip
         ax.add_patch(Rectangle((ryd - rod / 2, rzr - LT_STAY_RING_W / 2), rod, LT_STAY_RING_W, fc="#9AA0A8", ec=C_OUT, lw=0.8, zorder=10))   # ring, end-on
-    leader(ax, ring_yds[2], IBC_H_STK_1000, 2470, 2250,
+    leader(ax, ring_yds[2], IBC_H_STK_1000, 2470, 2450,
            f"2× 2\" ratchet strap / stack: top-tier\nfront ring → up the face → over the top\n→ down the side to an end-wall D-ring\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, IBC_ENDWALL_DRING_YDS[3] + bw / 2, rz, 2470, 1800,
-           f"4 END-WALL D-RINGS (3028T31), beside each back\ncorner: side gaps Z{rz}, corridor pair Z{rzc}\n(under the X-port box) — Side elevation + Detail A",
+           f"4 END-WALL D-RINGS (3028T31), beside each back\ncorner: side gaps Z{rz}, corridor pair Z{rzc}\n(under the X-port box) — Side elevation +\nDetail A",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, ring_yds[0], ring_z, BLUE_IBC_Y + 60, ring_z + 200,
            f"{cl.N_LASH_RINGS} lash rings\n(top tier — the\nstrap front ends)", color=C_STRAP, fs=6.5, ha="left",
@@ -458,7 +458,7 @@ def sheet2():
     leader(ax, sx(paths[0][-2][0] - 60), paths[0][-2][2] + 60, LXS, 2250,
            f"OUTER STRAP — down the tote side in the\n{fmt_mm(SIDE_GAP)} wall gap (pulls {pull:.0f}° above\nthe ring's axis)",
            color=C_STRAP, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, sx((Wc[0] + Fc[0]) / 2), (Wc[2] + Fc[2]) / 2, LXS, 1990,
+    leader(ax, sx((Wc[0] + Fc[0]) / 2), (Wc[2] + Fc[2]) / 2, LXS, 2100,
            f"CORRIDOR-SIDE STRAP (hidden) — wraps the deep-box\nframe's top-back corner, then down the tote face\nbelow Fan A to the low ring ({pull_c:.0f}°)",
            color=C_STRAP, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, sx(x_leg - LT_STAY_RING_H / 2), rz - LT_STAY_RING_W / 2, LXS, 1700,
@@ -466,7 +466,7 @@ def sheet2():
            color=C_OUT, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, sx(cp.XPORT_BACK_X), xbz0 + 60, LXS, 1300, "X-port recess box (corridor, hidden)",
            color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, sx(cp.BACK_X), cp.TOP_Z - 300, LXS, 1100, "deep-box frame (corridor, hidden)",
+    leader(ax, sx(cp.BACK_X), cp.TOP_Z - 300, LXS, 1450, "deep-box frame (corridor, hidden)",
            color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, sx(cp.FRONT_X - 6) - 16, ring_z, sx(X0) + 20, 900,
            "top-tier front\nlash ring", color=C_STRAP, fs=6, ha="center", arrow_style="-|>", font=FONT)
@@ -534,7 +534,7 @@ def sheet2():
         f"3. Each strap: ratchet on its front ring, up the tote face, over the top tote to a side edge, down that side to a 3028T31 D-ring on the END WALL beside the back corner (side gaps Z{rz}, corridor pair Z{rzc}; clip CL {fmt_mm(IBC_ENDWALL_DRING_OFF)} off the tote side) — the corridor straps wrap the deep-box frame's top-back corner; 2 per stack, one each side. Hook the wall end before the top tote goes in; tension only at the front ratchet; re-check after 50 km.",
         f"4. All 4 end-wall D-rings: clip welded (W4) to an inside plate through-bolted across the end wall to an exterior backing plate (2× M12×{IBC_ENDWALL_BOLT_L}, crush sleeves, sealant — Detail A); fit them before the totes go in. The corridor pair sits at Z{rzc}, its backing plates clear under the X-port box flange outside the wall.",
         f"5. The totes are otherwise trapped by the side walls ({fmt_mm(SIDE_GAP)} gap each side) + the sealed end wall; friction pads under each tote.",
-    ], -240, -150, spacing=66, fs=7, font=FONT, width=3000, wrap=120)
+    ], -240, -150, spacing=66, fs=7, font=FONT, width=2800, wrap=120)
 
     title_block(ax, "SHEET 2 OF 5",
                 drawing_title="IBC STACKING & SECURING",

@@ -460,16 +460,16 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 #### A2.2 Mounting the Muslin
 
-![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
+![Muslin magnet layout — all four edges at 150mm, top first from the center out, then the sides, then the bottom](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] A2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
 - [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] A2.2.4 — Take out the pre-cut muslin.
-- [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
-- [ ] A2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
-- [ ] A2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
-- [ ] A2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
+- [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (<!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> magnets).
+- [ ] A2.2.6 — **Left edge** (<!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> magnets), pulling the fabric taut outward.
+- [ ] A2.2.7 — **Right edge** (<!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> magnets), pulling the fabric taut outward.
+- [ ] A2.2.8 — **Bottom edge** (<!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> magnets), tensioning the fabric downward.
 - [ ] A2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
 
 #### A2.3 Humidity Check — GO/NO-GO

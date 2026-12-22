@@ -912,6 +912,16 @@ magnet_count:
   aliases:
     - '(\d+)\s+(?:rubber-coated\s+)?(?:pot\s+)?magnets'
 
+magnet_count_long:
+  constant: MAG_N_LONG
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
+magnet_count_side:
+  constant: MAG_N_SHORT
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
 # Sensitizer volume + Alternative Process chromium classification (alternative-process.md)
 sensitizer_l_per_print:
   constant: SENSITIZER_L_PER_PRINT

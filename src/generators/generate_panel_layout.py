@@ -43,7 +43,6 @@ import matplotlib.patches as mpatches
 from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
-from tbs_constants import PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
 from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
 from tbs_constants import FILTER_SCREW_L, FILTER_SCREW_TIP_IN, TEENUT_M6_L, TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
@@ -733,15 +732,8 @@ def draw_pinhole_panel():
     # ── Backing board (18mm exterior ply) — extents from PWP_PANEL_* ──────────
     BD_XL, BD_XR = PWP_PANEL_X0, PWP_PANEL_X1
     BD_ZB, BD_ZT = PWP_PANEL_Z0, PWP_PANEL_Z0 + PWP_PANEL_H
-    (nbw, nbh), (ntw, nth) = PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
-    outline = [(BD_XL, BD_ZB), (BD_XR - nbw, BD_ZB), (BD_XR - nbw, BD_ZB + nbh), (BD_XR, BD_ZB + nbh),
-               (BD_XR, BD_ZT - nth), (BD_XR - ntw, BD_ZT - nth), (BD_XR - ntw, BD_ZT), (BD_XL, BD_ZT)]
-    ax_p.add_patch(mpatches.Polygon([(pwx(x), pwz(z)) for x, z in outline], closed=True, fc=C_PLY,
-                                    ec=C_PLY_EC, lw=2.0, zorder=3, alpha=0.5))
-    leader(ax_p, pwx(BD_XR - nbw / 2), pwz(BD_ZB + nbh / 2), pwx(BD_XR) - 60, pwz(BD_ZB + 330),
-           f"{fmt_num(nbw)}×{fmt_mm(nbh)} notch\n(rail end flange)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
-    leader(ax_p, pwx(BD_XR - ntw / 2), pwz(BD_ZT - nth / 2), pwx(BD_XR) - 60, pwz(BD_ZT - nth - 120),
-           f"{fmt_num(ntw)}×{fmt_mm(nth)} notch\n(rail saddle plate)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
+    ax_p.add_patch(mpatches.Rectangle((pwx(BD_XL), pwz(BD_ZB)), pwx(BD_XR) - pwx(BD_XL), pwz(BD_ZT) - pwz(BD_ZB), fc=C_PLY,
+                                      ec=C_PLY_EC, lw=2.0, zorder=3, alpha=0.5))
     pw_text(4380, 2255,
             f"{fmt_num(BD_XR - BD_XL)} × {fmt_mm(BD_ZT - BD_ZB)}\n18mm EXTERIOR PLY\n(pinhole wall)",
             ha="center", va="center", fontsize=6.5, color=C_PLY_EC, zorder=4)

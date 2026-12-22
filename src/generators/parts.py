@@ -51,6 +51,7 @@ from tbs_constants import LT_BEAM_NOTCH_DEG, LT_BEAM_NOTCH_W, LT_BEAM_NOTCH_GAP,
 from tbs_constants import LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD_L, LT_TLOCK_L, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_TOP, LT_TLOCK_HANG, LT_TLOCK_ENGAGE, LT_TLOCK_RUN_CLR, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L, LT_TLOCK_BLK_H, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, LT_TLOCK_WELD  # drum lock
 from tbs_constants import LT_END_SEAL_STRIPS, LT_END_SEAL_LEN, LT_END_SEAL_HOUS_L, LT_END_SEAL_OPEN_L, LT_END_SEAL_STOCK  # drum-end foam rings
 from tbs_constants import CORNER_PLATE_T, FP_ANGLE_T  # J5 grip
+from tbs_constants import PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_EDGE_CLR  # pinhole-wall backing ply
 from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L, WHITE_LED_RUN_M, WHITE_LIGHT_W, WHITE_LIGHT_LM, WHITE_LIGHT_LUX  # Circuit F white runs
 from tbs_constants import IBC_CJ_SLEEVE_L  # CJ crush sleeve cut
 from tbs_constants import SKATE_ROLLER_SP, SKATE_KEEPER_W, SKATE_KEEPER_CLR, FP_RACK_STOP_ZC, FP_GUIDE_PLAY_SET, FP_GUIDE_C0, FP_GUIDE_PIN_L, FP_GUIDE_ARM_W, FP_GUIDE_ARM_T, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP  # skate guide rollers
@@ -312,7 +313,7 @@ PARTS: list[Part] = [
     Part("pinhole-panel-ply-18", "Pinhole-wall filter-skid backing ply (23/32\" exterior)", "timber-ply",
          "water", 2, "sheet", 29.30, 29.30, "Home Depot", part_no="303564747",
          url="https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747",
-         spec='4×8 ft 23/32\" (18mm) RTD Southern Yellow Pine exterior sheathing — pinhole-wall backing panel (~1,795×2,160 — extended down to Z200 so the low runs clip to the ply; 2 corner notches) that the 3× Big Blue filters + SV-02/DV-02 + ACC-02 machine-screw to (M6 into back-face pronged tee-nuts, tnut-m6), and P-04 screws to by its feet (#8 wood screws). PIECED from 2 sheets (butt-jointed): the 1,795×2,160 face exceeds a single 4×8 sheet 1,219mm width. Same SKU as the corridor panels; STANDARD exterior per project rule (dry mounting backboard, NOT marine). Firm $29.30 (Home Depot 2026-07-23). Seal cut edges.',
+         spec=f'4×8 ft 23/32\" (18mm) RTD Southern Yellow Pine exterior sheathing — pinhole-wall backing panel ({PWP_PANEL_X1 - PWP_PANEL_X0:,}×{PWP_PANEL_H:,} — extended down to Z200 so the low runs clip to the ply; one straight right edge, {PWP_PANEL_EDGE_CLR:g}mm short of the BR corner plate) that the 3× Big Blue filters + SV-02/DV-02 + ACC-02 machine-screw to (M6 into back-face pronged tee-nuts, tnut-m6), and P-04 screws to by its feet (#8 wood screws). PIECED from 2 sheets (butt-jointed): the {PWP_PANEL_X1 - PWP_PANEL_X0:,}×{PWP_PANEL_H:,} face exceeds a single 4×8 sheet 1,219mm width. Same SKU as the corridor panels; STANDARD exterior per project rule (dry mounting backboard, NOT marine). Firm $29.30 (Home Depot 2026-07-23). Seal cut edges.',
          panel="Pinhole Wall"),
     # Corridor plumbing-panel mount, itemized 2026-07-27 from the $25–50 hardware lot:
     Part("corridor-panel-brackets", "6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights)", "fasteners-hardware",

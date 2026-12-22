@@ -17,7 +17,7 @@ All prices USD.
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,872 | $12,295 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,808 | $5,515 |
-| 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,634 | $4,519 |
+| 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,628 | $4,513 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,825 | $3,789 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,086 | $3,135 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $276 | $288 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$40,141** | **~$49,445** |
+| **TOTAL (base build + 50-print run)** | **~$40,135** | **~$49,439** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 133 | $6,424–$7,195 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 131 | $11,781–$13,562 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 131 | $11,775–$13,556 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 93 | $6,840–$7,525 |
 | far-walkway | the film-plane wall, up to the far walkway | 76 | $5,192–$6,271 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,251–$5,112 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 56 | $6,357–$9,195 |
-| **Total** | | **557** | **$40,846–$48,861** |
+| **Total** | | **557** | **$40,840–$48,855** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -77,17 +77,18 @@ Where each part lives in the container — the pinhole wall between the left and
 | Loctite 243 medium-strength (removable) threadlocker, 10 mL | 1 bottle | McMaster-Carr | film | far-walkway | $8–$14 |
 | Loctite retaining compounds 641 (medium) + 638 (high strength), 10 mL each | 2 bottle | McMaster-Carr | film | far-walkway | $30–$50 |
 | [Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)](https://www.mcmaster.com/1086N12/) (1086N12) | 4 ft | McMaster-Carr | clamp | far-walkway | $40 |
+| [Paintable sealant — one-part polyurethane, Sikaflex-1a black, 10.1 fl oz cartridge — door frame](https://www.mcmaster.com/6937T93/) (6937T93) | 1 ea | McMaster-Carr | door | left | $14 |
 | [Paintable seam sealer — one-part polyurethane, 10.1 fl oz cartridge](https://www.mcmaster.com/6937T93/) (6937T93) | 1 ea | McMaster-Carr | panel | left | $14 |
 | [Ply edge sealer + lip fixings](https://www.homedepot.com/p/100162024) (250041H) | 1 lot | Local fab | shelf | pinhole-wall | $10 |
 | [Primer + paint](https://www.homedepot.com/p/202056392) (7769830) | 1 lot | Local fab | ibc-frame | right | $30–$50 |
 | [Primer + paint — walkway steel (Rust-Oleum Stops Rust, as the IBC frame)](https://www.homedepot.com/p/202056392) (7769830) | 1 lot | Local fab | walkway | whole-container | $30–$50 |
 | Rust-inhibiting metal primer, 1 qt ×2 — Rust-Oleum Stops Rust Clean Metal Primer (brush) | 2 qt | Local fab | panel | left | $32–$44 |
-| [Silicone bead sealant (black, UV-stable)](https://www.homedepot.com/p/331895623) (RDX1001bl) | 2 ea | Local fab | door, lightlock | left | $40 |
+| [Silicone bead sealant (black, UV-stable)](https://www.homedepot.com/p/331895623) (RDX1001bl) | 1 ea | Local fab | lightlock | left | $20 |
 | Tef-Gel (or equivalent PTFE anti-galling / dielectric barrier compound), 1 oz tube | 1 ea | McMaster-Carr | lightlock | left | $18–$30 |
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
 | [Titebond II Premium wood glue, 16 oz](https://www.homedepot.com/p/Titebond-II-16-oz-Premium-Wood-Glue-5004/100144210) (5004) | 1 16 oz | Local fab | panel | left | $9 |
 | [West System G/flex 650-8 toughened epoxy (two 4 fl oz bottles)](https://www.aircraftspruce.com/catalog/cspages/gflex3.php) (650-8) | 1 ea | Aircraft Spruce | panel | left | $32–$36 |
-| **adhesives-finishes subtotal** | | | | | **$1,657–$1,810** |
+| **adhesives-finishes subtotal** | | | | | **$1,651–$1,805** |
 
 ### aluminum
 
@@ -694,8 +695,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 90 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,276–$9,421 |
-| McMaster-Carr | 271 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,892–$8,963 |
+| Local fab | 89 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,256–$9,401 |
+| McMaster-Carr | 272 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,906–$8,977 |
 | Steel service center | 41 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $7,283–$8,398 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |

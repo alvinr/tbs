@@ -37,6 +37,7 @@ os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 # ── Constants shared with previous session ────────────────────────────────────
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
+from tbs_constants import PIVOT_POST_OD, PIVOT_HUB_OD, HP_HINGE_BRKT_L, HP_HINGE_BRKT_ZS, HP_STILE_X0, HP_STILE_W, C_STEEL  # pivot hub + hinge brackets
 from tbs_constants import PH_F, LT_DRUM_HEIGHT, LT_DRUM_Z_BOT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
 from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, CARGO_DOOR_INNER_X, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X, HP_FAR_BOX_YD0, HP_FAR_BOX_D
@@ -876,17 +877,24 @@ def draw_light_trap_drum(ax, panel_x_outer, swing_deg=0):
 # (draw_waste_drums removed — drums eliminated in rev 5)
 
 
-PIVOT_POST_R = 55     # plan symbol radius for the pivot post
-PIVOT_LBL_DYD = 250   # post callout, inboard of the swung panel
+PIVOT_POST_R = PIVOT_POST_OD / 2   # true size: the hub ring drawn round it must read as a sleeve
+PIVOT_HUB_R = PIVOT_HUB_OD / 2
+PIVOT_LBL_DYD = 300   # post callout, inboard of the swung panel
 
 
-def draw_pivot_post(ax):
-    """Draw the Ø89 vertical pivot post (the reused film far-left upright) about
-    which the panel + drum swing for transport."""
-    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), PIVOT_POST_R,
-                 facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=1.2, zorder=7))
+def draw_pivot_post(ax, swing_deg=0):
+    """Draw the Ø89 vertical pivot post (the reused film far-left upright) about which the panel + drum swing for
+    transport, the Ø112 hub tube that sleeves it, and the hinge bracket that welds the hub to the leaf's pivot-edge
+    stile (hingepanel Sheet 14) — swung with the panel, so the plan shows what carries the leaf."""
+    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), PIVOT_HUB_R, facecolor="white", edgecolor=C_OUT, linewidth=1.2, zorder=6))
+    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), PIVOT_POST_R, facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=1.0, zorder=7))
+    bx0, bx1 = HP_STILE_X0 + HP_STILE_W, HP_STILE_X0 + HP_STILE_W + HP_HINGE_BRKT_L     # stile face -> hub OD
+    by0, by1 = PIVOT_YD - HP_STILE_W, PIVOT_YD                                          # near side of the pivot line
+    pts = [_swing(bx0, by0, swing_deg), _swing(bx1, by0, swing_deg), _swing(bx1, by1, swing_deg), _swing(bx0, by1, swing_deg)]
+    ax.add_patch(mpatches.Polygon(pts, closed=True, facecolor=C_STEEL, edgecolor=C_OUT, linewidth=1.0, zorder=6))
     # inverted Yd axis: subtracting Yd moves screen-RIGHT, and ha="left" flows that way too
-    leader(ax, PIVOT_YD - PIVOT_POST_R, PIVOT_X, PIVOT_YD - PIVOT_LBL_DYD, PIVOT_X, "Ø89 PIVOT POST",
+    leader(ax, PIVOT_YD - PIVOT_HUB_R, PIVOT_X, PIVOT_YD - PIVOT_LBL_DYD, PIVOT_X,
+           f"Ø89 PIVOT POST in the Ø{PIVOT_HUB_OD} HUB;\n{len(HP_HINGE_BRKT_ZS)} hinge brackets weld the hub\nto the leaf's pivot stile",
            ha="left", va="center", fs=FS_SM - 1, color=C_OUT, font={"fontweight": "bold"}, zorder=8)
 
 
@@ -933,7 +941,7 @@ plan_setup(ax_tr, "TRANSPORT MODE",
            f"Panel + drum swung {TR_SWING_DEG}° about the pivot  |  Doors closed")
 draw_container_walls(ax_tr)
 draw_container_doors(ax_tr, closed=True)
-draw_pivot_post(ax_tr)
+draw_pivot_post(ax_tr, TR_SWING_DEG)
 
 # Ghost: operational (0°) panel position (dashed outline)
 for yd0, w, dx0, t in [(0, HP_FIXED_BOX_YD1, 0, PANEL_CORNER_T),

@@ -2319,7 +2319,7 @@ def sheet11():
     sx0, sy0 = studs[0]; tx0, ty0 = screws[0]
     _leader(ax, fcx + LOUVRE_STUD_PX / 2, fcy + LOUVRE_STUD_PZ / 2, BW + 150, fcy + 300,
            f"6× {fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU", color=C_OUT, fs=6.0)
-    _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW + 208, fcy - 400,
+    _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW, fcy - 400,
            f"4× {fmt_dia(SMS14_PILOT_D)} × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#14 × {fmt_in(FAN_B_ADAPT_SCR_L)} zinc sheet-metal screw, adapter plate)", color=C_OUT, fs=6.0)
     _leader(ax, fcx - 5, fcy + tn_off, -225, fcy + 250,
            "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 hex bolt\n+ washer from inside (duct flange)", color="#8a5a1f", fs=6.0)

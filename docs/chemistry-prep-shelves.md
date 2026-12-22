@@ -81,11 +81,11 @@ inert in the splash zone.
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The knuckle sits on the board's top back corner: the shelf leaf lies on the board's top face and screws (M6 × 20 18-8 hex) into a row of ply
-tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws into a ¼in steel cleat tapped M6 (cleat top edge on the pin line), their tails passing through Ø7 relief holes in the backing plate. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
+**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The knuckle sits on the board's top back corner: the shelf leaf lies on the board's top face and screws (M6 × 16 18-8 hex) into a row of ply
+tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws into a ¼in steel cleat tapped M6 (cleat top edge on the pin line), their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
-corrugated, so the cleat (M8×20 bolts) and both chain anchors (M8 eye bolts) screw into **flat 5/16in steel backing plates
+corrugated, so the cleat (M8×16 bolts, tips flush with the plate's wall face) and both chain anchors (M8 eye bolts) screw into **flat 5/16in steel backing plates
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
 The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
@@ -156,8 +156,8 @@ acceptable because the shelf is down only while mixing.
 
 1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); fit the 3/16in HDPE spill lip (15 mm tall) to all four edges (the back lip butts the hinge leaf).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
-3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×20 + washer into the tapped plate).
-4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 20 hex screws on both).
+3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + washer into the tapped plate).
+4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 16 hex screws on both).
 5. Thread an M8 eye bolt (4843T13) into each front-corner M8 tee-nut; its 18 mm thread finishes flush with the ply underside.
 6. Fit an M8 eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.

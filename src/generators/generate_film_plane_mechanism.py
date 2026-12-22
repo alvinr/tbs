@@ -30,7 +30,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
-from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
+from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_LEG, FP_BRAKE_SEAT_TAP_EDGE, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
 from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
 from tbs_constants import FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
 from tbs_constants import RWK_UPSTAND_T, RWK_LOCK_SIDE_L, RWK_LOCK_CLR_D, RWK_LOCK_YD_PLATE, RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH  # noqa: E402
@@ -1231,7 +1231,8 @@ def section_aa(ax, top=False):
         # ── TOGGLE RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
         #    angle off the plate's outboard face, ledge FP_RAIL_BRAKE_LEDGE_H over the top flange; the lengthened M4 spindle's
         #    neoprene tip presses DOWN on the flange while the Ø32 load rollers on the bottom flange react it. ──
-        ax.add_patch(Polygon([(50, pt), (18, pt), (18, pt - 3), (47, pt - 3), (47, 73), (50, 73)], closed=True,
+        _le = 50 - FP_BRAKE_SEAT_LEG                                       # ledge outboard edge (1½in leg uncut)
+        ax.add_patch(Polygon([(50, pt), (_le, pt), (_le, pt - 3), (47, pt - 3), (47, 73), (50, 73)], closed=True,
                              fc=C_STEEL, ec=OUT, lw=0.6, zorder=8))         # seat angle (ONE bent piece)
         _rect(ax, 18, pt, 24, 1.5, C_CLAMP, z=9)                            # clamp base
         for bx in (22.5, 36):
@@ -2742,7 +2743,7 @@ def sheet_f3():
     gx = xe + 30                                                # C2 origin (leg face, Yd across)
     tb_w, tb_l = FP_CLAMP_BASE_W, FP_CLAMP_BASE_L               # 5128A63 base (datasheet)
     t3, h3 = FP_BRAKE_SEAT_T, FP_RAIL_BRAKE_LEDGE_H + FP_BRAKE_SEAT_DROP
-    l3 = FP_TR_BRAKE_STUD_X + tb_w / 2                          # toggle ledge: plate face → the base's outboard edge
+    l3 = FP_BRAKE_SEAT_LEG                                      # toggle ledge: the angle's 1½in leg, uncut
     L3 = tb_l + 4                                               # seat length along Yd (base + 2mm each end)
     hx = gx + W2 + 16                                           # C3 origin
     kx = hx + l3 + 14                                           # C3 leg face origin
@@ -2788,7 +2789,7 @@ def sheet_f3():
     for x_ in sc3:
         draw_circle(axC, x_, zs, FP_BRAKE_SEAT_SCREW_HOLE_D / 2, lw=0.9, color=OUT, zorder=5)
         draw_circle(axC, x_, zs, FP_BRAKE_SEAT_SCREW_CSK_D / 2, lw=0.5, color=OUT, zorder=5)
-    draw_dim_h(axC, hx, hx + l3, z0 + h3, fmt_mm(l3), fs=4.6, font=FONT)
+    draw_dim_h(axC, hx, hx + l3, z0 + h3, fmt_stock(l3), fs=4.6, font=FONT)
     draw_dim_v(axC, hx, z0, z0 + h3, fmt_mm(h3), fs=4.6, font=FONT)
     draw_dim_h(axC, kx, kx + L3, z0 + h3, fmt_mm(L3), fs=4.6, font=FONT)
     draw_dim_h(axC, kx, sc3[0], z0, fmt_mm(FP_BRAKE_SEAT_SCREW_END), fs=4.6, font=FONT, above=False)
@@ -2797,7 +2798,7 @@ def sheet_f3():
         xt = hx + FP_TR_BRAKE_STUD_X + s_ * FP_CLAMP_HOLE_DX / 2
         for e in (-2, 2):
             axC.plot([xt + e] * 2, [z0 + h3 - t3, z0 + h3], color=OUT, lw=0.5, ls=(0, (2, 1.5)), zorder=5)
-    leader(axC, hx + l3 / 2, z0 + h3 - t3 / 2, hx + l3 / 2, z0 - 14, f"1½ × 1½ × {fmt_in(FP_BRAKE_SEAT_T)} 304 angle (8993K151), legs trimmed;\nledge tapped 2× M4 THRU from the 5128A63 base (M4×{FP_CLAMP_SCREW_L} hex, no nuts)", ha="center", fs=4.6, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, hx + l3 / 2, z0 + h3 - t3 / 2, hx + l3 / 2, z0 - 14, f"1½ × 1½ × {fmt_in(FP_BRAKE_SEAT_T)} 304 angle (8993K151), leg face trimmed, ledge uncut;\nledge tapped 2× M4 THRU from the 5128A63 base (M4×{FP_CLAMP_SCREW_L} hex, no nuts), {fmt_mm(FP_BRAKE_SEAT_TAP_EDGE)} to edge", ha="center", fs=4.6, color=OUT, font=FONT, bbox=LBL_BG)
     axC.text(hx, z_lt + 14, "C3 — BL/BR TOGGLE SEAT (end + leg face)", fontsize=6.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── C4 — TR disc-spring stack: load vs deflection, the stop's working point ──

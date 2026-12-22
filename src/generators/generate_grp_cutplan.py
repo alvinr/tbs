@@ -23,12 +23,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "models"))
 import generate_walkway_model as wm                      # noqa: E402
 from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_SPACING  # noqa: E402
-from tbs_drawing import fmt_num  # noqa: E402
+from tbs_constants import GRP_MESH_P, GRP_BAR_W, GRP_EDGE_CLR, WALKWAY_NEAR_WIDE_EAR, grp_strip_holds_two_bars  # noqa: E402
+from tbs_drawing import fmt_num, fmt_stock, draw_dim_h  # noqa: E402
 
 IN = 25.4
 PANEL_L, PANEL_W = 120 * IN, 36 * IN                     # 3048 × 914.4 mm molded-FRP panel
 GAP = 6                                                  # saw kerf + edge allowance between pieces (mm)
 
+MARK_DY, REG_DIM_DY = 22, 70                             # ▼ ear-edge marks + the registration dim, above the piece (mm)
 C_KEEP = "#FFFFFF"                                       # monochrome fab drawing: white pieces, black edges
 
 
@@ -112,6 +114,31 @@ def _rot180(pts):
     return [(w - x, h - y) for x, y in pts]
 
 
+# Pieces whose narrow cut features must land on the bar grid: label -> strips (x0, x1) in the piece's own outline frame
+# that must each hold two whole bars (tbs_constants.grp_strip_holds_two_bars). The widened near piece's two ears.
+REGISTERED = {"Near — fixed, widened": None}
+
+
+def _strips(label, shape):
+    if label not in REGISTERED:
+        return []
+    L = max(p[0] for p in shape)
+    return [(0.0, WALKWAY_NEAR_WIDE_EAR), (L - WALKWAY_NEAR_WIDE_EAR, L)]
+
+
+def _registered_x(label, shape, x):
+    """Smallest panel x ≥ `x` that puts every registered strip of the piece on the bar grid (bar centers at
+    GRP_BAR_W/2 + k·GRP_MESH_P from the panel edge — the edge bar's outer face is the datum)."""
+    strips = _strips(label, shape)
+    if not strips:
+        return x
+    for i in range(int(GRP_MESH_P * 20) + 1):
+        ox = x + i / 20
+        if all(grp_strip_holds_two_bars(ox + a, ox + b) for a, b in strips):
+            return round(ox, 2)
+    raise SystemExit(f"cut plan: no bar-grid placement for {label}")
+
+
 def nest(items):
     """Bottom-left nesting on the real outlines (raster at R mm): each piece, largest first, tries both
     orientations at every corner of what is already placed, so pieces tuck in beside the L-tabs.
@@ -130,14 +157,17 @@ def nest(items):
                 pan = [np.zeros((rows, cols), bool), [], {(0, 0)}]
                 panels.append(pan)
             occ, placed, corners = pan
-            for cx, cy in sorted(corners, key=lambda c: (c[1], c[0])):
+            for cx0, cy in sorted(corners, key=lambda c: (c[1], c[0])):
                 for shape in (pts, _rot180(pts)):
                     m, md = _mask(shape)
                     ny, nx = m.shape
+                    ox = _registered_x(label, shape, cx0 * R)
+                    cx = int(-(-ox // R))                # first raster column at/after the registered x
+                    ox = ox if label in REGISTERED else cx * R
                     if cy + ny > rows or cx + nx > cols or (occ[cy:cy + ny, cx:cx + nx] & md).any():
                         continue
                     occ[cy:cy + ny, cx:cx + nx] |= m
-                    placed.append((label, shape, cx * R, cy * R))
+                    placed.append((label, shape, ox, cy * R))
                     xs = {cx + int(round(x / R)) + 1 for x, _ in shape} | {cx, 0}
                     ys = {cy + int(round(y / R)) + 1 for _, y in shape} | {cy, 0}
                     corners |= {(x, y) for x in xs for y in ys}
@@ -155,6 +185,10 @@ def nest(items):
 def draw_panel(ax, placed, title, start):
     """Draw one panel; pieces get number tags (keyed beside the panel) starting at `start`."""
     ax.add_patch(Rectangle((0, 0), PANEL_L, PANEL_W, facecolor="white", edgecolor="#9A9A9A", hatch="///", linewidth=0, zorder=0))
+    c = GRP_BAR_W / 2
+    while c < PANEL_L:                                   # bar centerlines (X); the Y bars don't register anything
+        ax.plot([c, c], [0, PANEL_W], color="#B4B4B4", lw=0.4, zorder=1)
+        c += GRP_MESH_P
     key = []
     for n, (label, pts, ox, oy) in enumerate(placed, start):
         poly = [(x + ox, y + oy) for x, y in pts]
@@ -164,6 +198,11 @@ def draw_panel(ax, placed, title, start):
         ax.text(min(xs) + w / 2, min(ys) + min(h, 290) / 2 + (h - min(h, 290)) * (oy > 0), str(n),
                 ha="center", va="center", fontsize=9, fontweight="bold", color=C_OUT, zorder=4,
                 bbox=dict(boxstyle="circle,pad=0.25", facecolor="white", edgecolor=C_OUT, linewidth=0.8))
+        for a, b in _strips(label, pts):                 # registered ear edges: ▲ + the mark-out dimension from the datum
+            for xe in (ox + a, ox + b):
+                ax.plot([xe], [max(ys) + MARK_DY], marker="v", ms=5, color=C_OUT, zorder=6)
+        if _strips(label, pts):
+            draw_dim_h(ax, 0, ox, max(ys) + REG_DIM_DY, f"{fmt_num(ox)}mm — piece {n} from the datum", fs=5.5)
         if "seam" in label:
             sx = max(xs) if "(A" in label else min(xs)
             ax.plot([sx, sx], [min(ys), max(ys)], color=C_OUT, lw=2.4, ls=(0, (6, 3)), zorder=3)
@@ -186,11 +225,15 @@ def main():
         n = draw_panel(ax, placed, f'PANEL {chr(65 + i)}  —  36" × 120" ({fmt_num(PANEL_W)} × {fmt_num(PANEL_L)} mm)', n)
     fig.suptitle(f"TBS-001  ·  GRP Walkway Grating Cut Plan  ·  {len(panels)}× 36\"×120\" molded-FRP panels  ·  GRIT FACE UP",
                  fontsize=11, fontweight="bold", y=0.995)
+    fig.text(0.5, 0.030, f"MESH REGISTRATION — datum: the outer face of each panel's LEFT edge bar; bar centers every {fmt_stock(GRP_MESH_P)} "
+             f"(bar {fmt_stock(GRP_BAR_W)} — check both on the delivered panel). Place the widened near piece at the dimension shown so "
+             f"each ▼ ear edge falls at least {fmt_num(GRP_EDGE_CLR)}mm outside a bar face: each {fmt_num(WALKWAY_NEAR_WIDE_EAR)}mm ear then holds two whole bars. "
+             "If the delivered bars differ, slide the piece to keep that rule before marking out.", ha="center", fontsize=6.5, color=C_OUT)
     fig.text(0.5, 0.008, "ALL PIECES DRAWN GRIT FACE UP (the walking face, seen from above) — mark out and cut with the grit face up; a flipped piece is a mirror-image part · "
              "piece outlines come from the walkway 3D model · white = cut piece (tabs, ears + notches integral) · "
              "hatched = offcut · heavy dashed line = seam, on a wall bracket within the 10 ft panel length · "
              "riser holes + ribbon slots are field-cut at fit-up", ha="center", fontsize=6.5, color="#505050")
-    fig.tight_layout(rect=(0, 0.02, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.045, 1, 0.97))
     out = os.path.join(DIAGRAMS_DIR, "grp-cutplan.png")
     fig.savefig(out, dpi=DIAGRAM_DPI, facecolor="white", bbox_inches="tight")
     print("wrote", out, "—", len(panels), "panels")

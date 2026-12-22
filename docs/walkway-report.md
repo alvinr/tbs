@@ -148,9 +148,9 @@ butt at the two transition brackets (the door-end band ahead of them is a separa
 300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm and butt on its centerline. A 40×500×5mm flat
 bearing plate is welded centered on the arm top at each transition, and that arm is set down 5mm
 so the plate top sits at the deck seat level of the other arms; each panel end bears on half of it. The narrow panel occupies the
-inner 300mm of the arm. Beyond it, the wide panel's outer 200mm band runs <!-- BEGIN fact:walkway_near_wide_ear_mm -->38.1<!-- END fact:walkway_near_wide_ear_mm -->mm past the joint, half the 3in arm width, as an
-ear that covers the rest of the arm; the ear is notched <!-- BEGIN fact:walkway_near_wide_ear_mm -->38.1<!-- END fact:walkway_near_wide_ear_mm --> × 300mm round the narrow panel's end. Stainless hold-down clips retain each panel
-independently on either side of the transition, the wide panel's outer pair on its ears.
+inner 300mm of the arm. Beyond it, the wide panel's outer 200mm band runs <!-- BEGIN fact:walkway_near_wide_ear_mm -->61.75<!-- END fact:walkway_near_wide_ear_mm -->mm past the joint, as an
+ear that covers the rest of the arm and runs on past it, so it holds two whole bars of the 1½in-mesh grating (a one-cell ear could be cut into a sliver); the cut plan places the piece on the bar grid so both ears do; the ear is notched <!-- BEGIN fact:walkway_near_wide_ear_mm -->61.75<!-- END fact:walkway_near_wide_ear_mm --> × 300mm round the narrow panel's end. Stainless hold-down clips retain each panel
+independently on either side of the transition, the wide panel's outer pair on the arm under its ears.
 
 ![TBS-001 Walkway — Sheet 8: Width Transition Detail](assets/walkway-sheet8.png)
 

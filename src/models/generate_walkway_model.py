@@ -745,7 +745,7 @@ def near_fixed_deck_panels(x0):
     """[(suffix, outline (x, yd))] — the fixed near deck as THREE grate panels butted on the two transition brackets
     (X WALKWAY_NEAR_WIDE_X_L / _R): standard 300mm left, the 500mm widened EP/battery section, standard right. Each
     butt joint bears on a transition plate welded on that bracket's arm. The widened panel's outer band carries an
-    EAR past each joint (WALKWAY_NEAR_WIDE_EAR, half the transition arm) so the arm beyond the narrow panels' depth
+    EAR past each joint (WALKWAY_NEAR_WIDE_EAR, over the transition arm, wide enough for two whole grating bars) so the arm beyond the narrow panels' depth
     is covered; it is notched round the narrow panels' ends. pts[0]/pts[1] are the wall-side corners (the riser-hole
     filter reads them). Shared by the 3D and the GRP cut plan."""
     xr = WALKWAY_RIGHT_X

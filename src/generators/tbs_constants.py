@@ -2976,9 +2976,42 @@ WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left 
 WALKWAY_NEAR_WIDE_X_R = _CANT0 + 5 * CONTAINER_RIB_SPACING      # 3093 — right transition bracket
 WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it)
 WALKWAY_TRANSITION_PLATE_T = 5      # its thickness — the transition arm is set down by this so the deck stays level
-# The widened piece's outer band (Yd past the standard depth) runs half a transition-arm width past each joint, so it
-# covers the arm the narrow piece leaves bare; it is notched EAR × WALKWAY_W where it butts the narrow piece.
-WALKWAY_NEAR_WIDE_EAR = WALKWAY_BRACKET_ARM_W_WIDE / 2   # 38.1
+# Molded GRP grating mesh (walkway-grp-panel: 1in deep, 1-1/2in square mesh). A narrow cut feature must hold two WHOLE
+# bars (a hold-down clip's crown bears on two), each cut GRP_EDGE_CLR outside a bar face; the cut plan registers the
+# pieces on the bar grid (datum: the panel's edge bars). Bar width from a distributor listing — check it on the panel.
+GRP_MESH_P   = 1.5 * 25.4    # 38.1 — bar pitch, both ways
+GRP_BAR_W    = 0.25 * 25.4   # 6.35 — bar top width (Zoro listing for 1in × 1-1/2in molded grating; verify)
+GRP_EDGE_CLR = 1.0           # cut at least this far outside a bar face
+
+
+def grp_strip_holds_two_bars(lo, hi, phase=GRP_BAR_W / 2):
+    """Does the cut strip lo..hi (mm, along one mesh axis) hold two adjacent WHOLE bars, each with GRP_EDGE_CLR to the
+    cut? Bar centers sit at phase + k·GRP_MESH_P (phase measured from the panel's edge-bar datum)."""
+    k0 = math.ceil((lo + GRP_EDGE_CLR + GRP_BAR_W / 2 - phase) / GRP_MESH_P)
+    c = phase + k0 * GRP_MESH_P
+    return c - GRP_BAR_W / 2 - GRP_EDGE_CLR >= lo - 1e-9 and c + GRP_MESH_P + GRP_BAR_W / 2 + GRP_EDGE_CLR <= hi + 1e-9
+
+
+def _near_ear():
+    """Smallest ear (0.05mm steps) that covers half the transition arm and lets ONE placement of the widened piece give
+    BOTH ears two whole bars — the joints are 1828mm apart, not a whole number of cells, so a one-cell ear only
+    registers at one end. Returns (ear, x offset of the piece's ear edge from a bar-grid datum)."""
+    span = WALKWAY_NEAR_WIDE_X_R - WALKWAY_NEAR_WIDE_X_L
+    e = max(WALKWAY_BRACKET_ARM_W_WIDE / 2, GRP_MESH_P + GRP_BAR_W + 2 * GRP_EDGE_CLR)
+    while True:
+        L = span + 2 * e
+        for i in range(int(GRP_MESH_P * 20)):
+            o = i / 20
+            if grp_strip_holds_two_bars(o, o + e) and grp_strip_holds_two_bars(o + L - e, o + L):
+                return round(e, 2), o
+        e += 0.05
+
+
+# The widened piece's outer band (Yd past the standard depth) runs past each joint over the transition arm the narrow
+# piece leaves bare — an EAR wide enough to hold two whole grating bars (see _near_ear) — and is notched
+# EAR × WALKWAY_W where it butts the narrow piece. Its hold-down clips stay over the arm, not at the ear tip.
+WALKWAY_NEAR_WIDE_EAR, WALKWAY_NEAR_WIDE_EAR_PHASE = _near_ear()   # 61.75 · 37.05
+assert WALKWAY_NEAR_WIDE_EAR >= WALKWAY_BRACKET_ARM_W_WIDE / 2
 WALKWAY_WIDE_BRACKET_T = 10             # widened bracket plate thickness (mm) — heavier than std 8mm
 WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (mm) — taller for 4-bolt pattern
 # Every grate WALL edge stands off the wall by the widest wall plate (widened bracket / combined corner plate) so it

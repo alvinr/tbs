@@ -966,7 +966,7 @@ def sheet2():
             **FONT, zorder=15, style="italic")
 
     # ── Notes ────────────────────────────────────────────────────────────────
-    notes_x = (WALKWAY_W + 40)
+    notes_x = (WALKWAY_W + 60)
     notes_top = (Z_HI - 10)
     notes = [
         "CONSTRUCTION NOTES:",
@@ -985,7 +985,7 @@ def sheet2():
         "11. Finish: wire-brush, then Rust-Oleum Stops Rust primer + enamel on all walkway steel after welding (as the IBC frame).",
         "12. Seal every exterior wall-bolt hole + head with polyurethane sealant.",
     ]
-    draw_notes(ax, notes, notes_x, notes_top, spacing=(6), fs=7, width=(150), font=FONT)
+    draw_notes(ax, notes, notes_x, notes_top, spacing=(5), fs=6, width=(130), font=FONT)
 
     # ── Title block ───────────────────────────────────────────────────────────
     title_block(ax, "SHEET 2 OF 11",

@@ -2738,11 +2738,11 @@ def sheet11():
         crest_c = CONTAINER_CORR_PITCH / 2
         for sx_ in (-1, 1):
             ax.add_patch(Rectangle((sx_ * crest_c - CONTAINER_CORR_CREST / 2, 0), CONTAINER_CORR_CREST, vert,
-                                   fc="#EFE6D8", ec="none", zorder=1))
+                                   fc="#F0F0F0", ec="none", zorder=1))
             for zz in (0, vert):
                 ax.plot([sx_ * crest_c - WALKWAY_WW4_STITCH_L / 2, sx_ * crest_c + WALKWAY_WW4_STITCH_L / 2], [zz, zz],
                         color=C_OUT, lw=3.2, solid_capstyle="butt", zorder=7)
-        ax.add_patch(Rectangle((-pe2, 0), ext_w, vert, fc="none", ec=C_REINF, lw=1.3, ls="-.", zorder=2))
+        ax.add_patch(Rectangle((-pe2, 0), ext_w, vert, fc="none", ec=C_OUT, lw=1.3, ls="-.", zorder=2))
         ax.text(-crest_c, vert / 2, "OUTER CREST", rotation=90, ha="center", va="center", fontsize=5, color=C_DIM, **FONT, zorder=3)
         draw_dim_h(ax, crest_c - CONTAINER_CORR_CREST / 2, crest_c + CONTAINER_CORR_CREST / 2, vert + 8,
                    f"{fmt_mm(CONTAINER_CORR_CREST)} CREST", fs=5.5, above=True, font=FONT)
@@ -2948,7 +2948,7 @@ def sheet11():
            f"WF3 · M12×{M12_BOLT_L} +\nwashers, split lock\n+ nut; crush sleeve\nas Sheet 2",
            color=C_DIM, fs=5.5, ha="right", va="bottom", arrow_style="-|>", font=FONT)
     leader(axC, RWK_CLEAT_T, shelf_z0, RWK_CLEAT_T + 26, shelf_z0 - 30,
-           f"WW8 · {_WW['WW8']}\n(shelf → back-plate)", color="#CC4400", fs=5.5, ha="left", va="center",
+           f"WW8 · {_WW['WW8']}\n(shelf → back-plate)", color=C_OUT, fs=5.5, ha="left", va="center",
            arrow_style="-|>", font=FONT)
     draw_dim_v(axC, ext_y - 34, RWK_CLEAT_Z0, RWK_CLEAT_Z1, f"{fmt_mm(RWK_CLEAT_Z1 - RWK_CLEAT_Z0)}",
                fs=6, right=False, font=FONT)

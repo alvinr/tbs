@@ -37,6 +37,14 @@ bought or steel is cut.
   structure is cut to the **as-built** space, not the nominal model.
 - **Work from the walls inward, optics last.** Structure and services are installed while the
   tray zone is open; the film plane / pinhole / light trap go in last to stay clean and true.
+- **Seal every exterior wall penetration.** Each through-bolt in the container skin — the IBC frame's wall
+  hangers and end-wall D-ring plates (1.1), the film-plane far-left flanges and the transport-stay anchors (1.9),
+  the cantilever wall plates (3.2, 3.3) and the film-plane wall-seat saddles (3.8) — gets a Sikaflex-1a bead round
+  the hole on the exterior skin before the outside plate goes on. After torquing, wipe Sikaflex primer (McMaster
+  7442A31) on the zinc-plated head and washer, let it flash off, then run a second bead round them. Prime the
+  galvanized cooler-inlet duct stub the same way before its bead. The painted skin takes the bead unprimed: Sika's
+  polyurethane needs primer on galvanized steel, aluminum, stainless and plastic ([McMaster-Carr: polyurethane
+  sealants](https://www.mcmaster.com/products/polyurethane/sealants-2~/)).
 - **No trapped work.** Each step leaves access for the next (e.g. plumb before the walkway
   caps the corridor). Dependency conflicts surface in the §9 click-through, not on site.
 
@@ -48,7 +56,7 @@ bought or steel is cut.
 
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
-| 1.1 | Install the **IBC frame posts** (upright skeleton + **bottom ring** + feet, on the IBC-frame floor sub-plate) + **plumbing-panel backing** (the spine P-clips go on with their pipes in 1.4) | — | ☐ |
+| 1.1 | Install the **IBC frame posts** (upright skeleton + **bottom ring** + feet, on the IBC-frame floor sub-plate) + **plumbing-panel backing** (the spine P-clips go on with their pipes in 1.4) — *prime + seal the wall bolts (§3)* | — | ☐ |
 | 1.2 | Install **IBC-3** (Brown, near column bottom) and plumb its **top cap out to the corridor face** while it is still open above: the **draw dip tube + 2in × ½in bushing** and the **recycle cap inflow**, each with its flex jumper, run under where the upper pallet will sit and out to the corridor; plus the **citric-acid dosing plug** — *these runs can't go in once Blue IBC-1 is stacked* | 1.1 | ☐ |
 | 1.3 | Stack **Blue IBC-1** on IBC-3 and plumb its **top cap out to the corridor face**: the **draw dip tube** and the **X1 fill inflow**, each with its 2in × ½in bushing and flex jumper | 1.2 | ☐ |
 | 1.4 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*; they join each tote's runs (1.2, 1.3, 1.6, 1.7) at the corridor face) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + the in-frame end of the **DV-02 waste** line (through the rear panel, **CV-3**, up into the IBC-4 merge tee's bottom port) + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*); each run's P-clips go on as it is laid | 1.3 | ☐ |
@@ -56,7 +64,7 @@ bought or steel is cut.
 | 1.6 | Install **IBC-4** (Waste, far column bottom) and plumb its **top cap out to the corridor face**: the **draw dip tube** and the **waste-merge cap inflow**, each with its 2in × ½in bushing and flex jumper — *these runs can't go in once Blue IBC-2 is stacked* | 1.5 | ☐ |
 | 1.7 | Stack **Blue IBC-2** on IBC-4 and plumb its **top cap out to the corridor face** (the **draw dip tube** and the **X1 fill inflow**, each with its bushing and flex jumper), then fit the **frame top ring + retaining bars** to trap all four totes | 1.6 | ☐ |
 | 1.8 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.7 | ☐ |
-| 1.9 | Bolt the two **film-plane far-left flanges** (TL, BL) to the far wall first: once the pivot post stands, it blocks their bolts ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport), Sheet E8). Then install the **hinge panel** (light-trap door — *excluding* the light-trap drum). Shop-assemble the pivot post, thrust bearing, hub and leaf frame as **one unit** (the hub can't be threaded onto the post in the container), and bring it in on the engine crane or gantry **before** the door frame: foot first, top leaning out about 10°, because the leaf top stands 8mm higher than the doorway. Stand it up about 300mm inside, slide it back onto the 1.8 sub-plate, plumb the post and bolt its floor plate. Then bolt the **roof bracket** to the post top, mark the container's top side rail through it, take it off, drill and set the 3 rivet nuts, and refit it on its shims ([Hinged Panel §5.5](hinged-panel-report.md#55-pivot-post-assembly), Sheet 18 Detail F). Fit the **fixed door frame** last, from outside, with the leaf swung in: tip its top in under the container's door header, walk the foot onto the sill and draw the header plate back against the header's inside face. Set 8 rivet nuts in the header and bolt the plate up; drive the 6 threshold screws into the door sill; bolt both fixed boxes to the stiles and fit the tie bolt; then find a corrugation flat behind each of the fixed left box's two wall tabs, drill through the side wall and fit the M12s with their sleeves and outside plates. Seal round the frame. Its size comes from the **measured doorway** ([Container Report §9](container-report.md#9-sourcing-containers-where-to-buy)); the cargo doors' inner face is not flat (lock rods, cam keepers, hinges, seals stand proud), so keep the seal face flat and plumb and confirm the frame clears the closed leaves by 10mm ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame), Sheet 19) | 1.3, 1.8 | ☐ |
+| 1.9 | Bolt the two **film-plane far-left flanges** (TL, BL) to the far wall first: once the pivot post stands, it blocks their bolts ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport), Sheet E8). Then install the **hinge panel** (light-trap door — *excluding* the light-trap drum). Shop-assemble the pivot post, thrust bearing, hub and leaf frame as **one unit** (the hub can't be threaded onto the post in the container), and bring it in on the engine crane or gantry **before** the door frame: foot first, top leaning out about 10°, because the leaf top stands 8mm higher than the doorway. Stand it up about 300mm inside, slide it back onto the 1.8 sub-plate, plumb the post and bolt its floor plate. Then bolt the **roof bracket** to the post top, mark the container's top side rail through it, take it off, drill and set the 3 rivet nuts, and refit it on its shims ([Hinged Panel §5.5](hinged-panel-report.md#55-pivot-post-assembly), Sheet 18 Detail F). Fit the **fixed door frame** last, from outside, with the leaf swung in: tip its top in under the container's door header, walk the foot onto the sill and draw the header plate back against the header's inside face. Set 8 rivet nuts in the header and bolt the plate up; drive the 6 threshold screws into the door sill; bolt both fixed boxes to the stiles and fit the tie bolt; then find a corrugation flat behind each of the fixed left box's two wall tabs, drill through the side wall and fit the M12s with their sleeves and outside plates. Seal round the frame. Its size comes from the **measured doorway** ([Container Report §9](container-report.md#9-sourcing-containers-where-to-buy)); the cargo doors' inner face is not flat (lock rods, cam keepers, hinges, seals stand proud), so keep the seal face flat and plumb and confirm the frame clears the closed leaves by 10mm ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame), Sheet 19) — *prime + seal the wall bolts (§3)* | 1.3, 1.8 | ☐ |
 
 **Exit gate:** frame square, totes restrained, IBC plumbing pressure-checked, left sub-plate fixed.
 
@@ -83,13 +91,13 @@ plumbing, the film-plane support, and the walkway.
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
 | 3.1 | Install the **pinhole-wall ply backing** (mounts the filter skid) | Phase 2 | ☐ |
-| 3.2 | Install **cantilevers on the far + right walls** | Phase 2 | ☐ |
-| 3.3 | Install **cantilevers on the near wall** | 3.2 | ☐ |
+| 3.2 | Install **cantilevers on the far + right walls** — *prime + seal the wall bolts (§3)* | Phase 2 | ☐ |
+| 3.3 | Install **cantilevers on the near wall** — *prime + seal the wall bolts (§3)* | 3.2 | ☐ |
 | 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste out to its 1.4 in-frame end, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.4) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
 | 3.5 | **Extend plumbing** to the pinhole-wall panel | 3.4 | ☐ |
 | 3.6 | Install the **processing tray** | 3.2 | ☐ |
 | 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.8 sub-plate) | 1.8, 3.4 | ☐ |
-| 3.8 | Install the **film-plane beams** (the left stubs screw to the far-left flanges fitted in 1.9) + **combined corner plates** (FP ↔ right-walkway) | 1.9, 3.2 | ☐ |
+| 3.8 | Install the **film-plane beams** (the left stubs screw to the far-left flanges fitted in 1.9) + **combined corner plates** (FP ↔ right-walkway) — *prime + seal the wall bolts (§3)* | 1.9, 3.2 | ☐ |
 | 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.7, 3.8 | ☐ |
 
 **Exit gate:** walkway decked, tray sealed, perimeter proof-loaded.

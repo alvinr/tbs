@@ -1689,33 +1689,58 @@ def right_flanged(ax):
 
 
 def muslin_magnet_layout():
-    """Perimeter magnet layout for the OPERATING MANUAL — where each muslin magnet goes (all four edges
-    at MAG_SPACING). An assembly step, so it lives in the manual, not on the design sheet."""
-    from tbs_constants import MAG_SPACING, MAG_N_TOTAL, MAG_N_LONG, MAG_N_SHORT
+    """Perimeter magnet layout for the OPERATING MANUAL §2.2 — every muslin magnet at its true position (to scale,
+    mm), with the four placing steps numbered as in the checklist. An assembly step, so it lives in the manual, not on
+    the design sheet (the fabrication view is Sheet E9)."""
+    from tbs_constants import MAG_SPACING, MAG_N_TOTAL, MAG_N_LONG, MAG_N_SHORT, MAG_D, MAG_INSET, MUSLIN_CUT_W, MUSLIN_CUT_H
     C_MAG = "#B03A2E"
-    fig = plt.figure(figsize=(11, 6)); fig.patch.set_facecolor(BG)
-    ax_c = fig.add_axes([0.04, 0.10, 0.92, 0.74])
+    W, H = MUSLIN_CUT_W, MUSLIN_CUT_H
+    fig = plt.figure(figsize=(13, 7.4)); fig.patch.set_facecolor(BG)
+    ax_c = fig.add_axes([0.03, 0.08, 0.94, 0.80])
     ax_c.set_facecolor(BG); ax_c.axis("off"); ax_c.set_aspect("equal")
-    W, Hh = 120.0, 56.0
-    ax_c.set_xlim(-16, W + 16); ax_c.set_ylim(-22, Hh + 22)
-    ax_c.add_patch(Rectangle((0, 0), W, Hh, fc="#EEF2F6", ec=ANNO, lw=1.4, zorder=3))
-    ax_c.text(W / 2, Hh / 2, "MUSLIN on the ACM\n(receptive strip under all four edges)", ha="center", va="center",
-              fontsize=7, color=DIM, **FONT, zorder=4)
+    m = 0.10 * W
+    ax_c.set_xlim(-m, W + m); ax_c.set_ylim(-0.30 * H, H + 0.28 * H)
+    ax_c.add_patch(Rectangle((0, 0), W, H, fc="#EEF2F6", ec=ANNO, lw=1.4, zorder=3))
+    ax_c.text(W / 2, H / 2, "MUSLIN on the ACM\n(receptive strip under all four edges)", ha="center", va="center",
+              fontsize=8, color=DIM, **FONT, zorder=4)
+    # long edges: MAG_N_LONG at MAG_SPACING, centered; sides: MAG_N_SHORT between the corner magnets, centered
+    span_l = (MAG_N_LONG - 1) * MAG_SPACING
+    xs = [(W - span_l) / 2 + i * MAG_SPACING for i in range(MAG_N_LONG)]
+    span_s = (MAG_N_SHORT - 1) * MAG_SPACING
+    zs = [(H - span_s) / 2 + i * MAG_SPACING for i in range(MAG_N_SHORT)]
+    y_top, y_bot, x_l, x_r = H - MAG_INSET, MAG_INSET, MAG_INSET, W - MAG_INSET
+    for x in xs:
+        for y in (y_top, y_bot):
+            ax_c.add_patch(Circle((x, y), MAG_D / 2, fc=C_MAG, ec=ANNO, lw=0.4, zorder=6))
+    for z in zs:
+        for x in (x_l, x_r):
+            ax_c.add_patch(Circle((x, z), MAG_D / 2, fc=C_MAG, ec=ANNO, lw=0.4, zorder=6))
+    # step badges, in checklist order (Operating Manual 2.2.5 – 2.2.8)
+    r_b = 0.022 * W
 
-    def _mags(x0, y0, x1, y1, n, ends=True):
-        rng = range(n) if ends else range(1, n - 1)
-        for i in rng:
-            t = i / (n - 1)
-            ax_c.add_patch(Circle((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t), 1.4, fc=C_MAG, ec=ANNO, lw=0.5, zorder=6))
+    def badge(cx, cy, n, text, ha):
+        ax_c.add_patch(Circle((cx, cy), r_b, fc="white", ec=ANNO, lw=1.4, zorder=8))
+        ax_c.text(cx, cy, str(n), ha="center", va="center", fontsize=11, fontweight="bold", color=ANNO, **FONT, zorder=9)
+        if ha == "below":
+            ax_c.text(cx, cy - r_b * 1.5, text, ha="center", va="top", fontsize=8, color=ANNO, **FONT, zorder=9)
+        else:
+            ax_c.text(cx + r_b * 1.6, cy, text, ha="left", va="center", fontsize=8, color=ANNO, **FONT, zorder=9)
 
-    nL, nS = min(MAG_N_LONG, 17), min(MAG_N_SHORT + 2, 9)
-    _mags(0, Hh, W, Hh, nL); _mags(0, 0, W, 0, nL)
-    _mags(0, 0, 0, Hh, nS, ends=False); _mags(W, 0, W, Hh, nS, ends=False)
-    ax_c.text(W / 2, Hh + 12,
-              f"MUSLIN MAGNET LAYOUT — ALL FOUR EDGES AT {MAG_SPACING}mm ({MAG_N_TOTAL} MAGNETS: "
-              f"{MAG_N_LONG} TOP + {MAG_N_LONG} BOTTOM + {MAG_N_SHORT} EACH SIDE)",
-              ha="center", va="center", fontsize=8, color=ANNO, fontweight="bold", **FONT)
-    ax_c.text(W / 2, -12, "Order: top edge (from the center out) → sides → bottom. Schematic — not every magnet drawn.",
+    gap = 0.12 * H
+    badge(W / 2 - 0.16 * W, H + gap, 1, f"TOP — {MAG_N_LONG}, from the center out", "left")
+    for sgn in (-1, 1):                                                  # center-out arrows along the top edge
+        ax_c.annotate("", xy=(W / 2 + sgn * 0.42 * W, H + gap * 0.45), xytext=(W / 2, H + gap * 0.45),
+                      arrowprops=dict(arrowstyle="-|>", color=ANNO, lw=1.0), zorder=7)
+    badge(-m * 0.5, H / 2, 2, f"LEFT\n{MAG_N_SHORT}", "below")
+    badge(W + m * 0.5, H / 2, 3, f"RIGHT\n{MAG_N_SHORT}", "below")
+    badge(W / 2 - 0.12 * W, -gap, 4, f"BOTTOM — {MAG_N_LONG}", "left")
+    draw_dim_h(ax_c, xs[0], xs[1], -gap * 0.5, f"{MAG_SPACING}mm", fs=6, font=FONT, above=False)
+    ax_c.text(W / 2, H + 0.24 * H,
+              f"MUSLIN MAGNET LAYOUT — {MAG_N_TOTAL} MAGNETS AT {MAG_SPACING}mm: {MAG_N_LONG} TOP + {MAG_N_SHORT} LEFT + "
+              f"{MAG_N_SHORT} RIGHT + {MAG_N_LONG} BOTTOM (corners counted on the top + bottom)",
+              ha="center", va="center", fontsize=8.5, color=ANNO, fontweight="bold", **FONT)
+    ax_c.text(W / 2, -0.27 * H, f"To scale · muslin {W} × {H}mm · magnets {fmt_dia(MAG_D)}, {MAG_INSET}mm in from the muslin edge "
+              "(Sheet E9) · place in the numbered order, pulling the fabric taut outward",
               ha="center", va="center", fontsize=7, color=DIM, **FONT)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-muslin-magnet-layout.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)

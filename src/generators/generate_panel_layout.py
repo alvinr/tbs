@@ -1118,14 +1118,14 @@ def spine_view(side):
 
     # ── Rear panel (edge-on) ─────────────────────────────────────────────────
     _rect(PANX, PAN_ZB, PANX1 - PANX, PAN_ZT - PAN_ZB, C_PLYB, lw=1.3, z0=6)
-    leader(axb, PANX1, 640, 5620, 520,
+    leader(axb, PANX1, 640, 5620, 730,
            f"18mm REAR PANEL\n(edge-on)\nX={fmt_num(PANX)}–{fmt_num(PANX1)}\nZ={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}",
            color=C_OUT, fs=6, ha=_ha("left"), va="top", arrow_style="-|>", font=FB)
 
     # ── 18mm pump-mount shirt (in FRONT of the rear panel, −X) ───────────────
     _rect(SHIRTX0, SHIRT_ZB, SHIRTX1 - SHIRTX0, SHIRT_ZT - SHIRT_ZB,
           C_PLYB, lw=1.2, z0=6, alpha=0.85)
-    leader(axb, (SHIRTX0 + SHIRTX1) / 2, 560, 5620, 600,
+    leader(axb, (SHIRTX0 + SHIRTX1) / 2, 560, 5620, 540,
            f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + mounting detail live in Note 1
            color="#7A6A40", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks

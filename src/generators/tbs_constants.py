@@ -1172,7 +1172,17 @@ LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — sta
 LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — operator head → top-cap underside
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
-LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
+# Axle-beam notch: the skin extension is notched round each beam and the gap filled with the panel's 3/4in 8694K97 EPDM
+# (cut from the drum-end seal roll's 1in band), sized so the foam works mid-range (25–50% compression, aim 37.5%).
+LT_BEAM_NOTCH_SEAL_T    = 0.75 * 25.4   # 19.05 — 8694K97 free thickness (= HP_EPDM_T)
+LT_BEAM_NOTCH_SEAL_COMP = 0.375         # target compression in the notch gap
+LT_BEAM_NOTCH_SEAL_L    = 300           # ~foam per penetration (wrap + both sides), 4 penetrations
+LT_BEAM_NOTCH_DEG = math.degrees((LT_AXLE_BEAM_W + 2 * LT_BEAM_NOTCH_SEAL_T * (1 - LT_BEAM_NOTCH_SEAL_COMP)) / (2 * LT_HOUSING_R))   # 5.34 — half-angle (deg) of the skin-extension notch round each axle beam
+LT_BEAM_NOTCH_W   = round(2 * math.radians(LT_BEAM_NOTCH_DEG) * LT_HOUSING_R)     # 75 — developed notch width, cut to whole mm
+LT_BEAM_NOTCH_GAP = (LT_BEAM_NOTCH_W - LT_AXLE_BEAM_W) / 2                         # 12.1 — foam gap per side of the beam
+LT_BEAM_NOTCH_SEAL_COMP_CUT = 1 - LT_BEAM_NOTCH_GAP / LT_BEAM_NOTCH_SEAL_T          # 0.365 — compression as cut
+assert 0.25 <= LT_BEAM_NOTCH_SEAL_COMP_CUT <= 0.50, LT_BEAM_NOTCH_SEAL_COMP_CUT
+assert LT_END_SEAL_LEN + 4 * LT_BEAM_NOTCH_SEAL_L <= LT_END_SEAL_STRIPS * LT_END_SEAL_STOCK   # the notch seals come off the drum-end roll's 1in band
 # ── Drum LOCK — a retractable (rest-notch) spring plunger, McMaster 97158A120 (eng-specs drawing), screwed through
 # the BOTTOM cap drops into a receiver block welded on the bottom axle beam. It sits on the beam line (90° off the
 # opening centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the lock pose for
@@ -2704,6 +2714,7 @@ HP_FRAME_WELD       = 3      # swinging-frame fillet (mm) — ≈ the 0.120in wa
 HP_JAMB_STITCH_L, HP_JAMB_STITCH_P = 50, 200   # jamb → drum-cage back post: intermittent fillet, length @ pitch, both edges
 HP_EPDM_W           = 38.1   # perimeter EPDM seal strip width (on the door-frame landing) — McMaster 8694K97, 1-1/2in
 HP_EPDM_T           = 19.05  # perimeter EPDM strip FREE thickness — McMaster 8694K97, 3/4in
+assert abs(HP_EPDM_T - LT_BEAM_NOTCH_SEAL_T) < 1e-9   # same 8694K97 strip
 HP_EPDM_GAP         = 15     # closed (compressed) EPDM thickness = the frame face → panel exterior face gap, set by the box spacer sleeve (92871A844, 15mm)
 assert 0.15 <= 1 - HP_EPDM_GAP / HP_EPDM_T <= 0.30   # closed-cell light seal: ~15–30% compression (21% here)
 DOOR_FRAME_X0       = -(HP_EPDM_GAP + DOOR_FRAME_DEPTH)   # -40.4 — cargo-door frame exterior face; the perimeter EPDM compresses between the frame's landing face (X−HP_EPDM_GAP) and the panel exterior face (X0)
@@ -2950,8 +2961,14 @@ def ibc_endwall_ring_x(ring_yd):
 LT_STAY_RING_CORNER_R = 5      # D-ring rod-centerline radius at the two straight-leg corners (scaled from the McMaster drawing)
 LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the eye is centered on the tube by eye
 assert LT_STAY_PANEL_YD - LT_STAY_EYE_W / 2 > HP_FIXED_BOX_YD1 + 50   # the panel eye clears the fixed left box with margin
-LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)
-LT_BAY_EDGE_L_T     = 3      # bay side-wall edge L-angle thickness
+LT_BAY_EDGE_L_LEG   = 25.4   # bay side-wall mouth-edge L-angle leg — 1 × 1 × 1/8in 6061-T6 (Grainger 2EYP1, the light trap's angle)
+LT_BAY_EDGE_L_T     = 0.125 * 25.4   # 3.175 — its thickness
+LT_BAY_EDGE_RIVET_IN = LT_BAY_EDGE_L_LEG / 2   # 12.7 — HDPE → upstand rivet row from the mouth, and the post-leg row from the post's outboard face (4D both ways)
+LT_BAY_EDGE_TAIL_CLR = 8       # Ø clearance drilled through the cage post's side wall behind each HDPE → upstand rivet, so the set tail forms in it and the rivet grips the HDPE + angle only
+assert min(LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_L_LEG - LT_BAY_EDGE_RIVET_IN) >= 2 * LT_RIVET_D
+LT_RIVET_GRIP_425 = (0.188 * 25.4, 0.250 * 25.4)   # 97525A425 material-thickness range (datasheet), mm
+assert LT_RIVET_GRIP_425[0] <= BAY_WALL_T + LT_BAY_EDGE_L_T <= LT_RIVET_GRIP_425[1] + 0.01    # HDPE → upstand: 1/8 + 1/8in = 0.250in, the top of the range (as the shell → cap lap; BAY_WALL_T is 1/8in rounded)
+assert LT_RIVET_GRIP_425[0] <= LT_BAY_EDGE_L_T + LT_FRAME_T <= LT_RIVET_GRIP_425[1]          # post leg → post front wall: 6.22
 LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis
 LT_BRG_OD           = 130    # SKF 6215 drum bearing OD (Ø75 × Ø130 × 25)
 APRON_BASE_TOP      = LT_CAGE_BOT - 10          # 130 — pull-out apron fixed base top, 10mm under the swept cage bottom

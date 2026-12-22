@@ -1068,6 +1068,12 @@ lt_run_gap_mm:
 # Light-trap drum height + operator headroom — derived from DRUM_H_LT, LT_DRUM_Z_BOT and the cap
 # thicknesses. The overall height (bottom-cap underside → top-cap top) is NOT the standing clear
 # height (cap inner face → cap inner face); the headroom alias polices the operator margin.
+# Axle-beam notch seal gap — derived from the beam width, R400 and the 3/4in EPDM at its target compression.
+lt_beam_notch_gap:
+  constant: LT_BEAM_NOTCH_GAP
+  unit: mm
+  owner: hinged-panel-report.md
+
 lt_drum_height_mm:
   constant: LT_DRUM_HEIGHT
   unit: mm

@@ -43,7 +43,7 @@ from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH
     HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, HP_FIXED_BOX_T, HP_FIXED_PLY_T,
     HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_HOLE_IN, HP_PULL_HANDLE_HOLE_PITCH, HP_PULL_HANDLE_Z,
     LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, LT_FRAME_RHS, LT_AXLE_BEAM_W, LT_BRG_OD,
-    LT_TOPRING_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, LT_DRUM_BORE, LT_DRUM_T, PANEL_CORNER_T, PANEL_FAN_PLY_T,
+    LT_TOPRING_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_TAIL_CLR, LT_SIDE_SEAL_T, LT_DRUM_BORE, LT_DRUM_T, PANEL_CORNER_T, PANEL_FAN_PLY_T,
     PIVOT_POST_T, PIVOT_X, PANEL_Z_TOP, LT_CAGE_BOT, LT_BBEAM_Z1, LT_TBEAM_Z0, SWING_LOCK_DEG,
     PIVOT_PLATE_BOLT_D, PIVOT_PLATE_HOLE_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H,
     APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W,
@@ -745,7 +745,7 @@ def sheet2():
     _edge_l(_CGL - LT_A, cage_yb, _CGL - LT_A, cage_yb - LT_A)                       # near-front
     _edge_l(_CGR, cage_yb, _CGR - LEG_A, cage_yb - LT_A)                             # far-front
     _leader(ax, _CGL - LT_A, cage_yb + LEG_A / 2, 100, Y_LO + 300,
-           "EDGE L-ANGLE (Al, 2× — each side skin's MOUTH edge)\npost leg riveted to the front cage post · HDPE riveted to the upstand;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
+           f"EDGE L-ANGLE (1 × 1 × 1/8in 6061, 2× — each side skin's MOUTH edge)\npost leg riveted to the post's FRONT face · HDPE riveted to the upstand ONLY\n({fmt_stock(LT_BAY_EDGE_RIVET_IN)} from the mouth, {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} tail clearance in the post wall) — Sheet 6;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
     _leader(ax, _CGR - 25, cage_yb + 25, D_XR + 400, cage_yb + 40,
            "DRUM SUPPORT CAGE (4-wall 50×50 steel box) — WELDED\nto the frame: the center-zone jambs weld to the back\ncorner posts' outboard faces (cage + frame = one weldment)", color=C_STEEL, fs=6)
     _leader(ax, _CGL + (_CGR - _CGL) * 0.32, cage_yb + RAIL / 2, D_XL + 50, cage_yb - 120,
@@ -1566,10 +1566,9 @@ def sheet6():
     ax.set_aspect("equal"); ax.axis("off")
 
     # ── piece-drawing helpers ────────────────────────────────────────────────
-    def rivet_edge(x0, y0, w, h, edge, holes=True):
+    def rivet_edge(x0, y0, w, h, edge, holes=True, inset=24):
         """Blind-rivet lap line on one edge (bronze). holes=True draws the pattern;
         else a dashed 'typ' line. Rivet Ø drawn ~7mm (exaggerated) — true Ø is RIV_H."""
-        inset = 24
         if edge in ("L", "R"):
             xr = x0 + inset if edge == "L" else x0 + w - inset
             pts = [y0 + 70 + i * RIV_P for i in range(int((h - 140) // RIV_P) + 1)]
@@ -1638,7 +1637,10 @@ def sheet6():
     for x0, side in [(xW1, "NEAR"), (xW2, "FAR")]:
         blank(x0, yA, BAY_D, H_BAY)
         piece_title(x0, yA, BAY_D, yA + H_BAY / 2, f"BAY {side}\nYd WALL", "1/8\" HDPE · punch-out bay")
-        rivet_edge(x0, yA, BAY_D, H_BAY, "L", holes=False)
+        rivet_edge(x0, yA, BAY_D, H_BAY, "L", holes=False, inset=LT_BAY_EDGE_RIVET_IN)
+        draw_dim_h(ax, x0, x0 + LT_BAY_EDGE_RIVET_IN, yA + H_BAY + 60, f"{fmt_stock(LT_BAY_EDGE_RIVET_IN)}", fs=6.0, font=FONT)
+        ax.text(x0 + LT_BAY_EDGE_RIVET_IN + 30, yA + H_BAY - 120, "MOUTH EDGE — rivet\nto the edge-angle\nupstand only", ha="left", va="top",
+                fontsize=5.8, color="#A8763A", **FONT, zorder=8)
         draw_dim_h(ax, x0, x0 + BAY_D, yA - 70, f"{fmt_mm(BAY_D)} (bay depth)", fs=6.5, font=FONT)
         draw_dim_v(ax, x0 - 60, yA, yA + H_BAY, f"{fmt_mm(H_BAY)}", fs=6.5, font=FONT)
 
@@ -1671,7 +1673,7 @@ def sheet6():
         "2. 6 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps.",
         "3. Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
         f"4. Side walls + caps stop at the panel plane ({fmt_mm(BAY_D)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
-        f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7.",
+        f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, {fmt_stock(LT_BAY_EDGE_RIVET_IN)} in (HDPE + angle = 0.250in, 97525A425): drill {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
         "6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene.",
         "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
     ]
@@ -2204,7 +2206,7 @@ def sheet10():
     _leader(ax, cx - PW / 2 + 10, ST + PT / 2, LX - 40, 260,
            f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
-           f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
+           f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_stock(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PIVOT_ROOF_W / 2, PTOP + PIVOT_ROOF_CAP_T / 2, LX - 20, HGT - 170, f"ROOF BRACKET — cap bolted\nto the post end, ear on\n{len(PIVOT_ROOF_BOLT_DXS)}× M10 rivet nuts in the\ncontainer's top side rail\n(Sheet 18 Detail F)", color=C_OUT)
     _leader(ax, cx - PW + 14, HGT - 14, LX, HGT + 40, f"CONTAINER TOP SIDE RAIL, beyond\n(assumed {CONTAINER_TOP_RAIL} × {CONTAINER_TOP_RAIL} × {fmt_mm(CONTAINER_TOP_RAIL_T)} RHS — measure)", color=C_DIM)
     # thrust collar (clamped on the post) + 51118 thrust bearing directly under the hub tube
@@ -2941,10 +2943,10 @@ def sheet16():
     ax.add_patch(Rectangle((SP0, ez), SP1 - SP0, SPT, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=3))
     # (1) FIXED full-width base Z8–130 — continuous, never moves; stands ON the sub-plate
     ax.add_patch(Rectangle((0, ez + SPT), WID, BASE_TOP - SPT, fc=C_FIXP, ec=C_OUT, lw=1.3, hatch="///", alpha=0.85))
-    ax.text(WID / 2, ez + BASE_TOP * 0.5, f"FIXED FULL-WIDTH BASE  Z{SPT}–{int(BASE_TOP)}  (continuous — never moves)",
+    ax.text(WID / 2, ez + BASE_TOP * 0.5, f"FIXED FULL-WIDTH BASE  sub-plate top → Z{int(BASE_TOP)}  (continuous — never moves)",
             ha="center", va="center", fontsize=8, fontweight="bold", color=C_OUT, bbox=tbs_drawing.LBL_BG, **FONT)
     _leader(ax, SP1 - 260, ez + SPT / 2, WID + 20, ez + 70,
-           f"base stands ON the\n{fmt_mm(SPT)} floor-anchor\nsub-plate", color=C_OUT, fs=6, ha="left")
+           f"base stands ON the\n{fmt_in(SPT)} floor-anchor\nsub-plate", color=C_OUT, fs=6, ha="left")
     # (2) PULL-OUT corner strips Z130–282 (removable) at the two corner zones
     for y0, y1, lbl in [(0, sL, "NEAR PULL-OUT STRIP"), (sR, STUB, "FAR PULL-OUT STRIP")]:
         ax.add_patch(Rectangle((y0, ez + BASE_TOP), y1 - y0, SH, fc=C_PULL, ec=C_OUT, lw=1.6))
@@ -3051,8 +3053,8 @@ def sheet16():
     _leader(ax, *aA(14, 232), RX, 318, f"PULL-OUT STRIP\n(removable) Z{BASE_TOP}–{ATOP}", color="#6B4A00", font=FONT_B, fs=6, ha="left")
     _leader(ax, *aA(TW + 7, BASE_TOP + 20), RX, 244, "BOTTOM draw latch (1590A13) — INTERIOR face,\nstrip↔base, one at each strip END\n(draws DOWN); Detail F", color="#1c6b32", font=FONT_B, fs=6, ha="left")
     _leader(ax, *aA(14, BASE_TOP - 6), RX, 150, "45° chamfer + EPDM\n(ext-low → int-high;\nlocates strip bottom — Detail D)", color=C_EPDM, font=FONT_B, fs=6, ha="left")
-    _leader(ax, *aA(10, 60), RX - 161, -37, f"FIXED BASE\nZ{SPT}–{int(BASE_TOP)} on the sub-plate", color="#5A3F10", font=FONT_B, fs=6, ha="left")
-    _leader(ax, *aA(36, SPT / 2), RX, 22, f"left floor-anchor sub-plate\n{fmt_mm(SPT)} steel (X0 → tray edge)", color=C_OUT, fs=6, ha="left")
+    _leader(ax, *aA(10, 60), RX - 161, -37, f"FIXED BASE\nsub-plate top → Z{int(BASE_TOP)}", color="#5A3F10", font=FONT_B, fs=6, ha="left")
+    _leader(ax, *aA(36, SPT / 2), RX, 22, f"left floor-anchor sub-plate\n{fmt_in(SPT)} steel (X0 → tray edge)", color=C_OUT, fs=6, ha="left")
     draw_dim_v(ax, a0 + 32, SPT, BASE_TOP, f"{fmt_mm(BASE_TOP - SPT)}", fs=6, font=FONT, right=True)
     draw_dim_v(ax, a0 + 32, BASE_TOP, ATOP, f"{fmt_mm(SH)}", fs=6, font=FONT, right=True)
 
@@ -3637,7 +3639,7 @@ def sheet18():
     _leader(ax, ebx + M12_HEAD_AF / 2, e_top + M12_SPLIT_T + M12_HEAD_H / 2, 870, -150,
             f"M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (91280A722) + split lock", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, sub_x1, ey0 + ST18 + PT / 2, 870, -164, f"{fmt_stock(PT)} FLOOR MOUNT PLATE, {fmt_dia(PIVOT_PLATE_HOLE_D)} hole", color=C_OUT, fs=6.0, ha="left")
-    _leader(ax, sub_x1, ey0 + ST18 / 2, 870, -178, f"{fmt_mm(ST18)} SUB-PLATE, {fmt_dia(PIVOT_SUBPLATE_HOLE_D)} for the nut pilot (not tapped)", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, sub_x1, ey0 + ST18 / 2, 870, -178, f"{fmt_stock(ST18)} SUB-PLATE, {fmt_dia(PIVOT_SUBPLATE_HOLE_D)} for the nut pilot (not tapped)", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, ebx + PIVOT_WELD_NUT_AF / 2, ey0 - PIVOT_WELD_NUT_H / 2, 870, -196,
             f"M12 HEX WELD NUT 93337A700 ({PIVOT_WELD_NUT_AF}mm A/F × {fmt_mm(PIVOT_WELD_NUT_H)}, pilot in the hole),\n3mm fillet on 3 flats", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, ebx + PIVOT_CBORE_D / 2, ey0 - PIVOT_CBORE_DEPTH + 3, 870, -220,

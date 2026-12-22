@@ -49,11 +49,11 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sketchup_client import send_ruby
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'generators'))
-from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR
+from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, CEIL_TRUNK_Z0
 
 # Pipe-on-pipe crossings whose midpoint is above this Z are in the ceiling cable-trunk band — conductors
 # bundled in the 40x25 PVC trunk share the channel by design, so they're a bundle, not a collision.
-TRUNK_BAND_Z = 2340            # mm (just below the trunk, well above the EP riser heads ~1900)
+TRUNK_BAND_Z = CEIL_TRUNK_Z0 - 3   # 2340 mm (just below the trunk, well above the EP riser heads ~1900)
 
 RUBY = r'''
 require 'json'
@@ -782,6 +782,11 @@ _SANCTIONED_BOLT = [
      "the bolt threads through its own nyloc nut — the nut is not a member plate"),
     ("Cheek Through-Bolt", "Crush Tube", "EDGE",
      "the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge"),
+    ("Ceiling trunk screw #12", None, "FLOATING",
+     "#12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context "
+     "geometry, outside the structural solid set; the tip ends in its hollow"),
+    ("Riser trunk screw #14", None, "FLOATING",
+     "#14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set"),
     ("Pivot roof bracket rail bolt", None, "PROJECT",
      "M10×50 (door-frame pack) through the bracket ear into a blind rivet nut in the container's hollow top side rail — the rail is not drawn, the tail ends in its hollow"),
     ("X-way stop set screw", None, "FLOATING",
@@ -1074,8 +1079,9 @@ def main():
     fpw_hits = film_walkway_pass()
     cable_hits = cable_pass()
     span_hits = span_pass()
+    rail_hits = rail_pass()
     return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or cable_hits
-                 or span_hits) else 0
+                 or span_hits or rail_hits) else 0
 
 
 LABEL_RUBY = r"""
@@ -1128,6 +1134,50 @@ def electrical_pass(bite=0.5):
     print(f"pipes through an electrical part={len(uniq)}")
     for pn, en, o in uniq:
         print(f"  PIPE  {pn:44.44s}\n    x  ELEC  {en:44.44s}  overlap {o:.0f}mm")
+    return uniq
+
+
+# ── container top side rails ──────────────────────────────────────────────────
+# The two top side rails (60x60 RHS along the top of each side wall, tbs_constants TOP_RAIL_*) are container steel and
+# drawn in no model, so a part pushed into one overlapped nothing (the pinhole-wall filter heads cut 12mm into the near
+# rail until 2026-12-21). Each rail is a synthetic solid here; anything inside it fails, except the parts fixed INTO
+# the rail by design (_RAIL_FIXED: rivet nuts and the bolts threaded into them).
+_RAIL_NOT_OBSTACLE = ("wall", "container", "ceiling", "roof", "floor", "context", "label", "ghost", "swing", "zone",
+                      "envelope", "sweep", "scale", "person", "depth ref", "clearance", "cone", "exclusion",
+                      "(movement ", "top side rail")
+_RAIL_FIXED = re.compile(r"rivet nut|rail bolt|rail screw|trunk screw", re.I)
+_RAIL_SANCTIONED = [   # (part-name pattern, reason) — triaged, by design
+    (re.compile(r"^(U-rail .*\b(web|flange)\b.*\bT[LR]\b|Depth rail T[LR] (web|flange)\b)"),
+     "the film-plane top depth rails' ends are coped under the side rails (FP_RAIL_COPE_YD, FP_COPE_RAIL_CLR) — the cope "
+     "is not modeled, the drawn web runs full height to the wall"),
+]
+
+
+def rail_boxes():
+    from tbs_constants import (C_LEN, C_WID, C_HGT, TOP_RAIL_Z0, TOP_RAIL_YD0, TOP_RAIL_NEAR_YD0, TOP_RAIL_NEAR_YD1,
+                               CONTAINER_CORRUGATION_DEPTH)
+    return [("near top side rail", [0, TOP_RAIL_NEAR_YD0, TOP_RAIL_Z0, C_LEN, TOP_RAIL_NEAR_YD1, C_HGT]),
+            ("far top side rail", [0, TOP_RAIL_YD0, TOP_RAIL_Z0, C_LEN, C_WID + CONTAINER_CORRUGATION_DEPTH, C_HGT])]
+
+
+def rail_pass(bite=0.5):
+    d = _dump(LABEL_RUBY)
+    out = []
+    for n, b in d["g"]:
+        if _RAIL_FIXED.search(n) or n.startswith("Type ") or any(k in n.lower() for k in _RAIL_NOT_OBSTACLE) \
+                or any(rx.search(n) for rx, _ in _RAIL_SANCTIONED):
+            continue
+        for rn, rb in rail_boxes():
+            ov_ = [min(b[i + 3], rb[i + 3]) - max(b[i], rb[i]) for i in range(3)]
+            if all(o > bite for o in ov_):
+                out.append((n, rn, min(ov_), tuple(round((max(b[i], rb[i]) + min(b[i + 3], rb[i + 3])) / 2) for i in range(3))))
+    seen, uniq = set(), []
+    for n, rn, o, c in out:
+        if (n, rn) not in seen:
+            seen.add((n, rn)); uniq.append((n, rn, o, c))
+    print(f"parts inside a container top side rail={len(uniq)}")
+    for n, rn, o, c in uniq:
+        print(f"  PART  {n:44.44s}\n    x  RAIL  {rn:22s} overlap {o:.0f}mm at ({c[0]},{c[1]},{c[2]})")
     return uniq
 
 

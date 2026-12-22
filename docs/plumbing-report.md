@@ -53,8 +53,8 @@ Views A and B, §2.2), and the corridor pump power is [Electrical Sheet 4](elect
 ### 2.1 Pinhole Wall Filter Skid — Filter Train + Tray-Drain Row
 
 Three 4.5"×20" Big Blue filter housings in a horizontal bank mounted on
-the pinhole wall — the heads pinned just below the
-ceiling, the sump bowls hanging below — so the walkway stays clear and the
+the pinhole wall — the heads pinned just under the
+container's top side rail (8mm clear of its underside), the sump bowls hanging below — so the walkway stays clear and the
 operator reaches up to service them. The **tray drain** feeds the filters: tray sump
 → P-04 → SV-02 sample tap → 3W-DV-02 → F-01 (5μm sediment) → F-02 (KDF-55) →
 F-03 (carbon) → SV-01 sample tap → 3W-DV-01. The tray-drain skid row (P-04·SV-02·DV-02)

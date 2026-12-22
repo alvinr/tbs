@@ -32,7 +32,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Ceiling fixings (2026-12-21): verify the new SKUs — cushioned zinc loop clamp 1/2in ID (conduit-support-clips), M5 × 16 + M4 × 12 CD weld studs, M5 serrated flange nuts, M4 zinc nuts + washers — and book the CD stud-welder day. Seven cable P-clips drawn on the PV / E-stop runs past the power panel (Yd 32–70) and several on the EP backboard runs (Yd 32–49) stand 20–60mm off their backing: re-route those runs onto the surface or add standoffs.
 - [x] Toggle-clamp seat ledge left uncut at 1½in → M4 tap edge 2.1D (8ace6737e).
 - [x] Pinhole-wall flush backs (cd4dd2479): filter M6×50 + counterbored tee-nuts, P-04 #8 × 1in, shelf hinge M6×16, cleat M8×16.
-- [ ] Shelf cleat M8×16 tips are +0.1mm nominal (−0.4…+0.5 with washer/length tolerance; spec says dress before hanging): decide a 2mm large washer or a 1mm spot-face on the plate's wall side, or check at fit-up.
+- [x] Shelf cleat M8×16: two 91166A270 washers under each head → tip ≥0.74mm inside the plate at worst case, 0.8d engaged (b6d15eb6a).
 - [ ] SV-02 / DV-02 / accumulator M6×25 panel screws go through bracket + 18mm ply into back tee-nuts: if any sit on the skid ply, check their tips (~4mm proud?).
 - [ ] At order: confirm part numbers + prices for the four new short-screw SKUs (M6×50 zinc pan, #8 × 1in zinc FH wood, M6×16 18-8 hex, M8×16 8.8 zinc hex — estimates).
 - [x] Film-plane 3D ACM on the image side of the frame leg, matching F8/E9 (34a04f8a3). Purchased-part gaps 6 → 2 (d9b3833a5); left: datasheet PDFs for spray-al-plate (6061-T6 3/16in sheet) and mppt-100-50 (Victron SmartSolar 100/50).
@@ -42,7 +42,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Support-detail boards: dimension the P-clip positions (drawn as marks only).
 - [ ] Weight analysis: the processing-tray mass is a typed 114 kg with a stale '2 panels × 57 kg' note — derive it from the 3-panel pan (PROC_TRAY_PANEL_N, sheet gauge) and re-inject the weight report.
 - [x] Walkway + IBC plates to imperial stock (7a5a677ff): SFs unchanged, GRP ears unchanged (grate wall gap held at 10mm).
-- [ ] Remaining metric IBC plates — wall-hanger inside plates 4mm, exterior wall + end-wall backing plates 8mm, BR rail seat 12mm: go imperial too (5/16in hanger + backing)? Typed in generate_corridor_water_panel.py, so it rides with a routing send.
+- [x] Remaining IBC plates to imperial (be8b7fab1): hanger 3/16in, wall + end-wall backing 5/16in, BR rail + beam seats ½in (grown downward; rail datum unchanged); L-cleat 65mm. None had a spec sheet (mm-quoted estimates, cut from plate).
 - [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.
 
 **Open — sourcing follow-ups**
@@ -71,12 +71,13 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 **Parts simplification pass — decided 2026-12-21 (proposal: 16 decisions; applied on fx-reg / fx-lt / fx-ibc / fx-fp)**
 - [x] Applied: M5 washer + nyloc from the spray 18-8 packs; all seven 1×1×⅛ Al angle sticks = Grainger 2EYP1 8 ft; door-frame seal Sikaflex-1a; chem-shelf edges G/flex; one Clean Metal Primer + 7776502 flat black; one powder-coat batch (walkway, film saddles, IBC frame if it fits); drum-end seal one 8694K97 roll; stay anchor plates ½in A36; stay eyes + handle stile mild steel; door-box sleeves from the DOM stock; end-wall bar 3 ft + the IBC front rail cut from it. Film-plane structure stays stainless (owner). Project-wide metric → imperial plate burn order: no (owner).
-- [ ] DECIDE — bay-edge angle 1½ → 1in (approved, but the fit check failed): the mouth-edge rivet row sits 25mm from the mouth (0.4mm edge on a 25.4mm leg; 2D needs ≤19.05mm) and the rivet stack HDPE + angle + post wall = 9.4mm exceeds 97525A425's 6.35mm max grip even today. Fix: move the row to 12.7mm (4D both ways) and either a longer-grip rivet or rivet the HDPE to the angle only; remove the stale near/far_bay_wall_frame row 5mm inside.
-- [ ] DECIDE — axle-beam notch seals (approved ¾in EPDM, but the gap won't take it): ±4° on R400 leaves 2.5mm per side round the 50.8mm beam — today's ½in foam is already at 80% compression (¾in: 87%; typical working range 25–50%). Widen LT_BEAM_NOTCH_DEG to 4.6–5.0° for ½in or 5.0–5.7° for ¾in (then 8694K88 retires).
+- [x] Bay mouth-edge angles 1 × 1 × ⅛in (2EYP1, 2 more sticks): HDPE riveted to the angle only ½in in (stack 0.250in, top of 97525A425's range; Ø8 tail clearance in the post wall), post leg riveted to the post front face; stale 20mm rows removed (c63a203d9).
+- [ ] Bay edge angle in 3D: its upstand overlaps the cage post (y 700–703); Sheet 2 draws it outboard of the post with the HDPE outboard of it — move the bay skin out 3.2mm at the mouth in the 3D builder to match.
+- [x] Axle-beam notch widened to ±5.34° (derived; 12.1mm a side, ¾in 8694K97 at 36% compression, asserted 25–50%); 8694K88 retired (c63a203d9).
 - [ ] Bulk quote (MetalsDepot or a local yard) for all 2×2, 2×1, 2×¾ ×0.120 tube (IBC frame, hinged panel, door frame, walkway); re-plan the cuts to its stick length. The IBC tube is carried at the panel's retail $/ft meanwhile (+$1,231–1,291; the old $1.50–2.50/ft was never a price).
 - [ ] Galvanized M-clip quote (Fibergrate / US Plastic) to replace the 36 stainless M2 grating clips ($405.72).
 - [ ] Powder coater quote for the one flat-black batch; confirm the IBC subassemblies fit the oven (else paint the frame).
-- [ ] At order: re-check Grainger 2EYP1 $12.20 (2026-07-29; 8 ft is pickup-only); confirm the Clean Metal Primer quart's model no.; source ½ × 6in A36 3 ft (stay plates), 3/8 × 2½in A36 1 ft (stay eyes), 1.5 × 1.5 × 0.120in mild RHS 76in (handle stile).
+- [ ] At order: re-check Grainger 2EYP1 $12.20 (2026-07-29; 8 ft is pickup-only; now 9 sticks incl. 2 for the bay mouth edges); confirm the Clean Metal Primer quart's model no.; source ½ × 6in A36 3 ft (stay plates), 3/8 × 2½in A36 1 ft (stay eyes), 1.5 × 1.5 × 0.120in mild RHS 76in (handle stile).
 - [ ] Chem-shelf HDPE spill lip: specify its fixing (18-8 screws from an existing pack, or G/flex after flame-treating).
 - [ ] M10 rivet nuts: one SKU if both walls measure in one grip range — see *When the container arrives* item 2.
 **Parked — waiting on the owner (sourcing / inspection)**

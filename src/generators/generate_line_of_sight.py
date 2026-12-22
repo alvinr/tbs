@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import leader, draw_dim_h, draw_dim_v, draw_rect
+from tbs_drawing import leader, draw_dim_h, draw_dim_v, draw_rect, LBL_BG
 from tbs_constants import BA_D, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, SHELF_X_L, SHELF_W, SHELF_YD_NEAR, SHELF_DEPTH, SHELF_H, SHELF_T, C_WOOD, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PUMP_D, CORRIDOR_YD_NEAR, IBC_COL_X, IBC_W, IBC_D, IBC_H_STK_1000, IBC_H_1000, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, DIAGRAMS_DIR, cone_left, cone_right, C_OUT, C_CL, C_DIM, C_LT_DRUM, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_BLUE_IBC, C_BROWN_IBC, C_WALL
 from tbs_constants import PH_INBOARD  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
@@ -58,7 +58,7 @@ EQUIPMENT = [
     dict(name="Light trap drum",
          x=DRUM_CX - DRUM_R, yd=C_WID//2 - DRUM_R, w=DRUM_D, d=DRUM_D,  # centerd at Yd=CW/2=1181mm
          h_bot=0, h_top=DRUM_H_LT,
-         color=C_LT_DRUM, zone="left"),
+         color=C_LT_DRUM, zone="left", elev_label_h=220, label_color=C_OUT),   # under the pump panel, in the corridor gap
 
     # PINHOLE WALL — Yd=0 face (always shadow-free)
     dict(name="Electrical panel",
@@ -82,9 +82,9 @@ EQUIPMENT = [
          color=C_PUMP, zone="right"),
 
     # RIGHT END ZONE — IBCs only, right-justified to end wall
-    dict(name="Blue IBC #1 + Brown (near column)",
+    dict(name="Blue IBC #1 (top near)",
          x=IBC_COL_X, yd=BLUE_IBC_Y, w=IBC_W, d=IBC_D,
-         h_bot=0, h_top=IBC_H_STK_1000,
+         h_bot=IBC_H_1000, h_top=IBC_H_STK_1000,
          color=C_BLUE_IBC, zone="right"),
 
     dict(name="Brown IBC (bottom near)",
@@ -240,6 +240,11 @@ ax.text(PH_X + 80, FP_Y / 2 + 400, "Optical axis",
         ha="left", va="center", fontsize=FS_SM, color=C_CL, zorder=10)
 
 # ── Equipment footprints ──────────────────────────────────────────────────────
+# Stacked totes share one footprint in plan: label it once, top tier first.
+_stack_names = {}
+for eq in sorted(EQUIPMENT, key=lambda e: -e["h_bot"]):
+    _stack_names.setdefault((eq["x"], eq["yd"], eq["w"], eq["d"]), []).append(eq["name"].split(" (")[0])
+_labelled = set()
 for eq in EQUIPMENT:
     in_cone = equipment_in_plan_cone(eq) and not eq.get("skip_cone_check")   # floor-level: under the cone
     edge_color = C_BLOCK if in_cone else C_CLEAR
@@ -250,11 +255,16 @@ for eq in EQUIPMENT:
               color=edge_color, fc=eq["color"], lw=edge_lw, alpha=alpha, zorder=4)
 
     # Label inside footprint, or outside for small items
-    short = eq["name"].split(" (")[0].split(" x")[0]
+    fp = (eq["x"], eq["yd"], eq["w"], eq["d"])
+    if fp in _labelled:
+        continue
+    _labelled.add(fp)
+    short = " over\n".join(_stack_names[fp]).split(" x")[0]
     if eq["d"] >= 150 and eq["w"] >= 200:
-        ax.text(eq["x"] + eq["w"] / 2, eq["yd"] + eq["d"] / 2,
+        vis_x0 = max(eq["x"], PA_X_LO)
+        ax.text((vis_x0 + eq["x"] + eq["w"]) / 2, eq["yd"] + eq["d"] / 2,
                 short, ha="center", va="center",
-                fontsize=max(FS_SM - 1.5, 5), color="white", zorder=10,
+                fontsize=max(FS_SM - 1.5, 5), color=eq.get("label_color", "white"), zorder=10,
                 fontweight="bold")
     else:
         # External label with 45° leader line for small items
@@ -321,8 +331,8 @@ ax.text(FP_Y + 125, C_HGT / 2, f"Film plane\nYd={FP_Y}mm",
 
 # Pinhole
 ax.plot(PH_INBOARD, PH_H, "o", color=C_BLOCK, ms=9, zorder=6)
-ax.text(-250, PH_H + 70, f"Pinhole\nH={PH_H}mm",
-        ha="left", va="bottom", fontsize=FS_SM, color=C_BLOCK, zorder=10)
+ax.text(-60, PH_H + 70, f"Pinhole\nH={PH_H}mm",
+        ha="right", va="bottom", fontsize=FS_SM, color=C_BLOCK, zorder=10, bbox=LBL_BG)
 
 # Optical axis
 ax.plot([PH_INBOARD, FP_Y], [PH_H, PH_H], color=C_CL, lw=0.8, ls="--",
@@ -346,14 +356,14 @@ for eq in EQUIPMENT:
               color=edge_color, fc=eq["color"], lw=edge_lw, alpha=0.65, zorder=4)
 
     mid_yd = (yd_near + yd_far) / 2
-    mid_h  = (eq["h_bot"] + eq["h_top"]) / 2
+    mid_h  = eq.get("elev_label_h", (eq["h_bot"] + eq["h_top"]) / 2)
     label  = eq["name"].split(" (")[0]
     h_span = eq["h_top"] - eq["h_bot"]
     yd_span = yd_far - yd_near
     if h_span >= 200 and yd_span >= 150:
         ax.text(mid_yd, mid_h, label,
                 ha="center", va="center",
-                fontsize=max(FS_SM - 2, 4.5), color="white", zorder=10,
+                fontsize=max(FS_SM - 2, 4.5), color=eq.get("label_color", "white"), zorder=10,
                 fontweight="bold")
     else:
         # External label with 45° leader line for small items

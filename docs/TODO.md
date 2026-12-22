@@ -53,6 +53,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.
 
 **Open — sourcing follow-ups**
+- [ ] Sourcing after the one-part split: confirm `inverter-dc-protection` (BOJACK ANL-40 ASIN), `led-connectors` (Super Bright LEDs 8mm strip connector SKU), `cd-stud-nut-m4` + `cd-stud-washer-m4` (zinc M4 packs); check whether `led-channel` (981ASL) includes its diffuser and whether `sp-stay-jam-nut` (2995T902) covers both thread hands; decide whether `switch-loop-jumper` can be cut from the 18/4 roll instead of a 50 ft 18/2 roll.
 - [ ] Quote the imperial re-specs at Metal Supermarkets (2026-12-22): `wall-seat-saddle-8mm` (now 5/16 × 24 × 22in A36 plate), `wall-seat-saddle-10mm` (now 3/8 × 24 × 7in A36), `ibcf-wall-backing` (5/16 × 2-1/2in × 6 ft A36 bar) — order lines in each row's dims.
 - [x] `ibcf-endwall-plate` re-quoted: Metal Supermarkets 1 × 1-1/2in × 3 ft $116.93 (2026-12-22).
 - [ ] Quote `ibcf-front-rail` (3/4 × 1-1/2in A36, 1 ft) and `ibcf-bar-packer` (1/4 × 2in A36, 2 ft) at Metal Supermarkets (est. $20–40 / $10–20).

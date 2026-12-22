@@ -18,7 +18,7 @@
 | **3. Optics — pinhole wall interface** | $107 | $124 | $142 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,933 | $5,285 | $5,646 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $10,835 | $11,561 | $12,327 |
-| **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,327 | $4,516 | $4,707 |
+| **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,339 | $4,526 | $4,714 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,193 | $1,253 | $1,343 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,782 | $5,110 | $5,439 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,899 | $3,413 | $3,943 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$39,662** | **$44,465** | **$57,678** |
+| **TOTAL (excl. own transport, lens)** | **$39,674** | **$44,475** | **$57,685** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -513,7 +513,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Pinhole plate | $107 |
 | Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,933 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,835 |
-| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,327 |
+| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,339 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,193 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,782 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,899 |
@@ -523,7 +523,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$39,302** |
+| **Scenario A total** | **~$39,314** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -536,7 +536,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Pinhole plate | $124 |
 | Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $5,285 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $11,561 |
-| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,516 |
+| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,526 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,253 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $5,110 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,413 |
@@ -547,7 +547,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$45,265** |
+| **Scenario B total (excl. CDL)** | **~$45,275** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -555,11 +555,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,365 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,375 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$135,935–$165,935** |
+| **Scenario C total** | **~$135,945–$165,945** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

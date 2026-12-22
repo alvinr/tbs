@@ -91,7 +91,7 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 | Communication | Bluetooth (Victron Connect app) |
 | Mounting | Interior short wall, adjacent main panel |
 | **Charge-line protection** | **60 A ANL/MIDI fuse on the MPPT→battery lead, close to the battery; charge conductor sized 6 AWG** |
-| Approximate cost | <!-- BEGIN parts:cost:mppt-100-50 -->$194<!-- END parts:cost:mppt-100-50 --> + <!-- BEGIN parts:cost:mppt-charge-fuse -->$43<!-- END parts:cost:mppt-charge-fuse --> (charge fuse) |
+| Approximate cost | <!-- BEGIN parts:cost:mppt-100-50 -->$194<!-- END parts:cost:mppt-100-50 --> + <!-- BEGIN parts:cost:mppt-charge-fuse -->$7<!-- END parts:cost:mppt-charge-fuse --> (charge fuse) + its ANL fuse block (<!-- BEGIN parts:cost:anl-fuse-block -->$73<!-- END parts:cost:anl-fuse-block --> for the two blocks, shared with the inverter feed) |
 
 The SmartSolar has a built-in load output (30A) for direct low-power 12V loads. The main high-current loads connect via the Blue Sea fuse block (see Section 7).
 
@@ -175,7 +175,7 @@ Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked
 | Mounting | Surface aluminum channels (LED Profiles 981) on the ceiling |
 | Dimmable | Yes (inline 12V PWM dimmer) |
 | Circuit | F (15A fuse, 12 AWG) — <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A draw |
-| Approximate cost | <!-- BEGIN parts:cost:led-strip -->$75–85<!-- END parts:cost:led-strip --> (2 reels) + <!-- BEGIN parts:cost:led-channel -->$162<!-- END parts:cost:led-channel --> (8 ft channel lengths) + <!-- BEGIN parts:cost:led-connectors -->$32<!-- END parts:cost:led-connectors --> connectors/dimmers |
+| Approximate cost | <!-- BEGIN parts:cost:led-strip -->$75–85<!-- END parts:cost:led-strip --> (2 reels) + <!-- BEGIN parts:cost:led-channel -->$162<!-- END parts:cost:led-channel --> (8 ft channel lengths) + <!-- BEGIN parts:cost:led-connectors+led-dimmer -->$32<!-- END parts:cost:led-connectors+led-dimmer --> connectors/dimmers |
 
 The ~<!-- BEGIN fact:white_light_lm -->9,300<!-- END fact:white_light_lm --> lumens over the ~14 m² floor give a **~<!-- BEGIN fact:white_light_lux -->290<!-- END fact:white_light_lux --> lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits inside the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. At ~<!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A, Circuit F would sit at a 10A fuse's 8.0A derate, so it runs on a **15A fuse and 12 AWG** (the single distribution gauge; the same 15A fuse as Circuit C).
 
@@ -371,14 +371,14 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,516<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,526<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,994<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,004<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
-electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries <!-- BEGIN parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+pv-array-disconnect+mppt-charge-fuse+shore-output-fuse+inverter-dc-protection+wet-zone-connectors+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block -->$889<!-- END parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+pv-array-disconnect+mppt-charge-fuse+shore-output-fuse+inverter-dc-protection+wet-zone-connectors+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block --> of
+electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries <!-- BEGIN parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block -->$889<!-- END parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block --> of
 circuit-protection / wet-zone-sealing hardware per the [Electrical Safety Report](electrical-safety-report.md)
 §5 (interior **+** exterior emergency cut-offs, battery contactor, disconnect switch, terminal-mount fuse,
 PV array disconnect, MPPT charge-line + shore-charger fuses, **inverter DC fuse + disconnect**, sealed

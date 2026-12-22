@@ -628,10 +628,10 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,087<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,136<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,530<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,267<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,529<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,266<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,252<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,846<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,013<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,348<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,882<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,597<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,881<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,596<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

@@ -16,7 +16,7 @@ All prices USD.
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,889 | $5,988 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,892 | $12,386 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
-| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,530 | $5,267 |
+| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,529 | $5,266 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,265 | $4,194 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,871 | $3,915 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,087 | $3,136 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,560** | **~$49,121** |
+| **TOTAL (base build + 50-print run)** | **~$39,559** | **~$49,120** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -312,7 +312,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Fixed left box → door-frame stile bolt — M8×60 Class 8.8 hex head (McMaster 91280A550, 25-pack, 10 used — near + far box)](https://www.mcmaster.com/91280A550/) (91280A550) | 1 pack-25 | McMaster-Carr | door | left | $13 |
 | [M8×1.25 × 20 hex head, class 8.8 zinc (McMaster 91280A083) — cooler baffle box → wall bars](https://www.mcmaster.com/91280A083/) (91280A083) | 20 ea | McMaster-Carr | lightlock, panel, ventilation | left, whole-container | $11 |
 | [M8×1.25 nylon-insert locknut, zinc steel (McMaster 90576A815, 100-pack) — H-mullion L-clips](https://www.mcmaster.com/90576A815/) (90576A815) | 1 pack-100 | McMaster-Carr | lightlock | left | $12 |
-| [M8 flat washer, zinc steel, 16mm OD × 8.4mm ID (McMaster 91166A270) — cooler baffle box flange bolts](https://www.mcmaster.com/91166A270/) (91166A270) | 36 ea | McMaster-Carr | door, lightlock, panel, shelf, ventilation | pinhole-wall, left, whole-container | $3 |
+| [M8 flat washer, zinc steel, 16mm OD × 8.4mm ID (McMaster 91166A270) — cooler baffle box flange bolts](https://www.mcmaster.com/91166A270/) (91166A270) | 40 ea | McMaster-Carr | door, lightlock, panel, shelf, ventilation | pinhole-wall, left, whole-container | $3 |
 | [M8 pronged tee-nut, zinc (McMaster 98965A106, 10-pack) — Fan-B band](https://www.mcmaster.com/98965A106/) (98965A106) | 2 pack-10 | McMaster-Carr | panel, shelf | pinhole-wall, left | $12 |
 | [M10×1.5 × 25 hex head, black-oxide 18-8 stainless, fully threaded (McMaster 92314A787, 10-pack) — upper end-retainer plate screw](https://www.mcmaster.com/92314A787/) (92314A787) | 1 pack-10 | McMaster-Carr | lightlock | left | $10 |
 | [M10×1.5 × 45 hex-drive flat head, ISO 10642 class 10.9 black-oxide (McMaster 91294A336, 10-pack) — F3 lower steel collar → mount plate](https://www.mcmaster.com/91294A336/) (91294A336) | 1 pack-10 | McMaster-Carr | lightlock | left | $12 |

@@ -26,7 +26,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
-from tbs_constants import SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L
+from tbs_constants import SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
 from chem_shelf_load import STAY_RISE
 
 C_SHELF   = "#C8B06A"    # shelf ply (UV-coated) — warm tan fill
@@ -226,7 +226,7 @@ def sheet3():
     m8_z = cl_z + CLEAT_M8_Z
     ax.plot([-4, cl_x + CLEAT_T + 4], [m8_z, m8_z], color=C_CL, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=6)
     leader(ax, cl_x, m8_z, -60, m8_z - 50,
-           f"{fmt_in(CLEAT_T)} HINGE CLEAT, tapped M6 for the wall leaf;\n{TNUT_HINGE_N}× M8 × {fmt_mm(SHELF_CLEAT_BOLT_L)} + washer through it into the\nplate, tip flush with its wall face",
+           f"{fmt_in(CLEAT_T)} HINGE CLEAT, tapped M6 for the wall leaf;\n{TNUT_HINGE_N}× M8 × {fmt_mm(SHELF_CLEAT_BOLT_L)} + {SHELF_CLEAT_WASHER_N} washers through it into the\nplate, tip {fmt_mm(-SHELF_CLEAT_BOLT_TAIL)} inside its wall face",
            color=C_OUT, fs=6, ha="right", font=FONT)
 
     # hinge: wall leaf DOWN on the cleat, knuckle, shelf leaf on the board's top face

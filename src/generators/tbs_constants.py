@@ -2229,10 +2229,15 @@ SHELF_HINGE_SCREW_L = 16       # M6 × 16 18-8 hex, both leaves (mm)
 SHELF_HINGE_TAIL    = round(SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T - SHELF_CLEAT_T - SHELF_BACKING_T, 2)   # -0.19 — tip inside the relief hole
 SHELF_HINGE_ENGAGE  = round(SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T - (SHELF_T - TEENUT_M6_L), 1)            # 8.2 — shelf leaf, thread in the tee-nut
 SHELF_CLEAT_WASHER_T = 1.6     # 91166A270 M8 washer, nominal (1.4–1.8) (mm)
+SHELF_CLEAT_WASHER_T_MIN = 1.4
+SHELF_CLEAT_WASHER_N = 2       # two stacked under each head: worst-case tip still inside the plate
+M8X16_LEN_TOL = 0.35           # ISO 4017 length tolerance at 16mm (mm)
 SHELF_CLEAT_BOLT_L  = 16       # M8 × 16 class 8.8 hex, cleat → tapped backing plate (mm)
-SHELF_CLEAT_BOLT_TAIL = round(SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T - SHELF_BACKING_T, 2)   # +0.11 — flush within the length/washer tolerance
+SHELF_CLEAT_BOLT_TAIL = round(SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_N * SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T - SHELF_BACKING_T, 2)   # -1.49 — tip inside the plate
+SHELF_CLEAT_BOLT_TAIL_MAX = round(SHELF_CLEAT_BOLT_L + M8X16_LEN_TOL - SHELF_CLEAT_WASHER_N * SHELF_CLEAT_WASHER_T_MIN - SHELF_CLEAT_T - SHELF_BACKING_T, 2)   # -0.74 — longest bolt, thinnest washers
+SHELF_CLEAT_BOLT_ENGAGE = round(SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_N * SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T, 2)   # 6.45 — thread in the tapped plate
 assert SHELF_HINGE_TAIL <= 0 and SHELF_HINGE_ENGAGE >= 6 and SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T > SHELF_CLEAT_T, "shelf hinge screws"
-assert abs(SHELF_CLEAT_BOLT_TAIL) <= 0.5 and SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T >= 0.8 * 8, "shelf cleat M8: flush, ≥0.8d in the plate"
+assert SHELF_CLEAT_BOLT_TAIL_MAX <= 0 and SHELF_CLEAT_BOLT_ENGAGE >= 0.8 * 8, "shelf cleat M8: tip inside the plate at worst case, ≥0.8d in the plate"
 # Shared screws into 18mm ply. #14 × 3/4in rounded-head sheet-metal, zinc (90190A313): P-clips, rear-panel brackets (RP1), Fan-B louvre
 # plate. #8 × 1-1/4in flat-head wood (90031A201): pump feet, shirt spacer blocks (RP3), apron battens, Fan-B cleat. Datasheet sizes (mm).
 SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3

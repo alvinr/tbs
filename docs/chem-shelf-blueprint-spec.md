@@ -33,7 +33,7 @@ the shelf on the same M6 tee-nut family used everywhere else.
 | **Ply attachment** | **Pronged tee-nuts in the ply underside** (M6, `tnut-m6` standard). No M5 CSK. Wet-zone → M6 hardware in **SS** (a documented splash-zone exception, like the M8 film-plane SS exception). |
 | **Piano hinge** | 600 mm **bolt-on** SS piano hinge, supplied **blank** (drill leaves to the tee-nut pitch) — **shelf leaf** machine-screwed (M6 into the ply tee-nut row); **wall leaf** to the 8 mm wall backing plate. *(Was weld-on; bolt-on because the ply attaches by tee-nut, not weld.)* |
 | **Stays** | **2 × 304 SS chain** — an **M8 eye bolt** (4843T13) threaded into an M8 ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall backing plate (tapped M8) ~230 mm above the hinge. Its 18 mm thread finishes flush with the ply underside (the tee-nut carries the thread), so nothing stands proud of the work surface. Length-adjustable by link + quick-link. Tension-only. |
-| **Wall side** | Piano-hinge cleat + 2 chain-anchor points bolt to **flat 5/16in steel backing plates welded to the corrugated-wall crests** (M8×16 + washer into the plates, tapped M8, the tips ending flush with the plates' wall face). |
+| **Wall side** | Piano-hinge cleat + 2 chain-anchor points bolt to **flat 5/16in steel backing plates welded to the corrugated-wall crests** (M8×16 over two washers into the plates, tapped M8, the tips ending inside the plates' wall face even with the longest bolt and thinnest washers). |
 | **Transport latch** | Over-center / barrel latch at the top secures the folded-up board. |
 | **M5×16 CSK** | **ELIMINATED** — the M5 family retires with this round (`fastener-standardization.md`). |
 
@@ -75,7 +75,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 **Reuse (no new SKU — bump qty / material-exception only):**
 - **Tee-nuts** → `shelf-tnut`, M6 pronged, 6 off (hinge row + 2 spare) + `shelf-tnut-m8`, M8 pronged 98965A106, 2 off (front-corner eye bolts, Ø9.5 hole).
 - **Ply-attach machine screws** → the M6 ply-mount screw pattern (`bolt-m6x16-ss`, M6 × 16 18-8 hex, its own pack) — hinge screws on both leaves; the wall leaf's go into the cleat tapped M6, their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it.
-- **Wall side** → the M8 group: M8×16 (`bolt-m8x16-zinc`) + zinc washer (91166A270), no nut, into the 5/16in backing
+- **Wall side** → the M8 group: M8×16 (`bolt-m8x16-zinc`) + two zinc washers (91166A270), no nut, into the 5/16in backing
   plates (tapped M8) (hinge cleat + 2 chain wall anchors).
 - **Spill lip** → a 3/16in **HDPE offcut** of the light-trap housing sheet (`ll-hdpe-housing`) — no new material.
 - **Board** (`BPI6WUV2I`), **5/16in backing plates** (local fab) — existing.

@@ -35,7 +35,7 @@ from tbs_constants import (M12_D, M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WA
 from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
                            IBC_FOOT_BOLT_N, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                            IBC_FRONT_FOOT_DX, DIAGRAM_DPI, FONT, BG, DIAGRAMS_DIR,
-                           C_OUT, C_CL, C_DIM, C_STEEL)
+                           C_OUT, C_DIM)
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, leader, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube
 import ibc_frame_cutlist as cl
@@ -106,8 +106,8 @@ def _hole(ax, cx, cy, d, *, cl=14):
     """A drilled hole (circle) with short center marks."""
     r = d / 2
     ax.add_patch(Circle((cx, cy), r, fc=C_HOLE, ec=C_OUT, lw=1.3, zorder=8))
-    ax.plot([cx - cl, cx + cl], [cy, cy], color=C_CL, lw=0.5, zorder=7)
-    ax.plot([cx, cx], [cy - cl, cy + cl], color=C_CL, lw=0.5, zorder=7)
+    ax.plot([cx - cl, cx + cl], [cy, cy], color=C_OUT, lw=0.5, zorder=7)
+    ax.plot([cx, cx], [cy - cl, cy + cl], color=C_OUT, lw=0.5, zorder=7)
 
 
 C_BOLT, C_SHANK = "#3A3A42", "#D8D8DC"
@@ -124,11 +124,11 @@ def fastener(ax, x, y, L, grip, *, k=1.0, sgn=1, head=(M12_HEAD_AF, M12_HEAD_H),
         ax.add_patch(Rectangle((min(a, b), y - h * k / 2), abs(b - a), h * k, ec=C_OUT, zorder=z, **kw))
     s = 0.0
     for od, t in w_head:
-        seg(s, s + t, od, zo, fc=C_STEEL, lw=0.6)
+        seg(s, s + t, od, zo, fc="white", lw=0.6)
         s += t
     s += grip
     for od, t in w_nut:
-        seg(s, s + t, od, zo, fc=C_STEEL, lw=0.6)
+        seg(s, s + t, od, zo, fc="white", lw=0.6)
         s += t
     seg(0, L, d, zo + 0.5, fc=C_SHANK, lw=0.6)
     seg(-head[1], 0, head[0], zo + 1, fc=C_BOLT, lw=0.8)
@@ -178,14 +178,14 @@ def sheet1():
     cx, cy = 175, 205
     fdx = IBC_FRONT_FOOT_DX
     y0, y1 = cy - FD/2, cy + FD/2
-    ax.add_patch(Rectangle((cx - FOOT_W/2, y0), FOOT_W, FD, fc=C_STEEL, ec=C_OUT, lw=1.6, zorder=4))
+    ax.add_patch(Rectangle((cx - FOOT_W/2, y0), FOOT_W, FD, fc="white", ec=C_OUT, lw=1.6, zorder=4))
     # upright footprint flush with the TOTE-SIDE edge (top); BACK ×2 centered in X, FRONT ×2 DX toward the tray
     ax.add_patch(Rectangle((cx - IBC_FRAME_RHS/2, y1 - IBC_FRAME_RHS), IBC_FRAME_RHS, IBC_FRAME_RHS,
-                           fc="none", ec=C_CL, lw=0.9, ls=(0, (5, 3)), zorder=5))
-    ax.text(cx + IBC_FRAME_RHS/2 + 4, y1 - IBC_FRAME_RHS/2, "BACK ×2\nupright", fontsize=4.3, ha="left", va="center", color=C_CL, **FONT, zorder=6)
+                           fc="none", ec=C_OUT, lw=0.9, ls=(0, (5, 3)), zorder=5))
+    ax.text(cx + IBC_FRAME_RHS/2 + 4, y1 - IBC_FRAME_RHS/2, "BACK ×2\nupright", fontsize=4.3, ha="left", va="center", color=C_OUT, **FONT, zorder=6)
     ax.add_patch(Rectangle((cx - fdx - IBC_FRAME_RHS/2, y1 - IBC_FRAME_RHS), IBC_FRAME_RHS, IBC_FRAME_RHS,
-                           fc="none", ec="#B03030", lw=1.0, ls=(0, (2, 2)), zorder=6))
-    ax.text(cx - FOOT_W/2 - 6, y1 - IBC_FRAME_RHS/2, "FRONT ×2", fontsize=4.3, ha="right", va="center", color="#B03030", **FONT, zorder=7)
+                           fc="none", ec=C_OUT, lw=1.0, ls=(0, (2, 2)), zorder=6))
+    ax.text(cx - FOOT_W/2 - 6, y1 - IBC_FRAME_RHS/2, "FRONT ×2", fontsize=4.3, ha="right", va="center", color=C_OUT, **FONT, zorder=7)
     draw_dim_h(ax, cx - fdx, cx, y1 + 10, fmt_mm(fdx), fs=5, font=FONT)
     hy = y0 + IBC_FOOT_BOLT_EDGE
     for sx in (-1, 1):
@@ -207,7 +207,7 @@ def sheet1():
     # ── PLATE 2 — WALL-HANGER BACKING (2× Ø14) ──
     _panel(ax, 460, 40, 420, 340, "PLATE 2 — WALL-HANGER BACKING", f"A36 · {BACK_T} mm · ×{_QTY['Exterior wall backing plate']} (exterior)")
     bx, by = 590, 130
-    ax.add_patch(Rectangle((bx, by), BACK_W, BACK_H, fc=C_STEEL, ec=C_OUT, lw=1.6, zorder=4))
+    ax.add_patch(Rectangle((bx, by), BACK_W, BACK_H, fc="white", ec=C_OUT, lw=1.6, zorder=4))
     hx = bx + BACK_W/2
     for hy in (by + BACK_EDGE, by + BACK_H - BACK_EDGE):
         _hole(ax, hx, hy, HOLE_CLR)
@@ -222,7 +222,7 @@ def sheet1():
     _panel(ax, 900, 40, 440, 340, "PLATE 3 — WALL HANGER", f"A36 · {POCK_T}mm inside plate + {fmt_in(CLEAT_T)} L-cleat (W5, PLATE 7) · ×{_QTY['Wall-hanger inside plate']}")
     # (1) INSIDE-PLATE face (60×205) — 2× WH holes on the vertical CL, SAME stock as Plate 2
     bpx, bpy = 950, 110
-    ax.add_patch(Rectangle((bpx, bpy), POCK_W, POCK_H, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    ax.add_patch(Rectangle((bpx, bpy), POCK_W, POCK_H, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     hbx = bpx + POCK_W/2
     for hy in (bpy + POCK_BP_HOLE_EDGE, bpy + POCK_H - POCK_BP_HOLE_EDGE):
         _hole(ax, hbx, hy, HOLE_CLR)
@@ -233,13 +233,13 @@ def sheet1():
     ax.text(bpx + POCK_W/2, bpy - 36, f"2× {fmt_dia(HOLE_CLR)} (WH) —\nsame stock as Plate 2", fontsize=5, ha="center", va="top", color=C_DIM, **FONT, zorder=6)
     # (2) L-CLEAT front-plate face (HANGER_L_LEN × CLEAT_UP) — the welded end on the LEFT, 2 BC-W screw holes at the bar mid-height
     spx, spy = 1160, 158
-    ax.add_patch(Rectangle((spx, spy), HANGER_L_LEN, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    ax.add_patch(Rectangle((spx, spy), HANGER_L_LEN, CLEAT_UP, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     for sy_ in cl.SCREW_YD_W:
         _hole(ax, spx + sy_, spy + CLEAT_T + SCREW_Z, cl.SCREW_CLR, cl=6)
     ax.text(spx + HANGER_L_LEN/2, spy + CLEAT_UP + 14, "L-CLEAT FRONT-PLATE FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
     ax.text(spx + HANGER_L_LEN/2, spy - 40, f"{IBC_BC_SCREW_N}× Ø{cl.SCREW_CLR:g} (BC-W) — #12-14 self-drillers", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(spx + HANGER_L_LEN/2, spy - 52, "L-cleat cut + drilled per PLATE 7 (Sheet 3)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    ax.text(spx + HANGER_L_LEN/2, spy - 70, "L plate end fillet-welded\nto the inside plate (W5)", fontsize=5, ha="center", va="top", color=C_CL, **FONT, zorder=6)
+    ax.text(spx + HANGER_L_LEN/2, spy - 70, "L plate end fillet-welded\nto the inside plate (W5)", fontsize=5, ha="center", va="top", color=C_OUT, **FONT, zorder=6)
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
@@ -274,9 +274,9 @@ def sheet2():
     barW, barH, barT = CLEAT_W, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T
     # END SECTION (looking along the bar): the L corner + the bar dropped in + one self-driller into its front wall
     cx, cy = 120, 165
-    ax.add_patch(Rectangle((cx, cy), CLEAT_T, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=6))        # front plate (bar FRONT, −X)
-    ax.add_patch(Rectangle((cx, cy), CLEAT_T + barW, CLEAT_T, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=6))  # horizontal leg (bar sits on)
-    ax.add_patch(Rectangle((cx + CLEAT_T, cy + CLEAT_T), barW, barH, fc=C_FRAME, ec=C_OUT, lw=1.0, alpha=0.35, zorder=5))  # bar, dropped in
+    ax.add_patch(Rectangle((cx, cy), CLEAT_T, CLEAT_UP, fc="white", ec=C_OUT, lw=1.5, zorder=6))        # front plate (bar FRONT, −X)
+    ax.add_patch(Rectangle((cx, cy), CLEAT_T + barW, CLEAT_T, fc="white", ec=C_OUT, lw=1.5, zorder=6))  # horizontal leg (bar sits on)
+    ax.add_patch(Rectangle((cx + CLEAT_T, cy + CLEAT_T), barW, barH, fc="none", ec=C_OUT, ls=(0, (4, 2)), lw=1.0, alpha=0.35, zorder=5))  # bar, dropped in
     ax.add_patch(Rectangle((cx + CLEAT_T + barT, cy + CLEAT_T + barT), barW - 2 * barT, barH - 2 * barT, fc=BG, ec=C_OUT, lw=0.6, zorder=5.5))  # its hollow
     ax.text(cx + CLEAT_T + barW / 2, cy + CLEAT_T + barH * 0.72, "BAR", fontsize=4.2, ha="center", va="center", rotation=90,
             color=C_DIM, **FONT, zorder=7)
@@ -288,10 +288,10 @@ def sheet2():
            "#12-14 × ¾in\nself-driller\n(BC-C)", fs=4.6, font=FONT, ha="right", va="center", color=C_DIM)
     # FACE of the front plate — the upright lap on the LEFT (W3 top + bottom), the L leg to the right, 2 screw holes
     fx, fy = 235, 165
-    ax.add_patch(Rectangle((fx, fy), CLEAT_FP, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
-    ax.plot([fx + S, fx + S], [fy, fy + CLEAT_UP], color=C_CL, lw=0.8, ls=(0, (4, 2)), zorder=5)   # upright edge / bar end
+    ax.add_patch(Rectangle((fx, fy), CLEAT_FP, CLEAT_UP, fc="white", ec=C_OUT, lw=1.5, zorder=4))
+    ax.plot([fx + S, fx + S], [fy, fy + CLEAT_UP], color=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=5)   # upright edge / bar end
     for yy, va_ in ((fy + CLEAT_UP, "bottom"), (fy, "top")):                                          # W3 fillets along the lap's top + bottom edges
-        ax.plot([fx, fx + S], [yy, yy], color="#C04040", lw=2.2, zorder=6, solid_capstyle="butt")
+        ax.plot([fx, fx + S], [yy, yy], color=C_OUT, lw=2.6, zorder=6, solid_capstyle="butt")
     hy_ = fy + CLEAT_T + SCREW_Z
     for sy_ in cl.SCREW_YD_C:
         _hole(ax, fx + S + sy_, hy_, cl.SCREW_CLR, cl=6)
@@ -305,13 +305,13 @@ def sheet2():
     draw_dim_v(ax, fx + CLEAT_FP + 16, fy, fy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=5.5, font=FONT)
     draw_dim_v(ax, fx + CLEAT_FP + 40, fy + CLEAT_T, hy_, fmt_mm(SCREW_Z), fs=5.2, font=FONT)        # holes up from the bar seat
     ax.plot([fx + CLEAT_FP, fx + CLEAT_FP + 40], [fy + CLEAT_T, fy + CLEAT_T], **_WIT)
-    ax.text(fx + CLEAT_FP / 2, fy - 43, "front plate — face (W3 = red edges)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(fx + CLEAT_FP / 2, fy - 43, "front plate — face (W3 = heavy edges)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     # PLAN VIEW (top-down) — FAR column (−Yd along +x, X depth along +y → seen from above); the near-column cleat mirrors it
     px0, pyb = 70, 62
-    ax.add_patch(Rectangle((px0 + CLEAT_LEG, pyb + CLEAT_T), S, S, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.0, zorder=4))     # upright (corridor end)
+    ax.add_patch(Rectangle((px0 + CLEAT_LEG, pyb + CLEAT_T), S, S, fc="none", ec=C_OUT, ls=(0, (4, 2)), alpha=0.5, lw=1.0, zorder=4))     # upright (corridor end)
     ax.text(px0 + CLEAT_LEG + S / 2, pyb + CLEAT_T + S / 2, "upright", fontsize=4.2, ha="center", va="center", color=C_DIM, **FONT, zorder=7)
-    ax.add_patch(Rectangle((px0, pyb + CLEAT_T), CLEAT_LEG, barW, fc=C_FRAME, ec=C_OUT, alpha=0.35, lw=1.0, zorder=5))   # bar on the leg
-    ax.add_patch(Rectangle((px0, pyb), CLEAT_FP, CLEAT_T, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))                       # front plate: L length + the upright lap
+    ax.add_patch(Rectangle((px0, pyb + CLEAT_T), CLEAT_LEG, barW, fc="none", ec=C_OUT, ls=(0, (4, 2)), alpha=0.35, lw=1.0, zorder=5))   # bar on the leg
+    ax.add_patch(Rectangle((px0, pyb), CLEAT_FP, CLEAT_T, fc="white", ec=C_OUT, lw=1.2, zorder=6))                       # front plate: L length + the upright lap
     for sy_ in cl.SCREW_YD_C:
         sxp = px0 + CLEAT_LEG - sy_
         ax.add_patch(Rectangle((sxp - IBC_BC_SCREW_D / 2, pyb), IBC_BC_SCREW_D, IBC_BC_SCREW_L, fc=C_SHANK, ec=C_OUT, lw=0.6, zorder=8))
@@ -329,13 +329,13 @@ def sheet2():
     _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16in angle · {fmt_mm(TAB_H)} long · ×{_QTY['Rear-panel bracket (RP)']}")
     tx, ty = 560, 130
     ax.add_patch(Polygon([(tx, ty), (tx + TAB_LEG, ty), (tx + TAB_LEG, ty + TAB_LEG), (tx + TAB_LEG - TAB_T, ty + TAB_LEG),
-                          (tx + TAB_LEG - TAB_T, ty + TAB_T), (tx, ty + TAB_T)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # L-section end — one piece of angle
+                          (tx + TAB_LEG - TAB_T, ty + TAB_T), (tx, ty + TAB_T)], closed=True, fc="white", ec=C_OUT, lw=1.5, zorder=5))  # L-section end — one piece of angle
     ax.text(tx - 4, ty - 14, "weld leg — fillet to post (W7)", fontsize=5, **FONT, zorder=6)
     draw_dim_v(ax, tx + TAB_LEG + TAB_T + 24, ty, ty + TAB_LEG, fmt_in(TAB_LEG), fs=5.5, font=FONT)          # vertical TAB (leg) outside length (label clear of the TAB; thickness is in the subtitle)
     draw_dim_h(ax, tx, tx + TAB_LEG, ty + 18, fmt_in(TAB_LEG), fs=5.5, font=FONT)                        # horizontal weld-leg outside length (in the L opening)
     # face of the TAB (with its Ø9 hole) — to the right
     fx2, fy2 = 720, 130
-    ax.add_patch(Rectangle((fx2, fy2), TAB_LEG, TAB_H, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    ax.add_patch(Rectangle((fx2, fy2), TAB_LEG, TAB_H, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     _hole(ax, fx2 + TAB_LEG/2, fy2 + TAB_H - TAB_HOLE_TOP, TAB_HOLE_D, cl=10)
     draw_dim_v(ax, fx2 + TAB_LEG + 20, fy2, fy2 + TAB_H, fmt_mm(TAB_H), fs=6, font=FONT)
     draw_dim_h(ax, fx2, fx2 + TAB_LEG, fy2 + TAB_H + 18, fmt_stock(TAB_LEG), fs=6, font=FONT)
@@ -348,18 +348,18 @@ def sheet2():
     _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16in angle · {fmt_mm(PRUN_LEN)} long · ×{_QTY['Side-panel L-bracket (SP)']}")
     lx, ly = 1000, 150
     ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
-                          (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
+                          (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc="white", ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
     ax.text(lx - 6, ly + PRUN_LEG + 45, "screw leg: 2× 1/4in flat-head\nthread-cutting (SP2, drilled in place)", fontsize=5, **FONT, zorder=6)
     draw_dim_v(ax, lx - 13, ly, ly + PRUN_LEG, fmt_in(PRUN_LEG), fs=5.5, font=FONT)                 # vertical weld-leg outside length
     draw_dim_h(ax, lx, lx + PRUN_LEG, ly - 13, fmt_in(PRUN_LEG), fs=5.5, font=FONT, above=False)    # horizontal landing-leg outside length
     fx3, fy3 = 1070, 150
-    ax.add_patch(Rectangle((fx3, fy3), PRUN_LEN, PRUN_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    ax.add_patch(Rectangle((fx3, fy3), PRUN_LEN, PRUN_LEG, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     _hole(ax, fx3 + PRUN_LEN/2, fy3 + PRUN_LEG/2, PRUN_HOLE_D, cl=8)
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN, fy3 + PRUN_LEG + 18, fmt_mm(PRUN_LEN), fs=6, font=FONT)
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN/2, fy3 - 16, fmt_mm(PRUN_LEN / 2), fs=5.5, font=FONT, above=False)
     ax.text(fx3 + PRUN_LEN/2, fy3 - 45, "landing (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     fx4, fy4 = 1180, 150                                                                             # SCREW-leg face: the 2 SP2 holes
-    ax.add_patch(Rectangle((fx4, fy4), PRUN_LEN, PRUN_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    ax.add_patch(Rectangle((fx4, fy4), PRUN_LEN, PRUN_LEG, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     for hx_ in (fx4 + SP2_HOLE_END, fx4 + PRUN_LEN - SP2_HOLE_END):
         ax.add_patch(Circle((hx_, fy4 + SP2_HOLE_Y), SP2_SCREW_HEAD_D / 2, fc="none", ec=C_OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=8))   # 82° csk Ø
         _hole(ax, hx_, fy4 + SP2_HOLE_Y, SP2_CLEAR_D, cl=8)

@@ -1396,7 +1396,11 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
 def gate_transport_swing() -> tuple[bool, list[str]]:
     """The hinged panel + drum bay swing SWING_LOCK_DEG inward for transport, but every model draws them deployed, so
     the clash checker never sees the swept volume. check_swing_sweep sweeps the swinging assembly (built in-process)
-    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name)."""
+    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name). It reads only the
+    3D builders and tbs_constants, so a commit that stages neither skips the ~9s sweep."""
+    if not any(f.startswith("src/models/") or f in ("src/generators/tbs_constants.py", "src/generators/dependencies.yml")
+               for f in _staged()):
+        return True, ["no model or constant staged — swing sweep not needed"]
     sys.path[:0] = [_MODELS]
     import check_swing_sweep as cs
     hits = cs.run(0.0)
@@ -1712,6 +1716,24 @@ def _regen_vs_index(scr: str, pngs: list[str], cache: dict) -> list[str]:
     return stale
 
 
+def _prefetch_regens(deps, png_gen: dict, cache: dict) -> None:
+    """Run, concurrently, every generator the part-views gate will need (one temp dir each), so the serial loop below
+    only compares bytes. Same result as regenerating one script at a time — the scripts are independent."""
+    import tempfile
+    need = set()
+    for pv in deps.PART_VIEWS.values():
+        if any(_ref_touched(r) for r in pv["builders"] + pv["sheets"]):
+            need |= {png_gen[p] for p in pv["pngs"] if p not in _staged() and png_gen.get(p)}
+    procs = {}
+    for scr in sorted(need - set(cache)):
+        td = tempfile.mkdtemp(prefix="tbs-views-")
+        procs[scr] = (td, subprocess.Popen([sys.executable, os.path.join(ROOT, scr)], cwd=ROOT,
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                           env={**os.environ, "TBS_DIAGRAMS_DIR": td}))
+    for scr, (td, pr) in procs.items():
+        cache[scr] = td if pr.wait() == 0 else None
+
+
 def gate_part_views() -> tuple[bool, list[str]]:
     import shutil
     deps = _deps()
@@ -1719,6 +1741,7 @@ def gate_part_views() -> tuple[bool, list[str]]:
     png_gen = {o: e["script"] for e in deps.ENTRIES.values() if e["kind"] == "generator" for o in e["outputs"]}
     cache, moved = {}, []
     try:
+        _prefetch_regens(deps, png_gen, cache)
         for part, pv in sorted(deps.PART_VIEWS.items()):
             trig = [r.replace("src/models/", "").replace("src/generators/", "") for r in pv["builders"] + pv["sheets"]
                     if _ref_touched(r)]

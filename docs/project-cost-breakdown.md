@@ -16,7 +16,7 @@
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
-| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,902 | $5,445 | $6,001 |
+| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,889 | $5,432 | $5,988 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $10,882 | $11,604 | $12,365 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,327 | $4,516 | $4,707 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,193 | $1,253 | $1,343 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$39,903** | **$44,935** | **$58,377** |
+| **TOTAL (excl. own transport, lens)** | **$39,890** | **$44,922** | **$58,364** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -153,10 +153,10 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Muslin magnet receptive tape — rubber + iron-oxide sheet, 4 ft cut to 50mm strips (McMaster 1086N12) | $40 | $40 | $40 |
 | Wall-seat saddles ×4 — 8mm + 10mm A36 plate, cut (weld by owner) (ICP-11) | $228 | $228 | $228 |
 | Saddle + far-left-bracket fasteners — 28× M12×75 (91280A734, shared) through-bolts + nuts/washers/splits | $97 | $96 | $96 |
-| Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (4 ft → 24 sleeves) | $52 | $52 | $52 |
+| Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (3 ft → 24 sleeves) | $39 | $39 | $39 |
 | Exterior wall-bolt sealant — film-plane share (24 of 121 bolts: 16 saddle + 8 far-left bracket, 2 polyurethane cartridges) | $6 | $6 | $6 |
 | Wall-seat saddles + far-left brackets — powder coat, flat black (share of the one batch with the walkway + IBC frame) | $10 | $20 | $30 |
-| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,902** | **$5,445** | **$6,001** |
+| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,889** | **$5,432** | **$5,988** |
 <!-- END costing:film -->
 
 
@@ -510,7 +510,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $205 |
 | Pinhole plate | $35 |
-| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,902 |
+| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,889 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,882 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,327 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,193 |
@@ -522,7 +522,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$39,543** |
+| **Scenario A total** | **~$39,530** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -533,7 +533,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $235 |
 | Pinhole plate | $52 |
-| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $5,445 |
+| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $5,432 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $11,604 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,516 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,253 |
@@ -546,7 +546,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$45,735** |
+| **Scenario B total (excl. CDL)** | **~$45,722** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -554,11 +554,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,835 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,822 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$136,405–$166,405** |
+| **Scenario C total** | **~$136,392–$166,392** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

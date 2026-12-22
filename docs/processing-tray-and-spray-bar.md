@@ -122,7 +122,7 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 The processing tray is permanently installed. The three panels are positioned between the film plane
 rails, the middle panel first, and each end panel laps **<!-- BEGIN fact:tray_seam_lap_mm -->41<!-- END fact:tray_seam_lap_mm -->mm** over it (bolt row 20mm in from the over-panel edge) —
 in the gutter the water runs toward the pickup well and sheets down over each lap step; on the floor the fall runs along
-the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + an 18-8 washer and nyloc on the underside — one
+the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + a washer and nyloc on the underside, all 316 — one
 bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge. The over-panel's rim is
 notched over each lap so the under-panel's rim runs through; the corners are folded dog-ears, so the pan has no weld.
 A loose 16 ga 304 **gutter wheel bridge** sits over the gutter at each tray end, on the carriage wheel track: its top
@@ -606,9 +606,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$2,944<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,780<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$617<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$642<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,561<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,422<!-- END costing:tray-spray-total-high -->** |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,952<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,802<!-- END costing:tray-high --> |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$619<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$644<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,571<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,446<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

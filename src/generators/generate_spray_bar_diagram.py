@@ -2073,7 +2073,7 @@ def draw_sheet8():
     leader(ax, seam + LAP * 0.8, z_r + SIL / 2, seam + 34, z_r - 22,
            "SILICONE BED (lap)\n+ top bead (step)", fs=6.5, color="#a04030", font=FONT)
     leader(ax, bx - 3, z_r - T - 6, bx - 34, z_r - T - 16,
-           f"M6×16 316 SS, head UP + 18-8\nwasher + nyloc under — {len(yds)} per seam", fs=6.5, color=C_BOLT_L, font=FONT)
+           f"M6×16 316 SS, head UP + 316\nwasher + nyloc under — {len(yds)} per seam", fs=6.5, color=C_BOLT_L, font=FONT)
 
     # Dims
     draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, f"{fmt_mm(LAP)} LAP", fs=6, font=FONT)
@@ -2101,7 +2101,7 @@ def draw_sheet8():
         "near rim), so the lap edge is not a dam.",
         "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the over-panel's rim notch at "
         "each seam end is silicone-filled.",
-        f"5. {len(yds)}× M6×16 316 SS per seam ({PROC_TRAY_SEAM_BOLT_N} total), head UP, 18-8 washer + nyloc underneath; "
+        f"5. {len(yds)}× M6×16 316 SS per seam ({PROC_TRAY_SEAM_BOLT_N} total), head UP, 316 washer + nyloc underneath; "
         f"Ø6.6 holes in a row {fmt_mm(PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd "
         f"{fmt_num(yds[0])} (gutter floor), {fmt_num(yds[1])}, {fmt_num(yds[2])} … {fmt_mm(yds[-1])} from the near rim "
         f"({fmt_mm(pitch)} pitch). Grip ≈ 4mm (2 × {fmt_mm(TRAY_FLOOR_Z)} sheet + bed).",
@@ -2580,7 +2580,7 @@ def draw_sheet11():
     # ── callouts ──
     leader(ax, (s1a + s1b) / 2, D * 0.62, s1a - 0.6 * ROW, D * 0.62,
            f"SEAM 1 — {fmt_mm(LAP)} SHINGLE LAP: LEFT END panel\nOVER the middle · silicone bed + top bead\n"
-           f"{len(yds)}× M6×16 316 SS, head UP, 18-8\nwasher + nyloc under — SHEET 8",
+           f"{len(yds)}× M6×16 316 SS, head UP, 316\nwasher + nyloc under — SHEET 8",
            ha="right", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
     leader(ax, (s2a + s2b) / 2, D * 0.62, s2b + 3.6 * ROW, D * 0.62,
            f"SEAM 2 — {fmt_mm(LAP)} SHINGLE LAP: RIGHT END\npanel OVER the middle · same seal + bolts\n"
@@ -2797,7 +2797,7 @@ def draw_sheet11():
         f"{fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset {fmt_mm(GW)} in from the near edge; then the {fmt_mm(R)} rims "
         f"with dog-ear (pinch) corners — no cut, no weld.",
         f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it; silicone bed + top bead, "
-        f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + 18-8 washer + nyloc under — SHEET 8.",
+        f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
         f"6. Set on tapered HDPE shims: slope shims give the 1:{round(1 / PROC_TRAY_SLOPE)} Yd floor fall; the gutter "
         f"shim gives the 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} gutter fall (Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} → "
         f"Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)}); the sheet flexes to follow; the well bottom rests on Z0.",

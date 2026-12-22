@@ -40,12 +40,13 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 hex | M6×40 Gr.8.8 zinc 91280A342 (38 of 50) | grating clips 36, left beam locks 2 |
 | M6 pan | M6×25 zinc 92005A430 (16 of 50) | ply-mount joints 12, pinhole-plate mount 4 |
 | M6 FH | M6×20 18-8 92125A240 (24 of 25) | SP1 side boards 16, film clevis bases 8 |
-| M6 FH | M6×12 316 93395A354 (32 of 50) | skate axles 16, Z bars 12, lift-out L brackets (tapped) 4 |
+| M6 FH | M6×12 18-8, 92125A family (32 used; part no. to confirm) | skate axles 16, Z bars 12, lift-out L brackets (tapped) 4 |
 | M6 set | M6×8 flat-tip 18-8 92605A127 (24 of 25) | film way stops 12, X-carriage gibs 8, light-trap stile-plug locks 4 |
 | M6 knob | star knob M6×16 2907T56 | pinhole retaining ring 4, film TR rail brake 1 |
 | M6 tee-nut | 98965A320, one 50-pack (38 used) | SP1 16, filters 6, SV-02/DV-02 4, ACC-01/02 4, EP enclosure 4, shelf 4 |
 | M4 FH | M4×8 18-8 92125A188 (42 of 100) | ACM → tapped frame leg 28, rack-back stops 8, brake seats 6 |
-| M6 nyloc / washer | 93625A250 / 93475A250 (18-8) | spray, electrical, film, tray seam (the serrated flange nut retired) |
+| M6 nyloc / washer | 93625A250 / 93475A250 (18-8) | spray, electrical, film |
+| M6 nyloc / washer, 316 | 316 nylon-insert locknut + 316 flat washer (part nos. to confirm) | tray seam (with the 316 M6×16 bolt: the wet joint all 316) |
 | M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; film guides + walkway half-laps |
 | #8 wood FH | #8×1-1/4 90031A201 (67 of 100) | pump feet 20, shirt spacer blocks 24, apron battens + Fan-B cleat 13, solar rest rails 10 |
 | #14 rounded | #14×3/4 zinc sheet-metal 90190A313 (155 of 200) | pipe P-clips 123, rear-panel brackets 6, Fan-B louvre plate 4, cable clips on ply 22 |

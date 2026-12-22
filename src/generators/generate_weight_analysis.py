@@ -17,6 +17,7 @@ docs/assets/weight-analysis-sheet4.png  — Materials Exhausted state distributi
 docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 """
 
+from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
 from tbs_constants import WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T
 import os
@@ -255,9 +256,9 @@ def _walkway_left_weight():
     """Left walkway (removable lift-out): grating + drum-exit punch-out grating + 5
     FLOOR-LEG CANTILEVER brackets (post + foot plate + arm; the 3 punch-out brackets get
     extended arms) (rev 2026-06-07 — floor-leg cantilevers replace the edge beam)."""
-    # Grating: 300mm × 2362mm + punch-out extension (300mm × 760mm).
+    # Grating: 300mm × 2362mm + the punch-out tab (300mm × its Yd run, ears over the end arms included).
     grate_area = (WALKWAY_W / 1000) * (C_WID / 1000)
-    punch_len = (WALKWAY_LEFT_WIDE_YD_R - WALKWAY_LEFT_WIDE_YD_L) / 1000.0
+    punch_len = (WALKWAY_LEFT_TAB_YD_R - WALKWAY_LEFT_TAB_YD_L) / 1000.0
     punch_grate_area = ((WALKWAY_LEFT_WIDE_W - WALKWAY_W) / 1000.0) * punch_len
     grate_kg = (grate_area + punch_grate_area) * GRATING_KG_PER_M2
     # 5 steel floor-leg cantilever brackets.

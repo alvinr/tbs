@@ -862,6 +862,14 @@ walkway_near_wide_x_r_mm:
   unit: mm
   owner: walkway-report.md
   display: comma
+walkway_near_wide_ear_mm:
+  constant: WALKWAY_NEAR_WIDE_EAR
+  unit: mm
+  owner: walkway-report.md
+walkway_left_tab_ear_mm:
+  constant: WALKWAY_LEFT_TAB_EAR
+  unit: mm
+  owner: walkway-report.md
 walkway_near_wide_w_mm:
   constant: WALKWAY_NEAR_WIDE_W
   unit: mm

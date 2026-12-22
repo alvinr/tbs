@@ -4,9 +4,9 @@
 """GRP walkway grating cut plan — molded-FRP 36"×120" panels.
 
 Every walkway grate piece is taken from the SAME outline functions the walkway 3D model builds
-from (generate_walkway_model: near_removable_rect, near_fixed_deck_pts, far_deck_rect,
+from (generate_walkway_model: near_removable_rect, near_fixed_deck_panels, far_deck_rect,
 left_liftout_pts, right_grate_sections_pts), so the cut plan follows the model. Integral tabs and
-notches (near bump-out, left punch-out, muslin notches) stay part of their piece. A run longer
+notches (near bump-out + its arm-covering ears, left punch-out, muslin notches) stay part of their piece. A run longer
 than a panel (molded GRP tops out at 10 ft) gets one seam on the last wall bracket inside the panel
 length, so the seam lands over a support. Pieces are nested bottom-left on their real outlines (both
 orientations), so they tuck in beside the integral tabs. Drawn in mm (labels in mm + inches, the supplier's unit).
@@ -29,8 +29,7 @@ IN = 25.4
 PANEL_L, PANEL_W = 120 * IN, 36 * IN                     # 3048 × 914.4 mm molded-FRP panel
 GAP = 6                                                  # saw kerf + edge allowance between pieces (mm)
 
-C_KEEP = "#C8D8E8"
-C_SEAM = "#B00020"
+C_KEEP = "#FFFFFF"                                       # monochrome fab drawing: white pieces, black edges
 
 
 def _norm(pts, swap=False):
@@ -155,7 +154,7 @@ def nest(items):
 
 def draw_panel(ax, placed, title, start):
     """Draw one panel; pieces get number tags (keyed beside the panel) starting at `start`."""
-    ax.add_patch(Rectangle((0, 0), PANEL_L, PANEL_W, facecolor="#EFEFE8", edgecolor="none", zorder=0))
+    ax.add_patch(Rectangle((0, 0), PANEL_L, PANEL_W, facecolor="white", edgecolor="#9A9A9A", hatch="///", linewidth=0, zorder=0))
     key = []
     for n, (label, pts, ox, oy) in enumerate(placed, start):
         poly = [(x + ox, y + oy) for x, y in pts]
@@ -167,7 +166,7 @@ def draw_panel(ax, placed, title, start):
                 bbox=dict(boxstyle="circle,pad=0.25", facecolor="white", edgecolor=C_OUT, linewidth=0.8))
         if "seam" in label:
             sx = max(xs) if "(A" in label else min(xs)
-            ax.plot([sx, sx], [min(ys), max(ys)], color=C_SEAM, lw=2.0, zorder=3)
+            ax.plot([sx, sx], [min(ys), max(ys)], color=C_OUT, lw=2.4, ls=(0, (6, 3)), zorder=3)
         key.append(f"{n}  {label} — {fmt_num(w)} × {fmt_num(h)} mm ({w / IN:.1f}\" × {h / IN:.1f}\")")
     ax.add_patch(Rectangle((0, 0), PANEL_L, PANEL_W, fill=False, edgecolor=C_OUT, linewidth=2.0, zorder=5))
     ax.text(PANEL_L + 80, PANEL_W, "\n".join(key), ha="left", va="top", fontsize=6.4, color=C_OUT)
@@ -188,8 +187,8 @@ def main():
     fig.suptitle(f"TBS-001  ·  GRP Walkway Grating Cut Plan  ·  {len(panels)}× 36\"×120\" molded-FRP panels  ·  GRIT FACE UP",
                  fontsize=11, fontweight="bold", y=0.995)
     fig.text(0.5, 0.008, "ALL PIECES DRAWN GRIT FACE UP (the walking face, seen from above) — mark out and cut with the grit face up; a flipped piece is a mirror-image part · "
-             "piece outlines come from the walkway 3D model · blue = cut piece (tabs + notches integral) · "
-             "tan = offcut · red line = seam, on a wall bracket within the 10 ft panel length · "
+             "piece outlines come from the walkway 3D model · white = cut piece (tabs, ears + notches integral) · "
+             "hatched = offcut · heavy dashed line = seam, on a wall bracket within the 10 ft panel length · "
              "riser holes + ribbon slots are field-cut at fit-up", ha="center", fontsize=6.5, color="#505050")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97))
     out = os.path.join(DIAGRAMS_DIR, "grp-cutplan.png")

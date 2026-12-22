@@ -63,7 +63,7 @@ The 300mm width is kept for now. Widening to 457mm would cover more of the open 
 every wall-bracket arm (the 510mm widened arm already needs the 3×1 tube at SF 1.80), so it would
 mean re-sizing the brackets and re-checking tray access.
 
-The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 8–10mm bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (the arms reach 310mm, 510mm in the widened zone, so the inner edge bears on the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
+The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 8–10mm bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (the arms reach 310mm, 510mm in the widened zone, so the inner edge bears on the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. A piece that ends on a cantilever arm covers the whole arm: the widened near panel runs an ear past each transition joint (§3.2) and the left punch-out tab runs half an arm past its end brackets (§5.3). The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ---
 
@@ -145,11 +145,12 @@ the deck — through the same 350×200×6mm reinforcing plate. The drilled plate
 
 **Width transition:** The fixed near deck is three grate panels — standard, widened, standard — that
 butt at the two transition brackets (the door-end band ahead of them is a separate lift-out, §5.4) (the end widened brackets), where the grating changes from
-300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm. A 40×500×5mm flat
+300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm and butt on its centerline. A 40×500×5mm flat
 bearing plate is welded centered on the arm top at each transition, and that arm is set down 5mm
-so the plate top sits at the deck seat level of the other arms. The narrow panel occupies the
-inner 300mm of the plate; the wide panel occupies the full 500mm. Stainless hold-down clips retain each grating
-section independently on either side of the transition.
+so the plate top sits at the deck seat level of the other arms; each panel end bears on half of it. The narrow panel occupies the
+inner 300mm of the arm. Beyond it, the wide panel's outer 200mm band runs <!-- BEGIN fact:walkway_near_wide_ear_mm -->38.1<!-- END fact:walkway_near_wide_ear_mm -->mm past the joint, half the 3in arm width, as an
+ear that covers the rest of the arm; the ear is notched <!-- BEGIN fact:walkway_near_wide_ear_mm -->38.1<!-- END fact:walkway_near_wide_ear_mm --> × 300mm round the narrow panel's end. Stainless hold-down clips retain each panel
+independently on either side of the transition, the wide panel's outer pair on its ears.
 
 ![TBS-001 Walkway — Sheet 8: Width Transition Detail](assets/walkway-sheet8.png)
 
@@ -314,7 +315,8 @@ A plate is needed because container cross-members are **not dimensionally standa
 
 The operator steps out of the revolving-door light lock at its interior face, where a standard
 300mm walkway would leave only ~20mm of landing before the processing-tray basin. The left
-walkway is therefore **deepened to 600mm over the drum opening** (Yd 800–1,560) — a ~600 × 760mm
+walkway is therefore **deepened to 600mm over the drum opening**: its grate tab runs <!-- BEGIN fact:walkway_left_tab_ear_mm -->50.8<!-- END fact:walkway_left_tab_ear_mm -->mm (half the 4in arm width) past
+the centerlines of the end extended arms at Yd 800 and 1,560, so it covers both arms. That gives a ~600 × 860mm
 landing centered on the exit, the counterpart of the near-walkway widened section (§3.2). It is
 carried by the 3 middle floor-leg brackets on their extended 4×1 arms (§5.1). Its grate lifts out with the
 rest of the left walkway grate; the brackets and arms stay fixed to the floor, and the hinged panel swings over
@@ -674,7 +676,7 @@ Shop drawings for the GRP grating (section outlines, cut features, panel joints 
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their ten pieces, the drum-exit punch-out, near bump-out, spray-bar slits, muslin notches, the panel joints and far-deck seam, and the WF5 hold-down-clip positions |
+| 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their ten pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, and the WF5 hold-down-clip positions |
 | Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
 | 11 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×60mm floor-leg foot plate (4 holes), each hole located from the plate edges |
 

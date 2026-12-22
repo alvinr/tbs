@@ -176,7 +176,7 @@ optional max-Blue-fill top-up is therefore transport-validated.
 ### 5.1 Summary Comparison
 
 Side-by-side comparison of the states with CG positions and a summary table.
-The dry state is nearly balanced; the camera-ready/loaded states shift the CG rearward by ~<!-- BEGIN weight:wt-cg-shift -->840<!-- END weight:wt-cg-shift -->mm (the lighter exhausted return state by ~<!-- BEGIN weight:wt-cg-shift-ex -->655<!-- END weight:wt-cg-shift-ex -->mm).
+The dry state is nearly balanced; the camera-ready/loaded states shift the CG rearward by ~<!-- BEGIN weight:wt-cg-shift -->845<!-- END weight:wt-cg-shift -->mm (the lighter exhausted return state by ~<!-- BEGIN weight:wt-cg-shift-ex -->655<!-- END weight:wt-cg-shift-ex -->mm).
 
 ![TBS-001 — Weight Analysis: Summary Comparison](assets/weight-analysis-sheet1.png)
 
@@ -259,7 +259,7 @@ end. The hinged panel is also swung ~56° about the pivot, keeping its mass
 in the front (door-end) half.
 
 When liquids are added and the panel and doors are deployed (camera ready),
-the CG shifts rearward to X=<!-- BEGIN weight:wt-ready-x -->3,595<!-- END weight:wt-ready-x -->mm (~<!-- BEGIN weight:wt-cg-shift -->840<!-- END weight:wt-cg-shift -->mm past the dry CG). The doors
+the CG shifts rearward to X=<!-- BEGIN weight:wt-ready-x -->3,595<!-- END weight:wt-ready-x -->mm (~<!-- BEGIN weight:wt-cg-shift -->845<!-- END weight:wt-cg-shift -->mm past the dry CG). The doors
 swing open flat against the side walls (X=0–1,221mm), redistributing
 <!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg from X≈−70 to X≈610, while 1,800 kg of water loads in the IBC stack
 zone (X=4,693–5,893mm). This creates a <!-- BEGIN weight:wt-ready-fr -->35.3<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.7<!-- END weight:wt-ready-rr -->% front/rear split — the heavy

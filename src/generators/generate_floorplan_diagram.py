@@ -36,7 +36,7 @@ import matplotlib.patches
 
 from tbs_constants import WALKWAY_NEAR_WIDE_EAR, WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import *
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_legend, leader, fmt_mm, fmt_dia, fmt_num
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_legend, leader, fmt_mm, fmt_dia, fmt_num, LBL_BG
 
 # ── Palette (local overrides removed — equipment colors + BG/FONT from tbs_constants) ──
 C_RAIL        = "#5A3E00"
@@ -168,7 +168,7 @@ def floor_plan():
     for hx in np.arange(FP_X_L + 100, FP_X_R, 200):
         ax.plot([hx, hx + 60], [FP_Y, FP_Y], color=C_FILM, lw=1.5, zorder=5, alpha=0.5)
     ax.text(PH_X, FP_Y + 30,
-            f"IMAGE PLANE / FILM FABRIC  ({fmt_num(FP_W)}×{fmt_mm(FP_H)} frame; muslin cut {MUSLIN_CUT_W}×{MUSLIN_CUT_H})  Y={fmt_mm(FP_Y)}",
+            f"IMAGE PLANE / FILM FABRIC  ({fmt_num(FP_FRAME_W)}×{fmt_mm(FP_FRAME_H)} frame; muslin cut {MUSLIN_CUT_W}×{MUSLIN_CUT_H})  Y={fmt_mm(FP_Y)}",
             color=C_FILM, fontsize=7, ha="center", va="bottom", **FONT, backgroundcolor=BG)
 
     # ── Pinhole ───────────────────────────────────────────────────────────────
@@ -211,7 +211,7 @@ def floor_plan():
     # Electrical panel (thin strip at Y=0) — Z=1500–2100 (rev11: dropped 150 for brace-beam clearance)
     equip_rect(ax, EP_X, 0, EP_W, 80, C_ELEC,
                "ELEC\nPANEL", zorder=7, alpha=0.95)
-    # Battery bank (slim profile, 120mm depth)
+    # Battery bank (BA_D deep off the wall)
     equip_rect(ax, BA_X, 0, BA_W, BA_D, C_BATT,
                "BATT.", zorder=7, alpha=0.85)
     # Chemistry prep shelf — fold-down, drawn deployed (stowed it is flat against the wall)
@@ -313,10 +313,10 @@ def floor_plan():
                             zorder=1, alpha=0.35))
     ax.text((PROC_TRAY_X_L + PROC_TRAY_X_R) / 2,
             (PROC_TRAY_YD_NEAR + PROC_TRAY_YD_FAR) / 2,
-            "PROCESSING TRAY  (304 SS, 50mm rim)\n"
-            f"spray bar wash · sump at X={PROC_TRAY_DRAIN_X} (slope to IBC corner)",
+            f"PROCESSING TRAY  (304 SS, {fmt_mm(PROC_TRAY_RIM)} rim)\n"
+            f"spray bar wash · near-rim gutter to the pickup well at X={PROC_TRAY_DRAIN_X}",
             color=C_DIM, fontsize=6.5, ha="center", va="center", **FONT,
-            alpha=0.7, zorder=4)
+            zorder=8, bbox=LBL_BG)
 
     # ── Perimeter walkway (4 mitered panels as polygons) ────────────────────
     from matplotlib.patches import Polygon
@@ -433,7 +433,7 @@ def floor_plan():
     draw_dim_h(ax, 0, ZONE_L_END, -PAD_B + 600, f"{fmt_mm(ZONE_L_END)}\nLEFT ZONE", fs=6, font=FONT)
     draw_dim_h(ax, ZONE_L_END, ZONE_R_START, -PAD_B + 600, f"{fmt_mm(ZONE_R_START-ZONE_L_END)} OPTICAL ZONE", fs=6, font=FONT)
     draw_dim_h(ax, ZONE_R_START, C_LEN, -PAD_B + 600, f"{fmt_mm(C_LEN-ZONE_R_START)} RIGHT ZONE", fs=6, font=FONT)
-    draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{fmt_mm(FP_W)}  FILM PLANE WIDTH", fs=6, font=FONT)
+    draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{fmt_mm(FP_W)}  FILM PLANE RAIL SPAN", fs=6, font=FONT)
     draw_dim_v(ax, C_LEN + FP_DIM_DX, 0, FP_Y, f"Y={fmt_mm(FP_Y)}\nFILM PLANE\nDEPTH", fs=6, right=True, font=FONT)
 
     # ── Shadow-free proof callout ─────────────────────────────────────────────
@@ -455,10 +455,10 @@ def floor_plan():
         (C_WASTE_IBC, "Waste IBC ×1 (bottom far)"),
         (C_EVAP,    "Evap duct penetration (cooler external)"),
         (C_ELEC,  "Electrical panel"),
-        (C_BATT,  "Battery bank (slim 120mm)"),
+        (C_BATT,  f"Battery bank ({fmt_mm(BA_D)} deep)"),
         (C_WOOD,  "Chemistry prep shelf (fold-down, shown deployed)"),
         (C_PUMP,  "Equipment panel (pumps+filters, IBC corridor)"),
-        (C_FILM,      f"Muslin image plane ({fmt_num(FP_W)}×{fmt_mm(FP_H)})"),
+        (C_FILM,      f"Muslin image plane ({MUSLIN_CUT_W}×{fmt_mm(MUSLIN_CUT_H)})"),
         (C_PINHOLE,   f"Pinhole Ø{PH_D}"),
         (C_OPT,       f"Optical axis ({PH_F:,.0f}mm focal length)"),
         (C_PINHOLE,   "Revolving light-trap drum"),

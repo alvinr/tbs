@@ -32,7 +32,7 @@ from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
 from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
 from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
-from tbs_constants import FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
+from tbs_constants import FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
 from tbs_constants import RWK_UPSTAND_T, RWK_LOCK_SIDE_L, RWK_LOCK_CLR_D, RWK_LOCK_YD_PLATE, RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH  # noqa: E402
 from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF, M12_NUT_H, M12_NUT_AF  # noqa: E402
 from tbs_constants import FP_CARRIAGE_INSET, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_ARM, FP_GUIDE_BOT_GAP, FP_GUIDE_TOP_GAP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_PIN_L, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP, FP_GUIDE_SCREW_Z, FP_GUIDE_PLAY_SET, FP_GUIDE_PLAY_NOM, FP_RACK_STOP_ZC
@@ -44,7 +44,7 @@ from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL
 from tbs_title_block import title_block
 from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v, dim_arrows,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry,
-                         fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_stock, fmt_tube)
+                         draw_cl_h, fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_stock, fmt_tube)
 from tbs_constants import (XSLIDE_CARR_H, XSLIDE_X_NOTCH_D, FP_HANGER_BOLT_X, FP_CLEVIS_BOLT_H,
                            FP_J1_COL_X, FP_LIFT_L_W, FP_LIFT_L_UP, LEFT_CUT_YD, FP_BR_CLEAT_UP_H, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
                            FP_ZLOCK_OFFSET, FP_LOCK_LEVER_HUB_D, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_J1_SPACER_W, FP_F_MAX)
@@ -2293,6 +2293,18 @@ def sheet_e9():
            f"encased ceramic magnet\n{fmt_dia(MAG_D)} × {fmt_mm(MAG_H)}", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, mag_cx + MAG_KNOB_W / 2, y_c + MAG_H + MAG_KNOB_L - 4, 96, 44,
            f"two-arm knob on the M6 stud\n(65035K26, {MAG_KNOB_W}×{MAG_KNOB_L}mm)", fs=6, font=FONT, bbox=LBL_BG)
+    # ACM → frame: M4 × FP_ACM_SCREW_L flat-head from the image side, head flush in the ACM under the receptive strip,
+    # threaded through the flat leg (tapped, Sheet F8 C), its tip FP_ACM_SCREW_TAIL behind the leg.
+    from tbs_constants import FP_ACM_SCREW_IN
+    m4, hd, hh = 4.0, 8.0, 2.3
+    sx, s_top, s_bot = FP_ACM_SCREW_IN, DIBOND_T, -t - FP_ACM_SCREW_TAIL
+    ax.add_patch(Rectangle((sx - m4 / 2, s_bot), m4, s_top - hh - s_bot, fc="white", ec=OUT, lw=0.7, zorder=9))
+    ax.add_patch(Polygon([(sx - hd / 2, s_top), (sx + hd / 2, s_top), (sx + m4 / 2, s_top - hh), (sx - m4 / 2, s_top - hh)],
+                         closed=True, fc="white", ec=OUT, lw=0.8, zorder=9))
+    leader(ax, sx + m4 / 2, s_bot + 1, sx + MAG_D, s_bot - FP_ACM_SCREW_IN / 2,
+           f"M4×{FP_ACM_SCREW_L} 18-8 flat-head, ACM → frame ({FP_ACM_SCREW_N}, top + sides): head flush\n"
+           f"under the strip, into the M4 tap THRU the flat leg (Sheet F8 C),\ntip {fmt_mm(FP_ACM_SCREW_TAIL)} behind it, Loctite 243",
+           fs=6, font=FONT, bbox=LBL_BG)
     draw_dim_h(ax, 0, edge_x, -15, f"{fmt_mm(edge_x)}", fs=6, font=FONT, above=False)
     draw_dim_h(ax, edge_x, mag_cx, -8, f"{MAG_INSET}mm", fs=6, font=FONT, above=False)
     draw_dim_h(ax, tape_x0, edge_x, -8, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
@@ -2338,7 +2350,7 @@ def sheet_e9():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET E9 OF E10",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Muslin magnetic mount — receptive strip + threaded encased ceramic magnets with knobs (section, corner elevation, spec)",
+                subtitle="Muslin magnetic mount — ACM on the frame, receptive strip + threaded encased ceramic magnets with knobs (section, corner elevation, spec)",
                 scale_note="VIEW A 1:1 · VIEW B FRONT ELEVATION · mm",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
@@ -2398,7 +2410,7 @@ def sheet_f1():
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
         ("M8×12 flat-head", "rail end → seat (flush)", "2/end", "18-8", "Sheet F9/F10/F11"),
         (f"M4×{FP_RACK_STOP_SCREW_L} flat-head", "rack-back stop → rail web (flush)", "2/rail", "18-8", "Sheet F2"),
-        (f"M4×{FP_ACM_SCREW_L} flat-head", "ACM → frame leg, tapped (head flush)", "~30 total", "18-8", "Sheet F8"),
+        (f"M4×{FP_ACM_SCREW_L} flat-head", "ACM → frame leg, tapped (head flush)", f"{FP_ACM_SCREW_N} total", "18-8", "Sheets F8 C / E9 A"),
         (f"M6×{FP_BRIDGE_SCREW_L} flat-head", "stub → lift-out L bracket, tapped (flush)", "2/brkt", "A4", "Sheet F10"),
         ("Ø8×20 dowel, pressed", "lift-out: saddle seat → rail (near end)", "2/rail", "18-8", "Sheet F9/F10"),
         ("M6×10 thumb screw", "seat gusset → web · L → bottom flange (tapped)", "2/rail", "plastic/SS", "Sheet F9/F10"),
@@ -3358,39 +3370,38 @@ def sheet_f8():
     draw_dim_h(axB, 0, leg, -14, f"{fmt_stock(leg)} leg", fs=5.6, font=FONT, above=False)
     axB.text(-30, 218, "B — WELDED CORNER", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
 
-    # ── View C — member section (angle + ACM + muslin capture) ─────────────────
+    # ── View C — member section of the angle alone + the M4 tap row (single part → monochrome; the ACM, its screws
+    #    and the muslin are assembled on Sheet E9 View A) ──────────────────────────────────────────────────────────
+    from tbs_constants import FP_ACM_SCREW_IN, FP_ACM_SCREW_END, FP_ACM_SCREW_N_TOP, FP_ACM_SCREW_N_SIDE, fp_acm_screw_xs
     axC = fig.add_axes([0.52, 0.10, 0.42, 0.34]); axC.set_aspect("equal"); axC.axis("off")
     axC.set_xlim(-18, leg + 40); axC.set_ylim(-18, leg + 34)
-    # ONE continuous L-angle section (single rolled/extruded piece with an inside fillet — not two parts)
     fr = at
     fill_arc = [(at + fr + fr * np.cos(np.radians(a)), at + fr + fr * np.sin(np.radians(a))) for a in np.linspace(270, 180, 8)]
     l_pts = [(0, 0), (leg, 0), (leg, at)] + fill_arc + [(at, leg), (0, leg)]
-    axC.add_patch(plt.Polygon(l_pts, closed=True, facecolor="#DCE4EC", edgecolor=OUT, lw=1.3, hatch="///", zorder=3))
-    acm_x, acm_z0 = at, at + fr                           # ACM BUTTS the vertical leg (back face on the leg's inner face), raised ABOVE the fillet ridge
-    acm_h = leg - acm_z0 - 4
-    axC.add_patch(Rectangle((acm_x, acm_z0), DIBOND_T, acm_h, fc=C_ACM, ec=OUT, lw=0.8, zorder=4))          # ACM backing, flush to the vertical leg
-    axC.add_patch(Rectangle((acm_x + DIBOND_T, acm_z0), 0.8, acm_h, fc=C_MUSLIN, ec="none", zorder=5))      # muslin on the ACM face
-    sy = acm_z0 + acm_h * 0.5                             # mid-height of the ACM, clear above the curved fillet ridge
-    # ACM → frame: M4 flat-head from the IMAGE side (countersunk flush in the ACM, hidden under the steel magnet strip),
-    # threaded through the leg, its tip standing FP_ACM_SCREW_TAIL behind it.
-    sl = FP_ACM_SCREW_L
-    xf = acm_x + DIBOND_T                                  # ACM image face
-    axC.add_patch(Rectangle((xf - sl, sy - 2), sl - 2.3, 4, fc="white", ec=OUT, lw=0.7, zorder=10))          # M4 shank
-    for k in range(1, 7):                                  # thread crests through the leg and past it
-        axC.plot([xf - sl + 0.7 * k] * 2, [sy - 2, sy + 2], color=OUT, lw=0.4, zorder=11)
-    axC.add_patch(Polygon([(xf, sy - 4), (xf - 2.3, sy - 2), (xf - 2.3, sy + 2), (xf, sy + 4)], closed=True, fc="white", ec=OUT, lw=0.8, zorder=10))  # 90° flat head, flush
-    leader(axC, xf - 1.5, sy, leg + 6, sy, f"M4×{FP_ACM_SCREW_L} 18-8 flat-head from the IMAGE side, flush in the\nACM (under the magnet strip), into an M4 tap THRU the\nleg ({fmt_in(at)} of thread; tip {fmt_mm(FP_ACM_SCREW_TAIL)} behind it), ~300mm\npitch, Loctite 243 — occasional removal only", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    axC.add_patch(plt.Polygon(l_pts, closed=True, facecolor="white", edgecolor=OUT, lw=1.3, hatch="///", zorder=3))
+    m4 = 4.0
+    for dy in (-m4 / 2, m4 / 2):                           # the tapped hole through the flat leg (hidden lines)
+        axC.plot([0, at], [FP_ACM_SCREW_IN + dy] * 2, color=OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=6)
+    axC.add_patch(Rectangle((0, FP_ACM_SCREW_IN - m4 / 2), at, m4, fc="white", ec="none", zorder=5))
+    draw_cl_h(axC, -4, at + 6, FP_ACM_SCREW_IN, color=OUT)
+    top_xs, side_xs = fp_acm_screw_xs(FP_FRAME_W), fp_acm_screw_xs(FP_FRAME_H)
+    leader(axC, at, FP_ACM_SCREW_IN, leg + 6, leg * 0.62,
+           f"M4 TAPPED THRU the flat leg, {FP_ACM_SCREW_N} in all:\n"
+           f"top member {FP_ACM_SCREW_N_TOP} at {fmt_mm(top_xs[1] - top_xs[0])}, each side {FP_ACM_SCREW_N_SIDE} at {fmt_mm(side_xs[1] - side_xs[0])},\n"
+           f"first + last {fmt_mm(FP_ACM_SCREW_END)} from each member end (clear of\nthe corner gusset); bottom member none.\n"
+           "Drill the ACM to match (Ø4.5, 90° countersink).", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, at / 2, leg * 0.88, leg + 6, leg * 0.92, "FLAT LEG — the ACM backing lies on its\ninner face (assembly: Sheet E9 View A)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, leg * 0.75, at / 2, leg + 6, leg * 0.22, "UPSTAND — toward the pinhole", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     draw_dim_v(axC, -10, 0, leg, fmt_stock(leg), fs=5.6, font=FONT)
+    draw_dim_v(axC, at + 9, 0, FP_ACM_SCREW_IN, fmt_mm(FP_ACM_SCREW_IN), fs=5.4, font=FONT, right=True)
     draw_dim_h(axC, 0, at, leg + 8, fmt_in(at), fs=5.4, font=FONT)
-    leader(axC, at + DIBOND_T / 2, leg * 0.7, leg + 6, leg * 0.7, f"ACM (Dibond) backing {DIBOND_T}mm\n— carries flatness", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, at + DIBOND_T, leg * 0.3, leg + 6, leg * 0.3, "muslin — held on the ACM face by\nmagnets (Sheet E9)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    axC.text(-18, leg + 22, "C — MEMBER SECTION  (angle + ACM backing)", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
+    axC.text(-18, leg + 22, "C — MEMBER SECTION + M4 TAP ROW", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.90, 0.015]); ax_n.axis("off")   # spacer
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F8 OF F12", drawing_title="MOVEABLE FILM PLANE",
-                subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section",
+                subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row",
                 scale_note="A to scale · B/C enlarged (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)

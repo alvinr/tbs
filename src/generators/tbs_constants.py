@@ -508,6 +508,22 @@ CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
 FP_ACM_SCREW_L    = 8      # ACM → frame M4 flat-head (92125A188) (mm): flush in the ACM's image face, tapped through the ⅛in frame leg
 FP_ACM_SCREW_TAIL = round(FP_ACM_SCREW_L - DIBOND_T - FP_ANGLE_T, 2)   # 1.83 — tip behind the leg, inside the gusset's thickness (mm)
 assert 0 < FP_ACM_SCREW_TAIL < CORNER_PLATE_T, "ACM screw: through the leg, short of the corner gusset's back face"
+FP_ACM_SCREW_IN   = 25     # ACM-screw tap row: from the angle's heel (outer face), on the flat leg behind the ACM, under the magnet strip (mm)
+FP_ACM_SCREW_END  = 200    # first/last ACM-screw tap from each member end — clear of the corner gusset (CORNER_PLATE_CUT) (mm)
+FP_ACM_SCREW_PITCH_MAX = 300   # ACM-screw spacing ceiling along each member (mm)
+assert FP_ACM_SCREW_END > CORNER_PLATE_CUT
+
+
+def fp_acm_screw_xs(member_l):
+    """ACM-screw tap positions along one frame member, from its end (mm): evenly spaced, ≤ FP_ACM_SCREW_PITCH_MAX."""
+    span = member_l - 2 * FP_ACM_SCREW_END
+    n = math.ceil(span / FP_ACM_SCREW_PITCH_MAX) + 1
+    return [round(FP_ACM_SCREW_END + i * span / (n - 1), 1) for i in range(n)]
+
+
+FP_ACM_SCREW_N_TOP  = len(fp_acm_screw_xs(FP_FRAME_W))    # top member (the bottom member carries none)
+FP_ACM_SCREW_N_SIDE = len(fp_acm_screw_xs(FP_FRAME_H))    # each side member
+FP_ACM_SCREW_N      = FP_ACM_SCREW_N_TOP + 2 * FP_ACM_SCREW_N_SIDE
 CORNER_PLATE_HOLE_EDGE = 25    # J5 bolts: from the gusset's outer (frame-heel) edge, on the 2in frame leg (mm) — 75mm to the arm's inner edge, 16mm end distance at the far bolt
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
 CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP

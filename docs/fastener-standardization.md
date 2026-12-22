@@ -44,7 +44,7 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 set | M6×8 flat-tip 18-8 92605A127 (24 of 25) | film way stops 12, X-carriage gibs 8, light-trap stile-plug locks 4 |
 | M6 knob | star knob M6×16 2907T56 | pinhole retaining ring 4, film TR rail brake 1 |
 | M6 tee-nut | 98965A320, one 50-pack (38 used) | SP1 16, filters 6, SV-02/DV-02 4, ACC-01/02 4, EP enclosure 4, shelf 4 |
-| M4 FH | M4×8 18-8 92125A188 (44 of 100) | ACM → tapped frame leg 30, rack-back stops 8, brake seats 6 |
+| M4 FH | M4×8 18-8 92125A188 (42 of 100) | ACM → tapped frame leg 28, rack-back stops 8, brake seats 6 |
 | M6 nyloc / washer | 93625A250 / 93475A250 (18-8) | spray, electrical, film, tray seam (the serrated flange nut retired) |
 | M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; film guides + walkway half-laps |
 | #8 wood FH | #8×1-1/4 90031A201 (67 of 100) | pump feet 20, shirt spacer blocks 24, apron battens + Fan-B cleat 13, solar rest rails 10 |

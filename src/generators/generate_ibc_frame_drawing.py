@@ -999,7 +999,7 @@ def sheet3():
     # stays in the left margin instead of spilling over the frame footprint.
     leader(ax, (ARM_X_TIP_L + 60), (POST_NEAR_YD + ARM_W / 2),
            (ARM_X_TIP_L - 10), (POST_NEAR_YD - 110),
-           "RIGHT-WALKWAY\nCANTILEVER ARMS (×2)\n2×1 SOLID steel bar\n(off-frame, toward −X)",
+           f"RIGHT-WALKWAY\nCANTILEVER ARMS (×2)\n{fmt_in(RWK_ARM_W)[:-2]}×{fmt_in(RWK_AH)} SOLID steel bar\n(off-frame, toward −X)",
            color=C_ARM, fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
 
     # ── Floor flange feet (projected, under the 4 box legs: front + back) ────
@@ -1060,7 +1060,7 @@ def sheet3():
         f"2. Front retaining bars ({BAR_STOCK} RHS) run in Yd at the IBC front (wall → upright per column), front face flush with the uprights' front face, and stop the totes sliding out the front; each end drops into an L-cleat whose front plate (dark, on the −X face) is screwed to the bar — the corridor end's plate laps the upright and is welded to it (BC-C, W3), the wall end's is on the wall hanger (BC-W).",
         f"3. {CORRIDOR_W}mm plumbing corridor (Yd {NEAR_COL_R}-{FAR_COL_L}) stays clear between the IBC columns.",
         f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
-        "5. RIGHT-WALKWAY CANTILEVER ARMS: 2× 2×1 SOLID steel bar project off the front (−X) to carry the right walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
+        f"5. RIGHT-WALKWAY CANTILEVER ARMS: 2× {fmt_shape(RWK_ARM_W, RWK_AH)} SOLID steel bar project off the front (−X) to carry the right walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
         f"6. Corner-joint weld + lashing-ring details, cut list and tolerances: Sheet {TOTAL_SHEETS}.",
     ]
     draw_notes(ax, notes, (X_LO + 40), (YD_LO + 560), spacing=(22),
@@ -1410,7 +1410,7 @@ def sheet5():
     for n0, key in ((XIN0, "inner"), (XOUT0, "outer")):                                    # each half-lap SLOT depth, cut down from the arm top
         draw_dim_v(ax, n0 - 14, _hlz(ARM_KEEP[key]), az + ah/2, f"{fmt_mm(BEAM_KEEP[key])} slot", fs=4.6, font=FONT, lbl_bg=True)
     ax.text((XIN0 + XIN1) / 2 + 8, az - ah/2 - 9, "M5 tap", fontsize=4.4, ha="left", color=C_DIM, **FONT)
-    ax.text((XIN1 + XOUT0)/2, az, "2×1 SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
+    ax.text((XIN1 + XOUT0)/2, az, f"{fmt_in(RWK_ARM_W)[:-2]}×{fmt_in(RWK_AH)} SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
     leader(ax, (XIN0+XIN1)/2, az + ah/2, (XIN0+XIN1)/2 + 55, az + 84, "inner long beam\n(at the arm tip)", fs=6, font=FONT, ha="left")
     leader(ax, (XOUT0+XOUT1)/2, az + ah/2, XOUT1 + 30, az + 48, "outer long beam\n(post end)", fs=6, font=FONT, ha="left")
     # notch depths are sub-30mm → stated as notes (not stacked micro-dims, which crowd the 25.4mm arm); the

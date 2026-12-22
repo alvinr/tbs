@@ -51,6 +51,7 @@ C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
 from tbs_constants import FP_JOINT_TOP_H, FP_RAIL_COPE_D, FP_RAIL_COPE_YD, FP_SADDLE_RAIL_END, FP_JOINT_BOLT_EDGE, FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ, FP_SADDLE_EXT_H, FP_FAR_FLANGE_X, FP_FAR_FLANGE_H, FP_FAR_BOLT_X, FP_FAR_BOLT_DZ, FP_STUB_SEAT_W, FP_STUB_SEAT_L, FP_STUB_GUSSET_H
 from tbs_constants import FP_BRIDGE_SCREW_L, FP_GIB_SCREW_X, FP_GIB_SCREW_L
+from tbs_constants import DIBOND_T, MUSLIN_FRAME_INSET, MAG_TAPE_T, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_BASE_T
 from tbs_constants import C_WID, LEFT_CUT_YD, FP_LIFT_L_UP, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_CLEVIS_END_R, clevis_leg_profile, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIFT_FAR_THUMB_X, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_RAIL_BRAKE_PAD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_SKATE_YC, FP_RACK_STOP_T, FP_RACK_STOP_H, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_YD, FP_RACK_STOP_L, FP_RAIL_FLANGE, SKATE_ROLLER_SP, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SCREW_L, FP_ZBAR_X, FP_LIP_BAR, lip_pieces, FP_RACK_STOP_ZC, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_Z, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_LOAD_Z, SKATE_KEEPER_Z, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H, XSLIDE_X_CARR_FILM, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET, C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR, C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT
 
 C_CLAMP = "#3A3A40"  # toggle rail-brake (fp-cam-clamp, McMaster 5128A63)
@@ -525,7 +526,7 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     padx = cx + cin * FP_RAIL_BRAKE_PAD_X                  # spindle over the (inboard part of the) top flange
     sy = (RY[0] + RY[1]) / 2 + FP_RAIL_BRAKE_SPINDLE_DY    # spindle Y
     xo = inb - cin * CARRIAGE_PLATE_T / 2                  # plate outboard face
-    bw, bl, bt = 0.93 * IN, 0.94 * IN, 0.06 * IN           # base width (X) × length (Y) × thickness
+    bw, bl, bt = FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_BASE_T   # base width (X) × length (Y) × thickness
     by0, by1 = sy - 0.75 * IN - bl, sy - 0.75 * IN         # base Y span (toward the pinhole from the spindle)
     bb = tfz + FP_RAIL_BRAKE_LEDGE_H                       # base underside = seat-ledge top
     d = -cin                                               # outboard direction (toward the rail)
@@ -767,9 +768,10 @@ def film_plane():
     yperp = FP_Y_PARK - AL                        # perp leg projects toward the pinhole (muslin side) — parked
     yin = FP_Y_PARK - AT                          # in-plane leg lies against the ACM front face — parked
     P = [
-        # ACM rigid backing (ghost), seated against the frame in-plane leg
-        draw.ruby_box("Film-plane ACM backing (ghost)", FCX_L, FP_Y_PARK, PZ0, FP_W_CORNER, 4, PZ1 - PZ0,
-                    color=C_PANEL, alpha=0.14),
+        # ACM rigid backing (ghost) on the IMAGE side of the in-plane leg, inside the upstands (Sheets F8 / E9 View A);
+        # the corner gussets are on the leg's far side
+        draw.ruby_box("Film-plane ACM backing (ghost)", FCX_L + AT, yin - DIBOND_T, PZ0 + AT, FP_W_CORNER - 2 * AT, DIBOND_T,
+                    PZ1 - PZ0 - 2 * AT, color=C_PANEL, alpha=0.14),
         # 2x2 6061 Al angle perimeter frame — top / bottom (perp leg + in-plane leg = an L)
         draw.ruby_box("Film frame 2x2 6061 Al angle — top (upstand / muslin spring clip)", FCX_L, yperp, PZ1 - AT, FP_W_CORNER, AL, AT, color=C_FRAME),
         draw.ruby_box("Film frame 2x2 6061 Al angle — top (in-plane leg / ACM seat)", FCX_L, yin, PZ1 - AL, FP_W_CORNER, AT, AL, color=C_FRAME),
@@ -933,7 +935,9 @@ def movement(corner="BL", two_way=False):
     panel = [
         emit_slide(f"304 SS corner plate (Movement {corner})", sp["corner_plate"], -px, -py, -pz),
         *[emit_slide(f"{lbl} (Movement {corner})", q, -px, -py, -pz) for lbl, q in frame_side(sp)],
-        draw.ruby_box(f"ACM film-panel corner — partial ghost (Movement {corner})", ax0 - px, FP_Y - py, az0 - pz, plen, 4, plen, color=C_PANEL, alpha=0.30),
+        draw.ruby_box(f"ACM film-panel corner — partial ghost (Movement {corner})", ax0 + (AT if cin > 0 else 0) - px,
+                      yin - DIBOND_T - py, az0 + (AT if is_bot else 0) - pz, plen - AT, DIBOND_T, plen - AT,
+                      color=C_PANEL, alpha=0.30),
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} upstand (Movement {corner})", ax0 - px, yperp - py, hz_up - pz, plen, AL, AT, color=C_FRAME),
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} in-plane leg (Movement {corner})", ax0 - px, yin - py, hz_in - pz, plen, AT, AL, color=C_FRAME),
         draw.ruby_box(f"Film frame 2x2 6061 — {vlbl} upstand (Movement {corner})", vx_up - px, yperp - py, az0 - pz, AT, AL, plen, color=C_FRAME),
@@ -1051,7 +1055,8 @@ def plane_frame(px, pz, yc):
     def bcyl(name, x, y, z, dia, ln, color, axis):
         return draw.ruby_cylinder(name, x - px, y - yc, z - pz, dia, ln, color=color, axis=axis)
     P = [
-        bx("Film panel (near-invisible, clickable fill) — whole plane", FCX_L, yc, PZ0, W, 4, PZ1 - PZ0, C_PANEL, 0.04),
+        bx("Film panel (near-invisible, clickable fill) — whole plane", FCX_L + AT, yin - DIBOND_T, PZ0 + AT, W - 2 * AT,
+           DIBOND_T, PZ1 - PZ0 - 2 * AT, C_PANEL, 0.04),
         bx("Film frame — top upstand", FCX_L, yperp, PZ1 - AT, W, AL, AT, C_FRAME),
         bx("Film frame — top in-plane", FCX_L, yin, PZ1 - AL, W, AT, AL, C_FRAME),
         bx("Film frame — bottom upstand", FCX_L, yperp, PZ0, W, AL, AT, C_FRAME),
@@ -1373,10 +1378,12 @@ def film_plane_mechanism(part="all"):
         # the film plane itself — ACM rigid backing + 2×2 6061 angle perimeter frame (film_plane()),
         # plus a translucent muslin panel for legibility at overview scale (the ACM ghost alone is faint).
         parts.append(film_plane())
+        # muslin on the ACM's image face (over the receptive strip), inset from the frame edge; drawn thick to read
+        mus_t = 6
         parts.append(ruby_box("Film Plane Screen (muslin)",
-                              FCX_L, FP_Y_PARK, PZ0,
-                              FP_W_CORNER, 6, PZ1 - PZ0,
-                              color=C_FILM, alpha=0.25))
+                              FCX_L + MUSLIN_FRAME_INSET, FP_Y_PARK - FP_ANGLE_T - DIBOND_T - MAG_TAPE_T - mus_t,
+                              PZ0 + MUSLIN_FRAME_INSET, FP_W_CORNER - 2 * MUSLIN_FRAME_INSET, mus_t,
+                              PZ1 - PZ0 - 2 * MUSLIN_FRAME_INSET, color=C_FILM, alpha=0.25))
 
     return '\n'.join(parts)
 

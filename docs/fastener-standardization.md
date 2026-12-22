@@ -57,7 +57,7 @@ extra cost; the tray seam (immersed) stays stainless by owner decision. The self
 (90822A536, 90822A580, 92485A705) and the M8 compression spacer (92871A844) are stainless because the zinc or
 aluminum equivalent costs more or is not sold in the size.
 
-Looked at in pass 2 and left alone: the filter brackets stay M6×60 + Ø18 washer; the film rail ends stay M8×12; the igus flange
+Looked at in pass 2 and left alone: the filter brackets keep the Ø18 washer (their screw is now M6×50, 2026-12-21, so its tip stays inside the skid ply); the film rail ends stay M8×12; the igus flange
 keeps its #10 self-drillers (opening the maker's Ø5.3 holes leaves under 1mm to the ball housing). The sections below are the earlier decision history.
 
 ## Target end state

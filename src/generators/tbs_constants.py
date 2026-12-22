@@ -2206,6 +2206,34 @@ SP1_SCREW_L      = 20                                    # M6 flat-head (92125A2
 TEENUT_M6_L      = 12.1                                  # M6 pronged tee-nut (98965A320) installed length (mm)
 SP1_SCREW_ENGAGE = round(SP1_SCREW_L - (STEEL_ANGLE_T + EQPANEL_T - TEENUT_M6_L), 1)     # 9.3 — thread in the tee-nut (mm)
 assert 1.5 * 6 <= SP1_SCREW_ENGAGE <= TEENUT_M6_L, "SP1 screw: thread in the tee-nut / tip inside the ply"
+TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T = 19, 1.2      # 98965A320 flange (datasheet) (mm)
+TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH = 20, 1.5    # pinhole-wall skid ply: every M6 tee-nut flange counterbored flush in the back face (mm)
+assert TEENUT_M6_CBORE_D > TEENUT_M6_FLANGE_D and TEENUT_M6_CBORE_DEPTH >= TEENUT_M6_FLANGE_T
+# Pinhole-wall skid ply sits hard on the wall's inner flats, and the corrugation phase is unknown until measured, so nothing
+# may stand proud of its back face. Filter housings: M6 pan head + Ø18 washer → FM25W-KIT ear → 25mm standoff → 18mm ply → tee-nut.
+FILTER_WASHER_T     = 1.8      # 91100A150 oversized M6 washer, thickest of its 1.4–1.8mm range (mm)
+FILTER_EAR_T        = 9        # FM25W-KIT bracket ear (mm)
+FILTER_STANDOFF_T   = 25       # ply-offcut standoff behind each ear (mm)
+FILTER_SCREW_L      = 50       # M6 × 50 pan head, zinc (filter-machine-screws) (mm)
+FILTER_SCREW_TIP_IN = round(FILTER_WASHER_T + FILTER_EAR_T + FILTER_STANDOFF_T + EQPANEL_T - FILTER_SCREW_L, 1)   # 3.8 — tip inside the ply's back face
+FILTER_SCREW_ENGAGE = round(TEENUT_M6_L - FILTER_SCREW_TIP_IN, 1)   # 8.3 — thread in the tee-nut barrel (mm)
+assert FILTER_SCREW_TIP_IN > 0 and FILTER_SCREW_ENGAGE >= 6, "filter screws: flush back face, ≥1d in the steel tee-nut"
+# P-04 on the skid: #8 flat-head wood screws through its rubber feet (+ a #8 finishing washer) into the 18mm ply.
+P04_FOOT_STACK      = 10.4     # Shurflo 2088 rubber foot + finishing washer under the head (mm)
+P04_FOOT_SCREW_L    = 25.4     # #8 × 1in flat-head wood screw (mm)
+P04_FOOT_SCREW_TIP_IN = round(EQPANEL_T - (P04_FOOT_SCREW_L - P04_FOOT_STACK), 1)   # 3.0 — tip inside the ply's back face
+assert P04_FOOT_SCREW_TIP_IN > 0 and P04_FOOT_SCREW_L - P04_FOOT_STACK >= 12, "P-04 feet: tip inside the skid ply, ≥12mm bite"
+# Chem shelf: hinge wall leaf → ¼in cleat tapped M6, tail through a relief hole in the 5/16in backing plate welded to the wall
+# crests; shelf leaf → ply tee-nut. Cleat → backing plate: M8 hex + washer into the tapped plate.
+SHELF_HINGE_LEAF_T  = 1.9      # 14835A33 leaf (0.075in, datasheet) (mm)
+SHELF_HINGE_SCREW_L = 16       # M6 × 16 18-8 hex, both leaves (mm)
+SHELF_HINGE_TAIL    = round(SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T - SHELF_CLEAT_T - SHELF_BACKING_T, 2)   # -0.19 — tip inside the relief hole
+SHELF_HINGE_ENGAGE  = round(SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T - (SHELF_T - TEENUT_M6_L), 1)            # 8.2 — shelf leaf, thread in the tee-nut
+SHELF_CLEAT_WASHER_T = 1.6     # 91166A270 M8 washer, nominal (1.4–1.8) (mm)
+SHELF_CLEAT_BOLT_L  = 16       # M8 × 16 class 8.8 hex, cleat → tapped backing plate (mm)
+SHELF_CLEAT_BOLT_TAIL = round(SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T - SHELF_BACKING_T, 2)   # +0.11 — flush within the length/washer tolerance
+assert SHELF_HINGE_TAIL <= 0 and SHELF_HINGE_ENGAGE >= 6 and SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T > SHELF_CLEAT_T, "shelf hinge screws"
+assert abs(SHELF_CLEAT_BOLT_TAIL) <= 0.5 and SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T >= 0.8 * 8, "shelf cleat M8: flush, ≥0.8d in the plate"
 # Shared screws into 18mm ply. #14 × 3/4in rounded-head sheet-metal, zinc (90190A313): P-clips, rear-panel brackets (RP1), Fan-B louvre
 # plate. #8 × 1-1/4in flat-head wood (90031A201): pump feet, shirt spacer blocks (RP3), apron battens, Fan-B cleat. Datasheet sizes (mm).
 SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3

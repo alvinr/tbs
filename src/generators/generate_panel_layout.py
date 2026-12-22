@@ -45,6 +45,7 @@ from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUM
 from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
 from tbs_constants import PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
 from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
+from tbs_constants import FILTER_SCREW_L, FILTER_SCREW_TIP_IN, TEENUT_M6_L, TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
 import sys as _sys
@@ -965,11 +966,9 @@ def draw_pinhole_panel():
                 height=0.05)
 
     # ── MOUNTING DETAIL (side section) — how each Big Blue head fixes to the ply ──
-    #   Each housing head sits in an FM25W-KIT bracket; its ear takes an M6 × 60 pan-head screw
-    #   through a 25mm ply-offcut standoff and the 18mm ply into a back-face M6 pronged tee-nut
-    #   (parts filter-skid-frame / filter-machine-screws / filter-hdpe-spacer); the Ø184 sump
-    #   hangs below and clears the wall.
-    FILTER_SCREW_L = 60                                     # ear (~9) + 25 standoff + 18 ply → through the tee-nut
+    #   Each housing head sits in an FM25W-KIT bracket; its ear takes an M6 pan-head screw through a
+    #   25mm ply-offcut standoff and the 18mm ply into a back-face M6 pronged tee-nut, its flange
+    #   counterbored flush — the ply's back face sits hard on the wall, so nothing stands proud of it.
     axd = fig.add_axes([0.725, 0.60, 0.20, 0.30])
     axd.set_facecolor("white")
     axd.set_xlim(-50, 160); axd.set_ylim(-165, 150); axd.set_aspect("equal"); axd.axis("off")
@@ -984,11 +983,14 @@ def draw_pinhole_panel():
     axd.add_patch(mpatches.Rectangle((34, 40), 95, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head
     axd.add_patch(mpatches.Rectangle((45, -150), 90, 190, fc=C_FILTER, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))  # Ø184 sump
     axd.text(90, -55, f"{fmt_dia(BB_OD)}\nsump", ha="center", va="center", fontsize=6, color=C_OUT, zorder=7, **FONT)
-    axd.plot([34 - FILTER_SCREW_L, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")     # M6 pan-head screw
-    axd.add_patch(mpatches.Rectangle((-21, 57), 3, 18, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut flange (back face)
-    axd.add_patch(mpatches.Rectangle((-18, 62), 10, 8, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut barrel
+    _tip = -EQPANEL_T + FILTER_SCREW_TIP_IN                                                          # screw tip, inside the ply
+    axd.plot([_tip, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")          # M6 pan-head screw
+    axd.add_patch(mpatches.Rectangle((-EQPANEL_T, 66 - TEENUT_M6_FLANGE_D / 2), TEENUT_M6_FLANGE_T, TEENUT_M6_FLANGE_D,
+                                     fc="#808088", ec=C_OUT, lw=0.5, zorder=9))                       # tee-nut flange, counterbored flush
+    axd.add_patch(mpatches.Rectangle((-EQPANEL_T + TEENUT_M6_FLANGE_T, 62), TEENUT_M6_L - TEENUT_M6_FLANGE_T, 8,
+                                     fc="#808088", ec=C_OUT, lw=0.5, zorder=9))                       # tee-nut barrel
     axd.add_patch(mpatches.Rectangle((30, 62), 5, 8, fc="#505058", ec=C_OUT, lw=0.5, zorder=9))  # screw head
-    leader(axd, 14, 67, 52, 116, f"M6 × {fmt_mm(FILTER_SCREW_L)} pan-head + washer\ninto back-face M6 tee-nut",
+    leader(axd, 14, 67, 52, 116, f"M6 × {fmt_mm(FILTER_SCREW_L)} pan-head + washer into a back-face\nM6 tee-nut (flange counterbored {fmt_dia(TEENUT_M6_CBORE_D)} × {fmt_mm(TEENUT_M6_CBORE_DEPTH)}\nflush); tip {fmt_mm(FILTER_SCREW_TIP_IN)} inside the ply",
            color="#505058", fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(axd, 12, 40, 4, 30, "25mm ply\nstandoff",
            color=C_PLY_EC, fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)

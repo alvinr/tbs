@@ -265,7 +265,7 @@ tolerances that actually matter for fit-up.
 | Rear-panel bracket Z position (on the back uprights) | ±2 mm | lines up with the shirt spacer blocks |
 | Side-panel pipe-run L-bracket landing (post inner face) | ±2 mm | the support boards seat flush |
 
-General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes. The datums and tolerances are drawn for the shop on Frame Sheet 7 ([Appendix A](#appendix-a-fabrication-drawings)).
+General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes. The datums and tolerances are drawn for the shop on Frame Sheet 9 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 3.8 Assembly + Weld Sequence
 
@@ -355,7 +355,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | 2 × 1in (50.8 × 25.4mm) solid bar (walkway cantilever arms) | 0.67 m (2.2 ft) | 1 × 3 ft |
 <!-- END cutlist -->
 
-Frame Sheet 7 carries this cut list for the shop, with the fabrication notes and the corner-joint and lashing-ring weld details ([Appendix A](#appendix-a-fabrication-drawings)). The fabricated (non-stick) parts are dimensioned 1:1 with their hole patterns and J/W callouts on the Plate Fabrication Schedule (Plates 1–9, [Appendix A](#appendix-a-fabrication-drawings)); each cut-list row names its plate.
+Frame Sheet 7 carries this cut list and the stock summary for the shop; the fabrication notes and the corner-joint weld detail are on Frame Sheet 9 and the lashing-ring details on Frame Sheet 8 ([Appendix A](#appendix-a-fabrication-drawings)). The fabricated (non-stick) parts are dimensioned 1:1 with their hole patterns and J/W callouts on the Plate Fabrication Schedule (Plates 1–9, [Appendix A](#appendix-a-fabrication-drawings)); each cut-list row names its plate.
 
 ---
 
@@ -508,21 +508,27 @@ Shop drawings for the restraint frame: joint details, the walkway cantilever arm
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| Frame Sheet 4 | Frame joints | DETAIL A wall hanger, B bar→upright L-cleat, C weld-on lashing rings, D rear-panel bracket, E side-panel pipe-run L-bracket — each with its weld (W) and fastener callouts |
+| Frame Sheet 4 | Retaining-bar ends | DETAIL A wall hanger (section at a WH bolt line), B bar→upright L-cleat (end section + front view of the front plate) — each with its weld (W) and fastener callouts |
 | Frame Sheet 5 | Walkway cantilever arm (×2) | VIEW A side elevation with the two half-lap notches dimensioned, PLAN VIEW with the plate→post through-bolts, the END-PLATE + rear backing plate (2× M12 both above the arm, 5 mm fillet all round), and the half-lap M5 flat-head hold-down section |
 | Frame Sheet 6 | Frame weldment | Weld map: W1–W9 ticked on a schematic front elevation, with the weld schedule (size, extent, qty, SF) |
-| Frame Sheet 7 | Frame members + welds | Member cut list and stock summary, datums A/B/C and functional tolerances, material + fabrication notes, DETAIL A corner joint (W1 fillet) and DETAIL B weld-on lashing ring (W4) |
+| Frame Sheet 7 | Frame members | Member cut list and stock summary |
+| Frame Sheet 8 | Lash rings + corridor-panel brackets | DETAIL A front-bar lash rings (end section + bar face), B weld-on lashing ring (W4), C rear-panel bracket (plan), D side-panel pipe-run L-bracket — each with its weld (W) and fastener callouts |
+| Frame Sheet 9 | Datums + welds | Datums A/B/C and functional tolerances, DETAIL A corner joint (W1 fillet), material + fabrication notes |
 | Plate Schedule Sheet 1 | Plates 1–3 | 1:1 PLATE 1 floor foot, PLATE 2 wall-hanger exterior backing plate, PLATE 3 wall hanger (inside plate + welded L-cleat) — outline dims, hole Ø + centers, thickness, material, qty |
 | Plate Schedule Sheet 2 | Plates 4–6 | 1:1 PLATE 4 bar-end L-cleat (corridor, BC-C), PLATE 5 rear-panel tab, PLATE 6 side-panel L-bracket — L-section end + drilled-leg face for each |
 | Plate Schedule Sheet 3 | Plates 7–9 | 1:1 PLATE 7 bar-end L-cleat (wall, BC-W), PLATE 8 floor-anchor sub-plate (tapped FA2 holes located off its edges, with the FA2 anchor section through the floor-ply relief hole), PLATE 9 ribbon cross-beam |
 
-![TBS-001 IBC Frame — Sheet 4: Fabrication Details](assets/ibc-frame-sheet4.png)
+![TBS-001 IBC Frame — Sheet 4: Fabrication Details — Wall Hanger + Bar Cleat](assets/ibc-frame-sheet4.png)
 
 ![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
 
 ![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
 
-![TBS-001 IBC Frame — Sheet 7: Cut List, Tolerances + Weld / Lashing Details](assets/ibc-frame-sheet7.png)
+![TBS-001 IBC Frame — Sheet 7: Member Cut List + Stock](assets/ibc-frame-sheet7.png)
+
+![TBS-001 IBC Frame — Sheet 8: Fabrication Details — Lash Rings + Panel Brackets](assets/ibc-frame-sheet8.png)
+
+![TBS-001 IBC Frame — Sheet 9: Datums, Tolerances, Corner Joint + Fabrication Notes](assets/ibc-frame-sheet9.png)
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 1: Structural Plates](assets/ibc-plate-schedule-sheet1.png)
 

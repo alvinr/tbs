@@ -286,13 +286,17 @@
 
 ![TBS-001 IBC Frame — Sheet 3: Plan View at Platform Level](assets/ibc-frame-sheet3.png)
 
-![TBS-001 IBC Frame — Sheet 4: Fabrication Details](assets/ibc-frame-sheet4.png)
+![TBS-001 IBC Frame — Sheet 4: Fabrication Details — Wall Hanger + Bar Cleat](assets/ibc-frame-sheet4.png)
 
 ![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
 
 ![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
 
-![TBS-001 IBC Frame — Sheet 7: Cut List, Tolerances + Weld / Lashing Details](assets/ibc-frame-sheet7.png)
+![TBS-001 IBC Frame — Sheet 7: Member Cut List + Stock](assets/ibc-frame-sheet7.png)
+
+![TBS-001 IBC Frame — Sheet 8: Fabrication Details — Lash Rings + Panel Brackets](assets/ibc-frame-sheet8.png)
+
+![TBS-001 IBC Frame — Sheet 9: Datums, Tolerances, Corner Joint + Fabrication Notes](assets/ibc-frame-sheet9.png)
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 1: Structural Plates](assets/ibc-plate-schedule-sheet1.png)
 

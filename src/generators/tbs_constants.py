@@ -2212,7 +2212,7 @@ STEEL_ANGLE_LEG    = 25.4         # 1×1×3/16in steel equal-leg angle — leg (
 STEEL_ANGLE_T      = 4.8          # 1×1×3/16in steel angle — leg thickness (mm)
 # SP2 — IBC side-post L-bracket screws: McMaster 92485A705, 1/4in × 3/4in 82° flat-head thread-cutting (Type F, 410 SS) into a
 # #1-drilled post wall, countersunk flush in the
-# angle leg so the side board butts the leg (IBC frame Sheet 4 Detail E)
+# angle leg so the side board butts the leg (IBC frame Sheet 8 Detail D)
 SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L = 6.35, 12.12, 3.89, 19.05   # 0.477in × 0.153in head (92485A705 listing)
 SP2_PILOT_D, SP2_CLEAR_D = 5.79, 6.53   # #1 (0.228in) through leg + post wall; leg opened to F (0.257in) clearance before countersinking
 assert SP2_SCREW_HEAD_H < STEEL_ANGLE_T

@@ -222,6 +222,8 @@ DIAG_IMAGE_FILES = [
     "ibc-frame-sheet5.png",
     "ibc-frame-sheet6.png",
     "ibc-frame-sheet7.png",
+    "ibc-frame-sheet8.png",
+    "ibc-frame-sheet9.png",
     "ibc-frame-load-case.png",
     "ibc-plate-schedule-sheet1.png",
     "ibc-plate-schedule-sheet2.png",

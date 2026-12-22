@@ -11,7 +11,7 @@ Sheet 1 — Cross-section elevation through the IBC stack, looking +X toward
   the top tier.  D-ring lashing points at frame corners.  Container
   ceiling, floor, and right walkway shown for context.
 
-Sheet 2 — Securing arrangement (lash points + strap routing; construction → Frame Sheet 4):
+Sheet 2 — Securing arrangement (lash points + strap routing; construction → Frame Sheets 4 + 8):
   Detail A: D-ring lashing point (cross-section, welded to frame).
   Detail B: Anti-rotation lip on platform perimeter (cross-section).
   Detail C: Access gate for lower IBC drain valve (front elevation).

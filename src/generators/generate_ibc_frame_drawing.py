@@ -11,10 +11,12 @@ other container equipment.
 Sheet 1 — Front Elevation (looking +X toward sealed end; near/pinhole wall at right, far wall at left)
 Sheet 2 — Side Elevation (looking along Yd from near wall)
 Sheet 3 — Plan View (looking down at platform level)
-Sheet 4 — Fabrication Details (hanger / cleat / ring / panel + L-brackets, with weld + fastener callouts)
+Sheet 4 — Fabrication Details: retaining-bar ends (wall hanger + bar→upright L-cleat)
 Sheet 5 — Walkway cantilever arm fabrication
 Sheet 6 — Weld map (W1–W7)
-Sheet 7 — Member cut list, datums + tolerances, fab notes, corner-joint weld + lashing-ring details
+Sheet 7 — Member cut list + stock summary
+Sheet 8 — Fabrication Details: lash rings + corridor-panel brackets (rear, side)
+Sheet 9 — Datums + tolerances, corner-joint weld (W1), material + fabrication notes
 
 Each sheet includes dimensional callouts and assembly detail insets.
 
@@ -67,7 +69,7 @@ import ibc_frame_cutlist                                       # noqa: E402  (me
 import ibc_frame_load as fl                                    # noqa: E402  (walkway-arm notch moments)
 WH_PLATE = f"{ibc_frame_cutlist.WH_PLATE_W}×{fmt_num(ibc_frame_cutlist.geometry()['wh_plate_h'])}"   # wall-hanger plate W × H (cut list)
 
-TOTAL_SHEETS = 7
+TOTAL_SHEETS = 9
 
 # ── Palette ──────────────────────────────────────────────────────────────────
 C_FRAME  = "#606068"       # frame RHS steel (darker)
@@ -681,7 +683,7 @@ def sheet1():
            color=C_PALLET, fs=5, ha="center", va="bottom",
            arrow_style="-|>", font=FONT)
 
-    # ── Notes (explanatory; fab notes, cut list + tolerances are on Sheet 7) ──
+    # ── Notes (explanatory; cut list on Sheet 7, fab notes + tolerances on Sheet 9) ──
     notes = [
         "FRONT ELEVATION NOTES:",
         f"1. RESTRAINT, not load-bearing: the totes DIRECT-STACK cage-on-cage on {fmt_in(IBC_MAT_T)} rubber friction mats (one under each tote, floor + between tiers; {fmt_mm(IBC_CEILING_CLEARANCE_MM)} ceiling headroom, no deck between tiers). A DEEP 4-LEG BOX (front + back upright pairs, {FRAME_FOOTPRINT_D}mm apart, tied by top + bottom rings) at the IBC front restrains them.",
@@ -689,7 +691,7 @@ def sheet1():
         f"3. IBC anatomy: Basco 275-gal caged tote, {IBC_W}×{IBC_D}×{IBC_H_1000}mm — {IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage. Brown/Waste bottom, Blue on top.",
         f"4. Cage top rail ({IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; the lashing straps bear on it.",
         f"5. Tote outlet: 2\" NPS male, capped (no factory valve), centered on the {IBC_D:,}mm walkway (−X) face, CL Z={IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
-        f"6. Member cut list, datums + tolerances, fabrication notes, corner-joint weld + lashing-ring details: Sheet {TOTAL_SHEETS}.",
+        f"6. Member cut list: Sheet 7 · lash rings + panel brackets: Sheet 8 · datums + tolerances, fabrication notes, corner-joint weld: Sheet {TOTAL_SHEETS}.",
     ]
     draw_notes(ax, notes, (2500), Z_NOTES, spacing=23,
                fs=7, font=FONT, wrap=205, width=2750)
@@ -849,7 +851,7 @@ def sheet2():
         ax.add_patch(Circle((FX_BACK + cwp.EQT + STEEL_ANGLE_T / 2, tz), 4, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=9))         # RP1 screw head
         _weld_tick(ax, FX_BACK + cwp.EQT + STEEL_ANGLE_LEG, tz, side='right', size=5)                                       # RP2 weld (W7)
     leader(ax, (FX_BACK + cwp.EQT), 980, (FX_BACK - 350), 880,
-           "PLYWOOD MOUNTING TABS (×6)\nrear-panel brackets:\nRP2 welded to the post (W7)\n+ RP1 screw into the\nrear panel — see Sheet 4\nDet D / Plate 5",
+           "PLYWOOD MOUNTING TABS (×6)\nrear-panel brackets:\nRP2 welded to the post (W7)\n+ RP1 screw into the\nrear panel — see Sheet 8\nDet C / Plate 5",
            color=C_OUT, fs=5.2, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Dimensions ──────────────────────────────────────────────────────────
@@ -1061,7 +1063,7 @@ def sheet3():
         f"3. {CORRIDOR_W}mm plumbing corridor (Yd {NEAR_COL_R}-{FAR_COL_L}) stays clear between the IBC columns.",
         f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
         f"5. RIGHT-WALKWAY CANTILEVER ARMS: 2× {fmt_shape(RWK_ARM_W, RWK_AH)} SOLID steel bar project off the front (−X) to carry the right walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
-        f"6. Corner-joint weld + lashing-ring details, cut list and tolerances: Sheet {TOTAL_SHEETS}.",
+        f"6. Cut list: Sheet 7 · lashing-ring details: Sheet 8 · corner-joint weld + tolerances: Sheet {TOTAL_SHEETS}.",
     ]
     draw_notes(ax, notes, (X_LO + 40), (YD_LO + 560), spacing=(22),
                fs=7, font=FONT, width=(X_HI - X_LO - 120), wrap=135)
@@ -1088,16 +1090,15 @@ def _dcell(ax, x0, y0, w, h, title):
     ax.text(x0 + 10, y0 + h - 8, title, fontsize=6.6, fontweight="bold", va="top", **FONT, zorder=6)
 
 
-def sheet4():
-    """Sheet 4 — fabrication detail insets (corrected cross-sections)."""
-    fig, ax = plt.subplots(figsize=(16.5, 10.5))
-    ax.set_xlim(-20, 1360); ax.set_ylim(-360, 900); ax.set_aspect("equal"); ax.axis("off")
-    ax.text(670, 875, "FABRICATION DETAILS", fontsize=13, fontweight="bold", ha="center", **FONT)
+TB_H_IN = 0.42   # title-block height (in) — the same band on every sheet whatever its height
+DET_K = 2.2   # enlargement of the 1:1-style details (data units per mm)
 
+
+def _detail_wall_hanger(ax, ax0, ay0):
+    """Wall hanger section at a WH bolt line (BC-W, W5)."""
     # ── DETAIL A — WALL HANGER (Z–Yd section at a WH bolt line, 1:1-ish): the hanger is BOLTED to the wall through an
     #    inner flat of the corrugated skin — plate → crush sleeve across the hollow → skin → inside plate; the bar
     #    drops into the welded L-cleat and is held by 2 self-drillers through its front plate (BC-W, head-on here). ──
-    ax0, ay0 = 20, 470
     _dcell(ax, ax0, ay0, 420, 380, f"DETAIL A — WALL HANGER (section, ×{N_BAR})")
     KA = 1.25
     wy, zb = ax0 + 195, ay0 + 148                                  # inside face of the wall skin (Yd 0) / bar seat (Z 0)
@@ -1153,10 +1154,12 @@ def sheet4():
     ax.text(wy - 40, ay0 + 8, "OUTSIDE", fontsize=6, ha="center", **FONT)
     ax.text(wy + 70, ay0 + 8, "INSIDE", fontsize=6, ha="center", **FONT)
 
+
+def _detail_bar_cleat(ax, bx0, by0):
+    """Bar→upright L-cleat: end section + front view of the front plate (BC-C, W3)."""
     # ── DETAIL B — BAR→UPRIGHT L-CLEAT (BC-C/W3): an END SECTION looking along the bar (X across) + a FRONT VIEW of the
     #    front plate (looking +X).  The bar drops into the L; its front plate runs on across the upright's front face,
     #    welded there top + bottom (W3); 2 self-drillers through the plate hold the bar.  Nothing passes the bar. ──
-    bx0, by0 = 470, 470
     _dcell(ax, bx0, by0, 420, 380, f"DETAIL B — BAR→UPRIGHT L-CLEAT (BC-C/W3, ×{N_BAR})")
     KB = 2.5
     ex, ez = bx0 + 75, by0 + 150                                  # bar FRONT face = upright front face (X) / bar seat (Z)
@@ -1225,9 +1228,11 @@ def sheet4():
     draw_dim_h(ax, PF(CLEAT_LEN_C, 0)[0], PF(CLEAT_FP_LEN_C, 0)[0], zbot - 10, fmt_stock(FRAME_RHS), fs=5, font=FONT, above=False)
     draw_dim_h(ax, PF(0, 0)[0], PF(CLEAT_FP_LEN_C, 0)[0], zbot - 30, f"{fmt_mm(CLEAT_FP_LEN_C)} FRONT PLATE", fs=5, font=FONT, above=False)
 
+
+def _detail_lash_rings(ax, lx0, ly0, letter):
+    """Front-bar lash rings: end section + near-bar face elevation (W4)."""
     # ── DETAIL C — FRONT-BAR LASH RINGS: base on the bar's FRONT face at mid-height (as the 3D); 2 per bar, top tier only ──
-    lx0, ly0 = 940, 470
-    _dcell(ax, lx0, ly0, 400, 380, f"DETAIL C — LASH RINGS (2/bar, top tier, ×{N_LASH_RINGS}, W4)")
+    _dcell(ax, lx0, ly0, 400, 380, f"DETAIL {letter} — LASH RINGS (2/bar, top tier, ×{N_LASH_RINGS}, W4)")
     KC = 1.8
     sx0, sz0 = lx0 + 75, ly0 + 175                                 # END SECTION: bar front face (X) / bar bottom (Z)
     BW, BD = IBC_FRONT_BAR_W, IBC_FRONT_BAR_D
@@ -1265,12 +1270,14 @@ def sheet4():
     ax.text((fx0_ + fx1_) / 2, ly0 + 40, "on the top tier's LOWER bar only;\nfar bar = mirror; Yd not to scale",
             fontsize=5, ha="center", va="top", color=C_DIM, **FONT)
 
+
+def _detail_rear_bracket(ax, dx0, dy0, letter):
+    """Rear-panel bracket, plan section (RP1–3, W7)."""
     # ── DETAIL D — REAR-PANEL BRACKET, PLAN SECTION at a bracket height: ONE piece of angle, its leg on the back
     #    upright's inboard face toward the sealed end (welded W7), its upstand behind the rear panel.  RP1 screws the
     #    upstand to the rear panel from the sealed-end side; RP3 screws the shirt and the rear panel to the 2-ply spacer
     #    block from each side (above and below this section).  Drawn from the corridor-panel constants. ──
-    dx0, dy0 = 20, 60
-    _dcell(ax, dx0, dy0, 420, 380, "DETAIL D — REAR-PANEL BRACKET, PLAN (RP1–3, ×6)")
+    _dcell(ax, dx0, dy0, 420, 380, f"DETAIL {letter} — REAR-PANEL BRACKET, PLAN (RP1–3, ×{ibc_frame_cutlist.geometry()['n_rear_brk']})")
     k, X0, Y0 = 2.0, cwp.SHIRT_X - 8, cwp.YD_NEAR + cwp.S
     ox, oy = dx0 + 20, dy0 + 150
 
@@ -1313,9 +1320,11 @@ def sheet4():
            f"RP3 (×{cwp.SHIRT_SCREW_N}): #8 × 1-1/4in,\nabove + below this cut:\nshirt → block and\nrear panel → block", fs=5.4, font=FONT, ha="left", relpos=(0, 1))
     ax.text(dx0 + 210, dy0 + 345, "corridor ← −X  ·  +X → sealed end", fontsize=5.2, ha="center", color=C_DIM, **FONT, zorder=6)
 
+
+def _detail_side_bracket(ax, ex0, ey0, letter):
+    """Side-panel pipe-run L-bracket (SP1/SP2)."""
     # ── DETAIL E — SIDE-PANEL PIPE-RUN SUPPORT L-BRACKET (carries the pipe runs, NOT pumps) ──
-    ex0, ey0 = 470, 60
-    _dcell(ax, ex0, ey0, 420, 380, f"DETAIL E — SIDE-PANEL PIPE-RUN L-BRACKET\n(SP1/SP2, ×{ibc_frame_cutlist.geometry()['n_side_brk']})")
+    _dcell(ax, ex0, ey0, 420, 380, f"DETAIL {letter} — SIDE-PANEL PIPE-RUN L-BRACKET\n(SP1/SP2, ×{ibc_frame_cutlist.geometry()['n_side_brk']})")
     ax.text(ex0 + 210, ey0 + 322, "side-wall boards carry PIPE runs, NOT pumps",
             fontsize=5.6, ha="center", **FONT, zorder=6)
     qx, qy = ex0 + 60, ey0 + 110
@@ -1334,28 +1343,26 @@ def sheet4():
     leader(ax, qx + 90, qy + 60, qx + 40, qy - 60, "1×1×3/16in L → post:\n2× 1/4in flat-head thread-cutting\n(92485A705), CSK flush in the leg\n(SP2); the board butts the leg", fs=6, font=FONT, ha="left")
     leader(ax, qx + 138, qy + 90, qx + 176, qy + 160, "board → tee-nut\n+ CSK (SP1)", fs=6, font=FONT, ha="left")
 
-    # (DETAIL F removed — the walkway arm → upright CJ connection is fully drawn on Sheet 5: the VIEW A
-    #  side elevation of the joint + the END-PLATE detail + the PLAN VIEW now showing the through-bolts.
-    #  Keeping it here duplicated Sheet 5's plan view — 2026-08-17.)
 
-    # ── Full-width NOTES band ──
+def sheet4():
+    """Sheet 4 — fabrication details: the wall hanger (A) and the bar→upright L-cleat (B), the two ends of every retaining bar."""
+    fig, ax = plt.subplots(figsize=(16.5, 7.0))
+    ax.set_xlim(-20, 1360); ax.set_ylim(360, 900); ax.set_aspect("equal"); ax.axis("off")
+    ax.text(670, 875, "FABRICATION DETAILS — RETAINING-BAR ENDS", fontsize=13, fontweight="bold", ha="center", **FONT)
+    _detail_wall_hanger(ax, 20, 470)
+    _detail_bar_cleat(ax, 470, 470)
     draw_notes(ax, [
         "NOTES:",
         f"1. All welds E70xx per §3.5 (W1–W9, Sheet 6); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: Sheet {TOTAL_SHEETS} + §3.7.",
         f"2. Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance; a crush sleeve spans the corrugation hollow and sealant beds every exterior penetration. The bar drops into the L-cleat welded to the inside plate (W5) — {IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall (BC-W).",
         f"3. Cleat (B): the corridor end drops into a {BC_PLATE} plate L-cleat whose front plate runs on across the upright's front face and is fillet-welded there top + bottom (W3, 2 × {fmt_stock(FRAME_RHS)}); {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in the front plate into the bar's front wall (BC-C) — nothing passes through the bar or past the tote face.",
-        "4. Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel; RP3 screws the rear panel to the glued 2-ply blocks (on the bench), then the shirt to the blocks from the corridor. E side pipe-board L screwed (SP2, 2× 1/4in flat-head thread-cutting 92485A705 into a #1-drilled post wall, countersunk flush so the board butts the leg — no weld) → tee-nut + CSK (SP1).",
-        "5. Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm); the end-plate is welded to the arm (W8), no weld on the frame → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
-        f"6. Where used: A/B {N_BAR} retaining-bar ends each · C {N_LASH_RINGS} lash rings · D {ibc_frame_cutlist.geometry()['n_rear_brk']} rear-panel brackets · E {ibc_frame_cutlist.geometry()['n_side_brk']} side-panel pipe-run brackets · walkway-arm CJ ({ibc_frame_cutlist.geometry()['n_cj_bolts']}× M12) → Sheet 5.",
-    ], 44, 40, spacing=24, fs=6.4, font=FONT, width=1300, wrap=150)
-
-    title_block(ax, f"SHEET 4 OF {TOTAL_SHEETS}",
-                drawing_title="IBC SUPPORT FRAME",
-                subtitle="FABRICATION DETAILS — HANGER / CLEAT / RINGS / BRACKETS",
-                scale_note="Schematic sections — not to scale; dims in mm",
-                height=0.04)
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-frame-sheet4.png"), dpi=DIAGRAM_DPI,
-                bbox_inches="tight", facecolor=BG)
+        "4. Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm); the end-plate is welded to the arm (W8), no weld on the frame → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
+        f"5. Where used: A/B {N_BAR} retaining-bar ends each · lash rings, rear-panel + side-panel brackets → Sheet 8 · walkway-arm CJ ({ibc_frame_cutlist.geometry()['n_cj_bolts']}× M12) → Sheet 5.",
+    ], 920, 845, spacing=24, fs=6.4, font=FONT, width=420, wrap=70)
+    title_block(ax, f"SHEET 4 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
+                subtitle="FABRICATION DETAILS — WALL HANGER + BAR CLEAT",
+                scale_note="Schematic sections — not to scale; dims in mm", height=TB_H_IN / fig.get_size_inches()[1])
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-frame-sheet4.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print("  docs/assets/ibc-frame-sheet4.png saved")
 
@@ -1700,7 +1707,7 @@ def _cut_list_table(ax, x0, y_top, w):
     import textwrap
     cols = (x0 + 10, x0 + 225, x0 + 420, x0 + 495, x0 + 640, x0 + 675)
     heads = ("MEMBER", "SECTION / PLATE", "MATERIAL", "CUT SIZE", "QTY", "NOTE")
-    row_h, fs = 15, 5.9
+    row_h, fs = 22, 5.9
     ax.text(x0 + 10, y_top - 4, "MEMBER CUT LIST — cut sizes are member-to-member butt lengths; add saw kerf",
             fontsize=7, fontweight="bold", va="top", **FONT, zorder=6)
     y = y_top - 30
@@ -1751,19 +1758,12 @@ def _datum_tol_block(ax, x, y):
     draw_notes(ax, rows, x, y, spacing=22, fs=6.4, font=FONT, width=470)
 
 
-def sheet7():
-    """Sheet 7 — member cut list, datums + tolerances, fab notes, corner-joint weld + lashing-ring details."""
-    fig, ax = plt.subplots(figsize=(16.5, 15.8))
-    ax.set_xlim(-20, 1360); ax.set_ylim(-250, 1160); ax.set_aspect("equal"); ax.axis("off")
-    ax.text(670, 1132, "CUT LIST, TOLERANCES + WELD / LASHING DETAILS", fontsize=13, fontweight="bold", ha="center", **FONT)
-
-    r2 = _cut_list_table(ax, 20, 1105, 1320) - 20                                       # top of the datum / detail row
-    _datum_tol_block(ax, 40, r2 - 14)
-
+def _detail_corner_joint(ax, x0, y0):
+    """Typical corner joint W1: plan section, upright cut + ring rail butting its face."""
     # ── DETAIL A — TYPICAL CORNER JOINT (W1): plan section, upright CUT + ring rail butting its face ──
-    K = 2.2                                                                            # detail enlargement (data units per mm)
-    _dcell(ax, 640, r2 - 380, 340, 380, f"DETAIL A — CORNER JOINT, W1 (plan, {K:g}:1)")
-    ux, uy = 680, r2 - 240                                                                 # upright section lower-left
+    K = DET_K
+    _dcell(ax, x0, y0, 340, 380, f"DETAIL A — CORNER JOINT, W1 (plan, {K:g}:1)")
+    ux, uy = x0 + 40, y0 + 140                                                                 # upright section lower-left
     us, ut = FRAME_RHS * K, FRAME_T * K
     ax.add_patch(Rectangle((ux, uy), us, us, fc="white", ec=C_OUT, lw=1.6, hatch="///", zorder=5))      # upright, cut
     ax.add_patch(Rectangle((ux + ut, uy + ut), us - 2 * ut, us - 2 * ut, fc="white", ec=C_OUT, lw=1.0, zorder=6))
@@ -1782,11 +1782,15 @@ def sheet7():
            f"W1 — {IBC_WELD_LEG['W1']}mm FILLET,\nALL-AROUND (×{N_W1})", fs=5.8, font=FONT, ha="left")
     ax.text(ux + us / 2, uy - 70, "UPRIGHT (CUT)", fontsize=5.6, ha="center", **FONT, zorder=6)
     ax.text(rx0 + rlen / 2, uy - 70, "RING RAIL", fontsize=5.6, ha="center", **FONT, zorder=6)
-    ax.text(810, r2 - 350, f"{RHS_IN} A500 Gr.B · rails butt between uprights", fontsize=5.4, ha="center", color=C_DIM, **FONT)
+    ax.text(x0 + 170, y0 + 30, f"{RHS_IN} A500 Gr.B · rails butt between uprights", fontsize=5.4, ha="center", color=C_DIM, **FONT)
 
+
+def _detail_lashing_ring(ax, x0, y0, letter):
+    """Weld-on lashing ring W4: elevation on the front-bar face."""
     # ── DETAIL B — WELD-ON LASHING RING (W4): elevation on the front-bar face ──
-    _dcell(ax, 1000, r2 - 380, 340, 380, f"DETAIL B — LASHING RING, W4 ({K:g}:1)")
-    bx0, bz0 = 1015, r2 - 150
+    K = DET_K
+    _dcell(ax, x0, y0, 340, 380, f"DETAIL {letter} — LASHING RING, W4 ({K:g}:1)")
+    bx0, bz0 = x0 + 15, y0 + 230
     bh = IBC_FRONT_BAR_W * K
     ax.add_patch(Rectangle((bx0, bz0), 310, bh, fc="white", ec=C_OUT, lw=1.4, zorder=4))                 # front bar face
     _break(ax, bx0 + 310, bz0 - 4, bz0 + bh + 4)
@@ -1806,29 +1810,75 @@ def sheet7():
     leader(ax, rcx - (ri + ro) / 2, rcz - 10, bx0 + 6, rcz - 60, f"{fmt_stock(RING_T)}\nTHK RING", fs=5.8, font=FONT, ha="left")
     leader(ax, rcx + bw_ / 2 + 4, bz0 + bh / 2 - 6, rcx + ro + 12, bz0 - 14,
            f"W4 — {IBC_WELD_LEG['W4']}mm\nFILLET, ALL-\nAROUND THE\nBASE (×{N_LASH_RINGS})", fs=5.8, font=FONT, ha="left", va="top")
-    ax.text(1170, r2 - 350, f"McMaster 3028T31 · ring {RING_WLL_LB:,} lb WLL · assembly",
+    ax.text(x0 + 170, y0 + 30, f"McMaster 3028T31 · ring {RING_WLL_LB:,} lb WLL · assembly",
             fontsize=5.4, ha="center", color=C_DIM, **FONT)
-    ax.text(1170, r2 - 366, f"{STRAP_ASSY_WLL_LB:,} lb (~{STRAP_ASSY_WLL_KG:,} kg), ring-limited · grind zinc first",
+    ax.text(x0 + 170, y0 + 14, f"{STRAP_ASSY_WLL_LB:,} lb (~{STRAP_ASSY_WLL_KG:,} kg), ring-limited · grind zinc first",
             fontsize=5.4, ha="center", color=C_DIM, **FONT)
 
-    # ── FABRICATION NOTES ──
+
+def sheet7():
+    """Sheet 7 — member cut list + stock summary."""
+    fig, ax = plt.subplots(figsize=(16.5, 15.8))
+    ax.set_xlim(-20, 1360); ax.set_aspect("equal"); ax.axis("off")
+    ax.text(670, 1132, "MEMBER CUT LIST + STOCK", fontsize=13, fontweight="bold", ha="center", **FONT)
+    y_bot = _cut_list_table(ax, 20, 1105, 1320) - 30
+    ax.set_ylim(y_bot, 1160)
+    fig.set_size_inches(16.5, 16.5 * (1160 - y_bot) / 1380)
+    title_block(ax, f"SHEET 7 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
+                subtitle="MEMBER CUT LIST + STOCK",
+                scale_note="Table — dims in mm", height=TB_H_IN / fig.get_size_inches()[1])
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-frame-sheet7.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print("  docs/assets/ibc-frame-sheet7.png saved")
+
+
+def sheet8():
+    """Sheet 8 — fabrication details: lash rings (A, B) and the corridor-panel brackets (C rear, D side)."""
+    fig, ax = plt.subplots(figsize=(16.5, 10.5))
+    ax.set_xlim(-20, 1360); ax.set_ylim(-20, 900); ax.set_aspect("equal"); ax.axis("off")
+    ax.text(670, 875, "FABRICATION DETAILS — LASH RINGS + PANEL BRACKETS", fontsize=13, fontweight="bold", ha="center", **FONT)
+    _detail_lash_rings(ax, 20, 470, "A")
+    _detail_lashing_ring(ax, 450, 470, "B")
+    _detail_rear_bracket(ax, 820, 470, "C")
+    _detail_side_bracket(ax, 20, 60, "D")
+    draw_notes(ax, [
+        "NOTES:",
+        f"1. All welds E70xx per §3.5 (W1–W9, Sheet 6); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: Sheet {TOTAL_SHEETS} + §3.7.",
+        f"2. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Details A + B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",
+        f"3. Brackets: C rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel; RP3 screws the rear panel to the glued 2-ply blocks (on the bench), then the shirt to the blocks from the corridor. D side pipe-board L screwed (SP2, 2× 1/4in flat-head thread-cutting 92485A705 into a #1-drilled post wall, countersunk flush so the board butts the leg — no weld) → tee-nut + CSK (SP1).",
+        f"4. Where used: A/B {N_LASH_RINGS} lash rings · C {ibc_frame_cutlist.geometry()['n_rear_brk']} rear-panel brackets · D {ibc_frame_cutlist.geometry()['n_side_brk']} side-panel pipe-run brackets. Hanger + bar cleat → Sheet 4.",
+    ], 470, 420, spacing=24, fs=6.4, font=FONT, width=870, wrap=140)
+    title_block(ax, f"SHEET 8 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
+                subtitle="FABRICATION DETAILS — LASH RINGS + PANEL BRACKETS",
+                scale_note=f"Schematic sections — not to scale (B {DET_K:g}:1); dims in mm", height=TB_H_IN / fig.get_size_inches()[1])
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-frame-sheet8.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print("  docs/assets/ibc-frame-sheet8.png saved")
+
+
+def sheet9():
+    """Sheet 9 — datums + tolerances, the typical corner joint (W1) and the material + fabrication notes."""
+    fig, ax = plt.subplots(figsize=(16.5, 9.6))
+    ax.set_xlim(-20, 1360); ax.set_ylim(80, 900); ax.set_aspect("equal"); ax.axis("off")
+    ax.text(670, 875, "DATUMS, TOLERANCES + FABRICATION NOTES", fontsize=13, fontweight="bold", ha="center", **FONT)
+    _datum_tol_block(ax, 40, 836)
+    _detail_corner_joint(ax, 640, 470)
     draw_notes(ax, [
         "MATERIAL + FABRICATION NOTES (IBC-CORRIDOR METAL FRAME):",
         f"1. All frame RHS: {RHS_IN} steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {IBC_WELD_LEG['W1']}mm, W2 foot↔upright {IBC_WELD_LEG['W2']}mm, W3 BC-C cleat front plate↔upright front face {IBC_WELD_LEG['W3']}mm (top + bottom), W4 lashing ring {IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {IBC_WELD_LEG['W8']}mm, W9 front bottom rail {IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
         f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}mm × {fmt_in(FOOT_PLATE_T)} plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
-        f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {HANGER_T}mm inside wall plate, W5). Nothing passes through the bar or past the tote face.",
+        f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {fmt_in(HANGER_T)} inside wall plate, W5). Nothing passes through the bar or past the tote face.",
         f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_PLATE}mm × {fmt_in(ibc_frame_cutlist.EXT_PLATE_T)} EXTERIOR backing plate clamp the container wall with 2× M12×{IBC_WH_BOLT_L} (WH, hex heads outside on a flat washer + {WALL_BOLT_HEAD_SHIMS} shims, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
-        f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Detail B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",
+        f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Sheet 8, Details A + B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",
         "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Finish after welding + drilling: powder coat, flat black, one batch with the walkway (mask threads + faying faces); paint fallback (§3.8).",
-        f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every frame member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 + BC self-driller hardware + 8% weld/primer + the {IBC_MAT_N_STRIPS} friction-mat strips; the walkway arm weldments are carried in the walkway weight.",
-    ], 30, r2 - 400, spacing=24, fs=6.6, font=FONT, width=1300, wrap=200)
-
-    title_block(ax, f"SHEET 7 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
-                subtitle="CUT LIST, TOLERANCES + WELD / LASHING DETAILS",
-                scale_note=f"Details {K:g}:1; dims in mm", height=0.04)
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-frame-sheet7.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+        f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every frame member in the Sheet 7 cut list (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 + BC self-driller hardware + 8% weld/primer + the {IBC_MAT_N_STRIPS} friction-mat strips; the walkway arm weldments are carried in the walkway weight.",
+    ], 30, 450, spacing=24, fs=6.6, font=FONT, width=1300, wrap=200)
+    title_block(ax, f"SHEET 9 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
+                subtitle="DATUMS, TOLERANCES, CORNER JOINT + FAB NOTES",
+                scale_note=f"Detail A {DET_K:g}:1; dims in mm", height=TB_H_IN / fig.get_size_inches()[1])
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-frame-sheet9.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print("  docs/assets/ibc-frame-sheet7.png saved")
+    print("  docs/assets/ibc-frame-sheet9.png saved")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1844,4 +1894,6 @@ if __name__ == "__main__":
     sheet5()
     sheet6()
     sheet7()
+    sheet8()
+    sheet9()
     print("Done.")

@@ -2456,7 +2456,8 @@ def draw_sheet11():
     sz_ = lambda x, yd: tray_sheet_z(x + XL, YN + yd)                           # sheet top (local x, yd)
     edge = lambda x: sz_(x, GW + 0.01)                                          # floor top at the gutter's inboard edge
     BEND = dict(color=C_FRAME, lw=0.8, ls=(0, (6, 2, 1, 2)), zorder=6)
-    C_SHIM = "#E6E0D2"
+    C_SHIM = "#F2F2F2"
+    C_BLUE, C_WATER, C_WELL = C_OUT, "#C8C8C8", "#B8B8B8"   # single-part fab sheet: monochrome (house style)
 
     fig = plt.figure(figsize=(17, 16))
     fig.patch.set_facecolor(C_BG)
@@ -2493,7 +2494,7 @@ def draw_sheet11():
         ax.annotate("", xy=(xb, GW * 0.75), xytext=(xa, GW * 0.75),
                     arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.1), zorder=9)
     # pressed pickup well (middle panel)
-    ax.add_patch(Rectangle((w0, 0), PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, fc="#9FC8E0", ec=C_FRAME, lw=1.3, zorder=8))
+    ax.add_patch(Rectangle((w0, 0), PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, fc=C_WELL, ec=C_FRAME, lw=1.3, zorder=8))
     # seam bolts
     BR = 14                                   # bolt symbol radius (page)
     for bx in bolt_x:

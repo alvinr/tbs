@@ -894,8 +894,9 @@ def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
     if spacing is None:
         from tbs_constants import CABLE_CLIP_SP
         spacing = CABLE_CLIP_SP
-    if band is None:      # sized to what it holds: 4mm of strap round a cable of radius r; 30mm for a 1/2in pipe
-        band = 2.0 * (r + 4.0) if r is not None else 30.0
+    if band is None:      # sized to what it holds: the strap round a cable of radius r; 30mm for a 1/2in pipe
+        from tbs_constants import CABLE_CLIP_STRAP
+        band = 2.0 * (r + CABLE_CLIP_STRAP) if r is not None else 30.0
     V = [tuple(float(c) for c in p) for p in waypoints]
     out = []
     carry = spacing * 0.5

@@ -500,14 +500,6 @@ DATUM_TRI_L, DATUM_TRI_H, DATUM_LBL = 24, 14, 30   # datum arrowhead length / ha
 SO_DIM_W_DZ, SO_DIM_H_DX, SO_TITLE_DZ, SO_SUB_DZ = 165, 100, 215, 250   # board-size dims + panel title below the board (mm)
 
 
-def clip_hole(c):
-    """(X, Z) of a P-clip's screw hole on its board — the clamp tab's hole, HOLE_C off the pipe CL on the tab side,
-    exactly where clip_on_block() puts it."""
-    hc = cp.loop_clamp(c["kw"].get("rp", RP))["HOLE_C"]
-    tab = c["kw"].get("tab", 1)
-    return (c["x"] + tab * hc, c["z"]) if c["vertical"] else (c["x"], c["z"] + tab * hc)
-
-
 def _spread(vals, pitch):
     """Label positions for sorted ordinate values: each at its value, pushed apart to at least `pitch`, the group
     re-centred on its values so a cluster fans both ways."""
@@ -547,7 +539,7 @@ def draw_setting_out(ax, b):
 
     holes = []
     for c in board_clips(b):
-        hx, hz = clip_hole(c)
+        hx, hz = cp.sb_clip_hole(c)
         assert bx0 < hx < bx1 and z0 < hz < z1, f"{b['name']}: {c['name']} screw hole ({hx:.1f}, {hz:.1f}) is off the board"
         assert not any(a0 < hx < a1 and c0 < hz < c1 for a0, a1, c0, c1 in b["cutouts"]), f"{c['name']}: hole in a window"
         holes.append((hx, hz))

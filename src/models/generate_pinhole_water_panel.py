@@ -23,7 +23,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
 from tbs_constants import IBC_H_STK_1000
-from tbs_constants import ACC_BODY_H, ACC_CAP_H
+from tbs_constants import ACC_BODY_H, ACC_CAP_H, CABLE_CLIP_STRAP
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, tray_gutter_floor_z, tray_rim_top_z
 from tbs_constants import (PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_SEAM_BOLT_YDS,
                            PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_sheet_z)
@@ -543,16 +543,9 @@ def backing():
     container wall; the pump, filters and valves mount on it and the pipes clamp to it for support
     (so the sub-loop installs as one panel, mirroring the corridor rear panel).  Dry mounting
     backboard — exterior grade, NOT marine (no water-immersion load)."""
-    # extents single-sourced from PWP_PANEL_* (= the plywood cut-sheet backing); the right edge carries two
-    # corner notches (rail end flange low, rail saddle back-plate high), drawn as three abutting boxes.
-    from tbs_constants import PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
+    # extents single-sourced from PWP_PANEL_* (= the plywood cut-sheet backing)
     x0, x1, z0, t = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0, ov.EQPANEL_T
-    z1 = z0 + ov.PWP_PANEL_H
-    (bw, bh), (tw, th) = PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
-    return "\n".join([
-        draw.ruby_box("Wall backing (18mm ply)", x0, 0, z0, (x1 - tw) - x0, t, z1 - z0, color=draw.C_PLY),
-        draw.ruby_box("Wall backing (18mm ply)", x1 - tw, 0, z0, tw - bw, t, (z1 - th) - z0, color=draw.C_PLY),
-        draw.ruby_box("Wall backing (18mm ply)", x1 - bw, 0, z0 + bh, bw, t, (z1 - th) - (z0 + bh), color=draw.C_PLY)])
+    return draw.ruby_box("Wall backing (18mm ply)", x0, 0, z0, x1 - x0, t, ov.PWP_PANEL_H, color=draw.C_PLY)
 
 
 def person():
@@ -585,6 +578,7 @@ SKID_CLIP_YD = SKID_FACE_YD + cp.CLIP_SHIM + cp.RP   # 46.5 — skid riser/run p
 SV01_Y = SKID_CLIP_YD + 75                         # SV-01 valve lane: 75mm forward of the wall lane (cup access)
 DROP_YD = SKID_CLIP_YD + 2 * cp.RP + 1.5     # 69 — the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02):
 #   just clear of the skid lane, still inside the tray near-rim strip (rim Yd80)
+EDGE_CLIP_FOOT = 2 * (ov.PWP_PANEL_X1 - cp.RIBBON_LANE_X[0])   # 34 — the lane-0 drop clip block ends flush with the ply edge
 # ── Panel reorg (2026-08-04): declutter the skid so the lane-1 brown rises up the wall and runs the panel
 #    bottom to ACC-02 (like lanes 3 & 4).  Component X/Z decoupled from the shared filter/pump constants. ──
 PANEL_X0, PANEL_X1, PANEL_Z0 = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0   # 18mm-ply extents (single-sourced)
@@ -787,7 +781,7 @@ def panel_power(include_switch=True, part="all"):
         # Route AROUND the filters: down out of the ceiling trunk at the pinhole-side plywood edge, back under the top side
         # rail onto the ply face, DROP the edge (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under
         # P-04, then tap +Yd into P-04's body.  Never passes through a filter or the Yd104 skid-plumbing plane.
-        fy04 = ov.EQPANEL_T + cr                      # on the backing's face
+        fy04 = ov.EQPANEL_T + cr + CABLE_CLIP_STRAP   # on its P-clips on the backing's face (the strap stands it off)
         _p04br = [(pwr_edge_x, TY, TZ), (pwr_edge_x, TY, em.WALL_DROP_Z), (pwr_edge_x, fy04, em.WALL_DROP_Z),
                   (pwr_edge_x, fy04, p4z), (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
@@ -1021,11 +1015,13 @@ def skid_plumbing(part="all"):
         p.append(wall_clip(rx, ov.SUMP_SUCTION_WALL_RUN_Z, SKID_CLIP_YD, False, rp))
     p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD, True, rp=rp))   # P-04 climb, low (joins the 600/1080 clips)
     # Corridor-drop riser clips (SV-01→DV-01, DV-02 waste, P-02→ACC-02) — on the extended skid ply.
-    for rx, ryd, r in ((4400, DROP_YD, rp), (4434, DROP_YD, rp), (4503, DROP_YD, rp)):   # SV-01→DV-01, DV-02 waste, P-02→ACC-02 — the 3 corridor-drop risers
+    for rx, ryd, r in ((cp.RIBBON_LANE_X[3], DROP_YD, rp), (cp.RIBBON_LANE_X[2], DROP_YD, rp)):   # SV-01→DV-01, DV-02 waste
         for cz in (300, 550, 800):                    # ~300mm down the drop, all below the panel bottom (Z920)
             p.append(wall_clip(rx, cz, ryd, True, r))
+    for cz in (300, 550, 800):                        # P-02→ACC-02 drop (lane 0), 17mm in from the ply edge: tab −X, short block
+        p.append(cp.clip_on_block("Skid riser P-clip", L0, cz, SKID_FACE_YD, DROP_YD, True, rp=rp, tab=-1, foot=EDGE_CLIP_FOOT))
     for cz in (1200, 1420):                           # SV-01→DV-01 riser above the Z948/Z1050 crossings behind it, up to the SV-01 turn
-        p.append(wall_clip(4400, cz, DROP_YD, True, rp))
+        p.append(wall_clip(cp.RIBBON_LANE_X[3], cz, DROP_YD, True, rp))
     if part == "all":
         return "\n".join(p)
     # Partition legs by the construction-model phase they install in, matched on each pipe's own

@@ -21,6 +21,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
 from tbs_constants import WS8_D, WS8_L, WS8_HEAD_D
 from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H
+from tbs_constants import SB_CLIP_SCREW_EDGE_MIN
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
@@ -1018,11 +1019,12 @@ STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a fu
 DIP_FOOT_DZ = ov.IBC_PALLET_H + 30               # dip-tube foot above its tote's base: 30mm above the bottle floor — design choice
 DIP_FOOT_Z = IBC_Z0_TOP + DIP_FOOT_DZ            # top-tier (Blue) dip-tube foot
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
-SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], CPANEL_X1_BOARD_TOP_Z)    # UPPER far board — backs the Blue valve-station risers; bottom level with the near-upper board's
+X1_CROSS_Z = CPANEL_X1_BOARD_TOP_Z + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then along the
+                                           # far-upper board's corridor face, under the frame's top rail (Z2229)
+SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], math.ceil((X1_CROSS_Z - LC_3225T27["HOLE_C"] + SB_CLIP_SCREW_EDGE_MIN) / 5) * 5)   # 2210 — UPPER far
+#   board — backs the Blue valve-station risers; bottom level with the near-upper board's, top past the X1 crossing's clip screws
 SB_FAR_UP_BRK_Z0 = IBC_Z0_TOP + ov.IBC_PALLET_H + 5 + 25   # its lower brackets' center: the board foot sits beside the IBC-2
 #   pallet deck (top Z1310), and the bracket's landing leg behind the ply would cut into it, so those brackets sit 5mm above the deck
-X1_CROSS_Z = SB_FAR_UP_Z[1] + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then RESTING on the
-                                    # far-upper board's top edge, under the frame's top rail (Z2229)
 X1_TAB_Z1 = X1_CROSS_Z - RP - 10    # upper spine's riser tab top: just under the X1 crossing's turn
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
@@ -1088,9 +1090,9 @@ SB_FAR_Z  = SB_NEAR_Z                          # far board Z extent — the same
 SB_FAR_SLIT_R = RP + (LC_3225T27["H"] - LC_3225T27["ID"]) / 2 + 3   # 17 — the drop's P-clip loop + 3mm
 SB_FAR_NOTCH = (PXC - SB_FAR_SLIT_R, PXC + SB_FAR_SLIT_R, ACC_PZ - RP - 12, _piz("P-01") + RP + 12)   # far board CLOSED slit: the
 #   P-01 → ACC-01 drop stands one elbow off ACC-01's IN port (Yd1296), 8mm into the board line, so it passes through the slit;
-#   the strip below it (from the board foot) ties the two halves together.  The drop P-clips with the loop in the slit
-#   and the tab on a block on the board face beside it (SB_FAR_SLIT_CLIP_Z)
-SB_FAR_SLIT_CLIP_Z = (500, 700)
+#   the strip below it (from the board foot) ties the two halves together.  The drop takes NO P-clip: a clip's screw
+#   (HOLE_C off the pipe CL) would land ~5mm off the slit edge; the 394mm drop is held by its P-01 OUT and ACC-01 IN
+#   elbows, under the 500mm unsupported-span limit
 P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
 
 # ── 5mm ply-board CUT sizes (single source for every consumer: this model, the cut sheet, panel_layout).
@@ -1219,15 +1221,13 @@ def loop_clamp(rp):
     return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
 
 
-def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y", in_slot=False):
+def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y"):
     """A pipe loop clamp (loop_clamp(rp), at its drawing size) on a ply-offcut standoff block: the cushioned loop
     wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face to the
     loop's outside.  The backing face is a Yd plane (face_axis "y": `cx` = the pipe's X, `face_y`/`pipe_y` = Yd) or an
     X plane (face_axis "x": `cx` = the pipe's Yd, `face_y`/`pipe_y` = X).  The tab runs along the face off a vertical
     pipe (`vertical` = along Z), along Z off a horizontal one (running along the face), on the `tab` side (+1 / -1).
-    Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception).
-    `in_slot`: the pipe stands IN a slot through the backing, so the loop sits in the slot, the tab lies on the
-    pipe's FRONT tangent and the block sits beside the loop (from its outside to past the screw), not under it."""
+    Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
     if not flush_ok and abs(pipe_y - face_y) - rp < CLIP_SHIM - 0.5:
         raise ValueError(f"{nm}: pipe {abs(pipe_y - face_y) - rp:.1f}mm off its face — "
                          f"the clip standoff rule needs >= {CLIP_SHIM}mm")
@@ -1240,7 +1240,7 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
         x0, y0, zz = w(h0, n0, z0); sx, sy, sz = w(dh, dn, dz)
         return draw.ruby_box(name, x0, y0, zz, sx, sy, sz, color=color)
     c = loop_clamp(rp)
-    s = (1 if pipe_y > face_y else -1) * (-1 if in_slot else 1)
+    s = 1 if pipe_y > face_y else -1
     ro = rp + (c["H"] - c["ID"]) / 2               # loop outside radius on this pipe
     mount = pipe_y - s * ro                        # the tab's face (the loop's outside, toward the backing)
     reach = c["HOLE_C"] + c["HOLE"] / 2 + 4        # block runs past the screw hole
@@ -1256,11 +1256,7 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
                                           axis="y" if face_axis == "y" else "x"))
     elif n1 - n0 > 0.5:
         ext = foot / 2 + max(foot / 2, reach)
-        if in_slot:
-            ext = reach + 10 - (ro + 1)
-            lo = ro + 1 if tab > 0 else -(reach + 10)
-        else:
-            lo = -foot / 2 if tab > 0 else foot / 2 - ext
+        lo = -foot / 2 if tab > 0 else foot / 2 - ext
         if vertical:
             out.append(box(nm + " shim block (ply offcut)", cx + lo, n0, cz - foot / 2, ext, n1 - n0, foot, draw.C_PLY))
         else:
@@ -1446,14 +1442,11 @@ def support_board_specs():
     # near board also backs the IBC-3 draw riser: BV-14 straddled at BV14_Z ± 50, one more row on the upper leg,
     # one on the lower leg below the −X jog
     for line, rx, cz in (("IBC-3 draw", IBC3_DRAW_X, 820), ("IBC-3 draw", IBC3_DRAW_X, BV14_Z - VALVE_CLIP_OFF),
-                         ("IBC-3 draw", IBC3_DRAW_X, BV14_Z + VALVE_CLIP_OFF), ("IBC-3 draw", IBC3_LOW_X, 560),
+                         ("IBC-3 draw", IBC3_DRAW_X, min(BV14_Z + VALVE_CLIP_OFF, SB_NEAR_Z[1] - SB_CLIP_SCREW_EDGE_MIN)), ("IBC-3 draw", IBC3_LOW_X, 560),
                          ("IBC-3 draw", IBC3_LOW_X, 410), ("P-02 suction", IBC3_TEE[0], 410),
                          ("P-05 inlet", P05_LIFT_X, 370)):   # lower legs, on the extended board under BV-03's jog
         sb["near"]["extra_clips"].append(_sb_clip("Riser P-clip (near, IBC-3 draw)", line, "brown", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True,
                                                   flush_ok=SB_FLUSH_OK))
-    for cz in SB_FAR_SLIT_CLIP_Z:                     # the P-01 -> ACC-01 drop in the far board's slit
-        sb["far"]["extra_clips"].append(_sb_clip("Riser P-clip (far, slit)", "P-01 → ACC-01", "blue", PXC, cz, YD_FAR - EQT, acc_in()[1] + 2 * RP, True,
-                                                 flush_ok=True, in_slot=True))
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
     for lane, rx in STN_X.items():
         ryd = STN_YD[lane]
@@ -1467,15 +1460,41 @@ def support_board_specs():
                 cz = (max(oz for _, oz in near) + 70) if cz > (vz or cz) else (min(oz for _, oz in near) - 70)
                 near = []
             tb = -1 if any(d > 0 for d, _ in near) else 1
+            if min(rx + tb * LC_3225T27["HOLE_C"] - SB_BX0, SB_BX0 + BW_CUT - rx - tb * LC_3225T27["HOLE_C"]) < SB_CLIP_SCREW_EDGE_MIN:
+                tb = -tb   # a tab off the board's end would split the ply: the screw goes toward the valve instead
             sb["far-upper"]["extra_clips"].append(_sb_clip(f"Station riser P-clip ({lane})", lane, "blue", rx, cz, YD_FAR - EQT, ryd, True, tab=tb))
-    for cx in X1_OVER_CLIP_XS:   # the X1 crossing rides the far-upper board's top edge (emitted with the run, plumbing())
+    for cx in X1_OVER_CLIP_XS:   # the X1 crossing on the far-upper board's face (emitted with the run, plumbing())
         sb["far-upper"]["run_clips"].append(_sb_clip("X1 crossing P-clip (far-upper)", "X1 fill", "blue", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False,
                                                      tab=-1, flush_ok=True))
     # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
     for line, fluid, hx, hz in (("P-05 inlet", "brown", PXC - 24, 1300), ("P-05 inlet", "brown", PXC + 36, 1300),
                                 ("P-03 suction", "waste", PXC - 39, 1902)):
         sb["near-upper"]["extra_clips"].append(_sb_clip("Horizontal P-clip (near-upper)", line, fluid, hx, hz, YD_NEAR + EQT, SB_RISER_YD_NEAR, False, flush_ok=SB_FLUSH_OK))
+    for s in specs:
+        bad = [f"{c['name']} at ({c['x']:.0f}, {c['z']:.0f}): {d:.1f}mm" for c in s["clips"] + s["extra_clips"] + s["run_clips"]
+               for d in [sb_clip_edge(s, c)] if d < SB_CLIP_SCREW_EDGE_MIN]
+        if bad:
+            raise ValueError(f"{s['name']} board: P-clip screw under {SB_CLIP_SCREW_EDGE_MIN}mm from an edge — " + "; ".join(bad))
     return specs
+
+
+def sb_clip_hole(c):
+    """(X, Z) of a support-board P-clip's screw hole: the clamp tab's hole, HOLE_C off the pipe CL on the tab side,
+    exactly where clip_on_block() puts it."""
+    hc = loop_clamp(c["kw"].get("rp", RP))["HOLE_C"]
+    tab = c["kw"].get("tab", 1)
+    return (c["x"] + tab * hc, c["z"]) if c["vertical"] else (c["x"], c["z"] + tab * hc)
+
+
+def sb_clip_edge(b, c):
+    """Distance from a P-clip's screw hole center to the nearest edge of its board (outline + routed windows)."""
+    hx, hz = sb_clip_hole(c)
+    (x0, x1), (z0, z1) = b["x"], b["z"]
+    d = [hx - x0, x1 - hx, hz - z0, z1 - hz]
+    for a0, a1, c0, c1 in b["cutouts"]:
+        dx, dz = max(a0 - hx, 0, hx - a1), max(c0 - hz, 0, hz - c1)
+        d.append(math.hypot(dx, dz))
+    return min(d)
 
 
 def support_boards(sides=SB_SIDES):

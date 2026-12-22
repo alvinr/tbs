@@ -650,7 +650,7 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 
 ![Wheel-Carriage Wing — Sheet 10: fabrication (3/16in 6061-T6, 4 req; wheel slot + 6-hole drilling)](assets/spray-bar-sheet10.png)
 
-![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 2-panel; rim fold, pressed sump, seam-bolt pattern)](assets/spray-bar-sheet11.png)
+![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 3 panels, 2 bolted laps; rim fold, gutter offset, pressed pickup well, seam-bolt pattern)](assets/spray-bar-sheet11.png)
 
 ![Carriage Cheeks + Crush Tubes — Sheet 12: fabrication (304 SS angle, 4 req; 304 tube, 4 req)](assets/spray-bar-sheet12.png)
 

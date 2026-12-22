@@ -16,16 +16,16 @@ All prices USD.
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,889 | $5,988 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,892 | $12,386 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
-| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,529 | $5,266 |
+| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,500 | $5,237 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,265 | $4,194 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,871 | $3,915 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,087 | $3,136 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,072 | $3,090 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $278 | $302 |
 | 8. Cooling & ventilation | $1,193 | $1,343 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,559** | **~$49,120** |
+| **TOTAL (base build + 50-print run)** | **~$39,515** | **~$49,045** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 134 | $6,431–$7,222 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 130 | $11,136–$12,990 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 130 | $11,090–$12,915 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 92 | $6,855–$7,603 |
 | far-walkway | the film-plane wall, up to the far walkway | 77 | $5,189–$6,288 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,253–$5,114 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 58 | $6,403–$9,321 |
-| **Total** | | **559** | **$40,266–$48,538** |
+| **Total** | | **559** | **$40,221–$48,463** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -92,6 +92,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
+| [1 × 1 × 1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — B2 bay-wall mouth-edge L-angles (×2)](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | panel | left | $24 |
 | [1 × 1 × 1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — ORDER 2 (one per rolled rim ring, R374.5)](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | lightlock | left | $24 |
 | [1"×1"×1/8" Al angle, 8 ft — corner-zone skin ribs](https://www.grainger.com/product/2EYP1) (2EYP1) | 3 ea | Grainger | panel | left | $37 |
 | [1/2 × 1/2 × 1/8in 6063-T5 Al U-channel, 8 ft — rotating-drum opening-edge stiffeners (×2)](https://www.mcmaster.com/9001K428/) (9001K428) | 2 ea | McMaster-Carr | lightlock | left | $53 |
@@ -104,7 +105,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [6061-T6 AL round tube 1in OD × 0.065in wall (25.4 × 1.65mm), 4 ft](https://www.mcmaster.com/9056K75-9056K756/) (9056K756) | 1 4 ft | McMaster-Carr | spray | center | $28 |
 | [6061-T6 AL sheet 3/16" (4.76mm) — carriage wings](https://www.metalsupermarkets.com/product/aluminum-sheet-6061/) (6061-sheet-12x20x0.1875) | 1 ea | Steel service center | spray | center | $125 |
 | [6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft](https://www.grainger.com/product/795M51) (795M51) | 4 ea | Grainger | film | far-walkway | $328 |
-| 6061-T6 aluminum angle, 1-1/2 × 1-1/2 × 1/8in, 8 ft — B2 bay-wall mouth-edge L-angles (×2) | 2 ea | Steel service center | panel | left | $40–$70 |
 | [6061-T6 aluminum square bar ¼ × ¼in, 8 ft — rail lips (one stick per lip, 2 lips per rail)](https://www.mcmaster.com/9008K76/) (9008K76) | 8 8 ft bar | McMaster-Carr | film | far-walkway | $97 |
 | 6061-T651 aluminum plate, 1-3/4 × 10 × 10in — upper bearing ring blank (Ø240) | 1 ea | Steel service center | lightlock | left | $150–$230 |
 | [Aluminum angle 2"×2"×1/8" (6061-T6, plain) — 16 ft lengths](https://www.onlinemetals.com/en/buy/aluminum/2-x-2-x-0-125-aluminum-angle-6061-t6/pid/987) | 3 16 ft length | Steel service center | film | far-walkway | $528 |
@@ -114,7 +114,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | ICP-01 front-plate stock — 6061-T6 round bar Ø190×22 | 1 ea | Steel service center | front-board | pinhole-wall | $22 |
 | ICP-03 retaining-ring stock — 6061-T6 | 1 ea | Steel service center | front-board | pinhole-wall | $8 |
 | [Telescoping aluminum pool pole, 4–8 ft](https://www.amazon.com/dp/B0FHPSPD4T) (B0FHPSPD4T) | 1 ea | Amazon | spray | center | $15 |
-| **aluminum subtotal** | | | | | **$2,783–$2,899** |
+| **aluminum subtotal** | | | | | **$2,768–$2,854** |
 
 ### bearings-motion
 
@@ -515,7 +515,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Blended EPDM foam strip, 3/4in thick × 1-1/2in wide × 25 ft, adhesive back](https://www.mcmaster.com/8694K97/) (8694K97) | 4 25 ft roll | McMaster-Carr | panel | left | $233 |
 | [Bolt-on aluminum holder for 1/8 × 1/8in-backing tight-seal brush, Style C straight flange, 4 ft (McMaster 8813T54) — apron-base brush](https://www.mcmaster.com/8813T54/) (8813T54) | 1 4 ft | McMaster-Carr | panel | left | $17 |
 | [Center-channel aluminum holder for 5/16in strip brush (×4 lines)](https://www.mcmaster.com/8813T42-8813T426/) (8813T426) | 4 8ft | McMaster-Carr | lightlock | left | $141 |
-| [Closed-cell EPDM foam gasket — axle-beam wall-penetration light-seals (×4)](https://www.mcmaster.com/8694K88/) (8694K88) | 1 25 ft roll | McMaster-Carr | lightlock | left | $29 |
+| [Closed-cell EPDM foam — axle-beam wall-penetration light-seals (×4), cut from the drum-end seal roll](https://www.mcmaster.com/8694K97/) (8694K97) | 1 lot | McMaster-Carr | lightlock | left | $0 |
 | [Corrosion-resistant tight-seal strip brush, 1/8in SS backing, 1in overall, 0.008in black nylon, 7 ft (McMaster 74715T207) — apron-base brush](https://www.mcmaster.com/74715T207/) (74715T207) | 1 7 ft | McMaster-Carr | panel | left | $30 |
 | [Drum-end light seal — 3/4in × 1-1/2in blended EPDM foam strip, 25 ft, adhesive back, slit to 1in](https://www.mcmaster.com/8694K97/) (8694K97) | 1 25 ft roll | McMaster-Carr | lightlock | left | $58 |
 | [Neoprene light-seal washer (Ø82×Ø72×1.5) — cut from sheet](https://www.grainger.com/product/Rubber-Strip-Neoprene-398ZW9) (398ZW9) | 1 6x6 sheet | Grainger | front-board | pinhole-wall | $2 |
@@ -523,7 +523,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Power-panel wall seal — steel valley closures + polyurethane bead | 1 lot | Local fab | electrical | pinhole-wall | $0–$10 |
 | [SBR rubber sheet ¼in × 36in, sold by the foot (McMaster 8634K14) — friction pads under the totes](https://www.mcmaster.com/8634K14/) (8634K14) | 2 ft | McMaster-Carr | ibc-frame | right | $64 |
 | [Tight-seal strip brush, 5/16in backing, black nylon — running-gap light-seal wiper (×4 lines)](https://www.mcmaster.com/74405T126/) (74405T126) | 4 8ft | McMaster-Carr | lightlock | left | $116 |
-| **seals-gaskets subtotal** | | | | | **$735–$761** |
+| **seals-gaskets subtotal** | | | | | **$705–$731** |
 
 ### stainless-sheet
 
@@ -695,8 +695,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 89 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,211–$9,316 |
-| McMaster-Carr | 270 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,596–$8,687 |
-| Steel service center | 42 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $7,277–$8,469 |
+| McMaster-Carr | 270 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,566–$8,658 |
+| Steel service center | 41 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $7,237–$8,399 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |
 | Amazon | 39 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,081–$2,096 |
@@ -709,7 +709,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Powerwerx | 8 | electrical-distribution, electrical-power | $671 |
 | SoCal reconditioner | 1 | water-equipment | $600 |
 | Local machine shop | 1 | fabrication-labor | $250–$500 |
-| Grainger | 9 | aluminum, fasteners-hardware, seals-gaskets | $471 |
+| Grainger | 10 | aluminum, fasteners-hardware, seals-gaskets | $495 |
 | Metals Depot | 3 | steel-structural | $373–$441 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |

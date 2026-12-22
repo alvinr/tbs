@@ -37,7 +37,7 @@ from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRA
                            LT_TLOCK_BLK_TOP, LT_TLOCK_BLK_H, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, LT_TLOCK_ENGAGE,
                            LT_TLOCK_WELD, LT_END_SEAL_R, LT_END_SEAL_STRIPS)
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_HOLDER_RIVET_PITCH, LT_HOLDER_WASHER_T, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
-from tbs_constants import LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
+from tbs_constants import LT_BEAM_NOTCH_W, LT_BEAM_NOTCH_GAP, LT_BEAM_NOTCH_SEAL_COMP_CUT, LT_AXLE_BEAM_W, LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
 import tbs_drawing
 from tbs_drawing import (fmt_tube, fmt_shape, fmt_stock,
     draw_dim_h, draw_dim_v, draw_rect, draw_circle, draw_cl_v, draw_cl_h,
@@ -440,7 +440,7 @@ def draw_sheet2():
     EXT_TOP = LT_CAGE_TOP - LT_HOUSING_Z_TOP              # up to the top-beam outer face
     FULL_H = HOUSING_H + EXT_BOT + EXT_TOP                # beam outer face → outer face
     SILL_H, HEADER_H = LT_SILL_H, LT_HEADER_H
-    ntw = round((2 * LT_BEAM_NOTCH_DEG / 360.0) * 2 * math.pi * R)   # axle-beam notch (developed), cut to whole mm
+    ntw = LT_BEAM_NOTCH_W                                 # axle-beam notch (developed), cut to whole mm
     zb0, zt1 = -EXT_BOT, HOUSING_H + EXT_TOP              # blank bottom / top
     RV_N = LT_HOUSING_RIVETS_PER_ARC
     RV_ZB, RV_ZT = LT_HOUSING_RIVET_Z_BOT - LT_HOUSING_Z_BOT, LT_HOUSING_RIVET_Z_TOP - LT_HOUSING_Z_BOT   # rivet rows (panel z)
@@ -527,8 +527,8 @@ def draw_sheet2():
         "3. Slide each panel edge into an opening H-mullion (4 total); glue/rivet the sill + header bands "
         "into the H's opposite slot + across the opening. Rivet the panels' top/bottom rows (red) to the rolled "
         f"steel RIVET RING behind the skin (Sheet 9) — drill #30 through skin + ring leg, {2 * LT_HOUSING_RIVET_N} rivets in all.",
-        "4. LIGHT-SEAL each axle-beam notch (4 total): closed-cell EPDM foam gasket wrapped round the beam, "
-        "compressed in the notch gap + a DP8010/silicone bead — static light-tight seal (the notch is otherwise a light leak).",
+        f"4. LIGHT-SEAL each axle-beam notch (4 total): 3/4in 8694K97 EPDM foam (off the drum-end seal roll's 1in band) wrapped round the beam, "
+        f"{fmt_mm(LT_BEAM_NOTCH_GAP)} gap each side of the {fmt_in(LT_AXLE_BEAM_W)} beam = {LT_BEAM_NOTCH_SEAL_COMP_CUT * 100:.0f}% compression, + a DP8010/silicone bead — static light-tight seal (the notch is otherwise a light leak).",
         "5. Interior face black-pigmented; exterior UV-stabilized — no primer.",
         "FLAT PATTERN · TRUE DEVELOPED SCALE · ALL DIMS IN mm",
     ]

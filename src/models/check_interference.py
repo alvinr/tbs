@@ -836,6 +836,8 @@ _SANCTIONED_BOLT = [
     ("Cage roof rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
     ("Cage floor rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
     ("wall cage rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
+    ("wall mouth-edge rivet", None, "FLOATING", "B2 bay HDPE → mouth-edge L-angle upstand blind rivet (grips HDPE + angle only; tail sets in a clearance hole in the post wall) — the angle + skin are not in the structural solid set, a rivet, not a grip bolt"),
+    ("Bay edge L post-leg rivet", None, "FLOATING", "mouth-edge L-angle post leg → cage post front face blind rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
     ("wall cage rivet", None, "EDGE",
      "HDPE-skin blind rivet into the light-gauge cage/bay RHS frame — a pop rivet, not a structural grip bolt; the <1.5·D edge is the AABB worst-edge against an incidental beam face raised beside the rivet line by the apron rework"),
     ("wall rivet", None, "EDGE",

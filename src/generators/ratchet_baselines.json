@@ -45,7 +45,7 @@
   "src/models/generate_electrical_model.py": 54,
   "src/models/generate_film_plane_mechanism_model.py": 12,
   "src/models/generate_ibc_model.py": 1,
-  "src/models/generate_lighttrap_model.py": 10,
+  "src/models/generate_lighttrap_model.py": 9,
   "src/models/generate_mini_tbs_model.py": 4,
   "src/models/generate_pinhole_disc_holder_model.py": 1,
   "src/models/generate_pinhole_water_panel.py": 10,

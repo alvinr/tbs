@@ -190,7 +190,11 @@ surround is fastened to the **drum cage** (2×2×0.120in SHS) by a **lapped, bli
 stainless blind rivets on a regular pitch, with a DP8010 sealant bead along the lap for
 light-tightness. Because the **cage is welded to the panel's center-zone jambs** (one
 weldment), riveting to the cage ties the surround to the panel structure — it is not a
-floating skin. The same rivet family is used on the light-trap shell.
+floating skin. At each bay wall's **mouth edge** a 1 × 1 × 1/8in aluminum angle wraps the front cage
+post: its post leg rivets to the post's front face, and the HDPE rivets to its upstand **only**,
+12.7mm in from the mouth, through a Ø8 clearance drilled in the post wall behind each rivet so the
+tail sets clear of the steel (both stacks 0.245–0.250in, inside the rivet's grip; Sheets 2 and 6).
+The same rivet family is used on the light-trap shell.
 
 The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).
 The housing cut geometry is shared with Light-Trap Sheet 2, so the surround↔housing
@@ -249,7 +253,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Item | Specification |
 |------|--------------|
 | Top + bottom end seals | 3/4in (19mm) black EPDM foam band — the panel's [McMaster 8694K97](https://www.mcmaster.com/8694K97/) strip slit to 1in wide — PSA-bonded round the fixed bore at the drum's top and bottom as a **continuous ring**: the two 100° housing arcs plus an 80° arc across each opening on the sill (bottom) and header (top) band, 8 arcs in all + silicone bead. The rotating drum OD compresses it ~16%, closing the ends of the running gap. The ring also cuts the spaces above the top cap and below the bottom cap off both housing openings: each reaches only the drum bore, round the cap edge where the drum opening passes, and the bore never faces both openings at once (Light-Trap Sheets 7 and 12; part `ll-wiper-seal`) |
-| Axle-beam notch penetration (×4) | Closed-cell EPDM foam gasket wrapping each axle beam where it passes through the notched fixed housing skin, bedded with a DP8010/silicone bead — a **static** beam↔skin light-seal at the 4 penetrations (Light-Trap Sheets 2, 9 and 10; part `ll-beam-notch-seal`) |
+| Axle-beam notch penetration (×4) | 3/4in closed-cell EPDM foam (cut from the drum-end seal roll) wrapping each axle beam where it passes through the notched fixed housing skin — the notch leaves <!-- BEGIN fact:lt_beam_notch_gap -->12.1<!-- END fact:lt_beam_notch_gap -->mm each side of the beam, so the foam works at about a third compression — bedded with a DP8010/silicone bead: a **static** beam↔skin light-seal at the 4 penetrations (Light-Trap Sheets 2, 9 and 10; part `ll-beam-notch-seal`) |
 | Drum-to-housing running gap | <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm radial clearance, closed by **4 vertical strip brushes** ([McMaster 74405T126](https://www.mcmaster.com/74405T126/) — 5/16″ metal backing, 0.010″ black nylon, 17.5mm bristle), each in a **center-channel aluminum holder** ([McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/), 0.480″ / 12.2mm tall, 1.25″ flange) whose flange is **DP8010-bonded + blind-riveted** (one row along one side of the channel, backup washers on the inside face) to the rotating drum OD at 93° spacing. The bond is the primary attachment (it spreads the load so nothing pulls through the soft HDPE); the rivets clamp during cure and back it up. The channel hangs into the gap, 3.8mm clear of the bore, and the bristles lay over onto the fixed housing bore. One continuous 8 ft piece per line, stopping short of the end-seal bands. Strip count set by the Light-Trap Sheet 7 light-path study (93° ≤ the 100° housing material arc, so a strip always seals each arc between the openings at every rotation) — see Light-Trap Sheets 4 and 7 |
 | Housing-to-panel gap (top/bottom caps) | The floor/roof caps are plain plates riveted to the outside of the top/bottom frame beams; the housing outer skin extends to the beam outer faces and its edge butts the cap underside, closed by a silicone caulk bead (Sheet 7 Detail A) |
 | Weather | Sealed against splash and rain |
@@ -627,11 +631,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,087<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,136<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,529<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,266<!-- END costing:hp-housing-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,072<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,090<!-- END costing:hp-panel-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,500<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,237<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,252<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,846<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,013<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,348<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,881<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,596<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,837<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,521<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,892 | $5,971 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $9,581 | $11,064 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,872 | $12,295 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,707 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,808 | $5,515 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,634 | $4,519 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,850** | **~$48,214** |
+| **TOTAL (base build + 50-print run)** | **~$40,141** | **~$49,445** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 133 | $6,424–$7,195 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 131 | $11,781–$13,562 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 93 | $5,549–$6,294 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 93 | $6,840–$7,525 |
 | far-walkway | the film-plane wall, up to the far walkway | 76 | $5,192–$6,271 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,251–$5,112 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 56 | $6,357–$9,195 |
-| **Total** | | **557** | **$39,554–$47,629** |
+| **Total** | | **557** | **$40,846–$48,861** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -543,12 +543,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | 12mm steel plate, 150 × 100 cut | 4 ea | Steel service center | ibc-frame | right | $20–$40 |
 | 1×1×1/8in A36 steel angle, 10 ft — housing rivet ring (4 rolled segments) | 1 10ft | Steel service center | lightlock | left | $53 |
 | 2 × 1-1/2 × 0.120in mild-steel RHS, 36in — bottom axle beam (one 860mm cut) | 1 ea | Steel service center | swing | left | $82 |
-| 2 × ¾ × 0.120in steel RHS, A500 (bulk 20–24 ft sticks) — front retaining bars | 2 ea | Steel service center | ibc-frame | right | $60–$90 |
+| 2 × ¾ × 0.120in steel RHS, A500 (24 ft sticks) — front retaining bars | 2 ea | Steel service center | ibc-frame | right | $680 |
 | 2.000 × 1.000 × 0.120in mild-steel welded RHS, 180in sticks — fixed door frame + leaf top rail | 2 ea | Steel service center | door | left | $425 |
 | 2.000 × 2.000 × 0.120in mild-steel SHS — 120in STICK 5 (drum-cage + leaf-frame shorts) | 1 ea | Steel service center | panel | left | $176 |
 | 2.000 × 2.000 × 0.120in mild-steel SHS — 240in STICK ×4 (swing-leaf frame + drum cage, sticks 1–4) | 4 ea | Steel service center | panel | left | $1,219 |
 | 2×1×0.120in steel tube — leaf top rail, on edge | 1 ea | Steel service center | panel | left | $0 |
-| 2×2×0.120in steel SHS, A500 (bulk 20–24 ft sticks) — uprights + rings | 2 ea | Steel service center | ibc-frame | right | $60–$90 |
+| 2×2×0.120in steel SHS, A500 (24 ft sticks) — uprights + rings | 2 ea | Steel service center | ibc-frame | right | $732 |
 | 3.500in OD × 0.250in wall welded steel tube, 96in — fixed pivot post (1× 2,273mm) | 1 ea | Steel service center | swing | left | $368 |
 | 304 flat-bar Z (tilt) + X (swing) cross-slides + UHMW pad + gib | 4 set | Steel service center | film | far-walkway | $316–$516 |
 | [304 SS angle 1 × 1 × 1/8in, 1 ft — carriage cheeks (4 × 63.5mm)](https://www.mcmaster.com/8993K131/) (8993K131) | 1 1 ft | McMaster-Carr | spray | center | $12 |
@@ -606,7 +606,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 4mm steel, 60×205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,240–$9,208** |
+| **steel-structural subtotal** | | | | | **$8,531–$10,439** |
 
 ### substrate-fabric
 
@@ -696,7 +696,7 @@ Where each part lives in the container — the pinhole wall between the left and
 |----------|-----------|-------|-----------|
 | Local fab | 90 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,276–$9,421 |
 | McMaster-Carr | 271 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $8,892–$8,963 |
-| Steel service center | 41 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $5,992–$7,167 |
+| Steel service center | 41 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $7,283–$8,398 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |
 | Amazon | 39 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,081–$2,096 |

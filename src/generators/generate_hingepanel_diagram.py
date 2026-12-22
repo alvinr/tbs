@@ -736,16 +736,18 @@ def sheet2():
         ax.add_patch(Rectangle((bx0, D_CY - LT_SIDE_SEAL_T / 2), bx1 - bx0, LT_SIDE_SEAL_T, fc=C_GASKT, ec=C_OUT, lw=1.0, zorder=11.5))
     _leader(ax, (_CGL + D_XL) / 2, D_CY + 10, D_XL - 340, D_CY + 250,
            "DRUM SIDE LIGHT SEAL (both sides)\nEPDM baffle: housing → cage side wall\n— blocks the down-the-side light leak", color=C_GASKT, font=FONT_B, fs=6)
-    # ── EDGE L-ANGLES on the side-skin VERTICAL edges (both ends of each side wall): the post leg rivets to
-    #    the cage corner post, the upstand backs the HDPE edge + the HDPE rivets to it (matches the 3D). ──
+    # ── EDGE L-ANGLES on the side skins' MOUTH edges — an outside edge trim: the HDPE lies flat on the post's
+    #    side face, the upstand laps the skin's outer face and the post leg wraps round the post's front face,
+    #    capping the skin's front edge (matches the 3D bay_wall_edge_l_strips). Drawn against the exaggerated
+    #    skin (BWALL), so the leg's lap onto the post reads short here (true lap LT_BAY_EDGE_POST_LAP). ──
     LEG_A, LT_A = LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T
-    def _edge_l(ux, uy, px, py):     # upstand (LT_A × LEG_A) + post leg (LEG_A+LT_A × LT_A)
+    def _edge_l(ux, uy, px, py):     # upstand (LT_A × LEG_A) + post leg (LEG_A × LT_A)
         ax.add_patch(Rectangle((ux, uy), LT_A, LEG_A, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=11.7))
-        ax.add_patch(Rectangle((px, py), LEG_A + LT_A, LT_A, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=11.7))
-    _edge_l(_CGL - LT_A, cage_yb, _CGL - LT_A, cage_yb - LT_A)                       # near-front
-    _edge_l(_CGR, cage_yb, _CGR - LEG_A, cage_yb - LT_A)                             # far-front
-    _leader(ax, _CGL - LT_A, cage_yb + LEG_A / 2, 100, Y_LO + 300,
-           f"EDGE L-ANGLE (1 × 1 × 1/8in 6061, 2× — each side skin's MOUTH edge)\npost leg riveted to the post's FRONT face · HDPE riveted to the upstand ONLY\n({fmt_stock(LT_BAY_EDGE_RIVET_IN)} from the mouth, {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} tail clearance in the post wall) — Sheet 6;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
+        ax.add_patch(Rectangle((px, py), LEG_A, LT_A, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=11.7))
+    _edge_l(_CGL - BWALL - LT_A, cage_yb, _CGL - BWALL - LT_A, cage_yb - LT_A)           # near-front
+    _edge_l(_CGR + BWALL, cage_yb, _CGR + BWALL + LT_A - LEG_A, cage_yb - LT_A)          # far-front
+    _leader(ax, _CGL - BWALL - LT_A, cage_yb + LEG_A / 2, 100, Y_LO + 285,
+           f"EDGE L-ANGLE (1 × 1 × 1/8in 6061, 2×) — outside trim, each skin's MOUTH edge\nupstand laps the HDPE, riveted to it ONLY · post leg riveted to the post's FRONT face\n({fmt_stock(LT_BAY_EDGE_RIVET_IN)} from the mouth, {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} tail clearance in the post wall) — Sheet 6;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
     _leader(ax, _CGR - 25, cage_yb + 25, D_XR + 400, cage_yb + 40,
            "DRUM SUPPORT CAGE (4-wall 50×50 steel box) — WELDED\nto the frame: the center-zone jambs weld to the back\ncorner posts' outboard faces (cage + frame = one weldment)", color=C_STEEL, fs=6)
     _leader(ax, _CGL + (_CGR - _CGL) * 0.32, cage_yb + RAIL / 2, D_XL + 50, cage_yb - 120,

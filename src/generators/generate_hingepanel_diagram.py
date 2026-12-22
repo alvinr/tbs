@@ -3533,7 +3533,7 @@ def sheet18():
     ax.text(ec_ - 4, py - 2 * jr - 6, f"{sc['off']:.0f}° to the stay", ha="right", va="top", fontsize=6.0, color=C_DIM, **FONT)
     draw_dim_v(ax, bx0 + jr, py, yf, fmt_mm(ep), fs=6.0, right=False, font=FONT)
     ax.plot([bx0 + jr, ec_], [py, py], **wit)
-    _leader(ax, ec_ + rt + wp / 2, yf - 2, bx0 + bl + 12, yf - 14, f"{fmt_mm(wp)} fillet all round, ER309L\n(the most the 0.120in wall takes)", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, ec_ + rt + wp / 2, yf - 2, bx0 + bl + 12, yf - 14, f"{fmt_mm(wp)} fillet all round, E70\n(the most the 0.120in wall takes)", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, *at(2.4 * jr, jr), bx0 + bl + 12, yf - 52, f"3001T514 JAW, ears {sc['ear_clr']:.0f}mm\noff the beam", color=C_OUT, fs=6.0, ha="left")
 
     # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══
@@ -3541,7 +3541,7 @@ def sheet18():
     _edge = LT_STAY_PLATE_HW - LT_STAY_BOLT_OFF
     cx, cy = 865, 70
     ax.text(cx + 20, 205, "DETAIL C — NEAR-WALL ANCHOR PLATE", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(cx + 20, 192, f"{2 * hp}×{2 * hp}×{fmt_mm(LT_STAY_PLATE_T)} S355 (EN 10025-2) · 4 REQ (inside + outside pair per stay)", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(cx + 20, 192, f"{2 * hp}×{2 * hp}×{fmt_stock(LT_STAY_PLATE_T)} A36 · 4 REQ (inside + outside pair per stay)", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     ax.add_patch(Rectangle((cx - hp, cy - hp), 2 * hp, 2 * hp, **ln))
     for ddx in (-bo, bo):
         for ddz in (-bo, bo):
@@ -3569,7 +3569,7 @@ def sheet18():
     evx = cx + hp + 75
     ax.add_patch(Rectangle((evx, cy - hp), LT_STAY_PLATE_T, 2 * hp, **ln))
     ax.text(evx + LT_STAY_PLATE_T / 2, cy + hp + 8, "EDGE", ha="center", fontsize=5.8, color=C_DIM, **FONT)
-    _leader(ax, evx + LT_STAY_PLATE_T / 2, cy - hp, evx + LT_STAY_PLATE_T / 2, cy - hp - 30, f"{fmt_mm(LT_STAY_PLATE_T)} THK", color=C_OUT, fs=6.2, ha="center")
+    _leader(ax, evx + LT_STAY_PLATE_T / 2, cy - hp, evx + LT_STAY_PLATE_T / 2, cy - hp - 30, f"{fmt_stock(LT_STAY_PLATE_T)} THK", color=C_OUT, fs=6.2, ha="center")
 
     # ═══ DETAIL D — the stay eye (plan on the eye + side view), shown on a wall anchor's inside plate ═══
     et, ew, eh = LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE
@@ -3612,7 +3612,7 @@ def sheet18():
     ax.add_patch(Polygon([(svx, svz + et / 2), (svx + LT_STAY_EYE_WELD, svz + et / 2), (svx, svz + et / 2 + LT_STAY_EYE_WELD)], closed=True, fc=C_OUT, ec="none", zorder=7))
     ax.add_patch(Polygon([(svx, svz - et / 2), (svx + LT_STAY_EYE_WELD, svz - et / 2), (svx, svz - et / 2 - LT_STAY_EYE_WELD)], closed=True, fc=C_OUT, ec="none", zorder=7))
     _leader(ax, svx + LT_STAY_EYE_L - 10, svz - et / 2, svx + LT_STAY_EYE_L + 20, svz - 34, f"{fmt_stock(et)} THK", color=C_OUT, fs=6.2, ha="left")
-    _leader(ax, svx + 3, svz + et / 2 + 2, svx + 26, svz + 34, "ER309L both faces", color=C_OUT, fs=6.2, ha="left")
+    _leader(ax, svx + 3, svz + et / 2 + 2, svx + 26, svz + 34, "E70 both faces", color=C_OUT, fs=6.2, ha="left")
 
     # ═══ DETAIL E — floor-plate bolt stack (section through one bolt, 1:1) ═══
     ebx, ey0 = 765, -192                                      # bolt CL / sub-plate underside (= floor ply top)
@@ -3650,12 +3650,12 @@ def sheet18():
 
     draw_notes(ax, [
         "PLATE NOTES:",
-        "1. Material A36 mild steel (Detail C: S355, metric 12mm plate; Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
+        "1. Material A36 mild steel throughout; break all edges; prime + matte-black paint after welding.",
         f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 down through the left floor-anchor sub-plate into M12 hex weld nuts welded under it, each in a {fmt_dia(PIVOT_CBORE_D)} × {fmt_mm(PIVOT_CBORE_DEPTH)} counterbore in the floor ply (Detail E): the full {fmt_mm(PIVOT_WELD_NUT_H)} nut is engaged and the tip runs {PIVOT_FLOOR_BOLT_PAST:.1f}mm past it, clear of the cross-member under the ply (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular.",
         f"3. Detail B: a Detail D eye welded edge-on, horizontal, on the exterior face of the near bay top and bottom beams at Yd{fmt_num(LT_STAY_PANEL_YD)}, centered on the beam: clear of the corner skins' bonded edge channels, so no skin is cut. It is fixed and the jaw pins to it, so the stay pushes as well as pulls. Checked for one stay alone at 0.8 g, {sc['P'] / 1e3:.1f} kN either way: weld SF {sc['sf_weld']:.0f}, beam wall SF {sc['sf_wall']:.0f}, stay buckling SF {sc['sf_buckle']:.1f} (hingepanel report §5.2).",
         f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_stock(LT_STAY_SLEEVE_OD)} OD × {fmt_stock((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(round(WALL_SLEEVE_L))}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
-        f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, 4 off from one 2½ × 12in bar (8992K537): {4 * LT_STAY_EYE_L}mm + 3 kerfs. On the wall anchors: {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's plan angle swings free. Two 1/4in spacer washers fill each 0.938in jaw. "
-        f"Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) against {sc['P'] / 1e3:.1f} kN, and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating.",
+        f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} A36 eye, 4 off from one 2½ × 12in bar: {4 * LT_STAY_EYE_L}mm + 3 kerfs. On the wall anchors: {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (E70), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's plan angle swings free. Two 1/4in spacer washers fill each 0.938in jaw. "
+        f"Checked to AISC 360-16 §D5/§J7 (A36, Fy 250 / Fu 400 MPa): pin bearing {sc['eye_rb'] / 1e3:.0f} kN governs (tension rupture {sc['eye_rt'] / 1e3:.0f} kN, shear rupture {sc['eye_rs'] / 1e3:.0f} kN, root weld 163 kN) against {sc['P'] / 1e3:.1f} kN, and its ASD allowable ({sc['eye_rb'] / 2e3:.0f} kN) exceeds the 23 kN turnbuckle rating.",
         f"6. Detail F: the container's top side rail is ASSUMED ({CONTAINER_TOP_RAIL} × {CONTAINER_TOP_RAIL} × {fmt_mm(CONTAINER_TOP_RAIL_T)} RHS, outer face flush with the wall crests, top at the ceiling): MEASURE its section, inner face and underside before the ear is welded to the cap, and set the ear to suit. Plug the post end first: plug welded all round, ground flush with the post end and the post OD so the hub passes over it. The hub goes on before the bracket. At install: bolt the bracket to the post, mark the 3 rail holes through the ear, take the bracket off, drill and set the rivet nuts (drill size from the nut's drawing), then refit with M10 flat washers over each nut flange to fill the gap. The bracket holds the post top in plan only; it stays clear of the roof sheet.",
     ], 40, -540, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 
@@ -3851,7 +3851,7 @@ def sheet19():
         f"inside face. The header must stop at least {math.ceil(-DOOR_HEADER_X_MAX)}mm outboard of the panel plane (X0). Bed the plate and its ends in Sikaflex-1a (black polyurethane; paints over).",
         f"4. Threshold: {len(DOOR_SILL_SCREW_YDS)}× Ø7 through both walls on the 1in side's centerline, #14 × 3½in self-drilling screws (90822A536) down into the door sill. They hold the foot of both stiles.",
         f"5. Box bolts, both stiles: {len(HP_BOX_BOLT_ZS)}× {fmt_dia(HP_BOX_BOLT_D + 1)} through both walls on the face centerline at Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)}: "
-        f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} (91280A550) + zinc washer (91166A270), Ø{HP_BOX_SLEEVE_OD} × {fmt_mm(HP_BOX_SLEEVE_L)} 18-8 spacer (92871A844), weld nut (93975A740) in the box.",
+        f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} (91280A550) + zinc washer (91166A270), {fmt_stock(HP_BOX_SLEEVE_OD)} OD × {fmt_mm(HP_BOX_SLEEVE_L)} DOM sleeve (cut from 7767T236), weld nut (93975A740) in the box.",
         f"6. Wall tabs, welded to the box before it goes in: 2 × Ø13.5 match-drilled at install on a corrugation flat, inner or outer, X{DOOR_TAB_BOLT_X_RANGE[0]}–{DOOR_TAB_BOLT_X_RANGE[1]}. M12 as every near-wall joint: 90 N·m, a crush sleeve per bolt, outside plate and heads bedded in sealant. "
         f"Tie bolt: M10×{LT_FRAME_ANCHOR_L} through the header plate into a rivet nut in the box; it stops the latch pull twisting the box. At {LATCH_PULL_N / 1000:g} kN per latch the box moves about {math.ceil(fc['move'] + fc['twist_mm'])}mm.",
         f"7. MEASURE BEFORE CUTTING: doorway width and height, header depth, sill thickness, and that the corner posts stop by the panel plane (X{DOOR_POST_X_MAX}). The cargo doors' inner face is not flat "

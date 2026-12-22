@@ -20,8 +20,10 @@ import generate_movable_panel_weight as mw
 
 E = 200_000.0                 # MPa, steel
 G_STEEL = 80_000.0            # MPa
-FY_A36, FY_A500B, FY_304, FY_CORTEN, FY_ROD = 250.0, 317.0, 205.0, 345.0, 250.0   # MPa
-WELD_70 = 0.3 * 482.0         # MPa, fillet allowable on the throat (E70 / ER309L taken as 70 ksi)
+FY_A36, FY_A500B, FY_CORTEN, FY_ROD = 250.0, 317.0, 345.0, 250.0   # MPa
+FU_A36 = 400.0                # MPa, ASTM A36 minimum tensile
+WELD_70 = 0.3 * 482.0         # MPa, fillet allowable on the throat (E70)
+JAW_PIN_D = 15.875            # mm, 5/8in jaw pin (3001T514/714)
 ROOT_34_10 = 0.6273 * 25.4    # mm, 3/4in-10 root diameter
 JAW_PIN_TO_END = 13.6         # in, jaw pin → thread end (3001T514/714: half the 27.2in closed span)
 BODY_L = 14.25                # in, 2996T533
@@ -82,12 +84,19 @@ def stay_check():
     S = c.CONTAINER_WALL_SHEET_T * hc * (0.5 + 0.5 / 3) * RIB_W
     s_sheet = P * max(z * (c.TOP_RAIL_Z0 - z) for z in c.LT_STAY_ANCHOR_Z) / c.TOP_RAIL_Z0 / S
     s_plate = 6 * P * (c.LT_STAY_BOLT_OFF - w / 2) / 2 / (2 * c.LT_STAY_PLATE_HW * c.LT_STAY_PLATE_T ** 2)
+    # eye as a pin-connected member, AISC 360-16 §D5 / §J7 (A36): tension rupture, shear rupture, pin bearing
+    hole = c.LT_STAY_EYE_HOLE
+    b_e = min(2 * t + 16, (w - hole) / 2)
+    eye_rt = FU_A36 * 2 * t * b_e
+    eye_rs = 0.6 * FU_A36 * 2 * t * (c.LT_STAY_EYE_TIP - hole / 2 + JAW_PIN_D / 2)
+    eye_rb = 1.8 * FY_A36 * t * JAW_PIN_D
     ear = math.hypot(JAW_EAR_R, JAW_EAR_R) * math.cos(math.radians(45 - g["off"]))
     r = dict(M_kNm=M / 1e6, P=P, Pe=Pe, **g, L_in=L_in, engage=engage, sf_buckle=Pe / P, sf_rod=FY_ROD / s_rod, sf_cap=STAY_CAP_KN * 1e3 / P,
-             s_eye=s_eye, sf_eye=FY_304 / s_eye, s_weld=s_weld, sf_weld=WELD_70 / s_weld, sf_wall=1 / wall, s_beam=s_beam, s_sheet=s_sheet,
+             s_eye=s_eye, sf_eye=FY_A36 / s_eye, eye_rt=eye_rt, eye_rs=eye_rs, eye_rb=eye_rb, s_weld=s_weld, sf_weld=WELD_70 / s_weld, sf_wall=1 / wall, s_beam=s_beam, s_sheet=s_sheet,
              sf_sheet=FY_CORTEN / s_sheet, s_plate=s_plate, ear_clr=a - ear)
     assert 27.2 + 1 <= L_in <= 39.2 - 1.5 and engage >= 1.5 * 19.05, f"stay length outside the jaw-jaw span: {r}"
     assert r["sf_buckle"] >= 3 and min(r["sf_rod"], r["sf_eye"], r["sf_weld"], r["sf_wall"], r["sf_sheet"]) >= 2.5, f"stay margin: {r}"
+    assert min(eye_rt, eye_rs) > eye_rb and eye_rb / 2.0 >= STAY_CAP_KN * 1e3, f"stay eye no longer governed by bearing above the turnbuckle rating: {r}"
     assert r["ear_clr"] >= c.LT_STAY_EYE_WELD + 5, f"jaw ears too near the welded face: {r}"
     return r
 

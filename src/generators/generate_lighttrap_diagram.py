@@ -361,7 +361,7 @@ def draw_sheet1():
     hd = HP_PULL_HANDLE_BAR_D
     tbs_drawing.pull_handle_1871a65(ax, lambda u, w: (stile_x - u, LT_DRUM_HANDLE_Z + w), view="side", zorder=8, fc="#C9CCD2")   # flat end tabs, 2 screws each into rivnuts
     leader(ax, GX - hd / 2, LT_DRUM_HANDLE_Z + HP_PULL_HANDLE_L * 0.1, 670, LT_DRUM_HANDLE_Z - 320,
-           f"PULL HANDLE — off-the-shelf 12\" round pull handle\n(McMaster 1871A65, Ø0.5\" bent rod, flat end tabs)\n— 4× M6 into rivnuts, 2 per tab, in a steel\nSTILE ({fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS)\nthat spans + bolts to the two Al caps — pull load\ninto the caps · see MOUNT DETAIL",
+           f"PULL HANDLE — off-the-shelf 12\" round pull handle\n(McMaster 1871A65, Ø0.5\" bent rod, flat end tabs)\n— 4× M6 into rivnuts, 2 per tab, in a steel\nSTILE ({fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} steel RHS)\nthat spans + bolts to the two Al caps — pull load\ninto the caps · see MOUNT DETAIL",
            fs=6.5, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     draw_dim_v(ax, GX - hd / 2 - 55, GZ0, GZ1, f"{fmt_stock(HP_PULL_HANDLE_L)} handle", fs=6.5, font=FONT)
     z_so = GZ1 + 75                                                        # standoff dim line; its label sits clear of the housing wall
@@ -1537,7 +1537,7 @@ def draw_sheet7():
         "Amber rays = the light path — daylight enters an aligned opening and is stopped by the drum's opaque wall before it can reach the far opening; at mid-rotation both openings are blocked at entry.",
         f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A425, ONE row @ {LT_HOLDER_RIVET_PITCH}mm along one side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
         f"Strip count: {LT_WIPER_SPACING:.0f}° spacing ≤ the {int(round(180 - LT_OPENING_DEG))}° housing material arc, so ≥1 strip always sits in each arc between the openings at every rotation → the annular gap can never carry light EXT↔INT.",
-        f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam RING at each end — the two {int(round(180 - LT_OPENING_DEG))}° arcs on the fixed housing bore + a {LT_OPENING_DEG}° arc across each opening on the sill / header band — compressed by the drum OD, closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam rings seal its ends.",
+        f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black EPDM foam RING at each end — the two {int(round(180 - LT_OPENING_DEG))}° arcs on the fixed housing bore + a {LT_OPENING_DEG}° arc across each opening on the sill / header band — compressed by the drum OD, closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam rings seal its ends.",
         f"End spaces (above the top cap, below the bottom cap): the ring shuts them off both housing openings, so each reaches only the drum bore, round the cap edge where the drum opening passes ({fmt_mm(LT_END_SEAL_R - LT_END_SEAL_T - LT_CAP_OD / 2)} clear of the free foam face) — and the bore faces at most one opening. No EXT↔INT path runs through them at any rotation.",
         f"Light-tight by geometry: each opening {LT_OPENING_DEG}° (<90°); the drum's {LT_SHELL_ARC}° wall bridges the two 180°-apart housing openings at every rotation. Interior flat-black; residual scatter killed at the matte wall. ALL DIMS IN mm.",
     ]
@@ -2349,7 +2349,7 @@ def draw_sheet11():
            "2× M6 FLAT-TIP SET SCREWS\nthru wall → Ø5 spot in plug\n(anti-rotation)",
            fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(sbot + 34), AX(-43) - 34, AZ(sbot + 78),
-           f"STILE — {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS\n(spans cap → cap, {LT_HANDLE_STILE_L}mm)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+           f"STILE — {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} steel RHS\n(spans cap → cap, {LT_HANDLE_STILE_L}mm)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
 
     # ══ VIEW B — HANDLE ARRANGEMENT (interior elevation · SCALE 1:2) ══════════
     B = 0.55
@@ -2374,7 +2374,7 @@ def draw_sheet11():
     # ══ Notes ═════════════════════════════════════════════════════════════════
     notes = [
         "PULL-HANDLE MOUNT  (interior face only — no fastener pierces the drum wall / no light leak)",
-        f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS, spans + fastens between the two {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
+        f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} mild-steel RHS (primed + flat black), spans + fastens between the two {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
         f"2. Each open RHS end takes a SOLID STEEL PLUG (~{PLW}×{PLW}×{PLH}), TAPPED, locked in the tube by 2× M6×8 flat-tip set screws (18-8, film pack) through the wall into Ø5 spots — anti-rotation; the open section gets a solid fastening body.",
         f"3. A single M10×{LT_STILE_SCREW_L} COUNTERSUNK screw (the F2 SKU, 91294A337) is driven from the cap's OUTSIDE face (wrench-accessible), THROUGH the cap into the plug, BLIND-tapped {LT_STILE_TAP_DEPTH}mm so a solid floor stays under the thread — sealed with DP8010 for light-tightness. Pull load path: handle → tube → set screws → plug → cap bolt → cap (lands in the structural cap, not the thin HDPE wall).",
         f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bent rod, {fmt_stock(HP_PULL_HANDLE_L)} long, {fmt_stock(HP_PULL_HANDLE_STANDOFF)} high) screws on through its two flat end tabs — 4× M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} hex screws, 18-8 (the spray/electrical pack; 2 per tab, 1.00in apart) into M6 twist-resistant RIVET-NUTS (0.7–4.2mm grip, {fmt_dia(HP_RIVNUT_DRILL_D)} drill) set in the hollow RHS wall (View B). No welds anywhere.",
@@ -2417,8 +2417,7 @@ def draw_sheet12():
     draw_rect(ax, TX(-22), TZ(-175), S * 12, S * 205, fc=C_LT_DRUM, lw=1.2, zorder=5)   # drum shell (rotating)
     draw_rect(ax, TX(36), TZ(-175), S * 14, S * 235, fc="#DDE4EC", lw=1.2, zorder=5)    # housing wall (fixed)
     draw_rect(ax, TX(-120), TZ(6), S * 110, S * 22, fc=C_ALUM, lw=1.2, zorder=6)        # drum cap (rotating)
-    draw_rect(ax, TX(12), TZ(-40), S * 24, S * 34, fc="#1A1A1A", lw=1.0, zorder=7)      # 1/2in base foam layer (on the housing bore)
-    draw_rect(ax, TX(-10), TZ(-40), S * 22, S * 34, fc="#3A3A3A", lw=1.0, zorder=7)     # 1/4in face layer (wiped by the drum OD)
+    draw_rect(ax, TX(-10), TZ(-40), S * 46, S * 34, fc="#1A1A1A", lw=1.0, zorder=7)     # one 3/4in EPDM band on the housing bore (wiped by the drum OD)
     ax.plot([TX(36), TX(36)], [TZ(-40), TZ(-6)], color="#8A5A2B", lw=2.6, zorder=8)     # PSA bond: foam → fixed housing bore
     ax.plot([TX(-10), TX(-10)], [TZ(-40), TZ(-6)], color="#B03030", lw=1.4, ls=(0, (2, 2)), zorder=8)  # wiping contact: drum OD sweeps the foam
     # running-gap brush: 8813T426 holder flange bonded to the drum OD, the channel hanging into the gap,
@@ -2432,7 +2431,7 @@ def draw_sheet12():
     for s1, s2 in (((-11, -50), (11, -36)), ((-11, -36), (11, -50))):                   # … killed at the seal (red ✗)
         ax.plot([TX(13 + s1[0]), TX(13 + s2[0])], [TZ(s1[1]), TZ(s2[1])], color="#D33", lw=2.2, zorder=9)
     leader(ax, TX(30), TZ(-20), TX(80), TZ(30),
-           f"FOAM END SEAL — 1/2in (93375K29) + 1/4in (93375K27) black closed-cell\nfoam stacked to {fmt_in(LT_END_SEAL_T)}, {fmt_in(LT_END_SEAL_W)} wide, PSA-BONDED to the fixed housing\nbore (brown) + silicone bead; compressed by the rotating drum OD (red)",
+           f"FOAM END SEAL — {fmt_in(LT_END_SEAL_T)} black EPDM foam (8694K97, slit\nto {fmt_in(LT_END_SEAL_W)} wide), PSA-BONDED to the fixed housing\nbore (brown) + silicone bead; compressed by the rotating drum OD (red)",
            fs=6.3, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, TX(-70), TZ(17), TX(-128), TZ(50), "DRUM CAP (rotating)", fs=6.5, color=C_DIM, ha="right", arrow_style="->", font=FONT)
     leader(ax, TX(43), TZ(-90), TX(120), TZ(-70), "HOUSING (fixed)", fs=6.5, color=C_DIM, ha="left", arrow_style="->", font=FONT)
@@ -2442,7 +2441,7 @@ def draw_sheet12():
 
     notes = [
         "TOP-END SEAL DETAIL  (enlarged from Sheet 7)",
-        f"Top + bottom ends of the running gap: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam band — McMaster 93375K29 (1/2in) with 93375K27 (1/4in) adhered on top — {fmt_in(LT_END_SEAL_W)} wide, PSA-bonded to the FIXED bore at the drum's top and bottom as a continuous RING (each end: the two 100° housing arcs + an 80° arc across each opening on the sill / header band — 8 arcs in all, {LT_END_SEAL_STRIPS} × 10 ft strips per layer) + a silicone bead along its edges. The ring also shuts the spaces beyond the caps off both openings (Sheet 7, panel C). The rotating drum OD compresses it ~{100 * (LT_END_SEAL_T - LT_RUN_GAP) / LT_END_SEAL_T:.0f}% as it turns, closing the gap so a ray can't bypass the brushes over the top or under the bottom.",
+        f"Top + bottom ends of the running gap: a {fmt_in(LT_END_SEAL_T)} black EPDM foam band — McMaster 8694K97 (the panel's strip) slit to {fmt_in(LT_END_SEAL_W)} wide — PSA-bonded to the FIXED bore at the drum's top and bottom as a continuous RING (each end: the two 100° housing arcs + an 80° arc across each opening on the sill / header band — 8 arcs in all, from {LT_END_SEAL_STRIPS} × 25 ft roll) + a silicone bead along its edges. The ring also shuts the spaces beyond the caps off both openings (Sheet 7, panel C). The rotating drum OD compresses it ~{100 * (LT_END_SEAL_T - LT_RUN_GAP) / LT_END_SEAL_T:.0f}% as it turns, closing the gap so a ray can't bypass the brushes over the top or under the bottom.",
         f"The {LT_WIPER_N}× strip brushes stop short of the foam bands; their radial section (8813T426 holder on the drum OD) is the HOLDER PROFILE inset on Sheet 4 — not duplicated here.",
         f"NOT TO SCALE — the radial running gap is exaggerated so the seal path reads clearly (a true {fmt_mm(LT_RUN_GAP)} gap would be a hairline here); vertical members ≈ 1.5×. See Sheet 4 for the to-scale (7:1) holder profile and Sheet 7 for the rotation/light-path plans A–C.",
     ]
@@ -2486,7 +2485,7 @@ def draw_sheet13():
         ("Bearing mount plate", f"{fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} A36 disc", 2, "—", "welded across each axle beam (Sheets 5–6)"),
         ("Housing rivet-ring segment", "1×1×1/8in A36 angle", LT_HOUSING_RING_N, f"{round(LT_HOUSING_RING_SEG_L)} arc",
          f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {LT_HOUSING_RING_ARC:.1f}° each (Sheet 9)"),
-        ("Handle stile (inside the drum)", f"{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS", 1, f"{LT_HANDLE_STILE_L}", "cap inner face → cap inner face; tapped plug each end (Sheet 1)"),
+        ("Handle stile (inside the drum)", f"{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} mild-steel RHS", 1, f"{LT_HANDLE_STILE_L}", "cap inner face → cap inner face; tapped plug each end (Sheet 1)"),
         ("Drum-lock receiver block", f"{fmt_in(LT_TLOCK_BLK_L)[:-2]} × 1-1/2in 1018 flat bar", len(LT_TLOCK_YD), f"{fmt_num(LT_TLOCK_BLK_H)}",
          f"bottom axle beam, Yd {LT_TLOCK_YD[0]} + {LT_TLOCK_YD[1]} (Sheet 8 Detail L)"),
         ("ALUMINUM", None),

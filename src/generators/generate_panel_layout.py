@@ -44,6 +44,7 @@ from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FIT
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
 from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
+from tbs_constants import FILTER_STANDOFF_T, FILTER_STANDOFF_H, FILTER_EAR_T, FILTER_EAR_H, BB_CAP_OD
 from tbs_constants import FILTER_SCREW_L, FILTER_SCREW_TIP_IN, TEENUT_M6_L, TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
@@ -970,10 +971,13 @@ def draw_pinhole_panel():
                   hatch="////", zorder=3))                                             # 18mm ply
     axd.text(-9, -142, "18mm\nply", ha="center", va="bottom", fontsize=5.5, color=C_PLY_EC, zorder=7,
              bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85), **FONT)
-    axd.add_patch(mpatches.Rectangle((0, 40), 25, 55, fc=C_PLY, ec=C_OUT, lw=1.1, zorder=5))    # 25mm ply-offcut standoff
-    axd.add_patch(mpatches.Rectangle((25, 48), 9, 40, fc="#3A70B0", ec=C_OUT, lw=1.0, zorder=6)) # head mounting ear
-    axd.add_patch(mpatches.Rectangle((34, 40), 95, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head
-    axd.add_patch(mpatches.Rectangle((45, -150), 90, 190, fc=C_FILTER, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))  # Ø184 sump
+    _yc = 66                                                                                        # screw / bracket center height in the detail
+    _hx = FILTER_STANDOFF_T + FILTER_EAR_T                                                          # head back face (off the ply face)
+    _sx = _hx + (BB_CAP_OD - BB_OD) / 2                                                             # sump back face
+    axd.add_patch(mpatches.Rectangle((0, _yc - FILTER_STANDOFF_H / 2), FILTER_STANDOFF_T, FILTER_STANDOFF_H, fc=C_PLY, ec=C_OUT, lw=1.1, zorder=5))   # ply-offcut standoff
+    axd.add_patch(mpatches.Rectangle((FILTER_STANDOFF_T, _yc - FILTER_EAR_H / 2), FILTER_EAR_T, FILTER_EAR_H, fc="#3A70B0", ec=C_OUT, lw=1.0, zorder=6))   # bracket ear
+    axd.add_patch(mpatches.Rectangle((_hx, 40), BB_CAP_OD / 2, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head (to its center)
+    axd.add_patch(mpatches.Rectangle((_sx, -150), BB_OD / 2, 190, fc=C_FILTER, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))  # sump (to its center)
     axd.text(90, -55, f"{fmt_dia(BB_OD)}\nsump", ha="center", va="center", fontsize=6, color=C_OUT, zorder=7, **FONT)
     _tip = -EQPANEL_T + FILTER_SCREW_TIP_IN                                                          # screw tip, inside the ply
     axd.plot([_tip, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")          # M6 pan-head screw
@@ -988,8 +992,8 @@ def draw_pinhole_panel():
            color=C_PLY_EC, fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(axd, 30, 55, 74, 24, "FM25W-KIT bracket ear",
            color="#3A70B0", fs=5.3, ha="left", va="center", arrow_style="-|>", font=FONT)
-    axd.annotate("", xy=(45, -105), xytext=(0, -105), arrowprops=dict(arrowstyle="<|-|>", color=C_DIM, lw=0.9), zorder=8)
-    axd.text(22, -99, "sump hangs\nclear of the ply", ha="center", va="bottom", fontsize=5, color=C_DIM, zorder=8, **FONT)
+    axd.annotate("", xy=(_sx, -105), xytext=(0, -105), arrowprops=dict(arrowstyle="<|-|>", color=C_DIM, lw=0.9), zorder=8)
+    axd.text(_sx / 2, -99, f"{fmt_mm(_sx)}\nwrench gap", ha="center", va="bottom", fontsize=5, color=C_DIM, zorder=8, **FONT)
     axd.add_patch(mpatches.Rectangle((-50, -165), 210, 315, fc="none", ec=C_DIM, lw=1.2, zorder=2))
 
     os.makedirs(DIAGRAMS_DIR, exist_ok=True)
@@ -1029,7 +1033,7 @@ SHIRTX0, SHIRTX1 = cwp.SHIRT_X, cwp.SHIRT_X + cwp.EQT   # 18mm pump-mount shirt 
 SHIRT_ZB, SHIRT_ZT = cwp.SHIRT_Z0, cwp.PANEL_TOP_Z      # shirt Z extent (bottom clears the raised P-05 elbow; top at the fan baffle)
 SPX1   = cwp.SPINE_X_END                   # drain-riser spine rear
 SPINE_ZB, SPINE_ZT = cwp.SPINE_Z0, cwp.X1_TAB_Z1    # upper spine Z extent (top of its X1 riser tab)
-PAN_ZB, PAN_ZT = cwp.S, cwp.S + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT, its top just under the X1 crossing)
+PAN_ZB, PAN_ZT = CPANEL_Z0, CPANEL_Z0 + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT, its top just under the X1 crossing)
 WALLX  = C_LEN                    # 5893 — sealed end wall
 X1X    = cwp.STN_X["X1 drop"]   # X1 fill drop X at the Blue valve station (corridor front)
 # End-wall port heights (3D drains_ports): X1 fill run Z; X3 / X4 from the discharge runs' last points
@@ -1153,7 +1157,7 @@ def spine_view(side):
                                    lw=1.2, zorder=8, alpha=0.55))   # same outline as the 3D: CV-1 notch in the top edge
     leader(axb, SPX1 - 60, (SPINE_ZB + cwp.SPINE_Z1) / 2, 6050, 1940,
            f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear\n"
-           f"panel (a T in plan) — X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)};\n"
+           f"panel (a T in plan) — X={fmt_num(cwp.SPINE_X0)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)};\n"
            "X1 / X3 / X4 P-clip to its far face",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     (lx0, lx1), (lz0, lz1) = cwp.LOW_SPINE_X, cwp.LOW_SPINE_Z

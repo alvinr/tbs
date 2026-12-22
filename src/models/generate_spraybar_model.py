@@ -34,8 +34,7 @@ from tbs_constants import (SPRAY_ARM_STUD_TIP, SPRAY_ARM_STUD_ENGAGE, SPRAY_ARM_
                            SPRAY_ARM_TAP_DRILL_D, SPRAY_ARM_TAP_L, SPRAY_ARM_TUBE_OD, SPRAY_ARM_TUBE_ID, SPRAY_ARM_TUBE_L,
                            SPRAY_ARM_SLIT_L, SPRAY_ARM_SLIT_W, SPRAY_ARM_COLLAR_W, SPRAY_ARM_COLLAR_OD, SPRAY_ARM_JAMNUT_AF)
 from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_CARRIAGE_X_C, SPRAY_CARRIAGE_SLOT_W,
-                           SPRAY_CARRIAGE_SLOT_L, SPRAY_CARRIAGE_STRAP_T, SPRAY_CARRIAGE_STRAP_W, SPRAY_CARRIAGE_HOLE_D, SPRAY_CARRIAGE_BOLT_L, SPRAY_CARRIAGE_NUT_AF,
-                           SPRAY_CARRIAGE_NUT_H, SPRAY_CARRIAGE_SADDLE_DX, SPRAY_CARRIAGE_SADDLE_DY, SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H,
+                           SPRAY_CARRIAGE_SLOT_L, SPRAY_CARRIAGE_STRAP_T, SPRAY_CARRIAGE_STRAP_W, SPRAY_CARRIAGE_HOLE_D, SPRAY_CARRIAGE_SADDLE_DX, SPRAY_CARRIAGE_SADDLE_DY, SPRAY_CARRIAGE_BOLT_D,
                            SPRAY_CARRIAGE_WING_W, SPRAY_CARRIAGE_WING_L, SPRAY_CARRIAGE_WING_Y0, SPRAY_CHEEK_HOLE_D,
                            spray_saddle_profile)
 from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R, SPRAY_MANIFOLD_FOLD_L, SPRAY_MANIFOLD_CLIP_T, SPRAY_MANIFOLD_CLIP_WALL, SPRAY_MANIFOLD_TAIL,
@@ -223,12 +222,9 @@ def _carriage(xend, side, din):
             for k in (-1, 1):
                 by = cy + k * SPRAY_CARRIAGE_SADDLE_DY
                 foot_z = plate_z - SPRAY_CARRIAGE_STRAP_T
-                parts.append(draw.ruby_bolt(f"Axle Saddle Bolt M6 {side}", sx_, by, foot_z, SPRAY_CARRIAGE_BOLT_L,
-                                            radius=SPRAY_CARRIAGE_BOLT_D / 2, color=C_BOLT, head=None, nut=None))
-                parts.append(draw.ruby_hex_nut(f"Axle Saddle Bolt Head M6 {side}", sx_, by, foot_z - SPRAY_CARRIAGE_HEAD_H,
-                                               SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_HEAD_H, color=C_BOLT))
-                parts.append(draw.ruby_hex_nut(f"Axle Saddle Nyloc M6 {side}", sx_, by, plate_top,
-                                               SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H, color=C_BOLT))
+                parts.append(draw.ruby_bolt(f"Axle Saddle Bolt M6 {side}", sx_, by, foot_z, plate_top - foot_z,   # head under the foot, nyloc on the wing top
+                                            radius=SPRAY_CARRIAGE_BOLT_D / 2, color=C_BOLT, head="base", nut="far",
+                                            spec="91287A137", nut_spec="93625A250"))
 
     # ── cheeks (Sheet 12): a 304 angle per wing — vertical leg on the beam face, through-bolted across the hollow beam
     # to the opposite cheek over a crush tube; horizontal leg on the wing top, bolted to it (head under the wing, nyloc on the leg top). Nothing sits under the beam. ──
@@ -243,7 +239,7 @@ def _carriage(xend, side, din):
         for bx_ in clamp_xs:
             wy = GY + s_ * SPRAY_CHEEK_WING_Y
             parts.append(draw.ruby_flat_head(f"Cheek Wing Bolt M5 {side}", bx_, wy, plate_z,
-                                             SPRAY_CHEEK_BOLT_D / 2, SPRAY_CHEEK_WING_BOLT_L, axis="z", head_end=-1, color=C_BOLT))   # flat head, csk flush in the wing underside
+                                             SPRAY_CHEEK_BOLT_D / 2, SPRAY_CHEEK_WING_BOLT_L, axis="z", head_end=-1, color=C_BOLT, spec="92125A212"))   # flat head, csk flush in the wing underside
             parts.append(draw.ruby_hex_nut(f"Cheek Wing Nyloc M5 {side}", bx_, wy, cz0 + ct, SPRAY_M5_AF,
                                            SPRAY_M5_NYLOC_H, color=C_BOLT))
     bz = PROC_TRAY_FLOOR_Z_LOW + SPRAY_CHEEK_BOLT_RISE

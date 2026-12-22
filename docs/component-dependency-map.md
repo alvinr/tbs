@@ -104,13 +104,14 @@ stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 | Parameter | Value | Constant |
 |-----------|-------|----------|
 | Pinhole X (holder centers here) | <!-- BEGIN cdm:PH_X -->2,442<!-- END cdm:PH_X -->mm | `PH_X` |
-| Front plate Ø | Ø<!-- BEGIN cdm:PDH_PLATE_OD -->180<!-- END cdm:PDH_PLATE_OD --> | `PDH_PLATE_OD` |
+| Front plate Ø | Ø<!-- BEGIN cdm:PDH_PLATE_OD -->177.8<!-- END cdm:PDH_PLATE_OD --> | `PDH_PLATE_OD` |
 | Standard pinhole Ø | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D --> | `PH_D` (Rayleigh optimum) |
 
-*Components: ICP-01 Ø180×18mm 6061-T6 front plate (4× M6 mount @ Ø150; Ø110 scene taper
-→ Ø72 aperture; Ø82 × 6 carrier seat; 4× M6 taps @ Ø100), neoprene light-seal washer (Ø82×Ø72×1.5),
+*Components: ICP-01 Ø7in front plate, two waterjet-cut 6061-T6 plates (ICP-01B 3/8in: straight Ø72 bore;
+ICP-01A 1/4in: Ø82 through-hole = the carrier seat, 4× M6 taps @ Ø100; both 4× Ø7 mount @ Ø150) on a 3/32in
+neoprene full-face gasket, neoprene light-seal washer (Ø82×Ø72×1/16in),
 interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/3 lens board), ICP-03 circular retaining ring
-(Ø120 OD × Ø70 bore × 6), 4× M6 star knobs (Ø32, `PDH_TS_*`). No tilt/swing — the board is fixed.*
+(Ø120 OD × Ø70 bore × 1/4in, waterjet), 4× M6 star knobs (Ø32, `PDH_TS_*`). No tilt/swing — the board is fixed.*
 
 *Reports: [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) §2/§3/§5/§6/§9 (mechanism overview, interchangeable discs, light sealing, wall mounting, parts list).*
 
@@ -245,7 +246,7 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 | Rear panel front face X | <!-- BEGIN cdm:CPANEL_X -->5,123<!-- END cdm:CPANEL_X -->mm | `CPANEL_X` (= `CPANEL_FRAME_X` + `IBC_BOX_DEPTH`) |
 | Pump shirt front face X | <!-- BEGIN cdm:CPANEL_SHIRT_X -->5,069<!-- END cdm:CPANEL_SHIRT_X -->mm | `CPANEL_SHIRT_X` (2-ply chase in front of the rear panel) |
 | Board width (Yd), both boards | <!-- BEGIN cdm:CPANEL_W -->165<!-- END cdm:CPANEL_W -->mm, from Yd <!-- BEGIN cdm:CPANEL_YD -->1096.8<!-- END cdm:CPANEL_YD --> | `CPANEL_W`, `CPANEL_YD` |
-| Rear panel height | <!-- BEGIN cdm:CPANEL_H -->2,140<!-- END cdm:CPANEL_H -->mm, Z <!-- BEGIN cdm:CPANEL_Z0 -->50.8<!-- END cdm:CPANEL_Z0 -->–<!-- BEGIN cdm:CPANEL_Z1 -->2190.8<!-- END cdm:CPANEL_Z1 --> | `CPANEL_H`, `CPANEL_Z0`, `CPANEL_Z1` |
+| Rear panel height | <!-- BEGIN cdm:CPANEL_H -->2,120<!-- END cdm:CPANEL_H -->mm, Z <!-- BEGIN cdm:CPANEL_Z0 -->71.44<!-- END cdm:CPANEL_Z0 -->–<!-- BEGIN cdm:CPANEL_Z1 -->2191.44<!-- END cdm:CPANEL_Z1 --> | `CPANEL_H`, `CPANEL_Z0`, `CPANEL_Z1` |
 | Pump shirt height | <!-- BEGIN cdm:CPANEL_SHIRT_H -->1,575<!-- END cdm:CPANEL_SHIRT_H -->mm, Z <!-- BEGIN cdm:CPANEL_SHIRT_Z0 -->325<!-- END cdm:CPANEL_SHIRT_Z0 -->–<!-- BEGIN cdm:CPANEL_SHIRT_Z1 -->1,900<!-- END cdm:CPANEL_SHIRT_Z1 --> | `CPANEL_SHIRT_H`, `CPANEL_SHIRT_Z0`, `CPANEL_SHIRT_Z1` |
 | Pump column axis X | <!-- BEGIN cdm:CPANEL_PUMP_CX -->5,003<!-- END cdm:CPANEL_PUMP_CX -->mm | `CPANEL_PUMP_CX` |
 | Pump-zone front edge X | <!-- BEGIN cdm:PUMP_X -->4,946<!-- END cdm:PUMP_X -->mm | `PUMP_X` |
@@ -279,7 +280,7 @@ Mounted on the corridor plumbing panel in the IBC plumbing corridor: an 18mm ext
 *Components: **4× 1,000L caged IBC totes** (Basco reference, 1,200×1,000×1,160), **direct-stacked**
 cage-on-cage in two columns (near: Brown developer + Blue #1; far: Waste + Blue #2) — Blue-on-top layout
 kept. Held by a **restraint DEEP 4-LEG BOX** at the corridor mouth (2×2×0.120in steel SHS front + back upright pairs
-450mm apart tied by rings + 2×¾×0.120in front retaining bars in the 20mm tote↔upright gap, screwed into L-cleats + wall
+450mm apart tied by rings + 2×1×0.120in front retaining bars ¼in proud of the uprights (back face 0.95mm off the tote), screwed into L-cleats + wall
 joist-hangers + D-ring lashing + 4 floor feet) —
 NOT a load-bearing platform; the totes carry their own stack load. 1/2" PVC Sch-40 blue supply pipe, spray bar
 (¾" PVC), Blue fill = pressurized supply through each tote's **top cap** (X1, shared T), Brown/Waste drains pumped (X3/X4).

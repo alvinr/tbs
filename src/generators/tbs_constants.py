@@ -207,8 +207,8 @@ LEFT_CUT_YD        = 2132 # left-rail cut Yd: removable (0..cut) lifts out, the 
 FP_LIFT_THUMB_YD   = -14  # far-joint M6 thumb screw, about the cut (mid-lap): up from below through the L's bottom leg into an M6 tap in the removable's bottom flange — the only far fixing (no far dowel; the near-end dowels locate) (mm)
 FP_RAIL_STOW_X0    = 760  # transport: both removable left-rail sections lie flat on their webs on the far walkway grating from here (clear of the purple X-slide, X<=719), bungeed down (mm)
 FP_RAIL_STOW_YD    = (2080, 2170)  # their two lanes (web edge nearest the pinhole wall), each 76mm wide — under the film frame's bottom edge (Z267), wall-bolt heads at Yd>=2346 (mm)
-FP_LIFT_NEAR_PIN_L = 20   # near dowels Ø8 × 20: pressed through the 10mm seat, 4.9mm proud above the bottom flange (mm)
-FP_LIFT_NEAR_LEG_T = 6    # near-end side gusset: A36 triangle in the seat/upstand corner at the cargo-door edge, welded bottom + upstand edge, inner face flush with the rail web (mm)
+FP_LIFT_NEAR_PIN_L = 20   # near dowels Ø8 × 20: pressed through the 3/8in seat, ~5.4mm proud above the bottom flange (mm)
+FP_LIFT_NEAR_LEG_T = 1/4 * 25.4   # 1/4in A36 (the door-header-plate bar's offcut) · near-end side gusset: A36 triangle in the seat/upstand corner at the cargo-door edge, welded bottom + upstand edge, inner face flush with the rail web (mm)
 FP_LIFT_NEAR_LEG_L = 100  # side gusset leg along the seat top, from the upstand face (fits the 102mm of seat) (mm)
 FP_LIFT_NEAR_LEG_H = 70   # side gusset leg up the upstand, from the seat top, before its tip is cut flat at the upstand top (FP_JOINT_TOP_H) — the thumb hole's edge sits ≥20mm from the slope (mm)
 FP_LIFT_THUMB_Z    = 21   # near thumb screw above the rail's bottom face (hole edge 21.9mm off the gusset's sloped edge) (mm)
@@ -223,18 +223,23 @@ FP_GIB_SCREW_L     = 8    # (mm) — stands 4.4mm out of the 3.6mm wall with the
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
-XSLIDE_CARR_H      = 54   # X + Z carriage height (Z) (mm): the Z carriage from XSLIDE_CARR_WALL on the film side of the purple bar, the X carriage from XSLIDE_X_CARR_FILM
+XSLIDE_CARR_H      = 54   # Z carriage height (Z) (mm) — the cut length off its ¾ × 2½in bar; from XSLIDE_CARR_WALL on the film side of the purple bar
 XSLIDE_SLOT_CLR    = 0.05 # running clearance in each machined slot over the bar + its pads / gib (mm); slots toleranced +0.1/0
 XSLIDE_X_SLOT_W    = XSLIDE_BAR_T + 2 * XSLIDE_UHMW_T + XSLIDE_SLOT_CLR   # 12.8 — X-carriage through-slot across Y: bar + a pad each face
 XSLIDE_X_SLOT_H    = XSLIDE_BAR_W + XSLIDE_GIB_T + XSLIDE_SLOT_CLR        # 44.5 — X-carriage through-slot in Z: bar + the gib
 XSLIDE_Z_SLOT_W    = XSLIDE_BAR_T + XSLIDE_UHMW_T + XSLIDE_SLOT_CLR       # 9.6 — Z-carriage open slot across X: edge-on green bar + one pad
-XSLIDE_X_CARR_D    = 46   # X carriage depth along Y, front face → back face (mm)
+# Carriages are cut from stock 304 bar and keep the bar's delivered section (no squaring to size): only the cut
+# length, the slots / notch and the taps are machined (F5).
+XSLIDE_X_STOCK_IN  = (2, 2)                       # X carriage: 304 square bar 2 × 2in, cut XSLIDE_CARR_LEN long
+XSLIDE_X_CARR_D    = XSLIDE_X_STOCK_IN[0] * 25.4  # 50.8 — X carriage depth along Y, front face → back face (mm): the bar as delivered
+XSLIDE_X_CARR_H    = XSLIDE_X_STOCK_IN[1] * 25.4  # 50.8 — X carriage height (Z) (mm), from XSLIDE_X_CARR_FILM on the film side
 XSLIDE_X_CARR_FILM = 10   # X carriage film-side face → the purple bar's film-side edge (mm): the gib + slot clearance leave a
                           # 3.6mm wall under the gib, 5.9mm past the bar's far edge (F5)
 XSLIDE_X_SLOT_WALL = 5    # X carriage front face → its through-slot (mm)
-XSLIDE_X_NOTCH_D   = 10   # hanger notch depth from the X carriage's back face (mm) — the 9.53 hanger sits 0.47 below the cheeks
-XSLIDE_Z_CARR_W    = 14   # Z carriage body across X, from its open face (the green bar's outboard face) to its inboard face (mm)
-XSLIDE_Z_CARR_D    = 62   # Z carriage depth along Y (mm)
+XSLIDE_X_NOTCH_FLOOR = 36 # hanger notch floor (the hanger seat) from the X carriage's front face (mm) — fixed: the spin-bushing flange bears on the U-joint input yoke
+XSLIDE_X_NOTCH_D   = round(XSLIDE_X_CARR_D - XSLIDE_X_NOTCH_FLOOR, 2)   # 14.8 — notch depth from the back face; the 9.53 hanger sits 5.27 below the cheeks
+XSLIDE_Z_STOCK_IN  = (0.75, 2.5)                  # Z carriage: 304 flat bar ¾ × 2½in, cut XSLIDE_CARR_H long
+XSLIDE_Z_CARR_D    = XSLIDE_Z_STOCK_IN[1] * 25.4  # 63.5 — Z carriage depth along Y (mm): the bar width as delivered
 XSLIDE_XBAR_Y      = 48   # purple X bar's front face, from the Z carriage's front face (mm) — the J2 weld station
 J2_FILLET          = 6    # J2 fillet-weld leg (mm) — 6 since locks C2 put W/2 on each bottom corner (E10 C4): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
 FP_UJ_INSET        = 26   # rod-end joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg; 26 (was 25) puts the 2in clevis U base 0.6mm inside the gusset heel (25 overhung it 0.4mm)
@@ -491,6 +496,11 @@ FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24i
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
+XSLIDE_Z_CARR_W = round(XSLIDE_Z_STOCK_IN[0] * 25.4 - FP_ZKEEP_CLR - FP_ZKEEP_LIP_T, 2)   # 15.65 — Z carriage body across X, from its open face (the green bar's
+                                      # outboard face) to its inboard face (mm): the ¾in bar less the lips + their running clearance
+assert XSLIDE_Z_CARR_W - XSLIDE_Z_SLOT_W >= 5, 'Z carriage inboard wall: room for the M6 Z-lock thread + the J2 fillet'
+assert XSLIDE_X_CARR_H - XSLIDE_X_CARR_FILM - XSLIDE_BAR_W >= 2.5, 'X carriage far wall behind the purple bar'
+assert XSLIDE_X_NOTCH_D > FP_HANGER_T, 'hanger seats inside the X-carriage notch'
 FP_J1_SPACER_TRIM = 2   # J1 spacer bottom above the carriage-plate bottom (mm) — the spacer hangs level with the plate
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
@@ -579,41 +589,52 @@ def clevis_leg_profile(n=12):
 # optically inert (the image is a central projection through the pinhole POINT); all perspective
 # control lives in the film-plane mechanism. The former FRONT_BOARD_*/TSB_* geometry are retired
 # with it, and this holder supersedes the standard Ø600 interchangeable pinhole/lens plate.
-PDH_PLATE_OD      = 180   # ROUND front plate Ø — a compact dedicated mount to the wall-frame adapter
-PDH_PLATE_T       = 18    # front plate thickness
+# The FRONT PLATE is two WATERJET-CUT 6061-T6 flat plates from imperial stock (no lathe): an aperture plate (B,
+# against the adapter) carrying the straight light bore, and a seat plate (A, camera side) whose through-hole IS the
+# carrier seat — B's face is the seat floor. A full-face neoprene gasket seals B to the adapter (no O-ring groove).
+# Remaining fab: tap A's 4 star-knob holes, deburr, anodize.
+PDH_PLATE_OD      = 7 * 25.4         # 177.8 — Ø7in round front plates (A + B), waterjet
+PDH_PLATE_A_T     = 0.25 * 25.4      # 6.35 — seat plate (1/4in 6061-T6): its Ø82 hole is the carrier seat
+PDH_PLATE_B_T     = 0.375 * 25.4     # 9.525 — aperture plate (3/8in 6061-T6): the straight light bore
+PDH_PLATE_T       = PDH_PLATE_A_T + PDH_PLATE_B_T   # 15.875 — the two-plate front plate
 PDH_MOUNT_BC      = 150   # mount bolt circle to the wall-frame adapter
 PDH_MOUNT_N       = 4     # 4× M6 mount bolts
-PDH_MOUNT_D       = 7     # M6 clearance hole
-PDH_SEAL_D        = 171   # O-ring groove centerline Ø on the plate's adapter face — sized for a stock 170 ID × 2.5 O-ring (free CL Ø172.5, ~0.9% circumferential squeeze, so it presses on the outer wall and stays put); outside the Ø150 bolt circle so it also blocks light along the tapped holes; 5.3mm wall to the Ø7 mount holes, 2.8mm to the plate edge
+PDH_MOUNT_D       = 7     # M6 clearance hole (both plates + gasket)
+PDH_GASKET_T      = 3 / 32 * 25.4    # 2.381 — full-face neoprene gasket, B → adapter (free thickness): conforms to the
+                                     # as-welded adapter face
+PDH_GASKET_SET    = 0.15             # installed compression under the 4 mount screws (McMaster 1370N342 50A neoprene, 0.094in ±0.016 = ±0.4mm sheet, ~1.3 MPa face
+                                     # load) — an estimate: ±0.2mm here moves the pinhole by an optically irrelevant amount
+PDH_GASKET_T_INST = round(PDH_GASKET_T * (1 - PDH_GASKET_SET), 2)   # 2.02 — as clamped: sets the pinhole position
+PDH_GASKET_ID     = 125   # gasket bore — clears the adapter's Ø120 aperture, inside the Ø150 bolt circle's Ø7 holes
 PDH_MOUNT_BOLT_L  = 25    # M6 pan-head screw length, plate → adapter (McMaster 92005A430, zinc — the ply-mount pack)
 PDH_MOUNT_WASHER_T = 1.6  # M6 flat washer under each head (McMaster 93475A250)
 PDH_MOUNT_WASHER_OD = 12
 PDH_MOUNT_HEAD_D  = 12    # M6 pan head Ø × height (ISO 7045, 92005A430 datasheet)
 PDH_MOUNT_HEAD_H  = 4.6
-PDH_SEAL_CS       = 2.5   # O-ring cross-section (black NBR)
-PDH_SEAL_GROOVE_W = 3.4   # face-seal groove width
-PDH_SEAL_GROOVE_DEP = 1.9 # face-seal groove depth — ~25% squeeze on the 2.5mm section
-PDH_APERTURE      = 72    # Ø light-aperture clearance bore — clears a Copal 3 (65mm) shutter barrel with margin
-PDH_TAPER_BORE    = 110   # Ø exterior scene-side taper bore (light relief, > the aperture)
+PDH_APERTURE      = 72    # Ø straight light bore in plate B — clears a Copal 3 (65mm) shutter barrel with margin
 PDH_DISC_OD       = 80    # interchangeable carrier Ø — a pinhole board OR a Copal 0/1/3 lens board
-PDH_DISC_SEAT_D   = 82    # Ø counterbore seat the carrier drops into
-PDH_DISC_SEAT_DEP = 6     # seat depth — deep enough to positively locate the carrier and REACT the
+PDH_DISC_SEAT_D   = 82    # Ø carrier seat — the through-hole in plate A (the Ø80 carrier has a 1mm radial gap; waterjet ±0.15 is ample)
+PDH_DISC_SEAT_DEP = PDH_PLATE_A_T   # 6.35 — seat depth = plate A: positively locates the carrier and REACTS the
                           # cantilevered weight/moment of a large-format lens (the ring only clamps axially)
 PDH_WASHER_OD     = 82    # neoprene light-seal washer OD — the carrier presses against it
 PDH_WASHER_ID     = PDH_APERTURE  # washer bore = aperture — clears the shutter barrel; can't drift
-PDH_WASHER_T      = 1.5   # washer thickness (compresses to seal)
-PDH_DISC_T        = PDH_DISC_SEAT_DEP - PDH_WASHER_T + 0.5  # carrier thickness (=5): fills the seat and sits
-                          # ~0.5mm proud on the washer so the ring compresses the seal. ALL carriers (pinhole
-                          # board OR lens board) are this one Ø80×5 disc — uniform seating, positive clamp.
+PDH_WASHER_T      = 1 / 16 * 25.4   # 1.5875 — 1/16in neoprene washer (compresses to seal)
+PDH_DISC_T        = 5     # carrier thickness: ALL carriers (pinhole board OR lens board) are this one Ø80×5 disc —
+                          # uniform seating, positive clamp
+PDH_DISC_PROUD    = round(PDH_DISC_T + PDH_WASHER_T - PDH_DISC_SEAT_DEP, 2)   # 0.24 — the carrier stands proud of plate A
+assert 0.1 <= PDH_DISC_PROUD <= 0.6, "carrier must stand just proud on the washer so the ring compresses the seal"
 PDH_RING_OD       = 120   # circular retaining ring OD (6061-T6) — houses the Ø100 thumb screws with ~10mm outer edge margin
 PDH_RING_ID       = 70    # ring bore — smaller than the carrier OD so it clamps the rim; clears the light path
-PDH_RING_T        = 6     # ring thickness (stiffened for the lens clamp)
+PDH_RING_T        = 0.25 * 25.4   # 6.35 — 1/4in 6061-T6 ring, waterjet (straight Ø70 bore)
 PDH_TS_N          = 4     # 4 star-knob screws hold the ring down
 PDH_TS_PCD        = 100   # star-knob bolt circle — taps 9mm clear of the Ø82 counterbore wall (≥1.5×M6 edge distance)
 PDH_TS_D          = 6     # M6 star knobs, DIN 6336 (McMaster 2907T56 — the TR rail-brake knob), 18-8 stud
 PDH_TS_L          = 16    # stud length under the hub (mm)
 PDH_TS_KNOB_D, PDH_TS_KNOB_H = 32, 20     # star head Ø · hub + head height (mm)
 PDH_TS_HUB_D, PDH_TS_HUB_H   = 14, 10     # hub Ø × height, bearing on the ring (mm)
+PDH_TS_B_CLR      = 7     # Ø clearance holes in plate B under each star-knob tap — the M6 × 16 stud runs past plate A
+PDH_TS_STUD_IN_B  = round(PDH_TS_L - PDH_RING_T - PDH_DISC_PROUD - PDH_PLATE_A_T, 2)   # 3.06 — stud tail into plate B's clearance hole
+assert 0 < PDH_TS_STUD_IN_B < PDH_PLATE_B_T and PDH_PLATE_A_T >= 0.8 * PDH_TS_D, "star-knob stud: full thread in plate A, tail inside plate B"
 # Pinhole carrier light bore: the SS-302 shim bonds over the bore on the carrier's CAMERA face; the bore is
 # a countersink opening toward the scene, so the converging cone from the film-plane corners is never
 # clipped by the 5mm carrier (a straight Ø6 bore cut off everything beyond ~21° off-axis).
@@ -626,18 +647,21 @@ assert PDH_KNOB_RAY_DEG > PDH_CARRIER_CSK / 2, "star knobs shadow the light cone
 assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_TS_PCD - PDH_TS_KNOB_D) / 2 >= 2, "star knobs foul the mount-screw heads"
 # Wall-frame adapter — the flat steel plate welded to the interior crests of the corrugated pinhole wall (a long side wall); the Ø180 front plate
 # bolts to it (4× M6 @ PDH_MOUNT_BC). It presents the machined flat datum; every alignment starts here.
-PDH_ADAPT_OD      = 240   # adapter plate Ø (S275 steel, welded to the wall crests)
-PDH_ADAPT_T       = 6     # adapter steel thickness
-PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the Ø110 taper bore
+PDH_ADAPT_OD      = 240   # adapter plate Ø (A36 steel, welded to the wall crests)
+PDH_ADAPT_T       = 0.25 * 25.4   # 6.35 — 1/4in A36 hot-rolled plate (imperial stock)
+PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the widest ray (pdh_ray_r)
 PDH_WALL_APT      = 150   # aperture cut through the corrugated container wall (> the adapter aperture)
-# Mount-bolt grip: thread in the tapped adapter = length − washer − plate. It must reach ≥0.8·D (4.8mm for M6)
-# and must not pass the adapter's wall-side face, where the Ø150 wall cut runs along the bolt circle.
-PDH_MOUNT_ENGAGE  = round(PDH_MOUNT_BOLT_L - PDH_MOUNT_WASHER_T - PDH_PLATE_T, 2)   # = 5.4
-assert 0.8 * 6 <= PDH_MOUNT_ENGAGE <= PDH_ADAPT_T, f"M6×{PDH_MOUNT_BOLT_L} mount bolt: {PDH_MOUNT_ENGAGE}mm of thread in the {PDH_ADAPT_T}mm adapter"
+# Mount-bolt grip: thread in the tapped adapter = length − washer − plates − gasket. It must reach ≥0.8·D (4.8mm for
+# M6) with the gasket free, and must not pass the adapter's wall-side face, where the Ø150 wall cut runs along the
+# bolt circle, with the gasket clamped.
+PDH_MOUNT_ENGAGE  = round(PDH_MOUNT_BOLT_L - PDH_MOUNT_WASHER_T - PDH_PLATE_T - PDH_GASKET_T, 2)   # = 5.14 (gasket free)
+PDH_MOUNT_ENGAGE_MAX = round(PDH_MOUNT_BOLT_L - PDH_MOUNT_WASHER_T - PDH_PLATE_T - PDH_GASKET_T_INST, 2)   # = 5.5 (clamped)
+assert 0.8 * 6 <= PDH_MOUNT_ENGAGE and PDH_MOUNT_ENGAGE_MAX <= PDH_ADAPT_T, f"M6×{PDH_MOUNT_BOLT_L} mount bolt: {PDH_MOUNT_ENGAGE}–{PDH_MOUNT_ENGAGE_MAX}mm of thread in the {PDH_ADAPT_T}mm adapter"
 
 # Pinhole optics — the pinhole sits in the shim on the carrier's camera face, inboard of the wall's interior
-# face by the adapter + plate (to the seat floor) + washer + carrier stack.
-PH_INBOARD = PDH_ADAPT_T + PDH_PLATE_T - PDH_DISC_SEAT_DEP + PDH_WASHER_T + PDH_DISC_T   # = 24.5mm
+# face by the adapter + clamped gasket + plate B (the seat floor) + washer + carrier stack. Rounded to 0.1mm: the
+# two neoprene layers compress, so a finer figure means nothing.
+PH_INBOARD = round(PDH_ADAPT_T + PDH_GASKET_T_INST + PDH_PLATE_T - PDH_DISC_SEAT_DEP + PDH_WASHER_T + PDH_DISC_T, 1)   # = 24.5mm
 PH_WALL_F = C_WID - PH_INBOARD                    # pinhole → far wall = 2337.5mm (geometry only; the film can't reach it)
 FP_F_MAX  = FP_Y - PH_INBOARD                     # pinhole → film surface with the plane racked to the far rail limit = 2237.5mm
 PH_F   = FP_F_MAX                                 # optical focal length (film at the far rail limit)
@@ -712,12 +736,27 @@ PANEL_FAN_BAND_Z  = 1225  # ply band top Z (AFF) = FAN_B_H(700) + FAN_DIAM/2(75)
 PANEL_CORNER_YD_L = 653   # corner-to-center transition, near side (mm) [rev8: widened]
 PANEL_CORNER_YD_R = 1709  # center-to-corner transition, far side (mm)  [rev8: widened]
 PANEL_CENTER_W    = PANEL_CORNER_YD_R - PANEL_CORNER_YD_L  # = 1056mm center zone width
-WALL_T            = 40    # container wall envelope depth (mm) — nominal solid block in the 3D models
 # Container side-wall corrugation depth — the grip a wall through-bolt spans (peak-to-valley + skins).
 # ISO side walls are ~25mm (1"), 25–30mm range; end walls ~36mm trapezium (1.6/2.0mm sheets). Wall
 # through-bolts pass the long SIDE walls → design for the 30mm worst case and pad with flat washers
 # if the actual container measures shallower. MEASURE the real container to confirm before ordering.
 CONTAINER_CORRUGATION_DEPTH = 30   # mm — side-wall corrugation, conservative max of the 25–30mm ISO range
+WALL_T            = CONTAINER_CORRUGATION_DEPTH   # container wall depth (mm) drawn as a solid block in the 3D models = the side-wall corrugation the wall bolts grip
+
+
+def pdh_ray_r(d):
+    """Radius of the pinhole's widest ray (the carrier countersink's half-angle) `d` mm scene-ward of the pinhole."""
+    return PDH_CARRIER_BORE / 2 + d * math.tan(math.radians(PDH_CARRIER_CSK / 2))
+
+
+# The straight bores of the waterjet holder pass the widest ray: plate B's Ø72 bore (its scene face), the gasket
+# bore, the adapter aperture and the wall cut through the corrugation, each at its far (scene) end.
+_PDH_D_B = PDH_DISC_T + PDH_WASHER_T + PDH_PLATE_B_T
+for _d, _bore, _what in ((_PDH_D_B, PDH_APERTURE, "plate B bore"),
+                         (_PDH_D_B + PDH_GASKET_T, PDH_GASKET_ID, "gasket bore"),
+                         (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T, PDH_ADAPT_APT, "adapter aperture"),
+                         (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T + CONTAINER_CORRUGATION_DEPTH, PDH_WALL_APT, "wall cut")):
+    assert pdh_ray_r(_d) < _bore / 2, f"the pinhole's widest ray clips the {_what}"
 CONTAINER_WALL_SHEET_T = 1.6      # mm — side-wall Corten sheet; ONE sheet, folded into the corrugation
 # Container top side rail + roof sheet — ASSUMED, MEASURE ON THE CONTAINER (docs/TODO.md): a 60 × 60 × 3 RHS along the top of
 # each side wall, its outer face flush with the wall crests, the roof sheet lying on its top face (so the rail top is at
@@ -1679,6 +1718,7 @@ TAP_WALL_T     = 3       # branch pipe wall thickness (mm) — reserved (spec; n
 # Big Blue 4.5"×10" housings (physical dimensions — 3× separate units)
 BB_OD          = 184     # housing outer diameter (mm) — real Big Blue 4.5x20 housing is Ø7.25"=184 (diameter is the same 10"↔20"; only length changes)
 BB_H           = 594     # housing total height (mm) — head + sump bowl (4.5×20 Big Blue = 23⅜"; per component-dimension-audit); was 340 for the 10" housing.
+BB_CAP_OD      = BB_OD + 6   # housing head/cap Ø (mm) — drawn 3mm proud of the sump all round
 #   Heads are pinned under the near top side rail (Z2320), so the extra length hangs DOWN — the sump bottom drops to ~Z1726
 #   (~1,596mm walkway headroom, shoulder height for the 1.75m operator). Doubles filter media / interval; revert to 340 if the head clearance becomes an operational issue.
 
@@ -1699,7 +1739,12 @@ PWP_FILTER_TOP_Z  = TOP_RAIL_Z0 - PWP_FILTER_RAIL_CLR      # = 2320 — filter h
 PWP_FILTER_BOT_Z  = PWP_FILTER_TOP_Z - BB_H     # = 1726 — filter sump bottom
 PWP_FILTER_HEAD_Z = PWP_FILTER_TOP_Z - 78       # = 2242 — head/sump split (cap height 78)
 PWP_FILTER_CAP_Z  = PWP_FILTER_TOP_Z - 39       # = 2281 — in-line port centerline (cap_h/2)
-PWP_FILTER_YD     = BB_OD // 2 + 12             # = 104 — filter center Yd (sump back near the wall)
+FILTER_EAR_T      = 9                           # FM25W-KIT bracket ear (mm)
+FILTER_STANDOFF_T = EQPANEL_T                   # 18 — one 18mm ply offcut behind each ear (mm); sets the sump-wrench gap only, not structural
+FILTER_STANDOFF_H, FILTER_EAR_H = 55, 40        # standoff / ear heights (Z) at the head (mm) — nominal: the FM25W-KIT publishes no drawing
+FILTER_BRACKET_W  = 200                         # standoff + ear span along X, centered on the housing (mm) — nominal, confirm at receipt
+FILTER_WRENCH_GAP = FILTER_STANDOFF_T + FILTER_EAR_T + (BB_CAP_OD - BB_OD) / 2   # 30 — ply face → sump back: room for the Big Blue wrench (mm)
+PWP_FILTER_YD     = EQPANEL_T + FILTER_STANDOFF_T + FILTER_EAR_T + BB_CAP_OD / 2   # = 140 — filter center Yd: ply face → 18mm standoff → 9mm ear → the head's back
 PWP_P02_X         = PWP_FILTER_X1 - (BB_OD // 2 + 30) - 120  # = 3058 — P-02's old wall center; NOW the ACC-02 anchor (P-02 relocated to the corridor 2026-08-05)
 PWP_P02_H         = 180                          # P-02 body height (matches cp.PVB_H)
 PWP_P02_Z0        = PWP_FILTER_CAP_Z - (PWP_P02_H - 18)      # reserved — = 2119, P-02's old wall body bottom (P-02 relocated to the corridor 2026-08-05; kept as the vacated-spot reference)
@@ -1920,11 +1965,8 @@ CPANEL_SHIRT_X     = CPANEL_X - (1 + CPANEL_CHASE_PLIES) * EQPANEL_T   # 5069 �
 CPANEL_YD          = CORRIDOR_YD_NEAR + IBC_FRAME_RHS    # 1096.8 — both boards' near edge (between the rear uprights)
 CPANEL_W           = round(CORRIDOR_W - 2 * IBC_FRAME_RHS) // 5 * 5   # 165 — board Yd width, cut to 5mm under the 168.4 opening
 CPANEL_YD_FAR      = CPANEL_YD + CPANEL_W                # 1261.8 — both boards' far edge
-CPANEL_Z0          = IBC_FRAME_RHS                       # 50.8 — rear panel bottom (opening edge)
 CPANEL_X1_BOARD_TOP_Z = 2200                             # X1 fill crossing underside, over the rear panel (the far-upper pump-run board stands past it so the crossing clips get screw edge distance)
 CPANEL_TOP_CLEAR   = 5                                   # rear panel top under the X1 crossing's soffit
-CPANEL_H           = round(CPANEL_X1_BOARD_TOP_Z - CPANEL_TOP_CLEAR - CPANEL_Z0) // 5 * 5   # 2140 — rear panel cut height
-CPANEL_Z1          = CPANEL_Z0 + CPANEL_H                # 2190.8 — rear panel top
 CPANEL_SHIRT_Z0    = 325                                 # pump shirt bottom (clears the brown P-05 inlet elbow at Z298–318)
 CPANEL_SHIRT_Z1    = 1900                                # pump shirt top: under Fan A's baffle duct (the corridor stays open across the fan window)
 CPANEL_SHIRT_H     = CPANEL_SHIRT_Z1 - CPANEL_SHIRT_Z0   # 1575 — pump shirt cut height
@@ -1937,20 +1979,25 @@ PUMP_BODY_H, PUMP_CAP_H = 180, 30                       # Shurflo 2088 vertical 
 PUMP_H_LO          = CPANEL_ACC_Z0                      # 355 — pump zone bottom Z (the ACC-01 foot)
 PUMP_H_HI          = max(CPANEL_PUMP_BASE_Z.values()) + PUMP_BODY_H + PUMP_CAP_H   # 1950 — top of P-03's head
 CPANEL_ZONE_W      = CPANEL_X + EQPANEL_T - PUMP_X       # 195 — corridor-panel equipment footprint in X: pump front → rear panel back face
-# Front transport-restraint bars (2 × ¾ × 0.120in RHS) — TWO per tote face (upper + lower), both in the
-# 20mm slot between the front-upright face (X4673) and the tote face (IBC_COL_X). Two per face because a
-# single weak-axis bar fails the loaded-transport case (49 CFR 393.102); two bars share the face load
-# (SFs: ibc_frame_load.py). The bar's front face is flush with the upright front face, so the L-cleat
-# front plate lies flat across both; its back face sits 0.95mm off the tote.
-IBC_FRONT_BAR_D    = 19.05  # ¾in — bar depth in the -X (forward) load direction (mm) — slot-constrained
+# Front transport-restraint bars (2 × 1 × 0.120in RHS, the stocked size) — TWO per tote face (upper + lower),
+# between the front uprights and the tote face (IBC_COL_X). Two per face because a single weak-axis bar fails the
+# loaded-transport case (49 CFR 393.102); two bars share the face load (SFs: ibc_frame_load.py). The 1in bar is
+# deeper than the 20mm slot, so it stands IBC_FRONT_BAR_PROUD forward of the uprights' front face: its back face
+# stays 0.95mm off the tote, and a 1/4in packer between each corridor-end cleat's front plate and the upright face
+# keeps that plate flat across bar and upright.
+IBC_FRONT_BAR_D    = 1 * 25.4   # 1in — bar depth in the -X (forward) load direction (mm)
+IBC_BAR_PACKER_T   = 1/4 * 25.4   # 1/4in A36 packer, corridor-end cleat front plate → upright face (mm)
+IBC_FRONT_BAR_PROUD = IBC_BAR_PACKER_T   # bar front face forward of the front uprights' front face (mm)
+IBC_FRONT_BAR_X    = IBC_COL_X - 20 - IBC_FRONT_BAR_PROUD   # 4666.65 — bar front face (X)
+assert 0.5 <= IBC_COL_X - (IBC_FRONT_BAR_X + IBC_FRONT_BAR_D) <= 2, "front bar back face just off the tote face"
 IBC_FRONT_BAR_W    = 50.8   # 2in — bar width, vertical (mm)
 IBC_FRONT_BAR_T    = 3.05   # 0.120in — bar wall thickness (mm)
 IBC_FRONT_BAR_N_PER_TIER = 2   # bars per tote face (upper + lower) — R5
 IBC_BAR_ZS         = (500, 950, 1500, 1950)   # front retaining bars, bottom Z: lower tier pair + upper tier pair, ~450 apart so each bar's own hanger has bolt wrench clearance
 # Floor feet — one under each of the 4 corridor uprights
-IBC_FOOT_PLATE     = 150   # foot plate length along X (mm)
+IBC_FOOT_PLATE     = 6 * 25.4   # foot plate length along X (mm) — 6in cut from 1/2 × 4in flat bar
 IBC_FOOT_PLATE_T   = 1/2 * 25.4   # foot plate thickness (mm) — ½in plate
-IBC_FOOT_PLATE_D   = 100   # foot plate depth along Yd (mm) — the plate runs from the upright's outer (tote-side)
+IBC_FOOT_PLATE_D   = 4 * 25.4   # foot plate depth along Yd (mm) — the plate runs from the upright's outer (tote-side)
                            # face inboard only, so nothing reaches under a bottom-tote pallet
 IBC_FOOT_BOLT_EDGE = 25    # foot bolt row from the plate's CORRIDOR-side edge (mm) — Ø14 hole, ~1.8·d edge distance
 IBC_FOOT_TAB       = IBC_FOOT_PLATE_D - IBC_FRAME_RHS   # 49.2 — corridor-side tab past the upright's inboard face (the 2in SHS sets it; reference only)
@@ -1960,6 +2007,9 @@ FLOOR_PLATE_T      = 5/16 * 25.4   # 5/16in plate · floor-anchor sub-plate (str
                            # upright base rises by FLOOR_PLATE_T and the post is cut shorter by the same
                            # amount — the frame TOP (TOP_Z, tote-stack-derived) and everything above are
                            # unchanged. Shared IBC + walkway. See ibc-stacking §3.6 / walkway §5.2.
+CPANEL_Z0          = FLOOR_PLATE_T + IBC_FOOT_PLATE_T + IBC_FRAME_RHS   # 71.4 — rear panel bottom: ON the back bottom frame rail (sub-plate + foot plate + 2in RHS)
+CPANEL_H           = round(CPANEL_X1_BOARD_TOP_Z - CPANEL_TOP_CLEAR - CPANEL_Z0) // 5 * 5   # 2120 — rear panel cut height
+CPANEL_Z1          = CPANEL_Z0 + CPANEL_H                # 2191.4 — rear panel top
 IBC_FOOT_BOLT_D    = 12    # M12 floor anchor bolt
 FLOOR_BOLT_L       = 30    # M12×30 — the IBC foot (FA2) + walkway floor-leg (WF4b) bolts into the sub-plate's tapped holes
 # Relief hole drilled in the container floor ply under each tapped sub-plate hole before the plate is laid: the
@@ -1971,8 +2021,8 @@ FLOOR_RELIEF_DEPTH = 15    # relief depth into the floor ply (mm)
 IBC_FOOT_BOLT_PCD  = 100   # X pitch of the foot's bolt pair (mm) — ±50mm from the plate CL, in the tab
 IBC_FOOT_BOLT_N    = 2     # foot→sub-plate bolts per foot (one row, in the corridor-side tab)
 IBC_FRONT_RAIL_H   = 1.5 * 25.4   # FRONT bottom Yd-rail height (mm, < the full RHS 50.8) — stays LOW on the foot plates;
-                           # cut from the end-wall plate's 7/8 × 1-1/2in flat bar (ibcf-endwall-plate), on edge
-IBC_FRONT_RAIL_W   = 7/8 * 25.4   # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
+                           # cut from 3/4 × 1-1/2in A36 flat bar (ibcf-front-rail), on edge
+IBC_FRONT_RAIL_W   = 3/4 * 25.4   # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
                            # front uprights' +X face so it runs BETWEEN the front foot's two bolts (heads clear)
 # Weld-on lashing rings — the strap front ends, on the TOP tier's lower front bar only (2 per bar, 4 in all; the bottom
 # tier carries no strap, so no ring — 2026-12-19). Yd stations mirror generate_corridor_water_panel.tote_restraint(),
@@ -2007,7 +2057,7 @@ def ibc_strap_path(front_yd, ring_yd):
     across the top to the side edge → the end-wall D-ring's far rod. The top run and the side run are one straight line
     when the top and side faces are unfolded about the side edge, which is how a taut strap lies."""
     t = IBC_STRAP_T
-    fx = IBC_COL_X - 20                                        # front-bar front face (= RWK_X_UP)
+    fx = IBC_FRONT_BAR_X                                       # front-bar front face (proud of RWK_X_UP)
     top = IBC_H_STK_1000
     edge_yd = min((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, IBC_FAR_Y, IBC_FAR_Y + IBC_D), key=lambda e: abs(e - ring_yd))
     out_s = 1 if ring_yd > edge_yd else -1                     # outward (off the tote) direction in Yd
@@ -2046,7 +2096,8 @@ IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
 # Bolt lengths (parts.py: bolt-m12x75 WH wall, bolt-m12x90 CJ)
 IBC_WH_BOLT_L = 75   # M12×75 91280A734 — the one wall-bolt length (2026-12-20)
 IBC_WH_HANGER_T  = 3/16 * 25.4   # 3/16in plate · wall-hanger inside plate (Yd) — the bars butt it
-IBC_WH_BACKING_T = 5/16 * 25.4   # 5/16in plate · exterior wall backing plate (Yd), 60 × 205
+IBC_WH_BACKING_T = 5/16 * 25.4   # 5/16in · exterior wall backing plate thickness (Yd)
+IBC_WH_BACKING_W = 2.5 * 25.4    # 2-1/2in · its width (X): cut to length from 5/16 × 2-1/2in A36 flat bar (as the end-wall backings)
 IBC_WH_CLEAT_LEN = 65   # wall-end (BC-W) L-cleat length along the bar, from the inside plate's face (whole-mm cut)
 WALL_BOLT_HEAD_SHIMS = 2   # M12 flat washers under the HEAD (exterior) of every M12×75 wall bolt whose grip the M12×70 suited, so the interior stick-out is unchanged
 IBC_CJ_BOLT_L = 90
@@ -2066,8 +2117,8 @@ IBC_BC_CLEAT_T  = 7.94    # 5/16in plate — L leg + front plate
 IBC_BC_CLEAT_LEN = 90    # corridor-end (BC-C) L length along the bar (Yd); its front plate adds the upright width
 IBC_BC_SCREW_D  = 5.49    # #12-14 self-drilling, hex washer head, #3 point — #12 = 0.216in major Ø
 IBC_BC_SCREW_L  = 19.05   # ¾in under the head: front plate (5/16in) + the bar's 0.120in front wall + the drill point
-IBC_BC_SCREW_HEAD_D = 12.2  # hex-washer-head washer Ø (0.48in, ASME B18.6.4 #12 max) — PLACEHOLDER until the SKU's drawing is on file
-IBC_BC_SCREW_HEAD_H = 4.4   # head height incl. washer (0.172in) — PLACEHOLDER, as above
+IBC_BC_SCREW_HEAD_D = round(0.432 * 25.4, 2)   # 10.97 — washer-face Ø, 90822A580 drawing (= FASTENERS["90822A580"] flange_d)
+IBC_BC_SCREW_HEAD_H = round(0.194 * 25.4, 2)   # 4.93 — head height incl. the washer face, 90822A580 drawing
 IBC_BC_SCREW_N  = 2       # screws per joint, side by side along the bar at its mid-height
 IBC_BC_SCREW_PITCH = 40   # their spacing along the bar (Yd), centered on the L's length along the bar (mm)
 # M12 hardware envelopes for the fastener stacks drawn in section (McMaster drawings in eng-specs/: 92800A481 +
@@ -2083,7 +2134,7 @@ M12_NYLOC_SS_AF, M12_NYLOC_SS_H = 18, 12   # DIN 985 M12: s 18, h 12
 M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
 # Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W1/W2/W4/W9 join
 # 0.120in (3mm) walls (upright base, ring rails, front bar), so their leg is the wall thickness. W8 = the walkway-arm
-# CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (7/8 × 1-1/2in bar) ↔ front upright (sized as the W1 ring welds).
+# CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (3/4 × 1-1/2in bar) ↔ front upright (sized as the W1 ring welds).
 IBC_WELD_LEG = {"W1": 3, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
 IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
@@ -2091,7 +2142,7 @@ IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # the name misread as the IBC wall hanger, but this is the film-plane corner seat;
 # the IBC retaining-bar wall hanger is the separate 2-bolt / 60-wide unit in the
 # corridor model + the plate schedule, NOT these 150-wide / 4-bolt values).
-FP_RAIL_END_FLANGE_T     = 10    # far-left flange plate thickness (mm), cut from the saddle-seat plate; the left stub butts it
+FP_RAIL_END_FLANGE_T     = 3/8 * 25.4   # 3/8in A36 · far-left flange plate thickness (mm), cut from the saddle-seat plate; the left stub butts it
 FP_FARLEFT_BOLT_L        = 75    # far-left flange → far-wall through-bolt length, M12×75 (parts.py bolt-m12x75); head + washer inside, washer + split + nut outside
 # Rack-back stop block (¼in thick, FP_RACK_STOP_H tall): at FP_Y the far load roller and far keeper both reach past the stop
 # face (it is the plate's far edge), so the block sits in the band between them — the load roller passes beneath, the keeper
@@ -2111,9 +2162,9 @@ FP_RACK_STOP_KEEPER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2
 assert min(FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_KEEPER_CLR) >= 2.5, "rack-back stop: block too close to a roller"
 assert FP_RACK_STOP_H / 2 - FP_RACK_STOP_SCREW_DZ - 3.3 / 2 >= 1.2, "rack-back stop: M4 taps too near the block edge"
 FP_CORNER_SEAT_PLATE_W   = 150   # back-plate width along X (mm)
-FP_CORNER_SEAT_PLATE_T   = 8     # back-plate / gusset web thickness (mm)
+FP_CORNER_SEAT_PLATE_T   = 5/16 * 25.4   # 5/16in A36 plate · back-plate / gusset web / exterior plate / upstand thickness (mm)
 FP_CORNER_SEAT_PROJ = 110   # horizontal seat projection into container (mm)
-FP_CORNER_SEAT_T    = 10    # seat plate thickness (mm)
+FP_CORNER_SEAT_T    = 3/8 * 25.4    # 3/8in A36 plate · seat plate thickness (mm); its TOP is the rail datum, so the plate thins upward from below
 FP_CORNER_SEAT_GUSSET_H  = 120   # triangular gusset web depth down the back-plate (mm) — single source for the 2D Sheet 17 + 3D gusset (parts 110×120)
 FP_CORNER_SEAT_BOLT_D    = 12    # M12 wall anchor bolt — reserved (seat spec; not drawn per-feature)
 FP_CORNER_SEAT_BOLT_N    = 4     # wall bolts per bracket — reserved (seat spec; not drawn per-feature)
@@ -2124,7 +2175,7 @@ FP_CORNER_SEAT_BOLT_N    = 4     # wall bolts per bracket — reserved (seat spe
 FP_JOINT_TOP_H     = 50    # top of every rail-end plate + upstand, above the rail's bottom face (mm)
 FP_RAIL_COPE_D     = FP_RAIL_WEB - FP_JOINT_TOP_H    # 26 — top flange + web cut away at the TL / TR rail ends (mm)
 FP_RAIL_COPE_YD    = 36    # the cope's reach from the wall's inner face (mm): short of the container rail, but past the far keeper's contact at FP_Y so the top flange still backs it
-FP_SADDLE_RAIL_END = 2 * FP_CORNER_SEAT_PLATE_T      # 16 — wall's inner face → saddle upstand's inboard face, where the rail end butts (mm)
+FP_SADDLE_RAIL_END = 2 * FP_CORNER_SEAT_PLATE_T      # 15.875 — wall's inner face → saddle upstand's inboard face, where the rail end butts (mm)
 FP_JOINT_BOLT_EDGE = 19    # plate top edge → upper M12 row (mm)
 FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ = 55, 100       # saddle M12s: ± about the rail centreline; row pitch (mm)
 FP_SADDLE_EXT_H    = 140   # saddle exterior plate height (mm), top edge level with the back-plate's
@@ -2228,11 +2279,9 @@ assert TEENUT_M6_CBORE_D > TEENUT_M6_FLANGE_D and TEENUT_M6_CBORE_DEPTH >= TEENU
 # Pinhole-wall skid ply sits hard on the wall's inner flats, and the corrugation phase is unknown until measured, so nothing
 # may stand proud of its back face. Filter housings: M6 pan head + Ø18 washer → FM25W-KIT ear → 25mm standoff → 18mm ply → tee-nut.
 FILTER_WASHER_T     = 1.8      # 91100A150 oversized M6 washer, thickest of its 1.4–1.8mm range (mm)
-FILTER_EAR_T        = 9        # FM25W-KIT bracket ear (mm)
-FILTER_STANDOFF_T   = 25       # ply-offcut standoff behind each ear (mm)
-FILTER_SCREW_L      = 50       # M6 × 50 pan head, zinc (filter-machine-screws) (mm)
-FILTER_SCREW_TIP_IN = round(FILTER_WASHER_T + FILTER_EAR_T + FILTER_STANDOFF_T + EQPANEL_T - FILTER_SCREW_L, 1)   # 3.8 — tip inside the ply's back face
-FILTER_SCREW_ENGAGE = round(TEENUT_M6_L - FILTER_SCREW_TIP_IN, 1)   # 8.3 — thread in the tee-nut barrel (mm)
+FILTER_SCREW_L      = 45       # M6 × 45 pan head, zinc (filter-machine-screws) (mm)
+FILTER_SCREW_TIP_IN = round(FILTER_WASHER_T + FILTER_EAR_T + FILTER_STANDOFF_T + EQPANEL_T - FILTER_SCREW_L, 1)   # 1.8 — tip inside the ply's back face
+FILTER_SCREW_ENGAGE = round(TEENUT_M6_L - FILTER_SCREW_TIP_IN, 1)   # 10.3 — thread in the tee-nut barrel (mm)
 assert FILTER_SCREW_TIP_IN > 0 and FILTER_SCREW_ENGAGE >= 6, "filter screws: flush back face, ≥1d in the steel tee-nut"
 # P-04 on the skid: #8 flat-head wood screws through its rubber feet (+ a #8 finishing washer) into the 18mm ply.
 P04_FOOT_STACK      = 10.4     # Shurflo 2088 rubber foot + finishing washer under the head (mm)
@@ -2268,6 +2317,7 @@ BV06_Z             = 900         # BV-06 spray on/off height (mm AFF), directly 
 PROC_TRAY_SUMP_W   = 180        # center pickup well width in X (mm) — a local well at the gutter low point
 #   (X=PROC_TRAY_DRAIN_X); hosts the brown P-04 suction strainer, well bottom on the container floor (Z0).
 PROC_TRAY_SUMP_D   = 100        # pickup well extent in Yd (mm)
+PROC_TRAY_PICKUP_YD = PROC_TRAY_DRAIN_YD + 24    # = 104 — sump foot-valve center Yd in the well (Yd80–180); the P-04 suction rises here
 PROC_TRAY_SUMP_Z   = 20         # floor height above the container floor at the near rim (mm) — the gutter + pressed well fit below it
 SUMP_SUCTION_WALL_RUN_Z = 230   # P-04 suction along-wall horizontal height (mm) — ABOVE the near-walkway
                                 # cantilever wall-plates (top Z200); the suction rises to this up the wall
@@ -2953,20 +3003,21 @@ LT_STAY_RING_BASE_H = 19       # weld-on clip height off the mounting face (~3/4
 # through-bolted across the corrugated end wall to an EXTERIOR backing plate — the wall-hanger (WH) joint: 2× M12, hex
 # heads outside, a crush sleeve on each bolt filling the corrugation hollow, sealant on the skin. The 2 bolts sit on the
 # ring CL above + below the clip, each nut (washer) clear of the ring's rods. The plate is narrow enough for the 46mm
-# side gap, so it bends between the bolts under the strap pull: 7/8in bar (ibc_frame_load.endwall_plate_check).
+# side gap, so it bends between the bolts under the strap pull: 1in bar (ibc_frame_load.endwall_plate_check).
 # All four rings take it. The corridor pair sits LOW (IBC_ENDWALL_DRING_Z_CORR): at the side-gap height the inside plate
 # would fall in the 95mm between the X-port recess box and the Fan A bracket, and outside the wall the X-port box flange
 # and the Fan A louvre-box flange leave only 5mm — so the corridor plates go below the X-port box flange (2026-12-19).
 CONTAINER_END_CORRUGATION_DEPTH = 36   # end-wall trapezium depth (mm) — MEASURE the real container
 CONTAINER_END_WALL_SHEET_T = 2.0       # end-wall sheet (mm)
+END_WALL_T = CONTAINER_END_CORRUGATION_DEPTH   # sealed end wall drawn as a solid block this deep in the 3D models (WALL_T is the side walls)
 IBC_ENDWALL_PLATE_W = 38.1     # inside plate width in Yd (mm) — 1-1/2in flat bar, fits the 46mm side gap
-IBC_ENDWALL_PLATE_T = 22.23    # inside plate thickness (mm) — 7/8in (bending under the off-axis strap pull, ibc_frame_load); the ring stands this far off the wall
+IBC_ENDWALL_PLATE_T = 1 * 25.4  # inside plate thickness (mm) — 1in, 1 × 1-1/2in A36 flat bar (bending under the off-axis strap pull, ibc_frame_load); the ring stands this far off the wall
 IBC_ENDWALL_BOLT_DZ = math.ceil(LT_STAY_RING_W / 2 + M12_WASHER_OD / 2 + 2)   # 57 — bolt above/below the clip center
 IBC_ENDWALL_PLATE_EDGE = 20    # hole center to plate end (mm)
 IBC_ENDWALL_PLATE_H = 2 * (IBC_ENDWALL_BOLT_DZ + IBC_ENDWALL_PLATE_EDGE)   # 154
-IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 60, IBC_WH_BACKING_T   # exterior backing plate — the WH backing-plate stock (5/16in)
+IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 2.5 * 25.4, IBC_WH_BACKING_T   # exterior backing plate — 5/16 × 2-1/2in A36 flat bar, cut to length
 IBC_ENDWALL_SLEEVE_L = CONTAINER_END_CORRUGATION_DEPTH - CONTAINER_END_WALL_SHEET_T   # 34 — crush sleeve, cut to the measured hollow
-IBC_ENDWALL_BOLT_L = 90        # M12×90 (91280A737): grip 7/8in + 36 + 5/16in ≈ 66mm + 2 flat washers + split + nut + 2 pitches
+IBC_ENDWALL_BOLT_L = 100       # M12×100 (91280A770): grip 1in + 36 + 5/16in ≈ 69mm + 2 flat washers + split + nut + 2 pitches
 IBC_ENDWALL_PLATED_YDS = IBC_ENDWALL_DRING_YDS   # all four rings
 assert IBC_ENDWALL_PLATE_W < BLUE_IBC_Y and IBC_ENDWALL_PLATE_W / 2 >= 1.5 * IBC_FOOT_BOLT_D
 assert IBC_ENDWALL_PLATE_T + CONTAINER_END_CORRUGATION_DEPTH + IBC_ENDWALL_BACKING_T + 2 * 2.5 + 2.5 + 10.8 + 2 * 1.75 <= IBC_ENDWALL_BOLT_L
@@ -3596,7 +3647,7 @@ XPORT_CAP_D, XPORT_CAP_L = 99.2, 70.6                  # McMaster 5535K44 2in du
 XPORT_CAP_LEVER_SPAN = 194.5                           # its two cam levers swing open to 7-21/32in tip-to-tip (same drawing)
 XPORT_PITCH = 160      # port-to-port pitch (Z): cam levers set VERTICAL, so an opening lever (half-span 97) must clear the next cap (r 49.6) — 147 + clearance
 # Recess box (mild steel, welded into the sealed end wall) holding all three ports inside the ISO shipping envelope; no cover
-XPORT_BOX_T = 3        # 11 ga (1/8in) plate
+XPORT_BOX_T = 0.1196 * 25.4   # 11 ga A36 sheet (0.1196in)
 XPORT_BOX_FLANGE = 30  # exterior weld flange lapping the end-wall skin
 XPORT_BOX_CLR = 6      # inner clearance past an opened lever tip / cap edge
 EXT_DRAIN_3_H = 1502   # X3: Brown drain port height (mm) — P-05 discharge level; the run goes straight out along the spine far face to the wall (the bottom port)
@@ -3654,13 +3705,14 @@ LOUVRE_HOOD = 7                                     # louvre hoods stand proud o
 LOUVRE_FILTER_D = 16                                # mesh filter + brackets behind the plate (scaled)
 # Fan A box frame: hat section in 3mm 5052 aluminum — back flange (FAN_A_EXT_FRAME sq) on the corrugation crests, 25mm walls,
 # a 340mm square face carrying the louvre. Deep enough for the studs + nuts and the filter (1mm short of the wall).
-FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE = 25, 3, 340
+FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE = 25, 1/8 * 25.4, 340   # 1/8in 5052-H32 hat section (fan-grille-al-plate)
 FAN_A_BOX_TEK = 180     # #12 × 3/4in drilling-screw half-pitch through the back flange corners (mm)
 assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (from the face front) + filter stay inside the box
 # Fan B louvre on the hinge-panel ply band (ventilation Sheet 3, hingepanel Sheet 11): the louvre bolts to a
 # 3mm 5052 adapter plate on the bench (studs trimmed, nuts behind the plate); the nuts drop into pockets routed
 # into the band and the plate screws to the ply at its corners — removable from outside, duct untouched.
-FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 3
+FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 1/8 * 25.4   # 1/8in 5052-H32 sheet (fan-b-louvre-adapter)
+FAN_ADAPTER_T = 3/16 * 25.4   # fan adapter plate on the duct mouth flange — 3/16in 6061-T6 (fan-adapter-plate): the M4×8 fan screws take its full 4.76mm of thread
 FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #14 sheet-metal-screw half-pitch (outside the louvre plate)
 FAN_B_ADAPT_SCR_L = SMS14_L                          # #14 × 3/4in: a 1in screw would come through the bare 18mm band
 assert FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T < PANEL_FAN_PLY_T - 1
@@ -3756,6 +3808,78 @@ C_CCT_C2 = "#F06EAA"   # Circuit C2 (tray-drain P-04) — the light tint of C1
 C_CCT_C_DK = "#9C1257" # darker magenta edge for Circuit C in 2D
 
 # ── Convenience summary (printed on import in debug mode) ────────────────────
+# ─── FASTENER CATALOG ─────────────────────────────────────────────────────────────────────────────────────────────
+# Every fastener SKU the 3D models draw at true size, keyed by part number, read off the vendor drawing in eng-specs/
+# (<part_no>_*.pdf; Grainger: grainger-<sku>.pdf).  tbs_draw.ruby_bolt(spec=…) / ruby_flat_head(spec=…) draw from it:
+# hex / flanged-hex / pan / flat-countersunk heads, hex / nyloc / weld nuts, flat and split washers.  mm throughout;
+# washer T is the (min, max) thickness range on the drawing — drawn at the mean.
+#   kind: "hex" (ISO 4014/4017 head), "flange_hex" (drilling screw, washer face), "pan" (pan / rounded head),
+#         "flat" (90° countersunk, hex drive), "hex_nut", "nyloc", "weld_nut", "washer", "split"
+_IN = 25.4
+FASTENERS = {
+    # hex head bolts / screws
+    "91280A716": dict(kind="hex", d=12, L=30, head_af=19, head_h=7.5),                 # M12×1.75 × 30, class 8.8 zinc
+    "91280A722": dict(kind="hex", d=12, L=45, head_af=19, head_h=7.5),                 # M12 × 45
+    "91280A734": dict(kind="hex", d=12, L=75, head_af=19, head_h=7.5, thread_min=30),   # M12 × 75, 30mm min thread (91280A734 drawing)
+    "91280A737": dict(kind="hex", d=12, L=90, head_af=19, head_h=7.5),                 # M12 × 90
+    "91280A770": dict(kind="hex", d=12, L=100, head_af=19, head_h=7.5),                # M12 × 100 — end-wall D-ring plates
+    "91280A642": dict(kind="hex", d=10, L=50, head_af=17, head_h=6.4),                 # M10×1.5 × 50
+    "91280A083": dict(kind="hex", d=8, L=20, head_af=13, head_h=5.4),                  # M8×1.25 × 20
+    "91280A342": dict(kind="hex", d=6, L=40, head_af=10, head_h=4),                    # M6×1.0 × 40, class 8.8
+    "91287A137": dict(kind="hex", d=6, L=20, head_af=10, head_h=4),                    # M6×1.0 × 20, 18-8
+    "92314A657": dict(kind="hex", d=5, L=55, head_af=8, head_h=3.5),                   # M5×0.8 × 55, 18-8
+    "93635A210": dict(kind="hex", d=6, L=16, head_af=10, head_h=4),                    # M6×1.0 × 16, 316 — tray seam laps
+    "22TL84":    dict(kind="hex", d=16, L=90, head_af=24, head_h=10),                  # M16×2 × 90, class 8.8 (Grainger)
+    # drilling / sheet-metal screws (inch)
+    "90822A580": dict(kind="flange_hex", d=0.216 * _IN, L=0.75 * _IN, head_af=5 / 16 * _IN, head_h=0.194 * _IN,
+                      flange_d=0.432 * _IN),                                           # #12-14 × 3/4in, 410 SS
+    "90822A536": dict(kind="flange_hex", d=0.242 * _IN, L=3.5 * _IN, head_af=3 / 8 * _IN, head_h=0.24 * _IN,
+                      flange_d=0.52 * _IN),                                            # #14 × 3-1/2in, 410 SS
+    "90190A313": dict(kind="pan", d=0.242 * _IN, L=0.75 * _IN, head_d=0.476 * _IN, head_h=0.169 * _IN),   # #14 × 3/4in rounded head
+    # pan heads (metric)
+    "92005A430": dict(kind="pan", d=6, L=25, head_d=12, head_h=4.6),                   # M6 × 25, ISO 7045
+    "92005A218": dict(kind="pan", d=4, L=8, head_d=8, head_h=3.1),                     # M4 × 8, ISO 7045
+    # flat-head (90° countersunk) hex-drive
+    "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
+    "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
+    "92125A216": dict(kind="flat", d=5, L=25, head_d=10, head_h=2.8, key=3),           # M5 × 25, 18-8
+    "92125A280": dict(kind="flat", d=8, L=12, head_d=16, head_h=4.4, key=5),           # M8 × 12, 18-8
+    "92125A284": dict(kind="flat", d=8, L=20, head_d=16, head_h=4.4, key=5),           # M8 × 20, 18-8
+    "92125A234": dict(kind="flat", d=6, L=10, head_d=12, head_h=3.3, key=4),           # M6 × 10, 18-8
+    "92125A240": dict(kind="flat", d=6, L=20, head_d=12, head_h=3.3, key=4),           # M6 × 20, 18-8
+    "93395A354": dict(kind="flat", d=6, L=12, head_d=12, head_h=3.3, key=4),           # M6 × 12, 316
+    # nuts
+    "90591A181": dict(kind="hex_nut", d=12, af=19, h=10),                              # M12 hex nut, zinc
+    "93337A700": dict(kind="weld_nut", d=12, af=19, h=8.6),                            # M12 hex weld nut (+1.4mm pilot)
+    "90576A815": dict(kind="nyloc", d=8, af=13, h=8),                                  # M8 nyloc, zinc
+    "93625A250": dict(kind="nyloc", d=6, af=10, h=6),                                  # M6 nyloc, 18-8
+    "93625A200": dict(kind="nyloc", d=5, af=8, h=5),                                   # M5 nyloc, 18-8
+    "94205A250": dict(kind="nyloc", d=6, af=10, h=6),                                  # M6 nyloc, 316 — tray seam laps
+    "22UK56":    dict(kind="hex_nut", d=16, af=24, h=13),                              # M16 hex nut, class 8 (Grainger)
+    # washers
+    "91166A290": dict(kind="washer", d=12, od=24, id=13, t=(2.3, 2.7)),                # M12 flat, zinc
+    "91202A246": dict(kind="split", d=12, od=21.1, id=12.7, t=(2.3, 2.7)),             # M12 split lock, zinc
+    "91166A280": dict(kind="washer", d=10, od=20, id=10.5, t=(1.8, 2.2)),              # M10 flat, zinc
+    "91166A270": dict(kind="washer", d=8, od=16, id=8.4, t=(1.4, 1.8)),                # M8 flat, zinc
+    "93475A250": dict(kind="washer", d=6, od=12, id=6.4, t=(1.4, 1.8)),                # M6 flat, 18-8
+    "93475A240": dict(kind="washer", d=5, od=10, id=5.3, t=(0.9, 1.1)),                # M5 flat, 18-8
+    "95211A160": dict(kind="washer", d=6, od=18, id=6.4, t=(1.4, 1.8)),                # M6 oversized, 316 — tray seam laps
+    "25DK62":    dict(kind="washer", d=16, od=30, id=17, t=(3.0, 3.0)),                # M16 flat (Grainger)
+    "22UK12":    dict(kind="split", d=16, od=27.4, id=16.2, t=(3.5, 3.5)),             # M16 split lock (Grainger)
+}
+
+
+assert abs(FASTENERS["90822A580"]["flange_d"] - IBC_BC_SCREW_HEAD_D) < 0.01 and abs(FASTENERS["90822A580"]["head_h"] - IBC_BC_SCREW_HEAD_H) < 0.01
+assert abs(FASTENERS["90190A313"]["head_d"] - SMS14_HEAD_D) < 0.1 and abs(FASTENERS["90190A313"]["head_h"] - SMS14_HEAD_H) < 0.1
+
+
+def fastener_t(part_no):
+    """Drawn thickness of a catalog washer: the mean of its (min, max) range."""
+    lo, hi = FASTENERS[part_no]["t"]
+    return (lo + hi) / 2
+
+
+
 if __name__ == "__main__":
     print("TBS-001 Constants (rev 7)")
     print(f"  Container:      {C_LEN} × {C_WID} × {C_HGT}mm")

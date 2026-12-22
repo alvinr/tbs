@@ -289,7 +289,7 @@ def door_frame(include_seal=True):
     that ring on the MOVING housing instead, so the seal retracts with it."""
     FW, FD = DOOR_FRAME_FACE, DOOR_FRAME_DEPTH   # 2in seal-landing FACE (Yd) × 1in DEPTH (X)
     x0, y0, y1 = DOOR_FRAME_X0, DOOR_FRAME_YD0, DOOR_FRAME_YD1
-    dark, zinc, brass, d = "#40444A", "#9AA0A8", "#C08040", LT_FRAME_ANCHOR_D
+    dark, brass, d = "#40444A", "#C08040", LT_FRAME_ANCHOR_D
     parts = [
         ruby_box("Door Frame threshold (2×1×0.120in RHS)", x0, y0, 0, FD, DOOR_FRAME_W, FW, color=C_RAIL),
         ruby_box("Door Frame left stile (2×1×0.120in RHS)", x0, y0, FW, FD, FW, DOOR_FRAME_STILE_L, color=C_RAIL),
@@ -297,12 +297,11 @@ def door_frame(include_seal=True):
         ruby_box("Door Frame header plate (¼×4in flat bar)", HEADER_PLATE_X0, y0, HEADER_PLATE_Z0, HEADER_PLATE_T, DOOR_FRAME_W, HEADER_PLATE_H, color=C_RAIL),
     ]
     # header plate → container door header: M10×50, heads inside, into blind rivet nuts in the header's inside face
-    xh = -HP_EPDM_GAP + LT_FRAME_WASHER_T
     for yb in HEADER_PLATE_BOLT_YDS:
         zb = HEADER_PLATE_BOLT_Z
         parts += [
-            draw.ruby_bolt("Door Frame header bolt M10", xh - LT_FRAME_ANCHOR_L, yb, zb, LT_FRAME_ANCHOR_L, radius=d / 2, axis="x", color=dark, head="far", nut=None),
-            ruby_cylinder("Door Frame header bolt washer M10", -HP_EPDM_GAP, yb, zb, LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, axis="x", color=zinc),
+            draw.ruby_bolt("Door Frame header bolt M10", -HP_EPDM_GAP - LT_FRAME_ANCHOR_L, yb, zb, LT_FRAME_ANCHOR_L, radius=d / 2, axis="x", color=dark,
+                           head="far", nut=None, spec="91280A642", washer_spec="91166A280", washers=(1, 0)),   # washer under the head, on the plate's room face
             ruby_cylinder("Door Frame header rivet nut M10", HEADER_PLATE_X0 - LT_FRAME_RIVNUT_FL_T - LT_FRAME_RIVNUT_SET_L, yb, zb,
                           LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L, axis="x", color=brass),
         ]
@@ -746,7 +745,7 @@ def axle():
     swing cantilever (σ≈113 MPa, SF≈3.1 on a 355 MPa yield)."""
     from tbs_constants import (PIVOT_PLATE_W as PW, PIVOT_PLATE_D as PD, PIVOT_PLATE_T as PT,
                                PIVOT_PLATE_BOLT_DX as BDX, PIVOT_PLATE_BOLT_DY as BDY, FLOOR_PLATE_T,
-                               M12_SPLIT_T, PIVOT_FLOOR_BOLT_L, PIVOT_WELD_NUT_H, PIVOT_WELD_NUT_AF,
+                               PIVOT_FLOOR_BOLT_L, PIVOT_WELD_NUT_H, PIVOT_WELD_NUT_AF,
                                PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_CAP_T, PIVOT_ROOF_CAP_YD, PIVOT_ROOF_W,
                                PIVOT_ROOF_EAR_T, PIVOT_ROOF_EAR_YD0, PIVOT_ROOF_EAR_YD1, PIVOT_ROOF_EAR_Z1, PIVOT_ROOF_BOLT_Z,
                                PIVOT_ROOF_BOLT_DXS, PIVOT_ROOF_BOLT_L, PIVOT_ROOF_SHIM_N, PIVOT_ROOF_CAP_BOLTS, TOP_RAIL_YD0)
@@ -766,22 +765,23 @@ def axle():
     for dx in (-BDX, BDX):                           # 4× M12×45 through the mount plate + sub-plate into a weld nut under it
         for dy in (-BDY, BDY):
             bx, by = PIVOT_X + dx, PIVOT_YD + dy
-            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", bx, by, z0 + PT + M12_SPLIT_T - PIVOT_FLOOR_BOLT_L,
-                                    PIVOT_FLOOR_BOLT_L - M12_SPLIT_T, radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42",
-                                    head="far", nut=None))
+            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", bx, by, z0 + PT - PIVOT_FLOOR_BOLT_L,
+                                    PIVOT_FLOOR_BOLT_L, radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42",
+                                    head="far", nut=None, spec="91280A722", washer_spec="91202A246", washers=(1, 0)))
             p.append(draw.ruby_hex_nut("Pivot floor weld nut M12 (DIN 929)", bx, by, -PIVOT_WELD_NUT_H,
                                        PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, axis="z", color="#3A3A42"))
     for dx, dy in PIVOT_ROOF_CAP_BOLTS:              # 3× M12×45 down through the cap into the tapped plug in the post end
         p.append(draw.ruby_bolt("Pivot roof bracket cap bolt M12", PIVOT_X + dx, PIVOT_YD + dy,
-                                PIVOT_ROOF_CAP_Z1 + M12_SPLIT_T - PIVOT_FLOOR_BOLT_L, PIVOT_FLOOR_BOLT_L,
-                                radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42", head="far", nut=None))
-    zb, head_y = PIVOT_ROOF_BOLT_Z, PIVOT_ROOF_EAR_YD0 - LT_FRAME_WASHER_T
+                                PIVOT_ROOF_CAP_Z1 - PIVOT_FLOOR_BOLT_L, PIVOT_FLOOR_BOLT_L,
+                                radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42", head="far", nut=None,
+                                spec="91280A722", washer_spec="91202A246", washers=(1, 0)))
+    zb = PIVOT_ROOF_BOLT_Z
     for dx in PIVOT_ROOF_BOLT_DXS:                   # 3× M10×50 through the ear into rivet nuts in the rail's inner face
         bx = PIVOT_X + dx
         p += [
-            draw.ruby_bolt("Pivot roof bracket rail bolt M10", bx, head_y, zb, PIVOT_ROOF_BOLT_L,
-                           radius=LT_FRAME_ANCHOR_D / 2, axis="y", color="#3A3A42", head="base", nut=None),
-            ruby_cylinder("Pivot roof bracket washer M10", bx, head_y, zb, LT_FRAME_WASHER_OD / 2, LT_FRAME_WASHER_T, color="#9AA0A8", axis="y"),
+            draw.ruby_bolt("Pivot roof bracket rail bolt M10", bx, PIVOT_ROOF_EAR_YD0, zb, PIVOT_ROOF_BOLT_L,
+                           radius=LT_FRAME_ANCHOR_D / 2, axis="y", color="#3A3A42", head="base", nut=None,
+                           spec="91280A642", washer_spec="91166A280", washers=(1, 0)),          # washer under the head on the ear's room face
             ruby_cylinder("Pivot roof bracket shim washers M10", bx, PIVOT_ROOF_EAR_YD1, zb, LT_FRAME_WASHER_OD / 2,
                           PIVOT_ROOF_SHIM_N * LT_FRAME_WASHER_T, color="#9AA0A8", axis="y"),
             ruby_cylinder("Pivot roof bracket rivet nut M10 flange", bx, TOP_RAIL_YD0 - LT_FRAME_RIVNUT_FL_T, zb,
@@ -845,9 +845,8 @@ def near_leaf(seals=True):
         box.append(ruby_box("Box→frame weld nut M8", FWT, HP_BOX_BOLT_YD - HP_BOX_NUT_W / 2, bz - HP_BOX_NUT_W / 2, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_NUT_W, color="#40444A"))
     # header plate → box: the tie bolt that takes the box's twist, its washer stack standing in for the spacer sleeve
     d, wt = LT_FRAME_ANCHOR_D, LT_FRAME_WASHER_T
-    xt = HEADER_PLATE_X0 - DOOR_TIE_HEAD_N * wt                       # bolt head's bearing face
-    box += [draw.ruby_bolt("Box tie bolt M10", xt, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_ANCHOR_L, radius=d / 2, axis="x", color="#40444A", head="base", nut=None),
-            ruby_cylinder("Box tie bolt washers M10 (head)", xt, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_WASHER_OD / 2, DOOR_TIE_HEAD_N * wt, axis="x", color="#9AA0A8"),
+    box += [draw.ruby_bolt("Box tie bolt M10", HEADER_PLATE_X0, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_ANCHOR_L, radius=d / 2, axis="x", color="#40444A",
+                           head="base", nut=None, spec="91280A642", washer_spec="91166A280", washers=(DOOR_TIE_HEAD_N, 0)),
             ruby_cylinder("Box tie bolt washers M10 (spacer)", -HP_EPDM_GAP, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_WASHER_OD / 2, DOOR_TIE_SPACER_N * wt, axis="x", color="#9AA0A8"),
             ruby_cylinder("Box tie bolt rivet nut M10", FWT, DOOR_TIE_YD, DOOR_TIE_Z, LT_FRAME_RIVNUT_BODY_D / 2, LT_FRAME_RIVNUT_SET_L - FWT, axis="x", color="#C08040")]
     # wall TABS at the latch heights: welded to the box's room face at its wall edge, 2× M12 through the near side wall
@@ -857,7 +856,8 @@ def near_leaf(seals=True):
                 ruby_box("Fixed left box wall tab OUTSIDE plate", xb - DOOR_TAB_BACK_W / 2, -WALL_T - DOOR_TAB_BACK_T, lz - DOOR_TAB_BACK_W / 2, DOOR_TAB_BACK_W, DOOR_TAB_BACK_T, DOOR_TAB_BACK_W, color=C_STEEL)]
         for dz in (-DOOR_TAB_BOLT_DZ, DOOR_TAB_BOLT_DZ):
             box.append(draw.ruby_bolt("Fixed left box wall tab bolt M12", xb, -WALL_T - DOOR_TAB_BACK_T, lz + dz, WALL_T + DOOR_TAB_BACK_T + DOOR_TAB_T,
-                                      radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
+                                      radius=6, axis="y", color=C_STEEL, head="base", nut="far",
+                                      spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))      # head outside on 1 + 2 shim washers
     # cam-latch STRIKE DOUBLERS under the interior flange at the 2 latch heights — the cam bears on them
     for lz in HP_LATCH_ZS:
         box.append(ruby_box("Cam-latch strike doubler", PLY_X0 - FWT - HP_LATCH_STRIKE_T, HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H // 2,
@@ -1040,7 +1040,8 @@ def wall_anchors():
         for dx in (-BOLT_OFF, BOLT_OFF):
             for dz in (-BOLT_OFF, BOLT_OFF):
                 p.append(draw.ruby_bolt("Stay bolt M16", hx + dx, -wt - PLATE_T, z + dz, wt + 2 * PLATE_T,
-                                        radius=BOLT_D / 2, axis="y", color=C_STEEL, head="base", nut="far"))
+                                        radius=BOLT_D / 2, axis="y", color=C_STEEL, head="base", nut="far",
+                                        spec="22TL84", washer_spec="25DK62", washers=(1, 1), lock_spec="22UK12", nut_spec="22UK56"))
     return '\n'.join(p)
 
 

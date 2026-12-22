@@ -126,7 +126,7 @@ plumbing, the film-plane support, and the walkway.
 
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
-| 5.1 | Install the **pinhole mechanism** (wall adapter + O-ring + plate + ring + aperture) | Phase 3 | ☐ |
+| 5.1 | Install the **pinhole mechanism** (wall adapter + neoprene gasket + the two front plates + washer + carrier + ring) | Phase 3 | ☐ |
 | 5.2 | Install the **film plane + carriages** (screen + frame; the beams were 3.8) | Phase 3 (beams), 5.1 | ☐ |
 | 5.3 | Install the **light-trap drum support cage** + axle beams + SKF 6215 bearings + mount plates + the **housing rivet ring** (4 rolled segments welded to the axle beams) + floor HDPE | Phase 1 (panel), 5.2 | ☐ |
 | 5.4 | Hang the **light-trap HDPE skins** — rotating drum shell + fixed Ø800 housing panels (riveted to the rivet ring) + H-mullions | 5.3 | ☐ |

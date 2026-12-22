@@ -12,7 +12,7 @@ Heuristic *advisory* scans that aren't drift-gates live in check_consistency.py 
 
 Run by hand any time:  python3 src/generators/lint.py
 Ratchet baselines (ratchet_baselines.json): python3 src/generators/lint.py --ratchet-baseline  (lowers only;
-`--admit <file>|purchased-part-gaps ...` raises the named entries to today's count — say why in the commit).
+`--admit <file>|purchased-part-gaps|fastener-no-spec ...` raises the named entries to today's count — say why in the commit).
 """
 from __future__ import annotations
 
@@ -1868,6 +1868,49 @@ def warn_purchased_part_gaps() -> tuple[bool, list[str]]:
     return (not gaps), ((gaps + tail) or ["every purchased part drawn in 3D carries modeled_const + an eng-specs/ datasheet"])
 
 
+# 4 ── fasteners drawn at catalog size: every ruby_bolt / ruby_flat_head call in a model names its part
+# (spec="<part_no>", a key of tbs_constants.FASTENERS) so head, nut and washers are drawn to the vendor drawing; the
+# count of calls that don't only goes down.
+_FASTENER_NO_SPEC = "fastener-no-spec"
+_FASTENER_EMITTERS = {"ruby_bolt", "ruby_flat_head"}
+
+
+def _fastener_no_spec() -> list[str]:
+    import glob
+    out = []
+    for path in sorted(glob.glob(os.path.join(_MODELS, "*.py"))):
+        if os.path.basename(path) == "tbs_draw.py":
+            continue
+        try:
+            tree = ast.parse(open(path, encoding="utf-8").read())
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            f = node.func
+            nm = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+            if nm in _FASTENER_EMITTERS and not any(k.arg == "spec" for k in node.keywords):
+                out.append(f"{os.path.relpath(path, ROOT)}:{node.lineno} {nm}")
+    return out
+
+
+def gate_fastener_specs() -> tuple[bool, list[str]]:
+    n, base = len(_fastener_no_spec()), _ratchet_baselines().get(_FASTENER_NO_SPEC)
+    if base is None:
+        return True, [f"{n} fasteners drawn without a catalog spec (no baseline yet — lint.py --ratchet-baseline)"]
+    if n > base:
+        return False, [f"{n} fasteners drawn without a catalog spec (baseline {base}) — give the new ruby_bolt / "
+                       f"ruby_flat_head spec=\"<part_no>\" (a tbs_constants.FASTENERS key, read off its eng-specs drawing)"]
+    return True, [f"{n} fasteners drawn without a catalog spec, baseline {base}"
+                  + ("; lock in the drop: python3 src/generators/lint.py --ratchet-baseline" if n < base else "")]
+
+
+def warn_fastener_specs() -> tuple[bool, list[str]]:
+    miss = _fastener_no_spec()
+    return (not miss), (miss or ["every drawn fastener names its catalog part"])
+
+
 def _ratchet_baseline_cmd(admit: list[str]) -> int:
     """Lower every ratchet to today's count (never raises); `--admit` sets the named files (or purchased-part-gaps)
     to their current count — a deliberate raise or a new file, to be justified in the commit."""
@@ -1894,6 +1937,11 @@ def _ratchet_baseline_cmd(admit: list[str]) -> int:
     for f in sorted(set(old_i) | set(new_i)):
         if old_i.get(f) != new_i.get(f):
             print(f"  inch_as_mm  {f}: {old_i.get(f, 0)} → {new_i.get(f, 0)}")
+    fs = len(_fastener_no_spec())
+    fns = fs if (_FASTENER_NO_SPEC in admit or _FASTENER_NO_SPEC not in d) else min(fs, d[_FASTENER_NO_SPEC])
+    if fns != d.get(_FASTENER_NO_SPEC):
+        print(f"  {_FASTENER_NO_SPEC}: {d.get(_FASTENER_NO_SPEC, '-')} → {fns}")
+    d[_FASTENER_NO_SPEC] = fns
     d["literal_geometry"], d[_PART_GAPS], d["inch_as_mm"] = new, pg, new_i
     with open(_RATCHET_FILE, "w", encoding="utf-8") as fh:
         json.dump(d, fh, indent=1, sort_keys=True)
@@ -1939,6 +1987,7 @@ GATES = [
     ("purchased inch stock labelled inch-first, not as mm (per-file ratchet)", gate_inch_stock_labels),
     ("part views move together: every registered 2D view staged or byte-identical", gate_part_views),
     ("purchased parts drawn in 3D: modeled_const + datasheet gaps only go down (ratchet)", gate_purchased_part_gaps),
+    ("fasteners drawn without a catalog spec only go down (ratchet)", gate_fastener_specs),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),
@@ -1959,6 +2008,7 @@ WARNINGS = [
     ("no solid inside a plywood backing (via interference report)", warn_ply_intrusions),
     ("one-sided part change (registered part: 3D builder vs 2D sheets)", warn_one_sided_part_change),
     ("purchased parts drawn in 3D: modeled_const + eng-specs datasheet", warn_purchased_part_gaps),
+    ("fasteners drawn without a catalog spec (tbs_constants.FASTENERS)", warn_fastener_specs),
 ]
 
 

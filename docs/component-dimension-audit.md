@@ -31,7 +31,7 @@ Modeled dimensions are the `tbs_constants.py` value(s) the generators draw. mm.
 | 3 | Shurflo 2088-554-144 pump (×5 — P-01 Blue supply / P-02 Brown recycle-spray / P-03 waste evac / P-04 tray drain / P-05 Brown drain) | 216×127×114 — eng-specs/Shurflow-2088-554-144.pdf | `PUMP_D×PUMP_YD_SPAN×Z` | ✅ FIXED (minor) — protrusion PUMP_D 100→114 |
 | 4 | Big Blue filter housing 4.5"×20" (separate) | Ø184×594 — listing: Pentek product page — 7 × 7 × 21in, no spec sheet published (owner, 2026-12-21); the model keeps 594mm overall (23-3/8in): 21in is short for a 20in cartridge + head, measure one on arrival | `BB_OD/BB_H` | 3-separate design of record (2026-07): combo → 3 separate housings + frame per plumbing-report §3.1/§7.2. Prices indicative — firm at the Aug-2026 re-price. |
 | 5 | Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm | 150×150×50 — eng-specs/OD172SAP.pdf | `FAN_DIAM/FAN_BODY_D` | ✅ FIXED |
-| 6 | Evaporative cooler | 508×254×711 — listing: Home Depot MC18MT specifications — H28 × W10 × D20in, 16 lb, 82 W, 0.7 A, 115 V, 5 gal, 1300 CFM (owner, 2026-12-21); no manufacturer sheet on file | `EVAP_W/EVAP_D/EVAP_H` | ✅ RESOLVED |
+| 6 | Evaporative cooler | 508×254×711 — listing: Home Depot MC18MT specifications — H28 × W10 × D20in, 16 lb, 82 W, 0.7 A, 115 V, 5 gal, 1,300 CFM (owner, 2026-12-21); no manufacturer sheet on file | `EVAP_W/EVAP_D/EVAP_H` | ✅ RESOLVED |
 | 7 | SeaFlo accumulator (0.75 L) | 200×127×125 — eng-specs/1-220Z5092110458.pdf | `ACC_D/ACC_BODY_H/ACC_CAP_H` | ✅ FIXED — cylinder 150→200 |
 | 8 | 304 SS square tube 1½×1½×0.062in, single 17ft4in * | 38×38×1.6 | `SPRAY_BAR_BEAM_W/SPRAY_BAR_BEAM_H` |  |
 <!-- END parts:dimension-audit -->

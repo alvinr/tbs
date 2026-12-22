@@ -62,7 +62,7 @@ M_DRAINED   = TOTE_TARE                    # return trip: Blue totes drained
 M_LOADED    = TOTE_TARE + TOTE_FILL_L      # deployment trip: a full top-tier Blue tote (965 kg) — governs
 
 # ── Member / fastener properties ─────────────────────────────────────────────
-# Front retaining bar 2 × ¾ × 0.120in RHS, oriented ¾in-deep in the -X (forward) load direction
+# Front retaining bar 2 × 1 × 0.120in RHS, oriented 1in-deep in the -X (forward) load direction
 # (2in vertical, gap-constrained by the slot in front of the tote face) -> bends about its WEAK axis.
 BAR_H_LOAD = float(IBC_FRONT_BAR_D)   # section depth in the forward (bending) direction (mm)
 BAR_W      = float(IBC_FRONT_BAR_W)   # section width (vertical) (mm)
@@ -577,7 +577,7 @@ def _transport_table():
     rLw = compute(M_LOADED, "loaded WLL", n_bars_per_tote=n, n_straps=2, cx=CX_FWD_WLL)
     bar = f"{n} × {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)}"
     import ibc_frame_cutlist as cl
-    wh_plate = f"{cl.WH_PLATE_W}×{fmt_num(cl.geometry()['wh_plate_h'])}mm × {fmt_in(cl.EXT_PLATE_T)}"
+    wh_plate = f"{fmt_in(cl.EXT_PLATE_T)} × {fmt_in(cl.k.IBC_WH_BACKING_W)} × {fmt_num(cl.geometry()['wh_plate_h'])}mm"
     rows = [
         "| Element | Demand (loaded, 0.8 g) | Capacity | SF (bar-alone) | SF (+ friction mat) |",
         "|---|---|---|---|---|",

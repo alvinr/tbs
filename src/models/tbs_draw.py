@@ -337,13 +337,29 @@ def ruby_draw_latch_1590a13(name, x, y, z, along="z", asign=1, normal="x", nsign
 HEX_KEY_AF = {2.0: 2.5, 2.5: 3.0, 3.0: 4.0, 4.0: 5.0}      # flat-head socket key size (mm A/F) by shank radius (M4/M5/M6/M8)
 
 
-def ruby_flat_head(name, x, y, z, r, length, axis="z", head_end=1, color=None, mute=None):
+def ruby_flat_head(name, x, y, z, r, length, axis="z", head_end=1, color=None, mute=None, spec=None):
     """A countersunk flat-head screw seated flush: the shank (Ø2r × length along `axis`, from the min corner like
     ruby_cylinder), a Ø4r head face on the `head_end` end (+1 = max, −1 = min) standing 0.2mm proud of the part,
-    and a dark hex socket on it so the screw reads as a flat-head at a glance."""
+    and a dark hex socket on it so the screw reads as a flat-head at a glance.  `spec` = a FASTENERS flat-head
+    part number: the head face stays where (x,y,z) + `length` put it, and the shank, head Ø and socket are drawn
+    at catalog size — the shank runs the full catalog length L in from the head face."""
     i = "xyz".index(axis)
     start = (x, y, z)[i]
     face = start + length if head_end > 0 else start
+    if spec is not None:
+        B = FASTENERS[spec]
+        r, length = B["d"] / 2, B["L"]
+        start = face - length if head_end > 0 else face
+        x, y, z = tuple(start if k == i else (x, y, z)[k] for k in range(3))
+        out = [ruby_cylinder(name, x, y, z, r, length, color=color, axis=axis, mute=mute)]
+        hd = (face - B["head_h"] + 0.2) if head_end > 0 else face - 0.2     # flush in its countersink, 0.2 proud so it shows
+        out.append(ruby_cylinder(f"{name} head", *tuple(hd if k == i else (x, y, z)[k] for k in range(3)),
+                                 B["head_d"] / 2, B["head_h"], color=color, axis=axis, mute=mute))
+        rh = B["key"] / math.sqrt(3)
+        cu, cv = [(x, y, z)[k] for k in range(3) if k != i]
+        hexa = [(cu + rh * math.cos(math.radians(30 + 60 * n)), cv + rh * math.sin(math.radians(30 + 60 * n))) for n in range(6)]
+        out.append(ruby_prism(f"{name} socket", hexa, face + 0.2 if head_end > 0 else face - 0.25, 0.05, color="#1E1E22", axis=axis, mute=mute))
+        return "\n".join(out)
     at = lambda v: tuple(v if k == i else (x, y, z)[k] for k in range(3))
     out = [ruby_cylinder(name, x, y, z, r, length, color=color, axis=axis, mute=mute),
            ruby_cylinder(f"{name} head", *at(face - 0.2), 2 * r, 0.4, color=color, axis=axis, mute=mute)]
@@ -457,12 +473,23 @@ def ruby_sphere(name, cx, cy, cz, radius, color=None, alpha=None, n=24, mute=Non
     return '\n'.join(lines)
 
 
-def ruby_bolt(name, x, y, z, length, radius=6.0, axis="z", color=None, head="base", nut="far", mute=None):
+def ruby_bolt(name, x, y, z, length, radius=6.0, axis="z", color=None, head="base", nut="far", mute=None,
+              spec=None, grip=None, nut_spec=None, washer_spec=None, washers=(0, 0), lock_spec=None):
     """A fastener: an Ø(2·radius) shank from (x,y,z) along +`axis` by `length`, PLUS a hex HEAD and/or hex
     NUT drawn as 6-sided prisms so it reads as a real bolt, not a plain rod.  `head`/`nut` name the end each
     sits on: "base" = the (x,y,z) end, "far" = the (base+length) end, or None (omit — e.g. a nut-less anchor
     or self-drilling screw).  Hex circumradius ≈ 1.65·radius, thickness ≈ 1.35·radius (real hex proportions).
-    The head/nut protrude just proud of the shank ends (against the clamped faces)."""
+    The head/nut protrude just proud of the shank ends (against the clamped faces).
+
+    `spec` = a FASTENERS part number: the fastener is drawn at TRUE size instead.  (x,y,z) + `length` then mark
+    the clamped faces — the head bears on the `head` end's face, the joint is `grip` thick (default `length`)
+    and the nut bears on its far face.  `washers` = (under the head, under the nut) of `washer_spec`, plus one
+    `lock_spec` (split lock) next to the nut; the head and nut stand off by the washer stack.  The shank is the
+    catalog length L from under the head, so its tail shows where it really ends (past a nut, or into a tapped
+    plate / rivet nut / weld nut when `nut` is None)."""
+    if spec is not None:
+        return _ruby_bolt_spec(name, x, y, z, length, axis, color, head, nut, mute,
+                               spec, grip, nut_spec, washer_spec, washers, lock_spec)
     hex_r, hex_h = radius * 1.65, radius * 1.35
     ai = {"x": 0, "y": 1, "z": 2}[axis]
     out = [ruby_cylinder(name, x, y, z, radius, length, color=color, axis=axis, mute=mute)]
@@ -473,6 +500,68 @@ def ruby_bolt(name, x, y, z, length, radius=6.0, axis="z", color=None, head="bas
         b[ai] += length if end == "far" else -hex_h            # protrude outward past that shank end
         out.append(ruby_cylinder(f"{name} {kind}", b[0], b[1], b[2], hex_r, hex_h,
                                  color=color, axis=axis, n=6, mute=mute))
+    return "\n".join(out)
+
+
+# The house M12 wall-bolt nut side (plain nut + split lock over a flat washer) and its flat washer — every M12
+# wall-sandwich and CJ bolt runs it (nut-m12-plain + washer-m12-split + washer-m12-flat).
+M12_NUT_KIT = dict(nut_spec="90591A181", washer_spec="91166A290", lock_spec="91202A246")
+
+
+def _ruby_bolt_spec(name, x, y, z, length, axis, color, head, nut, mute, spec, grip, nut_spec, washer_spec,
+                    washers, lock_spec):
+    """ruby_bolt at catalog size — see ruby_bolt(spec=…)."""
+    B = FASTENERS[spec]
+    ai = {"x": 0, "y": 1, "z": 2}[axis]
+    p0 = (x, y, z)
+    g = length if grip is None else grip
+    sgn = -1 if head == "far" else 1                          # +1: the bolt points +axis (head on the base face)
+    face = p0[ai] + (length if head == "far" else 0)          # the head-side clamped face
+    out = []
+
+    def at(c):
+        return tuple(c if k == ai else p0[k] for k in range(3))
+
+    def slab(nm, c0, t, r, n=24):                              # a disk/prism of thickness t from c0 outward along −sgn
+        lo = c0 - t if sgn > 0 else c0
+        return ruby_cylinder(nm, *at(lo), r, t, color=color, axis=axis, n=n, mute=mute)
+
+    def slab_in(nm, c0, t, r, n=24):                           # thickness t from c0 inward along +sgn
+        lo = c0 if sgn > 0 else c0 - t
+        return ruby_cylinder(nm, *at(lo), r, t, color=color, axis=axis, n=n, mute=mute)
+
+    n_h, n_n = washers
+    c = face
+    if washer_spec:
+        W = FASTENERS[washer_spec]
+        for k in range(n_h):
+            out.append(slab(f"{name} washer {k + 1}", c, fastener_t(washer_spec), W["od"] / 2))
+            c -= sgn * fastener_t(washer_spec)
+    bearing = c                                               # under the head
+    if head:
+        if B["kind"] == "flat":
+            out.append(slab_in(f"{name} head", bearing, B["head_h"], B["head_d"] / 2))
+        elif B["kind"] == "pan":
+            out.append(slab(f"{name} head", bearing, B["head_h"], B["head_d"] / 2))
+        else:
+            hb = bearing
+            if B["kind"] == "flange_hex":
+                ft = 0.25 * B["head_h"]
+                out.append(slab(f"{name} head flange", hb, ft, B["flange_d"] / 2))
+                hb -= sgn * ft
+            hh = B["head_h"] - (bearing - hb) * sgn
+            out.append(slab(f"{name} head", hb, hh, B["head_af"] / math.sqrt(3), n=6))
+    lo = bearing if sgn > 0 else bearing - B["L"]
+    out.insert(0, ruby_cylinder(name, *at(lo), B["d"] / 2, B["L"], color=color, axis=axis, mute=mute))
+    if nut:
+        c = face + sgn * g
+        stack = [washer_spec] * n_n + ([lock_spec] if lock_spec else [])
+        for k, w in enumerate(stack):
+            out.append(slab_in(f"{name} nut washer {k + 1}", c, fastener_t(w), FASTENERS[w]["od"] / 2))
+            c += sgn * fastener_t(w)
+        if nut_spec:
+            N = FASTENERS[nut_spec]
+            out.append(slab_in(f"{name} nut", c, N["h"], N["af"] / math.sqrt(3), n=6))
     return "\n".join(out)
 def ruby_tri(name, p1, p2, p3, thick, color=None, alpha=None, mute=None):
     """Triangular plate: a face through p1,p2,p3 pushpulled by `thick` along its
@@ -956,7 +1045,8 @@ def ruby_tee(name, node, run_dir, branch_dir, r, color=None, alpha=None, n=16, m
 # (the path to src/generators is added above); the rest are model-material-only.
 from tbs_constants import (C_STEEL, C_FILM, C_ALUM, C_PLASTIC, C_PUMP,   # noqa: E402
                            C_BATT, C_GASKT, C_EVAP, C_FAN,
-                           C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING)
+                           C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING,
+                           FASTENERS, fastener_t)
 C_PINHOLE = "#CC6600"   # pinhole aperture + optical cone
 C_RAIL = "#606068"      # HGR20 linear rail
 C_CARR = "#C04010"      # HGH20CA carriage block

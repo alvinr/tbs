@@ -174,6 +174,9 @@ def _is_ply(n):
     return re.search(r"\bply", n) is not None
 
 
+_HARDWARE_WORD = re.compile(r"\b(bolt|screw|nut|washer)s?\b")
+
+
 def classify(name):
     n = name.lower()
     # SOLID obstacles a pipe must NOT pass through
@@ -185,6 +188,9 @@ def classify(name):
     # its DESTINATION name mentions a panel/ply/wall (e.g. '... -> panel GFCI', '... -> pinhole wall').
     # This must come BEFORE the solid-skip keywords below, or those swallow the conductor (the bug that
     # let the orange AC line cross the green PV feed unflagged).
+    if (" ->" in name or " →" in name) and _HARDWARE_WORD.search(n) \
+            and not n.startswith(("circuit ", "cct ")) and "awg" not in n:
+        return ("other", None)                # a fastener named for what it joins ('plate → spacer'), not a routed run
     if " ->" in name or " →" in name or "awg" in n or "pigtail" in n or n.startswith(("circuit ", "cct ")):
         return ("pipe", None)                 # routed conductor (a 'Cct X ...' bus/branch/feed is a conductor whatever it names) — incl. arrow-less ones (battery AWG cables, fuse pigtails, 'Circuit X ...' runs)
     # A Cct-* POWER cable often NAMES its destination ("... -> pump wireway") — it is a cable, not the
@@ -781,6 +787,8 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Stay bolt M16", None, "PROJECT",
+     "M16×90 (22TL84) on the 55.4mm stay grip (two 1/2in plates + the 30mm corrugation): ~10mm (5 threads) past the nut by design — the next stock length, M16×80, falls 0.2mm short of the nut"),
     ("Cheek Wing Bolt", "Cheek Wing Nyloc", "EDGE",
      "the bolt threads through its own nyloc nut — the nut is not a member plate"),
     ("Cheek Through-Bolt", "Crush Tube", "EDGE",
@@ -849,6 +857,9 @@ _SANCTIONED_BOLT = [
      "HDPE door-skin blind rivet on the exterior face (x=-6, ahead of the beam at x0) — the skin is excluded from the structural solid set so it reads floating; a rivet, not a grip bolt"),
     ("IBC Wall Through-Bolt M12", None, "PROJECT",
      "projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design"),
+    ("FP far-left bolt M12", None, "PROJECT",
+     "M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; "
+     "the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design"),
     ("Thumb screw", None, "PROJECT", "muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design"),
     ("Rail fixing bolt", None, "PROJECT", "rail-fixing bolt — the projecting stem is thread length, by design"),
 ]

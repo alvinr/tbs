@@ -45,7 +45,7 @@ from tbs_title_block import title_block
 from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v, dim_arrows,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry,
                          draw_cl_h, fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_stock, fmt_tube)
-from tbs_constants import (XSLIDE_CARR_H, XSLIDE_X_NOTCH_D, FP_HANGER_BOLT_X, FP_CLEVIS_BOLT_H,
+from tbs_constants import (XSLIDE_CARR_H, XSLIDE_X_NOTCH_D, XSLIDE_X_STOCK_IN, FP_HANGER_BOLT_X, FP_CLEVIS_BOLT_H,
                            FP_J1_COL_X, FP_LIFT_L_W, FP_LIFT_L_UP, LEFT_CUT_YD, FP_BR_CLEAT_UP_H, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
                            FP_ZLOCK_OFFSET, FP_LOCK_LEVER_HUB_D, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_J1_SPACER_W, FP_F_MAX)
 
@@ -1075,7 +1075,7 @@ def view_a(ax):
 
     # ── leaders ──
     leader(ax, 60, 270, -30, 370, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 190 + 2, 253, 232, 262, f"4-wheel acetal skate — {fmt_dia(SKATE_ROLLER_OD)} LOAD rollers on\nthe bottom flange + {fmt_dia(SKATE_KEEPER_OD)} KEEPER rollers under\nthe top flange (captive) + 2 GUIDE rollers\nbetween them (dashed boxes, F3 Detail G)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, 190 + 2, 253, 232, 262, f"4-wheel acetal skate — Ø{fmt_stock(SKATE_ROLLER_OD)} LOAD rollers on\nthe bottom flange + Ø{fmt_stock(SKATE_KEEPER_OD)} KEEPER rollers under\nthe top flange (captive) + 2 GUIDE rollers\nbetween them (dashed boxes, F3 Detail G)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 210, 210, 232, 210, "wide carriage plate (red) — hangs from the skate axles", ha="left", fs=5.8, color=C_CAR, font=FONT, bbox=LBL_BG)
     leader(ax, _hy1 + 6, _bb + 23, 210, 420, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along the rail:\nbase on a 304 seat angle, M4 spindle lengthened to the top flange,\nhandle toward the pinhole (end view: Section A-A)",
            ha="left", fs=5.4, color=C_CLAMP, font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
@@ -1257,9 +1257,9 @@ def section_aa(ax, top=False):
     if not top:
         leader(ax, 2, 70, -35, 85, "WEB (outboard,\nsplice face)", ha="left", fs=5.0, color=OUT, font=FONT)
     if not top:
-        leader(ax, 11, 6, -35, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on\n{fmt_dia(SKATE_AXLE_OD)} axle — wide face,\n{fmt_mm(SKATE_WEB_CLR)} to web, {fmt_mm(SKATE_LIP_CLR)} to lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 11, 6, -35, -28, f"Ø{fmt_stock(SKATE_ROLLER_OD)} LOAD roller on\n{fmt_dia(SKATE_AXLE_OD)} axle — wide face,\n{fmt_mm(SKATE_WEB_CLR)} to web, {fmt_mm(SKATE_LIP_CLR)} to lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = uplift\nbackstop (the top guide\nmeets the flange first)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller Ø{fmt_stock(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = uplift\nbackstop (the top guide\nmeets the flange first)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, lx0 + FP_LIP_BAR / 2, T + FP_LIP_BAR - 1, 80, 5, f"LIPS — {fmt_in(FP_LIP_BAR)} sq 6061 bar at each\nflange toe (F2 Detail L); the guides\nrun between them and the web", ha="left", fs=5.0, color=C_TILT, font=FONT, lbl_bg=True)
         leader(ax, gxc, gz_b + FP_GUIDE_W / 2, -35, -45, f"GUIDE ROLLERS 6001-2RS ×2 (dashed: at the skate centre,\nbetween the roller pairs) — bottom on the web, top on the\ntop lip: they carry the roll couple (F3 Detail G)", ha="left", fs=5.0, color=C_GUIDE, font=FONT, bbox=LBL_BG, relpos=(0.6, 1))
@@ -1508,7 +1508,7 @@ def sheet_e5():
         f"≈{_GUIDE['F']:.0f} N each (Johnson line contact on 6061: top lip {_GUIDE['p_lip']:.0f}, web {_GUIDE['p_web']:.0f} MPa vs ≈{_P_YIELD:.0f} onset of yield); "
         "the acetal rollers carry only the weight. Tightest link in the stack: "
         "the 304 cross-slide bar in bending — MOUNT DEEP "
-        f"(the {fmt_mm(XSLIDE_BAR_W)} dimension ⟂ to the load, SF≈{_XBAR_SF[0]:.1f}, {_XBAR_SF[1]:.1f} at 2×; NOT flat — Sheet E10 load case); keep the stack compact.",
+        f"(the {fmt_stock(XSLIDE_BAR_W)} dimension ⟂ to the load, SF≈{_XBAR_SF[0]:.1f}, {_XBAR_SF[1]:.1f} at 2×; NOT flat — Sheet E10 load case); keep the stack compact.",
     ], 2, 99, 3.6, fs=5.4, title_fs=6.6, color=DIM, width=68, wrap=115, font=FONT)
 
     ax_tb = fig.add_axes([0.03, 0.008, 0.94, 0.06])
@@ -1643,8 +1643,8 @@ def transport_elev(ax):
     ax.text(1000, -20, "REMOVABLE lifts OUT (↑) for transport; the panel then folds about\nthe vertical pivot (a plan-view motion — see Sheet E1)",
             fontsize=5.8, color=C_T3, ha="center", va="top", **FONT)
     # ── dimensions (Yd) ──
-    draw_dim_h(ax, FP_SADDLE_RAIL_END, LEFT_CUT_YD, -70, f"REMOVABLE = {LEFT_CUT_YD - FP_SADDLE_RAIL_END}mm (lifts out)", fs=6, color=DIM, above=False, font=FONT)
-    draw_dim_h(ax, LEFT_CUT_YD, LEFT_CUT_YD + stub_l, -130, f"STUB = {stub_l}mm\n(parks corner)", fs=6, color=DIM, above=False, font=FONT)
+    draw_dim_h(ax, FP_SADDLE_RAIL_END, LEFT_CUT_YD, -70, f"REMOVABLE = {fmt_mm(LEFT_CUT_YD - FP_SADDLE_RAIL_END)} (lifts out)", fs=6, color=DIM, above=False, font=FONT)
+    draw_dim_h(ax, LEFT_CUT_YD, LEFT_CUT_YD + stub_l, -130, f"STUB = {fmt_mm(stub_l)}\n(parks corner)", fs=6, color=DIM, above=False, font=FONT)
     # ── leaders (spread above / below the rail to keep the crowded cut region legible) ──
     leader(ax, -20, rz0 + 6, -10, -50, "pinhole-wall SADDLE — seat + gusset + EXTERIOR plate + 4× M12\n(hex heads OUTSIDE, nuts inside)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
@@ -1652,7 +1652,7 @@ def transport_elev(ax):
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, yl + 11, rz0 + 10 * zs, 150, 150, "NEAR END — 2× Ø8 dowels in the saddle seat LOCATE the section; an M6 THUMB SCREW from this side\nthrough a triangular SIDE GUSSET welded to the seat + upstand, into the tapped web (F9 View D)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, PIVOT_YD, 30, PIVOT_YD - 150, -50, f"swing PIVOT POST (Ø{PIVOT_POST_OD} CHS), beside\nthe rail — it carries no rail load",
+    leader(ax, PIVOT_YD, 30, PIVOT_YD - 150, -50, f"swing PIVOT POST (Ø{fmt_stock(PIVOT_POST_OD)} CHS), beside\nthe rail — it carries no rail load",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, C_WID + 20, rz0 + 6, C_WID * 0.60, -50, "far-wall FLANGE BRACKET — flange + gusseted SEAT (stub on it,\n2× M8 down) + EXTERIOR plate + 4× M12 (hex heads INSIDE)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
@@ -1900,7 +1900,7 @@ def _corner_inside(ax, tag):
     draw_dim_h(ax, fcx, jx_, jz_ - sz * 30, f"{FP_UJ_INSET}mm", fs=4.6, font=FONT, above=sz < 0)
     pz_near = fz - sz * FP_XBAR_GAP
     draw_dim_v(ax, fcx + 300, min(fz, pz_near), max(fz, pz_near), f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
-    draw_dim_v(ax, fcx + 360, p[3], p[3] + p[6], f"{XSLIDE_BAR_W}mm", fs=5.0, font=FONT, lbl_bg=True)
+    draw_dim_v(ax, fcx + 360, p[3], p[3] + p[6], fmt_stock(XSLIDE_BAR_W), fs=5.0, font=FONT, lbl_bg=True)
     if is_bot:
         draw_dim_v(ax, fcx + 200, 140, fz, f"{fmt_mm(fz - 140)}", fs=5.0, font=FONT, lbl_bg=True)
     for fb in sp["frame_bolts"]:                         # J5: 4× M6, corner plate → both frame members
@@ -2059,7 +2059,7 @@ def sheet_e7():
         "plate shared with the walkway (2× M8 flat-head down into the seat, F11), TR on a wall-seat saddle (F9). It never "
         "comes apart; the panel swings away from this side.",
         "2. LEFT rail (BL/TL) is a TRANSPORT DROP-IN: the hinge panel swings about the pivot post (Yd "
-        f"{fmt_num(PIVOT_YD)}) and sweeps the X{RAIL_X_L} rail line, so the near ~{LEFT_CUT_YD - FP_SADDLE_RAIL_END}mm of BOTH left rails (top + "
+        f"{fmt_num(PIVOT_YD)}) and sweeps the X{RAIL_X_L} rail line, so the near ~{fmt_mm(LEFT_CUT_YD - FP_SADDLE_RAIL_END)} of BOTH left rails (top + "
         "bottom) LIFTS OUT. The fixed STUB parks the corner: its end sits on a gusseted seat welded to the far-wall flange, 2× M8 flat-head down (F10).",
         "3. TOOL-FREE LIFT-OUT (both left rails). NEAR END: the removable drops onto 2× Ø8 dowels in the saddle seat and an M6 "
         "thumb screw from the cargo-door side, through a triangular side gusset welded to the seat + upstand, ties it (F9 View D). FAR "
@@ -2127,7 +2127,7 @@ def sheet_e8():
     axA.add_patch(Rectangle((85, C_WID), 335, WALL_T, fc="#EAEAEE", ec=OUT, lw=1.0, zorder=2))
     axA.text(415, C_WID + WALL_T / 2, "FAR WALL", fontsize=6, ha="right", va="center", color=DIM, **FONT, zorder=7)
     axA.add_patch(Circle((PIVOT_X, PIVOT_YD), PIVOT_POST_OD / 2, fc=C_POST, ec=OUT, lw=1.2, zorder=3))
-    axA.text(PIVOT_X, PIVOT_YD, f"{fmt_dia(PIVOT_POST_OD)}\nPIVOT\nPOST", fontsize=5, ha="center", va="center", color=OUT, **FONT, zorder=6)
+    axA.text(PIVOT_X, PIVOT_YD, f"Ø{fmt_in(PIVOT_POST_OD)}\nPIVOT\nPOST", fontsize=5, ha="center", va="center", color=OUT, **FONT, zorder=6)
     axA.add_patch(Rectangle((cx - FP_RAIL_FLANGE / 2, y_brk), FP_RAIL_FLANGE, yf - y_brk, fc=STRUCT2, ec=OUT, lw=1.2, zorder=3))   # 6061 Al film rail — aluminum tint
     axA.text(cx, y_brk + 18, "FILM\nRAIL", fontsize=5, ha="center", va="center", color=OUT, **FONT, zorder=6)
     axA.add_patch(Rectangle((fx0, yf), fx1 - fx0, fl_t, fc=C_PL, ec=OUT, lw=1.2, zorder=4))                  # flange (interior)
@@ -2143,7 +2143,7 @@ def sheet_e8():
         axA.add_patch(Rectangle((bx - 5.5, C_WID - fl_t - 5.5), 11, 5.5, fc=C_BOLT, ec=OUT, lw=0.5, zorder=6))               # HEX HEAD — INSIDE
     lx = fx1 + 4
     leader(axA, bxs[1], yf - 5.5, lx, yf - 20, "M12 HEX HEADS inside (container)", ha="left", fs=5.0, color=OUT, font=FONT)
-    leader(axA, bxs[0] - WALL_SLEEVE_OD / 2, C_WID + WALL_T / 2, PIVOT_X - 25, C_WID + WALL_T / 2, f"M12×75 · CRUSH SLEEVE\nØ{WALL_SLEEVE_OD}/Ø{WALL_SLEEVE_ID}, cut to depth", ha="center", fs=5.0, color=OUT, font=FONT)
+    leader(axA, bxs[0] - WALL_SLEEVE_OD / 2, C_WID + WALL_T / 2, PIVOT_X - 25, C_WID + WALL_T / 2, f"M12×75 · CRUSH SLEEVE\nØ{fmt_in(WALL_SLEEVE_OD)}/Ø{fmt_num(WALL_SLEEVE_ID)}mm, cut to depth", ha="center", fs=5.0, color=OUT, font=FONT)
     draw_dim_h(axA, fx0, fx1, C_WID + WALL_T + ext_t + 8, fmt_mm(fx1 - fx0), fs=5.5, font=FONT, above=False)
     draw_dim_h(axA, bxs[0], bxs[1], y_brk + 32, f"{fmt_mm(bxs[1] - bxs[0])} gauge", fs=5, font=FONT)
     for bx in bxs:
@@ -2238,7 +2238,7 @@ def sheet_e8():
     leader(axC, cx + FP_RAIL_FLANGE / 2 + 6, jt, fx1 + 4, rz1 - 4, "TL + TR:\nCOPED\nto here", ha="left", fs=4.6, color=ANNO, font=FONT)
     # Ø89 pivot post (ghost, to the −X side)
     axC.add_patch(Circle((PIVOT_X, (rz0 + rz1) / 2), PIVOT_POST_OD / 2, fc=C_POST, ec=OUT, lw=0.8, ls=(0, (3, 2)), zorder=2))
-    axC.text(PIVOT_X, (rz0 + rz1) / 2, f"{fmt_dia(PIVOT_POST_OD)}\nPOST", fontsize=4.6, ha="center", va="center", color=OUT, **FONT, zorder=3)
+    axC.text(PIVOT_X, (rz0 + rz1) / 2, f"Ø{fmt_in(PIVOT_POST_OD)}\nPOST", fontsize=4.6, ha="center", va="center", color=OUT, **FONT, zorder=3)
     for bxc in bxs:                                               # 4 M12 bolts (into page), washer ghosted
         for bzc in (jt - FP_JOINT_BOLT_EDGE - FP_FAR_BOLT_DZ, jt - FP_JOINT_BOLT_EDGE):
             axC.add_patch(Circle((bxc, bzc), M12_WASHER_OD / 2, fc="none", ec=C_BOLT, lw=0.6, ls=(0, (2, 1.5)), zorder=4))
@@ -2258,9 +2258,9 @@ def sheet_e8():
     axN = fig.add_axes([0.05, 0.06, 0.90, 0.24]); axN.set_xlim(0, 100); axN.set_ylim(0, 100); axN.axis("off")
     draw_notes(axN, [
         "FAR-LEFT (REAR) FILM-RAIL BRACKET → FAR WALL (TL top + BL bottom, identical):",
-        f"JOINT:  the ~{fmt_mm(yf - LEFT_CUT_YD)} stub sits on a gusseted SEAT ({FP_STUB_SEAT_L}mm long) welded to a {fl_t}mm flange plate, 2× M8×12 flat-head down through its bottom flange into the tapped seat, its END butting the flange. "
+        f"JOINT:  the ~{fmt_mm(yf - LEFT_CUT_YD)} stub sits on a gusseted SEAT ({FP_STUB_SEAT_L}mm long) welded to a {fmt_in(fl_t)} flange plate, 2× M8×12 flat-head down through its bottom flange into the tapped seat, its END butting the flange. "
         f"It is a cantilever off the far wall: the {fmt_dia(round(PIVOT_POST_OD))} pivot post stands beside it and carries no rail load.",
-        f"WALL:  the flange + an {ext_t}mm EXTERIOR plate sandwich the corrugated wall, 4× M12×75 (91280A734), each with a steel crush sleeve in the hollow. Hex heads INSIDE, nut + split washer outside. The bolts stand clear of the "
+        f"WALL:  the flange + a {fmt_stock(ext_t)} EXTERIOR plate sandwich the corrugated wall, 4× M12×75 (91280A734), each with a steel crush sleeve in the hollow. Hex heads INSIDE, nut + split washer outside. The bolts stand clear of the "
         f"{fmt_dia(round(PIVOT_POST_OD))} post on one side and the rack-back stop block on the other.",
         f"CONTAINER TOP SIDE RAIL (TL):  flange, bolts and the coped rail end stop {fmt_mm(FP_JOINT_RAIL_CLR)} under the ASSUMED rail underside (Z{fmt_num(TOP_RAIL_Z0)}); the cope starts {fmt_mm(FP_COPE_RAIL_CLR)} short of its assumed face (Yd {fmt_num(TOP_RAIL_YD0)}). "
         f"MEASURE the rail first: an underside down to Z{fmt_num(FP_TOP_RAIL_Z_MIN)} still leaves {fmt_mm(FP_JOINT_RAIL_MIN)}. The cope can't start further in — the top flange backs the far keeper roller at FP_Y.",
@@ -2618,7 +2618,7 @@ def sheet_f2():
     axS.add_patch(Rectangle((0, s2), sL, uT, fc="white", ec=OUT, lw=1.0, hatch="....", zorder=3))
     axS.add_patch(Rectangle((0, s2 + uT), sL, sT, fc="white", ec=OUT, lw=1.1, zorder=3))
     draw_dim_v(axS, sL, s2, s2 + uT, fmt_mm(uT), fs=4.0, font=FONT, right=True)
-    draw_dim_v(axS, sL + 9, s2 + uT, s2 + uT + sT, fmt_mm(sT), fs=4.0, font=FONT, right=True)
+    draw_dim_v(axS, sL + 9, s2 + uT, s2 + uT + sT, fmt_in(sT), fs=4.0, font=FONT, right=True)
     axS.text(0, s2 - 15, f"S2 plan: UHMW (dotted) faces the pinhole; 2× M4 tapped {FP_RACK_STOP_SCREW_DEPTH}mm deep", fontsize=4.0, color=OUT, va="top", **FONT)
     axS.set_title("DETAIL S — RACK-BACK STOP ×4", fontsize=6.0, fontweight="bold", color=OUT, loc="left", **FONT)
     # ── DETAIL L — RAIL LIPS (fab, all 4 rails): ¼in square 6061 bar at the toe of the bottom flange (M3 up from below) and
@@ -2676,7 +2676,7 @@ def sheet_f2():
         f"{FP_RAIL_WALL_T / 25.4:.2f}in ({fmt_mm(FP_RAIL_WALL_T)}) legs, {FP_RAIL_WEB_T / 25.4:.2f}in ({fmt_mm(FP_RAIL_WEB_T)}) base. Grainger 795M51, 8 ft ({FP_RAIL_STOCK_LEN}mm) sticks.",
         f"2. Cut lengths are wall-to-wall less the end hardware: BR less 2× combined corner plate {fmt_in(WALKWAY_WIDE_BRACKET_T)} "
         f"(no end flange). Every rail END screwed to a seat (BR, TR both ends) takes 2× M8 flat-head "
-        f"DOWN through the bottom flange into the tapped seat (F9 / F11); TR less 2× saddle back-plate + upstand, {FP_SADDLE_RAIL_END}mm (Sheet F9); the left rail is "
+        f"DOWN through the bottom flange into the tapped seat (F9 / F11); TR less 2× saddle back-plate + upstand, {fmt_mm(FP_SADDLE_RAIL_END)} (Sheet F9); the left rail is "
         f"cut at Yd {LEFT_CUT_YD} into a REMOVABLE (near saddle → cut) and a fixed STUB (cut → far flange, 2× M8 down into its seat, Sheet F10); the REMOVABLE drops "
         "onto 2× Ø8 dowels at its near end and its cut end rests on the L bracket; its thumb screws thread into an M6 tap in the web (near, Detail N) and in the bottom flange (far, Detail F).",
         "3. The left skate parks on the STUB and rolls across the cut when focusing closer — the L bracket (F10) carries the removable's end "
@@ -2882,7 +2882,7 @@ def sheet_f3():
     z_reach = zt1 + FP_GUIDE_SHIM_T + FP_GUIDE_W + 4                                 # above the top guide
     draw_dim_h(axG, 0, reach, z_reach, f"{fmt_mm(reach)} to the pin", fs=4.6, font=FONT)
     axG.plot([0, 0], [zt1, z_reach], **WIT)
-    draw_dim_h(axG, 0, sT, zb0 - 6, fmt_mm(sT), fs=4.4, font=FONT, above=False)
+    draw_dim_h(axG, 0, sT, zb0 - 6, fmt_in(sT), fs=4.4, font=FONT, above=False)
     draw_dim_v(axG, xe + 4, zb0, zb0 + aT, fmt_mm(aT), fs=4.4, font=FONT, right=True)
     draw_dim_v(axG, xe + 4, zb0 + aT, zt1 - aT, fmt_mm(H_ - 2 * aT), fs=4.4, font=FONT, right=True)
     draw_dim_v(axG, sT + 3, FP_GUIDE_SCREW_Z[0], FP_GUIDE_SCREW_Z[1], fmt_mm(FP_GUIDE_SCREW_Z[1] - FP_GUIDE_SCREW_Z[0]), fs=4.2, font=FONT, right=True)
@@ -3041,7 +3041,7 @@ def sheet_f4():
         f"X bar plain. J1 spacer {len(FP_J1_SCREW_Z)}× M8 tapped from the back (plate side, Sheet F3) + 3× M6 tapped through the bar holes at assembly.",
         f"1. 304 SS flat bar {fmt_in(XSLIDE_BAR_T)} × {fmt_in(XSLIDE_BAR_W)} ({fmt_mm(XSLIDE_BAR_T)} × {fmt_mm(XSLIDE_BAR_W)}): 4× {XSLIDE_Z_BAR_LEN}mm Z (tilt) + 4× {XSLIDE_X_BAR_LEN}mm X "
         f"(swing). ≈{4 * (XSLIDE_Z_BAR_LEN + XSLIDE_X_BAR_LEN) / 1000:.2f}m cut → 2× 8 ft lengths (Metal Supermarkets $134.73/8ft).",
-        f"2. MOUNT DEEP — the {fmt_mm(XSLIDE_BAR_W)} bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{_XBAR_SF[0]:.1f} deep at W/2 vs "
+        f"2. MOUNT DEEP — the {fmt_stock(XSLIDE_BAR_W)} bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{_XBAR_SF[0]:.1f} deep at W/2 vs "
         f"≈{_XBAR_SF[2]:.1f} flat, which fails even statically).",
         "3. LINERS: the X carriage slot holds 2 UHMW pads (View D, one each bar face) + the brass GIB on the film-side edge "
         "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). Cut the pads from 1/8in UHMW "
@@ -3170,7 +3170,7 @@ def sheet_f5():
         draw_dim_v(ax, XL - 3, gy0, gy0 + lw_, fmt_mm(lw_), fs=4.8, font=FONT)
         draw_dim_v(ax, XL - 16, 0, zd, fmt_mm(zd), fs=5.6, font=FONT)
         draw_dim_v(ax, zw + 10, 0, gy0, fmt_mm(gy0), fs=5.2, font=FONT)
-        draw_dim_v(ax, zw + 10, gy0, gy0 + bw, fmt_mm(bw), fs=5.2, font=FONT)
+        draw_dim_v(ax, zw + 10, gy0, gy0 + bw, fmt_in(bw), fs=5.2, font=FONT)
         m6_thru(ax, zlock_y, zslot, zw, horiz=True)
         draw_dim_v(ax, XL - 28, 0, zlock_y, fmt_mm(zlock_y), fs=5.0, font=FONT)
         ax.plot([XL - 28, zw], [zlock_y] * 2, **WIT)
@@ -3199,7 +3199,7 @@ def sheet_f5():
 
     film_wall = sz0
     notes = [
-        f"X (SWING) CARRIAGE — 4 OFF · Z (TILT) CARRIAGE — 4 OFF · 304 SS (machined from bar) · UHMW pads {fmt_mm(XSLIDE_UHMW_T)} + brass gib per F4:",
+        f"X (SWING) CARRIAGE — 4 OFF · Z (TILT) CARRIAGE — 4 OFF · 304 SS, the bar's DELIVERED section (no squaring) — X: {XSLIDE_X_STOCK_IN[0]} × {XSLIDE_X_STOCK_IN[1]}in square bar, Z: ¾ × 2½in flat bar; saw to length + face the cut ends only · UHMW pads {fmt_mm(XSLIDE_UHMW_T)} + brass gib per F4:",
         f"1. X carriage: {fmt_num(L)} × {fmt_num(D)} × {fmt_mm(H)} block with a {fmt_num(FP_HANGER_W)} × {fmt_mm(D - nf)} deep NOTCH across its back face, full height. "
         f"The hanger plate (F6, {fmt_in(FP_HANGER_T)}) seats in the notch, {fmt_mm(D - nf - FP_HANGER_T)} under the cheeks; the cheeks bear on its edges so a side load at the rod end cannot "
         f"rotate it, and 2× M5 flat-head screws at ±{fmt_mm(FP_HANGER_BOLT_X)} on the centreline clamp it to the notch floor (taps drawn hidden — their axis lies in Views A/B).",
@@ -3213,7 +3213,7 @@ def sheet_f5():
         f"No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress {_XBAR_SF[3]:.0f} MPa at the full-length lever (safety factor {_XBAR_SF[4]:.1f}, {_XBAR_SF[5]:.1f} at 2× dynamic).",
         f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
         f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Set the pose, then lock; the gibs only drag.",
-        "6. Break all edges 0.5mm. General tolerance ±0.2mm; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
+        "6. Break all edges 0.5mm. General tolerance ±0.2mm on machined features; the outside faces are the bar as rolled (304 bar tolerance), not toleranced here; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
     _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 weld",
                [([0.02, 0.40, 0.30, 0.52], (-30, L + 80), (-56, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),
@@ -3506,12 +3506,12 @@ def sheet_f9():
     axB.add_patch(Rectangle((pt, seat0 + st), pt, ush, fc="white", ec=OUT, lw=1.2, zorder=4))         # upstand on the seat, at the plate face
     axB.add_patch(Polygon([(pt, seat0), (pt, seat0 - gh), (pt + proj, seat0)], closed=True, fc="white", ec=OUT, lw=1.1, zorder=3))
     draw_dim_h(axB, pt, pt + proj, seat0 - gh - 16, f"{proj}mm", fs=5.4, font=FONT, above=False)
-    draw_dim_h(axB, 0, pt, bph + 8, f"{pt}mm", fs=5.0, font=FONT)
+    draw_dim_h(axB, 0, pt, bph + 8, fmt_in(pt), fs=5.0, font=FONT)
     draw_dim_v(axB, pt + proj + 12, seat0 - gh, seat0, f"gusset {gh}mm", fs=5.0, font=FONT, right=True)
-    draw_dim_v(axB, pt + proj + 12, seat0, seat0 + st, f"{st}mm", fs=5.0, font=FONT, right=True)
+    draw_dim_v(axB, pt + proj + 12, seat0, seat0 + st, fmt_in(st), fs=5.0, font=FONT, right=True)
     draw_dim_v(axB, -14, seat0 + st, seat0 + st + ush, f"upstand {ush}mm", fs=5.0, font=FONT)
     draw_dim_v(axB, -30, 0, bph, fmt_mm(bph), fs=5.6, font=FONT)
-    leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {pt}mm, on the\nseat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {fmt_in(pt)}, on the\nseat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axB, pt * 1.5, seat0 + st + ush * 0.7, 40, bph - 10, "the rail END butts the upstand", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     for y in FP_BR_SEAT_SCREW_YD:                          # 2× M8 tapped THRU the seat, Yd from the upstand face (rail end)
         for dx in (-3.4, 3.4):
@@ -3535,7 +3535,7 @@ def sheet_f9():
     for x in hx:
         for z in ehz:
             axC.plot([x, x], [z, -14], **WIT); axC.plot([x, -12], [z, z], **WIT)
-    axC.text(-40, exh + 22, f"C — EXTERIOR PLATE  ({pt}mm, 4× Ø13.5)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
+    axC.text(-40, exh + 22, f"C — EXTERIOR PLATE  ({fmt_in(pt)}, 4× Ø13.5)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View D — LEFT drop-in seat variant (BL/TL near), seat PLAN + side gusset: dowels + gusset instead of the M8 holes ──
     #    Yd runs RIGHT → LEFT (the near wall at the right): the plan is seen from above (cargo-door edge at the bottom) and the
@@ -3571,15 +3571,15 @@ def sheet_f9():
     axD.text(xD_r, ze + FP_LIFT_NEAR_LEG_H + 8, "side gusset, from the cargo-door side", fontsize=5.4, fontweight="bold", color=OUT, ha="right", **FONT)
     draw_dim_h(axD, 0, FP_LIFT_NEAR_PIN_YD[0], -sw / 2 - 8, f"{FP_LIFT_NEAR_PIN_YD[0]}mm", fs=4.8, font=FONT, above=False)
     draw_dim_h(axD, FP_LIFT_NEAR_PIN_YD[0], FP_LIFT_NEAR_PIN_YD[1], -sw / 2 - 8, f"{FP_LIFT_NEAR_PIN_YD[1] - FP_LIFT_NEAR_PIN_YD[0]}mm", fs=4.8, font=FONT, above=False)
-    draw_dim_v(axD, -16, lo - FP_LIFT_NEAR_LEG_T, lo, f"{FP_LIFT_NEAR_LEG_T}mm", fs=4.6, font=FONT, right=True)
+    draw_dim_v(axD, -16, lo - FP_LIFT_NEAR_LEG_T, lo, fmt_in(FP_LIFT_NEAR_LEG_T), fs=4.6, font=FONT, right=True)
     draw_dim_v(axD, -26, lo, 0, f"{fmt_mm(-lo)}", fs=4.6, font=FONT, right=True)
     draw_dim_v(axD, proj + 8, 0, 9, "9mm", fs=4.8, font=FONT)
     draw_dim_v(axD, proj + 22, -sw / 2, sw / 2, f"{sw}mm", fs=5.0, font=FONT)
-    draw_dim_h(axD, 0, pt, sw / 2 + 6, f"{pt}mm", fs=4.6, font=FONT)
+    draw_dim_h(axD, 0, pt, sw / 2 + 6, fmt_in(pt), fs=4.6, font=FONT)
     draw_dim_h(axD, 0, proj, sw / 2 + 16, f"{proj}mm", fs=5.0, font=FONT)
-    draw_dim_v(axD, proj + 8, ze - FP_CORNER_SEAT_T, ze, f"{FP_CORNER_SEAT_T}mm", fs=4.6, font=FONT)
+    draw_dim_v(axD, proj + 8, ze - FP_CORNER_SEAT_T, ze, fmt_in(FP_CORNER_SEAT_T), fs=4.6, font=FONT)
     leader(axD, FP_LIFT_NEAR_PIN_YD[1] + 3, 12, proj + 20, sw / 2 + 8, f"2× {fmt_dia(FP_LIFT_PIN_D)} H7 THRU\n(dowels {fmt_dia(FP_LIFT_PIN_D)}×{FP_LIFT_NEAR_PIN_L}, pressed)", ha="right", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axD, pt + FP_LIFT_NEAR_LEG_L * 0.6, ze + FP_LIFT_NEAR_LEG_H * 0.25, xD_l, ze + FP_LIFT_NEAR_LEG_H * 0.6, f"SIDE GUSSET — A36 plate,\n{FP_LIFT_NEAR_LEG_T}mm, triangle {FP_LIFT_NEAR_LEG_L} × {FP_LIFT_NEAR_LEG_H}mm,\ntip cut flat at the\nupstand top; at the\ncargo-door edge; inner\nface flush with the rail\nweb (plan above). Ø6.6 =\nM6 thumb screw, its edge\n≥20mm from the slope.", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axD, pt + FP_LIFT_NEAR_LEG_L * 0.6, ze + FP_LIFT_NEAR_LEG_H * 0.25, xD_l, ze + FP_LIFT_NEAR_LEG_H * 0.6, f"SIDE GUSSET — A36 plate,\n{fmt_in(FP_LIFT_NEAR_LEG_T)}, triangle {FP_LIFT_NEAR_LEG_L} × {FP_LIFT_NEAR_LEG_H}mm,\ntip cut flat at the\nupstand top; at the\ncargo-door edge; inner\nface flush with the rail\nweb (plan above). Ø6.6 =\nM6 thumb screw, its edge\n≥20mm from the slope.", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     axD.text(xD_l, sw / 2 + 30, "D — LEFT SEAT (BL/TL near), seat PLAN", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
@@ -3587,8 +3587,8 @@ def sheet_f9():
     draw_notes(ax_n, [
         "WALL-SEAT SADDLE (ICP-11) — 4 OFF (TR-near + TR-far right seats, View B holes; BL-near + TL-near left drop-in seats, View D):",
         "GENERAL TOL: linear ±1.0mm; hole position ±0.5mm; welds per AWS D1.1, 5mm fillet all round UNO.",
-        f"1. A36 MILD STEEL, cut: back-plate {fmt_num(pw)}×{fmt_num(bph)}×{pt}mm · exterior plate {fmt_num(pw)}×{fmt_num(exh)}×{pt}mm · seat {sw}×{proj}×{st}mm · "
-        f"upstand {sw}×{ush}×{pt}mm · gusset {proj}×{gh}×{pt}mm (right triangle) · LEFT seats + side gusset {FP_LIFT_NEAR_LEG_L}×{FP_LIFT_NEAR_LEG_H}×{FP_LIFT_NEAR_LEG_T}mm (triangle, tip cut flat at {fmt_mm(ush)}).",
+        f"1. A36 MILD STEEL, cut: back-plate {fmt_num(pw)}×{fmt_num(bph)}mm × {fmt_in(pt)} · exterior plate {fmt_num(pw)}×{fmt_num(exh)}mm × {fmt_in(pt)} · seat {sw}×{proj}mm × {fmt_in(st)} · "
+        f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats + side gusset {FP_LIFT_NEAR_LEG_L}×{FP_LIFT_NEAR_LEG_H}mm × {fmt_in(FP_LIFT_NEAR_LEG_T)} (triangle, tip cut flat at {fmt_mm(ush)}).",
         "2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side gusset along its bottom to the seat (outer side only — the inner face stays flush for the rail web) and up its vertical edge to the upstand. Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
         f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
@@ -3729,7 +3729,7 @@ def sheet_f10():
         ax.plot([xc + sw / 2, fl_w + 8], [seat_z] * 2, **WIT)
         leader(ax, bx[1] + 5, bz[1] + 5, fl_w - 10, fl_h + 14, "4× Ø13.5 — M12 through the far wall", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         ax.text(xc + sw / 2 + 3, seat_z - st / 2, "seat", fontsize=4.8, color=DIM, va="center", **FONT)
-        ax.text(0, -56, f"FAR FLANGE {fmt_mm(fl_t)} with seat + gusset · EXTERIOR PLATE {fmt_mm(ext_t)}: same outline + holes, no seat", fontsize=5.0, color=DIM, **FONT)
+        ax.text(0, -56, f"FAR FLANGE {fmt_in(fl_t)} with seat + gusset · EXTERIOR PLATE {fmt_in(ext_t)}: same outline + holes, no seat", fontsize=5.0, color=DIM, **FONT)
 
     def fside(ax):                                           # flange weldment, side: Yd to the left of the flange, as Sheet E8 View B
         st, sl, gh = FP_CORNER_SEAT_T, FP_STUB_SEAT_L, FP_STUB_GUSSET_H
@@ -3747,11 +3747,11 @@ def sheet_f10():
         draw_dim_h(ax, -d0, 0, seat_z + 6, fmt_mm(d0), fs=4.6, font=FONT)
         draw_dim_h(ax, -d1, -d0, seat_z + 6, fmt_mm(d1 - d0), fs=4.6, font=FONT)
         draw_dim_h(ax, -sl, 0, -14, fmt_mm(sl), fs=5.0, font=FONT, above=False)
-        draw_dim_h(ax, 0, fl_t, fl_h + 6, fmt_mm(fl_t), fs=4.8, font=FONT)
-        draw_dim_v(ax, -sl - 8, seat_z - st, seat_z, fmt_mm(st), fs=4.6, font=FONT)
+        draw_dim_h(ax, 0, fl_t, fl_h + 6, fmt_in(fl_t), fs=4.8, font=FONT)
+        draw_dim_v(ax, -sl - 8, seat_z - st, seat_z, fmt_in(st), fs=4.6, font=FONT)
         draw_dim_v(ax, fl_t + 8, 0, gh, fmt_mm(gh), fs=4.8, font=FONT, right=True)
         ax.text(-sl - 8, -34, "2× M8 tapped THRU the seat · gusset "
-                f"{fmt_mm(FP_CORNER_SEAT_PLATE_T)}", fontsize=4.8, color=DIM, **FONT)
+                f"{fmt_in(FP_CORNER_SEAT_PLATE_T)}", fontsize=4.8, color=DIM, **FONT)
 
     notes = [
         "LEFT-RAIL LIFT-OUT HARDWARE + FAR-LEFT FIXING — per left rail (BL + TL = 2 sets) · 304 / A36 as noted:",
@@ -3763,8 +3763,8 @@ def sheet_f10():
         f"3. THUMB SCREW (McMaster 96016A501): plastic knob {fmt_dia(FP_LIFT_THUMB_HEAD_D)} × {fmt_mm(FP_LIFT_THUMB_HEAD_H)}, M6 × {FP_LIFT_THUMB_L} — up through the bottom leg's Ø6.6 (View A; you can see the rail's tapped hole "
         f"line up before you start it) into an M6×1 tap in the removable's {fmt_mm(FP_RAIL_WALL_T)} bottom flange (F2 Detail F); its tip stops {fmt_mm(FP_RAIL_WALL_T - (FP_LIFT_THUMB_L - FP_LIFT_L_T))} under the roller "
         "track. It is the only far fixing. The near end uses the same screw through the seat's side gusset (F9 View D). Hand-tight — no tools.",
-        f"4. FAR FLANGE (A36, {fl_t}mm, 2 OFF) + EXTERIOR PLATE (A36, {ext_t}mm, 2 OFF): same outline + 4× M12 pattern, through-bolted across the far wall (hex heads on the flange, nuts outside). TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
-        f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}×{FP_CORNER_SEAT_T}mm) + GUSSET ({FP_STUB_SEAT_L}×{FP_STUB_GUSSET_H}×{ext_t}mm triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
+        f"4. FAR FLANGE (A36, {fmt_in(fl_t)}, 2 OFF) + EXTERIOR PLATE (A36, {fmt_in(ext_t)}, 2 OFF): same outline + 4× M12 pattern, through-bolted across the far wall (hex heads on the flange, nuts outside). TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
+        f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}mm × {fmt_in(FP_CORNER_SEAT_T)}) + GUSSET ({FP_STUB_SEAT_L}×{fmt_num(FP_STUB_GUSSET_H)}mm × {fmt_in(ext_t)} triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
         f"The stub's end is screwed down with 2× M8×12 flat-head (as every seated rail end). AWS D1.1; zinc-rich prime. L bracket: 304, break edges, no finish.",
     ]
     _fab_sheet("F10", "film-plane-f10.png", "Left-rail lift-out hardware + far-left fixing — 304 L bracket (thumb screw), far flange with stub seat, exterior plate",

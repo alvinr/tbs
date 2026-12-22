@@ -825,6 +825,21 @@ corridor_width_mm:
   aliases:
     - '(\d+)\s?mm\s+(?:plumbing\s+)?corridor'
 
+filter_wrench_gap_mm:
+  constant: FILTER_WRENCH_GAP
+  unit: mm
+  owner: plumbing-report.md
+
+filter_standoff_mm:
+  constant: FILTER_STANDOFF_T
+  unit: mm
+  owner: plumbing-report.md
+
+filter_screw_l_mm:
+  constant: FILTER_SCREW_L
+  unit: mm
+  owner: plumbing-report.md
+
 corridor_panel_w_mm:
   constant: CPANEL_W
   unit: mm

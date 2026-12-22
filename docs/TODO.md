@@ -43,16 +43,24 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Support-board P-clip screw edge distances (998686144 + the corridor patch, lands with the water / construction / overview / ibc-stack re-send): every clip screw is now ≥ SB_CLIP_SCREW_EDGE_MIN (19mm) from its board's edges and windows, checked in support_board_specs. Far-upper draw IBC-1 clip flipped (+X, 51.6mm; it shares one shim block with the fill IBC-1 clip beside it); the far-upper board stands to Z2210 so the two X1 crossing clips sit 21.5mm under its top (the crossing itself unchanged); near-lower BV-14 upper clip slid 4mm down (Z1061, 19mm under the top).
 - [x] Far-lower slit clips (P-01 → ACC-01 drop, Z500 / Z700): removed — no P-clip can get edge distance beside the 34mm slit (the screw is fixed 22.2mm off the pipe CL); the 394mm drop is held by its P-01 OUT and ACC-01 IN elbows, under the 500mm unsupported-span limit (2026-12-22).
 - [ ] Solids inside a plywood backing — first run of the new check_interference ply pass (2026-12-22, offline; re-check against the live report after the next --write, where notches/windows clear):
-  - Pinhole-wall ply: filters F1–F3 sit 6mm (sump) / 9mm (cap) into the backing face (bracket standoff too short, or the housings drawn too far back).
-  - Corridor rear panel: its bottom 20mm sits inside the back bottom frame rail (panel bottom Z51, rail top Z71); the drain-riser upper spine starts at the rear panel's back face (X5123), running through its 18mm instead of teeing off its front face (X5141).
-  - Rear-panel bracket (1×1×3/16 angle, Z410–470): its upstand runs ~3.4mm into the drain-riser lower spine and ~4.8mm into the spine cleat.
-  - Near support board: the IBC-3 draw tee socket cuff runs 4mm into its face (Z270–310).
+  - [x] Pinhole-wall ply: filters F1–F3 inside the backing face — Option A built (25mm standoff + 9mm ear, PWP_FILTER_YD derived = 147; ACC-02 lane follows; sump pickup decoupled onto PROC_TRAY_PICKUP_YD).
+  - [x] Corridor rear panel: bottom now ON the back bottom frame rail (CPANEL_Z0 = sub-plate + foot plate + 2in RHS = Z71.4; cut 2,140 → 2,120); the drain-riser upper spine starts at the panel's back face (SPINE_X0 = X5141), not through it.
+  - [x] Rear-panel brackets vs the lower spine: the spine starts just behind the brackets' upstands (X5146.8) and its two cleats (bridging to the panel) moved clear of the bracket heights (lower cleat Z350 → 295).
+  - [x] Near support board: bottom edge notched round the IBC-3 draw tee (SB_NEAR_TEE_NOTCH, X4800–4870 × Z270–325).
 - [x] Tray mass derived from the 3-panel pan: 124 kg empty / 181 kg operating (was typed 114 / 171); dry 3,629 kg, loaded 5,429 kg (09929eda8).
 - [x] Walkway + IBC plates to imperial stock (7a5a677ff): SFs unchanged, GRP ears unchanged (grate wall gap held at 10mm).
 - [x] Remaining IBC plates to imperial (be8b7fab1): hanger 3/16in, wall + end-wall backing 5/16in, BR rail + beam seats ½in (grown downward; rail datum unchanged); L-cleat 65mm. None had a spec sheet (mm-quoted estimates, cut from plate).
 - [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.
 
 **Open — sourcing follow-ups**
+- [ ] Quote the imperial re-specs at Metal Supermarkets (2026-12-22): `wall-seat-saddle-8mm` (now 5/16 × 24 × 22in A36 plate), `wall-seat-saddle-10mm` (now 3/8 × 24 × 7in A36), `ibcf-wall-backing` (5/16 × 2-1/2in × 6 ft A36 bar) — order lines in each row's dims.
+- [x] `ibcf-endwall-plate` re-quoted: Metal Supermarkets 1 × 1-1/2in × 3 ft $116.93 (2026-12-22).
+- [ ] Quote `ibcf-front-rail` (3/4 × 1-1/2in A36, 1 ft) and `ibcf-bar-packer` (1/4 × 2in A36, 2 ft) at Metal Supermarkets (est. $20–40 / $10–20).
+- [ ] Re-check `bolt-m12x100` (McMaster 91280A770, 10-pack): $18.64 is the 2026-08 price.
+- [ ] Pinhole holder sourcing: plate stock + gasket firm 2026-12-22 (`pdh-plate-stock` $105.21, `pdh-ring-stock` $100.31, `wall-frame-adapter` $71.76, `pdh-gasket` McMaster 1370N342 $9.23); still to quote the waterjet job (`pdh-waterjet`) and `wall-frame-adapter-fab` (cut + tap + weld).
+- [ ] At fit-up: measure the pinhole's inboard distance with the holder bolted up — the 24.5mm datum assumes the 3/32in gasket clamps ~15% (`PDH_GASKET_SET`); a few tenths either way is optically irrelevant but sets `PH_INBOARD`.
+- [x] Filter standoff blocks: ONE 18mm ply offcut (FILTER_STANDOFF_T = EQPANEL_T; the standoff only sets the sump-wrench gap) — filter center Yd147 → 140, wrench gap 37 → 30mm, M6 × 50 → × 45 (tip 1.8mm inside the ply back, 10.3mm in the tee-nut) (2026-12-22).
+- [ ] FM25W-KIT bracket (filter-skid-frame): no published drawing — measure the bracket span / ear height at receipt and set FILTER_BRACKET_W / FILTER_EAR_H / FILTER_STANDOFF_H (nominal 200 / 40 / 55).
 - [ ] Quote the ¼ × 4in A36 flat bar, 9 ft (door-header-plate + the 2 wall tabs; Metal Supermarkets, est. $50–90).
 - [ ] At receipt: 90031A201 wood-screw finish (zinc?), 5708N17 louvre stud nuts included?
 - [ ] At fit-up: check the drum-end foam ring where it laps the H-mullion inner flanges (local compression ~45%; the original 100° arcs lap the same way).
@@ -88,7 +96,6 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Chem-shelf HDPE spill lip: specify its fixing (18-8 screws from an existing pack, or G/flex after flame-treating).
 - [ ] M10 rivet nuts: one SKU if both walls measure in one grip range — see *When the container arrives* item 2.
 **Parked — waiting on the owner (sourcing / inspection)**
-- [ ] Source: TR disc springs (DIN 2093 C 18×9.2×0.45, h0 0.6, 1.4310, ×2); X/Z carriage stock (304 rect bar 2 × 2½in 1 ft; 304 flat ⅝ × 2½in 1 ft); rail-brake seat parts (304 angle 1½ × ¾ × ⅛in, M4 rod; M4 flat-heads firmed 2026-12-16)
 - [ ] Fab quotes: drum hub stubs (turning) + waterjet the 2 drum caps (Ø749 from the 5/16in plates) and the 2 Ø240 mount discs (from the 1/2in 10 × 10in plates) + the existing fab-estimate lines — see *Fab estimates* below
 - [ ] At receipt / fit-up: D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter-hole ≤3.55mm from tip; stay hook-jaw take-up (~1in spare at the 912mm stay); DIG 110B jet head size + spray pattern at the 24mm orifice height (stripes between jets?)
 
@@ -311,6 +318,14 @@ Every water-pipe P-clip now sits on a ply-offcut block with the pipe >= 18mm off
 ---
 
 ## 🛠 Tooling / infra
+
+- [ ] **Fastener catalog follow-ups (2026-12-22)** — every 3D ruby_bolt / ruby_flat_head now names its part (tbs_constants.FASTENERS, lint ratchet *fastener-no-spec* = 0). Open:
+  - [x] `bolt-m12x75` (91280A734): the A734 drawing is in eng-specs (M12×75, 19 × 7.5mm head, 30mm min thread); every bolt-m12x75 row and FASTENERS["91280A734"] read it (2026-12-22).
+  - [x] Wall bolts drawn short: the 3D side walls are now the 30mm corrugation (WALL_T = CONTAINER_CORRUGATION_DEPTH) and the end walls the 36mm end-wall trapezium (END_WALL_T = CONTAINER_END_CORRUGATION_DEPTH), so the M12 wall bolts read their real grip (2026-12-22).
+  - [x] M12×30 foot bolts past the 5/16in sub-plate (IBC FA2 6.9mm, walkway WF4b 11.6mm): kept M12×30 into the existing Ø14 × 15mm floor-ply relief (2026-12-22); shorter bolts would leave ~3 threads in the plate. Far-left film-plane wall bolts stay M12×75 (~10mm tail past the nut, sanctioned in the bolts check).
+  - [x] Cooler box flange M8×20: one washer under each head (confirmed 2026-12-22); spec text fixed.
+  - [ ] 2D sections still draw most fastener heads/nuts from their own constants or literals (only the tray seam section reads the catalog) — convert as each sheet is next edited.
+  - [ ] Rivet nuts, weld nuts, tee-nuts, CD studs and P-clip screws are drawn by their own constants, not the catalog (95105A207, the CD studs and nuts have no drawing on file).
 
 - [~] **Model-aggregation — Phases 0–3 DONE** (overview is now a thin aggregator; full history in [`model-aggregation-plan.md`](model-aggregation-plan.md)). Phase 3 (2026-10-10) added the `lint.py` ratchet gate `gate_overview_aggregation` locking overview to its sanctioned builder set, so it can never silently re-grow an owned builder and drift from its sub-model. **Remaining (optional polish, not blocking):** the two orphans `shelf` + `light_seal` are allowlisted as accepted (no sub-model home) — if a `context`/furniture owner is created, move them there and drop the allowlist entries (the ratchet flags the stale entries to keep the move honest).
 - [~] **3D single-owner dedup pass (2026-08-18) — cleaned the cross-file duplicate emitters.** Built the

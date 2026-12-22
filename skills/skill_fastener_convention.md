@@ -61,6 +61,18 @@ ruby_bolt("RWk CJ bolt M12", bx0, ac_y, bz, blen, radius=6, axis="x",
           head="base", nut="far")      # head at bx0 (front), nut at the far (interior) end
 ```
 
+### Drawing at catalog size — `spec=` (required for new fasteners)
+
+Every fastener in a model names its part: `ruby_bolt(..., spec="<part_no>")` /
+`ruby_flat_head(..., spec="<part_no>")`, a key of **`tbs_constants.FASTENERS`** (head/nut/washer sizes read off
+the vendor drawing in `eng-specs/`). In spec mode `(x, y, z)` + `length` mark the **clamped faces** (the
+joint's `grip`, default `length`): the head bears on the `head` end's face over `washers[0]` of `washer_spec`,
+the nut (`nut_spec`) bears on the far face over `washers[1]` + an optional `lock_spec` split lock, and the
+shank is the catalog length L from under the head — so the tail past the nut, or into a tapped plate / rivet
+nut, is what the real bolt does. The house M12 wall-bolt nut side is `**draw.M12_NUT_KIT`. A part not yet in
+the catalog: add its entry from the drawing (never invent dims). `lint.py` ratchet *fastener-no-spec* fails a
+new call without `spec`.
+
 ---
 
 ## The rules that keep biting (check every one)

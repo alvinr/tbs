@@ -63,7 +63,7 @@ load case). Follows [`fp-corner-blueprint-spec.md`](fp-corner-blueprint-spec.md)
 | Element | Spec |
 |---|---|
 | Frame | 2×2×0.120in (50.8×50.8×3.05) **A500 Gr.B RHS** — deep 4-leg box, front pair X4673 + back pair X5123, butt-jointed top + bottom rings; **restraint-only** (no vertical service load) |
-| Floor feet | 4 × **150×100×12** steel plate (upright flush with the tote-side edge, corridor-side tab with the bolt row 25 mm in from its edge), **2× M12** each through the tab into a shared corridor-only floor-anchor **sub-plate** (self-tapped to the cross-members; §3.4a); front feet shift +X clear of the tray |
+| Floor feet | 4 × **6 × 4 × ½in** (152 × 102 × 12.7mm) steel plate, cut from 1/2 × 4in flat bar (upright flush with the tote-side edge, corridor-side tab with the bolt row 25 mm in from its edge), **2× M12** each through the tab into a shared corridor-only floor-anchor **sub-plate** (self-tapped to the cross-members; §3.4a); front feet shift +X clear of the tray |
 | Front retaining bars | **8 × 2 × ¾ × 0.120in RHS (50.8 × 19.1 × 3.05) — 2 per tote face** (R5), wall→upright per column, span ~1,046 mm |
 | Friction pads | 24 × ¼in SBR pads, 3 × 12in (McMaster 8634K14), 3 under each long pallet runner at the 4 tote interfaces — unrated, credited at 50% of the weight on them ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)) |
 | Front-bar → upright L-cleats | 5/16in L-cleat whose front plate laps the bar's front face, **2 × #12-14 × ¾in self-drilling screws per cleat** (ibcf-bc-screws) into the bar's front wall — corridor end (BC-C, front plate welded across the upright, W3 2 × 50.8 mm) + wall end (BC-W, welded to the hanger inside plate, W5), 8 + 8 = 16 cleats, 32 screws |

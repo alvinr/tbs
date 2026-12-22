@@ -47,6 +47,7 @@ eng-specs/
 
 # Parts worklist: generated from the parts registry by build_parts_worklist.py (a temporary sourcing aid; parts.py is the source of record)
 src/generators/parts-worklist.csv
+src/generators/parts-worklist.md
 parts-worklist.numbers
 parts-worklist.xlsx
 

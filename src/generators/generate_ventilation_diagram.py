@@ -17,7 +17,7 @@ import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
 from tbs_constants import SMS14_D, SMS14_CLR_D
-from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, LOUVRE_NUT_AF, LOUVRE_NUT_H
+from tbs_constants import FAN_ADAPTER_T, PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, LOUVRE_NUT_AF, LOUVRE_NUT_H
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
@@ -446,6 +446,7 @@ def draw_sheet2():
     PF_R    = FAN_DIAM / 2           # 75
     FL_OH   = 30                     # flange overhang above/below duct
     FL_T    = 5                      # flange plate thickness
+    AP_T    = FAN_ADAPTER_T          # fan adapter plate (3/16in)
     GL_W    = FAN_A_BOX_D + LOUVRE_T + LOUVRE_HOOD   # louvre box + louvre, exterior of the wall
     GL_H    = int(DH * 0.65)         # 130
 
@@ -496,7 +497,7 @@ def draw_sheet2():
     _leader(ax, WALL_X + WALL_T / 2, wz1 + 10, WALL_X - 130, WZT - 75, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)")
     draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)} wall hole", fs=6.5, zorder=10, color=C_DIM)
 
-    # ── Exterior louvre BOX FRAME (hat section, 3mm 5052 Al): back flange on the corrugation crests (#12 drilling screw at its
+    # ── Exterior louvre BOX FRAME (hat section, 1/8in 5052 Al): back flange on the corrugation crests (#12 drilling screw at its
     #    corners, sealed over the valleys), 25mm walls, a face carrying the 5708N17 louvre. The louvre's 1/4in studs pass
     #    through the face with nuts inside the box; its mesh filter sits in the box behind the face opening. Sheet 4. ──
     BT, BD = FAN_A_BOX_T, FAN_A_BOX_D
@@ -521,7 +522,7 @@ def draw_sheet2():
         ax.add_patch(mpatches.Rectangle((GX + BT, sz - 5.6), 5.6, 11.2, fc="#404040", ec=C_OUT, lw=0.4, zorder=7))
     _leader(ax, GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90, GX - 150, FCZ + 50, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face")
     _leader(ax, GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2, GX - 150, FCZ - 200, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall)")
-    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 190, f"Louvre box frame: {fmt_mm(FAN_A_BOX_T)} 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #12 × 3/4in drilling\nscrews, sealed over the valleys (blueprint: Sheet 4)")
+    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 190, f"Louvre box frame: {fmt_stock(FAN_A_BOX_T)} 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #12 × 3/4in drilling\nscrews, sealed over the valleys (blueprint: Sheet 4)")
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -568,14 +569,14 @@ def draw_sheet2():
     # ── Fan flange (blue) simply BUTTS UP against the turned-out duct flange; M4 screws through the fan's Ø4.3
     #    screws pass through both flanges ──
     for z0, z1 in [(wz0, HB), (HT, wz1)]:                    # fan ADAPTER plate (Ø150 bore) — butts the grey duct flange at FX
-        draw_rect(ax, FX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
+        draw_rect(ax, FX, z0, AP_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
     for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):        # M5 + nut through the butted duct flange + adapter plate
-        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=5, vertical=False, head=1, end="nut", csk=True, zb=7)   # M5×16 flat head csk in the plate, nyloc behind the flange
-    FB = FX + FL_T                                           # fan body seats on the adapter plate
+        draw_bolt(ax, FX - (SK - AP_T) / 2, bz, SK + AP_T, d=5, vertical=False, head=1, end="nut", csk=True, zb=7)   # M5×16 flat head csk in the plate, nyloc behind the flange
+    FB = FX + AP_T                                           # fan body seats on the adapter plate
     for sz in (FCZ - FAN_HOLE_SP / 2, FCZ + FAN_HOLE_SP / 2):   # fan → plate: M4 through the fan's 3mm front flange, into M4 taps
-        draw_bolt(ax, FB - (FL_T - FAN_FLANGE_T) / 2, sz, FL_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
+        draw_bolt(ax, FB - (AP_T - FAN_FLANGE_T) / 2, sz, AP_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
         draw_rect(ax, FB, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)                                   # fan flange ear
-    _leader(ax, FX + FL_T / 2, DZ + DH + FL_OH / 2, FX + 30, wz1 + 20, "Duct walls TURN OUT 90° into the duct flange; the 5mm fan\nADAPTER plate butts it — 4× M5×16 flat head (csk in the plate)\n+ nyloc through both · same both fans")
+    _leader(ax, FX + AP_T / 2, DZ + DH + FL_OH / 2, FX + 30, wz1 + 20, f"Duct walls TURN OUT 90° into the duct flange; the {fmt_in(AP_T)} fan\nADAPTER plate butts it — 4× M5×16 flat head (csk in the plate)\n+ nyloc through both · same both fans")
     _leader(ax, FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2, FB + 300, DZ - 25, f"Fan → adapter plate: 4× M4×8 pan head (zinc) through the fan's {fmt_mm(FAN_FLANGE_T)} front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{fmt_mm(FAN_HOLE_SP_V)}) into M4 taps in the plate (tip flush)")
 
     # ── Panel fan body ────────────────────────────────────────────────────────
@@ -708,8 +709,9 @@ def draw_sheet3():
     PF_R  = FAN_DIAM / 2            # 75
     FL_OH = 30                      # flange overhang past the duct
     FL_T  = 5                       # flange plate thickness
+    AP_T  = FAN_ADAPTER_T           # fan adapter plate (3/16in)
     PLY_T = PANEL_FAN_PLY_T         # plywood band
-    AW, AT = FAN_B_ADAPT_W, FAN_B_ADAPT_T   # louvre adapter plate (3mm 5052)
+    AW, AT = FAN_B_ADAPT_W, FAN_B_ADAPT_T   # louvre adapter plate (1/8in 5052)
     CW = LOUVRE_CUT_W                       # louvre opening, cut through the band (this plan cuts its width)
 
     # X = 0 at the plywood band's EXTERIOR face. Exterior (air in) on −X, interior on +X.
@@ -750,7 +752,7 @@ def draw_sheet3():
     _leader(ax, PLY_X0 + PLY_T, pz1 - 30, PLY_X0 + 150, pz1 + 55, f"{fmt_mm(PLY_T)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)")
     draw_dim_v(ax, GX - AT - LOUVRE_T - LOUVRE_HOOD - 12, cut0, cut1, f"{fmt_mm(CW)} louvre opening", fs=6.5, zorder=10, color=C_DIM, right=False)
 
-    # ── Louvre (McMaster 5708N17) on a 3mm 5052 adapter plate on the ply exterior face ──
+    # ── Louvre (McMaster 5708N17) on a 1/8in 5052 adapter plate on the ply exterior face ──
     ax0 = GX - AT
     for z0, z1 in [(FCZ - AW / 2, cut0), (cut1, FCZ + AW / 2)]:
         draw_rect(ax, ax0, z0, AT, z1 - z0, fc=C_ALUM, lw=1.1, zorder=7)
@@ -770,8 +772,8 @@ def draw_sheet3():
             ax.plot([GX, GX + LOUVRE_NUT_H], [sz + f * LOUVRE_NUT_AF] * 2, color=C_OUT, lw=0.5, zorder=11)
     for sz in (FCZ - FAN_B_ADAPT_SCR_Y, FCZ + FAN_B_ADAPT_SCR_Y):    # adapter → ply: #14 sheet-metal screws (beyond the cut, at ±Z)
         draw_bolt(ax, ax0 + FAN_B_ADAPT_SCR_L / 2, sz, FAN_B_ADAPT_SCR_L, d=SMS14_D, vertical=False, head=-1, end="point", zb=6)
-    _leader(ax, lx0 - LOUVRE_HOOD, FCZ + 80, lx0 - 150, FCZ + 120, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}×{fmt_mm(LOUVRE_H)},\nmesh filter behind the hoods) bolted on the bench\n"
-            f"to a {fmt_mm(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}")
+    _leader(ax, lx0 - LOUVRE_HOOD, FCZ + 80, lx0 - 150, FCZ + 120, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}mm × {fmt_stock(LOUVRE_H)},\nmesh filter behind the hoods) bolted on the bench\n"
+            f"to a {fmt_stock(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}")
     _leader(ax, GX + LOUVRE_NUT_H + 3, FCZ + LOUVRE_STUD_PX / 2, lx0 - 150, pz1 + 35, f"LOUVRE STUD — 6× 1/4in, fixed in the louvre flange, cut to {fmt_mm(LOUVRE_STUD_TRIM)};\n"
             f"passes through the adapter plate (mid pair shown)")
     _leader(ax, GX + LOUVRE_NUT_H / 2, FCZ - LOUVRE_STUD_PX / 2 - LOUVRE_NUT_AF / 2, lx0 - 150, FCZ - FAN_B_ADAPT_SCR_Y + 15, f"1/4-20 HEX NUT tightened on the plate's ply side,\nsunk in a "
@@ -808,12 +810,12 @@ def draw_sheet3():
     draw_rect(ax, FX - SK, DZ + DH, SK, FL_OH, fc=C_STEEL, lw=0.9, zorder=4)
     draw_rect(ax, FX - SK, DZ - FL_OH, SK, FL_OH, fc=C_STEEL, lw=0.9, zorder=4)
     for z0, z1 in [(wz0, FCZ - PF_R), (FCZ + PF_R, wz1)]:
-        draw_rect(ax, FX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
+        draw_rect(ax, FX, z0, AP_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
     for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):        # adapter plate ↔ duct flange: M5 + nut
-        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=5, vertical=False, head=1, end="nut", csk=True, zb=7)   # M5×16 flat head csk in the plate, nyloc behind the flange
-    fanx0 = FX + FL_T
+        draw_bolt(ax, FX - (SK - AP_T) / 2, bz, SK + AP_T, d=5, vertical=False, head=1, end="nut", csk=True, zb=7)   # M5×16 flat head csk in the plate, nyloc behind the flange
+    fanx0 = FX + AP_T
     for sz in (FCZ - FAN_HOLE_SP / 2, FCZ + FAN_HOLE_SP / 2):   # fan → plate: M4 through the 3mm front flange into taps
-        draw_bolt(ax, fanx0 - (FL_T - FAN_FLANGE_T) / 2, sz, FL_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
+        draw_bolt(ax, fanx0 - (AP_T - FAN_FLANGE_T) / 2, sz, AP_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
         draw_rect(ax, fanx0, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)
     draw_rect(ax, fanx0, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W, fc=C_ALUM, lw=1.8, zorder=5)
     draw_rect(ax, fanx0, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)     # venturi
@@ -850,7 +852,7 @@ def draw_sheet3():
         f"2. Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(PLY_T)} exterior PLYWOOD",
         "band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
         "3. Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louvre is on the exterior.",
-        f"4. Fan B's louvre rides on a {fmt_mm(FAN_B_ADAPT_T)} adapter plate (nuts in pockets) — 4 screws, duct untouched.",
+        f"4. Fan B's louvre rides on a {fmt_stock(FAN_B_ADAPT_T)} adapter plate (nuts in pockets) — 4 screws, duct untouched.",
     ], x=250, y_top=40, spacing=15, fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=40,
        border_color=C_CL, border_lw=1.0)
 
@@ -919,9 +921,9 @@ def draw_sheet4():
     ax.plot([SX, SX], [-FL / 2 - 30, FL / 2 + 30], color="#777", lw=1.0, ls=(0, (6, 3)))
     ax.text(SX + 6, FL / 2 + 26, "wall crests", fontsize=7, color="#555", va="top")
     draw_dim_h(ax, SX - BD, SX, -FL / 2 - 22, f"{fmt_mm(BD)}", fs=8, color=C, above=False, lbl_bg=True)
-    leader(ax, SX - BT / 2, FL / 2 - 10, SX + 60, FL / 2 - 60, f"{fmt_mm(BT)} 5052-H32 Al, folded\n+ corners welded or riveted", fs=7.5, color=C, arrow_style="->", ha="left")
+    leader(ax, SX - BT / 2, FL / 2 - 10, SX + 60, FL / 2 - 60, f"{fmt_stock(BT)} 5052-H32 Al, folded\n+ corners welded or riveted", fs=7.5, color=C, arrow_style="->", ha="left")
     draw_notes(ax, [
-        f"Material: {fmt_mm(FAN_A_BOX_T)} 5052-H32 aluminum sheet, hat section — {fmt_mm(FL)} sq. back flange, {fmt_mm(BD)} walls, {fmt_mm(FC)} sq. face. Deburr all edges.",
+        f"Material: {fmt_stock(FAN_A_BOX_T)} 5052-H32 aluminum sheet, hat section — {fmt_mm(FL)} sq. back flange, {fmt_mm(BD)} walls, {fmt_mm(FC)} sq. face. Deburr all edges.",
         f"Face: {fmt_num(CW)} × {fmt_mm(CH)} opening for the McMaster 5708N17 louvre (its mesh filter sits in the box behind it); 6× Ø7 for the louvre's 1/4in studs, nuts inside.",
         f"The studs ({fmt_mm(LOUVRE_STUD_L)}) end {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall; the filter ({fmt_mm(LOUVRE_FILTER_D)} deep) clears it by {fmt_mm(BD - LOUVRE_FILTER_D)}.",
         "BOX → WALL: 4× #12 × 3/4in 410 SS flanged-hex drilling screws (#3 point) through the back flange corners into the corrugation crests; silicone bead over the valleys.",

@@ -47,7 +47,7 @@ HOLE_CLR = 14            # Ø14 clearance for every M12 through-hole
 # Literals that live in the 3D builders (tote_restraint / frame / support_boards) — mirrored here and
 # policed by check_against_model(), so a 3D edit that changes one fails the check instead of drifting.
 HANGER_T = k.IBC_WH_HANGER_T     # wall-hanger inside plate thickness (Yd) — 3/16in
-WH_PLATE_W = 60          # inside plate + exterior backing plate width (X)
+WH_PLATE_W = 60          # wall-hanger inside plate width (X); the exterior backing is k.IBC_WH_BACKING_W flat bar
 EXT_PLATE_T = k.IBC_WH_BACKING_T  # exterior backing plate thickness — 5/16in
 WH_BOLT_BELOW = 61       # lower WH bolt below the bar seat
 WH_BOLT_ABOVE = 58       # upper WH bolt above the bar top
@@ -154,7 +154,7 @@ def members():
                "top ring ×2 + back bottom rail; butts between uprights",
                (("Frame rail (Yd)", (S, g["rail_yd_L"], S), 3),), _kg(A_SHS, g["rail_yd_L"])),
         Member("Front bottom rail — Yd (narrowed)", f"{fmt_shape(frw, frh)} bar", A36, f"{fmt_num(g['rail_yd_L'])} mm", 1,
-               f"on edge, {fmt_in(frw)} wide × {fmt_in(frh)} tall (cut from the end-wall plate bar), flush with the front uprights' +X face — runs between the front foot bolts",
+               f"on edge, {fmt_in(frw)} wide × {fmt_in(frh)} tall ({fmt_in(frw)} × {fmt_in(frh)} flat bar), flush with the front uprights' +X face — runs between the front foot bolts",
                (("Frame rail (Yd)", (frw, g["rail_yd_L"], frh), 1),), _kg(frw * frh, g["rail_yd_L"])),
         Member("Ring rail — X (deep)", RHS, A500, f"{fmt_num(g['rail_x_L'])} mm", 4,
                "2 rings × 2 Yd-faces; ties front↔back uprights",
@@ -169,19 +169,23 @@ def members():
         Member("Floor-anchor sub-plate", f"{fmt_in(spT)} plate", A36, f"{fmt_num(spL)}×{fmt_num(spW)} mm × {fmt_in(spT)}", 1,
                f"{4 * k.IBC_FOOT_BOLT_N}× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8)",
                (("Floor-anchor sub-plate", (spL, spW, spT), 1),), _kg(spL * spW, spT)),
-        Member("Exterior wall backing plate", f"{fmt_in(EXT_PLATE_T)} plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)} mm × {fmt_in(EXT_PLATE_T)}", g["n_bars"],
+        Member("Exterior wall backing plate", f"{fmt_in(EXT_PLATE_T)} × {fmt_in(k.IBC_WH_BACKING_W)} flat bar", A36, f"{fmt_num(whh)} mm long", g["n_bars"],
                "one per wall hanger, outside the side wall; spreads the M12×75 (WH) load into the corrugated wall (Plate 2)",
-               (("IBC Wall Backing Plate (ext)", (WH_PLATE_W, EXT_PLATE_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, EXT_PLATE_T)),
+               (("IBC Wall Backing Plate (ext)", (k.IBC_WH_BACKING_W, EXT_PLATE_T, whh), g["n_bars"]),), _kg(k.IBC_WH_BACKING_W * whh, EXT_PLATE_T)),
         Member("Wall-hanger inside plate", f"{fmt_in(HANGER_T)} plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)} mm × {fmt_in(HANGER_T)}", g["n_bars"],
                "inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3)",
                (("Wall Hanger Plate", (WH_PLATE_W, HANGER_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, HANGER_T)),
         Member("Bar-end L-cleat — corridor (BC-C)", LSEC, A36,
                f"leg {CLEAT_LEN_C} mm, front plate {fmt_num(CLEAT_FP_LEN_C)} mm", g["n_bars"],
-               f"bar drops into the L; the front plate runs on across the upright's front face, fillet-welded top + bottom "
+               f"bar drops into the L; the front plate runs on across the upright's front face over the {fmt_in(k.IBC_BAR_PACKER_T)} packer, fillet-welded top + bottom "
                f"(W3); {SCR} at {' / '.join(fmt_num(v) for v in SCREW_YD_C)} mm from the upright end (Plate 4)",
                (("Bar cleat leg (BC-C)", (bar_d, CLEAT_LEN_C, CLEAT_T), g["n_bars"]),
                 ("Bar cleat front plate (BC-C/W3)", (CLEAT_T, CLEAT_FP_LEN_C, lv), g["n_bars"])),
                _kg(A_LEG, CLEAT_LEN_C) + _kg(A_FP, CLEAT_FP_LEN_C)),
+        Member("Bar-cleat packer (BC-C)", f"{fmt_in(k.IBC_BAR_PACKER_T)} × {fmt_in(S)} flat bar", A36, f"{fmt_num(lv)} mm long", g["n_bars"],
+               f"between each corridor-end front plate and the upright's front face, so the {fmt_in(bar_d)}-deep bar stands "
+               f"{fmt_in(k.IBC_FRONT_BAR_PROUD)} proud and its back face stays off the tote; welded with the plate (W3, top + bottom)",
+               (("Bar cleat packer (BC-C, 1/4in)", (k.IBC_BAR_PACKER_T, S, lv), g["n_bars"]),), _kg(k.IBC_BAR_PACKER_T * S, lv)),
         Member("Bar-end L-cleat — wall (BC-W)", LSEC, A36, f"{CLEAT_LEN_W} mm long", g["n_bars"],
                f"starts at the inside plate's face; bar drops into the L; {SCR} at "
                f"{' / '.join(fmt_num(v) for v in SCREW_YD_W)} mm from the plate end; welded to the inside plate (W5) (Plate 7)",
@@ -271,19 +275,45 @@ def cut_list():
     return [m[:6] for m in members()]
 
 
+TUBE_STICK_FT = 20     # Metal Supermarkets' longest tube length is 240in, so the 0.120 tube is bought in 20 ft sticks
+SAW_KERF = 3           # mm per cut, for nesting the pieces into sticks
+
+
+def nest(pieces, stick_mm, kerf=SAW_KERF):
+    """First-fit-decreasing: the cut lengths packed into sticks of `stick_mm`; returns the per-stick piece lists."""
+    sticks = []
+    for L in sorted(pieces, reverse=True):
+        assert L + kerf <= stick_mm, f"a {L:.0f}mm piece does not fit a {stick_mm:.0f}mm stick"
+        for st in sticks:
+            if sum(st) + kerf * (len(st) + 1) + L <= stick_mm:
+                st.append(L)
+                break
+        else:
+            sticks.append([L])
+    return sticks
+
+
 def stock_summary():
-    """(section, total cut length mm, stick length ft) per linear section, for ordering."""
+    """(section, cut pieces mm, stick length ft) per linear section, for ordering."""
     g = geometry()
-    L50 = 4 * g["upright_L"] + 3 * g["rail_yd_L"] + 4 * g["rail_x_L"]
-    Lbar = g["n_bars"] // 2 * (g["near_bar_L"] + g["far_bar_L"])
-    Lang = g["n_rear_brk"] * REAR_BRK_H + g["n_side_brk"] * SIDE_BRK_H
+    shs = [g["upright_L"]] * 4 + [g["rail_yd_L"]] * 3 + [g["rail_x_L"]] * 4
+    bars = [g["near_bar_L"]] * (g["n_bars"] // 2) + [g["far_bar_L"]] * (g["n_bars"] // 2)
+    ang = [REAR_BRK_H] * g["n_rear_brk"] + [SIDE_BRK_H] * g["n_side_brk"]
     return [
-        (f"{fmt_num(g['S'])}×{fmt_num(g['S'])}×3 SHS (uprights + rings)", L50, 24),
-        (f"{fmt_tube(k.IBC_FRONT_BAR_W, g['bar_d'], k.IBC_FRONT_BAR_T)} RHS (front bars)", Lbar, 24),
-        ("1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock)", Lang, 5),
-        (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", g["n_ribbon"] * g["ribbon_L"], 3),
-        (f"{fmt_shape(k.RWK_ARM_W, k.RWK_AH)} solid bar (walkway cantilever arms)", g["n_arms"] * g["arm_L"], 3),
+        (f"{fmt_num(g['S'])}×{fmt_num(g['S'])}×3 SHS (uprights + rings)", shs, TUBE_STICK_FT),
+        (f"{fmt_tube(k.IBC_FRONT_BAR_W, g['bar_d'], k.IBC_FRONT_BAR_T)} RHS (front bars)", bars, TUBE_STICK_FT),
+        ("1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock)", ang, 5),
+        (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", [g["ribbon_L"]] * g["n_ribbon"], 3),
+        (f"{fmt_shape(k.RWK_ARM_W, k.RWK_AH)} solid bar (walkway cantilever arms)", [g["arm_L"]] * g["n_arms"], 3),
     ]
+
+
+def stick_count(section_prefix):
+    """Sticks to buy for the stock_summary() section whose label starts with `section_prefix` (parts.py reads this)."""
+    for sec, pieces, ft in stock_summary():
+        if sec.startswith(section_prefix):
+            return len(nest(pieces, ft * MM_PER_FT))
+    raise KeyError(section_prefix)
 
 
 def render_md():
@@ -292,13 +322,15 @@ def render_md():
     for item, sec, mat, size, qty, note in cut_list():
         lines.append(f"| {item} | {sec} | {mat} | {size} | {qty} | {note} |")
     lines.append("")
-    lines.append("**Stock (buy sticks; add saw kerf + ~10% drop):**")
+    lines.append(f"**Stock (buy sticks; nested first-fit with a {SAW_KERF}mm kerf per cut):**")
     lines.append("")
-    lines.append("| Section | Total cut length | ≈ sticks |")
-    lines.append("|---------|------------------|----------|")
-    for sec, L, stick in stock_summary():
-        ftlen = L / MM_PER_FT
-        lines.append(f"| {sec} | {L / 1000:.2f} m ({ftlen:.1f} ft) | {int(-(-ftlen // stick))} × {stick} ft |")
+    lines.append("| Section | Total cut length | Sticks | Nesting |")
+    lines.append("|---------|------------------|--------|---------|")
+    for sec, pieces, stick in stock_summary():
+        L = sum(pieces)
+        nested = nest(pieces, stick * MM_PER_FT)
+        lay = "; ".join(" + ".join(f"{q}× {v:,}" for v, q in Counter(round(p) for p in st).items()) for st in nested)
+        lines.append(f"| {sec} | {L / 1000:.2f} m ({L / MM_PER_FT:.1f} ft) | {len(nested)} × {stick} ft ({stick * 12} in) | {lay} |")
     return "\n".join(lines)
 
 

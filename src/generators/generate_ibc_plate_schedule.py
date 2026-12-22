@@ -54,7 +54,7 @@ FOOT_W, FOOT_T, FOOT_PCD, FOOT_BOLT_D, FOOT_N = (IBC_FOOT_PLATE, IBC_FOOT_PLATE_
 HOLE_CLR = cl.HOLE_CLR  # Ø14 clearance hole for an M12 bolt (all M12 through-holes)
 
 # Wall-hanger EXTERIOR backing plate (2× M12, ≥50 mm clear of the seat/bar).
-BACK_W, BACK_H, BACK_T = cl.WH_PLATE_W, _G["wh_plate_h"], cl.EXT_PLATE_T
+BACK_W, BACK_H, BACK_T = cl.k.IBC_WH_BACKING_W, _G["wh_plate_h"], cl.EXT_PLATE_T
 BACK_EDGE              = cl.WH_EDGE                    # hole center inset from each end
 BACK_BOLT_PITCH        = BACK_H - 2 * BACK_EDGE              # vertical center-to-center (bolt_hi − bolt_lo)
 
@@ -192,8 +192,8 @@ def sheet1():
         _hole(ax, cx + sx*FOOT_PCD/2, hy, HOLE_CLR)
     ax.text(cx, y1 + 64, "TOTE SIDE (upright outer face)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(cx, y0 - 58, "CORRIDOR-SIDE TAB\nplan, FAR column (near = mirror)", fontsize=5, va="top", ha="center", color=C_DIM, **FONT, zorder=6)
-    draw_dim_h(ax, cx - FOOT_W/2, cx + FOOT_W/2, y1 + 34, fmt_mm(FOOT_W), fs=6, font=FONT)
-    draw_dim_v(ax, cx + FOOT_W/2 + 22, y0, y1, fmt_mm(FD), fs=6, font=FONT)
+    draw_dim_h(ax, cx - FOOT_W/2, cx + FOOT_W/2, y1 + 34, fmt_stock(FOOT_W), fs=6, font=FONT)
+    draw_dim_v(ax, cx + FOOT_W/2 + 22, y0, y1, fmt_stock(FD), fs=6, font=FONT)
     draw_dim_h(ax, cx - FOOT_PCD/2, cx + FOOT_PCD/2, y0 - 20, fmt_mm(FOOT_PCD), fs=6, font=FONT, above=False)
     draw_dim_v(ax, cx - FOOT_W/2 - 22, y0, hy, fmt_mm(IBC_FOOT_BOLT_EDGE), fs=6, font=FONT)
     _specbox(ax, 300, 308, [f"{FOOT_N}× {fmt_dia(HOLE_CLR)} (M{FOOT_BOLT_D})",
@@ -539,7 +539,7 @@ def sheet3():
     for hx_ in (e10, L10 - e10):
         _mono_hole(ax, bxx + hx_, byy + hole_e, HOLE_CLR, cl=9)
     draw_dim_v(ax, bxx - 14, byy, byy + hole_e, fmt_mm(hole_e), fs=5.2, font=FONT)
-    draw_dim_v(ax, bxx + L10 + 14, byy, byy + bw10, fmt_mm(bw10), fs=5.2, font=FONT, right=True)
+    draw_dim_v(ax, bxx + L10 + 14, byy, byy + bw10, fmt_stock(bw10), fs=5.2, font=FONT, right=True)
     ax.text(bxx + L10 / 2, byy + bw10 + 6, "BACKING PLATE — corner-side edge at the bottom", fontsize=5.2, ha="center", **FONT, zorder=6)
     _scale_bar(ax, 60, -140)
     draw_notes(ax, [

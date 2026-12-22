@@ -857,6 +857,7 @@ Use insulated tools at the busbar.
 |----------|------|
 | Each disc change | Inspect the neoprene washer for a clean, unbroken seat; replace if nicked or set |
 | Every 6 months | Check the star knobs are hand-tight and the retaining ring seats flat |
+| When the plates are unbolted | Inspect the 3/32in neoprene adapter gasket; cut a new one from the sheet if torn or compression-set |
 | As needed | Store spare pinhole boards flat in a protective sleeve — the SS-302 shim is easily creased |
 
 ## 11. Changing the Front-Board Carrier (Pinhole ↔ Lens)
@@ -864,7 +865,7 @@ No tools — hand-turned star knobs ([Pinhole Disc Holder Report §7](pinhole-di
 
 - [ ] FB.1 — Loosen the four **star knobs** until they are free of the plate.
 - [ ] FB.2 — Lift the **circular retaining ring** off.
-- [ ] FB.3 — Remove the **carrier** from the Ø82 counterbore seat.
+- [ ] FB.3 — Remove the **carrier** from the Ø82 seat.
 - [ ] FB.4 — Fit the new **carrier** (a pinhole board, or a lens board) into the seat, against the washer.
 - [ ] FB.5 — Replace the **retaining ring** and hand-tighten the four star knobs evenly. Swap time: about 30 seconds.
 

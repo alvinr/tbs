@@ -15,7 +15,7 @@ The water-handling equipment mounts on **two plumbing panels**:
 
 - The **Corridor Plumbing Panel** — two 18mm exterior-grade plywood boards recessed between the rear uprights of the
   deep-box corridor frame, facing the walkway across the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor: the
-  rear panel (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_panel_h_mm -->2,140<!-- END fact:corridor_panel_h_mm -->mm,
+  rear panel (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_panel_h_mm -->2,120<!-- END fact:corridor_panel_h_mm -->mm,
   front face at X<!-- BEGIN fact:corridor_panel_x_mm -->5,123<!-- END fact:corridor_panel_x_mm -->) and, 36mm in front of it, the pump-mount
   shirt (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_shirt_h_mm -->1,575<!-- END fact:corridor_shirt_h_mm -->mm)
   that the pumps and ACC-01 clamp to; the Circuit C cables run in the chase between them. It carries the transfer pumps
@@ -557,10 +557,10 @@ per upright, at the shirt spacer-block heights). The pump shirt is tied back to 
 spacer blocks at both edges: the blocks are screwed to the rear panel on the bench, and the shirt screws to the blocks from the corridor, so it comes off alone. The frame provides rigid lateral restraint — neither board touches the container walls.
 
 The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
-single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × 50 zinc pan-head machine screws** (+ an Ø18 oversized M6 washer spanning the 5/16-sized ear
+single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × <!-- BEGIN fact:filter_screw_l_mm -->45<!-- END fact:filter_screw_l_mm --> zinc pan-head machine screws** (+ an Ø18 oversized M6 washer spanning the 5/16-sized ear
 bore) through its ears into **back-face pronged tee-nuts in the 18mm plywood backing** — a
-re-torqueable joint, not wood or lag screws. The tee-nut flanges are counterbored flush and the screw tips stop inside the ply: the backing sits hard on the wall's inner flats, and the corrugation's position behind it is unknown until the wall is measured, so nothing may stand proud of its back face. 25mm plywood-offcut standoff blocks behind each ear
-space the housing off the ply so the sump bowl hangs free and clears for cartridge changes.
+re-torqueable joint, not wood or lag screws. The tee-nut flanges are counterbored flush and the screw tips stop inside the ply: the backing sits hard on the wall's inner flats, and the corrugation's position behind it is unknown until the wall is measured, so nothing may stand proud of its back face. One <!-- BEGIN fact:filter_standoff_mm -->18<!-- END fact:filter_standoff_mm -->mm plywood-offcut standoff block behind each ear
+spaces the housing off the ply so the sump bowl hangs free, <!-- BEGIN fact:filter_wrench_gap_mm -->30<!-- END fact:filter_wrench_gap_mm -->mm off the backing, with room behind it for the Big Blue wrench at cartridge changes.
 
 ### 6.2 Pump Mounting
 

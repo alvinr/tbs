@@ -48,7 +48,7 @@ import ibc_frame_load as fl                 # tote tare
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 from tbs_constants import (IBC_STRAP_PAIRS, IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_Z_CORR, ibc_endwall_ring_z, ibc_strap_pull_deg, IBC_ENDWALL_DRING_YDS, IBC_ENDWALL_DRING_OFF,
                            ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
-                           LT_STAY_RING_W, LT_STAY_RING_H, IBC_MAT_PAD_XS, IBC_FRONT_BAR_D, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
+                           LT_STAY_RING_W, LT_STAY_RING_H, IBC_MAT_PAD_XS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_X, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
                            FAN_A_H, DUCT_DEPTH, DUCT_HEIGHT)
 from tbs_constants import (IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_BACKING_W,
                            IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, IBC_ENDWALL_BOLT_L, IBC_ENDWALL_SLEEVE_L,
@@ -212,7 +212,7 @@ def sheet1():
                                fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=0.85))
 
     # Top + bottom rings tie the near & far uprights (deep-box front ring pair, seen edge-on). The FRONT bottom rail is
-    # the narrowed 7/8 × 1-1/2in bar; the back bottom rail (2in SHS) shows above it, behind.
+    # the narrowed 3/4 × 1-1/2in bar; the back bottom rail (2in SHS) shows above it, behind.
     ring_y0 = near_col_r + FRAME_RHS
     ring_w  = (far_col_l - FRAME_RHS) - ring_y0
     for rz, rh, al in ((top_z - FRAME_RHS, FRAME_RHS, 0.8), (base_z, FRAME_RHS, 0.3), (base_z, IBC_FRONT_RAIL_H, 0.8)):
@@ -237,7 +237,7 @@ def sheet1():
     for col_l, col_r in [(BLUE_IBC_Y, near_col_r), (IBC_FAR_Y, IBC_FAR_Y + IBC_D)]:
         ax.plot([(col_l), (col_r)], [(junction_z)] * 2, color=C_OUT, lw=2.2, zorder=8)
 
-    # Front retaining bars — TWO per tote face (4 levels), 2in tall × ¾in deep, in front of the totes: each butts the
+    # Front retaining bars — TWO per tote face (4 levels), 2in tall × 1in deep (1/4in proud of the uprights), in front of the totes: each butts the
     # wall hanger's inside plate and the upright's outside face.  Wall hangers: the 205-tall inside plate (the L-cleat
     # the bar sits in is welded to it) + the exterior backing plate outside the wall.  Lash rings: 4, top tier only.
     for bz in IBC_BAR_ZS:
@@ -315,7 +315,7 @@ def sheet1():
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
         f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm, on {IBC_MAT_N_STRIPS // 4} rubber friction pads ({fmt_in(IBC_MAT_T)} SBR, {fmt_in(IBC_MAT_STRIP_W)} × {fmt_in(IBC_MAT_STRIP_L)}, 3 per pallet runner). Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
-        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}mm x {fmt_in(IBC_FOOT_PLATE_T)} floor feet "
+        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {fmt_in(IBC_FOOT_PLATE)} x {fmt_in(IBC_FOOT_PLATE_D)} x {fmt_in(IBC_FOOT_PLATE_T)} floor feet "
         f"({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
         f"5. Front retaining bars (8x, 2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
@@ -431,9 +431,9 @@ def sheet2():
         for px in IBC_MAT_PAD_XS:
             ax.add_patch(Rectangle((sx(IBC_COL_X + px), z0 - MAT_T), IBC_MAT_STRIP_L, MAT_T, fc=C_RUBBER, ec=C_OUT, lw=0.6, zorder=3))
     for bz in bar_zs:
-        ax.add_patch(Rectangle((sx(cp.FRONT_X), bz), IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
+        ax.add_patch(Rectangle((sx(IBC_FRONT_BAR_X), bz), IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
     ring_sym_r = 16                         # lash-ring symbol radius (end-on view)
-    ax.add_patch(Circle((sx(cp.FRONT_X - 6), ring_z), ring_sym_r, fc="none", ec=C_STRAP, lw=2.4, zorder=8))
+    ax.add_patch(Circle((sx(IBC_FRONT_BAR_X - 6), ring_z), ring_sym_r, fc="none", ec=C_STRAP, lw=2.4, zorder=8))
     hid = dict(fc="none", ec=C_DIM, lw=0.8, ls=(0, (4, 3)), zorder=3)              # corridor items behind the near stack
     ax.add_patch(Rectangle((sx(cp.FRONT_X), cp.FRAME_BASE_Z), cp.BACK_X - cp.FRONT_X, cp.TOP_Z - cp.FRAME_BASE_Z, **hid))
     xbz0, xbz1 = XPORT_BOX_Z0 - XPORT_BOX_T, XPORT_BOX_Z1 + XPORT_BOX_T
@@ -468,7 +468,7 @@ def sheet2():
            color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, sx(cp.BACK_X), cp.TOP_Z - 300, LXS, 1450, "deep-box frame (corridor, hidden)",
            color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, sx(cp.FRONT_X - 6) - 16, ring_z, sx(X0) + 20, 900,
+    leader(ax, sx(IBC_FRONT_BAR_X - 6) - 16, ring_z, sx(X0) + 20, 900,
            "top-tier front\nlash ring", color=C_STRAP, fs=6, ha="center", arrow_style="-|>", font=FONT)
     draw_dim_v(ax, sx(C_LEN) + SHELL_T + 70, 0, rz, f"{rz}mm", fs=6.5, font=FONT, right=True)
     draw_dim_v(ax, sx(C_LEN) + SHELL_T + 130, 0, rzc, f"{rzc}mm", fs=6.5, font=FONT, right=True)
@@ -514,7 +514,7 @@ def sheet2():
            f"CRUSH SLEEVE {fmt_in(WALL_SLEEVE_OD)} OD DOM × ≈{fmt_mm(IBC_ENDWALL_SLEEVE_L)},\ncut to the measured end-wall hollow", color=C_OUT, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0.5))
     leader(ax, *dp(C_LEN + cd + et, ew - 10), lx, dp(0, 44)[1],
-           f"BACKING PLATE {ew}×{fmt_mm(IBC_ENDWALL_PLATE_H)} × {fmt_in(et)} (exterior, WH stock);\nsealant on the skin + round each head", color=C_OUT, fs=6,
+           f"BACKING PLATE {fmt_in(et)} × {fmt_in(ew)} BAR × {fmt_mm(IBC_ENDWALL_PLATE_H)} (exterior, WH stock);\nsealant on the skin + round each head", color=C_OUT, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0.5))
     leader(ax, *dp(C_LEN + cd + et + M12_HEAD_H, ryd), lx, dp(0, 2)[1],
            f"2× M12×{IBC_ENDWALL_BOLT_L} Gr 8.8, {fmt_mm(2 * IBC_ENDWALL_BOLT_DZ)} apart above + below the clip:\nhead outside, flat washer + split lock + nut inside", color=C_OUT, fs=6,
@@ -614,7 +614,7 @@ def sheet3():
             ax.add_patch(Circle((C_WID - ryd, rzr + dz), M12_HEAD_AF / 2, fc="#606068", ec=C_OUT, lw=0.6, zorder=7))
     cyd = IBC_ENDWALL_DRING_YDS[2]
     leader(ax, C_WID - cyd, IBC_ENDWALL_DRING_Z_CORR - ph / 2, C_WID - cyd + 260, IBC_ENDWALL_DRING_Z_CORR - 260,
-           f"4 D-RING BACKING PLATES {ew}×{fmt_mm(ph)} × {fmt_in(IBC_ENDWALL_BACKING_T)},\n2× M12×{IBC_ENDWALL_BOLT_L} heads each (Sheet 2 Detail A)",
+           f"4 D-RING BACKING PLATES {fmt_in(IBC_ENDWALL_BACKING_T)} × {fmt_in(ew)} BAR × {fmt_mm(ph)},\n2× M12×{IBC_ENDWALL_BOLT_L} heads each (Sheet 2 Detail A)",
            color=C_OUT, fs=6, ha="left", arrow_style="-|>", font=FONT, lbl_bg=True)
 
     # ── Centerline ───────────────────────────────────────────────────────────
@@ -694,8 +694,8 @@ def sheet3():
     ax.add_patch(Rectangle((bx0, bz0), bx1 - bx0, bz1 - bz0, fc="#F4F4F4", ec=C_OUT, lw=1.5, zorder=6))
     port_y = C_WID - cp.COL_R                                         # the X-port lane (Yd1241), exterior Yd
     leader(ax, bx1 + t + fl, (bz0 + bz1) / 2, bx1 + 420, (bz0 + bz1) / 2 - 260,
-           f"X-PORT RECESS BOX\n{t}mm MILD STEEL, WELDED IN\n{fmt_num(bx1 - bx0)} x {fmt_mm(bz1 - bz0)} OPENING\n"
-           f"{fl}mm WELD FLANGE · NO COVER",
+           f"X-PORT RECESS BOX\n11 ga ({t / 25.4:.4f}in) MILD STEEL, WELDED IN\n{fmt_num(bx1 - bx0)} x {fmt_mm(bz1 - bz0)} OPENING\n"
+           f"{fmt_mm(fl)} WELD FLANGE · NO COVER",
            color=C_OUT, fs=6, ha="right", va="top", arrow_style="-|>", font=FONT)
 
     # ── Ports: bulkhead flange Ø100 + dust cap Ø99, cam levers VERTICAL (dashed = swing when opened) ──
@@ -730,7 +730,7 @@ def sheet3():
     notes = [
         "EXTERNAL BULKHEAD PORT NOTES:",
         f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{fmt_mm(round(C_LEN - cp.XPORT_BACK_X + t))} inside the wall's interior face.",
-        f"2. Recess box: {fmt_mm(XPORT_BOX_T)} mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
+        f"2. Recess box: 11 ga ({XPORT_BOX_T / 25.4:.4f}in) mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
         "3. 2\" PP camlock male adapters + tethered dust caps sit INSIDE the box — nothing projects past the wall skin (ISO envelope).",
         f"4. Ports on the X-port lane at a {XPORT_PITCH}mm pitch: set each cap's cam levers VERTICAL so they open clear of the next cap.",
         "5. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17). "

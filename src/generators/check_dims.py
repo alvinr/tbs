@@ -89,7 +89,7 @@ def scan(script: str) -> tuple[list[str], list[str]]:
 
 _SIXTEENTH = 25.4 / 16
 # constants that happen to be 1/16in multiples but aren't purchased imperial stock (a metric container sheet, a position)
-_NOT_STOCK = {"CONTAINER_WALL_SHEET_T", "SPRAY_CHEEK_BOLT_EDGE"}
+_NOT_STOCK = {"CONTAINER_WALL_SHEET_T", "SPRAY_CHEEK_BOLT_EDGE", "CPANEL_Z0", "FP_SADDLE_RAIL_END"}   # CPANEL_Z0: a Z position (sub-plate + foot plate + rail); FP_SADDLE_RAIL_END: a Yd position (2 plates), not stock
 
 
 def _is_inch_stock(v) -> bool:

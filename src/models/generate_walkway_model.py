@@ -302,8 +302,9 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     for dx, bz in bolt_pat:
         bx = x + dx
         shank_y0 = (-WALL_T - REINF_T) if sign > 0 else (wall_yd - b)
-        parts.append(ruby_bolt(f"{nm} bolt M12", bx, shank_y0, bz, shank_len, radius=6,
-                               axis="y", color=C_BOLT, head="base", nut="far"))
+        parts.append(ruby_bolt(f"{nm} bolt M12", bx, shank_y0, bz, shank_len, radius=6,       # hex head OUTSIDE on both walls
+                               axis="y", color=C_BOLT, head="base" if sign > 0 else "far", nut="far" if sign > 0 else "base",
+                               spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))     # 1 + 2 shim washers under the head
     return parts
 
 
@@ -386,8 +387,9 @@ def _rwk_arm_type_parts(x0):
         draw.ruby_box("Type RWk CJ backing plate (rear)", x0 + s, ac_y - ep_w / 2, bp_bz, ep_t, ep_w, bp_h, color=draw.C_STEEL),
     ]
     for bz in ov.RWK_J6_BOLT_ZS:                                    # 2× M12, both above the arm (bearing-type)
-        parts.append(draw.ruby_bolt("Type RWk CJ bolt M12", x0 - ep_t, ac_y, bz, s + 2 * ep_t + 8,
-                                  radius=6, axis="x", color="#3A3A42", head="base", nut="far"))
+        parts.append(draw.ruby_bolt("Type RWk CJ bolt M12", x0 - ep_t, ac_y, bz, s + 2 * ep_t,
+                                  radius=6, axis="x", color="#3A3A42", head="base", nut="far",
+                                  spec="91280A737", washers=(1, 1), **draw.M12_NUT_KIT))
     return parts
 
 
@@ -524,7 +526,8 @@ def left_floor_cantilevers(part="all"):
             for dy in (-LC_FOOT_BOLT_DY, LC_FOOT_BOLT_DY):
                 parts.append(ruby_bolt(f"Left cantilever {i} foot→plate bolt",
                                        LC_FX0 + dx, y + dy, pt, foot_t, radius=4,
-                                       axis="z", color=C_BOLT, head="far", nut=None))
+                                       axis="z", color=C_BOLT, head="far", nut=None,
+                                       spec="91280A716", washer_spec="91202A246", washers=(1, 0)))   # split lock under the head, into the tapped sub-plate
     return parts
 
 
@@ -642,10 +645,12 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     wall_bz = (bolt_lo, bolt_hi)                             # 2 HORIZONTAL M12 wall bolts (WF3), both CLEAR of the beam
     assert len(wall_bz) == k.RWK_CLEAT_WALL_BOLTS
     for bz in wall_bz:
-        out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
+        out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL,
+                             head="base" if din > 0 else "far", nut="far" if din > 0 else "base",          # hex head OUTSIDE on both walls
+                             spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))
     # WF7: M6×40 hex DOWN through the beam into the tapped shelf, locking the beam on it.
     out.append(ruby_bolt(f"RWk beam lock screw M6 ({tag})", x, wall_yd + din * k.RWK_LOCK_YD_CLEAT, RWK_ARM_TOP - k.RWK_LOCK_TOP_L,
-                         k.RWK_LOCK_TOP_L, radius=3, axis="z", color="#3A3A42", head="far", nut=None))
+                         k.RWK_LOCK_TOP_L, radius=3, axis="z", color="#3A3A42", head="far", nut=None, spec="91280A342"))
     return out
 
 
@@ -689,11 +694,13 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     corner_bolts = [(bx, bz) for bx in (x_in + 20, x_out - 20) for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15)]
     assert len(corner_bolts) == k.FP_BR_PLATE_WALL_BOLTS
     for bx, bz in corner_bolts:
-        out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
+        out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL,
+                             head="base" if din > 0 else "far", nut="far" if din > 0 else "base",          # hex head OUTSIDE on both walls
+                             spec="91280A734", washers=(1, 1), **draw.M12_NUT_KIT))
     # WF7: M6×20 hex from OUTBOARD (axis X) through the upstand into a rivet nut in the beam's side wall.
     ly, lz = wall_yd + din * k.RWK_LOCK_YD_PLATE, (RWK_ARM_BOT + RWK_ARM_TOP) / 2
     out.append(ruby_bolt(f"FP combined beam lock screw M6 ({tag})", RWK_X_R + k.RWK_UPSTAND_T - k.RWK_LOCK_SIDE_L, ly, lz,
-                         k.RWK_LOCK_SIDE_L, radius=3, axis="x", color="#3A3A42", head="far", nut=None))
+                         k.RWK_LOCK_SIDE_L, radius=3, axis="x", color="#3A3A42", head="far", nut=None, spec="91287A137"))
     rn_l = k.WALKWAY_CLIP_RIVNUT_L - k.WALKWAY_CLIP_RIVNUT_FLANGE_T
     out.append(ruby_cylinder(f"FP combined beam lock rivet nut M6 ({tag})", RWK_X_R - rn_l, ly, lz, k.WALKWAY_CLIP_RIVNUT_BODY_D / 2, rn_l, axis="x", color="#A8763A"))
     return out
@@ -723,12 +730,13 @@ def ibc_cantilever_arms(x_to=None):
         parts.append(ruby_box(f"RWk CJ backing plate Yd{yd}", RWK_X_UP + IBC_FRAME_RHS, ac_y - ep_w/2, bp_bz, ep_t, ep_w, bp_h, color=C_STEEL))  # rear backing plate — BUTTS the bottom rail (bp_bz)
         for bz in RWK_J6_BOLT_ZS:                                           # 2 M12 — CENTRAL column (Yd 0), BOTH above the arm (bearing-type); clears the rail AND the welded arm
             bx0 = RWK_X_UP - ep_t                                           # shank start = end-plate front (−X) face
-            blen = IBC_FRAME_RHS + 2*ep_t + 8                               # 74 — through end-plate + upright + backing plate, protruding
-            parts.append(ruby_bolt(f"RWk CJ bolt M12 Yd{yd}", bx0, ac_y, bz, blen, radius=6, axis="x", color=c_bolt, head="base", nut="far"))  # hex head (front) + hex nut (back)
+            grip = IBC_FRAME_RHS + 2 * ep_t                                 # end-plate + upright + backing plate
+            parts.append(ruby_bolt(f"RWk CJ bolt M12 Yd{yd}", bx0, ac_y, bz, grip, radius=6, axis="x", color=c_bolt, head="base", nut="far",
+                                   spec="91280A737", washers=(1, 1), **draw.M12_NUT_KIT))  # hex head (front) + nut (back)
         # half-lap HOLD-DOWN: 1 M5 flat-head per crossing, DOWN from the top (countersunk flush in the beam's top wall), into an M5 tap in the solid arm
         for bx in sorted(b for b in RWK_BEARER_XS if x_to - 1 < b < RWK_X_UP):
             parts.append(draw.ruby_flat_head(f"RWk half-lap screw M5 flat-head Yd{yd} X{int(bx)}", bx + RWK_BEARER_W / 2.0, ac_y, RWK_ARM_TOP - RWK_HL_SCREW_L,
-                                             RWK_HL_SCREW_D / 2, RWK_HL_SCREW_L, axis="z", head_end=1, color=c_bolt))
+                                             RWK_HL_SCREW_D / 2, RWK_HL_SCREW_L, axis="z", head_end=1, color=c_bolt, spec="92125A216"))
     return parts
 
 

@@ -88,8 +88,8 @@ Each bracket is a welded assembly — a 5/16in steel plate (vertical mounting le
 ![TBS-001 Walkway — Sheet 2: Cross-Section with Bracket Detail](assets/walkway-sheet2.png)
 
 **Attachment:** 3× M12×75 through-bolts per bracket, in a triangular pattern. The container
-side wall is a single 1.6mm corrugated Corten sheet. The bracket leg (8mm) bolts against the
-inner face of a corrugation, and a 6mm exterior reinforcing plate (350×200mm) gives the bolt heads a bearing face: centered on the bolt
+side wall is a single 1.6mm corrugated Corten sheet. The bracket leg (5/16in) bolts against the
+inner face of a corrugation, and a 1/4in exterior reinforcing plate (350×200mm) gives the bolt heads a bearing face: centered on the bolt
 valley, it spans both neighboring outer crest flats (278mm pitch + 72mm crest) and is stitch-welded to each
 (WW4, 2 × 50mm, top + bottom edge); where two neighboring brackets land one pitch apart, their plates are cut as one. Each bolt therefore passes
 through the leg, the wall sheet and the ~30mm corrugation depth to the plate: a 44mm grip (46mm
@@ -136,7 +136,7 @@ pinhole-side counterpart to the left drum-exit punch-out (Sheet 5).
 The gusset reach remains 70mm on both bracket types — limited by the processing
 tray rim. Both bracket types share the 200mm vertical leg (sized so the raised
 upper wall-bolt clears the grate deck by 25mm); the widened bracket compensates
-for its longer arm with heavier (10mm) plate, a wider blank for greater wall
+for its longer arm with heavier (3/8in) plate, a wider blank for greater wall
 engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular

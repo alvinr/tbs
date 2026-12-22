@@ -138,7 +138,7 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 
 | Parameter | Specification |
 |-----------|--------------|
-| Box | Mild-steel recessed pan: 3mm face plate 7mm inside the wall, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate |
+| Box | Mild-steel recessed pan: 3mm face plate 17mm inside the wall's inner face, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate |
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
 | Shore power | 1 × NEMA 5-15P weatherproof flanged inlet (male) |
 | Cooler output | 1 × NEMA 5-15R weatherproof duplex + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6) |

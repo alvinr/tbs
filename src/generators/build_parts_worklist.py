@@ -21,6 +21,8 @@ A row is included when it is not confidently orderable as-is:
   • URL-MISSING— has a part number but no explicit URL (one gets auto-synthesized, maybe dead) [defect B]
   • PRICE-VERIFY— primary supplier is manual/JS-gated (McMaster/Roton/Grainger/…), so the price
                   needs a human check even when the SKU is known
+  • QUOTE-STOCK — cut-to-order stock at a service center (Metal Supermarkets, Online Metals, …) carried
+                  as an estimate (no stock id, or a low–high range) — quote it: stocked size + a firm price
   • SOURCE-PRICE— open-web retail row (Amazon or a re-homed specialty channel — Waytek, US
                   Plastic, DripDepot, …) carried as an estimate (no confirmed SKU, or a low–high
                   range) — pin the SKU/URL + a firm price
@@ -86,7 +88,9 @@ def flags_for(p) -> list[str]:
         f.append("SKU≠SUPP")
     if pn and not url:
         f.append("URL-MISSING")
-    if p.supplier in GATED or p.supplier in SPEC_STOCK:
+    if not _firm(p) and p.supplier in SPEC_STOCK and p.high > 0:
+        f.append("QUOTE-STOCK")
+    elif p.supplier in GATED or p.supplier in SPEC_STOCK:
         f.append("PRICE-VERIFY")
     # Open-web retail rows carried as an estimate (no confirmed listing, or only a low–high
     # range) at a NON-gated, NON-spec-stock supplier — Amazon, or a specialty channel a
@@ -109,6 +113,10 @@ def hint_for(p, flags) -> str:
     if "SOURCE-PRICE" in flags:
         bits.append(f"source at {p.supplier}: pin the listing (SKU/ASIN + URL) + confirm a firm "
                     f"price (single value, not a range) in new_low/new_high")
+    if "QUOTE-STOCK" in flags:
+        bits.append(f"quote at {p.supplier}: confirm the alloy / size / length is stocked + a firm cut price "
+                    f"(single value) in new_low/new_high; the product page in new_url and a stock id "
+                    f"(e.g. 6061-sheet-12x20x0.1875) in new_part_no")
     if not bits and "PRICE-VERIFY" in flags:
         bits.append("refresh the price at the supplier")
     return "; ".join(bits)

@@ -41,7 +41,7 @@
   "src/generators/generate_walkway_sections.py": 17,
   "src/generators/generate_water_system.py": 47,
   "src/generators/ibc_frame_load.py": 9,
-  "src/models/generate_corridor_water_panel.py": 16,
+  "src/models/generate_corridor_water_panel.py": 15,
   "src/models/generate_electrical_model.py": 54,
   "src/models/generate_film_plane_mechanism_model.py": 12,
   "src/models/generate_ibc_model.py": 1,
@@ -54,5 +54,5 @@
   "src/models/generate_walkway_model.py": 9,
   "src/models/tbs_draw.py": 3
  },
- "purchased-part-gaps": 6
+ "purchased-part-gaps": 2
 }

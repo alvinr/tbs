@@ -369,6 +369,9 @@ FP_TR_BRAKE_LEDGE_OVER = 14    # ledge end past the stud axis (mm)
 FP_RAIL_BRAKE_PAD_X   = 8      # spindle / stud axis inboard of the rail center (mm) — over the top flange
 FP_RAIL_BRAKE_SPINDLE_DY = 11  # spindle / stud Yd past the skate center, toward the far wall (mm)
 FP_CLAMP_HOLE_DX      = 15.75  # 5128A63 toggle-clamp base slots: pitch across the base (0.62in, datasheet) (mm)
+FP_CLAMP_BASE_W       = 0.93 * 25.4   # 5128A63 base width, across the rail (datasheet 0.93in) (mm)
+FP_CLAMP_BASE_L       = 0.94 * 25.4   # 5128A63 base length, along the rail (datasheet 0.94in) (mm)
+FP_CLAMP_BASE_T       = 0.06 * 25.4   # 5128A63 base thickness (datasheet 0.06in) (mm)
 FP_CLAMP_SCREW_L      = 12     # clamp-base M4 hex screws (91287A113), into M4 taps through the ⅛in ledge (mm)
 FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
 FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × 1½ × ⅛in, one leg trimmed (mm)
@@ -781,6 +784,8 @@ LT_STAY_SLEEVE_ID = 22.2   # mm — 1/4in wall (SF ≥2 on the M16 preload at mi
 LT_STAY_EYE_T    = 9.525   # 3/8in 304 plate: + two 1/4in spacer washers = 22.2mm in the 23.8mm jaw (1.6mm play)
 LT_STAY_EYE_W    = 52      # eye width (X): hole center → side edge 26mm = 1.53× the hole Ø
 LT_STAY_EYE_HOLE = 17      # Ø17 — clears the 5/8in (15.9mm) jaw pin (3001T714)
+LT_STAY_TURN_L   = round(14.25 * 25.4)   # 362 — 2996T533 turnbuckle body length, 14-1/4in (datasheet) (mm)
+LT_STAY_TURN_D   = 28      # turnbuckle body across, ~1-1/8in (mm)
 LT_STAY_EYE_PIN  = 40      # pin center off the welded face: at the panel the jaw stands ~35° off the eye's axis and its ears still clear the face by ~15mm; short enough that 4 eyes nest in one 12in bar
 LT_STAY_EYE_TIP  = 32      # pin center → eye tip (Yd): AISC D5.2 a ≥ 1.33·b_e (23.5 ≥ 23.3mm); inside the 46.8mm jaw throat
 LT_STAY_EYE_L    = LT_STAY_EYE_PIN + LT_STAY_EYE_TIP   # 72 — projection off the welded face
@@ -1534,6 +1539,9 @@ EQPANEL_YD_SPAN  = CORRIDOR_W           # = 270mm — panel width in Yd
 PUMP_KG      = 2.18    # Shurflo 2088-554-144 net weight (kg) — datasheet 4.8 lb
 ACC_KG       = 0.36    # SeaFlo SFAT-075-125-01 accumulator, empty (kg) — retailer item weight 360g
 ACC_L        = 0.75    # accumulator water volume (L)
+ACC_D        = 127     # SeaFlo SFAT-075-125-01 body Ø (mm) — 200×127×125 overall (component-dimension audit)
+ACC_BODY_H   = 174     # body height to the head (mm)
+ACC_CAP_H    = 26      # head / cap height (mm): body + cap = the 200mm overall
 PLY_RHO_KG_M3 = 600    # exterior plywood density (kg/m³)
 PUMP_D       = 114     # pump protrusion from panel face in -X direction (mm) — real Shurflo 2088 height (4.5"); was 100
 PUMP_YD_SPAN = 127     # pump width across the 1/2"-14 NPSM port tips (mm) — Shurflo 2088-554-144 datasheet 5.00in

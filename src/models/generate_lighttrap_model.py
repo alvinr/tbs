@@ -73,6 +73,7 @@ PANEL_CENTER_T = ov.PANEL_CENTER_T            # 120 — center-zone thickness (X
 PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §2.1)
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T, WALKWAY_GRATE_WALL_GAP, WALKWAY_FAR_INNER_YD
+from tbs_constants import LT_STAY_TURN_L, LT_STAY_TURN_D
 from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BORE, LT_BRG_W, LT_STUB_FLANGE_OD,
                            LT_STUB_FLANGE_T, LT_RETAINER_OD, LT_RETAINER_T, LT_DRUM_Z_BOT, LT_TBEAM_Z0,
                            LT_UBRG_ZC, LT_TOPRING_Z0, LT_TOPRING_H, LT_COLLAR_Z0, LT_COLLAR_H,
@@ -1049,7 +1050,7 @@ def wall_anchors():
 # Yd) coords; generate_ruby adds it as a Panel-Swing DC CHILD with a -LOCK° pre-rotation so
 # the parent's +LOCK°·swing cancels it at swing=1 (rod meets both eyes exactly), and HIDES
 # it until swung — the stays are engaged AFTER the swing and removed before the swing-back.
-ROD_R, TURN_R = 9.5, 14                               # Ø19 (3/4in) jaw threads, ~Ø28 turnbuckle body (1-1/8in hex)
+ROD_R, TURN_R = 9.5, LT_STAY_TURN_D / 2               # Ø19 (3/4in) jaw threads, turnbuckle body
 
 
 def _ruby_rod(name, p0, p1, radius, color, alpha=1.0, n=16):
@@ -1082,7 +1083,7 @@ def stay_geometry():
 def stay_rods():
     """The 3/4in jaw-jaw turnbuckle stays in the TRANSPORT pose: LH jaw on the wall eye, RH jaw on the panel eye."""
     cR, cT = "#8A8A92", "#6A6A72"                     # rod / turnbuckle barrel
-    TURN_L = 362                                       # 2996T533 body, 14-1/4in
+    TURN_L = LT_STAY_TURN_L                            # 2996T533 body
     JAW, EAR_T, EAR_R = 49, 12.7, 17.5                 # jaw across its ears (1.938in), ear thickness, reach + half-width
     PIN_R, PIN_L = 7.9, 61                             # 5/8in clevis pin
     p = []

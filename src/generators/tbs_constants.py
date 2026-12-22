@@ -1402,6 +1402,7 @@ BA_STACK_TOP = BA_STACK_Z2 + (BA_H_HI - BA_H_LO)    # 654 — battery stack top 
 BA_D       = 229     # battery bank depth from wall (mm) — the pack's long side
 BA_TERM_INSET = (25, 28)   # M8 post center inset from the pack's short END (along BA_D) and from its long EDGE (along X) — scaled from the manual p6 drawing; + near the wall, − at the room end, diagonal
 CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors supported at least every 18in; every cable P-clip run uses this
+CABLE_CLIP_STRAP = 4.0   # cable P-clip strap + cushion (mm): a clipped cable's center stands r + this off its backing
 
 # ── EP skinny-column layout (2026-07-06) — the EP is a tall NARROW column shifted left so it fits
 # inside the cantilever-limited widened walkway (column right edge = cantilever X2069 + 100mm = X2169);

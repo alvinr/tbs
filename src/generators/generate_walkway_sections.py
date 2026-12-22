@@ -101,13 +101,13 @@ def _ribbon_circles(ax, z=None, r=None, z0=12, label=False, fs=5.4):
 # (IBC_FRONT_FOOT_DX) so its left edge clears the tray right edge by IBC_FOOT_TRAY_GAP.
 ARM_X0, ARM_X1, ARM_ZB, ARM_ZT = WALKWAY_RIGHT_X, RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP   # RWK cantilever arm — clamps to the deep-box upright
 UP_X0, UP_X1 = cp.FRONT_X, cp.FRONT_X + cp.S                     # corridor deep-box FRONT upright (2×2 SHS)
-SUB_ZT = FLOOR_PLATE_T                                             # floor-anchor sub-plate Z0–8 (feet + rails sit on it)
-FRAME_Z0 = cp.FRAME_BASE_Z                                         # upright + bottom-rail base Z20 (on the foot plate)
+SUB_ZT = FLOOR_PLATE_T                                             # floor-anchor sub-plate Z0–7.9 (feet + rails sit on it)
+FRAME_Z0 = cp.FRAME_BASE_Z                                         # upright + bottom-rail base Z20.6 (on the foot plate)
 _FOOT_CX = cp.FRONT_X + cp.S / 2 + IBC_FRONT_FOOT_DX
-FOOT_X0, FOOT_X1 = _FOOT_CX - IBC_FOOT_PLATE / 2, _FOOT_CX + IBC_FOOT_PLATE / 2   # front floor foot, Z8–20
+FOOT_X0, FOOT_X1 = _FOOT_CX - IBC_FOOT_PLATE / 2, _FOOT_CX + IBC_FOOT_PLATE / 2   # front floor foot, Z7.9–20.6
 SUB_X0, SUB_X1 = FOOT_X0, cp.BACK_X + cp.S / 2 + IBC_FOOT_PLATE / 2 + 30          # sub-plate X span (= the 3D)
 M12_XS = [_FOOT_CX - IBC_FOOT_BOLT_PCD / 2, _FOOT_CX + IBC_FOOT_BOLT_PCD / 2]   # the foot's bolts (corridor-side tab, beyond the cut)
-BRAIL_X0, BRAIL_Z = UP_X1, FRAME_Z0 + cp.S                        # deep-box BOTTOM ring rail (X), Z20–70.8 — BRAIL_Z = its top
+BRAIL_X0, BRAIL_Z = UP_X1, FRAME_Z0 + cp.S                        # deep-box BOTTOM ring rail (X), Z20.6–71.4 — BRAIL_Z = its top
 RAIL_X0, RAIL_X1, RAIL_ZB, RAIL_ZT = cp.FRONT_X, cp.FRONT_X + IBC_FRONT_BAR_D, IBC_BAR_ZS[0], IBC_BAR_ZS[0] + IBC_FRONT_BAR_W   # lowest front retaining bar (front face flush with the upright)
 
 
@@ -545,12 +545,12 @@ def sheet3():
     leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, f"corridor deep-box FRONT upright\n({fmt_in(IBC_FRAME_RHS)[:-2]}×{fmt_in(IBC_FRAME_RHS)} SHS, X{fmt_num(UP_X0)})",
            color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, FOOT_X1 - 45, SUB_ZT + IBC_FOOT_PLATE_T / 2, UP_X1 + 10, 190,
-           f"front floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}×{IBC_FOOT_PLATE_T}\n(Z{SUB_ZT}–{FRAME_Z0}); left edge\n{fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray;\n{IBC_FOOT_BOLT_N}× M12 beyond the cut (dashed)",
+           f"front floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}mm × {fmt_in(IBC_FOOT_PLATE_T)}\n(on the sub-plate, top Z{fmt_num(FRAME_Z0)}); left edge\n{fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray;\n{IBC_FOOT_BOLT_N}× M12 beyond the cut (dashed)",
            color="#B03030", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0))
     leader(ax, FOOT_X1 + 6, SUB_ZT / 2, UP_X1 + 25, 125,
-           f"floor-anchor sub-plate {fmt_mm(SUB_ZT)}\n(Z0–{SUB_ZT}), corridor only (FA1)",
+           f"floor-anchor sub-plate {fmt_in(SUB_ZT)}\n(Z0–{fmt_num(SUB_ZT)}), corridor only (FA1)",
            color=C_DIM, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0.5, 0))
-    ax.text(X_HI - 45, (FRAME_Z0 + BRAIL_Z) / 2, f"bottom ring rail\n(Z{FRAME_Z0}–{fmt_num(BRAIL_Z)})",
+    ax.text(X_HI - 45, (FRAME_Z0 + BRAIL_Z) / 2, f"bottom ring rail\n(Z{fmt_num(FRAME_Z0)}–{fmt_num(BRAIL_Z)})",
             fontsize=5.6, ha="center", va="center", color=C_OUT, zorder=12, **FONT)
     leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 45, RAIL_ZT + 40,
            f"retaining bar Z{RAIL_ZB}–{RAIL_ZT}", color=C_DIM, fs=6, ha="left", va="center",
@@ -581,7 +581,7 @@ def sheet3():
 
     notes = [
         "SECTION D-D NOTES  (frame = water.skp deep-box cp.frame())",
-        f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X{fmt_num(UP_X0)}, front foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} (Z{SUB_ZT}–{FRAME_Z0}) on the {fmt_mm(SUB_ZT)} floor-anchor sub-plate, its left edge {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray; the upright and bottom ring rail stand on the foot at Z{FRAME_Z0}.",
+        f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X{fmt_num(UP_X0)}, front foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} (Z{fmt_num(SUB_ZT)}–{fmt_num(FRAME_Z0)}) on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, its left edge {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray; the upright and bottom ring rail stand on the foot at Z{fmt_num(FRAME_Z0)}.",
         f"2. The four-lane ribbon LOOPS UP OVER the cantilever here: it rose through the grate at Yd{RIBBON_YD_UP} and crests at Z{fmt_num(RIBBON_OVER_Z)}, passing OVER the arm top (Z{fmt_num(ARM_ZT)}) and deck top (Z{fmt_num(WALKWAY_H)}) — never through the steel (Rule 5).  It drops back through the grate past Yd{cp.RIBBON_YD_DOWN}.",
         "3. No pipe threads the tray-rim↔upright gap at this plane — the old low-crosser pinch is designed out by the loop-over.",
         f"4. Past the cantilever each lane stays FLUSH (crown Z{fmt_num(DECK_ZB)}) and crosses the OPEN corridor bay (Yd~1097–1266) — the outer beam is omitted between the two cantilever arms, so there is no beam to cross — then drops the tray-edge slot (X{fmt_num(PROC_TRAY_X_R)}–{fmt_num(UP_X0)}, clear of the carriage) into the corridor — in-plane in E-E.",
@@ -629,7 +629,7 @@ def sheet4():
     _rect(ax, X_LO, DECK_ZB, PROC_TRAY_X_R - X_LO, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=3)      # walkway deck edge (−X)
     _BASE, _RHS = cp.FRAME_BASE_Z, cp.ov.IBC_FRAME_RHS
     _FRW, _FRH = cp.ov.IBC_FRONT_RAIL_W, cp.ov.IBC_FRONT_RAIL_H
-    _rect(ax, cp.FRONT_RAIL_CX - _FRW / 2, _BASE, _FRW, _FRH, C_STEEL, lw=0.9, z0=4)            # front bottom Yd-rail (top Z55)
+    _rect(ax, cp.FRONT_RAIL_CX - _FRW / 2, _BASE, _FRW, _FRH, C_STEEL, lw=0.9, z0=4)            # front bottom Yd-rail
     _rect(ax, cp.BACK_X, _BASE, _RHS, _RHS, C_STEEL, lw=0.9, z0=4)                              # back bottom Yd-rail (top Z70.8)
     # frame uprights + rear panel + pump-column envelope, ghosted (just outside / behind the pipes)
     for ux in (UP_X0, cp.BACK_X):
@@ -764,7 +764,7 @@ def sheet5():
     _frame_base(ax, X_HI, Z_HI - Z_LO)
     _rect(ax, RAIL_X0, RAIL_ZB, RAIL_X1 - RAIL_X0, RAIL_ZT - RAIL_ZB, C_STEEL, lw=0.9, z0=7)   # retaining bar
     leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, f"corridor deep-box FAR upright\n({fmt_in(IBC_FRAME_RHS)[:-2]}×{fmt_in(IBC_FRAME_RHS)} SHS)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, FOOT_X0 + 10, SUB_ZT + IBC_FOOT_PLATE_T, PROC_TRAY_X_R - 150, 35, f"far floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}×{IBC_FOOT_PLATE_T} —\nLEFT EDGE {fmt_mm(IBC_FOOT_TRAY_GAP)} CLEAR OF THE TRAY", color="#B03030", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
+    leader(ax, FOOT_X0 + 10, SUB_ZT + IBC_FOOT_PLATE_T, PROC_TRAY_X_R - 150, 35, f"far floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}mm × {fmt_in(IBC_FOOT_PLATE_T)} —\nLEFT EDGE {fmt_mm(IBC_FOOT_TRAY_GAP)} CLEAR OF THE TRAY", color="#B03030", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 54, RAIL_ZT + 40, "retaining bar (ring rail)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     # nearest corridor lane (brown SV-01 → DV-01 return, Yd1241) — ghost, -Yd of this plane
     ax.add_patch(Circle((4772, 235), OD / 2, facecolor="none", edgecolor=C_BROWN, lw=1.4, ls="--", zorder=9))
@@ -772,7 +772,7 @@ def sheet5():
 
     notes = [
         "SECTION F-F NOTES",
-        f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} on the {fmt_mm(SUB_ZT)} floor-anchor sub-plate, {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray.",
+        f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray.",
         f"2. The ribbon loops over the NEAR cantilever only and drops into the corridor by Yd{cp.RIBBON_YD_DOWN} — no line crosses this far cantilever.",
         f"3. The nearest corridor lane is the brown SV-01 → DV-01 return (Yd{cp.COL_R}), just −Yd of this plane — ghosted.  See E-E for the lanes in-plane.",
     ]

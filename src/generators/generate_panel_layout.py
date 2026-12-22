@@ -68,7 +68,7 @@ WALKWAY_Z    = WALKWAY_H   # walkway grating top (mm AFF)
 PANEL_W  = CPANEL_W     # 165 — rear panel + shirt board width (Yd)
 PANEL_H  = CPANEL_H     # 2140 — rear panel board height
 SHIRT_H  = CPANEL_SHIRT_H   # 1575 — pump shirt height
-FRAME_BASE_Z = FLOOR_PLATE_T + IBC_FOOT_PLATE_T   # 20 — deep-box upright base
+FRAME_BASE_Z = FLOOR_PLATE_T + IBC_FOOT_PLATE_T   # 20.6 — deep-box upright base
 
 # ── Shurflo 2088 pump dimensions ─────────────────────────────────────────
 PUMP_W   = 2 * cwp.PVB_R                  # 100 — upright body Ø (3D pump_unit)

@@ -1937,12 +1937,12 @@ IBC_FRONT_BAR_N_PER_TIER = 2   # bars per tote face (upper + lower) — R5
 IBC_BAR_ZS         = (500, 950, 1500, 1950)   # front retaining bars, bottom Z: lower tier pair + upper tier pair, ~450 apart so each bar's own hanger has bolt wrench clearance
 # Floor feet — one under each of the 4 corridor uprights
 IBC_FOOT_PLATE     = 150   # foot plate length along X (mm)
-IBC_FOOT_PLATE_T   = 12    # foot plate thickness (mm)
+IBC_FOOT_PLATE_T   = 1/2 * 25.4   # foot plate thickness (mm) — ½in plate
 IBC_FOOT_PLATE_D   = 100   # foot plate depth along Yd (mm) — the plate runs from the upright's outer (tote-side)
                            # face inboard only, so nothing reaches under a bottom-tote pallet
 IBC_FOOT_BOLT_EDGE = 25    # foot bolt row from the plate's CORRIDOR-side edge (mm) — Ø14 hole, ~1.8·d edge distance
 IBC_FOOT_TAB       = IBC_FOOT_PLATE_D - IBC_FRAME_RHS   # 49.2 — corridor-side tab past the upright's inboard face (the 2in SHS sets it; reference only)
-FLOOR_PLATE_T      = 8     # floor-anchor sub-plate (strongback) thickness (mm) — the shared steel plate the
+FLOOR_PLATE_T      = 5/16 * 25.4   # 5/16in plate · floor-anchor sub-plate (strongback) thickness (mm) — the shared steel plate the
                            # feet/legs bolt to and that self-taps into the cross-members (container floor
                            # members aren't standardized; ISO 1496-1). The feet sit ON this plate, so the
                            # upright base rises by FLOOR_PLATE_T and the post is cut shorter by the same
@@ -1958,9 +1958,9 @@ FLOOR_RELIEF_D     = 14    # Ø14 relief hole (mm)
 FLOOR_RELIEF_DEPTH = 15    # relief depth into the floor ply (mm)
 IBC_FOOT_BOLT_PCD  = 100   # X pitch of the foot's bolt pair (mm) — ±50mm from the plate CL, in the tab
 IBC_FOOT_BOLT_N    = 2     # foot→sub-plate bolts per foot (one row, in the corridor-side tab)
-IBC_FRONT_RAIL_H   = 35    # FRONT bottom Yd-rail height (mm, < the full RHS 50.8) — stays LOW on the foot
-                           # plates but trimmed so its top (12+35=47) clears the lowest corridor pipe (blue at Z50)
-IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
+IBC_FRONT_RAIL_H   = 1.5 * 25.4   # FRONT bottom Yd-rail height (mm, < the full RHS 50.8) — stays LOW on the foot plates;
+                           # cut from the end-wall plate's 7/8 × 1-1/2in flat bar (ibcf-endwall-plate), on edge
+IBC_FRONT_RAIL_W   = 7/8 * 25.4   # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
                            # front uprights' +X face so it runs BETWEEN the front foot's two bolts (heads clear)
 # Weld-on lashing rings — the strap front ends, on the TOP tier's lower front bar only (2 per bar, 4 in all; the bottom
 # tier carries no strap, so no ring — 2026-12-19). Yd stations mirror generate_corridor_water_panel.tote_restraint(),
@@ -2028,7 +2028,7 @@ def ibc_strap_pull_deg(path):
     return math.degrees(math.atan2(math.hypot(F[1] - E[1], F[2] - E[2]), E[0] - F[0]))
 # Walkway-arm CJ end-plate + rear backing plate — mirror of generate_walkway_model.ibc_cantilever_arms() (ep_t, ep_w,
 # ep_bz = arm top − drop), policed by ibc_frame_cutlist.check_against_model().
-IBC_CJ_PLATE_T    = 8      # end-plate + rear backing-plate thickness (X, mm)
+IBC_CJ_PLATE_T    = 5/16 * 25.4   # 5/16in plate · end-plate + rear backing-plate thickness (X, mm)
 IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe each side
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
 # Bolt lengths (parts.py: bolt-m12x75 WH wall, bolt-m12x90 CJ)
@@ -2068,7 +2068,7 @@ M12_NYLOC_SS_AF, M12_NYLOC_SS_H = 18, 12   # DIN 985 M12: s 18, h 12
 M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
 # Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W1/W2/W4/W9 join
 # 0.120in (3mm) walls (upright base, ring rails, front bar), so their leg is the wall thickness. W8 = the walkway-arm
-# CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (20×35 bar) ↔ front upright (sized as the W1 ring welds).
+# CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (7/8 × 1-1/2in bar) ↔ front upright (sized as the W1 ring welds).
 IBC_WELD_LEG = {"W1": 3, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
 IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
@@ -2485,7 +2485,7 @@ WALKWAY_BOLT_GRATE_CLEAR = 25   # min clearance (mm) from the upper wall-bolt NU
                                 # bolt is torqued before the grate drops in, so this is the deck-removed access margin
 WALKWAY_BRACKET_UPPER_BOLT_Z = WALKWAY_H + WALKWAY_BOLT_GRATE_CLEAR + 10  # 175 — upper wall-bolt Z, SHARED by standard + widened brackets (2D sheets 2/7 + 3D _cantilever_parts). Bolt CENTER = grate top (WALKWAY_H) + clearance + 10 (M12 hex-nut circumradius, ruby_bolt 1.65·r6≈9.9) so the NUT bottom clears the deck by WALKWAY_BOLT_GRATE_CLEAR.
 WALKWAY_BRACKET_H = WALKWAY_BRACKET_UPPER_BOLT_Z + 25  # 200 — bracket vertical leg height on wall (mm); holds the shared upper bolt with ≥1.5·D (25mm) top edge. Std + widened legs are now equal height.
-WALKWAY_BRACKET_T = 8    # bracket plate thickness (mm)
+WALKWAY_BRACKET_T = 5/16 * 25.4   # bracket plate thickness (mm) — 5/16in plate
 WALKWAY_BRACKET_SPACING = CONTAINER_RIB_SPACING  # bracket spacing along walkway (mm)
 # Hinged-panel bottom STEP — at the near/far side CORNER zones the swinging panel bottom sits ABOVE the
 # BARE wall-cantilever bracket vertical legs so it clears them when the walkway grate is lifted out for
@@ -2524,7 +2524,7 @@ WALKWAY_WW4_STITCHES = 2        # stitches per crest (top + bottom plate edge)
 WALKWAY_WW4_CRESTS = 2          # crests each plate is welded to
 WALKWAY_REINF_W = CONTAINER_CORR_PITCH + CONTAINER_CORR_CREST   # 350 — exterior reinforcing-plate width (mm)
 WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm) = the bracket leg
-WALKWAY_REINF_T = 6      # exterior reinforcing-plate thickness (mm)
+WALKWAY_REINF_T = 1/4 * 25.4   # 1/4in plate · exterior reinforcing-plate thickness (mm)
 WALKWAY_REINF_W_WIDE = WALKWAY_REINF_W   # widened bracket — same blank
 WALKWAY_REINF_H_WIDE = 200   # widened-bracket reinforcing-plate height (mm) — = the widened vertical leg (WALKWAY_WIDE_BRACKET_H); covers the raised upper bolt Z175 with 25mm edge
 assert CONTAINER_CORR_CREST >= WALKWAY_WW4_STITCH_L, "a WW4 stitch no longer fits on one crest flat"
@@ -2582,7 +2582,7 @@ LEFT_WK_CANT_LEG_YDS  = (250, 800, 1180, 1560, 2110)  # 5 brackets; 3 land on th
 LEFT_WK_CANT_POST     = 50.8  # post section (mm) — 2×2×0.120in steel SHS (#26 — 50mm nominal isn't stock, 2in is)
 LEFT_WK_CANT_POST_T   = 3     # post wall thickness (mm) ≈ 0.120in
 LEFT_WK_CANT_POST_W   = 60    # bracket width in Yd (mm)
-LEFT_WK_CANT_FOOT     = (165, 60, 8)  # foot plate L(X)×W(Yd)×T (mm) — the post sits on its OUTBOARD end; foot extends INBOARD as an outrigger. Lengthened 128→165 (F3, 2026-08-18) so the 4 floor anchors clear the post footprint (post X224.6–275.4 → clear inboard land X110–224.6).
+LEFT_WK_CANT_FOOT     = (165, 60, 5/16 * 25.4)  # foot plate L(X)×W(Yd)×T (mm), 5/16in plate — the post sits on its OUTBOARD end; foot extends INBOARD as an outrigger. Lengthened 128→165 (F3, 2026-08-18) so the 4 floor anchors clear the post footprint (post X224.6–275.4 → clear inboard land X110–224.6).
 # Foot LEFT edge DERIVED so the foot always sits under the post (inboard edge = post inboard edge; foot then runs outboard).
 # Was hardcoded 38 (correct only while LEG_X=140); it got stranded when FP_X_L moved 150→260 (2026-08-11) cascaded LEG_X→250. (2026-08-16)
 LEFT_WK_CANT_FOOT_X0  = round(LEFT_WK_CANT_LEG_X + LEFT_WK_CANT_POST / 2 - LEFT_WK_CANT_FOOT[0])   # ≈110; foot right edge ≈ post right edge, ~5mm clear of the tray L
@@ -2638,7 +2638,7 @@ PIVOT_WELD_NUT_H    = 8.6    # 93337A700 body height under the sub-plate (datash
 PIVOT_WELD_NUT_PILOT_H, PIVOT_SUBPLATE_HOLE_D = 1.4, 14.8   # 93337A700 pilot up into the sub-plate hole, drilled to the nut's Ø14.8 (datasheet)
 PIVOT_CBORE_D       = 24     # Ø24 counterbore in the floor ply under each sub-plate hole (hex across corners 21.9)
 PIVOT_FLOOR_BOLT_L  = 45     # M12×45 (McMaster 91280A722): washer + plate + sub-plate + the full nut + ~3 pitches past it
-PIVOT_FLOOR_BOLT_PAST = PIVOT_FLOOR_BOLT_L - (M12_SPLIT_T + PIVOT_PLATE_T + FLOOR_PLATE_T + PIVOT_WELD_NUT_H)   # 5.45 — tip past the nut
+PIVOT_FLOOR_BOLT_PAST = PIVOT_FLOOR_BOLT_L - (M12_SPLIT_T + PIVOT_PLATE_T + FLOOR_PLATE_T + PIVOT_WELD_NUT_H)   # 6.9 — tip past the nut
 PIVOT_CBORE_DEPTH   = math.ceil(PIVOT_WELD_NUT_H + PIVOT_FLOOR_BOLT_PAST + 2)   # 18 — nut + tip + 2mm; leaves 10mm of ply over the cross-member
 assert PIVOT_FLOOR_BOLT_PAST >= 2 * 1.75 and PIVOT_CBORE_DEPTH <= CONTAINER_FLOOR_PLY_T - 8
 assert PIVOT_CBORE_D > PIVOT_WELD_NUT_AF / math.cos(math.radians(30)) + 1
@@ -2983,7 +2983,7 @@ SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — station-d
 WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left transition bracket
 WALKWAY_NEAR_WIDE_X_R = _CANT0 + 5 * CONTAINER_RIB_SPACING      # 3093 — right transition bracket
 WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it)
-WALKWAY_TRANSITION_PLATE_T = 5      # its thickness — the transition arm is set down by this so the deck stays level
+WALKWAY_TRANSITION_PLATE_T = 3/16 * 25.4   # 3/16in plate · its thickness — the transition arm is set down by this so the deck stays level
 # Molded GRP grating mesh (walkway-grp-panel: 1in deep, 1-1/2in square mesh). A narrow cut feature must hold two WHOLE
 # bars (a hold-down clip's crown bears on two), each cut GRP_EDGE_CLR outside a bar face; the cut plan registers the
 # pieces on the bar grid (datum: the panel's edge bars). Bar width from a distributor listing — check it on the panel.
@@ -3020,13 +3020,13 @@ def _near_ear():
 # EAR × WALKWAY_W where it butts the narrow piece. Its hold-down clips stay over the arm, not at the ear tip.
 WALKWAY_NEAR_WIDE_EAR, WALKWAY_NEAR_WIDE_EAR_PHASE = _near_ear()   # 61.75 · 37.05
 assert WALKWAY_NEAR_WIDE_EAR >= WALKWAY_BRACKET_ARM_W_WIDE / 2
-WALKWAY_WIDE_BRACKET_T = 10             # widened bracket plate thickness (mm) — heavier than std 8mm
+WALKWAY_WIDE_BRACKET_T = 3/8 * 25.4     # widened bracket plate thickness (mm) — 3/8in, heavier than the std 5/16in
 WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (mm) — taller for 4-bolt pattern
 # Every grate WALL edge stands off the wall by the widest wall plate (widened bracket / combined corner plate) so it
 # clears the 8–10mm bracket plates. The near/far decks keep their full nominal depth and shift inboard by the gap,
 # and the wall arms reach the gap further so the grate inner edge stays supported; the left/right decks run wall to
 # wall in Yd and are trimmed.
-WALKWAY_GRATE_WALL_GAP = WALKWAY_WIDE_BRACKET_T                  # 10
+WALKWAY_GRATE_WALL_GAP = math.ceil(WALKWAY_WIDE_BRACKET_T)       # 10 — whole mm, at least the widest wall plate
 WALKWAY_LR_GRATE_L     = C_WID - 2 * WALKWAY_GRATE_WALL_GAP      # 2342 — left/right deck length (Yd) between the plates
 WALKWAY_ARM_REACH      = WALKWAY_GRATE_WALL_GAP + WALKWAY_W            # 310 — standard near/far wall-arm reach from the wall face (tip = grate inner edge)
 WALKWAY_ARM_REACH_WIDE = WALKWAY_GRATE_WALL_GAP + WALKWAY_NEAR_WIDE_W  # 510 — widened (EP/battery) wall-arm reach
@@ -3099,12 +3099,12 @@ assert WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L < -(WALKWAY
 # WF7 — right-walkway BEAM LOCKS (4), the grating-clip screw and the handle screw re-used. LEFT corners: M6×40 hex down through the
 # inner long beam (Ø6.6 both walls) into an M6 tap in the wall cleat's shelf. RIGHT corners: M6×20 hex from the outboard side through the
 # corner plate's upstand into an M6 rivet nut in the outer beam's side wall (blind), its flange in a spot-face on the upstand.
-RWK_SHELF_T, RWK_UPSTAND_T = 10, 8                       # wall-cleat shelf · corner-plate upstand (mm)
+RWK_SHELF_T, RWK_UPSTAND_T = 3/8 * 25.4, 5/16 * 25.4   # wall-cleat shelf · corner-plate upstand (mm) — 3/8 · 5/16in plate
 RWK_LOCK_TOP_L, RWK_LOCK_SIDE_L = WALKWAY_CLIP_SCREW_L, 20                 # 91280A342 · 91287A137 (mm)
 RWK_LOCK_CLR_D = 6.6                                     # M6 clearance (ISO 273 medium)
 RWK_LOCK_YD_CLEAT, RWK_LOCK_YD_PLATE = 27, 38            # screw stations off the wall's inner face (mm)
 RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH = 14, 1             # upstand spot-face for the rivet-nut flange (mm)
-RWK_LOCK_TAIL = round(RWK_LOCK_TOP_L - RWK_AH - RWK_SHELF_T, 1)            # 4.6 — left screw's tip below the shelf (mm)
+RWK_LOCK_TAIL = round(RWK_LOCK_TOP_L - RWK_AH - RWK_SHELF_T, 1)            # 5.1 — left screw's tip below the shelf (mm)
 assert 2 <= RWK_LOCK_TAIL <= 6, "left beam lock: full thread in the shelf, short tail below it"
 assert RWK_LOCK_SIDE_L - (RWK_UPSTAND_T - RWK_LOCK_SPOT_DEPTH) >= WALKWAY_CLIP_RIVNUT_L, "right beam lock doesn't reach through the rivet nut"
 assert WALKWAY_CLIP_RIVNUT_FLANGE_D <= RWK_AH - 4 * WALKWAY_BRACKET_ARM_T and WALKWAY_CLIP_RIVNUT_FLANGE_T < RWK_LOCK_SPOT_DEPTH, "rivet nut: flange on the flat of the beam's side wall / inside the spot-face"

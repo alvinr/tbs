@@ -27,11 +27,11 @@ _DOC = os.path.join(_ROOT, "docs", "component-dependency-map.md")
 
 def fmt(const: str) -> str:
     """Render a constant the way the registry prints it: comma thousands, plain
-    for small ints, %g for non-integer floats. Unit/prefix (mm, Ø, ±) live in the
+    for small ints, %g to 2 decimals for non-integer floats (an inch stock size). Unit/prefix (mm, Ø, ±) live in the
     prose outside the marker."""
     v = getattr(C, const)
     if isinstance(v, float) and not float(v).is_integer():
-        return f"{v:g}"
+        return f"{round(v, 2):g}"
     return f"{int(round(v)):,}"
 
 

@@ -2517,7 +2517,7 @@ def sheet_f2():
                 if not tl_only:
                     axA.add_patch(Rectangle((min(xe - sgn * 6, xe + sgn * k), y0 + FP_JOINT_TOP_H), k + 6, FP_RAIL_COPE_D + 4, fc="white", ec="none", zorder=5))
         axA.text(-410, y0 + D / 2, f"{name}\n{qty} OFF", fontsize=6.2, fontweight="bold", color=OUT, ha="left", va="center", **FONT)
-        draw_dim_h(axA, 0, L, y0 - 12, f"CUT {L}mm", fs=6.0, font=FONT, above=False)
+        draw_dim_h(axA, 0, L, y0 - 12, f"CUT {fmt_mm(L)}", fs=6.0, font=FONT, above=False)
         draw_dim_v(axA, -50, y0, y0 + D, fmt_stock(web_stock), fs=5.6, font=FONT)   # purchased 3in channel: the web on every piece
         dims_done = {}
         if "REMOVABLE" in name:                            # too dense at this compression — dimensioned in DETAILS N + F below
@@ -2673,7 +2673,7 @@ def sheet_f2():
         "GENERAL TOL: cut length ±1.0mm, ends square ±0.5°, deburr; holes ±0.3mm on the flange centerline; countersinks flush or 0.2mm below.",
         f"1. Section: 3×1½in 6061-T6 aluminum U-channel — web {fmt_stock(FP_RAIL_WEB)} × flange {fmt_stock(FP_RAIL_FLANGE)} × "
         f"{FP_RAIL_WALL_T / 25.4:.2f}in ({fmt_mm(FP_RAIL_WALL_T)}) legs, {FP_RAIL_WEB_T / 25.4:.2f}in ({fmt_mm(FP_RAIL_WEB_T)}) base. Grainger 795M51, 8 ft ({FP_RAIL_STOCK_LEN}mm) sticks.",
-        f"2. Cut lengths are wall-to-wall less the end hardware: BR less 2× combined corner plate {WALKWAY_WIDE_BRACKET_T}mm "
+        f"2. Cut lengths are wall-to-wall less the end hardware: BR less 2× combined corner plate {fmt_in(WALKWAY_WIDE_BRACKET_T)} "
         f"(no end flange). Every rail END screwed to a seat (BR, TR both ends) takes 2× M8 flat-head "
         f"DOWN through the bottom flange into the tapped seat (F9 / F11); TR less 2× saddle back-plate + upstand, {FP_SADDLE_RAIL_END}mm (Sheet F9); the left rail is "
         f"cut at Yd {LEFT_CUT_YD} into a REMOVABLE (near saddle → cut) and a fixed STUB (cut → far flange, 2× M8 down into its seat, Sheet F10); the REMOVABLE drops "
@@ -3820,7 +3820,7 @@ def sheet_f11():
         draw_dim_v(ax, W + 14, 0, hz[0], fmt_mm(hz[0]), fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 14, hz[0], hz[1], fmt_mm(hz[1] - hz[0]), fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 34, 0, rseat[1], fmt_mm(rseat[1]), fs=5.0, font=FONT, right=True)
-        leader(ax, up_x + 4, ctop - 4, up_x, sz0 + 70, f"walkway beam SEAT + UPSTAND —\none L cleat ({seat_t}mm seat, {RWK_UPSTAND_T} × {FP_BR_CLEAT_UP_H}mm\nupstand, {cleat_d}mm deep); the beam\n(dashed) sits on the seat, locked by\none M6 screw through the upstand", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, up_x + 4, ctop - 4, up_x, sz0 + 70, f"walkway beam SEAT + UPSTAND —\none L cleat ({seat_t}mm seat, {fmt_in(RWK_UPSTAND_T)} × {FP_BR_CLEAT_UP_H}mm\nupstand, {cleat_d}mm deep); the beam\n(dashed) sits on the seat, locked by\none M6 screw through the upstand", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, rseat[0] + 50, rseat[1] + 6, W + 20, H * 0.8, "BR RAIL SEAT", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, rseat[0] + 30, rseat[1] + 12, W * 0.5, H + 12, "BR rail sits on the seat, end butting the plate;\n2× M8 flat-head down into the seat (Sheet F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, hx[1] + 5, hz[0] + 5, W + 10, hz[0] + 30, "4× Ø13.5 (M12)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
@@ -3837,7 +3837,7 @@ def sheet_f11():
         dim_z = sz0 - 14
         ax.plot([RWK_LOCK_YD_PLATE] * 2, [lock_z, dim_z], **WIT)
         draw_dim_h(ax, 0, RWK_LOCK_YD_PLATE, dim_z, fmt_mm(RWK_LOCK_YD_PLATE), fs=4.6, font=FONT, above=False)
-        draw_dim_h(ax, 0, 10, H + 8, fmt_mm(WALKWAY_WIDE_BRACKET_T), fs=5.0, font=FONT)
+        draw_dim_h(ax, 0, 10, H + 8, fmt_in(WALKWAY_WIDE_BRACKET_T), fs=5.0, font=FONT)
         draw_dim_h(ax, 10, 10 + rseat[4], rseat[1] + 22, fmt_mm(rseat[4]), fs=5.0, font=FONT)
         draw_dim_h(ax, 10, 10 + cleat_d, ctop + 8, fmt_mm(cleat_d), fs=5.0, font=FONT)
         draw_dim_v(ax, 75, sz0, utop, fmt_mm(utop - sz0), fs=5.0, font=FONT, right=True)
@@ -3871,9 +3871,9 @@ def sheet_f11():
 
     notes = [
         "BR COMBINED CORNER PLATE — 2 OFF (near + far wall, X = RAIL_X_R) · A36 · shared by the BR film rail and the walkway right beam:",
-        f"1. PLATE {fmt_num(W)}×{fmt_num(H)}×{WALKWAY_WIDE_BRACKET_T}mm + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
+        f"1. PLATE {fmt_num(W)}×{fmt_num(H)}mm × {fmt_in(WALKWAY_WIDE_BRACKET_T)} + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
         f"2. Welded to the plate's inboard face (6mm fillet all round): walkway beam SEAT + UPSTAND as ONE L cleat {cleat_d}mm deep — seat {fmt_num(cw)}×{seat_t}mm, "
-        f"upstand {RWK_UPSTAND_T}×{fmt_mm(FP_BR_CLEAT_UP_H)} standing on the seat, bottoms aligned; weld it with the seat top one beam depth — {fmt_stock(RWK_AH)} — under the walkway arm top "
+        f"upstand {fmt_in(RWK_UPSTAND_T)} × {fmt_mm(FP_BR_CLEAT_UP_H)} standing on the seat, bottoms aligned; weld it with the seat top one beam depth — {fmt_stock(RWK_AH)} — under the walkway arm top "
         f"(the beam sits on the seat; 1× M6×{RWK_LOCK_SIDE_L} hex from outboard, through {fmt_dia(RWK_LOCK_CLR_D)} in the upstand into an M6 rivet nut in its side wall, locks it — hole on the beam's mid-depth, {fmt_dia(RWK_LOCK_SPOT_D)} × {fmt_mm(RWK_LOCK_SPOT_DEPTH)} spot-face on the beam side for the nut's flange), BR RAIL SEAT {rseat[2]}×{rseat[4]}×{rseat[3]}mm, 2× M8 tapped through on its centerline (View B).",
         "3. The BR rail has NO end flange: its end butts the plate face and 2× M8×12 A4 flat-head screw it DOWN through the bottom flange (countersunk flush, Sheet F2) into the seat.",
         "4. Walkway side of this plate: walkway Sheet 3 (WF3 bolts · WW9 welds). Zinc-rich prime after welding.",

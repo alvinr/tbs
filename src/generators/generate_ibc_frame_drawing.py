@@ -150,7 +150,7 @@ WH_HEAD_SHIM = WALL_BOLT_HEAD_SHIMS * M12_WASHER_T   # shim washers under the WH
 # Floor flange foot (under each corridor upright)
 FOOT_PLATE   = IBC_FOOT_PLATE     # 150mm along X
 FOOT_PLATE_D = IBC_FOOT_PLATE_D   # 100mm along Yd — upright + corridor-side tab
-FOOT_PLATE_T = IBC_FOOT_PLATE_T   # 12mm thick
+FOOT_PLATE_T = IBC_FOOT_PLATE_T
 PT           = FLOOR_PLATE_T       # floor-anchor sub-plate (strongback) thickness — the feet SIT ON it, so the
                                    # upright base rises by PT and the post is cut shorter by PT (frame top fixed)
 FOOT_BOLT_D  = IBC_FOOT_BOLT_D    # M12
@@ -160,7 +160,7 @@ BASE_Z       = cwp.FRAME_BASE_Z   # upright + bottom-ring base: floor → sub-pl
 TEK_L        = 3.5 * 25.4         # FA1 #14 × 3½in self-driller (ibcf-floor-tek), from the sub-plate top down
 
 # Weld marks counted from the frame (the schedule on Sheet 6): every ring rail is welded at both ends; the FRONT
-# bottom rail is the narrowed 20×35 bar (W9), the other 7 rails are 2in SHS (W1).
+# bottom rail is the narrowed 7/8 × 1-1/2in bar (W9), the other 7 rails are 2in SHS (W1).
 N_RING_RAIL_ENDS = 2 * 2 * 4                       # 2 rings × 4 rails × 2 ends
 N_W9 = 2                                           # front bottom rail, both ends
 N_W1 = N_RING_RAIL_ENDS - N_W9
@@ -251,7 +251,7 @@ def _break(ax, x, y0, y1, *, amp=8, zo=11):
 # Floor flange foot helpers (anchor each corridor upright to the container floor)
 # ═══════════════════════════════════════════════════════════════════════════════
 def _foot_elev(ax, x0, w, *, zo=7):
-    """Welded 12mm floor foot in elevation (edge-on), spanning x0..x0+w and sitting ON the floor-anchor sub-plate
+    """Welded floor foot in elevation (edge-on), spanning x0..x0+w and sitting ON the floor-anchor sub-plate
     (drawn once per view by `_subplate_elev`): sub-plate 0..PT, foot PT..BASE_Z, upright from BASE_Z."""
     _rhs_rect(ax, x0, PT, w, FOOT_PLATE_T, fc=C_STEEL, lw=1.4, zo=zo)
 
@@ -479,11 +479,11 @@ def sheet1():
         _rhs_rect(ax, uyd, BASE_Z, FRAME_RHS, TOP_Z - BASE_Z, alpha=0.85, hatch="///")   # stands on the foot plate (on the sub-plate)
 
     # Rings tie the near & far uprights across the corridor: the top ring (2in SHS); at the bottom the narrowed FRONT
-    # rail (a 20×35 bar, W9), with the BACK bottom rail (2in SHS) seen above it, behind.
+    # rail (a 7/8 × 1-1/2in bar, W9), with the BACK bottom rail (2in SHS) seen above it, behind.
     ring_y0, ring_w = POST_NEAR_YD + FRAME_RHS, POST_FAR_YD - (POST_NEAR_YD + FRAME_RHS)
     _rhs_rect(ax, ring_y0, TOP_Z - FRAME_RHS, ring_w, FRAME_RHS, fc=C_FRAME, alpha=0.7, lw=1.2, zo=6)
     _rhs_rect(ax, ring_y0, BASE_Z, ring_w, FRAME_RHS, fc=C_FRAME, alpha=0.25, lw=0.8, zo=5)          # back bottom rail (behind)
-    _rhs_rect(ax, ring_y0, BASE_Z, ring_w, IBC_FRONT_RAIL_H, fc=C_STEEL, alpha=0.9, lw=1.2, zo=6)    # front bottom rail (20×35 bar)
+    _rhs_rect(ax, ring_y0, BASE_Z, ring_w, IBC_FRONT_RAIL_H, fc=C_STEEL, alpha=0.9, lw=1.2, zo=6)    # front bottom rail (7/8 × 1-1/2in bar on edge)
 
     # Floor feet on the ONE floor-anchor sub-plate — corridor-only, between the uprights' outer faces. Each foot's FA2
     # bolt pair sits in its corridor-side tab (the X pair overlaps in this view).
@@ -624,13 +624,13 @@ def sheet1():
 
     leader(ax, (POST_NEAR_YD + FRAME_RHS / 2), (PT + FOOT_PLATE_T / 2),
            (POST_NEAR_YD - 70), (-30),
-           f"FLOOR FOOT (FA2)\n{FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T} PLATE, {FOOT_BOLT_N}× M12 IN THE\nCORRIDOR-SIDE TAB TO THE FLOOR-ANCHOR\nSUB-PLATE (FA1 → cross-members) (×4, one per leg)",
+           f"FLOOR FOOT (FA2)\n{FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}mm × {fmt_in(FOOT_PLATE_T)} PLATE, {FOOT_BOLT_N}× M12 IN THE\nCORRIDOR-SIDE TAB TO THE FLOOR-ANCHOR\nSUB-PLATE (FA1 → cross-members) (×4, one per leg)",
            color=C_OUT, fs=5.5, ha="left", va="top",
            arrow_style="-|>", font=FONT)
 
     leader(ax, (POST_FAR_YD - FRAME_RHS), (BASE_Z + IBC_FRONT_RAIL_H / 2),
            (FAR_COL_L + 120), (-30),
-           f"FRONT BOTTOM RAIL (W9)\n{IBC_FRONT_RAIL_W}×{IBC_FRONT_RAIL_H} BAR, flush with the uprights' +X face,\nrunning BETWEEN each front foot's 2 bolts",
+           f"FRONT BOTTOM RAIL (W9)\n{fmt_in(IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(IBC_FRONT_RAIL_H)} BAR, flush with the uprights' +X face,\nrunning BETWEEN each front foot's 2 bolts",
            color=C_OUT, fs=5.5, ha="right", va="top",
            arrow_style="-|>", font=FONT)
 
@@ -766,7 +766,7 @@ def sheet2():
     for rz in (BASE_Z, TOP_Z - FRAME_RHS):
         _rhs_rect(ax, FX_FRONT + FRAME_RHS, rz, FRAME_FOOTPRINT_D - FRAME_RHS, FRAME_RHS,
                   fc=C_FRAME, alpha=0.5, lw=1.2, zo=4)
-    # The FRONT bottom Yd-rail (20×35 bar) runs along Yd flush with the front uprights' +X face — end-on, hidden
+    # The FRONT bottom Yd-rail (7/8 × 1-1/2in bar) runs along Yd flush with the front uprights' +X face — end-on, hidden
     # behind the near upright here — between the front foot's two FA2 bolts.
     ax.add_patch(Rectangle((FX_FRONT + FRAME_RHS - IBC_FRONT_RAIL_W, BASE_Z), IBC_FRONT_RAIL_W, IBC_FRONT_RAIL_H,
                            fc="none", ec=C_OUT, lw=1.0, ls=(0, (3, 2)), zorder=9))
@@ -779,7 +779,7 @@ def sheet2():
         _foot_bolt_heads(ax, (fcx - FOOT_BOLT_PCD / 2, fcx + FOOT_BOLT_PCD / 2), zo=10)
     leader(ax, (FX_FRONT + FRAME_RHS - IBC_FRONT_RAIL_W / 2), (BASE_Z + IBC_FRONT_RAIL_H),
            (FX_FRONT + FRAME_RHS + 60), (BASE_Z + 150),
-           f"FRONT BOTTOM RAIL {IBC_FRONT_RAIL_W}×{IBC_FRONT_RAIL_H} BAR\n(end-on, hidden) — between the\nfront foot's 2 FA2 bolts (W9)",
+           f"FRONT BOTTOM RAIL {fmt_in(IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(IBC_FRONT_RAIL_H)} BAR\n(end-on, hidden) — between the\nfront foot's 2 FA2 bolts (W9)",
            color=C_OUT, fs=5.2, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Direct-stack junction line (top tier on its mat over the lower cage — no deck) ──────
@@ -888,7 +888,7 @@ def sheet2():
         "SIDE ELEVATION NOTES (RESTRAINT-ONLY FRAME):",
         f"1. DEEP 4-LEG BOX at the IBC front: a FRONT upright pair at the corridor mouth + a BACK pair {FRAME_FOOTPRINT_D}mm behind, tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the direct-stacked totes need only restraint.",
         f"2. Totes DIRECT-STACK cage-on-cage, each on a {fmt_in(IBC_MAT_T)} rubber friction mat (bottom tier on its floor mat, top tier at Z{fmt_num(PLATFORM_Z)}; no deck, {fmt_mm(IBC_CEILING_CLEARANCE_MM)} ceiling headroom). Restraint = box + front retaining bars + lashing.",
-        f"3. Each upright base (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm foot plate, {FOOT_BOLT_N}× M12 (corridor-side tab) to the ONE corridor-only floor-anchor sub-plate (self-taps to the cross-members, §3.6); front feet clear the tray.",
+        f"3. Each upright base (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}mm × {fmt_in(FOOT_PLATE_T)} foot plate, {FOOT_BOLT_N}× M12 (corridor-side tab) to the ONE corridor-only floor-anchor sub-plate (self-taps to the cross-members, §3.6); front feet clear the tray.",
         f"4. Front retaining bars (Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}) stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
         f"5. RIGHT-WALKWAY CANTILEVER ARMS: 2× {fmt_shape(RWK_ARM_W, RWK_AH)} SOLID steel bar project off the front to carry the walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
     ]
@@ -960,7 +960,7 @@ def sheet3():
     for fy0, flen in ((NEAR_COL_R - CLEAT_LEN_C, CLEAT_FP_LEN_C), (FAR_COL_L - FRAME_RHS, CLEAT_FP_LEN_C),
                       (HANGER_T, WH_SEAT_END - HANGER_T), (FRAME_FOOTPRINT_W - WH_SEAT_END, WH_SEAT_END - HANGER_T)):
         ax.add_patch(Rectangle((FX_FRONT - CLEAT_T, fy0), CLEAT_T, flen, fc=C_FRAME, ec=C_OUT, lw=0.8, zorder=6))
-    # The narrowed FRONT bottom rail (20×35 bar) lies under the top ring, flush with the uprights' +X face (hidden).
+    # The narrowed FRONT bottom rail (7/8 × 1-1/2in bar) lies under the top ring, flush with the uprights' +X face (hidden).
     ax.add_patch(Rectangle((FX_FRONT + FRAME_RHS - IBC_FRONT_RAIL_W, POST_NEAR_YD + FRAME_RHS), IBC_FRONT_RAIL_W,
                            POST_FAR_YD - (POST_NEAR_YD + FRAME_RHS), fc="none", ec=C_OUT, lw=1.0, ls=(0, (3, 2)), zorder=8))
 
@@ -1023,7 +1023,7 @@ def sheet3():
            color=C_OUT, fs=5, ha="right", va="bottom", arrow_style="-|>", font=FONT)
     leader(ax, (FX_FRONT + FRAME_RHS - IBC_FRONT_RAIL_W / 2), (_foot_yd(POST_NEAR_YD)[2]),
            (FX_FRONT + FRAME_RHS + 90), (POST_NEAR_YD - 60),
-           f"FRONT BOTTOM RAIL {IBC_FRONT_RAIL_W}×{IBC_FRONT_RAIL_H} BAR (hidden,\nunder the top ring) — between each\nfront foot's 2 FA2 bolts (W9)",
+           f"FRONT BOTTOM RAIL {fmt_in(IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(IBC_FRONT_RAIL_H)} BAR (hidden,\nunder the top ring) — between each\nfront foot's 2 FA2 bolts (W9)",
            color=C_OUT, fs=5, ha="left", va="top", arrow_style="-|>", font=FONT, lbl_bg=True)
 
     # ── Dimensions ──────────────────────────────────────────────────────────
@@ -1056,7 +1056,7 @@ def sheet3():
     # ── Notes ───────────────────────────────────────────────────────────────
     notes = [
         "PLAN VIEW NOTES (RESTRAINT-ONLY FRAME):",
-        f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {FRAME_FOOTPRINT_D}mm apart) between Yd {NEAR_COL_R}/{FAR_COL_L} (outer faces) on {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm floor feet ({FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
+        f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {FRAME_FOOTPRINT_D}mm apart) between Yd {NEAR_COL_R}/{FAR_COL_L} (outer faces) on {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}mm × {fmt_in(FOOT_PLATE_T)} floor feet ({FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
         f"2. Front retaining bars ({BAR_STOCK} RHS) run in Yd at the IBC front (wall → upright per column), front face flush with the uprights' front face, and stop the totes sliding out the front; each end drops into an L-cleat whose front plate (dark, on the −X face) is screwed to the bar — the corridor end's plate laps the upright and is welded to it (BC-C, W3), the wall end's is on the wall hanger (BC-W).",
         f"3. {CORRIDOR_W}mm plumbing corridor (Yd {NEAR_COL_R}-{FAR_COL_L}) stays clear between the IBC columns.",
         f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
@@ -1432,8 +1432,8 @@ def sheet5():
     draw_dim_h(ax, XIN1, XOUT0, zc, fmt_mm(GAP), fs=5.5, font=FONT, above=False)                 # clear gap
     draw_dim_h(ax, XOUT0, XOUT1, zc, fmt_stock(RWK_BEARER_W), fs=5.5, font=FONT, above=False)      # outer notch width
     draw_dim_h(ax, XOUT1, XUP - ep_x, zc, fmt_mm(STUB), fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
-    draw_dim_h(ax, XUP - ep_x, XUP, zc, fmt_mm(EP_MM), fs=5.0, font=FONT, above=False, lbl_bg=True)   # end-plate (welded to the arm end; fills to the upright face — part of the reach)
-    draw_dim_h(ax, XT, XUP, zc - 42, f"REACH {fmt_mm(REACH)} (incl. {fmt_mm(EP_MM)} end-plate)", fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, XUP - ep_x, XUP, zc, fmt_in(EP_MM), fs=5.0, font=FONT, above=False, lbl_bg=True)   # end-plate (welded to the arm end; fills to the upright face — part of the reach)
+    draw_dim_h(ax, XT, XUP, zc - 42, f"REACH {fmt_mm(REACH)} (incl. {fmt_in(EP_MM)} end-plate)", fs=5.5, font=FONT, above=False)
 
     # ── PLAN VIEW — top-down: each half-lap is a full-width crossing (notch = beam width) ──
     _dcell(ax, 20, 500, 1320, 280, f"PLAN VIEW (top-down)  ·  each notch is a FULL-WIDTH half-lap (beam width {fmt_stock(RWK_BEARER_W)})")
@@ -1467,8 +1467,8 @@ def sheet5():
     draw_dim_h(ax, XIN1, XOUT0, zcp, fmt_mm(GAP), fs=5.5, font=FONT, above=False)                 # clear gap
     draw_dim_h(ax, XOUT0, XOUT1, zcp, fmt_stock(RWK_BEARER_W), fs=5.5, font=FONT, above=False)      # outer notch width
     draw_dim_h(ax, XOUT1, XUP - ep_x, zcp, fmt_mm(STUB), fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
-    draw_dim_h(ax, XUP - ep_x, XUP, zcp, fmt_mm(EP_MM), fs=5.0, font=FONT, above=False, lbl_bg=True)   # end-plate (part of the reach)
-    draw_dim_h(ax, XT, XUP, zcp - 34, f"REACH {fmt_mm(REACH)} (incl. {fmt_mm(EP_MM)} end-plate)", fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, XUP - ep_x, XUP, zcp, fmt_in(EP_MM), fs=5.0, font=FONT, above=False, lbl_bg=True)   # end-plate (part of the reach)
+    draw_dim_h(ax, XT, XUP, zcp - 34, f"REACH {fmt_mm(REACH)} (incl. {fmt_in(EP_MM)} end-plate)", fs=5.5, font=FONT, above=False)
 
     # ── END-PLATE — BEARING-TYPE, both bolts ABOVE the arm; rail ghosted below (no bolt near it) ──
     _dcell(ax, 20, 40, 500, 440, "END-PLATE + REAR BACKING PLATE (×2)  ·  2× M12 ABOVE the arm")
@@ -1548,7 +1548,7 @@ def sheet5():
     # ── NOTES — standard block along the bottom, above the title block (single bordered box) ──
     draw_notes(ax, [
         f"NOTES — WALKWAY CANTILEVER ARM (×2, one per IBC FRONT upright; {fmt_shape(RWK_ARM_W, RWK_AH)} SOLID steel bar):",
-        f"1. Reach {fmt_mm(REACH)} = arm length (upright FACE → tip), INCL. the {fmt_mm(EP_MM)} end-plate; the arm-steel stub from the outer notch to the arm end = {fmt_mm(STUB)}.",
+        f"1. Reach {fmt_mm(REACH)} = arm length (upright FACE → tip), INCL. the {fmt_in(EP_MM)} end-plate; the arm-steel stub from the outer notch to the arm end = {fmt_mm(STUB)}.",
         f"2. Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {fmt_mm(RWK_X_UP - RWK_X_R)} from the post, inner at the tip, {fmt_mm(GAP)} clear.",
         f"3. Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])};  POST (M≈{m_post:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['outer'])} (SF≈{sf_post:.1f}) — the beam's {fmt_mm(BEAM_KEEP['outer'])} notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
         f"4. HOLD-DOWN: 1× M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} flat-head per lap (×4), DOWN from the top through the beam's top wall (countersunk flush) into an M{RWK_HL_SCREW_D} tap in the solid arm — installs in place. Datum = arm TOP Z{fmt_num(RWK_ARM_TOP)} (grate seat); the {fmt_in(RWK_AH)} bar hangs below it.",
@@ -1599,7 +1599,7 @@ def sheet6():
     for ux in (xL, xR):
         _rhs_rect(ax, ux - upw / 2, zb, upw, zt - zb, fc=C_FRAME, zo=5)          # upright
         ax.add_patch(Rectangle((ux - 55, zb - 22), 110, 22, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))  # foot plate (sits ON the sub-plate; post cut shorter by the plate thickness)
-    rail_h = upw * IBC_FRONT_RAIL_H / FRAME_RHS        # the front bottom rail is the narrowed 20×35 bar (W9)
+    rail_h = upw * IBC_FRONT_RAIL_H / FRAME_RHS        # the front bottom rail is the narrowed bar (W9)
     for rz, rh in ((zb, rail_h), (zt - upw, upw)):     # bottom + top rings tie the near+far uprights across the corridor
         ax.add_patch(Rectangle((xLi, rz), xRi - xLi, rh, fc=C_FRAME, ec=C_OUT, lw=1.4, zorder=4))
     leader(ax, xL - 78, zb - 30, wallL - 10, zb - 88,
@@ -1680,7 +1680,7 @@ def sheet6():
         f"W6 — Ribbon cross-beam ↔ walkway bearer: {W['W6']}mm fillet, both ends (×{G['n_ribbon']} — on the plumbing-corridor ribbon, not the tote frame).",
         f"W7 — Rear-panel L-bracket leg ↔ back upright inboard face: {W['W7']}mm fillet, both leg edges (×{G['n_rear_brk']}, at the shirt spacer-block heights; RP2).",
         f"W8 — Walkway-arm CJ end-plate ↔ arm end: {W['W8']}mm fillet, ALL ROUND (×{G['n_arms']}; the arm weldment, Sheet 5).",
-        f"W9 — Front bottom rail ({IBC_FRONT_RAIL_W}×{IBC_FRONT_RAIL_H} bar) ↔ front upright: {W['W9']}mm fillet, ALL-AROUND (×{N_W9} rail ends).",
+        f"W9 — Front bottom rail ({fmt_in(IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(IBC_FRONT_RAIL_H)} bar) ↔ front upright: {W['W9']}mm fillet, ALL-AROUND (×{N_W9} rail ends).",
         "Grind zinc back at all weld zones. The side-board L-brackets are screwed with countersunk thread-cutting screws (SP2 — no hot work on the finished frame).",
     ], 44, -70, spacing=24, fs=6.6, font=FONT, width=1200)
 
@@ -1815,7 +1815,7 @@ def sheet7():
     draw_notes(ax, [
         "MATERIAL + FABRICATION NOTES (IBC-CORRIDOR METAL FRAME):",
         f"1. All frame RHS: {RHS_IN} steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {IBC_WELD_LEG['W1']}mm, W2 foot↔upright {IBC_WELD_LEG['W2']}mm, W3 BC-C cleat front plate↔upright front face {IBC_WELD_LEG['W3']}mm (top + bottom), W4 lashing ring {IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {IBC_WELD_LEG['W8']}mm, W9 front bottom rail {IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
-        f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
+        f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}mm × {fmt_in(FOOT_PLATE_T)} plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
         f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {HANGER_T}mm inside wall plate, W5). Nothing passes through the bar or past the tote face.",
         f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×{IBC_WH_BOLT_L} (WH, hex heads outside on a flat washer + {WALL_BOLT_HEAD_SHIMS} shims, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
         f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Detail B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",

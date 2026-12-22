@@ -212,7 +212,7 @@ def sheet1():
                                fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=0.85))
 
     # Top + bottom rings tie the near & far uprights (deep-box front ring pair, seen edge-on). The FRONT bottom rail is
-    # the narrowed 20×35 bar; the back bottom rail (2in SHS) shows above it, behind.
+    # the narrowed 7/8 × 1-1/2in bar; the back bottom rail (2in SHS) shows above it, behind.
     ring_y0 = near_col_r + FRAME_RHS
     ring_w  = (far_col_l - FRAME_RHS) - ring_y0
     for rz, rh, al in ((top_z - FRAME_RHS, FRAME_RHS, 0.8), (base_z, FRAME_RHS, 0.3), (base_z, IBC_FRONT_RAIL_H, 0.8)):
@@ -315,7 +315,7 @@ def sheet1():
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
         f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm, on {IBC_MAT_N_STRIPS // 4} rubber friction pads ({fmt_in(IBC_MAT_T)} SBR, {fmt_in(IBC_MAT_STRIP_W)} × {fmt_in(IBC_MAT_STRIP_L)}, 3 per pallet runner). Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
-        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet "
+        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}mm x {fmt_in(IBC_FOOT_PLATE_T)} floor feet "
         f"({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
         f"5. Front retaining bars (8x, 2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",

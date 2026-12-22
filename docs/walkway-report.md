@@ -63,7 +63,7 @@ The 300mm width is kept for now. Widening to 457mm would cover more of the open 
 every wall-bracket arm (the 510mm widened arm already needs the 3×1 tube at SF 1.80), so it would
 mean re-sizing the brackets and re-checking tray access.
 
-The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 8–10mm bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (the arms reach 310mm, 510mm in the widened zone, so the inner edge bears on the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. A piece that ends on a cantilever arm covers the whole arm: the widened near panel runs an ear past each transition joint (§3.2) and the left punch-out tab runs half an arm past its end brackets (§5.3). The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
+The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 5/16in and 3/8in bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (the arms reach 310mm, 510mm in the widened zone, so the inner edge bears on the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. A piece that ends on a cantilever arm covers the whole arm: the widened near panel runs an ear past each transition joint (§3.2) and the left punch-out tab runs half an arm past its end brackets (§5.3). The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ---
 
@@ -76,7 +76,7 @@ the processing tray, butting the left and right walkways at each end.
 
 ### 3.1 Cantilever Bracket Design
 
-Each bracket is a welded assembly — an 8mm steel plate (vertical mounting leg + gusset) with a
+Each bracket is a welded assembly — a 5/16in steel plate (vertical mounting leg + gusset) with a
 **2×1×0.120in steel tube arm** welded on, which carries the US IBC/OSHA 300 lbf tip load at SF 2.1 (§9).
 
 | Component | Dimensions | Function |
@@ -141,7 +141,7 @@ engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
 pattern — two lower bolts straddling the 10mm gusset at ±32mm X, two upper 35mm above
-the deck — through the same 350×200×6mm reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+the deck — through the same 350×200mm × 1/4in reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Width transition:** The fixed near deck is three grate panels — standard, widened, standard — that
 butt at the two transition brackets (the door-end band ahead of them is a separate lift-out, §5.4) (the end widened brackets), where the grating changes from
@@ -233,7 +233,7 @@ carry stiffly on the corner supports alone (load check: §9).
 | Corner | Support | Fixing |
 |--------|---------|--------|
 | Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one M6×40 hex screw down through it into a tapped hole (WF7) |
-| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one M6×20 hex screw from outboard into a rivet nut in its side wall (WF7) |
+| Right, near + far | **Combined corner plate** — a single 3/8in plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one M6×20 hex screw from outboard into a rivet nut in its side wall (WF7) |
 
 The **combined corner plate** is the key coupling: the walkway's right long beam
 and the film plane's bottom-right rail terminate at the same position, so a
@@ -276,8 +276,8 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 
 | Component | Specification |
 |-----------|--------------|
-| Post (×5) | 2×2×0.120in steel SHS, 99mm tall, standing on its 8mm foot plate on the 8mm floor-anchor sub-plate (outside the tray; trimmed by both plates so deck level and clearances hold) |
-| Foot plate | 165×60×8mm steel plate, bolted with **4× M12×30** into the sub-plate's tapped bosses (§5.2) |
+| Post (×5) | 2×2×0.120in steel SHS, 99mm tall, standing on its 5/16in foot plate on the 5/16in floor-anchor sub-plate (outside the tray; trimmed by both plates so deck level and clearances hold) |
+| Foot plate | 165×60mm × 5/16in steel plate, bolted with **4× M12×30** into the sub-plate's tapped bosses (§5.2) |
 | Arm — standard (×2) | 2×1×0.120in steel tube reaching X=580mm, the grate inner edge (SF 2.06) |
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
 | Positions | Yd 250 / 800 / 1,180 / 1,560 / 2,110 |
@@ -303,13 +303,13 @@ sill and steel cross-members, each good for ~5.3 kN in 4mm steel.
 
 The five floor-legs — and the hinged panel's pivot post, whose floor plate sits on the far end — do **not** screw straight into the floor. They bolt to one continuous steel **sub-plate** (a strongback) that lies flat on the floor, self-taps down into the door-end sill and the cross-members it spans (WF4a), and carries tapped bosses the leg feet bolt up into (WF4b). The plate runs from the first leg to 5mm short of the far wall so the pivot post's 170 × 140mm × ¾in floor plate lands on it too, bolted through 4 clearance holes into M12 weld nuts welded under the plate, each in a Ø24 × 18mm counterbore in the floor ply instead of a relief ([Hinged Panel Report §5.5](hinged-panel-report.md#55-pivot-post-assembly)). This is the project-wide floor-anchoring standard, shared with the IBC frame feet (see [IBC Stacking Report §3.6](ibc-stacking-report.md#36-floor-anchoring-sub-plate-strongback-standard)).
 
-Each WF4b M12×30 passes through the 8mm leg foot and the plate's thread and leaves ~14mm of tail below the plate, so a **Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief instead of bottoming on the ply, so the bolt clamps the foot rather than jacking the plate off the floor. The relief is drawn in the anchor stack on the floor-anchoring sheet below.
+Each WF4b M12×30 passes through the 5/16in leg foot and the plate's thread and leaves ~14mm of tail below the plate, so a **Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief instead of bottoming on the ply, so the bolt clamps the foot rather than jacking the plate off the floor. The relief is drawn in the anchor stack on the floor-anchoring sheet below.
 
 A plate is needed because container cross-members are **not dimensionally standardized**: [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container is flat-bottomed), and [the pitch and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) — [CIMC](https://www.cimc-equilink.com/media/3659.html) uses a ~45mm-flange C-section at ~300mm, but it is not guaranteed. The continuous plate removes the lottery: it runs from the door-end sill (guaranteed bottom-end-rail steel) across the first cross-members, and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf)) fix it down wherever the steel actually is. The map and the standard are drawn on the floor-anchoring sheets:
 
 ![Floor Anchoring — Sub-Plate (Strongback) Standard: cross-member map + plate footprints + anchor stack](assets/floor-anchor-map.png)
 
-> **Plate dimensions are container-dependent.** The ~2,170×280×8mm plate size, the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the sill and cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed steel. The leg positions and their foot bolt pattern do **not** change — only the plate adapts to the box.
+> **Plate dimensions are container-dependent.** The ~2,170×280mm × 5/16in plate size, the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the sill and cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed steel. The leg positions and their foot bolt pattern do **not** change — only the plate adapts to the box.
 
 ### 5.3 Drum-Exit Punch-Out
 
@@ -448,12 +448,12 @@ so they cannot drift from the geometry.
 | Wall bolt tension (M12 8.8) | 3110 N | 60696 N | 20 | root-moment couple, 133 mm lever |
 | Reinforcing plate → outer crests (WW4) | 3110 N | 203616 N | 65 | 5 mm stitch welds, 200 mm (2 × 50 mm on each of the 2 bridged crests) |
 | Crush sleeve under preload | 122 MPa | 250 MPa | 2.05 | Ø25.4/Ø15.9 tube, 37.5 kN at 90 N·m; bears on the 1.6 mm sheet at SF 2.83 (Corten 345 MPa) |
-| Wall-bolt length (M12×75, 2 head shims) | needs 73 mm | 75 mm | — | grip 44 mm std / 46 mm widened = 6 plate + 30 corrugation (one 1.6 mm sheet) + 8/10 leg; protrudes 5.7–7.7 mm past the nut |
+| Wall-bolt length (M12×75, 2 head shims) | needs 73 mm | 75 mm | — | grip 44 mm std / 46 mm widened = 6.4 plate + 30 corrugation (one 1.6 mm sheet) + 7.9/9.5 leg; protrudes 5.8–7.4 mm past the nut |
 | Floor-leg STD arm | 406 N·m | 838 N·m | 2.06 | 2×1×0.120, 305 mm cant. |
 | Floor-leg punch-out arm | 807 N·m | 1605 N·m | 1.99 | 4×1×0.120, 605 mm cant. |
 | Floor-leg post | 807 N·m | 2158 N·m | 2.68 | 2×2×0.120 SHS |
 | Floor-leg uplift → sub-plate | 2445 N/fixing | 5300 N | 2.17 | leg bolts to the sub-plate (§5.2); self-drilling TEKs carry the couple into the sill/members, 2 outboard over the 165 mm foot |
-| Combined corner plate | 1612 N | 161856 N | 100 | 10 mm plate, 4× M12; shared with the BR film rail |
+| Combined corner plate | 1612 N | 161856 N | 100 | ⅜in plate, 4× M12; shared with the BR film rail |
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
 | Soffit clearance — spray beam | beam top Z73–84 | soffit Z89.6 | — | min 5.1 mm at the far end of travel (Yd2280) |
 | Cranked inner beam — miter welds (WW10) | 354 N·m | 250 MPa | 2.5 | 300 lbf at the bend nearest midspan of the 1,063 mm far-arm → cleat span; 45° bend = bending + torsion, 100 MPa von Mises in the tube; CJP miter butt develops the tube |
@@ -513,9 +513,9 @@ practical fillets for the plate thickness.
 <!-- BEGIN load:welds -->
 | Mark | Weld | Leg | Basis / check |
 |------|------|-----|---------------|
-| WW1 | Std bracket 2×1 arm → 8mm leg (GOVERNING) | 5mm all-round | root M 414 N·m → 321 N/mm vs 1018 N/mm, SF 3.2 |
-| WW2 | Widened 3×1 arm → 10mm leg (GOVERNING) | 5mm all-round | root M 681 N·m → SF 2.9 |
-| WW3 | Gusset → leg + gusset → arm | 5mm | braces the arm root; AWS D1.1 min for 8/10mm plate |
+| WW1 | Std bracket 2×1 arm → 5/16in leg (GOVERNING) | 5mm all-round | root M 414 N·m → 321 N/mm vs 1018 N/mm, SF 3.2 |
+| WW2 | Widened 3×1 arm → ⅜in leg (GOVERNING) | 5mm all-round | root M 681 N·m → SF 2.9 |
+| WW3 | Gusset → leg + gusset → arm | 5mm | braces the arm root; AWS D1.1 min for 5/16 / ⅜in plate |
 | WW4 | Reinforcing plate → outer corrugation crests | 5mm stitched, 2 × 50mm on each of 2 crests | carries the wall-bolt tension into the wall (§9) |
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
@@ -601,7 +601,7 @@ are in the **IBC-frame** cut list, not here.
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |
 | **Stock summary (net, add kerf/waste)** | | | |
 | 2×1×0.120in tube | — | 8863 = 29.1 ft | — |
-| 3×1×0.120in tube | — | 2500 = 8.2 ft | — |
+| 3×1×0.120in tube | — | 2502 = 8.2 ft | — |
 | 4×1×0.120in tube | — | 1815 = 6.0 ft | — |
 | 2×2×0.120in SHS | — | 495 = 1.6 ft | — |
 | *IBC-post center arms (×2, solid 2×1 bar)* | | | *IBC-frame cut list* |

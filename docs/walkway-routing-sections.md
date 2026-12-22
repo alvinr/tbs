@@ -84,8 +84,8 @@ real X run**. Where two runs cross, the rear one breaks flush at the front one's
 (**blue in front, then brown, then gray waste**) is a drawing convention for legibility, **not** a
 depth statement — true depth is the Yd the projection drops. The pump column (P‑01 · P‑04 · P‑05 ·
 P‑03 + ACC‑01), the frame uprights and the rear panel are **ghosted context**; the bottom Yd‑rails
-float on the **Z20 sub‑plate + foot‑plate stack** (front rail narrowed, top Z55; back rail full RHS,
-top Z70.8). The IBC tote‑fill and draw lines, which belong to the IBC stack, are omitted here
+float on the **Z20.6 sub‑plate + foot‑plate stack** (front rail narrowed, top Z58.7; back rail full RHS,
+top Z71.4). The IBC tote‑fill and draw lines, which belong to the IBC stack, are omitted here
 — they are drawn in the [IBC‑stacking](ibc-stacking-report.md) plumbing views. The legend numbers every run.
 
 ## 6. Section F‑F — Through the Far Cantilever

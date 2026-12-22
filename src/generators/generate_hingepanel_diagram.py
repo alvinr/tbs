@@ -2007,7 +2007,7 @@ def _frame_ga(mirror=False):
            f"SILL = the cage's back BOTTOM rail\n(Z{fmt_num(LT_CAGE_BOT)}–{fmt_num(LT_CAGE_BOT + CR)}; the apron base brush sweeps it)", color=C_OUT, fs=6)
 
     # ── swinging-frame members (2×2×0.120in RHS) ──
-    vbar(yL, zbS, zT, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\neyes are on the near bay beams, Sheet 17)", (PH * 0.68, (-350, PH * 0.86)))
+    vbar(yL, zbS, zT, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\neyes are on the near bay beams, Sheet 17)", (PH * 0.68, (-350, PH * 0.55)))
     vbar(yR - RHS, zbS, zT)                                   # pivot-side vertical
     hbar(zTR, yL + RHS, yR - RHS)                             # top rail — butts between the two verticals
     for x0, x1 in ((yL + RHS, jL), (jR + RHS, yR - RHS)):     # corner-zone bottom rails + top beams (stile/pivot vert → jamb)

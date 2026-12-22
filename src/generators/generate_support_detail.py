@@ -10,6 +10,7 @@ boards EDGE-ON only; this is the dedicated fabrication sheet a shop builds from:
 
     Sheet 1  BOARD ELEVATIONS   — the four boards, face-on, dimensioned
     Sheet 2  MOUNTING DETAILS   — L-bracket flush-mount section + P-clip detail + schedule
+    Sheet 3  P-CLIP SETTING-OUT — every P-clip screw hole, ordinate-dimensioned from each board's datum corner
 
 Every board, bracket, cutout and clip is read from generate_corridor_water_panel.support_board_specs()
 — the list the 3D builder support_boards() is built from — so the drawing cannot drift from the model.
@@ -26,11 +27,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from tbs_constants import SP1_SCREW_L, SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H
 from tbs_constants import LC_3225T27, STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L, SP2_PILOT_D, SP2_CLEAR_D, DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock, _data_per_pt
 from tbs_title_block import title_block
 import generate_corridor_water_panel as cp
 
-TOTAL_SHEETS = 2
+TOTAL_SHEETS = 3
 C_BG = "white"
 
 # palette (C_OUT/C_DIM from tbs_constants)
@@ -280,7 +281,7 @@ def draw_sheet1():
         "NOTES:",
         f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(bw)} long to fit between the bracket screw legs in the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
         f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
-        f"3. {n_clips} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions; pipes are drawn over their clamped length.",
+        f"3. {n_clips} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions — screw holes set out on Sheet 3; pipes are drawn over their clamped length.",
         f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(by['far-upper']['run_clips'])} flush P-clips." if "far-upper" in by else "4. —",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(cp.DSW_H)}×{fmt_mm(cp.DSW_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
     ], 0.0, 1.0, 0.125, fs=7.0, title_fs=7.6, width=1.0, wrap=240, font=FONT)
@@ -489,6 +490,140 @@ def draw_sheet2():
     _save(fig, "support-detail-sheet2.png")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+ORD_FS = 5.6
+ORD_X_GAP, ORD_Z_GAP = 28, 28                 # board edge → ordinate tick row / column (mm)
+SO_MX_L, SO_MX_R, SO_MZ_LO, SO_MZ_HI = 120, 150, 290, 40   # setting-out panel margins round each board (mm)
+ORD_JOG, ORD_TXT = 12, 14                     # ordinate tick jog to its (spread) label · label offset past the tick (mm)
+DATUM_TRI_L, DATUM_TRI_H, DATUM_LBL = 24, 14, 30   # datum arrowhead length / half-height · label gap (mm)
+SO_DIM_W_DZ, SO_DIM_H_DX, SO_TITLE_DZ, SO_SUB_DZ = 165, 100, 215, 250   # board-size dims + panel title below the board (mm)
+
+
+def clip_hole(c):
+    """(X, Z) of a P-clip's screw hole on its board — the clamp tab's hole, HOLE_C off the pipe CL on the tab side,
+    exactly where clip_on_block() puts it."""
+    hc = cp.loop_clamp(c["kw"].get("rp", RP))["HOLE_C"]
+    tab = c["kw"].get("tab", 1)
+    return (c["x"] + tab * hc, c["z"]) if c["vertical"] else (c["x"], c["z"] + tab * hc)
+
+
+def _spread(vals, pitch):
+    """Label positions for sorted ordinate values: each at its value, pushed apart to at least `pitch`, the group
+    re-centred on its values so a cluster fans both ways."""
+    pos = list(vals)
+    for _ in range(50):
+        moved = False
+        groups, cur = [], [0]
+        for i in range(1, len(pos)):
+            if pos[i] - pos[cur[-1]] < pitch - 1e-6:
+                cur.append(i)
+            else:
+                groups.append(cur); cur = [i]
+        groups.append(cur)
+        for g in groups:
+            if len(g) > 1:
+                mid = sum(vals[i] for i in g) / len(g)
+                start = mid - pitch * (len(g) - 1) / 2
+                for k, i in enumerate(g):
+                    if abs(pos[i] - (start + k * pitch)) > 1e-6:
+                        pos[i] = start + k * pitch; moved = True
+        if not moved:
+            break
+    return pos
+
+
+def draw_setting_out(ax, b):
+    """One board face-on, black and white: outline, routed windows, every P-clip tab (outline) with its screw hole,
+    and ordinate dimensions to each hole from the board's bottom-left corner (X along the bottom, Z up the right)."""
+    (bx0, bx1), (z0, z1) = b["x"], b["z"]
+    ax.set_xlim(bx0 - SO_MX_L, bx1 + SO_MX_R)
+    ax.set_ylim(z0 - SO_MZ_LO, z1 + SO_MZ_HI)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    _board_outline(ax, (bx0, bx1, z0, z1), b["cutouts"])
+    for ln in ax.lines:
+        ln.set_color(C_OUT)
+
+    holes = []
+    for c in board_clips(b):
+        hx, hz = clip_hole(c)
+        assert bx0 < hx < bx1 and z0 < hz < z1, f"{b['name']}: {c['name']} screw hole ({hx:.1f}, {hz:.1f}) is off the board"
+        assert not any(a0 < hx < a1 and c0 < hz < c1 for a0, a1, c0, c1 in b["cutouts"]), f"{c['name']}: hole in a window"
+        holes.append((hx, hz))
+        if c["vertical"]:
+            ax.add_patch(Rectangle((min(c["x"], hx) - 4, c["z"] - LC_3225T27["W"] / 2), abs(hx - c["x"]) + 8, LC_3225T27["W"],
+                                   facecolor="none", edgecolor=C_DIM, lw=0.6, zorder=6))
+        else:
+            ax.add_patch(Rectangle((c["x"] - LC_3225T27["W"] / 2, min(c["z"], hz) - 4), LC_3225T27["W"], abs(hz - c["z"]) + 8,
+                                   facecolor="none", edgecolor=C_DIM, lw=0.6, zorder=6))
+        ax.add_patch(Circle((hx, hz), LC_3225T27["HOLE"] / 2, facecolor="white", edgecolor=C_OUT, lw=0.9, zorder=8))
+        ax.plot([hx - 6, hx + 6], [hz, hz], color=C_OUT, lw=0.4, zorder=9)
+        ax.plot([hx, hx], [hz - 6, hz + 6], color=C_OUT, lw=0.4, zorder=9)
+
+    pitch = ORD_FS * 1.25 * _data_per_pt(ax)
+    # X ordinates along the bottom: one witness line per X, from its highest hole down to the tick row
+    xs = sorted({round(h[0], 1) for h in holes})
+    ty = z0 - ORD_X_GAP
+    for x, lx in zip(xs, _spread(xs, pitch)):
+        ax.plot([x, x], [max(h[1] for h in holes if round(h[0], 1) == x), ty], **WIT)
+        ax.plot([x, lx], [ty, ty - ORD_JOG], color=C_DIM, lw=0.5, zorder=7)
+        ax.text(lx, ty - ORD_TXT, fmt_mm(x - bx0), rotation=90, ha="center", va="top", fontsize=ORD_FS, color=C_OUT, zorder=10, **FONT)
+    # Z ordinates up the right: one witness line per Z, from its left-most hole out to the tick column
+    zs = sorted({round(h[1], 1) for h in holes})
+    tx = bx1 + ORD_Z_GAP
+    for z, lz in zip(zs, _spread(zs, pitch)):
+        ax.plot([min(h[0] for h in holes if round(h[1], 1) == z), tx], [z, z], **WIT)
+        ax.plot([tx, tx + ORD_JOG], [z, lz], color=C_DIM, lw=0.5, zorder=7)
+        ax.text(tx + ORD_TXT, lz, fmt_mm(z - z0), ha="left", va="center", fontsize=ORD_FS, color=C_OUT, zorder=10, **FONT)
+    # datum: the board's bottom-left corner = 0, 0
+    ax.add_patch(Polygon([(bx0, z0), (bx0 - DATUM_TRI_L, z0 - DATUM_TRI_H), (bx0 - DATUM_TRI_L, z0 + DATUM_TRI_H)], closed=True, facecolor=C_OUT, edgecolor="none", zorder=9))
+    ax.text(bx0 - DATUM_LBL, z0, "DATUM\n0, 0", ha="right", va="center", fontsize=5.8, fontweight="bold", color=C_OUT, zorder=10, **FONT)
+    draw_dim_h(ax, bx0, bx1, z0 - SO_DIM_W_DZ, f"{fmt_mm(bx1 - bx0)}", fs=6.4, above=False, font=FONT)
+    draw_dim_v(ax, bx0 - SO_DIM_H_DX, z0, z1, f"{fmt_mm(z1 - z0)}", fs=6.4, right=False, font=FONT)
+    ax.text((bx0 + bx1) / 2, z0 - SO_TITLE_DZ, f"{b['name'].upper()} BOARD", ha="center", va="top",
+            fontsize=9.5, fontweight="bold", color=C_OUT, zorder=10, **FONT)
+    ax.text((bx0 + bx1) / 2, z0 - SO_SUB_DZ, f"{len(holes)} P-clip screw holes", ha="center", va="top",
+            fontsize=6.8, color=C_DIM, zorder=10, **FONT)
+
+
+def draw_sheet3():
+    fig = plt.figure(figsize=(20, 13))
+    fig.patch.set_facecolor(C_BG)
+    by = {b["side"]: b for b in BOARDS}
+    order = [by[s] for s in SHEET1_ORDER if s in by] + [b for b in BOARDS if b["side"] not in SHEET1_ORDER]
+    spans = [((b["x"][1] - b["x"][0]) + SO_MX_L + SO_MX_R, (b["z"][1] - b["z"][0]) + SO_MZ_LO + SO_MZ_HI) for b in order]
+    fw, fh, gap = 20.0, 13.0, 0.02
+    k = min(fw * (0.96 - gap * (len(order) - 1)) / sum(w for w, _ in spans), fh * 0.68 / max(h for _, h in spans))
+    x = (1 - k * sum(w for w, _ in spans) / fw - gap * (len(order) - 1)) / 2
+    for b, (w, h) in zip(order, spans):
+        ax = fig.add_axes([x, 0.215, k * w / fw, k * h / fh])
+        ax.set_facecolor(C_BG)
+        draw_setting_out(ax, b)
+        x += k * w / fw + gap
+
+    n_boards, n_brk, n_clips = board_totals()
+    fig.text(0.5, 0.955, "PUMP-RUN SUPPORT BOARDS — P-CLIP SETTING-OUT", ha="center",
+             fontsize=15, fontweight="bold", color=C_OUT, **FONT)
+    fig.text(0.5, 0.925, f"Face-on (looking at the corridor side wall), as Sheet 1 · {n_clips} P-clip screw holes on {n_boards} boards · ordinates from each board's bottom-left corner · all dims in mm",
+             ha="center", fontsize=8.5, color=C_DIM, **FONT)
+    ax_n = fig.add_axes([0.045, 0.075, 0.91, 0.12]); ax_n.axis("off")
+    draw_notes(ax_n, [
+        "NOTES:",
+        "1. Each ⊕ is a P-clip screw hole (the clamp tab's hole center); the thin outline is the clamp tab. X ordinates read along the bottom, Z ordinates up the right, both from the DATUM corner (board bottom-left, face-on).",
+        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged.",
+        "3. Positions are the 3D model's own clip list (support_board_specs), so this sheet, Sheet 1 and the model cannot disagree.",
+    ], 0.0, 1.0, 0.18, fs=7.0, title_fs=7.6, width=1.0, wrap=240, font=FONT)
+    ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])
+    ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
+    title_block(ax_tb, f"SHEET 3 OF {TOTAL_SHEETS}",
+                drawing_title="PUMP-RUN SUPPORT DETAIL",
+                subtitle="P-CLIP SETTING-OUT (" + " / ".join(b["name"] for b in order) + ")",
+                doc_id="TBS-001 · IBC Plumbing Corridor · #29",
+                scale_note="ALL PANELS ONE SCALE — ALL DIMS IN mm", height=0.7)
+    _save(fig, "support-detail-sheet3.png")
+
+
 if __name__ == "__main__":
     if "--check" in sys.argv:
         problems = check_support_boards()
@@ -496,3 +631,4 @@ if __name__ == "__main__":
         sys.exit(1 if problems else 0)
     draw_sheet1()
     draw_sheet2()
+    draw_sheet3()

@@ -244,6 +244,7 @@ DIAG_IMAGE_FILES = [
     "panel-layout.png",
     "support-detail-sheet1.png",
     "support-detail-sheet2.png",
+    "support-detail-sheet3.png",
     "pinhole-panel.png",
     "panel-spine-view-a.png",
     "panel-spine-view-b.png",

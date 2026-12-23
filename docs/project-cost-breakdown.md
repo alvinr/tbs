@@ -301,7 +301,7 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 |------|-----|-----|------|-------|
 | 3.500in OD × 0.250in wall welded tube pivot post (2,273mm) | $368 | $368 | $368 | carries ~3.6 kN·m swing cantilever; 2026-12-17: tube $368.23 firm (Metal Supermarkets 96in) + hub/collar est.; Metal Supermarkets / local fab |
 | Pivot hub tube — 4-1/2in OD × 1/2in wall DOM, 76in (Ø112 finished) | $250 | $335 | $420 | 2026-12-18m: NEW — was lumped in the post line; est. |
-| Pivot thrust collar blank — 1 × 6 × 6in A36 plate (Online Metals #12880, Ø150 × 25) | $29 | $29 | $29 | 2026-12-18m: NEW — est. |
+| Pivot thrust collar blank — 1 × 6in A36 flat bar, 6in (Online Metals #12880, Ø150 × 25) | $29 | $29 | $29 | 2026-12-18m: NEW — est. |
 | Machine the pivot hub + thrust collar + post journal bands | $250 | $375 | $500 | 2026-12-18m: NEW — hub OD + Ø95 H7 bores, collar, journal polish; est., firm at quote |
 | Hub hinge-bracket blocks — 2 × 3in bar, 1 ft (8910K105, 3 blocks) | $100 | $100 | $99 | 2026-12-18m: NEW — est. |
 | Pivot fasteners — 7× M12×45 (91280A722, 10-pack): 4 floor plate into weld nuts (93337A700), 3 roof-bracket cap; + split locks (shared) + 3 M10 rivet nuts (95105A199, 10-pack) | $33 | $33 | $33 | 2026-12-21: + M10 rivet nuts 95105A199 $8.12/10 for the roof bracket (its M10×50 bolts + washers come from the door-frame packs); M12×45 pack 7 of 10 |

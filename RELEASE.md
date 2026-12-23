@@ -31,7 +31,7 @@ is no separate publish step to run afterward.
   - the 304 flat bar for the cross-slides and corner gussets
   - the 1-3/4in and 1/4in 6061 plate for the bearing ring and the pinhole holder
   - the 2in square 304 bar for the X carriages, and the drum's bearing mount plates (now one 1/2 × 12 × 24in A36 plate, was a McMaster 10in × 3 ft bar)
-  - the pivot thrust-collar blank (1 × 6 × 6in A36 plate, $28.65, was McMaster's ground plate at $68.02)
+  - the pivot thrust-collar blank (a 6in length of 1 × 6in A36 flat bar, $28.65, was McMaster's ground plate at $68.02)
 
   Metal Supermarkets keeps the drum-cap plate, the 3/8in plate and the pivot tubes. The spray-carriage wings are now Online Metals' 0.190in sheet (4.83mm; Sheet 10 and the models follow). DP8010 cartridges move to Haus of Tools ($64.26, was McMaster $76.29) and the film-plane guide rollers to a KSM SS6001-2RS ($12.75, was $32.90). The walkway grating clips are now bought in 25-packs (the same Fibergrate 710200 clip) from Zoro. Together these save $1,575; the grand total is now 38,103 / 42,899 / 56,104.
 - **Tray pan cut from 60in sheets.** 72in-wide 16 ga stainless is rarely stocked, so the three pan panels are re-split for 60 × 120in sheets with the overall size unchanged: every flat blank is now 1,511 × 2,300mm, so the end panels are 1,461mm on the floor (their blank also folds the side rim) and the middle panel 1,511mm, with 42mm laps. The sheet is now specified as 316 or 304, whichever quotes cheaper (316 was quoted lower; its molybdenum also helps at the bolted laps). Spray-bar Sheets 8 and 11, the tray-slope, water-system and tray-research drawings and the 3D models follow.

@@ -511,7 +511,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [2" polypropylene camlock male adapter (Banjo FRPP) — US Plastic 30619](https://www.usplastic.com/catalog/item.aspx?itemid=30619) (30619) | 4 ea | US Plastic Corp | water | right | $27 |
 | [2in MNPT × 1/2in FNPT reducing bushing, PVC Sch80 (McMaster 4596K437)](https://www.mcmaster.com/4596K437/) (4596K437) | 11 ea | McMaster-Carr | water | right | $142 |
 | [2in straight pipe-thread (NPSL) plastic locknut](https://www.mcmaster.com/3185K117/) (3185K117) | 4 ea | McMaster-Carr | water | right | $44 |
-| [2in straight-thread pressure/vacuum relief vent, glass-filled PP, 316 spring, IBC top (CPP HMVMN20MM027)](https://cpp.parts/) (HMVMN20MM027) | 4 ea | CPP | water | right | $127 |
+| [2in straight-thread pressure/vacuum relief vent, glass-filled PP, 316 spring, IBC top (CPP HMVMN20MM027)](https://us.cpp.parts/products/2-nps-bsp-male-ibc-vent-anti-vacuum-pressure?variant=49587242434908) (HMVMN20MM027) | 4 ea | CPP | water | right | $127 |
 | [3-way ball valve 1/2" FNPT, panel-mount body (SMC Series 639)](https://www.usplastic.com/catalog/item.aspx?itemid=83635) (22365) | 2 ea | US Plastic Corp | water | right | $51 |
 | [3-way ball valve 1/2" FNPT, panel-mount body (SMC Series 639) — 3W-DV-01](https://www.usplastic.com/catalog/item.aspx?itemid=83635) (22365) | 1 ea | US Plastic Corp | water | pinhole-wall | $26 |
 | [3/4 × 3/4 × 1/2in reducing barbed tee (flex hose → manifold center feed)](https://www.dripdepot.com/pvc-barbed-reducing-tee-left-three-quarter-inch-right-three-quarter-inch-center-half-inch) (14683) | 1 ea | DripDepot | spray | center | $2 |

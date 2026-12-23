@@ -233,7 +233,7 @@ On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so e
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
 run over the bottle top.
-**Breathers.** Every tote breathes through a CPP HMVMN20MM027 2" straight-thread pressure/vacuum vent (opens at ~1.6 psi, ~0.02 psi vacuum; [CPP drawing + specification](https://cpp.parts/)) in its bottle top,
+**Breathers.** Every tote breathes through a CPP HMVMN20MM027 2" straight-thread pressure/vacuum vent (opens at ~1.6 psi, ~0.02 psi vacuum; [CPP drawing + specification](https://us.cpp.parts/products/2-nps-bsp-male-ibc-vent-anti-vacuum-pressure?variant=49587242434908)) in its bottle top,
 140mm from the cap center toward the outer wall. It sits in a 2-1/2in hole-saw cut, its gasket sealing on the outside
 face, held by a 2" straight-thread (NPSL) locknut drawn up inside through the cap opening. It lets air out as the tote
 fills and in as a pump draws it down, and stays shut in transport, so no vent is opened or closed by hand.

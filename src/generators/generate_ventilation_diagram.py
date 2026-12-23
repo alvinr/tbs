@@ -198,10 +198,10 @@ def draw_sheet1():
             fontsize=8.5, fontweight="bold", color=C_OUT, zorder=7, bbox=LBL_BG)
 
     # Airflow: container → fan → baffle → grille → exterior left (leftward, out)
-    ax.annotate("", xy=(CX - 40, FA_Y),
+    ax.annotate("", xy=(CX - 15, FA_Y),
                 xytext=(CX, FA_Y),
                 arrowprops=dict(arrowstyle="-|>", color="#D32F2F", lw=2.5), zorder=7)
-    ax.text(CX - 45, FA_Y, "HOT AIR\nOUT",
+    ax.text(CX - 20, FA_Y, "HOT AIR\nOUT",
             ha="left", va="center", fontsize=8.0, color="#D32F2F", fontweight="bold")
     # Short interior collection arrow from container into fan
     ax.annotate("", xy=(pf_a_x0 + PF_T + 1.25, FA_Y),
@@ -245,10 +245,10 @@ def draw_sheet1():
             fontsize=8.5, fontweight="bold", color=C_OUT, zorder=7, bbox=LBL_BG)
 
     # Airflow: exterior right → grille → baffle → fan (leftward into container)
-    ax.annotate("", xy=(CX + CW, FB_Y),
-                xytext=(CX + CW + 40, FB_Y),
+    ax.annotate("", xy=(CX + CW , FB_Y),
+                xytext=(CX + CW + 15, FB_Y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=2.5), zorder=7)
-    ax.text(CX + CW + 45, FB_Y, "OUTSIDE\nAIR IN",
+    ax.text(CX + CW + 20, FB_Y, "OUTSIDE\nAIR IN",
             ha="right", va="center", fontsize=8.0, color=C_CL, fontweight="bold")
     # Short interior distribution arrow from fan into container
     ax.annotate("", xy=(pf_x0 - 16.25, FB_Y),

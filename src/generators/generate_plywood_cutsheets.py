@@ -890,14 +890,26 @@ _D_FS, _D_DIM_FS, _D_BADGE_FS = 9.0, 8.0, 8.0
 D_BADGE_PT = 9             # enlarged-detail badge radius
 D_SIDE_IN = 1.1            # detail axes margin either side of the band (room for the height dim)
 D_BAND_FRAC = 0.4          # an enlarged band fills at most this share of its panel's height
+D_BREAK_FRAC = 0.6         # a band whose pieces fill less than this share of its length is drawn broken past them
+D_BREAK_TAIL = 0.25        # waste shown past the last piece before the break, as a share of the pieces' run
 
 
 def _band_panel(fig, band, row, notes):
     """One enlarged band in the figure-fraction rectangle `row` (left, bottom, width, height): the band with its
     cuts, badges and dims on the right, a locator of its stock sheet on the left, level with the band."""
-    letter, g, pl, (x0, y0, x1, y1), pcs, cuts, name = band
+    letter, g, pl, (ox0, oy0, ox1, oy1), opcs, ocuts, name = band
     w0, h0 = g["stock"]
     rl, rb, rw, rh = row
+    turned = oy1 - oy0 > ox1 - ox0              # a tall band is drawn turned 90° so its long side runs across the panel
+    if turned:
+        x0, y0, x1, y1 = 0.0, 0.0, oy1 - oy0, ox1 - ox0
+        pcs = [(yb - oy0, ox1 - (x + w), h, w, label, rot) for (x, yb, w, h, label, rot) in opcs]
+        cuts = [(n, (sy0 - oy0, ox1 - sx0, sy1 - oy0, ox1 - sx1)) for n, (sx0, sy0, sx1, sy1) in ocuts]
+    else:
+        x0, y0, x1, y1, pcs, cuts = ox0, oy0, ox1, oy1, opcs, ocuts
+    run = max(p[0] + p[2] for p in pcs) - x0
+    xb = x0 + run * (1 + D_BREAK_TAIL) if run < D_BREAK_FRAC * (x1 - x0) else x1   # drawn length (break past the pieces)
+    cuts = [(n, (sx0, sy0, min(sx1, xb), sy1)) if abs(sy1 - sy0) < _E else (n, (sx0, sy0, sx1, sy1)) for n, (sx0, sy0, sx1, sy1) in cuts]
     ax = fig.add_axes([rl + rw * 0.22, rb, rw * 0.78, rh])
     ax.set_aspect("equal", adjustable="datalim")
     ax.axis("off")
@@ -905,14 +917,20 @@ def _band_panel(fig, band, row, notes):
     r = fig.canvas.get_renderer()
     aw_in, ah_in = ax.bbox.width / fig.dpi, ax.bbox.height / fig.dpi
     bw, bh = x1 - x0, y1 - y0
-    mm_in = max(bw / (aw_in - 2 * D_SIDE_IN), bh / (ah_in * D_BAND_FRAC))
+    mm_in = max((xb - x0) / (aw_in - 2 * D_SIDE_IN), bh / (ah_in * D_BAND_FRAC))
     pt_mm = mm_in / 72
     mm_px = mm_in / fig.dpi
     top = max(y1, max(p[1] + p[3] for p in pcs))
-    ax.set_xlim((x0 + x1) / 2 - aw_in * mm_in / 2, (x0 + x1) / 2 + aw_in * mm_in / 2)
+    ax.set_xlim((x0 + xb) / 2 - aw_in * mm_in / 2, (x0 + xb) / 2 + aw_in * mm_in / 2)
     ax.set_ylim(top - ah_in * mm_in, top)
 
-    ax.add_patch(Rectangle((x0, y0), bw, bh, fc=C_STOCK, ec=C_OUT, lw=1.6, zorder=2))
+    ax.add_patch(Rectangle((x0, y0), xb - x0, bh, fc=C_STOCK, ec=C_OUT if xb == x1 else "none", lw=1.6, zorder=2))
+    if xb < x1:                                 # broken band: three outline sides + a zigzag break at the drawn end
+        ax.plot([xb, x0, x0, xb], [y0, y0, y1, y1], color=C_OUT, lw=1.6, zorder=2)
+        zz = bh / 4
+        ax.plot([xb, xb, xb + zz / 2, xb - zz / 2, xb, xb], [y0, y0 + bh / 2 - zz, y0 + bh / 2 - zz / 3,
+                                                            y0 + bh / 2 + zz / 3, y0 + bh / 2 + zz, y1],
+                color=C_OUT, lw=1.0, zorder=2)
     for (x, yb, w, h, label, rot) in pcs:
         ax.add_patch(Rectangle((x, yb), w, h, fc=C_STUB if _is_fixed(label) else C_WOOD, ec=C_OUT, lw=1.2, zorder=3))
         name_txt = ("↻ " if rot else "") + label
@@ -934,7 +952,7 @@ def _band_panel(fig, band, row, notes):
     # cuts, numbered in the sheet's own order; each badge sits just past an end of its cut — alternate ends by
     # position so cuts one kerf apart never share a side
     br = D_BADGE_PT * pt_mm
-    lo_y, hi_x = y0 - 2 * br, x1
+    lo_y, hi_x = y0 - 2 * br, xb
     for k, (n, (sx0, sy0, sx1, sy1)) in enumerate(sorted(cuts, key=lambda c: (c[1][0], c[1][1]))):
         ax.plot([sx0, sx1], [sy0, sy1], color=C_CUT, lw=1.4, ls=(0, (6, 2)), zorder=6)
         vert = abs(sx1 - sx0) < _E
@@ -958,7 +976,8 @@ def _band_panel(fig, band, row, notes):
         for (x, yb, w, h, label, rot) in sorted(pcs):
             draw_dim_h(ax, x, x + w, dim_y, f"{fmt_num(w)}mm", fs=_D_DIM_FS, above=False, font=FONT)
         dim_y -= _D_DIM_FS * 3.5 * pt_mm
-        draw_dim_h(ax, x0, x1, dim_y, f"{fmt_num(bw)}mm BAND", fs=_D_DIM_FS, above=False, font=FONT)
+        draw_dim_h(ax, x0, xb, dim_y, f"{fmt_num(bw)}mm BAND" + (" (broken — waste past the pieces)" if xb < x1 else ""),
+                   fs=_D_DIM_FS, above=False, font=FONT)
         draw_dim_v(ax, hi_x + _D_DIM_FS * 3 * pt_mm, y0, y1, f"{fmt_num(bh)}mm", fs=_D_DIM_FS, right=True, font=FONT)
     else:
         dim_x = hi_x + _D_DIM_FS * 1.5 * pt_mm
@@ -969,8 +988,8 @@ def _band_panel(fig, band, row, notes):
         draw_dim_h(ax, x0, x1, dim_y, f"{fmt_num(bw)}mm", fs=_D_DIM_FS, above=False, font=FONT)
 
     if notes:
-        draw_notes(ax, notes, min(x0, (x0 + x1) / 2 - aw_in * mm_in * 0.35), dim_y - _D_DIM_FS * 4 * pt_mm,
-                   _D_FS * 1.5 * pt_mm, fs=7.5, title_fs=8.0, width=max(bw, aw_in * mm_in * 0.7), color=C_OUT,
+        draw_notes(ax, notes, min(x0, (x0 + xb) / 2 - aw_in * mm_in * 0.35), dim_y - _D_DIM_FS * 4 * pt_mm,
+                   _D_FS * 1.5 * pt_mm, fs=7.5, title_fs=8.0, width=max(xb - x0, aw_in * mm_in * 0.7), color=C_OUT,
                    title_color=C_OUT, border_color=C_DIM, font=FONT)
 
     # center the panel's content in its axes
@@ -981,7 +1000,7 @@ def _band_panel(fig, band, row, notes):
     shift = ((ax.bbox.y0 + ax.bbox.y1) / 2 - (lo + hi) / 2) * mm_px
     ax.set_ylim(ax.get_ylim()[0] - shift, ax.get_ylim()[1] - shift)
     ax.set_title(f"BAND {name} — SHEET {letter}, cuts {cuts[0][0]}–{cuts[-1][0]} of {len(cut_plan(w0, h0, pl)[1])} "
-                 f"· {fmt_num(bw)}×{fmt_num(bh)}mm offcut", fontsize=_HEAD_FS, fontweight="bold", color=C_OUT,
+                 f"· {fmt_num(ox1 - ox0)}×{fmt_num(oy1 - oy0)}mm offcut" + (" (shown turned 90°)" if turned else ""), fontsize=_HEAD_FS, fontweight="bold", color=C_OUT,
                  y=(hi + shift / mm_px - ax.bbox.y0) / ax.bbox.height, pad=_HEAD_FS, **FONT)
 
     # locator: the whole stock sheet, the band picked out, its callout box level with the enlarged band
@@ -992,17 +1011,17 @@ def _band_panel(fig, band, row, notes):
     ax_l.axis("off")
     ax_l.add_patch(Rectangle((0, 0), w0, h0, fc=C_STOCK, ec=C_OUT, lw=1.2, zorder=2))
     for (x, yb, w, h, label, _rot) in pl:
-        if (x, yb, w, h, label, _rot) not in pcs:
+        if (x, yb, w, h, label, _rot) not in opcs:
             ax_l.add_patch(Rectangle((x, yb), w, h, fc=C_STUB if _is_fixed(label) else C_WOOD, ec=C_OUT, lw=0.6,
                                      zorder=3))
-    ax_l.add_patch(Rectangle((x0, y0), bw, bh, fc=C_CUT, ec=C_CUT, lw=1.2, zorder=4))
-    ax_l.add_patch(Rectangle((x0 - m / 2, y0 - m / 2), bw + m, bh + m, fill=False, ec=C_CUT, lw=1.0,
+    ax_l.add_patch(Rectangle((ox0, oy0), ox1 - ox0, oy1 - oy0, fc=C_CUT, ec=C_CUT, lw=1.2, zorder=4))
+    ax_l.add_patch(Rectangle((ox0 - m / 2, oy0 - m / 2), ox1 - ox0 + m, oy1 - oy0 + m, fill=False, ec=C_CUT, lw=1.0,
                              ls=(0, (4, 2)), zorder=5))
     ax_l.set_xlim(-m, w0 + m)
-    ax_l.set_ylim(-m, max(h0, y1 + m / 2))
+    ax_l.set_ylim(-m, max(h0, oy1 + m / 2))
     ax_l.set_title(f"SHEET {letter} — LOCATOR\n{g['thick']}mm · {w0}×{h0}", fontsize=_HEAD_FS - 1,
                    fontweight="bold", color=C_OUT, **FONT)
-    fig.add_artist(ConnectionPatch(xyA=(x1 + m / 2, y1 + m / 2), coordsA=ax_l.transData, xyB=(x0, top),
+    fig.add_artist(ConnectionPatch(xyA=(ox1 + m / 2, oy1 + m / 2), coordsA=ax_l.transData, xyB=(x0, top),
                                    coordsB=ax.transData, color=C_CUT, lw=0.8, ls=(0, (4, 3)), zorder=1))
 
 

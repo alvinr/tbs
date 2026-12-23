@@ -589,7 +589,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | 4-1/2in OD × 1/2in wall DOM steel tube, 76in — moving pivot hub (Ø112 finished) | 1 ea | Steel service center | swing | left | $250–$420 |
 | [A36 hot-rolled flat bar, 1/4 × 4in × 9 ft — door-frame header plate + 2 wall tabs](https://www.metalsupermarkets.com/) (a36-flat-0.25x4x108) | 1 ea | Steel service center | door | left | $100 |
 | A36 hot-rolled steel sheet, 8 ga (0.164in ≈ 4.2mm), 24 × 96in — fixed left + far boxes, strike doublers (+ bridge-tab / stand-off offcuts) | 1 ea | Steel service center | door | left | $120–$220 |
-| A36 steel plate, 1 × 6 × 6in — pivot thrust collar blank (Ø150 × 25) | 1 ea | Online Metals | swing | left | $29 |
+| [A36 steel plate, 1 × 6 × 6in — pivot thrust collar blank (Ø150 × 25)](https://www.onlinemetals.com/en/search-results?keyword=12880) (12880) | 1 ea | Online Metals | swing | left | $29 |
 | A36 steel plate, 1-1/2 × 10 × 10in — lower bearing collar blank (Ø240) | 1 ea | Steel service center | lightlock | left | $70–$120 |
 | Aperture dark slide / cap | 1 ea | Local fab | optics | pinhole-wall | $15–$30 |
 | Baffle duct sheet metal (fans) | 1 lot | Local fab | ventilation | whole-container | $30 |

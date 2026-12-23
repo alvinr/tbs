@@ -380,9 +380,9 @@ plates.*
 | Pressed well depth below the gutter | <!-- BEGIN cdm:PROC_TRAY_WELL_DEPTH -->6.4<!-- END cdm:PROC_TRAY_WELL_DEPTH -->mm | `PROC_TRAY_WELL_DEPTH` |
 | Gutter offset (brake) | <!-- BEGIN cdm:PROC_TRAY_GUTTER_OFFSET -->7<!-- END cdm:PROC_TRAY_GUTTER_OFFSET -->mm | `PROC_TRAY_GUTTER_OFFSET` |
 | Gutter fall | 1:<!-- BEGIN cdm:PROC_TRAY_GUTTER_FALL -->400<!-- END cdm:PROC_TRAY_GUTTER_FALL --> | `PROC_TRAY_GUTTER_FALL` |
-| Pan panels | <!-- BEGIN cdm:PROC_TRAY_PANEL_N -->3<!-- END cdm:PROC_TRAY_PANEL_N --> × <!-- BEGIN cdm:PROC_TRAY_PANEL_W -->1,477<!-- END cdm:PROC_TRAY_PANEL_W -->mm, <!-- BEGIN cdm:PROC_TRAY_SEAM_LAP -->41<!-- END cdm:PROC_TRAY_SEAM_LAP -->mm laps | `PROC_TRAY_PANEL_N/W`, `PROC_TRAY_SEAM_LAP` |
+| Pan panels | <!-- BEGIN cdm:PROC_TRAY_PANEL_N -->3<!-- END cdm:PROC_TRAY_PANEL_N --> × <!-- BEGIN cdm:PROC_TRAY_BLANK_W -->1,511<!-- END cdm:PROC_TRAY_BLANK_W -->mm blanks, <!-- BEGIN cdm:PROC_TRAY_SEAM_LAP -->42<!-- END cdm:PROC_TRAY_SEAM_LAP -->mm laps | `PROC_TRAY_PANEL_N`, `PROC_TRAY_BLANK_W`, `PROC_TRAY_SEAM_LAP` |
 
-*Components: 16 ga 304 SS sheet, 3 panels from 72 × 120in sheets field-bolted at 2 shingle laps,
+*Components: 16 ga 304 SS sheet, 3 panels from 60 × 120in sheets field-bolted at 2 shingle laps,
 a brake-offset near-rim gutter on tapered HDPE gutter shims, a pressed pickup well in the middle panel, 5× tapered HDPE
 slope shim strips, 2 loose gutter wheel bridges for the spray-bar carriages, ½" low-profile pickup strainer (Lifegard R441008) on ½" Sch-40
 suction pipe, silicone seam sealant, M6×16 SS fasteners. No penetration of tray or container floor.

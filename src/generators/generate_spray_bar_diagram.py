@@ -65,8 +65,8 @@ from tbs_constants import (SPRAY_BAR_POLY_WALL, SPRAY_BEAM_CAMBER, SPRAY_BEAM_CA
                            SPRAY_ARM_STUD_ENGAGE, SPRAY_ARM_TAP_DRILL_D, SPRAY_ARM_TAP_L, SPRAY_ARM_ADAPTER_BODY_D,
                            SPRAY_ARM_ADAPTER_BODY_L, SPRAY_ARM_ADAPTER_SPIGOT_D, SPRAY_ARM_ADAPTER_SPIGOT_L,
                            SPRAY_ARM_ADAPTER_CHAMFER, SPRAY_JOINT_THREAD_L, SPRAY_JOINT_STUD_D)
-from tbs_constants import (PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W, PROC_TRAY_SEAM_LAP, PROC_TRAY_SEAMS_X, PROC_TRAY_SHEET_STOCK,
-                           PROC_TRAY_BLANK_D, PROC_TRAY_BLANK_W_END, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_N,
+from tbs_constants import (PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W_END, PROC_TRAY_PANEL_W_MID, PROC_TRAY_SEAM_LAP, PROC_TRAY_SEAMS_X, PROC_TRAY_SHEET_STOCK,
+                           PROC_TRAY_BLANK_D, PROC_TRAY_BLANK_W, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_N,
                            PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_SLOPE,
                            PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_SHEET_T, PROC_TRAY_WELL_DEPTH,
                            PROC_TRAY_DIP_BLEND, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_BRIDGE_LAP,
@@ -2094,7 +2094,7 @@ def draw_sheet8():
     pitch = yds[2] - yds[1]
     draw_notes(ax_n, [
         "TRAY SEAM NOTES:",
-        f"1. The pan is 3 × 16 ga (0.060in) 304 SS panels, each from one 72 × 120in sheet, joined in the field at 2 laps of "
+        f"1. The pan is 3 × 16 ga (0.060in) 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of "
         f"{fmt_mm(LAP)}: SEAM 1 at container X{fmt_num(s1a)}–{fmt_num(s1b)}, SEAM 2 at X{fmt_num(s2a)}–{fmt_num(s2b)}.",
         "2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs "
         "toward the center pickup and steps down off each lap edge. SEAM 2 mirrors SEAM 1 (right end panel over, water "
@@ -2445,7 +2445,8 @@ def draw_sheet10():
 def draw_sheet11():
     # Local pan coords: x from the datum (left rim bend line) along X, yd from the near rim bend line toward the far rim.
     W, D, R, T = PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_RIM, PROC_TRAY_SHEET_T
-    GW, PW, LAP = PROC_TRAY_GUTTER_W, PROC_TRAY_PANEL_W, PROC_TRAY_SEAM_LAP
+    GW, LAP = PROC_TRAY_GUTTER_W, PROC_TRAY_SEAM_LAP
+    PWE, PWM, BW = PROC_TRAY_PANEL_W_END, PROC_TRAY_PANEL_W_MID, PROC_TRAY_BLANK_W
     XL, YN = PROC_TRAY_X_L, PROC_TRAY_YD_NEAR
     (s1a, s1b), (s2a, s2b) = [(a - XL, b - XL) for a, b in PROC_TRAY_SEAMS_X]
     bolt_x = (s1b - PROC_TRAY_SEAM_BOLT_EDGE, s2a + PROC_TRAY_SEAM_BOLT_EDGE)   # 20mm in from each over-panel's edge
@@ -2531,13 +2532,13 @@ def draw_sheet11():
         ax.plot([x, x], [yt, yt + 2.05 * ROW], **WIT)
     for x in (-R, W + R):
         ax.plot([x, x], [yt, yt + 3.05 * ROW], **WIT)
-    draw_dim_h(ax, 0, s1b, yt + ROW, f"END PANEL {fmt_mm(PW)}", fs=6.0, font=FONT, above=True)
-    draw_dim_h(ax, s2a, W, yt + ROW, f"END PANEL {fmt_mm(PW)}", fs=6.0, font=FONT, above=True)
+    draw_dim_h(ax, 0, s1b, yt + ROW, f"END PANEL {fmt_mm(PWE)}", fs=6.0, font=FONT, above=True)
+    draw_dim_h(ax, s2a, W, yt + ROW, f"END PANEL {fmt_mm(PWE)}", fs=6.0, font=FONT, above=True)
     draw_dim_h(ax, s1a, s2b, yt + 2 * ROW,
-               f"MIDDLE PANEL {fmt_mm(PW)} = BLANK {fmt_num(PW)} × {fmt_mm(PROC_TRAY_BLANK_D)}", fs=6.0, font=FONT,
+               f"MIDDLE PANEL {fmt_mm(PWM)} = BLANK {fmt_num(BW)} × {fmt_mm(PROC_TRAY_BLANK_D)}", fs=6.0, font=FONT,
                above=True)
     for a, b in ((-R, s1b), (s2a, W + R)):
-        draw_dim_h(ax, a, b, yt + 3 * ROW, f"END BLANK {fmt_num(PROC_TRAY_BLANK_W_END)} × {fmt_mm(PROC_TRAY_BLANK_D)}",
+        draw_dim_h(ax, a, b, yt + 3 * ROW, f"END BLANK {fmt_num(BW)} × {fmt_mm(PROC_TRAY_BLANK_D)}",
                    fs=6.0, font=FONT, above=True)
     draw_dim_h(ax, 0, W, yt + 4 * ROW,
                f"{fmt_mm(W)} OVERALL (bend line to bend line) · {PROC_TRAY_PANEL_N} PANELS, "
@@ -2791,8 +2792,8 @@ def draw_sheet11():
         f"1. Datum: near-rim LEFT corner = the near + left rim bend lines (container X{XL} / Yd{YN}); X along the near "
         "rim, Yd toward the far rim.",
         f"2. Material: 16 ga (0.060in) 304 SS 2B, {fmt_mm(T)} — 3 blanks, each from one {stock} sheet (the 120in in Yd): "
-        f"2 END {fmt_num(PROC_TRAY_BLANK_W_END)} × {fmt_mm(PROC_TRAY_BLANK_D)}, 1 MIDDLE {fmt_num(PW)} × "
-        f"{fmt_mm(PROC_TRAY_BLANK_D)}.",
+        f"all {fmt_num(BW)} × {fmt_mm(PROC_TRAY_BLANK_D)} (2 END + 1 MIDDLE), squared off the "
+        f"{fmt_num(PROC_TRAY_SHEET_STOCK[0])}mm sheet width.",
         "3. General linear ±1.0mm; bend lines, seam holes and well location ±0.5mm.",
         f"4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the "
         f"seam holes; notch the END panels' rims {fmt_num(LAP)} × {fmt_mm(R)} at the seam ends; brake the "

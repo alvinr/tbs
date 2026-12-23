@@ -449,8 +449,14 @@ spray_beam_i_mm4:
   unit: mm4
   owner: processing-tray-and-spray-bar.md
 
-tray_panel_w_mm:
-  constant: PROC_TRAY_PANEL_W
+tray_blank_w_mm:
+  constant: PROC_TRAY_BLANK_W
+  unit: mm
+  display: comma
+  owner: processing-tray-and-spray-bar.md
+
+tray_panel_w_end_mm:
+  constant: PROC_TRAY_PANEL_W_END
   unit: mm
   display: comma
   owner: processing-tray-and-spray-bar.md

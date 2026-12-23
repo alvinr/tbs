@@ -2455,21 +2455,29 @@ def tray_sheet_z(x, yd):
     dip = tray_floor_z(x, yg) - (tray_gutter_floor_z(x) + PROC_TRAY_GUTTER_OFFSET)
     return tray_floor_z(x, yd) - max(0.0, dip) * max(0.0, 1 - (yd - yg) / PROC_TRAY_DIP_BLEND)
 
-# ── Pan panels — 3 sheets, field-bolted at 2 shingle laps (2026-12-20) ──────────
-# Each panel is one 72 × 120in 304 sheet blank (the 120in length runs in Yd across the near/far rims); 2 laps keep
-# both seams clear of the pickup well. In the gutter the water runs toward the well, so each END panel laps OVER the
-# middle one (the middle panel goes down first). On the floor the fall runs ALONG the seams, so the lap edge is no dam.
+# ── Pan panels — 3 sheets, field-bolted at 2 shingle laps (2026-12-20; re-split for 60in sheets 2026-12-23) ──
+# Each panel is one 60 × 120in 304 sheet blank (the 120in length runs in Yd across the near/far rims); 72in-wide 16 ga
+# is rarely stocked. All three BLANKS are the same width: an end panel's blank also carries its folded side rim, so the
+# end panels are a rim narrower on the floor than the middle one. 2 laps keep both seams clear of the pickup well. In the
+# gutter the water runs toward the well, so each END panel laps OVER the middle one (the middle panel goes down first).
+# On the floor the fall runs ALONG the seams, so the lap edge is no dam.
 PROC_TRAY_PANEL_N       = 3
 PROC_TRAY_SEAM_LAP_MIN  = 40
-PROC_TRAY_PANEL_W       = math.ceil((PROC_TRAY_W + (PROC_TRAY_PANEL_N - 1) * PROC_TRAY_SEAM_LAP_MIN) / PROC_TRAY_PANEL_N)   # 1477
-PROC_TRAY_SEAM_LAP      = (PROC_TRAY_PANEL_N * PROC_TRAY_PANEL_W - PROC_TRAY_W) / (PROC_TRAY_PANEL_N - 1)                # 41
-PROC_TRAY_SEAMS_X       = tuple((PROC_TRAY_X_L + k * (PROC_TRAY_PANEL_W - PROC_TRAY_SEAM_LAP),
-                                 PROC_TRAY_X_L + k * (PROC_TRAY_PANEL_W - PROC_TRAY_SEAM_LAP) + PROC_TRAY_SEAM_LAP)
+PROC_TRAY_SHEET_STOCK   = (60 * 25.4, 120 * 25.4)   # 304 sheet as purchased, W × L (mm)
+PROC_TRAY_SHEET_TRIM    = 6                         # shear allowance to square a blank off the mill edge (mm)
+_tray_blank0            = math.ceil((PROC_TRAY_W + (PROC_TRAY_PANEL_N - 1) * PROC_TRAY_SEAM_LAP_MIN + 2 * PROC_TRAY_RIM) / PROC_TRAY_PANEL_N)
+PROC_TRAY_BLANK_W       = _tray_blank0 + (PROC_TRAY_PANEL_N * _tray_blank0 - 2 * PROC_TRAY_RIM - PROC_TRAY_W) % (PROC_TRAY_PANEL_N - 1)   # 1511 — every blank (whole-mm laps)
+PROC_TRAY_PANEL_W_END   = PROC_TRAY_BLANK_W - PROC_TRAY_RIM   # 1461 — an end panel's floor (its blank also folds the side rim)
+PROC_TRAY_PANEL_W_MID   = PROC_TRAY_BLANK_W                   # 1511
+PROC_TRAY_PANEL_WS      = (PROC_TRAY_PANEL_W_END,) + (PROC_TRAY_PANEL_W_MID,) * (PROC_TRAY_PANEL_N - 2) + (PROC_TRAY_PANEL_W_END,)
+PROC_TRAY_SEAM_LAP      = (sum(PROC_TRAY_PANEL_WS) - PROC_TRAY_W) / (PROC_TRAY_PANEL_N - 1)                # 42
+PROC_TRAY_PANEL_X0      = tuple(PROC_TRAY_X_L + sum(PROC_TRAY_PANEL_WS[:k]) - k * PROC_TRAY_SEAM_LAP
+                                for k in range(PROC_TRAY_PANEL_N))   # each panel's left edge (container X)
+PROC_TRAY_SEAMS_X       = tuple((PROC_TRAY_PANEL_X0[k], PROC_TRAY_PANEL_X0[k] + PROC_TRAY_SEAM_LAP)
                                 for k in range(1, PROC_TRAY_PANEL_N))     # each lap's X extent (container X)
-PROC_TRAY_SHEET_STOCK   = (72 * 25.4, 120 * 25.4)   # 304 sheet as purchased, W × L (mm)
 PROC_TRAY_BLANK_D       = PROC_TRAY_D + 2 * PROC_TRAY_RIM   # 2300 — flat blank in Yd (near + far rims folded up)
-PROC_TRAY_BLANK_W_END   = PROC_TRAY_PANEL_W + PROC_TRAY_RIM # 1527 — an end panel also folds its side rim
-assert PROC_TRAY_BLANK_W_END <= PROC_TRAY_SHEET_STOCK[0] and PROC_TRAY_BLANK_D <= PROC_TRAY_SHEET_STOCK[1]
+assert PROC_TRAY_SEAM_LAP >= PROC_TRAY_SEAM_LAP_MIN and PROC_TRAY_SEAM_LAP == int(PROC_TRAY_SEAM_LAP)
+assert PROC_TRAY_BLANK_W + PROC_TRAY_SHEET_TRIM <= PROC_TRAY_SHEET_STOCK[0] and PROC_TRAY_BLANK_D <= PROC_TRAY_SHEET_STOCK[1]
 assert all(b < PROC_TRAY_DRAIN_X - PROC_TRAY_SUMP_W / 2 or a > PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2 for a, b in PROC_TRAY_SEAMS_X), "a seam lap runs through the pickup well"
 # Seam bolts (M6×16 316, head up, 18-8 washer + nyloc under): one in the gutter floor, the rest in a row from clear of the
 # gutter offset to the far rim. Yd measured from the near rim.
@@ -2483,7 +2491,7 @@ PROC_TRAY_SEAM_BOLT_YDS = (PROC_TRAY_SEAM_BOLT_GUTTER,) + tuple(
 PROC_TRAY_SEAM_BOLT_N   = len(PROC_TRAY_SEAM_BOLT_YDS) * (PROC_TRAY_PANEL_N - 1)   # 24
 PROC_TRAY_SEAM_BOLT_EDGE = 20                          # bolt row in from the over-panel's cut edge
 SS304_RHO_KG_M3         = 7930                         # 304 stainless density (kg/m³) — 7.93 g/cm³
-PROC_TRAY_PAN_AREA_M2   = round((2 * PROC_TRAY_BLANK_W_END + (PROC_TRAY_PANEL_N - 2) * PROC_TRAY_PANEL_W) * PROC_TRAY_BLANK_D / 1e6, 2)   # 10.42 — the flat blanks (2 end + middle), rims + dog-ears included
+PROC_TRAY_PAN_AREA_M2   = round(PROC_TRAY_PANEL_N * PROC_TRAY_BLANK_W * PROC_TRAY_BLANK_D / 1e6, 2)   # 10.43 — the flat blanks, rims + dog-ears included
 PROC_TRAY_PAN_KG        = round(PROC_TRAY_PAN_AREA_M2 * PROC_TRAY_SHEET_T / 1000 * SS304_RHO_KG_M3)   # 124 — empty pan; HDPE shims, gutter bridges and seam bolts excluded (~2 kg)
 
 # ── Water throughput — prints per resupply (COMPUTED, never transcribed) ──────

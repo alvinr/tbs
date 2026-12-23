@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Polygon
 
 from tbs_constants import C_OUT, C_CL, C_DIM, C_STEEL, C_GASKT, C_WOOD, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_X_L, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_GUTTER_W, DIAGRAMS_DIR, DIAGRAM_DPI
-from tbs_constants import PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_SLOPE, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W, PROC_TRAY_SEAM_LAP, PROC_TRAY_SEAMS_X, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_EDGE
+from tbs_constants import PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_SLOPE, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_WS, PROC_TRAY_SEAM_LAP, PROC_TRAY_SEAMS_X, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_EDGE
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader
 
@@ -180,7 +180,7 @@ def sheet2():
             axs.plot(b - PROC_TRAY_SEAM_BOLT_EDGE, by, marker="o", ms=3, color=C_OUT, zorder=7)
     edges = [0] + [b for _, b in laps] + [W]
     for k in range(PROC_TRAY_PANEL_N):
-        axs.text((edges[k] + edges[k + 1]) / 2, D / 2, f"SS panel {k + 1} ({PROC_TRAY_PANEL_W:,}×{PROC_TRAY_D:,}mm)",
+        axs.text((edges[k] + edges[k + 1]) / 2, D / 2, f"SS panel {k + 1} ({PROC_TRAY_PANEL_WS[k]:,}×{PROC_TRAY_D:,}mm)",
                  fontsize=7, color=C_DIM, ha="center", va="center")
     leader(axs, laps[0][1] + 12, D - 260, laps[0][1] + W * 0.05, D - 420,
            f"{PROC_TRAY_SEAM_LAP:g}mm lap seam:\n{len(PROC_TRAY_SEAM_BOLT_YDS)}× M6 bolts per seam\n+ silicone (leak path)", fs=6.4, color=C_OUT)

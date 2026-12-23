@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,595 | $5,308 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $9,881 | $11,375 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $9,882 | $11,376 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,690 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,203 | $4,087 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$37,907** | **~$46,898** |
+| **TOTAL (base build + 50-print run)** | **~$37,908** | **~$46,899** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,641–$7,251 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,748–$12,447 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $5,946–$6,702 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $5,947–$6,703 |
 | far-walkway | the film-plane wall, up to the far walkway | 80 | $4,896–$5,609 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,119–$4,980 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 60 | $6,331–$9,250 |
-| **Total** | | **594** | **$38,681–$46,239** |
+| **Total** | | **594** | **$38,682–$46,240** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -511,7 +511,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [2" polypropylene camlock male adapter (Banjo FRPP) — US Plastic 30619](https://www.usplastic.com/catalog/item.aspx?itemid=30619) (30619) | 4 ea | US Plastic Corp | water | right | $27 |
 | [2in MNPT × 1/2in FNPT reducing bushing, PVC Sch80 (McMaster 4596K437)](https://www.mcmaster.com/4596K437/) (4596K437) | 11 ea | McMaster-Carr | water | right | $142 |
 | [2in straight pipe-thread (NPSL) plastic locknut](https://www.mcmaster.com/3185K117/) (3185K117) | 4 ea | McMaster-Carr | water | right | $44 |
-| [2in straight-thread pressure/vacuum relief vent, glass-filled PP, 316 spring, IBC top (CPP HMVMN20MM027)](https://us.cpp.parts/products/2-nps-bsp-male-ibc-vent-anti-vacuum-pressure?variant=49587242434908) (HMVMN20MM027) | 4 ea | CPP | water | right | $127 |
+| [2in straight-thread pressure/vacuum relief vent, glass-filled PP, 316 spring, IBC top (CPP HMVMN20MM027)](https://us.cpp.parts/products/2-nps-bsp-male-ibc-vent-anti-vacuum-pressure?variant=49587242434908) (HMVMN20MM027) | 4 ea | CPP | water | right | $128 |
 | [3-way ball valve 1/2" FNPT, panel-mount body (SMC Series 639)](https://www.usplastic.com/catalog/item.aspx?itemid=83635) (22365) | 2 ea | US Plastic Corp | water | right | $51 |
 | [3-way ball valve 1/2" FNPT, panel-mount body (SMC Series 639) — 3W-DV-01](https://www.usplastic.com/catalog/item.aspx?itemid=83635) (22365) | 1 ea | US Plastic Corp | water | pinhole-wall | $26 |
 | [3/4 × 3/4 × 1/2in reducing barbed tee (flex hose → manifold center feed)](https://www.dripdepot.com/pvc-barbed-reducing-tee-left-three-quarter-inch-right-three-quarter-inch-center-half-inch) (14683) | 1 ea | DripDepot | spray | center | $2 |
@@ -529,7 +529,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,685–$1,725** |
+| **plumbing-fittings subtotal** | | | | | **$1,687–$1,727** |
 
 ### seals-gaskets
 
@@ -762,8 +762,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Eagle Aluminum | 1 | aluminum | $152 |
 | Local anodizer | 1 | fabrication-labor | $75–$150 |
 | Off Grid Stores | 3 | electrical-distribution | $132 |
+| CPP | 1 | plumbing-fittings | $128 |
 | MRO Supply | 1 | bearings-motion | $128 |
-| CPP | 1 | plumbing-fittings | $127 |
 | Super Bright LEDs | 3 | electrical-distribution | $122 |
 | Tool / welding-supply hire | 1 | tools-safety | $60–$120 |
 | Lenox Laser | 1 | optics | $60–$120 |

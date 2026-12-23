@@ -13,10 +13,10 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,651 | $5,364 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,595 | $5,308 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,365 | $11,859 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,690 |
-| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,626 | $5,283 |
+| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,242 | $4,126 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,819 | $3,863 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,701 | $2,720 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,522** | **~$47,513** |
+| **TOTAL (base build + 50-print run)** | **~$38,430** | **~$47,421** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,641–$7,251 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,823–$12,523 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,787–$12,487 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $6,430–$7,186 |
-| far-walkway | the film-plane wall, up to the far walkway | 80 | $4,951–$5,664 |
+| far-walkway | the film-plane wall, up to the far walkway | 80 | $4,896–$5,609 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,119–$4,980 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 60 | $6,331–$9,250 |
-| **Total** | | **594** | **$39,295–$46,854** |
+| **Total** | | **594** | **$39,204–$46,762** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -581,7 +581,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [304 SS tube 5/16in OD × 0.035in wall, 1 ft — cheek crush tubes (4 × 34.8mm)](https://www.mcmaster.com/8989K741/) (8989K741) | 1 1 ft | McMaster-Carr | spray | center | $5 |
 | [304 stainless angle 1½ × 1½ × ⅛in, 1 ft — rail-brake seat angles (2 × 28mm, plate-face leg trimmed to 16mm, ledge leg uncut)](https://www.mcmaster.com/8993K151/) (8993K151) | 1 1 ft stick | McMaster-Carr | film | far-walkway | $15 |
 | [304 stainless flat bar ¾ × 2½in, 1 ft — Z cross-slide carriages (×4), used at its delivered section (Sheet F5)](https://www.mcmaster.com/8992K837/) (8992K837) | 1 1 ft bar | McMaster-Carr | film | far-walkway | $77 |
-| [304 stainless square bar 2 × 2in, 1 ft — X cross-slide carriages (×4), used at its delivered section (Sheet F5)](https://www.mcmaster.com/89415K391/) (89415K391) | 1 1 ft bar | McMaster-Carr | film | far-walkway | $199 |
+| [304 stainless square bar 2 × 2in, 1 ft — X cross-slide carriages (×4), used at its delivered section (Sheet F5)](https://www.onlinemetals.com/en/buy/stainless-steel/2-stainless-square-bar-304-304l-annealed-cold-finish/pid/440) (440) | 1 1 ft bar | Online Metals | film | far-walkway | $144 |
 | [304/304L square tube 2 × 2in × 0.18in wall (7 ga), 1 ft — corner clevises](https://www.mcmaster.com/89825K87/) (89825K87) | 1 1 ft tube | McMaster-Carr | film | far-walkway | $66 |
 | [304/304L SS plate 3/8in × 6 × 12in — hanger plates (×4 + 2 spare)](https://www.mcmaster.com/8983K222/) (8983K222) | 1 plate | McMaster-Carr | film | far-walkway | $54 |
 | [304/304L stainless angle 2 × 2 × ¼in, 1 ft — left-rail lift-out L brackets (2 × 73mm)](https://www.mcmaster.com/8993K69/) (8993K69) | 1 1 ft stick | McMaster-Carr | film | far-walkway | $36 |
@@ -593,7 +593,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | A36 steel plate, 1-1/2 × 10 × 10in — lower bearing collar blank (Ø240) | 1 ea | Steel service center | lightlock | left | $70–$120 |
 | Aperture dark slide / cap | 1 ea | Local fab | optics | pinhole-wall | $15–$30 |
 | Baffle duct sheet metal (fans) | 1 lot | Local fab | ventilation | whole-container | $30 |
-| [Bearing mount plates — low-carbon steel bar 1/2 × 10in × 3 ft (McMaster 7702N733), both Ø240 discs](https://www.mcmaster.com/7702N733/) (7702N733) | 1 ea | McMaster-Carr | lightlock | left | $209 |
+| [Bearing mount plates — A36 hot-rolled steel plate 1/2 × 12 × 24in (Online Metals #9612), both Ø240 discs](https://www.onlinemetals.com/en/buy/carbon-steel/0-5-carbon-steel-plate-a36-hot-rolled/pid/9612) (9612) | 1 ea | Online Metals | lightlock | left | $173 |
 | Cantilever bracket — standard (near/far) | 11 ea | Local fab | walkway | whole-container | $330–$550 |
 | Cantilever bracket — widened (near) | 5 ea | Local fab | walkway | whole-container | $200–$350 |
 | Combined corner plate (right corners) — interior + exterior pair | 4 ea | Local fab | walkway | right | $100–$160 |
@@ -636,7 +636,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,453–$9,071** |
+| **steel-structural subtotal** | | | | | **$7,362–$8,980** |
 
 ### substrate-fabric
 
@@ -732,8 +732,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,145–$9,231 |
-| McMaster-Carr | 281 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,612–$7,642 |
-| Online Metals | 13 | aluminum, stainless-sheet, steel-structural | $4,512–$4,932 |
+| McMaster-Carr | 279 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,204–$7,234 |
+| Online Metals | 15 | aluminum, stainless-sheet, steel-structural | $4,829–$5,249 |
 | Steel service center | 31 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,014–$3,713 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 16 | plastics-sheet, plumbing-fittings | $2,313 |

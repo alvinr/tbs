@@ -10,7 +10,6 @@ Sheet 1: construction cross-section (Yd-Z), vertical-exaggerated — the welded-
          seam comparison inset.
 Sheet 2: plan — PP 4-sheet butt-weld layout vs the retained 304 SS panels and their lap seams.
 """
-import math
 import os
 import matplotlib
 matplotlib.use("Agg")

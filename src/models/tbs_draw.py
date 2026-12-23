@@ -974,12 +974,15 @@ def run_boxes(waypoints, r):
 
 
 def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
-                  color="#55575e", mute=None, avoid=(), r=None):
+                  color="#55575e", mute=None, avoid=(), r=None, face=None, foot=40.0):
     """Saddle / P-clip pipe supports every ~`spacing` mm along a run's polyline, each thin along
     the LOCAL pipe axis and wider across (⊥ the run), bridging the run to its backing. Mirrors the
     plumbing-panel pipe-support-clips. Call it with the SAME point-list the run is drawn from, so
     the clips can never drift off the pipe. (The interference check treats 'clip' solids as intended
-    pipe contact, not a clash.)"""
+    pipe contact, not a clash.)  `face(center)` -> (axis 0/1/2, plane) names the backing behind a clip; a clip
+    standing more than CABLE_CLIP_SHIM_MIN off it gets a ply-offcut shim block filling the gap: the clip's own width
+    along the cable, `foot` across it (under the tab's screw)."""
+    from tbs_constants import CABLE_CLIP_SHIM_MIN
     if spacing is None:
         from tbs_constants import CABLE_CLIP_SP
         spacing = CABLE_CLIP_SP
@@ -1021,6 +1024,15 @@ def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
             c = _vadd(a, _vscale(u, t0))
             out.append(ruby_box(f"{name} P-clip", c[0] - sx / 2, c[1] - sy / 2, c[2] - sz / 2,
                                 sx, sy, sz, color=color, mute=mute))
+            fb = face(c) if face else None
+            if fb:
+                fa, plane = fb
+                back = c[fa] - half[fa] if plane < c[fa] else c[fa] + half[fa]
+                if abs(back - plane) > CABLE_CLIP_SHIM_MIN:
+                    ext = [(sx, sy, sz)[k] if (sx, sy, sz)[k] == thick else max(foot, (sx, sy, sz)[k]) for k in range(3)]
+                    lo_ = [c[k] - ext[k] / 2 for k in range(3)]
+                    lo_[fa], ext[fa] = min(back, plane), abs(back - plane)
+                    out.append(ruby_box(f"{name} P-clip shim block (ply offcut)", *lo_, *ext, color=C_PLY, mute=mute))
             t += spacing
         carry = t - L
     return '\n'.join(out)

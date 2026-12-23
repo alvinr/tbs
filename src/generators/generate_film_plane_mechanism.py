@@ -80,7 +80,7 @@ L = C_LEN   # interior length (film plane spans this direction)
 W = C_WID   # interior width = optical axis = focal length
 H = C_HGT   # interior height
 from tbs_constants import WALL_T
-from tbs_constants import (FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_LIFT_FAR_THUMB_X,
+from tbs_constants import (FP_LIFT_PIN_D, FP_LIFT_PIN_DX, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_LIFT_FAR_THUMB_X,
                            FP_LIFT_NEAR_PIN_L, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z,
                            FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_CORNER_SEAT_T)
 from tbs_constants import (FP_JOINT_TOP_H, FP_RAIL_COPE_D, FP_RAIL_COPE_YD, FP_SADDLE_RAIL_END, FP_JOINT_BOLT_EDGE, FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ,
@@ -2502,7 +2502,7 @@ def sheet_f2():
     axA.set_xlim(-430, C_WID + 120); axA.set_ylim(-80, len(cuts) * pitch + 10)
     nut_z = FP_LIFT_THUMB_Z                               # tapped thumb-screw hole above the rail's bottom face
     web_stock = round(D / 25.4 * 16) / 16 * 25.4           # the 3in channel's true web (FP_RAIL_WEB carries it rounded)
-    grp_txt = {"dwl": f"{fmt_dia(FP_LIFT_PIN_D + 0.2)} THRU the BOTTOM flange, 9mm inboard of its centerline ({fmt_dia(FP_LIFT_PIN_D)} dowels in the saddle seat, F9)",
+    grp_txt = {"dwl": f"{fmt_dia(FP_LIFT_PIN_D + 0.2)} THRU the BOTTOM flange, {FP_LIFT_PIN_DX}mm inboard of its centerline ({fmt_dia(FP_LIFT_PIN_D)} dowels in the saddle seat, F9)",
                }
     for i, (name, qty, L, feats) in enumerate(cuts):
         y0 = (len(cuts) - 1 - i) * pitch

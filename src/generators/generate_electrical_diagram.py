@@ -26,7 +26,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet)
-from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
+from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, SAFE_XS, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
 from tbs_constants import PH_FNO  # noqa: E402
 from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L  # noqa: E402
 WL_TRAY_N, WL_CORR_N = len(WHITE_LED_TRAY_X), len(WHITE_LED_CORR_YD)
@@ -738,13 +738,13 @@ def draw_sheet2():
             ha="center", va="center", fontsize=9, fontweight="bold",
             color=C_OUT, zorder=6)
 
-    # Safelight D — three ceiling-mounted N–S strips (match 3D SAFE_XS = 500/2250/4150)
+    # Safelight D — three ceiling-mounted N–S strips at SAFE_XS
     # Offset ~100mm from the white tray strips (600/2350) to avoid visual overlap
     # Each shortened to stay clear of optical cone at its X position
     SL_STRIPS = [
-        (500,  1800),   # near cargo door — cone limit at Yd≈1889, stop at 1800
-        (2250, 2100),   # near pinhole — cone limit at Yd≈2174, stop at 2100
-        (4150, 2100),   # far end — cone limit at Yd≈2730, stop at 2100
+        (SAFE_XS[0], 1800),   # near cargo door — cone limit at Yd≈1889, stop at 1800
+        (SAFE_XS[1], 2100),   # near pinhole — cone limit at Yd≈2174, stop at 2100
+        (SAFE_XS[2], 2100),   # far end — cone limit at Yd≈2730, stop at 2100
     ]
     SL_STRIP_W = 20    # strip width along X (mm)
     SL_POSITIONS = [s[0] for s in SL_STRIPS]   # for component key reference
@@ -1432,9 +1432,9 @@ def draw_sheet3():
            fs=6.5, color="#808000")
 
     # ── Safelight strips — three ceiling-mounted N–S strips ───
-    # Circuit D: 3× red LED strips (match 3D SAFE_XS = 500/2250/4150)
+    # Circuit D: 3× red LED strips at SAFE_XS
     # Shown in elevation as short rectangles at ceiling height (they run N–S, perpendicular to this view)
-    SL3_POSITIONS = [500, 2250, 4150]   # match sheet 2 positions / 3D SAFE_XS
+    SL3_POSITIONS = SAFE_XS
     SL3_W_MM = 20     # strip width along X
     SL3_H_MM = 20     # strip thickness in elevation
     SL3_Z = C_HGT - TK_H_MM - LED_H_MM - 10 - SL3_H_MM - 10  # below the white LED strips

@@ -195,6 +195,7 @@ FP_FRAME_SIDE_CLR  = 62   # frame side edge inboard of the skate carriage line (
 FP_FRAME_BOT_RAISE = 107  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway; >=10mm to the walkway cantilever plates at 40° tilt + 16° swing
 FP_FRAME_TOP_DROP  = 12   # frame TOP edge below FP_FILM_TOP (mm) — symmetric with the bottom, so the image centre (and the pinhole) don't move
 FP_XBAR_GAP        = 65   # film top/bottom edge → near face of the purple X bar (mm) — >=10mm to the frame sweep at tilt+swing
+FP_LIFT_PIN_DX     = 9    # near dowels sit this far inboard (+X) of the rail's bottom-flange centerline (mm)
 FP_LIFT_PIN_D      = 8    # left-rail lift-out: Ø8 304 dowels, pressed in, chamfered — locate the removable section at its near end (saddle seat) (mm)
 FP_LIFT_NEAR_PIN_YD = (22, 62)  # near-end dowels in the saddle seat, from the back-plate inboard face (mm) — before the rollers' reach (Yd≈97)
 FP_LIFT_NEAR_THUMB_YD = 34  # near-end M6 thumb screw (cargo-door side, through the seat's side gusset into an M6 thread tapped in the web), from the back-plate inboard face (mm)
@@ -670,6 +671,7 @@ PH_D_RAYLEIGH = round(1.9 * math.sqrt(PH_F * 550e-6), 2)   # Rayleigh optimum d 
 PH_D_QUAD     = round(1.56 * math.sqrt(PH_F * 550e-6), 2)  # quadrature-minimum d = 1.56√(fλ) at PH_F → 1.73
 PH_FNO = round(PH_F / PH_D)                       # f/1041
 PDH_PINHOLE_D = PH_D                              # standard carrier pinhole Ø
+PH_D_ALTS = (1.5, 3.0)                            # the interchangeable set's other two carriers: sharper · brighter (mm)
 # Pinhole resolution (Young, "Pinhole Imagery," Am. J. Phys. 40:715, 1972): normalized focal length
 # φ = fλ/s² (s = radius); the measured two-point resolution limit R (in units of s) is ≈0.8 near φ ≈ 1.
 PH_PHI          = round(PH_F * 550e-6 / (PH_D / 2) ** 2, 2)                        # = 1.06
@@ -1442,6 +1444,7 @@ BA_D       = 229     # battery bank depth from wall (mm) — the pack's long sid
 BA_TERM_INSET = (25, 28)   # M8 post center inset from the pack's short END (along BA_D) and from its long EDGE (along X) — scaled from the manual p6 drawing; + near the wall, − at the room end, diagonal
 CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors supported at least every 18in; every cable P-clip run uses this
 CABLE_CLIP_STRAP = 4.0   # cable P-clip strap + cushion (mm): a clipped cable's center stands r + this off its backing
+CABLE_CLIP_SHIM_MIN = 6.0   # a cable P-clip standing further than this off its backing gets a ply-offcut shim block (less: the cushioned strap takes it up)
 
 # ── EP skinny-column layout (2026-07-06) — the EP is a tall NARROW column shifted left so it fits
 # inside the cantilever-limited widened walkway (column right edge = cantilever X2069 + 100mm = X2169);
@@ -1785,6 +1788,7 @@ IBC_COL_X   = C_LEN - IBC_W   # = 4693mm — flush to the sealed end wall
 # 2 N–S runs over the tray, parallel to the drum-side red safelights, + 2 E–W runs bracketing the
 # 270mm plumbing corridor so the plumbing panel is lit from both sides. Each run sits on a 40mm lane.
 WHITE_LED_LANE    = 40
+SAFE_XS           = (500, 2250, 4150)                                  # Circuit D red safelight strips, X of each ceiling N–S run (100mm off the white tray lanes)
 WHITE_LED_TRAY_X  = (600, 2350)                                       # tray-run lane left edge X
 WHITE_LED_TRAY_YD = 100                                               # tray-run start Yd
 WHITE_LED_TRAY_L  = C_WID - 2 * WHITE_LED_TRAY_YD                     # 2162 — tray-run length (Yd)
@@ -3018,7 +3022,7 @@ IBC_ENDWALL_PLATE_EDGE = 20    # hole center to plate end (mm)
 IBC_ENDWALL_PLATE_H = 2 * (IBC_ENDWALL_BOLT_DZ + IBC_ENDWALL_PLATE_EDGE)   # 154
 IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 2.5 * 25.4, IBC_WH_BACKING_T   # exterior backing plate — 5/16 × 2-1/2in A36 flat bar, cut to length
 IBC_ENDWALL_SLEEVE_L = CONTAINER_END_CORRUGATION_DEPTH - CONTAINER_END_WALL_SHEET_T   # 34 — crush sleeve, cut to the measured hollow
-IBC_ENDWALL_BOLT_L = 100       # M12×100 (91280A770): grip 1in + 36 + 5/16in ≈ 69mm + 2 flat washers + split + nut + 2 pitches
+IBC_ENDWALL_BOLT_L = 100       # M12×100 (91280A739, partially threaded): grip 1in + 36 + 5/16in ≈ 69mm + 2 flat washers + split + nut + 2 pitches
 IBC_ENDWALL_PLATED_YDS = IBC_ENDWALL_DRING_YDS   # all four rings
 assert IBC_ENDWALL_PLATE_W < BLUE_IBC_Y and IBC_ENDWALL_PLATE_W / 2 >= 1.5 * IBC_FOOT_BOLT_D
 assert IBC_ENDWALL_PLATE_T + CONTAINER_END_CORRUGATION_DEPTH + IBC_ENDWALL_BACKING_T + 2 * 2.5 + 2.5 + 10.8 + 2 * 1.75 <= IBC_ENDWALL_BOLT_L
@@ -3823,7 +3827,7 @@ FASTENERS = {
     "91280A722": dict(kind="hex", d=12, L=45, head_af=19, head_h=7.5),                 # M12 × 45
     "91280A734": dict(kind="hex", d=12, L=75, head_af=19, head_h=7.5, thread_min=30),   # M12 × 75, 30mm min thread (91280A734 drawing)
     "91280A737": dict(kind="hex", d=12, L=90, head_af=19, head_h=7.5),                 # M12 × 90
-    "91280A770": dict(kind="hex", d=12, L=100, head_af=19, head_h=7.5),                # M12 × 100 — end-wall D-ring plates
+    "91280A739": dict(kind="hex", d=12, L=100, head_af=19, head_h=7.5, thread_min=30),  # M12 × 100 partially threaded, 30mm min thread (91280A739 drawing) — end-wall D-ring plates
     "91280A642": dict(kind="hex", d=10, L=50, head_af=17, head_h=6.4),                 # M10×1.5 × 50
     "91280A083": dict(kind="hex", d=8, L=20, head_af=13, head_h=5.4),                  # M8×1.25 × 20
     "91280A342": dict(kind="hex", d=6, L=40, head_af=10, head_h=4),                    # M6×1.0 × 40, class 8.8

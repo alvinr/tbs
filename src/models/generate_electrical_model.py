@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
-from tbs_constants import BV05_Z, EP_PLY_MARGIN, SWITCH_LOOP_CABLE_OD
+from tbs_constants import BV05_Z, EP_PLY_MARGIN, SWITCH_LOOP_CABLE_OD, EQPANEL_T, SAFE_XS
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z, EP_RISER_Z1
 from tbs_constants import CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, CEIL_TRUNK_SCREW_SP, CEIL_TRUNK_SCREW_Z, TOP_RAIL_Z0, TOP_RAIL_NEAR_YD0, CONTAINER_TOP_RAIL, CONTAINER_CORR_PITCH
@@ -97,7 +97,6 @@ from tbs_constants import (WHITE_LED_LANE, WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, 
                            WHITE_LED_CORR_YD, WHITE_LED_CORR_L)
 LED_PANELS = ([(x, WHITE_LED_TRAY_YD, WHITE_LED_LANE, WHITE_LED_TRAY_L) for x in WHITE_LED_TRAY_X]
               + [(ov.IBC_COL_X, yd, WHITE_LED_CORR_L, WHITE_LED_LANE) for yd in WHITE_LED_CORR_YD])
-SAFE_XS = [500, 2250, 4150]
 # Circuit-drop endpoints (x, yd, z) — conduit lands per the overview.
 LED_ENDS = ([(x + WHITE_LED_LANE / 2, WHITE_LED_TRAY_YD, ov.C_HGT - 40) for x in WHITE_LED_TRAY_X]
             + [(ov.IBC_COL_X + 60, yd + WHITE_LED_LANE / 2, ov.C_HGT - 40) for yd in WHITE_LED_CORR_YD])
@@ -345,6 +344,21 @@ def elec_labels():
                     f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
                     f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
+
+
+PV_CLIP_SHIM_W = 2 * (EP_PLY_X1 - EQPANEL_T - PV_DROP_X)   # PV-feed clip shims: stop at the EP's right side lip beside the PV+ drop
+
+
+def wall_backing(c):
+    """The backing behind a cable P-clip on the EP wall: the external panel's face-plate inner surface inside the
+    hood, the IP65 back plate inside the enclosure, else the wall's inner flats / EP plywood face (Yd 0)."""
+    x, _, z = c
+    if PWR_PANEL_X <= x <= PWR_PANEL_X + PWR_PANEL_W and PWR_PANEL_Z <= z <= PWR_PANEL_Z + PWR_PANEL_H:
+        return 1, PP_IN_Y
+    ix0, iz0 = EP_X + IP65_ENCL_X, IP65_ENCL_Z0
+    if ix0 <= x <= ix0 + IP65_ENCL_W and iz0 <= z <= iz0 + IP65_ENCL_H:
+        return 1, IP65_PLATE_YD
+    return 1, 0.0
 
 
 def _dedup(pts):
@@ -787,7 +801,7 @@ def power_core(external_links=True, links_only=False):
     ext_links.append(draw.ruby_pipe_run("PV- feed (MC4 -> MPPT -)", _pvm, 6, color="#9AA0A6", elbow_r=10))
     # P-clips on the interior PV feeds (routed behind the EP panel) — ~350mm centres.
     for _lbl, _pp in (("PV+ feed", _pvp1), ("PV+ feed", _pvp2), ("PV- feed", _pvm)):
-        ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=6))
+        ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=6, face=wall_backing, foot=PV_CLIP_SHIM_W))
     # Blue Sea 5026, cover off (eng-specs/5026.jpg): base, center + bus between the slot rows, 12 ATO slots (used ones
     # coloured to their circuit, spares grey), an output screw per slot on its edge, the 12-screw negative bus + stud at
     # −X, the two + studs at +X. Circuits land on the screws (circuit_runs / cct_c_feed / cct_e_feed / circuit_returns).
@@ -892,7 +906,7 @@ def power_core(external_links=True, links_only=False):
     ext_links.append(draw.ruby_pipe_run("E-stop parallel link (interior -> exterior E-stop)", _est2, 4, color="#586070"))
     # P-clips on the interior E-stop feeds along the EP wall — ~350mm centres.
     for _lbl, _pp in (("E-stop trip line", _est1), ("E-stop link", _est2)):
-        ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=4))
+        ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=4, face=wall_backing))
     # ext_links = the two circuits OUT to the external panel (green PV + grey E-stop). links_only returns
     # JUST them (the overview's separate "EP Ext Wiring" component); external_links=False omits them
     # entirely (the water model); external_links=True folds them back inline (legacy default).
@@ -1138,7 +1152,7 @@ def inverter():
     p.append(draw.ruby_pipe_run("Cct E AC line (inverter -> panel GFCI)", _ac_pts, 7, color="#E8884A"))
     # P-clips along the orange AC line where it runs on a surface: up the EP, then along the wall to under the panel hood
     # (over the EP top and inside the hood it is held by the cross-member top and the hood).
-    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts[:5], r=7))
+    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts[:5], r=7, face=wall_backing))
     p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts[7:10], r=7, spacing=CONTAINER_CORR_PITCH))
     return '\n'.join(p)
 
@@ -1387,7 +1401,8 @@ def cct_e_feed():
                                 _dedup([(NEG_BUS_STUD_X, BUS_YD_FACE, nb - 12), (NEG_BUS_STUD_X, 75, nb - 12),   # off the stud, under the battery − 2/0, in front of the 60A fuse
                                         (EP_X + EP_COL_W - 44, 75, nb - 12), (EP_X + EP_COL_W - 44, 48, nb - 12),          # back, left of the + lead
                                         (INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)]), r, color="#202020"))   # down behind the battery − 2/0
-    p.append(draw.ruby_clip_run("Cct E - return", [(INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)], r=r))   # P-clips down the drop
+    p.append(draw.ruby_clip_run("Cct E - return", [(INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)], r=r,
+                                face=lambda c: (0, EP_PLY_X1 - EQPANEL_T)))   # P-clips down the drop
     return '\n'.join(p)
 
 

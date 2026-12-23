@@ -396,7 +396,7 @@ def endwall_dring(yd):
         for bz in (z - IBC_ENDWALL_BOLT_DZ, z + IBC_ENDWALL_BOLT_DZ):
             p.append(draw.ruby_bolt("End-wall D-ring through-bolt M12", xm, yd, bz, IBC_ENDWALL_PLATE_T + END_WALL_T + et,
                                     radius=6, axis="x", color=C_BOLT, head="far", nut="base",
-                                    spec="91280A770", washers=(3, 1), **draw.M12_NUT_KIT))   # nut inside, head outside (1 + 2 shim washers)
+                                    spec="91280A739", washers=(3, 1), **draw.M12_NUT_KIT))   # nut inside, head outside (1 + 2 shim washers)
     return p
 
 

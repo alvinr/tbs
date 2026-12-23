@@ -26,7 +26,7 @@ from tbs_constants import (
     DIAGRAMS_DIR, DIAGRAM_DPI,
     PDH_PLATE_OD, PDH_PLATE_T, PDH_PLATE_A_T, PDH_PLATE_B_T, PDH_APERTURE, PDH_DISC_OD, PDH_DISC_T, PDH_DISC_PROUD,
     PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T,
-    PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_TS_L, PDH_TS_KNOB_D, PDH_TS_KNOB_H, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_PINHOLE_D, PDH_CARRIER_CSK, PDH_CARRIER_CSK_D, PDH_CARRIER_BORE,
+    PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_TS_L, PDH_TS_KNOB_D, PDH_TS_KNOB_H, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_PINHOLE_D, PH_D_ALTS, PDH_CARRIER_CSK, PDH_CARRIER_CSK_D, PDH_CARRIER_BORE,
     PDH_MOUNT_BC as BOLT_BC, PDH_MOUNT_D as BOLT_D, PDH_MOUNT_N as BOLT_N,
     PDH_MOUNT_BOLT_L, PDH_GASKET_T_INST, PDH_GASKET_ID, PDH_TS_B_CLR, PDH_MOUNT_ENGAGE,
     PDH_ADAPT_OD, PDH_ADAPT_T, PDH_ADAPT_APT, PDH_WALL_APT,
@@ -201,7 +201,7 @@ def draw_sheet2():
     leader(axd, dx, dy, dx + s3(PDH_DISC_OD * 0.4), dy - 120, f'Ø{PDH_PINHOLE_D} PINHOLE\n(SS-302 shim, camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.42), dy + 96, f'{fmt_dia(PDH_CARRIER_BORE)} BORE · {PDH_CARRIER_CSK}° CSK TO {fmt_dia(PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     axd.text(dx, dy - s3(PDH_DISC_OD / 2) - 70,
-             f'PANEL D — ICP-02 CARRIER (2:1) · 6061-T6 {fmt_dia(PDH_DISC_OD)} × {fmt_mm(PDH_DISC_T)}\nInterchangeable: Ø{PDH_PINHOLE_D} (std) · Ø1.5 (sharper) · Ø3.0 (brighter) · or a Copal/Compur lens board (Sheet 5)',
+             f'PANEL D — ICP-02 CARRIER (2:1) · 6061-T6 {fmt_dia(PDH_DISC_OD)} × {fmt_mm(PDH_DISC_T)}\nInterchangeable: Ø{PDH_PINHOLE_D} (std) · Ø{PH_D_ALTS[0]} (sharper) · Ø{PH_D_ALTS[1]} (brighter) · or a Copal/Compur lens board (Sheet 5)',
              ha='center', fontsize=5, style='italic', color='#333')
 
     _tol_block(fig, [0.03, 0.125, 0.94, 0.15], [

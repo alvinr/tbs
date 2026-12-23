@@ -22,13 +22,13 @@
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,193 | $1,253 | $1,343 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,590 | $4,918 | $5,247 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,819 | $3,333 | $3,863 |
-| **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,242 | $3,683 | $4,126 |
+| **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,203 | $3,644 | $4,087 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,701 | $2,710 | $2,720 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $298 | $305 | $310 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$38,142** | **$42,938** | **$56,143** |
+| **TOTAL (excl. own transport, lens)** | **$38,103** | **$42,899** | **$56,104** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -301,7 +301,7 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 |------|-----|-----|------|-------|
 | 3.500in OD × 0.250in wall welded tube pivot post (2,273mm) | $368 | $368 | $368 | carries ~3.6 kN·m swing cantilever; 2026-12-17: tube $368.23 firm (Metal Supermarkets 96in) + hub/collar est.; Metal Supermarkets / local fab |
 | Pivot hub tube — 4-1/2in OD × 1/2in wall DOM, 76in (Ø112 finished) | $250 | $335 | $420 | 2026-12-18m: NEW — was lumped in the post line; est. |
-| Pivot thrust collar blank — 1 × 6 × 6in ground steel (1388K511, Ø150 × 25) | $68 | $68 | $68 | 2026-12-18m: NEW — est. |
+| Pivot thrust collar blank — 1 × 6 × 6in A36 plate (Online Metals, Ø150 × 25) | $29 | $29 | $29 | 2026-12-18m: NEW — est. |
 | Machine the pivot hub + thrust collar + post journal bands | $250 | $375 | $500 | 2026-12-18m: NEW — hub OD + Ø95 H7 bores, collar, journal polish; est., firm at quote |
 | Hub hinge-bracket blocks — 2 × 3in bar, 1 ft (8910K105, 3 blocks) | $100 | $100 | $99 | 2026-12-18m: NEW — est. |
 | Pivot fasteners — 7× M12×45 (91280A722, 10-pack): 4 floor plate into weld nuts (93337A700), 3 roof-bracket cap; + split locks (shared) + 3 M10 rivet nuts (95105A199, 10-pack) | $33 | $33 | $33 | 2026-12-21: + M10 rivet nuts 95105A199 $8.12/10 for the roof bracket (its M10×50 bolts + washers come from the door-frame packs); M12×45 pack 7 of 10 |
@@ -517,13 +517,13 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,193 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,590 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,819 |
-| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,242 |
+| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,203 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,701 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $298 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$37,782** |
+| **Scenario A total** | **~$37,743** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -540,14 +540,14 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,253 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,918 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,333 |
-| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,683 |
+| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,644 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,710 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $305 |
 | Cyanotype chemistry + substrate (50 prints) | $1,480 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$43,738** |
+| **Scenario B total (excl. CDL)** | **~$43,699** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -555,11 +555,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $42,838 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $42,799 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$134,408–$164,408** |
+| **Scenario C total** | **~$134,369–$164,369** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

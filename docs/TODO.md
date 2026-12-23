@@ -54,7 +54,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Near 4 widened bracket vs the plywood lip / EP backing: offline-only artifact — the live construction report (7764fa8d9) shows 0 parts inside a walkway cantilever.
 
 **Open — sourcing follow-ups**
-- [ ] Skid mounts (2026-12-22): part numbers for `wood-screw-8x2` (#8 × 2in flat-head wood screw, McMaster 90031A family — also file its drawing so the 3D draws it from the fastener catalog; fastener-no-spec ratchet admitted 0 → 1) and `acc-band-clamp` (#72 worm-drive band clamp, 2 used); the loop-clamp count is now 125 of 125 — buy a 6th pack of 25 ($15.54) for spares?
+- [ ] Skid mounts (2026-12-22): part number for `acc-band-clamp` (#72 worm-drive band clamp, 2 used). (`wood-screw-8x2` sourced: McMaster 90031A205 $21.17/100; no spare loop-clamp pack — owner 2026-12-22.)
+- [ ] Next send: add 90031A205 to FASTENERS (Phillips drive — ruby_flat_head needs a no-socket / cross-recess path) and draw the skid-block screws with spec=, taking the fastener-no-spec ratchet back to 0.
 - [ ] Sourcing after the one-part split: confirm `inverter-dc-protection` (BOJACK ANL-40 ASIN), `led-connectors` (Super Bright LEDs 8mm strip connector SKU).
 - [ ] Quote the imperial re-specs at Metal Supermarkets (2026-12-22): `wall-seat-saddle-8mm` (now 5/16 × 24 × 22in A36 plate), `wall-seat-saddle-10mm` (now 3/8 × 24 × 7in A36), `ibcf-wall-backing` (5/16 × 2-1/2in × 6 ft A36 bar) — order lines in each row's dims.
 - [x] `ibcf-endwall-plate` re-quoted: Metal Supermarkets 1 × 1-1/2in × 3 ft $116.93 (2026-12-22).
@@ -68,7 +69,6 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] At fit-up: check the drum-end foam ring where it laps the H-mullion inner flanges (local compression ~45%; the original 100° arcs lap the same way).
 - [ ] Drum-lock plunger 97158A120: confirm the scaled collar Ø23 × 2 / neck Ø16 / knob length at receipt (block 8910K838 = drawing 8910K839, confirmed).
 - [x] Tray pickup: the Boshart foot valve's 50.8mm screen stood mostly in air once the tray drained to the 6.4mm well → Lifegard R441008 ½in low-profile strainer ($5.17), face-down 3mm off the well floor in a ½in slip coupling (owner pick 2026-12-22); water-system Sheet 4 Detail A redrawn (the 1in tube + hose were stale too).
-- [ ] At receipt: measure the Lifegard R441008 (grille Ø, thickness, spigot OD + length) and set LG_R441008 — modeled at the photo estimate Ø45 × 6mm grille, Ø21.3 × 19mm spigot.
 - [ ] Tray pan sheet — OUTSTANDING (Metal Supermarkets site down, 2026-12-20): quote 3 × 304 16 ga 2B 72 × 120in sheets (est. $350–490 each; confirm a 72in-wide 16 ga 304 sheet is stocked) and the fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900).
 - [ ] Spray beam arch: bench-accept at receipt — on its two carriage stations, dry, manifold fitted, mid-span rise 1.5 ±1mm to a string line (check_spray_sweep.py margins assume the +1 limit).
 
@@ -101,6 +101,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 **Parked — waiting on the owner (sourcing / inspection)**
 - [ ] Fab quotes: drum hub stubs (turning) + waterjet the 2 drum caps (Ø749 from the 5/16in plates) and the 2 Ø240 mount discs (from the 1/2in 10 × 10in plates) + the existing fab-estimate lines — see *Fab estimates* below
 - [ ] At receipt / fit-up: D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter-hole ≤3.55mm from tip; stay hook-jaw take-up (~1in spare at the 912mm stay); DIG 110B jet head size + spray pattern at the 24mm orifice height (stripes between jets?)
+- [ ] At receipt: measure the Lifegard R441008 tray-pickup strainer (grille Ø, thickness, spigot OD + length) and set LG_R441008 — modeled at the photo estimate (Ø45 × 6mm grille, Ø21.3 × 19mm spigot); re-check the 3mm face gap in the pickup well.
 
 ## 📐 When the container arrives: measure and adjust
 

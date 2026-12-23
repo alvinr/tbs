@@ -343,7 +343,9 @@ end
   page = model.pages.add(name)
   page.use_camera = true
 }}
-model.layers.each {{ |l| l.visible = true }}
+# open on the LAST scene (the whole build: prior phases ghosted, the final phase live) — every tag on would
+# stack each phase's live first step over its own ghost, and Sketchfab exports what is visible
+model.pages.selected_page = model.pages[model.pages.count - 1]
 {{ success: true, model: "Construction Sequence",
    components: model.entities.grep(Sketchup::ComponentInstance).length,
    tags: model.layers.count, scenes: model.pages.count }}.to_json

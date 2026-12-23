@@ -1894,7 +1894,7 @@ def draw_sheet7():
            fs=5, color=C_POLY, font=FONT, zorder=20)
     leader(ax_nz, body_x1, pz, body_x1 + 4, pz + 9, "90° DOWN-JET (DIG 110B)\nBARB AT 3 O'CLOCK,\nORIFICE DOWN",
            fs=5, color=C_NOZZLE, font=FONT, zorder=20)
-    leader(ax_nz, ro - POLY_WALL / 2, pz - SPRAY_JET_NECK_D / 2 - 0.5, bx0 + 4, SPRAY_BAR_BEAM_BOT_RISE / 2,
+    leader(ax_nz, ro - POLY_WALL / 2, pz - 0.5, bx0 + 12, SPRAY_BAR_BEAM_BOT_RISE / 2,
            f"JET HOLE IN THE {fmt_mm(POLY_WALL)} WALL:\nPUNCH WITH THE 1/4in BARB\nHOLE PUNCH (spray-hole-punch)",
            fs=5, color="#CC0000", font=FONT, zorder=20, relpos=(1, 0.5))
     leader(ax_nz, bx0 + BEAMH / 2, SPRAY_BAR_BEAM_BOT_RISE + BEAMH, bx0 + 6, n_yt - 18, BEAM_SECT_LABEL,

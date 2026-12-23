@@ -101,7 +101,7 @@ CAP_W, CAP_H = 8, 2.2
 
 
 def breather(ax, vx, ytop):
-    """Passive 2in NPS pressure/vacuum breather on the tote top: a short stem + a mushroom hood."""
+    """Passive 2in pressure/vacuum breather on the tote top (CPP HMVMN20MM027): a short stem + a mushroom hood."""
     pipe(ax, vx, ytop, vx, ytop + 2, C_PIPE_FITTING, lw=1.2, zorder=6)
     ax.plot([vx - 1.6, vx - 1.6, vx + 1.6, vx + 1.6], [ytop + 1.4, ytop + 2.8, ytop + 2.8, ytop + 1.4],
             color=C_PIPE_FITTING, lw=1.4, zorder=6)
@@ -603,7 +603,7 @@ def draw_sheet1():
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),
         (lambda x, y: ax1.add_patch(plt.Circle((x, y), 1.3, fc="white", ec=C_BLUE, lw=1.5, zorder=8)), "Open egress / draw point"),
         (lambda x, y: top_cap(ax1, x + 2, y - 1.8, C_FRAME, vent_dx=None),            "Tote top cap (two 2\" NPT ports)"),
-        (lambda x, y: breather(ax1, x, y - 1.8),                                       "Tote breather (2\" NPS P/V vent, 1 psi)"),
+        (lambda x, y: breather(ax1, x, y - 1.8),                                       "Tote breather (2\" P/V vent, ~1.6 psi)"),
         (_bridge,                                                                      "Pipe crossing (hump = the pipe in front)"),
     ]
     for i, (draw_sym, desc) in enumerate(syms):

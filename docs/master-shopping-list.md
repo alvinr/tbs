@@ -13,19 +13,19 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,933 | $5,646 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,848 | $12,342 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,852 | $5,565 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,493 | $11,987 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,690 |
-| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,782 | $5,439 |
-| 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,310 | $4,194 |
+| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,662 | $5,319 |
+| 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,242 | $4,126 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,899 | $3,943 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,076 | $3,095 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,725 | $2,744 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $298 | $310 |
 | 8. Cooling & ventilation | $1,193 | $1,343 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,966** | **~$48,957** |
+| **TOTAL (base build + 50-print run)** | **~$38,991** | **~$47,982** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,668–$7,278 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $11,422–$13,122 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $6,785–$7,541 |
-| far-walkway | the film-plane wall, up to the far walkway | 80 | $5,233–$5,946 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,641–$7,251 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,883–$12,583 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $6,430–$7,186 |
+| far-walkway | the film-plane wall, up to the far walkway | 80 | $5,153–$5,866 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,248–$5,109 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 60 | $6,411–$9,329 |
-| **Total** | | **594** | **$40,766–$48,324** |
+| **Total** | | **594** | **$39,766–$47,324** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -109,15 +109,15 @@ Where each part lives in the container — the pinhole wall between the left and
 | [6061-T6 AL sheet 3/16" (4.76mm) — carriage wings](https://www.metalsupermarkets.com/product/aluminum-sheet-6061/) (6061-sheet-12x20x0.1875) | 1 ea | Steel service center | spray | center | $125 |
 | [6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft](https://www.grainger.com/product/795M51) (795M51) | 4 ea | Grainger | film | far-walkway | $328 |
 | [6061-T6 aluminum square bar ¼ × ¼in, 8 ft — rail lips (one stick per lip, 2 lips per rail)](https://www.mcmaster.com/9008K76/) (9008K76) | 8 8 ft bar | McMaster-Carr | film | far-walkway | $97 |
-| [6061-T651 aluminum plate, 1-3/4 × 10 × 10in — upper bearing ring blank (Ø240)](https://www.metalsupermarkets.com/) (6061-plate-1.75x10x10) | 1 ea | Steel service center | lightlock | left | $431 |
+| [6061-T651 aluminum plate, 1-3/4 × 12 × 12in — upper bearing ring blank (Ø240)](https://www.onlinemetals.com/en/buy/aluminum/1-75-aluminum-plate-6061-t651/pid/12499) (12499) | 1 ea | Online Metals | lightlock | left | $311 |
 | [Aluminum angle 2"×2"×1/8" (6061-T6, plain) — 16 ft lengths](https://www.onlinemetals.com/en/buy/aluminum/2-x-2-x-0-125-aluminum-angle-6061-t6/pid/987) | 3 16 ft length | Online Metals | film | far-walkway | $528 |
 | [Aluminum U-channel, 3/16in slot (McMaster 9001K936, 8 ft)](https://www.mcmaster.com/9001K936/) (9001K936) | 7 ea | McMaster-Carr | panel | left | $131 |
 | Arm-to-stud adapter, turned 6061-T6 AL (anodized) | 1 ea | Local fab | spray | center | $12–$18 |
 | [Eagle Al H-divider — opening-edge H-mullions (×4)](https://eagle-aluminum.com/product/aluminum-h-divider-1-38-for-316-material/) (SGN-113) | 4 12ft | Eagle Aluminum | lightlock | left | $152 |
-| [ICP-01A seat plate + ICP-03 ring stock — 6061-T6 plate 1/4 × 8 × 12in](https://www.metalsupermarkets.com/) (6061-plate-0.25x8x12) | 1 ea | Steel service center | front-board | pinhole-wall | $100 |
+| [ICP-01A seat plate + ICP-03 ring stock — 6061-T651 plate 1/4 × 12 × 12in](https://www.onlinemetals.com/en/buy/aluminum/0-25-aluminum-plate-6061-t651/pid/1248) (1248) | 1 ea | Online Metals | front-board | pinhole-wall | $73 |
 | [ICP-01B aperture plate stock — 6061-T6 plate 3/8 × 8 × 8in](https://www.metalsupermarkets.com/) (6061-plate-0.375x8x8) | 1 ea | Steel service center | front-board | pinhole-wall | $105 |
 | [Telescoping aluminum pool pole, 4–8 ft](https://www.amazon.com/dp/B0FHPSPD4T) (B0FHPSPD4T) | 1 ea | Amazon | spray | center | $15 |
-| **aluminum subtotal** | | | | | **$3,227–$3,233** |
+| **aluminum subtotal** | | | | | **$3,080–$3,086** |
 
 ### bearings-motion
 
@@ -567,16 +567,16 @@ Where each part lives in the container — the pinhole wall between the left and
 | [1045 steel round bar Ø5in × 6in long — BOTH drum stubs (upper stub+flange + plain lower stub)](https://www.mcmaster.com/8924K526/) (8924K526) | 1 ea | McMaster-Carr | lightlock | left | $138 |
 | [1in black-iron floor flange, 4-pack — EMT canopy leg bases (PIPE DECOR PDB-F-1-4)](https://www.homedepot.com/p/317889187) (PDB-F-1-4) | 1 4-pack | Local fab | ventilation | pinhole-wall | $16 |
 | 1×1×1/8in A36 steel angle, 10 ft — housing rivet ring (4 rolled segments) | 1 10ft | Steel service center | lightlock | left | $53 |
-| 2 × 1 × 0.120in steel RHS, A500, 20 ft (240in) sticks — front retaining bars | 2 20 ft stick | Steel service center | ibc-frame | right | $567 |
+| [2 × 1 × 0.120in steel RHS, A500, 20 ft (240in) sticks — front retaining bars](https://www.onlinemetals.com/en/buy/carbon-steel/1-x-2-x-0-12-carbon-steel-rectangle-tube-a500-a513-hot-rolled/pid/10125) (10125) | 2 20 ft stick | Online Metals | ibc-frame | right | $358 |
 | 2 × 1-1/2 × 0.120in mild-steel RHS, 36in — bottom axle beam (one 860mm cut) | 1 ea | Steel service center | swing | left | $82 |
-| 2.000 × 1.000 × 0.120in mild-steel welded RHS, 180in sticks — fixed door frame + leaf top rail | 2 180in stick | Steel service center | door | left | $425 |
-| 2.000 × 2.000 × 0.120in mild-steel SHS — 120in STICK 5 (drum-cage + leaf-frame shorts) | 1 ea | Steel service center | panel | left | $176 |
-| 2.000 × 2.000 × 0.120in mild-steel SHS — 240in STICK ×4 (swing-leaf frame + drum cage, sticks 1–4) | 4 ea | Steel service center | panel | left | $1,219 |
-| 2×1×0.120in steel tube — leaf top rail, on edge | 1 ea | Steel service center | panel | left | $0 |
-| 2×2×0.120in steel SHS, A500, 20 ft (240in) sticks — uprights + rings | 2 20 ft stick | Steel service center | ibc-frame | right | $610 |
+| [2.000 × 1.000 × 0.120in mild-steel welded RHS, 240in sticks — fixed door frame + leaf top rail](https://www.onlinemetals.com/en/buy/carbon-steel/1-x-2-x-0-12-carbon-steel-rectangle-tube-a500-a513-hot-rolled/pid/10125) (10125) | 2 240in stick | Online Metals | door | left | $358 |
+| [2.000 × 2.000 × 0.120in mild-steel SHS — 120in STICK 5 (drum-cage + leaf-frame shorts)](https://www.onlinemetals.com/en/buy/carbon-steel/2-x-0-12-carbon-steel-square-tube-a500-a513-hot-rolled/pid/10343) (10343) | 1 ea | Online Metals | panel | left | $116 |
+| [2.000 × 2.000 × 0.120in mild-steel SHS — 240in STICK ×4 (swing-leaf frame + drum cage, sticks 1–4)](https://www.onlinemetals.com/en/buy/carbon-steel/2-x-0-12-carbon-steel-square-tube-a500-a513-hot-rolled/pid/10343) (10343) | 4 ea | Online Metals | panel | left | $928 |
+| 2×1×0.120in steel tube — leaf top rail, on edge | 1 ea | Online Metals | panel | left | $0 |
+| [2×2×0.120in steel SHS, A500, 20 ft (240in) sticks — uprights + rings](https://www.onlinemetals.com/en/buy/carbon-steel/2-x-0-12-carbon-steel-square-tube-a500-a513-hot-rolled/pid/10343) (10343) | 2 20 ft stick | Online Metals | ibc-frame | right | $464 |
 | 3.500in OD × 0.250in wall welded steel tube, 96in — fixed pivot post (1× 2,273mm) | 1 ea | Steel service center | swing | left | $368 |
 | [304 SS angle 1 × 1 × 1/8in, 1 ft — carriage cheeks (4 × 63.5mm)](https://www.mcmaster.com/8993K131/) (8993K131) | 1 1 ft | McMaster-Carr | spray | center | $12 |
-| [304 SS flat bar ¼ × 1½in, 8 ft — Z (tilt) + X (swing) cross-slide ways](https://www.metalsupermarkets.com/) (304-flat-0.25x1.5x96) | 2 8 ft bar | Steel service center | film | far-walkway | $160 |
+| [304 SS flat bar ¼ × 1½in, 8 ft — Z (tilt) + X (swing) cross-slide ways](https://www.onlinemetals.com/en/buy/stainless-steel/0-25-x-1-5-stainless-rectangle-bar-304-304l/pid/4411) (4411) | 2 8 ft bar | Online Metals | film | far-walkway | $134 |
 | [304 SS square tube 1½×1½×0.062in, single 17ft4in *](https://www.metalsdepot.com/stainless-steel-products/304-stainless-steel-square-tube) | 1 ea | Metals Depot | spray | center | $183 |
 | [304 SS tube 5/16in OD × 0.035in wall, 1 ft — cheek crush tubes (4 × 34.8mm)](https://www.mcmaster.com/8989K741/) (8989K741) | 1 1 ft | McMaster-Carr | spray | center | $5 |
 | [304 stainless angle 1½ × 1½ × ⅛in, 1 ft — rail-brake seat angles (2 × 28mm, plate-face leg trimmed to 16mm, ledge leg uncut)](https://www.mcmaster.com/8993K151/) (8993K151) | 1 1 ft stick | McMaster-Carr | film | far-walkway | $15 |
@@ -598,7 +598,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Cantilever bracket — widened (near) | 5 ea | Local fab | walkway | whole-container | $200–$350 |
 | Combined corner plate (right corners) — interior + exterior pair | 4 ea | Local fab | walkway | right | $100–$160 |
 | Cooler-inlet light-trap baffle box (fabricated) | 1 lot | Local fab | ventilation | pinhole-wall | $35–$75 |
-| Corner gusset 304 SS (clevis mount) — ¼in flat L-plate | 1 2 ft bar | Steel service center | film | far-walkway | $142 |
+| [Corner gusset 304 SS (clevis mount) — ¼in flat L-plate](https://www.onlinemetals.com/en/buy/stainless-steel/0-25-x-6-stainless-rectangle-bar-304-304l/pid/4418) (4418) | 1 2 ft bar | Online Metals | film | far-walkway | $88 |
 | Drum support cage, 2×2×0.120in steel SHS | 1 lot | Local fab | swing | left | $70–$120 |
 | [EMT canopy corner pull elbows (×4)](https://www.homedepot.com/p/203776547) (94510) | 4 ea | Local fab | ventilation | pinhole-wall | $47 |
 | [EMT canopy fittings (couplings, corner ells, connectors)](https://www.homedepot.com/p/100135091) (12210) | 8 ea | Local fab | ventilation | pinhole-wall | $12 |
@@ -636,7 +636,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$8,307–$9,925** |
+| **steel-structural subtotal** | | | | | **$7,453–$9,071** |
 
 ### substrate-fabric
 
@@ -733,11 +733,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |----------|-----------|-------|-----------|
 | Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,145–$9,231 |
 | McMaster-Carr | 285 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $9,009–$9,039 |
-| Steel service center | 42 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $6,969–$7,668 |
+| Online Metals | 12 | aluminum, stainless-sheet, steel-structural | $4,408–$4,828 |
+| Steel service center | 32 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,138–$3,837 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,719 |
 | Amazon | 42 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,109–$2,124 |
-| Online Metals | 2 | aluminum, stainless-sheet | $1,578–$1,998 |
 | Renogy | 5 | electrical-distribution, electrical-power | $1,167–$1,305 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,176 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |

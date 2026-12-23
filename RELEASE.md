@@ -26,6 +26,12 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Metal stock re-sourced to Online Metals where it's cheaper.** Both suppliers have LA will-call pickup, so these lines moved at list price:
+  - the 2 × 2 and 2 × 1 × 0.120in tube for the hinged panel, IBC frame and door frame (the door frame is now bought as 2 × 240in sticks, which are cheaper than the 180in)
+  - the 304 flat bar for the cross-slides and corner gussets
+  - the 1-3/4in and 1/4in 6061 plate for the bearing ring and the pinhole holder
+
+  Metal Supermarkets keeps the drum-cap plate, the 3/8in plate, the 3/16in sheet and the pivot tubes. This saves $975; the grand total is now 38,703 / 43,499 / 56,704.
 - **Tray pickup draws from the well floor.** The upright foot valve left most of its screen in air once the tray drained, so P-04 lost prime at the end of every drain. A Lifegard R441008 low-profile strainer now lies face-down 3mm off the pickup well's floor in a ½in slip coupling ($5.17, was $23.77); P-04 self-primes, so no foot valve is needed.
 - **Chem-shelf spill lip screwed, not glued.** HDPE takes no glue, so the front and end lips are now 3/16in × 33mm strips on the board's edge faces, screwed sideways into the ply edge (9× #6 × 5/8in). The back lip, which butts the hinge leaf, is ½in HDPE on the top, screwed up through the ply (5× #8 × 1-1/4in) on a Sikaflex-1a bead. All from offcuts and existing screw packs, plus a second #6 pack (+$6).
 - **Skid equipment mounts.** SV-02, 3W-DV-02 and ACC-02 sit on ply blocks glued and screwed from the skid ply's back face before it is hung (#8 × 2in, countersunk flush, so nothing stands proud of the ply against the wall). Both accumulators are held by a worm-drive band clamp through a slot behind the body, and 3W-DV-02's own pipes get a P-clip either side. The M6 tee-nut joints these parts were listed against are retired (12 → 4).

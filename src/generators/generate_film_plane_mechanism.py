@@ -3413,12 +3413,12 @@ def sheet_f8():
     axC.add_patch(Rectangle((0, FP_ACM_SCREW_IN - m4 / 2), at, m4, fc="white", ec="none", zorder=5))
     draw_cl_h(axC, -4, at + 6, FP_ACM_SCREW_IN, color=OUT)
     top_xs, side_xs = fp_acm_screw_xs(FP_FRAME_W), fp_acm_screw_xs(FP_FRAME_H)
-    leader(axC, at, FP_ACM_SCREW_IN, leg + 6, leg * 0.62,
+    leader(axC, at, FP_ACM_SCREW_IN, leg + 6, leg * 0.72,
            f"M4 TAPPED THRU the flat leg, {FP_ACM_SCREW_N} in all:\n"
            f"top member {FP_ACM_SCREW_N_TOP} at {fmt_mm(top_xs[1] - top_xs[0])}, each side {FP_ACM_SCREW_N_SIDE} at {fmt_mm(side_xs[1] - side_xs[0])},\n"
            f"first + last {fmt_mm(FP_ACM_SCREW_END)} from each member end (clear of\nthe corner gusset); bottom member none.\n"
            "Drill the ACM to match (Ø4.5, 90° countersink).", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, at / 2, leg * 0.88, leg + 6, leg * 0.92, "FLAT LEG — the ACM backing lies on its\ninner face (assembly: Sheet E9 View A)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, at / 2, leg * 0.88, leg + 6, leg, "FLAT LEG — the ACM backing lies on its\ninner face (assembly: Sheet E9 View A)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axC, leg * 0.75, at / 2, leg + 6, leg * 0.22, "UPSTAND — toward the pinhole", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     draw_dim_v(axC, -10, 0, leg, fmt_stock(leg), fs=5.6, font=FONT)
     draw_dim_v(axC, at + 9, 0, FP_ACM_SCREW_IN, fmt_mm(FP_ACM_SCREW_IN), fs=5.4, font=FONT, right=True)

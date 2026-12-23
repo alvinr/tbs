@@ -20,7 +20,7 @@ import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
 from tbs_constants import WS8_D, WS8_L, WS8_HEAD_D
-from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H
+from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H, ACC_CRADLE_W, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
 from tbs_constants import SB_CLIP_SCREW_EDGE_MIN, PROC_TRAY_PICKUP_YD
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_Z0, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
@@ -29,7 +29,7 @@ from tbs_constants import END_WALL_T, IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
 from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH
 from tbs_constants import IBC_FRONT_BAR_X, IBC_BAR_PACKER_T
-from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
+from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, LG_R441008, COUPLING_HALF, PICKUP_STRAINER_GAP, PROC_TRAY_SHEET_T, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -1230,6 +1230,14 @@ SB_NEAR_CLAMP_Z  = (560, 820, 960)            # 3 clamp rows (near) — 3rd adde
 C_CLIP = "#55575e"                            # cushioned P-clip strap
 
 
+def acc_band_clamp(nm, cx, cy, zc, toward_deg):
+    """A worm-drive band clamp round an accumulator body at height zc. It leaves the body on the backing side
+    (toward_deg, plan angle) where it threads through a slot behind the body, within the cradle's width."""
+    gap = 2 * math.degrees(math.asin((ACC_CRADLE_W / 2 - 4) / ACC_R))
+    return draw.ruby_arc_wall(nm, cx, cy, ACC_R + HOSE_CLAMP_BAND_T, HOSE_CLAMP_BAND_T, HOSE_CLAMP_BAND_W, toward_deg, gap,
+                              z0=zc - HOSE_CLAMP_BAND_W / 2, color=draw.C_STEEL)
+
+
 def loop_clamp(rp):
     """The McMaster loop clamp for a line of radius rp: 3225T27 (1/2in pipe), 3225T251 (3/4in), 3225T34 (1in pipe, 1in hose)."""
     return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
@@ -1566,6 +1574,8 @@ def equipment(sump_on_skid=False, boards=("far", "near", "near-upper", "far-uppe
     for tag, sd in (("in", +1), ("out", -1)):
         y0 = (CTR_Y + ACC_R) if sd > 0 else (CTR_Y - ACC_R - 30)
         p.append(draw.ruby_cylinder(f"ACC-01 {tag} port", PXC, y0, ACC_PZ, RP, 30, color=draw.C_PIPE_FITTING, axis="y"))
+    p.append(acc_band_clamp("ACC-01 band clamp (worm-drive, through 2 slots in the pump shirt)", PXC, CTR_Y,
+                            ACC_Z0 + ACC_BODY_H / 2, toward_deg=0))   # body stands 2.5mm off the shirt: the band pulls it home
     if sump_on_skid:
         # P-02 (recycled-spray pump) RELOCATED from the pinhole wall to the corridor column, in P-04's
         # vacated slot — IBC-3 buffer (corridor) → P-02 → ACC-02 (on the filter skid).  Upright like the
@@ -1585,19 +1595,18 @@ def equipment(sump_on_skid=False, boards=("far", "near", "near-upper", "far-uppe
     return "\n".join(p)
 
 
-SUMP_FV_Z0 = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3   # foot valve screen end, just off the sump-well bottom
+SUMP_STRAINER_Z0 = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + PROC_TRAY_SHEET_T + PICKUP_STRAINER_GAP   # strainer face, just off the well floor
 
 
-def sump_foot_valve():
-    """The tray-sump pickup: Boshart 17FVSS-050 1/2in foot valve standing in the sump well, a 4880K61 male adapter in its
-    FPT top. SHARED single source for the corridor sump run and the pw/water.skp tray plumbing.
-    Returns (ruby, pipe end) — the suction pipe starts at the adapter's socket bottom."""
-    fv, x, y, z0 = FV_17FVSS050, ov.PROC_TRAY_DRAIN_X, PROC_TRAY_PICKUP_YD, SUMP_FV_Z0
-    body = fv["L"] - fv["SCREEN_L"]
-    rb = [draw.ruby_cylinder("Tray sump foot valve screen (304SS)", x, y, z0, fv["SCREEN_D"] / 2, fv["SCREEN_L"], color=C_PIPE_FITTING, axis="z"),
-          draw.ruby_cylinder("Tray sump foot valve body (Boshart 17FVSS-050)", x, y, z0 + fv["SCREEN_L"], fv["OD"] / 2, body, color=C_PIPE_FITTING, axis="z")]
-    ma, _, pe = male_adapter("Tray sump foot valve male adapter", (x, y, z0 + fv["L"]), (0, 0, 1))
-    return "\n".join(rb + [ma]), pe
+def sump_strainer():
+    """The tray-sump pickup: a Lifegard R441008 low-profile strainer face-down in the pressed well, its spigot pushed into a
+    1/2in slip coupling glued on the suction pipe end (pull it out to clean). SHARED single source for the corridor sump
+    run and the pw/water.skp tray plumbing. Returns (ruby, pipe end) — the suction pipe starts at the coupling's socket bottom."""
+    lg, cu, x, y, z0 = LG_R441008, COUPLING_HALF, ov.PROC_TRAY_DRAIN_X, PROC_TRAY_PICKUP_YD, SUMP_STRAINER_Z0
+    zc = z0 + lg["DISC_T"]
+    rb = [draw.ruby_cylinder("Tray sump strainer grille (Lifegard R441008)", x, y, z0, lg["DISC_D"] / 2, lg["DISC_T"], color=C_PIPE_FITTING, axis="z"),
+          draw.ruby_cylinder("Tray sump strainer coupling (1/2in slip)", x, y, zc, cu["D"] / 2, cu["L"], color=C_PIPE_FITTING, axis="z")]
+    return "\n".join(rb), (x, y, zc + cu["L"] - cu["SOCK_DEPTH"])
 
 
 def dosing_plug():
@@ -1668,7 +1677,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     # the tray-edge slot, and into the P-04 rise/port approach.  (The old routing put the pickup at the CORNER
     # ribbon lane — stale from the pre-relocation dual-axis sump.)
     slx = RIBBON_LANE_X[2]                              # lane-2 X (the IBC-end ribbon lane the suction joins)
-    sump_foot = sump_foot_valve()[1]                    # out of the foot valve's male adapter in the center pickup well
+    sump_foot = sump_strainer()[1]                      # out of the strainer coupling in the center pickup well
     spipe("Tray sump -> P-04 suction",
          [sump_foot,                                   # pickup foot DOWN IN the center pickup well — STRAIGHT down, no jog
           (sumpX, sumpY, RIBBON_Z),                    # straight UP out of the center well to flush/under-grate height
@@ -1687,7 +1696,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
           (PXC, ybr, z04), pin("P-04")],                # +X straight into the −Yd-facing IN port
          draw.C_IBC_BROWN)
     if not sump_on_skid:
-        sump.append(sump_foot_valve()[0])              # shared single source (same part in pw/water.skp)
+        sump.append(sump_strainer()[0])              # shared single source (same part in pw/water.skp)
     # P-04 DISCHARGE → up the BACK of the panel (clear of the OUT-port stack), back to the front
     # ABOVE the pumps where it's clear → SV-02 (in-line) → DV-02 underside branch.
     # P-04 OUT leaves convention-style: a short +Yd stub straight OUT of the +Yd-facing OUT port to a

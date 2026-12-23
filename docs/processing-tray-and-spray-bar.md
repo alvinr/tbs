@@ -86,7 +86,7 @@ skid — no penetration of the tray or container floor.
 | Well dimensions | 180mm (X) × 100mm (Yd), pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm below the gutter floor, bottom on the container floor |
 | Pickup location | near-rim gutter low point, **X=2,386 (center)** |
 | Forming | Pressed into the middle panel during fabrication |
-| Pickup | Boshart 17FVSS-050 ½" 304 stainless foot valve with strainer screen, standing upright in the well on a ½" male adapter ([datasheet](https://www.usplastic.com/catalog/item.aspx?itemid=144696)) |
+| Pickup | [Lifegard R441008](https://lifegardaquatics.com/) ½" low-profile strainer, face-down 3mm off the well floor, its spigot pushed into a ½" slip coupling on the suction pipe end, so P-04 draws the well down to ~3mm. P-04 self-primes, so there is no foot valve. Size to measure at receipt (no drawing published). |
 | Pickup height | Screen end 3mm above the sump floor |
 | Suction line | ½" PVC Sch-40 — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → a braided ½" flex jumper → P-04 on the filter skid |
 | Pump | P-04 (Shurflo 2088, 12V DC, 3.5 GPM, 45 PSI, self-priming) |
@@ -606,9 +606,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$2,956<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,792<!-- END costing:tray-high --> |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,937<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,773<!-- END costing:tray-high --> |
 | Spray bar assembly | <!-- BEGIN costing:spray-low -->$619<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$644<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,575<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,436<!-- END costing:tray-spray-total-high -->** |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,556<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,417<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

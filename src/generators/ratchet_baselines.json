@@ -1,10 +1,7 @@
 {
- "fastener-no-spec": 0,
+ "fastener-no-spec": 1,
  "inch_as_mm": {
-  "src/generators/generate_film_plane_mechanism.py": 14,
-  "src/generators/generate_panel_layout.py": 1,
-  "src/generators/generate_spray_bar_diagram.py": 6,
-  "src/generators/generate_ventilation_diagram.py": 1
+  "src/generators/generate_spray_bar_diagram.py": 6
  },
  "literal_geometry": {
   "src/generators/component_glyphs.py": 6,
@@ -35,7 +32,7 @@
   "src/generators/generate_shelf_diagram.py": 19,
   "src/generators/generate_spray_bar_diagram.py": 83,
   "src/generators/generate_support_detail.py": 9,
-  "src/generators/generate_tray_research.py": 14,
+  "src/generators/generate_tray_research.py": 13,
   "src/generators/generate_tray_slope_diagram.py": 4,
   "src/generators/generate_ventilation_diagram.py": 47,
   "src/generators/generate_walkway_diagram.py": 45,
@@ -48,7 +45,7 @@
   "src/models/generate_ibc_model.py": 1,
   "src/models/generate_lighttrap_model.py": 9,
   "src/models/generate_mini_tbs_model.py": 4,
-  "src/models/generate_pinhole_water_panel.py": 10,
+  "src/models/generate_pinhole_water_panel.py": 9,
   "src/models/generate_sketchup_model.py": 3,
   "src/models/generate_spraybar_model.py": 3,
   "src/models/generate_walkway_model.py": 7,

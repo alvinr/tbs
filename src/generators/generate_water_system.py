@@ -33,6 +33,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, draw_mixed_
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
 from tbs_constants import DIAGRAM_DPI, C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
+from tbs_constants import PUMP_PIPE_OD, LG_R441008, COUPLING_HALF, PICKUP_STRAINER_GAP
 
 # ── Color palette ────────────────────────────────────────────────────────────
 C_BLUE   = C_PIPE_FRESH     # clean water — Blue system
@@ -1045,7 +1046,7 @@ def draw_sheet4():
     # PANEL A — SUMP WELL & PICKUP DETAIL (~1:2)
     # Focused view: Yd = -20 to 420mm, Z = -50 to 200mm
     # Shows: shim strips under tray, tray floor with slope, sump well,
-    #         pickup tube with foot valve, suction hose over rim, walkway.
+    #         low-profile pickup strainer + coupling, ½in suction riser, walkway.
     # ═════════════════════════════════════════════════════════════════════════════
     SC_A = 1.0
     OA_X = 0
@@ -1125,23 +1126,25 @@ def draw_sheet4():
     WK_DECK_H = 100
     WK_GRATE_T = 25
 
-    # ── Pickup tube (dip tube with foot valve) ───────────────────────────────────
-    # 1" tube sits in the sump, extends up past the rim
-    TUBE_OD = 25.4  # 1" OD
-    tube_yd = sump_yd_start + PROC_TRAY_SUMP_D / 2  # center of sump in Yd = 130mm
-    tube_z_bot = sump_z_floor + 5  # 5mm above sump floor (Z=5mm)
-    tube_z_top = WK_DECK_H + WK_GRATE_T + 10  # 135mm — above walkway grate + clearance
+    # ── Pickup: R441008 strainer face-down in the well, its spigot in a ½in slip coupling, ½in suction above ──
+    TUBE_OD = PUMP_PIPE_OD
+    tube_yd = sump_yd_start + PROC_TRAY_SUMP_D / 2  # center of the well in Yd
+    well_top = sump_z_floor + PROC_TRAY_SHEET_T       # pressed well floor (sheet top)
+    tube_z_bot = well_top + PICKUP_STRAINER_GAP       # strainer face, down
+    tube_z_top = WK_DECK_H + WK_GRATE_T + 10  # above walkway grate + clearance
 
-    # Foot valve / strainer at bottom
-    foot_valve_h = 15
-    foot_valve_w = 35
+    foot_valve_h = LG_R441008["DISC_T"]             # strainer grille disc
+    foot_valve_w = LG_R441008["DISC_D"]
+    coup_z0 = tube_z_bot + foot_valve_h
 
     # Tube body — double-wall pipe section
     TUBE_WALL = 3.0  # PVC tube wall thickness (mm)
     draw_pipe_path(ax4a,
-                   [tube_yd, tube_yd], [tube_z_bot + foot_valve_h, tube_z_top],
+                   [tube_yd, tube_yd], [coup_z0 + COUPLING_HALF["L"] - COUPLING_HALF["SOCK_DEPTH"], tube_z_top],
                    TUBE_OD, TUBE_WALL,
                    fc="#D0D0D0", ec=C_FRAME, zorder=6)
+    ax4a.add_patch(plt.Rectangle((tube_yd - COUPLING_HALF["D"] / 2, coup_z0), COUPLING_HALF["D"], COUPLING_HALF["L"],
+                  fc="#D0D0D0", ec=C_FRAME, lw=1.0, zorder=7))
     ax4a.add_patch(plt.Rectangle(((tube_yd - foot_valve_w/2), (tube_z_bot)),
                   foot_valve_w / SC_A, foot_valve_h / SC_A,
                   fc="#D0D0D0", ec=C_FRAME, lw=1.0, zorder=7))
@@ -1153,8 +1156,8 @@ def draw_sheet4():
                  color="#999999", lw=0.4, zorder=8)
 
     # ── Suction riser from tube top — straight UP through the walkway ─────────────
-    HOSE_OD = 33.0   # 1" reinforced suction hose OD (mm)
-    HOSE_WALL = 4.0  # hose wall thickness (mm)
+    HOSE_OD = PUMP_PIPE_OD   # the ½in Sch40 suction continues up
+    HOSE_WALL = TUBE_WALL
 
     # The suction stays directly over the pickup and rises vertically (no fold-over
     # the rim).  Above the walkway grate it turns +X (into the page) to P-04 on the
@@ -1200,8 +1203,8 @@ def draw_sheet4():
                f"{fmt_mm(PROC_TRAY_SUMP_D)}", fs=7, above=False)
 
     # Pickup clearance from sump floor
-    draw_dim_v(ax4a, (tube_yd + TUBE_OD/2 + 8), (sump_z_floor), (tube_z_bot),
-               "5mm", fs=6, right=True)
+    draw_dim_v(ax4a, (tube_yd - foot_valve_w/2 - 6), (well_top), (tube_z_bot),
+               f"{PICKUP_STRAINER_GAP:g}mm", fs=6, right=False)
 
     # Sump to wall
     draw_dim_h(ax4a, (0), (sump_yd_start), (FLOOR_T - 12),
@@ -1214,15 +1217,15 @@ def draw_sheet4():
     # ── Detail leaders ───────────────────────────────────────────────────────────
     leader(ax4a, (tube_yd - foot_valve_w/2), (tube_z_bot + foot_valve_h/2),
            (75), (-38),
-           "1\" SS FOOT VALVE\nW/ STRAINER SCREEN", fs=7, color=C_FRAME, ha="right")
+           "LIFEGARD R441008 ½in LOW-PROFILE\nSTRAINER, FACE-DOWN (in a ½in\nslip coupling; measure at receipt)", fs=7, color=C_FRAME, ha="right")
 
     leader(ax4a, (tube_yd), (tube_z_top - 5),
            (tube_yd + 90), (140),
-           "1\" HDPE\nPICKUP TUBE", fs=7, color=C_FRAME)
+           "½in SCH40 PVC\nSUCTION", fs=7, color=C_FRAME)
 
     leader(ax4a, (tube_yd), (RISER_Z_TOP_A - 12),
            (tube_yd + 95), (RISER_Z_TOP_A + 8),
-           "1\" REINFORCED SUCTION\nRISES UP THROUGH WALKWAY,\nthen +X TO P-04 (INTO PAGE)", fs=6, color=C_BROWN)
+           "½in SUCTION RISES UP\nTHROUGH THE WALKWAY,\nthen +X TO P-04 (INTO PAGE)", fs=6, color=C_BROWN)
 
     leader(ax4a, (sump_yd_end - PROC_TRAY_SUMP_D / 8), ((sump_z_floor + TRAY_T + gutter_z) / 2),
            (300), (-42),
@@ -1305,11 +1308,11 @@ def draw_sheet4():
                   PROC_TRAY_SUMP_D / SC_B, PROC_TRAY_GUTTER_Z_CENTER / SC_B,
                   fc="#B3D9F2", ec=C_FRAME, lw=1.2, alpha=0.6, zorder=5))
 
-    # Pickup tube (simplified) — from sump floor+5 to above rim
+    # Pickup (simplified) — strainer face just off the well floor to above the rim
     tube_yd_b = sump_yd_b + PROC_TRAY_SUMP_D / 2
     RIM_TOP_B = TRAY_BASE_Z + rim_h  # 70mm
     tube_z_top_b = WK_DECK_H + WK_GRATE_T + 10  # 135mm — above walkway grate + clearance
-    draw_pipe_path(ax4b, [tube_yd_b, tube_yd_b], [5, tube_z_top_b],
+    draw_pipe_path(ax4b, [tube_yd_b, tube_yd_b], [PROC_TRAY_SHEET_T + PICKUP_STRAINER_GAP, tube_z_top_b],
                    TUBE_OD, TUBE_WALL,
                    fc="#D0D0D0", ec=C_FRAME, zorder=5)
     ax4b.text((tube_yd_b/2), (RIM_TOP_B + 85), "PICKUP\nTUBE",

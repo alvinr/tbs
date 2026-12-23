@@ -384,7 +384,7 @@ plates.*
 
 *Components: 16 ga 304 SS sheet, 3 panels from 72 × 120in sheets field-bolted at 2 shingle laps,
 a brake-offset near-rim gutter on tapered HDPE gutter shims, a pressed pickup well in the middle panel, 5× tapered HDPE
-slope shim strips, 2 loose gutter wheel bridges for the spray-bar carriages, ½" SS foot valve w/ strainer on ½" Sch-40
+slope shim strips, 2 loose gutter wheel bridges for the spray-bar carriages, ½" low-profile pickup strainer (Lifegard R441008) on ½" Sch-40
 suction pipe, silicone seam sealant, M6×16 SS fasteners. No penetration of tray or container floor.
 Permanently installed — no removal for transport mode conversion.*
 

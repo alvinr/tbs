@@ -1,5 +1,5 @@
-routing-sources-sha: cb67a1638e60
-model=construction  pipes=2248 solids=2613  interferences=0
+routing-sources-sha: bcb6fac3e998
+model=construction  pipes=2248 solids=2615  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -16,7 +16,10 @@ unsupported spans (>500mm)=0 new, 2 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 43  (0 OPEN, 43 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 46  (3 OPEN, 43 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+  FLOATING  Skid block back screw #8 × 2in (SV-02 mo axis Yd  pierces no structural member @ (3638,25,1296)  [OPEN]
+  FLOATING  Skid block back screw #8 × 2in (3W-DV-02 axis Yd  pierces no structural member @ (3976,25,1300)  [OPEN]
+  FLOATING  Skid block back screw #8 × 2in (ACC-02 c axis Yd  pierces no structural member @ (3857,25,1016)  [OPEN]
   EDGE      FP combined beam lock screw M6 (near)    axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      FP combined beam lock screw M6 (far)     axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge

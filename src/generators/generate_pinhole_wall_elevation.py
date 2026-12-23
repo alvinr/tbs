@@ -22,6 +22,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, dr
                          draw_pipe_path as _tbs_pipe_path)
 from tbs_title_block import title_block
 from tbs_constants import DIAGRAM_DPI, FONT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_FITTING, PUMP_YD_SPAN
+from tbs_constants import ACC_BODY_H, HOSE_CLAMP_BAND_W
 from tbs_constants import PH_D, BA_STACK_TOP  # noqa: E402
 from tbs_constants import cone_left
 
@@ -422,6 +423,9 @@ ax.text(sx(4590), sz(PWP_SV01_Z - 70), "→ DV-01\n(corridor)", ha="right", va="
 _a2x0, _a2x1 = sx(PWP_ACC2_X - 63), sx(PWP_ACC2_X + 63)
 ax.add_patch(mpatches.Rectangle((_a2x0, sz(PWP_ACC2_Z0)), _a2x1 - _a2x0, sz(PWP_ACC2_Z0 + 200) - sz(PWP_ACC2_Z0),
              facecolor=C_ACC, edgecolor=C_FILT_EC, lw=0.9, zorder=8))
+_bz = PWP_ACC2_Z0 + ACC_BODY_H / 2 - HOSE_CLAMP_BAND_W / 2      # worm-drive band clamp through the cradle block behind
+ax.add_patch(mpatches.Rectangle((_a2x0, sz(_bz)), _a2x1 - _a2x0, sz(_bz + HOSE_CLAMP_BAND_W) - sz(_bz),
+             facecolor=C_STEEL, edgecolor=C_FILT_EC, lw=0.5, zorder=9))
 ax.text(sx(PWP_ACC2_X), sz(PWP_ACC2_Z0 - 12), "ACC-02\nRECYCLE-SPRAY DAMPER", ha="center", va="top", fontsize=4.0, color="#3A5A7A", zorder=10, **FONT)
 # ── sump-pickup suction: tray sump (below) rises through the walkway → up the pinhole wall → P-04's −X IN port ──
 _p4in_z = PWP_DV02_Z                              # IN port shares the OUT port height (3D pump_unit)

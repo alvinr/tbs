@@ -1597,6 +1597,18 @@ ACC_L        = 0.75    # accumulator water volume (L)
 ACC_D        = 127     # SeaFlo SFAT-075-125-01 body Ø (mm) — 200×127×125 overall (component-dimension audit)
 ACC_BODY_H   = 174     # body height to the head (mm)
 ACC_CAP_H    = 26      # head / cap height (mm): body + cap = the 200mm overall
+# Mounts on the pinhole-wall skid ply (it sits hard on the wall's inner flats, so nothing may stand proud of its back):
+# each ply mounting / cradle block is glued and screwed from the ply's BACK face before the skid is hung — 2 × #8 × 2in
+# flat-head wood screws, countersunk flush in the back face.  The accumulators are held by a worm-drive band clamp
+# round the body, threaded through a slot in the cradle block (ACC-02) or the pump-shirt ply (ACC-01).
+SKID_BLOCK_SCREW_L   = 2 * 25.4     # #8 × 2in flat-head wood screw (mm)
+SKID_BLOCK_SCREW_D   = 0.164 * 25.4 # #8 shank (mm)
+SKID_BLOCK_SCREW_IN  = 9            # screw center in from the block's top / bottom edge (mm)
+SKID_BLOCK_SCREW_BITE = round(SKID_BLOCK_SCREW_L - EQPANEL_T, 1)   # 32.8 — thread in the block past the 18mm ply
+SKID_BLOCK_SCREWS    = 2            # per block
+assert SKID_BLOCK_SCREW_BITE >= 25, "skid block screws: >= 25mm bite in the block"
+ACC_CRADLE_W, ACC_CRADLE_H = 64, 100   # ACC-02 cradle block footprint on the skid ply, X × Z (mm)
+HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T = 12.7, 0.8   # worm-drive band clamp, 1/2in band (mm)
 PLY_RHO_KG_M3 = 600    # exterior plywood density (kg/m³)
 PUMP_D       = 114     # pump protrusion from panel face in -X direction (mm) — real Shurflo 2088 height (4.5"); was 100
 PUMP_YD_SPAN = 127     # pump width across the 1/2"-14 NPSM port tips (mm) — Shurflo 2088-554-144 datasheet 5.00in
@@ -1642,6 +1654,27 @@ SHELF_T        = 18      # shelf board thickness (mm) — 18mm ply, ply-primary 
 SHELF_LIP_T    = 3 / 16 * 25.4   # 4.76 — spill-lip HDPE strip thickness (offcut of the 3/16in ll-hdpe-housing sheet)
 SHELF_LIP_H    = 15      # spill-lip height above the board top (mm)
 SHELF_HINGE_LEAF = 38.1  # piano-hinge leaf, pin line to edge (McMaster 14835A33, 1½in) — the back lip butts it
+# Spill lip: the front + both end lips are SHELF_LIP_T strips on the board's EDGE faces (underside flush, SHELF_LIP_H proud),
+# fixed sideways into the ply edge; the back lip can't go on an edge (it butts the hinge leaf), so it is ½in HDPE standing
+# on the board top, screwed up through the ply. HDPE takes no glue — the screws hold; a Sikaflex-1a bead under the back
+# lip seals it.
+SHELF_LIP_EDGE_H    = SHELF_T + SHELF_LIP_H   # 33 — edge-lip strip height (mm)
+SHELF_BACK_LIP_T    = 1 / 2 * 25.4            # 12.7 — back lip (offcut of the ½in tray-gutter-shim HDPE sheet)
+SHELF_LIP_SCREW_PITCH = 150                   # lip screws, max pitch (mm)
+SHELF_LIP_SCREW_END = 25                      # first/last lip screw in from each lip end (mm)
+SHELF_EDGE_LIP_SCREW_L = 5 / 8 * 25.4         # 15.9 — #6 × 5/8in rounded head (91070A252), sideways through the strip into the ply edge
+SHELF_EDGE_LIP_BITE = round(SHELF_EDGE_LIP_SCREW_L - SHELF_LIP_T, 1)   # 11.1 — thread in the ply edge (mm)
+SHELF_BACK_LIP_SCREW_L = 1.25 * 25.4          # 31.75 — #8 × 1-1/4in flat head (90031A201), up through the ply into the back lip
+SHELF_BACK_LIP_BITE = round(SHELF_BACK_LIP_SCREW_L - SHELF_T, 2)       # 13.75 — thread in the back lip (mm)
+assert SHELF_EDGE_LIP_BITE >= 3 * 0.138 * 25.4, "edge-lip screws: ≥3d of #6 thread in the ply edge"
+assert 10 <= SHELF_BACK_LIP_BITE <= SHELF_LIP_H - 1, "back-lip screws: ≥10mm in the lip, tip ≥1mm below its top"
+def lip_screw_n(length):
+    """Lip screws along a lip of `length` mm: SHELF_LIP_SCREW_END in from each end, no wider than SHELF_LIP_SCREW_PITCH."""
+    return math.ceil((length - 2 * SHELF_LIP_SCREW_END) / SHELF_LIP_SCREW_PITCH) + 1
+SHELF_FRONT_LIP_L = SHELF_W + 2 * SHELF_LIP_T              # 609.5 — front strip laps the end strips' ends (mm)
+SHELF_END_LIP_L   = SHELF_DEPTH - SHELF_HINGE_LEAF         # 186.9 — end strips run from the back lip to the front edge (mm)
+SHELF_EDGE_LIP_SCREW_N = lip_screw_n(SHELF_FRONT_LIP_L) + 2 * lip_screw_n(SHELF_END_LIP_L)   # 9
+SHELF_BACK_LIP_SCREW_N = lip_screw_n(SHELF_W)              # 5
 SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — welded wall backing plates (hinge + chain anchors), tapped M8
 SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
 SHELF_STAY_N   = 2       # support stays (wall-above to front corners; carry the load)
@@ -1905,10 +1938,11 @@ SB_CLIP_SCREW_EDGE_MIN = 19   # pump-run support board: P-clip screw hole center
 WASHER_90295A218 = {"ID": 7.14, "OD": 9.53, "T_MIN": 1.30, "T_MAX": 2.03}
 LC_3225T251 = {"ID": 28.6, "H": 36.2, "L": 53.0, "W": 15.9, "T": 1.3, "HOLE": 10.3, "HOLE_C": 28.6}
 LC_3225T34 = {"ID": 31.75, "H": 38.9, "L": 54.4, "W": 12.7, "T": 1.0, "HOLE": 6.7, "HOLE_C": 28.6}
-# Boshart 17FVSS-050 1/2in FPT 304SS foot valve, Viton O-ring (eng-specs/boshart-foot-valve.pdf): body/hex OD B 32.0, overall
-# G 85.59, screen length E 50.8, Cv 5.0, cracking <= 0.5 psi. The tray-sump pickup on P-04's 1/2in Sch40 suction. Screen OD is
-# scaled from the datasheet section (not tabulated).
-FV_17FVSS050 = {"OD": 32.0, "L": 85.59, "SCREEN_L": 50.8, "SCREEN_D": 27.0}
+# Lifegard R441008 ½in FIT low-profile strainer (tray-pickup-strainer): its spigot pushes into a ½in slip socket. Lifegard
+# publishes no drawing — ESTIMATED from the product photo (grille disc ≈1.8× the spigot); measure at receipt.
+LG_R441008 = {"DISC_D": 45.0, "DISC_T": 6.0, "SPIGOT_OD": 21.3, "SPIGOT_L": 19.0}
+PICKUP_STRAINER_GAP = 3.0   # strainer face (down) off the pressed well floor — water enters round the grille rim (mm)
+COUPLING_HALF = {"L": 42.0, "D": 27.4, "SOCK_DEPTH": 19.6}   # ½in Sch40 S×S coupling (coupling-half): socket OD + depth as MA_4880K61, ESTIMATED length
 # McMaster 4880K61 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT male (eng-specs/4880K61...pdf). 3W-DV-01
 # ports. Labeled: 1.573in long, socket OD 1.08in, socket depth 0.77in, hex 1.111in. Scaled: socket body 0.655in, hex 0.26in.
 MA_4880K61 = {"L": 40.0, "SOCK_L": 16.6, "D_SOCK": 27.4, "HEX_T": 6.6, "D_HEX": 28.2, "D_THR": 21.3, "SOCK_DEPTH": 19.6,
@@ -2282,7 +2316,7 @@ TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T = 19, 1.2      # 98965A320 flange (datash
 TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH = 20, 1.5    # pinhole-wall skid ply: every M6 tee-nut flange counterbored flush in the back face (mm)
 assert TEENUT_M6_CBORE_D > TEENUT_M6_FLANGE_D and TEENUT_M6_CBORE_DEPTH >= TEENUT_M6_FLANGE_T
 # Pinhole-wall skid ply sits hard on the wall's inner flats, and the corrugation phase is unknown until measured, so nothing
-# may stand proud of its back face. Filter housings: M6 pan head + Ø18 washer → FM25W-KIT ear → 25mm standoff → 18mm ply → tee-nut.
+# may stand proud of its back face. Filter housings: M6 pan head + Ø18 washer → FM25W-KIT ear → 18mm ply-offcut standoff → 18mm ply → tee-nut.
 FILTER_WASHER_T     = 1.8      # 91100A150 oversized M6 washer, thickest of its 1.4–1.8mm range (mm)
 FILTER_SCREW_L      = 45       # M6 × 45 pan head, zinc (filter-machine-screws) (mm)
 FILTER_SCREW_TIP_IN = round(FILTER_WASHER_T + FILTER_EAR_T + FILTER_STANDOFF_T + EQPANEL_T - FILTER_SCREW_L, 1)   # 1.8 — tip inside the ply's back face

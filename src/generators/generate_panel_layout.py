@@ -41,6 +41,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING
+from tbs_constants import ACC_BODY_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
 from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
@@ -373,7 +374,9 @@ def draw_corridor_panel():
     ax.text(sx(ACC_YD), sz(ACC_Z + ACC_LEN / 2 + 12),
             "ACC-01", ha="center", va="center",
             fontsize=7, color="white", fontweight="bold", zorder=8, **FONT)
-    ax.text(sx(ACC_YD), sz(ACC_Z + ACC_LEN / 2 - 16),
+    rect(ACC_YD - ACC_OD / 2 - HOSE_CLAMP_BAND_T, ACC_Z + ACC_BODY_H / 2 - HOSE_CLAMP_BAND_W / 2, ACC_OD + 2 * HOSE_CLAMP_BAND_T,
+         HOSE_CLAMP_BAND_W, C_STEEL, C_FRAME, lw=0.6, zorder=7)            # worm-drive band clamp → through the shirt
+    ax.text(sx(ACC_YD), sz(ACC_Z + ACC_LEN / 2 - 40),
             f"{fmt_dia(ACC_OD)}", ha="center", va="center",
             fontsize=5, color="white", zorder=8, **FONT)
     for y0 in (ACC_YD - ACC_OD / 2 - ACC_PORT_L, ACC_YD + ACC_OD / 2):
@@ -516,7 +519,7 @@ def draw_corridor_panel():
     leader(ax,
            sx(ACC_YD - ACC_OD / 2), sz(ACC_Z + ACC_LEN / 2),
            sx(EXIT_L), sz(ACC_Z + ACC_LEN / 2 + 60),
-           f"ACC-01: 0.75L ACCUM.\n{fmt_dia(ACC_OD)} × {fmt_mm(ACC_LEN)}",
+           f"ACC-01: 0.75L ACCUM.\n{fmt_dia(ACC_OD)} × {fmt_mm(ACC_LEN)}\nband clamp through the shirt",
            fs=5.5, color=C_BLUE_EC, ha="right", va="center", font=FONT)
     pump_front_x = cwp.PXC - cwp.PVB_R
 
@@ -777,6 +780,8 @@ def draw_pinhole_panel():
     pw_rect(PWP_ACC2_X - 63, PWP_ACC2_Z0, 126, 200, C_ACC, C_BLUE_EC, lw=1.2, zorder=6, alpha=0.85)
     for x0 in (PWP_ACC2_X - cwp.ACC_R - ACC_PORT_L, PWP_ACC2_X + cwp.ACC_R):
         pw_rect(x0, PWP_ACC2_Z0 + 28 - cwp.RP, ACC_PORT_L, 2 * cwp.RP, C_PIPE_FILL, C_PIPE_EC, lw=0.5, zorder=7)
+    pw_rect(PWP_ACC2_X - cwp.ACC_R - HOSE_CLAMP_BAND_T, PWP_ACC2_Z0 + ACC_BODY_H / 2 - HOSE_CLAMP_BAND_W / 2,
+            2 * (cwp.ACC_R + HOSE_CLAMP_BAND_T), HOSE_CLAMP_BAND_W, C_STEEL, C_FRAME, lw=0.6, zorder=7)   # band clamp → cradle block
     pw_text(PWP_ACC2_X, PWP_ACC2_Z0 + 120, "ACC-02", ha="center", va="center", fontsize=7, color=C_BROWN_EC, fontweight="bold", zorder=8)
     pw_text(PWP_ACC2_X, PWP_ACC2_Z0 + 66, "RECYCLE\nSPRAY", ha="center", va="center", fontsize=5, color=C_BROWN_EC, zorder=8)
     leader(ax_p, pwx(PWP_ACC2_X), pwz(PWP_ACC2_Z0), pwx(PWP_ACC2_X) + 40, pwz(460),
@@ -960,7 +965,7 @@ def draw_pinhole_panel():
 
     # ── MOUNTING DETAIL (side section) — how each Big Blue head fixes to the ply ──
     #   Each housing head sits in an FM25W-KIT bracket; its ear takes an M6 pan-head screw through a
-    #   25mm ply-offcut standoff and the 18mm ply into a back-face M6 pronged tee-nut, its flange
+    #   ply-offcut standoff (FILTER_STANDOFF_T) and the 18mm ply into a back-face M6 pronged tee-nut, its flange
     #   counterbored flush — the ply's back face sits hard on the wall, so nothing stands proud of it.
     axd = fig.add_axes([0.725, 0.60, 0.20, 0.30])
     axd.set_facecolor("white")
@@ -988,7 +993,7 @@ def draw_pinhole_panel():
     axd.add_patch(mpatches.Rectangle((30, 62), 5, 8, fc="#505058", ec=C_OUT, lw=0.5, zorder=9))  # screw head
     leader(axd, 14, 67, 52, 116, f"M6 × {fmt_mm(FILTER_SCREW_L)} pan-head + washer into a back-face\nM6 tee-nut (flange counterbored {fmt_dia(TEENUT_M6_CBORE_D)} × {fmt_mm(TEENUT_M6_CBORE_DEPTH)}\nflush); tip {fmt_mm(FILTER_SCREW_TIP_IN)} inside the ply",
            color="#505058", fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
-    leader(axd, 12, 40, 4, 30, "25mm ply\nstandoff",
+    leader(axd, 12, 40, 4, 30, f"{FILTER_STANDOFF_T:g}mm ply\nstandoff",
            color=C_PLY_EC, fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(axd, 30, 55, 74, 24, "FM25W-KIT bracket ear",
            color="#3A70B0", fs=5.3, ha="left", va="center", arrow_style="-|>", font=FONT)

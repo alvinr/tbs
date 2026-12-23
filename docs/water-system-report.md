@@ -263,6 +263,14 @@ supply from P-01 along the pinhole wall to BV-05 and the spray bar. The lines be
 skid run as a flat ribbon under the right-walkway grate. Routing detail is in the
 [Plumbing Report](plumbing-report.md) §7 and [Walkway Pipe Routing](walkway-routing-sections.md).
 
+**Equipment mounts on the skid.** The skid ply sits hard on the wall's inner flats, so nothing may stand
+proud of its back face. SV-02, 3W-DV-02 and ACC-02 each sit on an 18mm-ply offcut block that is glued and
+screwed to the skid from the ply's back face before the skid is hung (2 × #8 × 2in flat heads, countersunk
+flush). The blocks back the valves against their handles; the valves are held by the P-clips on their own
+pipes beside them. Each accumulator is held by a worm-drive band clamp round its body, threaded through a
+slot behind it: in ACC-02's cradle block on the skid, and through two slots in the corridor pump shirt for
+ACC-01.
+
 **External ports.** Three 2" NPT bulkheads with camlocks, stacked on the end-wall centerline, let the
 system be filled and drained from a bowser or tanker without opening the cargo doors:
 

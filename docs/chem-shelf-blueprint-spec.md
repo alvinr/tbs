@@ -29,7 +29,7 @@ the shelf on the same M6 tee-nut family used everywhere else.
 |---|---|
 | **Board** | 18 mm UV-coated white plywood (`BPI6WUV2I`), **600 × 225 mm** — chemical-resistant (cyanotype + pH 3–4 citric), wipe-clean, white for visibility. **Primary structure** (no steel frame). |
 | **Perimeter frame** | **REMOVED.** The ply carries the load; the frame's only jobs were the lip + the M5 attach, both re-solved below. |
-| **Spill lip** | **3/16in HDPE strip, 15 mm tall, on all 4 edges** (closed tray; the back lip butts the hinge leaf). HDPE is inert in the splash zone — plywood would violate the dry/backing-only rule. Offcut of the light-trap HDPE stock (no new SKU). |
+| **Spill lip** | **HDPE, 15 mm proud, all 4 sides** (closed tray). Front + ends: **3/16in × 33 mm strips on the ply edge faces**, underside flush, #6 × 5/8in rounded-head screws sideways into the ply edge. Back lip (butts the hinge leaf): **½in × 15 mm HDPE on the top**, #8 × 1-1/4in flat heads up through the ply on a Sikaflex-1a bead. HDPE is inert in the splash zone but takes no glue — the screws hold it. Offcuts only (no new SKU). |
 | **Ply attachment** | **Pronged tee-nuts in the ply underside** (M6, `tnut-m6` standard). No M5 CSK. Wet-zone → M6 hardware in **SS** (a documented splash-zone exception, like the M8 film-plane SS exception). |
 | **Piano hinge** | 600 mm **bolt-on** SS piano hinge, supplied **blank** (drill leaves to the tee-nut pitch) — **shelf leaf** machine-screwed (M6 into the ply tee-nut row); **wall leaf** to the 8 mm wall backing plate. *(Was weld-on; bolt-on because the ply attaches by tee-nut, not weld.)* |
 | **Stays** | **2 × 304 SS chain** — an **M8 eye bolt** (4843T13) threaded into an M8 ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall backing plate (tapped M8) ~230 mm above the hinge. Its 18 mm thread finishes flush with the ply underside (the tee-nut carries the thread), so nothing stands proud of the work surface. Length-adjustable by link + quick-link. Tension-only. |
@@ -77,7 +77,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 - **Ply-attach machine screws** → the M6 ply-mount screw pattern (`bolt-m6x16-ss`, M6 × 16 18-8 hex, its own pack) — hinge screws on both leaves; the wall leaf's go into the cleat tapped M6, their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it.
 - **Wall side** → the M8 group: M8×16 (`bolt-m8x16-zinc`) + two zinc washers (91166A270), no nut, into the 5/16in backing
   plates (tapped M8) (hinge cleat + 2 chain wall anchors).
-- **Spill lip** → a 3/16in **HDPE offcut** of the light-trap housing sheet (`ll-hdpe-housing`) — no new material.
+- **Spill lip** → 3/16in **HDPE offcuts** of the light-trap housing sheet (`ll-hdpe-housing`) for the edge strips and a ½in offcut of the tray shim sheet (`tray-gutter-shim`) for the back lip — no new material; screws from the existing #6 × 5/8in and #8 × 1-1/4in packs.
 - **Board** (`BPI6WUV2I`), **5/16in backing plates** (local fab) — existing.
 
 **New — SOURCED (2026-09-07):**

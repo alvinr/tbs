@@ -73,9 +73,12 @@ resistant to cyanotype solutions and pH 3–4 citric acid, non-absorbent, wipe-c
 chemistry is easy to see. The plywood is the whole structure (no frame); every attachment lands in a
 **pronged M6 tee-nut in the ply underside**, the project's ply-mount standard.
 
-**Spill lip:** a 3/16in **HDPE** strip standing 15 mm proud closes all four sides: front and both ends at the board edge,
-and the back lip against the hinge leaf (~38 mm in). The strip is an offcut of the light-trap housing sheet (3/16in), and HDPE is
-inert in the splash zone.
+**Spill lip:** HDPE standing 15 mm proud of the work surface closes all four sides. HDPE is inert in the splash zone, but
+no glue bonds it, so screws hold every lip. The front and both ends are 3/16in × 33 mm strips (offcuts of the light-trap housing
+sheet) on the board's edge faces, underside flush, each fixed sideways into the ply edge with #6 × 5/8in rounded-head screws
+(McMaster 91070A252) at up to 150 mm. The back lip can't sit on an edge, because it butts the hinge leaf ~38 mm in. It is a
+½in × 15 mm HDPE strip (an offcut of the tray's ½in shim sheet) standing on the top, screwed up through the ply with
+#8 × 1-1/4in flat heads (McMaster 90031A201) on a bead of Sikaflex-1a, which seals the joint.
 
 ### 3.2 Fold-Down Mechanism
 
@@ -154,7 +157,7 @@ acceptable because the shelf is down only while mixing.
 
 ## 6. Assembly Sequence
 
-1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); fit the 3/16in HDPE spill lip (15 mm tall) to all four edges (the back lip butts the hinge leaf).
+1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); screw the 3/16in HDPE edge strips to the front and both end edges (#6 × 5/8in, sideways into the ply), then the ½in back lip onto the top against the hinge leaf (#8 × 1-1/4in up through the ply, on a Sikaflex-1a bead).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
 3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
 4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 16 hex screws on both).

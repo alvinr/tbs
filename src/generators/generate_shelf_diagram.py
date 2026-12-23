@@ -26,6 +26,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
+from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_n
 from tbs_constants import SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
 from chem_shelf_load import STAY_RISE
 
@@ -150,7 +151,7 @@ def sheet2():
     # DEPLOYED shelf (horizontal at Z = SHELF_H)
     ax.add_patch(Rectangle((0, SHELF_H - SHELF_T), SHELF_DEPTH, SHELF_T,
                            fc=C_SHELF, ec=C_OUT, lw=1.4, zorder=6))
-    ax.add_patch(Rectangle((SHELF_DEPTH - SHELF_LIP_T, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip
+    ax.add_patch(Rectangle((SHELF_DEPTH, SHELF_H - SHELF_T), SHELF_LIP_T, SHELF_LIP_EDGE_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip (on the edge)
     ax.text(SHELF_DEPTH / 2, SHELF_H - SHELF_T - 20, "SHELF (deployed)", fontsize=6, color="#5a4a18",
             ha="center", va="top", fontweight="bold", **FONT)
     # piano hinge at the back
@@ -236,8 +237,8 @@ def sheet3():
     hs_z = kz - HINGE_GAUGE
     ax.plot([-4, lf_x + HINGE_LEAF_T + 4], [hs_z, hs_z], color=C_CL, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=6)
     ax.add_patch(Rectangle((bx, SHELF_H - SHELF_T), SHELF_DEPTH - bx, SHELF_T, fc=C_SHELF, ec=C_OUT, lw=1.2, zorder=5))
-    ax.add_patch(Rectangle((SHELF_DEPTH - SHELF_LIP_T, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
-    ax.add_patch(Rectangle((bx + HINGE_LEAF, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
+    ax.add_patch(Rectangle((SHELF_DEPTH, SHELF_H - SHELF_T), SHELF_LIP_T, SHELF_LIP_EDGE_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
+    ax.add_patch(Rectangle((bx + HINGE_LEAF, SHELF_H), SHELF_BACK_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
     leader(ax, kx, kz, 185, SHELF_H + 70,
            f"PIANO HINGE 14835A33\nwall leaf DOWN on the cleat,\nshelf leaf on the board top",
            color=C_HINGE, fs=6.5, ha="left", font=FONT)
@@ -291,7 +292,7 @@ TNUT_EYE_X    = 30                                 # front-corner eye-bolt tee-n
 TNUT_EYE_YD   = SHELF_DEPTH - 20                   # eye-bolt tee-nut inset from the front edge
 TNUT_HOLE_D   = 8                                  # M6 pronged tee-nut barrel hole — Ø8 (98965A320 drill 7.9)
 EYE_TNUT_HOLE_D = 9.5                              # M8 pronged tee-nut barrel hole (front-corner eye bolts) — 98965A106 drill 9.5
-LIP_W         = SHELF_LIP_T                        # spill-lip strip thickness (4 edges — closed tray)
+LIP_W         = SHELF_LIP_T                        # front + end lips: strips on the board's edge faces
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
 EYE_THREAD_L  = 18                                 # M8 eye bolt 4843T13 thread length (datasheet) — equals the ply
@@ -353,13 +354,25 @@ def sheet4():
 
     # board outline (top view; back edge = hinge at Yd0, front edge at Yd=SHELF_DEPTH)
     ax.add_patch(Rectangle((0, 0), SHELF_W, SHELF_DEPTH, fc="white", ec=C_OUT, lw=1.4, zorder=2))
-    # spill lip — the two horizontal lips (front + back) run the FULL WIDTH; the side lips butt into them.
-    # The back lip is set inboard of the 38.1mm hinge leaf so it butts the hinge (contains spills off the back).
+    # spill lip — the front strip (on the front edge face) laps the two end strips (on the side edge faces, from the back
+    # lip to the front edge); the ½in back lip stands on the top against the 38.1mm hinge leaf and runs the full width.
     LIP_BACK = HINGE_LEAF                                    # back lip outer face butts the hinge leaf edge (Yd 38.1)
-    for yb in (SHELF_DEPTH - LIP_W, LIP_BACK, LIP_BACK + LIP_W):   # front inner line + back-lip band
-        ax.plot([0, SHELF_W], [yb, yb], color=C_DIM, lw=0.8, ls=(0, (4, 3)), zorder=3)
-    for xs in (LIP_W, SHELF_W - LIP_W):                     # side lips run between the two horizontal lips
-        ax.plot([xs, xs], [LIP_BACK + LIP_W, SHELF_DEPTH - LIP_W], color=C_DIM, lw=0.8, ls=(0, (4, 3)), zorder=3)
+    ax.add_patch(Rectangle((-LIP_W, SHELF_DEPTH), SHELF_FRONT_LIP_L, LIP_W, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=3))
+    for ex in (-LIP_W, SHELF_W):
+        ax.add_patch(Rectangle((ex, LIP_BACK), LIP_W, SHELF_END_LIP_L, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=3))
+    ax.add_patch(Rectangle((0, LIP_BACK), SHELF_W, SHELF_BACK_LIP_T, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=3))
+
+    def _lip_screws(a, b):                                  # screw stations along a lip from a to b (SHELF_LIP_SCREW_END in)
+        n = lip_screw_n(b - a)
+        return [a + SHELF_LIP_SCREW_END + i * (b - a - 2 * SHELF_LIP_SCREW_END) / (n - 1) for i in range(n)]
+    for x in _lip_screws(-LIP_W, SHELF_W + LIP_W):          # front strip: sideways into the front ply edge
+        ax.plot([x, x], [SHELF_DEPTH - SHELF_EDGE_LIP_BITE, SHELF_DEPTH + LIP_W], color=C_OUT, lw=1.0, zorder=6)
+    for y in _lip_screws(LIP_BACK, SHELF_DEPTH):            # end strips: sideways into the side ply edges
+        ax.plot([-LIP_W, SHELF_EDGE_LIP_BITE], [y, y], color=C_OUT, lw=1.0, zorder=6)
+        ax.plot([SHELF_W - SHELF_EDGE_LIP_BITE, SHELF_W + LIP_W], [y, y], color=C_OUT, lw=1.0, zorder=6)
+    back_xs = _lip_screws(0, SHELF_W)                       # back lip: up through the ply (hidden — from below)
+    for x in back_xs:
+        ax.add_patch(Circle((x, LIP_BACK + SHELF_BACK_LIP_T / 2), 2.1, fc="none", ec=C_OUT, lw=0.7, ls=(0, (2, 1.5)), zorder=6))
 
     # hinge tee-nut row + front-corner eye-bolt tee-nuts
     for x in HINGE_XS:
@@ -383,12 +396,13 @@ def sheet4():
     draw_dim_v(ax, -62, 0, int(TNUT_EYE_YD), f"{fmt_mm(TNUT_EYE_YD)}", fs=5.5, font=FONT)
 
     # callouts (right side — front-corner eye tee-nut + lip; hinge row is dimensioned + noted)
+    lip_y, lip_lbl_y, back_lbl_y = SHELF_DEPTH / 2, SHELF_DEPTH * 2 / 3, LIP_BACK - SHELF_DEPTH / 6
     leader(ax, EYE_XS[1], TNUT_EYE_YD, SHELF_W + 44, TNUT_EYE_YD,
            f"2× {fmt_dia(EYE_TNUT_HOLE_D)} M8 tee-nut — front corner\n(M8 eye bolt 4843T13 → chain)", fs=6, font=FONT, ha="left")
-    leader(ax, SHELF_W - LIP_W, 110, SHELF_W + 44, 150,
-           f"{fmt_in(LIP_W)} HDPE spill lip, {fmt_mm(SHELF_LIP_H)} tall\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
-    leader(ax, SHELF_W - LIP_W, LIP_BACK + LIP_W / 2, SHELF_W + 44, LIP_BACK - 40,
-           "4th lip butts the\nhinge leaf (back edge)", fs=6, font=FONT, ha="left")
+    leader(ax, SHELF_W + LIP_W, lip_y, SHELF_W + 44, lip_lbl_y,
+           f"{fmt_in(LIP_W)} HDPE edge lips, {fmt_mm(SHELF_LIP_EDGE_H)} tall\n(front + ends, on the ply edge)", fs=6, font=FONT, ha="left")
+    leader(ax, SHELF_W - SHELF_BACK_LIP_T, LIP_BACK + SHELF_BACK_LIP_T / 2, SHELF_W + 44, back_lbl_y,
+           f"{fmt_in(SHELF_BACK_LIP_T)} HDPE back lip on the top,\nbutts the hinge leaf", fs=6, font=FONT, ha="left")
 
     # datum features — A = back (hinge) edge, B = left edge (referenced in the tolerance block)
     _datum(ax, SHELF_W - 20, 0, "A", 95, 55)
@@ -402,8 +416,12 @@ def sheet4():
         f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(HINGE_OPEN)} open / {fmt_in(HINGE_LEAF)} leaf. Hinge row sits "
         f"{fmt_mm(TNUT_HINGE_YD)} off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
         f"both leaves to this pitch. M6 × {fmt_mm(HINGE_SCREW_L)} 18-8 hex screws into the tee-nuts.",
-        f"SPILL LIP — {fmt_in(LIP_W)} × {fmt_mm(SHELF_LIP_H)} tall HDPE strip (light-trap housing sheet offcut) on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
-        f"the {fmt_in(HINGE_LEAF)} hinge leaf; the strip under the leaf is the hinge-leaf zone. Front corners: {len(EYE_XS)}× "
+        f"SPILL LIP (closed tray; HDPE is inert in the splash zone and takes no glue — screws hold it): front + ends = {fmt_in(LIP_W)} × "
+        f"{fmt_mm(SHELF_LIP_EDGE_H)} strips (light-trap housing sheet offcut) on the ply EDGE faces, underside flush, {fmt_mm(SHELF_LIP_H)} proud; "
+        f"{SHELF_EDGE_LIP_SCREW_N}× #6 × 5/8in rounded-head (91070A252) sideways, {fmt_in(SHELF_EDGE_LIP_BITE)} into the ply edge. Back lip = "
+        f"{fmt_in(SHELF_BACK_LIP_T)} × {fmt_mm(SHELF_LIP_H)} HDPE (tray-gutter-shim offcut) on the top, butting the {fmt_in(HINGE_LEAF)} hinge leaf; "
+        f"{SHELF_BACK_LIP_SCREW_N}× #8 × 1-1/4in flat-head (90031A201) up through the ply, {fmt_mm(SHELF_BACK_LIP_BITE)} into the lip, on a "
+        f"Sikaflex-1a bead. Lip screws ≤ {fmt_mm(SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(SHELF_LIP_SCREW_END)} in from each lip end. Front corners: {len(EYE_XS)}× "
         f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts "
         f"(4843T13; {fmt_mm(EYE_THREAD_L)} thread = the {fmt_mm(SHELF_T)} ply).",
     ], 0, SHELF_DEPTH + 300, spacing=18, fs=6, width=750, wrap=100, font=FONT)

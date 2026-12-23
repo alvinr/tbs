@@ -80,7 +80,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.34 — Switch **P-01** OFF.
 - [ ] 0.1.35 — Close **BV-06**.
 - [ ] 0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.37 — Check the P-04 **foot valve** stands upright in the tray sump.
+- [ ] 0.1.37 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -736,7 +736,7 @@ for disposal.
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
 | Tray wipe-down | After each session | Remove LDPE liner, wipe tray with damp cloth, inspect sump for debris |
-| Sump pickup clean | Monthly | Unscrew the foot valve, rinse its screen, check the poppet seal |
+| Sump pickup clean | Monthly | Pull the pickup strainer out of its coupling, rinse the grille, push it back fully home |
 | Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Remove and soak nozzles in vinegar to clear mineral deposits |
 | Spray-bar cheek bolts | Monthly | Check the spray-bar cheek through-bolts and cheek-to-wing bolts are tight (2 + 4 per carriage) |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |

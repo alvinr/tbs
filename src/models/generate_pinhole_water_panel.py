@@ -24,6 +24,7 @@ import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
 from tbs_constants import IBC_H_STK_1000
 from tbs_constants import ACC_BODY_H, ACC_CAP_H, CABLE_CLIP_STRAP
+from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCREW_IN, SKID_BLOCK_SCREW_BITE, ACC_CRADLE_W, ACC_CRADLE_H
 from tbs_constants import BB_CAP_OD, PROC_TRAY_PICKUP_YD, FILTER_STANDOFF_T, FILTER_EAR_T, FILTER_STANDOFF_H, FILTER_EAR_H, FILTER_BRACKET_W
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, tray_gutter_floor_z, tray_rim_top_z
 from tbs_constants import (PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_SEAM_BOLT_YDS,
@@ -840,10 +841,10 @@ def panel_power(include_switch=True, part="all"):
 # The sump pickup feeds P-04 directly here.  SROW_YD/SROW_Z0 single-sourced above (near LABEL_POINTS).
 def p04_suction_pts():
     """Tray sump → P-04 IN route (1/2in Sch40) — the run and the clip keep-outs both use THIS."""
-    fv_top = cp.sump_foot_valve()[1]
+    fv_top = cp.sump_strainer()[1]
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)
     wall_run_z = ov.SUMP_SUCTION_WALL_RUN_Z              # along-wall run ABOVE the near-walkway cantilever wall-plates
-    return [fv_top,                                      # out of the foot valve's male adapter in the sump
+    return [fv_top,                                      # out of the strainer coupling in the sump
             (ov.PROC_TRAY_DRAIN_X, SROW_YD, wall_run_z),  # straight up out of the sump to the wall-run height
             (ov.PROC_TRAY_DRAIN_X, SKID_CLIP_YD, wall_run_z),  # −Yd onto the wall lane
             (p04_in[0] - 40, SKID_CLIP_YD, wall_run_z),
@@ -865,18 +866,17 @@ def skid_row():
     p.append(cp.diverter("3W-DV-02", ov.PWP_FILTER_X3, SROW_YD, SROW_Z0 + 162,
                          run="z", branch="x-", handle="y+", color=draw.C_VALVE))   # IN −X into the BOTTOM (inlet) port · feed +Z (F1) · waste −Z (corridor); center Z1312 = P-04 OUT (straight run)
     # SV-02 + DV-02 sit proud of the ply in the filter lane — a ply-offcut MOUNTING BLOCK fills from the panel
-    # face to the back of each valve body so it screws to the skid instead of hanging on its pipes.
+    # face to the back of each valve body, backing it against the handle; the valves are held by the P-clips on
+    # their own pipes beside them (SV-02: the row-line clips at X3560 / X3820; DV-02: skid_block_clips()).
     # (P-04 has its own integral mounting clip and surface-mounts — no block.)
-    _sv = cp.SV_3525N13
-    p.append(draw.ruby_box("SV-02 mounting block (ply offcut)", ov.PWP_FILTER_X2 - _sv["BODY_W"] / 2, SKID_FACE_YD,
-                           PWP_SV02_Z - _sv["BACK"] - _sv["BODY_H"] / 2, _sv["BODY_W"], (SROW_YD - _sv["BODY_H"] / 2) - SKID_FACE_YD,
-                           2 * _sv["BACK"] + _sv["BODY_H"] / 2, color=draw.C_PLY))
-    _dvb, _dvd = cp.DVB, cp.DV_SMC639["HUB_D"]       # diverter body block footprint / depth off the skid
-    p.append(draw.ruby_box("3W-DV-02 mounting block (ply offcut)", ov.PWP_FILTER_X3 - _dvb / 2, SKID_FACE_YD,
-                           SROW_Z0 + 162 - _dvb / 2, _dvb, (SROW_YD - _dvd / 2) - SKID_FACE_YD, _dvb, color=draw.C_PLY))
+    for nm, x0, z0, w, d, h in skid_blocks():
+        p.append(draw.ruby_box(nm, x0, SKID_FACE_YD, z0, w, d, h, color=draw.C_PLY))
+        p += skid_block_screws(nm, x0, z0, w, h)
     # ACC-02 (recycled-spray accumulator) — on the filter skid, in P-02's vacated spot (X=PWP_P02_X); Ø127 × 200 (= ACC-01)
     p.append(draw.ruby_cylinder("ACC-02 Accumulator", ACC2_X, ov.PWP_FILTER_YD, ACC2_Z0, cp.ACC_R, ACC_BODY_H, color=draw.C_ACC))
     p.append(draw.ruby_cylinder("ACC-02 head", ACC2_X, ov.PWP_FILTER_YD, ACC2_Z0 + ACC_BODY_H, cp.ACC_R + 2, ACC_CAP_H, color="#222228", axis="z"))
+    p.append(cp.acc_band_clamp("ACC-02 band clamp (worm-drive, through the cradle block)", ACC2_X, ov.PWP_FILTER_YD,
+                            ACC2_Z0 + ACC_BODY_H / 2, toward_deg=270))
     # ACC-02 IN/OUT ports — ACC-01 style (horizontal, opposite sides at the body BOTTOM); on ±X here since
     # the −Yd side faces the wall.  IN +X (from the P-02 discharge), OUT −X (to BV-05 / the spray bar).
     acc2z = ACC2_Z0 + 28                                 # port Z at the body bottom (= ACC-01's ACC_PZ offset)
@@ -884,6 +884,37 @@ def skid_row():
         x0 = (ACC2_X + cp.ACC_R) if sd > 0 else (ACC2_X - cp.ACC_R - 30)
         p.append(draw.ruby_cylinder(f"ACC-02 {tag} port", x0, ov.PWP_FILTER_YD, acc2z, cp.RP, 30, color=draw.C_PIPE_FITTING, axis="x"))
     return "\n".join(p)
+
+
+def skid_blocks():
+    """(name, x0, z0, width X, depth Yd off the skid face, height Z) of every block glued + screwed to the skid ply
+    from its back: the SV-02 and 3W-DV-02 mounting blocks (face = the valve body's back) and the ACC-02 cradle
+    (face = the accumulator body's back, its band clamp threaded through a slot behind the body)."""
+    sv, dvb, dvd = cp.SV_3525N13, cp.DVB, cp.DV_SMC639["HUB_D"]
+    acc_back = ov.PWP_FILTER_YD - cp.ACC_R
+    return [("SV-02 mounting block (ply offcut)", ov.PWP_FILTER_X2 - sv["BODY_W"] / 2, PWP_SV02_Z - sv["BACK"] - sv["BODY_H"] / 2,
+             sv["BODY_W"], (SROW_YD - sv["BODY_H"] / 2) - SKID_FACE_YD, 2 * sv["BACK"] + sv["BODY_H"] / 2),
+            ("3W-DV-02 mounting block (ply offcut)", ov.PWP_FILTER_X3 - dvb / 2, SROW_Z0 + 162 - dvb / 2,
+             dvb, (SROW_YD - dvd / 2) - SKID_FACE_YD, dvb),
+            ("ACC-02 cradle block (ply offcut)", ACC2_X - ACC_CRADLE_W / 2, ACC2_Z0 + ACC_BODY_H / 2 - ACC_CRADLE_H / 2,
+             ACC_CRADLE_W, acc_back - SKID_FACE_YD, ACC_CRADLE_H)]
+
+
+assert all(SKID_BLOCK_SCREW_BITE < d for *_, d, _h in skid_blocks()), "a skid block screw would run out of its block's face"
+
+
+def skid_block_screws(nm, x0, z0, w, h):
+    """The block's #8 × 2in flat heads, driven from the skid ply's back face (countersunk flush, Yd0) into the block."""
+    cx = x0 + w / 2
+    return [draw.ruby_flat_head(f"Skid block back screw #8 × 2in ({nm.split(' (')[0]})", cx, SKID_FACE_YD - ov.EQPANEL_T, zc,
+                                SKID_BLOCK_SCREW_D / 2, SKID_BLOCK_SCREW_L, axis="y", head_end=-1, color=draw.C_STEEL)
+            for zc in (z0 + SKID_BLOCK_SCREW_IN, z0 + h - SKID_BLOCK_SCREW_IN)]
+
+
+def skid_block_clips():
+    """DV-02's own pipes clipped beside it (the vertical waste run below, the feed riser above): (cz) stations."""
+    dvz = SROW_Z0 + 162
+    return (dvz - cp.DVB / 2 - 21 - 30, dvz + cp.DVB / 2 + 21 + 30)
 
 
 def skid_plumbing(part="all"):
@@ -897,7 +928,7 @@ def skid_plumbing(part="all"):
     # ── Leg 1: tray sump pickup → P-04 IN  (DIRECT — deletes the long corridor ribbon) ──
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3220,130,1312)
     p.append(cp.pvc_run("Tray sump -> P-04 suction", p04_suction_pts(), rp, color=draw.C_IBC_BROWN))
-    p.append(cp.sump_foot_valve()[0])
+    p.append(cp.sump_strainer()[0])
     # ── Leg 2: P-04 OUT → (SV-02 tap) → DV-02 IN, along the row at lz ──
     p04_out = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3380,130,1312)
     dv_in = (ov.PWP_FILTER_X3 - cp.DV_REACH, SROW_YD, lz)     # DV-02 −X bottom (inlet) port
@@ -1011,6 +1042,8 @@ def skid_plumbing(part="all"):
                         (4370, SV01_Y, 1610),  # +X of SV-01 (forward valve lane, 1/2in past the reducer — standoff); its −X side is the wall-drop elbow off the valve, held by the riser clips
                         (3560, SROW_YD, 1312), (3820, SROW_YD, 1312)): # brown row line → DV-02 (kit-row lane — standoff)
         p.append(cp.clip_on_block("Skid pipe P-clip", rx, cz, skid_face, ryd, False, rp=rr[0] if rr else rp))   # horizontal run
+    for cz in skid_block_clips():                           # 3W-DV-02 held by its own vertical pipes, one clip each side
+        p.append(cp.clip_on_block("Skid riser P-clip", ov.PWP_FILTER_X3, cz, skid_face, SROW_YD, True, rp=rp))
     # Tray-sump suction supports (relocated routing): standard P-clips on the new along-wall
     # horizontal (Yd35, at the walkway deck level) + a low clip on the X3180 panel climb (it now
     # starts at the deck).  Each bridges the run back to its backing face — the bare container wall

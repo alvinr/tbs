@@ -149,6 +149,7 @@ WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)   # faint witness 
 # Sheet 10 — one carriage wing (plan: horizontal = Yd from the wing's inner (beam-side) edge, vertical = X from its
 # outboard edge). All four wings are identical; every hole is whole/half mm from those two datum edges.
 WG_L, WG_W, WG_T = SPRAY_CARRIAGE_WING_L, SPRAY_CARRIAGE_WING_W, SPRAY_CARRIAGE_PLATE_T
+WG_T_IN = f"{SPRAY_CARRIAGE_PLATE_T / 25.4:.3f}in"   # a sheet gauge: decimal inch, not the nearest fraction
 WG_WHY = WHEEL_SPACING_YD / 2 - SPRAY_CARRIAGE_WING_Y0      # 79 — wheel/slot CL from the inner edge (Yd)
 WG_WHX = SPRAY_CARRIAGE_X_C - SPRAY_CARRIAGE_X0                # 31.5 — wheel/slot CL from the outboard edge (X)
 WG_SADDLE = [(WG_WHY + k * SPRAY_CARRIAGE_SADDLE_DY, WG_WHX + j * SPRAY_CARRIAGE_SADDLE_DX)
@@ -215,7 +216,7 @@ def draw_sheet1():
 
     tray_lbl_x = (tray_x_l + pole_x) / 3
     leader(ax, tray_lbl_x, FLOOR_LOCAL - TRAY_FLOOR_Z / 2, tray_lbl_x + 60, Z_LO + 65,
-           "PROCESSING TRAY (304 SS) ON TAPERED HDPE SHIMS", fs=5, color=C_DIM, font=FONT, zorder=10, lbl_bg=True)
+           "PROCESSING TRAY (316/304 SS) ON TAPERED HDPE SHIMS", fs=5, color=C_DIM, font=FONT, zorder=10, lbl_bg=True)
 
     # ── Left walkway grating (X=280-580) ─────────────────────────────────
     wk_l = WALKWAY_LEFT_X
@@ -568,7 +569,7 @@ def draw_sheet2():
     ax2.add_patch(Rectangle((C_YD_LO, -20), C_YD_HI - C_YD_LO, 20,
                   fc="#E0E0D8", ec=C_OUT, lw=0.8, hatch="...", zorder=1))
 
-    # ── Processing tray — formed 304-SS pan (3 bolted panels, rims up-bent), on a tapered shim ramp ──
+    # ── Processing tray — formed 316/304-SS pan (3 bolted panels, rims up-bent), on a tapered shim ramp ──
     #   The drainage slope IS the pan tilt (rim tilts with it) — it is NOT an internal fall built up inside the tray.
     tray_yd_start = PROC_TRAY_YD_NEAR
     shim_top = FLOOR_LOCAL - TRAY_FLOOR_Z                # 18 — shim stack top (pan base sits on it)
@@ -582,7 +583,7 @@ def draw_sheet2():
     ax2.add_patch(Rectangle((tray_yd_start - 3, shim_top), 6, FLOOR_LOCAL + PROC_TRAY_RIM - shim_top,
                   fc=C_TRAY, ec=C_OUT, lw=1.2, zorder=5))
     ax2.text(366, FLOOR_LOCAL + PROC_TRAY_RIM + 4,
-             "FORMED 304-SS PAN (rims up-bent, dog-ear corners)\n— set on the tapered shim ramp",
+             "FORMED 316/304-SS PAN (rims up-bent, dog-ear corners)\n— set on the tapered shim ramp",
              ha="center", va="bottom",
              fontsize=6, color=C_DIM, style="italic", **FONT, zorder=10)
     leader(ax2, (tray_yd_start + C_YD_HI) / 2, shim_top / 2,
@@ -663,7 +664,7 @@ def draw_sheet2():
 
     leader(ax2, plate_yd_r, plate_cz,
            plate_yd_r + 15, plate_cz + 5,
-           f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({fmt_in(brk_t_c)} AL, WHEEL SLOT)",
+           f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({WG_T_IN} AL, WHEEL SLOT)",
            fs=6, color=C_FRAME, font=FONT, zorder=15)
 
     # ── Axle saddles: a formed 304 strap each side of the wheel cradles the axle under the wing; two M6 bolts
@@ -1006,7 +1007,7 @@ def draw_sheet2():
         "2. A 304 angle cheek per wing: vertical leg through-bolted across the beam (crush tube inside), horizontal leg bolted down onto the wing. Nothing under the beam.",
         "3. Ball joint on the beam top → arm → pole through walkway slit.",
         "4. Water: SIDE poly manifold → side-tap barb → 90° down-jet → spray down-and-in.",
-        "5. Tray = formed 304-SS pan (3 bolted panels — Sheet 11) on the tapered shim ramp (slope = pan tilt).",
+        "5. Tray = formed 316/304-SS pan (3 bolted panels — Sheet 11) on the tapered shim ramp (slope = pan tilt).",
     ]
     draw_notes(ax2, cs_notes, C_YD_LO + 100, C_Z_HI - 255, spacing=5,
                fs=7, font=FONT, width=215)
@@ -1441,7 +1442,7 @@ def draw_sheet5():
 
     leader(ax_w, wx1, 62,
            wx1 + 30, 86,
-           f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({fmt_in(SPRAY_CARRIAGE_PLATE_T)} AL, NOTCHED FORK)",
+           f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({WG_T_IN} AL, NOTCHED FORK)",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_w, clx + SPRAY_CARRIAGE_FOOT_W, -clp_half + 4,
@@ -1478,7 +1479,7 @@ def draw_sheet5():
     # ── Notes (below the drawing) ────────────────────────────────────────
     draw_notes(ax_w, [
         "DETAIL C — CARRIAGE ARRANGEMENT:",
-        f"1. Two separate {fmt_in(SPRAY_CARRIAGE_PLATE_T)} 6061 wings per carriage (Sheet 10), one each side of the beam, "
+        f"1. Two separate {WG_T_IN} 6061 wings per carriage (Sheet 10), one each side of the beam, "
         f"{fmt_mm(round(SPRAY_CARRIAGE_WING_Y0 - BEAM_W / 2))} off the beam face, under a 304 angle cheek, flush with the beam end.",
         f"2. Each wheel pokes up through a {fmt_mm(SPRAY_CARRIAGE_SLOT_W)} × {fmt_mm(SPRAY_CARRIAGE_SLOT_L)} slot "
         f"({fmt_mm(SPRAY_CARRIAGE_SLOT_CLR)} clear all round); the {fmt_dia(SPRAY_CARRIAGE_AXLE_D)} axle bears on the wing underside.",
@@ -1603,7 +1604,7 @@ def draw_sheet6():
 
     leader(ax_d, wx1, 80,
            wx1 + 80, 92,
-           f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({fmt_in(SPRAY_CARRIAGE_PLATE_T)} AL, WHEEL SLOT)",
+           f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({WG_T_IN} AL, WHEEL SLOT)",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_d, cx + SPRAY_CARRIAGE_SADDLE_DX + strap_hw, bot_w - foot + 3,
@@ -2094,7 +2095,7 @@ def draw_sheet8():
     pitch = yds[2] - yds[1]
     draw_notes(ax_n, [
         "TRAY SEAM NOTES:",
-        f"1. The pan is 3 × 16 ga (0.060in) 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of "
+        f"1. The pan is 3 × 16 ga (0.060in) 316 or 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of "
         f"{fmt_mm(LAP)}: SEAM 1 at container X{fmt_num(s1a)}–{fmt_num(s1b)}, SEAM 2 at X{fmt_num(s2a)}–{fmt_num(s2b)}.",
         "2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs "
         "toward the center pickup and steps down off each lap edge. SEAM 2 mirrors SEAM 1 (right end panel over, water "
@@ -2418,7 +2419,7 @@ def draw_sheet10():
     ax.add_patch(Rectangle((0, ES), s_y0, WG_T * TEXAG, fill=False, ec=C_FRAME, lw=1.4, hatch="////"))
     ax.add_patch(Rectangle((s_y0 + SPRAY_CARRIAGE_SLOT_L, ES), WG_L - s_y0 - SPRAY_CARRIAGE_SLOT_L, WG_T * TEXAG,
                            fill=False, ec=C_FRAME, lw=1.4, hatch="////"))
-    draw_dim_v(ax, -6, ES, ES + WG_T * TEXAG, f"{fmt_stock(WG_T)}", fs=5.8, font=FONT)
+    draw_dim_v(ax, -6, ES, ES + WG_T * TEXAG, f"{WG_T_IN} ({fmt_mm(WG_T)})", fs=5.8, font=FONT)
     ax.text(0, ES + WG_T * TEXAG + 3, f"SECTION ON THE SLOT CL  (thickness ×{TEXAG:g} exag.)  ·  6061-T6 SHEET",
             ha="left", va="bottom", fontsize=6.5, fontweight="bold", color=C_FRAME, **FONT)
 
@@ -2428,7 +2429,7 @@ def draw_sheet10():
         f"1. DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end "
         f"and the cheek angle, Sheet 12). The wing's inner edge sits on the beam face, flush with the cheek's beam-side face.",
         f"2. General linear ±0.5mm · hole position ±0.3mm · holes +0.2/0 · slot +0.5/0 · deburr all edges, slot and holes.",
-        f"3. Material: 6061-T6 aluminum, {fmt_in(WG_T)} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, identical "
+        f"3. Material: 6061-T6 aluminum, {WG_T_IN} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, identical "
         f"({SPRAY_CARRIAGE_WINGS} per carriage, one each side of the beam; flip for the far side).",
     ], fs=6.2, font=FONT)
 
@@ -2436,7 +2437,7 @@ def draw_sheet10():
     axt = fig.add_axes([0.04, 0.005, 0.92, 0.05])
     axt.set_xlim(0, 1); axt.set_ylim(0, 1); axt.axis("off")
     title_block(axt, f"SHEET 10 OF {TOTAL_SHEETS}", drawing_title="WHEEL-CARRIAGE WING",
-                subtitle=f"FABRICATION — {fmt_in(WG_T)} 6061-T6 ({2 * SPRAY_CARRIAGE_WINGS} REQ)",
+                subtitle=f"FABRICATION — {WG_T_IN} 6061-T6 ({2 * SPRAY_CARRIAGE_WINGS} REQ)",
                 scale_note="SCALE 1:1 — ALL DIMS IN mm", height=0.7)
 
     _save(fig, "spray-bar-sheet10")
@@ -2719,9 +2720,9 @@ def draw_sheet11():
     draw_dim_h(axb, GW, y_end, e_b + 0.15 * GW, f"{fmt_mm(PROC_TRAY_BRIDGE_LAP)} LAP", fs=5.2, font=FONT, above=True)
     # callouts
     leader(axb, T / 2, rim_b - 0.1 * GW, -0.7 * GW, rim_b + 0.15 * GW,
-           f"NEAR RIM, top Z{fmt_num(rim_b)}\n16 ga (0.060in) 304 SS, {fmt_mm(T)}", fs=5.2, color=C_FRAME, font=FONT)
+           f"NEAR RIM, top Z{fmt_num(rim_b)}\n16 ga (0.060in) 316/304 SS, {fmt_mm(T)}", fs=5.2, color=C_FRAME, font=FONT)
     leader(axb, 0.6 * GW, e_b + T, 0.1 * GW, e_b + 0.85 * GW,
-           f"WHEEL BRIDGE (loose, ×2) — 16 ga 304 formed, {fmt_mm(PROC_TRAY_BRIDGE_W)} wide (X) on the wheel track;\n"
+           f"WHEEL BRIDGE (loose, ×2) — 16 ga 316/304 formed, {fmt_mm(PROC_TRAY_BRIDGE_W)} wide (X) on the wheel track;\n"
            f"ONE leg against the near rim: {fmt_mm(e_b - g_b)} clear under the top (= the offset), "
            f"{fmt_mm(e_b - g_b + T)} overall;\nfeather the floor-side lead edge",
            fs=5.2, color=C_FRAME, font=FONT, relpos=(0.3, 0))
@@ -2791,7 +2792,7 @@ def draw_sheet11():
         "DATUMS, TOLERANCES & FABRICATION:",
         f"1. Datum: near-rim LEFT corner = the near + left rim bend lines (container X{XL} / Yd{YN}); X along the near "
         "rim, Yd toward the far rim.",
-        f"2. Material: 16 ga (0.060in) 304 SS 2B, {fmt_mm(T)} — 3 blanks, each from one {stock} sheet (the 120in in Yd): "
+        f"2. Material: 16 ga (0.060in) 316 or 304 SS 2B (whichever quotes cheaper), {fmt_mm(T)} — 3 blanks, each from one {stock} sheet (the 120in in Yd): "
         f"all {fmt_num(BW)} × {fmt_mm(PROC_TRAY_BLANK_D)} (2 END + 1 MIDDLE), squared off the "
         f"{fmt_num(PROC_TRAY_SHEET_STOCK[0])}mm sheet width.",
         "3. General linear ±1.0mm; bend lines, seam holes and well location ±0.5mm.",
@@ -2813,7 +2814,7 @@ def draw_sheet11():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 11 OF {TOTAL_SHEETS}",
                 drawing_title="PROCESSING-TRAY PAN",
-                subtitle=f"FABRICATION — 16 ga 304 SS, {PROC_TRAY_PANEL_N}-PANEL ({PROC_TRAY_PANEL_N - 1} BOLTED LAPS)",
+                subtitle=f"FABRICATION — 16 ga 316/304 SS, {PROC_TRAY_PANEL_N}-PANEL ({PROC_TRAY_PANEL_N - 1} BOLTED LAPS)",
                 scale_note="PLAN = FLAT PATTERN · SECTIONS Z EXAGGERATED · DETAIL B TRUE SCALE — ALL DIMS IN mm",
                 height=0.7)
     _save(fig, "spray-bar-sheet11")

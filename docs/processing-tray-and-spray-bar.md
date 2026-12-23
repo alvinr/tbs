@@ -39,14 +39,14 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Material | 16 ga (0.0598in, 1.5mm) 304 stainless steel, 2B mill finish, from 60 × 120in sheets | Chemically inert to ferricyanide wash water; resists pitting from citric acid pH adjustment. 2B (not #4 brushed) — the brush is a cosmetic upcharge unneeded for a drain pan ([tray research](tray-research.md)) |
+| Material | 16 ga (0.0598in, 1.5mm) 316 or 304 stainless steel, whichever quotes cheaper, 2B mill finish, from 60 × 120in sheets | Chemically inert to ferricyanide wash water; resists pitting from citric acid pH adjustment. The wash carries no chloride, so 304 is enough; 316's molybdenum adds crevice resistance at the bolted laps, so it is taken when it is the cheaper sheet. 2B (not #4 brushed) — the brush is a cosmetic upcharge unneeded for a drain pan ([tray research](tray-research.md)) |
 | Overall footprint | 4,349 × 2,200mm (3 panels, field-bolted) | Fits inside film plane rails (X=<!-- BEGIN fact:film_plane_left_x_mm -->260<!-- END fact:film_plane_left_x_mm -->–<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->) with 20mm clearance per side |
 | Panel size | <!-- BEGIN fact:tray_blank_w_mm -->1,511<!-- END fact:tray_blank_w_mm --> × 2,300mm flat blank, all three | Each panel is cut from one 60 × 120in sheet (the 120in length runs across the near and far rims); 72in-wide 16 ga is rarely stocked, and no stock sheet is wide enough for a two-panel pan. The blanks are all the same width, so the two end panels, whose blanks also fold the side rim, are <!-- BEGIN fact:tray_panel_w_end_mm -->1,461<!-- END fact:tray_panel_w_end_mm -->mm on the floor and the middle one the full blank width. Two <!-- BEGIN fact:tray_seam_lap_mm -->42<!-- END fact:tray_seam_lap_mm -->mm shingle laps (silicone-bedded, 12× M6×16 each), both clear of the pickup well. In the gutter the water runs toward the well, so each end panel laps over the middle one; on the floor the fall runs along the seams, so the lap edge is no dam. Each panel fits through the cargo door opening (2,340 × 2,280mm) |
 | Rim height | 50mm (all four sides) | Contains 6mm flood depth with margin; constrained to ≤75mm by film plane carriage clearance |
 | Floor-to-rim height | 50mm | Tray sits on tapered HDPE shim strips on the container floor |
 | Fall | 1:200 **Yd-only** (10mm over 2,200mm, far rim → near rim); level across X | Level-across-X keeps the full-width spray beam level so it clears the walkway arms; lateral drainage is off the surface via the near-rim gutter |
 | Near-rim gutter + center pickup | 100mm gutter along the near rim: a <!-- BEGIN fact:tray_gutter_offset_mm -->7<!-- END fact:tray_gutter_offset_mm -->mm press-brake offset in each panel, falling 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> on a tapered HDPE gutter shim from each tray end (Z<!-- BEGIN fact:tray_gutter_z_end_mm -->13.5<!-- END fact:tray_gutter_z_end_mm -->) to the pickup (Z<!-- BEGIN fact:tray_gutter_z_center_mm -->7.89<!-- END fact:tray_gutter_z_center_mm -->, X=2,386), where a 180 × 100mm well is pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm deeper | Self-draining to one pickup; well bottom rests on the container floor (Z0). The sheet follows the gutter, so the floor edge beside it dips toward the pickup and blends back to the Yd slope within 500mm |
-| Weight (empty) | ~<!-- BEGIN fact:tray_pan_kg -->124<!-- END fact:tray_pan_kg --> kg (3 panels) | 304 SS, 1.5mm × <!-- BEGIN fact:tray_pan_area_m2 -->10.43<!-- END fact:tray_pan_area_m2 --> m² of flat blank (two end panels + the middle, rims included) × 7.93 kg/m² per mm; shims, gutter bridges and seam bolts excluded |
+| Weight (empty) | ~<!-- BEGIN fact:tray_pan_kg -->124<!-- END fact:tray_pan_kg --> kg (3 panels) | Stainless, 1.5mm × <!-- BEGIN fact:tray_pan_area_m2 -->10.43<!-- END fact:tray_pan_area_m2 --> m² of flat blank (two end panels + the middle, rims included) × 7.93 kg/m² per mm; shims, gutter bridges and seam bolts excluded |
 | Weight (operating, 6mm flood) | ~<!-- BEGIN fact:tray_operating_kg -->181<!-- END fact:tray_operating_kg --> kg | Tray + ~<!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> kg water (6mm over the 4,349 × 2,200mm tray ≈ <!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> L) |
 
 The pan fabrication drawing is Sheet 11 in [Appendix A](#appendix-a-fabrication-drawings).
@@ -125,7 +125,7 @@ in the gutter the water runs toward the pickup well and sheets down over each la
 the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + a washer and nyloc on the underside, all 316 — one
 bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge. The over-panel's rim is
 notched over each lap so the under-panel's rim runs through; the corners are folded dog-ears, so the pan has no weld.
-A loose 16 ga 304 **gutter wheel bridge** sits over the gutter at each tray end, on the carriage wheel track: its top
+A loose 16 ga stainless **gutter wheel bridge** (pan-sheet offcut) sits over the gutter at each tray end, on the carriage wheel track: its top
 laps onto the floor past the gutter offset and its one leg stands in the gutter against the near rim, so the spray-bar
 wheels cross the gutter level and the gutter water runs underneath. The P-04 suction pickup sits in the
 center pickup well permanently. The 50mm rim height is below all transport-mode clearance
@@ -214,7 +214,7 @@ manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -
 | Cotter pins | Zinc-plated steel 1/8 × 3/4in (McMaster 98338A175 — cheap, replace if rusted), through the Ø3.2 hole at each axle-pin tip, outside the saddle (Sheet 13) | 4 | Retain the axle pins |
 | Axle saddles | Formed 304 SS 1/8 × 1/2in flat bar, a hump under the axle and a foot each side, from a <!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm blank (Sheet 13) | 8 (2 per wheel) | Hold each axle up against the underside of its wing |
 | Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads under the saddle feet, nuts on the wing top |
-| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
+| Carriage wings | 6061-T6 0.190in sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
 | Carriage cheeks | 304 SS angle 1 × 1 × 1/8in, cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm: vertical leg on the beam face, horizontal leg on the wing top | 4 (one per wing) | Hold each wing to the beam; nothing under the beam |
 | Cheek through-bolts | M5 × 55mm 18-8 hex, washers + nyloc, through both cheeks and both beam walls over a 304 crush tube (5/16in OD × 34.8mm) | 4 (2 per carriage) | Clamp the cheek pair across the beam; the tube stops the 1.6mm walls crushing |
 | Cheek-to-wing bolts | M5 × 16mm 18-8 flat head, countersunk flush in the wing's underside, nyloc on the cheek leg | 8 (2 per wing) | Fix each wing to its cheek |
@@ -367,7 +367,7 @@ underside (§3.4). Each wing is bolted to a 304 angle cheek whose vertical leg s
 cheeks are through-bolted to each other across the beam, so the beam stays at its design height with nothing
 under it.
 
-- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm along the beam × 106mm across it, the inner edge on the beam face,
+- **Wings:** 0.190in (4.83mm) 6061-T6 sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm along the beam × 106mm across it, the inner edge on the beam face,
   flush with the cheek's beam-side face. The wing and cheek share one footprint, every outer edge flush: the outboard
   edge is flush with the open beam end and the inboard edge sits where the manifold end needs it. The wheel and axle
   sit on the wing's centerline, so the slot and saddle holes are symmetric about it.
@@ -390,7 +390,7 @@ Each carriage is built from two wings, each carrying a wheel-and-axle unit held 
 saddles and bolted to a 304 angle cheek. The cheek pair is then through-bolted across the beam. Two identical carriages are required (left end and right end of beam). The assembled stack is
 Sheet 2 (§3.1).
 
-**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, with a 24 × 36mm
+**Carriage wings (4 required, identical).** 0.190in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, with a 24 × 36mm
 wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the cheek bolts,
 all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; its cheek is
 bolted down onto it. The wing drawing is Sheet 10
@@ -425,7 +425,7 @@ carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tu
 
 **Carriage wings (×4), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
 
-1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm blanks from the 3/16in sheet.
+1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm blanks from the 0.190in sheet.
 2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
 3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm cheek-bolt holes on a drill press.
 4. Deburr the edges, slot and holes.
@@ -627,6 +627,7 @@ schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-mai
 
 - [Shurflo 2088 Series datasheet](https://www.shurflo.com/products/2088-series) — SHURflo / Pentair. Performance curves, priming capability, electrical specifications.
 - [304 stainless steel rectangular tube](https://www.onlinemetals.com/en/buy/stainless-steel/stainless-steel-rectangle-tube-304) — Online Metals / Metal Supermarkets catalog (spray-bar beam). Mechanical properties per [ASTM A554](https://www.astm.org/a0554-21.html). Aluminum plate/pole per [6061-T6](https://www.onlinemetals.com/en/buy/aluminum) ([ASTM B221](https://www.astm.org/b0221-21.html)).
+- [AZoM — Grade 316 stainless steel](https://www.azom.com/article.aspx?articleid=863) — the alternative pan alloy: 2–3% molybdenum for pitting and crevice resistance.
 - [304 stainless steel sheet](https://www.onlinemetals.com/en/buy/stainless-steel/304-stainless-steel-sheet) — AK Steel Product Data Bulletin. Chemical resistance, mechanical properties per [ASTM A240](https://www.astm.org/a0240_a0240m-22a.html).
 - [HDPE chemical resistance](https://www.cpchem.com/what-we-do/solutions/polyethylene/polyethylene-resources) — Chevron Phillips Chemical Company. Flat bar available from [McMaster-Carr (catalog #8619K)](https://www.mcmaster.com/8619K).
 - **Cyanotype chemistry** — Ware, Mike. [*Cyanotype: The History, Science & Art of Photographic Printing in Prussian Blue*](https://www.mikeware.co.uk/mikeware/Cyanotype_Monograph.html) (2014). Wash water composition and pH requirements.
@@ -640,17 +641,17 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | 9 | Spray beam + manifold | Beam and manifold cut lengths, manifold ends, nozzle and tie stations, feed tee, carriage-clamp and ball-joint stations, datums and tolerances |
-| 10 | Wheel-carriage wing (4 req) | 3/16in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
-| 11 | Processing-tray pan | 16 ga 304 SS, 3 panels from 60 × 120in sheets: blanks, gutter offset, rim folds + dog-ear corners, pressed well, seam bolt patterns, gutter wheel bridges |
+| 10 | Wheel-carriage wing (4 req) | 0.190in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
+| 11 | Processing-tray pan | 16 ga 316/304 SS, 3 panels from 60 × 120in sheets: blanks, gutter offset, rim folds + dog-ear corners, pressed well, seam bolt patterns, gutter wheel bridges |
 | 12 | Carriage cheeks (4 req) + crush tubes (4 req) | 304 SS angle 1 × 1 × 1/8in cut to the wing width, 2 through-bolt + 2 wing-bolt holes; 304 tube 5/16in, 34.8mm |
 | 13 | Carriage small parts | Axle saddle (8 req): formed section + flat blank with bend lines and holes; acetal wheel (4 req): turning; axle pin + cotter: the cotter-hole limit |
 | 14 | Spray arm | Arm tube: OD, slit, cut length (open); turned arm adapter: body, spigot, M10 thread; assembly on the ball stud |
 
 ![Spray Beam + Manifold — Sheet 9: full-length station layout (cut lengths, manifold ends, nozzle + tie stations, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
 
-![Wheel-Carriage Wing — Sheet 10: fabrication (3/16in 6061-T6, 4 req; wheel slot + 6-hole drilling)](assets/spray-bar-sheet10.png)
+![Wheel-Carriage Wing — Sheet 10: fabrication (0.190in 6061-T6, 4 req; wheel slot + 6-hole drilling)](assets/spray-bar-sheet10.png)
 
-![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 3 panels, 2 bolted laps; rim fold, gutter offset, pressed pickup well, seam-bolt pattern)](assets/spray-bar-sheet11.png)
+![Processing-Tray Pan — Sheet 11: fabrication (316/304 SS 1.5mm, 3 panels, 2 bolted laps; rim fold, gutter offset, pressed pickup well, seam-bolt pattern)](assets/spray-bar-sheet11.png)
 
 ![Carriage Cheeks + Crush Tubes — Sheet 12: fabrication (304 SS angle, 4 req; 304 tube, 4 req)](assets/spray-bar-sheet12.png)
 

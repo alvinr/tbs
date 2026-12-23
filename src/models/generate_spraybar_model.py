@@ -182,7 +182,7 @@ def _dome_head(name, cx, cy, z0, d, h, color, n=16, k=4):
 
 def _carriage(xend, side, din):
     """One wheel carriage (2D Sheet 5 = the reference arrangement; `din` = +1 left beam end, -1 right).
-    Two separate 3/16in 6061 wings, one each side of the beam, each carrying a Ø32 acetal wheel that pokes up
+    Two separate 0.190in 6061 wings, one each side of the beam, each carrying a Ø32 acetal wheel that pokes up
     through a slot in the wing. The Ø10 axle runs in X under the wing and bears on its underside; a formed saddle
     strap each side of the wheel cradles it, bolted up through the foot and the wing (M6 head under the foot,
     nyloc on the wing top).

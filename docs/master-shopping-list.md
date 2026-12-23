@@ -553,7 +553,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| 304 SS sheet, 16 ga (0.0598in), 60 × 120in, 2B mill finish | 3 ea | Online Metals | tray | center | $1,050–$1,470 |
+| 316 or 304 SS sheet, 16 ga (0.0598in), 60 × 120in, 2B mill finish (whichever quotes cheaper) | 3 ea | Online Metals | tray | center | $1,050–$1,470 |
 | **stainless-sheet subtotal** | | | | | **$1,050–$1,470** |
 
 ### steel-structural

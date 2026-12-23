@@ -3434,7 +3434,7 @@ SPRAY_JOINT_SCREW_D, SPRAY_JOINT_SCREW_L = 4.83, 25.4
 # through the saddle foot and the wing by two M6 bolts straddling the axle (head under the foot, nyloc on the wing top).
 SPRAY_CARRIAGE_AXLE_D     = 10                                       # Ø10 × 60 304 SS clevis pin (spray-axle-pin)
 SPRAY_CARRIAGE_AXLE_L     = 60
-SPRAY_CARRIAGE_PLATE_T    = 4.76                                     # 3/16in 6061-T6 sheet as purchased (spray-al-plate)
+SPRAY_CARRIAGE_PLATE_T    = 4.83                                     # 0.190in 6061-T6 sheet as purchased (spray-al-plate, Online Metals #1247)
 SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + SPRAY_CARRIAGE_AXLE_D // 2   # = 21mm — wing underside ON the axle top
 # Carriage footprint (X from the beam station datum): the wing and its cheek share ONE X footprint, every outer edge
 # flush. The footprint's inboard edge holds the manifold end (SPRAY_MANIFOLD_END_IN) where the jet layout needs it, so
@@ -3457,13 +3457,13 @@ assert SPRAY_BEAM_TUBE_L <= SPRAY_BEAM_STOCK_L, "beam tube longer than the stock
 SPRAY_CHEEK_LEG      = 25.4    # 304 angle 1 × 1 × 1/8in (spray-cheek-angle)
 SPRAY_CHEEK_T        = 3.175
 SPRAY_CHEEK_L        = SPRAY_CARRIAGE_FOOT_W                    # cut length along X = the footprint
-SPRAY_CHEEK_Z0       = SPRAY_CARRIAGE_PLATE_RISE + SPRAY_CARRIAGE_PLATE_T   # = 25.76mm — horizontal-leg underside on the wing top (above the floor)
-SPRAY_CHEEK_TOP      = round(SPRAY_CHEEK_Z0 + SPRAY_CHEEK_LEG, 2)          # = 51.16mm — vertical-leg top = the carriage top
+SPRAY_CHEEK_Z0       = SPRAY_CARRIAGE_PLATE_RISE + SPRAY_CARRIAGE_PLATE_T   # = 25.83mm — horizontal-leg underside on the wing top (above the floor)
+SPRAY_CHEEK_TOP      = round(SPRAY_CHEEK_Z0 + SPRAY_CHEEK_LEG, 2)          # = 51.23mm — vertical-leg top = the carriage top
 SPRAY_CHEEK_HOLE_D   = 5.5     # M5 clearance — cheeks, beam walls, wing
 SPRAY_CHEEK_BOLT_D   = 5
 SPRAY_CHEEK_BOLT_EDGE = 12.7   # every cheek bolt CL in from each X end of the cheek
 SPRAY_CHEEK_BOLT_XP  = round(SPRAY_CHEEK_L - 2 * SPRAY_CHEEK_BOLT_EDGE, 2)   # = 38.1mm — bolt pitch along X
-SPRAY_CHEEK_BOLT_RISE = round((SPRAY_CHEEK_Z0 + SPRAY_CHEEK_T + SPRAY_CHEEK_TOP) / 2, 2)   # = 40.05mm — through-bolt CL above the floor: mid the vertical leg's flat
+SPRAY_CHEEK_BOLT_RISE = round((SPRAY_CHEEK_Z0 + SPRAY_CHEEK_T + SPRAY_CHEEK_TOP) / 2, 2)   # = 40.12mm — through-bolt CL above the floor: mid the vertical leg's flat
 SPRAY_CHEEK_GRIP     = round(SPRAY_BAR_BEAM_W + 2 * SPRAY_CHEEK_T, 2)       # = 44.45mm — cheek + beam + cheek
 SPRAY_CHEEK_BOLT_L   = 55      # M5×55 hex through-bolt: the grip + washer + nyloc
 SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_ID = 7.94, 6.17                       # 5/16in OD × 0.035in wall 304 tube (spray-crush-tube)

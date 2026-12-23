@@ -1963,13 +1963,16 @@ SV_3525N13 = {"L": 63.5, "D_THR": 21.3, "BODY_W": 28.3, "BODY_H": 25.4, "BACK": 
 # BV-12..BV-17. Labeled: length 3.493, union nut Ø2-19/32, body Ø1-23/32, handle reach 2, handle top 2.602 above the
 # centerline. NUT_L scaled from the 0.35-scale drawing.
 BV_367G78 = {"L": 88.7, "D_NUT": 65.9, "D_BODY": 43.7, "NUT_L": 28.0, "H_TOP": 66.1, "REACH": 50.8}
-IBC_BREATHER_HOLE_D = 63.5  # 2-1/2in hole-saw cut in each bottle top for the Cary 26BX34 2in NPS breather (2.375in thread major Ø), locknut inside (mm)
+IBC_BREATHER_HOLE_D = 63.5  # 2-1/2in hole-saw cut in each bottle top for the CPP HMVMN20MM027 2in straight-thread breather (≈60mm thread major Ø), its Ø67.5 washer sealing outside, locknut inside (mm)
+IBC_BREATHER_HEAD_D = 74.6  # breather head max Ø (CPP HMVMN20MM027 drawing)
+IBC_BREATHER_HEAD_H = 74.0 - 34.2   # 39.8 — head above the bottle top: overall 74 less the 34.2 thread + skirt below the washer seat (drawing)
 IBC_BREATHER_OFF = 140   # breather hole center from the cap center, toward the outer wall (mm) — clear of the outer-port line and the cap
 # Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC
 # double-stack kit vendors require on steel pallets, e.g. willsgarden.com) until a stack is measured. The pallet is drawn as a
 # perimeter runner frame (bearing on the lower cage rail) under a solid deck whose underside sets this gap.
 IBC_STACK_CAP_CLEAR = 50
 IBC_PALLET_DECK_OFF = IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - IBC_H_1000   # 21 — deck underside above the pallet base (mm)
+assert IBC_BREATHER_HEAD_H < IBC_CAP_TOP_Z - IBC_BOTTLE_TOP_Z + IBC_STACK_CAP_CLEAR, "breather head reaches the upper pallet deck"
 IBC_PALLET_RUNNER_W = 50   # pallet perimeter runner width (mm) — PLACEHOLDER
 assert 0 < IBC_PALLET_DECK_OFF < IBC_PALLET_H
 

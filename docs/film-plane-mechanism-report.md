@@ -221,7 +221,7 @@ The mechanism runs **dry**: the acetal skates and UHMW slide pads take no lubric
 
 See the **[Master Shopping List, filtered to the film-plane system](master-shopping-list.md?system=film)** for every film-plane part with suppliers, current prices, and click-to-sort/filter.
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,852<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,651<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 *Quantities: 8 rail ends = 4 wall-seat saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 upstand + 1 gusset (5/16in plate; the seat 3/8in) + 4× M12 through-bolts; the two left saddles add a side gusset and two dowels. Hold-downs: the BR and TR rail ends and the left stubs are screwed down to their seats with 2× M8 flat-head, countersunk flush in the rail's bottom flange; the left removable sections sit on dowels with a thumb screw at each end.*

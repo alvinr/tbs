@@ -15,8 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
-- [ ] Light-trap Sheet 1 (`draw_sheet1`): the section on the drum axis runs through both 80° housing openings and the drum opening, yet it draws three full-height walls there. Only the sill + header bands (Z140-258, Z2033-2234) and the drum's interior wall are cut. Drawing only. Decision: A) true section, or B) keep the walls dashed. Add the missing cut parts with it (confirmed 2026-12-24): cage rails, end-retainer plate, channel support strips, drum-end foam seals, rim angles. From the research session.
-- [ ] Light trap: the pull-handle stile (radius 337.7-375.8mm) and the rolled rim angles (349.1-374.5mm) occupy the same space at both caps, in the 3D and on the cut list; the clash checker does not report it. Decision: 1) a ~46mm gap in each rim angle at the stile (keep a rivet each side), or 2) move the stile + handle ~28mm inboard. Then fix the 3D, Sheets 1/3/4/11/13 and find out why the checker missed it.
+- [ ] Clash checker blind spot: `check_interference.py` compares solid parts only when they share a color (`solids_pass`), so a steel part through an aluminum one is never reported (it missed the light-trap stile through the rim angles). Add a true-shape check across materials.
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.

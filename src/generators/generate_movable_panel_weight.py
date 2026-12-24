@@ -105,8 +105,8 @@ def _rows():
         cap_area * ((k.LT_CAP_TOP_T + k.LT_CAP_BOT_T) / 1000.0) * RHO_ALUM, drum_c)
     rim_area = (k.LT_RIM_LEG * k.LT_RIM_T + (k.LT_RIM_LEG - k.LT_RIM_T) * k.LT_RIM_T) * 1e-6
     add("C Drum", "Rim-angle arcs (2)",
-        f"{k.LT_RIM_LEG}×{k.LT_RIM_LEG}×{k.LT_RIM_T} rolled R{k.LT_CAP_OD / 2:.0f}, 6061-T6 Al, {k.LT_SHELL_ARC}° arc",
-        2 * (k.LT_SHELL_ARC / 360) * math.pi * (k.LT_CAP_OD / 1000.0) * rim_area * RHO_ALUM, drum_c)
+        f"{k.LT_RIM_LEG}×{k.LT_RIM_LEG}×{k.LT_RIM_T} rolled R{k.LT_CAP_OD / 2:.0f}, 6061-T6 Al, 2 × {k.LT_RIM_SEG_DEG:.0f}° segments",
+        2 * (2 * k.LT_RIM_SEG_DEG / 360) * math.pi * (k.LT_CAP_OD / 1000.0) * rim_area * RHO_ALUM, drum_c)
     add("C Drum", "Steel stub shafts (2)", f"Ø75×{k.LT_STUB_SHAFT_L}",
         2 * math.pi * (0.0375 ** 2) * (k.LT_STUB_SHAFT_L / 1000.0) * RHO_STEEL, drum_c)
     add("C Drum", "SKF 6215 bearings (2)", "sealed deep-groove", 2 * 1.3, drum_c)

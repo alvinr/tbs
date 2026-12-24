@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 GEN_DIR = os.path.join(ROOT, "src", "generators")
@@ -280,9 +281,10 @@ def check_e_dead_constants():
     # so a facts/cdm-wired constant isn't mis-flagged as a dead generator/model constant.
     data = [os.path.join(GEN_DIR, "facts.yml"), os.path.join(ROOT, "docs", "component-dependency-map.md")]
     blob = "".join(open(f, errors="ignore").read() for f in code + [d for d in data if os.path.exists(d)])
+    uses = Counter(m.group() for m in re.finditer(r"\w+", blob))
     dead, reserved = [], 0
     for name, is_res in names.items():
-        if len(re.findall(r"\b" + re.escape(name) + r"\b", blob)) <= 1:   # def line only
+        if uses[name] <= 1:   # def line only
             reserved += 1 if is_res else 0
             if not is_res:
                 dead.append(name)

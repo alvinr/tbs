@@ -55,6 +55,10 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **IBC frame Sheet 4, Detail A** redrawn as a true section on the wall-bolt line: the cleat's front plate is cut
   and the bar sits behind it, matching the 3D.
 - **Water sheet labels corrected** to the spec sheets: ½in PVC lines and flex jumpers, ¾in LDPE spray bar, 0.75L accumulators.
+- **Light-trap rim angles gapped at the pull-handle stile.** The stile and the rolled rim angle filled the same
+  space at both drum caps. Each ring now has a 48mm gap there, with its rivets spaced on the two halves.
+- **Light-trap Sheet 1 is a true section:** walls appear only where they are cut, and the cage rails, support
+  strips, foam seals, end retainer and rim angles are drawn.
 - **Transport-swing check covers pipes and cables.** It skipped angled pipes, elbows and rounded parts without saying so.
   It now tests them, and fails on any part it can't read. No clashes found.
 - **Tray gutter in 3D.** The light-trap model's cropped tray was a flat pan with no gutter; it now has the same

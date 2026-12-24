@@ -117,12 +117,12 @@ is slightly lower than the whole-panel figure carried in the
 | | **B subtotal** | | **18.5** |
 | **C · Drum** | HDPE C-shell | Ø758×1/8", one 80° opening | 10.6 |
 |  | Al end caps (2) | Ø749×8mm 6061-T6 (bolted hubs) | 18.9 |
-|  | Rim-angle arcs (2) | 25.4×25.4×3.175 rolled R374, 6061-T6 Al, 280° arc | 1.5 |
+|  | Rim-angle arcs (2) | 25.4×25.4×3.175 rolled R374, 6061-T6 Al, 2 × 136° segments | 1.5 |
 |  | Steel stub shafts (2) | Ø75×30 | 2.1 |
 |  | SKF 6215 bearings (2) | sealed deep-groove | 2.6 |
 |  | HDPE edge stiffeners (2) | ~0.30 kg/m | 1.1 |
 |  | Grab rail + misc | interior pull rail, fasteners | 4.0 |
-| | **C subtotal** | | **40.8** |
+| | **C subtotal** | | **40.7** |
 | **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.39m² (0.89m deep) | 19.3 |
 | **E · Cage** | Cage posts + rails + top axle beam | 2×2×0.120in steel SHS, 16.9m | 77.5 |
 |  | Bottom axle beam | 2×1-1/2×0.120in steel RHS, 0.96m | 3.8 |
@@ -228,7 +228,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,889<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (<!-- BEGIN fact:lt_drum_z_bot_mm -->228.45<!-- END fact:lt_drum_z_bot_mm -->mm AFF) to top-cap top (<!-- BEGIN fact:lt_drum_cap_top_mm -->2,117<!-- END fact:lt_drum_cap_top_mm -->mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
-| Top cap | 5/16in (7.94mm) 6061-T651 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
+| Top cap | 5/16in (7.94mm) 6061-T651 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap (gapped where the pull-handle stile meets the cap), and ends flush with the cap face (see Light-Trap Sheet 4) |
 | Bottom cap | 5/16in (7.94mm) 6061-T651 aluminum disc, same lap-and-rivet shell joint as the top; carries the plain lower stub on a Ø30 spigot + 4×M8 countersunk into the stub's end face (no flange). Its flex under an operator (~2mm at center for 1kN, simply supported) is the same with or without a flange |
 | Stub shafts (×2) | UPPER: Ø75mm steel stub and Ø116 × 15mm flange turned as ONE part from 1045 Ø127 (5in) bar (no weld — the h6 bearing seat stays true; R1 shoulder fillet), the flange bolting to the top cap (6×M8). LOWER: a plain Ø75 1045 shaft with no flange — the lower bearing carries radial load only; carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
 | Surface treatment | Interior: black-pigmented sheet + flat-black at welds; exterior: UV-stabilized sheet (no primer) |

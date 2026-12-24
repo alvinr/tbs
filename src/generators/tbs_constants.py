@@ -902,8 +902,24 @@ LT_LAP_H       = 25       # shell lap over each cap rim (mm)
 LT_RIVET_D     = 3.18     # 1/8" 18-8 SS blind rivet, low-profile head (McMaster 97525A425 shell→cap / 97525A435 housing→frame)
 LT_RIVET_HOLE  = 3.3      # drill hole Ø (mm) — #30 drill, 0.129–0.133" per the rivet datasheet
 LT_RIVET_PITCH = 60       # rivet pitch around the cap rim (mm)
-LT_RIVET_N     = round((LT_SHELL_ARC / 360) * math.pi * LT_CAP_OD / LT_RIVET_PITCH)   # ≈ 31 rivets per cap (280° shell arc)
-LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch (mm; coarser than the shell rivets)
+LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch, maximum (mm; coarser than the shell rivets)
+# The pull-handle stile stands against the shell opposite the opening, where the rim angle would run: each rolled ring
+# has a gap there, so it is two equal segments, and each segment carries its own evenly spaced rivets (none at the stile).
+LT_RIM_STILE_GAP = 48     # gap in each rim angle at the stile, across the rolled heel (mm)
+LT_RIM_GAP_HALF_DEG = math.degrees(math.asin(LT_RIM_STILE_GAP / LT_CAP_OD))                       # 3.67° each side of the stile CL
+LT_RIM_SEG_DEG = LT_SHELL_ARC / 2 - LT_RIM_GAP_HALF_DEG                                           # 136.3° — one segment
+LT_RIM_SEG_L   = math.radians(LT_RIM_SEG_DEG) * LT_CAP_OD / 2                                     # 891 — its length at the heel (mm)
+LT_RIVET_N     = 2 * math.ceil(LT_RIM_SEG_L / LT_RIVET_PITCH)                                     # 30 shell → lip rivets per cap
+LT_RIM_RIVET_N = 2 * math.ceil(LT_RIM_SEG_L / LT_RIM_RIVET_PITCH)                                 # 16 flat leg → cap rivets per cap
+
+
+def lt_rim_rivet_degs(n):
+    """Angles (deg from the opening CL) of n rivets per cap, n/2 centered on each rim-angle segment."""
+    k = n // 2
+    side = [LT_OPENING_DEG / 2 + (i + 0.5) * LT_RIM_SEG_DEG / k for i in range(k)]
+    return side + [-a for a in side]
+
+
 # ── Housing (outer skin) → FRAME attachment. The skin extends to the top/bottom beam OUTER faces
 # and its top + bottom edge rows blind-rivet to the rolled steel RIVET RING welded to the beams
 # (LT_HOUSING_RING_*; opening edges carried by the Al H-mullions). Coarser pitch than the cap rim:
@@ -2875,6 +2891,8 @@ HP_CORNER_ENV_T    = HP_CORNER_X1 - HP_CORNER_X0                    # 63.5 — s
 assert HP_UCH_SLOT > PANEL_SKIN_T
 LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
 LT_HANDLE_STILE_W   = 38.1   # drum cap-to-cap handle stile section (mm) — 1.500in stock
+LT_RIM_STILE_CLR    = (LT_CAP_OD / 2 - LT_RIM_LEG) * math.sin(math.radians(LT_RIM_GAP_HALF_DEG)) - LT_HANDLE_STILE_W / 2   # 3.3 — stile side → rim-angle end, at the flat leg's inner edge
+assert LT_RIM_STILE_CLR >= 3, "the stile must pass through the rim-angle gap"
 LT_HANDLE_STILE_L   = round((DRUM_H_LT - LT_CAP_TOP_T) - (LT_DRUM_Z_BOT + LT_CAP_BOT_T))   # stile cut length, cap inner face → cap inner face (mm)
 HP_FIXED_BOX_T      = 4      # fixed left box (opening-edge member) welded plate thickness
 HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior face of the 40mm corner zone

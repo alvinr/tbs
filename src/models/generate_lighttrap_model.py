@@ -40,7 +40,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, tray_gutter_floor_z, tray_rim_top_z
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_RIM_GAP_HALF_DEG, LT_RIM_SEG_DEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -626,15 +626,17 @@ def drum_rotor(cx=0, cy=0):
     parts.append(ruby_cylinder("LT Drum bottom cap", cx, cy, ZB, DRUM_CAP_R, DRUM_CAP_T,
                                color=C_ALUM, axis="z"))
     # Rolled 1 × 1 × 1/8in Al rim angle at each cap rim (280° C-shell arc — NOT a full ring; the 80° opening
-    # has no shell/rim), INSIDE the drum: flat leg against the cap's inner face, lip toward the interior.
+    # has no shell/rim — and gapped at the handle stile), INSIDE the drum: flat leg against the cap's inner face, lip toward the interior.
     # The shell laps + rivets to the lip and ends flush with the cap's outer face.
     for leg_z, lip_z in ((ZB + DRUM_CAP_T, ZB + DRUM_CAP_T), (H - DRUM_CAP_T - LT_RIM_T, H - DRUM_CAP_T - LT_RIM_LEG)):
-        parts.append(draw.ruby_arc_wall("LT Rim-angle lip", cx, cy, DRUM_CAP_R, LT_RIM_T,
-                                      LT_RIM_LEG, gap_center_deg=180, gap_deg=od,
-                                      color=C_ALUM, z0=lip_z))
-        parts.append(draw.ruby_arc_wall("LT Rim-angle flat leg", cx, cy, DRUM_CAP_R, LT_RIM_LEG,
-                                      LT_RIM_T, gap_center_deg=180, gap_deg=od,
-                                      color=C_ALUM, z0=leg_z))
+        for sg in (-1, 1):                                    # two segments: the handle stile (at 0°) stands in the gap
+            gc = 180 + sg * (LT_RIM_GAP_HALF_DEG + LT_RIM_SEG_DEG / 2)
+            parts.append(draw.ruby_arc_wall("LT Rim-angle lip", cx, cy, DRUM_CAP_R, LT_RIM_T,
+                                          LT_RIM_LEG, gap_center_deg=gc, gap_deg=360 - LT_RIM_SEG_DEG,
+                                          color=C_ALUM, z0=lip_z))
+            parts.append(draw.ruby_arc_wall("LT Rim-angle flat leg", cx, cy, DRUM_CAP_R, LT_RIM_LEG,
+                                          LT_RIM_T, gap_center_deg=gc, gap_deg=360 - LT_RIM_SEG_DEG,
+                                          color=C_ALUM, z0=leg_z))
     # Drum OPENING-edge stiffeners — a riveted Al U-channel caps each of the 2 free HDPE
     # jamb edges of the rotor's single 80° opening (rivet-only; mirrors the housing edge
     # channels but on the 3.18mm shell). U cross-section wraps the wall; slot faces the material.

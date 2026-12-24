@@ -69,6 +69,9 @@ though the alias-scan would catch a disagreement. Raw values are *policed* but n
 
 - Engineering value → `facts.yml` fact placeholder `<!-- BEGIN fact:KEY -->…<!-- END fact:KEY -->`.
 - Money → `costing.py` block `<!-- BEGIN costing:KEY -->…<!-- END costing:KEY -->`.
+- A price of specific BOM parts ("the MPPT costs …") → the inline registry quote
+  `<!-- BEGIN parts:cost:KEY+KEY -->…<!-- END parts:cost:KEY+KEY -->` (part keys from `parts.py`, joined by `+`);
+  `parts.py --inject` writes the qty × price sum (`$N` or `$LO–HI`) and `parts.py --check` fails if it is stale.
 - See `facts.yml` header for the store-selection rule; never put a cost in `facts.yml`.
 
 **Owner docs especially.** A report that is the registered `owner:` of a fact must

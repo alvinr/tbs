@@ -4,9 +4,9 @@
 """generate_pinhole_disc_holder_model.py — Pinhole Disc Holder 3D model (logical model: pinhole-disc-holder).
 
 The former tilt-swing mechanism was retired (tilting a pinhole board is optically inert; perspective
-is the film-plane's job). This is the simple quick-change holder: a compact Ø180 front plate + a
-neoprene light-seal washer + an interchangeable disc (pinhole or lens cell) + a circular retaining
-ring clamped by 4 thumb screws. No tilt/swing, no dynamic component.
+is the film-plane's job). This is the simple quick-change holder: a Ø7in two-plate front plate (waterjet
+aperture plate B + seat plate A) on a full-face neoprene gasket + a neoprene light-seal washer + an
+interchangeable disc (pinhole or lens cell) + a circular retaining ring clamped by 4 star knobs.
 
 Geometry is single-sourced from tbs_constants.py (PDH_* — shared with generate_pinhole_disc_holder.py).
 Helpers/materials come from generate_sketchup_model (`ov`).
@@ -23,29 +23,29 @@ sys.path.insert(0, os.path.dirname(__file__))
 import tbs_draw as draw                          # shared drawing/material primitives
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
-from tbs_constants import PDH_PLATE_OD, PDH_PLATE_T, PDH_APERTURE, PDH_DISC_OD, PDH_DISC_T, PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T, PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_MOUNT_D, PDH_SEAL_D, PDH_SEAL_CS, PDH_SEAL_GROOVE_DEP, PDH_PINHOLE_D
+from tbs_constants import PDH_PLATE_OD, PDH_PLATE_T, PDH_PLATE_A_T, PDH_PLATE_B_T, PDH_APERTURE, PDH_DISC_OD, PDH_DISC_T, PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T, PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_TS_KNOB_D, PDH_TS_KNOB_H, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_TS_B_CLR, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_MOUNT_D, PDH_GASKET_T, PDH_GASKET_ID, PDH_PINHOLE_D
 
 mm = draw.mm
-TAGS = ["Plate", "O-ring", "Washer", "Disc", "Ring", "Thumb screws", "Labels"]
+TAGS = ["Plate", "Gasket", "Washer", "Disc", "Ring", "Star knobs", "Labels"]
 
 # ── Convention: the plate lies in the X-Z plane; the optical axis is +Y. Scene (exterior) at Y=0,
 #    camera/interior toward +Y. ────────────────────────────────────────────────────────────────
-PLATE_Y0 = 0.0                          # scene face
-PLATE_Y1 = float(PDH_PLATE_T)           # camera face (18)
-SEAT_Y   = PLATE_Y1 - PDH_DISC_SEAT_DEP  # disc-seat counterbore floor
+PLATE_Y0 = 0.0                          # scene face (plate B, on the gasket)
+PLATE_Y1 = float(PDH_PLATE_T)           # camera face (plate A)
+SEAT_Y   = PLATE_Y1 - PDH_DISC_SEAT_DEP  # carrier seat floor = plate B's camera face
 DISC_Y0  = SEAT_Y + PDH_WASHER_T + 0.1   # disc underside — 0.1 gap above the washer (no coincident faces)
-DISC_T   = float(PDH_DISC_T)             # carrier thickness — fills the seat + ~0.5 proud (single-sourced)
+DISC_T   = float(PDH_DISC_T)             # carrier thickness — fills the seat + PDH_DISC_PROUD (single-sourced)
 RING_Y0  = DISC_Y0 + DISC_T + 0.1        # ring sits just above the proud carrier rim it clamps (no z-fight)
 RING_Y1  = RING_Y0 + PDH_RING_T
-RING_BORE_R1 = PDH_RING_ID / 2 + 8       # ring bore flares open toward the interior — the diverging light cone's exit
 PULL_MM  = 250.0                         # DC pull-out travel (+Y, camera side) to reveal the disc
 
 C_PLATE  = draw.C_ALUM
+C_PLATE_A = "#BAC4CE"    # seat plate — a shade off plate B so the two layers read
 C_WASHER = "#5A3020"     # neoprene
 C_DISC   = "#2A2A2A"     # SS-302 disc
 C_PIN    = "#101010"     # pinhole
 C_RING   = "#BFC6D0"     # retaining ring (slightly cooler alu)
-C_TS     = "#3B3B42"     # knurled thumb screw
+C_TS     = "#3B3B42"     # M6 star knob (2907T56)
 C_STEEL  = draw.C_STEEL
 
 
@@ -80,114 +80,97 @@ def ruby_annulus(name, cx, cy, cz, r_out, r_in, height, axis="y", color=None, al
     return '\n'.join(lines)
 
 
-def ruby_taper_ring(name, y0, y1, r_out, r_in0, r_in1, color, n=64):
-    """A ring (OD r_out) whose bore tapers from r_in0 at y0 to r_in1 at y1 — built as a closed
-    PolygonMesh (outer wall + two annular ends + tapered bore wall), extruded along +Y. Reliable
-    (no followme). Used for the retaining ring's interior light-exit funnel."""
-    lines = [
-        f'  # {name}', '  grp = ents.add_group', f'  grp.name = "{name}"', '  ge = grp.entities',
-        '  mesh = Geom::PolygonMesh.new',
-        f'  n = {n}; y0 = {mm(y0)}; y1 = {mm(y1)}; ro = {mm(r_out)}; ri0 = {mm(r_in0)}; ri1 = {mm(r_in1)}',
-        '  pt = ->(r,y,c,s){ Geom::Point3d.new(r*c, y, r*s) }',
-        '  (0...n).each do |i|',
-        '    a0 = 2*Math::PI*i/n; a1 = 2*Math::PI*(i+1)/n',
-        '    c0=Math.cos(a0); s0=Math.sin(a0); c1=Math.cos(a1); s1=Math.sin(a1)',
-        '    mesh.add_polygon(pt.(ro,y0,c0,s0), pt.(ro,y0,c1,s1), pt.(ro,y1,c1,s1), pt.(ro,y1,c0,s0))',       # OD wall
-        '    mesh.add_polygon(pt.(ri0,y0,c0,s0), pt.(ro,y0,c0,s0), pt.(ro,y0,c1,s1), pt.(ri0,y0,c1,s1))',     # plate-side annulus
-        '    mesh.add_polygon(pt.(ri1,y1,c0,s0), pt.(ri1,y1,c1,s1), pt.(ro,y1,c1,s1), pt.(ro,y1,c0,s0))',     # interior annulus
-        '    mesh.add_polygon(pt.(ri0,y0,c0,s0), pt.(ri0,y0,c1,s1), pt.(ri1,y1,c1,s1), pt.(ri1,y1,c0,s0))',   # tapered bore wall
-        '  end',
-        '  ge.add_faces_from_mesh(mesh, 4)',
-    ]
-    lines += _mat(name, color)
-    lines.append('')
-    return '\n'.join(lines)
-
-
 # ── Parts ─────────────────────────────────────────────────────────────────────
-def plate():
-    """ICP-01 front plate — Ø180 × 18, Ø72 light aperture (thru), Ø110 scene taper (marker), Ø52
-    disc-seat counterbore (camera face), 4× M6 mount holes @ Ø150, 4× M6 thumb-screw tapped holes."""
-    out = [ruby_annulus("ICP-01 Front plate", 0, PLATE_Y0, 0, PDH_PLATE_OD / 2, PDH_APERTURE / 2,
-                        PDH_PLATE_T, axis="y", color=C_PLATE, n=72)]
-    # disc-seat counterbore (Ø52 recess on the camera face) — a shallow ring marker
-    out.append(ruby_annulus("Disc seat counterbore", 0, SEAT_Y, 0, PDH_DISC_SEAT_D / 2, PDH_APERTURE / 2,
-                            PDH_DISC_SEAT_DEP, axis="y", color="#C4CCD4", n=48))
-    # (The Ø110→Ø72 scene-side light taper is a fab detail carried on the 2D sheets / report — not
-    #  scribed here, where a flat marker ring only reads as a spurious circle.)
-    # mount holes (4× M6 @ Ø150) — through markers
-    for i in range(PDH_MOUNT_N):
+def plate(o=(0, 0, 0)):
+    """ICP-01 front plate — two waterjet-cut Ø7in 6061-T6 plates: B (3/8in, scene side) with the straight Ø72 light
+    bore, 4× Ø7 mount holes @ Ø150 and 4× Ø7 star-knob stud clearance holes @ Ø100; A (1/4in, camera side) whose
+    Ø82 through-hole is the carrier seat (B's face is its floor), with the 4× Ø7 mount holes and 4× M6 star-knob taps."""
+    ox, oy, oz = o
+    out = [ruby_annulus("ICP-01B Aperture plate (3/8in)", ox, oy + PLATE_Y0, oz, PDH_PLATE_OD / 2, PDH_APERTURE / 2,
+                        PDH_PLATE_B_T, axis="y", color=C_PLATE, n=72),
+           ruby_annulus("ICP-01A Seat plate (1/4in)", ox, oy + SEAT_Y, oz, PDH_PLATE_OD / 2, PDH_DISC_SEAT_D / 2,
+                        PDH_PLATE_A_T, axis="y", color=C_PLATE_A, n=72)]
+    for i in range(PDH_MOUNT_N):                 # mount holes (4× Ø7 @ Ø150) through both plates — markers
         a = math.radians(45 + i * 360.0 / PDH_MOUNT_N)
-        out.append(draw.ruby_cylinder(f"M6 mount hole {i+1}", (PDH_MOUNT_BC / 2) * math.cos(a), PLATE_Y0,
-                                    (PDH_MOUNT_BC / 2) * math.sin(a), PDH_MOUNT_D / 2, PDH_PLATE_T,
+        out.append(draw.ruby_cylinder(f"M6 mount hole {i+1}", ox + (PDH_MOUNT_BC / 2) * math.cos(a), oy + PLATE_Y0,
+                                    oz + (PDH_MOUNT_BC / 2) * math.sin(a), PDH_MOUNT_D / 2, PDH_PLATE_T,
                                     axis="y", color="#5A5A5A", n=16))
-    # 4× M6 thumb-screw tapped holes (Ø74) — dark blind bores in the camera face, revealed when the
-    # ring + screws pull out in the DC
+    # 4× M6 star-knob taps through plate A (dark bores revealed when the ring + knobs pull out in the DC), over
+    # plate B's Ø7 clearance holes for the stud tail
     for i in range(PDH_TS_N):
         a = math.radians(45 + i * 360.0 / PDH_TS_N)
-        out.append(draw.ruby_cylinder(f"M6 tapped hole {i+1}", (PDH_TS_PCD / 2) * math.cos(a), 8.0,
-                                    (PDH_TS_PCD / 2) * math.sin(a), PDH_TS_D / 2 + 0.3, 9.9, axis="y",
-                                    color="#1E1E1E", n=16))
+        tx, tz = ox + (PDH_TS_PCD / 2) * math.cos(a), oz + (PDH_TS_PCD / 2) * math.sin(a)
+        out.append(draw.ruby_cylinder(f"M6 tapped hole {i+1}", tx, oy + SEAT_Y + 0.1, tz, PDH_TS_D / 2 + 0.3,
+                                    PDH_PLATE_A_T - 0.2, axis="y", color="#1E1E1E", n=16))
+        out.append(draw.ruby_cylinder(f"Stud clearance hole {i+1}", tx, oy + PLATE_Y0 + 0.1, tz, PDH_TS_B_CLR / 2,
+                                    PDH_PLATE_B_T - 0.2, axis="y", color="#1E1E1E", n=16))
     return '\n'.join(out)
 
 
-def oring():
-    """Plate → adapter O-ring (170 ID × 2.5, black NBR) in the Ø171-centerline face groove on the
-    plate's scene/adapter face — uncompressed here (no adapter in this model), so it stands
-    PDH_SEAL_CS − PDH_SEAL_GROOVE_DEP proud of the face."""
-    return ruby_annulus("Plate O-ring (170 × 2.5 NBR)", 0, PLATE_Y0 - (PDH_SEAL_CS - PDH_SEAL_GROOVE_DEP), 0,
-                        PDH_SEAL_D / 2 + PDH_SEAL_CS / 2, PDH_SEAL_D / 2 - PDH_SEAL_CS / 2,
-                        PDH_SEAL_CS, axis="y", color="#141414", n=96)
+def gasket(o=(0, 0, 0), t=PDH_GASKET_T):
+    """Full-face neoprene gasket (3/32in) on plate B's adapter face — seals the holder to the wall-frame adapter
+    (light + weather), Ø7in × Ø125 with the 4 mount holes."""
+    return ruby_annulus("Adapter gasket (3/32in neoprene)", o[0], o[1] + PLATE_Y0 - t, o[2], PDH_PLATE_OD / 2,
+                        PDH_GASKET_ID / 2, t, axis="y", color="#141414", n=96)
 
 
-def washer():
-    """Neoprene light-seal washer — Ø82/Ø72 × 1.5, in the disc-seat counterbore floor."""
-    return ruby_annulus("Neoprene light-seal washer", 0, SEAT_Y, 0, PDH_WASHER_OD / 2, PDH_WASHER_ID / 2,
+def washer(o=(0, 0, 0)):
+    """Neoprene light-seal washer — Ø82/Ø72 × 1/16in, on the carrier-seat floor (plate B's face)."""
+    return ruby_annulus("Neoprene light-seal washer", o[0], o[1] + SEAT_Y, o[2], PDH_WASHER_OD / 2, PDH_WASHER_ID / 2,
                         PDH_WASHER_T, axis="y", color=C_WASHER, n=48)
 
 
-def disc():
-    """Interchangeable disc — Ø50 (SS-302 pinhole shim, or a lens cell), seated on the washer with
+def disc(o=(0, 0, 0)):
+    """Interchangeable Ø80 carrier (SS-302 pinhole shim, or a lens board), seated on the washer with
     small clearances so no faces coincide (no orbit z-fighting); the pinhole marker sits fully INSIDE
     the disc rather than proud."""
     return '\n'.join([
-        draw.ruby_cylinder("ICP-02 Disc (pinhole / lens)", 0, DISC_Y0, 0, PDH_DISC_OD / 2, DISC_T, axis="y", color=C_DISC, n=48),
-        draw.ruby_cylinder(f"Pinhole aperture (Ø{PDH_PINHOLE_D})", 0, DISC_Y0 + 0.2, 0, 1.3, DISC_T - 0.4, axis="y", color=C_PIN, n=20),
+        draw.ruby_cylinder("ICP-02 Disc (pinhole / lens)", o[0], o[1] + DISC_Y0, o[2], PDH_DISC_OD / 2, DISC_T, axis="y", color=C_DISC, n=48),
+        draw.ruby_cylinder(f"Pinhole aperture (Ø{PDH_PINHOLE_D})", o[0], o[1] + DISC_Y0 + 0.2, o[2], 1.3, DISC_T - 0.4, axis="y", color=C_PIN, n=20),
     ])
 
 
-def ring():
-    """ICP-03 circular retaining ring — Ø90 OD × 5, bore Ø44 at the disc face tapering open to Ø64 at
-    the interior (the diverging light cone's exit funnel — the interior taper). Lifted 0.15 off the
-    plate face so no annular faces coincide."""
-    return ruby_taper_ring("ICP-03 Retaining ring", RING_Y0, RING_Y1, PDH_RING_OD / 2,
-                           PDH_RING_ID / 2, RING_BORE_R1, C_RING, n=64)
+def ring(o=(0, 0, 0)):
+    """ICP-03 circular retaining ring — Ø120 × Ø70 × 1/4in, waterjet (straight bore); clamps the carrier rim,
+    lifted 0.1 off the carrier so no annular faces coincide."""
+    return ruby_annulus("ICP-03 Retaining ring", o[0], o[1] + RING_Y0, o[2], PDH_RING_OD / 2, PDH_RING_ID / 2, PDH_RING_T,
+                        axis="y", color=C_RING, n=64)
 
 
-def thumb_screws():
-    """4× M6 knurled thumb-screw heads @ Ø74, seated on the retaining ring — they ride OUT with the
+def star_knobs(o=(0, 0, 0)):
+    """4× M6 star knobs (hub + 7-lobe head) seated on the retaining ring — they ride OUT with the
     ring in the DC (0.1 gap above the ring top so no coincident faces), revealing the plate's tapped
     holes."""
     out = []
     for i in range(PDH_TS_N):
         a = math.radians(45 + i * 360.0 / PDH_TS_N)
-        tx, tz = (PDH_TS_PCD / 2) * math.cos(a), (PDH_TS_PCD / 2) * math.sin(a)
-        out.append(draw.ruby_cylinder(f"Knurled knob {i+1}", tx, RING_Y1 + 0.1, tz, 6, 6,
+        tx, tz = o[0] + (PDH_TS_PCD / 2) * math.cos(a), o[2] + (PDH_TS_PCD / 2) * math.sin(a)
+        out.append(draw.ruby_cylinder(f"Star knob hub {i+1}", tx, o[1] + RING_Y1 + 0.1, tz, PDH_TS_HUB_D / 2, PDH_TS_HUB_H,
                                     axis="y", color=C_TS, n=20))
+        lobes = [(tx + r * math.cos(b), tz + r * math.sin(b)) for n in range(14)          # 7-lobe star outline
+                 for r, b in ((PDH_TS_KNOB_D / 2 - (5 if n % 2 else 0), math.radians(n * 360 / 14)),)]
+        out.append(draw.ruby_prism(f"Star knob {i+1}", lobes, o[1] + RING_Y1 + 0.1 + PDH_TS_HUB_H, PDH_TS_KNOB_H - PDH_TS_HUB_H,
+                                   axis="y", color=C_TS))
     return '\n'.join(out)
+
+
+def holder(o=(0, 0, 0), gasket_t=PDH_GASKET_T):
+    """The whole holder, static (no DC), with plate B's scene face at `o` — the aggregation entry: overview +
+    construction place it on the wall-frame adapter (gasket_t = the installed, clamped gasket)."""
+    return '\n'.join([plate(o), gasket(o, gasket_t), washer(o), disc(o), ring(o), star_knobs(o)])
 
 
 def retainer_dc():
     """Click DC — the ICP-03 retaining ring pulls OUT (+Y, camera side) to reveal the interchangeable
     pinhole disc, and click again to re-seat. Parent 'Retainer pull' carries the lone onclick; the
     child 'Retainer slider' (the ring) slides on its _y_formula (driver relayed one level up — DC
-    ancestor-refs resolve a single level). The thumb screws, plate, washer and disc stay put."""
+    ancestor-refs resolve a single level). The star knobs, plate, washer and disc stay put."""
     return f'''
   # ═══ Retainer DC — CLICK the ring to pull it out (+Y) and reveal the pinhole disc ═══
   rs_def = model.definitions.add("Retainer slider")
   ents = rs_def.entities
 {ring()}
-{thumb_screws()}
+{star_knobs()}
   rp_def = model.definitions.add("Retainer pull")
   rs_inst = rp_def.entities.add_instance(rs_def, Geom::Transformation.new)
   rs_inst.name = "Retainer slider"
@@ -208,7 +191,7 @@ def retainer_dc():
   rs_inst.set_attribute(da, "_drive_formula", "RetainerPull!pull")
   rs_inst.set_attribute(da, "_y_formula", "drive * {PULL_MM}")
   # click hint (Layer0 — visible in every scene)
-  rhint = entities.add_text("CLICK the ring — pulls out to reveal the Ø50 pinhole disc, click again to re-seat", Geom::Point3d.new({mm(PDH_RING_OD / 2)}, {mm(PLATE_Y1 + PDH_RING_T)}, 0), Geom::Vector3d.new({mm(75)}, {mm(45)}, {mm(-30)}))
+  rhint = entities.add_text("CLICK the ring — pulls out to reveal the Ø{PDH_DISC_OD} pinhole carrier, click again to re-seat", Geom::Point3d.new({mm(PDH_RING_OD / 2)}, {mm(PLATE_Y1 + PDH_RING_T)}, 0), Geom::Vector3d.new({mm(75)}, {mm(45)}, {mm(-30)}))
   rhint.layer = model.layers[0]
 '''
 
@@ -219,11 +202,11 @@ def labels_ruby():
         v = f'[{draw.leader_vec(*vec)}]'
         return f'  t = entities.add_text("{text}", {p}, {v}); t.layer = model.layers["Labels"]'
     rows = [
-        ("ICP-01 FRONT PLATE (Ø180)", (PDH_PLATE_OD / 2 - 15, PLATE_Y0, 0), (55, -20, 40)),
-        ("ICP-03 RETAINING RING\n+ 4 thumb screws", (PDH_RING_OD / 2, PLATE_Y1 + PDH_RING_T, 0), (60, 30, 40)),
+        ("ICP-01 FRONT PLATE — Ø7in waterjet\nB 3/8in aperture + A 1/4in seat", (PDH_PLATE_OD / 2 - 15, PLATE_Y0, 0), (55, -20, 40)),
+        ("ICP-03 RETAINING RING\n+ 4 star knobs", (PDH_RING_OD / 2, PLATE_Y1 + PDH_RING_T, 0), (60, 30, 40)),
         ("ICP-02 DISC — pinhole / lens\n(quick-change)", (0, DISC_Y0 + DISC_T, PDH_RING_ID / 2 - 4), (0, 45, 70)),   # disc front face, seen through the ring
         ("Ø72 LIGHT APERTURE", (0, PLATE_Y0, -PDH_APERTURE / 2), (-70, -20, -50)),
-        ("O-RING 170 × 2.5 NBR\n(seals the plate to the wall adapter)", (0, PLATE_Y0, -PDH_SEAL_D / 2), (-60, -30, -60)),
+        ("3/32in NEOPRENE GASKET\n(seals the plate to the wall adapter)", (0, PLATE_Y0 - PDH_GASKET_T, -(PDH_GASKET_ID / 2 + PDH_PLATE_OD / 2) / 2), (-60, -30, -60)),
     ]
     return '\n'.join(lab(*r) for r in rows)
 
@@ -231,16 +214,16 @@ def labels_ruby():
 def generate_ruby():
     body = '\n'.join([
         draw.component("ICP-01 Front plate", "Plate", plate()),
-        draw.component("Plate O-ring", "O-ring", oring()),
+        draw.component("Adapter gasket", "Gasket", gasket()),
         draw.component("Neoprene washer", "Washer", washer()),
         draw.component("ICP-02 Disc", "Disc", disc()),
-        retainer_dc(),   # retaining ring + thumb screws — click-to-pull-out DC (reveals the tapped holes)
+        retainer_dc(),   # retaining ring + star knobs — click-to-pull-out DC (reveals the tapped holes)
     ])
     tags_ruby = '\n'.join(f'  model.layers.add("{t}") unless model.layers["{t}"]' for t in TAGS)
     keep = '[' + ', '.join(f'"{t}"' for t in TAGS) + ']'
     scenes = [
-        ("Assembled", ["Plate", "O-ring", "Washer", "Disc", "Ring", "Thumb screws"]),
-        ("Labeled", ["Plate", "O-ring", "Washer", "Disc", "Ring", "Thumb screws", "Labels"]),
+        ("Assembled", ["Plate", "Gasket", "Washer", "Disc", "Ring", "Star knobs"]),
+        ("Labeled", ["Plate", "Gasket", "Washer", "Disc", "Ring", "Star knobs", "Labels"]),
     ]
     def slit(s):
         name, tags = s
@@ -251,7 +234,7 @@ def generate_ruby():
         "TBS-001 Pinhole Disc Holder",
         "The pinhole-wall front board of The Big Shoebox Project — a compact quick-change disc holder: "
         "an interchangeable pinhole disc (or lens cell) clamped against a light-seal washer by a "
-        "circular retaining ring with four thumb screws.",
+        "circular retaining ring with four star knobs.",
         draw.model_uid("pinhole-disc-holder"), "tbs sketchup pinhole", force_name=True)
 
     return f'''# SPDX-License-Identifier: AGPL-3.0-only

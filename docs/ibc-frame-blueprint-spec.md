@@ -4,6 +4,8 @@
 
 # IBC Stacking Frame — Definitive Blueprint Spec
 
+> **Historical record (2026-12-19).** The geometry and counts below are the August 2026 plan and have since moved on — e.g. 2× M12×70 per wall hanger on a 60×205 plate (not 4× on 100×135), FA2 = 2 per foot (8, not 16), the bar line at X4673, flat-plate (not folded) hangers. The sources of record are the 3D model (`generate_corridor_water_panel.py` `frame`/`tote_restraint`), the cut list (`ibc_frame_cutlist.py`), the frame drawings and `ibc-stacking-report.md` §3.5; open items live in `TODO.md`.
+
 **Status:** **Phases A–E COMPLETE (2026-08-15)** — restraint validated + redesigned (A), fastener + weld
 schedule (B), datum/tolerance scheme (C), fab-detail sheets (D), cascade (E). **Scope extended to the whole
 IBC-corridor metal construction** (corridor-panel brackets / pipe-run L-brackets / ribbon cross-beams /
@@ -16,16 +18,16 @@ walkway-arm connection, folded into §3.4–3.6 + the cut list).
 - **NEW — Plate Fabrication Schedule (2 sheets)**: every plate 1:1 with hole Ø/positions/PCD (foot, hanger
   backing, hanger pocket as back-plate + seat faces, cleat, rear-panel tab, pipe-run L).
 - **Design refinements:** wall-hanger back-plate + seat standardized to 60 mm (reuse the backing stock);
-  **BC-W → 1 centered bolt** (redundancy not strength); **rear-panel + pipe-run brackets W6/W7 → #14 TEK
-  self-drillers (RP2/SP2)** — bolt-on to a painted frame, no hot work; `IBC_WBKT_* → FP_CORNER_SEAT_*` rename.
+  **BC-W → 1 centered bolt** (redundancy not strength); **pipe-run brackets W6 → 1/4in flat-head (CSK)
+  thread-cutting screws (SP2)** — bolt-on to a painted frame, no hot work; `IBC_WBKT_* → FP_CORNER_SEAT_*` rename.
 
 **Remaining / next:** (1) **3D-model reconciliation** — DONE 2026-08-16: pocket → 60/60 + centered BC-W bolt +
 the left-cantilever foot-X0 missed-cascade fix; all 6 affected models re-sent/saved/uploaded, drift-free.
 (2) **Assembly / weld-sequence** notes — DONE 2026-08-16 (report §3.7: 4-phase shop-weld → bolt-on → install →
 load, with balanced-weld distortion control). (3) **Rendered load-case sheet** — DONE 2026-08-16
 (`ibc-frame-load-case.png` via `ibc_frame_load.py --png`: load-path elevation + EN 12195-1 method + the full
-demand/capacity/SF matrix; embedded in report §3.4). (4) **Coating / surface-finish spec** — deferred to the
-fab/quoting stage. **The IBC-frame blueprint is otherwise complete — ready to publish.**
+demand/capacity/SF matrix; embedded in report §3.4). (4) **Coating / surface-finish spec** — DECIDED 2026-12-21:
+one powder-coat batch with the walkway steel and the film saddles; paint fallback if it does not fit the oven (report §3.8). **The IBC-frame blueprint is otherwise complete — ready to publish.**
 
 ## Phase A outcome (R5 — approved 2026-08-14)
 
@@ -60,15 +62,15 @@ load case). Follows [`fp-corner-blueprint-spec.md`](fp-corner-blueprint-spec.md)
 
 | Element | Spec |
 |---|---|
-| Frame | 2×2×0.120in (50.8×50.8×3.05) **A500 Gr.B RHS** — deep 4-leg box, front pair X4654 + back pair X5104, butt-jointed top + bottom rings; **restraint-only** (no vertical service load) |
-| Floor feet | 4 × **150×101×12** steel plate (upright flush with the tote-side edge, 50 mm corridor-side tab), **2× M12** each through the tab into a shared corridor-only floor-anchor **sub-plate** (self-tapped to the cross-members; §3.4a); front feet shift +X clear of the tray |
-| Front retaining bars | **8 × 50×20×3 RHS — 2 per tote face** (R5), wall→upright per column, span ~1,046 mm |
-| Anti-slip matting | 4 × certified anti-slip mat (**μ ≥ 0.6**) under the tote interfaces |
-| Front-bar → upright L-cleats | **M12×65** 18-8 SS (92800A481), **1 horizontal bolt per cleat** through the L's vertical leg + the bar's 50 mm web — corridor end (BC-C) + wall end (BC-W), 8 + 8 = 16 |
-| Wall joist hangers | 8 × Simpson-style **4 mm folded U-pocket** (one per bar), each **through-bolted 2× M12×70 Gr.8.8** (91280A732) to an exterior backing plate (16 wall penetrations) |
-| Exterior backing plates | 8 × **60×205×8** steel, OUTSIDE the corrugated side wall (hex heads out), 2× M12 holes each — spreads tote thrust so bolts can't pull through the thin wall |
-| Weld-on lashing rings | 8 × 1½" weld-on (3028T31), 6,600 lb ring WLL; on the front bars (4/tier × 2 tiers) |
-| Ratchet straps | 4 × 2" (50 mm), 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL |
+| Frame | 2×2×0.120in (50.8×50.8×3.05) **A500 Gr.B RHS** — deep 4-leg box, front pair X4673 + back pair X5123, butt-jointed top + bottom rings; **restraint-only** (no vertical service load) |
+| Floor feet | 4 × **6 × 4 × ½in** (152 × 102 × 12.7mm) steel plate, cut from 1/2 × 4in flat bar (upright flush with the tote-side edge, corridor-side tab with the bolt row 25 mm in from its edge), **2× M12** each through the tab into a shared corridor-only floor-anchor **sub-plate** (self-tapped to the cross-members; §3.4a); front feet shift +X clear of the tray |
+| Front retaining bars | **8 × 2 × ¾ × 0.120in RHS (50.8 × 19.1 × 3.05) — 2 per tote face** (R5), wall→upright per column, span ~1,046 mm |
+| Friction pads | 24 × ¼in SBR pads, 3 × 12in (McMaster 8634K14), 3 under each long pallet runner at the 4 tote interfaces — unrated, credited at 50% of the weight on them ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)) |
+| Front-bar → upright L-cleats | 5/16in L-cleat whose front plate laps the bar's front face, **2 × #12-14 × ¾in self-drilling screws per cleat** (ibcf-bc-screws) into the bar's front wall — corridor end (BC-C, front plate welded across the upright, W3 2 × 50.8 mm) + wall end (BC-W, welded to the hanger inside plate, W5), 8 + 8 = 16 cleats, 32 screws |
+| Wall joist hangers | 8 × welded hanger (one per bar): an **L-cleat** welded to an inside wall plate (W5) — the bar sits on the L's leg and its front plate is screwed to the bar (BC-W) — the inside plate **through-bolted 2× M12×75 Gr.8.8** (91280A734) to a 60 × 205mm × 5/16in exterior backing plate (16 wall penetrations) |
+| Exterior backing plates | 8 × **60 × 205mm × 5/16in** steel, OUTSIDE the corrugated side wall (hex heads out), 2× M12 holes each — spreads tote thrust so bolts can't pull through the thin wall |
+| Weld-on lashing rings | 4 × weld-on D-ring (3028T31, 2,000 lb weight capacity) on the top tier's lower front bars + 4 on the end wall (through-bolted plates) |
+| Ratchet straps | 4 × 2" (50 mm), 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL |
 | Joints | fillet weld throughout (sizes to be scheduled — Phase B) |
 
 ## Load basis — EN 12195-1:2010
@@ -111,7 +113,7 @@ text), authoritative voice, each capacity/coefficient cited.
 ## Phase B — Fastener + weld schedule — DONE 2026-08-14
 
 - [x] **Fastener schedule FA–WH** (report §3.4a/§3.5): FA1 floor-anchor sub-plate → cross-members, winged #14×3¼″ 410 SS self-driller (container-dependent count, driven from above) + FA2 foot-plate → sub-plate tapped boss, M12×30 ×16 (4/foot, snug + thread-locker); BC-C/BC-W bar→upright L-cleat → M12×65 18-8 SS ×16 (8 corridor-end BC-C + 8 wall-end BC-W, 1 horizontal bolt per cleat through the L leg + the bar's 50 mm web, ~50 N·m + anti-seize, nyloc); WH wall-hanger through-bolt → M12×70 Gr.8.8 ×16 (~90 N·m, plain nut + split-lock). Torques cited (Fastenal/Bossard/ITW-Buildex).
-- [x] **Weld schedule W1–W5** (report §3.5, sized in `ibc_frame_load.py`): W4 lashing-ring→bar 6 mm fillet (SF 9.1 vs strap WLL) + W3 cleat→upright 4 mm (SF 37) are load-checked; W1 upright↔ring 5 mm, W2 foot↔upright 6 mm, W5 hanger-seat↔pocket 4 mm are AWS D1.1 minimum practical fillets (frame load << capacity). Hangers are folded (not welded); backing plates loose (bolted).
+- [x] **Weld schedule W1–W5** (report §3.5, sized in `ibc_frame_load.py`): W4 lashing-ring→bar + W3 cleat→upright are load-checked; W1 upright↔ring, W2 foot↔upright (3mm, the wall thickness), W5 hanger-seat↔pocket 4 mm are AWS D1.1 minimum practical fillets (frame load << capacity). Hangers are folded (not welded); backing plates loose (bolted).
 - [x] Added as tables in `ibc-stacking-report.md` §3.5. (A dedicated fastening/weld detail SHEET is deferred to Phase D.)
 
 ## Phase C — Datum + tolerance scheme — DONE 2026-08-14

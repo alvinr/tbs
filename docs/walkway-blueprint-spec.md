@@ -44,16 +44,16 @@ model *before* dimensioning, because you cannot blueprint geometry that is about
 |---|---|
 | Deck | 300 mm wide (`WALKWAY_W`), 140 mm high (`WALKWAY_H`) = Z115 arm/bracket top + 25 mm grate (`WALKWAY_GRATE_T`) |
 | Grating | 1" (25 mm) molded GRP, vinyl-ester grit — McNichols MS-S-100; 4 removable sections |
-| Near/far wall gusset bracket — standard | 8 mm plate (`WALKWAY_BRACKET_T`) vert leg 180 mm (`WALKWAY_BRACKET_H`) + gusset (70 mm reach) + a **2×1×0.120in tube arm** (`WALKWAY_BRACKET_ARM_*`, 300 mm, IBC/OSHA SF 2.10); **3× M12** through-bolt (2+1, ±27) at 457 mm rib centers (`WALKWAY_BRACKET_SPACING`); 100×180×6 exterior reinforcing plate (= the mounting-plate footprint) |
-| Near wall gusset bracket — widened | 10 mm plate (`WALKWAY_WIDE_BRACKET_T`) vert leg 200 mm (`WALKWAY_WIDE_BRACKET_H`) + gusset + a **3×1×0.120in tube arm** (500 mm, `WALKWAY_NEAR_WIDE_W`, SF 1.83 defl-governed); **4× M12** (2+2, ±32); 120×200×6 reinforcing plate; ×5 over X1055–3083 |
+| Near/far wall gusset bracket — standard | 5/16in plate (`WALKWAY_BRACKET_T`) vert leg 180 mm (`WALKWAY_BRACKET_H`) + gusset (70 mm reach) + a **2×1×0.120in tube arm** (`WALKWAY_BRACKET_ARM_*`, 310 mm `WALKWAY_ARM_REACH`, IBC/OSHA SF 2.03); **3× M12** through-bolt (2+1, ±27) at 457 mm rib centers (`WALKWAY_BRACKET_SPACING`); 100×180×6 exterior reinforcing plate (= the mounting-plate footprint) |
+| Near wall gusset bracket — widened | 10 mm plate (`WALKWAY_WIDE_BRACKET_T`) vert leg 200 mm (`WALKWAY_WIDE_BRACKET_H`) + gusset + a **3×1×0.120in tube arm** (510 mm, `WALKWAY_ARM_REACH_WIDE`, SF 1.80 defl-governed); **4× M12** (2+2, ±32); 120×200×6 reinforcing plate; ×5 over X1055–3083 |
 | Width-transition bearing plate | 40×500×5 flat bar, welded to arm top at each 300↔500 transition (×2) |
 | Right cantilever rectangle | 2×1×0.120in (50.8×25.4) A500 RHS closed frame: 2 long beams (`RWK_BEARER_W`, span `C_WID` 2362) + 2 end beams (~143, the 245 mm F1-shortened deck `WALKWAY_RIGHT_W`), soffit Z89.6 (`LEFT_WK_CANT_ARM_Z0`/`RWK_ARM_BOT`) clears the 1½ spray beam by 11.6 mm |
-| Cranked inner beam | inner long beam jogged outboard 100 mm (`RWK_CRANK_DX`) over the muslin notch Yd1912–2062 with 100 mm ramps (`RWK_CRANK_*`) — one continuous uncut member |
+| Cranked inner beam | inner long beam jogged outboard 100 mm (`RWK_CRANK_DX`) over the muslin notch Yd1902–2052 with 45° ramps — five 2×1 pieces, 22.5° miters (`RWK_CRANK_MITER_DEG`), CJP butt-welded at the 4 bends (WW10); inboard corners on the notch ends — Sheet 3 Detail G |
 | Center cantilever arms (×2) — **IBC-frame owned** | **solid** 2×1in bar, half-lapped over both long beams (`RWK_HL_TIP` 95.0 / `RWK_HL_POST` 105.6 rebalanced splits); cantilever off the IBC front uprights (`RWK_X_UP` 4654). Detailed/validated/costed in the **IBC-frame blueprint** (CJ); listed here only for the rectangle interface (the mid-span pickup) |
 | Combined corner plate (right ×2) | 10 mm plate, 150 mm wide — carries the walkway right beam (70 mm seat) AND the film bottom/top rail (150 mm seat); 4× M12 permanent, interior+exterior sandwich (`fp_combined_corner_plate`) |
 | Wall cleat (left corners of right walkway ×2) | 8 mm back-plate + exterior plate + shelf; M12 through-bolt |
 | Floor-leg cantilever bracket (left walkway ×5) | 2×2×0.120in SHS post (~115 mm, `LEFT_WK_CANT_POST`) + arm (`LEFT_WK_CANT_ARM_*`): **2×1×0.120in** for the 2 std legs (reach X580, SF 2.06) / **4×1×0.120in** for the 3 drum-exit punch-out legs (reach X880, IBC/OSHA SF 1.99) + 165×60×8 foot plate (F3 outrigger, `LEFT_WK_CANT_FOOT`); **4× M12** each into a continuous floor-anchor **sub-plate** (self-tapped to the sill + cross-members; §5.1a) (`LEFT_WK_CANT_FOOT_BOLT_N`) |
-| Grate retention | 316 SS hold-down clips (near/far/right, 610 mm/24" centers + corners, `WALKWAY_GRATE_CLIP_PITCH`); gravity lift-out (left) |
+| Grate retention | 316 SS Type M saddle clips (near/far/right, one at each piece corner, `WALKWAY_GRATE_CLIP_N` = 36), each a zinc 8.8 M6×40 into an M6 rivet nut in the support tube top wall (tapped M6 at solid bars / bearing plates); gravity lift-out (left) |
 | Grate cut features | spray-bar slits (30 mm, near+far), left drum-exit punch-out (600 mm, Yd800–1560), near bump-out (500 mm, X1055–3083), muslin notches (100×150, left+right) |
 
 ## Load basis — IBC 2021 / ASCE 7 / OSHA 1910.22
@@ -130,7 +130,7 @@ design force → capacity → SF, authoritative voice, every capacity/coefficien
 
 - [x] **Grate span** — MS-S-100 molded FRP between bearers under 2.87 kPa uniform + 1.33 kN
   concentrated; deflection + bearing.
-- [x] **Standard wall gusset bracket** — 8 mm plate arm (300 mm cantilever) bending/deflection at the
+- [x] **Standard wall gusset bracket** — 5/16in plate arm (300 mm cantilever) bending/deflection at the
   arm tip; gusset.
 - [x] **Widened wall gusset bracket** — 10 mm plate, 500 mm cantilever (governing wall bracket).
 - [x] **Wall bolt group** — 3× (std) / 4× (widened) M12 in shear + **reinforcing-plate bearing /
@@ -151,12 +151,12 @@ they can't drift.
 ## Phase B — Fastener + weld schedule
 
 - [x] **Fastener schedule WF1…WFn** (size/grade/torque/washer/locker, cited): std bracket wall bolt
-  (M12×70 91280A732); widened bracket wall bolt (M12×70); right cleat / combined-corner bolt (M12×70
-  91280A732); floor-anchor sub-plate → sill/cross-members (winged #14×3¼ 410 SS, WF4a) + floor-leg foot → sub-plate boss (M12×30, WF4b); grating clips. (The center-arm end-plate
-  bolt M12×100 + the half-lap hold-down screws that fix the two arms belong to the **IBC-frame** CJ
+  (M12×75 91280A734); widened bracket wall bolt (M12×75); right cleat / combined-corner bolt (M12×75
+  91280A734); floor-anchor sub-plate → sill/cross-members (#14×3½ zinc self-driller, WF4a) + floor-leg foot → sub-plate boss (M12×30, WF4b); grating clips. (The center-arm end-plate
+  bolt M12×90 + the half-lap hold-down screws that fix the two arms belong to the **IBC-frame** CJ
   schedule — cross-ref, not scheduled here.)
 - [x] **Weld schedule W1…Wn** (leg/symbol/extent): bracket gusset↔leg↔arm fillets; reinforcing-plate;
-  rectangle long↔end beam corners; cranked-beam ramps; floor-leg post↔foot + post↔arm; wall-cleat welds;
+  rectangle long↔end beam corners; cranked-beam miter butts (WW10); floor-leg post↔foot + post↔arm; wall-cleat welds;
   combined-corner-plate seats. Load-check the governing throats in `walkway_load.py`; the rest are AWS
   D1.1 minimum practical fillets (note which). (The half-lap seat + arm-end-plate welds are the
   **IBC-frame** CJ/W schedule — cross-ref, not scheduled here.)
@@ -200,6 +200,6 @@ they can't drift.
 
 1. **F1 shortening target** — the exact new right-walkway right edge (derive from the film-plane
    bottom-rail bracket X; confirm IBC reach-in access survives). Settle in Phase 0.
-2. **Coating / surface-finish spec** — deferred to the fab/quoting stage (as with the IBC frame).
+2. **Coating / surface-finish spec** — DECIDED 2026-12-21: one powder-coat batch (flat black) with the IBC frame and the film saddles; exterior plates + floor sub-plates painted (walkway-report §10).
 3. **Rendered load-case sheet** — build `walkway-load-case.png` in Phase D if wanted (optional, like
    `ibc-frame-load-case.png`); Phase A lands as the §9 table regardless.

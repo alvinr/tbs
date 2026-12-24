@@ -107,24 +107,29 @@ DIAG_IMAGE_FILES = [
     "water-system-sheet2.png",
     "water-system-sheet3.png",
     "water-system-sheet4.png",
-    "film-plane-sheet1.png",
-    "film-plane-sheet2.png",
-    "film-plane-sheet3.png",
-    "film-plane-sheet4.png",
-    "film-plane-sheet5.png",
-    "film-plane-sheet6.png",
+    "film-plane-e1.png",
+    "film-plane-e3.png",
+    "film-plane-e5.png",
+    "film-plane-e7.png",
+    "film-plane-e4.png",
+    "film-plane-e9.png",
     "film-plane-muslin-magnet-layout.png",
-    "film-plane-sheet7.png",
-    "film-plane-sheet9.png",
-    "film-plane-sheet10.png",
-    "film-plane-sheet11.png",
-    "film-plane-sheet12.png",
-    "film-plane-sheet13.png",
-    "film-plane-sheet14.png",
-    "film-plane-sheet15.png",
-    "film-plane-sheet16.png",
-    "film-plane-sheet17.png",
-    "film-plane-sheet18.png",
+    "film-plane-e2.png",
+    "film-plane-e6.png",
+    "film-plane-e10.png",
+    "film-plane-e8.png",
+    "film-plane-f1.png",
+    "film-plane-f2.png",
+    "film-plane-f3.png",
+    "film-plane-f4.png",
+    "film-plane-f5.png",
+    "film-plane-f6.png",
+    "film-plane-f7.png",
+    "film-plane-f8.png",
+    "film-plane-f9.png",
+    "film-plane-f10.png",
+    "film-plane-f11.png",
+    "film-plane-f12.png",
     "film-joint-options.png",
     "film-joint-study-gimbal.png",
     "film-joint-study-ujoint.png",
@@ -134,11 +139,12 @@ DIAG_IMAGE_FILES = [
     "film-plane-distortion-r3.png",
     "film-plane-distortion-r4.png",
     "film-plane-distortion-r5.png",
+    "film-plane-distortion-r6.png",
     "film-plane-distortion-summary.png",
     "pinhole-disc-holder-sheet1.png",
     "pinhole-disc-holder-sheet2.png",
     "pinhole-disc-holder-sheet3.png",
-    "pinhole-disc-holder-sheet4.png",    "electrical-sheet1.png",
+    "pinhole-disc-holder-sheet4.png",    "pinhole-disc-holder-sheet5.png",    "electrical-sheet1.png",
     "electrical-sheet2.png",
     "electrical-sheet3.png",
     "electrical-sheet4.png",
@@ -164,6 +170,7 @@ DIAG_IMAGE_FILES = [
     "lighttrap-sheet10.png",
     "lighttrap-sheet11.png",
     "lighttrap-sheet12.png",
+    "lighttrap-sheet13.png",
     "hingepanel-sheet1.png",
     "hingepanel-sheet2.png",
     "hingepanel-sheet3.png",
@@ -181,6 +188,9 @@ DIAG_IMAGE_FILES = [
     "hingepanel-sheet15.png",
     "hingepanel-sheet16.png",
     "hingepanel-sheet17.png",
+    "hingepanel-sheet18.png",
+    "hingepanel-sheet19.png",
+    "hingepanel-sheet20.png",
     "container-floorplan.png",
     "assembly-overview.png",
     "assembly-overview-fp.png",
@@ -198,7 +208,7 @@ DIAG_IMAGE_FILES = [
     "walkway-sheet7.png",
     "walkway-sheet8.png",
     "walkway-sheet9.png",
-    "walkway-sheet10.png",
+    "walkway-sheet10.png", "walkway-sheet11.png",
     "ibc-stacking-sheet1.png",
     "ibc-stacking-sheet2.png",
     "ibc-stacking-sheet3.png",
@@ -211,9 +221,13 @@ DIAG_IMAGE_FILES = [
     "ibc-frame-sheet4.png",
     "ibc-frame-sheet5.png",
     "ibc-frame-sheet6.png",
+    "ibc-frame-sheet7.png",
+    "ibc-frame-sheet8.png",
+    "ibc-frame-sheet9.png",
     "ibc-frame-load-case.png",
     "ibc-plate-schedule-sheet1.png",
     "ibc-plate-schedule-sheet2.png",
+    "ibc-plate-schedule-sheet3.png",
     "mini-tbs-sheet1.png",
     "weight-analysis-sheet1.png",
     "weight-analysis-sheet2.png",
@@ -227,10 +241,12 @@ DIAG_IMAGE_FILES = [
     "shelf-sheet5.png",
     "plywood-cutsheets-sheet1.png",
     "plywood-cutsheets-sheet2.png",
+    "plywood-cutsheets-sheet3.png",
     "pinhole-wall-elevation.png",
     "panel-layout.png",
     "support-detail-sheet1.png",
     "support-detail-sheet2.png",
+    "support-detail-sheet3.png",
     "pinhole-panel.png",
     "panel-spine-view-a.png",
     "panel-spine-view-b.png",
@@ -257,6 +273,9 @@ DIAG_IMAGE_FILES = [
     "spray-bar-sheet9.png",
     "spray-bar-sheet10.png",
     "spray-bar-sheet11.png",
+    "spray-bar-sheet12.png",
+    "spray-bar-sheet13.png",
+    "spray-bar-sheet14.png",
 ]
 
 MKDOCS_YML = """\
@@ -461,7 +480,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Photosensitive Materials](photosensitive-plane-options.md) | All process options, ISO equivalents, spectral response, per-image costs |
 | [Processing System](water-system-report.md) | Off-grid three-circuit water system design and Bill of Materials |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 82 threaded encased magnets at 150mm on a receptive strip, all four edges, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 78 threaded encased magnets at 150mm on a receptive strip, all four edges, parts list |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |
@@ -488,7 +507,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Component Dependency Map](component-dependency-map.md) | System component registry, diagram index, and change propagation guide |
 | [Component Dimension Audit](component-dimension-audit.md) | Purchased-part dimensional reconciliation — real product sizes vs as-drawn, with datasheet links |
 | [Weight Distribution](weight-distribution-report.md) | Container weight analysis — dry, camera ready, materials exhausted — CG positions and ISO compliance |
-| [Chemistry Prep Shelves](chemistry-prep-shelves.md) | Two fold-down shelves on pinhole wall for cyanotype chemistry mixing and materials staging |
+| [Chemistry Prep Shelves](chemistry-prep-shelves.md) | A fold-down shelf on the pinhole wall for cyanotype chemistry mixing and materials staging |
 | [Plywood Cut Sheets](plywood-cut-sheets.md) | Single plywood schedule + nesting layout for every subsystem — one buyer/fabricator cut sheet, grouped by grade and thickness |
 | [Processing Tray & Spray Bar](processing-tray-and-spray-bar.md) | 304 SS processing tray and telescoping spray bar gantry — construction, operation, and parts list |
 | [Hinged Light-Trap Panel](hinged-panel-report.md) | Stepped cargo-door panel with revolving drum light trap, ~56° transport swing about the pivot, and light seal design |

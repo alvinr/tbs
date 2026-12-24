@@ -9,759 +9,166 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🧭 Working now — running list (read this first; update it every time we branch off)
+
+Rule: a side issue found mid-task goes on this list as **parked**, then we return to the **active thread**.
+Close an item here when it lands (commit hash), and move the next queued thread up.
+
+**Active (2026-12-23)**
+
+**Owner sourcing — open**
+- [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.
+- [ ] Alternatives to the McMaster premiums: `panel-epdm-gasket` / `ll-wiper-seal` (8694K97), `dp8010-applicator` (7467A41), `bolt-m12x75` (91280A734), `ll-drum-lock-plunger` (97158A120).
+- [ ] `ibc-outlet-cap` (Snyder GEM 34700795, 4 × $42.76): a substitute with a published OD + height (CPP? — owner checking), or Snyder's drawing (800-625-7659); then model it on the capped outlets (water.skp draws nothing there today).
+- [ ] Compare the remaining Metal Supermarkets lines at Online Metals (~$1.3k: A36 flat bar, plate, 8 / 11 ga sheet, angle, 2 × 1-1/2 and 1-1/2 × 1-1/2 × 0.120in tube) — owner, or ≤5 page loads a day (bot check).
+- [ ] Quote at Metal Supermarkets: `wall-seat-saddle-8mm` (5/16 × 24 × 22in A36), `wall-seat-saddle-10mm` (3/8 × 24 × 7in A36), `ibcf-wall-backing` (5/16 × 2-1/2in × 6 ft), `ibcf-front-rail` (3/4 × 1-1/2in, 1 ft), `ibcf-bar-packer` (1/4 × 2in, 2 ft).
+- [ ] SKUs still blank: `conduit-support-clips` (cushioned zinc loop clamp, 1/2in ID), `cd-weld-stud-m5` / `cd-weld-stud-m4` (M5 × 16, M4 × 12 CD studs; book the stud-welder day), `acc-band-clamp` (#72 worm-drive, 2 used), `inverter-dc-protection` (BOJACK ANL-40 ASIN), `led-connectors` (Super Bright LEDs 8mm strip connector).
+- [ ] File the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
+- [ ] Bulk / galvanized options, only if wanted: galvanized M-clips (Fibergrate / US Plastic) vs the 36 stainless Fibergrate 710200 (2 × 25-pack, $325.98).
+- [ ] At order: re-check Grainger 2EYP1 $12.20 (8 ft, pickup-only; 9 sticks); confirm the Clean Metal Primer quart's model no.; source ½ × 6in A36 3 ft (stay plates), 3/8 × 2½in A36 1 ft (stay eyes), 1.5 × 1.5 × 0.120in mild RHS 76in (handle stile).
+
+**At receipt / fit-up (parts in hand)**
+- [ ] Test-fit one CPP HMVMN20MM027 breather + 3185K117 locknut (thread quoted for BSP and NPS) before cutting the four bottle-top holes; confirm the sealing washer is included.
+- [ ] Fibergrate 710200 clip: measure the crown thickness (`WALKWAY_CLIP_CROWN_T`, est. 3mm — the M6 × 40 reach asserts) and the hole size (no drawing published).
+- [ ] Lifegard R441008 strainer: measure grille Ø / thickness and spigot OD + length, set `LG_R441008` (photo estimate Ø45 × 6mm grille, Ø21.3 × 19mm spigot); re-check the 3mm face gap in the pickup well.
+- [ ] FM25W-KIT bracket (`filter-skid-frame`): measure span / ear height, set `FILTER_BRACKET_W` / `FILTER_EAR_H` / `FILTER_STANDOFF_H` (nominal 200 / 40 / 55).
+- [ ] Pinhole inboard distance with the holder bolted up — the 24.5mm datum assumes the 3/32in gasket clamps ~15% (`PDH_GASKET_SET`); sets `PH_INBOARD`.
+- [ ] Drum-lock plunger 97158A120: confirm the scaled collar Ø23 × 2 / neck Ø16 / knob length.
+- [ ] Drum-end foam ring where it laps the H-mullion inner flanges (local compression ~45%).
+- [ ] Spray beam arch: bench-accept on its two carriage stations, dry, manifold fitted — mid-span rise 1.5 ±1mm to a string line (check_spray_sweep margins assume the +1 limit).
+- [ ] 90031A201 wood-screw finish (zinc?); 5708N17 louvre stud nuts included?
+- [ ] KSM SS6001-2RS guide rollers (`fp-guide-bearing`): confirm 440C.
+- [ ] Shore charger's factory lead gauge (the 7113K459 ring terminals assume 12–10 AWG).
+- [ ] Skate guides: open any 98089A344 shim whose ID won't pass the Ø12 pin (12.2mm drill); check its 18mm OD doesn't rub the 6001 seal (turn to Ø16 if it does).
+- [ ] Eagle SGN-113 web/flange wall: the H-mullion L-clip rivets (97525A425, grip 4.78–6.35mm) assume clip 3.2 + web 3.0mm; over ~3.1mm needs a longer grip. Confirm where the clip leg lands at the mullion end (Detail B).
+- [ ] D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter hole ≤3.55mm from the tip; stay hook-jaw take-up (~1in spare at the 912mm stay); DIG 110B jet head size + pattern at the 24mm orifice height.
+- [ ] Lighting relay + pull switches: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); 3 cord grips 69915K47; the D → F jumper cut from the Syston 5703-50WH 18/4 roll (2 of 4 conductors).
+
+## 📐 When the container arrives: measure and adjust
+
+Everything drawn against an ASSUMED container dimension. Items 1–3 decide whether a container suits: measure them **before paying**. Measure the rest before cutting the part named. Change the constant, run `lint.py --cascade <CONSTANT>`, then regenerate and re-check what it lists.
+
+- [ ] **1. Cargo doorway, clear height × width.** Sets `DOOR_OPENING_H/_W` (2,292 × 2,340 assumed; works down to about 2,250 high). If it differs: re-cut the frame stiles, threshold and header plate (Hinged Panel Sheet 19). Below about 2,250: the panel top and drum must come down, so look for another container.
+- [ ] **2. Door header: how far out its inside face stands, and its wall thickness.** Checks `DOOR_HEADER_X_MAX` (at least 22.25mm outboard of the panel plane) and the 95105A207 rivet-nut grip (3.8–7.9mm wall). If the face is further in: shim or move the header plate. If the wall is thinner: change the rivet nut (95105A199 takes up to 3.8mm). Measure the top side rail's wall at the same visit: if both walls fall in one grip range (≤3.8mm → 95105A199, 3.8–7.9mm → 95105A207), buy that one M10 rivet nut as 2 × 10-packs and retire the other (approved 2026-12-21).
+- [ ] **3. Rear corner posts: inboard edge; door sill: thickness and height.** No fixing goes into the posts, so their wall and section no longer matter. What still does: the post must stop by X0 (`DOOR_POST_X_MAX`), where the fixed boxes start, and leave the 2,340 doorway width (item 1). If it runs further in: notch the near and far boxes round it. The sill takes the 6 threshold screws (`DOOR_SILL_T` 4.5mm assumed; the 90822A536 tip drills 5.3mm at most): pre-drill a thicker one, and shim the threshold if the sill is not level with the floor.
+- [ ] **4. Cargo-door inner face, doors closed.** Not flat (lock rods, keepers, hinges, seals). Checks `DOOR_FRAME_X0` (−40.4). At fit-up, set the fixed frame out from the real face, shim or notch so the seal face is flat and plumb, and keep 10mm to the closed leaves (construction 1.9, HP Sheet 19 note 7).
+- [ ] **5. Top side rails, both walls: section, wall thickness, inner face, underside.** Sets `CONTAINER_TOP_RAIL`, `CONTAINER_TOP_RAIL_T`, `TOP_RAIL_YD0`, `TOP_RAIL_Z0` (60 × 60 × 3mm; inner face 30mm inboard of the wall; underside Z2328; all assumed). Measure at X≈175–335 and X≈4,550–4,700 on each wall, BEFORE:
+  - welding the pivot roof bracket's ear to its cap: re-set the ear and shims (HP Sheet 18 Detail F); rivet nut 95105A199 up to 3.8mm wall, 95105A207 above;
+  - cutting the **film-plane top rail ends**, saddles and far-left flanges (film-plane Sheets E8, F2 Detail K, F9, F10). The joints take an underside down to Z2317 (`FP_TOP_RAIL_Z_MIN`) and an inner face up to 31mm inboard of the wall (`FP_TOP_RAIL_IN_MAX`). Rail higher or further out: no change. Underside lower: cut `FP_JOINT_TOP_H` down with it, but not below 47mm (the rack-back stop's screws). Face further in: the cope can't follow it past the far keeper at FP_Y, so the rack-back stop has to move forward;
+  - cutting the TL / TR **cross-slide stack**: see the hold below;
+  - fixing the **ceiling cable trunk** to the near rail's inner face (Yd30, trunk Z2343–2383, screws at mid-face Z2358; `CEIL_TRUNK_*`) and confirming the filter heads clear its underside (`PWP_FILTER_RAIL_CLR`, 8mm) and the skid ply stops under it (`PWP_PANEL_H`).
+- [ ] **6. Roof sheet: corrugation depth and thickness, and whether it lies on or between the rails.** Sets `CONTAINER_ROOF_CORR_DEPTH`, `CONTAINER_ROOF_SHEET_T` (20mm, 2mm). Checks the pivot roof bracket's ear top and the 50mm over the TR rail brake (`FP_RAIL_CEIL_CLR`).
+- [ ] **7. Side-wall corrugation: rib pitch, depth, trough opening.** Sets `CONTAINER_CORRUGATION_DEPTH` (30mm, the maximum of the 25–30mm range) and `WALL_SLEEVE_L`; pitch 457mm nominal (not in ISO 668 or a US standard). Do this before ordering any wall fastener or plate. If the depth differs: cut every crush sleeve to the measured hollow (walkway WF6, IBC hangers, film-plane saddles and flanges, door-frame wall tabs, M16 stay anchors) and set the shim-washer count on the M12×75s (2 per bolt are in the BOM; the far-left flanges have none, so recheck their grip at 25mm). Find a flat for the two door-frame tabs between X62 and X162 (`DOOR_TAB_BOLT_X_RANGE`); if there is none, lengthen the tabs (`DOOR_TAB_L`). If the pitch differs: re-station the near / far walkway brackets, confirm each sleeve lands on a flat (the M16 sleeve is Ø34.9) and that the 100 / 120mm plates bridge the trough; re-run `walkway_load.py`; the cooler box's 2 wall bars (`EVAP_WALL_BAR_L` 350mm) must stay ≥ one pitch + one inner flat. Cooler box: find the corrugation phase behind X820–1170 and locate the 4 M8 taps over a recess, ≥40mm apart (Ventilation Sheet 5); if the depth differs, re-cut the inlet stub to end 2mm inside the outer crests (`EVAP_STUB_L`).
+- [ ] **8. End-wall corrugation depth and the end-wall corner posts.** Sets `CONTAINER_END_CORRUGATION_DEPTH` (36mm) and `IBC_ENDWALL_SLEEVE_L`. The post must not occupy Yd 0–46, where the end-wall D-ring plates sit; if it does, move the plates inboard.
+- [ ] **9. Interior height, floor to ceiling, and interior width, at both ends.** Sets `C_HGT` (2,388) and `C_WID` (2,362). If the height differs: the pivot post length, film top rails (`FP_RAIL_ZC_TOP`), IBC stack clearance (55mm) and drum headroom all follow. If the width differs: rail cut lengths and the focal length follow.
+- [ ] **10. Floor cross-members, door-end sill, forklift pockets.** Sets the floor-anchor sub-plate sizes, the members they span and the TEK count (walkway §3.4a, IBC §5.1a; IBC 619 × 270 × 8 and walkway ~1,900 × 350 × 8 are representative). Survey the stations, then cut each plate and drill its TEK holes to the real steel (construction 1.8).
+- [ ] **11. CD stud positions: the pinhole wall's inner-flat X phase and the roof flats over the pull switches.** Every wall cable clip and the riser's two upper fixings sit on CD-welded studs on an inner flat (`CONTAINER_CORR_*`, 278mm pitch assumed); mark the flats along X 380–2240 (Fan B drop, AC line, loop, riser) and shift each drop or clip onto one. The two pull-switch boxes (X1150–1250, Yd89–141, `PULL_SW_X/_YD`) need a roof flat under each ear pair: measure the roof corrugation over X1150–1250 and nudge `PULL_SW_X` if a trough falls there. Before the stud-welding day (electrical §6 fixings).
+
+- [ ] **Film-plane top corners vs the top side rail, racked fully back — DECIDED 2026-12-21: measure first (item 5), and do not cut the top cross-slide stacks or the two top carriage plates until then.** At FP_Y the TL and TR X carriages and hangers reach Yd 2348.8 at up to Z2361, 17mm past the assumed rail face (Yd 2332) and 33mm above its underside; the carriage plate's top corner reaches 3mm past it and the far keeper passes about 2mm off its corner. The two top corners would stop about 17mm short of FP_Y. If the measured rail is as assumed, choose: (b) move the rack-back stop forward about 22mm (focal length 2,237.5 → about 2,215mm, −1%); (c) lower the top cross-slide stack about 40mm and notch the two carriage plates, keeping FP_Y.
+
+**EP parts, on arrival (2026-12-21)** — measure before drilling the IP65 back plate or fixing the relays:
+- [ ] **Gratury IP65 box back plate:** does it have one, its thickness, inset from the walls and standoff off the box back. Sets `IP65_PLATE_YD/_T/_INSET` (25 / 2 / 5mm assumed). The (+) busbar's top edge (Z1354.25) reaches the box's outer top (Z1355), so a real inset plate may force both bars, and the cables that land on them, lower.
+- [ ] **Busbar flange thickness and mounting-hole Ø** (2301 + 2303; the drawings scale ~6.4mm and Ø5.6). Sets `BUSBAR_FLANGE_T`. M5×16 fits up to 6.5mm (2 threads past the nyloc); thicker → M5×20, if the plate standoff leaves room behind it.
+- [ ] **Relay socket offset:** how far the 8228K14 socket face stands proud of the 9672K112's tab face (~5mm from the datasheets). Sets `RELAY_PACKER_N` (5 M5 washers under each tab).
+- [ ] **Power-panel valley closures:** cut the 3mm closures to the measured corrugation profile (item 7) at the panel's position (X1250–1590); the phase there sets how many valleys the flange's top and bottom runs bridge, and whether either side flange lands off a crest.
+
+**Other parts drawn into the assumed top side rails (Yd 0–30 / 2332+, above Z2328)** — the ends of the top tote straps on both walls (Yd 25 and Yd 2337 at Z2334, about 5mm in; the triangle-band corners at the cage edge, flagged by `check_interference.py` rail pass).
+
+## 📏 Measure a supplied IBC tote (after purchase)
+
+Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the placeholders and re-check every tote-relative pipe and clearance:
+- [ ] Pallet height (`IBC_PALLET_H`, 150mm worst case), bottle-top height (`IBC_BOTTLE_TOP_Z`), bottle footprint / inset (`IBC_BOTTLE_L/W`), cage tube Ø / grid pitch / top-rail height (`IBC_CAGE_*`).
+- [ ] Top cap position, neck and cap height (`IBC_CAP_*`), and the cap-to-upper-pallet gap on the bottom tier (`IBC_STACK_CAP_CLEAR`, 50mm placeholder) — the breather head stands 39.8mm proud.
+- [ ] Outlet: type, size and thread (spec says 2in NPS male), CL height (`IBC_VALVE_Z` 140mm is the Schütz figure), recess and fitting (`IBC_OUTLET_*`).
+- [ ] IBC sub-dimensions in general: the Graf 874720 sketch gives only L/B/H, Ø150 fill and Ø48 outlet (its details aren't to scale).
+
 ## 🗂️ Priority index (working order — update as items close)
-Groups over the items below; each line names the item's section. P1 done (2026-12-07).
-
-**P2 — 3D model + drawing defects** (in progress)
-- [x] Taller corridor side boards (2026-12-08: far boards match the near pair; near and near-upper stay two pieces) — *Pipe clips on standoff blocks*
-- [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
-- [ ] DC busbars (registered 2026-12-10; 2307 = 2303 + 2715 cover; model + Sheet 5 at the true 155 × 31.75mm, ribbon re-routed — re-send electrical): 150A bars sit under the 200A main fuse; shore-charger leads modeled 2026-12-11 (red up into slot 10, black onto neg-bus screw (0,3)); still pending — confirm the charger's factory lead gauge at install (7113K459 rings assume 12–10 AWG) — *EP / fuse block (2026-12-10)*
-- [x] Inverter DC − return (done 2026-12-10: 8 AWG − return at Yd48 down the battery − lane, in cct_e_feed); route a 40A cable from the inverter to the (−) busbar, clear of the PV + battery risers — *EP / fuse block (2026-12-09)*
-- [x] Tote-top hoses with unsupported spans — accepted as-is 2026-12-11 (stay on span_allowlist.txt) — *Unsupported spans*
-- [x] Re-send the stale models after the EP rework — done 2026-12-11 (all 11 current) — *Model cascade*
-- [x] X1 free span · BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
-
-- [x] Spray-arm joint (igus GFSM-10-AG-ES, built 2026-12-11): M10×1.5 18-8 SS jam nut = McMaster 90710A125 — *Spray bar*
-
 
 **P3 — Parts + sourcing (desk work)**
-- [ ] Phone/quote items, DEFERRED until ordering (2026-12-11): ECMDI 8in gasketed end cap + 351924A price; Lenox Laser pinhole quote (SS-3/8-DISC ~2150/1500/3000µm); SK Grimes lens-board drilling
-- [ ] Spec sheets: Cary breather (no sheet published — request with the order); spec-sheet audit of every part vs the models. 2026-12-09: 116 parts now link their eng-specs sheet; McMaster sheets are filed under the exact variant number, so a part can be on disk under a sibling number — 2026-12-09 peeked each family file and linked the ones whose dimensions match (7767T236, 7767T761, 8992K797, 8497K273, 8576K232, 6775T373, 14835A33, 74405T126). McMaster complete; 7467A36 + 1086N12 have no McMaster drawing (catalog spec recorded); Grainger 795M51, 2EYP1, 398ZW9; US Plastic 22136, 22365, 22210, 30754; Snyder 34700795; FM25W-KIT + the 3 cartridges; SKF 6215-2RS, 51118, igus JFM-9095-100; Blue Sea 5005 (MRBF fuse); Renogy 50in tilt mount; IP65 box B08282SQPT; MC4 bulkhead; HitLights LED strip; NEMA inlet; W5320 outlet
-- [ ] Lighting relay + pull-switch parts on arrival: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); cable sourced 2026-12-11 (Syston 5703-50WH 18/4, 5.0mm OD + 5602-SB-GY-50 18/2) — *Lighting (2026-12-09)*
-- [x] Whole-pack pricing audit — done 2026-12-11: 19 single-system pack-sold parts now cost whole packs (+$110)
-- [~] SKUs (2026-12-11): 31 candidate SKUs recorded from search listings (tools, safety, door hardware, paint, flashing, clips, fasteners) — confirm prices at order; still open: funnel + stirring-rod set (not found), Renogy 10 AWG MC4 extension, 40 ft RNG-EXTCB-40FT-10-US (pair or single, price, and whether it replaces the 11 ft Signature Solar run), interior matte-black latex; over-budget candidates: roller tray ~$19 vs $5, extinguisher $52 vs $40, edge sealer $26 vs $10, foam brushes 24-case $27
-- [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
+- [ ] Phone/quote items, DEFERRED until ordering: Belleville Springs S1892045 × 4 (`fp-tr-brake-springs`, quote requested 2026-12-19); ECMDI 8in gasketed coupling + end cap (351924A family); Lenox Laser pinhole carriers (`pdh-pinhole-discs`, SS-3/8-DISC Ø2.15 / Ø1.5 / Ø3.0); SK Grimes lens-board drilling.
+- [~] SKUs (2026-12-11): 31 candidate SKUs from search listings (tools, safety, door hardware, paint, flashing, clips, fasteners) — confirm on vendor pages at order. Still open: `print-funnel-rod` (not found), `print-consumables-restock`, interior matte-black latex; over-budget candidates: roller tray ~$19 vs $5, extinguisher $52 vs $40, edge sealer $26 vs $10, foam brushes 24-case $27.
+- [ ] Supplier consolidation leftovers: `ground-wire-4awg` AutomationDirect MTW4GYL-1 → Waytek; `walkway-grp-sealant` Fibergrate edge-seal kit → American Grating.
+- [ ] Small adds: camlock dust-cap retaining chain (uncosted) · the offcut shim blocks (40 × 40mm, 18mm ply; cut-to-depth for wider standoffs) on `plywood-cut-sheets.md`.
 
 **P4 — Design explorations (start only on request)**
-- [x] Externally mounted components inside the shipping envelope (X-ports + EP box done 2026-12-08; the rest parked by decision)
-- [x] Solar-panel stowage + tie-downs (2026-12-08: on edge against two rest rails on the filter-skid ply, walkway Sheet 1; ACC-02 raised 50mm)
-  - [x] 50in tilt mount fits the RSP200DC (1262 × 764mm, in the 550W range; rails along the long edges) — check the frame holes vs the bracket slots on the real parts; stowage kit firmed (2026-12-11).
-- [x] parts.py zone tags + BOM zone filter — done 2026-12-11: 6 zones (pinhole-wall · left · right · far-walkway · center · whole-container), a Zones column in the master BOM, a cost-by-zone table, `parts.py --zone <zone>`
-- [~] Cooler inlet (2026-12-08): fabricated two-turn light-trap baffle box on the pinhole wall's inside face (Ventilation Sheet 5, owned by em.cooler_inlet() like the fans) + gasketed push-in coupling on the flex + gasketed push-in end cap. Clears the 56° transport swing (check_swing_sweep.py).
-  - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family) and size the box's seat ring to the coupling as bought.
-  - [ ] Flex duct: F6IFD8X300 (silver jacket) is catalog-rated indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.
+- [~] Cooler inlet (2026-12-08): two-turn light-trap baffle box on the pinhole wall's inside face (Ventilation Sheet 5, em.cooler_inlet()) + gasketed push-in coupling + end cap; clears the 56° swing; wall fixing drawn 2026-12-21.
+  - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family). With the coupling in hand, confirm it seats in the Ø8in stub, and the stub's real OD against the Ø210 wall hole (`EVAP_WALL_HOLE_D`; may need ~216 for the bead) before the hole is cut.
+  - [ ] Flex duct: F6IFD8X300 (silver jacket) is indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.
   - [ ] Commissioning light test: cooler running in sun, duct plugged in, cyanotype strip at the box outlet in the closed container for a session — expect no exposure.
-- [x] Lockable cover over X1/X3/X4 — closed 2026-12-08: the ports sit in a recess box inside the envelope; no cover
+- [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
+- [ ] Optional: louvres (McMaster 5708N17) — re-check the through-flow with the mesh filter's pressure drop (≥10 ACH, ventilation-report §7).
 
-**Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing (decide at construction, 2026-12-07) · tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)
-
-**Housekeeping:** brochure `#section-total` link → unpin fpdf2 · delete `.venv-py39` · remove dead legacy water branches (`_side_entry`, `BROWN_TAP`, …)
+**Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing — they rest on their ply riser blocks held only by the riser clips (the SMC 250 bracket doesn't fit; a stainless two-hole strap over each body if needed; decide at construction) · container measurements (above) · tote measurements (above) · physical validation tests (below) · firm-at-build prices · blueprint leftovers (below)
 
 ---
 
-## 🎞️ Film-plane corner — must support tilt + swing (2026-12-11) — OPEN, redesign
-The 2026-10-21 corner rebuild moved the X (purple) and Z (green) slide bars + the U-joint INBOARD behind the frame;
-the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/models/check_film_plane_motion.py`
-(steps tilt ±40° × swing ±28° about each U-joint, worst + centred take-up) FAILS on main (566 pairs).
-- [ ] Principle (decided): keep the purple and green bars OUTSIDE the frame footprint (as the pre-10-21 version did).
-- [ ] Work through layout alternatives with the real part sizes (Belden 68.3mm U-joint FIXED; 4040N12 base ∥ stub;
-      ¼×1½in 304 bars); depth shortfall → reduce focal length, not engineering.
-- [ ] Chosen (2026-12-12): fix 1 (narrow the film) + fix 2 (raise the film bottom). Sized with the 3D box test
-      (pivot not sliding, 3mm clearance): one axis at a time = −56mm per side, bottom +50mm (frame 4298×2092 →
-      4186×2042); purple 16mm off the film edge, green edge-on outboard, top fits under the ceiling. Full tilt AND swing
-      together: the side is still 56mm, but the bottom needs ~+93mm and the frame side then hits the bottom depth rail.
-      Open: one-axis vs combined; a centring mechanism would reduce the loss.
-- [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
-      (X/Z take-up split indeterminate).
-- [ ] Rebuild 3D + Sheets 3/9/16 + BOM; motion check must PASS.
+## 📑 Parts spec sheets + real dimensions
 
-## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
-The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
-- [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
-- [x] (DONE 2026-11-30 — source, 2D, and electrical/lighttrap/overview/construction re-sent, saved, uploaded) Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade — datasheet now confirmed; awaiting the go to start.
-- [x] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop. (2026-12-04: ~125–165 CFM with 6in louvers; louvers → 8in, 150–180 CFM / 10–12 ACH.)
-- [x] (880f5364: 280mm square, 7 slats, in the shared fan_duct builder; every model re-sent since) 3D louvre grille (electrical/overview models) is drawn 130mm tall, not the 8in (~280mm) grille; resize on the next electrical-model send.
-
-## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
-The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
-- [x] 4× Frame-corner bolt (the whole-plane Tilt/Swing demo copies, e.g. "(293,160)"): edge 4.8mm < 9mm in the Output stub 3/8. The stub is a shaft (a mechanism part), not a gripped plate, so this is likely a sanction (or add "stub" to `_MECH_KEYS`).
-- [x] 2× FP combined beam TEK screw (near/far) at X4553: shank 55mm past the grip. The context here may lack the beam it screws into; check against overview, where it reads clean.
-
-## 🧭 overview.skp — interference-check findings outside the water panel (2026-11-30) — closed
-The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows overview-only findings that the water-only report never covered. None comes from the cascade; each needs a decision before it is fixed:
-- [x] 7 cable butt corners with no bend: PV− pigtail/feed, both PV cords at the array, and the Circuit D / F ceiling spine → drop corners.
-- [x] BV-04 (chem tap isolation) closed-handle sweep hits the deployed Chem Shelf board and its end lip.
-- [x] The E-stop parallel link passes through the EP box shroud (right) and the E-stop trip line (8mm).
-- [x] 11 overview label tips sit off their part (12V DIST BLOCK 737mm off, CHEMISTRY SHELF 110mm, 3-STAGE FILTER SKID 76mm, IBC WATER STORAGE 64mm, …).
-
-## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
-- [x] **Breather 4 psi vs tote collapse/bulge (2026-11-28):** closed 2026-12-04 — breathers changed to 4× Cary 26BX34 (2in NPS low profile, polypropylene, Viton), ordered preset 1.0 psi pressure / 0.5 psi vacuum, inside the ≤2 psi / ≤0.5 psi band from the 2026-11-26 vent research; no spare. Original item: the Cary 26WA46 breathers only exhale at 4.0 psi, so every fill pressurizes the tote toward 4 psi, and a pump draw-down pulls a vacuum until the (unpublished) vacuum setting opens. Research what a 1000L composite IBC (Schütz MX 1000) tolerates in pressure and vacuum — bottle bulge/collapse limits, the UN hydraulic test pressure — and whether the X1 fill pump can push against 4 psi. Pick a lower-setting vent if the margin is thin.
-- [ ] **Spec sheets: Cary 26BX34 breather + 2in NPSL locknut (2026-11-28; vent changed 2026-12-04):** Cary publishes no spec sheet for the 26BX34 (checked 2026-12-04) — request the drawing from Cary when ordering (state the 1.0 psi preset on the order) and the drawing for the locknut (ibc-breather-locknut, firmed 2026-11-30 as McMaster 3185K117), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).
-- [x] **367G78 / UV100FP media temperature 0–70°F (2026-11-29):** Grainger's product page rates the 1in valve (BV-12 to BV-17) for media at 0–70°F; tote and wash water in a hot container can run above that. Accepted as is (2026-11-29); revisit if water temperatures run well above 70°F in service.
-- [x] **Chemistry + toxicology report (2026-11-28):** done — [chemistry-toxicology-report.md](chemistry-toxicology-report.md). Its §9 lists what no source could verify.
-- [x] **Dichromate goes in Part A, not Part B (2026-11-28):** closed 2026-11-29 — the design no longer uses dichromate; the [Alternative Process](alternative-process.md) §3/§7.3 puts it in Part A, per Ware.
-- [x] **Ware's crystal filtration step (2026-11-28):** closed 2026-12-04 — adopted: the mixed sensitizer is chilled in a sealed dark container in an ice chest for ≥2 h and always filtered (Operating Manual §2.4); the container and ice chest are on-site sundries (§0.4.4). Original item: Ware's New Cyanotype cools the mixed solution ≥2 h and filters off ~15 g potassium ferric oxalate per 100 cc (Cyanomicon pp219–222); the project mixes A:B 3:1 with no filtration. Decide whether the recipe and manual adopt it (sensitizer trials).
-- [x] **Chromium(VI) mist from the spray wash (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design. For the Alternative Process it is a stated precondition (objective air data or supplied-air respirators, [alternative-process.md](alternative-process.md) §6.3).
-- [x] **Manual chromium(VI) controls (2026-11-28):** closed 2026-11-29 — the manual carries no chromium steps; every control is in the [Alternative Process](alternative-process.md) §6–§7 procedure.
-- [x] **Hauler waste profile: total cyanide and ammonium (2026-11-28):** closed 2026-12-03 — T5 now requests ammonia as nitrogen alongside total and free cyanide (sensitizer-trials §4.5.2–4.5.3); both results go on the hauler's waste profile (wash-water-classification §3).
-- [x] **KDF-55 below its rated pH (2026-11-28):** closed 2026-12-04 — the Brown low limit is raised to pH 6.5 (`BROWN_PH_LO`), the bottom of KDF-55's rated range; DV-01 sends filtered water below 6.5 to Waste (Operating Manual §4.2, Water System Report §4.2). The cartridge spec sheet is still to be requested from the seller. Original item: the tote target pH 6–7.5 dips under KDF-55's 6.5–8.5 range, and no data covers its copper/zinc release there or its behavior with iron cyanides. Decide: raise the Brown low limit to 6.5, or test the effluent for Cu/Zn. No spec sheet found for the Aquaboon cartridge (B0DY1ZK47Z, checked 2026-12-04) — request the rated pH range from the seller.
-- [x] **Dichromate residue at the clean-outs (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design; the Alternative Process covers the clean-out residue (alternative-process.md §7.9, M.2).
-- [ ] **Full-pack pricing audit (2026-11-27):** a part sold only in packs must be costed at the whole pack (round up) unless the same pack is genuinely shared with another system. Likely wrong in many places. A first scan (pack price written as `price / N`, part number used by one system only) found 18 per-unit lines, e.g. bolt-m8-wall 4 of 50 ($1.48 vs $18.51), bolt-m6-tray, shelf-hinge-screws, pdh-mount-bolts, bolt-m4x12, filter-machine-screws, bolt-m12x65-ss (16 of 5-packs, $31.84 vs $39.80); roughly +$250–300. Also sweep lines priced per unit without the `/ N` form, and packs shared under different keys. Fix each in `parts.py`, re-reconcile `costing.py` (lines + EXPECTED), inject.
-- [ ] **Audit every purchasable part for a spec sheet:** go through `parts.py` and list each part that has no manufacturer datasheet or dimensioned drawing in `eng-specs/` (or a cited public spec page with dimensions). For each gap, record what is missing (overall dims, thread/port positions, weight) and where it might come from (manufacturer, supplier, measure at receipt). Known gaps: CPP HMFN1020M027 outlet adapter (no length published), a 2in NPS female × 1in male NPT 90° adapter (none found with a drawing), IBC tote outlet thread position, cap/vent heights.
-- [ ] **Louvres → McMaster 5708N17:** Fan A done 2026-12-09 (25mm 5052 box frame, Sheet 2/4, 3D); Fan B done 2026-12-09 (3mm 5052 adapter plate, studs cut to 14mm, nuts in Ø14 × 12mm band pockets; duct tee-nuts moved to the flange top/bottom; band louvre opening; ventilation Sheet 3, hingepanel Sheets 1/11, 3D). Open: re-check the through-flow with the mesh filter's pressure drop (≥10 ACH, ventilation-report §7).
-- [x] **EP cables above the fuse box hang in free air (2026-12-09):** fixed 2026-12-09 — Cct A/B/C/D/F leave the IP65 box through top glands and climb a 40×25 PVC wall riser trunk (X2034) behind the MPPT; the PV+ feed moved out of the IP65 box (drops right of it, crosses in front of the trunk). Introduced 2026-07-06 (3e1f10eb: the tall enclosure the risers climbed became the small IP65 box; 25f1ff94 lowered the EP, lengthening the free span to ~1.1m). Now gated: `check_interference.span_pass` + lint *no pipe/cable hanging in free air*.
-- [ ] **Pull switches on arrival (2026-12-09):** 2× 6969N11, one per circuit (each wired single-circuit, so its pull sequence can't light the other circuit). Drill each 6515N11 cover to the switch's neck nut (thread not on the drawing); the 3 cord grips are 69915K47; source the thin 18/4 CL2 cable (5–6mm OD) + 18/2 jumper.
-- [ ] **Inverter DC − return (2026-12-09):** the inverter's DC negative has no conductor in the 3D model (the 40A Cct E return belongs on the (−) busbar, not a 5026 #8 screw); route it from the inverter to the (−) busbar clear of the PV + battery risers.
-- [x] **Tote-top hoses with unsupported spans (2026-12-09, span_allowlist.txt):** X1 fill → IBC-1 cap, Fill tee → IBC-2 cap (over the top totes, Z2346) and DV-01 recycle → IBC-3 cap, Waste merge → IBC-4 cap (in the gap between stacked totes, Z1108) run 560–660mm clear of any solid. Clip them to the tote cage / top bars or re-route, then drop them from the allowlist. — **Accepted as-is 2026-12-11.**
-- [ ] **Placeholder audit (2026-12-08):** group A redrawn from drawings on file (MPPT, 981ASL channel, 4596K437 bushing, 6515N11 ears; the 5535K44 dust cap already was). E-stops resolved 2026-12-09 (McMaster 6741K41, interior on a steel plate). Still open: battery resolved 2026-12-09 (2× Renogy Mini side by side, manual on file); IBC sub-dimensions (the Graf 874720 sketch gives only L/B/H, Ø150 fill and Ø48 outlet; its details aren't to scale — its own Ø48 callout scales to ~80mm); the group B electrical/ventilation/water parts.
-- [ ] **Impact analysis — real dimensions in 2D + 3D:** for each part whose modeled size is a placeholder or estimate, find every model (`dependencies.yml` / `lint.py --cascade`) and 2D sheet that draws it, and what moves when the real dimensions go in (clearances, pipe routes, clip positions, cut sheets). Rank by risk (e.g. anything near the film-plane envelope or the corridor mouth first).
-
-## 💲 Hand-typed money — worklist (2026-11-20)
-
-- [x] Work the `lint.py` warning *hand-typed $ that equals a cost-model value* (~20 hits): each one
-  is either a stale restatement (e.g. the $1,250 Lean run cost in process-comparison / master list,
-  now $1,230) or a coincidence. Convert the real ones to costing placeholders, and lower
-  `_MONEY_RAW_BASELINE` as each doc's count drops. Done 2026-11-20: stale ones placeholdered (tier run costs, Lean chemistry, per-print, tray, 2nd battery pack); coincidences listed in `lint.py` `_MONEY_COINCIDENCE`; warning clean.
-- [x] Cost breakdown §9: the summary row is now computed from all its lines (CDL + permits), 2026-11-20.
-
-## 🐍 Python environment (switched to Homebrew 3.14 venv, 2026-11-20)
-
-- [ ] Brochure: fix the dangling internal link to `#section-total` (cost breakdown has three "Section total" headings), then unpin `fpdf2==2.8.4` in `requirements.txt` — fpdf2 ≥2.8.5 rejects the unresolved named destination.
-- [x] `generate_grp_cutplan.py`, `generate_joint_options.py`, `generate_joint_study.py` fixed 2026-11-21: write to `DIAGRAMS_DIR`; the GRP cut plan now takes its piece outlines from the walkway 3D model and nests them automatically (still 2 panels).
-- [ ] Delete the fallback `.venv-py39` once the 3.14 venv has run a few sessions cleanly.
+- [ ] **Audit every purchasable part for a spec sheet:** list each `parts.py` part with no manufacturer datasheet or dimensioned drawing in `eng-specs/` (or a cited public page with dimensions), what is missing (overall dims, thread/port positions, weight) and where it might come from. The parts drawn in 3D are complete (purchased-part gaps 0, 2026-12-23).
+- [ ] **Full-pack pricing scan:** the named examples are whole-pack now (e.g. `bolt-m4x12`, `bolt-m6-tray`); a full scan for per-unit lines of a pack used by one system (price written as `price / N` with qty < N) remains.
+- [ ] **Placeholders still open:** the group B electrical / ventilation / water parts drawn at estimated size.
+- [ ] **Impact analysis — real dimensions in 2D + 3D:** for each part whose modeled size is a placeholder or estimate, find every model (`dependencies.yml` / `lint.py --cascade`) and 2D sheet that draws it and what moves when the real dimensions go in (clearances, pipe routes, clip positions, cut sheets). Rank by risk (anything near the film-plane envelope or the corridor mouth first).
 
 ## 📦 Shipping envelope (2026-11-24)
 
-- [ ] Explore bringing every externally mounted component inside the container envelope, so the
-  container ships at standard ISO dimensions (no protrusions to declare or protect). Inventory what
-  sits outside today (external power panel box, end-wall camlock ports X1/X3/X4 + dust caps, fan
-  hoods/louvres and duct stubs, cooler wall stub, exterior stay/hanger backing plates, PV disconnect,
-  solar mounts) and for each: recess, make removable for transport, or relocate inside.
-  - Audit (2026-12-08, every model part vs the ISO 6058 × 2438 × 2591 envelope, transport positions from the reports):
-    past the envelope in transport = the EP box + its interfaces (+24 to +69mm, near wall), the X-ports (done),
-    ~34 exterior wall backing plates + bolt heads (+8 to +20mm, both side walls), the transport-stay outside
-    plate (+14 to +20mm), the Fan A grille (+5mm) and the cooler duct stub (+7mm). Deployed-only (fine): light-trap
-    bay/drum/cage, Fan B, cooler + flex duct, solar array (separate stowage item).
-  - [x] X1/X3/X4 (2026-12-08): welded 3mm mild-steel recess box, ports on one lane at a 160mm pitch (X3 Z1502 ·
-    X4 Z1662 · X1 Z1822), cam levers vertical; Fan A raised to clear it (Z2153). Adapter length from the
-    30619 (Banjo 200F) drawing; the upper spine end trimmed to X5755, CV-1 and its last clip moved 20–25mm inboard.
-  - [x] EP box + interfaces (2026-12-08): recessed mild-steel pan welded into the pinhole wall — face plate 7mm
-    inside the room, the deepest device (shore-inlet cover) 5mm inside the skin; closed interior cover hood (open
-    bottom) over the wiring, about as deep as the old open wiring. Electrical Sheets 6/8/9 redrawn.
-  - Parked by decision (2026-12-08): the wall backing plates + bolt heads, the transport-stay plate, the Fan A
-    grille (+5mm) and the cooler duct stub (+7mm).
-
-## 🔩 Light-trap pivot plate — clashes (2026-11-24)
-
-- [x] **Pivot plate → sub-plate bolt (M12) inside the tray exclusion zone** — false alarm: the checker's tray box was the stale X170; now from `PROC_TRAY_*` (2026-11-24).
-- [x] **Apron vs floor sub-plate** — the sub-plate (X0, anchored on the door sill) ran through the apron base; the base is now notched 8mm to sit on it (2026-11-25).
-- [x] **Pivot plate → sub-plate bolt (M12) pierces no structural member** — the overview `--bolts` pass flags it FLOATING at (115, 2,242, 18) (2026-11-30). **Done 2026-11-30:** the bolts run through the 20mm plate into the tapped 8mm sub-plate (kept, confirmed), and the checker now counts both plates as gripped members.
-- [x] **Pivot plate to processing tray distance** — plate 200→170mm, 20mm off the tray (2026-11-24).
-- [x] **Bottom IBC pallets sit on the corridor-frame feet** — the new floor sub-plate check flags it: the frame's sub-plate (Yd 966–1,396) and foot plates (Yd 996–1,146 / 1,216–1,366, bolt heads to Z29) reach 80mm / 50mm under the IBC-3 and IBC-4 pallets (Yd ≤1,046 / ≥1,316), which are drawn on the floor at Z0. Decide: pull the plate + feet inside the corridor, or raise the totes. **Done 2026-11-25:** feet and sub-plate are corridor-only. Each foot (150×101×12) runs from its upright's tote-side face inboard, and its 50mm corridor-side tab carries 2× M12. The sub-plate spans only Yd 1,046–1,316 (X 4,634–5,234). Live check: 0 sub-plate penetrations.
-
-## 📏 Measure a supplied IBC tote (2026-11-24)
-
-- [ ] Measure one tote when the totes arrive. Neither the Schütz datasheet nor ULINE H-3886 publishes these:
-  - outlet valve: type, size and thread (S60×6 coarse vs 2" NPS), thread (face, centering and 140mm CL height now confirmed by Schütz, 2026-11-25);
-  - cage: tube diameter and the horizontal/vertical bar spacing on the corridor and walkway faces;
-  - top fill cap: size and position;
-  - pallet base height.
-- [ ] Then check the tote vents (BV-08 to BV-11), the X1 side entries and the planned tote-valve tee against the measurements.
-- [ ] Improved IBC tote graphic (fill cap + outlet): see "Use the totes' own openings" below.
+- [ ] Explore bringing every externally mounted component inside the container envelope, so the container ships at standard ISO dimensions. Past the envelope in transport (audit 2026-12-08, ISO 6058 × 2438 × 2591): the EP box + its interfaces (+24 to +69mm, near wall). Parked by decision (2026-12-08): ~34 exterior wall backing plates + bolt heads (+8 to +20mm), the transport-stay outside plate (+14 to +20mm), the Fan A grille (+5mm) and the cooler duct stub (+7mm). Deployed-only (fine): light-trap bay/drum/cage, Fan B, cooler + flex duct, solar array.
 
 ## ☀️ Solar panels — transport stowage + tie-downs (2026-11-24)
 
-- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs for them (anchor points + straps), in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.35 ("stow them") — add the location and the tie-down step once decided.
+- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs (anchor points + straps) in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.36 ("stow them") — add the location and the tie-down step once decided.
 
-## 🛒 Parts to source (SKU + price)
+## 🏷️ parts.py — layout ZONE tag + zone filter on the BOM page (2026-11-18)
 
-- [x] Process Comparison (research record, not a build part) — gum bichromate re-priced 2026-12-02, all firm: Bostick & Sullivan dichromate 1 kg $79.95; Chem-Impex dichromate 1 kg $142.41 / 25 kg $2,089.73 (alternatives); Jedwards G2200 gum arabic 25 kg $217.50 (food-grade bulk is quote-only everywhere); Natural Pigments 461-461K raw umber 1 kg $47.50.
-- [~] Consolidate suppliers (2026-11-23). Duplicate names merged 2026-11-23 (~70 → 56: Metals Depot,
-  US Plastic Corp, Amazon sellers, all local fabrication → "Local fab", generic hardware → Home Depot,
-  stub-shaft stock → Metal Supermarkets). Remaining moves need a re-sourced SKU + price (each lands on
-  an order we already place):
-  - [x] Bearings Direct (SKF 6215-2RS1, 51118 thrust) — KEEP with Bearings Direct (owner, 2026-11-23)
-  - [x] Canal Rubber → McMaster: EPDM foam 8694K88; drum-end seal 93375K29 + 93375K27 stacked (2026-11-23)
-  - [x] Gordon Brush + Tanis Brush → McMaster 74405T126 + 8813T426 (2026-11-23; running gap widened to 16mm)
-  - [x] Blue Sea → Powerwerx: MRBF 5187+5191, busbar 2312; inverter DC protection = Blue Sea 5005 + 40A ANL + 6006 (2026-11-23; ANL-40 ASIN pending)
-  - [x] Inverter Service Center → Powerwerx BPC121531104R $175.95 (2026-11-23)
-  - [~] buyDeutsch → Waytek Amphenol AT set done (2026-11-23, $42.07); AutomationDirect 4 AWG ground wire → Waytek still to source
-  - [ ] Signature Solar (10 AWG PV extension) → Off Grid Stores — $30
-  - [~] McNichols grating clips — KEEP (owner, 2026-11-23); Fibergrate edge-seal kit → American Grating still open
-  - [x] Harfington (2× uxcell e-stop) → Amazon B07VMT4JBN — $31.38 (done 2026-11-24)
-  - [x] Polycase (ZH-080804 enclosure) → Amazon B08282SQPT Gratury 290×190×140 stainless, $24.99 (done 2026-11-24)
-  - [x] Central Coast Plastics (Dibond ACM) — KEEP (owner, 2026-11-24)
-  - [~] Lowe's Hillman self-drillers → McMaster 90415A129 done (2026-11-23); misterworker foot valve — KEEP (owner).
-        DripDepot pipe + end clamps (spray-retainer-clips, owner 2026-11-24) + tee — KEEP: Home Depot irrigation stops at 1/2in; the manifold is 3/4in.
-        Center-feed tee now DripDepot 14683 (3/4 × 3/4 × 1/2 reducing). CountryMax silicone — KEEP (owner).
-        Big Blue brackets → 3× FM25W-KIT, Fresh Water Systems $11.95 ea (2026-11-23).
-  - [x] HitLights strip + LED Profiles channel — KEEP (owner, 2026-11-24): Super Bright LEDs stocks only 5m lengths
-  - [x] Fasteners Plus turnbuckle → McMaster 2996T533 body + 3001T514/714 jaws + 2995T902 jam nuts (2026-11-23); spacer washers SKU pending
-- [ ] Source SKUs for the 16 tool and safety parts added 2026-11-23 (`print-*`, `safety-*`, SKU pending).
-- [x] Dropped 2026-11-21: the separate drum-exit GRP grating purchase (`walkway-drum-exit-grp`, costing $50–65) — the punch-out is integral to the left lift-out piece and nests on the 2 stock panels.
-
-Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to source them; see *Source the genuinely-open parts rows* below):
-
-- [x] `drain-pump-switches` — S-05 / S-03 switch: McMaster 8002K71 IP68 SPST On-Off toggle, $18.01 ea (2026-12-08)
-  - [x] Box: McMaster 3831N13 IP68 polycarbonate, $18.15 ea (2026-12-08)
-  - [x] Glands: McMaster 7310K53 M20 IP68 cord grip, 2 per box, $4.42 ea (2026-12-08)
-  - [ ] On arrival: confirm the MCB14-2 OD is round and 3.8–9.9mm (else 7310K33); cover ≤3.3mm at the switch; base center circle is a boss, not a hole
-- [x] `pump-switches` — master pump switch: McMaster 8002K77 IP68 DPST On-Off toggle, $36.35 (2026-12-08)
-- [x] S-05 / S-03 boxes drawn at the real 3831N13 size (90 × 90 × 90mm) with the 8002K71 toggle and 2 glands underneath, 3D + support detail; clash checks clean (2026-12-08)
-- [x] Master pump switch in a McMaster 6515N11 IP67 box ($14.77) on the EP fascia, ears up/down, window through the box back + fascia for the terminals; drawn at real size in the electrical model + Sheet 5 (2026-12-08)
-  - [ ] On arrival: 6515N11 and 3831N13 covers ≤3.3mm at the toggle
-- [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
-- [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
-- [x] (2026-12-07: closed — the lint gate "3D model label leaders via draw.leader_vec" passes on every model) **Held cascade — apply the label leader rule to every model:** route each model's label `add_text` through `draw.leader_vec()` (40% shorter, capped at `LEADER_MAX` 400mm) — overview, electrical, ibc-stack, lighttrap, mini-tbs, spraybar, walkway, film-plane-mechanism, pinhole-disc-holder (water done 2026-11-30); then a lint gate that every model label leader goes through it.
-- [x] water.skp draws every pipe at its true OD; 1in lines, reducers and clips sized (2026-11-30).
-- [x] **3W-DV-01 and 3W-DV-02 are fed into a SIDE port.** The SMC 639 connects the bottom port to one side or the other, so the feed must enter the bottom port and the two outlets leave the sides. Re-plumb both diverters (and check BV-05, a selector, which is correct as drawn). — done 2026-11-30.
-- [x] ½in pipe count: water.skp draws ~47.5m of 21mm line (incl. the HDPE trunk) against `pvc-half` 8 sticks (~24m) — recount from the model. — done 2026-11-30.
-- [x] ½in elbows are drawn with a 21mm bend; the real Sch40 ½in elbow is 12.7mm center to socket bottom (Charlotte G). Switch the ½in runs to the real size (moves many legs — a separate pass). — done 2026-11-30.
-- [ ] BV-01 / BV-03 rest on their ply riser blocks, held only by the riser clips (no fastener on the valve, 2026-11-30). The SMC 250 panel bracket does not fit (its plate is normal to the −X handle stem, not the board); revisit with a stainless two-hole strap over each body if the valves need positive fixing.
-- [x] (2026-11-30, derived from PVC40_OD) `PUMP_PIPE_OD` is 21; true ½in Sch40 OD is 21.3. Change it in the held cascade (it feeds every model).
-- [x] Two far-board riser clips at X4984 (P-01 → ACC-01) sit 19mm off their pipe (pre-existing). — done 2026-11-30.
-- [x] Pipe clips sized per pipe and firmed (McMaster 3225T27 / 3225T34 / 3225T251), 2026-11-30.
-- [x] Clips drawn at the McMaster clamp drawings' size (3225T27 / 3225T34 / 3225T251), 2026-11-30.
-- [x] Tray-sump suction hose drawn at its 1.29in OD (HYDROMAXX spec), 2026-11-30.
-- [x] Tray-sump suction → ½in Sch40 on a Boshart 17FVSS-050 ½in 304SS foot valve (US Plastic 20155) + a braided flex jumper at P-04's suction; 1in hose coil + 1in clip pack retired, 2026-12-07.
-- [x] `ibc-flex-clamp`: the hose is 1.29in OD, over the Apollo #12's 1¼in max — pick a larger SS hose clamp (#16/#20) that closes over hose + barb. — Everbilt 6720595 3/4–1-3/4in, 2026-11-30.
-- [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
-- [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
-- [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).
-- [x] 3W-DV-01 / SV-01 reducers firmed (2026-11-30): McMaster 4880K001 ×3 (DV-01 ports, ½in stub + male adapter) and 4880K083 ×2 (SV-01). Not drawn in water.skp.
-- [x] `sv-spout` → McMaster 9173K31 ×2 and `pvc-female-adapter-half` → McMaster 4880K81 ×2 (SV-02), firmed 2026-11-30. Modeled at drawing size (2026-11-30).
-- [x] SV-01/SV-02 → McMaster 3525N13 modeled at drawing size; in the valve clash check (2026-11-29).
-- [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
-
-## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — DECIDED 2026-11-25, 3D DONE 2026-11-30
-Deferred until after the editorial review: it reworks the water system and plumbing (fragile). Supersedes the 2026-11-21 "connect through the DN50 valve" note.
-
-**Today's design (`generate_corridor_water_panel.py`, water.skp):** about 13 flanged cuts through the tote walls, all on the **corridor face** except the vents:
-- IBC-1: X1 fill side-entry (`_side_entry`, high), P-01 suction side-entry, Blue equalization end (low), vent BV-08 (walkway face).
-- IBC-2: X1 fill side-entry, Blue equalization end, vent BV-09.
-- IBC-3: shared bottom tap → P-02 / P-05 (`BROWN_TAP`), DV-02 return side-entry (guarded `if not sump_on_skid`, marked obsolete), vent BV-10.
-- IBC-4: waste-merge side-entry (`MERGE4`), X4 bottom pickup → P-03 (`_bottom_pickup`), vent BV-11.
-- The totes' own outlet valves are NOT modeled in 3D; only `IBC_VALVE_Z` (140mm, Schütz-confirmed 2026-11-25) on the 2D IBC frame drawing, which puts the valve on the corridor face (Schütz: it is on the 1,000mm walkway face).
-
-**Orientation:** each tote's 1,219mm (48"/1,200) side runs along X; the 1,016mm (40"/1,000) side runs along Yd. So the **corridor face is the long (1,200) side**; the walkway face (X 4,674) and the end-wall face (X 5,893, flush to the wall, no access) are the short (1,000) sides. The totes cannot turn 90°: 2 × 1,219 + corridor > the 2,362mm width.
-- Valve on a **1,200 side** → it faces the corridor (current assumption) or, rotated 180°, the near/far wall (no access). Works.
-- Valve on a **1,000 side** → it faces the walkway (X 4,674) or the end wall (no access). Only the walkway face works: every tote connection would leave on the walkway face at the tote's Yd center (Yd ≈ 538 / 1,824) and route round to the corridor panel. Big re-route.
-- **Unknown until a tote is measured** (see "Measure a supplied IBC tote"). The Schütz datasheet and ULINE H-3886 don't say.
-
-**Feasibility, per tote (one bottom valve + one top cap each):**
-- **Blue IBC-1/IBC-2: feasible, and simpler.** The X1 fill now has a pressurized supply (2026-11-24), so it can fill from the bottom through the valves. One Blue manifold joins both valves: X1 (via CV-1) in, P-01 suction out. The shared manifold also does the equalization, so the separate equalization tie goes. Removes 5 cuts.
-- **Waste IBC-4: feasible.** A tee at the valve takes the waste merge in and the P-03 pump-out. They never run at the same time. Removes 2 cuts.
-- **Brown IBC-3: feasible with a trade-off.** A tee at the valve takes the DV-01/DV-02 return in and the P-02/P-05 suction. While the spray loop runs, the return short-circuits across the tee to P-02 without mixing in the tote, which weakens IBC-3's pH buffering. Mitigation to evaluate: return through the top cap instead. Removes 1–2 cuts.
-- **Vents: the hard part.** A vent must be above the water, so only the top cap can replace the 4 side vents. Top-tier caps have about 52mm to the ceiling minus the cage rail; bottom-tier caps sit under the upper tote's pallet. Neither is reachable by hand. Options: (a) a low-profile vented cap (pressure/vacuum relief) in the DN150/6" opening, passive, so BV-08..11 and their manual steps go; (b) keep the 4 small vent cuts (3/4"). Needs the cap-to-ceiling / cap-to-pallet clearance measured.
-- Net: about 13 cuts → 0 (vented caps) or 4 (vent cuts only).
-
-**What changes if adopted:** P&ID sheet 1; corridor water model (drop `_side_entry` / `_bottom_pickup` / `BROWN_TAP` / equalization; add a valve adapter + tee per tote); the X1 route; parts (an adapter per tote for the valve thread: S60×6 coarse on Schütz, 2" NPS male on ULINE H-3886; ULINE H-12033 2" NPS → 2" camlock is a candidate; maybe the 8× S60×6 adapters already listed); BV-08..11 if vented caps are used; the plumbing, water-system and IBC reports; operating-manual §0.1 / TU / §5.5 (the DN50 valves become the fill/draw valves); re-send water, overview, IBC stack and construction.
-
-**Done 2026-11-24 (interim):** reports, parts (8× `ibc-tote-bulkhead` replace the S60 adapters + reducers), IBC frame sheet 1 and IBC stacking sheets 4–5 now describe the wall-penetration design; the manual only checks the tote outlet valves are closed.
-**Still stale on IBC stacking sheets 4–5 (found 2026-11-24):** they show Blue outlet valves VB1/VB2/VB3 and V1–V4 and "1\" HDPE SDR-11" pipe; the 3D model has P-01 suction from IBC-1 via BV-01 and 1" PVC. Redraw with this work.
-
-**Research log (2026-11-24, branch `ibc-and-pivot-redesign`):**
-- **Valve face — CONFIRMED by Schütz (2026-11-25) for the standard MX 1000: the outlet is on the 1,000mm face, centered on it; the standard DN50 outlet valve's centerline is 140mm above the floor for both pallet types.** With the totes' 1,219 side along X, the 1,000mm faces are the walkway face (X 4,674) and the sealed end wall (no access), so all native-port connections leave on the walkway side. `IBC_VALVE_Z` (185mm, unsourced) should become 140mm. Earlier: a top-view product photo (owner, 2026-11-24) showed the outlet surround on a short edge; no published source (datasheet, ULINE H-3886, Greif GC 275H, six tote guides) states it.
-- **Valve:** 2" (50mm) at the bottom; ball or butterfly. Thread varies: S60×6 coarse (European-style, Schütz), 2" NPT male (ibcrecyclingdetroit.com sizing guide; S60×6 → 2" NPT adapter listed), 2" NPS male (ULINE H-3886), BSP on imports. Height and protrusion: not published.
-- **Dimension research (2026-11-26):** Schütz MX 1000 overall = 1,200 × 1,000 × 1,160mm, same height on steel and plastic pallets ([Schütz spec sheet 4034296](https://rekubik.de/media/92/e9/62/1743487360/1000l-IBC-SCHUETZ-ECOBULK-MX-EX-EV-leitfaehig-4034296.pdf), [MX275 spec](https://www.biospectra.us/media/ns5pdceb/1000l_tote-mx275-specs.pdf)); Basco 275-gal tote 47.24 × 39.37 × 45.67in = 1,200 × 1,000 × 1,160, 2in NPS outlet ([Basco](https://bascousa.com/275-gallon-hdpe-ibc-tote-2-inch-ball-valve-un-rated.html)); ULINE H-3886 = 48 × 40 × 46in = the model's 1,219 × 1,016 × 1,168 envelope. Replacement bottles: Basco 45.75 × 38 × 39.75in = 1,162 × 965 × 1,010mm ([Basco bottle](https://bascousa.com/275-gallon-natural-ibc-replacement-bottle-un-rated.html)); a UK generic 1,188 × 975 × 1,030mm. Fill opening Ø150 centered in plan ([Graf drawing](https://garantia.com/_files/Files_All_General/Documents/Dimension_drawing/Massskizze_1000L_Container.pdf)). Schütz top frame = perimeter rail + bent-over vertical stubs (no full cross bars in its drawings; Graf shows two bars across the 1,000mm direction). NOT published anywhere: cage tube size/pitch, bottle-top height, neck/cap height, pallet height, outlet CL height (140mm is from the Schütz reply, not a document). Decide: keep the US envelope or switch to metric 1,200 × 1,000 × 1,160.
-- **Fill opening:** 6" (150mm) screw cap, coarse buttress thread, EPDM gasket 150 OD × 125 ID × 3mm (ibcrecyclingdetroit.com). Cap height: not published.
-- **Cage:** 25mm (1") tube (matches `IBC_CAGE_TUBE_D`); mesh 4" × 8" (100 × 200mm) (ibcrecyclingdetroit.com).
-- **Pallet height:** 150–160mm (ibcrecyclingdetroit.com) vs `IBC_PALLET_H` = 168 — check on a supplied tote.
-- **Decided 2026-11-24:** each tote valve connects by a short flex hose led out of the corridor (the design already uses flex jumpers). Brown IBC-3 return: owner reviewing the diagrams (P&ID sheet 1, IBC stacking sheet 5).
-- **Decided 2026-11-25 (P&ID sheet 1 redesign):** vents BV-08..BV-11 go — each tote gets a vented top cap. IBC-3's recycle return enters through its top cap (a 6" cap with 2" NPT ports, e.g. [Cary two-plug cap](https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes)); its outlet is draw-only. Open: the clearance between IBC-3's cap and IBC-1's pallet underside (measure on a supplied tote). Also decided: IBC-4's waste merge enters through its top cap (outlet = P-03 pump-out only); Blue = top-filled like IBC-3/4 (X1 → CV-1 → tee → both top caps); outlets → BV-12/BV-13 → shared manifold → BV-01 → P-01 (draw only, self-leveling; no 3W-DV-03); 52mm top-tier cap-to-ceiling clearance to confirm on a measured tote; totes ordered with a threaded outlet (no factory valve) so each outlet takes our own ball valve. Outlet thread = 2in NPS male (tote spec, 2026-11-26).
-- [x] **3D on the top-cap connections (2026-11-30):** every model now draws each tote's draw dip tube + cap inflow through its top cap (bushings, flex jumpers), breathers in the caps, no side entries / equalization tie / BV-08..11; walkway sections already skip the tote-fill lines. The legacy `_side_entry` / `BROWN_TAP` branches remain only behind `sump_on_skid=False` / `p02_on_corridor=False`, which no model uses (dead-code cleanup).
-- [x] **2D on the top-cap connections (2026-11-30):** IBC stacking sheets 4–5 redrawn — the plan and end-wall elevation now project the tote runs, flex jumpers and valves straight from the live water model (`src/models/water_3d.py`, shared with the panel-layout sheets), with each cap's two lines labeled; plumbing-report Spine View A text and the dependency-map ibc-stack row corrected. Was: IBC stacking sheets 4–5 (`generate_ibc_stacking_diagram.py`: side-entry fills, VB1/VB2 outlet valves, the shared IBC-3 bottom tap, "1in HDPE SDR-11", the 8+2 bulkhead/equalization jumper note) and the plumbing-report §3 **Spine View A** paragraph ("shared IBC-3 bottom tap", "BV-01/03/02/06"). Redraw from the 3D.
-- [ ] Remove the dead legacy branches (`_side_entry`, `BROWN_TAP`, `sump_on_skid=False`, `p02_on_corridor=False`) once nothing calls them.
-- [ ] **Measure a purchased Basco tote (after purchase):** replace the IBC placeholders with measured values — pallet height (`IBC_PALLET_H`, 150mm worst case), bottle top height (`IBC_BOTTLE_TOP_Z`, from cap-under-rail), bottle footprint/inset (`IBC_BOTTLE_L/W`, Basco replacement-bottle figures), cage tube Ø / grid pitch / top-rail height (`IBC_CAGE_*`), top cap position, neck and cap height (`IBC_CAP_*`), outlet (tap) CL height (`IBC_VALVE_Z` 140mm is the Schütz figure), outlet recess and fitting (`IBC_OUTLET_*`), and the cap-to-upper-pallet gap on the bottom tier. Then re-check every tote-relative pipe and clearance.
-- [x] **Vent choice (research 2026-11-26) — decided: Cary 26WA46 breathers in the caps (in the 3D models; their 4 psi exhale vs tote bulge is tracked under the spec-sheet audit).** spring pressure/vacuum vents, 2in male NPS, sealed in transport. Candidates: Cary 26BX34 low-profile P/V (~$145, preset ~1.5–2 psi / 0.5 psi vacuum, PP/Viton) or CPP HMVMN/20MM/027 dual-action vent ($33.95, FDA materials, confirm the 2 psi spring). Keep pressure ≤ ~2 psi (a 4–5 psi vent would bulge the bottle top on a full fill) and vacuum ≤ 0.5 psi. No published heights above the port; nothing found fits the bottom-tier cap-to-pallet gap — option: a flush 2in NPS × 3/4in reducing plug there with a hose up to a vent mounted higher.
-
-**Graphic first (helps decide):** draw each tote's **top fill opening + cap** (a circle, DN150 / 6", top center) and a **tap-like outlet** (2" valve, bottom center, `IBC_VALVE_Z`) on the face set by the orientation above, in the 3D tote and on the IBC 2D sheets. Placeholder positions until a tote is measured.
-
-## 🏷️ SketchUp file metadata — set Author on every .skp (2026-11-21)
-- The .skp files carry an Author field that is currently unset. Set it on all 11 models from the generators (the same place name/description are force-stamped on `--send`), so it survives a regen. Check whether SketchUp persists it across save → reopen (name/description do not; see the Sketchfab notes) before relying on it.
-
-## 🔩 Front plate → wall adapter (2026-11-21) — closed
-- ~~Source the mount bolts~~ — DONE 2026-11-21: McMaster 92314A669 M6×25, $11.11/50.
-- ~~Source the O-ring~~ — DONE 2026-11-21: McMaster 93125K132, 170 ID × 2.5mm 70A, $10.56/5.
-- ~~3D vs 2D mounting side~~ — DONE 2026-11-21: interior (adapter welded to the interior crests); overview `pinhole_assembly()` moved inside, stale 100×100 mount plate removed. Re-send overview + construction (water done).
-- ~~Bolt length single-sourced~~ — DONE 2026-11-21: `PDH_MOUNT_BOLT_L` / `PDH_MOUNT_WASHER_T` / `PDH_MOUNT_ENGAGE` in tbs_constants (an assert fails the build if the thread in the adapter drops below 0.8·D or passes the wall face); the Sheet 3 label, the parts spec and the 3D bolts (`ruby_bolt` shank + socket head + washer) all read them, so `--bolts` now audits the grip.
-
-## 🧹 Generated .rb files are transitory — clear out what's left (2026-11-21)
-- Generated SketchUp `.rb` scripts are build artifacts: `src/models/*.rb` is gitignored and `dependencies.yml` `source_hash` is the drift tripwire. One `.rb` is still tracked: `src/models/archive/right-cantilever-study.rb` (a frozen historical study with no generator). Decide: delete it (git history keeps it) or keep it as an archived record; if deleted, drop the `archive/*.rb` exception note in `.gitignore`.
-- The working tree also accumulates the untracked regenerated `src/models/*.rb` (several MB each); consider writing them to the scratch/temp area instead of `src/models/` so they never sit in the repo tree.
-
-## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
-- [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 2in) bonded to the ACM under all four muslin edges; 82 (+8 spare) threaded encased ceramic magnets (McMaster 5819K127, 42mm, powder-coated steel case, M6 stud, 21 lbf) at 150mm, each with a plastic knob. Clamps + HDPE filler removed. Report, Operating Manual, Sheet 6 + layout + Sheet 7, parts, costing, weight updated. Print border (~40mm, magnet marks) accepted 2026-12-02.
-- [x] **Knob:** McMaster 65035K26 two-arm knob, M6 × 1 blind thread 12mm deep, $1.80 (2026-12-02).
-
-## 🚰 End-wall ports
-
-- [x] **Energy model: tote pump-out assumes gravity drain that the design doesn't have.** `calculate_energy_budget.py` (`DRAIN_RESIDUAL_L = 120`, "gravity-drains through its low Z=200mm port") and Daily Consumption §6 assume each tote gravity-drains and the pump lifts only ~120 L. X3/X4 sit at 1,502/1,620mm, above the bottom-tier totes, so P-05/P-03 pump the whole contents (~622 L per tote over a run; 555/690 L with the dichromate option). The report's own "worst case" (~45 min/tote, ~94 Wh) is the real case. Fix: drive the volume from `COLLECTION_FILL_L` (and the dichromate split), drop the gravity wording, re-inject the energy blocks. Done 2026-11-20: pumped volume = RECOVERED_L (622 L per tote), 115 Wh per dump run.
-- [x] (2026-12-08: closed — the ports now sit in a welded recess box inside the ISO envelope; decided no cover) Lockable steel cover box over the X1/X3/X4 end-wall ports — shields the dust caps from weather, tampering and transport knocks without putting a valve outside (decided 2026-11-20: no external ball valves; X3/X4 isolation is BV-02/BV-07 + caps). Design (stays inside the end-frame/corner-casting envelope), parts, cost.
-- [ ] Confirm the 2" camlock dust-cap SKU (registry `camlock-dust-cap-2in`, SKU pending, $6–15 ea est).
-
-## 📐 Layout diagrams
-
-- [x] `container-floorplan.png` + `line-of-sight.png` draw the fold-down chemistry prep shelf on the pinhole wall (X≤1,780, Yd≤225 deployed); the Equipment Layout report now lists it in that zone. Needs a generator change (ask first).
-
-## 🧪 Wash-water classification — open checks (2026-11-20)
-
-- [x] **T5 — wash water, one-time check:** moved 2026-12-03 to *Before the first deployment* (needs the built system run; bench test optional).
-- [x] **T7 — Brown chromium under the dichromate option.** Closed 2026-11-29: dichromate dropped from
-  the design; it is Alternative Process trial A2 ([alternative-process.md](alternative-process.md) §8).
-- [x] **Lab quotes for T5:** moved 2026-12-03 to *Before the first deployment*.
-- [x] **California episodic-generation rule / full-mass counting.** Closed 2026-11-29 for the design:
-  they bear only on a hazardous wash water, i.e. the Alternative Process, where they stay recorded as
-  unconfirmed (alternative-process.md §4.3).
-- [x] **Sensitizer working volume aligned to the computed 2.2 L** (`SENSITIZER_L_PER_PRINT`; Part A/B 1.1 L each) across the manual and master list (2026-11-20).
-
-## 🚰 X3/X4 drain ports vs gravity drain — energy budget (2026-11-19)
-
-- [x] **Decide the X3/X4 end-wall port heights for a gravity drain.** DECIDED 2026-12-03: fully pumped
-  drains; the ports stay where the P-05 / P-03 discharge runs put them. The totes can never drain fully by
-  gravity, so the pump is needed to finish every drain; the on-site emptying logistics are unknown, so the
-  pump is assumed to run; a gravity assist would need the ports and routing changed significantly.
-  Rationale recorded in Water System Report §7.
-- [x] **Energy budget follows that decision.** `calculate_energy_budget.py` already pumps the full
-  volume per tote (Daily Consumption report §6); no change needed.
-
-## 🏷️ parts.py — tag each part with a layout ZONE, add a zone filter to the BOM page (2026-11-18)
-
-Surfaced by the `equipment-layout-report.md` editorial pass: the report assigns every system to a
-shadow-free **zone** (left end / pinhole wall / optical / right end), but the parts registry carries no
-zone field, so the Master Shopping List can't be filtered by *where a part physically lives* the way it
-is already filtered by system. New requirement:
-
-- [ ] **Add a `zone` field to the `Part` dataclass in `parts.py`** (e.g. `left` / `pinhole-wall` /
-  `optical` / `right` / `exterior`, plus a neutral value for container-wide / fastener-stock items),
-  and populate it per part. Reconcile against the `equipment-layout-report.md` §1 zone table so the
-  two can't disagree.
-- [ ] **Add a zone filter to the Master Shopping List page** — the same mechanism as the existing
-  `?system=…` deep-link + on-page chip bar (`scripts/publish.sh` tablesort JS), so a reader can filter
-  the by-type BOM to **left / right / center (optical) / pinhole-wall** parts. Likely a second chip row
-  (or a combined system+zone filter); bump the JS `?v=`.
-- [ ] Decide whether the by-type BOM gains a **Zone** column (so the tag is visible, not just a filter
-  key) — mirrors the existing System grouping.
-
----
-
-## 🪵 Pipe clips on standoff blocks — follow-ups (2026-11-18)
-
-Every water-pipe P-clip now sits on a ply-offcut block with the pipe >= 18mm off its face
-(`clip_on_block()`, enforced in the generator + lint). Open:
-
-- [x] **Corridor side boards — option one done (2026-11-18).** Every run off a corridor pump port turns one
-  elbow radius out of the port (elbow on the port), the flex jumper moved to the first straight leg after
-  the turn (`port_jumper()`), and the side-board risers sit on that turn plane: 5.5mm (near) / 4.5mm (far)
-  blocks — the pump-column limit, accepted as enough (18mm is the default only where it fits).
-- [x] (2026-11-19 — accepted as a face-only exception, `SPINE_FAR_FLUSH_OK`) **Spine +Yd face.** P-05 → X3 and
-  P-03 → X4 (incl. the X5763 drop) sit on 6.5mm shims, not 18mm blocks — all 9 clips on that face.
-- [ ] Add the offcut shim blocks (40×40mm, 18mm ply, 85 in water.skp; cut-to-depth for the wider
-  standoffs) to `plywood-cut-sheets.md` as an offcut item.
-- [x] (2026-11-19 — panel sheets now project the 3D routes/clips via `water_3d()`; low runs + notches drawn) 2D: panel-layout / pinhole-panel / spine views still draw the pipes flush on the ply (own lane
-  constants) — move them out with the shim (fold into the spine-view redraw). pinhole-panel also needs the
-  extended board's LOW runs (sump suction Z230, the 3 corridor drops, their clips) and the 2 corner notches
-  drawn — the board is the right size now but its lower half is empty.
-- [x] (2026-11-19) 2D: check every sheet that draws the Shurflo pumps against the 3D port reach (127mm across the
-  1/2"-14 NPSM port tips = `PUMP_YD_SPAN`; 13.5mm stubs + a 16.5mm ½" FNPT×slip adapter to the turn elbow)
-  and the new flex jumpers on both ends of the Blue equalization tie (water-system sheets, spine views).
-- [x] (2026-12-05: the bend is now the angle between the legs, collinear legs merge into one straight piece, a projected reversal draws no elbow; panel-layout's workaround removed; IBC stacking 4–5, spine view A and walkway section 4 lose their broken/hooked runs) `tbs_drawing.draw_pipe_path` reads a COLLINEAR middle waypoint as a 180° turn (turn = π − angle), drawing a bogus elbow; panel-layout works around it by dropping collinear points. Fix the helper (skip collinear vertices) and re-render every sheet that uses it.
-- [x] (2026-12-04: re-laid to the Renogy Core layout — + at the −X end on the wall-side edge, rising straight into the contactor; − at the +X end on the room-side edge, leaving sideways to its riser lane. Insets `BA_TERM_INSET` are an ESTIMATE from the Renogy Core Mini manual drawing — confirm on the delivered battery.) Battery terminals (electrical.skp / overview / construction): the + link and the − 2/0 cable leave the battery top 15mm apart as Ø22 cables (EP_X+40, Yd45 / Yd60), so they overlap ~7mm at the terminals. check_interference excuses it (both are at their run ends). Check against the real battery's terminal spacing and re-lay the leads.
-- [x] **Unsupported water-pipe pass (2026-12-06):** every water run over 600mm without a clip in water.skp listed and triaged. Fixed: a one-piece floor-standing mouth spine board (flush clips; DV-02 waste lane 1194→1202, run straight at Z104 past it, P-02→ACC-02 through a hole in it) carries the DV-01 waste + ACC-01 Blue outlet crossings (one shared lane); the near pump-run board extends down to Z270 (notched round the ACC-01 Blue drop) so the P-02 suction, IBC-3 draw and P-05 inlet lower legs clip under BV-03; the X1 riser clamps to the rear panel's +X face; clips added on the SV-01→DV-01 riser (Z1200/1420) and the DV-02 feed → F1 riser + top run. Left by decision: the tote-top runs (supported by the totes; add supports at build if needed). The X2960 wall riser in the list was a run no longer built (P-02 is on the corridor).
-- [x] **Water joint-reduction review (2026-12-07):** done — DV-02 waste straight at ribbon height (−4), DV-02 feed → F1 on the filter lane (−2), tray-sump hose step at the top of its rise (−1), ACC-02 in/out runs on the filter lane Yd104 (no port steps, no hump over the P-04 riser; drop to BV-05 at X2420; −8), black waste turn-ups merged in a low tee on the DV-01 lane at the foot of the drain-riser spine (one riser, high merge tee and the loop over the spine crossing gone; riser moved to X5443 so it turns straight into IBC-4, no run past the cap and back; −4; check_pipe_supports now flags overlapping fittings), drain-riser spine split into an upper X3/X4 piece and a lower near-side board with flush riser clips (one working face each, for assembly with the totes in). Closed — cantilever hump-overs (kept by decision), BV-03 in a board window (keep the stand-off for hand room), BV-01 inline (crosses the P-02 suction at Z814), corridor-drop lane steps (walkway end beam + SV-01 riser), P-05 inlet straight riser (P-01/P-02 suctions, BV-14), DV-01 quarter-turn (far-board lane, Mouth spine), DV-01 recycle crossing at X4866 (IBC-3 dip tube, tote cage), BV-15 riser at X5039 (−1 only, S-03 cables, reach), DV-02 single-elbow turn-up (drain-riser spine can't move: the X-port lane Yd1241 on its far face).
-- [x] (2026-12-08: the far board is now the near board's size, Z270–1080, one cut for both; the far-upper board starts at Z1260 like the near-upper. Near and near-upper stay two pieces: the gap is open to the bottom IBCs for assembly and maintenance, and the longest unclipped riser there is 346mm) **Taller corridor side support boards (2026-11-27; near board done 2026-12-06 — down to Z270):** raise the corridor side-wall ply run-support boards (far `SB_FAR_Z` 400–1020, near `SB_NEAR_Z` 480–1020, near-upper `SB_NEAR_UP_Z`) so they back more of each riser's length and give more clip points. Check the new extents against the pump-column access, the valve handles (BV-01/02/03/07), the S-05/S-03 switches and the corridor frame, then add the clips, update the plywood cut sheet (still fitting the 4×8 sheet count) and re-run the interference check. Do this together with the deeper BV-01/BV-03 clip shims below.
-- [x] **BV-01 and BV-03 drawn through the side panels (2026-11-27)** — DONE: both stand off the near board (`VALVE_STANDOFF_YD`, BV-03 on a short jog); live check 2026-12-04 shows no overlap. BV-02/BV-07/BV-14/BV-15 sit in routed board windows (`board_cutouts`). in water.skp both valve bodies pass into the corridor side-wall ply support boards, because the clip standoff puts the riser too close to the board for a valve body. Give those risers deeper shims on their clips (a thicker ply-offcut standoff block) so each valve body clears the board face. Then move the riser lanes in the generator, re-check with `check_interference.py` (it may not flag valve bodies against the boards, so do a manual bounds sweep too), and add the deeper blocks to the cut sheet.
-- [x] **Option C2 — IBC-1/IBC-2 fill and draw through the top cap (DONE 2026-11-27):** top-tier outlets capped (Snyder GEM 2in NPS); X1 → CV-1 → fill tee → BV-16/BV-17 → both caps; dip tubes → BV-12/BV-13 → draw tee → BV-01 → P-01 (levels converge while drawing); each Blue cap vented by a drilled hole. P&ID sheet 1, water.skp, parts/costing, the water-system, plumbing and IBC-stacking reports and the operating manual all follow.
-- [x] **Blue cap vent hole — transport seal (DONE 2026-11-27):** ½in (12.7mm) drilled vent, closed for transport by a rubber stopper (McMaster 9277K33, $15.86/10) — in `parts.py`, costing and the operating manual (§0.1, §1.3, §5.5). Size confirmed vs the 9277K33 drawing in `eng-specs/` (fits 0.5–0.656in ID, 1.000in long).
-- [ ] **DEFERRED 2026-12-05 — Blue outlet cap dimensions (2026-11-27):** Snyder GEM 34700795 (2in NPS, EPDM, 1 lb) publishes no OD or height, so water.skp draws nothing on the capped top-tier outlets. Request a drawing from Snyder (800-625-7659) or measure at receipt, then model it.
-- [x] (superseded 2026-11-30 — every line except the filter-skid inter-stage is now ½in, drawn at 21.3mm) **1in tote lines drawn at ½in in water.skp (2026-11-27):** every IBC 1in line (X1, the Blue cap fill and dip-tube lines, the IBC-3/IBC-4 lines) is modeled at the ½in pipe OD (21mm, `RP`), while the BOM sizes them 1in (2in×1in bushings, V100FP valves, 1in PVC, OD 33.4mm). Redraw them at 1in OD and re-check clearances (e.g. BV-12 sits 7.5mm off the frame upright).
-- [x] (2026-12-07: shallower step out onto the far-upper board's face, 2 flush clips there + 1 on the spine riser tab) **X1 free span (2026-11-27):** X1 runs unsupported between the spine end and the Blue valve station (over the rear frame rail at Z2300). Add a clip (frame or ceiling) on that span.
-- [x] (2026-12-07: X1 run moved to the upper spine's near face on three flush P-clips; the spine top rises over it; CV-1 keeps its top-edge notch, now drawn on the cut sheet) **Spine-top X1 run needs clipping (2026-11-26):** the X1 fill run (camlock → CV-1 → the rise to IBC-2's cap, X ≈ 5,200–5,833 at Z1,760, under Fan A) RESTS on the drain-riser spine's 18mm top edge with no hold-down. Find the part: a clip/strap that fixes a 1/2in (Ø21) PVC run to the top edge of 18mm ply (e.g. a one-hole strap or cushioned P-clip on a small block screwed into the edge), qty ~3 (either side of CV-1 + by the rise), and add it to parts.py + the 3D. Also decide whether the CV-1 seat notch (52 × 9mm) goes on the plywood cut sheet (the tee notch is gone).
-- [x] (2026-12-04: drilled cable holes in the EP fascia + MPPT cross-member on each cable's crossing; P-04 branch onto the backing face; Cct C feed straight back through its hole; `ply:` allowlist entries removed) Electrical cables drawn INSIDE ply (EP access panel, MPPT cross-member, the Cct C branch on the skid)
-  — ratcheted in `pipe_elbow_allowlist.txt` (`ply:` lines); fix in the electrical pass.
-
----
-
-## 🎨 water.skp — DV-01 recycle leg drawn BLUE (should be Brown) (2026-11-18) — closed
-
-The routing is correct (DV-01 → IBC-3 Brown buffer on a pH pass, → IBC-4 Black on a fail, per
-water-system-sheet1), but the **recycle leg is colored `draw.C_BLUE`**, and it climbs the FAR support
-board beside IBC-4 before crossing the corridor into IBC-3's corridor face. The result reads as a blue
-pipe running from DV-01 into IBC-4. Filtered used water bound for the Brown buffer is Brown-circuit.
-
-- [x] `generate_pinhole_water_panel.py` (`cp._side_entry(... "DV-01 recycle -> IBC-3 (buffer)" ...)`):
-  recolor the leg to the Brown-circuit pipe color (add a shared `C_BROWN` to `tbs_draw.py` if none
-  exists — 2D uses `#8B5E3C`); regenerate → `--send` into water.skp → save → `push_sketchfab.py water`.
-- [x] Recolored in water.skp (2026-11-18).
-- [x] Re-send the other models that reuse this leg (and the color pass) — **spraybar, ibc-stack,
-  construction, overview** — done in the 2026-11-30 cascade (all 11 models re-sent, saved, committed).
-- [x] Pipe-color convention applied to 3D (water/corridor/spraybar) + 2D (17 sheets); lint GATE added (2026-11-18).
-- [x] (2026-11-19 — redrawn) **ibc-stacking Sheet 5 still draws the retired topology** — "FILTER RETURN → IBC-2 SIDE-ENTRY
-  (recycle to Blue)" + note 11 (recolored Brown, not redrawn). Redraw: DV-01 recycle → IBC-3.
-- [x] CV-2 / CV-3 on the two waste legs into the IBC-4 merge — schematic was right; added to the 3D, BOM and reports (2026-11-18). Spine views A/B + pinhole-wall elevation still need the CV marks (with the spine redraw above).
-- [x] X1 4-way cross → TEE in `generate_corridor_water_panel.py` + BOM (cross-100 → 4th tee-100, −$4) (2026-11-18).
-- [x] (2026-11-19 — redrawn from the 3D; §3.2 caveat dropped) **panel-spine-view-a/b (`generate_panel_layout.py`) still draw the retired DV-01 BLUE-RECYCLE riser
-  up the spine into the "X1 FILL CROSS (4-way)"** (`RX_BLUE` lane, the leader label, notes 4/8/9) and
-  note 7 says the pumps "run one at a time" (they don't — C1/C2). Redraw View A with DV-01 recycle →
-  IBC-3 per the 3D, relabel the X1 fitting a tee, and drop the "pending topology update" caveat in
-  plumbing-report §3.2.
-
----
-
-## 🔧 Light-trap PULL-OUT corner apron — cascade from the Sheet 16 redesign (2026-11-05)
-
-Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable corner strips, 1590A13 draw latches, leaf lip cleat, strapped stow) — it REPLACES the fold-down apron. The 2D + procurement + report + 3D-source are committed; only the SketchUp save + Sketchfab push of the latch change remain:
-
-- [x] **Apron latch → draw latch, with an exterior batten-pair top clamp.** *DONE 2026-11-06.* Changed the apron latch from the heavy-duty 1619A74 cam latch to a **McMaster 1590A13 surface-mounted draw latch**, **4 per strip**: 2 bottom (interior, one at each strip END, strip↔base, draw DOWN onto the chamfer) + **2 exterior SPAN latches** (one at each strip END) that bridge the leaf lip batten **B1** and a **new strip batten B2** (coplanar, on the strip's exterior face) on the **door side**, drawing the strip UP to the leaf/lip. 8 installed, one 10-pack $9.85 (panel −$122 → 1195/1282/1368, no change from the batten addition — nests in the SYP offcut). **The span pair replaces an interior top latch that projected into the darkroom and fouled the left lift-out film beam** (X25–145 at the corner; confirmed in the live model). The coplanar battens give the latch a flat common plane with no 105 mm shim and no darkroom reach — verified clear, interference=0. Chamfer kept (the flat-seat attempt was reverted — the chamfer removes fine). Cascaded `parts.py`/`costing.py`/cut-sheets + Sheet 16 (ELEVATION + Section A + Detail F) + `check_interference.py` + manual + report + 3D source (`apron_span_latch` + `Strip batten B2`).
-- [x] **parts.py / costing.py** — retired the piano-hinge/foam/lapping-board/catch lot; added pull-out base + strips + lip cleats (ply) + CSK screws + 4× cam latches + 2× stow straps + 3 m EPDM; reconciled `EXPECTED[panel]`/`grand_total`; injected `master-shopping-list` + `project-cost-breakdown` (commit `f373537d`). **2026-11-05b:** apron latch → reuse 1619A74 ($48–72 est → $122 firm), re-reconciled.
-- [x] **Report** — `hinged-panel-report.md` §5.3/§6 path #3/§7 + Sheet-16 heading rewritten fold-down → pull-out (`f373537d`).
-- [x] **plywood-cut-sheets.md** — apron ply → full-width base + 2 strips + 2 lip cleats; re-nested, still **4 sheets** (50 cuts); generator + PNG + prose updated.
-- [x] **3D model source** — `generate_lighttrap_model.py` rebuilt: fixed full-width base (static) + removable corner strips (hide-on-swing DC child, `swing>0.5`); fold UP/FOLDED states + hinge lapping-board/foam + edge brushes + center baffle retired; DESIGN-CONSTRAINT block rewritten; `check_interference.py` apron exemptions updated; `APRON_IN_L/R`/`APRON_CAGE_GAP` retired. Sent to the live model + verified (base Z0–130 full width; strips Z130–282 at Yd0–653 / 1709–2162).
-- [x] **SketchUp save + Sketchfab** — *DONE 2026-11-06.* `lighttrap` + `overview` + `construction` re-sent, saved, pushed in place (uids a4f73191 / e624e210 / dcc54fb3, same URLs), `manifest --update` → all 11 models current, `.skp` + `dependencies.yml` committed (`b8d522a9`, `71b2b569`). Site + brochure published. (overview/construction were stale from the rail-raise; neither aggregates the apron.)
-- [x] **Strip removal-path kinematics** — *RESOLVED 2026-11-06.* A flat-seat redesign was tried (on a wrong "trapped strip" assessment) and REVERTED — owner confirmed the strip slips out of the 45° chamfer fine; the real change was the latch (cam → draw latch, above), which no longer passes through the strip/lip, so release + lift-out of the chamfer is clean.
-- [x] **Near-stile clearance at Yd0** — *RESOLVED 2026-11-06: NO notch needed.* Verified in the live model: the left door-frame stile (50×20×3) + perimeter EPDM sit exterior of X0, while the near strip (X22–40) and its battens B1/B2 (X4–22) sit interior of X0 — no overlap (clearances: strip 22mm, battens 4mm). The exterior span latch is at Yd99–121 (~50mm clear of the stile's Yd0–50 span). Lift-out moves the strip up/interior, away from the exterior stile; the M10 door anchor (Z294–306) is above the strip top (Z282). Tightest gap = 4mm batten↔stile/EPDM (adequate; the EPDM compresses toward the frame).
-- [x] (2026-12-05: `_prism_xz` and the whole pipe family in `tbs_draw` — pipe, elbow, tee, flex, coil cord, clip run, arc wall — now honor the muted()/ghost context like `ruby_box`; every ghosted construction phase is uniformly ghosted, and water's muted EP context cables fade with it) **construction.skp — apron under the hinge panel ignores the phase-alpha convention (2026-11-13).**
-  Noticed in the live construction model: the light-trap pull-out apron stays **full alpha** (fully opaque)
-  in the subsequent build phases, instead of ghosting/dimming the way the other components do under the
-  construction-sequence phase-alpha rules. Wire the apron's per-phase `alpha=` into the construction DC
-  phasing (`generate_construction_model.py`; the apron is built in `generate_lighttrap_model.py` and reused)
-  so it dims in the phases where it isn't the active build — then re-send + save + Sketchfab-push +
-  `manifest --update` + commit per the model workflow.
-- [x] (2026-12-05: drawn from `left_floor_cantilevers()` with the floor-anchor sub-plate; walkway §5.2 wording tightened — only the grate lifts out) **lighttrap.skp — the left-walkway floor-leg cantilevers are not shown (2026-11-13).** The 5
-  floor-leg cantilever brackets (fixed posts on the floor + arms cantilevering over the tray) that carry the
-  left walkway / drum-exit punch-out sit in the cargo-door zone the lighttrap model covers, but the model
-  doesn't draw them — so the hinge-panel-swing-clears-the-fixed-cantilevers relationship (walkway §5.4:
-  cage underside Z130 passes over the Z115 posts) isn't visible. Add the floor-leg brackets to
-  `generate_lighttrap_model.py` (reuse `generate_walkway_model.py`'s builder if practical) → re-send + save +
-  Sketchfab-push + `manifest --update` + commit. *(Design note to reconcile in walkway §5.2 "Support": the
-  cantilever posts+arms are FIXED — only the grate lifts out; the panel swings over them — so the wording
-  "[the arm] lifts out with the rest of the left walkway" should be tightened to the grate lifting out.)*
-
----
-
-## 📐 electrical-sheet1 — ENERGY SUMMARY is hand-keyed (drifts) (2026-11-16)
-
-- [x] (2026-11-19 — wired to `calculate_energy_budget._energy_values()`; shore-recharge hours still a literal) The Sheet-1 ENERGY SUMMARY block (`summary = [...]` in `draw_sheet1`) hard-codes session Wh / sessions-per-charge / solar-sessions / peak-load with a "update when specs change" comment — it had gone stale (780 Wh / 492 W / 1.5) and was hand-reconciled to 837 Wh / 543 W / 1.4 on 2026-11-16. Wire these to the injected `energy:`/`fact:` values (or a small shared constant) so the diagram can't drift from the report.
-
-## ⏳ Light-trap parts-quote — pending research (2026-08-24)
-
-- [~] **Brush + holder — KEEP AS-IS for now (2026-08-24: "drive to completed blueprints, optimize cost later").** Leave `ll-wiper-brush` (#4 3/16″ est) + `ll-wiper-holder` (Tanis Al est) + the current drawing (Sheets 4/6/7) unchanged — the design is complete; only the price is an estimate. **Cost-optimization candidate for later:** Grainger 18A417 brush + 18A320 holder (confirmed 1/8″ backing pair, 3/4″/19mm trim; only in 10-packs → $270+$259 for a 4-need — expensive as-is; a by-the-foot source would cut it). If adopted later, re-spec the drawing/constants to 1/8″ backing/19mm trim → cascade Sheets 4/6/7/10.
-- [~] **Edge channel — KEEP AS-IS for now** (same "optimize later" call). `ll-edge-channel` stays est; candidate = McMaster 9001K723 (6063 Al confirmed, 3/64″ wall, $18.18/8 ft) + 8× L-clips still to source.
-
----
+- [ ] **Add a `zone` field to the `Part` dataclass** (`left` / `pinhole-wall` / `optical` / `right` / `exterior`, plus a neutral value for container-wide / fastener-stock items), populated per part and reconciled against the `equipment-layout-report.md` §1 zone table.
+- [ ] **Add a zone filter to the Master Shopping List page** — the same mechanism as the `?system=…` deep-link + chip bar (`scripts/publish.sh` tablesort JS); bump the JS `?v=`.
+- [ ] Decide whether the by-type BOM gains a **Zone** column.
 
 ## 🛠 Tooling / infra
 
-- [x] **Finish the left-rail-move (260) stale-value cleanup (2026-10 fab-tolerance sweep).** *DONE 2026-10-21.* Fixed the 3 named items — (a) the superseded bearer-beam/3-floor-leg comment block in `tbs_constants.py` rewritten to the current 5-floor-leg-cantilever design; (b) the drum-exit punch-out comment re-derived to the current values (reach 880 / 600mm punch-out over Yd 800–1560); (c) the spray-manifold end-X in `processing-tray-and-spray-bar.md` → the beam ends X=310 / X=4,599. Also swept the broader residue `check_consistency` CHECK A surfaced: `generate_walkway_diagram.py` (retired edge-beam header block → current cantilever; visible "TRAY RIM"/"FLOOR-LEG…" labels and `X=170/470/770/140` → `280/580/880/250`; stale inline `# NNN` comments), `generate_spray_bar_diagram.py` + `generate_floorplan_diagram.py` comments, and the stale `LEFT_WK_CANT_FOOT_X0 ≈147` comment (→110). Drawings were already correct (constant-driven); only comments + rendered labels were stale. *Left (ambiguous — not clearly left-rail residue): the Sheet-4 butt-joint "full-width edge beam (X=470)" + "X=470 bearer (Detail E)" refs, and walkway-report §post "sub-plate at X=140mm" (likely the sub-plate centre 0–280, i.e. current) — verify against the near/butt-joint geometry before touching.*
-- [x] **Remove the 23 reserved/unused fab-part constants (2026-10 fab-tolerance audit).** *DONE 2026-10-21.* Audited all 23: **17 DROPPED** (genuinely dead — `CORNER_PLATE_BEND_R` already gone; plus `UJOINT_HUB_L`, `UJOINT_BOOT_LEN`, `CAM_CLAMP_BASE_W/D`, `CAM_CLAMP_HOLE_SP`, `CAM_CLAMP_N`, `BRACE_T`, `EP_RISE_X_P`, and five redundant aliases of still-used constants: `RWK_HL`→`RWK_HL_TIP`, `SPRAY_BAR_HOLE_SP`→`SPRAY_BAR_NOZZLE_PITCH`, `SPRAY_BAR_BORE`, `SPRAY_BAR_HOLE_DIA`, `LT_EDGE_CHAN_N/RIVET_PITCH/END_BOLT/T/W`→`LT_HBAR_*`). **6 were CHECK-E false positives** — actually consumed by the facts-injection system (`EVAP_CFM_RATED`, `IBC_CEILING_CLEARANCE_MM`, `BLUE_SUPPLY_GAL`, `COLLECTION_FILL_L`, `LOST_L` via `facts.yml constant:` refs) or the dependency-map injector (`XSLIDE_N` via `cdm:`); their `# reserved` annotation was removed (and the stale `# = 630/434` comments on `COLLECTION_FILL_L`/`LOST_L` fixed to the computed 622/465). **CHECK E was taught** to scan `facts.yml` + `component-dependency-map.md` so facts/cdm-wired constants are no longer mis-flagged. CHECK E now reports 0 dead.
-- [x] **Tolerance/datum blocks — DONE 2026-10-14. Every tolerance/note block now renders via `draw_notes`.**
-  Swept the hand-rolled `fig.add_axes` + `Rectangle` + text-loop pattern onto `tbs_drawing.draw_notes` (bold
-  first-line title + bordered box): `generate_shelf_diagram.py` (`_tol_block`), `generate_pinhole_disc_holder.py`
-  (`_tol_block`, PDH sheet 3), and `generate_electrical_diagram.py` (the power-box notes block, sheet 9). All
-  output-equivalent (verified visually). **`generate_ibc_frame_drawing.py` was already compliant** — its
-  `_datum_tol_block` already called `draw_notes` (the TODO over-listed it from a text-match). Gotcha captured for
-  the future: `draw_notes` `pad_x`/`pad_y` default to `spacing`, which bleeds the border left of a fig-coord rect
-  — pass small explicit pads (see the shelf/PDH fixes).
-- [x] **Audit every sheet's page size — DONE 2026-10-14 (two passes).** Prompted by shelf-sheet4, where an
-  `aspect="equal"` data axes was narrower than the figure, so a figure-coord block floated in the right margin
-  *beyond* the title block. Fix pattern: size `figsize` so its aspect ≈ the data aspect (`xrange/yrange`) → the
-  data axes fills the width → the title block (drawn on `ax`) spans the whole page; keep side blocks in **data**
-  coords.
-  - **Pass 1 (horizontal):** a harness ran every generator with `Figure.savefig` patched to compare each sheet's
-    widest axes against the content x-union. 4 flags, all false positives (pinhole-panel, PDH sheet3/4 — title
-    block on a dedicated full-width axes; film-joint-options — concept diagram, no title block). Shelf already fixed.
-  - **Pass 2 (vertical — added after this pass MISSED a real one):** the horizontal check did **not** catch
-    `electrical-sheet5`, where the true-scale panel elevation (BAT 1 bottoms at `BA_H_LO`=160) ran **into** the
-    title block (bottom 7% of `ylim`). Found by eye, fixed (dropped the ylim floor). Then patched `title_block`
-    to flag content dipping into the bottom title-block band: re-ran the whole set → electrical-sheet5 clears, plus
-    4 **floor-background false positives** (lighttrap-sheet1, walkway-sections 3/4/5 — a ground/floor fill reaches
-    the band but the white-filled title block sits cleanly below it; verified sheet3 + lighttrap by eye).
-  - Canvas-edge clipping stays covered by `tidy_labels --overflow` (0.16 = zero genuine clips). No other sheet needs
-    a page-size change. (Lesson: a title-block overlap can be **vertical** — content dropping into the band — not
-    just a horizontal float.)
-- [~] **Model-aggregation — Phases 0–3 DONE** (overview is now a thin aggregator; full history in [`model-aggregation-plan.md`](model-aggregation-plan.md)). Phase 3 (2026-10-10) added the `lint.py` ratchet gate `gate_overview_aggregation` locking overview to its sanctioned builder set, so it can never silently re-grow an owned builder and drift from its sub-model. **Remaining (optional polish, not blocking):** the two orphans `shelf` + `light_seal` are allowlisted as accepted (no sub-model home) — if a `context`/furniture owner is created, move them there and drop the allowlist entries (the ratchet flags the stale entries to keep the move honest).
-- [x] **Label-overflow sweep — RESOLVED 2026-10-10.** The old `--overflow` measured each label vs its
-  **axes data-box**, which over-reported badly: ~136 flags, but with `bbox_inches="tight"` (the house convention
-  on most sheets) the canvas expands to include any margin label, so nearly all were deliberate margin captions
-  that render fine. **Fixed the check to measure against the FIGURE CANVAS edge** (the real clip boundary) and
-  skip tight saves entirely — the only save that can cut a label. Genuine clips found + fixed: **ibc_frame Sheet 1**
-  (cut-list + datum/tolerance blocks off a full-bleed axis → widened the margin), **tray_slope + grp_cutplan**
-  (edge scale/coordinate labels → gave the saves `bbox_inches="tight"`). Diagram set now reports **zero genuine
-  canvas clips**. Remaining `--overflow` output is CROWDED advisories only (title-block labels deliberately close;
-  bbox-whitespace over-reporting on multi-line labels — confirm on crop-zoom, not gating).
-  - ✅ **spray_bar Sheet 7 `+192%` off-left FIXED (2026-09-28)** — it was a hidden DUPLICATE beam-section label
-    on the nozzle panel; dropped it (beam is called out on ax_cf + dimensioned on ax_nz).
-- [~] **3D single-owner dedup pass (2026-08-18) — cleaned the cross-file duplicate emitters.** Built the
-  `lint.py` ratchet gate (no NEW cross-file duplicate emitter) and consolidated each cluster to a single owning
-  builder: **electrical** (em owns cable trunking, inverter box, master switch), **Fan B box** (lighttrap),
-  **processing tray** (overview `processing_tray(alpha=)`), **walkway Far/Near** (wm `far_deck()`/`near_removable_deck()`),
-  and (2026-10-01) **Fan-B mount band** → `lt.fan_b_mount_panel(alpha)` (lighttrap swings it, overview draws it
-  static) + **tray sump strainer foot** → `cp.sump_strainer_foot()` (cp owns, pw calls). Both dropped from
-  `_EMITTER_DUP_ALLOW`; the Fan-B band extent was resolved by the swinging-panel reconciliation (473×943, bottom
-  at the floor-gap line 282 — single-sourced across 2D + 3D). **REMAINING (accepted, no action):**
-  The 3rd finding is accepted:
-  - **Pinhole wall (mini_tbs)** — ACCEPTED as-is: mini_tbs is a scale toy (BOX_W×BOX_H), pw a real wall section;
-    different representations (like the context floors). No action unless mini_tbs is retired.
-  (The 2 `Floor`/`Floor (context)` ghosts are permanent allowlist — featureless per-model context.)
-  - **(2026-10-09) within-file dedup** — the film-plane captured-skate carriage (rollers/axles/keepers/carriage
-    plate/retainer bolts/cam-brake) was duplicated between `corner()` (install) and the `movement()` demo; the
-    demo copy had drifted (missing the axles/keepers/brake). Extracted to `corner_skate_parts()`, now shared by
-    both — `corner()` output byte-identical, Movement scene completed.
+- [ ] **SketchUp Author metadata:** set Author on all 11 `.skp` from the generators (where name/description are stamped on `--send`); check SketchUp persists it across save → reopen first (name/description do not).
+- [ ] **Generated `.rb` leftovers:** `src/models/archive/right-cantilever-study.rb` is still tracked (a frozen study with no generator) — delete it (git keeps it) or keep it as an archived record; consider writing the regenerated `src/models/*.rb` to a temp area instead of the repo tree.
+- [ ] **Fastener catalog follow-ups:** 2D sections still draw most fastener heads/nuts from their own constants (only the tray seam section reads the catalog) — convert as each sheet is next edited; rivet nuts, weld nuts, tee-nuts, CD studs and P-clip screws are drawn from their own constants, not the catalog (95105A207, the CD studs and nuts have no drawing on file).
+- [ ] **Overview orphan:** `shelf` is the one allowlisted overview builder with no sub-model home — move it if a context/furniture owner is created (the aggregation ratchet flags the stale entry).
+- [~] **Solid-joint seam audit (3D readability):** `check_interference.py --solids` lists same-color solid interpenetrations (`weld` / `BUTT?`). Remaining: the RWk long-beam ends poke ~8mm into the 8mm wall-cleat back-plates — inset each by the plate thickness so it butts; a sanction list for the by-design ones (filter cap↔port ×6 molded, bar↔D-ring holder, the welded L-cleats). Run against overview for the full list.
+- [~] **Pipe-through-surface seam audit (3D readability):** `check_interference.py --pipes` finds 13 pipes crossing a panel/wall/plate's full thickness (pump-mount ply shirt, rear panel, drain-riser spine, tray floor). Fix each: a collar/grommet ring at the face, or split the pipe so each side butts.
 
-- [x] **`check_interference.py --bolts` — orientation/grip lint — DONE 2026-10-22.** The read-only pass flags
-  every structural grip bolt EDGE (< 1.5·D to a member edge), FLOATING (pierces nothing), or PROJECT (shank past
-  the grip). **Wired as a ratchet:** `--write` now appends the `--bolts` section to the committed
-  `interference-report.txt`; a `_SANCTIONED_BOLT` baseline tags each flag `[OK <reason>]` or `[OPEN]`; and a
-  `lint.py` advisory warns on any `[OPEN]`. Re-triaged against the live overview model (the 2026-08-17 list was
-  stale — RWk J6 is already fixed at `RWK_J6_EP_H=190`): all 24 current flags are benign (fastener-type /
-  precision-mechanism / non-structural-edge-member / drawn-D / AABB artifacts) and sanctioned with reasons; 0
-  OPEN. **Deferred (nice-to-have, not blocking):** a `bolted_joint()` emitter so orientation is
-  correct-by-construction (tracked in `skills/skill_fastener_convention.md`).
+## ⏳ Light-trap parts — optimize later (2026-08-24)
 
-- [x] **Reconcile ALL 3D builders — the models are partial VIEWS of ONE design, not alternatives (2026-08-17, HARD PRINCIPLE) — DONE 2026-10-22.** The detection is complete (see the CHECK G note below); the principle is enforced by the `lint.py` emitter ratchet + geometry-equality harness + the new audit CHECK G. A design change must reflect in **every** model when they regenerate; the
-  model must not drift. The GOOD pattern already exists — the IBC front bars are one shared builder
-  (`generate_corridor_water_panel.py` `tote_restraint()`) that overview/ibc-stack/water all call, so the
-  4-bar + cleat + M12×65 + hex-bolt changes flow to every model on regen. The DRIFT RISK is **dead/divergent
-  re-implementations left lying around**. **PROGRESS 2026-08-17:** `ibc_rack()` (the OLD single-portal 2-bar+stub
-  front-bar frame, X4734) was RELOCATED out of the live `generate_sketchup_model.py` into its sole consumer, the
-  archived right-cantilever study — so the live module can no longer accidentally re-wire it (overview can't
-  silently revert). **AUDIT DONE (2026-09-28):** swept every model builder — **no new/untracked duplicate
-  emitters**; every multi-model component resolves to ONE shared builder the other models *call*, except the 5
-  already-tracked clusters (2 live BLOCKED drifts = Fan-B band + tray sump foot [see the dedup item ↑], 2
-  accepted = pinhole-wall representation + walkway-bracket LOD, 2 permanent Floor ghosts). The existing detection
-  is two-tier in `lint.py`: the static `_cross_file_emitter_dups()` ratchet (name + `ruby_*` literal) **plus** a
-  runtime geometry-equality harness (`_DUP_PAIRS`/`_record()`) for same-part-different-label copies (EP core,
-  walkway bracket). **DONE 2026-10-22 — `check_consistency.py` CHECK G** (audit-side mirror of the commit ratchet,
-  no reinvention): Layer 1 calls `lint._cross_file_emitter_dups()` + the `_EMITTER_DUP_ALLOW` allowlist, Layer 2
-  runs the `_DUP_PAIRS` geometry-equality harness, Layer 3 is the name-alias net (`_EMITTER_ALIASES`) so a same-part
-  copy under a DIFFERENT label can't slip the literal match. Running it unconditionally also **exposed + fixed** two
-  latently-broken lint harnesses: `_record`'s `box` stub missing the new `mute` kwarg, and the **walkway-bracket
-  `_DUP_PAIRS` pair retired** (the aggregation refactor made `walkway_brackets()` a single shared builder — no
-  re-implementation to compare). EP-core geometry agrees; alias net exercised (context-floor group).
+- [~] **Brush + holder — KEEP AS-IS for now** ("drive to completed blueprints, optimize cost later"). Candidate later: Grainger 18A417 brush + 18A320 holder (1/8in backing, 19mm trim; 10-packs only, $270 + $259 for 4 — a by-the-foot source would cut it). If adopted, re-spec to 1/8in backing / 19mm trim → Sheets 4/6/7/10.
+- [~] **Edge channel — KEEP AS-IS for now.** `ll-edge-channel` stays est.; candidate McMaster 9001K723 (6063 Al, 3/64in wall, $18.18 / 8 ft) + 8 L-clips to source.
 
-- [x] (2026-12-07: closed — every model's per-model pass is 0 OPEN, see below) **`--solids` larger sanctioning pass (model-wide, beyond the named categories).** The
-  `check_interference.py --solids` sanctioned list currently covers only the categories triaged in the
-  walkway/IBC/light-trap/fan/tray work (one-piece formed parts, compression seals, bearing fits, liquid
-  contents, seated connections). Run model-wide it still surfaces **~164 OPEN in the film-plane corner
-  gimbal alone** (U-rail↔depth-rail, cross-slides, gibs, UHMW pads, trolley/U-joint) plus a few other
-  mechanisms — mostly intentional one-piece/bolted/bearing overlaps that just aren't classified yet. To
-  make `--solids` report globally clean: walk each mechanism, butt/notch the genuine fused-seam defects,
-  and extend `_SANCTIONED_SOLID` with the rest (each with a reason). Larger effort; do per-mechanism.
-  - **PASS 2026-10-22 (overview, live):** sanctioned the UNAMBIGUOUS classes — welded frame joints
-    (drum frame rails↔posts/rails/axle-beams/channel-support strips), one-piece parts (EP shroud,
-    rear-panel bracket, formed channel strip), molded filter housings, bearing stub↔flange↔collar fits,
-    welded wall-hanger L + RWk ribbon cross-beam + D-ring holder, telescoping arm/pole, continuous
-    feed-hose. **110 → 56 OPEN (41 → 95 sanctioned).** RESIDUAL — **56 FLAGGED for a seat/slot-depth
-    design review** (NOT sanctioned from geometry alone, per owner call): the Light-Trap HOUSING SKIN
-    seats (~48: H-mullion↔arc/band/cap/skin/rim/edge-channel/wiper, cap↔rim-angle, arc↔rim-angle — incl.
-    the 4,023/1,835/963/691 cm³ ones), the **film-plane 2×2 angle frame corners** (4, bolted — lap vs
-    butt?), and the **carriage-plate↔clamp-spacer** stack (4, film-plane precision). Confirm each as
-    as-designed → sanction, or fix the box-model → butt. No model geometry changed this pass.
-  - **GROUP 1 (Light-Trap housing/drum) RESOLVED 2026-10-22.** Owner review found the 3D `--solids` numbers
-    there are AABB over-counts — the LT is thin CONCENTRIC ARCS (housing Ø800, drum/rim Ø755) + slotted/seated
-    skin, so bounding boxes over-count while surfaces seat or clear. Sanctioned the 17 housing/drum skin
-    pair-types (each with its reason) and **fixed one genuine 2D bug the review surfaced** — RLT Sheet 4's
-    shell→cap lap drew the shell ~50mm past the 25mm rim lip (now `LIP+125`, flush at `LT_LAP_H`).
-    **56 → 8 OPEN (95 → 143 sanctioned).** Residual 8 = Group 2 (film-frame 2×2 corners) + Group 3
-    (carriage↔clamp), still pending review.
-  - **OVERVIEW set CLOSED 2026-10-27 (Groups 1–3 all resolved).** Group 2 = film-plane perimeter-frame
-    corners — 45° mitered + TIG-welded (film-plane Sheet 17), box-model full-length-overlap artifact →
-    sanctioned. Group 3 = spray-bar wheel-carriage — the beam clamp + spacer sandwiches the beam AND the
-    carriage plate (SPRAY BAR Sheet 10), bolted stack → sanctioned. The review also fixed two real 2D
-    drawing bugs (light-trap Sheet 4 shell overshoot, Sheet 10 beam-notch rivet) + added the beam-notch
-    light-seal. **`--solids` is PER-ACTIVE-MODEL**, so this cleared the OVERVIEW doc only. **REMAINING — a
-    per-sub-model pass:** ~~`lighttrap`~~ **CLOSED 2026-12-05 — 0 OPEN / 115 sanctioned** (the last 5 were
-    real: a duplicate near opening-edge stile coincident with the leaf free-edge stile — removed — and the
-    near/far bay top+bottom beams running 50mm into the stiles — now butt their faces). Still to do, each as
-    its own `--solids` pass against that live doc: ~~overview~~ (re-check CLOSED 2026-12-05 — 0 OPEN / 169;
-    the 25 new hits were sub-features of one valve/fitting, now matched by the same-tag `_COTS_SUBFEATURE`
-    rule), ~~film-plane-mechanism~~ (CLOSED 2026-12-05 — 0 OPEN / 61; 106 of the 126 were the Corners,
-    Movement and Shell scenes re-drawing the same rails — the check now skips pairs whose tags never share a
-    scene; the rest were one formed channel's web/flanges + the 4040N12 clamp on its input stub),
-    ~~ibc-stack~~ (CLOSED 2026-12-05 — 0 OPEN / 30, already covered by the existing classes), ~~walkway~~ (CLOSED
-    2026-12-05 — 0 OPEN / 16), ~~spraybar~~ (CLOSED 2026-12-05 — 0 OPEN / 6), ~~electrical~~ (CLOSED 2026-12-05 — 0 OPEN / 5), ~~water~~ (CLOSED 2026-12-05 — 0 OPEN / 40), ~~construction~~ (CLOSED 2026-12-05 — 0 OPEN / 222: the BR rail end flange, the Chem Shelf hinge
-    and the cam latch through the free-edge stile were real and are fixed — the latch now mounts on a bridge tab), ~~mini-tbs~~ (CLOSED 2026-12-05 — 0 OPEN: the junction
-    walls' tops stopped under the top flaps), ~~pinhole-disc-holder~~ (CLOSED 2026-12-05 — 0 OPEN).
-    **The per-sub-model `--solids` pass is COMPLETE: every model is 0 OPEN.**
-  - **Film-plane blueprint Phase-0 triage (2026-09-05, `filmplane-bp`).** Ran `check_interference.py`
-    against the live `film-plane-mechanism` model. **Pipe/solid OPEN = 0.** `--solids` = **165 OPEN**,
-    dominated by U-channel **web↔flange self-overlap** (one-piece extrusion modeled as boxes — intentional),
-    seated **rail↔frame** contacts, and **stub↔bore** fits — no fused-seam defect in the sample; matches the
-    "mostly intentional, just unclassified" characterization above. The detail sheets (12–20) draw these as
-    designed. Full `_SANCTIONED_SOLID` classification stays THIS separate task, not the blueprint.
-    `--bolts` = **21 flags, none a genuine structural defect:** the frame-corner **7mm<9mm** (×8) is M6 into
-    the purchased **McMaster 4040N12 shaft-support clamp** (catalog-fixed hole pattern, precision fit — NOT a
-    1.5×D-in-steel structural grip; can't widen/move a bought part's hole), frame-corner "in Input stub 3/8"
-    (4.8<9) is a worst-edge artifact (can't get 9mm edge in a 9.53mm stub), thumb-screw/rail-fixing PROJECT
-    33mm is by-design (graspable), IBC wall bolt 18<21 is nominal-OK. **These precision/catalog bolts should
-    be added to the `--bolts` `_MECH_KEYS` filter** (deferred — lint hygiene, not blueprint).
-  - **Two bolt flags for ALVIN, outside the corner-mechanism sheet scope:** `Foot anchor M12 edge 5mm in
-    Frame rail (Yd)` and `FP combined beam TEK screw 55mm past grip` (far-left combined beam, Sheet 11 area) —
-    the TEK projection looks like a real drawn-length issue; worth a separate look, not part of Sheets 12–20.
-  (Scoped out of the 2026-08-16 named-category pass.)
+## ⚡ Parts firm-up — by when actionable
 
-- [~] **Solid-joint seam audit + butt-vs-weld convention (3D readability).** Overlapping same-color solid
-  members render with NO seam line, so distinct parts read as one fused piece (found 2026-08-14 at the IBC
-  retaining-bar → corridor-upright joint — the bar ran *through* the post). **TOOLING DONE (2026-08-16):**
-  `check_interference.py --solids` lists SAME-color solid↔solid interpenetrations (3-axis overlap, so butts
-  don't flag) above a volume threshold, sorted, each tagged `weld` or `BUTT?` (bolted/cleated). Convention
-  codified in `skills/skill_model_consistency.md` (§Readability seam audits). **REMAINING — triage + fix:**
-  the pass reports ~60 on the water model (33 `BUTT?`); most `BUTT?` are actually welds (foot-plate↔post,
-  filter cap↔port = molded). **PROGRESS 2026-08-17:** **RWk J6 backing plate ↔ frame rail** — FIXED (see the
-  J6 item above; the plate now butts the rail top). **RWk end beam ↔ long beams** — already butts (right_walkway_
-  cantilever lines 950–953). **REMAINING:** the RWk **long-beam ENDS ↔ wall-cleat back-plates** (the inner/outer
-  beams run to Yd0/C_WID and poke ~8mm into the 8mm cleat back-plate) — inset each beam end by the plate thickness
-  so it butts. Readability only (not a real clash); do it when **overview/walkway** is open (can't verify against
-  the live ibc-stack). Also on ibc-stack `--solids`: **9 OPEN are by-design** (filter cap↔port ×6 molded, bar↔
-  D-ring holder, the two-leg welded L-cleats) — pending a **sanction list** in check_interference so they stop
-  flagging. Run against the **overview** model (has all structural members) for the full list. (2026-08-14.)
+**When blueprints are final**
+- [ ] **Front-bar J2/J7 joint — crush through the hollow bar.** Each L-cleat runs 1 horizontal M12×65 through the L's vertical leg + the bar's 50mm web (both 3mm walls) with a 40×50×8 backing plate; torquing can still draw the web together. Resolve with the fabricator at quote: an internal crush sleeve at each bolt, then reconcile through Detail B / parts.py / 3D. **Do NOT "restore M12×40"** (see fastener-standardization.md).
 
-- [~] **Pipe-through-surface seam audit (3D readability) — same class as the beam fix above.** A pipe
-  passing *through* a surface (plywood panel, wall, plate) shows NO seam/butt line — reads as fused into the
-  panel. **TOOLING DONE (2026-08-16):** `check_interference.py --pipes` flags pipes whose centerline crosses
-  the FULL thickness of a panel/wall/plate slab and emerges the far side. On the water model it finds 13
-  penetrations: **pump-mount ply shirt** (suction entries + Cct-C power branches), **rear panel (18mm ply)**
-  (DV merges, X-port drains, suction), **drain-riser backing spine**, **processing tray floor** (sump→P-04
-  drain). **REMAINING — fix each:** either (a) draw a short collar/grommet ring at the face, or (b) split the
-  pipe so each side butts it. Each fix = generator edit + re-send (single-writer). (2026-08-15.)
-
-## ⚡ Parts firm-up tracker — buckets by when they're actionable
-
-### Bucket 1 — ACTIONABLE NOW
-- [x] **Aug 2026 full re-price — SWEEP COMPLETE across all 6 systems (2026-08-01); CLOSED 2026-10-07.** The re-price is done: every system is firm-priced on its material drivers, prices were re-verified on each part touched through the autumn design work (lighting, conduit clips, fan-B/evap reconciliations), and the only remaining items are the **deliberate firm-at-build deferrals** below (fab quotes, steel-yard bulk, at-purchase confirms) — by the material-now/fab-later rule those are not open work, they firm at order. electrical / water / spray = 100% firm-priced; film / ibc-frame / shelf = material drivers firm, fab + bulk-steel deferred (rule below). Grand total settled **$25,874 / $30,346 / $36,874**. Notable moves: spray beam → single 16 ft 0.062in SS tube (no butt weld, sag-checked, −$394); corner L-plates $58.90 ea; U-joint boots, GHS labels, citric acid, pH buffers, zip ties, powerpole, blade fuses, ph-cal all firmed; wall-seat-saddle split into 8mm/10mm plate lines; bolt-m12x40 → 18-8 SS 92314A744. **Rule established** ([[feedback_material_now_fab_later]]): quote RAW MATERIAL now (the driver); defer fab (cut/bend/weld) to post-blueprint; bulk structural steel = steel-yard/freight quote, NOT online cut-to-size (which caps at 96in + overprices ~3×). **Deferred (owner-side, not blocked on me):**
-  - **Fab quotes (post-blueprint):** film cross-slide assembly (¼in bar firm $134.73, + UHMW/gib/fab), the 2 wall-seat-saddle plate cuts + weld.
-  - **Steel-yard bulk quotes:** `ibcf-rhs`/`ibcf-feet`/`ibcf-wall-backing` (2×2×⅛ A500 + A36 plate), `shelf-steel-shs` (1×1×⅛ A500 6 m). Estimates are realistic bulk figures.
-  - **At-purchase confirms:** `shelf-folding-stays` + `shelf-transport-latch` (zinc chosen, estimates hold).
-- [ ] **Master-BOM SKU backfill.** Branded rows that don't yet carry a registry `part_no` — the supplier paste-check; each SKU auto-appears in the master on the next `--inject`. **2026-11-07:** firmed the M12×30 foot/leg bolt (`ibcf-foot-bolt` + `walkway-leg-bolt`, McMaster **91280A716** $21.12/25 → $0.85 ea; panel... ibc-frame +$5, walkway +$7, grand total +$12) + the light-trap fastener-lot F4 set screw (**91390A139**) + F5 rivet-nut (**95105A143**). The remaining `SKU pending` rows are all **fab/machined** items (pinhole discs/plates/anodize, pivot-post hub, front-board, shutter) → shop quotes, tracked under *Fab estimates*, not catalog SKUs.
-### Cost-reduction opportunities (grounding — analysis 2026-07-31)
-Ranked by saving potential, analogous to the SS→ALU depth-rail switch (`fp-u-channel` $2,173→$328). Each
-needs a dedicated follow-up to model + cascade before committing. Cost by system for context: chemistry
-$5,466 · film $4,216–4,572 · container $2,300–4,300 · electrical $3,431–3,496 · water $3,370 · walkway
-$1,979–2,825 · lightlock $2,046–2,516 · tray $1,583–2,271.
-- The top-ranked lever — **ferric ammonium oxalate** ($4,026) — is a *sourcing* move (bulk supplier /
-  trim the rich coat tier), not a design change, so it has **no design-phase impact → deferred to Bucket 3
-  (construction)**, 2026-10-14. The remaining desk-doable levers here are all material swaps already captured
-  above or in Bucket 2.
-
-### Bucket 2 — ACTIONABLE WHEN BLUEPRINTS FINALIZED (v1.0)
-- [ ] **Front-bar J2/J7 joint — crush through the hollow bar (design review at quote time, 2026-08-17).**
-  Each L-cleat runs 1 HORIZONTAL M12×65 through the L's vertical leg + the bar's 50mm web (both 3mm web walls),
-  with a 40×50×8 backing plate on the far web. The backing plate stops the far wall dishing under the nut, but
-  torquing a bolt through both walls can still draw the 50mm web together (crush) — resolve before fab: add an
-  internal spacer/crush-sleeve at each bolt. Decide with the fabricator at quote; then reconcile the spacer part
-  through Detail B / parts.py / the 3D. **Do NOT "restore M12×40"** — the single horizontal M12×65 through the
-  tall web is the confirmed design of record (the 2× M12×40 vertical joint left only ~3mm edge; reverting
-  reintroduces that defect — see fastener-standardization.md).
-- [x] **Fastener standardization — DONE (decisions complete; residual is blueprint-gated / user-sourced).** All per-family decisions landed (M5 retired, M6 nut merge, M8/M10/M12/M4 settled → ~7 metric lengths from ~12); full record in `fastener-standardization.md`. Remaining itemization is blocked on blueprint dims (tracked in the BOM-gaps table) and the `SKU pending` rows are sourced at order by rule — nothing left to decide:
-  - ~~**Tilt-swing board** fastener itemization~~ — **CLOSED (moot): the tilt-swing mechanism was RETIRED
-    2026-09-21** (optically inert) and replaced by the pinhole disc holder; its off-registry fasteners
-    (M8×1.0×80 / M12×45 / M16×55 / M6 set screws / dowels) went with it. The successor's fasteners — 4× M6
-    mount bolts + 4× M6 thumb screws — are already itemized in `parts.py` (`front-board` system) and carry
-    firm SKUs. See `fastener-standardization.md` §Front board.
-  - ~~**M5 → flange bolt + nyloc**~~ — **CLOSED (superseded):** the chem-shelf ply-primary redesign retired M5
-    by moving the ply attachment to **¼-20 pronged tee-nuts** (not a flange-bolt fold) — the flange-bolt
-    prediction was overtaken. No M5 remains anywhere. Chem-shelf blueprint is fab-complete (datum/tolerance
-    block added 2026-10-14). See `chem-shelf-blueprint-spec.md` + `fastener-standardization.md` §M5.
-  - ~~**Filter bracket 244718 — confirm URL + price**~~ — **DONE:** `filter-skid-frame` carries the Fresh Water Systems URL + firm $10.50 (bracket-only Pentair 244718, 2026-09-07). Residual fastener itemization (M4 grubs, pivot M12 anchors) is **blueprint-gated** per the BOM-gaps table in `fastener-standardization.md`; the `SKU pending` rows are user-sourced / firm-at-build by project rule.
-- [ ] **`pinhole-shim`** — Lenox SS-3/8-DISC laser-drilled pinhole; firm via RFQ once the optics drawing set is design-complete.
-
-### Bucket 3 — ACTIONABLE ON BUILD
-- [ ] **Ferric ammonium oxalate — chemistry sourcing lever, DEFERRED to construction (2026-10-14).** $4,026, the
-  biggest single line (`amfe-rich/standard/lean` = $2,196+$1,098+$732 @ $64.20/kg; plus `ferri-rich` potassium
-  ferricyanide $582). It's a **sourcing** lever — bulk/cheaper supplier, or trim the *rich* coat tier (even 15% ≈
-  $600) — NOT a material swap or a design change, so it has no bearing on the design phase. Run the chemistry
-  sourcing pass at order/construction time, then cascade through `parts.py` → `costing.py`.
-- [ ] **Container corrugation depth — PARKED pending physical measurement (EARLY procurement gate, post-blueprints).** The design side is CLOSED and robust to the unknown: `CONTAINER_CORRUGATION_DEPTH=30` (conservative max of the 25–30mm ISO side-wall range), the IBC wall-hangers use **M12×70 partial-thread** sized for the 42–54mm worst-case grip, and the BOM already carries **2 shim washers per bolt** (`91166A290`) to pad the grip if the real wall measures shallower. **Gate action (do FIRST, before ordering any wall fastener / bracket plate):** once the actual container is on site, **measure the real side-wall corrugation peak-to-valley**; if <30mm, confirm the shim count and whether M12×70 can drop to a shorter partial-thread length; apply **A36** to the final bracket-plate specs. No desk work possible — needs the physical container.
-- [ ] **Walkway grating.** American Grating is primary (~$830 public list, banded $830–$1,050 for freight/cut); get the **firm cut quote + SoCal freight** at build. **McNichols is a FIRM SHIPPED fallback: 2× 48″×144″ @ $796.77 = $1,593.54 + $456 freight = $2,049.98 shipped (firm 2026-07-24)** — ~2× the American estimate, and its 4′×12′ sheet would re-nest the cut plan if chosen.
+**On build**
+- [ ] **Fab RFQ — one package** (owner 2026-12-23): all 37 local-fab lots + machining, powder coat (one flat-black batch; confirm the IBC subassemblies fit the oven, else paint the frame), anodize and waterjet to 2–3 shops together (~$3.6k low–high spread). Includes every `*-fabrication` line (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`), the film-plane fab (skate carriage, cross-slides, cam clamp), `sp-pivot-post` collar, `pdh-waterjet` + `wall-frame-adapter-fab`, the skate guide-bracket + lip fab, waterjet of the 2 drum caps (Ø749 from the 5/16in plates) + the 2 Ø240 mount discs (from the 1/2 × 12 × 24in plate), and the **drum hub stubs** (`ll-stub-shafts`, light-trap Sheets 5–6: upper one-piece turned 1045 Ø127 → Ø75 h6 seat + Ø116 flange, 6× M8 on Ø95.5, DIN 471 groove, M10 tapped end; lower plain Ø75 h6 × 34.65 with Ø30 spigot, 4× M8 tapped end face, 2× DIN 471 grooves).
+- [ ] **Ferric ammonium oxalate — chemistry sourcing lever** ($4,026, the biggest single line; plus `ferri-rich` $582): bulk / cheaper supplier, or trim the *rich* coat tier. Run at order time, then cascade `parts.py` → `costing.py`.
+- [ ] **Walkway grating:** American Grating primary (~$830 list, banded $830–$1,050); get the firm cut quote + SoCal freight. McNichols firm shipped fallback: 2× 48 × 144in, $2,049.98 shipped (2026-07-24) — its 4 × 12 ft sheet would re-nest the cut plan.
 - [ ] **Container** — `container-20ft` (±$1,500) + `container-delivery` (±$500), firm at purchase.
-- [ ] **Fab estimates.** All `*-fabrication` lines (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`) + `tray-ss-sheet`, the film-plane fab (skate carriage, 304 cross-slides, cam clamp), and the `sp-pivot-post` collar — quote to shops once the drawing set ships. ≈±$1,500.
-- [ ] **Buy the film-plane U-joints (`fp-ujoint`).** Belden **SSNBUJ750x3/8KB** (Grainger **41D816**) — needle-bearing, 3/8" keyway + set screw, stainless, 45°, factory-booted. **$252.13 ea × 4 = $1,008.52**, + 8× 3/32×3/64 SS machine keys (`fp-ujoint-key`, ~$6–10 lot) + keyseat the 3/8" stubs. Firm-priced (2026-08-13); purchase at build. **Confirm the set-screw torque spec with Belden/Grainger** (datasheet gives static breaking 95 in-lb only). Supersedes the retired plain UJ-SS750x375 + separate 806VF1 boot.
-- [ ] **IBC flex-connection `s60-reducer` interface (bench).** The sourced reducer (Charlotte `PVC021071300HD`, 2"×1" Sch-40) is **spigot×slip (solvent-weld)**, but the tote adapter (Granatan S60→2") outputs **2" MALE NPT** — a spigot×slip bushing is glue-only, so it needs a **2" MPT×socket transition** to mate (or swap to a **2"FNPT×1" reducer**). Verify/resolve the tote-adapter interface at the bench. (2026-07-29.)
-- [x] **IBC flex-connection clamp size (bench).** `ibc-flex-clamp` is an Apollo **#12** (½"–1¼", `IDL0410PK`). The flex hose is cut from the 1"-ID / **1¼"-OD** tray-suction coil, so over a barb the OD approaches/*exceeds* the #12's 1¼" max — **verify the #12 closes and seals; step up to #16 if it bottoms out.** (2026-07-29.) — Everbilt 6720595 3/4–1-3/4in, 2026-11-30.
+- [ ] **Film-plane U-joints (`fp-ujoint`):** Belden SSNBUJ750x3/8KB (Grainger 41D816), $252.13 × 4 + 8× 3/32 × 3/64 SS keys (`fp-ujoint-key`) + keyseat the 3/8in stubs. Confirm the set-screw torque spec with Belden/Grainger (datasheet gives static breaking 95 in-lb only).
 
----
+## Blueprint leftovers
 
-## ★ MAJOR MILESTONE — manufacturing-ready blueprints (ALL drawing sets) — OPEN
-
-_the call (2026-07-16): the current 2D sets are arrangement-faithful schematics (true-proportion +
-topologically correct, reconciled to the 3D) but NOT manufacturing blueprints. The milestone is a
-**definitive, dimensionally-correct, shippable-to-a-fabricator drawing package for EVERY subsystem** —
-precise hole positions, tolerances, fastener callouts, datums, section views, material/finish, driven
-parametrically from `tbs_constants` so they can't drift. Do the **film-plane corner mechanism FIRST** (below)
-as the template, then roll the same standard out across all sets (film plane, water/tray/spray, IBC frame,
-walkway, hinged panel, light lock, electrical, optics, …)._
-
-**► Blueprint-readiness audit — ALL systems reviewed 2026-10-10 (7-way parallel).** Result: **6 of 7 subsystems are manufacturing-ready blueprints; water/tray/spray is the one genuine gap.**
-- ✅ **Film-plane** (template) — fab Sheets 13–18 fab-grade, datum/tol scheme Sheet 9, fastener schedule Sheet 12. Polish: sparse explicit hole-Ø drill callouts; rail/saddle (13/18) outside the Sheet-9 tol block.
-- ✅ **IBC frame + plate schedule** — cut list, datums/tol, weld map+schedule, 1:1 plate details, fully-dimensioned cantilever arm. Stacking set = GA (correct). J1 mark on Sheet 1. **DONE 2026-10-12:** floor anchoring adopted the **sub-plate (strongback) standard** — feet/legs bolt to a shared steel plate self-tapped into the cross-members (container cross-members aren't standardized; ISO 1496-1). J1→J1a/J1b (IBC) + WF4→WF4a/WF4b (walkway) across §3.4a/§5.1a + parts/costing + blueprint-specs + the new `floor-anchor-map` 2-sheet diagram; cost cascaded.
-- [ ] **Wall corrugation — measure on the ACQUIRED container.** Rib pitch (457mm nominal; not in ISO 668 or a US standard), corrugation depth (30mm assumed — sets every wall-bolt grip) and the outer trough opening (the 100/120mm walkway reinforcing plates must bridge it). Cut every wall-bolt crush sleeve (walkway WF6 + IBC hangers + film-plane saddles/flanges + hinged-panel stay anchors, M16) to the measured hollow, and confirm each sleeve lands on a corrugation flat (the M16 stay sleeve is Ø34.9). Re-station the near/far walkway brackets and re-check the M12×70 length in walkway_load.py if they differ.
-- [ ] **Floor-anchor sub-plates — finalize on the ACQUIRED container.** Plate dimensions, members spanned, and TEK count are container-dependent (§3.4a / §5.1a): on receipt, survey the cross-member stations + door-end sill + any forklift pockets, then cut each plate and drill its on-site TEK clearance holes to the surveyed steel. (IBC ~650×450×8; walkway ~1900×350×8 continuous — both representative.)
-- ✅ **3D models — floor-anchor sub-plate + shortened post (`FLOOR_PLATE_T`).** DONE 2026-10-12: `cp.frame()` + `walkway_model` carry the sub-plate (under the IBC feet + the continuous walkway sill→tray plate), feet/legs raised onto it, posts cut shorter by the plate thickness (frame top fixed), J6 backing-plate follows the raised ring. All **6 models re-sent → saved → pushed to Sketchfab → committed** (overview, walkway, ibc-stack, water, film-plane-mechanism, construction); `manifest.py --check` = all 11 current; `check_interference` = 0. (Residual `check_consistency` "FLOOR_PLATE_T only in 2D" on the ibc-frame pairing is the pre-existing shared-`cp.frame()`-module heuristic artifact, same as `IBC_FOOT_PLATE_T`/`IBC_FRAME_RHS`.)
-- ✅ **Winged-TEK SKU URL backfill — DONE 2026-10-12.** `ibcf-floor-tek` + `walkway-floor-tek` (`F14C325FDC`, #14×3¼″ winged self-driller) now carry the Fasteners Plus product URL; parts-identity lint advisory cleared.
-- ✅ **Walkway** — datums/tol box, plate schedule, per-bracket fab sheets, WF/WW weld marks. Sheet 3 cantilever plan leans on the cut-list/plate schedule (within GA convention). **Fix:** `walkway_sections` title blocks read "SHEET N OF 5" on sheets 1–5 but the set has 6 sheets → "OF 6".
-- ✅ **Hinged panel + light lock** — both fab-grade; lighttrap carries true machine fits (H7/h6, DIN circlip/retaining grooves, datums). Hingepanel has no general-tol note block (acceptable — its only precision joint is COTS bearing/bushing); welds are glyph+prose not AWS symbols (house style).
-- ✅ **Electrical** — install-ready: circuit IDs, AWG, OCPD ratings, device + fuse schedule, true-scale panel, fabricated power-box fully dimensioned (Sheets 8–9). Optional: conductor-ampacity column.
-- ✅ **Optics/pinhole + chem-shelf** — PDH disc/holder fab-complete (CNC tol block, Ø82 H7 seat holds the optical axis); pinhole-wall elevation = GA (correct); chem-shelf fab-complete. Polish: PDH plate/disc thickness only in captions (no edge dim); 6061 carrier central bore Ø undimensioned; PDH Sheet 2 scale-note mislabel ("1:3" vs ~1:1.15); typo "Conatiner" in pinhole-wall.
-- [x] **Water / tray / spray — GAP CLOSED 2026-10-10.** Added the three missing fully-dimensioned, monochrome, datum/tolerance-carrying fab sheets to `generate_spray_bar_diagram.py` (now 11 sheets): **Sheet 9** spray-beam + manifold full-length station layout (cut length 4,289, 43 nozzle stations @100mm, 7 feed-tees @550, carriage-clamp + ball-joint stations, Section A-A; correctly shows NO beam-wall drilling — the saddle-tees tap the external LDPE manifold), **Sheet 10** wheel-carriage plate (280×60×5 6061-T6, notch + 12-hole drilling, 2 req), **Sheet 11** processing-tray pan (304 SS 1.5mm, 2-panel 2,195×2,200, 50mm rim fold, pressed 180×100×20 sump, 12× M6×16 seam pattern, PLAN + exaggerated SECTION). Embedded in the report; registered everywhere; all gates green. Also **reconciled the 2026-08-11 cascade miss** that this exposed: the prose/parts "44 nozzles → 43", "4,399 → 4,289mm span", "2,175 → 2,195mm panel", sump "150 → 180mm", plus the stale `tbs_constants` inline comments. **Residual (COTS-pending, flagged in-code):** the carriage saddle-bolt + clamp-bolt spacings (Sheet 10) are chosen values — confirm vs the Boxonly saddle clamp catalog at order. **3D nozzle-span note — RESOLVED 2026-10-10 (no re-send):** `generate_spraybar_model.py` referenced `PROC_OPEN_X_L..R` for the nozzle span with a "stay in the open zone" comment, implying a 3D-vs-2D drift. Investigated: the open zone (580–4329) and the full beam (310–4599) are **concentric** (both centered on the film-plane center 2454.5), so the symmetric centering formula places the 43 nozzles at the **identical** stations (354.5…4554.5) either way — exactly matching 2D Sheet 9. Changed the span reference to the beam ends (`NXL,NXR = XL,XR`) + fixed the comment so the code intent matches the 2D; `manifest --check` confirms the `.rb` hash is unchanged (byte-identical geometry), so no `.skp` re-send / Sketchfab push was required.
-
-- [~] **★ FINAL cross-cutting step — fastener standardization (LARGELY EXECUTED 2026-09-07, branch `part-reconcile`).** Full status + rationale live in **`fastener-standardization.md`** (target revised to metric families **6→5** — M5 retires, M10 KEPT). **Done this pass:** IBC J2/J7 spec reconciled to M12×65; M8 washer text/key/duty; **M12 wall bolts unified to one zinc length (×70)**; **5/16→1/4 ply-mount** (5/16 family retired); **#14 TEK unified** (90822A620); **optical-plate M12×40 itemized + socket→hex**; **TSB central M16→M8×1.0**. **Reversed on evidence:** M10 KEPT (thin light-trap hosts preclude M12 CSK); ⅛″ rivet consolidation INFEASIBLE (no grip spans both laps). **Remaining:**
-  - ~~**M5 → flange bolt + nyloc**~~ — **CLOSED (superseded):** the chem-shelf retired M5 via ¼-20 pronged tee-nuts, not a flange-bolt fold (prediction overtaken); no M5 remains. Chem-shelf fab-complete (tol block added 2026-10-14).
-  - ~~**TSB registry merge** / **tilt-swing A4/316→304 downgrades**~~ — **CLOSED (moot):** both were gated on a
-    "TSB blueprint review" that no longer exists — the tilt-swing board was **RETIRED 2026-09-21**. The successor
-    pinhole-disc-holder fasteners are already in the `parts.py` `front-board` system (4× M6 mount + 4× M6 thumb
-    screws, firm SKUs); no registry merge or material downgrade is outstanding.
-  - **BOM-gap itemization** (M4 grubs, M4 cam-mounts, M12 pivot anchors/hinge brackets) — each blocked on a length dim; itemize per the owning sheet, don't assume.
-  - **#14 TEK washer + M8×1.0×50 central SKUs** — SKU-pending items to firm at order.
-
-- [ ] **Walkway — RIGHT-walkway wall-cleat blank promotion (minor residual from Phase 1.2).** The wall-cleat
-  blank (`_rwk_wall_cleat`: plate 90×8, shelf 90×55×10) is still a model-local literal; promote to
-  `WALKWAY_CLEAT_*` constants if/when the cleat gets its own 1:1 cut sheet (the §10.5 plate schedule already
-  lists it). *(The grate-clip pitch was resolved in Phase D — `WALKWAY_GRATE_CLIP_PITCH` = 610mm/24".)*
-- [x] **IBC frame — joint-mark naming (J1–J9) revisit (2026-08-18).** DONE 2026-11-13 (docs/2D/BOM + 3D):
-  `J1–J9` → descriptive part-grouped marks **FA1/FA2** (floor-anchor), **BC-C/BC-W** (bar-cleat corridor/wall),
-  **WH** (wall-hanger), **CJ** (cantilever-arm joint), **RP1/RP2** (rear panel), **SP1/SP2** (side panel) — §3.5
-  schedule relabeled + family legend added; cascaded through the IBC 2D drawings, plate-schedule, load-case,
-  `parts.py`, `costing.py`, `master-shopping-list`, walkway cross-refs, **and the 3D model part-names
-  (water/overview/ibc-stack/construction/walkway/film-plane-mechanism `.skp` re-sent + pushed to Sketchfab)**.
-  Also resolved the latent film-plane `J1–J5` collision (IBC moved off `J`). Interference report + manifest
-  refreshed, all gates green. See [[feedback_joint_mark_must_label_diagram]].
-- [~] **Water — sump-pickup rerouted AROUND the pinhole wall (2026-10-02).** `skid_plumbing()` Leg 1
-  redone: riser up at X2386 → to the wall at deck level → vertical rise to Z230 (clears the Near-5/6
-  cantilever wall-plates, top Z200) → +X along the wall to the P-04 climb; standard P-clips in the
-  cantilever gaps, driven by one `wall_run_z` param. `water.skp` re-sent + Sketchfab-pushed; interference
-  clean. Shared-builder cascade re-sent + Sketchfab-pushed + committed: **water · overview · ibc-stack ·
-  construction** (all 4 that call `skid_plumbing()`). Stale Phase-1 prose reconciled in
-  `water-system-report.md` + `processing-tray-and-spray-bar.md` §2.3 to the around-the-wall routing.
-  **REMAINING:** (c) optionally revisit the BV-05 −150 nudge + the ACC-02→BV-05 hump-over now the suction
-  no longer crosses the face.
+- [ ] **Right-walkway wall-cleat blank:** `_rwk_wall_cleat` (plate 90 × 8, shelf 90 × 55 × 10) is a model-local literal — promote to `WALKWAY_CLEAT_*` if the cleat gets its own 1:1 cut sheet.
+- [ ] **Fastener BOM gaps:** M4 grubs, M4 cam-mounts, M12 pivot anchors / hinge brackets — each blocked on a length; itemize per the owning sheet.
+- [ ] Optional: revisit the BV-05 −150 nudge + the ACC-02 → BV-05 hump-over now the sump suction no longer crosses the pinhole-wall face.
 
 ## Scheduled
-- [ ] **Source the genuinely-open parts rows** — the `parts-worklist.csv` default now carries only the
-  actionable rows (identity / source-price); the bare **PRICE-VERIFY** sweep is **DEFERRED to near-
-  fabrication** (2026-10-02 call: accept the current estimates, re-price everything closer to build —
-  see the Bucket-1 re-price item + the `parts.py` reminder). Currently open: **1 IDENTIFY** (`pdh-washer`
-  neoprene seal) + **3 SOURCE-PRICE** (`spray-retainer-clips`, `cooler-power-cable`, `water-powerpole`) —
-  `interior-ventilation` was **retired** 2026-10-02 (vestigial double-count). The SKU↔supplier flags were false positives (Grainger SKUs share McMaster's format)
-  and are resolved — the worklist now carries the lint's URL exemption.
-  Workflow: `build_parts_worklist.py` generates `src/generators/parts-worklist.csv` from the registry — a
-  temporary, gitignored sourcing aid (2026-12-02), not a source of record → fill its new_* cols (merges on
-  re-run) → `apply_parts_csv.py src/generators/parts-worklist.csv` writes them into `parts.py` (the record) →
-  `parts.py --inject` + `costing.py --inject` + `lint.py`. Regenerate it freely; it is never committed.
-  **Near-fab re-price:** `build_parts_worklist.py --all` regenerates the full ~113-row price-verify sweep;
-  fill at the owner's own cadence from logged-in supplier sessions.
 
-## Physical validation tests (deferred — after parts are ordered / on hand)
-Cheap physical checks run once the materials, parts or bath are in hand. Nothing downstream is
-finalized until they pass.
-- [ ] **Muslin magnet pull test** (film-clamp-mechanism-report §3.3) — with the first McMaster 5819K127
-  magnets and a length of 1086N12 receptive sheet: bond a 2in strip to an ACM offcut, lay one layer of
-  muslin over it, pull each magnet straight off with a spring scale, dry and with the muslin wetted.
-  Pass = every reading ≥7 N (1.6 lbf). Wide margin → also test the 32mm 5819K118 (9 lbf, smaller border);
-  fail → stronger magnet or a steel receiver strip. The magnet choice is provisional until this passes.
-- [ ] **UHMW pad coupon soak** — confirm virgin UHMW-PE survives the wash. It is the one
-  medium-confidence item in the Option-B film-plane slide (UHMW pads on 316 flat-bar ways):
-  compatibility charts list citric acid explicitly, but potassium ferricyanide is only *inferred*
-  from the mild-oxidizer class. Soak a scrap ~24 h in the real bath; check for swelling, softening,
-  discoloration, and mass change. Fallback if it fails: acetal copolymer (POM-C) pads.
-- [ ] **Muslin soak test** — validate the muslin (cyanotype substrate) in the wash: dimensional
-  stability when wet, adhesion to the ACM backing sheet, and whether it holds under the perimeter
-  magnets. (Paired with the UHMW test — same bath, same session.)
+- [ ] **Source the genuinely-open parts rows** — `build_parts_worklist.py` → fill `parts-worklist.csv` (gitignored, temporary) → `apply_parts_csv.py` → `parts.py --inject` + `costing.py --inject` + `lint.py`. The bare price-verify sweep is deferred to near-fabrication (`build_parts_worklist.py --all`, ~113 rows, at the owner's cadence from logged-in supplier sessions).
+
+## Physical validation tests (after parts are on hand)
+
+Cheap physical checks once the materials, parts or bath are in hand. Nothing downstream is finalized until they pass.
+- [ ] Jet wet footprint: coverage counts one pitch per jet, but a 90° cone from the 18mm orifice wets only ~36mm — confirm the 110B's real pattern at the bench (stripes between jets?).
+- [ ] **After the first transport:** bottom-lip contact if the roll couple reverses (transport shock) is 438 MPa vs ~461 MPa yield onset (margin 1.05) — watch for lip marking.
+- [ ] **Muslin magnet pull test** (film-clamp-mechanism-report §3.3) — with the first 5819K127 magnets and a length of 1086N12 receptive sheet: bond a 2in strip to an ACM offcut, lay one layer of muslin over it, pull each magnet straight off with a spring scale, dry and wetted. Pass = every reading ≥7 N (1.6 lbf). Wide margin → also test the 32mm 5819K118; fail → stronger magnet or a steel receiver strip (Total Element 43mm N52 is the backup).
+- [ ] **UHMW pad coupon soak** — soak a scrap ~24 h in the real bath; check for swelling, softening, discoloration and mass change (potassium ferricyanide compatibility is only inferred). Fallback: acetal copolymer (POM-C) pads.
+- [ ] **Muslin soak test** — dimensional stability when wet, adhesion to the ACM backing, and whether it holds under the perimeter magnets (same bath, same session as the UHMW test).
 
 ## Before the first deployment (after the build, once the real system has run)
-- [ ] **T5 — wash-water check** ([Sensitizer Trials §4.5](sensitizer-trials.md); Operating Manual §5.4) — after
-  the built system has run a full wash, sample the totes and send them to an accredited lab for the five
-  analyses (fish bioassay, total and free cyanide, ammonia as nitrogen, Title 22 metals, pH). The cyanide
-  and ammonia results go on the hauler's waste profile. A bench run on washed muslin can preview it before
-  the build (optional).
-- [ ] **Lab quotes for T5.** Get quotes from a California ELAP-accredited lab for the five analyses; confirm
-  the sample volume each needs. Once quoted, add the cost to `costing.py`.
+
+- [ ] **T5 — wash-water check** ([Sensitizer Trials §4.5](sensitizer-trials.md); Operating Manual §5.4) — after a full wash, sample the totes and send them to an accredited lab for the five analyses (fish bioassay, total and free cyanide, ammonia as nitrogen, Title 22 metals, pH). The cyanide and ammonia results go on the hauler's waste profile. A bench run on washed muslin can preview it (optional).
+- [ ] **Lab quotes for T5** from a California ELAP-accredited lab; confirm each analysis's sample volume; add the cost to `costing.py`.

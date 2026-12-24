@@ -6,6 +6,8 @@
 
 This report specifies the complete electrical and environmental control systems for TBS-001: solar power architecture, battery bank, cooling, ventilation, interior lighting, and wiring. All systems run at 12V DC from a solar array with optional shore power backup, enabling fully off-grid operation.
 
+The body of the report covers what the system is and why; the shop drawings for the fabricated external power panel are in [Appendix A](#appendix-a-fabrication-drawings).
+
 See also: [Operating Manual](operating-manual.md) for step-by-step operational procedures.
 
 ---
@@ -33,6 +35,11 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 
 ![TBS-ELEC Sheet 7 — System Schematic (Symbol Diagram)](assets/electrical-sheet7.png)
 
+**Sheet 1 — System One-Line Diagram**
+Complete power flow from solar panels through controller, battery bank, fuse block, and out to each circuit. Wire gauges, fuse ratings, and component models labeled.
+
+![TBS-ELEC Sheet 1 — System One-Line Diagram](assets/electrical-sheet1.png)
+
 ## 3. Power Budget
 | Circuit | Device | Peak draw | Duty cycle |
 |---------|--------|-----------|-----------|
@@ -41,17 +48,17 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 | C1 | Water pumps — corridor **P-01/P-02/P-03/P-05** (12V DC; Shurflo 2088, one at a time) | <!-- BEGIN fact:pump_draw_w -->62<!-- END fact:pump_draw_w -->W (one pump) | Intermittent (~30 min/print) |
 | C2 | Tray-drain pump **P-04** (12V DC Shurflo 2088) | <!-- BEGIN fact:pump_draw_w -->62<!-- END fact:pump_draw_w -->W | Intermittent — **may run with C1** (continuous-wash option, §7.3) |
 | D | Safelight — interior + drum | <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W | Loading phase only (~45 min) |
-| E | Evaporative cooler — Hessaire MC18M (120V AC) via 12V→120V inverter | <!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on 12V bus | Continuous during operation |
-| F | White LED strip ×4 (general lighting) | ~106W | Non-operational periods only |
-| **Total peak (all on)** | | **<!-- BEGIN energy:peak-w -->412<!-- END energy:peak-w -->W** | Not all simultaneous |
+| E | Evaporative cooler — Hessaire MC18M (120V AC) via 12V→120V inverter | <!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus -->W on 12V bus | Continuous during operation |
+| F | White LED strip ×4 (general lighting) | ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W | Non-operational periods only |
+| **Total peak (all on)** | | **<!-- BEGIN energy:peak-w -->393<!-- END energy:peak-w -->W** | Not all simultaneous |
 
-> **Circuit E is the only AC load.** The cooler is a commodity 120V AC swamp cooler driven by a dedicated 12V→120V pure-sine inverter; its <!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac --> W AC draw is **<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W on the 12 V battery bus** (÷0.88 inverter efficiency). See [§7.6 AC Isolation & Safety](#ac-safety) for the grounding/GFCI design.
+> **Circuit E is the only AC load.** The cooler is a commodity 120V AC swamp cooler driven by a dedicated 12V→120V pure-sine inverter; its <!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac --> W AC draw is **<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W on the 12 V battery bus** (÷0.88 inverter efficiency). See [§7.6 AC Isolation & Safety](#ac-safety) for the grounding/GFCI design.
 
 ### 3.1 Energy & Autonomy (summary)
 
 *Consumption — the per-session itemization, the daily model, and the disconnected-endurance analysis — is covered in full by the **[Daily Consumption Report](daily-consumption-report.md)**. This report sizes the hardware; the headline figures only:*
 
-- **Per session:** ~<!-- BEGIN energy:wh-session -->479<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Consumption §7](daily-consumption-report.md)).
+- **Per session:** ~<!-- BEGIN energy:wh-session -->459<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Consumption §7](daily-consumption-report.md)).
 - **Battery:** 1 × 100 Ah LiFePO4 = <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh usable (standard build); busbar provisioned for a 2nd parallel pack (→ 200 Ah, no rewiring).
 - **Solar:** 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->2,965<!-- END energy:solar-wh-day --> Wh/day on an average Palm Springs day, ~<!-- BEGIN energy:solar-wh-day-min -->2,258<!-- END energy:solar-wh-day-min --> Wh/day in December (NLR [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14)) — **solar-positive in every month**, even at 4 prints a day.
 
@@ -84,7 +91,7 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 | Communication | Bluetooth (Victron Connect app) |
 | Mounting | Interior short wall, adjacent main panel |
 | **Charge-line protection** | **60 A ANL/MIDI fuse on the MPPT→battery lead, close to the battery; charge conductor sized 6 AWG** |
-| Approximate cost | ~$200 + ~$15 (charge fuse) |
+| Approximate cost | <!-- BEGIN parts:cost:mppt-100-50 -->$194<!-- END parts:cost:mppt-100-50 --> + <!-- BEGIN parts:cost:mppt-charge-fuse -->$7<!-- END parts:cost:mppt-charge-fuse --> (charge fuse) + its ANL fuse block (<!-- BEGIN parts:cost:anl-fuse-block -->$73<!-- END parts:cost:anl-fuse-block --> for the two blocks, shared with the inverter feed) |
 
 The SmartSolar has a built-in load output (30A) for direct low-power 12V loads. The main high-current loads connect via the Blue Sea fuse block (see Section 7).
 
@@ -99,9 +106,9 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Discharge temperature | −20°C to +60°C operating — suitable for the hot container interior |
 | **Charge temperature** | **−30 to 55 °C — self-heating below 0 °C; the BMS blocks charging above 55 °C** (cell protection); this drives the thermal siting below |
 | Cycle life | 5,000 cycles at 80% depth of discharge (0.5C, 25 °C) |
-| BMS | Internal per-cell BMS (standard on Battle Born, Renogy LiFePO4 units) |
-| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — two stack at the EP column foot (the 2nd on a ply shelf), the inverter beside them |
-| Approximate cost | **~$350 (one unit)**; +$350 for the optional 2nd pack |
+| BMS | Internal per-cell BMS |
+| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — at the EP column foot, the inverter beside it; the optional 2nd pack stacks above it on a ply shelf |
+| Approximate cost | **<!-- BEGIN parts:cost:lifepo4-100ah -->$357<!-- END parts:cost:lifepo4-100ah --> (one unit)**; the optional 2nd pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> with its fuse |
 
 **Thermal siting (required).** Because the BMS inhibits charging above 55 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 55 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
 
@@ -110,7 +117,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 **Why LiFePO4 and not NMC or lead-acid:**
 - LiFePO4 does not exhibit thermal runaway — safe in an enclosed steel container that may reach 60°C interior
 - Full 100% depth of discharge usable (vs. 50% for lead-acid, 80% for NMC)
-- 3,000+ cycle life supports frequent deployments without degradation
+- 5,000-cycle life (80% depth of discharge) supports frequent deployments without degradation
 - No outgassing — can be used in an enclosed space without ventilation dedicated to the battery
 
 ### 5.3 Shore Power Backup Charger
@@ -120,7 +127,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Input | 100–240V AC, NEMA 5-15 (standard US outlet) |
 | Output | 12V DC, 15A (180W) |
 | Full charge time from flat | ~7 hours standard (100Ah ÷ 15A); ~14h with the 2nd pack |
-| Inlet | NEMA 5-15R weatherproof inlet in external power panel (pinhole wall exterior) |
+| Inlet | NEMA 5-15P weatherproof flanged inlet (male) in external power panel (pinhole wall exterior) |
 | **Output protection** | **20 A ATO fuse in the Blue Sea 5026's slot 10** — the charger's red lead lands on that slot's output screw (a blade fuse protects in both directions), the black lead on a 5026 negative-bus screw; factory leads cut to length, #8 ring terminals, no in-line holder |
 | Cost | Charger and its 20A fuse are priced in [§8 Parts List](#8-parts-list) |
 
@@ -131,25 +138,21 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 
 | Parameter | Specification |
 |-----------|--------------|
-| Box | Mild-steel recessed pan: 3mm face plate 7mm inside the wall, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate |
+| Box | Mild-steel recessed pan: 3mm face plate 17mm inside the wall's inner face, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate |
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
-| Shore power | 1 × NEMA 5-15R weatherproof inlet |
+| Shore power | 1 × NEMA 5-15P weatherproof flanged inlet (male) |
 | Cooler output | 1 × NEMA 5-15R weatherproof duplex + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6) |
 | Emergency stop | 1 × exterior red E-stop push button, McMaster 6741K41 (kills the battery contactor from outside, §7.5) |
-| Wall seal | Flange welded to the crests; flashing + silicone in the valleys under it — **water-tight AND light-tight** |
+| Wall seal | Flange welded to the crests; a 3mm steel closure, cut to the valley profile, welded into each valley the flange bridges at its outer edge; a [Sikaflex-1a](https://www.mcmaster.com/6937T93/) bead along every weld toe — all steel, **water-tight AND light-tight** |
 | PV disconnect | **On the EP fascia** (Blue Sea 6006, switch 2 in the switch row) — *not* on this box |
 | Location | Pinhole wall, X ≈ 1,250–1,590mm (just left of EP) |
-| Approximate cost | ~$95 (fab pan + hood $70–120 + flashing/silicone $15–30) |
+| Approximate cost | <!-- BEGIN parts:cost:power-panel-box+power-panel-flashing -->$70–130<!-- END parts:cost:power-panel-box+power-panel-flashing --> (fab pan + hood <!-- BEGIN parts:cost:power-panel-box -->$70–120<!-- END parts:cost:power-panel-box --> + closures and sealant bead <!-- BEGIN parts:cost:power-panel-flashing -->$0–10<!-- END parts:cost:power-panel-flashing -->) |
 
-All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests with flashing + silicone in the valleys**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
+All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests, with a steel closure welded into each valley it bridges and a polyurethane bead at the weld toes**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
 
 ![External Power Panel — Sheet 6: arrangement, wall section, wiring](assets/electrical-sheet6.png)
 
-Sheet 6 gives the panel arrangement, the cross-section through the recessed pan, and the wiring. The **fabrication detail** is on two sheets: **Sheet 8** — the fully-dimensioned front-face cut layout (every hole/cutout/bolt located by a dim_h and dim_v from the lower-left datum, with cut sizes), and **Sheet 9** — the pan, flange and hood pieces as a cut list (each dimensioned) plus the section through the corrugated wall (flange welded to the crests, flashing seal, pan wall to the face plate).
-
-![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
-
-![External Power Panel — Sheet 9: pan, flange + hood pieces (cut list) + wall section](assets/electrical-sheet9.png)
+Sheet 6 gives the panel arrangement, the cross-section through the recessed pan, and the wiring. The face-plate cut layout and the pan, flange and hood cut list are Sheets 8 and 9 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ## 6. Interior Lighting
 
@@ -157,7 +160,7 @@ Sheet 6 gives the panel arrangement, the cross-section through the recessed pan,
 TBS-001 requires two mutually exclusive lighting modes:
 
 - **Safelight (Circuit D):** Red 12V **COB** LED strip (Super Bright LEDs, in 981 channels + frosted diffuser), ceiling-mounted running near→far wall (X=520 / 2270 / 4170) plus the inner drum face, each shortened to clear the optical cone. Used during loading and development when photosensitive material is present. Red is cyanotype-safe (the process responds only to UV/blue). One 5m reel cut across the runs, <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W total (16.4ft × 2.4 W/ft per the [SBL COB2 cut sheet](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc); 3.3A — within the 5A fuse; on the single 12 AWG distribution gauge), dimmable, always available.
-- **White light (Circuit F):** Four 12V COB LED strips (in aluminum channels + frosted diffusers) — three over the tray, plus one running the length of the IBC/plumbing corridor to light the plumbing panel — for setup, maintenance, cleaning, and any non-operational work. ~106W total. White light fogs the sensitizer, so Circuit F is off whenever photosensitive material is exposed.
+- **White light (Circuit F):** Four 12V COB LED strips (in aluminum channels + frosted diffusers) — two over the tray, plus two running the length of the IBC/plumbing corridor, one each side of the aisle, to light the plumbing panel — for setup, maintenance, cleaning, and any non-operational work. ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W total. White light fogs the sensitizer, so Circuit F is off whenever photosensitive material is exposed.
 
 Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked, so keeping Circuit F off during the light-sensitive phases is a procedural control ([Operating Manual Phases 2–4](operating-manual.md)).
 
@@ -165,25 +168,26 @@ Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked
 | Parameter | Specification |
 |-----------|--------------|
 | Type | 12V DC COB LED strip, 4000K neutral white (HitLights, 16.4 ft reels) |
-| Runs | 4 ceiling runs in aluminum channels + frosted diffusers — three ~2,162mm over the tray (parallel to the drum-side red safelights + one at the tray center) + one over the IBC/plumbing corridor |
-| Power | ~106W (4.2 W/ft × ~25 ft) → ~8.8A |
-| Luminous output | 426 lm/ft → ~10,700 lm total |
-| Illuminance | **~330 lux maintained** work-plane average (760 lux lumens-to-area × CU ≈ 0.55 × LLF ≈ 0.80 — see below) |
+| Runs | 4 ceiling runs in aluminum channels + frosted diffusers — two ~2,162mm over the tray (parallel to the drum-side red safelights) + two ~1,157mm along the IBC/plumbing corridor, one each side of the 270mm aisle |
+| Power | ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W (4.2 W/ft × <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m) → ~<!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A |
+| Luminous output | 426 lm/ft → ~<!-- BEGIN fact:white_light_lm -->9,300<!-- END fact:white_light_lm --> lm total |
+| Illuminance | **~<!-- BEGIN fact:white_light_lux -->290<!-- END fact:white_light_lux --> lux maintained** work-plane average (lumens-to-area × CU ≈ 0.55 × LLF ≈ 0.80 — see below) |
 | Mounting | Surface aluminum channels (LED Profiles 981) on the ceiling |
 | Dimmable | Yes (inline 12V PWM dimmer) |
-| Circuit | F (15A fuse, 12 AWG) — 8.8A draw (rewired from 10A / 14 AWG for the 3rd tray run) |
-| Approximate cost | ~$84 (2 reels) + ~$81 (3× 8 ft channel) + ~$15 connectors/dimmer |
+| Circuit | F (15A fuse, 12 AWG) — <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A draw |
+| Approximate cost | <!-- BEGIN parts:cost:led-strip -->$75–85<!-- END parts:cost:led-strip --> (2 reels) + <!-- BEGIN parts:cost:led-channel -->$162<!-- END parts:cost:led-channel --> (8 ft channel lengths) + <!-- BEGIN parts:cost:led-connectors+led-dimmer -->$32<!-- END parts:cost:led-connectors+led-dimmer --> connectors/dimmers |
 
-The ~10,700 lumens over the ~14 m² floor give a **~330 lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits mid-range in the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. The 3rd tray run pushes Circuit F to ~8.8A — past the 10A fuse's 8.0A derate — so its feed is **rewired 14 AWG/10A → 12 AWG/15A** (on the single 12 AWG distribution gauge; 15A fuses already stocked for Circuit C).
+The ~<!-- BEGIN fact:white_light_lm -->9,300<!-- END fact:white_light_lm --> lumens over the ~14 m² floor give a **~<!-- BEGIN fact:white_light_lux -->290<!-- END fact:white_light_lux --> lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits inside the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. At ~<!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A, Circuit F would sit at a 10A fuse's 8.0A derate, so it runs on a **15A fuse and 12 AWG** (the single distribution gauge; the same 15A fuse as Circuit C).
 
 ### 6.3 Pull-Cord Switches and Lighting Relays
-The two lighting circuits are relay-switched. Each circuit's fused output feeds a 12V relay standing on the floor of the EP's IP65 enclosure, and the relay carries the lighting current; a ceiling pull-chain switch only carries the relay coils (~0.15A each). Circuit F draws 8.8A, more than any pull-chain switch is rated for at 12V DC, so switching it directly is not an option.
+The two lighting circuits are relay-switched. Each circuit's fused output feeds a 12V relay screwed to the EP's MPPT cross-member beside the MPPT, and the relay carries the lighting current; a ceiling pull-chain switch only carries the relay coils (~0.15A each). Circuit F draws 8.8A, more than any pull-chain switch is rated for at 12V DC, so switching it directly is not an option.
 
 | Parameter | Specification |
 |-----------|--------------|
-| Switches | 2× [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch, one per circuit, each in its own [McMaster 6515N11](https://www.mcmaster.com/6515N11/) box screwed to the ceiling, cover down, chain through a hole drilled in the cover |
-| Relays | 2× [McMaster 9672K112](https://www.mcmaster.com/9672K112/) (12V coil 155mA, 40A SPST-NO, partial surge suppression, tab mount) in [8228K14](https://www.mcmaster.com/8228K14/) wire-lead sockets, on the floor of the EP enclosure: fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
-| Loop wiring | One thin 18/4 AWG CL2 cable from the EP enclosure up the wall and along the ceiling trunk's floor into the D switch box; a short 18/2 jumper carries F's loop to the F box; each entry through a [McMaster 69915K47](https://www.mcmaster.com/69915K47/) PG-7 cord grip |
+| Switches | 2× [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch, one per circuit, each in its own [McMaster 6515N11](https://www.mcmaster.com/6515N11/) box held by its two ears on CD-welded M4 studs on a roof flat (washer + nut under each ear, no hole through the roof), cover down, chain through a hole drilled in the cover (Sheet 3 Detail A) |
+| Relays | 2× [McMaster 9672K112](https://www.mcmaster.com/9672K112/) (12V coil 155mA, 40A SPST-NO, partial surge suppression, tab mount) in [8228K14](https://www.mcmaster.com/8228K14/) wire-lead sockets, sockets down on the front face of the MPPT cross-member: fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
+| Relay fixing | Each relay's one tab (0.47in wide, Ø0.23in hole, 0.79in past the body end opposite the pins, per the [9672K112 drawing](https://www.mcmaster.com/9672K112/)) takes a #6 × 5/8in rounded-head plywood screw ([McMaster 91070A252](https://www.mcmaster.com/91070A252/)) into the 18mm ply, an M5 washer under the head. The socket is larger than the relay body and holds the tab about 5mm off the board, so 5 M5 washers pack it out |
+| Loop wiring | One thin 18/4 AWG CL2 cable from the relays up the wall, under the top side rail behind the riser and along the ceiling trunk into the D switch box; a short jumper cut from the same 18/4 roll (2 of its 4 conductors) carries F's loop to the F box; each entry through a [McMaster 69915K47](https://www.mcmaster.com/69915K47/) PG-7 cord grip |
 | Circuits | D — safelight (red); F — white light |
 | Position | Pinhole wall, at the ceiling, reachable from the near walkway |
 
@@ -199,6 +203,7 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 - Blue Sea 5026 12-circuit fuse block with busbars (7 used: A, B, C1, C2, D, F + the shore-charger input on slot 10 — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
 - Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (on the battery + post, ≤180mm), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
+- **Fixings inside the IP65 enclosure** — the fuse block, charge-line fuse and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. Each busbar ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) takes 2× M5×16 zinc-plated pan head screws (ISO 7045) through its #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery − and inverter − share the (−) bar's +X stud; the 5026 negative link takes its −X stud
 - **Interior E-stop** — the same McMaster 6741K41 button on a 3mm steel plate over a window in the EP fascia, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
 - Shore charger input — 20A fuse in the 5026's slot 10 (§5.3)
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
@@ -207,12 +212,6 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimized so every service item is reachable without a stool**: bottom-to-top the stacked battery pair (low, set-and-forget) with the inverter beside it (terminals up) and the contactor, MRBF and shore charger above, a single **fascia switch row** at chest height in start-up order, left to right facing the board (1 main disconnect · 2 PV disconnect · 3 Circuit-E disconnect · 4 Circuit-C master pump switch; shut down 4 → 1), with the interior E-stop alone below it, the Blue Sea 5026 fuse block + +/− busbars in the IP65 enclosure (also chest height), and the MPPT display at the top of the reachable stack. The internal feed one-line is **Battery(+) → 200A MRBF → main disconnect → (+) busbar → fuse stack → circuits** (and the PV-charge path through the MPPT). A fuse schedule lists each position's circuit, rating, wire gauge and load.
 
 ![TBS-ELEC Sheet 5 — Main Panel Layout + Fuse Schedule](assets/electrical-sheet5.png)
-
-**Sheet 2 — Container Wiring Layout**
-Top-down floor plan (1:60 scale) showing all component positions, conduit routes, penetrations, drum panel, and connection points.
-
-![TBS-ELEC Sheet 2 — Container Wiring Layout](assets/electrical-sheet2.png)
-
 
 ### 7.2 Circuit List
 | Circuit | Device | Fuse | Wire gauge | Run length |
@@ -224,7 +223,7 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 | D | Safelight (3× ceiling strips + drum) | 5A | 12 AWG | ~15m (3 branches + drum) |
 | E | Evaporative cooler **inverter** (12V DC input) — own 5005 40A ANL + 6006 disconnect off the (+) busbar | 40A | 8 AWG | ~1m (busbar → inverter) |
 | E-AC | Inverter 120V AC out → panel cooler outlet | (GFCI at inverter) | 12 AWG (fixed run in trunk) | ~4m |
-| F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs ~7.7m lit, 8.8A) |
+| F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m lit, <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A) |
 | — | Main battery fuse | 200A | 2/0 AWG | ~0.5m (battery to busbar) |
 | — | PV array disconnect (load-break isolator) | — | 10 AWG | array → MPPT (at power panel) |
 | — | MPPT charge-line fuse | 60A | 6 AWG | MPPT → battery (~0.5m) |
@@ -234,7 +233,16 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 
 **Single distribution gauge — 12 AWG.** Every load circuit (A, B, C1, C2, D, F) and the E-stop control loop are wired in **one hook-up gauge, 12 AWG**, deliberately over-rated for the low-current circuits (fans, safelight, pumps at ≤7.5 A) so the installer never has to decide which gauge goes where — one spool covers everything dry. The gauge is set by the two 15 A circuits (C1 feed, F), and the others simply carry it. The only exceptions are *specialized cables* (not gauge choices): Circuit **E**'s 40 A inverter DC feed is **8 AWG** (Victron's 6 mm² for ≤1.5 m); the battery main is **2/0** and the MPPT charge lead **6 AWG**; the wet-zone pump branches use **14 AWG tinned marine duplex**, the Fan-B swing jumper is a **16 AWG silicone-flex** coiled lead (for the repeated swing), and the exterior cooler cord is **SJOOW** — each a distinct cable type for its job.
 
-**Conduit:** All DC wiring in gray corrugated conduit (Panduit or equivalent). Route in flat-profile cable trunking along the top corner rail of the container (40 × 25mm PVC trunking, UV-stabilized). The flat profile is the compelling choice here because its 40mm width lets **every ceiling circuit lie side-by-side in a single duct** along the corner rail — a round conduit sized for the same bundle would protrude much further into the already-tight interior — and the open channel with a snap-on cover lets the cables lay in (and be added or re-routed) without fishing. At the Blue Sea 5026 each circuit lands on its own #8-32 output screw: the ceiling circuits (A, B, D, F) on the top-edge slots, C1, C2 and E on the bottom-edge slots, and every circuit's return on its own negative-bus screw. The block's negative stud links to the (−) busbar and a 4 AWG jumper from the (+) busbar feeds its + stud; the main feed and the Cct C pump feed rise in front of the block, never behind or through it (Sheet 5). From the EP, the ceiling circuits (A, B, C, D, F) leave the IP65 enclosure through cable glands in its top, cross the enclosure top back to the wall, and climb a vertical run of the same 40 × 25mm trunking fixed to the wall behind the MPPT into the ceiling trunk; no conductor spans free air. The PV feed from the MC4 inlet stays outside the enclosure: it crosses in front of that riser trunk and drops on the wall to the right of the enclosure to reach the PV disconnect (Sheet 5).
+**Conduit:** All DC wiring in gray corrugated conduit (Panduit or equivalent). Route in flat-profile cable trunking on the inner face of the container's near (pinhole-wall) top side rail (40 × 25mm PVC trunking, UV-stabilized). The flat profile is the compelling choice here because its 40mm base fits the rail's 60mm face and lets **every ceiling circuit lie side-by-side in a single duct** along it — a round conduit sized for the same bundle would protrude much further into the already-tight interior — and the open channel with a snap-on cover lets the cables lay in (and be added or re-routed) without fishing. At the Blue Sea 5026 each circuit lands on its own #8-32 output screw: the ceiling circuits (A, B, D, F) on the top-edge slots, C1, C2 and E on the bottom-edge slots, and every circuit's return on its own negative-bus screw. The block's negative stud links to the (−) busbar and a 4 AWG jumper from the (+) busbar feeds its + stud; the main feed and the Cct C pump feed rise in front of the block, never behind or through it (Sheet 5). From the EP, the ceiling circuits (A, B, C, D, F) leave the IP65 enclosure through cable glands in its top, cross the enclosure top back to the wall, and climb a vertical run of the same 40 × 25mm trunking fixed to the wall behind the MPPT; it stops just under the top side rail, and each circuit steps forward under the rail at its own height into the ceiling trunk (Sheet 3 Detail A); no conductor spans free air. The PV feed from the MC4 inlet stays outside the enclosure: it crosses in front of that riser trunk and drops on the wall to the right of the enclosure to reach the PV disconnect (Sheet 5).
+
+**Fixings — no hole through the wall or roof.** Every hole drilled through the pinhole wall or the roof is a light leak and a water leak, so nothing electrical is screwed through the sheet:
+
+- **Ceiling trunk:** its base screwed to the top side rail's inner face with #12 410 stainless drilling screws at ~500mm centers, through the PVC into the rail's 3mm wall at mid-face; the tip ends in the closed tube's hollow, so no saddle straps are needed. The rail section is assumed (60 × 60 × 3mm) and is measured on arrival.
+- **Cable clips on the wall or roof sheet:** a cushioned (EPDM-lined) zinc P-clip over an M5 × 16 capacitor-discharge (CD) weld stud on an inner flat of the wall corrugation or a roof flat, held by a serrated flange nut (Sheet 3 Detail B). Horizontal wall runs are clipped at every inner flat, 278mm apart, inside the 18in (450mm) conductor support spacing of [ABYC E-11](https://abycinc.org/). The wall riser is fixed through its base the same way above the EP backboard.
+- **Clips on plywood** (EP backboard, filter-skid ply, corridor panel): the same P-clip on a #14 sheet-metal screw.
+- **Pull-switch boxes:** two CD-welded M4 studs per box, one through each ear, with a washer and nut. The cords are tugged, so the fixing is permanent.
+
+CD stud welding discharges a capacitor through the stud tip and joins it in a few milliseconds, leaving little or no mark on the reverse of thin sheet ([stud welding](https://en.wikipedia.org/wiki/Stud_welding)). It is hot work: weld every stud (one day with a rented welder, test studs on scrap first) on bare metal before the interior black coat, and touch up the exterior paint over each stud. The stud positions depend on the measured corrugation: the inner-flat X positions along the pinhole wall and the roof flats over the pull switches.
 
 **Connectors:**
 - Interior connections: ring terminals, compression lugs and ferrules on the fuse block, busbars, switch and device studs — no in-line plug connectors
@@ -247,31 +255,27 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 
     Putting P-04 on its own fuse (each branch ≤<!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A) removes the single-fuse limit, so the tray drain (C2) can run **concurrently** with a supply pump (C1) — headroom for a continuous flow-through wash — with no fuse at 100% of rating. The wash is run this way — a **continuous flow-through** cycle (supply + drain together, [Operating Manual §4.2](operating-manual.md)); P-04 then drains across the whole wash, which is the ~30 Wh/session the energy budget reflects. The supply pumps run on their **internal demand/pressure switches**. The drain pumps also have the local switches S-05 / S-03: with their suction valves closed during a wash they could not build pressure, so their pressure switches would never stop them, and the C1 fuse would carry three running pumps. The distribution block is in the wet zone — IP-rated, sealed, mounted above the spill line with drip loops (§7.5); the master switch is on the EP, clear of the wet zone.
 
+**Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)**
+Scale engineering elevation of the corridor-pump (C1) distribution on the plumbing panel (matches the panel-layout elevation in the [Plumbing Panel report §2.2](plumbing-report.md)): the switched 12 AWG / 15A C1 feed (from pole 1 of the **2-pole master pump switch on the EP** — Sheet 5) → 12V distribution block → a 14 AWG marine-duplex **curved-elbow** branch to each of the four column pumps (bottom→top ACC-01, P-01, P-02, P-05, P-03). The tray-drain P-04 is **not** on this panel — it is on its own fuse C2, fed separately from pole 2 of the master switch to the Pinhole-Wall filter skid. The EP master switch is the circuit cutoff; the drain-pump branches (P-05, P-03) also pass through the local switches S-05 / S-03 on the near-upper side board.
+
+![TBS-ELEC Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)](assets/electrical-sheet4.png)
+
 **Grounding:** the protective ground is **equipotential bonding, not a site earth electrode**. The container steel shell, the inverter and cooler chassis, the AC equipment-ground, and the DC negative are all **permanently bonded to one point** at the main panel (4 AWG green/yellow to the battery-negative busbar). This bonding is what clears a fault — any positive-to-metal or AC-line-to-metal fault becomes a low-impedance short back to that point that opens the fuse or trips the GFCI — and it works **on any surface**, so the system does not depend on a ground driven into the earth (the same way an RV, boat, or portable generator is grounded; see §7.6).
 
 An **8-foot copper earth stake is optional, not a requirement** — its one practical benefit is **static dissipation**: a sun-baked steel box in a dry desert can build a static charge, and bleeding it to earth cuts nuisance zaps and settles less dust on drying prints. It is **not** lightning protection, and it is **not** part of the electrical-safety design (that's the bonding above). It is therefore a **soil-site option**: driven beside the power panel and clamped to the main-panel earth terminal; **on a hard surface (concrete, asphalt), or any deployment where static isn't a concern, it is omitted** — the bonding provides the full fault protection regardless. A convenient existing earth (building ground, grounded metal water pipe) serves in its place ([Operating Manual §1.5.13](operating-manual.md)). When the container is set **directly on bare soil** its own steel corner castings are in contact with earth and bleed static on their own — so even on soil the stake is only worth driving if the container is leveled up on **timber sleepers** ([Operating Manual §1.2.2](operating-manual.md)), which insulate the castings from the ground. Either way the inverter chassis, AC equipment-ground, and cooler ground tie to the same single point.
 
 **Labelling:** Brady M210 wire labels at every terminal and every connector. Labels follow the circuit letter scheme (A–F; the pump circuit is dual-fused **C1**/**C2**) plus device description, and are part of the as-built record — they change with the wiring.
 
-### 7.4 Electrical Diagrams
-**Sheet 1 — System One-Line Diagram**
-Complete power flow from solar panels through controller, battery bank, fuse block, and out to each circuit. Wire gauges, fuse ratings, and component models labeled.
+### 7.4 Container Wiring Layout
+**Sheet 2 — Container Wiring Layout**
+Top-down floor plan (1:60 scale) showing all component positions, conduit routes, penetrations, drum panel, and connection points.
 
-![TBS-ELEC Sheet 1 — System One-Line Diagram](assets/electrical-sheet1.png)
+![TBS-ELEC Sheet 2 — Container Wiring Layout](assets/electrical-sheet2.png)
 
 **Sheet 3 — Pinhole Wall Interior Elevation**
-Interior elevation of the pinhole wall face, looking from inside the container. Shows equipment mounting heights, cable trunking at the ceiling corner rail, drop conduits to each device, pull-cord switch positions with cord lengths, and ceiling-mounted LED panel locations.
+Interior elevation of the pinhole wall face, looking from inside the container. Shows equipment mounting heights, the cable trunk on the top side rail, drop conduits to each device, pull-cord switch positions with cord lengths, and the ceiling LED strip runs. Detail A is a section through the ceiling corner at the EP riser (rail, trunk and its screws, the riser cables stepping under the rail, a pull-switch box, the filter-head clearance); Detail B is a cable P-clip on a CD-welded stud.
 
 ![TBS-ELEC Sheet 3 — Pinhole Wall Interior Elevation](assets/electrical-sheet3.png)
-
-**Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)**
-Scale engineering elevation of the corridor-pump (C1) distribution on the plumbing panel (matches the panel-layout elevation in the [Plumbing Panel report §2.2](plumbing-report.md)): the switched 12 AWG / 15A C1 feed (from pole 1 of the **2-pole master pump switch on the EP** — Sheet 5) → 12V distribution block → a 14 AWG marine-duplex **curved-elbow** branch to each of the four column pumps (bottom→top ACC-01, P-01, P-02, P-05, P-03). The tray-drain P-04 is **not** on this panel — it is on its own fuse C2, fed separately from pole 2 of the master switch to the Pinhole-Wall filter skid. The EP master switch is the circuit cutoff; the drain-pump branches (P-05, P-03) also pass through the local switches S-05 / S-03 on the near-upper side board. See §7.3 (Circuit C) and the [Plumbing Panel report §2.2](plumbing-report.md).
-
-![TBS-ELEC Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)](assets/electrical-sheet4.png)
-
-**Sheet 5 — Main Panel Layout** — the reach-optimized EP panel elevation + fuse schedule (fully described in §7.1).
-
-![TBS-ELEC Sheet 5 — Main Panel Layout + Fuse Schedule](assets/electrical-sheet5.png)
 
 ### 7.5 Circuit Protection & Electrical Safety
 
@@ -296,8 +300,8 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
 - **Battery main disconnect switch** (Blue Sea m-Series 300A) between the contactor and
   the distribution busbar — a manual isolator for maintenance / service
   de-energization (the 200A fuse is overcurrent protection, not a switch).
-- **PV array disconnect** — a DC load-break isolator (50A / 150 VDC) on the array→MPPT
-  line at the power panel isolates the *charge* side (which the battery-side E-stops do not
+- **PV array disconnect** — a Blue Sea 6006 DC battery switch (300 A / 48 V DC) on the array→MPPT
+  line, on the EP fascia, isolates the *charge* side (which the battery-side E-stops do not
   reach) for service or fault; MC4 connectors are not load-break rated (NEC 690.13).
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead (6 AWG) close to
   the battery protects the charge conductor, which the 200 A main fuse is too large to cover.
@@ -337,8 +341,8 @@ code-anchored rules:
    ground point (§7.3/§7.5). Any AC line-to-metal fault then has a low-impedance return that
    trips the GFCI/breaker instantly, so the **steel shell can never become energized**
    ([NEC 250.110 / Art. 250 Part V](https://www.electricallicenserenewal.com/Electrical-Continuing-Education-Courses/NEC-Content.php?sectionID=870)).
-4. **DC-side protection + positive isolation.** The inverter's 12V feed is fused at the
-   battery (40A, 8 AWG, ~1 m) with a **dedicated DC disconnect**, so the entire AC
+4. **DC-side protection + positive isolation.** The inverter's 12V feed is fused off the
+   (+) busbar on the backboard (40A ANL, 8 AWG, ~1 m) with a **dedicated DC disconnect**, so the entire AC
    subsystem is hard-isolated whenever the cooler is not running — which is most of the time.
    The external E-stop (§7.5) also kills it with everything else.
 5. **Galvanic isolation vs. bonding — by design.** A transformer pure-sine inverter already
@@ -367,14 +371,14 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,402<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,508<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,880<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,986<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
-electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries ~$450 of
+electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries <!-- BEGIN parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block -->$889<!-- END parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block --> of
 circuit-protection / wet-zone-sealing hardware per the [Electrical Safety Report](electrical-safety-report.md)
 §5 (interior **+** exterior emergency cut-offs, battery contactor, disconnect switch, terminal-mount fuse,
 PV array disconnect, MPPT charge-line + shore-charger fuses, **inverter DC fuse + disconnect**, sealed
@@ -383,7 +387,7 @@ switches S-05 / S-03, distribution block).*
 
 ## 9. Maintenance
 
-The system is built for inspection rather than routine intervention: every connection is labeled and reachable from the EP or the trunking, the battery state of charge reads remotely over Bluetooth (Victron Connect), and the wear items are the connectors (Anderson Powerpole, Deutsch DT, MC4), the power-panel gasket, the pull-cord switches and the solar panel surfaces. The Circuit-E GFCI carries a periodic trip test ([Electrical Safety Report §7](electrical-safety-report.md)). The power-down order is [Operating Manual §5.3](operating-manual.md); the recurring inspection schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
+The system is built for inspection rather than routine intervention: every connection is labeled and reachable from the EP or the trunking, the battery state of charge reads remotely over Bluetooth (Victron Connect), and the wear items are the connectors (Amphenol AT / Deutsch DT, MC4), the power-panel gasket, the pull-cord switches and the solar panel surfaces. The Circuit-E GFCI carries a periodic trip test ([Electrical Safety Report §7](electrical-safety-report.md)). The power-down order is [Operating Manual §5.3](operating-manual.md); the recurring inspection schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 
 ---
 
@@ -392,9 +396,24 @@ The system is built for inspection rather than routine intervention: every conne
 1. [Victron SmartSolar MPPT 100/50](https://www.victronenergy.com/solar-charge-controllers/smartsolar-100-30-100-50) — MPPT charge controller specifications.
 2. [Victron Blue Smart IP65 12/15](https://www.victronenergy.com/chargers/blue-smart-ip65-charger) — Shore power backup charger specifications.
 3. [Blue Sea 5026 ST Blade Fuse Block](https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover) — 12-circuit fuse block specifications.
-4. [Battle Born 100Ah LiFePO4](https://battlebornbatteries.com/product/100ah-12v-lifepo4-deep-cycle-battery/) — LiFePO4 battery specifications.
+4. [Renogy 12V 100Ah Self-Heating Mini LiFePO4 (RBT12100LFP-H)](https://www.renogy.com/collections/100ah-batteries) — selected battery pack specifications.
 5. [Hinged Panel Report §3](hinged-panel-report.md) — revolving drum light lock (the drum-interior safelight).
 6. [Hinged Panel Report](hinged-panel-report.md) — Panel construction, pivot, latch, and swing-mechanism specification.
 7. [Water System Report](water-system-report.md) — Pump circuits and water system electrical integration.
 8. [Equipment Layout Report](equipment-layout-report.md) — Component positions and shadow-free zone verification.
 9. National Laboratory of the Rockies (NLR) [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14) — solar yield of the 600 W array (30° tilt, south, 14% losses) on NSRDB PSM V3 typical-year weather for Palm Springs.
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the external power panel (§5.4), the one fabricated part of the electrical system. Every other component is purchased and placed per Sheets 2, 3 and 5.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts and the hood studs, each located X + Y from the lower-left datum |
+| 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls and hood pieces; section of the pan through the corrugated wall (flange welded to the crests, valley closures); tolerances, material and finish |
+
+![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
+
+![External Power Panel — Sheet 9: pan, flange + hood pieces (cut list) + wall section](assets/electrical-sheet9.png)

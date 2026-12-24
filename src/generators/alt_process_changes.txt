@@ -25,7 +25,7 @@
 >> after: - [ ] Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] Put on gloves, goggles and face shield (§6.2). ◆
 >> after: - [ ] Stir until fully dissolved: clear pale yellow-green, not cloudy (3–5 minutes).
-- [ ] Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
+- [ ] Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->10<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->38<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
 - [ ] Add it to the warm Part A jug. ◆
 - [ ] Stir until dissolved. ◆
 >> replace: - [ ] Label it **PART A — FERRIC AMMONIUM OXALATE (WARE)**.

@@ -30,16 +30,19 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, EQPANEL_X, EQPANEL_T, EQPANEL_Z_LO, EQPANEL_Z_HI, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock, fmt_num
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 # ── Constants shared with previous session ────────────────────────────────────
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
-from tbs_constants import PH_F  # noqa: E402
+from tbs_constants import PIVOT_POST_OD, PIVOT_HUB_OD, HP_HINGE_BRKT_L, HP_HINGE_BRKT_ZS, HP_STILE_X0, HP_STILE_W, C_STEEL  # pivot hub + hinge brackets
+from tbs_constants import PH_F, LT_DRUM_HEIGHT, LT_DRUM_Z_BOT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
-DRUM_H_ELV = DRUM_H_LT   # 2100mm — revolving drum height in elevation view
+from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, CARGO_DOOR_INNER_X, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X, HP_FAR_BOX_YD0, HP_FAR_BOX_D
+DRUM_Z0    = LT_DRUM_Z_BOT    # drum bottom-cap underside (sill); its top-cap top is DRUM_H_LT
+DRUM_H_ELV = LT_DRUM_HEIGHT   # drum overall height in elevation (DRUM_H_LT − LT_DRUM_Z_BOT)
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 C_INTERIOR = "#F4F4F4"
@@ -55,7 +58,7 @@ FS_MD = 8.5
 FS_LG = 10.0
 
 # ── Data range → figure size ──────────────────────────────────────────────────
-X_LO, X_HI = -500, 7900   # right edge must clear title block: TB_X+TB_W = C_LEN+420+1380 = 7693
+X_LO, X_HI = -1100, 7900  # left edge clears the drum (centered outboard of the door at DRUM_CX); right edge must clear title block: TB_X+TB_W = C_LEN+420+1380 = 7693
 Y_LO, Y_HI = -650, 3100
 
 FIG_W = 24.0
@@ -101,15 +104,15 @@ for xb in [ZONE_L_END, ZONE_R_START]:
 
 # Zone labels (inside, at top)
 ax.text(ZONE_L_END / 2, C_HGT + 100,
-        f"LEFT END ZONE\nX=0–{ZONE_L_END}mm",
+        f"LEFT END ZONE\nX=0–{fmt_mm(ZONE_L_END)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#805000",
         fontweight="bold", zorder=5)
 ax.text((ZONE_L_END + ZONE_R_START) / 2, C_HGT + 100,
-        f"OPTICAL ZONE\nX={ZONE_L_END}–{ZONE_R_START}mm",
+        f"OPTICAL ZONE\nX={ZONE_L_END}–{fmt_mm(ZONE_R_START)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#006000",
         fontweight="bold", zorder=5)
 ax.text((ZONE_R_START + C_LEN) / 2, C_HGT + 100,
-        f"RIGHT END ZONE\nX={ZONE_R_START}–{C_LEN}mm",
+        f"RIGHT END ZONE\nX={ZONE_R_START}–{fmt_mm(C_LEN)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#004080",
         fontweight="bold", zorder=5)
 
@@ -123,30 +126,30 @@ corrugation_marks(ax, C_HGT, 0, C_LEN, step=600)
 
 # ── LEFT END ZONE — revolving drum ────────────────────────────────────────────
 
-# Hinged panel — stepped profile (rev 4): 40mm corner zones, 120mm center zone.
+# Hinged panel — stepped profile: swinging corner bays (2×2 RHS frame + HDPE skins both faces,
+# HP_CORNER_X0..X1 skin to skin), 120mm center zone. The fixed left box (PANEL_CORNER_T) sits behind the corner envelope.
 # In this side elevation (X-H plane), the stepped depth is visible.
-# Corner zones (majority of panel width) shown at 40mm depth inside X=0.
 # Center zone (drum housing, Yd=653-1709) shown at 120mm depth.
-# Container wall (40mm steel) drawn outside at X=-40 to 0.
-ax.add_patch(mpatches.Rectangle((-40, 0), 40, C_HGT,
-             facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
-# Corner zone panel (40mm, X=0 to 40) — visible in side elevation as dominant depth
-ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CORNER_T, C_HGT,
+# Container wall (WALL_T steel) drawn outside the panel.
+ax.add_patch(mpatches.Rectangle((-WALL_T, 0), WALL_T, C_HGT,
+             facecolor=C_WALL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
+# Swinging corner envelope — visible in side elevation as dominant depth
+ax.add_patch(mpatches.Rectangle((HP_CORNER_X0, 0), HP_CORNER_ENV_T, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.6, alpha=0.7, zorder=4))
 # Center zone panel (120mm, X=0 to 120) — shown as dashed outline behind corner
 ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CENTER_T, C_HGT,
              facecolor="none", edgecolor=C_OUT, linewidth=0.6, ls=(0, (4, 3)),
              alpha=0.5, zorder=4))
 
-# Revolving drum: center at X=0 (outside edge of container), bottom at Y=RAIL_OFF
-# In this side elevation appears as a rectangle Ø800mm wide × 2100mm tall.
-ax.add_patch(mpatches.Rectangle((-DRUM_R, RAIL_OFF), DRUM_D, DRUM_H_ELV,
+# Revolving drum: center at DRUM_CX (outboard of the door, via the panel bay), sill at DRUM_Z0.
+# In this side elevation it appears as a rectangle DRUM_D wide × LT_DRUM_HEIGHT tall.
+ax.add_patch(mpatches.Rectangle((DRUM_CX - DRUM_R, DRUM_Z0), DRUM_D, DRUM_H_ELV,
              facecolor=C_LT_DRUM, edgecolor=C_OUT, linewidth=0.8, alpha=0.9, zorder=5))
 # Center line through drum
-ax.plot([DRUM_CX, DRUM_CX], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
+ax.plot([DRUM_CX, DRUM_CX], [DRUM_Z0, DRUM_Z0 + DRUM_H_ELV + 100],
         color=C_CL, lw=0.7, ls="--", dashes=(6, 3), zorder=6)
-leader(ax, DRUM_CX, RAIL_OFF + DRUM_H_ELV + 60, -200, PH_H + 1250,
-       f"Hinged panel +\nRevolving drum  VERTICAL AXIS\nO{DRUM_D}mm x {DRUM_H_ELV}mm H",
+leader(ax, DRUM_CX, DRUM_Z0 + DRUM_H_ELV + 60, -200, PH_H + 1250,
+       f"Hinged panel +\nRevolving drum  VERTICAL AXIS\n{fmt_dia(DRUM_D)} x {fmt_mm(LT_DRUM_HEIGHT)} H",
        ha="right", fs=FS_SM)
 
 # Duct penetration — Ø200mm through pinhole wall for external evap cooler
@@ -155,10 +158,10 @@ ax.add_patch(plt.Circle((EVAP_DUCT_X, EVAP_DUCT_Z), duct_r,
              facecolor="#E8E8E8", edgecolor=C_OUT, linewidth=1.0,
              linestyle="--", zorder=4))
 ax.text(EVAP_DUCT_X, EVAP_DUCT_Z,
-        f"Ø{EVAP_DUCT_D}", ha="center", va="center",
+        f"{fmt_dia(EVAP_DUCT_D)}", ha="center", va="center",
         fontsize=FS_SM - 1.5, color=C_OUT, zorder=6)
 leader(ax, EVAP_DUCT_X + duct_r, EVAP_DUCT_Z + duct_r, 1300, 2500,
-       f"Evap duct penetration\nØ{EVAP_DUCT_D}mm (external unit)",
+       f"Evap duct penetration\n{fmt_dia(EVAP_DUCT_D)}mm (external unit)",
        ha="left", fs=FS_SM)
 
 # Left end zone is light trap drum only — no floor equipment.
@@ -172,7 +175,7 @@ ax.text(EP_X + EP_W/2, (EP_H_LO + EP_H_HI)/2,
         "Elec\npanel", ha="center", va="center",
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
-# Battery bank: X=1910-2240, Z=150-594 (2 packs stacked)
+# Battery bank (2 packs stacked) — BA_X / BA_W / BA_H_LO..BA_H_HI
 equip_rect(ax, BA_X, BA_H_LO, BA_W, BA_H_HI - BA_H_LO, C_BATT, zorder=4)
 ax.text(BA_X + BA_W/2, (BA_H_LO + BA_H_HI)/2,
         "Battery\nbank", ha="center", va="center",
@@ -180,31 +183,33 @@ ax.text(BA_X + BA_W/2, (BA_H_LO + BA_H_HI)/2,
 
 # Corridor plumbing panel zone (pumps P-01/03/04/05 + ACC-01, Yd=1046–1316). The 3-stage
 # filter bank + P-02 moved to the PINHOLE-WALL panel (added below).
-EQ_ZONE_X = EQPANEL_X - BB_OD          # corridor equipment zone left edge
-EQ_ZONE_W = EQPANEL_X + EQPANEL_T - EQ_ZONE_X
-equip_rect(ax, EQ_ZONE_X, EQPANEL_Z_LO, EQ_ZONE_W, EQPANEL_Z_HI - EQPANEL_Z_LO, C_PUMP,
+EQ_ZONE_X = PUMP_X                     # corridor equipment zone: pump front → rear panel back
+EQ_ZONE_W = CPANEL_ZONE_W
+equip_rect(ax, EQ_ZONE_X, CPANEL_Z0, EQ_ZONE_W, CPANEL_Z1 - CPANEL_Z0, C_PUMP,
            alpha=0.50, ec=C_OUT, lw=0.7, zorder=3)
-ax.text(EQ_ZONE_X + EQ_ZONE_W/2, (EQPANEL_Z_LO + EQPANEL_Z_HI)/2,
-        "Equip panel\n[Yd=1046]", ha="center", va="center",
+ax.text(EQ_ZONE_X + EQ_ZONE_W/2, (CPANEL_Z0 + CPANEL_Z1)/2,
+        f"Equip panel\n[Yd={fmt_num(CPANEL_YD)}]", ha="center", va="center",
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
 leader(ax, EP_X + EP_W, (EP_H_LO + EP_H_HI)/2, EP_X + 500, 2000,
-       f"Electrical panel\n(wall-mount, Yd=0 face)\nX={EP_X}–{EP_X+EP_W}mm",
+       f"Electrical panel\n(wall-mount, Yd=0 face)\nX={EP_X}–{fmt_mm(EP_X+EP_W)}",
        ha="left", fs=FS_SM)
 leader(ax, BA_X + BA_W, BA_H_HI, BA_X + (BA_W*2), 800,
-       f"Battery bank\nX={BA_X}–{BA_X+BA_W}mm", ha="left", fs=FS_SM)
-leader(ax, EQ_ZONE_X + EQ_ZONE_W, (EQPANEL_Z_LO + EQPANEL_Z_HI)/2, EQ_ZONE_X + 1500, 700,
-       f"Corridor plumbing panel  (pumps + ACC-01, Yd=1046–1316)\nX={EQ_ZONE_X}–{EQ_ZONE_X+EQ_ZONE_W}mm", ha="left", fs=FS_SM)
+       f"Battery bank\nX={BA_X}–{fmt_mm(BA_X+BA_W)}", ha="left", fs=FS_SM)
+leader(ax, EQ_ZONE_X + EQ_ZONE_W, (CPANEL_Z0 + CPANEL_Z1)/2, EQ_ZONE_X + 1500, 700,
+       f"Corridor plumbing panel  (pumps + ACC-01, Yd={fmt_num(CPANEL_YD)}–{fmt_num(CPANEL_YD_FAR)})\nX={fmt_num(EQ_ZONE_X)}–{fmt_mm(EQ_ZONE_X+EQ_ZONE_W)}", ha="left", fs=FS_SM)
 
 # Pinhole-wall filter panel — 3-stage Big Blue bank (F1/F2/F3) + P-02, high under the ceiling (Yd≈0)
 FLT_X0 = PWP_FILTER_X1 - BB_OD // 2
+FLT_LBL_DROP = 200   # filter-panel callout in the clear band under the panel (the ceiling band is full)
 FLT_W  = (PWP_FILTER_X3 + BB_OD // 2) - FLT_X0
 equip_rect(ax, FLT_X0, PWP_FILTER_BOT_Z, FLT_W, PWP_FILTER_TOP_Z - PWP_FILTER_BOT_Z, C_PUMP,
            alpha=0.50, ec=C_OUT, lw=0.7, zorder=3)
 ax.text(FLT_X0 + FLT_W/2, (PWP_FILTER_BOT_Z + PWP_FILTER_TOP_Z)/2, "Filter panel\n[Yd≈0]",
         ha="center", va="center", fontsize=FS_SM - 1, color=C_OUT, zorder=6)
-leader(ax, FLT_X0, PWP_FILTER_TOP_Z, FLT_X0 - 900, PWP_FILTER_TOP_Z + 60,
-       f"Pinhole-wall filter panel  (F1/F2/F3 + P-02, Yd\u22480)\nX={FLT_X0}\u2013{FLT_X0+FLT_W}mm", ha="right", fs=FS_SM)
+leader(ax, FLT_X0 + FLT_W / 2, PWP_FILTER_BOT_Z, FLT_X0 + FLT_W / 2, PWP_FILTER_BOT_Z - FLT_LBL_DROP,
+       f"Pinhole-wall filter panel\n(F1/F2/F3 + P-02, Yd\u22480)\nX={FLT_X0}\u2013{fmt_mm(FLT_X0+FLT_W)}",
+       ha="left", va="top", fs=FS_SM)
 
 # External power panel — penetration box on exterior of pinhole wall (ghost from this view)
 PP_CTR_H = (EP_H_LO + EP_H_HI) / 2
@@ -243,7 +248,7 @@ ax.plot([IBC_COL_X, IBC_COL_X + IBC_W], [IBC_H_1000, IBC_H_1000],
         color="#FFFFFF", lw=0.8, ls="--", alpha=0.7, zorder=7)
 
 leader(ax, IBC_COL_X + IBC_W/2, IBC_H_STK_1000, 6000, 2750,
-       f"4× IBC 2×2 stack  X={IBC_COL_X}–{IBC_COL_X+IBC_W}mm\n"
+       f"4× IBC 2×2 stack  X={IBC_COL_X}–{fmt_mm(IBC_COL_X+IBC_W)}\n"
        f"Near: Blue #1 top + Brown bottom\n"
        f"Far: Blue #2 top + Waste bottom (behind)",
        ha="left", fs=FS_SM)
@@ -258,8 +263,8 @@ ax.add_patch(mpatches.Rectangle((FP_X_L, 0), FP_X_R - FP_X_L, FP_BAND,
              facecolor=C_FILM_PLN, edgecolor=C_CL, linewidth=0.8,
              linestyle="--", alpha=0.8, zorder=2))
 ax.text((FP_X_L + FP_X_R)/2, FP_BAND/2,
-        f"Film plane  X={FP_X_L}–{FP_X_R}mm  "
-        f"({FP_X_R-FP_X_L}mm wide x {C_HGT}mm H)  at Yd={FP_Y}mm",
+        f"Film plane  X={FP_X_L}–{fmt_mm(FP_X_R)}  "
+        f"({fmt_mm(FP_X_R-FP_X_L)} wide x {fmt_mm(C_HGT)} H)  at Yd={fmt_mm(FP_Y)}",
         ha="center", va="center", fontsize=FS_SM, color=C_CL,
         style="italic", zorder=6)
 ax.add_patch(mpatches.Rectangle((FP_X_L, C_HGT - FP_BAND), FP_X_R - FP_X_L, FP_BAND,
@@ -280,7 +285,7 @@ ax.add_patch(ph)
 ax.plot([PH_X - 160, PH_X + 160], [PH_H, PH_H], color=C_PINHOLE, lw=0.8, zorder=8)
 ax.plot([PH_X, PH_X], [PH_H - 160, PH_H + 160], color=C_PINHOLE, lw=0.8, zorder=8)
 leader(ax, PH_X + PINHOLE_SYM_R + 40, PH_H, PH_X + 600, PH_H + 450,
-       f"Pinhole  O{PH_D}mm\n(X={PH_X}, H={PH_H}mm)\nf/{PH_FNO}",
+       f"Pinhole  Ø{PH_D}\n(X={PH_X}, H={fmt_mm(PH_H)})\nf/{PH_FNO}",
        ha="left", fs=FS_SM, color=C_PINHOLE)
 ax.text(PH_X, PH_H - 300, f"Optical axis (into page)\nFocal length {PH_F:,.0f}mm",
         ha="center", va="top", fontsize=FS_SM, color=C_CL, style="italic")
@@ -313,19 +318,19 @@ DIM_TOP   = C_HGT + 250
 DIM_BOT   = -250
 DIM_RIGHT = C_LEN + 350
 
-draw_dim_h(ax, 0, C_LEN, DIM_TOP, f"Container length  {C_LEN}mm", offset=100, fs=FS_SM)
+draw_dim_h(ax, 0, C_LEN, DIM_TOP, f"Container length  {fmt_mm(C_LEN)}", fs=FS_SM)
 draw_dim_h(ax, ZONE_L_END, ZONE_R_START, DIM_TOP + 200,
-           f"Optical zone  {ZONE_R_START-ZONE_L_END}mm", offset=80, fs=FS_SM, color=C_CL)
+           f"Optical zone  {fmt_mm(ZONE_R_START-ZONE_L_END)}", fs=FS_SM, color=C_CL)
 draw_dim_h(ax, FP_X_L, FP_X_R, DIM_TOP + 360,
-           f"Film plane  {FP_X_R-FP_X_L}mm", offset=80, fs=FS_SM, color=C_CL)
-draw_dim_v(ax, DIM_RIGHT - 225,        0, C_HGT, f"H={C_HGT}mm",     offset=50, fs=FS_SM)
-draw_dim_v(ax, DIM_RIGHT - 100,  0, PH_H,  f"PH H={PH_H}mm",   offset=50, fs=FS_SM)
+           f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}", fs=FS_SM, color=C_CL)
+draw_dim_v(ax, DIM_RIGHT - 225,        0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
+draw_dim_v(ax, DIM_RIGHT - 100,  0, PH_H,  f"PH H={fmt_mm(PH_H)}", fs=FS_SM)
 
 # Left / right zone widths
 draw_dim_h(ax, 0, ZONE_L_END, DIM_BOT - 80,
-           f"L zone\n{ZONE_L_END}mm", offset=60, fs=FS_SM - 0.5, color="#805000")
+           f"L zone\n{fmt_mm(ZONE_L_END)}", fs=FS_SM - 0.5, color="#805000")
 draw_dim_h(ax, ZONE_R_START, C_LEN, DIM_BOT - 80,
-           f"R zone\n{C_LEN-ZONE_R_START}mm", offset=60, fs=FS_SM - 0.5, color="#004080")
+           f"R zone\n{fmt_mm(C_LEN-ZONE_R_START)}", fs=FS_SM - 0.5, color="#004080")
 
 ax.text(C_LEN/2, DIM_BOT - 300,
         f"All equipment in shadow-free end zones (X<{ZONE_L_END} or X>{ZONE_R_START}), on pinhole wall (Yd=0), or in IBC corridor",
@@ -348,7 +353,7 @@ legend_items = [
     (C_ELEC,      "Electrical panel"),
     (C_BATT,      "Battery bank"),
     (C_FILM_PLN,  "Film plane (symbolic band)"),
-    (C_PINHOLE,   f"Pinhole Ø{PH_D}mm"),
+    (C_PINHOLE,   f"Pinhole Ø{PH_D}"),
     (C_HINGE_PANEL,      "Hinged panel + drum"),
     (C_FAN,       "Ventilation fan"),
     (C_ALUM,      "Ext power panel  [ghost = exterior]"),
@@ -406,7 +411,9 @@ def mx(x):
 
 # Data range — same physical padding as diagram 1; title block on RIGHT side
 # (which is the cargo door end in mirrored coordinates).
-X2_LO, X2_HI = -500, 7900
+X2_LO, X2_HI = -500, 8600   # right edge clears the drum (outboard of the door) + the H dim + legend beside it
+DRUM2_OUT = mx(DRUM_CX - DRUM_R)   # drum outboard face, mirrored (right of the door line here)
+LEG2_X = DRUM2_OUT + 450           # legend column outboard of the drum and its H dim
 Y2_LO, Y2_HI = -650, 3100
 
 FIG2_W = 24.0
@@ -431,9 +438,9 @@ def ldr2(x_tip, y_tip, x_txt, y_txt, label, fs=FS_SM, color=C_OUT, ha="left"):
     """Leader line in mirrored coords."""
     leader(ax2, mx(x_tip), y_tip, mx(x_txt), y_txt, label, fs=fs, color=color, ha=ha)
 
-def dim2h(x1, x2, y, label, offset=80, fs=FS_SM, color=C_DIM):
+def dim2h(x1, x2, y, label, fs=FS_SM, color=C_DIM):
     """Horizontal dimension in mirrored coords (x1 < x2 in real space)."""
-    draw_dim_h(ax2, mx(x2), mx(x1), y, label, offset=offset, fs=fs, color=color)
+    draw_dim_h(ax2, mx(x2), mx(x1), y, label, fs=fs, color=color)
 
 # ── Zone fills ────────────────────────────────────────────────────────────────
 ax2.add_patch(mpatches.Rectangle((mx(ZONE_L_END), 0), ZONE_L_END, C_HGT,
@@ -449,15 +456,15 @@ for xb in [ZONE_L_END, ZONE_R_START]:
 
 # Zone labels — note LEFT/RIGHT labels swap because view is mirrored
 ax2.text(mx(ZONE_L_END/2), C_HGT + 100,
-        f"RIGHT END ZONE\n(far end,  X={ZONE_R_START}–{C_LEN}mm)",
+        f"RIGHT END ZONE\n(far end,  X={ZONE_R_START}–{fmt_mm(C_LEN)})",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#004080",
         fontweight="bold", zorder=5)
 ax2.text(mx((ZONE_L_END + ZONE_R_START) / 2), C_HGT + 100,
-        f"OPTICAL ZONE\nX={ZONE_L_END}–{ZONE_R_START}mm",
+        f"OPTICAL ZONE\nX={ZONE_L_END}–{fmt_mm(ZONE_R_START)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#006000",
         fontweight="bold", zorder=5)
 ax2.text(mx((ZONE_R_START + C_LEN) / 2), C_HGT + 100,
-        f"LEFT END ZONE\n(cargo door,  X=0–{ZONE_L_END}mm)",
+        f"LEFT END ZONE\n(cargo door,  X=0–{fmt_mm(ZONE_L_END)})",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#805000",
         fontweight="bold", zorder=5)
 
@@ -508,7 +515,7 @@ for rx in [RAIL_X_L, RAIL_X_R]:
 
 # Rail span dimension
 # dim2h(RAIL_X_L, RAIL_X_R, C_HGT + 280,
-#      f"Rail span  {RAIL_SPAN}mm  (= film plane width)", offset=80, color=RAIL_CLR)
+#      f"Rail span  {fmt_mm(RAIL_SPAN)}  (= film plane width)", color=RAIL_CLR)
 
 # ── FILM PLANE carriage (symbolic) ───────────────────────────────────────────
 # Carriage shown at mid-height and a representative depth (schematic only)
@@ -519,7 +526,7 @@ for rx in [RAIL_X_L, RAIL_X_R]:
 #     facecolor=C_FILM_PLN, edgecolor=C_CL, linewidth=0.8, linestyle="--",
 #     alpha=0.55, zorder=3))
 # ax2.text(mx((FP_X_L + FP_X_R) / 2), CAR_H_MID,
-#         f"Film plane carriage\n(symbolic — {FP_W}mm × {C_HGT}mm active area)",
+#         f"Film plane carriage\n(symbolic — {fmt_mm(FP_W)} × {fmt_mm(C_HGT)} active area)",
 #         ha="center", va="center", fontsize=FS_SM, color=C_CL,
 #         style="italic", zorder=7)
 
@@ -538,7 +545,7 @@ ax2.plot([mx(PH_X) - 120, mx(PH_X) + 120], [PH_H, PH_H],
 ax2.plot([mx(PH_X), mx(PH_X)], [PH_H - 120, PH_H + 120],
         color=C_PINHOLE, lw=0.7, alpha=0.55, zorder=4)
 ldr2(PH_X, PH_H, PH_X - 225, PH_H + 500,
-    f"Pinhole  Ø{PH_D}mm\n(X={PH_X}, H={PH_H}mm)\n[on far wall — ghost]",
+    f"Pinhole  Ø{PH_D}\n(X={PH_X}, H={fmt_mm(PH_H)})\n[on far wall — ghost]",
     ha="right", fs=FS_SM, color=C_PINHOLE)
 ax2.text(mx(PH_X), PH_H - 320,
         f"Optical axis (out of page)\nFocal length {PH_F:,.0f}mm",
@@ -546,17 +553,17 @@ ax2.text(mx(PH_X), PH_H - 320,
 
 # Rail labels
 ldr2(RAIL_X_L, RAIL_OFF + 300, RAIL_X_L + 650, 600,
-    f"Floor rail  X={RAIL_X_L}mm\n(left rail, cargo-door side)", ha="left", fs=FS_SM, color=RAIL_CLR)
+    f"Floor rail  X={fmt_mm(RAIL_X_L)}\n(left rail, cargo-door side)", ha="left", fs=FS_SM, color=RAIL_CLR)
 ldr2(RAIL_X_R, C_HGT - 300, RAIL_X_R - 650, C_HGT - 600,
-    f"Floor rail  X={RAIL_X_R}mm\n(right rail, far-end side)", ha="right", fs=FS_SM, color=RAIL_CLR)
+    f"Floor rail  X={fmt_mm(RAIL_X_R)}\n(right rail, far-end side)", ha="right", fs=FS_SM, color=RAIL_CLR)
 
 # ── LEFT END ZONE (appears on RIGHT in this view) — drum ─────────────────────
-# Hinged panel — stepped profile (rev 4): container wall outside, then
-# corner zones (40mm) and center zone (120mm) inside.
+# Hinged panel — stepped profile: container wall outside, then the swinging
+# corner envelope (skin to skin) and center zone (120mm) inside.
 ax2.add_patch(mpatches.Rectangle((C_LEN, 0), 40, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
-# Corner zone (40mm inside)
-ax2.add_patch(mpatches.Rectangle((C_LEN - PANEL_CORNER_T, 0), PANEL_CORNER_T, C_HGT,
+# Swinging corner envelope
+ax2.add_patch(mpatches.Rectangle((C_LEN - HP_CORNER_X1, 0), HP_CORNER_ENV_T, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.6, alpha=0.4, zorder=4))
 # Center zone outline (120mm inside, dashed — deeper zone behind)
 ax2.add_patch(mpatches.Rectangle((C_LEN - PANEL_CENTER_T, 0), PANEL_CENTER_T, C_HGT,
@@ -564,16 +571,16 @@ ax2.add_patch(mpatches.Rectangle((C_LEN - PANEL_CENTER_T, 0), PANEL_CENTER_T, C_
              alpha=0.4, zorder=4))
 
 # Revolving drum
-ax2.add_patch(mpatches.Rectangle((C_LEN - DRUM_D, RAIL_OFF), DRUM_D, DRUM_H_ELV,
+ax2.add_patch(mpatches.Rectangle((mx(DRUM_CX + DRUM_R), DRUM_Z0), DRUM_D, DRUM_H_ELV,
              facecolor=C_LT_DRUM, edgecolor=C_OUT, linewidth=0.8, alpha=0.9, zorder=5))
-ax2.plot([C_LEN, C_LEN], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
+ax2.plot([mx(DRUM_CX), mx(DRUM_CX)], [DRUM_Z0, DRUM_Z0 + DRUM_H_ELV + 100],
         color=C_CL, lw=0.7, ls="--", dashes=(6, 3), zorder=6)
 
 # (evap cooler removed — external unit with duct penetration at X=1200)
 # (waste drums eliminated in rev 5 — left zone is light trap only)
 
-ldr2(0, RAIL_OFF + DRUM_H_ELV * 0.3, -750, 900,
-    "Hinged panel +\nRevolving drum  Ø{0}mm × {1}mm H\n(cargo door, right in this view)".format(DRUM_D, DRUM_H_ELV),
+ldr2(DRUM_CX - DRUM_R, DRUM_Z0 + DRUM_H_ELV * 0.3, mx(LEG2_X), 900,
+    f"Hinged panel +\nRevolving drum  {fmt_dia(DRUM_D)} × {fmt_mm(LT_DRUM_HEIGHT)} H\n(cargo door, right in this view)",
     ha="left", fs=FS_SM)
 
 # ── RIGHT END ZONE (appears on LEFT in this view) — 4× IBC 2×2 stack ────────
@@ -595,14 +602,14 @@ ax2.plot([mx(IBC_COL_X + IBC_W), mx(IBC_COL_X)],
         color="#FFFFFF", lw=0.8, ls="--", alpha=0.7, zorder=8)
 
 ldr2(IBC_COL_X + IBC_W/2 + 400, IBC_H_STK_1000, C_LEN - 50, 2800,
-    f"4× IBC 2×2 stack  X={IBC_COL_X}–{IBC_COL_X+IBC_W}mm\n"
+    f"4× IBC 2×2 stack  X={IBC_COL_X}–{fmt_mm(IBC_COL_X+IBC_W)}\n"
     f"(far end, left in this view)", ha="right", fs=FS_SM)
 
 # ── Pinhole-wall equipment — ghost (they face Yd=0, far from this viewpoint) ─
 for xw, yw, ww, hw, col, lbl in [
     (EP_X,   EP_H_LO,   EP_W,  EP_H_HI  - EP_H_LO,  C_ELEC, "Elec panel\n[Yd=0 wall]"),
     (BA_X,   BA_H_LO,   BA_W,  BA_H_HI  - BA_H_LO,  C_BATT, "Battery\n[Yd=0]"),
-    (EQ_ZONE_X, EQPANEL_Z_LO, EQ_ZONE_W, EQPANEL_Z_HI - EQPANEL_Z_LO, C_PUMP, "Equip panel\n[Yd=1046]"),
+    (EQ_ZONE_X, CPANEL_Z0, EQ_ZONE_W, CPANEL_Z1 - CPANEL_Z0, C_PUMP, f"Equip panel\n[Yd={fmt_num(CPANEL_YD)}]"),
     (PWR_PANEL_X, (EP_H_LO + EP_H_HI) / 2 - PWR_PANEL_H / 2,
      PWR_PANEL_W, PWR_PANEL_H, C_ALUM, "Ext pwr panel\n[exterior]"),
 ]:
@@ -660,31 +667,28 @@ ax2.text(C_LEN/2, C_HGT - 60, "Overhead safelight strip (Circuit D)",
 # ── Dimensions ────────────────────────────────────────────────────────────────
 DIM_TOP2   = C_HGT + 250
 DIM_BOT2   = -250
-DIM_LEFT2  = C_LEN + 350   # left in plot = far end (X=C_LEN) in real coords
+DIM_LEFT2  = DRUM2_OUT + 150   # outboard of the drum at the door end
 
-draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {C_LEN}mm", offset=80, fs=FS_SM)
+draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {fmt_mm(C_LEN)}", fs=FS_SM)
 
-dim2h(FP_X_L, FP_X_R, DIM_TOP2 + 200, f"Rail span  {RAIL_SPAN}mm", offset=80, color=RAIL_CLR)
+dim2h(FP_X_L, FP_X_R, DIM_TOP2 + 200, f"Rail span  {fmt_mm(RAIL_SPAN)}", color=RAIL_CLR)
 
-draw_dim_v(ax2, DIM_LEFT2, 0, C_HGT, f"H={C_HGT}mm", offset=80, fs=FS_SM)
+draw_dim_v(ax2, DIM_LEFT2, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
 
 ax2.text(C_LEN/2, DIM_BOT2 - 280,
-        f"Optical cone illuminates full {FP_W}mm × {C_HGT}mm film plane"
-        f"  (X={FP_X_L}–{FP_X_R}mm)  from pinhole at X={PH_X}mm",
+        f"Optical cone illuminates full {fmt_mm(FP_W)} × {fmt_mm(C_HGT)} film plane"
+        f"  (X={FP_X_L}–{fmt_mm(FP_X_R)})  from pinhole at X={fmt_mm(PH_X)}",
         ha="center", va="top", fontsize=FS_SM, color=C_CONE, style="italic")
 
 # Zone width dimension lines — dim2h handles mirroring correctly
 # IBC zone: real X = ZONE_R_START–C_LEN  (appears on LEFT in this view)
 dim2h(ZONE_R_START, C_LEN, DIM_BOT2 - 80,
-      f"IBC zone  {C_LEN - ZONE_R_START}mm",
-      offset=70, fs=FS_SM - 0.5, color="#004080")
+      f"IBC zone  {fmt_mm(C_LEN - ZONE_R_START)}", fs=FS_SM - 0.5, color="#004080")
 # Drum zone: real X = 0–ZONE_L_END  (appears on RIGHT in this view)
 dim2h(0, ZONE_L_END, DIM_BOT2 - 80,
-      f"Drum zone  {ZONE_L_END}mm",
-      offset=70, fs=FS_SM - 0.5, color="#805000")
+      f"Drum zone  {fmt_mm(ZONE_L_END)}", fs=FS_SM - 0.5, color="#805000")
 
 # ── Legend ────────────────────────────────────────────────────────────────────
-LEG2_X = C_LEN + 420
 LEG2_Y = 2200
 LEG_W2 = 600
 LEG_H2 = 60
@@ -699,7 +703,7 @@ legend2 = [
     (C_LT_DRUM,  "Revolving light-trap drum"),
     (C_HINGE_PANEL,     "Hinged panel"),
     (C_FAN,      "Ventilation fan (IN / OUT)"),
-    (C_PINHOLE,  f"Pinhole Ø{PH_D}mm  [ghost = far wall]"),
+    (C_PINHOLE,  f"Pinhole Ø{PH_D}  [ghost = far wall]"),
     (C_ALUM,     "Ext power panel  [ghost = exterior]"),
     (C_WALL,     "Processing tray (304 SS, 50mm rim)"),
 ]
@@ -755,8 +759,9 @@ OP_PANEL_X  = 0
 TR_SWING_DEG = SWING_LOCK_DEG
 
 # Container exterior face and door thickness
-CONT_WALL = 40   # container wall thickness (schematic)
-DOOR_T    = 60   # ISO door leaf thickness (schematic)
+CONT_WALL = WALL_T
+DOOR_T    = CARGO_DOOR_LEAF_T
+DOOR_LBL_GAP = 25   # closed-door name just outside the leaves
 
 # Light trap drum center in Yd
 LT_DRUM_YD_CENTER = (PANEL_CORNER_YD_L + PANEL_CORNER_YD_R) / 2  # = 1181mm
@@ -811,7 +816,7 @@ def draw_container_walls(ax):
                  facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=0.5,
                  alpha=0.5, zorder=4))
     ax.text(C_WID / 2, ZONE_L_END + 30,
-            f"Film plane floor rail  X={ZONE_L_END}mm",
+            f"Film plane floor rail  X={fmt_mm(ZONE_L_END)}",
             ha="center", va="bottom", fontsize=FS_SM - 1, color=C_DIM,
             style="italic", zorder=5)
 
@@ -830,20 +835,22 @@ def draw_stepped_panel(ax, panel_x_outer, alpha=0.85, swing_deg=0):
     the pivot. panel_x_outer = X of the panel's exterior face (0 = operational).
     Each zone is a polygon through its 4 rotated corners (deg=0 \u21D2 rectangles).
     When swung, only the SWINGING part (Yd PANEL_CUT_YD..FAR_STRIP_YD0) rotates \u2014
-    the fixed near/far strips stay at the door plane (drawn separately), so the
+    the fixed left box stays at the door plane (drawn separately), so the
     swung panel is shorter than the full panel width."""
     zones = [
-        (0, PANEL_CORNER_YD_L, PANEL_CORNER_T, C_HINGE_PANEL),              # near corner (40mm)
-        (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_T, C_PANEL_C),  # center (120mm)
-        (PANEL_CORNER_YD_R, C_WID, PANEL_CORNER_T, C_HINGE_PANEL),          # far corner (40mm)
+        (0, HP_FIXED_BOX_YD1, 0, PANEL_CORNER_T, C_HINGE_PANEL),                     # fixed left box
+        (HP_FAR_BOX_YD0, C_WID, 0, HP_FAR_BOX_D, C_HINGE_PANEL),                     # fixed far box (past the pivot)
+        (HP_STILE_YD0, PANEL_CORNER_YD_L, HP_CORNER_X0, HP_CORNER_X1, C_HINGE_PANEL),  # near swinging corner
+        (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, 0, PANEL_CENTER_T, C_PANEL_C),          # center
+        (PANEL_CORNER_YD_R, FAR_STRIP_YD0, HP_CORNER_X0, HP_CORNER_X1, C_HINGE_PANEL), # far swinging corner, to the pivot
     ]
     # clip to the swinging part when swung; full width when operational
     yd_lo, yd_hi = (PANEL_CUT_YD, FAR_STRIP_YD0) if swing_deg else (0, C_WID)
-    for yd0, yd1, t, fc in zones:
+    for yd0, yd1, dx0, dx1, fc in zones:
         y0, y1 = max(yd0, yd_lo), min(yd1, yd_hi)
         if y1 <= y0:
             continue
-        x0, x1 = panel_x_outer, panel_x_outer + t
+        x0, x1 = panel_x_outer + dx0, panel_x_outer + dx1
         pts = [_swing(x0, y0, swing_deg), _swing(x1, y0, swing_deg),
                _swing(x1, y1, swing_deg), _swing(x0, y1, swing_deg)]
         ax.add_patch(mpatches.Polygon(pts, closed=True, facecolor=fc,
@@ -863,21 +870,32 @@ def draw_light_trap_drum(ax, panel_x_outer, swing_deg=0):
     ax.plot([cdraw[0], cdraw[0]], [cdraw[1] - 40, cdraw[1] + 40],
             color=C_CL, lw=0.7, zorder=7)
     ax.text(cdraw[0], cdraw[1] + DRUM_R + 30,
-            f"Light trap\n\u00D8{DRUM_D}mm",
+            f"Light trap\n\u00D8{fmt_mm(DRUM_D)}",
             ha="center", va="bottom", fontsize=FS_SM - 0.5, color=C_OUT, zorder=7)
 
 
 # (draw_waste_drums removed — drums eliminated in rev 5)
 
 
-def draw_pivot_post(ax):
-    """Draw the Ø89 vertical pivot post (the reused film far-left upright) about
-    which the panel + drum swing for transport."""
-    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), 55,
-                 facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=1.2, zorder=7))
-    ax.text(PIVOT_YD - 90, PIVOT_X, "Ø89 PIVOT POST",
-            ha="right", va="center", fontsize=FS_SM - 1, color=C_OUT,
-            fontweight="bold", zorder=8)
+PIVOT_POST_R = PIVOT_POST_OD / 2   # true size: the hub ring drawn round it must read as a sleeve
+PIVOT_HUB_R = PIVOT_HUB_OD / 2
+PIVOT_LBL_DYD = 300   # post callout, inboard of the swung panel
+
+
+def draw_pivot_post(ax, swing_deg=0):
+    """Draw the Ø89 vertical pivot post (the reused film far-left upright) about which the panel + drum swing for
+    transport, the Ø112 hub tube that sleeves it, and the hinge bracket that welds the hub to the leaf's pivot-edge
+    stile (hingepanel Sheet 14) — swung with the panel, so the plan shows what carries the leaf."""
+    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), PIVOT_HUB_R, facecolor="white", edgecolor=C_OUT, linewidth=1.2, zorder=6))
+    ax.add_patch(plt.Circle((PIVOT_YD, PIVOT_X), PIVOT_POST_R, facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=1.0, zorder=7))
+    bx0, bx1 = HP_STILE_X0 + HP_STILE_W, HP_STILE_X0 + HP_STILE_W + HP_HINGE_BRKT_L     # stile face -> hub OD
+    by0, by1 = PIVOT_YD - HP_STILE_W, PIVOT_YD                                          # near side of the pivot line
+    pts = [_swing(bx0, by0, swing_deg), _swing(bx1, by0, swing_deg), _swing(bx1, by1, swing_deg), _swing(bx0, by1, swing_deg)]
+    ax.add_patch(mpatches.Polygon(pts, closed=True, facecolor=C_STEEL, edgecolor=C_OUT, linewidth=1.0, zorder=6))
+    # inverted Yd axis: subtracting Yd moves screen-RIGHT, and ha="left" flows that way too
+    leader(ax, PIVOT_YD - PIVOT_HUB_R, PIVOT_X, PIVOT_YD - PIVOT_LBL_DYD, PIVOT_X,
+           f"Ø89 PIVOT POST in the Ø{PIVOT_HUB_OD} HUB;\n{len(HP_HINGE_BRKT_ZS)} hinge brackets weld the hub\nto the leaf's pivot stile",
+           ha="left", va="center", fs=FS_SM - 1, color=C_OUT, font={"fontweight": "bold"}, zorder=8)
 
 
 # (draw_vgroove_tracks removed — dolly tracks eliminated in rev 5)
@@ -888,14 +906,14 @@ def draw_container_doors(ax, closed=True):
     if closed:
         # Doors closed — two leaves spanning the full width
         ax.add_patch(mpatches.Rectangle(
-            (0, -CONT_WALL - DOOR_T), C_WID / 2, DOOR_T,
+            (0, CARGO_DOOR_INNER_X - DOOR_T), C_WID / 2, DOOR_T,
             facecolor=C_CONT_DR, edgecolor=C_OUT, linewidth=1.0, zorder=4))
         ax.add_patch(mpatches.Rectangle(
-            (C_WID / 2, -CONT_WALL - DOOR_T), C_WID / 2, DOOR_T,
+            (C_WID / 2, CARGO_DOOR_INNER_X - DOOR_T), C_WID / 2, DOOR_T,
             facecolor=C_CONT_DR, edgecolor=C_OUT, linewidth=1.0, zorder=4))
-        ax.text(C_WID / 2, -CONT_WALL - DOOR_T / 2,
+        ax.text(C_WID / 2, CARGO_DOOR_INNER_X - DOOR_T - DOOR_LBL_GAP,
                 "ISO CONTAINER DOORS (CLOSED)",
-                ha="center", va="center", fontsize=FS_SM - 0.5, color=C_OUT,
+                ha="center", va="top", fontsize=FS_SM - 0.5, color=C_OUT,
                 fontweight="bold", zorder=5)
     else:
         # Doors open — swung flat against container sides
@@ -923,14 +941,15 @@ plan_setup(ax_tr, "TRANSPORT MODE",
            f"Panel + drum swung {TR_SWING_DEG}° about the pivot  |  Doors closed")
 draw_container_walls(ax_tr)
 draw_container_doors(ax_tr, closed=True)
-draw_pivot_post(ax_tr)
+draw_pivot_post(ax_tr, TR_SWING_DEG)
 
 # Ghost: operational (0°) panel position (dashed outline)
-for yd0, w, t in [(0, PANEL_CORNER_YD_L, PANEL_CORNER_T),
-                   (PANEL_CORNER_YD_L, PANEL_CENTER_W, PANEL_CENTER_T),
-                   (PANEL_CORNER_YD_R, C_WID - PANEL_CORNER_YD_R, PANEL_CORNER_T)]:
+for yd0, w, dx0, t in [(0, HP_FIXED_BOX_YD1, 0, PANEL_CORNER_T),
+                        (HP_STILE_YD0, PANEL_CORNER_YD_L - HP_STILE_YD0, HP_CORNER_X0, HP_CORNER_ENV_T),
+                        (PANEL_CORNER_YD_L, PANEL_CENTER_W, 0, PANEL_CENTER_T),
+                        (PANEL_CORNER_YD_R, C_WID - PANEL_CORNER_YD_R, HP_CORNER_X0, HP_CORNER_ENV_T)]:
     ax_tr.add_patch(mpatches.Rectangle(
-        (yd0, OP_PANEL_X), w, t,
+        (yd0, OP_PANEL_X + dx0), w, t,
         facecolor="none", edgecolor=C_GHOST, linewidth=0.8,
         ls=(0, (4, 3)), alpha=0.6, zorder=2))
 
@@ -938,11 +957,11 @@ for yd0, w, t in [(0, PANEL_CORNER_YD_L, PANEL_CORNER_T),
 draw_stepped_panel(ax_tr, OP_PANEL_X, swing_deg=TR_SWING_DEG)
 draw_light_trap_drum(ax_tr, OP_PANEL_X, swing_deg=TR_SWING_DEG)
 
-# Fixed strips (Yd 0..PANEL_CUT_YD near, FAR_STRIP_YD0..C_WID far) do NOT swing —
-# the cargo doors close outboard of the fixed near strip.
-for (y0, y1) in [(0, PANEL_CUT_YD), (FAR_STRIP_YD0, C_WID)]:
+# The fixed left box (Yd 0..HP_FIXED_BOX_YD1) does NOT swing — the cargo doors close outboard of it.
+# Neither does the fixed far box past the pivot (HP_FAR_BOX_YD0..C_WID).
+for _y0, _y1, _d in ((0, HP_FIXED_BOX_YD1, PANEL_CORNER_T), (HP_FAR_BOX_YD0, C_WID, HP_FAR_BOX_D)):
     ax_tr.add_patch(mpatches.Rectangle(
-        (y0, OP_PANEL_X), y1 - y0, PANEL_CORNER_T,
+        (_y0, OP_PANEL_X), _y1 - _y0, _d,
         facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=1.0,
         alpha=0.95, zorder=6))
 
@@ -984,7 +1003,7 @@ ax_op.plot([0, C_WID], [-CONT_WALL, -CONT_WALL], color="#CC2020", lw=0.8,
 lt_drum_cx = OP_PANEL_X + PANEL_CENTER_T / 2
 lt_drum_x_outer = lt_drum_cx - DRUM_R
 ax_op.text(LT_DRUM_YD_CENTER, lt_drum_x_outer + 150,
-           f"Drum extends {abs(lt_drum_x_outer):.0f}mm\npast exterior face",
+           f"Drum extends {fmt_mm(abs(lt_drum_x_outer))}\npast exterior face",
            ha="center", va="top", fontsize=FS_SM - 1, color="#CC2020",
            style="italic", zorder=8)
 
@@ -1000,35 +1019,27 @@ ax_op.text(C_WID - 160, 15, "EPDM seal",
            ha="left", va="center", fontsize=FS_SM - 1, color="#5A3020", zorder=8)
 
 # Panel thickness dims
-draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CORNER_T, f"{PANEL_CORNER_T}mm",
-           offset=60, fs=FS_SM - 1)
+draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X + HP_CORNER_X0,
+           OP_PANEL_X + HP_CORNER_X1, f"{fmt_stock(HP_CORNER_ENV_T)}", fs=FS_SM - 1, lbl_bg=True)
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CENTER_T, f"{PANEL_CENTER_T}mm",
-           offset=60, fs=FS_SM - 1, right=True)
+           OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}", fs=FS_SM - 1, right=True)
 
-# Cam latch indicators (4x, interior face) — label to the left with leader lines
-latch_yds = [200, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, C_WID - 200]
+# Cam latches: 2× McMaster 1619A74 on the free-edge stile's bridge tab (one Yd in plan, Z = HP_LATCH_ZS)
 latch_label_x = -CONT_WALL - DOOR_T - 250  # below the door closure plane
 latch_label_yd = -120  # left of container wall
-for yd in latch_yds:
-    t = PANEL_CORNER_T if (yd < PANEL_CORNER_YD_L or yd > PANEL_CORNER_YD_R) else PANEL_CENTER_T
-    ax_op.plot(yd, OP_PANEL_X + t - 5, marker="x", markersize=5,
-              color="#CC2020", mew=1.2, zorder=8)
-    # Leader line: 45° diagonal from latch marker, then horizontal to label
-    latch_top = OP_PANEL_X + t - 5
-    drop = latch_top - latch_label_x  # vertical distance to shared line
-    diag_yd = yd - drop              # 45° means equal horizontal and vertical offset
-    ax_op.plot([yd, diag_yd, latch_label_yd], [latch_top, latch_label_x, latch_label_x],
-              color="#CC2020", lw=0.6, zorder=7)
+latch_top = OP_PANEL_X + HP_LATCH_FACE_X
+ax_op.plot(HP_LATCH_YD, latch_top, marker="x", markersize=5, color="#CC2020", mew=1.2, zorder=8)
+drop = latch_top - latch_label_x
+ax_op.plot([HP_LATCH_YD, HP_LATCH_YD - drop, latch_label_yd], [latch_top, latch_label_x, latch_label_x],
+           color="#CC2020", lw=0.6, zorder=7)
 ax_op.text(latch_label_yd, latch_label_x - 40,
-           "Cam latches \u00d74\n(Southco C2-33, interior face)",
+           f"Cam latches \u00d7{len(HP_LATCH_ZS)} (McMaster 1619A74,\ninterior face, Z{' + Z'.join(str(z) for z in HP_LATCH_ZS)})",
            ha="left", va="top", fontsize=FS_SM - 0.5, color="#CC2020", zorder=8)
 
 
 # ── Shared legend (bottom center of figure) ─────────────────────────────────
 legend_items3 = [
-    (C_HINGE_PANEL,    "Panel corner zone (40mm)"),
+    (C_HINGE_PANEL,    f"Panel corner zone (swinging {fmt_stock(HP_CORNER_ENV_T)},\nfixed box {fmt_mm(PANEL_CORNER_T)})"),
     (C_PANEL_C,  "Panel center zone (120mm)"),
     (C_LT_DRUM, "Revolving light trap drum"),
     (C_CONT_DR,  "ISO container door"),

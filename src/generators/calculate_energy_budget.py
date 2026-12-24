@@ -15,7 +15,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from tbs_constants import (  # noqa: E402
     EVAP_COOLER_W_BUS, PUMP_DRAW_W, SAFELIGHT_W, BATTERY_AH_PER_PACK as _BATTERY_AH_PER_PACK, DC_BUS_V,
-    FAN_DRAW_W,
+    FAN_DRAW_W, WHITE_LIGHT_W,
 )
 
 # ── Circuit power ratings (watts) ─────────────────────────────────────────────
@@ -24,8 +24,7 @@ from tbs_constants import (  # noqa: E402
 FAN_EXHAUST_W   = FAN_DRAW_W   # Circuit A — exhaust fan, sealed end wall high (Orion OD172SAP-12HB); source: tbs_constants
 FAN_INTAKE_W    = FAN_DRAW_W   # Circuit B — intake fan, cargo door panel low (Orion OD172SAP-12HB)
 PUMP_W          = PUMP_DRAW_W    # Circuit C — Shurflo 2088 datasheet peak current × 12V (one pump at a time); source: tbs_constants
-COOLER_W        = EVAP_COOLER_W_BUS   # Circuit E — Hessaire MC18M 85W AC ÷ 0.88 inverter = 97W on the 12V bus
-WHITE_LIGHT_W   = 106   # Circuit F — 12V COB LED strip (HitLights 4000K): 3× 2.16m tray + 1× 1.18m corridor ≈ 7.7m @ 4.2 W/ft ≈ 106W / 8.8A (12 AWG / 15A)
+COOLER_W        = EVAP_COOLER_W_BUS   # Circuit E — Hessaire MC18MT AC draw ÷ the inverter efficiency, on the 12V bus
 
 # ── Battery bank ──────────────────────────────────────────────────────────────
 

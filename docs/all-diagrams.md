@@ -42,41 +42,55 @@
 
 ## 6. Film Plane Mechanism
 
-![TBS-001 Film Plane Mechanism — Sheet 1: Plan View, 4-Corner Rail Layout](assets/film-plane-sheet1.png)
+### Explain — how the mechanism works (FM-E)
 
-![TBS-001 Film Plane Mechanism — Sheet 2: Tilt Elevation and Swing Cross-Section](assets/film-plane-sheet2.png)
+![TBS-001 Film Plane — Sheet E1: Plan View, 4-Corner Rail Layout](assets/film-plane-e1.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 3: Corner Mechanism Detail (slide-and-clamp + U-joint)](assets/film-plane-sheet3.png)
+![TBS-001 Film Plane — Sheet E2: System Elevation, Front](assets/film-plane-e2.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 4: U-Joint Sections](assets/film-plane-sheet4.png)
+![TBS-001 Film Plane — Sheet E3: Tilt Elevation and Swing Cross-Section](assets/film-plane-e3.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 5: Movement Specification and BOM](assets/film-plane-sheet5.png)
+![TBS-001 Film Plane — Sheet E4: Movement Specification](assets/film-plane-e4.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 6: Muslin Magnetic Mount (receptive strip + disc magnets)](assets/film-plane-sheet6.png)
+![TBS-001 Film Plane — Sheet E5: Corner Mechanism (skate, ways, U-joint, spin bearing)](assets/film-plane-e5.png)
+
+![TBS-001 Film Plane — Sheet E6: Corner Connection — U-joint in the Corner Plate, Ways Outside the Frame Sweep](assets/film-plane-e6.png)
+
+![TBS-001 Film Plane — Sheet E7: Rail Mounting + Transport Drop-In](assets/film-plane-e7.png)
+
+![TBS-001 Film Plane — Sheet E8: Far-Left (Rear) Rail Bracket → Far Wall, clear of the container top side rail](assets/film-plane-e8.png)
+
+![TBS-001 Film Plane — Sheet E9: Muslin Magnetic Mount](assets/film-plane-e9.png)
 
 ![TBS-001 Muslin Magnet Layout — all four edges at 150mm (Operating Manual §2.2)](assets/film-plane-muslin-magnet-layout.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 7: System Schematic, Front Elevation](assets/film-plane-sheet7.png)
+![TBS-001 Film Plane — Sheet E10: Corner Load Case](assets/film-plane-e10.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 9: Frame + ACM ↔ U-joint ↔ X-Slide Connection Detail](assets/film-plane-sheet9.png)
+### Fabrication pack — one part per sheet, for the fabricator (FM-F)
 
-![TBS-001 Film Plane Mechanism — Sheet 10: Corner Load Case (cross-slide travel + bending SF)](assets/film-plane-sheet10.png)
+![TBS-001 Film Plane — Sheet F1: Corner Build Sequence + Fastener Schedule](assets/film-plane-f1.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 11: Far-Left (Rear) Rail Bracket → Pivot-Post + Far-Wall Attachment](assets/film-plane-sheet11.png)
+![TBS-001 Film Plane — Sheet F2: Depth Rail (3×1½ 6061 U-Channel)](assets/film-plane-f2.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 12: Corner Assembly (Exploded) + Fastener Schedule](assets/film-plane-sheet12.png)
+![TBS-001 Film Plane — Sheet F3: Acetal Skate + Carriage Plate](assets/film-plane-f3.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 13: Depth Rail (3×1½ 6061 U-Channel) Fabrication Detail](assets/film-plane-sheet13.png)
+![TBS-001 Film Plane — Sheet F4: Cross-Slide Bars (Z + X) + J1 Spacer](assets/film-plane-f4.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 14: Acetal Skate (4-Wheel) Fabrication Detail](assets/film-plane-sheet14.png)
+![TBS-001 Film Plane — Sheet F5: X (swing) + Z (tilt) Carriages](assets/film-plane-f5.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 15: Cross-Slide Stack (Z + X) Fabrication Detail](assets/film-plane-sheet15.png)
+![TBS-001 Film Plane — Sheet F6: X-Carriage Hanger Plate](assets/film-plane-f6.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 16: 304 Corner Angle (Stock 4×4×¼) Fabrication Detail](assets/film-plane-sheet16.png)
+![TBS-001 Film Plane — Sheet F7: 304 Corner Gusset (flat L-plate)](assets/film-plane-f7.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 17: Film-Plane Frame Weldment (2×2×⅛ 6061 Angle) Fabrication Detail](assets/film-plane-sheet17.png)
+![TBS-001 Film Plane — Sheet F8: Film-Plane Frame Weldment (2×2×⅛ 6061 Angle)](assets/film-plane-f8.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 18: Wall-Seat Saddle (ICP-11) Fabrication Detail](assets/film-plane-sheet18.png)
+![TBS-001 Film Plane — Sheet F9: Wall-Seat Saddle (ICP-11)](assets/film-plane-f9.png)
+
+![TBS-001 Film Plane — Sheet F10: Left-Rail Drop-In Hardware + Far-Left Fixing](assets/film-plane-f10.png)
+
+![TBS-001 Film Plane — Sheet F11: BR Combined Corner Plate](assets/film-plane-f11.png)
+
+![TBS-001 Film Plane — Sheet F12: Corner Clevis U](assets/film-plane-f12.png)
 
 ### Corner Joint — Design Study
 
@@ -86,17 +100,17 @@
 
 ![TBS-001 Corner-Joint Design Study — B: U-Joint (cross/spider between two yokes)](assets/film-joint-study-ujoint.png)
 
----
-
 ## 7. Pinhole Disc Holder (Front Board)
 
 ![TBS-001 Pinhole Disc Holder — Sheet 1: Assembly + Section A-A](assets/pinhole-disc-holder-sheet1.png)
 
 ![TBS-001 Pinhole Disc Holder — Sheet 2: Fabrication (front plate · retaining ring · disc)](assets/pinhole-disc-holder-sheet2.png)
 
-![TBS-001 Pinhole Disc Holder — Sheet 3: Wall-Frame Adapter & Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
+![TBS-001 Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
-![TBS-001 Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Board](assets/pinhole-disc-holder-sheet4.png)
+![TBS-001 Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Mount](assets/pinhole-disc-holder-sheet4.png)
+
+![TBS-001 Pinhole Disc Holder — Sheet 5: Fabrication (wall-frame adapter · lens board)](assets/pinhole-disc-holder-sheet5.png)
 
 ---
 
@@ -168,7 +182,7 @@
 
 ![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA — Exterior Elevation (mirror of Sheet 8)](assets/hingepanel-sheet9.png)
 
-![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Assembly](assets/hingepanel-sheet10.png)
+![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Section](assets/hingepanel-sheet10.png)
 
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
@@ -183,6 +197,12 @@
 ![TBS-001 Hinged Panel — Sheet 16: Pull-Out Corner Apron + Fixed Full-Width Base](assets/hingepanel-sheet16.png)
 
 ![TBS-001 Hinged Panel — Sheet 17: Transport Lock](assets/hingepanel-sheet17.png)
+
+![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates (fabrication)](assets/hingepanel-sheet18.png)
+
+![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling (fabrication)](assets/hingepanel-sheet19.png)
+
+![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins (fabrication)](assets/hingepanel-sheet20.png)
 
 ---
 
@@ -210,6 +230,8 @@
 
 ![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
 
+![TBS-001 Walkway — Sheet 11: Bracket + Foot Plates (fabrication)](assets/walkway-sheet11.png)
+
 ---
 
 ## 13. Plumbing Panel & Plumbing
@@ -225,6 +247,8 @@
 ![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near / near-upper)](assets/support-detail-sheet1.png)
 
 ![TBS-001 — Pump-Run Support Detail — Sheet 2: L-Bracket Flush-Mount Section + P-Clip + Schedule](assets/support-detail-sheet2.png)
+
+![TBS-001 — Pump-Run Support Detail — Sheet 3: P-Clip Setting-Out](assets/support-detail-sheet3.png)
 
 ![TBS-001 — Walkway Routing Section B-B: near-rim strip under the right walkway](assets/walkway-sections-sheet1.png)
 
@@ -264,15 +288,23 @@
 
 ![TBS-001 IBC Frame — Sheet 3: Plan View at Platform Level](assets/ibc-frame-sheet3.png)
 
-![TBS-001 IBC Frame — Sheet 4: Fabrication Details](assets/ibc-frame-sheet4.png)
+![TBS-001 IBC Frame — Sheet 4: Fabrication Details — Wall Hanger + Bar Cleat](assets/ibc-frame-sheet4.png)
 
 ![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
 
 ![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
 
+![TBS-001 IBC Frame — Sheet 7: Member Cut List + Stock](assets/ibc-frame-sheet7.png)
+
+![TBS-001 IBC Frame — Sheet 8: Fabrication Details — Lash Rings + Panel Brackets](assets/ibc-frame-sheet8.png)
+
+![TBS-001 IBC Frame — Sheet 9: Datums, Tolerances, Corner Joint + Fabrication Notes](assets/ibc-frame-sheet9.png)
+
 ![TBS-001 IBC Frame — Plate Schedule Sheet 1: Structural Plates](assets/ibc-plate-schedule-sheet1.png)
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 2: Angle Brackets](assets/ibc-plate-schedule-sheet2.png)
+
+![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall-End L-Cleat, Floor Sub-Plate + Ribbon Cross-Beam](assets/ibc-plate-schedule-sheet3.png)
 
 ![TBS-001 IBC Frame — Load Case (49 CFR 393.102)](assets/ibc-frame-load-case.png)
 
@@ -308,13 +340,19 @@
 
 ![TBS-001 — Spray Bar Detail B: Center Feed Connection](assets/spray-bar-sheet7.png)
 
-![TBS-001 — Processing Tray Detail C: Center-Seam Shingle-Lap Joint](assets/spray-bar-sheet8.png)
+![TBS-001 — Processing Tray Detail C: Seam Shingle-Lap Joint](assets/spray-bar-sheet8.png)
 
 ![TBS-001 — Spray Beam + Manifold Layout (Sheet 9)](assets/spray-bar-sheet9.png)
 
-![TBS-001 — Wheel-Carriage Plate Fabrication (Sheet 10)](assets/spray-bar-sheet10.png)
+![TBS-001 — Wheel-Carriage Wing Fabrication (Sheet 10)](assets/spray-bar-sheet10.png)
 
 ![TBS-001 — Processing-Tray Pan Fabrication (Sheet 11)](assets/spray-bar-sheet11.png)
+
+![TBS-001 — Beam Clamp Plates + Spacer Blocks Fabrication (Sheet 12)](assets/spray-bar-sheet12.png)
+
+![TBS-001 — Carriage Small Parts: Axle Saddle, Acetal Wheel, Axle + Cotter (Sheet 13)](assets/spray-bar-sheet13.png)
+
+![TBS-001 — Spray Arm: Arm Tube + Turned Adapter (Sheet 14)](assets/spray-bar-sheet14.png)
 
 **Tray drainage — Yd surface slope + center-draining near-rim gutter:**
 
@@ -362,6 +400,8 @@
 
 ![Film Plane Distortion — R5 Max swing](assets/film-plane-distortion-r5.png)
 
+![Film Plane Distortion — R6 Max tilt + swing](assets/film-plane-distortion-r6.png)
+
 ![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
 
 ---
@@ -406,6 +446,8 @@
 
 ![TBS-001 Light-Trap — Sheet 12: Seal Details (enlarged)](assets/lighttrap-sheet12.png)
 
+![TBS-001 Light-Trap — Sheet 13: Cut List (fabrication)](assets/lighttrap-sheet13.png)
+
 ---
 
 ## 23. Plywood Cut Sheets
@@ -413,6 +455,8 @@
 ![Plywood Cut Sheets — Sheet 1: Schedule (all subsystems)](assets/plywood-cutsheets-sheet1.png)
 
 ![Plywood Cut Sheets — Sheet 2: Nesting layout (cut per stock sheet)](assets/plywood-cutsheets-sheet2.png)
+
+![Plywood Cut Sheets — Sheet 3: Enlarged bands (thin strips of small pieces)](assets/plywood-cutsheets-sheet3.png)
 
 ## 24. See Also
 

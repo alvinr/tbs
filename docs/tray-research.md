@@ -11,7 +11,7 @@ available if the question is reopened.
 
 ## 1. Why the Tray Was Reviewed
 
-At ~<!-- BEGIN costing:tray-low -->$1,429<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,077<!-- END costing:tray-high --> the processing tray is the **largest single reducible line** in
+At ~<!-- BEGIN costing:tray-low -->$2,829<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,665<!-- END costing:tray-high --> the processing tray is the **largest single reducible line** in
 the [water system](water-system-report.md) — stainless is there for
 **rigidity and finish, not chemistry** (the cyanotype wash — dilute ferric
 ammonium oxalate / potassium ferricyanide / citric acid, no chloride — is inert
@@ -24,7 +24,7 @@ drain pan**, not a soaking basin:
 
 - **Contain** all wash water — no penetration of the container floor.
 - **Drain** through a near-rim gutter to a center pickup well for pump-out and recycling.
-- Provide a **rigid surface** that simplifies handling the large (<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm) print.
+- Provide a **rigid surface** that simplifies handling the large (<!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm) print.
 - **Permanently installed**; a leak is a serious failure (water loose in the container).
 
 Prints are washed on the film plane by the spray bar; they are not soaked in the
@@ -50,7 +50,7 @@ surface: a **welded-PP skin** or a **draped liner**.
 
 | Option | **Tray total** | vs SS | Note |
 |---|---|---|---|
-| **A. 304 SS** (retained) | **<!-- BEGIN costing:tray-low -->$1,429<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,077<!-- END costing:tray-high -->** | — | rigid, 2B mill finish; proven |
+| **A. 304 SS** (retained) | **<!-- BEGIN costing:tray-low -->$2,829<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,665<!-- END costing:tray-high -->** | — | rigid, 2B mill finish; proven |
 | **B. Welded PP** | **$935–1,263** (self-weld) / $1,335–1,963 (shop) | save ~$550–920 / ~$150–220 | PP sheet ($258/sheet, US Plastic) is *not* cheaper than SS; saving is fabrication only, and hinges on who welds |
 | **C. Liner** | **~$220–450** | save ~$1,150–1,850 | cheapest, but a flexible liner — not a rigid surface |
 

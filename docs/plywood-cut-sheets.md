@@ -25,12 +25,18 @@ supplier live.
 A bin-packer nests all pieces of one grade and thickness onto the fewest 4×8 sheets, **mixing
 pieces across subsystems**. Every layout is **guillotine-cuttable**: each cut is a straight 90°
 edge-to-edge pass. The drawing numbers the cuts (dashed red) in
-cutting order and gives the sheet and cut counts. The packer works to a **5mm cut tolerance**, so a
-near-full-width piece may overhang a sheet edge by up to 5mm rather than forcing a new sheet. It
-minimizes the sheet count first, then the number of cuts. ↻ marks a piece rotated 90° to fit, and
+cutting order and gives the sheet and cut counts. Every piece must fit its space
+exactly (no slack), and a 6mm saw-kerf allowance is kept between neighboring pieces, so no piece runs past a sheet edge or
+into a neighbor. It minimizes the sheet count first, then the number of cuts. ↻ marks a piece rotated 90° to fit, and
 shaded pieces are fixed.
 
 ![Plywood nesting](assets/plywood-cutsheets-sheet2.png)
+
+Where small pieces pack into a thin strip, the strip is too tight to read at nesting scale. Sheet 2
+shows each such band as one offcut, and Sheet 3 enlarges it with its own numbered cuts, which
+continue its stock sheet's cutting order.
+
+![Plywood nesting — bands enlarged](assets/plywood-cutsheets-sheet3.png)
 
 ## 4. Stock Sheets
 

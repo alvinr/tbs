@@ -21,12 +21,10 @@ from __future__ import annotations
 
 import os
 import re
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"],
-                      capture_output=True, text=True, cwd=HERE).stdout.strip() or os.path.join(HERE, "..", "..")
+ROOT = os.path.dirname(os.path.dirname(HERE))   # not `git rev-parse --show-toplevel`: a hook run from a linked worktree gets GIT_DIR and it returns HERE
 
 
 # ── published report docs (same set lint.py's editorial-list check uses) ──────
@@ -209,7 +207,9 @@ def warn_thousands_sep() -> list[str]:
                 continue                              # trailing operand is actually a decimal (formula)
             if m.end() < len(text) and text[m.end()] == "-":
                 continue                              # "4× 6061-T6": a count × an alloy designation
-            for op in (g for g in m.groups() if g):
+            for gi, op in ((i, g) for i, g in enumerate(m.groups(), 1) if g):
+                if m.end(gi) < len(text) and text[m.end(gi)].isalpha():
+                    continue                          # "1× 74405T157": a catalog number, not a quantity
                 if "," not in op and op.isdigit() and len(op) >= 4:
                     issues.append(f"{fn}:{_loc(text, m.start())}  "
                                   f"'{op}' (dimension) → '{int(op):,}'")

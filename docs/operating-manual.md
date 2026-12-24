@@ -80,7 +80,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.34 — Switch **P-01** OFF.
 - [ ] 0.1.35 — Close **BV-06**.
 - [ ] 0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.37 — Check the P-04 **foot valve** stands upright in the tray sump.
+- [ ] 0.1.37 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -89,9 +89,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->16.7<!-- END costing:om-amfe-kg-standard --> kg** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->33.4<!-- END costing:om-amfe-kg-rich --> kg |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->194<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.7<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->290<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->14.5<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->580<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->29<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] 0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] 0.2.2 — Weigh the ferric ammonium oxalate into a mixing jug.
@@ -106,9 +106,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->64<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->96<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->194<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] 0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] 0.3.2 — Add room-temperature water.
@@ -129,7 +129,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] 0.4.7 — 4" foam brushes (edges)
 - [ ] 0.4.8 — Spray bottle (low-humidity misting, §2.3)
-- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] 0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -158,7 +158,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.5.2 — Check the image plane is free of condensation.
 - [ ] 0.5.3 — Check the door perimeter seals are intact.
 - [ ] 0.5.4 — Check the film plane moves freely at all four corners.
-- [ ] 0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms.
+- [ ] 0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).
 - [ ] 0.5.6 — Secure each **grating** with its clips.
 - [ ] 0.5.7 — Fit the **left walkway lift-out** onto its 5 floor-leg brackets.
 - [ ] 0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
@@ -199,14 +199,14 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 ### 1.3 Mode Conversion — Transport to Operational
 **Time: ~10 minutes. Single-person operation.**
 
-The container arrives in transport mode: panel swung in and held by the two wall stays; the left film rails (TL + BL), the left walkway and the two apron strips stowed.
+The container arrives in transport mode: panel swung in and held by the two wall stays; the left film rails (TL + BL), the left walkway and the two apron strips stowed; the drum locked by its plunger.
 
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Slack the bottom **wall-stay turnbuckle**.
+- [ ] 1.3.2 — Back off both **jam nuts**, then slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.3 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
-- [ ] 1.3.4 — Swing the bottom **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom panel eye and stow the **stay**.
 - [ ] 1.3.5 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
 - [ ] 1.3.6 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
 - [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, below the Ø200mm cooler inlet.
@@ -216,23 +216,25 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.11 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
 - [ ] 1.3.12 — Carry the three **solar panels** out through the door opening.
 - [ ] 1.3.13 — Carry in all the equipment from the §0.4 checklist.
-- [ ] 1.3.14 — Slack the top **wall-stay turnbuckle**.
-- [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
-- [ ] 1.3.16 — Swing the top **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.14 — Back off both **jam nuts**, then slack the top **wall-stay turnbuckle**.
+- [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye, with a hand on the **panel**: nothing else holds it now.
+- [ ] 1.3.16 — Pull the **cotter** and clevis pin at the top panel eye and stow the **stay**.
 - [ ] 1.3.17 — Swing the **panel** back ~56° to the door plane, assisted.
-- [ ] 1.3.18 — Control its momentum at the stop.
+- [ ] 1.3.18 — Slow the **panel** by hand over the last few degrees and ease it onto the door-frame seal.
 - [ ] 1.3.19 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
 - [ ] 1.3.20 — Set each **apron strip** (near + far) onto its 45° base chamfer.
 - [ ] 1.3.21 — Butt each **strip** up to the leaf lip.
 - [ ] 1.3.22 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
 - [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
 - [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
-- [ ] 1.3.25 — Drop each **left film rail** (TL + BL) into its saddles.
-- [ ] 1.3.26 — Clamp each **rail** down.
-- [ ] 1.3.27 — Check the film plane is square and planar to datum.
-- [ ] 1.3.28 — Refit the **left walkway** and the door-end near-deck lift-out.
-- [ ] 1.3.29 — Un-pin the **revolving drum**.
-- [ ] 1.3.30 — Do the dark-adaptation check (§1.4.5).
+- [ ] 1.3.25 — Refit the **left walkway** and the door-end near-deck lift-out.
+- [ ] 1.3.26 — Unhook the bungees and lift both **rail sections** off the far walkway grating.
+- [ ] 1.3.27 — Lower each **left removable rail section** (BL, TL) into place — near end onto the two dowels in the saddle seat, far end resting on the L bracket.
+- [ ] 1.3.28 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset; TL from a step stool on the walkway).
+- [ ] 1.3.29 — Hand-tighten each far-end **thumb screw** up through the L bracket's bottom leg (check the rail's tapped hole is lined up first; TL from a step stool on the walkway).
+- [ ] 1.3.30 — Check the film plane is square and planar to datum.
+- [ ] 1.3.31 — Lift the **drum-lock knob** and twist it into its rest notch (drum lock off).
+- [ ] 1.3.32 — Do the dark-adaptation check (§1.4.5).
 
 ### 1.4 Light Trap — Revolving Drum Panel
 - [ ] 1.4.1 — Check the **drum panel** is closed.
@@ -305,14 +307,15 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
-- [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth.
-- [ ] 1.9.2 — Slide the **Z and X cross-slides** to take up the arc.
-- [ ] 1.9.3 — Throw the **cam clamp** to lock the skate.
+- [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth (full focal length: back against the **rack-back stop**, [Film Plane Mechanism](film-plane-mechanism-report.md)).
+- [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR) — at tilt 0 the plane settles 1mm onto the bottom way stops — then slide the **Z and X cross-slides** to take up the arc.
+- [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL and BR, and turn the TR **star knob** down until it stops (step stool; TL has none — it follows the plane).
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
-  - **Compound (limited):** a coordinated set of four depths.
-- [ ] 1.9.4 — Check all four **cam clamps** are locked.
+  - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
+- [ ] 1.9.4 — Check the three **rail brakes** are locked.
+- [ ] 1.9.5 — Tighten the three **slide levers** firmly (they hold the plane's weight); lift and turn a handle to point it clear of the walkway if needed.
 
 ## 5. Phase 2 — Loading the Image Plane
 **Time: ~45 minutes. Red safelight only (circuit D) — no white light, no daylight.**
@@ -328,16 +331,16 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 ### 2.2 Mounting the Muslin
 
-![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
+![Muslin magnet layout — all four edges at 150mm, top first from the center out, then the sides, then the bottom](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] 2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
-- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] 2.2.4 — Take out the pre-cut muslin.
-- [ ] 2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
-- [ ] 2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
-- [ ] 2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
-- [ ] 2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
+- [ ] 2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (<!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> magnets).
+- [ ] 2.2.6 — **Left edge** (<!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> magnets), pulling the fabric taut outward.
+- [ ] 2.2.7 — **Right edge** (<!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> magnets), pulling the fabric taut outward.
+- [ ] 2.2.8 — **Bottom edge** (<!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> magnets), tensioning the fabric downward.
 - [ ] 2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
 
 ### 2.3 Humidity Check — GO/NO-GO
@@ -356,11 +359,11 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ### 2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.99<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
-| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
+| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->1.9<!-- END fact:sensitizer_l_per_print --> L** |
 
 - [ ] 2.4.1 — Put on nitrile gloves, UV-blocking glasses and the apron.
 *Mix at least 2 hours before coating: the mix is chilled so potassium ferric oxalate crystallizes out, then filtered off, per Ware ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).*
@@ -518,26 +521,30 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 ### 4.3 Drying
 **White light or daylight.**
 
-- [ ] 4.3.1 — Park the **drum** in its closed position.
-- [ ] 4.3.2 — Pin its rotation.
-- [ ] 4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] 4.3.4 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] 4.3.5 — Lift each **rail** straight up out of its saddles.
-- [ ] 4.3.6 — Stow the **rails** clipped to the near wall.
+- [ ] 4.3.1 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] 4.3.2 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] 4.3.3 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
+- [ ] 4.3.4 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
+- [ ] 4.3.5 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
+- [ ] 4.3.6 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 4.3.8 — Lift each **strip** off its chamfer.
 - [ ] 4.3.9 — Stow both **strips** inside.
-- [ ] 4.3.10 — Release both **1619A74 cam latches** on the panel.
-- [ ] 4.3.11 — Swing the **panel** ~56° inboard, assisted.
-- [ ] 4.3.12 — Control its momentum at the stop.
-- [ ] 4.3.13 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] 4.3.14 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] 4.3.15 — Tension the top **turnbuckle**.
-- [ ] 4.3.16 — Carry the muslin out through the door opening.
-- [ ] 4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
-- [ ] 4.3.18 — Allow 20–60 minutes to dry.
-- [ ] 4.3.19 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.14 to §1.3.30.
+- [ ] 4.3.10 — Turn the **drum** until its opening faces the walkway.
+- [ ] 4.3.11 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
+- [ ] 4.3.12 — Nudge the **drum** until the pin clicks into its receiver block.
+- [ ] 4.3.13 — Tug the **drum** both ways: it must not move.
+- [ ] 4.3.14 — Release both **1619A74 cam latches** on the panel.
+- [ ] 4.3.15 — Swing the **panel** ~56° inboard, assisted.
+- [ ] 4.3.16 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] 4.3.17 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] 4.3.18 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] 4.3.19 — Turn the top **turnbuckle** until the slack is out of both pins.
+- [ ] 4.3.20 — Carry the muslin out through the door opening.
+- [ ] 4.3.21 — Hang it to dry, horizontal if possible (poles or a rope line).
+- [ ] 4.3.22 — Allow 20–60 minutes to dry.
+- [ ] 4.3.23 — Allow ~30 more minutes after touch-dry for the final color.
+- [ ] 4.3.24 — Before the next print, close the panel again: §1.3.14 to §1.3.32.
 
 ## 8. Extended Deployment — On-Site Water Top-Up (optional)
 **Cargo doors stay closed.**
@@ -580,7 +587,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.1.3 — Pour leftover working sensitizer into the tray.
 - [ ] 5.1.4 — Run **P-04** to drain it.
 - [ ] 5.1.5 — Rinse the **roller trays**, rollers and brushes in the tray right away.
-- [ ] 5.1.6 — Park the **spray bar** at either end of its travel.
+- [ ] 5.1.6 — Park the **spray bar** at the **near (pinhole-wall) end** of its travel — empty, the beam's arch stands highest, and the near end has the most room under the walkway arms ([Processing Tray & Spray Bar §3.4](processing-tray-and-spray-bar.md)).
 - [ ] 5.1.7 — Detach the **telescoping pole** and stow it.
 - [ ] 5.1.8 — Check **fans A and B** are running (circuits A and B).
 - [ ] 5.1.9 — Ventilate at least **30 minutes** after development (longer when hot).
@@ -596,7 +603,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.2.8 — Leave the **shore charger** connected overnight if available.
 
 ### 5.3 Securing the Container Overnight
-- [ ] 5.3.1 — Bring the exterior equipment in: do §5.5.8 to §5.5.38 (cooler, solar panels and shade canopy in; top stay on).
+- [ ] 5.3.1 — Lock the drum and bring the exterior equipment in: do §5.5.8 to §5.5.41 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's §1.3 unlocks it (1.3.31).
 - [ ] 5.3.2 — Close and latch the **cargo doors**.
 - [ ] 5.3.3 — Next session: set up again from §5.6.
 
@@ -628,52 +635,58 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.1 — Do the after-print and end-of-day steps (§5.1, §5.2).
 - [ ] 5.5.2 — Stow all interior items.
 - [ ] 5.5.3 — Return the **film-plane cross-slides** to datum.
-- [ ] 5.5.4 — Lock all four corners at matching depth with their cam clamps.
+- [ ] 5.5.4 — Set all four corners to matching depth, throw the three rail brakes (BL, BR, TR) and tighten the three slide levers.
 - [ ] 5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] 5.5.6 — Knock down the **demountable brace cage**.
 - [ ] 5.5.7 — Fold up and latch the **chemistry prep shelf**.
-- [ ] 5.5.8 — Park the **drum** in its closed position.
-- [ ] 5.5.9 — Pin its rotation.
-- [ ] 5.5.10 — Pull the **flex duct's coupling** out of the cooler inlet.
-- [ ] 5.5.11 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
-- [ ] 5.5.12 — Cap the other exterior **ventilation duct stubs**.
-- [ ] 5.5.13 — Drain the **cooler reservoir** completely.
-- [ ] 5.5.14 — Unplug and stow the **cooler's cord**.
-- [ ] 5.5.15 — Open switch 3, the **Circuit-E disconnect**.
-- [ ] 5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] 5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] 5.5.18 — Lift each **rail** straight up out of its saddles.
-- [ ] 5.5.19 — Stow the **rails** clipped to the near wall.
-- [ ] 5.5.20 — Release the four **1590A13 draw latches** on each apron strip.
-- [ ] 5.5.21 — Lift each **strip** off its chamfer.
-- [ ] 5.5.22 — Stow both **strips** strapped inside.
-- [ ] 5.5.23 — Release both **1619A74 cam latches** on the panel.
-- [ ] 5.5.24 — Swing the **panel** ~56° inboard, assisted.
-- [ ] 5.5.25 — Control its momentum at the stop.
-- [ ] 5.5.26 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] 5.5.27 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] 5.5.28 — Tension the top **turnbuckle**.
-- [ ] 5.5.29 — Tighten both **jam nuts** on the top turnbuckle.
-- [ ] 5.5.30 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
-- [ ] 5.5.31 — Set it on its ply base on the near-walkway wide section.
-- [ ] 5.5.32 — Strap it down with the 2 ratchet straps.
-- [ ] 5.5.33 — Check the anti-slide cleats.
-- [ ] 5.5.34 — Stow the **flex duct** alongside.
-- [ ] 5.5.35 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
-- [ ] 5.5.36 — Set the two **end chocks** on the deck at each end of the stack.
-- [ ] 5.5.37 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
-- [ ] 5.5.38 — Take down the **shade canopy** and carry it in.
-- [ ] 5.5.39 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] 5.5.40 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
-- [ ] 5.5.41 — Tension the bottom **turnbuckle**.
-- [ ] 5.5.42 — Tighten both **jam nuts** on the bottom turnbuckle.
-- [ ] 5.5.43 — Close and latch the **cargo doors**.
-- [ ] 5.5.44 — Switch off all circuits except the safelight standby.
-- [ ] 5.5.45 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
-- [ ] 5.5.46 — Re-check their tension after the first 50 km.
-- [ ] 5.5.47 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] 5.5.48 — Check **BV-02** and **BV-07** are closed.
-- [ ] 5.5.49 — Check **S-05** and **S-03** are OFF.
+- [ ] 5.5.8 — Turn the **drum** until its opening faces the walkway.
+- [ ] 5.5.9 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
+- [ ] 5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.
+- [ ] 5.5.11 — Tug the **drum** both ways: it must not move.
+- [ ] 5.5.12 — Pull the **flex duct's coupling** out of the cooler inlet.
+- [ ] 5.5.13 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
+- [ ] 5.5.14 — Drain the **cooler reservoir** completely.
+- [ ] 5.5.15 — Unplug and stow the **cooler's cord**.
+- [ ] 5.5.16 — Open switch 3, the **Circuit-E disconnect**.
+- [ ] 5.5.17 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] 5.5.18 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] 5.5.19 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
+- [ ] 5.5.20 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
+- [ ] 5.5.21 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
+- [ ] 5.5.22 — Lift out the **left walkway** and the door-end near-deck section.
+- [ ] 5.5.23 — Release the four **1590A13 draw latches** on each apron strip.
+- [ ] 5.5.24 — Lift each **strip** off its chamfer.
+- [ ] 5.5.25 — Stow both **strips** strapped inside.
+- [ ] 5.5.26 — Release both **1619A74 cam latches** on the panel.
+- [ ] 5.5.27 — Swing the **panel** ~56° inboard, assisted.
+- [ ] 5.5.28 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] 5.5.29 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] 5.5.30 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] 5.5.31 — Turn the top **turnbuckle** until the slack is out of both pins.
+- [ ] 5.5.32 — Tighten both **jam nuts** on the top turnbuckle.
+- [ ] 5.5.33 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
+- [ ] 5.5.34 — Set it on its ply base on the near-walkway wide section.
+- [ ] 5.5.35 — Strap it down with the 2 ratchet straps.
+- [ ] 5.5.36 — Check the anti-slide cleats.
+- [ ] 5.5.37 — Stow the **flex duct** alongside.
+- [ ] 5.5.38 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
+- [ ] 5.5.39 — Set the two **end chocks** on the deck at each end of the stack.
+- [ ] 5.5.40 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
+- [ ] 5.5.41 — Take down the **shade canopy** and carry it in.
+- [ ] 5.5.42 — Pin the bottom **stay** to the bottom wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] 5.5.43 — Turn the **turnbuckle** until the other jaw lines up with the bottom panel eye, then pin it: spacer washers, cotter in.
+- [ ] 5.5.44 — Turn the bottom **turnbuckle** until the slack is out of both pins.
+- [ ] 5.5.45 — Tighten both **jam nuts** on the bottom turnbuckle.
+- [ ] 5.5.46 — Close and latch the **cargo doors**.
+- [ ] 5.5.47 — Switch off all circuits except the safelight standby.
+- [ ] 5.5.48 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
+- [ ] 5.5.49 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] 5.5.50 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
+- [ ] 5.5.51 — Tighten the 4 strap **ratchets** at the front rings.
+- [ ] 5.5.52 — Re-check their tension after the first 50 km.
+- [ ] 5.5.53 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] 5.5.54 — Check **BV-02** and **BV-07** are closed.
+- [ ] 5.5.55 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
 Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).
@@ -703,7 +716,7 @@ fine Prussian blue particles irritate skin and eyes.
 | Before each session | Run P-04 for 2 minutes to verify filter flow; draw a sample at SV-01 and check pH of filtered output |
 | After each session | Run P-04 to evacuate residual tray water, with 3W-DV-02 set per §4.2 |
 | Monthly | Inspect all pipe joints for leaks; tighten compression fittings if needed |
-| Monthly | Check pump mounting bracket bolts for tightness |
+| Monthly | Check the four foot screws on each pump for tightness |
 | Monthly | Inspect filter housing clamp bands and mounting machine screws (tee-nut joints) |
 | Every ~40 prints | Replace F-03 (CTO carbon block) cartridge |
 | Every ~50 prints | Replace F-01 (5μm sediment) cartridge |
@@ -723,10 +736,11 @@ for disposal.
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
 | Tray wipe-down | After each session | Remove LDPE liner, wipe tray with damp cloth, inspect sump for debris |
-| Sump pickup clean | Monthly | Unscrew the foot valve, rinse its screen, check the poppet seal |
-| Spray nozzles | Monthly | Flush beam bore with clean water; remove and soak nozzles in vinegar to clear mineral deposits |
+| Sump pickup clean | Monthly | Pull the pickup strainer out of its coupling, rinse the grille, push it back fully home |
+| Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Remove and soak nozzles in vinegar to clear mineral deposits |
+| Spray-bar cheek bolts | Monthly | Check the spray-bar cheek through-bolts and cheek-to-wing bolts are tight (2 + 4 per carriage) |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |
-| Hose inspection | Quarterly | Check for kinks, abrasion, fitting tightness |
+| Hose inspection | Quarterly | Check for kinks and abrasion; check the hose is pushed fully onto the 90° feed elbow and the tee branch |
 | Tray panel flange | Annually | Inspect silicone gasket, retighten flange bolts if needed |
 
 For deep cleaning or nozzle service, lift out the right walkway grate and extract the beam through that opening.
@@ -738,11 +752,13 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Every use | Visually inspect ratchet strap tension before transport |
 | Every 10 prints | Inspect the tote top caps and outlet shutoffs for drips; tighten or replace the gasket |
 | Every 10 prints | Check external camlock fittings for cross-threading; clean dust caps |
-| Every 6 months | Inspect lashing-ring welds for cracking; load-test straps |
+| Every 6 months | Inspect the front lash-ring and end-wall D-ring welds for cracking; check the 4 end-wall D-ring plates' through-bolts are tight (~90 N·m) and their exterior sealant intact; load-test straps |
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |
 | Annually | Inspect frame welds (all joints) for fatigue cracking |
-| Annually | Touch up paint on frame where chipped or rusted |
-| Annually | Inspect front-bar/wall-hanger bolts and upright floor-anchor bolts for loosening; re-torque to spec |
+| Annually | Touch up the frame's powder coat where chipped or rusted (7776830 flat-black aerosol) |
+| Every 6 months | Inspect the friction pads (3 under each tote pallet runner) for tears, or pads crept out from under the runner |
+| Annually | Check the 2 self-drilling screws in each front-bar cleat are seated and tight |
+| Annually | Inspect the wall-hanger bolts and the upright floor-anchor bolts for loosening; re-torque to the [IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication) schedule |
 | Annually | Flush all internal pipes with clean water; inspect for biofilm |
 | As needed | Replace camlock gaskets if leaking |
 | As needed | Clean IBC interiors between circuit changes: flush with clean water first, then bleach rinse + water flush. Never put bleach into a tote that still holds wash-water residue |
@@ -751,7 +767,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 
 | Interval | Task |
 |----------|------|
-| Monthly | Inspect the hinge, chain stays and quick-links, and the wall-plate bolts for corrosion and tightness |
+| Monthly | Inspect the hinge, chain stays, quick-links, the four M8 eye bolts (two at the wall anchors, two in the board's front-corner tee-nuts) and the wall-plate bolts for corrosion and tightness |
 
 Deployment and stowing are in §1.7.3 and §5.5.7.
 
@@ -763,10 +779,10 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Every 20 mode conversions | Inspect the EPDM cut seals at the swing boundaries (Yd180/2287) for wear |
 | Every 6 months | Inspect EPDM perimeter gasket compression; replace if permanently deformed |
 | Every 6 months | Inspect the drum foam end seals (top/bottom) for wear and adhesion, and the four strip brushes for flattened or missing bristles |
-| Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and anchor eyes; verify tension and jam nuts at the locked angle |
+| Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and the four stay eyes (wall and panel); check there is no slack and the jam nuts are tight at the locked angle |
 | Annually | Grease the 51118 pivot thrust bearing; the iglide journal bushings run dry — do **not** oil/grease them — wipe the post journal bands clean and check for free, smooth rotation |
 | Annually | Check SKF 6215 bearings for roughness — sealed for life, replace only if failed |
-| Annually | Check the drop-in rail saddles + tapered dowels seat the left film rails square to datum |
+| Annually | Check the left film rails seat square to datum on their near-end dowels and far L brackets, and all four thumb screws hold firm |
 | Annually | Inspect the cam latches for clamp force; adjust the latching distance or replace the keeper |
 | Every 2 years | Replace the drum foam end seals and renew their silicone bead |
 | As needed | Re-apply flat black interior paint where scuffed or worn |
@@ -787,10 +803,10 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 
 | Interval | Task |
 |----------|------|
-| Before each session | Verify all four cam clamps are locked after repositioning |
+| Before each session | Verify the three rail brakes and three slide levers are locked after repositioning |
 | Monthly | Wipe the U-channel rails clean of grit — the acetal skate and UHMW pads run **dry** (no lubricant) |
 | Monthly | Inspect the acetal rollers and UHMW slide pads for wear or embedded grit |
-| Every 6 months | Check each U-joint for play and its nitrile boot for tears — replace the boot if split |
+| Every 6 months | Check each corner rod end for play, its two jam nuts for tightness and its neoprene boot for tears — replace the boot if split, the rod end if it shows rust |
 | Annually | Inspect the plain-6061 frame angle and corner L-brackets for pitting; replace on pitting |
 | Annually | Verify rail mounting bolts for torque at all four rail positions |
 
@@ -799,7 +815,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Interval | Task |
 |----------|------|
 | After each session | Rinse the magnets and knobs in clean water and dry them (sensitizer residue); wipe the receptive strip |
-| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
 | Monthly | Check the receptive strip is bonded flat on all four edges; re-press or replace any lifted length |
 | Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 
@@ -812,7 +828,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Before each session | Test safelight (Circuit D) and white light (Circuit F) switches |
 | Before each session | Wet-zone connectors seated and dry; no liquid pooling at any connection |
 | Before each cooling session | Trip-test the Circuit-E cooler-outlet GFCI; cord and outlet undamaged |
-| Monthly | Check cable trunking clips and conduit routing for chafe |
+| Monthly | Check the ceiling trunk screws, the cable P-clips on their studs and the conduit routing for chafe |
 | Monthly | Inspect the sealed AT connectors at the corridor pumps for corrosion |
 | Monthly | Terminals for corrosion/discoloration (heat); re-grease as needed; fuse and disconnect tight |
 | Every 6 months | Clean solar panel surfaces; check MC4 connector seals |
@@ -830,7 +846,7 @@ Use insulated tools at the busbar.
 | Before each session | Inspect all grating clips are seated; test left walkway lift-out for freedom of movement |
 | Before each session | Check the 5 floor-leg foot-plate anchors are tight; posts standing square |
 | Monthly | Inspect cantilever bracket bolts for tightness (3× M12 std, 4× M12 widened) |
-| Monthly | Check the right-walkway cantilever-arm CJ end-plate bolts (M12×100) to the IBC uprights and the combined-plate bolts for tightness |
+| Monthly | Check the right-walkway cantilever-arm CJ end-plate bolts (M12×90) to the IBC uprights and the combined-plate bolts for tightness |
 | Monthly | Inspect GRP grating panels for cracks, delamination, or a worn grit top |
 | Quarterly | Inspect reinforcing plates (exterior) for corrosion — touch up paint if needed |
 | Quarterly | Inspect the right walkway cantilever-rectangle welds + wall cleats for corrosion and bolt tightness |
@@ -840,17 +856,18 @@ Use insulated tools at the busbar.
 | Interval | Task |
 |----------|------|
 | Each disc change | Inspect the neoprene washer for a clean, unbroken seat; replace if nicked or set |
-| Every 6 months | Check the thumb screws are finger-tight and the retaining ring seats flat |
+| Every 6 months | Check the star knobs are hand-tight and the retaining ring seats flat |
+| When the plates are unbolted | Inspect the 3/32in neoprene adapter gasket; cut a new one from the sheet if torn or compression-set |
 | As needed | Store spare pinhole boards flat in a protective sleeve — the SS-302 shim is easily creased |
 
 ## 11. Changing the Front-Board Carrier (Pinhole ↔ Lens)
-No tools — finger-operated thumb screws ([Pinhole Disc Holder Report §7](pinhole-disc-holder-report.md)).
+No tools — hand-turned star knobs ([Pinhole Disc Holder Report §7](pinhole-disc-holder-report.md)).
 
-- [ ] FB.1 — Loosen the four **M6 knurled thumb screws**.
+- [ ] FB.1 — Loosen the four **star knobs** until they are free of the plate.
 - [ ] FB.2 — Lift the **circular retaining ring** off.
-- [ ] FB.3 — Remove the **carrier** from the Ø82 counterbore seat.
+- [ ] FB.3 — Remove the **carrier** from the Ø82 seat.
 - [ ] FB.4 — Fit the new **carrier** (a pinhole board, or a lens board) into the seat, against the washer.
-- [ ] FB.5 — Replace the **retaining ring** and finger-tighten the four thumb screws evenly. Swap time: about 30 seconds.
+- [ ] FB.5 — Replace the **retaining ring** and hand-tighten the four star knobs evenly. Swap time: about 30 seconds.
 
 ## 12. Exposure Adjustment Table
 *Full reference table for use in Phase 3.*

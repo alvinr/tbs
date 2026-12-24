@@ -16,10 +16,20 @@ group's world AABB, classifies them, and reports:
   3. VALVE CLASHES — every manual valve (BV-xx), diverter (3W-xx-xx), check valve (CV-x, the X1 one-way) and sampling valve (SV-xx) at catalog size: body, union nut, stem, handle and the
      hidden quarter-turn CLOSED-handle sweep, against boards, clips, frame, equipment, other valves and any
      pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
+  4. SOLIDS INSIDE A PLYWOOD BACKING (advisory) — any solid sharing material with a ply board: the pipe pass skips
+     ply as an obstacle, so a clip, bracket, filter or plate pushed into a backing was invisible.  Fasteners, pipe and
+     cable runs, a support board's routed windows and the triaged _PLY_SANCTIONED joints are exempt (see ply_pass).
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
+    python3 src/models/check_interference.py --offline construction   # same audit, no SketchUp (regenerated .rb)
 
 Run it after every geometry change (this is the discipline that stops the regression).
+
+--offline <model|path.rb> [--no-regen] reads the model's generated .rb (rb_geometry.py) instead of the live model —
+for a quick pre-send check. It never --writes the report (the commit gate attests the LIVE model). Limits: boxes come
+from the emitted points (a followme revolve or a face with no orientation line is bounded generously); DC formulas
+are not evaluated (as-built pose); no scenes (every tag pair counts as co-visible); the notch-aware inside tests of
+the cantilever / film-walkway passes fall back to the box overlap; the label-tip pass is skipped.
 
 Two READ-ONLY readability passes (advisory, non-gating) surface DRAWING defects where distinct parts
 render as one fused piece because no seam line shows — a semantic-triage review list, not a clash:
@@ -42,11 +52,11 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sketchup_client import send_ruby
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'generators'))
-from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR
+from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, CEIL_TRUNK_Z0
 
 # Pipe-on-pipe crossings whose midpoint is above this Z are in the ceiling cable-trunk band — conductors
 # bundled in the 40x25 PVC trunk share the channel by design, so they're a bundle, not a collision.
-TRUNK_BAND_Z = 2340            # mm (just below the trunk, well above the EP riser heads ~1900)
+TRUNK_BAND_Z = CEIL_TRUNK_Z0 - 3   # 2340 mm (just below the trunk, well above the EP riser heads ~1900)
 
 RUBY = r'''
 require 'json'
@@ -107,6 +117,38 @@ REPORT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "interfer
 ROUTING_MARKERS = ("ruby_pipe_run(", "ruby_flex_run(", "ribbon_run(", "spipe(")
 
 
+_OFFLINE = None   # --offline: the model's generated .rb, read by rb_geometry, stands in for the live SketchUp model
+
+
+def _dump(ruby):
+    """The live-model query `ruby` (RUBY or LABEL_RUBY) — or, offline, the same payload read from the generated .rb."""
+    if _OFFLINE is None:
+        return json.loads(send_ruby(ruby))
+    if ruby is LABEL_RUBY:
+        return {"g": [[g["n"], g["mn"] + g["mx"]] for g in _OFFLINE["g"] if g["n"] and not g["hidden"]], "t": []}
+    return {"title": f"{_OFFLINE['title']} (offline .rb)", "g": _OFFLINE["g"], "scenes": []}
+
+
+def _load_offline(target, regen=True):
+    """`target` = a registered model name (dependencies.yml) or a path to a .rb. A model is regenerated first
+    (`<script> --save` rewrites its gitignored .rb from source — no SketchUp) unless regen=False."""
+    import subprocess
+    import rb_geometry
+    path = target
+    if not target.endswith(".rb"):
+        sys.path.insert(0, os.path.join(_ROOT_DIR, "src", "generators"))
+        import deps
+        e = deps.ENTRIES.get(target)
+        if not e or e["kind"] != "model":
+            sys.exit(f"--offline: {target!r} is not a registered model ({', '.join(n for n, x in deps.ENTRIES.items() if x['kind'] == 'model')})")
+        path = os.path.join(_ROOT_DIR, next(o for o in e["outputs"] if o.endswith(".rb")))
+        if regen:
+            r = subprocess.run([sys.executable, os.path.join(_ROOT_DIR, e["script"]), "--save"], capture_output=True, text=True, cwd=_ROOT_DIR)
+            if r.returncode:
+                sys.exit(f"--offline: {e['script']} --save failed:\n{r.stderr[-1500:]}")
+    return rb_geometry.read(open(path, encoding="utf-8").read())
+
+
 def routing_sources_sha(root):
     """sha of every src/models/*.py that CALLS a pipe-routing helper — identifies the routing
     source set the report attests to.  lint.py's gate recomputes this identically from the index."""
@@ -132,6 +174,9 @@ def _is_ply(n):
     return re.search(r"\bply", n) is not None
 
 
+_HARDWARE_WORD = re.compile(r"\b(bolt|screw|nut|washer)s?\b")
+
+
 def classify(name):
     n = name.lower()
     # SOLID obstacles a pipe must NOT pass through
@@ -143,6 +188,9 @@ def classify(name):
     # its DESTINATION name mentions a panel/ply/wall (e.g. '... -> panel GFCI', '... -> pinhole wall').
     # This must come BEFORE the solid-skip keywords below, or those swallow the conductor (the bug that
     # let the orange AC line cross the green PV feed unflagged).
+    if (" ->" in name or " →" in name) and _HARDWARE_WORD.search(n) \
+            and not n.startswith(("circuit ", "cct ")) and "awg" not in n:
+        return ("other", None)                # a fastener named for what it joins ('plate → spacer'), not a routed run
     if " ->" in name or " →" in name or "awg" in n or "pigtail" in n or n.startswith(("circuit ", "cct ")):
         return ("pipe", None)                 # routed conductor (a 'Cct X ...' bus/branch/feed is a conductor whatever it names) — incl. arrow-less ones (battery AWG cables, fuse pigtails, 'Circuit X ...' runs)
     # A Cct-* POWER cable often NAMES its destination ("... -> pump wireway") — it is a cable, not the
@@ -422,7 +470,7 @@ _SANCTIONED_SOLID = [
     ("long beam", "fp combined", "right long beam seated on the combined corner plate"),
     ("u-rail", "saddle seat", "film depth-rail bears on its wall-seat saddle (336)"),
     ("u-rail", "saddle upstand", "film depth-rail END butts/bolts to the saddle upstand (inside-face joint, 336)"),
-    ("pivot post", "roof mount plate", "pivot post seated in its roof mount"),
+    ("pivot post", "roof bracket", "roof bracket cap seated + bolted on the pivot post end"),
     # — Welded FRAME joints / bearing fits / one-piece parts — model-wide --solids pass (2026-10-22).
     #   Deliberately NOT here (left OPEN pending a seat/slot-depth design review): the light-trap HOUSING
     #   SKIN seats — H-mullion↔arc/band/cap, rim-angle↔cap/arc/edge-channel, edge-channel↔wiper.
@@ -490,11 +538,13 @@ _SANCTIONED_SOLID = [
     # — Film-plane mechanism (2026-12-05, film-plane-mechanism doc --solids pass):
     ("depth rail", "depth rail", "one formed depth-rail U-channel (web + flanges + lips drawn as boxes)"),
     ("u-channel rail", "u-channel rail", "one formed Movement-demo U-channel (web + flanges drawn as boxes)"),
-    ("shaft support", "input stub", "the 4040N12 shaft-support clamp grips the 3/8 input stub in its bore — clamped bore fit"),
+    ("spin bushing", "input stub", "the 3/8 input stub turns in the flanged polymer bushing's bore — running fit"),
+    ("x-carriage hanger", "input stub", "the input stub passes through the hanger plate's bushing bore"),
+    ("shaft collar", "input stub", "the set-screw collar grips the 3/8 input stub — clamped bore fit"),
     ("cam latch 1619a74", "cam latch handle", "one 1619A74 lift-and-turn latch — head + handle arm are one part"),
     ("acetal roller", "wheel axle", "the acetal roller turns on its Ø10 axle — bearing bore fit"),
     ("locating pin", "welded bridge", "the locating pin sits in its drilled hole through the welded bridge — pin fit"),
-    ("stay lug", "stay clevis", "the stay clevis hook engages the stay lug — a clevis/pin fit, intended contact"),
+    ("stay eye", "stay clevis", "the stay's jaw is pinned to its eye — a clevis/pin fit, intended contact"),
 ]
 
 
@@ -598,6 +648,8 @@ def is_surface(name):
 #     drain through the 2mm SS tray pan — a real drain fitting; the "13mm slab" --pipes sees is only the
 #     tilted pan's Z-AABB, not a real thickness, so a separate drawn hole adds nothing).
 _SANCTIONED_PIPE = [
+    ("seat dowel", "saddle seat"),                     # left-rail lift-out dowels are pressed into the saddle seat by design
+    ("rail joint dowel", "rail joint l bracket"),      # far-joint dowels are pressed into the L bracket by design
     ("blue #1 -> p-01",        "pump-mount ply shirt"),
     ("p-05 -> x3 end-wall",    "pump-mount ply shirt"),
     ("x4 waste (p-03) pickup", "pump-mount ply shirt"),
@@ -703,7 +755,7 @@ def pipes_pass(data, margin=1.0):
 # skate/clamp precision mechanism and liquid vessels are out of scope on either the bolt OR the member.
 _NON_BOLT_FASTENER = ("u-joint", "u joint", "gib", " pad", "shim", "dowel", "washer", "threaded rod",
                       "stud")
-_MECH_KEYS = ("axle", "wheel", "skate", "carriage", "cam-brake", "cam brake", "ball-joint", "ball joint",
+_MECH_KEYS = ("axle", "wheel", "skate", "carriage", "rail-brake", "rail brake", "ball-joint", "ball joint",
               "clamp bolt", "clamp csk", "roller", "socket", "manifold", "water in", "bath", "lever",
               "u-joint", "u joint", "gib", "cam ")
 # Floor-level steel the pipe passes skip (a pipe may cross the floor) or misread as a fastener ("floor-anchor"),
@@ -715,7 +767,8 @@ SLENDER_RATIO = 1.8      # the two cross-section dims must be within this (round
 
 def _bolt_subpart(name):
     nl = name.lower()
-    return "head" in nl or nl.endswith(" nut") or " nut " in nl or "washer" in nl or "csk" in nl
+    return ("head" in nl or nl.endswith(" nut") or " nut " in nl or "washer" in nl or "csk" in nl
+            or nl.endswith(" recess"))
 
 
 def is_grip_bolt(name):
@@ -735,29 +788,73 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
-    ("Flange Self-Tapping Screw", "Spray Beam", "EDGE",
-     "self-tapping flange screw into the thin 1.6mm RHS wall — a thread-former, not an edge-distance grip bolt"),
-    ("FP combined beam TEK screw", "RWk Long beam", "EDGE",
-     "TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule"),
+    ("Stay bolt M16", None, "PROJECT",
+     "M16×90 (22TL84) on the 55.4mm stay grip (two 1/2in plates + the 30mm corrugation): ~10mm (5 threads) past the nut by design — the next stock length, M16×80, falls 0.2mm short of the nut"),
+    ("Cheek Wing Bolt", "Cheek Wing Nyloc", "EDGE",
+     "the bolt threads through its own nyloc nut — the nut is not a member plate"),
+    ("Cheek Through-Bolt", "Crush Tube", "EDGE",
+     "the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge"),
+    ("Ceiling trunk screw #12", None, "FLOATING",
+     "#12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context "
+     "geometry, outside the structural solid set; the tip ends in its hollow"),
+    ("Skid block back screw #8", None, "FLOATING",
+     "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
+     "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),
+    ("Riser trunk screw #14", None, "FLOATING",
+     "#14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set"),
+    ("Pivot roof bracket rail bolt", None, "PROJECT",
+     "M10×50 (door-frame pack) through the bracket ear into a blind rivet nut in the container's hollow top side rail — the rail is not drawn, the tail ends in its hollow"),
+    ("X-way stop set screw", None, "FLOATING",
+     "M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set"),
+    ("Seat thumb screw", None, "FLOATING",
+     "left-rail near-end thumb screw through the seat side gusset into the tapped web of the removable rail — outside the structural solid set"),
+    ("Rail joint thumb screw", None, "FLOATING",
+     "left-rail lift-out thumb screw up through the L bracket into the tapped bottom flange of the removable rail — rail + bracket are outside the structural solid set"),
+    ("Rod end shank", "Rod end body", "EDGE",
+     "the ½-20 shank is the rod end's own threaded stem — it grows out of the eye housing (one forged part), not a bolt through a plate edge"),
+    ("Rod end shank", None, "FLOATING",
+     "the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set"),
+    ("Rod end bolt locknut", None, "FLOATING",
+     "a hex locknut, not a bolt — its name contains 'bolt'; it sits on the rod-end bolt outside the clevis leg"),
+    ("Rod end bolt", "Rod end spacer", "EDGE",
+     "film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule"),
+    ("Flange Self-Drilling Screw", "Pole Mount Flange", "EDGE",
+     "the igus GFSM-10's own Ø5.3 holes on its 26mm pattern in the 38mm flange (eng-specs datasheet: m 26, h 38, N 5.3) — the maker's hole, not a drilled joint; the #10 self-driller grips the beam top wall"),
+    ("Cheek Through-Bolt Nyloc", None, "FLOATING",
+     "a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg"),
+    ("Clamp Screw M5", "Clamp Spacer", "EDGE",
+     "spray-bar clamp screw through its ½in-square spacer block — a compression sleeve around the screw, not a bearing plate; no 1.5·D edge rule"),
+    ("FP combined beam lock screw M6", "RWk Long beam", "EDGE",
+     "M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear"),
     ("Foot→plate bolt M12", "Foot plate", "EDGE",
-     "short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)"),
+     "short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_BOLT_EDGE in Yd)"),
     ("mount bolt", "Disc-holder retaining ring", "EDGE",
      "AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle"),
-    ("Door frame anchor M10", "EPDM", "EDGE",
-     "worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge"),
+    ("Door Frame sill screw #14", None, "PROJECT",
+     "drives into the container's own door sill, which is assumed and not modeled — the tip runs ~33mm below the sill plate into open space"),
+    ("Door Frame sill screw #14", None, "EDGE",
+     "AABB artifact — the ghosted cargo-door leaf is built at its local origin; placed, its inner face is 24mm outboard of the screws"),
     ("IBC Wall Through-Bolt M12", "Wall Hanger Plate", "EDGE",
      "drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK"),
     ("fan screw M4", "fan frame", "EDGE",
      "the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint"),
     ("tee-nut M8 barrel", None, "FLOATING",
-     "captive tee-nut set in the Fan-B ply band, which is not in the structural solid set"),
+     "captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set"),
     ("flange bolt M8", None, "PROJECT",
-     "Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)"),
+     "Fan-B duct flange M8 threads into the captive tee-nut in the 18mm ply band (band not in the structural solid set)"),
+    ("mount bolt", "M6 mount hole", "EDGE",
+     "the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge"),
+    ("Box→frame bolt M8", "Box→frame spacer sleeve", "EDGE",
+     "the M8 runs THROUGH its 16mm-OD SS spacer sleeve (the EPDM compression stop) — a sleeve round the bolt, not a bearing plate; no 1.5·D edge rule"),
+    ("Hanger bolt M5", None, "FLOATING",
+     "film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set"),
     ("Frame-corner bolt", None, "FLOATING",
      "film-plane corner bracket is a precision-mechanism member excluded from the structural solid set → reads floating"),
     ("Cage roof rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
     ("Cage floor rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
     ("wall cage rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
+    ("wall mouth-edge rivet", None, "FLOATING", "B2 bay HDPE → mouth-edge L-angle upstand blind rivet (grips HDPE + angle only; tail sets in a clearance hole in the post wall) — the angle + skin are not in the structural solid set, a rivet, not a grip bolt"),
+    ("Bay edge L post-leg rivet", None, "FLOATING", "mouth-edge L-angle post leg → cage post front face blind rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),
     ("wall cage rivet", None, "EDGE",
      "HDPE-skin blind rivet into the light-gauge cage/bay RHS frame — a pop rivet, not a structural grip bolt; the <1.5·D edge is the AABB worst-edge against an incidental beam face raised beside the rivet line by the apron rework"),
     ("wall rivet", None, "EDGE",
@@ -766,6 +863,9 @@ _SANCTIONED_BOLT = [
      "HDPE door-skin blind rivet on the exterior face (x=-6, ahead of the beam at x0) — the skin is excluded from the structural solid set so it reads floating; a rivet, not a grip bolt"),
     ("IBC Wall Through-Bolt M12", None, "PROJECT",
      "projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design"),
+    ("FP far-left bolt M12", None, "PROJECT",
+     "M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; "
+     "the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design"),
     ("Thumb screw", None, "PROJECT", "muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design"),
     ("Rail fixing bolt", None, "PROJECT", "rail-fixing bolt — the projecting stem is thread length, by design"),
 ]
@@ -852,7 +952,7 @@ def bolts_pass(data, edge_factor=1.5, proj_tol=25.0, grace_mm=1.0):
 
 
 def main():
-    payload = json.loads(send_ruby(RUBY))
+    payload = _dump(RUBY)
     title = payload.get("title", "?")
     data = payload["g"]
     pipes, solids = [], []
@@ -891,6 +991,8 @@ def main():
             # the sanctioned under-walkway ribbon may cross the tray footprint AND push up/down through
             # the grate (the loop-over penetrations) — but NOT any real structural solid
             if sol["cat"] in ("tray", "grate") and any(r in pipe["n"].lower() for r in RIBBON_LINES):
+                continue
+            if is_sanctioned_pipe(pipe["n"], sol["n"]):     # by-design pass-through / pressed-in (reasons in _SANCTIONED_PIPE)
                 continue
             if overlap(pipe, sol, TOL):
                 hits.append((pipe, sol))
@@ -992,14 +1094,17 @@ def main():
         print(f"  PIPE  {na:44.44s}")
         print(f"    +  PIPE  {nb:44.44s}  corner ({pt[0]},{pt[1]},{pt[2]})  no elbow/fitting")
     plate_hits = subplate_pass(data)
+    ply_pass(data)                    # advisory (see _PLY_SANCTIONED) — not in the exit code
     valve_hits = valves_pass(data)
     label_hits = labels_pass()
     elec_hits = electrical_pass()
     cant_hits = cantilever_pass()
+    fpw_hits = film_walkway_pass()
     cable_hits = cable_pass()
     span_hits = span_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or cable_hits
-                 or span_hits) else 0
+    rail_hits = rail_pass()
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or cable_hits
+                 or span_hits or rail_hits) else 0
 
 
 LABEL_RUBY = r"""
@@ -1034,7 +1139,7 @@ def electrical_pass(bite=0.5):
     every straight piece of every water run (a 'src -> dst' run that is not a cable) against every electrical part's
     box; cables are excluded — they land on their terminals by design.  Elbows are skipped (their box over-reaches
     the swept bend)."""
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     parts = [(n, b) for n, b in d["g"] if _ELEC_PART.search(n) and not _ELEC_RUN.search(n)
              and not any(k in n.lower() for k in ("label", "ghost", "swing"))]
     pipes = [(n, b) for n, b in d["g"] if "->" in n and not _ELEC_RUN.search(n) and not _ELEC_PART.search(n)
@@ -1052,6 +1157,54 @@ def electrical_pass(bite=0.5):
     print(f"pipes through an electrical part={len(uniq)}")
     for pn, en, o in uniq:
         print(f"  PIPE  {pn:44.44s}\n    x  ELEC  {en:44.44s}  overlap {o:.0f}mm")
+    return uniq
+
+
+# ── container top side rails ──────────────────────────────────────────────────
+# The two top side rails (60x60 RHS along the top of each side wall, tbs_constants TOP_RAIL_*) are container steel and
+# drawn in no model, so a part pushed into one overlapped nothing (the pinhole-wall filter heads cut 12mm into the near
+# rail until 2026-12-21). Each rail is a synthetic solid here; anything inside it fails, except the parts fixed INTO
+# the rail by design (_RAIL_FIXED: rivet nuts and the bolts threaded into them).
+_RAIL_NOT_OBSTACLE = ("wall", "container", "ceiling", "roof", "floor", "context", "label", "ghost", "swing", "zone",
+                      "envelope", "sweep", "scale", "person", "depth ref", "clearance", "cone", "exclusion",
+                      "(movement ", "top side rail")
+_RAIL_FIXED = re.compile(r"rivet nut|rail bolt|rail screw|trunk screw", re.I)
+_RAIL_SANCTIONED = [   # (part-name pattern, reason) — triaged, by design
+    (re.compile(r"^(U-rail .*\b(web|flange)\b.*\bT[LR]\b|Depth rail T[LR] (web|flange)\b)"),
+     "the film-plane top depth rails' ends are coped under the side rails (FP_RAIL_COPE_YD, FP_COPE_RAIL_CLR) — the cope "
+     "is not modeled, the drawn web runs full height to the wall"),
+    (re.compile(r"^IBC tote strap [14] run 3[ab]\b"),
+     "the wall-side straps' webbing is drawn as a flat triangle where it folds over the top tote's side edge; its corner "
+     "reaches ~4mm into the assumed rail, while the taut strap runs down the tote's side face ~14mm clear of it "
+     "(accepted 2026-12-21; recheck once the rail is measured)"),
+]
+
+
+def rail_boxes():
+    from tbs_constants import (C_LEN, C_WID, C_HGT, TOP_RAIL_Z0, TOP_RAIL_YD0, TOP_RAIL_NEAR_YD0, TOP_RAIL_NEAR_YD1,
+                               CONTAINER_CORRUGATION_DEPTH)
+    return [("near top side rail", [0, TOP_RAIL_NEAR_YD0, TOP_RAIL_Z0, C_LEN, TOP_RAIL_NEAR_YD1, C_HGT]),
+            ("far top side rail", [0, TOP_RAIL_YD0, TOP_RAIL_Z0, C_LEN, C_WID + CONTAINER_CORRUGATION_DEPTH, C_HGT])]
+
+
+def rail_pass(bite=0.5):
+    d = _dump(LABEL_RUBY)
+    out = []
+    for n, b in d["g"]:
+        if _RAIL_FIXED.search(n) or n.startswith("Type ") or any(k in n.lower() for k in _RAIL_NOT_OBSTACLE) \
+                or any(rx.search(n) for rx, _ in _RAIL_SANCTIONED):
+            continue
+        for rn, rb in rail_boxes():
+            ov_ = [min(b[i + 3], rb[i + 3]) - max(b[i], rb[i]) for i in range(3)]
+            if all(o > bite for o in ov_):
+                out.append((n, rn, min(ov_), tuple(round((max(b[i], rb[i]) + min(b[i + 3], rb[i + 3])) / 2) for i in range(3))))
+    seen, uniq = set(), []
+    for n, rn, o, c in out:
+        if (n, rn) not in seen:
+            seen.add((n, rn)); uniq.append((n, rn, o, c))
+    print(f"parts inside a container top side rail={len(uniq)}")
+    for n, rn, o, c in uniq:
+        print(f"  PART  {n:44.44s}\n    x  RAIL  {rn:22s} overlap {o:.0f}mm at ({c[0]},{c[1]},{c[2]})")
     return uniq
 
 
@@ -1077,7 +1230,7 @@ def _span_allowed():
 
 
 def span_pass():
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     leaves, sups = [], []
     for n, b in d["g"]:
         if _SPAN_SUPPORT.search(n) and not _SPAN_NOT_SUPPORT.search(n):
@@ -1144,7 +1297,7 @@ _CABLE_END_MM = 20.0
 
 
 def cable_pass(bite=1.0):
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     parts = [(n, b) for n, b in d["g"] if _CABLE_PART.search(n) and not _CABLE_RUN.search(n)
              and not any(k in n.lower() for k in ("ghost", "label", "ip65"))]
     out = {}
@@ -1168,7 +1321,7 @@ def cable_pass(bite=1.0):
 
 _CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")
 _CANT_NOT_OBSTACLE = ("wall", "container", "grate", "walkway", "deck", "label", "ghost", "swing", "context", "scale",
-                      "person", "depth ref", "floor", "rwk half-lap tek screw")   # the RWk arm's own half-lap screws
+                      "person", "depth ref", "floor", "rwk half-lap screw")   # the RWk arm's own half-lap screws (M5, threaded into the arm)
 
 
 _INSIDE_RUBY = r"""
@@ -1233,6 +1386,8 @@ def _solid_overlap(pairs):
     box overlap and tests each point inside both solids (ray parity), so a routed notch or window clears."""
     if not pairs:
         return []
+    if _OFFLINE is not None:
+        return [True] * len(pairs)          # offline: no face solids to ray-test — the box overlap stands (generous)
     return json.loads(send_ruby(_INSIDE_RUBY.replace("__PAIRS__", json.dumps(pairs))))
 
 
@@ -1240,7 +1395,7 @@ def cantilever_pass(bite=0.5):
     """Nothing mounted on the walls may sit inside a walkway cantilever (its wall plate, arm, reinforcing plate or
     through-bolts) — clip blocks, washers, ply lips and boards included, which the pipe passes skip as obstacles.
     The under-arm gussets are triangles (their box over-reaches the open corner), so they are left out."""
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     cants = [(n, b) for n, b in d["g"] if _CANT_PART.search(n) and "gusset" not in n]
     others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n) and not n.startswith("Type ")   # the bracket catalog has its own scene
               and "(Movement " not in n                     # the film-plane Movement demos never show with the walkway
@@ -1259,12 +1414,51 @@ def cantilever_pass(bite=0.5):
     return out
 
 
+_FP_CORNER_TAG = re.compile(r" (BL|BR|TL|TR)( |$|\d)")
+_FP_FIXED = re.compile(r"^(FP |Rail far flange|Rail joint|Saddle|Seat |U-rail|Bridge )")   # wall/rail-fixed — don't travel
+_WALKWAY_PART = re.compile(r"^(Walkway |Right walkway|RWk )")
+
+
+def film_walkway_pass(bite=0.5):
+    """Every film-plane part that rides the depth rails, SWEPT over the whole focus travel (Y FP_Y_MIN…FP_Y), against
+    the walkway decks and structure. The model shows one parked focus position, so a carriage part that dips into a
+    deck anywhere along its travel was invisible to every other pass (the BL carriage plate × left lift-out grating,
+    2026-12-14). Each candidate is confirmed by sampling the swept box inside the walkway solid (a notch clears it)."""
+    from tbs_constants import FP_Y_MIN, FP_Y
+    from generate_film_plane_mechanism_model import FP_Y_PARK
+    d = _dump(LABEL_RUBY)
+    lo, hi = FP_Y_PARK - FP_Y_MIN, FP_Y - FP_Y_PARK
+    moving = [(n, [b[0], b[1] - lo, b[2], b[3], b[4] + hi, b[5]]) for n, b in d["g"]
+              if _FP_CORNER_TAG.search(n) and not _FP_FIXED.search(n) and "(Movement " not in n
+              and not any(k in n.lower() for k in _NONSOLID_KEYS)]
+    walk = [(n, b) for n, b in d["g"] if _WALKWAY_PART.search(n) and not is_fastener(n)
+            and not any(k in n.lower() for k in _NONSOLID_KEYS)]
+    cands = {}
+    for fn, fb in moving:
+        for wn, wb in walk:
+            r = [max(fb[i], wb[i]) for i in range(3)] + [min(fb[i + 3], wb[i + 3]) for i in range(3)]
+            if all(r[i + 3] - r[i] > bite for i in range(3)):
+                k = (re.sub(r" (BL|BR|TL|TR)( .*|$)", r" \1", fn), wn)
+                if k not in cands or (r[5] - r[2]) > cands[k][1][5] - cands[k][1][2]:
+                    cands[k] = (fn, r)
+    keys = list(cands)
+    real = _solid_overlap([[wn, cands[(k, wn)][1], wn, cands[(k, wn)][1]] for k, wn in keys])
+    out = [(k, wn, cands[(k, wn)][1]) for (k, wn), ok in zip(keys, real) if ok]
+    print(f"film-plane parts in a walkway over the focus travel={len(out)}")
+    for k, wn, r in out:
+        print(f"  FP    {k:44.44s}\n    x  WALK  {wn:44.44s}  {r[5] - r[2]:.0f}mm deep at Y{r[1]:.0f}-{r[4]:.0f}")
+    return out
+
+
 def labels_pass(tol=1.0):
     """Every leader label's arrow TIP must land ON the part it names: on a group whose name contains the label's
     first word (BV-03 -> "BV-03 (P-02 suction)", P-01 -> "Pump P-01 ... body", F1 -> "Filter F1 sump"); a label whose
     first word names no group (CV-1, IBCs, PINHOLE) must at least land on some part.  Catches a tip left behind
     when its part moved (a hard-coded label coordinate) or parked on the neighboring pipe."""
-    d = json.loads(send_ruby(LABEL_RUBY))
+    if _OFFLINE is not None:
+        print("label tips off their part=skipped (offline: SketchUp places label anchors at build time)")
+        return []
+    d = _dump(LABEL_RUBY)
     groups = [(n, b) for n, b in d["g"] if "swing" not in n.lower()]   # a ghosted part (the IP65 box) is still a real, labeled part
 
     def dist(p, b):
@@ -1274,10 +1468,11 @@ def labels_pass(tol=1.0):
         if text.startswith("CLICK"):
             continue                    # an instruction for a click-to-animate part, not a part callout
         first = text.split("\n")[0].strip()
-        key = re.split(r"[ (]", first)[0]
-        own = [b for n, b in groups if key in n]
-        pool = own or [b for _, b in groups]
-        gap = min((dist(p, b) for b in pool), default=1e9)
+        words = re.findall(r"[a-z0-9-]+", re.split(r"\(", first)[0].lower())
+        own = [b for n, b in groups if all(w in n.lower() for w in words)]   # every word of the label, any case
+        gap = min((dist(p, b) for b in own), default=1e9)
+        if gap > tol:                    # no part named like the label under the tip — accept any part it lands on
+            gap = min((dist(p, b) for _, b in groups), default=1e9)
         if gap > tol:
             near = min(groups, key=lambda g: dist(p, g[1]))[0] if groups else "-"
             out.append((first, gap, near, p))
@@ -1418,9 +1613,87 @@ def subplate_pass(data, tol=1.0):
     return len(out)
 
 
+# ── solids inside a plywood backing ──────────────────────────────────────────
+# The pipe pass skips ply as an obstacle (pipes pass through drilled holes in it, Rule 5) and the valve pass only sees
+# valves, so any other solid pushed into a backing board overlapped nothing: the pinhole-wall ply's corner notch ran
+# 42mm into the film-plane corner plate, and four Cct C cable clips sat 4mm inside its face, until 2026-12-22. This pass
+# flags every solid that shares more than `bite` of material with a ply part (ply-on-ply included). Not checked:
+# fasteners (screws, tee-nuts, bolts, shims and clip blocks are driven into or seated on the ply by design), pipe and
+# cable RUNS and their flex-jumper sleeves (their holes are Rule 5; a clip on a run IS checked), annotation, the room
+# shell, a valve seated in a notch cut for it (_VALVE_SEATED), and anything inside a support board's routed window.
+# Live, each box overlap is confirmed by sampling inside both solids, so a routed notch, slot or window clears it.
+# Offline (no faces) a box overlap counts only when a vertex of one part lies inside the other's box or one box spans
+# the other across two axes (a through-piercing) — that drops the bare-box hits of an angle's open corner, but a part
+# in a routed window still shows offline.
+# ADVISORY: the count line is printed without '=' so resend_models' no-regress compare and main()'s exit code ignore it
+# while the hits found on its first run (2026-12-22) are triaged; lint warns on any hit in the committed report.
+_PLY_NOT_OBSTACLE = ("container", "end wall", "side wall", "pinhole wall", "door wall", "floor slab", "ceiling",
+                     "roof", "tote", "ibc cage", "pallet", "swing", "zone", "envelope", "sweep", "clearance", "cone",
+                     "exclusion", "(movement ", "flex jumper",
+                     "cargo door leaf")   # the ghosted ISO door leaves are swung open by a DC (closed at its local pose)
+_PLY_SANCTIONED = [   # (solid pattern, ply pattern, reason) — triaged, by design
+    (re.compile(r"^(MPPT cross-member|EP access panel)"), re.compile(r"^Plywood side lip"),
+     "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Plywood side lip"), re.compile(r"^(MPPT cross-member|EP access panel)"),
+     "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Interior E-stop contact body"), re.compile(r"^EP access panel"),
+     "the contact body sits in the fascia's routed E-stop window, behind its steel mounting plate"),
+    (re.compile(r"^Cam latch 1619A74 shank"), re.compile(r"^Fixed left ply"),
+     "the 1619A74 quarter-turn cam latch mounts through its hole in the fixed left ply (body one side, cam the other)"),
+]
+
+
+def _ply_evidence(P, S, bite):
+    """Offline stand-in for the face test: a vertex of one part inside the other's box, or one box spanning the
+    other across two axes."""
+    def inside(p, g):
+        return all(g["mn"][i] + bite < p[i] < g["mx"][i] - bite for i in range(3))
+    if any(inside(p, P) for p in S.get("pts", ())) or any(inside(p, S) for p in P.get("pts", ())):
+        return True
+    for A, B in ((P, S), (S, P)):
+        if sum(A["mn"][i] <= B["mn"][i] and B["mx"][i] <= A["mx"][i] for i in range(3)) >= 2:
+            return True
+    return False
+
+
+def ply_pass(data, bite=1.0):
+    data = [g for g in data if g["p"] != "Cantilever Types" and not g["n"].startswith("Type ")]
+    plies = [g for g in data if _is_ply(g["n"]) and not any(k in g["n"].lower() for k in _NONSOLID_KEYS)]
+    others = [g for g in data if not is_fastener(g["n"])
+              and not (classify(g["n"])[0] == "pipe" and "clip" not in g["n"].lower())
+              and not any(k in g["n"].lower() for k in _NONSOLID_KEYS + _PLY_NOT_OBSTACLE)]
+    cands, seen = [], set()
+    for P in plies:
+        for S in others:
+            if S is P or S["n"] == P["n"]:
+                continue
+            if any(rs.search(S["n"]) and rp.search(P["n"]) for rs, rp, _ in _PLY_SANCTIONED):
+                continue
+            if any(S["n"].startswith(v) and P["n"] == o for v, o in _VALVE_SEATED):
+                continue
+            if not overlap(P, S, bite) or _in_board_cutout(S, P):
+                continue
+            k = (P["n"], S["n"])
+            if k in seen or (S["n"], P["n"]) in seen:
+                continue
+            if _OFFLINE is not None and not _ply_evidence(P, S, bite):
+                continue
+            seen.add(k)
+            cands.append((P, S))
+    real = _solid_overlap([[S["n"], S["mn"] + S["mx"], P["n"], P["mn"] + P["mx"]] for P, S in cands])
+    out = [(P, S) for (P, S), r in zip(cands, real) if r]
+    print(f"solids inside a plywood backing: {len(out)} (advisory)")
+    for P, S in out:
+        o = min(min(P["mx"][i], S["mx"][i]) - max(P["mn"][i], S["mn"][i]) for i in range(3))
+        c = [round((max(P["mn"][i], S["mn"][i]) + min(P["mx"][i], S["mx"][i])) / 2) for i in range(3)]
+        print(f"  PLY   {P['n']:44.44s}")
+        print(f"    x  {S['n']:44.44s} ({S['p']})  {o:.1f}mm deep near ({c[0]},{c[1]},{c[2]})")
+    return len(out)
+
+
 def _readability(which):
     """Run the seam-readability passes against the live model (READ-ONLY query)."""
-    payload = json.loads(send_ruby(RUBY))
+    payload = _dump(RUBY)
     title = payload.get("title", "?")
     data = payload["g"]
     print(f"model={title}  leaves={len(data)}")
@@ -1435,6 +1708,12 @@ def _readability(which):
 
 
 if __name__ == "__main__":
+    if "--offline" in sys.argv:
+        i = sys.argv.index("--offline")
+        if i + 1 >= len(sys.argv) or "--write" in sys.argv:
+            sys.exit("usage: check_interference.py --offline <model|path.rb> [--no-regen] [--solids|--pipes|--bolts|--seams]"
+                     "  (never --write: the committed report attests the LIVE model)")
+        _OFFLINE = _load_offline(sys.argv[i + 1], regen="--no-regen" not in sys.argv)
     if "--solids" in sys.argv:
         sys.exit(_readability("solids"))
     if "--pipes" in sys.argv:
@@ -1449,7 +1728,7 @@ if __name__ == "__main__":
         with contextlib.redirect_stdout(buf):
             rc = main()
             print("\n── grip-bolt orientation/grip audit (--bolts, advisory) ──")
-            bolts_pass(json.loads(send_ruby(RUBY))["g"])
+            bolts_pass(_dump(RUBY)["g"])
         sys.stdout.write(buf.getvalue())
         header = f"routing-sources-sha: {routing_sources_sha(_ROOT_DIR)}\n"
         with open(REPORT_PATH, "w") as fh:

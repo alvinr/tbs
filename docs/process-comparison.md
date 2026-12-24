@@ -12,14 +12,14 @@ estimates; verify before use.
 
 | Process | Chemistry total | Substrate total | **50-print total** | **Per print** |
 |---|---|---|---|---|
-| **Cyanotype (Ware, lean)** | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** | **~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->** |
+| **Cyanotype (Ware, lean)** | ~<!-- BEGIN costing:run-lean-chem -->$790<!-- END costing:run-lean-chem --> | ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> | **~<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean -->** | **~<!-- BEGIN costing:pp-lean -->$22<!-- END costing:pp-lean -->** |
 | **Gum bichromate** | ~$1,250 | ~$300 | **~$1,550** | **~$31** |
 | **Van Dyke Brown** | ~$5,890 | ~$300 | **~$6,190** | **~$124** |
 | **Ilford RC paper** | ~$1,141 (chemistry) | ~$13,500 (paper) | **~$14,641** | **~$293** |
 | **Liquid Light** | ~$880 (chemistry) | ~$12,640 (emulsion+substrate) | **~$13,520** | **~$270** |
 | **Salt print** | ~$16,472 | ~$300 | **~$16,772** | **~$335** |
 
-Silver nitrate is the cost driver for salt print and Van Dyke Brown. At the firm Artcraft Chemicals bulk reagent prices ([Chemistry Shopping List](chemistry-shopping-list.md)), **cyanotype is the cheapest process (~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> lean)** — below gum bichromate (~$1,550) and far below the silver-based processes. It is chosen on cost *and* on archival permanence, low hazard, and process simplicity (§2).
+Silver nitrate is the cost driver for salt print and Van Dyke Brown. At the firm Artcraft Chemicals bulk reagent prices ([Chemistry Shopping List](chemistry-shopping-list.md)), **cyanotype is the cheapest process (~<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean --> lean)** — below gum bichromate (~$1,550) and far below the silver-based processes. It is chosen on cost *and* on archival permanence, low hazard, and process simplicity (§2).
 
 ---
 
@@ -27,7 +27,7 @@ Silver nitrate is the cost driver for salt print and Van Dyke Brown. At the firm
 
 Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full procurement, tiered recipe, and quantities live in the [Chemistry Shopping List](chemistry-shopping-list.md) and [Operating Manual](operating-manual.md). It appears here only as the cost baseline the rejected alternatives are measured against.
 
-**Cost basis:** this document compares each process at its economical single-application formulation — for cyanotype that is the **lean tier (~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->/print, ~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> per 50-print batch)** at the firm 2026 Artcraft bulk reagent prices. The project's as-built consumable budget instead uses **Standard ½-Ware (~<!-- BEGIN costing:pp-standard -->$33<!-- END costing:pp-standard -->/print, ~<!-- BEGIN costing:run-standard -->$1,660<!-- END costing:run-standard --> per 50-print batch)**, per the [Cost Breakdown](project-cost-breakdown.md); the ~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean --> here is cyanotype's floor, not a conflicting figure.
+**Cost basis:** this document compares each process at its economical single-application formulation — for cyanotype that is the **lean tier (~<!-- BEGIN costing:pp-lean -->$22<!-- END costing:pp-lean -->/print, ~<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean --> per 50-print batch)** at the firm 2026 Artcraft bulk reagent prices. The project's as-built consumable budget instead uses **Standard ½-Ware (~<!-- BEGIN costing:pp-standard -->$30<!-- END costing:pp-standard -->/print, ~<!-- BEGIN costing:run-standard -->$1,480<!-- END costing:run-standard --> per 50-print batch)**, per the [Cost Breakdown](project-cost-breakdown.md); the ~<!-- BEGIN costing:pp-lean -->$22<!-- END costing:pp-lean --> here is cyanotype's floor, not a conflicting figure.
 
 **Why cyanotype:** it is both the cheapest process and the one whose non-cost properties best fit a long-lived public artwork:
 
@@ -170,7 +170,7 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Rockland Liquid Light | 141 oz (double coat) | **7,050 oz** | 221 × 32oz OR contact Rockland for bulk |
 | Developer (Dektol) | 11.1 L | 555 L | As above |
 | Fixer | 15 L working | 750 L | As above |
-| Substrate (muslin) | ~<!-- BEGIN costing:csl-muslin-sqft-print -->91<!-- END costing:csl-muslin-sqft-print --> sq ft | ~<!-- BEGIN costing:csl-muslin-sqft -->5,232<!-- END costing:csl-muslin-sqft --> sq ft (incl. 15% waste) | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd of 60" muslin |
+| Substrate (muslin) | ~<!-- BEGIN costing:csl-muslin-sqft-print -->86<!-- END costing:csl-muslin-sqft-print --> sq ft | ~<!-- BEGIN costing:csl-muslin-sqft -->4,945<!-- END costing:csl-muslin-sqft --> sq ft (incl. 15% waste) | ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> yd of 60" muslin |
 
 ### Shopping list
 
@@ -213,12 +213,12 @@ At 1:4 dilution: 5 L concentrate → 25 L working. 30 bottles × 25 L = 750 L wo
 
 | Process | Ferric ammonium oxalate / citrate | Potassium ferricyanide | Silver nitrate | Ammonium dichromate | Gum arabic | Sodium thiosulfate | Fabric/paper | Chemistry | **Total** |
 |---|---|---|---|---|---|---|---|---|---|
-| Cyanotype (Ware, lean) | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg (oxalate) | <!-- BEGIN costing:pc-ferri-kg-lean -->3.7<!-- END costing:pc-ferri-kg-lean --> kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** |
-| Gum bichromate | — | — | — | 8.4 kg | 26.3 kg | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$1,250 | **~$1,550** |
-| Van Dyke Brown | 5.3 kg (citrate) | — | 2.1 kg | — | — | 18.65 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$5,890 | **~$6,190** |
-| Salt print | — | — | 6.3 kg | — | — | 37.3 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$16,472 | **~$16,772** |
+| Cyanotype (Ware, lean) | <!-- BEGIN costing:om-amfe-kg-lean -->9.7<!-- END costing:om-amfe-kg-lean --> kg (oxalate) | <!-- BEGIN costing:pc-ferri-kg-lean -->3.2<!-- END costing:pc-ferri-kg-lean --> kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$790<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean -->** |
+| Gum bichromate | — | — | — | 8.4 kg | 26.3 kg | — | ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> yd muslin | ~$1,250 | **~$1,550** |
+| Van Dyke Brown | 5.3 kg (citrate) | — | 2.1 kg | — | — | 18.65 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> yd muslin | ~$5,890 | **~$6,190** |
+| Salt print | — | — | 6.3 kg | — | — | 37.3 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> yd muslin | ~$16,472 | **~$16,772** |
 | Ilford RC paper | — | — | — | — | — | — | 18 rolls paper | ~$1,141 (chem) | **~$14,641** |
-| Liquid Light | — | — | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd + emulsion | ~$880 (chem) | **~$13,520** |
+| Liquid Light | — | — | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> yd + emulsion | ~$880 (chem) | **~$13,520** |
 
 ---
 

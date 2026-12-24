@@ -37,8 +37,8 @@ import math
 import argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
-from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_FAR_YD, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, RAIL_OFF_BOT, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_FAN_BAND_Z, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_H_1000, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_P02_X, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_OD, PDH_RING_OD, PDH_PLATE_T, PDH_RING_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_SEAL_D, PDH_SEAL_GROOVE_W, PDH_SEAL_GROOVE_DEP, PH_INBOARD, PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_MOUNT_WASHER_OD, PDH_MOUNT_HEAD_D, PDH_MOUNT_HEAD_H, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
-from generate_pinhole_disc_holder_model import ruby_annulus  # noqa: E402
+from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, END_WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_GASKET_T_INST, PH_INBOARD, PDH_MOUNT_BOLT_L, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
+from tbs_constants import SHELF_STAY_RISE, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_FRONT_LIP_L, SHELF_END_LIP_L
 
 from tbs_draw import *            # shared drawing/material primitives (Phase 0 extraction)
 
@@ -288,6 +288,8 @@ def container_shell(floor=True, walls=True):
                           0, -WALL_T, 0,
                           C_LEN, WALL_T, C_HGT,
                           color=w, alpha=0.2, both_sides=True))
+    import generate_electrical_model as em
+    parts.append(em.near_top_rail())
 
     # (Film Plane Wall (Yd=max) — the wall OPPOSITE the pinhole — lives in its own component/tag
     #  (far_wall / "Shell Far") so a scene can hide it; the overview camera sits on the far-wall side
@@ -295,7 +297,7 @@ def container_shell(floor=True, walls=True):
 
     parts.append(ruby_box("Far End Wall (IBC end)",
                           C_LEN, 0, 0,
-                          WALL_T, C_WID, C_HGT,
+                          END_WALL_T, C_WID, C_HGT,
                           color=w, alpha=0.2, both_sides=True))
 
     return '\n'.join(parts)
@@ -330,41 +332,29 @@ def far_wall():
 # ── Pinhole assembly ─────────────────────────────────────────────────────────
 
 def pinhole_assembly():
-    """Pinhole disc holder on the wall's INTERIOR face: a Ø240 steel wall-frame adapter welded to the
-    interior crests, the Ø180 disc-holder plate bolted to it (4× M6 @ Ø150), the retaining ring on the
-    plate's camera face, and a true-size pinhole marker at the shim (PH_INBOARD)."""
+    """Pinhole disc holder on the wall's INTERIOR face: a Ø240 × 1/4in A36 wall-frame adapter welded to the
+    interior crests, and the pinhole-disc-holder model's holder bolted to it over its full-face neoprene gasket
+    (4× M6 @ Ø150)."""
     parts = []
-    adapt_in = PDH_ADAPT_T                     # adapter interior face — the plate seats here
-    plate_in = adapt_in + PDH_PLATE_T          # plate camera face — the ring clamps here
+    adapt_in = PDH_ADAPT_T                     # adapter interior face — the gasket seats here
+    plate_out = adapt_in + PDH_GASKET_T_INST   # plate scene face (on the clamped gasket)
+    plate_in = plate_out + PDH_PLATE_T         # plate camera face — the carrier stands PDH_DISC_PROUD proud of it
     parts.append(ruby_cylinder("Wall-frame adapter (welded)", PH_X, 0, PH_H,
                                PDH_ADAPT_OD / 2, PDH_ADAPT_T, axis="y", color=C_STEEL))
-    parts.append(ruby_cylinder("Pinhole disc-holder plate", PH_X, adapt_in, PH_H,
-                               PDH_PLATE_OD / 2, PDH_PLATE_T, axis="y", color=C_ALUM))
-    # plate → adapter O-ring, compressed into the plate's face groove (held just clear of both faces)
-    parts.append(ruby_annulus("Plate O-ring (170 × 2.5 NBR)", PH_X, adapt_in + 0.05, PH_H,
-                              (PDH_SEAL_D + PDH_SEAL_GROOVE_W) / 2, (PDH_SEAL_D - PDH_SEAL_GROOVE_W) / 2,
-                              PDH_SEAL_GROOVE_DEP - 0.1, axis="y", color="#141414", n=96))
-    parts.append(ruby_cylinder("Disc-holder retaining ring", PH_X, plate_in, PH_H,
-                               PDH_RING_OD / 2, PDH_RING_T, axis="y", color=C_STEEL))
-    a = PH_D
-    parts.append(ruby_box(f"Pinhole Aperture (Ø{PH_D})",
-                          PH_X - a / 2, PH_INBOARD, PH_H - a / 2,
-                          a, 1, a,
-                          color=C_PINHOLE))
-    # 4× M6×PDH_MOUNT_BOLT_L socket-head cap screws, driven from the camera side through a flat washer and the
+    # The holder itself (plates A + B, gasket, light-seal washer, disc + pinhole, retaining ring, star knobs) —
+    # SINGLE OWNER: the pinhole-disc-holder model, placed with plate B on the clamped gasket.
+    import generate_pinhole_disc_holder_model as pdh
+    parts.append(pdh.holder(o=(PH_X, plate_out, PH_H), gasket_t=PDH_GASKET_T_INST))
+    # 4× M6×PDH_MOUNT_BOLT_L pan-head screws (zinc), driven from the camera side through a flat washer and the
     # plate into the tapped adapter; the tip stops short of the wall face (PDH_MOUNT_ENGAGE of thread).
-    head_y = plate_in + PDH_MOUNT_WASHER_T             # underside of the head
     for i in range(PDH_MOUNT_N):
         a = math.radians(45 + i * 360.0 / PDH_MOUNT_N)
         bx = PH_X + (PDH_MOUNT_BC / 2) * math.cos(a)
         bz = PH_H + (PDH_MOUNT_BC / 2) * math.sin(a)
         nm = f"M6×{PDH_MOUNT_BOLT_L} mount bolt {i+1}"
-        parts.append(ruby_bolt(nm, bx, head_y - PDH_MOUNT_BOLT_L, bz, PDH_MOUNT_BOLT_L, radius=3,
-                               axis="y", color="#3B3B42", head=None, nut=None))
-        parts.append(ruby_cylinder(f"{nm} head", bx, head_y, bz, PDH_MOUNT_HEAD_D / 2, PDH_MOUNT_HEAD_H,
-                                   axis="y", color="#3B3B42"))
-        parts.append(ruby_annulus(f"{nm} washer", bx, plate_in + 0.05, bz, PDH_MOUNT_WASHER_OD / 2, 3.2,
-                                  PDH_MOUNT_WASHER_T - 0.1, axis="y", color="#B8BCC2", n=24))
+        parts.append(ruby_bolt(nm, bx, plate_in - PDH_MOUNT_BOLT_L, bz, PDH_MOUNT_BOLT_L, radius=3,       # head + washer on the plate's camera face
+                               axis="y", color="#3B3B42", head="far", nut=None,
+                               spec="92005A430", washer_spec="93475A250", washers=(1, 0)))
 
     return '\n'.join(parts)
 
@@ -473,19 +463,20 @@ def shelf():
     parts.append(ruby_box("Chem Shelf (board, deployed)",
                           SHELF_X_L, SHELF_YD_NEAR, z0,
                           SHELF_W, SHELF_DEPTH, SHELF_T, color=C_SHELF))
-    # spill lip — front edge + two ends
-    lip = 15
-    parts.append(ruby_box("Chem Shelf lip (front)",
-                          SHELF_X_L, SHELF_YD_FAR - 6, SHELF_H, SHELF_W, 6, lip, color=C_SHELF))
-    for ex in (SHELF_X_L, SHELF_X_R - 6):
-        parts.append(ruby_box("Chem Shelf lip (end)",
-                              ex, SHELF_YD_NEAR, SHELF_H, 6, SHELF_DEPTH, lip, color=C_SHELF))
+    # spill lip — front + end strips on the board's edge faces (underside flush), the ½in back lip on the top against the hinge leaf
+    lt, back = SHELF_LIP_T, SHELF_YD_NEAR + SHELF_HINGE_LEAF
+    parts.append(ruby_box("Chem Shelf lip (front, on the edge)", SHELF_X_L - lt, SHELF_YD_FAR, z0,
+                          SHELF_FRONT_LIP_L, lt, SHELF_LIP_EDGE_H, color=C_SHELF))
+    for ex in (SHELF_X_L - lt, SHELF_X_R):
+        parts.append(ruby_box("Chem Shelf lip (end, on the edge)", ex, back, z0, lt, SHELF_END_LIP_L, SHELF_LIP_EDGE_H, color=C_SHELF))
+    parts.append(ruby_box("Chem Shelf lip (back, 1/2in HDPE)", SHELF_X_L, back, SHELF_H, SHELF_W, SHELF_BACK_LIP_T, SHELF_LIP_H,
+                          color=C_SHELF))
     # piano hinge along the back edge on the pinhole wall
-    parts.append(ruby_cylinder("Chem Shelf piano hinge",                    # barrel under the board's back-bottom corner
-                               SHELF_X_L, SHELF_YD_NEAR + 6, SHELF_H - SHELF_T - 6, 6, SHELF_W,
+    parts.append(ruby_cylinder("Chem Shelf piano hinge",                    # knuckle on the board's top back corner; wall leaf hangs down
+                               SHELF_X_L, SHELF_YD_NEAR + 6, SHELF_H + 6, 6, SHELF_W,
                                color=C_STEEL, axis="x"))
     # two SS chain stays — wall eye bolt (above the hinge) down to a front-corner eye bolt (tension)
-    stay_z = SHELF_H + 230
+    stay_z = SHELF_H + SHELF_STAY_RISE
     for sx in (SHELF_X_L + 30, SHELF_X_R - 30):
         parts.append(ruby_pipe("Chem Shelf chain stay (SS)",
                                (sx, SHELF_YD_NEAR, stay_z), (sx, SHELF_YD_FAR - 10, SHELF_H),
@@ -496,42 +487,6 @@ def shelf():
 
 
 # ── Light sealing (EPDM perimeter seal + hinges) ─────────────────────────────
-
-def light_seal():
-    """EPDM perimeter light seal + hinges for the cargo-door light-trap panel.
-
-    The hinged panel (cargo-door end, X≈0, with the revolving drum in its
-    center) light-seals against the container opening. The EPDM gasket runs as
-    a frame around the opening perimeter on the panel's EXTERIOR face,
-    SANDWICHED against the fixed door frame (interface 1 — hinge panel → frame,
-    compressed by the cam latches); matches the light-trap model. (rev10: the
-    panel pivots on the Ø89 post — no left-edge barrel hinges.)
-    """
-    parts = []
-    gw, gt = 40, 20                    # gasket face width, thickness in X
-    x0 = -gt                           # -20 — panel EXTERIOR face, gasket X=-20..0,
-                                       # sandwiched against the door frame (X=-50..0)
-    z_bot, z_top = PANEL_FLOOR_GAP, C_HGT   # 80 … 2388 opening
-    yd_max = C_WID                     # 2362
-
-    # Perimeter gasket frame — 4 strips around the opening (YZ plane at X≈0,
-    # panel exterior face).
-    parts.append(ruby_box("EPDM Seal Bottom",
-                          x0, 0, z_bot, gt, yd_max, gw, color=C_GASKT))
-    parts.append(ruby_box("EPDM Seal Top",
-                          x0, 0, z_top - gw, gt, yd_max, gw, color=C_GASKT))
-    parts.append(ruby_box("EPDM Seal Left",
-                          x0, 0, z_bot, gt, gw, z_top - z_bot, color=C_GASKT))
-    parts.append(ruby_box("EPDM Seal Right",
-                          x0, yd_max - gw, z_bot, gt, gw, z_top - z_bot,
-                          color=C_GASKT))
-
-    # (rev10: the left-edge barrel hinges + swing-support caster are retired — the panel
-    # now pivots on the Ø89 post at the far-left upright, see panel_pivot(). Only the
-    # cam-latch-compressed EPDM perimeter seal remains here.)
-
-    return '\n'.join(parts)
-
 
 # ── Lighting & wiring (trunking, LEDs, safelights, switches, conduit) ─────────
 
@@ -559,15 +514,16 @@ def lighting_wiring():
 
     # Colour-coded branch circuits — OWNED by the electrical model (em's per-circuit routing), so the
     # overview matches electrical.skp instead of re-drawing grey conduits. Each circuit leaves the TOP of
-    # its own coloured fuse's output screw and routes to its load. D (safelight) + G (white LED) are the ceiling-lighting
+    # its own coloured fuse's output screw and routes to its load. D (safelight) + F (white LED) are the ceiling-lighting
     # circuits; A/B (fans) are on the Fan-Wiring tag, C (pumps) via the master switch + pw.panel_power,
     # E (cooler/inverter) on the Electrical tag.
-    parts.append(em._multi_run("F", em.LED_ENDS))      # 3× white LED
+    parts.append(em._multi_run("F", em.LED_ENDS))      # 4× white LED
     parts.append(em._multi_run("D", em.SAFE_ENDS))     # 3× safelight
     # Cct C: connect fuse C DOWN to the master switch (the switched feed onward to the pumps is drawn by
     # pw.panel_power), so fuse C isn't left unconnected. SINGLE OWNER — shared with the electrical model.
     parts.append(em.cct_c_feed())
     parts.append(em.circuit_returns())   # − returns + bus links onto the 5026 (SINGLE OWNER — shared with the electrical model)
+    parts.append(em.conduit_clips())     # the ceiling trunk's rail screws + the wall riser's fixings (SINGLE OWNER)
 
     return '\n'.join(parts)
 
@@ -585,12 +541,10 @@ def fan_wiring(which="both", a_to_ep=False):
     cz = C_HGT
     # Conduits to the ventilation fans (orthogonal runs off the ceiling trunking,
     # per skill_plumbing_drawing — ruby_pipe_run with elbows, right-angle entry).
+    import generate_electrical_model as em           # em owns the ceiling trunk lanes + the wall-drop step under the top side rail
     fcr = 7                                          # conduit radius (Ø14)
-    czr = cz - 30                                    # conduit ceiling run height (2358)
-    ffy = 31                                         # ceiling-run Yd OFF the near wall — threads the narrow clear gap
-    #   between the top film-plane saddle-bolt nuts (TL/TR near, protrude to Yd≈18) and the Cct-C feed riser at the
-    #   master switch (Yd46): >28 clears the nuts, <32 stays >14mm off the riser (2026-08-19 / retuned); every
-    #   EP↔fan-tap ceiling feed runs at this Yd and only returns to the wall at a bolt-free X
+    czr, wdz = em.TRUNK_Z, em.WALL_DROP_Z - 2 * fcr  # run height in the ceiling trunk · wall drops step back under the rail here (the Ø14's bends clear it)
+    tya = tyb = (em.CEIL_TRUNK_YD0 + em.CEIL_TRUNK_YD1) / 2   # the Ø14 stand-in conduits run down the trunk's middle (clear of the rail face)
     # → Fan A (exhaust, Cct A): fixed on the far/sealed end wall (now far-Yd side,
     #   rev9/B2 swap), high near the ceiling. Tap the trunking, cross in Yd over the
     #   IBC stack (no moving parts at the sealed end), drop onto the fan-frame top
@@ -599,18 +553,18 @@ def fan_wiring(which="both", a_to_ep=False):
     fa_top = FAN_A_H + DUCT_HEIGHT / 2               # fan-housing top Z (2300)
     if which == "A":   # construction phase draws the grey load-side conduit; the overview ("both") uses em._run("A")
         parts.append(ruby_pipe_run("Conduit to Fan A (exhaust, Cct A)",
-                                   [(fa_x, 20, czr),
+                                   [(fa_x, tya, czr),
                                     (fa_x, FAN_A_YD, czr),
                                     (fa_x, FAN_A_YD, fa_top)],
                                    fcr, color=C_TRUNK))
     if which == "A" and a_to_ep:
         # Pre-run Cct-A along the pinhole-wall ceiling trunk from the Fan A tap to the EP column,
         # then DOWN the pinhole wall to the EP drop point (the EP itself lands in Phase 4).
-        ep_x = 2060
+        ep_x, ep_yd = em.LOOP_X + 20, fcr + 4          # just +X of the pull-switch loop's wall rise (it runs −X under the rail from there)
         parts.append(ruby_pipe_run("Fan A feed (Fan A tap -> pinhole-wall trunk to EP, Cct A)",
-                                   [(fa_x, 20, czr), (fa_x, ffy, czr), (ep_x, ffy, czr), (ep_x, 20, czr)], fcr, color=C_TRUNK))   # jog to ffy across the ceiling so it clears the TR saddle-bolt nuts; return to the wall at the bolt-free EP column X
+                                   [(fa_x, tya, czr), (ep_x, tya, czr)], fcr, color=C_TRUNK))
         parts.append(ruby_pipe_run("Fan A EP drop (down the pinhole wall to the EP, Cct A)",
-                                   [(ep_x, 20, czr), (ep_x, 20, EP_H_HI)], fcr, color=C_TRUNK))
+                                   [(ep_x, tya, czr), (ep_x, tya, wdz), (ep_x, ep_yd, wdz), (ep_x, ep_yd, EP_H_HI)], fcr, color=C_TRUNK))   # out of the trunk bottom, back under the rail, down the wall
     # → Fan B (intake, Cct B): in the NEAR corner by the pinhole wall (rev9/B2 swap).
     #   The rigid conduit taps the ceiling trunking and DROPS STRAIGHT DOWN THE PINHOLE
     #   WALL (Yd≈18) at X≈300 (near the door end, by Fan B) to a wall-mounted electrical
@@ -619,14 +573,14 @@ def fan_wiring(which="both", a_to_ep=False):
     #   Fan B on the swing panel (electrical-report §Circuit B, Deutsch DT — NOT
     #   modeled); it is UNPLUGGED before the panel swings ~56° for transport, so no
     #   wiring crosses the moving joint.
-    import generate_electrical_model as em           # em owns the Cct-B box + flex — single-source off it
     fb_drop_x = em._FANB_BOX_X                        # 420 — box X, shifted to clear the film-plane beams (em is the single source)
-    fb_wall_yd = 18                                  # conduit hugs the pinhole wall
+    fb_wall_yd = fcr + 4                             # conduit hugs the pinhole wall
     fb_box_z = FAN_B_H                               # wall electrical box at the fan's height
     if which in ("both", "B"):
         if which == "B":   # construction: the rigid Cct-B conduit to the wall box (overview uses em._run("B"))
             parts.append(ruby_pipe_run("Conduit to Fan B (intake, Cct B)",
-                                       [(fb_drop_x, fb_wall_yd, czr),
+                                       [(fb_drop_x, tyb, czr), (fb_drop_x, tyb, wdz),
+                                        (fb_drop_x, fb_wall_yd, wdz),
                                         (fb_drop_x, fb_wall_yd, fb_box_z + 45)],
                                        fcr, color=C_TRUNK))
         import generate_lighttrap_model as lt
@@ -728,12 +682,13 @@ def generate_ruby():
         component("Corridor Frame (deep box)", "IBC Rack", cp.frame()),
         component("IBC Tote Restraint", "IBC Rack", cp.tote_restraint()),
         component("Corridor Rear Panel", "Plumbing Panel", cp.rear_panel()),
-        component("Corridor Equipment", "Plumbing Panel", cp.equipment(sump_on_skid=True)),
+        component("Corridor Equipment", "Plumbing Panel", cp.equipment()),
         component("Wall backing (ply)", "Plumbing Panel", pw.backing() + "\n" + pw.solar_rest_rails()),
-        component("Pinhole-Wall Kit", "Plumbing Panel", pw.kit(p02_on_corridor=True)),
+        component("Pinhole-Wall Kit", "Plumbing Panel", pw.kit()),
         component("Skid row (P-04 · SV-02 · DV-02)", "Plumbing Panel", pw.skid_row()),
         component("Skid plumbing", "Plumbing Panel", pw.skid_plumbing()),
         component("IBC Stack", "IBC Stack", ib.ibc_stack()),
+        component("IBC Top Caps", "IBC Stack", ib.top_caps(fitted=cp.CAP_FITTED, fitted_out=cp.CAP_FITTED_OUT) + "\n" + cp.dosing_plug()),
         component("Light-Trap Cage", "Light Trap", lt.drum_frame()),
         component("Light-Trap Drum", "Light Trap", lt.drum()),
         component("Light-Trap Bay", "Light Trap", lt.light_trap_bay()),
@@ -743,14 +698,13 @@ def generate_ruby():
         component("Solar Array", "Solar Array", em.solar_array()),
         component("Chemistry Shelf", "Shelf", shelf()),
         component("Light-Trap Door Frame", "Light Seal", lt.door_frame()),
-        component("Light Seal & Hinges", "Light Seal", light_seal()),
         component("Lighting & Wiring", "Lighting", lighting_wiring()),
         component("Fan Wiring", "Fan Wiring", fan_wiring()),
         component("Evap Cooler & Duct", "Evap Cooler", evap_cooler()),
-        component("Corridor Drains + X-ports", "Water Hookups", cp.drains_ports(sump_on_skid=True)),
+        component("Corridor Drains + X-ports", "Water Hookups", cp.drains_ports()),
         component("Fans A & B", "Fans", em.fans()),
         component("TAP-01 + Spray Supply", "Spray Bar", pw.tap01_supply()),
-        component("Corridor Plumbing", "Water Plumbing", cp.plumbing(sump_on_skid=True)),
+        component("Corridor Plumbing", "Water Plumbing", cp.plumbing()),
         component("Ribbon Support Cross-beams", "Water Plumbing", cp.ribbon_supports()),
     ]
     body = '\n'.join(comps)

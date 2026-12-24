@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import tbs_draw as draw                          # shared drawing/material primitives
 import tbs_constants as k                       # right-hanger constants ov doesn't re-export
-from tbs_constants import (FP_CORNER_SEAT_PLATE_W, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_CRANK_DX, RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y0, RWK_CRANK_Y1, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_BRACKET_T, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W)   # walkway builders (Phase 1, moved from overview)
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W
 
 ruby_box = draw.ruby_box
 ruby_cylinder = draw.ruby_cylinder
@@ -55,15 +55,15 @@ component = draw.component
 C_WID, C_HGT, C_LEN, WALL_T = ov.C_WID, ov.C_HGT, ov.C_LEN, ov.WALL_T
 RIB = ov.CONTAINER_RIB_SPACING
 WK_W, WK_H, GRATE_T = ov.WALKWAY_W, ov.WALKWAY_H, ov.WALKWAY_GRATE_T
-WK_LEFT_X, WK_RIGHT_X, WK_FAR_YD = ov.WALKWAY_LEFT_X, ov.WALKWAY_RIGHT_X, ov.WALKWAY_FAR_YD
+WK_LEFT_X, WK_RIGHT_X = ov.WALKWAY_LEFT_X, ov.WALKWAY_RIGHT_X
 WK_NEAR_WIDE_XL, WK_NEAR_WIDE_XR = ov.WALKWAY_NEAR_WIDE_X_L, ov.WALKWAY_NEAR_WIDE_X_R
 WK_NEAR_WIDE_W = ov.WALKWAY_NEAR_WIDE_W
 WK_LEFT_WIDE_W, WK_LEFT_WIDE_YL, WK_LEFT_WIDE_YR = (
     ov.WALKWAY_LEFT_WIDE_W, ov.WALKWAY_LEFT_WIDE_YD_L, ov.WALKWAY_LEFT_WIDE_YD_R)
 BRK_T, BRK_H = ov.WALKWAY_BRACKET_T, ov.WALKWAY_BRACKET_H
-PLATE_BUTT = k.WALKWAY_WIDE_BRACKET_T   # 10 — every grate wall-edge is held off the wall by the WIDEST wall
-                                        # plate thickness (widened bracket / FP combined corner plate = 10mm) so
-                                        # the deck BUTTS the plate face instead of spearing it (grate stays full-size)
+PLATE_BUTT = k.WALKWAY_GRATE_WALL_GAP   # 10 — every grate wall-edge stands off the wall by the WIDEST wall plate
+                                        # (widened bracket / FP combined corner plate) so it clears the plates: the
+                                        # near/far decks keep full depth and shift inboard, the left/right decks trim
 R_X, R_W = ov.WALKWAY_RIGHT_X, k.WALKWAY_RIGHT_W
 # (rev12: the ceiling-hung bearer/hanger/ceiling-plate constants are retired —
 #  the right walkway is now right_walkway_cantilever().)
@@ -93,7 +93,7 @@ def film_plane_beams(side="both"):
     """Film-plane corners — the REAL detailed mechanism reused verbatim from the dedicated model
     (fpm.corner()): web-vertical 3×1.5 U-channel rails (RIGHT = flanged wall-to-wall end-flanges; LEFT =
     drop-in stub + removable section + welded bridge for the transport swing) + skate/rollers + carriage
-    plate + cam-brake + green-Z/purple-X cross-slides + U-joint + 304 corner plate. ONE source with
+    plate + rail brake + green-Z/purple-X cross-slides + U-joint + 304 corner plate. ONE source with
     overview/water (fpm anchors with end-flanges, not the old IBC saddle). The BR corner's COMBINED corner
     plate is drawn separately (right_walkway_cantilever). `side` = 'right' (BR/TR — what the cantilever
     bolts to), 'left' (BL/TL — its own tag so the Right-Cantilever scene can drop it), or 'both'. Late
@@ -123,7 +123,7 @@ WALKWAY_POINT_LABELS = [
     (4479, 1181, k.WALKWAY_H, "RIGHT WALKWAY",                 750, -200,  650),
     ( 320, 1181, k.WALKWAY_H, "LEFT WALKWAY\n(removable)",    -800, -300,  800),
     # rev12: the ceiling-hung right hangers are RETIRED — the right walkway is now a
-    # cantilever rectangle (Z70–115). Anchor on the inner long beam, not the old ceiling.
+    # cantilever rectangle (Z RWK_ARM_BOT–RWK_ARM_TOP). Anchor on the inner long beam, not the old ceiling.
     (k.RWK_X_L + k.RWK_BEARER_W / 2, 400, k.RWK_ARM_TOP, "RIGHT CANTILEVER\n(IBC-end support)", 700, -300,  700),
     (LC_LEGX, 1181, 100, "LEFT SUPPORT\n(floor-leg cantilevers)", -850, -200, 600),   # on a floor-leg post
 ]
@@ -140,7 +140,7 @@ def walkway_labels():
     for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS + [
             (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450),
             (WK_NEAR_WIDE_XL - k.WALKWAY_TRANSITION_PLATE_W / 4, (WK_W + WK_NEAR_WIDE_W) / 2, k.WALKWAY_H - k.WALKWAY_GRATE_T,
-             f"TRANSITION PLATE ×2 ({k.WALKWAY_TRANSITION_PLATE_W}×{WK_NEAR_WIDE_W}×{k.WALKWAY_TRANSITION_PLATE_T}mm)\\ngrate panels butt on it (X{WK_NEAR_WIDE_XL} / X{WK_NEAR_WIDE_XR})",
+             f"TRANSITION PLATE ×2 ({k.WALKWAY_TRANSITION_PLATE_W}×{k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T}×{k.WALKWAY_TRANSITION_PLATE_T}mm)\\ngrate panels butt on it (X{WK_NEAR_WIDE_XL} / X{WK_NEAR_WIDE_XR})",
              -350, 600, 500)]:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
@@ -169,18 +169,18 @@ def container_ghost():
 def far_deck_rect():
     """(x, yd, length, depth) of the FAR deck grate — shared by the 3D and the GRP cut plan."""
     near_x_l = WK_LEFT_X + WK_W
-    return near_x_l, WK_FAR_YD, WK_RIGHT_X - near_x_l, WK_W - BRK_T
+    return near_x_l, C_WID - PLATE_BUTT - WK_W, WK_RIGHT_X - near_x_l, WK_W
 
 
 def near_removable_rect():
     """(x, yd, length, depth) of the near deck's door-end removable band."""
     near_x_l = WK_LEFT_X + WK_W
     liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
-    return near_x_l, BRK_T, liftout_x - near_x_l, WK_W - BRK_T
+    return near_x_l, PLATE_BUTT, liftout_x - near_x_l, WK_W
 
 
 def far_deck(alpha=None):
-    """The FAR walkway deck grate (WALL edge inset by the bracket plate thickness). SINGLE OWNER —
+    """The FAR walkway deck grate (full depth, shifted inboard clear of the wall plates). SINGLE OWNER —
     the overview model calls this so the far deck can't drift from the walkway model."""
     x, y, l, d = far_deck_rect()
     return ruby_box("Walkway Far", x, y, GRATE_Z, l, d, GRATE_T, color=C_WALKWAY, alpha=alpha)
@@ -195,38 +195,21 @@ def near_removable_deck(alpha=None):
 
 
 def walkway_decks():
-    """The four grated walkway sections that lift off for tray access — the
-    'gates'. Geometry mirrors the overview's walkways() (minus the brackets,
-    which are their own tag here)."""
+    """The walkway deck grates that lift off for tray access — the 'gates': the near deck's removable door-end band
+    + its three fixed panels, the far deck and the left lift-out. SINGLE OWNER — overview/construction's walkways()
+    draws these same pieces (it adds the right grate + the supports)."""
     t = GRATE_T
-    # Inset each deck's WALL edge by the bracket plate thickness so the grate sits on the
-    # INSIDE of the gusset-bracket plates (which mount flat on the wall) instead of through
-    # them — matches the overview fix.
-    # Near/far grates start at the left-walkway inner edge (X = WK_LEFT_X+WK_W). With the
-    # floor-leg cantilever redesign there is no full-width kerb beam to cut around.
-    near_x_l = WK_LEFT_X + WK_W
-    near_x_r = WK_RIGHT_X
-    parts = []
-
-    # Near deck — left run, widened zone, right run (Yd 0..width). The walkway stays LEVEL
-    # (Z130); the door-end band of the left run (near_x_l..~X900) is a REMOVABLE lift-out for
-    # transport (distinct color) — the panel/cage underside sweeps the near deck there, so it
-    # lifts out with the left walkway rather than dropping the grate (#8). The rest is fixed.
-    # Removable door-end band (near_x_l..X950) lifts out for transport — its own piece by design.
-    # The rest is three fixed panels butted on the transition brackets — shared helper with the overview.
+    # Near deck — the walkway stays LEVEL (Z130); the door-end band of the left run (near_x_l..X950) is a REMOVABLE
+    # lift-out for transport (distinct color) — the panel/cage underside sweeps the near deck there, so it lifts out
+    # with the left walkway rather than dropping the grate (#8). The rest is three fixed panels butted on the
+    # transition brackets.
     liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
-    parts.append(near_removable_deck())
-    parts.append(near_fixed_deck_grate("Walkway Near (fixed)", liftout_x, GRATE_Z, t, C_WALKWAY))
-
-    # Far deck.
-    parts.append(far_deck())
-
-    # (The right grate rides the Walkways tag via right_walkway_grate() — see the
-    #  component list — so it shows with the decks but not in the bare Right-Cantilever scene.)
-
-    # Left deck — removable lift-out (distinct color) as ONE continuous piece: drum-exit
-    # punch-out tab + muslin-drop notch both integral (no butt-jointed add-on). Shared helper.
-    parts.append(left_liftout_grate("Walkway Left (removable)", GRATE_Z, t, C_REMOVABLE))
+    parts = [near_removable_deck(),
+             near_fixed_deck_grate("Walkway Near (fixed)", liftout_x, GRATE_Z, t, C_WALKWAY),
+             far_deck(),
+             # Left deck — removable lift-out (distinct color) as ONE continuous piece: drum-exit punch-out tab +
+             # muslin-drop notch both integral (no butt-jointed add-on).
+             left_liftout_grate("Walkway Left (removable)", GRATE_Z, t, C_REMOVABLE)]
     return '\n'.join(parts)
 
 
@@ -244,9 +227,7 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     load-bearing dimensions; `lint.py --duplication` reports it as EXPECTED, not drift."""
     bt, vh = BRK_T, BRK_H                                   # standard 8mm / 180mm
     btw, vhw = k.WALKWAY_WIDE_BRACKET_T, k.WALKWAY_WIDE_BRACKET_H   # widened 10mm / 200mm
-    # interior mounting plate width = the exterior reinforcing-plate width per type, so the two
-    # plates that sandwich the wall are the SAME footprint (100 std / 120 widened; 2026-08-19).
-    plate_w = k.WALKWAY_REINF_W_WIDE if wide else REINF_W
+    plate_w = k.WALKWAY_BRACKET_PLATE_W_WIDE if wide else k.WALKWAY_BRACKET_PLATE_W   # interior mounting plate
     gusset_reach = k.WALKWAY_GUSSET_REACH
     # Bolt patterns (X offset, Z): standard 3 (triangular, ±WALKWAY_BRACKET_BOLT_DX = 27 — Sheet 2 View B);
     # widened 4 (rectangular, ±WALKWAY_BRACKET_BOLT_DX_WIDE = 32 — Sheet 7 View B).
@@ -266,7 +247,7 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     arm_bot = k.WALKWAY_BRACKET_ARM_Z0             # 89.6 (grate bottom − arm depth)
     if transition:                                   # set down so plate top = the other arms' tops (deck level)
         arm_bot -= k.WALKWAY_TRANSITION_PLATE_T
-    rch = WK_NEAR_WIDE_W if wide else reach         # arm reach (500mm widened deck)
+    rch = k.WALKWAY_ARM_REACH_WIDE if wide else reach   # arm reach from the wall face (tip = the grate inner edge)
     rw  = k.WALKWAY_REINF_W_WIDE if wide else REINF_W   # exterior reinf plate W
     rh  = k.WALKWAY_REINF_H_WIDE if wide else REINF_H   #                       H
     bolt_pat = bolt_pat_wide if wide else bolt_pat_std
@@ -307,8 +288,9 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     for dx, bz in bolt_pat:
         bx = x + dx
         shank_y0 = (-WALL_T - REINF_T) if sign > 0 else (wall_yd - b)
-        parts.append(ruby_bolt(f"{nm} bolt M12", bx, shank_y0, bz, shank_len, radius=6,
-                               axis="y", color=C_BOLT, head="base", nut="far"))
+        parts.append(ruby_bolt(f"{nm} bolt M12", bx, shank_y0, bz, shank_len, radius=6,       # hex head OUTSIDE on both walls
+                               axis="y", color=C_BOLT, head="base" if sign > 0 else "far", nut="far" if sign > 0 else "base",
+                               spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))     # 1 + 2 shim washers under the head
     return parts
 
 
@@ -328,7 +310,7 @@ def near_cantilever_plates():
     out = []
     for x in cantilever_stations():
         wide = WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR
-        w = k.WALKWAY_REINF_W_WIDE if wide else REINF_W
+        w = k.WALKWAY_BRACKET_PLATE_W_WIDE if wide else k.WALKWAY_BRACKET_PLATE_W
         out.append((x - w / 2, x + w / 2, k.WALKWAY_WIDE_BRACKET_T if wide else BRK_T,
                     k.WALKWAY_WIDE_BRACKET_H if wide else BRK_H))
     return out
@@ -337,16 +319,16 @@ def near_cantilever_plates():
 def cantilevers(which="both"):
     """Near + far wall-cantilevered gusset brackets IN SITU, each shown with its
     full through-wall detail through the ghosted side walls. STANDARD brackets are
-    8mm plate / 170mm leg / 300mm arm with 3× M12 (triangular); the four WIDENED
-    brackets in the near EP/battery zone (X 1155–2629) are 10mm plate / 200mm leg /
-    500mm arm with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
+    8mm plate / 200mm leg (WALKWAY_BRACKET_H) / 310mm arm (WALKWAY_ARM_REACH) with 3× M12 (triangular); the five WIDENED
+    brackets in the near EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R, 1265–3093) are 10mm plate / 200mm leg /
+    510mm arm (WALKWAY_ARM_REACH_WIDE) with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
     (default) / "near" / "far" — this is the SINGLE bracket builder (the overview's
     `walkway_brackets()` delegates here so the two can't diverge)."""
     stations = cantilever_stations()
 
     # (label, wall Yd, inward sign, arm reach under that side's grate)
-    sides = [("Near", 0, +1, WK_W),
-             ("Far", C_WID, -1, C_WID - WK_FAR_YD)]
+    sides = [("Near", 0, +1, k.WALKWAY_ARM_REACH),
+             ("Far", C_WID, -1, k.WALKWAY_ARM_REACH)]
     if which == "near":
         sides = [sides[0]]
     elif which == "far":
@@ -378,7 +360,7 @@ def _rwk_arm_type_parts(x0):
     armb, armt, aw, ah = ov.RWK_ARM_BOT, ov.RWK_ARM_TOP, ov.RWK_ARM_W, ov.RWK_AH   # 89.6, 115, 50.8, 25.4
     s = ov.IBC_FRAME_RHS                                            # 50.8 upright RHS
     reach = ov.RWK_X_UP - ov.RWK_X_L                               # 325 — upright front → inner long beam
-    ep_t, ep_w, ep_h = 8, 65, ov.RWK_J6_EP_H                        # end-plate thickness / Yd width / Z height (155)
+    ep_t, ep_w, ep_h = k.IBC_CJ_PLATE_T, k.IBC_CJ_PLATE_W, ov.RWK_J6_EP_H                        # end-plate thickness / Yd width / Z height (155)
     ac_z = (armb + armt) / 2.0
     ep_bz = ac_z - 65.0                                            # end-plate bottom Z37 (mirrors the real builder)
     bp_bz = ov.FLOOR_PLATE_T + ov.IBC_FOOT_PLATE_T + ov.IBC_FRAME_RHS   # rear backing-plate bottom (butts the bottom rail, now raised onto the floor-anchor sub-plate)
@@ -391,8 +373,9 @@ def _rwk_arm_type_parts(x0):
         draw.ruby_box("Type RWk CJ backing plate (rear)", x0 + s, ac_y - ep_w / 2, bp_bz, ep_t, ep_w, bp_h, color=draw.C_STEEL),
     ]
     for bz in ov.RWK_J6_BOLT_ZS:                                    # 2× M12, both above the arm (bearing-type)
-        parts.append(draw.ruby_bolt("Type RWk CJ bolt M12", x0 - ep_t, ac_y, bz, s + 2 * ep_t + 8,
-                                  radius=6, axis="x", color="#3A3A42", head="base", nut="far"))
+        parts.append(draw.ruby_bolt("Type RWk CJ bolt M12", x0 - ep_t, ac_y, bz, s + 2 * ep_t,
+                                  radius=6, axis="x", color="#3A3A42", head="base", nut="far",
+                                  spec="91280A737", washers=(1, 1), **draw.M12_NUT_KIT))
     return parts
 
 
@@ -432,8 +415,8 @@ def cantilever_types():
     parts = []
     parts += _floor_cant_type_parts(CT_SEAT_X, LC_STD - arm_x0, "short", int(LC_STD), LC_ARM_W)
     parts += _floor_cant_type_parts(CT_SEAT_LONG_X, LC_WIDE - arm_x0, "long", int(LC_WIDE), LC_ARM_WW)
-    parts += _cantilever_parts("Type Standard", CT_STD_X, 0, +1, WK_W, False)
-    parts += _cantilever_parts("Type Widened", CT_WIDE_X, 0, +1, WK_NEAR_WIDE_W, True)
+    parts += _cantilever_parts("Type Standard", CT_STD_X, 0, +1, k.WALKWAY_ARM_REACH, False)
+    parts += _cantilever_parts("Type Widened", CT_WIDE_X, 0, +1, k.WALKWAY_ARM_REACH_WIDE, True)
     # rev12 right-walkway support brackets (reuse the single-sourced overview builders):
     parts += _rwk_wall_cleat("Type RWk Cleat", CT_RWK_CLEAT_X, 0, 1)
     parts += fp_combined_corner_plate(0, 1, cx=CT_RWK_PLATE_X)
@@ -458,10 +441,10 @@ def cantilever_type_labels():
          "WIDENED CANTILEVER (EP / battery zone)\n10mm plate / 200 leg / 3x1 tube arm\n4x M12 (rectangular)",
          200, -300, 850),
         (CT_RWK_CLEAT_X, 0, ov.RWK_ARM_TOP,
-         "RIGHT WALKWAY — WALL CLEAT (left corners)\n8mm back-plate + ext plate + shelf,\nthe long beam lands on it; M12 through-bolts",
+         "RIGHT WALKWAY — WALL CLEAT (left corners)\nback-plate + ext plate + shelf,\nthe long beam lands on it; M12 through-bolts",
          -150, -300, 800),
         (CT_RWK_PLATE_X, 0, k.FP_RAIL_ZC_BOT,
-         "RIGHT WALKWAY — COMBINED CORNER PLATE (right corners)\n10mm, carries the walkway right beam (Z70 seat)\n+ the BR film rail (web-vertical: Z232 seat / Z270 bolt); 4x M12",
+         f"RIGHT WALKWAY — COMBINED CORNER PLATE (right corners)\ninterior + exterior plate, carries the walkway right beam (Z{RWK_ARM_BOT:g} seat)\n+ the BR film rail (web-vertical: Z232 seat / Z{FP_RAIL_ZC_BOT:g} bolt); 4x M12",
          0, -300, 850),
         (CT_RWK_ARM_X, 0, ov.RWK_ARM_TOP,
          "RIGHT WALKWAY — CENTER CANTILEVER ARM\nsolid 2x1 flat bar off an IBC corridor upright\n(half-lapped at the long beams); CJ end-plate, 2x M12",
@@ -529,7 +512,8 @@ def left_floor_cantilevers(part="all"):
             for dy in (-LC_FOOT_BOLT_DY, LC_FOOT_BOLT_DY):
                 parts.append(ruby_bolt(f"Left cantilever {i} foot→plate bolt",
                                        LC_FX0 + dx, y + dy, pt, foot_t, radius=4,
-                                       axis="z", color=C_BOLT, head="far", nut=None))
+                                       axis="z", color=C_BOLT, head="far", nut=None,
+                                       spec="91280A716", washer_spec="91202A246", washers=(1, 0)))   # split lock under the head, into the tapped sub-plate
     return parts
 
 
@@ -606,32 +590,34 @@ def _rwk_long_beam(x, cross_ranges, notches=(), y0=0, y1=C_WID, split=None):
 def _rwk_inner_beam_cranked(x, cross_ranges, y_inset=0):
     """The inner right-walkway long beam, CRANKED outboard by RWK_CRANK_DX over the muslin-drop notch
     (Yd RWK_CRANK_N0..N1) with angled ramps, so the rigid muslin rod drops straight down at the tray
-    edge (X=x) clear of the beam — while the beam stays ONE continuous (uncut) member. Built as: the
-    straight run before the crank (carries the arm half-laps) + a ramp-out prism + the jogged straight
-    segment + a ramp-in prism + the straight run after. The crank zone has no arms/pipe-notches."""
-    w, z0, h, dx = RWK_BEARER_W, RWK_BEARER_Z0, RWK_ARM_TOP - RWK_BEARER_Z0, RWK_CRANK_DX
+    edge (X=x) clear of the beam. Five tube pieces MITERED AND WELDED at the 4 bends (WW10; tbs_constants
+    rwk_crank_corners): the near run (carries the arm half-laps) + ramp-out + jog + ramp-in + far run, each
+    full tube width with RWK_CRANK_MITER_DEG end cuts. The crank zone has no arms/pipe-notches."""
+    w, z0, h = RWK_BEARER_W, RWK_BEARER_Z0, RWK_ARM_TOP - RWK_BEARER_Z0
+    (l0, r0), (l1, r1), (l2, r2), (l3, r3) = k.rwk_crank_corners(x)   # true miters: full-width ramps (WW10 butt welds)
+    y_a, y_b = min(l0[1], r0[1]), max(l3[1], r3[1])
     out = []
-    out += _rwk_long_beam(x, cross_ranges, y0=y_inset, y1=RWK_CRANK_Y0)           # straight (arms) — butts the near plate
-    out.append(ruby_prism("RWk Long beam inner ramp-out",                        # angled ramp X→X+dx
-                          [(x, RWK_CRANK_Y0), (x + w, RWK_CRANK_Y0),
-                           (x + dx + w, RWK_CRANK_N0), (x + dx, RWK_CRANK_N0)], z0, h, color=C_STEEL))
-    out += _rwk_long_beam(x + dx, (), y0=RWK_CRANK_N0, y1=RWK_CRANK_N1)           # jogged clear of notch
-    out.append(ruby_prism("RWk Long beam inner ramp-in",                         # angled ramp X+dx→X
-                          [(x + dx, RWK_CRANK_N1), (x + dx + w, RWK_CRANK_N1),
-                           (x + w, RWK_CRANK_Y1), (x, RWK_CRANK_Y1)], z0, h, color=C_STEEL))
-    out += _rwk_long_beam(x, cross_ranges, y0=RWK_CRANK_Y1, y1=C_WID - y_inset)   # straight run after — butts the far plate
+    out += _rwk_long_beam(x, cross_ranges, y0=y_inset, y1=y_a)                    # near run (arms) — butts the near plate
+    out.append(ruby_prism("RWk Long beam inner near-run miter", [(x, y_a), (x + w, y_a), (x, l0[1])] if r0[1] < l0[1]
+                          else [(x, y_a), (x + w, y_a), (x + w, r0[1])], z0, h, color=C_STEEL))
+    out.append(ruby_prism("RWk Long beam inner ramp-out", [l0, r0, r1, l1], z0, h, color=C_STEEL))
+    out.append(ruby_prism("RWk Long beam inner jog", [l1, r1, r2, l2], z0, h, color=C_STEEL))   # clear of the notch
+    out.append(ruby_prism("RWk Long beam inner ramp-in", [l2, r2, r3, l3], z0, h, color=C_STEEL))
+    out.append(ruby_prism("RWk Long beam inner far-run miter", [(x, l3[1]), (x + w, y_b), (x, y_b)] if l3[1] < r3[1]
+                          else [(x, y_b), (x + w, r3[1]), (x + w, y_b)], z0, h, color=C_STEEL))
+    out += _rwk_long_beam(x, cross_ranges, y0=y_b, y1=C_WID - y_inset)            # far run — butts the far plate
     return out
 
 
 def _rwk_wall_cleat(tag, x, wall_yd, din):
     """Plate 2 — the tray-facing walkway long-beam bracket. The beam RESTS on a horizontal SHELF and is
-    locked down by a TEK screw; the plate is through-bolted to the wall by 2 HORIZONTAL bolts placed
+    locked down by an M6 screw tapped into it (WF7); the plate is through-bolted to the wall by 2 HORIZONTAL bolts placed
     CLEAR of the beam (one below the shelf, one above the beam) so the wall anchors don't foul the beam
     edge (2026-08-18). Interior + exterior plate sandwich the wall."""
-    bt = 8                                                   # plate thickness (Yd)
+    bt, st = k.WALKWAY_BRACKET_T, k.RWK_SHELF_T              # back/ext plate · shelf thickness
     shelf_top = RWK_ARM_BOT                                  # beam bottom = shelf top (89.6)
-    bolt_lo = shelf_top - 10 - 30                            # 30mm below the shelf underside
-    bolt_hi = WALKWAY_H + k.WALKWAY_BOLT_GRATE_CLEAR + 9      # 174 — M10 nut (circumradius ~8.25) clears the grate deck (Z140) by 25mm; still well above the beam top (Z115)
+    bolt_lo = shelf_top - st - 30                            # 30mm below the shelf underside
+    bolt_hi = k.WALKWAY_BRACKET_UPPER_BOLT_Z                  # 175 — M12 nut clears the grate deck by WALKWAY_BOLT_GRATE_CLEAR (as the cantilever brackets); well above the beam top (Z115)
     pz0, pz1 = bolt_lo - 18, bolt_hi + 18                    # plate spans both bolts + ≥1.5·D edge margin
     piy = wall_yd if din > 0 else wall_yd - bt
     poy = -WALL_T - bt if din > 0 else C_WID + WALL_T
@@ -639,21 +625,25 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     out = [
         ruby_box(f"RWk wall cleat plate ({tag})", x - 45, piy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
         ruby_box(f"RWk wall cleat ext plate ({tag})", x - 45, poy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
-        ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - 10, 90, 55, 10, color=C_STEEL),
+        ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - st, 90, 55, st, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + bt
-    for bz in (bolt_lo, bolt_hi):                            # 2 HORIZONTAL wall bolts, both CLEAR of the beam
-        out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=5, axis="y", color=C_STEEL, head="base", nut="far"))
-    # TEK screw locking the beam DOWN onto the shelf — vertical self-driller through the shelf + beam.
-    out.append(ruby_bolt(f"RWk beam TEK screw ({tag})", x, shelf_y + 27, shelf_top - 10,
-                         (RWK_ARM_TOP + 4) - (shelf_top - 10), radius=3, axis="z", color="#3A3A42", head="far", nut=None))
+    wall_bz = (bolt_lo, bolt_hi)                             # 2 HORIZONTAL M12 wall bolts (WF3), both CLEAR of the beam
+    assert len(wall_bz) == k.RWK_CLEAT_WALL_BOLTS
+    for bz in wall_bz:
+        out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL,
+                             head="base" if din > 0 else "far", nut="far" if din > 0 else "base",          # hex head OUTSIDE on both walls
+                             spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))
+    # WF7: M6×40 hex DOWN through the beam into the tapped shelf, locking the beam on it.
+    out.append(ruby_bolt(f"RWk beam lock screw M6 ({tag})", x, wall_yd + din * k.RWK_LOCK_YD_CLEAT, RWK_ARM_TOP - k.RWK_LOCK_TOP_L,
+                         k.RWK_LOCK_TOP_L, radius=3, axis="z", color="#3A3A42", head="far", nut=None, spec="91280A342"))
     return out
 
 
 def fp_combined_corner_plate(wall_yd, din, cx=None):
     """ONE plate at the near/far-RIGHT corner securing BOTH the bottom film rail (BR) and the
     walkway's right beam — through-bolted to the wall (interior + exterior plate). Spans Z58..313:
-    the right beam lands on it at Z70-115; the BR rail is the web-vertical U-channel (web-centre
+    the right beam lands on it at Z RWK_ARM_BOT–RWK_ARM_TOP (89.6–115); the BR rail is the web-vertical U-channel (web-centre
     FP_RAIL_ZC_BOT=270, box 232-308) — its bottom seats at Z232 and a wall bolt passes through it at
     the web centre (Z270). 150mm wide. `cx` overrides the X station (walkway bracket-type catalog)."""
     pw = FP_CORNER_SEAT_PLATE_W                                   # 150 plate
@@ -663,34 +653,42 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     if cx is None:
         cx = RAIL_X_R                                      # 4649 (real BR corner)
     tag = "near" if wall_yd == 0 else "far"
-    piy = wall_yd if din > 0 else wall_yd - 10
-    poy = -WALL_T - 10 if din > 0 else C_WID + WALL_T
-    sy = wall_yd + 10 if din > 0 else wall_yd - 10 - 55   # shelves PROJECT from the plate inboard face (Yd10) so they BUTT the plate (a seam shows), not bury into it
+    pt = k.WALKWAY_WIDE_BRACKET_T                         # interior + exterior plate thickness
+    piy = wall_yd if din > 0 else wall_yd - pt
+    poy = -WALL_T - pt if din > 0 else C_WID + WALL_T
+    sy = wall_yd + pt if din > 0 else wall_yd - pt - 55   # shelves PROJECT from the plate inboard face (Yd10) so they BUTT the plate (a seam shows), not bury into it
     # Plate WIDENED inboard by one bearer width (to x_in) so the walkway beam — pulled inboard to X4523
     # by F1 — is BACKED by the plate. The beam rests on the WELDED SHELF (right-beam seat) and is locked
-    # by 2 TEK screws (not bolted through). The plate's 4 wall through-bolts sit at the plate CORNERS, the
+    # by 1 horizontal M6 screw into a rivet nut in its side wall (WF7). The plate's 4 wall through-bolts sit at the plate CORNERS, the
     # LOW pair dropped BELOW the beam so they don't foul it; the outboard region carries the BR film rail
     # (seated + end-flanged). (F2 rework, 2026-08-18.)
-    x_in = cx - pw / 2 - RWK_BEARER_W                      # 4523.2 — plate inboard edge (= walkway beam inboard edge)
+    x_in = cx + pw / 2 - FP_BR_PLATE_W                     # plate inboard edge — whole-mm plate width, backs the walkway beam
     x_out = cx + pw / 2                                    # 4724 — plate outboard edge
-    plate_w = pw + RWK_BEARER_W                            # 200.8 — widened plate width
-    beam_cx = x_in + RWK_BEARER_W / 2                      # 4548.6 — walkway beam centre
-    z0, z1 = RWK_ARM_BOT - 48, rail_top + 5                 # plate bottom dropped so the LOW corner bolts clear the beam; top backs the rail end flange
+    plate_w = FP_BR_PLATE_W                                # widened plate width (150 + the 2in beam, rounded to whole mm)
+    z0, z1 = RWK_ARM_TOP - FP_BR_PLATE_ARM_DROP, rail_top + 5   # plate bottom located from the arm top (whole mm); top backs the rail end flange
     out = [
-        ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
-        ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
-        ruby_box(f"FP combined right-beam seat ({tag})", x_in, sy, RWK_ARM_BOT - 12, RWK_BEARER_W, 55, 12, color=C_STEEL),   # SHELF — only under the beam footprint (not full plate width)
-        ruby_box(f"FP combined beam upstand ({tag})", x_in + RWK_BEARER_W, sy + 8, RWK_ARM_BOT, 8, 40, RWK_AH, color=C_STEEL),  # VERTICAL leg the beam bolts to (IBC bar-cleat pattern)
-        ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - 12, 60, 55, 12, color=C_STEEL),
+        ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, pt, z1 - z0, color=C_STEEL),
+        ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, pt, z1 - z0, color=C_STEEL),
+        ruby_prism(f"FP combined beam seat + upstand ({tag})",   # ONE L cleat: the shelf the beam sits on runs under the upstand its web screws to
+                   [(x_in, RWK_ARM_BOT - k.FP_BR_BEAM_SEAT_T), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT - k.FP_BR_BEAM_SEAT_T), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
+                    (RWK_X_R, RWK_ARM_BOT + FP_BR_CLEAT_UP_H), (RWK_X_R, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
+                   sy, 55, color=C_STEEL, axis="y"),
+        ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - k.FP_BR_RAIL_SEAT_T, 60, 55, k.FP_BR_RAIL_SEAT_T, color=C_STEEL),
     ]
-    blo, bhi = min(piy, poy), max(piy, poy) + 10
+    blo, bhi = min(piy, poy), max(piy, poy) + pt
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.
-    for bx in (x_in + 20, x_out - 20):
-        for bz in (RWK_ARM_BOT - 30, rail_top - 15):
-            out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
-    # Beam locked to the upstand by 1 HORIZONTAL TEK screw (axis X) through the beam web + the upstand.
-    out.append(ruby_bolt(f"FP combined beam TEK screw ({tag})", x_in - 4, sy + 28, (RWK_ARM_BOT + RWK_ARM_TOP) / 2,
-                         RWK_BEARER_W + 16, radius=3, axis="x", color="#3A3A42", head="base", nut=None))
+    corner_bolts = [(bx, bz) for bx in (x_in + 20, x_out - 20) for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15)]
+    assert len(corner_bolts) == k.FP_BR_PLATE_WALL_BOLTS
+    for bx, bz in corner_bolts:
+        out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL,
+                             head="base" if din > 0 else "far", nut="far" if din > 0 else "base",          # hex head OUTSIDE on both walls
+                             spec="91280A734", washers=(1, 1), **draw.M12_NUT_KIT))
+    # WF7: M6×20 hex from OUTBOARD (axis X) through the upstand into a rivet nut in the beam's side wall.
+    ly, lz = wall_yd + din * k.RWK_LOCK_YD_PLATE, (RWK_ARM_BOT + RWK_ARM_TOP) / 2
+    out.append(ruby_bolt(f"FP combined beam lock screw M6 ({tag})", RWK_X_R + k.RWK_UPSTAND_T - k.RWK_LOCK_SIDE_L, ly, lz,
+                         k.RWK_LOCK_SIDE_L, radius=3, axis="x", color="#3A3A42", head="far", nut=None, spec="91287A137"))
+    rn_l = k.WALKWAY_CLIP_RIVNUT_L - k.WALKWAY_CLIP_RIVNUT_FLANGE_T
+    out.append(ruby_cylinder(f"FP combined beam lock rivet nut M6 ({tag})", RWK_X_R - rn_l, ly, lz, k.WALKWAY_CLIP_RIVNUT_BODY_D / 2, rn_l, axis="x", color="#A8763A"))
     return out
 
 
@@ -702,8 +700,8 @@ def ibc_cantilever_arms(x_to=None):
     overview/walkway models and the focused IBC model stay in register.
     `x_to` is how far the arm reaches inward (default RWK_X_L — the inner long beam)."""
     x_to = RWK_X_L if x_to is None else x_to
-    ac_z, ep_t, ep_w, ep_h = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0, 8, 65, RWK_J6_EP_H   # arm mid-Z / end-plate thickness, width(Yd = arm 50.8 + weld toe) / height(Z, taller for bolts above)
-    ep_bz = ac_z - 65.0                                                     # end-plate (FRONT) bottom Z37 — covers the arm weld + bears against the upright front face (clear of any rail)
+    ac_z, ep_t, ep_w, ep_h = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0, k.IBC_CJ_PLATE_T, k.IBC_CJ_PLATE_W, RWK_J6_EP_H   # arm mid-Z / end-plate thickness, width(Yd = arm 50.8 + weld toe) / height(Z, taller for bolts above)
+    ep_bz = RWK_ARM_TOP - 78.0                                              # end-plate (FRONT) bottom Z37 (whole mm from the arm top) — covers the arm weld + bears against the upright front face (clear of any rail)
     # The REAR backing plate sits in the box-interior corner, where the corridor bottom-ring X-rail also
     # starts — so its bottom is raised to BUTT the rail top (no interpenetration, no fused seam). The bolt
     # group is at Z175/205, so the shorter plate still fully spreads it. (CJ rail clash fix, 2026-08-17.)
@@ -718,11 +716,13 @@ def ibc_cantilever_arms(x_to=None):
         parts.append(ruby_box(f"RWk CJ backing plate Yd{yd}", RWK_X_UP + IBC_FRAME_RHS, ac_y - ep_w/2, bp_bz, ep_t, ep_w, bp_h, color=C_STEEL))  # rear backing plate — BUTTS the bottom rail (bp_bz)
         for bz in RWK_J6_BOLT_ZS:                                           # 2 M12 — CENTRAL column (Yd 0), BOTH above the arm (bearing-type); clears the rail AND the welded arm
             bx0 = RWK_X_UP - ep_t                                           # shank start = end-plate front (−X) face
-            blen = IBC_FRAME_RHS + 2*ep_t + 8                               # 74 — through end-plate + upright + backing plate, protruding
-            parts.append(ruby_bolt(f"RWk CJ bolt M12 Yd{yd}", bx0, ac_y, bz, blen, radius=6, axis="x", color=c_bolt, head="base", nut="far"))  # hex head (front) + hex nut (back)
-        # half-lap HOLD-DOWN: 1 #14 TEK screw per crossing (from the underside, through the beam into the arm)
+            grip = IBC_FRAME_RHS + 2 * ep_t                                 # end-plate + upright + backing plate
+            parts.append(ruby_bolt(f"RWk CJ bolt M12 Yd{yd}", bx0, ac_y, bz, grip, radius=6, axis="x", color=c_bolt, head="base", nut="far",
+                                   spec="91280A737", washers=(1, 1), **draw.M12_NUT_KIT))  # hex head (front) + nut (back)
+        # half-lap HOLD-DOWN: 1 M5 flat-head per crossing, DOWN from the top (countersunk flush in the beam's top wall), into an M5 tap in the solid arm
         for bx in sorted(b for b in RWK_BEARER_XS if x_to - 1 < b < RWK_X_UP):
-            parts.append(ruby_bolt(f"RWk half-lap TEK screw Yd{yd} X{int(bx)}", bx + RWK_BEARER_W / 2.0, ac_y, RWK_ARM_BOT, RWK_AH, radius=3, axis="z", color=c_bolt, head="base", nut=None))  # self-drilling — hex head seats FLUSH on the arm underside (head top at RWK_ARM_BOT), shank through arm + beam to the top face
+            parts.append(draw.ruby_flat_head(f"RWk half-lap screw M5 flat-head Yd{yd} X{int(bx)}", bx + RWK_BEARER_W / 2.0, ac_y, RWK_ARM_TOP - RWK_HL_SCREW_L,
+                                             RWK_HL_SCREW_D / 2, RWK_HL_SCREW_L, axis="z", head_end=1, color=c_bolt, spec="92125A216"))
     return parts
 
 
@@ -739,16 +739,22 @@ def fp_combined_corner_plates():
 def near_fixed_deck_panels(x0):
     """[(suffix, outline (x, yd))] — the fixed near deck as THREE grate panels butted on the two transition brackets
     (X WALKWAY_NEAR_WIDE_X_L / _R): standard 300mm left, the 500mm widened EP/battery section, standard right. Each
-    butt joint bears on a transition plate welded on that bracket's arm. Shared by the 3D and the GRP cut plan."""
+    butt joint bears on a transition plate welded on that bracket's arm. The widened panel's outer band carries an
+    EAR past each joint (WALKWAY_NEAR_WIDE_EAR, over the transition arm, wide enough for two whole grating bars) so the arm beyond the narrow panels' depth
+    is covered; it is notched round the narrow panels' ends. pts[0]/pts[1] are the wall-side corners (the riser-hole
+    filter reads them). Shared by the 3D and the GRP cut plan."""
     xr = WALKWAY_RIGHT_X
     wxl, wxr, ww = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W
-    rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, d), (a, d)]
-    return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", rect(wxl, wxr, ww)), ("right", rect(wxr, xr, WALKWAY_W))]
+    e, yn, yw = k.WALKWAY_NEAR_WIDE_EAR, PLATE_BUTT + WALKWAY_W, PLATE_BUTT + ww
+    rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, PLATE_BUTT + d), (a, PLATE_BUTT + d)]
+    widened = [(wxl, PLATE_BUTT), (wxr, PLATE_BUTT), (wxr, yn), (wxr + e, yn), (wxr + e, yw),
+               (wxl - e, yw), (wxl - e, yn), (wxl, yn)]
+    return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", widened), ("right", rect(wxr, xr, WALKWAY_W))]
 
 
 def near_fixed_deck_grate(name, x0, z, t, color, alpha=None):
-    """The FIXED near-walkway deck: three panels (near_fixed_deck_panels) butted on the transition brackets. The wall
-    edge is inset one standard bracket-plate thickness. The removable door-end lift-out band (near_x_l..X950) is a
+    """The FIXED near-walkway deck: three panels (near_fixed_deck_panels) butted on the transition brackets, full
+    depth, shifted inboard by WALKWAY_GRATE_WALL_GAP. The removable door-end lift-out band (near_x_l..X950) is a
     SEPARATE piece by design (it lifts out for transport) and is drawn by the caller. Each panel takes the sump /
     TAP-01 / BV-05 riser clearance holes that fall inside it."""
     out = []
@@ -764,7 +770,7 @@ def left_liftout_pts():
     lx0 = WALKWAY_LEFT_X
     lx1 = lx0 + WALKWAY_W
     tab_x1 = lx1 + (WALKWAY_LEFT_WIDE_W - WALKWAY_W)
-    pyl, pyr = WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R
+    pyl, pyr = k.WALKWAY_LEFT_TAB_YD_L, k.WALKWAY_LEFT_TAB_YD_R
     nyd0 = WALKWAY_MUSLIN_NOTCH_YD0
     nyd1 = nyd0 + WALKWAY_MUSLIN_NOTCH_DY
     nx0 = WALKWAY_MUSLIN_NOTCH_L_X0
@@ -778,7 +784,7 @@ def left_liftout_pts():
 def left_liftout_grate(name, z, t, color, alpha=None):
     """The removable LEFT lift-out deck as ONE continuous piece: a WALKWAY_W-wide strip
     (X WALKWAY_LEFT_X..+WALKWAY_W, Yd 0..C_WID) with BOTH widenings integral — the drum-exit
-    punch-out tab (out to WALKWAY_LEFT_WIDE_W over Yd [_YD_L.._YD_R]) and the muslin-drop notch
+    punch-out tab (out to WALKWAY_LEFT_WIDE_W over Yd [WALKWAY_LEFT_TAB_YD_L.._R], covering the end extended arms) and the muslin-drop notch
     (bitten IN to WALKWAY_MUSLIN_NOTCH_L_X0 over Yd [_YD0 .. +_DY]) — so no butt joint or extra
     support is introduced at either feature. Both sit on the same inboard (tray-facing) edge."""
     return ruby_prism(name, left_liftout_pts(), z, t, color=color, alpha=alpha)
@@ -870,28 +876,11 @@ def walkways(include_right=True, include_right_hangers=None, grates_only=False):
     """
     if include_right_hangers is None:
         include_right_hangers = include_right
-    grate_z = WALKWAY_H - WALKWAY_GRATE_T   # 115mm — grate bottom (raised +50)
-    t = WALKWAY_GRATE_T                      # 15mm — thin grate
-    # The near/far decks rest on the gusset-bracket ARMS, which start at the plate's inner
-    # face (y_arm = wall_yd + bracket_t). Inset each deck's WALL edge by the plate thickness
-    # so the grate sits on the INSIDE of those plates instead of being drawn through them.
-    bt = WALKWAY_BRACKET_T                    # 8mm  — standard bracket plate (wall-edge inset)
-
-    near_x_l = WALKWAY_LEFT_X + WALKWAY_W
-    near_x_r = WALKWAY_RIGHT_X
-    # The near/far grates run along the side walls from the left-walkway inner edge
-    # (X=near_x_l). The floor-leg cantilever redesign has no kerb beam to cut around.
-    near_len = near_x_r - near_x_l
-
     parts = []
 
-    # Near deck — three fixed panels butted on the transition brackets. The whole-system view doesn't
-    # split off the removable door-end band (walkway.skp does).
-    parts.append(near_fixed_deck_grate("Walkway Near (fixed)", near_x_l, grate_z, t, C_WALKWAY))
-
-    # far deck — OWNED by the walkway model (far_deck), which insets the wall edge by the plate
-    # thickness; call it so the two models can't diverge (was an in-sync copy here).
-    parts.append(far_deck())
+    # Near (removable door-end band + 3 fixed panels), far + left decks — the walkway model's own deck builder, so the
+    # decks can't diverge between the models.
+    parts.append(walkway_decks())
 
     if include_right:
         if include_right_hangers and not grates_only:
@@ -900,12 +889,7 @@ def walkways(include_right=True, include_right_hangers=None, grates_only=False):
             # the Film-Plane scene, so omit them here.
             parts.append(right_walkway_cantilever(include_combined=False))
         else:
-            parts.append(right_walkway_grate("Walkway Right (IBC end)"))
-
-    # Left walkway — removable lift-out for transport (distinct color). ONE continuous piece:
-    # drum-exit punch-out tab + muslin-drop notch both integral (no butt-jointed add-on).
-    parts.append(left_liftout_grate("Walkway Left (REMOVABLE — transport)",
-                                    grate_z, t, C_REMOVABLE))
+            parts.append(right_walkway_grate())
 
     # grates_only (construction model): the brackets + left floor-leg cantilevers are their own
     # install steps, so skip the supports here and draw only the decks.
@@ -930,9 +914,9 @@ def walkway_brackets(which="both"):
 
     Triangular-gusset steel brackets bolted to the long side-wall ribs at
     CONTAINER_RIB_SPACING (457mm / 18") centers — the cantilevers the decks rest
-    on. STANDARD brackets are 8mm plate / 170mm leg / 300mm arm with 3× M12
-    (triangular: 2 lower + 1 upper); the four WIDENED brackets in the near
-    EP/battery zone (X 1155–2629) are 10mm plate / 200mm leg / 500mm arm with
+    on. STANDARD brackets are 8mm plate / 200mm leg (WALKWAY_BRACKET_H) / 310mm arm with 3× M12
+    (triangular: 2 lower + 1 upper); the five WIDENED brackets in the near
+    EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R, 1265–3093) are 10mm plate / 200mm leg / 510mm arm with
     4× M12 (2×2 rectangular), per walkway Sheet 7. The RIGHT walkway is a
     cantilever-rectangle and the LEFT walkway is a removable lift-out, so neither is
     wall-cantilevered — they get no brackets here.

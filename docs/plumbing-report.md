@@ -13,9 +13,12 @@
 
 The water-handling equipment mounts on **two plumbing panels**:
 
-- The **Corridor Plumbing Panel** — an 18mm exterior-grade plywood board (white face for visibility) mounted vertically at the
-  front (cargo-door-facing) mouth of the IBC plumbing corridor on the front-portal frame
-  (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor width × 2,060mm tall). It carries the transfer pumps
+- The **Corridor Plumbing Panel** — two 18mm exterior-grade plywood boards recessed between the rear uprights of the
+  deep-box corridor frame, facing the walkway across the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor: the
+  rear panel (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_panel_h_mm -->2,120<!-- END fact:corridor_panel_h_mm -->mm,
+  front face at X<!-- BEGIN fact:corridor_panel_x_mm -->5,123<!-- END fact:corridor_panel_x_mm -->) and, 36mm in front of it, the pump-mount
+  shirt (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_shirt_h_mm -->1,575<!-- END fact:corridor_shirt_h_mm -->mm)
+  that the pumps and ACC-01 clamp to; the Circuit C cables run in the chase between them. It carries the transfer pumps
   (P-01 Blue supply, P-02 Brown recycle, P-03 waste, P-05 Brown drain), the pressure
   accumulator (ACC-01), and the pump-suction isolation valves.
 - The **Pinhole Wall Filter Skid** — the filter train + the tray-drain skid mounted on the
@@ -35,6 +38,8 @@ three functions:
 3. **Accessibility** — the panel faces the open end of the container. The operator approaches from the right walkway
    and reaches into the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor to access the valves (the pumps are switched at the EP — §2.2).
 
+The body of the report covers what the plumbing is and why; the shop drawings for the fabricated pump-run support boards are in [Appendix A](#appendix-a-fabrication-drawings).
+
 ---
 
 ## 2. Equipment Layout
@@ -42,14 +47,14 @@ three functions:
 The **Pinhole Wall Filter Skid** carries the
 3-stage filter train + the tray-drain skid row P-04·SV-02·DV-02 (§2.1); the **Corridor Plumbing
 Panel** carries the four corridor pumps (P-01/P-02/P-03/P-05) and the accumulator (§2.2–§2.3). Each panel has its
-own front-elevation drawing; the corridor backside (drain-riser spine + Circuit-C power) is a
-third sheet.
+own front-elevation drawing; the drain-riser spine behind the corridor panel is two side-section sheets (Spine
+Views A and B, §2.2), and the corridor pump power is [Electrical Sheet 4](electrical-report.md#73-wiring-construction).
 
 ### 2.1 Pinhole Wall Filter Skid — Filter Train + Tray-Drain Row
 
 Three 4.5"×20" Big Blue filter housings in a horizontal bank mounted on
-the pinhole wall — the heads pinned just below the
-ceiling, the sump bowls hanging below — so the walkway stays clear and the
+the pinhole wall — the heads pinned just under the
+container's top side rail (8mm clear of its underside), the sump bowls hanging below — so the walkway stays clear and the
 operator reaches up to service them. The **tray drain** feeds the filters: tray sump
 → P-04 → SV-02 sample tap → 3W-DV-02 → F-01 (5μm sediment) → F-02 (KDF-55) →
 F-03 (carbon) → SV-01 sample tap → 3W-DV-01. The tray-drain skid row (P-04·SV-02·DV-02)
@@ -66,14 +71,14 @@ panel's center-bottom.
 | F-03 (carbon) | CTO coconut-shell activated carbon | 4.5"×20" Big Blue |
 
 Each housing has 1" NPT inlet and outlet on the head; the heads sit on a common
-line and the sumps hang below, each housing carried on its own Pentair 244718 single-housing bracket.
+line and the sumps hang below, each housing carried in its own FM25W-KIT single-housing bracket.
 Inter-housing piping connects F-01 OUT → F-02 IN and F-02 OUT → F-03 IN using
 1" PVC pipe (threaded at the filter ports) with 90° elbows routed outside the housing
 bodies. Each bracket machine-screws through 25mm plywood-offcut standoff blocks into back-face pronged
 tee-nuts in the 18mm ply backing, giving sump-bowl clearance — no fabricated bracket (see the
 **DETAIL — HOUSING MOUNT (section)** inset on the panel elevation above).
 
-**Head clearance:** the 20" sumps hang at roughly shoulder height for the 1.75m scale operator. 10" cartiridges would proved head clearance, but a 50% of the change interval.
+**Head clearance:** the 20" sumps hang at roughly shoulder height for the 1.75m scale operator. 10" cartridges would clear the head, but at half the change interval.
 
 | Stage | Cartridge | Removes | Replace every |
 |-------|-----------|---------|--------------|
@@ -95,10 +100,36 @@ the Pinhole Wall filter skid, §2.1). The accumulator ACC-01 sits at the column 
 
 All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
 self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
-216mm body height × ~114mm protrusion. Each mounts on a stainless 4-bolt bracket
-through the plywood. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
+216mm body height × ~114mm protrusion. Each screws to the pump shirt through the
+four Ø5 holes in its built-in rubber feet. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
 P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share IBC-3's dip-tube draw (near
 column), and P-03 draws IBC-4's dip tube (far column).
+
+**Corridor Plumbing Panel — Front elevation: the four transfer pumps (P-01/P-02/P-03/P-05), ACC-01, and full pipe routing**
+![TBS-001 — Corridor Plumbing Panel Layout](assets/panel-layout.png)
+
+**Spine side-sections (corridor side section) — two sheets, opposite
+faces of the drain-riser spine** (two 18mm ply pieces behind the panel). Pumps mount on
+the front face; the drain runs hang on the spine in the corridor gap clear of
+both tote columns. Circuit C1 feeds
+the four corridor pumps; P-04 lives on the Pinhole Wall filter skid on its own
+fuse, C2. The two views share all structure + fittings as landmarks; each face's
+own pipe runs appear on its own sheet, projected from the 3D model.
+
+**Spine View A — intake face:** the four pump suctions through BV-01/03/02/07
+(P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
+P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
+through BV-15, up the lower spine), the
+DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
+along the upper spine and rising to IBC-2's top cap, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
+far face beside the X3 / X4 lines, with CV-1 sitting in a notch in its top edge.
+![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
+
+**Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
+black (P-03) pump discharges running along the upper spine to the sealed end-wall
+ports, P-01 → ACC-01, P-02 → ACC-02 (down the far board to the under-walkway
+ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
+![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
 
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)
 
@@ -133,32 +164,6 @@ pump with margin; C2 carries P-04 alone.
 The distribution block sits **above the spill line**, IP-rated and sealed, with drip
 loops, per the wet-zone rules in [Electrical Report §7.5](electrical-report.md); the
 master switch is on the EP, clear of the wet zone.
-
-**Corridor Plumbing Panel — Front elevation: the four transfer pumps (P-01/P-02/P-03/P-05), ACC-01, and full pipe routing**
-![TBS-001 — Corridor Plumbing Panel Layout](assets/panel-layout.png)
-
-**Spine side-sections (corridor side section) — two sheets, opposite
-faces of the drain-riser spine** (two 18mm ply pieces behind the panel). Pumps mount on
-the front face; the drain runs hang on the spine in the corridor gap clear of
-both tote columns. Circuit C1 feeds
-the four corridor pumps; P-04 lives on the Pinhole Wall filter skid on its own
-fuse, C2. The two views share all structure + fittings as landmarks; each face's
-own pipe runs appear on its own sheet, projected from the 3D model.
-
-**Spine View A — intake face:** the four pump suctions through BV-01/03/02/07
-(P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
-P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
-through BV-15, up the lower spine), the
-DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
-along the upper spine and rising to IBC-2's top cap, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
-far face beside the X3 / X4 lines, with CV-1 sitting in a notch in its top edge.
-![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
-
-**Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
-black (P-03) pump discharges running along the upper spine to the sealed end-wall
-ports, P-01 → ACC-01, P-02 → ACC-02 (down the far board to the under-walkway
-ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
-![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
 
 ### 2.3 Accumulator
 
@@ -228,7 +233,7 @@ On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so e
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
 run over the bottle top.
-**Breathers.** Every tote breathes through a Cary 26BX34 2" NPS low-profile pressure/vacuum vent (preset 1.0 psi, 0.5 psi vacuum) in its bottle top,
+**Breathers.** Every tote breathes through a CPP HMVMN20MM027 2" straight-thread pressure/vacuum vent (opens at ~1.6 psi, ~0.02 psi vacuum; [CPP drawing + specification](https://us.cpp.parts/products/2-nps-bsp-male-ibc-vent-anti-vacuum-pressure?variant=49587242434908)) in its bottle top,
 140mm from the cap center toward the outer wall. It sits in a 2-1/2in hole-saw cut, its gasket sealing on the outside
 face, held by a 2" straight-thread (NPSL) locknut drawn up inside through the cap opening. It lets air out as the tote
 fills and in as a pump draws it down, and stays shut in transport, so no vent is opened or closed by hand.
@@ -247,9 +252,9 @@ bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to th
 upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
 to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
-All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel, steps out just far enough to pass the draw IBC-2 riser and runs along the far-upper board's corridor face, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
+All five station risers share one plane, as close to the far-upper board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel, steps out just far enough to pass the draw IBC-2 riser and runs along the far-upper board's corridor face, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
 have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
-The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
+The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 
 **Spray selection uses two 1/2″ valves, BV-05 and BV-06,** rather than one 3-way L-port. Both the
@@ -389,24 +394,21 @@ tote taps, so each is backed and clamped rather than left hanging on its solvent
 The method mirrors the rear panel: **18mm exterior-ply boards recessed flush** into the window
 between the IBC-frame front and rear side-posts, carried on **steel L-brackets** — each one piece of
 1×1×3/16 angle, one leg TEK-screwed to the post inner face, the ply bolted to the other — with the runs held to the
-board face by **cushioned P-clips**.
+board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
 
-![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near / near-upper)](assets/support-detail-sheet1.png)
-
-![TBS-001 — Pump-Run Support Detail — Sheet 2: L-bracket flush-mount section, P-clip detail, and fabrication schedule](assets/support-detail-sheet2.png)
-
-- **Corridor side walls** — one board per wall, each tall enough to carry a **third clamp row**
-  on its risers. The far (film-plane) side backs the DV-01
+- **Corridor side walls** — two boards per wall, a lower and an upper. Each lower board is tall enough
+  to carry a **third clamp row** on its risers. The far-lower (film-plane) board backs the DV-01
   recycle, P-02 discharge, and P-01→ACC-01 risers (3 clamp rows); the near-lower board carries the
   P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)**. Both valves stand 69mm off the
   board (two 1/2" elbows back to back) so they sit clear of the pipes on the board for hand access:
   the P-01 suction steps off below BV-01 and stays off up to the draw tee, with two clamps on deep
   blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
   bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
-  (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
-  line runs down the far board between DV-01 and IBC-3. The near-lower board reaches down past the
+  (P-05 / P-03 suction) and the S-05 / S-03 pump switches. The far-upper board backs the Blue valve-station
+  risers (§3.1), each clipped to it on its own standoff block, and the X1 fill run rides over its top edge. Each riser is pulled flush onto its board plane, and the DV-01 recycle
+  line runs down the far-lower board between DV-01 and IBC-3. The near-lower board reaches down past the
   IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
-  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far
+  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far-lower
   board reaches down level with the pump-mount shirt's bottom; the P-01 → ACC-01 drop, which stands one full
   elbow off ACC-01's inlet port so the turn into it is a real elbow, passes through a closed slit at the pump
   column, so a strip of board below it ties the two halves together. Two P-clips hold the drop with the loop
@@ -435,11 +437,11 @@ board face by **cushioned P-clips**.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
 
-The corridor ball valves (BV-01 / BV-03 on the lower boards, BV-02 / BV-07 on the upper board) sit
+The corridor ball valves (BV-01 / BV-03 on the near-lower board, BV-02 / BV-07 on the near-upper board) sit
 below the clamp row above them, square to their risers: BV-01 / BV-03 / BV-14 handles point −X toward the
-corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: 3 side boards
-(cut from the corridor ply sheet), 12 angle L-brackets, and 46 cushioned 3/4"
-P-clips (§8).
+corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: four side boards cut from the corridor ply sheet,
+with their angle L-brackets, TEK screws and cushioned 1/2" P-clips counted in the Support Sheet 2
+fabrication schedule (§8).
 
 ---
 
@@ -549,35 +551,34 @@ welded mild-steel recess box in the end wall, so nothing projects past the conta
 
 ### 6.1 Panel Mounting
 
-The **Corridor Plumbing Panel** is secured to the IBC restraint front-portal frame uprights
-(at the corridor mouth) at four points using L-brackets with M10 bolts.
-The frame provides rigid lateral restraint — the panel does not contact the
-container walls directly.
+The **Corridor Plumbing Panel**'s rear panel is recessed into the back opening of the deep-box corridor frame, flush
+with the rear uprights' inside faces, and screws to six 1×1×3/16in steel angle brackets welded to those uprights (three
+per upright, at the shirt spacer-block heights). The pump shirt is tied back to the rear panel through two-ply 18mm
+spacer blocks at both edges: the blocks are screwed to the rear panel on the bench, and the shirt screws to the blocks from the corridor, so it comes off alone. The frame provides rigid lateral restraint — neither board touches the container walls.
 
-The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried on its own **Pentair 244718
-zinc single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two 1/4"-20 zinc machine screws** (+ a washer spanning the 5/16-sized ear
+The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
+single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × <!-- BEGIN fact:filter_screw_l_mm -->45<!-- END fact:filter_screw_l_mm --> zinc pan-head machine screws** (+ an Ø18 oversized M6 washer spanning the 5/16-sized ear
 bore) through its ears into **back-face pronged tee-nuts in the 18mm plywood backing** — a
-re-torqueable joint, not wood or lag screws. 25mm plywood-offcut standoff blocks behind each ear
-space the housing off the ply so the sump bowl hangs free and clears for cartridge changes.
+re-torqueable joint, not wood or lag screws. The tee-nut flanges are counterbored flush and the screw tips stop inside the ply: the backing sits hard on the wall's inner flats, and the corrugation's position behind it is unknown until the wall is measured, so nothing may stand proud of its back face. One <!-- BEGIN fact:filter_standoff_mm -->18<!-- END fact:filter_standoff_mm -->mm plywood-offcut standoff block behind each ear
+spaces the housing off the ply so the sump bowl hangs free, <!-- BEGIN fact:filter_wrench_gap_mm -->30<!-- END fact:filter_wrench_gap_mm -->mm off the backing, with room behind it for the Big Blue wrench at cartridge changes.
 
 ### 6.2 Pump Mounting
 
-Each Shurflo 2088 mounts on a stainless steel 4-bolt bracket (Shurflo OEM
-accessory). The bracket screws through the plywood panel. Pump body orientation
+Each Shurflo 2088 screws to its board (the pump shirt; the filter-skid ply for P-04) through the four 0.188in (Ø5) holes
+in its built-in rubber mounting feet ([Shurflo 2088-554-144 drawing](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) — no separate bracket: #8 × 1-1/4in zinc flat-head wood screws, a #8 finishing washer under each head so it bears on metal, not the rubber foot (the tip stands ~3mm proud of the shirt's back face, into the spacer gap). P-04 on the skid takes #8 × 1in so its tips stay inside the skid ply. Pump body orientation
 is vertical with ports at the head (top), facing left and
-right. This orientation minimizes the footprint on the 270mm-wide
-panel and allows gravity to assist with priming.
+right. This orientation keeps the column inside the <!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm -->mm-wide
+shirt and allows gravity to assist with priming.
 
 ### 6.3 Corridor Panel Protrusion Envelope
 
-| Component | Protrusion from panel face (-X) |
-|-----------|-------------------------------|
-| Pump body (Shurflo 2088) | 114mm |
-| Accumulator (ACC-01) | 127mm |
-| Pipe fittings + valves | ~50mm |
+| Component | Front (−X) face | Proud of the pump shirt |
+|-----------|-----------------|-------------------------|
+| Pump body (Shurflo 2088) | X4953 | 116mm |
+| Accumulator (ACC-01) | X4940 | 130mm |
 
-The deepest item stands ~130mm proud of the panel face (tip ≈ X4744), clear of the film-plane
-right rail at X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->.
+The suction-valve loops and the valve-station risers come forward to about X4745 for reach from the walkway, still
+inside the deep-box frame and clear of the film-plane right rail at X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->.
 
 ---
 
@@ -670,3 +671,21 @@ inspection schedule and service procedures are in the
 9. [Walkway Pipe Routing](walkway-routing-sections.md) — Cross-sections of the
    corridor↔pinhole-wall ribbon under the right walkway: routing envelope,
    clearances, the open-bay corridor entry, and the spray-carriage clearance (§7.1).
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the pump-run support boards (§4.3). The panels, pumps, filters and valves are placed per the elevations in §2.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| Support 1 | Pump-run support boards (far-lower / far-upper / near-lower / near-upper) | Board elevations: 18mm ply board sizes, routed windows, L-bracket positions, every P-clip on its pipe, and the S-05 / S-03 switch-box positions on the near-upper board |
+| Support 2 | L-bracket mount + P-clip | Plan section of the L-bracket flush mount, the P-clip detail, and the fabrication schedule (boards, L-brackets, P-clips, screws) |
+| Support 3 | P-clip setting-out | Every P-clip screw hole on each board, ordinate-dimensioned from the board's bottom-left corner |
+
+![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far-lower / far-upper / near-lower / near-upper)](assets/support-detail-sheet1.png)
+
+![TBS-001 — Pump-Run Support Detail — Sheet 2: L-bracket flush-mount section, P-clip detail, and fabrication schedule](assets/support-detail-sheet2.png)
+
+![TBS-001 — Pump-Run Support Detail — Sheet 3: P-clip setting-out — every screw hole ordinate-dimensioned from each board's datum corner](assets/support-detail-sheet3.png)

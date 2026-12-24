@@ -23,17 +23,17 @@ The schematic shelf was a welded 25×25×3 steel SHS perimeter frame with the pl
 by M5×16 CSK from the frame underside. This round **removes the steel frame** and makes the **plywood the
 primary structure**, with all attachments carried by **pronged tee-nuts in the ply** — the project's ply-mount
 standard. This kills the M5 (no thin-wall countersink), removes the welded steelwork + powder coat, and lands
-the shelf on the same 1/4″-20 tee-nut family used everywhere else.
+the shelf on the same M6 tee-nut family used everywhere else.
 
 | Element | Decision |
 |---|---|
 | **Board** | 18 mm UV-coated white plywood (`BPI6WUV2I`), **600 × 225 mm** — chemical-resistant (cyanotype + pH 3–4 citric), wipe-clean, white for visibility. **Primary structure** (no steel frame). |
 | **Perimeter frame** | **REMOVED.** The ply carries the load; the frame's only jobs were the lip + the M5 attach, both re-solved below. |
-| **Spill lip** | **15 mm HDPE lip on all 4 edges** (closed tray; the back lip butts the hinge leaf). HDPE is inert in the splash zone — plywood would violate the dry/backing-only rule. Offcut of the light-trap HDPE stock (no new SKU). |
-| **Ply attachment** | **Pronged tee-nuts in the ply underside** (1/4″-20, `tnut-quarter` standard). No M5 CSK. Wet-zone → 1/4″-20 hardware in **SS** (a documented splash-zone exception, like the M8 film-plane SS exception). |
-| **Piano hinge** | 600 mm **bolt-on** SS piano hinge, supplied **blank** (drill leaves to the tee-nut pitch) — **shelf leaf** machine-screwed (1/4″-20 SS into the ply tee-nut row); **wall leaf** to the 8 mm wall backing plate. *(Was weld-on; bolt-on because the ply attaches by tee-nut, not weld.)* |
-| **Stays** | **2 × 304 SS chain** — a **1/4″-20 steel shoulder eye bolt** threaded into a ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall backing-plate weld-nut ~230 mm above the hinge. The shortest eye-bolt shank (1″/25 mm) threads through the tee-nut and **protrudes ~7 mm past the 18 mm top** — acceptable (the tee-nut carries the thread); cap/grind the tip flush at the corner for a clean work surface. Length-adjustable by link + quick-link. Tension-only. |
-| **Wall side** | Piano-hinge cleat + 2 chain-anchor points bolt to **flat 8 mm steel backing plates welded to the corrugated-wall crests** (M8×25 into M8 weld-nuts, ~14 mm grip) — unchanged from the schematic. |
+| **Spill lip** | **HDPE, 15 mm proud, all 4 sides** (closed tray). Front + ends: **3/16in × 33 mm strips on the ply edge faces**, underside flush, #6 × 5/8in rounded-head screws sideways into the ply edge. Back lip (butts the hinge leaf): **½in × 15 mm HDPE on the top**, #8 × 1-1/4in flat heads up through the ply on a Sikaflex-1a bead. HDPE is inert in the splash zone but takes no glue — the screws hold it. Offcuts only (no new SKU). |
+| **Ply attachment** | **Pronged tee-nuts in the ply underside** (M6, `tnut-m6` standard). No M5 CSK. Wet-zone → M6 hardware in **SS** (a documented splash-zone exception, like the M8 film-plane SS exception). |
+| **Piano hinge** | 600 mm **bolt-on** SS piano hinge, supplied **blank** (drill leaves to the tee-nut pitch) — **shelf leaf** machine-screwed (M6 into the ply tee-nut row); **wall leaf** to the 8 mm wall backing plate. *(Was weld-on; bolt-on because the ply attaches by tee-nut, not weld.)* |
+| **Stays** | **2 × 304 SS chain** — an **M8 eye bolt** (4843T13) threaded into an M8 ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall backing plate (tapped M8) ~230 mm above the hinge. Its 18 mm thread finishes flush with the ply underside (the tee-nut carries the thread), so nothing stands proud of the work surface. Length-adjustable by link + quick-link. Tension-only. |
+| **Wall side** | Piano-hinge cleat + 2 chain-anchor points bolt to **flat 5/16in steel backing plates welded to the corrugated-wall crests** (M8×16 over two washers into the plates, tapped M8, the tips ending inside the plates' wall face even with the longest bolt and thinnest washers). |
 | **Transport latch** | Over-center / barrel latch at the top secures the folded-up board. |
 | **M5×16 CSK** | **ELIMINATED** — the M5 family retires with this round (`fastener-standardization.md`). |
 
@@ -46,16 +46,16 @@ crest welds. Elements to check (each demand → capacity → SF), in a driftproo
 
 - **Board bending / deflection** — 18 mm ply, 600 × 225, 25 kg UDL over the ~225 mm hinge-to-front span (SF 44).
 - **Chain + shelf-corner tee-nut** — chain angle ≈ 46° (front corner → anchor 230 mm up over 225 mm) →
-  tension **~91 N/chain** (chem_shelf_load.py, chain SF 59; eyebolt SF 7; tee-nut pull-out SF 20).
+  tension **~91 N/chain** (chem_shelf_load.py, chain SF 59; eyebolt SF 13; tee-nut pull-out SF 20).
 - **Piano-hinge back-edge reaction** — ~12.5 kg spread over 600 mm; per-tee-nut screw shear/pull-out.
-- **Wall backing-plate group** — M8×25 into weld-nuts + crest-weld throat vs the hinge + chain reactions.
+- **Wall backing-plate group** — M8×16 into the tapped plates + crest-weld throat vs the hinge + chain reactions.
 
 ## Blueprint deliverables (phases)
 
 1. **Structural validation** — `chem_shelf_load.py` → a computed demand/capacity/SF table into
    `chemistry-prep-shelves.md` §3.3 (replacing the qualitative text), authoritative voice, each cited.
 2. **Dimensioned fab sheets** — upgrade `shelf-sheet1–3`: board + lip cut sheet (hole positions for the
-   tee-nuts), the hinge + tee-nut row detail, the chain + eye + wall-anchor detail, the 8 mm backing-plate
+   tee-nuts), the hinge + tee-nut row detail, the chain + eye + wall-anchor detail, the 5/16in backing-plate
    plate schedule (1:1, hole Ø/PCD), the transport-latch keeper.
 3. **Fastener + weld schedule** — the tee-nut/hinge/chain/wall-bolt schedule + the crest-weld callouts.
 4. **Datums + tolerances** — ✅ DONE (2026-10-14): a GENERAL-TOLERANCES + datum block on shelf-sheet4/5
@@ -73,23 +73,22 @@ The whole **ply-side and wall-side** collapses onto hardware already in the regi
 tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely new.
 
 **Reuse (no new SKU — bump qty / material-exception only):**
-- **Tee-nuts** → `tnut-quarter` (825001), 1/4″-20 pronged, ~10 off (hinge row + 2 front-corner eye bolts).
-- **Ply-attach machine screws** → the 1/4″-20 ply-mount screw pattern (`panel-machine-screws` 826771), **~3/4″,
-  in SS** for the splash zone (wet-zone exception) — hinge leaf screws.
-- **Wall side** → the M8 group: M8×25 (91280A534) + nut (90591A161) + washer (91166A270) into the 8 mm backing
-  plates (hinge cleat + 2 chain wall anchors).
-- **Spill lip** → a sealed strip of the **same 18 mm ply** (offcut) or an **HDPE offcut** (46684/46685) — no new material.
-- **Board** (`BPI6WUV2I`), **8 mm backing plates** (local fab) — existing.
+- **Tee-nuts** → `shelf-tnut`, M6 pronged, 6 off (hinge row + 2 spare) + `shelf-tnut-m8`, M8 pronged 98965A106, 2 off (front-corner eye bolts, Ø9.5 hole).
+- **Ply-attach machine screws** → the M6 ply-mount screw pattern (`bolt-m6x16-ss`, M6 × 16 18-8 hex, its own pack) — hinge screws on both leaves; the wall leaf's go into the cleat tapped M6, their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it.
+- **Wall side** → the M8 group: M8×16 (`bolt-m8x16-zinc`) + two zinc washers (91166A270), no nut, into the 5/16in backing
+  plates (tapped M8) (hinge cleat + 2 chain wall anchors).
+- **Spill lip** → 3/16in **HDPE offcuts** of the light-trap housing sheet (`ll-hdpe-housing`) for the edge strips and a ½in offcut of the tray shim sheet (`tray-gutter-shim`) for the back lip — no new material; screws from the existing #6 × 5/8in and #8 × 1-1/4in packs.
+- **Board** (`BPI6WUV2I`), **5/16in backing plates** (local fab) — existing.
 
 **New — SOURCED (2026-09-07):**
-1. **Bolt-on piano hinge, 600 mm** — McMaster **1582A457** ($6.23/2 ft), 304 SS bolt-on, supplied BLANK (drill leaves to the tee-nut pitch). *(Cheaper than the retired weld-on LSN8-32-600 $23.56.)*
-2. **1/4″-20 steel shoulder eye bolt ×2** — McMaster **3014T45** ($4.16 ea) — front-corner chain anchors, into the ply tee-nuts.
-3. **M8 eye bolt ×2** — McMaster **4843T13** ($7.80 ea) — chain wall anchors into the backing-plate weld-nuts.
+1. **Bolt-on piano hinge, 600 mm** — McMaster **14835A33** (304 SS extra-clearance, 3 ft cut to 600 mm), supplied BLANK (drill leaves to the tee-nut pitch).
+2. **M8 eye bolt ×2** — McMaster **4843T13** ($7.80 ea) — front-corner chain anchors, into M8 ply tee-nuts (the same SKU as the wall anchors).
+3. **M8 eye bolt ×2** — McMaster **4843T13** ($7.80 ea) — chain wall anchors into the backing plates (tapped M8).
 4. **304 SS chain** — McMaster **3392T51** ($23.79/3 ft) — ~1 m used.
 5. **304 SS quick-links ×4** — McMaster **8947T25** ($2.90 ea).
 6. **Transport latch ×1** — reuse the hinged-panel **cam latch 1619A74** (standard-part reuse — retires the est zinc toggle).
 
-*Resolved:* the hinge-leaf screw is `shelf-hinge-screws` (McMaster **90272A540**, ¼″-20 **SS**, 8 off) — SS per the splash-zone exception.
+*Resolved:* the hinge-leaf screw is `bolt-m6x16-ss` on both leaves (8 off).
 
 **Review opens — RESOLVED (2026-10-14):**
 - **Lip material** → **HDPE on all 4 edges** (closed tray; inert in the splash zone — plywood would violate the dry/backing-only rule). Offcut of the light-trap HDPE stock, no new SKU.
@@ -98,5 +97,5 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 - **Transport latch** → **cam latch 1619A74** (standard-part reuse of the hinged-panel latch; the toggle is retired).
 
 ## Not in scope
-The wall backing plates + M8 weld-nut group + the pinhole-wall crest welding are the existing wall interface
+The wall backing plates + tapped M8 group + the pinhole-wall crest welding are the existing wall interface
 (unchanged). The tap/plumbing to the left of the shelf is a separate subsystem.

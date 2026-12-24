@@ -36,6 +36,12 @@ film_plane_max_tilt:
     - '[Ff]ilm plane max tilt\s*\|\s*±(\d+(?:\.\d+)?)°'
     - 'tilt angle[s]?\s*up to\s*±(\d+(?:\.\d+)?)°'
 
+# INJECTION-ONLY — TR rail-brake pad load at the knob's stop (disc-spring stack, Sheet F3 View C4).
+fp_tr_brake_force:
+  constant: FP_TR_BRAKE_FORCE
+  unit: N
+  owner: film-plane-mechanism-report.md
+
 film_plane_max_swing:
   constant: MAX_SWING_DEG
   unit: deg
@@ -44,6 +50,16 @@ film_plane_max_swing:
     - '±\d+(?:\.\d+)?°\s*tilt,\s*±(\d+(?:\.\d+)?)°\s*swing'
     - '[Ff]ilm plane max swing\s*\|\s*±(\d+(?:\.\d+)?)°'
     - 'swing angle[s]?\s*up to\s*±(\d+(?:\.\d+)?)°'
+
+# Combined tilt + swing limit (U-joint bend ≤ 45°) — INJECTION-ONLY.
+film_plane_max_swing_at_full_tilt:
+  constant: MAX_SWING_AT_FULL_TILT
+  unit: deg
+  owner: film-plane-mechanism-report.md
+film_plane_max_tilt_at_full_swing:
+  constant: MAX_TILT_AT_FULL_SWING
+  unit: deg
+  owner: film-plane-mechanism-report.md
 
 # Prints between resupply — drifted 10 vs 13. Aliases match the OPERATIONAL claim only, not the
 # water-report's "8-10 ... on fresh Blue alone" baseline nor "per charge" (battery).
@@ -166,8 +182,9 @@ focal_length_mm:
   aliases:
     - '\| [Ff]ocal length \| ~?(\d[\d,]{3,})\s*mm'
 
+# The ACTIVE IMAGE (the muslin, inside the frame) — FP_IMAGE_W/H. The frame is film_frame_*; the rail span stays FP_W.
 film_plane_width_mm:
-  constant: FP_W
+  constant: FP_IMAGE_W
   unit: mm
   owner: film-plane-mechanism-report.md
   display: comma
@@ -179,7 +196,7 @@ film_plane_width_mm:
 # value-equality alias-scan would false-positive. Used to FILL the '× 2388' placeholder in the
 # film-zone dimension (the injector doesn't need an alias).
 film_plane_height_mm:
-  constant: FP_H
+  constant: FP_IMAGE_H
   unit: mm
   owner: film-plane-mechanism-report.md
   display: comma
@@ -187,25 +204,37 @@ film_plane_height_mm:
 # Imperial renderings of the film-plane dimensions — INJECTION-ONLY, computed from FP_W/FP_H at inject
 # time (ftin = 14'5" for tables; feet = 14 for rounded reader prose). Never hand-write imperial.
 film_plane_width_ftin:
-  constant: FP_W
+  constant: FP_IMAGE_W
   unit: ftin
   owner: film-plane-mechanism-report.md
   display: ftin
 film_plane_height_ftin:
-  constant: FP_H
+  constant: FP_IMAGE_H
   unit: ftin
   owner: film-plane-mechanism-report.md
   display: ftin
 film_plane_width_feet:
-  constant: FP_W
+  constant: FP_IMAGE_W
   unit: ft
   owner: film-plane-mechanism-report.md
   display: feet
 film_plane_height_feet:
-  constant: FP_H
+  constant: FP_IMAGE_H
   unit: ft
   owner: film-plane-mechanism-report.md
   display: feet
+
+# Film-plane FRAME (2x2 6061 angle + ACM backing) outer size — INJECTION-ONLY.
+film_frame_width_mm:
+  constant: FP_FRAME_W
+  unit: mm
+  owner: film-plane-mechanism-report.md
+  display: comma
+film_frame_height_mm:
+  constant: FP_FRAME_H
+  unit: mm
+  owner: film-plane-mechanism-report.md
+  display: comma
 
 # Muslin cut size — INJECTION-ONLY. The muslin is cut to fit the WASHABLE tray area (narrower AND
 # shorter than the film-plane frame), so it differs from film_plane_width/height. No aliases (the
@@ -275,12 +304,258 @@ spray_beam_span_mm:
   owner: processing-tray-and-spray-bar.md
   display: comma
 
-# Spray-bar nozzle count — side-tapped 90° down-jets at 100mm pitch over the full beam width
+spray_beam_tube_mm:
+  constant: SPRAY_BEAM_TUBE_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
+# Spray-bar nozzle count — side-tapped 90° down-jets at SPRAY_BAR_NOZZLE_PITCH over the full beam width
 # (= SPRAY_BAR_N_NOZZLES). INJECTION-ONLY (no aliases): a bare 2-digit count would false-positive
 # against unrelated numbers; filled only where a placeholder marks the nozzle count.
 spray_bar_nozzle_count:
   constant: SPRAY_BAR_N_NOZZLES
   unit: nozzles
+  owner: processing-tray-and-spray-bar.md
+
+# Spray manifold extent + jet/tie stations (processing-tray §3.3, Sheets 4/9). INJECTION-ONLY — small
+# numbers that recur in unrelated contexts, so filled only where a placeholder marks them.
+spray_manifold_end_in_mm:
+  constant: SPRAY_MANIFOLD_END_IN_TUBE
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_end_clr_mm:
+  constant: SPRAY_MANIFOLD_END_CLR
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_cut_mm:
+  constant: SPRAY_MANIFOLD_CUT_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
+spray_manifold_apex_l_mm:
+  constant: SPRAY_MANIFOLD_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
+spray_nozzle_end_inset_mm:
+  constant: SPRAY_NOZZLE_END_INSET
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_bar_nozzle_pitch_mm:
+  constant: SPRAY_BAR_NOZZLE_PITCH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_x_l_mm:
+  constant: SPRAY_NOZZLE_X_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_x_r_mm:
+  constant: SPRAY_NOZZLE_X_R
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
+spray_nozzle_edge_l_mm:
+  constant: SPRAY_NOZZLE_EDGE_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_edge_r_mm:
+  constant: SPRAY_NOZZLE_EDGE_R
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_ties:
+  constant: SPRAY_MANIFOLD_TIES
+  unit: ties
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_tie_pitch_mm:
+  constant: SPRAY_MANIFOLD_TIE_PITCH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+# Spray manifold true size (DripDepot 3552), clamp/wing footprint, camber, saddle blank (processing-tray §3, Sheets 9/12/13).
+# INJECTION-ONLY — small numbers, filled only where a placeholder marks them.
+spray_manifold_tie_loop_mm:
+  constant: SPRAY_MANIFOLD_TIE_LOOP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_od_mm:
+  constant: SPRAY_BAR_POLY_OD
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_id_mm:
+  constant: SPRAY_BAR_POLY_ID
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_wall_mm:
+  constant: SPRAY_BAR_POLY_WALL
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_bore_mm2:
+  constant: SPRAY_BAR_POLY_BORE_MM2
+  unit: mm2
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_water_l:
+  constant: SPRAY_MANIFOLD_WATER_L
+  unit: L
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_camber_mm:
+  constant: SPRAY_BEAM_CAMBER
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_camber_tol_mm:
+  constant: SPRAY_BEAM_CAMBER_TOL
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_bench_rise_mm:
+  constant: SPRAY_BEAM_BENCH_RISE
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_sag_beam_mm:
+  constant: SPRAY_BEAM_SAG_BEAM
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_sag_dry_mm:
+  constant: SPRAY_BEAM_SAG_DRY
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_sag_wet_mm:
+  constant: SPRAY_BEAM_SAG_WET
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_i_mm4:
+  constant: SPRAY_BEAM_I
+  unit: mm4
+  owner: processing-tray-and-spray-bar.md
+
+tray_blank_w_mm:
+  constant: PROC_TRAY_BLANK_W
+  unit: mm
+  display: comma
+  owner: processing-tray-and-spray-bar.md
+
+tray_panel_w_end_mm:
+  constant: PROC_TRAY_PANEL_W_END
+  unit: mm
+  display: comma
+  owner: processing-tray-and-spray-bar.md
+
+tray_seam_lap_mm:
+  constant: PROC_TRAY_SEAM_LAP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_offset_mm:
+  constant: PROC_TRAY_GUTTER_OFFSET
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_fall_ratio:
+  constant: PROC_TRAY_GUTTER_FALL
+  unit: ratio
+  owner: processing-tray-and-spray-bar.md
+
+tray_well_depth_mm:
+  constant: PROC_TRAY_WELL_DEPTH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_z_end_mm:
+  constant: PROC_TRAY_GUTTER_Z_END
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_z_center_mm:
+  constant: PROC_TRAY_GUTTER_Z_CENTER
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+# Empty pan mass — derived from the 3 flat blanks × sheet gauge × 304 density (PROC_TRAY_PAN_KG); the weight
+# analysis reads the same constant. INJECTION-ONLY.
+tray_pan_kg:
+  constant: PROC_TRAY_PAN_KG
+  unit: kg
+  owner: processing-tray-and-spray-bar.md
+
+tray_pan_area_m2:
+  constant: PROC_TRAY_PAN_AREA_M2
+  unit: m2
+  owner: processing-tray-and-spray-bar.md
+
+tray_flood_l:
+  constant: TRAY_FLOOD_L
+  unit: L
+  owner: processing-tray-and-spray-bar.md
+
+tray_operating_kg:
+  constant: PROC_TRAY_OPERATING_KG
+  unit: kg
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_clr_mm:
+  constant: SPRAY_BAR_BEAM_BOT_RISE
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_bottom_clr_mm:
+  constant: SPRAY_CARRIAGE_BOTTOM_CLR
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_jet_tip_rise_mm:
+  constant: SPRAY_JET_TIP_RISE
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_foot_w_mm:
+  constant: SPRAY_CARRIAGE_FOOT_W
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_overhang_mm:
+  constant: SPRAY_CARRIAGE_OVERHANG
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_x_in_mm:
+  constant: SPRAY_CARRIAGE_X_IN
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_x_c_mm:
+  constant: SPRAY_CARRIAGE_X_C
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_saddle_blank_mm:
+  constant: SPRAY_CARRIAGE_STRAP_DEV
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_arm_tube_l_mm:
+  constant: SPRAY_ARM_TUBE_L
+  unit: mm
   owner: processing-tray-and-spray-bar.md
 
 # Blue supply fill level per tote (= BLUE_FILL_PER_TOTE_L). INJECTION-ONLY — a bare "900" is
@@ -374,7 +649,7 @@ image_area_m2:
     - '~?(\d+)\s*sq ft active'
     - '(\d+)\s*sq ft image plane'
 
-# Transport swung-panel clearance to the closed door plane — COMPUTED from the swing geometry
+# Transport swung-panel clearance to the closed cargo doors' inner face — COMPUTED from the swing geometry
 # (was hardcoded +59 in labels + ~8 docs). Anchored to the "+NNmm" clearance phrasings so a
 # coincidental 59 elsewhere isn't policed.
 swung_door_clearance_mm:
@@ -388,6 +663,12 @@ swung_door_clearance_mm:
     - '\(door clears? \+(\d+)\s?mm\)'
     - '(?:swung frame|door plane) by \+(\d+)\s?mm'
     - 'closed door is \+(\d+)\s?mm'
+
+# Swung drum bay → the nearest fixed part (the door frame's header plate) — COMPUTED.
+swung_header_clearance_mm:
+  constant: SWUNG_HEADER_CLEARANCE_MM
+  unit: mm
+  owner: hinged-panel-report.md
 
 # Evaporative cooler (Circuit E) power — 85W AC datasheet draw; 97W = 85 ÷ 0.88 on the 12V bus.
 # Anchored to the cooler-power phrasings so a coincidental 85/97 elsewhere isn't policed.
@@ -550,6 +831,53 @@ corridor_width_mm:
   aliases:
     - '(\d+)\s?mm\s+(?:plumbing\s+)?corridor'
 
+filter_wrench_gap_mm:
+  constant: FILTER_WRENCH_GAP
+  unit: mm
+  owner: plumbing-report.md
+
+filter_standoff_mm:
+  constant: FILTER_STANDOFF_T
+  unit: mm
+  owner: plumbing-report.md
+
+filter_screw_l_mm:
+  constant: FILTER_SCREW_L
+  unit: mm
+  owner: plumbing-report.md
+
+corridor_panel_w_mm:
+  constant: CPANEL_W
+  unit: mm
+  owner: plumbing-report.md
+  aliases:
+    - 'rear panel \((\d+)\s?(?:×|x)\s?\d,?\d{3}\s?mm'
+    - 'pump[- ]mount shirt \((\d+)\s?(?:×|x)\s?\d,?\d{3}\s?mm'
+
+corridor_panel_h_mm:
+  constant: CPANEL_H
+  unit: mm
+  display: comma
+  owner: plumbing-report.md
+  aliases:
+    - 'rear panel \(\d+\s?(?:×|x)\s?(\d,?\d{3})\s?mm'
+
+corridor_shirt_h_mm:
+  constant: CPANEL_SHIRT_H
+  unit: mm
+  display: comma
+  owner: plumbing-report.md
+  aliases:
+    - 'pump[- ]mount shirt \(\d+\s?(?:×|x)\s?(\d,?\d{3})\s?mm'
+
+corridor_panel_x_mm:
+  constant: CPANEL_X
+  unit: mm
+  display: comma
+  owner: plumbing-report.md
+  aliases:
+    - 'rear panel[^.]{0,40}front face (?:at )?X\s?=?\s?(\d,?\d{3})'
+
 container_rib_spacing_mm:
   constant: CONTAINER_RIB_SPACING
   unit: mm
@@ -577,6 +905,14 @@ walkway_near_wide_x_r_mm:
   unit: mm
   owner: walkway-report.md
   display: comma
+walkway_near_wide_ear_mm:
+  constant: WALKWAY_NEAR_WIDE_EAR
+  unit: mm
+  owner: walkway-report.md
+walkway_left_tab_ear_mm:
+  constant: WALKWAY_LEFT_TAB_EAR
+  unit: mm
+  owner: walkway-report.md
 walkway_near_wide_w_mm:
   constant: WALKWAY_NEAR_WIDE_W
   unit: mm
@@ -594,12 +930,48 @@ magnet_spacing_mm:
   aliases:
     - 'magnets?\s+(?:every|at)\s+(\d+)\s?mm'
 
+magnet_strip_mm:
+  constant: MAG_TAPE_W
+  unit: mm
+  owner: film-clamp-mechanism-report.md
+
+magnet_n_long:
+  constant: MAG_N_LONG
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
+magnet_n_short:
+  constant: MAG_N_SHORT
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
+magnet_tape_len_m:
+  constant: MAG_TAPE_LEN
+  unit: m
+  display: m
+  owner: film-clamp-mechanism-report.md
+
+muslin_frame_inset_mm:
+  constant: MUSLIN_FRAME_INSET
+  unit: mm
+  owner: film-clamp-mechanism-report.md
+
 magnet_count:
   constant: MAG_N_TOTAL
   unit: count
   owner: film-clamp-mechanism-report.md
   aliases:
     - '(\d+)\s+(?:rubber-coated\s+)?(?:pot\s+)?magnets'
+
+magnet_count_long:
+  constant: MAG_N_LONG
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
+magnet_count_side:
+  constant: MAG_N_SHORT
+  unit: count
+  owner: film-clamp-mechanism-report.md
 
 # Sensitizer volume + Alternative Process chromium classification (alternative-process.md)
 sensitizer_l_per_print:
@@ -735,3 +1107,114 @@ lt_run_gap_mm:
   constant: LT_RUN_GAP
   unit: mm
   owner: hinged-panel-report.md
+
+# Light-trap drum height + operator headroom — derived from DRUM_H_LT, LT_DRUM_Z_BOT and the cap
+# thicknesses. The overall height (bottom-cap underside → top-cap top) is NOT the standing clear
+# height (cap inner face → cap inner face); the headroom alias polices the operator margin.
+# Axle-beam notch seal gap — derived from the beam width, R400 and the 3/4in EPDM at its target compression.
+lt_beam_notch_gap:
+  constant: LT_BEAM_NOTCH_GAP
+  unit: mm
+  owner: hinged-panel-report.md
+
+lt_drum_height_mm:
+  constant: LT_DRUM_HEIGHT
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+lt_drum_clear_height_mm:
+  constant: LT_DRUM_CLEAR_H
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+lt_operator_height_mm:
+  constant: LT_OPERATOR_H
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+lt_operator_headroom_mm:
+  constant: LT_OPERATOR_HEADROOM
+  unit: mm
+  owner: hinged-panel-report.md
+  aliases:
+    - 'operator by (\d+)\s*mm'
+
+# Hinged-panel envelope + frame (hingepanel Sheets 1/8) — INJECTION-ONLY (no aliases): 217 / 282 / 2300
+# also appear in unrelated contexts, so they are filled only where a placeholder marks the meaning.
+hp_panel_top_mm:
+  constant: PANEL_Z_TOP
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+hp_floor_gap_center_mm:
+  constant: PANEL_FLOOR_GAP
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+hp_floor_gap_corner_mm:
+  constant: PANEL_FLOOR_GAP_SIDE
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+hp_pull_handle_yd_mm:
+  constant: HP_PULL_HANDLE_YD
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+floor_relief_d_mm:
+  constant: FLOOR_RELIEF_D
+  unit: mm
+  owner: ibc-stacking-report.md
+  aliases:
+    - 'Ø(\d+) × \d+mm relief hole'
+
+floor_relief_depth_mm:
+  constant: FLOOR_RELIEF_DEPTH
+  unit: mm
+  owner: ibc-stacking-report.md
+  aliases:
+    - 'Ø\d+ × (\d+)mm relief hole'
+
+white_light_w:
+  constant: WHITE_LIGHT_W
+  unit: W
+  owner: electrical-report.md
+
+white_light_lm:
+  constant: WHITE_LIGHT_LM
+  unit: lm
+  owner: electrical-report.md
+  display: comma
+
+white_light_lux:
+  constant: WHITE_LIGHT_LUX
+  unit: lux
+  owner: electrical-report.md
+
+white_led_run_m:
+  constant: WHITE_LED_RUN_M
+  unit: m
+  owner: electrical-report.md
+
+white_light_a:
+  constant: WHITE_LIGHT_A
+  unit: A
+  owner: electrical-report.md
+
+lt_drum_z_bot_mm:
+  constant: LT_DRUM_Z_BOT
+  unit: mm
+  owner: hinged-panel-report.md
+
+lt_drum_cap_top_mm:
+  constant: DRUM_H_LT
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma

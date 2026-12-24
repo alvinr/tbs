@@ -27,8 +27,8 @@ stays shallow, and the wider angle that comes with it is what keeps the exposure
 | Pinhole | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | Rayleigh optimum d = 1.9√(fλ) = <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm; within 2% (§5) |
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | f / d (§6) |
 | Maximum image plane | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm | The whole interior long wall |
-| Active image | <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft) | The film plane ([Film Plane Report](film-plane-mechanism-report.md)) |
-| Field of view (active image) | <!-- BEGIN fact:fov_h_deg -->89<!-- END fact:fov_h_deg -->° H × <!-- BEGIN fact:fov_v_deg -->50<!-- END fact:fov_v_deg -->° V | 2 × arctan(w / 2f) (§10) |
+| Active image | <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> sq ft) | The film plane ([Film Plane Report](film-plane-mechanism-report.md)) |
+| Field of view (active image) | <!-- BEGIN fact:fov_h_deg -->85<!-- END fact:fov_h_deg -->° H × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->° V | 2 × arctan(w / 2f) (§10) |
 | Resolution limit | <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm (two-point) — sharp to the eye from <!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m | Young's measured optimum at φ = fλ/s² = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi --> (§9) |
 | Exposure, cyanotype on muslin | ~30–45 min, full sun | Ware New Cyanotype; no reciprocity correction (§7, §8) |
 | Exposure, silver-gelatin RC paper (comparison) | ~<!-- BEGIN fact:paper_exposure_calc_min -->11.8<!-- END fact:paper_exposure_calc_min --> min calculated, ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min corrected | Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8) |
@@ -185,7 +185,7 @@ t_cyanotype = t_film × (100 / ISO)  =  39 s × 25–50  ≈  16 min – 33 min 
 
 In the field the baseline at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> is **~30–45 minutes** in full sun, the longer end
 reflecting real UV and sky below ideal Sunny-16. With no reciprocity penalty, that lands close to the
-corrected paper exposure despite paper's higher nominal speed — which is what makes a 99 sq ft exposure
+corrected paper exposure despite paper's higher nominal speed — which is what makes a <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> sq ft exposure
 practical in one session.
 
 **Source:** [Ware, M., *Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue),

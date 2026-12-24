@@ -11,6 +11,8 @@ pre-commit linter must stay dependency-free) — it only understands this file's
       <name>: {script: <path>, outputs: [<path>, <path>]}
     models:
       <name>: {script: <path>, outputs: [<path>], uid: <hex>, embed_files: [<path>], source_hash: "sha256:<h>"}
+    part_views:
+      <part>: {builders: [<model.py>::<def>], sheets: [<generator.py>::<def>], pngs: [<path>], report: <path>}
 
 Model entries additionally carry the Sketchfab identity (uid + the docs that embed it)
 and a source_hash — the staleness manifest (sha256 of the model's regenerated, identity-
@@ -20,6 +22,9 @@ only script/outputs.
 Exposes ENTRIES = {name: {"script": str, "outputs": [str], "kind": "generator"|"model",
 and for models: "uid": str, "embed_files": [str], "source_hash": str}}.
 lint.py validates it (deps_valid) and the missing-cascade check consumes it.
+
+Exposes PART_VIEWS = {part: {"builders": [str], "sheets": [str], "pngs": [str], "report": str}} — every
+view of a fabricated part drawn in more than one place (`file::def`); lint.py's part-views gate consumes it.
 """
 import os
 
@@ -69,7 +74,7 @@ def _flow_entry(rest: str) -> dict:
     return out
 
 
-def _load(path: str = YAML_PATH) -> dict:
+def _load(path: str = YAML_PATH, want: tuple = ("generators", "models")) -> dict:
     entries: dict = {}
     section = None
     for raw in open(path, encoding="utf-8"):
@@ -79,15 +84,19 @@ def _load(path: str = YAML_PATH) -> dict:
         if line[0] not in " \t" and line.rstrip().endswith(":"):
             section = line.rstrip()[:-1]
             continue
-        if section in ("generators", "models") and ":" in line:
+        if section in want and ":" in line:
             name, rest = line.strip().split(":", 1)
             e = _flow_entry(rest)
-            e["kind"] = "generator" if section == "generators" else "model"
+            if section == "part_views":
+                e = {k: e.get(k) or ([] if k != "report" else "") for k in ("builders", "sheets", "pngs", "report")}
+            else:
+                e["kind"] = "generator" if section == "generators" else "model"
             entries[name.strip()] = e
     return entries
 
 
 ENTRIES = _load()
+PART_VIEWS = _load(want=("part_views",))
 
 
 def for_script(script_path: str) -> dict:

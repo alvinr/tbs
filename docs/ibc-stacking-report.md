@@ -11,6 +11,8 @@ totes (IBC-1 and IBC-2) sit on top; one Brown recycle tote (IBC-3) and one Waste
 between the near and far columns for internal pipe routing, valves, and the Corridor
 Plumbing Panel.
 
+The body of the report covers what the stacking system is and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+
 **Design goals:**
 
 - Restrain 4× 1,000 L caged totes in a 2×2 direct-stack (2 columns × 2 tiers)
@@ -49,7 +51,7 @@ Plumbing Panel.
 | Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here). Every tote draws by dip tube through its top cap (the top-tier outlets also sit inside the film plane's travel envelope), so all four outlets are capped; IBC-3's and IBC-4's double as maintenance clean-outs ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
 | Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports). IBC-4: one port for the inflow, one plugged. IBC-1, IBC-2, IBC-3: one port for the fill (IBC-3: the DV-01 recycle), one for the dip-tube draw. Every tote breathes through a 2" NPS pressure/vacuum vent in the bottle top beside the cap ([Plumbing Report §3.1](plumbing-report.md)) |
 | Stacking rating | 2-high in transport for contents up to density 1.5; 4-high static ([Schütz datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)) |
-| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
+| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
 | Tare weight | 65 kg per tote, design value. Published: 56 kg (steel pallet) / 59 kg (plastic pallet) for the Schütz MX 1000 ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), 128 lb / 58 kg for ULINE H-3886 |
 | Full weight (at the <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L design ceiling) | ~1,065 kg per tote |
 | Total tare (4 totes) | ~260 kg; water load see [weight-distribution report](weight-distribution-report.md) |
@@ -72,8 +74,8 @@ Plumbing Panel.
 | Column X range | 4,693–5,893mm (flush to the sealed end wall) |
 | Plumbing corridor | Yd=1,046–1,316mm (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm gap between columns) |
 | Single IBC height | 1,160mm |
-| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
-| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
+| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,333<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm totes + 2 layers of ¼in friction pads, §4.4 — no deck between tiers) |
+| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,333<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
 
 ---
 
@@ -81,8 +83,8 @@ Plumbing Panel.
 
 ### 3.1 General Arrangement
 
-The 1,000L caged totes **direct-stack cage-on-cage** — the upper tote's pallet base
-bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
+The 1,000L caged totes **direct-stack cage-on-cage** — the upper tote's pallet runners
+bear on ¼in friction pads laid on the lower tote's cage top (§4.4), leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
 There is no room for (and no need for) a load-bearing platform deck between tiers, so
 the frame is **restraint-only**: it carries no vertical service load, it only keeps the
 totes from moving during transport.
@@ -90,18 +92,18 @@ totes from moving during transport.
 The frame is a **deep 4-leg box** at the IBC front, spanning the plumbing corridor: a
 **front pair** of full-height 2×2×0.120in uprights at the corridor mouth and a **back pair**
 ~450mm behind, tied by butt-jointed top and bottom rings, on four floor-flange feet (the
-front feet reach ~25mm under the tray edge). Transport restraint is provided by:
+front pair shifted toward the sealed end so their plates clear the processing-tray rim). Transport restraint is provided by:
 
 - **front retaining bars** across each column at the IBC front that stop
-  the totes sliding out the open front, their wall ends dropped into Simpson-style joist
-  hangers;
+  the totes sliding out the open front, each end dropped into a screwed L-cleat — on the
+  upright at the corridor end, on a wall hanger bolted through the side wall at the wall end;
 - **Weld-on lashing rings** on the front bars, with ratchet straps over each stack;
-- the totes are otherwise trapped by the container side walls (30mm gap) and sealed end wall.
+- the totes are otherwise trapped by the container side walls (46mm gap) and sealed end wall.
 
 The box carries the **Corridor Plumbing Panel** (pumps) and its **drain-riser backing spine**
 on the back uprights, and gives the right-walkway cantilever arms their bolt-on point on the
 front uprights — so it is the **shared metal structure of the IBC plumbing corridor**, not just a
-tote-restraint frame. The panel brackets, the 12 side-panel pipe-run L-brackets, the ribbon cross-beams,
+tote-restraint frame. The panel brackets, the side-panel pipe-run L-brackets, the ribbon cross-beams,
 and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongside the tote restraint.
 
 ![TBS-001 IBC Stacking — Sheet 1: Cross-Section Elevation](assets/ibc-stacking-sheet1.png)
@@ -114,15 +116,15 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 |-----------|-------|
 | Material | 2×2×0.120in RHS mild steel (A500 Grade B) |
 | Uprights | 4 full-height (deep 4-leg box: front pair at the corridor mouth + back pair ~450mm behind), tied by butt-jointed top + bottom rings |
-| Floor anchorage | 4 × 150 × 150 × 12mm flange-plate feet, each bolting (4 × M12) to a shared steel **floor-anchor sub-plate** that self-taps into the container's cross-members (§3.6; front feet reach ~25mm under the tray) |
-| Front retaining bars | **8 × 50×20×3 RHS** — **two per tote face** (upper + lower), both seated in the 25mm gap to the film rail, wall → upright per column. Two per face so the loaded-transport case passes (§3.4) |
-| Friction matting | **4 × rubber friction mat** under the tote interfaces (2 on the floor + 2 on the lower-tote cage tops) — resists half the tote weight against the forward thrust (§3.4) |
-| Wall joist hangers | **8 × identical 2-bolt Simpson-style U-pocket** (4 mm plate, seat welded to the back-plate — W5) — one per bar (the pair uses identical hangers for fab simplicity), each **through-bolted (2 × M12×70) to an exterior backing plate** (M12×70 spans the 8mm plate + corrugation + 4mm hanger grip), each with a steel **crush sleeve** filling the corrugation hollow; 16 wall penetrations in all |
+| Floor anchorage | 4 × 6 × 4 × ½in (152 × 102 × 12.7mm) flange-plate feet (the upright plus a corridor-side tab), each bolting (2 × M12 in the tab) to a shared steel **floor-anchor sub-plate** that self-taps into the container's cross-members (§3.6); the two front feet are shifted toward the sealed end so the plate clears the processing-tray rim |
+| Front retaining bars | **8 × 2 × 1 × 0.120in RHS** (50.8 × 25.4 × 3mm) — **two per tote face** (upper + lower), wall → upright per column, standing ¼in proud of the front uprights (a ¼in packer behind each corridor-end cleat) so the back face stays 0.95mm off the tote. Two per face so the loaded-transport case passes (§3.4) |
+| Friction pads | **¼in SBR rubber pads** under the tote interfaces (2 on the floor + 2 on the lower-tote cage tops): 3 pads under each long pallet runner, 24 in all — resists half the tote weight against the forward thrust (§3.4) |
+| Wall joist hangers | **8 × identical 2-bolt wall hanger** — a 3/16in inside plate with the bar's 5/16in L-cleat welded to it (W5) — one per bar, each **through-bolted (2 × M12×75) to an exterior backing plate** (M12×75 spans the 8mm plate + corrugation + 4mm hanger grip, two shim washers under the head), each with a steel **crush sleeve** filling the corrugation hollow; 16 wall penetrations in all |
 | Exterior backing plates | 8 × 60 × 205 × 8mm steel (one per hanger), on the **outside** of the container side walls (hex heads outside) — spread the totes' transport thrust into the thin corrugated wall so the bolts can't pull through |
-| Weld-on lashing rings | 8 on the front bars (4 per tier); 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL (2" strap-limited), 2 straps per stack |
+| Weld-on lashing rings | 4 on the top tier's lower front bars (the strap front ends) + 4 on the end wall; 2,000 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL (2" strap-limited), 2 straps per stack |
 | Panel mount | the box carries the Corridor (pump) Plumbing Panel + drain-riser spine on the back uprights, and the right-walkway cantilever arms on the front uprights |
-| Frame weight | ~123 kg (4 uprights + rings + 4 feet + 8 front bars + 8 hangers + 8 exterior plates + rear-panel brackets + 4 mats — see [weight report](weight-distribution-report.md)) |
-| Joints | Welded (fillet weld throughout — sizes scheduled in §3.5); the walkway-arm connection is a bolted end-plate (CJ), not a frame weld |
+| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->144<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 24 friction pads; see the [weight report](weight-distribution-report.md) |
+| Joints | Welded (fillet weld throughout — sizes scheduled in §3.5); the front bars are screwed into their L-cleats (BC) and the walkway-arm connection is a bolted end-plate (CJ), not frame welds |
 
 ![TBS-001 IBC Frame — Sheet 2: Side Elevation](assets/ibc-frame-sheet2.png)
 
@@ -130,9 +132,9 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 
 ### 3.3 Direct-Stack Junction
 
-The upper tote bears directly on the lower tote's galvanized cage top rail
-(no platform, mat or lip) — the totes' normal warehouse cage-on-cage stacking interface,
-rated for a full upper tote.
+The upper tote's pallet runners bear on the lower tote's galvanized cage top rail through
+three ¼in friction pads per runner (§4.4) — no platform or lip. This is the totes' normal
+warehouse cage-on-cage stacking interface, rated for a full upper tote.
 
 ### 3.4 Structural Validation (transport restraint) — FMCSA 49 CFR 393.102
 
@@ -143,29 +145,31 @@ therefore designed for the loaded case, not just the drained one.
 
 **Load basis — [FMCSA 49 CFR 393.102](https://www.law.cornell.edu/cfr/text/49/393.102)** (the US federal cargo-securement performance criteria for commercial road transport). Two criteria, each applied separately: the **breaking-strength** case, **0.8 g forward** (braking), 0.5 g rearward and 0.5 g lateral, must not exceed the restraint's breaking strength; the **working-load-limit** case, 0.435 g forward, 0.5 g rearward and 0.25 g lateral, must not exceed its working load limit. Steel members are checked against **yield** in both cases, which is conservative for a breaking-strength criterion; no further safety factor is applied, so the reported SF is capacity over demand. A blocking (positive-restraint) device must carry **BC ≥ m · g · (c − mat credit)**. Part 393 credits **no friction** for bare surfaces; an unrated friction mat resists **50% of the weight** on it ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)). Tiedowns must have an aggregate working load limit of at least **half the cargo weight** ([49 CFR 393.106(d)](https://www.law.cornell.edu/cfr/text/49/393.106)). Forward (0.8 g) governs: it is the only direction with no wall to trap the totes (the side walls trap laterally, the sealed end wall rearward). The design mass is a full top-tier Blue tote, **965 kg** (65 kg tare + <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L). Computed in [`ibc_frame_load.py`](https://github.com/alvinr/tbs/blob/main/src/generators/ibc_frame_load.py).
 
-The forward thrust is blocked by the **front retaining bars**, seated in the 25mm film-rail slot — which limits each bar to a **20mm depth in the load direction** (weak-axis bending). A single bar per tote face fails this case (bending SF **0.75**). The design therefore uses **two bars per tote face** sharing the thrust, plus friction matting to cut the demand:
+The forward thrust is blocked by the **front retaining bars**, seated in the 20mm gap between the front-upright face and the tote face — which limits each bar to a **¾in (19.05mm) depth in the load direction** (weak-axis bending). A single bar per tote face fails this case (bending SF **<!-- BEGIN ibcload:single_bar_sf -->1.07<!-- END ibcload:single_bar_sf -->**). The design therefore uses **two bars per tote face** sharing the thrust, plus friction matting to cut the demand:
 
+<!-- BEGIN ibcload:transport_table -->
 | Element | Demand (loaded, 0.8 g) | Capacity | SF (bar-alone) | SF (+ friction mat) |
 |---|---|---|---|---|
-| Front retaining bar — bending (2 × 50×20×3, weak-axis) | 495 N·m | 738 N·m | **1.49** | **3.97** |
-| Front retaining bar — WLL case (0.435 g) | 269 N·m | 738 N·m | 2.74 | — |
-| Wall-hanger bolts (2 × M12×70 Gr.8.8 per bar) | 1,893 N | 80,900 N | 43 | — |
-| Wall bearing (60×205×8 plate, 1.6mm wall, 2 holes) | 1,893 N | 15,400 N | 8.1 | — |
-| Bar → upright cleat (1 × M12×65 A2, shear) | 1,893 N | 35,400 N | 19 | — |
-| Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | 4,733 N | 29,650 N | 6.3 | — |
+| Front retaining bar — bending (2 × 2 × 1 × 0.120in (50.8 × 25.4 × 3mm), weak-axis) | 495 N·m | 1,063 N·m | **2.15** | **5.73** |
+| Front retaining bar — WLL case (0.435 g) | 269 N·m | 1,063 N·m | 3.95 | — |
+| Wall-hanger bolts (2 × M12×75 Gr.8.8 per bar) | 1,893 N | 80,900 N | 43 | — |
+| Wall bearing (5/16in × 2½in × 205.8mm plate, 1.6mm wall, 2 holes) | 1,893 N | 15,400 N | 8.1 | — |
+| Bar → upright cleat (front plate W3, 2 × 50.8mm × 4mm fillet) | 1,893 N | 82,700 N | 44 | — |
+| Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | 4,733 N | 17,800 N | 3.8 | — |
+<!-- END ibcload:transport_table -->
 
-The two bars give **defense in depth**: as positive blocking they pass on their own (**SF 1.49**, mat degraded or absent); the friction mat's 50% credit lifts the margin to **SF 3.97**. Everything downstream of the bars is comfortably strong — the wall-hanger bolts, the corrugated-wall bearing (backing-plate-spread), the cleat bolts, and the tiedown straps all clear SF ≥ 6. On the return trip, with the Blue totes **drained**, every element clears SF ≥ 22.
+The two bars give **defense in depth**: as positive blocking they pass on their own (**SF <!-- BEGIN ibcload:bar_sf -->2.15<!-- END ibcload:bar_sf -->**, pads degraded or absent); the friction pads' 50% credit lifts the margin to **SF <!-- BEGIN ibcload:bar_mat_sf -->5.73<!-- END ibcload:bar_mat_sf -->**. Everything downstream of the bars is comfortably strong — the wall-hanger bolts, the corrugated-wall bearing (backing-plate-spread), the cleat welds, and the tiedown straps all clear SF ≥ <!-- BEGIN ibcload:downstream_min_sf -->3<!-- END ibcload:downstream_min_sf -->. On the return trip, with the Blue totes **drained**, every element clears SF ≥ <!-- BEGIN ibcload:drained_min_sf -->31<!-- END ibcload:drained_min_sf -->.
 
-- **Front retaining bars** (two per tote face, 50×20×3 RHS, ~1,046mm span) share each tote's forward thrust into the floor feet + wall hangers.
-- **Wall joist hangers** — **one identical 2-bolt hanger per bar**, each **through-bolted (2 × M12×70) to a 60×205×8mm exterior backing plate** on the outside of each side wall — the plate spreads the bolt load so the thin corrugated wall cannot pull through. That is 16 wall penetrations in all (8 hangers × 2 bolts). M12×70 (partial thread, the single standardized zinc wall length) spans the ~42–54mm sandwich (8mm plate + corrugation + 4mm hanger). The wall is one 1.6mm corrugated sheet, so a 1in OD × 0.188in wall steel **crush sleeve** on each bolt fills the corrugation hollow behind the backing plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (see [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design) for the shared detail and check). **Both ends of the bar use the same L-cleat** — the corridor-end **BC-C** and the wall-end **BC-W** each drop the bar into an L-angle and run a single horizontal M12×65 through the L's vertical leg + the bar's 50mm web, with a small nut-side **backing plate** spreading the load into the bar's far web.
-- **Friction matting** under each tote interface is the primary friction lever — it resists half the tote weight, lifting the bar margin about 2.7× and directly answering the "totes must not shift" requirement.
-- **Weld-on lashing rings + 2 straps/stack** (3,333 lb / ~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg per strap) provide vertical tie-down against the forward-tipping mode of the tall loaded stack (CG Z≈1,345mm) and supplement lateral restraint; the totes are otherwise wall-trapped.
-- **Floor feet** (150×101×12, 2 × M12 each) bolt to a shared floor-anchor sub-plate (§3.6) that self-taps into the steel cross-members, anchoring the uprights against uplift and transferring loads into the container structure.
+- **Front retaining bars** (two per tote face, 2 × 1 × 0.120in RHS, ~1,046mm span) share each tote's forward thrust into the floor feet + wall hangers.
+- **Wall joist hangers** — **one identical 2-bolt hanger per bar**, each **through-bolted (2 × M12×75) to a 60 × 205mm × 5/16in exterior backing plate** on the outside of each side wall — the plate spreads the bolt load so the thin corrugated wall cannot pull through. That is 16 wall penetrations in all (8 hangers × 2 bolts). M12×75 (91280A734, partial thread — the one zinc wall-bolt length across the IBC frame, film plane and walkway) spans the ~42mm sandwich (8mm plate + corrugation + 4mm hanger), with two shim washers under the head on the outside so the nut and tail inside sit where a 70mm bolt's would. The wall is one 1.6mm corrugated sheet, so a 1in OD × 0.188in wall steel **crush sleeve** on each bolt fills the corrugation hollow behind the backing plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (see [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design) for the shared detail and check). **Both ends of the bar use the same L-cleat** — the corridor-end **BC-C** and the wall-end **BC-W** each seat the bar on a 5/16in L whose front plate lies on the bar's front face, and 2 × #12-14 × ¾in self-drilling screws fix the front plate to the bar's front wall. The L carries the thrust; the screws only keep the bar in the L, and nothing passes through the bar toward the tote. At the corridor end the front plate runs on across the upright's front face and is welded there top + bottom (W3).
+- **Friction pads** under each tote interface are the primary friction lever — they resist half the tote weight, lifting the bar margin about 2.7× and directly answering the "totes must not shift" requirement.
+- **Weld-on lashing rings + 2 straps/stack** (2,000 lb / ~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg per tie-down, ring-limited) provide vertical tie-down against the forward-tipping mode of the tall loaded stack (CG Z≈1,345mm) and supplement lateral restraint; the totes are otherwise wall-trapped.
+- **Floor feet** (6 × 4 × ½in, 2 × M12 each) bolt to a shared floor-anchor sub-plate (§3.6) that self-taps into the steel cross-members, anchoring the uprights against uplift and transferring loads into the container structure.
 
 **Service + walkway load cases** (the same frame also carries the plumbing panel and the walkway — both **non-governing** vs the transport case):
 
 - **Plumbing panel + pumps** — the panel mass is summed from its parts (ply, pumps, ACC-01, water-filled pipe, valves and clips — [`plumbing_panel_mass.py`](https://github.com/alvinr/tbs/blob/main/src/generators/plumbing_panel_mass.py), ~50 kg). Taken entirely on the 6 rear-panel brackets it is under 100 N per bracket, static — trivial (SF ≫ 10).
-- **Right-walkway cantilever** — each of the 2 arms carries ~22 kg dead + a 1 kN person point load at the deck (325 mm out from the upright) = a **395 N·m moment into the front upright**: the 50.8 RHS upright bends at **SF 6.9**, and the arm→upright connection — a **bolted end-plate**, **bearing-type** (a plate welded to the arm end, then 2× M12 **both above the arm** through the upright into a **rear backing plate**, CJ): the top bolt group takes the tension while the plate bears compression at the bottom against the upright. At the ~65 mm lever the two bolts share **~3.0 kN each** (**SF ≈ 20** on the M12), and the backing plate spreads the reaction so the hollow RHS wall can't dish. **Both bolts sit above the arm** — this clears the 3-way corner congestion at the front upright: the corridor's bottom frame X-rail (Z12–63) runs behind the plate's lower edge (ghost-marked on Sheet 5) with **no bolt near it**, and neither bolt fouls the welded arm. A walkway support carries **down-load only** (deck + people; the grate lifts out without loading the arm up), so the asymmetric bearing-type joint is appropriate. The arm itself is a **solid 2×1 flat bar** : each arm half-laps over *both* walkway long beams, and a notched hollow tube opens into a weak channel — a notched partial section has to be solid to keep its strength. The half-lap is **rebalanced to the moment**: a deep arm notch at the tip (M ≈ 30 N·m, arm keeps 5.4 mm), and at the post end (M ≈ 267 N·m) the **outer beam** takes the deep notch so the arm keeps 16 mm (**SF ≈ 2.0** on the solid bar). The outer beam's thin 9.4 mm notch sits at an arm support, but a thin channel can't carry that support's hogging — so the half-lap is a **bearing seat** (the beam's upper 9.4 mm rests on the arm's lower 16 at ~0.2 MPa), i.e. a pinned support. The beam therefore spans **simply-supported on its full 25.4 mm section** — **SF ≈ 7** and **~2 mm** deflection under a person (`ibc_frame_load.outer_beam_frame_check`; the light grate load and person-share are estimates to firm with the full walkway-frame model). Each half-lap is **positively secured** by one **#14 self-drilling TEK screw** (4 total) driven from the underside through a Ø7 **clearance** hole in the solid arm, threading into the hollow beam's **solid bottom wall** (which faces down onto the arm) — an anti-lift/anti-slide locator whose head clears the traveling spray beam. The arm's fabrication (including the hold-down section) is drawn on Sheet 5.
+- **Right-walkway cantilever** — each of the 2 arms carries ~22 kg dead + a 1 kN person point load at the deck edge (<!-- BEGIN ibcload:arm_reach_mm -->344<!-- END ibcload:arm_reach_mm --> mm out from the upright) = a **<!-- BEGIN ibcload:arm_moment_nm -->418<!-- END ibcload:arm_moment_nm --> N·m moment into the front upright**: the 50.8 RHS upright bends at **SF <!-- BEGIN ibcload:upright_sf -->6.6<!-- END ibcload:upright_sf -->**, and the arm→upright connection — a **bolted end-plate**, **bearing-type** (a plate welded to the arm end, then 2× M12 **both above the arm** through the upright into a **rear backing plate**, CJ): the top bolt group takes the tension while the plate bears compression at the bottom against the upright. Over the ~<!-- BEGIN ibcload:endplate_lever_mm -->100<!-- END ibcload:endplate_lever_mm --> mm lever (bolt-group centroid to the arm underside) the two bolts share **~<!-- BEGIN ibcload:endplate_bolt_kn -->2.1<!-- END ibcload:endplate_bolt_kn --> kN each** (**SF ≈ <!-- BEGIN ibcload:endplate_sf -->29<!-- END ibcload:endplate_sf -->** on the M12), and the backing plate spreads the reaction so the hollow RHS wall can't dish. **Both bolts sit above the arm** — this clears the 3-way corner congestion at the front upright: the corridor's bottom frame X-rail runs behind the plate's lower edge (ghost-marked on Sheet 5) with **no bolt near it**, and neither bolt fouls the welded arm. A walkway support carries **down-load only** (deck + people; the grate lifts out without loading the arm up), so the asymmetric bearing-type joint is appropriate. The arm itself is a **solid 2×1 flat bar** : each arm half-laps over *both* walkway long beams, and a notched hollow tube opens into a weak channel — a notched partial section has to be solid to keep its strength. The half-lap is **rebalanced to the moment**: a deep arm notch at the tip (M ≈ <!-- BEGIN ibcload:notch_tip_nm -->31<!-- END ibcload:notch_tip_nm --> N·m, arm keeps 5.4 mm), and at the post end (M ≈ <!-- BEGIN ibcload:notch_post_nm -->267<!-- END ibcload:notch_post_nm --> N·m) the **outer beam** takes the deep notch so the arm keeps 16 mm (**SF ≈ <!-- BEGIN ibcload:notch_post_sf -->2.1<!-- END ibcload:notch_post_sf -->** on the solid bar). The outer beam's thin 9.4 mm notch sits at an arm support, but a thin channel can't carry that support's hogging — so the half-lap is a **bearing seat** (the beam's upper 9.4 mm rests on the arm's lower 16 at ~0.2 MPa), i.e. a pinned support. The beam therefore spans **simply-supported on its full 25.4 mm section** — **SF ≈ <!-- BEGIN ibcload:beam_sf -->7.3<!-- END ibcload:beam_sf -->** and **~<!-- BEGIN ibcload:beam_defl_mm -->1.8<!-- END ibcload:beam_defl_mm --> mm** deflection under a person (`ibc_frame_load.outer_beam_frame_check`; the light grate load and person-share are estimates to firm with the full walkway-frame model). Each half-lap is **positively secured** by one **M5×25 18-8 stainless flat-head screw** (4 total) driven **down from the top** through a Ø5.5 hole + 90° countersink in the long beam's top wall (head flush, so the grating lies flat) into an M5 tap in the solid arm — an anti-lift/anti-slide locator that installs in place, with nothing below the arm to foul the traveling spray beam. The arm's fabrication (including the hold-down section) is drawn on Sheet 5.
 
 The load path, the 49 CFR 393.102 method, and the full demand/capacity/SF matrix (driven from `ibc_frame_load.py`) are drawn on the load-case sheet:
 
@@ -181,61 +185,57 @@ are the standard values for the grade.
 
 | ID | Joint | Fastener | Grade | Qty | Torque | Washers | Locking |
 |----|-------|----------|-------|-----|--------|---------|---------|
-| FA1 | Floor-anchor sub-plate → cross-members (self-tap) — a shared steel plate (§3.6) spanning the members the 4 feet cross; self-drillers fix it down through the plate + ply into each member flange, driven from above | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~12; 2–3 per member spanned) | driven to seat — no torque (self-drilling) | bonded washer | thread-forming, self-locking |
-| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×101×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
-| BC-C | Front-bar corridor end → upright **L-cleat** — the bar drops into the L, **1 HORIZONTAL** bolt through the vertical leg + the bar's tall 50 mm web (the L-corner carries the load; the bolt secures the unsupported direction) | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize (stainless galls → torqued lower than 8.8; no impact driver) | flat | nyloc nut |
-| WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer |
-| RP1 | Rear panel → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand into the rear panel | #10 × 3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
-| RP3 | Pump-mount shirt → 2-ply spacer block → rear panel — driven from the corridor side at each block | #10 × 2-1/2in exterior wood screw (18 + 36mm, ~9mm into the rear panel) | coated exterior | 2 per block × 6 = 12 | driven to seat | — | — |
-| SP1 | Side-panel pipe-run boards → L-brackets | ¼-20 CSK machine screw into captive pronged tee-nut (rear-panel method) | zinc | 12 brackets | snug | — | pronged tee-nut (self-locking in ply) |
-| CJ | Walkway cantilever arm → front upright (arm end-plate → **rear backing plate**, bolted through the upright; **bearing-type — both bolts above the arm**, clear of the corridor bottom rail + the welded arm; internal crush sleeve per bolt) | M12×100 hex through-bolt | Gr.8.8 zinc | 2 arms × 2 bolts = 4 | **~90 N·m** (85–95 band) | flat both ends | nyloc nut |
-| BC-W | Front-bar wall end → wall-hanger **L-cleat** — the SAME joint as the post end: the bar drops into the L, **1 HORIZONTAL** M12×65 through the vertical leg + the bar's 50mm web (nut on a far-web backing plate). The L is welded to the inside wall plate; the inside + outside plates clamp the container wall via WH | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize | flat | nyloc nut |
+| FA1 | Floor-anchor sub-plate → cross-members (self-tap) — a shared steel plate (§3.6) spanning the members the 4 feet cross; self-drillers fix it down through the plate + ply into each member flange, driven from above | #14×3½″ hex-washer-head self-driller | 410 stainless | container-dependent (~12; 2–3 per member spanned) | driven to seat — no torque (self-drilling) | bonded washer | thread-forming, self-locking |
+| FA2 | Foot-plate → sub-plate (tapped boss) — each 6 × 4 × ½in welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access); the bolt tip runs on past the plate into a Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole drilled in the floor ply under each tapped hole, so it never bottoms on the ply | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
+| BC-C | Front-bar corridor end → upright **L-cleat** — the bar sits on the L's leg; the cleat's front plate laps the bar's front face and runs on across the upright over a ¼in packer (plate + packer welded there, W3). The L carries the load; the screws keep the bar in the L | #12-14 × ¾in hex-washer-head self-drilling screw, #3 point (ibcf-bc-screws), through a Ø5.95 clearance hole in the front plate into the bar's 0.120in front wall | 410 stainless | 2 per cleat × 8 = 16 | driven to seat — no torque (self-drilling) | — (washer head) | thread-forming |
+| WH | Wall hanger → side wall → exterior backing plate | M12×75 through-bolt (91280A734) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat + 2 shims (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer; exterior hole + head bedded in polyurethane sealant |
+| EW | End-wall D-ring inside plate → end wall → exterior backing plate (all 4 rings) | M12×100 partially threaded through-bolt (91280A739), crush sleeve on each | Gr.8.8 zinc | 2 per plate × 4 = 8 | ~90 N·m | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock; exterior hole + head bedded in polyurethane sealant |
+| RP1 | Rear panel → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand into the rear panel | #14 × 3/4in rounded-head sheet-metal screw ([90190A313](https://www.mcmaster.com/90190A313/)) through a Ø6.8 hole in the upstand | zinc | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
+| RP3 | Pump-mount shirt → 2-ply spacer block (from the corridor) and rear panel → block (from the sealed-end side, on the bench) | #8 × 1-1/4in flat-head wood screw ([90031A201](https://www.mcmaster.com/90031A201/)), 13.75mm into one ply of the glued block | zinc | 2 per face × 2 faces × 6 = 24 | driven to seat | — | — |
+| SP1 | Side-panel pipe-run boards → L-brackets | M6 × 20 ISO 10642 flat-head ([92125A240](https://www.mcmaster.com/92125A240/), 90° countersunk in the leg) into a captive M6 pronged tee-nut | 18-8 | 16 brackets | snug | — | pronged tee-nut (self-locking in ply) |
+| CJ | Walkway cantilever arm → front upright (arm end-plate → **rear backing plate**, bolted through the upright; **bearing-type — both bolts above the arm**, clear of the corridor bottom rail + the welded arm; internal crush sleeve per bolt) | M12×90 hex through-bolt (91280A737) | Gr.8.8 zinc | 2 arms × 2 bolts = 4 | **~90 N·m** (85–95 band) | flat both ends | plain nut + split-lock |
+| HL | Walkway long beam → cantilever arm at each half-lap (holds the beam down on its seat) — driven DOWN through the beam's top wall into a tapped hole in the solid arm | M5×25 ISO 10642 flat head, 18-8 (walkway-arm-holddown) | A2 | 1 per half-lap × 4 = 4 | snug (~4 N·m) | — (countersunk flush so the grating lies flat) | — |
+| BC-W | Front-bar wall end → wall-hanger **L-cleat** — the SAME joint as the post end: the bar sits on the L's leg and the front plate is screwed to the bar's front wall. The L is welded to the inside wall plate (W5); the inside + outside plates clamp the container wall via WH | #12-14 × ¾in hex-washer-head self-drilling screw, #3 point (ibcf-bc-screws) | 410 stainless | 2 per cleat × 8 = 16 | driven to seat — no torque (self-drilling) | — (washer head) | thread-forming |
 | RP2 | Rear-panel L-bracket → back upright (the leg, toward the sealed end) | shop weld **W7** (no fastener) | — | 6 brackets | — | — | — |
-| SP2 | Side-panel pipe-run L-bracket → side post (screw leg) | #14 self-drilling TEK screw, #4/5 point, HWH | 410 SS | 2 per bracket × 12 = 24 | driven to seat — no torque spec (self-drilling; light pipe load) | bonded washer | thread-forming, self-locking |
+| SP2 | Side-panel pipe-run L-bracket → side post (screw leg) | 1/4in-20 × 3/4in 82° flat-head thread-cutting screw (Type F; [McMaster 92485A705](https://www.mcmaster.com/92485A705/)), into a #1 (0.228in) hole through leg + post wall, leg opened to F (0.257in) and countersunk flush so the side board butts it | 410 stainless | 2 per bracket × 16 = 32 | driven to seat — no torque spec (light pipe load) | — (flush CSK head) | thread-cutting, self-locking |
 
-**Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel→bracket · 2 bracket→post, welded W7 · 3 shirt→block→panel) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W7** marks (below).
+**Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **EW** end-wall D-ring plate · **HL** half-lap hold-down · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel→bracket · 2 bracket→post, welded W7 · 3 shirt→block→panel) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W7** marks (below).
 
-Straps: 2 × 2″ ratchet strap per stack, ratcheted to the 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL — no torque.
+Straps: 2 × 2″ ratchet strap per stack, ratcheted snug; the tie-down assembly WLL is 2,000 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg, ring-limited) — no torque.
 
-Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20](https://crafter.fastenal.com/static-assets/pdfs/technical-resources/Torque-Tension-Relationship-for-Metric-Fasteners-Property-Class-4.6-8.8-10.9-12.9.pdf)) to 93 N·m ([Bossard preload/torque, µ = 0.14](https://assets.eu.ctfassets.net/0vp0u5uh75zd/3S40LEUM235Qk3rJk2phR1/c715f9f45232756c12b59aa681c7fede/060_074_Preload_tightening_torques_Fastening_EN_01_2025.pdf)); M12 A2-70 ≈ 51 N·m (µ = 0.10, [Bossard austenitic-stainless table](https://assets.eu.ctfassets.net/0vp0u5uh75zd/3S40LEUM235Qk3rJk2phR1/c715f9f45232756c12b59aa681c7fede/060_074_Preload_tightening_torques_Fastening_EN_01_2025.pdf)); #14 self-drillers are driven to seat, not torqued ([ITW Buildex TEKS technical guide](https://www.tannerbolt.com/media/akeneo_connector/media_files/T/e/Teks_Select_Technical_Guide_Steel_to_Steel_4_5_56b0.pdf)).
+Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20](https://crafter.fastenal.com/static-assets/pdfs/technical-resources/Torque-Tension-Relationship-for-Metric-Fasteners-Property-Class-4.6-8.8-10.9-12.9.pdf)) to 93 N·m ([Bossard preload/torque, µ = 0.14](https://assets.eu.ctfassets.net/0vp0u5uh75zd/3S40LEUM235Qk3rJk2phR1/c715f9f45232756c12b59aa681c7fede/060_074_Preload_tightening_torques_Fastening_EN_01_2025.pdf)); #12 and #14 self-drillers are driven to seat, not torqued ([ITW Buildex TEKS technical guide](https://www.tannerbolt.com/media/akeneo_connector/media_files/T/e/Teks_Select_Technical_Guide_Steel_to_Steel_4_5_56b0.pdf)).
 
 **Weld schedule** (fillet, E70xx electrode; frame welds carry small restraint loads → set by the AWS D1.1 minimum practical fillet for ≤6 mm plate, except the load-checked W3/W4)
 
 | ID | Joint | Fillet leg | Extent | SF |
 |----|-------|-----------|--------|-----|
-| W1 | Upright ↔ top/bottom ring | 5 mm | all-around | min fillet |
-| W2 | Floor foot-plate ↔ upright base | 6 mm | all-around | min fillet |
-| W3 | Bar-end cleat ↔ upright | 4 mm | both cleat legs | **37** (demand 1.8 kN) |
-| W4 | Weld-on lashing ring ↔ front bar | 6 mm | all-around the ring base | **9.1** (demand = strap WLL 14.8 kN) |
-| W5 | Wall-hanger seat ↔ pocket back-plate (the hanger PLATE weldment — the bar is *bolted* to it via BC-W, not welded) | 4 mm | — | min fillet |
-| W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | 4 mm | both ends | min fillet |
-| W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | 4 mm | both leg edges | min fillet |
+| W1 | Upright ↔ top/bottom ring (×14 SHS rail ends) | <!-- BEGIN ibcload:w1_leg -->3 mm<!-- END ibcload:w1_leg --> | all-around | min fillet |
+| W2 | Floor foot-plate ↔ upright base | <!-- BEGIN ibcload:w2_leg -->3 mm<!-- END ibcload:w2_leg --> | all-around | min fillet |
+| W3 | Corridor-end cleat (BC-C) front plate ↔ upright front face | <!-- BEGIN ibcload:w3_leg -->4 mm<!-- END ibcload:w3_leg --> | top + bottom edges across the upright, 2 × 50.8 mm | **<!-- BEGIN ibcload:w3_sf -->44<!-- END ibcload:w3_sf -->** (demand <!-- BEGIN ibcload:w3_demand_kn -->1.9<!-- END ibcload:w3_demand_kn --> kN) |
+| W4 | Weld-on lashing ring ↔ front bar (×4), and each end-wall D-ring clip ↔ its inside plate (×4) | <!-- BEGIN ibcload:w4_leg -->3 mm<!-- END ibcload:w4_leg --> | all-around the ring base | **<!-- BEGIN ibcload:w4_sf -->4.5<!-- END ibcload:w4_sf -->** (demand = strap WLL <!-- BEGIN ibcload:w4_demand_kn -->14.8<!-- END ibcload:w4_demand_kn --> kN) |
+| W5 | Wall-hanger L-cleat ↔ inside plate (the hanger weldment — the bar is *screwed* to the L via BC-W, not welded) | <!-- BEGIN ibcload:w5_leg -->4 mm<!-- END ibcload:w5_leg --> | — | min fillet |
+| W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | <!-- BEGIN ibcload:w6_leg -->4 mm<!-- END ibcload:w6_leg --> | both ends | min fillet |
+| W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | <!-- BEGIN ibcload:w7_leg -->4 mm<!-- END ibcload:w7_leg --> | both leg edges | min fillet |
+| W8 | Walkway cantilever arm ↔ CJ end plate (×2) | <!-- BEGIN ibcload:w8_leg -->5 mm<!-- END ibcload:w8_leg --> | all-around | min fillet |
+| W9 | Narrowed front bottom rail (7/8 × 1-1/2in bar) ↔ front uprights (×2 rail ends) | <!-- BEGIN ibcload:w9_leg -->3 mm<!-- END ibcload:w9_leg --> | all-around | min fillet |
 
-The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side and RP3, from the corridor, runs through the shirt and the 2-ply block into the rear panel. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **#14 self-drilling TEK screws** (2 per bracket) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
+The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side. RP3 screws the rear panel to the glued 2-ply spacer blocks on the bench (above and below each bracket), then the shirt to the blocks from the corridor, so the shirt comes off alone. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **two 1/4in flat-head thread-cutting screws** ([McMaster 92485A705](https://www.mcmaster.com/92485A705/), countersunk flush in the leg) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
-**Sheet 6** maps where each weld lands on the frame (a schematic front elevation with W1–W7 ticked) alongside the schedule:
+The wall hangers are weldments (the 5/16in L-cleat welded to the 3/16in inside plate, W5); the exterior backing plates are loose (bolted, not welded). The corridor-panel and side-board brackets are single pieces of 1×1×3/16 angle, all cut from one 60in stick: the rear-panel brackets are welded (W7), the side-board brackets screwed (SP2). The corridor-panel + side-panel pipe-run brackets and the ribbon cross-beams are the **plumbing-corridor metal** that shares this frame; the walkway cantilever arms **bolt** to the front uprights (CJ, an end-plate welded to the arm + a rear backing plate, 4× M12 through-bolts — not a frame weld) and are fabricated per Sheet 5.
 
-![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
-
-The wall joist hangers are 4 mm plate weldments (seat welded to the back-plate, W5); the exterior backing plates are loose (bolted, not welded). The corridor-panel and side-board brackets are single pieces of 1×1×3/16 angle — the same stock as the right-walkway grating bearer — TEK-screwed, not welded. The corridor-panel + side-panel pipe-run brackets and the ribbon cross-beams are the **plumbing-corridor metal** that shares this frame; the walkway cantilever arms **bolt** to the front uprights (CJ, an end-plate welded to the arm + a rear backing plate, 4× M12 through-bolts — not a frame weld) and are fabricated per Sheet 5.
-
-These joints are drawn on **Sheet 4** (each with its weld + fastener callout):
-
-![TBS-001 IBC Frame — Sheet 4: Fabrication Details](assets/ibc-frame-sheet4.png)
-
-The walkway cantilever arms — how each arm is cut (the **two half-laps** where it crosses the walkway's inner + outer long beams, dimensioned on the side elevation) and the end-plate bolt-hole pattern — are drawn on **Sheet 5** (VIEW A side elevation of the CJ joint, the END-PLATE detail, and the PLAN VIEW showing the plate→post through-bolts):
-
-![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
+The joint details (Sheet 4), the walkway cantilever arm (Sheet 5) and the weld map (Sheet 6) are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ### 3.6 Floor Anchoring — Sub-Plate (Strongback) Standard
 
 The four feet do **not** bolt straight to the container floor. They bolt to a shared steel **floor-anchor sub-plate** (a strongback) that lies flat on the floor, self-taps down into the steel cross-members it spans (FA1), and carries tapped bosses the feet bolt up into (FA2). This is the project-wide standard for every floor-fastened component (the walkway floor-legs use the same approach).
 
-The sub-plate exists because the container floor cross-members are **not dimensionally standardized**. [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) — the series-1 freight-container standard — fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container has a flat underside); it never prescribes a pitch or station. In practice the largest builder, [CIMC](https://www.cimc-equilink.com/media/3659.html), uses a stamped C-section SPA-H Corten member ~4–4.5mm thick with a ~45mm top flange at ~300mm pitch, but [the pitch, count, and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) and any forklift pockets interrupt the pattern. Bolting a fixed 4-bolt foot pattern (Ø100mm PCD) straight down therefore cannot guarantee a member under each bolt — mapped on Sheet 1, the feet land in the gaps. The strongback decouples the foot pattern from the unknown pitch: a plate ≥1,000mm long is geometrically certain to cross a member, and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf) — the point drills the ~4mm member flange) fix it down wherever the members fall. Each screw develops ~5.3 kN pull-out in 4mm steel, far above the near-zero FA uplift demand.
+The sub-plate exists because the container floor cross-members are **not dimensionally standardized**. [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) — the series-1 freight-container standard — fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container has a flat underside); it never prescribes a pitch or station. In practice the largest builder, [CIMC](https://www.cimc-equilink.com/media/3659.html), uses a stamped C-section SPA-H Corten member ~4–4.5mm thick with a ~45mm top flange at ~300mm pitch, but [the pitch, count, and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) and any forklift pockets interrupt the pattern. Bolting the fixed foot pattern (2 bolts at 100mm pitch per foot) straight down therefore cannot guarantee a member under each bolt — mapped on Sheet 1, the feet land in the gaps. The strongback decouples the foot pattern from the unknown pitch: a plate longer than the member pitch is certain to cross a member — the 619mm IBC plate spans two at CIMC's ~300mm pitch, though ISO alone guarantees only ≤1,000mm, so its length is confirmed against the acquired container (note below) — and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf) — the point drills the ~4mm member flange) fix it down wherever the members fall. Each screw develops ~5.3 kN pull-out in 4mm steel, far above the near-zero FA uplift demand.
 
-Both the sub-plate and the feet stay inside the corridor. Each foot runs from its upright's tote-side face inboard: the upright sits on the outer part of the plate and a 50mm corridor-side tab carries the two bolts. The sub-plate spans only between the uprights' outer faces (Yd 1,046–1,316). Nothing sits under a bottom-tote pallet, so the totes stand directly on the floor.
+Both the sub-plate and the feet stay inside the corridor. Each foot runs from its upright's tote-side face inboard: the upright sits on the outer part of the plate and a corridor-side tab carries the two bolts, 25mm in from its edge. The sub-plate spans only between the uprights' outer faces (Yd 1,046–1,316). Nothing sits under a bottom-tote pallet, so the totes stand on their friction pads on the floor (§4.4).
 
-> **Plate dimensions are container-dependent.** The ~600×270×8mm plate size, the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed members. The feet and their bolt pattern (2 per foot, 100mm pitch) do **not** change — only the plate adapts to the box.
+Each FA2 M12×30 runs through the foot and the sub-plate's thread and on past the plate's underside, so a **Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief rather than bottoming on the ply, so the bolt pulls the foot down instead of jacking the plate up. The walkway floor legs (WF4b) use the same relief ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)); the anchor stack is drawn on the floor-anchor map below and in section on Plate 8.
+
+> **Plate dimensions are container-dependent.** The sub-plate outline (§3.9 cut list, Plate 8), the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed members. The feet and their bolt pattern (2 per foot, 100mm pitch) do **not** change — only the plate adapts to the box.
 
 ![Floor Anchoring — Sub-Plate (Strongback) Standard: cross-member map + plate footprints + anchor stack](assets/floor-anchor-map.png)
 
@@ -248,30 +248,28 @@ tolerances that actually matter for fit-up.
 **Datums:**
 
 - **A (primary)** — the common plane of the four floor-foot undersides. The frame is set and shimmed to A; everything references off it (it sits on the container floor).
-- **B (secondary)** — the front-upright front faces (X = 4,654 mm, the corridor mouth). References the retaining-bar / hanger X positions and the walkway-arm end-plate point.
-- **C (tertiary)** — the corridor centerline (Yd = 1,181 mm, midway between the two tote columns). Symmetry reference for the columns and the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor.
+- **B (secondary)** — the front-upright front faces (the corridor mouth). References the retaining-bar / hanger X positions and the walkway-arm end-plate point.
+- **C (tertiary)** — the corridor centerline (midway between the two tote columns). Symmetry reference for the columns and the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor.
 
 **Functional tolerances:**
 
 | Feature | Tolerance | Why |
 |---------|-----------|-----|
 | Foot-underside coplanarity (flatness ⟂ A) | ±1.5 mm | frame sits flat on the floor, minimal shim |
-| Upright plumb (perpendicularity to A) | ±2 mm over 2,284 mm (≈0.05°) | totes + corridor stay square |
+| Upright plumb (perpendicularity to A) | ±2 mm over the full upright height (≈0.05°) | totes + corridor stay square |
 | Frame diagonal square (Δ of the two diagonals) | ±3 mm | a true rectangular box |
-| Foot-plate M12 hole pattern (100 mm PCD) | ±0.5 mm | floor-anchor clearance |
+| Foot-plate M12 hole pitch (2 holes, 100 mm) | ±0.5 mm | floor-anchor clearance |
 | Front-bar seat / hanger-pocket Z position | ±2 mm | bars seat cleanly + the wall holes align |
-| Exterior backing-plate M12 holes (to its hanger) | ±1 mm | M12×70 through-bolt clearance |
+| Exterior backing-plate M12 holes (to its hanger) | ±1 mm | M12×75 through-bolt clearance |
 | Corridor clear width (between the inner uprights) | +2 / −0 mm | the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor must not pinch |
 | Rear-panel bracket Z position (on the back uprights) | ±2 mm | lines up with the shirt spacer blocks |
 | Side-panel pipe-run L-bracket landing (post inner face) | ±2 mm | the support boards seat flush |
 
-General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes.
-
----
+General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes. The datums and tolerances are drawn for the shop on Frame Sheet 9 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 3.8 Assembly + Weld Sequence
 
-The frame is **shop-welded and bolts out in the field**. All hot work is done in the shop (§3.5, W1–W7): the
+The frame is **shop-welded and bolts out in the field**. All hot work is done in the shop (§3.5, W1–W9): the
 deep 4-leg box itself, plus the welded sub-parts — the bar-end cleats on the uprights (W3), the lashing rings on
 the front bars (W4), the wall-hanger weldments (W5) and the ribbon cross-beams on the walkway bearers (W6).
 Everything is then joined with fasteners (FA–SP2) — the wall hangers to the walls, the retaining bars, the
@@ -292,22 +290,24 @@ with no welding on-site.** Build in four phases:
    undersides stay coplanar to A (the frame's seat). Then add the smaller weldments — the bar-end cleats (W3),
    the weld-on lash-ring bases (W4), the ribbon cross-beams (W6) and the rear-panel brackets (W7).
 4. **Grind the zinc back at every weld zone** (galvanized/primed stock burns dirty), welds per §3.5 (E70xx).
-5. **Post-weld: re-check the §3.7 tolerances**, then coat (surface-finish spec is set at the fab/quoting stage).
+5. **Post-weld: re-check the §3.7 tolerances**, drill every hole, then coat: one powder-coat batch, flat black, with the walkway steel and the film-plane wall saddles (build the frame as bolt-up subassemblies that fit the coater's oven; mask the tapped threads and faying faces). If it will not fit the oven, prime with Rust-Oleum Stops Rust Clean Metal Primer and topcoat with 7776502 flat-black enamel, as the hinged panel.
 
-**Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** TEK-screw the pipe-run L-brackets to the posts
-(SP2), then hang the side boards (SP1) screw the rear panel to the welded rear-panel brackets (RP1) and the shirt through its spacer blocks into the rear panel (RP3). Because
-the SP2 screws are self-drillers into the post wall, those brackets can be located, adjusted, or replaced on the painted
+**Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** Screw the pipe-run L-brackets to the posts
+(SP2), then hang the side boards (SP1). Screw the spacer blocks to the rear panel on the bench (RP3), screw the panel to its welded brackets (RP1), then the shirt to the blocks (RP3). Because
+the SP2 screws are thread-cutting screws into a drilled post wall, those brackets can be located, adjusted, or replaced on the coated
 frame without touching a welder.
 
 **Phase 3 — Install + anchor in the container.** Survey the floor cross-member stations (§3.6), lay the floor-anchor
-sub-plate, drill its TEK clearance holes to the located members, and self-tap it down (FA1). Set the box on the
+sub-plate, mark and drill the Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief holes into the floor ply under its tapped holes, drill its TEK
+clearance holes to the located members, and self-tap it down (FA1). Set the box on the
 plate, shim to datum A, and bolt the four feet into the plate's tapped bosses (FA2). Through-bolt each wall hanger
 to the side wall via its exterior backing plate (WH) — the backing plate spreads the load into the thin
 corrugated wall.
 
-**Phase 4 — Load the totes + secure.** Direct-stack the four totes, drop the front retaining bars into the wall
-hangers, and bolt each bar down — the corridor end to its cleat (BC-C) and the wall end with its centered
-retention bolt (BC-W). Fit the friction mats under the tote interfaces, then lash down per §4. Transport
+**Phase 4 — Load the totes + secure.** Lay three friction pads under each pallet runner's line on the floor, set
+the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4) — before each top tote goes in, hook and mouse its two straps' wall ends on the end-wall D-rings and lay the straps along the ceiling. Drop the
+front retaining bars into their L-cleats and drive 2 self-drilling screws through each cleat's front plate into the
+bar — the corridor end at its upright cleat (BC-C), the wall end at its hanger cleat (BC-W). Then lash down per §4. Transport
 removes nothing from the frame; only the tote straps are released at the destination.
 
 ### 3.9 Member Cut List
@@ -319,26 +319,44 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 <!-- BEGIN cutlist -->
 | Member | Section / plate | Material | Cut size | Qty | Note |
 |--------|-----------------|----------|----------|-----|------|
-| Corner upright | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 2,284 mm | 4 | full height; sits on the foot plate (Z12→TOP_Z) |
-| Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168.4 mm | 4 | 2 rings (top+bottom) × 2 X-faces; butts between uprights |
-| Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399.2 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
-| Front retaining bar | 50×20×3 RHS | A500 Gr.B | 1,042 mm | 8 | 2 per tote face (near+far columns identical length) |
-| Foot plate | 150×101×12 plate | A36 plate | 150×101×12 mm | 4 | 2× Ø14mm holes, 100mm apart, mid-way along the 50mm corridor-side tab |
-| Exterior wall backing plate | 8 mm plate | A36 plate | 60×204.8×8 mm | 8 | one per wall hanger; spreads the M12×70 load into the corrugated wall |
-| Wall joist hanger | 4 mm plate | A36 plate | back 205 + seat 70, ×60 wide | 8 | Simpson-style U-pocket; seat fillet-welded to the back-plate (W5) |
-| Front-bar cleat (BC-C/W3) | 8 mm angle | A36 plate | leg 90 + upstand 59, ×20 wide | 8 | L-angle: horizontal leg (bar sits on it) + upstand fillet-welded to the upright |
-| Rear-panel bracket (D) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 plate | 60 mm length | 6 | one piece of angle — walkway-bearer stock; leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw |
-| Weld-on lashing ring | forged ring + base | — | purchased | 8 | not a cut member — 2 per lower front bar (4 per tier), W4 |
+| Corner upright | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 2,259 mm | 4 | full height; stands on the foot plate (which sits on the floor sub-plate) |
+| Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168 mm | 3 | top ring ×2 + back bottom rail; butts between uprights |
+| Front bottom rail — Yd (narrowed) | ¾ × 1½in (19 × 38.1mm) bar | A36 | 168 mm | 1 | on edge, ¾in wide × 1½in tall (¾in × 1½in flat bar), flush with the front uprights' +X face — runs between the front foot bolts |
+| Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
+| Front retaining bar | 2 × 1 × 0.120in (50.8 × 25.4 × 3mm) RHS | A500 Gr.B | 1,041 mm | 8 | 2 per tote face; inside wall plate → upright (near + far columns identical length) |
+| Foot plate | ½in plate | A36 | 152.39999999999998×101.6 mm × ½in | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
+| Floor-anchor sub-plate | 5/16in plate | A36 | 620.4×270 mm × 5/16in | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
+| Exterior wall backing plate | 5/16in × 2½in flat bar | A36 | 205.8 mm long | 8 | one per wall hanger, outside the side wall; spreads the M12×75 (WH) load into the corrugated wall (Plate 2) |
+| Wall-hanger inside plate | 3/16in plate | A36 | 60×205.8 mm × 3/16in | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
+| Bar-end L-cleat — corridor (BC-C) | 5/16in (7.9 mm) plate L (33.3×58.7) | A36 | leg 90 mm, front plate 140.8 mm | 8 | bar drops into the L; the front plate runs on across the upright's front face over the ¼in packer, fillet-welded top + bottom (W3); 2× Ø5.95 (15/64in drill) for #12-14 × ¾in self-drillers at 25 / 65 mm from the upright end (Plate 4) |
+| Bar-cleat packer (BC-C) | ¼in × 2in flat bar | A36 | 58.7 mm long | 8 | between each corridor-end front plate and the upright's front face, so the 1in-deep bar stands ¼in proud and its back face stays off the tote; welded with the plate (W3, top + bottom) |
+| Bar-end L-cleat — wall (BC-W) | 5/16in (7.9 mm) plate L (33.3×58.7) | A36 | 65 mm long | 8 | starts at the inside plate's face; bar drops into the L; 2× Ø5.95 (15/64in drill) for #12-14 × ¾in self-drillers at 12.5 / 52.5 mm from the plate end; welded to the inside plate (W5) (Plate 7) |
+| Rear-panel bracket (RP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 60 mm long | 6 | leg welded to the back upright (RP2 / W7), upstand drilled Ø6.8 for the RP1 screw (Plate 5) |
+| Side-panel L-bracket (SP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6) |
+| Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
+| Weld-on lashing ring | forged ring + base | — | purchased | 4 | not a cut member — on the top tier's lower front bar (the strap front ends), W4 |
+| End-wall D-ring (3028T31) | forged ring + clip | — | purchased | 4 | not a cut member — beside each stack's back corner on the sealed END WALL, clip vertical (side gaps Z1976, corridor pair Z1280), each welded (W4) to its inside plate; the tote strap's wall end (ibc-stacking Sheet 2) |
+| End-wall D-ring inside plate | 1½in × 1in flat bar | A36 | 154 mm long | 4 | on the end wall beside each stack's back corner; the D-ring clip welded (W4) at mid-length; 2× Ø14 on the CL, 114 mm apart, 20 mm from each end |
+| End-wall D-ring backing plate | 5/16in plate | A36 | 63.5×154 mm × 5/16in | 4 | outside the end wall behind each inside plate (WH backing stock), 2× Ø14; M12×100 heads outside |
+| End-wall bolt crush sleeve | 1in OD DOM tube | steel | 34 mm | 8 | one per end-wall D-ring bolt, across the end-wall corrugation hollow; cut each to the MEASURED depth (ibc-wall-sleeve) |
+| WH wall-bolt crush sleeve | 1in OD DOM tube | steel | 28.4 mm | 16 | Ø25.4/Ø15.9 (1in × 0.188in wall); one per WH through-bolt, across the corrugation hollow (plate → sleeve → wall sheet); cut each to the MEASURED hollow depth (ibc-wall-sleeve) |
+| Walkway cantilever arm | 2×1in bar (50.8×25.4) | A36 | 336.1 mm | 2 | solid bar; tip at the inner long beam → the CJ end-plate; 2 half-lap notches (frame Sheet 5); counted in the walkway weight |
+| CJ end-plate | 5/16in plate | A36 | 65×190 mm × 5/16in | 2 | welded to the arm end (W8); 2× Ø13.5 on the CL (frame Sheet 5) |
+| CJ rear backing plate | 5/16in plate | A36 | 65×155.6 mm × 5/16in | 2 | behind the front upright, rests on the bottom-ring X-rail; 2× Ø13.5 (frame Sheet 5) |
+| CJ crush sleeve | 1in OD DOM tube | steel | 44.7 mm | 4 | Ø25.4/Ø15.9 (1in × 0.188in wall, the WH sleeve stock); inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves) |
 
-**Stock (buy sticks; add saw kerf + ~10% drop):**
+**Stock (buy sticks; nested first-fit with a 3mm kerf per cut):**
 
-| Section | Total cut length | ≈ sticks (24 ft) |
-|---------|------------------|------------------|
-| 50.8×50.8×3 SHS (uprights + rings) | 11.41 m (37.4 ft) | 2 |
-| 50×20×3 RHS (front bars) | 8.34 m (27.3 ft) | 2 |
+| Section | Total cut length | Sticks | Nesting |
+|---------|------------------|--------|---------|
+| 50.8×50.8×3 SHS (uprights + rings) | 11.14 m (36.5 ft) | 2 × 20 ft (240 in) | 2× 2,259 + 3× 399 + 2× 168; 2× 2,259 + 1× 399 + 1× 168 |
+| 2 × 1 × 0.120in (50.8 × 25.4 × 3mm) RHS (front bars) | 8.33 m (27.3 ft) | 2 × 20 ft (240 in) | 5× 1,041; 3× 1,041 |
+| 1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock) | 1.16 m (3.8 ft) | 1 × 5 ft (60 in) | 6× 60 + 16× 50 |
+| 25×3 flat bar (ribbon cross-beams) | 0.57 m (1.9 ft) | 1 × 3 ft (36 in) | 4× 143 |
+| 2 × 1in (50.8 × 25.4mm) solid bar (walkway cantilever arms) | 0.67 m (2.2 ft) | 1 × 3 ft (36 in) | 2× 336 |
 <!-- END cutlist -->
 
-The fabricated (non-stick) parts — the foot plate, the exterior wall backing plate, the folded wall joist hanger, and the front-bar cleat — are dimensioned 1:1 with their hole patterns and J/W callouts on the [Plate Fabrication Schedule](#8-engineering-drawings) (Plates 1–4).
+Frame Sheet 7 carries this cut list and the stock summary for the shop; the fabrication notes and the corner-joint weld detail are on Frame Sheet 9 and the lashing-ring details on Frame Sheet 8 ([Appendix A](#appendix-a-fabrication-drawings)). The fabricated (non-stick) parts are dimensioned 1:1 with their hole patterns and J/W callouts on the Plate Fabrication Schedule (Plates 1–9, [Appendix A](#appendix-a-fabrication-drawings)); each cut-list row names its plate.
 
 ---
 
@@ -348,10 +366,10 @@ The fabricated (non-stick) parts — the foot plate, the exterior wall backing p
 
 | Parameter | Value |
 |-----------|-------|
-| Quantity | 8 total (4 per tier) |
-| Type | 1½" (38mm) ID weld-on tie-down ring, ½" thick, zinc-plated steel |
-| Working load limit | 6,600 lb (2,994 kg) ring — assembly strap-limited to 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) |
-| Mounting | Fillet-welded directly to the front retaining bars (integrated weld base — no separate plate) |
+| Quantity | 8: 4 on the front bars (top tier's lower bar — the strap front ends) + 4 on the end wall |
+| Type | Weld-on D-ring, 3/8in rod, 3-5/16 × 2-11/16in on a 2 × 15/16in clip, zinc-plated steel |
+| Working load limit | 2,000 lb ring (McMaster weight capacity) — governs the tie-down assembly at 2,000 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg) |
+| Mounting | Fillet-welded all round — the front ring's integrated clip to its bar (W4). On the end wall, beside each stack's back corner, clip vertical — the 2 side-gap rings at Z1976, the 2 corridor rings at Z1280 (below the X-port recess box, their backing plates 8.75mm under its outside flange). Every end-wall ring is welded (W4) to a 7/8 × 1-1/2in inside plate, 154mm long, through-bolted (2× M12×90, 114mm apart, above and below the clip) across the corrugated end wall to a 60 × 154mm × 5/16in exterior backing plate — the WH joint, with ~34mm crush sleeves and sealant; fit all four before the totes go in |
 | Supplier | McMaster-Carr #3028T31 |
 
 ### 4.2 Ratchet Straps
@@ -359,15 +377,16 @@ The fabricated (non-stick) parts — the foot plate, the exterior wall backing p
 | Parameter | Value |
 |-----------|-------|
 | Type | 2" (50mm) ratchet strap (Keeper 82827) |
-| Working load limit | 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) |
-| Routing | ring to ring, over IBC top, 1 strap per tier per side |
-| Total straps | 4 (2 per tier) |
+| Working load limit | 3,333 lb strap; the tie-down assembly is limited to 2,000 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->907<!-- END fact:strap_assembly_wll_kg --> kg) by the D-ring |
+| Routing | Top-tier front lash ring → up the tote face → over the top tote to a side edge → down that side to an end-wall D-ring beside the back corner (Sheet 2). The outer strap runs in the 46mm wall gap to the Z1976 ring (pulls 37° above the ring's axis); the corridor strap wraps the deep-box frame's top-back corner (13mm clear) and runs down the tote face below Fan A to the Z1280 ring (pulls 60°) |
+| Total straps | 4 (2 per stack, one each side) |
+| Install | Bolt all 4 end-wall D-ring plates before the bottom totes go in. Hook and mouse each strap's wall end on its D-ring before the top tote goes in; tension and release only at the front ratchet |
 | Pre-transport | Ratcheted tight for transport ([Operating Manual §5.5](operating-manual.md)) |
 
 ### 4.3 Wall Trapping
 
 There is no anti-rotation lip. The direct-stacked totes are trapped
-laterally by the container side walls (30mm gap each side) and the sealed end wall;
+laterally by the container side walls (46mm gap each side) and the sealed end wall;
 the front retaining bars + lashing-ring ratchet straps restrain the open front and
 provide vertical tie-down. Together these restrain both tiers in all six DOF.
 
@@ -375,9 +394,10 @@ provide vertical tie-down. Together these restrain both tiers in all six DOF.
 
 | Parameter | Value |
 |-----------|-------|
-| Quantity | 4 (one under each tote: 2 on the container floor, 2 on the lower-tote cage tops) |
-| Type | Rubber cargo friction matting — cut to the tote pallet footprint |
-| Purpose | An unrated friction mat resists 50% of the weight on it ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)), which lifts the front-bar margin from SF 1.49 to 3.97 (§3.4) — the primary "totes don't shift" lever |
+| Quantity | 24 pads, 6 under each tote (2 totes on the container floor, 2 on the lower-tote cage tops): 3 under each long pallet runner, at both ends and the middle |
+| Type | ¼in (6.35mm) SBR rubber sheet ([McMaster 8634K14](https://www.mcmaster.com/8634K14/), 36in wide), cut into 3 × 12in pads — 2 ft of sheet |
+| Why pads | Only the pads touch, so each tote's whole weight bears on rubber and the friction credit equals a full mat. The ¼in pads lift the stack 12.7mm, leaving <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm ceiling headroom so the top-tote cap pipes clear the ceiling |
+| Purpose | An unrated friction mat resists 50% of the weight on it ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)), which lifts the front-bar margin from SF <!-- BEGIN ibcload:bar_sf -->2.15<!-- END ibcload:bar_sf --> to <!-- BEGIN ibcload:bar_mat_sf -->5.73<!-- END ibcload:bar_mat_sf --> (§3.4) — the primary "totes don't shift" lever |
 | Note | A manufacturer-rated mat may be credited at its rating; the design takes only the 50% unrated value |
 
 ![TBS-001 IBC Stacking — Sheet 2: Securing Arrangement](assets/ibc-stacking-sheet2.png)
@@ -398,14 +418,14 @@ Three 2" NPT bulkhead ports penetrate the sealed end wall on the container
 centerline — **X1** (Blue fill), **X3** (Brown drain), and **X4** (Waste drain) —
 so all four totes fill and drain without opening the cargo doors. X1 takes a pressurized supply
 hose to a fill tee at the Blue valve station, whose valves BV-16 and BV-17 fill each Blue tote through its top cap, so one external hose
-fills both. The three ports sit in a **recess box** welded into the end wall: a 3mm mild-steel
+fills both. The three ports sit in a **recess box** welded into the end wall: an 11 ga (0.120in) mild-steel
 box whose flat back plate (about 70mm inside the wall) carries the bulkheads, so the camlock
 adapters and dust caps stay behind the wall's outer skin and the container keeps its ISO shipping
 envelope. The ports stack on one lane at a 160mm pitch, so each cap's cam levers open vertically
 without fouling the next cap or the tote cages. Each port takes a tethered dust cap when no hose is
 connected.
 
-The port elevations are the diagram-of-record (see [§8 Sheet 3](#8-engineering-drawings)).
+The port elevations are the diagram-of-record (Sheet 3, below).
 The bulkhead fittings, camlock, and seals are specified in the
 [Water System Report](water-system-report.md) §7; the bulkhead BOM,
 including the recess box, is in the
@@ -420,8 +440,8 @@ in [§7](#7-internal-plumbing).)
 ## 7. Internal Plumbing
 
 All internal supply and return lines route through the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor
-between the near and far IBC columns, reaching each tote through its top cap (inflow and the dip-tube draw)
-(outflow), each with a short flex jumper. The pipe specification, the per-circuit routing
+between the near and far IBC columns, reaching each tote through its top cap (the inflow and the dip-tube draw),
+each with a short flex jumper. The pipe specification, the per-circuit routing
 (X1 Blue pressurized fill into both Blue top caps, X3 Brown and X4 Waste pumped drains,
 and the recycle returns), and the valve schedule are specified in the
 [Water System Report](water-system-report.md) §4 and §7. The corridor pumps on the
@@ -436,70 +456,7 @@ and both panels only as loads the stacking frame carries.
 
 ---
 
-## 8. Engineering Drawings
-
-The construction drawings cover the IBC system across two drawing sets. They are shown inline in the
-relevant sections above; the full set is collected here and in the [diagram gallery](all-diagrams.md).
-
-<!-- brochure:skip -->
-
-### IBC Stacking & Securing (5 sheets)
-
-**Sheet 1 — Cross-section elevation: 2-tier direct-stack, restraint deep 4-leg box, front retaining bars + wall hangers, direct-stack junction, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm clearance**
-![TBS-001 IBC Stacking — Sheet 1](assets/ibc-stacking-sheet1.png)
-
-**Sheet 2 — Securing arrangement: the 8 lash-point locations + strap routing over each stack (rigger's plan; fastening + weld construction details → IBC Support Frame Sheet 4)**
-![TBS-001 IBC Stacking — Sheet 2: Securing Arrangement](assets/ibc-stacking-sheet2.png)
-
-**Sheet 3 — External bulkhead ports: Sealed end wall elevation with 3× ports**
-![TBS-001 IBC Stacking — Sheet 3](assets/ibc-stacking-sheet3.png)
-
-**Sheet 4 — Internal plumbing plan view: IBC layout, pipe routing, valves, Corridor Plumbing Panel**
-![TBS-001 IBC Stacking — Sheet 4](assets/ibc-stacking-sheet4.png)
-
-**Sheet 5 — Internal plumbing elevation: Pipe routing from IBCs to bulkhead unions**
-![TBS-001 IBC Stacking — Sheet 5](assets/ibc-stacking-sheet5.png)
-
-### IBC Support Frame Fabrication (6 sheets + 2 plate-schedule sheets + load case + floor anchoring)
-
-**Sheet 1 — Front elevation: deep-box uprights (front pair, back pair 450mm behind), floor feet, front retaining bars with their BC-C corridor-end L-cleats (1 horizontal bolt) and WH/BC-W wall-hanger bolts, weld-on lashing rings, direct-stack junction**
-![TBS-001 IBC Frame — Sheet 1](assets/ibc-frame-sheet1.png)
-
-**Sheet 2 — Side elevation: deep 4-leg box (front + back uprights + top/bottom rings) + front bars (end-on) + the walkway cantilever arm with its CJ bearing-type connection (2× M12 run through the post ABOVE the arm — end-plate + rear backing plate) + the plywood mounting tabs on the back upright**
-![TBS-001 IBC Frame — Sheet 2](assets/ibc-frame-sheet2.png)
-
-**Sheet 3 — Plan view: deep 4-leg box (4 legs + ring perimeter) + retaining bars + 4 floor feet + IBC footprints + corridor + walkway arms**
-![TBS-001 IBC Frame — Sheet 3](assets/ibc-frame-sheet3.png)
-
-**Sheet 4 — Fabrication details: DETAIL A wall joist hanger (per-bar, 2-bolt, 50mm clearance), B bar→upright cleat, C weld-on lashing ring, D rear-panel bracket, E side-panel pipe-run L-bracket — each with weld (W) + fastener callouts. (The walkway arm→upright CJ connection is drawn in full on Sheet 5.)**
-![TBS-001 IBC Frame — Sheet 4](assets/ibc-frame-sheet4.png)
-
-**Sheet 5 — Walkway cantilever arm fabrication (×2, off the IBC front uprights): VIEW A dimensioned side elevation (arm reaching 325 mm from the upright to the tip, half-lapping over both long beams — notch widths + gaps 50.8 / 198.4 / 50.8 / 17 arm-steel + 8 end-plate = 325 reach, half-lap depth 20 of the 25.4; CJ bolted end-plate), PLAN VIEW (each notch a full-width half-lap, beam width 50.8; the plate→post through-bolts shown at the upright end), and the END-PLATE / rear-backing-plate detail (65 × 190, 2× Ø13 for M12 **both above the arm** at 30 spacing — bearing-type; the corridor bottom frame rail is ghost-marked behind the plate's lower edge with no bolt near it — 5 mm fillet all round, arm weld footprint shadow-marked)**
-![TBS-001 IBC Frame — Sheet 5](assets/ibc-frame-sheet5.png)
-
-**Sheet 6 — Weld map: a schematic front elevation with every fillet weld W1–W7 ticked to where it lands on the frame (W1 upright↔ring, W2 foot↔upright, W3 bar-end cleat↔upright, W4 lashing ring↔bar, W5 wall-hanger seat↔back-plate, W6 ribbon cross-beam↔walkway bearer, W7 rear-panel bracket↔back upright), alongside the full weld schedule (size, all-around vs both-legs, qty, and the governing SF)**
-![TBS-001 IBC Frame — Sheet 6](assets/ibc-frame-sheet6.png)
-
-**Plate Schedule Sheet 1 — Structural plates drawn 1:1 for the shop: PLATE 1 IBC floor foot (150×101×12, 2× Ø14 @ 100 in the corridor-side tab), PLATE 2 wall-hanger exterior backing (60×205×8, 2× Ø14 @ 169), PLATE 3 wall-hanger pocket (folded 4 mm back-plate + 70 seat, WH + BC-W holes) — each with outline dims, hole Ø + center positions, thickness, material, and qty**
-![TBS-001 IBC Frame — Plate Schedule Sheet 1](assets/ibc-plate-schedule-sheet1.png)
-
-**Plate Schedule Sheet 2 — Bar-end L-cleat + welded angle brackets drawn 1:1: PLATE 4 bar-end L-cleat (8 mm L-angle, 90 long; the bar drops into the corner, 1 horizontal Ø14 for M12×65 through the vertical leg + the bar's 50 mm web, BC-C/W3), PLATE 5 rear-panel tab (50×50×5, Ø9/M8, RP1), PLATE 6 side-panel pipe-run L-bracket (1×1×⅛, Ø7/¼-20, SP1) — L-section end + drilled-leg face for each**
-![TBS-001 IBC Frame — Plate Schedule Sheet 2](assets/ibc-plate-schedule-sheet2.png)
-
-**Load Case — transport restraint: load path, the 49 CFR 393.102 method, and the demand / capacity / SF matrix for every restraint element (§3.4)**
-![TBS-001 IBC Frame — Load Case](assets/ibc-frame-load-case.png)
-
-**Floor Anchoring — sub-plate (strongback) standard: container cross-member map, plate footprints and the anchor stack (§3.6)**
-![TBS-001 Floor Anchoring — Sub-Plate Standard](assets/floor-anchor-map.png)
-
-<!-- brochure:endskip -->
-
-Full drawings also appear in the [diagram gallery](all-diagrams.md) §14
-(stacking) and §15 (frame fabrication).
-
----
-
-## 9. Parts List
+## 8. Parts List
 
 See the **[Master Shopping List, filtered to this report's systems](master-shopping-list.md?system=ibc-frame,water)** for the same parts — the frame hardware plus the 4 IBC totes (a water-system line) — with suppliers, current prices, and click-to-sort/filter.
 
@@ -509,35 +466,73 @@ bulkhead unions, the recess box) are budgeted in the
 [master shopping list](master-shopping-list.md), not here — this BOM covers only
 the stacking structure and the totes it restrains.
 
-### Cost Summary
+---
+
+## 9. Cost Summary
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,440<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$1,997<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$2,381<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,978<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,040<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,597<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,981<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$3,578<!-- END costing:ibc-total-high -->** |
 
 ---
 
 ## 10. Maintenance Schedule
 
-The frame is a painted, shop-welded box whose field joints are all bolted (§3.8), so its upkeep is
+The frame is a powder-coated, shop-welded box whose field joints are all bolted or screwed (§3.8), so its upkeep is
 inspection and re-torque to the §3.5 schedule rather than rework. The wear items are the ratchet
-straps, the tote top-cap gaskets, the tote outlet shutoffs and the camlock gaskets. The inspection schedule and procedures are in
+straps, the friction pads, the tote top-cap gaskets, the tote outlet caps and the camlock gaskets. The inspection schedule and procedures are in
 the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 
 ---
 
-## 11. Sources
+## 11. Source References
 
 | Item | Source |
 |------|--------|
 | Schütz Ecobulk MX 1000 (275 gal) IBC | [Schütz USA — Ecobulk MX](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/) and its datasheet (08/2023) — 1,200 × 1,000 × 1,160mm, 56–59 kg, outlet and fill-opening options, UN 31HA1/Y, 2-high dynamic / 4-high static stacking |
 | US 275-gal tote (48 × 40 × 46") | [ULINE H-3886](https://www.uline.com/Product/Detail/H-3886/) — steel pallet, 2" butterfly valve with male NPS outlet, 6" fill cap, 128 lb, UN 31HA1/Y |
-| Weld-on lashing ring | [McMaster-Carr #3028T31](https://www.mcmaster.com/3028t31/) — 1½" ID, ½" thick, 6,600 lb WLL |
+| Weld-on lashing ring | [McMaster-Carr #3028T31](https://www.mcmaster.com/3028t31/) — 3/8in rod D-ring on a 2 × 15/16in clip, 2,000 lb weight capacity |
 | Floor cross-member structure + non-standardization (§3.6) | [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) (intermediate members ≤1,000mm, or flat underside) · [CED Engineering D06-006 — Shipping Containers](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf) (box/C/Z/I members) · [CIMC cross-member spec](https://www.cimc-equilink.com/media/3659.html) (C-section SPA-H Corten ~4–4.5mm, ~45mm flange) · [Discover Containers](https://www.discovercontainers.com/shipping-container-components-classifications/) (spacing not standardized, varies by maker) |
 | Plumbing fittings, pipe, valves, camlock, pumps | Specified in the [Plumbing Report](plumbing-report.md); sourced in the [Master Shopping List](master-shopping-list.md?system=water) |
 | Water system architecture | [Water System Report](water-system-report.md) §4 |
 | IBC layout and placement | [Equipment Layout Report](equipment-layout-report.md) §2.4 (right end zone) |
-| Frame fabrication drawings | [§8 — Engineering Drawings](#8-engineering-drawings) (this report) · [All Diagrams](all-diagrams.md) |
+| Frame fabrication drawings | [Appendix A — Fabrication Drawings](#appendix-a-fabrication-drawings) (this report) · [All Diagrams](all-diagrams.md) |
 | Plumbing panel specification | [Plumbing Report](plumbing-report.md) |
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the restraint frame: joint details, the walkway cantilever arm, the weld map, the cut list with tolerances and the 1:1 plate schedule. The assembly views (Frame Sheets 1–3) sit with §3.1–3.2; every sheet is also in the [diagram gallery](all-diagrams.md).
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| Frame Sheet 4 | Retaining-bar ends | DETAIL A wall hanger (section at a WH bolt line), B bar→upright L-cleat (end section + front view of the front plate) — each with its weld (W) and fastener callouts |
+| Frame Sheet 5 | Walkway cantilever arm (×2) | VIEW A side elevation with the two half-lap notches dimensioned, PLAN VIEW with the plate→post through-bolts, the END-PLATE + rear backing plate (2× M12 both above the arm, 5 mm fillet all round), and the half-lap M5 flat-head hold-down section |
+| Frame Sheet 6 | Frame weldment | Weld map: W1–W9 ticked on a schematic front elevation, with the weld schedule (size, extent, qty, SF) |
+| Frame Sheet 7 | Frame members | Member cut list and stock summary |
+| Frame Sheet 8 | Lash rings + corridor-panel brackets | DETAIL A front-bar lash rings (end section + bar face), B weld-on lashing ring (W4), C rear-panel bracket (plan), D side-panel pipe-run L-bracket — each with its weld (W) and fastener callouts |
+| Frame Sheet 9 | Datums + welds | Datums A/B/C and functional tolerances, DETAIL A corner joint (W1 fillet), material + fabrication notes |
+| Plate Schedule Sheet 1 | Plates 1–3 | 1:1 PLATE 1 floor foot, PLATE 2 wall-hanger exterior backing plate, PLATE 3 wall hanger (inside plate + welded L-cleat) — outline dims, hole Ø + centers, thickness, material, qty |
+| Plate Schedule Sheet 2 | Plates 4–6 | 1:1 PLATE 4 bar-end L-cleat (corridor, BC-C), PLATE 5 rear-panel tab, PLATE 6 side-panel L-bracket — L-section end + drilled-leg face for each |
+| Plate Schedule Sheet 3 | Plates 7–9 | 1:1 PLATE 7 bar-end L-cleat (wall, BC-W), PLATE 8 floor-anchor sub-plate (tapped FA2 holes located off its edges, with the FA2 anchor section through the floor-ply relief hole), PLATE 9 ribbon cross-beam |
+
+![TBS-001 IBC Frame — Sheet 4: Fabrication Details — Wall Hanger + Bar Cleat](assets/ibc-frame-sheet4.png)
+
+![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
+
+![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
+
+![TBS-001 IBC Frame — Sheet 7: Member Cut List + Stock](assets/ibc-frame-sheet7.png)
+
+![TBS-001 IBC Frame — Sheet 8: Fabrication Details — Lash Rings + Panel Brackets](assets/ibc-frame-sheet8.png)
+
+![TBS-001 IBC Frame — Sheet 9: Datums, Tolerances, Corner Joint + Fabrication Notes](assets/ibc-frame-sheet9.png)
+
+![TBS-001 IBC Frame — Plate Schedule Sheet 1: Structural Plates](assets/ibc-plate-schedule-sheet1.png)
+
+![TBS-001 IBC Frame — Plate Schedule Sheet 2: Bar-End L-Cleat + Angle Brackets](assets/ibc-plate-schedule-sheet2.png)
+
+![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall L-Cleat, Sub-Plate + Ribbon Cross-Beam](assets/ibc-plate-schedule-sheet3.png)

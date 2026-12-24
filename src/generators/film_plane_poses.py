@@ -11,14 +11,23 @@ here instead of drawing an impossible render.
   python3 src/generators/film_plane_poses.py            # check the doc tables (exit 1 if stale)
   python3 src/generators/film_plane_poses.py --inject   # rewrite them
 """
-import math
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tbs_constants import (FP_W, FP_H, FP_Y, FP_Y_MIN, FP_X_L, FP_X_R, PH_INBOARD,  # noqa: E402
-                           MAX_TILT_DEG, MAX_SWING_DEG, PH_F, PH_D)
+from tbs_constants import (FP_Y, FP_Y_MIN, FP_X_L, FP_X_R, PH_INBOARD,  # noqa: E402
+                           MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT, MAX_TILT_AT_FULL_SWING, PH_F, PH_D,
+                           FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
+import generate_film_plane_mechanism_model as _fpm  # noqa: E402 — the same exact pose the 3D demos use
+
+_CX, _CZ = (FP_FRAME_X_L + FP_FRAME_X_R) / 2, (FP_FRAME_Z0 + FP_FRAME_Z1) / 2
+
+
+def pose(tilt: float, swing: float):
+    """(twist °, X shift, Z shift, R) for the rigid plane — shared with the 3D model (plane_pose)."""
+    return _fpm.plane_pose(tilt, swing, _CX, _CZ)
 
 _DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "docs")
 MID_DEPTH = (FP_Y + FP_Y_MIN) / 2          # mid-rail center, measured from the pinhole wall
@@ -33,6 +42,8 @@ POSES = [
     ("C4", "Mild swing", 0.0, 6.6),
     ("C5", "Strong swing", 0.0, 20.0),
     ("C6", "Max swing", 0.0, MAX_SWING_DEG),
+    ("C7", "Max tilt + swing", MAX_TILT_DEG, MAX_SWING_AT_FULL_TILT),
+    ("C8", "Max swing + tilt", MAX_TILT_AT_FULL_SWING, MAX_SWING_DEG),
 ]
 
 # Distortion renders: (label, name, center depth from the pinhole wall, tilt °, swing °, what it shows)
@@ -43,6 +54,8 @@ RENDERS = [
     ("R3", "Max tilt", MID_DEPTH, MAX_TILT_DEG, 0.0, "The design maximum tilt"),
     ("R4", "Mild swing", MID_DEPTH, 0.0, 6.6, "Gentle keystone, left to right"),
     ("R5", "Max swing", MID_DEPTH, 0.0, MAX_SWING_DEG, "The design maximum swing"),
+    ("R6", "Max tilt + swing", MID_DEPTH, MAX_TILT_DEG, MAX_SWING_AT_FULL_TILT,
+     "Tilt and swing together at the rail-depth limit; the plane also turns a few degrees in its own plane"),
 ]
 
 
@@ -51,15 +64,83 @@ class PoseError(Exception):
 
 
 def corners(center: float, tilt: float, swing: float) -> dict:
-    """Corner depths from the pinhole wall. Positive tilt brings the top closer; positive swing the left."""
-    dt = (FP_H / 2) * math.sin(math.radians(tilt))
-    ds = (FP_W / 2) * math.sin(math.radians(swing))
-    c = {"TL": center - dt - ds, "TR": center - dt + ds, "BL": center + dt - ds, "BR": center + dt + ds}
+    """Corner-joint depths from the pinhole wall (where each skate sits on its rail). Positive tilt brings the top
+    closer; positive swing the left. Exact rigid pose of the U-joint centres, incl. the in-plane twist a combined
+    pose needs."""
+    twist, p, q, R = pose(tilt, swing)
+    c = {}
+    for e in _fpm.plane_joint_offsets(_CX, _CZ):
+        dy = sum(R[1][k] * e[k] for k in range(3)) - e[1]
+        c[("T" if e[2] > 0 else "B") + ("L" if e[0] < 0 else "R")] = center + dy
     for k, v in c.items():
         if not FP_Y_MIN - 0.5 <= v <= FP_Y + 0.5:
             raise PoseError(f"pose (center {center:.0f}, tilt {tilt}°, swing {swing}°) puts {k} at {v:.0f}mm, "
                             f"outside the rail travel {FP_Y_MIN}–{FP_Y}mm")
     return c
+
+
+def on_rails(tilt: float, swing: float) -> bool:
+    """True when every corner skate stays on its rail with the plane centered at mid-rail."""
+    try:
+        corners(MID_DEPTH, tilt, swing)
+        return True
+    except PoseError:
+        return False
+
+
+def max_take_up() -> tuple:
+    """Largest in-plane (X, Z) travel any U-joint centre needs over every pose inside the rail-depth limit
+    (tilt 1° × swing 0.5° grid) — what the X and Z ways must absorb."""
+    mx = mz = 0.0
+    t = 0.0
+    while t <= MAX_TILT_DEG:
+        sw = 0.0
+        while sw <= MAX_SWING_DEG and on_rails(t, sw):
+            _, p, q, R = pose(t, sw)
+            for e in _fpm.plane_joint_offsets(_CX, _CZ):
+                mx = max(mx, abs(sum(R[0][k] * e[k] for k in range(3)) + p - e[0]))
+                mz = max(mz, abs(sum(R[2][k] * e[k] for k in range(3)) + q - e[2]))
+            sw += 0.5
+        t += 1.0
+    return mx, mz
+
+
+def max_swing_at(tilt: float) -> float:
+    """Largest swing (0.5° grid, ≤ MAX_SWING_DEG) reachable on the rails at this tilt."""
+    s = 0.0
+    while s + 0.5 <= MAX_SWING_DEG and on_rails(tilt, s + 0.5):
+        s += 0.5
+    return s
+
+
+def max_tilt_at(swing: float) -> float:
+    s = 0.0
+    while s + 0.5 <= MAX_TILT_DEG and on_rails(s + 0.5, swing):
+        s += 0.5
+    return s
+
+
+def check_limits() -> list:
+    errs = []
+    if max_swing_at(MAX_TILT_DEG) != MAX_SWING_AT_FULL_TILT:
+        errs.append(f"MAX_SWING_AT_FULL_TILT is {MAX_SWING_AT_FULL_TILT}° but the rails allow {max_swing_at(MAX_TILT_DEG)}°")
+    if max_tilt_at(MAX_SWING_DEG) != MAX_TILT_AT_FULL_SWING:
+        errs.append(f"MAX_TILT_AT_FULL_SWING is {MAX_TILT_AT_FULL_SWING}° but the rails allow {max_tilt_at(MAX_SWING_DEG)}°")
+    return errs
+
+
+LIMIT_TILTS = [0, 10, 20, 30, MAX_TILT_DEG]
+LIMIT_SWINGS = [MAX_SWING_DEG, 25, 20, 15, 10]
+
+
+def emit_combined_limit() -> str:
+    rows = ["| Tilt | Max swing | | Swing | Max tilt |", "|---|---|---|---|---|"]
+    for t, sw in zip(LIMIT_TILTS, LIMIT_SWINGS):
+        rows.append(f"| {t:g}° | {max_swing_at(t):g}° | | {sw:g}° | {max_tilt_at(sw):g}° |")
+    rows.append("")
+    rows.append(f"*Plane centered at mid-rail ({MID_DEPTH:,.0f}mm), corners following the corner joints exactly (incl. the in-plane "
+                f"twist). Rail travel {FP_Y_MIN}–{FP_Y:,}mm sets the limit; the rod end's ball cone (swing ≤ {MAX_SWING_DEG:g}° of ±32.5°) never binds.*")
+    return "\n".join(rows)
 
 
 def pinhole_distance(depth: float) -> float:
@@ -68,22 +149,26 @@ def pinhole_distance(depth: float) -> float:
 
 
 def emit_pose_table() -> str:
-    rows = ["| Config | Name | TL | TR | BL | BR | Tilt | Swing | Film Height |",
-            "|--------|------|----|----|----|----|------|-------|-------------|"]
+    rows = ["| Config | Name | TL | TR | BL | BR | Tilt | Swing | In-plane twist |",
+            "|--------|------|----|----|----|----|------|-------|----------------|"]
     for cfg, name, tilt, swing in POSES:
         c = corners(MID_DEPTH, tilt, swing)
         rows.append(f"| {cfg} | {name} | {c['TL']:.0f} | {c['TR']:.0f} | {c['BL']:.0f} | {c['BR']:.0f} | "
-                    f"{tilt:g}° | {swing:g}° | {FP_H:,}mm |")
+                    f"{tilt:g}° | {swing:g}° | {pose(tilt, swing)[0]:+.1f}° |")
     rows.append("")
-    rows.append(f"*Depths in mm from the pinhole wall, about the mid-rail center ({MID_DEPTH:,.0f}mm). Each corner "
-                f"sits at {MID_DEPTH:,.0f} ∓ (FP_H/2)·sin(tilt) for tilt, or {MID_DEPTH:,.0f} ∓ (FP_W/2)·sin(swing) for "
-                f"swing (FP_H = {FP_H:,}, FP_W = {FP_W:,}): a rigid rotation about the plane center. Rail positions: "
-                f"left X={FP_X_L}mm, right X={FP_X_R:,}mm.*")
+    rows.append(f"*Skate depths in mm from the pinhole wall, about the mid-rail center ({MID_DEPTH:,.0f}mm): the depth of "
+                f"each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns "
+                f"the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning "
+                f"rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail "
+                f"positions: left X={FP_X_L}mm, right X={FP_X_R:,}mm.*")
     return "\n".join(rows)
 
 
 def render_edges(center: float, tilt: float, swing: float) -> str:
     c = corners(center, tilt, swing)
+    if tilt and swing:
+        return ("corners " + ", ".join(f"{k} {pinhole_distance(c[k]):,.0f}" for k in ("TL", "TR", "BL", "BR"))
+                + "mm from the pinhole")
     if tilt:
         return (f"top edge {pinhole_distance(c['TL']):,.0f}mm, bottom edge {pinhole_distance(c['BL']):,.0f}mm "
                 f"from the pinhole")
@@ -154,6 +239,7 @@ BLOCKS = {
     "focus-sharpness": ("subject-composition-report.md", emit_focus_sharpness),
     "pose-table": ("film-plane-mechanism-report.md", emit_pose_table),
     "render-table": ("distortion-renders.md", emit_render_table),
+    "combined-limit": ("film-plane-mechanism-report.md", emit_combined_limit),
 }
 
 
@@ -163,7 +249,7 @@ def _pat(key):
 
 
 def run(write: bool) -> list:
-    errs = []
+    errs = check_limits()
     for key, (doc, fn) in BLOCKS.items():
         try:
             body = fn()

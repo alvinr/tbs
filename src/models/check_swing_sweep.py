@@ -6,7 +6,8 @@ transport, but every model draws them deployed, so the clash checker never sees 
 Builds the swinging assembly in-process (generate_lighttrap_model — the "Panel Swing" dynamic component), samples
 its faces into a point cloud, and sweeps every point through 0..SWING_LOCK_DEG about (PIVOT_X, PIVOT_YD). Each FIXED
 part near the pinhole wall (built in-process from the overview) is tested against the sweep; a part is hit when
-any swept point passes inside its box. Parts that are removed, stowed or folded for transport are excluded by name.
+any swept point passes inside its box. Parts that are removed, stowed or folded for transport are excluded by name; the left film-rail STUBS + their L brackets
+stay (only the removable sections lift out), so they are tested.
 
     python3 src/models/check_swing_sweep.py            # report; exit 1 on a hit
     python3 src/models/check_swing_sweep.py --margin 25  # also flag parts the sweep passes within 25mm of
@@ -31,8 +32,20 @@ TRANSPORT_AWAY = re.compile(r"removable|evap cooler \(|flex duct|push-in couplin
                             r"apron strip|label|ghost|leader", re.I)
 # Parts drawn inside the swing component that are NOT on the panel while it swings: the removable walkway grates and
 # pull-out apron strips (+ their latches) come out first, and the transport stays go on only once it is swung.
+TRANSPORT_STAYS = re.compile(r"U-rail STUB|Rail far flange|FP far-left|Rail joint L bracket|Rail joint thumb screw", re.I)   # TL/BL film-rail parts that stay put for transport: the stub, its far-wall flange + bolts, its far-joint L + thumb screw
+# the swing DC builds the full panel then ERASES the un-split corners + full-width seals (generate_lighttrap_model), and the
+# fixed film-plane left rig is emitted inside the same ruby block — neither swings
+SWING_ERASED = re.compile(r"^(EPDM seal left|EPDM seal right|EPDM seal bottom L$|EPDM seal bottom R$|EPDM seal top$)"
+                          r"|^(U-rail|Rail far flange|Rail joint|Bridge |Saddle|Seat |FP |Hub )")
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
-_REGION = (-1000, 2700, -45, 1200, 0, 2400)   # X, Yd, Z window that the swing can reach near the door end
+_REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)
+# The light trap's OWN fixed parts (lighttrap ruby): the door frame, the fixed left box + ply, the fixed far strip.
+# Their EPDM / brush seals are designed contacts; and a part the closed leaf already touches is only a hit if the
+# swing still runs into it past LT_START_DEG (the first fraction of a degree is the seal/butt line opening).
+LT_FIXED_COMPONENTS = ("Fixed Door Frame", "Fixed left panel", "Fixed far box")
+LT_DESIGNED_CONTACT = re.compile(r"EPDM|brush|bristle", re.I)
+LT_START_DEG = 0.5
+LT_SWING_THROUGH = re.compile(r"Cam latch", re.I)   # leaf parts that pass THROUGH the fixed box by design (the released cam + shank leave by its slot)
 
 
 def _faces(ruby):
@@ -100,13 +113,13 @@ def _bbox(P, v):
     return [min(q[i] for q in Q) for i in range(3)] + [max(q[i] for q in Q) for i in range(3)]
 
 
-def swing_points():
+def swing_points(skip=None):
     import generate_lighttrap_model as lt
     ruby = lt.generate_ruby()
     blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
     pts = []
     for name, P, v in _faces(blk):
-        if not SWING_NOT_MOVING.search(name):
+        if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name) and not (skip and skip.search(name)):
             pts += _sample(P, v)
     return pts
 
@@ -123,7 +136,7 @@ def obstacles():
         if m: comp_of.setdefault(m.group(1), comp)
     boxes = {}
     for name, P, v in _faces(ruby):
-        if comp_of.get(name) not in OBSTACLE_COMPONENTS or TRANSPORT_AWAY.search(name):
+        if comp_of.get(name) not in OBSTACLE_COMPONENTS or (TRANSPORT_AWAY.search(name) and not TRANSPORT_STAYS.search(name)):
             continue
         b = _bbox(P, v)
         if name.startswith("Walkway Near"):                  # its door-end lift-out section is out for transport
@@ -139,6 +152,25 @@ def obstacles():
     return boxes
 
 
+def lt_obstacles():
+    """The light trap's own fixed parts (LT_FIXED_COMPONENTS), from the lighttrap ruby, minus the designed seal contacts."""
+    import generate_lighttrap_model as lt
+    ruby = lt.generate_ruby()
+    comp_of, comp = {}, None
+    for line in ruby.split("\n"):
+        m = re.match(r"\s*# ═══ (.*) ═══", line)
+        if m: comp = m.group(1)
+        m = re.search(r'grp\.name = "([^"]*)"', line)
+        if m: comp_of.setdefault(m.group(1), comp)
+    boxes = {}
+    for name, P, v in _faces(ruby):
+        if comp_of.get(name) not in LT_FIXED_COMPONENTS or LT_DESIGNED_CONTACT.search(name):
+            continue
+        b = _bbox(P, v)
+        boxes[(comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))] = b
+    return boxes
+
+
 def stowed():
     """Items carried INSIDE for transport, at their stowed positions (tbs_constants) — the swing must clear them too."""
     import tbs_constants as t
@@ -147,16 +179,74 @@ def stowed():
     return {"Evap cooler (stowed)": [t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z,
                                      t.EVAP_STOW_X + t.EVAP_W, t.EVAP_STOW_YD + t.EVAP_D, t.EVAP_STOW_Z + t.EVAP_H],
             "Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
-                                               sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W]}
+                                               sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W],
+            "Left rail sections (stowed on the far walkway)": [t.FP_RAIL_STOW_X0, t.FP_RAIL_STOW_YD[0], t.WALKWAY_H,
+                                                              t.FP_RAIL_STOW_X0 + t.LEFT_CUT_YD - t.FP_CORNER_SEAT_PLATE_T, t.FP_RAIL_STOW_YD[1] + t.FP_RAIL_WEB,
+                                                              t.WALKWAY_H + t.FP_RAIL_FLANGE]}
+
+
+def swing_boxes():
+    """The swinging parts' boxes in the leaf's closed-pose coords (each built axis-aligned there): the reverse test
+    rotates fixed-part points back through the swing into this frame, which catches a small fixed part buried
+    inside a big moving solid (its faces never pass through the small part, so the surface sampling misses it)."""
+    import generate_lighttrap_model as lt
+    ruby = lt.generate_ruby()
+    blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
+    return [(name, _bbox(P, v)) for name, P, v in _faces(blk) if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name)]
+
+
+def _arc_hits_rect(px, py, r, a_lo, a_hi, x0, y0, x1, y1):
+    """True when the arc of radius r about (px, py), from angle a_lo to a_hi (a_hi - a_lo < 2π), touches the
+    closed rectangle [x0, x1] × [y0, y1]: a connected arc meets it only if an end lies inside or it crosses an edge."""
+    for a in (a_lo, a_hi):
+        X, Y = px + r * math.cos(a), py + r * math.sin(a)
+        if x0 <= X <= x1 and y0 <= Y <= y1:
+            return True
+    if r <= 0.0:
+        return False
+    span, tau = a_hi - a_lo, 2 * math.pi
+    for xe in (x0, x1):
+        c = (xe - px) / r
+        if -1.0 <= c <= 1.0:
+            t = math.acos(c)
+            for a in (t, -t):
+                if y0 <= py + r * math.sin(a) <= y1 and (a - a_lo) % tau <= span:
+                    return True
+    for ye in (y0, y1):
+        c = (ye - py) / r
+        if -1.0 <= c <= 1.0:
+            t = math.asin(c)
+            for a in (t, math.pi - t):
+                if x0 <= px + r * math.cos(a) <= x1 and (a - a_lo) % tau <= span:
+                    return True
+    return False
+
+
+def _buried(b, boxes, px, py, ang, margin, a_start=0.0):
+    """True when a point of fixed box b, swept back through a_start..ang about the pivot, lies inside a swinging box (+margin)."""
+    x0, y0, z0, x1, y1, z1 = b
+    pts = [(x0 + (x1 - x0) * i / 3, y0 + (y1 - y0) * j / 3, z0 + (z1 - z0) * k / 3) for i in range(4) for j in range(4) for k in range(4)]
+    near = [q for _, q in boxes if q[2] - margin <= z1 and q[5] + margin >= z0]
+    for x, y, z in pts:
+        r, a0 = math.hypot(x - px, y - py), math.atan2(y - py, x - px)
+        for q in near:
+            if q[2] - margin <= z <= q[5] + margin and _arc_hits_rect(px, py, r, a0 - ang, a0 - a_start, q[0] - margin,
+                                                                      q[1] - margin, q[3] + margin, q[4] + margin):
+                return True
+    return False
 
 
 def run(margin=0.0):
     import tbs_constants as t
     px, py, ang = t.PIVOT_X, t.PIVOT_YD, math.radians(t.SWING_LOCK_DEG)
-    pts = swing_points()
-    polar = [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
+    boxes = swing_boxes()
+    pol = lambda pts: [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
+    polar_all, polar_lt = pol(swing_points()), pol(swing_points(LT_SWING_THROUGH))
     hits = []
-    for (comp, name, *_), b in obstacles().items():
+    boxes_lt = [(n, q) for n, q in boxes if not LT_SWING_THROUGH.search(n)]
+    obs = ([(k, b, 0.0, polar_all, boxes) for k, b in obstacles().items()]
+           + [(k, b, math.radians(LT_START_DEG), polar_lt, boxes_lt) for k, b in lt_obstacles().items()])
+    for (comp, name, *_), b, a_s, polar, bxs in obs:
         x0, y0, z0, x1, y1, z1 = b[0] - margin, b[1] - margin, b[2], b[3] + margin, b[4] + margin, b[5]
         cs = [(x0, y0), (x0, y1), (x1, y0), (x1, y1)]
         rmax = max(math.hypot(cx - px, cy - py) for cx, cy in cs)
@@ -165,10 +255,11 @@ def run(margin=0.0):
         for r, a0, z in polar:
             if not (z0 <= z <= z1 and rmin <= r <= rmax):
                 continue
-            n = max(2, int(r * ang / 4))                     # ≤4mm of arc per step
-            if any(x0 <= px + r * math.cos(a0 + ang * k / n) <= x1 and y0 <= py + r * math.sin(a0 + ang * k / n) <= y1
-                   for k in range(n + 1)):
+            if _arc_hits_rect(px, py, r, a0 + a_s, a0 + ang, x0, y0, x1, y1):
                 hits.append((comp, name, b)); break
+        else:
+            if (b[4] - b[1]) * (b[3] - b[0]) < 400 * 400 and _buried(b, bxs, px, py, ang, margin, a_s):   # small fixed parts only
+                hits.append((comp, name, b))
     return hits
 
 

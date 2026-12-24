@@ -98,7 +98,7 @@ The first print after a resupply finds IBC-3 empty, so it runs wash 1 on Blue; t
 **Water balance — recovered vs. consumed.** Of the <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l -->L Blue supply,
 ~<!-- BEGIN fact:recovered_l -->1,245<!-- END fact:recovered_l -->L is recovered into the collection totes (Brown + Waste,
 ~<!-- BEGIN fact:collection_fill_l -->622<!-- END fact:collection_fill_l -->L each) and ~<!-- BEGIN fact:lost_l -->465<!-- END fact:lost_l -->L (~<!-- BEGIN fact:loss_per_print_l -->31<!-- END fact:loss_per_print_l -->L per print) is open-process loss: water
-**carried out in the wet prints** (each full-plane muslin sheet, ~<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², leaves saturated),
+**carried out in the wet prints** (each full-plane muslin sheet, ~<!-- BEGIN fact:image_area_m2 -->7.99<!-- END fact:image_area_m2 --> m², leaves saturated),
 **evaporation** from the open spray-wash tray, and **unrecovered residual** (tray-surface film, the sump
 dead-volume below the P-04 pickup, hose and manifold hold-up). The loss is why two collection totes
 balance the supply — they are sized for the recovered fraction, not full throughput. The
@@ -147,7 +147,7 @@ X1 → CV-1 → Fill tee ──┬──→ BV-16 → IBC-1 top cap
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
 - **Fill:** one external bulkhead (X1) takes a pressurized supply hose through CV-1 to the fill tee. The fill valves (**BV-16** IBC-1, **BV-17** IBC-2) send it into one cap at a time: fill IBC-1, then IBC-2
-- **Venting:** every tote breathes through a passive 2" NPS pressure/vacuum vent (Cary 26BX34, preset 1.0 psi, 0.5 psi vacuum) set in its bottle top beside the cap, so it takes no handling in service or for transport ([Plumbing Report §3.1](plumbing-report.md))
+- **Venting:** every tote breathes through a passive 2" NPS pressure/vacuum vent (CPP HMVMN20MM027, opens at ~1.6 psi, ~0.02 psi vacuum) set in its bottle top beside the cap, so it takes no handling in service or for transport ([Plumbing Report §3.1](plumbing-report.md))
 
 ### 4.2 Brown System — Used Water Recycling
 
@@ -217,7 +217,7 @@ FROM 3W-DV-02 (heavily contaminated drain water)
 The tray and the spray-bar gantry are specified in the [Processing Tray & Spray Bar Report](processing-tray-and-spray-bar.md). Their role in the water system:
 
 - **Tray** — a permanent stainless steel tray on the optical-zone floor, sloped to a center pickup well. P-04 draws from the well through a hose that rises through the walkway grate, so neither the tray floor nor the container floor is penetrated.
-- **Spray bar** — a rolling gantry fed from BV-06 (spray on/off, above the selector BV-05) by a flexible hose; its <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> down-jet nozzles deliver either Blue (P-01) or Brown (P-02).
+- **Spray bar** — a rolling gantry fed from BV-06 (spray on/off, above the selector BV-05) by a flexible hose; its <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> down-jet nozzles deliver either Blue (P-01) or Brown (P-02).
 - **Liner** — a fresh 6-mil black LDPE sheet covers the tray each session, keeping prints off the stainless and simplifying cleanup.
 
 ---
@@ -263,6 +263,14 @@ supply from P-01 along the pinhole wall to BV-05 and the spray bar. The lines be
 skid run as a flat ribbon under the right-walkway grate. Routing detail is in the
 [Plumbing Report](plumbing-report.md) §7 and [Walkway Pipe Routing](walkway-routing-sections.md).
 
+**Equipment mounts on the skid.** The skid ply sits hard on the wall's inner flats, so nothing may stand
+proud of its back face. SV-02, 3W-DV-02 and ACC-02 each sit on an 18mm-ply offcut block that is glued and
+screwed to the skid from the ply's back face before the skid is hung (2 × #8 × 2in flat heads, countersunk
+flush). The blocks back the valves against their handles; the valves are held by the P-clips on their own
+pipes beside them. Each accumulator is held by a worm-drive band clamp round its body, threaded through a
+slot behind it: in ACC-02's cradle block on the skid, and through two slots in the corridor pump shirt for
+ACC-01.
+
 **External ports.** Three 2" NPT bulkheads with camlocks, stacked on the end-wall centerline, let the
 system be filled and drained from a bowser or tanker without opening the cargo doors:
 
@@ -279,7 +287,7 @@ each pump runs for the full volume ([Daily Consumption Report](daily-consumption
 assist would need the drain ports and their routing changed substantially, so it is not used. CV-1 stops backflow out of X1. Each port takes a tethered camlock dust
 cap whenever no hose is connected.
 
-Every tote fills through its top cap. The stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of headroom
+Every tote fills through its top cap. The stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm of headroom
 above the top-tier caps, so the cap fittings are low-profile and each line turns horizontal right above its port.
 
 ---

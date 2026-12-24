@@ -12,27 +12,27 @@ The pinhole wall is the scene-facing long side wall of the container — the pla
 
 ## 2. Wall Aperture
 
-The pinhole wall is corrugated ISO container steel. A **Ø150 aperture** is cut through the corrugation on the optical axis (pinhole center: X = <!-- BEGIN fact:pinhole_x_mm -->2,454<!-- END fact:pinhole_x_mm -->mm on the long axis). It clears the front board's Ø110 scene-side taper bore with margin.
+The pinhole wall is corrugated ISO container steel. A **Ø150 aperture** is cut through the corrugation on the optical axis (pinhole center: X = <!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm on the long axis). It clears the front board's Ø110 scene-side taper bore with margin.
 
 ---
 
 ## 3. Wall-Frame Adapter
 
-Corrugated steel cannot seat a machined plate, so a flat **Ø240 × 6mm S275 steel adapter** is welded to the interior crests of the corrugation, concentric with the aperture. Its machined face is the optical datum. It carries:
+Corrugated steel cannot seat a machined plate, so a flat **Ø240 × 1/4in A36 steel adapter** is welded to the interior crests of the corrugation, concentric with the aperture. Its machined face is the optical datum. It carries:
 
-- **4× M6 tapped holes on a Ø150 circle** for the Ø180 front plate (the disc holder's mount pattern),
-- a **Ø120 aperture**, clearing the Ø110 taper bore, and
-- the flat face the front plate seals against.
+- **4× M6 tapped holes on a Ø150 circle** for the Ø7in front plate (the disc holder's mount pattern),
+- a **Ø120 aperture**, clearing the pinhole's widest ray, and
+- the flat face the front plate's neoprene gasket seals against.
 
 The adapter is drawn with the through-wall section on Disc Holder Sheet 3:
 
-![Pinhole Disc Holder — Sheet 3: Wall-Frame Adapter & Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
+![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
 ---
 
 ## 4. Front Board (the mount)
 
-The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-disc-holder-report.md)**: a Ø180 front plate that bolts to the adapter and clamps an interchangeable **Ø80 carrier** (a pinhole board, or a Copal/Compur lens board) with a retaining ring and four thumb screws. A carrier swap takes about 30 seconds without tools. The mechanism, drawings, tolerances and parts are in that report.
+The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-disc-holder-report.md)**: a Ø7in two-plate front plate (waterjet-cut 6061) that bolts to the adapter and clamps an interchangeable **Ø80 carrier** (a pinhole board, or a Copal/Compur lens board) with a retaining ring and four star knobs. A carrier swap takes about 30 seconds without tools. The mechanism, drawings, tolerances and parts are in that report.
 
 ---
 
@@ -41,7 +41,7 @@ The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-di
 Three joints keep light out:
 
 - **Adapter → container wall:** a continuous weld around the adapter, so there is no light path past it.
-- **Front plate → adapter:** a 2.5mm black nitrile **O-ring** in the **Ø171 face groove** on the plate's adapter face, outside the bolt circle so it also blocks light along the tapped holes, compressed by the 4× M6 mount bolts.
+- **Front plate → adapter:** a full-face **3/32in black neoprene gasket** (Ø7in × Ø125, with the four bolt holes), so it also blocks light along the tapped holes, compressed by the 4× M6 mount bolts.
 - **Carrier → front plate:** the neoprene washer under the carrier ([Disc Holder §5](pinhole-disc-holder-report.md)).
 
 The carrier is the only intended opening. Between exposures and during loading, a light-tight **dark slide** covers the aperture.
@@ -56,7 +56,7 @@ The adapter plate and the aperture dark slide are in the **[Master Shopping List
 
 ## 7. See Also
 
-- [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) — the interchangeable pinhole/lens mount (Ø80 carrier, retaining ring, thumb screws) that bolts to the adapter.
+- [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) — the interchangeable pinhole/lens mount (Ø80 carrier, retaining ring, star knobs) that bolts to the adapter.
 - [Pinhole Optics Report](pinhole-optics-report.md) — pinhole diameter, f-number, exposure.
 - [Lens Options](lens-options.md) — large-format lens choices and coverage.
 - [Film Plane Mechanism](film-plane-mechanism-report.md) — the rear standard, where focus (for a lens) and all perspective movements live.

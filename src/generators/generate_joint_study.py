@@ -29,11 +29,11 @@ DIM = "#404040"
 
 
 def dimv(ax, x, y0, y1, txt, off=0):
-    draw_dim_v(ax, x, y0, y1, txt, offset=6, fs=5.5, color=DIM, lw=0.8, font=FONT)
+    draw_dim_v(ax, x, y0, y1, txt, fs=5.5, color=DIM, lw=0.8, font=FONT)
 
 
 def dimh(ax, x0, x1, y, txt):
-    draw_dim_h(ax, x0, x1, y, txt, offset=6, fs=5.5, color=DIM, lw=0.8, font=FONT)
+    draw_dim_h(ax, x0, x1, y, txt, fs=5.5, color=DIM, lw=0.8, font=FONT)
 
 
 def lead(ax, x0, y0, x1, y1, txt, ha="left", color=OUT):

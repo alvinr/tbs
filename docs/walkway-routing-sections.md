@@ -35,7 +35,7 @@ from the pinhole wall across to the plumbing corridor. (Sections
 ![TBS-001 — Walkway Routing Section B-B: near-end ribbon under the right walkway](assets/walkway-sections-sheet1.png)
 
 Cut near the **pinhole‑wall end of the ribbon (Yd ≈ 62)**. The four lanes run side‑by‑side on
-a 26 mm pitch at **Z104.5 — flush**, their crowns at the grate underside, in the clear
+a 34mm pitch at **Z104.5 — flush**, their crowns at the grate underside, in the clear
 channel between the two 2×1×0.120in (50.8 × 25.4mm) long beams, sitting **above the tray rim**.
 A welded 25 × 3mm flat-bar cross‑brace between the beams carries the ribbon at each support station.
 Off‑section each lane turns up the pinhole wall to its skid connection — the brown P‑02 line to
@@ -84,8 +84,8 @@ real X run**. Where two runs cross, the rear one breaks flush at the front one's
 (**blue in front, then brown, then gray waste**) is a drawing convention for legibility, **not** a
 depth statement — true depth is the Yd the projection drops. The pump column (P‑01 · P‑04 · P‑05 ·
 P‑03 + ACC‑01), the frame uprights and the rear panel are **ghosted context**; the bottom Yd‑rails
-float on the **Z20 sub‑plate + foot‑plate stack** (front rail narrowed, top Z55; back rail full RHS,
-top Z70.8). The IBC tote‑fill and draw lines, which belong to the IBC stack, are omitted here
+float on the **Z20.6 sub‑plate + foot‑plate stack** (front rail narrowed, top Z58.7; back rail full RHS,
+top Z71.4). The IBC tote‑fill and draw lines, which belong to the IBC stack, are omitted here
 — they are drawn in the [IBC‑stacking](ibc-stacking-report.md) plumbing views. The legend numbers every run.
 
 ## 6. Section F‑F — Through the Far Cantilever

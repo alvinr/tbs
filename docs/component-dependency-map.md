@@ -46,8 +46,8 @@ bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Pinhole X position (long axis) | <!-- BEGIN cdm:PH_X -->2,454<!-- END cdm:PH_X -->mm | `PH_X` |
-| Pinhole center height | <!-- BEGIN cdm:PH_H -->1,194<!-- END cdm:PH_H -->mm | `PH_H` |
+| Pinhole X position (long axis) | <!-- BEGIN cdm:PH_X -->2,442<!-- END cdm:PH_X -->mm | `PH_X` |
+| Pinhole center height | <!-- BEGIN cdm:PH_H -->1253.5<!-- END cdm:PH_H -->mm | `PH_H` |
 | Pinhole diameter | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D -->mm | `PH_D` |
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | `PH_FNO` |
 | Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | `PH_F` (= `C_WID`) |
@@ -80,6 +80,10 @@ interchangeable pinhole/lens plate.*
 | Cross-slide X travel (swing) | ~263mm | `XSLIDE_X_TRAVEL` |
 | Cross-slide stroke (spec) | <!-- BEGIN cdm:XSLIDE_STROKE -->300<!-- END cdm:XSLIDE_STROKE -->mm | `XSLIDE_STROKE` |
 | Cross-slides total (2/corner) | <!-- BEGIN cdm:XSLIDE_N -->8<!-- END cdm:XSLIDE_N --> | `XSLIDE_N` |
+| Rail-end joint top above the rail's bottom face (saddles, far-left flanges, coped TL / TR ends) | <!-- BEGIN cdm:FP_JOINT_TOP_H -->50<!-- END cdm:FP_JOINT_TOP_H -->mm | `FP_JOINT_TOP_H`, `FP_RAIL_COPE_D` |
+| TL / TR end cope, from the wall's inner face | <!-- BEGIN cdm:FP_RAIL_COPE_YD -->36<!-- END cdm:FP_RAIL_COPE_YD -->mm | `FP_RAIL_COPE_YD` |
+| Rail-end joints → container top side rail (assumed): under it / short of its face | <!-- BEGIN cdm:FP_JOINT_RAIL_CLR -->16<!-- END cdm:FP_JOINT_RAIL_CLR -->mm / <!-- BEGIN cdm:FP_COPE_RAIL_CLR -->6<!-- END cdm:FP_COPE_RAIL_CLR -->mm | `FP_JOINT_RAIL_CLR`, `FP_COPE_RAIL_CLR` (from `TOP_RAIL_Z0`, `TOP_RAIL_YD0`) |
+| Far-left flange + exterior plate, seat under the stub | 135 × 100mm, 40 × 80mm | `FP_FAR_FLANGE_*`, `FP_FAR_BOLT_*`, `FP_STUB_SEAT_*`, `FP_STUB_GUSSET_H` |
 
 *Components (a fixed-size rigid plane on slide-and-clamp corners): 2"×2"×1/8" **plain-6061
 aluminum** angle frame (expendable) + corner L-brackets, 4× **3×1.5 6061 Al U-channel** depth rails
@@ -87,7 +91,7 @@ aluminum** angle frame (expendable) + corner L-brackets, 4× **3×1.5 6061 Al U-
 on Ø10 304 axle pins), **8× 304 flat-bar cross-slides (Z tilt + X swing) on UHMW self-lube pads +
 adjustable gibs** (the 2-axis corner stage that absorbs the rigid-rotation arc travel), 4× **Belden
 SSNBUJ750x3/8KB U-joints** (stainless, factory-booted (integral)), 12× cam-lever rail clamps, **single rigid ACM
-backing panel**, <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> threaded encased magnets
+backing panel**, <!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> threaded encased magnets
 at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip (muslin mount, all four edges). The plane stays a fixed-size flat rectangle — it does not
 stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 
@@ -99,14 +103,15 @@ stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Pinhole X (holder centers here) | <!-- BEGIN cdm:PH_X -->2,454<!-- END cdm:PH_X -->mm | `PH_X` |
-| Front plate Ø | Ø<!-- BEGIN cdm:PDH_PLATE_OD -->180<!-- END cdm:PDH_PLATE_OD --> | `PDH_PLATE_OD` |
+| Pinhole X (holder centers here) | <!-- BEGIN cdm:PH_X -->2,442<!-- END cdm:PH_X -->mm | `PH_X` |
+| Front plate Ø | Ø<!-- BEGIN cdm:PDH_PLATE_OD -->177.8<!-- END cdm:PDH_PLATE_OD --> | `PDH_PLATE_OD` |
 | Standard pinhole Ø | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D --> | `PH_D` (Rayleigh optimum) |
 
-*Components: ICP-01 Ø180×18mm 6061-T6 front plate (4× M6 mount @ Ø150; Ø90 scene taper
-→ Ø40 aperture; Ø52 disc counterbore; 4× M5 taps @ Ø74), neoprene light-seal washer (Ø56×Ø40×1.5),
+*Components: ICP-01 Ø7in front plate, two waterjet-cut 6061-T6 plates (ICP-01B 3/8in: straight Ø72 bore;
+ICP-01A 1/4in: Ø82 through-hole = the carrier seat, 4× M6 taps @ Ø100; both 4× Ø7 mount @ Ø150) on a 3/32in
+neoprene full-face gasket, neoprene light-seal washer (Ø82×Ø72×1/16in),
 interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/3 lens board), ICP-03 circular retaining ring
-(Ø90 OD × Ø44 bore × 5), 4× M5 knurled thumb screws. No tilt/swing — the board is fixed.*
+(Ø120 OD × Ø70 bore × 1/4in, waterjet), 4× M6 star knobs (Ø32, `PDH_TS_*`). No tilt/swing — the board is fixed.*
 
 *Reports: [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) §2/§3/§5/§6/§9 (mechanism overview, interchangeable discs, light sealing, wall mounting, parts list).*
 
@@ -119,9 +124,10 @@ interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/
 | Light-lock center X (cargo door end wall) | <!-- BEGIN cdm:DRUM_CX -->-420<!-- END cdm:DRUM_CX -->mm | `DRUM_CX` |
 | Fixed housing outer diameter | <!-- BEGIN cdm:DRUM_D -->800<!-- END cdm:DRUM_D -->mm | `DRUM_D` |
 | Housing radius | 450mm | `DRUM_R` / `LT_HOUSING_R` |
+| Housing rivet ring heel radius (rolled 1×1×1/8in steel angle, 4 segments) | <!-- BEGIN cdm:LT_HOUSING_RING_R -->395<!-- END cdm:LT_HOUSING_RING_R -->mm | `LT_HOUSING_RING_*` |
 | Drum outer radius (rotating) | <!-- BEGIN cdm:LT_DRUM_OR -->379<!-- END cdm:LT_DRUM_OR -->mm | `LT_DRUM_OR` |
 | Opening arc (each) | <!-- BEGIN cdm:LT_OPENING_DEG -->80<!-- END cdm:LT_OPENING_DEG -->° | `LT_OPENING_DEG` |
-| Top Z (walkway-lifted) | <!-- BEGIN cdm:DRUM_H_LT -->2,100<!-- END cdm:DRUM_H_LT -->mm | `DRUM_H_LT` |
+| Top Z (walkway-lifted) | <!-- BEGIN cdm:DRUM_H_LT -->2117.35<!-- END cdm:DRUM_H_LT -->mm | `DRUM_H_LT` |
 
 *Components: fixed Ø800 aluminum housing with two 80° openings (exterior + interior-onto-walkway,
 180° apart); single-opening C-shell rotating drum (Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->, ~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm --> bore, NO internal fins) — light-tight
@@ -140,9 +146,11 @@ pull handle (McMaster 1871A65), housing-to-panel neoprene compression strip. Rep
 | Panel width | <!-- BEGIN cdm:C_WID -->2,362<!-- END cdm:C_WID -->mm | `C_WID` |
 | Panel height | <!-- BEGIN cdm:C_HGT -->2,388<!-- END cdm:C_HGT -->mm | `C_HGT` |
 | Panel thickness | 120mm | — (hardcoded in scripts) |
+| Container cargo doorway (assumed, measure) | 2,292 × 2,340mm | `DOOR_OPENING_H`, `DOOR_OPENING_W` |
+| Fixed door frame | 2,332mm wide; header plate Z2,261–2,362.6 | `DOOR_FRAME_*`, `HEADER_PLATE_*`, `DOOR_TAB_*`, `DOOR_TIE_*`, `DOOR_SILL_*` |
 
 *Components: 2×2×0.120in steel frame, 1/8" HDPE plastic skins (both faces; 18mm-ply Fan-B mount band), 20mm EPDM compression
-gasket in machined channel + 2× vertical cut seals (Yd180/2287), vertical **Ø89×8mm CHS pivot
+gasket in machined channel + 2× vertical cut seals (Yd180/2287), vertical **Ø89 (3.500in OD × 0.250in wall) pivot
 post** (rev10 — the reused film far-left upright, on a thrust collar + top/bottom hub bearings;
 structural sign-off) carrying the ~56° transport swing, 2× McMaster 1619A74 lift-and-turn cam latches,
 top + bottom wall stays (transport lock), Ø800mm housed revolving-door light-lock aperture in the
@@ -161,11 +169,11 @@ B2 punch-out bay.*
 | Fan A center height AFF (below X1, in corridor) | <!-- BEGIN cdm:FAN_A_H -->2,153<!-- END cdm:FAN_A_H -->mm | `FAN_A_H` |
 | Fan B center height AFF (low) | <!-- BEGIN cdm:FAN_B_H -->700<!-- END cdm:FAN_B_H -->mm | `FAN_B_H` |
 | Fan A Yd position (above the X1 fill port, plumbing corridor) | <!-- BEGIN cdm:FAN_A_YD -->1,181<!-- END cdm:FAN_A_YD -->mm | `FAN_A_YD` |
-| Fan B Yd position (near pinhole wall, near corner — rev9/B2 swap) | <!-- BEGIN cdm:FAN_B_YD -->416.5<!-- END cdm:FAN_B_YD -->mm | `FAN_B_YD` |
+| Fan B Yd position (near pinhole wall, near corner — rev9/B2 swap) | <!-- BEGIN cdm:FAN_B_YD -->416<!-- END cdm:FAN_B_YD -->mm | `FAN_B_YD` |
 | Baffle duct depth | <!-- BEGIN cdm:DUCT_DEPTH -->300<!-- END cdm:DUCT_DEPTH -->mm | `DUCT_DEPTH` |
 | Baffle duct height | <!-- BEGIN cdm:DUCT_HEIGHT -->200<!-- END cdm:DUCT_HEIGHT -->mm | `DUCT_HEIGHT` |
 | Fan A shadow margin (from cone) | <!-- BEGIN cdm:FAN_A_MARGIN -->869<!-- END cdm:FAN_A_MARGIN -->mm | `FAN_A_MARGIN` |
-| Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->40<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
+| Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->1,709<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
 
 *Components: Fan A — 150mm compact axial panel fan, sealed end wall, exhaust, Circuit A,
 in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor directly **above the X1 fill port** — the only
@@ -196,9 +204,9 @@ flexible coiled cable (with swing slack) from the fixed door frame (Circuit B).*
 | Inverter mount X / Z | 1910 / 1,180mm | `INVERTER_X`/`INVERTER_Z` |
 | Inverter W×H×D | 120×235×72mm | `INVERTER_W`/`INVERTER_H`/`INVERTER_D` |
 
-*Component: **Hessaire MC18M** evaporative cooler (120V AC, <!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac -->W, 1,300 CFM run on low, 4.8 gal
+*Component: **Hessaire MC18M** evaporative cooler (120V AC, <!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac -->W, 1,300 CFM run on low, 4.8 gal
 reservoir), ground-placed outside on Circuit E. Powered by an **interior 12V→120V pure-sine
-inverter (Victron Phoenix 12/375 GFCI)** wall-mounted below the EP; ~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on the 12V bus. Cooled
+inverter (Victron Phoenix 12/375 GFCI)** wall-mounted below the EP; ~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus -->W on the 12V bus. Cooled
 air enters through a Ø200mm insulated flex duct to a wall penetration with light-safe baffle.
 AC isolation/GFCI/equipotential-bonding: [Electrical §7.6](electrical-report.md#ac-safety).*
 
@@ -219,7 +227,7 @@ AC isolation/GFCI/equipotential-bonding: [Electrical §7.6](electrical-report.md
 
 *Components: 3× 200W monocrystalline solar panels (roof-mounted), Victron SmartSolar MPPT 100/50,
 1× 100Ah LiFePO4 battery (<!-- BEGIN fact:battery_usable_wh -->1,200<!-- END fact:battery_usable_wh -->Wh standard; 2nd pack ghosted = plug-in → 200Ah / 2,400Wh),
-Victron Blue Smart IP65 shore charger, NEMA 5-15R weatherproof inlet, Blue Sea 5026 12-circuit
+Victron Blue Smart IP65 shore charger, NEMA 5-15P weatherproof inlet, Blue Sea 5026 12-circuit
 fuse block, IP65 enclosure (300×200×130mm). Battery protection chain: 200A MRBF terminal fuse →
 ML-RBS remote contactor → m-Series main disconnect; external emergency E-stop on the power-panel
 face trips the contactor (kills all DC from outside). 4 AWG ground wire + 8ft copper stake.*
@@ -235,17 +243,23 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Left edge X | <!-- BEGIN cdm:PUMP_X -->4,760<!-- END cdm:PUMP_X -->mm | `PUMP_X` |
+| Rear panel front face X | <!-- BEGIN cdm:CPANEL_X -->5,123<!-- END cdm:CPANEL_X -->mm | `CPANEL_X` (= `CPANEL_FRAME_X` + `IBC_BOX_DEPTH`) |
+| Pump shirt front face X | <!-- BEGIN cdm:CPANEL_SHIRT_X -->5,069<!-- END cdm:CPANEL_SHIRT_X -->mm | `CPANEL_SHIRT_X` (2-ply chase in front of the rear panel) |
+| Board width (Yd), both boards | <!-- BEGIN cdm:CPANEL_W -->165<!-- END cdm:CPANEL_W -->mm, from Yd <!-- BEGIN cdm:CPANEL_YD -->1096.8<!-- END cdm:CPANEL_YD --> | `CPANEL_W`, `CPANEL_YD` |
+| Rear panel height | <!-- BEGIN cdm:CPANEL_H -->2,120<!-- END cdm:CPANEL_H -->mm, Z <!-- BEGIN cdm:CPANEL_Z0 -->71.44<!-- END cdm:CPANEL_Z0 -->–<!-- BEGIN cdm:CPANEL_Z1 -->2191.44<!-- END cdm:CPANEL_Z1 --> | `CPANEL_H`, `CPANEL_Z0`, `CPANEL_Z1` |
+| Pump shirt height | <!-- BEGIN cdm:CPANEL_SHIRT_H -->1,575<!-- END cdm:CPANEL_SHIRT_H -->mm, Z <!-- BEGIN cdm:CPANEL_SHIRT_Z0 -->325<!-- END cdm:CPANEL_SHIRT_Z0 -->–<!-- BEGIN cdm:CPANEL_SHIRT_Z1 -->1,900<!-- END cdm:CPANEL_SHIRT_Z1 --> | `CPANEL_SHIRT_H`, `CPANEL_SHIRT_Z0`, `CPANEL_SHIRT_Z1` |
+| Pump column axis X | <!-- BEGIN cdm:CPANEL_PUMP_CX -->5,003<!-- END cdm:CPANEL_PUMP_CX -->mm | `CPANEL_PUMP_CX` |
+| Pump-zone front edge X | <!-- BEGIN cdm:PUMP_X -->4,946<!-- END cdm:PUMP_X -->mm | `PUMP_X` |
 | Pump-zone width (X, elevation) | <!-- BEGIN cdm:PUMP_W -->114<!-- END cdm:PUMP_W -->mm | `PUMP_W` |
-| Height range | 900–1,400mm | `PUMP_H_LO`, `PUMP_H_HI` |
-| Depth from pinhole wall | 1,046mm | `PUMP_YD` (= `CORRIDOR_YD_NEAR`) |
+| Height range (ACC-01 foot → P-03 head) | Z <!-- BEGIN cdm:PUMP_H_LO -->355<!-- END cdm:PUMP_H_LO -->–<!-- BEGIN cdm:PUMP_H_HI -->1,950<!-- END cdm:PUMP_H_HI -->mm | `PUMP_H_LO`, `PUMP_H_HI` |
+| Depth from pinhole wall | <!-- BEGIN cdm:PUMP_YD -->1,046<!-- END cdm:PUMP_YD -->mm | `PUMP_YD` (= `CORRIDOR_YD_NEAR`) |
 | Protrusion from panel | <!-- BEGIN cdm:PUMP_D -->114<!-- END cdm:PUMP_D -->mm | `PUMP_D` |
 
 *Components: 1/2" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
 two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote, all four capped (every tote drawn by dip tube through its cap; IBC-3 through BV-14, IBC-4 through BV-15; the IBC-3/IBC-4 outlets double as clean-outs),
 the Blue valve station (X1 → CV-1 → fill tee → BV-16 / BV-17 → both Blue caps; dip tubes → BV-12 / BV-13 → draw tee → BV-01 → P-01; every tote vented by a bottle-top pressure/vacuum breather), Circuit C.
-Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC plumbing corridor.*
+Mounted on the corridor plumbing panel in the IBC plumbing corridor: an 18mm exterior-ply rear panel recessed between the deep-box frame's rear uprights + an 18mm pump shirt in front of it (the Circuit C cables run in the chase between them); built by `generate_corridor_water_panel.py` `rear_panel()`, drawn in `panel-layout.png` and electrical Sheet 4.*
 
 *Reports: [Plumbing](plumbing-report.md) §2.2/§2.3/§3/§6 (corridor pump zone P-01/P-02/P-03/P-05, accumulator ACC-01, valves, panel mounting); [Processing System](water-system-report.md) §7 (equipment layout).*
 
@@ -259,14 +273,14 @@ Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC p
 | IBC footprint width | <!-- BEGIN cdm:IBC_W -->1,200<!-- END cdm:IBC_W -->mm | `IBC_W` |
 | IBC footprint depth | <!-- BEGIN cdm:IBC_D -->1,000<!-- END cdm:IBC_D -->mm | `IBC_D` |
 | Single tote height (1,000L caged) | <!-- BEGIN cdm:IBC_H_1000 -->1,160<!-- END cdm:IBC_H_1000 -->mm | `IBC_H_1000` |
-| Stacked height (2× 1,000L, direct-stack) | <!-- BEGIN cdm:IBC_H_STK_1000 -->2,320<!-- END cdm:IBC_H_STK_1000 -->mm | `IBC_H_STK_1000` |
+| Stacked height (2× 1,000L, direct-stack) | <!-- BEGIN cdm:IBC_H_STK_1000 -->2332.7<!-- END cdm:IBC_H_STK_1000 -->mm | `IBC_H_STK_1000` |
 | Near-column front depth from pinhole wall | <!-- BEGIN cdm:BLUE_IBC_Y -->46<!-- END cdm:BLUE_IBC_Y -->mm | `BLUE_IBC_Y` |
 | Far-column front depth from pinhole wall | <!-- BEGIN cdm:IBC_FAR_Y -->1,316<!-- END cdm:IBC_FAR_Y -->mm | `IBC_FAR_Y` |
 
 *Components: **4× 1,000L caged IBC totes** (Basco reference, 1,200×1,000×1,160), **direct-stacked**
 cage-on-cage in two columns (near: Brown developer + Blue #1; far: Waste + Blue #2) — Blue-on-top layout
 kept. Held by a **restraint DEEP 4-LEG BOX** at the corridor mouth (2×2×0.120in steel SHS front + back upright pairs
-450mm apart tied by rings + 50×20×3 front retaining bars in the 25mm tote↔film-rail gap + Simpson wall
+450mm apart tied by rings + 2×1×0.120in front retaining bars ¼in proud of the uprights (back face 0.95mm off the tote), screwed into L-cleats + wall
 joist-hangers + D-ring lashing + 4 floor feet) —
 NOT a load-bearing platform; the totes carry their own stack load. 1/2" PVC Sch-40 blue supply pipe, spray bar
 (¾" PVC), Blue fill = pressurized supply through each tote's **top cap** (X1, shared T), Brown/Waste drains pumped (X3/X4).
@@ -335,16 +349,16 @@ Equipment in the IBC corridor is shadow-free.*
 |-----------|-------|----------|
 | Transport swing angle | <!-- BEGIN cdm:SWING_LOCK_DEG -->56<!-- END cdm:SWING_LOCK_DEG -->° | `SWING_LOCK_DEG` |
 | Pivot post position | X=175mm, Yd=2,287mm | `PIVOT_X`, `PIVOT_YD` |
-| Pivot post | Ø89×8mm CHS (reused film far-left upright) | `PIVOT_POST_OD`, `PIVOT_POST_T` |
-| Lock mechanism | top + bottom wall stays (hook + eye + turnbuckle) | — |
-| Swung door clearance | +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_clearance_mm -->mm (bay front-right corner, to the closed-door inner face) | — |
+| Pivot post | 3.500in OD × 0.250in wall welded tube, Ø89 (reused film far-left upright) | `PIVOT_POST_OD`, `PIVOT_POST_T` |
+| Lock mechanism | top + bottom wall stays (jaw-jaw turnbuckle pinned to an eye on the near bay beam and one on the near wall; pushes and pulls) | `LT_STAY_EYE_*`, `LT_STAY_PANEL_YD`, `LT_STAY_ANCHOR_*`, `LT_STAY_Z` |
+| Swung door clearance | +<!-- BEGIN fact:swung_door_clearance_mm -->114<!-- END fact:swung_door_clearance_mm -->mm (bay front-right corner, to the closed doors' inner face) | `DOOR_HINGE_X`, `CARGO_DOOR_LEAF_T`, `CARGO_DOOR_INNER_X`; to the header plate: `SWUNG_HEADER_CLEARANCE_MM` |
 
-*Components: Ø89×8mm CHS pivot post on a thrust collar + top/bottom hub bearings (51118 thrust +
-2× Ø90 journal), 170×140×20 floor/roof mount plates (floor plate on the left floor-anchor sub-plate),
+*Components: Ø89 (3.500in OD × 0.250in wall) pivot post on a thrust collar + top/bottom hub bearings (51118 thrust +
+2× Ø90 journal), 170×140mm × ¾in floor mount plate on the left floor-anchor sub-plate, bolted roof bracket to the container's top side rail (`PIVOT_ROOF_*`, `TOP_RAIL_*`),
 drum support cage (2×2×0.120in steel SHS), top + bottom wall stays + 4-bolt wall anchor
-plates, 4× drop-in rail saddles + tapered dowels (for the removable left film rails).*
+plates.*
 
-*Reports: [Hinged Light-Trap Panel](hinged-panel-report.md) §5/§8.3 (rotating transport system + locking wall stays, swing-pivot hardware); [Equipment Layout](equipment-layout-report.md) §2.1/§4 (left-zone panel placement + transport-mode positions).*
+*Reports: [Hinged Light-Trap Panel](hinged-panel-report.md) §5/§8 swing-pivot row (rotating transport system + locking wall stays, swing-pivot hardware); [Equipment Layout](equipment-layout-report.md) §2.1/§4 (left-zone panel placement + transport-mode positions).*
 
 *Diagrams: container floor plan (FP), assembly overview plan view (AO), hinged panel sheet 4 (HP).*
 
@@ -359,15 +373,19 @@ plates, 4× drop-in rail saddles + tapered dowels (for the removable left film r
 | Tray near edge Yd | <!-- BEGIN cdm:PROC_TRAY_YD_NEAR -->80<!-- END cdm:PROC_TRAY_YD_NEAR -->mm | `PROC_TRAY_YD_NEAR` |
 | Tray far edge Yd | <!-- BEGIN cdm:PROC_TRAY_YD_FAR -->2,280<!-- END cdm:PROC_TRAY_YD_FAR -->mm | `PROC_TRAY_YD_FAR` |
 | Rim height | <!-- BEGIN cdm:PROC_TRAY_RIM -->50<!-- END cdm:PROC_TRAY_RIM -->mm | `PROC_TRAY_RIM` |
-| Dual-axis pitch | 1:200 (<!-- BEGIN cdm:PROC_TRAY_PITCH -->10<!-- END cdm:PROC_TRAY_PITCH -->mm fall) | `PROC_TRAY_PITCH` |
+| Floor fall (Yd only) | 1:200 (<!-- BEGIN cdm:PROC_TRAY_PITCH -->11<!-- END cdm:PROC_TRAY_PITCH -->mm fall) | `PROC_TRAY_PITCH` |
 | Sump X | <!-- BEGIN cdm:PROC_TRAY_DRAIN_X -->2,386<!-- END cdm:PROC_TRAY_DRAIN_X -->mm | `PROC_TRAY_DRAIN_X` |
 | Sump Yd | <!-- BEGIN cdm:PROC_TRAY_DRAIN_YD -->80<!-- END cdm:PROC_TRAY_DRAIN_YD -->mm | `PROC_TRAY_DRAIN_YD` |
-| Sump dimensions | 150 x 100 x 20mm | `PROC_TRAY_SUMP_W/D/Z` |
+| Pickup well (X × Yd) | <!-- BEGIN cdm:PROC_TRAY_SUMP_W -->180<!-- END cdm:PROC_TRAY_SUMP_W --> × <!-- BEGIN cdm:PROC_TRAY_SUMP_D -->100<!-- END cdm:PROC_TRAY_SUMP_D -->mm | `PROC_TRAY_SUMP_W/D` |
+| Pressed well depth below the gutter | <!-- BEGIN cdm:PROC_TRAY_WELL_DEPTH -->6.4<!-- END cdm:PROC_TRAY_WELL_DEPTH -->mm | `PROC_TRAY_WELL_DEPTH` |
+| Gutter offset (brake) | <!-- BEGIN cdm:PROC_TRAY_GUTTER_OFFSET -->7<!-- END cdm:PROC_TRAY_GUTTER_OFFSET -->mm | `PROC_TRAY_GUTTER_OFFSET` |
+| Gutter fall | 1:<!-- BEGIN cdm:PROC_TRAY_GUTTER_FALL -->400<!-- END cdm:PROC_TRAY_GUTTER_FALL --> | `PROC_TRAY_GUTTER_FALL` |
+| Pan panels | <!-- BEGIN cdm:PROC_TRAY_PANEL_N -->3<!-- END cdm:PROC_TRAY_PANEL_N --> × <!-- BEGIN cdm:PROC_TRAY_BLANK_W -->1,511<!-- END cdm:PROC_TRAY_BLANK_W -->mm blanks, <!-- BEGIN cdm:PROC_TRAY_SEAM_LAP -->42<!-- END cdm:PROC_TRAY_SEAM_LAP -->mm laps | `PROC_TRAY_PANEL_N`, `PROC_TRAY_BLANK_W`, `PROC_TRAY_SEAM_LAP` |
 
-*Components: 304 SS sheet (16-ga, 1.5mm), 2 panels field-bolted at center flange,
-pressed sump well (150x100x20mm), 5x tapered HDPE shim strips (50mm wide, 0-10mm),
-½" SS foot valve w/ strainer on ½" Sch-40 suction pipe, silicone gasket strip,
-M6x16 SS fasteners. No penetration of tray or container floor.
+*Components: 16 ga 304 SS sheet, 3 panels from 60 × 120in sheets field-bolted at 2 shingle laps,
+a brake-offset near-rim gutter on tapered HDPE gutter shims, a pressed pickup well in the middle panel, 5× tapered HDPE
+slope shim strips, 2 loose gutter wheel bridges for the spray-bar carriages, ½" low-profile pickup strainer (Lifegard R441008) on ½" Sch-40
+suction pipe, silicone seam sealant, M6×16 SS fasteners. No penetration of tray or container floor.
 Permanently installed — no removal for transport mode conversion.*
 
 *Reports: [Processing Tray & Spray Bar](processing-tray-and-spray-bar.md) §2/§5 (tray specification, HDPE shim slope, sump well, permanent installation, parts); [Processing System](water-system-report.md) §4.4 (processing tray & spray bar).*
@@ -382,7 +400,7 @@ Permanently installed — no removal for transport mode conversion.*
 | Deck height | <!-- BEGIN cdm:WALKWAY_H -->140<!-- END cdm:WALKWAY_H -->mm | `WALKWAY_H` |
 | Grate thickness (all sections) | <!-- BEGIN cdm:WALKWAY_GRATE_T -->25<!-- END cdm:WALKWAY_GRATE_T -->mm | `WALKWAY_GRATE_T` |
 | Bracket vertical leg | <!-- BEGIN cdm:WALKWAY_BRACKET_H -->200<!-- END cdm:WALKWAY_BRACKET_H -->mm | `WALKWAY_BRACKET_H` |
-| Bracket plate thickness | <!-- BEGIN cdm:WALKWAY_BRACKET_T -->8<!-- END cdm:WALKWAY_BRACKET_T -->mm | `WALKWAY_BRACKET_T` |
+| Bracket plate thickness | <!-- BEGIN cdm:WALKWAY_BRACKET_T -->7.94<!-- END cdm:WALKWAY_BRACKET_T -->mm | `WALKWAY_BRACKET_T` |
 | Bracket spacing | <!-- BEGIN cdm:WALKWAY_BRACKET_SPACING -->457<!-- END cdm:WALKWAY_BRACKET_SPACING -->mm | `WALKWAY_BRACKET_SPACING` |
 | Container rib spacing | <!-- BEGIN cdm:CONTAINER_RIB_SPACING -->457<!-- END cdm:CONTAINER_RIB_SPACING -->mm | `CONTAINER_RIB_SPACING` |
 | Right-walkway L-angle grate bearer | 1×1×3/16in steel angle | prose — [walkway-report §4.4](walkway-report.md); no constant (#26) |
@@ -399,9 +417,9 @@ Right: cantilever rectangle — a closed 2×1×0.120in steel frame (2 long beams
 where the long beams cross), on wall cleats at the left corners and combined corner plates (shared with
 the bottom film rail BR) at the right corners. No floor contact, no roof penetrations — clears IBC stack entirely.
 
-Left: removable lift-out, 25mm grating resting on butt joints (no brackets —
-panel conflict, must remove before the panel swings to transport). No floor contact on
-any section. 4 removable sections.*
+Left: lift-out 25mm grating on 5 fixed floor-leg cantilever brackets (no wall brackets —
+panel conflict); the grate lifts out before the panel swings to transport, the brackets stay
+bolted to the floor outside the tray. 4 removable sections.*
 
 *Reports: [Walkway](walkway-report.md) §3/§4/§5/§8 (near/far wall-cantilevered, right cantilever rectangle, left removable lift-out, grating spec).*
 
@@ -419,13 +437,13 @@ Every generator script, its output PNGs, and the subsystems it renders.
 | **LOS** | `generate_line_of_sight.py` | `diagrams/line-of-sight.png` | 1, 2, 3, 5, 9, 10, 11, 12, 13, 14 |
 | **AO** | `generate_assembly_overview.py` | `diagrams/assembly-overview.png`<br>`diagrams/assembly-overview-fp.png`<br>`diagrams/assembly-overview-plan.png` | 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 |
 | **AF** | `generate_assembly_fabrication.py` | `diagrams/assembly-fab-sheet1.png`<br>`diagrams/assembly-fab-sheet2.png` | 1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13 |
-| **FPM** | `generate_film_plane_mechanism.py` | `diagrams/film-plane-sheet1.png`<br>`diagrams/film-plane-sheet2.png`<br>`diagrams/film-plane-sheet3.png`<br>`diagrams/film-plane-sheet4.png` | 1, 2, 3 |
+| **FPM** | `generate_film_plane_mechanism.py` | `diagrams/film-plane-e1.png`<br>`diagrams/film-plane-e3.png`<br>`diagrams/film-plane-e5.png`<br>`diagrams/film-plane-e7.png` | 1, 2, 3 |
 | **FPD** | `generate_film_plane_distortion.py` | `diagrams/film-plane-distortion-r0.png` – `r5.png`<br>`diagrams/film-plane-distortion-summary.png` | 3 (optical simulation) |
 | **ES** | `generate_electrical_diagram.py` | `diagrams/electrical-sheet1.png`<br>`diagrams/electrical-sheet2.png` | 1, 7, 8, 9, 10 |
 | **WS** | `generate_water_system.py` | `diagrams/water-system-sheet1.png`<br>`diagrams/water-system-sheet2.png`<br>`diagrams/water-system-sheet3.png`<br>`diagrams/water-system-sheet4.png` | 1, 10, 11, 12, 13, 16 |
 | **HP** | `generate_hingepanel_diagram.py` | `diagrams/hingepanel-sheet1.png`<br>`diagrams/hingepanel-sheet2.png`<br>`diagrams/hingepanel-sheet3.png`<br>`diagrams/hingepanel-sheet4.png` | 1, 5, 6, 17 |
 | **LT** | `generate_ventilation_diagram.py` | `diagrams/ventilation-sheet1.png`<br>`diagrams/ventilation-sheet2.png` | 1, 5, 6, 7, 8 |
-| **PDH** | `generate_pinhole_disc_holder.py` | `diagrams/pinhole-disc-holder-sheet1.png`<br>`diagrams/pinhole-disc-holder-sheet2.png` | 2, 4 |
+| **PDH** | `generate_pinhole_disc_holder.py` | `diagrams/pinhole-disc-holder-sheet1.png` … `sheet5.png` | 2, 4 |
 | **WK** | `generate_walkway_diagram.py` | `diagrams/walkway-sheet1.png`<br>`diagrams/walkway-sheet2.png`<br>`diagrams/walkway-sheet3.png`<br>`diagrams/walkway-sheet4.png`<br>`diagrams/walkway-sheet5.png`<br>`diagrams/walkway-sheet6.png` | 1, 16, 17 |
 | **SC** | `generate_portrait_viz.py` | `diagrams/portrait-camera-schematic.png`<br>`diagrams/portrait-scale-comparison.png` | 1, 2 (optical visualization) |
 
@@ -467,8 +485,8 @@ scripts) so the 3D models stay in sync with the drawings — see the Workflow be
 
 | Model | Script | Output | Subsystems contained |
 |---|---|---|---|
-| **overview** | `src/models/generate_sketchup_model.py` | `models/overview.skp` + `src/models/overview.rb` | **1–18 (all)** — built as 25 tagged components (incl. lighting/wiring, spray-bar plumbing, fans, water hookups, the **ground solar array** (`solar_array()` + `tilted_slab()` — shared with the electrical model on a `Solar Array` tag), the `Combined Plate` tag). Its `spray_bar()` **reuses the spray-bar model's builders** (`generate_spraybar_model.build_beam/build_carriages/build_feed_pole`), and `light_trap_drum()` + `light_trap_frame()` **reuse the light-trap model's `lt.drum()` + `lt.door_frame()`** (the door frame + top/bottom seal lips that block light) — so all stay in sync; rebuild overview whenever the spray-bar **or** light-trap model changes. Its `walkways()` includes the wall-cantilevered **gusset brackets** (`walkway_brackets()`: near & far long walls at <!-- BEGIN fact:container_rib_spacing_mm -->457<!-- END fact:container_rib_spacing_mm -->mm rib centers — standard 8mm/150mm-leg/300mm-arm with 3× M12, the five widened EP/battery-zone brackets 10mm/200mm-leg/500mm-arm with 4× M12, per Sheet 7) that carry the near/far decks, AND the **left floor-leg cantilever brackets** (foot + 2×2 post + arm to X580, 3 extended to X880 on the punch-out), added by **reusing the walkway model's shared `left_floor_cantilevers()`** (lazy import) so the support design can't drift between the two models. **NB:** `walkway_brackets()` is still a parallel copy of the walkway model's `_cantilever_parts()` — keep the two in sync (see [[project-walkway-bracket-duplication]]). **NB2:** `electrical()` now draws the **EP enclosure internals** (ghosted IP65 shell + MPPT + Blue Sea 5026 fuse stack A–G + +/− busbars + m-Series disconnect + disconnect→busbar link) as a **parallel copy of the electrical model's `power_core()`** — keep the two in sync. The **BR film-plane rail anchor** (combined corner plate, shared with the walkway right beam) is drawn ONCE on its own **`Combined Plate`** tag (`fp_combined_corner_plates()`) and included in BOTH the **Film Plane & Pinhole** and **Walkways** scenes — so it reads with either subsystem without duplicating/z-fighting; in the overview `walkways()` calls `right_walkway_cantilever(include_combined=False)` to omit it there, while walkway.skp keeps it inline. **Scenes:** Overview (all, labels off) + **Labeled** — same view with in-model `add_text` callouts on the major system components (`overview_labels()`: 10 anchored to each instance's bounds top-center + 6 **point-anchored** via `OVERVIEW_POINT_LABELS` for items not a single instance — **SOLAR ARRAY** (exterior), **FAN A** (IBC end), **FAN B** (door end) [the two live in one "Fans A & B" component spanning both ends], the **BATTERY BANK** [inside the Electrical component], and the **CCT-E INVERTER**; on a `Labels` tag shown only in this scene; see [[feedback-3d-model-labels]]). The leader format is `(Δx,Δy,Δz)` mm so wall-mounted callouts (pinhole, spray bar) pull OUT toward the viewer clear of the container — keep Δz modest so the label isn't clipped past the geometry-framed camera. Plus 6 grouped subsystem scenes (labels off). |
-| **spray-bar** | `src/models/generate_spraybar_model.py` | `models/spraybar.skp` + `src/models/spraybar.rb` | Spray-bar gantry detail — beam (**spans the full tray width, `PROC_TRAY_X±30`, matching the 2D `generate_spray_bar_diagram.py`; bugfix 2026-06-06 — the 3D beam had used the narrower `PROC_OPEN_X` print zone**) + side-mounted ¾" LDPE manifold + 39 90° down-jet nozzles (100mm pitch, in the open zone), wheel carriages (2 wheels/carriage, curved saddle axle clamps, top/bottom beam clamp plates), feed pole + ball joint with a **single center feed** into the side manifold, **processing tray** (floor + rim + sump). The two carriages are on their own **Carriage L / Carriage R** tags, and the small tray-floor reference patch is on its own **Tray Ref** tag (shown only in the carriage-only scenes — the Combined / Processing-Tray scenes have the real tray, so the ref patch no longer doubles up under the beam). **7 scenes:** Beam, Carriage Assembly, **One Carriage** (Carriage L only — no beam/tray, with a perpendicular close-up camera — `cdir`/standoff, not zoom_extents), Pole & Ball Joint, Processing Tray, Combined, **Labeled** (`spraybar_labels()` — `add_text` callouts; beam/carriage/nozzles/pole/manifold point-anchored; see [[feedback-3d-model-labels]]). The scene loop takes an optional `[x,y,z,standoff]` close-up target. **NB: avoid `"` in label text** — an unescaped quote closes the emitted Ruby string and silently corrupts the whole rebuild (hangs the send). Reads `SPRAY_BAR_*` and `PROC_TRAY_*` constants. |
+| **overview** | `src/models/generate_sketchup_model.py` | `models/overview.skp` + `src/models/overview.rb` | **1–18 (all)** — built as 25 tagged components (incl. lighting/wiring, spray-bar plumbing, fans, water hookups, the **ground solar array** (`solar_array()` + `tilted_slab()` — shared with the electrical model on a `Solar Array` tag), the `Combined Plate` tag). Its `spray_bar()` **reuses the spray-bar model's builders** (`generate_spraybar_model.build_beam/build_carriages/build_feed_pole`), and `light_trap_drum()` + `light_trap_frame()` **reuse the light-trap model's `lt.drum()` + `lt.door_frame()`** (the door frame + top/bottom seal lips that block light) — so all stay in sync; rebuild overview whenever the spray-bar **or** light-trap model changes. Its `walkways()` includes the wall-cantilevered **gusset brackets** (`walkway_brackets()`: near & far long walls at <!-- BEGIN fact:container_rib_spacing_mm -->457<!-- END fact:container_rib_spacing_mm -->mm rib centers — standard 8mm/150mm-leg/300mm-arm with 3× M12, the five widened EP/battery-zone brackets 10mm/200mm-leg/500mm-arm with 4× M12, per Sheet E2) that carry the near/far decks, AND the **left floor-leg cantilever brackets** (foot + 2×2 post + arm to X580, 3 extended to X880 on the punch-out), added by **reusing the walkway model's shared `left_floor_cantilevers()`** (lazy import) so the support design can't drift between the two models. **NB:** `walkway_brackets()` is still a parallel copy of the walkway model's `_cantilever_parts()` — keep the two in sync (see [[project-walkway-bracket-duplication]]). **NB2:** `electrical()` now draws the **EP enclosure internals** (ghosted IP65 shell + MPPT + Blue Sea 5026 fuse stack A–G + +/− busbars + m-Series disconnect + disconnect→busbar link) as a **parallel copy of the electrical model's `power_core()`** — keep the two in sync. The **BR film-plane rail anchor** (combined corner plate, shared with the walkway right beam) is drawn ONCE on its own **`Combined Plate`** tag (`fp_combined_corner_plates()`) and included in BOTH the **Film Plane & Pinhole** and **Walkways** scenes — so it reads with either subsystem without duplicating/z-fighting; in the overview `walkways()` calls `right_walkway_cantilever(include_combined=False)` to omit it there, while walkway.skp keeps it inline. **Scenes:** Overview (all, labels off) + **Labeled** — same view with in-model `add_text` callouts on the major system components (`overview_labels()`: 10 anchored to each instance's bounds top-center + 6 **point-anchored** via `OVERVIEW_POINT_LABELS` for items not a single instance — **SOLAR ARRAY** (exterior), **FAN A** (IBC end), **FAN B** (door end) [the two live in one "Fans A & B" component spanning both ends], the **BATTERY BANK** [inside the Electrical component], and the **CCT-E INVERTER**; on a `Labels` tag shown only in this scene; see [[feedback-3d-model-labels]]). The leader format is `(Δx,Δy,Δz)` mm so wall-mounted callouts (pinhole, spray bar) pull OUT toward the viewer clear of the container — keep Δz modest so the label isn't clipped past the geometry-framed camera. Plus 6 grouped subsystem scenes (labels off). |
+| **spray-bar** | `src/models/generate_spraybar_model.py` | `models/spraybar.skp` + `src/models/spraybar.rb` | Spray-bar gantry detail — beam (**spans the full tray width, `PROC_TRAY_X±30`, matching the 2D `generate_spray_bar_diagram.py`; bugfix 2026-06-06 — the 3D beam had used the narrower `PROC_OPEN_X` print zone**) + side-mounted ¾" LDPE manifold + 39 90° down-jet nozzles (100mm pitch, in the open zone), wheel carriages (two slotted wings per carriage, a wheel up through each, formed axle saddles, top/bottom beam clamp plates — geometry from `SPRAY_CARRIAGE_*` / `SPRAY_CLAMP_*`), feed pole + ball joint with a **single center feed** into the side manifold, **processing tray** (floor + rim + sump). The two carriages are on their own **Carriage L / Carriage R** tags, and the small tray-floor reference patch is on its own **Tray Ref** tag (shown only in the carriage-only scenes — the Combined / Processing-Tray scenes have the real tray, so the ref patch no longer doubles up under the beam). **7 scenes:** Beam, Carriage Assembly, **One Carriage** (Carriage L only — no beam/tray, with a perpendicular close-up camera — `cdir`/standoff, not zoom_extents), Pole & Ball Joint, Processing Tray, Combined, **Labeled** (`spraybar_labels()` — `add_text` callouts; beam/carriage/nozzles/pole/manifold point-anchored; see [[feedback-3d-model-labels]]). The scene loop takes an optional `[x,y,z,standoff]` close-up target. **NB: avoid `"` in label text** — an unescaped quote closes the emitted Ruby string and silently corrupts the whole rebuild (hangs the send). Reads `SPRAY_BAR_*` and `PROC_TRAY_*` constants. |
 | **ibc-stack** | `src/models/generate_ibc_model.py` | `models/ibc-stack.skp` + `src/models/ibc-stack.rb` | **v2 (`ibc-reconfig-v2`) — REBUILT 2026-06-14:** this is **THE canonical IBC 3D model** (the Sketchfab embed in `ibc-stacking-report.md`). Because it reuses the `ov` builders it now carries the full v2 design — `cp.frame()` = restraint DEEP 4-LEG BOX + exterior wall backing plates (was `ov.ibc_rack()`, a single front portal; before that a load-bearing platform), `ov.equipment_panel()` pulled **forward** to the corridor mouth (film-safe, X>4649), and the corridor + pinhole-wall plumbing (`cp.plumbing()` / `cp.drains_ports()` / `pw.kit()`): every tote connects through its **top cap** (a dip-tube draw + one inflow — X1 fill into the Blue caps, DV-01 recycle into IBC-3, the waste merge into IBC-4) + pumped X3/X4 drains. Re-sent + **`.skp` saved 2026-06-14** (the `ibc_labels()` panel-equipment anchors were moved forward to X≈4814–4854 to track the panel; Sketchfab re-upload is the manual step). IBC tote stacking arrangement at the IBC end. Reuses Overview builders: `ov.ibc_stack()` (4× 1,000L totes), `cp.frame()` (v2 restraint deep 4-leg box), `ov.equipment_panel()` (pump/filter), `ov.water_plumbing()`, `ov.water_hookups()` (exterior wall). Container is a low-alpha ghost. 5 tags (Context / IBC Tanks / IBC Frame / Plumbing & Panel / **Walkway Cantilever**) + a `Labels` tag. The **Walkway Cantilever** component (`ov.ibc_cantilever_arms()` — the 2 right-walkway support arms + upright clamps + M12 bolts that attach to the corridor uprights, rev12; single-sourced with the overview/walkway models). **5 scenes:** IBC Tanks, **IBC Frame** (the frame + the attached walkway cantilever arms — the `Walkway Cantilever` tag rides in this scene), Plumbing & Panel, Combined, **Labeled** (`ibc_labels()` — `add_text` callouts on the `Labels` tag, shown only in this scene; 19 callouts split by side. **Container/front side:** the near-column totes (BROWN developer + BLUE #1), the **SUMP PICKUP** riser, the **TO SPRAY BAR** Blue feed, **IBC FRAME**, and the **wet-end panel equipment** pulled out the front laid out as the panel reads — two pump columns (left ACC-01/P-04/P-01, right P-05/P-03/P-02) + three filters F1/F2/F3 below (pumps/filters/accumulator only, no pipes/valves). **Sealed-end side** (right-hand column): the far-column totes (WASTE + BLUE #2) plus the exterior bulkhead ports **X1** (fresh fill), **X3** (Brown drain-out), **X4** (Waste drain-out). Per the project rule every .skp gets a Labeled scene — see [[feedback-3d-model-labels]]). Rebuild whenever those `ov` builders or the IBC/plumbing constants change. |
 | **walkway** | `src/models/generate_walkway_model.py` | `models/walkway.skp` + `src/models/walkway.rb` | Processing-tray **perimeter walkway + how it's held up**, separated so the structure reads apart from the decks. 6 tagged components: **Walkways** (near + widened + far + left removable decks + drum-exit punch-out + the **right walkway grate** — `ov.right_walkway_grate()`, moved onto this tag so the Right Cantilever scene reads as bare structure); **Right Cantilever** (the IBC-end cantilever frame — `ov.right_walkway_cantilever(include_grate=False)`: 2×1×0.120in steel frame — continuous inner long beam + outer long beam in 2 segments (open corridor bay ~170mm between the arms, so the ribbon pipes cross clear) + 2 end beams — + 2 center arms off the IBC corridor uprights (half-lapped at the long beams) + wall cleats at the left corners + combined corner plates at the right corners shared with the bottom film rail BR (`ov.fp_combined_corner_plate`), with a ghost of the IBC uprights + BR rail for context — the GRATE is on the Walkways tag, not here); **Cantilevers** (near/far wall-cantilevered gusset brackets carrying the near/far decks, with the **exterior** detail — reinforcing plate + through-bolts, hex heads outside; standard brackets 8mm/150mm-leg/300mm-arm with **3× M12** triangular, the five widened EP/battery-zone brackets (near, X 1155–2983) 10mm/200mm-leg/500mm-arm with **4× M12** rectangular — matching Sheet 7); **Left Support** (removable lift-out grate on **5 floor-leg cantilever brackets** bolted to bare floor outside the tray — foot + 2×2 post + arm Z75–115 to X580, 3 extended to X880 on the punch-out, passing 15mm over the spray bar; enabled by the +50mm walkway raise); **Processing Tray** (reuses `ov.processing_tray()`); plus a **Cantilever Types** tag/component — ONE of each unique wall-support bracket built side-by-side on the near wall by `cantilever_types()`: STANDARD + WIDENED cantilevers (reuse the extracted `_cantilever_parts()` helper that also builds the in-situ `cantilevers()`) and the **FLOOR-LEG CANTILEVER** (`_floor_cant_type_parts()`, the same bracket `left_support()` builds — the left removable walkway's support, **rev 2026-06-07**: a foot plate + 2×2×0.120in steel SHS post on bare floor outside the tray + an arm (Z75–115, 40mm deep) reaching the grate inner edge X580, extended to X880 on the 3 punch-out brackets, passing 15mm over the floor-level spray bar — enabled by the +50mm walkway raise. Geometry from `LEFT_WK_CANT_*` constants; matches 2D walkway Sheet 6 / Detail D). **PLUS the rev12 right-walkway support brackets** (catalog stations X6000/7000/8000): the **WALL CLEAT** (`ov._rwk_wall_cleat`, left corners), the **COMBINED CORNER PLATE** (`ov.fp_combined_corner_plate` with a `cx` override, right corners — shared with the BR film rail), and the **CENTER CANTILEVER ARM** (`_rwk_arm_type_parts`, off an IBC corridor upright). Shown only in the Cantilevers scene. Container is a low-alpha ghost so the exterior braces + bolt-throughs show. **7 scenes:** **Combined**, **Labeled** (`walkway_labels()` — `add_text` callouts on a `Labels` tag, decks/cantilevers/support point-anchored since they're paired/perimeter; camera pulls back `zoom(0.72)`; see [[feedback-3d-model-labels]]), **Walkway** (all decks), **Near/Far Cantilevers** (the brackets in situ), **Right Cantilever** (only the right walkway support — near/far/left `Walkways` tag off), **Left Support**, and **Cantilevers** (one of each unique bracket type isolated with the wall hidden + a per-scene close-up camera + type-spec callouts on the `Cantilever Types` tag, ordered left→right: the left removable walkway's **floor-leg cantilever** (2×2 post on bare floor + arm Z75–115 to X580, extended to X880 on the punch-out), the **standard** cantilever (8mm/150/300/3×M12), the **widened** cantilever (10mm/200/500/4×M12), and the three rev12 **right-walkway brackets** — wall cleat, combined corner plate, center cantilever arm — with the camera re-centered + pulled back to frame the full row). Reads `WALKWAY_*`, `PROC_TRAY_*`, `LEFT_WK_*`. The floor-leg cantilever design (rev 2026-06-07, with the +50mm walkway raise + panel/drum + film-plane-bottom raise) is fully propagated to both 3D models (re-sent), the 2D `generate_walkway_diagram.py` (Sheets 1/4/5/6/9), master-shopping-list, and project-cost-breakdown. |
 | **film-plane-mechanism** | `src/models/generate_film_plane_mechanism_model.py` | `models/film-plane-mechanism.skp` + `src/models/film-plane-mechanism.rb` | The **built single-corner mechanism in fabrication detail** (renamed from `corner-gimbal` 2026-07; Sketchfab UID 572b4aaa…). One corner's full load path: 6061 angle frame → **304 SS corner plate** → **Belden SSNBUJ750x3/8KB U-joint** (input stub clamped to the X/swing slide by a **McMaster 4040N12 304 shaft support**; output stub to the plate by a countersunk cap screw) → **304 flat-bar X (swing) + Z (tilt) slides** → **acetal 4-wheel skate** (Ø32 wheels) → **6061-Al U-channel rail**. Both rail pairs 3×1.5 **web-vertical** (bottom = weight; top = guide, the SAME captured skate — keeper/capture rollers react the plane's tip-force, not gravity; 2026-08-10, reconciles the model to FP_H=2094); left rail = **transport drop-in** (stub + welded bridge ON TOP + flush locating pin + bottom support bridge + pinhole gusset), right = flanged wall-to-wall. Top rail dropped 44mm (local `PZ_HB_TOP`) for 25mm ceiling clearance; corner plate raised to 25mm walkway clearance. Reads `tbs_constants` geometry (`C_HGT`, `RAIL_OFF_BOT`, `CD/CW_*`). **3D detail companion to 2D Sheets 3/4/5/8/9** — this is now the SOLE dedicated film-plane 3D model (the older whole-plane `film-plane.skp` was retired 2026-07-20; `overview.skp` still carries the film-plane geometry inline at container scale). Scenes with per-part `add_text` labels. |

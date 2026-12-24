@@ -8,7 +8,7 @@
 - **Camera designation:** TBS-001
 - **Parts prefix:** ICP-XX (e.g. ICP-01, ICP-02…)
 - **Container:** 20ft ISO standard shipping container, 2362mm interior width (wall to wall); focal length 2237.5mm (`FP_F_MAX`: pinhole → film racked fully back to the far rail limit `FP_Y`; the pinhole sits 24.5mm inboard, `PH_INBOARD`)
-- **Image plane:** 4389 × 2094mm active (X=260–4649mm; left edge pulled inboard clear of the pivot hub — 2026-08-11; height mechanism-limited by the corner slides + walkway clearance); container interior 5893 × 2388mm
+- **Image plane:** 4134 × 1933mm (the muslin, `FP_IMAGE_W/H` = film frame 4174 × 1973mm less `MUSLIN_FRAME_INSET` 20mm each side; X=375–4509mm); rail span 4389mm (X=260–4649mm); container interior 5893 × 2388mm
 - **Pinhole:** Ø2.15mm (design value; Rayleigh optimum at the focal length is 2.11mm), SS-302 shim on the carrier's camera face, f/1041
 - **Site:** https://thebigshoebox.org/
 
@@ -40,6 +40,8 @@ site/                    ← built output — gitignored, never commit
 - `skills/skill_plumbing_drawing.md` — pipe drawing conventions, fittings, crossings, flow arrows
 - `skills/skill_model_consistency.md` — find 2D↔3D↔docs drift: failure-mode taxonomy + the `check_consistency.py` audit (run after any geometry/design change)
 - `skills/skill_fastener_convention.md` — how to draw a structural through-bolt correctly: the `ruby_bolt` axis/head/nut sign convention + the edge-distance/grip/orientation rules + the `check_interference.py --bolts` lint (read before adding/moving any fastener in a 3D model)
+- `skills/skill_mechanism_kinematics.md` — anything that MOVES (film-plane corners, swing panels, spray arms): joint DOF accounting (what each joint allows/locks), combined-pose angle + travel limits, swept clearance, sizing with `check_film_plane_motion.py` before building (read before designing or changing a moving joint)
+- `skills/skill_parts_consolidation.md` — collapse one-off SKUs per family (fasteners first) under the owner's substitution rules (up a size, longer + washer pack-out, SS only for spray bar + film plane), estimate savings and get sign-off BEFORE any design change, then cascade the approved list (read before any parts-simplification pass)
 - `skills/skill_report_writing.md` — house style for the report `.md` narrative: prose-vs-single-source-vs-diagram triage, placeholder-first, one-source-of-record (no duplication), no old-vs-new archaeology, source citation, terminology/spelling (read before writing or editing any report)
 
 ---
@@ -193,13 +195,13 @@ ripple into both.
   2. Query the live model (`Sketchup.active_model.title` via `eval_ruby`). **Enforced in code:** every model
      generator's `--send` goes through `sketchup_client.send_model()`, which refuses unless the active doc's title is
      that model (a blank untitled doc only with `TBS_SEND_INTO_BLANK=1`); `lint.py` GATE *model --send only into its
-     own SketchUp doc; no scripted .skp save* fails any generator that calls `send_ruby(ruby)` directly or scripts a
+     own SketchUp doc; .skp saved only by resend_models.py* fails any generator that calls `send_ruby(ruby)` directly, or any file but `resend_models.py` that scripts a
      `model.save` (no generator has a save flag). **If it matches** the model
      you're sending → you MAY `--send` WITHOUT asking (rebuilding the same model into its own open doc
      is safe — no clobber), then verify (`eval_ruby` read-only). **If it does NOT match** → do NOT send;
      ASK ALVIN to open the right model and wait for confirmation.
   3. Tell ALVIN "clean — save". ALVIN is the SOLE saver of the `.skp` BINARY: he does File>Save (he
-     cannot be scripted — `eval_ruby` must NEVER `model.save`). He does NOT touch Sketchfab.
+     cannot be scripted — `eval_ruby` must NEVER `model.save`; the one exception is `resend_models.py`, below). He does NOT touch Sketchfab.
   4. **Uploading to Sketchfab is CLAUDE's job, NOT ALVIN's** (hands-free REST API — do not tell him to
      "re-upload"). Once ALVIN confirms SAVED, CLAUDE runs `python3 src/models/push_sketchfab.py <name>`:
      it exports the LIVE model to Collada `.dae` and `PUT`s it onto the model's EXISTING Sketchfab uid —
@@ -210,6 +212,21 @@ ripple into both.
      `SKETCHFAB_API_TOKEN` in the gitignored `.env.private`.)
   5. **Only THEN `git commit` the `.skp`.** (The in-place PUT changes no tracked files, so there is
      nothing extra to commit for the push itself.)
+
+- **Automated re-send — `src/models/resend_models.py` is the ONE scripted `.skp` writer (2026-12-14).**
+  It runs steps 2–5 above per model with no manual save: open the `.skp` → confirm it is the active,
+  unmodified doc → `--save --send` → post-checks (construction: interference report; film plane: motion,
+  advisory) → `model.save` → `push_sketchfab.py` → `manifest.py --update <name>`, leaving each doc OPEN (`--close`
+  closes as it goes — a close only sometimes hands focus on); it first moves SketchUp's `<name>~.skp` backup aside (it
+  triggers a 'newer copy' prompt); stops at the first
+  problem and prints the `git add` list (it never commits). Use it for any multi-model cascade:
+  `python3 src/models/resend_models.py --stale` (or named models; `--dry-run` prints the plan). **Set-up:**
+  the user closes every doc and opens one blank doc (File > New) as the ANCHOR, and leaves SketchUp alone
+  while it runs. The single-writer rule still holds — this script is the only writer, it refuses a doc with
+  unsaved changes, and nothing else may script a save (`lint.py` gate *.skp saved only by resend_models.py*).
+  SketchUp facts it is built around (PoC, SketchUp 26 macOS): `open_file` only takes focus with SketchUp
+  frontmost; switching to an ALREADY-open doc is unreliable; `open_file` with no active doc CRASHES SketchUp;
+  `export` only works on the active doc. The manual steps 1–5 remain the route for a single quick re-send.
   Never send a model into a different model's doc. Recover a clobber by re-sending the model he actually
   had open, then waiting.
 
@@ -255,6 +272,31 @@ ripple into both.
   It scans for stale literals (old constant values in labels/comments), 2D↔3D
   git divergence, import asymmetry, and part/label gaps. See
   `skills/skill_model_consistency.md`.
+- **HARD RULE — overview + construction include EVERY subsystem builder by default.** They are the whole-system
+  models, assembled from the subsystem models' own builders (never a re-drawn copy). A builder added to a subsystem
+  model is wired into BOTH in the same work; leaving one out is a deliberate owner decision, recorded as a listed
+  exclusion (with its reason) in `src/generators/check_aggregates.py` — e.g. the solar array is excluded from
+  construction. Enforced by `lint.py` GATE *every subsystem part is in overview + construction*: it regenerates
+  every model's `.rb` and fails on any subsystem leaf part missing from either aggregate that isn't allowlisted
+  (pose displays, catalogues and a model's own context are allowlisted there too).
+- **HARD RULE — one change updates EVERY view of the part in the SAME commit:** its 3D builder, every
+  2D sheet that draws it, the report and `parts.py`. Check a design proposal against the physical part
+  (datasheet / true geometry) BEFORE drawing it. Enforced by `lint.py`:
+  - `dependencies.yml` → `part_views:` lists each multi-view part's 3D builder defs, 2D sheet defs, PNGs
+    and report (`file::def`). GATE *part views move together*: a staged hunk inside any listed def fails
+    unless every listed PNG is staged or regenerates byte-identical. WARNING *one-sided part change*: the
+    3D builder moved but no 2D sheet def did (or the reverse). Register a part when it is drawn in 3D and
+    on a 2D sheet (or on several sheets).
+  - GATE *literal-geometry ratchet*: per file, the count of drawing calls (`ruby_*`, `draw_*`, patches,
+    `ax.plot`, leader tips, dim extents) fed a bare multi-digit literal may only fall — new geometry reads
+    `tbs_constants`.
+  - GATE *purchased-part gaps* (+ WARNING listing them): a purchased part drawn in 3D carries
+    `modeled_const` (a `tbs_constants` name) and `datasheet="eng-specs/<file>"`; the gap count only falls.
+  - Baselines live in `src/generators/ratchet_baselines.json`: `python3 src/generators/lint.py
+    --ratchet-baseline` locks in a drop (never raises); `--admit <file>|purchased-part-gaps` raises an
+    entry deliberately (new file / justified) — say why in the commit.
+  - Pre-send clash check with no SketchUp: `python3 src/models/check_interference.py --offline <model>`
+    (reads the regenerated `.rb`; advisory — the committed report still comes from the live model).
 - **Cascade checklist for any `tbs_constants.py` value change:** (1) edit the constant;
   (2) facts/costing placeholders auto-fill via `--inject`; (3) regenerate the affected
   models + diagrams and confirm *only the affected sheets changed* (value-identical = no
@@ -275,14 +317,15 @@ ripple into both.
 | Pinhole Ø | 2.15mm | `PH_D`, design value; Rayleigh d = 1.9√(fλ) = 2.11mm (`PH_D_RAYLEIGH`) |
 | f-number | f/1041 | f / d |
 | Container interior | 5893 × 2388mm | Full interior face |
-| Film plane (active) | 4389 × 2094mm | X=260–4649mm (left edge inboard of the pivot hub, r60 bearing); height = C_HGT − RAIL_OFF_TOP − RAIL_OFF_BOT (top rail lowered 44mm) |
-| Pinhole X position | 2454mm | Center of active film plane (260 + 4389/2) |
+| Film plane (active image) | 4134 × 1933mm | The muslin: film frame (`FP_FRAME_*`, 4174 × 1973mm) less `MUSLIN_FRAME_INSET` (20mm) each side, X=375–4509mm; sized for ≥10mm worst-case corner clearance |
+| Pinhole X position | 2442mm | `PH_X`: center of the image (375 + 4509)/2; pinhole height `PH_H` 1253.5mm = image center (287 + 2220)/2 |
 | Rail left X | 260mm | Left rail / film plane left edge (inboard of the pivot hub; PIVOT_X pinned at 175) |
 | Rail right X | 4649mm | Right rail / film plane right edge |
 | Rail span | 4389mm | RAIL_X_R − RAIL_X_L |
 | Board tilt 5° → image shift | 196mm | 2237.5 × tan(5°) |
 | Film plane max tilt | ±40° | Option A rigid-plane, single-axis (`MAX_TILT_DEG`, cross-slide-Z limit) |
 | Film plane max swing | ±28° | Option A rigid-plane, single-axis (`MAX_SWING_DEG`, rail-depth limit ~28.7°) |
+| Combined tilt + swing | rail-depth limit | Plane centered at mid-rail, every skate on its rail: 40° tilt → ≤17° swing (`MAX_SWING_AT_FULL_TILT`), 28° swing → ≤7° tilt (`MAX_TILT_AT_FULL_SWING`); table generated by `film_plane_poses.py`. The rod end's ±32.5° ball cone (swing) never binds inside it; tilt turns freely on its bolt |
 
 ---
 

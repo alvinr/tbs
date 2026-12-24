@@ -6,7 +6,7 @@
 The redesigned shelf is PLY-PRIMARY (no steel perimeter frame): an 18mm plywood board,
 hinged on the wall at the back edge (600mm piano hinge) and held level at the two front
 corners by 2 SS chain stays running up to wall anchors above the hinge. All attachments
-land in pronged tee-nuts in the ply (1/4-20 ply-mount standard). This checks each element
+land in pronged tee-nuts in the ply (M6 ply-mount standard). This checks each element
 under the 25kg design mixing load, demand vs capacity with a safety factor. Driftproof:
 reads the shelf geometry from tbs_constants.
 
@@ -17,15 +17,15 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from tbs_constants import SHELF_W, SHELF_DEPTH  # noqa: E402
+from tbs_constants import SHELF_W, SHELF_DEPTH, SHELF_T, SHELF_STAY_RISE  # noqa: E402
 
 # ── Design basis ─────────────────────────────────────────────────────────────
 G            = 9.81
 LOAD_KG      = 25.0                 # design mixing load (bottles, cylinders, roller tray, scale) — report §3.3
-PLY_T        = 18.0                 # plywood board thickness (mm) — the structural member (frame removed)
+PLY_T        = float(SHELF_T)       # plywood board thickness (mm) — the structural member (frame removed)
 PLY_RHO      = 600.0               # plywood density (kg/m^3, ~exterior/phenolic) — self-weight
 STAY_N       = 2                    # chain stays (one per front corner)
-STAY_RISE    = 230.0               # wall-anchor height above the hinge line (mm) — report §3.2
+STAY_RISE    = float(SHELF_STAY_RISE)   # wall-anchor height above the hinge line (mm) — report §3.2
 TNUT_N_STAY  = 1                    # tee-nuts carrying each stay eye bolt
 
 # Material allowables
@@ -33,10 +33,10 @@ PLY_FB       = 10.0                 # plywood allowable bending stress (MPa) —
 PLY_E        = 7000.0              # plywood modulus of elasticity (MPa) — conservative
 LBF_N        = 4.44822
 CHAIN_WLL_N  = 1200 * LBF_N        # McMaster 3392T51, 3/16in (5mm) trade size: 1,200 lb WLL
-EYEBOLT_CAP_N = 500 * LBF_N        # McMaster 3014T45 shoulder eyebolt: 500 lb vertical capacity
-# The stay pulls ~45° off the eyebolt axis; a shoulder eyebolt keeps 30% of its in-line rating at 45°.
+EYEBOLT_CAP_N = 900 * LBF_N        # M8 eyebolt 4843T13: 900 lb vertical capacity (McMaster product page)
+# The stay pulls ~45° off the eyebolt axis; a collar eyebolt keeps 30% of its in-line rating at 45°.
 EYEBOLT_ANGLE_FACTOR = 0.30
-# 1/4"-20 4-prong tee-nut pull-out in 18mm plywood — conservative published/testable floor.
+# 4-prong tee-nut pull-out in 18mm plywood (M6 hinge row; M8 front corners) — conservative published/testable floor.
 TNUT_PULLOUT_N = 1300.0            # N (a 4-prong tee-nut in 18mm ply pulls out well above 1kN)
 
 
@@ -141,8 +141,8 @@ def table_md():
         f"| Board bending (18mm ply, 600 wide, {SHELF_DEPTH:.0f}mm span, 25kg UDL) | {md:.1f} N·m | {mc:.0f} N·m (assumed {PLY_FB:.0f} MPa) | **{sfb:.0f}** |",
         f"| Board midspan deflection | {defl:.2f} mm (L/{SHELF_DEPTH/defl:.0f}) | — | — |",
         f"| Chain stay tension (per chain, {r['chain_ang']:.0f}° from horizontal) | {t_dem:.0f} N | {t_cap:,.0f} N (WLL) | **{t_sf:.0f}** |",
-        f"| Front-corner eyebolt (1/4-20 shoulder, ~45° off-axis, 30% of in-line rating) | {e_dem:.0f} N | {e_cap:.0f} N | **{e_sf:.0f}** |",
-        f"| Front-corner tee-nut pull-out (1/4-20 4-prong, 18mm ply) | {n_dem:.0f} N | {n_cap:,.0f} N (assumed) | **{n_sf:.0f}** |",
+        f"| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | {e_dem:.0f} N | {e_cap:.0f} N | **{e_sf:.0f}** |",
+        f"| Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | {n_dem:.0f} N | {n_cap:,.0f} N (assumed) | **{n_sf:.0f}** |",
     ]
     return "\n".join(rows)
 

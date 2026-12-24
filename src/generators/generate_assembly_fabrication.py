@@ -31,14 +31,17 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl_h, draw_cl_v, hatch_rect
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl_h, draw_cl_v, hatch_rect, fmt_mm, fmt_dia, fmt_stock
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, HP_CORNER_X0, HP_CORNER_ENV_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 from tbs_constants import RAIL_OFF   # floor/ceiling offset for all equipment (mm)
 from tbs_constants import DIAGRAM_DPI, BG, C_ALUM, C_STEEL
-DRUM_H_ELV = DRUM_H_LT  # 2100mm — drum height in elevation view
+from tbs_constants import LT_DRUM_Z_BOT, LT_DRUM_HEIGHT
+from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_RIM, PROC_TRAY_PANEL_N
+DRUM_Z0    = LT_DRUM_Z_BOT   # drum bottom-cap underside (sill); its top-cap top is DRUM_H_LT
+DRUM_H_ELV = LT_DRUM_HEIGHT  # drum overall height in elevation (DRUM_H_LT − LT_DRUM_Z_BOT)
 DRUM_CY    = C_WID // 2  # drum center in Y direction = container width center = 1181mm
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -72,7 +75,7 @@ def equip_blk(ax, x, y, w, h, fc, ec=C_OUT, lw=0.6, alpha=0.75, zorder=3):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def sheet1():
-    X_LO, X_HI = -600, 8400   # right edge must clear ref table: C_LEN+800+1380+200 = 8273
+    X_LO, X_HI = -1200, 8400  # left edge clears the drum (centered outside the door, at DRUM_CX) + its PH H dim; right edge clears the ref table
     Y_LO, Y_HI = -700, 3200
 
     FIG_W = 26.0
@@ -101,15 +104,15 @@ def sheet1():
                 dashes=(6, 4), zorder=4)
 
     # Zone labels
-    ax.text(ZONE_L_END/2,          C_HGT+200, f"LEFT END ZONE\nX=0–{ZONE_L_END}mm",
+    ax.text(ZONE_L_END/2,          C_HGT+200, f"LEFT END ZONE\nX=0–{fmt_mm(ZONE_L_END)}",
             ha="center", va="top", fontsize=FS_SM-0.5, color="#805000",
             fontweight="bold", zorder=5)
     ax.text((ZONE_L_END+ZONE_R_START)/2, C_HGT+200,
-            f"OPTICAL ZONE\nX={ZONE_L_END}–{ZONE_R_START}mm",
+            f"OPTICAL ZONE\nX={ZONE_L_END}–{fmt_mm(ZONE_R_START)}",
             ha="center", va="top", fontsize=FS_SM-0.5, color="#006000",
             fontweight="bold", zorder=5)
     ax.text((ZONE_R_START+C_LEN)/2, C_HGT+200,
-            f"RIGHT END ZONE\nX={ZONE_R_START}–{C_LEN}mm",
+            f"RIGHT END ZONE\nX={ZONE_R_START}–{fmt_mm(C_LEN)}",
             ha="center", va="top", fontsize=FS_SM-0.5, color="#004080",
             fontweight="bold", zorder=5)
 
@@ -139,23 +142,22 @@ def sheet1():
     ax.plot([PH_X, PH_X], [PH_H-150, PH_H+150], color=C_OUT, lw=0.8, zorder=8)
     draw_cl_h(ax, 0, C_LEN, PH_H)
     ax.text(PH_X+120, PH_H+120,
-            f"Pinhole\nX={PH_X}mm\nH={PH_H}mm",
+            f"Pinhole\nX={fmt_mm(PH_X)}\nH={fmt_mm(PH_H)}",
             ha="left", va="bottom", fontsize=FS_SM-1, color=C_OUT, zorder=8)
 
     # ── LEFT END ZONE — hinged panel + drum ─────────────────────────────────
-    # Hinged panel — stepped profile (rev 4): 40mm corners, 120mm center
-    # Corner zone (40mm) shown as solid, center zone (120mm) as dashed outline
-    ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CORNER_T, C_HGT,
+    # Hinged panel — stepped profile: swinging corner envelope (skin to skin) solid, center zone (120mm) dashed
+    ax.add_patch(mpatches.Rectangle((HP_CORNER_X0, 0), HP_CORNER_ENV_T, C_HGT,
                  facecolor=C_ALUM, edgecolor=C_OUT, linewidth=0.8, alpha=0.7, zorder=4))
     ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CENTER_T, C_HGT,
                  facecolor="none", edgecolor=C_OUT, linewidth=0.6, ls=(0, (4, 3)),
                  alpha=0.5, zorder=4))
 
-    # Revolving drum: center at X=0, bottom at RAIL_OFF
-    equip_blk(ax, -DRUM_R, RAIL_OFF, DRUM_D, DRUM_H_ELV, C_LT_DRUM, lw=1.0, alpha=0.9, zorder=5)
-    draw_cl_v(ax, DRUM_CX, RAIL_OFF, RAIL_OFF+DRUM_H_ELV+150)
-    ax.text(DRUM_CX, RAIL_OFF+DRUM_H_ELV/2+175,
-            f"REVOLVING DRUM\nVERTICAL AXIS\nO{DRUM_D}x{DRUM_H_ELV}mm H",
+    # Revolving drum: center at DRUM_CX (outboard of the door, via the panel bay), bottom at its sill DRUM_Z0
+    equip_blk(ax, DRUM_CX - DRUM_R, DRUM_Z0, DRUM_D, DRUM_H_ELV, C_LT_DRUM, lw=1.0, alpha=0.9, zorder=5)
+    draw_cl_v(ax, DRUM_CX, DRUM_Z0, DRUM_Z0+DRUM_H_ELV+150)
+    ax.text(DRUM_CX - DRUM_R / 2, DRUM_Z0+DRUM_H_ELV/2+175,
+            f"REVOLVING DRUM\nVERTICAL AXIS\n{fmt_dia(DRUM_D)} × {fmt_mm(DRUM_H_ELV)} H",
             ha="center", va="center", fontsize=FS_SM-1.5, color=C_OUT,
             style="italic", zorder=6)
 
@@ -167,10 +169,10 @@ def sheet1():
     DRUM_TRANSPORT_CX = (PIVOT_X + (DRUM_CX - PIVOT_X) * math.cos(_t)
                          - (DRUM_CY - PIVOT_YD) * math.sin(_t))
     ax.add_patch(mpatches.Rectangle(
-        (DRUM_TRANSPORT_CX - DRUM_R, RAIL_OFF), DRUM_D, DRUM_H_ELV,
+        (DRUM_TRANSPORT_CX - DRUM_R, DRUM_Z0), DRUM_D, DRUM_H_ELV,
         facecolor="none", edgecolor=C_OUT, linewidth=1.0,
         ls=(0, (5, 3)), alpha=0.35, zorder=4))
-    ax.text(DRUM_TRANSPORT_CX, RAIL_OFF + DRUM_H_ELV / 2,
+    ax.text(DRUM_TRANSPORT_CX, DRUM_Z0 + DRUM_H_ELV / 2,
             "DRUM\n(SWUNG 56°,\nTRANSPORT)",
             ha="center", va="center", fontsize=FS_SM - 2,
             color=C_DIM, style="italic", alpha=0.5, zorder=5)
@@ -181,7 +183,7 @@ def sheet1():
                  facecolor="#E8E8E8", edgecolor=C_OUT, linewidth=1.0,
                  linestyle="--", zorder=5))
     ax.text(EVAP_DUCT_X, EVAP_DUCT_Z,
-            f"DUCT\nØ{EVAP_DUCT_D}", ha="center", va="center",
+            f"DUCT\n{fmt_dia(EVAP_DUCT_D)}", ha="center", va="center",
             fontsize=FS_SM-2, color=C_OUT, zorder=6)
 
     # Left end zone is light trap drum only — no floor equipment.
@@ -197,8 +199,8 @@ def sheet1():
             ha="center", va="center", fontsize=FS_SM-2, color="white", zorder=5)
     # Pump manifold
     equip_blk(ax, PUMP_X, PUMP_H_LO, PUMP_W, PUMP_H_HI-PUMP_H_LO, C_PUMP, zorder=4)
-    ax.text(PUMP_X+PUMP_W/2, (PUMP_H_LO+PUMP_H_HI)/2, "PUMP",
-            ha="center", va="center", fontsize=FS_SM-2, color="white", zorder=5)
+    ax.text(PUMP_X+PUMP_W/2, (IBC_H_1000+PUMP_H_HI)/2, "PUMP", rotation=90,
+            ha="center", va="center", fontsize=FS_SM-2, color=C_OUT, zorder=6)
 
     # ── External power panel (penetration box in pinhole wall — ghost) ──────
     # Side elevation: penetration box in the pinhole wall (bottom wall, Y=0).
@@ -243,14 +245,14 @@ def sheet1():
     # (drums relocated to left zone — no drum column in right zone)
 
     # ── Processing tray (304 SS, optical zone floor) ─────────────────────────
-    TRAY_X0 = RAIL_X_L + 20     # 170mm — 20mm clearance inside rail
-    TRAY_X1 = RAIL_X_R - 20     # 4629mm
-    TRAY_H  = 50                # 50mm rim height
+    TRAY_X0 = PROC_TRAY_X_L
+    TRAY_X1 = PROC_TRAY_X_R
+    TRAY_H  = PROC_TRAY_RIM
     ax.add_patch(mpatches.Rectangle((TRAY_X0, 0), TRAY_X1 - TRAY_X0, TRAY_H,
                  facecolor=C_STEEL, edgecolor=C_OUT, linewidth=0.8,
                  alpha=0.6, zorder=4))
     ax.text((TRAY_X0 + TRAY_X1) / 2, TRAY_H / 2,
-            "PROCESSING TRAY (304 SS)  —  50mm rim  —  2 panels bolted at center",
+            f"PROCESSING TRAY (304 SS)  —  {fmt_mm(PROC_TRAY_RIM)} rim  —  {PROC_TRAY_PANEL_N} panels, lapped seams",
             ha="center", va="center", fontsize=FS_SM - 2, color=C_OUT,
             style="italic", zorder=5)
 
@@ -267,11 +269,11 @@ def sheet1():
         (PH_X,                    PH_H+350,              "1"),  # Pinhole
         (RAIL_X_L,                C_HGT-RAIL_OFF-200,    "2"),  # Rails (left)
         (RAIL_X_R,                RAIL_OFF+200,           "3"),  # Film plane mechanism
-        (EVAP_DUCT_X,             EVAP_DUCT_Z,            "4"),  # Duct penetration
-        (EP_X+EP_W/2,             (EP_H_LO+EP_H_HI)/2,   "5"),  # Electrical
-        (DRUM_CX,                 RAIL_OFF+DRUM_H_ELV/2,  "6"),  # Drum + panel
+        (EVAP_DUCT_X - duct_r - CALL_R * 1.5, EVAP_DUCT_Z, "4"),  # Duct penetration
+        (EP_X - CALL_R * 1.5,     (EP_H_LO+EP_H_HI)/2,   "5"),  # Electrical
+        (DRUM_CX,                 DRUM_Z0+DRUM_H_ELV/2,  "6"),  # Drum + panel
         (IBC_COL_X+IBC_W/2,      IBC_H_STK_1000/2,            "7"),  # IBCs (4× 2×2 stack)
-        (PUMP_X+PUMP_W/2,         (PUMP_H_LO+PUMP_H_HI)/2, "8"),  # Pump
+        (PUMP_X - CALL_R * 1.5,   (PUMP_H_LO+PUMP_H_HI)/2, "8"),  # Pump
         (-WALL_T/2, FAN_B_H,      "9"),  # Fan B intake (door panel, LOW)
         (C_LEN+WALL_T/2, FAN_A_H, "10"),  # Fan A exhaust (far end, HIGH)
         ((TRAY_X0+TRAY_X1)/2,     TRAY_H+180, "11"),  # Processing tray
@@ -283,29 +285,27 @@ def sheet1():
     # ── Dimensions ────────────────────────────────────────────────────────────
     DIM_TOP  = C_HGT + 400
     DIM_BOT  = -350
-    DIM_LEFT = -450
+    DIM_LEFT = DRUM_CX - DRUM_R - 200
 
-    draw_dim_h(ax, 0, C_LEN, DIM_TOP - 150, f"Container interior  {C_LEN}mm",
-               offset=80, fs=FS_SM)
+    draw_dim_h(ax, 0, C_LEN, DIM_TOP - 150, f"Container interior  {fmt_mm(C_LEN)}", fs=FS_SM)
     draw_dim_h(ax, ZONE_L_END, ZONE_R_START, DIM_TOP,
-               f"Optical zone (film plane rail span)  {ZONE_R_START-ZONE_L_END}mm",
-               offset=80, fs=FS_SM, color=C_CL)
+               f"Optical zone (film plane rail span)  {fmt_mm(ZONE_R_START-ZONE_L_END)}", fs=FS_SM, color=C_CL)
     draw_dim_h(ax, 0, ZONE_L_END, DIM_BOT+100,
-               f"Left zone\n{ZONE_L_END}mm", offset=80, fs=FS_SM, color="#805000")
+               f"Left zone\n{fmt_mm(ZONE_L_END)}", fs=FS_SM, color="#805000")
     draw_dim_h(ax, ZONE_R_START, C_LEN, DIM_BOT+100,
-               f"Right zone\n{C_LEN-ZONE_R_START}mm", offset=80, fs=FS_SM, color="#004080")
+               f"Right zone\n{fmt_mm(C_LEN-ZONE_R_START)}", fs=FS_SM, color="#004080")
     draw_dim_h(ax, 0, PH_X, DIM_BOT-220,
-               f"Pinhole X={PH_X}mm", offset=80, fs=FS_SM)
-    draw_dim_v(ax, C_LEN+200, 0, C_HGT, f"H={C_HGT}mm", offset=80, fs=FS_SM)
-    draw_dim_v(ax, C_LEN+400, 0, RAIL_OFF, f"Rail offset\n{RAIL_OFF}mm", offset=80, fs=FS_SM)
-    draw_dim_v(ax, DIM_LEFT, 0, PH_H, f"PH H={PH_H}mm", offset=80, fs=FS_SM)
+               f"Pinhole X={fmt_mm(PH_X)}", fs=FS_SM)
+    draw_dim_v(ax, C_LEN+200, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
+    draw_dim_v(ax, C_LEN+400, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}", fs=FS_SM)
+    draw_dim_v(ax, DIM_LEFT, 0, PH_H, f"PH H={fmt_mm(PH_H)}", fs=FS_SM)
 
     # ── Reference table ───────────────────────────────────────────────────────
     REF_X  = C_LEN + 800
     REF_Y  = C_HGT - 80
     REF_DY = 115
     REF_W  = 1380
-    REF_H  = 13 * REF_DY + 80
+    REF_H  = 12 * REF_DY + 110
 
     ax.add_patch(mpatches.Rectangle((REF_X, REF_Y-REF_H), REF_W, REF_H,
                  facecolor="#F8F8FA", edgecolor=C_OUT, linewidth=0.8, zorder=5))
@@ -319,15 +319,15 @@ def sheet1():
         ("4",  "Evap duct penetration (Ø200mm, ext unit)", "TBS-EL01"),
         ("5",  "Electrical panel + battery bank",    "TBS-EL01"),
         ("6",  "Hinged panel + revolving drum",      "TBS-LT01"),
-        ("7",  "4× IBC 2×2 stack (right zone — Blue ×2 top, Brown + Waste bottom)","TBS-WS01"),
+        ("7",  "4× IBC 2×2 stack (Blue ×2 top, Brown + Waste bottom)", "TBS-WS01"),
         ("8",  "Pump manifold",                      "TBS-WS01"),
-        ("9",  "Exhaust fan",                        "TBS-EL01"),
-        ("10", "Intake fan",                         "TBS-EL01"),
-        ("11", "Processing tray (304 SS, 2 panels)", "TBS-WS01"),
+        ("9",  "Intake fan (Fan B, door panel)",     "TBS-EL01"),
+        ("10", "Exhaust fan (Fan A, sealed end)",    "TBS-EL01"),
+        ("11", f"Processing tray (304 SS, {PROC_TRAY_PANEL_N} panels)", "TBS-WS01"),
         ("12", "Ext power panel (penetration box, exterior)", "TBS-EL01"),
     ]
     for i, (num, desc, ref) in enumerate(refs):
-        yy = REF_Y - 75 - i*REF_DY
+        yy = REF_Y - 110 - i*REF_DY
         ax.text(REF_X+25,        yy, num,  ha="left",  va="center",
                 fontsize=FS_SM,   color=C_OUT, fontweight="bold", zorder=6)
         ax.text(REF_X+110,       yy, desc, ha="left",  va="center",
@@ -397,7 +397,7 @@ def sheet2():
                  facecolor="none", edgecolor=C_OUT, linewidth=1.6, zorder=5))
 
     # ── Hinged panel — stepped profile (fills end opening) ──────────────────
-    # Corner zones: Yd=0-653 and Yd=1709-2362, 40mm thick
+    # Swinging corner zones: Yd=180-653 and Yd=1709-2362, skin to skin; fixed left box Yd=0-174, 40mm
     # Center zone: Yd=653-1709, 120mm thick (drum housing)
     ax.add_patch(mpatches.Rectangle((0, 0), C_WID, C_HGT,
                  facecolor=C_ALUM, edgecolor=C_OUT, linewidth=1.0,
@@ -408,32 +408,32 @@ def sheet2():
         ax.plot([yd, yd], [0, C_HGT], color="#C04010", lw=1.0,
                 ls=(0, (5, 3)), alpha=0.7, zorder=4)
     ax.text(C_WID*0.12, C_HGT*0.93,
-            f"HINGED PANEL (STEPPED)\n{C_WID}x{C_HGT}mm\nCorner: {PANEL_CORNER_T}mm  Center: {PANEL_CENTER_T}mm",
+            f"HINGED PANEL (STEPPED)\n{C_WID}x{fmt_mm(C_HGT)}\nSwinging corners: {fmt_stock(HP_CORNER_ENV_T)}\n(skin to skin)\nFixed box: {fmt_mm(PANEL_CORNER_T)}\nCenter: {fmt_mm(PANEL_CENTER_T)}",
             ha="left", va="top", fontsize=FS_SM, color=C_DIM, zorder=6)
 
     # ── Revolving drum (vertical axis, centered at CW/2) ───────────────────────
     # In this end elevation: horizontal axis = Y (container width = optical depth).
-    # Drum centered at CW/2=1181mm; vertical axis drum Ø800mm appears as rectangle.
-    DRUM_LEFT  = DRUM_CY - DRUM_R   # = 1181 - 450 = 731mm
-    DRUM_RIGHT = DRUM_CY + DRUM_R   # = 1181 + 450 = 1631mm
+    # Drum centered at CW/2 (DRUM_CY); the vertical-axis drum appears as a rectangle, sill (DRUM_Z0) to top cap.
+    DRUM_LEFT  = DRUM_CY - DRUM_R
+    DRUM_RIGHT = DRUM_CY + DRUM_R
 
-    equip_blk(ax, DRUM_LEFT, RAIL_OFF, DRUM_D, DRUM_H_ELV,
+    equip_blk(ax, DRUM_LEFT, DRUM_Z0, DRUM_D, DRUM_H_ELV,
               C_LT_DRUM, ec=C_OUT, lw=1.2, alpha=0.80, zorder=6)
 
     # Drum axis center line
-    draw_cl_v(ax, DRUM_CY, RAIL_OFF, RAIL_OFF+DRUM_H_ELV+150)
+    draw_cl_v(ax, DRUM_CY, DRUM_Z0, DRUM_Z0+DRUM_H_ELV+150)
 
     # Baffle slot lines
-    for h_baff in [RAIL_OFF+500, RAIL_OFF+1000, RAIL_OFF+1500]:
+    for h_baff in [DRUM_Z0+500, DRUM_Z0+1000, DRUM_Z0+1500]:
         ax.plot([DRUM_LEFT+40, DRUM_RIGHT-40], [h_baff, h_baff],
                 color=C_OUT, lw=0.6, ls="--", alpha=0.5, zorder=7)
 
-    # Entry threshold bar at floor level
-    ax.plot([DRUM_LEFT, DRUM_RIGHT], [RAIL_OFF, RAIL_OFF],
+    # Entry threshold bar at the drum sill
+    ax.plot([DRUM_LEFT, DRUM_RIGHT], [DRUM_Z0, DRUM_Z0],
             color=C_OUT, lw=1.5, zorder=7)
 
-    ax.text(DRUM_CY, RAIL_OFF+DRUM_H_ELV/2,
-            f"REVOLVING DRUM\nVERTICAL AXIS\nO{DRUM_D}x{DRUM_H_ELV}mm H",
+    ax.text(DRUM_CY, DRUM_Z0 + DRUM_H_ELV * 0.4,
+            f"REVOLVING DRUM\nVERTICAL AXIS\n{fmt_dia(DRUM_D)} × {fmt_mm(DRUM_H_ELV)} H",
             ha="center", va="center", fontsize=FS_SM-0.5, color=C_OUT,
             style="italic", zorder=7)
 
@@ -444,8 +444,8 @@ def sheet2():
                  facecolor="none", edgecolor=C_CL,
                  linewidth=0.7, linestyle="--", alpha=0.6, zorder=3))
     ax.text(C_WID/2, 30,
-            f"Film plane — X={FP_X_L}–{FP_X_R}mm x {C_HGT}mm H  "
-            f"(at Yd={FP_Y}mm depth from pinhole wall)",
+            f"Film plane — X={FP_X_L}–{fmt_mm(FP_X_R)} x {fmt_mm(C_HGT)} H  "
+            f"(at Yd={fmt_mm(FP_Y)} depth from pinhole wall)",
             ha="center", va="top", fontsize=FS_SM-0.5, color=C_CL,
             style="italic", zorder=6)
 
@@ -482,7 +482,7 @@ def sheet2():
     ax.text(FAN_B_YD, FAN_B_H, "B", ha="center", va="center",
             fontsize=FS_SM-1, color=C_DIM, fontweight="bold", zorder=6)
     ax.text(FAN_B_YD - FAN_R2 - 180, FAN_B_H,
-            f"FAN B\nINTAKE\n(LOW H={FAN_B_H}mm)\nYd={FAN_B_YD}mm",
+            f"FAN B\nINTAKE\n(LOW H={fmt_mm(FAN_B_H)})\nYd={fmt_mm(FAN_B_YD)}",
             ha="left", va="center", fontsize=FS_SM-1.5, color=C_DIM, zorder=6)
 
     # ── Dimensions ────────────────────────────────────────────────────────────
@@ -490,18 +490,16 @@ def sheet2():
     DIM_LEFT = -330
     DIM_R    = C_WID + 330
 
-    draw_dim_h(ax, 0, C_WID, DIM_TOP - 150, f"Panel / container width  {C_WID}mm",
-               offset=50, fs=FS_SM)
+    draw_dim_h(ax, 0, C_WID, DIM_TOP - 150, f"Panel / container width  {fmt_mm(C_WID)}", fs=FS_SM)
     draw_dim_h(ax, DRUM_LEFT, DRUM_RIGHT, -150,
-               f"Drum O{DRUM_D}mm", offset=50, fs=FS_SM, above=False)
+               f"Drum {fmt_dia(DRUM_D)}", fs=FS_SM, above=False)
     draw_dim_h(ax, 0, DRUM_CY, DIM_TOP-225,
-               f"Drum center  {DRUM_CY}mm (= CW/2)", offset=50, fs=FS_SM)
+               f"Drum center  {fmt_mm(DRUM_CY)} (= CW/2)", fs=FS_SM)
 
-    draw_dim_v(ax, DIM_R - 150, 0, C_HGT, f"H={C_HGT}mm", offset=50, fs=FS_SM)
-    draw_dim_v(ax, DIM_R - 50, RAIL_OFF, RAIL_OFF+DRUM_H_ELV,
-               f"Drum H  {DRUM_H_ELV}mm", offset=50, fs=FS_SM)
-    draw_dim_v(ax, DIM_LEFT+200, 0, RAIL_OFF, f"Rail offset\n{RAIL_OFF}mm",
-               offset=50, fs=FS_SM)
+    draw_dim_v(ax, DIM_R - 150, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
+    draw_dim_v(ax, DIM_R - 50, DRUM_Z0, DRUM_Z0+DRUM_H_ELV,
+               f"Drum H  {fmt_mm(DRUM_H_ELV)}", fs=FS_SM)
+    draw_dim_v(ax, DIM_LEFT+200, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}", fs=FS_SM)
 
     # ── Title block ───────────────────────────────────────────────────────────
     title_block(ax, "SHEET 2 OF 2",

@@ -18,9 +18,13 @@ Usage
 """
 
 import math
+import os
+import sys
 
 import numpy as np
+import matplotlib.artist
 import matplotlib.patches as mpatches
+import matplotlib.transforms as mtransforms
 
 from tbs_constants import C_OUT, C_CL, C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE
 
@@ -38,10 +42,139 @@ LBL_BG = dict(
 
 # ── Dimension lines ─────────────────────────────────────────────────────────
 
-def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
+# ── Shared number formatting for drawing labels — every generator uses these, never its own :.1f/:.2f ─────────
+# Rule (fractional-mm audit 2026-12-14): a fabricated size or position is a whole mm, or x.5 where a fit needs it;
+# never print more than one decimal; purchased imperial stock is labelled by its inch size (fmt_in / fmt_stock).
+_FRAC = {0: "", 1: "⅛", 2: "¼", 3: "⅜", 4: "½", 5: "⅝", 6: "¾", 7: "⅞"}
+_FRAC16 = {1: "1/16", 3: "3/16", 5: "5/16", 7: "7/16", 9: "9/16", 11: "11/16", 13: "13/16", 15: "15/16"}
+
+
+def fmt_num(v: float) -> str:
+    """A length in mm without the unit: whole → '45', half → '22.5', otherwise one decimal ('7.2')."""
+    if abs(v - round(v)) < 0.05:
+        return f"{round(v):,}".replace(",", "")
+    if abs(2 * v - round(2 * v)) < 0.05:
+        return f"{round(2 * v) / 2:.1f}"
+    return f"{math.floor(v * 10 + 0.5) / 10:.1f}"
+
+
+def fmt_mm(v: float) -> str:
+    """'45mm', '22.5mm', '7.2mm' — the one way a drawing prints a length."""
+    return fmt_num(v) + "mm"
+
+
+def fmt_dia(v: float) -> str:
+    """'Ø13', 'Ø6.6' — Ø already denotes mm (CLAUDE.md dimension-unit rule)."""
+    return "Ø" + fmt_num(v)
+
+
+def fmt_in(mm: float) -> str:
+    """An imperial stock size from its mm value, to the nearest 1/16in: 44.45 → '1¾in', 4.7625 → '3/16in'."""
+    sixteenths = round(mm / 25.4 * 16)
+    whole, rem = divmod(sixteenths, 16)
+    if rem % 2:
+        frac = _FRAC16[rem]
+        return (f"{whole} {frac}in" if whole else f"{frac}in")
+    frac = _FRAC[rem // 2]
+    return f"{whole}{frac}in" if whole else f"{frac}in"
+
+
+def fmt_tube(w: float, h: float, t: float, mm: bool = True) -> str:
+    """A tube/RHS stock section in inches with the mm in brackets: 2 × 1½ × 0.120in (50.8 × 38.1 × 3.05mm).
+    The wall is a gauge, so it prints in decimal inches, not as a fraction. mm=False gives the compact label form
+    for a crowded leader: 2×1½×0.120in."""
+    if not mm:
+        return f"{fmt_in(w)[:-2]}×{fmt_in(h)[:-2]}×{t / 25.4:.3f}in"
+    return (f"{fmt_in(w)[:-2]} × {fmt_in(h)[:-2]} × {t / 25.4:.3f}in "
+            f"({fmt_num(w)} × {fmt_num(h)} × {fmt_num(t)}mm)")
+
+
+def fmt_shape(*dims: float) -> str:
+    """An angle / channel / bar section, every size a stock fraction, inch first with the mm in brackets:
+    ½ × ½ × ⅛in (12.7 × 12.7 × 3.2mm)."""
+    return " × ".join(fmt_in(d)[:-2] for d in dims) + "in (" + " × ".join(fmt_num(d) for d in dims) + "mm)"
+
+
+def fmt_stock(mm: float) -> str:
+    """A purchased-stock dimension, inch size first so the shop reads the stock: 44.45 → '1¾in (44.5mm)'."""
+    return f"{fmt_in(mm)} ({fmt_mm(mm)})"
+
+
+# ── Dimension-line terminators ──────────────────────────────────────────────────────────────────────────────────
+# A dimension's two arrowheads are a fixed size on the PAGE (points), so a span that is short on the page makes them
+# collide. Standard practice (ASME Y14.5 / ISO 129): when the span can't hold both heads, the arrows move OUTSIDE the
+# witness lines and point in. The choice is made at DRAW time from the final page scale (a sheet may set its limits
+# after drawing), and the tips land exactly on the witness lines (no shrink).
+DIM_ARROW_MIN_PT = 16      # span on the page (points) below which the arrows go outside
+DIM_ARROW_OUT_PT = 10      # length of each outside arrow (points)
+
+
+class _DimArrows(matplotlib.artist.Artist):
+    def __init__(self, p1, p2, color, lw, zorder):
+        super().__init__()
+        self.p1, self.p2, self._kw = p1, p2, dict(color=color, lw=lw, shrinkA=0, shrinkB=0)
+        self.set_zorder(zorder)
+        self.set_clip_on(False)
+
+    def _patches(self):
+        ax = self.axes
+        a, b = ax.transData.transform([self.p1, self.p2])          # display pixels at the CURRENT dpi (savefig's)
+        px_per_pt = self.figure.dpi / 72.0
+        span = float(np.hypot(*(b - a)))
+        if span >= DIM_ARROW_MIN_PT * px_per_pt or span == 0:
+            return [mpatches.FancyArrowPatch(self.p1, self.p2, arrowstyle="<->", mutation_scale=10, **self._kw)]
+        u = (b - a) / span
+        inv = ax.transData.inverted()
+        o1, o2 = inv.transform([a - u * DIM_ARROW_OUT_PT * px_per_pt, b + u * DIM_ARROW_OUT_PT * px_per_pt])
+        return [mpatches.FancyArrowPatch(tuple(o1), self.p1, arrowstyle="->", mutation_scale=10, **self._kw),
+                mpatches.FancyArrowPatch(tuple(o2), self.p2, arrowstyle="->", mutation_scale=10, **self._kw),
+                mpatches.FancyArrowPatch(self.p1, self.p2, arrowstyle="-", **self._kw)]
+
+    def draw(self, renderer):
+        if not self.get_visible():
+            return
+        for pa in self._patches():
+            pa.set_figure(self.figure)
+            pa.axes = self.axes
+            pa.set_transform(self.axes.transData)
+            pa.set_clip_on(False)
+            pa.draw(renderer)
+
+    def get_window_extent(self, renderer=None):
+        from matplotlib.transforms import Bbox
+        boxes = []
+        for pa in self._patches():
+            pa.set_figure(self.figure)
+            pa.axes = self.axes
+            pa.set_transform(self.axes.transData)
+            boxes.append(pa.get_window_extent(renderer))
+        return Bbox.union(boxes)
+
+
+def dim_arrows(ax, p1, p2, *, color=C_DIM, lw=0.8, zorder=15):
+    """A dimension line's arrows between p1 and p2 (data coords), outside the witness lines when the span is short."""
+    ax.add_artist(_DimArrows(p1, p2, color, lw, zorder))
+
+
+# A dimension label sits a fixed gap off its line ON THE PAGE (points), and the end ticks are a fixed length, so a label
+# never touches its line and never drifts away from it as the sheet scale changes (a data-unit offset did both).
+DIM_LABEL_GAP_PT = 2.5     # line → label edge
+DIM_TICK_PT = 3.0          # half-length of an end tick
+
+
+def _pt_offset(ax, dx_pt, dy_pt):
+    from matplotlib.transforms import ScaledTranslation
+    return ax.transData + ScaledTranslation(dx_pt / 72.0, dy_pt / 72.0, ax.figure.dpi_scale_trans)
+
+
+def _dim_gap(fs, lbl_bg):
+    return DIM_LABEL_GAP_PT + (0.3 * fs if lbl_bg else 0.0)     # LBL_BG pads by 0.3 × the font size
+
+
+def draw_dim_h(ax, x1, x2, y, label, *, fs=6.5, color=C_DIM,
                lw=0.8, tick_lw=0.6, zorder=15, above=True, font=None,
                perpendicular=False, lbl_bg=False):
-    """Horizontal dimension line with extension ticks and centered label.
+    """Horizontal dimension line with end ticks and a centered label.
 
     Parameters
     ----------
@@ -49,11 +182,10 @@ def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
     x1, x2        : left and right x coordinates
     y             : y position of the dimension line
     label         : dimension text
-    offset        : distance from dimension line to label (and tick half-length)
     fs            : font size
     color         : line and text color
     lw            : arrow line weight
-    tick_lw       : extension tick line weight
+    tick_lw       : end tick line weight
     zorder        : drawing order
     above         : if True label goes above the line, else below
     font          : optional dict e.g. {"fontfamily": "monospace"}
@@ -61,27 +193,18 @@ def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
     lbl_bg        : if True the label gets an opaque white rounded box (LBL_BG)
     """
     extra = {"bbox": LBL_BG} if lbl_bg else {}
-
-    tick = abs(offset) * 0.3
-    ax.annotate("", xy=(x2, y), xytext=(x1, y),
-                arrowprops=dict(arrowstyle="<->", color=color, lw=lw),
-                zorder=zorder)
-    ax.plot([x1, x1], [y - tick, y + tick], color=color, lw=tick_lw,
-            zorder=zorder)
-    ax.plot([x2, x2], [y - tick, y + tick], color=color, lw=tick_lw,
-            zorder=zorder)
-    label_y = y + abs(offset) * 0.55 if above else y - abs(offset) * 0.55
-    va = "bottom" if above else "top"
-    rot = 90 if perpendicular else 0
-    kw = font or {}
-    ax.text((x1 + x2) / 2, label_y, label, ha="center", va=va,
-            fontsize=fs, color=color, rotation=rot, zorder=zorder, **extra, **kw)
+    dim_arrows(ax, (x1, y), (x2, y), color=color, lw=lw, zorder=zorder)
+    ax.plot([x1, x2], [y, y], ls="none", marker="|", ms=2 * DIM_TICK_PT, mew=tick_lw, color=color, zorder=zorder)
+    gap = _dim_gap(fs, lbl_bg)
+    ax.text((x1 + x2) / 2, y, label, ha="center", va="bottom" if above else "top",
+            transform=_pt_offset(ax, 0, gap if above else -gap),
+            fontsize=fs, color=color, rotation=90 if perpendicular else 0, zorder=zorder, **extra, **(font or {}))
 
 
-def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
+def draw_dim_v(ax, x, y1, y2, label, *, fs=6.5, color=C_DIM,
                lw=0.8, tick_lw=0.6, zorder=15, right=False, font=None,
                perpendicular=False, lbl_bg=False):
-    """Vertical dimension line with extension ticks and centered label.
+    """Vertical dimension line with end ticks and a centered label.
 
     Parameters
     ----------
@@ -89,11 +212,10 @@ def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
     x             : x position of the dimension line
     y1, y2        : bottom and top y coordinates
     label         : dimension text
-    offset        : distance from dimension line to label (and tick half-length)
     fs            : font size
     color         : line and text color
     lw            : arrow line weight
-    tick_lw       : extension tick line weight
+    tick_lw       : end tick line weight
     zorder        : drawing order
     right         : if True label goes to the right of the line, else left
     font          : optional dict e.g. {"fontfamily": "monospace"}
@@ -101,30 +223,44 @@ def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
     lbl_bg        : if True the label gets an opaque white rounded box (LBL_BG)
     """
     extra = {"bbox": LBL_BG} if lbl_bg else {}
-    tick = abs(offset) * 0.3
-    ax.annotate("", xy=(x, y2), xytext=(x, y1),
-                arrowprops=dict(arrowstyle="<->", color=color, lw=lw),
-                zorder=zorder)
-    ax.plot([x - tick, x + tick], [y1, y1], color=color, lw=tick_lw,
-            zorder=zorder)
-    ax.plot([x - tick, x + tick], [y2, y2], color=color, lw=tick_lw,
-            zorder=zorder)
-    rot = 0 if perpendicular else 90
-    if right:
-        ax.text(x + abs(offset) * 0.6, (y1 + y2) / 2, label,
-                ha="left", va="center", fontsize=fs, color=color,
-                rotation=rot, zorder=zorder, **extra, **(font or {}))
-    else:
-        ax.text(x - abs(offset) * 0.6, (y1 + y2) / 2, label,
-                ha="right", va="center", fontsize=fs, color=color,
-                rotation=rot, zorder=zorder, **extra, **(font or {}))
+    dim_arrows(ax, (x, y1), (x, y2), color=color, lw=lw, zorder=zorder)
+    ax.plot([x, x], [y1, y2], ls="none", marker="_", ms=2 * DIM_TICK_PT, mew=tick_lw, color=color, zorder=zorder)
+    gap = _dim_gap(fs, lbl_bg)
+    # "right"/"left" is on the PAGE: on a mirrored (x-inverted) axes the label still lands on the requested side
+    ax.text(x, (y1 + y2) / 2, label, ha="left" if right else "right", va="center",
+            transform=_pt_offset(ax, gap if right else -gap, 0),
+            fontsize=fs, color=color, rotation=0 if perpendicular else 90, zorder=zorder, **extra, **(font or {}))
 
 
 # ── Leader lines ─────────────────────────────────────────────────────────────
 
+_HERE = os.path.abspath(__file__)
+
+
+def _call_site(x_txt, y_txt):
+    """Where the generator placed this label: the first frame up the stack that is not tbs_drawing and not a wrapper
+    taking x_txt/y_txt itself. ``identity`` is False when a wrapper transformed the text position on the way (a
+    mirrored-coords helper), so tidy_labels --apply knows it can't map a new position back to the call's literals."""
+    f, callee, identity = sys._getframe(2), "leader", True
+    while f is not None:
+        co = f.f_code
+        params = co.co_varnames[:co.co_argcount + co.co_kwonlyargcount]
+        if os.path.abspath(co.co_filename) != _HERE and not {"x_txt", "y_txt"} <= set(params):
+            return dict(file=co.co_filename, line=f.f_lineno, callee=callee, identity=identity)
+        if {"x_txt", "y_txt"} <= set(params):
+            loc = f.f_locals
+            try:
+                identity &= abs(loc["x_txt"] - x_txt) < 1e-9 and abs(loc["y_txt"] - y_txt) < 1e-9
+            except Exception:
+                identity = False
+            callee = co.co_name
+        f = f.f_back
+    return None
+
+
 def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
            ha="left", va="center", arrow_style="-", lw=0.7, zorder=15,
-           font=None, rotation=0, lbl_bg=False, bbox=None):
+           font=None, rotation=0, lbl_bg=False, bbox=None, relpos=None):
     """Leader line from a point to a text label.
 
     Parameters
@@ -144,6 +280,8 @@ def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
     rotation        : label text rotation in degrees (0 = horizontal)
     lbl_bg          : if True the label gets an opaque white rounded box (LBL_BG)
     bbox            : optional dict for text background box (overrides lbl_bg)
+    relpos          : where on the label box the line starts, (0..1, 0..1) — default the box centre; (0, 0.5)
+                      starts it at the label's left edge so it never crosses a label stacked beside it
     """
     kw = font or {}
     ann_kw = {}
@@ -151,13 +289,16 @@ def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
         ann_kw["bbox"] = LBL_BG
     if bbox is not None:
         ann_kw["bbox"] = bbox
-    ax.annotate(label, xy=(x_tip, y_tip), xytext=(x_txt, y_txt),
-                fontsize=fs, color=color, ha=ha, va=va, zorder=zorder,
-                rotation=rotation,
-                arrowprops=dict(arrowstyle=arrow_style, linestyle=":",
-                                color=color, lw=lw,
-                                connectionstyle="arc3,rad=0.0"),
-                **ann_kw, **kw)
+    ann = ax.annotate(label, xy=(x_tip, y_tip), xytext=(x_txt, y_txt),
+                      fontsize=fs, color=color, ha=ha, va=va, zorder=zorder,
+                      rotation=rotation,
+                      arrowprops=dict(arrowstyle=arrow_style, linestyle=":",
+                                      color=color, lw=lw,
+                                      connectionstyle="arc3,rad=0.0",
+                                      **({"relpos": relpos} if relpos else {})),
+                      **ann_kw, **kw)
+    ann._tbs_src = _call_site(x_txt, y_txt)
+    return ann
 
 
 # ── Center lines ─────────────────────────────────────────────────────────────
@@ -279,6 +420,21 @@ def bolt_holes(ax, cx, cy, bc_r, n, d_r, *, color=C_OUT, lw=1.0,
         bx = cx + bc_r * np.cos(angle)
         by = cy + bc_r * np.sin(angle)
         draw_circle(ax, bx, by, d_r, lw=lw, color=color, zorder=zorder)
+
+
+def wood_screw_shank(ax, pmap, u_head, u_tip, d, *, fc="#8A8F98", zorder=10):
+    """Wood-screw shank in section: a Ø`d` shank from `u_head` that tapers to a POINT at `u_tip`, with
+    thread ticks on its far half. `pmap(u, v)` maps (along-axis, across-axis) to plot coordinates."""
+    s = 1 if u_tip > u_head else -1
+    u_cone = u_tip - s * d * 1.6
+    pts = [pmap(u_head, -d / 2), pmap(u_head, d / 2), pmap(u_cone, d / 2), pmap(u_tip, 0), pmap(u_cone, -d / 2)]
+    ax.add_patch(mpatches.Polygon(pts, closed=True, fc=fc, ec=C_OUT, lw=0.8, zorder=zorder))
+    pitch = max(d * 0.55, 1.5)
+    u = u_head + (u_tip - u_head) * 0.45
+    while s * (u_cone - u) > 0:
+        (x0, y0), (x1, y1) = pmap(u - s * pitch * 0.3, -d / 2), pmap(u + s * pitch * 0.3, d / 2)
+        ax.plot([x0, x1], [y0, y1], color=C_OUT, lw=0.45, zorder=zorder + 0.5)
+        u += s * pitch
 
 
 # ── Hatching ─────────────────────────────────────────────────────────────────
@@ -483,11 +639,143 @@ def hatch_rect(ax, x, y, w, h, *, color="#AAAAAA", hatch="///",
 
 # ── Notes block ────────────────────────────────────────────────────────────
 
+class _NotesBlock(matplotlib.artist.Artist):
+    """A notes block laid out at DRAW time: each note word-wraps to the box's width as measured on the page, the line
+    pitch never drops below the font's line height, and the border grows to the wrapped line count. A box is sized in
+    data units but its text is in points, so a layout fixed at call time overran its border whenever the sheet scale
+    changed afterwards (a later set_xlim)."""
+
+    LINE_H = 1.25          # minimum line pitch, × the font size
+
+    def __init__(self, notes, x, y_top, spacing, *, fs, title_fs, color, title_color, ha, pad_x, pad_y, width,
+                 border_color, border_lw, zorder, font, wrap):
+        super().__init__()
+        self.notes, self.x, self.y_top, self.spacing = list(notes), x, y_top, spacing
+        self.fs, self.title_fs, self.color, self.title_color, self.ha = fs, title_fs, color, title_color, ha
+        self.pad_x, self.pad_y, self.width, self.wrap = pad_x, pad_y, width, wrap
+        self.border_color, self.border_lw, self.font = border_color, border_lw, font
+        self.set_zorder(zorder)
+        self.set_clip_on(False)
+        self._texts, self._rect = [], None
+        self.overrun = []           # lines still wider than the box after wrapping (one unbreakable word)
+
+    def _text(self, s, is_title, xy=(0, 0)):
+        import matplotlib.text as mtext
+        t = mtext.Text(*xy, s, ha=self.ha, va="top",
+                       fontsize=self.title_fs if is_title else self.fs,
+                       color=self.title_color if is_title else self.color,
+                       fontweight="bold" if is_title else "normal", **self.font)
+        t.set_figure(self.figure)
+        t.set_zorder(self.get_zorder() + 1)
+        t.set_clip_on(False)
+        return t
+
+    def _width_px(self, s, is_title, renderer):
+        return self._text(s, is_title).get_window_extent(renderer).width
+
+    def _wrap_measured(self, line, is_title, avail_px, renderer):
+        import re as _re
+        m = _re.match(r"^(\d+\.\s+|[-*•]\s+)", line)
+        indent = " " * len(m.group(1)) if m else ""
+        words, out, cur = line.split(" "), [], ""
+        for w in words:
+            trial = (cur + " " + w) if cur else w
+            if cur and self._width_px(trial, is_title, renderer) > avail_px:
+                out.append(cur)
+                cur = indent + w
+            else:
+                cur = trial
+        out.append(cur)
+        return out
+
+    def _lines(self, renderer, avail_px):
+        import re as _re, textwrap as _tw
+        display = []
+        for i, line in enumerate(self.notes):
+            is_title = (i == 0)
+            if avail_px is not None:
+                pieces = self._wrap_measured(line, is_title, avail_px, renderer)
+            elif self.wrap:
+                m = _re.match(r"^(\d+\.\s+|[-*•]\s+)", line)
+                indent = " " * len(m.group(1)) if m else ""
+                pieces = _tw.wrap(line, width=self.wrap, subsequent_indent=indent,
+                                  break_long_words=False, break_on_hyphens=False) or [""]
+            else:
+                pieces = [line]
+            display += [(p, is_title) for p in pieces]
+        return display
+
+    def _layout(self, renderer):
+        ax = self.axes
+        renderer = renderer or self.figure.canvas.get_renderer()
+        td = ax.transData
+        px_per_pt = self.figure.dpi / 72.0
+        avail_px = None
+        if self.width is not None:
+            avail_px = abs(td.transform((self.x + self.width, self.y_top))[0] - td.transform((self.x, self.y_top))[0])
+        display = self._lines(renderer, avail_px)
+        # line pitch: the author's spacing, floored at the font's line height on the page
+        x0p, y0p = td.transform((self.x, self.y_top))
+        sp_px = abs(td.transform((self.x, self.y_top - self.spacing))[1] - y0p)
+        pitch_px = max(sp_px, self.LINE_H * self.fs * px_per_pt)
+        inv = td.inverted()
+        pitch = abs(self.y_top - inv.transform((x0p, y0p - pitch_px))[1])
+        self._texts, self.overrun = [], []
+        for j, (line, is_title) in enumerate(display):
+            self._texts.append(self._text(line, is_title, (self.x, self.y_top - j * pitch)))
+            if avail_px is not None and self._width_px(line, is_title, renderer) > avail_px + 1:
+                self.overrun.append(line)
+        self._rect = None
+        if self.width is None:
+            return
+        n = len(display)
+        box_top = self.y_top + self.pad_y
+        box_bot = self.y_top - n * pitch - self.pad_y
+        sign = -1 if ax.get_xlim()[0] > ax.get_xlim()[1] else 1     # mirrored axes: width runs in the reading direction
+        if self.ha == "center":
+            box_left_x = self.x - sign * (self.width / 2 + self.pad_x)
+        elif self.ha == "right":
+            box_left_x = self.x - sign * (self.width + self.pad_x)
+        else:
+            box_left_x = self.x - sign * self.pad_x
+        self._rect = mpatches.FancyBboxPatch(
+            (box_left_x, box_bot), sign * (self.width + 2 * self.pad_x), box_top - box_bot,
+            boxstyle="square,pad=0", fc="white", ec=self.border_color, lw=self.border_lw, zorder=self.get_zorder(),
+            clip_on=False)
+
+    def _parts(self):
+        return ([self._rect] if self._rect is not None else []) + self._texts
+
+    def get_children(self):
+        return self._parts()
+
+    def draw(self, renderer):
+        if not self.get_visible():
+            return
+        self._layout(renderer)
+        for a in self._parts():
+            a.set_figure(self.figure)
+            a.axes = self.axes
+            a.set_transform(self.axes.transData)
+            a.draw(renderer)
+
+    def get_window_extent(self, renderer=None):
+        from matplotlib.transforms import Bbox
+        self._layout(renderer)
+        boxes = []
+        for a in self._parts():
+            a.set_figure(self.figure)
+            a.axes = self.axes
+            a.set_transform(self.axes.transData)
+            boxes.append(a.get_window_extent(renderer))
+        return Bbox.union(boxes) if boxes else Bbox.null()
+
+
 def draw_notes(ax, notes, x, y_top, spacing, *, fs=7, title_fs=None,
                color=C_DIM, title_color=C_OUT, ha="left", pad_x=None,
                pad_y=None, width=None, border_color=C_OUT, border_lw=0.6,
                zorder=15, font=None, wrap=None):
-    """Draw a bordered notes block with bold first line.
+    """Draw a bordered notes block with a bold first line.
 
     Parameters
     ----------
@@ -497,98 +785,30 @@ def draw_notes(ax, notes, x, y_top, spacing, *, fs=7, title_fs=None,
     x, y_top : float
         Top-left anchor of the text block in axes data coordinates.
     spacing : float
-        Vertical distance between lines in axes data units.
-    fs : float
-        Font size for body lines (default 7).
-    title_fs : float or None
-        Font size for the title line; defaults to *fs* + 0.5.
-    color : str
-        Body text color.
-    title_color : str
-        Title (first line) color.
+        Line pitch in data units — floored at the font's line height on the page, so lines never overlap.
+    fs, title_fs : float
+        Body / title font size (title defaults to *fs* + 0.5).
+    color, title_color : str
+        Body / title text color.
     ha : str
         Horizontal alignment — 'left', 'center', or 'right'.
-    pad_x : float or None
-        Horizontal padding inside border (data units). Defaults to spacing.
-    pad_y : float or None
-        Vertical padding inside border (data units). Defaults to spacing * 0.5.
-    width : float
-        Border width in data units.  The border extends *width* data units
-        from the text anchor in the reading direction (rightward on normal
-        axes, leftward on mirrored axes).
-    border_color : str
-        Border rectangle edge color.
-    border_lw : float
-        Border line width.
-    zorder : int
-        Drawing layer.
-    font : dict or None
-        Extra font kwargs (e.g. ``{"fontfamily": "monospace"}``).
+    pad_x, pad_y : float or None
+        Padding inside the border (data units). Default spacing / spacing × 0.5.
+    width : float or None
+        Border width in data units, extending from the anchor in the reading direction (leftward on mirrored
+        axes). With a width, every note WORD-WRAPS to it as measured on the page at draw time (hanging indent
+        past a "N. " / bullet prefix) and the border grows to fit, so text can't overrun the box. No width → no
+        border.
+    wrap : int or None
+        Character wrap for a borderless block (width=None). Ignored when width is given.
+    border_color, border_lw, zorder, font
+        Border style, layer, extra font kwargs (e.g. ``{"fontfamily": "monospace"}``).
     """
-    if title_fs is None:
-        title_fs = fs + 0.5
-    if pad_x is None:
-        pad_x = spacing
-    if pad_y is None:
-        pad_y = spacing * 0.5
-    if font is None:
-        font = {}
-
-    # Build display lines: optionally WORD-WRAP each note to `wrap` characters,
-    # with a HANGING INDENT so continuation lines align past a "N. " (digit +
-    # period + space) or bullet list prefix.  (Alignment is exact in monospace.)
-    if wrap:
-        import re as _re, textwrap as _tw
-        display = []   # (text, is_title)
-        for i, line in enumerate(notes):
-            is_title = (i == 0)
-            m = _re.match(r"^(\d+\.\s+|[-*•]\s+)", line)
-            indent = " " * len(m.group(1)) if m else ""
-            for piece in (_tw.wrap(line, width=wrap, subsequent_indent=indent,
-                                   break_long_words=False, break_on_hyphens=False) or [""]):
-                display.append((piece, is_title))
-    else:
-        display = [(line, i == 0) for i, line in enumerate(notes)]
-
-    # Draw display lines in data coords
-    for j, (line, is_title) in enumerate(display):
-        y = y_top - j * spacing
-        ax.text(x, y, line, ha=ha, va="top",
-                fontsize=title_fs if is_title else fs,
-                color=title_color if is_title else color,
-                fontweight="bold" if is_title else "normal",
-                zorder=zorder + 1, **font)
-
-    # Border rectangle in data coords
-    if width is None:
-        return  # no border when width not specified
-
-    n = len(display)
-    box_top = y_top + pad_y
-    box_bot = y_top - (n) * spacing - pad_y
-    box_h = box_top - box_bot
-
-    # Handle mirrored (inverted) X axis: width extends in reading direction
-    x_inverted = ax.get_xlim()[0] > ax.get_xlim()[1]
-    sign = -1 if x_inverted else 1
-
-    if ha == "center":
-        box_left_x = x - sign * (width / 2 + pad_x)
-    elif ha == "right":
-        box_left_x = x - sign * (width + pad_x)
-    else:  # left
-        box_left_x = x - sign * pad_x
-    box_w = sign * (width + 2 * pad_x)
-
-    rect = mpatches.FancyBboxPatch(
-        (box_left_x, box_bot), box_w, box_h,
-        boxstyle="square,pad=0", fc="white", ec=border_color,
-        lw=border_lw, zorder=zorder,
-        # Patches are clipped to the axes by default; a notes box anchored at/near the axes edge would
-        # be cut (only a corner drew) while the unclipped text overflowed. Draw it in full — bbox_inches
-        # ="tight" then includes it — so notes near the edge no longer need per-diagram xlim/ylim surgery.
-        clip_on=False)
-    ax.add_patch(rect)
+    ax.add_artist(_NotesBlock(
+        notes, x, y_top, spacing, fs=fs, title_fs=fs + 0.5 if title_fs is None else title_fs, color=color,
+        title_color=title_color, ha=ha, pad_x=spacing if pad_x is None else pad_x,
+        pad_y=spacing * 0.5 if pad_y is None else pad_y, width=width, border_color=border_color,
+        border_lw=border_lw, zorder=zorder, font=font or {}, wrap=wrap))
 
 
 def draw_notes_panel(fig, rect, notes, *, fs=7, title_fs=None, font=None, width=0.94):
@@ -608,9 +828,17 @@ def draw_notes_panel(fig, rect, notes, *, fs=7, title_fs=None, font=None, width=
 
 # ── Legend box ──────────────────────────────────────────────────────────────
 
+def _data_per_pt(ax):
+    """Data units per typographic point along Y on `ax` at its current figure size + limits (equal-aspect
+    axes resolved first). The title block grows the page, never the drawing scale, so this holds at save."""
+    ax.apply_aspect()
+    y0, y1 = ax.get_ylim()
+    return abs(y1 - y0) / (ax.get_window_extent().height * 72.0 / ax.figure.dpi)
+
+
 def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
                 pad=20, title="LEGEND", title_fs=7.5, fs=6, cols=1,
-                col_w=None, font=None, zorder=14):
+                col_w=None, font=None, zorder=14, title_pad_pt=3):
     """Draw a boxed legend with color swatches.
 
     Parameters
@@ -619,22 +847,30 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
         Each item is (color, label) or (color, alpha, label) or
         (color, alpha, hatch, label).
     x, y : float
-        Top-left corner of the legend box.
+        Top-left corner of the legend box ON THE PAGE (also on a mirrored, x-inverted axes).
+    title_pad_pt : float
+        Gap (points) between the box top and the title, and below the title. The title sits a fixed distance
+        down the PAGE from the box top whatever the sheet scale; the first row drops to clear it.
     """
+    sx = -1 if ax.xaxis_inverted() else 1
     n = len(items)
     rows_per_col = (n + cols - 1) // cols
     if col_w is None:
         col_w = swatch_w + pad + 350
     box_w = cols * col_w + 2 * pad
-    box_h = rows_per_col * row_h + 50
+    head = (2 * title_pad_pt + 1.25 * title_fs) * _data_per_pt(ax) if title else 0
+    off0 = max(50, head + row_h / 2)                      # box top -> first row center (data)
+    box_h = rows_per_col * row_h + off0
     fkw = dict(fontfamily="monospace") if font is None else font
 
-    ax.add_patch(mpatches.Rectangle((x, y - box_h), box_w, box_h,
+    ax.add_patch(mpatches.Rectangle((x, y - box_h), sx * box_w, box_h,
                                      fc="#FAFAFA", ec=C_DIM, lw=0.8,
                                      zorder=zorder))
-    ax.text(x + box_w / 2, y - 16, title,
-            color=C_OUT, fontsize=title_fs, ha="center", va="center",
-            fontweight="bold", **fkw, zorder=zorder + 1)
+    if title:
+        ax.text(x + sx * box_w / 2, y, title,
+                transform=mtransforms.offset_copy(ax.transData, fig=ax.figure, y=-title_pad_pt, units="points"),
+                color=C_OUT, fontsize=title_fs, ha="center", va="top",
+                fontweight="bold", **fkw, zorder=zorder + 1)
 
     for i, item in enumerate(items):
         if len(item) == 2:
@@ -648,14 +884,14 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
 
         c = i // rows_per_col
         r = i % rows_per_col
-        ix = x + pad + c * col_w
-        iy = y - 50 - r * row_h
+        ix = x + sx * (pad + c * col_w)
+        iy = y - off0 - r * row_h
 
-        ax.add_patch(mpatches.Rectangle((ix, iy - swatch_h / 2), swatch_w,
+        ax.add_patch(mpatches.Rectangle((ix, iy - swatch_h / 2), sx * swatch_w,
                                          swatch_h, fc=color, ec=C_OUT,
                                          lw=0.8, alpha=alpha, hatch=hatch,
                                          zorder=zorder + 1))
-        ax.text(ix + swatch_w + 10, iy, label, color=C_DIM, fontsize=fs,
+        ax.text(ix + sx * (swatch_w + 10), iy, label, color=C_DIM, fontsize=fs,
                 ha="left", va="center", **fkw, zorder=zorder + 1)
 
 
@@ -841,3 +1077,93 @@ def draw_pipe_end(ax, cx, cz, r_data, wall_data, fc="#B0B0B8", ec="#333333",
                                  zorder=zorder))
     ax.add_patch(mpatches.Circle((cx, cz), r_data - wall_data,
                                  fc=bore_fc, ec="none", zorder=zorder + 1))
+
+
+# ── McMaster 1871A65 round pull handle (both the hinged-panel + drum handles) ─────────────────────────────────────
+# A bent Ø½in rod with a flat 0.27in end tab at each end; each tab takes two M6 screws, 1.00in apart, into
+# rivet-nuts in the RHS behind it. `xy(u, w)` maps the handle's local mm — u out from the mounting face, w along the
+# handle from its center (or v across it, for the face view) — to axes coords, so one profile serves every sheet's
+# scale and orientation. The caller draws the wall / skin it mounts on.
+def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4A"):
+    """Draw the handle. view="side": profile (u, w) with the 4 screws + rivet-nuts in section; `behind` = the
+    thickness between the mounting face and the RHS wall (the ⅛in skin on the panel, 0 on the drum stile).
+    view="face": looking at the mounting face (v across, w along) — tabs, rod and the 4 screw heads."""
+    from tbs_constants import (HP_PULL_HANDLE_L as L, HP_PULL_HANDLE_STANDOFF as SO, HP_PULL_HANDLE_BAR_D as D,
+                               HP_PULL_HANDLE_FOOT_T as T, HP_PULL_HANDLE_FOOT_H as FH, HP_PULL_HANDLE_FOOT_W as FW,
+                               HP_PULL_HANDLE_RAMP as RP, HP_PULL_HANDLE_HOLE_IN as HI,
+                               HP_PULL_HANDLE_HOLE_PITCH as HP, HP_PULL_HANDLE_SCREW_L as SL, HP_RIVNUT_FLANGE_D,
+                               HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L, HP_PULL_HANDLE_SCREW_HEAD_D,
+                               HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_D)
+
+    def poly(pts, **kw):
+        ax.add_patch(mpatches.Polygon([xy(a, b) for a, b in pts], closed=True, **kw))
+
+    def box(a0, a1, b0, b1, **kw):
+        poly([(a0, b0), (a1, b0), (a1, b1), (a0, b1)], **kw)
+
+    holes = [s * (L / 2 - HI - k * HP) for s in (-1, 1) for k in (0, 1)]
+    tab_w = L / 2 - FH                                     # inner end of each flat tab
+    grip_w = tab_w - RP                                    # where the straight grip starts
+    steel = dict(fc=fc, ec=C_OUT, lw=0.9, zorder=zorder)
+    if view == "face":
+        box(-D / 2, D / 2, -tab_w - 2, tab_w + 2, **steel)                                   # rod, seen end-on to the face
+        for s in (-1, 1):
+            poly([(-FW / 2, s * L / 2), (FW / 2, s * L / 2), (FW / 2, s * tab_w), (D / 2, s * (tab_w - 8)),
+                  (-D / 2, s * (tab_w - 8)), (-FW / 2, s * tab_w)], **steel)                 # flat tab + its taper
+        for w in holes:
+            c = xy(0, w)
+            r = abs(xy(HP_RIVNUT_FLANGE_D / 2, w)[0] - c[0]) or abs(xy(0, w + HP_RIVNUT_FLANGE_D / 2)[1] - c[1])
+            ax.add_patch(mpatches.Circle(c, r * 0.94, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 1))
+        return
+    # side profile — ONE continuous outline: tab → bend → straight grip → bend → tab. The bend's inner edge runs from the
+    # tab end on the face to the grip's inner edge; its outer edge is that line offset by the rod Ø (true thickness),
+    # cut where it meets the tab's top face (u = T) and the grip's outer face (u = SO).
+    du, dw = SO - D, grip_w - tab_w                                   # inner bend line, top half: (0, tab_w) → (SO − D, grip_w)
+    n = math.hypot(du, dw)
+    nu, nw = -dw / n, du / n                                          # unit normal toward +u (away from the face)
+    if nu < 0:
+        nu, nw = -nu, -nw
+    ou, ow = nu * D, tab_w + nw * D                                   # a point on the outer bend line
+    w_at = lambda u: ow + (u - ou) * dw / du                          # outer bend line: w as a function of u
+    wa, wb = w_at(T), w_at(SO)
+    top = [(SO - D, grip_w), (0, tab_w), (0, L / 2), (T, L / 2), (T, wa), (SO, wb)]
+    poly(top + [(u, -w) for u, w in reversed(top)], **steel)
+    shank, head_h, head_d = HP_PULL_HANDLE_SCREW_D, HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_HEAD_D
+    for w in holes:
+        box(T, T + head_h, w - head_d / 2, w + head_d / 2, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 2)  # pan head
+        box(T - SL, T, w - shank / 2, w + shank / 2, fc="#9AA0A8", ec=C_OUT, lw=0.6, zorder=zorder + 1)      # M6 screw
+        fl = -behind                                                                           # RHS wall outer face
+        box(fl, fl + HP_RIVNUT_FLANGE_T, w - HP_RIVNUT_FLANGE_D / 2, w + HP_RIVNUT_FLANGE_D / 2,
+            fc="#A87A3A", ec=C_OUT, lw=0.5, zorder=zorder + 1)                                 # rivnut flange, outside the wall
+        box(fl - HP_RIVNUT_L + HP_RIVNUT_FLANGE_T, fl, w - HP_RIVNUT_BODY_D / 2,
+            w + HP_RIVNUT_BODY_D / 2, fc="#A87A3A", ec=C_OUT, lw=0.5, zorder=zorder)           # barrel through the wall into the hollow
+
+
+# ── McMaster 3028T31 weld-on D-ring (the IBC tote-strap rings) ──────────────────────────────
+# A 3/8in rod bent into a D: a straight leg held in a 2 × 15/16in weld-on clip, two straight sides and a semicircular
+# top; 3-5/16in wide and 2-11/16in tall overall (straight-leg outer edge → arc outer).
+def d_ring_path(off=0.0, n_arc=24):
+    """The D-ring rod centerline offset by `off` (+ outward) in local (u, v): right corner → semicircle → left corner;
+    the straight leg (v = 0 on the centerline) closes it. off = 0 → the centerline (the 3D model sweeps the rod on it)."""
+    from tbs_constants import (LT_STAY_RING_W as W, LT_STAY_RING_H as H, LT_STAY_RING_ROD as R,
+                               LT_STAY_RING_CORNER_R as RC)
+    wc = (W - R) / 2
+    yc = (H - R) - wc
+    rc, ra = max(RC + off, 0.0), wc + off
+    pts = []
+    for a in range(0, 91, 10):
+        t = math.radians(-90 + a)
+        pts.append((wc - RC + rc * math.cos(t), RC + rc * math.sin(t)))
+    for k in range(n_arc + 1):
+        t = math.pi * k / n_arc
+        pts.append((ra * math.cos(t), yc + ra * math.sin(t)))
+    for a in range(90, 181, 10):
+        t = math.radians(90 + a)
+        pts.append((-(wc - RC) + rc * math.cos(t), RC + rc * math.sin(t)))
+    return pts
+
+
+def d_ring_outline(n_arc=24):
+    """(outer, inner) rod outlines of the D in local (u, v), straight-leg CL on v = 0, the D toward +v."""
+    from tbs_constants import LT_STAY_RING_ROD as R
+    return d_ring_path(R / 2, n_arc), d_ring_path(-R / 2, n_arc)

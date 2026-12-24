@@ -101,6 +101,8 @@ def _fmt(fact: dict) -> str:
         if inch == 12:
             ft, inch = ft + 1, 0
         return f"{ft}'{inch}\""
+    if d == "m":                                  # mm -> metres, one decimal (12134 -> 12.1)
+        return f"{v / 1000:.1f}"
     if d == "feet":                               # mm -> rounded whole feet (4389 -> 14)
         return str(round(v / 304.8))
     if d == "inch":                               # mm -> decimal inches (2.17 -> 0.085)

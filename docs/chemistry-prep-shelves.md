@@ -11,10 +11,12 @@ Cyanotype processing requires a clean, stable work surface for:
 - Staging materials (bottles, pH meter, gloves, timer)
 - Post-exposure citric acid wash preparation
 
-The chemistry shelves provides a counter height place to mix chemistry before appliying. It is folded up for transport and during exposures. Water tap TAP-01, on the pinhole wall left of the shelf,
+The shelf is a counter-height surface for mixing the chemistry before it is applied. It folds up for transport and during exposures. Water tap TAP-01, on the pinhole wall left of the shelf,
 supplies filtered Blue water for mixing and wash-down. Its riser tops at the stowed-shelf height
 and the spout reaches over the board; ball valve BV-04 on the ¾" branch shuts it off from the
 prep position.
+
+The body of the report covers what the shelf is and why; the shop drawings for the board, wall plates and hinge are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ---
 
@@ -35,10 +37,10 @@ folded flat whenever the plane tilts or swings, so it places no limit on the swi
 sits left of the cone's left boundary at the shelf's deepest point (Yd 225):
 
     cone_left(225) = PH_X + (FP_X_L − PH_X) × 225 / FP_Y
-                   = 2,454 + (260 − 2,454) × 225 / 2,262
-                   = 2,454 − 218 = 2,236 mm
+                   = 2,442 + (260 − 2,442) × 225 / 2,262
+                   = 2,442 − 217 = 2,225 mm
 
-The shelf right edge (X 1,780) is **456 mm** left of the cone, so it cannot vignette at any
+The shelf right edge (X 1,780) is **445 mm** left of the cone, so it cannot vignette at any
 film-plane position.
 
 ### 2.2 Spatial Constraints
@@ -50,7 +52,7 @@ film-plane position.
 | Work surface height | 935 mm above the 140 mm walkway deck |
 | Walkway (widened) | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm --> mm deep — ~275 mm pass when deployed, full clear when stowed |
 | Evap cooler (stow) | Slides under the deployed shelf |
-| Optical cone | 456 mm clear |
+| Optical cone | 445 mm clear |
 
 ---
 
@@ -69,25 +71,29 @@ film-plane position.
 **Work surface:** 18 mm UV-coated white plywood ([Home Depot BPI6WUV2I](https://www.homedepot.com/p/302874373)):
 resistant to cyanotype solutions and pH 3–4 citric acid, non-absorbent, wipe-clean, and white so the
 chemistry is easy to see. The plywood is the whole structure (no frame); every attachment lands in a
-**pronged 1/4-20 tee-nut in the ply underside**, the project's ply-mount standard.
+**pronged M6 tee-nut in the ply underside**, the project's ply-mount standard.
 
-**Spill lip:** a 15 mm **HDPE** lip closes all four sides: front and both ends at the board edge,
-and the back lip against the hinge leaf (~38 mm in). HDPE, an offcut of the light-trap stock, is
-inert in the splash zone.
+**Spill lip:** HDPE standing 15 mm proud of the work surface closes all four sides. HDPE is inert in the splash zone, but
+no glue bonds it, so screws hold every lip. The front and both ends are 3/16in × 33 mm strips (offcuts of the light-trap housing
+sheet) on the board's edge faces, underside flush, each fixed sideways into the ply edge with #6 × 5/8in rounded-head screws
+(McMaster 91070A252) at up to 150 mm. The back lip can't sit on an edge, because it butts the hinge leaf ~38 mm in. It is a
+½in × 15 mm HDPE strip (an offcut of the tray's ½in shim sheet) standing on the top, screwed up through the ply with
+#8 × 1-1/4in flat heads (McMaster 90031A201) on a bead of Sikaflex-1a, which seals the joint.
 
 ### 3.2 Fold-Down Mechanism
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (1/4-20 SS) into a row of ply
-tee-nuts; the wall leaf is tapped 1/4-20 into a 6 mm cleat. The wide hinge leaf puts the tee-nut row
+**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The knuckle sits on the board's top back corner: the shelf leaf lies on the board's top face and screws (M6 × 16 18-8 hex) into a row of ply
+tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws into a ¼in steel cleat tapped M6 (cleat top edge on the pin line), their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
+off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
-corrugated, so the cleat and both chain anchors bolt (M8×25) into **flat 8 mm steel backing plates
+corrugated, so the cleat (M8×16 bolts over two washers, tips inside the plate's wall face) and both chain anchors (M8 eye bolts) screw into **flat 5/16in steel backing plates
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
-The board swings between horizontal (deployed) and vertical (stowed); the chains slacken as it folds up.
+The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
-**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to a **1/4-20 steel shoulder eye
-bolt** in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends
+**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M8 eye
+bolt** (4843T13, into an M8 tee-nut) in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level.
 
 **Transport latch:** a **cam latch** at the top holds the folded board against the wall.
@@ -106,11 +112,11 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Board bending (18mm ply, 600 wide, 225mm span, 25kg UDL) | 7.3 N·m | 324 N·m (assumed 10 MPa) | **44** |
 | Board midspan deflection | 0.02 mm (L/11930) | — | — |
 | Chain stay tension (per chain, 46° from horizontal) | 91 N | 5,338 N (WLL) | **59** |
-| Front-corner eyebolt (1/4-20 shoulder, ~45° off-axis, 30% of in-line rating) | 91 N | 667 N | **7** |
-| Front-corner tee-nut pull-out (1/4-20 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
+| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | 91 N | 1201 N | **13** |
+| Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
-Every element clears with a large margin; the front-corner eyebolts (SF 7) are the governing element.
+Every element clears with a large margin; the front-corner eyebolts are the governing element.
 The chain and eyebolt capacities are McMaster ratings. The plywood bending allowance (10 MPa) and the
 tee-nut pull-out (1,300 N) are conservative assumptions: the shelf carries only a mixing load, and at
 margins of 44 and 20 a capacity several times lower would still clear.
@@ -119,16 +125,6 @@ margins of 44 and 20 a capacity several times lower would still clear.
 
 Each chain sets its own front corner, so the board is leveled at install by choosing the link each
 quick-link engages.
-
-### 3.5 Fabrication Detail
-
-Sheet 4 gives the board cut and tee-nut positions; Sheet 5 the wall plates, hinge cleat and hinge
-drilling. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
-off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all.
-
-![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
-
-![Chemistry Prep Shelf — Sheet 5: Wall plates + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)
 
 ---
 
@@ -161,11 +157,11 @@ acceptable because the shelf is down only while mixing.
 
 ## 6. Assembly Sequence
 
-1. Cut the 18 mm ply board to 600 × 225; seal the cut edges; fit the 15 mm HDPE spill lip to all four edges (the back lip butts the hinge leaf).
+1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); screw the 3/16in HDPE edge strips to the front and both end edges (#6 × 5/8in, sideways into the ply), then the ½in back lip onto the top against the hinge leaf (#8 × 1-1/4in up through the ply, on a Sikaflex-1a bead).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
-3. Weld the 8 mm backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8; bolt the 6 mm hinge cleat on (M8×25 into the tapped plate).
-4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (1/4-20 SS screws).
-5. Thread a 1/4-20 steel shoulder eye bolt into each front-corner tee-nut; cap/grind the ~7 mm protruding tip.
+3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
+4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 16 hex screws on both).
+5. Thread an M8 eye bolt (4843T13) into each front-corner M8 tee-nut; its 18 mm thread finishes flush with the ply underside.
 6. Fit an M8 eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
 8. Fit the cam latch (1619A74) + keeper; verify the board folds up flat and latches clear of the wall equipment.
@@ -192,9 +188,24 @@ the [Operating Manual](operating-manual.md).
 
 ## 9. Source References
 
-1. [McMaster-Carr 14835A33](https://www.mcmaster.com/14835A33/) — 304 SS extra-clearance continuous hinge, 76.2 mm open, 38.1 mm leaf.
+1. [McMaster-Carr 14835A33](https://www.mcmaster.com/14835A33/) — 304 SS extra-clearance continuous hinge, 3in open, 1½in leaf.
 2. [McMaster-Carr 1619A74](https://www.mcmaster.com/1619A74/) — lift-and-turn cam latch (transport latch).
 3. [Home Depot BPI6WUV2I](https://www.homedepot.com/p/302874373) — 18 mm UV-coated white plywood (work surface).
 4. [Walkway System Report](walkway-report.md) — walkway deck height and the widened near-walkway section.
 5. [Equipment Layout Report](equipment-layout-report.md) — optical cone clearance and pinhole-wall zones.
 6. [Bob Vila — Standard Countertop Height](https://www.bobvila.com/articles/standard-countertop-height/) — 36in standard (34.5in base cabinet + 1.5in top).
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the fabricated shelf parts: cut sizes, hole positions, tapping and tolerances.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 4 | Shelf board | 18 mm UV-coated ply cut, hinge-row and front-corner tee-nut positions, HDPE spill lip, tolerances and datums |
+| 5 | Wall plates, hinge cleat, piano hinge | 5/16in hinge-backing and chain-anchor plates (tapped M8), ¼in hinge cleat, and the drilling of both leaves of the blank 14835A33 hinge |
+
+![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
+
+![Chemistry Prep Shelf — Sheet 5: Wall plates + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)

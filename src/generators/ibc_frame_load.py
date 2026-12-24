@@ -18,18 +18,31 @@ FMCSA 49 CFR 393.102 method (https://www.law.cornell.edu/cfr/text/49/393.102):
     when unrated (393.108(g)).  Bare = mu 0; with mat = 0.5.
   • tiedowns: aggregate WLL >= one-half the cargo weight (393.106(d)).
 
-Run:  python3 src/generators/ibc_frame_load.py           # print the validation table
+Run:  python3 src/generators/ibc_frame_load.py                 # print the validation table
+      python3 src/generators/ibc_frame_load.py --png           # the load-case sheet (ibc-frame-load-case.png)
+      python3 src/generators/ibc_frame_load.py --inject        # fill the ibcload blocks in ibc-stacking-report.md
+      python3 src/generators/ibc_frame_load.py --check-blocks  # exit 1 if any ibcload block is stale/missing
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from tbs_constants import (DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
+from tbs_constants import (STRAP_WLL_LB, STRAP_ASSY_WLL_LB, DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
                            CONTAINER_CORRUGATION_DEPTH,
                            IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T,
-                           IBC_FRONT_BAR_N_PER_TIER,
+                           IBC_FRONT_BAR_N_PER_TIER, IBC_WELD_LEG, IBC_BC_SCREW_N,
                            RWK_ARM_W, RWK_AH, RWK_X_UP, RWK_X_L, RWK_BEARER_W,
-                           RWK_BEARER_XS, RWK_UP_YDS)
+                           RWK_BEARER_XS, RWK_UP_YDS, RWK_ARM_BOT, RWK_ARM_TOP, RWK_HL_TIP, RWK_HL_POST,
+                           RWK_J6_BOLT_ZS, C_WID, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BOLT_DZ,
+                           LT_STAY_RING_BASE_L)
+try:
+    from tbs_drawing import fmt_mm, fmt_num, fmt_tube, fmt_in  # noqa: E402
+except ImportError:                          # dependency-free gate path (ImportError, not ModuleNotFoundError)
+    def fmt_num(v): return f"{v:g}"
+    def fmt_mm(v): return f"{v:g}mm"
+    def fmt_tube(*d): return " × ".join(f"{v:g}" for v in d) + "mm"
+    def fmt_in(mm): return f"{mm / 25.4:g}in"
 
 # ── FMCSA 49 CFR 393.102 load basis ──────────────────────────────────────────
 G       = 9.81
@@ -49,8 +62,8 @@ M_DRAINED   = TOTE_TARE                    # return trip: Blue totes drained
 M_LOADED    = TOTE_TARE + TOTE_FILL_L      # deployment trip: a full top-tier Blue tote (965 kg) — governs
 
 # ── Member / fastener properties ─────────────────────────────────────────────
-# Front retaining bar 50x20x3 RHS, oriented 20mm-deep in the -X (forward) load direction
-# (50mm vertical, gap-constrained by the 25mm film-rail clearance) -> bends about its WEAK axis.
+# Front retaining bar 2 × 1 × 0.120in RHS, oriented 1in-deep in the -X (forward) load direction
+# (2in vertical, gap-constrained by the slot in front of the tote face) -> bends about its WEAK axis.
 BAR_H_LOAD = float(IBC_FRONT_BAR_D)   # section depth in the forward (bending) direction (mm)
 BAR_W      = float(IBC_FRONT_BAR_W)   # section width (vertical) (mm)
 BAR_T      = float(IBC_FRONT_BAR_T)   # wall (mm)
@@ -61,14 +74,15 @@ WALL_T     = 1.6      # container corrugated side-wall sheet thickness (mm)
 
 # M12 fasteners (coarse 1.75): tensile stress area
 AS_M12   = 84.3       # mm^2
-N_HANGER_BOLTS = 2    # M12x70 Gr.8.8 per wall hanger (one identical hanger per bar)
-N_CLEAT_BOLTS  = 1    # M12x65 A2-70 per bar-end L-cleat (1 horizontal bolt through the L leg + bar web)
+N_HANGER_BOLTS = 2    # M12x75 Gr.8.8 per wall hanger (one identical hanger per bar)
+# Bar -> upright (BC-C): the bar bears forward on the L-cleat's front plate, which is fillet-welded to the upright's
+# front face along its top + bottom edges (W3, 2 × the upright width). The self-drillers only keep the bar in the L.
+W3_LEN = 2 * IBC_FRAME_RHS   # mm of W3 fillet per joint
 FUB_88   = 800.0      # Gr.8.8 ultimate (MPa)
-FUB_A2   = 700.0      # A2-70 (18-8 SS) ultimate (MPa)
 
 # Lashing (per stack)
-STRAP_WLL_N = 3333 * 4.4482   # 2" ratchet strap assembly WLL (lb -> N) = 14,826 N
-RING_WLL_N  = 6600 * 4.4482   # weld-on lashing ring WLL
+STRAP_WLL_N = STRAP_WLL_LB * 4.4482        # 2" ratchet strap WLL (lb -> N) = 14,826 N — the weld/plate design pull (conservative: above the ring)
+ASSY_WLL_N  = STRAP_ASSY_WLL_LB * 4.4482   # tie-down assembly WLL = the 2,000 lb D-ring (8,896 N) — the restraint capacity
 
 
 def z_rhs(h_load, w, t):
@@ -114,20 +128,21 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
     bear_cap = N_HANGER_BOLTS * FU_MILD * 12.0 * WALL_T
     sf_wall_bear = bear_cap / r_wall if r_wall else float("inf")
 
-    # 3. Front-bar -> upright cleat, 1x M12x65 A2-70 in shear (per-bar upright-end reaction)
+    # 3. Front-bar -> upright cleat: the front plate's W3 fillets in shear (per-bar upright-end reaction)
     r_upr = bc_fwd / (2.0 * n_bars_per_tote)
-    sf_cleat = bolt_shear_cap(FUB_A2, N_CLEAT_BOLTS) / r_upr if r_upr else float("inf")
+    cleat_cap = fillet_cap(IBC_WELD_LEG["W3"], W3_LEN)
+    sf_cleat = cleat_cap / r_upr if r_upr else float("inf")
 
     # 4. Tiedown straps over the stack, side to side: aggregate WLL vs 1/2 the tote weight (393.106(d))
-    sf_strap = (n_straps * STRAP_WLL_N) / (TIEDOWN_FRAC * m * G)
+    sf_strap = (n_straps * ASSY_WLL_N) / (TIEDOWN_FRAC * m * G)
 
     return {
         "label": label, "m": m, "cx": cx, "bc_fwd": bc_fwd, "bc_lat": bc_lat, "mu": mu, "bar_sec": bar,
         "bar": (m_dem, m_cap, sf_bar),
         "hanger_bolt": (r_wall, bolt_shear_cap(FUB_88, N_HANGER_BOLTS), sf_hanger_bolt),
         "wall_bear": (r_wall, bear_cap, sf_wall_bear),
-        "cleat": (r_upr, bolt_shear_cap(FUB_A2, N_CLEAT_BOLTS), sf_cleat),
-        "strap": (TIEDOWN_FRAC * m * G, n_straps * STRAP_WLL_N, sf_strap),
+        "cleat": (r_upr, cleat_cap, sf_cleat),
+        "strap": (TIEDOWN_FRAC * m * G, n_straps * ASSY_WLL_N, sf_strap),
     }
 
 
@@ -136,7 +151,7 @@ def _fmt(r):
     z = z_rhs(*bs)
     lines = [
         f"\n=== {r['label']}  (per-tote m = {r['m']:.0f} kg) ===",
-        f"  bar {bs[1]:.0f}x{bs[0]:.0f}x{bs[2]:.0f} RHS  mu={r['mu']:.2f}",
+        f"  bar {fmt_tube(bs[1], bs[0], bs[2])} RHS  mu={r['mu']:.2f}",
         f"  49 CFR 393.102 forward blocking force BC = m*g*(c_x - mu_mat)"
         f" = {r['m']:.0f}*9.81*({r['cx']:.3g}-{r['mu']:.2f}) = {r['bc_fwd']:.0f} N",
         f"  {'element':<34}{'demand':>12}{'capacity':>12}{'SF':>8}",
@@ -147,9 +162,9 @@ def _fmt(r):
         flag = "  <-- GOVERNS / FAIL" if sf < 1.0 else ("  <-- marginal" if sf < 1.5 else "")
         lines.append(f"  {name:<34}{d:>9.0f}{unit:<3}{c:>9.0f}{unit:<3}{sf:>7.2f}{flag}")
     row(f"front bar bending (Z={z:.0f}mm3, wk)", r["bar"], "Nm")
-    row("wall-hanger bolts (2x M12x70 8.8)", r["hanger_bolt"], "N")
+    row("wall-hanger bolts (2x M12x75 8.8)", r["hanger_bolt"], "N")
     row("wall bearing (1.6mm, 2 holes)", r["wall_bear"], "N")
-    row("bar->upright cleat (1x M12x65 A2)", r["cleat"], "N")
+    row(f"bar->upright cleat (W3 2x{fmt_num(IBC_FRAME_RHS)}mm)", r["cleat"], "N")
     row("tiedown straps (393.106(d))", r["strap"], "N")
     return "\n".join(lines)
 
@@ -165,19 +180,27 @@ def fillet_cap(leg_mm, length_mm):
     return 0.707 * leg_mm * length_mm * 0.6 * FU_WELD   # N
 
 
+def weld_results():
+    """W4 lashing ring -> front bar (one strap's WLL; ~110mm fillet around the ring base) and W3 bar-end cleat front
+    plate -> upright front face (per-bar reaction BC/4, loaded, bare; top + bottom fillets across the upright width):
+    (demand N, capacity N) each."""
+    cleat_dem = blocking_force_mu(M_LOADED, CX_FWD, MU) / (2.0 * IBC_FRONT_BAR_N_PER_TIER)
+    return {"W4": (STRAP_WLL_N, fillet_cap(IBC_WELD_LEG["W4"], 110)), "W3": (cleat_dem, fillet_cap(IBC_WELD_LEG["W3"], W3_LEN))}
+
+
 def weld_schedule():
     lines = ["\n########## WELD SCHEDULE (Phase B) ##########",
              f"  {'weld':<40}{'leg':>6}{'demand':>10}{'cap':>10}{'SF':>7}"]
-    # W4 — lashing ring -> front bar: carries one strap's WLL; ~110mm fillet around the ring base.
-    ring_dem = STRAP_WLL_N
-    ring_cap = fillet_cap(6, 110)
-    lines.append(f"  {'W4 lashing ring->bar (6mm, all-around)':<40}{'6mm':>6}{ring_dem:>9.0f}{ring_cap:>9.0f}{ring_cap/ring_dem:>7.1f}")
-    # W3 — bar-end cleat -> upright: per-bar reaction BC/4 (loaded, bare); ~80mm fillet.
-    cleat_dem = blocking_force_mu(M_LOADED, CX_FWD, MU) / (2.0 * IBC_FRONT_BAR_N_PER_TIER)
-    cleat_cap = fillet_cap(4, 80)
-    lines.append(f"  {'W3 cleat->upright (4mm)':<40}{'4mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
-    lines.append("  W1 upright<->ring (5mm all-around), W2 foot-plate<->upright (6mm all-around),")
-    lines.append("  W5 hanger seat<->pocket (4mm) — minimum practical fillets; restraint load << capacity.")
+    w = weld_results()
+    ring_dem, ring_cap = w["W4"]
+    w4, w3 = IBC_WELD_LEG["W4"], IBC_WELD_LEG["W3"]
+    lines.append(f"  {f'W4 lashing ring->bar ({w4}mm, all-around)':<40}{f'{w4}mm':>6}{ring_dem:>9.0f}{ring_cap:>9.0f}{ring_cap/ring_dem:>7.1f}")
+    cleat_dem, cleat_cap = w["W3"]
+    lines.append(f"  {f'W3 front plate->upright (2x{fmt_num(IBC_FRAME_RHS)}mm)':<40}{f'{w3}mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
+    lines.append(f"  BC-C/BC-W: {IBC_BC_SCREW_N}x #12-14 self-drillers per joint hold the bar in the L (no thrust path).")
+    L = IBC_WELD_LEG
+    lines.append(f"  W1 upright<->ring ({L['W1']}mm all-around), W2 foot-plate<->upright ({L['W2']}mm all-around),")
+    lines.append(f"  W5 hanger seat<->pocket ({L['W5']}mm) — minimum practical fillets; restraint load << capacity.")
     return "\n".join(lines)
 
 
@@ -191,7 +214,62 @@ M_PANEL_KG   = corridor_panel_mass()["total"]   # corridor plumbing panel summed
 N_PANEL_BRK  = 6
 M_WK_ARM_KG  = 22.0    # right-walkway dead per arm (44 kg / 2 center arms)
 P_PERSON_N   = 1000.0  # one-person point live load (worst case on one arm)
-ARM_REACH_M  = (4654 - 4329) / 1000.0   # 0.325 — upright (RWK_X_UP) -> deck left edge (RWK_X_L)
+ARM_REACH_M  = (RWK_X_UP - RWK_X_L) / 1000.0   # front-upright face -> deck left edge (the arm's full reach)
+# Bearing-type end-plate lever: the tension-bolt group centroid down to the compression at the arm underside.
+ARM_LEVER_M  = (sum(RWK_J6_BOLT_ZS) / len(RWK_J6_BOLT_ZS) - RWK_ARM_BOT) / 1000.0
+
+
+FY_A36 = 250.0   # MPa
+
+
+def endwall_plate_results():
+    """End-wall D-ring joint under one strap's WLL, per ring height (side-gap / corridor), along the strap's actual pull
+    (ibc_strap_path): the off-wall part Fn loads the bolts in tension, the along-wall part Fp in shear AND, acting at the
+    ring's far rod (offset e off the plate face), as a couple the bolt pair reacts. Above 45° the strap rides to the
+    ring's upper corner, so Fn acts zc above the clip center. The upper bolt is the worst; the plate bends between it
+    and the end of the welded clip. Returns {label: dict}."""
+    from tbs_constants import (IBC_STRAP_PAIRS, ibc_strap_path, ibc_strap_pull_deg, ibc_endwall_ring_z,
+                               LT_STAY_RING_BASE_H, LT_STAY_RING_H, LT_STAY_RING_ROD, LT_STAY_RING_W)
+    dz, bl = IBC_ENDWALL_BOLT_DZ, LT_STAY_RING_BASE_L
+    e = LT_STAY_RING_BASE_H + LT_STAY_RING_H - LT_STAY_RING_ROD / 2        # far rod off the plate face
+    z_pl = IBC_ENDWALL_PLATE_W * IBC_ENDWALL_PLATE_T ** 2 / 6
+    t_cap, v_cap = 0.9 * FUB_88 * AS_M12, bolt_shear_cap(FUB_88, 1)
+    out = {}
+    for fyd, ryd in IBC_STRAP_PAIRS:
+        lab = f"Z{ibc_endwall_ring_z(ryd):.0f}"
+        if lab in out:
+            continue
+        th = ibc_strap_pull_deg(ibc_strap_path(fyd, ryd))
+        fn, fp = STRAP_WLL_N * math.cos(math.radians(th)), STRAP_WLL_N * math.sin(math.radians(th))
+        zc = (LT_STAY_RING_W - LT_STAY_RING_ROD) / 2 if th > 45 else 0.0
+        t_up = fn * (dz + zc) / (2 * dz) + fp * e / (2 * dz)
+        v = fp / 2
+        sig = t_up * (dz - bl / 2) / z_pl
+        inter = (t_up / t_cap) ** 2 + (v / v_cap) ** 2
+        out[lab] = dict(angle=th, fn=fn, fp=fp, t=t_up, v=v, sig=sig, sf_plate=FY_A36 / sig, sf_bolt=1 / math.sqrt(inter))
+    return out
+
+
+def endwall_plate_check():
+    lines = ["\n########## END-WALL D-RING JOINT (one strap WLL along its pull) ##########",
+             f"  inside plate {IBC_ENDWALL_PLATE_W:g} x {IBC_ENDWALL_PLATE_T:g} mm, 2x M12 8.8 at +/-{IBC_ENDWALL_BOLT_DZ} mm"]
+    for lab, r in endwall_plate_results().items():
+        lines.append(f"  ring {lab}: pull {r['angle']:.1f} deg off the wall normal -> Fn {r['fn']:.0f} N, Fp {r['fp']:.0f} N; "
+                     f"upper bolt T {r['t']:.0f} N + V {r['v']:.0f} N -> SF {r['sf_bolt']:.1f}; "
+                     f"plate {r['sig']:.0f} MPa -> SF {r['sf_plate']:.2f} on A36 yield")
+    return "\n".join(lines)
+
+
+def service_results():
+    """Walkway-arm service case at the front upright: the arm tip load x the full reach, the upright's
+    bending SF and the end-plate tension-bolt SF (2 bolts share the tension over ARM_LEVER_M)."""
+    p_arm = M_WK_ARM_KG * G + P_PERSON_N
+    m_conn = p_arm * ARM_REACH_M
+    m_cap_upr = z_rhs(IBC_FRAME_RHS, IBC_FRAME_RHS, IBC_FRAME_T) * FY_A500B / 1e3
+    f_bolt = m_conn / ARM_LEVER_M / 2.0
+    bolt_cap = 0.9 * FUB_88 * AS_M12   # M12 8.8 tensile (proof) capacity per bolt (N)
+    return {"p_arm": p_arm, "m_conn": m_conn, "m_cap_upr": m_cap_upr, "sf_upr": m_cap_upr / m_conn,
+            "f_bolt": f_bolt, "bolt_cap": bolt_cap, "sf_bolt": bolt_cap / f_bolt}
 
 
 def service_loads():
@@ -200,24 +278,16 @@ def service_loads():
     panel_per = M_PANEL_KG * G / N_PANEL_BRK
     lines.append(f"  plumbing panel + pumps ~{M_PANEL_KG:.0f} kg / {N_PANEL_BRK} rear-panel brackets"
                  f" = {panel_per:.0f} N/bracket (static — trivial, SF >> 10)")
-    # Walkway cantilever arm: dead + person, moment into the FRONT upright at the connection
-    p_arm = M_WK_ARM_KG * G + P_PERSON_N
-    m_conn = p_arm * ARM_REACH_M
-    z_upr = z_rhs(IBC_FRAME_RHS, IBC_FRAME_RHS, IBC_FRAME_T)   # 50.8x50.8x3 upright
-    m_cap_upr = z_upr * FY_A500B / 1e3
+    # Walkway cantilever arm: dead + person, moment into the FRONT upright at the connection.
     # arm->upright connection = a BOLTED END-PLATE (plate welded to the arm end, bolted through the upright to
     # a rear backing plate, per ibc_cantilever_arms). BEARING-TYPE: BOTH M12 sit ABOVE the arm (a tension bolt
-    # group); the plate bears compression at the arm's lower flange. Lever = bolt-group centroid (~Z155) to the
-    # compression at the arm bottom (~Z90) ≈ 54mm; the 2 bolts SHARE the tension. Both moved above the arm to
-    # clear the corridor bottom frame rail (Z12-63) AND the welded arm — down-load only, no uplift (2026-08-17).
-    lever = 0.065
-    f_bolt = m_conn / lever / 2.0      # total tension over the lever, shared by the 2 tension bolts
-    bolt_cap = 0.9 * FUB_88 * AS_M12   # M12 8.8 tensile (proof) capacity per bolt (N)
-    lines.append(f"  walkway arm tip {p_arm:.0f} N (22kg dead + 1kN person) x {ARM_REACH_M*1000:.0f}mm"
-                 f" = {m_conn:.0f} N.m at the upright")
-    lines.append(f"  front upright bending (50.8 RHS): cap {m_cap_upr:.0f} N.m  SF {m_cap_upr/m_conn:.1f}")
-    lines.append(f"  arm->upright END-PLATE (2x M12 ABOVE arm, bearing-type, {lever*1000:.0f}mm lever): {f_bolt:.0f} N/bolt tension,"
-                 f" cap {bolt_cap:.0f} N  SF {bolt_cap/f_bolt:.1f}")
+    # group); the plate bears compression at the arm's lower face; the 2 bolts SHARE the tension.
+    r = service_results()
+    lines.append(f"  walkway arm tip {r['p_arm']:.0f} N (22kg dead + 1kN person) x {ARM_REACH_M*1000:.0f}mm"
+                 f" = {r['m_conn']:.0f} N.m at the upright")
+    lines.append(f"  front upright bending ({fmt_num(IBC_FRAME_RHS)} RHS): cap {r['m_cap_upr']:.0f} N.m  SF {r['sf_upr']:.1f}")
+    lines.append(f"  arm->upright END-PLATE (2x M12 ABOVE arm, bearing-type, {ARM_LEVER_M*1000:.0f}mm lever): {r['f_bolt']:.0f} N/bolt tension,"
+                 f" cap {r['bolt_cap']:.0f} N  SF {r['sf_bolt']:.1f}")
     gov = compute(M_LOADED, "loaded", n_bars_per_tote=IBC_FRONT_BAR_N_PER_TIER, n_straps=2)["bar"][2]
     lines.append(f"  Both non-governing vs the 49 CFR 393.102 transport case (bar SF {gov:.2f}). Arm NOTCH check below; fab on Sheet 5.")
     return "\n".join(lines)
@@ -240,7 +310,7 @@ def _z_solid(w, h):
     return w * h * h / 6.0
 
 
-C_WID_MM = 2388.0   # container interior width (Yd) — the long-beam end supports (mirrors C_WID)
+C_WID_MM = float(C_WID)   # container interior width (Yd) — the long-beam end supports
 
 
 def _z_hollow_upper(h, b=None, t=3.05):
@@ -257,33 +327,57 @@ def _z_hollow_upper(h, b=None, t=3.05):
     return i / max(zc, h - zc)
 
 
-def arm_notch_check(sf_target=2.0):
-    lines = ["\n########## WALKWAY ARM — HALF-LAP NOTCH CHECK (solid-bar redesign) ##########"]
+KEEP_POST = RWK_HL_POST - RWK_ARM_BOT   # arm kept (lower, solid) depth at the post-end half-lap
+KEEP_TIP  = RWK_HL_TIP - RWK_ARM_BOT    # arm kept (lower, solid) depth at the tip half-lap
+
+
+def notch_results():
+    """Moments at the two half-lap notches (whole arm load at the tip = worst case for each notch) and the
+    solid-bar SF at the post notch."""
     p_arm = M_WK_ARM_KG * G + P_PERSON_N
     L = RWK_X_UP - RWK_X_L
     xs = sorted(RWK_BEARER_XS)
-    inner_c = xs[0] + RWK_BEARER_W / 2.0     # inner beam centre (near the tip)
-    outer_c = xs[1] + RWK_BEARER_W / 2.0     # outer beam centre (near the post)
-    d_inner = RWK_X_UP - inner_c
-    d_outer = RWK_X_UP - outer_c
-    m_inner = p_arm * (L - d_inner) / 1e3    # N.m (load at the tip = worst case for each notch)
+    d_inner = RWK_X_UP - (xs[0] + RWK_BEARER_W / 2.0)    # inner beam centre (near the tip)
+    d_outer = RWK_X_UP - (xs[1] + RWK_BEARER_W / 2.0)    # outer beam centre (near the post)
+    m_inner = p_arm * (L - d_inner) / 1e3
     m_outer = p_arm * (L - d_outer) / 1e3
-    lines.append(f"  arm load (worst case at tip) P = {p_arm:.0f} N  ·  length {L:.0f} mm  ·  SOLID {RWK_ARM_W:.0f}x{RWK_AH:.0f} bar (Fy {FY_A36:.0f})")
+    return {"p_arm": p_arm, "L": L, "d_inner": d_inner, "d_outer": d_outer, "m_inner": m_inner, "m_outer": m_outer,
+            "sf_post": _z_solid(RWK_ARM_W, KEEP_POST) * FY_A36 / 1e3 / m_outer}
+
+
+def arm_notch_check(sf_target=2.0):
+    lines = ["\n########## WALKWAY ARM — HALF-LAP NOTCH CHECK (solid-bar redesign) ##########"]
+    n = notch_results()
+    p_arm, L, d_inner, d_outer, m_inner, m_outer = (n[k] for k in ("p_arm", "L", "d_inner", "d_outer", "m_inner", "m_outer"))
+    lines.append(f"  arm load (worst case at tip) P = {p_arm:.0f} N  ·  length {L:.0f} mm  ·  SOLID {fmt_num(RWK_ARM_W)}x{fmt_num(RWK_AH)} bar (Fy {FY_A36:.0f})")
     lines.append(f"  {'crossing':<26}{'from post':>10}{'moment':>9}{'arm keep*':>12}")
     lines.append(f"  {'-'*57}")
     for name, d, m in (("outer notch (post end)", d_outer, m_outer),
                        ("inner notch (tip)", d_inner, m_inner)):
         z_req = sf_target * m * 1e3 / FY_A36
         h_req = (6.0 * z_req / RWK_ARM_W) ** 0.5
-        lines.append(f"  {name:<26}{d:>7.0f}mm{m:>7.0f}Nm{h_req:>9.1f}mm")
-    lines.append(f"  *arm kept (lower) depth for SF {sf_target:.1f} as a solid bar; envelope = {RWK_AH:.0f} mm")
-    keep_post = 16.0
-    sf_post = _z_solid(RWK_ARM_W, keep_post) * FY_A36 / 1e3 / m_outer
-    lines.append(f"  ADOPTED split — POST (post end): arm keeps {keep_post:.0f} mm solid, SF_arm {sf_post:.2f}; the OUTER")
-    lines.append(f"    BEAM takes the remaining {RWK_AH-keep_post:.1f} mm as a BEARING SEAT (carries the vertical")
+        lines.append(f"  {name:<26}{fmt_mm(d):>9}{m:>7.0f}Nm{fmt_mm(h_req):>11}")
+    lines.append(f"  *arm kept (lower) depth for SF {sf_target:.1f} as a solid bar; envelope = {fmt_mm(RWK_AH)}")
+    keep_post, sf_post = KEEP_POST, n["sf_post"]
+    lines.append(f"  ADOPTED split — POST (post end): arm keeps {fmt_mm(keep_post)} solid, SF_arm {sf_post:.2f}; the OUTER")
+    lines.append(f"    BEAM takes the remaining {fmt_mm(RWK_ARM_TOP - RWK_HL_POST)} as a BEARING SEAT (carries the vertical")
     lines.append("    reaction, not hogging — see the continuous-beam check below).")
-    lines.append("  INNER (tip): arm keeps 5.4 mm (M~30 Nm, SF~2 solid); the inner beam keeps the full 20 mm.")
+    lines.append(f"  INNER (tip): arm keeps {fmt_mm(KEEP_TIP)} (M~{m_inner:.0f} Nm, SF~2 solid); the inner beam keeps {fmt_mm(RWK_ARM_TOP - RWK_HL_TIP)}.")
     return "\n".join(lines)
+
+
+def beam_results(pn=500.0):
+    """Outer long beam, worst simply-supported segment (the corridor bay between the arms is open): bending SF
+    and midspan deflection under the grate load + a person share pn at midspan."""
+    E = 200000.0
+    z_full = z_rhs(RWK_AH, RWK_BEARER_W, 3.05)
+    i_full = z_full * RWK_AH / 2.0
+    a0, a1 = sorted(float(y) for y in RWK_UP_YDS)
+    lmax = max(a0, C_WID_MM - a1)
+    w = 0.063                                                 # N/mm — GRP grate (half the 300mm deck) + self-weight (light)
+    m_ss = (w * lmax**2 / 8.0 + pn * lmax / 4.0) / 1e3
+    d = 5 * w * lmax**4 / (384 * E * i_full) + pn * lmax**3 / (48 * E * i_full)
+    return {"lmax": lmax, "m": m_ss, "sf": z_full * FY_A500B / 1e3 / m_ss, "defl": d}
 
 
 def outer_beam_frame_check():
@@ -308,10 +402,10 @@ def outer_beam_frame_check():
         sf = z_full * FY_A500B / 1e3 / m_ss
         d = 5 * w * lmax**4 / (384 * E * i_full) + pn * lmax**3 / (48 * E * i_full)
         lines.append(f"  span SS, person {pn:.0f}N mid: M {m_ss:.0f} Nm  SF {sf:.1f}  |  deflection {d:.1f} mm (L/{lmax/d:.0f})")
-    z_notch = _z_hollow_upper(RWK_AH - 16.0)                  # kept-upper 9.4mm channel
+    z_notch = _z_hollow_upper(RWK_ARM_TOP - RWK_HL_POST)      # kept-upper channel
     m_cap_notch = z_notch * FY_A500B / 1e3
     m_hog = 3 * 500.0 * lmax / 16.0 / 1e3                     # ~propped-cantilever hogging (person mid long span)
-    lines.append(f"  notch (9.4mm kept, Z={z_notch:.0f}) cap {m_cap_notch:.0f} Nm << elastic hogging ~{m_hog:.0f} Nm")
+    lines.append(f"  notch ({fmt_mm(RWK_ARM_TOP - RWK_HL_POST)} kept, Z={z_notch:.0f}) cap {m_cap_notch:.0f} Nm << elastic hogging ~{m_hog:.0f} Nm")
     lines.append("    => the half-lap is a BEARING SEAT / pin, NOT a moment joint: notch carries the vertical")
     lines.append("       reaction only (~0.2 MPa bearing over 50.8x50.8); each segment spans SS on the FULL section.")
     return "\n".join(lines)
@@ -342,12 +436,8 @@ def render_png(path=None):
         return min(r[k][2] for k in ("bar", "hanger_bolt", "wall_bear", "cleat", "strap"))
     def _min_down(r):
         return min(r[k][2] for k in ("hanger_bolt", "wall_bear", "cleat", "strap"))
-    # service (walkway arm + upright), recomputed from the same constants
-    p_arm  = M_WK_ARM_KG * G + P_PERSON_N
-    m_conn = p_arm * ARM_REACH_M
-    sf_upr = (z_rhs(IBC_FRAME_RHS, IBC_FRAME_RHS, IBC_FRAME_T) * FY_A500B / 1e3) / m_conn
-    endplate_cap = 0.9 * FUB_88 * AS_M12                # M12 8.8 tensile capacity/bolt (N)
-    sf_endplate = endplate_cap / (m_conn / 0.065 / 2.0)   # bearing-type: 2 M12 ABOVE the arm share the tension over a ~54mm lever to the compression at the arm bottom
+    svc = service_results()
+    m_conn, sf_upr, endplate_cap, sf_endplate = svc["m_conn"], svc["sf_upr"], svc["bolt_cap"], svc["sf_bolt"]
 
     C_TOTE = "#c9d4e4"; C_LOAD = "#c0392b"; C_OK = "#1f7a3d"; C_WARN = "#b8860b"
 
@@ -422,9 +512,9 @@ def render_png(path=None):
         (f"Front retaining bars ×2/face ({CX_FWD} g, no mat)", f"{rL['bar'][0]:,.0f} N·m", f"{rL['bar'][1]:,.0f} N·m", rL['bar'][2], "gov"),
         (f"   … same bars + friction mat ({MU_MAT:.0%} credit)", f"{rLm['bar'][0]:,.0f} N·m", f"{rLm['bar'][1]:,.0f} N·m", rLm['bar'][2], ""),
         (f"   … same bars, WLL case ({CX_FWD_WLL} g, no mat)", f"{rLw['bar'][0]:,.0f} N·m", f"{rLw['bar'][1]:,.0f} N·m", rLw['bar'][2], ""),
-        ("Wall-hanger bolts WH (2× M12×70, shear)",      f"{rL['hanger_bolt'][0]:,.0f} N", f"{rL['hanger_bolt'][1]:,.0f} N", rL['hanger_bolt'][2], ""),
+        ("Wall-hanger bolts WH (2× M12×75, shear)",      f"{rL['hanger_bolt'][0]:,.0f} N", f"{rL['hanger_bolt'][1]:,.0f} N", rL['hanger_bolt'][2], ""),
         ("Corrugated-wall bearing (backing plate)",      f"{rL['wall_bear'][0]:,.0f} N", f"{rL['wall_bear'][1]:,.0f} N", rL['wall_bear'][2], ""),
-        ("Corridor cleat bolts BC-C (1× M12×65, shear)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
+        (f"Corridor cleat BC-C (W3 2× {fmt_num(IBC_FRAME_RHS)}mm fillet)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
         ("2× 2\" straps vs ½ tote weight (393.106(d))",   f"{rL['strap'][0]:,.0f} N", f"{rL['strap'][1]:,.0f} N", rL['strap'][2], ""),
         ("Walkway-arm end-plate CJ (service, +1 kN)",    f"{m_conn:,.0f} N·m", f"{endplate_cap:,.0f} N", sf_endplate, "svc"),
         ("Front upright bending (service)",              f"{m_conn:,.0f} N·m", "—", sf_upr, "svc"),
@@ -451,7 +541,7 @@ def render_png(path=None):
 
     fig.suptitle("IBC STACKING FRAME — TRANSPORT RESTRAINT LOAD CASE  ·  FMCSA 49 CFR 393.102",
                  fontsize=14, fontweight="bold", y=0.965)
-    fig.text(0.5, 0.925, "driven from tbs_constants + ibc_frame_load.py  ·  restraint-only deep 4-leg box  ·  2× 50×20×3 bars/tote + friction mat + 2 straps/stack",
+    fig.text(0.5, 0.925, f"driven from tbs_constants + ibc_frame_load.py  ·  restraint-only deep 4-leg box  ·  {IBC_FRONT_BAR_N_PER_TIER}× {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)} bars/tote + friction mat + 2 straps/stack",
              ha="center", fontsize=9, color="#555")
     fig.text(0.5, 0.018, "IBC FRAME — LOAD CASE  ·  TBS-001  ·  see report §3.4  ·  © 2026 Alvin Richards",
              ha="center", fontsize=8, color="#777")
@@ -461,16 +551,129 @@ def render_png(path=None):
     return path
 
 
+# ── Report blocks (ibc-stacking-report.md §3.4/§3.5) ──────────────────────────
+# The report never types a result of this module: each figure is an `<!-- BEGIN ibcload:KEY -->` block
+# regenerated by `--inject` (`--check-blocks` exits 1 when any is stale or missing).
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+_REPORT = os.path.join(_ROOT, "docs", "ibc-stacking-report.md")
+
+
+def _sig(v, n=3):
+    """Round to n significant figures, comma-grouped (prose style)."""
+    from math import floor, log10
+    if v == 0:
+        return "0"
+    return f"{round(v, -int(floor(log10(abs(v)))) + (n - 1)):,.0f}"
+
+
+def _sf(v):
+    return f"{v:.0f}" if v >= 10 else f"{v:.1f}"
+
+
+def _transport_table():
+    n = IBC_FRONT_BAR_N_PER_TIER
+    rL = compute(M_LOADED, "loaded", n_bars_per_tote=n, n_straps=2)
+    rLm = compute(M_LOADED, "loaded+mat", mu=MU_MAT, n_bars_per_tote=n, n_straps=2)
+    rLw = compute(M_LOADED, "loaded WLL", n_bars_per_tote=n, n_straps=2, cx=CX_FWD_WLL)
+    bar = f"{n} × {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)}"
+    import ibc_frame_cutlist as cl
+    wh_plate = f"{fmt_in(cl.EXT_PLATE_T)} × {fmt_in(cl.k.IBC_WH_BACKING_W)} × {fmt_num(cl.geometry()['wh_plate_h'])}mm"
+    rows = [
+        "| Element | Demand (loaded, 0.8 g) | Capacity | SF (bar-alone) | SF (+ friction mat) |",
+        "|---|---|---|---|---|",
+        f"| Front retaining bar — bending ({bar}, weak-axis) | {rL['bar'][0]:,.0f} N·m | {rL['bar'][1]:,.0f} N·m | **{rL['bar'][2]:.2f}** | **{rLm['bar'][2]:.2f}** |",
+        f"| Front retaining bar — WLL case ({CX_FWD_WLL} g) | {rLw['bar'][0]:,.0f} N·m | {rLw['bar'][1]:,.0f} N·m | {rLw['bar'][2]:.2f} | — |",
+        f"| Wall-hanger bolts ({N_HANGER_BOLTS} × M12×75 Gr.8.8 per bar) | {rL['hanger_bolt'][0]:,.0f} N | {_sig(rL['hanger_bolt'][1])} N | {_sf(rL['hanger_bolt'][2])} | — |",
+        f"| Wall bearing ({wh_plate} plate, {WALL_T}mm wall, {N_HANGER_BOLTS} holes) | {rL['wall_bear'][0]:,.0f} N | {_sig(rL['wall_bear'][1])} N | {_sf(rL['wall_bear'][2])} | — |",
+        f"| Bar → upright cleat (front plate W3, 2 × {fmt_num(IBC_FRAME_RHS)}mm × {IBC_WELD_LEG['W3']}mm fillet) | {rL['cleat'][0]:,.0f} N | {_sig(rL['cleat'][1])} N | {_sf(rL['cleat'][2])} | — |",
+        f"| Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | {rL['strap'][0]:,.0f} N | {_sig(rL['strap'][1])} N | {_sf(rL['strap'][2])} | — |",
+    ]
+    return "\n".join(rows)
+
+
+def report_values():
+    """KEY -> text for every ibcload block in the report."""
+    n = IBC_FRONT_BAR_N_PER_TIER
+    rL = compute(M_LOADED, "loaded", n_bars_per_tote=n, n_straps=2)
+    rLm = compute(M_LOADED, "loaded+mat", mu=MU_MAT, n_bars_per_tote=n, n_straps=2)
+    rD = compute(M_DRAINED, "drained", n_bars_per_tote=n, n_straps=2)
+    r1 = compute(M_LOADED, "one bar", n_bars_per_tote=1)
+    down = ("hanger_bolt", "wall_bear", "cleat", "strap")
+    svc, nt, bm, w = service_results(), notch_results(), beam_results(), weld_results()
+    return {
+        "transport_table": "\n" + _transport_table() + "\n",
+        "single_bar_sf": f"{r1['bar'][2]:.2f}",
+        "bar_sf": f"{rL['bar'][2]:.2f}",
+        "bar_mat_sf": f"{rLm['bar'][2]:.2f}",
+        "downstream_min_sf": f"{int(min(rL[k][2] for k in down))}",
+        "drained_min_sf": f"{int(min(rD[k][2] for k in ('bar',) + down))}",
+        "arm_reach_mm": f"{ARM_REACH_M * 1000:.0f}",
+        "arm_moment_nm": f"{svc['m_conn']:.0f}",
+        "upright_sf": f"{svc['sf_upr']:.1f}",
+        "endplate_lever_mm": f"{ARM_LEVER_M * 1000:.0f}",
+        "endplate_bolt_kn": f"{svc['f_bolt'] / 1000:.1f}",
+        "endplate_sf": f"{svc['sf_bolt']:.0f}",
+        "notch_tip_nm": f"{nt['m_inner']:.0f}",
+        "notch_post_nm": f"{nt['m_outer']:.0f}",
+        "notch_post_sf": f"{nt['sf_post']:.1f}",
+        "beam_sf": f"{bm['sf']:.1f}",
+        "beam_defl_mm": f"{bm['defl']:.1f}",
+        "w3_demand_kn": f"{w['W3'][0] / 1000:.1f}",
+        "w3_sf": f"{w['W3'][1] / w['W3'][0]:.0f}",
+        "w4_demand_kn": f"{w['W4'][0] / 1000:.1f}",
+        "w4_sf": f"{w['W4'][1] / w['W4'][0]:.1f}",
+        **{f"{k.lower()}_leg": f"{leg} mm" for k, leg in IBC_WELD_LEG.items()},
+    }
+
+
+def inject_blocks(write=True):
+    """Fill every `<!-- BEGIN ibcload:KEY -->` block; returns [(key, ok|STALE|MISSING|UNKNOWN)]."""
+    import re
+    text = open(_REPORT, encoding="utf-8").read()
+    vals = report_values()
+    pat = re.compile(r"(<!-- BEGIN ibcload:([\w]+) -->)(.*?)(<!-- END ibcload:\2 -->)", re.S)
+    results = []
+
+    def _sub(m):
+        key = m.group(2)
+        if key not in vals:
+            results.append((key, "UNKNOWN"))
+            return m.group(0)
+        results.append((key, "ok" if m.group(3) == vals[key] else "STALE"))
+        return m.group(1) + vals[key] + m.group(4)
+    new = pat.sub(_sub, text)
+    seen = {k for k, _ in results}
+    results += [(k, "MISSING") for k in vals if k not in seen]
+    if write and new != text:
+        open(_REPORT, "w", encoding="utf-8").write(new)
+    return results
+
+
 def main():
     if "--png" in sys.argv:
         render_png()
+        return
+    if "--inject" in sys.argv or "--check-blocks" in sys.argv:
+        res = inject_blocks(write="--inject" in sys.argv)
+        bad = [f"{k}: {st}" for k, st in res if st != "ok"]
+        if "--inject" in sys.argv:
+            print(f"  ibcload blocks: {len(res)} checked, {len(bad)} updated/flagged")
+            for b in bad:
+                print("   " + b)
+            return
+        if bad:
+            print("✗ ibc-stacking-report ibcload blocks out of sync (run: ibc_frame_load.py --inject):")
+            for b in bad:
+                print("   " + b)
+            sys.exit(1)
+        print("✓ ibc-stacking-report ibcload blocks in sync")
         return
     print("IBC STACKING-FRAME TRANSPORT RESTRAINT — FMCSA 49 CFR 393.102")
     print(f"  corrugation={CONTAINER_CORRUGATION_DEPTH}mm  "
           f"frame RHS={IBC_FRAME_RHS}mm  foot={IBC_FOOT_PLATE}x{IBC_FOOT_PLATE}x{IBC_FOOT_PLATE_T}")
 
     n = IBC_FRONT_BAR_N_PER_TIER   # 2 — adopted design (R5)
-    print(f"\n########## AS-DESIGNED — {n} x 50x20x3 bars/tote + friction mat + 2 straps/stack ##########")
+    print(f"\n########## AS-DESIGNED — {n} x {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)} bars/tote + friction mat + 2 straps/stack ##########")
     # Bar-alone (mat degraded/absent, no friction credit) is the positive-blocking floor;
     # the friction mat credits 50% of the tote weight against the forward thrust.
     print(_fmt(compute(M_DRAINED, "DRAINED (return trip — Blue drained), bar-alone",
@@ -482,7 +685,7 @@ def main():
     print(_fmt(compute(M_LOADED,  "LOADED — bar-alone, 0.435 g working-load-limit case",
                        n_bars_per_tote=n, n_straps=2, cx=CX_FWD_WLL)))
 
-    print("\n########## WHY DOUBLED — single 50x20x3 bar fails the loaded case ##########")
+    print("\n########## WHY DOUBLED — a single bar per tote fails the loaded case ##########")
     print(_fmt(compute(M_LOADED,  "LOADED — as-was 1 bar/tote, no mat (SUPERSEDED)",
                        n_bars_per_tote=1)))
 
@@ -490,6 +693,7 @@ def main():
     print(arm_notch_check())
     print(outer_beam_frame_check())
     print(weld_schedule())
+    print(endwall_plate_check())
 
 
 if __name__ == "__main__":

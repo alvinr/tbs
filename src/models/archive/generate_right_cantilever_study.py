@@ -270,8 +270,9 @@ def ibc_rack():
     parts.append(ov.ruby_box("Front Portal Top Tie", fx, yd_near, top_z - s, s, yd_far - yd_near, s, color=ov.C_STEEL))
     parts.append(ov.ruby_box("Front Portal Floor Beam", fx, yd_near, 0, s, yd_far - yd_near, s, color=ov.C_STEEL))
     # Panel-mount rail tying the (forward) panel face back to the portal at the top.
-    parts.append(ov.ruby_box("Panel Mount Rail", fx, yd_near, k.EQPANEL_Z_HI - s,
-                          (k.EQPANEL_X + k.EQPANEL_T) - fx, yd_far - yd_near, s, color=ov.C_STEEL))
+    eq_x, eq_z_hi = 4874, 2310     # the single-board plumbing panel this study was drawn against (constants since retired)
+    parts.append(ov.ruby_box("Panel Mount Rail", fx, yd_near, eq_z_hi - s,
+                          (eq_x + k.EQPANEL_T) - fx, yd_far - yd_near, s, color=ov.C_STEEL))
 
     # Floor feet under the two front uprights (150×150×12 plate + 4× M12 anchors).
     fp, ft, bpc = k.IBC_FOOT_PLATE, k.IBC_FOOT_PLATE_T, k.IBC_FOOT_BOLT_PCD // 2

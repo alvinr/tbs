@@ -75,13 +75,13 @@ ferricyanide is added
 ([Ware, New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html); [*Cyanomicon* p222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
 
 **Dose.** Ware's 0.1 g per 100 ml is 0.1% of the working sensitizer; more is added for more contrast. Over the
-~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L of working sensitizer per print, 0.1–0.4% is
-**<!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g of ammonium dichromate per print**. All of it goes into the
+~<!-- BEGIN fact:sensitizer_l_per_print -->1.9<!-- END fact:sensitizer_l_per_print --> L of working sensitizer per print, 0.1–0.4% is
+**<!-- BEGIN fact:dichromate_g_lo -->1.9<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->7.6<!-- END fact:dichromate_g_hi --> g of ammonium dichromate per print**. All of it goes into the
 print's Part A.
 
 **Stock solution.** Ware offers a 20% w/v stock as an alternative to weighing the solid each time: 2 g made up
 to 10 ml ([New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)). At that strength the per-print dose is
-**<!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of stock** (derived). Making one stock batch
+**<!-- BEGIN fact:dichromate_stock_ml_lo -->10<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->38<!-- END fact:dichromate_stock_ml_hi --> ml of stock** (derived). Making one stock batch
 replaces weighing powder for every print, so the powder is handled once per batch, not per print (§6.1).
 
 **What happens to the chromium.** Light makes iron(II), and iron(II) reduces chromium(VI) to chromium(III)
@@ -117,20 +117,20 @@ filtering, so filtered wash water is compared directly against the limit. Califo
 
 It follows from four facts: the dose, where it goes, the dilution, and the limit.
 
-1. **Dose.** <!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g of dichromate per print (§3). Chromium is 41.3% of
-   (NH₄)₂Cr₂O₇ by mass, so each print carries **<!-- BEGIN fact:cr_g_lo -->0.91<!-- END fact:cr_g_lo -->–<!-- BEGIN fact:cr_g_hi -->3.63<!-- END fact:cr_g_hi --> g of chromium**.
+1. **Dose.** <!-- BEGIN fact:dichromate_g_lo -->1.9<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->7.6<!-- END fact:dichromate_g_hi --> g of dichromate per print (§3). Chromium is 41.3% of
+   (NH₄)₂Cr₂O₇ by mass, so each print carries **<!-- BEGIN fact:cr_g_lo -->0.78<!-- END fact:cr_g_lo -->–<!-- BEGIN fact:cr_g_hi -->3.14<!-- END fact:cr_g_hi --> g of chromium**.
 2. **Where it goes.** The wash exists to remove the soluble, unexposed sensitizer, and dichromate is fully
    water-soluble, so the classification takes all of it into the wash water. Part of the chromium(VI) may be
    reduced to chromium(III) during exposure. That does not change the result: both limits count chromium as
    the element, whatever its oxidation state.
 3. **Dilution.** Each print sends ~<!-- BEGIN fact:recovered_per_print_l -->83<!-- END fact:recovered_per_print_l --> L of water to the collection totes
    ([Water System Report §3](water-system-report.md)). Spread over all of it, the chromium is
-   **<!-- BEGIN fact:cr_waste_mg_l_lo -->11<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->43.7<!-- END fact:cr_waste_mg_l_hi --> mg/L**. A single all-Blue print on its own
-   (~<!-- BEGIN fact:first_print_recovered_l -->139<!-- END fact:first_print_recovered_l --> L recovered) reaches <!-- BEGIN fact:cr_first_print_mg_l -->6.5<!-- END fact:cr_first_print_mg_l --> mg/L. Evaporation, which
+   **<!-- BEGIN fact:cr_waste_mg_l_lo -->9.4<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->37.8<!-- END fact:cr_waste_mg_l_hi --> mg/L**. A single all-Blue print on its own
+   (~<!-- BEGIN fact:first_print_recovered_l -->139<!-- END fact:first_print_recovered_l --> L recovered) reaches <!-- BEGIN fact:cr_first_print_mg_l -->5.6<!-- END fact:cr_first_print_mg_l --> mg/L. Evaporation, which
    would concentrate it further, is not credited.
-4. **Limit.** That is **<!-- BEGIN fact:cr_limit_x_lo -->2.2<!-- END fact:cr_limit_x_lo -->–<!-- BEGIN fact:cr_limit_x_hi -->8.7<!-- END fact:cr_limit_x_hi -->× the 5 mg/L limit**: a federal D007 hazardous
+4. **Limit.** That is **<!-- BEGIN fact:cr_limit_x_lo -->1.9<!-- END fact:cr_limit_x_lo -->–<!-- BEGIN fact:cr_limit_x_hi -->7.6<!-- END fact:cr_limit_x_hi -->× the 5 mg/L limit**: a federal D007 hazardous
    waste, and so a California hazardous waste too. For it to pass at the lowest dose, less than
-   <!-- BEGIN fact:cr_washout_breakeven_pct -->45<!-- END fact:cr_washout_breakeven_pct -->% of the chromium would have to leave the print in the wash. No source supports
+   <!-- BEGIN fact:cr_washout_breakeven_pct -->53<!-- END fact:cr_washout_breakeven_pct -->% of the chromium would have to leave the print in the wash. No source supports
    that much retention on the print, so the classification rests on this calculation, not on testing each batch.
 
 **Where the chromium sits.** Wash 1 is the leaching wash and carries most of it, which is why pass 1 goes
@@ -213,7 +213,7 @@ binds an artist working alone. This section lists the controls the procedure (§
 
 ### 6.3 Spray-wash mist — a precondition
 
-The spray bar makes mist from water carrying an estimated <!-- BEGIN fact:cr_waste_mg_l_lo -->11<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->43.7<!-- END fact:cr_waste_mg_l_hi --> mg/L
+The spray bar makes mist from water carrying an estimated <!-- BEGIN fact:cr_waste_mg_l_lo -->9.4<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->37.8<!-- END fact:cr_waste_mg_l_hi --> mg/L
 chromium. No air measurement of this wash exists. **The Alternative Process is not run until one of these is
 in place:**
 
@@ -328,7 +328,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] A0.1.34 — Switch **P-01** OFF.
 - [ ] A0.1.35 — Close **BV-06**.
 - [ ] A0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] A0.1.37 — Check the P-04 **foot valve** stands upright in the tray sump.
+- [ ] A0.1.37 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
 
 #### Stock solution (only when a new batch is needed)
 - [ ] S.1 — Put on gloves, goggles, face shield and chemical-resistant clothing (§6.2). ◆
@@ -345,16 +345,16 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->16.7<!-- END costing:om-amfe-kg-standard --> kg** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->33.4<!-- END costing:om-amfe-kg-rich --> kg |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->194<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.7<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->290<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->14.5<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->580<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->29<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] A0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] A0.2.2 — Put on gloves, goggles and face shield (§6.2). ◆
 - [ ] A0.2.3 — Weigh the ferric ammonium oxalate into a mixing jug.
 - [ ] A0.2.4 — Pour the warm water over it.
 - [ ] A0.2.5 — Stir until fully dissolved: clear pale yellow-green, not cloudy (3–5 minutes).
-- [ ] A0.2.6 — Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
+- [ ] A0.2.6 — Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->10<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->38<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
 - [ ] A0.2.7 — Add it to the warm Part A jug. ◆
 - [ ] A0.2.8 — Stir until dissolved. ◆
 - [ ] A0.2.9 — Let it cool to room temperature.
@@ -367,9 +367,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->64<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->96<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->194<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] A0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] A0.3.2 — Add room-temperature water.
@@ -390,7 +390,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] A0.4.7 — 4" foam brushes (edges)
 - [ ] A0.4.8 — Spray bottle (low-humidity misting, A2.3)
-- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] A0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -425,7 +425,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.5.2 — Check the image plane is free of condensation.
 - [ ] A0.5.3 — Check the door perimeter seals are intact.
 - [ ] A0.5.4 — Check the film plane moves freely at all four corners.
-- [ ] A0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms.
+- [ ] A0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).
 - [ ] A0.5.6 — Secure each **grating** with its clips.
 - [ ] A0.5.7 — Fit the **left walkway lift-out** onto its 5 floor-leg brackets.
 - [ ] A0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
@@ -460,16 +460,16 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 #### A2.2 Mounting the Muslin
 
-![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
+![Muslin magnet layout — all four edges at 150mm, top first from the center out, then the sides, then the bottom](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] A2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
-- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] A2.2.4 — Take out the pre-cut muslin.
-- [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
-- [ ] A2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
-- [ ] A2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
-- [ ] A2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
+- [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (<!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> magnets).
+- [ ] A2.2.6 — **Left edge** (<!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> magnets), pulling the fabric taut outward.
+- [ ] A2.2.7 — **Right edge** (<!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> magnets), pulling the fabric taut outward.
+- [ ] A2.2.8 — **Bottom edge** (<!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> magnets), tensioning the fabric downward.
 - [ ] A2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
 
 #### A2.3 Humidity Check — GO/NO-GO
@@ -488,11 +488,11 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 #### A2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.99<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
-| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
+| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->1.9<!-- END fact:sensitizer_l_per_print --> L** |
 
 - [ ] A2.4.1 — Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
 *Mix at least 2 hours before coating: the mix is chilled so potassium ferric oxalate crystallizes out, then filtered off, per Ware ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).*
@@ -612,28 +612,32 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 #### A4.3 Drying
 **White light or daylight.**
 
-- [ ] A4.3.1 — Park the **drum** in its closed position.
-- [ ] A4.3.2 — Pin its rotation.
-- [ ] A4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A4.3.4 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] A4.3.5 — Lift each **rail** straight up out of its saddles.
-- [ ] A4.3.6 — Stow the **rails** clipped to the near wall.
+- [ ] A4.3.1 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] A4.3.2 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] A4.3.3 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
+- [ ] A4.3.4 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
+- [ ] A4.3.5 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
+- [ ] A4.3.6 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A4.3.8 — Lift each **strip** off its chamfer.
 - [ ] A4.3.9 — Stow both **strips** inside.
-- [ ] A4.3.10 — Release both **1619A74 cam latches** on the panel.
-- [ ] A4.3.11 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A4.3.12 — Control its momentum at the stop.
-- [ ] A4.3.13 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A4.3.14 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A4.3.15 — Tension the top **turnbuckle**.
-- [ ] A4.3.16 — Carry the muslin out through the door opening, wearing gloves. ◆
-- [ ] A4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
-- [ ] A4.3.18 — Hang it where no one will brush against it. ◆
-- [ ] A4.3.19 — Once dry, label it as made with dichromate (§6.4). ◆
-- [ ] A4.3.20 — Allow 20–60 minutes to dry.
-- [ ] A4.3.21 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] A4.3.22 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.30.
+- [ ] A4.3.10 — Turn the **drum** until its opening faces the walkway.
+- [ ] A4.3.11 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
+- [ ] A4.3.12 — Nudge the **drum** until the pin clicks into its receiver block.
+- [ ] A4.3.13 — Tug the **drum** both ways: it must not move.
+- [ ] A4.3.14 — Release both **1619A74 cam latches** on the panel.
+- [ ] A4.3.15 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A4.3.16 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] A4.3.17 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] A4.3.18 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] A4.3.19 — Turn the top **turnbuckle** until the slack is out of both pins.
+- [ ] A4.3.20 — Carry the muslin out through the door opening, wearing gloves. ◆
+- [ ] A4.3.21 — Hang it to dry, horizontal if possible (poles or a rope line).
+- [ ] A4.3.22 — Hang it where no one will brush against it. ◆
+- [ ] A4.3.23 — Once dry, label it as made with dichromate (§6.4). ◆
+- [ ] A4.3.24 — Allow 20–60 minutes to dry.
+- [ ] A4.3.25 — Allow ~30 more minutes after touch-dry for the final color.
+- [ ] A4.3.26 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.32.
 <!-- END altproc:phase4 -->
 
 ### 7.7 Extended Deployment — On-Site Water Top-Up (optional)
@@ -685,7 +689,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.1.6 — Wet-wipe the roller trays, shelf and spray-bar handle. ◆
 - [ ] A5.1.7 — Seal the wipes, gloves and any spent liner in a waste bag (§6.6). ◆
 - [ ] A5.1.8 — Wash hands and face (§6.2). ◆
-- [ ] A5.1.9 — Park the **spray bar** at either end of its travel.
+- [ ] A5.1.9 — Park the **spray bar** at the **near (pinhole-wall) end** of its travel — empty, the beam's arch stands highest, and the near end has the most room under the walkway arms ([Processing Tray & Spray Bar §3.4](processing-tray-and-spray-bar.md)).
 - [ ] A5.1.10 — Detach the **telescoping pole** and stow it.
 - [ ] A5.1.11 — Check **fans A and B** are running (circuits A and B).
 - [ ] A5.1.12 — Ventilate at least **30 minutes** after development (longer when hot).
@@ -701,7 +705,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
 
 #### A5.3 Securing the Container Overnight
-- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.8 to A5.5.38 (cooler, solar panels and shade canopy in; top stay on).
+- [ ] A5.3.1 — Lock the drum and bring the exterior equipment in: do A5.5.8 to A5.5.41 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's Operating Manual §1.3 unlocks it (Operating Manual §1.3.31).
 - [ ] A5.3.2 — Close and latch the **cargo doors**.
 - [ ] A5.3.3 — Next session: set up again from A5.6.
 
@@ -727,52 +731,58 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.1 — Do the after-print and end-of-day steps (A5.1, A5.2).
 - [ ] A5.5.2 — Stow all interior items.
 - [ ] A5.5.3 — Return the **film-plane cross-slides** to datum.
-- [ ] A5.5.4 — Lock all four corners at matching depth with their cam clamps.
+- [ ] A5.5.4 — Set all four corners to matching depth, throw the three rail brakes (BL, BR, TR) and tighten the three slide levers.
 - [ ] A5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] A5.5.6 — Knock down the **demountable brace cage**.
 - [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.
-- [ ] A5.5.8 — Park the **drum** in its closed position.
-- [ ] A5.5.9 — Pin its rotation.
-- [ ] A5.5.10 — Pull the **flex duct's coupling** out of the cooler inlet.
-- [ ] A5.5.11 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
-- [ ] A5.5.12 — Cap the other exterior **ventilation duct stubs**.
-- [ ] A5.5.13 — Drain the **cooler reservoir** completely.
-- [ ] A5.5.14 — Unplug and stow the **cooler's cord**.
-- [ ] A5.5.15 — Open switch 3, the **Circuit-E disconnect**.
-- [ ] A5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] A5.5.18 — Lift each **rail** straight up out of its saddles.
-- [ ] A5.5.19 — Stow the **rails** clipped to the near wall.
-- [ ] A5.5.20 — Release the four **1590A13 draw latches** on each apron strip.
-- [ ] A5.5.21 — Lift each **strip** off its chamfer.
-- [ ] A5.5.22 — Stow both **strips** strapped inside.
-- [ ] A5.5.23 — Release both **1619A74 cam latches** on the panel.
-- [ ] A5.5.24 — Swing the **panel** ~56° inboard, assisted.
-- [ ] A5.5.25 — Control its momentum at the stop.
-- [ ] A5.5.26 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A5.5.27 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.28 — Tension the top **turnbuckle**.
-- [ ] A5.5.29 — Tighten both **jam nuts** on the top turnbuckle.
-- [ ] A5.5.30 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
-- [ ] A5.5.31 — Set it on its ply base on the near-walkway wide section.
-- [ ] A5.5.32 — Strap it down with the 2 ratchet straps.
-- [ ] A5.5.33 — Check the anti-slide cleats.
-- [ ] A5.5.34 — Stow the **flex duct** alongside.
-- [ ] A5.5.35 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
-- [ ] A5.5.36 — Set the two **end chocks** on the deck at each end of the stack.
-- [ ] A5.5.37 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
-- [ ] A5.5.38 — Take down the **shade canopy** and carry it in.
-- [ ] A5.5.39 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A5.5.40 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.41 — Tension the bottom **turnbuckle**.
-- [ ] A5.5.42 — Tighten both **jam nuts** on the bottom turnbuckle.
-- [ ] A5.5.43 — Close and latch the **cargo doors**.
-- [ ] A5.5.44 — Switch off all circuits except the safelight standby.
-- [ ] A5.5.45 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
-- [ ] A5.5.46 — Re-check their tension after the first 50 km.
-- [ ] A5.5.47 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] A5.5.48 — Check **BV-02** and **BV-07** are closed.
-- [ ] A5.5.49 — Check **S-05** and **S-03** are OFF.
+- [ ] A5.5.8 — Turn the **drum** until its opening faces the walkway.
+- [ ] A5.5.9 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
+- [ ] A5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.
+- [ ] A5.5.11 — Tug the **drum** both ways: it must not move.
+- [ ] A5.5.12 — Pull the **flex duct's coupling** out of the cooler inlet.
+- [ ] A5.5.13 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
+- [ ] A5.5.14 — Drain the **cooler reservoir** completely.
+- [ ] A5.5.15 — Unplug and stow the **cooler's cord**.
+- [ ] A5.5.16 — Open switch 3, the **Circuit-E disconnect**.
+- [ ] A5.5.17 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] A5.5.18 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] A5.5.19 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
+- [ ] A5.5.20 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
+- [ ] A5.5.21 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
+- [ ] A5.5.22 — Lift out the **left walkway** and the door-end near-deck section.
+- [ ] A5.5.23 — Release the four **1590A13 draw latches** on each apron strip.
+- [ ] A5.5.24 — Lift each **strip** off its chamfer.
+- [ ] A5.5.25 — Stow both **strips** strapped inside.
+- [ ] A5.5.26 — Release both **1619A74 cam latches** on the panel.
+- [ ] A5.5.27 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A5.5.28 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] A5.5.29 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] A5.5.30 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] A5.5.31 — Turn the top **turnbuckle** until the slack is out of both pins.
+- [ ] A5.5.32 — Tighten both **jam nuts** on the top turnbuckle.
+- [ ] A5.5.33 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
+- [ ] A5.5.34 — Set it on its ply base on the near-walkway wide section.
+- [ ] A5.5.35 — Strap it down with the 2 ratchet straps.
+- [ ] A5.5.36 — Check the anti-slide cleats.
+- [ ] A5.5.37 — Stow the **flex duct** alongside.
+- [ ] A5.5.38 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
+- [ ] A5.5.39 — Set the two **end chocks** on the deck at each end of the stack.
+- [ ] A5.5.40 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
+- [ ] A5.5.41 — Take down the **shade canopy** and carry it in.
+- [ ] A5.5.42 — Pin the bottom **stay** to the bottom wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] A5.5.43 — Turn the **turnbuckle** until the other jaw lines up with the bottom panel eye, then pin it: spacer washers, cotter in.
+- [ ] A5.5.44 — Turn the bottom **turnbuckle** until the slack is out of both pins.
+- [ ] A5.5.45 — Tighten both **jam nuts** on the bottom turnbuckle.
+- [ ] A5.5.46 — Close and latch the **cargo doors**.
+- [ ] A5.5.47 — Switch off all circuits except the safelight standby.
+- [ ] A5.5.48 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
+- [ ] A5.5.49 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] A5.5.50 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
+- [ ] A5.5.51 — Tighten the 4 strap **ratchets** at the front rings.
+- [ ] A5.5.52 — Re-check their tension after the first 50 km.
+- [ ] A5.5.53 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] A5.5.54 — Check **BV-02** and **BV-07** are closed.
+- [ ] A5.5.55 — Check **S-05** and **S-03** are OFF.
 
 #### A5.6 Operational Mode Conversion (Setting Up)
 Follow [Operating Manual §1.3](operating-manual.md#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (Operating Manual §1.7.3) and do the dark-adaptation check (Operating Manual §1.4.5).
@@ -805,7 +815,7 @@ precaution: no source measures what the spent media release.
 ## 8. Trials
 
 These run alongside the [Sensitizer Trials](sensitizer-trials.md), at the same bench scale: one wash floods
-~<!-- BEGIN fact:wash_l_per_m2 -->6.2<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
+~<!-- BEGIN fact:wash_l_per_m2 -->7.1<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
 full-scale concentrations. Follow the T5 bench procedure and sample shipping there
 ([Sensitizer Trials §4.5.1–4.5.2](sensitizer-trials.md)), with the dichromate dose recorded. The one-time
 check on the real IBC-3 is an operating step (A5.4.6–A5.4.9).
@@ -829,10 +839,10 @@ route, and check the classification's assumption that all the dichromate washes 
   print carries, as in [HETA 81-171-880](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf).
 - **Pass (Brown non-hazardous):** the bath 2+3 mix is **below 5 mg/L with margin** (target ≤ 2.5 mg/L). In
   full-scale terms, washes 2–3 may carry at most ~<!-- BEGIN fact:brown_cr_max_g -->0.47<!-- END fact:brown_cr_max_g --> g of chromium per print (5 mg/L over the
-  ~<!-- BEGIN fact:brown_in_l_per_print -->93<!-- END fact:brown_in_l_per_print --> L they send to Brown). That is <!-- BEGIN fact:brown_cr_max_pct_lo -->52<!-- END fact:brown_cr_max_pct_lo -->% of the chromium at a
-  0.1% dose, but only <!-- BEGIN fact:brown_cr_max_pct_hi -->13<!-- END fact:brown_cr_max_pct_hi -->% at 0.4%.
+  ~<!-- BEGIN fact:brown_in_l_per_print -->93<!-- END fact:brown_in_l_per_print --> L they send to Brown). That is <!-- BEGIN fact:brown_cr_max_pct_lo -->60<!-- END fact:brown_cr_max_pct_lo -->% of the chromium at a
+  0.1% dose, but only <!-- BEGIN fact:brown_cr_max_pct_hi -->15<!-- END fact:brown_cr_max_pct_hi -->% at 0.4%.
 - **Mass balance:** the chromium in baths 1–3 together, compared with the dichromate applied, gives the
-  washout fraction. The D007 classification holds as long as more than <!-- BEGIN fact:cr_washout_breakeven_pct -->45<!-- END fact:cr_washout_breakeven_pct -->% washes out.
+  washout fraction. The D007 classification holds as long as more than <!-- BEGIN fact:cr_washout_breakeven_pct -->53<!-- END fact:cr_washout_breakeven_pct -->% washes out.
 - **Output:** the Brown route under the Alternative Process, and the measured washout fraction.
 
 **Sample handling** follows [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3), at a

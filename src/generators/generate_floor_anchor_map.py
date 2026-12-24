@@ -25,7 +25,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 import tbs_constants as k
 import generate_ibc_frame_drawing as ibc
 from tbs_title_block import title_block
-from tbs_drawing import leader, hatch_rect, draw_notes, draw_dim_h
+from tbs_drawing import leader, hatch_rect, draw_notes, draw_dim_h, fmt_dia, fmt_mm
 
 FONT = k.FONT
 C_OUT, C_DIM, C_CL, C_STEEL = k.C_OUT, k.C_DIM, k.C_CL, k.C_STEEL
@@ -45,13 +45,13 @@ IBC_FRONT_X = k.IBC_COL_X - 20            # front upright pair's −X face (= th
 
 
 def ibc_feet():
-    """Each foot runs from its upright's tote-side face inboard; the 2 bolts sit mid-tab."""
+    """Each foot runs from its upright's tote-side face inboard; the 2 bolts sit IBC_FOOT_BOLT_EDGE in from its corridor-side edge."""
     out = []
     for fx, dx in ((ibc.FX_FRONT, k.IBC_FRONT_FOOT_DX), (ibc.FX_BACK, 0)):
         cx = IBC_FRONT_X + fx + rhs / 2 + dx
         for yd, sy in ((ibc.POST_NEAR_YD, +1), (ibc.POST_FAR_YD + rhs, -1)):
             cy = yd + sy * FD / 2
-            by = yd + sy * (rhs + k.IBC_FOOT_TAB / 2)
+            by = yd + sy * (FD - k.IBC_FOOT_BOLT_EDGE)
             out.append((cx, cy, FP, FD, [(cx - PCD / 2, by), (cx + PCD / 2, by)]))
     return out
 
@@ -168,7 +168,7 @@ def sheet(fig):
     ax_plan.text(k.C_LEN, k.C_WID + 190, "SEALED-END SILL", fontsize=6.5, color=C_DIM, ha="right", **FONT)
     ax_plan.text(k.C_LEN*0.5, -320,
                  "PLAN (looking down) — the two sub-plate footprints (dashed) over a REPRESENTATIVE "
-                 f"~{int(PITCH)}mm cross-member grid; stations vary by maker, verify on the box",
+                 f"~{fmt_mm(PITCH)} cross-member grid; stations vary by maker, verify on the box",
                  ha="center", fontsize=7, color=C_DIM, **FONT)
 
     # ── MID: two cluster zooms, each with its plate footprint ──────────────────
@@ -191,17 +191,18 @@ def sheet(fig):
     ax.add_patch(Rectangle((mx-45, base_y), 90, 4, fill=False, edgecolor=C_OUT, lw=1.2))
     ax.add_patch(Rectangle((mx-45, base_y-50), 6, 50, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.0))        # web down
     # plywood deck + sub-plate on top
-    ax.add_patch(Rectangle((10, base_y+4), 290, 28, facecolor=C_PLY, edgecolor=C_OUT, lw=1.0, zorder=2))  # 28mm ply
-    plate_y = base_y + 32
-    hatch_rect(ax, 10, plate_y, 290, 8, color=C_PLATE)
-    ax.add_patch(Rectangle((10, plate_y), 290, 8, fill=False, edgecolor=C_OUT, lw=1.4, zorder=3))
+    PLY, PT = k.CONTAINER_FLOOR_PLY_T, k.FLOOR_PLATE_T
+    ax.add_patch(Rectangle((10, base_y+4), 290, PLY, facecolor=C_PLY, edgecolor=C_OUT, lw=1.0, zorder=2))
+    plate_y = base_y + 4 + PLY
+    hatch_rect(ax, 10, plate_y, 290, PT, color=C_PLATE)
+    ax.add_patch(Rectangle((10, plate_y), 290, PT, fill=False, edgecolor=C_OUT, lw=1.4, zorder=3))
 
     # layer callouts — leaders to a right-hand column, each tip on its layer's edge
     LX = 330
     leader(ax, mx+25, base_y+2, LX * 0.5, base_y-50, "STEEL CROSS-MEMBER\n~4mm C-section, ~45mm flange",
            fs=6, color=C_DIM, font=FONT)
-    leader(ax, 300, base_y+18, LX, base_y+26, "28mm PLY", fs=6, color="#6B5A33", font=FONT)
-    leader(ax, 300, plate_y+4, LX, plate_y+18, "SUB-PLATE ~8mm STEEL", fs=6.5, color=C_OUT, font=FONT)
+    leader(ax, 300, base_y+18, LX, base_y+26, f"{fmt_mm(PLY)} PLY", fs=6, color="#6B5A33", font=FONT)
+    leader(ax, 300, plate_y+4, LX, plate_y+18, f"SUB-PLATE ~{fmt_mm(PT)} STEEL", fs=6.5, color=C_OUT, font=FONT)
 
     # ── FA1 winged TEK — drawn as a screw WITH its diameter (house convention) ──
     tek_x, dia = mx, 6.3                                    # #14 ~Ø6.3mm, drawn to scale
@@ -214,21 +215,40 @@ def sheet(fig):
     for s in (-1, 1):                                                                                     # reaming wings (snap off at the steel)
         ax.plot([tek_x+s*dia/2, tek_x+s*(dia/2+8)], [base_y+16, base_y+22], color=C_BOLT, lw=1.2, zorder=6)
     ax.add_patch(Polygon([(tek_x-dia/2, body_bot), (tek_x+dia/2, body_bot), (tek_x, tip_z)], closed=True, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=6))  # drill point
-    draw_dim_h(ax, tek_x-dia/2, tek_x+dia/2, head_z+13, f"Ø{dia:g}", offset=3, fs=5.5, above=True, font=FONT)  # the SCREW DIAMETER
+    draw_dim_h(ax, tek_x-dia/2, tek_x+dia/2, head_z+13, f"{fmt_dia(dia)}", fs=5.5, above=True, font=FONT)  # the SCREW DIAMETER
     leader(ax, tek_x-dia/2-1, base_y+10, tek_x-108, base_y-24,
-           "FA1 / WF4a  winged #14×3.25\" TEK\n(self-taps the member; wings ream the ply)",
+           "FA1 / WF4a  winged #14×3½in TEK (90822A536)\n(self-taps the member; wings ream the ply)",
            fs=6, color=C_BOLT, font=FONT, ha="center")
 
-    # ── FA2 foot → sub-plate tapped boss ───────────────────────────────────────
-    foot_x = 248
-    ax.add_patch(Rectangle((foot_x-40, plate_y+8), 80, 12, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.2, zorder=4))  # foot
-    leader(ax, foot_x+40, plate_y+14, LX, plate_y+40, "FOOT", fs=6, color=C_DIM, font=FONT)
-    ax.add_patch(Rectangle((foot_x-9, plate_y-13), 18, 13, facecolor=C_PLATE, edgecolor=C_OUT, lw=1.0, zorder=4))  # tapped boss
-    ax.add_patch(Rectangle((foot_x-3.5, plate_y-9), 7, 29, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=5))             # M12 shank (shows diameter)
-    ax.add_patch(Rectangle((foot_x-8, plate_y+20), 16, 4, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=6))                # hex head
-    leader(ax, foot_x, plate_y-11, foot_x+28, base_y-28,
-           "FA2 / WF4b  M12×30 into a TAPPED BOSS\n(drive from above, no underside access)",
+    # ── FA2 / WF4b foot → the sub-plate's own TAPPED hole; the M12×30 runs on into a relief drilled in the ply ──
+    foot_x, FT, BL = 248, k.IBC_FOOT_PLATE_T, k.FLOOR_BOLT_L
+    RD, RH = k.FLOOR_RELIEF_D, k.FLOOR_RELIEF_DEPTH
+    foot_top = plate_y + PT + FT
+    ax.add_patch(Rectangle((foot_x-40, plate_y+PT), 80, FT, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.2, zorder=4))  # foot
+    leader(ax, foot_x+40, plate_y+PT+FT/2, LX, plate_y+40, "FOOT", fs=6, color=C_DIM, font=FONT)
+    ax.add_patch(Rectangle((foot_x-RD/2, plate_y-RH), RD, RH, facecolor="white", edgecolor=C_OUT, lw=0.9, zorder=4))  # relief in the ply
+    ax.add_patch(Rectangle((foot_x-k.IBC_FOOT_BOLT_D/2, foot_top-BL), k.IBC_FOOT_BOLT_D, BL, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=5))  # M12×30 shank
+    ax.add_patch(Rectangle((foot_x-8, foot_top), 16, 4, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=6))                # hex head
+    leader(ax, foot_x-k.IBC_FOOT_BOLT_D/2, plate_y+PT/2, foot_x+10, base_y-28,
+           f"FA2 / WF4b  M12×{BL} into the plate's TAPPED hole\n(drive from above, no underside access)",
            fs=6, color=C_OUT, font=FONT, ha="center")
+    leader(ax, foot_x+RD/2, plate_y-RH/2, LX-12, base_y-6,
+           f"{fmt_dia(RD)} × {fmt_mm(RH)} RELIEF drilled\nin the ply under each\ntapped hole BEFORE the\nplate is laid",
+           fs=6, color=C_OUT, font=FONT, ha="left")
+
+    # ── Pivot floor plate → the sub-plate's CLEARANCE hole → an M12 weld nut welded under it, in a ply counterbore ──
+    pv_x, MPT = 62, k.PIVOT_PLATE_T
+    CBD, CBH, NAF, NH = k.PIVOT_CBORE_D, k.PIVOT_CBORE_DEPTH, k.PIVOT_WELD_NUT_AF, k.PIVOT_WELD_NUT_H
+    ax.add_patch(Rectangle((pv_x-CBD/2, plate_y-CBH), CBD, CBH, facecolor="white", edgecolor=C_OUT, lw=0.9, zorder=4))     # counterbore
+    ax.add_patch(Rectangle((pv_x-NAF/2, plate_y-NH), NAF, NH, facecolor="#9AA0A8", edgecolor=C_OUT, lw=1.0, zorder=5))      # weld nut
+    ax.add_patch(Rectangle((pv_x-25, plate_y+PT), 75, MPT, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.2, zorder=4))          # mount plate
+    pv_top = plate_y + PT + MPT
+    pv_tip = pv_top + k.M12_SPLIT_T - k.PIVOT_FLOOR_BOLT_L
+    ax.add_patch(Rectangle((pv_x-k.PIVOT_PLATE_BOLT_D/2, pv_tip), k.PIVOT_PLATE_BOLT_D, pv_top-pv_tip, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=6))
+    ax.add_patch(Rectangle((pv_x-8, pv_top), 16, 4, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=6))                                # hex head
+    leader(ax, pv_x-25, pv_top-MPT/2, 12, pv_top+22,
+           f"PIVOT PLATE  M12×{k.PIVOT_FLOOR_BOLT_L} through the plate's\nCLEARANCE hole into an M12 hex weld nut (93337A700)\nwelded under it, in a {fmt_dia(CBD)} × {fmt_mm(CBH)}\nCOUNTERBORE in the ply",
+           fs=6, color=C_OUT, font=FONT, ha="left")
 
     ax.text(155, 140, "SECTION — anchor stack (thickness exaggerated for clarity)",
             ha="center", fontsize=7.5, fontweight="bold", color=C_OUT, **FONT)

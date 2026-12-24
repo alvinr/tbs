@@ -17,6 +17,10 @@ docs/assets/weight-analysis-sheet4.png  — Materials Exhausted state distributi
 docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 """
 
+from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
+from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
+from tbs_constants import WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T
+from tbs_constants import PROC_TRAY_PAN_KG, PROC_TRAY_PAN_AREA_M2, PROC_TRAY_PANEL_N, PROC_TRAY_SHEET_T, SS304_RHO_KG_M3
 import os
 import math
 import dataclasses
@@ -41,7 +45,8 @@ try:                                    # drawing helper (imports numpy) — opt
 except ImportError:
     leader = None
 from plumbing_panel_mass import corridor_panel_mass  # noqa: E402
-from tbs_constants import BA_PACK_KG, BA_PACK_W, BA_D, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_W, FP_Y, FP_H, FP_ANGLE_LEG, FP_ANGLE_T, MAG_N_TOTAL, MAG_TAPE_LEN, PH_X, PH_H, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, IBC_PALLET_H, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, WASTE_IBC_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_OPEN_X_L, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_SPACING, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_LEFT_X, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_YD_NEAR, SHELF_STOW_TOP_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_D, PUMP_H_LO, PUMP_H_HI, CORRIDOR_YD_NEAR, PANEL_CENTER_T, PANEL_CENTER_W, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_SKIN_T, PANEL_FAN_BAND_Z, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, DRUM_D, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_SHELL_ARC, LT_OPENING_DEG, BAY_FRONT_X, BAY_BACK_X, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, FAN_A_YD, FAN_B_YD, C_OUT, C_DIM, C_STEEL, C_ALUM, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_LT_DRUM, C_PROC_ZONE, C_WALL, C_FAN, DIAGRAMS_DIR
+from tbs_constants import FP_FRAME_W, FP_FRAME_H, MUSLIN_CUT_W, MUSLIN_CUT_H, CORNER_PLATE_CUT, CORNER_PLATE_LEG, CORNER_PLATE_T  # noqa: E402
+from tbs_constants import BA_PACK_KG, BA_PACK_W, BA_D, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_ANGLE_LEG, FP_ANGLE_T, MAG_N_TOTAL, MAG_TAPE_LEN, PH_X, PH_H, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, IBC_PALLET_H, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, WASTE_IBC_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_OPEN_X_L, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_SPACING, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_LEFT_X, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_YD_NEAR, SHELF_STOW_TOP_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_D, PUMP_H_LO, PUMP_H_HI, CORRIDOR_YD_NEAR, PANEL_CENTER_T, PANEL_CENTER_W, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_SKIN_T, PANEL_FAN_BAND_Z, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, DRUM_D, DRUM_R, DRUM_H_LT, LT_DRUM_Z_BOT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_SHELL_ARC, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_N, LT_HOUSING_RING_SEG_L, LT_OPENING_DEG, BAY_FRONT_X, BAY_BACK_X, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, FAN_A_YD, FAN_B_YD, C_OUT, C_DIM, C_STEEL, C_ALUM, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_LT_DRUM, C_PROC_ZONE, C_WALL, C_FAN, DIAGRAMS_DIR
 try:                                    # drawing helper (imports matplotlib) — optional, see above
     from tbs_title_block import title_block
 except ImportError:
@@ -172,7 +177,7 @@ def _lighttrap_weight():
     halves the assembly mass and removes the aluminum↔steel galvanic couple.
     Returns (drum_kg, housing_kg) — drum rotates; housing bolts to the panel.
     """
-    H = (DRUM_H_LT - PANEL_FLOOR_GAP) / 1000.0     # ≈ 2.12 m tall (suspended)
+    H = (DRUM_H_LT - LT_DRUM_Z_BOT) / 1000.0     # ≈ 2.12 m tall (suspended)
     open_frac = LT_OPENING_DEG / 360.0             # 80° opening fraction
     # Rotating drum: HDPE C-shell Ø864 (one 80° opening) + 2 FULL metal end caps
     t_d = LT_DRUM_T / 1000.0
@@ -181,16 +186,16 @@ def _lighttrap_weight():
     # End caps — FULL Ø855 discs, both 8mm 6061-T6 Al (2026-08-21; bottom steel → Al).
     cap_area = math.pi * (LT_CAP_OD / 2 / 1000.0) ** 2
     drum_cap_kg = cap_area * ((LT_CAP_TOP_T + LT_CAP_BOT_T) / 1000.0) * RHO_ALUM
-    # Rolled rim-angle arcs (25×25×3) at each cap rim — both 6061-T6 Al, 280° C-shell arc.
-    rim_area = (LT_RIM_LEG * LT_RIM_T + (LT_RIM_LEG - LT_RIM_T) * LT_RIM_T) * 1e-6  # 25×25×3 angle (m²)
+    # Rolled rim-angle arcs (1 × 1 × 1/8in) at each cap rim — both 6061-T6 Al, 280° C-shell arc.
+    rim_area = (LT_RIM_LEG * LT_RIM_T + (LT_RIM_LEG - LT_RIM_T) * LT_RIM_T) * 1e-6  # 1 × 1 × 1/8in angle (m²)
     rim_kg = 2 * (LT_SHELL_ARC / 360) * math.pi * (LT_CAP_OD / 1000.0) * rim_area * RHO_ALUM
     # Steel stub shafts (Ø75×150, bearing fit) + 2 sealed bearings; the interior pull-handle
-    # STILE (40×40×5 SS RHS, cap→cap — bolts to the caps so it ROTATES with the drum) + its 2
+    # STILE (1.500 × 1.500 × 0.120in steel RHS, cap→cap — bolts to the caps so it ROTATES with the drum) + its 2
     # solid end plugs + the off-the-shelf pull handle; plastic edge stiffeners + brush + lap rivets.
     shaft_kg = 2 * math.pi * (0.0375 ** 2) * 0.150 * RHO_STEEL       # 2× Ø75×150 stub shaft
     bearings_kg = 2 * 1.3                                            # 2× SKF 6215-2RS1
     edge_stiff_kg = 2 * H * 0.30                                     # 2× HDPE opening-edge stiffener
-    stile_kg = (0.040 ** 2 - 0.030 ** 2) * H * RHO_STEEL            # 40×40×5 SS RHS stile (cap→cap)
+    stile_kg = ((LT_HANDLE_STILE_W / 1000) ** 2 - ((LT_HANDLE_STILE_W - 2 * LT_HANDLE_STILE_T) / 1000) ** 2) * H * RHO_STEEL   # steel RHS stile (cap→cap)
     stile_hw_kg = 2 * (0.030 ** 2 * 0.040 * RHO_STEEL) + 1.0        # 2× solid steel end plugs + pull handle (McMaster 1871A65)
     misc_kg = 2.0                                                    # 4× brush strip + Al holders + SS lap rivets
     drum_hw_kg = shaft_kg + bearings_kg + edge_stiff_kg + stile_kg + stile_hw_kg + misc_kg
@@ -200,6 +205,8 @@ def _lighttrap_weight():
     house_circ = math.pi * (2 * LT_HOUSING_R / 1000.0)
     housing_kg = house_circ * (1 - 2 * open_frac) * H * t_h * RHO_HDPE
     housing_kg += 6.0   # steel bolt flange/hub inserts + bearing mounts + isolation
+    ring_a = (2 * LT_HOUSING_RING_LEG - LT_HOUSING_RING_T) * LT_HOUSING_RING_T / 1e6   # angle section (m²)
+    housing_kg += LT_HOUSING_RING_N * LT_HOUSING_RING_SEG_L / 1000.0 * ring_a * RHO_STEEL   # rolled steel rivet ring
     return drum_kg, housing_kg
 
 
@@ -218,6 +225,9 @@ def _walkway_near_far_weight():
     bracket_vol = (0.5 * 0.150 * 0.300 + 0.150 * 0.100) * 0.008  # m³
     bracket_kg = bracket_vol * RHO_STEEL  # ≈ 2.7 kg per bracket
     total_bracket_kg = n_brackets * bracket_kg
+    # Exterior reinforcing plate behind each bracket (WW4, one blank for standard + widened)
+    reinf_kg = WALKWAY_REINF_W * WALKWAY_REINF_H * WALKWAY_REINF_T / 1e9 * RHO_STEEL
+    total_bracket_kg += n_brackets * reinf_kg
     # Grating
     grate_area = (walkway_length / 1000) * (WALKWAY_W / 1000)  # m²
     grate_kg = grate_area * GRATING_KG_PER_M2
@@ -247,9 +257,9 @@ def _walkway_left_weight():
     """Left walkway (removable lift-out): grating + drum-exit punch-out grating + 5
     FLOOR-LEG CANTILEVER brackets (post + foot plate + arm; the 3 punch-out brackets get
     extended arms) (rev 2026-06-07 — floor-leg cantilevers replace the edge beam)."""
-    # Grating: 300mm × 2362mm + punch-out extension (300mm × 760mm).
+    # Grating: 300mm × 2362mm + the punch-out tab (300mm × its Yd run, ears over the end arms included).
     grate_area = (WALKWAY_W / 1000) * (C_WID / 1000)
-    punch_len = (WALKWAY_LEFT_WIDE_YD_R - WALKWAY_LEFT_WIDE_YD_L) / 1000.0
+    punch_len = (WALKWAY_LEFT_TAB_YD_R - WALKWAY_LEFT_TAB_YD_L) / 1000.0
     punch_grate_area = ((WALKWAY_LEFT_WIDE_W - WALKWAY_W) / 1000.0) * punch_len
     grate_kg = (grate_area + punch_grate_area) * GRATING_KG_PER_M2
     # 5 steel floor-leg cantilever brackets.
@@ -294,22 +304,25 @@ def _shelf_weight():
 
 
 def _film_plane_carriage_weight():
-    """Film plane MOVING mass: Dibond ACM backing + plain 6061 Al angle frame (EXPENDABLE)
-    + muslin spring clips + carriages — everything that travels with the plane through tilt/swing."""
+    """Film plane MOVING mass: Dibond ACM backing + plain 6061 Al angle frame (EXPENDABLE) + magnets/strip
+    + wet muslin + the corner gussets/joint parts that turn with it — everything carried by the corner joints."""
     # Perimeter frame: 2"×2"×1/8" plain 6061 Al angle (50.8×50.8×3.175mm) — kept aluminum as an expendable
     # part (weight + cost) rather than 304 SS; a 304 SS swap (~2.9× the mass) was evaluated and rejected.
-    perimeter = 2 * (FP_W + FP_H) / 1000  # m
+    perimeter = 2 * (FP_FRAME_W + FP_FRAME_H) / 1000  # m — the real frame, not the rail span
     angle_area = (2 * FP_ANGLE_LEG * FP_ANGLE_T - FP_ANGLE_T**2) * 1e-6  # m²
     frame_kg = perimeter * angle_area * RHO_ALUM
     # Dibond ACM backing (dibond-acm-film) — the rigid sheet the muslin is held to; it MOVES with the
-    # plane, so it belongs in the moving mass. 3mm black ACM ≈ 3.80 kg/m² over the FP_W×FP_H face.
-    acm_kg = (FP_W / 1000) * (FP_H / 1000) * RHO_ACM_3MM   # ≈ 35.7 kg
+    # plane, so it belongs in the moving mass. 3mm black ACM ≈ 3.80 kg/m² over the frame face.
+    acm_kg = (FP_FRAME_W / 1000) * (FP_FRAME_H / 1000) * RHO_ACM_3MM
     # muslin magnetic mount: 42mm encased ceramic magnet + knob (~55 g est.) + 0.76mm × 2in receptive strip
     # (~116 g/m at ~3 g/cm³ rubber + iron oxide, est.)
     clamp_kg = MAG_N_TOTAL * 0.055 + MAG_TAPE_LEN / 1000 * 0.116
-    # 4× HGH20CA carriage blocks: ~0.5 kg each
-    carriage_kg = 4 * 0.5
-    return frame_kg + acm_kg + clamp_kg + carriage_kg
+    # wet muslin: ~150 g/m² dry cotton, ~2.5× when saturated after the wash (est.)
+    muslin_kg = (MUSLIN_CUT_W / 1000) * (MUSLIN_CUT_H / 1000) * 0.150 * 2.5
+    # parts that turn WITH the plane at each corner: the ¼in 304 flat-L gusset (+ ~0.3 kg joint hardware, est.)
+    gusset_area = (CORNER_PLATE_CUT * CORNER_PLATE_LEG + (CORNER_PLATE_CUT - CORNER_PLATE_LEG) * CORNER_PLATE_LEG) * 1e-6
+    corner_kg = 4 * (gusset_area * CORNER_PLATE_T / 1000 * RHO_SS304 + 0.3)
+    return frame_kg + acm_kg + clamp_kg + muslin_kg + corner_kg
 
 def _bay_weight():
     """B2 punch-out bay carried on the swinging leaf: a 6mm exterior-ply 4-wall
@@ -318,7 +331,7 @@ def _bay_weight():
     from the bay/cage footprint constants — supersedes the old 12 kg placeholder."""
     depth = (BAY_BACK_X - BAY_FRONT_X) / 1000.0          # ≈ 0.890 m (X protrusion)
     width = (DRUM_CAGE_YD_R - DRUM_CAGE_YD_L) / 1000.0   # ≈ 0.962 m (Yd)
-    height = (DRUM_H_LT - PANEL_FLOOR_GAP) / 1000.0      # ≈ 2.12 m
+    height = (DRUM_H_LT - LT_DRUM_Z_BOT) / 1000.0      # ≈ 2.12 m
     aperture = math.pi * (LT_HOUSING_R / 1000.0) ** 2      # Ø800 opening in front face
     area = 2 * (depth * height) + 2 * (depth * width) + max(width * height - aperture, 0)
     return area * (PANEL_SKIN_T / 1000.0) * RHO_HDPE      # rev11: 1/8" HDPE (was 6mm ply); ~21 kg
@@ -327,50 +340,20 @@ def _bay_weight():
 def _swing_hardware_weight():
     """rev10 rotation transport hardware at the cargo-door end: bearings ~4 kg (51118 thrust + 2×
     iglide J bushings), pivot hub + thrust collar ~10 kg, top + bottom wall stays + anchor plates
-    ~5 kg, 4× drop-in rail saddles ~4 kg, plus the drum support cage — the welded 2×2×0.120in RHS
+    ~5 kg, plus the drum support cage — the welded 2×2×0.120in RHS
     box taken member-by-member from generate_movable_panel_weight (single source)."""
     import generate_movable_panel_weight as mpw
     cage = sum(kg for g, _, _, kg, _ in mpw._rows() if g.startswith("E "))
-    return 4 + 10 + 5 + 4 + cage
+    return 4 + 10 + 5 + cage
 
 
 def _ibc_stacking_frame_weight():
-    """Steel RESTRAINT-ONLY frame for the direct-stacked 2×2 IBC stack
-    (ibc-reconfig-v2) — a DEEP 4-LEG BOX (matches cp.frame() + cp.tote_restraint()).
-
-    The 1000L caged totes stack cage-on-cage (no room for a load-bearing deck —
-    ~52mm headroom), so the frame only RESTRAINS. It is a deep 4-leg box at the
-    corridor mouth:
-      • 4 full-height uprights — a FRONT pair (X4654) + a BACK pair 450mm behind
-        (X5104), ~2.30m, 2×2×0.120in steel
-      • top + bottom rings (butt-jointed Yd-rails + X-rails tying the 4 legs)
-      • 4 floor feet, 150×101×12mm + 8 M12 into the corridor-only sub-plate
-      • 6 rear-panel mount brackets on the back uprights
-      • front retaining bars (8: 2 bars/face × 2 tiers × 2 columns, 50×20×3 RHS) trap the totes
-        — two per face for the loaded-transport case (ibc_frame_load.py)
-      • 8 identical 2-bolt Simpson-style wall joist hangers (one per bar), through-bolted to 8
-        exterior backing plates (60×205×8mm) + 16 M12 bolts (wall penetrations unchanged)
-      • 4 rubber friction mats under the tote interfaces (49 CFR 393.108(g) credit)
-    Total ≈ 115 kg (was ~178 kg for the retired 8-upright load-bearing rack).
-    """
-    rhs   = 4.4                                    # 2×2×0.120in steel, kg/m (#26)
-    barhs = 3.07                                   # 50×20×3 RHS front bars, kg/m
-    up_h  = (IBC_H_STK_1000 - 40) / 1000.0         # 2.296 m full-height upright
-    # cp.frame(): the deep 4-leg box
-    uprights_kg = 4 * up_h * rhs                   # front pair + back pair
-    yd_rail, x_rail = 0.170, 0.400                 # ring rails (cp.frame geometry, m)
-    rings_kg = 2 * (2 * yd_rail + 2 * x_rail) * rhs   # bottom + top rings
-    feet_kg = 4 * (0.150 * 0.150 * 0.012) * RHO_STEEL
-    brackets_kg = 6 * 0.30                         # rear-panel mount brackets
-    # cp.tote_restraint(): front bars + wall hangers + exterior plates
-    front_bars_kg = 8 * 1.096 * barhs              # R5: 2 bars/face (doubled from 4)
-    hangers_kg = 8 * 0.7                           # 8 identical 2-bolt folded joist hangers (one per bar)
-    ext_plates_kg = 8 * (0.060 * 0.205 * 0.008) * RHO_STEEL  # 8 small exterior wall backing plates
-    anchors_kg = (16 + 16) * 0.10                  # 16 floor + 16 wall M12
-    steel = (uprights_kg + rings_kg + feet_kg + brackets_kg
-             + front_bars_kg + hangers_kg + ext_plates_kg + anchors_kg)
-    mats_kg = 4 * 3.0                              # 4 friction mats (~3 kg rubber each)
-    return steel * 1.08 + mats_kg                  # +8% weld metal / gussets / primer, + mats
+    """Steel RESTRAINT-ONLY deep 4-leg box for the direct-stacked 2×2 IBC stack — taken from the
+    member cut list (ibc_frame_cutlist.frame_weight_kg: every cut member's section × length ×
+    7,850 kg/m³, policed against the 3D frame, + M12 hardware, weld/primer allowance and the 4
+    friction mats), so the weight follows the frame as members are added."""
+    import ibc_frame_cutlist as cl
+    return cl.frame_weight_kg()
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -444,9 +427,9 @@ def build_components():
                   calc_note=f"Framed panel: 1/8\"-HDPE skins (18mm-ply Fan-B mount band) + 3mm-Al corner cores, steel RHS center + 5mm (3/16in) HDPE Ø{DRUM_D} housing + 1/8\"-HDPE B2 bay. Transport: swung 56° about the pivot"),
         Component("Light trap drum", "structure", drum_kg,
                   *swing_bbox(0, 40, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R),
-                  PANEL_FLOOR_GAP, DRUM_H_LT, color=C_LT_DRUM,
+                  LT_DRUM_Z_BOT, DRUM_H_LT, color=C_LT_DRUM,
                   states=("dry", "exhausted", "loaded_transport"),
-                  calc_note="1/8\" HDPE C-shell drum (Ø864, no baffles) + 2× 8mm Al caps + steel shafts/bearings + rotating SS pull-handle stile. Transport: swung 56° about the pivot"),
+                  calc_note="1/8\" HDPE C-shell drum (Ø864, no baffles) + 2× 8mm Al caps + steel shafts/bearings + rotating steel pull-handle stile. Transport: swung 56° about the pivot"),
         # Panel + drum: deployed position (at cargo door end) for camera ready
         Component("Hinged panel", "structure", panel_kg,
                   0, 80, 0, C_WID, 0, C_HGT, color=C_HINGE_PANEL,
@@ -456,12 +439,12 @@ def build_components():
                   0, 40, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R,
                   0, DRUM_H_LT, color=C_LT_DRUM,
                   states=("ready",),
-                  calc_note="1/8\" HDPE C-shell drum (Ø864, no baffles) + 2× 8mm Al caps + steel shafts/bearings + rotating SS pull-handle stile"),
-        Component("Processing tray", "structure", 114.0,
+                  calc_note="1/8\" HDPE C-shell drum (Ø864, no baffles) + 2× 8mm Al caps + steel shafts/bearings + rotating steel pull-handle stile"),
+        Component("Processing tray", "structure", float(PROC_TRAY_PAN_KG),
                   PROC_TRAY_X_L, PROC_TRAY_X_R,
                   PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR,
                   0, PROC_TRAY_RIM, color=C_PROC_ZONE,
-                  calc_note="304 SS 1.5mm, 2 panels × 57 kg (water-system-report.md; tray narrowed to 4,349mm when FP_X_L→260)"),
+                  calc_note=f"304 SS {PROC_TRAY_SHEET_T:g}mm, {PROC_TRAY_PANEL_N} lapped panels: {PROC_TRAY_PAN_AREA_M2:.1f} m² of blank × {SS304_RHO_KG_M3 / 1000:g} kg/m² per mm (shims, gutter bridges + seam bolts excluded)"),
         Component("Near walkway", "structure", near_far_wk,
                   PROC_OPEN_X_L, PROC_TRAY_X_R, 0, WALKWAY_W,
                   0, WALKWAY_H, color=C_STEEL,
@@ -481,7 +464,7 @@ def build_components():
         Component("Swing pivot + cage hardware", "structure", _swing_hardware_weight(),
                   0, 400, 700, 2287,
                   0, C_HGT, color=C_ALUM,
-                  calc_note="rev10 rotation transport hardware: pivot bearings + collar + wall stays + rail saddles (estimates) + the drum support cage (2×2×0.120in RHS box, from generate_movable_panel_weight), at the cargo-door end"),
+                  calc_note="rev10 rotation transport hardware: pivot bearings + collar + wall stays (estimates) + the drum support cage (2×2×0.120in RHS box, from generate_movable_panel_weight), at the cargo-door end"),
         Component("Container mods", "structure", 65.0,
                   0, C_LEN, 0, C_WID, 0, C_HGT, color=C_WALL,
                   calc_note="Light seal foam + reinforcement plates (estimate)"),
@@ -574,9 +557,9 @@ def build_components():
                   IBC_COL_X - 20, IBC_COL_X - 20 + 450,   # 4654–5104: deep-box front↔back (cp.frame)
                   BLUE_IBC_Y + IBC_D, IBC_FAR_Y,          # 1046–1316: the plumbing-corridor box
                   0, IBC_H_STK_1000 - 40, color=C_STEEL,
-                  calc_note="2×2×0.120in steel restraint deep 4-leg box: 4 uprights "
-                            "(front + back pair) + top/bottom rings + 4 feet + front "
-                            "bars + wall hangers + exterior backing plates"),
+                  calc_note="2×2×0.120in steel restraint deep 4-leg box, from the member "
+                            "cut list (ibc_frame_cutlist): uprights + rings + feet + sub-plate + "
+                            "front bars + L-cleats + wall hangers + backing plates + brackets + mats"),
 
         # ── Liquids — Camera Ready state (water in top-tier Blue IBCs) ───
         # Blue holds 1800L TOTAL across the two top totes (~900L each). Water
@@ -1267,7 +1250,7 @@ from tbs_constants import DIAGRAM_DPI
 
 _DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "docs")
 _REPORT = os.path.join(_DOCS, "weight-distribution-report.md")
-_REPORTS = [_REPORT, os.path.join(_DOCS, "container-transport-options.md")]
+_REPORTS = [_REPORT, os.path.join(_DOCS, "container-transport-options.md"), os.path.join(_DOCS, "ibc-stacking-report.md")]
 _LB_PER_KG = 2.20462
 
 _STATES = {"dry": "dry", "loaded_transport": "loadedtx",

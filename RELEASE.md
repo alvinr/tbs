@@ -49,6 +49,11 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **ACM backing through-bolted to the film frame.** The 28 screws into tapped ⅛in aluminum are now M4 × 12
   flat-heads (92010A222) with locknuts (93625A150) behind the leg. No taps or threadlocker (+$18). They are
   now drawn in 3D too.
+- **Totes now come with an outlet valve**, shut and covered by a 2in NPS dust cap (CPP 2BC20N024, $4.91) in place
+  of the $42.76 gasketed cap (−$151). The valve is the seal. The manual gains a check that all four are shut
+  before filling, and the clean-out steps now work the valve.
+- **IBC frame Sheet 4, Detail A** redrawn as a true section on the wall-bolt line: the cleat's front plate is cut
+  and the bar sits behind it, matching the 3D.
 - **Tray gutter in 3D.** The light-trap model's cropped tray was a flat pan with no gutter; it now has the same
   floor, step and gutter as the full tray. The tray water follows the floor down into the gutter and pickup well
   in every model, where it had been a flat-bottomed block floating above them.

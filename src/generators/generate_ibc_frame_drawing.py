@@ -692,7 +692,7 @@ def sheet1():
         f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into a {fmt_in(CLEAT_T)} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall: the corridor end on the upright (BC-C, front plate welded to the upright face, W3), the wall end on the wall hanger (BC-W).",
         f"3. IBC anatomy: Basco 275-gal caged tote, {IBC_W}×{IBC_D}×{IBC_H_1000}mm — {IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage. Brown/Waste bottom, Blue on top.",
         f"4. Cage top rail ({IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; the lashing straps bear on it.",
-        f"5. Tote outlet: 2\" NPS male, capped (no factory valve), centered on the {IBC_D:,}mm walkway (−X) face, CL Z={IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
+        f"5. Tote outlet: 2\" NPS male, with its own shutoff valve, shut and capped, centered on the {IBC_D:,}mm walkway (−X) face, CL Z={IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
         f"6. Member cut list: Sheet 7 · lash rings + panel brackets: Sheet 8 · datums + tolerances, fabrication notes, corner-joint weld: Sheet {TOTAL_SHEETS}.",
     ]
     draw_notes(ax, notes, (2500), Z_NOTES, spacing=23,
@@ -1105,8 +1105,9 @@ def _detail_wall_hanger(ax, ax0, ay0):
     """Wall hanger section at a WH bolt line (BC-W, W5)."""
     # ── DETAIL A — WALL HANGER (Z–Yd section at a WH bolt line, 1:1-ish): the hanger is BOLTED to the wall through an
     #    inner flat of the corrugated skin — plate → crush sleeve across the hollow → skin → inside plate; the bar
-    #    drops into the welded L-cleat and is held by 2 self-drillers through its front plate (BC-W, head-on here). ──
-    _dcell(ax, ax0, ay0, 420, 380, f"DETAIL A — WALL HANGER (section, ×{N_BAR})")
+    #    drops into the welded L-cleat and is held by 2 self-drillers through its front plate (BC-W). The bolt line runs
+    #    through that front plate, just in front of the bar: plate + screw shanks cut, bar beyond, L leg hidden (Detail B). ──
+    _dcell(ax, ax0, ay0, 420, 380, f"DETAIL A — WALL HANGER (section on the bolt line, ×{N_BAR})")
     KA = 1.25
     wy, zb = ax0 + 195, ay0 + 148                                  # inside face of the wall skin (Yd 0) / bar seat (Z 0)
 
@@ -1124,8 +1125,7 @@ def _detail_wall_hanger(ax, ax0, ay0):
     boxA(-CORR, SKIN - CORR, wz0, wz1, fc="none", ec=C_DIM, lw=0.8, ls=(0, (3, 2)), zorder=4)                 # outer flat, beyond
     boxA(-CORR - EXT_T, -CORR, pz0, pz1, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.1, zorder=6)                  # exterior backing plate
     boxA(0, HANGER_T, pz0, pz1, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.1, zorder=6)                           # inside plate
-    boxA(HANGER_T, WH_SEAT_END, -CLEAT_T, 0, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.0, zorder=6)              # L horizontal leg (cut)
-    boxA(HANGER_T, WH_SEAT_END, -CLEAT_T, IBC_FRONT_BAR_W, fc="none", ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=9)   # L upstand (in front of the cut)
+    boxA(HANGER_T, WH_SEAT_END, -CLEAT_T, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.1, hatch="////", zorder=9)   # L-cleat front plate, cut
     bar_end = WH_SEAT_END + IBC_FRONT_BAR_W
     (bu0, bv0), (bu1, bv1) = PA(HANGER_T, 0), PA(bar_end, IBC_FRONT_BAR_W)
     _rhs_rect(ax, bu0, bv0, bu1 - bu0, bv1 - bv0, fc=C_FRAME, alpha=0.5, zo=7)                               # bar rests on the L leg, butts the inside plate
@@ -1140,21 +1140,21 @@ def _detail_wall_hanger(ax, ax0, ay0):
             for y_, sy in ((-CORR - EXT_T - M12_WASHER_T, -1), (-SKIN, -1)):
                 ax.add_patch(Polygon([PA(y_, zz), PA(y_ + sy * SEAL_LEG, zz), PA(y_, zz + sz * SEAL_LEG)], closed=True,
                                      fc=C_SEAL, ec=C_SEAL, lw=0.5, zorder=12))
-    for off in SCREW_YD_W:                                                                                  # BC-W: 2 self-drillers — HEAD-ON
+    for off in SCREW_YD_W:                                                                                  # BC-W: 2 self-drillers — shanks cut
         jbx, jbz = PA(HANGER_T + off, IBC_FRONT_BAR_W / 2)
-        ax.add_patch(Circle((jbx, jbz), IBC_BC_SCREW_HEAD_D / 2 * KA, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=10))
+        ax.add_patch(Circle((jbx, jbz), IBC_BC_SCREW_D / 2 * KA, fc=C_SHANK, ec=C_OUT, lw=0.8, zorder=10))
     ax.text(*PA(bar_end - IBC_FRONT_BAR_W / 2, IBC_FRONT_BAR_W / 2), "BAR →", fontsize=5.6, ha="center", va="center", **FONT, zorder=8)
     draw_dim_v(ax, wy - 74, PA(0, bolt_zs[0])[1], PA(0, bolt_zs[1])[1], fmt_mm(BACK_BOLT_PITCH), fs=5.6, font=FONT)
     leader(ax, *PA(HANGER_T + M12_WASHER_T + M12_SPLIT_T + M12_NUT_H, bolt_zs[1]), wy + 45, zb + 132,
            f"2× M12×{IBC_WH_BOLT_L} (WH), head\nOUT on washer + {WALL_BOLT_HEAD_SHIMS}\nshims; flat washer, split\nwasher + nut INSIDE", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(-CORR - EXT_T / 2, pz1 - WH_EDGE * 3), ax0 + 6, zb + 75,
-           f"{WH_BACK}\nA36 backing\nplate", fs=5.0, font=FONT, ha="left", va="bottom")
+           WH_BACK.replace(" flat bar", "\nflat bar") + "\nA36 backing\nplate", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(-CORR - EXT_T - M12_WASHER_T, bolt_zs[0] - M12_WASHER_OD / 2), ax0 + 6, zb - 15,
            "SEALANT BEAD:\nskin hole +\nhead/washer", fs=5.0, font=FONT, ha="left", va="top")
     leader(ax, *PA(-(CORR + SKIN) / 2, bolt_zs[0] - WALL_SLEEVE_OD / 2), ax0 + 6, ay0 + 52,
            f"CRUSH SLEEVE ×2,\n{fmt_in(WALL_SLEEVE_OD)} OD DOM ×\n{fmt_mm(WALL_SLEEVE_L)}, cut to\nthe hollow", fs=5.0, font=FONT, ha="left", va="top")
-    leader(ax, jbx, jbz + IBC_BC_SCREW_HEAD_D / 2 * KA, wy + 62, zb + 68,
-           f"{IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)}\nself-drillers (BC-W),\nhead-on: front plate\n→ bar front wall", fs=5.0, font=FONT, ha="left", va="bottom")
+    leader(ax, jbx, jbz + IBC_BC_SCREW_D / 2 * KA, wy + 62, zb + 68,
+           f"{IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)}\nself-drillers (BC-W),\nshanks cut in the front\nplate; bar beyond", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(HANGER_T, -CLEAT_T), wy + 62, zb - 30, "L-cleat ↔ inside\nplate weld (W5)", fs=5.0, font=FONT, ha="left", va="top")
     leader(ax, *PA(-SKIN / 2, pz0 + WH_EDGE), wy + 62, zb - 75, f"wall skin {fmt_mm(SKIN)}\n(inner flat); outer\nflat beyond (dashed)",
            fs=5.0, font=FONT, ha="left", va="top")

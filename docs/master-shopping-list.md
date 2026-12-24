@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,613 | $5,326 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $9,882 | $11,376 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $9,731 | $11,225 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,690 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,203 | $4,087 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$37,926** | **~$46,917** |
+| **TOTAL (base build + 50-print run)** | **~$37,775** | **~$46,766** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,641–$7,251 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,748–$12,447 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $5,947–$6,703 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $5,796–$6,552 |
 | far-walkway | the film-plane wall, up to the far walkway | 82 | $4,913–$5,626 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,119–$4,980 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 60 | $6,331–$9,250 |
-| **Total** | | **596** | **$38,700–$46,258** |
+| **Total** | | **596** | **$38,548–$46,106** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -525,13 +525,13 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 1 ea | US Plastic Corp | water | right | $21 |
 | [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 2 ea | US Plastic Corp | water | right | $41 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | right | $63 |
-| [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 4 ea | Snyder Industries | water | right | $171 |
+| [IBC outlet dust cap, 2in NPS female, black PP (CPP 2BC20N024)](https://us.cpp.parts/products/2-npt-female-dust-cap-pp-blk) (2BC20N024) | 4 ea | CPP | water | right | $20 |
 | [Lifegard R441008 ½" FIT low-profile strainer — tray-sump pickup](https://www.saltwateraquarium.com/low-profile-suction-strainer-1-2-slip-lifegard/) (R441008) | 1 ea | SaltwaterAquarium.com | tray | center | $5 |
 | [pH sample valve (SV-01) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,686–$1,726** |
+| **plumbing-fittings subtotal** | | | | | **$1,535–$1,575** |
 
 ### seals-gaskets
 
@@ -759,12 +759,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | Waytek Wire | 16 | electrical-distribution, electrical-power | $243 |
 | Digi-Key | 1 | ducting-ventilation | $234 |
 | Bearings Direct | 2 | bearings-motion | $201 |
-| Snyder Industries | 1 | plumbing-fittings | $171 |
 | LED Profiles | 1 | electrical-distribution | $162 |
 | Eagle Aluminum | 1 | aluminum | $152 |
 | Local anodizer | 1 | fabrication-labor | $75–$150 |
+| CPP | 2 | plumbing-fittings | $148 |
 | Off Grid Stores | 3 | electrical-distribution | $132 |
-| CPP | 1 | plumbing-fittings | $128 |
 | MRO Supply | 1 | bearings-motion | $128 |
 | Super Bright LEDs | 3 | electrical-distribution | $122 |
 | Tool / welding-supply hire | 1 | tools-safety | $60–$120 |

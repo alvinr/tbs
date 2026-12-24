@@ -257,7 +257,7 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 
 *Components: 1/2" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
-two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote, all four capped (every tote drawn by dip tube through its cap; IBC-3 through BV-14, IBC-4 through BV-15; the IBC-3/IBC-4 outlets double as clean-outs),
+two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a bottom outlet valve (2" NPS male) per tote, all four shut and capped (every tote drawn by dip tube through its cap; IBC-3 through BV-14, IBC-4 through BV-15; the IBC-3/IBC-4 outlets double as clean-outs),
 the Blue valve station (X1 → CV-1 → fill tee → BV-16 / BV-17 → both Blue caps; dip tubes → BV-12 / BV-13 → draw tee → BV-01 → P-01; every tote vented by a bottle-top pressure/vacuum breather), Circuit C.
 Mounted on the corridor plumbing panel in the IBC plumbing corridor: an 18mm exterior-ply rear panel recessed between the deep-box frame's rear uprights + an 18mm pump shirt in front of it (the Circuit C cables run in the chase between them); built by `generate_corridor_water_panel.py` `rear_panel()`, drawn in `panel-layout.png` and electrical Sheet 4.*
 

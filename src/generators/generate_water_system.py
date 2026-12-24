@@ -304,7 +304,7 @@ def draw_sheet1():
     for bx in (37.5, 82.5):
         pipe(ax1, bx, 170, bx, 167.5, C_PIPE_FITTING, lw=1.6)
         ax1.plot([bx - 1.6, bx + 1.6], [167.5, 167.5], color=C_PIPE_FITTING, lw=2.4, zorder=6)
-        ax1.text(bx, 165.5, "OUTLET\nPLUGGED", ha="center", va="top", fontsize=4.4, color=C_BLUE, style="italic")
+        ax1.text(bx, 165.5, "OUTLET VALVE\nSHUT + CAPPED", ha="center", va="top", fontsize=4.4, color=C_BLUE, style="italic")
 
     # X1 → CV-1 → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → each cap's outer port (fill one tote, then the other)
     FX, FILL_Y = 60, 226

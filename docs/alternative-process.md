@@ -294,41 +294,42 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] A0.1.9 — Close **BV-04** (TAP-01).
 - [ ] A0.1.10 — Close **BV-06** (spray off).
 - [ ] A0.1.11 — Check the X3 and X4 **dust caps** are on.
-- [ ] A0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
+- [ ] A0.1.12 — Check the **outlet valve** at the foot of each of the 4 totes is shut and its cap is on.
+- [ ] A0.1.13 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
 
 **Fill — before the container is lifted**
 
-- [ ] A0.1.13 — Remove the X1 **dust cap**.
-- [ ] A0.1.14 — Connect the **supply hose** to X1.
-- [ ] A0.1.15 — Open **BV-16** (IBC-1 fill).
-- [ ] A0.1.16 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
-- [ ] A0.1.17 — Close **BV-16**.
-- [ ] A0.1.18 — Open **BV-17** (IBC-2 fill).
-- [ ] A0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
-- [ ] A0.1.20 — Close **BV-17**.
-- [ ] A0.1.21 — Disconnect the **hose**.
-- [ ] A0.1.22 — Re-cap X1, cam levers vertical.
+- [ ] A0.1.14 — Remove the X1 **dust cap**.
+- [ ] A0.1.15 — Connect the **supply hose** to X1.
+- [ ] A0.1.16 — Open **BV-16** (IBC-1 fill).
+- [ ] A0.1.17 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
+- [ ] A0.1.18 — Close **BV-16**.
+- [ ] A0.1.19 — Open **BV-17** (IBC-2 fill).
+- [ ] A0.1.20 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
+- [ ] A0.1.21 — Close **BV-17**.
+- [ ] A0.1.22 — Disconnect the **hose**.
+- [ ] A0.1.23 — Re-cap X1, cam levers vertical.
 
 **Operating positions**
 
-- [ ] A0.1.23 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
-- [ ] A0.1.24 — Open **BV-01** (P-01 suction).
-- [ ] A0.1.25 — Open **BV-03** (P-02 suction).
-- [ ] A0.1.26 — Set **BV-05** to Blue.
-- [ ] A0.1.27 — Set **3W-DV-02** to Brown (IBC-3).
+- [ ] A0.1.24 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
+- [ ] A0.1.25 — Open **BV-01** (P-01 suction).
+- [ ] A0.1.26 — Open **BV-03** (P-02 suction).
+- [ ] A0.1.27 — Set **BV-05** to Blue.
+- [ ] A0.1.28 — Set **3W-DV-02** to Brown (IBC-3).
 
 **Test**
 
-- [ ] A0.1.28 — Open **BV-06** (spray on).
-- [ ] A0.1.29 — Switch ON **P-01** (circuit C1).
-- [ ] A0.1.30 — Run the **spray bar** for 60 seconds.
-- [ ] A0.1.31 — Check the spray pattern is even across the full image-plane width.
-- [ ] A0.1.32 — Check all pipe joints for drips.
-- [ ] A0.1.33 — Tighten any weeping **fittings**.
-- [ ] A0.1.34 — Switch **P-01** OFF.
-- [ ] A0.1.35 — Close **BV-06**.
-- [ ] A0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] A0.1.37 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
+- [ ] A0.1.29 — Open **BV-06** (spray on).
+- [ ] A0.1.30 — Switch ON **P-01** (circuit C1).
+- [ ] A0.1.31 — Run the **spray bar** for 60 seconds.
+- [ ] A0.1.32 — Check the spray pattern is even across the full image-plane width.
+- [ ] A0.1.33 — Check all pipe joints for drips.
+- [ ] A0.1.34 — Tighten any weeping **fittings**.
+- [ ] A0.1.35 — Switch **P-01** OFF.
+- [ ] A0.1.36 — Close **BV-06**.
+- [ ] A0.1.37 — Check the P-04 **suction pickup** is seated in the sump well.
+- [ ] A0.1.38 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
 
 #### Stock solution (only when a new batch is needed)
 - [ ] S.1 — Put on gloves, goggles, face shield and chemical-resistant clothing (§6.2). ◆

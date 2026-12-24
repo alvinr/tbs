@@ -502,7 +502,7 @@ def build_feed_pole():
 def build_tray():
     """The 304 SS processing tray the gantry rolls in, drawn as a faint CONTEXT ghost so the
     spray bar reads inside it. OWNED by overview (ov.processing_tray) — call it ghosted so the
-    spray-bar model shows the SAME dual-axis-sloped pan the overview does (was a flat simplified
+    spray-bar model shows the SAME sloped pan the overview does (was a flat simplified
     copy here, which drifted from the real sloped tray)."""
     import generate_pinhole_water_panel as pw   # late import breaks the sb<->pw cycle (pw imports sb)
     return pw.processing_tray(alpha=0.35)

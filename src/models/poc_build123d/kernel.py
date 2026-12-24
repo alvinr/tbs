@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""kernel.py — the project's own solid-modeling layer, and the only file a part definition needs that imports build123d.
+
+Definitions, checks, sheets and the viewer call these functions and treat a solid as opaque; replacing the kernel means
+rewriting this file. Coordinates are mm; angles are degrees from +X, counter-clockwise seen from above.
+"""
+import math
+
+from build123d import Axis, Compound, Edge, Face, Location, Plane, Rectangle, Solid, Vector, Wire
+
+
+def _one(shape):
+    s = shape.solids() if shape is not None else []
+    return s[0] if len(s) == 1 else Compound(s) if s else None
+
+
+def _face(pts):
+    return Face(Wire.make_polygon([Vector(*p) for p in pts], close=True))
+
+
+def box(x, y, z, w, d, h):
+    return Solid.make_box(w, d, h, Plane((x, y, z)))
+
+
+def rod(p, d, r, length):
+    """Cylinder of radius r from point p along unit vector d."""
+    return Solid.make_cylinder(r, length, Plane(origin=p, z_dir=d))
+
+
+def cone(p, d, r0, r1, length):
+    """Truncated cone from radius r0 at p to r1 at the far end."""
+    return Solid.make_cone(r0, r1, length, Plane(origin=p, z_dir=d))
+
+
+def hexagon(p, d, af, length):
+    r = af / math.sqrt(3)
+    pl = Plane(origin=p, z_dir=d)
+    pts = [pl.from_local_coords((r * math.cos(math.pi / 3 * k), r * math.sin(math.pi / 3 * k), 0)) for k in range(6)]
+    return Solid.extrude(_face([tuple(q) for q in pts]), Vector(*d) * length)
+
+
+def prism(pts, z, h):
+    """Plan outline [(x, y)] raised from z by h."""
+    return Solid.extrude(_face([(x, y, z) for x, y in pts]), Vector(0, 0, h))
+
+
+def bar(section, run):
+    """Section corners [(x, y, z)] pushed along the vector `run`: tube walls, angles, fillet welds."""
+    return Solid.extrude(_face(section), Vector(*run))
+
+
+def turned(profile, a0=0, a1=360):
+    """Profile [(radius, z)] swept about the Z axis from angle a0 to a1: anything turned or rolled."""
+    c, s = math.cos(math.radians(a0)), math.sin(math.radians(a0))
+    return Solid.revolve(_face([(r * c, r * s, z) for r, z in profile]), a1 - a0, Axis.Z)
+
+
+def cut(body, *tools):
+    return _one(body.cut(*tools)) if tools else body
+
+
+def join(*bodies):
+    return _one(bodies[0].fuse(*bodies[1:]))
+
+
+def spin(body, deg):
+    return body.moved(Location((0, 0, 0), (0, 0, 1), deg))
+
+
+def bounds(body):
+    b = body.bounding_box()
+    return tuple(b.min), tuple(b.max)
+
+
+def volume(body):
+    return body.volume
+
+
+def mesh(body, tol, ang):
+    """Triangles for the web view: (vertices, index triples)."""
+    v, tri = body.tessellate(tol, ang)
+    return [tuple(q) for q in v], tri
+
+
+def valid(body):
+    return body is not None and body.is_valid
+
+
+def overlap(a, b):
+    """Common volume of two solids, mm³."""
+    got = a.intersect(b)
+    got = [q for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None]
+    return sum(s.volume for q in got for s in q.solids())
+
+
+def along(body, p, d, length):
+    """Where the line from p along d runs inside the solid: [(from, to)] in mm from p."""
+    p, d = Vector(*p), Vector(*d)
+    got = Edge.make_line(p, p + d * length).intersect(body)
+    got = [q for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None]
+    return sorted(tuple(sorted(((e @ 0 - p).dot(d), (e @ 1 - p).dot(d)))) for q in got for e in q.edges())
+
+
+def _loops(face, uv):
+    out = []
+    for w in [face.outer_wire(), *face.inner_wires()]:
+        runs = []
+        for e in w.order_edges():
+            n = 2 if e.geom_type.name == "LINE" else 2 + int(math.sqrt(e.length) * 6)
+            runs.append([uv(e @ (k / (n - 1))) for k in range(n)])
+        if len(runs) > 1 and min(math.dist(runs[0][-1], q) for q in (runs[1][0], runs[1][-1])) > 1e-4:
+            runs[0].reverse()
+        pts = runs[0]
+        for q in runs[1:]:                                 # the kernel may return an edge against the loop's direction
+            pts = pts + (q if math.dist(pts[-1], q[0]) <= math.dist(pts[-1], q[-1]) else q[::-1])
+        out.append(pts)
+    return out
+
+
+def _section(body, plane, uv):
+    got = body.intersect((plane * Rectangle(9000, 9000)).face())
+    return [_loops(f, uv) for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None for f in q.faces()]
+
+
+def section(body, az):
+    """Cut faces on the plane through the Z axis at angle az, each a list of loops [(r, z)]; r < 0 is the far side."""
+    s = spin(body, -az)
+    lo, hi = bounds(s)
+    return _section(s, Plane((0, 0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)), lambda v: (v.X, v.Z)) if lo[1] < 0 < hi[1] else []
+
+
+def section_level(body, z):
+    """Cut faces on the horizontal plane at height z, each a list of loops [(x, y)]."""
+    lo, hi = bounds(body)
+    return _section(body, Plane((0, 0, z)), lambda v: (v.X, v.Y)) if lo[2] < z < hi[2] else []
+
+
+def bores(body):
+    """Every vertical round hole: [(x, y, radius, z low, z high)], measured from the finished solid."""
+    out = []
+    for f in body.faces():
+        if f.geom_type.name != "CYLINDER":
+            continue
+        ax, b = f.axis_of_rotation, f.bounding_box()
+        mid = f.position_at(0.5, 0.5)
+        inward = f.normal_at(mid).dot(Vector(ax.position.X, ax.position.Y, mid.Z) - mid) > 0
+        if abs(ax.direction.Z) > 0.999 and inward:
+            out.append((ax.position.X, ax.position.Y, f.radius, b.min.Z, b.max.Z))
+    return out

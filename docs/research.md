@@ -16,8 +16,20 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - The definition holds everything that is cut, drilled or welded. Bought parts keep their datasheet outer shape.
   - SketchUp is retired at the end. It stays in use until each model has been converted.
   - The self-hosted viewer replaces the Sketchfab embeds, starting with the hinged-panel report.
-- [ ] **First conversion: the drum and its housing.** Define their parts once, generate the sheets that show them, and compare those with
-  today's sheets. How far the part definitions may depend on build123d is to be agreed first.
+  - Nothing merges to `main` until the proof of concept works end to end.
+  - One file imports build123d (`kernel.py`). The version is pinned in `poc_build123d/requirements.txt`, for this trial only; it joins the
+    project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
+- [ ] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*); its output awaits review.
+- [ ] **Drum questions the trial raised**, for `tidy-up` once decided (each is in today's 3D or parts list, not only in the trial):
+  - The two brush holders at the opening edges sit on top of the opening-edge channels: same angle, 40° each side of the opening.
+  - The opening-edge channels run the full drum height, so their inner legs cut into both caps and the rim-angle ends.
+  - The shell → rim rivets (97525A425, grip 4.78–6.35mm) have 7.7mm to hold: the parts list counts the two ⅛in layers but not the
+    1.3mm glue gap between cap and shell.
+  - The housing panels and bands are cut to meet at the H-mullion centerline, 1.5mm into the 3mm web at each edge.
+  - The stile's outer corners stand 0.5mm into the curved shell.
+  - Sheet 10 draws a corner post in a plane that has none, giving 81mm from housing to cage where the 3D has 30.2mm; draws the ring
+    screw heads 5.5mm inside the ring; and runs the M8 × 20 cap screws 2.9mm longer than they are.
+  - No sheet gives the M8 tap depth in the lower stub (the trial assumes 16mm).
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
   `lint.py` warns when one falls behind its generator, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
 - [x] Light-trap Sheet 1 drew three walls that are not on its section plane: redrawn on `tidy-up` in `dba27b29a` as a true section. The same
@@ -121,20 +133,39 @@ fabrication sheet would have no holes to dimension. Those parts need real bores 
 The size of the problem: 37 generators and 41,903 lines of 2D code, with 1,241 drawing calls fed a literal number. The `part_views`
 gate exists only because a part is drawn once in 3D and again on each sheet.
 
+### The drum trial: one definition, everything else generated (2026-12-24)
+
+`drum_def.py` holds 75 parts and 251 fasteners. A part is a finished solid with its material and parts-list key. A fastener is a
+catalog number, a position, a direction and what it passes through; the holes are cut from it, so hole and fastener cannot disagree.
+
+| Generated from it | Result |
+|---|---|
+| `drum_check.py` | All solids valid; fastener counts match the parts list, except the two rivet rows the stile gap changes (60 and 32, as `tidy-up` now has); grip and thread depth measured in the solids; overlaps with the drum at 0° and 180°; weights |
+| `drum_sheets.py` | Sheet 10's view, four large joint sections, and the top cap as a single-part sheet with a hole table read back from the solid |
+| `viewer.py drum` | The web model, with the drum turning (1.05 MB) |
+
+- **Fastener internals work without 3D threads.** The solids carry the holes. The sheet draws the thread, countersink, socket, tapped-hole
+  end, rivet tail or rivet nut at the fastener's own position, from its catalog sizes. A bearing's races, ball and seals work the same way.
+- **The kernel is confined.** The definition, checks and sheets call `kernel.py`, and only that file imports build123d. The older converter scripts in
+  the folder still import it; they go when the SketchUp generators do, and `hanger.py` goes with them.
+- **Still written by hand:** which views to draw, label positions, notes. Rivet tails are schematic, as the datasheets give no set size.
+- **Not covered:** the mullion rivets and end clips, the support strips, the beam-notch seals, tolerances and surface finish. The overlap check
+  tests two drum positions; the continuous sweep is still `sweep.py` on the converted model.
+- **Weight:** the drum comes to 44.8kg without its brushes and fasteners; the weight report says 55.0kg for the whole drum. Part of that is its stub shafts,
+  taken as two 150mm bars (10.4kg) where the turned parts are 3.4kg.
+
 **Run it** (`$OUT` is any folder outside the repo):
 
 ```bash
-uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python build123d==0.15.0 numpy matplotlib pyyaml
-$OUT/v15/bin/python src/models/poc_build123d/water_b3d.py --out $OUT --check --step --glb
+uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python -r src/models/poc_build123d/requirements.txt
+$OUT/v15/bin/python src/models/poc_build123d/drum_check.py
+$OUT/v15/bin/python src/models/poc_build123d/drum_sheets.py --out $OUT
+$OUT/v15/bin/python src/models/poc_build123d/water_b3d.py --out $OUT --check
 $OUT/v15/bin/python src/models/poc_build123d/clash.py --out $OUT
-# hanger.py needs bd_warehouse, so it gets its own environment (build123d 0.13.0)
-uv venv --python 3.14 $OUT/v13 && uv pip install --python $OUT/v13/bin/python bd_warehouse==0.4.0 numpy matplotlib pyyaml
-$OUT/v13/bin/python src/models/poc_build123d/hanger.py --out $OUT
 # viewer.py also needs a three.js bundle
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)
-$OUT/v15/bin/python src/models/poc_build123d/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap
-$OUT/v15/bin/python src/models/poc_build123d/lighttrap_b3d.py --out $OUT
+$OUT/v15/bin/python src/models/poc_build123d/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap, drum
 $OUT/v15/bin/python src/models/poc_build123d/sweep.py --out $OUT          # --control adds a post it must report
 $OUT/v15/bin/python src/models/poc_build123d/derive_sheet.py --out $OUT
 ```

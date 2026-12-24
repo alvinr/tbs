@@ -43,6 +43,8 @@ bullets only under its own sub-heading, so merges don't collide here.
   generators (`src/models/poc_build123d/`), with STEP and GLB export, an offline browser viewer and a natively modeled
   wall hanger. The light trap follows with its moving parts: exact swept clearance, a self-hosted viewer that a report page can
   embed, and Sheet 1 cut from the solids. Findings are in `docs/research.md`; the SketchUp workflow is unchanged.
+- **Drum and housing defined once (trial).** One Python definition generates the checks, three fabrication sheets with their fastener
+  internals, and the web model. Not used by any report yet.
 - **Hinged-panel report: self-hosted 3D model.** The light-trap model is served from the site (`docs/models3d/`) in place of the
   Sketchfab embed. It plays the change to transport mode step by step and interlocks the panel, drum and cargo doors.
 

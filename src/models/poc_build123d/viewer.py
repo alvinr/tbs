@@ -4,7 +4,7 @@
 """viewer.py — self-hosted 3D viewer for the build123d models: scenes, tags, labels, part picking, section cut and the
 generator's own click-to-animate motion (PoC).
 
-    python viewer.py water|lighttrap --out DIR --bundle three-bundle.js
+    python viewer.py water|lighttrap|drum --out DIR --bundle three-bundle.js
 
 Writes <model>.html (one offline file) and web/ (viewer.html + viewer.js shared by every model, one <model>.bin each) for
 a site: <iframe src="viewer.html?m=lighttrap&scene=Overview">.  web/ needs no third-party host.
@@ -22,6 +22,7 @@ import time
 import numpy as np
 
 import assembly as A
+import kernel as K
 
 TOL, ANG = 0.4, 0.35
 IDENT = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
@@ -139,6 +140,26 @@ def lighttrap():
     return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "source": _source(ruby), "steps": _swing_steps(nodes), "locks": LOCKS}
 
 
+def drum():
+    """The drum and housing from their own definition (drum_def.py), with no SketchUp generator behind them."""
+    import hashlib
+    import drum_def as D
+    made, js = D.build()
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    tag = {"context": "Cage", "weld": "Welds"}
+    parts = [{"name": p.name, "comp": f"{p.reg or 'hinged-panel frame'}" + (f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""),
+              "tag": tag.get(p.make, "Drum" if p.moves else "Housing + hubs"), "node": int(p.moves), "rgb": rgb(p.color), "alpha": p.alpha, "solid": p.solid} for p in made]
+    parts += [{"name": f"{j.name}: {j.spec}", "comp": j.reg, "tag": "Fasteners, drum" if j.moves else "Fasteners, housing", "node": int(j.moves), "rgb": rgb("#D9A441"), "alpha": 1.0, "solid": j.solid} for j in js]
+    nodes = [{"name": "Housing", "parent": None, "T": IDENT, "shift": IDENT, "dc": {}},
+             {"name": "Turn the drum", "parent": None, "T": IDENT, "shift": IDENT, "dc": {"_name": "Drum", "_rotz_formula": "pos*180", "onclick": 'ANIMATE("pos",0,1,2)'}}]
+    every = sorted({p["tag"] for p in parts})
+    look = {"eye": [-2300, -2600, 2700], "at": [0, 0, 1150]}
+    scenes = {"Drum + housing": {"on": every} | look, "Drum only": {"on": ["Drum", "Fasteners, drum"]} | look, "Fasteners only": {"on": ["Fasteners, drum", "Fasteners, housing"]} | look,
+              "Top hub": {"on": every, "eye": [-700, -900, 2750], "at": [0, 0, 2140]}}
+    src = "".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read() for f in ("drum_def.py", "kernel.py"))
+    return parts, nodes, scenes, [], {"title": "Drum + housing", "scene": "Drum + housing", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
+
+
 def pack(parts, nodes, scenes, labels, info):
     """→ bytes: gzip of [u32 header length][header JSON, padded][positions f32][indices u32]."""
     pos, idx, meta = [], [], []
@@ -147,12 +168,12 @@ def pack(parts, nodes, scenes, labels, info):
         s = p["solid"]
         if s is None:
             continue
-        v, tri = s.tessellate(TOL, ANG)
-        v = np.array([tuple(q) for q in v], dtype=np.float32)
+        v, tri = K.mesh(s, TOL, ANG)
+        v = np.array(v, dtype=np.float32)
         tri = np.array(tri, dtype=np.uint32).ravel()
-        bb = s.bounding_box()
+        lo, hi = K.bounds(s)
         meta.append([p["name"], p["comp"], p["tag"], p["node"], list(p["rgb"]), p["alpha"], nv, len(v), ni, tri.size,
-                     [round(c, 1) for c in tuple(bb.size)], round(s.volume / 1000, 2)])
+                     [round(b - a, 1) for a, b in zip(lo, hi)], round(K.volume(s) / 1000, 2)])
         pos.append(v)
         idx.append(tri)
         nv += len(v)
@@ -172,7 +193,7 @@ def pack(parts, nodes, scenes, labels, info):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", choices=("water", "lighttrap"))
+    ap.add_argument("model", choices=("water", "lighttrap", "drum"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--bundle", required=True)
     ap.add_argument("--site", action="store_true", help="also refresh docs/models3d, which publish.sh copies to the site")

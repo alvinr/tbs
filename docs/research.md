@@ -20,9 +20,9 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   today's sheets. How far the part definitions may depend on build123d is to be agreed first.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
   `lint.py` warns when one falls behind its generator, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
-- [ ] **Light-trap Sheet 1 draws three walls that are not on its section plane** (with `tidy-up`, which confirmed it; the fix waits on a
-  choice between two options there). The section runs through both 80° housing openings and the drum's opening, so at mid-height the
-  solids have only the interior-side drum wall.
+- [x] Light-trap Sheet 1 drew three walls that are not on its section plane: redrawn on `tidy-up` in `dba27b29a` as a true section. The same
+  commit cuts a 48mm gap in each rolled rim angle at the pull-handle stile. When `main` is next merged in, rebuild
+  `docs/models3d/lighttrap.bin` and compare the drum trial's derived section with the new sheet.
 - [x] `check_swing_sweep.py` skipped pipes, wires and elbows without saying so: fixed on `tidy-up` in `689350773`. It now reads them and
   fails on any in-scope part it cannot read. It reaches this branch when `main` is next merged in.
 - [x] Wall-hanger Detail A (IBC frame Sheet 4): fixed on `tidy-up` in `defab2a3e`, now the true bolt-line section. It reaches this

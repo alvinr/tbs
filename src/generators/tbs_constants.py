@@ -3033,9 +3033,11 @@ HP_BOX_NUT_H        = 6.5    # M8 square weld nut height — McMaster 93975A740
 HP_BOX_NUT_W        = 14     # M8 square weld nut width
 HP_BOX_BOLT_YD      = DOOR_FRAME_YD0 + DOOR_FRAME_FACE / 2   # 40.4 — stile CL
 HP_BOX_BOLT_P       = 300
-HP_BOX_BOLT_ZS      = tuple(z for z in range(HP_BOX_BOLT_P * 3 // 2, PANEL_Z_TOP, HP_BOX_BOLT_P)
-                            if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the strike doublers + tabs
+HP_BOX_BOLT_Z_MAX   = 5 * math.floor((HEADER_PLATE_Z0 - 2.5 * HP_BOX_BOLT_D) / 5)   # 2240 — top bolt ≥ 2.5·D below the stile's top end (the header plate)
+HP_BOX_BOLT_ZS      = tuple(min(z, HP_BOX_BOLT_Z_MAX) for z in range(HP_BOX_BOLT_P * 3 // 2, PANEL_Z_TOP, HP_BOX_BOLT_P)
+                            if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2240) — clear of the strike doublers + tabs
 assert HP_BOX_BOLT_L >= DOOR_FRAME_DEPTH + HP_BOX_SLEEVE_L + HP_FIXED_BOX_T + HP_BOX_NUT_H
+assert HEADER_PLATE_Z0 - HP_BOX_BOLT_ZS[-1] >= 1.5 * HP_BOX_BOLT_D and HP_BOX_BOLT_ZS[-1] + HP_BOX_SLEEVE_OD / 2 <= HEADER_PLATE_Z0   # edge distance; sleeve bears on the stile only
 assert HP_BOX_BOLT_YD + HP_BOX_NUT_W / 2 < C_WID - HP_FAR_BOX_YD0 - HP_FIXED_BOX_T - 5       # weld nuts clear the far box's swing-side web
 assert HP_BOX_BOLT_YD + HP_BOX_SLEEVE_OD / 2 <= DOOR_FRAME_YD0 + HP_EPDM_W                   # sleeves stay inside the EPDM strip
 LT_STAY_PANEL_YD    = 300      # panel eye CL (Yd) on the near bay top + bottom beams — inboard along the beam, clear of the fixed left box through the swing

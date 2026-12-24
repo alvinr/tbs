@@ -19,6 +19,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
   - [ ] Light-trap support strips (×4): cut 962mm, but the cage rails at the same height leave 860mm; the mullions and housing skin also cross them with no notch drawn.
   - [ ] Right walkway near end beam runs through the 8mm wall-cleat plate (X4380–4399); it sits at Yd0 to clear the SV-01/DV-02 risers.
   - [ ] Drum edge channels' inner legs overlap the rim-angle ends and both cap edges by 1.9mm (the checker misses the cap: circles are read at their drawn segment count).
+  - [ ] Two of the four brush holders sit at the same angle as the drum edge channels (40° each side of the opening).
   - [ ] Spray feed hose runs through the T-handle bar, and isn't joined to the coiled supply hose (ends 66mm apart, either side of the pole).
   - [ ] Spray center-feed tee (Ø30 body) reaches 3mm into the beam face.
   - [ ] 5026 fuse block: Circuit D and F return rings overlap 1.1mm. Cause: `FUSEBLK_*` terminal positions were mis-scaled from `eng-specs/5026.jpg` (negative screws are ~11 × 13mm apart, not 9 × 8.5mm; output screws and studs are off too, and the drawing has one + stud, not two).
@@ -47,7 +48,15 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] KSM SS6001-2RS guide rollers (`fp-guide-bearing`): confirm 440C.
 - [ ] Shore charger's factory lead gauge (the 7113K459 ring terminals assume 12–10 AWG).
 - [ ] Skate guides: open any 98089A344 shim whose ID won't pass the Ø12 pin (12.2mm drill); check its 18mm OD doesn't rub the 6001 seal (turn to Ø16 if it does).
-- [ ] Eagle SGN-113 web/flange wall: the H-mullion L-clip rivets (97525A425, grip 4.78–6.35mm) assume clip 3.2 + web 3.0mm; over ~3.1mm needs a longer grip. Confirm where the clip leg lands at the mullion end (Detail B).
+- [ ] **Light-trap drawing/data errors (reported from `research`, each verified here 2026-12-24):**
+  - [ ] Shell → rim rivets 97525A425 (grip 4.78–6.35mm) have 7.7mm to hold: `ll-rivets-shell` leaves out the 1.3mm glue gap between cap and shell. Needs the next grip up (97525A435 starts at 7.95mm, just too long).
+  - [ ] Pull-handle stile corners stand 0.5mm into the curved shell.
+  - [ ] Support-strip rivets, L-clips and M8 end bolts have no drawn position (settle with the strip clash).
+  - [ ] Sheet 10: draws a corner post where the section has none (81mm; 30.2mm to the cage rail); ring screw heads 5.5mm inside the ring; M8 × 20 cap screws drawn 22.9mm long.
+  - [ ] Lower stub: no sheet gives the M8 tap depth in its end face.
+  - [ ] Sheet 6 circlip "~1.8mm past Ø75" has no source: the 90154A895 datasheet gives no OD.
+  - [ ] Light-trap model steel scene: the tag test looks for "corner", the parts are "Corner skin", so the skins stay visible.
+- [ ] **H-mullion modeled at the wrong size.** The maker's drawing (`eng-specs/SGN-113_Eagle H-Divider Dimensions.jpg`) gives 1.375in (34.9mm) wide, 0.30in (7.6mm) deep, slot 0.19in (4.8mm), web 0.20in (5.1mm), so flanges ~1.4mm. `LT_HBAR_*` has slot 6mm, web and flange 3mm; Sheet 9 labels 1-3/8in as 39mm; the 3D draws 36mm. Consequences: the housing panels must slide into 4.8mm (we call them 5mm), stop 2.5mm short of the centerline, and the L-clip rivet grip (97525A425, 4.78–6.35mm) is wrong for either face: 4.6mm on the flange, 8.3mm on the web.
 - [ ] D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter hole ≤3.55mm from the tip; DIG 110B jet head size + pattern at the 24mm orifice height.
 - [ ] Lighting relay + pull switches: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); 3 cord grips 69915K47; the D → F jumper cut from the Syston 5703-50WH 18/4 roll (2 of 4 conductors).
 

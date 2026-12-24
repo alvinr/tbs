@@ -8,6 +8,9 @@ RWk end beam Yd0 | RWk wall cleat plate \(near\) | OPEN: the end beam runs throu
 LT Channel support strip | Drum frame rail \(X | OPEN: the strip is cut 962mm rail to rail at the rails' own height; only 860mm is clear between them
 LT Channel support strip | LT Housing (H-mullion|extension band|skin extension) | OPEN: the full-height mullions and the housing skin cross the strip with no notch drawn
 LT Drum edge channel | LT Rim-angle | OPEN: each rim-angle end runs 1/8in-thick metal into the drum edge channel's inner leg
+LT Drum wiper holder | LT Drum edge channel | OPEN: the two end brush holders sit at the same 40° stations as the opening-edge channels
+LT Drum wiper brush | LT Drum edge channel | OPEN: the end brushes stand on those same channels
+^LT Housing H-mullion | ^LT Housing (arc|extension band|sill/header band|skin extension) | OPEN: panels are drawn to the mullion centerline, 1.5mm into the web; the real SGN-113 web is 5.1mm
 Feed Hose \(upper\) | Pole Handle | OPEN: the spray feed hose runs through the T-handle bar
 5026 ring terminal \(Circuit D\) ring | 5026 ring terminal \(Circuit F\) ring | OPEN: rings on neighboring fuse-block negative screws (8.5mm pitch) overlap 1.1mm
 Center Feed Barbed Tee | Spray Beam | OPEN: the Ø30 tee body reaches 3mm into the beam's face
@@ -62,7 +65,5 @@ Center Feed Barbed Tee | Spray Beam | OPEN: the Ø30 tee body reaches 3mm into t
 ^Housing surround seal | ^Housing surround seal | gasket ring corners
 ^LT Drum-end light seal | ^LT (Housing H-mullion|Drum edge channel) | foam compressed ~45% at the mullions (TODO: check at fit-up)
 ^LT Beam-notch light-seal | ^Drum (top|bottom) axle beam | foam wrapped round the beam
-^LT Drum wiper | ^LT (Housing H-mullion|Drum edge channel) | wiper brush and its riveted holder
+^LT Drum wiper | ^LT Housing H-mullion | wiper bristles brushing the mullion flange
 
-# --- slid together by design
-^LT Housing H-mullion | ^LT Housing (arc|extension band|sill/header band|skin extension) | HDPE panel edge in the mullion slot

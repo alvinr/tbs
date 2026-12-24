@@ -26,6 +26,10 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+_Nothing yet — add a bullet per notable change here as work lands._
+
+## [0.21] — 2026-12-24
+
 - **Manufacturing-ready blueprint pass.** All six systems (hinged panel and light trap, IBC frame and walkway, processing tray and spray bar, film plane, electrical, optics and chem shelf) were brought to a buildable standard, so the 2D sheets, the 3D models, the reports and the parts list describe the same parts. Hundreds of typed-in labels now read the constants, every plan view is drawn from above, and new fabrication sheets cover the fixed door frame, the corner-zone skins, the skate guide bracket, the light-trap cut list, the plywood offcut strips, the pump-run support boards and the IBC frame (split into shop sheets for the bar ends, lash rings and brackets, datums and the cut list).
 - **Film plane: full tilt and swing on a skate that can't tip.** A super-swivel rod end replaces the U-joint at each corner, and the combined tilt and swing limit is a generated table checked pose by pose. Two stainless guide bearings per skate run between the rail web and a ¼in lip and take the corner's roll load. The top rails are coped to pass under the container's top side rails, the left rails lift out without tools, a rack-back stop sets the focus datum, and the cross-slide carriages are cut at their bar's stock section. The pinhole is centered on the image (X 2,442mm, Z 1,253.5mm); the focal length and f-number are unchanged.
 - **Hinged panel, door frame and light trap.** The panel stops on a 2 × 1 × 0.120in door frame drawn for the doorway: threshold, stiles and a ¼ × 4in header plate bolted inside the door header, with nothing in the corner posts. The swinging corners are the 2 × 2 frame with floating HDPE skins, the perimeter seal is EPDM on all four edges, and a fixed far box closes the slot at the pivot end. The light-trap cage is cut from stock tube, a rolled angle ring puts every rivet on steel, the bay mouth edges are an outside angle trim, the axle-beam notches are sealed with the ¾in EPDM, and a continuous foam ring at each drum end closes a multi-bounce light path.

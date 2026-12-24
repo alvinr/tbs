@@ -2346,9 +2346,9 @@ def sheet9():
     x0, x1 = nxl - 80, 3560
     fig, ax = plt.subplots(figsize=(17, 8.4))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    ax.set_xlim(x0, x1); ax.set_ylim(-360, 1160)
+    ax.set_xlim(x0, x1); ax.set_ylim(-690, 830)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.text((x0 + x1) / 2, 1140, "DETAIL F - NEAR-WALKWAY BUMP-OUT (PINHOLE WALL, plan looking down)",
+    ax.text((x0 + x1) / 2, 790, "DETAIL F - NEAR-WALKWAY BUMP-OUT (PINHOLE WALL, plan looking down)",
             ha="center", va="bottom", fontsize=9, color=C_OUT, fontweight="bold", **FONT)
 
     # Processing tray beyond the inboard deck edge (ghost)
@@ -2412,7 +2412,7 @@ def sheet9():
            + "\n".join(f"{fmt_dia(2 * _hr)} at X{_hx} Yd{_hy} — {_tag}" for (_hx, _hy, _hr), _tag in zip(NEAR_GRATE_HOLES, _htags)),
            color="#C03028", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
 
-    # Bracket callouts — widened (up-right, clear of the notes box) + a small standard tag.
+    # Bracket callouts — widened (up-right) + a small standard tag.
     # Full bracket specs live in the notes + Sheet 7, so keep these short.
     wcx = wide_st[-1]
     leader(ax, wcx, WW - 30, wcx + 150, WW + 175,
@@ -2458,7 +2458,7 @@ def sheet9():
         f"6. Near deck = the door-end LIFT-OUT band (X{nxl}–{lift_x}, lifts out with the left walkway for the panel swing)"
         f" + three fixed panels: standard X{lift_x}–{WXL}, widened X{WXL}–{WXR} (ears to X{fmt_num(WXL - E)}–{fmt_num(WXR + E)}), standard X{WXR}–{nxr} (Sheet 10).",
     ]
-    draw_notes(ax, notes, 700, 1085, spacing=32, fs=6.5, ha="left", width=1750, font=FONT)
+    draw_notes(ax, notes, x0 + 60, -340, spacing=32, fs=6.5, ha="left", width=x1 - x0 - 120, font=FONT)
 
     title_block(ax, "SHEET 9 OF 11",
                 drawing_title="PERIMETER WALKWAY",

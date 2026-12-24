@@ -36,6 +36,8 @@ bullets only under its own sub-heading, so merges don't collide here.
   from a clean `main`. A model `--send` refuses a SketchUp doc opened from another worktree's `models/`,
   and `push_sketchfab.py` refuses in a worktree with `tbs.sketchfab=off`; `resend_models.py` skips the
   push there.
+- **Walkway Sheet 9 notes moved below the drawing**, full width above the title block. The label-placement
+  skill now states the default: notes go below the drawing, a band above it is the exception.
 
 ### Research
 

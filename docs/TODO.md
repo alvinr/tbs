@@ -15,7 +15,6 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
-- [ ] Re-send `lighttrap`, `construction`, `overview` (stale by one part name: "Transport eye (A36)"); fold into the next model re-send.
 - [ ] Clash checker blind spot: `check_interference.py` compares solid parts only when they share a color (`solids_pass`), so a steel part through an aluminum one is never reported (it missed the light-trap stile through the rim angles). Add a true-shape check across materials.
 
 **Owner sourcing — open**

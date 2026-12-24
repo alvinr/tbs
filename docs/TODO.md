@@ -42,7 +42,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Shore charger's factory lead gauge (the 7113K459 ring terminals assume 12–10 AWG).
 - [ ] Skate guides: open any 98089A344 shim whose ID won't pass the Ø12 pin (12.2mm drill); check its 18mm OD doesn't rub the 6001 seal (turn to Ø16 if it does).
 - [ ] Eagle SGN-113 web/flange wall: the H-mullion L-clip rivets (97525A425, grip 4.78–6.35mm) assume clip 3.2 + web 3.0mm; over ~3.1mm needs a longer grip. Confirm where the clip leg lands at the mullion end (Detail B).
-- [ ] D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter hole ≤3.55mm from the tip; stay hook-jaw take-up (~1in spare at the 912mm stay); DIG 110B jet head size + pattern at the 24mm orifice height.
+- [ ] D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter hole ≤3.55mm from the tip; DIG 110B jet head size + pattern at the 24mm orifice height.
 - [ ] Lighting relay + pull switches: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); 3 cord grips 69915K47; the D → F jumper cut from the Syston 5703-50WH 18/4 roll (2 of 4 conductors).
 
 ## 📐 When the container arrives: measure and adjust
@@ -74,6 +74,9 @@ Everything drawn against an ASSUMED container dimension. Items 1–3 decide whet
 - [ ] **Power-panel valley closures:** cut the 3mm closures to the measured corrugation profile (item 7) at the panel's position (X1250–1590); the phase there sets how many valleys the flange's top and bottom runs bridge, and whether either side flange lands off a crest.
 
 **Other parts drawn into the assumed top side rails (Yd 0–30 / 2332+, above Z2328)** — the ends of the top tote straps on both walls (Yd 25 and Yd 2337 at Z2334, about 5mm in; the triangle-band corners at the cage edge, flagged by `check_interference.py` rail pass).
+
+**Quotes that wait for the container** (its measurements set some of the parts)
+- [ ] **Fab RFQ — one package** (owner 2026-12-23; deferred 2026-12-24 until the container is purchased): all 37 local-fab lots + machining, powder coat (one flat-black batch; confirm the IBC subassemblies fit the oven, else paint the frame), anodize and waterjet to 2–3 shops together (~$3.6k low–high spread). Includes every `*-fabrication` line (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`), the film-plane fab (skate carriage, cross-slides, cam clamp), `sp-pivot-post` collar, `pdh-waterjet` + `wall-frame-adapter-fab`, the skate guide-bracket + lip fab, waterjet of the 2 drum caps (Ø749 from the 5/16in plates) + the 2 Ø240 mount discs (from the 1/2 × 12 × 24in plate), and the **drum hub stubs** (`ll-stub-shafts`, light-trap Sheets 5–6: upper one-piece turned 1045 Ø127 → Ø75 h6 seat + Ø116 flange, 6× M8 on Ø95.5, DIN 471 groove, M10 tapped end; lower plain Ø75 h6 × 34.65 with Ø30 spigot, 4× M8 tapped end face, 2× DIN 471 grooves).
 
 ## 📏 Measure a supplied IBC tote (after purchase)
 
@@ -114,10 +117,6 @@ Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the plac
 
 - [ ] Explore bringing every externally mounted component inside the container envelope, so the container ships at standard ISO dimensions. Past the envelope in transport (audit 2026-12-08, ISO 6058 × 2438 × 2591): the EP box + its interfaces (+24 to +69mm, near wall). Parked by decision (2026-12-08): ~34 exterior wall backing plates + bolt heads (+8 to +20mm), the transport-stay outside plate (+14 to +20mm), the Fan A grille (+5mm) and the cooler duct stub (+7mm). Deployed-only (fine): light-trap bay/drum/cage, Fan B, cooler + flex duct, solar array.
 
-## ☀️ Solar panels — transport stowage + tie-downs (2026-11-24)
-
-- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs (anchor points + straps) in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.36 ("stow them") — add the location and the tie-down step once decided.
-
 ## 🏷️ parts.py — layout ZONE tag + zone filter on the BOM page (2026-11-18)
 
 - [ ] **Add a `zone` field to the `Part` dataclass** (`left` / `pinhole-wall` / `optical` / `right` / `exterior`, plus a neutral value for container-wide / fastener-stock items), populated per part and reconciled against the `equipment-layout-report.md` §1 zone table.
@@ -140,11 +139,7 @@ Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the plac
 
 ## ⚡ Parts firm-up — by when actionable
 
-**When blueprints are final**
-- [ ] **Front-bar J2/J7 joint — crush through the hollow bar.** Each L-cleat runs 1 horizontal M12×65 through the L's vertical leg + the bar's 50mm web (both 3mm walls) with a 40×50×8 backing plate; torquing can still draw the web together. Resolve with the fabricator at quote: an internal crush sleeve at each bolt, then reconcile through Detail B / parts.py / 3D. **Do NOT "restore M12×40"** (see fastener-standardization.md).
-
 **On build**
-- [ ] **Fab RFQ — one package** (owner 2026-12-23): all 37 local-fab lots + machining, powder coat (one flat-black batch; confirm the IBC subassemblies fit the oven, else paint the frame), anodize and waterjet to 2–3 shops together (~$3.6k low–high spread). Includes every `*-fabrication` line (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`), the film-plane fab (skate carriage, cross-slides, cam clamp), `sp-pivot-post` collar, `pdh-waterjet` + `wall-frame-adapter-fab`, the skate guide-bracket + lip fab, waterjet of the 2 drum caps (Ø749 from the 5/16in plates) + the 2 Ø240 mount discs (from the 1/2 × 12 × 24in plate), and the **drum hub stubs** (`ll-stub-shafts`, light-trap Sheets 5–6: upper one-piece turned 1045 Ø127 → Ø75 h6 seat + Ø116 flange, 6× M8 on Ø95.5, DIN 471 groove, M10 tapped end; lower plain Ø75 h6 × 34.65 with Ø30 spigot, 4× M8 tapped end face, 2× DIN 471 grooves).
 - [ ] **Ferric ammonium oxalate — chemistry sourcing lever** ($4,026, the biggest single line; plus `ferri-rich` $582): bulk / cheaper supplier, or trim the *rich* coat tier. Run at order time, then cascade `parts.py` → `costing.py`.
 - [ ] **Walkway grating:** American Grating primary (~$830 list, banded $830–$1,050); get the firm cut quote + SoCal freight. McNichols firm shipped fallback: 2× 48 × 144in, $2,049.98 shipped (2026-07-24) — its 4 × 12 ft sheet would re-nest the cut plan.
 - [ ] **Container** — `container-20ft` (±$1,500) + `container-delivery` (±$500), firm at purchase.

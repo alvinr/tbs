@@ -47,7 +47,7 @@ const go=[]; for(const m of H.motions){const h=document.createElement('h2'), b=d
  let i=0,run=0; const set=v=>{st[m.key]=v;r.value=v;pose()}; r.oninput=()=>{run++;set(+r.value)};
  b.onclick=()=>{i=(i+1)%m.stops.length; const a=st[m.key],z=m.stops[i],id=++run; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(z); const t0=performance.now(); const f=t=>{if(id!==run)return; const k=Math.min(1,(t-t0)/1200); set(a+(z-a)*(k*k*(3-2*k))); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f)};
  $('motions').append(h,b,r); go.push([m,b,set]);}
-const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k); if(g)return g; k=H.nodes[k].parent}};
+const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k||H.nodes[k].rotz?.includes('"'+g[0].key+'"')); if(g)return g; k=H.nodes[k].parent}};
 
 const lim=new THREE.Box3(); pose(); S.updateMatrixWorld(true); lim.setFromObject(S);
 const cut=()=>{const a=$('axis').value; if(a===''){clip.constant=1e6;$('cutv').textContent=''}else{const l=lim.min.getComponent(+a),h=lim.max.getComponent(+a),v=l+(h-l)*$('cut').value/1000; clip.normal.set(0,0,0).setComponent(+a,-1); clip.constant=v; $('cutv').textContent='at '+Math.round(v)+'mm'}draw()};
@@ -62,5 +62,5 @@ R.domElement.addEventListener('click',e=>{if(Math.hypot(e.clientX-dn[0],e.client
 R.domElement.addEventListener('dblclick',e=>{const k=hit(e), g=k&&nodeUp(k.object.userData[3]); if(g)g[1].click()});
 const first=Q.get('scene')||H.scene; $('scene').value=H.scenes[first]?first:H.scene; show($('scene').value); cut(); fit();
 $('info').textContent='Drag to orbit, right-drag to pan, scroll to zoom. Click a part for its name and size.'+(H.motions.length?' Double-click a moving part to animate it.':'');
-document.body.dataset.ready=1; window.__v={go,st,meshes,nodes};
+document.body.dataset.ready=1; window.__v={THREE,go,st,meshes,nodes};
 })().catch(e=>{document.getElementById('info').textContent='Viewer failed: '+e.message;document.body.className='';throw e});

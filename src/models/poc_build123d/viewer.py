@@ -50,6 +50,26 @@ def water():
                                           "eye": [800, 6000, 2300], "at": [2950, 200, 1100]}
 
 
+def _turn_panel_drum(parts, nodes, loc):
+    """The generator turns only the rotor of its "Drum revolve" scene and draws the panel's drum static: give the panel's
+    copy the same formula, about the same axis, inside the panel so it still swings with it."""
+    def key(p):
+        b = p["solid"].moved(loc[p["node"]]).bounding_box()
+        return p["name"], *(round(v, 1) + 0.0 for v in (*b.min, *b.max))
+    panel = next(k for k, n in enumerate(nodes) if n["name"] == "Panel Swing")
+    rotor = next(k for k, n in enumerate(nodes) if n["name"].startswith("Drum Rotor"))
+    turning = {key(p) for p in parts if p["node"] == rotor}
+    mine = [p for p in parts if p["node"] == panel and key(p) in turning]
+    if {key(p) for p in mine} != turning:
+        raise RuntimeError(f"panel drum differs from the rotor: {turning - {key(p) for p in mine}}")
+    move = lambda x, y: [[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, 0]]
+    (ax, ay), (px, py) = ([row[3] for row in nodes[k]["T"][:2]] for k in (rotor, panel))
+    dc = {k: nodes[rotor]["dc"][k] for k in ("_name", "_rotz_formula")}
+    nodes.append({"name": "Panel drum rotor", "parent": panel, "T": move(ax - px, ay - py), "shift": move(-ax, -ay), "dc": dc})
+    for p in mine:
+        p["node"] = len(nodes) - 1
+
+
 def lighttrap():
     import lighttrap_b3d as L
     _, nodes, parts = L.build()
@@ -82,6 +102,7 @@ def lighttrap():
             labels.append([*center(lambda p: p["id"] == first), *vec(*row[2:]), row[1], "Labels", None])
         else:
             labels.append([*row[:3], *vec(*row[4:]), row[3], "Labels", None])
+    _turn_panel_drum(parts, nodes, loc)
     return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview"}
 
 

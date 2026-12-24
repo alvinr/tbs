@@ -84,6 +84,8 @@ button and slider for each motion. Tested in a local page only; not in a MkDocs 
 
 - The upload step goes away: a model would ship with the site, from the same commit as its report.
 - Lost against Sketchfab: its public model pages, its lighting and materials, and VR.
+- The SketchUp generator turns the drum only in its "Drum revolve" scene and draws the panel's own drum static. The viewer gives the
+  panel's 35 rotor parts the same motion, so the Drum button works in every scene.
 - The scene list for the light trap is restated in `viewer.py`, because the generator builds its scenes in raw Ruby.
 
 ### One source for 3D and 2D (2026-12-24)

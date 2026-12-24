@@ -522,17 +522,19 @@ FP_XLOCK_FROM_FILM = 29  # X-lock M6 tap from the X carriage's film-side face (m
 CORNER_PLATE_LEG = 100     # L-gusset arm width (mm)
 CORNER_PLATE_CUT = 150     # L-gusset overall span along each frame member (mm)
 CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
-FP_ACM_SCREW_L    = 8      # ACM → frame M4 flat-head (92125A188) (mm): flush in the ACM's image face, tapped through the ⅛in frame leg
-FP_ACM_SCREW_TAIL = round(FP_ACM_SCREW_L - DIBOND_T - FP_ANGLE_T, 2)   # 1.83 — tip behind the leg, inside the gusset's thickness (mm)
-assert 0 < FP_ACM_SCREW_TAIL < CORNER_PLATE_T, "ACM screw: through the leg, short of the corner gusset's back face"
-FP_ACM_SCREW_IN   = 25     # ACM-screw tap row: from the angle's heel (outer face), on the flat leg behind the ACM, under the magnet strip (mm)
-FP_ACM_SCREW_END  = 200    # first/last ACM-screw tap from each member end — clear of the corner gusset (CORNER_PLATE_CUT) (mm)
+FP_ACM_SCREW_L    = 12     # ACM → frame M4 flat-head through-bolt (92010A222) (mm): flush in the ACM's image face, nyloc behind the ⅛in frame leg
+FP_ACM_NUT_H      = 5      # M4 nyloc height (93625A150) (mm)
+FP_ACM_HOLE_D     = 4.5    # clearance hole through the ACM + the frame leg, 90° countersunk in the ACM (mm)
+FP_ACM_SCREW_TAIL = round(FP_ACM_SCREW_L - DIBOND_T - FP_ANGLE_T - FP_ACM_NUT_H, 2)   # tip past the nyloc (mm)
+assert FP_ACM_SCREW_TAIL > 0, "ACM screw: the thread must run right through the nyloc"
+FP_ACM_SCREW_IN   = 25     # ACM-screw hole row: from the angle's heel (outer face), on the flat leg behind the ACM, under the magnet strip (mm)
+FP_ACM_SCREW_END  = 200    # first/last ACM-screw hole from each member end — clear of the corner gusset (CORNER_PLATE_CUT) (mm)
 FP_ACM_SCREW_PITCH_MAX = 300   # ACM-screw spacing ceiling along each member (mm)
 assert FP_ACM_SCREW_END > CORNER_PLATE_CUT
 
 
 def fp_acm_screw_xs(member_l):
-    """ACM-screw tap positions along one frame member, from its end (mm): evenly spaced, ≤ FP_ACM_SCREW_PITCH_MAX."""
+    """ACM-screw hole positions along one frame member, from its end (mm): evenly spaced, ≤ FP_ACM_SCREW_PITCH_MAX."""
     span = member_l - 2 * FP_ACM_SCREW_END
     n = math.ceil(span / FP_ACM_SCREW_PITCH_MAX) + 1
     return [round(FP_ACM_SCREW_END + i * span / (n - 1), 1) for i in range(n)]
@@ -3893,6 +3895,7 @@ FASTENERS = {
     "92005A218": dict(kind="pan", d=4, L=8, head_d=8, head_h=3.1),                     # M4 × 8, ISO 7045
     # flat-head (90° countersunk) hex-drive
     "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
+    "92010A222": dict(kind="flat", d=4, L=FP_ACM_SCREW_L, head_d=7.5, head_h=2.2, key=None, drive="phillips"),   # M4 × 12 Phillips No. 2, 18-8 — ACM → frame
     "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
     "90031A205": dict(kind="flat", d=4.17, L=50.8, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 2in Phillips FH wood screw, zinc (drawing: 0.164 / 2 / 0.332 / 0.1in)
     "92125A216": dict(kind="flat", d=5, L=25, head_d=10, head_h=2.8, key=3),           # M5 × 25, 18-8
@@ -3907,6 +3910,7 @@ FASTENERS = {
     "90576A815": dict(kind="nyloc", d=8, af=13, h=8),                                  # M8 nyloc, zinc
     "93625A250": dict(kind="nyloc", d=6, af=10, h=6),                                  # M6 nyloc, 18-8
     "93625A200": dict(kind="nyloc", d=5, af=8, h=5),                                   # M5 nyloc, 18-8
+    "93625A150": dict(kind="nyloc", d=4, af=7, h=FP_ACM_NUT_H),                        # M4 nyloc, 18-8 — ACM → frame
     "94205A250": dict(kind="nyloc", d=6, af=10, h=6),                                  # M6 nyloc, 316 — tray seam laps
     "22UK56":    dict(kind="hex_nut", d=16, af=24, h=13),                              # M16 hex nut, class 8 (Grainger)
     # washers

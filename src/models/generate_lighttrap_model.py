@@ -39,6 +39,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
+from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, tray_gutter_floor_z, tray_rim_top_z
 from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
@@ -1177,20 +1178,41 @@ PARTIAL_X = 1600        # common +X crop plane — container stub, tray, walkway
 
 
 def processing_tray_partial():
-    """A cropped section of the processing-tray basin at the cargo-door end."""
+    """The processing tray cropped at the cargo-door end: the same floor, gutter + step as pw.processing_tray (which owns the
+    geometry), without the pickup well — it lies past the crop."""
     x0 = ov.PROC_TRAY_X_L
     yN, yF = ov.PROC_TRAY_YD_NEAR, ov.PROC_TRAY_YD_FAR
     w, d = PARTIAL_X - x0, yF - yN
-    st, rt, rim = 2, 2, ov.PROC_TRAY_RIM
-    zc = ov.tray_floor_z(x0 + w / 2, (yN + yF) / 2)      # representative RAISED floor top at the cargo-door end
+    t, rt, x1 = ov.SPRAY_BAR_TRAY_FLOOR, 2, PARTIAL_X
+    yg, yb = yN + PROC_TRAY_GUTTER_W, yN + PROC_TRAY_GUTTER_W + PROC_TRAY_DIP_BLEND
+    gz = tray_gutter_floor_z
+    edge = lambda x: gz(x) + PROC_TRAY_GUTTER_OFFSET       # floor edge along the gutter
+    zb, zf = ov.tray_floor_z(x0, yb), ov.tray_floor_z(x0, yF)
+    under = [(x1, gz(x1) - t), (x0, gz(x0) - t)]
+    ztop = ov.tray_floor_z(x0, (yN + yF) / 2) + ov.PROC_TRAY_RIM - t - 8
+    n0, n1, b0, b1 = [x0, yg, edge(x0)], [x1, yg, edge(x1)], [x0, yb, zb], [x1, yb, zb]
+    f0, f1 = [x0, yF, zf], [x1, yF, zf]
+    prism, tri = draw.ruby_prism, draw.ruby_tri
     return '\n'.join([
-        ruby_box("Tray Shim Base (partial)", x0, yN, 0, w, d, zc - st, color="#D8CFBC", alpha=0.6),
-        ruby_box("Processing Tray Floor (partial)", x0, yN, zc - st, w, d, st, color=draw.C_TRAY),
-        ruby_box("Tray Rim Near (partial)", x0, yN, zc, w, rt, rim - st, color=draw.C_TRAY),
-        ruby_box("Tray Rim Far (partial)", x0, yF - rt, zc, w, rt, rim - st, color=draw.C_TRAY),
-        ruby_box("Tray Rim Left (cargo end)", x0, yN, zc, rt, d, rim - st, color=draw.C_TRAY),
-        ruby_box("Chemistry Bath (partial)", x0 + rt, yN + rt, zc,
-                 w - 2 * rt, d - 2 * rt, rim - st - 8, color=draw.C_BATH, alpha=0.45),
+        ruby_box("Tray Shim Base (partial)", x0, yb, 0, w, yF - yb, zb - t, color="#D8CFBC", alpha=0.6),
+        prism("Tray Shim Base (blend, partial)", [(x0, 0), (x1, 0), (x1, edge(x1) - t), (x0, edge(x0) - t)], yg, PROC_TRAY_DIP_BLEND,
+              color="#D8CFBC", alpha=0.6, axis="y"),
+        prism("Tray Shim Base (gutter, partial)", [(x0, 0), (x1, 0)] + under, yN, PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=0.6, axis="y"),
+        tri("Processing Tray Floor (blend 1, partial)", n0, n1, b1, -t, color=draw.C_TRAY),
+        tri("Processing Tray Floor (blend 2, partial)", n0, b1, b0, -t, color=draw.C_TRAY),
+        tri("Processing Tray Floor A (partial)", b0, b1, f1, -t, color=draw.C_TRAY),
+        tri("Processing Tray Floor B (partial)", b0, f1, f0, -t, color=draw.C_TRAY),
+        prism("Processing Tray Gutter (partial)", [(x0, gz(x0)), (x1, gz(x1))] + under, yN + rt, PROC_TRAY_GUTTER_W - rt - t,
+              color=draw.C_TRAY, axis="y"),
+        prism("Processing Tray Gutter Step (partial)", [(x0, edge(x0)), (x1, edge(x1))] + under, yg - t, t, color=draw.C_TRAY, axis="y"),
+        prism("Tray Rim Near (partial)", [(x0, tray_rim_top_z(x0, yN)), (x1, tray_rim_top_z(x1, yN))] + under, yN, rt,
+              color=draw.C_TRAY, axis="y"),
+        ruby_box("Tray Rim Far (partial)", x0, yF - rt, zf, w, rt, ov.PROC_TRAY_RIM, color=draw.C_TRAY),
+        prism("Tray Rim Left (cargo end)", [(yN, gz(x0) - t), (yg, gz(x0) - t), (yg, edge(x0) - t), (yF, zf - t),
+                                            (yF, tray_rim_top_z(x0, yF)), (yN, tray_rim_top_z(x0, yN))], x0, rt, color=draw.C_TRAY, axis="x"),
+        prism("Chemistry Bath (partial)", [(yN + rt, gz(x1)), (yg - t, gz(x1)), (yg - t, edge(x1)), (yb, zb),
+                                           (yF - rt, ov.tray_floor_z(x0, yF - rt)), (yF - rt, ztop), (yN + rt, ztop)],
+              x0 + rt, w - 2 * rt, color=draw.C_BATH, alpha=0.45, axis="x"),
     ])
 
 

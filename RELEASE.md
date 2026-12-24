@@ -46,6 +46,13 @@ bullets only under its own sub-heading, so merges don't collide here.
   Walkway Sheets 2 and 7 and Spray Bar Sheet 11 Section A-A left the riser out or drew it with no thickness.
   The routing-sections report no longer calls the pan welded or its slope dual. The 3D model was already right.
 
+- **ACM backing through-bolted to the film frame.** The 28 screws into tapped ⅛in aluminum are now M4 × 12
+  flat-heads (92010A222) with locknuts (93625A150) behind the leg. No taps or threadlocker (+$18). They are
+  now drawn in 3D too.
+- **Tray gutter in 3D.** The light-trap model's cropped tray was a flat pan with no gutter; it now has the same
+  floor, step and gutter as the full tray. The tray water follows the floor down into the gutter and pickup well
+  in every model, where it had been a flat-bottomed block floating above them.
+
 ### Research
 
 _Nothing yet._

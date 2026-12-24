@@ -530,6 +530,12 @@ for f in "${DIAG_FILES[@]}"; do
     fi
 done
 
+# Self-hosted 3D viewer + models (viewer.py --site writes docs/models3d/)
+if [[ -d "$SCRIPT_DIR/docs/models3d" ]]; then
+    mkdir -p "$DOCS_DIR/models3d"
+    cp "$SCRIPT_DIR"/docs/models3d/* "$DOCS_DIR/models3d/"
+fi
+
 if [[ $CHANGED -eq 0 ]]; then
     info "No files changed since last sync."
 else

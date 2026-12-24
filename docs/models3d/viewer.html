@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- © 2026 Alvin Richards -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TBS-001 3D model</title>
+<style>
+ body{margin:0;overflow:hidden;font:13px/1.4 system-ui,sans-serif;color:#1a1a1a;background:#eef1f4}
+ canvas{display:block}
+ #ui{position:fixed;top:12px;left:12px;width:232px;max-height:calc(100vh - 24px);overflow:auto;background:#fffffff2;border:1px solid #c5ccd4;border-radius:6px;padding:12px;box-sizing:border-box}
+ h1{font-size:14px;margin:0 0 8px} h2{font-size:12px;margin:12px 0 4px;color:#404040}
+ select,input[type=range]{width:100%} label{display:block;cursor:pointer}
+ #ui button{margin:2px 4px 2px 0;font:inherit;padding:3px 8px;cursor:pointer}
+ #info{position:fixed;right:12px;bottom:12px;max-width:360px;background:#fffffff2;border:1px solid #c5ccd4;border-radius:6px;padding:10px 12px}
+ .lab{position:fixed;left:0;top:0;pointer-events:none;white-space:pre;font-size:11px;line-height:1.15;background:#ffffffd0;padding:1px 4px;border-radius:3px}
+ .why{font-size:12px;color:#8a4b00}
+ #ui h1 button{all:unset;cursor:pointer} #ui h1 button::after{content:' ▾'} #ui.min h1 button::after{content:' ▸ controls'} #ui h1 button:focus-visible{outline:2px solid #1a73e8}
+ #ui.min>:not(h1){display:none}
+ .say{min-height:2.6em;font-size:12px;line-height:1.3}
+ #ui,#info{z-index:2}
+ .embed #tagbox,.embed #info{display:none}
+ @media(max-width:640px){#ui{width:180px;font-size:12px} #tagbox{display:none}}
+</style></head><body>
+<div id="ui"><h1><button id="title" title="Show or hide the controls"></button></h1><select id="scene" aria-label="Scene"></select>
+<div id="motions"></div>
+<h2>Section cut</h2><select id="axis" aria-label="Cut axis"><option value="">Off</option><option value="0">Along X (length)</option><option value="1">Along Yd (depth)</option><option value="2">Along Z (height)</option></select>
+<input id="cut" type="range" min="0" max="1000" value="500" aria-label="Cut position"><div id="cutv"></div>
+<div id="tagbox"><h2>Tags</h2><div id="tags"></div></div></div>
+<div id="info">Loading…</div>
+
+<script src="viewer.js"></script>
+</body></html>

@@ -439,6 +439,24 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
     return (not issues), (issues or ["dependencies.yml agrees with the filesystem + scripts"])
 
 
+def warn_web_models() -> tuple[bool, list[str]]:
+    """Each docs/models3d/<name>.bin was built from the model its dependencies.yml source_hash describes."""
+    import glob
+    import gzip
+    import json
+    import struct
+    issues, n = [], 0
+    for p in sorted(glob.glob(os.path.join(ROOT, "docs", "models3d", "*.bin"))):
+        n += 1
+        name = os.path.splitext(os.path.basename(p))[0]
+        d = gzip.open(p).read()
+        src = json.loads(d[4:4 + struct.unpack("<I", d[:4])[0]]).get("source")
+        if src != (_deps().ENTRIES.get(name) or {}).get("source_hash"):
+            issues.append(f"docs/models3d/{name}.bin is behind the {name} model — rebuild: poc_build123d/viewer.py {name} --site "
+                          f"(run commands in docs/research.md)")
+    return (not issues), (issues or [f"{n} web model(s) match their source_hash"])
+
+
 def _changed_constants(staged) -> set:
     """Constants whose VALUE changed (or were added) in the staged tbs_constants diff.
     Comment-only edits are ignored: a constant is 'changed' only if its value expression
@@ -2007,6 +2025,7 @@ WARNINGS = [
     ("parts registry reconciles with costing (migrated systems)", warn_parts_reconcile),
     ("parts identity (SKU matches supplier + has URL)", warn_parts_identity),
     ("dependencies.yml valid (script→output map matches reality)", warn_deps_valid),
+    ("web 3D models (docs/models3d) match their generator", warn_web_models),
     ("table arithmetic (TOTAL = sum of column)", warn_arithmetic),
     ("missing cascade (constant changed, outputs not regenerated)", warn_missing_cascade),
     ("hardwired literal in staged file (should reference a constant)", warn_hardwired_literals),

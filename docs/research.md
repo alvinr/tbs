@@ -11,8 +11,15 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 
 ## Open
 
-- [ ] **build123d in place of SketchUp: decide whether to go past the PoC.** Findings below cover the water model, the light trap
-  with its moving parts, publishing on the site, and 2D sheets cut from the 3D solids.
+- [x] **build123d in place of SketchUp: go past the PoC.** Decided 2026-12-24:
+  - A part's Python definition is the source of truth; the 3D model and the 2D sheets are both generated from it.
+  - The definition holds everything that is cut, drilled or welded. Bought parts keep their datasheet outer shape.
+  - SketchUp is retired at the end. It stays in use until each model has been converted.
+  - The self-hosted viewer replaces the Sketchfab embeds, starting with the hinged-panel report.
+- [ ] **First conversion: the drum and its housing.** Define their parts once, generate the sheets that show them, and compare those with
+  today's sheets. How far the part definitions may depend on build123d is to be agreed first.
+- [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
+  `lint.py` warns when one falls behind its generator, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
 - [ ] **Light-trap Sheet 1 draws three walls that are not on its section plane** (with `tidy-up`, which confirmed it; the fix waits on a
   choice between two options there). The section runs through both 80° housing openings and the drum's opening, so at mid-height the
   solids have only the interior-side drum wall.
@@ -74,7 +81,9 @@ It takes about 90 s; a post added in the path is reported (14 touches).
 
 `viewer.py` writes a `web/` folder that a report page embeds with an iframe, as it does Sketchfab today:
 `<iframe src="viewer.html?m=lighttrap&scene=Labeled&embed">`. It has scenes, labels, tags, part names on click, a section cut, and a
-button and slider for each motion. Tested in a local MkDocs build of the hinged-panel report, at desktop and phone width; not on GitHub Pages.
+button and slider for each motion. The files are static, so no server process is
+needed beyond the site's own hosting. Tested in a local MkDocs build at desktop and phone width; not on GitHub Pages.
+`viewer.py <model> --site` refreshes `docs/models3d/`, which `publish.sh` copies to the site.
 
 | File | Size |
 |---|---|

@@ -15,6 +15,7 @@ import gzip
 import json
 import os
 import re
+import shutil
 import struct
 import time
 
@@ -33,6 +34,14 @@ def _js(formula, own):
     return re.sub(r"(?:(\w+)!)?\b([a-z_]\w*)\b", lambda m: f'st["{m[1] or own}.{m[2]}"]', f"({formula})")
 
 
+def _source(ruby):
+    """The model's dependencies.yml source_hash, so lint.py can tell when a published model is behind its generator."""
+    import hashlib
+    import backend as B
+    import manifest
+    return "sha256:" + hashlib.sha256(manifest._canonicalize(B.MARK.sub("", ruby)).encode()).hexdigest()
+
+
 def water():
     import water_b3d as W
     import tbs_draw as d
@@ -46,7 +55,7 @@ def water():
     labels = [[x, y, z, *vec(dx, dy, dz), text, tag, None]
               for rows, tag in ((pw.LABEL_POINTS, "Labels"), (pw.LABEL_CONTEXT_POINTS, "Labels Context"))
               for x, y, z, text, dx, dy, dz in rows]
-    return parts, nodes, scenes, labels, {"title": "Water model", "scene": "Plumbing (labeled)",
+    return parts, nodes, scenes, labels, {"title": "Water model", "scene": "Plumbing (labeled)", "source": _source(ruby),
                                           "eye": [800, 6000, 2300], "at": [2950, 200, 1100]}
 
 
@@ -96,7 +105,7 @@ def _turn_panel_drum(parts, nodes, loc):
 
 def lighttrap():
     import lighttrap_b3d as L
-    _, nodes, parts = L.build()
+    ruby, nodes, parts = L.build()
     import generate_lighttrap_model as lt
     import tbs_draw as d
     every = sorted({p["tag"] for p in parts})
@@ -127,7 +136,7 @@ def lighttrap():
         else:
             labels.append([*row[:3], *vec(*row[4:]), row[3], "Labels", None])
     _turn_panel_drum(parts, nodes, loc)
-    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "steps": _swing_steps(nodes), "locks": LOCKS}
+    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "source": _source(ruby), "steps": _swing_steps(nodes), "locks": LOCKS}
 
 
 def pack(parts, nodes, scenes, labels, info):
@@ -166,6 +175,7 @@ def main():
     ap.add_argument("model", choices=("water", "lighttrap"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--bundle", required=True)
+    ap.add_argument("--site", action="store_true", help="also refresh docs/models3d, which publish.sh copies to the site")
     a = ap.parse_args()
     t = time.time()
     data = pack(*globals()[a.model]())
@@ -180,6 +190,11 @@ def main():
                  (os.path.join(web, a.model + ".bin"), data), (os.path.join(a.out, a.model + ".html"), one.encode())):
         open(f, "wb").write(d)
         print(f"  {f}  {len(d) / 1e6:.2f} MB")
+    if a.site:
+        site = os.path.join(here, "..", "..", "..", "docs", "models3d")
+        os.makedirs(site, exist_ok=True)
+        for f in ("viewer.html", "viewer.js", a.model + ".bin"):
+            shutil.copy(os.path.join(web, f), site)
     print(f"  {time.time() - t:.1f}s")
 
 

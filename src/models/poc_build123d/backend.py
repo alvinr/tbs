@@ -14,7 +14,7 @@ import sys
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.dirname(_HERE), os.path.join(_HERE, "..", "..", "generators")]
 
-from build123d import Axis, Color, Edge, Face, Plane, Solid, Vector, Wire   # noqa: E402
+from build123d import Axis, Color, Compound, Edge, Face, Plane, Solid, Vector, Wire   # noqa: E402
 import tbs_draw as d                                                        # noqa: E402
 
 MARK = re.compile(r"^  #@b3d:(\d+)\n", re.M)
@@ -38,12 +38,12 @@ def cylinder(c, axis_vec, r, h):
 
 
 def _cut(body, tools):
-    """One solid out of a boolean: build123d returns a bare Solid or a ShapeList."""
+    """The result of a cut as one shape: a Solid, or a Compound when the cut splits the part."""
     out = body.cut(*tools)
     sols = out.solids()
     if not sols:
         raise ValueError("cut removed the whole solid")
-    return sols[0] if len(sols) == 1 else out
+    return sols[0] if len(sols) == 1 else Compound(sols)
 
 
 def s_box(name, x, y, z, w, d, h, holes=None, hole_axis=None, cutouts=None, **_):
@@ -148,7 +148,7 @@ LEAVES = {"ruby_box": s_box, "ruby_prism": s_prism, "ruby_cylinder": s_cylinder,
           "ruby_elbow": s_elbow}
 
 
-def _record(kind, name, make, color, alpha, mute, hexagon=False):
+def _record(kind, name, make, color, alpha, mute, hexagon=False, args=None):
     mute, alpha = d._mute_ctx(mute, alpha)
     rgb = d.hex_to_rgb(d.mute_hex(color, mute)) if color else (200, 200, 200)
     part = {"name": name, "kind": kind, "solid": None, "rgb": rgb, "alpha": 1.0 if alpha is None else alpha, "error": None,
@@ -157,6 +157,7 @@ def _record(kind, name, make, color, alpha, mute, hexagon=False):
         part["solid"] = make()
     except Exception as e:                       # a primitive the kernel refuses is a finding, reported by the caller
         part["error"] = f"{type(e).__name__}: {e}"
+        part["args"] = args
     PARTS.append(part)
     return f"  #@b3d:{len(PARTS) - 1}\n"
 
@@ -173,11 +174,14 @@ def _leaf(fname, solid_fn):
         kw = dict(b.arguments)
         ruby = orig(*a, **k)
         return ruby + _record(fname, kw["name"], lambda: solid_fn(**kw), kw.get("color"), kw.get("alpha"), kw.get("mute"),
-                              fname == "ruby_cylinder" and kw["n"] == 6)
+                              fname == "ruby_cylinder" and kw["n"] == 6, kw)
     setattr(d, fname, wrapped)
 
 
 def install():
+    early = [m for m in sys.modules if re.match(r"generate_\w+$", m) and hasattr(sys.modules[m], "draw")]
+    if early:                                    # they copied the unwrapped primitives: their parts would go missing
+        raise RuntimeError(f"install() must run before importing {', '.join(early)}")
     for fname, fn in LEAVES.items():
         _leaf(fname, fn)
     comp = d.component
@@ -225,6 +229,18 @@ def _install_spraybar():
         out = o_dome(name, cx, cy, z0, dia, h, color, n, k)
         return [out[0] + _record("_dome_head", name, make, color, None, None)] + out[1:]
     sb._axial, sb._dome_head = axial, dome
+
+
+def install_lighttrap(lt):
+    """generate_lighttrap_model has two helpers of its own that emit raw Ruby."""
+    o_rod, o_prism = lt._ruby_rod, lt._prism_xz
+
+    def rod(name, p0, p1, radius, color, alpha=1.0, n=16):
+        return o_rod(name, p0, p1, radius, color, alpha, n) + _record("_ruby_rod", name, lambda: s_pipe(name, p0, p1, radius), color, alpha, None)
+
+    def prism(name, xz, y0, ylen, color, alpha=1.0):
+        return o_prism(name, xz, y0, ylen, color, alpha) + _record("_prism_xz", name, lambda: s_prism(name, xz, y0, ylen, axis="y"), color, alpha, None)
+    lt._ruby_rod, lt._prism_xz = rod, prism
 
 
 def color_of(p):

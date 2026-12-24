@@ -11,11 +11,15 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 
 ## Open
 
-- [ ] **build123d in place of SketchUp: decide whether to go past the PoC.** Findings below. If yes, the next piece is the
-  Dynamic Components (the click-to-build steps and the moving panels), which the water model does not exercise.
-- [ ] **Wall-hanger Detail A (IBC frame drawing) disagrees with the 3D model.** The bolt line is at X −4.6mm from the bar's
-  front face, so a section there cuts the L-cleat's front plate (X −7.94 to 0) and misses the bar (X 0 to 25.4).
-  `_detail_wall_hanger` draws the bar cut and the front plate dashed. Found by cutting the section from solids.
+- [ ] **build123d in place of SketchUp: decide whether to go past the PoC.** Findings below cover the water model, the light trap
+  with its moving parts, publishing on the site, and 2D sheets cut from the 3D solids.
+- [ ] **Light-trap Sheet 1 draws three walls that are not on its section plane.** The section runs through both 80° housing openings
+  and the drum's opening. At mid-height the solids have only the interior-side drum wall there; the sheet draws the housing wall
+  on both sides and the drum wall on both sides. Its own plan inset shows the openings.
+- [ ] **`check_swing_sweep.py` skips pipes, wires and elbows without saying so.** Its reader handles boxes, prisms and plain circles, so
+  134 of its 1,214 obstacle names (trunk, spray supply, battery and circuit cables) and 7 of its 333 moving names are never tested.
+  The exact sweep includes them and finds the panel clear.
+- Wall-hanger Detail A was handed to `tidy-up`; it is tracked in that branch's `docs/TODO.md` (commit `32ebedc2e`).
 
 ## Findings
 
@@ -34,7 +38,7 @@ also records a solid. The water generators run unmodified and still emit a byte-
 | Build time | about 1 s |
 | STEP export | 2 s, 80 MB; names, tree and volume survive a re-import, but 1 solid (`Arm Tube (25 OD Al)`) then fails validation |
 | GLB export | 2 s, 35 MB, with names and tree |
-| Browser viewer | one 4.6 MB offline HTML file: the 5 scenes, tags, labels, part picking, section cut; 5 s to mesh |
+| Browser viewer | one 3.8 MB offline HTML file: the 5 scenes, tags, labels, part picking, section cut; 5 s to mesh |
 | Exact interference, 6,013 box-overlapping pairs | 5 s; 837 are box-only false alarms |
 
 **What it adds.** `hanger.py` builds one IBC wall hanger natively: hollow bar, drilled plates, the W5 fillet as a solid,
@@ -47,10 +51,59 @@ nothing as built and 10 overlaps when one bolt is moved 3mm.
   undrilled plates, pipes as solid rods and contents inside tanks. Each part needs real holes and bores first.
 - **`bd_warehouse` 0.4.0 (threads, fasteners) requires build123d below 0.14** and silently downgrades it to 0.13.0. That
   version got a sphere intersection 8% low (11,960mm³; 0.15.0 gives 13,055, a Monte Carlo check 13,040 ± 98).
-- **Not tried:** the Dynamic Components in the light-trap, construction, film-plane, mini-TBS and pinhole-holder models; in-model
-  editing by hand; the 11 report pages with Sketchfab embeds, which would need the viewer hosted on the site.
+- **Not tried:** the construction, film-plane, mini-TBS and pinhole-holder models; in-model editing by hand.
 - The kernel deadlocked in forked worker processes; `clash.py` uses spawned ones.
 - The install is about 590 MB, so it stays out of the shared `.venv`.
+
+### The light trap: moving parts (2026-12-24)
+
+`lighttrap_b3d.py` builds the unmodified light-trap generator: 1,749 parts in 24 nested components, all valid, byte-identical Ruby,
+1 s. `assembly.py` reads the tree and the Dynamic Component formulas out of that Ruby, so the motion (panel swing 0 to 56°, cargo
+doors, drum in 90° steps, what is lifted out for transport) is not written down twice.
+
+`sweep.py` checks the motion on exact solids. Each angle step is bounded by the distance just measured, so no angle is skipped.
+It takes about 90 s; a post added in the path is reported (14 touches).
+
+| Motion | Pairs in reach | Result |
+|---|---|---|
+| Panel swing against the room | 206 | clear; closest 15.8mm at 56° (far bay top beam to the film-rail thumb screw) |
+| Panel swing against its own fixed frame | 230 | only the top EPDM seal touches, at the closed end; closest steel 3.9mm at 0.8° (leaf stile to the fixed left ply) |
+| Drum, full turn | 250 | only the three bearing fits touch; closest otherwise 3.0mm (drum-lock plunger to its receiver blocks) |
+
+### Publishing the 3D models on the site (2026-12-24)
+
+`viewer.py` writes a `web/` folder that a report page embeds with an iframe, as it does Sketchfab today:
+`<iframe src="viewer.html?m=lighttrap&scene=Labeled&embed">`. It has scenes, labels, tags, part names on click, a section cut, and a
+button and slider for each motion. Tested in a local page only; not in a MkDocs build or on GitHub Pages.
+
+| File | Size |
+|---|---|
+| `viewer.html` + `viewer.js`, shared by every model | 0.8 MB |
+| `lighttrap.bin` | 0.45 MB |
+| `water.bin` | 2.25 MB |
+
+- The upload step goes away: a model would ship with the site, from the same commit as its report.
+- Lost against Sketchfab: its public model pages, its lighting and materials, and VR.
+- The scene list for the light trap is restated in `viewer.py`, because the generator builds its scenes in raw Ruby.
+
+### One source for 3D and 2D (2026-12-24)
+
+`derive_sheet.py` cuts light-trap Sheet 1 (section on the drum axis) from the solids, removes hidden lines, and measures its
+dimensions from named parts. The whole run takes a few seconds. Laid over the hand-drawn sheet in the same mm coordinates:
+
+- The caps, shafts, bearings, stile and handle screws match to the drawn line. The four dimensions tried (Ø800, 1,873mm,
+  2,117.35mm, 663.6mm) agree.
+- The hand-drawn sheet has three walls that are not on that plane (see *Open*), and leaves out the cage rails, rim angles and
+  end-retainer plate.
+
+**What can come from the solids:** plans, elevations, sections, cutaways and the numbers on their dimensions.
+**What stays authored:** which views to draw, where labels and dimensions go, notes, tolerances and weld callouts, and the P&ID and
+wiring schematics.
+**What must improve first:** the models draw tubes as solid bars and plates without holes, so a section fills in a hollow tube and a
+fabrication sheet would have no holes to dimension. Those parts need real bores before their sheets can be derived.
+
+The size of the problem: 37 generators and 41,903 lines of 2D code, with 1,241 drawing calls fed a literal number. The `part_views`
+gate exists only because a part is drawn once in 3D and again on each sheet.
 
 **Run it** (`$OUT` is any folder outside the repo):
 
@@ -64,5 +117,8 @@ $OUT/v13/bin/python src/models/poc_build123d/hanger.py --out $OUT
 # viewer.py also needs a three.js bundle
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)
-$OUT/v15/bin/python src/models/poc_build123d/viewer.py --out $OUT --bundle $OUT/three-bundle.js
+$OUT/v15/bin/python src/models/poc_build123d/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap
+$OUT/v15/bin/python src/models/poc_build123d/lighttrap_b3d.py --out $OUT
+$OUT/v15/bin/python src/models/poc_build123d/sweep.py --out $OUT          # --control adds a post it must report
+$OUT/v15/bin/python src/models/poc_build123d/derive_sheet.py --out $OUT
 ```

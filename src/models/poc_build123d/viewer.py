@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""viewer.py — one self-contained HTML file for the build123d water model: scenes, tags, labels, part picking and a
-section cut, with no server, account or upload (PoC).
+"""viewer.py — self-hosted 3D viewer for the build123d models: scenes, tags, labels, part picking, section cut and the
+generator's own click-to-animate motion (PoC).
 
-    python viewer.py --out DIR --bundle three-bundle.js
+    python viewer.py water|lighttrap --out DIR --bundle three-bundle.js
+
+Writes <model>.html (one offline file) and web/ (viewer.html + viewer.js shared by every model, one <model>.bin each) for
+a site: <iframe src="viewer.html?m=lighttrap&scene=Overview">.  web/ needs no third-party host.
 """
 import argparse
 import base64
@@ -12,32 +15,78 @@ import gzip
 import json
 import os
 import re
+import struct
 import time
 
 import numpy as np
 
-import water_b3d as W
+import assembly as A
 
 TOL, ANG = 0.4, 0.35
+IDENT = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--bundle", required=True)
-    ap.add_argument("--reuse", action="store_true", help="keep the last mesh payload, only re-wrap the HTML")
-    a = ap.parse_args()
-    cache = os.path.join(a.out, "viewer-payload.json.gz")
-    if not a.reuse:
-        with gzip.open(cache, "wt") as f:
-            json.dump(payload(), f)
-    wrap(a, json.load(gzip.open(cache, "rt")))
+def _js(formula, own):
+    """A Dynamic Component formula as a JavaScript expression over st["Name.attr"]."""
+    if not re.fullmatch(r"[\w!.<>*+\-() ]+", formula):
+        raise ValueError(f"unsupported formula {formula!r}")
+    return re.sub(r"(?:(\w+)!)?\b([a-z_]\w*)\b", lambda m: f'st["{m[1] or own}.{m[2]}"]', f"({formula})")
 
 
-def payload():
+def water():
+    import water_b3d as W
+    import tbs_draw as d
     ruby, parts, pw = W.build()
-    scenes = {m[0]: json.loads(m[1]) for m in re.findall(r'^scene\(model, "([^"]+)", (\[.*?\])\)$', ruby, re.M)}
-    t = time.time()
+    comps = {}
+    for p in parts:
+        p["node"] = comps.setdefault(p["comp"], len(comps))
+    nodes = [{"name": c, "parent": None, "T": IDENT, "shift": IDENT, "dc": {}} for c in comps]
+    scenes = {m[0]: {"on": json.loads(m[1])} for m in re.findall(r'^scene\(model, "([^"]+)", (\[.*?\])\)$', ruby, re.M)}
+    vec = lambda *v: [float(q.replace(".mm", "")) for q in d.leader_vec(*v).split(",")]
+    labels = [[x, y, z, *vec(dx, dy, dz), text, tag, None]
+              for rows, tag in ((pw.LABEL_POINTS, "Labels"), (pw.LABEL_CONTEXT_POINTS, "Labels Context"))
+              for x, y, z, text, dx, dy, dz in rows]
+    return parts, nodes, scenes, labels, {"title": "Water model", "scene": "Plumbing (labeled)",
+                                          "eye": [800, 6000, 2300], "at": [2950, 200, 1100]}
+
+
+def lighttrap():
+    import lighttrap_b3d as L
+    _, nodes, parts = L.build()
+    import generate_lighttrap_model as lt
+    import tbs_draw as d
+    every = sorted({p["tag"] for p in parts})
+    hide = lambda *t: [x for x in every if x not in t]
+    main = hide("Drum Revolve")
+    scenes = {      # the generator's five pages (generate_ruby's scene block), same tags and cameras
+        "Overview": {"on": main, "eye": [-4200, -4600, 3900], "at": [500, 1180, 1150]},
+        "Handle · Frame · Pivot": {"on": ["Door Frame", "Pivot Axle", "Panel Swing", "Drum shell", "Panel skin"], "eye": [3200, 250, 1950], "at": [120, 1150, 1080]},
+        "Steel · Pivot · Frame · Cage": {"on": hide("Panel skin", "Fan B", "Drum shell", "Drum Revolve", "Walkways", "Bottom Apron", "Plywood"),
+                                         "eye": [2600, 3300, 2000], "at": [-300, 1750, 1150]},
+        "Drum revolve": {"on": ["Drum Revolve"], "eye": [1500, -1100, 2700], "at": [lt.DRUM_CX, lt.DRUM_CY, 1150]},
+        "Labeled": {"on": main + ["Labels"], "eye": [-4200, -4600, 3900], "at": [500, 1180, 1150]},
+    }
+    loc = {k: A.location(A.world(nodes, k)) for k in range(len(nodes))}
+
+    def center(match, top=False):
+        bb = [p["solid"].moved(loc[p["node"]]).bounding_box() for p in parts if match(p)]
+        lo, hi = np.min([tuple(b.min) for b in bb], 0), np.max([tuple(b.max) for b in bb], 0)
+        return [*(lo[:2] + hi[:2]) / 2, hi[2] if top else (lo[2] + hi[2]) / 2]
+    labels = []
+    vec = lambda *v: [float(q.replace(".mm", "")) for q in d.leader_vec(*v).split(",")]
+    for name, text, *dv in lt.LIGHTTRAP_LABELS:
+        labels.append([*center(lambda p: p["comp"] == name, True), *vec(*dv), text, "Labels", None])
+    for row in lt.LIGHTTRAP_POINT_LABELS:
+        if isinstance(row[0], str):
+            first = next(p["id"] for p in parts if p["name"] == row[0])
+            labels.append([*center(lambda p: p["id"] == first), *vec(*row[2:]), row[1], "Labels", None])
+        else:
+            labels.append([*row[:3], *vec(*row[4:]), row[3], "Labels", None])
+    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview"}
+
+
+def pack(parts, nodes, scenes, labels, info):
+    """→ bytes: gzip of [u32 header length][header JSON, padded][positions f32][indices u32]."""
     pos, idx, meta = [], [], []
     nv = ni = 0
     for p in parts:
@@ -46,34 +95,47 @@ def payload():
             continue
         v, tri = s.tessellate(TOL, ANG)
         v = np.array([tuple(q) for q in v], dtype=np.float32)
-        tri = np.array(tri, dtype=np.uint32)
+        tri = np.array(tri, dtype=np.uint32).ravel()
         bb = s.bounding_box()
-        meta.append([p["name"], p["comp"], p["tag"], p["kind"].replace("ruby_", "").strip("_"), list(p["rgb"]), p["alpha"],
-                     nv, len(v), ni, tri.size, [round(c, 1) for c in tuple(bb.size)], round(s.volume / 1000, 2)])
+        meta.append([p["name"], p["comp"], p["tag"], p["node"], list(p["rgb"]), p["alpha"], nv, len(v), ni, tri.size,
+                     [round(c, 1) for c in tuple(bb.size)], round(s.volume / 1000, 2)])
         pos.append(v)
-        idx.append(tri.ravel())
+        idx.append(tri)
         nv += len(v)
         ni += tri.size
-    import tbs_draw as d
-    labels = [[x, y, z, *[float(q.replace(".mm", "")) for q in d.leader_vec(dx, dy, dz).split(",")], text, tag]
-              for rows, tag in ((pw.LABEL_POINTS, "Labels"), (pw.LABEL_CONTEXT_POINTS, "Labels Context"))
-              for x, y, z, text, dx, dy, dz in rows]
-    raw = np.concatenate(pos).tobytes() + np.concatenate(idx).astype(np.uint32).tobytes()
-    blob = base64.b64encode(gzip.compress(raw, 6)).decode()
-    print(f"tessellated {len(meta)} parts, {ni // 3:,} triangles, {len(labels)} labels, {len(scenes)} scenes in {time.time() - t:.1f}s")
-    return {"head": {"nv": nv, "parts": meta, "scenes": scenes, "labels": labels}, "blob": blob}
+    out = []
+    for n in nodes:
+        dc = n["dc"]
+        own = dc.get("_name")
+        out.append({"name": n["name"], "parent": n["parent"], "T": n["T"], "shift": n["shift"],
+                    **{k: _js(dc[f"_{k}_formula"], own) for k in ("rotz", "hidden") if f"_{k}_formula" in dc}})
+    motions = [{"node": k, "key": f'{nodes[k]["dc"]["_name"]}.{attr}', "stops": stops, "label": nodes[k]["name"]} for k, attr, stops in A.motions(nodes)]
+    head = json.dumps({"nv": nv, "parts": meta, "nodes": out, "motions": motions, "scenes": scenes, "labels": labels, **info}).encode()
+    head += b" " * (-(len(head) + 4) % 4)
+    print(f"{info['title']}: {len(meta)} parts, {ni // 3:,} triangles, {len(motions)} motions")
+    return gzip.compress(struct.pack("<I", len(head)) + head + np.concatenate(pos).tobytes() + np.concatenate(idx).tobytes(), 9)
 
 
-def wrap(a, data):
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("model", choices=("water", "lighttrap"))
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--bundle", required=True)
+    a = ap.parse_args()
+    t = time.time()
+    data = pack(*globals()[a.model]())
+    web = os.path.join(a.out, "web")
+    os.makedirs(web, exist_ok=True)
     here = os.path.dirname(os.path.abspath(__file__))
-    html = open(os.path.join(here, "viewer.html"), encoding="utf-8").read()
-    head = json.dumps(data["head"]).replace("</", "<\\/")
-    for key, val in (("/*THREE*/", open(a.bundle, encoding="utf-8").read().replace("</script", "<\\/script")),
-                     ("/*HEAD*/", head), ("/*BLOB*/", data["blob"])):
-        html = html.replace(key, val)
-    f = os.path.join(a.out, "water-viewer.html")
-    open(f, "w", encoding="utf-8").write(html)
-    print(f"{f}: {os.path.getsize(f) / 1e6:.1f} MB")
+    page = open(os.path.join(here, "viewer.html"), encoding="utf-8").read()
+    app = open(a.bundle, encoding="utf-8").read() + "\n" + open(os.path.join(here, "viewer.js"), encoding="utf-8").read()
+    one = page.replace("<!--DATA-->", '<script id="blob" type="text/plain">' + base64.b64encode(data).decode() + "</script>")
+    one = one.replace('<script src="viewer.js"></script>', "<script>" + app.replace("</script", "<\\/script") + "</script>")
+    for f, d in ((os.path.join(web, "viewer.html"), page.replace("<!--DATA-->", "").encode()), (os.path.join(web, "viewer.js"), app.encode()),
+                 (os.path.join(web, a.model + ".bin"), data), (os.path.join(a.out, a.model + ".html"), one.encode())):
+        open(f, "wb").write(d)
+        print(f"  {f}  {len(d) / 1e6:.2f} MB")
+    print(f"  {time.time() - t:.1f}s")
 
 
 if __name__ == "__main__":

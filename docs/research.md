@@ -13,11 +13,11 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 
 - [ ] **build123d in place of SketchUp: decide whether to go past the PoC.** Findings below cover the water model, the light trap
   with its moving parts, publishing on the site, and 2D sheets cut from the 3D solids.
-- [ ] **Handed to `tidy-up` (2026-12-24), waiting for the fix commits:**
-  - Light-trap Sheet 1 draws three walls that are not on its section plane. The section runs through both 80° housing openings and the
-    drum's opening, so at mid-height the solids have only the interior-side drum wall there.
-  - `check_swing_sweep.py` skips pipes, wires and elbows without saying so: 134 of 1,214 obstacle names and 7 of 333 moving names. The
-    exact sweep includes the obstacles and finds the panel clear.
+- [ ] **Light-trap Sheet 1 draws three walls that are not on its section plane** (with `tidy-up`, which confirmed it; the fix waits on a
+  choice between two options there). The section runs through both 80° housing openings and the drum's opening, so at mid-height the
+  solids have only the interior-side drum wall.
+- [x] `check_swing_sweep.py` skipped pipes, wires and elbows without saying so: fixed on `tidy-up` in `689350773`. It now reads them and
+  fails on any in-scope part it cannot read. It reaches this branch when `main` is next merged in.
 - [x] Wall-hanger Detail A (IBC frame Sheet 4): fixed on `tidy-up` in `defab2a3e`, now the true bolt-line section. It reaches this
   branch when `main` is next merged in.
 

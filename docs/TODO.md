@@ -15,7 +15,6 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
-- [ ] Next send: lighttrap, construction, overview — top door-box bolt Z2250 → Z2240 (`HP_BOX_BOLT_Z_MAX`). The construction send refreshes the interference report with 04a71d1e5 (Phillips-recess sub-part, pinhole-holder mount-hole markers); confirm the grip-bolt warning clears.
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.

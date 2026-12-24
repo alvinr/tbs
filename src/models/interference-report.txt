@@ -15,12 +15,11 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 62  (5 OPEN, 57 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
-  EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OPEN]
-  EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OPEN]
-  EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OPEN]
-  EDGE      M6×25 mount bolt 4                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 4               [OPEN]
-  EDGE      Far box→frame bolt M8                    axis X  D8  edge 11.0mm < 12mm  in Door Frame right stile (2×1×  [OPEN]
+grip-bolt orientation/grip flags: 58  (0 OPEN, 58 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+  EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
+  EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
+  EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
+  EDGE      M6×25 mount bolt 4                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 4               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      FP combined beam lock screw M6 (near)    axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      FP combined beam lock screw M6 (far)     axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
@@ -34,11 +33,8 @@ grip-bolt orientation/grip flags: 62  (5 OPEN, 57 sanctioned)  (EDGE = hole < 1.
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   FLOATING  Skid block back screw #8 × 2in (SV-02 mo axis Yd  pierces no structural member @ (3638,25,1296)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
-  FLOATING  Skid block back screw #8 × 2in (SV-02 mo axis X   pierces no structural member @ (3638,0,1296)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Skid block back screw #8 × 2in (3W-DV-02 axis Yd  pierces no structural member @ (3976,25,1300)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
-  FLOATING  Skid block back screw #8 × 2in (3W-DV-02 axis X   pierces no structural member @ (3976,0,1300)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Skid block back screw #8 × 2in (ACC-02 c axis Yd  pierces no structural member @ (3857,25,1016)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
-  FLOATING  Skid block back screw #8 × 2in (ACC-02 c axis X   pierces no structural member @ (3857,0,1016)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (381,2325,293)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 BL 2             axis Yd  pierces no structural member @ (712,2288,183)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
   FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4503,2325,293)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set

@@ -34,7 +34,7 @@ also records a solid. The water generators run unmodified and still emit a byte-
 | Build time | about 1 s |
 | STEP export | 2 s, 80 MB; names, tree and volume survive a re-import, but 1 solid (`Arm Tube (25 OD Al)`) then fails validation |
 | GLB export | 2 s, 35 MB, with names and tree |
-| Browser viewer | one 4.6 MB offline HTML file: the 5 scenes, tags, labels, part picking, section cut; about 55 s to mesh |
+| Browser viewer | one 4.6 MB offline HTML file: the 5 scenes, tags, labels, part picking, section cut; 5 s to mesh |
 | Exact interference, 6,013 box-overlapping pairs | 5 s; 837 are box-only false alarms |
 
 **What it adds.** `hanger.py` builds one IBC wall hanger natively: hollow bar, drilled plates, the W5 fillet as a solid,

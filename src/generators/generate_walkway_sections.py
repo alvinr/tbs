@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "models"))
 import generate_corridor_water_panel as cp   # ribbon geometry (single source)
 import generate_pinhole_water_panel as pw    # P-02/DV-01/SV-01 + ribbon corridor ends (water.skp build)
-from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_SUMP_D, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, tray_floor_z, tray_sheet_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
+from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_SUMP_D, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, tray_floor_z, tray_sheet_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
 from tbs_constants import IBC_FRONT_BAR_D, IBC_FRONT_BAR_X, IBC_Z0_BOT
 from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP, IBC_BAR_ZS, IBC_FRONT_BAR_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H
 from tbs_constants import SPRAY_BAR_TRAY_FLOOR, RWK_AH, IBC_FRAME_RHS, WALKWAY_BRACKET_ARM_T
@@ -818,7 +818,17 @@ def sheet6():
     axA.add_patch(Rectangle((PROC_TRAY_YD_FAR, zx(ptop[-1])), 6, zx(PROC_TRAY_RIM), fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=5))
     axA.add_patch(Rectangle((PROC_TRAY_YD_NEAR, zx(PROC_TRAY_SHEET_T)), PROC_TRAY_SUMP_D, zx(PROC_TRAY_WELL_DEPTH),
                             fc="#BFD8EA", ec=C_OUT, lw=1.0, zorder=6))
-    leader(axA, PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_D / 2, zx(PROC_TRAY_SHEET_T + PROC_TRAY_WELL_DEPTH / 2), PROC_TRAY_YD_NEAR + 20, zx(46),
+    # the joggle: the same sheet folds down from the floor edge to the well bottom (drawn 6mm wide, like the rims)
+    z_edge = tray_sheet_z(Xd, YG + 1e-6)
+    z_gut = PROC_TRAY_SHEET_T + PROC_TRAY_WELL_DEPTH
+    riser_w = 6
+    axA.add_patch(Rectangle((YG - riser_w, zx(0)), riser_w, zx(z_edge), fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=7))
+    axA.add_patch(Rectangle((YG - 2 * riser_w, zx(z_gut)), riser_w, zx(z_edge + 4 - z_gut), fc="#BFD8EA", ec="none", alpha=0.6, zorder=6.5))
+    axA.add_patch(Rectangle((YG - 2 * riser_w, zx(z_edge)), 2 * riser_w, zx(4), fc="#BFD8EA", ec="none", alpha=0.6, zorder=4.1))
+    leader(axA, YG, zx(z_edge - 1), YG + 3.3 * PROC_TRAY_GUTTER_W, zx(42),
+           f"ONE FOLDED SHEET: the floor turns down {fmt_mm(round(z_edge - PROC_TRAY_SHEET_T, 1))} into the well\n({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset + {fmt_mm(PROC_TRAY_WELL_DEPTH)} well). No lip and no open edge:\nwater runs down the riser face, never underneath",
+           color=C_OUT, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
+    leader(axA, PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_D / 2, zx(PROC_TRAY_SHEET_T + PROC_TRAY_WELL_DEPTH / 2), PROC_TRAY_YD_NEAR + 20, zx(66),
            f"pickup WELL at the gutter low point — pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter,\nbottom rests ON the container floor (Z0)",
            color="#2A6", fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(axA, 1500, zx(tray_sheet_z(Xd, 1500) - 1), 1500, zx(tray_sheet_z(Xd, 1500) + 22),

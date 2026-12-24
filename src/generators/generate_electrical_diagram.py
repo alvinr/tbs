@@ -1546,8 +1546,8 @@ def draw_sheet3():
     ]
     key_bottom = KY - 100 - (len(key_items) - 1) * 220 - 120
     notes_y_top = key_bottom - 120
-    draw_notes(ax, notes, -500, KY + 100, spacing=60,
-               fs=7, wrap=150, width=3400, font={"fontfamily": "monospace"})
+    draw_notes(ax, notes, OX, OY - 440, spacing=60,
+               fs=7, wrap=150, width=wlen, font={"fontfamily": "monospace"})
 
     _ceiling_fixing_details(ax, KX, KY - 100 - len(key_items) * 220 - 40, X_HI - KX, Z_LO + 80)
 

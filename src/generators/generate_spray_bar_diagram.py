@@ -2649,6 +2649,8 @@ def draw_sheet11():
     # pan sheet (top surface + 1.5mm thickness)
     band = [(y, za(z)) for y, z in top] + [(y, za(z - T)) for y, z in reversed(top)]
     axa.add_patch(Polygon(band, closed=True, fc=C_SS, ec=C_FRAME, lw=1.0, zorder=6))
+    # folded riser, floor edge down to the well (drawn 4 sheets wide so it reads at this scale)
+    axa.add_patch(Rectangle((GW - 4 * T, 0), 4 * T, za(sz_(xa, blend[0])), fc=C_SS, ec=C_FRAME, lw=1.0, zorder=6))
     # dims
     g_low, e_a = gz(xa), edge(xa)
     axa.plot([-0.06 * D, PROC_TRAY_SUMP_D], [za(g_low), za(g_low)], **WIT)

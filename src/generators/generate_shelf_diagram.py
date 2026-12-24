@@ -48,9 +48,7 @@ def sheet1():
     fig, ax = plt.subplots(figsize=(13, 7))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     X_LO, X_HI = 900, 2520
-    # Y_HI raised so the notes block (anchored at Y_HI-20) lifts clear of the diagram (walkway box
-    # tops at y=500) instead of hanging down over it.
-    Y_LO, Y_HI = -160, 800
+    Y_LO, Y_HI = -330, 630
     ax.set_xlim(X_LO, X_HI); ax.set_ylim(Y_LO, Y_HI)
     ax.set_aspect("equal"); ax.axis("off")
 
@@ -69,8 +67,8 @@ def sheet1():
     cone_top = 600
     cone_xs = [cone_left(y) for y in (0, cone_top)]
     ax.plot(cone_xs, [0, cone_top], color="#CC4444", lw=1.1, ls="--", zorder=3)
-    ax.text(cone_xs[1] + 25, cone_top - 30, "OPTICAL CONE\nLEFT BOUNDARY",
-            fontsize=5.5, color="#CC4444", rotation=64, ha="left", va="top", **FONT)
+    ax.text(cone_xs[1] + 60, cone_top, "OPTICAL CONE LEFT BOUNDARY",
+            fontsize=5.5, color="#CC4444", ha="left", va="top", **FONT)
 
     # battery bank + EP (to the RIGHT of the shelf)
     ax.add_patch(Rectangle((BA_X, 0), BA_W, BA_D, fc=C_BATT, ec=C_OUT, lw=0.8, alpha=0.7, zorder=4))
@@ -90,10 +88,10 @@ def sheet1():
     ax.add_patch(Rectangle((SHELF_X_L, SHELF_YD_NEAR), SHELF_W, SHELF_DEPTH,
                            fc=C_SHELF, ec=C_OUT, lw=1.4, zorder=6))
     ax.text(SHELF_CX, SHELF_DEPTH / 2, f"CHEM SHELF\n{fmt_num(SHELF_W)}×{fmt_mm(SHELF_DEPTH)}\n(deployed)",
-            fontsize=6.5, color="#5a4a18", ha="center", va="center", fontweight="bold", **FONT)
+            fontsize=6.5, color="#5a4a18", ha="center", va="center", fontweight="bold", zorder=7, **FONT)
     # piano hinge along the back edge (on the wall)
     ax.plot([SHELF_X_L, SHELF_X_R], [0, 0], color=C_HINGE, lw=3.2, zorder=7)
-    leader(ax, SHELF_CX, 0, SHELF_CX - 250, -110,
+    leader(ax, SHELF_X_R - SHELF_W / 8, 0, SHELF_X_R + SHELF_W / 3, -70,
            "PIANO HINGE on pinhole wall (back edge)", color=C_HINGE, fs=6, ha="center", font=FONT)
 
     # relocated TAP-01 (left of the shelf)
@@ -113,7 +111,7 @@ def sheet1():
         "3. Deployed only while mixing (full walkway clear when folded up).",
         "4. TAP-01 relocated LEFT of the shelf (battery bank is to the right).",
     ]
-    draw_notes(ax, notes, X_LO + 20, Y_HI - 20, spacing=26, fs=6.5, width=820, font=FONT)
+    draw_notes(ax, notes, X_LO + 20, -180, spacing=26, fs=6.5, width=X_HI - X_LO - 40, font=FONT)
     title_block(ax, "SHEET 1 OF 5", drawing_title="CHEMISTRY PREP SHELF",
                 subtitle="PLAN — FOLD-DOWN, WIDENED WALKWAY (LEFT OF BATTERIES)",
                 scale_note="Axes in mm · PLAN VIEW", height=0.08)
@@ -349,7 +347,7 @@ _TOL_ROWS = [
 def sheet4():
     fig, ax = plt.subplots(figsize=(14, 6.8))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    ax.set_xlim(-135, SHELF_W + 760); ax.set_ylim(-150, SHELF_DEPTH + 330)
+    ax.set_xlim(-135, SHELF_W + 760); ax.set_ylim(-440, SHELF_DEPTH + 40)
     ax.set_aspect("equal"); ax.axis("off")
 
     # board outline (top view; back edge = hinge at Yd0, front edge at Yd=SHELF_DEPTH)
@@ -408,7 +406,7 @@ def sheet4():
     _datum(ax, SHELF_W - 20, 0, "A", 95, 55)
     _datum(ax, 0, SHELF_DEPTH - 55, "B", -62, 0)
 
-    # notes (top — clear of the board + dims)
+    # notes + tolerances side by side below the board and its dims
     draw_notes(ax, [
         f"BOARD FAB — {fmt_mm(SHELF_T)} UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges with G/flex 650 epoxy (panel kit surplus).",
         f"HINGE ROW (back/bottom edge): {fmt_num(TNUT_HINGE_N)}× {fmt_dia(TNUT_HOLE_D)} M6 pronged tee-nut (98965A320) at "
@@ -424,9 +422,9 @@ def sheet4():
         f"Sikaflex-1a bead. Lip screws ≤ {fmt_mm(SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(SHELF_LIP_SCREW_END)} in from each lip end. Front corners: {len(EYE_XS)}× "
         f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts "
         f"(4843T13; {fmt_mm(EYE_THREAD_L)} thread = the {fmt_mm(SHELF_T)} ply).",
-    ], 0, SHELF_DEPTH + 300, spacing=18, fs=6, width=750, wrap=100, font=FONT)
+    ], -100, -160, spacing=18, fs=6, width=880, wrap=100, font=FONT)
 
-    _tol_block(ax, SHELF_W + 220, SHELF_DEPTH + 300, width=430)
+    _tol_block(ax, SHELF_W + 250, -160, width=480)
 
     title_block(ax, "SHEET 4 OF 5", drawing_title="CHEMISTRY PREP SHELF",
                 subtitle=f"BOARD FABRICATION — {fmt_mm(SHELF_T)} UV-PLY (cut + tee-nut drill)",

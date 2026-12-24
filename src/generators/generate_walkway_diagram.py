@@ -136,7 +136,8 @@ def _tray_pan(ax, rim_h, h1, floor_at, wall_t, pan_t, gutter=None):
     """Section through the RAISED processing-tray pan: the support under it (hatched, Z0 → pan underside),
     the pan floor (top = floor_at(h), i.e. tray_floor_z), and the rim wall [rim_h, rim_h + wall_t] standing
     PROC_TRAY_RIM above the floor (the rigid pan's rim rides the sloped floor). `gutter` = (width, floor Z): the
-    near-rim gutter recessed inboard of the rim (a section across the near rim). Returns (floor Z at the rim,
+    near-rim gutter recessed inboard of the rim (a section across the near rim), joined to the floor edge by the
+    folded riser of the same sheet. Returns (floor Z at the rim,
     rim-top Z)."""
     h0 = rim_h + wall_t
     hg = h0 + (gutter[0] if gutter else 0)
@@ -150,6 +151,9 @@ def _tray_pan(ax, rim_h, h1, floor_at, wall_t, pan_t, gutter=None):
     ax.add_patch(Polygon(sup, closed=True, fc="#E6E0D2", ec=C_OUT, lw=0.4, hatch="xx", zorder=3))
     ax.add_patch(Polygon(list(zip(hs, top)) + list(zip(hs[::-1], top[::-1] - pan_t)), closed=True,
                          fc=C_TRAY, ec=C_OUT, lw=0.6, zorder=4))
+    if gutter:
+        ax.add_patch(Rectangle((hg - pan_t, gutter[1] - pan_t), pan_t, floor_at(hg) - gutter[1] + pan_t,
+                               fc=C_TRAY, ec=C_OUT, lw=0.6, zorder=4))
     fz = floor_at(rim_h)
     ax.add_patch(Rectangle((rim_h, top[0] - pan_t), wall_t, fz + PROC_TRAY_RIM - (top[0] - pan_t),
                            fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=4))

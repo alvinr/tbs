@@ -1297,9 +1297,12 @@ def draw_sheet4():
                (tray_z_far_b + TRAY_T * 5), (tray_z_near_b + TRAY_T * 5)],
               fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4)
 
-    # Near rim — from tray floor (Z=20) up by rim height
-    ax4b.add_patch(plt.Rectangle(((tray_yd_near - 3), (TRAY_BASE_Z)),
-                  6 / SC_B, rim_h / SC_B,
+    # Near rim + the folded riser at the floor edge: one sheet with the well bottom, both drawn 6mm wide
+    ax4b.add_patch(plt.Rectangle(((tray_yd_near - 3), (0)),
+                  6 / SC_B, (TRAY_BASE_Z + rim_h) / SC_B,
+                  fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4))
+    ax4b.add_patch(plt.Rectangle(((yg_b - 6), (0)),
+                  6 / SC_B, (tray_z_near_b + TRAY_T * 5) / SC_B,
                   fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4))
 
     # ── Pickup well (simplified at this scale): bottom on Z0, full to the gutter floor at the pickup ──

@@ -39,6 +39,13 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Walkway Sheet 9 notes moved below the drawing**, full width above the title block. The label-placement
   skill now states the default: notes go below the drawing, a band above it is the exception.
 
+- **Notes moved below the drawing** on Chemistry Shelf Sheets 1 and 4, Electrical Sheet 3 and Hinged Panel
+  Sheet 15. Shelf Sheet 1 also shows the shelf's name again and frees two crossed labels.
+- **Tray gutter drawn as the one folded sheet it is.** The floor edge turns down into the gutter and well
+  with no lip or open edge, so water can't run underneath. Walkway Sections G-G, Water Sheet 4 Section A-A,
+  Walkway Sheets 2 and 7 and Spray Bar Sheet 11 Section A-A left the riser out or drew it with no thickness.
+  The routing-sections report no longer calls the pan welded or its slope dual. The 3D model was already right.
+
 ### Research
 
 _Nothing yet._

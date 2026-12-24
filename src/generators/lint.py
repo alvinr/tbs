@@ -1424,8 +1424,9 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
 def gate_transport_swing() -> tuple[bool, list[str]]:
     """The hinged panel + drum bay swing SWING_LOCK_DEG inward for transport, but every model draws them deployed, so
     the clash checker never sees the swept volume. check_swing_sweep sweeps the swinging assembly (built in-process)
-    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name). It reads only the
-    3D builders and tbs_constants, so a commit that stages neither skips the ~9s sweep."""
+    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name), or any part in scope
+    whose shape it can't read. It reads only the
+    3D builders and tbs_constants, so a commit that stages neither skips the ~20s sweep."""
     if not any(f.startswith("src/models/") or f in ("src/generators/tbs_constants.py", "src/generators/dependencies.yml")
                for f in _staged()):
         return True, ["no model or constant staged — swing sweep not needed"]
@@ -1434,6 +1435,7 @@ def gate_transport_swing() -> tuple[bool, list[str]]:
     hits = cs.run(0.0)
     msgs = [f"transport swing passes through {name!r} ({comp}) — move it clear (python3 src/models/check_swing_sweep.py)"
             for comp, name, _ in hits]
+    msgs += [f"swing sweep can't read {name!r} ({comp}) — teach check_swing_sweep._faces its shape" for comp, name in cs.unread_parts()]
     return (not msgs), (msgs or ["the 56-degree transport swing clears every fixed near-wall part"])
 
 

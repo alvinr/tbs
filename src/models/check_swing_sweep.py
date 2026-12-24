@@ -7,11 +7,13 @@ Builds the swinging assembly in-process (generate_lighttrap_model — the "Panel
 its faces into a point cloud, and sweeps every point through 0..SWING_LOCK_DEG about (PIVOT_X, PIVOT_YD). Each FIXED
 part near the pinhole wall (built in-process from the overview) is tested against the sweep; a part is hit when
 any swept point passes inside its box. Parts that are removed, stowed or folded for transport are excluded by name; the left film-rail STUBS + their L brackets
-stay (only the removable sections lift out), so they are tested.
+stay (only the removable sections lift out), so they are tested. A part in scope whose shape can't be read is an error,
+never a silent skip (unread_parts).
 
     python3 src/models/check_swing_sweep.py            # report; exit 1 on a hit
     python3 src/models/check_swing_sweep.py --margin 25  # also flag parts the sweep passes within 25mm of
 """
+import bisect
 import math
 import os
 import re
@@ -48,15 +50,63 @@ LT_START_DEG = 0.5
 LT_SWING_THROUGH = re.compile(r"Cam latch", re.I)   # leaf parts that pass THROUGH the fixed box by design (the released cam + shank leave by its slot)
 
 
+_SEG = 40.0   # skew pipes are cut to this length (mm), so each piece's box stays close to the pipe
+
+
+def _ring(c, n, r, k=24):
+    """k points on the circle of radius r about c, normal n (any direction)."""
+    ln = math.hypot(*n)
+    n = [q / ln for q in n]
+    a = min(range(3), key=lambda j: abs(n[j]))
+    e = [1.0 if j == a else 0.0 for j in range(3)]
+    u = [n[1] * e[2] - n[2] * e[1], n[2] * e[0] - n[0] * e[2], n[0] * e[1] - n[1] * e[0]]
+    lu = math.hypot(*u)
+    u = [q / lu for q in u]
+    w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]]
+    return [tuple(c[i] + r * (math.cos(2 * math.pi * j / k) * u[i] + math.sin(2 * math.pi * j / k) * w[i]) for i in range(3))
+            for j in range(k)]
+
+
+def _round_part(name, line, vec, center):
+    """Faces of the round shapes tbs_draw emits off the principal axes: ruby_pipe (a circle pushed along `vec`),
+    ruby_elbow (a mesh of 16-point rings) and ruby_sphere (a half disc revolved about `_c`)."""
+    m = re.search(r"add_circle\(\[([^\]]*)\],\s*vec,\s*([\d.]+)\.mm", line)
+    if m and vec:
+        c, r = [float(v) for v in re.findall(_NUM, m.group(1))], float(m.group(2))
+        k = 1 if sum(abs(q) > 1e-6 for q in vec) == 1 else max(1, math.ceil(math.hypot(*vec) / _SEG))
+        d = tuple(q / k for q in vec)
+        return [(name, _ring([c[i] + d[i] * j for i in range(3)], vec, r), d) for j in range(k)]
+    if re.match(r"\s*ix = \[\[", line):
+        Q = [tuple(map(float, q)) for q in re.findall(r"\[\s*" + _NUM + r"\s*,\s*" + _NUM + r"\s*,\s*" + _NUM + r"\s*\]", line)]
+        return [(name, Q[j:j + 32], (0.0, 0.0, 0.0)) for j in range(0, len(Q) - 16, 16)]
+    m = re.search(r"add_arc\(_c,.*?([\d.]+)\.mm, 0, Math::PI", line)
+    if m and center:
+        r, k = float(m.group(1)), 6
+        zs = [-r + 2 * r * j / k for j in range(k + 1)]
+        return [(name, _ring((center[0], center[1], center[2] + a), (0, 0, 1), math.sqrt(r * r - min(abs(a), abs(b)) ** 2 if a * b > 0 else r * r)),
+                 (0.0, 0.0, b - a)) for a, b in zip(zs, zs[1:])]
+    return []
+
+
 def _faces(ruby):
-    """(name, [corner points], extrude_vec) for every ruby_box/prism face + circles as polygons."""
-    out, name = [], None
+    """(name, [corner points], extrude_vec) for every ruby_box/prism face + circles, pipes, elbows and spheres as polygons."""
+    out, name, vec, center = [], None, None, None
     lines = ruby.split("\n")
     for i, line in enumerate(lines):
         m = re.search(r'grp\.name = "([^"]*)"', line)
         if m:
-            name = m.group(1); continue
+            name, vec, center = m.group(1), None, None; continue
         if name is None:
+            continue
+        m = re.search(r"\b(vec = Geom::Vector3d|_c = Geom::Point3d)\.new\((.*)\)", line)
+        if m:
+            q = tuple(float(v) for v in re.findall(_NUM, m.group(2)))
+            if m.group(1).startswith("vec"): vec = q
+            else: center = q
+            continue
+        rnd = _round_part(name, line, vec, center)
+        if rnd:
+            out += rnd
             continue
         m = re.search(r"add_face\((\[.*\])\)", line)
         if m:
@@ -113,13 +163,43 @@ def _bbox(P, v):
     return [min(q[i] for q in Q) for i in range(3)] + [max(q[i] for q in Q) for i in range(3)]
 
 
+def _moves(name):
+    return not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name)
+
+
+def _unread(ruby, in_scope):
+    """Named parts (groups) of `ruby` that pass in_scope(component, name) but give _faces nothing to test."""
+    read, comp, var, out = {n for n, _, _ in _faces(ruby)}, None, None, set()
+    for line in ruby.split("\n"):
+        m = re.match(r"\s*# ═══ (.*) ═══", line)
+        if m: comp = m.group(1)
+        m = re.match(r"\s*(\w+) = \w+(?:\.entities)?\.add_group\b", line)
+        if m: var = m.group(1)
+        m = re.match(r'\s*(\w+)\.name = "([^"]*)"', line)
+        if m and m.group(1) == var and m.group(2) not in read and in_scope(comp, m.group(2)):
+            out.add((comp, m.group(2)))
+    return out
+
+
+def unread_parts():
+    """Every part the sweep should cover whose geometry it can't read: must be empty, or the check is blind there."""
+    import generate_lighttrap_model as lt
+    import generate_sketchup_model as ov
+    ruby = lt.generate_ruby()
+    blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
+    return sorted(_unread(blk, lambda c, n: _moves(n))
+                  | _unread(ruby, lambda c, n: c in LT_FIXED_COMPONENTS and not LT_DESIGNED_CONTACT.search(n))
+                  | _unread(ov.generate_ruby(), lambda c, n: c in OBSTACLE_COMPONENTS
+                            and (not TRANSPORT_AWAY.search(n) or TRANSPORT_STAYS.search(n))))
+
+
 def swing_points(skip=None):
     import generate_lighttrap_model as lt
     ruby = lt.generate_ruby()
     blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
     pts = []
     for name, P, v in _faces(blk):
-        if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name) and not (skip and skip.search(name)):
+        if _moves(name) and not (skip and skip.search(name)):
             pts += _sample(P, v)
     return pts
 
@@ -145,8 +225,7 @@ def obstacles():
         x0, x1, y0, y1, z0, z1 = _REGION
         if b[3] < x0 or b[0] > x1 or b[4] < y0 or b[1] > y1 or b[5] < z0 or b[2] > z1:
             continue
-        key = (comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))
-        boxes[key] = b
+        boxes[(comp_of[name], name, *map(round, b))] = b
     for name, b in stowed().items():                         # transport cargo no model draws in its stowed spot
         boxes[("Transport stowage", name, round(b[0]), round(b[1]), round(b[2]))] = b
     return boxes
@@ -167,7 +246,7 @@ def lt_obstacles():
         if comp_of.get(name) not in LT_FIXED_COMPONENTS or LT_DESIGNED_CONTACT.search(name):
             continue
         b = _bbox(P, v)
-        boxes[(comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))] = b
+        boxes[(comp_of[name], name, *map(round, b))] = b
     return boxes
 
 
@@ -192,7 +271,7 @@ def swing_boxes():
     import generate_lighttrap_model as lt
     ruby = lt.generate_ruby()
     blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
-    return [(name, _bbox(P, v)) for name, P, v in _faces(blk) if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name)]
+    return [(name, _bbox(P, v)) for name, P, v in _faces(blk) if _moves(name)]
 
 
 def _arc_hits_rect(px, py, r, a_lo, a_hi, x0, y0, x1, y1):
@@ -240,7 +319,7 @@ def run(margin=0.0):
     import tbs_constants as t
     px, py, ang = t.PIVOT_X, t.PIVOT_YD, math.radians(t.SWING_LOCK_DEG)
     boxes = swing_boxes()
-    pol = lambda pts: [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
+    pol = lambda pts: sorted({(z, math.hypot(x - px, y - py), math.atan2(y - py, x - px)) for x, y, z in pts})   # by height
     polar_all, polar_lt = pol(swing_points()), pol(swing_points(LT_SWING_THROUGH))
     hits = []
     boxes_lt = [(n, q) for n, q in boxes if not LT_SWING_THROUGH.search(n)]
@@ -252,8 +331,9 @@ def run(margin=0.0):
         rmax = max(math.hypot(cx - px, cy - py) for cx, cy in cs)
         dx = max(x0 - px, 0, px - x1); dy = max(y0 - py, 0, py - y1)
         rmin = math.hypot(dx, dy)
-        for r, a0, z in polar:
-            if not (z0 <= z <= z1 and rmin <= r <= rmax):
+        for i in range(bisect.bisect_left(polar, (z0,)), bisect.bisect_right(polar, (z1, math.inf))):
+            _, r, a0 = polar[i]
+            if not rmin <= r <= rmax:
                 continue
             if _arc_hits_rect(px, py, r, a0 + a_s, a0 + ang, x0, y0, x1, y1):
                 hits.append((comp, name, b)); break
@@ -270,4 +350,8 @@ if __name__ == "__main__":
         print(f"  SWING HIT  {name:52.52s} [{comp}]  X{b[0]:.0f}-{b[3]:.0f} Yd{b[1]:.0f}-{b[4]:.0f} Z{b[2]:.0f}-{b[5]:.0f}")
     print(f"transport-swing hits (fixed parts the {int(__import__('tbs_constants').SWING_LOCK_DEG)}° panel swing passes through"
           f"{f', +{margin:g}mm margin' if margin else ''})={len(hits)}")
-    sys.exit(1 if hits else 0)
+    blind = unread_parts()
+    for comp, name in blind:
+        print(f"  UNREAD     {name:52.52s} [{comp}]")
+    print(f"parts in scope the sweep can't read={len(blind)}")
+    sys.exit(1 if hits or blind else 0)

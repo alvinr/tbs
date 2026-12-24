@@ -15,6 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
+- [ ] Light-trap Sheet 1 (`draw_sheet1`): the section on the drum axis runs through both 80° housing openings and the drum opening, yet it draws three full-height walls there. Only the sill + header bands (Z140-258, Z2033-2234) and the drum's interior wall are cut. Drawing only. Decision: A) true section, or B) keep the walls dashed. Also decide whether to add the cage rails, rim angles + end-retainer plate. From the research session.
 - [ ] Water Sheet 1 (P&ID) label drift in `generate_water_system.py`: it says 1in Blue / Brown lines, 1in flex jumpers and 1 GAL accumulators; the reports say 1/2in Sch-40 throughout, 1/2in jumpers and 0.75L (SFAT-075). Sweep Sheets 1-4 (also the "1in SUCTION" label, ~line 1456) and read the sizes from constants.
 
 **Owner sourcing — open**

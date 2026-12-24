@@ -54,6 +54,8 @@ bullets only under its own sub-heading, so merges don't collide here.
   before filling, and the clean-out steps now work the valve.
 - **IBC frame Sheet 4, Detail A** redrawn as a true section on the wall-bolt line: the cleat's front plate is cut
   and the bar sits behind it, matching the 3D.
+- **Transport-swing check covers pipes and cables.** It skipped angled pipes, elbows and rounded parts without saying so.
+  It now tests them, and fails on any part it can't read. No clashes found.
 - **Tray gutter in 3D.** The light-trap model's cropped tray was a flat pan with no gutter; it now has the same
   floor, step and gutter as the full tray. The tray water follows the floor down into the gutter and pickup well
   in every model, where it had been a flat-bottomed block floating above them.

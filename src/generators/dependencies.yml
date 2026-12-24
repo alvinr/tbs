@@ -54,10 +54,10 @@ generators:
 #                  replaced the committed .rb. `lint.py --verify-all` recomputes + compares; a mismatch
 #                  means the .skp is stale vs source (regenerate + re-send). `manifest.py --update` refreshes.
 models:
-  overview: {script: src/models/generate_sketchup_model.py, outputs: [models/overview.skp, src/models/overview.rb], uid: e624e210bf3d4de08b1a7b7261a66c45, embed_files: [docs/project-summary.md], source_hash: "sha256:64faaabe4718e1510b3e71e9a767a1fd3cff98cfaa3a606c5f5bdbd3deb4d5f5"}
+  overview: {script: src/models/generate_sketchup_model.py, outputs: [models/overview.skp, src/models/overview.rb], uid: e624e210bf3d4de08b1a7b7261a66c45, embed_files: [docs/project-summary.md], source_hash: "sha256:40d483fb0e69df2adfd9ce9b04e525d96849be107f3d2134c061256f76aa46ed"}
   spraybar: {script: src/models/generate_spraybar_model.py, outputs: [models/spraybar.skp, src/models/spraybar.rb], uid: 18fb381fbf48459cac25dcaa23958387, embed_files: [docs/processing-tray-and-spray-bar.md], source_hash: "sha256:6bbc32c618883b1a6486673102686fc1927bce6b5da5533dda161b7c6395f4a7"}
-  ibc-stack: {script: src/models/generate_ibc_model.py, outputs: [models/ibc-stack.skp, src/models/ibc-stack.rb], uid: 8d091c60e93848f38e26c9c89a08cbc8, embed_files: [docs/ibc-stacking-report.md], source_hash: "sha256:149c86014b04468bba258ebd440dff06b2c3febb50dd42c70bc862dbad92acaa"}
-  construction: {script: src/models/generate_construction_model.py, outputs: [models/construction.skp, src/models/construction.rb], uid: dcc54fb3d02e46c3ab070dd49adc5d1e, embed_files: [docs/construction-report.md], source_hash: "sha256:cf593bc9db88a94021d5a7a9fffe1af0df343bf77ac29e895dfe590e3e6321f7"}
+  ibc-stack: {script: src/models/generate_ibc_model.py, outputs: [models/ibc-stack.skp, src/models/ibc-stack.rb], uid: 8d091c60e93848f38e26c9c89a08cbc8, embed_files: [docs/ibc-stacking-report.md], source_hash: "sha256:6b1738054c21250259e06b24e0a66028c9dc34c5ac6a885bd2f6a58485babe92"}
+  construction: {script: src/models/generate_construction_model.py, outputs: [models/construction.skp, src/models/construction.rb], uid: dcc54fb3d02e46c3ab070dd49adc5d1e, embed_files: [docs/construction-report.md], source_hash: "sha256:3be440028839314953bde75dcfef33e22c0a7f3e75c50297521a07edf7af8765"}
   walkway: {script: src/models/generate_walkway_model.py, outputs: [models/walkway.skp, src/models/walkway.rb], uid: 96b3d0e5fc8b4fc18c528f64bda028bc, embed_files: [docs/walkway-report.md], source_hash: "sha256:120fdc106454d14bd1a427116d1b98c0e321110f5726666fb49b61026e0d6875"}
   film-plane-mechanism: {script: src/models/generate_film_plane_mechanism_model.py, outputs: [models/film-plane-mechanism.skp, src/models/film-plane-mechanism.rb], uid: 572b4aaa2d394de1b8852160d7cdcfc3, embed_files: [docs/film-plane-mechanism-report.md], source_hash: "sha256:79249e681a1212ff8b1fa9658596dcadfdacb5308e29d0a90cd1216c43f43df0"}
   lighttrap: {script: src/models/generate_lighttrap_model.py, outputs: [models/lighttrap.skp, src/models/lighttrap.rb], uid: a4f73191b8bb4d17a6e764585ca695be, embed_files: [docs/hinged-panel-report.md], source_hash: "sha256:528ba9123437a1b78c76c6c6c871e048e4a4bef3517221b16336a698c411ea20"}
@@ -66,7 +66,7 @@ models:
   # water = the combined wet-end + IBC plumbing corridor (both plumbing panels). generate_pinhole_water_panel.py
   # imports generate_corridor_water_panel.py; --save writes water.rb (byte-verifiable) + saves water.skp via --send.
   # corridor-panel.skp is a scratch standalone corridor view (gitignored) — water.skp is the embedded deliverable.
-  water: {script: src/models/generate_pinhole_water_panel.py, outputs: [models/water.skp, src/models/water.rb], uid: 1dae932430924e9b993e153a16f485fc, embed_files: [docs/plumbing-report.md], source_hash: "sha256:6028f94ddfb970a71698a9ce972a9e60b35ec583ce4ba091661d1a0b6ef92a8a"}
+  water: {script: src/models/generate_pinhole_water_panel.py, outputs: [models/water.skp, src/models/water.rb], uid: 1dae932430924e9b993e153a16f485fc, embed_files: [docs/plumbing-report.md], source_hash: "sha256:a698083364590733912a9cd03d74a672ea6d9d72f9e273dfcf79b934e361cfd9"}
   # pinhole-disc-holder = the pinhole-end quick-change front-board disc holder.
   pinhole-disc-holder: {script: src/models/generate_pinhole_disc_holder_model.py, outputs: [models/pinhole-disc-holder.skp, src/models/pinhole-disc-holder.rb], uid: "4ce663d3fe3e4a2e99c0643dad5bfffe", embed_files: [docs/pinhole-disc-holder-report.md], source_hash: "sha256:5e8be8d1926a20f93b125b45f3f6dfcf50e505a3e0ac65ff11cc462459ce23d7"}
 

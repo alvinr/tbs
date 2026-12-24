@@ -796,6 +796,9 @@ _SANCTIONED_BOLT = [
     ("Ceiling trunk screw #12", None, "FLOATING",
      "#12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context "
      "geometry, outside the structural solid set; the tip ends in its hollow"),
+    ("Skid block back screw #8", None, "FLOATING",
+     "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
+     "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),
     ("Riser trunk screw #14", None, "FLOATING",
      "#14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set"),
     ("Pivot roof bracket rail bolt", None, "PROJECT",

@@ -355,8 +355,14 @@ def ruby_flat_head(name, x, y, z, r, length, axis="z", head_end=1, color=None, m
         hd = (face - B["head_h"] + 0.2) if head_end > 0 else face - 0.2     # flush in its countersink, 0.2 proud so it shows
         out.append(ruby_cylinder(f"{name} head", *tuple(hd if k == i else (x, y, z)[k] for k in range(3)),
                                  B["head_d"] / 2, B["head_h"], color=color, axis=axis, mute=mute))
-        rh = B["key"] / math.sqrt(3)
         cu, cv = [(x, y, z)[k] for k in range(3) if k != i]
+        if B.get("drive") == "phillips":      # cross recess: arms 0.6 × head Ø long, 0.15 × head Ø wide
+            a, w = 0.3 * B["head_d"], 0.075 * B["head_d"]
+            recess = [(cu + du, cv + dv) for du, dv in ((w, w), (a, w), (a, -w), (w, -w), (w, -a), (-w, -a),
+                                                        (-w, -w), (-a, -w), (-a, w), (-w, w), (-w, a), (w, a))]
+            out.append(ruby_prism(f"{name} recess", recess, face + 0.2 if head_end > 0 else face - 0.25, 0.05, color="#1E1E22", axis=axis, mute=mute))
+            return "\n".join(out)
+        rh = B["key"] / math.sqrt(3)
         hexa = [(cu + rh * math.cos(math.radians(30 + 60 * n)), cv + rh * math.sin(math.radians(30 + 60 * n))) for n in range(6)]
         out.append(ruby_prism(f"{name} socket", hexa, face + 0.2 if head_end > 0 else face - 0.25, 0.05, color="#1E1E22", axis=axis, mute=mute))
         return "\n".join(out)

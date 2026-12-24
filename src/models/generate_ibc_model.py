@@ -326,15 +326,15 @@ def generate_ruby():
         draw.component("Corridor Frame (deep box)", "IBC Frame", cp.frame()),
         draw.component("IBC Tote Restraint", "IBC Frame", cp.tote_restraint()),
         draw.component("Corridor Rear Panel", "Plumbing & Panel", cp.rear_panel()),
-        draw.component("Corridor Equipment", "Plumbing & Panel", cp.equipment(sump_on_skid=True)),
+        draw.component("Corridor Equipment", "Plumbing & Panel", cp.equipment()),
         draw.component("Wall backing (ply)", "Plumbing & Panel", pw.backing()),
-        draw.component("Pinhole-Wall Kit", "Plumbing & Panel", pw.kit(p02_on_corridor=True)),
+        draw.component("Pinhole-Wall Kit", "Plumbing & Panel", pw.kit()),
         draw.component("Skid row (P-04 · SV-02 · DV-02)", "Plumbing & Panel", pw.skid_row()),
         draw.component("Skid plumbing", "Plumbing & Panel", pw.skid_plumbing()),
         # NB: "Pinhole-Wall Equipment" (ov.electrical() — EP + external power panel + batteries)
         #     removed from this model — electrical is not of interest in the IBC/plumbing view.
-        draw.component("Corridor Plumbing", "Plumbing & Panel", cp.plumbing(sump_on_skid=True)),
-        draw.component("Corridor Drains + X-ports", "Plumbing & Panel", cp.drains_ports(sump_on_skid=True)),
+        draw.component("Corridor Plumbing", "Plumbing & Panel", cp.plumbing()),
+        draw.component("Corridor Drains + X-ports", "Plumbing & Panel", cp.drains_ports()),
         draw.component("TAP-01 + Spray Supply", "Plumbing & Panel", pw.tap01_supply()),
         # The 4 welded under-grate ribbon cross-beams carry the DV-02 waste run under the right deck — kept so the
         # span check sees them here too.

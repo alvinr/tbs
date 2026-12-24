@@ -1207,7 +1207,7 @@ def gate_pipe_fluid_colors() -> tuple[bool, list[str]]:
     (caught: filtered line in the filter-housing blue, waste in mid-grey, X3/X4 in check-valve
     purple, 2026-11-18). Dynamic color variables are not resolved."""
     import ast
-    calls = {"ruby_pipe_run", "ruby_pipe", "pipe", "gpipe", "_side_entry", "_bottom_pickup",
+    calls = {"ruby_pipe_run", "ruby_pipe", "pipe",
              "ruby_mixed_pipe_run", "ruby_coil_cord", "ruby_flex_run"}
     ok = {"C_BLUE", "C_PIPE_FRESH", "C_IBC_BROWN", "C_PIPE_RECYCLE", "C_PIPE_WASTE",
           "C_PIPE_FITTING", "C_FLEX", "C_VALVE"}

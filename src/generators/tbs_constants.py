@@ -3892,6 +3892,7 @@ FASTENERS = {
     # flat-head (90° countersunk) hex-drive
     "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
     "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
+    "90031A205": dict(kind="flat", d=4.17, L=50.8, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 2in Phillips FH wood screw, zinc (drawing: 0.164 / 2 / 0.332 / 0.1in)
     "92125A216": dict(kind="flat", d=5, L=25, head_d=10, head_h=2.8, key=3),           # M5 × 25, 18-8
     "92125A280": dict(kind="flat", d=8, L=12, head_d=16, head_h=4.4, key=5),           # M8 × 12, 18-8
     "92125A284": dict(kind="flat", d=8, L=20, head_d=16, head_h=4.4, key=5),           # M8 × 20, 18-8

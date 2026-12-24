@@ -214,7 +214,7 @@ def _draw_lanes(ax, runs):
 
 # ── Faithful corridor routing: the REAL 3D pipe paths, projected into the E-E X–Z plane ──────────
 # Captured LIVE from the water.skp builders (generate_corridor_water_panel + generate_pinhole_water_panel,
-# the sump_on_skid=True config the water model is built with) so the section can never drift from the 3D.
+# as the water model builds them) so the section can never drift from the 3D.
 # Each 3D waypoint (X,Yd,Z) projects to (X,Z); pure-Yd moves collapse (they're "into the page").
 _LAYER = {"#777777": 0, "#8A8A90": 0, C_PIPE_WASTE: 0,                # waste → back
           "#6B4A2E": 1, "#8A6A3E": 1, "#3A6EA5": 1,                     # brown (incl. the filtered line) → middle
@@ -244,10 +244,10 @@ def _capture_corridor_pipes():
     cp.draw.ruby_pipe_run = lambda nm, way, *a, **k: (
         cap.append((nm, [tuple(c for c in p) for p in way], k.get("color"))) or f"#CAP{len(cap) - 1}#")
     try:
-        for fn in (lambda: cp.plumbing(sump_on_skid=True),
-                   lambda: cp.drains_ports(sump_on_skid=True),
-                   lambda: cp.equipment(sump_on_skid=True),
-                   pw.tap01_supply, lambda: pw.kit(p02_on_corridor=True),
+        for fn in (lambda: cp.plumbing(),
+                   lambda: cp.drains_ports(),
+                   lambda: cp.equipment(),
+                   pw.tap01_supply, lambda: pw.kit(),
                    pw.skid_row, pw.skid_plumbing, pw.other_equipment):
             try:
                 out = fn()

@@ -155,6 +155,9 @@ catalog number, a position, a direction and what it passes through; the holes ar
   end, rivet tail or rivet nut at the fastener's own position, from its catalog sizes. A bearing's races, ball and seals work the same way.
 - **The kernel is confined.** The definition, checks and sheets call `kernel.py`, and only that file imports build123d. The older converter scripts in
   the folder still import it; they go when the SketchUp generators do, and `hanger.py` goes with them.
+- **Three rules sit in the drawing layer, for every sheet.** Notes run across the page bottom, above the title block (a sheet cannot place
+  them; one taller than ANSI C is reported). Sections show their fasteners in place and face views show the bare holes. Strip brushes
+  are drawn as a solid backing with separate bristles.
 - **Still written by hand:** which views to draw, label positions, notes. Rivet tails are schematic, as the datasheets give no set size.
 - **Sheet content was compared with today's 13 sheets, text by text.** What differs is the scale (views are now to scale, so "schematic" and
   "exaggerated" are gone), rivet part numbers that were "pending", added units, and the Sheet 10, Sheet 9 and circlip corrections listed under *Open*.

@@ -179,7 +179,9 @@ def rotor():
 
     # running-gap brushes in their bonded holders
     zb0, zb1 = ZB + t.LT_END_SEAL_W + 5, H - t.LT_END_SEAL_W - 5
+    global BRUSH_R
     v, f, c, h, b = t.LT_WIPER_HOLDER_W, t.LT_WIPER_HOLDER_FL / 2, t.LT_WIPER_HOLDER_CH / 2, t.LT_WIPER_HOLDER_H, t.LT_WIPER_BACKING / 2
+    BRUSH_R = OR + 2 * v + 2 * b                                # where the brush backing ends and the bristles start
     prof = [(0, -f), (v, -f), (v, -c), (h, -c), (h, -c + v + 1.5), (h - v, -c + v + 1.5), (h - v, -c + v), (2 * v, -c + v), (2 * v, c - v), (h - v, c - v),
             (h - v, c - v - 1.5), (h, c - v - 1.5), (h, c), (v, c), (v, f), (0, f)]
     for k, az in enumerate(wiper_degs()):

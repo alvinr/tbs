@@ -89,10 +89,11 @@ def sheet7(parts, js):
         s.text(x + 88, 222, desc, fs=6.8, color=C_DIM)
     s.text(12, 165, "C.  RUNNING-GAP + AXIAL-END SEALS", fs=10, bold=True)
     for i, (c, q, lw) in enumerate(((HOUS, "FIXED HOUSING (outer)", 5), (DRUMC, "ROTATING DRUM (inner)", 4), ("#4A4A4A", f"WIPER STRIP ×{t.LT_WIPER_N} (on drum)", 3), (AMBER, "LIGHT PATH (ray)", 1.8))):
-        s.ax.plot([14 + 86 * i, 24 + 86 * i], [150, 150], color=c, lw=lw)
-        s.text(27 + 86 * i, 150, q, fs=7, va="center")
-    s.ax.text(376, 84, "SEAL CROSS-SECTIONS\n\nrunning-gap brush\n(radial) → SHEET 4\nHOLDER PROFILE\n\ntop-end foam seal\n→ SHEET 12", ha="center", va="center", fontsize=7.4, color=TITLE, fontweight="bold", **FONT,
+        s.ax.plot([20, 34], [142 - 14 * i] * 2, color=c, lw=lw)
+        s.text(39, 142 - 14 * i, q, fs=7, va="center")
+    s.ax.text(236, 106, "SEAL CROSS-SECTIONS\n\nrunning-gap brush\n(radial) → SHEET 4\nHOLDER PROFILE\n\ntop-end foam seal\n→ SHEET 12", ha="center", va="center", fontsize=7.4, color=TITLE, fontweight="bold", **FONT,
               bbox=dict(boxstyle="round,pad=0.7", fc="#EEF3F8", ec=C_OUT, lw=1.2), zorder=9)
+    s.move(-110, 22)
     e = s.view(408, 44, 84, 84, 1 / 12, -504, -504, hatch=False)
     zc = H - TT / 2
     e.level(zc, only=("cap",), fasteners=False, page=90, color="#F3EEE4", lw=0.4)
@@ -106,7 +107,7 @@ def sheet7(parts, js):
     e.lead(40, 385, 496, 124, "both openings sealed\nfrom the end space", color=GREEN, fs=6.2)
     e.lead(387, 0, 496, 96, f"FOAM RING: {180 - O}° arcs\non the housing + {O}°\nacross each opening\n(sill / header band)", fs=6.2)
     e.lead(120, -368, 496, 62, "only link: drum bore ↔\nend space, past the cap\nedge at the drum opening", color=AMBER, fs=6.2)
-    s.notes(N.sheet7(), 12, 142, 332, fs=6.2)
+    s.notes(N.sheet7())
     return s
 
 
@@ -206,14 +207,14 @@ def sheet8(parts, js):
             d.lead(R - bl / 2, B0 + 14, 492, 206, f"RECEIVER BLOCK ×2 — {fmt_stock(bl)} (Yd) × {fmt_stock(t.LT_TLOCK_BLK_W)} (X)\n× {fmt_mm(t.LT_TLOCK_BLK_H)}, 1 × 1-1/2in 1018 bar; {fmt_mm(t.LT_TLOCK_WELD)} fillet all\nround on the bottom-beam top, Yd {yd[0]} + {yd[1]}\n(R{fmt_mm(R)} each side of the hub)", ha="right")
         s.text(x + 75, 121, f"LOCKED (every swing) — knob twisted out of the\nnotch, pin {fmt_mm(t.LT_TLOCK_ENGAGE)} into the block" if on else f"RUN — knob up in its rest notch, pin\n{fmt_mm(t.LT_TLOCK_RUN_CLR)} over the block; drum turns",
                fs=6.8, color=RED if on else "#2E6B3A", ha="center", bold=True)
-    s.notes(N.sheet8b(), 412, 110, 440, fs=6.2)
-    s.notes(N.sheet8(), 12, 110, 390, fs=6.2)
+    s.notes(N.sheet8(), N.sheet8b())
     return s
 
 
 def sheet9(parts, js):
     s = Sheet(9, "HOUSING → FRAME ATTACHMENT (OUTER-SKIN FIXING)", "SECTION A–A 5:2 · DETAIL B 5:2 · HOUSING PLAN 1:6 · ALL DIMS IN mm", parts, js)
     ring, mul = s.joint("Housing panel → rivet ring"), s.joint("Mullion → housing panel")
+    s.move(dy=-50)
     v = s.view(75, 250, 165, 142, 2.5, 344, B1 - 41)
     s.title(165, 405, "SECTION A–A  (housing skin → rolled RIVET RING · on the axle-beam radius · 5:2)")
     v.cut(90, only=("beam-top", "skin", "ring-top", "weld-ring-top"))
@@ -232,6 +233,7 @@ def sheet9(parts, js):
     s.scale_bar(12, 256, 20, 2.5, "20 mm  (SECTION 5:2)")
     zm = max(j.at[2] for j in js if j.name == mul.name)
     Rc, g, w = HR - t.LT_HOUSING_T / 2, t.LT_HBAR_LEG, t.LT_HBAR_T
+    s.move()
     d = s.view(318, 322, 190, 60, 2.5, -48, Rc - 12)
     s.title(413, 410, "DETAIL B — OPENING-EDGE H-MULLION  (plan · 5:2)")
     d.level(zm, only=("skin", "header", "mullion"), page=90 - D.OPEN / 2)
@@ -256,7 +258,7 @@ def sheet9(parts, js):
     p.lead(rr * math.cos(e), rr * math.sin(e), 366, 258, f"RIVET RING — {t.LT_HOUSING_RING_N} segments × {t.LT_HOUSING_RING_ARC:.1f}°\n(ends {fmt_mm(t.LT_HOUSING_RING_END_CLR)} clear of the H-mullion flange)", ha="right")
     p.lead(t.LT_AXLE_BEAM_W / 2, 410, 484, 258, "AXLE BEAM\n(ring welded under it)")
     s.text(447, 104, f"RIVET PATTERN — {t.LT_HOUSING_RIVET_N}× {fmt_in(t.LT_RIVET_D)} per edge @ ~{fmt_mm(t.LT_HOUSING_RIVET_PITCH)}\n(top + bottom · {2 * t.LT_HOUSING_RIVET_N} rivets total)", ha="center", fs=6.8)
-    s.notes(N.sheet9(), 12, 222, 335, fs=6)
+    s.notes(N.sheet9())
     return s
 
 
@@ -295,7 +297,7 @@ def sheet10(parts, js):
     v.lead((D.OR + HB) / 2, H - 55, 404, 274, f"RUNNING GAP {fmt_mm(t.LT_RUN_GAP)} — {t.LT_WIPER_N}× 74405T126 strip brushes in\n8813T426 holders FLANGE-RIVETED to the ROTATING\ndrum OD, bristles wiping the fixed bore\n(Sheets 4/7)")
     v.lead(HR, H - 150, 404, 214, f"FIXED HOUSING {fmt_dia(t.DRUM_D)} (outer skin)\nrotating drum Ø{2 * D.OR} inside")
     s.scale_bar(30, 206, 100, 1 / 2, "100 mm  (scale bar)")
-    s.notes(N.sheet10(), 30, 166, 500, fs=7)
+    s.notes(N.sheet10())
     return s
 
 
@@ -326,7 +328,7 @@ def sheet11(parts, js):
     d = s.view(462, 210, 78, 84, 1.5, c - S / 2 - 22, zt - 28, title="VIEW C — TAB + RIVET-NUTS  (3:2)")
     d.cut(0, only=("stile", "handle"))
     s.text(501, 206, f"RIVET-NUT 95105A183 set in the {fmt_mm(w)} wall,\n{fmt_dia(t.HP_RIVNUT_DRILL_D)} drill; tab seats on its flange", ha="center", fs=6.2)
-    s.notes(N.sheet11(), 30, 156, 500, fs=6.8)
+    s.notes(N.sheet11())
     return s
 
 
@@ -335,7 +337,7 @@ def sheet12(parts, js):
     az = D.wiper_degs()[2]
     v = s.view(175, 150, 170, 230, 2, 330, H - 90)
     s.title(262, 402, "TOP-END LIGHT PATH  (axial section beside a brush · 2:1)\ngap CLOSED at the top by a foam seal on the housing bore · bottom identical")
-    v.cut(az - 5, only=("shell", "cap-top", "rim-top", "skin", "foam-top"), fasteners=False)
+    v.cut(az - 5, only=("shell", "cap-top", "rim-top", "skin", "foam-top"))
     v.ghost("holder-2", az, color=C_DIM)
     v.ghost("brush-2", az, color=C_OUT)
     f0 = H - t.LT_END_SEAL_W
@@ -353,7 +355,7 @@ def sheet12(parts, js):
     v.lead(HB - 3, H - 50, 378, 240, f"BRUSH + {fmt_mm(t.LT_RUN_GAP)} gap\n(circumferential seal) — dashed: it stands\n5° behind this cut", color=C_DIM)
     s.text(285, 132, "daylight ↑ the gap → BLOCKED at the end seal", ha="center", fs=7)
     s.scale_bar(180, 137, 20, 2, "20 mm  (2:1)")
-    s.notes(N.sheet12(), 60, 112, 440, fs=7)
+    s.notes(N.sheet12())
     return s
 
 
@@ -391,7 +393,7 @@ def sheet13(parts, js):
     s.text(20, 418, "LIGHT-TRAP CUT LIST — STOCK MEMBERS (one light trap)", fs=11, bold=True)
     y = s.table(20, 398, (0, 130, 268, 286, 326), ("PART", "STOCK", "QTY", "CUT", "NOTE"), rows, pitch=9.6, fs=7.4)
     s.text(20, y - 9, "Quantities and straight cut lengths are measured on the solids; the L-clips are not modeled yet.", fs=6.6, color=C_DIM)
-    s.notes(N.sheet13(), 20, y - 22, 516, fs=7)
+    s.notes(N.sheet13())
     return s
 
 

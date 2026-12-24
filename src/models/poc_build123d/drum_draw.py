@@ -2,7 +2,7 @@
 # © 2026 Alvin Richards
 """drum_draw.py — the drawing layer under drum_sheets.py: a sheet of true-scale views cut from the solids.
 
-A sheet is ANSI C and is laid out in paper mm. A view has its own axes in real part mm at a stated scale, so a view at 2:1 is
+A sheet is ANSI C and is laid out in paper mm; its notes always run across the bottom, above the title block. A view has its own axes in real part mm at a stated scale, so a view at 2:1 is
 2:1 on the printed sheet. Labels are placed in paper mm. A fastener's internals (thread, countersink, tapped hole, rivet nut,
 rivet tail) are not in the solids: symbol() draws them from the joint's catalog entry at the joint's own position.
 """
@@ -27,6 +27,7 @@ from tbs_title_block import title_block                                     # no
 FONT = {"fontfamily": "monospace"}
 TITLE, WELD, GLUE = "#0F2D5E", "#CC4422", "#8A5A2B"
 SCREW, RIVNUT = "#8A8F98", "#A8763A"
+BACKING, BRISTLE = "#8A8F98", "#1A1A1A"
 HATCH = {"steel": "////", "6061": "\\\\\\\\", "6063": "\\\\\\\\"}
 W, H = 558.8, 431.8                                      # ANSI C, landscape (mm)
 MM = 1 / 25.4
@@ -46,6 +47,7 @@ class Sheet:
     def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
         self.n, self.parts, self.js, (self.w, self.h) = n, parts, js, size
         self.by = {p.key: p for p in parts}
+        self.d, self.said = (0, 0), []
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
         self.ax.set_xlim(0, self.w)
@@ -57,6 +59,10 @@ class Sheet:
         title_block(b, f"SHEET {n} OF {SHEETS}", drawing_title="REVOLVING LIGHT-TRAP", subtitle=subtitle, scale_note=scale_note,
                     doc_id="TBS-001 · Revolving Light-Trap", height=0.98, scale=0.85)
 
+    def move(self, dx=0, dy=0):
+        """Shift everything placed from here on by (dx, dy) paper mm: a view goes with its labels and dimensions."""
+        self.d = (dx, dy)
+
     def joint(self, name):
         return next(j for j in self.js if j.name == name)
 
@@ -65,20 +71,57 @@ class Sheet:
         return View(self, x, y, w, h, scale, x0, z0, title, hatch, bg)
 
     def text(self, x, y, s, fs=7, color=C_OUT, ha="left", va="top", bold=False, **k):
-        return self.ax.text(x, y, s, fontsize=fs, color=color, ha=ha, va=va, fontweight="bold" if bold else "normal", zorder=20, **FONT, **k)
+        return self.ax.text(x + self.d[0], y + self.d[1], s, fontsize=fs, color=color, ha=ha, va=va, fontweight="bold" if bold else "normal", zorder=20, **FONT, **k)
 
     def title(self, x, y, s, fs=9, ha="center"):
         self.text(x, y, s, fs=fs, color=TITLE, ha=ha, va="bottom", bold=True)
 
-    def notes(self, lines, x, y, w, fs=6.6):
-        td.draw_notes(self.ax, lines, x + 3, y - 4, fs * 0.46, fs=fs, font=FONT, width=w - 3, title_color=TITLE)
+    def notes(self, *blocks, fs=6.4):
+        """The sheet's notes, one block or several side by side. finish() places them: a sheet cannot."""
+        self.said, self.said_fs = blocks, fs
+
+    def _note(self, k, top):
+        n, gap = len(self.said), 6
+        w = (self.w - 16 - gap * (n - 1)) / n
+        td.draw_notes(self.ax, self.said[k], 8 + k * (w + gap) + 3, top - 4, self.said_fs * 0.46, fs=self.said_fs, font=FONT, width=w - 3, title_color=TITLE)
+        return next(q for q in reversed(self.ax.get_children()) if type(q).__name__ == "_NotesBlock")
+
+    def _ink(self):
+        """Highest and lowest drawn paper mm."""
+        self.fig.canvas.draw()
+        rows = (np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3].min(axis=2) < 250).any(axis=1).nonzero()[0]
+        return tuple((1 - q / self.fig.bbox.height) * self.h for q in (rows[0], rows[-1] + 1))
+
+    def finish(self):
+        """Notes under the lowest view, title block under the notes, page closed up to its content; the scales stay true."""
+        self.block.set_visible(False)
+        top, low = self._ink()
+        if self.said:
+            shown = [q for q in self.fig.axes if q is not self.block]
+            old = [q for q in self.ax.get_children() if q.get_visible()]
+            for q in shown[1:] + old:
+                q.set_visible(False)
+            trial = [self._note(k, self.h - 4) for k in range(len(self.said))]
+            tall = (self.h - 4 - self._ink()[1]) * 1.06 + 1          # the saved file sets the text slightly taller than the screen
+            for q in trial:
+                q.remove()
+            for q in shown[1:] + old:
+                q.set_visible(True)
+            low -= 5
+            for k in range(len(self.said)):
+                self._note(k, low)
+            low -= tall
+        self.block.set_visible(True)
+        self.foot = low - 27
+        self.block.set_position([8 / self.w, (self.foot + 3) / self.h, 1 - 16 / self.w, 20 / self.h])
+        self.top = min(self.h, top + 8)
 
     def scale_bar(self, x, y, mm, scale, label):
-        n = mm * scale
+        n, x, y = mm * scale, x + self.d[0], y + self.d[1]
         self.ax.plot([x, x + n], [y, y], color=C_OUT, lw=1.4)
         for q in (0, 0.5, 1):
             self.ax.plot([x + n * q] * 2, [y - 1.4, y + 1.4], color=C_OUT, lw=1)
-        self.text(x + n / 2, y - 2.4, label, fs=6.2, ha="center")
+        self.text(x + n / 2 - self.d[0], y - 2.4 - self.d[1], label, fs=6.2, ha="center")
 
     def table(self, x, y, cols, heads, rows, pitch=5.4, fs=6.6, w=None):
         """rows of strings; a one-string row is a group heading."""
@@ -105,7 +148,7 @@ class Sheet:
         box = [Text.get_window_extent(q, R) for q in texts]
         name = lambda q: q.get_text().split("\n")[0][:40]
         for i, a in enumerate(box):
-            if a.x0 < page.x0 or a.x1 > page.x1 or a.y0 < page.y0 or a.y1 > page.y1:
+            if a.x0 < page.x0 or a.x1 > page.x1 or a.y0 < self.foot * MM * self.fig.dpi or a.y1 > page.y1:
                 ink.append(f"off the page: {name(texts[i])}")
             for k in range(i + 1, len(box)):
                 b = box[k]
@@ -134,17 +177,11 @@ class Sheet:
         return ink
 
     def save(self, path, check=True):
+        self.finish()
         bad = self.faults() if check else []
-        # the page closes up to its content: the title block sits under the lowest view, and the scales stay true
-        self.block.set_visible(False)
-        self.fig.canvas.draw()
-        ink = (np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3].min(axis=2) < 250).any(axis=1).nonzero()[0]
-        top, low = (1 - q / self.fig.bbox.height for q in (ink[0], ink[-1] + 1))
-        self.block.set_visible(True)
-        y = max(5 / self.h, low - 28 / self.h)
-        self.block.set_position([8 / self.w, y, 1 - 16 / self.w, 20 / self.h])
-        page = Bbox([[0, (y * self.h - 5) * MM], [self.w * MM, min(self.h, top * self.h + 8) * MM]])
-        self.fig.savefig(path, dpi=150, facecolor="white", bbox_inches=page)
+        if self.top - self.foot > self.h + 0.5:
+            bad.append(f"sheet is {self.top - self.foot - self.h:.0f}mm taller than ANSI C")
+        self.fig.savefig(path, dpi=150, facecolor="white", bbox_inches=Bbox([[0, self.foot * MM], [self.w * MM, self.top * MM]]))
         plt.close(self.fig)
         return bad
 
@@ -152,7 +189,7 @@ class Sheet:
 class View:
     def __init__(self, s, x, y, w, h, scale, x0, z0, title, hatch, bg):
         self.s, self.x, self.y, self.w, self.h, self.k, self.x0, self.z0, self.hatch = s, x, y, w, h, scale, x0, z0, hatch
-        self.ax = s.fig.add_axes([x / s.w, y / s.h, w / s.w, h / s.h], zorder=2)
+        self.ax = s.fig.add_axes([(x + s.d[0]) / s.w, (y + s.d[1]) / s.h, w / s.w, h / s.h], zorder=2)
         self.ax.set_xlim(x0, x0 + w / scale)
         self.ax.set_ylim(z0, z0 + h / scale)
         self.ax.set_aspect("equal")
@@ -211,6 +248,18 @@ class View:
                 run = [(edge, a - e), (edge, m - n), (edge + e, m - n / 2), (edge - e, m + n / 2), (edge, m + n), (edge, b + e)]
                 self.line([q[axis] for q in run], [q[1 - axis] for q in run], clip=False, lw=0.8, zorder=zorder + 0.5)
 
+    def brush(self, p, loops, u):
+        """Strip brush in section: solid backing, then the bristles as strokes along u, the way out from the drum axis."""
+        s, n = zip(*((x * u[0] + z * u[1], z * u[0] - x * u[1]) for x, z in loops[0]))
+        P = lambda a, b: (a * u[0] - b * u[1], a * u[1] + b * u[0])
+        tip = [b for a, b in zip(s, n) if a > max(s) - 0.5]
+        self.face(p, [[P(min(s), min(n)), P(D.BRUSH_R, min(n)), P(D.BRUSH_R, max(n)), P(min(s), max(n))]], color=BACKING)
+        k = max(2, round((max(tip) - min(tip)) * self.k / 1.1))
+        for i in range(k + 1):
+            b = min(tip) + (max(tip) - min(tip)) * i / k
+            q = [P(D.BRUSH_R, b), P(max(s), b)]
+            self.line(*zip(*q), color=BRISTLE, lw=0.7, zorder=5)
+
     def cut(self, az, only=None, skip=(), fasteners=True, off=0, **k):
         """Vertical section on the plane through the drum axis at angle az: right of the axis is az, left is az + 180."""
         got = set()
@@ -221,6 +270,9 @@ class View:
                 got.add((p.key, sum(q[0] for q in loops[0]) > 0))
                 got |= {(p.key, True), (p.key, False)} if min(q[0] for q in loops[0]) < 0 < max(q[0] for q in loops[0]) else set()
                 if p.key.startswith("bearing"):
+                    continue
+                if p.key.startswith("brush"):
+                    self.brush(p, loops, (1 if loops[0][0][0] > 0 else -1, 0))
                     continue
                 self.face(p, loops, **k)
             if p.key.startswith("bearing"):
@@ -255,6 +307,10 @@ class View:
             a = page + (turn if p.moves else 0)
             body = K.spin(p.solid, a) if a else p.solid
             for loops in K.section_level(body, z):
+                if p.key.startswith("brush") and self.k > 0.5:
+                    az = math.radians(D.wiper_degs()[int(p.key[-1])] + a)
+                    self.brush(p, loops, (math.cos(az), math.sin(az)))
+                    continue
                 self.face(p, loops, **k)
         if fasteners:
             for j in self.s.js:

@@ -64,6 +64,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Tray gutter in 3D.** The light-trap model's cropped tray was a flat pan with no gutter; it now has the same
   floor, step and gutter as the full tray. The tray water follows the floor down into the gutter and pickup well
   in every model, where it had been a flat-bottomed block floating above them.
+- **Transport-stay labels match the parts.** Hinged Panel Sheet 17 calls out the 3000T757 RH + LH jam-nut
+  pair, and the 3D panel eye is named as the A36 part it is.
 
 ### Research
 

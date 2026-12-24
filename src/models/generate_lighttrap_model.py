@@ -991,11 +991,11 @@ STILE_RHS = 50.8                                    # 2×2×0.120in free-edge st
 
 
 def panel_eye(z):
-    """Transport-stay PANEL eye: the same ⅜in 304 eye as the wall anchors', welded edge-on to the exterior (X0) face of a near bay
+    """Transport-stay PANEL eye: the same ⅜in A36 eye as the wall anchors', welded edge-on to the exterior (X0) face of a near bay
     beam, horizontal, pointing outboard at LT_STAY_PANEL_YD (hingepanel Sheets 17/18). Fixed, so the pinned jaw pushes as well as pulls."""
     y, rad, tip = LT_STAY_PANEL_YD, EYE_W / 2, EYE_L - EYE_W / 2
     arc = [(-tip - rad * math.sin(math.radians(a)), y + rad * math.cos(math.radians(a))) for a in range(0, 181, 15)]
-    return draw.ruby_prism("Transport eye (304)", [(0, y - rad), (0, y + rad)] + arc, z - EYE_T / 2, EYE_T, color=C_STEEL, holes=[(-EYE_PIN, y, EYE_HOLE / 2)])
+    return draw.ruby_prism("Transport eye (A36)", [(0, y - rad), (0, y + rad)] + arc, z - EYE_T / 2, EYE_T, color=C_STEEL, holes=[(-EYE_PIN, y, EYE_HOLE / 2)])
 
 
 def frame_hooks():

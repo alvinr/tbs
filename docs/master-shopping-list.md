@@ -524,12 +524,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 2 ea | US Plastic Corp | water | right | $41 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | right | $63 |
 | [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 4 ea | Snyder Industries | water | right | $171 |
-| Lifegard R441008 ½" FIT low-profile strainer — tray-sump pickup (R441008) | 1 ea | Lifegard Aquatics | tray | center | $5 |
+| [Lifegard R441008 ½" FIT low-profile strainer — tray-sump pickup](https://www.saltwateraquarium.com/low-profile-suction-strainer-1-2-slip-lifegard/) (R441008) | 1 ea | SaltwaterAquarium.com | tray | center | $5 |
 | [pH sample valve (SV-01) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,687–$1,727** |
+| **plumbing-fittings subtotal** | | | | | **$1,686–$1,726** |
 
 ### seals-gaskets
 
@@ -786,7 +786,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Stouffer | 1 | tools-safety | $24 |
 | Global Industrial | 1 | fasteners-hardware | $20 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
-| Lifegard Aquatics | 1 | plumbing-fittings | $5 |
+| SaltwaterAquarium.com | 1 | plumbing-fittings | $5 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from bracket-angle-stock) | 2 | fasteners-hardware | $0 |

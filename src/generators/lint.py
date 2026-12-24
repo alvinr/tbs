@@ -1313,6 +1313,9 @@ _MONEY_COINCIDENCE = {
     ("process-comparison.md", 540): "Ilford Rapid Fixer run cost, 30 × 5L (silver-gelatin alternative)",
     ("process-comparison.md", 1250): "gum bichromate setup estimate (alternative process), not the 50-run range",
     ("component-dimension-audit.md", 830): "historical cost-breakdown 5b mid ($769→$830) in an audit note, not the GRP grating low",
+    ("mini-tbs/mini-tbs-shopping-list.md", 124): "TBS-002 classroom kit total (low), not TBS-001 (= the reinforcing-plates low by chance)",
+    ("process-comparison.md", 124): "Van Dyke brown per-print cost (alternative process), not TBS-001",
+    ("process-comparison.md", 142): "Chem-Impex ammonium dichromate unit quote $142.41 (alternative process)",
 }
 
 

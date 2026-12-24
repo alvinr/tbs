@@ -767,7 +767,8 @@ SLENDER_RATIO = 1.8      # the two cross-section dims must be within this (round
 
 def _bolt_subpart(name):
     nl = name.lower()
-    return "head" in nl or nl.endswith(" nut") or " nut " in nl or "washer" in nl or "csk" in nl
+    return ("head" in nl or nl.endswith(" nut") or " nut " in nl or "washer" in nl or "csk" in nl
+            or nl.endswith(" recess"))
 
 
 def is_grip_bolt(name):
@@ -841,6 +842,8 @@ _SANCTIONED_BOLT = [
      "captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set"),
     ("flange bolt M8", None, "PROJECT",
      "Fan-B duct flange M8 threads into the captive tee-nut in the 18mm ply band (band not in the structural solid set)"),
+    ("mount bolt", "M6 mount hole", "EDGE",
+     "the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge"),
     ("Box→frame bolt M8", "Box→frame spacer sleeve", "EDGE",
      "the M8 runs THROUGH its 16mm-OD SS spacer sleeve (the EPDM compression stop) — a sleeve round the bolt, not a bearing plate; no 1.5·D edge rule"),
     ("Hanger bolt M5", None, "FLOATING",

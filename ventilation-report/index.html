@@ -1239,6 +1239,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#appendix-a-fabrication-drawings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A. Fabrication Drawings
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2864,10 +2875,11 @@
 <h1 id="ventilation-cooling">Ventilation &amp; Cooling<a class="headerlink" href="#ventilation-cooling" title="Permanent link">&para;</a></h1>
 <h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
 <p>TBS-001 requires active ventilation and cooling to maintain safe operator working conditions and acceptable chemistry coating temperatures inside a sealed steel container. This report consolidates the complete ventilation and cooling specification: thermal analysis, fan system, evaporative cooler, light-safe duct penetrations, shade canopy, and operating modes.</p>
+<p>The body of the report covers what the ventilation and cooling system is and why; the shop drawings for every fabricated part are in <a href="#appendix-a-fabrication-drawings">Appendix A</a>.</p>
 <p>All ventilation and cooling components run at 12V DC from the solar/battery power system. See <a href="../electrical-report/">Electrical Report</a> for circuit assignments and wiring.</p>
 <hr />
 <h2 id="2-thermal-problem">2. Thermal Problem<a class="headerlink" href="#2-thermal-problem" title="Permanent link">&para;</a></h2>
-<p>Using a Plam Spring summer deployment as a reference point (ambient 40–45°C, direct irradiance 1,000 W/m²), A 20ft ISO steel container in direct sun reaches interior temperatures of 65–75°C without intervention. Two constraints drive the cooling design:</p>
+<p>Using a Palm Springs summer deployment as a reference point (ambient 40–45°C, direct irradiance 1,000 W/m²), a 20ft ISO steel container in direct sun reaches interior temperatures of 65–75°C without intervention. Two constraints drive the cooling design:</p>
 <table>
 <thead>
 <tr>
@@ -2921,14 +2933,14 @@
 <td>Evaporative cooler (swamp cooler) — 120V AC via 12V inverter</td>
 <td>−10 to −15°C additional</td>
 <td>~<!-- BEGIN costing:vent-cooler-inverter -->$242<!-- END costing:vent-cooler-inverter --> (cooler + inverter)</td>
-<td><!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on 12V bus</td>
+<td><!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus -->W on 12V bus</td>
 <td><strong>Yes — in temperatures above 30°C ambient</strong></td>
 </tr>
 </tbody>
 </table>
 <p>Combined (shade canopy + cooler + scheduling): interior temperature reaches 25–32°C — within operator working range.</p>
 <blockquote>
-<p><strong>Why evaporative cooling works in hot climates (e.g. Palm Springs):</strong> Evaporative (swamp) cooling is most effective when ambient relative humidity is low. Palm Springs in summer averages 10–18% RH — optimal for this technology. At 15% RH and 42°C ambient, an evaporative cooler can reduce temperature by 15–18°C, bringing 42°C down to 24–27°C after the shade canopy's contribution. At the same conditions, a standard 9,000 BTU mini-split uses 900W vs. the evaporative cooler's ~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on the 12V bus (<!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac -->W AC through the inverter) — a ~9× power saving.</p>
+<p><strong>Why evaporative cooling works in hot climates (e.g. Palm Springs):</strong> Evaporative (swamp) cooling is most effective when ambient relative humidity is low. Palm Springs in summer averages 10–18% RH — optimal for this technology. At 15% RH and 42°C ambient, an evaporative cooler can reduce temperature by 15–18°C, bringing 42°C down to 24–27°C after the shade canopy's contribution. At the same conditions, a standard 9,000 BTU mini-split uses 900W vs. the evaporative cooler's ~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus -->W on the 12V bus (<!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac -->W AC through the inverter) — a ~9× power saving.</p>
 </blockquote>
 <hr />
 <h2 id="4-ventilation-fans">4. Ventilation Fans<a class="headerlink" href="#4-ventilation-fans" title="Permanent link">&para;</a></h2>
@@ -2984,26 +2996,29 @@
 <tr>
 <td>Fan B (intake)</td>
 <td>Hinged panel, near corner zone by the pinhole wall</td>
-<td>Flush-mounted in 40mm corner zone panel</td>
+<td>Baffle duct + fan on the interior face of the panel's 18mm plywood band (§4.3)</td>
 <td>Fresh air intake — draws cooler air near floor level</td>
 </tr>
 <tr>
 <td>Fan A (exhaust)</td>
 <td>Sealed end wall, in the plumbing corridor above the X-port recess box</td>
-<td>Flush-mounted in wall penetration</td>
+<td>Baffle duct + fan on the interior face of the wall penetration (§4.2)</td>
 <td>Exhaust warm, humid air during processing and drying</td>
 </tr>
 </tbody>
 </table>
-<p>Both fans are 12V DC <strong>Orion OD172SAP-12HB axial fans</strong> (172×150×51mm). Fan bodies (51mm deep) do not protrude beyond either panel face. Cross-flow ventilation runs diagonally: <strong>low intake at the cargo door end → high exhaust at the sealed end</strong> — fresh air enters near the floor, sweeps the working volume, and warm air discharges high.</p>
+<p>Both fans are 12V DC <strong>Orion OD172SAP-12HB axial fans</strong> (172×150×51mm). Each sits at the inner mouth of its 300mm baffle duct, so duct and fan project into the container (Sheet 2); only the louvre is outside. Cross-flow ventilation runs diagonally: <strong>low intake at the cargo door end → high exhaust at the sealed end</strong> — fresh air enters near the floor, sweeps the working volume, and warm air discharges high.</p>
 <blockquote>
-<p><strong>Why this layout:</strong> The intake sits on the cargo door panel (low) and the exhaust on the sealed end wall (high). With the v1,000L direct-stack the totes reach Z=<!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm against the end wall in both flanking columns, leaving only the <strong><!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor</strong> clear full-height. Fan A is therefore placed in that corridor — the only channel where its 300mm baffle duct projects into clear space rather than into a tote — while preserving the diagonal low-in / high-out flow.</p>
+<p><strong>Why this layout:</strong> The intake sits on the cargo door panel (low) and the exhaust on the sealed end wall (high). With the v1,000L direct-stack the totes reach Z=<!-- BEGIN fact:ibc_stack_height_mm -->2,333<!-- END fact:ibc_stack_height_mm -->mm against the end wall in both flanking columns, leaving only the <strong><!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor</strong> clear full-height. Fan A is therefore placed in that corridor — the only channel where its 300mm baffle duct projects into clear space rather than into a tote — while preserving the diagonal low-in / high-out flow.</p>
 </blockquote>
 <h3 id="42-fan-a-sealed-end-wall-exhaust">4.2 Fan A — Sealed End Wall Exhaust<a class="headerlink" href="#42-fan-a-sealed-end-wall-exhaust" title="Permanent link">&para;</a></h3>
-<p>Fan A is flush-mounted in a wall penetration at the sealed end wall, in the plumbing corridor directly above the X-port recess box, the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor between the two 1,000L tote columns is the only full-height clear channel at this end. Its 300mm baffle duct projects into the clear corridor; the X1 fill run, the P-03 → X4 drain and the drain-riser spine all pass under it. The fan sits on an adapter plate at the inside end of a light-safe baffle duct (see §4.4) bolted to the interior face of the wall. A weatherproof louvre with a mesh filter (McMaster 5708N17) on the exterior face protects the penetration from rain and debris. Because a flat louvre cannot seat against the corrugated side wall, it mounts on a <strong>25mm-deep 3mm 5052 aluminum box frame</strong> (a hat section). The frame's 380mm square back flange is #14 TEK self-drilled to the corrugation <strong>crests</strong> from outside and sealed with a silicone/flashing bead over the valleys; the corrugated wall can't be cleanly bolted through, so there is no through-bolt. The louvre's six studs pass through the 340mm square face, with their nuts and the mesh filter inside the box. See Sheet 2 for the assembly and <strong>Sheet 4 for the frame blueprint</strong>. The fan, duct, and louvre are permanently installed — no removal is required for mode conversion or transport.</p>
+<p>Fan A serves a wall penetration in the sealed end wall, in the plumbing corridor directly above the X-port recess box; the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor between the two 1,000L tote columns is the only full-height clear channel at this end. Its 300mm baffle duct projects into the clear corridor; the X1 fill run, the P-03 → X4 drain and the drain-riser spine all pass under it. The fan sits on an adapter plate at the inside end of a light-safe baffle duct (see §4.4) screwed to the interior face of the wall by its bracket, four #12 × 3/4in drilling screws. A weatherproof louvre with a mesh filter (McMaster 5708N17) on the exterior face protects the penetration from rain and debris. Because a flat louvre cannot seat against the corrugated side wall, it mounts on a <strong>25mm-deep 1/8in 5052 aluminum box frame</strong> (a hat section). The frame's 380mm square back flange is fixed with #12 × 3/4in self-drilling screws to the corrugation <strong>crests</strong> from outside and sealed with a silicone/flashing bead over the valleys; the corrugated wall can't be cleanly bolted through, so there is no through-bolt. The louvre's six studs pass through the 340mm square face, with their nuts and the mesh filter inside the box. See Sheet 2 for the assembly and Sheet 4 (<a href="#appendix-a-fabrication-drawings">Appendix A</a>) for the frame. The fan, duct, and louvre are permanently installed — no removal is required for mode conversion or transport.</p>
 <p><strong>Wiring:</strong> Fan A's wire run routes from the fuse block along the ceiling cable trunking to the sealed end wall, then drops down the plumbing corridor to the fan. The entire run is inside the container — no flex cable or weatherproof connectors are needed.</p>
 <h3 id="43-fan-b-panel-mounted-intake">4.3 Fan B — Panel-Mounted Intake<a class="headerlink" href="#43-fan-b-panel-mounted-intake" title="Permanent link">&para;</a></h3>
 <p>Fan B is mounted low on the swinging hinged panel, so it travels with the panel during mode conversion (the ~56° transport swing about the pivot). The fan and baffle duct are interior-mounted (same as Fan A); a weatherproof louvre (McMaster 5708N17, as on Fan A) on the panel exterior face is the only external component. During operation, the cargo doors are open (personnel access is via the revolving light trap drum), so fresh outside air is drawn in through the louvre near floor level.</p>
+<p><strong>Sheet 3 — Fan B Mount (plywood panel, tee-nut fixing)</strong>
+Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's steel-wall fixing (an L-bracket wrapping the hole edge + Tek self-drilling screws). Instead the baffle duct's mounting flange bolts to the interior face of the panel's <strong>18mm exterior plywood band</strong> with <strong>2× M8 from the interior into captive tee-nuts</strong> set in the ply at the flange's top and bottom, clear of the louvre's studs. As on Fan A, the fan sits inside at the duct's interior mouth and only the louvre is on the exterior. The panel is too thin (24mm) for the louvre's studs to take nuts behind it, so the louvre bolts on the bench to a <strong>1/8in 5052 adapter plate</strong>, with its studs cut to 14mm. Its nuts drop into pockets routed into the band, and the plate screws to the ply at its four corners. The louvre therefore comes off from outside without disturbing the duct. The band's louvre opening, pockets and pilot holes are dimensioned on <a href="../hinged-panel-report/">hinged-panel Sheet 11</a>.</p>
+<p><img alt="TBS-001 Ventilation — Sheet 3: Fan B Mount (plywood panel, tee-nut fixing)" src="../assets/ventilation-sheet3.png" /></p>
 <p><strong>Wiring:</strong> Fan B's wire run routes from the fuse block along the ceiling cable trunking to the fixed door frame, then crosses to the panel via a 1m coiled cable (16 AWG, 2-conductor, coiled cable) with Deutsch DT 2-pin weatherproof connectors at each end. The coiled cable accommodates the ~56° transport swing about the pivot (with slack) without binding. The fixed end anchors to the door frame top rail; the panel end anchors to the swinging frame near the pivot. The service loop hangs in the ceiling zone; the wire drops down the panel to the low fan.</p>
 <h3 id="44-light-safe-baffle-ducts">4.4 Light-Safe Baffle Ducts<a class="headerlink" href="#44-light-safe-baffle-ducts" title="Permanent link">&para;</a></h3>
 <p>Both fan penetrations include L-shaped offset baffles inside a duct stub to prevent light ingress while allowing unrestricted airflow:</p>
@@ -3013,18 +3028,9 @@
 <li><strong>Airflow resistance:</strong> The two 75 × 200mm gaps are the largest single loss on each fan's path (air through them at ~6 m/s); the gap width sets the light-tightness, so the flow margin comes from the 8in louvers instead (§7)</li>
 </ul>
 <p><strong>Sheet 2 — Fan &amp; Baffle Duct Assembly</strong>
-Detail views of the L-shaped light-safe baffle duct construction for the 6" ventilation fans. Shows offset baffle geometry, duct stub dimensions, and light path verification. (The 8" cooler inlet's baffle box is on Sheet 5.)</p>
+Detail views of the L-shaped light-safe baffle duct construction for the 6" ventilation fans. Shows offset baffle geometry, duct stub dimensions, and light path verification. (The 8" cooler inlet's baffle box is on Sheet 5, <a href="#appendix-a-fabrication-drawings">Appendix A</a>.)</p>
 <p><img alt="TBS-001 Ventilation — Sheet 2: Fan &amp; Baffle Duct Assembly" src="../assets/ventilation-sheet2.png" /></p>
-<p>On both fans the duct walls turn out into a 10mm mouth flange; a <strong>5mm aluminum adapter plate</strong> (Ø150 bore) bolts to it with 4× M5 and nuts, and the fan screws to the plate through the four Ø4.3 holes in its 3mm front flange (4× M4 into tapped holes, <a href="https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf">datasheet</a> pattern 162 × 133.3mm). The fan body and baffle duct are identical for both fans, but the <strong>mounting substrate differs</strong> — Fan A bolts to the steel container end wall, while Fan B bolts to the swinging cargo-door panel's plywood band (see Sheet 3). Both fans and ducts are fully interior-mounted — only the weatherproof louvre is on the exterior face.</p>
-<p><strong>Sheet 3 — Fan B Mount (plywood panel, tee-nut fixing)</strong>
-Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's steel-wall fixing (an L-bracket wrapping the hole edge + Tek self-drilling screws). Instead the baffle duct's mounting flange bolts to the interior face of the panel's <strong>18mm exterior plywood band</strong> with <strong>2× M8 from the interior into captive tee-nuts</strong> set in the ply at the flange's top and bottom, clear of the louvre's studs. As on Fan A, the fan sits inside at the duct's interior mouth and only the louvre is on the exterior. The panel is too thin (24mm) for the louvre's studs to take nuts behind it, so the louvre bolts on the bench to a <strong>3mm 5052 adapter plate</strong>, with its studs cut to 14mm. Its nuts drop into pockets routed into the band, and the plate screws to the ply at its four corners. The louvre therefore comes off from outside without disturbing the duct. The band's louvre opening, pockets and pilot holes are dimensioned on <a href="../hinged-panel-report/">hinged-panel Sheet 11</a>.</p>
-<p><img alt="TBS-001 Ventilation — Sheet 3: Fan B Mount (plywood panel, tee-nut fixing)" src="../assets/ventilation-sheet3.png" /></p>
-<p><strong>Sheet 4 — Fan-A Louvre Box Frame (fab blueprint)</strong></p>
-<p>The Fan-A louvre can't seat on the corrugated wall, so it mounts on a <strong>25mm-deep aluminum box frame</strong> (3mm 5052, hat section): a 380mm square back flange sits on the corrugation crests, fixed by <strong>4× #14 TEK</strong> through its corners and sealed over the valleys, and the 340mm square face carries the McMaster 5708N17 louvre. The louvre's six 1/4in studs pass through the face with their nuts inside the box, and its mesh filter sits in the box behind the 196.9 × 158.8mm face opening, drawn on Sheet 4 below.</p>
-<p><img alt="TBS-001 Ventilation — Sheet 4: Fan-A Louvre Box Frame (fab blueprint)" src="../assets/ventilation-sheet4.png" /></p>
-<p><strong>Sheet 5 — Cooler-Inlet Light-Trap Baffle Box (fab blueprint)</strong></p>
-<p>The cooler's supply inlet: a 290 × 600 × 180mm box of 1mm galvanized sheet, matte black inside, screwed to the pinhole wall over the Ø210mm hole. The push-in coupling on the cooler duct seats in the Ø8in gasket seat in its back plate. A baffle hung from the lid splits the box into a 75mm back channel and a front channel, with an 80mm gap under it, so the air makes two 180° turns and leaves through the top slot. Section, front view and cut list are on the sheet.</p>
-<p><img alt="TBS-001 Ventilation — Sheet 5: Cooler-Inlet Light-Trap Baffle Box (fab blueprint)" src="../assets/ventilation-sheet5.png" /></p>
+<p>On both fans the duct walls turn out into a 10mm mouth flange; a <strong>3/16in (4.76mm) 6061-T6 aluminum adapter plate</strong> (Ø150 bore) bolts to it with 4× M5 and nuts, and the fan screws to the plate through the four Ø4.3 holes in its 3mm front flange (4× M4 into tapped holes, <a href="https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf">datasheet</a> pattern 162 × 133.3mm). The fan body and baffle duct are identical for both fans, but the <strong>mounting substrate differs</strong> — Fan A bolts to the steel container end wall, while Fan B bolts to the swinging cargo-door panel's plywood band (see Sheet 3, §4.3). Both fans and ducts are fully interior-mounted — only the weatherproof louvre is on the exterior face.</p>
 <hr />
 <h2 id="5-evaporative-cooler">5. Evaporative Cooler<a class="headerlink" href="#5-evaporative-cooler" title="Permanent link">&para;</a></h2>
 <h3 id="51-specification">5.1 Specification<a class="headerlink" href="#51-specification" title="Permanent link">&para;</a></h3>
@@ -3042,15 +3048,15 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 </tr>
 <tr>
 <td>Dimensions</td>
-<td>559 × 305 × 711mm (22 × 12 × 28 in)</td>
+<td>508 × 254 × 711mm (20 × 10 × 28 in)</td>
 </tr>
 <tr>
 <td>Weight</td>
-<td>~7.3 kg (16 lb) dry</td>
+<td>~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg (<!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb) dry</td>
 </tr>
 <tr>
 <td>Power draw</td>
-<td><!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac -->W AC → <strong>~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on the 12V bus</strong> (÷0.88 inverter efficiency)</td>
+<td><!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac -->W AC → <strong>~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus -->W on the 12V bus</strong> (÷0.88 inverter efficiency)</td>
 </tr>
 <tr>
 <td>Airflow</td>
@@ -3071,7 +3077,7 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 </tbody>
 </table>
 <h3 id="52-light-safe-cooler-intake">5.2 Light-Safe Cooler Intake<a class="headerlink" href="#52-light-safe-cooler-intake" title="Permanent link">&para;</a></h3>
-<p>The cooler sits on the ground outside the container, adjacent to the pinhole wall. A Ø200mm flexible insulated duct rises vertically from the cooler outlet, turns through a 90° elbow, and plugs into a fabricated <strong>light-trap baffle box</strong> on the wall's inside face (Sheet 5): the flex is clamped onto a gasketed 8in push-in coupling, which pushes from outside through a Ø210mm hole in the wall into the box's gasket seat and pulls straight back out. Inside the box the air hits a baffle hung from the lid, runs down the back channel, under the baffle and up the front channel, and leaves through a slot in the top — two 180° turns, so no straight path lets light through, and the cool air enters high and sinks through the room. The box is sized to stay clear of the hinged panel's transport swing. Nothing projects past the wall skin, so the container keeps its ISO shipping envelope. Power (Circuit E) is <strong>120V AC</strong> from the interior inverter, presented at a <strong>GFCI-fed weatherproof outlet (in-use cover)</strong> on the external power panel — the same flush-mount panel that carries the solar and shore power inputs. A 1.5m outdoor SJOOW cord connects the panel outlet to the cooler; both the cord and flex duct are disconnected and stowed inside the container for transport. The AC isolation/GFCI/equipotential-bonding design is in <a href="../electrical-report/#ac-safety">Electrical Report §7.6</a>; the full wire path is in §7.3.</p>
+<p>The cooler sits on the ground outside the container, adjacent to the pinhole wall. A Ø200mm flexible insulated duct rises vertically from the cooler outlet, turns through a 90° elbow, and plugs into a fabricated <strong>light-trap baffle box</strong> on the wall's inside face (Sheet 5, <a href="#appendix-a-fabrication-drawings">Appendix A</a>): the flex is clamped onto a gasketed 8in push-in coupling, which pushes from outside into the box's Ø8in inlet stub and pulls straight back out. The stub is a short length of galvanized 8in duct seam-sealed into the box's back plate: it runs from the coupling's gasket seat, 20mm inside the box, through the Ø210mm wall hole to 2mm inside the outer corrugation crests, and a bead of <a href="https://www.mcmaster.com/6937T93/">Sikaflex-1a polyurethane</a> closes the stub-to-hole gap from outside. The light seal is at the hole, so no outside light reaches the corrugation recesses behind the box. The back plate runs 25mm past the lid and the floor as two bolting flanges. Each flange bolts with 2× M8 × 20 class 8.8 bolts into a horizontal 5/16 × 1in steel bar stitch-welded to the wall's inner flats. Each bar is 350mm long, one corrugation pitch plus one inner flat, so it spans a whole inner flat wherever the corrugation falls; it is tapped where it bridges a recess, so the bolt tail stands in the recess. The bars set the box 8mm off the wall, and its front stays 180mm out. Inside the box the air hits a baffle hung from the lid, runs down the back channel, under the baffle and up the front channel, and leaves through a slot in the top — two 180° turns, so no straight path lets light through, and the cool air enters high and sinks through the room. The box is sized to stay clear of the hinged panel's transport swing. Nothing projects past the wall skin, so the container keeps its ISO shipping envelope. Power (Circuit E) is <strong>120V AC</strong> from the interior inverter, presented at a <strong>GFCI-fed weatherproof outlet (in-use cover)</strong> on the external power panel — the same flush-mount panel that carries the solar and shore power inputs. A 1.5m outdoor SJOOW cord connects the panel outlet to the cooler; both the cord and flex duct are disconnected and stowed inside the container for transport. The AC isolation/GFCI/equipotential-bonding design is in <a href="../electrical-report/#ac-safety">Electrical Report §7.6</a>; the full wire path is in <a href="../electrical-report/#73-wiring-construction">Electrical Report §7.3</a>.</p>
 <p>This arrangement requires no permanent external mounting — the cooler is simply placed, connected (duct + power), and removed each session.</p>
 <table>
 <thead>
@@ -3103,11 +3109,15 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 </tr>
 <tr>
 <td>Wall inlet</td>
-<td>Light-trap baffle box on the inside face, 290 × 600 × 180mm, 1mm galvanized, matte black inside, Ø8in gasket seat in its back plate (Sheet 5)</td>
+<td>Light-trap baffle box on the inside face, 290 × 600 × 172mm, 1mm galvanized, matte black inside; Ø8in galvanized stub (57mm) seam-sealed into its back plate, sealed to the Ø210mm wall hole from outside (<a href="#appendix-a-fabrication-drawings">Sheet 5</a>)</td>
+</tr>
+<tr>
+<td>Wall fixing</td>
+<td>290 × 650mm back plate (25mm flanges above and below the box) on 2 welded 5/16 × 1in × 350mm steel wall bars, tapped M8; 4× M8 × 20 class 8.8 zinc + washers</td>
 </tr>
 <tr>
 <td>Duct connection</td>
-<td>Gasketed 8in push-in coupling (EPDM lip seal) on the flex end, band-clamped to the flex; pushes into the box's seat from outside</td>
+<td>Gasketed 8in push-in coupling (EPDM lip seal) on the flex end, band-clamped to the flex; pushes into the inlet stub from outside and seals at its gasket seat</td>
 </tr>
 <tr>
 <td>Exterior closure</td>
@@ -3117,7 +3127,7 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 </table>
 <h3 id="53-transport-stowage">5.3 Transport Stowage<a class="headerlink" href="#53-transport-stowage" title="Permanent link">&para;</a></h3>
 <p>The cooler is stowed inside the container for transport; the stowage and securing procedure is in the <a href="../operating-manual/">Operating Manual §5.5</a>.</p>
-<p>From the walkway design, the location of the cooler (green rectangle) can be seen for transportation, secured by straps and D-rings.</p>
+<p>Walkway Sheet 1 shows the stowage position: the teal rectangle on the near walkway's widened section, held by two ratchet straps to the bracket arms.</p>
 <p><img alt="TBS-001 Walkway — Sheet 1: Equipment Location" src="../assets/walkway-sheet1.png" /></p>
 <table>
 <thead>
@@ -3129,7 +3139,7 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 <tbody>
 <tr>
 <td>Stowage zone</td>
-<td>Near walkway wide section, X=1,450–2,050mm</td>
+<td>Near walkway wide section, X=1,450–1,958mm</td>
 </tr>
 <tr>
 <td>Base plate</td>
@@ -3250,7 +3260,7 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 <tbody>
 <tr>
 <td>A</td>
-<td>Ventilation fan — exhaust (6", sealed end wall, corridor below X1)</td>
+<td>Ventilation fan — exhaust (6", sealed end wall, corridor above X1)</td>
 <td>5A</td>
 <td>16 AWG</td>
 <td>~2.5m</td>
@@ -3281,18 +3291,18 @@ inverter · light-safe baffle-duct fab · shade canopy) is line 5b of the <a hre
 <hr />
 <h2 id="10-maintenance">10. Maintenance<a class="headerlink" href="#10-maintenance" title="Permanent link">&para;</a></h2>
 <p>The system's wear items are the evaporative cooler pads (mineral buildup reduces airflow), the
-fan blades and baffle-duct interiors (dust reduces airflow), the Deutsch DT connectors on the
-Fan B flex cable (exposed to corrosion), the baffle-duct welds, and the shade cloth (UV
-degradation lowers its shade factor below the 70% the thermal analysis assumes). The cooler
-reservoir drains and the exterior duct stubs take weatherproof caps for transport, so no water
-travels in the cooler and no rain enters the ducts. Session checks are in
-<a href="../operating-manual/">Operating Manual §1.6</a>, transport preparation in §5.4–5.5, and the
-recurring schedule in the Maintenance section.</p>
+fan blades, baffle-duct interiors and louvre mesh filters (dust reduces airflow), the Deutsch DT
+connectors on the Fan B flex cable (exposed to corrosion), and the shade cloth (UV degradation
+lowers its shade factor below the 70% the thermal analysis assumes). For transport the cooler
+reservoir drains and the cooler inlet takes its gasketed end cap; the fan penetrations stay closed
+by their weatherproof louvres, so no water travels in the cooler and no rain enters the ducts.
+Session checks are in <a href="../operating-manual/">Operating Manual §1.6</a>, transport preparation in
+§5.4–5.5, and the recurring schedule in the Maintenance section.</p>
 <hr />
 <h2 id="11-source-references">11. Source References<a class="headerlink" href="#11-source-references" title="Permanent link">&para;</a></h2>
 <ol>
-<li><a href="https://www.coolingfanfactory.com/product/DC-Fan-15050-12V-24V-48V-150mm.html">150mm 12V DC axial fan 15050</a> — 150×150×50mm axial panel fan specifications.</li>
-<li><a href="https://hessaire.com/mobile-cooling/1300-cfm-mobile-cooler">Hessaire MC18M</a> — 120V AC evaporative cooler (<!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM, <!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac -->W) specifications. Driven by a <a href="https://www.victronenergy.com/inverters/phoenix-inverter-vedirect-250va-800va">Victron Phoenix 12/375 GFCI inverter</a>.</li>
+<li><a href="https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf">Orion Fans OD172SAP-12HB datasheet</a> — 172×150×51mm 12V DC axial fan: airflow, static pressure, fan curve, current draw and mounting-hole pattern.</li>
+<li><a href="https://hessaire.com/mobile-cooling/1300-cfm-mobile-cooler">Hessaire MC18M</a> — 120V AC evaporative cooler (<!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM, <!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac -->W) specifications. Driven by a <a href="https://www.victronenergy.com/inverters/phoenix-inverter-vedirect-250va-800va">Victron Phoenix 12/375 GFCI inverter</a>.</li>
 <li><a href="https://www.osha.gov/heat-exposure">OSHA Heat Illness Prevention</a> — Workplace heat exposure guidelines and permissible limits.</li>
 <li><a href="../electrical-report/">Electrical Report</a> — Circuit assignments (A, B, E), wiring specification, and fuse block layout.</li>
 <li><a href="../hinged-panel-report/">Hinged Panel Report</a> — Panel corner zone construction and Fan B mounting.</li>
@@ -3300,6 +3310,32 @@ recurring schedule in the Maintenance section.</p>
 <li><a href="../operating-manual/">Operating Manual</a> — Ventilation and cooling operational procedures (Phase 1.6) and maintenance schedule.</li>
 <li><a href="https://nontoxic-print.com/safety-of-darkroom-photography/">Darkroom ventilation safety</a> — Kodak's recommended darkroom dilution-ventilation rate: ≥10 air changes per hour, or 170 CFM per processor/work station.</li>
 </ol>
+<hr />
+<h2 id="appendix-a-fabrication-drawings">Appendix A. Fabrication Drawings<a class="headerlink" href="#appendix-a-fabrication-drawings" title="Permanent link">&para;</a></h2>
+<p>Shop drawings for the two fabricated light-safe parts: the Fan-A louvre frame and the cooler-inlet baffle box. The fan baffle duct and the Fan B mount are drawn as assemblies on Sheets 2 and 3.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Part</th>
+<th>What it gives the shop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Fan-A louvre box frame</td>
+<td>1/8in 5052-H32 aluminum hat section, 25mm deep: 380mm square back flange with 4× #12 drilling-screw corner holes, 340mm square face with the six 1/4in louvre-stud holes and the 197 × 159mm face opening (the louvre's 7¾ × 6¼in opening, to whole mm)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cooler-inlet light-trap baffle box</td>
+<td>290 × 600 × 172mm box in 1mm galvanized sheet: section and front view (75mm back channel, 80mm gap under the lid-hung baffle, top slot), the flanged back plate on its 2 welded wall bars and 4 M8 bolts, the Ø8in inlet stub and its outside seal, and the cut list</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="TBS-001 Ventilation — Sheet 4: Fan-A Louvre Box Frame (fab blueprint)" src="../assets/ventilation-sheet4.png" /></p>
+<p><img alt="TBS-001 Ventilation — Sheet 5: Cooler-Inlet Light-Trap Baffle Box (fab blueprint)" src="../assets/ventilation-sheet5.png" /></p>
 
 
 

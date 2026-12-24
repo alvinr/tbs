@@ -1205,10 +1205,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#42-mechanism-components" class="md-nav__link">
+  <a href="#42-corner-mechanism-rod-end-cross-slides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.2 Mechanism Components
+        4.2 Corner Mechanism — Rod End + Cross-Slides
       
     </span>
   </a>
@@ -1216,10 +1216,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#43-why-a-rod-end-cross-slides" class="md-nav__link">
+  <a href="#43-rail-mounting-and-transport" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.3 Why a Rod End + Cross-Slides
+        4.3 Rail Mounting and Transport
       
     </span>
   </a>
@@ -1259,17 +1259,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#47-fabrication-detail-sheets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.7 Fabrication Detail Sheets
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1298,52 +1287,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-parts-list" class="md-nav__link">
+  <a href="#7-muslin-magnetic-mount" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Parts List
+        7. Muslin Magnetic Mount
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="7. Parts List">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#71-wall-seat-saddles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.1 Wall-Seat Saddles
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#72-muslin-magnetic-mount" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.2 Muslin Magnetic Mount
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#73-local-socal-metal-sourcing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7.3 Local SoCal Metal Sourcing
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1359,10 +1309,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-source-references" class="md-nav__link">
+  <a href="#9-parts-list-and-sourcing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9. Source References
+        9. Parts List and Sourcing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-source-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Source References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-fabrication-drawings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A. Fabrication Drawings
       
     </span>
   </a>
@@ -2875,6 +2847,7 @@
 <h1 id="film-plane-mechanism-design">Film Plane — Mechanism Design<a class="headerlink" href="#film-plane-mechanism-design" title="Permanent link">&para;</a></h1>
 <h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
 <p>The photosensitive film plane sits against one of the container's 20ft long-side walls, opposite the pinhole wall. This report describes a <strong>view-camera-style moveable film plane</strong> — a mechanism with <strong>four corner carriages</strong> (TL, TR, BL, BR) driven in <strong>coordinated pairs</strong>, carrying a <strong>fixed-size rigid</strong> plane that changes only its angle — allowing tilt, swing, and limited combined movements comparable to a large-format view camera's rear standard.</p>
+<p>The body of the report covers what the mechanism is and why; the shop drawings for every fabricated part are in <a href="#appendix-a-fabrication-drawings">Appendix A</a>.</p>
 <p><strong>System context — container floor plan:</strong>
 The floor plan below shows the film plane rail positions in the context of the complete TBS-001 interior, including left end zone (light trap), processing tray and perimeter walkway in the optical zone, and right end zone (4× IBCs in 2×2 stack, pump manifold on the Corridor Plumbing Panel and the filter skid on the Pinhole Wall Plumbing Panel).</p>
 <p><img alt="TBS-001 Container Floor Plan — All Systems" src="../assets/container-floorplan.png" /></p>
@@ -2926,7 +2899,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 </tr>
 <tr>
 <td>Pinhole position</td>
-<td>X = <!-- BEGIN fact:pinhole_x_mm -->2,454<!-- END fact:pinhole_x_mm -->mm on one 20ft long-side wall, centered on the active film plane</td>
+<td>X = <!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm on one 20ft long-side wall, centered on the active film plane</td>
 <td></td>
 </tr>
 <tr>
@@ -2982,7 +2955,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <td><strong>Compound (limited)</strong></td>
 <td>Tilt + swing together</td>
 <td>100–2,262mm</td>
-<td>Combined tilt+swing within the rail-depth limit (below); the plane twists a few degrees in its own plane, taken up by the spinning input stubs</td>
+<td>Combined tilt+swing within the rail-depth limit (§5); the plane twists a few degrees in its own plane, taken up by the rod-end balls</td>
 </tr>
 <tr>
 <td><strong>Back focus</strong></td>
@@ -2996,48 +2969,56 @@ The floor plan below shows the film plane rail positions in the context of the c
 <p><strong>Maximum swing angle</strong> (single-axis): <strong><!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°</strong> — rail-depth limited ≈ 28.7°.</p>
 <p>Swing is the binding limit because the plane is <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm wide — the same depth travel over a wider span sweeps the corner further along the rail. Combined tilt+swing is further limited — see §5.</p>
 <p>Because the plane is a <strong>fixed-size rigid rectangle</strong>, its physical height stays <strong><!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm at every angle</strong> — it does not grow. Corner <strong>cross-slides</strong> absorb the rigid-rotation arc travel instead, so a single rigid backing panel suffices.</p>
-<p><img alt="Sheet E4 — Movement specification table + bill of materials (Option A rigid plane)" src="../assets/film-plane-e4.png" /></p>
+<p><img alt="Sheet E4 — Movement specification table + bill of materials" src="../assets/film-plane-e4.png" /></p>
 <hr />
 <h2 id="4-mechanism-design">4. Mechanism Design<a class="headerlink" href="#4-mechanism-design" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p><strong>Note:</strong> The drawings and the <a href="../distortion-renders/">distortion renders</a> show <strong>axis tilt/swing</strong>: the rigid plane rotates about its center and <strong>foreshortens</strong> (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat at the far wall is the longest focal length). The renders and the §5 pose table are generated from the same poses. The interactive 3D model <code>models/film-plane-mechanism.skp</code> also reflects this.</p>
 </blockquote>
 <h3 id="41-four-corner-frame">4.1 Four-Corner Frame<a class="headerlink" href="#41-four-corner-frame" title="Permanent link">&para;</a></h3>
-<p>Each corner of the film plane frame rides on its own carriage assembly - driven in coordinated pairs, not independently:</p>
+<p>Each corner of the film plane frame rides on its own carriage assembly, driven in coordinated pairs, not independently:</p>
 <p><img alt="Sheet E2 — Four-Corner Frame Front Elevation" src="../assets/film-plane-e2.png" /></p>
 <ul>
-<li><strong>4 depth rails</strong> — 3×1½" (76×38mm) <strong>6061-T6 aluminum U-channel</strong> — its yield exceeds annealed 304 so strength holds, the ~1mm sag over 2.36m is optically irrelevant at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, and flatness is carried by the ACM backing — one at each corner, running wall-to-wall (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm) along the optical axis. An acetal skate rides inside each; sliding it sets that corner's <strong>depth</strong> (focus / back-focus). The <strong>right</strong> rails are permanently flanged to their wall seats; each <strong>left</strong> rail has a removable section that lifts out for transport. Every rail, removable section and stub included, is cut from one 8 ft stick with no length splice, so the skate rolls on an unbroken channel.</li>
-<li><strong>4 acetal skates</strong> — a 4-wheel skate per corner: <strong>Ø32 acetal load rollers</strong> gravity-seated on the channel's bottom flange plus <strong>Ø20 keeper rollers</strong> captive under the top flange, all on <strong>Ø10 304 axles</strong>, carrying the corner's carriage plate.</li>
-<li><strong>Six locks for the whole plane</strong> — a rigid plane has six degrees of freedom, so it needs six locks, not four per corner. <strong>Rail brakes</strong> lock the skate to the U-channel at <strong>BL, BR and TR</strong>; TL has none and follows the plane. BL and BR are toggle clamps (5128A63) on a seat angle, pinching the top flange against the load rollers. TR has only 50mm to the ceiling, so it is a star knob (2907T56) turned down to a stop, with disc springs holding its pad at about 200 N — the toggle's force, and within the acetal keeper roller's contact limit. Three <strong>M6 clamping levers</strong>, all at the bottom within reach, lock the cross-slides: <strong>X at BL, Z at BL and BR</strong>. There are no leadscrews and no twist locks. The two Z levers hold the plane's weight (263 N each) by friction; a lever tightened by hand grips about 825 N (safety factor about 3), which a finger-tight thumb screw cannot. The locks hold for the exposure and for transport.</li>
-<li><strong>8 corner cross-slides</strong> — a <strong>Z (tilt)</strong> slide plus an <strong>X (swing)</strong> slide at each corner, each a <strong>304 stainless flat bar (¼"×1½")</strong> captured on <strong>UHMW self-lube pads</strong> with an adjustable brass-tip <strong>gib</strong>. The Z slide (530mm) and X slide (390mm) absorb the in-plane travel that a <strong>rigid</strong> rotation forces on each corner — up to 444mm in Z and 291mm in X anywhere inside the rail-depth tilt + swing limit (§5); the bar length = that travel + the carriage + its rest offset. Both slides run <strong>outside</strong> the frame's swept footprint (the frame turns about each U-joint), so the film plane stays a <strong>fixed-size flat rectangle</strong> instead of stretching; the gib drag holds the gravity-loaded vertical axis while the clamp is set.</li>
-<li><strong>Film plane frame</strong> — welded 2"×2"×1/8" plain-6061 aluminum angle, kept as an <strong>expendable part</strong> (bare 6061 corrodes slowly in the splash-not-immersed cyanotype zone, so the angle is replaced when it pits; the ACM backing carries the flatness), a <strong>FIXED-SIZE rigid rectangle, <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm</strong> (rail span × film-plane height). Each corner connects to its cross-slide stack through a <strong>single universal joint</strong> (Belden SSNBUJ750x3/8KB, stainless, with an integral factory boot). The U-joint supplies the two angular degrees of freedom (tilt + swing) while the cross-slides supply the translation. The joint bolts to the frame through a <strong>304 stainless corner gusset</strong> (a flat ¼" L-plate, detailed below) and to the X-slide carriage on 3/8" 304 stub shafts held in McMaster 4040N12 supports (see Sheet E5). Together they let the rigid plane tilt and swing without the frame ever changing size. The following diagrams show the range of movements of the film plane.</li>
+<li><strong>4 depth rails</strong> — 3×1½" (76×38mm) <strong>6061-T6 aluminum U-channel</strong> — its yield exceeds annealed 304 so strength holds, the ~1mm sag over 2.36m is optically irrelevant at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, and flatness is carried by the ACM backing — one at each corner, running wall-to-wall (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm) along the optical axis. An acetal skate rides inside each; sliding it sets that corner's <strong>depth</strong> (focus / back-focus). The <strong>right</strong> rails are permanently fixed to their wall seats; each <strong>left</strong> rail has a removable section that lifts out for transport (§4.3). Every rail, removable section and stub included, is cut from one 8 ft stick with no length splice, so the skate rolls on an unbroken channel. Each rail carries two <strong>¼in square 6061 lip bars</strong>, one on the bottom flange at its toe and one hanging under the top flange, fixed with M3 flat-heads through the flange, heads flush on its outer face (Sheet F2 Detail L). They are the faces the skate's guide rollers bear on, so they are match-drilled at assembly with the guides in place, setting 0.1–0.2mm of guide play.</li>
+<li><strong>4 acetal skates</strong> — a 4-wheel skate per corner: <strong>Ø32 acetal load rollers</strong> gravity-seated on the channel's bottom flange plus <strong>Ø28.6 (1⅛in) acetal keeper rollers</strong> captive 2.4mm under the top flange, all on <strong>Ø10 304 axles</strong> at a 60mm pitch, carrying the corner's <strong>¼in 6061-T6 carriage plate</strong> (Sheet F3). The film-corner load acts about 121mm inboard of the rail, which makes a couple of about 33 N·m about the rail at each bottom corner. Two <strong>guide rollers</strong> take it: 6001-2RS 440C ball bearings (12 × 28 × 8mm) on vertical Ø12 pins in a milled 6061 C bracket off the carriage plate, at the skate center between the roller pairs. The bottom guide runs 2mm above the bottom flange and the top guide 0.5mm under the top flange, each between the web and that flange's lip. The gravity couple pushes the bottom guide onto the web and the top guide onto the top lip, about 600 N each over a 55mm arm. The contact on the 6061 is about 324 MPa on the web and 374 MPa on the top lip (Johnson line contact), against about 461 MPa onset of yield. A reversed couple, for example a transport shock, uses the other two faces. The acetal rollers carry only the weight, as before. The keepers are large enough that their row sits low and their axles clear the top lip by 3.3mm. On uplift the top guide, 0.5mm under the top flange, is the first stop, not the keepers. Its outer ring takes the load axially: a 2 g transport shock lifts a bottom corner with about 270 N, against the bearing's roughly 940 N static axial capacity. The keepers, 2.4mm under the flange, are the backstop. The figures are computed and checked in <code>fp_corner_load.py</code> (C5); assembly is on Sheet F3 Detail G.</li>
+<li><strong>Six locks for the whole plane</strong> — a rigid plane has six degrees of freedom, so it needs six locks, not four per corner. <strong>Rail brakes</strong> lock the skate to the U-channel at <strong>BL, BR and TR</strong>; TL has none and follows the plane. BL and BR are toggle clamps (5128A63) on a seat angle, pinching the top flange against the load rollers; the angle's 1½in ledge leg is left uncut, so the clamp's M4 taps keep twice their diameter to its edge. TR has only 50mm to the ceiling, so it is a star knob (2907T56) turned down until its hub bottoms on a 6mm tapped ledge. Two DIN 2093 series C disc springs (18 × 9.2 × 0.45mm, stainless) stacked in series in a welded cup sit between the stud and the UHMW pad. At the stop they hold the pad at <!-- BEGIN fact:fp_tr_brake_force -->197<!-- END fact:fp_tr_brake_force --> N, the toggle's force and within the acetal keeper roller's contact limit. Series C springs are nearly flat near full deflection, so ±0.3mm of stack-up only moves the load between 171 and 206 N (Sheet F3 View C; load per <a href="https://fasten.it/en/norms/norm/din_2093">DIN 2093 / EN 16983</a>). Three <strong>M6 clamping levers</strong>, all at the bottom within reach, lock the cross-slides: <strong>X at BL, Z at BL and BR</strong>. There are no leadscrews and no twist locks. The two Z levers hold the plane's weight (about half the moving mass each, §4.4) by friction; a lever tightened by hand grips about 825 N (safety factor about 3), which a finger-tight thumb screw cannot. The locks hold for the exposure and for transport.</li>
+<li><strong>8 corner cross-slides</strong> — a <strong>Z (tilt)</strong> slide plus an <strong>X (swing)</strong> slide at each corner, each a <strong>304 stainless flat bar (¼"×1½")</strong> captured on <strong>UHMW self-lube pads</strong> with an adjustable brass <strong>gib</strong> (two M6 set screws each). The carriages that ride them are cut from stock 304 bar and keep its delivered section — the X carriage from 2 × 2in square bar, the Z carriage from ¾ × 2½in flat bar — so only their slots, the hanger notch and the taps are machined (Sheet F5). The Z slide (530mm) and X slide (390mm) absorb the in-plane travel that a <strong>rigid</strong> rotation forces on each corner anywhere inside the rail-depth tilt + swing limit (§5); the bar length = that travel + the carriage + its rest offset. Both slides run <strong>outside</strong> the frame's swept footprint (the frame turns about each corner's rod end), so the film plane stays a <strong>fixed-size flat rectangle</strong> instead of stretching; the gib drag holds the gravity-loaded vertical axis while the lever is set.</li>
+<li><strong>Film plane frame</strong> — welded 2"×2"×1/8" plain-6061 aluminum angle, kept as an <strong>expendable part</strong> (bare 6061 corrodes slowly in the splash-not-immersed cyanotype zone, so the angle is replaced when it pits; the ACM backing carries the flatness), a <strong>FIXED-SIZE rigid rectangle, <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm</strong>. Each corner connects to its cross-slide stack through a <strong>super-swivel rod end</strong> (§4.2), which supplies the two angular degrees of freedom (tilt + swing) while the cross-slides supply the translation, so the rigid plane tilts and swings without the frame ever changing size.</li>
 </ul>
 <p><img alt="Sheet E1 — Plan view" src="../assets/film-plane-e1.png" /></p>
 <p>The plan view shows the full swing range. Both side rails give the same range, so the plane can swing equally either way.</p>
 <p><img alt="Sheet E3 — Elevations" src="../assets/film-plane-e3.png" /></p>
 <p>The side elevation shows the full tilt range. The top and bottom rails give the same range, so the plane can tilt equally either way.</p>
-<h3 id="42-mechanism-components">4.2 Mechanism Components<a class="headerlink" href="#42-mechanism-components" title="Permanent link">&para;</a></h3>
-<p>Sheet E5 is the master hardware drawing; the sections below cover each part.</p>
+<h3 id="42-corner-mechanism-rod-end-cross-slides">4.2 Corner Mechanism — Rod End + Cross-Slides<a class="headerlink" href="#42-corner-mechanism-rod-end-cross-slides" title="Permanent link">&para;</a></h3>
+<p>The film plane is a <strong>fixed-size rigid rectangle</strong>; tilt and swing are a true <strong>rigid-body rotation</strong> of that rectangle. A rigid rotation moves each corner along an arc — partly along its depth rail and partly <em>across</em> it (in X and Z). The <strong>2-axis cross-slide</strong> absorbs that across-rail travel, and a <strong>super-swivel rod end</strong> (McMaster 6960T25) at each corner takes up the angular change so nothing binds. The ½in bolt through the rod end's ball lies on the <strong>tilt</strong> axis, so tilt turns freely on it; the ball tips up to ±32.5° in its housing for <strong>swing</strong>, which never exceeds 28° inside the rail limit. The rod end is made to carry load while it articulates (16,200 lb static rating, PTFE-lined, no lubrication). A neoprene boot keeps the cyanotype splash off its zinc plating.</p>
+<p>Sheet E5 is the master hardware drawing for one corner: the skate in its channel, the carriage, the rail brake and the cross-slide stack.</p>
 <p><img alt="Sheet E5 — Hardware detail" src="../assets/film-plane-e5.png" /></p>
-<h3 id="43-why-a-rod-end-cross-slides">4.3 Why a Rod End + Cross-Slides<a class="headerlink" href="#43-why-a-rod-end-cross-slides" title="Permanent link">&para;</a></h3>
-<p>The film plane is a <strong>fixed-size rigid rectangle</strong>; tilt and swing are a true <strong>rigid-body rotation</strong> of that rectangle. A rigid rotation moves each corner along an arc — partly along its depth rail and partly <em>across</em> it (in X and Z). The <strong>2-axis cross-slide</strong> absorbs that across-rail travel, and a <strong>super-swivel rod end</strong> (McMaster 6960T25) at each corner takes up the angular change so nothing binds. The ½in bolt through the rod end's ball lies on the <strong>tilt</strong> axis, so tilt turns freely on it; the ball tips up to ±32.5° in its housing for <strong>swing</strong>, which never exceeds 28° inside the rail limit. The rod end is a part made to carry load while it articulates (16,200 lb static rating, PTFE-lined, no lubrication) — a power-transmission universal joint was the earlier choice and was retired for this reason. A neoprene boot keeps the cyanotype splash off its zinc plating.</p>
-<p>Each corner connects through a <strong>304 stainless corner gusset</strong> — a flat ¼" L-plate lying on the frame back, bolted to both 6061 frame members. A <strong>clevis U</strong>, cut from 2 × 2in 304 square tube, bolts to the gusset; the rod end's ball sits between its legs on the bolt, and its ½-20 shank passes through a Ø13 hole in the hanger plate on the <strong>X (swing) slide</strong>, clamped by a jam nut each side (sliding the shank before tightening sets each corner's depth for plane flatness) — so the corner is <em>carried by</em> the slide <strong>through</strong> the rod end. The gusset is steel because the joint funnels the whole corner load into a few bolts. The <strong>Z carriage</strong> is a C: two 3mm lips hook behind the green bar's edges so it can't lift off the bar, and the J1 spacer is a plain ¾ × 1in bar, narrower than the gap between the lips, so they run past where the bar is screwed down. Sheet E6 details this connection square-on and in section; Sheet F12 is the clevis.</p>
+<p>Each corner connects through a <strong>304 stainless corner gusset</strong> — a flat ¼" L-plate lying on the frame back, bolted to both 6061 frame members. A <strong>clevis U</strong>, cut from 2 × 2in 304 square tube, bolts to the gusset; the rod end's ball sits between its legs on the bolt, and its ½-20 shank passes through a Ø13 hole in the hanger plate on the <strong>X (swing) slide</strong>, clamped by a jam nut each side (sliding the shank before tightening sets each corner's depth for plane flatness) — so the corner is <em>carried by</em> the slide <strong>through</strong> the rod end. The gusset is steel because the joint funnels the whole corner load into a few bolts. The <strong>Z carriage</strong> is a C: two 3mm lips hook behind the green bar's edges so it can't lift off the bar, and the J1 spacer is a plain ¾ × 1in bar, narrower than the gap between the lips, so they run past where the bar is screwed down. Sheet E6 details this connection square-on and in section.</p>
 <p><img alt="Sheet E6 — Frame + ACM ↔ rod end ↔ X-slide connection detail" src="../assets/film-plane-e6.png" /></p>
-<p>Sheet E7 shows how the depth rails mount: the right rails run fixed wall to wall, and each left rail splits into a fixed stub and a removable section that lifts out for transport.</p>
+<h3 id="43-rail-mounting-and-transport">4.3 Rail Mounting and Transport<a class="headerlink" href="#43-rail-mounting-and-transport" title="Permanent link">&para;</a></h3>
+<p>Each of the <strong>8 rail ends</strong> anchors to the container:</p>
+<ul>
+<li><strong>4 wall-seat saddles</strong> — a back-plate, a horizontal seat the rail end rests on, an upstand it butts against and a triangular gusset, <strong>through-bolted with a 4-bolt pattern to an exterior wall plate</strong> (Sheet F9). They carry TR at both walls and the left rails at the pinhole wall.</li>
+<li><strong>2 combined corner plates</strong> — at each bottom-right corner (near and far) the film plane and the right walkway terminate at the same wall station, so a single <strong>3/8in combined corner plate</strong> seats both: the <strong>bottom film rail (BR) on a 60mm, ½in-thick rail seat</strong> and the <strong>right walkway long beam on a welded L-cleat seat</strong> (Sheet F11), bolted through the wall with a shared interior/exterior plate pair. The plate is single-sourced in the walkway generator (<code>fp_combined_corner_plate</code>) and reused by both the film-plane and walkway 3D models; see <a href="../walkway-report/">Walkway Report</a> §4.3.</li>
+<li><strong>2 far-left flanges</strong> — the two far-left (rear) rail ends stand beside the Ø89 pivot post, where a full saddle would not fit. Each stub sits on a <strong>gusseted seat welded to a flange</strong>, screwed down with two M8 flat-heads, and the flange is bolted to the far wall through an exterior backing plate with <strong>4× M12×75</strong> (91280A734, the one wall-bolt length; no shims needed). The stub is a cantilever off the wall and the post carries none of it. The governing case is the skate standing at the removable/stub cut with half the moving mass under a 2 g shock: the weakest point, the aluminum rail flange under the screw head, keeps a safety factor of 1.7, and the welds, bolts and wall sheet keep more than 3. Both flanges go on the wall <strong>before</strong> the hinged panel's pivot-post unit, which then stands in front of their bolts. TL and BL are the same part.</li>
+</ul>
+<p><strong>Clear of the container's top side rails.</strong> Along the top of both side walls the container's own rail stands about 30mm inboard of the wall, so nothing at the end of a top film rail can rise beside the wall. The top flange and upper web of TL and TR are coped off at each wall (Sheet F2 Detail K), and every plate, upstand and bolt stops at the same height, 50mm above the rail's bottom face (Sheets E8, F9, F10). The bottom saddle and flange are identical parts, so there is one set of drawings; the bottom rails are not coped. The container rail is an assumed 60 × 60mm section, so <strong>measure it before cutting</strong>. The joints take an underside up to 11mm lower than assumed. They take almost nothing further inboard, because the cope can't start any closer to the pinhole: the top flange still has to back the far keeper roller with the plane racked fully back.</p>
+<p><strong>Finish.</strong> The saddles and far-left flange brackets (A36) are welded and drilled in the shop, then powder-coated flat black in the same batch as the walkway steel and the IBC frame (<a href="../walkway-report/#10-fabrication-schedules">Walkway Report §10</a>); the dowel and tapped holes are masked. Their exterior wall plates are painted with the container (Clean Metal Primer + flat-black enamel).</p>
+<p>The container shell carries the lateral rigidity, so no cross-cage is needed. The wall is one 1.6mm corrugated sheet, so every wall through-bolt carries a steel <strong>crush sleeve</strong> (1in OD × 0.188in wall) that fills the corrugation hollow behind the exterior plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (the shared detail and check are in <a href="../walkway-report/#31-cantilever-bracket-design">Walkway §3.1</a>). The saddles cost ~110mm of carriage travel at each end, which the design does not need.</p>
+<p><strong>Right vs left.</strong> The <strong>right</strong> rails (TR + BR) are <strong>permanently fixed</strong>: each rail end sits on its seat and two M8 flat-heads screw it down. Each <strong>left</strong> rail (TL + BL) is split near the pivot post: a fixed <strong>stub</strong> (about 220mm) stays screwed to its seat on the far wall, and the <strong>removable section</strong> (about 2,120mm) lifts out with no tools so the hinge panel can swing for transport. Its near end drops onto two Ø8 dowels in the saddle seat, which locate the section; its far end rests on a 304 L bracket bolted under the stub. Each end is held by one M6 thumb screw threaded into a tap in the rail. At the near end the screw goes in from the cargo-door side through a triangular side gusset welded to the saddle seat and its upstand; at the far end it comes up through the L bracket's bottom leg into the rail's bottom flange, where you can see the hole line up. The far end has no dowel.</p>
 <p><img alt="Sheet E7 — Rail mounting and the left-rail transport lift-out" src="../assets/film-plane-e7.png" /></p>
+<p><img alt="Sheet E8 — Far-left (rear) rail bracket → far-wall attachment, clear of the container top side rail" src="../assets/film-plane-e8.png" /></p>
+<p><strong>Transport.</strong> The light lock is offset and exits through the hinge-panel punch-out bay rather than rotating within the rail span. For transport the panel + drum <strong>swing ~56°</strong> about the pivot and the drum cage sweeps through the left rail line, so the <strong>two left removable rail sections and the muslin screen come out first</strong>; the rail sections stow on the far walkway grating, and re-seat to the film datum on their near-end dowels and far L brackets on re-deployment. See <a href="../hinged-panel-report/">Hinged Panel Report</a> §5.4 for the conversion sequence and the <a href="../operating-manual/">Operating Manual</a> for the steps.</p>
 <h3 id="44-cross-slide-load-case">4.4 Cross-Slide Load Case<a class="headerlink" href="#44-cross-slide-load-case" title="Permanent link">&para;</a></h3>
 <p>The cross-slide travel and load follow from the rotation geometry and the moving mass (Sheet E10):</p>
 <ul>
 <li><strong>Travel</strong> — the Z (tilt) and X (swing) strokes = (half-dimension) × (1 − cos angle), rotating about the plane center: Z = (FP_H/2)(1 − cos 40°) = <strong>245 mm</strong> and X = (FP_W/2)(1 − cos 28°) = <strong>257 mm</strong>, matching <code>XSLIDE_Z_TRAVEL</code> / <code>XSLIDE_X_TRAVEL</code> exactly.</li>
-<li><strong>Load</strong> — the ~56 kg moving plane (frame, ACM, magnets, wet muslin, corner gussets) hangs on the two <strong>bottom</strong> corners: with the C2 locks only the bottom Z levers hold Z, so each bottom corner carries <strong>W/2 ≈ 277 N</strong> and the top corners carry no weight. The governing case is the horizontal X (swing) slide in bending at full extension (the Z slide takes gravity axially). <strong>The cross-slide bars are mounted deep</strong> — the 38.1 mm dimension in the load direction — giving <strong>safety factor ≈ 4.6 (2.3 at 2×)</strong>, deflection ≈ 0.3 mm; mounted flat the bar would fail. The <strong>J2 weld</strong> (X bar → Z carriage) is a <strong>6 mm fillet all round</strong>: SF ≈ 5.3, 2.7 at 2× (Sheet E10, C4).</li>
+<li><strong>Load</strong> — the ~56 kg moving plane (frame, ACM, magnets, wet muslin, corner gussets) hangs on the two <strong>bottom</strong> corners: only the bottom Z levers hold Z, so each bottom corner carries half the weight and the top corners carry none. The governing case is the horizontal X (swing) slide in bending at full extension (the Z slide takes gravity axially). <strong>The cross-slide bars are mounted deep</strong> — the 38.1 mm dimension in the load direction — which gives the safety factor shown on Sheet E10; mounted flat the bar would fail. The <strong>J2 weld</strong> (X bar → Z carriage) is a <strong>6 mm fillet all round</strong>.</li>
 </ul>
 <p><img alt="Sheet E10 — Corner load case: cross-slide travel + bending safety factor" src="../assets/film-plane-e10.png" /></p>
-<ul>
-<li><strong>Rear-corner attachment</strong> — the two far-left (rear) rail ends land at the Ø89 pivot post, which carries their weight (the stub is anchored to it). Each is tied to the far wall by a <strong>flange + exterior backing plate + 4× M12×75</strong> (the 50mm grip is too long for the M12×70 used elsewhere) — the rail END butts the flange's inner face — with the bolt gauge narrowed so the bolts clear the post, and the bracket kept below the roof-mount plate (a full saddle would foul it). No seat/gusset: it's a lateral tie, not a load-bearing seat.</li>
-</ul>
-<p><img alt="Sheet E8 — Far-left (rear) rail bracket → pivot-post + far-wall attachment" src="../assets/film-plane-e8.png" /></p>
 <h3 id="45-positioning">4.5 Positioning<a class="headerlink" href="#45-positioning" title="Permanent link">&para;</a></h3>
-<p>Each corner is positioned by hand: the acetal skate rolls along its U-channel to the target depth, the Z and X cross-slides take up the rotation arc, then the three <strong>rail brakes</strong> (BL, BR, TR) lock the skates and the three <strong>slide levers</strong> (BL X, BL Z, BR Z) lock the cross-slides. The gib drag holds the vertical (Z) axis while the levers are set; with six locks set the twist needs none.</p>
+<p>Each corner is positioned by hand: the acetal skate rolls along its U-channel to the target depth, the Z and X cross-slides take up the rotation arc, then the three <strong>rail brakes</strong> (BL, BR, TR) lock the skates and the three <strong>slide levers</strong> (BL X, BL Z, BR Z) lock the cross-slides. The gib drag holds the vertical (Z) axis while the levers are set; with six locks set the twist needs none. The X take-up is not centered by any mechanism: the split between the left and right X carriages is set by eye, because the camera is an artistic device, not a measuring instrument.</p>
+<p><strong>Rack-back stop and focus datum.</strong> Each rail carries a hard stop at its far end: a ¼in 6061 block across the channel, cut from ¼ × 1in bar and trimmed to 13mm tall, bolted to the web with 2× M4 flat-heads and faced with UHMW toward the pinhole (Sheet F2 Detail S, Sheet E7). Its face sits at the carriage plate's far edge with the plane racked to FP_Y, so pushing all four corners back until the plates touch the stops sets the film at the far rail limit FP_Y, the full <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm focal length. That makes FP_Y the repeatable focus datum. At FP_Y the far load roller and the far keeper both reach past the stop face, so the block sits in the band between them, about 1mm above the web centerline: the load roller passes beneath it and the keeper above, each with 2.9mm to spare. It is also clear of the TR brake cup and the flush far-seat M8 heads, and the wall bolts at the rail ends stand beside it (the carriage plate stops 7mm short of the far-left bolt heads). At every corner the carriage plate meets the stop before anything else touches; the next-nearest part is the BR X carriage, 3.2mm short of the far corner plate.</p>
 <p>The setting procedure is in <a href="../operating-manual/#19-film-plane-tilt-swing-and-focus">Operating Manual §1.9</a>.</p>
 <p><strong>Named movement modes:</strong>
 - <strong>Pure tilt</strong>: the two top corners (TL + TR) move together to one depth; the two bottom corners (BL + BR) together to another.
@@ -3047,36 +3028,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <p>The three rail brakes and three slide levers fix the plane completely, so a set position holds through the exposure and through transport.</p>
 <h3 id="46-fixed-size-plane-no-variable-geometry">4.6 Fixed-Size Plane — No Variable Geometry<a class="headerlink" href="#46-fixed-size-plane-no-variable-geometry" title="Permanent link">&para;</a></h3>
 <p>Because the plane is a <strong>fixed-size rigid rectangle</strong>, its physical dimensions never change: the along-plane height stays <strong><!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm at every tilt angle</strong>. The arc travel that the rotation forces on each corner is taken up entirely by the <strong>cross-slides</strong> (≈245mm Z at max tilt, ≈257mm X at max swing), not by the frame.</p>
-<p><strong>Single rigid backing panel:</strong> the backing is <strong>one flat ACM (aluminum composite) sheet, <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm</strong>, bonded to the rear of the angle frame — the panel simply rotates with the rigid plane.</p>
-<h3 id="47-fabrication-detail-sheets">4.7 Fabrication Detail Sheets<a class="headerlink" href="#47-fabrication-detail-sheets" title="Permanent link">&para;</a></h3>
-<p>Sheets F1–F12 take each corner-mechanism part to shop-buildable detail — cut lengths, section profiles, hole coordinates, weld schedules, and the corner fastener schedule. (The rail brakes and the rod end are purchased parts detailed in-assembly on Sheets E5 and E6, so they get no standalone sheet.)</p>
-<p>The color assembly/mechanism views come first; the monochrome single-part dimensional layouts close the set (Sheets F4–F9 are the pure single-part fab sheets).</p>
-<ul>
-<li><strong>Sheet F1 — Corner assembly:</strong> the exploded build sequence and the full corner fastener schedule.</li>
-<li><strong>Sheet F2 — Depth rail:</strong> 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks, with the dowel, tapped and countersunk screw holes.</li>
-<li><strong>Sheet F3 — Acetal skate:</strong> the tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end) + the 6061 carriage-plate hole coordinates.</li>
-<li><strong>Sheet F4 — Cross-slide parts:</strong> the Z (tilt) and X (swing) 304 flat bars, the brass gib, the UHMW pads and the J1 spacer.</li>
-<li><strong>Sheet F7 — Corner gusset:</strong> the laser-cut ¼" 304 flat L-plate profile + drilling layout with hole coordinates — the U-joint mount (lies flat on the frame back, bolts to both frame members).</li>
-<li><strong>Sheet F8 — Frame weldment:</strong> the 2×2×⅛" 6061 angle frame to scale, the 4 corner welds (the only joints), and the member section with ACM backing.</li>
-<li><strong>Sheet F5 — X + Z carriages:</strong> the notched X block and open-U Z block, slots, J2 weld and lever tapping.</li>
-<li><strong>Sheet F6 — Hanger plate:</strong> the 3/8in 304 plate with the spin-bushing bore.</li>
-<li><strong>Sheet F9 — Wall-seat saddle (ICP-11):</strong> the A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left drop-in seat variant (dowels + welded side gusset).</li>
-<li><strong>Sheet F10 — Left-rail lift-out hardware:</strong> the 304 L bracket (dowels + thumb screw), the far flange and exterior plate.</li>
-<li><strong>Sheet F11 — BR combined corner plate:</strong> plate, walkway shelf + upstand, the tapped BR rail seat, exterior plate.</li>
-<li><strong>Sheet F12 — Corner clevis U:</strong> a 36mm ring of 2×2×0.18in 304 tube with one wall cut off — the bolt hole and base screws.</li>
-</ul>
-<p><img alt="Sheet F1 — Corner assembly (exploded) + fastener schedule" src="../assets/film-plane-f1.png" /></p>
-<p><img alt="Sheet F2 — Depth rail: 3×1½&quot; 6061-T6 U-channel cut list (6 pieces) + dowel, nut and screw holes" src="../assets/film-plane-f2.png" /></p>
-<p><img alt="Sheet F3 — Acetal skate: tapped Ø10 axles + 6061 carriage-plate hole coordinates" src="../assets/film-plane-f3.png" /></p>
-<p><img alt="Sheet F4 — Cross-slide stack: Z + X 304 flat bars, deep-mount section, gib, stroke" src="../assets/film-plane-f4.png" /></p>
-<p><img alt="Sheet F5 — X + Z carriages: notched X block, open-U Z block, J2 weld" src="../assets/film-plane-f5.png" /></p>
-<p><img alt="Sheet F6 — X-carriage hanger plate" src="../assets/film-plane-f6.png" /></p>
-<p><img alt="Sheet F7 — Corner gusset: laser-cut ¼&quot; 304 flat L-plate drilling layout — the clevis mount" src="../assets/film-plane-f7.png" /></p>
-<p><img alt="Sheet F8 — Frame weldment: 2×2×⅛&quot; 6061 angle frame, the 4 corner welds, member section + ACM backing" src="../assets/film-plane-f8.png" /></p>
-<p><img alt="Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment front + side, exterior plate" src="../assets/film-plane-f9.png" /></p>
-<p><img alt="Sheet F10 — Left-rail lift-out hardware: 304 L bracket, far flange" src="../assets/film-plane-f10.png" /></p>
-<p><img alt="Sheet F11 — BR combined corner plate: film rail + walkway right beam" src="../assets/film-plane-f11.png" /></p>
-<p><img alt="Sheet F12 — Corner clevis U: 2×2×0.18in 304 tube ring, bolt hole + base screws" src="../assets/film-plane-f12.png" /></p>
+<p><strong>Rigid backing:</strong> the backing is <strong>four full-height 3mm ACM (aluminum composite) strips</strong> covering the <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm frame, butt-seamed and battened behind, screwed to the angle frame with M4 × 8 flat heads into threads tapped through the ⅛in frame leg. Those aluminum threads are for occasional removal only — the backing stays on the frame from one season to the next. The backing simply rotates with the rigid plane.</p>
 <hr />
 <h2 id="5-tilt-swing-configurations">5. Tilt / Swing Configurations<a class="headerlink" href="#5-tilt-swing-configurations" title="Permanent link">&para;</a></h2>
 <p>The plane stays flat at all times, so it is always a single tilt <strong>or</strong> swing (or a limited combination). Corner depths below are about the <strong>mid-rail center (1,181mm)</strong> — add the focus offset to reposition the whole plane. Film height is <strong>constant</strong>.</p>
@@ -3110,8 +3062,8 @@ The floor plan below shows the film plane rail positions in the context of the c
 <tr>
 <td>C1</td>
 <td>Mild tilt</td>
-<td>994</td>
-<td>994</td>
+<td>995</td>
+<td>995</td>
 <td>1364</td>
 <td>1364</td>
 <td>11°</td>
@@ -3121,8 +3073,8 @@ The floor plan below shows the film plane rail positions in the context of the c
 <tr>
 <td>C2</td>
 <td>Strong tilt</td>
-<td>666</td>
-<td>666</td>
+<td>667</td>
+<td>667</td>
 <td>1677</td>
 <td>1677</td>
 <td>31.5°</td>
@@ -3154,10 +3106,10 @@ The floor plan below shows the film plane rail positions in the context of the c
 <tr>
 <td>C5</td>
 <td>Strong swing</td>
-<td>473</td>
-<td>1884</td>
-<td>473</td>
-<td>1884</td>
+<td>474</td>
+<td>1883</td>
+<td>474</td>
+<td>1883</td>
 <td>0°</td>
 <td>20°</td>
 <td>+0.0°</td>
@@ -3165,9 +3117,9 @@ The floor plan below shows the film plane rail positions in the context of the c
 <tr>
 <td>C6</td>
 <td>Max swing</td>
-<td>208</td>
+<td>209</td>
 <td>2144</td>
-<td>208</td>
+<td>209</td>
 <td>2144</td>
 <td>0°</td>
 <td>28°</td>
@@ -3176,10 +3128,10 @@ The floor plan below shows the film plane rail positions in the context of the c
 <tr>
 <td>C7</td>
 <td>Max tilt + swing</td>
-<td>109</td>
+<td>110</td>
 <td>969</td>
 <td>1363</td>
-<td>2223</td>
+<td>2222</td>
 <td>40°</td>
 <td>17°</td>
 <td>-7.6°</td>
@@ -3187,8 +3139,8 @@ The floor plan below shows the film plane rail positions in the context of the c
 <tr>
 <td>C8</td>
 <td>Max swing + tilt</td>
-<td>102</td>
-<td>2037</td>
+<td>103</td>
+<td>2036</td>
 <td>314</td>
 <td>2248</td>
 <td>7°</td>
@@ -3200,7 +3152,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <p><em>Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.</em></p>
 <!-- END filmpose:pose-table -->
 
-<p><strong>Combined tilt+swing limit — set by rail depth:</strong> the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the U-joint bend stays below its <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->° rating, and the motion check (<code>check_film_plane_motion.py</code>) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's U-joint input stub turns in its spin bushing to allow it.</p>
+<p><strong>Combined tilt+swing limit — set by rail depth:</strong> the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the rod-end ball stays inside its ±32.5° cone, and the motion check (<code>check_film_plane_motion.py</code>) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's rod-end ball turns to allow it.</p>
 <!-- BEGIN filmpose:combined-limit -->
 <table>
 <thead>
@@ -3225,7 +3177,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <td>26.5°</td>
 <td></td>
 <td>25°</td>
-<td>13°</td>
+<td>13.5°</td>
 </tr>
 <tr>
 <td>20°</td>
@@ -3259,38 +3211,119 @@ The floor plan below shows the film plane rail positions in the context of the c
 <p><img alt="Distortion summary" src="../assets/film-plane-distortion-summary.png" /></p>
 <p>The projection geometry and every render are in <a href="../distortion-renders/">Film Plane Distortion</a>.</p>
 <hr />
-<h2 id="7-parts-list">7. Parts List<a class="headerlink" href="#7-parts-list" title="Permanent link">&para;</a></h2>
-<p>See the <strong><a href="../master-shopping-list/?system=film">Master Shopping List, filtered to the film-plane system</a></strong> for the same parts with suppliers, current prices, and click-to-sort/filter.</p>
-<p><em>The wall-seat saddle design (ICP-11–14) is described below; all film-plane hardware is in the Master Shopping List linked above.</em></p>
-<h3 id="71-wall-seat-saddles">7.1 Wall-Seat Saddles<a class="headerlink" href="#71-wall-seat-saddles" title="Permanent link">&para;</a></h3>
-<p>Each of the <strong>8 rail ends</strong> anchors to the container — <strong>4 of them</strong> with a standalone <strong>IBC-style wall-seat saddle</strong> (a back-plate + horizontal seat the rail end rests on + triangular gusset, dims reused from the IBC frame wall seats, <strong>through-bolted with a 4-bolt pattern to an exterior wall plate</strong>), and <strong>the 2 bottom-right ends (BR, near + far)</strong> with a <strong>combined corner plate shared with the right walkway</strong> (see below), and <strong>the 2 far-left ends</strong> on the pivot post (the rear-corner attachment, §4.4). The container shell carries the lateral rigidity, so no cross-cage is needed. The wall is one 1.6mm corrugated sheet, so every wall through-bolt (M12×70 on the saddles, M12×75 on the far-left flanges) carries a steel <strong>crush sleeve</strong> (1in OD × 0.188in wall) that fills the corrugation hollow behind the exterior plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (the shared detail and check are in <a href="../walkway-report/#31-cantilever-bracket-design">Walkway §3.1</a>). The saddles cost ~110mm of carriage travel at each end, which the design does not need. The rails run the full width <strong>saddle-to-saddle</strong> (Yd 0 → C_WID).</p>
-<p><strong>Right vs left.</strong> The <strong>right</strong> rails (TR + BR) are <strong>permanently bolted</strong> into place. Each <strong>left</strong> rail (TL + BL) is split near the pivot post: a fixed <strong>stub</strong> (about 272mm) stays anchored at the pivot post and far wall, and the <strong>removable section</strong> (about 2,090mm) lifts out with no tools so the hinge panel can swing for transport. At each end the rail drops onto two Ø8 dowels and an M6 thumb screw threads into a tap in the rail. At the near end the screw goes in from the cargo-door side through a triangular side gusset welded to the saddle seat and its upstand (Sheet F9 View D); at the far end it comes up through the bottom leg of a 304 L bracket under the stub, where you can see the hole line up (Sheets E7, F10).</p>
-<p><strong>Combined corner plate.</strong> At each bottom-right corner (near and far) the film plane and the right walkway terminate at the same wall station, so a single <strong>10mm combined corner plate</strong> seats both — the <strong>bottom film rail (BR) on a 150mm seat</strong> and the <strong>right walkway long beam on a 70mm seat</strong> — bolted through the wall with a shared interior/exterior plate pair. The BR rail has <strong>no separate wall-seat saddle</strong> at these corners and no end flange: its end butts the plate and two M8 flat-heads screw it down to the seat (Sheet F11). The plate is single-sourced in the overview generator (<code>fp_combined_corner_plate</code>) and reused by both the film-plane and walkway 3D models; the film-plane model draws the combined plate at the BR corners. See <a href="../walkway-report/">Walkway Report</a> §4.3.</p>
-<p><strong>Transport mode.</strong> The light lock is offset and exits through the hinge-panel punch-out bay rather than rotating within the rail span. For <em>transport</em>, the panel + drum <strong>SWING ~56°</strong> about the pivot and the drum cage sweeps through X = 260, so the <strong>two left film rails (TL + BL) and the muslin screen are struck first</strong> — the removable sections are unscrewed from their saddle seats (two M8 flat-heads each) and lifted off the stubs, and re-seat to the film datum on re-deployment — see <a href="../hinged-panel-report/">Hinged Panel Report</a> §5.4 for the conversion sequence.</p>
-<p><em>Quantities: 8 rail ends = 4 standalone saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets on the pivot post. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 gusset (8mm plate) + 4× M12 through-bolts. Hold-downs: every seated rail end is screwed DOWN to its seat with 2× M8 flat-head, countersunk flush in the rail's bottom flange (BR, TR, and the left removables' near ends).</em></p>
-<h3 id="72-muslin-magnetic-mount">7.2 Muslin Magnetic Mount<a class="headerlink" href="#72-muslin-magnetic-mount" title="Permanent link">&para;</a></h3>
+<h2 id="7-muslin-magnetic-mount">7. Muslin Magnetic Mount<a class="headerlink" href="#7-muslin-magnetic-mount" title="Permanent link">&para;</a></h2>
 <p>The muslin is cut to the <strong>washable tray area</strong> (<!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm), smaller than this frame, so it lies on the ACM inside the frame and is held there: a magnet-receptive strip bonded to the ACM under each muslin edge, and <!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> threaded encased magnets pressing the muslin onto it, on all four edges. The tray, not the frame, sets the muslin size (<a href="../processing-tray-and-spray-bar/">Processing Tray report §2.8</a>).</p>
 <p>See <a href="../film-clamp-mechanism-report/">Muslin Magnetic Mount — Mechanism Design</a> for the specification, parts list and drawing (Sheet E9).</p>
-<p><strong>Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,611<!-- END costing:film-total --></strong>
+<hr />
+<h2 id="8-maintenance">8. Maintenance<a class="headerlink" href="#8-maintenance" title="Permanent link">&para;</a></h2>
+<p>The mechanism runs <strong>dry</strong>: the acetal skates and UHMW slide pads take no lubricant, so grit on the rails — not lubrication — is the wear driver. The wear and expendable parts are the acetal rollers, the UHMW pads, the rod-end boots and the plain-6061 frame angle (bare 6061 pits sooner than anodized); the rail brakes and slide levers hold a set position through transport. The recurring inspection schedule is in the <a href="../operating-manual/#10-maintenance">Operating Manual — Maintenance</a>.</p>
+<hr />
+<h2 id="9-parts-list-and-sourcing">9. Parts List and Sourcing<a class="headerlink" href="#9-parts-list-and-sourcing" title="Permanent link">&para;</a></h2>
+<p>See the <strong><a href="../master-shopping-list/?system=film">Master Shopping List, filtered to the film-plane system</a></strong> for every film-plane part with suppliers, current prices, and click-to-sort/filter.</p>
+<p><strong>Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,595<!-- END costing:film-total --></strong>
 <em>Excludes fasteners and fabrication labor.</em></p>
-<h3 id="73-local-socal-metal-sourcing">7.3 Local SoCal Metal Sourcing<a class="headerlink" href="#73-local-socal-metal-sourcing" title="Permanent link">&para;</a></h3>
+<p><em>Quantities: 8 rail ends = 4 wall-seat saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 upstand + 1 gusset (5/16in plate; the seat 3/8in) + 4× M12 through-bolts; the two left saddles add a side gusset and two dowels. Hold-downs: the BR and TR rail ends and the left stubs are screwed down to their seats with 2× M8 flat-head, countersunk flush in the rail's bottom flange; the left removable sections sit on dowels with a thumb screw at each end.</em></p>
+<p><strong>Local SoCal metal sourcing:</strong></p>
 <ul>
 <li><strong>Metal Supermarkets</strong> — Anaheim (714-630-8463), Van Nuys (818-988-1301), San Diego (619-280-7600). Cut-to-length 304 flat bar and aluminum angle on-site, no minimum order.</li>
 <li><strong>Grimco</strong> — City of Industry, CA. Sign-industry ACM panel supplier, large sheet stock.</li>
-<li><strong>McMaster-Carr</strong> — 304 shaft supports, acetal rollers, 304 axle rod and the toggle rail brakes; ships nationally.</li>
-<li><strong>Grainger</strong> — the 3×1½" 6061-T6 U-channel depth rails (795M51, 8 ft sticks cut to the wall-to-wall length) and the Belden U-joints; branches throughout LA, Orange County and San Diego, same-day pickup.</li>
+<li><strong>McMaster-Carr</strong> — 304 shaft supports, acetal rollers, 304 axle rod, the rod ends and the toggle rail brakes; ships nationally.</li>
+<li><strong>Grainger</strong> — the 3×1½" 6061-T6 U-channel depth rails (795M51, 8 ft sticks cut to the wall-to-wall length); branches throughout LA, Orange County and San Diego, same-day pickup.</li>
 </ul>
 <hr />
-<h2 id="8-maintenance">8. Maintenance<a class="headerlink" href="#8-maintenance" title="Permanent link">&para;</a></h2>
-<p>The mechanism runs <strong>dry</strong>: the acetal skates and UHMW slide pads take no lubricant, so grit on the rails — not lubrication — is the wear driver. The wear and expendable parts are the acetal rollers, the UHMW pads, the U-joint boots and the plain-6061 frame angle (bare 6061 pits sooner than anodized); the rail brakes and slide levers hold a set position through transport. The recurring inspection schedule is in the <a href="../operating-manual/#10-maintenance">Operating Manual — Maintenance</a>.</p>
-<hr />
-<h2 id="9-source-references">9. Source References<a class="headerlink" href="#9-source-references" title="Permanent link">&para;</a></h2>
+<h2 id="10-source-references">10. Source References<a class="headerlink" href="#10-source-references" title="Permanent link">&para;</a></h2>
 <ol>
 <li><a href="https://www.grainger.com/product/795M51">Grainger 795M51 Aluminum U-Channel</a> — 3×1½" (76×38mm) 6061-T6 Al U-channel, the depth rail the acetal skate runs in.</li>
 <li><a href="https://www.mcmaster.com/6960T25/">McMaster-Carr 6960T25 Super-Swivel Ball Joint Rod End</a> — ½-20 male, ½in bore, 65° ball swivel, PTFE liner, 16,200 lb static.</li>
 <li><a href="../pinhole-disc-holder-report/">Pinhole Disc Holder (Front Board) Report</a> — Quick-change pinhole disc holder in the pinhole wall (fixed board; all movement is in the film plane).</li>
 <li><a href="../equipment-layout-report/">Equipment Layout Report</a> — Rail positions and shadow-free zone verification.</li>
 </ol>
+<hr />
+<h2 id="appendix-a-fabrication-drawings">Appendix A. Fabrication Drawings<a class="headerlink" href="#appendix-a-fabrication-drawings" title="Permanent link">&para;</a></h2>
+<p>Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates, welds and fasteners. F1 is the assembly cover; F2–F12 are single-part drawings. The rail brakes and the rod end are purchased parts, drawn in their assemblies on Sheets E5 and E6.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Part</th>
+<th>What it gives the shop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Corner assembly</td>
+<td>Corner build sequence and the full corner fastener schedule</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Depth rail</td>
+<td>3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks — with the dowel, tapped and countersunk holes and the top rails' end cope</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Acetal skate + rail-brake seats</td>
+<td>Tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end), the 6061 carriage-plate hole coordinates, the 304 rail-brake seats and TR spring cup, and the TR disc-spring load curve</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Cross-slide parts</td>
+<td>Z (tilt) and X (swing) 304 flat bars, brass gib, UHMW pads, J1 spacer</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>X + Z carriages</td>
+<td>Notched X block, open-U Z block, slots, J2 weld, lever tapping</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Hanger plate</td>
+<td>⅜in 304 plate with the Ø13 rod-end shank hole</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Corner gusset</td>
+<td>Laser-cut ¼" 304 flat L-plate profile and drilling — the clevis mount</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Frame weldment</td>
+<td>2×2×⅛" 6061 angle frame, the 4 corner welds, member section with ACM backing</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Wall-seat saddle (ICP-11)</td>
+<td>A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left seat with dowels + welded side gusset</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Left-rail lift-out hardware</td>
+<td>304 L bracket (thumb screw), far flange with its stub seat, exterior plate</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>BR combined corner plate</td>
+<td>Plate, walkway shelf + upstand, tapped BR rail seat, exterior plate</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Corner clevis U</td>
+<td>36mm ring of 2×2×0.18in 304 tube with one wall cut off — bolt hole and base screws</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Sheet F1 — Corner build sequence + fastener schedule" src="../assets/film-plane-f1.png" /></p>
+<p><img alt="Sheet F2 — Depth rail: 3×1½&quot; 6061-T6 U-channel cut list (6 pieces) + dowel, tapped and countersunk holes" src="../assets/film-plane-f2.png" /></p>
+<p><img alt="Sheet F3 — Acetal skate: tapped Ø10 axles + 6061 carriage-plate hole coordinates" src="../assets/film-plane-f3.png" /></p>
+<p><img alt="Sheet F4 — Cross-slide stack: Z + X 304 flat bars, deep-mount section, gib, stroke" src="../assets/film-plane-f4.png" /></p>
+<p><img alt="Sheet F5 — X + Z carriages: notched X block, open-U Z block, J2 weld" src="../assets/film-plane-f5.png" /></p>
+<p><img alt="Sheet F6 — X-carriage hanger plate" src="../assets/film-plane-f6.png" /></p>
+<p><img alt="Sheet F7 — Corner gusset: laser-cut ¼&quot; 304 flat L-plate drilling layout — the clevis mount" src="../assets/film-plane-f7.png" /></p>
+<p><img alt="Sheet F8 — Frame weldment: 2×2×⅛&quot; 6061 angle frame, the 4 corner welds, member section + ACM backing" src="../assets/film-plane-f8.png" /></p>
+<p><img alt="Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment, exterior plate, left seat with dowels + side gusset" src="../assets/film-plane-f9.png" /></p>
+<p><img alt="Sheet F10 — Left-rail lift-out hardware: 304 L bracket, far flange" src="../assets/film-plane-f10.png" /></p>
+<p><img alt="Sheet F11 — BR combined corner plate: film rail + walkway right beam" src="../assets/film-plane-f11.png" /></p>
+<p><img alt="Sheet F12 — Corner clevis U: 2×2×0.18in 304 tube ring, bolt hole + base screws" src="../assets/film-plane-f12.png" /></p>
 
 
 

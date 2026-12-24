@@ -2802,9 +2802,9 @@ exposure; the evaporative cooler runs alongside them only in a month that needs 
 (§7). Both follow the duty table in <a href="../ventilation-report/">Ventilation Report §7</a>.</p>
 <blockquote>
 <p><strong>The film plane is positioned manually</strong> (hand-slid corners — no powered actuation load).
-Per-<strong>session</strong> energy (one print cycle incl. the morning pre-cooling) is ~<strong><!-- BEGIN energy:wh-session -->479<!-- END energy:wh-session --> Wh</strong> in a
+Per-<strong>session</strong> energy (one print cycle incl. the morning pre-cooling) is ~<strong><!-- BEGIN energy:wh-session -->459<!-- END energy:wh-session --> Wh</strong> in a
 cooling month. The fans are 12V DC (Orion OD172SAP-12HB, <!-- BEGIN energy:fan-w -->23.0<!-- END energy:fan-w --> W each, no speed control); the cooler
-runs through the AC inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W on the 12 V bus).</p>
+runs through the AC inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W on the 12 V bus).</p>
 </blockquote>
 <hr />
 <h2 id="3-per-print-energy-from-the-session-budget">3. Per-Print Energy (from the session budget)<a class="headerlink" href="#3-per-print-energy-from-the-session-budget" title="Permanent link">&para;</a></h2>
@@ -2821,15 +2821,15 @@ runs through the AC inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END f
 <tbody>
 <tr>
 <td>Dark adaptation (fans + cooler + safelight)</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase1-w -->182<!-- END energy:phase1-w --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase1-w -->178<!-- END energy:phase1-w --></td>
 <td style="text-align: right;">20</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase1-wh -->61<!-- END energy:phase1-wh --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase1-wh -->59<!-- END energy:phase1-wh --></td>
 </tr>
 <tr>
 <td>Load image plane (fans + cooler + safelight)</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase2-w -->182<!-- END energy:phase2-w --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase2-w -->178<!-- END energy:phase2-w --></td>
 <td style="text-align: right;">45</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase2-wh -->136<!-- END energy:phase2-wh --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase2-wh -->134<!-- END energy:phase2-wh --></td>
 </tr>
 <tr>
 <td><strong>Exposure</strong> (fans and cooler off)</td>
@@ -2839,15 +2839,15 @@ runs through the AC inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END f
 </tr>
 <tr>
 <td>Development &amp; <strong>wash</strong> (fans + cooler + white light)</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase4-w -->249<!-- END energy:phase4-w --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase4-w -->230<!-- END energy:phase4-w --></td>
 <td style="text-align: right;">20</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase4-wh -->83<!-- END energy:phase4-wh --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase4-wh -->77<!-- END energy:phase4-wh --></td>
 </tr>
 <tr>
 <td>Cleanup / post-session flush (fans + white light)</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase5-w -->152<!-- END energy:phase5-w --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase5-w -->137<!-- END energy:phase5-w --></td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;"><!-- BEGIN energy:phase5-wh -->76<!-- END energy:phase5-wh --></td>
+<td style="text-align: right;"><!-- BEGIN energy:phase5-wh -->68<!-- END energy:phase5-wh --></td>
 </tr>
 <tr>
 <td>Wash pump P-01 (Blue, 3× fills)</td>
@@ -2871,18 +2871,18 @@ runs through the AC inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END f
 <td><strong>Per print, cooling month</strong></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>~<!-- BEGIN energy:per-print-wh -->408<!-- END energy:per-print-wh --></strong> <em>(excl. the morning pre-cooling)</em></td>
+<td style="text-align: right;"><strong>~<!-- BEGIN energy:per-print-wh -->390<!-- END energy:per-print-wh --></strong> <em>(excl. the morning pre-cooling)</em></td>
 </tr>
 <tr>
 <td><strong>Per print, no cooling</strong></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>~<!-- BEGIN energy:per-print-wh-cool -->270<!-- END energy:per-print-wh-cool --></strong></td>
+<td style="text-align: right;"><strong>~<!-- BEGIN energy:per-print-wh-cool -->258<!-- END energy:per-print-wh-cool --></strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Climate control</strong> — the fans + evaporative cooler, <!-- BEGIN energy:climate-w -->143<!-- END energy:climate-w --> W together — is the largest
-load whenever it runs; the cooler alone is ~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W of it, so a month without cooling
+<p><strong>Climate control</strong> — the fans + evaporative cooler, <!-- BEGIN energy:climate-w -->139<!-- END energy:climate-w --> W together — is the largest
+load whenever it runs; the cooler alone is ~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W of it, so a month without cooling
 drops the per-print energy by about a third.</p>
 <hr />
 <h2 id="4-daily-roll-up-representative-3-print-day-cooling-month">4. Daily Roll-Up — Representative 3-Print Day (cooling month)<a class="headerlink" href="#4-daily-roll-up-representative-3-print-day-cooling-month" title="Permanent link">&para;</a></h2>
@@ -2896,15 +2896,15 @@ drops the per-print energy by about a third.</p>
 <tbody>
 <tr>
 <td>Morning pre-cooling (once: fans + cooler, 30 min)</td>
-<td style="text-align: right;"><!-- BEGIN energy:warmup-wh -->72<!-- END energy:warmup-wh --></td>
+<td style="text-align: right;"><!-- BEGIN energy:warmup-wh -->70<!-- END energy:warmup-wh --></td>
 </tr>
 <tr>
-<td>3 prints × <!-- BEGIN energy:per-print-wh -->408<!-- END energy:per-print-wh --> Wh (cycle + wash/drain pumps)</td>
-<td style="text-align: right;"><!-- BEGIN energy:prints-wh-3 -->1,224<!-- END energy:prints-wh-3 --></td>
+<td>3 prints × <!-- BEGIN energy:per-print-wh -->390<!-- END energy:per-print-wh --> Wh (cycle + wash/drain pumps)</td>
+<td style="text-align: right;"><!-- BEGIN energy:prints-wh-3 -->1,169<!-- END energy:prints-wh-3 --></td>
 </tr>
 <tr>
 <td><strong>Daily total (3 prints)</strong></td>
-<td style="text-align: right;"><strong>~<!-- BEGIN energy:daily-wh-3 -->1,295<!-- END energy:daily-wh-3 --> Wh</strong></td>
+<td style="text-align: right;"><strong>~<!-- BEGIN energy:daily-wh-3 -->1,238<!-- END energy:daily-wh-3 --> Wh</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2920,27 +2920,27 @@ drops the per-print energy by about a third.</p>
 <tr>
 <td>Short / poor light</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">~<!-- BEGIN energy:daily-wh-2 -->887<!-- END energy:daily-wh-2 --></td>
+<td style="text-align: right;">~<!-- BEGIN energy:daily-wh-2 -->849<!-- END energy:daily-wh-2 --></td>
 </tr>
 <tr>
 <td><strong>Representative</strong></td>
 <td style="text-align: right;"><strong>3</strong></td>
-<td style="text-align: right;"><strong>~<!-- BEGIN energy:daily-wh-3 -->1,295<!-- END energy:daily-wh-3 --></strong></td>
+<td style="text-align: right;"><strong>~<!-- BEGIN energy:daily-wh-3 -->1,238<!-- END energy:daily-wh-3 --></strong></td>
 </tr>
 <tr>
 <td>Pushed</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">~<!-- BEGIN energy:daily-wh-4 -->1,703<!-- END energy:daily-wh-4 --></td>
+<td style="text-align: right;">~<!-- BEGIN energy:daily-wh-4 -->1,628<!-- END energy:daily-wh-4 --></td>
 </tr>
 </tbody>
 </table>
-<p>In a month with no cooling a 3-print day is ~<!-- BEGIN energy:daily-wh-3-cool -->834<!-- END energy:daily-wh-3-cool --> Wh.</p>
+<p>In a month with no cooling a 3-print day is ~<!-- BEGIN energy:daily-wh-3-cool -->797<!-- END energy:daily-wh-3-cool --> Wh.</p>
 <hr />
 <h2 id="5-print-washing-load-called-out">5. Print-Washing Load (called out)<a class="headerlink" href="#5-print-washing-load-called-out" title="Permanent link">&para;</a></h2>
 <p>Each print is washed by <strong>P-01 (Blue fresh, 15 min)</strong> + <strong>P-02 (Brown recycled, 10 min)</strong>
 — 25 min of pumping at <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> W = <strong><!-- BEGIN energy:wash-wh-print -->25.8<!-- END energy:wash-wh-print --> Wh of wash pumping per print</strong> (P-04 adds <!-- BEGIN energy:pump-p04-wh -->25.8<!-- END energy:pump-p04-wh --> Wh of
 tray-sump drain, running across the wash). Over a 3-print day that is <strong>~<!-- BEGIN energy:wash-wh-3 -->78<!-- END energy:wash-wh-3 --> Wh of wash pumping</strong> plus the white
-light during the wash/develop phase. All pumping together is a <strong>small fraction (~<!-- BEGIN energy:pump-pct-day -->12<!-- END energy:pump-pct-day -->%)</strong> of the daily
+light during the wash/develop phase. All pumping together is a <strong>small fraction (~<!-- BEGIN energy:pump-pct-day -->13<!-- END energy:pump-pct-day -->%)</strong> of the daily
 energy — climate control is the real consumer.</p>
 <hr />
 <h2 id="6-resupply-brown-waste-pump-out-per-dump-run-not-daily">6. Resupply Brown &amp; Waste Pump-Out (per dump run — not daily)<a class="headerlink" href="#6-resupply-brown-waste-pump-out-per-dump-run-not-daily" title="Permanent link">&para;</a></h2>
@@ -2983,19 +2983,19 @@ drains by gravity, by design (<a href="../water-system-report/">Water System Rep
 <td>+ white light while setting the valves inside (~10 min)</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">~<!-- BEGIN energy:drain-light-wh -->18<!-- END energy:drain-light-wh --></td>
+<td style="text-align: right;">~<!-- BEGIN energy:drain-light-wh -->15<!-- END energy:drain-light-wh --></td>
 </tr>
 <tr>
 <td><strong>Per-dump-run drain total</strong></td>
 <td></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>~<!-- BEGIN energy:drain-wh -->115<!-- END energy:drain-wh --> Wh</strong></td>
+<td style="text-align: right;"><strong>~<!-- BEGIN energy:drain-wh -->113<!-- END energy:drain-wh --> Wh</strong></td>
 </tr>
 </tbody>
 </table>
-<p>The pump-out energy is <strong>small — ~<!-- BEGIN energy:drain-wh -->115<!-- END energy:drain-wh --> Wh per dump run</strong>, about <!-- BEGIN energy:drain-pct-day -->9<!-- END energy:drain-pct-day -->% of a single
-operating day's ~<!-- BEGIN energy:daily-wh-3 -->1,295<!-- END energy:daily-wh-3 --> Wh, and incurred once per resupply, not daily. The ceiling is two
+<p>The pump-out energy is <strong>small — ~<!-- BEGIN energy:drain-wh -->113<!-- END energy:drain-wh --> Wh per dump run</strong>, about <!-- BEGIN energy:drain-pct-day -->9<!-- END energy:drain-pct-day -->% of a single
+operating day's ~<!-- BEGIN energy:daily-wh-3 -->1,238<!-- END energy:daily-wh-3 --> Wh, and incurred once per resupply, not daily. The ceiling is two
 full <!-- BEGIN energy:drain-full-l -->1,000<!-- END energy:drain-full-l --> L totes: ~<!-- BEGIN energy:drain-full-min -->76<!-- END energy:drain-full-min --> min each, ~<!-- BEGIN energy:drain-full-wh -->157<!-- END energy:drain-full-wh --> Wh for both. Brown is normally
 <em>recycled</em> through the filter for the first wash; this line covers draining it off.</p>
 <hr />
@@ -3022,96 +3022,96 @@ canopy the container sits a few degrees above ambient, and work needs it below 3
 <td style="text-align: right;">21.7°C</td>
 <td style="text-align: center;">off</td>
 <td style="text-align: right;">2,419</td>
-<td style="text-align: right;">564 / 834 / 1,105</td>
-<td style="text-align: right;">+1,855 / +1,585 / +1,314</td>
+<td style="text-align: right;">539 / 797 / 1,055</td>
+<td style="text-align: right;">+1,880 / +1,622 / +1,364</td>
 </tr>
 <tr>
 <td>Feb</td>
 <td style="text-align: right;">23.3°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">2,592</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+1,705 / +1,297 / +889</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+1,743 / +1,354 / +964</td>
 </tr>
 <tr>
 <td>Mar</td>
 <td style="text-align: right;">26.7°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,062</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,175 / +1,767 / +1,359</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,213 / +1,824 / +1,434</td>
 </tr>
 <tr>
 <td>Apr</td>
 <td style="text-align: right;">31.1°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,284</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,396 / +1,989 / +1,581</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,435 / +2,045 / +1,655</td>
 </tr>
 <tr>
 <td>May</td>
 <td style="text-align: right;">35.6°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,383</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,495 / +2,088 / +1,680</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,534 / +2,144 / +1,754</td>
 </tr>
 <tr>
 <td>Jun</td>
 <td style="text-align: right;">40.0°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,392</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,505 / +2,097 / +1,690</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,544 / +2,154 / +1,764</td>
 </tr>
 <tr>
 <td>Jul</td>
 <td style="text-align: right;">42.2°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,170</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,283 / +1,875 / +1,467</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,321 / +1,931 / +1,542</td>
 </tr>
 <tr>
 <td>Aug</td>
 <td style="text-align: right;">41.7°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,237</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,350 / +1,942 / +1,534</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,388 / +1,998 / +1,609</td>
 </tr>
 <tr>
 <td>Sep</td>
 <td style="text-align: right;">38.9°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,183</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,296 / +1,888 / +1,481</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,335 / +1,945 / +1,555</td>
 </tr>
 <tr>
 <td>Oct</td>
 <td style="text-align: right;">32.8°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">3,111</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+2,223 / +1,816 / +1,408</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+2,262 / +1,872 / +1,482</td>
 </tr>
 <tr>
 <td>Nov</td>
 <td style="text-align: right;">25.6°C</td>
 <td style="text-align: center;">on</td>
 <td style="text-align: right;">2,491</td>
-<td style="text-align: right;">887 / 1,295 / 1,703</td>
-<td style="text-align: right;">+1,604 / +1,196 / +788</td>
+<td style="text-align: right;">849 / 1,238 / 1,628</td>
+<td style="text-align: right;">+1,642 / +1,253 / +863</td>
 </tr>
 <tr>
 <td>Dec</td>
 <td style="text-align: right;">20.6°C</td>
 <td style="text-align: center;">off</td>
 <td style="text-align: right;">2,258</td>
-<td style="text-align: right;">564 / 834 / 1,105</td>
-<td style="text-align: right;">+1,694 / +1,424 / +1,154</td>
+<td style="text-align: right;">539 / 797 / 1,055</td>
+<td style="text-align: right;">+1,719 / +1,462 / +1,204</td>
 </tr>
 </tbody>
 </table>
@@ -3122,26 +3122,26 @@ canopy the container sits a few degrees above ambient, and work needs it below 3
 weather — spread across the months by the sun on the panels.</p>
 <p><strong>Conclusions:</strong>
 - <strong>Every month is solar-positive, even at 4 prints a day.</strong> The tightest month is <!-- BEGIN energy:worst-month-3 -->Nov<!-- END energy:worst-month-3 -->: cooling
-  still runs while the days shorten, leaving +<!-- BEGIN energy:worst-net-3 -->1,196<!-- END energy:worst-net-3 --> Wh/day at 3 prints and +<!-- BEGIN energy:worst-net-4 -->788<!-- END energy:worst-net-4 --> Wh/day at 4.
+  still runs while the days shorten, leaving +<!-- BEGIN energy:worst-net-3 -->1,253<!-- END energy:worst-net-3 --> Wh/day at 3 prints and +<!-- BEGIN energy:worst-net-4 -->863<!-- END energy:worst-net-4 --> Wh/day at 4.
   December and January are cooler-off months, so their lower sun is more than offset by the lighter load.
-- <strong>Battery alone:</strong> the standard 1 pack (<!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh) carries ~<!-- BEGIN energy:sessions-1pack -->2.5<!-- END energy:sessions-1pack --> sessions on a fully
+- <strong>Battery alone:</strong> the standard 1 pack (<!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh) carries ~<!-- BEGIN energy:sessions-1pack -->2.6<!-- END energy:sessions-1pack --> sessions on a fully
   overcast day; 2 packs (<!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh) carry a full 3- or 4-print day (§8).
 - <strong>Climate control is the biggest lever</strong> on daily energy: a cooling month's 3-print day is
-  ~<!-- BEGIN energy:daily-wh-3 -->1,295<!-- END energy:daily-wh-3 --> Wh against ~<!-- BEGIN energy:daily-wh-3-cool -->834<!-- END energy:daily-wh-3-cool --> Wh without the cooler.</p>
+  ~<!-- BEGIN energy:daily-wh-3 -->1,238<!-- END energy:daily-wh-3 --> Wh against ~<!-- BEGIN energy:daily-wh-3-cool -->797<!-- END energy:daily-wh-3-cool --> Wh without the cooler.</p>
 <hr />
 <h2 id="8-disconnected-endurance-how-long-off-grid">8. Disconnected Endurance — How Long Off-Grid?<a class="headerlink" href="#8-disconnected-endurance-how-long-off-grid" title="Permanent link">&para;</a></h2>
 <p>The question: with <strong>no AC charge</strong> (a remote deployment running on solar top-up + the
 battery alone), how long can the system operate — and does adding the <strong>second battery
 pack</strong> extend it? Two limits compete: <strong>power</strong> and <strong>clean water</strong>.</p>
 <h3 id="81-power-is-not-the-limit-with-sun">8.1 Power is not the limit (with sun)<a class="headerlink" href="#81-power-is-not-the-limit-with-sun" title="Permanent link">&para;</a></h3>
-<p>Every month makes more than a 3-print day draws — at least +<!-- BEGIN energy:worst-net-3 -->1,196<!-- END energy:worst-net-3 --> Wh/day (§7) — so with sun the battery does
+<p>Every month makes more than a 3-print day draws — at least +<!-- BEGIN energy:worst-net-3 -->1,253<!-- END energy:worst-net-3 --> Wh/day (§7) — so with sun the battery does
 not run down over a deployment. The battery runs out <em>cloudy</em> days, and the pack count sets that reserve:</p>
 <table>
 <thead>
 <tr>
 <th>Battery</th>
 <th style="text-align: right;">Usable</th>
-<th style="text-align: right;">No-sun reserve (at ~<!-- BEGIN energy:daily-wh-3 -->1,295<!-- END energy:daily-wh-3 --> Wh/day)</th>
+<th style="text-align: right;">No-sun reserve (at ~<!-- BEGIN energy:daily-wh-3 -->1,238<!-- END energy:daily-wh-3 --> Wh/day)</th>
 <th>With sun, 3 prints/day</th>
 </tr>
 </thead>
@@ -3149,7 +3149,7 @@ not run down over a deployment. The battery runs out <em>cloudy</em> days, and t
 <tr>
 <td><strong>1 pack</strong> (1×100 Ah)</td>
 <td style="text-align: right;"><!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh</td>
-<td style="text-align: right;">~<!-- BEGIN energy:reserve-1pack-day -->0.9<!-- END energy:reserve-1pack-day --> day</td>
+<td style="text-align: right;">~<!-- BEGIN energy:reserve-1pack-day -->1.0<!-- END energy:reserve-1pack-day --> day</td>
 <td>Indefinite (solar-positive)</td>
 </tr>
 <tr>
@@ -3185,13 +3185,13 @@ recycling (<a href="../water-system-report/">Water System Report §3–4</a>), s
 <tr>
 <td>Power, 2 packs + sun</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">~<!-- BEGIN energy:per-print-wh -->408<!-- END energy:per-print-wh --> Wh</td>
+<td style="text-align: right;">~<!-- BEGIN energy:per-print-wh -->390<!-- END energy:per-print-wh --> Wh</td>
 <td>Indefinite</td>
 </tr>
 <tr>
 <td>Power, 2 packs, no sun</td>
 <td style="text-align: right;"><!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh</td>
-<td style="text-align: right;">~<!-- BEGIN energy:per-print-wh -->408<!-- END energy:per-print-wh --> Wh</td>
+<td style="text-align: right;">~<!-- BEGIN energy:per-print-wh -->390<!-- END energy:per-print-wh --> Wh</td>
 <td>~<!-- BEGIN energy:reserve-2pack-day -->1.9<!-- END energy:reserve-2pack-day --> days at 3/day</td>
 </tr>
 </tbody>
@@ -3209,7 +3209,7 @@ all, that — not power or fresh water — becomes the hard stop.</p>
 <ul>
 <li><strong>The deployment length is set by clean water (~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints / ≈ 5 days), not power.</strong></li>
 <li><strong>One vs two battery packs does not change that</strong> — both run indefinitely on sun, every month. The
-  second pack doubles the cloudy-weather reserve (~<!-- BEGIN energy:reserve-2pack-day -->1.9<!-- END energy:reserve-2pack-day --> days vs ~<!-- BEGIN energy:reserve-1pack-day -->0.9<!-- END energy:reserve-1pack-day -->): a resilience
+  second pack doubles the cloudy-weather reserve (~<!-- BEGIN energy:reserve-2pack-day -->1.9<!-- END energy:reserve-2pack-day --> days vs ~<!-- BEGIN energy:reserve-1pack-day -->1.0<!-- END energy:reserve-1pack-day -->): a resilience
   upgrade, not an endurance one.</li>
 </ul>
 <hr />

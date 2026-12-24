@@ -82,6 +82,12 @@ OR, IR, CR = t.LT_DRUM_OR, t.LT_DRUM_OR - t.LT_DRUM_T, t.LT_CAP_OD / 2
 HR, HB = t.LT_HOUSING_R, t.LT_HOUSING_R - t.LT_HOUSING_T
 OPEN = t.LT_OPENING_DEG
 RIM_GAP = getattr(t, "LT_RIM_STILE_GAP", 48)             # rim-angle gap at the stile (decided on tidy-up, dba27b29a)
+_HALF = math.degrees(math.asin(RIM_GAP / t.LT_CAP_OD))
+RIM_SEG = t.LT_SHELL_ARC / 2 - _HALF                     # one rim-angle segment (deg)
+RIM_SEG_L = math.radians(RIM_SEG) * CR                   # and its length on the heel (mm)
+RIM_CLR = (CR - t.LT_RIM_LEG) * math.sin(math.radians(_HALF)) - t.LT_HANDLE_STILE_W / 2      # stile side → rim-angle end
+SHELL_RIVETS, RIM_RIVETS = 2 * math.ceil(RIM_SEG_L / t.LT_RIVET_PITCH), 2 * math.ceil(RIM_SEG_L / t.LT_RIM_RIVET_PITCH)   # per cap
+CHAN_EDGE = 40                                           # top edge → first opening-edge rivet, the remainder at the bottom
 AL, ST, SS, FOAM = "#C8D8E8", "#B0B0B8", "#C9CCD2", "#3A3A3A"
 
 
@@ -101,8 +107,7 @@ def rect(r0, r1, z0, z1):
 
 def rim_degs(n):
     """n rivets per cap, half centered on each rim-angle segment."""
-    seg = t.LT_SHELL_ARC / 2 - math.degrees(math.asin(RIM_GAP / t.LT_CAP_OD))
-    side = [OPEN / 2 + (i + 0.5) * seg / (n // 2) for i in range(n // 2)]
+    side = [OPEN / 2 + (i + 0.5) * RIM_SEG / (n // 2) for i in range(n // 2)]
     return [180 + a for a in side] + [180 - a for a in side]
 
 
@@ -125,11 +130,10 @@ def rotor():
     add("cap-bot", "Bottom cap", K.cut(K.turned(rect(0, CR, ZB, ZB + TB)), K.rod((0, 0, ZB - 1), (0, 0, 1), spigot, t.LT_LSTUB_SPIGOT_L + 1.5), lock),
         "6061", "ll-caps-al", AL)
 
-    half = math.degrees(math.asin(RIM_GAP / t.LT_CAP_OD))
     L, T = t.LT_RIM_LEG, t.LT_RIM_T
     for end, z, s in (("top", H - TT, -1), ("bot", ZB + TB, 1)):
         prof = [(CR, z), (CR, z + s * L), (CR - T, z + s * L), (CR - T, z + s * T), (CR - L, z + s * T), (CR - L, z)]
-        for side, a0, a1 in (("a", half, 180 - OPEN / 2), ("b", -180 + OPEN / 2, -half)):
+        for side, a0, a1 in (("a", _HALF, 180 - OPEN / 2), ("b", -180 + OPEN / 2, -_HALF)):
             add(f"rim-{end}-{side}", f"Rim angle ({end}, segment {side})", K.turned(prof, a0, a1), "6061", "ll-rim-angle", AL)
 
     C, G = t.LT_DRUM_CHAN_T, t.LT_DRUM_CHAN_LEG
@@ -138,10 +142,10 @@ def rotor():
         u = [(i, -C), (o, -C), (o, G - C), (o - C, G - C), (o - C, 0), (i + C, 0), (i + C, G - C), (i, G - C)]
         add(f"chan-{side}", f"Opening-edge channel ({side})", K.prism(across([(r, s * q) for r, q in u], az), ZB, H - ZB), "6063", "ll-drum-channel", AL)
 
-    # turned stubs: shoulder fillet left out, circlip grooves cut
-    B, FT, W = t.LT_BRG_BORE / 2, t.LT_STUB_FLANGE_T, t.LT_CIRCLIP_GROOVE_W
+    B, FT, W, F = t.LT_BRG_BORE / 2, t.LT_STUB_FLANGE_T, t.LT_CIRCLIP_GROOVE_W, t.LT_STUB_FILLET_R
+    fillet = [(B + F * (1 - math.sin(a)), H + FT + F * (1 - math.cos(a))) for a in (math.pi / 16 * k for k in range(9))]
     b0 = H + t.LT_BRG_STANDOFF                                       # upper bearing, drum-side face
-    top = K.turned([(0, H), (t.LT_STUB_FLANGE_OD / 2, H), (t.LT_STUB_FLANGE_OD / 2, H + FT), (B, H + FT), (B, b0 - W), (36, b0 - W), (36, b0), (B, b0),
+    top = K.turned([(0, H), (t.LT_STUB_FLANGE_OD / 2, H), (t.LT_STUB_FLANGE_OD / 2, H + FT), *fillet, (B, b0 - W), (36, b0 - W), (36, b0), (B, b0),
                     (B, H + FT + t.LT_STUB_SHAFT_L), (0, H + FT + t.LT_STUB_SHAFT_L)])
     add("stub-top", "Upper stub shaft + flange", top, "steel", "ll-stub-shafts", ST)
     c0, c1, end = t.LT_LBRG_Z0, t.LT_LBRG_Z0 + t.LT_BRG_W, ZB - t.LT_STUB_BOT_L
@@ -170,7 +174,7 @@ def rotor():
         p, q = (face - FT2 / 2, 0, zc + s * tab), (xg, 0, zc + s * grip)
         n = math.dist(p, q)
         core = K.rod(p, tuple((v - u) / n for u, v in zip(p, q)), r, n)
-        bend.append(K.cut(core, K.box(face, -50, zc - HL, 100, 100, 2 * HL)))
+        bend += [K.cut(q, K.box(face, -50, zc - HL, 100, 100, 2 * HL)) for q in (core, K.ball(p, r))] + [K.ball(q, r)]
     add("handle", "Pull handle (1871A65)", K.join(K.rod((xg, 0, zc - grip), (0, 0, 1), r, 2 * grip), *bend), "steel", "ll-grab-rail", "#4A4A4A", make="bought")
 
     # running-gap brushes in their bonded holders
@@ -183,14 +187,22 @@ def rotor():
         brush = [(OR + 2 * v, -b), (OR + 2 * v + 2 * b, -b), (OR + 2 * v + 2 * b, -1.6), (HB, -1.6), (HB, 1.6), (OR + 2 * v + 2 * b, 1.6), (OR + 2 * v + 2 * b, b), (OR + 2 * v, b)]
         add(f"brush-{k}", f"Strip brush {k + 1} (74405T126)", K.prism(across(brush, az), zb0, zb1 - zb0), None, "ll-wiper-brush", "#202020", make="bought")
 
-    x, y, _ = polar(t.LT_TLOCK_R, t.LT_TLOCK_ANG, 0)
-    fl, up = ZB + TB, (0, 0, 1)
-    k0 = fl + t.LT_TLOCK_KNOB_TOP - t.LT_TLOCK_KNOB_L
-    add("lock", "Drum-lock plunger (97158A120)", K.join(
-        K.rod((x, y, t.LT_TLOCK_TIP_RUN), up, t.LT_TLOCK_THREAD / 2, t.LT_TLOCK_THREAD_L), K.rod((x, y, fl), up, t.LT_TLOCK_COLLAR_D / 2, t.LT_TLOCK_COLLAR_T),
-        K.rod((x, y, fl + t.LT_TLOCK_COLLAR_T), up, t.LT_TLOCK_NECK_D / 2, k0 - fl - t.LT_TLOCK_COLLAR_T), K.rod((x, y, k0), up, t.LT_TLOCK_KNOB_D / 2, t.LT_TLOCK_KNOB_L)),
-        "stainless", "ll-drum-lock-plunger", "#8C929A", make="bought")
+    add("lock", "Drum-lock plunger (97158A120)", plunger(t.LT_TLOCK_KNOB_TOP, 0), "stainless", "ll-drum-lock-plunger", "#8C929A", make="bought")
     return P
+
+
+def plunger(knob, pin):
+    """The drum lock with its knob top `knob` above the drum floor and its pin `pin` out of the threaded body."""
+    x, y, _ = polar(t.LT_TLOCK_R, t.LT_TLOCK_ANG, 0)
+    fl, up, seat = ZB + TB, (0, 0, 1), t.LT_TLOCK_COLLAR_T
+    k0 = fl + knob - t.LT_TLOCK_KNOB_L
+    b = [K.rod((x, y, t.LT_TLOCK_TIP_RUN), up, t.LT_TLOCK_THREAD / 2, t.LT_TLOCK_THREAD_L), K.rod((x, y, fl), up, t.LT_TLOCK_COLLAR_D / 2, seat),
+         K.rod((x, y, k0), up, t.LT_TLOCK_KNOB_D / 2, t.LT_TLOCK_KNOB_L)]
+    if k0 > fl + seat:
+        b.append(K.rod((x, y, fl + seat), up, t.LT_TLOCK_NECK_D / 2, k0 - fl - seat))
+    if pin:
+        b.append(K.rod((x, y, t.LT_TLOCK_TIP_RUN - pin), up, t.LT_TLOCK_PIN_D / 2, pin))
+    return K.join(*b)
 
 
 def wiper_degs():
@@ -213,6 +225,19 @@ def housing():
     hbar = [(o + w, -g), (o + w, g), (o, g), (o, v), (i, v), (i, g), (i - w, g), (i - w, -g), (i, -g), (i, -v), (o, -v), (o, -g)]
     for k, az in enumerate((-OPEN / 2, OPEN / 2, 180 - OPEN / 2, 180 + OPEN / 2)):
         add(f"mullion-{k}", f"H-mullion {k + 1}", K.prism(across(hbar, az), Z0, Z1 - Z0), "6063", "ll-edge-channel", AL)
+    for end, z0, z1 in (("bot", Z0, b0), ("top", b1, Z1)):
+        for k, az in (("far", 90), ("near", 270)):
+            pad = K.cut(K.turned(rect(HB, HR, z0, z1), az - N, az + N), K.box(-t.LT_AXLE_BEAM_W / 2, -600, z0 - 1, t.LT_AXLE_BEAM_W, 1200, z1 - z0 + 2))
+            add(f"notch-{end}-{k}", f"Beam-notch foam seal ({end} {k})", pad, None, "ll-beam-notch-seal", FOAM, make="bought")
+    # where today's sheets and model put them: flat leg level with the beams' outer faces, over the rails, panels and mullions
+    q, e = t.LT_STRIP_LEG, t.LT_STRIP_T
+    ya, yb = t.DRUM_CAGE_YD_L - t.DRUM_CY, t.DRUM_CAGE_YD_R - t.DRUM_CY
+    for k, sx in (("in", 1), ("out", -1)):
+        xm = sx * HR * math.cos(math.radians(OPEN / 2))
+        for end, z, u in (("bot", Z0, 1), ("top", Z1, -1)):
+            a, b, c = xm - sx * q / 2, xm - sx * (q / 2 - e), xm + sx * q / 2
+            add(f"strip-{end}-{k}", f"Channel-support strip ({end} {k})",
+                K.bar([(a, ya, z), (c, ya, z), (c, ya, z + u * e), (b, ya, z + u * e), (b, ya, z + u * q), (a, ya, z + u * q)], (0, yb - ya, 0)), "6061", "ll-channel-strip", AL)
     L, T, a = t.LT_HOUSING_RING_LEG, t.LT_HOUSING_RING_T, t.LT_HOUSING_RING_ARC / 2
     for end, z, q in (("top", b1, -1), ("bot", b0, 1)):
         prof = [(HB, z), (HB, z + q * L), (HB - T, z + q * L), (HB - T, z + q * T), (HB - L, z + q * T), (HB - L, z)]
@@ -290,10 +315,10 @@ def joints():
         add("Cap → stile plug", "91294A337", "ll-csk-m10x50", (xs, 0, z), d, [f"cap-{end}"], TT, f"plug-{end}", t.LT_STILE_TAP_DEPTH)
         for dz in (16, 30):
             add("Stile plug lock", "92605A127", "fp-way-stop-screw", (xs - S / 2, 0, inner + q * dz), (1, 0, 0), ["stile"], t.LT_HANDLE_STILE_T, f"plug-{end}", 5)
-        for az in rim_degs(30):
+        for az in rim_degs(SHELL_RIVETS):
             c, s = math.cos(math.radians(az)), math.sin(math.radians(az))
             add("Shell → rim angle", "97525A425", "ll-rivets-shell", polar(OR, az, inner + q * t.LT_LAP_H / 2), (-c, -s, 0), ["shell", rim(end, az)], OR - CR + t.LT_RIM_T)
-        for az in rim_degs(16):
+        for az in rim_degs(RIM_RIVETS):
             add("Rim angle → cap", "97525A440", "ll-rivets-long", polar(CR - t.LT_RIM_LEG / 2, az, z), d, [f"cap-{end}", rim(end, az)], TT + t.LT_RIM_T)
     nut = CATALOG["95105A183"]
     for s in (-1, 1):
@@ -301,12 +326,12 @@ def joints():
             zh = t.LT_DRUM_HANDLE_Z + s * (t.HP_PULL_HANDLE_L / 2 - t.HP_PULL_HANDLE_HOLE_IN - k * t.HP_PULL_HANDLE_HOLE_PITCH)
             add("Handle → stile", "91287A137", "bolt-m6x20", (xs - S / 2 - nut["flange_t"] - t.HP_PULL_HANDLE_FOOT_T, 0, zh), (1, 0, 0), ["handle"], t.HP_PULL_HANDLE_FOOT_T, "stile", nut="95105A183")
     C, G = t.LT_DRUM_CHAN_T, t.LT_DRUM_CHAN_LEG
-    n = math.ceil((H - ZB) / t.LT_DRUM_CHAN_RIVET_PITCH)
+    n = int((H - ZB - 2 * CHAN_EDGE) / t.LT_DRUM_CHAN_RIVET_PITCH) + 1
     for side, az, s in (("a", 180 - OPEN / 2, -1), ("b", 180 + OPEN / 2, 1)):
         c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
         (x, y), = across([((IR + OR + t.LT_DRUM_CHAN_W) / 2, s * (G - C) / 2)], az)
         for k in range(n):
-            add("Channel → shell", "97525A440", "ll-rivets-long", (x, y, ZB + (k + 0.5) * (H - ZB) / n), (-c, -q, 0), [f"chan-{side}", "shell"], t.LT_DRUM_CHAN_W)
+            add("Channel → shell", "97525A440", "ll-rivets-long", (x, y, H - CHAN_EDGE - k * t.LT_DRUM_CHAN_RIVET_PITCH), (-c, -q, 0), [f"chan-{side}", "shell"], t.LT_DRUM_CHAN_W)
     z0, z1, v = ZB + t.LT_END_SEAL_W + 5, H - t.LT_END_SEAL_W - 5, t.LT_WIPER_HOLDER_W
     n = math.ceil((z1 - z0) / t.LT_HOLDER_RIVET_PITCH) + 1
     for k, az in enumerate(wiper_degs()):
@@ -322,11 +347,18 @@ def joints():
                 az = mid - 50 + (i + 0.5) * 100 / m
                 c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
                 add("Housing panel → rivet ring", "97525A435", "ll-rivets-housing", polar(HR, az, z), (-c, -q, 0), [f"skin-{k}", f"ring-{end}-{k}"], t.LT_HOUSING_T + t.LT_HOUSING_RING_T, moves=False)
+    w, p = t.LT_HBAR_SLOT + 2 * t.LT_HBAR_T, t.LT_HBAR_RIVET_PITCH
+    n = int((t.LT_CAGE_TOP - t.LT_CAGE_BOT) / p)
+    for k, (az, s, skin) in enumerate(((-OPEN / 2, -1, "near"), (OPEN / 2, 1, "far"), (180 - OPEN / 2, -1, "far"), (180 + OPEN / 2, 1, "near"))):
+        c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
+        (x, y), = across([(HR - t.LT_HOUSING_T / 2 + w / 2, s * t.LT_HBAR_LEG / 2)], az)
+        for i in range(n):
+            add("Mullion → housing panel", "97525A440", "ll-rivets-long", (x, y, (t.LT_CAGE_BOT + t.LT_CAGE_TOP + (2 * i - n + 1) * p) / 2), (-c, -q, 0), [f"mullion-{k}", f"skin-{skin}"], w, moves=False)
     return J
 
 
 # Contacts the design intends: (names, why). drum_check.py lists them apart from the overlaps between rigid parts.
-MEANT = [(r"foam seal", "foam compressed or crossed by"), (r"Strip brush", "bristles bent by"), (r"^Bottom cap/Drum-lock plunger", "M16 thread in its tapped hole")]
+MEANT = [(r"foam seal", "foam compressed or crossed by"), (r"Mullion → housing panel fastener/Strip brush|Strip brush/Mullion → housing panel fastener", "bristles bent by"), (r"Strip brush", "bristles bent by"), (r"^Bottom cap/Drum-lock plunger", "M16 thread in its tapped hole")]
 
 
 def move(p, d, s):

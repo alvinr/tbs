@@ -30,6 +30,13 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - Sheet 10 draws a corner post in a plane that has none, giving 81mm from housing to cage where the 3D has 30.2mm; draws the ring
     screw heads 5.5mm inside the ring; and runs the M8 × 20 cap screws 2.9mm longer than they are.
   - No sheet gives the M8 tap depth in the lower stub (the trial assumes 16mm).
+  - The channel-support strips pass through the cage rails, H-mullions, panels and bands. Their rivets, the L-clips and the M8 end bolts
+    have no drawn position, so the trial leaves those fasteners out.
+  - H-mullion width: Sheet 9 says 1-3/8in (39mm), the 3D draws 36mm, and 1-3/8in is 34.9mm. `eng-specs/` has no Eagle SGN-113 sheet to settle it.
+  - Sheet 6 has the shaft circlip standing about 1.8mm past the shaft. The 90154A895 datasheet gives no outside diameter; its outline is
+    wider than that all round. The trial draws 4.5mm and prints no figure.
+  - The light-trap model's steel scene means to hide the corner skins, but its name test looks for "corner" and the parts are "Corner skin".
+    The web model hides them; the SketchUp generator still shows them.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
   `lint.py` warns when one falls behind its generator, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
 - [x] Light-trap Sheet 1 drew three walls that are not on its section plane: redrawn on `tidy-up` in `dba27b29a` as a true section. The same
@@ -135,21 +142,24 @@ gate exists only because a part is drawn once in 3D and again on each sheet.
 
 ### The drum trial: one definition, everything else generated (2026-12-24)
 
-`drum_def.py` holds 75 parts and 251 fasteners. A part is a finished solid with its material and parts-list key. A fastener is a
+`drum_def.py` holds 83 parts and 319 fasteners. A part is a finished solid with its material and parts-list key. A fastener is a
 catalog number, a position, a direction and what it passes through; the holes are cut from it, so hole and fastener cannot disagree.
 
 | Generated from it | Result |
 |---|---|
 | `drum_check.py` | All solids valid; fastener counts match the parts list, except the two rivet rows the stile gap changes (60 and 32, as `tidy-up` now has); grip and thread depth measured in the solids; overlaps with the drum at 0° and 180°; weights |
-| `drum_sheets.py` | Sheet 10's view, four large joint sections, and the top cap as a single-part sheet with a hole table read back from the solid |
-| `viewer.py drum` | The web model, with the drum turning (1.05 MB) |
+| `drum_sheets.py` | All 13 light-trap sheets, every view cut from the solids at a true scale; the flat patterns and hole positions are read back from the solids |
+| `viewer.py drum` | The light-trap web model with its drum, housing and cage taken from the definition (1.71 MB), in the SketchUp model's five scenes with its motions and callouts, plus three drum close-ups |
 
 - **Fastener internals work without 3D threads.** The solids carry the holes. The sheet draws the thread, countersink, socket, tapped-hole
   end, rivet tail or rivet nut at the fastener's own position, from its catalog sizes. A bearing's races, ball and seals work the same way.
 - **The kernel is confined.** The definition, checks and sheets call `kernel.py`, and only that file imports build123d. The older converter scripts in
   the folder still import it; they go when the SketchUp generators do, and `hanger.py` goes with them.
 - **Still written by hand:** which views to draw, label positions, notes. Rivet tails are schematic, as the datasheets give no set size.
-- **Not covered:** the mullion rivets and end clips, the support strips, the beam-notch seals, tolerances and surface finish. The overlap check
+- **Sheet content was compared with today's 13 sheets, text by text.** What differs is the scale (views are now to scale, so "schematic" and
+  "exaggerated" are gone), rivet part numbers that were "pending", added units, and the Sheet 10, Sheet 9 and circlip corrections listed under *Open*.
+- **`drum_draw.py` checks each sheet as it draws it:** overlapping labels, leaders through labels, labels on the drawing without backing, text off the page.
+- **Not covered:** the mullion end clips, the support-strip fasteners, tolerances and surface finish. The overlap check
   tests two drum positions; the continuous sweep is still `sweep.py` on the converted model.
 - **Weight:** the drum comes to 44.8kg without its brushes and fasteners; the weight report says 55.0kg for the whole drum. Part of that is its stub shafts,
   taken as two 150mm bars (10.4kg) where the turned parts are 3.4kg.

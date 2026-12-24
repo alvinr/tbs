@@ -109,9 +109,13 @@ def lighttrap():
     ruby, nodes, parts = L.build()
     import generate_lighttrap_model as lt
     import tbs_draw as d
+    for p in parts:
+        if p["name"].startswith("Corner skin"):                  # the generator means these for "Panel skin" but its name test is case-sensitive
+            p["tag"] = "Panel skin"
     every = sorted({p["tag"] for p in parts})
     hide = lambda *t: [x for x in every if x not in t]
     main = hide("Drum Revolve")
+    pages = re.findall(r'model\.pages\.add\("([^"]+)"\)', ruby)
     scenes = {      # the generator's five pages (generate_ruby's scene block), same tags and cameras
         "Overview": {"on": main, "eye": [-4200, -4600, 3900], "at": [500, 1180, 1150]},
         "Handle · Frame · Pivot": {"on": ["Door Frame", "Pivot Axle", "Panel Swing", "Drum shell", "Panel skin"], "eye": [3200, 250, 1950], "at": [120, 1150, 1080]},
@@ -120,6 +124,12 @@ def lighttrap():
         "Drum revolve": {"on": ["Drum Revolve"], "eye": [1500, -1100, 2700], "at": [lt.DRUM_CX, lt.DRUM_CY, 1150]},
         "Labeled": {"on": main + ["Labels"], "eye": [-4200, -4600, 3900], "at": [500, 1180, 1150]},
     }
+    if list(scenes) != pages:
+        raise RuntimeError(f"viewer scenes {list(scenes)} are not the generator's {pages}")
+    swing = ["Door Frame", "Pivot Axle", "Panel Swing", "Drum shell", "Panel skin", "Fan B"]
+    for name, focus, zoom in (("Overview", main, .95), ("Labeled", main, .8), ("Handle · Frame · Pivot", swing, .9), ("Steel · Pivot · Frame · Cage", swing, .85),
+                              ("Drum revolve", ["Drum Revolve"], .85)):
+        scenes[name] |= {"focus": focus, "zoom": zoom}           # like the generator, each scene is zoomed to its own parts
     loc = {k: A.location(A.world(nodes, k)) for k in range(len(nodes))}
 
     def center(match, top=False):
@@ -140,24 +150,46 @@ def lighttrap():
     return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "source": _source(ruby), "steps": _swing_steps(nodes), "locks": LOCKS}
 
 
+# the generator's own drum, housing, hubs and cage: everything drum_def.py now defines
+OLD_DRUM = re.compile(r"LT |Drum (frame|top|bottom|upper|lower) |Drum-lock ")
+
+
 def drum():
-    """The drum and housing from their own definition (drum_def.py), with no SketchUp generator behind them."""
+    """The light trap with its drum, housing and cage taken from drum_def.py, in the generator's five scenes and motions."""
     import hashlib
     import drum_def as D
+    parts, nodes, scenes, labels, info = lighttrap()
+    panel, rotor = (next(k for k, n in enumerate(nodes) if n["name"] == q) for q in ("Panel Swing", "Panel drum rotor"))
+    gone = [p for p in parts if p["tag"] == "Drum Revolve" or p["node"] in (panel, rotor) and OLD_DRUM.match(p["name"])]
+    if any(p["node"] == rotor for p in parts if p not in gone):
+        raise RuntimeError("the generator's drum has parts drum_def.py would leave behind")
+    parts = [p for p in parts if p not in gone]
+    nodes[rotor]["shift"] = IDENT                                # drum_def.py is drawn about the drum axis already
+    nodes.append({"name": "Drum housing", "parent": panel, "T": nodes[rotor]["T"], "shift": IDENT, "dc": {}})
+    fixed = len(nodes) - 1
+
     made, js = D.build()
     rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-    tag = {"context": "Cage", "weld": "Welds"}
-    parts = [{"name": p.name, "comp": f"{p.reg or 'hinged-panel frame'}" + (f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""),
-              "tag": tag.get(p.make, "Drum" if p.moves else "Housing + hubs"), "node": int(p.moves), "rgb": rgb(p.color), "alpha": p.alpha, "solid": p.solid} for p in made]
-    parts += [{"name": f"{j.name}: {j.spec}", "comp": j.reg, "tag": "Fasteners, drum" if j.moves else "Fasteners, housing", "node": int(j.moves), "rgb": rgb("#D9A441"), "alpha": 1.0, "solid": j.solid} for j in js]
-    nodes = [{"name": "Housing", "parent": None, "T": IDENT, "shift": IDENT, "dc": {}},
-             {"name": "Turn the drum", "parent": None, "T": IDENT, "shift": IDENT, "dc": {"_name": "Drum", "_rotz_formula": "pos*180", "onclick": 'ANIMATE("pos",0,1,2)'}}]
-    every = sorted({p["tag"] for p in parts})
-    look = {"eye": [-2300, -2600, 2700], "at": [0, 0, 1150]}
-    scenes = {"Drum + housing": {"on": every} | look, "Drum only": {"on": ["Drum", "Fasteners, drum"]} | look, "Fasteners only": {"on": ["Fasteners, drum", "Fasteners, housing"]} | look,
-              "Top hub": {"on": every, "eye": [-700, -900, 2750], "at": [0, 0, 2140]}}
-    src = "".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read() for f in ("drum_def.py", "kernel.py"))
-    return parts, nodes, scenes, [], {"title": "Drum + housing", "scene": "Drum + housing", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
+
+    def tag(p):
+        if p.mat == "HDPE":
+            return "Drum shell"
+        return {"context": "Drum cage", "weld": "Drum welds"}.get(p.make, "Drum" if p.moves else "Drum housing + hubs")
+    new = [{"name": p.name, "comp": f"{p.reg or 'hinged-panel frame'}" + (f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""),
+            "tag": tag(p), "node": rotor if p.moves else fixed, "rgb": rgb(p.color), "alpha": p.alpha, "solid": p.solid} for p in made]
+    new += [{"name": f"{j.name}: {j.spec}", "comp": j.reg, "tag": "Fasteners, drum" if j.moves else "Fasteners, housing", "node": rotor if j.moves else fixed, "rgb": rgb("#D9A441"), "alpha": 1.0, "solid": j.solid} for j in js]
+    mine = sorted({p["tag"] for p in new})
+    for name, s in scenes.items():                               # each scene as the generator has it, the drum's parts split over more tags
+        hides_shell = "Drum shell" not in s["on"]
+        s["focus"] = mine if name == "Drum revolve" else s["focus"] + mine
+        s["on"] = mine if name == "Drum revolve" else sorted((set(s["on"]) - {"Drum Revolve"}) | {q for q in mine if not (hides_shell and q == "Drum shell")})
+    c = [D.t.DRUM_CX, D.t.DRUM_CY]
+    look = {"eye": [c[0] - 2300, c[1] - 2600, 2700], "at": [*c, 1150]}
+    look |= {"focus": mine, "zoom": .9}
+    scenes |= {"Drum only": {"on": ["Drum", "Drum shell", "Fasteners, drum"]} | look, "Drum fasteners only": {"on": ["Fasteners, drum", "Fasteners, housing"]} | look,
+               "Drum top hub": {"on": [q for q in mine if q != "Drum shell"], "eye": [c[0] - 700, c[1] - 900, 2750], "at": [*c, 2140]}}
+    src = info["source"] + "".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read() for f in ("drum_def.py", "kernel.py"))
+    return parts + new, nodes, scenes, labels, info | {"title": "Light trap (drum from its definition)", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
 
 
 def pack(parts, nodes, scenes, labels, info):

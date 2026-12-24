@@ -33,6 +33,10 @@ def cone(p, d, r0, r1, length):
     return Solid.make_cone(r0, r1, length, Plane(origin=p, z_dir=d))
 
 
+def ball(p, r):
+    return Solid.make_sphere(r, Plane(p), -90, 90, 360)
+
+
 def hexagon(p, d, af, length):
     r = af / math.sqrt(3)
     pl = Plane(origin=p, z_dir=d)
@@ -123,11 +127,12 @@ def _section(body, plane, uv):
     return [_loops(f, uv) for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None for f in q.faces()]
 
 
-def section(body, az):
-    """Cut faces on the plane through the Z axis at angle az, each a list of loops [(r, z)]; r < 0 is the far side."""
+def section(body, az, off=0):
+    """Cut faces on the plane through the Z axis at angle az, each a list of loops [(r, z)]; r < 0 is the far side.
+    `off` moves the plane sideways, toward az + 90."""
     s = spin(body, -az)
     lo, hi = bounds(s)
-    return _section(s, Plane((0, 0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)), lambda v: (v.X, v.Z)) if lo[1] < 0 < hi[1] else []
+    return _section(s, Plane((0, off, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)), lambda v: (v.X, v.Z)) if lo[1] < off < hi[1] else []
 
 
 def section_level(body, z):
@@ -148,3 +153,15 @@ def bores(body):
         if abs(ax.direction.Z) > 0.999 and inward:
             out.append((ax.position.X, ax.position.Y, f.radius, b.min.Z, b.max.Z))
     return out
+
+
+def unrolled(body, r, mid=0):
+    """Flat pattern of a cylindrical shell about the Z axis, read off its face of radius r: [(developed length from angle mid, z)] loops."""
+    out = []
+    for f in body.faces():
+        if f.geom_type.name != "CYLINDER" or abs(f.radius - r) > 1e-3 or f.area < 1e4:
+            continue
+        dev = lambda v: (math.radians((math.degrees(math.atan2(v.Y, v.X)) - mid + 180) % 360 - 180) * r, v.Z)
+        out.append(_loops(f, dev))
+    return out
+

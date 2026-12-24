@@ -31,7 +31,7 @@ for(const p of H.parts){
  const [name,comp,tag,node,rgb,al,v0,vn,i0,inn]=p, g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(V.subarray(v0*3,(v0+vn)*3),3)); g.setIndex(new THREE.BufferAttribute(I.subarray(i0,i0+inn),1));
  const fades=nodes[node].mats, key=rgb+'/'+al+(fades?'/'+node:''), made=!mats[key];
- const m=mats[key]??=new THREE.MeshLambertMaterial({color:new THREE.Color().setRGB(...rgb.map(c=>c/255),THREE.SRGBColorSpace),transparent:al<1||!!fades,opacity:al,depthWrite:al>=1,side:THREE.DoubleSide,flatShading:true,clippingPlanes:[clip]});
+ const m=mats[key]??=new THREE.MeshLambertMaterial({color:new THREE.Color().setRGB(...rgb.map(c=>c/255),THREE.SRGBColorSpace),transparent:al<1||!!fades,opacity:al,depthWrite:al>=1,side:THREE.DoubleSide,flatShading:true,clippingPlanes:[clip],polygonOffset:al<1,polygonOffsetFactor:1,polygonOffsetUnits:64});
  if(fades&&made)fades.push([m,al]);
  const o=new THREE.Mesh(g,m); o.userData=p; nodes[node].body.add(o); meshes.push(o); on[tag]=true;
  if(al>=1) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,28),fades?(nodes[node].line??=(()=>{const l=line.clone(); l.clippingPlanes=[clip]; fades.push([l,line.opacity]); return l})()):line));
@@ -41,7 +41,13 @@ for(const [x,y,z,dx,dy,dz,text,tag] of H.labels){
  S.add(l); on[tag]=true; const e=document.createElement('div'); e.className='lab'; e.textContent=text; document.body.append(e); labs.push([b,e,tag,l]);}
 const boxes={}; for(const t of Object.keys(on).sort()){const l=document.createElement('label'), c=document.createElement('input'); c.type='checkbox'; c.onchange=()=>{on[t]=c.checked;tagsOn()}; l.append(c,' '+(t||'(untagged)')); $('tags').append(l); boxes[t]=c;}
 const tagsOn=()=>{for(const m of meshes)m.visible=on[m.userData[2]]; for(const l of labs)l[3].visible=on[l[2]]; draw()};
-const show=n=>{const s=H.scenes[n]; for(const t in on)on[t]=boxes[t].checked=s.on.includes(t); const e=s.eye||H.eye,a=s.at||H.at; cam.position.set(...e); ctl.target.set(...a); ctl.update(); tagsOn()};
+// keep the scene's viewing direction, and set the distance so its focus parts fill the window beside the panel
+const frame=s=>{S.updateMatrixWorld(true); const own=meshes.filter(m=>s.focus.includes(m.userData[2])).map(m=>new THREE.Box3().setFromObject(m)), b=new THREE.Box3(); for(const o of own)b.union(o);
+ const u=$('ui').getBoundingClientRect(), pad=u.height>innerHeight*.4&&u.right<innerWidth*.4?u.right:0, c=b.getCenter(new THREE.Vector3()), tv=Math.tan(cam.fov*Math.PI/360), th=tv*(innerWidth-pad)/innerHeight;
+ const d=cam.position.clone().sub(ctl.target).normalize(), r=new THREE.Vector3(0,0,1).cross(d).normalize(), up=d.clone().cross(r); let far=0;
+ for(const o of own)for(let k=0;k<8;k++){const p=new THREE.Vector3(k&1?o.max.x:o.min.x,k&2?o.max.y:o.min.y,k&4?o.max.z:o.min.z).sub(c); far=Math.max(far,Math.abs(p.dot(r))/th+p.dot(d),Math.abs(p.dot(up))/tv+p.dot(d))}
+ far/=s.zoom; c.addScaledVector(r,-pad*far*tv/innerHeight); ctl.target.copy(c); cam.position.copy(c).addScaledVector(d,far)};
+const show=n=>{const s=H.scenes[n]; for(const t in on)on[t]=boxes[t].checked=s.on.includes(t); const e=s.eye||H.eye,a=s.at||H.at; cam.position.set(...e); ctl.target.set(...a); if(s.focus)frame(s); ctl.update(); tagsOn()};
 for(const n in H.scenes)$('scene').add(new Option(n)); $('scene').onchange=e=>show(e.target.value);
 
 // motion: a button steps through the ANIMATE stops, the slider holds any position between them
@@ -66,7 +72,8 @@ const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k
 const lim=new THREE.Box3(); pose(); S.updateMatrixWorld(true); lim.setFromObject(S);
 const cut=()=>{const a=$('axis').value; if(a===''){clip.constant=1e6;$('cutv').textContent=''}else{const l=lim.min.getComponent(+a),h=lim.max.getComponent(+a),v=l+(h-l)*$('cut').value/1000; clip.normal.set(0,0,0).setComponent(+a,-1); clip.constant=v; $('cutv').textContent='at '+Math.round(v)+'mm'}draw()};
 $('axis').onchange=$('cut').oninput=cut;
-function draw(){if(!q)q=requestAnimationFrame(()=>{q=0; R.render(S,cam); const w=innerWidth,h=innerHeight; for(const [b,e,t] of labs){const p=b.clone().project(cam), v=on[t]&&p.z<1; e.style.display=v?'':'none'; if(v)e.style.transform=`translate(${(p.x+1)*w/2}px,${(1-p.y)*h/2}px) translate(-50%,-50%)`}})}
+function draw(){if(!q)q=requestAnimationFrame(()=>{q=0; R.render(S,cam); const w=innerWidth,h=innerHeight; const put=[]; for(const [b,e,t] of labs){const p=b.clone().project(cam), v=on[t]&&p.z<1; e.style.display=v?'':'none'; if(v)put.push([(p.x+1)*w/2,(1-p.y)*h/2,e,e.offsetWidth,e.offsetHeight])}
+ put.sort((a,b)=>a[1]-b[1]); put.forEach((a,i)=>{for(const b of put.slice(0,i).sort((x,y)=>x[1]-y[1]))if(Math.abs(a[0]-b[0])<(a[3]+b[3])/2+4&&Math.abs(a[1]-b[1])<(a[4]+b[4])/2+3)a[1]=b[1]+(a[4]+b[4])/2+3; a[2].style.transform=`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`})})}
 const fit=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();draw()}; addEventListener('resize',fit); ctl.addEventListener('change',draw);
 let hi=null,old=null,dn=[0,0]; R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 const hit=e=>{const r=new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam); const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};

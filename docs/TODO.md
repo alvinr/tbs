@@ -18,10 +18,10 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] **Real clashes found by `check_solid_clash.py` (2026-12-24), design decision needed on each:**
   - [ ] Light-trap support strips (×4): cut 962mm, but the cage rails at the same height leave 860mm; the mullions and housing skin also cross them with no notch drawn.
   - [ ] Right walkway near end beam runs through the 8mm wall-cleat plate (X4380–4399); it sits at Yd0 to clear the SV-01/DV-02 risers.
-  - [ ] Drum rim-angle ends run into the drum edge channels' inner legs.
-  - [ ] Spray feed hose runs through the T-handle bar.
+  - [ ] Drum edge channels' inner legs overlap the rim-angle ends and both cap edges by 1.9mm (the checker misses the cap: circles are read at their drawn segment count).
+  - [ ] Spray feed hose runs through the T-handle bar, and isn't joined to the coiled supply hose (ends 66mm apart, either side of the pole).
   - [ ] Spray center-feed tee (Ø30 body) reaches 3mm into the beam face.
-  - [ ] 5026 fuse block: Circuit D and F return rings overlap 1.1mm on neighboring screws.
+  - [ ] 5026 fuse block: Circuit D and F return rings overlap 1.1mm. Cause: `FUSEBLK_*` terminal positions were mis-scaled from `eng-specs/5026.jpg` (negative screws are ~11 × 13mm apart, not 9 × 8.5mm; output screws and studs are off too, and the drawing has one + stud, not two).
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.

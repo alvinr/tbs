@@ -32,9 +32,12 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - No sheet gives the M8 tap depth in the lower stub (the trial assumes 16mm).
   - The channel-support strips pass through the cage rails, H-mullions, panels and bands. Their rivets, the L-clips and the M8 end bolts
     have no drawn position, so the trial leaves those fasteners out.
-  - H-mullion width: Sheet 9 says 1-3/8in (39mm), the 3D draws 36mm, and 1-3/8in is 34.9mm. `eng-specs/` has no Eagle SGN-113 sheet to settle it.
+  - H-mullion size, answered by the maker's drawing (`eng-specs/SGN-113_Eagle H-Divider Dimensions.jpg`): 34.9mm wide, 7.6mm deep, slot 4.8mm,
+    web 5.1mm, flanges 1.4mm. The constants (slot 6mm, web and flange 3mm) are wrong; `tidy-up` owns the change. The panel → flange rivets
+    then hold 7.6mm (0.300in), which none of 97525A425, 435 or 440 covers, and 3/16in HDPE has 0.07mm of clearance in the slot.
   - Sheet 6 has the shaft circlip standing about 1.8mm past the shaft. The 90154A895 datasheet gives no outside diameter; its outline is
     wider than that all round. The trial draws 4.5mm and prints no figure.
+    The DIN 471 table for a 75mm shaft gives a 7.0mm wide ring in the Ø72 groove, so about 5.5mm stands past Ø75 at its widest.
   - The light-trap model's steel scene means to hide the corner skins, but its name test looks for "corner" and the parts are "Corner skin".
     The web model hides them; the SketchUp generator still shows them.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
@@ -75,8 +78,10 @@ nothing as built and 10 overlaps when one bolt is moved 3mm.
 
 - **Exact interference is not useful on today's geometry.** 5,176 pairs truly overlap because the models draw bolts through
   undrilled plates, pipes as solid rods and contents inside tanks. Each part needs real holes and bores first.
-- **`bd_warehouse` 0.4.0 (threads, fasteners) requires build123d below 0.14** and silently downgrades it to 0.13.0. That
-  version got a sphere intersection 8% low (11,960mm³; 0.15.0 gives 13,055, a Monte Carlo check 13,040 ± 98).
+- **`bd_warehouse` 0.4.0 (parametric catalog parts) requires build123d below 0.14** and silently downgrades it to 0.13.0. That
+  version got a sphere intersection 8% low (11,960mm³; 0.15.0 gives 13,055, a Monte Carlo check 13,040 ± 98). Its
+  [main branch](https://github.com/build123d/bd_warehouse) already allows 0.14 and up, so the next release should fit. For the drum it
+  has ISO 10642, 4017 and 4026 screws, circlips and hole sizes, but no blind rivets, rivet nuts, 6215 bearing or McMaster numbers.
 - **Not tried:** the construction, film-plane, mini-TBS and pinhole-holder models; in-model editing by hand.
 - The kernel deadlocked in forked worker processes; `clash.py` uses spawned ones.
 - The install is about 590 MB, so it stays out of the shared `.venv`.

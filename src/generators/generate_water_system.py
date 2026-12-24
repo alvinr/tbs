@@ -33,7 +33,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, draw_mixed_
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
 from tbs_constants import DIAGRAM_DPI, C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
-from tbs_constants import PUMP_PIPE_OD, LG_R441008, COUPLING_HALF, PICKUP_STRAINER_GAP
+from tbs_constants import ACC_L, PUMP_PIPE_OD, LG_R441008, COUPLING_HALF, PICKUP_STRAINER_GAP
 
 # ── Color palette ────────────────────────────────────────────────────────────
 C_BLUE   = C_PIPE_FRESH     # clean water — Blue system
@@ -133,7 +133,7 @@ def valve(ax, x, y, color=C_BLUE, zorder=5, size=1.5, label="V"):
     ax.add_patch(tri2)
 
 def flex_conn(ax, x, y, color=C_BLUE, zorder=7, n=4, amp=1.5, length=7.5, horiz=False):
-    """Flexible-connector symbol — a short coil marking the 1" flex jumper fitted at
+    """Flexible-connector symbol — a short coil marking the ½in flex jumper fitted at
     each IBC tote penetration. It de-couples the fixed tote from the semi-rigid
     plumbing panel so the solvent-weld PVC joints don't fatigue over time."""
     t = np.linspace(0, 1, 60)
@@ -299,7 +299,7 @@ def draw_sheet1():
     tank(ax1, 37.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-1", sublabel="264 gal (1000L)\nCLEAN A (~900L)")
     tank(ax1, 82.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-2", sublabel="264 gal (1000L)\nCLEAN B (~900L)")
     caps = [top_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
-    # Top-tier bottom outlets face the film plane's travel envelope, so they are plugged: both Blue totes
+    # Top-tier bottom outlets face the film plane's travel envelope, so their valves stay shut + capped: both Blue totes
     # fill AND draw through their top caps (outer port = fill, inner port = dip tube; breather beside the cap).
     for bx in (37.5, 82.5):
         pipe(ax1, bx, 170, bx, 167.5, C_PIPE_FITTING, lw=1.6)
@@ -346,14 +346,14 @@ def draw_sheet1():
     ax1.text(P01_X, P01_Y - 4, "P-01\n12VDC\n3.5 GPM", ha="center", va="top", fontsize=6, color=C_PUMP)
     pipe(ax1, P01_X + PR, P01_Y, ACC1_X, P01_Y, C_BLUE)
     pipe(ax1, ACC1_X, P01_Y, ACC1_X, 138 + 5.25, C_BLUE)
-    box(ax1, ACC1_X, 138, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(ACC1_X, 138, "ACC-01\n1 GAL", ha="center", va="center", fontsize=6, color=C_BLUE)
+    box(ax1, ACC1_X, 138, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(ACC1_X, 138, f"ACC-01\n{ACC_L}L", ha="center", va="center", fontsize=6, color=C_BLUE)
 
     pipe(ax1, ACC1_X, 138 - 5.25, ACC1_X, L_FRESH, C_BLUE)
     pipe(ax1, ACC1_X, L_FRESH, SEL_X - 3.5, L_FRESH, C_BLUE)
     pipe_bridge(ax1, 160, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BROWN_L)     # over the P-02/ACC-02 riser
     pipe_bridge(ax1, 242.5, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BROWN_L)     # over DV-01 recycle riser
     pipe_bridge(ax1, WRX, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BLACK_L)     # over waste riser
-    ax1.text(196, L_FRESH + 4.5, '1" BLUE — FRESH SUPPLY', ha="left", fontsize=6.8, color=C_BLUE)
+    ax1.text(196, L_FRESH + 4.5, '½in BLUE — FRESH SUPPLY', ha="left", fontsize=6.8, color=C_BLUE)
 
     # TAP-01 chem prep — RAISED to a short drop just below the fresh line, clear of every
     # brown/black horizontal (chem prep needs clean water, so it stays high on the isolated blue line)
@@ -405,13 +405,13 @@ def draw_sheet1():
     ax1.text(165, 140, "P-02\n12VDC\n3.5 GPM", ha="left", fontsize=6, color=C_PUMP)
     pipe(ax1, 160, 143.75 - PR, 160, 117.5 + 5.25, C_BROWN)
     box(ax1, 160, 118.5, 20, 10.5, fc="#EFEBE9", ec=C_BROWN, lw=1.5, zorder=3)
-    ax1.text(160, 118.5, "ACC-02\n1 GAL", ha="center", va="center", fontsize=6, color=C_BROWN)
+    ax1.text(160, 118.5, f"ACC-02\n{ACC_L}L", ha="center", va="center", fontsize=6, color=C_BROWN)
     pipe(ax1, 160, 117.5 - 5.25, 160, L_RECY, C_BROWN)
     pipe(ax1, 160, L_RECY, SEL_X, L_RECY, C_BROWN)
     pipe_bridge(ax1, 242.5, L_RECY, color=C_BROWN, lw=LW_PIPE, bg=C_BROWN_L)     # under DV-01 recycle riser
     pipe_bridge(ax1, WRX, L_RECY, color=C_BROWN, lw=LW_PIPE, bg=C_BLACK_L)     # over waste riser
     arrow_pipe(ax1, 322.5, L_RECY, 332.5, L_RECY, color=C_BROWN)
-    ax1.text(180, L_RECY + 4.25, '1" BROWN — RECYCLED SPRAY', ha="left", fontsize=6.2, color=C_BROWN)
+    ax1.text(180, L_RECY + 4.25, '½in BROWN — RECYCLED SPRAY', ha="left", fontsize=6.2, color=C_BROWN)
 
     # P-05 buffer drain-out → exterior port X3
     BD_X = 133.75
@@ -501,13 +501,13 @@ def draw_sheet1():
 
     # ── #29 — braided flex connector on BOTH ports of every pump (suction + discharge) ──
     #    Vibration isolation: a braided ½" jumper de-couples each pump from the rigid PVC run so the
-    #    solvent-weld joints can't fatigue-crack. P-04's suction coil = the existing 1" tray-drain hose.
+    #    solvent-weld joints can't fatigue-crack. P-04's suction coil = the tray-sump riser's jumper.
     _pf = dict(n=3, amp=1.05, length=4)
     flex_conn(ax1, P01_X - 8, P01_Y, color=C_BLUE, horiz=True, **_pf); flex_conn(ax1, P01_X + 8, P01_Y, color=C_BLUE, horiz=True, **_pf)   # P-01 suction / discharge
     flex_conn(ax1, 160, 151.25, color=C_BROWN, **_pf); flex_conn(ax1, 160, 136.25, color=C_BROWN, **_pf)   # P-02 suction / discharge
     flex_conn(ax1, BD_X, 198.75, color=C_BROWN, **_pf); flex_conn(ax1, BD_X, 218.75, color=C_BROWN, **_pf)  # P-05 suction / discharge
     flex_conn(ax1, WD_X, 207, color=C_BLACK, **_pf); flex_conn(ax1, WD_X, 224.5, color=C_BLACK, **_pf)  # P-03 suction / discharge
-    flex_conn(ax1, 390, 97, color=C_BROWN, **_pf); flex_conn(ax1, 390, 82.5, color=C_BROWN, **_pf)  # P-04 suction (1" tray hose) / discharge
+    flex_conn(ax1, 390, 97, color=C_BROWN, **_pf); flex_conn(ax1, 390, 82.5, color=C_BROWN, **_pf)  # P-04 suction (tray sump) / discharge
 
     # ═══ PROCESSING AREA ═══════════════════════════════════════════════════════════
     ax1.add_patch(plt.Rectangle((342.5, 87.5), 95, 137.5, fc="#C8E6C9", ec="#388E3C", lw=1.5, zorder=2))
@@ -558,7 +558,7 @@ def draw_sheet1():
     ax1.text(SEL_X - 4, BV06_Y - 3.25, "(SPRAY ON/OFF)", ha="right", va="center", fontsize=5.0, color="#6A1B9A", style="italic")
     for xd in [347.5, 362.5, 377.5, 392.5, 407.5, 420]:
         ax1.annotate("", xy=(xd, 192.5), xytext=(xd, 198.75), arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.5, mutation_scale=10), zorder=5)
-    ax1.text(387.5, 205, "FLOOD/SPRAY BAR (3/4\" HDPE)", ha="center", fontsize=6.5, color=C_BLUE)
+    ax1.text(387.5, 205, "FLOOD/SPRAY BAR (¾in LDPE)", ha="center", fontsize=6.5, color=C_BLUE)
 
     # ═══ Legend + symbols (compact) ════════════════════════════════════════════════
     BOX_W = 112.5; BOX_H = 40.5; BOX_X = 7.5; BOX_Y = 32.5 - 4 - BOX_H   # just under the zone fills
@@ -566,7 +566,7 @@ def draw_sheet1():
     ax1.add_patch(plt.Rectangle((BOX_X, BOX_Y), BOX_W, BOX_H, fc="white", ec=C_FRAME, lw=1, zorder=6))
     ax1.text(BOX_X + BOX_W / 2, ly + 1.5, "LEGEND", ha="center", fontsize=7.5, fontweight="bold", color=C_TITLE, zorder=7)
     legend_items = [
-        (C_BLUE,  "-",  "Blue  — Clean supply (1\" HDPE) — ISOLATED"),
+        (C_BLUE,  "-",  "Blue  — Clean supply (½in PVC) — ISOLATED"),
         (C_BROWN, "-",  "Brown — Used / recycled water"),
         (C_BLACK, "-",  "Black — Waste water"),
         (C_BROWN, "--", "Dashed — Recycle / fill / return"),
@@ -597,7 +597,7 @@ def draw_sheet1():
         (lambda x, y: valve(ax1, x, y, color=C_FRAME, size=1.4, zorder=8),            "BV-xx  Manual ball valve"),
         (lambda x, y: diverter(ax1, x, y, color="#757575", size=1.4, zorder=8),       "3W-DV / 3W-BV-05  3-way diverter / selector"),
         (lambda x, y: check_valve(ax1, x, y, 1, 0, color=C_BLACK, size=1.8, zorder=8), "CV-x  Check valve (arrow = permitted flow)"),
-        (lambda x, y: flex_conn(ax1, x, y, color=C_BLUE, horiz=True, amp=1.2, length=8, zorder=8), "Flex connector (1\" jumper at each tote)"),
+        (lambda x, y: flex_conn(ax1, x, y, color=C_BLUE, horiz=True, amp=1.2, length=8, zorder=8), "Flex connector (½in jumper at each tote + pump)"),
         (lambda x, y: filter_sym(ax1, x, y - 0.4, label="F", zorder=8),               "F1–F3  Filter housing"),
         (lambda x, y: ext_port(ax1, x, y, color=C_FRAME, label="X", size=2.6, zorder=8), "X1/X3/X4  End-wall bulkhead port"),
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),
@@ -673,7 +673,7 @@ def draw_sheet2():
     ibc_plan(ax2, IBC_COL_X, IBC_FAR_Y, "#BBDEFB", C_BLUE_IBC,
              "IBC-2 BLUE / IBC-4 WASTE", "Top: Blue ~900L clean\nBottom: Waste")
     # Tote outlets: centered on each column's walkway (−X) face; top + bottom tier coincide in plan
-    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out capped; IBC-1 plugged", -220), (IBC_FAR_Y, "IBC-4 clean-out capped; IBC-2 plugged", 160)):
+    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out + IBC-1: valve shut + capped", -220), (IBC_FAR_Y, "IBC-4 clean-out + IBC-2: valve shut + capped", 160)):
         oy = yd + IBC_D / 2
         ax2.add_patch(plt.Circle((IBC_COL_X, oy), 30, fc="white", ec=C_BLUE, lw=1.6, zorder=6))
         leader(ax2, IBC_COL_X - 30, oy, IBC_COL_X - 420, oy + dy,
@@ -708,7 +708,7 @@ def draw_sheet2():
     SB_YD = PROC_TRAY_YD_FAR - 420
     draw_mixed_pipe(ax2, [SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R], [SB_YD, SB_YD], 3)   # Blue OR Brown (BV-05 selector)
     ax2.text(tray_mid_x - PROC_TRAY_W / 4, SB_YD + 70,
-             f"SPRAY BAR (3/4\" LDPE manifold on a {fmt_mm(SPRAY_BEAM_TUBE_L)} beam · single center feed)",
+             f"SPRAY BAR (¾in LDPE manifold on a {fmt_mm(SPRAY_BEAM_TUBE_L)} beam · single center feed)",
              ha="center", fontsize=7, color=C_BLUE)
     SB_ARR_X = PROC_TRAY_X_L + 350
     ax2.annotate("", xy=(SB_ARR_X, PROC_TRAY_YD_NEAR + 450), xytext=(SB_ARR_X, SB_YD - 40),
@@ -962,7 +962,7 @@ def draw_sheet3():
              ha="left", va="center", fontsize=6, color=WK_COLOR)
 
     # ── Suction pickup (current design) ──────────────────────────────────────────
-    # The 1" suction pops UP through the walkway grate directly above the center pickup (a VERTICAL
+    # The ½in suction pops UP through the walkway grate directly above the center pickup (a VERTICAL
     # riser at X=PROC_TRAY_DRAIN_X), then runs above the walkway to P-04 on the pinhole-wall filter
     # skid.  In this top-down plan the riser is a point at the pickup (out of the page); the above-
     # walkway run to P-04 is off this view.  A ⊙ riser marker sits on the drain symbol.
@@ -1453,7 +1453,7 @@ def draw_sheet4():
            "VERTICAL RISER\n(pops UP through walkway)", fs=6, color=C_BROWN)
 
     ax4c.text(((SUMP_X + P04_SKID_X) / 2), (SKID_YD + 26),
-              "1\" SUCTION — ABOVE THE WALKWAY", ha="center", va="bottom",
+              "½in SUCTION — ABOVE THE WALKWAY", ha="center", va="bottom",
               fontsize=6, color=C_BROWN, style="italic", zorder=7)
 
     # ── Dimension: sump → P-04 (X distance) ─────────────────────────────────────

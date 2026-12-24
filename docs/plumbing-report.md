@@ -169,7 +169,7 @@ master switch is on the EP, clear of the wet zone.
 
 | Parameter | Value |
 |-----------|-------|
-| Model | SeaFlo SFAT-075-125-01, 0.75L (23.5 oz) |
+| Model | SeaFlo SFAT-075-125-01, 0.75L (25.3 fl oz) |
 | Dimensions | 127mm OD × 200mm length |
 | Position | Corridor panel, at the column **foot** (below P-01, so the accumulator sits at the base) |
 | Port | 1/2" NPT, bottom |

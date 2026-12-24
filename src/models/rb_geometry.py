@@ -8,6 +8,8 @@ circles, an extrusion (`pushpull`) whose direction is fixed by the preceding `re
 polygon meshes for elbows, `followme` for revolved boots, and a handful of instance transforms (the transport stay
 rods, the panel-swing origin shift). This reads exactly that vocabulary.
 
+Each part also carries its true solid (`shapes`: extrusions, their cuts, balls, faceted hulls) for the solid-clash check.
+
 Limits (vs the live model): boxes come from the emitted points, so a `followme` revolve is bounded by its path circle
 + profile radius (slightly generous); a face with no `reverse!` line is extruded both ways (generous); Dynamic
 Component formulas are NOT evaluated (each DC is read at its as-built pose, which is the deployed pose the models
@@ -74,6 +76,16 @@ def _transform(expr: str, named: dict):
     return _IDENT
 
 
+def _apply_shape(T, shape):
+    """A `shapes` entry moved by T (a direction only rotates)."""
+    kind, cut, a, b = shape
+    if kind == "ext":
+        return kind, cut, [_apply(T, p) for p in a], tuple(sum(T[i][k] * b[k] for k in range(3)) for i in range(3))
+    if kind == "ball":
+        return kind, cut, _apply(T, a), b
+    return kind, cut, [[_apply(T, p) for p in f] for f in a], b
+
+
 def _circle(c, n, r, k=16):
     ln = math.sqrt(sum(v * v for v in n)) or 1.0
     n = tuple(v / ln for v in n)
@@ -97,7 +109,9 @@ def _newell(P):
 
 
 def read(rb: str) -> dict:
-    """Parse model Ruby → {"g": [{n, p, tg, co, mn, mx, hidden, pts}], "title": str} (pts = the part's world vertices)."""
+    """Parse model Ruby → {"g": [{n, p, tg, co, mn, mx, hidden, pts, shapes}], "title": str}. pts = the part's world
+    vertices; shapes = its true solid as (kind, cut, a, b): ("ext", cut, polygon, extrusion vector), ("ball", False, center,
+    radius) or ("hull", False, faces, None) — the solid is the union of the entries less those with cut=True."""
     defs = {}                         # defn var -> its CURRENT definition id (the var `defn` is reused per component)
     nid = 0
     groups, insts = [], []            # insts: (parent defn var | None, child defn var, transform, name, tag)
@@ -105,6 +119,7 @@ def read(rb: str) -> dict:
     named_t, vectors, arrays, circles = {}, {}, {}, {}
     cur_defn, g, color = None, None, None
     face_pts, face_dir = None, None
+    face_true = ring_cut = ring = mesh_pts = None      # face_true: the face as drawn (face_pts rounds a circle to 16 sides)
     title = ""
     for raw in rb.split("\n"):
         line = raw.strip()
@@ -125,9 +140,9 @@ def read(rb: str) -> dict:
         m = re.match(r"(\w+) = (\w+(?:\.entities)?)\.add_group$", line)
         if m:
             g = {"var": m.group(1), "n": "", "defn": None if m.group(2) == "entities" else cur_defn,
-                 "pts": [], "faces": False, "hidden": False, "co": None, "tg": ""}
+                 "pts": [], "shapes": [], "loose": [], "faces": False, "hidden": False, "co": None, "tg": ""}
             groups.append(g)
-            face_pts = face_dir = None
+            face_pts = face_dir = ring_cut = ring = mesh_pts = None
             continue
         m = re.match(r"(\w+) = Geom::Transformation\.(.*)$", line)
         if m:
@@ -164,6 +179,8 @@ def read(rb: str) -> dict:
             for G in groups:
                 if G["defn"] == did:
                     G["pts"] = [_apply(T, p) for p in G["pts"]]
+                    G["shapes"] = [_apply_shape(T, q) for q in G["shapes"]]
+                    G["loose"] = [[_apply(T, p) for p in f] for f in G["loose"]]
             for rec in insts:
                 if rec[0] == did:
                     rec[2] = _compose(T, rec[2])
@@ -174,6 +191,7 @@ def read(rb: str) -> dict:
             if last:
                 T = _transform(m.group(1), named_t)
                 last["pts"] = [_apply(T, p) for p in last["pts"]]
+                last["shapes"] = [_apply_shape(T, q) for q in last["shapes"]]
             continue
         m = re.match(r"mat\.color = Sketchup::Color\.new\((\d+), (\d+), (\d+)\)", line)
         if m:
@@ -191,15 +209,49 @@ def read(rb: str) -> dict:
         if g is None:
             continue
         pts = [tuple(float(x) for x in t) for t in _PT.findall(line)]
-        m = re.search(r"(?:(\w+) = )?\w+(?:\.entities)?\.add_circle\((\[[^\]]*\]|\w+),\s*(\[[^\]]*\]|\w+),\s*" + _NUM + r"\.mm", line)
+        if ring_cut and ".erase!" in line and "min_by" in line:       # annulus: the inner disc is dropped before the extrusion
+            face_pts, face_true, face_dir, ring = ring_cut[0], ring_cut[0], None, ring_cut[1]
+            continue
+        m = re.match(r"if (\w+); \1\.reverse! if \1\.normal\.(?:([xyz]) ([<>]) 0|dot\((\w+)\) < 0); \1\.pushpull\((-?)(.+)\); end$", line)
+        if m:                                                          # a hole, slot or bore cut into the part
+            if face_pts and (m.group(2) or m.group(4) in vectors):
+                if m.group(2):
+                    v = [0.0, 0.0, 0.0]
+                    v["xyz".index(m.group(2))] = 1.0 if m.group(3) == "<" else -1.0
+                else:
+                    v = vectors[m.group(4)]
+                ln = math.sqrt(sum(c * c for c in v)) or 1.0
+                d = _f(m.group(6)) * (-1 if m.group(5) else 1)
+                g["shapes"].append(("ext", True, face_true, tuple(c / ln * d for c in v)))
+            face_pts = None
+            continue
+        if line.startswith("ix = [") and "mesh.add_point" in line:
+            mesh_pts = pts
+        m = re.match(r"(\d+)\.times \{ \|k\| (\d+)\.times", line)
+        if m and mesh_pts:                                             # elbow tube: rings of n points, one short prism per step
+            n = int(m.group(2))
+            rings = [mesh_pts[i:i + n] for i in range(0, len(mesh_pts), n)]
+            mid = [tuple(sum(q[i] for q in R) / n for i in range(3)) for R in rings]
+            g["shapes"] += [("ext", False, R, tuple(mid[k + 1][i] - mid[k][i] for i in range(3))) for k, R in enumerate(rings[:-1])]
+            continue
+        if line.startswith("_dia = ") and len(pts) == 2:
+            g["shapes"].append(("ball", False, tuple((a + b) / 2 for a, b in zip(*pts)), math.dist(*pts) / 2))
+        if re.match(r"ge\.add_face\(\[", line):
+            g["loose"].append(pts)
+        m = re.search(r"(?:(\w+) = )?\w+(?:\.entities)?\.add_circle\((\[[^\]]*\]|\w+),\s*(\[[^\]]*\]|\w+),\s*" + _NUM + r"\.mm(?:,\s*(\d+))?", line)
         if m:
             c = _vec(m.group(2)) if m.group(2).startswith("[") else None
             n = _vec(m.group(3)) if m.group(3).startswith("[") else vectors.get(m.group(3))
             if c and n:
                 P = _circle(c, n, float(m.group(4)))
+                fine = _circle(c, n, float(m.group(4)), int(m.group(5) or 24))      # as drawn (6 sides = a hex head)
                 g["pts"] += P
+                if m.group(1) == "oc":
+                    ring_cut = (fine,)
+                elif ring_cut and len(ring_cut) == 1:
+                    ring_cut += (fine,)
                 if m.group(1):
-                    circles[m.group(1)] = (P, n)
+                    circles[m.group(1)] = (P, fine)
             continue
         m = re.search(r"add_arc\((\[[^\]]*\]|\w+),.*?,\s*" + _NUM + r"\.mm", line)
         if m:
@@ -219,16 +271,18 @@ def read(rb: str) -> dict:
             arg = m.group(2).strip()
             if pts:
                 face_pts, face_dir = pts, None
+                face_true = pts
             elif arg in circles:
-                face_pts, face_dir = circles[arg][0], None
+                (face_pts, face_true), face_dir = circles[arg], None
             elif arg in arrays:
                 face_pts, face_dir = arrays[arg], None
+                face_true = face_pts
             else:
                 face_pts = None
             continue
         m = re.match(r"\w+ = (\w+)\.map \{ \|e\| e\.faces \}", line)
         if m:
-            face_pts, face_dir = (circles[m.group(1)][0] if m.group(1) in circles else None), None   # a drilled-hole disk
+            (face_pts, face_true), face_dir = circles.get(m.group(1), (None, None)), None   # a drilled-hole disk
             continue
         if "add_faces_from_mesh" in line or "followme" in line or ".add_faces" in line:
             g["faces"] = True
@@ -245,9 +299,9 @@ def read(rb: str) -> dict:
             ln = math.sqrt(sum(c * c for c in v)) or 1.0
             face_dir = tuple(c / ln for c in v)
             continue
-        m = re.search(r"\.pushpull\((.+)\)$", line)
+        m = re.search(r"(\w+)\.pushpull\((.+)\)$", line)
         if m and face_pts:
-            arg = m.group(1).strip()
+            fvar, arg = m.group(1), m.group(2).strip()
             mv = re.match(r"(\w+)\.length$", arg)
             if mv and mv.group(1) in vectors:
                 d = math.sqrt(sum(c * c for c in vectors[mv.group(1)]))
@@ -258,6 +312,12 @@ def read(rb: str) -> dict:
                     continue
             nv = face_dir or _newell(face_pts)
             dirs = [] if nv is None else [nv] if face_dir else [nv, tuple(-c for c in nv)]   # unknown sense: both ways
+            if nv is not None:
+                v = tuple(c * d for c in nv)
+                g["shapes"].append(("ext", bool(g["shapes"]) and fvar in ("hdisk", "cface"), face_true, v))
+                if ring:
+                    g["shapes"].append(("ext", True, ring, v))
+                    ring = None
             for nv in dirs:
                 g["pts"] += [tuple(p[i] + nv[i] * d for i in range(3)) for p in face_pts]
 
@@ -277,10 +337,13 @@ def read(rb: str) -> dict:
         pending = nxt
     out = []
     for G in groups:
+        if G["loose"] and not G["shapes"]:
+            G["shapes"] = [("hull", False, G["loose"], None)]
         if not (G["faces"] and G["pts"]):
             continue
         for T, pname, ptag in paths.get(G["defn"], [(_IDENT, "root", "")]):
             P = [_apply(T, p) for p in G["pts"]] if T is not _IDENT else G["pts"]
             out.append({"n": G["n"], "p": pname, "tg": G["tg"] or ptag, "co": G["co"], "hidden": G["hidden"], "pts": P,
+                        "shapes": [_apply_shape(T, q) for q in G["shapes"]] if T is not _IDENT else G["shapes"],
                         "mn": [min(p[i] for p in P) for i in range(3)], "mx": [max(p[i] for p in P) for i in range(3)]})
     return {"title": title, "g": out}

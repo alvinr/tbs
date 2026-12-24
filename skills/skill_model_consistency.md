@@ -127,6 +127,13 @@ sub-plate, valve, electrical, cable and span passes run as live. Limits: generou
 un-oriented faces; DC formulas not evaluated; no scenes; the cantilever / film-walkway notch tests fall
 back to box overlap; label tips skipped. Advisory only — `--write` (the committed report) needs the live model.
 
+**Solid clash check (all materials, true shapes)** — `python3 src/models/check_solid_clash.py [model]` reads each part's
+real shape from the `.rb` (extrusions with their holes, slots and bores) and reports every pair sharing more than ~1mm of
+material, whatever the colors. No SketchUp needed; about 10s for all 11 models. Fasteners and pipe runs are left to the
+other passes. A lint gate runs it on overview, construction and the subsystem models. Triage each NEW pair: fix it, or add a
+line to `src/models/solid_clash_allowlist.txt` with the reason (start it `OPEN:` when it is a real clash waiting for a
+decision, and put it on `docs/TODO.md`). The depth is to the nearest surface: a 3mm sheet passed right through reads 1.5mm.
+
 ## Readability seam audits (`check_interference.py --solids / --pipes`)
 
 A separate class of defect from drift: two distinct parts that render as **one fused piece** because no

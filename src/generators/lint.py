@@ -999,6 +999,15 @@ def gate_aggregate_parts() -> tuple[bool, list[str]]:
     return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
+def gate_solid_clash() -> tuple[bool, list[str]]:
+    """No part runs through another, whatever the materials (true shapes). Reads the .rb files gate_aggregate_parts has just
+    regenerated, so it stays after it in GATES. Accept a pair in src/models/solid_clash_allowlist.txt, with its reason."""
+    from check_aggregates import AGGREGATES, SUBSYSTEMS
+    r = subprocess.run([sys.executable, os.path.join(_MODELS, "check_solid_clash.py"), *AGGREGATES, *SUBSYSTEMS, "--no-regen"],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [ln for ln in (r.stdout + r.stderr).splitlines() if "NEW " in ln or "Error" in ln]
+
+
 def gate_overview_aggregation() -> tuple[bool, list[str]]:
     """Phase-3 ratchet: overview may define ONLY the sanctioned aggregator/container/composition
     functions. A new def is a re-grown owned builder (move it to its sub-model); a removed one is a
@@ -1989,6 +1998,7 @@ GATES = [
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("every subsystem part is in overview + construction (default-include)", gate_aggregate_parts),
+    ("no part runs through another, any material (check_solid_clash, triaged)", gate_solid_clash),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),
     ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
     ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),

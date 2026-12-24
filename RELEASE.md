@@ -66,6 +66,9 @@ bullets only under its own sub-heading, so merges don't collide here.
   in every model, where it had been a flat-bottomed block floating above them.
 - **Transport-stay labels match the parts.** Hinged Panel Sheet 17 calls out the 3000T757 RH + LH jam-nut
   pair, and the 3D panel eye is named as the A36 part it is.
+- **Solid clash check across all materials.** `check_solid_clash.py` reads every part's true shape from the generated
+  models and reports any part that runs through another, whatever their colors; a lint gate runs it on every commit. The
+  older check compared same-color bounding boxes only.
 
 ### Research
 

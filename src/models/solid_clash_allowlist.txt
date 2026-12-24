@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+# Accepted overlaps for check_solid_clash.py: `part regex | part regex | reason`, matched on the part names in either order.
+# A reason starting OPEN is a real clash waiting for a design decision: it prints on every run and doesn't fail the check.
+
+# --- real clashes, decision pending
+RWk end beam Yd0 | RWk wall cleat plate \(near\) | OPEN: the end beam runs through the 8mm cleat plate over X4380-4399 (kept at Yd0 to clear the SV-01/DV-02 risers)
+LT Channel support strip | Drum frame rail \(X | OPEN: the strip is cut 962mm rail to rail at the rails' own height; only 860mm is clear between them
+LT Channel support strip | LT Housing (H-mullion|extension band|skin extension) | OPEN: the full-height mullions and the housing skin cross the strip with no notch drawn
+LT Drum edge channel | LT Rim-angle | OPEN: each rim-angle end runs 1/8in-thick metal into the drum edge channel's inner leg
+Feed Hose \(upper\) | Pole Handle | OPEN: the spray feed hose runs through the T-handle bar
+5026 ring terminal \(Circuit D\) ring | 5026 ring terminal \(Circuit F\) ring | OPEN: rings on neighboring fuse-block negative screws (8.5mm pitch) overlap 1.1mm
+Center Feed Barbed Tee | Spray Beam | OPEN: the Ø30 tee body reaches 3mm into the beam's face
+
+# --- one part or weldment drawn as several shapes
+^(Drum frame|Drum (top|bottom) axle beam) | ^(Drum frame|Drum (top|bottom) axle beam) | welded drum cage: members are drawn to the outside corner, the cut list butts them
+^Tilt Frame | ^Tilt Frame | welded film-plane tilt frame
+^Film frame | ^Film frame | mitered and TIG-welded perimeter frame, drawn as full-length legs
+^(U-rail|Depth rail) | ^(U-rail|Depth rail) | one rolled U-channel (web, flanges, lips); the film-plane model re-draws the rails for its demo scenes
+^Depth rail .*r[BT][LR] | ^(Saddle|Rail far flange|FP combined corner plate) | the film-plane model's re-drawn demo rail runs wall to wall; the installed rail stops at its seat
+^Corner (rib|U-channel) | ^Corner (rib|U-channel) | one extruded angle or U-channel
+^LT Channel support strip | ^LT Channel support strip | one angle (flat and up legs)
+^LT Rim-angle | ^LT Rim-angle | one rolled angle
+^Cheek Angle | ^Cheek Angle | one angle
+^RWk wall cleat plate | ^RWk wall cleat shelf | one welded cleat
+^Fan [AB] .*baffle | ^Fan [AB] .*baffle | baffle plates welded in their duct
+^Conduit to Fan | ^Conduit to Fan | one conduit run
+^Filter F\d | ^Filter F\d | one molded housing
+^Cam latch | ^Cam latch | one 1619A74 latch
+^Apron (draw|span) latch | ^Apron (draw|span) latch | one 1590A13 latch
+^5026 ring terminal \((.+?)\) | ^5026 ring terminal \(\1\) | one crimp ring terminal
+^Lug: | ^Lug: | one crimp lug
+
+# --- a part in its own bore, thread, bearing or socket (the bore isn't drawn)
+^(Hub|Pivot) | ^(Hub|Pivot) | hub tube, bushings, bearing and collar on the pivot post
+^Drum (upper|lower) bearing | ^LT Drum (top shaft|bottom stub) | bearing on its shaft
+^LT Drum bottom cap | ^LT Drum-lock plunger | plunger tapped through the cap
+^Cam latch 1619A74 shank | ^(Cam-latch strike doubler|Fixed left box) | latch shank through its slot
+^Rod end | ^Rod end | ball, eye, spacers and boot of one rod end
+^Axle Pin | ^Wheel | wheel on its axle
+^Guide bracket | ^Guide pin | guide pin in its bracket hole
+^Stay clevis | ^Stay clevis | clevis pin
+^Telescoping Pole | ^Pole Handle | handle welded across the pole
+^D-Ring Holder | ^Front Retaining Bar | ring welded to the bar, drawn sunk into it
+^X\d .*camlock adapter | ^X\d .*dust cap | cap over its adapter
+^MC4 | ^PV\+ bus | connector into its bus terminal
+^5026 .*terminal post | ^5026 ring terminal | ring on its post
+^ICP-02 Disc | ^Pinhole aperture | the pinhole, drawn as a dark dot
+^Pinhole plate | ^Pinhole Ø | the pinhole, drawn as a dark dot
+^Chem Shelf | ^Chem Shelf | chain stay eye in the shelf board
+^Cooler flex push-in coupling | ^Evap Flex Duct | duct pushed over its coupling
+^Cooler baffle box | ^Cooler baffle box | baffle seated in the lid
+^Camera top tape | ^Join tape | overlapping tape
+
+# --- hose, barb, clamp and tie fits
+^(Center Feed|Feed Hose|Side Poly Manifold|Manifold|Nozzle Barb) | ^(Center Feed|Feed Hose|Side Poly Manifold|Manifold|Nozzle Barb) | hose on its barb, or a clamp round the hose
+^Arm Tube | ^Zip Tie | tie round the tube
+
+# --- soft seals, compressed by design
+^EPDM | ^EPDM | gasket strips meeting at a corner
+^EPDM | ^(Leaf|Box→frame spacer|Far box→frame spacer) | compressed gasket; the spacers pass through holes in it
+^Housing surround seal | ^Housing surround seal | gasket ring corners
+^LT Drum-end light seal | ^LT (Housing H-mullion|Drum edge channel) | foam compressed ~45% at the mullions (TODO: check at fit-up)
+^LT Beam-notch light-seal | ^Drum (top|bottom) axle beam | foam wrapped round the beam
+^LT Drum wiper | ^LT (Housing H-mullion|Drum edge channel) | wiper brush and its riveted holder
+
+# --- slid together by design
+^LT Housing H-mullion | ^LT Housing (arc|extension band|sill/header band|skin extension) | HDPE panel edge in the mullion slot

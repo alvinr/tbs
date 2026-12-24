@@ -37,10 +37,8 @@ import math
 import argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
-from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, END_WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_H_1000, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_P02_X, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_OD, PDH_RING_OD, PDH_PLATE_T, PDH_RING_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_GASKET_T_INST, PDH_GASKET_ID, PDH_DISC_PROUD, PH_INBOARD, PDH_MOUNT_BOLT_L, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
+from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, END_WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_H_1000, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_P02_X, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_GASKET_T_INST, PH_INBOARD, PDH_MOUNT_BOLT_L, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
 from tbs_constants import SHELF_STAY_RISE, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_FRONT_LIP_L, SHELF_END_LIP_L
-from tbs_constants import HP_EPDM_W, HP_EPDM_GAP, PANEL_Z_TOP, DOOR_FRAME_YD0, DOOR_FRAME_YD1
-from generate_pinhole_disc_holder_model import ruby_annulus  # noqa: E402
 
 from tbs_draw import *            # shared drawing/material primitives (Phase 0 extraction)
 
@@ -335,25 +333,18 @@ def far_wall():
 
 def pinhole_assembly():
     """Pinhole disc holder on the wall's INTERIOR face: a Ø240 × 1/4in A36 wall-frame adapter welded to the
-    interior crests, the Ø7in two-plate disc-holder front plate bolted to it over a full-face neoprene gasket
-    (4× M6 @ Ø150), the retaining ring on the carrier, and a true-size pinhole marker at the shim (PH_INBOARD)."""
+    interior crests, and the pinhole-disc-holder model's holder bolted to it over its full-face neoprene gasket
+    (4× M6 @ Ø150)."""
     parts = []
     adapt_in = PDH_ADAPT_T                     # adapter interior face — the gasket seats here
     plate_out = adapt_in + PDH_GASKET_T_INST   # plate scene face (on the clamped gasket)
     plate_in = plate_out + PDH_PLATE_T         # plate camera face — the carrier stands PDH_DISC_PROUD proud of it
     parts.append(ruby_cylinder("Wall-frame adapter (welded)", PH_X, 0, PH_H,
                                PDH_ADAPT_OD / 2, PDH_ADAPT_T, axis="y", color=C_STEEL))
-    parts.append(ruby_annulus("Pinhole holder gasket (3/32in neoprene)", PH_X, adapt_in, PH_H,
-                              PDH_PLATE_OD / 2, PDH_GASKET_ID / 2, PDH_GASKET_T_INST, axis="y", color="#141414", n=96))
-    parts.append(ruby_cylinder("Pinhole disc-holder plate", PH_X, plate_out, PH_H,
-                               PDH_PLATE_OD / 2, PDH_PLATE_T, axis="y", color=C_ALUM))
-    parts.append(ruby_cylinder("Disc-holder retaining ring", PH_X, plate_in + PDH_DISC_PROUD, PH_H,
-                               PDH_RING_OD / 2, PDH_RING_T, axis="y", color=C_STEEL))
-    a = PH_D
-    parts.append(ruby_box(f"Pinhole Aperture (Ø{PH_D})",
-                          PH_X - a / 2, PH_INBOARD, PH_H - a / 2,
-                          a, 1, a,
-                          color=C_PINHOLE))
+    # The holder itself (plates A + B, gasket, light-seal washer, disc + pinhole, retaining ring, star knobs) —
+    # SINGLE OWNER: the pinhole-disc-holder model, placed with plate B on the clamped gasket.
+    import generate_pinhole_disc_holder_model as pdh
+    parts.append(pdh.holder(o=(PH_X, plate_out, PH_H), gasket_t=PDH_GASKET_T_INST))
     # 4× M6×PDH_MOUNT_BOLT_L pan-head screws (zinc), driven from the camera side through a flat washer and the
     # plate into the tapped adapter; the tip stops short of the wall face (PDH_MOUNT_ENGAGE of thread).
     for i in range(PDH_MOUNT_N):
@@ -497,42 +488,6 @@ def shelf():
 
 # ── Light sealing (EPDM perimeter seal + hinges) ─────────────────────────────
 
-def light_seal():
-    """EPDM perimeter light seal + hinges for the cargo-door light-trap panel.
-
-    The hinged panel (cargo-door end, X≈0, with the revolving drum in its
-    center) light-seals against the container opening. The EPDM gasket runs as
-    a frame around the opening perimeter on the panel's EXTERIOR face,
-    SANDWICHED against the fixed door frame (interface 1 — hinge panel → frame,
-    compressed by the cam latches); matches the light-trap model. (rev10: the
-    panel pivots on the Ø89 post — no left-edge barrel hinges.)
-    """
-    parts = []
-    gw, gt = HP_EPDM_W, HP_EPDM_GAP    # gasket face width, closed thickness in X
-    x0 = -gt                           # panel EXTERIOR face, gasket X=-gt..0,
-                                       # sandwiched against the door frame
-    z_bot, z_top = PANEL_FLOOR_GAP, PANEL_Z_TOP   # panel bottom … panel top
-    y0, y1 = DOOR_FRAME_YD0, DOOR_FRAME_YD1       # the strips lie on the stiles + header plate: outer edge = the frame's
-
-    # Perimeter gasket frame — 4 strips around the opening (YZ plane at X≈0,
-    # panel exterior face).
-    parts.append(ruby_box("EPDM Seal Bottom",
-                          x0, y0, z_bot, gt, y1 - y0, gw, color=C_GASKT))
-    parts.append(ruby_box("EPDM Seal Top",
-                          x0, y0, z_top - gw, gt, y1 - y0, gw, color=C_GASKT))
-    parts.append(ruby_box("EPDM Seal Left",
-                          x0, y0, z_bot, gt, gw, z_top - z_bot, color=C_GASKT))
-    parts.append(ruby_box("EPDM Seal Right",
-                          x0, y1 - gw, z_bot, gt, gw, z_top - z_bot,
-                          color=C_GASKT))
-
-    # (rev10: the left-edge barrel hinges + swing-support caster are retired — the panel
-    # now pivots on the Ø89 post at the far-left upright, see panel_pivot(). Only the
-    # cam-latch-compressed EPDM perimeter seal remains here.)
-
-    return '\n'.join(parts)
-
-
 # ── Lighting & wiring (trunking, LEDs, safelights, switches, conduit) ─────────
 
 def lighting_wiring():
@@ -568,6 +523,7 @@ def lighting_wiring():
     # pw.panel_power), so fuse C isn't left unconnected. SINGLE OWNER — shared with the electrical model.
     parts.append(em.cct_c_feed())
     parts.append(em.circuit_returns())   # − returns + bus links onto the 5026 (SINGLE OWNER — shared with the electrical model)
+    parts.append(em.conduit_clips())     # the ceiling trunk's rail screws + the wall riser's fixings (SINGLE OWNER)
 
     return '\n'.join(parts)
 
@@ -732,6 +688,7 @@ def generate_ruby():
         component("Skid row (P-04 · SV-02 · DV-02)", "Plumbing Panel", pw.skid_row()),
         component("Skid plumbing", "Plumbing Panel", pw.skid_plumbing()),
         component("IBC Stack", "IBC Stack", ib.ibc_stack()),
+        component("IBC Top Caps", "IBC Stack", ib.top_caps(fitted=cp.CAP_FITTED, fitted_out=cp.CAP_FITTED_OUT) + "\n" + cp.dosing_plug()),
         component("Light-Trap Cage", "Light Trap", lt.drum_frame()),
         component("Light-Trap Drum", "Light Trap", lt.drum()),
         component("Light-Trap Bay", "Light Trap", lt.light_trap_bay()),
@@ -741,7 +698,6 @@ def generate_ruby():
         component("Solar Array", "Solar Array", em.solar_array()),
         component("Chemistry Shelf", "Shelf", shelf()),
         component("Light-Trap Door Frame", "Light Seal", lt.door_frame()),
-        component("Light Seal & Hinges", "Light Seal", light_seal()),
         component("Lighting & Wiring", "Lighting", lighting_wiring()),
         component("Fan Wiring", "Fan Wiring", fan_wiring()),
         component("Evap Cooler & Duct", "Evap Cooler", evap_cooler()),

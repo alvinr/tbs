@@ -81,76 +81,83 @@ def ruby_annulus(name, cx, cy, cz, r_out, r_in, height, axis="y", color=None, al
 
 
 # ── Parts ─────────────────────────────────────────────────────────────────────
-def plate():
+def plate(o=(0, 0, 0)):
     """ICP-01 front plate — two waterjet-cut Ø7in 6061-T6 plates: B (3/8in, scene side) with the straight Ø72 light
     bore, 4× Ø7 mount holes @ Ø150 and 4× Ø7 star-knob stud clearance holes @ Ø100; A (1/4in, camera side) whose
     Ø82 through-hole is the carrier seat (B's face is its floor), with the 4× Ø7 mount holes and 4× M6 star-knob taps."""
-    out = [ruby_annulus("ICP-01B Aperture plate (3/8in)", 0, PLATE_Y0, 0, PDH_PLATE_OD / 2, PDH_APERTURE / 2,
+    ox, oy, oz = o
+    out = [ruby_annulus("ICP-01B Aperture plate (3/8in)", ox, oy + PLATE_Y0, oz, PDH_PLATE_OD / 2, PDH_APERTURE / 2,
                         PDH_PLATE_B_T, axis="y", color=C_PLATE, n=72),
-           ruby_annulus("ICP-01A Seat plate (1/4in)", 0, SEAT_Y, 0, PDH_PLATE_OD / 2, PDH_DISC_SEAT_D / 2,
+           ruby_annulus("ICP-01A Seat plate (1/4in)", ox, oy + SEAT_Y, oz, PDH_PLATE_OD / 2, PDH_DISC_SEAT_D / 2,
                         PDH_PLATE_A_T, axis="y", color=C_PLATE_A, n=72)]
     for i in range(PDH_MOUNT_N):                 # mount holes (4× Ø7 @ Ø150) through both plates — markers
         a = math.radians(45 + i * 360.0 / PDH_MOUNT_N)
-        out.append(draw.ruby_cylinder(f"M6 mount hole {i+1}", (PDH_MOUNT_BC / 2) * math.cos(a), PLATE_Y0,
-                                    (PDH_MOUNT_BC / 2) * math.sin(a), PDH_MOUNT_D / 2, PDH_PLATE_T,
+        out.append(draw.ruby_cylinder(f"M6 mount hole {i+1}", ox + (PDH_MOUNT_BC / 2) * math.cos(a), oy + PLATE_Y0,
+                                    oz + (PDH_MOUNT_BC / 2) * math.sin(a), PDH_MOUNT_D / 2, PDH_PLATE_T,
                                     axis="y", color="#5A5A5A", n=16))
     # 4× M6 star-knob taps through plate A (dark bores revealed when the ring + knobs pull out in the DC), over
     # plate B's Ø7 clearance holes for the stud tail
     for i in range(PDH_TS_N):
         a = math.radians(45 + i * 360.0 / PDH_TS_N)
-        tx, tz = (PDH_TS_PCD / 2) * math.cos(a), (PDH_TS_PCD / 2) * math.sin(a)
-        out.append(draw.ruby_cylinder(f"M6 tapped hole {i+1}", tx, SEAT_Y + 0.1, tz, PDH_TS_D / 2 + 0.3,
+        tx, tz = ox + (PDH_TS_PCD / 2) * math.cos(a), oz + (PDH_TS_PCD / 2) * math.sin(a)
+        out.append(draw.ruby_cylinder(f"M6 tapped hole {i+1}", tx, oy + SEAT_Y + 0.1, tz, PDH_TS_D / 2 + 0.3,
                                     PDH_PLATE_A_T - 0.2, axis="y", color="#1E1E1E", n=16))
-        out.append(draw.ruby_cylinder(f"Stud clearance hole {i+1}", tx, PLATE_Y0 + 0.1, tz, PDH_TS_B_CLR / 2,
+        out.append(draw.ruby_cylinder(f"Stud clearance hole {i+1}", tx, oy + PLATE_Y0 + 0.1, tz, PDH_TS_B_CLR / 2,
                                     PDH_PLATE_B_T - 0.2, axis="y", color="#1E1E1E", n=16))
     return '\n'.join(out)
 
 
-def gasket():
+def gasket(o=(0, 0, 0), t=PDH_GASKET_T):
     """Full-face neoprene gasket (3/32in) on plate B's adapter face — seals the holder to the wall-frame adapter
     (light + weather), Ø7in × Ø125 with the 4 mount holes."""
-    return ruby_annulus("Adapter gasket (3/32in neoprene)", 0, PLATE_Y0 - PDH_GASKET_T, 0, PDH_PLATE_OD / 2,
-                        PDH_GASKET_ID / 2, PDH_GASKET_T, axis="y", color="#141414", n=96)
+    return ruby_annulus("Adapter gasket (3/32in neoprene)", o[0], o[1] + PLATE_Y0 - t, o[2], PDH_PLATE_OD / 2,
+                        PDH_GASKET_ID / 2, t, axis="y", color="#141414", n=96)
 
 
-def washer():
+def washer(o=(0, 0, 0)):
     """Neoprene light-seal washer — Ø82/Ø72 × 1/16in, on the carrier-seat floor (plate B's face)."""
-    return ruby_annulus("Neoprene light-seal washer", 0, SEAT_Y, 0, PDH_WASHER_OD / 2, PDH_WASHER_ID / 2,
+    return ruby_annulus("Neoprene light-seal washer", o[0], o[1] + SEAT_Y, o[2], PDH_WASHER_OD / 2, PDH_WASHER_ID / 2,
                         PDH_WASHER_T, axis="y", color=C_WASHER, n=48)
 
 
-def disc():
+def disc(o=(0, 0, 0)):
     """Interchangeable Ø80 carrier (SS-302 pinhole shim, or a lens board), seated on the washer with
     small clearances so no faces coincide (no orbit z-fighting); the pinhole marker sits fully INSIDE
     the disc rather than proud."""
     return '\n'.join([
-        draw.ruby_cylinder("ICP-02 Disc (pinhole / lens)", 0, DISC_Y0, 0, PDH_DISC_OD / 2, DISC_T, axis="y", color=C_DISC, n=48),
-        draw.ruby_cylinder(f"Pinhole aperture (Ø{PDH_PINHOLE_D})", 0, DISC_Y0 + 0.2, 0, 1.3, DISC_T - 0.4, axis="y", color=C_PIN, n=20),
+        draw.ruby_cylinder("ICP-02 Disc (pinhole / lens)", o[0], o[1] + DISC_Y0, o[2], PDH_DISC_OD / 2, DISC_T, axis="y", color=C_DISC, n=48),
+        draw.ruby_cylinder(f"Pinhole aperture (Ø{PDH_PINHOLE_D})", o[0], o[1] + DISC_Y0 + 0.2, o[2], 1.3, DISC_T - 0.4, axis="y", color=C_PIN, n=20),
     ])
 
 
-def ring():
+def ring(o=(0, 0, 0)):
     """ICP-03 circular retaining ring — Ø120 × Ø70 × 1/4in, waterjet (straight bore); clamps the carrier rim,
     lifted 0.1 off the carrier so no annular faces coincide."""
-    return ruby_annulus("ICP-03 Retaining ring", 0, RING_Y0, 0, PDH_RING_OD / 2, PDH_RING_ID / 2, PDH_RING_T,
+    return ruby_annulus("ICP-03 Retaining ring", o[0], o[1] + RING_Y0, o[2], PDH_RING_OD / 2, PDH_RING_ID / 2, PDH_RING_T,
                         axis="y", color=C_RING, n=64)
 
 
-def star_knobs():
+def star_knobs(o=(0, 0, 0)):
     """4× M6 star knobs (hub + 7-lobe head) seated on the retaining ring — they ride OUT with the
     ring in the DC (0.1 gap above the ring top so no coincident faces), revealing the plate's tapped
     holes."""
     out = []
     for i in range(PDH_TS_N):
         a = math.radians(45 + i * 360.0 / PDH_TS_N)
-        tx, tz = (PDH_TS_PCD / 2) * math.cos(a), (PDH_TS_PCD / 2) * math.sin(a)
-        out.append(draw.ruby_cylinder(f"Star knob hub {i+1}", tx, RING_Y1 + 0.1, tz, PDH_TS_HUB_D / 2, PDH_TS_HUB_H,
+        tx, tz = o[0] + (PDH_TS_PCD / 2) * math.cos(a), o[2] + (PDH_TS_PCD / 2) * math.sin(a)
+        out.append(draw.ruby_cylinder(f"Star knob hub {i+1}", tx, o[1] + RING_Y1 + 0.1, tz, PDH_TS_HUB_D / 2, PDH_TS_HUB_H,
                                     axis="y", color=C_TS, n=20))
         lobes = [(tx + r * math.cos(b), tz + r * math.sin(b)) for n in range(14)          # 7-lobe star outline
                  for r, b in ((PDH_TS_KNOB_D / 2 - (5 if n % 2 else 0), math.radians(n * 360 / 14)),)]
-        out.append(draw.ruby_prism(f"Star knob {i+1}", lobes, RING_Y1 + 0.1 + PDH_TS_HUB_H, PDH_TS_KNOB_H - PDH_TS_HUB_H,
+        out.append(draw.ruby_prism(f"Star knob {i+1}", lobes, o[1] + RING_Y1 + 0.1 + PDH_TS_HUB_H, PDH_TS_KNOB_H - PDH_TS_HUB_H,
                                    axis="y", color=C_TS))
     return '\n'.join(out)
+
+
+def holder(o=(0, 0, 0), gasket_t=PDH_GASKET_T):
+    """The whole holder, static (no DC), with plate B's scene face at `o` — the aggregation entry: overview +
+    construction place it on the wall-frame adapter (gasket_t = the installed, clamped gasket)."""
+    return '\n'.join([plate(o), gasket(o, gasket_t), washer(o), disc(o), ring(o), star_knobs(o)])
 
 
 def retainer_dc():

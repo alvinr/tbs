@@ -416,8 +416,8 @@ def corner_skins():
 
 def hinge_panel(seals=True):
     """Detailed cargo-door panel: skins + center frame + (seals) + 2 cam latches + pull
-    handle. seals=True for lighttrap's own scene; overview/construction aggregate hinge_panel(seals=False)
-    via panel_pivot() and draw the perimeter EPDM with their own light_seal() (no double-seal)."""
+    handle. seals=True draws the full-width perimeter strips, which lighttrap's swing split then erases; the closed
+    design's seals are swing_top_seal() + the fixed boxes' own strips (near_leaf, far_leaf), which panel_pivot() uses."""
     parts = []
 
     # Near corner (free-edge side) and far corner (pivot side): 2×2 RHS bay beams + floating HDPE skins on both faces
@@ -444,7 +444,7 @@ def hinge_panel(seals=True):
 
     # EPDM perimeter gasket — 8694K97 strips on the panel exterior face, drawn at the closed gap HP_EPDM_GAP, compressed
     # against the door frame (and the top/bottom seal lips) by the cam latches.
-    # (seals=False when aggregated into overview/construction — they draw it via light_seal().)
+    # (seals=False when aggregated into overview/construction via panel_pivot(), which draws the closed seal set.)
     if seals:
         gw, gt = HP_EPDM_W, HP_EPDM_GAP
         z0, z1 = PANEL_Z_BOT, PANEL_Z_TOP
@@ -792,6 +792,13 @@ def axle():
     return '\n'.join(p)
 
 
+def swing_top_seal():
+    """The swing leaf's top EPDM strip, trimmed to PANEL_CUT..PIVOT (the full-width strips are superseded: the bottom by
+    the pull-out apron + its brush, the sides by the fixed boxes' strips). Shared by lighttrap's swing body + panel_pivot()."""
+    return ruby_box("EPDM seal top (trimmed)", -HP_EPDM_GAP, CUT, PANEL_Z_TOP - HP_EPDM_W, HP_EPDM_GAP,
+                    PIVOT_YD - CUT, HP_EPDM_W, color=C_GASKT, alpha=0.5)
+
+
 def pivot_link():
     """MOVING hub riding the fixed post: thrust bearing (assembly weight ~330 kg) +
     top/bottom radial bearings (react the overturning couple) + 3 hinge brackets tying
@@ -872,7 +879,7 @@ def near_leaf(seals=True):
     box += [
         ruby_box("EPDM cut seal (fixed-swing joint)", 0, CUT, z0, 40, HP_CUT_SEAL_W, z1 - z0, color=C_GASKT),
     ]
-    # perimeter EPDM + lip cleat: overview/construction draw their own (light_seal, panel_pivot)
+    # perimeter EPDM strips + the lip cleat (seals=False omits them)
     if seals:
         ys = DOOR_FRAME_YD0                       # the strips lie on the stile + header plate, whose outer edge stands off the wall
         box += [ruby_box("EPDM fixed-panel top", -gt, ys, z1 - gw, gt, CUT - ys, gw, color=C_GASKT),
@@ -1593,21 +1600,24 @@ def panel_pivot():
     far-left upright, REUSED — geometry single-sourced from the light-trap model,
     axle()) to clear the cargo doors for transport. The old HGR20 ceiling-rail
     suspension + HGH20CA carriages are retired. Shown here shut at X=0 (operating).
-    This is the AGGREGATION entry for overview + construction: it now carries the FULL
-    panel detail (hinge_panel skins/frame/hinges/cam latches/handle + the pull-out apron),
-    so those models match lighttrap; only the swing SPLIT/DC + removable rails are
-    lighttrap-only (overview is a static GA).
+    This is the AGGREGATION entry for overview + construction: it carries the FULL closed panel
+    (hinge_panel skins/frame/cam latches/handle, the fixed near + far boxes with their EPDM, the trimmed
+    swing top seal, the moving pivot hub + hinge brackets, the transport-stay brackets and the pull-out
+    apron), so those models match lighttrap. Lighttrap-only: the swing split/DC, the removable rails and
+    the transport stays themselves (drawn only in the swung transport pose — not fitted in operation).
     """
     jL, jR = PANEL_CORNER_YD_L, PANEL_CORNER_YD_R
     parts = [axle()]
     # DETAILED cargo-door panel at operational position (X=0), aggregated so overview + construction
-    # MATCH lighttrap: skins + center frame + 2 cam latches + pull handle. seals=False —
-    # overview/construction draw the perimeter EPDM via their own light_seal() (no double-seal). The
-    # swing split/trim is lighttrap-only (overview is a static GA, so it uses the full untrimmed panel).
+    # MATCH lighttrap: skins + center frame + 2 cam latches + pull handle. seals=False — its full-width strips
+    # are superseded; the closed seal set is swing_top_seal() + the fixed boxes' strips below.
     parts.append(hinge_panel(seals=False))
-    # Near corner = the FIXED left box + ply (to the pinhole side) + the SWINGING Fan-B ply mount panel
-    # (carries the centered fan, travels with the leaf), split at the swing cut PANEL_CUT_YD.
-    parts.append(near_leaf(seals=False))
+    parts.append(swing_top_seal())
+    parts.append(pivot_link())
+    # Near corner = the FIXED left box + ply + its EPDM + lip cleat (to the pinhole side) + the SWINGING Fan-B ply
+    # mount panel (carries the centered fan, travels with the leaf), split at the swing cut PANEL_CUT_YD.
+    parts.append(near_leaf(seals=True))
+    parts.append(far_leaf())
     parts.append(fan_b_mount_panel(0.6))   # shared builder (same swinging panel lighttrap swings)
     # Transport-lock support brackets (top + bottom): the near-wall stay anchors
     # (sandwiched inside/outside plates + eye + 4× M16) and the frame-side stay eyes.
@@ -1619,7 +1629,6 @@ def panel_pivot():
     parts.append(apron_base_geom())
     parts.append(apron_strips_geom())
     parts.append(apron_lip_geom())
-    parts.append(fixed_lip_cleat())
     return '\n'.join(parts)
 
 
@@ -1628,7 +1637,8 @@ def light_trap_bay(part="all"):
     SINGLE OWNER — overview + construction draw lt.light_trap_bay() (was the ov.light_trap_bay wrapper)."""
     if part == "floor":
         return bay(part="floor")
-    return bay(part=part) + "\n" + cage_face_rivets() + "\n" + bay_wall_cage_rivets()
+    return "\n".join([bay(part=part), surround_rivets(), cage_face_rivets(), bay_wall_cage_rivets(),
+                      bay_wall_edge_l_strips(), drum_side_light_seals()])
 
 
 def generate_ruby():
@@ -1666,7 +1676,7 @@ def generate_ruby():
         # Fan B corner: 18mm PLYWOOD mount band (leaf bottom up to PANEL_FAN_BAND_Z); the HDPE corner skins sit above it.
         fan_b_mount_panel(0.5),
         # swing panel + its top seal now run to the PIVOT line (the pivot-corner plywood travels with it).
-        ruby_box("EPDM seal top (trimmed)", -HP_EPDM_GAP, CUT, PANEL_Z_TOP - HP_EPDM_W, HP_EPDM_GAP, PIVOT_YD - CUT, HP_EPDM_W, color=C_GASKT, alpha=0.5),
+        swing_top_seal(),
         # panel bottom EPDM (L/R, trimmed) dropped — superseded by the fold-down apron + its top brush.
         bay(),
         surround_rivets(),                # blind rivets tying the bay surround to the frame (Sheet 7)

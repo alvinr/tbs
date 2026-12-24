@@ -272,6 +272,13 @@ ripple into both.
   It scans for stale literals (old constant values in labels/comments), 2D↔3D
   git divergence, import asymmetry, and part/label gaps. See
   `skills/skill_model_consistency.md`.
+- **HARD RULE — overview + construction include EVERY subsystem builder by default.** They are the whole-system
+  models, assembled from the subsystem models' own builders (never a re-drawn copy). A builder added to a subsystem
+  model is wired into BOTH in the same work; leaving one out is a deliberate owner decision, recorded as a listed
+  exclusion (with its reason) in `src/generators/check_aggregates.py` — e.g. the solar array is excluded from
+  construction. Enforced by `lint.py` GATE *every subsystem part is in overview + construction*: it regenerates
+  every model's `.rb` and fails on any subsystem leaf part missing from either aggregate that isn't allowlisted
+  (pose displays, catalogues and a model's own context are allowlisted there too).
 - **HARD RULE — one change updates EVERY view of the part in the SAME commit:** its 3D builder, every
   2D sheet that draws it, the report and `parts.py`. Check a design proposal against the physical part
   (datasheet / true geometry) BEFORE drawing it. Enforced by `lint.py`:

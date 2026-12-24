@@ -165,6 +165,12 @@ def spray_wall_trunk():
                         ov.PUMP_PIPE_OD / 2, color=draw.C_BLUE)
 
 
+def select_totes(cols="both"):
+    """TOTES filtered by `cols` (see ibc_stack) — shared so the caps follow the totes step for step."""
+    return {"both": TOTES, "near": TOTES[:2], "far": TOTES[2:], "near-bottom": TOTES[:1],   # near-bottom = IBC-3 Brown
+            "near-top": TOTES[1:2], "far-bottom": TOTES[2:3], "far-top": TOTES[3:4]}[cols]  # far-bottom = IBC-4 Waste
+
+
 def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     """Four IBC totes in a 2×2 stack: pallet base + translucent bottle each.
 
@@ -185,19 +191,7 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     pal = IBC_PALLET_H
     bottle_h = IBC_BOTTLE_TOP_Z - pal
 
-    totes = list(TOTES)
-    if cols == "near":
-        totes = totes[:2]     # near / pinhole-wall column (Brown + Blue #1)
-    elif cols == "far":
-        totes = totes[2:]     # far column (Waste + Blue #2)
-    elif cols == "near-bottom":
-        totes = totes[:1]     # IBC-3 Brown alone (its cap is plumbed before Blue #1 stacks on it)
-    elif cols == "near-top":
-        totes = totes[1:2]    # Blue #1, stacked on IBC-3
-    elif cols == "far-bottom":
-        totes = totes[2:3]    # IBC-4 Waste alone (its cap is plumbed before Blue #2 stacks on it)
-    elif cols == "far-top":
-        totes = totes[3:4]    # Blue #2, stacked on IBC-4
+    totes = select_totes(cols)
     for nm, yd, z0, col in totes:
         parts.append(_mat(nm, yd, z0))
         parts.append(_pallet(nm, yd, z0, draw.mute_hex(draw.C_PALLET, mute), alpha if mute else None))
@@ -279,13 +273,13 @@ def cap_ports(yd, z0):
     return (xc, yc + to_corr * IBC_CAP_PORT_OFF, zt), (xc, yc - to_corr * IBC_CAP_PORT_OFF, zt)
 
 
-def top_caps(fitted=(), fitted_out=()):
+def top_caps(fitted=(), fitted_out=(), cols="both"):
     """Cary 26WA34 two-port top cap on every tote. Each port carries a line fitting (named in `fitted` for the
     corridor-side port, `fitted_out` for the outer port) or a plug (the outer one is the Cary 26WA41, its manual vent
     kept shut). Every tote breathes through a CPP HMVMN20MM027 pressure/vacuum vent in a hole cut in the bottle top
     beside the cap, toward the outer wall, held by a locknut inside."""
     parts = []
-    for nm, yd, z0, _ in TOTES:
+    for nm, yd, z0, _ in select_totes(cols):
         (ix, iy, zt), (vx, vy, _) = cap_ports(yd, z0)
         parts.append(draw.ruby_cylinder(f"{nm} top cap (Cary 26WA34)", ix, yd + IBC_D / 2, zt - IBC_CAP_H,
                                         IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))

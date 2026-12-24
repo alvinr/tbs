@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import tbs_draw as draw                          # shared drawing/material primitives
 import tbs_constants as k                       # right-hanger constants ov doesn't re-export
-from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W
 
 ruby_box = draw.ruby_box
 ruby_cylinder = draw.ruby_cylinder
@@ -195,35 +195,21 @@ def near_removable_deck(alpha=None):
 
 
 def walkway_decks():
-    """The four grated walkway sections that lift off for tray access — the
-    'gates'. Geometry mirrors the overview's walkways() (minus the brackets,
-    which are their own tag here)."""
+    """The walkway deck grates that lift off for tray access — the 'gates': the near deck's removable door-end band
+    + its three fixed panels, the far deck and the left lift-out. SINGLE OWNER — overview/construction's walkways()
+    draws these same pieces (it adds the right grate + the supports)."""
     t = GRATE_T
-    # Near/far grates start at the left-walkway inner edge (X = WK_LEFT_X+WK_W). With the
-    # floor-leg cantilever redesign there is no full-width kerb beam to cut around.
-    near_x_l = WK_LEFT_X + WK_W
-    near_x_r = WK_RIGHT_X
-    parts = []
-
-    # Near deck — left run, widened zone, right run (Yd 0..width). The walkway stays LEVEL
-    # (Z130); the door-end band of the left run (near_x_l..~X900) is a REMOVABLE lift-out for
-    # transport (distinct color) — the panel/cage underside sweeps the near deck there, so it
-    # lifts out with the left walkway rather than dropping the grate (#8). The rest is fixed.
-    # Removable door-end band (near_x_l..X950) lifts out for transport — its own piece by design.
-    # The rest is three fixed panels butted on the transition brackets — shared helper with the overview.
+    # Near deck — the walkway stays LEVEL (Z130); the door-end band of the left run (near_x_l..X950) is a REMOVABLE
+    # lift-out for transport (distinct color) — the panel/cage underside sweeps the near deck there, so it lifts out
+    # with the left walkway rather than dropping the grate (#8). The rest is three fixed panels butted on the
+    # transition brackets.
     liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
-    parts.append(near_removable_deck())
-    parts.append(near_fixed_deck_grate("Walkway Near (fixed)", liftout_x, GRATE_Z, t, C_WALKWAY))
-
-    # Far deck.
-    parts.append(far_deck())
-
-    # (The right grate rides the Walkways tag via right_walkway_grate() — see the
-    #  component list — so it shows with the decks but not in the bare Right-Cantilever scene.)
-
-    # Left deck — removable lift-out (distinct color) as ONE continuous piece: drum-exit
-    # punch-out tab + muslin-drop notch both integral (no butt-jointed add-on). Shared helper.
-    parts.append(left_liftout_grate("Walkway Left (removable)", GRATE_Z, t, C_REMOVABLE))
+    parts = [near_removable_deck(),
+             near_fixed_deck_grate("Walkway Near (fixed)", liftout_x, GRATE_Z, t, C_WALKWAY),
+             far_deck(),
+             # Left deck — removable lift-out (distinct color) as ONE continuous piece: drum-exit punch-out tab +
+             # muslin-drop notch both integral (no butt-jointed add-on).
+             left_liftout_grate("Walkway Left (removable)", GRATE_Z, t, C_REMOVABLE)]
     return '\n'.join(parts)
 
 
@@ -890,23 +876,11 @@ def walkways(include_right=True, include_right_hangers=None, grates_only=False):
     """
     if include_right_hangers is None:
         include_right_hangers = include_right
-    grate_z = WALKWAY_H - WALKWAY_GRATE_T   # 115mm — grate bottom (raised +50)
-    t = WALKWAY_GRATE_T                      # 15mm — thin grate
-    near_x_l = WALKWAY_LEFT_X + WALKWAY_W
-    near_x_r = WALKWAY_RIGHT_X
-    # The near/far grates run along the side walls from the left-walkway inner edge
-    # (X=near_x_l). The floor-leg cantilever redesign has no kerb beam to cut around.
-    near_len = near_x_r - near_x_l
-
     parts = []
 
-    # Near deck — three fixed panels butted on the transition brackets. The whole-system view doesn't
-    # split off the removable door-end band (walkway.skp does).
-    parts.append(near_fixed_deck_grate("Walkway Near (fixed)", near_x_l, grate_z, t, C_WALKWAY))
-
-    # far deck — OWNED by the walkway model (far_deck), which insets the wall edge by the plate
-    # thickness; call it so the two models can't diverge (was an in-sync copy here).
-    parts.append(far_deck())
+    # Near (removable door-end band + 3 fixed panels), far + left decks — the walkway model's own deck builder, so the
+    # decks can't diverge between the models.
+    parts.append(walkway_decks())
 
     if include_right:
         if include_right_hangers and not grates_only:
@@ -915,12 +889,7 @@ def walkways(include_right=True, include_right_hangers=None, grates_only=False):
             # the Film-Plane scene, so omit them here.
             parts.append(right_walkway_cantilever(include_combined=False))
         else:
-            parts.append(right_walkway_grate("Walkway Right (IBC end)"))
-
-    # Left walkway — removable lift-out for transport (distinct color). ONE continuous piece:
-    # drum-exit punch-out tab + muslin-drop notch both integral (no butt-jointed add-on).
-    parts.append(left_liftout_grate("Walkway Left (REMOVABLE — transport)",
-                                    grate_z, t, C_REMOVABLE))
+            parts.append(right_walkway_grate())
 
     # grates_only (construction model): the brackets + left floor-leg cantilevers are their own
     # install steps, so skip the supports here and draw only the decks.

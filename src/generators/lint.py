@@ -989,8 +989,14 @@ _OVERVIEW_BUILDER_ALLOW = {
     "fan_wiring":         "COMPOSITION wrapper over em.*",
     "evap_cooler":        "COMPOSITION wrapper over em.*",
     "shelf":              "accepted orphan — reverse context-ghost edge from electrical; no sub-model home yet",
-    "light_seal":         "accepted orphan — no sub-model home yet",
 }
+
+
+def gate_aggregate_parts() -> tuple[bool, list[str]]:
+    """Every part a subsystem model draws is in overview AND construction — a new builder goes into both by default
+    (owner rule 2026-12-23); an omission is a listed exclusion in check_aggregates.py."""
+    r = subprocess.run([sys.executable, os.path.join(HERE, "check_aggregates.py")], capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
 def gate_overview_aggregation() -> tuple[bool, list[str]]:
@@ -1977,6 +1983,7 @@ GATES = [
     ("no cable through an electrical part (via interference report)", gate_cables_through_parts),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
+    ("every subsystem part is in overview + construction (default-include)", gate_aggregate_parts),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),
     ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
     ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),

@@ -425,7 +425,7 @@ PARTS: list[Part] = [
          note="price 2026-11-27 (Snyder online $42.76 ea)"),
     Part("filter-skid-frame", "Big Blue housing mounting bracket kits (×3)", "water-equipment",
          "water", 3, "ea", 11.95, 11.95, "Fresh Water Systems", "Amazon", part_no="FM25W-KIT", modeled_const="FILTER_EAR_T/FILTER_EAR_H/FILTER_BRACKET_W",
-         url="https://www.freshwatersystems.com/products/mounting-bracket-with-hardware-for-10-20-large-diameter-filter-housing?variant=13249745158187", datasheet="no sheet published (Fresh Water Systems product page)",
+         url="https://www.freshwatersystems.com/products/mounting-bracket-with-hardware-for-10-20-large-diameter-filter-housing?variant=13249745158187", datasheet="none published: Fresh Water Systems FM25W-KIT product page (no drawing; measure the bracket at receipt)",
          spec="FM25W-KIT single-housing mounting bracket with hardware for 10/20in large-diameter (4.5in Big Blue) housings, one per 4.5×20 Big Blue (×3), machine-screwed to the 18mm ply backing via back-face pronged tee-nuts (#30, re-torqueable) — the kit's own screws are not used (we supply M6 × 60 machine screws, filter-machine-screws). Replaces the bracket-only Pentair 244718, no longer listed. Fresh Water Systems $11.95 each, firm (owner-sourced 2026-11-23)."),
     # filter-ubracket RETIRED 2026-07-22 — Big Blue housings have mounting-hole ears; lag-screw straight to the ply backing
     # ── #30 captive-tee-nut conversion (2026-08-07): every REMOVABLE ply-mount joint moves from a
@@ -914,7 +914,7 @@ PARTS: list[Part] = [
     Part("mppt-100-50", "Victron SmartSolar MPPT 100/50 charge controller", "electrical-power",
          "electrical", 1, "ea", 193.80, 193.80, "Powerwerx", "altE Store", part_no="SCC110050210",
          url="https://powerwerx.com/victron-scc110050210-smartsolar-mppt-10050",
-         dims="186×70×130", datasheet="https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/en/technical-specifications.html",
+         dims="186×70×130", datasheet="eng-specs/SCC110050210_Victron SmartSolar MPPT 100-30 100-50 Datasheet.pdf",
          modeled_const="MPPT_W/MPPT_D/MPPT_H"),
     Part("lifepo4-100ah", "LiFePO4 battery, 100Ah 12V (Renogy Mini, self-heating)", "electrical-power",
          "electrical", 1, "ea", 356.99, 356.99, "Renogy", part_no="RBT12100LFP-H-US",

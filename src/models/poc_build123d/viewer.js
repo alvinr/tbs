@@ -23,15 +23,18 @@ const mat4=T=>new THREE.Matrix4().set(...T[0],...T[1],...T[2],0,0,0,1);
 let q=0; const labs=[], st={}; for(const m of H.motions) st[m.key]=m.stops[0];
 const nodes=H.nodes.map(n=>{const g=new THREE.Group(); g.matrixAutoUpdate=false; const body=new THREE.Group(); body.matrixAutoUpdate=false; body.matrix.copy(mat4(n.shift)); g.add(body);
  return {g,body,T:mat4(n.T),rot:n.rotz&&new Function('st','return '+n.rotz),hid:n.hidden&&new Function('st','return '+n.hidden)}});
+for(const l of Object.values(H.steps||{}))for(const p of l)Object.assign(nodes[p.node],{hid:null,fade:p.fit?0:1,lift:0,mats:[]});   // these parts follow their step, not a switch at half travel
 H.nodes.forEach((n,k)=>(n.parent===null?S:nodes[n.parent].g).add(nodes[k].g));
-const pose=()=>{for(const n of nodes){n.g.matrix.copy(n.T); if(n.rot){n.g.matrix.makeRotationZ(n.rot(st)*Math.PI/180).setPosition(new THREE.Vector3().setFromMatrixPosition(n.T))} n.g.visible=!(n.hid&&n.hid(st))} draw()};
+const pose=()=>{for(const n of nodes){n.g.matrix.copy(n.T); if(n.rot){n.g.matrix.makeRotationZ(n.rot(st)*Math.PI/180).setPosition(new THREE.Vector3().setFromMatrixPosition(n.T))} n.g.visible=!(n.hid&&n.hid(st)); if(n.mats){n.g.matrix.multiply(new THREE.Matrix4().makeTranslation(0,0,n.lift)); n.g.visible=n.fade>0; for(const [m,o] of n.mats)m.opacity=o*n.fade}} draw()};
 
 for(const p of H.parts){
  const [name,comp,tag,node,rgb,al,v0,vn,i0,inn]=p, g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(V.subarray(v0*3,(v0+vn)*3),3)); g.setIndex(new THREE.BufferAttribute(I.subarray(i0,i0+inn),1));
- const m=mats[rgb+'/'+al]??=new THREE.MeshLambertMaterial({color:new THREE.Color().setRGB(...rgb.map(c=>c/255),THREE.SRGBColorSpace),transparent:al<1,opacity:al,depthWrite:al>=1,side:THREE.DoubleSide,flatShading:true,clippingPlanes:[clip]});
+ const fades=nodes[node].mats, key=rgb+'/'+al+(fades?'/'+node:''), made=!mats[key];
+ const m=mats[key]??=new THREE.MeshLambertMaterial({color:new THREE.Color().setRGB(...rgb.map(c=>c/255),THREE.SRGBColorSpace),transparent:al<1||!!fades,opacity:al,depthWrite:al>=1,side:THREE.DoubleSide,flatShading:true,clippingPlanes:[clip]});
+ if(fades&&made)fades.push([m,al]);
  const o=new THREE.Mesh(g,m); o.userData=p; nodes[node].body.add(o); meshes.push(o); on[tag]=true;
- if(al>=1) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,28),line));
+ if(al>=1) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,28),fades?(nodes[node].line??=(()=>{const l=line.clone(); l.clippingPlanes=[clip]; fades.push([l,line.opacity]); return l})()):line));
 }
 for(const [x,y,z,dx,dy,dz,text,tag] of H.labels){
  const a=new THREE.Vector3(x,y,z), b=new THREE.Vector3(x+dx,y+dy,z+dz), l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:'#111',depthTest:false}));
@@ -44,9 +47,15 @@ for(const n in H.scenes)$('scene').add(new Option(n)); $('scene').onchange=e=>sh
 // motion: a button steps through the ANIMATE stops, the slider holds any position between them
 const go=[]; for(const m of H.motions){const h=document.createElement('h2'), b=document.createElement('button'), r=document.createElement('input'); h.textContent=m.label; b.textContent='Animate';
  Object.assign(r,{type:'range',min:Math.min(...m.stops),max:Math.max(...m.stops),step:.005,value:m.stops[0]}); r.setAttribute('aria-label',m.label);
- let i=0,run=0; const set=v=>{st[m.key]=v;r.value=v;pose()}; r.oninput=()=>{run++;set(+r.value)};
- b.onclick=()=>{i=(i+1)%m.stops.length; const a=st[m.key],z=m.stops[i],id=++run; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(z); const t0=performance.now(); const f=t=>{if(id!==run)return; const k=Math.min(1,(t-t0)/1200); set(a+(z-a)*(k*k*(3-2*k))); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f)};
- $('motions').append(h,b,r); go.push([m,b,set]);}
+ const steps=H.steps?.[m.key], say=steps&&document.createElement('div'), total=steps&&steps.reduce((a,p)=>a+p.sec,0);
+ // stepped motion: the slider runs over the whole sequence, and the panel turns only inside its own step
+ let back=false; const staged=v=>{let t=v*total, now=-1; steps.forEach((p,k)=>{const x=Math.min(1,Math.max(0,t/p.sec)), n=nodes[p.node]; t-=p.sec; if(x>0&&x<1)now=k;
+   if(p.swing){st[m.key]=m.stops[0]+(m.stops.at(-1)-m.stops[0])*x*x*(3-2*x); n.fade=x>0?0:1}
+   else if(p.fit)n.fade=x; else{n.lift=p.lift*Math.min(1,x/.6); n.fade=1-Math.max(0,x-.6)/.4; if(x>=1)n.fade=0}});
+  say.textContent=v<=0?'Deployed':v>=1?'Transport':now<0?'':back?`Step ${steps.length-now} of ${steps.length}: ${steps[now].back}`:`Step ${now+1} of ${steps.length}: ${steps[now].text}`};
+ let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; r.value=v; pose()}; r.oninput=()=>{run++;set(+r.value)};
+ b.onclick=()=>{i=(i+1)%m.stops.length; if(m.stops[i]===at)i=(i+1)%m.stops.length; const a=at,z=m.stops[i],ms=steps?total*1000*Math.abs(z-a):1200,id=++run; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(z); const t0=performance.now(); const f=t=>{if(id!==run)return; const k=Math.min(1,(t-t0)/ms); set(a+(z-a)*(steps?k:k*k*(3-2*k))); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f)};
+ $('motions').append(h,b,r); if(steps){say.className='say';$('motions').append(say);staged(at)} go.push([m,b,set]);}
 const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k||H.nodes[k].rotz?.includes('"'+g[0].key+'"')); if(g)return g; k=H.nodes[k].parent}};
 
 const lim=new THREE.Box3(); pose(); S.updateMatrixWorld(true); lim.setFromObject(S);

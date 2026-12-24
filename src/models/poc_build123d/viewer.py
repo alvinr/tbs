@@ -50,6 +50,23 @@ def water():
                                           "eye": [800, 6000, 2300], "at": [2950, 200, 1100]}
 
 
+# Panel swing in the order of the operating manual §5.5.17-5.5.45, and §1.3 in reverse: (caption, caption in reverse, component, what happens to it, seconds).
+# The generator switches these parts at half swing; `lift` is the travel (mm) before a part fades out.
+SWING_STEPS = [("Lift out the left film rails", "Refit the left film rails", "Lift-out Film Rail", {"lift": 40}, 1.2),
+               ("Lift out the left walkway and near-deck section", "Refit the left walkway and near-deck section", "Lift-out Walkways", {"lift": 350}, 1.2),
+               ("Take off the two apron strips", "Set the two apron strips back on", "Pull-out apron strips (removable)", {"lift": 200}, 1.2),
+               ("Swing the panel 56°", "Swing the panel back 56°", "Fan B Cable", {"swing": True}, 2.0),     # the cable is drawn for the closed panel only
+               ("Fit the two wall stays", "Take off the two wall stays", "Transport Stay Rods", {"fit": True}, 1.0)]
+
+
+def _swing_steps(nodes):
+    at = {n["name"]: k for k, n in enumerate(nodes)}
+    switched = {n["name"] for n in nodes if "PanelSwing!swing" in n["dc"].get("_hidden_formula", "")}
+    if switched != {s[2] for s in SWING_STEPS}:
+        raise RuntimeError(f"swing steps do not cover the generator's switched parts: {switched ^ {s[2] for s in SWING_STEPS}}")
+    return {"PanelSwing.swing": [{"text": t, "back": b, "node": at[c], "sec": sec, **how} for t, b, c, how, sec in SWING_STEPS]}
+
+
 def _turn_panel_drum(parts, nodes, loc):
     """The generator turns only the rotor of its "Drum revolve" scene and draws the panel's drum static: give the panel's
     copy the same formula, about the same axis, inside the panel so it still swings with it."""
@@ -103,7 +120,7 @@ def lighttrap():
         else:
             labels.append([*row[:3], *vec(*row[4:]), row[3], "Labels", None])
     _turn_panel_drum(parts, nodes, loc)
-    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview"}
+    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "steps": _swing_steps(nodes)}
 
 
 def pack(parts, nodes, scenes, labels, info):

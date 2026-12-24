@@ -86,6 +86,9 @@ button and slider for each motion. Tested in a local page only; not in a MkDocs 
 - Lost against Sketchfab: its public model pages, its lighting and materials, and VR.
 - The SketchUp generator turns the drum only in its "Drum revolve" scene and draws the panel's own drum static. The viewer gives the
   panel's 35 rotor parts the same motion, so the Drum button works in every scene.
+- The panel swing plays in the order of the operating manual (§5.5.17 to §5.5.45): film rails out, walkway out, apron strips off, 56° swing,
+  wall stays on, and the reverse for set-up. The SketchUp model switches all of these at half swing. The step list is written by hand
+  in `viewer.py`; the build fails if it misses a part that the generator switches.
 - The scene list for the light trap is restated in `viewer.py`, because the generator builds its scenes in raw Ruby.
 
 ### One source for 3D and 2D (2026-12-24)

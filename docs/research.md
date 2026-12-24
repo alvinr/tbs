@@ -19,7 +19,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [ ] **`check_swing_sweep.py` skips pipes, wires and elbows without saying so.** Its reader handles boxes, prisms and plain circles, so
   134 of its 1,214 obstacle names (trunk, spray supply, battery and circuit cables) and 7 of its 333 moving names are never tested.
   The exact sweep includes them and finds the panel clear.
-- Wall-hanger Detail A was handed to `tidy-up`; it is tracked in that branch's `docs/TODO.md` (commit `32ebedc2e`).
+- [x] Wall-hanger Detail A (IBC frame Sheet 4): fixed on `tidy-up` in `defab2a3e`, now the true bolt-line section. It reaches this
+  branch when `main` is next merged in.
 
 ## Findings
 

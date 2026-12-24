@@ -336,10 +336,8 @@ def sheet12(parts, js):
     s = Sheet(12, "SEAL DETAIL — TOP-END FOAM SEAL (enlarged)", "SECTION 2:1 · ALL DIMS IN mm", parts, js)
     az = D.wiper_degs()[2]
     v = s.view(175, 150, 170, 230, 2, 330, H - 90)
-    s.title(262, 402, "TOP-END LIGHT PATH  (axial section beside a brush · 2:1)\ngap CLOSED at the top by a foam seal on the housing bore · bottom identical")
-    v.cut(az - 5, only=("shell", "cap-top", "rim-top", "skin", "foam-top"))
-    v.ghost("holder-2", az, color=C_DIM)
-    v.ghost("brush-2", az, color=C_OUT)
+    s.title(262, 402, "TOP-END LIGHT PATH  (axial section through a brush · 2:1)\ngap CLOSED at the top by a foam seal on the housing bore · bottom identical")
+    v.cut(az, only=("shell", "cap-top", "rim-top", "skin", "foam-top", "holder-2", "brush-2"))
     f0 = H - t.LT_END_SEAL_W
     v.line([HB, HB], [f0, H], color=GLUE, lw=3.2, zorder=10)
     v.line([D.OR, D.OR], [f0, H], color="#D33", lw=2, ls=(0, (2, 2)), zorder=11)
@@ -352,7 +350,7 @@ def sheet12(parts, js):
     v.lead(340, H - 3, 165, 350, "DRUM CAP (rotating)", ha="right", color=C_DIM)
     v.lead(D.IR, H - 60, 165, 215, "DRUM SHELL (rotating)", ha="right", color=C_DIM)
     v.lead(HR, H - 70, 378, 200, "HOUSING (fixed)", color=C_DIM)
-    v.lead(HB - 3, H - 50, 378, 240, f"BRUSH + {fmt_mm(t.LT_RUN_GAP)} gap\n(circumferential seal) — dashed: it stands\n5° behind this cut", color=C_DIM)
+    v.lead(HB - 3, H - 50, 378, 240, f"BRUSH + {fmt_mm(t.LT_RUN_GAP)} gap\n(circumferential seal)", color=C_DIM)
     s.text(285, 132, "daylight ↑ the gap → BLOCKED at the end seal", ha="center", fs=7)
     s.scale_bar(180, 137, 20, 2, "20 mm  (2:1)")
     s.notes(N.sheet12())

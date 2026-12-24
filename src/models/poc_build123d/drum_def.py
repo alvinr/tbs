@@ -28,6 +28,7 @@ CATALOG = t.FASTENERS | {
     "92314A787": dict(kind="hex", d=10, L=25, head_af=17, head_h=6.4),
     "92605A127": dict(kind="set", d=6, L=8, key=3),
     "97525A425": dict(kind="rivet", d=0.125 * IN, L=0.400 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.188 * IN, 0.250 * IN)),
+    "97525A430": dict(kind="rivet", d=0.125 * IN, L=0.462 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.251 * IN, 0.312 * IN)),
     "97525A435": dict(kind="rivet", d=0.125 * IN, L=0.500 * IN, head_d=0.262 * IN, head_h=0.036 * IN, mandrel=0.076 * IN, grip=(0.313 * IN, 0.375 * IN)),
     "97525A440": dict(kind="rivet", d=0.125 * IN, L=0.650 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.376 * IN, 0.500 * IN)),
     "95105A183": dict(kind="rivnut", d=6, L=14.7, flange_d=12.7, flange_t=0.8, body_d=9.9, set_L=9.7, drill=10, grip=(0.7, 4.2)),
@@ -319,7 +320,7 @@ def joints():
             add("Stile plug lock", "92605A127", "fp-way-stop-screw", (xs - S / 2, 0, inner + q * dz), (1, 0, 0), ["stile"], t.LT_HANDLE_STILE_T, f"plug-{end}", 5)
         for az in rim_degs(SHELL_RIVETS):
             c, s = math.cos(math.radians(az)), math.sin(math.radians(az))
-            add("Shell → rim angle", "97525A425", "ll-rivets-shell", polar(OR, az, inner + q * t.LT_LAP_H / 2), (-c, -s, 0), ["shell", rim(end, az)], OR - CR + t.LT_RIM_T)
+            add("Shell → rim angle", "97525A430", "ll-rivets-shell", polar(OR, az, inner + q * t.LT_LAP_H / 2), (-c, -s, 0), ["shell", rim(end, az)], OR - CR + t.LT_RIM_T)
         for az in rim_degs(RIM_RIVETS):
             add("Rim angle → cap", "97525A440", "ll-rivets-long", polar(CR - t.LT_RIM_LEG / 2, az, z), d, [f"cap-{end}", rim(end, az)], TT + t.LT_RIM_T)
     nut = CATALOG["95105A183"]

@@ -25,6 +25,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - The opening-edge channels run the full drum height, so their inner legs cut into both caps and the rim-angle ends.
   - The shell → rim rivets (97525A425, grip 4.78–6.35mm) have 7.7mm to hold: the parts list counts the two ⅛in layers but not the
     1.3mm glue gap between cap and shell.
+    97525A430 (grip 6.38–7.92mm, $15.64 per 100) covers it; the trial uses it.
   - The housing panels and bands are cut to meet at the H-mullion centerline, 1.5mm into the 3mm web at each edge.
   - The stile's outer corners stand 0.5mm into the curved shell.
   - Sheet 10 draws a corner post in a plane that has none, giving 81mm from housing to cage where the 3D has 30.2mm; draws the ring
@@ -34,7 +35,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
     have no drawn position, so the trial leaves those fasteners out.
   - H-mullion size, answered by the maker's drawing (`eng-specs/SGN-113_Eagle H-Divider Dimensions.jpg`): 34.9mm wide, 7.6mm deep, slot 4.8mm,
     web 5.1mm, flanges 1.4mm. The constants (slot 6mm, web and flange 3mm) are wrong; `tidy-up` owns the change. The panel → flange rivets
-    then hold 7.6mm (0.300in), which none of 97525A425, 435 or 440 covers, and 3/16in HDPE has 0.07mm of clearance in the slot.
+    then hold 7.6mm (0.300in), which 97525A430 covers, and 3/16in HDPE has 0.07mm of clearance in the slot.
   - Sheet 6 has the shaft circlip standing about 1.8mm past the shaft. The 90154A895 datasheet gives no outside diameter; its outline is
     wider than that all round. The trial draws 4.5mm and prints no figure.
     The DIN 471 table for a 75mm shaft gives a 7.0mm wide ring in the Ø72 groove, so about 5.5mm stands past Ø75 at its widest.

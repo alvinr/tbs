@@ -9,7 +9,6 @@ LT Channel support strip | Drum frame rail \(X | OPEN: the strip is cut 962mm ra
 LT Channel support strip | LT Housing (H-mullion|extension band|skin extension) | OPEN: the full-height mullions and the housing skin cross the strip with no notch drawn
 LT Drum edge channel | LT Rim-angle | OPEN: each rim-angle end runs 1/8in-thick metal into the drum edge channel's inner leg
 LT Drum wiper holder | LT Drum edge channel | OPEN: the two end brush holders sit at the same 40° stations as the opening-edge channels
-LT Drum wiper brush | LT Drum edge channel | OPEN: the end brushes stand on those same channels
 ^LT Housing H-mullion | ^LT Housing (arc|extension band|sill/header band|skin extension) | OPEN: panels are drawn to the mullion centerline, 1.5mm into the web; the real SGN-113 web is 5.1mm
 Feed Hose \(upper\) | Pole Handle | OPEN: the spray feed hose runs through the T-handle bar
 5026 ring terminal \(Circuit D\) ring | 5026 ring terminal \(Circuit F\) ring | OPEN: rings on neighboring fuse-block negative screws (8.5mm pitch) overlap 1.1mm

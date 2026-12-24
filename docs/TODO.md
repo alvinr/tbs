@@ -15,6 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
+- [ ] IBC frame Sheet 4 Detail A (`_detail_wall_hanger`): titled a section at the WH bolt line, but that line is 4.6mm in front of the bar, inside the L-cleat's front plate. The drawing shows the bar and cleat leg cut and the front plate dashed. Drawing only; the 3D is right. Decision: A) draw the true bolt-line section, or B) keep the view and label it an offset section. From the research session.
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.

@@ -9,7 +9,7 @@ else { const m=Q.get('m')||''; if(!/^[a-z0-9-]+$/.test(m)) throw Error('no model
 const raw=await new Response(zip.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 const hl=new DataView(raw).getUint32(0,true), H=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl)));
 const V=new Float32Array(raw,4+hl,H.nv*3), I=new Uint32Array(raw,4+hl+H.nv*12);
-document.title=$('title').textContent=H.title;
+document.title=$('title').textContent=H.title; $('title').onclick=()=>$('ui').classList.toggle('min'); if(innerWidth<640)$('ui').classList.add('min');
 const R=new THREE.WebGLRenderer({antialias:true}); R.setPixelRatio(Math.min(devicePixelRatio,2)); R.localClippingEnabled=true; document.body.prepend(R.domElement);
 const S=new THREE.Scene(); S.background=new THREE.Color('#eef1f4');
 const cam=new THREE.PerspectiveCamera(40,1,20,40000); cam.up.set(0,0,1);
@@ -23,7 +23,7 @@ const mat4=T=>new THREE.Matrix4().set(...T[0],...T[1],...T[2],0,0,0,1);
 let q=0; const labs=[], st={}; for(const m of H.motions) st[m.key]=m.stops[0];
 const nodes=H.nodes.map(n=>{const g=new THREE.Group(); g.matrixAutoUpdate=false; const body=new THREE.Group(); body.matrixAutoUpdate=false; body.matrix.copy(mat4(n.shift)); g.add(body);
  return {g,body,T:mat4(n.T),rot:n.rotz&&new Function('st','return '+n.rotz),hid:n.hidden&&new Function('st','return '+n.hidden)}});
-for(const l of Object.values(H.steps||{}))for(const p of l)Object.assign(nodes[p.node],{hid:null,fade:p.fit?0:1,lift:0,mats:[]});   // these parts follow their step, not a switch at half travel
+for(const l of Object.values(H.steps||{}))for(const p of l)if(p.node!=null)Object.assign(nodes[p.node],{hid:null,fade:p.fit?0:1,lift:0,mats:[]});   // these parts follow their step, not a switch at half travel
 H.nodes.forEach((n,k)=>(n.parent===null?S:nodes[n.parent].g).add(nodes[k].g));
 const pose=()=>{for(const n of nodes){n.g.matrix.copy(n.T); if(n.rot){n.g.matrix.makeRotationZ(n.rot(st)*Math.PI/180).setPosition(new THREE.Vector3().setFromMatrixPosition(n.T))} n.g.visible=!(n.hid&&n.hid(st)); if(n.mats){n.g.matrix.multiply(new THREE.Matrix4().makeTranslation(0,0,n.lift)); n.g.visible=n.fade>0; for(const [m,o] of n.mats)m.opacity=o*n.fade}} draw()};
 
@@ -45,17 +45,22 @@ const show=n=>{const s=H.scenes[n]; for(const t in on)on[t]=boxes[t].checked=s.o
 for(const n in H.scenes)$('scene').add(new Option(n)); $('scene').onchange=e=>show(e.target.value);
 
 // motion: a button steps through the ANIMATE stops, the slider holds any position between them
-const go=[]; for(const m of H.motions){const h=document.createElement('h2'), b=document.createElement('button'), r=document.createElement('input'); h.textContent=m.label; b.textContent='Animate';
+const go=[], locks=()=>{for(const [key,on,need,why] of H.locks||[]){const a=go.find(g=>g[0].key===key), b=go.find(g=>g[0].key===on); if(!a||!b)continue;
+  const no=b[5]()!==need; a[1].disabled=a[3].disabled=no; a[6].textContent=no?why:''}};
+for(const m of H.motions){const h=document.createElement('h2'), b=document.createElement('button'), r=document.createElement('input'); h.textContent=m.label; b.textContent='Animate';
  Object.assign(r,{type:'range',min:Math.min(...m.stops),max:Math.max(...m.stops),step:.005,value:m.stops[0]}); r.setAttribute('aria-label',m.label);
  const steps=H.steps?.[m.key], say=steps&&document.createElement('div'), total=steps&&steps.reduce((a,p)=>a+p.sec,0);
  // stepped motion: the slider runs over the whole sequence, and the panel turns only inside its own step
- let back=false; const staged=v=>{let t=v*total, now=-1; steps.forEach((p,k)=>{const x=Math.min(1,Math.max(0,t/p.sec)), n=nodes[p.node]; t-=p.sec; if(x>0&&x<1)now=k;
-   if(p.swing){st[m.key]=m.stops[0]+(m.stops.at(-1)-m.stops[0])*x*x*(3-2*x); n.fade=x>0?0:1}
+ let back=false, home=null; const staged=v=>{let t=v*total, now=-1; steps.forEach((p,k)=>{const x=Math.min(1,Math.max(0,t/p.sec)), n=nodes[p.node]; t-=p.sec; if(x>0&&x<1)now=k;
+   if(p.turn){const o=go.find(g=>g[0].key===p.turn); if(!o)return; if(v>0&&home===null){home=st[p.turn];o[4]()} if(home!==null)st[p.turn]=o[3].value=home+(p.to-home)*x*x*(3-2*x); if(v<=0)home=null;
+     o[1].disabled=o[3].disabled=v>0; o[1].textContent=v>0?'Locked':'Animate'}
+   else if(p.swing){st[m.key]=m.stops[0]+(m.stops.at(-1)-m.stops[0])*x*x*(3-2*x); n.fade=x>0?0:1}
    else if(p.fit)n.fade=x; else{n.lift=p.lift*Math.min(1,x/.6); n.fade=1-Math.max(0,x-.6)/.4; if(x>=1)n.fade=0}});
   say.textContent=v<=0?'Deployed':v>=1?'Transport':now<0?'':back?`Step ${steps.length-now} of ${steps.length}: ${steps[now].back}`:`Step ${now+1} of ${steps.length}: ${steps[now].text}`};
- let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; r.value=v; pose()}; r.oninput=()=>{run++;set(+r.value)};
+ let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; r.value=v; locks(); pose()}; r.oninput=()=>{run++;set(+r.value)};
  b.onclick=()=>{i=(i+1)%m.stops.length; if(m.stops[i]===at)i=(i+1)%m.stops.length; const a=at,z=m.stops[i],ms=steps?total*1000*Math.abs(z-a):1200,id=++run; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(z); const t0=performance.now(); const f=t=>{if(id!==run)return; const k=Math.min(1,(t-t0)/ms); set(a+(z-a)*(steps?k:k*k*(3-2*k))); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f)};
- $('motions').append(h,b,r); if(steps){say.className='say';$('motions').append(say);staged(at)} go.push([m,b,set]);}
+ $('motions').append(h,b,r); if(steps){say.className='say';$('motions').append(say);staged(at)} const why=document.createElement('div'); why.className='why'; $('motions').append(why); go.push([m,b,set,r,()=>run++,()=>at,why]);}
+locks();
 const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k||H.nodes[k].rotz?.includes('"'+g[0].key+'"')); if(g)return g; k=H.nodes[k].parent}};
 
 const lim=new THREE.Box3(); pose(); S.updateMatrixWorld(true); lim.setFromObject(S);

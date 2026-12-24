@@ -74,7 +74,7 @@ It takes about 90 s; a post added in the path is reported (14 touches).
 
 `viewer.py` writes a `web/` folder that a report page embeds with an iframe, as it does Sketchfab today:
 `<iframe src="viewer.html?m=lighttrap&scene=Labeled&embed">`. It has scenes, labels, tags, part names on click, a section cut, and a
-button and slider for each motion. Tested in a local page only; not in a MkDocs build or on GitHub Pages.
+button and slider for each motion. Tested in a local MkDocs build of the hinged-panel report, at desktop and phone width; not on GitHub Pages.
 
 | File | Size |
 |---|---|
@@ -86,9 +86,11 @@ button and slider for each motion. Tested in a local page only; not in a MkDocs 
 - Lost against Sketchfab: its public model pages, its lighting and materials, and VR.
 - The SketchUp generator turns the drum only in its "Drum revolve" scene and draws the panel's own drum static. The viewer gives the
   panel's 35 rotor parts the same motion, so the Drum button works in every scene.
-- The panel swing plays in the order of the operating manual (§5.5.17 to §5.5.45): film rails out, walkway out, apron strips off, 56° swing,
+- The panel swing plays in the order of the operating manual (§5.5.8 to §5.5.45): drum turned to the walkway and locked, film rails out, walkway out, apron strips off, 56° swing,
   wall stays on, and the reverse for set-up. The SketchUp model switches all of these at half swing. The step list is written by hand
   in `viewer.py`; the build fails if it misses a part that the generator switches.
+- The cargo doors move only with the panel in transport, and the panel only with the doors open, because the deployed drum stands through
+  the doorway. The SketchUp model lets both move freely.
 - The scene list for the light trap is restated in `viewer.py`, because the generator builds its scenes in raw Ruby.
 
 ### One source for 3D and 2D (2026-12-24)

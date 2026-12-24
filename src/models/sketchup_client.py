@@ -32,9 +32,11 @@ import sys
 import json
 import socket
 import argparse
+import subprocess
 
 HOST = "127.0.0.1"
 PORT = 9876
+MODELS_DIR = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", "..", "models"))
 
 
 class SketchupError(RuntimeError):
@@ -132,13 +134,25 @@ def send_model(ruby, name=None, host=HOST, port=PORT, timeout=30.0):
     name = name or model_for_script(sys.argv[0])
     if not name:
         raise SketchupError(f"send_model: {sys.argv[0]} builds no registered model — pass name=")
-    title = send_ruby("Sketchup.active_model.title", host=host, port=port, timeout=timeout).strip()
+    title, _, path = send_ruby('m=Sketchup.active_model; "#{m.title}|#{m.path}"', host=host, port=port,
+                               timeout=timeout).strip().strip('"').partition("|")
     if title != name and not (title == "" and os.environ.get("TBS_SEND_INTO_BLANK") == "1"):
         raise SketchupError(f"refusing --send of '{name}': the active SketchUp doc is "
                             f"'{title or '(untitled)'}'. Open {name}.skp in SketchUp (or a blank doc with "
                             f"TBS_SEND_INTO_BLANK=1 for a new model) and send again.")
+    # Every worktree has a models/<name>.skp with the same title: only the path tells this tree's doc apart.
+    if path and os.path.dirname(os.path.realpath(path)) != MODELS_DIR:
+        raise SketchupError(f"refusing --send of '{name}': the active doc is {path}, another worktree's model. "
+                            f"Open {os.path.join(MODELS_DIR, name + '.skp')} and send again.")
     # SketchUp replies only once the whole build has run; a multi-MB model (construction ~11.5MB) outlasts 30s.
     return send_ruby(ruby, host=host, port=port, timeout=max(timeout, 30.0 + len(ruby) / 50_000))
+
+
+def sketchfab_enabled():
+    """False in a worktree set `git config --worktree tbs.sketchfab off`: each model has ONE public Sketchfab uid,
+    so only the worktree headed for main may overwrite it."""
+    r = subprocess.run(["git", "-C", MODELS_DIR, "config", "--get", "tbs.sketchfab"], capture_output=True, text=True)
+    return r.stdout.strip() != "off"
 
 
 def _result_text(result):

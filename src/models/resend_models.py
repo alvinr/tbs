@@ -37,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "src", "generators"))
-from sketchup_client import SketchupError, send_ruby  # noqa: E402
+from sketchup_client import SketchupError, send_ruby, sketchfab_enabled  # noqa: E402
 import deps  # noqa: E402 — dependencies.yml registry
 
 ORDER = ["film-plane-mechanism", "walkway", "lighttrap", "water", "ibc-stack", "electrical", "spraybar",
@@ -241,6 +241,9 @@ def _close(name):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     push_only = "--push-only" in sys.argv
+    push = "--no-push" not in sys.argv and sketchfab_enabled()
+    if push_only and not push:
+        sys.exit("--push-only: Sketchfab push is off here (--no-push, or tbs.sketchfab=off in this worktree)")
     if push_only:
         import manifest
         stale = sorted(set(args) & {n for n, _, _ in manifest.check()})
@@ -254,7 +257,7 @@ def main():
     if bad or not args:
         sys.exit(f"usage: resend_models.py [--stale] [model ...]; unknown: {bad}; known: {sorted(models)}")
     names = sorted(set(args), key=lambda n: ORDER.index(n) if n in ORDER else len(ORDER))
-    say("plan: " + " → ".join(names))
+    say("plan: " + " → ".join(names) + ("" if push else "  (no Sketchfab push)"))
     if "--dry-run" in sys.argv:
         return
     done = []
@@ -262,7 +265,7 @@ def main():
         anchor = preflight(names)
         say(f"anchor doc: '{anchor[0] or 'untitled'}'")
         for i, n in enumerate(names):                       # the LAST model stays open: never end a run with no active doc
-            resend(n, push="--no-push" not in sys.argv, keep_open="--close" not in sys.argv or i == len(names) - 1, done=done,
+            resend(n, push=push, keep_open="--close" not in sys.argv or i == len(names) - 1, done=done,
                    push_only=push_only)
     except (Abort, SketchupError) as e:
         say(f"\n✗ STOPPED: {e}")

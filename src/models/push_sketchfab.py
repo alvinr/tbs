@@ -39,7 +39,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src", "generators"))
 sys.path.insert(0, os.path.dirname(__file__))
 import deps  # noqa: E402 — dependencies.yml is the single model registry (uid + embed_files)
-from sketchup_client import send_ruby, SketchupError  # noqa: E402
+from sketchup_client import send_ruby, SketchupError, MODELS_DIR, sketchfab_enabled  # noqa: E402
 API = "https://api.sketchfab.com/v3/models"
 
 
@@ -94,6 +94,8 @@ def guard_live_is_saved_model(name):
     if base != f"{name}.skp":
         sys.exit(f"REFUSING: live doc is {base or '(unsaved)'!r}, not '{name}.skp'. "
                  f"Open + SAVE {name}.skp first (single-writer), then push.")
+    if os.path.dirname(os.path.realpath(path)) != MODELS_DIR:
+        sys.exit(f"REFUSING: live doc is {path}, another worktree's model, not {MODELS_DIR}/{name}.skp.")
     print(f"  live doc = {base} (matches) — safe to export + push.")
     return title
 
@@ -182,6 +184,9 @@ def push_new_model(token, name, entry):
 
 
 def main():
+    if not sketchfab_enabled():
+        sys.exit("REFUSING: Sketchfab push is off in this worktree (tbs.sketchfab=off) — "
+                 "each model has one public uid; push from the worktree headed for main.")
     load_env_private()
     token = os.environ.get("SKETCHFAB_API_TOKEN", "").strip()
     if not token:

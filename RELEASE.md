@@ -26,7 +26,20 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
-_Nothing yet — add a bullet per notable change here as work lands._
+Two branches run in parallel, each in its own folder (see `CLAUDE.md` → *Parallel branches*). Each adds
+bullets only under its own sub-heading, so merges don't collide here.
+
+### Tidy-up
+
+- **Parallel-branch working set-up.** Each git worktree is pinned to one branch (`tbs.branch`), and the
+  commit hook refuses a commit on any other branch. `publish.sh` deploys and `release.sh` releases only
+  from a clean `main`. A model `--send` refuses a SketchUp doc opened from another worktree's `models/`,
+  and `push_sketchfab.py` refuses in a worktree with `tbs.sketchfab=off`; `resend_models.py` skips the
+  push there.
+
+### Research
+
+_Nothing yet._
 
 ## [0.21] — 2026-12-24
 

@@ -19,6 +19,21 @@ MODE="deploy"
 if [[ "${1:-}" == "--local" ]]; then MODE="local"; fi
 if [[ "${1:-}" == "--build" ]]; then MODE="build"; fi
 
+# Deploy only a clean main: the site is built from this working tree, so a deploy from any other branch
+# (or with uncommitted edits) would put unmerged work live.
+if [[ "$MODE" == "deploy" ]] && git -C "$SCRIPT_DIR" rev-parse --git-dir &>/dev/null; then
+    DEPLOY_BRANCH="$(git -C "$SCRIPT_DIR" branch --show-current)"
+    if [[ "$DEPLOY_BRANCH" != "main" ]]; then
+        echo "REFUSING to deploy from '${DEPLOY_BRANCH:-detached HEAD}': deploy from the main folder ($(git -C "$SCRIPT_DIR" worktree list | awk '/\[main\]/{print $1}'))." >&2
+        echo "    --local / --build work on any branch." >&2
+        exit 1
+    fi
+    if [[ -n "$(git -C "$SCRIPT_DIR" status --porcelain --untracked-files=no)" ]]; then
+        echo "REFUSING to deploy: main has uncommitted changes — commit or stash them first." >&2
+        exit 1
+    fi
+fi
+
 # ── Colours ──────────────────────────────────────────────────────────────────
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; NC='\033[0m'
 info()    { echo -e "${GREEN}[+]${NC} $*"; }

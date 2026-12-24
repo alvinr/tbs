@@ -24,6 +24,16 @@ fi
 RL="RELEASE.md"
 [[ -f "$RL" ]] || { echo "error: $RL not found" >&2; exit 1; }
 
+# ── GATE: release only from a clean main (it commits, tags, pushes and deploys) ─
+if [[ "$(git branch --show-current)" != "main" ]]; then
+    echo "error: release from the main folder ($(git worktree list | awk '/\[main\]/{print $1}')), not '$(git branch --show-current)'" >&2
+    exit 1
+fi
+if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+    echo "error: main has uncommitted changes — commit or stash them before a release" >&2
+    exit 1
+fi
+
 if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null 2>&1; then
     echo "error: tag '$VERSION' already exists" >&2; exit 1
 fi
@@ -38,7 +48,7 @@ fi
 
 # ── GATE: the [Unreleased] section must carry real content ────────────────────
 unreleased="$(awk '/^## \[Unreleased\]/{f=1; next} f && /^## /{exit} f{print}' "$RL" \
-    | sed '/^[[:space:]]*$/d; /^_.*_[[:space:]]*$/d')"     # drop blank lines + the italic placeholder
+    | sed '/^[[:space:]]*$/d; /^_.*_[[:space:]]*$/d; /^### /d')"   # drop blank lines, italic placeholders + branch sub-headings
 if [[ -z "$unreleased" ]]; then
     echo "GATE FAILED — RELEASE.md [Unreleased] is empty; nothing to release." >&2
     echo "Add a bullet per notable change under [Unreleased], then re-run." >&2
@@ -60,7 +70,8 @@ tmp="$(mktemp)"
 awk -v ver="$VERSION" -v d="$DATE" '
     /^## \[Unreleased\]/ {
         print "## [Unreleased]"; print "";
-        print "_Nothing yet — add a bullet per notable change here as work lands._"; print "";
+        print "### Tidy-up"; print ""; print "_Nothing yet._"; print "";
+        print "### Research"; print ""; print "_Nothing yet._"; print "";
         print "## [" ver "] — " d;
         next
     }

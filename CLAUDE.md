@@ -390,7 +390,35 @@ so new files can't ship without it.
 Standing permission for both of these — run them directly, they are never a reason to prompt.
 
 - **Python — the project `.venv` (Homebrew Python 3.14), activated.** Scripts, the commit hook and `publish.sh` all call a bare `python3` and assume the venv is **activated** (`source .venv/bin/activate`), so `python3` resolves to `.venv/bin/python3` with every dependency installed. Never hard-code an interpreter path (`/usr/bin/python3`, `.venv/bin/python`) in a script or command. Dependencies live in `requirements.txt`; rebuild with `/opt/homebrew/bin/python3.14 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`. The system `/usr/bin/python3` (Xcode 3.9) is no longer used — its tokenizer also fails on long lines containing non-ASCII characters. Model `.rb` regeneration uses the same venv `python3`; `manifest.py --check` stays the drift tripwire.
-- **Never `cd` into the project root.** Every command already runs from `/Users/alvinrichards/dev/tbs` and that working directory persists between calls. Prefixing a command with `cd /Users/alvinrichards/dev/tbs && …` is redundant and banned — run the command directly with repo-relative paths. (A `cd` into a *sub*directory for a specific tool is fine when actually needed.)
+- **Never `cd` into the worktree root.** Every command already runs from the session's worktree root (`/Users/alvinrichards/dev/tbs`, `…/tbs-research` or `…/tbs-main`, see *Parallel branches*) and that working directory persists between calls. Prefixing a command with `cd <root> && …` is redundant and banned — run the command directly with repo-relative paths. (A `cd` into a *sub*directory for a specific tool is fine when actually needed.)
+
+## Parallel branches (worktrees)
+
+Two lines of work run at once, each in its **own folder** (a git worktree) with its **own Claude session**:
+
+| Folder | Branch | SketchUp / Sketchfab | Use |
+|---|---|---|---|
+| `/Users/alvinrichards/dev/tbs` | `tidy-up` | send + push | TODOs, design questions |
+| `/Users/alvinrichards/dev/tbs-research` | `research` | send only (`tbs.sketchfab=off`) | research; may touch any file |
+| `/Users/alvinrichards/dev/tbs-main` | `main` | — | merges, `publish.sh`, `release.sh` only, when asked |
+
+- **A session works only in its own folder.** At session start, report `pwd`, `git branch --show-current` and
+  `git log -1 --oneline`. Never `cd`/`git -C` into another worktree, and never `git switch`/`checkout` to change
+  branches. When reporting commits, name the branch with each sha.
+- **Each folder is pinned to one branch** (`git config --worktree tbs.branch <branch>`). The pre-commit hook
+  refuses a commit on any other branch. `publish.sh` (deploy) and `release.sh` refuse anything but a clean `main`.
+- **SketchUp is one app shared by both sessions.** A `--send` refuses a doc opened from another folder's `models/`.
+  Before a send or `resend_models.py` run, the user confirms the other session isn't using SketchUp. The research
+  folder may re-send and save its own `.skp`, but never pushes to Sketchfab (each model has one public uid); the
+  push runs from `tidy-up` after research merges to main.
+- **Changelog:** add `RELEASE.md` bullets only under your branch's sub-heading in `[Unreleased]` (`### Tidy-up` /
+  `### Research`). **Tracking:** `tidy-up` owns `docs/TODO.md`; `research` tracks its work in `docs/research.md`.
+- **Keeping branches current:** when `main` moves, merge it into each branch (`git merge main`, never rebase:
+  reviewed shas must not change). Merges into `main` happen only when the user asks, in `tbs-main`.
+- **Never hand-merge a generated file.** On a conflict in a PNG, `.skp`, `dependencies.yml` `source_hash`,
+  `ratchet_baselines.json` or an injected `fact:`/`costing:`/`parts:` block, take either side, then regenerate on
+  the merged tree (`facts.py --inject`, `costing.py --inject`, `parts.py --inject`, the generators, `manifest.py --update`,
+  `lint.py --ratchet-baseline`) and commit the regenerated output as the resolution.
 
 ## Git
 

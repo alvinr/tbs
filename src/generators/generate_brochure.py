@@ -638,6 +638,9 @@ def _clean_html_for_fpdf(html):
         return tag_full
 
     html = re.sub(r"<[a-zA-Z][^>]*>", _strip_attrs, html)
+    # In-page links (#anchor) become plain text: the ids are stripped above, so the PDF has no named destination
+    # for them (fpdf2 >= 2.8.5 refuses an unresolved one).
+    html = re.sub(r"<a\s+href=\"#[^\"]*\"[^>]*>(.*?)</a>", r"\1", html, flags=re.DOTALL | re.IGNORECASE)
     # Substitute glyphs missing from Arial Unicode (emoji etc.)
     for ch, sub in _MISSING_GLYPHS.items():
         html = html.replace(ch, sub)

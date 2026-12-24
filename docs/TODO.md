@@ -15,7 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
-- [ ] Next send: water, overview, construction, ibc-stack — the skid-block #8 × 2in screws drawn at 90031A205 (Phillips recess, sanctioned as ply-block screws in check_interference) and the legacy water-branch clean-up (model geometry byte-identical; ibc-stack differs only in a material name). Clears the last standing commit warning (grip-bolt flags) once the live interference report refreshes.
+- [ ] Door-frame box bolts: the top M8 box→frame bolt (Z2250, `HP_BOX_BOLT_ZS`) sits 11mm below the stile top (Z2261; 1.5·D = 12mm), both boxes — owner: drop it (e.g. Z2240) or accept it (the stile top is welded to the header plate). Then re-send construction so the committed interference report picks up 04a71d1e5 (Phillips-recess sub-part, pinhole-holder mount-hole markers) and the grip-bolt warning clears.
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.

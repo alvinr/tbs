@@ -4,7 +4,7 @@
 """viewer.py — self-hosted 3D viewer for the project's models: scenes, tags, labels, part picking, section cut and the
 generator's own click-to-animate motion.
 
-    python viewer.py MODEL --out DIR --bundle three-bundle.js        # any model in dependencies.yml, or drum
+    python viewer.py MODEL --out DIR --bundle three-bundle.js        # any model in dependencies.yml
 
 Writes <model>.html (one offline file) and web/ (viewer.html + viewer.js shared by every model, one <model>.bin each) for
 a site: <iframe src="viewer.html?m=lighttrap&scene=Overview">.  web/ needs no third-party host.
@@ -170,7 +170,7 @@ def drum():
     scenes |= {"Drum only": {"on": ["Drum", "Drum shell", "Fasteners, drum"]} | look, "Drum fasteners only": {"on": ["Fasteners, drum", "Fasteners, housing"]} | look,
                "Drum top hub": {"on": [q for q in mine if q != "Drum shell"], "eye": [c[0] - 700, c[1] - 900, 2750], "at": [*c, 2140]}}
     src = info["source"] + "".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read() for f in ("drum_def.py", "kernel.py"))
-    return parts + new, nodes, scenes, labels, info | {"title": "Light trap (drum from its definition)", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
+    return parts + new, nodes, scenes, labels, info | {"title": "Light trap", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
 
 
 MOVES = ("x", "y", "z", "rotx", "roty", "rotz", "hidden")
@@ -182,6 +182,11 @@ def swapped(name, got):
     parts, nodes, scenes, labels, info = got
     for module in SWAPS:
         D = importlib.import_module(module)
+        if hasattr(D, "swap"):                                   # a mechanism whose copies are posed or split over moving parts
+            parts, gone, came = D.swap(parts)
+            if came:
+                info = info | {"swapped": info.get("swapped", []) + [f"{module}: {gone if isinstance(gone, int) else len(gone)} parts → {came if isinstance(came, int) else len(came)}"]}
+            continue
         rule = D.SWAP
         old = re.compile(rule["old"])
         fit = lambda key, table: next((v for q, v in table.items() if key.startswith(q)), None)
@@ -219,6 +224,12 @@ def swapped(name, got):
                 body = K.shift(j.solid, d)
                 was = near(fit(j.name, rule["like"]), k, mid(body))
                 new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "solid": body} | look(was, _rgb(j.cat.get("color", "#B9BDC4")), 1.0))
+        if len(gone) < rule.get("whole", 0) * len(found):        # a model showing only some of a system keeps showing only those
+            boxes = [K.bounds(p["solid"]) for p in gone if p["solid"]]
+            shown = lambda c: any(all(lo - 5 <= v <= hi + 5 for v, lo, hi in zip(c, *b)) for b in boxes)
+            new = [p for p in new if shown(mid(p["solid"]))]
+        # a model can hold one part of a definition once and another twice: a part placed twice in one spot is kept once
+        new = list({(p["name"], p["node"], tuple(round(v, 1) for q in K.bounds(p["solid"]) for v in q)): p for p in new}.values())
         parts = [p for p in parts if not old.match(p["name"])] + new
         info = info | {"swapped": info.get("swapped", []) + [f"{module}: {len(gone)} parts → {len(new)}"]}
     return parts, nodes, scenes, labels, info
@@ -228,7 +239,7 @@ def _rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def"]      # the variable tries one definition alone
+SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def", "panel_def", "film_motion"]      # the variable tries one definition alone
 
 
 def pack(parts, nodes, scenes, labels, info):
@@ -273,7 +284,7 @@ def data(name):
     return pack(*swapped(name, SPECIAL[name]() if name in SPECIAL else M.load(name)))
 
 
-SPECIAL = {"lighttrap": lighttrap, "drum": drum}
+SPECIAL = {"lighttrap": drum}
 
 
 def main():

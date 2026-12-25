@@ -33,10 +33,26 @@ CATALOG = t.FASTENERS | {
     "97525A440": dict(kind="rivet", d=0.125 * IN, L=0.650 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.376 * IN, 0.500 * IN)),
     "95105A183": dict(kind="rivnut", d=6, L=14.7, flange_d=12.7, flange_t=0.8, body_d=9.9, set_L=9.7, drill=10, grip=(0.7, 4.2)),
 }
+CATALOG |= {
+    "91287A113": dict(kind="hex", d=4, L=12, head_af=7, head_h=2.8),
+    "92125A130": dict(kind="flat", d=3, L=10, head_d=6, head_h=1.7, key=2),
+    "96016A501": dict(kind="knob", d=6, L=10, head_d=38, head_h=12.2, hub_d=16, hub_h=1, color="#2A2A2A"),
+    "91247A722": dict(kind="hex", d=12.7, L=63.5, head_af=19.05, head_h=7.95),
+    "90101A252": dict(kind="nyloc", d=12.7, af=19.05, h=7.94),
+    "6267T43": dict(kind="pan", d=6, L=16, head_d=t.FP_LOCK_LEVER_HUB_D, head_h=t.FP_LOCK_LEVER_HUB_H, color="#C0202A"),
+}
 CATALOG["2907T56"] = dict(kind="knob", d=t.PDH_TS_D, L=t.PDH_TS_L, head_d=t.PDH_TS_KNOB_D, head_h=t.PDH_TS_KNOB_H, hub_d=t.PDH_TS_HUB_D, hub_h=t.PDH_TS_HUB_H, color="#5A5A62")
-PITCH = {4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 16: 2.0}
-TAP_DRILL = {4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
-CLEAR = {4: 4.5, 5: 5.5, 6: 6.35, 8: 9.0, 10: 11.0, 12: 13.0, 16: 17.0}
+CATALOG |= {
+    "91287A136": dict(kind="hex", d=6, L=16, head_af=10, head_h=4),
+    "91280A526": dict(kind="hex", d=8, L=16, head_af=13, head_h=5.3),
+    "98965A320": dict(kind="teenut", d=6, L=12.1, flange_d=19, flange_t=1.2, body_d=7.5, drill=8),
+    "98965A106": dict(kind="teenut", d=8, L=17.3, flange_d=22, flange_t=1.4, body_d=9.4, drill=9.5),
+    "4843T13": dict(kind="eye", d=8, L=32, head_d=42, bore=25, collar_d=18, head_h=51),
+    "91070A252": dict(kind="pan", d=0.138 * IN, L=0.625 * IN, head_d=0.270 * IN, head_h=0.090 * IN),
+}
+PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0}
+TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
+CLEAR = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.35, 8: 9.0, 10: 11.0, 12: 13.0, 16: 17.0}
 SELF_DRILL = ("flange_hex", "wood")                       # kinds that cut their own hole in the last part
 
 
@@ -74,6 +90,7 @@ class Joint:
     under: tuple = ()             # catalog numbers between the head and the first part
     back: tuple = ()              # catalog numbers after the last part, in order: washers, then the nut
     hole: float = 0               # clearance hole, where it is not the standard one
+    sink: float = 0               # tee-nut in `into`: how deep its flange is let into the far face
     wall: float = 0               # thickness of `into` where the fastener goes in, when it is tapped or riveted through
 
     @property
@@ -124,7 +141,12 @@ def drill(j):
             r = (c["head_d"] + 0.5) / 2                                # as LT_SEAT_CSK_D: the head seats flush
             tool = K.join(tool, K.cone(move(j.at, j.d, -1), j.d, r + 1, dia / 2, r + 1 - dia / 2))
         out.append((key, tool))
-    if j.nut:
+    if j.nut and CATALOG[j.nut]["kind"] == "teenut":
+        n, far = CATALOG[j.nut], move(j.at, j.d, j.grip + j.wall)
+        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, n["drill"] / 2, j.wall + 2)))
+        if j.sink:
+            out.append((j.into, K.rod(move(far, j.d, -j.sink), j.d, (n["flange_d"] + 1) / 2, j.sink + 1)))
+    elif j.nut:
         n = CATALOG[j.nut]
         out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, n["drill"] / 2, n["flange_t"] + n["grip"][1] + 1)))
     elif c["kind"] == "set" and j.into:
@@ -138,6 +160,11 @@ def drill(j):
 def tail(j):
     """Set rivet: drawn length and diameter of the formed tail (schematic: the datasheet gives no set size)."""
     return max(1.5, (j.cat["L"] - j.grip) * 0.6), 1.5 * j.cat["d"]
+
+
+def _teenut(j):
+    n, far, back = CATALOG[j.nut], move(j.at, j.d, j.grip + j.wall - j.sink), tuple(-v for v in j.d)
+    return K.rod(far, j.d, n["flange_d"] / 2, n["flange_t"]), K.rod(far, back, n["body_d"] / 2, n["L"] - n["flange_t"])
 
 
 def hardware(j):
@@ -169,8 +196,17 @@ def hardware(j):
         rim = [(c["head_d"] / 2 - (5 if k % 2 else 0), math.radians(k * 360 / 14)) for k in range(14)]
         star = [move(move(move(j.at, back, c["hub_h"]), w, q * math.cos(a)), u, q * math.sin(a)) for q, a in rim]
         return K.join(K.rod(j.at, j.d, r, c["L"]), K.rod(j.at, back, c["hub_d"] / 2, c["hub_h"]), K.bar(star, [q * (c["head_h"] - c["hub_h"]) for q in back]))
+    if c["kind"] == "eye":
+        u, rod = [(0, 0, 1), (0, 1, 0)][abs(j.d[2]) > 0.9], (c["head_d"] - c["bore"]) / 4
+        w = (u[1] * back[2] - u[2] * back[1], u[2] * back[0] - u[0] * back[2], u[0] * back[1] - u[1] * back[0])
+        torus = K.turned([(c["bore"] / 2 + rod * (1 + math.cos(math.pi * k / 14)), rod * math.sin(math.pi * k / 14)) for k in range(28)])
+        body = K.join(K.rod(j.at, j.d, r, c["L"]), K.rod(j.at, back, c["collar_d"] / 2, c["head_h"] - c["head_d"] + rod),
+                      K.place(torus, list(zip(u, back, w)), (0, 0, 0), move(j.at, back, c["head_h"] - c["head_d"] / 2)))
+        return K.join(body, *_teenut(j)) if j.nut else body
     head = K.hexagon(seat, back, c["head_af"], c["head_h"]) if "head_af" in c else K.rod(seat, back, c["head_d"] / 2, c["head_h"])
     body = K.join(K.rod(seat, j.d, r, c["L"]), head, *([K.rod(seat, back, c["flange_d"] / 2, c["head_h"] / 4)] if "flange_d" in c else []), *rows)
+    if j.nut and CATALOG[j.nut]["kind"] == "teenut":
+        return K.join(body, *_teenut(j))
     if j.nut:
         n = CATALOG[j.nut]
         p = move(j.at, j.d, j.grip)

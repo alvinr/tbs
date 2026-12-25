@@ -544,7 +544,13 @@ def symbol(v, j, at, d, z=8):
         deep = j.tap or _wall(v.s.by[j.into].blank, j)
         for q in (-1, 1):
             line(j.grip, q * r, j.grip + deep, q * r, lw=0.5, zo=z - 1)
-    if j.nut:
+    if j.nut and P.CATALOG[j.nut]["kind"] == "teenut":
+        n, u = P.CATALOG[j.nut], j.grip + j.wall - j.sink
+        b, f = n["body_d"] / 2, n["flange_d"] / 2
+        poly([(u - n["L"] + n["flange_t"], -b), (u, -b), (u, -f), (u + n["flange_t"], -f), (u + n["flange_t"], f), (u, f), (u, b), (u - n["L"] + n["flange_t"], b)], RIVNUT)
+        for q in (-1, 1):                                # the prongs driven into the ply
+            poly([(u, q * f), (u - 0.45 * n["L"], q * f * 0.93), (u, q * f * 0.8)], RIVNUT, lw=0.5)
+    elif j.nut:
         n, u = P.CATALOG[j.nut], j.grip
         wall = u + n["flange_t"] + _wall(v.s.by[j.into].blank, j)
         end, b = u + n["flange_t"] + n["set_L"], n["body_d"] / 2
@@ -578,6 +584,13 @@ def symbol(v, j, at, d, z=8):
         block(0, tip, r, SCREW, zo=z + 1)
         block(-c["hub_h"], 0, c["hub_d"] / 2, "#5A5A62", zo=z + 1)
         block(-c["head_h"], -c["hub_h"], c["head_d"] / 2, "#5A5A62", zo=z + 1)
+        socket, start = 0, 0
+    elif c["kind"] == "eye":
+        block(0, tip, r, SCREW, zo=z + 1)
+        rod, mid = (c["head_d"] - c["bore"]) / 4, T(-(c["head_h"] - c["head_d"] / 2), 0)
+        block(-(c["head_h"] - c["head_d"] + rod), 0, c["collar_d"] / 2, P.ST, zo=z + 1)
+        for q in (c["head_d"] / 2, c["bore"] / 2):
+            v.circle(*mid, q, fill=True, fc=P.ST if q > c["bore"] / 2 else "white", zorder=z + 1.2)
         socket, start = 0, 0
     elif c["kind"] in ("flange_hex", "pan"):
         block(0, tip * 0.88, r, SCREW, zo=z + 1)

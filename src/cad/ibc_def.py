@@ -356,7 +356,7 @@ def totes():
 
 
 # The parts of today's 3D models this definition replaces. The walkway arms stay with the walkway's parts: they carry its tags.
-SWAP = {"old": r"Frame (upright|rail)|Floor-anchor sub-plate|Foot plate|Foot→plate bolt|Rear-panel bracket|Front Retaining Bar|Bar cleat|BC self-drilling|D-Ring Holder|Wall Hanger|"
+SWAP = {"whole": 591, "old": r"Frame (upright|rail)|Floor-anchor sub-plate|Foot plate|Foot→plate bolt|Rear-panel bracket|Front Retaining Bar|Bar cleat|BC self-drilling|D-Ring Holder|Wall Hanger|"
                r"IBC Wall (Backing|Through)|End-wall D-ring|IBC tote strap",
         "anchor": ("Floor-anchor sub-plate", "sub"), "skip": ("wall-",), "build": {"with_arms": False},
         "like": {"up-": "Frame upright", "rail-bot-y": "Frame rail (Yd)", "rail-top-y": "Frame rail (Yd)", "rail-": "Frame rail (X)", "foot-": "Foot plate", "rpb": "Rear-panel bracket", "w7": "Rear-panel bracket",

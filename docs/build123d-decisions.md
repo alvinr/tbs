@@ -26,6 +26,16 @@ Nothing here has been applied beyond what its *Now* line says.
 | 12 | IBC rear-panel bracket weld (W7): chamfer the plywood? | Yes: a small chamfer | |
 | 13 | IBC side-panel tee-nut (SP1): move the hole in? | Yes: at least 10mm from the board end | |
 | 14 | Walkway arm's rear backing plate: chamfer it over the weld? | Yes: chamfer its lower edge | |
+| 15 | Close the light gap at the hinged panel's pivot corner? | Yes: a small plate with a seal on the leaf, after a swing check | |
+| 16 | Hinged panel center-zone face skins: trim the outside one and add both to 3D? | Yes | |
+| 17 | Pivot post: move the thrust collar up 3mm to Z133? | Yes | |
+| 18 | Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm? | Yes | |
+| 19 | Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5? | Yes | |
+| 20 | Film plane BR rail seat: move it under the rail? | Yes: center it at X4624 | |
+| 21 | Film plane slide levers: give the stud a hole in its pad? | Yes, with the stud cut to just touch the bar | |
+| 22 | Film plane corner bracket screws (J5): M6×8 instead of M6×10? | Yes, after checking the thread left in the press nut | |
+| 23 | Light-trap model: leave the far-left rail bracket in place when the rail lifts out? | Yes | |
+| 24 | Show the muslin magnets, knobs and strips in 3D? | Yes | |
 
 ## Details
 
@@ -135,6 +145,76 @@ Nothing here has been applied beyond what its *Now* line says.
 - **Recommendation:** (a).
 - **Now:** drawn as designed.
 
+### 15. Close the light gap at the hinged panel's pivot corner
+
+- **Problem:** About 125 × 152mm is open at the pivot corner: the far pull-out strip stops at Yd 2162, the fixed base stops at Z130 and the leaf starts at Z282. Sheet 16 shows a "pivot-corner leaf Z0–282" there, but no such part exists.
+- **Choices:** (a) a small plate with a seal on the leaf or the fixed frame; (b) a longer strip notched round the post; (c) a brush.
+- **Recommendation:** (a) on the leaf, once its swing past the post is checked. **This one lets light into the camera, so it comes first.**
+- **Now:** the new Sheet 16 says no part is drawn there.
+
+### 16. Hinged panel center-zone face skins: trim the outside one and add both to 3D
+
+- **Problem:** Sheet 6 and the report have two 1056 × 2083mm skins that no 3D model shows. In place, the outside one runs into the bay walls, roof cap, corner channels, cage posts and top seal.
+- **Choices:** (a) trim and notch it between the bay walls; (b) stand it off; (c) leave it out.
+- **Recommendation:** (a), then show both in 3D.
+- **Now:** on the sheets only.
+
+### 17. Pivot post: move the thrust collar up 3mm to Z133
+
+- **Problem:** The collar's top is at Z155 but the thrust bearing's underside is at Z158, so the panel's weight has 3mm of air under it.
+- **Choices:** (a) collar at Z133; (b) a 3mm shim ring.
+- **Recommendation:** (a): it is welded or clamped where you set it, so it costs nothing.
+- **Now:** drawn as designed.
+
+### 18. Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm
+
+- **Problem:** Sheet 6 cuts them 1056mm wide; the 3D model has 968.4mm, which is the width across the two bay walls.
+- **Choices:** (a) 968.4mm; (b) 1056mm.
+- **Recommendation:** (a): the wider one would stick out past the walls.
+- **Now:** drawn 968.4mm on the new Sheet 6.
+
+### 19. Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5
+
+- **Problem:** Sheet 18 Detail C calls Ø16 holes for M16 bolts, which leaves no clearance.
+- **Choices:** (a) Ø17.5; (b) Ø18.
+- **Recommendation:** (a): the normal clearance hole.
+- **Now:** drawn as designed.
+
+### 20. Film plane BR rail seat: move it under the rail
+
+- **Problem:** The seat is centered at X4649 but the rail was moved to X4624. The screws land 5mm from the seat's edge and the rail overhangs it by 14mm.
+- **Choices:** (a) move the seat to X4624; (b) widen it.
+- **Recommendation:** (a): the seat was simply left behind.
+- **Now:** drawn as designed on F11.
+
+### 21. Film plane slide levers: give the stud a hole in its pad
+
+- **Problem:** The M6×16 lever stud passes through the 3.2mm plastic pad, which has no hole on any sheet, and on into the bar.
+- **Choices:** (a) a hole in the pad and a stud cut to touch the bar; (b) a shorter stud that presses the pad.
+- **Recommendation:** (a). The Z lever also touches the spacer beside it: check that at the same time.
+- **Now:** drawn as designed.
+
+### 22. Film plane corner bracket screws (J5): M6×8 instead of M6×10
+
+- **Problem:** The 16 screw tips stand 1.0mm past the frame into the backing board.
+- **Choices:** (a) M6×8; (b) relief holes in the board.
+- **Recommendation:** (a).
+- **Now:** drawn as designed.
+
+### 23. Light-trap model: leave the far-left rail bracket in place when the rail lifts out
+
+- **Problem:** The model lifts the wall bracket out with the removable rail, but E7, E8 and F10 screw the fixed stub to it, so the stub is left floating.
+- **Choices:** (a) keep the bracket and stub in place; (b) leave the motion as it is.
+- **Recommendation:** (a).
+- **Now:** unchanged from today.
+
+### 24. Show the muslin magnets, knobs and strips in 3D
+
+- **Problem:** They are defined and drawn on the sheets, but today's 3D models leave them out.
+- **Choices:** (a) add them; (b) sheets only.
+- **Recommendation:** (a): it is a one-line change.
+- **Now:** left out, to match today.
+
 ## Errors found in today's drawings and models
 
 Found while converting. None is fixed here: the fixes belong on `tidy-up`.
@@ -171,6 +251,22 @@ Found while converting. None is fixed here: the fixes belong on `tidy-up`.
 | E28 | `tbs_constants.py:1841`, `:2283` comments | Say 1512kg and 11; the values are 907 and 12 |
 | E29 | `parts.py:690` | Backing plate given as 60 × 205mm; it is 63.5 × 205.8mm |
 | E30 | Walkway model label | Prints "40×500.475×4.762499999999999mm" for the transition plate; the size needs rounding |
+| E31 | Hinged Panel Sheet 11 (`generate_hingepanel_diagram.py:2303`, `:2379`) | **A part cut from it comes out mirrored:** titled as seen from outside, but drawn from inside, and the louvre opening is off center |
+| E32 | Hinged Panel Sheet 20 (`:3929`) | Exterior elevations are mirrored the same way |
+| E33 | Hinged Panel Sheet 20 note 3 | Says the skin grows both ways from mid-height; the near rib's fixed rivet is 150mm above the middle |
+| E34 | Hinged Panel Sheet 5 (`:1528`, `:1534`) | Handle "centered on the jamb" is 8.4mm off center; "pan-head screws (ISO 4017 hex head)" contradicts itself |
+| E35 | `generate_hingepanel_diagram.py:3583`; `generate_lighttrap_model.py:995` | Stay eye called 304; Sheet 18 note 5 and `parts.py:1964` say A36 |
+| E36 | Hinged Panel Sheet 15 | Tray rim given as Z70 throughout; it is Z81 at the far side, so the clearance there is 59mm, not 70mm. It still clears |
+| E37 | Hinged Panel Sheet 3 (`:976`) | "113.6mm core" for the center zone; skin to skin it is about 57mm |
+| E38 | Hinged Panel Sheet 16 (`:3109`) | Lip screws "@ ~150mm" are at 116 and 126mm; the fixed box's 4mm bottom plate is in the text and parts list but in no 3D model |
+| E39 | `hinged-panel-report.md:273`, `:353`, `:503` | Entry handle screws given as 1/4in-20 in one place and M6 × 20 in another; "full 10mm nut" is 8.6mm |
+| E40 | `tbs_constants.py:738`, `:2779`; `parts.py:2060` | 653 / 1709 do not match the jamb faces (649.2 / 1712.8); the stile is 50mm against 50.8mm stock; box plate is 8 gauge (about 4.2mm) where the drawings use 4mm |
+| E41 | `generate_film_plane_mechanism_model.py:100` | Uses the muslin top (2252) where the frame top (2240) belongs, so the top corners sit 12mm high in every model. Probably the cause of the wrong "1985" label |
+| E42 | `generate_film_plane_mechanism_model.py:1148`, `:162`, `:1097` | Tilt pivot still at the retired U-joint's center (0.85mm off); rod-end spacers Ø13 instead of Ø18.26; whole-plane skates have two wheels 40mm apart instead of four at 60mm. The old joint names also remain in labels |
+| E43 | Film Plane E1 to E3 (`generate_film_plane_mechanism.py:112`, `:133`) | Use the untrimmed right rail (X4649, now 4624); E3 centers the pinhole at half height instead of 1,253.5mm |
+| E44 | Film Plane E2, E5, E7 (`:679`, `:1518`, `:1659`) | 5,893mm labeled WIDTH (it is the length); subtitle says "spin bearing"; the left rail is captioned from the cargo-door side but drawn from the film side |
+| E45 | Film Plane E9 and the magnet layout | The first top magnet is 19mm in on one and 42mm in on the other |
+| E46 | Film Plane F9, F11 | F11 calls a 6mm fillet all round that would foul the rail and beam (F10 says none on top); F9's bottom fillet has no ledge to sit on |
 
 ## What is done
 

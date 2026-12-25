@@ -145,6 +145,12 @@ def section(body, az, off=0):
     return _section(s, Plane((0, off, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)), lambda v: (v.X, v.Z)) if lo[1] < off < hi[1] else []
 
 
+def slice(body, n, at, h, v):
+    """Cut faces on the plane where axis n (0 X, 1 Yd, 2 Z) equals `at`, each a list of loops in the (h, v) axes."""
+    o, z, x = ([1.0 if k == q else 0.0 for k in range(3)] for q in (n, n, h))
+    return _section(body, Plane([c * at for c in o], x_dir=x, z_dir=z), lambda p: (tuple(p)[h], tuple(p)[v]))
+
+
 def section_level(body, z):
     """Cut faces on the horizontal plane at height z, each a list of loops [(x, y)]."""
     lo, hi = bounds(body)

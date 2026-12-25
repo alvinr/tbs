@@ -1,0 +1,595 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""sheet.py — the drawing layer under every system's sheets: true-scale views cut and projected from the solids.
+
+A sheet is ANSI C and is laid out in paper mm; its notes always run across the bottom, above the title block. A view has its
+own axes in real mm at a stated scale, so a view at 2:1 is 2:1 on the printed sheet. Labels are placed in paper mm.
+
+A view looks along one container axis (LOOK). `cut(at)` is the section on the plane at `at`, `see()` is the elevation with
+hidden lines removed, and they stack: cut(at, beyond=True) draws what stands behind the plane first. Fasteners in a section
+come from the joints: symbol() draws the thread, countersink, nut and washers from the joint's catalog entry, because none of
+that is in the solids.
+"""
+import collections
+import math
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt                                             # noqa: E402
+import numpy as np                                                          # noqa: E402
+from matplotlib.collections import LineCollection                           # noqa: E402
+from matplotlib.colors import to_rgb                                        # noqa: E402
+from matplotlib.patches import Circle, PathPatch, Polygon, Rectangle        # noqa: E402
+from matplotlib.path import Path                                            # noqa: E402
+from matplotlib.transforms import Bbox                                      # noqa: E402
+from matplotlib.text import Annotation, Text                                # noqa: E402
+
+import part as P                                                            # noqa: E402
+import kernel as K                                                          # noqa: E402
+import tbs_drawing as td                                                    # noqa: E402
+from tbs_constants import C_CL, C_DIM, C_OUT                                # noqa: E402
+from tbs_title_block import title_block                                     # noqa: E402
+
+FONT = {"fontfamily": "monospace"}
+TITLE, WELD, GLUE = "#0F2D5E", "#CC4422", "#8A5A2B"
+SCREW, RIVNUT = "#8A8F98", "#A8763A"
+HATCH = {"steel": "////", "stainless": "////", "6061": "\\\\\\\\", "6063": "\\\\\\\\", "plywood": "----"}
+W, H = 558.8, 431.8                                      # ANSI C, landscape (mm)
+MM = 1 / 25.4
+PX = 7                                                   # hidden-line pixels per paper mm
+
+# where the viewer looks → (axis across the page, its direction to the right, axis up the page, its direction up, axis looked along, sign)
+LOOK = {"top": (0, 1, 1, 1, 2, -1),                      # from above: X right, Yd up
+        "plan": (0, 1, 1, -1, 2, -1),                    # X right, Yd DOWN the page, as today's plans draw it: a mirror image of the view from above
+        "near": (0, -1, 2, 1, 1, -1),                    # at the pinhole wall from inside: X runs right to left
+        "far": (0, 1, 2, 1, 1, 1),                       # at the far wall from inside
+        "left": (1, 1, 2, 1, 0, -1),                     # toward the cargo doors
+        "right": (1, -1, 2, 1, 0, 1),                    # toward the IBC end
+        "bottom": (0, 1, 1, -1, 2, 1)}                   # from below
+
+
+def path_of(loops):
+    v, c = [], []
+    for q in loops:
+        v += q + [q[0]]
+        c += [Path.MOVETO] + [Path.LINETO] * (len(q) - 1) + [Path.CLOSEPOLY]
+    return Path(v, c)
+
+
+class Sheet:
+    SHEETS, TITLE, DOC = 1, "", ""                      # a system's own Sheet class sets these three
+
+    def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
+        self.n, self.parts, self.js, (self.w, self.h) = n, parts, js, size
+        self.by = {p.key: p for p in parts}
+        self.d, self.said = (0, 0), []
+        self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
+        self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
+        self.ax.set_xlim(0, self.w)
+        self.ax.set_ylim(0, self.h)
+        self.ax.axis("off")
+        self.ax.patch.set_alpha(0)
+        b = self.block = self.fig.add_axes([8 / self.w, 5 / self.h, 1 - 16 / self.w, 20 / self.h])
+        b.axis("off")
+        title_block(b, f"SHEET {n} OF {self.SHEETS}", drawing_title=self.TITLE, subtitle=subtitle, scale_note=scale_note,
+                    doc_id=self.DOC, height=0.98, scale=0.85)
+
+    def move(self, dx=0, dy=0):
+        """Shift everything placed from here on by (dx, dy) paper mm: a view goes with its labels and dimensions."""
+        self.d = (dx, dy)
+
+    def joint(self, name):
+        return next(j for j in self.js if j.name == name)
+
+    def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True, look="far"):
+        """Window with its lower-left corner at paper (x, y), showing part coordinates from (x0, z0) at that corner."""
+        return View(self, x, y, w, h, scale, x0, z0, title, hatch, look)
+
+    def text(self, x, y, s, fs=7, color=C_OUT, ha="left", va="top", bold=False, **k):
+        return self.ax.text(x + self.d[0], y + self.d[1], s, fontsize=fs, color=color, ha=ha, va=va, fontweight="bold" if bold else "normal", zorder=20, **FONT, **k)
+
+    def title(self, x, y, s, fs=9, ha="center"):
+        self.text(x, y, s, fs=fs, color=TITLE, ha=ha, va="bottom", bold=True)
+
+    def notes(self, *blocks, fs=6.4):
+        """The sheet's notes, one block or several side by side. finish() places them: a sheet cannot."""
+        self.said, self.said_fs = blocks, fs
+
+    def _note(self, k, top):
+        n, gap = len(self.said), 6
+        w = (self.w - 16 - gap * (n - 1)) / n
+        td.draw_notes(self.ax, self.said[k], 8 + k * (w + gap) + 3, top - 4, self.said_fs * 0.46, fs=self.said_fs, font=FONT, width=w - 3, title_color=TITLE)
+        return next(q for q in reversed(self.ax.get_children()) if type(q).__name__ == "_NotesBlock")
+
+    def _ink(self):
+        """Highest and lowest drawn paper mm."""
+        self.fig.canvas.draw()
+        rows = (np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3].min(axis=2) < 250).any(axis=1).nonzero()[0]
+        return tuple((1 - q / self.fig.bbox.height) * self.h for q in (rows[0], rows[-1] + 1))
+
+    def finish(self):
+        """Notes under the lowest view, title block under the notes, page closed up to its content; the scales stay true."""
+        self.block.set_visible(False)
+        top, low = self._ink()
+        if self.said:
+            shown = [q for q in self.fig.axes if q is not self.block]
+            old = [q for q in self.ax.get_children() if q.get_visible()]
+            for q in shown[1:] + old:
+                q.set_visible(False)
+            trial = [self._note(k, self.h - 4) for k in range(len(self.said))]
+            tall = (self.h - 4 - self._ink()[1]) * 1.06 + 1          # the saved file sets the text slightly taller than the screen
+            for q in trial:
+                q.remove()
+            for q in shown[1:] + old:
+                q.set_visible(True)
+            low -= 5
+            for k in range(len(self.said)):
+                self._note(k, low)
+            low -= tall
+        self.block.set_visible(True)
+        self.foot = low - 27
+        self.block.set_position([8 / self.w, (self.foot + 3) / self.h, 1 - 16 / self.w, 20 / self.h])
+        self.top = min(self.h, top + 8)
+
+    def scale_bar(self, x, y, mm, scale, label):
+        n, x, y = mm * scale, x + self.d[0], y + self.d[1]
+        self.ax.plot([x, x + n], [y, y], color=C_OUT, lw=1.4)
+        for q in (0, 0.5, 1):
+            self.ax.plot([x + n * q] * 2, [y - 1.4, y + 1.4], color=C_OUT, lw=1)
+        self.text(x + n / 2 - self.d[0], y - 2.4 - self.d[1], label, fs=6.2, ha="center")
+
+    def table(self, x, y, cols, heads, rows, pitch=5.4, fs=6.6, w=None):
+        """rows of strings; a one-string row is a group heading."""
+        for c, q in zip(cols, heads):
+            self.text(x + c, y, q, fs=fs + 0.4, va="center", bold=True)
+        w = w or self.w - 2 * x
+        self.ax.plot([x, x + w], [y - pitch / 2] * 2, color=C_OUT, lw=0.8)
+        for r in rows:
+            y -= pitch
+            if len(r) == 1:
+                self.text(x, y, r[0], fs=fs + 0.4, color=TITLE, va="center", bold=True)
+                continue
+            for c, q in zip(cols, r):
+                self.text(x + c, y, q, fs=fs, va="center")
+            self.ax.plot([x, x + w], [y - pitch / 2] * 2, color="#DDDDDD", lw=0.4)
+        return y
+
+    def faults(self):
+        """Labels that overlap each other, sit on the drawing without a white backing, or leave the page."""
+        self.fig.canvas.draw()
+        R, ink = self.fig.canvas.get_renderer(), []
+        page = self.fig.bbox
+        texts = [q for q in self.fig.findobj(Text) if q.get_visible() and q.get_text().strip() and q.axes is not None and q.get_window_extent(R).width > 0]
+        box = [Text.get_window_extent(q, R) for q in texts]
+        name = lambda q: q.get_text().split("\n")[0][:40]
+        for i, a in enumerate(box):
+            if a.x0 < page.x0 or a.x1 > page.x1 or a.y0 < self.foot * MM * self.fig.dpi or a.y1 > page.y1:
+                ink.append(f"off the page: {name(texts[i])}")
+            for k in range(i + 1, len(box)):
+                b = box[k]
+                if min(a.x1, b.x1) - max(a.x0, b.x0) > 1.5 and min(a.y1, b.y1) - max(a.y0, b.y0) > 1.5:
+                    ink.append(f"overlap: {name(texts[i])} | {name(texts[k])}")
+        for q in texts:
+            if isinstance(q, Annotation) and q.arrow_patch is not None:
+                p = q.arrow_patch.get_path().interpolated(40).vertices
+                p = q.arrow_patch.get_transform().transform(p) if q.arrow_patch.get_transform() is not None else p
+                for m, b in zip(texts, box):
+                    if m is not q and ((p[:, 0] > b.x0 + 2) & (p[:, 0] < b.x1 - 2) & (p[:, 1] > b.y0 + 2) & (p[:, 1] < b.y1 - 2)).any():
+                        ink.append(f"leader of '{name(q)}' crosses: {name(m)}")
+        blocks = [q for q in self.ax.get_children() if type(q).__name__ == "_NotesBlock"]
+        for q in texts + blocks:
+            q.set_visible(False)
+        self.fig.canvas.draw()
+        g = np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3].min(axis=2)
+        n = g.shape[0]
+        for q in blocks:
+            q.set_visible(True)
+        for q, b in zip(texts, box):
+            q.set_visible(True)
+            c = g[max(0, int(n - b.y1) + 1):int(n - b.y0) - 1, max(0, int(b.x0) + 1):int(b.x1) - 1]
+            if c.size and q.get_bbox_patch() is None and (c < 110).mean() > 0.012:
+                ink.append(f"on the drawing ({(c < 110).mean():.0%}): {name(q)}")
+        return ink
+
+    def save(self, path, check=True):
+        self.finish()
+        bad = self.faults() if check else []
+        if self.top - self.foot > self.h + 0.5:
+            bad.append(f"sheet is {self.top - self.foot - self.h:.0f}mm taller than ANSI C")
+        self.fig.savefig(path, dpi=150, facecolor="white", bbox_inches=Bbox([[0, self.foot * MM], [self.w * MM, self.top * MM]]))
+        plt.close(self.fig)
+        return bad
+
+
+class View:
+    def __init__(self, s, x, y, w, h, scale, x0, z0, title, hatch, look="far"):
+        self.s, self.x, self.y, self.w, self.h, self.k, self.x0, self.z0, self.hatch = s, x, y, w, h, scale, x0, z0, hatch
+        self.look = LOOK[look]
+        self.sx, self.sz = self.look[1], self.look[3]                    # +1, or -1 where the axis runs right to left or downward
+        self.ax = s.fig.add_axes([(x + s.d[0]) / s.w, (y + s.d[1]) / s.h, w / s.w, h / s.h], zorder=2)
+        self.x1, self.z1 = x0 + self.sx * w / scale, z0 + self.sz * h / scale
+        self.ax.set_xlim(x0, self.x1)
+        self.ax.set_ylim(z0, self.z1)
+        self.ax.set_aspect("equal")
+        self.ax.axis("off")
+        self.ax.patch.set_alpha(0)
+        self.turned = set()
+        if title:
+            s.title(x + w / 2, y + h + 3, title)
+
+    # paper mm → this view's part coordinates
+    def X(self, px):
+        return self.x0 + self.sx * (px - self.x) / self.k
+
+    def Z(self, py):
+        return self.z0 + self.sz * (py - self.y) / self.k
+
+    def add(self, patch):
+        self.ax.add_patch(patch)
+        patch.set_clip_path(self.ax.patch)
+        return patch
+
+    def poly(self, pts, fc="white", ec=C_OUT, lw=0.8, zorder=4, **k):
+        return self.add(Polygon(pts, closed=True, fc=fc, ec=ec, lw=lw, zorder=zorder, **k))
+
+    def rect(self, x, z, w, h, **k):
+        return self.poly([(x, z), (x + w, z), (x + w, z + h), (x, z + h)], **k)
+
+    def circle(self, x, z, r, **k):
+        return self.add(Circle((x, z), r, **{"fill": False, "ec": C_OUT, "lw": 0.8, "zorder": 6} | k))
+
+    def line(self, xs, zs, clip=True, **k):
+        q, = self.ax.plot(xs, zs, **{"color": C_OUT, "lw": 0.7, "zorder": 7} | k)
+        q.set_clip_on(clip)
+        return q
+
+    def cl(self, *a):
+        """Center line between two points."""
+        self.line(a[::2], a[1::2], clip=False, color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=9)
+
+    def face(self, p, loops, hatch=None, color=None, zorder=4, lw=1.0, breaks=True):
+        weld = p.make == "weld"
+        h = HATCH.get(p.mat) if (self.hatch if hatch is None else hatch) and not weld and not p.plain else None
+        self.add(PathPatch(path_of(loops), fc=color or p.color, ec=WELD if weld else C_OUT, lw=lw, hatch=h, zorder=zorder))
+        if breaks:
+            self.breaks(loops, zorder)
+
+    def breaks(self, loops, zorder):
+        """Break line wherever cut material runs out of the window."""
+        for axis, edge in ((0, self.x0), (0, self.x1), (1, self.z0), (1, self.z1)):
+            hit = sorted(a[1 - axis] + (b[1 - axis] - a[1 - axis]) * (edge - a[axis]) / (b[axis] - a[axis])
+                         for q in loops for a, b in zip(q, q[1:] + q[:1]) if (a[axis] - edge) * (b[axis] - edge) < 0)
+            lo, hi = sorted((self.z0, self.z1) if axis == 0 else (self.x0, self.x1))
+            for a, b in ((max(a, lo), min(b, hi)) for a, b in zip(hit[::2], hit[1::2]) if min(b, hi) - max(a, lo) > 0.2):
+                e, m, n = 1.2 / self.k, (a + b) / 2, min(1.4 / self.k, (b - a) * 0.3)
+                run = [(edge, a - e), (edge, m - n), (edge + e, m - n / 2), (edge - e, m + n / 2), (edge, m + n), (edge, b + e)]
+                self.line([q[axis] for q in run], [q[1 - axis] for q in run], clip=False, lw=0.8, zorder=zorder + 0.5)
+
+    # ── drawing from the solids ──
+    def _picked(self, only, skip):
+        for p in self.s.parts:
+            if not (only and not any(p.key.startswith(q) for q in only) or any(p.key.startswith(q) for q in skip)):
+                yield p
+
+    def _axis(self, u):
+        return tuple(1.0 if k == u else 0.0 for k in range(3))
+
+    def cut(self, at, only=None, skip=(), fasteners=True, beyond=None, pull=0.6, **k):
+        """Section on the plane at `at` along the axis looked along. `beyond`: how much of what stands behind the plane to draw
+        first (True = all). `pull`: fasteners this far off the plane are turned into it (their pattern goes to self.turned)."""
+        h, _, v, _, n, sg = self.look
+        if beyond:
+            self.see(only, skip, past=at, depth=None if beyond is True else beyond, fasteners=fasteners, faint=True)
+        got = set()
+        for p in self._picked(only, skip):
+            lo, hi = K.bounds(p.solid)
+            if lo[n] < at < hi[n]:
+                for loops in K.slice(p.solid, n, at, h, v):
+                    got.add(p.key)
+                    self.face(p, loops, **k)
+        if fasteners:
+            self.pins(at, got, pull)
+        return got
+
+    def pins(self, at, got, pull):
+        """Fasteners lying in the section plane; of several in line behind each other, the nearest."""
+        h, _, v, _, n, _ = self.look
+        best = {}
+        for j in self.s.js:
+            off = abs(j.at[n] - at)
+            if off <= pull and abs(j.d[n]) < 0.05 and (set(j.through) | {j.into}) & got:
+                row = (j.name, round(j.at[h]), round(j.at[v]), round(j.d[h]), round(j.d[v]))
+                if off < best.get(row, (1e9,))[0]:
+                    best[row] = (off, j)
+        lo, hi = sorted((self.x0, self.x1)), sorted((self.z0, self.z1))
+        for off, j in best.values():
+            if lo[0] - 60 < j.at[h] < lo[1] + 60 and hi[0] - 60 < j.at[v] < hi[1] + 60:
+                symbol(self, j, (j.at[h], j.at[v]), (j.d[h], j.d[v]))
+                if off > 0.6:
+                    self.turned.add(j.name)
+
+    def see(self, only=None, skip=(), past=None, depth=None, fasteners=True, faint=False, mono=False, solids=(), lw=0.7, zorder=2):
+        """Elevation with hidden lines removed: the parts' own colors (or white, mono) and the edges a viewer would see.
+        `past`: only what lies beyond this coordinate, `depth` mm of it. `solids`: extra (solid, color) pairs."""
+        h, sh, v, sv, n, sg = self.look
+        items = [(p.solid, p.color) for p in self._picked(only, skip) if p.alpha > 0.3]
+        if fasteners:
+            keys = {p.key for p in self._picked(only, skip)}
+            items += [(j.solid, "#D0D3D8") for j in self.s.js if set(j.through) & keys]
+        x0, x1 = sorted((self.x0, self.x1))
+        z0, z1 = sorted((self.z0, self.z1))
+        keep = []
+        for body, color in [*items, *solids]:
+            lo, hi = K.bounds(body)
+            near, far = (lo[n], hi[n]) if sg > 0 else (-hi[n], -lo[n])           # distance along the look, small = close to the viewer
+            a = None if past is None else past * sg
+            if hi[h] < x0 or lo[h] > x1 or hi[v] < z0 or lo[v] > z1 or a is not None and (far <= a + 0.01 or depth and near > a + depth):
+                continue
+            keep.append((body, color))
+        if not keep:
+            return
+        img, segs = _hidden_line(keep, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)
+        if mono:
+            img[..., :3] = 1
+        elif faint:
+            img[..., :3] = 1 - (1 - img[..., :3]) * 0.45
+        q = self.ax.imshow(img, extent=(x0, x1, z0, z1), origin="lower", interpolation="nearest", zorder=zorder, aspect="equal")
+        q.set_clip_path(self.ax.patch)
+        self.ax.set_xlim(self.x0, self.x1)
+        self.ax.set_ylim(self.z0, self.z1)
+        c = LineCollection(segs, colors="#8A8F96" if faint else C_OUT, linewidths=lw * (0.7 if faint else 1), zorder=zorder + 0.3, capstyle="round")
+        self.ax.add_collection(c, autolim=False)
+        c.set_clip_path(self.ax.patch)
+
+    def hidden(self, *keys, color="#555555", lw=0.6, zorder=8, ls=(0, (4, 2.5))):
+        """Every edge of these parts, dashed: what stands behind something else."""
+        h, _, v, _, n, sg = self.look
+        for key in keys:
+            for p in self.s.parts:
+                if p.key.startswith(key):
+                    segs = [((a[h], a[v]), (b[h], b[v])) for a, b in _edges(p.solid, n)]
+                    c = LineCollection(segs, colors=color, linewidths=lw, linestyles=[ls], zorder=zorder)
+                    self.ax.add_collection(c, autolim=False)
+                    c.set_clip_path(self.ax.patch)
+
+    def at(self, key, a=0.5, b=0.5):
+        """A point of a part in view coordinates: fractions of its extent across and up (for leader tips that follow the part)."""
+        p = self.s.by.get(key) or next(q for q in self.s.parts if q.key.startswith(key))
+        lo, hi = K.bounds(p.solid)
+        h, v = self.look[0], self.look[2]
+        return lo[h] + a * (hi[h] - lo[h]), lo[v] + b * (hi[v] - lo[v])
+
+    def ext(self, key):
+        """(across min, across max, up min, up max) of a part in this view, for dimensions."""
+        return (*(self.at(key, q, 0)[0] for q in (0, 1)), *(self.at(key, 0, q)[1] for q in (0, 1)))
+
+    # labels: the point is in part mm, the text position in paper mm
+    def lead(self, x, z, px, py, s, ha="left", color=C_OUT, fs=6.6, **k):
+        td.leader(self.ax, x, z, self.X(px), self.Z(py), s, **{"fs": fs, "color": color, "ha": ha, "arrow_style": "->", "font": FONT, "zorder": 30} | k)
+        self.ax.texts[-1].set_annotation_clip(False)
+
+    def dh(self, x0, x1, py, s, fs=6.4, **k):
+        """Horizontal dimension on the paper line py, with witness lines when they are asked for (from=z)."""
+        self._witness([x0, x1], k.pop("ref", None), self.Z(py), False)
+        td.draw_dim_h(self.ax, x0, x1, self.Z(py), s, **{"fs": fs, "font": FONT, "zorder": 30} | k)
+        self._unclip()
+
+    def dv(self, px, z0, z1, s, fs=6.4, **k):
+        self._witness([z0, z1], k.pop("ref", None), self.X(px), True)
+        td.draw_dim_v(self.ax, self.X(px), z0, z1, s, **{"fs": fs, "font": FONT, "zorder": 30} | k)
+        self._unclip()
+
+    def _witness(self, ends, ref, at, vert):
+        if ref is None:
+            return
+        for e, r in zip(ends, ref if isinstance(ref, tuple) else (ref, ref)):
+            xs, zs = ([r, at], [e, e]) if vert else ([e, e], [r, at])
+            self.line(xs, zs, clip=False, color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=8)
+
+    def _unclip(self):
+        for q in self.ax.lines[-3:] + self.ax.artists[-1:]:
+            q.set_clip_on(False)
+
+    def text(self, x, z, s, fs=6.6, color=C_OUT, bg=False, bold=False, **k):
+        self.ax.text(x, z, s, fontsize=fs, color=color, fontweight="bold" if bold else "normal", zorder=31,
+                     **({"bbox": td.LBL_BG} if bg else {}), **{"ha": "center", "va": "center"} | FONT | k)
+
+    def cross(self, x, z, r):
+        self.line([x - r, x + r], [z, z], color=C_CL, lw=0.5, zorder=9)
+        self.line([x, x], [z - r, z + r], color=C_CL, lw=0.5, zorder=9)
+
+    def thread_end(self, x, z, d):
+        """Tapped hole seen end-on: tap-drill circle (cut in the solid) and three quarters of the major diameter."""
+        a = [math.radians(q) for q in range(20, 291, 5)]
+        self.line([x + d / 2 * math.cos(q) for q in a], [z + d / 2 * math.sin(q) for q in a], lw=0.6, zorder=8)
+
+
+# ── hidden-line removal ──
+_MESH = {}
+
+
+def _tri(body):
+    """Mesh of a solid and its feature edges: (points, triangles, unit normals, edge ends, the two triangles at each edge)."""
+    if id(body) not in _MESH:
+        v, tri = K.mesh(body, 0.15, 0.17)
+        v, tri = np.array(v, float), np.array(tri, int).reshape(-1, 3)
+        _, first, inv = np.unique(np.round(v, 3), axis=0, return_index=True, return_inverse=True)
+        v, tri = v[first], inv.reshape(-1)[tri]
+        nm = np.cross(v[tri[:, 1]] - v[tri[:, 0]], v[tri[:, 2]] - v[tri[:, 0]])
+        size = np.linalg.norm(nm, axis=1)
+        ok = size > 1e-9
+        tri, nm = tri[ok], nm[ok] / size[ok, None]
+        e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+        own = np.tile(np.arange(len(tri)), 3)
+        order = np.lexsort((e[:, 1], e[:, 0]))
+        e, own = e[order], own[order]
+        same = np.r_[(e[1:] == e[:-1]).all(axis=1), False]
+        lead = np.r_[True, ~same[:-1]]
+        i = np.nonzero(lead)[0]
+        _MESH[id(body)] = (v, tri, nm, e[i], np.stack([own[i], np.where(same[i], own[np.minimum(i + 1, len(own) - 1)], -1)], 1), body)
+    return _MESH[id(body)][:5]
+
+
+def _edges(body, n, turn=0.94):
+    """Edges worth drawing when looking along axis n: corners, and where a curved face turns away from the viewer."""
+    v, _, nm, e, two = _tri(body)
+    a, b = nm[two[:, 0]], nm[np.maximum(two[:, 1], 0)]
+    sa, sb = a[:, n], b[:, n]
+    show = (two[:, 1] < 0) | ((a * b).sum(1) < turn) | ((sa * sb <= 0) & (np.abs(sa - sb) > 1e-4))
+    return v[e[show]]
+
+
+def _hidden_line(items, look, win, k, past, depth):
+    """→ (RGBA image of the nearest faces, [visible edge runs]) over the window, k pixels per part mm."""
+    h, v, n, sg = look
+    x0, x1, z0, z1 = win
+    nx, nz = max(2, round((x1 - x0) * k)), max(2, round((z1 - z0) * k))
+    dist = np.full((nz, nx), np.inf)
+    img = np.zeros((nz, nx, 4))
+    stop = None if past is None or not depth else past + depth
+    for body, color in items:
+        p, tri, nm, *_ = _tri(body)
+        q = np.stack([(p[:, h] - x0) * k - 0.5, (p[:, v] - z0) * k - 0.5, p[:, n] * sg], 1)
+        rgb = np.array(to_rgb(color))
+        T = q[tri]
+        lo, hi = T[..., :2].min(1), T[..., :2].max(1)
+        area = (T[:, 1, 0] - T[:, 0, 0]) * (T[:, 2, 1] - T[:, 0, 1]) - (T[:, 2, 0] - T[:, 0, 0]) * (T[:, 1, 1] - T[:, 0, 1])
+        for t in np.nonzero((np.abs(area) > 1e-9) & (hi[:, 0] >= 0) & (lo[:, 0] <= nx - 1) & (hi[:, 1] >= 0) & (lo[:, 1] <= nz - 1))[0]:
+            a0, a1 = max(0, math.ceil(lo[t, 0] - 1e-6)), min(nx - 1, math.floor(hi[t, 0] + 1e-6))
+            b0, b1 = max(0, math.ceil(lo[t, 1] - 1e-6)), min(nz - 1, math.floor(hi[t, 1] + 1e-6))
+            if a1 < a0 or b1 < b0:
+                continue
+            A, B, C = T[t]
+            X, Z = np.arange(a0, a1 + 1)[None, :], np.arange(b0, b1 + 1)[:, None]
+            w1 = ((X - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (Z - A[1])) / area[t]
+            w2 = ((B[0] - A[0]) * (Z - A[1]) - (X - A[0]) * (B[1] - A[1])) / area[t]
+            D = A[2] + w1 * (B[2] - A[2]) + w2 * (C[2] - A[2])
+            sub = dist[b0:b1 + 1, a0:a1 + 1]
+            hit = (w1 >= -1e-9) & (w2 >= -1e-9) & (w1 + w2 <= 1 + 1e-9) & (D < sub)
+            if past is not None:
+                hit &= D >= past - 1e-6
+            if stop is not None:
+                hit &= D <= stop
+            if hit.any():
+                sub[hit] = D[hit]
+                img[b0:b1 + 1, a0:a1 + 1][hit] = [*(rgb * (0.8 + 0.2 * abs(nm[t, n]))), 1]
+    # a pixel's own depth, or its neighbors': an edge lies on the border between two faces
+    pad = np.pad(dist, 1, constant_values=np.inf)
+    far = np.max([pad[1 + i:nz + 1 + i, 1 + j:nx + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
+    segs = []
+    for body, _ in items:
+        for a, b in _edges(body, n):
+            A, B = np.array([a[h], a[v], a[n] * sg]), np.array([b[h], b[v], b[n] * sg])
+            m = max(2, int(np.hypot(*(B - A)[:2]) * k / 1.5) + 1)
+            if m == 2 and np.hypot(*(B - A)[:2]) * k < 0.3:
+                continue
+            s = np.linspace(0, 1, m)
+            Q = A + (B - A) * s[:, None]
+            i, j = np.floor((Q[:, 1] - z0) * k).astype(int), np.floor((Q[:, 0] - x0) * k).astype(int)
+            ok = (i >= -1) & (i <= nz) & (j >= -1) & (j <= nx)
+            i, j = i.clip(0, nz - 1), j.clip(0, nx - 1)
+            ok &= Q[:, 2] <= far[i, j] + 0.25
+            if past is not None:
+                ok &= Q[:, 2] >= past - 0.01
+            if stop is not None:
+                ok &= Q[:, 2] <= stop
+            on = np.nonzero(np.diff(np.r_[False, ok, False].astype(int)))[0]
+            segs += [(Q[u][:2], Q[w - 1][:2]) for u, w in zip(on[::2], on[1::2]) if w - 1 > u]
+    return img, segs
+
+
+def _wall(blank, j):
+    """Thickness of the wall the fastener goes into."""
+    if j.wall:
+        return j.wall
+    return next(b - max(a, 0) for a, b in K.along(blank, P.move(j.at, j.d, j.grip + 0.01), j.d, 200) if b > 0.05)
+
+
+def symbol(v, j, at, d, z=8):
+    """The fastener in section, thread and all, from its catalog sizes; `at` and `d` are its head and direction in the view."""
+    c, r = j.cat, j.cat["d"] / 2
+    n = math.hypot(*d)
+    dr, dz = d[0] / n, d[1] / n
+
+    base = [at]
+
+    def T(u, w):
+        return base[0][0] + u * dr - w * dz, base[0][1] + u * dz + w * dr
+
+    def poly(pts, fc, lw=0.8, zo=z):
+        v.poly([T(*p) for p in pts], fc=fc, lw=lw, zorder=zo)
+
+    def line(u0, v0, u1, v1, lw=0.5, ls="-", color=C_OUT, zo=z + 2):
+        (x0, y0), (x1, y1) = T(u0, v0), T(u1, v1)
+        v.line([x0, x1], [y0, y1], color=color, lw=lw, ls=ls, zorder=zo)
+
+    def block(u0, u1, w, fc, **k):
+        poly([(u0, -w), (u1, -w), (u1, w), (u0, w)], fc, **k)
+
+    if c["kind"] == "rivet":
+        hd, hh = c["head_d"] / 2, c["head_h"]
+        n, w = P.tail(j)
+        body = j.grip
+        if j.washer:
+            block(j.grip - j.washer, j.grip, 0.312 * 25.4 / 2, P.ST)
+        block(0, body, r, P.SS)
+        poly([(0, -hd)] + [(-hh * math.sin(math.pi * k / 12), -hd * math.cos(math.pi * k / 12)) for k in range(13)] + [(0, hd)], P.SS, zo=z + 1)
+        poly([(body, -r)] + [(body + n * math.sin(math.pi * k / 12), -w / 2 * math.cos(math.pi * k / 12)) for k in range(13)] + [(body, r)], P.SS, zo=z + 1)
+        if v.k > 0.8:
+            for q in (-1, 1):                            # the broken mandrel left in the hollow body
+                line(0, q * c["mandrel"] / 2, body + n * 0.6, q * c["mandrel"] / 2, lw=0.4)
+        return
+    tip, minor = c["L"], r - 0.6134 * P.PITCH.get(c["d"], c["d"] * 0.16)
+    if j.into and not j.nut:                             # tapped hole: thread major diameter past the screw's tip
+        deep = j.tap or _wall(v.s.by[j.into].blank, j)
+        for q in (-1, 1):
+            line(j.grip, q * r, j.grip + deep, q * r, lw=0.5, zo=z - 1)
+    if j.nut:
+        n, u = P.CATALOG[j.nut], j.grip
+        wall = u + n["flange_t"] + _wall(v.s.by[j.into].blank, j)
+        end, b = u + n["flange_t"] + n["set_L"], n["body_d"] / 2
+        poly([(u, -n["flange_d"] / 2), (u + n["flange_t"], -n["flange_d"] / 2), (u + n["flange_t"], -b), (wall, -b), (wall, -b * 1.35), (wall + 2.4, -b * 1.35), (wall + 2.4, -b),
+              (end, -b), (end, b), (wall + 2.4, b), (wall + 2.4, b * 1.35), (wall, b * 1.35), (wall, b), (u + n["flange_t"], b), (u + n["flange_t"], n["flange_d"] / 2), (u, n["flange_d"] / 2)], RIVNUT)
+    lift = 0
+    for q in reversed(j.under):
+        block(lift - P.thick(q), lift, P.CATALOG[q]["od"] / 2, P.ST)
+        lift -= P.thick(q)
+    u = j.grip
+    for q in j.back:
+        w = P.CATALOG[q]
+        block(u, u + P.thick(q), w.get("od", w.get("af", 0)) / 2, P.ST, zo=z + 2)
+        if w["kind"] == "nyloc" and v.k > 0.4:
+            block(u + P.thick(q) * 0.78, u + P.thick(q) * 0.95, w["af"] * 0.36, "#4060A0", zo=z + 2.2, lw=0.4)
+        if w["kind"] == "split" and v.k > 0.4:
+            for m in (-1, 1):
+                line(u, m * w["od"] * 0.42, u + P.thick(q), m * w["od"] * 0.34, zo=z + 2.3)
+        u += P.thick(q)
+    if lift:
+        base[0] = T(lift, 0)
+    if c["kind"] == "flat":
+        h, cone = c["head_d"] / 2, c["head_d"] / 2 - r
+        poly([(0, -h), (cone, -r), (tip, -r), (tip, r), (cone, r), (0, h)], SCREW, zo=z + 1)
+        socket, start = 0.55 * c["head_h"], cone
+    elif c["kind"] == "hex":
+        block(0, tip, r, SCREW, zo=z + 1)
+        block(-c["head_h"], 0, c["head_af"] / 2, P.ST, zo=z + 1)
+        socket, start = 0, 0
+    elif c["kind"] in ("flange_hex", "pan"):
+        block(0, tip * 0.88, r, SCREW, zo=z + 1)
+        poly([(tip * 0.88, -r), (tip, 0), (tip * 0.88, r)] if c["kind"] == "flange_hex" else [(tip * 0.88, -r), (tip, -r), (tip, r), (tip * 0.88, r)], SCREW, zo=z + 1)
+        block(-c["head_h"], 0, c.get("head_af", c.get("head_d")) / 2, P.ST, zo=z + 1)
+        if "flange_d" in c:
+            block(-c["head_h"] / 4, 0, c["flange_d"] / 2, P.ST, zo=z + 1.1)
+        socket, start = 0, 0
+    else:
+        block(0, tip, r, SCREW, zo=z + 1)
+        socket, start = 0.45 * tip, 0
+    if v.k < 0.4:
+        return
+    for q in (-1, 1):
+        line(start, q * minor, tip, q * minor)           # thread root
+        if socket:
+            line(0, q * c["key"] / 2, socket, q * c["key"] / 2, ls=(0, (3, 2)))
+    if socket:
+        line(socket, -c["key"] / 2, socket, c["key"] / 2, ls=(0, (3, 2)))
+    line(-c.get("head_h", 0) - 3, 0, tip + 4, 0, lw=0.6, ls="-.", color=C_CL)

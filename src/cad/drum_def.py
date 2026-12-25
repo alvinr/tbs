@@ -8,74 +8,10 @@ which way it points and what it passes through; the holes in the parts are cut f
 fastener. Nothing here draws threads: the sheets draw a joint's internals from the same record.
 """
 import math
-import os
-import sys
-from dataclasses import dataclass, field
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
-
-import kernel as K                                                          # noqa: E402
-import tbs_constants as t                                                   # noqa: E402
-
-IN = 25.4
-RHO = {"6061": 2700, "6063": 2700, "steel": 7850, "stainless": 7930, "HDPE": 950}     # kg/m³, as generate_weight_analysis.py
-
-# Fasteners not yet in tbs_constants.FASTENERS, read off the drawings in eng-specs/
-CATALOG = t.FASTENERS | {
-    "91294A337": dict(kind="flat", d=10, L=50, head_d=20, head_h=5.5, key=6),
-    "91294A336": dict(kind="flat", d=10, L=45, head_d=20, head_h=5.5, key=6),
-    "92314A787": dict(kind="hex", d=10, L=25, head_af=17, head_h=6.4),
-    "92605A127": dict(kind="set", d=6, L=8, key=3),
-    "97525A425": dict(kind="rivet", d=0.125 * IN, L=0.400 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.188 * IN, 0.250 * IN)),
-    "97525A430": dict(kind="rivet", d=0.125 * IN, L=0.462 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.251 * IN, 0.312 * IN)),
-    "97525A435": dict(kind="rivet", d=0.125 * IN, L=0.500 * IN, head_d=0.262 * IN, head_h=0.036 * IN, mandrel=0.076 * IN, grip=(0.313 * IN, 0.375 * IN)),
-    "97525A440": dict(kind="rivet", d=0.125 * IN, L=0.650 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.376 * IN, 0.500 * IN)),
-    "95105A183": dict(kind="rivnut", d=6, L=14.7, flange_d=12.7, flange_t=0.8, body_d=9.9, set_L=9.7, drill=10, grip=(0.7, 4.2)),
-}
-PITCH = {6: 1.0, 8: 1.25, 10: 1.5}
-TAP_DRILL = {6: 5.0, 8: 6.8, 10: 8.5}
-CLEAR = {6: 6.35, 8: 9.0, 10: 11.0}
-
-
-@dataclass
-class Part:
-    key: str
-    name: str
-    solid: object
-    mat: str
-    reg: str                      # parts.py key
-    color: str
-    moves: bool                   # turns with the drum
-    make: str = "made"            # made | bought | weld | context
-    alpha: float = 1.0
-    blank: object = None          # the solid before its joints were drilled
-
-
-@dataclass
-class Joint:
-    name: str                     # the pattern it belongs to
-    spec: str
-    reg: str
-    at: tuple                     # where the head bears (flat head: center of the flush face)
-    d: tuple                      # unit vector, head → tip
-    through: list
-    grip: float                   # head bearing face → far face of the last part it passes through
-    into: str = None              # tapped part, or the wall a rivet nut sits in
-    tap: float = 0                # full-thread depth in `into`; 0 = tapped right through
-    nut: str = None
-    washer: float = 0             # backup washer under the formed tail, part of the grip
-    moves: bool = True
-    solid: object = field(default=None, repr=False)
-
-    @property
-    def cat(self):
-        return CATALOG[self.spec]
-
-    @property
-    def az(self):
-        return math.degrees(math.atan2(self.at[1], self.at[0])) % 360
-
+from part import AL, CATALOG, FOAM, IN, RHO, ST, Joint, Part, build as _drilled, move, polar, rect, tail, tube       # noqa: F401  (the checks and sheets read them here)
+import kernel as K
+import tbs_constants as t
 
 H, ZB = t.DRUM_H_LT, t.LT_DRUM_Z_BOT                     # top-cap top, bottom-cap underside
 TT, TB = t.LT_CAP_TOP_T, t.LT_CAP_BOT_T
@@ -89,11 +25,6 @@ RIM_SEG_L = math.radians(RIM_SEG) * CR                   # and its length on the
 RIM_CLR = (CR - t.LT_RIM_LEG) * math.sin(math.radians(_HALF)) - t.LT_HANDLE_STILE_W / 2      # stile side → rim-angle end
 SHELL_RIVETS, RIM_RIVETS = 2 * math.ceil(RIM_SEG_L / t.LT_RIVET_PITCH), 2 * math.ceil(RIM_SEG_L / t.LT_RIM_RIVET_PITCH)   # per cap
 CHAN_EDGE = 40                                           # top edge → first opening-edge rivet, the remainder at the bottom
-AL, ST, SS, FOAM = "#C8D8E8", "#B0B0B8", "#C9CCD2", "#3A3A3A"
-
-
-def polar(r, az, z):
-    return r * math.cos(math.radians(az)), r * math.sin(math.radians(az)), z
 
 
 def across(r_s, az):
@@ -102,23 +33,10 @@ def across(r_s, az):
     return [(r * c - q * s, r * s + q * c) for r, q in r_s]
 
 
-def rect(r0, r1, z0, z1):
-    return [(r0, z0), (r1, z0), (r1, z1), (r0, z1)]
-
-
 def rim_degs(n):
     """n rivets per cap, half centered on each rim-angle segment."""
     side = [OPEN / 2 + (i + 0.5) * RIM_SEG / (n // 2) for i in range(n // 2)]
     return [180 + a for a in side] + [180 - a for a in side]
-
-
-def tube(x, y, z, L, w, h, wall, axis):
-    """Hollow rectangular stock with its corner at (x, y, z), running L along `axis`; w and h are its outer sizes."""
-    if axis == "z":
-        return K.cut(K.box(x, y, z, w, h, L), K.box(x + wall, y + wall, z - 1, w - 2 * wall, h - 2 * wall, L + 2))
-    if axis == "y":
-        return K.cut(K.box(x, y, z, w, L, h), K.box(x + wall, y - 1, z + wall, w - 2 * wall, L + 2, h - 2 * wall))
-    return K.cut(K.box(x, y, z, L, w, h), K.box(x - 1, y + wall, z + wall, L + 2, w - 2 * wall, h - 2 * wall))
 
 
 def rotor():
@@ -190,7 +108,7 @@ def rotor():
         brush = [(OR + 2 * v, -b), (OR + 2 * v + 2 * b, -b), (OR + 2 * v + 2 * b, -1.6), (HB, -1.6), (HB, 1.6), (OR + 2 * v + 2 * b, 1.6), (OR + 2 * v + 2 * b, b), (OR + 2 * v, b)]
         add(f"brush-{k}", f"Strip brush {k + 1} (74405T126)", K.prism(across(brush, az), zb0, zb1 - zb0), None, "ll-wiper-brush", "#202020", make="bought")
 
-    add("lock", "Drum-lock plunger (97158A120)", plunger(t.LT_TLOCK_KNOB_TOP, 0), "stainless", "ll-drum-lock-plunger", "#8C929A", make="bought")
+    add("lock", "Drum-lock plunger (97158A120)", plunger(t.LT_TLOCK_KNOB_TOP, 0), "stainless", "ll-drum-lock-plunger", "#8C929A", make="bought", plain=True)
     return P
 
 
@@ -364,68 +282,6 @@ def joints():
 MEANT = [(r"foam seal", "foam compressed or crossed by"), (r"Mullion → housing panel fastener/Strip brush|Strip brush/Mullion → housing panel fastener", "bristles bent by"), (r"Strip brush", "bristles bent by"), (r"^Bottom cap/Drum-lock plunger", "M16 thread in its tapped hole")]
 
 
-def move(p, d, s):
-    return tuple(a + b * s for a, b in zip(p, d))
-
-
-def drill(j):
-    """[(part key, cutting tool)] for one joint."""
-    c, out = j.cat, []
-    dia = t.LT_RIVET_HOLE if c["kind"] == "rivet" else CLEAR.get(c["d"], c["d"])
-    if c["kind"] == "set":
-        dia = TAP_DRILL[c["d"]]
-    for i, key in enumerate(j.through):
-        tool = K.rod(move(j.at, j.d, -2), j.d, dia / 2, j.grip + 2.5)
-        if i == 0 and c["kind"] == "flat":
-            r = (c["head_d"] + 0.5) / 2                                # as LT_SEAT_CSK_D: the head seats flush
-            tool = K.join(tool, K.cone(move(j.at, j.d, -1), j.d, r + 1, dia / 2, r + 1 - dia / 2))
-        out.append((key, tool))
-    if j.nut:
-        n = CATALOG[j.nut]
-        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, n["drill"] / 2, n["flange_t"] + n["grip"][1] + 1)))
-    elif c["kind"] == "set":
-        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, 5 / 2, c["L"] - j.grip + 1)))
-    elif j.into:
-        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 0.5), j.d, TAP_DRILL[c["d"]] / 2, (j.tap + 2 if j.tap else 40) + 0.5)))
-    return out
-
-
-def tail(j):
-    """Set rivet: drawn length and diameter of the formed tail (schematic: the datasheet gives no set size)."""
-    return max(1.5, (j.cat["L"] - j.grip) * 0.6), 1.5 * j.cat["d"]
-
-
-def hardware(j):
-    """The fastener's outer shape for the 3D view."""
-    c, back = j.cat, tuple(-v for v in j.d)
-    r = c["d"] / 2
-    if c["kind"] == "flat":
-        n = c["head_d"] / 2 - r
-        return K.join(K.rod(j.at, j.d, r, c["L"]), K.cone(j.at, j.d, c["head_d"] / 2, r, n))
-    if c["kind"] == "set":
-        return K.rod(j.at, j.d, r, c["L"])
-    if c["kind"] == "rivet":
-        n, w = tail(j)
-        return K.join(K.rod(j.at, j.d, r, j.grip), K.cone(j.at, back, c["head_d"] / 2, c["head_d"] / 4, c["head_h"]), K.rod(move(j.at, j.d, j.grip), j.d, w / 2, n))
-    body = K.join(K.rod(j.at, j.d, r, c["L"]), K.hexagon(j.at, back, c["head_af"], c["head_h"]))
-    if j.nut:
-        n, p = CATALOG[j.nut], move(j.at, j.d, j.grip)
-        body = K.join(body, K.rod(p, j.d, n["flange_d"] / 2, n["flange_t"]), K.rod(p, j.d, n["body_d"] / 2, n["flange_t"] + n["set_L"]))
-    return body
-
-
 def build():
     """→ (parts, joints): every joint's holes cut in the parts it holds."""
-    parts, js = rotor() + housing(), joints()
-    tools = {}
-    for j in js:
-        for key, tool in drill(j):
-            tools.setdefault(key, []).append(tool)
-        j.solid = hardware(j)
-    unknown = set(tools) - {p.key for p in parts}
-    if unknown:
-        raise RuntimeError(f"joints name parts that do not exist: {unknown}")
-    for p in parts:
-        p.blank = p.solid
-        p.solid = K.cut(p.solid, *tools.get(p.key, []))
-    return parts, js
+    return _drilled(rotor() + housing(), joints())

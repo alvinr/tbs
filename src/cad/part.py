@@ -1,0 +1,192 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""part.py — what every system's definition is made of: parts, joints, and the fastener catalog.
+
+A part is a solid plus its material and registry key. A joint is one fastener: the catalog number, where its head bears,
+which way it points and what it passes through; build() cuts the holes in the parts from it, so a hole cannot be without its
+fastener. Nothing here draws threads: the sheets draw a joint's internals from the same record.
+"""
+import math
+import os
+import sys
+from dataclasses import dataclass, field
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
+
+import kernel as K                                                          # noqa: E402
+import tbs_constants as t                                                   # noqa: E402
+
+IN = 25.4
+RHO = {"6061": 2700, "6063": 2700, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230}     # kg/m³
+AL, ST, SS, FOAM, PLY = "#C8D8E8", "#B0B0B8", "#C9CCD2", "#3A3A3A", "#C8A060"
+
+# Fasteners not yet in tbs_constants.FASTENERS, read off the drawings in eng-specs/
+CATALOG = t.FASTENERS | {
+    "91294A337": dict(kind="flat", d=10, L=50, head_d=20, head_h=5.5, key=6),
+    "91294A336": dict(kind="flat", d=10, L=45, head_d=20, head_h=5.5, key=6),
+    "92314A787": dict(kind="hex", d=10, L=25, head_af=17, head_h=6.4),
+    "92605A127": dict(kind="set", d=6, L=8, key=3),
+    "97525A425": dict(kind="rivet", d=0.125 * IN, L=0.400 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.188 * IN, 0.250 * IN)),
+    "97525A430": dict(kind="rivet", d=0.125 * IN, L=0.462 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.251 * IN, 0.312 * IN)),
+    "97525A435": dict(kind="rivet", d=0.125 * IN, L=0.500 * IN, head_d=0.262 * IN, head_h=0.036 * IN, mandrel=0.076 * IN, grip=(0.313 * IN, 0.375 * IN)),
+    "97525A440": dict(kind="rivet", d=0.125 * IN, L=0.650 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.376 * IN, 0.500 * IN)),
+    "95105A183": dict(kind="rivnut", d=6, L=14.7, flange_d=12.7, flange_t=0.8, body_d=9.9, set_L=9.7, drill=10, grip=(0.7, 4.2)),
+}
+PITCH = {4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 16: 2.0}
+TAP_DRILL = {4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
+CLEAR = {4: 4.5, 5: 5.5, 6: 6.35, 8: 9.0, 10: 11.0, 12: 13.0, 16: 17.0}
+SELF_DRILL = ("flange_hex", "wood")                       # kinds that cut their own hole in the last part
+
+
+@dataclass
+class Part:
+    key: str
+    name: str
+    solid: object
+    mat: str
+    reg: str                      # parts.py key
+    color: str
+    moves: bool = False           # turns or slides with the moving half of its assembly
+    make: str = "made"            # made | bought | weld | context
+    alpha: float = 1.0
+    blank: object = None          # the solid before its joints were drilled
+    plain: bool = False           # a pin or spindle: sections show it whole, without hatching
+    tag: str = ""                 # the tag that switches it in the 3D view
+
+
+@dataclass
+class Joint:
+    name: str                     # the pattern it belongs to
+    spec: str
+    reg: str
+    at: tuple                     # face of the first part under the head (flat head: center of the flush face)
+    d: tuple                      # unit vector, head → tip
+    through: list                 # part keys, head side first
+    grip: float                   # that face → far face of the last part it passes through
+    into: str = None              # tapped part, or the wall a rivet nut sits in
+    tap: float = 0                # full-thread depth in `into`; 0 = tapped right through
+    nut: str = None               # rivet nut set in `into`
+    washer: float = 0             # backup washer under a formed rivet tail, part of the grip
+    moves: bool = True
+    solid: object = field(default=None, repr=False)
+    under: tuple = ()             # catalog numbers between the head and the first part
+    back: tuple = ()              # catalog numbers after the last part, in order: washers, then the nut
+    hole: float = 0               # clearance hole, where it is not the standard one
+    wall: float = 0               # thickness of `into` where the fastener goes in, when it is tapped or riveted through
+
+    @property
+    def cat(self):
+        return CATALOG[self.spec]
+
+    @property
+    def az(self):
+        return math.degrees(math.atan2(self.at[1], self.at[0])) % 360
+
+
+def thick(spec):
+    """How much of the stack a washer or nut takes."""
+    c = CATALOG[spec]
+    return sum(c["t"]) / 2 if "t" in c else c["h"]
+
+
+def polar(r, az, z):
+    return r * math.cos(math.radians(az)), r * math.sin(math.radians(az)), z
+
+
+def rect(r0, r1, z0, z1):
+    return [(r0, z0), (r1, z0), (r1, z1), (r0, z1)]
+
+
+def tube(x, y, z, L, w, h, wall, axis):
+    """Hollow rectangular stock with its corner at (x, y, z), running L along `axis`; w and h are its outer sizes."""
+    if axis == "z":
+        return K.cut(K.box(x, y, z, w, h, L), K.box(x + wall, y + wall, z - 1, w - 2 * wall, h - 2 * wall, L + 2))
+    if axis == "y":
+        return K.cut(K.box(x, y, z, w, L, h), K.box(x + wall, y - 1, z + wall, w - 2 * wall, L + 2, h - 2 * wall))
+    return K.cut(K.box(x, y, z, L, w, h), K.box(x - 1, y + wall, z + wall, L + 2, w - 2 * wall, h - 2 * wall))
+
+
+def move(p, d, s):
+    return tuple(a + b * s for a, b in zip(p, d))
+
+
+def drill(j):
+    """[(part key, cutting tool)] for one joint."""
+    c, out = j.cat, []
+    dia = j.hole or (t.LT_RIVET_HOLE if c["kind"] == "rivet" else CLEAR.get(c["d"], c["d"] + 0.5))
+    if c["kind"] == "set":
+        dia = TAP_DRILL[c["d"]]
+    for i, key in enumerate(j.through):
+        tool = K.rod(move(j.at, j.d, -2), j.d, dia / 2, j.grip + 2.5)
+        if i == 0 and c["kind"] == "flat":
+            r = (c["head_d"] + 0.5) / 2                                # as LT_SEAT_CSK_D: the head seats flush
+            tool = K.join(tool, K.cone(move(j.at, j.d, -1), j.d, r + 1, dia / 2, r + 1 - dia / 2))
+        out.append((key, tool))
+    if j.nut:
+        n = CATALOG[j.nut]
+        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, n["drill"] / 2, n["flange_t"] + n["grip"][1] + 1)))
+    elif c["kind"] == "set" and j.into:
+        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, TAP_DRILL[c["d"]] / 2, c["L"] - j.grip + 1)))
+    elif j.into:
+        core = TAP_DRILL.get(c["d"], c["d"] * 0.8)
+        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 0.5), j.d, core / 2, (j.tap + 2 if j.tap else 40) + 0.5)))
+    return out
+
+
+def tail(j):
+    """Set rivet: drawn length and diameter of the formed tail (schematic: the datasheet gives no set size)."""
+    return max(1.5, (j.cat["L"] - j.grip) * 0.6), 1.5 * j.cat["d"]
+
+
+def hardware(j):
+    """The fastener's outer shape for the 3D view."""
+    c, back = j.cat, tuple(-v for v in j.d)
+    r = c["d"] / 2
+    seat = move(j.at, back, sum(thick(q) for q in j.under))
+    rows = []
+    p = seat
+    for q in reversed(j.under):
+        rows.append(K.rod(p, j.d, CATALOG[q]["od"] / 2, thick(q)))
+        p = move(p, j.d, thick(q))
+    p = move(j.at, j.d, j.grip)
+    for q in j.back:
+        w = CATALOG[q]
+        rows.append(K.rod(p, j.d, w["od"] / 2, thick(q)) if "od" in w else K.hexagon(p, j.d, w["af"], w["h"]))
+        p = move(p, j.d, thick(q))
+    if c["kind"] == "flat":
+        n = c["head_d"] / 2 - r
+        return K.join(K.rod(j.at, j.d, r, c["L"]), K.cone(j.at, j.d, c["head_d"] / 2, r, n), *rows)
+    if c["kind"] == "set":
+        return K.rod(j.at, j.d, r, c["L"])
+    if c["kind"] == "rivet":
+        n, w = tail(j)
+        return K.join(K.rod(j.at, j.d, r, j.grip), K.cone(j.at, back, c["head_d"] / 2, c["head_d"] / 4, c["head_h"]), K.rod(move(j.at, j.d, j.grip), j.d, w / 2, n))
+    head = K.hexagon(seat, back, c["head_af"], c["head_h"]) if "head_af" in c else K.rod(seat, back, c["head_d"] / 2, c["head_h"])
+    body = K.join(K.rod(seat, j.d, r, c["L"]), head, *([K.rod(seat, back, c["flange_d"] / 2, c["head_h"] / 4)] if "flange_d" in c else []), *rows)
+    if j.nut:
+        n = CATALOG[j.nut]
+        p = move(j.at, j.d, j.grip)
+        body = K.join(body, K.rod(p, j.d, n["flange_d"] / 2, n["flange_t"]), K.rod(p, j.d, n["body_d"] / 2, n["flange_t"] + n["set_L"]))
+    return body
+
+
+def build(parts, js):
+    """→ (parts, joints): every joint's holes cut in the parts it holds."""
+    tools = {}
+    for j in js:
+        for key, tool in drill(j):
+            tools.setdefault(key, []).append(tool)
+        j.solid = hardware(j)
+    unknown = set(tools) - {p.key for p in parts}
+    if unknown:
+        raise RuntimeError(f"joints name parts that do not exist: {unknown}")
+    for p in parts:
+        p.blank = p.solid
+        p.solid = K.cut(p.solid, *tools.get(p.key, []))
+    return parts, js
+
+
+def bolt_row(js, ends, *a, **k):
+    """One Joint per point of `ends`, otherwise alike."""
+    js += [Joint(a[0], a[1], a[2], p, *a[3:], **k) for p in ends]

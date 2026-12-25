@@ -25,7 +25,7 @@ from tbs_constants import SB_CLIP_SCREW_EDGE_MIN, PROC_TRAY_PICKUP_YD
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_Z0, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
-from tbs_constants import END_WALL_T, IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_BACKING_W, IBC_WH_CLEAT_LEN, IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
+from tbs_constants import SKID_BLOCK_SCREW_L, END_WALL_T, IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_BACKING_W, IBC_WH_CLEAT_LEN, IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
 from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH
 from tbs_constants import IBC_FRONT_BAR_X, IBC_BAR_PACKER_T
@@ -485,6 +485,7 @@ def rear_panel(part="all"):
                              color=draw.C_PLY, axis="y"))   # −Yd face at 1206 = the grey
     #   X4-waste riser's far edge, so it CLAMPS to the face; bottom at 280 (clears the low waste pickup
     #   z247-268).  Top at SPINE_Z1, under the X1 fill run, which passes under Fan A (the spine stays clear of the fan's duct).
+    p += spine_cleat_parts("upper")
     # (The X3 brown-pipe support shelf was removed — the P-05→X3 discharge now runs behind the panel on
     #  the Yd1245 lane, no longer crossing the rear corridor above the merge, so it needs no shelf.)
     if not boards:
@@ -1101,6 +1102,8 @@ LOW_SPINE_YD0 = IBC4_DRAW_YD - (SB_RISER_YD_NEAR - YD_NEAR - EQT) - EQT   # LOWE
 #   the risers so its +Yd face sits flush under their clips (tabs on nylon washers, as the side boards)
 LOW_SPINE_X = (BACK_X + EQT + STEEL_ANGLE_T + 1, ov.IBC_COL_X + 880)   # from just behind the near rear-panel brackets' upstands (on the
 #   panel's back face, Yd to 1122) to just past the waste line's turn into IBC-4; the cleats bridge the gap to the panel
+UP_SPINE_CLEAT_Z = (1530, 1750, 1990)              # upper spine cleats, far face: clear of the P-05 pipe, the X1 riser clips and the 12V distribution block's row
+MOUTH_CLEAT_Z     = 150
 LOW_SPINE_CLEAT_Z = (295, 1450)                     # two cleats tie it to the rear panel's back face, both clear of the near
 #   rear-panel brackets (Z410-470 / 950-1010 / 1590-1650), whose upstands sit on the same face
 X1_TEE_Y = COL_R                     # 1241 — X1 run + riser on the X-port lane, flush (nylon washers) to the upper spine's far face with
@@ -1367,6 +1370,48 @@ def board_cutouts(side):
     return [(x0 + math.floor(a - x0), x0 + math.ceil(b - x0), math.floor(c), math.ceil(d)) for a, b, c, d in win]
 
 
+SPINE_CLEAT_H       = 100
+SPINE_CLEAT_PANEL_DZ = (-35, 10)     # screws through the rear panel, from the cleat's middle (Z)
+SPINE_CLEAT_BOARD_DZ = (-10, 35)     # screws through the spine: they cross the panel screws' line, so the two pairs are staggered in Z
+SPINE_CLEAT_BOARD_IN = 22            # spine screws, from the rear panel's face (X)
+assert min(abs(a - b) for a in SPINE_CLEAT_PANEL_DZ for b in SPINE_CLEAT_BOARD_DZ) >= WS8_D + 15, "spine cleat screws too close where they cross"
+assert WS8_L < EQT * 2 and SKID_BLOCK_SCREW_L < EQT + SPINE_CLEAT_W, "a spine cleat screw comes through its cleat"
+
+
+def spine_cleats():
+    """[(board, cleat box (x, y, z, dx, dy, dz), panel screws [(x, y, z)], their X direction, board screws [(x, y, z)], their Yd direction)]:
+    every cleat tying a spine board to the rear panel. Panel screws are #8 × 2in, board screws #8 × 1-1/4in, each from its head face."""
+    out = []
+    back = BACK_X + EQT
+    rows = ([("upper", SPINE_FACE_NEAR + EQT, z, 1, SPINE_FACE_NEAR) for z in UP_SPINE_CLEAT_Z]
+            + [("lower", LOW_SPINE_YD0 - EQT, z, -1, LOW_SPINE_YD0 + EQT) for z in LOW_SPINE_CLEAT_Z]
+            + [("mouth", MOUTH_SPINE_YD0 + EQT, MOUTH_CLEAT_Z, 1, MOUTH_SPINE_YD0)])
+    for name, y0, z0, dy, head_y in rows:
+        mouth = name == "mouth"
+        x0, dx = (BACK_X - SPINE_CLEAT_W, -1) if mouth else (back, 1)
+        head_x, bx = (back, BACK_X - SPINE_CLEAT_BOARD_IN) if mouth else (BACK_X, back + SPINE_CLEAT_BOARD_IN)
+        zc = z0 + SPINE_CLEAT_H / 2
+        out.append((name, (x0, y0, z0, SPINE_CLEAT_W, EQT, SPINE_CLEAT_H),
+                    [(head_x, y0 + EQT / 2, zc + q) for q in SPINE_CLEAT_PANEL_DZ], dx,
+                    [(bx, head_y, zc + q) for q in SPINE_CLEAT_BOARD_DZ], dy))
+    return out
+
+
+def spine_cleat_parts(which):
+    """The cleats of one spine board, with their screws."""
+    names = {"upper": "Drain-riser upper spine cleat (18mm ply)", "lower": "Drain-riser lower spine cleat (18mm ply)", "mouth": "Mouth spine rear cleat (18mm ply)"}
+    p = []
+    screw = lambda nm, x, y, z, L, axis, d, spec: draw.ruby_flat_head(nm, x - (L if axis == "x" and d < 0 else 0), y - (L if axis == "y" and d < 0 else 0), z,
+                                                                      WS8_D / 2, L, axis=axis, head_end=-d, color=draw.C_STEEL, spec=spec)
+    for name, box, panel, dx, board, dy in spine_cleats():
+        if name != which:
+            continue
+        p.append(draw.ruby_box(names[name], *box, color=draw.C_PLY))
+        p += [screw("Spine cleat screw #8 × 2in (rear panel)", x, y, z, SKID_BLOCK_SCREW_L, "x", dx, "90031A205") for x, y, z in panel]
+        p += [screw("Spine cleat screw #8 × 1-1/4in (spine)", x, y, z, WS8_L, "y", dy, "90031A201") for x, y, z in board]
+    return p
+
+
 def lower_spine(part="all"):
     """The LOWER drain-riser spine: an 18mm ply board on the near side of the IBC-4 draw riser + the single waste riser,
     cleated to the rear panel's back face; both risers and the waste line's run toward IBC-4 clip flush to its +Yd face.
@@ -1377,8 +1422,7 @@ def lower_spine(part="all"):
     p = []
     if part in ("all", "boards"):
         p.append(draw.ruby_box("Drain-riser lower spine (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY))
-        for cz in LOW_SPINE_CLEAT_Z:
-            p.append(draw.ruby_box("Drain-riser lower spine cleat (18mm ply)", BACK_X + EQT, y0 - EQT, cz, SPINE_CLEAT_W, EQT, 100, color=draw.C_PLY))
+        p += spine_cleat_parts("lower")
     for rx, zb, zt in () if part == "boards" else ((IBC4_DRAW_X, STACK_IN_Z, z1), (MERGE4[0], z0, WASTE_ENTRY_Z)):
         for frac in (0.25, 0.75):
             p.append(clip_on_block("Spine riser P-clip", rx, int(zb + (zt - zb) * frac), face, IBC4_DRAW_YD, True, flush_ok=True))
@@ -1390,8 +1434,7 @@ def mouth_spine():
     −Yd face; on the floor-anchor sub-plate, cleated to the rear panel at +X; P-02→ACC-02 passes through its hole."""
     (x0, x1), (z0, z1), y0 = MOUTH_SPINE_X, MOUTH_SPINE_Z, MOUTH_SPINE_YD0
     p = [draw.ruby_box("Mouth spine board (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY,
-                       holes=[(MOUTH_RECYCLE_X, MOUTH_RECYCLE_Z, RPH)], hole_axis="y"),
-         draw.ruby_box("Mouth spine rear cleat (18mm ply)", x1 - MOUTH_CLEAT[0], y0 + EQT, 150, MOUTH_CLEAT[0], EQT, MOUTH_CLEAT[1], color=draw.C_PLY)]
+                       holes=[(MOUTH_RECYCLE_X, MOUTH_RECYCLE_Z, RPH)], hole_axis="y")] + spine_cleat_parts("mouth")
     for cx, cz, tb in MOUTH_CLIPS:
         p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb, flush_ok=SB_FLUSH_OK))
     for cx in MOUTH_WASTE_CLIP_XS:   # the DV-02 waste run passes the board's +Yd face

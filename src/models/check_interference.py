@@ -830,6 +830,9 @@ _SANCTIONED_BOLT = [
     ("Ceiling trunk screw #12", None, "FLOATING",
      "#12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context "
      "geometry, outside the structural solid set; the tip ends in its hollow"),
+    ("Spine cleat screw #8", None, "FLOATING",
+     "#8 wood screws (90031A205 / 90031A201) between the rear panel or a spine board and an 18mm ply cleat — ply is not in "
+     "the structural-member list. Lengths asserted in generate_corridor_water_panel (no tip through the cleat)"),
     ("Skid block back screw #8", None, "FLOATING",
      "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
      "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),

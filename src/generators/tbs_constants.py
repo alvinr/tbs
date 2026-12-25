@@ -2367,6 +2367,16 @@ assert TEENUT_M6_CBORE_D > TEENUT_M6_FLANGE_D and TEENUT_M6_CBORE_DEPTH >= TEENU
 # Pinhole-wall skid ply sits hard on the wall's inner flats, and the corrugation phase is unknown until measured, so nothing
 # may stand proud of its back face. Filter housings: M6 pan head + Ø18 washer → FM25W-KIT ear → 18mm ply-offcut standoff → 18mm ply → tee-nut.
 FILTER_WASHER_T     = 1.8      # 91100A150 oversized M6 washer, thickest of its 1.4–1.8mm range (mm)
+# Boards on the pinhole wall hang on M6 × 30 CD weld studs on the inner flats: board, Ø18 washer (91100A150), nyloc nut (93625A250).
+# No hole through the wall sheet. The boards are drilled to the studs, after the flats are measured.
+WALL_STUD_D, WALL_STUD_L = 6, 30
+WALL_STUD_WASHER_OD, WALL_STUD_NUT_AF, WALL_STUD_NUT_H = 18, 10, 6
+WALL_STUD_HOLE_D    = 8        # board hole: 1mm of float each way under the washer
+WALL_STUD_TAIL      = round(WALL_STUD_L - EQPANEL_T - FILTER_WASHER_T - WALL_STUD_NUT_H, 1)   # 4.2 — stud past the nut (mm)
+assert 1 <= WALL_STUD_TAIL <= 6, "wall stud length does not suit the 18mm board"
+PWP_STUD_X = tuple(CONTAINER_FLAT_X + n * CONTAINER_CORR_PITCH for n in range(2, 8))   # 2998 · 3276 · 3554 · 3832 · 4110 · 4388
+PWP_STUD_Z = (350, 1150, 2200)  # three rows, clear of the housings, pipes and clips
+assert PWP_PANEL_X0 + 3 * WALL_STUD_HOLE_D < PWP_STUD_X[0] and PWP_STUD_X[-1] < PWP_PANEL_X1 - 3 * WALL_STUD_HOLE_D
 FILTER_SCREW_L      = 45       # M6 × 45 pan head, zinc (filter-machine-screws) (mm)
 FILTER_SCREW_TIP_IN = round(FILTER_WASHER_T + FILTER_EAR_T + FILTER_STANDOFF_T + EQPANEL_T - FILTER_SCREW_L, 1)   # 1.8 — tip inside the ply's back face
 FILTER_SCREW_ENGAGE = round(TEENUT_M6_L - FILTER_SCREW_TIP_IN, 1)   # 10.3 — thread in the tee-nut barrel (mm)
@@ -4034,6 +4044,7 @@ FASTENERS = {
     # flat-head (90° countersunk) hex-drive
     "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
     "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
+    "90031A201": dict(kind="flat", d=4.17, L=31.75, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1-1/4in, same family
     "90031A205": dict(kind="flat", d=4.17, L=50.8, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 2in Phillips FH wood screw, zinc (drawing: 0.164 / 2 / 0.332 / 0.1in)
     "92125A216": dict(kind="flat", d=5, L=25, head_d=10, head_h=2.8, key=3),           # M5 × 25, 18-8
     "92125A280": dict(kind="flat", d=8, L=12, head_d=16, head_h=4.4, key=5),           # M8 × 12, 18-8

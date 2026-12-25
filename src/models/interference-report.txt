@@ -1,6 +1,6 @@
-routing-sources-sha: 373d415bb708
+routing-sources-sha: bc90f987972e
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=2474 solids=2613  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=2474 solids=2721  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -26,7 +26,7 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 57  (0 OPEN, 57 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 59  (0 OPEN, 59 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
@@ -42,6 +42,8 @@ grip-bolt orientation/grip flags: 57  (0 OPEN, 57 sanctioned)  (EDGE = hole < 1.
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
+  FLOATING  Spine cleat screw #8 × 2in (rear panel)  axis X   pierces no structural member @ (5148,1233,1545)  [OK] #8 wood screws (90031A205 / 90031A201) between the rear panel or a spine board and an 18mm ply cleat — ply is not in the structural-member list. Lengths asserted in generate_corridor_water_panel (no tip through the cleat)
+  FLOATING  Spine cleat screw #8 × 1-1/4in (spine)   axis Yd  pierces no structural member @ (5163,1222,1570)  [OK] #8 wood screws (90031A205 / 90031A201) between the rear panel or a spine board and an 18mm ply cleat — ply is not in the structural-member list. Lengths asserted in generate_corridor_water_panel (no tip through the cleat)
   FLOATING  Skid block back screw #8 × 2in (SV-02 mo axis Yd  pierces no structural member @ (3638,25,1296)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Skid block back screw #8 × 2in (3W-DV-02 axis Yd  pierces no structural member @ (3976,25,1300)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Skid block back screw #8 × 2in (ACC-02 c axis Yd  pierces no structural member @ (3857,25,1016)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)

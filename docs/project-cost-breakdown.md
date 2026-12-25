@@ -16,19 +16,19 @@
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $107 | $124 | $142 |
-| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,595 | $4,947 | $5,308 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $9,917 | $10,641 | $11,405 |
+| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,594 | $4,946 | $5,307 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $9,939 | $10,671 | $11,442 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,327 | $4,508 | $4,690 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,193 | $1,253 | $1,343 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,590 | $4,918 | $5,247 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,843 | $3,369 | $3,911 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,203 | $3,644 | $4,087 |
-| **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,702 | $2,711 | $2,721 |
+| **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,702 | $2,711 | $2,720 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $298 | $305 | $310 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$37,680** | **$42,485** | **$55,699** |
+| **TOTAL (excl. own transport, lens)** | **$37,701** | **$42,514** | **$55,734** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -145,7 +145,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Left-rail tool-free lift-out + transport stowage (304 L brackets + welded seat side gussets, bungees, Ø8 near dowels, 4× M6 thumb screws — near into the tapped web, far up into the tapped bottom flange, 4× M6×12 flat-head into the tapped L); rail-seat screws (12× M8×12 flat-head) | $93 | $93 | $93 |
 | Corner fab — X + Z carriages (304 bar at its stock section + slot/notch/tap + J2 weld, ×4 each), J1 spacer machining (×4), lift-out L-bracket fab (×2), rack-back stops (6061 bar + fab, ×4) | $570 | $759 | $948 |
 | Corner gusset, ¼" 304 flat L-plate (×4) — cut from one ¼ × 6in 304 flat bar, 2 ft | $88 | $88 | $88 |
-| Corner mechanism fasteners — M4×12 toggle-clamp screws (×4) + M4×8 flat-heads, one 100-pack (ACM→frame ×30, rack stops ×8, brake seats ×6) + J5 gusset→frame M6×10 flat-head + M6 flush nut (×16) | $42 | $42 | $42 |
+| Corner mechanism fasteners — M4×12 toggle-clamp screws (×4) + M4×8 flat-heads, one 100-pack (ACM→frame ×30, rack stops ×8, brake seats ×6) + J5 gusset→frame M6×10 flat-head + M6 flush nut (×16) | $41 | $41 | $41 |
 | Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $528 | $528 | $528 |
 | Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane | $380 | $380 | $380 |
 | Rounding — cent fractions of the registry film-plane items | $1 | $1 | $1 |
@@ -157,7 +157,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (3 ft → 24 sleeves) | $39 | $39 | $39 |
 | Exterior wall-bolt sealant — film-plane share (24 of 121 bolts: 16 saddle + 8 far-left bracket, 2 polyurethane cartridges + primer) | $17 | $17 | $17 |
 | Wall-seat saddles + far-left brackets — powder coat, flat black (share of the one batch with the walkway + IBC frame) | $10 | $20 | $30 |
-| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,595** | **$4,947** | **$5,308** |
+| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,594** | **$4,946** | **$5,307** |
 <!-- END costing:film -->
 
 
@@ -181,7 +181,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Pinhole-wall filter-skid backing ply (23/32" exterior, pieced from 2 sheets) | $58 | $58 |
 | Under-walkway pipe-ribbon supports (4× welded cross-braces) | $18 | $18 |
 | Pump-run support boards + L-brackets + P-clips + bracket screws + SP1 board screws + P-clip screws (#29 — corridor side boards, spine, skid, Blue valve station) | $156 | $155 |
-| Filter skid (3× Big Blue 4.5×20 separate housings on mounting brackets + cartridges) | $552 | $553 |
+| Filter skid (3× Big Blue 4.5×20 separate housings on mounting brackets + cartridges) | $574 | $590 |
 | Captive tee-nut ply-mount hardware (#30 — M6 pronged tee-nuts incl. the SP1 16 + M6 machine screws + washers, all ply interfaces) | $82 | $87 |
 | Valves and fittings (all 1/2in: BV ball valves incl. Blue station BV-12/13/16/17 + bottom-tier outlet shutoffs BV-14/15, CV-1 + CV-2/CV-3, SV-01 + SV-02 taps, PVC slip tees/elbows/couplings/transition adapters, 2× service unions, 3× X-port camlock dust caps) | $718 | $718 |
 | IBC tote connections (11× 2in MNPT×1/2in FNPT bushings — 8 tote-cap ports + the X1/X3/X4 bulkheads, 4× Snyder GEM 2in NPS outlet caps, 8× M / 8× F 1/2" hose barbs + SS clamps; 1/2in braided hose) | $405 | $405 |
@@ -191,7 +191,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Spray bar assembly (1½×1½ SS square beam full-width, side LDPE manifold, 40 jets, single center feed, 4 Ø32 wheels, ball joint, arm + turned adapter + jam nut + clamp collar, hose) | $599 | $624 |
 | Electrical (wiring only — fuse block in Electrical Report) | $24 | $24 |
 | Processing consumables (6-mil poly, pH meter, citric acid, pH buffers, GHS labels, nitrile gloves) | $257 | $257 |
-| **Water system total** | **$9,917** | **$11,405** |
+| **Water system total** | **$9,939** | **$11,442** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*
@@ -512,8 +512,8 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $205 |
 | Pinhole plate | $107 |
-| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,595 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $9,917 |
+| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,594 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $9,939 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,327 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,193 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,590 |
@@ -524,7 +524,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$37,320** |
+| **Scenario A total** | **~$37,341** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -535,8 +535,8 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $235 |
 | Pinhole plate | $124 |
-| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,947 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,641 |
+| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,946 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,671 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,508 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,253 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,918 |
@@ -548,7 +548,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$43,285** |
+| **Scenario B total (excl. CDL)** | **~$43,314** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -556,11 +556,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $42,385 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $42,414 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$133,955–$163,955** |
+| **Scenario C total** | **~$133,984–$163,984** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

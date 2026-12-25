@@ -1060,7 +1060,8 @@ def ruby_tee(name, node, run_dir, branch_dir, r, color=None, alpha=None, n=16, m
 # ── 3D model color palette (shared by every model) ──────────────────────────
 # Colors shared with the 2D diagrams are single-sourced from tbs_constants
 # (the path to src/generators is added above); the rest are model-material-only.
-from tbs_constants import (C_STEEL, C_FILM, C_ALUM, C_PLASTIC, C_PUMP,   # noqa: E402
+from tbs_constants import (WALL_STUD_D, WALL_STUD_L, WALL_STUD_WASHER_OD, WALL_STUD_NUT_AF, WALL_STUD_NUT_H, FILTER_WASHER_T,   # noqa: E402
+                           C_STEEL, C_FILM, C_ALUM, C_PLASTIC, C_PUMP,
                            C_BATT, C_GASKT, C_EVAP, C_FAN,
                            C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING,
                            FASTENERS, fastener_t)
@@ -1174,3 +1175,11 @@ def ruby_d_ring_3028t31(name, to_world, color=C_STEEL):
     out = [ruby_pipe(f"{name} rod", a, b, LT_STAY_RING_ROD / 2, color=color, n=10) for a, b in zip(pts, pts[1:])]
     out.append(ruby_pipe(f"{name} straight leg", pts[-1], pts[0], LT_STAY_RING_ROD / 2, color=color, n=10))
     return "\n".join(out)
+
+
+def wall_stud_m6(tag, x, z, face_yd):
+    """An M6 CD weld stud on the wall's inner flat (Yd 0) with the washer and nyloc nut that hold a board whose room face is at `face_yd`."""
+    nut_yd = face_yd + FILTER_WASHER_T
+    return [ruby_cylinder(f"{tag} wall stud M6", x, 0, z, WALL_STUD_D / 2, WALL_STUD_L, color=C_STEEL, axis="y", n=12),
+            ruby_cylinder(f"{tag} wall stud washer", x, face_yd, z, WALL_STUD_WASHER_OD / 2, FILTER_WASHER_T, color=C_STEEL, axis="y", n=20),
+            ruby_cylinder(f"{tag} wall stud nut M6", x, nut_yd, z, WALL_STUD_NUT_AF / math.sqrt(3), WALL_STUD_NUT_H, color=C_STEEL, axis="y", n=6)]

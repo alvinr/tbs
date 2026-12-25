@@ -652,10 +652,10 @@ Each has a before/after picture; the path is under *Details*.
 
 - **Problem:** The board only butts against the panel. The lower spine has cleats; this one has none.
 - **Choices:** (a) as proposed; (b) steel angle brackets.
-- **Recommendation:** (a). 3 cleats like the lower spine's (35 × 18 × 100mm, at Z1580, 1800 and 2040). Each takes 2 #8 × 2in screws through the rear panel and 2 #8 × 1-1/4in through the spine.
+- **Recommendation:** (a). 3 cleats like the lower spine's (35 × 18 × 100mm, at Z1,530, 1,750 and 1,990). Each takes 2 #8 × 2in screws through the rear panel and 2 #8 × 1-1/4in through the spine.
 - **Load:** About 11kg with full pipes (estimate). A 0.5g sideways load puts about 125N on each panel screw, against about 370N.
 - **To buy:** None: plywood offcuts.
-- **Now:** nothing changed yet.
+- **Now:** built. 3 cleats at Z1,530, 1,750 and 1,990 (moved from the proposal's heights). The two pairs of screws crossed at the same height as first drawn; they are now 25mm apart in Z. Checked against every part in the model: nothing touches, and the closest pipe is 3mm from a screw.
 
 ### 68. Lower and mouth spine cleats
 
@@ -664,7 +664,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). The same as 67: 2 #8 × 2in through the rear panel and 2 #8 × 1-1/4in through the spine, for each cleat.
 - **Load:** Lower spine, about 12kg (estimate): about 170N per panel screw, against about 370N.
 - **To buy:** None. With 58 and 67, 34 of the 100 #8 × 2in screws are used.
-- **Now:** nothing changed yet.
+- **Now:** built the same way: screws staggered in Z, no part touched.
 
 ### 69. Filter board to the wall
 
@@ -673,7 +673,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 18 M6×30 weld studs, 3 on each of the 6 flats, with Ø18 washers and nyloc nuts, as in 57. The rows are at Z350, 1150 and 2200, clear of the pipes and housings on the current model. Drilled after the flats are measured.
 - **Load:** About 105kg with full filters and the three stowed solar panels (estimate): 46N per stud at 0.8g, plus about 40N of pull.
 - **To buy:** The same stud pack as 57 (26 of 100 used).
-- **Now:** nothing changed yet.
+- **Now:** built, 18 studs. Drill the board after the flats are measured.
 
 ### 70. Power-panel cover hood
 
@@ -683,7 +683,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Access:** both sides once, at assembly. After that the hood comes off from inside with four nuts.
 - **Welded version:** no holes, but it needs a welder on a 3mm plate next to the cutouts, and a broken stud is a repair job.
 - **To buy:** M6 threaded rod 0.5m (est. $3–6), 4 M6 cap nuts and 4 bonded sealing washers (est. $10–20 in small packs).
-- **Now:** nothing changed yet.
+- **Now:** agreed, bolted through; not built yet.
 
 ### 71. Shelf wall plates: welds
 

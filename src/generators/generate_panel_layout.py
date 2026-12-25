@@ -41,6 +41,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING
+from tbs_constants import PWP_STUD_X, PWP_STUD_Z, WALL_STUD_D, WALL_STUD_L, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD
 from tbs_constants import PWP_JOINT_X, ACC_BODY_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
@@ -744,6 +745,11 @@ def draw_pinhole_panel():
             f"{fmt_num(BD_XR - BD_XL)} × {fmt_mm(BD_ZT - BD_ZB)}\n18mm EXTERIOR PLY\n(pinhole wall)",
             ha="center", va="center", fontsize=6.5, color=C_PLY_EC, zorder=4)
 
+    for stx in PWP_STUD_X:
+        for stz in PWP_STUD_Z:
+            ax_p.add_patch(mpatches.Ellipse((pwx(stx), pwz(stz)), WALL_STUD_WASHER_OD * PW_KX, WALL_STUD_WASHER_OD, fc="#C9CCD2", ec=C_OUT, lw=0.8, zorder=12))
+            ax_p.add_patch(mpatches.Ellipse((pwx(stx), pwz(stz)), WALL_STUD_D * PW_KX, WALL_STUD_D, fc=C_OUT, ec="none", zorder=13))
+
     # ── Filter geometry (Big Blue 4.5×20: head block + Ø184 sump below) ────
     HEAD_ZB, HEAD_ZT = PWP_FILTER_HEAD_Z, PWP_FILTER_TOP_Z      # head block Z band (pinned near the ceiling)
     SUMP_ZB, SUMP_ZT = PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z      # cylindrical sump hanging below (4.5×20 — drops ~230mm lower than the 10")
@@ -931,7 +937,7 @@ def draw_pinhole_panel():
     notes = [
         "PINHOLE WALL FILTER SKID — TRAY-DRAIN RECYCLE + FILTER TRAIN:",
         "1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd≈0),"
-        f" X={PWP_PANEL_X0}–{PWP_PANEL_X1}, Z={PWP_PANEL_Z0}–{fmt_mm(PWP_PANEL_Z0 + PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply), in two pieces butted at X{fmt_mm(PWP_JOINT_X)}.",
+        f" X={PWP_PANEL_X0}–{PWP_PANEL_X1}, Z={PWP_PANEL_Z0}–{fmt_mm(PWP_PANEL_Z0 + PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply), in two pieces butted at X{fmt_mm(PWP_JOINT_X)}. Hung on {len(PWP_STUD_X) * len(PWP_STUD_Z)}× M6 × {fmt_num(WALL_STUD_L)} weld studs on the wall's inner flats (Ø{fmt_num(WALL_STUD_HOLE_D)} holes, Ø{WALL_STUD_WASHER_OD} washer + nyloc nut), rows at Z{'/'.join(str(z) for z in PWP_STUD_Z)}; drill the board after the flats are measured.",
         "2. Tray-drain skid row UNDER the filters: P-04 (tray-sump pump) →"
         " SV-02 (pH sample) → 3W-DV-02, on the row line Z≈1312.",
         "3. HORIZONTAL filter bank high on the wall: F-01 (5µm sediment) →"
@@ -1175,6 +1181,12 @@ def spine_view(side):
            f"cleated to the rear panel — X={fmt_num(lx0)}–{fmt_num(lx1)}, Z={fmt_num(lz0)}–{fmt_num(lz1)};\n"
            "the IBC-4 draw + waste risers P-clip flush to it",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
+    for _, (cx, _, cz, cw, _, ch), panel, _, board, _ in cwp.spine_cleats():     # cleats dashed; dots = the screws through the spine boards
+        axb.add_patch(mpatches.Rectangle((cx, cz), cw, ch, fc="none", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=12))
+        for bx, _, bz in board:
+            axb.plot(bx, bz, "o", ms=1.8, color=C_OUT, zorder=13)
+        for px, _, pz in panel:
+            axb.plot([px, px + (cw + EQPANEL_T) * (1 if cx > PANX else -1)], [pz, pz], color=C_OUT, lw=0.7, zorder=12)
 
     # ── Pipe runs, projected from the live 3D build (water_3d) onto X×Z ──────
     # Legs along Yd collapse to a point; a run is clipped where it leaves the corridor
@@ -1421,7 +1433,7 @@ def spine_view(side):
         cross_note,
         f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, screwed through their built-in rubber feet (4 × Ø5) to a {fmt_mm(SHIRTX1 - SHIRTX0)} pump-mount shirt that backs the bodies (X={fmt_num(SHIRTX0)}–{fmt_num(SHIRTX1)}, Z={fmt_num(SHIRT_ZB)}–{fmt_num(SHIRT_ZT)}).",
         f"2. A ~{round(PANX - SHIRTX1)}mm chase gap separates the shirt back (X={fmt_num(SHIRTX1)}) and the rear-panel front (X={fmt_num(PANX)}); six ply spacer blocks bridge it.",
-        f"3. Rear panel: 18mm ply, X={fmt_num(PANX)}–{fmt_num(PANX1)}, Z={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={fmt_num(cwp.LOW_SPINE_X[0])}–{fmt_num(cwp.LOW_SPINE_X[1])}, Z={fmt_num(cwp.LOW_SPINE_Z[0])}–{fmt_num(cwp.LOW_SPINE_Z[1])}).",
+        f"3. Rear panel: 18mm ply, X={fmt_num(PANX)}–{fmt_num(PANX1)}, Z={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={fmt_num(cwp.LOW_SPINE_X[0])}–{fmt_num(cwp.LOW_SPINE_X[1])}, Z={fmt_num(cwp.LOW_SPINE_Z[0])}–{fmt_num(cwp.LOW_SPINE_Z[1])}). Six ply cleats ({fmt_num(cwp.SPINE_CLEAT_W)} × 18 × {fmt_mm(cwp.SPINE_CLEAT_H)}, dashed; 3 upper, 2 lower, 1 mouth spine) tie the spine boards to it, each on 2× #8 × 2in through the rear panel and 2× #8 × 1-1/4in through the spine, staggered in Z.",
         "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
         f"5. View B (+Yd discharge face): P-05 → X3 (Z={fmt_num(X3_PORT_Z)}) and P-03 → X4 (Z={fmt_num(X4_PORT_Z)}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
         f"6. IBC-4 merge tee, low at the foot of the spine (Z{fmt_num(cwp.MERGE4[2])}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg can't back-feed the other; ONE riser climbs the spine to IBC-4.",

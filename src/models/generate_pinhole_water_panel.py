@@ -22,7 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
-from tbs_constants import IBC_H_STK_1000
+from tbs_constants import IBC_H_STK_1000, PWP_STUD_X, PWP_STUD_Z, WALL_STUD_HOLE_D
 from tbs_constants import ACC_BODY_H, ACC_CAP_H, CABLE_CLIP_STRAP
 from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCREW_IN, SKID_BLOCK_SCREW_BITE, ACC_CRADLE_W, ACC_CRADLE_H, ACC_SLOT_H, ACC_CRADLE_SLOT_IN, ACC_CRADLE_SLOT_D, HOSE_CLAMP_BAND_T
 from tbs_constants import BB_CAP_OD, PROC_TRAY_PICKUP_YD, FILTER_STANDOFF_T, FILTER_EAR_T, FILTER_STANDOFF_H, FILTER_EAR_H, FILTER_BRACKET_W
@@ -506,14 +506,19 @@ def solar_rest_rails():
 
 
 def backing():
-    """18mm exterior-grade ply (BC/ACX) backing for the whole wall sub-loop — secured to the
-    container wall; the pump, filters and valves mount on it and the pipes clamp to it for support
+    """18mm exterior-grade ply (BC/ACX) backing for the whole wall sub-loop — hung on M6 weld studs on the
+    container wall's inner flats; the pump, filters and valves mount on it and the pipes clamp to it for support
     (so the sub-loop installs as one panel, mirroring the corridor rear panel).  Dry mounting
     backboard — exterior grade, NOT marine (no water-immersion load)."""
     # extents single-sourced from PWP_PANEL_* (= the plywood cut-sheet backing)
     x0, x1, z0, t = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0, ov.EQPANEL_T
-    return "\n".join(draw.ruby_box(f"Wall backing (18mm ply), half {k}", a, 0, z0, b - a, t, ov.PWP_PANEL_H, color=draw.C_PLY)
-                     for k, (a, b) in enumerate(((x0, PWP_JOINT_X), (PWP_JOINT_X, x1)), 1))
+    p = [draw.ruby_box(f"Wall backing (18mm ply), half {k}", a, 0, z0, b - a, t, ov.PWP_PANEL_H, color=draw.C_PLY, hole_axis="y",
+                       holes=[(x, z, WALL_STUD_HOLE_D / 2) for x in PWP_STUD_X if a < x < b for z in PWP_STUD_Z])
+         for k, (a, b) in enumerate(((x0, PWP_JOINT_X), (PWP_JOINT_X, x1)), 1)]
+    for x in PWP_STUD_X:
+        for z in PWP_STUD_Z:
+            p += draw.wall_stud_m6("Filter board", x, z, t)
+    return "\n".join(p)
 
 
 def person():

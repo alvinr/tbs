@@ -215,6 +215,17 @@ def hardware(j):
     return body
 
 
+def wall_stud(out, key, tag, x, z, face, board):
+    """An M6 CD weld stud on the wall's inner flat (Yd 0), its washer and nyloc nut on the board's room face, and the board's hole."""
+    y = (0, 1, 0)
+    row = [("stud", "wall stud M6", K.rod((x, 0, z), y, t.WALL_STUD_D / 2, t.WALL_STUD_L), "wall-stud-m6"),
+           ("washer", "wall stud washer", K.cut(K.rod((x, face, z), y, t.WALL_STUD_WASHER_OD / 2, t.FILTER_WASHER_T), K.rod((x, face - 1, z), y, 3.2, t.FILTER_WASHER_T + 2)), "filter-washer"),
+           ("nut", "wall stud nut M6", K.cut(K.hexagon((x, face + t.FILTER_WASHER_T, z), y, t.WALL_STUD_NUT_AF, t.WALL_STUD_NUT_H), K.rod((x, face, z), y, 3, t.WALL_STUD_NUT_H + 5)), "nut-m6-nyloc")]
+    out += [Part(f"{key}-{k}", f"{tag} {name}", solid, "steel", reg, ST, make="bought", plain=True) for k, name, solid, reg in row]
+    b = next(p for p in out if p.key == board)
+    b.solid = K.cut(b.solid, K.rod((x, -1, z), y, t.WALL_STUD_HOLE_D / 2, face + 2))
+
+
 def build(parts, js):
     """→ (parts, joints): every joint's holes cut in the parts it holds."""
     tools = {}

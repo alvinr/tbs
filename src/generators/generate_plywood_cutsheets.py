@@ -127,7 +127,7 @@ GROUPS = [
             ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; both back edges chamfered {W7_PLY_CHAMFER}mm × 45°; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe {fmt_dia(2 * cwp.HOLE_R_PIPE)} / cable {fmt_dia(2 * cwp.HOLE_R_CABLE)}, positions on the panel-layout spine views)"),
             ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill beside them); stepped up at the rear-panel end into a tab for the X1 riser, top edge notched for the X1 check valve"),
             ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
-            ("Drain-riser lower spine cleat", cwp.SPINE_CLEAT_W, 100, len(cwp.LOW_SPINE_CLEAT_Z), "lower spine → rear panel cleats"),
+            ("Drain-riser spine cleat", cwp.SPINE_CLEAT_W, 100, len(cwp.LOW_SPINE_CLEAT_Z + cwp.UP_SPINE_CLEAT_Z), "upper (3) + lower (2) spine → rear panel cleats"),
             *((_board_label(b), _BW, PUMPRUN_H[b["side"]], 1, _board_where(b)) for b in SUPPORT_BOARDS),
             ("Mouth spine board", MOUTH_W, MOUTH_H, 1, f"corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; stands on the floor sub-plate, cleated to the rear panel; 1 drilled {fmt_dia(2 * cwp.HOLE_R_PIPE)} hole (P-02→ACC-02)"),
             ("Mouth spine rear cleat", cwp.MOUTH_CLEAT[0], cwp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),

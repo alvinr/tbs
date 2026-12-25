@@ -239,7 +239,7 @@ def spine(n, side):
              "Pump discharges, the DV-01 recycle + the IBC-2 fill are on Spine View B (+Yd face)." if near else "Suctions, waste legs, fills + merge are on Spine View A (−Yd face).",
              f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, screwed through their built-in rubber feet (4 × Ø5) to a {fmt_mm(D.E)} pump-mount shirt that backs the bodies (X={fmt_num(cp.SHIRT_X)}–{fmt_num(cp.SHIRT_X + D.E)}, Z={fmt_num(cp.SHIRT_Z0)}–{fmt_num(t.CPANEL_SHIRT_Z1)}).",
              f"2. A {fmt_mm(cp.BACK_X - cp.SHIRT_X - D.E)} chase gap separates the shirt back (X={fmt_num(cp.SHIRT_X + D.E)}) and the rear-panel front (X={fmt_num(cp.BACK_X)}); six ply spacer blocks bridge it.",
-             f"3. The drain-riser spine is two 18mm ply pieces behind the rear panel in the rear corridor: the upper fin teed perpendicular off it, and the lower board on the near side of the risers, held by two cleats.",
+             f"3. The drain-riser spine is two 18mm ply pieces behind the rear panel in the rear corridor: the upper fin teed perpendicular off it, and the lower board on the near side of the risers. Six ply cleats ({fmt_num(cp.SPINE_CLEAT_W)} × 18 × {fmt_mm(cp.SPINE_CLEAT_H)}; 3 upper, 2 lower, 1 mouth spine) tie the spine boards to the panel, each on 2× #8 × 2in through the panel and 2× #8 × 1-1/4in through the spine, staggered in Z.",
              "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/07), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
              f"5. View B (+Yd discharge face): P-05 → X3 (Z={zs['X3']}) and P-03 → X4 (Z={zs['X4']}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer)."],
             ["NOTES, CONTINUED",
@@ -300,7 +300,7 @@ def sheet2():
     q.dh(D.E, D.E + t.FILTER_WRENCH_GAP, dy - 5, f"{fmt_mm(t.FILTER_WRENCH_GAP)} wrench gap", ref=2212, above=False)
     key(s, 446, 232)
     s.notes(["PINHOLE WALL FILTER SKID — TRAY-DRAIN RECYCLE + FILTER TRAIN:",
-             f"1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd0), X={t.PWP_PANEL_X0}–{t.PWP_PANEL_X1}, Z={t.PWP_PANEL_Z0}–{fmt_mm(t.PWP_PANEL_Z0 + t.PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply). It is cut as two pieces, butt-jointed at X{fmt_num(t.PWP_JOINT_X)}.",
+             f"1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd0), X={t.PWP_PANEL_X0}–{t.PWP_PANEL_X1}, Z={t.PWP_PANEL_Z0}–{fmt_mm(t.PWP_PANEL_Z0 + t.PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply). It is cut as two pieces, butt-jointed at X{fmt_num(t.PWP_JOINT_X)}, and hung on {len(t.PWP_STUD_X) * len(t.PWP_STUD_Z)}× M6 × {fmt_num(t.WALL_STUD_L)} weld studs on the wall's inner flats ({fmt_dia(t.WALL_STUD_HOLE_D)} holes, {fmt_dia(t.WALL_STUD_WASHER_OD)} washer + nyloc nut, rows at Z{'/'.join(str(z) for z in t.PWP_STUD_Z)}), drilled after the flats are measured.",
              "2. Tray-drain skid row UNDER the filters: P-04 (tray-sump pump) → SV-02 (pH sample) → 3W-DV-02, on the row line Z≈1312.",
              "3. HORIZONTAL filter bank high on the wall: F-01 (5µm sediment) → F-02 (KDF-55) → F-03 (carbon/GAC); Big Blue 4.5in×20in housings.",
              "4. DV-02 recycle branch feeds F-01; its waste branch drops down the wall to the under-walkway ribbon → corridor → CV-3 → the IBC-4 merge tee.",

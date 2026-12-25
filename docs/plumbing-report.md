@@ -433,7 +433,8 @@ board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board ele
   panel; both risers clamp flush to its far face. The waste riser stands where it turns straight into IBC-4 at the
   crossing height, so it has no run along the spine. The **upper spine**,
   cut just under the X3 line, carries the P-05→X3 and P-03→X4 lines on its far face toward the end wall and
-  the X1 run beside them (CV-1 in a notch in its top edge).
+  the X1 run beside them (CV-1 in a notch in its top edge), and is cleated to the rear panel at three heights. Every spine cleat,
+  the mouth spine's included, takes two #8 × 2in screws through the rear panel and two #8 × 1-1/4in through the spine board, staggered in height so they pass each other.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
 
@@ -561,6 +562,9 @@ single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes wi
 bore) through its ears into **back-face pronged tee-nuts in the 18mm plywood backing** — a
 re-torqueable joint, not wood or lag screws. The tee-nut flanges are counterbored flush and the screw tips stop inside the ply: the backing sits hard on the wall's inner flats, and the corrugation's position behind it is unknown until the wall is measured, so nothing may stand proud of its back face. One <!-- BEGIN fact:filter_standoff_mm -->18<!-- END fact:filter_standoff_mm -->mm plywood-offcut standoff block behind each ear
 spaces the housing off the ply so the sump bowl hangs free, <!-- BEGIN fact:filter_wrench_gap_mm -->30<!-- END fact:filter_wrench_gap_mm -->mm off the backing, with room behind it for the Big Blue wrench at cartridge changes.
+
+The board itself hangs on 18 M6 × 30 weld studs, three on each of the six inner flats behind it, each with an Ø18 washer and a nyloc nut. No hole goes
+through the wall. Mark and drill the board after the flats are measured.
 
 ### 6.2 Pump Mounting
 

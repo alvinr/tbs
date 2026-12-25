@@ -136,7 +136,7 @@ def cutplan():
 
 
 # ── plywood ──
-PLY_PARTS = {"Corridor rear backing board": "rear", "Pump-mount shirt": "shirt", "Drain-riser upper spine": "spine-up", "Drain-riser lower spine": "spine-low", "Drain-riser lower spine cleat": "spine-cleat-1",
+PLY_PARTS = {"Corridor rear backing board": "rear", "Pump-mount shirt": "shirt", "Drain-riser upper spine": "spine-up", "Drain-riser lower spine": "spine-low", "Drain-riser spine cleat": "spine-cleat-1",
              "Pump-run side board (far)": "board-far", "Pump-run side board (near-lo)": "board-near", "Pump-run side board (near-hi)": "board-near-upper", "Pump-run side board (far-hi)": "board-far-upper",
              "Mouth spine board": "mouth", "Mouth spine rear cleat": "mouth-cleat", "Apron fixed base (full width)": "ap-base", "Near pull-out apron strip": "ap-strip-near",
              "Far pull-out apron strip": "ap-strip-far", "Near leaf lip cleat B1": "ap-lip-near", "Far leaf lip cleat B1": "ap-lip-far", "Fixed lip cleat": "ap-lip-fixed", "Near strip batten B2": "ap-b2-near",

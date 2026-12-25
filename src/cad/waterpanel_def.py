@@ -60,11 +60,15 @@ def corridor():
     add("spine-up", "Drain-riser upper spine (18mm ply)", K.bar([(x, cp.SPINE_FACE_NEAR, z) for x, z in top], (0, E, 0)), ply, "#CDA762")
     (x0, x1), (z0, z1), y0 = cp.LOW_SPINE_X, cp.LOW_SPINE_Z, cp.LOW_SPINE_YD0
     add("spine-low", "Drain-riser lower spine (18mm ply)", K.box(x0, y0, z0, x1 - x0, E, z1 - z0), ply, "#CDA762")
-    for i, z in enumerate(cp.LOW_SPINE_CLEAT_Z, 1):
-        add(f"spine-cleat-{i}", "Drain-riser lower spine cleat (18mm ply)", K.box(cp.BACK_X + E, y0 - E, z, cp.SPINE_CLEAT_W, E, 100), ply, BLOCK)
     (x0, x1), (z0, z1), y0 = cp.MOUTH_SPINE_X, cp.MOUTH_SPINE_Z, cp.MOUTH_SPINE_YD0
     add("mouth", "Mouth spine board (18mm ply)", K.cut(K.box(x0, y0, z0, x1 - x0, E, z1 - z0), K.rod((cp.MOUTH_RECYCLE_X, y0 - 1, cp.MOUTH_RECYCLE_Z), (0, 1, 0), cp.RPH, E + 2)), ply, "#CDA762")
-    add("mouth-cleat", "Mouth spine rear cleat (18mm ply)", K.box(x1 - cp.MOUTH_CLEAT[0], y0 + E, 150, cp.MOUTH_CLEAT[0], E, cp.MOUTH_CLEAT[1]), ply, BLOCK)
+    boards = {"upper": ("spine-up", "Drain-riser upper spine cleat (18mm ply)"), "lower": ("spine-low", "Drain-riser lower spine cleat (18mm ply)"), "mouth": ("mouth", "Mouth spine rear cleat (18mm ply)")}
+    for i, (which, box, panel, dx, board, dy) in enumerate(cp.spine_cleats(), 1):
+        on, name = boards[which]
+        cleat = "mouth-cleat" if which == "mouth" else f"spine-cleat-{i}"
+        add(cleat, name, K.box(*box), ply, BLOCK)
+        P.bolt_row(J, panel, "Spine cleat screw, rear panel", "90031A205", "wood-screw-8x2", (dx, 0, 0), ["rear"], E, cleat, hole=t.WS8_D + 0.3, tap=t.SKID_BLOCK_SCREW_L - E)
+        P.bolt_row(J, board, "Spine cleat screw, spine", "90031A201", "wood-screw-8x1-25", (0, dy, 0), [on], E, cleat, hole=t.WS8_D + 0.3, tap=t.WS8_L - E)
     for s in cp.support_board_specs():
         side_board(add, J, s)
     return P.build(out, J)
@@ -95,6 +99,8 @@ def skid():
     for k, (a, b) in enumerate(((x0, t.PWP_JOINT_X), (t.PWP_JOINT_X, x1)), 1):
         add(f"back-{k}", f"Wall backing (18mm ply), half {k}", K.box(a, 0, z0, b - a, E, h), "pinhole-panel-ply-18")
     half = lambda x: "back-1" if x < t.PWP_JOINT_X else "back-2"
+    for i, (x, z) in enumerate(((x, z) for x in t.PWP_STUD_X for z in t.PWP_STUD_Z), 1):
+        P.wall_stud(out, f"wall-stud-{i}", "Filter board", x, z, E, half(x))
     sf, r0 = t.FILTER_STANDOFF_T, t.FILTER_BRACKET_W / 2
     zc = t.PWP_FILTER_CAP_Z
     for n, fx in enumerate((t.PWP_FILTER_X1, t.PWP_FILTER_X2, t.PWP_FILTER_X3), 1):
@@ -133,7 +139,7 @@ def joined(ruby):
 
 
 COVERED = ("Rear panel (18mm", "Pump-mount ply shirt", "Shirt-to-panel spacer block", "Drain-riser upper spine", "Drain-riser lower spine", "Mouth spine board",
-           "Mouth spine rear cleat", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply), half 1", "Wall backing (18mm ply), half 2", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
+           "Mouth spine rear cleat", "Drain-riser upper spine cleat", "Spine cleat screw", "Filter board wall stud", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply), half 1", "Wall backing (18mm ply), half 2", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
            "3W-DV-02 mounting block", "ACC-02 cradle block", *(f"Filter F{n} {q}" for n in (1, 2, 3) for q in ("standoff block", "bracket ear")))
 GHOST = ("arrow (ghost)", "handle swing")
 

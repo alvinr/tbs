@@ -60,7 +60,7 @@ Each has a before/after picture; the path is under *Details*.
 | 77 | Upper near board's lower brackets: 5mm into the Blue #1 pallet | Move the pair up 175mm |  |
 | 78 | Slot strip (from 55): runs 4mm over the transport eye | Notch its lower edge round the eye |  |
 | 79 | Blue supply pipe along the tray: its five wall clips sit 3mm past the tray rim's face | Move the pipe and clips 5mm toward the wall |  |
-| 80 | Pipe clip blocks: in eight places two neighboring wood blocks overlap | One shared block under each pair |  |
+| 80 | Neighboring pipe clips: in eight places their wood blocks overlap, and in ten a screw sits behind the next pipe | One shared block per pair, with the left clip turned round |  |
 | 81 | P-03 and P-05 switch cables: their clips overlap 4mm | Set one clip 20mm higher |  |
 
 ### Adopting build123d
@@ -794,13 +794,17 @@ Each has a before/after picture; the path is under *Details*.
 - **To buy:** None.
 - **Now:** nothing changed yet.
 
-### 80. Overlapping clip blocks
+### 80. Neighboring pipe clips: blocks and screws
 
-- **Problem:** Each pipe clip sits on its own 50mm-wide plywood block. Where two pipes run 34 or 40mm apart, the blocks overlap by 16 or 10mm: three places on the filter
-  skid (X4,380–4,464mm) and five at the valve station in the corridor.
+- **Problem:** Two things, where pipes run 34 or 40mm apart. Each clip has its own 50mm-wide plywood block, and in eight places the two blocks overlap by 16 or 10mm.
+  All clip tabs also point the same way, so in ten places the left clip's screw sits behind the next pipe or its clip and can't be driven or taken out.
+- **Where:** Filter skid, three pairs (X4,380–4,464mm): blocks and screws. Valve station in the corridor, five pairs: all five blocks, and four of the screws (the fifth
+  pair's clips are at different heights). Lower far pump board, three pairs (X4,866 and 4,900mm): screws only.
 - **Since when:** 2026-12-19 or earlier.
-- **Choices:** (a) as proposed; (b) cut each block narrower, which leaves too little wood round the screw.
-- **Recommendation:** (a). One block, 84 or 90mm wide, carries both clips. Nothing else is in the way.
+- **Choices:** (a) as proposed; (b) fit the left clip first and the second pipe after it, which means taking a pipe out to reach a screw.
+- **Recommendation:** (a). Turn the left clip round so both tabs point outward, and put one block under the pair: 93mm wide on the skid, 99mm in the corridor. It fits at
+  all eight, with a straight run for the screwdriver at every screw. At the IBC-1 pair the block starts flush with the board's edge, against the bracket. The nearest other
+  block is 10mm away. On the pump board the left clips only turn round; they have no block.
 - **To buy:** None; the blocks are plywood offcuts.
 - **Now:** nothing changed yet.
 

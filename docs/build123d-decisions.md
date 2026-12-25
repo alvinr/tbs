@@ -7,7 +7,7 @@ Write **Y** (take the recommendation) or **N** plus a word on what you want inst
 fine too. The numbers are fixed; each has its problem, choices and today's state under *Details*. Nothing here has been applied beyond
 what its *Now* line says.
 
-**Status:** all systems converted (2026-12-24); your answers are in and applied (2026-12-25), except 37, which waits for 56, and 43 (proposals to follow). What was done is at the end.
+**Status:** all systems converted (2026-12-24); your answers are in and applied (2026-12-25), except 37, which waits for 56, and 43, whose proposals are 57 to 73. What was done is at the end.
 
 ## Decisions
 
@@ -37,6 +37,23 @@ Each has a before/after picture; the path is under *Details*.
 | 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board |  Y|
 | 55 | Hinged panel: close the 15mm slot under the leaf's top rail? | Yes: an HDPE strip across the outside | Y |
 | 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | |
+| 57 | Electrical backboard to the wall (from 43): how to fix it? | Onto the flats, 18mm further in; 8 weld studs | |
+| 58 | Side lips to the backboard (from 43): how to fix it? | 8 screws per lip, from the back | |
+| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | 4 bolts each, from the front | |
+| 60 | Battery shelf (from 43): how to fix it? | Steel angle under two edges | |
+| 61 | Battery packs (from 43): how to fix it? | One cam strap round each | |
+| 62 | Inverter (from 43): how to fix it? | Its own four feet, 4 screws | |
+| 63 | Battery contactor (from 43): how to fix it? | On an 18mm block, 4 × M6 | |
+| 64 | Solar controller (MPPT) (from 43): how to fix it? | 4 screws into the cross-member | |
+| 65 | Four battery switches (pumps, inverter, PV, main) (from 43): how to fix it? | Set into the fascia, 4 screws each | |
+| 66 | Fuse box (IP65) (from 43): how to fix it? | Back to the board on washers, 4 × M6 | |
+| 67 | Upper spine to the rear panel (from 43): how to fix it? | 3 cleats, screwed | |
+| 68 | Lower and mouth spine cleats (from 43): how to fix it? | 4 screws per cleat | |
+| 69 | Filter board to the wall (from 43): how to fix it? | 18 weld studs on the flats | |
+| 70 | Power-panel cover hood (from 43): how to fix it? | 4 lengths of M6 rod, welded on | |
+| 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | |
+| 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 16 rivets per fan | |
+| 73 | Hinged panel: inside center skin (from 43): how to fix it? | 42 rivets and a sealant bead | |
 
 ### Adopting build123d
 
@@ -439,7 +456,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** These have no fastener on any sheet or list. Electrical: backboard to wall, side lips, fascia, battery shelf, battery, inverter, contactor, MPPT, switches, and the IP65 box, which floats 12mm off the board. Water: upper spine to rear panel, spine cleats, ply to wall. Other: pan hood, shelf anchor welds, fan duct to its leg, the hinged panel's inside center skin.
 - **Choices:** (a) I propose each one; (b) you specify them.
 - **Recommendation:** (a).
-- **Now:** left out, except the pan hood, drawn on M6 studs.
+- **Now:** proposed, one row each, as 57 to 73. Nothing is drawn until you answer them.
 
 ### 44. Adopt build123d for the whole project
 
@@ -540,7 +557,158 @@ Each has a before/after picture; the path is under *Details*.
   behind each door is set by the real hinges, so measure it: the bolt heads need at least 15mm.
 - **Now:** not drawn. The light-trap model still has its doors open at 180°, and the overview has none.
 
+### 57. Electrical backboard to the wall
 
+- **Problem:** The model has the 18mm board inside the wall: its back is at Yd −18, but the wall's inner flats are at Yd 0. It also has no fixing.
+- **Choices:** (a) as proposed; (b) keep the board where it is and cut it into strips between the flats.
+- **Recommendation:** (a). Move the board onto the flats, with everything on it 18mm further into the room, and hold it on 8 M6×30 weld studs (4 on each of the 2 flats behind it), each with an Ø18 washer and a nyloc nut. No hole goes through the wall. The board is drilled after the flats are measured. On the current model the move clears everything except three small things, which I would change with it: the lip's notch for the BV-05 handle (1.3mm deeper), the cable riser's bottom end, and the board's notch over a walkway plate.
+- **Load:** About 50kg with both packs. At 0.8g along the wall that is 49N per stud, plus about 60N of pull. I assumed only 1,000N per stud on the 1.6mm sheet; pull-test one on scrap first.
+- **To buy:** M6×30 weld studs, one 100-pack for 57 and 69 (est. $20–35). The stud-welder rental is already listed.
+- **Now:** nothing changed yet.
+
+### 58. Side lips to the backboard
+
+- **Problem:** Nothing holds the two side lips to the board.
+- **Choices:** (a) as proposed; (b) angle brackets inside the corners.
+- **Recommendation:** (a). #8 × 2in flat-head wood screws (`wood-screw-8x2`) from the back of the board, heads flush, 192mm apart, 16 in all, on a glue line. They go in before the board is hung.
+- **Load:** About 20kg on the left lip at 0.8g: 20N per screw against about 370N in plywood edge.
+- **To buy:** None: 22 of the 100-pack used.
+- **Now:** nothing changed yet.
+
+### 59. Fascia and MPPT cross-member to the lips
+
+- **Problem:** Both sit in 9mm grooves in the lips with nothing to hold them. The fascia has to come off to reach the wiring.
+- **Choices:** (a) as proposed; (b) screws through the lips' outside faces, but only 32mm is free beside the shelf.
+- **Recommendation:** (a). 8 clips cut from 1×1×3/16in angle, 50mm long and tapped M6, each on the lip's inside face with 2 #14 × 3/4in screws (`pclip-screws`). M6×25 pan-head screws (`panel-machine-screws`) go through the fascia and cross-member from the front, 4 each.
+- **Load:** A 200N pull on a switch handle is 50N per screw.
+- **To buy:** None: 0.4m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`), which has over 0.8m spare.
+- **Now:** nothing changed yet.
+
+### 60. Battery shelf
+
+- **Problem:** The shelf for the optional second pack touches the lip and the backboard but is not fixed to either.
+- **Choices:** (a) as proposed; (b) a plywood leg under the free corner, in the cable gap.
+- **Recommendation:** (a). 1×1×3/16in angle under the left edge (200mm) and the back edge (100mm), with 10 #14 × 3/4in screws: 5 up into the shelf, 3 into the lip, 2 into the backboard.
+- **Load:** 9.7kg at a 2g bump is 190N, or 38N per screw. The load sits right on the line between the two supports' ends, so the upward screws also stop the free corner dipping.
+- **To buy:** None: 0.3m from the same stick as 59.
+- **Now:** nothing changed yet.
+
+### 61. Battery packs
+
+- **Problem:** Nothing stops a pack sliding out in transport.
+- **Choices:** (a) as proposed; (b) the Renogy tray and strap, but its size isn't published in our manual.
+- **Recommendation:** (a). One 1in cam-buckle strap round each pack at mid-height, through 2 slots in the backboard. It lies in 2mm grooves in the lip and in the board's back, so the packs stay where they are. The maker allows other mounting methods besides its own tray.
+- **Load:** 9.7kg at 0.8g is 76N per strap. Check the strap's rating on its label.
+- **To buy:** one more Husky 4-pack (`solar-stow-straps`, $10.98): the solar panels use all four of the listed ones.
+- **Now:** nothing changed yet.
+
+### 62. Inverter
+
+- **Problem:** No screws are listed for its four feet.
+- **Choices:** (a) as proposed; (b) M4 bolts and tee-nuts, a new part.
+- **Recommendation:** (a). 4 #6 × 5/8in rounded-head screws (`panel-apron-latch-screws`) with M5 washers, through the 5mm slots on 166 × 166mm centers. The tips stop inside the board.
+- **Load:** I assumed 3kg: at 0.8g that is 6N per screw.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 63. Battery contactor
+
+- **Problem:** It is drawn 15mm off the board with nothing behind it.
+- **Choices:** (a) as proposed; (b) flat on the board, which moves its cable run.
+- **Recommendation:** (a). An 18mm plywood block behind it, held by 4 #8 × 1-1/4in screws from the back of the board. The contactor bolts to the block with 4 M6×25 pan-head screws into M6 tee-nuts (`tnut-m6`) set in the block's back. It ends up 3mm further out than drawn.
+- **Load:** The stiff 2/0 cables decide this one, not the weight, so it gets M6 bolts rather than wood screws. The drawing doesn't give the foot's hole size or thickness: check that M6 fits on delivery.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 64. Solar controller (MPPT)
+
+- **Problem:** No screws are listed for it.
+- **Choices:** (a) as proposed; (b) M5 bolts and tee-nuts.
+- **Recommendation:** (a). 4 #6 × 5/8in rounded-head screws with M5 washers. The datasheet doesn't show the holes, so mark them from the unit.
+- **Load:** 1.3kg: under 5N per screw.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 65. Four battery switches (pumps, inverter, PV, main)
+
+- **Problem:** They are drawn 46mm proud. That matches Blue Sea's front-panel mounting, which needs a Ø67 hole, but the fascia only has small cable holes.
+- **Choices:** (a) as proposed; (b) on the surface: no big holes, but the switches stand 64mm proud.
+- **Recommendation:** (a). Cut a Ø67 hole for each switch and fix it with 4 #8 × 1in flat-head screws (`wood-screw-8x1`) and finishing washers on 55.25mm centers, 16 in all.
+- **Load:** Hand loads only. Blue Sea calls for #10 screws; #8 is a little smaller and already in the list.
+- **To buy:** None: 20 of the 100 screws used. The finishing washers are shared with the pump feet.
+- **Now:** nothing changed yet.
+
+### 66. Fuse box (IP65)
+
+- **Problem:** It hangs 12mm off the board. The parts list already has its four M6 screws and tee-nuts, but they are too short to reach across that gap.
+- **Choices:** (a) as proposed; (b) keep the 12mm gap with a plywood packer and longer screws.
+- **Recommendation:** (a). Bring it back to 4.8mm off the board: 3 Ø18 washers (`filter-washer`) behind each corner, with the listed M6×25 screws and tee-nuts. The washers keep the screw tips inside the board. Seal the four holes in the box.
+- **Load:** Light: a few newtons per screw.
+- **To buy:** None: 12 washers from the 100-pack.
+- **Now:** nothing changed yet.
+
+### 67. Upper spine to the rear panel
+
+- **Problem:** The board only butts against the panel. The lower spine has cleats; this one has none.
+- **Choices:** (a) as proposed; (b) steel angle brackets.
+- **Recommendation:** (a). 3 cleats like the lower spine's (35 × 18 × 100mm, at Z1580, 1800 and 2040). Each takes 2 #8 × 2in screws through the rear panel and 2 #8 × 1-1/4in through the spine.
+- **Load:** About 11kg with full pipes (estimate). A 0.5g sideways load puts about 125N on each panel screw, against about 370N.
+- **To buy:** None: plywood offcuts.
+- **Now:** nothing changed yet.
+
+### 68. Lower and mouth spine cleats
+
+- **Problem:** The 3 cleats are drawn with no screws.
+- **Choices:** (a) as proposed; (b) glue as well, but the boards then can't be taken apart.
+- **Recommendation:** (a). The same as 67: 2 #8 × 2in through the rear panel and 2 #8 × 1-1/4in through the spine, for each cleat.
+- **Load:** Lower spine, about 12kg (estimate): about 170N per panel screw, against about 370N.
+- **To buy:** None. With 58 and 67, 34 of the 100 #8 × 2in screws are used.
+- **Now:** nothing changed yet.
+
+### 69. Filter board to the wall
+
+- **Problem:** The board sits hard on the wall's flats but nothing holds it there.
+- **Choices:** (a) as proposed; (b) M12 bolts through the wall, each with a sleeve and sealant.
+- **Recommendation:** (a). 18 M6×30 weld studs, 3 on each of the 6 flats, with Ø18 washers and nyloc nuts, as in 57. The rows are at Z350, 1150 and 2200, clear of the pipes and housings on the current model. Drilled after the flats are measured.
+- **Load:** About 105kg with full filters and the three stowed solar panels (estimate): 46N per stud at 0.8g, plus about 40N of pull.
+- **To buy:** The same stud pack as 57 (26 of 100 used).
+- **Now:** nothing changed yet.
+
+### 70. Power-panel cover hood
+
+- **Problem:** It is drawn on four M6 studs about 100mm long, which nobody has specified.
+- **Choices:** (a) as proposed; (b) side flanges on short weld studs, but the nuts would be hard to reach.
+- **Recommendation:** (a). 4 pieces of M6 threaded rod, 100mm long, fillet welded to the inside of the face plate without drilling it, so no light or water gets in. The listed M6 washers and nyloc nuts hold the hood.
+- **Load:** A sheet-metal cover: a few newtons.
+- **To buy:** M6 threaded rod, 0.5m (est. $3–6).
+- **Now:** nothing changed yet.
+
+### 71. Shelf wall plates: welds
+
+- **Problem:** The plates are called up as welded, with no size or length.
+- **Choices:** (a) as proposed; (b) weld all round, with more risk of burning through or warping the sheet.
+- **Recommendation:** (a). 3mm fillets, top and bottom: 40mm long where the hinge plate crosses each flat (at least 2 flats), and 50mm long on each chain plate. The chain plates move onto flats after measuring (53).
+- **Load:** 91N per chain with 25kg on the shelf. Even one 40mm weld on the 1.6mm sheet carries thousands of newtons.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 72. Fan duct to its wall flange, both fans
+
+- **Problem:** The duct touches its 5mm flange with nothing joining them.
+- **Choices:** (a) as proposed; (b) weld, which burns off the zinc and can't join steel to Fan A's aluminum.
+- **Recommendation:** (a). Turn the duct's wall end out 12mm, cut away at the corners and at Fan B's two M8 bolts. Fix it with 16 1/8in stainless rivets per fan (97525A425; 5.8mm grip, inside its 4.8–6.35mm range) and a sealant bead to keep light out.
+- **Load:** About 2.5kg of fan and plate on the end of a 300mm duct (estimate): about 20N per rivet at a 2g bump.
+- **To buy:** One more 100-pack of 97525A425 ($13.83), shared with 73.
+- **Now:** nothing changed yet.
+
+### 73. Hinged panel: inside center skin
+
+- **Problem:** The outside skin has its rivets; the inside one has none.
+- **Choices:** (a) as proposed; (b) screws, if you want the skin to come off.
+- **Recommendation:** (a). 42 of the same rivets, 17 down each side post and 8 along the top rail, about 120mm apart, with the same DP8010 bead behind the edges. The grip is 6.2mm, close to the rivet's 6.35mm limit, as on the outside skin.
+- **Load:** About 5kg of skin: the spacing is for the light seal, not strength.
+- **To buy:** In the pack under 72: 74 rivets for both, and 13 are spare now.
+- **Now:** nothing changed yet.
 
 ## Errors found in today's drawings and models
 

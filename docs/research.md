@@ -23,6 +23,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 146 sheets and the made parts of all 11 models come
   from the definitions. Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
 - [ ] **Answer the decisions** in `docs/build123d-decisions.md`: 48 questions, then 70 errors in today's drawings and models to fix on `tidy-up`.
+- [ ] **Fan holes at the merge** (decision 32): `tidy-up` has the fix, uncommitted until its SketchUp re-send. Point `FAN_SCREW` in
+  `src/cad/vent_def.py` at its new `FAN_HOLES` constant; `FAN_HOLE_SP_V` is gone there.
 - [ ] **After the merge:** move the bought parts and pipes from the 3D scripts to definitions, and the `src/cad` fastener catalog into the constants.
 - [ ] **Drum questions the trial raised**, for `tidy-up` once decided (each is in today's 3D or parts list, not only in the trial):
   - The two brush holders at the opening edges sit on top of the opening-edge channels: same angle, 40° each side of the opening.

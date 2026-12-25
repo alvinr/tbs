@@ -3,7 +3,7 @@
 """film_notes.py — the notes block of each film-plane sheet; every number comes from the constants or the definition."""
 import film_def as D
 import fp_corner_load as fl
-from tbs_constants import (CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CORNER_PLATE_CUT, CORNER_PLATE_HOLE_EDGE,
+from tbs_constants import (FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_BR_SEAT_W, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CORNER_PLATE_CUT, CORNER_PLATE_HOLE_EDGE,
                            CORNER_PLATE_HOLE_P0, CORNER_PLATE_HOLE_SP, CORNER_PLATE_LEG, CORNER_PLATE_T, C_WID, FP_BRAKE_SEAT_SCREW_L,
                            FP_BRAKE_SEAT_SCREW_UP, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_BR_BEAM_SEAT_T, FP_BR_CLEAT_UP_H, FP_BR_PLATE_ARM_DROP,
                            FP_BR_PLATE_W, FP_BR_RAIL_SEAT_T, FP_CLEVIS_BOLT_H, FP_CLEVIS_END_R, FP_CLEVIS_LEG_H, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X,
@@ -204,7 +204,7 @@ def f4():
         f"2. MOUNT DEEP — the {fmt_stock(XSLIDE_BAR_W)} bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{XBAR_SF[0]:.1f} deep at W/2 vs "
         f"≈{XBAR_SF[2]:.1f} flat, which fails even statically).",
         "3. LINERS: the X carriage slot holds 2 UHMW pads (View D, one each bar face) + the brass GIB on the film-side edge "
-        "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). Cut the pads from 1/8in UHMW "
+        "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). The 4 front X pads and all 4 Z pads take a hole for the lock lever's stud (F5). Cut the pads from 1/8in UHMW "
         f"sheet, the gib from {fmt_in(XSLIDE_GIB_W)} × {fmt_in(XSLIDE_GIB_T)} brass flat; {FP_GIB_SCREW_N}× M6×{FP_GIB_SCREW_L} flat-tip set screws press each gib (F5). The gib drag holds the gravity (Z) axis while the slide levers are set.",
         f"4. MOUNTING: carriage plate → J1 spacer = {len(FP_J1_SCREW_Z)}× M8×{FP_J1_SCREW_L} flat-head from the plate's rail side ({fmt_mm(FP_J1_SCREW_ENGAGE)} of thread in the 6061); Z bar → spacer = 3× M6×12 flat-head from "
         f"the bar face (both flush). The Z carriage's open face slides in the spacer's front-face plane, so the spacer can be wider than the bar. "
@@ -232,7 +232,7 @@ def f5():
         "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
         f"No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress {XBAR_SF[3]:.0f} MPa at the full-length lever (safety factor {XBAR_SF[4]:.1f}, {XBAR_SF[5]:.1f} at 2× dynamic).",
         f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
-        f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Set the pose, then lock; the gibs only drag.",
+        f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Cut each lever's 16mm stud to {fmt_mm(FP_LOCK_STUD_L)}: it passes the {fmt_dia(FP_LOCK_PAD_HOLE_D)} hole in the pad (F4) and grips the bar with the hub still {fmt_mm(FP_LOCK_STUD_L - FP_ZLOCK_REACH)} (Z) or {fmt_mm(FP_LOCK_STUD_L - FP_XLOCK_REACH)} (X) off the carriage. Set the pose, then lock; the gibs only drag.",
         "6. Break all edges 0.5mm. General tolerance ±0.2mm on machined features; the outside faces are the bar as rolled (304 bar tolerance), not toleranced here; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
 
@@ -313,7 +313,7 @@ def f11():
     W, H = FP_BR_PLATE_W, FP_RAIL_ZC_BOT + FP_RAIL_WEB / 2 + 5 - RWK_ARM_TOP + FP_BR_PLATE_ARM_DROP
     seat_t, cleat_d = FP_BR_BEAM_SEAT_T, D.BR_SEAT_D
     cw = RWK_X_R + RWK_UPSTAND_T - (RAIL_X_R + FP_CORNER_SEAT_PLATE_W / 2 - W)
-    rseat = (0, 0, D.BR_SEAT_W, FP_BR_RAIL_SEAT_T, D.BR_SEAT_D)
+    rseat = (0, 0, FP_BR_SEAT_W, FP_BR_RAIL_SEAT_T, D.BR_SEAT_D)
     return [
         "BR COMBINED CORNER PLATE — 2 OFF (near + far wall, X = RAIL_X_R) · A36 · shared by the BR film rail and the walkway right beam:",
         f"1. PLATE {fmt_num(W)}×{fmt_num(H)}mm × {fmt_in(WALKWAY_WIDE_BRACKET_T)} + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",

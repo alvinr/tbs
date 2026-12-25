@@ -15,7 +15,6 @@ PT, PB, GT = t.PDH_PLATE_T, t.PDH_PLATE_B_T, t.PDH_GASKET_T_INST
 CAR0 = PB + t.PDH_WASHER_T                                # carrier's scene face
 CAR1 = CAR0 + t.PDH_DISC_T                                # its camera face, where the shim is and the ring bears
 AD0 = -GT - t.PDH_ADAPT_T                                 # adapter's face on the wall
-SHIM_T, SHIM_D = 0.1, 20                                  # drawn sizes: the registry does not give the shim's
 RUBBER = "#5A3020"
 
 
@@ -42,7 +41,7 @@ def holder(on_wall=True):
     add("washer", "Neoprene light-seal washer", disk(PB, t.PDH_WASHER_T, t.PDH_WASHER_OD, t.PDH_WASHER_ID), "neoprene", "pdh-washer", RUBBER)
     csk = K.cone((0, CAR0, 0), (0, 1, 0), t.PDH_CARRIER_CSK_D / 2, t.PDH_CARRIER_BORE / 2, t.PDH_DISC_T)
     add("carrier", "ICP-02 Pinhole carrier", K.cut(disk(CAR0, t.PDH_DISC_T, t.PDH_DISC_OD), csk), "6061", "pdh-pinhole-discs", "#9AA0A8")
-    add("shim", "Pinhole shim", disk(CAR1, SHIM_T, SHIM_D, t.PDH_PINHOLE_D), "stainless", "pdh-pinhole-discs", "#2A2A2A")
+    add("shim", "Pinhole shim", disk(CAR1, t.PDH_SHIM_T, t.PDH_SHIM_OD, t.PDH_PINHOLE_D), "stainless", "pdh-pinhole-discs", "#2A2A2A")
     add("ring", "ICP-03 Retaining ring", disk(CAR1, t.PDH_RING_T, t.PDH_RING_OD, t.PDH_RING_ID), "6061", "pdh-ring-stock", "#BFC6D0", moves=True)
     if on_wall:
         add("adapter", "Wall-frame adapter", disk(AD0, t.PDH_ADAPT_T, t.PDH_ADAPT_OD, t.PDH_ADAPT_APT), "steel", "", ST, make="context")

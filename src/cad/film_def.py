@@ -250,8 +250,8 @@ def combined(P, J):
         ly, lz = wall + s * t.RWK_LOCK_YD_PLATE, (t.RWK_ARM_BOT + t.RWK_ARM_TOP) / 2
         add("cleat", f"Walkway beam seat + upstand ({end})", K.cut(across("y", cleat, face, s * BR_SEAT_D), cyl("x", up - 1, ly, lz, t.RWK_LOCK_CLR_D / 2, t.RWK_UPSTAND_T + 2),
                                                                   cyl("x", up - 1, ly, lz, t.RWK_LOCK_SPOT_D / 2, 1 + t.RWK_LOCK_SPOT_DEPTH)), "steel", "wall-seat-saddle-10mm", ST)
-        add("seat", f"BR rail seat ({end})", bx(t.RAIL_X_R - BR_SEAT_W / 2, t.RAIL_X_R + BR_SEAT_W / 2, face, face + s * BR_SEAT_D, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb), "steel", "wall-seat-saddle-10mm", ST)
-        f, seats = t.J2_FILLET, ((x0, up + t.RWK_UPSTAND_T, sz0, t.RWK_ARM_BOT), (t.RAIL_X_R - BR_SEAT_W / 2, t.RAIL_X_R + BR_SEAT_W / 2, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb))
+        add("seat", f"BR rail seat ({end})", bx(c.cx - t.FP_BR_SEAT_W / 2, c.cx + t.FP_BR_SEAT_W / 2, face, face + s * BR_SEAT_D, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb), "steel", "wall-seat-saddle-10mm", ST)
+        f, seats = t.J2_FILLET, ((x0, up + t.RWK_UPSTAND_T, sz0, t.RWK_ARM_BOT), (c.cx - t.FP_BR_SEAT_W / 2, c.cx + t.FP_BR_SEAT_W / 2, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb))
         welds = [fillet("x", (face, lo), s * f, -f, a, b - a) for a, b, lo, _ in seats]
         welds += [K.bar([(e, face, lo), (e + q * f, face, lo), (e, face + s * f, lo)], (0, 0, hi - lo)) for a, b, lo, hi in seats for e, q in ((a, -1), (b, 1)) if e != x0]
         add("weld", f"Combined plate welds ({end})", K.join(*welds), "steel", "", "#CC4422", make="weld")
@@ -262,7 +262,7 @@ def combined(P, J):
         bolt_row(J, [(c.cx, face + s * y, c.zb + t.FP_RAIL_WALL_T) for y in t.FP_BR_SEAT_SCREW_YD], "BR seat screw", "92125A280", "fp-br-rail-screw", (0, 0, -1), ["BR-rl-rail"], t.FP_RAIL_WALL_T, g + "seat", moves=False)
 
 
-BR_SEAT_W, BR_SEAT_D = 60, 55
+BR_SEAT_D = 55
 
 
 # ── the skate ──
@@ -398,7 +398,7 @@ def slides(c, P, J):
     h = c.zcz[1] - c.zcz[0]
     zl = (c.zin, c.zy0 + t.FP_ZLOCK_Y, c.zcz[1] - ZLOCK_END)
     add(zg + "carriage", f"Z (tilt) carriage ({c.tag})", K.cut(K.prism(prof, c.zcz[0], h), cyl("x", zl[0] + s, zl[1], zl[2], 2.5, -s * (abs(c.zin - floor) + 2))), "stainless", "fp-z-carriage-stock", CAR)
-    add(zg + "pad", "Z carriage UHMW pad", bx(c.gi, c.gi + s * U, ya, yb, *c.zcz), "UHMW", "fp-pad-stock", POLY)
+    add(zg + "pad", "Z carriage UHMW pad", K.cut(bx(c.gi, c.gi + s * U, ya, yb, *c.zcz), cyl("x", c.gi - s, zl[1], zl[2], t.FP_LOCK_PAD_HOLE_D / 2, s * (U + 2))), "UHMW", "fp-pad-stock", POLY)
     # the purple way, butt-welded to it (J2)
     add(zg + "xway", f"X (swing) way ({c.tag})", bx(c.zin, c.pend, c.py0, c.py0 + bt, *c.pz), "stainless", "fp-cross-slide", PURPLE)
     f, (z0, z1) = t.J2_FILLET, c.pz
@@ -415,7 +415,10 @@ def slides(c, P, J):
     xl_at = (c.jx, c.xy0, film - c.sz * t.FP_XLOCK_FROM_FILM)
     add(xg + "carriage", f"X (swing) carriage ({c.tag})", K.cut(K.prism(plan, c.xcz[0], t.XSLIDE_X_CARR_H), slot, cyl("y", c.jx, c.xy0 - 1, xl_at[2], 2.5, t.XSLIDE_X_SLOT_WALL + 2)), "stainless", "fp-xz-carriage-stock", CAR)
     for key, y in (("pad-front", sy0), ("pad-back", c.py0 + bt)):
-        add(xg + key, "X carriage UHMW pad", bx(xl, xr, y, y + U, z0, z1), "UHMW", "fp-pad-stock", POLY)
+        pad = bx(xl, xr, y, y + U, z0, z1)
+        if key == "pad-front":
+            pad = K.cut(pad, cyl("y", c.jx, y - 1, xl_at[2], t.FP_LOCK_PAD_HOLE_D / 2, U + 2))
+        add(xg + key, "X carriage UHMW pad", pad, "UHMW", "fp-pad-stock", POLY)
     gib = c.out(t.FP_XBAR_GAP)
     add(xg + "gib", "X carriage gib", bx(xl, xr, sy0, sy0 + t.XSLIDE_GIB_W, gib, gib + c.sz * t.XSLIDE_GIB_T), "brass", "fp-gib-stock", BRASS)
     bolt_row(J, [(c.jx + q * t.FP_GIB_SCREW_X, c.py0 + bt / 2, gib + c.sz * (t.XSLIDE_GIB_T + t.FP_GIB_SCREW_L)) for q in (-1, 1)], f"{c.tag} gib screw", "92605A127", "fp-way-stop-screw", (0, 0, -c.sz), [xg + "carriage"], t.FP_GIB_SCREW_L)
@@ -423,9 +426,9 @@ def slides(c, P, J):
     add(xg + "hanger", f"Hanger plate ({c.tag})", K.cut(bx(c.jx - hw, c.jx + hw, c.hy0, c.hy1, *hz), cyl("y", c.jx, c.hy0 - 1, c.jz, HANGER_BORE / 2, t.FP_HANGER_T + 2)), "stainless", "fp-hanger-plate", ST)
     bolt_row(J, [(c.jx + q * t.FP_HANGER_BOLT_X, c.hy1, sum(c.xcz) / 2) for q in (-1, 1)], f"{c.tag} hanger screw", "92125A212", "fp-hanger-screw", (0, -1, 0), [xg + "hanger"], t.FP_HANGER_T, xg + "carriage", tap=10)
     if c.tag == "BL":
-        lever(c, P, J, xg, "X lock lever", xl_at, (0, 1, 0), (s, 0, 0), t.XSLIDE_X_SLOT_WALL)
+        lever(c, P, J, xg, "X lock lever", xl_at, (0, 1, 0), (s, 0, 0), t.XSLIDE_X_SLOT_WALL, t.FP_XLOCK_REACH)
     if c.low:
-        lever(c, P, J, zg, "Z lock lever", zl, (-s, 0, 0), (0, -1, 0), abs(c.zin - floor))
+        lever(c, P, J, zg, "Z lock lever", zl, (-s, 0, 0), (0, -1, 0), abs(c.zin - floor), t.FP_ZLOCK_REACH)
     rod_end(c, P, J)
 
 
@@ -433,8 +436,11 @@ ZLOCK_END = t.FP_LOCK_LEVER_HUB_D / 2 + 3                 # Z lock from the carr
 HANGER_PAST, HANGER_BORE, HANGER_CSK = 15, 13, 10.4       # plate past the rod-end bore; the bore; M5 head sinks
 
 
-def lever(c, P, J, g, name, at, d, arm, wall):
-    """Adjustable clamping handle on a tapped wall: the stud and hub are the joint's fastener, the handle a part."""
+def lever(c, P, J, g, name, at, d, arm, wall, reach):
+    """Adjustable clamping handle on a tapped wall: the stud and hub are the joint's fastener, the handle a part.
+    Drawn tight: the stud's tip on the bar, the hub standing off the face by what the stud has left."""
+    off = t.FP_LOCK_STUD_L - reach
+    at = tuple(a - q * off for a, q in zip(at, d))
     n = [k for k in range(3) if d[k]][0]
     a = [k for k in range(3) if arm[k]][0]
     b, W, T0, L, HT, hub = 3 - n - a, 10, 8, t.FP_LOCK_LEVER_ARM, t.FP_LOCK_LEVER_H, t.FP_LOCK_LEVER_HUB_H
@@ -446,7 +452,7 @@ def lever(c, P, J, g, name, at, d, arm, wall):
         q[b] -= W / 2
         pts.append(tuple(q))
     P.append(Part(g + "handle", name + f" ({c.tag})", K.bar(pts, tuple(W if k == b else 0 for k in range(3))), "nylon", "fp-lock-lever", LEVER, moves=True, make="bought"))
-    J.append(Joint(f"{c.tag} {name}", "6267T43", "fp-lock-lever", at, d, [g + "carriage"], wall, hole=5.0))
+    J.append(Joint(f"{c.tag} {name}", "6267T43", "fp-lock-lever", at, d, [g + "carriage"], wall + off, hole=5.0))
 
 
 def rod_end(c, P, J):
@@ -650,4 +656,4 @@ SWAP = {"old": r"(?!.*turn arrow)(Acetal (roller|skate wheel) Ø|(Load|Keeper) (
                r"Frame-corner bolt|TR brake |U-rail |U-channel rail |Rail (joint|far flange|seat screw)|Bridge screw M6|FP far-left|Saddle |Seat (dowel|thumb screw)|Rack-back stop|BR rail screw|"
                r"Film frame|Film-plane ACM|Film Plane Screen|ACM film-panel corner)",
         "anchor": ("Carriage plate (bolted to skate axles) BL", "BL-sk-plate"), "build": {"ghost": True, "plates": False}, "like": {},
-        "skip": ("wall-", "frame-fr-strip", "frame-fr-magnet", "frame-fr-knob")}
+        "skip": ("wall-",)}

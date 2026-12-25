@@ -430,7 +430,7 @@ def f11():
     x1 = t.RAIL_X_R + t.FP_CORNER_SEAT_PLATE_W / 2
     x0, z0, z1 = x1 - t.FP_BR_PLATE_W, t.RWK_ARM_TOP - t.FP_BR_PLATE_ARM_DROP, c.zt + 5
     hx, hz = (x0 + 20, x1 - 20), (t.RWK_ARM_TOP - t.FP_BR_PLATE_BOLT_DROP, c.zt - 15)
-    up, sz, s0, s1, rs = t.RWK_X_R, t.RWK_ARM_BOT - t.FP_BR_BEAM_SEAT_T, t.RAIL_X_R - D.BR_SEAT_W / 2, t.RAIL_X_R + D.BR_SEAT_W / 2, c.zb - t.FP_BR_RAIL_SEAT_T
+    up, sz, s0, s1, rs = t.RWK_X_R, t.RWK_ARM_BOT - t.FP_BR_BEAM_SEAT_T, c.cx - t.FP_BR_SEAT_W / 2, c.cx + t.FP_BR_SEAT_W / 2, c.zb - t.FP_BR_RAIL_SEAT_T
     y0 = 150
     a = about(s, 56, y0, 150, 206, k, (x0 + x1) / 2, (z0 + z1) / 2)
     s.title(131, 392, "A — FRONT  (inboard face, far-wall plate)")

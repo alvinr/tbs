@@ -51,6 +51,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Walkway brackets on the wall's flats.** The near and far brackets stand on inner flats of the corrugation, up to 556mm apart, with
   their lower bolts at ±22mm so every crush sleeve bears on flat sheet. Tube seats carry the four deck ends, the near deck is three
   panels, and the grating check uses the real 1½in-mesh table. One constant sets where the flats fall: measure the container first.
+- **Film plane fixes.** The BR rail seat stands under its rail (X4624). The slide levers' studs are cut to 10.5mm and pass a hole in the pad, so they
+  grip the bar. The pinhole shim's size is now a marked placeholder to fill in when it is bought.
 - **Pivot-corner light gap closed.** A plate and seals swing with the leaf up to the pivot line, and a fixed plate closes the rest.
 - **Evaporative cooler stowed turned.** It stands with its narrow side along the wall, clear of the parked panel and the stays.
 - **Hinged-panel report: self-hosted 3D model.** The light-trap model is served from the site (`docs/models3d/`) in place of the

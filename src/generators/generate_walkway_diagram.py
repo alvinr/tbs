@@ -36,7 +36,7 @@ from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import tray_rim_top_z, spray_beam_top_z, PROC_TRAY_SLOPE, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
 from tbs_constants import RWK_CRANK_DX, SWING_LOCK_DEG, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_H, WALKWAY_GRATE_T
 from tbs_constants import RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y1, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS
-from tbs_constants import FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
+from tbs_constants import FP_BR_SEAT_W, FP_RAIL_LINE_X_R, FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
 from tbs_constants import tray_floor_z, SPRAY_BAR_BEAM_BOT_RISE
 from tbs_constants import RWK_SHELF_T, RWK_LOCK_TOP_L, RWK_LOCK_YD_CLEAT, RWK_LOCK_TAIL
 from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_CLIP_CROWN_T, WALKWAY_CLIP_RIVNUT_FLANGE_D,
@@ -85,7 +85,6 @@ RWK_CLEAT_T = WALKWAY_BRACKET_T          # wall-cleat back/ext plate (the 3D's b
 FP_COMBINED_PLATE_T = WALKWAY_WIDE_BRACKET_T   # combined corner plate (the 3D's pt)
 RWK_CLEAT_W = 90                         # wall-cleat plate width in X (the 3D's x ± 45)
 RWK_SHELF_D = 55                         # cleat shelf / combined-plate beam seat projection off the wall (Yd)
-FP_BR_SEAT_W = 60                        # BR film-rail seat width in X on the combined plate (the 3D's cx ± 30)
 RWK_CLEAT_BOLT_LO = RWK_ARM_BOT - RWK_SHELF_T - 30   # lower wall bolt, 30mm under the shelf (the 3D's bolt_lo)
 RWK_CLEAT_EDGE = 18                      # plate edge past each wall bolt (≥1.5·D)
 RWK_CLEAT_Z0 = RWK_CLEAT_BOLT_LO - RWK_CLEAT_EDGE
@@ -1214,9 +1213,9 @@ def sheet3():
                                 fc=C_PLATE, ec=C_OUT, lw=1.2, zorder=10, alpha=0.9))
         ax.add_patch(Rectangle((cp_x_in, seat_y), (RWK_X_R + RWK_CLEAT_T) - cp_x_in, RWK_SHELF_D,
                                 fc=C_PLATE, ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=6, alpha=0.5))
-        ax.add_patch(Rectangle((WALL_X - FP_BR_SEAT_W / 2, seat_y), FP_BR_SEAT_W, RWK_SHELF_D,
+        ax.add_patch(Rectangle((FP_RAIL_LINE_X_R - FP_BR_SEAT_W / 2, seat_y), FP_BR_SEAT_W, RWK_SHELF_D,
                                 fc=C_PLATE, ec=C_OUT, lw=0.9, zorder=10, alpha=0.85))
-    ax.plot([(WALL_X), (WALL_X)], [(0), (C_WID)],
+    ax.plot([FP_RAIL_LINE_X_R] * 2, [(0), (C_WID)],
             color=C_CL, lw=1.4, ls=(0, (6, 3)), zorder=5)
     ax.text((WALL_X + 75), (C_WID * 0.78), "BOTTOM FILM RAIL (BR)",
             ha="left", va="center", fontsize=5.5, color=C_CL, rotation=90, **FONT)

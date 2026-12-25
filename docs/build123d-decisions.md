@@ -33,6 +33,8 @@ Each has a before/after picture; the path is under *Details*.
 | 50 | Walkway brackets (from 25 and 34): move them onto the wall's flats? | Yes, final positions after measuring the container | Y |
 | 51 | Walkway bracket bolts: bring the lower pair closer together? | Yes: ±22mm at most | Y |
 | 52 | Cooler (from 31): turn it 90° against the wall? | Yes | Y - but check the angle of the stay, its not at 90 degress to the pinhole wall as shown |
+| 53 | Other wall bolts that miss a flat: place them after measuring? | Yes | |
+| 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board | |
 
 ### Adopting build123d
 
@@ -139,7 +141,9 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) weld two formed closure strips from the adapter's rim to the corrugation; (b) use a square adapter wide enough to reach the next inner flats
   (about 350mm) with foam or sealant in the folds; (c) measure the real container first, then choose.
 - **Recommendation:** (a), after measuring where the folds fall at the pinhole. It keeps the adapter and everything bolted to it unchanged.
-- **Now:** drawn as designed, with the gap showing in the plan view on the new Sheet 3.
+- **Now:** designed, not drawn on the sheets. Two strips of 1/8in A36, 304mm along the adapter's rim and up to 28.4mm deep, one edge cut to the
+  corrugation and rolled to the adapter's radius, each welded with a continuous 3mm fillet to the rim and to the wall. The picture is `2-adapter-closure.png`
+  in the review folder's proposals. `tidy-up` has no closure yet; it goes into the drawings and parts list after the merge.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 3. Pinhole shim size
@@ -147,7 +151,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** the parts registry and report call for an SS-302 shim bonded to the carrier but give neither its thickness nor its outside size.
 - **Choices:** (a) take both from the supplier's part; (b) set them now.
 - **Recommendation:** (a), and add them to `tbs_constants.py`.
-- **Now:** drawn Ø20 × 0.1mm. Nothing else depends on it.
+- **Now:** done. `PDH_SHIM_OD` (20mm) and `PDH_SHIM_T` (0.1mm) are marked as placeholders in `tbs_constants.py`, and the parts list says to ask the supplier for both.
 
 ### 4. Spray carriage: relieve the wing for the axle head
 
@@ -266,21 +270,23 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The seat is centered at X4649 but the rail was moved to X4624. The screws land 5mm from the seat's edge and the rail overhangs it by 14mm.
 - **Choices:** (a) move the seat to X4624; (b) widen it.
 - **Recommendation:** (a): the seat was simply left behind.
-- **Now:** drawn as designed on F11.
+- **Now:** done. The seat is centered under the rail at X4624: both screws are 30mm from its ends and it clears the walkway beam's upstand by 12mm. The plate, its bolts
+  and the walkway seat did not move, and nothing new touches.
 
 ### 21. Film plane slide levers: give the stud a hole in its pad
 
 - **Problem:** The M6×16 lever stud passes through the 3.2mm plastic pad, which has no hole on any sheet, and on into the bar.
 - **Choices:** (a) a hole in the pad and a stud cut to touch the bar; (b) a shorter stud that presses the pad.
 - **Recommendation:** (a). The Z lever also touches the spacer beside it: check that at the same time.
-- **Now:** drawn as designed.
+- **Now:** done. All three studs are cut to 10.5mm and pass a Ø7mm hole in the pad (4 front X pads and 4 Z pads). A stud cut to the exact reach (8.2mm X, 9.3mm Z) would let the
+  hub seat before it gripped, so it keeps at least 1mm to spare. The Z stud now stops at the bar and no longer reaches the spacer.
 
 ### 22. Film plane corner bracket screws (J5): M6×8 instead of M6×10
 
 - **Problem:** The 16 screw tips stand 1.0mm past the frame into the backing board.
 - **Choices:** (a) M6×8; (b) relief holes in the board.
 - **Recommendation:** (a).
-- **Now:** drawn as designed.
+- **Now:** not changed: M6×8 is too short. Its tip reaches only 2.0mm into the 3.05mm press nut, about one full thread. See decision 54.
 
 ### 23. Light-trap model: leave the far-left rail bracket in place when the rail lifts out
 
@@ -294,7 +300,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** They are defined and drawn on the sheets, but today's 3D models leave them out.
 - **Choices:** (a) add them; (b) sheets only.
 - **Recommendation:** (a): it is a one-line change.
-- **Now:** left out, to match today.
+- **Now:** done in the models built from the definitions. The SketchUp models still leave them out.
 
 ### 25. Walkway deck ends: add wall brackets where the grating overhangs
 
@@ -505,6 +511,13 @@ Each has a before/after picture; the path is under *Details*.
 - **Now:** drawn as designed.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
+### 54. Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short
+
+- **Problem:** M6×8 leaves about one full thread in the press nut, so decision 22 cannot be used. The M6×10 tips stand 1.0mm past the frame and press on the backing board.
+- **Choices:** (a) drill 16 holes, Ø8mm, in the backing board at the screw tips; (b) grind 1mm off each M6×10; (c) sink the heads 1mm less, which leaves them 0.5mm proud of the plate.
+- **Recommendation:** (a): it keeps the screws and their full grip. The holes are 25mm in from the frame's edge, behind the magnet strip, so the strip covers them and the muslin never meets them.
+- **Now:** drawn as designed.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -587,6 +600,7 @@ The fixes belong on `tidy-up`.
 | E71 | Walkway load check (`walkway_load.py:58`) | **Fixed with decision 50.** The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
 | E72 | `tbs_constants.py:1348` | **Fixed with decision 52.** Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
 | E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved |
+| E74 | `parts.py`, J5 screw | **Fixed with decision 22.** Said the 10mm screw ends flush with the frame; it stands 1.0mm past it |
 
 ## What is done
 

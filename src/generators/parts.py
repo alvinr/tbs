@@ -69,7 +69,7 @@ from tbs_constants import (LT_HOUSING_R, LT_CAGE_TOP, LT_CAGE_BOT, LT_DRUM_OR, L
                            LT_TOPRING_BOLT_ENGAGE, LT_COLLAR_BOLT_ENGAGE, LT_SEAT_CSK_D, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_HANDLE_STILE_PLUG_H,
                            PIVOT_HUB_Z, PIVOT_HUB_OD, PIVOT_ROOF_CAP_Z0, PIVOT_ROOF_W, PIVOT_ROOF_CAP_YD, PIVOT_ROOF_CAP_Z1, PIVOT_ROOF_EAR_Z1, PIVOT_ROOF_PLUG_D, PIVOT_ROOF_BOLT_DXS, PIVOT_ROOF_SHIM_N, FLOOR_PLATE_T, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, HP_HINGE_BRKT_H, HP_HINGE_BRKT_L, HP_HINGE_BRKT_ZS, HP_FIXED_PLY_T, HP_FIXED_BOX_YD1, PANEL_Z_TOP, WALKWAY_GRATE_CLIP_N)
 from tbs_constants import LT_RETAINER_TAP_D, LT_RETAINER_CLR, LT_RETAINER_SCREW_REACH, LT_WIPER_N, LT_WIPER_HOLDER_FL, LT_HOLDER_RIVET_PITCH, APRON_BRUSH_H, APRON_BRUSH_REACH, APRON_BRUSH_Z0, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_BASE_TOP, LT_CAGE_BOT, LT_END_SEAL_W, LT_LAP_H, LT_SIDE_SEAL_T, DRUM_CY, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, HP_EPDM_W, LT_HBAR_T, LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
-from tbs_constants import FP_ACM_SCREW_TAIL, SP1_SCREW_ENGAGE, PDH_TS_PCD, PDH_TS_KNOB_D, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_KNOB_RAY_DEG, PDH_CARRIER_CSK  # consolidated screws
+from tbs_constants import FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, PDH_SHIM_OD, PDH_SHIM_T, FP_ACM_SCREW_TAIL, SP1_SCREW_ENGAGE, PDH_TS_PCD, PDH_TS_KNOB_D, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_KNOB_RAY_DEG, PDH_CARRIER_CSK  # consolidated screws
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_HEAD_D, PDH_MOUNT_HEAD_H, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE, PDH_MOUNT_ENGAGE_MAX  # front-plate mount bolt
 from tbs_constants import PDH_APERTURE, PDH_DISC_SEAT_D, PDH_GASKET_ID, PDH_GASKET_T, PDH_MOUNT_BC, PDH_MOUNT_D, PDH_RING_ID, PDH_RING_OD, PDH_TS_B_CLR, PDH_TS_STUD_IN_B, PH_INBOARD  # waterjet disc holder
 from tbs_constants import (SPRAY_MANIFOLD_TIES, SPRAY_MANIFOLD_TIE_LOOP, SPRAY_MANIFOLD_TIE_X0, SPRAY_MANIFOLD_TIE_PITCH, SPRAY_BAR_HOSE_L, SP2_SCREW_HEAD_H, STEEL_ANGLE_T, WF3_WALL_BOLTS, RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L,  # hinged-panel 2×2 frame cut list
@@ -1417,7 +1417,8 @@ PARTS: list[Part] = [
          datasheet="eng-specs/8983K222_Multipurpose 304 Stainless Steel Sheet.pdf"),
     Part("fp-lock-lever", "Adjustable handle (clamping lever), nylon, 303 SS stud M6×1 × 16mm — X + Z slide locks (C2)", "fasteners-hardware",
          "film", 3, "ea", 11.60, 11.60, "McMaster-Carr", part_no="6267T43", url="https://www.mcmaster.com/6267T43/",
-         spec="Locks C2: 3 levers — X at BL, Z at BL + BR (all at the bottom). Handle 45mm, projection 35mm, hub projection 25mm (catalog page 2026-12-12); lift to reposition the handle, release to tighten. 303 SS stud for the wet zone (the steel-stud 6324K13 is $6.60). The two Z levers hold the plane weight by friction (263 N each): ~4 N·m by hand ≈ 825 N grip, SF ~3.",
+         spec="Locks C2: 3 levers — X at BL, Z at BL + BR (all at the bottom). Handle 45mm, projection 35mm, hub projection 25mm (catalog page 2026-12-12); lift to reposition the handle, release to tighten. 303 SS stud for the wet zone (the steel-stud 6324K13 is $6.60). The two Z levers hold the plane weight by friction (263 N each): ~4 N·m by hand ≈ 825 N grip, SF ~3. "
+              f"Cut the 16mm stud to {FP_LOCK_STUD_L}mm: it passes a Ø{FP_LOCK_PAD_HOLE_D} hole in the pad and grips the bar before the hub reaches the carriage (Sheet F5).",
          datasheet="eng-specs/6267T432_Nylon Adjustable Handle.pdf"),
     # fp-skate DECOMPOSED 2026-07-22 → off-the-shelf rollers/axles + fab carriage plate (mirrors the spray skate)
     Part("fp-skate-roller", "1-1/4\" OD acetal load rollers — Delrin rod (cut ×8)", "bearings-motion",
@@ -1472,7 +1473,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/92605A127_Stainless Steel Flat-Tip Set Screw.pdf"),
     Part("fp-pad-stock", "UHMW strip ⅛in × 6in × 1 ft, adhesive-ready (etched one side) — cross-slide pads", "plastics-sheet",
          "film", 1, "1 ft strip", 11.44, 11.44, "McMaster-Carr", part_no="4196A14", url="https://www.mcmaster.com/4196A14/",
-         spec="8 X pads 60 × 38.1 + 4 Z pads 54 × 38.1 (Sheet F4 D/E) + 4 rack-back stop faces 53.9 × 22 (F2 Detail S) + the TR brake pad Ø18 (F3 View C) from one 152 × 305mm strip. Etched face bonds to the part.",
+         spec="8 X pads 60 × 38.1 + 4 Z pads 54 × 38.1 (Sheet F4 D/E; the 4 front X pads and the 4 Z pads drilled for the lock studs) + 4 rack-back stop faces 53.9 × 22 (F2 Detail S) + the TR brake pad Ø18 (F3 View C) from one 152 × 305mm strip. Etched face bonds to the part.",
          datasheet="eng-specs/4196A14_Slippery UHMW Polyethylene Strip.pdf"),
     Part("fp-j1-spacer", "6061 aluminum bar ¾ × 1in, 2 ft — J1 spacers (4 × 148mm, plain)", "aluminum",
          "film", 1, "2 ft bar", 24.32, 24.32, "McMaster-Carr", part_no="8975K14", url="https://www.mcmaster.com/8975K14/",
@@ -1644,7 +1645,7 @@ PARTS: list[Part] = [
          "film", 1, "pack-50", 10.90, 10.90, "McMaster-Carr", "Bolt Depot", part_no="92125A234", modeled_const='FASTENERS["92125A234"]', url="https://www.mcmaster.com/92125A234/",
          datasheet="eng-specs/92125A234_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf",
          spec=f"J5, 4 per corner × 4 = 16: from the gusset (back) side, head (Ø12 × 3.3mm, 4mm hex — datasheet) countersunk in the {CORNER_PLATE_T}mm ¼in 304 gusset to sit 0.5mm below the plate face, through the {FP_ANGLE_T}mm 6061 in-plane frame leg into an M6 press-fit nut (fp-j5-nut). "
-              f"Plate {CORNER_PLATE_T} + leg {FP_ANGLE_T} = {CORNER_PLATE_T + FP_ANGLE_T:.2f}mm, so the 10mm screw sunk 0.5mm ends flush with the leg's image-side face under the ACM. $10.90/50 (checked 2026-12-20)."),
+              f"Plate {CORNER_PLATE_T} + leg {FP_ANGLE_T} = {CORNER_PLATE_T + FP_ANGLE_T:.2f}mm, so the 10mm screw sunk 0.5mm stands {10 + 0.5 - CORNER_PLATE_T - FP_ANGLE_T:.1f}mm past the leg's image-side face, toward the ACM. $10.90/50 (checked 2026-12-20)."),
     Part("fp-j5-nut", "M6×1.0 flush-profile press-fit nut, 18-8 SS, for ≥3.18mm panel (McMaster 94674A609, PEM F-M6-3, 10-pack) — J5 frame leg (16)", "fasteners-hardware",
          "film", 2, "pack-10", 11.00, 11.00, "McMaster-Carr", "PennEngineering", part_no="94674A609", url="https://www.mcmaster.com/94674A609/",
          datasheet="eng-specs/94674A609_Flush-Mount Press-Fit Nut for Sheet Metal.pdf",
@@ -2455,7 +2456,7 @@ PARTS: list[Part] = [
          note="2026-12-22: firm, McMaster 1370N342 (the 50A variant, datasheet on file) $9.23 each (checked 2026-12-22). 2026-12-22: new — replaces pdh-oring (93125K132 170 × 2.5 NBR O-ring in a machined face groove)"),
     Part("pdh-pinhole-discs", f"Pinhole carrier set — SS-302 shim on Ø80×5 6061 (Ø{PDH_PINHOLE_D} / Ø{PH_D_ALTS[0]} / Ø{PH_D_ALTS[1]})", "optics",
          "front-board", 3, "ea", 20, 40, "Lenox Laser", "Edmund Optics", url="https://lenoxlaser.com/",
-         spec=f"Ø80 × 5mm 6061 carrier discs, each with an SS-302 laser-drilled pinhole shim bonded on the camera face over a 100° countersunk bore (Ø3 → Ø14.9, clears the film-corner cone) — Ø{PDH_PINHOLE_D} (within 2% of the Rayleigh optimum, Ø{PH_D_RAYLEIGH}), Ø{PH_D_ALTS[0]} (sharper), Ø{PH_D_ALTS[1]} (brighter). The 5mm carrier fills the seat (same envelope as the lens board) so the retaining ring clamps + seals it. 3 off (the interchangeable set). SKU pending — quote (Lenox Laser + disc blanks)."),
+         spec=f"Ø80 × 5mm 6061 carrier discs, each with an SS-302 laser-drilled pinhole shim bonded on the camera face over a 100° countersunk bore (Ø3 → Ø14.9, clears the film-corner cone) — Ø{PDH_PINHOLE_D} (within 2% of the Rayleigh optimum, Ø{PH_D_RAYLEIGH}), Ø{PH_D_ALTS[0]} (sharper), Ø{PH_D_ALTS[1]} (brighter). The 5mm carrier fills the seat (same envelope as the lens board) so the retaining ring clamps + seals it. 3 off (the interchangeable set). SHIM SIZE NEEDED: ask the supplier for its thickness and outside diameter and enter them as PDH_SHIM_T and PDH_SHIM_OD (drawn Ø{PDH_SHIM_OD} × {PDH_SHIM_T}mm as a placeholder until then). SKU pending — quote (Lenox Laser + disc blanks)."),
     Part("pdh-lens-board", "Ø80 lens board — Copal/Compur 0/1/3 (optional)", "optics",
          "front-board", 1, "ea", 10, 30, "SK Grimes", "Local fab",
          spec="Ø80 × 5mm 6061 lens board (fills the seat) drilled for a Copal/Compur 0 (34.6), 1 (41.6) or 3 (65.0) shutter — drops into the holder to run the camera as a lens optic. The large-format LENS itself is user-supplied (out of BOM). Optional. SKU pending — source."),

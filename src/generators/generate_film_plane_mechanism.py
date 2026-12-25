@@ -34,6 +34,7 @@ from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X
 from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_LEG, FP_BRAKE_SEAT_TAP_EDGE, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
 from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
 from tbs_constants import FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
+from tbs_constants import XSLIDE_X_CARR_FILM, FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_RAIL_LINE_X_R, FP_BR_SEAT_W
 from tbs_constants import RWK_UPSTAND_T, RWK_LOCK_SIDE_L, RWK_LOCK_CLR_D, RWK_LOCK_YD_PLATE, RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH  # noqa: E402
 from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF, M12_NUT_H, M12_NUT_AF  # noqa: E402
 from tbs_constants import FP_CARRIAGE_INSET, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_ARM, FP_GUIDE_BOT_GAP, FP_GUIDE_TOP_GAP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_PIN_L, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP, FP_GUIDE_SCREW_Z, FP_GUIDE_PLAY_SET, FP_GUIDE_PLAY_NOM, FP_RACK_STOP_ZC
@@ -2429,7 +2430,7 @@ def sheet_f1():
         ("M6×12 flat-head", "Z bar → J1 spacer (flush)", f"{len(FP_ZBAR_SCREW_Z)}", "A4", "Sheet F4"),
         (f"{J2_FILLET}mm fillet weld", "J2 X way → Z carriage", "all round", "308L", "Sheet F5"),
         ("M5 flat-head", "hanger → X carriage notch", "2", "304", "Sheet F6"),
-        ("M6 clamping lever", "X / Z slide lock (BL, BR)", "1–2", "SS stud", "Sheet F5"),
+        ("M6 clamping lever", "X / Z slide lock (BL, BR)", "1–2", f"stud cut {fmt_mm(FP_LOCK_STUD_L)}", "Sheet F5"),
         ("½-13 bolt + nyloc", "rod end → clevis (tilt axis)", "1", "Gr 5 / 18-8", "Sheet F12"),
         ("M6×20 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
         ("M6×8 set screw, flat tip", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
@@ -2990,9 +2991,17 @@ def sheet_f4():
     axC = fig.add_axes([0.06, 0.30, 0.20, 0.17])
     _strip(axC, XSLIDE_CARR_LEN, XSLIDE_GIB_W, f"C — GIB · brass flat {fmt_in(XSLIDE_GIB_W)} × {fmt_in(XSLIDE_GIB_T)} ×4")
     axD = fig.add_axes([0.30, 0.30, 0.20, 0.17])
-    _strip(axD, XSLIDE_CARR_LEN, bw, f"D — X PAD · UHMW {fmt_mm(XSLIDE_UHMW_T)} ×8")
+    _strip(axD, XSLIDE_CARR_LEN, bw, f"D — X PAD · UHMW {fmt_mm(XSLIDE_UHMW_T)} ×8 (4 with the hole)")
     axE = fig.add_axes([0.54, 0.30, 0.20, 0.17])
     _strip(axE, zpad_h, bw, f"E — Z PAD · UHMW {fmt_mm(XSLIDE_UHMW_T)} ×4")
+
+    lock_e = FP_LOCK_LEVER_HUB_D / 2 + 3
+    for ax, L, u, v in ((axD, XSLIDE_CARR_LEN, XSLIDE_CARR_LEN / 2, FP_XLOCK_FROM_FILM - XSLIDE_X_CARR_FILM), (axE, zpad_h, zpad_h - lock_e, FP_ZLOCK_Y - XSLIDE_CARR_WALL)):
+        _hole(ax, u, v, FP_LOCK_PAD_HOLE_D / 2)                    # the lock lever's stud passes the pad
+        ax.plot([u, u], [v, bw + 3], **WIT); ax.plot([u, L + 8], [v, v], **WIT)
+        draw_dim_h(ax, u, L, bw + 3, fmt_mm(L - u), fs=5.0, font=FONT)
+        draw_dim_v(ax, L + 8, 0, v, fmt_mm(v), fs=5.0, font=FONT, right=True)
+        leader(ax, u - 2, v + 3, u - 12, v + 12, fmt_dia(FP_LOCK_PAD_HOLE_D), ha="right", fs=5.0, color=OUT, font=FONT)
 
     # ── View F — J1 spacer (6061), front (bar side); J1 tapped from the BACK (plate side) ──
     fpm = _fpm()
@@ -3045,7 +3054,7 @@ def sheet_f4():
         f"2. MOUNT DEEP — the {fmt_stock(XSLIDE_BAR_W)} bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{_XBAR_SF[0]:.1f} deep at W/2 vs "
         f"≈{_XBAR_SF[2]:.1f} flat, which fails even statically).",
         "3. LINERS: the X carriage slot holds 2 UHMW pads (View D, one each bar face) + the brass GIB on the film-side edge "
-        "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). Cut the pads from 1/8in UHMW "
+        "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). The 4 front X pads and all 4 Z pads take a hole for the lock lever's stud (F5). Cut the pads from 1/8in UHMW "
         f"sheet, the gib from {fmt_in(XSLIDE_GIB_W)} × {fmt_in(XSLIDE_GIB_T)} brass flat; {FP_GIB_SCREW_N}× M6×{FP_GIB_SCREW_L} flat-tip set screws press each gib (F5). The gib drag holds the gravity (Z) axis while the slide levers are set.",
         f"4. MOUNTING: carriage plate → J1 spacer = {len(FP_J1_SCREW_Z)}× M8×{FP_J1_SCREW_L} flat-head from the plate's rail side ({fmt_mm(FP_J1_SCREW_ENGAGE)} of thread in the 6061); Z bar → spacer = 3× M6×12 flat-head from "
         f"the bar face (both flush). The Z carriage's open face slides in the spacer's front-face plane, so the spacer can be wider than the bar. "
@@ -3213,7 +3222,7 @@ def sheet_f5():
         "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
         f"No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress {_XBAR_SF[3]:.0f} MPa at the full-length lever (safety factor {_XBAR_SF[4]:.1f}, {_XBAR_SF[5]:.1f} at 2× dynamic).",
         f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
-        f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Set the pose, then lock; the gibs only drag.",
+        f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Cut each lever's 16mm stud to {fmt_mm(FP_LOCK_STUD_L)}: it passes the {fmt_dia(FP_LOCK_PAD_HOLE_D)} hole in the pad (F4) and grips the bar with the hub still {fmt_mm(FP_LOCK_STUD_L - FP_ZLOCK_REACH)} (Z) or {fmt_mm(FP_LOCK_STUD_L - FP_XLOCK_REACH)} (X) off the carriage. Set the pose, then lock; the gibs only drag.",
         "6. Break all edges 0.5mm. General tolerance ±0.2mm on machined features; the outside faces are the bar as rolled (304 bar tolerance), not toleranced here; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
     _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 weld",
@@ -3794,7 +3803,7 @@ def sheet_f11():
     sz0 = ctop - RWK_AH - seat_t                              # seat underside: the beam (1in deep) sits on the seat
     utop = sz0 + seat_t + FP_BR_CLEAT_UP_H                    # upstand top — whole-mm cleat, just under the beam top
     cleat = [(0, sz0), (cw, sz0), (cw, utop), (up_x, utop), (up_x, sz0 + seat_t), (0, sz0 + seat_t)]
-    rseat = ((RAIL_X_R - 30) - x_in, rail_bot - FP_BR_RAIL_SEAT_T - z0, 60, FP_BR_RAIL_SEAT_T, 55)
+    rseat = (FP_RAIL_LINE_X_R - FP_BR_SEAT_W / 2 - x_in, rail_bot - FP_BR_RAIL_SEAT_T - z0, FP_BR_SEAT_W, FP_BR_RAIL_SEAT_T, 55)
 
     def front(ax):
         _outline(ax, [(0, 0), (W, 0), (W, H), (0, H)])

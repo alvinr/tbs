@@ -39,7 +39,7 @@ CATALOG |= {
     "96016A501": dict(kind="knob", d=6, L=10, head_d=38, head_h=12.2, hub_d=16, hub_h=1, color="#2A2A2A"),
     "91247A722": dict(kind="hex", d=12.7, L=63.5, head_af=19.05, head_h=7.95),
     "90101A252": dict(kind="nyloc", d=12.7, af=19.05, h=7.94),
-    "6267T43": dict(kind="pan", d=6, L=16, head_d=t.FP_LOCK_LEVER_HUB_D, head_h=t.FP_LOCK_LEVER_HUB_H, color="#C0202A"),
+    "6267T43": dict(kind="pan", d=6, L=t.FP_LOCK_STUD_L, head_d=t.FP_LOCK_LEVER_HUB_D, head_h=t.FP_LOCK_LEVER_HUB_H, color="#C0202A"),
 }
 CATALOG["2907T56"] = dict(kind="knob", d=t.PDH_TS_D, L=t.PDH_TS_L, head_d=t.PDH_TS_KNOB_D, head_h=t.PDH_TS_KNOB_H, hub_d=t.PDH_TS_HUB_D, hub_h=t.PDH_TS_HUB_H, color="#5A5A62")
 CATALOG |= {

@@ -300,7 +300,7 @@ def f4():
     v.lead(c.pend - e, zc + 3.4, 200, y + 44, f"1× M6 tapped THRU — {stop}")
     # C–E
     y = 176
-    for x, key, look, title in ((52, "BL-xc-gib", "top", f"C — GIB · brass flat {fmt_in(t.XSLIDE_GIB_W)} × {fmt_in(t.XSLIDE_GIB_T)} ×4"), (182, "BL-xc-pad-front", "far", f"D — X PAD · UHMW {fmt_mm(t.XSLIDE_UHMW_T)} ×8"),
+    for x, key, look, title in ((52, "BL-xc-gib", "top", f"C — GIB · brass flat {fmt_in(t.XSLIDE_GIB_W)} × {fmt_in(t.XSLIDE_GIB_T)} ×4"), (182, "BL-xc-pad-front", "far", f"D — X PAD · UHMW {fmt_mm(t.XSLIDE_UHMW_T)} ×8 (4 with the hole)"),
                                 (312, "BL-zc-pad", "left", f"E — Z PAD · UHMW {fmt_mm(t.XSLIDE_UHMW_T)} ×4")):
         lo, hi = K.bounds(next(p.solid for p in P if p.key == key))
         a, b = {"top": (0, 1), "far": (0, 2), "left": (1, 2)}[look]
@@ -309,6 +309,11 @@ def f4():
         v.see([key], fasteners=False)
         v.dh(lo[a], hi[a], y - 1, fmt_mm(hi[a] - lo[a]), ref=lo[b], above=False)
         v.dv(x - 2, lo[b], hi[b], fmt_mm(hi[b] - lo[b]), ref=lo[a])
+        if "pad" in key:                                  # the lock lever's stud passes the pad
+            u, w = (c.jx, c.xcz[1] - t.FP_XLOCK_FROM_FILM) if "xc" in key else (c.zy0 + t.FP_ZLOCK_Y, c.zcz[1] - D.ZLOCK_END)
+            v.dh(lo[a], u, y + 56, fmt_mm(u - lo[a]), ref=(hi[b], w))
+            v.dv(x + 80, w, hi[b], fmt_mm(hi[b] - w), ref=(u, hi[a]), right=True)
+            v.lead(u + 2.5, w - 2.5, x + 86, y + 6, fmt_dia(t.FP_LOCK_PAD_HOLE_D))
     # F
     k, y, z0 = 1.4, 172, c.spz
     v = s.view(464, y, 44, 216, k, c.bc - 16, z0 - 3, look="left")

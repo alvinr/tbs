@@ -244,9 +244,11 @@ XSLIDE_Z_CARR_D    = XSLIDE_Z_STOCK_IN[1] * 25.4  # 63.5 — Z carriage depth al
 XSLIDE_XBAR_Y      = 48   # purple X bar's front face, from the Z carriage's front face (mm) — the J2 weld station
 J2_FILLET          = 6    # J2 fillet-weld leg (mm) — 6 since locks C2 put W/2 on each bottom corner (E10 C4): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
 FP_UJ_INSET        = 26   # rod-end joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg; 26 (was 25) puts the 2in clevis U base 0.6mm inside the gusset heel (25 overhung it 0.4mm)
+FP_BR_SEAT_W       = 60   # BR rail seat width along X, centered under the rail (mm)
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
 FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 355 — film-frame LEFT edge X
+FP_RAIL_LINE_X_R = FP_X_R - FP_RAIL_X_R_TRIM   # 4624 — centerline of the right rails; the BR seat is centered here
 FP_FRAME_X_R = FP_X_R - FP_RAIL_X_R_TRIM - FP_CARRIAGE_INSET - FP_FRAME_SIDE_CLR    # 4529 — film-frame RIGHT edge X
 FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                    # 267 — film-frame BOTTOM edge Z
 FP_FRAME_Z1  = FP_FILM_TOP - FP_FRAME_TOP_DROP                                      # 2240 — film-frame TOP edge Z
@@ -514,6 +516,13 @@ FP_J1_SCREW_Z = (18, 37, 74)    # J1: 3× M8 in ONE column on the bar centreline
 FP_ZLOCK_OFFSET = 11   # Z-lock stud offset from the green bar centreline (toward the pinhole), clear of the Ø12 M6 bar-screw heads (mm)
 FP_ZLOCK_Y      = 16   # Z-lock M6 tap from the Z carriage's front face (mm, whole) — lands ~11mm off the green bar centreline
 FP_XLOCK_FROM_FILM = 29  # X-lock M6 tap from the X carriage's film-side face (mm, whole) — on the purple bar's centre (29.1)
+# The lever stud passes a hole in the UHMW pad and grips the bar. All three are cut to one length: the longer reach
+# (carriage wall + pad) + 1mm, so the hub never bottoms on the carriage before the stud is tight.
+FP_XLOCK_REACH = round(XSLIDE_X_SLOT_WALL + XSLIDE_UHMW_T, 2)    # 8.2 — X carriage face → purple bar (mm)
+FP_ZLOCK_REACH = round(XSLIDE_Z_CARR_W - XSLIDE_BAR_T, 2)        # 9.3 — Z carriage inboard face → green bar (mm)
+FP_LOCK_STUD_L = math.ceil(2 * (max(FP_XLOCK_REACH, FP_ZLOCK_REACH) + 1)) / 2   # 10.5 — stud cut from 16mm (mm)
+FP_LOCK_PAD_HOLE_D = 7                                           # clearance hole in the pad (mm)
+assert FP_LOCK_STUD_L < 16, "lock lever stud: longer than the 6267T43's"
 # Corner U-joint mount — LASER/WATERJET-CUT ¼in 304 FLAT L-GUSSET, lying flat on the film-frame back,
 # both arms coplanar in the frame plane (parts.py corner-l-plate; was a press-brake 6×8 L-plate until
 # 2026-09-05, then a stock 4×4×¼ bent ANGLE until 2026-10-21 — the bent leg fouled the cross-slide/carriage
@@ -622,6 +631,8 @@ PDH_WASHER_ID     = PDH_APERTURE  # washer bore = aperture — clears the shutte
 PDH_WASHER_T      = 1 / 16 * 25.4   # 1.5875 — 1/16in neoprene washer (compresses to seal)
 PDH_DISC_T        = 5     # carrier thickness: ALL carriers (pinhole board OR lens board) are this one Ø80×5 disc —
                           # uniform seating, positive clamp
+PDH_SHIM_OD       = 20    # PLACEHOLDER: SS-302 pinhole shim Ø — replace with the size of the shim bought
+PDH_SHIM_T        = 0.1   # PLACEHOLDER: shim thickness (mm) — replace with the size of the shim bought
 PDH_DISC_PROUD    = round(PDH_DISC_T + PDH_WASHER_T - PDH_DISC_SEAT_DEP, 2)   # 0.24 — the carrier stands proud of plate A
 assert 0.1 <= PDH_DISC_PROUD <= 0.6, "carrier must stand just proud on the washer so the ring compresses the seal"
 PDH_RING_OD       = 120   # circular retaining ring OD (6061-T6) — houses the Ø100 thumb screws with ~10mm outer edge margin

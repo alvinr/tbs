@@ -550,13 +550,18 @@ Each has a before/after picture; the path is under *Details*.
 ### 56. Cargo doors (from 37): how far back should they fold
 
 - **Problem:** Both doors must fold right back to the container wall. The near door then reaches X1,057, and the cooler's duct comes through the wall at X1,000. Wall-bolt heads also stand up to 15mm out on the near wall and 25mm on the far wall, into the 10mm gap drawn behind each door.
-- **Cooler opening:** move the Ø210 hole to X1,330, Z1,520, centered on an inner flat of the wall and 168mm past the door's edge. The baffle box stays where it is, becomes 160mm longer at the bottom, and gains a foot 300mm wide × 390mm high × 100mm deep under the external power panel. Air enters the foot, turns into the box's back channel, then goes under the baffle and up as now.
-- **Checked:** the foot and the longer box clear the swinging panel (more than 5mm, the existing box's own margin), the shelf, the pull cords (11mm) and the stowed cooler. The PV cord and the cooler's power cord hang where the flex now runs, so they move to its right. The cooler stays where it stands, and the flex passes 310mm below the E-stop.
-- **Airflow:** the narrowest passage stays the same size (about 230cm²). The extra turn adds an estimated 20Pa of resistance; the cooler's pressure rating isn't published, so check the flow at commissioning.
+- **Cooler opening:** outside position agreed: X1,330, 168mm past the door's edge. The light trap inside is the open question.
+- **Does the power panel have to move?** Only if the light-trap box keeps its present simple shape. That box then fills X1,185–1,475 at the panel's height, and the panel must move at least 238mm. A reshaped box (A or C) lets the panel stay.
+- **A. Box stays, foot under the panel.** The box grows 160mm at the bottom and gains a foot 300 × 390 × 100mm deep. Nothing else inside moves. One extra air turn, an estimated 20Pa more resistance, and a more complicated box to make light-tight. The flex runs sideways to the cooler.
+- **B. Box and panel both move toward the pinhole.** The box keeps its shape, height and air path, and moves 330mm with its opening. The panel moves 278mm, one corrugation of the wall, so its cutout meets the wall as it does now. That leaves 53mm between box and panel cover. One pull switch moves 135mm toward the doors. The panel's cables to the backboard get 278mm shorter, the solar and cooler cords come out 278mm further along, and the cooler stands 330mm further along, straight under its duct.
+- **C. Shorter box under the panel, panel stays.** Today's box is 650mm tall over its flanges; only 465mm is free between the shelf's chain and the panel. A shorter box fits, but its air outlet is 32mm under the panel, only 250mm is left above half of the chemistry shelf, and one pull switch and the panel's AC cable also move.
+- **Dropped:** swapping box and panel puts the panel behind the folded door. Stacking the box above the panel puts it in the swinging panel's path. Putting the box beyond the panel hits the transport-stay plate and sits over the batteries.
+- **Checked for B on the model:** the panel clears the transport-stay plate by 32mm, and box, panel and switch clear the swinging panel by more than 25mm (today's box: 15mm). Nothing goes deeper into the room than now. Outside, the cooler and flex stay 459mm clear of the pinhole's view, and the panel ends 421mm from the pinhole's front board (699mm now).
+- **Recommendation:** B. It keeps the simple box and the present airflow, and nothing is built yet, so moving the panel costs only drawing changes: the wall-opening, electrical, ventilation, floor-plan and wall-elevation sheets, and both 3D models.
 - **Bolt heads:** countersunk M12 bolts, flush in the 5/16in outside plates, for every wall bolt behind a door. Near wall, 19: 4 light-trap box tabs, 8 film-rail saddles, 7 walkway brackets. Far wall, 14: 8 film-rail flanges (turned round, nuts inside), 6 walkway brackets.
 - **Other choice:** leave the heads and let the doors stand about 3° off the wall (about 55mm at the free edge). They would not reach their fixing.
 - **Hold-back fixing:** nothing in the project's reports or spec sheets describes it, so it isn't drawn. Measure it, and the real gap behind the doors, on the container.
-- **Now:** nothing changed yet.
+- **Now:** doors right back, outside position and flush bolts behind both doors agreed; bolts to be built. Choose A, B or C for the light trap.
 
 ### 57. Electrical backboard to the wall
 

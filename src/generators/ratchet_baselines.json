@@ -1,5 +1,5 @@
 {
- "fastener-no-spec": 1,
+ "fastener-no-spec": 0,
  "inch_as_mm": {
   "src/generators/generate_spray_bar_diagram.py": 6
  },
@@ -19,7 +19,7 @@
   "src/generators/generate_ibc_stacking_diagram.py": 37,
   "src/generators/generate_joint_options.py": 28,
   "src/generators/generate_joint_study.py": 43,
-  "src/generators/generate_lighttrap_diagram.py": 111,
+  "src/generators/generate_lighttrap_diagram.py": 110,
   "src/generators/generate_line_of_sight.py": 1,
   "src/generators/generate_logo_final.py": 31,
   "src/generators/generate_logos.py": 59,
@@ -39,7 +39,7 @@
   "src/generators/generate_walkway_sections.py": 17,
   "src/generators/generate_water_system.py": 47,
   "src/generators/ibc_frame_load.py": 9,
-  "src/models/generate_corridor_water_panel.py": 14,
+  "src/models/generate_corridor_water_panel.py": 12,
   "src/models/generate_electrical_model.py": 54,
   "src/models/generate_film_plane_mechanism_model.py": 12,
   "src/models/generate_ibc_model.py": 1,
@@ -48,7 +48,7 @@
   "src/models/generate_pinhole_water_panel.py": 9,
   "src/models/generate_sketchup_model.py": 3,
   "src/models/generate_spraybar_model.py": 3,
-  "src/models/generate_walkway_model.py": 7,
+  "src/models/generate_walkway_model.py": 5,
   "src/models/tbs_draw.py": 3
  },
  "purchased-part-gaps": 0

@@ -60,9 +60,10 @@ def sheet8():
     a, b = T.YDS[0], T.YDS[1]
     w.dh(YN, a, y + 96, f"{fmt_mm(a - YN)}", ref=(60, 20))
     w.dh(YN, b, y + 86, f"{fmt_mm(b - YN)}", ref=(60, 30))
-    w.dh(YN, YG, y - 4, f"{fmt_mm(t.PROC_TRAY_GUTTER_W)} GUTTER", ref=8, above=False)
+    w.dh(YN, YG, y - 11, f"{fmt_mm(t.PROC_TRAY_GUTTER_W)} GUTTER, MIDDLE PANEL", ref=8, above=False)
+    w.dh(YN, T.YE, y - 4, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} END PANEL", ref=8, above=False)
     w.lead(YN + 1, 50, x + 14, y + 74, "MIDDLE PANEL'S RIM runs through;\nthe end panel's is notched at the lap", ha="left")
-    w.lead(YG - 1, 14, x + 214, y + 62, f"{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} OFFSET, both panels")
+    w.lead(YG - 1, 14, x + 214, y + 62, f"{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} OFFSET, both panels; the END panel's step\nis one sheet + the bed nearer the rim, so they nest")
     w.lead(YN + 200, T.floor(bx, YN + 200) + 2, x + 290, y + 74, "1:200 floor →")
     w.lead(YN + 224, T.floor(bx, YN + 224) - 4, x + 290, y + 16, "no shim on the seam line:\nthe slope shims stand clear of it", color=GRAY)
     (a0, a1), (b0, b1) = T.SEAMS
@@ -71,7 +72,8 @@ def sheet8():
              "2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs toward the center pickup and steps down off each lap edge. SEAM 2 mirrors SEAM 1 (right end panel over, water running right → left).",
              "3. On the main floor the 1:200 fall runs ALONG the seams (Yd, toward the near rim), so the lap edge is not a dam."],
             ["SEAL + BOLTS:", "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the over-panel's rim notch at each seam end is silicone-filled.",
-             f"5. 12× M6×16 316 SS per seam (24 total), head UP, 316 washer + nyloc underneath; Ø6.6 holes in a row {fmt_mm(t.PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd 50 (gutter floor), 140, 335 … 2090mm from the near rim (195mm pitch). Grip ≈ {fmt_mm(T.GRIP)} (2 × 1.5mm sheet + bed)."])
+             f"5. 12× M6×16 316 SS per seam (24 total), head UP, 316 washer + nyloc underneath; Ø6.6 holes in a row {fmt_mm(t.PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd 50 (gutter floor), 140, 335 … 2090mm from the near rim (195mm pitch). Grip ≈ {fmt_mm(T.GRIP)} (2 × 1.5mm sheet + bed).",
+             f"6. Gutter step: {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} from the near edge on the END panels, {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE one, so the two nest with silicone between. No joggle: the end panel is folded flat and its sheet flexes up onto the lap over about {fmt_mm(t.PROC_TRAY_LAP_CLIMB)}."])
     return s
 
 
@@ -179,6 +181,9 @@ def sheet10():
     v.lead(sad[1] + 3, yw + dy, right + 24, top - 88, "4× Ø6.6 THRU (M6 CLR) — AXLE-SADDLE BOLTS")
     v.lead(xc + sw / 2, yw + 13, right + 24, top - 112, "WHEEL SLOT\nØ32 × 20mm wheel\n+ 2mm all round")
     v.lead(xc, A - 40, R, top - 44, "WING CL = WHEEL CL (centered)")
+    nw, nd = t.SPRAY_WING_NOTCH_W, t.SPRAY_WING_NOTCH_D
+    v.dv(right + 18, yw - nw / 2, yw + nw / 2, fmt_mm(nw), ref=x0 + W, right=True)
+    v.lead(x0 + W - nd, yw - nw / 2 + 1, right + 24, top - 206, f"AXLE-HEAD NOTCH, {fmt_mm(nd)} DEEP,\non the wheel CL (inboard edge only)")
     z0, th = D.PLATE_Z, D.PLATE_T
     for yy, at, name in ((206, xc, "SECTION ON THE SLOT CL (2:1, true thickness)  ·  6061-T6 SHEET"), (140, bolts[0], "SECTION ON A CHEEK-BOLT + SADDLE-BOLT LINE (2:1)")):
         xx = 312
@@ -194,7 +199,7 @@ def sheet10():
         s.text(xx + 208, yy - 3, "BEAM →", fs=6, color=GRAY)
     s.notes(["DATUMS & TOLERANCES:", "1. DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end and the cheek angle, Sheet 12). The wing's inner edge sits on the beam face, flush with the cheek's beam-side face.",
              "2. General linear ±0.5mm · hole position ±0.3mm · holes +0.2/0 · slot +0.5/0 · deburr all edges, slot and holes.",
-             "3. Material: 6061-T6 aluminum, 0.190in sheet (spray-al-plate). 4 REQUIRED, identical (2 per carriage, one each side of the beam; flip for the far side)."])
+             "3. Material: 6061-T6 aluminum, 0.190in sheet (spray-al-plate). 4 REQUIRED, 2 of each hand: 2 as drawn (−Yd at the left beam end, +Yd at the right) and 2 MIRRORED (countersink on the other face)."])
     return s
 
 
@@ -212,7 +217,8 @@ def sheet11():
     for q in bj:
         v.cross(q.at[0], q.at[1], 26)
     top, bot = T.YF + T.RIM, base
-    for a, b in (((xl, T.YN), (xr, T.YN)), ((xl, T.YF), (xr, T.YF)), ((xl, T.YN), (xl, T.YF)), ((xr, T.YN), (xr, T.YF)), ((xl, T.YG), (xr, T.YG))):
+    (s0, s1), (r0, r1) = T.SEAMS
+    for a, b in (((xl, T.YN), (xr, T.YN)), ((xl, T.YF), (xr, T.YF)), ((xl, T.YN), (xl, T.YF)), ((xr, T.YN), (xr, T.YF)), ((xl, T.YE), (s1, T.YE)), ((s1, T.YG), (r0, T.YG)), ((r0, T.YE), (xr, T.YE))):
         v.line([a[0], b[0]], [a[1], b[1]], ls=(0, (7, 2, 1.5, 2)), lw=0.8, zorder=9)
     for a, b in T.SEAMS:
         v.poly([(a, T.YN), (b, T.YN), (b, T.YF), (a, T.YF)], fc="none", ec=S.C_DIM, hatch="////", lw=0, zorder=8)
@@ -225,7 +231,6 @@ def sheet11():
         v.rect(q - t.PROC_TRAY_BRIDGE_W / 2, T.YN + T.TS, t.PROC_TRAY_BRIDGE_W, t.PROC_TRAY_BRIDGE_L, fc="#A9B0B8", lw=0.9, zorder=10)
     arrow(v, xl + 420, T.YN + 50, xl + 1250, T.YN + 50, color=WATER)
     arrow(v, xr - 420, T.YN + 50, xr - 1250, T.YN + 50, color=WATER)
-    (s0, s1), (r0, r1) = T.SEAMS
     v.dh(xl, xr, y + 182, f"{fmt_mm(xr - xl)} OVERALL (bend line to bend line) · 3 PANELS, 2 BOLTED LAPS · each blank from one 60 × 120in sheet", ref=T.YF)
     v.dh(xl - T.RIM, s1, y + 174, "END BLANK 1511 × 2300mm", ref=top)
     v.dh(r0, xr + T.RIM, y + 174, "END BLANK 1511 × 2300mm", ref=top)
@@ -236,7 +241,7 @@ def sheet11():
     v.dv(x - 5, T.YN, T.YF, f"{fmt_mm(T.YF - T.YN)} (bend lines)", ref=xl)
     R = x + 310
     v.dv(R + 3, T.YF, top, "50mm RIM", ref=xr + T.RIM, right=True)
-    v.dv(R + 3, T.YN, T.YG, "100mm GUTTER", ref=xr, right=True)
+    v.dv(R + 3, T.YN, T.YE, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} GUTTER\n(END PANEL)", ref=xr, right=True)
     v.dh(xl, s0, y - 6, f"SEAM 1 LAP {fmt_mm(s0 - xl)} (container X{fmt_num(s0)}–{fmt_num(s1)})", ref=bot, above=False)
     v.dh(xl, r0, y - 14, f"SEAM 2 LAP {fmt_mm(r0 - xl)} (container X{fmt_num(r0)}–{fmt_num(r1)})", ref=bot, above=False)
     v.dh(xl, T.WX, y - 22, f"WELL CL {fmt_mm(T.WX - xl)} (container X{T.WX})", ref=T.YN, above=False)
@@ -253,8 +258,8 @@ def sheet11():
     lead = lambda *a, **q: v.lead(*a, **q)
     lead(s0 + 20, T.YF + 25, x + 96, y + 136, "RIM NOTCH 42 × 50mm at each seam end (×4): the end\npanel's rim stops at the lap, the middle panel's\nrim runs through · silicone-filled", ha="right")
     lead(s0 + 10, 1500, x + 96, y + 104, "SEAM 1 — 42mm SHINGLE LAP: LEFT END panel\nOVER the middle · silicone bed + top bead\n12× M6×16 316 SS, head UP, 316\nwasher + nyloc under — SHEET 8", ha="right")
-    lead(xl + 1370, T.YN + 80, x + 96, y + 60, "NEAR-RIM GUTTER 100mm — 7mm OFFSET\n(press brake, every panel) · falls 1:400\nto the well on a tapered HDPE shim — SECTION C-C", ha="right")
-    lead(T.WHEELS[0], T.YN + 60, x + 77, y + 36, f"GUTTER WHEEL BRIDGE ×2 (LOOSE), 60 × 123.5mm top,\none per wheel track · LEFT CL {T.WHEELS[0] - xl + 0.01:.1f}mm from the\ndatum (container X{T.WHEELS[0] + 0.01:.1f}) — DETAIL B", ha="right")
+    lead(xl + 1370, T.YN + 80, x + 96, y + 60, f"NEAR-RIM GUTTER — 7mm OFFSET, press brake:\n{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} on the END panels, {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE · falls 1:400\nto the well on a tapered HDPE shim — SECTION C-C", ha="right")
+    lead(T.WHEELS[0], T.YN + 60, x + 70, y + 36, f"GUTTER WHEEL BRIDGE ×2 (LOOSE), 60 × 123.5mm\ntop, one per wheel track · LEFT CL {T.WHEELS[0] - xl + 0.01:.1f}mm\nfrom the datum (container X{T.WHEELS[0] + 0.01:.1f}) — DETAIL B", ha="right")
     lead(T.W1 - 3, T.YN + 80, x + 121, y + 48, "PRESSED PICKUP WELL 180 × 100mm — MIDDLE PANEL\n6.4mm DEEP below the gutter floor, bottom on Z0\nCL 2106mm from the datum · Yd 0–100mm — SECTION A-A")
     lead(sx + 6, Y[-1], x + 240, y + 134, "Ø6.6 seam holes, 12 per\nseam (24 total), row 20mm\nin from the over-panel's\ncut edge (both seams)")
     lead(r1 - 10, 1500, x + 240, y + 104, "SEAM 2 — 42mm SHINGLE\nLAP: RIGHT END panel OVER\nthe middle · same seal +\nbolts (the middle panel\ngoes down FIRST)")
@@ -300,10 +305,10 @@ def sheet11():
     go, fo = T.gutter(wx, 0), T.floor(wx, T.YG)
     r = t.SPRAY_BAR_WHEEL_DIA / 2
     b.circle(T.YG + 34, T.floor(wx, T.YG + 34) + r, r, ls="--")
-    b.dv(x + 1, go, go + t.PROC_TRAY_GUTTER_OFFSET, "7mm\nOFFSET", ref=T.YG)
-    b.dh(T.YN, T.YG, y - 3, "100mm GUTTER", ref=go, above=False)
+    b.dv(x + 1, go, go + t.PROC_TRAY_GUTTER_OFFSET, "7mm\nOFFSET", ref=T.YE)
+    b.dh(T.YN, T.YE, y - 3, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} GUTTER (END PANEL)", ref=go, above=False)
     b.dh(T.YN + T.TS, T.YN + T.TS + t.PROC_TRAY_BRIDGE_L, y - 11, "123.5mm BRIDGE TOP", ref=fo, above=False)
-    b.dh(T.YG, T.YG + t.PROC_TRAY_BRIDGE_LAP, y + 34, "25mm LAP", ref=fo + 2)
+    b.dh(T.YE, T.YE + t.PROC_TRAY_BRIDGE_LAP, y + 34, f"{fmt_mm(t.PROC_TRAY_BRIDGE_LAP)} LAP", ref=fo + 2)
     b.lead(T.YN + 1, 60, x + 20, y + 72, "NEAR RIM, top Z70 · 16 ga (0.060in) 316/304 SS, 1.5mm")
     b.lead(T.YN + 60, fo + 1.4, x + 20, y + 56, "WHEEL BRIDGE (loose, ×2) — 16 ga 316/304 formed, 60mm\nwide (X) on the wheel track; ONE leg against the near rim:\n7mm clear under the top (= the offset), 8.5mm overall;\nfeather the floor-side lead edge")
     s.text(x + 144, y + 70, "Ø32 WHEEL climbs\nonly the 1.5mm sheet", ha="center", fs=6)
@@ -331,9 +336,9 @@ def sheet11():
     s.notes(["DATUMS, TOLERANCES & FABRICATION:", "1. Datum: near-rim LEFT corner = the near + left rim bend lines (container X280 / Yd80); X along the near rim, Yd toward the far rim.",
              "2. Material: 16 ga (0.060in) 316 or 304 SS 2B (whichever quotes cheaper), 1.5mm — 3 blanks, each from one 60 × 120in sheet (the 120in in Yd): all 1511 × 2300mm (2 END + 1 MIDDLE), squared off the 1524mm sheet width.",
              "3. General linear ±1.0mm; bend lines, seam holes and well location ±0.5mm."],
-            ["FORMING + LAY-UP:", "4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the seam holes; notch the END panels' rims 42 × 50mm at the seam ends; brake the 7mm gutter offset 100mm in from the near edge; then the 50mm rims with dog-ear (pinch) corners — no cut, no weld.",
-             "5. Lay-up: MIDDLE panel first, both END panels lap 42mm OVER it; silicone bed + top bead, 24× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
-             "6. Set on tapered HDPE shims: slope shims give the 1:200 Yd floor fall; the gutter shim gives the 1:400 gutter fall (Z13.5 → Z7.9); the sheet flexes to follow; the well bottom rests on Z0.",
+            ["FORMING + LAY-UP:", f"4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the seam holes; notch the END panels' rims 42 × 50mm at the seam ends; brake the 7mm gutter offset in from the near edge, {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} on the END panels and {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE one (SHEET 8); then the 50mm rims with dog-ear (pinch) corners — no cut, no weld.",
+             f"5. Lay-up: MIDDLE panel first, both END panels lap 42mm OVER it, flexing up onto the lap over about {fmt_mm(t.PROC_TRAY_LAP_CLIMB)}; silicone bed + top bead, 24× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
+             f"6. Set on tapered HDPE shims: {t.PROC_TRAY_SHIM_N} slope shims at {fmt_mm(t.PROC_TRAY_SHIM_PITCH)} spacing give the 1:200 Yd floor fall; the gutter shim gives the 1:400 gutter fall (Z13.5 → Z7.9); the sheet flexes to follow; the well bottom rests on Z0.",
              "7. Gutter wheel bridges ×2, LOOSE — one per wheel track (container X324.3 / X4583.8), DETAIL B."])
     return s
 

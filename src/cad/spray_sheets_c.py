@@ -52,7 +52,9 @@ def sheet1():
         for loops in K.section_level(p.solid, (lo[2] + hi[2]) / 2):
             q = max(loops, key=lambda c: max(a for a, _ in c) - min(a for a, _ in c))
             v.poly(q, fc="#9FB6CC", ec=GRAY, alpha=0.28, lw=0.9, ls="--", zorder=8)
-    for q in (1050, 1450, 2850, 3900):
+    for q in t.PROC_TRAY_SHIM_XS:
+        v.rect(q, T.YG, t.PROC_TRAY_SHIM_W, T.YF - T.YG, fc="none", ec="#9A5B00", lw=0.8, ls="--", zorder=6)
+    for q in (1050, 1550, 2850, 3900):
         arrow(v, q, 1900, q, 760, color=FALL, lw=4)
     v.text(T.WX, 1960, "SURFACE falls far → near (Yd only — LEVEL across X)", color=GREEN, bold=True, bg=True, fs=8)
     for a, b in ((900, 1960), (3850, 2820)):
@@ -64,17 +66,20 @@ def sheet1():
         v.text(px, py, q, color=WARN, bold=True, fs=11)
     v.dh(T.XL, T.XR, y + 246, f"{fmt_mm(T.XR - T.XL)}  (X{T.XL} → X{T.XR})", ref=T.YF)
     v.dh(T.XL, T.WX, y - 7, f"{fmt_mm(T.WX - T.XL)}  → PICKUP CL (X{T.WX})", ref=T.YN, above=False)
+    v.dh(t.PROC_TRAY_SHIM_XS[1], t.PROC_TRAY_SHIM_XS[2], y + 236, f"{fmt_mm(t.PROC_TRAY_SHIM_PITCH)} shim pitch", ref=T.YF)
+    v.lead(t.PROC_TRAY_SHIM_XS[1] + 25, 1300, x + 172, y + 128, f"SLOPE SHIM under the pan (dashed),\n{t.PROC_TRAY_SHIM_N}× HDPE {fmt_mm(t.PROC_TRAY_SHIM_W)} wide", color="#9A5B00")
     v.dv(x - 8, T.YN, T.YF, f"{fmt_mm(T.YF - T.YN)}  (Yd{T.YN} → Yd{T.YF})", ref=T.XL)
     R = x + 458
     v.lead(3420, GY - 12, x + 312, y + 88, "spray beam — level across X\n(clears the walkway arms)")
     v.lead(T.SEAMS[0][1] - 6, 700, x + 170, y + 66, "SEAM LAP\n(end panel over middle)")
-    v.lead(T.SEAMS[1][1] - 6, 700, x + 322, y + 58, "SEAM LAP\n(end panel over middle)")
+    v.lead(T.SEAMS[1][1] - 6, 700, x + 342, y + 58, "SEAM LAP\n(end panel over middle)")
     v.lead(T.WHEELS[0] + 20, 190, x + 52, y + 50, "GUTTER WHEEL BRIDGE\n(loose, 16 ga 316/304)")
     v.lead(T.WHEELS[1] - 20, 190, x + 418, y + 50, "GUTTER WHEEL BRIDGE\n(loose, 16 ga 316/304)", ha="right")
     v.lead(T.WX + 60, T.YN + 30, x + 250, y - 18, "single CENTER pickup well 180 × 100mm, pressed 6.4mm below the gutter, bottom on Z0\n(P-04 suction rises through the walkway, up the pinhole wall to P-04)", color="#0F3D66")
     v.text(620, -10, "PINHOLE-WALL SIDE", color=GRAY)
     s.notes(["READING THE PLAN", "1. The floor falls 1:200 from the far rim to the near rim and is level across X. Beside the gutter its edge dips with the gutter floor: Sections A-A (Sheet 2) and B-B (Sheet 3)."],
-            ["PICKUP", "2. All water leaves at one point: the pressed well in the middle panel, at the gutter's low point. The gutter falls 1:400 to it from both ends."])
+            ["PICKUP", "2. All water leaves at one point: the pressed well in the middle panel, at the gutter's low point. The gutter falls 1:400 to it from both ends."],
+            ["SLOPE SHIMS", f"3. {t.PROC_TRAY_SHIM_N} strips, {fmt_mm(t.PROC_TRAY_SHIM_PITCH)} apart, the outer two flush with the tray's side bend lines. None sits under a seam, so the seam bolts stay clear of them."])
     return s
 
 

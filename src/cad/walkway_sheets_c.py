@@ -47,7 +47,7 @@ def sheet7():
     v.lead(28, 34, X(38), Z(30), f"GUSSET\n({fmt_mm(t.WALKWAY_GUSSET_REACH)})\nSTOPS\nBEFORE\nTRAY RIM", relpos=(0, 0.7), **b)
     v.lead(t.PROC_TRAY_YD_NEAR, rim - 6, X(98), Z(58), f"TRAY RIM {fmt_mm(t.PROC_TRAY_RIM)}", color=TRAY_INK, relpos=(0, 0.5), **b)
     v.lead(250, bot + 0.5, X(212), Z(72), f"WIDENED BRACKET\n{fmt_in(plate)} PLATE (vert leg + gusset)\n+ {ARM_WIDE} TUBE ARM\n(welded on, top Z{arm})", relpos=(0.4, 1), va="top", **b)
-    at = t.PROC_TRAY_GUTTER_W
+    at = t.tray_gutter_w(x)
     v.lead(140, TR.gutter(x, 140) - 3, X(120), Z(-26), f"NEAR-RIM GUTTER {fmt_mm(at)} WIDE\nfloor Z{fmt_num(round(TR.gutter(x, 140), 1))} at this X{x} section → Z{fmt_num(t.PROC_TRAY_GUTTER_Z_CENTER)} at the X{t.PROC_TRAY_DRAIN_X} pickup", color=TRAY_INK, relpos=(0.2, 1), va="top", **b)
     v.text(300, pan(300) + 8, "WASH WATER (~15mm)", fs=6, color="#2F6FA8")
     q = reach * 0.7

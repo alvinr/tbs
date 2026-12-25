@@ -49,7 +49,7 @@ def sheet_top(x, y):
     z = k.tray_sheet_z(x, y)
     for a, b in k.PROC_TRAY_SEAMS_X:
         if a <= x <= b:
-            z += T + SEAM_HEAD_H
+            z += T + k.PROC_TRAY_SEAM_BED + SEAM_HEAD_H
     return z
 
 

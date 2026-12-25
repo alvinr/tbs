@@ -118,12 +118,12 @@ def sheet3():
     L, R = x - 6, x + 212
     v.lead(-0.8, 1330, L, y + 262, "PINHOLE WALL", ha="right", color=C_DIM)
     v.lead(4, D.STAY_Z - 34, L, y + 232, f"{fmt_in(D.BT)} BACKING PLATES (welded to wall)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)", ha="right")
-    v.lead(-18, D.STAY_Z, L, y + 190, f"the {fmt_mm(EYE['L'])} thread of 4843T13 runs\n{fmt_mm(round(EYE['L'] - D.BT, 1))} past the plate", ha="right", color="#B00020")
+    v.lead(D.BT - t.SHELF_EYE_CUT_WALL + 0.5, D.STAY_Z, L, y + 190, f"4843T13 thread cut from {fmt_mm(EYE['L'])}\nto {fmt_mm(t.SHELF_EYE_CUT_WALL)}: tip inside the plate", ha="right")
     v.lead(44, D.STAY_Z + 18, x + 92, y + 262, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=STEEL)
     v.lead(41, 1200, x + 78, y + 100, "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color=GHOST)
     v.lead(150, 1187, x + 158, y + 178, "SS CHAIN STAY (tension)\ncarries the deployed load;\nslackens when shelf folds up", color=STEEL)
     v.lead(95, D.BOT + 5, R, y + 34, f"SHELF BOARD\n{fmt_mm(t.SHELF_T)} ply, no frame\n(tee-nut attach)", color="#5a4a18")
-    v.lead(D.EYE_Y, D.TOP - 30, R, y + 14, "M8 eye bolt 4843T13 in an M8 tee-nut", color=STEEL)
+    v.lead(D.EYE_Y, D.TOP - 30, R, y + 14, f"M8 eye bolt 4843T13 in an M8 tee-nut,\nthread cut to {fmt_mm(t.SHELF_EYE_CUT_BOARD)}, flush below", color=STEEL)
     v.dv(R + 6, t.SHELF_H, D.STAY_Z, f"{fmt_mm(STAY_RISE)} — chain anchor above the hinge line", ref=(D.FRONT, 60))
     k, x, y = 2, 378, 92
     z0 = 996
@@ -212,7 +212,7 @@ def sheet4():
              f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(D.OPEN)} open / {fmt_in(D.LEAF)} leaf. Hinge row sits {fmt_mm(D.GAUGE)} off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill both leaves to this pitch. M6 × {fmt_mm(t.SHELF_HINGE_SCREW_L)} 18-8 hex screws into the tee-nuts.",
              f"SPILL LIP (closed tray; HDPE is inert in the splash zone and takes no glue — screws hold it): front + ends = {fmt_in(t.SHELF_LIP_T)} × {fmt_mm(t.SHELF_LIP_EDGE_H)} strips (light-trap housing sheet offcut) on the ply EDGE faces, underside flush, {fmt_mm(t.SHELF_LIP_H)} proud; {t.SHELF_EDGE_LIP_SCREW_N}× #6 × 5/8in rounded-head (91070A252) sideways, {fmt_in(t.SHELF_EDGE_LIP_BITE)} into the ply edge. "
              f"Back lip = {fmt_in(t.SHELF_BACK_LIP_T)} × {fmt_mm(t.SHELF_LIP_H)} HDPE (tray-gutter-shim offcut) on the top, butting the {fmt_in(D.LEAF)} hinge leaf; {t.SHELF_BACK_LIP_SCREW_N}× #8 × 1-1/4in flat-head (90031A201) up through the ply, {fmt_mm(t.SHELF_BACK_LIP_BITE)} into the lip, on a Sikaflex-1a bead. Lip screws ≤ {fmt_mm(t.SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(t.SHELF_LIP_SCREW_END)} in from each lip end. "
-             f"Front corners: {len(D.EYE_X)}× {fmt_dia(9.5)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts (4843T13; {fmt_mm(EYE['L'])} thread, {fmt_mm(EYE['L'] - t.SHELF_T)} longer than the {fmt_mm(t.SHELF_T)} ply)."], TOL)
+             f"Front corners: {len(D.EYE_X)}× {fmt_dia(9.5)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts (4843T13; cut the {fmt_mm(EYE['L'])} thread to {fmt_mm(t.SHELF_EYE_CUT_BOARD)}, flush with the ply underside)."], TOL)
     return s
 
 
@@ -263,7 +263,7 @@ def sheet5():
     a.dh(e + h, e - h, ay - 15, fmt_mm(D.ANCHOR), ref=D.STAY_Z - h, above=False)
     a.dv(ax - 4, D.STAY_Z - h, D.STAY_Z, fmt_mm(h), ref=(e + h, e))
     a.dv(ax + 50, D.STAY_Z - h, D.STAY_Z + h, fmt_mm(D.ANCHOR), ref=e - h, right=True)
-    a.lead(e, D.STAY_Z, ax + 60, ay + 34, "TAPPED M8 —\nchain wall-anchor eye bolt")
+    a.lead(e, D.STAY_Z, ax + 60, ay + 34, f"TAPPED M8 —\nchain wall-anchor eye bolt, thread cut to {fmt_mm(t.SHELF_EYE_CUT_WALL)}")
     y = 176
     q = strip(y, D.PIN_Z - 44, 88, "PIANO HINGE DRILLING — blank 14835A33 extra-clearance, opened flat (drill BOTH leaves)")
     q.see(["leaf-wall"], solids=D.folded(parts, [], ("leaf-shelf",)), fasteners=False)

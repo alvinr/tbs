@@ -649,7 +649,7 @@ notes = [
     " recycle-spray damper ACC-02 (center-bottom). Corridor pumps P-01/P-02/P-03/P-05 + ACC-01 + DV-01 are"
     " in the IBC corridor. See panel-layout / pinhole-panel detail.",
     "4. Ext. power panel (dashed) is a penetration box on the EXTERIOR face — no interior conflict.",
-    f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{fmt_mm(SHELF_DEPTH)} into the near walkway zone.",
+    f"5. Chemistry shelf (dashed) is hinged on the wall, its front edge at Yd {fmt_mm(round(SHELF_YD_NEAR + SHELF_DEPTH))} when folded down.",
     f"6. Cable trunk screwed to the near top side rail's inner face (rail underside Z{TOP_RAIL_Z0}, assumed — measure); every wall/roof clip sits on a CD-welded stud, no hole through the sheet.",
     f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
     f" left boundary (X={round(cone_left(BA_D))} at the pack face, Yd={BA_D}) by {fmt_mm(round(cone_left(BA_D)) - (BA_X + BA_W))}.",

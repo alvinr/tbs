@@ -18,7 +18,7 @@ CLEAT_H, CLEAT_M8_Z, CLEAT_M8_D = 60, 14, 9               # cleat height · its 
 HB_H, ANCHOR = 60, 80                                     # hinge-backing plate height · chain-anchor plate, square
 HINGE_N, HINGE_IN, GAUGE = 4, 75, 25                      # hinge screws along the edge · first one in from the side · off the pin line
 EYE_IN = (30, 20)                                         # corner eye bolt from the board's side and front edge
-BARREL, OPEN, KNUCKLE = 0.400 * P.IN, 3 * P.IN, 1 * P.IN  # 14835A33: barrel, open width, knuckle length
+BARREL, OPEN, KNUCKLE = t.SHELF_HINGE_BARREL, 3 * P.IN, 1 * P.IN  # 14835A33: barrel, open width, knuckle length
 LEAF_HOLE, RELIEF = 6.6, 7                                # M6 clearance in the leaves · hole behind each wall-leaf screw
 LINK, WIRE, LINK_W = 12 * P.IN / 13, 0.2 * P.IN, 0.95 * P.IN   # 3392T51: link pitch, wire, link width
 QL_L, QL_W, QL_D = 1.563 * P.IN, (0.5 + 2 * 0.188) * P.IN, 0.188 * P.IN   # 8947T25 quick link
@@ -27,7 +27,7 @@ BT, CT, LT = t.SHELF_BACKING_T, t.SHELF_CLEAT_T, t.SHELF_HINGE_LEAF_T
 X0, X1, W = t.SHELF_X_L, t.SHELF_X_R, t.SHELF_W
 TOP, BOT, D = t.SHELF_H, t.SHELF_H - t.SHELF_T, t.SHELF_DEPTH
 LEAF = t.SHELF_HINGE_LEAF
-PIN_Y, PIN_Z = t.SHELF_YD_NEAR + BT + CT + BARREL / 2, TOP + BARREL / 2
+PIN_Y, PIN_Z = t.SHELF_YD_NEAR, TOP + BARREL / 2
 FRONT = PIN_Y + D                                         # the board's front edge, deployed
 CLEAT_Z = PIN_Z - CLEAT_H
 M8_Z, M6_Z = CLEAT_Z + CLEAT_M8_Z, PIN_Z - GAUGE
@@ -129,10 +129,10 @@ def joints():
     row([(x, BT + CT + LT, M6_Z) for x in XS], "Wall-leaf screw", "91287A136", "bolt-m6x16-ss", (0, -1, 0), ["leaf-wall"], LT, "cleat", tap=CT, hole=LEAF_HOLE, moves=False)
     row([(x, BT + CT, M8_Z) for x in XS], "Cleat bolt", "91280A526", "bolt-m8x16-zinc", (0, -1, 0), ["cleat"], CT, "backing", wall=BT, hole=CLEAT_M8_D,
         under=("91166A270",) * t.SHELF_CLEAT_WASHER_N, moves=False)
-    row([(x, BT, STAY_Z) for x in EYE_X], "Wall eye bolt", "4843T13", "shelf-wall-eye-bolt", (0, -1, 0), [], 0, None, moves=False)
+    row([(x, BT, STAY_Z) for x in EYE_X], "Wall eye bolt", "4843T13 cut 7mm", "shelf-wall-eye-bolt", (0, -1, 0), [], 0, None, moves=False)
     for j, k in zip(J[-2:], (1, 2)):
         j.into, j.wall = f"anchor-{k}", BT
-    row([(x, EYE_Y, TOP) for x in EYE_X], "Corner eye bolt", "4843T13", "shelf-eye-bolt", (0, 0, -1), [], 0, "board", nut="98965A106", wall=t.SHELF_T)
+    row([(x, EYE_Y, TOP) for x in EYE_X], "Corner eye bolt", "4843T13 cut 18mm", "shelf-eye-bolt", (0, 0, -1), [], 0, "board", nut="98965A106", wall=t.SHELF_T)
     lt, mid = t.SHELF_LIP_T, BOT + t.SHELF_T / 2
     lip = lambda ends, d, key: row(ends, "Edge-lip screw", "91070A252", "panel-apron-latch-screws", d, [key], lt, "board", hole=4, tap=t.SHELF_EDGE_LIP_BITE)
     lip([(x, FRONT + lt, mid) for x in lip_xs(X0 - lt, X1 + lt)], (0, -1, 0), "lip-front")

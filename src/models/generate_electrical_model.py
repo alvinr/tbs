@@ -1413,20 +1413,20 @@ def solar_array():
     p = []
     th = math.radians(SOLAR_TILT_DEG)
     pitch = SOLAR_PANEL_W + SOLAR_GAP
+    top_z = SOLAR_ARRAY_Z + 120 + SOLAR_PANEL_L * math.sin(th)      # high edge on the container side: the glass faces away from it, to the sun
     for i in range(SOLAR_N):
         x = SOLAR_ARRAY_X + i * pitch
         p.append(draw.tilted_slab(f"Solar Panel {i + 1} (200W)", x, SOLAR_ARRAY_YD,
-                             SOLAR_ARRAY_Z + 120, SOLAR_PANEL_W, SOLAR_PANEL_L,
-                             SOLAR_PANEL_T, SOLAR_TILT_DEG, "#1B3A6B", alpha=0.3))
+                             top_z, SOLAR_PANEL_W, SOLAR_PANEL_L,
+                             SOLAR_PANEL_T, -SOLAR_TILT_DEG, "#1B3A6B", alpha=0.3))
     span = (SOLAR_N - 1) * pitch + SOLAR_PANEL_W
-    back_yd = SOLAR_ARRAY_YD - SOLAR_PANEL_L * math.cos(th)
-    top_z = SOLAR_ARRAY_Z + 120 + SOLAR_PANEL_L * math.sin(th)
-    p.append(draw.ruby_box("Tilt Frame front rail", SOLAR_ARRAY_X, SOLAR_ARRAY_YD - 20,
+    low_yd = SOLAR_ARRAY_YD - SOLAR_PANEL_L * math.cos(th)
+    p.append(draw.ruby_box("Tilt Frame front rail", SOLAR_ARRAY_X, low_yd - 20,
                       SOLAR_ARRAY_Z, span, 40, 120, color=draw.C_STEEL))
-    p.append(draw.ruby_box("Tilt Frame back rail", SOLAR_ARRAY_X, back_yd - 20,
+    p.append(draw.ruby_box("Tilt Frame back rail", SOLAR_ARRAY_X, SOLAR_ARRAY_YD - 20,
                       SOLAR_ARRAY_Z, span, 40, 60, color=draw.C_STEEL))
     for x in (SOLAR_ARRAY_X, SOLAR_ARRAY_X + span - 40):
-        p.append(draw.ruby_box("Tilt Frame back leg", x, back_yd - 20, SOLAR_ARRAY_Z,
+        p.append(draw.ruby_box("Tilt Frame back leg", x, SOLAR_ARRAY_YD - 20, SOLAR_ARRAY_Z,
                           40, 40, top_z - SOLAR_ARRAY_Z, color=draw.C_STEEL))
     # PV run: array junction -> up to the external power panel MC4 bulkheads.
     # A PV feed is a +/- PAIR, drawn as a BONDED ("siamese") pair of curly coil cords: the two
@@ -1444,9 +1444,9 @@ def solar_array():
     for s, col_x, col, sym in ((-1, _MC4P_X, "#2D7A2D", "+"),     # (+) -> left MC4 column, green
                                (+1, _MC4M_X, "#1A1A1A", "-")):    # (-) -> right MC4 column, black
         p.append(draw.ruby_coil_cord(f"PV cord ({sym}) (array -> panel MC4, bonded pair)",
-                                [(jx + s * FAN,  SOLAR_ARRAY_YD - 20, SOLAR_ARRAY_Z + 60),  # array terminal (fanned)
-                                 (jx + s * PAIR, SOLAR_ARRAY_YD - 50, SOLAR_ARRAY_Z + 60),  # converge into the pair
-                                 (jx + s * PAIR, -WALL_T - 30,        SOLAR_ARRAY_Z + 60),  # bonded run toward panel
+                                [(jx + s * FAN,  SOLAR_ARRAY_YD - 20, SOLAR_ARRAY_Z + 80),  # array terminal (fanned)
+                                 (jx + s * PAIR, SOLAR_ARRAY_YD - 50, SOLAR_ARRAY_Z + 80),  # converge into the pair
+                                 (jx + s * PAIR, -WALL_T - 30,        SOLAR_ARRAY_Z + 80),  # bonded run toward panel
                                  (pmid + s * PAIR, -WALL_T - 30,      mc4_z),               # bonded, diagonal up
                                  (col_x, -WALL_T - 30, mc4_z),   # split to its MC4 column
                                  (col_x, PWR_PANEL_FACE_Y - 20, mc4_z)],   # into the recess onto the MC4 stub tip

@@ -69,7 +69,7 @@ from tbs_constants import (PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W_END, PROC_TRAY_P
                            PROC_TRAY_BLANK_D, PROC_TRAY_BLANK_W, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_N,
                            PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_SLOPE,
                            PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_SHEET_T, PROC_TRAY_WELL_DEPTH,
-                           PROC_TRAY_DIP_BLEND, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_BRIDGE_LAP,
+                           PROC_TRAY_DIP_BLEND, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W, PROC_TRAY_GUTTER_W_END, PROC_TRAY_LAP_CLIMB, PROC_TRAY_SEAM_BED, PROC_TRAY_SHIM_PITCH, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_BRIDGE_LAP,
                            PROC_TRAY_SLOPE, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, SPRAY_BEAM_SAG_DRY, SPRAY_BEAM_SAG_WET,
                            SPRAY_BEAM_BENCH_RISE, tray_gutter_floor_z, tray_sheet_z, tray_rim_top_z)
 
@@ -1207,7 +1207,7 @@ def draw_sheet4():
                                  SPRAY_CHEEK_L, SPRAY_CHEEK_LEG, fc=C_UCLAMP, ec=C_FRAME, lw=0.9, alpha=0.9, zorder=5.2))
     for wsgn in (-1, 1):
         y0, y1 = sorted((wsgn * wing_in, wsgn * wing_out))
-        ax_a.add_patch(Rectangle((SPRAY_CARRIAGE_X0, y0), SPRAY_CARRIAGE_WING_W, y1 - y0,
+        ax_a.add_patch(Polygon(_wing_pts(SPRAY_CARRIAGE_X0, y0, y1, wsgn * WHEEL_SPACING_YD / 2), closed=True,
                                  fc=C_ALUM_FILL, ec=C_FRAME, lw=1.0, hatch="///", alpha=0.8, zorder=4.5))
 
     # manifold, fold-back, tail, figure-8 clamp, end jet (side tap, outboard)
@@ -1383,10 +1383,9 @@ def draw_sheet5():
     #    saddles are underneath (hidden) ──
     for wsgn in (-1, 1):
         y_in, y_out = wsgn * wing_in, wsgn * wing_out
-        ax_w.add_patch(Rectangle((wx0, min(y_in, y_out)), SPRAY_CARRIAGE_WING_W,
-                       abs(y_out - y_in), fc=C_ALUM_FILL, ec=C_FRAME, lw=1.2,
-                       hatch="///", zorder=6))
         wyd = wsgn * WHEEL_SPACING_YD / 2
+        ax_w.add_patch(Polygon(_wing_pts(wx0, y_in, y_out, wyd), closed=True, fc=C_ALUM_FILL, ec=C_FRAME, lw=1.2,
+                       hatch="///", zorder=6))
         ax_w.add_patch(Rectangle((cox - slot_hw, wyd - slot_hl), 2 * slot_hw, 2 * slot_hl,
                        fc=C_BG, ec="#A06000", lw=1.1, zorder=6.3))
         ax_w.add_patch(Rectangle((cox - wh_x, wyd - wh_y), 2 * wh_x, 2 * wh_y,
@@ -1394,7 +1393,7 @@ def draw_sheet5():
                        zorder=6.5))
         # axle beyond the wing (the part under the wing is hidden)
         for asgn in (-1, 1):
-            x_a, x_b = (wx1 if asgn > 0 else wx0), cox + asgn * SPRAY_CARRIAGE_AXLE_L / 2
+            x_a, x_b = (wx1 - SPRAY_WING_NOTCH_D if asgn > 0 else wx0), cox + asgn * SPRAY_CARRIAGE_AXLE_L / 2
             ax_w.add_patch(Rectangle((min(x_a, x_b), wyd - SPRAY_CARRIAGE_AXLE_D / 2), abs(x_b - x_a),
                            SPRAY_CARRIAGE_AXLE_D, fc="#D0D0D8", ec=C_FRAME, lw=0.5, zorder=6.6))
         ax_w.plot([wx0, wx1], [wyd, wyd], color=C_FRAME, lw=0.6,
@@ -1564,7 +1563,7 @@ def draw_sheet6():
     for wsgn in (-1, 1):
         y_in, y_out = wsgn * wing_in, wsgn * wing_out
         wyd = wsgn * WHEEL_SPACING_YD / 2
-        ax_d.add_patch(Rectangle((wx0, min(y_in, y_out)), SPRAY_CARRIAGE_WING_W, abs(y_out - y_in),
+        ax_d.add_patch(Polygon(_wing_pts(wx0, y_in, y_out, wyd), closed=True,
                        fc=C_ALUM_FILL, ec=C_FRAME, lw=1.0, hatch="///", alpha=0.7, zorder=4))
         ax_d.add_patch(Rectangle((cx - slot_hw, wyd - slot_hl), 2 * slot_hw, 2 * slot_hl,
                        fc=C_BG, ec="#A06000", lw=0.9, zorder=4.2))
@@ -2018,6 +2017,13 @@ def draw_sheet7():
 # ═════════════════════════════════════════════════════════════════════════════
 # SHEET 8 — Detail C: Tray seam shingle-lap joint (×2 seams)
 # ═════════════════════════════════════════════════════════════════════════════
+def _wing_pts(x0, y_in, y_out, ywheel):
+    """Plan outline of a left-end wing (outboard edge x0): the inboard edge is notched round the axle head."""
+    x1, n = x0 + SPRAY_CARRIAGE_WING_W, SPRAY_WING_NOTCH_W / 2 * (1 if y_out > y_in else -1)
+    xn = x1 - SPRAY_WING_NOTCH_D
+    return [(x0, y_in), (x1, y_in), (x1, ywheel - n), (xn, ywheel - n), (xn, ywheel + n), (x1, ywheel + n), (x1, y_out), (x0, y_out)]
+
+
 def draw_sheet8():
     fig = plt.figure(figsize=(14, 9))
     fig.patch.set_facecolor(C_BG)
@@ -2108,6 +2114,9 @@ def draw_sheet8():
         f"Ø6.6 holes in a row {fmt_mm(PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd "
         f"{fmt_num(yds[0])} (gutter floor), {fmt_num(yds[1])}, {fmt_num(yds[2])} … {fmt_mm(yds[-1])} from the near rim "
         f"({fmt_mm(pitch)} pitch). Grip ≈ 4mm (2 × {fmt_mm(TRAY_FLOOR_Z)} sheet + bed).",
+        f"6. The end panel's gutter step is bent {fmt_mm(PROC_TRAY_GUTTER_W_END)} from the near edge, the middle panel's {fmt_mm(PROC_TRAY_GUTTER_W)}: one "
+        f"sheet + the {fmt_mm(PROC_TRAY_SEAM_BED)} bed apart, so the two steps nest in the lap with silicone between them.",
+        f"7. No joggle: the end panel is folded flat and its sheet flexes up onto the lap over about {fmt_mm(PROC_TRAY_LAP_CLIMB)}.",
     ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=92, pad_x=1.5, pad_y=4)
 
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
@@ -2346,12 +2355,16 @@ def draw_sheet10():
     s_y0, s_x0 = WG_WHY - SPRAY_CARRIAGE_SLOT_L / 2, WG_WHX - SPRAY_CARRIAGE_SLOT_W / 2   # slot located corner
 
     # ── PLAN view (looking down Z — Yd outward → right from datum A, X ↑ from datum B: the −Yd wing at the LEFT beam
-    #    end, or the +Yd wing at the right end; the other two are this plate turned over) + edge section below ──
+    #    end, or the +Yd wing at the right end; the other two are mirrored) + edge section below ──
     ax = fig.add_axes([0.04, 0.22, 0.92, 0.75])
     ax.set_facecolor(C_BG); ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-62, WG_L + 96); ax.set_ylim(-104, WG_W + 46)
 
-    ax.add_patch(Rectangle((0, 0), WG_L, WG_W, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
+    n0, n1, nx = WG_WHY - SPRAY_WING_NOTCH_W / 2, WG_WHY + SPRAY_WING_NOTCH_W / 2, WG_W - SPRAY_WING_NOTCH_D      # axle-head notch, inboard (top) edge
+    ax.add_patch(Polygon([(0, 0), (WG_L, 0), (WG_L, WG_W), (n1, WG_W), (n1, nx), (n0, nx), (n0, WG_W), (0, WG_W)], closed=True,
+                         fill=False, ec=C_FRAME, lw=1.6, zorder=6))
+    draw_dim_h(ax, n0, n1, WG_W + 4, f"{fmt_mm(SPRAY_WING_NOTCH_W)}", fs=5.4, font=FONT)
+    leader(ax, n0 + 1, nx, n0 - 26, WG_W + 22, f"AXLE-HEAD NOTCH, {fmt_mm(SPRAY_WING_NOTCH_D)} DEEP,\non the wheel CL (inboard edge only)", fs=5.6, color=C_FRAME, font=FONT, ha="right")
     ax.add_patch(Rectangle((s_y0, s_x0), SPRAY_CARRIAGE_SLOT_L, SPRAY_CARRIAGE_SLOT_W,
                            fill=False, ec=C_FRAME, lw=1.3, zorder=6))
     # wheel footprint (ref) through the slot + beam end (ref)
@@ -2429,8 +2442,8 @@ def draw_sheet10():
         f"1. DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end "
         f"and the cheek angle, Sheet 12). The wing's inner edge sits on the beam face, flush with the cheek's beam-side face.",
         f"2. General linear ±0.5mm · hole position ±0.3mm · holes +0.2/0 · slot +0.5/0 · deburr all edges, slot and holes.",
-        f"3. Material: 6061-T6 aluminum, {WG_T_IN} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, identical "
-        f"({SPRAY_CARRIAGE_WINGS} per carriage, one each side of the beam; flip for the far side).",
+        f"3. Material: 6061-T6 aluminum, {WG_T_IN} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, "
+        f"{SPRAY_CARRIAGE_WINGS} of each hand: {SPRAY_CARRIAGE_WINGS} as drawn (−Yd at the left beam end, +Yd at the right) and {SPRAY_CARRIAGE_WINGS} MIRRORED (countersink on the other face).",
     ], fs=6.2, font=FONT)
 
     # ── title block (full width, bottom) ──────────────────────────────────────
@@ -2446,7 +2459,7 @@ def draw_sheet10():
 def draw_sheet11():
     # Local pan coords: x from the datum (left rim bend line) along X, yd from the near rim bend line toward the far rim.
     W, D, R, T = PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_RIM, PROC_TRAY_SHEET_T
-    GW, LAP = PROC_TRAY_GUTTER_W, PROC_TRAY_SEAM_LAP
+    GW, GE, LAP = PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_W_END, PROC_TRAY_SEAM_LAP      # gutter: middle panel, end panels
     PWE, PWM, BW = PROC_TRAY_PANEL_W_END, PROC_TRAY_PANEL_W_MID, PROC_TRAY_BLANK_W
     XL, YN = PROC_TRAY_X_L, PROC_TRAY_YD_NEAR
     (s1a, s1b), (s2a, s2b) = [(a - XL, b - XL) for a, b in PROC_TRAY_SEAMS_X]
@@ -2489,7 +2502,8 @@ def draw_sheet11():
         ax.add_patch(Rectangle((a, 0), b - a, D, fc="#E4E4EC", ec="none", hatch="////", zorder=3))
     # gutter band + its offset bend line; rim bend lines; dog-ear (pinch) corner folds
     ax.add_patch(Rectangle((0, 0), W, GW, fc=C_WATER, ec="none", alpha=0.25, zorder=2))
-    ax.plot([0, W], [GW, GW], **BEND)
+    for a, b, g in ((0, s1b, GE), (s1b, s2a, GW), (s2a, W, GE)):
+        ax.plot([a, b], [g, g], **BEND)
     ax.plot([0, W, W, 0, 0], [0, 0, D, D, 0], **BEND)
     for cx_, cy_, ux, uy in ((0, 0, -1, -1), (W, 0, 1, -1), (W, D, 1, 1), (0, D, -1, 1)):
         ax.plot([cx_, cx_ + ux * R], [cy_, cy_ + uy * R], color=C_FRAME, lw=0.7, ls=(0, (2, 2)), zorder=6)
@@ -2548,8 +2562,8 @@ def draw_sheet11():
     draw_dim_v(ax, -R - 1.3 * ROW, 0, D, f"{fmt_mm(D)} (bend lines)", fs=6.5, font=FONT, right=False)
     draw_dim_v(ax, -R - 2.6 * ROW, -R, D + R, f"{fmt_mm(PROC_TRAY_BLANK_D)} BLANK", fs=6.5, font=FONT, right=False)
     xr_dim = W + R + 1.4 * ROW
-    ax.plot([W, xr_dim], [GW, GW], **WIT)
-    draw_dim_v(ax, xr_dim, 0, GW, f"{fmt_mm(GW)} GUTTER", fs=5.5, font=FONT, right=True)
+    ax.plot([W, xr_dim], [GE, GE], **WIT)
+    draw_dim_v(ax, xr_dim, 0, GE, f"{fmt_mm(GE)} GUTTER\n(END PANEL)", fs=5.5, font=FONT, right=True)
     draw_dim_v(ax, xr_dim, D, D + R, f"{fmt_mm(R)} RIM", fs=5.5, font=FONT, right=True)
     yb = -R
     ax.plot([s1a, s1a], [-R, yb - 1.05 * ROW], **WIT)
@@ -2599,7 +2613,7 @@ def draw_sheet11():
            "middle panel's\nrim runs through · silicone-filled",
            ha="right", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
     leader(ax, s1a - 0.5 * ROW, GW * 0.6, 2 * ROW, GW + 5.6 * ROW,
-           f"NEAR-RIM GUTTER {fmt_mm(GW)} — {fmt_mm(PROC_TRAY_GUTTER_OFFSET)} OFFSET\n(press brake, every panel) · "
+           f"NEAR-RIM GUTTER — {fmt_mm(PROC_TRAY_GUTTER_OFFSET)} OFFSET, press brake:\n{fmt_mm(GE)} on the END panels, {fmt_mm(GW)} on the MIDDLE · "
            f"falls 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)}\nto the well on a tapered HDPE shim — SECTION C-C",
            ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG, relpos=(0.85, 0))
     leader(ax, w0 + 0.2 * PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D * 0.6, s1b + 0.7 * ROW, GW + 3.6 * ROW,
@@ -2689,16 +2703,17 @@ def draw_sheet11():
     g_b, e_b = gz(xb_), edge(xb_)
     rim_b = tray_rim_top_z(SPRAY_WHEEL_X_R, YN)
     fl = [GW] + list(np.linspace(GW, YB, 6)[1:])
+    zf = lambda y: sz_(xb_, max(y, GW + 0.01))
     axb.plot([-0.1 * GW, YB], [0, 0], color=C_FRAME, lw=1.4, zorder=4)
     axb.add_patch(Rectangle((T, 0), GW - T, g_b - T, fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
     axb.add_patch(Polygon([(GW, 0)] + [(y, sz_(xb_, y) - T) for y in fl] + [(YB, 0)], closed=True,
                           fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
     axb.add_patch(Rectangle((0, g_b - T), T, rim_b - g_b + T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))     # near rim
-    axb.add_patch(Rectangle((T, g_b - T), GW - T, T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))             # gutter floor
-    axb.add_patch(Rectangle((GW - T, g_b - T), T, e_b - g_b + T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))  # offset step
-    axb.add_patch(Polygon([(y, sz_(xb_, y)) for y in fl] + [(y, sz_(xb_, y) - T) for y in reversed(fl)], closed=True,
+    axb.add_patch(Rectangle((T, g_b - T), GE - T, T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))             # gutter floor
+    axb.add_patch(Rectangle((GE - T, g_b - T), T, e_b - g_b + T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))  # offset step
+    axb.add_patch(Polygon([(y, zf(y)) for y in [GE, *fl]] + [(y, zf(y) - T) for y in reversed([GE, *fl])], closed=True,
                           fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))                                        # floor
-    axb.add_patch(Rectangle((2 * T, g_b), GW - 3 * T, PROC_TRAY_GUTTER_OFFSET * 0.45, fc=C_WATER, ec="none",
+    axb.add_patch(Rectangle((2 * T, g_b), GE - 3 * T, PROC_TRAY_GUTTER_OFFSET * 0.45, fc=C_WATER, ec="none",
                             alpha=0.6, zorder=5))                                                         # gutter water
     # bridge: top lies on the floor past the offset, one leg down to the gutter floor against the rim
     y_end = T + PROC_TRAY_BRIDGE_L
@@ -2710,14 +2725,14 @@ def draw_sheet11():
     axb.add_patch(Circle((yw, sz_(xb_, yw) + WHEEL_DIA / 2), WHEEL_DIA / 2, fill=False, ec=C_FRAME, lw=0.8,
                          ls=(0, (3, 2)), zorder=8))
     # dims
-    axb.plot([-0.45 * GW, T], [g_b, g_b], **WIT); axb.plot([-0.45 * GW, GW], [e_b, e_b], **WIT)
+    axb.plot([-0.45 * GW, T], [g_b, g_b], **WIT); axb.plot([-0.45 * GW, GE], [e_b, e_b], **WIT)
     draw_dim_v(axb, -0.4 * GW, g_b, e_b, f"{fmt_mm(e_b - g_b)} OFFSET", fs=5.2, font=FONT, right=False)
-    draw_dim_h(axb, 0, GW, -0.12 * GW, f"{fmt_mm(GW)} GUTTER", fs=5.2, font=FONT, above=False)
-    axb.plot([0, 0], [0, -0.14 * GW], **WIT); axb.plot([GW, GW], [0, -0.14 * GW], **WIT)
+    draw_dim_h(axb, 0, GE, -0.12 * GW, f"{fmt_mm(GE)} GUTTER (END PANEL)", fs=5.2, font=FONT, above=False)
+    axb.plot([0, 0], [0, -0.14 * GW], **WIT); axb.plot([GE, GE], [0, -0.14 * GW], **WIT)
     axb.plot([y_end, y_end], [-0.25 * GW, e_b + 0.17 * GW], **WIT); axb.plot([T, T], [-0.25 * GW, 0], **WIT)
     draw_dim_h(axb, T, y_end, -0.23 * GW, f"{fmt_mm(PROC_TRAY_BRIDGE_L)} BRIDGE TOP", fs=5.2, font=FONT, above=False)
-    axb.plot([GW, GW], [e_b + T, e_b + 0.17 * GW], **WIT)
-    draw_dim_h(axb, GW, y_end, e_b + 0.15 * GW, f"{fmt_mm(PROC_TRAY_BRIDGE_LAP)} LAP", fs=5.2, font=FONT, above=True)
+    axb.plot([GE, GE], [e_b + T, e_b + 0.17 * GW], **WIT)
+    draw_dim_h(axb, GE, y_end, e_b + 0.15 * GW, f"{fmt_mm(PROC_TRAY_BRIDGE_LAP)} LAP", fs=5.2, font=FONT, above=True)
     # callouts
     leader(axb, T / 2, rim_b - 0.1 * GW, -0.7 * GW, rim_b + 0.15 * GW,
            f"NEAR RIM, top Z{fmt_num(rim_b)}\n16 ga (0.060in) 316/304 SS, {fmt_mm(T)}", fs=5.2, color=C_FRAME, font=FONT)
@@ -2798,11 +2813,11 @@ def draw_sheet11():
         "3. General linear ±1.0mm; bend lines, seam holes and well location ±0.5mm.",
         f"4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the "
         f"seam holes; notch the END panels' rims {fmt_num(LAP)} × {fmt_mm(R)} at the seam ends; brake the "
-        f"{fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset {fmt_mm(GW)} in from the near edge; then the {fmt_mm(R)} rims "
+        f"{fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset in from the near edge, {fmt_mm(GE)} on the END panels and {fmt_mm(GW)} on the MIDDLE one (SHEET 8); then the {fmt_mm(R)} rims "
         f"with dog-ear (pinch) corners — no cut, no weld.",
-        f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it; silicone bed + top bead, "
+        f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it, flexing up onto the lap over about {fmt_mm(PROC_TRAY_LAP_CLIMB)}; silicone bed + top bead, "
         f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
-        f"6. Set on tapered HDPE shims: slope shims give the 1:{round(1 / PROC_TRAY_SLOPE)} Yd floor fall; the gutter "
+        f"6. Set on tapered HDPE shims: {PROC_TRAY_SHIM_N} slope shims at {fmt_mm(PROC_TRAY_SHIM_PITCH)} spacing give the 1:{round(1 / PROC_TRAY_SLOPE)} Yd floor fall; the gutter "
         f"shim gives the 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} gutter fall (Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} → "
         f"Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)}); the sheet flexes to follow; the well bottom rests on Z0.",
         f"7. Gutter wheel bridges ×2, LOOSE — one per wheel track (container X{fmt_num(SPRAY_WHEEL_X_L)} / "

@@ -43,7 +43,7 @@ from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_C
                            WALKWAY_CLIP_RIVNUT_FLANGE_T, WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L, WALKWAY_CLIP_RIVNUT_DRILL,
                            CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH,
                            WALKWAY_WW4_STITCH_L, WALKWAY_WW4_STITCHES, WALKWAY_REINF_PAIR_W, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE,
-                           PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER,
+                           PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_W_END, PROC_TRAY_GUTTER_Z_CENTER, tray_gutter_w,
                            PROC_TRAY_GUTTER_Z_END, PROC_TRAY_DRAIN_X, tray_gutter_floor_z, spray_beam_bot_z,
                            RWK_CRANK_DEG, RWK_CRANK_MITER_DEG, rwk_crank_corners, WALKWAY_BRACKET_ARM_T,
                            PROC_TRAY_FLOOR_Z_LOW, SPRAY_BAR_BEAM_H)
@@ -718,12 +718,12 @@ def sheet2():
     tray_floor_end = WALKWAY_W + 25
     tray_fz, rim_top = _tray_pan(ax, TRAY_RIM_YD - TRAY_WALL, tray_floor_end,
                                  lambda yd: tray_floor_z(0, yd), TRAY_WALL, TRAY_FLOOR,
-                                 gutter=(PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_END))
+                                 gutter=(PROC_TRAY_GUTTER_W_END, PROC_TRAY_GUTTER_Z_END))
     leader(ax, TRAY_RIM_YD, rim_top - 4, TRAY_RIM_YD + 38, rim_top - 15,
            f"TRAY RIM {fmt_mm(PROC_TRAY_RIM)}\n(304 SS, {fmt_mm(SPRAY_BAR_TRAY_FLOOR)})", color=C_TRAY, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, TRAY_RIM_YD + PROC_TRAY_GUTTER_W * 0.6, PROC_TRAY_GUTTER_Z_END, TRAY_RIM_YD + PROC_TRAY_GUTTER_W * 0.7, -32,
-           f"NEAR-RIM GUTTER {fmt_mm(PROC_TRAY_GUTTER_W)} WIDE\nfloor Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} at the tray ends →\n"
+           f"NEAR-RIM GUTTER {fmt_mm(PROC_TRAY_GUTTER_W_END)} WIDE\nfloor Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} at the tray ends →\n"
            f"Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)} at the X{PROC_TRAY_DRAIN_X} pickup (near wall only)",
            color=C_TRAY, fs=5, ha="left", va="center", arrow_style="-|>", font=FONT, lbl_bg=True)
     leader(ax, tray_floor_end - 30, tray_fz / 2, tray_floor_end - 50, -32,
@@ -1843,12 +1843,12 @@ def sheet7():
     gz = tray_gutter_floor_z(WALKWAY_NEAR_WIDE_X_L)
     tray_fz, rim_top = _tray_pan(ax, TRAY_RIM_YD - TRAY_WALL, tray_floor_end,
                                  lambda yd: tray_floor_z(0, yd), TRAY_WALL, TRAY_FLOOR,
-                                 gutter=(PROC_TRAY_GUTTER_W, gz))
+                                 gutter=(tray_gutter_w(WALKWAY_NEAR_WIDE_X_L), gz))
     leader(ax, TRAY_RIM_YD, rim_top - 4, TRAY_RIM_YD + 38, rim_top - 15,
            f"TRAY RIM {fmt_mm(PROC_TRAY_RIM)}", color=C_TRAY, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, TRAY_RIM_YD + PROC_TRAY_GUTTER_W * 0.6, gz, TRAY_RIM_YD + PROC_TRAY_GUTTER_W * 0.6 + 40, -40,
-           f"NEAR-RIM GUTTER {fmt_mm(PROC_TRAY_GUTTER_W)} WIDE\nfloor Z{fmt_num(round(gz, 1))} at X{WALKWAY_NEAR_WIDE_X_L} →\n"
+           f"NEAR-RIM GUTTER {fmt_mm(tray_gutter_w(WALKWAY_NEAR_WIDE_X_L))} WIDE\nfloor Z{fmt_num(round(gz, 1))} at X{WALKWAY_NEAR_WIDE_X_L} →\n"
            f"Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)} at the X{PROC_TRAY_DRAIN_X} pickup",
            color=C_TRAY, fs=5, ha="left", va="center", arrow_style="-|>", font=FONT, lbl_bg=True)
 

@@ -39,6 +39,11 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Spray bar, tray, shelf and solar fixes, from the build123d decisions.** The carriage wings are notched round the axle heads (two wings of each
+  hand). The end tray panels' gutter step is bent 2.5mm nearer the rim, so the steps nest at the seams, and the five slope shims have positions.
+  The chemistry shelf's eye bolts are cut to 18mm and 7mm so nothing passes through the board or the wall, and its position is corrected
+  everywhere (front edge 244mm from the wall). The solar panels face the sun in 3D.
+- **Accumulator clamps chosen:** McMaster 45945K37, smooth-band worm-drive clamps, $13.73 each. The same slots fit them.
 - **Walkway fixes, from the build123d decisions.** The bearing plates at the two width changes are 54mm wide, so the clip screws tap 9.9mm in from
   the edge; one list of clip positions feeds every sheet. The left walkway's floor-post feet are 70mm wide, with a 5mm weld on three sides and a
   flush 3mm bevel weld on the tray side. The container's nominal outside sizes are constants, ready for the measured values.

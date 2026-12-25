@@ -64,11 +64,11 @@ def bracket_section(v, x, reach, y1):
     the cut. `reach`: deck depth; `y1`: where the view ends."""
     floor_line(v, -88, y1)
     v.see(["b-sleeve"], fasteners=False, faint=True)
-    pan, step, near = (lambda yd: TR.floor(x, yd)), t.PROC_TRAY_YD_NEAR + t.PROC_TRAY_GUTTER_W, t.PROC_TRAY_YD_NEAR
+    pan, step, near = (lambda yd: TR.floor(x, yd)), t.PROC_TRAY_YD_NEAR + t.tray_gutter_w(x), t.PROC_TRAY_YD_NEAR
     level = pan(step) + 15
     v.poly([(near, level), (y1, level), (y1, pan(y1)), (step, pan(step)), (step, TR.gutter(x, step)), (near, TR.gutter(x, near))], fc=WATER, ec="none", alpha=0.55, zorder=2.5)
     v.cut(x, skip=["deck", "shim-slope"], pull=60)
-    strip = min(TR.slope_shims(), key=lambda q: abs(q - x))
+    strip = min(t.PROC_TRAY_SHIM_XS, key=lambda q: abs(q - x))
     v.cut(strip + t.PROC_TRAY_SHIM_W / 2, only=["shim-slope"], fasteners=False, zorder=3.5)
     grate_cut(v, D.GAP, D.GAP + reach)
     for a in range(2):

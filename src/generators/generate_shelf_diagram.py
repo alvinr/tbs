@@ -27,7 +27,7 @@ from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
 from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_n
-from tbs_constants import SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
+from tbs_constants import SHELF_EYE_CUT_BOARD, SHELF_EYE_CUT_WALL, SHELF_FOLD_YD, SHELF_HINGE_BARREL, WALKWAY_GRATE_WALL_GAP, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
 from chem_shelf_load import STAY_RISE
 
 C_SHELF   = "#C8B06A"    # shelf ply (UV-coated) — warm tan fill
@@ -89,11 +89,11 @@ def sheet1():
     # the DEPLOYED shelf (X1180-1780, Yd0-300)
     ax.add_patch(Rectangle((SHELF_X_L, SHELF_YD_NEAR), SHELF_W, SHELF_DEPTH,
                            fc=C_SHELF, ec=C_OUT, lw=1.4, zorder=6))
-    ax.text(SHELF_CX, SHELF_DEPTH / 2, f"CHEM SHELF\n{fmt_num(SHELF_W)}×{fmt_mm(SHELF_DEPTH)}\n(deployed)",
+    ax.text(SHELF_CX, SHELF_YD_NEAR + SHELF_DEPTH / 2, f"CHEM SHELF\n{fmt_num(SHELF_W)}×{fmt_mm(SHELF_DEPTH)}\n(deployed)",
             fontsize=6.5, color="#5a4a18", ha="center", va="center", fontweight="bold", **FONT)
     # piano hinge along the back edge (on the wall)
-    ax.plot([SHELF_X_L, SHELF_X_R], [0, 0], color=C_HINGE, lw=3.2, zorder=7)
-    leader(ax, SHELF_CX, 0, SHELF_CX - 250, -110,
+    ax.plot([SHELF_X_L, SHELF_X_R], [SHELF_YD_NEAR, SHELF_YD_NEAR], color=C_HINGE, lw=3.2, zorder=7)
+    leader(ax, SHELF_CX, SHELF_YD_NEAR, SHELF_CX - 250, -110,
            "PIANO HINGE on pinhole wall (back edge)", color=C_HINGE, fs=6, ha="center", font=FONT)
 
     # relocated TAP-01 (left of the shelf)
@@ -102,14 +102,14 @@ def sheet1():
            "TAP-01", color=C_BLUE, fs=6, ha="center", font=FONT)
 
     # navigation clearance behind the deployed shelf
-    draw_dim_v(ax, SHELF_X_R + 60, SHELF_DEPTH, WALKWAY_NEAR_WIDE_W,
-               f"{fmt_mm(WALKWAY_NEAR_WIDE_W - SHELF_DEPTH)}\npass (deployed)", fs=6, right=True, font=FONT)
+    draw_dim_v(ax, SHELF_X_R + 60, SHELF_YD_FAR + SHELF_LIP_T, WALKWAY_NEAR_WIDE_W + WALKWAY_GRATE_WALL_GAP,
+               f"{fmt_mm(round(WALKWAY_NEAR_WIDE_W + WALKWAY_GRATE_WALL_GAP - SHELF_YD_FAR - SHELF_LIP_T))}\npass (deployed)", fs=6, right=True, font=FONT)
     draw_dim_h(ax, SHELF_X_L, SHELF_X_R, -120, f"{fmt_mm(SHELF_W)}", fs=7, font=FONT)
 
     notes = [
         "CHEM SHELF — WALL-HINGED FOLD-DOWN (PLAN):",
-        f"1. Hinged on the pinhole wall (Yd0), deploys {fmt_mm(SHELF_DEPTH)} into the {fmt_mm(WALKWAY_NEAR_WIDE_W)} walkway.",
-        f"2. Left of the battery bank (X{BA_X}); ~{int(cone_left(SHELF_YD_FAR) - SHELF_X_R)}mm clear of the optical cone.",
+        f"1. Hinged {fmt_mm(round(SHELF_YD_NEAR, 1))} off the pinhole wall; the {fmt_mm(SHELF_DEPTH)} board's front edge is at Yd {fmt_mm(round(SHELF_YD_FAR))}, in the {fmt_mm(WALKWAY_NEAR_WIDE_W)} walkway.",
+        f"2. Left of the battery bank (X{BA_X}); ~{round(cone_left(SHELF_YD_FAR) - SHELF_X_R)}mm clear of the optical cone.",
         "3. Deployed only while mixing (full walkway clear when folded up).",
         "4. TAP-01 relocated LEFT of the shelf (battery bank is to the right).",
     ]
@@ -149,18 +149,18 @@ def sheet2():
             fontsize=5, color="#3a5060", ha="center", va="top", **FONT)
 
     # DEPLOYED shelf (horizontal at Z = SHELF_H)
-    ax.add_patch(Rectangle((0, SHELF_H - SHELF_T), SHELF_DEPTH, SHELF_T,
+    ax.add_patch(Rectangle((SHELF_YD_NEAR, SHELF_H - SHELF_T), SHELF_DEPTH, SHELF_T,
                            fc=C_SHELF, ec=C_OUT, lw=1.4, zorder=6))
-    ax.add_patch(Rectangle((SHELF_DEPTH, SHELF_H - SHELF_T), SHELF_LIP_T, SHELF_LIP_EDGE_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip (on the edge)
-    ax.text(SHELF_DEPTH / 2, SHELF_H - SHELF_T - 20, "SHELF (deployed)", fontsize=6, color="#5a4a18",
+    ax.add_patch(Rectangle((SHELF_YD_FAR, SHELF_H - SHELF_T), SHELF_LIP_T, SHELF_LIP_EDGE_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip (on the edge)
+    ax.text(SHELF_YD_NEAR + SHELF_DEPTH / 2, SHELF_H - SHELF_T - 20, "SHELF (deployed)", fontsize=6, color="#5a4a18",
             ha="center", va="top", fontweight="bold", **FONT)
     # piano hinge at the back
-    ax.add_patch(Circle((0, SHELF_H), 9, fc=C_HINGE, ec=C_OUT, lw=0.8, zorder=8))
-    leader(ax, 0, SHELF_H, -50, SHELF_H + 90, "PIANO\nHINGE", color=C_HINGE, fs=6, ha="right", font=FONT)
+    ax.add_patch(Circle((SHELF_YD_NEAR, SHELF_H), 9, fc=C_HINGE, ec=C_OUT, lw=0.8, zorder=8))
+    leader(ax, SHELF_YD_NEAR, SHELF_H, -50, SHELF_H + 90, "PIANO\nHINGE", color=C_HINGE, fs=6, ha="right", font=FONT)
     # stay (wall above -> front edge)
-    ax.plot([0, SHELF_DEPTH - 10], [STAY_Z, SHELF_H], color=C_HINGE, lw=2.4, zorder=7)
+    ax.plot([0, SHELF_YD_FAR - 20], [STAY_Z, SHELF_H], color=C_HINGE, lw=2.4, zorder=7)
     ax.add_patch(Rectangle((-6, STAY_Z - 8), 12, 16, fc=C_HINGE, ec=C_OUT, lw=0.6, zorder=7))
-    leader(ax, (SHELF_DEPTH - 10) / 2, (STAY_Z + SHELF_H) / 2, SHELF_DEPTH + 30, 1150,
+    leader(ax, (SHELF_YD_FAR - 20) / 2, (STAY_Z + SHELF_H) / 2, SHELF_YD_FAR + 30, 1150,
            f"STAY (×{SHELF_STAY_N})\ncarries the load,\nfolds flat when stowed", color=C_HINGE, fs=6,
            ha="left", font=FONT)
 
@@ -175,7 +175,7 @@ def sheet2():
     # dimensions
     draw_dim_v(ax, -70, 0, SHELF_H, f"{fmt_mm(SHELF_H)} AFF", fs=6, right=False, font=FONT)
     draw_dim_v(ax, 310, DECK_Z, SHELF_H, f"{fmt_mm(SHELF_H - DECK_Z)} above deck", fs=6, right=True, font=FONT)
-    draw_dim_h(ax, 0, SHELF_DEPTH, SHELF_H - SHELF_T - 80, f"{fmt_mm(SHELF_DEPTH)} deep", fs=6, font=FONT)
+    draw_dim_h(ax, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_H - SHELF_T - 80, f"{fmt_mm(SHELF_DEPTH)} deep", fs=6, font=FONT)
     # clearance between the deployed shelf underside and the evap top
     draw_dim_v(ax, 250, evap_top, shelf_under, f"{fmt_mm(shelf_under - evap_top)}\nclearance", fs=6, right=True, font=FONT)
 
@@ -183,7 +183,7 @@ def sheet2():
         "FOLD-DOWN MECHANISM (SECTION):",
         f"1. Piano hinge (back edge, Z{SHELF_H}) on the pinhole wall.",
         f"2. In use: folds DOWN to horizontal, held level by {SHELF_STAY_N} SS chain stays from the wall above.",
-        f"3. Transport: folds UP flat against the wall (top Z{SHELF_STOW_TOP_Z}).",
+        f"3. Transport: folds UP against the wall (top Z{SHELF_STOW_TOP_Z}, outer face {fmt_mm(SHELF_FOLD_YD)} off the wall).",
         f"4. Evap cooler (top Z{EVAP_STOW_Z + EVAP_H}) slides under the deployed shelf "
         f"(underside Z{SHELF_H - SHELF_T}) — {(SHELF_H - SHELF_T) - (EVAP_STOW_Z + EVAP_H)}mm clearance.",
     ]
@@ -236,8 +236,8 @@ def sheet3():
     ax.add_patch(Circle((kx, kz), r, fc="#9098A0", ec=C_OUT, lw=1.0, zorder=7))
     hs_z = kz - HINGE_GAUGE
     ax.plot([-4, lf_x + HINGE_LEAF_T + 4], [hs_z, hs_z], color=C_CL, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=6)
-    ax.add_patch(Rectangle((bx, SHELF_H - SHELF_T), SHELF_DEPTH - bx, SHELF_T, fc=C_SHELF, ec=C_OUT, lw=1.2, zorder=5))
-    ax.add_patch(Rectangle((SHELF_DEPTH, SHELF_H - SHELF_T), SHELF_LIP_T, SHELF_LIP_EDGE_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
+    ax.add_patch(Rectangle((bx, SHELF_H - SHELF_T), SHELF_DEPTH, SHELF_T, fc=C_SHELF, ec=C_OUT, lw=1.2, zorder=5))
+    ax.add_patch(Rectangle((SHELF_YD_FAR, SHELF_H - SHELF_T), SHELF_LIP_T, SHELF_LIP_EDGE_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
     ax.add_patch(Rectangle((bx + HINGE_LEAF, SHELF_H), SHELF_BACK_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))
     leader(ax, kx, kz, 185, SHELF_H + 70,
            f"PIANO HINGE 14835A33\nwall leaf DOWN on the cleat,\nshelf leaf on the board top",
@@ -254,23 +254,23 @@ def sheet3():
     # ghost: board folded UP about the pin (the hinge opens flat, 180°) — it stands in front of the knuckle
     g_x0, g_x1 = kx + (kz - SHELF_H), kx + (kz - SHELF_H + SHELF_T)
     g_z0 = kz + (bx - kx)
-    ax.add_patch(Rectangle((g_x0, g_z0), g_x1 - g_x0, SHELF_DEPTH - bx, fc=C_SHELF, ec=C_OUT, lw=1.0,
+    ax.add_patch(Rectangle((g_x0, g_z0), g_x1 - g_x0, SHELF_DEPTH, fc=C_SHELF, ec=C_OUT, lw=1.0,
                            ls="--", alpha=0.3, zorder=3))
     leader(ax, g_x1, kz + SHELF_DEPTH - 15, 75, kz + SHELF_DEPTH - 15,
            "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color="#8a7a3a", fs=6, ha="left", font=FONT)
 
     # stay anchor + stay to the front
     ax.add_patch(Rectangle((BACKING_T, STAY_Z - 10), 16, 20, fc=C_HINGE, ec=C_OUT, lw=1.0, zorder=4))
-    ax.plot([BACKING_T + 8, SHELF_DEPTH - 10], [STAY_Z, SHELF_H], color=C_HINGE, lw=3.0, zorder=5)
-    ax.add_patch(Circle((SHELF_DEPTH - 10, SHELF_H), 6, fc="#9098A0", ec=C_OUT, lw=0.8, zorder=6))
-    leader(ax, BACKING_T + 8, STAY_Z, 70, STAY_Z + 40, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=C_HINGE, fs=6.5,
+    ax.plot([BACKING_T + 8, SHELF_YD_FAR - 20], [STAY_Z, SHELF_H], color=C_HINGE, lw=3.0, zorder=5)
+    ax.add_patch(Circle((SHELF_YD_FAR - 20, SHELF_H), 6, fc="#9098A0", ec=C_OUT, lw=0.8, zorder=6))
+    leader(ax, BACKING_T + 8, STAY_Z, 70, STAY_Z + 40, f"CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge;\nthread cut to {fmt_mm(SHELF_EYE_CUT_WALL)}, tip inside the plate)", color=C_HINGE, fs=6.5,
            ha="left", font=FONT)
-    leader(ax, (BACKING_T + 8 + SHELF_DEPTH - 10) / 2, (STAY_Z + SHELF_H) / 2, SHELF_DEPTH - 60, (STAY_Z + SHELF_H) / 2 + 60,
+    leader(ax, (BACKING_T + 8 + SHELF_YD_FAR - 20) / 2, (STAY_Z + SHELF_H) / 2, SHELF_DEPTH - 60, (STAY_Z + SHELF_H) / 2 + 60,
            "SS CHAIN STAY (tension)\ncarries the deployed load;\nslackens when shelf folds up",
            color=C_HINGE, fs=6.5, ha="left", font=FONT)
 
     rise_x = SHELF_DEPTH + 165
-    for (wx, wy) in [(BACKING_T + 16, STAY_Z), (SHELF_DEPTH, SHELF_H)]:
+    for (wx, wy) in [(BACKING_T + 16, STAY_Z), (SHELF_YD_FAR, SHELF_H)]:
         ax.plot([wx, rise_x], [wy, wy], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
     draw_dim_v(ax, rise_x, SHELF_H, STAY_Z, f"{fmt_mm(STAY_RISE)} — chain anchor above the hinge line",
                fs=6, right=False, font=FONT)
@@ -295,7 +295,7 @@ EYE_TNUT_HOLE_D = 9.5                              # M8 pronged tee-nut barrel h
 LIP_W         = SHELF_LIP_T                        # front + end lips: strips on the board's edge faces
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
-EYE_THREAD_L  = 18                                 # M8 eye bolt 4843T13 thread length (datasheet) — equals the ply
+EYE_THREAD_L  = 32                                 # M8 eye bolt 4843T13 thread length as bought (datasheet)
 BACKING_T     = SHELF_BACKING_T                    # welded wall backing plates (hinge + chain anchors), tapped M8
 CLEAT_T       = SHELF_CLEAT_T                      # hinge wall cleat
 CLEAT_L       = SHELF_W                            # cleat + hinge-backing plate run the full hinge length
@@ -324,7 +324,7 @@ def _tol_block(ax, x, y_top, *, width, spacing=24, fs=5.6):
 # ── Piano hinge 14835A33 extra-clearance (blank) geometry — from the McMaster 14835A33 datasheet ──
 HINGE_OPEN    = 76.2     # open width (3in) — both leaves flat
 HINGE_LEAF    = SHELF_HINGE_LEAF   # each leaf, pin-line to edge (1.5in)
-HINGE_BARREL_IN = 0.400  # knuckle barrel Ø (in) — extra-clearance
+HINGE_BARREL_IN = SHELF_HINGE_BARREL / 25.4  # knuckle barrel Ø (in) — extra-clearance
 HINGE_BARREL  = HINGE_BARREL_IN * 25.4
 HINGE_GAUGE   = TNUT_HINGE_YD   # hole gauge from the pin line = the 25mm board row (mid-leaf)
 HINGE_DRILL_D = 6.6      # M6 clearance in each leaf (ISO 273 medium)
@@ -423,7 +423,7 @@ def sheet4():
         f"{SHELF_BACK_LIP_SCREW_N}× #8 × 1-1/4in flat-head (90031A201) up through the ply, {fmt_mm(SHELF_BACK_LIP_BITE)} into the lip, on a "
         f"Sikaflex-1a bead. Lip screws ≤ {fmt_mm(SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(SHELF_LIP_SCREW_END)} in from each lip end. Front corners: {len(EYE_XS)}× "
         f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts "
-        f"(4843T13; {fmt_mm(EYE_THREAD_L)} thread = the {fmt_mm(SHELF_T)} ply).",
+        f"(4843T13; cut the {fmt_mm(EYE_THREAD_L)} thread to {fmt_mm(SHELF_EYE_CUT_BOARD)}, flush with the ply underside).",
     ], 0, SHELF_DEPTH + 300, spacing=18, fs=6, width=750, wrap=100, font=FONT)
 
     _tol_block(ax, SHELF_W + 220, SHELF_DEPTH + 300, width=430)
@@ -499,7 +499,7 @@ def sheet5():
     draw_dim_h(ax, abx, abx + AB / 2, aby - 18, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT, above=False)
     draw_dim_v(ax, abx - 16, aby, aby + AB / 2, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT)
     leader(ax, abx + AB / 2, aby + AB / 2, abx + AB + 30, aby + AB + 20,
-           "TAPPED M8 —\nchain wall-anchor eye bolt", fs=5.6, font=FONT, ha="left")
+           f"TAPPED M8 —\nchain wall-anchor eye bolt, thread cut to {fmt_mm(SHELF_EYE_CUT_WALL)}", fs=5.6, font=FONT, ha="left")
     ax.text(abx, aby + AB + 44, f"CHAIN-ANCHOR PLATE ×{SHELF_STAY_N} — {fmt_in(BACKING_T)} steel", fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
     # ── piano hinge drilling (blank 14835A33 extra-clearance, opened flat — bottom zone) ──

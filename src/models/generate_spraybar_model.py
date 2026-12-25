@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov          # ruby helpers + component()
+from tbs_constants import SPRAY_CARRIAGE_AXLE_HEAD_D, SPRAY_CARRIAGE_AXLE_HEAD_T, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W
 import tbs_draw as draw                          # shared drawing/material primitives
 
 from tbs_constants import SPRAY_JET_NECK_L, SPRAY_JET_NECK_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP, SPRAY_NOZZLE_TIP_D
@@ -209,12 +210,18 @@ def _carriage(xend, side, din):
                   cxc + SPRAY_CARRIAGE_SLOT_W / 2, cy + SPRAY_CARRIAGE_SLOT_L / 2)]
         holes += [(sx_, cy + k * SPRAY_CARRIAGE_SADDLE_DY, hr) for sx_ in sx_s for k in (-1, 1)]
         holes += [(bx, GY + s * SPRAY_CHEEK_WING_Y, chr_) for bx in clamp_xs]
-        parts.append(draw.ruby_prism(f"Carriage Wing {side}", [(wx0, wy0), (wx1, wy0), (wx1, wy1), (wx0, wy1)],
+        inb, outb = (wx1, wx0) if din > 0 else (wx0, wx1)      # the inboard edge is notched round the axle head
+        ny, nx = SPRAY_WING_NOTCH_W / 2, inb - din * SPRAY_WING_NOTCH_D
+        outline = [(outb, wy0), (inb, wy0), (inb, cy - ny), (nx, cy - ny), (nx, cy + ny), (inb, cy + ny), (inb, wy1), (outb, wy1)]
+        parts.append(draw.ruby_prism(f"Carriage Wing {side}", outline,
                                      plate_z, plate_t, color=C_ALUM, holes=holes))
         parts.append(draw.ruby_cylinder(f"Wheel {side}", cxc - ww / 2, cy, az, wd / 2, ww,
                                         color=C_NYLON, axis="x"))
         parts.append(draw.ruby_cylinder(f"Axle Pin 10mm {side}", cxc - SPRAY_CARRIAGE_AXLE_L / 2, cy, az,
                                         SPRAY_CARRIAGE_AXLE_D / 2, SPRAY_CARRIAGE_AXLE_L, color=C_BOLT, axis="x"))
+        hx = cxc + din * SPRAY_CARRIAGE_AXLE_L / 2
+        parts.append(draw.ruby_cylinder(f"Axle Pin head {side}", min(hx, hx + din * SPRAY_CARRIAGE_AXLE_HEAD_T), cy, az,
+                                        SPRAY_CARRIAGE_AXLE_HEAD_D / 2, SPRAY_CARRIAGE_AXLE_HEAD_T, color=C_BOLT, axis="x"))
         for sx_ in sx_s:                    # a saddle either side of the wheel, 2 bolts straddling the axle
             parts.append(draw.ruby_prism(f"Axle Saddle {side}", spray_saddle_profile(cy, az, plate_z),
                                          sx_ - SPRAY_CARRIAGE_STRAP_W / 2, SPRAY_CARRIAGE_STRAP_W,

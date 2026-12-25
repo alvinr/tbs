@@ -149,7 +149,7 @@ def sheet2():
     v.lead(230, bot + 0.5, 404, 249, f"CANTILEVER BRACKET\n{fmt_in(plate)} PLATE (vert leg + gusset)\n+ {ARM_TUBE} TUBE ARM\n(welded on, top Z{arm})", relpos=(0, 0.6), **b)
     v.lead(30, 38, 222, 208, f"GUSSET ({fmt_mm(t.WALKWAY_GUSSET_REACH)})\nSTOPS BEFORE\nTRAY RIM", relpos=(0, 0.5), **b)
     v.lead(t.PROC_TRAY_YD_NEAR, rim - 6, 283, 226, f"TRAY RIM {fmt_mm(t.PROC_TRAY_RIM)} (304 SS, {fmt_mm(t.SPRAY_BAR_TRAY_FLOOR)})", relpos=(0, 0.5), color="#4F6652", **b)
-    v.lead(130, t.PROC_TRAY_GUTTER_Z_END - 2, 268, 146, f"NEAR-RIM GUTTER {fmt_mm(t.PROC_TRAY_GUTTER_W)} WIDE — floor Z{fmt_num(t.PROC_TRAY_GUTTER_Z_END)} at the tray ends →\n"
+    v.lead(130, t.PROC_TRAY_GUTTER_Z_END - 2, 268, 146, f"NEAR-RIM GUTTER {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} WIDE — floor Z{fmt_num(t.PROC_TRAY_GUTTER_Z_END)} at the tray ends →\n"
            f"Z{fmt_num(t.PROC_TRAY_GUTTER_Z_CENTER)} at the X{t.PROC_TRAY_DRAIN_X} pickup (near wall only)", color="#4F6652", relpos=(0.15, 1), va="top", **b)
     v.lead(300, 9, 460, 146, "RAISED PAN SUPPORT\n(sections Sheet 6, G-G)", relpos=(0.4, 1), va="top", **b)
     v.text(262, pan(262) + 7, f"PROCESS WATER (~15mm depth)", fs=6.2, color="#2F6FA8")

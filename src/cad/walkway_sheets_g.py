@@ -145,7 +145,7 @@ def sheet6():
     s.text(X(1155), 402, f"longitudinal Yd–Z through the pickup well (X≈{xd}) · vertical exaggeration {EXAG}× · floor 1:{round(1 / t.PROC_TRAY_SLOPE)} in Yd, gutter 1:{round(1 / t.PROC_TRAY_GUTTER_SLOPE)} in X", fs=6.6, ha="center", color=C_DIM)
     v.rect(-80, -18 * EXAG, 2470, 18 * EXAG, fc=FLOOR, hatch="///", lw=1, zorder=2)
     v.text(1500, -9 * EXAG, "container floor", bg=True)
-    strip = min(TR.slope_shims(), key=lambda q: abs(q - xd)) + t.PROC_TRAY_SHIM_W / 2
+    strip = min(t.PROC_TRAY_SHIM_XS, key=lambda q: abs(q - xd)) + t.PROC_TRAY_SHIM_W / 2
     stretched(v, strip, "shim-slope")
     stretched(v, xd, "panel-m", zorder=5)
     water(v, near + t.PROC_TRAY_GUTTER_W + 1, far - 2, lambda y: tray_sheet_z(xd, y), 4)

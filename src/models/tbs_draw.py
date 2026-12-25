@@ -633,8 +633,8 @@ def ruby_arc_wall(name, cx, cy, r, wall_t, height, gap_center_deg, gap_deg,
     lines.append('')
     return '\n'.join(lines)
 def tilted_slab(name, x, y_near, z_base, w, length, t, tilt_deg, color, alpha=None, mute=None):
-    """Flat slab tilted up from its near-bottom edge, rising in +Z and -Y (faces
-    away from the container, toward the sun). length runs up the tilt."""
+    """Flat slab running `length` from its near edge (y_near, z_base) toward -Y, rising by tilt_deg; a negative tilt
+    falls away, so the top faces away from the container."""
     th = math.radians(tilt_deg)
     dy, dz = -length * math.cos(th), length * math.sin(th)
     corners = [(x, y_near, z_base), (x + w, y_near, z_base),

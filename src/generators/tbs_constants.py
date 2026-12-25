@@ -1679,9 +1679,12 @@ PUMP_YD      = CORRIDOR_YD_NEAR  # pump zone near edge Yd (mm) — near side of 
 SHELF_X_L      = 1180    # shelf left edge X (mm) — widened walkway, left of the batteries
 SHELF_X_R      = 1780    # shelf right edge X (mm)
 SHELF_W        = 600     # shelf width along X (mm)
-SHELF_YD_NEAR  = 0       # back edge — hinged on the pinhole wall (Yd0)
-SHELF_DEPTH    = 225     # shelf depth in Yd (deployed projection) — reduced 300→225 for more walk-around clearance at the chem shelf (275mm past the shelf back to the widened deck edge)
-SHELF_YD_FAR   = SHELF_YD_NEAR + SHELF_DEPTH   # front edge when deployed (= 225; derived so it can't drift from SHELF_DEPTH)
+SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — welded wall backing plates (hinge + chain anchors), tapped M8
+SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
+SHELF_HINGE_BARREL = 0.400 * 25.4   # 10.16 — piano-hinge knuckle Ø (14835A33 datasheet)
+SHELF_YD_NEAR  = round(SHELF_BACKING_T + SHELF_CLEAT_T + SHELF_HINGE_BARREL / 2, 2)   # 19.37 — back edge = the hinge pin line, off the wall by the plate, the cleat and half the knuckle
+SHELF_DEPTH    = 225     # shelf depth in Yd (deployed projection) — reduced 300→225 for more walk-around clearance at the chem shelf 
+SHELF_YD_FAR   = round(SHELF_YD_NEAR + SHELF_DEPTH, 2)   # 244.37 — front edge when deployed
 SHELF_H        = 1075    # deployed work-surface (board top) height AFF (mm) — 935mm above the Z140 walkway deck; ~36.8in, just over the 36in US counter standard
 SHELF_STAY_RISE = 230    # chain wall-anchor height above the hinge line (mm) — chemistry-prep-shelves §3.2
 SHELF_T        = 18      # shelf board thickness (mm) — 18mm ply, ply-primary (steel frame removed 2026-09-07, chem-shelf-blueprint-spec.md)
@@ -1709,8 +1712,10 @@ SHELF_FRONT_LIP_L = SHELF_W + 2 * SHELF_LIP_T              # 609.5 — front str
 SHELF_END_LIP_L   = SHELF_DEPTH - SHELF_HINGE_LEAF         # 186.9 — end strips run from the back lip to the front edge (mm)
 SHELF_EDGE_LIP_SCREW_N = lip_screw_n(SHELF_FRONT_LIP_L) + 2 * lip_screw_n(SHELF_END_LIP_L)   # 9
 SHELF_BACK_LIP_SCREW_N = lip_screw_n(SHELF_W)              # 5
-SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — welded wall backing plates (hinge + chain anchors), tapped M8
-SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
+SHELF_EYE_CUT_BOARD = SHELF_T    # 18 — corner eye bolts (4843T13, 32mm thread as bought): cut flush with the board's underside
+SHELF_EYE_CUT_WALL = 7           # wall eye bolts: cut so the tip stays inside the tapped backing plate
+assert 0.8 * 8 <= SHELF_EYE_CUT_WALL < SHELF_BACKING_T, "wall eye bolts: ≥0.8d of thread, tip inside the plate"
+SHELF_FOLD_YD = round(SHELF_YD_NEAR + SHELF_HINGE_BARREL / 2 + SHELF_T, 1)   # 42.5 — folded up, the board's outer face off the wall
 SHELF_STAY_N   = 2       # support stays (wall-above to front corners; carry the load)
 SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1300 — folded-up (transport) top; the tap top aligns here
 
@@ -2328,7 +2333,9 @@ IBC_FRONT_FOOT_DX    = math.ceil(max(0.0, (PROC_TRAY_X_R + IBC_FOOT_TRAY_GAP) - 
 # the well bottom on the container floor (Z0).  See PROC_TRAY_FLOOR_Z_LOW / tray_floor_z() below (single source).
 PROC_TRAY_SHIM_H   = PROC_TRAY_PITCH   # shim strip rise near → far rim (mm)
 PROC_TRAY_SHIM_W   = 50         # shim strip width (mm) — HDPE flat bar
-PROC_TRAY_SHIM_N   = 5          # number of shim strips across tray depth
+PROC_TRAY_SHIM_N   = 5          # number of shim strips across the tray
+PROC_TRAY_SHIM_PITCH = (PROC_TRAY_W - PROC_TRAY_SHIM_W) / (PROC_TRAY_SHIM_N - 1)   # 1074.75 — even spacing, the outer strips flush with the tray's side bend lines
+PROC_TRAY_SHIM_XS  = tuple(PROC_TRAY_X_L + k * PROC_TRAY_SHIM_PITCH for k in range(PROC_TRAY_SHIM_N))   # each strip's left edge (container X)
 # Low LINE: the near-rim gutter (full width) collects the Yd-only fall and drains inward to a
 # single CENTER pickup well at X=PROC_TRAY_DRAIN_X.  The P-04 suction rises through the walkway
 # grate, turns to the pinhole wall, rises up the wall clear of the cantilever brackets, then runs
@@ -2477,7 +2484,15 @@ PROC_TRAY_GUTTER_Z_END    = round(tray_floor_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR 
 PROC_TRAY_GUTTER_Z_CENTER = round(PROC_TRAY_GUTTER_Z_END - _GUTTER_RUN_MAX * PROC_TRAY_GUTTER_SLOPE, 2)                               # ≈ 7.9 — at the pickup
 PROC_TRAY_SHEET_T         = 1.5     # pan sheet: 16 ga (0.0598in) 304 SS (parts tray-ss-sheet)
 PROC_TRAY_WELL_DEPTH      = round(PROC_TRAY_GUTTER_Z_CENTER - PROC_TRAY_SHEET_T, 1)   # ≈ 6.4 — pressed well below the gutter low point, bottom on Z0
+PROC_TRAY_SEAM_BED        = 1.0     # silicone between the two sheets of a seam lap (mm)
+PROC_TRAY_GUTTER_W_END    = PROC_TRAY_GUTTER_W - (PROC_TRAY_SHEET_T + PROC_TRAY_SEAM_BED)   # 97.5 — end panels: their step nests outside the middle panel's, one sheet + the bed nearer the rim
+PROC_TRAY_LAP_CLIMB       = 60      # X run (mm) over which an end panel's flat sheet flexes up onto the lap (no joggle)
 PROC_TRAY_DIP_BLEND       = 500     # Yd run (mm) over which the floor edge's dip beside the gutter blends back to the level Yd slope
+
+def tray_gutter_w(x):
+    """Gutter width (mm) of the panel on top at X: the end panels' step is bent nearer the rim than the middle panel's."""
+    return PROC_TRAY_GUTTER_W if PROC_TRAY_SEAMS_X[0][1] < x < PROC_TRAY_SEAMS_X[1][0] else PROC_TRAY_GUTTER_W_END
+
 
 def tray_gutter_floor_z(x):
     """Gutter floor Z (mm) along the near rim — falls inward (PROC_TRAY_GUTTER_SLOPE) from each end to the center pickup."""
@@ -2518,6 +2533,7 @@ PROC_TRAY_PANEL_X0      = tuple(PROC_TRAY_X_L + sum(PROC_TRAY_PANEL_WS[:k]) - k 
 PROC_TRAY_SEAMS_X       = tuple((PROC_TRAY_PANEL_X0[k], PROC_TRAY_PANEL_X0[k] + PROC_TRAY_SEAM_LAP)
                                 for k in range(1, PROC_TRAY_PANEL_N))     # each lap's X extent (container X)
 PROC_TRAY_BLANK_D       = PROC_TRAY_D + 2 * PROC_TRAY_RIM   # 2300 — flat blank in Yd (near + far rims folded up)
+assert all(x + PROC_TRAY_SHIM_W < a or x > b for x in PROC_TRAY_SHIM_XS for a, b in PROC_TRAY_SEAMS_X), "a slope shim sits under a seam's bolts"
 assert PROC_TRAY_SEAM_LAP >= PROC_TRAY_SEAM_LAP_MIN and PROC_TRAY_SEAM_LAP == int(PROC_TRAY_SEAM_LAP)
 assert PROC_TRAY_BLANK_W + PROC_TRAY_SHEET_TRIM <= PROC_TRAY_SHEET_STOCK[0] and PROC_TRAY_BLANK_D <= PROC_TRAY_SHEET_STOCK[1]
 assert all(b < PROC_TRAY_DRAIN_X - PROC_TRAY_SUMP_W / 2 or a > PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2 for a, b in PROC_TRAY_SEAMS_X), "a seam lap runs through the pickup well"
@@ -3610,8 +3626,8 @@ SPRAY_CARRIAGE_X_C        = round(SPRAY_CARRIAGE_X0 + SPRAY_CARRIAGE_FOOT_W / 2,
 SPRAY_WHEEL_X_L = SPRAY_BEAM_X_L + SPRAY_CARRIAGE_X_C          # 324.25 — left wheel track CL
 SPRAY_WHEEL_X_R = SPRAY_BEAM_X_R - SPRAY_CARRIAGE_X_C          # 4583.75 — right wheel track CL
 PROC_TRAY_BRIDGE_W   = 60                                       # X (the 20mm wheel ± 20)
-PROC_TRAY_BRIDGE_LAP = 25                                       # top laps onto the floor past the offset (Yd)
-PROC_TRAY_BRIDGE_L   = PROC_TRAY_GUTTER_W - PROC_TRAY_SHEET_T + PROC_TRAY_BRIDGE_LAP   # 123.5 — top length in Yd (near rim inside face → past the offset)
+PROC_TRAY_BRIDGE_LAP = 27.5                                     # top laps onto the floor past the end panel's offset (Yd)
+PROC_TRAY_BRIDGE_L   = PROC_TRAY_GUTTER_W_END - PROC_TRAY_SHEET_T + PROC_TRAY_BRIDGE_LAP   # 123.5 — top length in Yd (near rim inside face → past the offset)
 SPRAY_CARRIAGE_SLOT_CLR   = 2                                        # wheel → slot edge, all round
 SPRAY_CARRIAGE_SLOT_W     = SPRAY_BAR_WHEEL_W + 2 * SPRAY_CARRIAGE_SLOT_CLR     # = 24mm (X)
 SPRAY_CARRIAGE_SLOT_L     = SPRAY_BAR_WHEEL_DIA + 2 * SPRAY_CARRIAGE_SLOT_CLR   # = 36mm (Yd)
@@ -3631,7 +3647,7 @@ SPRAY_CARRIAGE_WING_W     = SPRAY_CARRIAGE_FOOT_W                    # = 63.5mm 
 SPRAY_CARRIAGE_WING_L     = 106                                      # wing Yd
 SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_BEAM_W / 2                     # = 19.05mm — wing inner edge from the beam CL: on the beam face, flush with the cheek's beam-side face
 SPRAY_CARRIAGE_WING_END   = round(SPRAY_CARRIAGE_WING_Y0 + SPRAY_CARRIAGE_WING_L - SPRAY_BAR_WHEEL_SP / 2, 2)   # = 25.05mm — wheel CL → wing outer end (Yd)
-SPRAY_CARRIAGE_WINGS      = 2                                        # per carriage (4 total, identical)
+SPRAY_CARRIAGE_WINGS      = 2                                        # per carriage (4 total: 2 of each hand)
 SPRAY_CARRIAGE_BOTTOM_CLR = round(SPRAY_BAR_AXLE_RISE - SPRAY_CARRIAGE_STRAP_RI - SPRAY_CARRIAGE_STRAP_T, 2)   # = 6.82mm — axle-saddle hump (the carriage's lowest part) above the tray floor
 assert SPRAY_CARRIAGE_WING_Y0 >= SPRAY_BAR_BEAM_W / 2, "wing runs into the beam"
 
@@ -3767,6 +3783,10 @@ SPRAY_WHEEL_BORE_TOL   = 0.1        # +0.1/−0 on the bore
 # wholly outside that face: its CL no more than SPRAY_CARRIAGE_COTTER_MAX from the pin tip.
 SPRAY_CARRIAGE_AXLE_HEAD_D = 14
 SPRAY_CARRIAGE_AXLE_HEAD_T = 3          # head height (est. — the listing gives only the Ø)
+SPRAY_WING_NOTCH_W = 16                 # notch in the wing's inboard edge round the axle head, on the wheel CL: Yd …
+SPRAY_WING_NOTCH_D = 3                  # … and in from the edge (X)
+SPRAY_WING_NOTCH_CLR = round(SPRAY_CARRIAGE_AXLE_L / 2 - (SPRAY_CARRIAGE_FOOT_W / 2 - SPRAY_WING_NOTCH_D), 2)   # 1.25 — notch bottom → head face
+assert SPRAY_WING_NOTCH_CLR >= 1 and SPRAY_WING_NOTCH_W >= SPRAY_CARRIAGE_AXLE_HEAD_D + 2, "axle head runs into the wing"
 SPRAY_CARRIAGE_COTTER_D    = 3.2
 SPRAY_CARRIAGE_COTTER_L    = 19.05      # 1/8 × 3/4in zinc-plated cotter pin, 0.120in shank (McMaster 98338A175, spray-cotter-pin)
 SPRAY_CARRIAGE_AXLE_OVER   = round(SPRAY_CARRIAGE_AXLE_L / 2 - SPRAY_CARRIAGE_SADDLE_DX - SPRAY_CARRIAGE_STRAP_W / 2, 2)  # = 5.15mm

@@ -7,7 +7,7 @@ Write **Y** (take the recommendation) or **N** plus a word on what you want inst
 fine too. The numbers are fixed; each has its problem, choices and today's state under *Details*. Nothing here has been applied beyond
 what its *Now* line says.
 
-**Status:** all systems converted (2026-12-24); waiting for your answers. What was done is at the end.
+**Status:** all systems converted (2026-12-24); your answers are in and applied (2026-12-25), except 37, which waits for 56, and 43 (proposals to follow). What was done is at the end.
 
 ## Decisions
 
@@ -36,6 +36,7 @@ Each has a before/after picture; the path is under *Details*.
 | 53 | Other wall bolts that miss a flat: place them after measuring? | Yes | Y |
 | 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board |  Y|
 | 55 | Hinged panel: close the 15mm slot under the leaf's top rail? | Yes: an HDPE strip across the outside | Y |
+| 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | |
 
 ### Adopting build123d
 
@@ -159,49 +160,49 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** At all four wheels the axle pin's Ø14 head sits partly under the wing edge that rests on the axle, so the two overlap (23.6mm³ each).
 - **Choices:** (a) notch the wing edge; (b) shorten the wing about 2mm; (c) a longer pin, so the head clears.
 - **Recommendation:** (a): one small cut, and no other part changes.
-- **Now:** drawn as designed, overlap included.
+- **Now:** done, in 3D and on Sheets 4 to 6 and 10. The notch is 16 × 3mm on the wheel center line, in the inboard edge only, and leaves 1.25mm behind the head. Because the cheek-bolt countersinks are on one face, the four wings are now two of each hand.
 
 ### 5. Tray gutter bolts: shorten them and pocket the shim
 
 - **Problem:** In the gutter the M6×16 seam bolts end about 4mm below the container floor, and their nut and washer sit inside the shim, which has no pocket.
 - **Choices:** (a) M6×12 plus a pocket in the shim; (b) a low-profile fastener or rivet at those two bolts.
 - **Recommendation:** (a) if the washer and nut fit the height there: it is tight, so check it with real parts first. Otherwise (b).
-- **Now:** drawn as designed on Spray Bar Sheet 8, where it shows.
+- **Now:** agreed, waiting for the trial stack-up at [checkpoint 3](build-checkpoints.md). On datasheet sizes it fits with little to spare: the washer and nut need 7.4 to 7.8mm of the 8.05mm under the sheet at seam 1 (8.40mm at seam 2), and an M6×12 ends 0.05mm above the floor there. The pocket goes right through the shim. The sheets keep M6×16 until the trial.
 
 ### 6. Tray end panels: bend the gutter step nearer the rim
 
 - **Problem:** All three panels are bent at 100mm, but the end panels lie on top of the middle one, so the steps collide at each seam.
 - **Choices:** (a) bend the end panels' step about 2.5mm nearer the rim; (b) leave it and let the sheet be forced.
 - **Recommendation:** (a): it costs nothing when the panels are folded.
-- **Now:** drawn as designed.
+- **Now:** done: 97.5mm on the two end panels and 100mm on the middle one, so the steps nest with the silicone between them. The wheel bridges keep their size.
 
 ### 7. Spray bar center tee: make room for it
 
 - **Problem:** The center feed tee, at an estimated Ø30 body, runs 3mm into the beam.
 - **Choices:** (a) bow the pipe out around the tee; (b) a spacer between beam and pipe; (c) measure the tee, then choose.
 - **Recommendation:** (c): the 3mm comes from an estimated size.
-- **Now:** drawn with the estimated tee.
+- **Now:** agreed, waiting for the real tee (on the checkpoints list). Drawn with the estimated Ø30.
 
 ### 8. Figure-8 end clamp: accept the pipe standing 3mm off the beam there
 
 - **Problem:** The clamp's wall holds the pipe about 3mm off the beam at each end. The clamp size is an estimate.
 - **Choices:** (a) accept a gentle bow over the last 80mm; (b) thin or notch the clamp.
 - **Recommendation:** (a): the pipe is flexible.
-- **Now:** drawn with the bow.
+- **Now:** done: drawn with the bow, and the report asks for a check at fit-up.
 
 ### 9. How does a tray end panel climb onto the lap
 
 - **Problem:** No drawing says how the end panel rises onto the middle one at the seam.
 - **Choices:** (a) let the 1.5mm sheet flex; (b) fold a small joggle.
 - **Recommendation:** (a): the rise is one sheet thickness plus the silicone.
-- **Now:** drawn as (a).
+- **Now:** done: drawn, and noted on Sheets 8 and 11 and in the report.
 
 ### 10. Where do the five tray slope shims go
 
 - **Problem:** Nothing gives their positions along the tray.
 - **Choices:** (a) evenly spaced; (b) placed under the seams and wheel tracks.
 - **Recommendation:** (a), unless you want support right under the wheel tracks.
-- **Now:** drawn as (a).
+- **Now:** done: dimensioned on Tray Slope Sheet 1, and in the report. The outer two are flush with the tray's side bend lines, and none sits under a seam.
 
 ### 11. IBC frame welds W1, W2, W9: change "fillet all around" where the faces are flush
 
@@ -364,7 +365,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The model raises the outer edge, so the panels face the container instead of the sun. The text beside it says the opposite.
 - **Choices:** (a) flip it; (b) leave it.
 - **Recommendation:** (a).
-- **Now:** unchanged in 3D.
+- **Now:** done. The low edge is away from the container and the high edge is beside it, 777mm up, so the glass faces out to the sun.
 
 ### 34. Container corrugation: one shared position for all systems
 
@@ -395,14 +396,14 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The plan folds them back along the walls; the light-trap model swings them flat in the door plane.
 - **Choices:** (a) folded back; (b) flat.
 - **Recommendation:** (a): that is how they are held open.
-- **Now:** new plan folded back; 3D unchanged.
+- **Now:** waiting for decision 56. Folded right back, the near door runs into the cooler's duct and both doors touch bolt heads, so neither model has been changed yet.
 
 ### 38. Overview model: show the spray pole only in a separate wash scene
 
 - **Problem:** The pole and hose stand in the image cone, but the manual takes the pole off for exposure.
 - **Choices:** (a) a separate "wash" scene; (b) leave it.
 - **Recommendation:** (a).
-- **Now:** unchanged.
+- **Now:** checked, nothing to change: the pole and its hose are in the Overview scene and in the Water Systems scene, which is the one that shows the processing tray. There is no separate wash scene.
 
 ### 39. Container sizes: move them into the constants file
 
@@ -417,7 +418,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The 4843T13 eye bolt has 32mm of thread, not 18mm, so it stands 14mm below the board and holds the folded shelf 42.5mm off the wall (report: 25mm). The board's front is at 244mm, not 225mm, leaving a 261mm pass instead of 275mm.
 - **Choices:** (a) shorter eye bolts (or cap nuts), and correct the report; (b) recut the board narrower.
 - **Recommendation:** (a): 261mm is still passable. If it feels tight, take (b).
-- **Now:** drawn at the true sizes.
+- **Now:** done. The same eye bolts are used, cut to length: 18mm at the board's front corners (flush below) and 7mm at the wall, where the tip used to run 24mm past its plate. The report, sheets and 3D now have the board's front edge 244mm from the wall, 261mm to the deck edge, and 42.5mm off the wall when folded.
 
 ### 41. Pressure accumulators: add the band slots
 
@@ -528,6 +529,17 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) a 1/8in HDPE strip on the outside face, from skin offcuts, riveted to the top rail and the corner beams and sealed along the roof cap; (b) EPDM foam pressed into the slot; (c) raise the beams and cage to meet the rail.
 - **Recommendation:** (a): no steel changes, and it uses rivets and sealant already on the list. It has to stay under the top seal (Z2262).
 - **Now:** a strip in three pieces, joined over the two center jambs, 35 rivets (13 of the 500 on the list are left over) and a black silicone bead. The holes are slots, except the middle one, so the plastic can grow in the heat. It clears the header plate by 11mm shut and passes the full swing check. Drawn on hinged-panel Sheets 3 and 6 and in the 3D models.
+
+### 56. Cargo doors (from 37): how far back should they fold
+
+- **Problem:** Folded flat along the near wall, the door reaches X 1,057. The cooler's duct stands out from that wall from X 900, so the door hits it.
+  The heads of the wall bolts also stand about 15mm outside the container's nominal side, 5mm more than the 10mm gap drawn behind the doors.
+- **Choices:** (a) hold the near door about 20° off the wall, clear of the duct, and fold the far door right back; (b) take the duct off whenever the
+  door is folded back; (c) move the cooler's wall opening past X 1,060, clear of the door.
+- **Recommendation:** (a). Nothing has to be rebuilt and the cooler can run with the doors open; the near door needs a tie to hold it there. The gap
+  behind each door is set by the real hinges, so measure it: the bolt heads need at least 15mm.
+- **Now:** not drawn. The light-trap model still has its doors open at 180°, and the overview has none.
+
 
 
 ## Errors found in today's drawings and models

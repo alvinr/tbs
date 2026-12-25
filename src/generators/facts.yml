@@ -1432,6 +1432,38 @@ proc_tray_x_l_mm:
   constant: PROC_TRAY_X_L
   unit: mm
   owner: build-checkpoints.md
+proc_tray_shim_pitch_mm:
+  constant: PROC_TRAY_SHIM_PITCH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+proc_tray_gutter_w_end_mm:
+  constant: PROC_TRAY_GUTTER_W_END
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+proc_tray_gutter_w_mm:
+  constant: PROC_TRAY_GUTTER_W
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+proc_tray_lap_climb_mm:
+  constant: PROC_TRAY_LAP_CLIMB
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+spray_wing_notch_w_mm:
+  constant: SPRAY_WING_NOTCH_W
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+spray_wing_notch_d_mm:
+  constant: SPRAY_WING_NOTCH_D
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+shelf_front_yd_mm:
+  constant: SHELF_YD_FAR
+  unit: mm
+  owner: chemistry-prep-shelves.md
+shelf_fold_yd_mm:
+  constant: SHELF_FOLD_YD
+  unit: mm
+  owner: chemistry-prep-shelves.md
 proc_tray_shim_h_mm:
   constant: PROC_TRAY_SHIM_H
   unit: mm

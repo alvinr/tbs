@@ -21,8 +21,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrow, Circle
 
 from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_gutter_floor_z, tray_sheet_z, tray_rim_top_z, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_TOP_RISE, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, LEFT_WK_CANT_ARM_Z0, WALKWAY_LEFT_SPAN, C_WID, SPRAY_BAR_BEAM_W, PROC_TRAY_SUMP_D, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, DIAGRAMS_DIR, DIAGRAM_DPI, C_STEEL
+from tbs_constants import PROC_TRAY_SHIM_N, PROC_TRAY_SHIM_PITCH, PROC_TRAY_SHIM_W, PROC_TRAY_SHIM_XS
 from tbs_title_block import title_block
-from tbs_drawing import leader, draw_dim_v, fmt_mm, fmt_num, LBL_BG
+from tbs_drawing import leader, draw_dim_h, draw_dim_v, fmt_mm, fmt_num, LBL_BG
 
 TOTAL_SHEETS = 4
 XC = PROC_TRAY_DRAIN_X                       # center pickup
@@ -79,7 +80,7 @@ def sheet1():
     for wk in [(XL, 0, XR - XL, WALKWAY_W), (XL, C_WID - WALKWAY_W, XR - XL, WALKWAY_W),
                (WALKWAY_LEFT_X, WALKWAY_W, WALKWAY_W, WALKWAY_LEFT_SPAN), (WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_W, WALKWAY_LEFT_SPAN)]:
         ax.add_patch(Rectangle(wk[:2], wk[2], wk[3], facecolor=C_WK, edgecolor="#7a7a7a", lw=0.7, alpha=0.85))
-    for x in (900, 1400, 2950, 3900):
+    for x in (900, 1550, 2950, 3900):
         ax.add_patch(FancyArrow(x, 1750, 0, -950, width=14, head_width=70, head_length=90,
                      color="#2E8B57", alpha=.8, length_includes_head=True))
     ax.text(XC, 1930, "SURFACE falls far → near (Yd only — LEVEL across X)", ha="center",
@@ -102,6 +103,11 @@ def sheet1():
            fs=8.5, color=C_WATER, ha="right", va="top", arrow_style="->", font={"fontweight": "bold"}, relpos=(1, 1))
     ax.text(XC, YN + PROC_TRAY_GUTTER_W + 55, f"near-rim GUTTER ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} brake offset) falls 1:{GUT_RATIO} both ways → center",
             ha="center", fontsize=8.5, color=C_WATER, bbox=LBL_BG, zorder=7)
+    for sx in PROC_TRAY_SHIM_XS:         # slope shims, hidden under the pan
+        ax.add_patch(Rectangle((sx, YG), PROC_TRAY_SHIM_W, YF - YG, fc="none", ec="#9A5B00", lw=0.9, ls="--", zorder=3.4))
+    draw_dim_h(ax, PROC_TRAY_SHIM_XS[0], PROC_TRAY_SHIM_XS[1], YN + PROC_TRAY_D * 0.8, f"{fmt_mm(PROC_TRAY_SHIM_PITCH)} shim pitch", fs=7.5)
+    leader(ax, PROC_TRAY_SHIM_XS[1], YN + PROC_TRAY_D * 0.27, 1290, YN + PROC_TRAY_D * 0.27, f"SLOPE SHIM (under the pan)\n{PROC_TRAY_SHIM_N}× HDPE, {fmt_mm(PROC_TRAY_SHIM_W)} wide",
+           fs=8, color="#9A5B00", ha="right", va="center", arrow_style="->")
     s1, s2 = PROC_TRAY_SEAMS_X
     leader(ax, s1[1], YN + PROC_TRAY_D * 0.24, 1800, 610, "SEAM LAP\n(end panel over middle)",
            fs=8, color="#3A4654", ha="left", va="center", arrow_style="->")

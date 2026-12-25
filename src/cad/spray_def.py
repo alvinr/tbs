@@ -139,10 +139,13 @@ def stations(xend, din):
     return xc, (xc - t.SPRAY_CARRIAGE_SADDLE_DX, xc + t.SPRAY_CARRIAGE_SADDLE_DX), bolts, min(x0, x0 + din * t.SPRAY_CARRIAGE_FOOT_W)
 
 
-def wing(x0, xc, s):
+def wing(x0, xc, s, din):
+    """One wing, notched in its inboard edge round the axle's head."""
     y0, y1 = sorted(GY + s * q for q in (t.SPRAY_CARRIAGE_WING_Y0, t.SPRAY_CARRIAGE_WING_Y0 + t.SPRAY_CARRIAGE_WING_L))
     w, l = t.SPRAY_CARRIAGE_SLOT_W, t.SPRAY_CARRIAGE_SLOT_L
-    return K.cut(K.box(x0, y0, PLATE_Z, t.SPRAY_CARRIAGE_WING_W, y1 - y0, PLATE_T), K.box(xc - w / 2, GY + s * t.SPRAY_BAR_WHEEL_SP / 2 - l / 2, PLATE_Z - 1, w, l, PLATE_T + 2))
+    return K.cut(K.box(x0, y0, PLATE_Z, t.SPRAY_CARRIAGE_WING_W, y1 - y0, PLATE_T), K.box(xc - w / 2, GY + s * t.SPRAY_BAR_WHEEL_SP / 2 - l / 2, PLATE_Z - 1, w, l, PLATE_T + 2),
+                 K.box((x0 + t.SPRAY_CARRIAGE_WING_W if din > 0 else x0) - t.SPRAY_WING_NOTCH_D, GY + s * t.SPRAY_BAR_WHEEL_SP / 2 - t.SPRAY_WING_NOTCH_W / 2, PLATE_Z - 1,
+                       2 * t.SPRAY_WING_NOTCH_D, t.SPRAY_WING_NOTCH_W, PLATE_T + 2))
 
 
 def carriage(end, xend, din):
@@ -152,7 +155,7 @@ def carriage(end, xend, din):
     leg, th = t.SPRAY_CHEEK_LEG, t.SPRAY_CHEEK_T
     for q, s in SIDES:
         y = GY + s * t.SPRAY_BAR_WHEEL_SP / 2
-        add(f"wing-{q}", f"Carriage wing {side}", wing(x0, xc, s), "6061", "spray-al-plate", AL)
+        add(f"wing-{q}", f"Carriage wing {side}", wing(x0, xc, s, din), "6061", "spray-al-plate", AL)
         add(f"wheel-{q}", f"Acetal wheel {side}", wheel(xc, y), "acetal", "spray-skate-wheel", DELRIN)
         pin, cot = axle(xc, y, din)
         add(f"axle-{q}", f"Axle clevis pin {side}", pin, None, "spray-axle-pin", "#9A9CA6", make="bought", plain=True)

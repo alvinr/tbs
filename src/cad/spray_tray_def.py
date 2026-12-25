@@ -19,11 +19,11 @@ W0, W1 = WX - t.PROC_TRAY_SUMP_W / 2, WX + t.PROC_TRAY_SUMP_W / 2
 SEAMS, YDS = t.PROC_TRAY_SEAMS_X, [YN + q for q in t.PROC_TRAY_SEAM_BOLT_YDS]
 SEAM_X = (SEAMS[0][1] - t.PROC_TRAY_SEAM_BOLT_EDGE, SEAMS[1][0] + t.PROC_TRAY_SEAM_BOLT_EDGE)     # bolt row, in from each end panel's cut edge
 WHEELS = (t.SPRAY_WHEEL_X_L, t.SPRAY_WHEEL_X_R)
+BED, CLIMB = t.PROC_TRAY_SEAM_BED, t.PROC_TRAY_LAP_CLIMB
+YE = YN + t.PROC_TRAY_GUTTER_W_END                        # an end panel's step, nested outside the middle panel's
 
 # Drawn sizes that no constant gives
-BED = 1.0                                                 # silicone in the lap: the 4mm grip of Sheet 8 less two sheets
 BEAD = 4                                                  # top bead along the lap edge
-CLIMB = 60                                                # run over which an end panel rises onto the lap
 FEATHER = 6                                               # thinned lead edge of a wheel bridge
 SILICONE, HDPE = "#C88070", "#D8CFBC"
 
@@ -68,14 +68,15 @@ def breaks(a, b, *extra):
 def panel(k):
     """One formed panel: 0 left end, 1 middle, 2 right end. An end panel climbs onto the middle one at its lap."""
     a, b = t.PROC_TRAY_PANEL_X0[k], t.PROC_TRAY_PANEL_X0[k] + t.PROC_TRAY_PANEL_WS[k]
+    g, ys = (YG, [YG, YB]) if k == 1 else (YE, [YE, YG, YB])
     up, (s0, s1) = TS + BED, SEAMS[0] if k == 0 else SEAMS[1]
     lift = {0: lambda x: up * min(1, max(0, (x - s0 + CLIMB) / CLIMB)), 1: lambda x: 0, 2: lambda x: up * min(1, max(0, (s1 + CLIMB - x) / CLIMB))}[k]
     xs = breaks(a, b, *(() if k == 1 else (s0 - CLIMB, s0) if k == 0 else (s1, s1 + CLIMB)))
     far = lambda x, y: rim_z(x, y) + 20
     top = lambda f, dz=0: lambda x, y: f(x, y) + lift(x) + dz
-    outer = K.join(between(xs, [YG, YB, YF], top(floor, -TS), rim_z), between(xs, [YN, YG], top(gutter, -TS), rim_z))
+    outer = K.join(between(xs, [*ys, YF], top(floor, -TS), rim_z), between(xs, [YN, g], top(gutter, -TS), rim_z))
     inside = [a + TS if k == 0 else a, *xs[1:-1], b - TS if k == 2 else b]
-    tools = [between(inside, [YG - TS, YG, YB, YF - TS], top(floor), far), between(inside, [YN + TS, YG - TS], top(gutter), far)]
+    tools = [between(inside, [g - TS, *ys, YF - TS], top(floor), far), between(inside, [YN + TS, g - TS], top(gutter), far)]
     if k == 1:
         outer = K.join(outer, K.box(W0 - TS, YN, 0, W1 - W0 + 2 * TS, YG - YN, 30))
         tools.append(K.box(W0, YN + TS, TS, W1 - W0, YG - YN - 2 * TS, 60))
@@ -96,9 +97,10 @@ def bed(k):
     s0, s1 = SEAMS[k]
     e, d = (s1, 1) if k == 0 else (s0, -1)
     out = []
-    for f, ys in ((floor, [YG, YB, YF - TS]), (gutter, [YN + TS, YG - TS])):
+    xs = sorted((e, e + d * BEAD))
+    out += [between([s0, s1], [YE, YE + BED], gutter, floor), between(xs, [YE - TS, YE + BED], gutter, floor)]      # between the two steps
+    for f, ys in ((floor, [YE, YG, YB, YF - TS]), (gutter, [YN + TS, YE])):
         out.append(between([s0, s1], ys, f, lambda x, y, f=f: f(x, y) + BED))
-        xs = sorted((e, e + d * BEAD))
         out.append(between(xs, ys, f, lambda x, y, f=f: f(x, y) + (BED + TS if x == e else 0.1)))
     return K.join(*out)
 
@@ -111,12 +113,6 @@ def bridge(xc):
     return K.bar([(x0, a, b) for a, b in side], (w, 0, 0))
 
 
-def slope_shims():
-    """The five tapered strips' left edges, evenly spread: no drawing gives their stations."""
-    pitch = (XR - XL - t.PROC_TRAY_SHIM_W) / (t.PROC_TRAY_SHIM_N - 1)
-    return [XL + k * pitch for k in range(t.PROC_TRAY_SHIM_N)]
-
-
 def gutter_shims():
     a, b = (XL + W0 - TS) / 2, (XR + W1 + TS) / 2
     return [(XL, a), (a, W0 - TS), (W1 + TS, b), (b, XR)]
@@ -126,7 +122,7 @@ def tray():
     out = []
     add = lambda *a, **k: out.append(Part(*a, **k))
     zero = lambda x, y: 0.0
-    for k, x in enumerate(slope_shims()):
+    for k, x in enumerate(t.PROC_TRAY_SHIM_XS):
         add(f"shim-slope-{k + 1}", "Slope shim, tapered", between([x, x + t.PROC_TRAY_SHIM_W], [YG, YB, YF], zero, lambda x, y: floor(x, y) - TS), "HDPE", "tray-hdpe-shim", HDPE)
     for k, (a, b) in enumerate(gutter_shims()):
         add(f"shim-gutter-{k + 1}", "Gutter shim, tapered", between([a, b], [YN, YG], zero, lambda x, y: gutter(x, y) - TS), "HDPE", "tray-gutter-shim", "#CBBE9F")

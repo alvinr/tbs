@@ -45,7 +45,7 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 | Rim height | 50mm (all four sides) | Contains 6mm flood depth with margin; constrained to ≤75mm by film plane carriage clearance |
 | Floor-to-rim height | 50mm | Tray sits on tapered HDPE shim strips on the container floor |
 | Fall | 1:200 **Yd-only** (10mm over 2,200mm, far rim → near rim); level across X | Level-across-X keeps the full-width spray beam level so it clears the walkway arms; lateral drainage is off the surface via the near-rim gutter |
-| Near-rim gutter + center pickup | 100mm gutter along the near rim: a <!-- BEGIN fact:tray_gutter_offset_mm -->7<!-- END fact:tray_gutter_offset_mm -->mm press-brake offset in each panel, falling 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> on a tapered HDPE gutter shim from each tray end (Z<!-- BEGIN fact:tray_gutter_z_end_mm -->13.5<!-- END fact:tray_gutter_z_end_mm -->) to the pickup (Z<!-- BEGIN fact:tray_gutter_z_center_mm -->7.89<!-- END fact:tray_gutter_z_center_mm -->, X=2,386), where a 180 × 100mm well is pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm deeper | Self-draining to one pickup; well bottom rests on the container floor (Z0). The sheet follows the gutter, so the floor edge beside it dips toward the pickup and blends back to the Yd slope within 500mm |
+| Near-rim gutter + center pickup | <!-- BEGIN fact:proc_tray_gutter_w_mm -->100<!-- END fact:proc_tray_gutter_w_mm -->mm gutter along the near rim (<!-- BEGIN fact:proc_tray_gutter_w_end_mm -->97.5<!-- END fact:proc_tray_gutter_w_end_mm -->mm on the two end panels, whose step nests outside the middle panel's at the laps): a <!-- BEGIN fact:tray_gutter_offset_mm -->7<!-- END fact:tray_gutter_offset_mm -->mm press-brake offset in each panel, falling 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> on a tapered HDPE gutter shim from each tray end (Z<!-- BEGIN fact:tray_gutter_z_end_mm -->13.5<!-- END fact:tray_gutter_z_end_mm -->) to the pickup (Z<!-- BEGIN fact:tray_gutter_z_center_mm -->7.89<!-- END fact:tray_gutter_z_center_mm -->, X=2,386), where a 180 × 100mm well is pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm deeper | Self-draining to one pickup; well bottom rests on the container floor (Z0). The sheet follows the gutter, so the floor edge beside it dips toward the pickup and blends back to the Yd slope within 500mm |
 | Weight (empty) | ~<!-- BEGIN fact:tray_pan_kg -->124<!-- END fact:tray_pan_kg --> kg (3 panels) | Stainless, 1.5mm × <!-- BEGIN fact:tray_pan_area_m2 -->10.43<!-- END fact:tray_pan_area_m2 --> m² of flat blank (two end panels + the middle, rims included) × 7.93 kg/m² per mm; shims, gutter bridges and seam bolts excluded |
 | Weight (operating, 6mm flood) | ~<!-- BEGIN fact:tray_operating_kg -->181<!-- END fact:tray_operating_kg --> kg | Tray + ~<!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> kg water (6mm over the 4,349 × 2,200mm tray ≈ <!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> L) |
 
@@ -64,7 +64,7 @@ the single center pickup.
 |-----------|-------|
 | Material | HDPE flat bar, 50mm wide |
 | Quantity | 5 strips running full tray depth |
-| Spacing | ~1,000mm apart across tray width (X direction) |
+| Spacing | Evenly spread, <!-- BEGIN fact:proc_tray_shim_pitch_mm -->1074.75<!-- END fact:proc_tray_shim_pitch_mm -->mm apart across the tray (X), the outer two flush with the tray's side bend lines; all clear of the two seams (Tray Slope Sheet 1) |
 | Profile | Tapered: ~20mm at near rim (drain end — the floor's near edge sits 20mm above the container floor so the gutter and its pressed well fit below it) → ~30mm at far rim; the near ends of the strips are cut down to follow the floor edge's dip beside the gutter |
 | Construction | 3/4" + 1/2" HDPE strips laminated with 3M DP8010 structural acrylic (an HDPE-rated adhesive — construction adhesive does not bond HDPE to HDPE), then taper-cut |
 | Attachment | Bonded to the container floor with the same 3M DP8010 (abraded HDPE + cleaned floor, weighted flat to cure) — one adhesive for the lamination and the floor bond |
@@ -122,7 +122,8 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 The processing tray is permanently installed. The three panels are positioned between the film plane
 rails, the middle panel first, and each end panel laps **<!-- BEGIN fact:tray_seam_lap_mm -->42<!-- END fact:tray_seam_lap_mm -->mm** over it (bolt row 20mm in from the over-panel edge) —
 in the gutter the water runs toward the pickup well and sheets down over each lap step; on the floor the fall runs along
-the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + a washer and nyloc on the underside, all 316 — one
+the seams. The end panels have no joggle: the 1.5mm sheet flexes up onto the middle panel over about <!-- BEGIN fact:proc_tray_lap_climb_mm -->60<!-- END fact:proc_tray_lap_climb_mm -->mm. In the gutter
+the end panel's step is bent one sheet and the silicone bed nearer the rim, so the two steps nest. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + a washer and nyloc on the underside, all 316 — one
 bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge. The over-panel's rim is
 notched over each lap so the under-panel's rim runs through; the corners are folded dog-ears, so the pan has no weld.
 A loose 16 ga stainless **gutter wheel bridge** (pan-sheet offcut) sits over the gutter at each tray end, on the carriage wheel track: its top
@@ -283,7 +284,8 @@ The SS tube is left open at both ends — no end caps. The side 3/4" LDPE manifo
 wing, so it never passes through a wing or cheek (Sheet 4, Detail A). It ends in a fold-back
 closure: the pipe folds 180° back on itself, level and away from the beam, and a figure-8 clamp (DripDepot 1533)
 holds both legs. A downward fold would hit the tray floor and an upward one the walkway arms. The end jet sits
-inboard of the clamp and the tail, which run on the same outboard side as the jets. DripDepot publishes no dimensions for the clamp, so check at fit-up that the fold and clamp
+inboard of the clamp and the tail, which run on the same outboard side as the jets. The clamp's wall holds the pipe about 3mm off the beam there, and the pipe takes that up in a gentle bow over its
+last 80mm. DripDepot publishes no dimensions for the clamp, so check at fit-up that the bow stays gentle and that the fold and clamp
 fit inside the <!-- BEGIN fact:spray_nozzle_end_inset_mm -->60<!-- END fact:spray_nozzle_end_inset_mm -->mm to the end jet.
 
 ![Sheet 4 — Detail A: Manifold End](assets/spray-bar-sheet4.png)
@@ -370,7 +372,7 @@ under it.
 - **Wings:** 0.190in (4.83mm) 6061-T6 sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm along the beam × 106mm across it, the inner edge on the beam face,
   flush with the cheek's beam-side face. The wing and cheek share one footprint, every outer edge flush: the outboard
   edge is flush with the open beam end and the inboard edge sits where the manifold end needs it. The wheel and axle
-  sit on the wing's centerline, so the slot and saddle holes are symmetric about it.
+  sit on the wing's centerline, so the slot and saddle holes are symmetric about it. A <!-- BEGIN fact:spray_wing_notch_w_mm -->16<!-- END fact:spray_wing_notch_w_mm --> × <!-- BEGIN fact:spray_wing_notch_d_mm -->3<!-- END fact:spray_wing_notch_d_mm -->mm notch in the inboard edge clears the axle pin's head.
 - **Wheel slot:** 24 × 36mm, the wheel's 20 × 32mm plan footprint plus 2mm all round.
 - **Cheeks:** One 304 angle (1 × 1 × 1/8in) per wing, cut to the footprint. The horizontal leg lies on the wing
   top and is bolted to it (2× M5 flat heads, countersunk flush in the wing's underside, nyloc on the leg top); the vertical leg sits on the beam face. The
@@ -390,7 +392,7 @@ Each carriage is built from two wings, each carrying a wheel-and-axle unit held 
 saddles and bolted to a 304 angle cheek. The cheek pair is then through-bolted across the beam. Two identical carriages are required (left end and right end of beam). The assembled stack is
 Sheet 2 (§3.1).
 
-**Carriage wings (4 required, identical).** 0.190in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, with a 24 × 36mm
+**Carriage wings (4 required, 2 of each hand).** 0.190in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, with a 24 × 36mm
 wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the cheek bolts,
 all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; its cheek is
 bolted down onto it. The wing drawing is Sheet 10
@@ -427,7 +429,7 @@ carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tu
 
 1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm blanks from the 0.190in sheet.
 2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
-3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm cheek-bolt holes on a drill press.
+3. Drill the slot corners and cut out the 24 × 36mm slot; notch the inboard edge <!-- BEGIN fact:spray_wing_notch_w_mm -->16<!-- END fact:spray_wing_notch_w_mm --> × <!-- BEGIN fact:spray_wing_notch_d_mm -->3<!-- END fact:spray_wing_notch_d_mm -->mm on the wheel center line, two wings of each hand; drill the four Ø6.6mm saddle holes and the two Ø5.5mm cheek-bolt holes on a drill press.
 4. Deburr the edges, slot and holes.
 
 **Wheel units (×4), Sheet 6**

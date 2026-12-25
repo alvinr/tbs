@@ -41,13 +41,14 @@ CATALOG |= {
     "90101A252": dict(kind="nyloc", d=12.7, af=19.05, h=7.94),
     "6267T43": dict(kind="pan", d=6, L=t.FP_LOCK_STUD_L, head_d=t.FP_LOCK_LEVER_HUB_D, head_h=t.FP_LOCK_LEVER_HUB_H, color="#C0202A"),
 }
+_EYE = dict(kind="eye", d=8, L=32, head_d=42, bore=25, collar_d=18, head_h=51)      # 32mm of thread as bought
 CATALOG["2907T56"] = dict(kind="knob", d=t.PDH_TS_D, L=t.PDH_TS_L, head_d=t.PDH_TS_KNOB_D, head_h=t.PDH_TS_KNOB_H, hub_d=t.PDH_TS_HUB_D, hub_h=t.PDH_TS_HUB_H, color="#5A5A62")
 CATALOG |= {
     "91287A136": dict(kind="hex", d=6, L=16, head_af=10, head_h=4),
     "91280A526": dict(kind="hex", d=8, L=16, head_af=13, head_h=5.3),
     "98965A320": dict(kind="teenut", d=6, L=12.1, flange_d=19, flange_t=1.2, body_d=7.5, drill=8),
     "98965A106": dict(kind="teenut", d=8, L=17.3, flange_d=22, flange_t=1.4, body_d=9.4, drill=9.5),
-    "4843T13": dict(kind="eye", d=8, L=32, head_d=42, bore=25, collar_d=18, head_h=51),
+    "4843T13": _EYE, f"4843T13 cut {t.SHELF_EYE_CUT_BOARD}mm": _EYE | dict(L=t.SHELF_EYE_CUT_BOARD), f"4843T13 cut {t.SHELF_EYE_CUT_WALL}mm": _EYE | dict(L=t.SHELF_EYE_CUT_WALL),
     "91070A252": dict(kind="pan", d=0.138 * IN, L=0.625 * IN, head_d=0.270 * IN, head_h=0.090 * IN),
 }
 PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0}

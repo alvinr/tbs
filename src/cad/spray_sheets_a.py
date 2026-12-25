@@ -118,7 +118,7 @@ def sheet2():
     b.cut(D.JETS[20], ["beam", "manifold", "water", jet], fasteners=False)
     b.see(["tie-08"], fasteners=False)
     b.cut(CX, ["panel-m", "ground"], fasteners=False)
-    b.cut(T.slope_shims()[2] + 5, ["shim-slope-3"], fasteners=False)
+    b.cut(t.PROC_TRAY_SHIM_XS[2] + 5, ["shim-slope-3"], fasteners=False)
     for j in s.js:
         if j.name == "Ball-joint screw" and j.at[0] > CX:
             S.symbol(b, j, (j.at[1], j.at[2]), (0, -1), z=9)

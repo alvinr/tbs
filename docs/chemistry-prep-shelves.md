@@ -23,7 +23,7 @@ The body of the report covers what the shelf is and why; the shop drawings for t
 ## 2. Location and Spatial Constraints
 
 The shelf is in the **widened near walkway**, hinged on the
-pinhole wall left of the battery bank. Deployed, it projects 225 mm into the walkway; folded
+pinhole wall left of the battery bank. Deployed, it reaches 244 mm into the walkway; folded
 up, the walkway is clear.
 
 ![Chemistry Prep Shelf — Sheet 1: Plan View](assets/shelf-sheet1.png)
@@ -34,25 +34,25 @@ up, the walkway is clear.
 folded flat whenever the plane tilts or swings, so it places no limit on the swing.
 
 **Optical cone.** Even deployed, the shelf is clear of the optical cone. Its right edge
-sits left of the cone's left boundary at the shelf's deepest point (Yd 225):
+sits left of the cone's left boundary at the shelf's deepest point (Yd 244):
 
-    cone_left(225) = PH_X + (FP_X_L − PH_X) × 225 / FP_Y
-                   = 2,442 + (260 − 2,442) × 225 / 2,262
-                   = 2,442 − 217 = 2,225 mm
+    cone_left(244) = PH_X + (FP_X_L − PH_X) × (244 − PH_INBOARD) / (FP_Y − PH_INBOARD)
+                   = 2,442 + (260 − 2,442) × 219.9 / 2,237.5
+                   = 2,442 − 214 = 2,228 mm
 
-The shelf right edge (X 1,780) is **445 mm** left of the cone, so it cannot vignette at any
+The shelf right edge (X 1,780) is **448 mm** left of the cone, so it cannot vignette at any
 film-plane position.
 
 ### 2.2 Spatial Constraints
 
 | Constraint | Value |
 |-----------|-------|
-| Deployed footprint | Hinged on the pinhole wall, projects 225 mm |
-| Stowed (transport) | Vertical against the wall, ~25 mm proud |
+| Deployed footprint | 225 mm deep board hinged on the pinhole wall; front edge 244 mm from the wall |
+| Stowed (transport) | Vertical against the wall, outer face 42.5 mm off it |
 | Work surface height | 935 mm above the 140 mm walkway deck |
-| Walkway (widened) | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm --> mm deep — ~275 mm pass when deployed, full clear when stowed |
+| Walkway (widened) | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm --> mm deep — ~261 mm to the deck edge when deployed, full clear when stowed |
 | Evap cooler (stow) | Slides under the deployed shelf |
-| Optical cone | 445 mm clear |
+| Optical cone | 448 mm clear |
 
 ---
 
@@ -84,7 +84,7 @@ sheet) on the board's edge faces, underside flush, each fixed sideways into the 
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The knuckle sits on the board's top back corner: the shelf leaf lies on the board's top face and screws (M6 × 16 18-8 hex) into a row of ply
+**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The pin line stands 19.4 mm off the wall (backing plate, cleat and half the knuckle), so the deployed board's front edge is <!-- BEGIN fact:shelf_front_yd_mm -->244.37<!-- END fact:shelf_front_yd_mm --> mm from the wall. The knuckle sits on the board's top back corner: the shelf leaf lies on the board's top face and screws (M6 × 16 18-8 hex) into a row of ply
 tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws into a ¼in steel cleat tapped M6 (cleat top edge on the pin line), their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
@@ -93,7 +93,8 @@ welded to the wall crests and tapped M8**, giving flat anchors with nothing loos
 The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
 **Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M8 eye
-bolt** (4843T13, into an M8 tee-nut) in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends
+bolt** (4843T13, into an M8 tee-nut) in each front corner. The bolt comes with 32 mm of thread: the front pair is cut to 18 mm, flush with the
+board's underside, and the wall pair to 7 mm, so its tip stays inside the backing plate. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level.
 
 **Transport latch:** a **cam latch** at the top holds the folded board against the wall.
@@ -130,11 +131,11 @@ quick-link engages.
 
 ## 4. Transport Mode
 
-The shelf folds UP flat against the pinhole wall and latches.
+The shelf folds UP against the pinhole wall and latches. The front-corner eye bolts stand off the board's top face, so each needs a corrugation valley behind it.
 
 | Check | Status |
 |-------|--------|
-| Walkway clearance | Folded up, ~25 mm proud of the wall — full walkway clear ✓ |
+| Walkway clearance | Folded up, the board stands <!-- BEGIN fact:shelf_fold_yd_mm -->42.5<!-- END fact:shelf_fold_yd_mm --> mm off the wall (outer face) — walkway clear ✓ |
 | Film-plane clearance | Folded flat — never in the swing envelope ✓ |
 | Overhead clearance | Stowed top at Z1,300 — well below the ceiling-corner cable trunking ✓ |
 | Evap stow | Evap tucks below the folded board ✓ |
@@ -150,7 +151,7 @@ The operator stands on the widened walkway at the shelf midpoint, facing the wal
 comfortable standing height for bench work, and its full depth is in reach; the tap, left of the shelf,
 fills containers on the board.
 
-Deployed, the board leaves ~275 mm of the 500 mm walkway: room to work but not to pass. That is
+Deployed, the board and its lip leave ~261 mm to the edge of the 500 mm walkway deck: room to work but not to pass. That is
 acceptable because the shelf is down only while mixing.
 
 ---
@@ -161,8 +162,8 @@ acceptable because the shelf is down only while mixing.
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
 3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
 4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 16 hex screws on both).
-5. Thread an M8 eye bolt (4843T13) into each front-corner M8 tee-nut; its 18 mm thread finishes flush with the ply underside.
-6. Fit an M8 eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
+5. Cut the thread of two M8 eye bolts (4843T13) to 18 mm and of the other two to 7 mm; touch up the cut ends with zinc paint. Thread an 18 mm one into each front-corner M8 tee-nut, flush with the ply underside.
+6. Fit a 7 mm eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
 8. Fit the cam latch (1619A74) + keeper; verify the board folds up flat and latches clear of the wall equipment.
 9. Verify: deployed level + rigid under load; folded-up clear of the evap stow and walkway.

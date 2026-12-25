@@ -939,7 +939,7 @@ LT_HOUSING_RIVET_N = 2 * LT_HOUSING_RIVETS_PER_ARC   # 12 per top/bottom edge (2
 # it so the bristles exit at 90° to the flange, across the gap; bristles lay over onto the bore.
 # 8 ft (2.44m) stock → ONE continuous piece per strip. The strips stop short of the end-seal
 # bands (LT_END_SEAL_W) at the drum's top and bottom.
-LT_WIPER_N         = 4      # brush strips around the drum (280° wall / 3 gaps = 93.3° spacing ≤ 100°)
+LT_WIPER_N         = 4      # brush strips around the drum (the end pair in the opening-edge channels: LT_WIPER_END_IN; spacing LT_WIPER_SPACING ≤ 100°)
 LT_WIPER_TRIM      = 17.5   # bristle free length (mm) — 1in overall − 5/16in backing = 0.6875in
 LT_WIPER_BRISTLE_D = 0.25   # bristle Ø (mm) — 0.010in (74405T126 datasheet)
 LT_WIPER_BACKING   = 7.94   # brush backing (mm) — 5/16in square metal backing (74405T126)
@@ -964,7 +964,6 @@ LT_END_SEAL_LEN    = 2 * (2 * LT_END_SEAL_HOUS_L + 2 * LT_END_SEAL_OPEN_L)   # 4
 LT_END_SEAL_STOCK  = 7620   # 25 ft 8694K97 roll
 LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 1 roll, slit 1in + a 1/2in offcut
 assert LT_END_SEAL_R - LT_END_SEAL_T > LT_CAP_OD / 2, "free foam face (drum opening passing) fouls the cap edge"
-LT_WIPER_SPACING   = LT_SHELL_ARC / (LT_WIPER_N - 1)   # 93.3° between strips on the 280° drum wall
 
 # ── B2 punch-out bay (rev9) — the hinge-panel center zone protrudes forward,
 # enclosing the offset housing, so the film-plane rails stay internal.
@@ -1160,15 +1159,32 @@ LT_HOUSING_RIVET_Z_BOT = LT_HOUSING_RING_Z_BOT + LT_HOUSING_RIVET_DZ   # 194.3
 
 # Rotating DRUM OPENING-EDGE stiffener (2026-09-08) — the inner drum's own 80° egress slot
 # leaves two free vertical HDPE edges (bare on the shell cut sheet until now). A smaller
-# 6063-T5 Al U-channel caps each, RIVETED through both legs + the 3.18mm shell HDPE. Legs
-# lie flat along the shell faces (base wraps the edge), so the radial proud is only the
-# channel wall (~2mm) — clears the 13mm drum↔housing gap; the compliant wipers deflect past.
-LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K428 6063-T5, 1/2 × 1/2 × 1/8in; inside slot 6.35mm (3.18mm HDPE + clearance)
-LT_DRUM_CHAN_LEG      = 12.7 # leg height (mm, 1/2in) — rivet land on the shell face
+# 6063-T5 Al U-channel finishes each. The END brush holder's flange lies on the shell INSIDE the channel's
+# slot, so one rivet row goes through outer leg + flange + shell + filler strip + inner leg (light-trap Sheet 3
+# DETAIL); a 1/16in strip on the bore side takes up the rest of the 1/4in slot.
+LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K428 6063-T5, 1/2 × 1/2 × 1/8in (eng-specs)
+LT_DRUM_CHAN_LEG      = 12.7 # OVERALL leg height, web included (mm, 1/2in)
 LT_DRUM_CHAN_T        = 3.175 # channel wall (mm, 1/8in)
 LT_DRUM_CHAN_COPE     = 36   # inner leg cut back this far at each end (mm): clears the cap edge + the rim-angle lip, both inside the shell bore
 LT_DRUM_CHAN_N        = 2    # channels total (1 drum opening × 2 edges)
 LT_DRUM_CHAN_RIVET_PITCH = 120  # rivets up the leg (mm) — Ø3.18 SS blind, same family as the rim/housing joints
+LT_DRUM_CHAN_SLOT     = LT_DRUM_CHAN_W - 2 * LT_DRUM_CHAN_T     # 6.35 — inside slot (datasheet 0.250in)
+LT_DRUM_CHAN_LAP      = LT_DRUM_CHAN_LEG - LT_DRUM_CHAN_T       # 9.525 — leg past the jamb edge (datasheet 0.375in)
+LT_DRUM_CHAN_RIVET_IN = LT_DRUM_CHAN_LAP / 2                    # 4.76 — rivet row in from the jamb edge (mid-leg)
+LT_DRUM_CHAN_R_OUT    = LT_DRUM_OR + LT_WIPER_HOLDER_W + LT_DRUM_CHAN_T   # 383.4 — outer face: leg on the holder flange on the shell
+LT_DRUM_CHAN_R_IN     = LT_DRUM_CHAN_R_OUT - LT_DRUM_CHAN_W     # 370.7 — inner leg's bore-side face
+LT_DRUM_FILL_T, LT_DRUM_FILL_W = 25.4 / 16, 3 / 8 * 25.4        # filler strip, 1/16 × 3/8in Al flat bar, shell bore → inner leg
+LT_DRUM_CHAN_STACK    = 2 * LT_DRUM_CHAN_T + LT_WIPER_HOLDER_W + LT_DRUM_T + LT_DRUM_FILL_T   # 12.4 — rivet grip, legs drawn up tight
+LT_WIPER_END_IN       = 16.5   # end brush centerline in from the jamb edge (mm, on the drum OD)
+LT_WIPER_END_CLR      = LT_WIPER_END_IN - LT_WIPER_HOLDER_CH / 2 - LT_DRUM_CHAN_LAP   # 1.26 — channel leg tip → holder's brush channel
+LT_WIPER_END_DEG      = math.degrees(LT_WIPER_END_IN / LT_DRUM_OR)                    # 2.5°
+LT_WIPER_SPACING      = (LT_SHELL_ARC - 2 * LT_WIPER_END_DEG) / (LT_WIPER_N - 1)      # 91.7° between strips on the drum wall
+LT_WIPER_SPACING_OPEN = LT_OPENING_DEG + 2 * LT_WIPER_END_DEG                         # 85.0° between the end pair, across the opening
+assert max(LT_WIPER_SPACING, LT_WIPER_SPACING_OPEN) < LT_HOUSING_ARC / 2, "a housing panel can stand between two brushes"
+assert LT_WIPER_END_IN >= LT_WIPER_HOLDER_FL / 2, "end holder flange fouls the channel web"
+assert LT_WIPER_END_CLR > 0.031 * 25.4, "channel leg (+0.031in tolerance) fouls the brush holder"
+assert LT_DRUM_T + LT_WIPER_HOLDER_W + LT_DRUM_FILL_T < LT_DRUM_CHAN_SLOT, "shell + flange + filler overfill the slot"
+assert 0.376 * 25.4 < LT_DRUM_CHAN_STACK < 0.500 * 25.4, "drum channel stack outside the 97525A440 grip"
 
 # ── Light-trap hub / housing-band / pull-handle detail dims — shared by the light-trap 2D set
 # (generate_lighttrap_diagram.py) and the 3D drum (generate_lighttrap_model.py). The SKF 6215 OD
@@ -1265,6 +1281,7 @@ assert (LT_LBRG_Z0 - LT_CIRCLIP_GROOVE_W) - LT_COLLAR_Z0 >= LT_HUB_RUN_GAP - 1e-
 LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + LT_RETAINER_T + LT_RETAINER_SCREW_K)   # retainer screw head top → top-beam underside (in the plate hole)
 assert LT_RETAINER_CLR >= 3, LT_RETAINER_CLR
 LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1888.9 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_FILL_L = LT_DRUM_HEIGHT - 2 * LT_DRUM_CHAN_COPE   # drum channel filler strip = the inner leg's length
 LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — standing clear height, cap inner face → cap inner face
 LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — operator head → top-cap underside
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum

@@ -4,7 +4,6 @@
 # A reason starting OPEN is a real clash waiting for a design decision: it prints on every run and doesn't fail the check.
 
 # --- real clashes, decision pending
-LT Drum wiper holder | LT Drum edge channel | OPEN: the two end brush holders sit at the same 40° stations as the opening-edge channels
 
 # --- one part or weldment drawn as several shapes
 ^(Drum frame|Drum (top|bottom) axle beam) | ^(Drum frame|Drum (top|bottom) axle beam) | welded drum cage: members are drawn to the outside corner, the cut list butts them
@@ -56,5 +55,4 @@ LT Drum wiper holder | LT Drum edge channel | OPEN: the two end brush holders si
 ^Housing surround seal | ^Housing surround seal | gasket ring corners
 ^LT Drum-end light seal | ^LT (Housing H-mullion|Drum edge channel) | foam compressed ~45% at the mullions (TODO: check at fit-up)
 ^LT Beam-notch light-seal | ^Drum (top|bottom) axle beam | foam wrapped round the beam
-^LT Drum wiper | ^LT Housing H-mullion | wiper bristles brushing the mullion flange
 

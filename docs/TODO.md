@@ -15,9 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
-- [ ] **Real clashes found by `check_solid_clash.py` (2026-12-24), design decision needed on each:**
-  - [ ] Two of the four brush holders sit at the same angle as the drum edge channels (40° each side of the opening).
-  - [ ] **Drum edge channel drawn tighter than the real part.** McMaster 9001K428 is 12.7mm deep overall (legs 9.5mm past the web) with a 6.35mm slot; the 3D and light-trap Sheet 3 draw 12.7mm legs snug on the 3.18mm wall. Correct with the brush-holder decision above.
+- [ ] `ll-drum-channel-filler`: source 2 × 8 ft of 1/16 × 3/8in aluminum flat bar (est. $6–10 each). At build, dry-fit the drum channel over shell + holder flange + strip and test one rivet on an offcut before gluing.
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.

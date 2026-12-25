@@ -30,6 +30,7 @@ import textwrap
 import os
 
 from tbs_constants import LT_HANDLE_STILE_L, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_DRILL_D, LT_STILE_SCREW_L, LT_STILE_TAP_DEPTH
+from tbs_constants import LT_DRUM_CHAN_LAP, LT_DRUM_CHAN_SLOT, LT_DRUM_CHAN_RIVET_IN, LT_DRUM_CHAN_STACK, LT_DRUM_FILL_T, LT_DRUM_FILL_W, LT_DRUM_FILL_L, LT_WIPER_END_IN, LT_WIPER_SPACING_OPEN
 from tbs_constants import (LT_DRUM_CHAN_COPE, LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_HBAR_W, LT_HBAR_D, LT_HBAR_WEB, LT_HBAR_FLG, LT_HBAR_FACE_R,
                            LT_HBAR_RIVET_U, LT_HBAR_STACK, LT_PANEL_INSET, LT_PANEL_WEB_CLR, LT_CLIP_STACK, LT_SHELL_STACK, LT_SHELL_BEAD_MAX,
                            LT_TIE_LEG, LT_TIE_T, LT_TIE_X0, LT_TIE_X1, LT_TIE_YD1, LT_TIE_BOLT_X, LT_TIE_BOLT_YD, LT_TIE_L, LT_TIE_L_SHORT, LT_TIE_N,
@@ -582,6 +583,22 @@ def draw_sheet2():
     print("  → docs/assets/lighttrap-sheet2.png saved")
 
 
+def _brush_holder(ax, X, Z, *, bond=False):
+    """8813T426 holder + 74405T126 brush, true section ⊥ to the brush. X(mm) across from the brush CL, Z(mm) out from the drum OD."""
+    w, fl, ch, hh = LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_FL / 2, LT_WIPER_HOLDER_CH / 2, LT_WIPER_HOLDER_H
+    lip = ch - w - 1.5
+    ax.add_patch(mpatches.Polygon([(X(u), Z(v)) for u, v in (
+        (-fl, 0), (fl, 0), (fl, w), (ch, w), (ch, hh), (lip, hh), (lip, hh - w), (ch - w, hh - w), (ch - w, 2 * w),
+        (w - ch, 2 * w), (w - ch, hh - w), (-lip, hh - w), (-lip, hh), (-ch, hh), (-ch, w), (-fl, w))],
+        closed=True, fc=C_ALUM, ec=C_OUT, lw=1.0, zorder=6))
+    bk = LT_WIPER_BACKING
+    ax.add_patch(mpatches.Polygon([(X(u), Z(v)) for u, v in ((-bk / 2, 2 * w), (bk / 2, 2 * w), (bk / 2, 2 * w + bk), (-bk / 2, 2 * w + bk))],
+                                  closed=True, fc="#8A8F98", ec=C_OUT, lw=0.9, zorder=7))
+    for k in range(7):                                       # bristles cross the gap and lay over on the bore
+        u = (k - 3) * bk / 15
+        ax.plot([X(u), X(u), X(u + 6)], [Z(2 * w + bk), Z(LT_RUN_GAP), Z(LT_RUN_GAP)], color="#111", lw=0.6, zorder=7)
+
+
 # ═════════════════════════════════════════════════════════════════════════════
 # SHEET 3 — Rotating drum shell cut sheet (flat pattern; caps → Sheet 6)
 # The 1/8in HDPE C-shell developed flat (single 80° opening → 280° of material),
@@ -613,7 +630,7 @@ def draw_sheet3():
     for xe in (0, W_SHELL):                    # the two opening jambs — now capped by a riveted U-channel
         ax.plot([xe, xe], [0, SHELL_H], color="#B08020", lw=3.0, zorder=6)
     # riveted Al U-channel over each drum-opening jamb (2026-09-08) — rivet line inboard of the edge
-    RVIN = LT_DRUM_CHAN_LEG / 2                                  # rivet line inset from the jamb (mid channel leg — see DETAIL)
+    RVIN = LT_DRUM_CHAN_RIVET_IN                                 # rivet line inset from the jamb (mid channel leg — see DETAIL)
     R_PITCH = LT_DRUM_CHAN_RIVET_PITCH                           # 120 — round, easy to set out
     nrv = int((SHELL_H - 2 * (LT_DRUM_CHAN_COPE + 2 * LT_RIVET_D)) / R_PITCH)   # whole pitches with the end rivets clear of the coped inner leg
     z_bot = R_EDGE = (SHELL_H - nrv * R_PITCH) / 2               # equal edge distance top + bottom
@@ -632,10 +649,10 @@ def draw_sheet3():
     SHEET_W = 48 * 25.4
     SEAM_X = W_SHELL / 2
     assert SEAM_X <= SHEET_W and SHELL_H <= 96 * 25.4
-    HOLD_X = [k * LT_WIPER_SPACING / (360 - LT_OPENING_DEG) * W_SHELL for k in range(1, LT_WIPER_N - 1)]   # inner brush-holder CLs (Sheet 4)
+    HOLD_X = [LT_WIPER_END_IN + k * LT_WIPER_SPACING / LT_SHELL_ARC * W_SHELL for k in range(1, LT_WIPER_N - 1)]   # middle brush-holder CLs (Sheet 4)
     SEAM_CLR = min(abs(SEAM_X - xh) for xh in HOLD_X)
     assert SEAM_CLR - LT_WIPER_HOLDER_FL / 2 > 50, "seam under a brush-holder flange"
-    for xh in HOLD_X:
+    for xh in [LT_WIPER_END_IN, *HOLD_X, W_SHELL - LT_WIPER_END_IN]:
         ax.plot([xh, xh], [0, SHELL_H], color="#5A6A7A", lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
     ax.text(HOLD_X[0], SHELL_H - 60, "brush-holder CL\n(Sheet 4)", ha="center", va="top", fontsize=5.8,
             color="#5A6A7A", **FONT, zorder=15, bbox=dict(fc=C_LT_DRUM, ec="none", pad=0.6))
@@ -655,10 +672,10 @@ def draw_sheet3():
             ha="center", va="center", fontsize=9, color=C_OUT, fontweight="bold",
             **FONT, zorder=15)
     leader(ax, 0, SHELL_H * 0.30, 150, SHELL_H * 0.30,
-           f"OPENING JAMB → riveted Al U-channel\n{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} (rivet-only) — see DETAIL",
+           f"OPENING JAMB → riveted Al U-channel\n{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} + END BRUSH HOLDER — see DETAIL",
            fs=6.5, color="#B08020", ha="left", arrow_style="->", font=FONT, lbl_bg=True)
     leader(ax, W_SHELL, SHELL_H * 0.72, W_SHELL + 250, SHELL_H * 0.80,
-           f"OPENING JAMB → riveted Al\nU-channel (both edges)", fs=6.5, color="#B08020", ha="center",
+           f"OPENING JAMB → riveted Al\nU-channel + end brush holder\n(both edges)", fs=6.5, color="#B08020", ha="center",
            arrow_style="->", font=FONT)
 
     # ── Dimensions (shell) ───────────────────────────────────────────────────
@@ -669,41 +686,62 @@ def draw_sheet3():
             f"single {LT_OPENING_DEG}° opening removed  ·  arc = {fmt_mm(OW)}",
             ha="center", va="bottom", fontsize=7, color=C_DIM, **FONT, zorder=15)
 
-    # ── DETAIL — drum-opening edge channel (enlarged section, rivet-only) ─────
-    ddx, ddz, SC = 1180, -250, 12.0
-    dht, dleg, dct = SC * LT_DRUM_T, SC * LT_DRUM_CHAN_LEG, SC * LT_DRUM_CHAN_T
-    dwl = SC * 26
-    ax.text(ddx - dleg / 2, ddz + dht / 2 + dct + 96, "DETAIL — DRUM-OPENING EDGE  (section · 12:1)",
+    # ── DETAIL — drum-opening edge: channel over the end brush holder's flange (enlarged section) ─────
+    ddx, ddz, SC = 1180, -340, 12.0                              # jamb edge · drum OD
+    def dX(mm): return ddx - SC * mm                             # into the wall from the jamb
+    def dZ(mm): return ddz + SC * mm                             # out from the drum OD
+    ct, lap, slot = LT_DRUM_CHAN_T, LT_DRUM_CHAN_LAP, LT_DRUM_CHAN_SLOT
+    zo = LT_WIPER_HOLDER_W + ct                                  # outer leg's outside face
+    zi = zo - LT_DRUM_CHAN_W                                     # inner leg's bore-side face
+    fl, brk = LT_WIPER_HOLDER_FL / 2, LT_WIPER_END_IN + LT_WIPER_HOLDER_FL
+    def poly(uv, fc, z, lw=1.4):
+        ax.add_patch(mpatches.Polygon([(dX(u), dZ(v)) for u, v in uv], closed=True, fc=fc, ec=C_OUT, lw=lw, zorder=z))
+    ax.text(dX(brk / 2), dZ(LT_RUN_GAP) + 50, "DETAIL — DRUM-OPENING EDGE + END BRUSH HOLDER  (section · 12:1)",
             ha="center", va="bottom", fontsize=8.5, color=TITLE_COL, fontweight="bold", **FONT, zorder=15)
-    draw_rect(ax, ddx - dwl, ddz - dht / 2, dwl, dht, fc=C_LT_DRUM, lw=1.4, zorder=5)   # 3.18mm drum HDPE edge
-    ax.add_patch(mpatches.Polygon([
-        (ddx - dleg, ddz + dht / 2 + dct), (ddx + dct, ddz + dht / 2 + dct),
-        (ddx + dct, ddz - dht / 2 - dct), (ddx - dleg, ddz - dht / 2 - dct),
-        (ddx - dleg, ddz - dht / 2), (ddx, ddz - dht / 2),
-        (ddx, ddz + dht / 2), (ddx - dleg, ddz + dht / 2)],
-        closed=True, fc=C_ALUM, ec=C_OUT, lw=1.4, zorder=6))                            # U-channel
-    blind_rivet(ax, ddx - dleg * 0.5, ddz, 90, SC * (2 * LT_DRUM_CHAN_T + LT_DRUM_T), d=16)
-    leader(ax, ddx - dleg * 0.8, ddz - dht / 2 - dct / 2, ddx - dwl - 40, ddz - 70, f"INNER leg (drum bore side):\ncut back {fmt_mm(LT_DRUM_CHAN_COPE)} at each end",
-           fs=6.2, color=C_OUT, ha="center", arrow_style="->", font=FONT)
-    draw_dim_h(ax, ddx - dleg, ddx, ddz - dht / 2 - dct - 34, f"{fmt_stock(LT_DRUM_CHAN_LEG)} LEG", fs=6.2, above=False, font=FONT)
-    leader(ax, ddx - dwl * 0.5, ddz, ddx - dwl - 40, ddz + 70, f"{fmt_in(LT_DRUM_T)} drum HDPE",
-           fs=6.2, color=C_OUT, ha="center", arrow_style="->", font=FONT)
-    leader(ax, ddx + dct, ddz + dht * 0.2, ddx + dct + 60, ddz + 70,
-           f"Al U-CHANNEL {fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} 6063-T5\nRIVET-ONLY — {fmt_in(LT_RIVET_D)} SS blind\nthru both legs + HDPE (spec in note 2)",
+    poly([(0, 0), (brk, 0), (brk, -LT_DRUM_T), (0, -LT_DRUM_T)], C_LT_DRUM, 5)
+    poly([(-ct, zi), (-ct, zo), (lap, zo), (lap, zo - ct), (0, zo - ct), (0, zi + ct), (lap, zi + ct), (lap, zi)], C_ALUM, 5)
+    poly([(0, -LT_DRUM_T), (LT_DRUM_FILL_W, -LT_DRUM_T), (LT_DRUM_FILL_W, -LT_DRUM_T - LT_DRUM_FILL_T), (0, -LT_DRUM_T - LT_DRUM_FILL_T)], "#9AA0A8", 6, 0.9)
+    _brush_holder(ax, lambda u: dX(LT_WIPER_END_IN + u), dZ)
+    ax.plot([dX(LT_WIPER_END_IN - fl), dX(LT_WIPER_END_IN + fl)], [dZ(0)] * 2, color=C_GASKT, lw=3.2, zorder=6)     # DP8010 bond
+    ax.plot([dX(-ct), dX(brk)], [dZ(LT_RUN_GAP)] * 2, color=C_DIM, lw=1.2, ls=(0, (6, 3)), zorder=4)
+    blind_rivet(ax, dX(LT_DRUM_CHAN_RIVET_IN), dZ((zo + zi) / 2), 90, SC * LT_DRUM_CHAN_W, d=SC * LT_RIVET_D)
+    LXL, LXR = dX(brk) - 50, dX(-ct) + 60
+    leader(ax, dX(brk), dZ(-LT_DRUM_T / 2), LXL, dZ(-LT_DRUM_T / 2), f"{fmt_in(LT_DRUM_T)} drum HDPE",
+           fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    leader(ax, dX(LT_WIPER_END_IN + fl), dZ(LT_WIPER_HOLDER_W / 2), LXL, dZ(LT_WIPER_HOLDER_H / 2),
+           "8813T426 HOLDER — flange DP8010-bonded\nto the drum OD (brown), its edge\nINSIDE the channel's slot",
+           fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    leader(ax, dX(brk), dZ(LT_RUN_GAP), LXL, dZ(LT_RUN_GAP), "housing bore", fs=6.2, color=C_DIM, ha="right", arrow_style="->", font=FONT)
+    leader(ax, dX(-ct), dZ(0), LXR, dZ(0),
+           f"Al U-CHANNEL {fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)}\n6063-T5 (9001K428), {fmt_stock(slot)} slot",
            fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    leader(ax, dX(LT_DRUM_CHAN_RIVET_IN - LT_RIVET_D), dZ(zo), LXR, dZ(LT_WIPER_HOLDER_H),
+           f"{fmt_in(LT_RIVET_D)} SS BLIND RIVET (97525A440) through leg +\nflange + HDPE + filler + leg, {fmt_mm(LT_DRUM_CHAN_STACK)} drawn tight",
+           fs=6.2, color=C_OUT, ha="left", va="top", arrow_style="->", font=FONT)
+    leader(ax, dX(LT_DRUM_FILL_W), dZ(-LT_DRUM_T - LT_DRUM_FILL_T / 2), LXL, dZ(zi),
+           f"FILLER STRIP {fmt_in(LT_DRUM_FILL_T)[:-2]} × {fmt_in(LT_DRUM_FILL_W)} Al,\nin the slot on the bore side", fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    leader(ax, dX(0), dZ(zi + ct / 2), LXR, dZ(zi), f"INNER leg (drum bore side):\ncut back {fmt_mm(LT_DRUM_CHAN_COPE)} at each end",
+           fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    rows = [dZ(zi) - SC * r for r in (4, 7, 10)]
+    for u, y in ((0, rows[2]), (LT_DRUM_CHAN_RIVET_IN, rows[0]), (lap, rows[1]), (LT_WIPER_END_IN, rows[2])):
+        ax.plot([dX(u)] * 2, [y, dZ(0)], **wit)
+    for u, y in ((LT_DRUM_CHAN_RIVET_IN, rows[0]), (lap, rows[1]), (LT_WIPER_END_IN, rows[2])):
+        draw_dim_h(ax, dX(u), dX(0), y, fmt_mm(u), fs=6.2, above=False, font=FONT)
 
     # ── Fabrication notes ────────────────────────────────────────────────────
     notes = [
         "ROTATING DRUM SHELL — CUT SHEET (flat pattern)",
         f"Shell: {fmt_in(LT_DRUM_T)} HDPE, blank {fmt_num(W_SHELL)} × {fmt_mm(SHELL_H)} — this developed blank is the shop's cutting/rolling template.",
         f"1. The blank is wider than a 48in sheet: cut 2 half-blanks {fmt_num(SEAM_X)} × {fmt_mm(SHELL_H)}, one per 48 × 96in sheet ({fmt_mm(SHELL_H)} along the 96in), and join them flat with an EXTRUSION-WELDED BUTT SEAM at mid-arc ({fmt_mm(SEAM_X)} from each jamb, {fmt_mm(SEAM_CLR)} clear of the brush-holder CLs); dress the bead flush on the OD, then roll to R{LT_DRUM_OR}. The two free edges are the {LT_OPENING_DEG}° opening jambs.",
-        f"2. Cap each opening jamb with a riveted Al U-channel {fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} 6063-T5 ({LT_DRUM_CHAN_N} edges); at BOTH ends saw the INNER leg off flush with the shell bore for {fmt_mm(LT_DRUM_CHAN_COPE)}, so it clears the cap and rim angle — {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.375–0.500in (SKU pending, McMaster 97525A family; {fmt_mm(LT_DRUM_CHAN_W)} over the channel), thru both legs + HDPE @ {fmt_mm(LT_DRUM_CHAN_RIVET_PITCH)} ({fmt_mm(round(R_EDGE, 1))} from each end), rivet-only (see DETAIL). Drill the rivet line before rolling.",
+        f"2. Cap each opening jamb with a riveted Al U-channel {fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} 6063-T5 ({LT_DRUM_CHAN_N} edges); at BOTH ends saw the INNER leg off flush with the shell bore for {fmt_mm(LT_DRUM_CHAN_COPE)}, so it clears the cap and rim angle — {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440) @ {fmt_mm(LT_DRUM_CHAN_RIVET_PITCH)} ({fmt_mm(round(R_EDGE, 1))} from each end), right through (see DETAIL). Drill the shell's rivet line before rolling; match-drill the channel, flange and filler from it.",
+        f"   Assembly: bond the end brush holder to the shell, brush CL {fmt_mm(LT_WIPER_END_IN)} in from the jamb; while the DP8010 is open, lay the filler strip on the bore side, push the channel over the jamb, the flange edge and the strip, and rivet. DRY-FIT all four parts first, and set one rivet through an offcut of the stack: a tight slot is eased by thinning the strip.",
         f"3. Shell laps {fmt_mm(LT_LAP_H)} over each cap rim → {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets/cap + DP8010 bead (see Sheet 4).",
         f"The end caps ({fmt_dia(LT_CAP_OD)} 6061-T6 Al, hub bore + {FL_BOLTS} flange + rim-rivet holes) are drawn on Sheet 6 with the other machined metal parts.",
         f"Running clearance to housing bore ≈ {fmt_mm(LT_RUN_GAP)} (radial) — see Sheet 7.",
         "FLAT PATTERN · TRUE DEVELOPED SCALE · ALL DIMS IN mm",
     ]
-    draw_notes(ax, notes, 40, -560, 34, fs=7, font=FONT, width=1500, wrap=140,
+    draw_notes(ax, notes, 40, -700, 34, fs=7, font=FONT, width=1500, wrap=140,
                title_color=TITLE_COL)
 
     title_block(ax, f"SHEET 3 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
@@ -855,7 +893,7 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     def ix(mm): return ox + IS * mm
     def iz(mm): return oz + IS * mm
     HWmm, CHmm, GAPmm, HTmm = LT_WIPER_HOLDER_W, LT_WIPER_BACKING, LT_RUN_GAP, LT_HOUSING_T
-    ax.text(ox, iz(GAPmm + HTmm) + 110, "HOLDER PROFILE — section ⊥ brush  (7:1)",
+    ax.text(ox, iz(GAPmm + HTmm) + 110, "HOLDER PROFILE — section ⊥ brush  (7:1)\n2 middle holders · end pair: Sheet 3 DETAIL",
             ha="center", va="bottom", fontsize=8, color=TITLE_COL, fontweight="bold", **FONT, zorder=15)
     draw_rect(ax, ix(-32), iz(-LT_DRUM_T), IS * 64, IS * LT_DRUM_T, fc=C_LT_DRUM, lw=1.2, zorder=5)   # rotating drum shell
     draw_rect(ax, ix(-32), iz(GAPmm), IS * 64, IS * HTmm, fc="#DDE4EC", lw=1.2, zorder=5)             # fixed housing wall (bore face)
@@ -863,21 +901,8 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     # (left, riveted to the shell) integral with the U-track (right) that grips the #4 brush channel.
     # McMaster 8813T426 center-channel holder — ONE extrusion: a flat 1.25in flange (on the drum OD)
     # with the brush channel centered BELOW it, slot facing the bore so the bristles exit at 90°.
-    w, fl, ch, hh = HWmm, LT_WIPER_HOLDER_FL / 2, LT_WIPER_HOLDER_CH / 2, LT_WIPER_HOLDER_H
-    ax.add_patch(mpatches.Polygon([
-        (ix(-fl), iz(0)), (ix(fl), iz(0)), (ix(fl), iz(w)), (ix(ch), iz(w)),        # flange (bottom on the OD)
-        (ix(ch), iz(hh)), (ix(ch - w - 1.5), iz(hh)), (ix(ch - w - 1.5), iz(hh - w)),  # right channel wall + lip
-        (ix(ch - w), iz(hh - w)), (ix(ch - w), iz(2 * w)), (ix(-ch + w), iz(2 * w)),  # channel cavity
-        (ix(-ch + w), iz(hh - w)), (ix(-ch + w + 1.5), iz(hh - w)), (ix(-ch + w + 1.5), iz(hh)),
-        (ix(-ch), iz(hh)), (ix(-ch), iz(w)), (ix(-fl), iz(w))],                     # left channel wall + flange
-        closed=True, fc=C_ALUM, ec=C_OUT, lw=1.0, zorder=6))
-    bk = LT_WIPER_BACKING
-    draw_rect(ax, ix(-bk / 2), iz(2 * w), IS * bk, IS * bk, fc="#8A8F98", lw=0.9, zorder=7)   # 5/16in brush backing in the channel
-    # black bristles exit the slot radially, cross the gap and lay over on the bore
-    for k in range(7):
-        bx = ix(-1.6 + k * 3.2 / 6)
-        ax.plot([bx, bx], [iz(2 * w + bk), iz(GAPmm)], color="#111", lw=0.6, zorder=7)
-        ax.plot([bx, bx + IS * 6], [iz(GAPmm), iz(GAPmm)], color="#111", lw=0.6, zorder=7)
+    fl, ch, hh = LT_WIPER_HOLDER_FL / 2, LT_WIPER_HOLDER_CH / 2, LT_WIPER_HOLDER_H
+    _brush_holder(ax, ix, iz)
     # flange → shell securing: DP8010 bond (PRIMARY, spreads the load over the soft HDPE) + ONE row of
     # blind rivets along one side of the channel, with a backup washer on the blind (inside) face.
     ax.plot([ix(-fl), ix(fl)], [iz(0), iz(0)], color=C_GASKT, lw=3.2, zorder=6)                    # DP8010 bond line (flange → shell)
@@ -905,7 +930,7 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         "3. Apply 3M DP8010 bead to the lap (structural LSE bond + light seal); clamp. Fill the cap edge → shell joint across the stile gap too: there is no lip behind it there.",
         f"4. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), set {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets per cap (McMaster 97525A430, grip 0.251–0.312in, ~{fmt_mm(LT_RIVET_PITCH)} pitch), wet in DP8010. The shell + bead + lip stack is {fmt_mm(round(LT_SHELL_STACK, 1))}: clamp the bead to {fmt_mm(math.floor(LT_SHELL_BEAD_MAX * 10) / 10)} or less, or the rivet runs out of grip.",
         "5. DP8010 (wet in the lap + the open mandrel bore) keeps the joint light-tight.",
-        f"6. Rim flat leg → cap: {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440) — the {fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} stack is past the 97525A430 range. Brush-holder flange → shell (inset): McMaster 97525A425 (grip 0.188–0.250in; {fmt_mm(LT_WIPER_HOLDER_W + LT_DRUM_T + LT_HOLDER_WASHER_T)} stack incl. the 18-8 #4 backup washer inside, 92141A005).",
+        f"6. Rim flat leg → cap: {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440) — the {fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} stack is past the 97525A430 range. Middle brush-holder flanges → shell (inset): McMaster 97525A425 (grip 0.188–0.250in; {fmt_mm(LT_WIPER_HOLDER_W + LT_DRUM_T + LT_HOLDER_WASHER_T)} stack incl. the 18-8 #4 backup washer inside, 92141A005); the end pair rivets through the opening-edge channel (Sheet 3).",
         "SECTION A–A 7:1 (isotropic) · CAP PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
     ]
     draw_notes(ax, notes, X_LO + 60, -350, 24, fs=7, font=FONT, width=1200,
@@ -1575,8 +1600,8 @@ def draw_sheet7():
     notes = [
         "SEALS & LIGHT-PATH",
         "Amber rays = the light path — daylight enters an aligned opening and is stopped by the drum's opaque wall before it can reach the far opening; at mid-rotation both openings are blocked at entry.",
-        f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A425, ONE row @ {LT_HOLDER_RIVET_PITCH}mm along one side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
-        f"Strip count: {LT_WIPER_SPACING:.0f}° spacing ≤ the {int(round(180 - LT_OPENING_DEG))}° housing material arc, so ≥1 strip always sits in each arc between the openings at every rotation → the annular gap can never carry light EXT↔INT.",
+        f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.1f}° spacing, the end pair with their flanges inside the opening-edge channels ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A425, or 97525A440 through the channel, ONE row @ {LT_HOLDER_RIVET_PITCH}mm along one side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
+        f"Strip count: {LT_WIPER_SPACING:.1f}° spacing on the drum wall and {LT_WIPER_SPACING_OPEN:.0f}° across the drum opening, both ≤ the {int(round(180 - LT_OPENING_DEG))}° housing material arc, so ≥1 strip always sits in each arc between the openings at every rotation → the annular gap can never carry light EXT↔INT.",
         f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black EPDM foam RING at each end — the two {int(round(180 - LT_OPENING_DEG))}° arcs on the fixed housing bore + a {LT_OPENING_DEG}° arc across each opening on the sill / header band — compressed by the drum OD, closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam rings seal its ends.",
         f"End spaces (above the top cap, below the bottom cap): the ring shuts them off both housing openings, so each reaches only the drum bore, round the cap edge where the drum opening passes ({fmt_mm(LT_END_SEAL_R - LT_END_SEAL_T - LT_CAP_OD / 2)} clear of the free foam face) — and the bore faces at most one opening. No EXT↔INT path runs through them at any rotation.",
         f"Light-tight by geometry: each opening {LT_OPENING_DEG}° (<90°); the drum's {LT_SHELL_ARC}° wall bridges the two 180°-apart housing openings at every rotation. Interior flat-black; residual scatter killed at the matte wall. ALL DIMS IN mm.",
@@ -2604,7 +2629,8 @@ def draw_sheet13():
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
         ("Mullion tie", "1×1×1/8in 6061-T6 angle", LT_TIE_N, f"{round(LT_TIE_L)}", f"one end mitered {LT_OPENING_DEG // 2}° (short point {round(LT_TIE_L_SHORT)}); Sheet 9 Detail C"),
         ("H-mullion L-clip", "1×1×1/8in 6061-T6 angle", 2 * LT_HBAR_N, f"{LT_HBAR_CLIP_L}", f"ties + clips come from one 8 ft stick (Sheet 9 Detail C)"),
-        ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"inner leg cut back {fmt_mm(LT_DRUM_CHAN_COPE)} each end; riveted @{LT_DRUM_CHAN_RIVET_PITCH} thru both legs + shell (Sheet 3)"),
+        ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"inner leg cut back {fmt_mm(LT_DRUM_CHAN_COPE)} each end; riveted @{LT_DRUM_CHAN_RIVET_PITCH} (Sheet 3)"),
+        ("Drum channel filler strip", f"{fmt_in(LT_DRUM_FILL_T)[:-2]} × {fmt_in(LT_DRUM_FILL_W)} Al flat bar", LT_DRUM_CHAN_N, f"{round(LT_DRUM_FILL_L)}", "in the channel slot, shell bore side (Sheet 3 DETAIL)"),
         ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 4, f"{round(LT_RIM_SEG_L)} arc", f"2 rings at R{fmt_num(LT_CAP_OD / 2)}, each cut in 2 at the stile (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))
@@ -2614,7 +2640,7 @@ def draw_sheet13():
             va="top", **FONT)
     cols = (0, 34, 58, 64, 74)
     heads = ("PART", "STOCK", "QTY", "CUT (mm)", "NOTE")
-    y, ROW_P = 92, 3.4
+    y, ROW_P = 92, 3.25
     for x, h in zip(cols, heads):
         ax.text(x, y, h, fontsize=7.2, fontweight="bold", color=C_OUT, va="center", **FONT)
     ax.plot([0, 100], [y - 2, y - 2], color=C_OUT, lw=0.8)

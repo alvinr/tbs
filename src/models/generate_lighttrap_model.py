@@ -40,7 +40,8 @@ import tbs_draw as draw                          # shared drawing/material primi
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, tray_gutter_floor_z, tray_rim_top_z
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_RIM_GAP_HALF_DEG, LT_RIM_SEG_DEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_D, LT_HBAR_WEB, LT_HBAR_FACE_R, LT_HBAR_CLIP_L, LT_PANEL_INSET, LT_TIE_LEG, LT_TIE_T, LT_TIE_X0, LT_TIE_X1, LT_TIE_YD1, LT_TIE_BOLT_X, LT_TIE_BOLT_YD, LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD, lt_tie_yd, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_COPE, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import LT_DRUM_CHAN_LAP, LT_DRUM_CHAN_R_OUT, LT_DRUM_CHAN_R_IN, LT_DRUM_FILL_T, LT_DRUM_FILL_W, LT_DRUM_FILL_L, LT_WIPER_END_DEG
+from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_RIM_GAP_HALF_DEG, LT_RIM_SEG_DEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_D, LT_HBAR_WEB, LT_HBAR_FACE_R, LT_HBAR_CLIP_L, LT_PANEL_INSET, LT_TIE_LEG, LT_TIE_T, LT_TIE_X0, LT_TIE_X1, LT_TIE_YD1, LT_TIE_BOLT_X, LT_TIE_BOLT_YD, LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD, lt_tie_yd, LT_DRUM_CHAN_T, LT_DRUM_CHAN_COPE, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -654,22 +655,25 @@ def drum_rotor(cx=0, cy=0):
             parts.append(draw.ruby_arc_wall("LT Rim-angle flat leg", cx, cy, DRUM_CAP_R, LT_RIM_LEG,
                                           LT_RIM_T, gap_center_deg=gc, gap_deg=360 - LT_RIM_SEG_DEG,
                                           color=C_ALUM, z0=leg_z))
-    # Drum OPENING-edge stiffeners — a riveted Al U-channel caps each of the 2 free HDPE
-    # jamb edges of the rotor's single 80° opening (rivet-only; mirrors the housing edge
-    # channels but on the 3.18mm shell). U cross-section wraps the wall; slot faces the material.
-    dRo, dRi = DRUM_OR, DRUM_OR - DRUM_T
-    dCT, dLG = LT_DRUM_CHAN_T, LT_DRUM_CHAN_LEG
+    # Drum OPENING-edge channels — a riveted Al U-channel finishes each of the 2 free HDPE jamb edges. The end brush
+    # holder's flange lies on the shell inside the slot, a filler strip between the shell bore and the inner leg.
+    dRi, dCT, lap = DRUM_OR - DRUM_T, LT_DRUM_CHAN_T, LT_DRUM_CHAN_LAP
+    Ro, Rn = LT_DRUM_CHAN_R_OUT, LT_DRUM_CHAN_R_IN
     for e, sgn in ((180 - od / 2, -1), (180 + od / 2, +1)):
         a = math.radians(e)
         cr, sr = math.cos(a), math.sin(a)
-        uv = [(dRi - dCT, -dCT), (dRo + dCT, -dCT), (dRo + dCT, dLG), (dRo, dLG),
-              (dRo, 0), (dRi, 0), (dRi, dLG), (dRi - dCT, dLG)]
-        pts = [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv]
+
+        def edge(uv):                                       # (radius, distance into the wall from the jamb) → plan
+            return [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv]
+        outer = [(Ro, -dCT), (Ro, lap), (Ro - dCT, lap), (Ro - dCT, 0)]
+        pts = edge([(Rn, -dCT)] + outer + [(Rn + dCT, 0), (Rn + dCT, lap), (Rn, lap)])
         cope = LT_DRUM_CHAN_COPE                            # both ends: inner leg + web sawn off flush with the shell bore
-        uv_end = [(dRi, -dCT), (dRo + dCT, -dCT), (dRo + dCT, dLG), (dRo, dLG), (dRo, 0), (dRi, 0)]
-        pts_end = [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv_end]
+        pts_end = edge([(dRi, -dCT)] + outer + [(dRi, 0)])
         for q, z0, h in ((pts_end, ZB, cope), (pts, ZB + cope, H - ZB - 2 * cope), (pts_end, H - cope, cope)):
             parts.append(draw.ruby_prism(f"LT Drum edge channel ({e:.0f}deg)", q, z0, h, color=C_ALUM))
+        parts.append(draw.ruby_prism(f"LT Drum channel filler strip ({e:.0f}deg)",
+                                     edge([(dRi - LT_DRUM_FILL_T, 0), (dRi, 0), (dRi, LT_DRUM_FILL_W), (dRi - LT_DRUM_FILL_T, LT_DRUM_FILL_W)]),
+                                     ZB + cope, LT_DRUM_FILL_L, color="#9AA0A8"))
     # Ø116 steel stub-shaft FLANGE on the TOP cap — TURNED INTEGRAL with the upper stub (one part, no weld),
     # bolted to the cap (6×M8 CSK), NESTED in the ring bore with a 5mm running gap to the bearing (2D Sheets 5/6).
     FT = LT_STUB_FLANGE_T
@@ -697,8 +701,8 @@ def drum_rotor(cx=0, cy=0):
     parts.append(drum_lock_plunger(cx, cy))
     # Running-gap light-seal WIPER — N vertical 74405T126 strip brushes, each in an 8813T426
     # center-channel holder: the flat flange bonds + rivets to the drum OD, the channel hangs below
-    # it and the bristles cross the gap to the fixed housing bore. Spaced 93° on the 280° wall
-    # (from the opening edge) so ≥1 always sits in each 100° housing arc at every rotation → the
+    # it and the bristles cross the gap to the fixed housing bore. The end pair's flanges tuck into the
+    # opening-edge channels; all are closer than the 100° housing arc, so ≥1 always sits in each → the
     # annular gap can never carry light (see 2D Sheets 4 & 7). The strips stop short of the
     # drum-end seal bands on the housing bore.
     brz = HOUSING_R - HOUSING_T                  # housing bore — bristle tips reach here
@@ -706,7 +710,7 @@ def drum_rotor(cx=0, cy=0):
     fl, ch, hb = LT_WIPER_HOLDER_FL / 2, LT_WIPER_HOLDER_CH / 2, LT_WIPER_BACKING / 2
     zb0, zb1 = ZB + LT_END_SEAL_W + 5, H - LT_END_SEAL_W - 5
     for k in range(LT_WIPER_N):
-        sa = math.radians(180 + od / 2 + k * LT_WIPER_SPACING)
+        sa = math.radians(180 + od / 2 + LT_WIPER_END_DEG + k * LT_WIPER_SPACING)
         cr, sr = math.cos(sa), math.sin(sa)
         huv = [(r0, -fl), (rw, -fl), (rw, -ch), (rh, -ch), (rh, ch), (rw, ch), (rw, fl), (r0, fl)]  # T holder
         hpts = [(cx + R * cr - S * sr, cy + R * sr + S * cr) for R, S in huv]

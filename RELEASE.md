@@ -84,6 +84,10 @@ bullets only under its own sub-heading, so merges don't collide here.
   corners miss the fan's frame. They now sit on the Orion OD172SAP's own Ø162 circle, in the 3D models, Ventilation
   Sheets 2 and 3 and the parts list. Sheet 2 gains a dimensioned face view of the fan adapter plate for drilling it. The 3D
   fan frame and plate have round bores.
+- **End brush holders fixed through the drum's edge channels.** The two holders at the drum opening shared their space with
+  the channels. Each now sits 16.5mm in from the edge with its flange inside the channel's slot, and one rivet row goes
+  through channel, flange, HDPE and a new 1/16in filler strip (+$16). The brushes are 91.7° apart, 85° across the opening.
+  The channel is drawn at its true size (Light-Trap Sheets 3, 4, 7 and 13, and the 3D). This was the last open solid clash.
 
 ### Research
 

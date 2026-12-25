@@ -5,12 +5,13 @@ tray, the tote frame and the totes around it."""
 import functools
 import math
 
-import ibc_def as I                                         # first: it installs the recorder the pipe builders below draw into
-import borrow
+import borrow                                               # first: it records what the pipe builders below draw
 import generate_corridor_water_panel as cp
 import generate_pinhole_water_panel as pw
+import ibc_def as I
 import spray_tray_def as TR
 import tbs_constants as t
+import tote_def as TD
 import walkway_def as D
 import walkway_notes as N
 from tbs_constants import C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, IBC_COL_X
@@ -53,7 +54,7 @@ def scene():
     Q, L = I.build(with_arms=False)
     J = [j for j in J if (set(j.through) | {j.into}) & {p.key for p in P}] + L
     ribbon = [p for p in plumbing() if p.key.startswith(tuple(r[3] for r in LANES)) or "Blue Supply Trunk" in p.key]
-    return P + Q + tray() + ribbon + borrow.parts(text(cp.ribbon_supports())), J, I.totes()
+    return P + Q + tray() + ribbon + borrow.parts(text(cp.ribbon_supports())), J, TD.totes()
 
 
 def base(n, subtitle, note):

@@ -5,8 +5,9 @@ brackets and screws come from waterpanel_def.py; pipes, valves, clips and switch
 corridor, the face the clips are screwed to, so on the near boards X runs right to left."""
 import functools
 
-import ibc_def as I                                         # first: it installs the recorder the pipe builders below draw into
+import borrow                                               # noqa: F401  first: it records what the pipe builders below draw
 import generate_corridor_water_panel as cp
+import ibc_def as I
 import kernel as K
 import sheet as S
 import tbs_constants as t

@@ -356,6 +356,7 @@ def build(center=True, corner=True):
 SWAP = {"paint": {"#C08040": "#B0B0B8"},     # orange tells the outside plates apart on the sheets; in 3D they are steel
         "old": r"Walkway (Near|Far|Left)|Right walkway grate|Cantilever (Near|Far) \d|Left (cantilever \d|floor-anchor sub-plate)|RWk (?!.*\(Type )|FP combined|Deck end seat",
         "anchor": ("Right walkway grate (cantilevered) near", "deck-right-near"),
+        "in": {"ibc-stack": {"anchor": ("RWk CJ backing plate Yd1046", "cj-back-n"), "keys": (r"rb-|rc-|arm-|cj-|w8-|es-\w+-right", "Beam lock screw, cleat")}},     # the right walkway's supports alone
         "skip_in": {"water": ("deck-far", "BR-rl-plate", "BR ", "Beam lock screw, corner")},     # the water model leaves these out to show its pipes
         "like": {"es-": "Deck end seat", "deck-near-lift": "Walkway Near (door-end", "deck-near": "Walkway Near (fixed)", "deck-far": "Walkway Far", "deck-left": "Walkway Left", "deck-right": "Right walkway grate",
                  "cn": "Cantilever Near", "cf": "Cantilever Far", "Bracket wall": "Cantilever ", "sub-left": "Left floor-anchor", "lc": "Left cantilever", "Foot bolt": "Left cantilever",

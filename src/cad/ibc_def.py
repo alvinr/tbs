@@ -9,16 +9,16 @@ Container coordinates: X along the container toward the sealed end, Yd from the 
 """
 import math
 
-import borrow                                               # first: it records what the model builders below draw
-import generate_corridor_water_panel as cp
+import part                                                 # noqa: F401  first: it finds the folders of the two below
 import ibc_frame_cutlist as cl
+import ibc_layout as A
 import kernel as K
 import tbs_constants as t
 from part import CATALOG, PLY, RHO, ST, Joint, Part, build as _drilled, tube     # noqa: F401  (the viewer reads RHO here)
 
 S, T = t.IBC_FRAME_RHS, t.IBC_FRAME_T
-FX, BX, YN, YF, TOP = cp.FRONT_X, cp.BACK_X, cp.YD_NEAR, cp.YD_FAR, cp.TOP_Z
-PT, FT, BASE = t.FLOOR_PLATE_T, t.IBC_FOOT_PLATE_T, cp.FRAME_BASE_Z
+FX, BX, YN, YF, TOP = A.FRONT_X, A.BACK_X, A.YD_NEAR, A.YD_FAR, A.TOP_Z
+PT, FT, BASE = t.FLOOR_PLATE_T, t.IBC_FOOT_PLATE_T, A.FRAME_BASE_Z
 UPS = {"nf": (FX, YN), "ff": (FX, YF - S), "nb": (BX, YN), "fb": (BX, YF - S)}   # lower corner of each upright
 BAR_X, BAR_D, BAR_H = t.IBC_FRONT_BAR_X, t.IBC_FRONT_BAR_D, t.IBC_FRONT_BAR_W
 LT, PK, HT = t.IBC_BC_CLEAT_T, t.IBC_BAR_PACKER_T, t.IBC_WH_HANGER_T
@@ -41,7 +41,7 @@ RP1_DOWN = 25                                              # RP1 hole, from the 
 WASHER, SPLIT, NUT = "91166A290", "91202A246", "90591A181"
 CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 CATALOG.setdefault("92485A705", dict(kind="flat", d=t.SP2_SCREW_D, L=t.SP2_SCREW_L, head_d=t.SP2_SCREW_HEAD_D, head_h=t.SP2_SCREW_HEAD_H, key=4))
-SP_X, SP_Z = next(b for b in next(q for q in cp.support_board_specs() if q["side"] == "near")["brackets"] if b[1] > 0)[::2]   # near front post: its lower side-board bracket
+SP_X, SP_Z = A.SB_X0, A.SB_NEAR_Z[0] + 35                   # near front post: its lower side-board bracket
 WELD, SKIN, STRAP, DARK = "#C04040", "#C9C9C9", "#D08A20", "#9098A0"
 
 
@@ -99,11 +99,11 @@ def frame(add):
         for k, x in (("f", FX), ("b", BX)):
             if (ring, k) == ("bot", "f"):                  # narrowed so that it runs between the front feet's bolts
                 w, h = t.IBC_FRONT_RAIL_W, t.IBC_FRONT_RAIL_H
-                add("rail-bot-y-f", "Front bottom rail", K.box(cp.FRONT_RAIL_CX - w / 2, cp.RAIL_YD_Y0, z, w, cp.RAIL_YD_L, h), "steel", "ibcf-front-rail", ST)
+                add("rail-bot-y-f", "Front bottom rail", K.box(A.FRONT_RAIL_CX - w / 2, A.RAIL_YD_Y0, z, w, A.RAIL_YD_L, h), "steel", "ibcf-front-rail", ST)
             else:
-                add(f"rail-{ring}-y-{k}", "Frame rail (Yd)", tube(x, cp.RAIL_YD_Y0, z, cp.RAIL_YD_L, S, S, T, "y"), "steel", "ibcf-rhs", ST)
+                add(f"rail-{ring}-y-{k}", "Frame rail (Yd)", tube(x, A.RAIL_YD_Y0, z, A.RAIL_YD_L, S, S, T, "y"), "steel", "ibcf-rhs", ST)
         for k, y in (("n", YN), ("f", YF - S)):
-            add(f"rail-{ring}-x-{k}", "Frame rail (X)", tube(cp.RAIL_X_X0, y, z, cp.RAIL_X_L, S, S, T, "x"), "steel", "ibcf-rhs", ST)
+            add(f"rail-{ring}-x-{k}", "Frame rail (X)", tube(A.RAIL_X_X0, y, z, A.RAIL_X_L, S, S, T, "x"), "steel", "ibcf-rhs", ST)
     add("sub", "Floor-anchor sub-plate", K.box(SUB_X0, YN, 0, SUB_X1 - SUB_X0, YF - YN, PT), "steel", "ibcf-floor-plate", ST)
     for k, (cx, y0, _) in FEET.items():
         add(f"foot-{k}", "Foot plate", K.box(cx - t.IBC_FOOT_PLATE / 2, y0, PT, t.IBC_FOOT_PLATE, t.IBC_FOOT_PLATE_D, FT), "steel", "ibcf-feet", "#BCBCC4")
@@ -111,10 +111,10 @@ def frame(add):
 
 def brackets(add):
     """Rear-panel brackets: one length of angle each, a leg on the back upright and the upstand behind the panel."""
-    L, a, h, x = t.STEEL_ANGLE_LEG, t.STEEL_ANGLE_T, cl.REAR_BRK_H, BX + cp.EQT
-    for side, py, s, zs in (("n", YN + S, 1, cp.SHIRT_CLEAT_Z), ("f", YF - S, -1, cp.SHIRT_CLEAT_Z_FAR)):
+    L, a, h, x = t.STEEL_ANGLE_LEG, t.STEEL_ANGLE_T, cl.REAR_BRK_H, BX + A.EQT
+    for side, py, s, zs in (("n", YN + S, 1, A.SHIRT_CLEAT_Z), ("f", YF - S, -1, A.SHIRT_CLEAT_Z_FAR)):
         for i, z in enumerate(zs, 1):
-            z0 = z + cp.SHIRT_CLEAT_H / 2 - h / 2
+            z0 = z + A.SHIRT_CLEAT_H / 2 - h / 2
             pts = [(x, py), (x + L, py), (x + L, py + s * a), (x + a, py + s * a), (x + a, py + s * L), (x, py + s * L)]
             add(f"rpb-{side}-{i}", "Rear-panel bracket", K.prism(pts, z0, h), "steel", "corridor-panel-brackets", ST)
             q = W["W7"]
@@ -230,7 +230,7 @@ def welds(add):
         for k, x in (("f", FX), ("b", BX)):
             narrow = (ring, k) == ("bot", "f")
             w, h = (t.IBC_FRONT_RAIL_W, t.IBC_FRONT_RAIL_H) if narrow else (S, S)
-            x0 = cp.FRONT_RAIL_CX - w / 2 if narrow else x
+            x0 = A.FRONT_RAIL_CX - w / 2 if narrow else x
             for e, y, s in (("n", YN + S, 1), ("f", YF - S, -1)):
                 add(f"{'w9' if narrow else 'w1'}-{ring}-y-{k}{e}", f"Weld {'W9' if narrow else 'W1'}", end_weld(1, y, s, (x0, x0 + w, z, z + h), (x, x + S, BASE, TOP), W["W9"] if narrow else q),
                     "steel", "", WELD, make="weld")
@@ -276,11 +276,11 @@ def walls(add):
 def boards(add):
     """The corridor plywood where it meets the frame, for the bracket details: the pump shirt, spacer block and rear panel at the
     near side's lowest bracket, and the near side board at its lower front bracket."""
-    y, e, z = YN + S, cp.EQT, cp.SHIRT_CLEAT_Z[0]
-    zm = z + cp.SHIRT_CLEAT_H / 2
-    add("ply-shirt", "Pump-mount ply shirt", K.box(cp.SHIRT_X, y, zm - 90, e, 75, 180), "plywood", "", PLY, make="context")
-    for k in range(cp.SHIRT_CLEAT_PLIES):
-        add(f"ply-block-{k + 1}", "Spacer block ply", K.box(cp.SHIRT_X + e + k * e, y, z, e, cp.SHIRT_CLEAT_W, cp.SHIRT_CLEAT_H), "plywood", "", "#E2C79A", make="context")
+    y, e, z = YN + S, A.EQT, A.SHIRT_CLEAT_Z[0]
+    zm = z + A.SHIRT_CLEAT_H / 2
+    add("ply-shirt", "Pump-mount ply shirt", K.box(A.SHIRT_X, y, zm - 90, e, 75, 180), "plywood", "", PLY, make="context")
+    for k in range(A.SHIRT_CLEAT_PLIES):
+        add(f"ply-block-{k + 1}", "Spacer block ply", K.box(A.SHIRT_X + e + k * e, y, z, e, A.SHIRT_CLEAT_W, A.SHIRT_CLEAT_H), "plywood", "", "#E2C79A", make="context")
     c = t.W7_PLY_CHAMFER
     add("ply-rear", "Rear panel", K.prism([(BX, y), (BX + e - c, y), (BX + e, y + c), (BX + e, y + 75), (BX, y + 75)], zm - 90, 180), "plywood", "", PLY, make="context")
     L, a, h, y0 = t.SIDE_ANGLE_LEG, t.STEEL_ANGLE_T, cl.SIDE_BRK_H, YN - t.STEEL_ANGLE_T
@@ -292,17 +292,17 @@ def boards(add):
 
 
 def board_joints():
-    y, zm, e, a, L = YN + S + cp.SHIRT_SCREW_YD, cp.SHIRT_CLEAT_Z[0] + cp.SHIRT_CLEAT_H / 2, cp.EQT, t.STEEL_ANGLE_T, t.SIDE_ANGLE_LEG
-    J = [Joint("RP3 screw", "90031A201", "wood-screw-8x1-25", (x, y, zm + s * cp.SHIRT_SCREW_DZ), (d, 0, 0), [key], e) for s in (-1, 1) for x, d, key in ((cp.SHIRT_X, 1, "ply-shirt"), (BX + e, -1, "ply-rear"))]
+    y, zm, e, a, L = YN + S + A.SHIRT_SCREW_YD, A.SHIRT_CLEAT_Z[0] + A.SHIRT_CLEAT_H / 2, A.EQT, t.STEEL_ANGLE_T, t.SIDE_ANGLE_LEG
+    J = [Joint("RP3 screw", "90031A201", "wood-screw-8x1-25", (x, y, zm + s * A.SHIRT_SCREW_DZ), (d, 0, 0), [key], e) for s in (-1, 1) for x, d, key in ((A.SHIRT_X, 1, "ply-shirt"), (BX + e, -1, "ply-rear"))]
     J.append(Joint("SP1 screw", "92125A240", "fp-clevis-screw", (SP_X + t.SP1_HOLE_IN, YN - a, SP_Z), (0, 1, 0), ["sp-angle", "sp-board"], a + e, hole=6.6))
     return J + [Joint("SP2 screw", "92485A705", "bracket-tek-screws", (SP_X + a, YN - a + (a + L) / 2, SP_Z + s * cl.SIDE_BRK_H / 4), (-1, 0, 0), ["sp-angle"], a, "up-nf", hole=t.SP2_CLEAR_D, wall=T) for s in (-1, 1)]
 
 
 def joints():
     J = []
-    for side, y, s, zs in (("n", YN + S, 1, cp.SHIRT_CLEAT_Z), ("f", YF - S, -1, cp.SHIRT_CLEAT_Z_FAR)):
+    for side, y, s, zs in (("n", YN + S, 1, A.SHIRT_CLEAT_Z), ("f", YF - S, -1, A.SHIRT_CLEAT_Z_FAR)):
         for i, z in enumerate(zs, 1):
-            J.append(Joint(f"RP1 screw {side}-{i}", "90190A313", "pclip-screws", (BX + cp.EQT + t.STEEL_ANGLE_T, y + s * t.STEEL_ANGLE_LEG / 2, z + (cp.SHIRT_CLEAT_H + cl.REAR_BRK_H) / 2 - RP1_DOWN), (-1, 0, 0), [f"rpb-{side}-{i}"], t.STEEL_ANGLE_T, hole=t.SMS14_CLR_D))
+            J.append(Joint(f"RP1 screw {side}-{i}", "90190A313", "pclip-screws", (BX + A.EQT + t.STEEL_ANGLE_T, y + s * t.STEEL_ANGLE_LEG / 2, z + (A.SHIRT_CLEAT_H + cl.REAR_BRK_H) / 2 - RP1_DOWN), (-1, 0, 0), [f"rpb-{side}-{i}"], t.STEEL_ANGLE_T, hole=t.SMS14_CLR_D))
     for k, (cx, _, by) in FEET.items():
         for s in (-1, 1):
             J.append(Joint(f"Foot bolt {k}", "91280A716", "ibcf-foot-bolt", (cx + s * t.IBC_FOOT_BOLT_PCD / 2, by, BASE), (0, 0, -1), [f"foot-{k}"], FT, "sub", hole=HOLE, under=(SPLIT,), wall=PT))
@@ -350,12 +350,6 @@ def build(pulled=True, with_arms=True, with_boards=False):
     if with_boards:
         boards(add)
     return _drilled(P, joints() + (arm_joints() if with_arms else []) + (board_joints() if with_boards else []))
-
-
-def totes():
-    """The four totes with their pallets, cages and friction mats, as the 3D model draws them. Keys start with the tote's name."""
-    import generate_ibc_model as m
-    return borrow.parts(m.ibc_stack())
 
 
 # The parts of today's 3D models this definition replaces. The walkway arms stay with the walkway's parts: they carry its tags.

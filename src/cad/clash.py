@@ -30,6 +30,11 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Weld WW7$", r"^Floor-leg post", "goes through the tube's wall where the post is flush with the foot"),
     (r"^Weld WW10$", r"^Inner long beam", "the bead on its own miter"),
     (r"^BV-\d+ .*lever swing", r"^BV-", "the lever turns on its own valve"),
+    (r"^Weld W1$", r"^Weld W1$", "the beads of two rails meet on one post; each is drawn full length"),
+    (r"^Weld W2$", r"^Weld W9$", "the beads meet in the corner; each is drawn full length"),
+    (r"^(End-wall D-ring|Lash ring) 3028T31$", r"^(End-wall D-ring|Lash ring) clip 3028T31$|^Ratchet strap", "the ring in its own clip, the strap through its ring"),
+    (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking", "drawing only: the flat webbing's corner; taut, the strap runs clear (check_interference.py)"),
+    (r"^IBC-\d dip tube", r"^IBC .* (bottle|top cap)", "the dip tube goes down through its cap"),
 ]
 WAITING = [                                                   # (part, part, decision)
     (r"^CJ rear backing plate", r"pallet deck$", "decision 76"),
@@ -39,6 +44,8 @@ WAITING = [                                                   # (part, part, dec
     (r"^Weld WW8$", r"^End beam", "decision 85"),
     (r"^Weld WW10$", r"^Deck end seat", "decision 85"),
     (r"^End beam, near", r"^Wall cleat plate", "decision 85"),
+    (r"^Weld W1$", r"^Rear panel", "decision 85"),
+    (r"^IBC Blue #\d cage", r"^ISO 1161 corner casting", "decision 86"),
 ]
 S = []
 

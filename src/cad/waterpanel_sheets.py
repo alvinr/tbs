@@ -3,9 +3,10 @@
 """waterpanel_sheets.py — the plumbing panels' four sheets, from waterpanel_def.py and the 3D model's own pumps, valves and pipes."""
 import functools
 
-import ibc_def as I                                         # first: it installs the recorder the builders below draw into
+import borrow                                               # noqa: F401  first: it records what the builders below draw
 import generate_corridor_water_panel as cp
 import generate_pinhole_water_panel as pw
+import ibc_def as I
 import kernel as K
 import sheet as S
 import tbs_constants as t

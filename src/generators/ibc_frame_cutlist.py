@@ -17,7 +17,6 @@ Run:
 
 Lengths are the fabrication CUT sizes (member-to-member butt lengths); add saw kerf per shop practice.
 """
-import inspect
 import math
 import os
 import re
@@ -26,8 +25,7 @@ from collections import Counter, namedtuple
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 sys.path.insert(0, os.path.dirname(__file__))
-import generate_corridor_water_panel as cp   # noqa: E402  (frame geometry: FRONT_X/BACK_X/YD_*/TOP_Z/FRAME_BASE_Z/RIBBON_SUP_YD)
-import generate_sketchup_model as ov          # noqa: E402  (IBC_FOOT_*/IBC_FRONT_*/FLOOR_PLATE_T/RWK_X_*/C_WID)
+import ibc_layout as A                         # noqa: E402  (where the frame's members stand)
 import tbs_constants as k                      # noqa: E402
 try:
     from tbs_drawing import fmt_num, fmt_dia, fmt_in, fmt_shape, fmt_tube    # noqa: E402
@@ -54,7 +52,7 @@ WH_BOLT_ABOVE = 58       # upper WH bolt above the bar top
 WH_EDGE = 18             # WH hole centre from each plate end
 CLEAT_T = k.IBC_BC_CLEAT_T          # bar-end L-cleat plate thickness (5/16in)
 CLEAT_LEN_C = k.IBC_BC_CLEAT_LEN    # corridor-end (BC-C) L-cleat length along the bar
-CLEAT_FP_LEN_C = CLEAT_LEN_C + ov.IBC_FRAME_RHS   # its front plate: the L length + the upright's front face (W3 laps there)
+CLEAT_FP_LEN_C = CLEAT_LEN_C + k.IBC_FRAME_RHS   # its front plate: the L length + the upright's front face (W3 laps there)
 WH_SEAT_END = HANGER_T + k.IBC_WH_CLEAT_LEN   # wall-end L-cleat's corridor end, from the wall face
 CLEAT_LEN_W = k.IBC_WH_CLEAT_LEN   # wall-end (BC-W) L-cleat length: from the inside plate's face (welded W5)
 # BC self-drillers: IBC_BC_SCREW_N side by side, IBC_BC_SCREW_PITCH apart, centered on each L's length along the bar
@@ -64,47 +62,47 @@ SCREW_CLR = 5.95         # #12 free-fit clearance drill (15/64in) in the front p
 SUBPLATE_TAIL = 30       # sub-plate run past the back feet' +X edge
 REAR_BRK_H = 60          # rear-panel bracket height (angle length)
 SIDE_BRK_H = 50          # side-panel L-bracket height (angle length)
-RIBBON_BAR = cp.RIBBON_SUP_BAR   # ribbon cross-beam flat bar width × thickness
+RIBBON_BAR = A.RIBBON_SUP_BAR   # ribbon cross-beam flat bar width × thickness
 N_LASH_RINGS = len(k.IBC_LASH_RING_YDS)   # weld-on lashing rings — the strap front ends, top tier only
 RHO_STEEL = 7850         # kg/m³
 
 
 def geometry():
     """Every member dimension, from the 3D builders' constants/expressions."""
-    S, ft, fp, fd = ov.IBC_FRAME_RHS, ov.IBC_FOOT_PLATE_T, ov.IBC_FOOT_PLATE, ov.IBC_FOOT_PLATE_D
-    bar_d = ov.IBC_FRONT_BAR_D
-    feet_x0 = [ux + S / 2 + (ov.IBC_FRONT_FOOT_DX if ux == cp.FRONT_X else 0.0) - fp / 2 for ux in (cp.FRONT_X, cp.BACK_X)]
+    S, ft, fp, fd = k.IBC_FRAME_RHS, k.IBC_FOOT_PLATE_T, k.IBC_FOOT_PLATE, k.IBC_FOOT_PLATE_D
+    bar_d = k.IBC_FRONT_BAR_D
+    feet_x0 = [ux + S / 2 + (k.IBC_FRONT_FOOT_DX if ux == A.FRONT_X else 0.0) - fp / 2 for ux in (A.FRONT_X, A.BACK_X)]
     sub_x0, sub_x1 = min(feet_x0), max(feet_x0) + fp + SUBPLATE_TAIL
-    boards = inspect.signature(cp.support_boards).parameters["sides"].default
+    boards = A.SB_SIDES
     g = {
         "S": S, "bar_d": bar_d,
-        "upright_L": cp.TOP_Z - cp.FRAME_BASE_Z,                   # uprights stand on the foot plate, which sits on the sub-plate
-        "rail_yd_L": cp.RAIL_YD_L,                                # Yd ring rail (butts between uprights; whole-mm cut)
-        "rail_x_L": cp.RAIL_X_L,                                  # X ring rail
-        "front_rail": (ov.IBC_FRONT_RAIL_W, ov.IBC_FRONT_RAIL_H),  # narrowed FRONT bottom Yd rail (X × Z)
-        "near_bar_L": cp.YD_NEAR - HANGER_T,                      # near-column bar: inside plate → upright
-        "far_bar_L": (ov.C_WID - HANGER_T) - cp.YD_FAR,            # far-column bar
+        "upright_L": A.TOP_Z - A.FRAME_BASE_Z,                   # uprights stand on the foot plate, which sits on the sub-plate
+        "rail_yd_L": A.RAIL_YD_L,                                # Yd ring rail (butts between uprights; whole-mm cut)
+        "rail_x_L": A.RAIL_X_L,                                  # X ring rail
+        "front_rail": (k.IBC_FRONT_RAIL_W, k.IBC_FRONT_RAIL_H),  # narrowed FRONT bottom Yd rail (X × Z)
+        "near_bar_L": A.YD_NEAR - HANGER_T,                      # near-column bar: inside plate → upright
+        "far_bar_L": (k.C_WID - HANGER_T) - A.YD_FAR,            # far-column bar
         "n_bars": 2 * 2 * k.IBC_FRONT_BAR_N_PER_TIER,             # 2 columns × 2 tiers × bars per tier
         "foot": (fp, fd, ft),
-        "sub_plate": (sub_x1 - sub_x0, cp.YD_FAR - cp.YD_NEAR, ov.FLOOR_PLATE_T),
+        "sub_plate": (sub_x1 - sub_x0, A.YD_FAR - A.YD_NEAR, k.FLOOR_PLATE_T),
         "sub_x0": sub_x0,
         "feet_x0": feet_x0,
         "wh_plate_h": k.IBC_FRONT_BAR_W + WH_BOLT_BELOW + WH_BOLT_ABOVE + 2 * WH_EDGE,   # bolts straddle the 50mm bar
         "cleat_legs": (bar_d + CLEAT_T, k.IBC_FRONT_BAR_W + CLEAT_T),   # horizontal leg (incl. front plate) × front-plate height (covers the bar front)
         "foot_bolts": [(round(x0 + fp / 2 + sx * k.IBC_FOOT_BOLT_PCD / 2 - sub_x0, 1), round(yb, 1))
                        for x0 in feet_x0 for sx in (-1, 1)
-                       for yb in (fd - k.IBC_FOOT_BOLT_EDGE, (cp.YD_FAR - cp.YD_NEAR) - fd + k.IBC_FOOT_BOLT_EDGE)],   # sub-plate-local FA2 holes
-        "n_rear_brk": len(cp.SHIRT_CLEAT_Z) + len(cp.SHIRT_CLEAT_Z_FAR),
+                       for yb in (fd - k.IBC_FOOT_BOLT_EDGE, (A.YD_FAR - A.YD_NEAR) - fd + k.IBC_FOOT_BOLT_EDGE)],   # sub-plate-local FA2 holes
+        "n_rear_brk": len(A.SHIRT_CLEAT_Z) + len(A.SHIRT_CLEAT_Z_FAR),
         "n_side_brk": len(boards) * 2 * 2,                         # boards × 2 posts × 2 heights
-        "ribbon_L": round(cp.RIBBON_SUP_X[1] - cp.RIBBON_SUP_X[0], 1),   # butts between the long beams' inner faces
-        "n_ribbon": len(cp.RIBBON_SUP_YD),
+        "ribbon_L": float(A.RIBBON_SUP_L),   # butts between the long beams' inner faces
+        "n_ribbon": len(A.RIBBON_SUP_YD),
         "angle": (k.STEEL_ANGLE_LEG, k.STEEL_ANGLE_T),
         "side_angle": (k.SIDE_ANGLE_LEG, k.STEEL_ANGLE_T),
         "arm_L": (k.RWK_X_UP - k.IBC_CJ_PLATE_T) - k.RWK_X_L,       # solid arm: tip (inner long beam) → end-plate
         "n_arms": len(k.RWK_UP_YDS),
         "cj_ep": (k.IBC_CJ_PLATE_W, k.RWK_J6_EP_H, k.IBC_CJ_PLATE_T),
         "cj_bp": (k.IBC_CJ_PLATE_W,                                  # rear backing plate: bottom-ring X-rail top → end-plate top
-                  round(k.RWK_ARM_TOP - k.IBC_CJ_PLATE_DROP + k.RWK_J6_EP_H - cp.FRAME_BASE_Z - S, 1), k.IBC_CJ_PLATE_T),
+                  round(k.RWK_ARM_TOP - k.IBC_CJ_PLATE_DROP + k.RWK_J6_EP_H - A.FRAME_BASE_Z - S, 1), k.IBC_CJ_PLATE_T),
         "cj_sleeve_L": k.IBC_CJ_SLEEVE_L,                           # CJ crush sleeve: the upright's inside bore
         "n_cj_bolts": len(k.RWK_UP_YDS) * len(k.RWK_J6_BOLT_ZS),
     }
@@ -343,6 +341,7 @@ ARM_PART = "RWk center cantilever Yd"    # ibc_cantilever_arms() segment names: 
 def _model_inventory():
     """Build the 3D frame + corridor metal in-process and count every drawn part as
     (name, sorted bbox dims rounded to 0.1 mm, is_steel)."""
+    import generate_corridor_water_panel as cp
     import tbs_draw as draw
     import generate_walkway_model as wm
     inv = Counter()
@@ -394,7 +393,9 @@ def check_against_model():
     """Compare every cut-list member's size + quantity with the 3D builders (built in-process).
     Returns a list of problem strings — empty when the cut list matches the model."""
     inv = _model_inventory()
+    import generate_corridor_water_panel as cp
     problems, claimed = [], Counter()
+    problems += [f"ibc_layout.{n} {v} ≠ the 3D builder's {getattr(cp, n)}" for n, v in vars(A).items() if n.isupper() and getattr(cp, n, v) != v]
     g = geometry()
     if abs(g["near_bar_L"] - g["far_bar_L"]) > 0.05:
         problems.append(f"front bars: near {g['near_bar_L']:g} ≠ far {g['far_bar_L']:g} — the cut list carries one length")

@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """ibc_notes.py — the notes on the tote frame's sheets, every number read from the constants, the cut list or the load check."""
-import generate_corridor_water_panel as cp
+import borrow                                               # noqa: F401  first: the load check weighs the pump panel from its 3D script
 import ibc_frame_cutlist as cl
 import ibc_frame_load as fl
+import ibc_layout as A
 import tbs_constants as t
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_shape, fmt_stock, fmt_tube
 
 G = cl.geometry()
-N_BAR, CORRIDOR_W, PLY_T = G["n_bars"], cp.YD_FAR - cp.YD_NEAR, cp.EQT
+N_BAR, CORRIDOR_W, PLY_T = G["n_bars"], A.YD_FAR - A.YD_NEAR, A.EQT
 N_W9 = 2                                                  # the narrow front bottom rail's ends
 N_W1 = 2 * 2 * 4 - N_W9                                   # the other seven ring rails, two ends each
 RHS_IN = fmt_tube(t.IBC_FRAME_RHS, t.IBC_FRAME_RHS, t.IBC_FRAME_T, mm=False)
@@ -32,7 +33,7 @@ sf_post = fl._z_solid(t.RWK_ARM_W, ARM_KEEP["outer"]) * fl.FY_A36 / 1e3 / m_post
 
 FRONT = [
     "FRONT ELEVATION NOTES:",
-    f"1. RESTRAINT, not load-bearing: the totes DIRECT-STACK cage-on-cage on {fmt_in(t.IBC_MAT_T)} rubber friction mats (one under each tote, floor + between tiers; {fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} ceiling headroom, no deck between tiers). A DEEP 4-LEG BOX (front + back upright pairs, {cp.DEPTH}mm apart, tied by top + bottom rings) at the IBC front restrains them.",
+    f"1. RESTRAINT, not load-bearing: the totes DIRECT-STACK cage-on-cage on {fmt_in(t.IBC_MAT_T)} rubber friction mats (one under each tote, floor + between tiers; {fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} ceiling headroom, no deck between tiers). A DEEP 4-LEG BOX (front + back upright pairs, {A.DEPTH}mm apart, tied by top + bottom rings) at the IBC front restrains them.",
     f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into a {fmt_in(t.IBC_BC_CLEAT_T)} plate L-cleat and is held by {t.IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall: the corridor end on the upright (BC-C, front plate welded to the upright face, W3), the wall end on the wall hanger (BC-W).",
     f"3. IBC anatomy: Basco 275-gal caged tote, {t.IBC_W}×{t.IBC_D}×{t.IBC_H_1000}mm — {t.IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage. Brown/Waste bottom, Blue on top.",
     f"4. Cage top rail ({t.IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; the lashing straps bear on it.",
@@ -42,7 +43,7 @@ FRONT = [
 
 SIDE = [
     "SIDE ELEVATION NOTES (RESTRAINT-ONLY FRAME):",
-    f"1. DEEP 4-LEG BOX at the IBC front: a FRONT upright pair at the corridor mouth + a BACK pair {cp.DEPTH}mm behind, tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the direct-stacked totes need only restraint.",
+    f"1. DEEP 4-LEG BOX at the IBC front: a FRONT upright pair at the corridor mouth + a BACK pair {A.DEPTH}mm behind, tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the direct-stacked totes need only restraint.",
     f"2. Totes DIRECT-STACK cage-on-cage, each on a {fmt_in(t.IBC_MAT_T)} rubber friction mat (bottom tier on its floor mat, top tier at Z{fmt_num(t.IBC_Z0_TOP)}; no deck, {fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} ceiling headroom). Restraint = box + front retaining bars + lashing.",
     f"3. Each upright base (×4): {fmt_in(t.IBC_FOOT_PLATE)} × {fmt_in(t.IBC_FOOT_PLATE_D)} × {fmt_in(t.IBC_FOOT_PLATE_T)} foot plate, {t.IBC_FOOT_BOLT_N}× M12 (corridor-side tab) to the ONE corridor-only floor-anchor sub-plate (self-taps to the cross-members, §3.6); front feet clear the tray.",
     f"4. Front retaining bars (Z{t.IBC_BAR_ZS[0]}/{t.IBC_BAR_ZS[1]} + Z{t.IBC_BAR_ZS[2]}/{t.IBC_BAR_ZS[3]}) stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
@@ -51,9 +52,9 @@ SIDE = [
 
 PLAN = [
     "PLAN VIEW NOTES (RESTRAINT-ONLY FRAME):",
-    f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {cp.DEPTH}mm apart) between Yd {cp.YD_NEAR}/{cp.YD_FAR} (outer faces) on {fmt_in(t.IBC_FOOT_PLATE)} × {fmt_in(t.IBC_FOOT_PLATE_D)} × {fmt_in(t.IBC_FOOT_PLATE_T)} floor feet ({t.IBC_FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
+    f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {A.DEPTH}mm apart) between Yd {A.YD_NEAR}/{A.YD_FAR} (outer faces) on {fmt_in(t.IBC_FOOT_PLATE)} × {fmt_in(t.IBC_FOOT_PLATE_D)} × {fmt_in(t.IBC_FOOT_PLATE_T)} floor feet ({t.IBC_FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
     f"2. Front retaining bars ({BAR_STOCK} RHS) run in Yd at the IBC front (wall → upright per column), front face flush with the uprights' front face, and stop the totes sliding out the front; each end drops into an L-cleat whose front plate (dark, on the −X face) is screwed to the bar — the corridor end's plate laps the upright and is welded to it (BC-C, W3), the wall end's is on the wall hanger (BC-W).",
-    f"3. {t.CORRIDOR_W}mm plumbing corridor (Yd {cp.YD_NEAR}-{cp.YD_FAR}) stays clear between the IBC columns.",
+    f"3. {t.CORRIDOR_W}mm plumbing corridor (Yd {A.YD_NEAR}-{A.YD_FAR}) stays clear between the IBC columns.",
     f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({t.IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
     f"5. RIGHT-WALKWAY CANTILEVER ARMS: 2× {fmt_shape(t.RWK_ARM_W, t.RWK_AH)} SOLID steel bar project off the front (−X) to carry the right walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
     f"6. Cut list: Sheet 7 · lashing-ring details: Sheet 8 · corner-joint weld + tolerances: Sheet {9}.",
@@ -94,8 +95,8 @@ WELDS = [
 DATUMS = [
     "DATUMS + TOLERANCES (§3.7):",
     " A = 4-foot underside plane (primary)",
-    f" B = front-upright front faces, X{fmt_num(cp.FRONT_X)}",
-    f" C = corridor CL, Yd{fmt_num((cp.YD_NEAR + cp.YD_FAR) / 2)}",
+    f" B = front-upright front faces, X{fmt_num(A.FRONT_X)}",
+    f" C = corridor CL, Yd{fmt_num((A.YD_NEAR + A.YD_FAR) / 2)}",
     " foot coplanarity ⟂A ............. ±1.5mm",
     " upright plumb ⟂A ................ ±2mm over full height",
     " frame diagonal square ........... ±3mm",
@@ -152,7 +153,7 @@ STACK_SECTION = [
     "CROSS-SECTION NOTES:",
     "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
     f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {t.IBC_W}x{t.IBC_D}x{t.IBC_H_1000}mm, on {t.IBC_MAT_N_STRIPS // 4} rubber friction pads ({fmt_in(t.IBC_MAT_T)} SBR, {fmt_in(t.IBC_MAT_STRIP_W)} × {fmt_in(t.IBC_MAT_STRIP_L)}, 3 per pallet runner). Brown/Waste bottom, Blue on top (clean supply, {t.BLUE_SUPPLY_L} L total).",
-    f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {fmt_in(t.IBC_FOOT_PLATE)} x {fmt_in(t.IBC_FOOT_PLATE_D)} x {fmt_in(t.IBC_FOOT_PLATE_T)} floor feet "
+    f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(A.DEPTH)} apart, tied by top + bottom rings) on {fmt_in(t.IBC_FOOT_PLATE)} x {fmt_in(t.IBC_FOOT_PLATE_D)} x {fmt_in(t.IBC_FOOT_PLATE_T)} floor feet "
     f"({t.IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
     f"4. {CORRIDOR_W}mm plumbing corridor between columns for internal pipe routing.",
     f"5. Front retaining bars (8x, 2/tote face, Z{t.IBC_BAR_ZS[0]}/{t.IBC_BAR_ZS[1]} + Z{t.IBC_BAR_ZS[2]}/{t.IBC_BAR_ZS[3]}) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
@@ -171,7 +172,7 @@ STRAPS = [
 
 PORTS = [
     "EXTERNAL BULKHEAD PORT NOTES:",
-    f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{fmt_mm(round(t.C_LEN - cp.XPORT_BACK_X + t.XPORT_BOX_T))} inside the wall's interior face.",
+    f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{fmt_mm(round(t.C_LEN - A.XPORT_BACK_X + t.XPORT_BOX_T))} inside the wall's interior face.",
     f"2. Recess box: 11 ga ({t.XPORT_BOX_T / 25.4:.4f}in) mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
     "3. 2\" PP camlock male adapters + tethered dust caps sit INSIDE the box — nothing projects past the wall skin (ISO envelope).",
     f"4. Ports on the X-port lane at a {t.XPORT_PITCH}mm pitch: set each cap's cam levers VERTICAL so they open clear of the next cap.",
@@ -200,7 +201,7 @@ PIPES_PLAN = [
     "the bottom tier's runs are fitted before its Blue tote stacks on.",
     f"7. Corridor plumbing panel: {PLY_T}mm exterior-ply rear panel at X={fmt_num(t.CPANEL_X)} + pump shirt at X={fmt_num(t.CPANEL_SHIRT_X)}: pumps "
     "P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
-    f"8. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)}) "
+    f"8. Deep 4-leg box frame: 4 uprights (front X{int(A.FRONT_X)} + back X{int(A.BACK_X)}) "
     f"+ top/bottom rings + 4 flange feet. ~{FRAME_WEIGHT}kg.",
 ]
 

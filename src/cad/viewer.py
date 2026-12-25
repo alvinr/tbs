@@ -27,6 +27,7 @@ import numpy as np
 import assembly as A
 import kernel as K
 import models as M
+from webmodel import pick
 
 TOL, ANG = 0.4, 0.35
 IDENT = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
@@ -188,7 +189,7 @@ def swapped(name, got):
             if came:
                 info = info | {"swapped": info.get("swapped", []) + [f"{module}: {gone if isinstance(gone, int) else len(gone)} parts → {came if isinstance(came, int) else len(came)}"]}
             continue
-        rule = D.SWAP
+        rule = D.SWAP | D.SWAP.get("in", {}).get(name, {})
         if rule.get("only", name) != name:
             continue
         old = re.compile(rule["old"])
@@ -197,6 +198,8 @@ def swapped(name, got):
         if not found:
             continue
         made, js = D.build(**rule.get("build", {}))
+        if "keys" in rule:                                       # a model that shows only some of the system's assemblies
+            made, js = pick(made, js, *rule["keys"])
         home = K.bounds(next(p.solid for p in made if p.key == rule["anchor"][1]))[0]
         gone = [p for p in parts if old.match(p["name"])]
         if not gone:
@@ -258,7 +261,7 @@ def stamps(modules):
 
 
 SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else [
-    "disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def", "panel_def", "film_motion", "walkway_def", "walkway_types_def", "walkway_left_def",
+    "disc_def", "spray_def", "spray_tray_def", "ibc_def", "tote_def", "drum_def", "panel_def", "film_motion", "walkway_def", "walkway_types_def", "walkway_left_def",
     "container_def", "mini_def", "shelf_def", "vent_def", "vent_fan_a_def", "vent_fan_b_def", "waterpanel_def", "waterpanel_skid_def", "electrical_def", "electrical_pan_def"]
 
 

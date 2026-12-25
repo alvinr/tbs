@@ -5,6 +5,7 @@ import functools
 
 import ibc_def as D
 import ibc_frame_cutlist as cl
+import ibc_layout as A
 import ibc_notes as N
 import kernel as K
 import sheet as S
@@ -155,10 +156,10 @@ def sheet2():
     q.text(FX + 14, YN + 26, "upright", fs=6.4, rotation=90)
     s.text(116, 226, "PLAN (top-down), NEAR column (far column = mirror) —\nthe front plate laps the upright face over the ¼in packer (W3);\n"
            "2 self-drillers into the bar's front wall, none through it", fs=6.4, color=C_DIM)
-    zc = D.cp.SHIRT_CLEAT_Z[1] + D.cp.SHIRT_CLEAT_H / 2
+    zc = A.SHIRT_CLEAT_Z[1] + A.SHIRT_CLEAT_H / 2
     plate(s, 340, top, 5, "REAR-PANEL TAB", f"{ANGLE} · {fmt_mm(cl.REAR_BRK_H)} long · ×{count('rpb')}")
     s.text(340, 378, f"1× {fmt_dia(t.SMS14_CLR_D)} (#14) — RP1 screw into the rear panel; {fmt_mm(D.RP1_DOWN)} from the\ntab top, centered on the leg; {ANGLE} stock", fs=6.8)
-    x, y = BX + D.cp.EQT, YN + SQ
+    x, y = BX + A.EQT, YN + SQ
     e = s.view(362, 296, 42, 42, 1, x - 8, y - 8, "END SECTION", look="top")
     e.cut(zc + 15, only=("rpb-n-2",), fasteners=False)
     e.dh(x, x + LEG, 294, fmt_in(LEG), ref=y, above=False)

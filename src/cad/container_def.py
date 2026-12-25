@@ -11,7 +11,7 @@ import math
 import ibc_def
 import kernel as K
 import tbs_constants as t
-from generate_corridor_water_panel import XPORT_BOX_Y0, XPORT_BOX_Y1
+from ibc_layout import XPORT_BOX_Y0, XPORT_BOX_Y1
 from part import Joint, Part, build as drilled, tube
 
 RHO = {"steel": 7850, "plywood": 550}

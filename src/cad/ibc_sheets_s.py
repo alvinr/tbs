@@ -6,13 +6,16 @@ import functools
 import math
 import re
 
-import borrow
+import borrow                                               # first: it records what the pipe builders below draw
+import generate_corridor_water_panel as cp
 import ibc_def as D
 import ibc_frame_cutlist as cl
+import ibc_layout as A
 import ibc_notes as N
 import kernel as K
 import sheet as S
 import tbs_constants as t
+import tote_def as TD
 from ibc_sheets_a import BASE, BROWN, BX, FX, GREY, SQ, TOP, YF, YN, Z1, Z2, Z3, Z4
 from part import PLY, Part
 from tbs_constants import C_CL, C_DIM, C_OUT
@@ -46,27 +49,26 @@ def pale(parts, f):
 
 @functools.cache
 def parts():
-    import generate_ibc_model as ib
     P, J = D.build(True, with_arms=False)
     e, s, x0 = t.END_WALL_T, t.CONTAINER_WALL_SHEET_T, 4300
     P.append(Part("floor", "Container floor", K.box(x0, 0, -t.CONTAINER_FLOOR_PLY_T, t.C_LEN - x0, t.C_WID, t.CONTAINER_FLOOR_PLY_T), "plywood", "", PLY, make="context"))
     P.append(Part("roof", "Container ceiling", K.box(x0, 0, t.C_HGT, t.C_LEN + e - x0, t.C_WID, t.CONTAINER_ROOF_SHEET_T), "steel", "", D.SKIN, make="context"))
     P.append(Part("skin", "End wall, outer flat", K.box(t.C_LEN + e - s, -30, 0, s, t.C_WID + 60, t.C_HGT), "steel", "", "#E4E4E4", make="context"))
-    return pale(D.totes(), 0.5) + pale(borrow.parts(text(ib.top_caps(fitted=D.cp.CAP_FITTED, fitted_out=D.cp.CAP_FITTED_OUT))), 0.8) + borrow.parts(text(D.cp.xport_box())) + P, J
+    return pale(TD.totes(), 0.5) + pale(TD.caps(), 0.8) + borrow.parts(text(cp.xport_box())) + P, J
 
 
 @functools.cache
 def plumbing():
     """(tote lines with their valves and flex jumpers, the ports in the end wall, the corridor panel's boards, its pumps)"""
     import generate_pinhole_water_panel as pw
-    everything = borrow.parts(text(D.cp.plumbing())) + borrow.parts(text(D.cp.drains_ports())) + borrow.parts(text(pw.kit(part="recycle")))
+    everything = borrow.parts(text(cp.plumbing())) + borrow.parts(text(cp.drains_ports())) + borrow.parts(text(pw.kit(part="recycle")))
     lines = [p for p in everything if RUN.match(p.name) and not NOT_RUN.search(p.name)]
     for p in lines:
         if "flex jumper" in p.name:
             p.color = FLEX
     ports = [p for p in everything if re.match(r"X[134] ", p.name) and re.search(r"bulkhead|camlock|dust cap", p.name)]
-    boards = [p for p in borrow.parts(text(D.cp.rear_panel(part="boards"))) if p.name.startswith(("Rear panel", "Pump-mount"))]
-    pumps = [p for p in borrow.parts(text(D.cp.equipment())) if re.match(r"Pump P-|ACC-01", p.name)]
+    boards = [p for p in borrow.parts(text(cp.rear_panel(part="boards"))) if p.name.startswith(("Rear panel", "Pump-mount"))]
+    pumps = [p for p in borrow.parts(text(cp.equipment())) if re.match(r"Pump P-|ACC-01", p.name)]
     return lines, ports, boards, pumps
 
 
@@ -112,7 +114,7 @@ def sheet1():
     v.lead(1181, TOP - 20, x, 378, f"TOP + BOTTOM RINGS\n{N.RHS_IN} SHS — tie the near +\nfar uprights (back pair too)", va="top")
     v.lead(500, Z4 + 25, x, 348, f"FRONT RETAINING BARS (x{N.N_BAR}, 2/tier)\nZ{Z1}/{Z2} + Z{Z3}/{Z4} — slide-stop +\nweld-on lash rings (top tier); wall ends\ndrop into the wall-hanger L-cleats", va="top")
     v.lead(t.IBC_LASH_RING_YDS[0], D.LASH_Z + 40, x, 312, "LASH RING, pulled up\nby its ratchet strap", color=STRAP, va="top")
-    v.lead(YN + 10, 1290, x, 290, f"DEEP-BOX FRONT UPRIGHTS\n{N.RHS_IN} SHS (x2, full height)\non flange feet (back pair {fmt_mm(D.cp.DEPTH)}\nbehind)", va="top")
+    v.lead(YN + 10, 1290, x, 290, f"DEEP-BOX FRONT UPRIGHTS\n{N.RHS_IN} SHS (x2, full height)\non flange feet (back pair {fmt_mm(A.DEPTH)}\nbehind)", va="top")
     # the stack junction on its pads
     q = 1 / 2
     j = s.view(436, 118, 105, 112, q, 1112, t.IBC_Z0_TOP - 105, "STACK JUNCTION AT THE CORRIDOR (1:2)\nsection through the front pads", look="right")
@@ -168,7 +170,7 @@ def sheet2():
     e.lead(m[0], m[2], x, 396, f"OUTER STRAP — down the tote\nside in the {fmt_mm(N.SIDE_GAP)} wall gap\n(pulls {t.ibc_strap_pull_deg(out):.0f}° above the ring's axis)", color=STRAP, va="top")
     e.lead(t.C_LEN + 30, 60, x, 200, "SEALED END WALL", color=C_DIM)
     e.lead(t.C_LEN - 70, rz - 30, x, 374, f"END-WALL D-RING 3028T31\n(clip vertical) on its through-\nbolted inside plate (Detail A):\nside gaps Z{rz}; corridor pair\nZ{rc} (hidden), under the\nX-port box (Z{t.XPORT_BOX_Z0 - t.XPORT_BOX_T:.0f}) and its outside\nflange", va="top")
-    e.lead(D.cp.XPORT_BACK_X + 40, 1500, x, 326, "X-port recess box\n(corridor, hidden)", color=C_DIM, va="top")
+    e.lead(A.XPORT_BACK_X + 40, 1500, x, 326, "X-port recess box\n(corridor, hidden)", color=C_DIM, va="top")
     m = [(a + b) / 2 for a, b in zip(cor[-3], cor[-2])]
     e.lead(m[0], m[2], x, 308, f"CORRIDOR-SIDE STRAP (hidden)\n— wraps the deep-box frame's\ntop-back corner, then down the\ntote face below Fan A to the\nlow ring ({t.ibc_strap_pull_deg(cor):.0f}°)", color=STRAP, va="top")
     e.lead(BX + SQ, 900, x, 268, "deep-box frame\n(corridor, hidden)", color=C_DIM, va="top")
@@ -264,8 +266,8 @@ def sheet3():
     v.dv(56, 0, t.C_HGT, f"{t.C_HGT}mm\nCONTAINER HEIGHT", ref=0)
     v.lead(t.IBC_ENDWALL_DRING_YDS[1], t.IBC_ENDWALL_DRING_Z_CORR - 60, 98, 186, f"4 D-RING BACKING PLATES {fmt_in(t.IBC_ENDWALL_BACKING_T)} ×\n{fmt_in(t.IBC_ENDWALL_BACKING_W)} BAR × {fmt_mm(t.IBC_ENDWALL_PLATE_H)},\n2× M12×{t.IBC_ENDWALL_BOLT_L} heads each\n(Sheet 2 Detail A)", bbox=S.td.LBL_BG)
     # the port box
-    y0, y1, z0, z1, g = D.cp.XPORT_BOX_Y0, D.cp.XPORT_BOX_Y1, t.XPORT_BOX_Z0, t.XPORT_BOX_Z1, t.XPORT_BOX_T + t.XPORT_BOX_FLANGE
-    py, q = D.cp.COL_R, 1 / 4
+    y0, y1, z0, z1, g = A.XPORT_BOX_Y0, A.XPORT_BOX_Y1, t.XPORT_BOX_Z0, t.XPORT_BOX_Z1, t.XPORT_BOX_T + t.XPORT_BOX_FLANGE
+    py, q = A.COL_R, 1 / 4
     d = s.view(412, 150, 80, 170, q, y0 - 70, z0 - 75, "X-PORT RECESS BOX (1:4)", look="left")
     d.see(["X-port", *[p.key for p in ports], "dr-back"], lw=0.8)
     d.cl(mid, z0 - 65, mid, z1 + 65)
@@ -320,7 +322,7 @@ def sheet4():
     for (tote, y, up, inflow, draw), py in zip((CAPS[1], CAPS[3], CAPS[2], CAPS[0]), (384, 352, 150, 106)):
         cx, cy = v.at(f"{TOTE[tote]} top cap")
         v.lead(cx + 40, cy + (10 if up else -10), x, py, f"{tote} TOP CAP (Cary 26WA34)\n{inflow}\n{draw}", va="center")
-    v.lead(D.cp.XPORT_BACK_X + 60, D.cp.COL_R + 20, x, 296, f"END-WALL PORTS (camlock bulkheads)\nX1 FILL  Z{t.EXT_FILL_1_H}mm\nX3 BROWN DRAIN  Z{t.EXT_DRAIN_3_H}mm\nX4 WASTE DRAIN  Z{t.EXT_DRAIN_4_H}mm", color="#506070", va="center")
+    v.lead(A.XPORT_BACK_X + 60, A.COL_R + 20, x, 296, f"END-WALL PORTS (camlock bulkheads)\nX1 FILL  Z{t.EXT_FILL_1_H}mm\nX3 BROWN DRAIN  Z{t.EXT_DRAIN_3_H}mm\nX4 WASTE DRAIN  Z{t.EXT_DRAIN_4_H}mm", color="#506070", va="center")
     # the corridor, enlarged
     c = s.view(290, 196, 250, 62, 1 / 5, 4650, 1026, None, look="top")
     s.title(415, 279, "PLUMBING CORRIDOR (1:5) — the valve station and the runs to the ports")
@@ -332,9 +334,9 @@ def sheet4():
     c.cut(D.LASH_Z, only=("wall-e", "skin"), fasteners=False)
     valve_tags(c, {"BV-12": (300, 268, "center"), "BV-16": (318, 268, "center"), "BV-17": (336, 268, "center"), "BV-13": (356, 268, "center"), "CV-1": (498, 268, "center"),
                    "BV-14": (312, 188, "center"), "BV-15": (340, 188, "center")})
-    c.lead(D.cp.SHIRT_X + 40, 1110, 366, 188, "CORRIDOR PLUMBING PANEL\n"
-           f"Rear panel + pump shirt ({D.cp.EQT}mm exterior ply)\nP-01/P-02/P-03/P-05 pumps (Shurflo 2088)\nACC-01 accumulator (125 PSI)\n(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)", color="#7A6A38", va="top")
-    c.lead(FX + 15, YN + 6, 290, 172, f"DEEP 4-LEG BOX FRAME\n{N.RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{FX}\n+ back X{BX}, {D.cp.DEPTH}mm deep)", va="top")
+    c.lead(A.SHIRT_X + 40, 1110, 366, 188, "CORRIDOR PLUMBING PANEL\n"
+           f"Rear panel + pump shirt ({A.EQT}mm exterior ply)\nP-01/P-02/P-03/P-05 pumps (Shurflo 2088)\nACC-01 accumulator (125 PSI)\n(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)", color="#7A6A38", va="top")
+    c.lead(FX + 15, YN + 6, 290, 172, f"DEEP 4-LEG BOX FRAME\n{N.RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{FX}\n+ back X{BX}, {A.DEPTH}mm deep)", va="top")
     pipe_legend(s, 372, 392, "BLUE — X1 fill into IBC-1/IBC-2 caps; their dip-tube draws →\nBV-12/BV-13 → P-01", "BROWN — DV-01 recycle into IBC-3's cap; IBC-3 draw → BV-14 →\nP-02 / P-05 → X3",
                 "WASTE — merge (CV-2 / CV-3) into IBC-4's cap; IBC-4 draw →\nBV-15 → P-03 → X4", " (BV-12…BV-17)")
     s.notes(N.PIPES_PLAN)
@@ -376,7 +378,7 @@ def sheet5():
     Y = lambda z: c.y + (z - z0) * q                                           # noqa: E731
     valve_tags(c, {"BV-13": (364, Y(1620), "right"), "BV-17": (364, Y(1545), "right"), "BV-16": (364, Y(1450), "right"), "BV-12": (364, Y(1330), "right"), "BV-15": (450, Y(1640), "left"), "BV-14": (450, Y(985), "left")})
     for tag, z, word, col in (("X1", t.EXT_FILL_1_H, "X1 FILL IN\n(CV-1 in line)", BLUE), ("X4", t.EXT_DRAIN_4_H, "X4 WASTE DRAIN OUT", WASTE), ("X3", t.EXT_DRAIN_3_H, "X3 BROWN DRAIN OUT", RECYCLE)):
-        c.lead(D.cp.COL_R - 34, z + 12, 450, Y(z) + (6 if tag != "X4" else 10), f"{word}\n{tag}: {z}mm", color=col)
+        c.lead(A.COL_R - 34, z + 12, 450, Y(z) + (6 if tag != "X4" else 10), f"{word}\n{tag}: {z}mm", color=col)
     pipe_legend(s, 450, 205, "BLUE — X1 → CV-1 → BV-16 / BV-17 →\nIBC-1 / IBC-2 caps; cap draws →\nBV-12 / BV-13 → draw tee → P-01", "BROWN — DV-01 recycle → IBC-3 cap;\nIBC-3 draw → BV-14 → tee → P-02\n(spray) / P-05 (drain → X3)",
                 "WASTE — DV-01 fail + DV-02 waste →\nmerge (CV-2 / CV-3) → IBC-4 cap;\nIBC-4 draw → BV-15 → P-03 → X4")
     s.notes(N.PIPES_FRONT)

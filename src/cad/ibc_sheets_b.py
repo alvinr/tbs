@@ -3,6 +3,7 @@
 """ibc_sheets_b.py — the IBC support frame's weld map, ring and bracket details, and datums, from ibc_def.py."""
 import ibc_def as D
 import ibc_frame_cutlist as cl
+import ibc_layout as A
 import ibc_notes as N
 import kernel as K
 import sheet as S
@@ -54,7 +55,7 @@ def sheet6():
         for i in (1, 2, 3):
             _, _, c, d = b.ext(f"rpb-{side}-{i}")
             b.line([ys, ys], [c, d], color=RED, lw=2.4, zorder=12)
-    b.lead(YF - SQ, D.cp.SHIRT_CLEAT_Z_FAR[-1] + 60, 350, 300, "W7 (×6 rear-\npanel brackets,\ncorridor faces)", ha="right", fs=7)
+    b.lead(YF - SQ, A.SHIRT_CLEAT_Z_FAR[-1] + 60, 350, 300, "W7 (×6 rear-\npanel brackets,\ncorridor faces)", ha="right", fs=7)
     b.lead(YN + SQ, TOP - 25, 417, 372, "W1", fs=7)
     b.lead(YN - 2, BASE + 3, 417, 150, "W2", fs=7)
     c = s.view(446, 118, 74, h, k, 4600, z0, "FAR PAIR, FROM THE CORRIDOR", look="far")
@@ -67,7 +68,7 @@ def sheet6():
     c.text(FX + SQ / 2, 1200, "FRONT", fs=6, color=C_DIM, rotation=90)
     c.text(BX + SQ / 2, 1300, "BACK", fs=6, color=C_DIM, rotation=90)
     c.lead(FX + SQ, TOP - 60, 472, 330, "W1, both ends\nof the X rails", fs=7, va="top")
-    c.lead(BX + D.cp.EQT + 12, D.cp.SHIRT_CLEAT_Z_FAR[0] + 20, 478, 200, "W7, both\nleg edges", fs=7, va="top")
+    c.lead(BX + A.EQT + 12, A.SHIRT_CLEAT_Z_FAR[0] + 20, 478, 200, "W7, both\nleg edges", fs=7, va="top")
     s.text(278, 110, "W5 — wall-hanger L-cleat ↔ inside plate (off-frame; see Plate Schedule, Plate 3)   ·   W6 — ribbon cross-beam ↔ walkway bearer (plumbing-corridor ribbon, not the tote frame)\n"
            "W8 — walkway-arm CJ end-plate ↔ arm (on the arm weldment; Sheet 5)", fs=6.2, color=C_DIM, ha="center")
     s.notes(N.WELDS)
@@ -103,17 +104,17 @@ def sheet8():
     b.lead(y1 - t.LT_STAY_RING_BASE_L / 2 - 1, D.LASH_Z - 6, 318, 296, f"W4 — {t.IBC_WELD_LEG['W4']}mm\nFILLET, ALL-\nAROUND THE\nBASE (×{n_ring})", va="top")
     b.dh(y1 + t.LT_STAY_RING_BASE_L / 2, y1 - t.LT_STAY_RING_BASE_L / 2, 390, f"{fmt_stock(t.LT_STAY_RING_BASE_L)} CLIP", ref=D.LASH_Z + 12)
     s.text(262, 222, f"McMaster 3028T31 · ring {t.DRING_3028T31_WLL_LB:,} lb WLL · assembly {t.STRAP_ASSY_WLL_LB:,} lb\n(~{t.STRAP_ASSY_WLL_KG:,} kg), ring-limited · grind zinc first", fs=6.4, ha="center", color=C_DIM)
-    e, y, zm = D.cp.EQT, YN + SQ, D.cp.SHIRT_CLEAT_Z[0] + (D.cp.SHIRT_CLEAT_H + cl.REAR_BRK_H) / 2 - D.RP1_DOWN
+    e, y, zm = A.EQT, YN + SQ, A.SHIRT_CLEAT_Z[0] + (A.SHIRT_CLEAT_H + cl.REAR_BRK_H) / 2 - D.RP1_DOWN
     c = s.view(384, 250, 152, 150, 1.25, 5060, 1058, f"DETAIL C — REAR-PANEL BRACKET, PLAN (RP1–3, ×{cl.geometry()['n_rear_brk']})", look="top")
-    c.cut(zm + 0.01, only=("up-nb", "rpb-n-1", "w7-n-1", "ply-shirt", "ply-block", "ply-rear"), pull=D.cp.SHIRT_SCREW_DZ + 6)
-    c.text(D.cp.SHIRT_X + e / 2, y + 62, "SHIRT", fs=6.2, rotation=90, bg=True)
+    c.cut(zm + 0.01, only=("up-nb", "rpb-n-1", "w7-n-1", "ply-shirt", "ply-block", "ply-rear"), pull=A.SHIRT_SCREW_DZ + 6)
+    c.text(A.SHIRT_X + e / 2, y + 62, "SHIRT", fs=6.2, rotation=90, bg=True)
     c.text(BX + e / 2, y + 62, "REAR\nPANEL", fs=6.2, rotation=90, bg=True)
     c.text(BX + 16, y - 9, "BACK\nUPRIGHT", fs=6.2)
     c.text(5122, 1175, "corridor ← −X  ·  +X → sealed end", fs=6.2, color=C_DIM)
-    c.dh(D.cp.SHIRT_X + e, BX, 288, f"{fmt_mm(BX - D.cp.SHIRT_X - e)}\n(2 PLY)", ref=y, above=False)
+    c.dh(A.SHIRT_X + e, BX, 288, f"{fmt_mm(BX - A.SHIRT_X - e)}\n(2 PLY)", ref=y, above=False)
     c.lead(BX + e + t.STEEL_ANGLE_T + 4, y + L / 2, 494, 378, f"RP1: #14 × ¾in\nrounded head, from\nthe sealed-end side:\nupstand ({fmt_dia(t.SMS14_CLR_D)}) →\nrear panel", va="top")
     c.lead(BX + e + L - 2, y + 1, 490, 250, f"ONE 1×1×3/16in\nANGLE: leg on the\nupright face toward\nthe sealed end,\nfillet both\nedges (RP2/W7);\nply edge {fmt_mm(t.W7_PLY_CHAMFER)} × 45°", va="bottom")
-    c.lead(D.cp.SHIRT_X + 1, y + D.cp.SHIRT_SCREW_YD, 372, 272, f"RP3 (×{D.cp.SHIRT_SCREW_N}): #8 × 1-1/4in,\nabove + below this cut: shirt →\nblock and rear panel → block", va="top")
+    c.lead(A.SHIRT_X + 1, y + A.SHIRT_SCREW_YD, 372, 272, f"RP3 (×{A.SHIRT_SCREW_N}): #8 × 1-1/4in,\nabove + below this cut: shirt →\nblock and rear panel → block", va="top")
     d = s.view(352, 118, 180, 100, 1.6, 4668, 1035, f"DETAIL D — SIDE-PANEL PIPE-RUN L-BRACKET (SP1/SP2, ×{cl.geometry()['n_side_brk']}) — PLAN\nside-wall boards carry PIPE runs, NOT pumps", look="top")
     d.cut(D.SP_Z + 0.01, only=("up-nf", "sp-"), pull=cl.SIDE_BRK_H / 4 + 1)
     d.text(FX + 25, YN + 28, "SIDE\nPOST", fs=6.6)

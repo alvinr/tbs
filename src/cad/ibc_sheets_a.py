@@ -5,10 +5,12 @@ import functools
 
 import ibc_def as D
 import ibc_frame_cutlist as cl
+import ibc_layout as A
 import ibc_notes as N
 import kernel as K
 import sheet as S
 import tbs_constants as t
+import tote_def as TD
 from tbs_constants import C_CL, C_DIM, C_OUT
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_shape, fmt_stock
 
@@ -16,7 +18,7 @@ BROWN, GREY, ARM = "#8B7355", "#606060", "#6C747C"
 YN, YF, SQ, FX, BX, TOP, BASE = D.YN, D.YF, D.S, D.FX, D.BX, D.TOP, D.BASE
 Z1, Z2, Z3, Z4 = t.IBC_BAR_ZS
 JUNCTION, STACK, TOTE_X = t.IBC_Z0_TOP, t.IBC_H_STK_1000, t.IBC_COL_X
-BRACKET_Z = [z + D.cp.SHIRT_CLEAT_H / 2 for z in D.cp.SHIRT_CLEAT_Z]
+BRACKET_Z = [z + A.SHIRT_CLEAT_H / 2 for z in A.SHIRT_CLEAT_Z]
 TEK_L = t.FASTENERS["90822A536"]["L"]
 
 
@@ -27,7 +29,7 @@ class Sheet(S.Sheet):
 @functools.cache
 def parts(pulled=False, totes=False, boards=False):
     P, J = D.build(pulled, with_boards=boards)
-    ghost = D.totes() if totes else []
+    ghost = TD.totes() if totes else []
     for q in ghost:                                         # the totes are the frame's surroundings: pale, so the steel reads first
         q.color = "#" + "".join(f"{255 - (255 - int(q.color[i:i + 2], 16)) // 2:02X}" for i in (1, 3, 5))
     return ghost + P, J
@@ -75,7 +77,7 @@ def sheet1():
     v.lead(500, Z4 + 30, x, 392, f"FRONT RETAINING BARS (×{N.N_BAR}, 2/tier)\n{N.BAR_STOCK}\nRHS at IBC front ({fmt_mm(TOTE_X - FX)} gap),\nZ{Z1}/{Z2} + Z{Z3}/{Z4} — slide-stop\n+ weld-on ring lash points (top tier)", va="top")
     v.lead(D.HT + 30, Z4 + 5, x, 352, f"WALL HANGER (×{N.N_BAR}, 1/bar)\nL-cleat welded to the inside plate (W5),\nbar screwed in ({t.IBC_BC_SCREW_N}× #12-14, BC-W);\nthe inside + outside plates clamp the\nwall — 2× M12×{t.IBC_WH_BOLT_L} (WH), head out /\nnut in", va="top")
     v.lead(YN - 60, Z3 + 5, x, 306, f"BC-C CORRIDOR-END L-CLEAT (×{N.N_BAR})\n{fmt_in(D.LT)} plate L; its front plate laps\nthe upright's front face, welded top +\nbottom (W3); bar drops in, {t.IBC_BC_SCREW_N}× #12-14\nself-drillers into the bar (BC-C) — see\nSheet 4 Det B / Plate 4", va="top")
-    v.lead(YN + 25, 1330, x, 262, f"DEEP-BOX UPRIGHTS\n{N.RHS_IN} steel (front pair ×2;\nmatching back pair {fmt_mm(D.cp.DEPTH)} behind)", va="top")
+    v.lead(YN + 25, 1330, x, 262, f"DEEP-BOX UPRIGHTS\n{N.RHS_IN} steel (front pair ×2;\nmatching back pair {fmt_mm(A.DEPTH)} behind)", va="top")
     v.lead(YN + 25, D.PT + 6, x, 150, f"FLOOR FOOT (FA2)\n{fmt_in(t.IBC_FOOT_PLATE)} × {fmt_in(t.IBC_FOOT_PLATE_D)} × {fmt_in(D.FT)} PLATE, {t.IBC_FOOT_BOLT_N}× M12 IN\nTHE CORRIDOR-SIDE TAB TO THE\nFLOOR-ANCHOR SUB-PLATE (FA1 →\ncross-members) (×4, one per leg)", va="top")
     v.lead(YN + 25, max(t.RWK_J6_BOLT_ZS), x, 186, "2× CJ BOLTS (walkway arm, not drawn)\n— see Sheet 5", va="top", color=ARM)
     # left column: the far side
@@ -104,8 +106,8 @@ def sheet2():
         v.line([TOTE_X, TOTE_X + t.IBC_W], [z, z], lw=1.0)
     for z, q in ((1740, "TOP TIER\n(IBC-1 OR IBC-2)"), (640, "BOTTOM TIER\n(IBC-3 OR IBC-4)")):
         v.text(5560, z, q, fs=7, color=GREY)
-    v.dh(FX, BX, 90, f"{fmt_mm(D.cp.DEPTH)}  FRAME DEPTH", ref=0, above=False)
-    v.dh(FX, BX + SQ, 78, f"{fmt_mm(D.cp.DEPTH + SQ)} OVER THE UPRIGHTS", ref=0, above=False)
+    v.dh(FX, BX, 90, f"{fmt_mm(A.DEPTH)}  FRAME DEPTH", ref=0, above=False)
+    v.dh(FX, BX + SQ, 78, f"{fmt_mm(A.DEPTH + SQ)} OVER THE UPRIGHTS", ref=0, above=False)
     v.dv(368, 0, JUNCTION, fmt_mm(JUNCTION), ref=5893, right=True)
     v.dv(368, JUNCTION, TOP, fmt_mm(TOP - JUNCTION), ref=(5893, BX + SQ), right=True)
     v.dv(380, 0, TOP, f"{TOP}mm TOTAL", ref=(5893, BX + SQ), right=True)
@@ -149,7 +151,7 @@ def sheet3():
     v.hidden("rail-bot-y-f", "sub", "foot-")
     for y in (1816, 546):
         v.text(5390, y, "IBC PALLET\nFOOTPRINT", fs=7, color=GREY)
-    v.dh(FX, BX, 92, f"{fmt_mm(D.cp.DEPTH)}  FRAME DEPTH", ref=YN, above=False)
+    v.dh(FX, BX, 92, f"{fmt_mm(A.DEPTH)}  FRAME DEPTH", ref=YN, above=False)
     v.dv(306, t.BLUE_IBC_Y, YN, f"{t.IBC_D}mm", ref=TOTE_X + t.IBC_W, right=True)
     v.dv(306, YN, YF, f"{N.CORRIDOR_W}mm", ref=(TOTE_X + t.IBC_W, D.SUB_X1), right=True)
     v.dv(306, YF, YF + t.IBC_D, f"{t.IBC_D}mm", ref=TOTE_X + t.IBC_W, right=True)

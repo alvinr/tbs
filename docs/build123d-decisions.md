@@ -65,7 +65,8 @@ Each has a before/after picture; the path is under *Details*.
 | 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
 | 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
 | 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
-| 85 | Walkway welds: the deck edges, the outside plates and the near end beam lie on or in their neighbors | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall |  |
+| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall, panel corners cut |  |
+| 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Step that one cage corner down 42mm, once the casting is measured |  |
 
 ### Adopting build123d
 
@@ -864,15 +865,16 @@ Each has a before/after picture; the path is under *Details*.
 - **Not checked yet:** the wiring behind the moved outlet and inlet; I check it when this is built.
 - **Now:** nothing changed yet.
 
-### 85. Walkway welds that touch their neighbors
+### 85. Welds that touch their neighbors
 
-- **Problem:** The new clash check tests the welds, which the old drawings only name. Five places share space:
+- **Problem:** The new clash check tests the welds, which the old drawings only name. Six places share space:
   - **A.** The deck edge stands 10mm off the wall and lies on the weld on top of all 16 bracket arms (3mm deep; 4.5mm on the widened ones). The deck would rock. The two transition plates sit on the same weld.
   - **B.** The lower weld of all 16 outside plates is inside the container's bottom rail (assumed size), so it cannot be made.
   - **C.** The near end beam of the right walkway runs 8mm into its wall plate (E73). The far one stops 10mm off the wall.
   - **D.** Both end beams lie on a 19mm piece of the weld on top of the wall shelf.
   - **E.** The far deck's right end seat lies on the weld of a beam miter, 0.8mm proud.
-- **Real or drawing:** A, B, D and E are real. C is a drawing error.
+  - **F.** The pump panel's two bottom corners lie on the 3mm welds of the tote frame's back bottom rail.
+- **Real or drawing:** A, B, D, E and F are real. C is a drawing error.
 - **Choices:** (a) as recommended below; (b) A: set the decks 5mm further from the wall, which moves every deck cut; B: weld the plates to the rail instead, once it is measured.
 - **Recommendation:** (a).
   - **A.** A 6mm × 45° bevel under the wall edge of the decks and the transition plates, sealed with resin on the decks.
@@ -880,10 +882,22 @@ Each has a before/after picture; the path is under *Details*.
   - **C.** Start the near end beam 10mm off the wall.
   - **D.** Leave that 19mm of weld out.
   - **E.** Grind the miter weld flush there.
+  - **F.** Cut 5mm off the panel's two bottom corners.
 - **To buy:** none.
 - **Not checked yet:** the outside plate's load check at 190mm, and the wall shelf's without the 19mm of weld. I run both before building.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/85-walkway-welds.png` (A, B and C).
 - **Now:** nothing changed yet.
+
+### 86. Upper totes: the cages meet the container's corner castings
+
+- **Problem:** A container has a steel casting in each corner. By its ISO size, the two top ones at the sealed end reach 124mm in from the side wall, 123mm in from the end wall, and down to Z2296. The upper totes' cages stand at Z2333, with their wall-side rear corner under the casting. As drawn, neither upper tote can go in: 37mm too high.
+- **Real or drawing:** Real, as far as the drawn sizes go. The old models left the castings out. The castings' height over the floor follows from the assumed roof, and the tote's cage is its maker's outer size, so both need measuring.
+- **Choices:** (a) step that corner of the two upper cages down 42mm: cut the rail ends and the post top, and join them with a lower piece of tube; (b) move both upper totes 126mm toward the film: they would stand past the lower totes, the front bars and the walkway; (c) move them 80mm toward the corridor, which takes 160mm of its 270mm; (d) shorter upper totes, which hold less than the 1,800 L of clean water planned.
+- **Recommendation:** (a), decided for good once the casting is measured. Nothing stands on the upper totes, and the bottle's top is 43mm under the casting. The cut cage loses its stacking rating.
+- **To buy:** none yet; a short piece of 1in tube and clamps if (a) is built.
+- **Not checked yet:** the cage's strength with the stepped corner under the straps, and whether the seller's cages have this shape.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/86-tote-corner.png`
+- **Now:** nothing changed. The measuring is on the build checkpoints list.
 
 ## Errors found in today's drawings and models
 

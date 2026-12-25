@@ -10,6 +10,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `kernel.py` | the only file definitions reach build123d through: `box rod cone hexagon prism bar turned laid shift cut join`, and the queries |
 | `part.py` | `Part`, `Joint`, the fastener `CATALOG`, `build()` (drills every joint's holes), `tube` |
 | `bought.py` | the parts the project buys, one shape each from the maker's drawing, found by `parts.py` key and set in place by `put()` |
+| `tote_def.py` | the four totes in place with their friction pads, caps and breathers |
 | `route.py` | `Route`: a pipe, hose or cable through its corner points at its real outside diameter and bend radius, with its clamps; `tight()` lists bends short of room |
 | `water_routes.py` | the water lines moved over so far: TAP-01 |
 | `borrow.py` | solids of parts an existing 3D builder still draws; it goes when `bought.py` and `route.py` cover everything |
@@ -40,7 +41,7 @@ Systems: container disc drum electrical film ibc mini panel shelf spray vent wal
 - `Joint(name, spec, reg, at, d, through, grip, into=, under=, back=, hole=)`: `at` is where the head bears on the first part, `d` points from head to
   tip, `grip` runs to the far face of the last part in `through`. `under` and `back` list washers and the nut by catalog number. The holes in the
   parts are cut from the joint; never cut them by hand.
-- `SWAP` says which parts of today's 3D models the definition replaces (see `disc_def.py`). `only` limits it to one model.
+- `SWAP` says which parts of today's 3D models the definition replaces (see `disc_def.py`). `only` limits it to one model; `in` changes it for one.
 
 ## Drawing the sheets
 

@@ -17,6 +17,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `sheets.py` | runs a system's sheets, checks the labels, compares the text with today's sheets, builds the side-by-side page |
 | `models.py`, `viewer.py` | today's 3D models as solids, the defined parts put in their place (`SWAPS`), and the web viewer |
 | `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`. The walkway is the first |
+| `clash.py` | which parts share space, on the solids themselves; uses the contact and waiting lists of `check_interference.py`, and its own for welds, sleeves and the container |
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
 
 Run with the trial's own environment, never the project `.venv`:
@@ -24,6 +25,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/sheets.py disc --out DIR --compare        # all sheets, faults, missing text, DIR/disc.html
     python src/cad/sheets.py disc --out DIR --only 3         # one sheet
     python src/cad/same_model.py walkway                     # a model from definitions alone against the old one
+    python src/cad/clash.py --only walkway shelf --both       # clashes of these systems, beside the same test on the old parts
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
 
 Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel. `TBS_SWAPS=` (empty) draws today's 3D parts.

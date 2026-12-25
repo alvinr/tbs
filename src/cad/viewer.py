@@ -182,7 +182,9 @@ def swapped(name, got):
     for module in filter(None, SWAPS):
         D = importlib.import_module(module)
         if hasattr(D, "swap"):                                   # a mechanism whose copies are posed or split over moving parts
+            had = {id(p) for p in parts}
             parts, gone, came = D.swap(parts)
+            parts = [p if id(p) in had else p | {"own": module} for p in parts]
             if came:
                 info = info | {"swapped": info.get("swapped", []) + [f"{module}: {gone if isinstance(gone, int) else len(gone)} parts → {came if isinstance(came, int) else len(came)}"]}
             continue
@@ -222,11 +224,11 @@ def swapped(name, got):
                 body = K.shift(p.solid, d)
                 was = near(fit(p.key, rule["like"]), k, mid(body))
                 kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""
-                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "solid": body} | look(was, _rgb(rule.get("paint", {}).get(p.color, p.color)), p.alpha))
+                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "solid": body, "own": module} | look(was, _rgb(rule.get("paint", {}).get(p.color, p.color)), p.alpha))
             for j in js:
                 body = K.shift(j.solid, d)
                 was = near(fit(j.name, rule["like"]), k, mid(body))
-                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "solid": body} | look(was, _rgb(j.cat.get("color", "#B9BDC4")), 1.0))
+                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "solid": body, "own": module} | look(was, _rgb(j.cat.get("color", "#B9BDC4")), 1.0))
         if len(gone) < rule.get("whole", 0) * len(found):        # a model showing only some of a system keeps showing only those
             boxes = [K.bounds(p["solid"]) for p in gone if p["solid"]]
             shown = lambda c: any(all(lo - 5 <= v <= hi + 5 for v, lo, hi in zip(c, *b)) for b in boxes)

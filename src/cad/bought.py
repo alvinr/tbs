@@ -18,14 +18,21 @@ RED, VALVE, CLAMP, WEB = "#C0202A", "#80808A", "#55575E", "#2F5D8A"
 Z = (0, 0, 1)
 
 
-def ball_valve():
-    """1/2in PVC ball valve, SMC PVC250-8F8F-B. Origin: center of the bore; z along the pipe, y up the stem, lever along +z (open)."""
+def ball_valve(swing=False):
+    """1/2in PVC ball valve, SMC PVC250-8F8F-B. Origin: center of the bore; z along the pipe, y up the stem, lever along +z (open).
+    `swing` adds the room the lever takes to close, a quarter turn toward -x."""
     d = t.BV_SMC250
     top, stem = d["H_TOP"] - d["HT"], (0, 1, 0)
     return [("", K.rod((0, 0, -d["L"] / 2), Z, d["D_BODY"] / 2, d["L"]), VALVE),
             (" body block", K.box(-d["BLK_W"] / 2, -d["BLK_DN"], -d["BLK_L"] / 2, d["BLK_W"], d["BLK_DN"] + d["BLK_UP"], d["BLK_L"]), VALVE),
             (" handle stem", K.rod((0, d["BLK_UP"], 0), stem, 6, top - d["BLK_UP"]), RED),
-            (" handle", K.box(-d["HW"] / 2, top, -d["HW"] / 2, d["HW"], d["HT"], d["REACH"] + d["HW"] / 2), RED)]
+            (" handle", K.box(-d["HW"] / 2, top, -d["HW"] / 2, d["HW"], d["HT"], d["REACH"] + d["HW"] / 2), RED),
+            *([(" lever swing", _swing(d, top), RED)] if swing else [])]
+
+
+def _swing(d, top):
+    r, h = d["REACH"], d["HW"] / 2
+    return K.cut(K.rod((0, top, 0), (0, 1, 0), math.hypot(r, h), d["HT"]), K.box(h, top - 1, -2 * r, 2 * r, d["HT"] + 2, 4 * r), K.box(-2 * r, top - 1, -2 * r, 4 * r, d["HT"] + 2, 2 * r - h))
 
 
 def clamp_for(od):

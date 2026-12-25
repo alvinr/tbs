@@ -146,6 +146,22 @@ def overlap(a, b):
     return sum(s.volume for q in got for s in q.solids())
 
 
+def common(a, b):
+    """What two solids share: (volume, low corner, high corner), or None."""
+    got = a.intersect(b)
+    got = [s for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None for s in q.solids()]
+    if not got:
+        return None
+    box = [bounds(s) for s in got]
+    return sum(s.volume for s in got), tuple(min(b[0][k] for b in box) for k in range(3)), tuple(max(b[1][k] for b in box) for k in range(3))
+
+
+def round_bar(body):
+    """True for a plain cylinder: a straight pipe, cable or pin."""
+    kinds = sorted(f.geom_type.name for f in body.faces())
+    return kinds == ["CYLINDER", "PLANE", "PLANE"]
+
+
 def along(body, p, d, length):
     """Where the line from p along d runs inside the solid: [(from, to)] in mm from p."""
     p, d = Vector(*p), Vector(*d)

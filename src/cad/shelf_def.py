@@ -168,8 +168,9 @@ def neighbors():
             out.append(p)
     W.decks(lambda *a: out.append(Part(*a)) if a[0].startswith("deck-near") else None)
     show("deck", [out.pop() for _ in out[:]][::-1])
-    near = [(p, *K.bounds(p.solid)) for p in water_routes.tap()]
+    near = [(p, *K.bounds(p.solid)) for p in water_routes.tap(swing=True)]
     show("tap", [p for p, lo, hi in near if hi[0] < X0 and lo[0] > X0 - 150])
+    next(p for p in out if p.name.endswith("lever swing")).alpha = 0.2
     board, screws = E.panel()
     keep = {p.key: p for p in board if p.key in ("shelf", "shelf-side", "shelf-back", "back", "lip-l")}
     bank = [q for n, z in enumerate((t.BA_H_LO, t.BA_STACK_Z2), 1) for q in bought.put("lifepo4-100ah", f"pack-{n}", f"Battery {n} (12V 100Ah LiFePO4)", (t.BA_X, t.EP_FACE_YD, z))]

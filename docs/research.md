@@ -248,7 +248,7 @@ uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python -r
 $OUT/v15/bin/python src/cad/drum_check.py
 $OUT/v15/bin/python src/cad/drum_sheets.py --out $OUT
 $OUT/v15/bin/python src/cad/water_b3d.py --out $OUT --check
-$OUT/v15/bin/python src/cad/clash.py --out $OUT
+$OUT/v15/bin/python src/cad/clash.py
 # viewer.py also needs a three.js bundle
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)

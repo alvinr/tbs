@@ -33,11 +33,12 @@ def _key():
 
 
 def _assemble(path):
-    got = [p for p in viewer.swapped("overview", models.load("overview"))[0] if p["solid"] and not p["name"].startswith(SHELL)]
+    today = not any(viewer.SWAPS)
+    got = [p for p in viewer.swapped("overview", models.load("overview"))[0] if p["solid"] and (today or not p["name"].startswith(SHELL))]
     own = f"{path}.{os.getpid()}"
     K.save([p["solid"] for p in got], own)
     with open(own + ".names", "wb") as f:
-        pickle.dump([(p["tags"][-1] if p["tags"] else "", p["name"], p["rgb"], p["alpha"]) for p in got], f)
+        pickle.dump([(p["tags"][-1] if p["tags"] else "", p["name"], p["rgb"], p["alpha"], p.get("own", "")) for p in got], f)
     os.replace(own + ".names", path + ".names")
     os.replace(own, path)
     for old in glob.glob(os.path.join(tempfile.gettempdir(), "tbs-contents-*")):
@@ -45,15 +46,20 @@ def _assemble(path):
             os.remove(old)
 
 
+def stored(today=False):
+    """→ (file of solids, [(tag, name, rgb, alpha, the definition it comes from or "")]), in the same order. `today`: as the old scripts draw it, shell and all."""
+    path = os.path.join(tempfile.gettempdir(), f"tbs-contents-{_key()}{'-today' if today else ''}")
+    if not os.path.exists(path):                             # in a process of its own: a model loads only where no builder has run yet
+        subprocess.run([sys.executable, os.path.abspath(__file__), path], check=True, env=os.environ | ({"TBS_SWAPS": ""} if today else {}))
+    with open(path + ".names", "rb") as f:
+        return path, pickle.load(f)
+
+
 def contents():
     """[Part] of everything but the container: key "tag/name", tag the 3D view's."""
-    path = os.path.join(tempfile.gettempdir(), f"tbs-contents-{_key()}")
-    if not os.path.exists(path):                             # in a process of its own: a model loads only where no builder has run yet
-        subprocess.run([sys.executable, os.path.abspath(__file__), path], check=True)
-    with open(path + ".names", "rb") as f:
-        rows = pickle.load(f)
+    path, rows = stored()
     return [Part(f"{tag}/{name}", name, body, None, "", "#%02X%02X%02X" % tuple(rgb), make="context", alpha=alpha, tag=tag)
-            for (tag, name, rgb, alpha), body in zip(rows, K.load(path), strict=True)]
+            for (tag, name, rgb, alpha, _), body in zip(rows, K.load(path), strict=True)]
 
 
 def container(stand="closed"):

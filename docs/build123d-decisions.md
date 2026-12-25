@@ -65,6 +65,7 @@ Each has a before/after picture; the path is under *Details*.
 | 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
 | 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
 | 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
+| 85 | Walkway welds: the deck edges, the outside plates and the near end beam lie on or in their neighbors | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall |  |
 
 ### Adopting build123d
 
@@ -861,6 +862,27 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). The inlet goes up 33mm. The outlet turns on its side and goes 19mm right and 8mm up. The hood stays where it is.
 - **To buy:** nothing new for the cover. The blank plate comes from sheet offcuts and the foam. Get Leviton's drawing of the cover before the plate is cut.
 - **Not checked yet:** the wiring behind the moved outlet and inlet; I check it when this is built.
+- **Now:** nothing changed yet.
+
+### 85. Walkway welds that touch their neighbors
+
+- **Problem:** The new clash check tests the welds, which the old drawings only name. Five places share space:
+  - **A.** The deck edge stands 10mm off the wall and lies on the weld on top of all 16 bracket arms (3mm deep; 4.5mm on the widened ones). The deck would rock. The two transition plates sit on the same weld.
+  - **B.** The lower weld of all 16 outside plates is inside the container's bottom rail (assumed size), so it cannot be made.
+  - **C.** The near end beam of the right walkway runs 8mm into its wall plate (E73). The far one stops 10mm off the wall.
+  - **D.** Both end beams lie on a 19mm piece of the weld on top of the wall shelf.
+  - **E.** The far deck's right end seat lies on the weld of a beam miter, 0.8mm proud.
+- **Real or drawing:** A, B, D and E are real. C is a drawing error.
+- **Choices:** (a) as recommended below; (b) A: set the decks 5mm further from the wall, which moves every deck cut; B: weld the plates to the rail instead, once it is measured.
+- **Recommendation:** (a).
+  - **A.** A 6mm × 45° bevel under the wall edge of the decks and the transition plates, sealed with resin on the decks.
+  - **B.** Cut the outside plates 190mm high, not 200mm. The lowest bolt keeps 25mm to the edge.
+  - **C.** Start the near end beam 10mm off the wall.
+  - **D.** Leave that 19mm of weld out.
+  - **E.** Grind the miter weld flush there.
+- **To buy:** none.
+- **Not checked yet:** the outside plate's load check at 190mm, and the wall shelf's without the 19mm of weld. I run both before building.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/85-walkway-welds.png` (A, B and C).
 - **Now:** nothing changed yet.
 
 ## Errors found in today's drawings and models

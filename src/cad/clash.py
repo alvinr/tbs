@@ -1,72 +1,182 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""clash.py — true solid-on-solid interference over the whole water model (PoC): boxes only shortlist, the B-rep
-common volume decides.
+"""clash.py — which parts of the container share space, measured on the solids themselves.
 
-    python clash.py --out DIR [--jobs 6]
+    python clash.py                        # every part from the definitions; exit 1 on a clash that is neither intended nor waiting
+    python clash.py --only walkway shelf   # only pairs with a part of these systems
+    python clash.py --only walkway --both  # beside the same test on the parts the old scripts draw
+
+Intended contacts and clashes waiting for a decision are the lists of src/models/check_interference.py; CONTACTS and WAITING
+add what only the defined parts show. Boxes shortlist the pairs, the common solid decides. Bolts, screws, nuts, washers and rivets are left out.
 """
 import argparse
-import csv
+import math
 import multiprocessing as mp
 import os
-import time
+import re
+import tempfile
 
 import numpy as np
 
-import water_b3d as W
+import container_all as A
+import kernel as K
+import check_interference as I
 
-SKIP_TAGS = {"Context", "Scale", "Backing Solid"}     # shell, scale figure, and the duplicate copy of the backing
-MIN_VOL = 1.0                                           # mm³
-P = []
+BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
+CONTACTS = [                                                  # (part, part, why it is meant)
+    (r"^Weld WW[12]$", r"^(Weld WW3$|Transition plate weld|(Standard|Widened) wall bracket, gusset)", "the beads meet in the corner; each is drawn full length"),
+    (r"^Weld WW6$", r"^Floor-leg arm", "the bead on its own joint"),
+    (r"^Weld WW7$", r"^Floor-leg post", "goes through the tube's wall where the post is flush with the foot"),
+    (r"^Weld WW10$", r"^Inner long beam", "the bead on its own miter"),
+    (r"^BV-\d+ .*lever swing", r"^BV-", "the lever turns on its own valve"),
+]
+WAITING = [                                                   # (part, part, decision)
+    (r"^CJ rear backing plate", r"pallet deck$", "decision 76"),
+    (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
+    (r"^Weld WW[12]$", r"^(Near|Far) deck|^Transition bearing plate", "decision 85"),
+    (r"^Weld WW4$", r"^Container bottom side rail", "decision 85"),
+    (r"^Weld WW8$", r"^End beam", "decision 85"),
+    (r"^Weld WW10$", r"^Deck end seat", "decision 85"),
+    (r"^End beam, near", r"^Wall cleat plate", "decision 85"),
+]
+S = []
 
 
-def _load():
-    """The parts under test. Workers rebuild them (about 1 s): the CAD kernel deadlocks in a forked child."""
-    global P
-    P = [p for p in W.build()[1] if p["solid"] is not None and p["tag"] not in SKIP_TAGS]
+def _load(path):
+    global S
+    S = K.load(path)
 
 
-def _vol(pair):
+def _common(pair):
     i, j = pair
     try:
-        r = P[i]["solid"].intersect(P[j]["solid"])
-        if r is None:
-            return i, j, 0.0, ""
-        items = r if isinstance(r, (list, tuple)) else [r]
-        return i, j, sum(s.volume for x in items for s in x.solids()), ""
+        return i, j, K.common(S[i], S[j])
     except Exception as e:
-        return i, j, -1.0, f"{type(e).__name__}: {e}"
+        return i, j, f"{type(e).__name__}: {e}"
+
+
+def moved():
+    """Bought parts and pipes that have left the old scripts but still stand in the assembled model as those draw them."""
+    import shelf_def as D
+    return [("shelf_def", p.name, p.solid) for p in D.neighbors() if p.key.startswith(("tap", "ba")) and not p.name.startswith("Battery shelf")]
+
+
+def parts(today):
+    """[(definition or "", name, solid)] of the whole container."""
+    path, rows = A.stored(today)
+    out = [(own, name, body) for (tag, name, _, _, own), body in zip(rows, K.load(path), strict=True) if tag not in ("Optical Cone", "Image Cone")]
+    if today:
+        return out
+    new = moved()
+    there = np.array([[*K.bounds(b)[0], *K.bounds(b)[1]] for _, _, b in new])
+    out = [q for q in out if q[0] or np.abs(there - [*K.bounds(q[2])[0], *K.bounds(q[2])[1]]).max(1).min() > 1]
+    return out + new + [("container_def", p.name, p.solid) for p in A.container("folded")[0]]
+
+
+def is_run(name, body):
+    """A straight length or a bend of a pipe or cable."""
+    n = name.lower()
+    if "clip" in n or I._RUN_HARDWARE.search(name):
+        return False
+    known = I._CABLE_RUN.search(name) or I.is_run(name) or I.classify(name)[0] == "pipe"
+    if not known or not I._CABLE_RUN.search(name) and "->" not in name and I._RUN_FITTING.search(name):
+        return False
+    return name.endswith("elbow") or K.round_bar(body)
+
+
+def reason(x, y, xrun, yrun, box, boxes):
+    """→ ("meant" | "waiting", why) for two parts that share space, or None."""
+    why = I._pair_reason(WAITING + I._RUN_AWAITING + I._PART_AWAITING, x, y)
+    if why:
+        return "waiting", why
+    if xrun and yrun:
+        return ("meant", "one line") if I.run_base(x) == I.run_base(y) else None
+    for run, part, k in ((x, y, 0), (y, x, 1)):
+        if not (xrun, yrun)[k]:
+            continue
+        lo, hi = boxes[k]
+        ax = max(range(3), key=lambda q: hi[q] - lo[q])
+        end = min(box[0][ax] - lo[ax], hi[ax] - box[1][ax])
+        for a, b, how, w in I._RUN_CONTACTS:
+            if re.search(a, run) and re.search(b, part) and (how == "thru" or end <= I._RUN_END_MM):
+                return "meant", w
+        if "P-clip" in part and "shim" not in part:
+            q = [abs((boxes[1 - k][0][m] + boxes[1 - k][1][m]) / 2 - (lo[m] + hi[m]) / 2) for m in range(3) if m != ax]
+            if min(q) <= 1:
+                return "meant", "its own clip"
+    unit = next((w for p, w in I._PART_ONE_UNIT if re.search(p, x) and re.search(p, y)), None)
+    w = unit or I._pair_reason(I._PART_CONTACTS, x, y) or I._pair_reason(CONTACTS, x, y)
+    return ("meant", w) if w else ("meant", "listed in check_interference._SANCTIONED_SOLID") if I.is_sanctioned_solid(x, y) else None
+
+
+def find(today, only, jobs):
+    """→ (parts tested, pairs measured, {(name, name): (state, why, depth, middle)}, errors)."""
+    P = [p for p in parts(today) if p[1] and not I._RUN_NOT_A_PART.search(p[1]) and not I._PART_HARDWARE.search(p[1])]
+    path = os.path.join(tempfile.gettempdir(), f"tbs-clash-{os.getpid()}-{int(today)}")
+    K.save([p[2] for p in P], path)
+    box = [K.bounds(p[2]) for p in P]
+    lo, hi = (np.array([b[k] for b in box]) for k in (0, 1))
+    mine = np.array([not only or p[0].startswith(tuple(only)) or bool(today and only) for p in P])
+    todo = []
+    for i in range(len(P)):
+        near = np.all((lo[i] < hi[i + 1:] - BITE) & (hi[i] > lo[i + 1:] + BITE), axis=1)
+        todo += [(i, int(j) + i + 1) for j in np.nonzero(near)[0] if mine[i] or mine[int(j) + i + 1]]
+    try:
+        with mp.get_context("spawn").Pool(jobs, initializer=_load, initargs=(path,)) as pool:
+            got = pool.map(_common, todo, chunksize=40)
+    finally:
+        os.remove(path)
+    runs = [is_run(p[1], p[2]) for p in P]
+    out, errors = {}, []
+    for i, j, c in got:
+        if isinstance(c, str):
+            errors.append((P[i][1], P[j][1], c))
+            continue
+        if not c or min(h - q for q, h in zip(*c[1:])) <= BITE:
+            continue
+        if P[j][1] < P[i][1]:
+            i, j = j, i
+        x, y = P[i][1], P[j][1]
+        state, why = reason(x, y, runs[i], runs[j], c[1:], (box[i], box[j])) or ("NEW", "")
+        depth, mid = min(h - q for q, h in zip(*c[1:])), tuple(round((q + h) / 2) for q, h in zip(*c[1:]))
+        rank = {"NEW": 2, "waiting": 1, "meant": 0}
+        was = out.get((x, y))
+        if not was or (rank[state], depth) > (rank[was[0]], was[2]):
+            out[x, y] = (state, why, depth, mid, {P[i][0], P[j][0]})
+    return len(P), len(todo), out, errors
+
+
+def show(found, state):
+    for (x, y), (s, why, d, q, own) in sorted(found.items()):
+        if s == state:
+            print(f"  {x:.60s}  ×  {y:.60s}  {d:.1f}mm at {q}{' — ' + why if why else ''}  [{', '.join(sorted(own - {''})) or 'old scripts'}]")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--only", nargs="*", default=[])
+    ap.add_argument("--both", action="store_true")
+    ap.add_argument("--all", action="store_true", help="print the intended contacts too")
     ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
-    _load()
-    bb = [p["solid"].bounding_box() for p in P]
-    mn, mx = np.array([tuple(b.min) for b in bb]), np.array([tuple(b.max) for b in bb])
-    t = time.time()
-    pairs = []
-    for i in range(len(P)):
-        hit = np.all((np.minimum(mx[i], mx[i + 1:]) - np.maximum(mn[i], mn[i + 1:])) > 0.05, axis=1)
-        pairs += [(i, i + 1 + int(k)) for k in np.nonzero(hit)[0]]
-    print(f"{len(P)} parts, {len(pairs)} box-overlapping pairs ({time.time() - t:.1f}s)", flush=True)
-    t = time.time()
-    with mp.get_context("spawn").Pool(a.jobs, initializer=_load) as pool:
-        res = pool.map(_vol, pairs, chunksize=25)
-    err = [r for r in res if r[2] < 0]
-    hits = sorted((r for r in res if r[2] > MIN_VOL), key=lambda r: -r[2])
-    print(f"{len(hits)} pairs share > {MIN_VOL} mm³, {len(res) - len(hits) - len(err)} are box-only false alarms, "
-          f"{len(err)} kernel errors ({time.time() - t:.1f}s on {a.jobs} processes)")
-    for e in err[:5]:
-        print("  error:", P[e[0]]["name"], "|", P[e[1]]["name"], e[3])
-    with open(os.path.join(a.out, "clash.csv"), "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["common_mm3", "part_a", "component_a", "part_b", "component_b"])
-        for i, j, v, _ in hits:
-            w.writerow([round(v, 1), P[i]["name"], P[i]["comp"], P[j]["name"], P[j]["comp"]])
+    n, pairs, new, errors = find(False, a.only, a.jobs)
+    count = lambda f, s: sum(v[0] == s for v in f.values())
+    print(f"from the definitions: {n} parts, {pairs} close pairs, {count(new, 'meant')} intended contacts, {count(new, 'waiting')} waiting, {count(new, 'NEW')} new, {len(errors)} not measured")
+    show(new, "NEW")
+    show(new, "waiting")
+    if a.all:
+        show(new, "meant")
+    for e in errors:
+        print("  not measured:", *e)
+    if a.both:
+        n, pairs, old, e = find(True, a.only, a.jobs)
+        print(f"from the old scripts: {n} parts, {pairs} close pairs, {count(old, 'meant')} intended contacts, {count(old, 'waiting')} waiting, {count(old, 'NEW')} new, {len(e)} not measured")
+        show(old, "NEW")
+        show(old, "waiting")
+        if a.all:
+            show(old, "meant")
+    raise SystemExit(bool(count(new, "NEW") or errors))
 
 
 if __name__ == "__main__":

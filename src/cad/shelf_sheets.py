@@ -37,6 +37,9 @@ def sheet1():
     v.cut(z, ["wall", "ep"], fasteners=False)
     v.see(["stay"], fasteners=False, solids=[(j.solid, S.SCREW) for j in s.js if j.name.endswith("eye bolt")], zorder=5)
     v.hidden("evap", color="#3a5060", lw=0.8)
+    swing = next(p for p in s.parts if p.name.endswith("lever swing"))
+    v.hidden(swing.key, color="#C0202A", lw=0.8)
+    v.lead(K.bounds(swing.solid)[0][0] + 6, K.bounds(swing.solid)[1][1], 72, 199, "BV-04 lever closes\nthis way", color="#C0202A")
     w = t.WALKWAY_NEAR_WIDE_W
     cone = [t.cone_left(q) for q in (0, 560)]
     v.line(cone, [0, 560], color="#CC4444", lw=1.1, ls="--", zorder=12)
@@ -46,7 +49,7 @@ def sheet1():
     v.text(1904, 150, "BATTERY\nBANK", fs=6.4, bg=True)
     v.lead(920, -12, 66, 150, "PINHOLE WALL (Yd=0)", ha="right")
     v.lead(1960, -9, 340, 146, f"EP (high): backing panel and the\n{fmt_mm(t.SHELF_DEPTH)} splash-wall lip beside the shelf")
-    v.lead(t.TAP_X, 95, 66, 222, "TAP-01", color=BLUE, ha="right")
+    v.lead(t.TAP_X, 95, 66, 238, "TAP-01", color=BLUE, ha="right")
     v.lead(1560, D.PIN_Y, 262, 146, "PIANO HINGE on pinhole wall (back edge)", ha="center", color=STEEL)
     v.lead(1880, t.EVAP_D, 318, 253, "EVAP (stow, slides under)", color="#3a5060", bbox=dict(fc="white", ec="none", pad=1))
     v.dv(x + (2090 - x0) * k, D.FRONT + t.SHELF_LIP_T, w + 10, f"{fmt_mm(round(w + 10 - D.FRONT - t.SHELF_LIP_T))} pass (deployed)", ref=(D.X1, 2085), right=True)

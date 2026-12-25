@@ -1082,23 +1082,60 @@ LT_HOUSING_Z_TOP = LT_TBEAM_Z0                  # 2183.2 — top-beam under face
 # Opening-edge H-mullions (2026-09-09) — the four opening edges are vertical Al H-bars (double
 # channel): the housing is built as TWO arc panels that SLIDE INTO the H-bar slots (no welded seam),
 # and each H's second slot receives the sill/header band edge at top+bottom. One symmetric part per
-# edge; the mullions carry the panels and anchor top+bottom to the support strips. SKU pending.
-LT_HBAR_SLOT     = 6    # each slot width (mm) — accepts the 5mm HDPE panel edge with a slide-fit
-LT_HBAR_LEG      = 18   # slot depth (mm) — rivets land on the HDPE face through the flange
-LT_HBAR_T        = 3    # web + flange wall (mm; 6063-T5 Al)
+# edge; the mullions carry the panels and their ends tie to the cage rails (LT_TIE_*). Eagle SGN-113, sized from
+# the maker's drawing (eng-specs/SGN-113_Eagle H-Divider Dimensions.jpg).
+LT_HBAR_W        = 1.375 * 25.4   # 34.9 — flange width
+LT_HBAR_D        = 0.30 * 25.4    # 7.62 — overall depth, flange face to flange face
+LT_HBAR_SLOT     = 0.19 * 25.4    # 4.83 — each slot, for the 3/16in (4.76mm) HDPE edge
+LT_HBAR_WEB      = 0.20 * 25.4    # 5.08 — solid web between the two slots
+LT_HBAR_FLG      = (LT_HBAR_D - LT_HBAR_SLOT) / 2   # 1.4 — flange wall
+LT_HBAR_LEG      = LT_HBAR_W / 2  # 17.5 — flange reach either side of the web centerline
+LT_HBAR_FACE_R   = LT_HOUSING_R - LT_HOUSING_T / 2 + LT_HBAR_D / 2   # 401.3 — outer flange face off the drum axis
+LT_HBAR_RIVET_U  = (LT_HBAR_WEB / 2 + LT_HBAR_LEG) / 2   # 10.0 — rivet line, mid-slot, off the web centerline
+LT_PANEL_WEB_CLR = 1.0            # panel / band edge stops this far short of the web (mm)
+LT_PANEL_INSET   = LT_HBAR_WEB / 2 + LT_PANEL_WEB_CLR    # 3.5 — panel / band edge back from the opening-edge centerline
 LT_HBAR_N        = 4    # H-mullions total (2 openings × 2 edges)
-LT_HBAR_RIVET_PITCH = 120  # rivets up the flange (mm) — same 1/8" SS domed-head as the other joints
-LT_HBAR_END_BOLT = 8    # M8 bolt each mullion end → the support strip (via L-clip)
-LT_HBAR_CLIP_L   = 40   # L-clip length (mm) — cut from the 1×1×1/8in support-strip offcuts (ll-channel-strip)
-LT_HBAR_CLIP_RIVETS = 2 # 1/8in SS blind rivets per L-clip → mullion (grip = clip leg + LT_HBAR_T)
-# Back-compat aliases (edge stiffener renamed U-channel → H-mullion 2026-09-09):
-LT_EDGE_CHAN_LEG = LT_HBAR_LEG
+LT_HBAR_RIVET_PITCH = 120  # rivets up the flange (mm)
+LT_HBAR_END_BOLT = 8    # M8 bolt each mullion end → its tie (via L-clip)
+LT_HBAR_CLIP_L   = 40   # L-clip length (mm) — same 1×1×1/8in angle as the ties (ll-channel-strip)
+LT_HBAR_CLIP_RIVETS = 2 # 1/8in SS blind rivets per L-clip, one per slot, right through clip + mullion
 
-# Channel-support strip (2026-09-08) — 4 formed-Al angles, one across each housing opening
-# (top + bottom), spanning the cage Yd rail-to-rail so the opening's two U-channel ends bolt to
-# a member (they'd otherwise float). Sourced: Metals Depot 1"×1"×1/8" 6061-T6 Al equal-leg angle.
-LT_STRIP_LEG = 25.4  # angle leg (mm) — 1" (Metals Depot 1×1×1/8 6061-T6 Al equal-leg angle)
-LT_STRIP_T   = 3.2   # angle thickness (mm) — 1/8"
+# Mullion TIES — 8 short 1×1×1/8in 6061-T6 angles, one per mullion end: the flat leg lies on the cage rail (bottom
+# rails: on top; top rails: underneath) and reaches in to the mullion, mitered to its flange. The L-clip sits on the
+# flat leg's other face, so the tie's upstand needs no notch; one M8 joins them.
+LT_TIE_LEG = 25.4    # angle leg (mm), 1in
+LT_TIE_T   = 3.2     # angle thickness (mm), 1/8in
+LT_TIE_MITER_CLR = 1.0   # mitered end off the mullion's outer flange (mm)
+_tie_c, _tie_s = math.cos(math.radians(LT_OPENING_DEG / 2)), math.sin(math.radians(LT_OPENING_DEG / 2))
+LT_TIE_BOLT_R  = LT_HBAR_FACE_R + (LT_TIE_T + LT_TIE_LEG) / 2   # 415.6 — M8 on the mullion radius, mid clip leg
+LT_TIE_BOLT_X, LT_TIE_BOLT_YD = LT_TIE_BOLT_R * _tie_c, LT_TIE_BOLT_R * _tie_s   # 318.4 / 267.2 off the drum axis
+LT_TIE_X0      = LT_TIE_BOLT_X - (LT_TIE_LEG - LT_TIE_T) / 2    # 307.3 — flat-leg toe (drum side) off the drum axis
+LT_TIE_X1      = LT_TIE_X0 + LT_TIE_LEG                         # 332.7 — heel; the upstand is on this side
+LT_TIE_YD1     = (DRUM_CAGE_YD_R - DRUM_CAGE_YD_L) / 2          # 481 — outer end, flush with the rail's outer face
+def lt_tie_yd(x):
+    """Yd of the mitered end at X (both off the drum axis): parallel to the mullion's outer flange."""
+    return (LT_HBAR_FACE_R + LT_TIE_MITER_CLR - x * _tie_c) / _tie_s
+LT_TIE_L       = LT_TIE_YD1 - lt_tie_yd(LT_TIE_X1)              # 252 — cut length, long point
+LT_TIE_L_SHORT = LT_TIE_YD1 - lt_tie_yd(LT_TIE_X0)              # 222 — short point
+LT_TIE_N       = 2 * LT_HBAR_N
+LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD = 9.5, 28.0   # 4 rivets per tie, 2 × 2 on the rail's center (3D pitch across, 2D to the toe)
+LT_TIE_RIVETS  = 4
+LT_TIE_PUSH_N  = 100 * 4.448   # design push on an opening edge at mid-height, half to each end, the skin's help ignored
+_tie_m  = LT_TIE_PUSH_N / 2 * (LT_TIE_YD1 - LT_FRAME_RHS / 2 - LT_TIE_BOLT_YD)
+_tie_r2 = (LT_TIE_RIVET_DX / 2) ** 2 + (LT_TIE_RIVET_DYD / 2) ** 2
+LT_TIE_RIVET_N = _tie_m / (4 * math.sqrt(_tie_r2)) + LT_TIE_PUSH_N / 2 / 4   # 765 N on the worst rivet
+LT_TIE_RIVET_SF = 420 * 4.448 / LT_TIE_RIVET_N   # 2.4 — on the 97525A425 420 lbf shear rating
+assert LT_TIE_RIVET_SF >= 2
+
+# 97525A4xx material-thickness ranges (McMaster), mm, and the light-trap stacks they hold
+LT_RIVET_GRIP_430 = (0.251 * 25.4, 0.312 * 25.4)
+LT_RIVET_GRIP_440 = (0.376 * 25.4, 0.500 * 25.4)
+LT_HBAR_STACK  = LT_HBAR_D                       # 7.62 — flange + panel + flange
+LT_CLIP_STACK  = LT_TIE_T + LT_HBAR_D            # 10.8 — clip + the whole mullion
+LT_SHELL_STACK = LT_DRUM_OR - LT_CAP_OD / 2 + LT_RIM_T   # 7.7 — shell + DP8010 bead + rim lip
+LT_SHELL_BEAD_MAX = LT_RIVET_GRIP_430[1] - LT_DRUM_T - LT_RIM_T   # 1.6 — thickest bead 97525A430 still holds
+assert all(LT_RIVET_GRIP_430[0] <= g <= LT_RIVET_GRIP_430[1] for g in (LT_HBAR_STACK, LT_SHELL_STACK))
+assert LT_RIVET_GRIP_440[0] <= LT_CLIP_STACK <= LT_RIVET_GRIP_440[1]
 
 # Housing RIVET RING (2026-12-15) — the skin's top + bottom rivet rows land on a rolled steel angle
 # behind the skin. The axle beams meet the housing only at 90°/270° (mid-arc, where the skin is
@@ -1110,7 +1147,7 @@ LT_STRIP_T   = 3.2   # angle thickness (mm) — 1/8"
 LT_HOUSING_RING_LEG = 25.4    # 1in leg
 LT_HOUSING_RING_T   = 3.18    # 1/8in wall
 LT_HOUSING_RING_R   = LT_HOUSING_R - LT_HOUSING_T   # 395 — heel radius = skin bore
-LT_HOUSING_RING_END_CLR = 5   # segment end → H-mullion inner flange edge (tangential)
+LT_HOUSING_RING_END_CLR = 5.5   # segment end → H-mullion inner flange edge (tangential)
 LT_HOUSING_RING_ARC = LT_HOUSING_ARC / 2 - 2 * math.degrees((LT_HBAR_LEG + LT_HOUSING_RING_END_CLR) / LT_HOUSING_RING_R)  # 93.3° per segment
 LT_HOUSING_RING_N   = 4       # 2 arcs × (top + bottom)
 LT_HOUSING_RING_SEG_L = math.radians(LT_HOUSING_RING_ARC) * LT_HOUSING_RING_R   # 643 — segment length on the heel
@@ -1129,6 +1166,7 @@ LT_HOUSING_RIVET_Z_BOT = LT_HOUSING_RING_Z_BOT + LT_HOUSING_RIVET_DZ   # 194.3
 LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K428 6063-T5, 1/2 × 1/2 × 1/8in; inside slot 6.35mm (3.18mm HDPE + clearance)
 LT_DRUM_CHAN_LEG      = 12.7 # leg height (mm, 1/2in) — rivet land on the shell face
 LT_DRUM_CHAN_T        = 3.175 # channel wall (mm, 1/8in)
+LT_DRUM_CHAN_COPE     = 36   # inner leg cut back this far at each end (mm): clears the cap edge + the rim-angle lip, both inside the shell bore
 LT_DRUM_CHAN_N        = 2    # channels total (1 drum opening × 2 edges)
 LT_DRUM_CHAN_RIVET_PITCH = 120  # rivets up the leg (mm) — Ø3.18 SS blind, same family as the rim/housing joints
 
@@ -1546,12 +1584,13 @@ ANL_STUD_PITCH = 61.72          # 5005 stud centers, 5/16in-18 (M8) studs (eng-s
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]
 # 5026 terminal layout, scaled from its dimensional drawing (eng-specs/5026.jpg), mounted long axis along X with the
 # NEGATIVE-bus end at −X: offsets along the length are from that end, across the width from the TOP edge (mm).
-FUSEBLK_SLOT_X = (78.5, 90.8, 103.6, 116.4, 129.8, 142.6)   # the 6 slot pairs (slots 1/2 … 11/12)
-FUSEBLK_SCREW_IN = 3.3                                     # #8-32 output screws inset from the long edges (odd top, even bottom)
-FUSEBLK_NEG_X = (36.0, 45.0, 54.6)                         # negative-bus #8-32 screw columns
-FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two groups of 6)
-FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
-FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
+FUSEBLK_SLOT_X = (69.6, 83.1, 96.5, 109.8, 123.1, 136.5)    # the 6 slot pairs (slots 1/2 … 11/12)
+FUSEBLK_FUSE_IN = 26.5                                     # ATO fuse centers inset from the long edges
+FUSEBLK_SCREW_IN = 8.1                                     # #8-32 output screws inset from the long edges (odd top, even bottom)
+FUSEBLK_NEG_X = (28.6, 39.6, 50.8)                         # negative-bus #8-32 screw columns
+FUSEBLK_NEG_Z = (8.1, 21.4, 62.1, 75.4)                    # … and rows (two groups of 6)
+FUSEBLK_NEG_STUD = (11.1, FUSEBLK_H / 2)                   # negative stud
+FUSEBLK_POS_STUD = (152.9, FUSEBLK_H / 2)                  # the one + stud
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8, "SC": 10}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch; SC = the shore-charger INPUT, its 20A fuse protecting the factory lead. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top 0.75mm under the box's outer top
@@ -3266,6 +3305,10 @@ FP_BR_PLATE_WALL_BOLTS = 4
 WF3_WALL_BOLTS = 2 * (RWK_CLEAT_WALL_BOLTS + FP_BR_PLATE_WALL_BOLTS)   # = 12
 RWK_BEARER_W = 50.8                                    # 2in — long-beam width in X (2×1in section)
 RWK_BEARER_XS = (RWK_X_L, RWK_X_R - RWK_BEARER_W)      # long-beam left edges
+RWK_CLEAT_W = 90                                       # wall-cleat plate width in X (centered on the inner long beam)
+# The NEAR end beam sits on the wall (Yd0, to clear the SV-01/DV-02 risers), so its inner corner is notched round the wall-cleat plate.
+RWK_END_NOTCH_X, RWK_END_NOTCH_YD = 21, 9.5            # notch along the beam × off the wall (mm), full depth
+assert RWK_X_L + RWK_BEARER_W // 2 + RWK_CLEAT_W / 2 + 1.5 <= RWK_X_L + RWK_BEARER_W + RWK_END_NOTCH_X and WALKWAY_BRACKET_T + 1.5 <= RWK_END_NOTCH_YD
 RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.5mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).
 RWK_X_UP = IBC_COL_X - 20                              # 4673 — deep-box FRONT upright (= cp.FRONT_X); reconciled from the stale +60/4734 portal (flag 4)
 RWK_UP_YDS = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)   # 1046, 1266
@@ -3573,11 +3616,12 @@ assert SPRAY_BAR_N_NOZZLES % 2 == 0, "odd jet count puts a jet on the center fee
 assert SPRAY_NOZZLE_END_INSET >= SPRAY_NOZZLE_END_MIN
 assert SPRAY_NOZZLE_EDGE_L >= 0 and SPRAY_NOZZLE_EDGE_R >= 0, "end jets no longer cover the muslin edges"
 # Manifold ties (Sheets 2, 4, 9): UV-black nylon cable ties round the beam + manifold, each at a mid-gap between two jets.
-# The first pair sits one jet pitch either side of the CL (clear of the feed tee + ball-joint flange), then every
-# SPRAY_MANIFOLD_TIE_PITCH out to the end jets. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
+# The first pair sits two jet pitches either side of the CL, so the pipe can bow out round the feed tee
+# (SPRAY_FEED_TEE_OFF); the rest sit on the SPRAY_MANIFOLD_TIE_PITCH grid out to the end jets. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
 SPRAY_MANIFOLD_TIE_PITCH = 3 * SPRAY_BAR_NOZZLE_PITCH        # = 312mm — every third mid-gap
-SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — first tie off the beam CL
-SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_X0 - SPRAY_NOZZLE_X_L)
+SPRAY_MANIFOLD_TIE_X0    = 2 * SPRAY_BAR_NOZZLE_PITCH                # = 208mm — first tie off the beam CL
+SPRAY_MANIFOLD_TIE_GRID0 = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — origin of the pitch grid the other ties sit on
+SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_GRID0 - SPRAY_NOZZLE_X_L)
                                // SPRAY_MANIFOLD_TIE_PITCH) + 1     # = 7 per side
 SPRAY_MANIFOLD_TIES      = 2 * SPRAY_MANIFOLD_TIES_SIDE              # = 14
 SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T = 4.8, 1.3                # band width × thickness (est. — tie SKU pending)
@@ -3588,7 +3632,7 @@ assert SPRAY_MANIFOLD_TIE_PITCH % SPRAY_BAR_NOZZLE_PITCH == 0, "ties must land m
 def spray_manifold_tie_xs():
     """X of every manifold tie, left to right (symmetric about the beam CL)."""
     cl = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2
-    side = [SPRAY_MANIFOLD_TIE_X0 + k * SPRAY_MANIFOLD_TIE_PITCH for k in range(SPRAY_MANIFOLD_TIES_SIDE)]
+    side = [SPRAY_MANIFOLD_TIE_X0] + [SPRAY_MANIFOLD_TIE_GRID0 + k * SPRAY_MANIFOLD_TIE_PITCH for k in range(1, SPRAY_MANIFOLD_TIES_SIDE)]
     return sorted([cl - d for d in side] + [cl + d for d in side])
 
 
@@ -3611,6 +3655,7 @@ SPRAY_MANIFOLD_TIE_LOOP = round(sum(math.dist(a, b) for a, b in zip(spray_tie_lo
 # branch. No drawing is on file for either fitting — the body sizes below are estimates (confirm at fit-up).
 SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID = 19.05, 12.7                 # 1/2in ID × 3/4in OD braided PVC (spray-braided-hose, UDP T12006003)
 SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D = 64, 30                          # tee run length × body Ø (est.)
+SPRAY_FEED_TEE_OFF = (SPRAY_FEED_TEE_D - SPRAY_BAR_POLY_OD) / 2      # = 3.05mm — the tee body is fatter than the pipe, so the manifold bows this far off the beam at the CL
 SPRAY_FEED_TEE_BRANCH  = 36                                          # manifold CL → 1/2in branch barb tip (est.)
 SPRAY_FEED_BARB_IN     = 18                                          # hose pushed over each 1/2in barb
 SPRAY_FEED_STUB_L      = 40                                          # 1/2in hose stub, tee branch → elbow (cut from spray-braided-hose)
@@ -3680,6 +3725,7 @@ assert SPRAY_CARRIAGE_COTTER_MAX > SPRAY_CARRIAGE_COTTER_D / 2, "no room for the
 SPRAY_FEED_HOSE_ARM_DY = 24     # supply hose leaves the arm this far -Yd of the ball center, then runs level over the beam (mm)
 SPRAY_FEED_HOSE_RISE   = 20     # that level run's centerline above the ball center (mm)
 SPRAY_POLE_HAND_YD     = 640    # operator's hand on the pole T-handle, Yd (mm) — pole raised ~25° steeper for coil separation
+SPRAY_HOSE_LEAVE       = 120    # the feed hose leaves the pole this far below the T-handle bar, along the pole (mm)
 SPRAY_POLE_HAND_Z      = 1300   # operator's hand height (mm); the arm + pole axis runs ball center → this point
 SPRAY_ARM_TUBE_OD      = 25.4
 SPRAY_ARM_TUBE_WALL    = 1.65

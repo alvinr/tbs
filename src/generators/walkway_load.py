@@ -476,7 +476,7 @@ def cut_list_md():
          for name, lp, sp in inner] + [
         ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
         ("Right-rectangle outer long beam — far run", "2×1×0.120in tube", outer_far, 1),
-        ("Right-rectangle end beam", "2×1×0.120in tube", end_beam, 2),
+        (f"Right-rectangle end beam (near one: notch the inner wall-side corner {k.RWK_END_NOTCH_X} × {k.RWK_END_NOTCH_YD} mm, full depth, round the wall-cleat plate)", "2×1×0.120in tube", end_beam, 2),
         ("Floor-leg post", "2×2×0.120in SHS", post_h, 5),
         ("Floor-leg arm — standard", "2×1×0.120in tube", fl_std, 2),
         ("Floor-leg arm — drum-exit punch-out", "4×1×0.120in tube", fl_wide, 3),

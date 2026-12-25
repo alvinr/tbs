@@ -1843,21 +1843,21 @@ def draw_sheet5():
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
     leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H, LCX, 1410, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless", fs=5.6, color=C_DIM, ha="right")
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
-    #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
+    #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, one + stud at the right ──
     import generate_electrical_model as em
-    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L, M6006_FACE
+    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, FUSEBLK_FUSE_IN, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L, M6006_FACE
     from tbs_constants import (RELAY_CX, RELAY_TAB_W, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_PACKER_N, M5_WASHER_OD, M5_PAN_HEAD_D,
                                BUSBAR_DX, BUSBAR_HOLE_INSET, BUSBAR_HOLE_PITCH, BUSBAR_POS_STUD_INSET, BUSBAR_NEG_STUDS, BUSBAR_SCREW_L)
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
     zmid = base_z + FUSEBLK_H / 2
-    ax.add_patch(R((em._slot_xz(1)[0] + ox - 6, zmid - 4), em.POS_STUDS[0][0] - em._slot_xz(1)[0] + 12, 8, fc="#C0392B", ec="none", zorder=4.5))
+    ax.add_patch(R((em._slot_xz(1)[0] + ox - 6, zmid - 4), em.POS_STUD[0] - em._slot_xz(1)[0] + 12, 8, fc="#C0392B", ec="none", zorder=4.5))
     used = {n: c for c, n in FUSEBLK_SLOT.items()}
     ccol = {lt: col for lt, nm, fz, wr, ld, col in CIRCUITS5}
     for n in range(1, 13):
         x, zs = em._slot_xz(n)
-        zf = em._FBLK_Z1 - 18 if n % 2 else em._FBLK_Z0 + 18
+        zf = em._FBLK_Z1 - FUSEBLK_FUSE_IN if n % 2 else em._FBLK_Z0 + FUSEBLK_FUSE_IN
         c = used.get(n)
         ax.add_patch(R((x + ox - 2.3, zf - 8.5), 4.6, 17, fc=ccol[c] if c else "#9A9A9A", ec=C_OUT, lw=0.4, zorder=5))
         ax.add_patch(Circle((x + ox, zs), 2.4, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=6))
@@ -1868,8 +1868,7 @@ def draw_sheet5():
             x, _, z = em.neg_screw(col_, row)
             ax.add_patch(Circle((x + ox, z), 2.4, fc="#202020", ec=C_OUT, lw=0.4, zorder=6))
     ax.add_patch(Circle((em.NEG_STUD[0] + ox, em.NEG_STUD[2]), 3.2, fc="#202020", ec=C_OUT, lw=0.6, zorder=6))
-    for q in em.POS_STUDS:
-        ax.add_patch(Circle((q[0] + ox, q[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
+    ax.add_patch(Circle((em.POS_STUD[0] + ox, em.POS_STUD[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
     top = IP65_ENCL_Z0 + IP65_ENCL_H
     for c in ("A", "B"):                                  # + ribbon off the top-edge screws, to the box-top glands
         pts = [q for q in em.up_head(c) if q[2] <= top + 1] + [(em.RIB_X[c], em.RIB_YD, top)]
@@ -1894,7 +1893,7 @@ def draw_sheet5():
     leader(ax, em.RM_X0 + ox + RELAY_CX[1], em.RM_TOP + RELAY_TAB_L - RELAY_TAB_HOLE_IN, LCX, 1578,
            "Relays D·F: one tab each, #6 × 5/8in screw + M5 washer\ninto the MPPT cross-member ({} M5 washers pack it out)".format(RELAY_PACKER_N),
            fs=5.6, color=C_DIM, ha="right")
-    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 1× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1287, "A·B out the top edge as a ribbon\n(D·F via the relays on the MPPT cross-member);\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ

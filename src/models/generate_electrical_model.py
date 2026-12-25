@@ -40,7 +40,7 @@ import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
 from tbs_constants import BV05_Z, EP_PLY_MARGIN, SWITCH_LOOP_CABLE_OD, EQPANEL_T, SAFE_XS
-from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
+from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD, FUSEBLK_FUSE_IN, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z, EP_RISER_Z1
 from tbs_constants import CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, CEIL_TRUNK_SCREW_SP, CEIL_TRUNK_SCREW_Z, TOP_RAIL_Z0, TOP_RAIL_NEAR_YD0, CONTAINER_TOP_RAIL, CONTAINER_CORR_PITCH
 from tbs_constants import IP65_PLATE_YD, IP65_PLATE_T, IP65_PLATE_INSET, BUSBAR_BODY_INSET, BUSBAR_DX, BUSBAR_HOLE_INSET, BUSBAR_POS_STUD_INSET, BUSBAR_NEG_STUDS, BUSBAR_FLANGE_T, BUSBAR_SCREW_L
@@ -130,7 +130,7 @@ LOADS = {
 }
 
 # ── Blue Sea 5026 fuse block, drawn COVER OFF (eng-specs/5026.jpg): long axis along X, negative-bus end at −X
-# (12 #8-32 screws + a stud), 12 ATO slots in 6 pairs, two + studs at +X. Odd slots land their circuit on a screw on
+# (12 #8-32 screws + a stud), 12 ATO slots in 6 pairs, one + stud at +X. Odd slots land their circuit on a screw on
 # the TOP edge, even slots on the BOTTOM edge — the ceiling circuits (A B D F) leave up, C1 C2 E leave down. ──
 FUSE_ORDER = ["A", "B", "C1", "C2", "D", "E", "F"]
 CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A", "SC": "20A"}
@@ -180,11 +180,11 @@ def ep_backing_notches():
 # per-circuit fuse terminal (cable origin) = that circuit's output screw
 FUSE_POS = {c: (*_slot_xz(n)[:1], _TERM_YD, _slot_xz(n)[1]) for c, n in FUSEBLK_SLOT.items()}
 NEG_STUD = (_FBLK_X0 + FUSEBLK_NEG_STUD[0], _TERM_YD, _FBLK_Z1 - FUSEBLK_NEG_STUD[1])
-POS_STUDS = [(_FBLK_X0 + FUSEBLK_POS_STUD_X, _TERM_YD, _FBLK_Z1 - dz) for dz in FUSEBLK_POS_STUD_Z]
+POS_STUD = (_FBLK_X0 + FUSEBLK_POS_STUD[0], _TERM_YD, _FBLK_Z1 - FUSEBLK_POS_STUD[1])
 # Ceiling circuits leave as a flat RIBBON: F rises straight off its top-edge screw; A, B, D rise, jog +X at staggered
 # heights to F's side, then step back (RIB_YD) behind the battery − cable. Their − returns form a second ribbon
 # directly behind (RET_YD) and drop down the block's negative end onto the bus screws.
-RIB_PITCH = (FUSEBLK_SLOT_X[5] - FUSEBLK_SLOT_X[4]) / 2   # 6.4 — half the slot pitch, so D's lane IS its screw
+RIB_PITCH = (FUSEBLK_SLOT_X[5] - FUSEBLK_SLOT_X[4]) / 2   # 6.7 — half the slot pitch, so D's lane IS its screw
 RIB_X = {c: EP_X + BUSBAR_DX + BUSBAR_L + 11 + RIB_PITCH * k for c, k in (("A", 0), ("D", 1), ("B", 2), ("F", 3))}   # rise clear of the busbars' +X end
 RIB_YD, RET_YD = 47, 41
 RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 20), ("F", 11), ("B", 15.5), ("A", 24.5))}   # top→bottom A, D, B, F: the lowest jog takes the farthest-right lane, so no jog crosses a riser
@@ -427,14 +427,14 @@ def return_points():
 def shore_lead_points():
     """{run: points} — the shore charger's factory leads out of its top end, up through the IP65 box floor: red onto the
     slot-10 output screw from below (like C1/C2), black onto its negative-bus screw from the front (like the returns).
-    The black rises at Yd30, BEHIND the main feed and the 2/0's jog, then crosses to the return lane just under the box floor."""
+    The black rises straight under its screw at Yd30, BEHIND the main feed and the 2/0's jog, then crosses to the return lane just under the box floor."""
     cx, cy, top = SHORE_CHG_X + SHORE_CHG_W / 2, SHORE_CHG_D / 2, SHORE_CHG_Z + SHORE_CHG_H
-    rx, bx = cx + 8, cx - 12
     fx, fy, fz = FUSE_POS["SC"]
     nx, ny, nz = neg_screw(*SHORE_NEG_SCREW)
+    rx = cx + 8
     rz, bz = EP_DISC_Z + 20, IP65_ENCL_Z0 - 7
     return {"Shore charger + lead (red, -> 5026 slot 10)": [(rx, cy, top), (rx, cy, rz), (fx, cy, rz), (fx, fy, rz), (fx, fy, fz)],   # up at the board, over behind the switch row
-            "Shore charger - lead (black, -> 5026 neg bus)": [(bx, cy, top), (bx, cy, bz), (nx, cy, bz), (nx, 76, bz),
+            "Shore charger - lead (black, -> 5026 neg bus)": [(nx, cy, top), (nx, cy, bz), (nx, 76, bz),
                                                               (nx, 76, nz), (nx, ny, nz)]}
 
 
@@ -448,7 +448,7 @@ def bus_link_points():
     of the circuit ribbon, Yd95). {run name: points}."""
     nx, ny, nz = NEG_STUD
     bz = EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2                    # (−) busbar mid-height
-    px, py, pz = POS_STUDS[0]
+    px, py, pz = POS_STUD
     pb = EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2                    # (+) busbar mid-height
     jx = POS_BUS_STUD_X[1]                               # off the (+) busbar's +X stud
     return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, BUS_YD_MID, bz)],
@@ -463,7 +463,7 @@ def terminal_lugs():
     lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else (SHORE_LEAD_R if c == "SC" else 6), 2.4)
              for c in FUSEBLK_SLOT]
     lands += [(nm.split(" return")[0].split(",")[0], pts[-1], ("y", 1), RET_R, 2.4) for nm, pts in return_points().items()]
-    lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2),
+    lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUD, ("y", 1), 5, 3.2),
               ("relay coil gnd", neg_screw(*RELAY_GND_SCREW), ("y", 1), 1.2, 2.4),
               ("shore charger -", neg_screw(*SHORE_NEG_SCREW), ("y", 1), SHORE_LEAD_R, 2.4)]
     for tag, (x, _, z), (ax_, sgn), wr, pr in lands:
@@ -804,17 +804,17 @@ def power_core(external_links=True, links_only=False):
         ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=6, face=wall_backing, foot=PV_CLIP_SHIM_W))
     # Blue Sea 5026, cover off (eng-specs/5026.jpg): base, center + bus between the slot rows, 12 ATO slots (used ones
     # coloured to their circuit, spares grey), an output screw per slot on its edge, the 12-screw negative bus + stud at
-    # −X, the two + studs at +X. Circuits land on the screws (circuit_runs / cct_c_feed / cct_e_feed / circuit_returns).
+    # −X, the one + stud at +X. Circuits land on the screws (circuit_runs / cct_c_feed / cct_e_feed / circuit_returns).
     by0, bface = _FBLK_YD, _FBLK_FACE
     p.append(draw.ruby_box("Fuse Block base (Blue Sea 5026)", _FBLK_X0, by0, _FBLK_Z0,
                            FUSEBLK_W, FUSEBLK_D - 9, FUSEBLK_H, color="#2B2B30"))
     zmid = (_FBLK_Z0 + _FBLK_Z1) / 2
-    xs0, xs1 = _FBLK_X0 + FUSEBLK_SLOT_X[0] - 6, POS_STUDS[0][0] + 6
+    xs0, xs1 = _FBLK_X0 + FUSEBLK_SLOT_X[0] - 6, POS_STUD[0] + 6
     p.append(draw.ruby_box("5026 + bus (center strip)", xs0, bface - 9, zmid - 4, xs1 - xs0, 3, 8, color="#C0392B"))
     used = {n: c for c, n in FUSEBLK_SLOT.items()}
     for n in range(1, 13):
         x, zs = _slot_xz(n)
-        zf = _FBLK_Z1 - 18 if n % 2 else _FBLK_Z0 + 18
+        zf = _FBLK_Z1 - FUSEBLK_FUSE_IN if n % 2 else _FBLK_Z0 + FUSEBLK_FUSE_IN
         c = used.get(n)
         nm = f"Fuse {c} ({CCT_FUSE[c]} — {CCT[c][1]})" if c else f"Fuse slot {n} (spare)"
         p.append(draw.ruby_box(nm, x - 2.3, bface - 9, zf - 8.5, 4.6, 9, 17, color=CCT[c][0] if c else "#8A8A8A"))
@@ -823,7 +823,7 @@ def power_core(external_links=True, links_only=False):
         for row in range(4):
             x, _, z = neg_screw(col, row)
             p.append(draw.ruby_cylinder("5026 neg bus terminal (#8-32)", x, bface - 9, z, 2.4, 9, color="#5A5A5A", axis="y"))
-    for nm, (x, _, z), col in [("5026 neg terminal post (1/4in)", NEG_STUD, "#202020")] + [("5026 + terminal post (1/4in)", q, "#C0392B") for q in POS_STUDS]:
+    for nm, (x, _, z), col in [("5026 neg terminal post (1/4in)", NEG_STUD, "#202020")] + [("5026 + terminal post (1/4in)", POS_STUD, "#C0392B")]:
         p.append(draw.ruby_cylinder(nm, x, bface - 9, z, 3.2, 11, color=col, axis="y"))
     p.append(terminal_lugs())
     p.append(relays())

@@ -4,15 +4,7 @@
 # A reason starting OPEN is a real clash waiting for a design decision: it prints on every run and doesn't fail the check.
 
 # --- real clashes, decision pending
-RWk end beam Yd0 | RWk wall cleat plate \(near\) | OPEN: the end beam runs through the 8mm cleat plate over X4380-4399 (kept at Yd0 to clear the SV-01/DV-02 risers)
-LT Channel support strip | Drum frame rail \(X | OPEN: the strip is cut 962mm rail to rail at the rails' own height; only 860mm is clear between them
-LT Channel support strip | LT Housing (H-mullion|extension band|skin extension) | OPEN: the full-height mullions and the housing skin cross the strip with no notch drawn
-LT Drum edge channel | LT Rim-angle | OPEN: each rim-angle end runs 1/8in-thick metal into the drum edge channel's inner leg
 LT Drum wiper holder | LT Drum edge channel | OPEN: the two end brush holders sit at the same 40° stations as the opening-edge channels
-^LT Housing H-mullion | ^LT Housing (arc|extension band|sill/header band|skin extension) | OPEN: panels are drawn to the mullion centerline, 1.5mm into the web; the real SGN-113 web is 5.1mm
-Feed Hose \(upper\) | Pole Handle | OPEN: the spray feed hose runs through the T-handle bar
-5026 ring terminal \(Circuit D\) ring | 5026 ring terminal \(Circuit F\) ring | OPEN: rings on neighboring fuse-block negative screws (8.5mm pitch) overlap 1.1mm
-Center Feed Barbed Tee | Spray Beam | OPEN: the Ø30 tee body reaches 3mm into the beam's face
 
 # --- one part or weldment drawn as several shapes
 ^(Drum frame|Drum (top|bottom) axle beam) | ^(Drum frame|Drum (top|bottom) axle beam) | welded drum cage: members are drawn to the outside corner, the cut list butts them
@@ -21,7 +13,6 @@ Center Feed Barbed Tee | Spray Beam | OPEN: the Ø30 tee body reaches 3mm into t
 ^(U-rail|Depth rail) | ^(U-rail|Depth rail) | one rolled U-channel (web, flanges, lips); the film-plane model re-draws the rails for its demo scenes
 ^Depth rail .*r[BT][LR] | ^(Saddle|Rail far flange|FP combined corner plate) | the film-plane model's re-drawn demo rail runs wall to wall; the installed rail stops at its seat
 ^Corner (rib|U-channel) | ^Corner (rib|U-channel) | one extruded angle or U-channel
-^LT Channel support strip | ^LT Channel support strip | one angle (flat and up legs)
 ^LT Rim-angle | ^LT Rim-angle | one rolled angle
 ^Cheek Angle | ^Cheek Angle | one angle
 ^RWk wall cleat plate | ^RWk wall cleat shelf | one welded cleat
@@ -45,6 +36,7 @@ Center Feed Barbed Tee | Spray Beam | OPEN: the Ø30 tee body reaches 3mm into t
 ^Telescoping Pole | ^Pole Handle | handle welded across the pole
 ^D-Ring Holder | ^Front Retaining Bar | ring welded to the bar, drawn sunk into it
 ^X\d .*camlock adapter | ^X\d .*dust cap | cap over its adapter
+^5026 \+ bus | ^5026 \+ terminal post | the stud stands on its bus bar
 ^MC4 | ^PV\+ bus | connector into its bus terminal
 ^5026 .*terminal post | ^5026 ring terminal | ring on its post
 ^ICP-02 Disc | ^Pinhole aperture | the pinhole, drawn as a dark dot

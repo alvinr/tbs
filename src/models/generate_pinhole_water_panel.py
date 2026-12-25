@@ -451,7 +451,7 @@ def tap01_supply():
     p.append(cp.pvc_run("Blue Supply Trunk (1/2in PVC)",   # along the wall from the ribbon, elbow up into TAP-01
         [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz), (ov.TAP_X, yd, fz), (ov.TAP_X, yd, fz + 50)], pr, color=draw.C_BLUE))
     # BV-05 3W SELECTOR (fresh ↔ recycled → spray bar) — relocated FORWARD (Yd) + UP (Z) onto a bracket off
-    # the pinhole wall, close to the spray-bar pole-top feed (2420,633,1303) so the delivery coil is short.
+    # the pinhole wall, close to the spray-bar pole-top feed (sb.feed_hose_top) so the delivery coil is short.
     #   run = fresh (−Yd, up from the trunk) ↔ spray (+Yd, to the coil); branch = recycled IN (+X, from ACC-02).
     b5x, b5y, b5z = bvx, yd, ov.BV05_Z                 # ON the pinhole wall (Yd69); DROPPED so it + its routing clear the pinhole assembly (Z1024-1364, aperture Z1194)
     dvt = cp.DV_REACH                          # diverter port-tip reach
@@ -472,7 +472,7 @@ def tap01_supply():
         [hose_out,                                     # out of the riser-top elbow
          (2380, 480, 720),                             # FORWARD-low to the pole area (below the pinhole Z1024)
          (2410, 660, 440),                             # LONG service loop — droop down for slack (forward of the pinhole)
-         (2420, 633, 1303)], r=7, color=draw.C_PIPE_FRESH, color2=draw.C_PIPE_RECYCLE))    # MIXED stripe — UP alongside the pole to the pole-top feed
+         sb.feed_hose_top()], r=7, color=draw.C_PIPE_FRESH, color2=draw.C_PIPE_RECYCLE))    # MIXED stripe — UP under the pole to where the feed hose leaves it
     # TAP-01 chem branch (3/4in) up over the shelf + BV-04 isolation (overview path)
     p.append(cp.pvc_run("TAP-01 Branch (3/4in)",
         [(ov.TAP_X, yd, fz + 50), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),

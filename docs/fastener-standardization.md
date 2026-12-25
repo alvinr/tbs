@@ -158,10 +158,12 @@ screw can share one.
   needs 3¼″ through 6mm plate + 28mm ply + steel; the walkway leg needs 2″ — different stacks, like the M12
   wall lengths). The side-board bracket screws (`bracket-tek-screws`) are McMaster 92485A705 1/4in × 3/4in 82° flat-head thread-cutting screws (410 SS) into a drilled post wall, countersunk flush in the angle leg; the walkway
   half-lap hold-down (`walkway-arm-holddown`) is an M5×25 18-8 flat-head into a tapped arm (2026-12-15), so it no longer shares it.
-- **⅛″ blind rivets — consolidation EVALUATED, INFEASIBLE (2026-09-07).** No single 1/8″ grip spans both laps:
-  the shell/rim laps are 0.188–0.25″ (97525A425) and the housing/surround laps are 0.313–0.375″ (97525A435),
-  and the candidate multigrip 97525A420 is only 0.126–0.187″ (too thin for either). **Both SKUs stay** — the
-  two grips are duty-separated, like the M12 wall lengths.
+- **⅛″ blind rivets — consolidation EVALUATED, INFEASIBLE (2026-09-07; stacks corrected 2026-12-24).** No single 1/8″ grip spans the laps:
+  the panel surround, brush holders and mullion ties need 0.188–0.25″ (97525A425), the shell→cap lap and H-mullion
+  flanges 0.251–0.312″ (97525A430), the housing→ring rows 0.313–0.375″ (97525A435), the rim→cap, drum channels and
+  mullion clips 0.376–0.500″ (97525A440),
+  and the candidate multigrip 97525A420 is only 0.126–0.187″ (too thin for any). **All four SKUs stay** — the
+  grips are duty-separated, like the M12 wall lengths.
 - **Optical-plate mounting bolt — BOM gap CLOSED + head standardized to hex (2026-09-07).** The Optical Plate
   System Item 8 (8× M12×40 on a Ø540 circle) lived only as a drawing label — never in the registry (the survey
   missed it because it wasn't in `parts.py`). Itemized as `optical-plate-bolt` (92314A744) + `optical-plate-washer`

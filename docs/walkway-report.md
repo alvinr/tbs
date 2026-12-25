@@ -196,7 +196,8 @@ deflection stays well under 1mm. The frame:
   is continuous; the **outer** beam is run in **two simply‑supported segments** (combined corner
   plate → cantilever arm) with an **open bay over the IBC corridor** (see below).
 - **Two short end beams** close the near and far ends, joining the beams into a
-  torsionally stiff frame (no free bearer ends to droop).
+  torsionally stiff frame (no free bearer ends to droop). The near one is notched at its
+  inner wall-side corner so it passes the wall-cleat plate (Sheet 3).
 
 **Open corridor bay in the outer beam.** The four under‑walkway ribbon pipes cross the outer
 beam line to enter the IBC corridor. Rather than notch the outer beam — an open‑top notch would
@@ -598,7 +599,7 @@ are in the **IBC-frame** cut list, not here.
 | Right-rectangle inner long beam — far run (22.5° miter; long point 202 / short point 181 mm) | 2×1×0.120in tube | 202 | 1 |
 | Right-rectangle outer long beam — near run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle outer long beam — far run | 2×1×0.120in tube | 1087 | 1 |
-| Right-rectangle end beam | 2×1×0.120in tube | 143 | 2 |
+| Right-rectangle end beam (near one: notch the inner wall-side corner 21 × 9.5 mm, full depth, round the wall-cleat plate) | 2×1×0.120in tube | 143 | 2 |
 | Floor-leg post | 2×2×0.120in SHS | 99 | 5 |
 | Floor-leg arm — standard | 2×1×0.120in tube | 305 | 2 |
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |

@@ -244,7 +244,7 @@ def read(rb: str) -> dict:
             n = _vec(m.group(3)) if m.group(3).startswith("[") else vectors.get(m.group(3))
             if c and n:
                 P = _circle(c, n, float(m.group(4)))
-                fine = _circle(c, n, float(m.group(4)), int(m.group(5) or 24))      # as drawn (6 sides = a hex head)
+                fine = _circle(c, n, float(m.group(4)), (lambda k: k if k <= 12 else max(k, 96))(int(m.group(5) or 24)))      # a round part as round; few sides = a hex head
                 g["pts"] += P
                 if m.group(1) == "oc":
                     ring_cut = (fine,)

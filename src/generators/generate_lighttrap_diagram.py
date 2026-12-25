@@ -30,13 +30,16 @@ import textwrap
 import os
 
 from tbs_constants import LT_HANDLE_STILE_L, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_DRILL_D, LT_STILE_SCREW_L, LT_STILE_TAP_DEPTH
-from tbs_constants import LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
+from tbs_constants import (LT_DRUM_CHAN_COPE, LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_HBAR_W, LT_HBAR_D, LT_HBAR_WEB, LT_HBAR_FLG, LT_HBAR_FACE_R,
+                           LT_HBAR_RIVET_U, LT_HBAR_STACK, LT_PANEL_INSET, LT_PANEL_WEB_CLR, LT_CLIP_STACK, LT_SHELL_STACK, LT_SHELL_BEAD_MAX,
+                           LT_TIE_LEG, LT_TIE_T, LT_TIE_X0, LT_TIE_X1, LT_TIE_YD1, LT_TIE_BOLT_X, LT_TIE_BOLT_YD, LT_TIE_L, LT_TIE_L_SHORT, LT_TIE_N,
+                           LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD, LT_TIE_RIVETS, LT_TIE_RIVET_SF, LT_TIE_MITER_CLR, lt_tie_yd)
 from tbs_constants import (LT_TLOCK_R, LT_TLOCK_YD, LT_TLOCK_PIN_D, LT_TLOCK_TRAVEL, LT_TLOCK_THREAD, LT_TLOCK_THREAD_L,
                            LT_TLOCK_COLLAR_D, LT_TLOCK_COLLAR_T, LT_TLOCK_NECK_D, LT_TLOCK_KNOB_L, LT_TLOCK_TIP_RUN,
                            LT_TLOCK_RUN_CLR, LT_TLOCK_HANG, LT_TLOCK_KNOB_D, LT_TLOCK_KNOB_TOP, LT_TLOCK_BLK_W, LT_TLOCK_BLK_L,
                            LT_TLOCK_BLK_TOP, LT_TLOCK_BLK_H, LT_TLOCK_HOLE_D, LT_TLOCK_HOLE_DEPTH, LT_TLOCK_ENGAGE,
                            LT_TLOCK_WELD, LT_END_SEAL_R, LT_END_SEAL_STRIPS)
-from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_HOLDER_RIVET_PITCH, LT_HOLDER_WASHER_T, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
+from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_HOLDER_RIVET_PITCH, LT_HOLDER_WASHER_T, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_constants import LT_RIM_STILE_GAP, LT_RIM_SEG_DEG, LT_RIM_SEG_L, LT_RIM_RIVET_N, LT_RIM_STILE_CLR, lt_rim_rivet_degs
 from tbs_constants import LT_BEAM_NOTCH_W, LT_BEAM_NOTCH_GAP, LT_BEAM_NOTCH_SEAL_COMP_CUT, LT_AXLE_BEAM_W, LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
 import tbs_drawing
@@ -308,18 +311,16 @@ def draw_sheet1():
     draw_rect(ax, cap_x0, Z_DTOP - LT_CAP_TOP_T, LT_CAP_OD, LT_CAP_TOP_T, fc=C_ALUM, lw=1.2, zorder=7)  # top cap
     draw_rect(ax, cap_x0, Z_DBOT, LT_CAP_OD, LT_CAP_BOT_T, fc=C_ALUM, lw=1.2, zorder=7)                 # bottom cap
 
-    # ── Drum cage rails, channel support strips, drum-end foam seals (all cut) + rim angles (hidden) ──
+    # ── Drum cage rails, drum-end foam seals (cut) + mullion ties, rim angles (hidden) ──
     for xr in (DRUM_CAGE_X0, DRUM_CAGE_X1 - LT_FRAME_RHS):
         for zr in (LT_CAGE_BOT, LT_CAGE_TOP - LT_FRAME_RHS):
             draw_rect(ax, xr, zr, LT_FRAME_RHS, LT_FRAME_RHS, fc=C_STEEL, lw=1.2, zorder=4)
             draw_rect(ax, xr + LT_FRAME_T, zr + LT_FRAME_T, LT_FRAME_RHS - 2 * LT_FRAME_T, LT_FRAME_RHS - 2 * LT_FRAME_T, fc=BG, lw=0.8, zorder=4)
-    x_strip = LT_HOUSING_R * math.cos(math.radians(LT_OPENING_DEG / 2))
     for sg in (-1, 1):
-        xl = X_AX + sg * x_strip - LT_STRIP_LEG / 2
-        xu = xl + LT_STRIP_LEG - LT_STRIP_T if sg < 0 else xl                               # up-leg on the drum-center side
-        for zf, zu in ((LT_CAGE_BOT, LT_CAGE_BOT), (LT_CAGE_TOP - LT_STRIP_T, LT_CAGE_TOP - LT_STRIP_LEG)):
-            draw_rect(ax, xl, zf, LT_STRIP_LEG, LT_STRIP_T, fc=C_ALUM, lw=0.8, zorder=5)
-            draw_rect(ax, xu, zu, LT_STRIP_T, LT_STRIP_LEG, fc=C_ALUM, lw=0.8, zorder=5)
+        xl, xu = X_AX + sg * LT_TIE_X0, X_AX + sg * (LT_TIE_X1 - LT_TIE_T)
+        for zr, d in ((LT_CAGE_BOT + LT_FRAME_RHS, 1), (LT_CAGE_TOP - LT_FRAME_RHS, -1)):   # mullion ties, behind the housing skin
+            for x0, w_, h_ in ((xl, LT_TIE_LEG, LT_TIE_T), (xu, LT_TIE_T, LT_TIE_LEG)):
+                ax.add_patch(mpatches.Rectangle((x0, zr), sg * w_, d * h_, fill=False, ec=C_CL, lw=0.9, ls=(0, (2, 1.5)), zorder=12))
         for zs in (Z_DBOT, Z_DTOP - LT_END_SEAL_W):
             draw_rect(ax, HI_L if sg < 0 else DO_R, zs, LT_RUN_GAP, LT_END_SEAL_W, fc="#1A1A1A", lw=0.6, zorder=6)
     for zc, sg in ((Z_CAP_T, -1), (Z_CAP_B, 1)):                                            # behind the stile, which stands in their gap
@@ -331,8 +332,8 @@ def draw_sheet1():
            arrow_style="->", font=FONT)
     leader(ax, DRUM_CAGE_X1, LT_CAGE_BOT + LT_FRAME_RHS / 2, HO_R + 250, LT_CAGE_BOT + LT_FRAME_RHS / 2,
            f"DRUM CAGE RAIL {fmt_tube(LT_FRAME_RHS, LT_FRAME_RHS, LT_FRAME_T)}", fs=6, color=C_DIM, ha="left", arrow_style="->", font=FONT)
-    leader(ax, X_AX + x_strip + LT_STRIP_LEG / 2, LT_CAGE_BOT, HO_R + 250, LT_CAGE_BOT / 2,
-           f"CHANNEL SUPPORT STRIP {fmt_shape(LT_STRIP_LEG, LT_STRIP_LEG, LT_STRIP_T)}\naluminum (Sheet 8)", fs=6, color=C_DIM, ha="left",
+    leader(ax, X_AX + LT_TIE_X1, LT_CAGE_BOT + LT_FRAME_RHS + LT_TIE_T / 2, HO_R + 250, LT_CAGE_BOT / 2,
+           f"MULLION TIE (hidden) {fmt_shape(LT_TIE_LEG, LT_TIE_LEG, LT_TIE_T)}\naluminum (Sheets 8 + 9)", fs=6, color=C_CL, ha="left",
            arrow_style="->", font=FONT)
     leader(ax, HI_L + LT_RUN_GAP / 2, Z_DBOT + LT_END_SEAL_W, HO_L - 90, Z_DBOT + 4 * LT_END_SEAL_W,
            "DRUM-END FOAM SEAL (Sheet 7)", fs=6, color=C_DIM, ha="right", arrow_style="->", font=FONT)
@@ -470,8 +471,8 @@ def draw_sheet1():
 def draw_sheet2():
     R = LT_HOUSING_R
     PANEL_DEG = 180 - LT_OPENING_DEG                      # each solid-arc panel
-    PW = round((PANEL_DEG / 360.0) * 2 * math.pi * R)     # panel developed width, cut to whole mm
-    BW = round((LT_OPENING_DEG / 360.0) * 2 * math.pi * R)   # opening / band developed width, cut to whole mm
+    PW = round((PANEL_DEG / 360.0) * 2 * math.pi * R - 2 * LT_PANEL_INSET)     # panel developed width, cut to whole mm
+    BW = round((LT_OPENING_DEG / 360.0) * 2 * math.pi * R - 2 * LT_PANEL_INSET)   # opening / band developed width, cut to whole mm
     HOUSING_H = LT_HOUSING_Z_TOP - LT_HOUSING_Z_BOT       # beam inner faces (panel z datum = LT_HOUSING_Z_BOT)
     EXT_BOT = LT_HOUSING_Z_BOT - LT_CAGE_BOT              # down to the bottom-beam outer face
     EXT_TOP = LT_CAGE_TOP - LT_HOUSING_Z_TOP              # up to the top-beam outer face
@@ -513,7 +514,7 @@ def draw_sheet2():
             ax.plot([xe, xe], [zb0, zt1], color="#5B6E8C", lw=3.2, zorder=6)
             ax.text(xe, zb0 - 70, f"{ed:.0f}°\n→ H-bar", ha="center", va="top", fontsize=6.2,
                     color="#5B6E8C", fontweight="bold", **FONT, zorder=9)
-        draw_dim_h(ax, px, px + PW, zt1 + 110, f"{fmt_mm(PW)} ({PANEL_DEG}° arc)", fs=7, font=FONT)
+        draw_dim_h(ax, px, px + PW, zt1 + 110, f"{fmt_mm(PW)} ({PANEL_DEG}° arc less {fmt_mm(round(LT_PANEL_INSET, 1))} each edge)", fs=7, font=FONT)
         draw_dim_h(ax, xc - ntw / 2, xc + ntw / 2, zt1 + 40, f"{fmt_mm(ntw)}", fs=5.6, font=FONT)
 
     panel(pAx, "NEAR-Yd (A)", 90, (90 - PANEL_DEG / 2, 90 + PANEL_DEG / 2))
@@ -545,7 +546,7 @@ def draw_sheet2():
             ax.plot([xe, xe], [byz, byz + bh], color="#5B6E8C", lw=2.2, zorder=6)
         ax.text(bx + BW / 2, byz + bh / 2, f"{tag} BAND", ha="center", va="center",
                 fontsize=7.5, color=C_OUT, fontweight="bold", **FONT, zorder=9)
-        draw_dim_h(ax, bx, bx + BW, byz - 55, f"{fmt_mm(BW)} ({LT_OPENING_DEG}° arc)", fs=6.2, above=False, font=FONT)
+        draw_dim_h(ax, bx, bx + BW, byz - 55, f"{fmt_mm(BW)} ({LT_OPENING_DEG}° arc less {fmt_mm(round(LT_PANEL_INSET, 1))} each edge)", fs=6.2, above=False, font=FONT)
         draw_dim_v(ax, bx - 55, byz, byz + bh, f"{fmt_mm(bh)}", fs=6.2, font=FONT)
         bx += BW + 240
 
@@ -561,7 +562,7 @@ def draw_sheet2():
         f"1. Cut 2 arc panels {fmt_num(PW)} × {fmt_mm(FULL_H)} ({PANEL_DEG}° each); roll to R{fmt_num(R)}. Cut the center axle-beam "
         f"notch ({fmt_mm(ntw)}) in each, top ({fmt_mm(EXT_TOP)}) + bottom ({fmt_mm(EXT_BOT)}) extension band.",
         f"2. Cut 4 band pieces {fmt_num(BW)} × {SILL_H}/{fmt_mm(HEADER_H)} (sill + header, ×2 openings).",
-        "3. Slide each panel edge into an opening H-mullion (4 total); glue/rivet the sill + header bands "
+        f"3. Slide each panel edge into an opening H-mullion (4 total), stopping {fmt_mm(LT_PANEL_WEB_CLR)} short of its web; the {fmt_mm(round(LT_HBAR_SLOT, 1))} slot is close on 3/16in sheet, so try an offcut first and ease the edges if it binds. Glue/rivet the sill + header bands "
         "into the H's opposite slot + across the opening. Rivet the panels' top/bottom rows (red) to the rolled "
         f"steel RIVET RING behind the skin (Sheet 9) — drill #30 through skin + ring leg, {2 * LT_HOUSING_RIVET_N} rivets in all.",
         f"4. LIGHT-SEAL each axle-beam notch (4 total): 3/4in 8694K97 EPDM foam (off the drum-end seal roll's 1in band) wrapped round the beam, "
@@ -613,11 +614,10 @@ def draw_sheet3():
         ax.plot([xe, xe], [0, SHELL_H], color="#B08020", lw=3.0, zorder=6)
     # riveted Al U-channel over each drum-opening jamb (2026-09-08) — rivet line inboard of the edge
     RVIN = LT_DRUM_CHAN_LEG / 2                                  # rivet line inset from the jamb (mid channel leg — see DETAIL)
-    R_EDGE = 40                                                  # TOP rivet edge distance
     R_PITCH = LT_DRUM_CHAN_RIVET_PITCH                           # 120 — round, easy to set out
+    nrv = int((SHELL_H - 2 * (LT_DRUM_CHAN_COPE + 2 * LT_RIVET_D)) / R_PITCH)   # whole pitches with the end rivets clear of the coped inner leg
+    z_bot = R_EDGE = (SHELL_H - nrv * R_PITCH) / 2               # equal edge distance top + bottom
     z_top = SHELL_H - R_EDGE                                     # first (top) rivet hole
-    nrv = max(2, int((z_top - R_EDGE) / R_PITCH))               # whole 120mm pitches that fit above a ≥R_EDGE bottom margin
-    z_bot = z_top - nrv * R_PITCH                                # last (bottom) hole; bottom edge distance = z_bot
     for xe, sgn in ((0, +1), (W_SHELL, -1)):
         ax.plot([xe + sgn * RVIN, xe + sgn * RVIN], [z_bot, z_top],
                 color="#8A6A20", lw=0.8, ls=(0, (6, 4)), zorder=6)
@@ -625,9 +625,9 @@ def draw_sheet3():
             zz = z_top - i * R_PITCH
             ax.add_patch(mpatches.Circle((xe + sgn * RVIN, zz), 0.8 * RVIN, fc="white", ec="#8A6A20", lw=1.0, zorder=7))   # symbol stays on the leg
     # rivet dims — top edge → first hole (top-left), hole-to-hole pitch, last hole → bottom edge (bottom-left)
-    draw_dim_v(ax, RVIN - 90, z_top, SHELL_H, f"{fmt_mm(R_EDGE)}", fs=6.5, font=FONT)
+    draw_dim_v(ax, RVIN - 90, z_top, SHELL_H, f"{fmt_mm(round(R_EDGE, 1))}", fs=6.5, font=FONT)
     draw_dim_v(ax, RVIN - 90, z_top - R_PITCH, z_top, f"{fmt_mm(R_PITCH)}", fs=6.5, font=FONT)
-    draw_dim_v(ax, RVIN - 90, 0, z_bot, f"{fmt_mm(z_bot)}", fs=6.5, font=FONT)
+    draw_dim_v(ax, RVIN - 90, 0, z_bot, f"{fmt_mm(round(z_bot, 1))}", fs=6.5, font=FONT)
     # ── Seam: the 280° blank is wider than a 48in sheet → two half-blanks, one per 48 × 96in sheet, butt-welded at mid-arc
     SHEET_W = 48 * 25.4
     SEAM_X = W_SHELL / 2
@@ -683,6 +683,8 @@ def draw_sheet3():
         (ddx, ddz + dht / 2), (ddx - dleg, ddz + dht / 2)],
         closed=True, fc=C_ALUM, ec=C_OUT, lw=1.4, zorder=6))                            # U-channel
     blind_rivet(ax, ddx - dleg * 0.5, ddz, 90, SC * (2 * LT_DRUM_CHAN_T + LT_DRUM_T), d=16)
+    leader(ax, ddx - dleg * 0.8, ddz - dht / 2 - dct / 2, ddx - dwl - 40, ddz - 70, f"INNER leg (drum bore side):\ncut back {fmt_mm(LT_DRUM_CHAN_COPE)} at each end",
+           fs=6.2, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     draw_dim_h(ax, ddx - dleg, ddx, ddz - dht / 2 - dct - 34, f"{fmt_stock(LT_DRUM_CHAN_LEG)} LEG", fs=6.2, above=False, font=FONT)
     leader(ax, ddx - dwl * 0.5, ddz, ddx - dwl - 40, ddz + 70, f"{fmt_in(LT_DRUM_T)} drum HDPE",
            fs=6.2, color=C_OUT, ha="center", arrow_style="->", font=FONT)
@@ -695,7 +697,7 @@ def draw_sheet3():
         "ROTATING DRUM SHELL — CUT SHEET (flat pattern)",
         f"Shell: {fmt_in(LT_DRUM_T)} HDPE, blank {fmt_num(W_SHELL)} × {fmt_mm(SHELL_H)} — this developed blank is the shop's cutting/rolling template.",
         f"1. The blank is wider than a 48in sheet: cut 2 half-blanks {fmt_num(SEAM_X)} × {fmt_mm(SHELL_H)}, one per 48 × 96in sheet ({fmt_mm(SHELL_H)} along the 96in), and join them flat with an EXTRUSION-WELDED BUTT SEAM at mid-arc ({fmt_mm(SEAM_X)} from each jamb, {fmt_mm(SEAM_CLR)} clear of the brush-holder CLs); dress the bead flush on the OD, then roll to R{LT_DRUM_OR}. The two free edges are the {LT_OPENING_DEG}° opening jambs.",
-        f"2. Cap each opening jamb with a riveted Al U-channel {fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} 6063-T5 ({LT_DRUM_CHAN_N} edges) — {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.375–0.500in (SKU pending, McMaster 97525A family; {fmt_mm(LT_DRUM_CHAN_W)} over the channel), thru both legs + HDPE @ {fmt_mm(LT_DRUM_CHAN_RIVET_PITCH)} ({fmt_mm(R_EDGE)} top edge, remainder at the bottom — see dims), rivet-only (see DETAIL). Drill the rivet line before rolling.",
+        f"2. Cap each opening jamb with a riveted Al U-channel {fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} 6063-T5 ({LT_DRUM_CHAN_N} edges); at BOTH ends saw the INNER leg off flush with the shell bore for {fmt_mm(LT_DRUM_CHAN_COPE)}, so it clears the cap and rim angle — {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.375–0.500in (SKU pending, McMaster 97525A family; {fmt_mm(LT_DRUM_CHAN_W)} over the channel), thru both legs + HDPE @ {fmt_mm(LT_DRUM_CHAN_RIVET_PITCH)} ({fmt_mm(round(R_EDGE, 1))} from each end), rivet-only (see DETAIL). Drill the rivet line before rolling.",
         f"3. Shell laps {fmt_mm(LT_LAP_H)} over each cap rim → {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets/cap + DP8010 bead (see Sheet 4).",
         f"The end caps ({fmt_dia(LT_CAP_OD)} 6061-T6 Al, hub bore + {FL_BOLTS} flange + rim-rivet holes) are drawn on Sheet 6 with the other machined metal parts.",
         f"Running clearance to housing bore ≈ {fmt_mm(LT_RUN_GAP)} (radial) — see Sheet 7.",
@@ -901,9 +903,9 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         f"1. Rim: {fmt_shape(LT_RIM_LEG, LT_RIM_LEG, LT_RIM_T)} angle ring rolled to R{fmt_num(RIM_R)} — 6061-T6 Al, riveted to both Al caps. Cut a {fmt_mm(LT_RIM_STILE_GAP)} gap (across the heel) opposite the opening: the pull-handle stile stands in it, {fmt_mm(LT_RIM_STILE_CLR)} clear each side. Each ring becomes two {fmt_num(LT_RIM_SEG_DEG)}° segments, rivets spaced evenly on each.",
         f"2. The angle sits UNDER each cap (flat leg against the cap's inner face, lip toward the drum interior); the shell sleeves {fmt_mm(LT_LAP_H)} over the lip and ends FLUSH with the cap's outer face — nothing stands proud of the drum ends. Section shows the top cap; the bottom is mirrored.",
         "3. Apply 3M DP8010 bead to the lap (structural LSE bond + light seal); clamp. Fill the cap edge → shell joint across the stile gap too: there is no lip behind it there.",
-        f"4. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), set {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets per cap (McMaster 97525A425, low-profile head, ~{fmt_mm(LT_RIVET_PITCH)} pitch), wet in DP8010.",
+        f"4. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), set {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets per cap (McMaster 97525A430, grip 0.251–0.312in, ~{fmt_mm(LT_RIVET_PITCH)} pitch), wet in DP8010. The shell + bead + lip stack is {fmt_mm(round(LT_SHELL_STACK, 1))}: clamp the bead to {fmt_mm(math.floor(LT_SHELL_BEAD_MAX * 10) / 10)} or less, or the rivet runs out of grip.",
         "5. DP8010 (wet in the lap + the open mandrel bore) keeps the joint light-tight.",
-        f"6. Rim flat leg → cap: {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440) — the {fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} stack is past the 97525A425 range. Brush-holder flange → shell (inset): McMaster 97525A425 (grip 0.188–0.250in; {fmt_mm(LT_WIPER_HOLDER_W + LT_DRUM_T + LT_HOLDER_WASHER_T)} stack incl. the 18-8 #4 backup washer inside, 92141A005).",
+        f"6. Rim flat leg → cap: {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440) — the {fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} stack is past the 97525A430 range. Brush-holder flange → shell (inset): McMaster 97525A425 (grip 0.188–0.250in; {fmt_mm(LT_WIPER_HOLDER_W + LT_DRUM_T + LT_HOLDER_WASHER_T)} stack incl. the 18-8 #4 backup washer inside, 92141A005).",
         "SECTION A–A 7:1 (isotropic) · CAP PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
     ]
     draw_notes(ax, notes, X_LO + 60, -350, 24, fs=7, font=FONT, width=1200,
@@ -1794,7 +1796,7 @@ def draw_sheet8():
             rx, ry, tx, ty = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
             ox, oy = hc[0] + HR * rx, hc[1] + HR * ry                            # outer edge face
             ix, iy = hc[0] + (HR - LT_HOUSING_T) * rx, hc[1] + (HR - LT_HOUSING_T) * ry  # inner face
-            L = LT_EDGE_CHAN_LEG
+            L = LT_HBAR_LEG
             ax.plot([ox, ix], [oy, iy], color=AL_CH, lw=2.6, zorder=9)           # channel base (caps the cut edge)
             ax.plot([ox, ox + sgn * L * tx], [oy, oy + sgn * L * ty], color=AL_CH, lw=2.6, zorder=9)  # outer leg
             ax.plot([ix, ix + sgn * L * tx], [iy, iy + sgn * L * ty], color=AL_CH, lw=2.6, zorder=9)  # inner leg
@@ -1804,17 +1806,16 @@ def draw_sheet8():
         ax.text(hc[0] + (HR + 124) * math.cos(math.radians(oc)),
                 hc[1] + (HR + 124) * math.sin(math.radians(oc)), f"{tag}\nOPENING\n({LT_OPENING_DEG}°)",
                 ha="center", va="center", fontsize=6.5, color=col, **FONT, zorder=9)
-    # 4 formed-Al SUPPORT STRIPS (one across each opening, top + bottom) — in plan the top +
-    # bottom strips of an opening project to the same Yd-running bar at the opening X. Each spans
-    # rail-to-rail (cyl..cyr) so its ends land on the near/far rails; the opening's two U-channels
-    # rivet to it. (Strips blind-rivet to the frame beams — Sheet 9 note 5.)
-    STRIP_W = LT_STRIP_LEG
-    for oc in (180, 0):
-        ex = CX + HR * math.cos(math.radians(oc - LT_OPENING_DEG / 2))
-        rrect(fp(ex - STRIP_W / 2, cyl), STRIP_W, cW_y, fc="#C9A24A", color=C_OUT, lw=1.2, zorder=6)
-    leader(ax, *fp(CX + HR * math.cos(math.radians(-LT_OPENING_DEG / 2)), cyr - 140),
+    # MULLION TIES — one per mullion end (top + bottom project to the same place): the flat leg lies on the near / far
+    # rail and its mitered end meets the mullion. Section + rivet positions on Sheet 9 Detail C.
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            ax.add_patch(mpatches.Polygon([fp(CX + sx * x, CY + sy * y) for x, y in
+                                           ((LT_TIE_X0, lt_tie_yd(LT_TIE_X0)), (LT_TIE_X1, lt_tie_yd(LT_TIE_X1)), (LT_TIE_X1, LT_TIE_YD1), (LT_TIE_X0, LT_TIE_YD1))],
+                                          closed=True, fc="#C9A24A", ec=C_OUT, lw=1.2, zorder=6))
+    leader(ax, *fp(CX + (LT_TIE_X0 + LT_TIE_X1) / 2, CY + LT_TIE_YD1 - LT_FRAME_RHS / 2),
            fp(cx1, cyr)[0] - 280, fp(cx1, cyr)[1] + 200,
-           f"1×1×1/8in Al ANGLE SUPPORT STRIP (×4: each\nopening, top + bottom) — rail-to-rail across\nthe opening; the H-mullion ends bolt to the up-leg\nvia an L-clip (M{LT_HBAR_END_BOLT} + {LT_HBAR_CLIP_RIVETS}× 97525A425 rivets — Sheet 9 note 5)",
+           f"MULLION TIE (×{LT_TIE_N}: each mullion, top + bottom) —\n{fmt_shape(LT_TIE_LEG, LT_TIE_LEG, LT_TIE_T)} Al angle, {fmt_mm(round(LT_TIE_L))} long,\nriveted to the cage rail, M8 to the mullion's\nL-clip — Sheet 9 Detail C",
            fs=6.3, color="#8A6A20", ha="left", arrow_style="->", font=FONT)
     # plan dims + labels
     draw_dim_h(ax, fp(cx0, cyl)[0], fp(cx1, cyl)[0], fp(0, cyl)[1] - 80,
@@ -1829,7 +1830,7 @@ def draw_sheet8():
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, hc[0] + HR * math.cos(math.radians(40)), hc[1] + HR * math.sin(math.radians(40)),
            fp(cx1, cyr)[0] + 20, fp(cx1, cyr)[1] + 55,
-           f"Al H-MULLION ({LT_HBAR_N} total, Eagle SGN-113 H-divider)\n— the arc panels slide into the H slots (no welded seam);\nends bolt to the support strips — see Sheet 9",
+           f"Al H-MULLION ({LT_HBAR_N} total, Eagle SGN-113 H-divider)\n— the arc panels slide into the H slots (no welded seam);\neach end tied to the cage rail — see Sheet 9",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # ── RHS tube-section inset — the frame members are HOLLOW tube, not solid bar ──
@@ -1944,7 +1945,7 @@ def draw_sheet8():
         f"Box: {fmt_tube(RHS, RHS, LT_FRAME_T)} steel RHS — 4 corner posts + perimeter rails (welded). No jamb posts: the two HDPE arc panels slide into 4 Al H-mullions at the opening edges (below).",
         f"Axle beams: top {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} steel SHS (= the perimeter section), bottom {fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} (shallower: the lower bearing floats, and it holds the cage clear of the walkway floor-leg posts) — the {fmt_mm(LT_AXLE_BEAM_SPAN)} span is barely stressed, δ≈0.3mm under the hung drum, span Yd ({fmt_mm(LT_AXLE_BEAM_SPAN)}) at the drum axis; carry the SKF 6215 at midspan (drum hangs from the top beam).",
         f"Bearing mount plate: {fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} steel disc welded across each beam — the ring/collar bolt to THIS, not the beam wall (their {fmt_dia(LT_RING_BOLT_PCD)} bolt circle is far wider than the {fmt_stock(LT_AXLE_BEAM_W)} beam). Seats: upper hard-anodized 6061-T6 Al ring ({fmt_dia(LT_TOPRING_OD)}, {RING_SCREWS}); lower steel collar ({fmt_dia(LT_COLLAR_OD)}, {COLLAR_SCREWS}) — flat heads, Sheet 6.",
-        f"Housing = TWO 100° HDPE arc panels (no welded seam) that slide into {LT_HBAR_N}× Al H-mullions (Eagle SGN-113 H-divider) at the opening edges + sill/header band pieces; the panels' top/bottom rows blind-rivet to a rolled steel RIVET RING welded to the beams (Sheet 9). The H-mullion ends bolt (M{LT_HBAR_END_BOLT} via L-clip) to 4× 1×1×1/8in Al angle SUPPORT STRIPS (gold, plan — one across each opening top+bottom, rail-to-rail) that blind-rivet to the beams — see Sheet 9. Drum rotates free inside.",
+        f"Housing = TWO 100° HDPE arc panels (no welded seam) that slide into {LT_HBAR_N}× Al H-mullions (Eagle SGN-113 H-divider) at the opening edges + sill/header band pieces; the panels' top/bottom rows blind-rivet to a rolled steel RIVET RING welded to the beams (Sheet 9). The H-mullion ends bolt (M{LT_HBAR_END_BOLT} via L-clip) to {LT_TIE_N} short 1×1×1/8in Al angle MULLION TIES (gold, plan) that blind-rivet to the near + far cage rails: on top of the bottom rails, under the top ones — Sheet 9 Detail C. Drum rotates free inside.",
         "The cage is welded into the panel top/bottom rails → one structure, swings together. Panel frame owned by the hinged-panel report.",
         f"WELDS (red triangles): {fmt_mm(LT_FRAME_WELD)} fillet weld all-round at every member junction — each corner post to the top/bottom axle beams + perimeter rails, and the axle beam ends to the rails (typ., both views).",
         "ALL DIMS IN mm · plate thickness exaggerated for clarity",
@@ -1968,7 +1969,7 @@ def draw_sheet8():
 # DP8010. Section + Detail B (opening-edge Al U-channel) + plan (200° housing, two 100° arcs).
 # ═════════════════════════════════════════════════════════════════════════════
 def draw_sheet9():
-    X_LO, X_HI, Z_LO, Z_HI = -470, 1140, -680, 300
+    X_LO, X_HI, Z_LO, Z_HI = -470, 1140, -1085, 300
     FIG_W = 18.0
     FIG_H = FIG_W * (Z_HI - Z_LO) / (X_HI - X_LO)
     fig, ax = plt.subplots(figsize=(FIG_W, FIG_H), dpi=DIAGRAM_DPI)
@@ -2040,32 +2041,105 @@ def draw_sheet9():
     # and is capped at the cut edge (right) by the riveted Al U-channel that replaced the
     # jamb post. Legs run back along the inner + outer faces; rivet through both + HDPE.
     dx, dz = 400, 55
-    HT2 = S * LT_HOUSING_T                 # HDPE panel wall thickness in section
     SLOT2 = S * LT_HBAR_SLOT               # H slot width
     LG2 = S * LT_HBAR_LEG                  # H leg / slot depth
-    WT2 = S * LT_HBAR_T                    # H web / flange wall
+    FL2, WB2 = S * LT_HBAR_FLG, S * LT_HBAR_WEB   # H flange wall / web
+    HTP = S * 3 / 16 * 25.4                # panel edge at its true 3/16in
     WL = S * 24                            # length of panel shown (broken on the left)
-    ax.text(dx, dz + SLOT2 / 2 + WT2 + 54, "DETAIL B — OPENING-EDGE H-MULLION  (plan · SCALE 7:1)",
+    ax.text(dx, dz + SLOT2 / 2 + FL2 + 74, "DETAIL B — OPENING-EDGE H-MULLION  (plan · SCALE 7:1)",
             ha="center", va="bottom", fontsize=8.5, color=TITLE_COL, fontweight="bold", **FONT, zorder=15)
-    sh, ww = SLOT2 / 2, WT2 / 2
+    sh, ww = SLOT2 / 2, WB2 / 2
     xL, xR = dx - LG2, dx + LG2
-    zt_o, zt_i, zb_i, zb_o = dz + sh + WT2, dz + sh, dz - sh, dz - sh - WT2
+    zt_o, zt_i, zb_i, zb_o = dz + sh + FL2, dz + sh, dz - sh, dz - sh - FL2
     # arc PANEL edge slides into the LEFT slot (material side); the panel stops at the web
-    draw_rect(ax, dx - LG2 - WL, dz - HT2 / 2, LG2 + WL - ww, HT2, fc="#DDE4EC", lw=1.6, zorder=5)
+    draw_rect(ax, dx - LG2 - WL, dz - HTP / 2, LG2 + WL - S * LT_PANEL_INSET, HTP, fc="#DDE4EC", lw=1.6, zorder=5)
     for xb in (dx - LG2 - WL, dx - LG2 - WL + 12):                                  # break (panel continues)
-        ax.plot([xb - 4, xb + 4], [dz - HT2 / 2 - 4, dz + HT2 / 2 + 4], color=C_OUT, lw=0.6, zorder=7)
+        ax.plot([xb - 4, xb + 4], [dz - HTP / 2 - 4, dz + HTP / 2 + 4], color=C_OUT, lw=0.6, zorder=7)
     # H-section (I-beam outline) — two back-to-back slots sharing a central web
     Hpts = [(xL, zt_o), (xR, zt_o), (xR, zt_i), (dx + ww, zt_i), (dx + ww, zb_i), (xR, zb_i), (xR, zb_o),
             (xL, zb_o), (xL, zb_i), (dx - ww, zb_i), (dx - ww, zt_i), (xL, zt_i)]
     ax.add_patch(mpatches.Polygon(Hpts, closed=True, fc=C_ALUM, ec=C_OUT, lw=1.4, zorder=6))
-    blind_rivet(ax, dx - LG2 * 0.5, dz, 90, SLOT2 + 2 * WT2, d=RVD)                 # radial thru the full H (flange + panel + flange) — heads butt both flange faces
-    draw_dim_h(ax, xL, xR, zb_o - 28, f"1-3/8in ({2 * LT_HBAR_LEG + LT_HBAR_T}mm) H-BAR", fs=5.6, above=False, font=FONT)
-    leader(ax, dx - LG2 * 0.7, zt_i, dx - LG2 - 175, zt_o + 28,
-           f"Al H-MULLION (Eagle SGN-113 H-divider) — the arc PANEL\nedge slides into this slot; riveted thru the flange + {fmt_mm(LT_HOUSING_T)}\nHDPE @ {fmt_mm(LT_HBAR_RIVET_PITCH)} (ends → support strip)",
+    blind_rivet(ax, dx - S * LT_HBAR_RIVET_U, dz, 90, SLOT2 + 2 * FL2, d=RVD)                 # radial thru the full H (flange + panel + flange) — heads butt both flange faces
+    draw_dim_h(ax, xL, xR, zb_o - 34, f"1-3/8in ({fmt_mm(round(LT_HBAR_W, 1))}) H-BAR", fs=5.6, above=False, font=FONT)
+    leader(ax, dx - LG2 * 0.7, zt_i, dx - LG2 - 165, zt_o + 28,
+           f"Al H-MULLION (Eagle SGN-113 H-divider) — the arc PANEL\nedge slides into this slot; 97525A430 right\nthrough flange + panel + flange @ {fmt_mm(LT_HBAR_RIVET_PITCH)} (ends → Detail C)",
            fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, dx + LG2 * 0.5, zb_o, dx - 80, zb_o - 74,
+    draw_dim_v(ax, xR + 26, zb_o, zt_o, f"{fmt_mm(round(LT_HBAR_D, 1))}", fs=5.6, right=True, font=FONT)
+    draw_dim_v(ax, xR - 12, zb_i, zt_i, "", fs=5.4, font=FONT)
+    ax.text(xR - 18, dz, f"{fmt_mm(round(LT_HBAR_SLOT, 1))} SLOT", ha="right", va="center", fontsize=5.4, color=C_DIM, **FONT, zorder=9)
+    draw_dim_h(ax, dx - S * LT_HBAR_RIVET_U, dx, zb_o - 8, "", fs=5.4, above=False, font=FONT)
+    ax.text(dx + 6, zb_o - 9, f"{fmt_mm(round(LT_HBAR_RIVET_U, 1))} RIVET → CL", ha="left", va="center", fontsize=5.4, color=C_DIM, **FONT, zorder=9)
+    leader(ax, dx + LG2 * 0.88, zb_o, dx - 80, zb_o - 84,
            "opposite slot = the OPENING lip; the sill / header\nBAND edge slides in here at top + bottom",
            fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+
+    # ── DETAIL C — mullion tie + L-clip (2:1): plan over section, Yd across, one end of the far interior mullion ──
+    CS, c0x, cpz, csz = 2, -330, -706, -915        # drawn = real mm × 2; Yd origin; plan X origin; rail-top Z
+    YR0 = LT_TIE_YD1 - LT_FRAME_RHS
+    ca, sa = math.cos(math.radians(LT_OPENING_DEG / 2)), math.sin(math.radians(LT_OPENING_DEG / 2))
+    y_lo = 225                                                 # Yd window start, off the drum axis
+    XM = LT_TIE_X1 + 12
+
+    def cp(x, y):                                              # plan: Yd → right, X (off the drum axis) → down
+        return c0x + CS * (y - y_lo), cpz + CS * (XM - x)
+
+    def cz(y, z):                                              # section: Yd → right, Z off the rail top → up
+        return c0x + CS * (y - y_lo), csz + CS * z
+
+    def pol(pts, fc, z, **kw):
+        ax.add_patch(mpatches.Polygon(pts, closed=True, fc=fc, ec=C_OUT, lw=kw.pop("lw", 1.1), zorder=z, **kw))
+    ax.text(c0x, cpz + CS * 74, "DETAIL C — MULLION TIE + L-CLIP  (2:1 · bottom end, far interior mullion; other 7 mirrored)",
+            ha="left", va="bottom", fontsize=8.5, color=TITLE_COL, fontweight="bold", **FONT, zorder=15)
+    ax.text(c0x - 14, cp(LT_TIE_BOLT_X, 0)[1], "PLAN", ha="right", va="center", fontsize=6.5, color=C_DIM, **FONT)
+    ax.text(c0x - 60, csz, "SECTION\non the M8", ha="right", va="center", fontsize=6.5, color=C_DIM, **FONT)
+    pol([cp(LT_TIE_X0 - 14, YR0), cp(LT_TIE_X0 - 14, LT_TIE_YD1), cp(XM, LT_TIE_YD1), cp(XM, YR0)], C_STEEL, 3)
+    pol([cp(LT_TIE_X0, lt_tie_yd(LT_TIE_X0)), cp(LT_TIE_X1, lt_tie_yd(LT_TIE_X1)), cp(LT_TIE_X1, LT_TIE_YD1), cp(LT_TIE_X0, LT_TIE_YD1)], "#C9A24A", 5)
+    xu = LT_TIE_X1 - LT_TIE_T
+    pol([cp(xu, lt_tie_yd(xu)), cp(LT_TIE_X1, lt_tie_yd(LT_TIE_X1)), cp(LT_TIE_X1, LT_TIE_YD1), cp(xu, LT_TIE_YD1)], "#A8842E", 6)
+
+    def rt(R, t):
+        return cp(R * ca - t * sa, R * sa + t * ca)
+    Rm, h, w = LT_HBAR_FACE_R - LT_HBAR_D / 2, LT_HBAR_D / 2, LT_HBAR_LEG
+    sl, wb = LT_HBAR_SLOT / 2, LT_HBAR_WEB / 2
+    pol([rt(Rm + a, b) for a, b in ((h, -w), (h, w), (sl, w), (sl, wb), (-sl, wb), (-sl, w), (-h, w), (-h, -w), (-sl, -w), (-sl, -wb), (sl, -wb), (sl, -w))], C_ALUM, 7)
+    q = LT_HBAR_CLIP_L / 2
+    pol([rt(LT_HBAR_FACE_R + a, b) for a, b in ((0, -q), (LT_TIE_LEG, -q), (LT_TIE_LEG, q), (0, q))], "none", 8, ls=(0, (3, 2)))
+    for b in (-LT_HBAR_RIVET_U, LT_HBAR_RIVET_U):
+        ax.plot(*zip(rt(LT_HBAR_FACE_R + LT_TIE_T + 2, b), rt(Rm - h - 2, b)), color="#CC4422", lw=2.0, zorder=9)
+    draw_circle(ax, *cp(LT_TIE_BOLT_X, LT_TIE_BOLT_YD), CS * LT_HBAR_END_BOLT / 2, lw=1.0, color=C_OUT, fill=True, fc="#707078", zorder=10)
+    yrc = LT_TIE_YD1 - LT_FRAME_RHS / 2
+    for ix in (-1, 1):
+        for iy in (-1, 1):
+            draw_circle(ax, *cp(LT_TIE_BOLT_X + ix * LT_TIE_RIVET_DX / 2, yrc + iy * LT_TIE_RIVET_DYD / 2), CS * LT_RIVET_D / 2, lw=0.8,
+                        color="#CC4422", fill=True, fc="#CC4422", zorder=10)
+    zt = cp(LT_TIE_X0, 0)[1]
+    draw_dim_h(ax, cp(0, lt_tie_yd(LT_TIE_X1))[0], cp(0, LT_TIE_YD1)[0], cp(XM, 0)[1] - 10, f"{fmt_mm(round(LT_TIE_L))} LONG POINT", fs=6, above=False, font=FONT)
+    draw_dim_h(ax, cp(0, LT_TIE_BOLT_YD)[0], cp(0, yrc)[0], zt + 14, f"{fmt_mm(round(yrc - LT_TIE_BOLT_YD, 1))} M8 → RAIL CL", fs=6, font=FONT)
+    draw_dim_h(ax, cp(0, yrc - LT_TIE_RIVET_DYD / 2)[0], cp(0, yrc + LT_TIE_RIVET_DYD / 2)[0], zt + 42, f"{fmt_mm(LT_TIE_RIVET_DYD)}", fs=6, font=FONT)
+    xd = cp(0, LT_TIE_YD1)[0]
+    draw_dim_v(ax, xd + 14, cp(LT_TIE_BOLT_X + LT_TIE_RIVET_DX / 2, 0)[1], cp(LT_TIE_BOLT_X - LT_TIE_RIVET_DX / 2, 0)[1], f"{fmt_mm(LT_TIE_RIVET_DX)}", fs=6, right=True, perpendicular=True, font=FONT)
+    draw_dim_v(ax, xd + 62, cp(LT_TIE_BOLT_X, 0)[1], zt, f"{fmt_mm(round((LT_TIE_LEG - LT_TIE_T) / 2, 1))} TOE → CL", fs=6, right=True, perpendicular=True, font=FONT)
+    # section along Yd through the M8 (rail in true section; mullion + clip shown where the M8 line meets them)
+    brk, y_tip, y_clip = 12, YR0 - 60, LT_TIE_BOLT_YD + LT_TIE_LEG / 2      # mullion break stub; leader tips
+    ym = LT_TIE_BOLT_YD - (LT_TIE_T + LT_TIE_LEG) / 2 / sa      # flange face on the section line
+    tube_rect(ax, *cz(YR0, -LT_FRAME_RHS), CS * LT_FRAME_RHS, CS * LT_FRAME_RHS, CS * LT_FRAME_T, fc=C_STEEL, lw=1.2, zorder=4)
+    draw_rect(ax, *cz(ym - LT_HBAR_D / sa, -LT_FRAME_RHS), CS * LT_HBAR_D / sa, CS * (LT_FRAME_RHS + LT_TIE_LEG + brk), fc=C_ALUM, lw=1.1, zorder=5)
+    yf = lt_tie_yd(LT_TIE_BOLT_X)
+    draw_rect(ax, *cz(yf, LT_TIE_T), CS * (LT_TIE_YD1 - yf), CS * (LT_TIE_LEG - LT_TIE_T), fc="#E6D3A0", lw=0.8, zorder=4)     # upstand beyond
+    draw_rect(ax, *cz(yf, 0), CS * (LT_TIE_YD1 - yf), CS * LT_TIE_T, fc="#C9A24A", lw=1.1, zorder=6)
+    draw_rect(ax, *cz(ym, -LT_TIE_T), CS * LT_TIE_LEG / sa, CS * LT_TIE_T, fc="#8FA8C0", lw=1.1, zorder=6)
+    draw_rect(ax, *cz(ym, -LT_TIE_LEG), CS * LT_TIE_T / sa, CS * LT_TIE_LEG, fc="#8FA8C0", lw=1.1, zorder=6)
+    draw_bolt(ax, *cz(LT_TIE_BOLT_YD, 0), CS * 2 * LT_TIE_T, d=CS * LT_HBAR_END_BOLT, head=-1)
+    zr = -(LT_TIE_T + LT_TIE_LEG) / 2
+    yo = (LT_HBAR_D - LT_TIE_T) / 2 / sa
+    blind_rivet(ax, *cz(ym - yo, zr), 0, CS * LT_CLIP_STACK / sa, d=CS * LT_RIVET_D)
+    for iy in (-1, 1):
+        blind_rivet(ax, *cz(yrc + iy * LT_TIE_RIVET_DYD / 2, (LT_TIE_T - LT_FRAME_T) / 2), 90, CS * (LT_TIE_T + LT_FRAME_T), d=CS * LT_RIVET_D)
+    draw_dim_v(ax, cz(ym - LT_HBAR_D / sa, 0)[0] - 14, csz + CS * zr, csz, f"{fmt_mm(round(-zr, 1))}", fs=6, perpendicular=True, font=FONT)
+    leader(ax, *cz(y_tip, LT_TIE_T), *cz(y_tip - LT_TIE_LEG, LT_TIE_LEG + 2 * brk), f"MULLION TIE {fmt_shape(LT_TIE_LEG, LT_TIE_LEG, LT_TIE_T)} 6061-T6 (gold)", fs=6.2, color="#8A6A20", ha="left", arrow_style="->", font=FONT)
+    leader(ax, *cz(y_clip, -LT_TIE_T), *cz(y_clip + brk, -LT_TIE_LEG), f"L-CLIP {fmt_mm(LT_HBAR_CLIP_L)} of the same angle:\nunder the tie, M8×20 + nyloc,\nwasher each side", fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    leader(ax, *cz(yrc + LT_TIE_RIVET_DYD / 2, LT_TIE_T), xd + 40, csz + CS * 24, f"{LT_TIE_RIVETS}× 97525A425 per tie,\ntie + rail wall ({fmt_mm(round(LT_TIE_T + LT_FRAME_T, 1))})", fs=6.2, color="#CC4422", ha="left", arrow_style="->", font=FONT)
+    leader(ax, *cz(YR0 + LT_FRAME_RHS, -LT_FRAME_RHS / 2), xd + 40, csz - CS * 26, "NEAR / FAR CAGE RAIL\n(Sheet 8)", fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # ── PLAN — housing footprint (200° material, two 100° arcs) + rivets ──────
     pcx, pcz, pr = 820, 10, LT_HOUSING_R / 2
@@ -2119,17 +2193,17 @@ def draw_sheet9():
         f"1. The skin extends to the beam OUTER faces; its top + bottom rows BLIND-RIVET to a rolled steel RIVET RING behind it (SECTION A-A): {fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_T)} A36 angle rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)} on the bore, {LT_HOUSING_RING_N} segments of {LT_HOUSING_RING_ARC:.1f}° (one per 100° arc per end). Top segments hang under the top beam, bottom ones sit on the bottom beam; each is welded to its beam at mid-arc ({fmt_mm(LT_HOUSING_RING_WELD)} fillet). The beams meet the skin only at the notches, so the ring is what the rivets grip. 97525A435 Ø1/8\" 18-8 SS, {fmt_mm(LT_HOUSING_T)} HDPE + {fmt_mm(LT_HOUSING_RING_T)} leg; set from outside.",
         f"2. The two central axle beams PASS THROUGH the wall at 90° + 270° (beam half-span {fmt_num(LT_AXLE_BEAM_SPAN / 2)} > housing R{int(DRUM_D // 2)}), so each extension band is NOTCHED around the beam (≈{fmt_mm(round(2 * LT_BEAM_NOTCH_DEG / 360 * 2 * math.pi * LT_HOUSING_R))} — see Sheet 2). A closed-cell EPDM foam LIGHT-SEAL wraps the beam at each of the 4 notches + a DP8010/silicone bead — a STATIC light-tight seal (beam + housing both fixed). WITHOUT it the notch is a light leak.",
         f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}) through skin + ring leg, {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({LT_HOUSING_RIVETS_PER_ARC} per arc at an even pitch, half a pitch in from each H-mullion — all on the ring and clear of the beam weld; Sheet 2); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
-        f"4. NO WELDED SEAM — the housing is TWO 100° arc panels that SLIDE into {LT_HBAR_N} opening-edge Al H-MULLIONS (DETAIL B; Eagle SGN-113 H-divider). One slot takes the arc-panel edge (full height); the sill/header BAND pieces (glued/riveted) take the opposite slot at top + bottom. Riveted thru the flange + HDPE @ ~{fmt_mm(LT_HBAR_RIVET_PITCH)} — {fmt_in(LT_RIVET_D)} 18-8 SS blind, grip 0.375–0.500in (SKU pending; flange + slot + flange {fmt_mm(LT_HBAR_SLOT + 2 * LT_HBAR_T)}).",
-        f"5. The 4 H-mullions run full height and their ends bolt (1× M{LT_HBAR_END_BOLT}/end via L-clip) to 4 formed-Al SUPPORT STRIPS — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Sheet 8). L-CLIP: {fmt_mm(LT_HBAR_CLIP_L)} of the 1×1×1/8in strip angle; its other leg fixes to the mullion web with {LT_HBAR_CLIP_RIVETS}× {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets (McMaster 97525A425, grip {fmt_mm(round(LT_STRIP_T + LT_HBAR_T, 1))} = clip {fmt_mm(LT_STRIP_T)} + web {fmt_mm(LT_HBAR_T)}; drill #30).",
+        f"4. NO WELDED SEAM — the housing is TWO 100° arc panels that SLIDE into {LT_HBAR_N} opening-edge Al H-MULLIONS (DETAIL B; Eagle SGN-113 H-divider). One slot takes the arc-panel edge (full height); the sill/header BAND pieces (glued/riveted) take the opposite slot at top + bottom. Riveted thru the flange + HDPE @ ~{fmt_mm(LT_HBAR_RIVET_PITCH)} — {fmt_in(LT_RIVET_D)} 18-8 SS blind, McMaster 97525A430 (grip 0.251–0.312in; flange + panel + flange {fmt_mm(round(LT_HBAR_STACK, 1))}).",
+        f"5. The 4 H-mullions run full height and each end is tied to the near or far cage rail by a short MULLION TIE (DETAIL C): {LT_TIE_N} off, {fmt_mm(round(LT_TIE_L))} (short point {fmt_mm(round(LT_TIE_L_SHORT))}) of 1×1×1/8in 6061-T6 angle, inner end mitered {LT_OPENING_DEG // 2}° off square to stand {fmt_mm(LT_TIE_MITER_CLR)} off the mullion. Flat leg on TOP of the bottom rails and UNDER the top rails, upstand away from the drum. L-CLIP: {fmt_mm(LT_HBAR_CLIP_L)} of the same angle on the mullion's OUTER flange, {LT_HBAR_CLIP_RIVETS}× {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets right through clip + mullion + panel / band ({fmt_mm(round(LT_CLIP_STACK, 1))}, McMaster 97525A440), one each side of the web; 1× M{LT_HBAR_END_BOLT}×20 joins it to the tie. Tie rivets hold a 100 lbf push at mid-height of the opening edge at SF {LT_TIE_RIVET_SF:.1f}, the skin's own help ignored.",
         f"6. MID-HEIGHT STIFFENER (optional — field-confirm): each ~{fmt_mm(LT_HOUSING_Z_TOP - LT_HOUSING_Z_BOT)}-tall 100° arc panel is edge-supported only (its two H-mullions + the rivet rings). If the built panel reads floppy, add a mid-height Al angle ring (arc'd to R{int(DRUM_D // 2)}, blind-riveted across the panel, ends on the X-near/far frame rails). Not currently fitted.",
-        "SECTION A–A 7:1 · DETAIL B 7:1 · HOUSING PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
+        "SECTION A–A 7:1 · DETAIL B 7:1 · DETAIL C 2:1 · HOUSING PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
     ]
     draw_notes(ax, notes, X_LO + 930, -320, 14, fs=5, font=FONT, width=650,
                title_color=TITLE_COL, wrap=130)
 
     title_block(ax, f"SHEET 9 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="HOUSING → FRAME ATTACHMENT (OUTER-SKIN FIXING)",
-                scale_note="SECTION 7:1 · DETAIL B 7:1 · HOUSING PLAN 1:2 · ALL DIMS IN mm",
+                scale_note="SECTION 7:1 · DETAIL B 7:1 · DETAIL C 2:1 · HOUSING PLAN 1:2 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "lighttrap-sheet9.png"),
                 dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -2505,7 +2579,7 @@ def draw_sheet13():
                                DRUM_CAGE_YD_R, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T, LT_BBEAM_H,
                                LT_HOUSING_RING_R, LT_HOUSING_RIVET_PITCH, LT_DRUM_HEIGHT, LT_HOUSING_RING_ARC,
                                LT_HOUSING_RING_SEG_L, LT_HOUSING_RING_N, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_DRUM_CHAN_W,
-                               LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_SHELL_ARC, LT_CAP_OD)
+                               LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_COPE, LT_DRUM_CHAN_RIVET_PITCH, LT_SHELL_ARC, LT_CAP_OD)
     R = LT_FRAME_RHS
     post = LT_CAGE_TOP - LT_CAGE_BOT
     x_span = DRUM_CAGE_X1 - DRUM_CAGE_X0
@@ -2528,9 +2602,9 @@ def draw_sheet13():
          f"bottom axle beam, Yd {LT_TLOCK_YD[0]} + {LT_TLOCK_YD[1]} (Sheet 8 Detail L)"),
         ("ALUMINUM", None),
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
-        ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
-        ("H-mullion L-clip", "1×1×1/8in 6061-T6 angle (offcut)", 2 * LT_HBAR_N, f"{LT_HBAR_CLIP_L}", f"M{LT_HBAR_END_BOLT} to the strip, {LT_HBAR_CLIP_RIVETS}× rivets to the mullion (Sheet 9)"),
-        ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"riveted @{LT_DRUM_CHAN_RIVET_PITCH} thru both legs + shell (Sheet 3)"),
+        ("Mullion tie", "1×1×1/8in 6061-T6 angle", LT_TIE_N, f"{round(LT_TIE_L)}", f"one end mitered {LT_OPENING_DEG // 2}° (short point {round(LT_TIE_L_SHORT)}); Sheet 9 Detail C"),
+        ("H-mullion L-clip", "1×1×1/8in 6061-T6 angle", 2 * LT_HBAR_N, f"{LT_HBAR_CLIP_L}", f"ties + clips come from one 8 ft stick (Sheet 9 Detail C)"),
+        ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"inner leg cut back {fmt_mm(LT_DRUM_CHAN_COPE)} each end; riveted @{LT_DRUM_CHAN_RIVET_PITCH} thru both legs + shell (Sheet 3)"),
         ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 4, f"{round(LT_RIM_SEG_L)} arc", f"2 rings at R{fmt_num(LT_CAP_OD / 2)}, each cut in 2 at the stile (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))
@@ -2559,8 +2633,8 @@ def draw_sheet13():
         f"1. Cage section {fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS stock. Square cuts ±0.5mm; posts full height, rails butt between "
         f"the posts, axle beams butt between the X rails; weld every junction all round (Sheet 8). 2×2 SHS total ≈ {shs_total / 1000:.1f} m.",
         f"2. Rivet-ring arc is measured on the heel (R{fmt_num(LT_HOUSING_RING_R)}); roll long and trim each segment to {LT_HOUSING_RING_ARC:.1f}° — "
-        "the ring ends stop 5mm clear of the H-mullion flanges (Sheet 9).",
-        "3. H-mullions and channel-support angles: drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
+        "the ring ends stop 5.5mm clear of the H-mullion flanges (Sheet 9).",
+        "3. H-mullions, ties and L-clips: drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
         f"the arc panels (rivet pitch {LT_HOUSING_RIVET_PITCH}mm nominal along each arc, Sheet 9).",
         "4. HDPE skins and the drum shell are cut from Sheets 2 and 3; the caps and stubs are machined to Sheet 6.",
     ], 0, 30, 3.0, fs=6.4, font=FONT, width=98, wrap=200, title_color=TITLE_COL)

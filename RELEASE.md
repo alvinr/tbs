@@ -69,6 +69,17 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Solid clash check across all materials.** `check_solid_clash.py` reads every part's true shape from the generated
   models and reports any part that runs through another, whatever their colors; a lint gate runs it on every commit. The
   older check compared same-color bounding boxes only.
+- **Four clashes fixed.** The drum's opening-edge channels have their inner leg cut back 36mm at both ends, clearing the
+  caps and rim angles (Light-Trap Sheets 3/13). The spray feed hose leaves the pole 120mm below the T-handle and joins the
+  coiled supply hose (Spray Bar Sheet 7). The first manifold ties sit 208mm from the beam center, so the pipe can bow
+  3mm round the feed tee (Sheet 9). The 5026 fuse block's screws and studs are drawn where its datasheet has them (Electrical Sheet 5).
+- **Housing mullions tied straight to the cage.** The four full-width support angles ran into the cage rails and through the
+  mullions; eight short ties on the rails replace them, saving a stick of angle. New Detail C on Light-Trap Sheet 9.
+- **H-mullions drawn at their true size** (Eagle SGN-113: 34.9 × 7.6mm, 4.8mm slots). The housing panels are now cut 7mm
+  narrower so they stop short of the mullion's web (Light-Trap Sheet 2).
+- **Light-trap rivets matched to their real stacks.** 97525A430 for the shell and mullion flanges, 97525A440 right through
+  the mullion at the end clips.
+- **Right walkway's near end beam notched** round the wall-cleat plate it ran through (Walkway Sheet 3).
 
 ### Research
 

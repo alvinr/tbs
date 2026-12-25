@@ -264,8 +264,8 @@ carriages' outboard edges, 10.5mm and 11.5mm off the tray rims.
 The <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> barbed jets plus the single center feed tee tap directly into the side
 manifold and grip it by their barb ridges. Each jet enters the manifold's outboard side at 3 o'clock, projects sideways and sprays straight down from an orifice about 18mm above the tray floor (Sheet 7); each jet hole is made with the 1/4in barb hole punch (no nozzle drawing exists,
 so the hole is set by the tool). Because the manifold is external, no beam-wall
-drilling is needed. Nylon cable ties hold it to the beam: one pair <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm (one jet pitch) either side of the beam center,
-clear of the feed tee and the ball-joint flange, then every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm out to
+drilling is needed. Nylon cable ties hold it to the beam: one pair <!-- BEGIN fact:spray_manifold_tie_x0_mm -->208<!-- END fact:spray_manifold_tie_x0_mm -->mm (two jet pitches) either side of the beam center,
+which leaves the pipe free to bow 3mm off the beam round the fatter feed tee, the next pair 208mm further out, then every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm out to
 the end jets (Sheet 9). Each tie wraps the beam and the manifold together, a <!-- BEGIN fact:spray_manifold_tie_loop_mm -->179<!-- END fact:spray_manifold_tie_loop_mm -->mm loop, so an 11in tie;
 the head sits on the beam's outboard face, clear of the jets below and the walkway above. Under a tie the
 beam bottom clears the floor by 14.05mm instead of <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm.
@@ -594,7 +594,7 @@ tension along the stud, so the bar is eased along with the pole, not yanked.
 
 A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube, <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm long (Sheet 14), connects from the ball joint
 stud to the telescoping pole. Because the M10 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M10 stud to a **Ø22 spigot**, turned to a slip fit on the measured tube bore (threaded onto the stud, locked with an M10 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
-1/2" flexible hose is zip-tied to the arm tube at ~200mm intervals.
+1/2" flexible hose is zip-tied to the arm tube and pole at ~200mm intervals, and leaves the pole 120mm below the T-handle.
 
 ---
 

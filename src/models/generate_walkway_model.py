@@ -623,9 +623,9 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     poy = -WALL_T - bt if din > 0 else C_WID + WALL_T
     shelf_y = wall_yd if din > 0 else wall_yd - 55
     out = [
-        ruby_box(f"RWk wall cleat plate ({tag})", x - 45, piy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
-        ruby_box(f"RWk wall cleat ext plate ({tag})", x - 45, poy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
-        ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - st, 90, 55, st, color=C_STEEL),
+        ruby_box(f"RWk wall cleat plate ({tag})", x - k.RWK_CLEAT_W / 2, piy, pz0, k.RWK_CLEAT_W, bt, pz1 - pz0, color=C_STEEL),
+        ruby_box(f"RWk wall cleat ext plate ({tag})", x - k.RWK_CLEAT_W / 2, poy, pz0, k.RWK_CLEAT_W, bt, pz1 - pz0, color=C_STEEL),
+        ruby_box(f"RWk wall cleat shelf ({tag})", x - k.RWK_CLEAT_W / 2, shelf_y, shelf_top - st, k.RWK_CLEAT_W, 55, st, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + bt
     wall_bz = (bolt_lo, bolt_hi)                             # 2 HORIZONTAL M12 wall bolts (WF3), both CLEAR of the beam
@@ -850,7 +850,10 @@ def right_walkway_cantilever(include_combined=True, include_grate=True):
         # as two distinct members meeting rather than one fused corner (check_interference.py --solids).
         # NEAR end beam kept at Yd0 (NOT inset to the plate face) so it clears the SV-01/DV-02 near-corner
         # ribbon risers (the Yd10 inset speared them — water F1 fix #2 / option A, 2026-08-18).
-        parts.append(ruby_box(f"RWk end beam Yd{int(ey)}", lx + RWK_BEARER_W, ey, RWK_BEARER_Z0, rx - (lx + RWK_BEARER_W), RWK_BEARER_W, RWK_ARM_TOP - RWK_BEARER_Z0, color=C_STEEL))
+        # Its inner corner is notched round the wall-cleat plate.
+        x0, nx, ny = lx + RWK_BEARER_W, *((k.RWK_END_NOTCH_X, k.RWK_END_NOTCH_YD) if ey == 0 else (0, 0))
+        out = [(x0 + nx, ey), (rx, ey), (rx, ey + RWK_BEARER_W), (x0, ey + RWK_BEARER_W)] + ([(x0, ey + ny), (x0 + nx, ey + ny)] if nx else [])
+        parts.append(ruby_prism(f"RWk end beam Yd{int(ey)}", out, RWK_BEARER_Z0, RWK_ARM_TOP - RWK_BEARER_Z0, color=C_STEEL))
     parts += ibc_cantilever_arms()
     for wall_yd, din, tag in ((0, 1, "near"), (C_WID, -1, "far")):
         parts += _rwk_wall_cleat(tag, lx + RWK_BEARER_W // 2, wall_yd, din)

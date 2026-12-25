@@ -34,7 +34,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_pipe_path, draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
 from tbs_constants import DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import SPRAY_JET_NECK_L, SPRAY_JET_NECK_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP, SPRAY_JET_Y_OFF, SPRAY_JET_TIP_RISE, SPRAY_CARRIAGE_BOTTOM_CLR
-from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE, SPRAY_BAR_Z_TOP
+from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_HOSE_LEAVE, SPRAY_FEED_TEE_OFF, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE, SPRAY_BAR_Z_TOP
 from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CARRIAGE_FOOT_W, SPRAY_CARRIAGE_X0,
                            SPRAY_CHEEK_LEG, SPRAY_CHEEK_T, SPRAY_CHEEK_L, SPRAY_CHEEK_Z0, SPRAY_CHEEK_TOP,
                            SPRAY_CHEEK_HOLE_D, SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_BOLT_EDGE, SPRAY_CHEEK_BOLT_XP,
@@ -1752,7 +1752,7 @@ def draw_sheet7():
     ax_cf.set_xlim(d_xl, d_xr)
     ax_cf.set_ylim(d_yb, d_yt)
     bw2, zc = BEAM / 2, BEAMH / 2                     # beam half-width; manifold CL height (beam bottom = 0)
-    py = bw2 + poly_od_h                              # manifold CL (Yd from the beam CL)
+    py = bw2 + poly_od_h + SPRAY_FEED_TEE_OFF         # manifold CL at the tee (Yd from the beam CL)
     hr, br = SPRAY_FEED_HOSE_OD / 2, SPRAY_FEED_HOSE_ID / 2 + 1.5
     ey = py + SPRAY_FEED_ELBOW_Y                      # elbow corner
     body = SPRAY_FEED_ELBOW_LEG - SPRAY_FEED_BARB_IN
@@ -1768,7 +1768,7 @@ def draw_sheet7():
     ax_cf.add_patch(Rectangle((-SPRAY_JOINT_DOME_D / 2, BEAMH + SPRAY_JOINT_FLANGE_T), SPRAY_JOINT_DOME_D,
                               SPRAY_JOINT_BALL_Z + 8 - SPRAY_JOINT_FLANGE_T, fc="#3A3A40", ec=C_FRAME, lw=0.8,
                               zorder=3.2))
-    # manifold tie beyond the section (the nearest pair sits one jet pitch either side of the CL)
+    # manifold tie beyond the section (the nearest pair, SPRAY_MANIFOLD_TIE_X0 either side of the CL)
     ax_cf.add_patch(Polygon(spray_tie_loop(0, 0, SPRAY_MANIFOLD_TIE_T / 2), closed=True, fill=False, ec=C_TIE,
                             lw=0.9, ls=(0, (4, 2)), zorder=2.5))
     # tee run body (end-on) round the manifold, branch barb +Yd
@@ -1816,7 +1816,7 @@ def draw_sheet7():
 
     # labels
     leader(ax_cf, py, zc - SPRAY_FEED_TEE_D / 2, py + 14, -24,
-           "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH +Yd", fs=5, color=C_FRAME, font=FONT, zorder=20)
+           f"3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH +Yd;\nBODY ON THE BEAM,\nPIPE BOWS {fmt_mm(round(SPRAY_FEED_TEE_OFF))}", fs=5, color=C_FRAME, font=FONT, zorder=20)
     leader(ax_cf, stub0 + SPRAY_FEED_STUB_L / 2, zc - hr, stub0 + 46, zc - 41,
            f"1/2in HOSE STUB, {fmt_mm(SPRAY_FEED_STUB_L)}\n(CUT FROM THE SUPPLY HOSE)", fs=5, color=C_HOSE, font=FONT,
            zorder=20)
@@ -1940,8 +1940,9 @@ def draw_sheet7():
     hose_x = ARM_OD / 2 + HOSE_OD2 / 2       # hose center, tangent to the arm
     hose_l = hose_x - HOSE_OD2 / 2
     hose_r = hose_x + HOSE_OD2 / 2
-    hose_top = arm_z1 + 40                   # hose leaves the arm here, back to BV-06
-    zt_zs = [130, 330, 510]                  # zip-tie loops @ ~200mm along the arm
+    bar_z = pole_z1 + 12                     # T-handle bar CL
+    hose_top = bar_z - SPRAY_HOSE_LEAVE   # hose leaves the pole here, below the T-handle, back to BV-06
+    zt_zs = [130, 330, 530, 730]             # zip-tie loops @ ~200mm along the arm + pole
 
     # beam-top reference strip + manifold + ball joint at the base
     ax_pole.add_patch(Rectangle((p_xl + 5, -60), p_xr - p_xl - 10, 12,
@@ -1985,7 +1986,7 @@ def draw_sheet7():
            "TELESCOPING\nPOOL POLE", fs=5, color=C_FRAME, font=FONT, zorder=20)
     leader(ax_pole, hose_x, 240, p_xr - 50, 270,
            "1/2\" FEED HOSE\n(TANGENT TO ARM)", fs=5, color=C_BLUE, font=FONT, zorder=20)
-    leader(ax_pole, p_xr - 20, hose_top + 46, p_xr - 50, hose_top + 110,
+    leader(ax_pole, hose_x + 24, hose_top + 31, p_xr - 44, hose_top - 30,
            "TO BV-06", fs=5, color=C_BLUE, font=FONT, zorder=20)
     leader(ax_pole, hose_r + 7, zt_zs[1], p_xr - 50, zt_zs[1] + 85,
            "UV-BLACK ZIP-TIE LOOP\n(@ ~200mm)", fs=5, color=C_OUT, font=FONT, zorder=20)
@@ -1993,6 +1994,7 @@ def draw_sheet7():
            "T-HANDLE", fs=5, color=C_FRAME, font=FONT, zorder=20)
     leader(ax_pole, 0, arm_z0, p_xl + 40, 80,
            "BALL JOINT +\nMANIFOLD\n(BEAM TOP)", fs=5, color="#A06000", font=FONT, zorder=20,)
+    draw_dim_v(ax_pole, p_xr - 20, hose_top, bar_z, f"{fmt_mm(SPRAY_HOSE_LEAVE)}", fs=5, font=FONT)
     draw_dim_v(ax_pole, p_xl + 34, zt_zs[0], zt_zs[1], "~200mm", fs=5, font=FONT)
     draw_dim_v(ax_pole, p_xl + 14, arm_z0, arm_z1, f"ARM {fmt_mm(ARM_L)} (SHEET 14)",
                fs=5, font=FONT)
@@ -2252,10 +2254,14 @@ def draw_sheet9():
                f"{fmt_mm(PITCH)}  (NOZZLE PITCH — TYP, {N} NOZZLES)", fs=6.3, font=FONT, above=False)
     draw_dim_h(ax, sx(0), sx(TIES[0]), sz(bz_bot - 540), f"{fmt_mm(TIES[0])}  (1ST TIE)", fs=6.3, font=FONT, above=False)
     ax.plot([sx(TIES[1]), sx(TIES[1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 660)], **WIT)
+    row1, row2 = sz(bz_bot - 440), sz(bz_bot - 540)          # dimension rows: tie to tie, tie to CL
+    ax.plot([sx(TIES[-2])] * 2, [sz(mz - POLY / 2 - 4), row1], **WIT)
+    draw_dim_h(ax, sx(TIES[-2]), sx(TIES[-1]), row1, f"{fmt_mm(TIES[-1] - TIES[-2])}", fs=6.0, font=FONT, above=False)
     draw_dim_h(ax, sx(TIES[0]), sx(TIES[1]), sz(bz_bot - 640),
                f"{fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {SPRAY_MANIFOLD_TIES} TIES, MID-GAP BETWEEN NOZZLES)", fs=6.3, font=FONT, above=False)
     ax.plot([sx(TIES[-1]), sx(TIES[-1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 460)], **WIT)
-    draw_dim_h(ax, sx(TIES[-1]), sx(HALF), sz(bz_bot - 440), f"{fmt_mm(SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", fs=6.0, font=FONT, above=False)
+    ax.plot([sx(TIES[-1])] * 2, [row1, row2], **WIT)
+    draw_dim_h(ax, sx(TIES[-1]), sx(HALF), row2, f"{fmt_mm(SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", fs=6.0, font=FONT, above=False)
     # single center feed callout
     leader(ax, sx(HALF - SPRAY_FEED_TEE_L / 2), sz(mz - SPRAY_FEED_TEE_D / 2), sx(HALF - 700), sz(bz_bot - 300),
            "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", fs=6.5,

@@ -378,6 +378,10 @@ spray_manifold_ties:
   unit: ties
   owner: processing-tray-and-spray-bar.md
 
+spray_manifold_tie_x0_mm:
+  constant: SPRAY_MANIFOLD_TIE_X0
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
 spray_manifold_tie_pitch_mm:
   constant: SPRAY_MANIFOLD_TIE_PITCH
   unit: mm

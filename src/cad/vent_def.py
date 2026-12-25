@@ -176,7 +176,7 @@ def fan_a():
     add = lambda k, *a, **q: out.append(Part(f"{tag}-{k}", *a, **q))
     wall, T, D = t.END_WALL_T, t.FAN_A_BOX_T, t.FAN_A_BOX_D
     leg = K.join(s.square(0, LEG_T, FLANGE / 2), s.rod(LEG_T, -wall, 0, 0, BORE + LEG_T))
-    add("bracket", "Wall bracket with its lip through the hole", K.cut(leg, s.rod(LEG_T + 1, -wall - 1, 0, 0, BORE)), "6061", "", AL)
+    add("bracket", "Wall bracket with its lip through the hole", K.cut(leg, s.rod(LEG_T + 1, -wall - 1, 0, 0, BORE)), "6061", "fan-wall-plate", AL)
     lo, face = -wall, t.FAN_A_BOX_FACE / 2
     box = K.join(s.square(lo, lo - T, t.FAN_A_EXT_FRAME / 2), s.square(lo, lo - D, face))
     cut = s.box(lo - D - 1, lo + 1, -t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_W / 2, -t.LOUVRE_CUT_H / 2, t.LOUVRE_CUT_H / 2)
@@ -196,7 +196,7 @@ def fan_b():
     out, J = fan(tag, s, -1, "b-flange")
     add = lambda k, *a, **q: out.append(Part(f"{tag}-{k}", *a, **q))
     ply, T = t.PANEL_FAN_PLY_T, t.FAN_B_ADAPT_T
-    add("flange", "Duct mounting flange", K.cut(s.square(0, LEG_T, FLANGE / 2), s.rod(-1, LEG_T + 1, 0, 0, BORE)), "steel", "", ST)
+    add("flange", "Duct mounting flange", K.cut(s.square(0, LEG_T, FLANGE / 2), s.rod(-1, LEG_T + 1, 0, 0, BORE)), "6061", "fan-wall-plate", AL)
     a, b = t.FAN_B_ADAPT_W / 2, t.FAN_B_ADAPT_H / 2
     holes = [s.rod(-ply - T - 1, -ply + 1, y, z, STUD_HOLE / 2) for y, z in stud_places()]
     add("adapter", "Louver adapter plate", K.cut(s.box(-ply - T, -ply, -a, a, -b, b), s.box(-ply - T - 1, -ply + 1, -t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_W / 2,

@@ -62,6 +62,7 @@ Each has a before/after picture; the path is under *Details*.
 | 79 | Blue supply pipe along the tray: its five wall clips sit 3mm past the tray rim's face | Move the pipe and clips 5mm toward the wall |  |
 | 80 | Neighboring pipe clips: in eight places their wood blocks overlap, and in ten a screw sits behind the next pipe | One shared block per pair, with the left clip turned round |  |
 | 81 | P-03 and P-05 switch cables: their clips overlap 4mm | Set one clip 20mm higher |  |
+| 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
 
 ### Adopting build123d
 
@@ -727,7 +728,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Turn the duct's wall end out 12mm, cut away at the corners and at Fan B's two M8 bolts. Fix it with 8 M4×8 pan-head screws per fan (`fan-screw-m4x8`, as on the fans) into threads tapped in the 5mm flange, and a sealant bead to keep light out. Three M4 washers under each head keep the tips inside the flange, which lies flat on the wall.
 - **Load:** About 2.5kg of fan and plate on the end of a 300mm duct (estimate): about 40N per screw at a 2g bump.
 - **To buy:** None: 24 of the 100 screws used, and 48 of the M4 washers (`cd-stud-washer-m4`).
-- **Now:** built, with your point about the plate below the lip checked. The screw goes through the lip and is threaded through the full 5mm plate underneath (4.8mm of thread, about 1.2 times the screw's diameter). That plate is what the wall or the ply band holds: 4 drilling screws on Fan A, 2 M8 bolts on Fan B. A nut behind the plate was compared and dropped: it is 3.2mm thick, so it would hold the plate off the wall, and it can't be reached once the plate is up. Screw each duct to its plate on the bench, check that no tip stands past the plate's back, then fit the plate.
+- **Now:** built, with your point about the plate below the lip checked. The screw goes through the lip and is threaded into the 3/16in (4.76mm) aluminum plate underneath, 4mm deep with four washers under the head; the tip can't reach the wall. That plate is what the wall or the ply band holds: 4 drilling screws on Fan A, 2 M8 bolts on Fan B. A nut behind the plate was compared and dropped: it is 3.2mm thick, so it would hold the plate off the wall, and it can't be reached once the plate is up. Screw each duct to its plate on the bench, then fit the plate. Both plates are now in the parts list (`fan-wall-plate`, two 12 × 12in pieces of the adapter plates' stock, $15–25 each estimated).
 
 ### 73. Hinged panel: inside center skin
 
@@ -736,7 +737,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 42 of the same rivets, 17 down each side post and 8 along the top rail, about 120mm apart, with the same DP8010 bead behind the edges. The grip is 6.2mm, close to the rivet's 6.35mm limit, as on the outside skin.
 - **Load:** About 5kg of skin: the spacing is for the light seal, not strength.
 - **To buy:** One more 100-pack of 97525A425 ($13.83): only 13 are spare now.
-- **Now:** built, with one change. The leaf's top rail is only 25mm deep, so it stands 25mm behind this skin and no rivet can reach it. The top 8 go into the drum cage's back rail instead, 66mm lower, 0.8mm behind the skin: press the skin to the rail as they set. The side columns start 58mm from the bottom edge, so they miss the pull handle's feet. The rivets are drawn set. Grip 6.2mm, inside the 6.35mm limit. One more 100-pack bought ($13.83): 529 of 600 used.
+- **Now:** built, with one change. The leaf's top rail is only 25mm deep, so it stands 25mm behind this skin and no rivet can reach it. The top 8 go into the drum cage's back rail instead, 66mm lower, 0.8mm behind the skin: press the skin to the rail as they set. The side columns start 58mm from the bottom edge, so they miss the pull handle's feet. The bead runs up both jambs and across the two back posts and the rail between them, in one unbroken line behind the rivets; that line is the seal, and the 91mm of skin above it seals nothing. The top edge passes nothing in the swing: the nearest fixed part is the door header, 60mm behind it when closed. The rivets are drawn set. Grip 6.2mm, inside the 6.35mm limit. One more 100-pack bought ($13.83): 529 of 600 used.
 
 ### 74. E-stop link and the two solar cables above the power panel
 
@@ -817,6 +818,20 @@ Each has a before/after picture; the path is under *Details*.
 - **To buy:** None.
 - **Now:** nothing changed yet.
 
+### 82. Light round the drum housing
+
+- **Problem:** The light trap was tested as one solid model with the drum in 8 positions, following every open path from the bay's mouth into the container. Four gaps are open in all of them:
+    - **A.** Under each center-zone jamb, 48 × 87mm (Z130–217): the pull-out strip stops at the jamb and the cage starts 51mm further on.
+    - **B.** Under each of the drum's two side seals, 30 × 13mm: the seal stands on the cage rail, but the axle beam beside it is 13mm lower.
+    - **C.** At both ends of the 4 drum brushes, 5mm: the brush stops before it meets the foam ring.
+    - **D.** Up inside the cage's two back posts, which are open at both ends, into the space behind the inside skin's top edge and over it. The jambs are open tubes too.
+- **Since when:** before this branch; found while checking decision 73's top edge.
+- **Choices:** (a) as proposed; (b) A as a loose plywood filler under each jamb, one more part to take out for transport.
+- **Recommendation:** (a). A: run both jambs down 77mm to Z140, level with the cage posts, and make the base brush and its holder 51mm longer at each end (1,064mm). The longer jambs clear everything in the swing by 25mm, as the near back post does today. B: a foam block in each corner. C: slit the foam ring 1-1/4in wide instead of 1in. D: weld a 1/8in cap on the bottom of both posts and both jambs.
+- **Checked:** with all four closed the container is dark in all 8 positions; with any one left open it is not. Gaps up to 3mm were taken as closed by their sealant beads, and the corner zones past the jambs were not part of this test.
+- **To buy:** none expected. The foam rolls, brush (7 ft) and holder (4 ft) are long enough; the caps come from offcuts. The extra 77mm on each jamb comes out of the 335mm and 357mm offcuts on tube sticks 3 and 4.
+- **Now:** nothing changed yet.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -889,7 +904,7 @@ The fixes belong on `tidy-up`.
 | E61 | `generate_electrical_diagram.py:622`, `:2009` | Sheet 2 draws the drum inside the container; wall drawn 3mm thick and 16mm deep, against 30mm in the constants |
 | E62 | Mini-TBS drawing, model and guide | Top flaps hinge on different edges; the model's pinhole plate (50mm) and shutter (90mm) are smaller than the guide's (3in, 4in); the model has no side walls, pinhole opening or armholes |
 | E63 | Corridor front elevation (Plumbing Panel Sheet 1, Electrical Sheet 4); Ventilation Sheet 5 front view | **Drawn mirrored.** Sheet 5's top slot is also 288 × 95mm, not 282 × 93mm |
-| E64 | Ventilation report, parts list and drawings | "10mm" mouth flange means three different things, and at 10mm the M5 × 16 cannot reach its nut; fan A's wall hole must be Ø160, not Ø150; no parts-list line for the 5mm wall bracket or flange; low and full speed listed, but the fans have no speed control |
+| E64 | Ventilation report, parts list and drawings | "10mm" mouth flange means three different things, and at 10mm the M5 × 16 cannot reach its nut; fan A's wall hole must be Ø160, not Ø150; **still open:** the first two. Fixed: both wall plates have a parts line (`fan-wall-plate`), and the report no longer lists two fan speeds |
 | E65 | Spine views and water parts list | BV-06 should be BV-07; "1in PVC" is mostly ½in; spacer block at Z320 (380 in the model); rest rails 1,087mm (1,037mm) |
 | E66 | Chemistry shelf report and Sheet 1 | Clear of the image cone by 445mm and 466mm; it is 442mm. The M8 tee-nut constant does not match its datasheet |
 | E67 | `generate_pinhole_wall_elevation.py:663` | Shelf called "ceiling-hung" (it hinges on the wall); power panel called outside only, but its hood reaches 110mm inside |

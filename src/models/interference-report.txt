@@ -24,7 +24,7 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1586 and their 741 bends, against 9948 parts
+pipes and cables tested=1586 and their 741 bends, against 9980 parts
 pipes or cables through another part=0
 clashes waiting for a decision=13
   [WAITING] Cct E AC line (inverter -> panel GFCI)
@@ -128,7 +128,7 @@ grip-bolt orientation/grip flags: 59  (0 OPEN, 59 sanctioned)  (EDGE = hole < 1.
   FLOATING  Ceiling trunk screw #12 5 (into the top  axis Yd  pierces no structural member @ (2475,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 6 (into the top  axis Yd  pierces no structural member @ (2989,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 7 (into the top  axis Yd  pierces no structural member @ (3503,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
-  FLOATING  Ceiling trunk screw #12 8 (into the top  axis Yd  pierces no structural member @ (4016,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
+  FLOATING  Ceiling trunk screw #12 8 (into the top  axis Yd  pierces no structural member @ (4017,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 9 (into the top  axis Yd  pierces no structural member @ (4530,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 10 (into the top axis Yd  pierces no structural member @ (5044,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 11 (into the top axis Yd  pierces no structural member @ (5558,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow

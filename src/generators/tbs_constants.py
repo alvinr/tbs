@@ -4023,16 +4023,16 @@ DUCT_DEPTH  = 300    # baffle duct depth (mm)
 DUCT_HEIGHT = 200    # baffle duct opening height (mm)
 # Duct → its 5mm wall flange: the duct's wall end turned out into a lip, 8× M4×8 per fan into the flange's own threads
 DUCT_SHEET_T    = 0.85                     # 22 ga galvanized
-FAN_WALL_LEG_T  = 5                        # wall bracket (Fan A) / duct mounting flange (Fan B)
+FAN_WALL_LEG_T  = FAN_ADAPTER_T            # wall bracket (Fan A) / duct mounting flange (Fan B): the same 3/16in 6061-T6 plate (fan-wall-plate)
 DUCT_LIP_W      = 12                       # lip past the duct wall
 DUCT_LIP_HALF   = 95                       # half-length of each side's lip: the corners are cut away for the #12 screws
 DUCT_LIP_NOTCH  = 11                       # half-width of the cut-away at each Fan-B M8 bolt
 DUCT_LIP_SCR_R  = 107                      # screw line off the fan's center line
 DUCT_LIP_SCR_P  = 60                       # screws at ± this along each side
 DUCT_LIP_SCR_L  = 8                        # M4×8 pan head (92005A218)
-DUCT_LIP_WASHER_N, DUCT_LIP_WASHER_T = 3, 0.8   # M4 washers (91166A230) under each head
-DUCT_LIP_THREAD = DUCT_LIP_SCR_L - DUCT_SHEET_T - DUCT_LIP_WASHER_N * DUCT_LIP_WASHER_T   # 4.75 — thread in the flange
-assert FAN_WALL_LEG_T - 0.5 < DUCT_LIP_THREAD < FAN_WALL_LEG_T   # through the flange's thickness, tip short of the wall face
+DUCT_LIP_WASHER_N, DUCT_LIP_WASHER_T = 4, 0.8   # M4 washers (91166A230) under each head
+DUCT_LIP_THREAD = DUCT_LIP_SCR_L - DUCT_SHEET_T - DUCT_LIP_WASHER_N * DUCT_LIP_WASHER_T   # 3.95 — thread in the flange
+assert 0.9 * 4 < DUCT_LIP_THREAD < FAN_WALL_LEG_T - 4 * 0.1       # about one diameter of thread; the tip stays inside the plate even with four thinnest washers
 
 # Shadow margins — distance from fan assembly to nearest cone edge (at worst depth)
 # Fan A: duct extends inward from X=C_LEN wall

@@ -72,7 +72,7 @@ def draw_duct_screw_detail(ax, x0, z0):
     draw_rect(ax, x0 + e(seat), z0 - e(hd / 2), e(hh), e(hd), fc=C_STEEL, lw=0.9, zorder=9)
     ax.text(x0 + e(4), z0 + e(9.5), "DUCT SCREW, BOTH FANS (4:1)", ha="center", va="bottom", fontsize=9.0, color=TITLE_COL, fontweight="bold", zorder=10)
     _leader(ax, x0 + e(seat + 2), z0 + e(2), x0 + e(24), z0 + e(6), f"M4×{fmt_mm(DUCT_LIP_SCR_L)} pan head + {DUCT_LIP_WASHER_N} washers")
-    _leader(ax, x0 + e(2.5), z0 + e(-1), x0 + e(-19), z0 + e(3), f"tapped M4 right through\nthe {fmt_mm(L)} flange: {fmt_mm(round(DUCT_LIP_THREAD, 1))} of\nthread, tip short of the wall")
+    _leader(ax, x0 + e(2.5), z0 + e(-1), x0 + e(-19), z0 + e(3), f"tapped M4 right through\nthe {fmt_in(L)} flange: {fmt_mm(round(DUCT_LIP_THREAD, 1))} of\nthread, tip short of the wall")
     _leader(ax, x0 + e(L + 8), z0 + e(at_duct), x0 + e(22), z0 + e(-13), f"duct wall ({fmt_mm(DUCT_SHEET_T)}) turned out\n{fmt_mm(DUCT_LIP_W)}, sealant behind it")
 
 

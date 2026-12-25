@@ -440,13 +440,14 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
 
 
 def warn_web_models() -> tuple[bool, list[str]]:
-    """Each docs/models3d/<name>.bin was built from the model its dependencies.yml source_hash describes, and from the
-    src/cad definitions as they are now."""
+    """Each docs/models3d/<name>.bin was built from its generator and the src/cad definitions as they are now (not
+    from the dependencies.yml source_hash, which describes the last saved .skp)."""
     import glob
     import gzip
     import hashlib
     import json
     import struct
+    import manifest
     issues, n = [], 0
     for p in sorted(glob.glob(os.path.join(ROOT, "docs", "models3d", "*.bin"))):
         n += 1
@@ -456,10 +457,10 @@ def warn_web_models() -> tuple[bool, list[str]]:
         now = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else None
         for f in [f for f, was in head.get("defs", {}).items() if now(os.path.join(ROOT, "src", "cad", f)) != was]:
             issues.append(f"docs/models3d/{name}.bin was built before src/cad/{f} changed — rebuild: cad/viewer.py {name} --site")
-        if head.get("source") != (_deps().ENTRIES.get(name) or {}).get("source_hash"):
+        if head.get("source") != manifest.compute(name):
             issues.append(f"docs/models3d/{name}.bin is behind the {name} model — rebuild: cad/viewer.py {name} --site "
                           f"(run commands in docs/research.md)")
-    return (not issues), (issues or [f"{n} web model(s) match their source_hash"])
+    return (not issues), (issues or [f"{n} web model(s) match their generator"])
 
 
 def _changed_constants(staged) -> set:

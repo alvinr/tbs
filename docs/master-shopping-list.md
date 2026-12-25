@@ -21,11 +21,11 @@ All prices USD.
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,848 | $3,916 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,714 | $2,733 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $297 | $309 |
-| 8. Cooling & ventilation | $1,193 | $1,343 |
+| 8. Cooling & ventilation | $1,223 | $1,373 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,053** | **~$47,087** |
+| **TOTAL (base build + 50-print run)** | **~$38,083** | **~$47,117** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -57,8 +57,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 100 | $5,982–$6,732 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,916–$5,629 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,115–$4,976 |
-| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 62 | $6,360–$9,302 |
-| **Total** | | **605** | **$38,818–$46,422** |
+| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 63 | $6,390–$9,352 |
+| **Total** | | **606** | **$38,848–$46,472** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -160,12 +160,13 @@ Where each part lives in the container — the pinhole wall between the left and
 | 8in gasketed push-in end cap (cooler inlet closure) | 1 ea | ECMDI | ventilation | pinhole-wall | $10–$20 |
 | [Evaporative cooler](https://www.homedepot.com/p/321429692) (MC18MT) | 1 ea | Local fab | ventilation | pinhole-wall | $109 |
 | Fan adapter plate — 3/16 × 12 × 12in 6061-T6 aluminum plate, one per fan (Fan A + Fan B) | 2 ea | Steel service center | ventilation | whole-container | $30–$50 |
+| Fan wall plate — 3/16 × 12 × 12in 6061-T6 aluminum plate, one per fan (Fan A wall bracket, Fan B duct mounting flange) | 2 ea | Steel service center | ventilation | whole-container | $30–$50 |
 | Fan-A louvre box frame — 1/8 × 24 × 24in 5052-H32 aluminum sheet, folded hat section over the corrugated wall | 1 ea | Steel service center | ventilation | right | $20–$40 |
 | Fan-B louvre adapter plate — 1/8 × 12 × 24in 5052-H32 aluminum sheet, cut 320 × 290mm | 1 ea | Steel service center | ventilation | left | $10–$20 |
 | [Hose clamp (cooler flex → push-in coupling)](https://www.mcmaster.com/4866N35/) (4866N35) | 1 ea | McMaster-Carr | ventilation | pinhole-wall | $7 |
 | [Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm](https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080) (OD172SAP-12HB) | 2 ea | Digi-Key | ventilation | whole-container | $234 |
 | [Weather-resistant louvre with aluminum mesh filter, McMaster 5708N17 (Fan A + Fan B exterior vents)](https://www.mcmaster.com/5708N17/) (5708N17) | 2 ea | McMaster-Carr | ventilation | whole-container | $188 |
-| **ducting-ventilation subtotal** | | | | | **$696–$766** |
+| **ducting-ventilation subtotal** | | | | | **$726–$816** |
 
 ### electrical-distribution
 
@@ -743,7 +744,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,174–$9,278 |
 | McMaster-Carr | 283 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,172–$7,202 |
 | Online Metals | 17 | aluminum, stainless-sheet, steel-structural | $4,871–$5,291 |
-| Steel service center | 32 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,038–$3,737 |
+| Steel service center | 33 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,068–$3,787 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 16 | plastics-sheet, plumbing-fittings | $2,313 |
 | Amazon | 42 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,109–$2,124 |

@@ -22,6 +22,9 @@ group's world AABB, classifies them, and reports:
   5. PIPE OR CABLE THROUGH ANY OTHER PART — every straight run against the true shape of every part (enclosures, hoods,
      clips, blocks, decks). Intended contacts are listed one by one with a reason (_RUN_CONTACTS); real clashes waiting
      for a decision are listed in _RUN_AWAITING and printed on every run (see runs_pass).
+  5b. PARTS THROUGH PARTS — every part's true shape against every other's (parts_pass). Bolts, screws, nuts, washers and
+     rivets are left out. Intended contacts are named with a reason in _PART_ONE_UNIT and _PART_CONTACTS; real clashes
+     waiting for a decision are in _PART_AWAITING.
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
     python3 src/models/check_interference.py --offline construction   # same audit, no SketchUp (regenerated .rb)
@@ -51,7 +54,7 @@ physically wrong — the class that only ever surfaced when a render was eyeball
             PROJECT (shank runs well past the grip — the "bolts projecting past the plates" class).
 """
 import math
-import sys, os, json, re
+import sys, os, json, re, itertools
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sketchup_client import send_ruby
@@ -1155,9 +1158,10 @@ def main():
     cant_hits = cantilever_pass()
     fpw_hits = film_walkway_pass()
     run_hits = runs_pass()
+    part_hits = parts_pass()
     span_hits = span_pass()
     rail_hits = rail_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or run_hits
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or run_hits or part_hits
                  or span_hits or rail_hits) else 0
 
 
@@ -1400,7 +1404,7 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     (r"^Spray-bar supply hose", r"^Pole Handle", "end", "the hose starts at the spray bar's pole handle"),
 ]
 _RUN_AWAITING = [   # real clashes found and not yet resolved: (run, part, decision). Printed on every run; delete a line with its fix.
-    (r"^(E-stop parallel link|Cct E AC line|PV feed \(array)", r"^IP65 enclosure", "decisions 65 + 66"),
+    (r"^(E-stop parallel link|Cct E AC line|PV feed \(array)", r"^IP65 (enclosure|back plate)", "decisions 65 + 66"),
     (r"^E-stop parallel link", r"^Cct E AC line P-clip shim", "decisions 65 + 66"),
     (r"^(E-stop parallel link|PV feed \(MC4)", r"^PV- feed P-clip", "decision 74"),
     (r"^PV-? ?feed \(MC4", r"^E-stop link P-clip", "decision 74"),
@@ -1431,8 +1435,41 @@ def _clip_holds(run, clip, c, v):
     return inside and off[0] <= 1.0
 
 
-def runs_pass():
+def _elbow_rings(g):
+    """The bend's cross-sections, 16 points each, drawn in by the same allowance as a straight run."""
+    P = g["pts"]
+    for i in range(0, len(P) - 15, 16):
+        ring = P[i:i + 16]
+        c = tuple(sum(p[k] for p in ring) / 16 for k in range(3))
+        rad = _len(_sub(ring[0], c))
+        s = max(0.0, rad - _RUN_OPENING_MM) / rad if rad else 0.0
+        yield [c] + [tuple(c[k] + (p[k] - c[k]) * s for k in range(3)) for p in ring[::2]]
+
+
+def _inside_test(g):
     import rb_geometry
+    return rb_geometry.solid(g) or (lambda q: all(g["mn"][i] < q[i] < g["mx"][i] for i in range(3)))
+
+
+def elbows_found(elbows, parts):
+    """Every bend of a pipe or cable against the parts, by the straight runs' rules. An "end" contact also covers the bend at that end."""
+    found = {}
+    for r in elbows:
+        near_ = [g for g in parts if run_base(g["n"]) != run_base(r["n"]) and all(g["mn"][i] < r["mx"][i] and g["mx"][i] > r["mn"][i] for i in range(3))]
+        for g in near_:
+            if any(re.search(a, r["n"]) and re.search(b, g["n"]) for a, b, _, _ in _RUN_CONTACTS):
+                continue
+            inside = _inside_test(g)
+            rings = list(_elbow_rings(r))
+            if "P-clip" in g["n"] and "shim" not in g["n"] and any(_clip_holds(r, g, a[0], _sub(b[0], a[0])) for a, b in (rings[:2], rings[:-3:-1])):
+                continue                                         # its own clip, holding the pipe where the bend ends
+            hits = [ring[0] for ring in rings if any(inside(q) for q in ring)]
+            if hits:
+                found[r["n"], g["n"]] = (_len(_sub(hits[0], hits[-1])), tuple(round(x) for x in hits[len(hits) // 2]))
+    return found
+
+
+def runs_pass():
     src = _OFFLINE or _load_offline("construction")      # the live model gives boxes only; the true shapes are in the .rb
     gs = [g for g in src["g"] if g["n"] and not g["hidden"]]
     axes = [(g, _run_axis(g)) for g in gs]
@@ -1450,7 +1487,7 @@ def runs_pass():
         for g in near_:
             if run_base(g["n"]) == run_base(r["n"]):
                 continue
-            inside = rb_geometry.solid(g) or (lambda q, g=g: all(g["mn"][i] < q[i] < g["mx"][i] for i in range(3)))
+            inside = _inside_test(g)
             ks = [min(max(j / k, 1e-4), 1 - 1e-4) for j in range(k + 1)]
             hit = [u for u in ks if any(inside(_add(q, _scl(v, u))) for q in ring)]
             if not hit:
@@ -1464,9 +1501,11 @@ def runs_pass():
             key, ln = (r["n"], g["n"]), len(hit) / len(ks) * L
             if ln > found.get(key, (0,))[0]:
                 found[key] = (ln, tuple(round(x) for x in _add(c, _scl(v, hit[len(hit) // 2]))))
+    elbows = [g for g, a in axes if g["mesh"] and g["n"].endswith("elbow")]
+    found.update(elbows_found(elbows, parts))
     waiting = {k: why for k in found for a, b, why in _RUN_AWAITING if re.search(a, k[0]) and re.search(b, k[1])}
     new = {k: v for k, v in found.items() if k not in waiting}
-    print(f"pipes and cables tested={len(runs)} against {len(parts)} parts")
+    print(f"pipes and cables tested={len(runs)} and their {len(elbows)} bends, against {len(parts)} parts")
     print(f"pipes or cables through another part={len(new)}")
     for (rn, pn), (ln, q) in sorted(new.items()):
         print(f"  RUN   {rn:58.58s}\n    x  PART  {pn:52.52s} {ln:.0f}mm of it at ({q[0]},{q[1]},{q[2]})")
@@ -1475,6 +1514,115 @@ def runs_pass():
         ln, q = found[rn, pn]
         print(f"  [WAITING] {rn:.58s}\n    x  PART  {pn:52.52s} {ln:.0f}mm of it at ({q[0]},{q[1]},{q[2]}) — {why}")
     return new
+
+
+# Part against part, true shapes. Hardware is left out (the bolt audit and the bolt drawings cover it), as are pipes and cables (above).
+_PART_BITE_MM = 1.0
+_PART_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|nyloc|hook)s?\b|\bM\d+\b", re.I)
+_PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on the pattern belongs to it
+    (r"^(5026|Lug: 5026|Lug: battery - on|Fuse |Busbar|Charge-line Fuse|IP65)", "the fuse box: the enclosure is drawn solid, its contents sit inside"),
+    (r"^Rod end ", "the rod-end joint: ball, race, body, clevis and pin"),
+    (r"^IBC Blue #1 ", "one tote: bottle, cage, pallet and outlet"),
+    (r"^IBC Blue #2 ", "one tote: bottle, cage, pallet and outlet"),
+    (r"^IBC Brown \(developer\) ", "one tote: bottle, cage, pallet and outlet"),
+    (r"^IBC Waste ", "one tote: bottle, cage, pallet and outlet"),
+    (r"^Corner U-channel 9001K936 ", "one U-channel, drawn as a web and two legs"),
+    (r"^Corner rib ", "one angle, drawn as two legs"),
+    (r"^Cheek Angle ", "one angle, drawn as two legs"),
+    (r"^Battery shelf angle ", "one angle, drawn as two legs"),
+    (r"^Cross-member clip ", "one angle, drawn as two legs"),
+    (r"^Cam latch ", "one latch: head, shank, handle arm and grip"),
+    (r"^Lug: battery - post ", "one cable lug"),
+    (r"^End-wall D-ring 3028T31 ", "one lashing ring and its clip"),
+    (r"^(LT )?Pull handle ", "one pull handle"),
+    (r"^3W-DV-01 ", "DV-01 and its adapters"),
+    (r"^(Processing Tray|Tray Seam Lap|Tray Rim|Gutter Wheel Bridge)", "one fiberglass tray: floor, rims, gutter and seam laps are laminated together"),
+    (r"^RWk Long beam inner", "one welded beam, mitered at the crank"),
+    (r"^EPDM ", "seal strips butt at the corners"),
+    (r"^(Arm Tube|Arm Adapter|Arm Clamp Collar)", "the spray arm: tube, adapter and clamp collar"),
+    (r"^(Center Feed|Side Poly Manifold|Water in Manifold|Feed Hose|Nozzle Barb|Manifold )", "the spray manifold: barbs are pushed into the hose, the clamp grips the fold-back"),
+    (r"^(Hub |Pivot |Drum lower bearing|LT Drum bottom stub)", "the pivot post, its bushings, bearings and socketed floor plate"),
+    (r"^LT (Housing|Channel support strip|Handle stile|Rim-angle)", "the light-trap housing and drum: skins slotted and riveted to their strips"),
+    (r"^IBC tote strap \d run", "one strap, drawn in straight lengths"),
+    (r"^X\d .*(camlock adapter|dust cap)", "the dust cap closes over the camlock adapter"),
+]
+_PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
+    (r"^Battery \d strap", r"^(EP plywood backing|Plywood side lip)", "webbing runs in its slot and behind the board"),
+    (r"^Battery \+ link bar", r"^(Battery Contactor|MRBF Main Fuse)", "bolted to both studs"),
+    (r"(Box|box)→frame spacer sleeve", r"^EPDM ", "the sleeve passes through the foam"),
+    (r"^Cam latch 1619A74 shank", r"^(Cam-latch strike doubler|Fixed left )", "through its drilled hole"),
+    (r"^Center Feed Barbed Tee", r"^Spray Beam", "through its hole in the beam"),
+    (r"^Axle Pin", r"^Wheel ", "the axle in its wheel"),
+    (r"^Wheel ", r"^(Processing Tray Floor|Tray Shim Base)", "the bar is drawn 5.5mm low, on a level floor (drawing error E9 in build123d-decisions.md)"),
+    (r"^Zip Tie", r"^(Arm Tube|Feed Hose|Zip Tie)", "pulled tight round the hose and tube; the ties each side of the pole joint touch"),
+    (r"^Pole Handle", r"^(Feed Hose|Telescoping Pole)", "the pole ends in the handle, and the feed hose starts there"),
+    (r"^(EP access panel|MPPT cross-member)", r"^Plywood side lip", "seated in its rebate"),
+    (r"^(D-Ring Holder|End-wall D-ring|IBC .* cage top rail)", r"^IBC tote strap", "the strap through its ring or over the cage"),
+    (r"^Cable Trunking", r"^IBC tote strap", "drawing only: the flat webbing's corner stands 18mm above the cage it lies on"),
+    (r"^Guide bracket", r"^Guide pin", "the pin in its bore"),
+    (r"^Seat dowel", r"^(Saddle seat|U-rail )", "the dowel in its hole"),
+    (r"^ICP-02 Disc", r"^Pinhole aperture", "the aperture is in the disc"),
+]
+_PART_AWAITING = [   # real clashes found and not yet resolved: (part, part, decision)
+    (r"^IP65 enclosure|^Charge-line Fuse", r"^PV\+ feed P-clip", "decisions 65 + 66"),
+    (r"^Battery Contactor", r"^Cct E AC line P-clip", "decisions 65 + 66"),
+    (r"pallet deck$", r"^RWk CJ backing plate", "decision 76"),
+    (r"^IBC Blue #1 pallet deck", r"^Support L-bracket \(near-upper", "decision 77"),
+    (r"^Slot strip near", r"^Transport eye", "decision 78"),
+    (r"^Tray Rim Near", r"^Wall-standoff pipe P-clip", "decision 79"),
+    (r"^Station riser P-clip .*shim", r"^Station riser P-clip .*shim", "decision 80"),
+    (r"^Skid riser P-clip shim", r"^Skid riser P-clip shim", "decision 80"),
+    (r"^Cct C P-03 switch line P-clip", r"^Cct C P-05 switch line P-clip", "decision 81"),
+]
+
+
+def _part_overlap(a, b):
+    """Smallest side and center of the box the two share, when a grid of points in it is inside both true shapes."""
+    lo = [max(a["mn"][i], b["mn"][i]) for i in range(3)]
+    hi = [min(a["mx"][i], b["mx"][i]) for i in range(3)]
+    A, B = _inside_test(a), _inside_test(b)
+    for i, j, k in itertools.product(range(1, 12, 2), repeat=3):
+        q = tuple(lo[n] + (hi[n] - lo[n]) * f / 12 for n, f in enumerate((i, j, k)))
+        if A(q) and B(q):
+            return min(h - l for l, h in zip(lo, hi)), tuple(round((l + h) / 2) for l, h in zip(lo, hi))
+    return None
+
+
+def _pair_reason(table, x, y):
+    return next((why for a, b, why in table if (re.search(a, x) and re.search(b, y)) or (re.search(a, y) and re.search(b, x))), None)
+
+
+def parts_pass():
+    src = _OFFLINE or _load_offline("construction")
+    uniq = {}
+    for g in src["g"]:
+        if g["n"] and not g["hidden"] and not g["mesh"] and not _RUN_NOT_A_PART.search(g["n"]) and not _PART_HARDWARE.search(g["n"]) and not _run_axis(g):
+            uniq.setdefault((g["n"], tuple(round(v) for v in g["mn"] + g["mx"])), g)
+    gs = sorted(uniq.values(), key=lambda g: g["mn"][0])
+    found, waiting = {}, {}
+    for i, a in enumerate(gs):
+        for b in gs[i + 1:]:
+            if b["mn"][0] >= a["mx"][0] - _PART_BITE_MM:
+                break
+            if any(a["mn"][k] >= b["mx"][k] - _PART_BITE_MM or a["mx"][k] <= b["mn"][k] + _PART_BITE_MM for k in (1, 2)):
+                continue
+            x, y = sorted((a["n"], b["n"]))
+            why = _pair_reason(_PART_AWAITING, x, y)
+            if not why and (any(re.search(p, x) and re.search(p, y) for p, _ in _PART_ONE_UNIT) or _pair_reason(_PART_CONTACTS, x, y) or is_sanctioned_solid(x, y)):
+                continue
+            hit = _part_overlap(a, b)
+            if hit:
+                into = waiting if why else found
+                if hit[0] > into.get((x, y), ((0,),))[0][0]:
+                    into[x, y] = (hit, why)
+    print(f"parts tested against each other={len(gs)}")
+    print(f"parts through another part={len(found)}")
+    for (x, y), ((d, q), _) in sorted(found.items()):
+        print(f"  PART  {x:58.58s}\n    x  PART  {y:52.52s} {d:.1f}mm at ({q[0]},{q[1]},{q[2]})")
+    print(f"part clashes waiting for a decision={len(waiting)}")
+    for (x, y), ((d, q), why) in sorted(waiting.items()):
+        print(f"  [WAITING] {x:.58s}\n    x  PART  {y:52.52s} {d:.1f}mm at ({q[0]},{q[1]},{q[2]}) — {why}")
+    return found
 
 
 _CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")

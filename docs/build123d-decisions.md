@@ -59,6 +59,9 @@ Each has a before/after picture; the path is under *Details*.
 | 76 | Walkway arm back plates: 7mm into the lower tote pallets | Cut them 2in wide, flush with the post |  |
 | 77 | Upper near board's lower brackets: 5mm into the Blue #1 pallet | Move the pair up 175mm |  |
 | 78 | Slot strip (from 55): runs 4mm over the transport eye | Notch its lower edge round the eye |  |
+| 79 | Blue supply pipe along the tray: its five wall clips sit 3mm past the tray rim's face | Move the pipe and clips 5mm toward the wall |  |
+| 80 | Pipe clip blocks: in eight places two neighboring wood blocks overlap | One shared block under each pair |  |
+| 81 | P-03 and P-05 switch cables: their clips overlap 4mm | Set one clip 20mm higher |  |
 
 ### Adopting build123d
 
@@ -778,6 +781,35 @@ Each has a before/after picture; the path is under *Details*.
 - **Since when:** decision 55. The panel swing still clears at this point (0 hits): the strip and the eye move together.
 - **Choices:** (a) as proposed; (b) a narrower strip on that side, which leaves too little to rivet to the beam.
 - **Recommendation:** (a). A 62 × 8mm notch in the strip's lower edge, with one rivet moved 10mm. The notch stays over the beam, 17mm below the slot, so no light gets in.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 79. Blue supply pipe at the tray rim
+
+- **Problem:** The pipe runs along the wall, 0.3mm off the tray's near rim. Its five clips reach 3mm past the rim's outside face, so they can't close.
+- **Since when:** by October 2026.
+- **Choices:** (a) as proposed; (b) lower the clips' reach with a thinner clip: the pipe would still touch the rim.
+- **Recommendation:** (a). The pipe and its clip blocks move 5mm toward the wall, which leaves 2mm between clip and rim and 5mm between pipe and rim. The riser to
+  BV-05 moves with it, and so does its opening in the walkway grating. The straight run clears every bracket.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 80. Overlapping clip blocks
+
+- **Problem:** Each pipe clip sits on its own 50mm-wide plywood block. Where two pipes run 34 or 40mm apart, the blocks overlap by 16 or 10mm: three places on the filter
+  skid (X4,380–4,464mm) and five at the valve station in the corridor.
+- **Since when:** 2026-12-19 or earlier.
+- **Choices:** (a) as proposed; (b) cut each block narrower, which leaves too little wood round the screw.
+- **Recommendation:** (a). One block, 84 or 90mm wide, carries both clips. Nothing else is in the way.
+- **To buy:** None; the blocks are plywood offcuts.
+- **Now:** nothing changed yet.
+
+### 81. P-03 and P-05 switch cable clips
+
+- **Problem:** The two cables run 12mm apart and their clips are 16mm wide, at the same height (1,780mm).
+- **Since when:** 2026-12-19 or earlier.
+- **Choices:** (a) as proposed; (b) one clip round both cables, a size not in the parts list.
+- **Recommendation:** (a). The P-03 clip moves up to 1,800mm. Nothing is in the way there.
 - **To buy:** None.
 - **Now:** nothing changed yet.
 

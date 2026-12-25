@@ -24,11 +24,15 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1586 against 9684 parts
+pipes and cables tested=1586 and their 741 bends, against 9684 parts
 pipes or cables through another part=0
-clashes waiting for a decision=11
+clashes waiting for a decision=13
   [WAITING] Cct E AC line (inverter -> panel GFCI)
     x  PART  IP65 enclosure (ghosted, fuse block + busbars)       124mm of it at (2082,33,1226) — decisions 65 + 66
+  [WAITING] Cct E AC line (inverter -> panel GFCI) elbow
+    x  PART  IP65 back plate (removable, ASSUMED 2mm)             5mm of it at (2082,39,1298) — decisions 65 + 66
+  [WAITING] Cct E AC line (inverter -> panel GFCI) elbow
+    x  PART  IP65 enclosure (ghosted, fuse block + busbars)       20mm of it at (2082,59,1304) — decisions 65 + 66
   [WAITING] E-stop parallel link (interior -> exterior E-stop)
     x  PART  Cct E AC line P-clip shim block (ply offcut)         12mm of it at (2066,28,1512) — decisions 65 + 66
   [WAITING] E-stop parallel link (interior -> exterior E-stop)
@@ -49,6 +53,35 @@ clashes waiting for a decision=11
     x  PART  IP65 enclosure (ghosted, fuse block + busbars)       187mm of it at (2052,67,1259) — decisions 65 + 66
   [WAITING] PV- feed (MC4 -> MPPT -)
     x  PART  E-stop link P-clip                                   12mm of it at (1693,70,1884) — decision 74
+parts tested against each other=2464
+parts through another part=0
+part clashes waiting for a decision=13
+  [WAITING] Battery Contactor (ML-RBS)
+    x  PART  Cct E AC line P-clip                                 3.0mm at (2073,38,640) — decisions 65 + 66
+  [WAITING] Cct C P-03 switch line P-clip
+    x  PART  Cct C P-05 switch line P-clip                        4.0mm at (5105,1207,1780) — decision 81
+  [WAITING] Charge-line Fuse (60A, MPPT -> battery)
+    x  PART  PV+ feed P-clip shim block (ply offcut)              3.0mm at (2064,50,1254) — decisions 65 + 66
+  [WAITING] IBC Blue #1 pallet deck
+    x  PART  Support L-bracket (near-upper, 1-1/4×1-1/4×3/16 angl 4.8mm at (4740,1044,1275) — decision 77
+  [WAITING] IBC Brown (developer) pallet deck
+    x  PART  RWk CJ backing plate Yd1046                          7.1mm at (4728,1042,114) — decision 76
+  [WAITING] IBC Waste pallet deck
+    x  PART  RWk CJ backing plate Yd1265.2                        7.1mm at (4728,1320,114) — decision 76
+  [WAITING] IP65 enclosure (ghosted, fuse block + busbars)
+    x  PART  PV+ feed P-clip                                      12.0mm at (2052,67,1254) — decisions 65 + 66
+  [WAITING] IP65 enclosure (ghosted, fuse block + busbars)
+    x  PART  PV+ feed P-clip shim block (ply offcut)              12.0mm at (2052,50,1254) — decisions 65 + 66
+  [WAITING] Skid riser P-clip shim block (ply offcut)
+    x  PART  Skid riser P-clip shim block (ply offcut)            15.6mm at (4422,37,300) — decision 80
+  [WAITING] Slot strip near (1/8in HDPE)
+    x  PART  Transport eye (304)                                  3.2mm at (-2,300,2211) — decision 78
+  [WAITING] Station riser P-clip (X1 drop) shim block (ply offcut)
+    x  PART  Station riser P-clip (draw IBC-2) shim block (ply of 9.6mm at (4961,1281,1690) — decision 80
+  [WAITING] Station riser P-clip (draw IBC-1) shim block (ply offcut)
+    x  PART  Station riser P-clip (fill IBC-1) shim block (ply of 9.6mm at (4783,1281,1390) — decision 80
+  [WAITING] Tray Rim Near
+    x  PART  Wall-standoff pipe P-clip                            2.0mm at (1330,81,55) — decision 79
 unsupported spans (>500mm)=0 new, 1 allowlisted
   [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2358)
 parts inside a container top side rail=0

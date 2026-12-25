@@ -583,7 +583,7 @@ _OFFLINE_BRANCH = "research"               # keep in sync with check_interferenc
 _OFFLINE_COUNTS = ("interferences", "pipe-on-pipe crossings", "pipe butt corners (missing elbow)", "floor sub-plate penetrations",
                    "solids inside a plywood backing", "valve clashes (body, union nut, handle, closed-handle sweep)",
                    "pipes through an electrical part", "parts inside a walkway cantilever",
-                   "film-plane parts in a walkway over the focus travel", "pipes or cables through another part",
+                   "film-plane parts in a walkway over the focus travel", "pipes or cables through another part", "parts through another part",
                    "unsupported spans (>500mm)", "parts inside a container top side rail")
 
 
@@ -671,14 +671,29 @@ def gate_cables_through_parts() -> tuple[bool, list[str]]:
     return True, ["no new pipe or cable through another part"]
 
 
-# Real clashes found but not yet decided stay in check_interference._RUN_AWAITING: they don't block, so they are repeated here.
+def gate_parts_through_parts() -> tuple[bool, list[str]]:
+    rep = _index_text(_INTERFERENCE_REPORT)
+    if rep is None:
+        return True, ["no interference report yet (the routing gate handles its presence)"]
+    m = re.search(r"^parts through another part=(\d+)", rep, re.M)
+    if not m:
+        return False, [f"{_INTERFERENCE_REPORT} has no part-against-part result — re-run the audit and stage it:",
+                       "    python3 src/models/check_interference.py --offline construction --write && git add src/models/interference-report.txt"]
+    if int(m.group(1)):
+        lines = rep[m.start():].splitlines()[1:1 + 2 * int(m.group(1))]
+        return False, ["part(s) through another part — fix, or name the intended contact in check_interference._PART_CONTACTS:"] + \
+                      ["  " + ln.strip() for ln in lines]
+    return True, ["no new part through another part"]
+
+
+# Real clashes found but not yet decided stay in check_interference._RUN_AWAITING / _PART_AWAITING: they don't block, so they are repeated here.
 def warn_clashes_waiting() -> tuple[bool, list[str]]:
     rep = _index_text(_INTERFERENCE_REPORT) or ""
-    m = re.search(r"clashes waiting for a decision=(\d+)", rep)
-    if not m or not int(m.group(1)):
-        return True, []
-    lines = rep[m.end():].splitlines()[1:1 + 2 * int(m.group(1))]
-    return False, [f"{m.group(1)} known pipe/cable clash(es) still in the model, waiting for a decision:"] + ["  " + ln.strip() for ln in lines]
+    lines, total = [], 0
+    for m in re.finditer(r"clashes waiting for a decision=(\d+)", rep):
+        total += int(m.group(1))
+        lines += ["  " + ln.strip() for ln in rep[m.end():].splitlines()[1:1 + 2 * int(m.group(1))]]
+    return not total, [f"{total} known clash(es) still in the model, waiting for a decision:"] + lines if total else []
 
 
 # ── WARNING: un-sanctioned grip-bolt orientation/grip flags ──────────────────
@@ -2055,6 +2070,7 @@ GATES = [
     ("plumbing routing change ships a refreshed interference report", gate_interference_report),
     ("no pipe/cable hanging in free air (unsupported span > 500mm, via interference report)", gate_unsupported_spans),
     ("no new pipe or cable through another part (via interference report)", gate_cables_through_parts),
+    ("no new part through another part (via interference report)", gate_parts_through_parts),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("every subsystem part is in overview + construction (default-include)", gate_aggregate_parts),
@@ -2087,7 +2103,7 @@ WARNINGS = [
     ("optional dep guards use except ImportError (arch/ABI-safe)", warn_narrow_dep_guard),
     ("no local redefinition of a tbs_constants palette color/FONT/BG", warn_local_palette_redef),
     ("grip-bolt orientation/grip flags triaged (--bolts, via interference report)", warn_open_bolt_flags),
-    ("pipe/cable clashes waiting for a decision (via interference report)", warn_clashes_waiting),
+    ("clashes waiting for a decision (via interference report)", warn_clashes_waiting),
     ("no solid inside a plywood backing (via interference report)", warn_ply_intrusions),
     ("one-sided part change (registered part: 3D builder vs 2D sheets)", warn_one_sided_part_change),
     ("purchased parts drawn in 3D: modeled_const + eng-specs datasheet", warn_purchased_part_gaps),

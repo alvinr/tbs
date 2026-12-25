@@ -14,7 +14,7 @@ import sys
 import numpy as np
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.dirname(_HERE), os.path.join(_HERE, "..", "..", "generators")]
+sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
 
 from build123d import (Align, Axis, Box, Color, Compound, Cylinder, Location, Plane, Polyline, Pos, Rectangle,   # noqa: E402
                        RegularPolygon, RigidJoint, extrude, export_gltf, export_step, make_face)

@@ -7,7 +7,7 @@ rewriting this file. Coordinates are mm; angles are degrees from +X, counter-clo
 """
 import math
 
-from build123d import Axis, Compound, Edge, Face, Location, Plane, Rectangle, Solid, Vector, Wire
+from build123d import Axis, Compound, Edge, Face, Location, Plane, Rectangle, Shell, Solid, Vector, Wire
 
 
 def _one(shape):
@@ -52,6 +52,16 @@ def prism(pts, z, h):
 def bar(section, run):
     """Section corners [(x, y, z)] pushed along the vector `run`: tube walls, angles, fillet welds."""
     return Solid.extrude(_face(section), Vector(*run))
+
+
+def shell(loops):
+    """Closed surface from its flat faces."""
+    return _one(Solid(Shell([_face(q) for q in loops])))
+
+
+def lines(pairs, d):
+    """Straight lines as rods of diameter d, for guide geometry that has no thickness."""
+    return Compound([Solid.make_cylinder(d / 2, math.dist(a, b), Plane(origin=a, z_dir=Vector(*b) - Vector(*a))) for a, b in pairs])
 
 
 def turned(profile, a0=0, a1=360):
@@ -123,7 +133,7 @@ def _loops(face, uv):
 
 
 def _section(body, plane, uv):
-    got = body.intersect((plane * Rectangle(9000, 9000)).face())
+    got = body.intersect((plane * Rectangle(30000, 30000)).face())
     return [_loops(f, uv) for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None for f in q.faces()]
 
 

@@ -40,7 +40,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 ### Research
 
 - **build123d proof of concept.** The water model builds as true solids in build123d from the unmodified SketchUp
-  generators (`src/models/poc_build123d/`), with STEP and GLB export, an offline browser viewer and a natively modeled
+  generators (`src/cad/`), with STEP and GLB export, an offline browser viewer and a natively modeled
   wall hanger. The light trap follows with its moving parts: exact swept clearance, a self-hosted viewer that a report page can
   embed, and Sheet 1 cut from the solids. Findings are in `docs/research.md`; the SketchUp workflow is unchanged.
 - **Drum and housing defined once (trial).** One Python definition generates the checks, all 13 light-trap sheets with their fastener

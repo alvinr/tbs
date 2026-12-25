@@ -13,7 +13,7 @@ import sys
 from dataclasses import dataclass, field
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.dirname(_HERE), os.path.join(_HERE, "..", "..", "generators")]
+sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
 
 import kernel as K                                                          # noqa: E402
 import tbs_constants as t                                                   # noqa: E402

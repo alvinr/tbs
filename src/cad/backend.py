@@ -12,7 +12,7 @@ import re
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.dirname(_HERE), os.path.join(_HERE, "..", "..", "generators")]
+sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
 
 from build123d import Axis, Color, Compound, Edge, Face, Plane, Solid, Vector, Wire   # noqa: E402
 import tbs_draw as d                                                        # noqa: E402
@@ -138,6 +138,8 @@ def s_pipe(name, p1, p2, r, **_):
 
 
 def s_elbow(name, A, O, Rc, normal, d_in, theta, r, **_):
+    if Rc <= r:                                                     # bent tighter than its own radius: a mitered corner with a round heel
+        return s_sphere(name, *[a + (o - a) * 0.3 for a, o in zip(A, O)], r)
     tangent = Vector(*normal).cross(Vector(*A) - Vector(*O))        # some callers pass no d_in
     f = Face(Wire([Edge.make_circle(r, Plane(origin=A, z_dir=tangent))]))
     return Solid.revolve(f, math.degrees(theta), Axis(O, normal))

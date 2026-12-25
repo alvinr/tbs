@@ -17,9 +17,17 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - SketchUp is retired at the end. It stays in use until each model has been converted.
   - The self-hosted viewer replaces the Sketchfab embeds, starting with the hinged-panel report.
   - Nothing merges to `main` until the proof of concept works end to end.
-  - One file imports build123d (`kernel.py`). The version is pinned in `poc_build123d/requirements.txt`, for this trial only; it joins the
+  - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt`, for this trial only; it joins the
     project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
 - [ ] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*); its output awaits review.
+- [ ] **Convert every system** (asked for 2026-12-24; owner offline about 36 hours). Decisions go in `docs/build123d-decisions.md`, not the chat.
+  Order of work:
+  1. All 11 models in the web viewer, with today's scenes, tags, labels, cameras and motions. Reference: each generated `.rb` run in plain
+     Ruby against a stand-in SketchUp API, so the comparison needs no SketchUp.
+  2. A shared base any system can use: parts, joints, sections and elevations on any plane, notes, checks.
+  3. Each system: a definition (cut, drilled and welded detail), its sheets generated from it, compared with today's sheets, then adjusted.
+  4. A side-by-side page of today's and the new sheets for each system, plus one for the 3D scenes.
+  Limits while it runs: today's sheets in `docs/assets/`, the reports, SketchUp and Sketchfab are not touched; no merge, no publish.
 - [ ] **Drum questions the trial raised**, for `tidy-up` once decided (each is in today's 3D or parts list, not only in the trial):
   - The two brush holders at the opening edges sit on top of the opening-edge channels: same angle, 40° each side of the opening.
   - The opening-edge channels run the full drum height, so their inner legs cut into both caps and the rim-angle ends.
@@ -55,7 +63,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 
 ### build123d PoC: the water model (2026-12-24)
 
-Code: `src/models/poc_build123d/`, a throwaway spike. It is not registered in `dependencies.yml` and changes no generator.
+Code: `src/cad/`, a throwaway spike. It is not registered in `dependencies.yml` and changes no generator.
 [build123d](https://github.com/build123d/build123d) is an Apache-2.0 Python CAD library on the Open Cascade kernel.
 
 **How it works.** Every model generator draws through the primitives in `tbs_draw.py`. `backend.py` wraps those so each call
@@ -176,15 +184,15 @@ catalog number, a position, a direction and what it passes through; the holes ar
 **Run it** (`$OUT` is any folder outside the repo):
 
 ```bash
-uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python -r src/models/poc_build123d/requirements.txt
-$OUT/v15/bin/python src/models/poc_build123d/drum_check.py
-$OUT/v15/bin/python src/models/poc_build123d/drum_sheets.py --out $OUT
-$OUT/v15/bin/python src/models/poc_build123d/water_b3d.py --out $OUT --check
-$OUT/v15/bin/python src/models/poc_build123d/clash.py --out $OUT
+uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python -r src/cad/requirements.txt
+$OUT/v15/bin/python src/cad/drum_check.py
+$OUT/v15/bin/python src/cad/drum_sheets.py --out $OUT
+$OUT/v15/bin/python src/cad/water_b3d.py --out $OUT --check
+$OUT/v15/bin/python src/cad/clash.py --out $OUT
 # viewer.py also needs a three.js bundle
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)
-$OUT/v15/bin/python src/models/poc_build123d/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap, drum
-$OUT/v15/bin/python src/models/poc_build123d/sweep.py --out $OUT          # --control adds a post it must report
-$OUT/v15/bin/python src/models/poc_build123d/derive_sheet.py --out $OUT
+$OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap, drum
+$OUT/v15/bin/python src/cad/sweep.py --out $OUT          # --control adds a post it must report
+$OUT/v15/bin/python src/cad/derive_sheet.py --out $OUT
 ```

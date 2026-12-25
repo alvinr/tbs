@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""viewer.py — self-hosted 3D viewer for the build123d models: scenes, tags, labels, part picking, section cut and the
-generator's own click-to-animate motion (PoC).
+"""viewer.py — self-hosted 3D viewer for the project's models: scenes, tags, labels, part picking, section cut and the
+generator's own click-to-animate motion.
 
-    python viewer.py water|lighttrap|drum --out DIR --bundle three-bundle.js
+    python viewer.py MODEL --out DIR --bundle three-bundle.js        # any model in dependencies.yml, or drum
 
 Writes <model>.html (one offline file) and web/ (viewer.html + viewer.js shared by every model, one <model>.bin each) for
 a site: <iframe src="viewer.html?m=lighttrap&scene=Overview">.  web/ needs no third-party host.
@@ -23,41 +23,20 @@ import numpy as np
 
 import assembly as A
 import kernel as K
+import models as M
 
 TOL, ANG = 0.4, 0.35
 IDENT = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
 
 
 def _js(formula, own):
-    """A Dynamic Component formula as a JavaScript expression over st["Name.attr"]."""
-    if not re.fullmatch(r"[\w!.<>*+\-() ]+", formula):
+    """A Dynamic Component formula as a JavaScript expression over at("Name.attr"); its angles are degrees."""
+    if not re.fullmatch(r"[\w!.,<>=*/+\-() ]+", formula):
         raise ValueError(f"unsupported formula {formula!r}")
-    return re.sub(r"(?:(\w+)!)?\b([a-z_]\w*)\b", lambda m: f'st["{m[1] or own}.{m[2]}"]', f"({formula})")
-
-
-def _source(ruby):
-    """The model's dependencies.yml source_hash, so lint.py can tell when a published model is behind its generator."""
-    import hashlib
-    import backend as B
-    import manifest
-    return "sha256:" + hashlib.sha256(manifest._canonicalize(B.MARK.sub("", ruby)).encode()).hexdigest()
-
-
-def water():
-    import water_b3d as W
-    import tbs_draw as d
-    ruby, parts, pw = W.build()
-    comps = {}
-    for p in parts:
-        p["node"] = comps.setdefault(p["comp"], len(comps))
-    nodes = [{"name": c, "parent": None, "T": IDENT, "shift": IDENT, "dc": {}} for c in comps]
-    scenes = {m[0]: {"on": json.loads(m[1])} for m in re.findall(r'^scene\(model, "([^"]+)", (\[.*?\])\)$', ruby, re.M)}
-    vec = lambda *v: [float(q.replace(".mm", "")) for q in d.leader_vec(*v).split(",")]
-    labels = [[x, y, z, *vec(dx, dy, dz), text, tag, None]
-              for rows, tag in ((pw.LABEL_POINTS, "Labels"), (pw.LABEL_CONTEXT_POINTS, "Labels Context"))
-              for x, y, z, text, dx, dy, dz in rows]
-    return parts, nodes, scenes, labels, {"title": "Water model", "scene": "Plumbing (labeled)", "source": _source(ruby),
-                                          "eye": [800, 6000, 2300], "at": [2950, 200, 1100]}
+    if set(re.findall(r"([A-Z]{2,})\(", formula)) - {"SIN", "COS", "ABS"}:
+        raise ValueError(f"unsupported function in {formula!r}")
+    f = re.sub(r"--", "- -", formula)
+    return re.sub(r"(?:(\w+)!)?\b([a-z_]\w*)\b", lambda m: f'at("{m[1] or own}.{m[2]}")', f"({f})")
 
 
 # Panel swing in the order of the operating manual §5.5.8-5.5.45, and §1.3 in reverse: (caption, caption in reverse, component, what happens to it, seconds).
@@ -147,7 +126,7 @@ def lighttrap():
         else:
             labels.append([*row[:3], *vec(*row[4:]), row[3], "Labels", None])
     _turn_panel_drum(parts, nodes, loc)
-    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "source": _source(ruby), "steps": _swing_steps(nodes), "locks": LOCKS}
+    return parts, nodes, scenes, labels, {"title": "Light trap", "scene": "Overview", "source": M.source(ruby), "steps": _swing_steps(nodes), "locks": LOCKS}
 
 
 # the generator's own drum, housing, hubs and cage: everything drum_def.py now defines
@@ -192,55 +171,70 @@ def drum():
     return parts + new, nodes, scenes, labels, info | {"title": "Light trap (drum from its definition)", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
 
 
+MOVES = ("x", "y", "z", "rotx", "roty", "rotz", "hidden")
+
+
 def pack(parts, nodes, scenes, labels, info):
-    """→ bytes: gzip of [u32 header length][header JSON, padded][positions f32][indices u32]."""
-    pos, idx, meta = [], [], []
+    """→ bytes: gzip of [u32 header length][header JSON, padded][positions f32][indices u32]. A solid used twice is stored once."""
+    pos, idx, meta, seen = [], [], [], {}
     nv = ni = 0
     for p in parts:
         s = p["solid"]
         if s is None:
             continue
-        v, tri = K.mesh(s, TOL, ANG)
-        v = np.array(v, dtype=np.float32)
-        tri = np.array(tri, dtype=np.uint32).ravel()
-        lo, hi = K.bounds(s)
-        meta.append([p["name"], p["comp"], p["tag"], p["node"], list(p["rgb"]), p["alpha"], nv, len(v), ni, tri.size,
-                     [round(b - a, 1) for a, b in zip(lo, hi)], round(K.volume(s) / 1000, 2)])
-        pos.append(v)
-        idx.append(tri)
-        nv += len(v)
-        ni += tri.size
-    out = []
+        if id(s) not in seen:
+            v, tri = K.mesh(s, TOL, ANG)
+            v = np.array(v, dtype=np.float32)
+            tri = np.array(tri, dtype=np.uint32).ravel()
+            lo, hi = K.bounds(s)
+            seen[id(s)] = [nv, len(v), ni, tri.size, [round(b - a, 1) for a, b in zip(lo, hi)], round(K.volume(s) / 1000, 2)]
+            pos.append(v)
+            idx.append(tri)
+            nv += len(v)
+            ni += tri.size
+        tags = p["tags"] if "tags" in p else [p["tag"]] if p["tag"] else []
+        meta.append([p["name"], p["comp"], tags, p["node"], list(p["rgb"]), p["alpha"], *seen[id(s)], p.get("top", "")])
+    out, calc = [], {}
     for n in nodes:
         dc = n["dc"]
         own = dc.get("_name")
+        for k, f in dc.items():
+            if k.endswith("_formula"):
+                calc[f"{own}.{k[1:-8]}"] = _js(f, own)
         out.append({"name": n["name"], "parent": n["parent"], "T": n["T"], "shift": n["shift"],
-                    **{k: _js(dc[f"_{k}_formula"], own) for k in ("rotz", "hidden") if f"_{k}_formula" in dc}})
+                    **{k: _js(dc[f"_{k}_formula"], own) for k in MOVES if f"_{k}_formula" in dc}})
     motions = [{"node": k, "key": f'{nodes[k]["dc"]["_name"]}.{attr}', "stops": stops, "label": nodes[k]["name"]} for k, attr, stops in A.motions(nodes)]
-    head = json.dumps({"nv": nv, "parts": meta, "nodes": out, "motions": motions, "scenes": scenes, "labels": labels, **info}).encode()
+    head = json.dumps({"nv": nv, "parts": meta, "nodes": out, "motions": motions, "calc": calc, "scenes": scenes, "labels": labels, **info}).encode()
     head += b" " * (-(len(head) + 4) % 4)
-    print(f"{info['title']}: {len(meta)} parts, {ni // 3:,} triangles, {len(motions)} motions")
+    print(f"{info['title']}: {len(meta)} parts, {len(seen)} solids, {ni // 3:,} triangles, {len(motions)} motions, {len(scenes)} scenes, {len(labels)} labels")
     return gzip.compress(struct.pack("<I", len(head)) + head + np.concatenate(pos).tobytes() + np.concatenate(idx).tobytes(), 9)
+
+
+def data(name):
+    return pack(*(SPECIAL[name]() if name in SPECIAL else M.load(name)))
+
+
+SPECIAL = {"lighttrap": lighttrap, "drum": drum}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", choices=("water", "lighttrap", "drum"))
+    ap.add_argument("model")
     ap.add_argument("--out", required=True)
     ap.add_argument("--bundle", required=True)
     ap.add_argument("--site", action="store_true", help="also refresh docs/models3d, which publish.sh copies to the site")
     a = ap.parse_args()
     t = time.time()
-    data = pack(*globals()[a.model]())
+    blob = data(a.model)
     web = os.path.join(a.out, "web")
     os.makedirs(web, exist_ok=True)
     here = os.path.dirname(os.path.abspath(__file__))
     page = open(os.path.join(here, "viewer.html"), encoding="utf-8").read()
     app = open(a.bundle, encoding="utf-8").read() + "\n" + open(os.path.join(here, "viewer.js"), encoding="utf-8").read()
-    one = page.replace("<!--DATA-->", '<script id="blob" type="text/plain">' + base64.b64encode(data).decode() + "</script>")
+    one = page.replace("<!--DATA-->", '<script id="blob" type="text/plain">' + base64.b64encode(blob).decode() + "</script>")
     one = one.replace('<script src="viewer.js"></script>', "<script>" + app.replace("</script", "<\\/script") + "</script>")
     for f, d in ((os.path.join(web, "viewer.html"), page.replace("<!--DATA-->", "").encode()), (os.path.join(web, "viewer.js"), app.encode()),
-                 (os.path.join(web, a.model + ".bin"), data), (os.path.join(a.out, a.model + ".html"), one.encode())):
+                 (os.path.join(web, a.model + ".bin"), blob), (os.path.join(a.out, a.model + ".html"), one.encode())):
         open(f, "wb").write(d)
         print(f"  {f}  {len(d) / 1e6:.2f} MB")
     if a.site:

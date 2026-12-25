@@ -452,7 +452,7 @@ def warn_web_models() -> tuple[bool, list[str]]:
         d = gzip.open(p).read()
         src = json.loads(d[4:4 + struct.unpack("<I", d[:4])[0]]).get("source")
         if src != (_deps().ENTRIES.get(name) or {}).get("source_hash"):
-            issues.append(f"docs/models3d/{name}.bin is behind the {name} model — rebuild: poc_build123d/viewer.py {name} --site "
+            issues.append(f"docs/models3d/{name}.bin is behind the {name} model — rebuild: cad/viewer.py {name} --site "
                           f"(run commands in docs/research.md)")
     return (not issues), (issues or [f"{n} web model(s) match their source_hash"])
 

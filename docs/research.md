@@ -63,7 +63,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 
 ### build123d PoC: the water model (2026-12-24)
 
-Code: `src/cad/`, a throwaway spike. It is not registered in `dependencies.yml` and changes no generator.
+Code: `src/cad/`. It began as a spike and is now the conversion itself (`src/cad/README.md`). It is not yet registered in
+`dependencies.yml` and changes no generator.
 [build123d](https://github.com/build123d/build123d) is an Apache-2.0 Python CAD library on the Open Cascade kernel.
 
 **How it works.** Every model generator draws through the primitives in `tbs_draw.py`. `backend.py` wraps those so each call

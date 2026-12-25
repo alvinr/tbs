@@ -170,6 +170,7 @@ Found while converting. None is fixed here: the fixes belong on `tidy-up`.
 | E27 | `generate_ibc_stacking_diagram.py:379`, `:532` | The front elevation is mirrored against Sheets 1, 3 and 5; a note cites Sheet 7 where the lash rings are on Sheet 8 |
 | E28 | `tbs_constants.py:1841`, `:2283` comments | Say 1512kg and 11; the values are 907 and 12 |
 | E29 | `parts.py:690` | Backing plate given as 60 × 205mm; it is 63.5 × 205.8mm |
+| E30 | Walkway model label | Prints "40×500.475×4.762499999999999mm" for the transition plate; the size needs rounding |
 
 ## What is done
 

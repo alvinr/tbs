@@ -45,6 +45,9 @@ bullets only under its own sub-heading, so merges don't collide here.
   embed, and Sheet 1 cut from the solids. Findings are in `docs/research.md`; the SketchUp workflow is unchanged.
 - **Drum and housing defined once (trial).** One Python definition generates the checks, all 13 light-trap sheets with their fastener
   internals, and the drum in the light-trap web model, with the SketchUp scenes and callouts. Not used by any report yet.
+- **Every system moves to one Python definition (in progress).** The pinhole disc holder, spray bar, processing tray and IBC frame
+  join the drum: each is defined once, and its 2D sheets and its parts in all 3D models come from that. All 11 models open in the
+  self-hosted viewer with their scenes, build steps and motions. Open choices are in `docs/build123d-decisions.md`.
 - **Hinged-panel report: self-hosted 3D model.** The light-trap model is served from the site (`docs/models3d/`) in place of the
   Sketchfab embed. It plays the change to transport mode step by step and interlocks the panel, drum and cargo doors. Each
   scene is zoomed to its own parts, and callouts no longer cover each other.

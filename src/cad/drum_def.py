@@ -282,6 +282,11 @@ def joints():
 MEANT = [(r"foam seal", "foam compressed or crossed by"), (r"Mullion → housing panel fastener/Strip brush|Strip brush/Mullion → housing panel fastener", "bristles bent by"), (r"Strip brush", "bristles bent by"), (r"^Bottom cap/Drum-lock plunger", "M16 thread in its tapped hole")]
 
 
+# the drum, housing, hubs and cage of the 3D generators, which this definition replaces
+SWAP = {"old": r"LT |Drum (frame|top|bottom|upper|lower) |Drum-lock ", "anchor": ("LT Drum C-shell", "shell"),
+        "like": {q: "Drum frame rail" for q in ("post", "rail", "beam", "plate", "weld-plate", "ring-seat", "collar", "bearing", "block")}}
+
+
 def build():
     """→ (parts, joints): every joint's holes cut in the parts it holds."""
     return _drilled(rotor() + housing(), joints())

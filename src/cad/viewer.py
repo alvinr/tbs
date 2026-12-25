@@ -202,6 +202,10 @@ def swapped(name, got):
                 return found[k]
             n, odd = divmod(len(by_name[q]), len(found))         # a model draws its copies one after the other
             return min(by_name[q] if odd else by_name[q][k * n:(k + 1) * n], key=lambda p: math.dist(where[id(p)], at))
+
+        def look(was, rgb, alpha):
+            """A part shown see-through today (the finished work in a later build phase) stays so."""
+            return {"rgb": was["rgb"], "alpha": was["alpha"]} if was["alpha"] < alpha else {"rgb": rgb, "alpha": alpha}
         for k, a in enumerate(found):
             d = [q - h for q, h in zip(K.bounds(a["solid"])[0], home)]
             for p in made:
@@ -210,11 +214,11 @@ def swapped(name, got):
                 body = K.shift(p.solid, d)
                 was = near(fit(p.key, rule["like"]), k, mid(body))
                 kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""
-                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "rgb": _rgb(p.color), "alpha": p.alpha, "solid": body})
+                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "solid": body} | look(was, _rgb(p.color), p.alpha))
             for j in js:
                 body = K.shift(j.solid, d)
                 was = near(fit(j.name, rule["like"]), k, mid(body))
-                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": _rgb(j.cat.get("color", "#B9BDC4")), "alpha": 1.0, "solid": body})
+                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "solid": body} | look(was, _rgb(j.cat.get("color", "#B9BDC4")), 1.0))
         parts = [p for p in parts if not old.match(p["name"])] + new
         info = info | {"swapped": info.get("swapped", []) + [f"{module}: {len(gone)} parts → {len(new)}"]}
     return parts, nodes, scenes, labels, info
@@ -224,7 +228,7 @@ def _rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def"]      # the variable tries one definition alone
+SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def"]      # the variable tries one definition alone
 
 
 def pack(parts, nodes, scenes, labels, info):

@@ -219,5 +219,5 @@ def rod(s):
     v.lead(c.jy + 6, c.jz - 16, 506, 264, f"ROD END 6960T25 (+ boot) — the\n½in bolt (along X, into the page)\nis the TILT axis; the ball tips\n±{t.FP_ROD_END_SWIVEL / 2:g}° for swing", **a)
     v.lead(c.ty + D.T + 5, c.jz - 14, 506, 242, "CLEVIS U (2×2 304 tube ring, F12)\non the bracket; 2× M6×20 flat-head\nfrom the image side + nyloc", color=GOLD, **a)
     v.lead(c.ty + 3, c.jz - 120, 506, 188, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", **a)
-    v.lead(c.ty - 1, D.j5(c)[3][1], 506, 212, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame\nmember)", color=GOLD, **a)
+    v.lead(c.ty - 1, D.j5(c)[3][1], 506, 212, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame\nmember); tip in a blind relief in\nthe ACM (Sheet F8 D)", color=GOLD, **a)
     return v

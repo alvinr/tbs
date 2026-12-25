@@ -33,9 +33,9 @@ Each has a before/after picture; the path is under *Details*.
 | 50 | Walkway brackets (from 25 and 34): move them onto the wall's flats? | Yes, final positions after measuring the container | Y |
 | 51 | Walkway bracket bolts: bring the lower pair closer together? | Yes: ±22mm at most | Y |
 | 52 | Cooler (from 31): turn it 90° against the wall? | Yes | Y - but check the angle of the stay, its not at 90 degress to the pinhole wall as shown |
-| 53 | Other wall bolts that miss a flat: place them after measuring? | Yes | |
-| 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board | |
-| 55 | Hinged panel: close the 15mm slot under the leaf's top rail? | Yes: an HDPE strip across the outside | |
+| 53 | Other wall bolts that miss a flat: place them after measuring? | Yes | Y |
+| 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board |  Y|
+| 55 | Hinged panel: close the 15mm slot under the leaf's top rail? | Yes: an HDPE strip across the outside | Y |
 
 ### Adopting build123d
 
@@ -512,7 +512,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** With one shared wall position, some wall fasteners outside the walkway fall on a slope or ridge: the stay anchors (X1667, 1757), the panel's wall tab (X90), the cooler box (X955), three of the four shelf-leaf and cleat stations, the shelf's eye bolts, one busbar screw, and outer bolts of the four film-rail wall seats. A crush sleeve needs to be within 22mm of a flat's center.
 - **Choices:** (a) measure the container, set the constant, then move each one to the nearest flat or give it a sleeve cut for the ridge; (b) move them now against the placeholder.
 - **Recommendation:** (a). The placeholder may be wrong by up to half a pitch, so moving them now could be wasted work. The stay anchors come first: they hold the panel on the road.
-- **Now:** drawn as designed.
+- **Now:** drawn as designed; the bolts move at checkpoint 2, once the container is measured.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 54. Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short
@@ -520,14 +520,14 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** M6×8 leaves about one full thread in the press nut, so decision 22 cannot be used. The M6×10 tips stand 1.0mm past the frame and press on the backing board.
 - **Choices:** (a) drill 16 holes, Ø8mm, in the backing board at the screw tips; (b) grind 1mm off each M6×10; (c) sink the heads 1mm less, which leaves them 0.5mm proud of the plate.
 - **Recommendation:** (a): it keeps the screws and their full grip. The holes are 25mm in from the frame's edge, behind the magnet strip, so the strip covers them and the muslin never meets them.
-- **Now:** drawn as designed.
+- **Now:** 16 blind holes in the board's back, Ø8mm × 2mm deep: 1mm of clearance past each tip, and 1mm of board left whole on the image side, so no light passes and nothing shows. They sit behind the magnet strip. Drawn on Sheet F8, View D, and in the 3D models.
 
 ### 55. Hinged panel: close the 15mm slot under the leaf's top rail
 
 - **Problem:** The corner-bay top beams and the drum cage stop at Z2234; the top rail starts at Z2249. Nothing covers the 15mm between them, from one side stile to the other (2,007mm). The corner skins stop lower, at Z2190. In the two corner bays daylight passes straight through; in the center it passes behind the top rail and over the inside skin.
 - **Choices:** (a) a 1/8in HDPE strip on the outside face, from skin offcuts, riveted to the top rail and the corner beams and sealed along the roof cap; (b) EPDM foam pressed into the slot; (c) raise the beams and cage to meet the rail.
 - **Recommendation:** (a): no steel changes, and it uses rivets and sealant already on the list. It has to stay under the top seal (Z2262).
-- **Now:** open in the drawings and models.
+- **Now:** a strip in three pieces, joined over the two center jambs, 35 rivets (13 of the 500 on the list are left over) and a black silicone bead. The holes are slots, except the middle one, so the plastic can grow in the heat. It clears the header plate by 11mm shut and passes the full swing check. Drawn on hinged-panel Sheets 3 and 6 and in the 3D models.
 
 
 ## Errors found in today's drawings and models

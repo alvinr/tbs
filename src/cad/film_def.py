@@ -503,7 +503,7 @@ def j5(c):
 
 
 NECK_R, JAM_T, SPACER_OD, CLEVIS_BORE = 8.5, 7.9, 23 / 32 * 25.4, 12.9
-PRESS_D, J5_SUNK = 8.72, 0.5                              # press-fit nut body (94674A609); J5 heads below the gusset's back
+PRESS_D, J5_SUNK = 8.72, t.FP_J5_SUNK                              # press-fit nut body (94674A609); J5 heads below the gusset's back
 
 
 # ── the plane: frame, board, muslin ──
@@ -525,7 +525,9 @@ def plane(ty, P, J, corners, ghost, muslin):
     face, n = ty - LT, t.DIBOND_T
     for k in range(math.ceil((x1 - x0) / STRIP_W)):
         a, b = max(x0 + k * STRIP_W, x0 + LT), min(x0 + (k + 1) * STRIP_W, x1 - LT)
-        add(f"acm-{k}", "ACM backing board", bx(a, b, face - n, face, z0 + LT, z1 - LT), "ACM", "dibond-acm-film", "#1F3B66" if ghost else ACM, alpha=0.14 if ghost else 1)
+        relief = [cyl("y", x, face - t.FP_J5_RELIEF_DEPTH, z, t.FP_J5_RELIEF_D / 2, t.FP_J5_RELIEF_DEPTH + 1) for x, z, _ in holes if a < x < b]
+        board = bx(a, b, face - n, face, z0 + LT, z1 - LT)
+        add(f"acm-{k}", "ACM backing board", K.cut(board, *relief) if relief else board, "ACM", "dibond-acm-film", "#1F3B66" if ghost else ACM, alpha=0.14 if ghost else 1)
     acm = lambda x: "frame-fr-acm-" + str(min(int((x - x0) // STRIP_W), math.ceil((x1 - x0) / STRIP_W) - 1))
     i = t.FP_ACM_SCREW_IN
     spots = [(x0 + q, z1 - i, "top") for q in t.fp_acm_screw_xs(t.FP_FRAME_W)] + [(x, z0 + q, side) for x, side in ((x0 + i, "left"), (x1 - i, "right")) for q in t.fp_acm_screw_xs(t.FP_FRAME_H)]

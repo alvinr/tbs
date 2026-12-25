@@ -86,8 +86,9 @@ def _rows():
         frame_len * RHS_KG_PER_M, (0.0, float(k.DRUM_CY)))
     ext, inn = k.HP_FACE_SKIN_EXT_YD, k.HP_FACE_SKIN_INT_YD
     skins = ((ext[1] - ext[0]) * (k.HP_FACE_SKIN_EXT_Z1 - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_SKIN_NOTCH ** 2
-             + (inn[1] - inn[0]) * (k.PANEL_Z_TOP - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_OPEN_W * (k.HP_FACE_OPEN_Z[1] - k.HP_FACE_OPEN_Z[0])) / 1e6
-    add("A Skins + frame", "HDPE center skins (1/8\")", "2×1/8\" HDPE, personnel opening deducted",
+             + (inn[1] - inn[0]) * (k.PANEL_Z_TOP - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_OPEN_W * (k.HP_FACE_OPEN_Z[1] - k.HP_FACE_OPEN_Z[0])
+             + sum((b - a) * (k.HP_SLOT_STRIP_Z[1] - (k.HP_SLOT_STRIP_CAP_Z if i == 1 else k.HP_SLOT_STRIP_Z[0])) for i, (a, b) in enumerate(k.HP_SLOT_STRIP_YDS))) / 1e6
+    add("A Skins + frame", "HDPE center skins (1/8\")", "2×1/8\" HDPE + the slot strip, personnel opening deducted",
         skins * ts * RHO_HDPE, (0.0, float(k.DRUM_CY)))
 
     # ── B. Fixed Ø800 housing (bolts into panel, swings with it) ──

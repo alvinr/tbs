@@ -92,6 +92,7 @@ from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FR
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_FRAME_T, LT_RIVET_D, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_POST_RIVET_IN, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
+from tbs_constants import HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_RIVET_ZS, hp_slot_strip_rivets
 from tbs_constants import HP_FACE_SKIN_EXT_X, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W, HP_FACE_OPEN_Z, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R
 from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_PANEL_YD
 
@@ -428,6 +429,7 @@ def hinge_panel(seals=True):
     parts.append(corner_beams())
     parts.append(corner_skins())
     parts.append(face_skins())
+    parts.append(slot_strip())
     parts.append(pivot_corner_leaf())
 
     # Center-zone FRAME (hingepanel Sheet 8): two 2×2×0.120 RHS jambs, each butted + welded to a drum-cage
@@ -1414,6 +1416,18 @@ def face_skins():
                  cutouts=[opening, (e0, e0 + n, zn, HP_FACE_SKIN_EXT_Z1), (e1 - n, e1, zn, HP_FACE_SKIN_EXT_Z1)], **look),
         ruby_box("Center-zone face skin interior (1/8in HDPE)", BRACE_RHS, i0, PANEL_FLOOR_GAP, PANEL_SKIN_T, i1 - i0, PANEL_Z_TOP - PANEL_FLOOR_GAP,
                  cutouts=[opening], **look)])
+
+
+def slot_strip():
+    """1/8in HDPE strip on the exterior face over the slot under the leaf top rail (hingepanel Sheet 6): three pieces butted over
+    the jambs, riveted to the top rail and the corner beams; the center one stands on the roof cap."""
+    parts = []
+    for name, (y0, y1) in zip(("near", "center", "far"), HP_SLOT_STRIP_YDS):
+        z0, rows = (HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS[1:]) if name == "center" else (HP_SLOT_STRIP_Z[0], HP_SLOT_STRIP_RIVET_ZS)
+        parts.append(ruby_box(f"Slot strip {name} (1/8in HDPE)", -PANEL_SKIN_T, y0, z0, PANEL_SKIN_T, y1 - y0, HP_SLOT_STRIP_Z[1] - z0, color=C_PLASTIC, alpha=0.6))
+        parts += [ruby_cylinder("Slot strip rivet", -PANEL_SKIN_T - 1, y, z, LT_RIVET_D, 1, axis="x", n=8, color="#C9CCD2")
+                  for y in hp_slot_strip_rivets(y0, y1) for z in rows]
+    return "\n".join(parts)
 
 
 def surround_rivets():

@@ -108,8 +108,8 @@ is slightly lower than the whole-panel figure carried in the
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
 |  | Corner Al stiffener ribs | 1×1×1/8in 6061 angle, 4 vertical, 5.62m | 2.3 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
-|  | HDPE center skins (1/8") | 2×1/8" HDPE, personnel opening deducted | 8.6 |
-| | **A subtotal** | | **77.9** |
+|  | HDPE center skins (1/8") | 2×1/8" HDPE + the slot strip, personnel opening deducted | 8.8 |
+| | **A subtotal** | | **78.2** |
 | **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
 | | **B subtotal** | | **18.5** |
@@ -137,7 +137,7 @@ is slightly lower than the whole-panel figure carried in the
 | | **MOVABLE TOTAL (carried-rotating)** | | **≈264** |
 | | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +6 |
 
-**By material:** steel 190 kg (72%), HDPE 64 kg (24%), plywood 4 kg (2%), EPDM/other 3 kg (1%), aluminum 2 kg (1%).
+**By material:** steel 190 kg (72%), HDPE 65 kg (24%), plywood 4 kg (2%), EPDM/other 3 kg (1%), aluminum 2 kg (1%).
 
 **Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **264 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. The post is fixed at its floor plate and pinned at the roof bracket (§5.5): standing, each end takes 1.3 kN of shear and the floor moment is negligible.
 
@@ -175,7 +175,7 @@ panels, from the shared 18mm exterior sheets rather than a dedicated sheet.
 ### 2.6 HDPE Surround
 
 The center-zone HDPE surround — the skin that wraps the Ø800 light-trap housing and the
-forward B2 punch-out bay — is a 1/8" HDPE assembly of six pieces: the two
+forward B2 punch-out bay — is a 1/8" HDPE box of six pieces: the two
 center-zone panel-face skins (carrying the personnel light-lock opening), the two bay
 side walls, and the upper and lower floor/roof caps. The four walls are extrusion-welded
 at their vertical corners into a box; the caps close its top and bottom. The caps are **plain plates (no
@@ -198,6 +198,12 @@ The same rivet family is used on the light-trap shell.
 
 The exterior face skin lies on the cage's back posts, between the bay walls and under the roof cap, 1mm clear all round, with
 its two top corners notched for the cage's side rails. The interior one lies on the frame between the corner skins' channels.
+
+A **slot strip** closes the 15mm between the corner beams and drum cage below and the leaf's top rail above, from one side stile to
+the other. It is three pieces of the same HDPE on the exterior face, cut from the skin offcuts and butted over the two center-zone
+jambs, with solid steel behind each 4mm joint. The outer two lap the corner beams; the center one stands on the roof cap. All three
+rivet to the top rail and stop just under the top EPDM. The middle hole of each row is round and the rest are slots, so the HDPE can
+grow; a black silicone bead behind the strip, along the roof cap and in the joints keeps the light out (Sheets 3 and 6).
 
 The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).
 The housing cut geometry is shared with Light-Trap Sheet 2, so the surround↔housing
@@ -567,7 +573,7 @@ position. Five light ingress paths are sealed:
 | 1 | Panel perimeter (left/right) → door frame | 1-1/2 × 3/4in EPDM gasket (8694K97) on the panel's exterior face down each **vertical** edge, compressed to the 15mm closed gap by the 2 × McMaster 1619A74 lift-and-turn cam latches (opening edge, top + bottom) against the fixed door frame's stiles. Round the outside of the stiles, the 4mm gap to each corner post is sealed full height with black silicone. (The top edge is path #4, the bottom path #3.) |
 | 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED boxes (the left box, Yd0–173.6, and the far box past the pivot, Yd2293–2362) along vertical cuts. Both are the same 4mm welded steel tube, bolted to the door-frame stiles across the EPDM gap; the strips and spacers sit on the stile faces, 15mm in from the side walls. An EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. The fixed left box and its ply end 6mm short of the swinging stile, which dips about 3mm toward them in the first degree of swing; the seal bulb spans the gap. At the pivot end the leaf's pivot-edge stile swings away from the far box, so the same 6mm gap holds. (Sheet 3, Detail D.) |
 | 3 | Panel bottom → 217mm floor gap | **Pull-out corner apron** (Sheet 16) — a **fixed full-width base** (Z8–130 on the floor-anchor sub-plate, continuous, never moves) + two **removable pull-out strips** at the corner zones (Z130–282, 18mm ext ply); the drum-bay center has no pull-out (the fixed base + the drum's own vertical cage seal it). Each strip locates in a 45° chamfer in the base and butts a ply **lip cleat B1** (a downstand under the leaf); **1590A13 draw latches** hold it — four per strip: two bottom latches (interior, one at each strip end) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its chamfer seat, and two exterior **span latches** (one at each strip end) bridge B1 and a second coplanar batten **B2** on the strip's exterior face, drawing it UP to the leaf/lip on the door side (so nothing projects into the darkroom — this clears the film-plane beam that an interior top latch fouled); the chamfer also gravity-seats the strip; released, nothing passes through the strip or lip, so the strip slips out of the chamfer. EPDM at every joint, flat-black interior. **The strips are removable, not fixed** — the panel swings as a pure horizontal rotation about the vertical pivot (the leaf bottom sweeps sideways at the seal plane, it never lifts), so a fixed apron reaching that plane would block the swing; the pull-out strip is simply absent during the swing (no fold arc) and stows strapped inside. Sheet 16 Details A–F. |
-| 4 | Panel top → door frame | The panel's EPDM top strip (on the leaf top rail, Z2262–2300) compresses on the **header plate**, a ¼ × 4in bar (Z2261–2362.6, face in the frame's landing plane) that covers the gap below the container's door header. The plate is bedded on the header in black polyurethane sealant (Sikaflex-1a, paintable), ends included, and welded light-tight to the stile tops. It clears the drum cage top (Z2234) by 27mm. (Sheet 3 Detail C, Sheet 12 Detail B.) |
+| 4 | Panel top → door frame | The panel's EPDM top strip (on the leaf top rail, Z2262–2300) compresses on the **header plate**, a ¼ × 4in bar (Z2261–2362.6, face in the frame's landing plane) that covers the gap below the container's door header. The plate is bedded on the header in black polyurethane sealant (Sikaflex-1a, paintable), ends included, and welded light-tight to the stile tops. It clears the drum cage top (Z2234) by 27mm. (Sheet 3 Detail C, Sheet 12 Detail B.) Below the rail, the slot strip (§2.6, Sheet 6) closes the 15mm to the corner beams and the drum cage. |
 | 5 | Housing surround → door frame | The Ø800 light-trap housing carries the revolving drum and swings with the panel. A **second EPDM gasket** (same strip) rings the housing aperture (floor gap up to the housing top), concentric **inboard** of the panel-perimeter seal (#1), seated in the door plane. In the closed position it seals the housing surround to the frame all the way around the opening — light-tight. (3D: the `door_frame()` "Housing surround seal", in both the light-trap and overview models.) |
 
 **Seal verification:** The five seals are verified light-tight by a dark-adaptation check
@@ -722,7 +728,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 5 — Interior Pull Handle: mounting detail (handle on rivet-nuts in the RHS frame jamb)**
 ![TBS-001 Hinged Panel — Sheet 5: Pull Handle Mounting Detail](assets/hingepanel-sheet5.png)
 
-**Sheet 6 — HDPE Surround Flat-Pattern Cut Sheets (6 pieces)**
+**Sheet 6 — HDPE Surround Flat-Pattern Cut Sheets (9 pieces)**
 ![TBS-001 Hinged Panel — Sheet 6: HDPE Surround Cut Sheets](assets/hingepanel-sheet6.png)
 
 **Sheet 7 — HDPE Surround: Housing Join & Frame Rivet Details**

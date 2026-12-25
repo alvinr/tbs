@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Hinged panel and film plane, from the build123d decisions.** A riveted, sealed HDPE strip in three pieces closes the 15mm slot under the
+  leaf's top rail. The film plane's backing board has 16 blind relief holes, Ø8 × 2mm deep, behind the corner-bracket screw tips.
 - **IBC frame and water panel fixes, from the build123d decisions.** W1, W2 and W9 are a fillet in the corner and a flush groove weld where
   faces line up, each checked on one fillet alone. The side-board brackets are 1-1/4in angle, so every tee-nut sits wholly on its board. The rear
   panel and the arm's backing plate are chamfered over their welds, three pipe clips moved onto solid board and rigid pipe, the accumulator bands

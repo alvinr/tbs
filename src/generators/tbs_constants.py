@@ -553,6 +553,11 @@ FP_ACM_SCREW_N      = FP_ACM_SCREW_N_TOP + 2 * FP_ACM_SCREW_N_SIDE
 CORNER_PLATE_HOLE_EDGE = 25    # J5 bolts: from the gusset's outer (frame-heel) edge, on the 2in frame leg (mm) — 75mm to the arm's inner edge, 16mm end distance at the far bolt
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
 CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP
+FP_J5_SCREW_L, FP_J5_SUNK = 10, 0.5   # M6×10 flat-head (92125A234); its head sits this far below the gusset's back face (mm)
+FP_J5_TIP = round(FP_J5_SCREW_L + FP_J5_SUNK - CORNER_PLATE_T - FP_ANGLE_T, 2)   # 0.97 — tip past the frame leg, into the ACM
+# Relief for the tip: blind from the ACM's back, so the image-side skin stays whole and light-tight.
+FP_J5_RELIEF_D, FP_J5_RELIEF_DEPTH = 8, 2
+assert FP_J5_RELIEF_DEPTH >= FP_J5_TIP + 0.5 and FP_J5_RELIEF_DEPTH <= DIBOND_T - 1
 # Corner joint = super-swivel ROD END (McMaster 6960T25, datasheet 6960T251) — replaces the Belden U-joint + spin bushing +
 # collar + keyed stubs (2026-12-12). The bolt through the ball lies on the TILT axis (rotation about it is unlimited), so
 # the ±32.5° ball cone only takes swing: max 28.0° over every on-rail pose. The joint centre stays FP_UJ_INSET in.
@@ -2901,6 +2906,29 @@ HP_FACE_SKIN_NOTCH  = BRACE_RHS                                                 
 HP_FACE_SKIN_INT_YD = (HP_JAMB_YD_L + HP_UCH_H + HP_FACE_SKIN_GAP, HP_JAMB_YD_R + BRACE_RHS - HP_UCH_H - HP_FACE_SKIN_GAP)   # (662.9, 1699.1)
 HP_FACE_OPEN_W      = 514      # personnel opening: the drum's 80° passage chord (mm)
 HP_FACE_OPEN_Z      = (PANEL_FLOOR_GAP + 430, PANEL_Z_TOP - 430)                                # (647, 1870)
+# Slot strip (hingepanel Sheet 6): 1/8in HDPE on the exterior face over the 15mm between the corner beams / drum cage and the
+# leaf top rail, stile to stile. Three pieces, butted over the jambs (solid steel behind each joint); the center one stands on
+# the roof cap. Each piece grows from a round hole at its middle, the other holes are slots HP_SKIN_SLOT_L long.
+HP_SLOT_STRIP_Z     = (LT_CAGE_TOP - 25, PANEL_Z_TOP - HP_EPDM_W - 0.4)                          # (2209, 2261.5) — corner pieces: lap the beam, stop under the top EPDM
+HP_SLOT_STRIP_CAP_Z = LT_CAGE_TOP + BAY_WALL_T + HP_FACE_SKIN_GAP                               # 2238.2 — center piece's bottom, on a sealant bead on the roof cap
+HP_SLOT_STRIP_GAP   = 4        # joint between two pieces, sealed (mm)
+HP_SLOT_STRIP_RIVET_ZS = (LT_CAGE_TOP - 15, 2257)                                               # row on the beams · row on the top rail
+HP_SLOT_STRIP_YDS   = (((PANEL_CUT_YD + 25 - BRACE_RHS / 2) + BRACE_RHS - 25, HP_JAMB_YD_L + BRACE_RHS / 2 - HP_SLOT_STRIP_GAP / 2),
+                       (HP_JAMB_YD_L + BRACE_RHS / 2 + HP_SLOT_STRIP_GAP / 2, HP_JAMB_YD_R + BRACE_RHS / 2 - HP_SLOT_STRIP_GAP / 2),
+                       (HP_JAMB_YD_R + BRACE_RHS / 2 + HP_SLOT_STRIP_GAP / 2, PIVOT_YD - BRACE_RHS + 25))   # near · center · far
+
+
+def hp_slot_strip_rivets(y0, y1):
+    """Rivet stations (Yd) along one strip piece: an odd count at ≤120mm, the middle one the round datum hole."""
+    half = (y1 - y0) / 2 - 15
+    n = math.ceil(half / 120)
+    return [round((y0 + y1) / 2 + k * half / n, 1) for k in range(-n, n + 1)]
+
+
+HP_SLOT_STRIP_RIVET_N = sum((1 if i == 1 else 2) * len(hp_slot_strip_rivets(*p)) for i, p in enumerate(HP_SLOT_STRIP_YDS))   # 35
+assert HP_SLOT_STRIP_RIVET_ZS[1] - LT_RIVET_HOLE / 2 >= HP_TOP_RAIL_Z0 + 2 * LT_FRAME_T - 0.1      # on the rail's flat, past its corner radius
+assert HP_SLOT_STRIP_Z[0] > LT_CAGE_TOP - BRACE_RHS + HP_UCH_H + 5                                # clear of the corner skins' top channel
+assert max(b - a for a, b in HP_SLOT_STRIP_YDS) / 2 * HP_SKIN_CTE * HP_SKIN_DT <= (HP_SKIN_SLOT_L - LT_RIVET_HOLE) / 2   # the slots take the growth
 BAY_CAP_W           = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L + 2 * BAY_WALL_T                          # 968.36 — roof + floor caps, across the two bay walls
 HP_UCH_T           = 2.381    # 3/32in wall
 HP_UCH_SLOT        = HP_UCH_W - 2 * HP_UCH_T                      # 3/16in slot the skin floats in

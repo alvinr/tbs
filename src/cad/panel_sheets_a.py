@@ -231,8 +231,9 @@ def sheet3():
     c.lead(-18, 2350, G, 380, f"HEADER PLATE — ¼ × 4in flat bar,\nZ{fmt_num(t.HEADER_PLATE_Z0)}–{fmt_num(t.HEADER_PLATE_Z0 + t.HEADER_PLATE_H)} (Sheet 12 Detail B)")
     c.lead(-9, t.HEADER_PLATE_BOLT_Z, G, 362, f"M10×50 + rivet nut, {len(t.HEADER_PLATE_BOLT_YDS)} along the header")
     c.lead(-7, 2280, G, 350, f"{EPDM} EPDM,\ncompressed to {GAP}")
-    c.lead(20, 2262, G, 332, "Leaf top rail — 2×1×0.120in RHS on edge (Sheet 8)")
-    c.lead(40, 2205, G, 314, "Corner bay top beam — 2×2×0.120in RHS; the skins'\n9001K936 channels end just below (Sheet 20)")
+    c.lead(20, 2262, G, 335, "Leaf top rail — 2×1×0.120in RHS on edge (Sheet 8)")
+    c.lead(-1, 2243, G, 325, "SLOT STRIP — ⅛in HDPE, riveted + sealed (Sheet 6)")
+    c.lead(40, 2205, G, 312, "Corner bay top beam — 2×2×0.120in RHS; the skins'\n9001K936 channels end just below (Sheet 20)")
     # detail D: cut seal
     y, h = 226, 58
     s.text(436, y + h + 2.5, f"plan section at the fixed↔swing joint (Yd{CUT} / Yd{FAR})", fs=6, ha="center", va="bottom", color=C_DIM)
@@ -360,7 +361,7 @@ def stations(v, key):
 
 def sheet6():
     k = 1 / 12
-    s = Sheet(6, "HDPE SURROUND — FLAT-PATTERN CUT SHEETS (6 PIECES)", "DRAWN TO SCALE 1:12 (isotropic) · SCALE OFF THE 500mm BAR")
+    s = Sheet(6, "HDPE SURROUND — FLAT-PATTERN CUT SHEETS (9 PIECES)", "DRAWN TO SCALE 1:12 (isotropic) · SCALE OFF THE 500mm BAR")
     s.title(279, 416, "HDPE SURROUND — FLAT-PATTERN CUT SHEETS  (developed flat; not the assembled bay)", fs=10.5)
     y, H2, half = 208, ZT - ZC, D.OPEN_W / 2
     for x, key, look, q in ((30, "cs-ext", "right", "EXTERIOR FACE SKIN"), (170, "cs-int", "left", "INTERIOR FACE SKIN")):
@@ -412,17 +413,30 @@ def sheet6():
         v.text(CY, CX, "NO CUT-OUT\nhousing skin butts\nthe cap underside\n(caulk seal)", color=C_DIM, bg=True)
         v.dv(x - 6, t.BAY_FRONT_X, 0, fmt_mm(dep), ref=cw[1], right=False)
         v.dh(cw[1], cw[0], y - 4, r1(cw[1] - cw[0]), ref=t.BAY_FRONT_X, above=False)
-    s.scale_bar(330, 100, 500, k, "0        250       500 mm")
+    x = 326
+    for q, (p0, p1) in zip(("far", "center", "near"), reversed(t.HP_SLOT_STRIP_YDS)):
+        zb, sta = t.HP_SLOT_STRIP_CAP_Z if q == "center" else t.HP_SLOT_STRIP_Z[0], t.hp_slot_strip_rivets(p0, p1)
+        v = s.view(x, 116, (p1 - p0 + 24) * k, 8, k, p1 + 12, zb - 12, look="right")
+        v.see([f"ss-{q}"], fasteners=False)
+        mid = x + (p1 - p0 + 24) * k / 2
+        v.dh(p1, p0, 111, fmt_mm(round(p1 - p0, 1)), ref=zb, above=False)
+        v.dv(x - 4, zb, t.HP_SLOT_STRIP_Z[1], fmt_mm(round(t.HP_SLOT_STRIP_Z[1] - zb, 1)), ref=p1, right=False)
+        s.text(mid, 131, f"SLOT STRIP, {q.upper()}", fs=7, bold=True, ha="center")
+        s.text(mid, 127, f"{len(sta)} a row @ {fmt_mm(round(sta[1] - sta[0], 1))}, {1 if q == 'center' else 2} row{'' if q == 'center' else 's'}", fs=5.8, ha="center", color="#7A5A20")
+        x += (p1 - p0 + 24) * k + 20
+    s.scale_bar(330, 88, 500, k, "0        250       500 mm")
     s.text(320, 150, f"Holes: Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)} — caps and walls into the cage rails and posts,\nmouth edge into the angle's upstand.", fs=6.6)
     s.notes(["HDPE SURROUND — FABRICATION NOTES",
              "1. Material: ⅛in black UV-HDPE sheet — US Plastics 46684; interior face flat-black.",
-             "2. 6 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps.",
+             "2. 9 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps · 3 slot-strip pieces (from offcuts).",
              "3. Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
              f"4. Side walls + caps stop at the panel plane ({fmt_mm(dep)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
              f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(t.LT_RIVET_PITCH)} (drill Ø{t.LT_RIVET_HOLE}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, ½in (12.7mm) in (HDPE + angle = 0.250in, 97525A425): drill Ø8 through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
              "6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene.",
              "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
-             "8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels."])
+             "8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels.",
+             f"9. Slot strip: on the exterior face over the {t.LT_CAGE_TOP_CLR}mm slot under the leaf top rail, stile to stile, below the top EPDM. Rivets as note 5: top row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[1])} into the rail, lower row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[0])} into the corner beams. "
+             f"Middle hole of each row Ø{t.LT_RIVET_HOLE}, the others slots {t.HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {t.HP_SLOT_STRIP_GAP}mm joints over the jambs."])
     return s
 
 

@@ -205,7 +205,7 @@ def f7():
 def f8():
     P, J = D.build((), rails=False, muslin=False)
     P2, J2 = D.build(("BL",), rails=False, muslin=False)
-    s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row", "A 1:12 · B 1:1 · C 2:1 (mm)", P, J)
+    s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief", "A 1:12 · B 1:1 · C + D 2:1 (mm)", P, J)
     x0, x1, z0, z1, F = t.FP_FRAME_X_L, t.FP_FRAME_X_R, t.FP_FRAME_Z0, t.FP_FRAME_Z1, ["frame-fr-bottom", "frame-fr-top", "frame-fr-left", "frame-fr-right"]
     k = 1 / 12
     a = about(s, 60, 214, 380, 180, k, (x0 + x1) / 2, (z0 + z1) / 2, "A — FRAME FRONT ELEVATION, from the pinhole side  (1:12; fixed-size rigid rectangle)")
@@ -231,6 +231,12 @@ def f8():
     b.lead(x0 + 30, z0 + 30, 200, 172, "MITER + fillet weld all-round\n(4 corners identical)")
     b.dv(66, z0, z0 + m, f"{fmt_stock(m)} leg", ref=x0)
     b.lead(*D.j5(D.Corner("BL"))[0][:2], 200, 130, f"press-fit nut M6 in Ø{D.PRESS_D},\n2 per member (gusset, F7)")
+    q = D.j5(D.Corner("BL"))[0]
+    r = s.view(466, 84, 34, 64, 2, D.PARK - 7.5, q[1] - 16, "D — J5 RELIEF IN THE ACM (2:1)", look="left")
+    r.cut(q[0], ["frame-fr-bottom", "frame-fr-acm-0", "BL-fr-gusset", "BL-fr-press-nut-0"], fasteners=True)
+    r.lead(D.PARK - t.FP_ANGLE_T - 1, q[1] + 3.6, 506, 140, f"RELIEF HOLE Ø{t.FP_J5_RELIEF_D} × {t.FP_J5_RELIEF_DEPTH}mm\nDEEP, BLIND, from the ACM's\nback, 16 off: one at each J5\ntip ({fmt_mm(t.FP_J5_TIP)} past the leg)")
+    r.lead(D.PARK - t.FP_ANGLE_T - t.DIBOND_T, q[1] - 11, 506, 96, f"image side stays whole\n({t.DIBOND_T - t.FP_J5_RELIEF_DEPTH}mm left), under the\nmagnet strip")
+    r.lead(D.PARK + 5, q[1], 506, 118, "J5 M6×10: gusset +\nframe leg (Sheet F7)")
     s.show(P, J)
     g = s.view(300, 84, 150, 116, 2, D.PARK - 62, z1 - m - 4, look="left")
     s.title(375, 208, "C — MEMBER SECTION + M4 TAP ROW (2:1, top member)")

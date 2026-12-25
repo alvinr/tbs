@@ -33,7 +33,7 @@ from tbs_constants import FP_BR_RAIL_SEAT_T, FP_BR_BEAM_SEAT_T, FP_X_L, FP_X_R, 
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
 from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_LEG, FP_BRAKE_SEAT_TAP_EDGE, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_BRAKE_SEAT_SCREW_L, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END, SKATE_AXLE_TAP_DEPTH, SKATE_AXLE_SCREW_L, SKATE_AXLE_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, SKATE_WEB_CLR
 from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
-from tbs_constants import FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
+from tbs_constants import FP_J5_TIP, FP_J5_SUNK, FP_J5_SCREW_L, FP_J5_RELIEF_D, FP_J5_RELIEF_DEPTH, FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
 from tbs_constants import XSLIDE_X_CARR_FILM, FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_RAIL_LINE_X_R, FP_BR_SEAT_W
 from tbs_constants import RWK_UPSTAND_T, RWK_LOCK_SIDE_L, RWK_LOCK_CLR_D, RWK_LOCK_YD_PLATE, RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH  # noqa: E402
 from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF, M12_NUT_H, M12_NUT_AF  # noqa: E402
@@ -1989,7 +1989,7 @@ def _corner_side_section(ax):
     leader(ax, hg[2] + hg[5], fz + 55, lr, fz + 55, "304 hanger plate — rod end → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, lr, fz + 122, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 70, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 15, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 15, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member);\ntip in a blind relief in the ACM (Sheet F8 D)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty + CORNER_PLATE_T + 4, jz + 14, y0 + 2, jz + 35, "CLEVIS U (2×2 304 tube ring, F12) on the bracket;\n2× M6×20 flat-head from the image side + nyloc", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.annotate("", xy=(y0 + 4, fz + 125), xytext=(y0 + 34, fz + 125), arrowprops=dict(arrowstyle="-|>", color=DIM, lw=1.2))
     ax.text(y0 + 38, fz + 125, "TO PINHOLE", fontsize=5.2, color=DIM, va="center", **FONT)
@@ -3435,11 +3435,30 @@ def sheet_f8():
     draw_dim_h(axC, 0, at, leg + 8, fmt_in(at), fs=5.4, font=FONT)
     axC.text(-18, leg + 22, "C — MEMBER SECTION + M4 TAP ROW", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
 
+    # ── View D — section through one J5 screw: its tip in the blind relief hole in the ACM's back ──────────────────
+    axD = fig.add_axes([0.355, 0.10, 0.19, 0.34]); axD.set_aspect("equal"); axD.axis("off")
+    gp, dt, e = CORNER_PLATE_T, DIBOND_T, CORNER_PLATE_HOLE_EDGE
+    axD.set_xlim(-14, 26); axD.set_ylim(-16, 50)
+    rr, x_acm, tx = FP_J5_RELIEF_D / 2, -at - dt, gp + 2.6
+    axD.add_patch(Polygon([(x_acm, at), (-at, at), (-at, e - rr), (-at - FP_J5_RELIEF_DEPTH, e - rr), (-at - FP_J5_RELIEF_DEPTH, e + rr), (-at, e + rr), (-at, leg), (x_acm, leg)],
+                          closed=True, fc="white", ec=OUT, lw=1.0, hatch="xxx", zorder=3))
+    axD.add_patch(Rectangle((-at, 0), at, leg, fc="white", ec=OUT, lw=1.0, hatch="///", zorder=3))
+    axD.add_patch(Rectangle((0, 0), gp, leg, fc="white", ec=OUT, lw=1.0, hatch="\\\\\\", zorder=3))
+    x_h, x_sh = gp - FP_J5_SUNK, gp - FP_J5_SUNK - 3.3       # head face · head underside (92125A234: Ø12 × 3.3mm)
+    axD.add_patch(Polygon([(x_h - FP_J5_SCREW_L, e - 3), (x_sh, e - 3), (x_h, e - 6), (x_h, e + 6), (x_sh, e + 3), (x_h - FP_J5_SCREW_L, e + 3)], closed=True, fc="#D8D8DC", ec=OUT, lw=1.0, zorder=6))
+    draw_dim_v(axD, x_acm - 3, 0, e, fmt_mm(e), fs=5.4, font=FONT)
+    draw_dim_h(axD, x_acm, -at, -4, f"{dt}mm ACM", fs=5.0, font=FONT, above=False)
+    leader(axD, -at - FP_J5_RELIEF_DEPTH + 0.4, e + rr - 0.4, tx, leg * 0.9, f"RELIEF HOLE {fmt_dia(FP_J5_RELIEF_D)} × {FP_J5_RELIEF_DEPTH}mm\nDEEP, BLIND, from the ACM's\nback, 16 off: one at each J5\ntip ({fmt_mm(FP_J5_TIP)} past the leg)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axD, x_acm, e - leg / 4, tx, e - leg / 4, f"image side stays whole\n({dt - FP_J5_RELIEF_DEPTH}mm left), under the\nmagnet strip", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axD, x_h, e, tx, e + 4, "J5 M6×10 (Sheet F7):\ngusset + frame leg", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    axD.text(-14, -14, f"First + second hole {CORNER_PLATE_HOLE_P0}mm and {CORNER_PLATE_HOLE_P0 + CORNER_PLATE_HOLE_SP}mm from\nthe frame corner on each member", fontsize=5.4, color=OUT, ha="left", va="bottom", **FONT)
+    axD.text(-14, leg + 7 - 2, "D — J5 RELIEF IN THE ACM", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
+
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.90, 0.015]); ax_n.axis("off")   # spacer
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F8 OF F12", drawing_title="MOVEABLE FILM PLANE",
-                subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row",
+                subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief",
                 scale_note="A to scale · B/C enlarged (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)

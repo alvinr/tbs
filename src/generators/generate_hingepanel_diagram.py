@@ -49,7 +49,7 @@ from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH
     APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W,
     APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE,
     APRON_LATCH_IN_BAY, PIVOT_HUB_Z, FLOOR_PLATE_T)
-from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER_Z0, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_FOOT_W,
+from tbs_constants import (HP_SLOT_STRIP_Z, HP_SLOT_STRIP_RIVET_ZS, LT_RIVET_D, HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER_Z0, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_FOOT_W,
     HP_EPDM_W, HP_EPDM_T, HP_EPDM_GAP, HP_STILE_W, PANEL_FLOOR_GAP_SIDE, PANEL_BOTTOM_STEP, LT_FRAME_T,
     HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL, DOOR_FRAME_X0,
     HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS,
@@ -1294,6 +1294,9 @@ def sheet3():
     for xo in (-HP_UCH_W, BRACE_RHS):
         crect(xo, hb0, HP_UCH_W, hch - hb0, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=21)
     crect(0, -BRACE_RHS, HP_TOP_RAIL_D, BRACE_RHS, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=23)                                    # leaf top rail (2×1 on edge)
+    crect(-PANEL_SKIN_T, HP_SLOT_STRIP_Z[0] - PANEL_Z_TOP, PANEL_SKIN_T, HP_SLOT_STRIP_Z[1] - HP_SLOT_STRIP_Z[0], fc=C_PLASTIC, ec=C_OUT, lw=0.9, zorder=24)   # slot strip
+    for z in HP_SLOT_STRIP_RIVET_ZS:
+        crect(-PANEL_SKIN_T - 1, z - PANEL_Z_TOP - LT_RIVET_D / 2, PANEL_SKIN_T + LT_FRAME_T + 3, LT_RIVET_D, fc="#C9CCD2", ec=C_OUT, lw=0.6, zorder=25)
     ax.annotate("", xy=(CX(HEADER_PLATE_X0 - 2), CY(-HP_EPDM_W / 2)), xytext=(CX(-92), CY(-HP_EPDM_W / 2)),
                 arrowprops=dict(arrowstyle="-|>", color="#D08000", lw=1.6), zorder=25)
     ax.plot([CX(HEADER_PLATE_X0)], [CY(-HP_EPDM_W / 2)], marker="x", ms=7, mew=2.2, color="#C02020", zorder=26)
@@ -1305,6 +1308,7 @@ def sheet3():
             ((xw + LT_FRAME_ANCHOR_HEAD_K, hB - 4), (hB - 12, f"M10×{LT_FRAME_ANCHOR_L} + rivet nut, {HEADER_PLATE_BOLT_N} along the header")),
             ((-HP_EPDM_GAP / 2, -HP_EPDM_W / 2), (-22, f"{fmt_shape(HP_EPDM_W, HP_EPDM_T)} EPDM,\ncompressed to {fmt_mm(HP_EPDM_GAP)}")),
             ((HP_TOP_RAIL_D / 2, -BRACE_RHS / 2), (-55, "Leaf top rail — 2×1×0.120in RHS on edge (Sheet 8)")),
+            ((-1, -58), (-71, "SLOT STRIP — ⅛in HDPE, riveted + sealed (Sheet 6)")),
             ((BRACE_RHS / 2, (hb0 + hb1) / 2), (-88, "Corner bay top beam — 2×2×0.120in RHS; the skins'\n9001K936 channels end just below (Sheet 20)"))]:
         _leader(ax, CX(px), CY(ph), CX(92), CY(th), txt, color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
@@ -1555,7 +1559,7 @@ def sheet5():
 #   dimensioned off the panel/bay/drum constants, so the set tracks the housing Ø.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet6():
-    from tbs_constants import (HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W,
+    from tbs_constants import (HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS, HP_SLOT_STRIP_GAP, LT_CAGE_TOP_CLR, hp_slot_strip_rivets, HP_SKIN_SLOT_L, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W,
                                HP_FACE_OPEN_Z, BAY_CAP_W)
     W_CTR   = PANEL_CENTER_W               # layout column width
     H_PANEL = PANEL_Z_TOP - PANEL_FLOOR_GAP   # interior face-skin height (Z217–2300)
@@ -1670,6 +1674,21 @@ def sheet6():
         draw_dim_h(ax, x0, x0 + BAY_CAP_W, yB - 60, f"{fmt_mm(round(BAY_CAP_W, 1))}", fs=6.5, font=FONT)
         draw_dim_v(ax, x0 - 55, yB, yB + BAY_D, f"{fmt_mm(BAY_D)}", fs=6.5, font=FONT, right=False)
 
+    # 7-9 · slot strip under the leaf top rail — three pieces, exterior face
+    xs, ys = 0, -410
+    for i, (nm, (p0, p1)) in enumerate(zip(("NEAR", "CENTER", "FAR"), HP_SLOT_STRIP_YDS)):
+        zb, rows = (HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS[1:]) if i == 1 else (HP_SLOT_STRIP_Z[0], HP_SLOT_STRIP_RIVET_ZS)
+        h, sta = HP_SLOT_STRIP_Z[1] - zb, hp_slot_strip_rivets(p0, p1)
+        blank(xs, ys, p1 - p0, h)
+        for y in sta:
+            for z in rows:
+                ax.add_patch(Circle((xs + y - p0, ys + z - zb), 5, fc="none", ec="#A8763A", lw=0.8, zorder=7))
+        draw_dim_h(ax, xs, xs + p1 - p0, ys - 78, fmt_mm(round(p1 - p0, 1)), fs=6.0, font=FONT)
+        draw_dim_v(ax, xs - 40, ys, ys + h, fmt_mm(round(h, 1)), fs=6.0, font=FONT)
+        ax.text(xs + (p1 - p0) / 2, ys + 185, f"SLOT STRIP, {nm}", ha="center", fontsize=7.2, fontweight="bold", color=C_OUT, **FONT)
+        ax.text(xs + (p1 - p0) / 2, ys + 145, f"{len(sta)} rivets a row @ {fmt_mm(round(sta[1] - sta[0], 1))}, {len(rows)} row{'s' if len(rows) > 1 else ''}", ha="center", fontsize=5.8, color="#A8763A", **FONT)
+        xs += p1 - p0 + 330
+
     # ── scale bar (500mm) ────────────────────────────────────────────────────
     sbx, sby = xW2 + BAY_D - 500, yB + 40
     ax.plot([sbx, sbx + 500], [sby, sby], color=C_OUT, lw=2.2, zorder=9)
@@ -1681,7 +1700,7 @@ def sheet6():
     notes = [
         "HDPE SURROUND — FABRICATION NOTES",
         f"1. Material: {fmt_in(PANEL_SKIN_T)} black UV-HDPE sheet — US Plastics 46684; interior face flat-black.",
-        "2. 6 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps.",
+        "2. 9 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps · 3 slot-strip pieces (from offcuts).",
         "3. Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
         f"4. Side walls + caps stop at the panel plane ({fmt_mm(BAY_D)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
         f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, {fmt_stock(LT_BAY_EDGE_RIVET_IN)} in (HDPE + angle = 0.250in, 97525A425): drill {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
@@ -1689,6 +1708,8 @@ def sheet6():
         "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
         "8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels.",
     ]
+    notes.append(f"9. Slot strip: on the exterior face over the {LT_CAGE_TOP_CLR}mm slot under the leaf top rail, stile to stile, below the top EPDM. Rivets as note 5: top row Z{fmt_num(HP_SLOT_STRIP_RIVET_ZS[1])} into the rail, lower row Z{fmt_num(HP_SLOT_STRIP_RIVET_ZS[0])} into the corner beams. "
+                 f"Middle hole of each row {fmt_dia(LT_RIVET_HOLE)}, the others slots {HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {HP_SLOT_STRIP_GAP}mm joints over the jambs.")
     draw_notes(ax, notes, xW1, yB + BAY_D, spacing=34, fs=6.5, title_fs=7.0,
                color=C_OUT, title_color=C_OUT, width=2400, wrap=110,
                border_color=C_DIM, font=FONT)
@@ -1702,7 +1723,7 @@ def sheet6():
 
     title_block(ax, f"SHEET 6 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="HDPE SURROUND — FLAT-PATTERN CUT SHEETS (6 PIECES)",
+                subtitle="HDPE SURROUND — FLAT-PATTERN CUT SHEETS (9 PIECES)",
                 scale_note="DRAWN TO SCALE (isotropic) · SCALE OFF THE 500mm BAR · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet6.png"), dpi=DIAGRAM_DPI,

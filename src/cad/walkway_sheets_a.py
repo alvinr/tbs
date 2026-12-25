@@ -12,7 +12,7 @@ from walkway_base import ARM_TUBE, EDGE, GREEN, ORANGE, RED, SUPPORT, WELD_C, WW
 
 def sheet1():
     P, J = D.build()
-    s = Sheet(1, "Plan view — bracket layout + left walkway support", f"1:12.5 — BRACKETS AT {fmt_mm(t.WALKWAY_BRACKET_SPACING)} CENTERS", P, J)
+    s = Sheet(1, "Plan view — bracket layout + left walkway support", f"1:12.5 — {len(D.STATIONS)} BRACKETS PER WALL, ON THE WALL FLATS", P, J)
     k = 1 / 12.5
     x0, y0 = 50, 208
     v = s.view(x0, y0, t.C_LEN * k + 8, (t.C_WID + 110) * k, k, -50, -55, look="top")
@@ -55,10 +55,10 @@ def sheet1():
     v.text(t.EP_X + t.EP_W - 30, 95, "EP", fs=5.2, color="#606060", bg=True)
     v.text(t.BA_X + 60, 190, "BATT", fs=5.2, color="#606060", bg=True)
     ex, ey = t.EVAP_STOW_X, t.EVAP_STOW_YD
-    v.rect(ex, ey, t.EVAP_W, t.EVAP_D, fc="#3DAA96", ec="#1A1A1A", lw=1.2, alpha=0.45, zorder=14)
-    for q in (ex + 100, ex + t.EVAP_W - 100):
-        v.line([q, q], [-20, ey + t.EVAP_D + 30], color="#CC6600", lw=1.8, ls=(0, (3, 2)), zorder=18)
-    v.text(ex + t.EVAP_W / 2, ey + t.EVAP_D / 2 - 5, f"EVAP COOLER\nTRANSPORT STOW\n{t.EVAP_W}×{fmt_mm(t.EVAP_D)}", fs=5.4, bold=True, bg=True)
+    v.rect(ex, ey, t.EVAP_STOW_L, t.EVAP_STOW_W, fc="#3DAA96", ec="#1A1A1A", lw=1.2, alpha=0.45, zorder=14)
+    for q in (ey + 100, ey + t.EVAP_STOW_W - 100):
+        v.line(D.STATIONS[1:3], [q, q], color="#CC6600", lw=1.8, ls=(0, (3, 2)), zorder=18)
+    v.text(ex + t.EVAP_STOW_L / 2, ey + t.EVAP_STOW_W / 2, f"EVAP COOLER\nTRANSPORT\nSTOW\n{t.EVAP_STOW_L}×{fmt_mm(t.EVAP_STOW_W)}", fs=5.4, bold=True, bg=True)
     sy, sd = t.SOLAR_REST_FACE_YD, t.SOLAR_N * t.SOLAR_PANEL_T + (t.SOLAR_N - 1) * t.SOLAR_STOW_FOAM
     for n in range(t.SOLAR_N):
         v.rect(t.SOLAR_STOW_X0, sy + n * (t.SOLAR_PANEL_T + t.SOLAR_STOW_FOAM), t.SOLAR_PANEL_L, t.SOLAR_PANEL_T, fc="#3A4A6A", lw=0.8, alpha=0.75, zorder=14)
@@ -92,18 +92,18 @@ def sheet1():
     v.lead(t.RWK_X_UP - 20, t.RWK_UP_YDS[1] + 25, X(4900), Z(1290), "CANTILEVER RECTANGLE\n(2 arms off the IBC uprights +\ncombined corner plates — see Sheet 3)", color="#505058", fs=6, **EDGE)
     v.lead(D.SLIT[1], 470, X(2620), Z(730), f"{fmt_mm(t.SPRAY_BAR_SLIT_W)} SLIT (NEAR + FAR)\nSPRAY BAR POLE PASSAGE\n(SEE SPRAY BAR ASSEMBLY)", color="#CC0000", fs=6, **EDGE)
     v.lead(t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L * 0.88, sy + sd, X(3740), Z(800), f"SOLAR PANELS TRANSPORT STOW\n{t.SOLAR_N}× on edge {t.SOLAR_PANEL_L}×{fmt_mm(t.SOLAR_PANEL_W)},\nfoam between, against 2\nrest rails on the filter-skid ply", fs=6, relpos=(0.55, 0), bbox=dict(fc="white", ec="none", pad=1))
-    v.lead(ex + t.EVAP_W - 100, ey + t.EVAP_D + 20, X(1300), Z(690), "RATCHET STRAPS (×2)\nTO WALL BRACKETS", color="#CC6600", fs=6, relpos=(0.6, 0), bbox=dict(fc="white", ec="none", pad=1))
+    v.lead(ex + t.EVAP_STOW_L + 60, ey + t.EVAP_STOW_W - 100, X(1300), Z(690), "RATCHET STRAPS (×2)\nTO BRACKET ARMS", color="#CC6600", fs=6, relpos=(0.6, 0), bbox=dict(fc="white", ec="none", pad=1))
     # dimensions
     q = y0 - 5
     v.dv(X(110), y1, y1 + t.WALKWAY_W, fmt_mm(t.WALKWAY_W), ref=t.WALKWAY_LEFT_X, right=False, lbl_bg=True)
     v.dv(X(t.WALKWAY_NEAR_WIDE_X_L - 110), y1, t.WALKWAY_ARM_REACH_WIDE, fmt_mm(t.WALKWAY_NEAR_WIDE_W), right=False, lbl_bg=True)
     v.dh(*D.TRANS, Z(560), f"{fmt_mm(D.TRANS[1] - D.TRANS[0])} BUMP-OUT", ref=t.WALKWAY_ARM_REACH_WIDE, lbl_bg=True)
-    v.dh(D.STATIONS[2], D.STATIONS[3], q, f"{fmt_mm(t.WALKWAY_BRACKET_SPACING)} BRACKET SPACING (TYP.)", ref=0, above=False)
+    v.dh(D.STATIONS[2], D.STATIONS[3], q, f"{fmt_mm(D.STATIONS[3] - D.STATIONS[2])} (2 WALL PITCHES, TYP.)", ref=0, above=False)
     # legend + datums, clear of the plan
     legend(s, 215, 190, [(D.GRP, "box", f"Walkway (grated deck) — deck top Z={fmt_mm(t.WALKWAY_H)}"), (ORANGE, (0, (4, 2)), "Transport lift-out — left + near door-end band (dashed)"),
                          ("#E8F0FF", "box", "Processing tray"), ("#B0B0B8", "box", f"Wall bracket ({fmt_in(t.WALKWAY_BRACKET_T)} std)"),
                          ("#CC6644", "box", f"Widened bracket ({fmt_in(t.WALKWAY_WIDE_BRACKET_T)}, {fmt_mm(t.WALKWAY_ARM_REACH_WIDE)} arm)")])
-    legend(s, 322, 190, [(D.DARK, "box", "Floor-leg cantilever bracket (x5, removable grate)"), ("#3DAA96", "box", f"Evap cooler transport stowage ({t.EVAP_W}×{fmt_mm(t.EVAP_D)})"),
+    legend(s, 322, 190, [(D.DARK, "box", "Floor-leg cantilever bracket (x5, removable grate)"), ("#3DAA96", "box", f"Evap cooler transport stowage ({t.EVAP_STOW_L}×{fmt_mm(t.EVAP_STOW_W)})"),
                          ("#FF4444", "box", f"Spray bar slit ({fmt_mm(t.SPRAY_BAR_SLIT_W)}, near + far)"), ("#CC0000", (0, (4, 3)), "Panel swing sweep (transport keep-clear)"),
                          ("#CC6600", (0, (3, 2)), "Ratchet strap (transport securing)")], title="")
     s.text(425, 193, "\n".join(["DATUMS & TOLERANCES", "A  floor plane (all Z)   ·   B  the two long wall faces (all Yd)", f"C  film-plane rail datum  X{fmt_num(t.RAIL_X_L)} / X{fmt_num(t.RAIL_X_R)}  (right corner + combined plate)",

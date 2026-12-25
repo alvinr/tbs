@@ -37,7 +37,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 | Film plane height | <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm (6 ft 10 in) | |
 | Pinhole position | X = <!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm on one 20ft long-side wall, centered on the active film plane | |
 | Nominal film plane | Opposite 20ft long-side wall | flush to wall |
-| Structural ribs | Every <!-- BEGIN fact:container_rib_spacing_mm -->457<!-- END fact:container_rib_spacing_mm -->mm (18 in) along length | Rail mounting points |
+| Wall corrugation | <!-- BEGIN fact:container_corr_pitch_mm -->278<!-- END fact:container_corr_pitch_mm -->mm pitch along length | Rail mounting points |
 
 ---
 

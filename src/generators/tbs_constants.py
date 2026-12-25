@@ -773,6 +773,12 @@ TOP_RAIL_NEAR_YD0 = TOP_RAIL_NEAR_YD1 - CONTAINER_TOP_RAIL                # -30 
 # valley (the inner flat a wall bolt passes, its crush sleeve filling the hollow outside it). CONFIRM ON THE REAL WALL.
 CONTAINER_CORR_CREST, CONTAINER_CORR_WEB, CONTAINER_CORR_VALLEY = 72, 68, 70
 CONTAINER_CORR_PITCH = CONTAINER_CORR_CREST + 2 * CONTAINER_CORR_WEB + CONTAINER_CORR_VALLEY   # 278 — crest to crest
+# Where the side walls' inner flats fall along X: PLACEHOLDER, one flat centered on the pinhole. MEASURE THE CONTAINER and set
+# this before anything that lands on a wall is cut; the bracket stations below follow it.
+CONTAINER_FLAT_X = PH_X
+# Near + far walkway wall-bracket stations, each centered on an inner flat (its crush sleeves need a flat to bear on).
+WALKWAY_BRACKET_XS = tuple(CONTAINER_FLAT_X + n * CONTAINER_CORR_PITCH for n in (-6, -5, -3, -1, 1, 3, 5, 6))   # 774 · 1052 · 1608 · 2164 · 2720 · 3276 · 3832 · 4110
+WALKWAY_BRACKET_SPAN = max(b - a for a, b in zip(WALKWAY_BRACKET_XS, WALKWAY_BRACKET_XS[1:]))   # 556 — longest grate span between brackets
 # Wall through-bolts cross the corrugation's hollow between the wall sheet and the exterior plate that
 # bridges it. A steel crush sleeve fills that gap so the bolt preload clamps plate-sleeve-sheet-leg
 # instead of collapsing the corrugation. Cut each sleeve to the MEASURED depth on install.
@@ -1338,18 +1344,18 @@ assert EVAP_WALL_HOLE_D > EVAP_STUB_OD, "cooler wall hole does not pass the stub
 EVAP_COUPLING_L     = 108   # gasketed 8in push-in coupling on the flex end (spiral coupling, 4-1/4in long)
 EVAP_COUPLING_IN    = EVAP_STUB_L + EVAP_STUB_RECESS   # 59 — pushes in from the outer crest plane to the stub's inner end
 # Physical dimensions (used for transport stowage sizing) — real Hessaire MC18M
-EVAP_W     = 508     # cooler width along X (mm)  — 20 in
+EVAP_W     = 508     # cooler width, along X where it runs outside (mm)  — 20 in
 EVAP_D     = 254     # cooler depth along Yd (mm) — 10 in
 EVAP_H     = 711     # cooler height (mm)         — 28 in
 EVAP_CFM_RATED = 1300  # Hessaire MC18M rated airflow (CFM); run on LOW to match the Ø200 duct (injected via facts.yml cooler_cfm_rated)
 EVAP_WEIGHT_LB = 16    # Hessaire MC18M assembled/dry weight (lb) — datasheet; injected via facts.yml cooler_weight_lb
 EVAP_WEIGHT_KG = round(EVAP_WEIGHT_LB * 0.4536)   # = 7 kg (derived; cooler_weight_kg)
-# Transport stowage — on near walkway grating, in the widened section.
-# rev10: moved deeper (was 1200) to clear the panel SWING sweep, which reaches
-# X≈1395 in the near-walkway Yd band; 1450 gives margin (cooler X1450–1958,
-# inside the wide section X1155–2629).  Lighter unit now (16 lb / Hessaire MC18M).
-EVAP_STOW_X    = 1450    # stowage left edge X (mm)
-EVAP_STOW_YD   = 0       # against pinhole wall (Yd=0)
+# Transport stowage — on the widened near walkway, its narrow side along X, midway between the 2nd and 3rd wall brackets. It goes
+# in after the panel is parked and comes out before the panel swings back. Clear of the bottom transport stay by over 200mm.
+EVAP_STOW_L    = EVAP_D  # stowed size along X (mm)
+EVAP_STOW_W    = EVAP_W  # stowed size along Yd (mm)
+EVAP_STOW_X    = round((WALKWAY_BRACKET_XS[1] + WALKWAY_BRACKET_XS[2] - EVAP_STOW_L) / 2)   # 1203 — stowage left edge X (mm)
+EVAP_STOW_YD   = 2       # off the pinhole wall (mm)
 EVAP_STOW_Z    = 160     # sits on raised grating surface (WALKWAY_H 140 + 20mm pad) [+10 for 25mm grate]
 
 # ── Inverter — Circuit E 12V→120V AC for the evaporative cooler ───────────────
@@ -1417,7 +1423,7 @@ PP_DUPLEX   = (227, PP_INLET[1] + PP_INLET[3] / 2 - PP_INLET_COVER[1] / 2 - PP_C
 
 # ── Pinhole wall face (Y = 0, shadow-free) ────────────────────────────────────
 EP_X       = 1829    # electrical panel/column left edge X (mm). The column right edge (EP_X + EP_COL_W = 2229)
-                     # sits inside the widened walkway band (X1055–3083); the BV-05 handle swing (X2252) is the
+                     # sits inside the widened walkway band (WALKWAY_NEAR_WIDE_X_L–X_R); the BV-05 handle swing (X2252) is the
                      # next thing to the right, so the column can't grow past ~+20 more. Clears the pinhole (X2399).
                      # The transport-stay anchor follows: `wall_anchors()` clamps its right edge
                      # to ≤ EP_X−15 (X≤1814) so it stays clear of the column. [walkway-punchout fit]
@@ -2593,7 +2599,7 @@ PRINTS_LQG_MONTH_W1      = math.ceil(1000 / WASH1_TO_WASTE_L)                   
 # without wading through the wet processing tray.
 #
 # Wall-cantilevered bracket design (rev 8, updated rev 9): triangular gusset
-# brackets bolted to container wall structural ribs at 457mm (18") centers.
+# brackets bolted to the container wall's inner flats (WALKWAY_BRACKET_XS).
 # Each bracket is an 8mm steel plate right-triangle gusset: 150mm vertical leg
 # bolted to wall rib, 300mm horizontal arm projecting inward, diagonal brace
 # welded between.  Grating sits directly on bracket arms.  NO legs, NO beam,
@@ -2629,21 +2635,14 @@ WALKWAY_H       = 140    # deck height above floor (mm) = grate-underside Z115 +
 #       transport) → PANEL_FLOOR_GAP is NOT tied to this. Costs ~60mm film-plane bottom (was 130/15mm).
 WALKWAY_GRATE_T = 25     # grating thickness (mm) — 1" McNichols MS-S-100 molded FRP (real product min; 15mm molded FRP doesn't exist, 2.60 lb/sf). Sits on the SAME Z115 arm → deck top 140.
 WALKWAY_H_PREV  = 100    # original deck height (pre-lowering) — reserved (history; kept for reference)
-WALKWAY_NEAR_LIFTOUT_X_R = 950  # the NEAR deck's door-end band (X≈580–950, Yd0–300) is a
-                         # REMOVABLE lift-out for transport — the swing sweeps this band to X≈896
-                         # (over Yd0–300), so the lift-out runs to 950 for a ~50mm margin; it lifts
-                         # out (with the left walkway)
-                         # rather than dropping the grate (the walkway stays LEVEL at Z130). The FAR
-                         # deck is NOT swept (swept points stay short of the X580 deck start).
-# Container structural rib spacing (ISO standard 20ft container)
-CONTAINER_RIB_SPACING = 457   # mm (18 inches) — vertical corrugation flanges
+WALKWAY_NEAR_LIFTOUT_X_R = WALKWAY_BRACKET_XS[1]   # 1052 — the NEAR deck's door-end piece (X580 to the left transition bracket)
+                         # lifts out with the left walkway: the transport swing sweeps it to X≈896. The FAR deck is NOT swept.
 # Wall-mounted cantilever brackets
 WALKWAY_BOLT_GRATE_CLEAR = 25   # min clearance (mm) from the upper wall-bolt NUT bottom to the grate DECK top — the
                                 # bolt is torqued before the grate drops in, so this is the deck-removed access margin
 WALKWAY_BRACKET_UPPER_BOLT_Z = WALKWAY_H + WALKWAY_BOLT_GRATE_CLEAR + 10  # 175 — upper wall-bolt Z, SHARED by standard + widened brackets (2D sheets 2/7 + 3D _cantilever_parts). Bolt CENTER = grate top (WALKWAY_H) + clearance + 10 (M12 hex-nut circumradius, ruby_bolt 1.65·r6≈9.9) so the NUT bottom clears the deck by WALKWAY_BOLT_GRATE_CLEAR.
 WALKWAY_BRACKET_H = WALKWAY_BRACKET_UPPER_BOLT_Z + 25  # 200 — bracket vertical leg height on wall (mm); holds the shared upper bolt with ≥1.5·D (25mm) top edge. Std + widened legs are now equal height.
 WALKWAY_BRACKET_T = 5/16 * 25.4   # bracket plate thickness (mm) — 5/16in plate
-WALKWAY_BRACKET_SPACING = CONTAINER_RIB_SPACING  # bracket spacing along walkway (mm)
 # Hinged-panel bottom STEP — at the near/far side CORNER zones the swinging panel bottom sits ABOVE the
 # BARE wall-cantilever bracket vertical legs so it clears them when the walkway grate is lifted out for
 # transport. The transport swing is about the VERTICAL Ø89 pivot, so the panel bottom Z is static through
@@ -2683,11 +2682,21 @@ WALKWAY_REINF_W = CONTAINER_CORR_PITCH + CONTAINER_CORR_CREST   # 350 — exteri
 WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm) = the bracket leg
 WALKWAY_REINF_T = 1/4 * 25.4   # 1/4in plate · exterior reinforcing-plate thickness (mm)
 WALKWAY_REINF_W_WIDE = WALKWAY_REINF_W   # widened bracket — same blank
+WALKWAY_REINF_PAIR_W = WALKWAY_REINF_W + CONTAINER_CORR_PITCH   # 628 — one plate behind two brackets a single pitch apart (mm)
+
+
+def walkway_reinf_span(x):
+    """(x0, x1) of the exterior plate behind the bracket at station x, or None where the station before it, one wall pitch away,
+    already carries it: two brackets one pitch apart share an outer crest, so they share one plate."""
+    if x - CONTAINER_CORR_PITCH in WALKWAY_BRACKET_XS:
+        return None
+    last = x + CONTAINER_CORR_PITCH if x + CONTAINER_CORR_PITCH in WALKWAY_BRACKET_XS else x
+    return x - WALKWAY_REINF_W / 2, last + WALKWAY_REINF_W / 2
 WALKWAY_REINF_H_WIDE = 200   # widened-bracket reinforcing-plate height (mm) — = the widened vertical leg (WALKWAY_WIDE_BRACKET_H); covers the raised upper bolt Z175 with 25mm edge
 assert CONTAINER_CORR_CREST >= WALKWAY_WW4_STITCH_L, "a WW4 stitch no longer fits on one crest flat"
 WALKWAY_GUSSET_REACH = 70    # gusset triangle reach from the wall face (mm) — < the 80mm tray-rim standoff so the gusset clears the rim
-WALKWAY_BRACKET_BOLT_DX = 27        # STANDARD-bracket wall-bolt X offset from CL (mm) — flanks the 8mm gusset; ±27 keeps 23mm edge to the 100mm mounting-plate edge (vs only 18mm = 1.5·D at ±32). Drawn on Sheet 11.
-WALKWAY_BRACKET_BOLT_DX_WIDE = 32   # WIDENED-bracket wall-bolt X offset from CL (mm) — the wider 120mm mounting plate carries ±32 at 28mm edge. Drawn on Sheet 11.
+WALKWAY_BRACKET_BOLT_DX = 22        # wall-bolt X offset from CL (mm), both brackets — as far apart as the crush sleeves allow on one inner flat
+assert WALKWAY_BRACKET_BOLT_DX + WALL_SLEEVE_OD / 2 <= CONTAINER_CORR_VALLEY / 2, "a bracket's crush sleeve runs off the inner flat"
 WALKWAY_BRACKET_BOLT_Z_LO = 42       # standard bracket: lower-pair bolt Z (mm) — the 2 bolts flanking the gusset
 WALKWAY_BRACKET_BOLT_Z_LO_WIDE = 35  # widened bracket:  lower-pair bolt Z (mm)
 # rev10: the panel + drum SWING ~56° about the pivot for transport and the swinging cage
@@ -3120,6 +3129,15 @@ APRON_CHAM          = APRON_STRIP_T             # 18 — 45° base↔strip chamf
 APRON_LIP_DROP      = 36     # lip batten B1 downstand below the corner leaf bottom (the strip-top register)
 APRON_B2_GAP        = 4      # strip batten B2 top sits this far under the lip downstand bottom
 APRON_B2_H          = 46     # strip batten B2 height
+# Pivot corner (hingepanel Sheet 16): the far pull-out strip stops APRON_FIX_W short of the far wall, clear of the pivot post.
+# A ply plate on the leaf and one on the fixed base close the rest, a 6mm EPDM strip between them and under the leaf plate.
+# A thin backing on the leaf plate laps the strip's end joint from outside, so the strip still pulls out into the darkroom.
+APRON_PIVOT_SEAL_T  = 6      # EPDM strip under + at the end of the leaf plate, compressed (mm)
+APRON_PIVOT_LEAF    = (C_WID - APRON_FIX_W, PIVOT_YD)                         # (2162, 2287) — leaf plate Yd
+APRON_PIVOT_FIXED   = (PIVOT_YD + APRON_PIVOT_SEAL_T, C_WID)                  # (2293, 2362) — fixed plate Yd
+APRON_PIVOT_LAP     = 30     # backing laps this far over the strip's end and over the leaf plate (mm)
+APRON_PIVOT_BACK_T  = 3.175  # 1/8in black HDPE, a panel-skin offcut (mm)
+APRON_PIVOT_CLEAT_Z = (94, 246)   # fixed plate's cleat, lapping the base below and the plate above (mm)
 APRON_LATCH_W       = 22     # 1590A13 draw latch width (0.87in)
 APRON_LATCH_PRJ     = 13     # 1590A13 projection off the mounting face (0.50in)
 APRON_LATCH_BODY_H  = 46     # 1590A13 lever body length (Z)
@@ -3135,17 +3153,25 @@ APRON_LATCH_IN_BAY  = 45     # latch inset from the strip's drum-bay (inboard) e
 WALKWAY_RIGHT_X   = PROC_TRAY_X_R - WALKWAY_W                 # = 4329mm — INNER (tray-facing) edge
 WALKWAY_RIGHT_X_R = RAIL_X_R - FP_CORNER_SEAT_PLATE_W // 2    # = 4574mm — OUTER edge = combined-plate face
 WALKWAY_RIGHT_W   = WALKWAY_RIGHT_X_R - WALKWAY_RIGHT_X       # = 245mm  — actual right-deck width (was 300)
-# Near walkway widened section — 500mm-wide access band for the chem shelf + EP column + spray-bar
-# operating room. CANTILEVER-LIMITED: the grate may overhang the outer widened brackets by at most
-# WALKWAY_MAX_OVERHANG. rev 2026-07-23b: extended a SECOND rib toward the IBC (cantilever X2983+100 =
-# 3083) so the operator has a full bay of standing room past the spray bar / pinhole (X2399) on the IBC
-# side. The EP column (to X2229) sits INSIDE the band; the chem shelf's left 85mm (X1180–1265) sits over the
-# standard 300mm deck. The slit
-# cuts only to the tray lip (Yd=80), not the full depth.
+# Near + far deck END SEATS: the deck overhangs its first and last wall bracket by about 200mm, so each deck end rests on a
+# 2×1 tube seat (the arm section) welded to the walkway frame it meets — the tip of the end floor-leg arm at the left, the
+# inner long beam at the right. Yd starts are for the near deck; the far deck's are their mirror.
+WALKWAY_END_SEAT_W    = WALKWAY_BRACKET_ARM_W     # 50.8 — seat size along X, under the deck end (mm)
+WALKWAY_END_SEAT_L    = 160                       # seat length along Yd (mm)
+WALKWAY_END_SEAT_YD_L = 140                       # near-left seat start: covers the floor-leg arm at Yd 250
+WALKWAY_END_SEAT_YD_R = 62                        # near-right seat start: past the wall cleat's shelf
+
+
+def walkway_end_seats():
+    """[(key, x0, yd0)] of the four seats, each WALKWAY_END_SEAT_W × WALKWAY_END_SEAT_L on plan."""
+    out = []
+    for side, x, y in (("left", WALKWAY_LEFT_X + WALKWAY_W, WALKWAY_END_SEAT_YD_L), ("right", WALKWAY_RIGHT_X - WALKWAY_END_SEAT_W, WALKWAY_END_SEAT_YD_R)):
+        out += [(f"near-{side}", x, y), (f"far-{side}", x, C_WID - y - WALKWAY_END_SEAT_L)]
+    return out
+# Near walkway widened section — 500mm-wide access band for the chem shelf + EP column + spray-bar operating room, between
+# the 2nd and 6th wall brackets (WALKWAY_BRACKET_XS). The slit cuts only to the tray lip (Yd=80), not the full depth.
 WALKWAY_NEAR_WIDE_W   = 500             # widened section width (mm)
-WALKWAY_MAX_OVERHANG  = 100             # max grate cantilever past an end bracket (deflection to be checked)
 _NX0 = WALKWAY_LEFT_X + WALKWAY_W                       # near walkway start = 580
-_CANT0 = _NX0 + CONTAINER_RIB_SPACING // 2             # first cantilever station ≈ 698
 _SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X = 2454
 SPRAY_BAR_SLIT_X = _SLIT_CX                              # 2454 — spray-bar pole slit centre X in the near walkway (NOT the pinhole X — 12mm right of PH_X since 2026-12-15)
 SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — left STATION DATUM (carriage/clamp X reference) — NOT the tube end: the tube runs SPRAY_CARRIAGE_OVERHANG past it (SPRAY_BEAM_TUBE_X_L)
@@ -3153,8 +3179,8 @@ SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — right STA
 SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — station-datum span (the support span for the sag check) — even, so the CL ball joint and nozzle stations land on whole mm; the jets span the manifold between the carriages (SPRAY_NOZZLE_X_L..X_R)
 # The widened section is its OWN grate panel, butted on the outer widened brackets: each width change lands ON a
 # bracket (2nd and 6th stations), carried by a transition bearing plate welded on that arm (rev 2026-12-11).
-WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left transition bracket
-WALKWAY_NEAR_WIDE_X_R = _CANT0 + 5 * CONTAINER_RIB_SPACING      # 3093 — right transition bracket
+WALKWAY_NEAR_WIDE_X_L = WALKWAY_BRACKET_XS[1]          # 1052 — left transition bracket
+WALKWAY_NEAR_WIDE_X_R = WALKWAY_BRACKET_XS[5]          # 3276 — right transition bracket
 WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it)
 WALKWAY_TRANSITION_PLATE_T = 3/16 * 25.4   # 3/16in plate · its thickness — the transition arm is set down by this so the deck stays level
 # Molded GRP grating mesh (walkway-grp-panel: 1in deep, 1-1/2in square mesh). A narrow cut feature must hold two WHOLE
@@ -3253,9 +3279,9 @@ RWK_UP_YDS = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)   # 1046, 1266
 # across a butt joint (2026-12-18). The left deck lifts out by gravity (no clips).
 WALKWAY_GRP_PANEL_L = 3048            # 10 ft molded-GRP panel length (mm)
 WALKWAY_RIGHT_GRATE_PIECES = len(RWK_UP_YDS) + 1                        # 3 — split at the cantilever-arm centers
-WALKWAY_NEAR_GRATE_PIECES  = 4                                          # door-end lift-out band · standard · widened · standard
+WALKWAY_NEAR_GRATE_PIECES  = 3                                          # door-end lift-out band · widened · standard
 WALKWAY_FAR_GRATE_PIECES   = math.ceil((WALKWAY_RIGHT_X - (WALKWAY_LEFT_X + WALKWAY_W)) / WALKWAY_GRP_PANEL_L)   # 2 — one seam
-WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIECES + WALKWAY_FAR_GRATE_PIECES)   # 36
+WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIECES + WALKWAY_FAR_GRATE_PIECES)   # 32
 # Clip hold-down into a CLOSED tube (2026-12-19): the saddle (Type M) clip's crown bears on the grate top and one A4
 # M6 screw drops between the bars into an M6 RIVET NUT set in the support tube's top wall — blind (no access inside
 # the tube), a full machine thread the 0.120in wall can't give, and the screw comes out for a lift-out piece. The

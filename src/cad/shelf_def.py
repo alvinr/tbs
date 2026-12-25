@@ -41,7 +41,7 @@ PLY, HDPE, STEEL = "#E9DFC4", "#D9DDE2", "#9AA0A8"
 SX = P.CATALOG["91070A252"]["d"]
 
 
-def pinhole_wall(x0, x1, z0, z1, crest=t.PH_X, holes=()):
+def pinhole_wall(x0, x1, z0, z1, crest=t.CONTAINER_FLAT_X, holes=()):
     """The container's corrugated pinhole-side wall between x0 and x1; its inner flats lie on Yd = 0, one of them centered on `crest`.
     holes: (x, z, radius)."""
     s, d, a, w, v = t.CONTAINER_WALL_SHEET_T, t.CONTAINER_CORRUGATION_DEPTH, t.CONTAINER_CORR_CREST / 2, t.CONTAINER_CORR_WEB, t.CONTAINER_CORR_VALLEY
@@ -117,7 +117,7 @@ def shelf(on_wall=True):
         add(f"anchor-{k + 1}", "Chain-anchor plate", K.box(x - ANCHOR / 2, 0, STAY_Z - ANCHOR / 2, ANCHOR, BT, ANCHOR), "steel", "shelf-wall-backing", STEEL)
         add(f"stay-{k + 1}", "Chain stay with quick links", _stay(x), None, "shelf-chain", "#A9AEB6", make="bought")
     if on_wall:
-        add("wall", "Container wall", pinhole_wall(t.WALKWAY_NEAR_WIDE_X_L - 420, 2560, 0, t.C_HGT, crest=(X0 + X1) / 2), "steel", "", "#C9C9C9", make="context")
+        add("wall", "Container wall", pinhole_wall(t.WALKWAY_NEAR_WIDE_X_L - 420, 2560, 0, t.C_HGT), "steel", "", "#C9C9C9", make="context")
     return out
 
 
@@ -160,7 +160,7 @@ def neighbors():
                 p.key, p.alpha = f"{key}-{k}", 1.0
                 p.color = "#E4E4E0" if key == "deck" else p.color
                 out.append(p)
-    out.append(Part("evap", "Evaporative cooler, transport place", K.box(t.EVAP_STOW_X, 0, t.EVAP_STOW_Z, t.EVAP_W, t.EVAP_D, t.EVAP_H), None, "", t.C_EVAP, make="context"))
+    out.append(Part("evap", "Evaporative cooler, transport place", K.box(t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z, t.EVAP_STOW_L, t.EVAP_STOW_W, t.EVAP_H), None, "", t.C_EVAP, make="context"))
     return out
 
 

@@ -249,7 +249,7 @@ def sheet3():
     v.hidden("line:Battery 2", color=PURPLE)
     v.circle(t.EVAP_DUCT_X, t.EVAP_DUCT_Z, t.EVAP_DUCT_D / 2, color=TEAL, lw=1.0, ls=(0, (4, 2)), zorder=12)
     v.circle(t.PH_X, t.PH_H, 14, fill=True, fc="black", zorder=12)
-    v.line([COOLER_X + q for q in (0, 0, t.EVAP_W, t.EVAP_W)], [0, t.EVAP_H, t.EVAP_H, 0], color=TEAL, lw=0.9, ls=(0, (4, 2)), zorder=9)
+    v.line([COOLER_X + q for q in (0, 0, t.EVAP_STOW_L, t.EVAP_STOW_L)], [0, t.EVAP_H, t.EVAP_H, 0], color=TEAL, lw=0.9, ls=(0, (4, 2)), zorder=9)
     v.text(1000, 640, "evap cooler,\noutside", fs=6, color=TEAL, bg=True)
     v.text(t.EVAP_DUCT_X, t.EVAP_DUCT_Z, "E", bold=True, fs=8, color=TEAL, bg=True)
     for xx in t.WHITE_LED_TRAY_X:
@@ -339,7 +339,7 @@ def wall_elevation():
     v.see(skip=("shell:", "line:White", "line:Safelight"), fasteners=False)
     v.circle(t.EVAP_DUCT_X, t.EVAP_DUCT_Z, t.EVAP_DUCT_D / 2, color=TEAL, lw=1.0, ls=(0, (4, 2)), zorder=12)
     v.circle(t.PH_X, t.PH_H, 14, fill=True, fc="black", zorder=12)
-    v.line([t.EVAP_STOW_X + q for q in (0, 0, t.EVAP_W, t.EVAP_W, 0)], [t.EVAP_STOW_Z + q for q in (0, t.EVAP_H, t.EVAP_H, 0, 0)], color=TEAL, lw=1.0, ls=(0, (5, 3)), zorder=12)
+    v.line([t.EVAP_STOW_X + q for q in (0, 0, t.EVAP_STOW_L, t.EVAP_STOW_L, 0)], [t.EVAP_STOW_Z + q for q in (0, t.EVAP_H, t.EVAP_H, 0, 0)], color=TEAL, lw=1.0, ls=(0, (5, 3)), zorder=12)
     v.line([t.SHELF_X_L, t.SHELF_X_L, t.SHELF_X_R, t.SHELF_X_R], [t.SHELF_H, t.SHELF_STOW_TOP_Z, t.SHELF_STOW_TOP_Z, t.SHELF_H], color="#8A6A20", lw=0.8, ls=(0, (5, 3)), zorder=12)
     sump = t.PROC_TRAY_DRAIN_X
     v.line([sump - t.PROC_TRAY_SUMP_W / 2, sump + t.PROC_TRAY_SUMP_W / 2], [4, 4], color="#0D47A1", lw=2, zorder=12)
@@ -396,7 +396,7 @@ def wall_elevation():
     xa, xb = t.WALKWAY_NEAR_WIDE_X_L, t.WALKWAY_NEAR_WIDE_X_R
     w.line([t.WALKWAY_LEFT_X + t.WALKWAY_W] * 2 + [xa, xa, xb, xb] + [t.WALKWAY_RIGHT_X] * 2, [560, std, std, wide, wide, std, std, 560], lw=1.2, ls=(0, (6, 3)), zorder=9)
     w.line([t.PROC_TRAY_X_L, t.PROC_TRAY_X_R], [t.PROC_TRAY_YD_NEAR] * 2, color="#3A6A8A", lw=0.9, ls=":", zorder=9)
-    w.line([t.EVAP_STOW_X + q for q in (0, 0, t.EVAP_W, t.EVAP_W)], [0, t.EVAP_D, t.EVAP_D, 0], color=TEAL, lw=1.0, ls=(0, (5, 3)), zorder=12)
+    w.line([t.EVAP_STOW_X + q for q in (0, 0, t.EVAP_STOW_L, t.EVAP_STOW_L)], [t.EVAP_STOW_YD, t.EVAP_STOW_YD + t.EVAP_STOW_W, t.EVAP_STOW_YD + t.EVAP_STOW_W, t.EVAP_STOW_YD], color=TEAL, lw=1.0, ls=(0, (5, 3)), zorder=12)
     w.line([t.cone_left(q) for q in (t.PH_INBOARD, 560)], [t.PH_INBOARD, 560], color="#A07A10", lw=0.8, ls=(0, (6, 2, 1, 2)), zorder=9)
     w.line([t.cone_right(q) for q in (t.PH_INBOARD, 560)], [t.PH_INBOARD, 560], color="#A07A10", lw=0.8, ls=(0, (6, 2, 1, 2)), zorder=9)
     qy = lambda q: yp + (deep - 60 - q) * k                                               # noqa: E731

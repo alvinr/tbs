@@ -41,7 +41,7 @@ def turn(pts, n):
 
 
 # ── grating ──
-LABEL = {"deck-near-lift": "Near — door-end removable band", "deck-near-left": "Near — fixed, left", "deck-near-widened": "Near — fixed, widened", "deck-near-right": "Near — fixed, right",
+LABEL = {"deck-near-lift": "Near — door-end removable band", "deck-near-widened": "Near — fixed, widened", "deck-near-right": "Near — fixed, right",
          "deck-far-1": "Far deck (A, seam →)", "deck-far-2": "Far deck (B, ← seam)", "deck-left": "Left lift-out — punch-out + notch integral",
          "deck-right-near": "Right — near", "deck-right-center": "Right — center (corridor bridge)", "deck-right-far": "Right — far"}
 

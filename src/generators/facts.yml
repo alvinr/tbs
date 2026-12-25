@@ -878,13 +878,12 @@ corridor_panel_x_mm:
   aliases:
     - 'rear panel[^.]{0,40}front face (?:at )?X\s?=?\s?(\d,?\d{3})'
 
-container_rib_spacing_mm:
-  constant: CONTAINER_RIB_SPACING
+container_corr_pitch_mm:
+  constant: CONTAINER_CORR_PITCH
   unit: mm
   owner: container-report.md
   aliases:
-    - '[Ee]very\s+(\d+)\s?mm\s*\(18'
-    - '(\d+)\s?mm\s+rib\s+cent'
+    - '(\d+)\s?mm\s+(?:rib|corrugation|wall)\s+pitch'
 
 ibc_stack_height_mm:
   constant: IBC_H_STK_1000

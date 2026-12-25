@@ -121,7 +121,7 @@ def openings():
             [(ix, iy, iw, ih), (dx - DUPLEX[0] / 2, dy - DUPLEX[1] / 2, *DUPLEX)])
 
 
-def closures(crest=t.PH_X):
+def closures(crest=t.CONTAINER_FLAT_X):
     """The steel pieces that close the corrugation's valleys behind the flange's top and bottom runs, cut to the wall's profile."""
     x0, x1 = RIM[:2]
     a, w, v, pitch, deep = t.CONTAINER_CORR_CREST / 2, t.CONTAINER_CORR_WEB, t.CONTAINER_CORR_VALLEY, t.CONTAINER_CORR_PITCH, t.CONTAINER_CORRUGATION_DEPTH

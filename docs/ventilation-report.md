@@ -146,8 +146,8 @@ Walkway Sheet 1 shows the stowage position: the teal rectangle on the near walkw
 
 | Parameter | Value |
 |-----------|-------|
-| Stowage zone | Near walkway wide section, X=1,450–1,958mm |
-| Base plate | 12mm plywood, 600 × 350mm (load distribution) |
+| Stowage zone | Near walkway wide section, X=1,203–1,457mm, narrow side along the wall |
+| Base plate | 18mm plywood, 350 × 500mm (load distribution; the 500mm runs out from the wall, the depth of the wide deck) |
 | Securing | 2 × 25mm ratchet straps to cantilever bracket arms |
 | Clearance to panel swing sweep | ~55mm (the swing reaches X≈1,395; the cooler starts at X=1,450) |
 

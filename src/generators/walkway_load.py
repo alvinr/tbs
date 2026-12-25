@@ -46,7 +46,6 @@ LBF = 4.4482216           # 1 lbf -> N
 LL_PSF = 60.0             # uniform live load (psf)
 LL = LL_PSF * PSF / 1e6   # -> N/mm^2  (2.873e-3)
 P_CONC = 300.0 * LBF      # concentrated live load -> 1334 N
-SPACING = float(k.WALKWAY_BRACKET_SPACING)   # 457 mm — bracket tributary width
 
 FY = 250.0                # A36 / A500B mild-steel yield (MPa)
 FY_CORTEN = 345.0         # Corten A (ASTM A606-4) yield (MPa)
@@ -54,13 +53,13 @@ TORQUE_WALL = 90.0        # M12 8.8 wall-bolt torque (N·m), dry
 E = 200000.0              # steel modulus (MPa)
 SF_TARGET = 2.0           # design target on yield (conservative vs code ASD Ω=1.67)
 
-# ── FRP grate (Fibergrate 1" deep, 1"x4" mesh molded — fgload.pdf) ───────────
-# At the shortest tabulated span (12" = 305 mm) the 1"x4" grate carries a MAX RECOMMENDED
-# uniform load of 2,360 psf (deflection <0.01" at 100 psf); the 300 lb concentrated point at
-# 18" span deflects 0.03" (0.8 mm).  Our clear spans (245 mm right / 300 mm near-far) are AT or
-# BELOW the shortest tabulated span, so the grate is stiffer/stronger than any tabulated value.
-GRATE_MAXREC_PSF = 2360.0
-GRATE_CONC_DEFL_MM = 0.8   # 300 lb @ 18" span (conservative; our span is shorter)
+# ── FRP grate (Fibergrate 1" deep, 1-1/2" square mesh molded, the deck's own mesh — fgload.pdf) ──
+# Read at the 24" (610 mm) row, the next tabulated span above the longest one between wall brackets.
+GRATE_TAB_SPAN = 24 * 25.4
+GRATE_MAXREC_PSF = 390.0
+GRATE_CONC_DEFL_MM = 0.08 * 25.4   # 300 lb at midspan
+GRATE_ULT_PSF = 1780.0
+assert k.WALKWAY_BRACKET_SPAN <= GRATE_TAB_SPAN, "the grate spans further than its tabulated row"
 
 
 def _z_solid(w, h):
@@ -93,18 +92,42 @@ def _cant_arm(reach_mm, w, h, t, label):
 
 # ── 1. Grate span ────────────────────────────────────────────────────────────
 def grate_check():
-    span = k.WALKWAY_RIGHT_W   # 245 — the shortest (worst) clear span
-    sf_unif = GRATE_MAXREC_PSF / LL_PSF
-    _row("Grate — uniform", f"{LL_PSF:.0f} psf",
-         f"{GRATE_MAXREC_PSF:.0f} psf max-rec", f"{sf_unif:.0f}",
-         "Fibergrate 1\" 1×4 molded FRP; span ≤ 12\" tabulated min")
-    _row("Grate — concentrated", "300 lbf",
-         f"{GRATE_CONC_DEFL_MM:.1f} mm defl", "—",
-         "0.03\" @ 18\" span (Fibergrate); less at our shorter span")
-    return ("\n## 1. GRATE — molded FRP 1\" 1×4 (Fibergrate load tables) ##\n"
-            f"  clear span {span} mm (right deck; near/far {k.WALKWAY_W} mm) — below the 12\" tabulated minimum\n"
-            f"  uniform: {LL_PSF:.0f} psf demand vs {GRATE_MAXREC_PSF:.0f} psf max-recommended  -> SF {sf_unif:.0f}; deflection <0.01\" (~0.25 mm) at 100 psf\n"
-            f"  concentrated: 300 lbf ~{GRATE_CONC_DEFL_MM:.1f} mm at 18\" span (our span shorter => stiffer). Grate is not the governing element.")
+    span, sf = k.WALKWAY_BRACKET_SPAN, GRATE_MAXREC_PSF / LL_PSF
+    _row("Grate — uniform", f"{LL_PSF:.0f} psf", f"{GRATE_MAXREC_PSF:.0f} psf max-rec", f"{sf:.1f}",
+         f"Fibergrate 1\" deep, 1-1/2\" mesh, 24\" row; longest span {span} mm")
+    _row("Grate — concentrated", "300 lbf", f"{GRATE_CONC_DEFL_MM:.1f} mm defl", "—", f"midspan, 24\" row (L/{GRATE_TAB_SPAN / GRATE_CONC_DEFL_MM:.0f})")
+    # the slit cuts the deck between two brackets: each side cantilevers from its bracket over the deck depth left inboard of the tray lip
+    reach = max(min(abs(k.SPRAY_BAR_SLIT_X - x) for x in k.WALKWAY_BRACKET_XS if (x < k.SPRAY_BAR_SLIT_X) == left) for left in (True, False)) - k.SPRAY_BAR_SLIT_W / 2
+    depth = k.WALKWAY_ARM_REACH - k.PROC_TRAY_YD_NEAR
+    ult = GRATE_ULT_PSF * PSF / 1e6 * GRATE_TAB_SPAN ** 2 / 8            # N·mm per mm of width
+    dem = P_CONC * reach / depth
+    _row("Grate — beside the pole slit", f"{dem:.0f} N·mm/mm", f"{ult:.0f} N·mm/mm ultimate", f"{ult / dem:.1f}",
+         f"300 lbf at the slit edge, {reach:.0f} mm past its bracket, on the 300 mm deck; SF on ultimate")
+    return ("\n## 1. GRATE — molded FRP 1\", 1-1/2\" mesh (Fibergrate load tables, 24\" row) ##\n"
+            f"  longest span between brackets {span} mm\n"
+            f"  uniform: {LL_PSF:.0f} psf demand vs {GRATE_MAXREC_PSF:.0f} psf max-recommended -> SF {sf:.1f}\n"
+            f"  concentrated: 300 lbf at midspan -> {GRATE_CONC_DEFL_MM:.1f} mm\n"
+            f"  beside the pole slit: 300 lbf {reach:.0f} mm past the bracket -> {dem:.0f} vs {ult:.0f} N·mm/mm ultimate, SF {ult / dem:.1f}")
+
+
+def end_seat_check():
+    """The seats under the near/far deck ends. Left: the end floor-leg arm carries the seat past its tip, with torsion from a load
+    at the seat's wall end. Right: the seat hangs off the side of the inner long beam."""
+    w, h, t = k.LEFT_WK_CANT_ARM_W, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_T
+    root = k.LEFT_WK_CANT_LEG_X + k.LEFT_WK_CANT_POST / 2
+    reach = k.LEFT_WK_CANT_STD_REACH + k.WALKWAY_END_SEAT_W - root
+    off = k.LEFT_WK_CANT_LEG_YDS[0] - k.WALKWAY_END_SEAT_YD_L
+    sb = P_CONC * reach / z_rhs(h, w, t)
+    tau = P_CONC * off / (2 * (w - t) * (h - t) * t)
+    svm = math.sqrt(sb ** 2 + 3 * tau ** 2)
+    _row("Deck end seat, on the floor-leg arm", f"{svm:.0f} MPa", f"{FY:.0f} MPa", f"{FY / svm:.2f}", f"300 lbf at the seat's far corner: {reach:.0f} mm bending + {off:.0f} mm torsion")
+    leg, L = 5.0, k.WALKWAY_END_SEAT_L
+    f = P_CONC * k.WALKWAY_END_SEAT_W / (L * h)                          # N/mm on the two long welds, top + bottom
+    cap = _fillet_cap_permm(leg)
+    _row("Deck end seat → inner long beam", f"{f:.0f} N/mm", f"{cap:.0f} N/mm", f"{cap / f:.0f}", f"5 mm flare-bevel along {L} mm, top + bottom")
+    return ("\n## DECK END SEATS (2×1 tube, 4 off) ##\n"
+            f"  on the floor-leg arm: bending {sb:.0f} + torsion {tau:.0f} -> {svm:.0f} MPa, SF {FY / svm:.2f}\n"
+            f"  on the inner long beam: {f:.0f} N/mm of weld vs {cap:.0f}, SF {cap / f:.0f}")
 
 
 # ── 2-3. Wall-cantilever bracket ARMS (redesigned to IBC/OSHA) ───────────────
@@ -312,7 +335,8 @@ def cross_refs():
 # Walkway-scoped marks (WF/WW) so they can't collide with the IBC-frame joint marks
 # (FA/BC/WH/CJ/RP/SP) or welds W1–W6.
 # Torque for M12 Gr.8.8 through the (dry) corrugated wall ~90 N·m (matches the IBC WH/CJ wall bolts).
-N_STD_BRK, N_WIDE_BRK = 11, 5   # 3 near + 8 far standard, 5 near widened (walkway §2)
+N_WIDE_BRK = sum(k.WALKWAY_NEAR_WIDE_X_L <= x <= k.WALKWAY_NEAR_WIDE_X_R for x in k.WALKWAY_BRACKET_XS)
+N_STD_BRK = 2 * len(k.WALKWAY_BRACKET_XS) - N_WIDE_BRK
 WF1_BOLTS, WF2_BOLTS = 3 * N_STD_BRK, 4 * N_WIDE_BRK
 FASTENERS = [
     ("WF1", "Standard bracket → wall rib", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/)",
@@ -393,6 +417,7 @@ def weld_rows():
         ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
         ("WW10", f"Cranked inner long beam — {k.RWK_CRANK_MITER_DEG:g}° miter butt joints at the 4 bends (right walkway)",
          "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),
+        ("WW11", "Deck end seat → end floor-leg arm tip / inner long beam side", "5mm", "all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9)"),
         ("CJ/W (IBC-owned)", "Half-lap seat + arm end-plate welds", "5mm", "IBC-frame schedule — cross-ref, not scheduled here"),
     ]
 
@@ -406,7 +431,7 @@ def datums_md():
         "| Datum | Definition | References |",
         "|-------|-----------|------------|",
         f"| **A** | Floor plane — the container floor / floor-anchor sub-plate underside (Z0; the leg posts are trimmed by the plate thickness so deck + clearances hold) | all heights: deck Z{int(k.WALKWAY_H)}, arm top Z{int(k.RWK_ARM_TOP)}, bolt Z{int(k.WALKWAY_BRACKET_BOLT_Z_LO)}/Z{int(k.WALKWAY_BRACKET_UPPER_BOLT_Z)}; the 1in-deep arms/beams are dimensioned from their top (soffit Z{fmt_num(k.WALKWAY_BRACKET_ARM_Z0)}, reference) |",
-        f"| **B** | The two long wall faces — pinhole wall (Yd0) + film-plane wall (Yd{int(k.C_WID)}) interior faces the brackets bolt to | all Yd bracket/deck positions, bracket spacing 457 |",
+        f"| **B** | The two long wall faces — pinhole wall (Yd0) + film-plane wall (Yd{int(k.C_WID)}) interior faces the brackets bolt to | all Yd bracket/deck positions, bracket stations (one per wall flat used, §2) |",
         f"| **C** | Rail datum — film-plane rail X{int(k.RAIL_X_L)} (left) / X{int(k.RAIL_X_R)} (right) | the right-walkway outer edge (X{int(k.WALKWAY_RIGHT_X_R)}) + combined corner plate register to C (shared with the film plane) |",
     ])
 
@@ -416,7 +441,7 @@ def tolerances_md():
     rows = [
         ("Deck coplanarity — grate-bearing tops, all 4 sections", "A", "±2 mm", "level walking surface"),
         ("Bracket arm reach (tip X)", "B", "±2 mm", "grate-edge bearing only"),
-        (f"Wall-bolt pattern (±{dx}/±{k.WALKWAY_BRACKET_BOLT_DX_WIDE} X, Z{k.WALKWAY_BRACKET_BOLT_Z_LO}/Z{k.WALKWAY_BRACKET_UPPER_BOLT_Z})", "B", "±0.5 mm", "must align reinf-plate + wall holes"),
+        (f"Wall-bolt pattern (±{dx}/±{k.WALKWAY_BRACKET_BOLT_DX} X, Z{k.WALKWAY_BRACKET_BOLT_Z_LO}/Z{k.WALKWAY_BRACKET_UPPER_BOLT_Z})", "B", "±0.5 mm", "must align reinf-plate + wall holes"),
         (f"Foot-anchor pattern (X +{k.LEFT_WK_CANT_FOOT_BOLT_DX[0]}/+{k.LEFT_WK_CANT_FOOT_BOLT_DX[1]}, ±{k.LEFT_WK_CANT_FOOT_BOLT_DY} Yd)", "A", "±1 mm", f"M12 in {fmt_dia(k.M12_CLR_D)} holes over the sub-plate's tapped bosses"),
         (f"Spray-bar slit position (X{int(k.SPRAY_BAR_SLIT_X)})", "C", "±2 mm", "align to the traveling spray bar"),
         ("Muslin notch / drum-exit punch-out position", "B/C", "±3 mm", "clearance features"),
@@ -470,8 +495,9 @@ def cut_list_md():
     arm_wide = k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T
     # (member, stock section, length mm, qty)
     members = [
-        ("Near/far bracket arm — standard", "2×1×0.120in tube", arm_std, 11),
-        ("Near/far bracket arm — widened", "3×1×0.120in tube", arm_wide, 5),
+        ("Near/far bracket arm — standard", "2×1×0.120in tube", arm_std, N_STD_BRK),
+        ("Near/far bracket arm — widened", "3×1×0.120in tube", arm_wide, N_WIDE_BRK),
+        ("Near/far deck end seat", "2×1×0.120in tube", k.WALKWAY_END_SEAT_L, 4),
     ] + [(f"Right-rectangle inner long beam — {name} ({_miter_note(lp, sp)})", "2×1×0.120in tube", lp, 1)
          for name, lp, sp in inner] + [
         ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
@@ -485,7 +511,7 @@ def cut_list_md():
     for name, stock, ln, qty in members:
         lines.append(f"| {name} | {stock} | {ln:.0f} | {qty} |")
     # stock linear-feet (net; add cut/kerf waste at the shop)
-    tube_2x1 = 11 * arm_std + 2 * fl_std + sum(lp for _, lp, _ in inner) + outer_near + outer_far + 2 * end_beam
+    tube_2x1 = N_STD_BRK * arm_std + 4 * k.WALKWAY_END_SEAT_L + 2 * fl_std + sum(lp for _, lp, _ in inner) + outer_near + outer_far + 2 * end_beam
     tube_3x1 = 5 * arm_wide
     tube_4x1 = 3 * fl_wide
     shs_2x2 = 5 * post_h
@@ -502,7 +528,9 @@ def cut_list_md():
 
 # ── Phase D: plate fabrication schedule (holes / PCD) ─────────────────────────
 def plate_schedule_md():
-    dx, dxw = k.WALKWAY_BRACKET_BOLT_DX, k.WALKWAY_BRACKET_BOLT_DX_WIDE
+    dx = k.WALKWAY_BRACKET_BOLT_DX
+    spans = [s for s in map(k.walkway_reinf_span, k.WALKWAY_BRACKET_XS) if s]
+    pairs = [s for s in spans if s[1] - s[0] > k.WALKWAY_REINF_W]
     zlo, zlow, zhi = k.WALKWAY_BRACKET_BOLT_Z_LO, k.WALKWAY_BRACKET_BOLT_Z_LO_WIDE, k.WALKWAY_BRACKET_UPPER_BOLT_Z
     fdx = k.LEFT_WK_CANT_FOOT_BOLT_DX
     fdy = k.LEFT_WK_CANT_FOOT_BOLT_DY
@@ -510,12 +538,12 @@ def plate_schedule_md():
     rows = [
         ("Foot plate", f"{fl:.0f}×{fw:.0f}", f"{ft:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
          f"X +{fdx[0]}/+{fdx[1]} from left edge × Yd ±{fdy}", "5"),
-        ("Reinforcing plate — std", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", f"3× {fmt_dia(k.M12_CLR_D)} (M12)",
-         f"±{dx} X @ Z{zlo}; 0 @ Z{zhi} (triangular)", "11"),
-        ("Reinforcing plate — widened", f"{k.WALKWAY_REINF_W_WIDE}×{k.WALKWAY_REINF_H_WIDE}", f"{k.WALKWAY_REINF_T:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
-         f"±{dxw} X @ Z{zlow} & Z{zhi} (rectangular)", "5"),
+        ("Reinforcing plate — one bracket", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", f"{fmt_dia(k.M12_CLR_D)} (M12), the bracket's own 3 or 4",
+         f"std ±{dx} X @ Z{zlo}; 0 @ Z{zhi} (triangular) · widened ±{dx} X @ Z{zlow} & Z{zhi} (rectangular)", str(2 * (len(spans) - len(pairs)))),
+        ("Reinforcing plate — shared by two brackets", f"{k.WALKWAY_REINF_W + k.CONTAINER_CORR_PITCH}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", f"{fmt_dia(k.M12_CLR_D)} (M12), both brackets' own",
+         f"two patterns {k.CONTAINER_CORR_PITCH} apart, on the end pairs of stations", str(2 * len(pairs))),
         ("Bracket vertical leg — std / widened", f"{k.WALKWAY_BRACKET_PLATE_W}×{k.WALKWAY_BRACKET_H} / {k.WALKWAY_BRACKET_PLATE_W_WIDE}×{k.WALKWAY_WIDE_BRACKET_H}", "8 / 10", "same holes as the reinf plate",
-         "same bolt pattern; arm + gusset welded on", "11 / 5"),
+         "same bolt pattern; arm + gusset welded on", f"{N_STD_BRK} / {N_WIDE_BRK}"),
         ("Combined corner plate (interior + exterior pair)", f"{k.FP_CORNER_SEAT_PLATE_W + k.RWK_BEARER_W:.0f}×~271", f"{k.FP_CORNER_SEAT_PLATE_T + 2:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} corner",
          "shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall", "4"),
         ("Wall cleat (back + ext + shelf)", "90×(bolt span)", "8", f"2× {fmt_dia(k.M12_CLR_D)} horizontal",
@@ -563,6 +591,7 @@ def full_report():
         f"WALKWAY STRUCTURAL VALIDATION — US IBC/OSHA (IBC Table 1607.1: {LL_PSF:.0f} psf + 300 lbf concentrated)",
         f"  concentrated 300 lbf ({P_CONC:.0f} N) at the tip governs every cantilever; SF on yield (target {SF_TARGET:.1f})",
         grate_check(),
+        end_seat_check(),
         wall_bracket_check(),
         wall_bolt_check(),
         wall_bolt_grip_check(),

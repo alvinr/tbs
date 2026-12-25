@@ -18,14 +18,14 @@ All prices USD.
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,690 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,203 | $4,087 |
-| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,819 | $3,863 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,701 | $2,720 |
+| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,843 | $3,911 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,702 | $2,721 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $298 | $310 |
 | 8. Cooling & ventilation | $1,193 | $1,343 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$37,908** | **~$46,899** |
+| **TOTAL (base build + 50-print run)** | **~$37,933** | **~$46,948** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,641–$7,251 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,748–$12,447 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,749–$12,448 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $5,947–$6,703 |
 | far-walkway | the film-plane wall, up to the far walkway | 80 | $4,896–$5,609 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,119–$4,980 |
-| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 60 | $6,331–$9,250 |
-| **Total** | | **594** | **$38,682–$46,240** |
+| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 61 | $6,355–$9,298 |
+| **Total** | | **595** | **$38,706–$46,288** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -401,7 +401,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 86 ea | McMaster-Carr | clamp | far-walkway | $155 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | left | $10 |
-| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop plate + relay tabs](https://www.mcmaster.com/91070A252/) (91070A252) | 55 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
+| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop plate + relay tabs](https://www.mcmaster.com/91070A252/) (91070A252) | 57 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
 | [Cam-buckle stow strap, 1in × 4ft, S-hook + loop (2-pack) — pull-out strips](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2?q=WBB3143311) (WBB3143311) | 1 2-pack | Global Industrial | panel | left | $20 |
 | [M6 × 45 flat-head machine screws (ISO 10642, 90°), zinc — apron lip cleats B1](https://www.mcmaster.com/91420A444/) (91420A444) | 1 pack-50 | McMaster-Carr | panel | left | $10 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | left | $61 |
@@ -455,7 +455,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped hole)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
-| [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 68 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
+| [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 74 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
 | **fasteners-hardware subtotal** | | | | | **$4,150–$4,300** |
 
@@ -599,6 +599,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Combined corner plate (right corners) — interior + exterior pair | 4 ea | Local fab | walkway | right | $100–$160 |
 | Cooler-inlet light-trap baffle box (fabricated) | 1 lot | Local fab | ventilation | pinhole-wall | $35–$75 |
 | [Corner gusset 304 SS (clevis mount) — ¼in flat L-plate](https://www.onlinemetals.com/en/buy/stainless-steel/0-25-x-6-stainless-rectangle-bar-304-304l/pid/4418) (4418) | 1 2 ft bar | Online Metals | film | far-walkway | $88 |
+| Deck end seat (near + far deck ends) | 4 ea | Local fab | walkway | whole-container | $24–$48 |
 | Drum support cage, 2×2×0.120in steel SHS | 1 lot | Local fab | swing | left | $70–$120 |
 | [EMT canopy corner pull elbows (×4)](https://www.homedepot.com/p/203776547) (94510) | 4 ea | Local fab | ventilation | pinhole-wall | $47 |
 | [EMT canopy fittings (couplings, corner ells, connectors)](https://www.homedepot.com/p/100135091) (12210) | 8 ea | Local fab | ventilation | pinhole-wall | $12 |
@@ -617,7 +618,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Low-carbon steel square bar, 1-1/4in (31.75mm), 1 ft (McMaster 9143K22) — pull-handle stile end plugs (×2)](https://www.mcmaster.com/9143K22/) (9143K22) | 1 1 ft bar | McMaster-Carr | lightlock | left | $36 |
 | Narrowed front bottom rail — A36 flat bar 3/4 × 1-1/2in, 1 ft | 1 1 ft bar | Steel service center | ibc-frame | right | $20–$40 |
 | Pivot floor mount plate + roof bracket + 3 hinge brackets — cut, drill, weld | 1 lot | Local fab | swing | left | $70–$120 |
-| Reinforcing plate (exterior) | 16 ea | Local fab | walkway | whole-container | $144–$240 |
+| Reinforcing plate (exterior) | 12 ea | Local fab | walkway | whole-container | $144–$240 |
 | Right walkway cantilever frame (long + end beams) | 1 lot | Metals Depot | walkway | right | $125–$153 |
 | Right walkway center cantilever arms (solid bar) | 2 ea | Steel service center | ibc-frame | right | $91 |
 | Shelf mount backing plates, 5/16in steel (welded, ×3) | 3 ea | Local fab | shelf | pinhole-wall | $18–$30 |
@@ -636,7 +637,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,323–$8,941** |
+| **steel-structural subtotal** | | | | | **$7,347–$8,989** |
 
 ### substrate-fabric
 
@@ -652,9 +653,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | 15/32in (12mm) BC/ACX exterior sanded plywood, 4×8 sheet — fixed left ply | 1 sheet | Local fab | door | left | $35–$55 |
 | [Corridor plumbing-panel ply (23/32" exterior)](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747) (303564747) | 2 sheet | Local fab | water | right | $59 |
 | [EP plywood set (18mm): backboard ~425×1,425mm + 2 side lips, fascia, MPPT cross-member, battery shelf](https://www.homedepot.com/p/302874373) (302874373) | 1 cut from the shelf sheet | shared (Plywood Cut Sheets) | electrical | pinhole-wall | $0 |
-| [Fan B swinging mount band ply (from the SYP sheets A–C offcut; cooler base from the UV-white sheet D)](https://www.homedepot.com/p/303564747) (303564747) | 1 cut from the SYP sheets A–C | shared (Plywood Cut Sheets) | panel | left | $0 |
+| [Fan B swinging mount band ply (from the SYP sheets A–D offcut; cooler base from the UV-white sheet E)](https://www.homedepot.com/p/303564747) (303564747) | 1 cut from the SYP sheets A–D | shared (Plywood Cut Sheets) | panel | left | $0 |
 | [Pinhole-wall filter-skid backing ply (23/32" exterior)](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747) (303564747) | 2 sheet | Local fab | water | pinhole-wall | $59 |
-| Pull-out corner apron — fixed full-width base + 2 removable corner strips + leaf lip battens (B1) + 2 strip battens (B2) (18mm ext ply, from the SYP sheets A–C offcut) + CSK wood screws | 1 lot | (SYP offcut + wood-screw-8x1-25) | panel | left | $0 |
+| Pull-out corner apron — fixed full-width base + 2 removable corner strips + leaf lip battens (B1) + 2 strip battens (B2) + the pivot-corner plates (18mm ext ply, from the SYP sheets A–D offcut) + CSK wood screws | 1 lot | (SYP offcut + wood-screw-8x1-25) | panel | left | $0 |
 | [Pump-mount shirt ply (23/32" exterior)](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747) (303564747) | 1 cut from the shared SYP sheets | shared (Plywood Cut Sheets) | water | right | $0 |
 | [UV-coated white plywood (work surface)](https://www.homedepot.com/p/302874373) (BPI6WUV2I) | 1 4'×8' 18mm sheet | Local fab | shelf | pinhole-wall | $73 |
 | **timber-ply subtotal** | | | | | **$225–$245** |
@@ -731,7 +732,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,145–$9,231 |
+| Local fab | 97 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,169–$9,279 |
 | McMaster-Carr | 278 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,136–$7,165 |
 | Online Metals | 16 | aluminum, stainless-sheet, steel-structural | $4,858–$5,278 |
 | Steel service center | 31 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,014–$3,713 |

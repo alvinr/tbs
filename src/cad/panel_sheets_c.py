@@ -74,7 +74,7 @@ def sheet15():
 
 
 def sheet16():
-    s = Sheet(16, "PULL-OUT CORNER APRON + FIXED FULL-WIDTH BASE — removable under-leaf light seal", "ELEVATION 1:7 · SECTIONS 1:3, 1:1, 1.25:1 AND 3:1 · ALL SECTIONS exterior LEFT → interior RIGHT")
+    s = Sheet(16, "PULL-OUT CORNER APRON + FIXED FULL-WIDTH BASE — removable under-leaf light seal", "ELEVATION 1:7 · SECTIONS 1:3, 1:1.5, 1:1, 1.25:1 AND 3:1 · ALL SECTIONS exterior LEFT → interior RIGHT")
     B, AX, AT = t.APRON_BASE_TOP, D.AX, D.AT
     far = D.LATCH_YDS["far"]
     s.title(279, 420, "PULL-OUT CORNER APRON — fixed full-width base + removable corner strips (no floor hinge)", fs=10)
@@ -98,7 +98,7 @@ def sheet16():
     v.lead(720, 128, L, 356, "APRON BRUSH on the base's\ninterior face (Detail G)", ha="right")
     v.lead(YR, 250, G, 412, f"swinging leaf bottom (stepped\nZ{ZC} ctr / Z{ZS} corners)", color=BLUE)
     v.lead(far[1], 170, G, 396, "LATCHES per strip (1590A13):\n2 BOTTOM (solid) — interior, strip↔base,\none per END; 2 SPAN (dashed) — exterior /\ndoor-side, bridge batten B1↔B2, one per END")
-    v.lead(2235, 290, G, 372, f"PIVOT-CORNER LEAF (travels): the pivot stile;\nno part drawn between Z{B} and Z{ZS} here", color="#204060")
+    v.lead(2235, 200, G, 372, f"PIVOT CORNER (Detail H): a plate swings with\nthe leaf to Yd{fmt_num(PY)}; a fixed plate closes\nYd{fmt_num(t.APRON_PIVOT_FIXED[0])}–{fmt_num(W)}", color="#204060")
     v.lead(2100, 4, G, 352, "base stands ON the 5/16in\nfloor-anchor sub-plate")
     v.text(-8, 4, "FLOOR Z0", color=C_DIM, fs=6, ha="right")
     e = D.STRIPS["far"][1]
@@ -175,18 +175,31 @@ def sheet16():
     c.dh(0, AX - AT, y1 - 3, fmt_mm(AX - AT), ref=(ZS, D.LIP0), above=False)
     # detail G, the brush
     y = t.DRUM_CAGE_YD_L + 160
-    g = s.view(322, y1, 66, 92, 1.25, 1, 98, "DETAIL G — apron brush, drum-bay center (1.25:1)")
+    g = s.view(414, y1, 66, 92, 1.25, 1, 98, "DETAIL G — apron brush, drum-bay center (1.25:1)")
     yb = [j.at[1] for j in s.js if j.name == "Holder screw"][3]
     g.cut(yb, ["ap-", "cg-rail"])
-    G = 396
+    G = 488
     g.lead(R, 166, G, 180, "cage back BOTTOM rail (2×2 SHS) —\nswings off the brush with the panel")
     g.lead(AX + AT + 4.5, 128, G, 164, f"1in TIGHT-SEAL STRIP BRUSH (74715T207): 1/8in SS\nbacking, 0.008in black nylon, {fmt_mm(t.DRUM_CAGE_YD_R - t.DRUM_CAGE_YD_L)}\n(Yd{fmt_num(t.DRUM_CAGE_YD_L)}–{fmt_num(t.DRUM_CAGE_YD_R)}); bristles {r1(t.APRON_BRUSH_Z0 + t.APRON_BRUSH_H - t.APRON_HOLDER_Z1)} free,\ntips {fmt_mm(t.APRON_BRUSH_REACH)} past the rail")
     g.lead(AX + AT + 5.4, 118, G, 134, "Al HOLDER 8813T54 (Style C) — 5/8in flange on the\nbase face, drill Ø4.5")
     g.lead(AX + AT + 3, t.APRON_BRUSH_SCREW_Z - 2, G, 118, f"#6 × 5/8in rounded-head screw (91070A252)\n@ {t.APRON_BRUSH_SCREW_PITCH}mm, pilot 1/16in")
     g.lead(AX + 12, 100, G, 102, "FIXED BASE, 18mm ply, top Z130", color="#5A3F10")
-    g.dv(338, B, t.LT_CAGE_BOT, f"{fmt_mm(t.LT_CAGE_BOT - B)} GAP", ref=(AX, 2), right=False, perpendicular=False)
-    g.dv(314, t.APRON_BRUSH_Z0, t.APRON_BRUSH_Z0 + t.APRON_BRUSH_H, "1in (25.4mm) BRUSH", ref=AX + AT + 2, right=False)
-    g.dv(324, t.APRON_BRUSH_SCREW_Z, B, r1(B - t.APRON_BRUSH_SCREW_Z), ref=AX + AT, right=False)
+    g.dv(430, B, t.LT_CAGE_BOT, f"{fmt_mm(t.LT_CAGE_BOT - B)} GAP", ref=(AX, 2), right=False, perpendicular=False)
+    g.dv(406, t.APRON_BRUSH_Z0, t.APRON_BRUSH_Z0 + t.APRON_BRUSH_H, "1in (25.4mm) BRUSH", ref=AX + AT + 2, right=False)
+    g.dv(416, t.APRON_BRUSH_SCREW_Z, B, r1(B - t.APRON_BRUSH_SCREW_Z), ref=AX + AT, right=False)
+    # detail H, the pivot corner in plan
+    (h0, h1), (f0, f1), y2 = D.PIVOT_LEAF, t.APRON_PIVOT_FIXED, 126
+    h = s.view(214, y2, 172, 50, 1 / 1.5, W + 6, -6, "DETAIL H — pivot corner, plan section at Z221 (1:1.5)", look="down")
+    zc = next(j.at[2] for j in s.js if j.name == "Lip screw, backing" and j.at[2] > 200)
+    h.cut(zc, ["ap-"])
+    h.text(2137, AX + 9, "strip", bold=True, color=PLY, ha="center", bg=True)
+    h.text((h0 + h1) / 2 + 20, AX + 9, "leaf plate", bold=True, color="#204060", ha="center", bg=True)
+    s.text(300, 178, "looking down · interior UP, door side DOWN", fs=6, ha="center", color=C_DIM)
+    h.lead(D.PIVOT_LEAF[1] + 3, AX + AT - 1, 216, 168, f"EPDM {fmt_mm(t.APRON_PIVOT_SEAL_T)}, plate ↔ plate", color=D.SEAL)
+    h.lead((f0 + f1) / 2 + 12, AX + 5, 214, 104, f"FIXED plate on the base + cleat, 18mm ply,\n{fmt_mm(f1 - f0)} wide; 4× #8 × 1-1/4in from inside", color="#5A3F10")
+    h.lead(h0 + 24, AX - t.APRON_PIVOT_BACK_T + 0.6, 296, 104, f"{fmt_in(t.APRON_PIVOT_BACK_T)} black HDPE backing, laps the\nstrip and the plate {fmt_mm(t.APRON_PIVOT_LAP)} each;\n2× #6 × 5/8in into the plate", color=C_OUT)
+    h.lead(2122, AX - 8, 362, 104, "B2 stops at the\nbacking", color=LIP)
+    h.dh(h1, h0, y2 - 5, fmt_mm(h1 - h0), ref=AX, above=False)
     head, *body = N.sheet16()
     s.notes([head, *body[:3]], [head + " (2)", *body[3:6]], [head + " (3)", *body[6:]], fs=5.6)
     return s

@@ -176,13 +176,24 @@ def stowed():
     import tbs_constants as t
     n, th, foam = t.SOLAR_N, t.SOLAR_PANEL_T, t.SOLAR_STOW_FOAM
     sy0 = t.SOLAR_REST_FACE_YD
-    return {"Evap cooler (stowed)": [t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z,
-                                     t.EVAP_STOW_X + t.EVAP_W, t.EVAP_STOW_YD + t.EVAP_D, t.EVAP_STOW_Z + t.EVAP_H],
-            "Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
+    return {"Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
                                                sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W],
             "Left rail sections (stowed on the far walkway)": [t.FP_RAIL_STOW_X0, t.FP_RAIL_STOW_YD[0], t.WALKWAY_H,
                                                               t.FP_RAIL_STOW_X0 + t.LEFT_CUT_YD - t.FP_CORNER_SEAT_PLATE_T, t.FP_RAIL_STOW_YD[1] + t.FP_RAIL_WEB,
                                                               t.WALKWAY_H + t.FP_RAIL_FLANGE]}
+
+
+def cooler_hits():
+    """Swinging parts inside the stowed cooler's box with the panel PARKED: the cooler goes in after the swing (operating manual 5.5)."""
+    import tbs_constants as t
+    a = math.radians(t.SWING_LOCK_DEG)
+    b = (t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z, t.EVAP_STOW_X + t.EVAP_STOW_L, t.EVAP_STOW_YD + t.EVAP_STOW_W, t.EVAP_STOW_Z + t.EVAP_H)
+    for x, y, z in swing_points():
+        dx, dy = x - t.PIVOT_X, y - t.PIVOT_YD
+        X, Y = t.PIVOT_X + dx * math.cos(a) - dy * math.sin(a), t.PIVOT_YD + dx * math.sin(a) + dy * math.cos(a)
+        if b[0] <= X <= b[3] and b[1] <= Y <= b[4] and b[2] <= z <= b[5]:
+            return [("Transport stow", "Evap cooler (stowed, panel parked)", b)]
+    return []
 
 
 def swing_boxes():
@@ -260,7 +271,7 @@ def run(margin=0.0):
         else:
             if (b[4] - b[1]) * (b[3] - b[0]) < 400 * 400 and _buried(b, bxs, px, py, ang, margin, a_s):   # small fixed parts only
                 hits.append((comp, name, b))
-    return hits
+    return hits + cooler_hits()
 
 
 if __name__ == "__main__":

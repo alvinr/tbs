@@ -22,7 +22,7 @@ def plate_face(s, x0, y0, k, n, wide, title, labels):
     """A wall bracket's mounting plate from the room, with what welds to it and the plate on the other side of the wall behind it."""
     key, xb = f"cn{n}", D.STATIONS[n - 1]
     pw, th, h = (t.WALKWAY_BRACKET_PLATE_W_WIDE, t.WALKWAY_WIDE_BRACKET_T, t.WALKWAY_WIDE_BRACKET_H) if wide else (t.WALKWAY_BRACKET_PLATE_W, t.WALKWAY_BRACKET_T, t.WALKWAY_BRACKET_H)
-    dx, lo = (t.WALKWAY_BRACKET_BOLT_DX_WIDE, t.WALKWAY_BRACKET_BOLT_Z_LO_WIDE) if wide else (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO)
+    dx, lo = (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO_WIDE) if wide else (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO)
     aw, ww = (t.WALKWAY_BRACKET_ARM_W_WIDE, "WW2") if wide else (t.WALKWAY_BRACKET_ARM_W, "WW1")
     hi, rw, crest, half = t.WALKWAY_BRACKET_UPPER_BOLT_Z, t.WALKWAY_REINF_W, t.CONTAINER_CORR_CREST, t.CONTAINER_CORR_PITCH / 2
     w = 360 * k

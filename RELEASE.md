@@ -48,6 +48,11 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Every system defined once in Python (trial).** Each made part has one definition; 146 sheets and the made parts of all 11 3D models are
   generated from it. The models open in the self-hosted viewer with their scenes, build steps and motions. The published drawings
   are unchanged. Open choices and the errors found are in `docs/build123d-decisions.md`.
+- **Walkway brackets on the wall's flats.** The near and far brackets stand on inner flats of the corrugation, up to 556mm apart, with
+  their lower bolts at ±22mm so every crush sleeve bears on flat sheet. Tube seats carry the four deck ends, the near deck is three
+  panels, and the grating check uses the real 1½in-mesh table. One constant sets where the flats fall: measure the container first.
+- **Pivot-corner light gap closed.** A plate and seals swing with the leaf up to the pivot line, and a fixed plate closes the rest.
+- **Evaporative cooler stowed turned.** It stands with its narrow side along the wall, clear of the parked panel and the stays.
 - **Hinged-panel report: self-hosted 3D model.** The light-trap model is served from the site (`docs/models3d/`) in place of the
   Sketchfab embed. It plays the change to transport mode step by step and interlocks the panel, drum and cargo doors. Each
   scene is zoomed to its own parts, and callouts no longer cover each other.

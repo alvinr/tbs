@@ -70,7 +70,7 @@ def sheet8():
     xb = D.TRANS[0]
     P, J = D.build()
     key = f"cn{D.STATIONS.index(xb) + 1}"
-    P = [p for p in P if p.key.startswith((key + "-", "deck-near-left", "deck-near-widened"))]
+    P = [p for p in P if p.key.startswith((key + "-", "deck-near-lift", "deck-near-widened"))]
     J = [j for j in J if (set(j.through) | {j.into}) & {p.key for p in P}]
     P.append(Part("wall", "Container side wall", D.corrugated(xb, True, 200, xb - 210, xb + 210), "steel", "", "#C9C9C9", make="context"))
     s = Sheet(8, "Width transition detail — plan view at bracket", "1:1.6 · LOOKING DOWN · Yd → RIGHT / X ↓", P, J)
@@ -82,14 +82,14 @@ def sheet8():
     gap, std, wide, reach, ear = D.GAP, t.WALKWAY_W, t.WALKWAY_NEAR_WIDE_W, t.WALKWAY_ARM_REACH_WIDE, t.WALKWAY_NEAR_WIDE_EAR
     aw, tw, lip = t.WALKWAY_BRACKET_ARM_W_WIDE, t.WALKWAY_TRANSITION_PLATE_W, t.PROC_TRAY_YD_NEAR
     v.see([key, "wall"])
-    grate(v, "deck-near-left", alpha=0.42, pairs=True, lw=0.5, edge=1.6)
+    grate(v, "deck-near-lift", alpha=0.42, pairs=True, lw=0.5, edge=1.6)
     grate(v, "deck-near-widened", alpha=0.42, pairs=True, lw=0.5, edge=1.6, color="#C9BE98")
     v.line([lip, lip], [xb - half, xb + half], color="#3A7A3A", lw=1.2, ls="--", zorder=14)
     th = t.WALKWAY_WIDE_BRACKET_T
     v.rect(th, xb - th / 2, t.WALKWAY_GUSSET_REACH - th, th, fc="none", lw=1, ls=(0, (3, 2)), zorder=16)
     for q in (-tw / 2, tw / 2):
         v.line([th, reach], [xb + q] * 2, lw=1, ls=(0, (5, 3)), zorder=15)
-    clips = [(x, y) for piece, x, y in D.clip_points() if piece in ("deck-near-left", "deck-near-widened") and abs(x - xb) < 60]
+    clips = [(x, y) for piece, x, y in D.clip_points() if piece in ("deck-near-lift", "deck-near-widened") and abs(x - xb) < 60]
     long, short = 2 * MESH + BAR, 24
     for x, y in clips:                                          # the saddle spans two bars; on the ear it is turned to stay inside it
         a, b = (long, short) if y > gap + std else (short, long)

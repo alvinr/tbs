@@ -20,7 +20,7 @@ def sheet9():
         if p.name.startswith("Widened wall bracket") and not p.key.endswith("reinf"):
             p.color = "#CC6644"
     x1, x0 = 3600, D.X_END - 60
-    P += [Part("wall", "Pinhole wall", D.K.join(*(D.corrugated(x, True, 200, max(x0, x - 139), min(x1, x + 139)) for x in range(D.STATIONS[0] - 278, x1 + 139, 278))),
+    P += [Part("wall", "Pinhole wall", D.K.join(*(D.corrugated(x, True, 200, max(x0, x - 139), min(x1, x + 139)) for x in range(D.STATIONS[0] - t.CONTAINER_CORR_PITCH, x1 + 139, t.CONTAINER_CORR_PITCH))),
                  "steel", "", "#B9BCC2", make="context")]
     s = Sheet(9, "Detail F — near-walkway bump-out (pinhole wall, plan)", "1:6.2 · PLAN VIEW (X right, Yd up from pinhole wall)", P, J)
     k, px, py = 1 / 6.2, 34, 150
@@ -33,7 +33,7 @@ def sheet9():
     v.rect(x0, t.PROC_TRAY_YD_NEAR, x1 - x0, 640, fc="#EAF2F8", ec="none", zorder=0.5)
     v.line([x0, x1], [t.PROC_TRAY_YD_NEAR] * 2, color="#6F8A73", lw=1, ls="--", zorder=1)
     v.see(skip=["deck"])
-    for key in ("deck-near-lift", "deck-near-left", "deck-near-right", "deck-near-widened"):
+    for key in ("deck-near-lift", "deck-near-right", "deck-near-widened"):
         grate(v, key, alpha=0.36, lw=0.35, edge=1.5)
     v.rect(wxl - ear, G + w, wxr - wxl + 2 * ear, ww - w, fc="#6FAF6F", ec="none", alpha=0.22, zorder=12)
     v.rect(slit - t.SPRAY_BAR_SLIT_W / 2, t.PROC_TRAY_YD_NEAR, t.SPRAY_BAR_SLIT_W, G + ww - t.PROC_TRAY_YD_NEAR, fc="#E0483A", lw=0.8, alpha=0.8, zorder=14)
@@ -46,7 +46,6 @@ def sheet9():
     v.text(x0 + 30, 690, "PROCESSING TRAY (runs on under the deck to Yd80)", fs=6.6, color="#4A7898", ha="left", style="italic")
     v.text((D.STATIONS[2] + D.STATIONS[3]) / 2, G + (w + ww) / 2, f"NEAR-WALKWAY BUMP-OUT\n{fmt_mm(ww)}-deep standing band", fs=7.6, color="#1D5A1D", bold=True, bg=True)
     v.lead((D.X_END + lift) / 2 - 60, G + w * 0.8, X(560), Z(470), f"DOOR-END LIFT-OUT BAND\nX{D.X_END}–{lift} (out for transport)", color="#A06010", relpos=(0.4, 0), **b)
-    v.lead((lift + wxl) / 2, 190, X(945), Z(410), f"{fmt_mm(w)}\nstd panel", color="#206020", relpos=(0.5, 0), **b)
     v.lead(slit + 15, G + ww - 60, X(2560), Z(780), f"SPRAY-BAR POLE SLIT ({fmt_mm(t.SPRAY_BAR_SLIT_W)})\nat X{fmt_num(slit)}, deck inner edge to the tray lip", color=RED, relpos=(0.1, 0), **b)
     v.lead(wxr, ww - 20, X(3240), Z(780), f"WIDENED (×{len(D.WIDE)})\n{fmt_mm(t.WALKWAY_ARM_REACH_WIDE)} arm, 4× M12", color=WIDE_INK, relpos=(0.2, 0), **b)
     v.lead(D.STATIONS[6], w - 20, X(3300), Z(420), f"STANDARD\n{fmt_mm(t.WALKWAY_ARM_REACH)} arm, 3× M12", color=STD_INK, relpos=(0.8, 0), **b)
@@ -61,7 +60,7 @@ def sheet9():
     v.dh(wxr, wxr + ear, Z(G + ww + 32), "")
     v.text(wxl - ear - 20, G + ww + 32, f"{fmt_mm(ear)} EAR", fs=6, ha="right", color=t.C_DIM)
     v.text(wxr + ear + 20, G + ww + 32, f"{fmt_mm(ear)} EAR", fs=6, ha="left", color=t.C_DIM)
-    v.dh(D.STATIONS[2], D.STATIONS[3], py - 8, f"{fmt_mm(t.WALKWAY_BRACKET_SPACING)} rib", above=False, ref=-60)
+    v.dh(D.STATIONS[2], D.STATIONS[3], py - 8, f"{fmt_mm(D.STATIONS[3] - D.STATIONS[2])} (2 wall pitches)", above=False, ref=-60)
     s.ax.annotate("", xy=(X(3560), py - 14), xytext=(X(3240), py - 14), arrowprops=dict(arrowstyle="-|>", color="#1A1A1A", lw=1.4))
     s.text(X(3400), py - 17, "toward IBC", fs=6.4, ha="center", style="italic")
     s.notes(N.w9())
@@ -83,10 +82,10 @@ def chain(v, stops, py, ref, least=25):
 def sheet10():
     P, J = subset("deck-", P=(q := D.build())[0], J=q[1])
     J = [j for j in J if j.name.startswith("Grate clip")]
-    s = Sheet(10, f"Grate cut-plan — 4 GRP sections, 10 pieces · {t.WALKWAY_GRATE_CLIP_N} corner clips", "1:9.5", P, J)
+    s = Sheet(10, f"Grate cut-plan — 4 GRP sections, 9 pieces · {t.WALKWAY_GRATE_CLIP_N} corner clips", "1:9.5", P, J)
     k, px = 1 / 9.5, 68
     G, W, WW, RW, wid = D.GAP, t.WALKWAY_W, t.WALKWAY_NEAR_WIDE_W, t.WALKWAY_RIGHT_W, t.C_WID
-    s.title(279, 414, "GRATE CUT-PLAN — 4 molded-FRP sections, 10 pieces (fabricator drawing)", fs=10)
+    s.title(279, 414, "GRATE CUT-PLAN — 4 molded-FRP sections, 9 pieces (fabricator drawing)", fs=10)
     head = lambda y, text: s.text(px, y, text, fs=7.4, bold=True, va="bottom")
     clips = D.clip_points()
     where = lambda q: [c for c in clips if c[0].startswith(q)]
@@ -140,20 +139,20 @@ def sheet10():
 
     # near: X left to right, tray up
     y = 178
-    x0, x1, (wl, wr), ear, lift = D.X_END, t.WALKWAY_RIGHT_X, D.TRANS, t.WALKWAY_NEAR_WIDE_EAR, t.WALKWAY_NEAR_LIFTOUT_X_R
+    x0, x1, (wl, wr), ear = D.X_END, t.WALKWAY_RIGHT_X, D.TRANS, t.WALKWAY_NEAR_WIDE_EAR
     s0, s1 = D.SLIT
     v = s.view(px, y, (x1 - x0 + 6) * k, (WW + 6) * k, k, x0 - 3, G - 3, look="top")
     X = lambda q: px + (q - x0 + 3) * k
     outline(v, "deck-near")
     n = marks(v, "deck-near")
-    s.text(px, y + WW * k + 12, f"NEAR WALKWAY GRATE — 4 pcs (door-end lift-out band · standard · widened · standard) · {n} clips (WF5) · slit {fmt_mm(t.SPRAY_BAR_SLIT_W)}", fs=7.4, bold=True, va="bottom")
-    for q in (lift, wl, wr):
+    s.text(px, y + WW * k + 12, f"NEAR WALKWAY GRATE — 3 pcs (door-end lift-out band · widened · standard) · {n} clips (WF5) · slit {fmt_mm(t.SPRAY_BAR_SLIT_W)}", fs=7.4, bold=True, va="bottom")
+    for q in (wl, wr):
         v.line([q, q], [G - 20, G + W], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
-    brk = [q for q in D.STATIONS if abs(q - t.SPRAY_BAR_SLIT_X) < t.WALKWAY_BRACKET_SPACING]
+    brk = [q for q in D.STATIONS if abs(q - t.SPRAY_BAR_SLIT_X) < t.WALKWAY_BRACKET_SPAN]
     for q in brk:
         v.ax.plot([q], [G - 26], marker="^", ms=6, color=ink, zorder=16, clip_on=False)
     v.text((wl + s0) / 2, G + 400, f"BUMP-OUT to {fmt_mm(WW)} (EP/battery)", fs=7, bold=True)
-    v.text((x0 + lift) / 2, G + W / 2, "LIFT-OUT\nBAND", fs=6)
+    v.text((x0 + wl) / 2, G + W / 2, "LIFT-OUT\nBAND", fs=6)
     v.lead(wr + ear / 2, G + 430, X(wr + 230), y + 50, f"EAR {fmt_mm(ear)} × {fmt_mm(WW - W)} past each joint, TYP. 2\n(covers the transition arm; notched round the standard piece)", relpos=(0, 0.5), **b)
     holes = "\n".join(f"{fmt_dia(2 * r)} · {fmt_mm(c - G)} (Yd{c}) · X{a}" for a, c, r in t.NEAR_GRATE_HOLES)
     v.lead(t.NEAR_GRATE_HOLES[1][0] - 6, t.NEAR_GRATE_HOLES[1][1] + 14, px + 2, y + 45, f"RISER HOLES (from wall edge):\n{holes}", relpos=(0.6, 0), **b)
@@ -161,8 +160,8 @@ def sheet10():
     v.dv(X(wr + ear) + 5, G, G + WW, fmt_mm(WW), fs=5.8, lbl_bg=True)
     v.dh(wl - ear, wr + ear, y + WW * k + 5, f"{fmt_mm(round(wr - wl + 2 * ear, 1))} (joint to joint {fmt_mm(wr - wl)} + 2 ears)", fs=5.8, ref=G + WW)
     v.dv(X(s0) - 3, t.PROC_TRAY_YD_NEAR, G + WW, f"{fmt_mm(G + WW - t.PROC_TRAY_YD_NEAR)} SLIT", right=False, fs=5.6, lbl_bg=True)
-    chain(v, (x0, lift, wl, s0, s1, wr, x1), y - 6, G)
-    chain(v, (lift, wl, *(q[0] for q in t.NEAR_GRATE_HOLES)), y - 13, G)
+    chain(v, (x0, wl, s0, s1, wr, x1), y - 6, G)
+    chain(v, (wl, *(q[0] for q in t.NEAR_GRATE_HOLES)), y - 13, G)
 
     # far: tray down
     y = 118

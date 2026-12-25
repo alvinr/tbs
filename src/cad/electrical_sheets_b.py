@@ -242,7 +242,7 @@ def sheet9():
     v.cut(zs, [p.key for p in parts if p.key.startswith(("face", "wall-", "flange", "hood", "hull", "stud"))], fasteners=False)
     v.text(D.PX + 8, FAR_Y + 34, "INTERIOR", bold=True, color=C_DIM, ha="left")
     v.text(D.PX + 218, -22, "EXTERIOR", bold=True, color=C_DIM)
-    c0 = t.PH_X - 4 * t.CONTAINER_CORR_PITCH
+    c0 = t.CONTAINER_FLAT_X - 4 * t.CONTAINER_CORR_PITCH
     crest, web = t.CONTAINER_CORR_CREST, t.CONTAINER_CORR_WEB
     v.lead(c0 + 2, -14, x + 60, y - 14, f"VALLEY CLOSURE (beyond): {fmt_mm(D.CLOSURE)} plate cut to the valley\nprofile, welded in at the flange's top + bottom edges;\nSikaflex-1a at the toes")
     v.lead(D.RIM[0] + 14, D.SKIN - 1.5, x + 4, y - 14, f"{fmt_mm(D.FL)} FLANGE on the\ncrests, fillet-welded")

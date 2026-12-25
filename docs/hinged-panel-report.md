@@ -468,9 +468,14 @@ drum's own vertical cage seals the center Z130→217; the 10mm gap between the b
 the bottom (ext-low → int-high, so it gravity-seats exterior-down) and butts a ply **lip cleat** — a downstand
 under the leaf, screwed up into the leaf's 2×2 bottom beam — at the top (this cleat is batten **B1**; the near one starts at the free-edge stile, and under the fixed left box a fixed cleat of the same section takes over); **1590A13 draw latches** hold the strip —
 four per strip: two **bottom** latches on the interior face (one at each strip end) clamp it down onto the chamfer seat, and two **exterior span** latches (one at each strip end) bridge B1 and a second coplanar ply batten **B2** (added to the strip's exterior face) to clamp the strip up to the leaf/lip — on the door side, so nothing projects into the darkroom and the film-plane beam (which an interior top latch fouled) stays clear (Sheet 16 Details D–F). The apron ply cuts from
-the SYP sheets A–C ([Plywood Cut Sheets](plywood-cut-sheets.md)), so it buys no sheet of its own. In
+the SYP sheets A–D ([Plywood Cut Sheets](plywood-cut-sheets.md)), so it buys no sheet of its own. In
 operation the strips are latched in and seal; for the transport swing the draw latches are released and the strips lifted out —
 they are simply **absent** while the leaf sweeps (no fold arc), and stow strapped flat inside the container.
+
+**Pivot corner (Yd2162–2362).** No strip fits beside the pivot post, so two plates close it (Sheet 16 Detail H). One swings with the
+leaf: 125mm wide on the lip cleat, which runs on to the pivot line, over an EPDM strip that wipes the fixed base, with a black HDPE lap behind its joint to
+the strip. The other is fixed past the pivot line, on the base under the far box. EPDM closes the joint between them.
+
 This sidesteps the clearance conflict a fixed apron hits: a fixed apron reaching the seal plane would sit
 in the leaf's horizontal sweep and block it, whereas the removable strip is gone during the swing.
 
@@ -631,11 +636,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,701<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,720<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,702<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,721<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,590<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,247<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,214<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,808<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$989<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,279<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,494<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,054<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,495<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,055<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

@@ -39,10 +39,12 @@ B2_1 = LIP0 - t.APRON_B2_GAP
 B2_0 = B2_1 - t.APRON_B2_H
 STRIPS = {"near": (0, YJ), "far": (YJ2 + R, t.C_WID - t.APRON_FIX_W)}
 LATCH_YDS = {"near": (t.APRON_LATCH_IN_STILE, YJ - t.APRON_LATCH_IN_BAY), "far": (STRIPS["far"][0] + t.APRON_LATCH_IN_BAY, STRIPS["far"][1] - t.APRON_LATCH_IN_STILE)}
+PIVOT_LEAF = t.APRON_PIVOT_LEAF
+B2_END = {"near": STRIPS["near"][1], "far": STRIPS["far"][1] - t.APRON_PIVOT_LAP}      # the far batten stops short of the pivot corner's backing
 CENTER = (t.PANEL_CORNER_YD_L, t.PANEL_CORNER_YD_R)
 OPEN_W = round(2 * t.LT_HOUSING_R * math.sin(math.radians(t.LT_OPENING_DEG / 2)))
 OPEN_MARGIN = 430                                                          # face-skin opening: above the bottom edge, below the top edge
-CORR = 247                                                                 # near-wall corrugation: center of an inner crest (phase assumed)
+CORR = t.CONTAINER_FLAT_X % t.CONTAINER_CORR_PITCH                         # near-wall corrugation: center of an inner flat
 SHIM = t.PIVOT_ROOF_SHIM_N * t.LT_FRAME_WASHER_T
 
 
@@ -405,14 +407,31 @@ HUB_BORE, BUSH_BORE = 3.5 * IN, 90                                         # DOM
 def lip_and_strips(add):
     reg = "panel-bottom-apron"
     for k, (y0, y1) in STRIPS.items():
-        a = YS0 if k == "near" else y0
-        add(f"ap-lip-{k}", f"Leaf lip cleat B1, {k}", K.box(AX - AT, a, LIP0, AT, y1 - a, ZB - LIP0), "plywood", reg, "#7FA8C9")
+        a, b = (YS0, y1) if k == "near" else (y0, PIVOT_LEAF[1])
+        add(f"ap-lip-{k}", f"Leaf lip cleat B1, {k}", K.box(AX - AT, a, LIP0, AT, b - a, ZB - LIP0), "plywood", reg, "#7FA8C9")
         body = K.bar([(AX, y0, Z_CHAM), (AX + AT, y0, t.APRON_BASE_TOP), (AX + AT, y0, ZB), (AX, y0, ZB)], (0, y1 - y0, 0))
         add(f"ap-strip-{k}", f"Pull-out apron strip, {k}", body, "plywood", reg, "#E0B050")
-        add(f"ap-b2-{k}", f"Strip batten B2, {k}", K.box(AX - AT, y0, B2_0, AT, y1 - y0, t.APRON_B2_H), "plywood", reg, "#C89040")
+        add(f"ap-b2-{k}", f"Strip batten B2, {k}", K.box(AX - AT, y0, B2_0, AT, B2_END[k] - y0, t.APRON_B2_H), "plywood", reg, "#C89040")
         for i, y in enumerate(LATCH_YDS[k]):
             for where, x, s, jt, up in (("in", AX + AT, 1, t.APRON_BASE_TOP, 1), ("ex", AX - AT, -1, B2_1 + t.APRON_LATCH_GAP, -1)):
                 draw_latch(add, f"{where}-{k}{i}", x, s, y, jt, up)
+
+
+def pivot_leaf(add):
+    """The pivot corner's swinging half, below the leaf between the pull-out strip and the pivot line: a plate on the lip cleat, the
+    backing that laps the strip's end from the door side, and the seal that wipes the fixed base."""
+    (y0, y1), z0, reg = PIVOT_LEAF, t.APRON_BASE_TOP + t.APRON_PIVOT_SEAL_T, "panel-bottom-apron"
+    add("ap-lip-plate", "Leaf pivot-corner plate", K.box(AX, y0, z0, AT, y1 - y0, ZB - z0), "plywood", reg, "#7FA8C9")
+    add("ap-lip-back", "Leaf pivot-corner backing", K.box(AX - t.APRON_PIVOT_BACK_T, y0 - t.APRON_PIVOT_LAP, z0, t.APRON_PIVOT_BACK_T, 2 * t.APRON_PIVOT_LAP, LIP0 - z0), "HDPE", "panel-hdpe-skins", "#26282C")
+    add("ap-lip-seal", "Leaf pivot-corner EPDM", K.box(AX, y0, t.APRON_BASE_TOP, AT, y1 - y0, t.APRON_PIVOT_SEAL_T), None, "panel-epdm-gasket", SEAL, make="bought")
+
+
+def pivot_fixed(add):
+    """The pivot corner's fixed half, past the pivot line under the fixed far box: a plate on the base, its cleat, and the end seal."""
+    (y0, y1), (z0, z1), reg = t.APRON_PIVOT_FIXED, t.APRON_PIVOT_CLEAT_Z, "panel-bottom-apron"
+    add("ap-base-plate", "Apron pivot-corner fixed plate", K.box(AX, y0, t.APRON_BASE_TOP, AT, y1 - y0, ZB - t.APRON_BASE_TOP), "plywood", reg, "#B8925A")
+    add("ap-base-cleat", "Apron pivot-corner cleat", K.box(AX - AT, y0, z0, AT, y1 - y0, z1 - z0), "plywood", reg, "#B8925A")
+    add("ap-base-seal", "Apron pivot-corner EPDM", K.box(AX, PIVOT_LEAF[1], t.APRON_BASE_TOP, AT, t.APRON_PIVOT_SEAL_T, ZB - t.APRON_BASE_TOP), None, "panel-epdm-gasket", SEAL, make="bought")
 
 
 def draw_latch(add, tag, x, s, y, jt, up):
@@ -595,7 +614,17 @@ def joints():
             add("Lip screw", "91420A444", "panel-bottom-apron-screws", (AX - AT / 2, y, LIP0), Z, [f"ap-lip-{x_}"], ZB - LIP0 - f, f"lf-beam-{x_}-bot", nut="95105A183", wall=RT)
     for y in (FY * 0.25, FY * 0.75):
         add("Fixed lip screw", "91420A444", "panel-bottom-apron-screws", (AX - AT / 2, y, LIP0), Z, ["ap-lip-fixed"], ZB - LIP0, "bn-bot", wall=FB, **fixed)
+    (y0, y1), (f0, f1), (c0, c1) = PIVOT_LEAF, t.APRON_PIVOT_FIXED, t.APRON_PIVOT_CLEAT_Z
+    wood = dict(tap=t.SHELF_BACK_LIP_SCREW_L - AT)
+    for y in (y0 + 25, y1 - 25):
+        add("Lip screw, leaf plate", "90031A201", "wood-screw-8x1-25", (AX + AT, y, (LIP0 + ZB) / 2), neg(X), ["ap-lip-plate"], AT, "ap-lip-far", **wood)
+    for z in (LIP0 - 85, LIP0 - 25):
+        add("Lip screw, backing", "91070A252", "panel-apron-latch-screws", (AX - t.APRON_PIVOT_BACK_T, y0 + t.APRON_PIVOT_LAP / 2, z), X, ["ap-lip-back"], t.APRON_PIVOT_BACK_T, "ap-lip-plate", tap=12)
+    for y in (f0 + 17, f1 - 17):
+        for z, low in ((c0 + 15, "ap-base"), (c1 - 25, "ap-base-plate")):
+            add("Fixed-plate screw", "90031A201", "wood-screw-8x1-25", (AX + AT, y, z), neg(X), [low], AT, "ap-base-cleat", **wood, **fixed)
     for k, (y0, y1) in STRIPS.items():
+        y1 = B2_END[k]
         n = math.ceil((y1 - y0 - 50) / t.APRON_BRUSH_SCREW_PITCH - 0.01) + 1
         for i in range(n):
             add("Batten screw", "90031A201", "wood-screw-8x1-25", (AX - AT, y0 + 25 + (y1 - y0 - 50) * i / (n - 1), (B2_0 + B2_1) / 2), X, [f"ap-b2-{k}"], AT, f"ap-strip-{k}", tap=15)
@@ -619,7 +648,7 @@ RIB_RIVET = (t.HP_RIB_T / 2 + t.HP_RIB_W / 2) / 2                           # th
 def lip_yds(k):
     """Lip-screw positions, evenly spaced under the bay beam."""
     y0, y1 = (YS1, YJ) if k == "near" else STRIPS["far"]
-    return [y0 + 35 + (y1 - y0 - 70) * i / 3 for i in range(4)]
+    return [y0 + 35 + (y1 - y0 - 70) * i / 3 for i in range(4)] + ([] if k == "near" else [y1 + 40])
 
 
 def cleat_yds():
@@ -632,9 +661,9 @@ def parts(with_drum=False):
     P = []
     still = lambda *a, **k: P.append(Part(*a, **{"moves": False} | k))
     swing = lambda *a, **k: P.append(Part(*a, **{"moves": True} | k))
-    for f in (door_frame, boxes, axle, anchors, stays, apron, container):
+    for f in (door_frame, boxes, axle, anchors, stays, apron, pivot_fixed, container):
         f(still)
-    for f in (leaf, skins, latches, handle, band, bay, hub, lip_and_strips, cage):
+    for f in (leaf, skins, latches, handle, band, bay, hub, lip_and_strips, pivot_leaf, cage):
         f(swing)
     swing("se-top", "EPDM strip, leaf top", K.box(-t.HP_EPDM_GAP, YS0, ZT - t.HP_EPDM_W, t.HP_EPDM_GAP, PY - YS0, t.HP_EPDM_W), None, "panel-epdm-gasket", SEAL, make="bought")
     if with_drum:
@@ -672,7 +701,7 @@ SWAP = {
              "se-fix-corner": "EPDM pivot-corner", "se-fix": "EPDM fixed-panel top", "bf-": "Fixed far box exterior", "Box bolt": "Fixed left box exterior", "Tie bolt": "Fixed left box exterior", "Wall-tab bolt": "Fixed left box exterior",
              "Fixed lip screw": "Fixed left box exterior", "ap-lip-fixed": "Fixed lip cleat", "pv-": "Pivot post", "w-ear": "Pivot post", "w-post": "Pivot post", "Pivot floor bolt": "Pivot post", "Roof ": "Pivot post",
              "st-": "Stay inside plate", "w-st-": "Stay inside plate", "Stay anchor bolt": "Stay inside plate", "ap-base": "Apron fixed base", "ap-holder": "Apron fixed base", "ap-brush": "Apron fixed base",
-             "Holder screw": "Apron fixed base", "ap-lip": "Leaf lip cleat", "Lip screw": "Leaf lip cleat", "ap-": "Pull-out apron strip", "al-": "Pull-out apron strip", "Batten screw": "Pull-out apron strip", "Latch screw": "Pull-out apron strip",
+             "Holder screw": "Apron fixed base", "Fixed-plate screw": "Apron fixed base", "ap-lip": "Leaf lip cleat", "Lip screw": "Leaf lip cleat", "ap-": "Pull-out apron strip", "al-": "Pull-out apron strip", "Batten screw": "Pull-out apron strip", "Latch screw": "Pull-out apron strip",
              "se-top": "EPDM seal top", "fb-ply": "Fan B mount band", "fb-cleat": "Fan B band top", "fb-": "Fan B band tab", "Band tab bolt": "Fan B band tab", "Cleat screw": "Fan B band top",
              "by-floor": "Bay wall bottom", "by-angle": "Bay edge L", "by-": "Bay wall near", "Cap rivet": "Cage roof rivet", "Side-wall rivet": "Near wall cage rivet", "Mouth-edge rivet": "Near wall mouth-edge",
              "Post-leg rivet": "Bay edge L", "Surround rivet": "Surround rivet"}}

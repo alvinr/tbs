@@ -33,7 +33,7 @@ import generate_corridor_water_panel as cwp                    # noqa: E402  (co
 from tbs_constants import BA_PACK_W, BA_D  # noqa: E402
 from tbs_constants import APRON_LIP_DROP, HP_JAMB_YD_L, HP_STILE_YD0, HP_FIXED_BOX_YD1  # noqa: E402
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
-from tbs_constants import BV05_Z  # noqa: E402
+from tbs_constants import BV05_Z, WALKWAY_NEAR_WIDE_W  # noqa: E402
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
 from tbs_drawing import draw_notes, draw_dim_h, draw_dim_v, leader, fmt_num, fmt_dia   # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
@@ -63,6 +63,10 @@ APR_STRIP_H = _r5up(lt.APRON_NEAR_BLANK[1])            # 155  — pull-out strip
 APR_LIP_H   = _r5up(APRON_LIP_DROP)                    # 40 — lip cleat B1 height (the 36mm downstand under the leaf; Sheet 16 Detail E)
 APR_LIP_NEAR_W  = _r5up(HP_JAMB_YD_L - HP_STILE_YD0)   # 470 — near leaf lip cleat: free-edge stile → near jamb
 APR_LIP_FIXED_W = _r5up(HP_FIXED_BOX_YD1)              # 175 — fixed lip cleat under the fixed left box
+APR_LIP_FAR_W = _r5up(lt.APRON_PIVOT_LEAF[1] - lt._STRIP_FAR[0])   # 575 — far leaf lip cleat: far jamb → pivot line
+APR_B2_FAR_W  = _r5up(lt.APRON_FAR_BLANK[0] - lt.APRON_PIVOT_LAP)  # 420 — far batten, short of the pivot corner's backing
+APR_PIV_LEAF  = tuple(_r5up(v) for v in lt.APRON_PIVOT_LEAF_BLANK)    # (125, 150) — pivot-corner plate on the leaf
+APR_PIV_FIXED = tuple(_r5up(v) for v in lt.APRON_PIVOT_FIXED_BLANK)   # (70, 155) — pivot-corner fixed plate + its cleat
 APR_B2_H    = 46                                        # strip batten B2 height (Z196–242; coplanar with B1, carries the span latches)
 
 # ── corridor plumbing-panel pieces — DERIVED from the 3D corridor water-panel model (single source:
@@ -141,9 +145,11 @@ GROUPS = [
             ("Far pull-out apron strip", APR_FAR_W, APR_STRIP_H, 1, "REMOVABLE corner strip, far corner; profile on hingepanel Sheet 16"),
             ("Near leaf lip cleat B1", APR_LIP_NEAR_W, APR_LIP_H, 1, "ply downstand under the leaf, near corner (stile → jamb) — screwed up into the 2×2 bottom beam; Sheet 16 Detail E"),
             ("Fixed lip cleat", APR_LIP_FIXED_W, APR_LIP_H, 1, "ply downstand under the FIXED left box (Yd0 → box end) — screwed up into the box bottom; Sheet 16"),
-            ("Far leaf lip cleat B1", APR_FAR_W, APR_LIP_H, 1, "ply downstand under the leaf, far corner; Sheet 16 Detail E"),
+            ("Far leaf lip cleat B1", APR_LIP_FAR_W, APR_LIP_H, 1, "ply downstand under the leaf, far corner, on to the pivot line; Sheet 16 Detail E"),
             ("Near strip batten B2", APR_NEAR_W, APR_B2_H, 1, "flat ply batten on the strip exterior face (coplanar with B1), near corner — carries the exterior span latches; Sheet 16 Detail F"),
-            ("Far strip batten B2", APR_FAR_W, APR_B2_H, 1, "flat ply batten on the strip exterior face, far corner; Sheet 16 Detail F"),
+            ("Far strip batten B2", APR_B2_FAR_W, APR_B2_H, 1, "flat ply batten on the strip exterior face, far corner; Sheet 16 Detail F"),
+            ("Pivot-corner leaf plate", *APR_PIV_LEAF, 1, "swings on the far lip cleat B1 over the fixed base; trim to 146mm high; Sheet 16 Detail H"),
+            ("Pivot-corner fixed plate + cleat", *APR_PIV_FIXED, 2, "two equal pieces past the pivot line: the plate on the base top, the cleat lapping both on the door side; Sheet 16 Detail H"),
         ]),
         dict(key="panel-fanb-ply", stock=STOCK_8x4, pieces=[
             ("Fan-B swinging mount panel", FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, 1, "swinging near-corner panel carrying the fan (set into the near corner bay; travels with the hinge leaf)"),
@@ -155,7 +161,7 @@ GROUPS = [
             ("Chem-prep shelf board", SHELF_W, SHELF_DEPTH, 1, "fold-down chemistry-prep work surface (pinhole wall)"),
         ]),
         dict(key="panel-fanb-ply", stock=STOCK_HD, pieces=[
-            ("Cooler stowage base", 600, 350, 1, "evap-cooler transit stow base — sits on the near walkway at the pinhole wall (X1450), 2× ratchet straps (walkway Sheet 1); on the UV-white sheet so the SYP packs onto 3 sheets"),
+            ("Cooler stowage base", 350, WALKWAY_NEAR_WIDE_W, 1, "evap-cooler transit stow base — sits on the near walkway at the pinhole wall, under the turned cooler, 2× ratchet straps (walkway Sheet 1); on the UV-white sheet so the SYP packs onto 3 sheets"),
         ]),
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
             ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)" + _cuts_note(CUTOUTS["EP electrical backboard"]).replace("valve cutout", "cantilever-plate notch")),
@@ -169,7 +175,7 @@ GROUPS = [
 ]
 
 # dims that DERIVE from a tbs_constants value (shown with a ᴰ marker in the schedule)
-_DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
+_DERIVED = {APR_LIP_FAR_W, APR_B2_FAR_W, *APR_PIV_LEAF, *APR_PIV_FIXED, PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
             SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H, em.EP_SPLASH_D, em.EP_LIP_H, em.EP_LIP_D, em.EP_XM_W, em.EP_FASCIA_H, em.EP_MPPT_XM_H,
             BA_PACK_W, BA_D,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,

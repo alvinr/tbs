@@ -76,7 +76,7 @@ def sheet2():
         views.append(v)
     v, w = views
     for q in views:
-        q.text(t.EVAP_D / 2, t.EVAP_STOW_Z + t.EVAP_H / 2, "EVAP COOLER" if q is w else f"EVAP COOLER\n(slides under,\ntop Z{t.EVAP_STOW_Z + t.EVAP_H})", color="#3a5060", bg=True)
+        q.text(t.EVAP_STOW_W / 2, t.EVAP_STOW_Z + t.EVAP_H / 2, "EVAP COOLER" if q is w else f"EVAP COOLER\n(slides under,\ntop Z{t.EVAP_STOW_Z + t.EVAP_H})", color="#3a5060", bg=True)
         q.lead(420, t.WALKWAY_H, q.x + 132, y + 48, f"walkway deck Z{t.WALKWAY_H}", color=C_DIM)
     v.cut(cut, ["board", "lip", "leaf-shelf", "pin"], pull=46)
     v.see(["stay-1"], fasteners=False, zorder=5)
@@ -90,7 +90,7 @@ def sheet2():
     under, top = D.BOT, t.EVAP_STOW_Z + t.EVAP_H
     v.dv(x - 14, 0, t.SHELF_H, f"{fmt_mm(t.SHELF_H)} AFF", ref=(-60, -60))
     v.dv(x + 104, t.WALKWAY_H, t.SHELF_H, f"{fmt_mm(t.SHELF_H - t.WALKWAY_H)} above deck", ref=(420, D.FRONT), right=True)
-    v.dv(x + 76, top, under, f"{fmt_mm(under - top)}\nclearance", right=True, ref=(t.EVAP_D - 5, 230))
+    v.dv(x + 76, top, under, f"{fmt_mm(under - top)}\nclearance", right=True, ref=(t.EVAP_STOW_W - 5, 230))
     v.dh(D.PIN_Y, D.FRONT, y + 224, f"{fmt_mm(t.SHELF_DEPTH)} deep", ref=D.BOT, above=False)
     w.see(only=["none"], solids=D.folded(parts, J), fasteners=False, zorder=5)
     fold = D.PIN_Z + t.SHELF_DEPTH

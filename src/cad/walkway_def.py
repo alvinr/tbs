@@ -31,7 +31,7 @@ WASHER, SPLIT, NUT = "91166A290", "91202A246", "90591A181"
 KIT = (WASHER, SPLIT, NUT)
 HOLE = t.M12_CLR_D
 
-STATIONS = W.cantilever_stations()
+STATIONS = t.WALKWAY_BRACKET_XS
 WIDE = [x for x in STATIONS if t.WALKWAY_NEAR_WIDE_X_L <= x <= t.WALKWAY_NEAR_WIDE_X_R]
 TRANS = (t.WALKWAY_NEAR_WIDE_X_L, t.WALKWAY_NEAR_WIDE_X_R)
 X_END = t.WALKWAY_LEFT_X + t.WALKWAY_W                    # near and far decks start here, at the left deck's inner edge
@@ -62,12 +62,11 @@ def wall_side(p):
 
 
 def deck_outlines():
-    """{key: (name, outline [(x, yd)], [round holes (x, yd, r)], [slots (x0, yd0, x1, yd1)], color)}: the ten pieces as cut."""
+    """{key: (name, outline [(x, yd)], [round holes (x, yd, r)], [slots (x0, yd0, x1, yd1)], color)}: the nine pieces as cut."""
     rect = lambda x, y, l, d: [(x, y), (x + l, y), (x + l, y + d), (x, y + d)]
     out = {"deck-near-lift": ("Near deck, door-end lift-out band", rect(*W.near_removable_rect()), [], [], LIFT)}
-    lift_x = out["deck-near-lift"][1][1][0]
     tray = t.PROC_TRAY_YD_NEAR
-    for sfx, pts in W.near_fixed_deck_panels(lift_x):
+    for sfx, pts in W.near_fixed_deck_panels():
         a, b = pts[0][0], pts[1][0]
         out[f"deck-near-{sfx}"] = (f"Near deck, {sfx} panel", pts, [h for h in t.NEAR_GRATE_HOLES if a < h[0] < b],
                                    [(SLIT[0], tray, SLIT[1], max(q[1] for q in pts) + 1)] if a < SLIT[0] < b else [], GRP)
@@ -96,8 +95,9 @@ JOINT_YDS = {"widened": (120, t.WALKWAY_NEAR_WIDE_W - 80), "standard": (170, t.W
 
 def clip_points():
     """[(piece key, x, yd)] of the hold-down clips: one at each corner of every clipped piece (the left deck has none). At a width
-    transition the two pieces share one plate, and their clips stand where Sheet 8 sets them out."""
+    transition the two pieces share one plate, and their clips stand where Sheet 8 sets them out; a deck end's clips stand on its seat."""
     out = []
+    seats = {(key.split("-")[0], x0 if key.endswith("left") else x0 + t.WALKWAY_END_SEAT_W): y0 for key, x0, y0 in t.walkway_end_seats()}
     for key, (_, pts, *_) in DECKS.items():
         if key == "deck-left":
             continue
@@ -106,12 +106,16 @@ def clip_points():
             out += [(key, x, y) for x in (IX + BW / 2, OX + BW / 2) for y in (min(ys) + CLIP_IN, max(ys) - CLIP_IN)]
         elif key == "deck-near-widened":
             out += [(key, x + s * e * JOINT_X, y) for x, s in zip(TRANS, (1, -1)) for e, y in zip((1, -1), JOINT_YDS["widened"])]
-        elif key in ("deck-near-left", "deck-near-right"):
-            joint, end = (max(xs), min(xs) + CLIP_IN) if key.endswith("left") else (min(xs), max(xs) - CLIP_IN)
-            out += [(key, end, y) for y in (min(ys) + CLIP_IN, max(ys) - CLIP_IN)]
-            out += [(key, joint + (JOINT_X if end > joint else -JOINT_X), y) for y in JOINT_YDS["standard"]]
         else:
-            out += [(key, x, y) for x in (min(xs) + CLIP_IN, max(xs) - CLIP_IN) for y in (min(ys) + CLIP_IN, max(ys) - CLIP_IN)]
+            side = key.split("-")[1]
+            for end, s in ((min(xs), 1), (max(xs), -1)):
+                seat = seats.get((side, end))
+                if seat is not None:
+                    out += [(key, end + s * CLIP_IN, y) for y in (seat + CLIP_IN, seat + t.WALKWAY_END_SEAT_L - CLIP_IN)]
+                elif side == "near":
+                    out += [(key, end + s * JOINT_X, y) for y in JOINT_YDS["standard"]]
+                else:
+                    out += [(key, end + s * CLIP_IN, y) for y in (min(ys) + CLIP_IN, max(ys) - CLIP_IN)]
     return out
 
 
@@ -129,7 +133,7 @@ def wide_at(x, near):
     return near and x in WIDE
 
 
-def bracket(add, J, key, x, near, wide, trans=False, wall=None, sleeves=True):
+def bracket(add, J, key, x, near, wide, trans=False, wall=None, sleeves=True, shared=False):
     """One wall cantilever: mounting plate, tube arm, gusset, exterior plate, a sleeve on every bolt, welds. `wall`: the key of
     the wall part the bolts also go through, where a sheet draws one."""
     s, y0 = (1, 0) if near else (-1, t.C_WID)
@@ -148,7 +152,10 @@ def bracket(add, J, key, x, near, wide, trans=False, wall=None, sleeves=True):
     add(f"{key}-gusset", f"{name}, gusset", F.across("x", [(face, 0), (face, az), (y0 + s * t.WALKWAY_GUSSET_REACH, az)], x - th / 2, th), "steel", reg, ST)
     out = -WALL if near else t.C_WID + WALL
     rw, rh, rt = t.WALKWAY_REINF_W, t.WALKWAY_REINF_H, t.WALKWAY_REINF_T
-    add(f"{key}-reinf", "Exterior reinforcing plate", F.bx(x - rw / 2, x + rw / 2, out, out - s * rt, (h - rh) / 2, (h + rh) / 2), "steel", "walkway-reinf-plates", REINF)
+    span = t.walkway_reinf_span(x) if shared else (x - rw / 2, x + rw / 2)
+    reinf = f"{key}-reinf" if span else f"{key[:-1]}{int(key[-1]) - 1}-reinf"
+    if span:
+        add(reinf, "Exterior reinforcing plate" + (", shared by two brackets" if span[1] - span[0] > rw else ""), F.bx(*span, out, out - s * rt, (h - rh) / 2, (h + rh) / 2), "steel", "walkway-reinf-plates", REINF)
     q = LEG["WW1"]
     add(f"{key}-w-arm", f"Weld {'WW2' if wide else 'WW1'}", I.end_weld(1, face, s, (x - aw / 2, x + aw / 2, az, az + AH), (x - pw / 2, x + pw / 2, 0, h), q), "steel", "", WELD, make="weld")
     q = LEG["WW3"]
@@ -157,10 +164,10 @@ def bracket(add, J, key, x, near, wide, trans=False, wall=None, sleeves=True):
                                                                              I.fillet((x + e * th / 2, face, az), (e, 0, 0), (0, 0, -1), (0, tip - face, 0), q)))), "steel", "", WELD, make="weld")
     q, crest, n = LEG["WW4"], t.CONTAINER_CORR_CREST, t.WALKWAY_WW4_STITCH_L
     zs = (h - rh) / 2, (h + rh) / 2
-    add(f"{key}-w-reinf", "Weld WW4", K.join(*(I.fillet((x + e * (rw - crest) / 2 - n / 2, out, z), (0, -s, 0), (0, 0, d), (n, 0, 0), q) for e in (-1, 1) for z, d in zip(zs, (-1, 1)))), "steel", "", WELD, make="weld")
-    dx, zlo, zhi = (t.WALKWAY_BRACKET_BOLT_DX_WIDE, t.WALKWAY_BRACKET_BOLT_Z_LO_WIDE, t.WALKWAY_BRACKET_UPPER_BOLT_Z) if wide else (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO, t.WALKWAY_BRACKET_UPPER_BOLT_Z)
+    add(f"{key}-w-reinf", "Weld WW4", K.join(*(I.fillet((x + e * (rw - crest) / 2 - n / 2, out, z), (0, -s, 0), (0, 0, d), (n, 0, 0), q) for e in ((-1, 1) if span else (1,)) for z, d in zip(zs, (-1, 1)))), "steel", "", WELD, make="weld")
+    dx, zlo, zhi = (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO_WIDE, t.WALKWAY_BRACKET_UPPER_BOLT_Z) if wide else (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO, t.WALKWAY_BRACKET_UPPER_BOLT_Z)
     pts = [(-dx, zlo), (dx, zlo)] + ([(-dx, zhi), (dx, zhi)] if wide else [(0, zhi)])
-    wall_bolts(add, J, key, [(x + a, b) for a, b in pts], near, rt, th, [f"{key}-reinf", wall, f"{key}-plate"], "Bracket wall bolt (WF2)" if wide else "Bracket wall bolt (WF1)", sleeves=sleeves)
+    wall_bolts(add, J, key, [(x + a, b) for a, b in pts], near, rt, th, [reinf, wall, f"{key}-plate"], "Bracket wall bolt (WF2)" if wide else "Bracket wall bolt (WF1)", sleeves=sleeves)
 
 
 def wall_bolts(add, J, key, pts, near, t_out, t_in, through, name, shims=t.WALL_BOLT_HEAD_SHIMS, sleeves=True):
@@ -204,6 +211,20 @@ def left_support(add, J, legs=True):
         for dx in t.LEFT_WK_CANT_FOOT_BOLT_DX:
             for dy in (-1, 1):
                 J.append(Joint("Foot bolt (WF4b)", "91280A716", "walkway-leg-bolt", (FX0 + dx, y + dy * t.LEFT_WK_CANT_FOOT_BOLT_DY, FOOT_TOP), (0, 0, -1), [f"lc{i}-foot"], FOOT_T, "sub-left", hole=HOLE, under=(SPLIT,), wall=SUB_T))
+
+
+def end_seats(add):
+    """The tube seats under the near and far deck ends: on the end floor legs' arm tips, and on the side of the inner long beam."""
+    q, L, w = LEG["WW11"], t.WALKWAY_END_SEAT_L, t.WALKWAY_END_SEAT_W
+    for key, x, y in t.walkway_end_seats():
+        where = key.replace("-", " deck, ") + " end"
+        add(f"es-{key}", f"Deck end seat, {where}", tube(x, y, AZ, L, w, AH, AT, "y"), "steel", "walkway-end-seats", DARK)
+        if key.endswith("left"):
+            leg, aw = min(t.LEFT_WK_CANT_LEG_YDS, key=lambda v: abs(v - y - L / 2)), t.LEFT_WK_CANT_ARM_W
+            weld = I.end_weld(0, x, -1, (leg - aw / 2, leg + aw / 2, AZ, GZ), (y, y + L, AZ, GZ), q)
+        else:
+            weld = K.box(x + w - q, y, AZ - 0.8, 2 * q, L, 0.8)
+        add(f"es-{key}-w", "Weld WW11", weld, "steel", "", WELD, make="weld")
 
 
 # ── right cantilever rectangle ──
@@ -311,9 +332,10 @@ def build(center=True, corner=True):
     decks(add)
     for near, q in ((True, "cn"), (False, "cf")):
         for i, x in enumerate(STATIONS, 1):
-            bracket(add, J, f"{q}{i}", x, near, wide_at(x, near), near and x in TRANS)
+            bracket(add, J, f"{q}{i}", x, near, wide_at(x, near), near and x in TRANS, shared=True)
     left_support(add, J)
     rectangle(add, J)
+    end_seats(add)
     if center:
         center_arms(add, J)
     if corner:
@@ -324,10 +346,10 @@ def build(center=True, corner=True):
 # The parts of today's 3D models this definition replaces, in a model that draws the whole walkway: the light trap's few pieces and
 # the bracket catalog have rules of their own (walkway_left_def, walkway_types_def).
 SWAP = {"paint": {"#C08040": "#B0B0B8"},     # orange tells the outside plates apart on the sheets; in 3D they are steel
-        "old": r"Walkway (Near|Far|Left)|Right walkway grate|Cantilever (Near|Far) \d|Left (cantilever \d|floor-anchor sub-plate)|RWk (?!.*\(Type )|FP combined",
+        "old": r"Walkway (Near|Far|Left)|Right walkway grate|Cantilever (Near|Far) \d|Left (cantilever \d|floor-anchor sub-plate)|RWk (?!.*\(Type )|FP combined|Deck end seat",
         "anchor": ("Right walkway grate (cantilevered) near", "deck-right-near"),
         "skip_in": {"water": ("deck-far", "BR-rl-plate", "BR ", "Beam lock screw, corner")},     # the water model leaves these out to show its pipes
-        "like": {"deck-near-lift": "Walkway Near (door-end", "deck-near": "Walkway Near (fixed)", "deck-far": "Walkway Far", "deck-left": "Walkway Left", "deck-right": "Right walkway grate",
+        "like": {"es-": "Deck end seat", "deck-near-lift": "Walkway Near (door-end", "deck-near": "Walkway Near (fixed)", "deck-far": "Walkway Far", "deck-left": "Walkway Left", "deck-right": "Right walkway grate",
                  "cn": "Cantilever Near", "cf": "Cantilever Far", "Bracket wall": "Cantilever ", "sub-left": "Left floor-anchor", "lc": "Left cantilever", "Foot bolt": "Left cantilever",
                  "rb-": "RWk Long beam", "rc-": "RWk wall cleat", "arm-": "RWk center", "cj-": "RWk CJ", "w8-": "RWk CJ", "CJ bolt": "RWk CJ", "Half-lap": "RWk half-lap", "Cleat": "RWk wall cleat",
                  "Beam lock screw, cleat": "RWk beam lock", "BR": "FP combined", "Beam lock screw, corner": "FP combined"}}

@@ -12,7 +12,9 @@ length, so the seam lands over a support. Pieces are nested bottom-left on their
 orientations), so they tuck in beside the integral tabs. Drawn in mm (labels in mm + inches, the supplier's unit).
 Output: docs/assets/grp-cutplan.png
 """
+import math
 import os
+import random
 import sys
 import matplotlib
 matplotlib.use("Agg")
@@ -22,7 +24,7 @@ from matplotlib.patches import Rectangle, Polygon
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "models"))
 import generate_walkway_model as wm                      # noqa: E402
-from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_SPACING  # noqa: E402
+from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_XS  # noqa: E402
 from tbs_constants import GRP_MESH_P, GRP_BAR_W, GRP_EDGE_CLR, WALKWAY_NEAR_WIDE_EAR, grp_strip_holds_two_bars  # noqa: E402
 from tbs_drawing import fmt_num, fmt_stock, draw_dim_h  # noqa: E402
 
@@ -70,8 +72,7 @@ def pieces():
     """[(label, outline)] — every grate piece in the walkway, split at the panel length where needed."""
     x, _, l, d = wm.near_removable_rect()
     raw = [("Near — door-end removable band", _rect(l, d))]
-    liftout_x = min(wm.ov.WALKWAY_NEAR_LIFTOUT_X_R, wm.WK_NEAR_WIDE_XL)
-    for sfx, pts in wm.near_fixed_deck_panels(liftout_x):
+    for sfx, pts in wm.near_fixed_deck_panels():
         raw.append((f"Near — fixed, {sfx}", _norm(pts)))
     _, _, l, d = wm.far_deck_rect()
     raw.append(("Far deck", _rect(l, d)))
@@ -84,12 +85,13 @@ def pieces():
         if length <= PANEL_L:
             out.append((label, pts))
             continue
-        seam = max(x for x in range(WALKWAY_BRACKET_SPACING // 2, int(length), WALKWAY_BRACKET_SPACING) if x <= PANEL_L)
+        seam = max(x - wm.far_deck_rect()[0] for x in WALKWAY_BRACKET_XS if x - wm.far_deck_rect()[0] <= PANEL_L)
         out.append((f"{label} (A, seam →)", _clip_x(pts, 0, seam)))
         out.append((f"{label} (B, ← seam)", _clip_x(pts, seam, length)))
     return out
 
 
+NEST_TRIES = 300
 R = 4                                                    # nesting raster (mm per cell) — 3048 mm = exactly 762 cells
 
 
@@ -139,27 +141,43 @@ def _registered_x(label, shape, x):
     raise SystemExit(f"cut plan: no bar-grid placement for {label}")
 
 
+def _area(pts):
+    return abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))) / 2
+
+
 def nest(items):
-    """Bottom-left nesting on the real outlines (raster at R mm): each piece, largest first, tries both
-    orientations at every corner of what is already placed, so pieces tuck in beside the L-tabs.
+    """The nesting on the fewest panels: largest piece first, then other orders until one reaches the area bound."""
+    order = sorted(items, key=lambda it: -_area(it[1]))
+    bound = math.ceil(sum(_area(p) for _, p in items) / (PANEL_L * PANEL_W))
+    best, rng = _nest(order), random.Random(1)
+    for _ in range(NEST_TRIES):
+        if len(best) <= bound:
+            break
+        order = rng.sample(order, len(order))
+        trial = _nest(order)
+        if len(trial) < len(best):
+            best = trial
+    return best
+
+
+def _nest(items):
+    """Bottom-left nesting on the real outlines (raster at R mm): each piece in turn tries both orientations at every
+    corner of what is already placed, also with its own tab against that corner, so pieces tuck in beside the L-tabs.
     Returns [[(label, outline, ox, oy)], ...] per panel."""
     import numpy as np
     cols, rows = int(PANEL_L // R), int(PANEL_W // R)
-
-    def area(pts):
-        return abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
-                       for i in range(len(pts)))) / 2
     panels = []                                          # each: [occupancy grid, placed list, candidate corners]
-    for label, pts in sorted(items, key=lambda it: -area(it[1])):
+    for label, pts in items:
         done = False
         for pan in panels + [None]:
             if pan is None:
                 pan = [np.zeros((rows, cols), bool), [], {(0, 0)}]
                 panels.append(pan)
             occ, placed, corners = pan
-            for cx0, cy in sorted(corners, key=lambda c: (c[1], c[0])):
-                for shape in (pts, _rot180(pts)):
-                    m, md = _mask(shape)
+            shapes = [(q, *_mask(q)) for q in (pts, _rot180(pts))]
+            tabs = {0} | {int(min(x for x, y in q if y < R) // R) for q, _, _ in shapes}
+            for cx0, cy in sorted({(x - t, y) for x, y in corners for t in tabs if x >= t}, key=lambda c: (c[1], c[0])):
+                for shape, m, md in shapes:
                     ny, nx = m.shape
                     ox = _registered_x(label, shape, cx0 * R)
                     cx = int(-(-ox // R))                # first raster column at/after the registered x

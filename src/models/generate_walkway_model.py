@@ -53,7 +53,6 @@ component = draw.component
 
 # Spatial constants (single source of truth via tbs_constants, re-exported by ov)
 C_WID, C_HGT, C_LEN, WALL_T = ov.C_WID, ov.C_HGT, ov.C_LEN, ov.WALL_T
-RIB = ov.CONTAINER_RIB_SPACING
 WK_W, WK_H, GRATE_T = ov.WALKWAY_W, ov.WALKWAY_H, ov.WALKWAY_GRATE_T
 WK_LEFT_X, WK_RIGHT_X = ov.WALKWAY_LEFT_X, ov.WALKWAY_RIGHT_X
 WK_NEAR_WIDE_XL, WK_NEAR_WIDE_XR = ov.WALKWAY_NEAR_WIDE_X_L, ov.WALKWAY_NEAR_WIDE_X_R
@@ -136,7 +135,7 @@ def walkway_labels():
     rows = []
     for name, text, dx, dy, dz in WALKWAY_LABELS:
         rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
-    near4 = cantilever_stations()[3]                     # on the Near 4 cantilever arm's top
+    near4 = k.WALKWAY_BRACKET_XS[3]                     # on the Near 4 cantilever arm's top
     for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS + [
             (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450),
             (WK_NEAR_WIDE_XL - k.WALKWAY_TRANSITION_PLATE_W / 4, (WK_W + WK_NEAR_WIDE_W) / 2, k.WALKWAY_H - k.WALKWAY_GRATE_T,
@@ -175,7 +174,7 @@ def far_deck_rect():
 def near_removable_rect():
     """(x, yd, length, depth) of the near deck's door-end removable band."""
     near_x_l = WK_LEFT_X + WK_W
-    liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
+    liftout_x = ov.WALKWAY_NEAR_LIFTOUT_X_R
     return near_x_l, PLATE_BUTT, liftout_x - near_x_l, WK_W
 
 
@@ -196,16 +195,15 @@ def near_removable_deck(alpha=None):
 
 def walkway_decks():
     """The walkway deck grates that lift off for tray access — the 'gates': the near deck's removable door-end band
-    + its three fixed panels, the far deck and the left lift-out. SINGLE OWNER — overview/construction's walkways()
+    + its two fixed panels, the far deck and the left lift-out. SINGLE OWNER — overview/construction's walkways()
     draws these same pieces (it adds the right grate + the supports)."""
     t = GRATE_T
-    # Near deck — the walkway stays LEVEL (Z130); the door-end band of the left run (near_x_l..X950) is a REMOVABLE
+    # Near deck — the walkway stays LEVEL (Z130); the door-end band of the left run (near_x_l to the left transition bracket) is a REMOVABLE
     # lift-out for transport (distinct color) — the panel/cage underside sweeps the near deck there, so it lifts out
-    # with the left walkway rather than dropping the grate (#8). The rest is three fixed panels butted on the
+    # with the left walkway rather than dropping the grate (#8). The rest is two fixed panels butted on the
     # transition brackets.
-    liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
     parts = [near_removable_deck(),
-             near_fixed_deck_grate("Walkway Near (fixed)", liftout_x, GRATE_Z, t, C_WALKWAY),
+             near_fixed_deck_grate("Walkway Near (fixed)", GRATE_Z, t, C_WALKWAY),
              far_deck(),
              # Left deck — removable lift-out (distinct color) as ONE continuous piece: drum-exit punch-out tab +
              # muslin-drop notch both integral (no butt-jointed add-on).
@@ -215,7 +213,7 @@ def walkway_decks():
 
 # ── Wall cantilever brackets, with the EXTERIOR brace + bolt-throughs ────────
 
-def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
+def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False, shared=False):
     """Geometry for ONE wall-cantilever bracket: interior mounting plate + arm +
     under-gusset, an EXTERIOR reinforcing plate, and the M12 through-bolts (hex
     heads outside). `wide` selects the widened EP/battery-zone spec.
@@ -229,13 +227,12 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     btw, vhw = k.WALKWAY_WIDE_BRACKET_T, k.WALKWAY_WIDE_BRACKET_H   # widened 10mm / 200mm
     plate_w = k.WALKWAY_BRACKET_PLATE_W_WIDE if wide else k.WALKWAY_BRACKET_PLATE_W   # interior mounting plate
     gusset_reach = k.WALKWAY_GUSSET_REACH
-    # Bolt patterns (X offset, Z): standard 3 (triangular, ±WALKWAY_BRACKET_BOLT_DX = 27 — Sheet 2 View B);
-    # widened 4 (rectangular, ±WALKWAY_BRACKET_BOLT_DX_WIDE = 32 — Sheet 7 View B).
+    # Bolt patterns (X offset, Z): standard 3 (triangular, ±WALKWAY_BRACKET_BOLT_DX — Sheet 2 View B);
+    # widened 4 (rectangular, ±WALKWAY_BRACKET_BOLT_DX — Sheet 7 View B).
     _ubz = k.WALKWAY_BRACKET_UPPER_BOLT_Z   # 175 — upper bolt nut clears the grate deck by 25mm (SHARED std + widened)
-    _dx  = k.WALKWAY_BRACKET_BOLT_DX          # 27 — STANDARD wall-bolt X offset (Sheet 2 View B)
-    _dxw = k.WALKWAY_BRACKET_BOLT_DX_WIDE     # 32 — WIDENED wall-bolt X offset (Sheet 7 View B)
+    _dx  = k.WALKWAY_BRACKET_BOLT_DX
     bolt_pat_std  = [(0, _ubz), (-_dx, k.WALKWAY_BRACKET_BOLT_Z_LO), (_dx, k.WALKWAY_BRACKET_BOLT_Z_LO)]
-    bolt_pat_wide = [(-_dxw, k.WALKWAY_BRACKET_BOLT_Z_LO_WIDE), (_dxw, k.WALKWAY_BRACKET_BOLT_Z_LO_WIDE), (-_dxw, _ubz), (_dxw, _ubz)]
+    bolt_pat_wide = [(-_dx, k.WALKWAY_BRACKET_BOLT_Z_LO_WIDE), (_dx, k.WALKWAY_BRACKET_BOLT_Z_LO_WIDE), (-_dx, _ubz), (_dx, _ubz)]
 
     b   = btw if wide else bt                       # plate/gusset thickness
     v   = vhw if wide else vh                        # vertical leg height
@@ -282,8 +279,10 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
                           (xg, y_far, arm_bot), -b, color=C_STEEL))
     # EXTERIOR reinforcing plate on the outside wall face
     reinf_y0 = (-WALL_T - REINF_T) if sign > 0 else (C_WID + WALL_T)
-    parts.append(ruby_box(f"{nm} ext reinf plate", x - rw / 2, reinf_y0,
-                          reinf_z0, rw, REINF_T, rh, color=C_STEEL))
+    span = k.walkway_reinf_span(x) if shared else (x - rw / 2, x + rw / 2)
+    if span:
+        parts.append(ruby_box(f"{nm} ext reinf plate", span[0], reinf_y0,
+                              reinf_z0, span[1] - span[0], REINF_T, rh, color=C_STEEL))
     # M12 through-bolts (3× std / 4× widened) — hex head (exterior) + hex nut (interior)
     for dx, bz in bolt_pat:
         bx = x + dx
@@ -294,21 +293,11 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     return parts
 
 
-def cantilever_stations():
-    """X of every wall-cantilever bracket (near and far walls share them): one per container rib bay
-    between the left walkway's inner edge and the right walkway."""
-    xs, out = WK_LEFT_X + WK_W + RIB // 2, []
-    while xs < WK_RIGHT_X:
-        out.append(xs)
-        xs += RIB
-    return out
-
-
 def near_cantilever_plates():
     """Footprint of each NEAR-wall interior mounting plate (x0, x1, thickness off the wall, height) — what
     anything mounted on the near wall face low down must clear."""
     out = []
-    for x in cantilever_stations():
+    for x in k.WALKWAY_BRACKET_XS:
         wide = WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR
         w = k.WALKWAY_BRACKET_PLATE_W_WIDE if wide else k.WALKWAY_BRACKET_PLATE_W
         out.append((x - w / 2, x + w / 2, k.WALKWAY_WIDE_BRACKET_T if wide else BRK_T,
@@ -320,11 +309,11 @@ def cantilevers(which="both"):
     """Near + far wall-cantilevered gusset brackets IN SITU, each shown with its
     full through-wall detail through the ghosted side walls. STANDARD brackets are
     8mm plate / 200mm leg (WALKWAY_BRACKET_H) / 310mm arm (WALKWAY_ARM_REACH) with 3× M12 (triangular); the five WIDENED
-    brackets in the near EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R, 1265–3093) are 10mm plate / 200mm leg /
+    brackets in the near EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R) are 10mm plate / 200mm leg /
     510mm arm (WALKWAY_ARM_REACH_WIDE) with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
     (default) / "near" / "far" — this is the SINGLE bracket builder (the overview's
     `walkway_brackets()` delegates here so the two can't diverge)."""
-    stations = cantilever_stations()
+    stations = k.WALKWAY_BRACKET_XS
 
     # (label, wall Yd, inward sign, arm reach under that side's grate)
     sides = [("Near", 0, +1, k.WALKWAY_ARM_REACH),
@@ -340,7 +329,7 @@ def cantilevers(which="both"):
             wide = (label == "Near" and WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR)
             trans = label == "Near" and x in (WK_NEAR_WIDE_XL, WK_NEAR_WIDE_XR)
             nm = f"Cantilever {label} {i}" + (" (transition)" if trans else " (widened)" if wide else "")
-            parts += _cantilever_parts(nm, x, wall_yd, sign, reach, wide, trans)
+            parts += _cantilever_parts(nm, x, wall_yd, sign, reach, wide, trans, shared=True)
     return '\n'.join(parts)
 
 
@@ -468,6 +457,12 @@ def cantilever_type_labels():
 
 # ── Left walkway: removable lift-out support (floor-leg cantilever brackets) ────
 
+def end_seats(side):
+    """The two tube seats (near + far) under the near/far deck ends on one side, 'left' or 'right' (walkway_end_seats)."""
+    return [ruby_box(f"Deck end seat ({key})", x, y, k.WALKWAY_BRACKET_ARM_Z0, k.WALKWAY_END_SEAT_W, k.WALKWAY_END_SEAT_L, k.WALKWAY_BRACKET_ARM_H, color=C_STEEL)
+            for key, x, y in k.walkway_end_seats() if key.endswith(side)]
+
+
 def left_floor_cantilevers(part="all"):
     """The left walkway's removable lift-out support: a row of FLOOR-LEG CANTILEVER
     brackets bolted to bare floor OUTSIDE the tray (X<170). Each = foot plate + 50x50
@@ -514,6 +509,7 @@ def left_floor_cantilevers(part="all"):
                                        LC_FX0 + dx, y + dy, pt, foot_t, radius=4,
                                        axis="z", color=C_BOLT, head="far", nut=None,
                                        spec="91280A716", washer_spec="91202A246", washers=(1, 0)))   # split lock under the head, into the tapped sub-plate
+    parts += end_seats("left")
     return parts
 
 
@@ -736,9 +732,9 @@ def fp_combined_corner_plates():
     return '\n'.join(parts)
 
 
-def near_fixed_deck_panels(x0):
-    """[(suffix, outline (x, yd))] — the fixed near deck as THREE grate panels butted on the two transition brackets
-    (X WALKWAY_NEAR_WIDE_X_L / _R): standard 300mm left, the 500mm widened EP/battery section, standard right. Each
+def near_fixed_deck_panels():
+    """[(suffix, outline (x, yd))] — the fixed near deck as TWO grate panels: the 500mm widened EP/battery section between the two
+    transition brackets (X WALKWAY_NEAR_WIDE_X_L / _R; the door-end lift-out butts it at the left one) and the standard right run. Each
     butt joint bears on a transition plate welded on that bracket's arm. The widened panel's outer band carries an
     EAR past each joint (WALKWAY_NEAR_WIDE_EAR, over the transition arm, wide enough for two whole grating bars) so the arm beyond the narrow panels' depth
     is covered; it is notched round the narrow panels' ends. pts[0]/pts[1] are the wall-side corners (the riser-hole
@@ -749,16 +745,16 @@ def near_fixed_deck_panels(x0):
     rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, PLATE_BUTT + d), (a, PLATE_BUTT + d)]
     widened = [(wxl, PLATE_BUTT), (wxr, PLATE_BUTT), (wxr, yn), (wxr + e, yn), (wxr + e, yw),
                (wxl - e, yw), (wxl - e, yn), (wxl, yn)]
-    return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", widened), ("right", rect(wxr, xr, WALKWAY_W))]
+    return [("widened", widened), ("right", rect(wxr, xr, WALKWAY_W))]
 
 
-def near_fixed_deck_grate(name, x0, z, t, color, alpha=None):
-    """The FIXED near-walkway deck: three panels (near_fixed_deck_panels) butted on the transition brackets, full
-    depth, shifted inboard by WALKWAY_GRATE_WALL_GAP. The removable door-end lift-out band (near_x_l..X950) is a
+def near_fixed_deck_grate(name, z, t, color, alpha=None):
+    """The FIXED near-walkway deck: two panels (near_fixed_deck_panels) butted on the transition brackets, full
+    depth, shifted inboard by WALKWAY_GRATE_WALL_GAP. The removable door-end lift-out band (near_x_l to the left transition bracket) is a
     SEPARATE piece by design (it lifts out for transport) and is drawn by the caller. Each panel takes the sump /
     TAP-01 / BV-05 riser clearance holes that fall inside it."""
     out = []
-    for sfx, pts in near_fixed_deck_panels(x0):
+    for sfx, pts in near_fixed_deck_panels():
         xa, xb = pts[0][0], pts[1][0]
         holes = [h for h in NEAR_GRATE_HOLES if xa < h[0] < xb]
         out.append(ruby_prism(f"{name} — {sfx}", pts, z, t, color=color, alpha=alpha, holes=holes or None))
@@ -856,6 +852,7 @@ def right_walkway_cantilever(include_combined=True, include_grate=True):
         parts += _rwk_wall_cleat(tag, lx + RWK_BEARER_W // 2, wall_yd, din)
         if include_combined:
             parts += fp_combined_corner_plate(wall_yd, din)
+    parts += end_seats("right")
     if include_grate:
         parts.append(right_walkway_grate())
     return '\n'.join(parts)
@@ -913,10 +910,10 @@ def walkway_brackets(which="both"):
     brackets before the tray and the near brackets after it.
 
     Triangular-gusset steel brackets bolted to the long side-wall ribs at
-    CONTAINER_RIB_SPACING (457mm / 18") centers — the cantilevers the decks rest
+    the WALKWAY_BRACKET_XS stations, each on a wall flat — the cantilevers the decks rest
     on. STANDARD brackets are 8mm plate / 200mm leg (WALKWAY_BRACKET_H) / 310mm arm with 3× M12
     (triangular: 2 lower + 1 upper); the five WIDENED brackets in the near
-    EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R, 1265–3093) are 10mm plate / 200mm leg / 510mm arm with
+    EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R) are 10mm plate / 200mm leg / 510mm arm with
     4× M12 (2×2 rectangular), per walkway Sheet 7. The RIGHT walkway is a
     cantilever-rectangle and the LEFT walkway is a removable lift-out, so neither is
     wall-cantilevered — they get no brackets here.

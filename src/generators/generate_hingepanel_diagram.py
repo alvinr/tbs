@@ -2376,7 +2376,7 @@ def sheet11():
         "• Set into the near corner bay (stile → near jamb, on the bottom beam), exterior face flush with the frame's; top edge at the skins' datum.",
         "• Fan/duct → Ventilation Sheet 3; ply→frame tabs + the top cleat → Sheet 13.",
         "• Bare exterior ply: seal the edges + paint; matte black on the interior face.",
-        f"• Viewed from the EXTERIOR face; louvre on a {fmt_mm(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
+        f"• Viewed from the EXTERIOR face; louvre on a {fmt_in(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
     ], -320, -150, spacing=24, fs=6.4, title_fs=7.0, width=1250, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
@@ -2907,7 +2907,8 @@ def sheet16():
                                LEFT_SUBPLATE_YD0 as SP0, LEFT_SUBPLATE_YD1 as SP1, FLOOR_PLATE_T as SPT,
                                APRON_BRUSH_H, APRON_BRUSH_BACKING, APRON_BRUSH_REACH, APRON_BRUSH_Z0, APRON_HOLDER_T,
                                APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_HOLDER_WALL, APRON_BRUSH_SCREW_Z,
-                               APRON_BRUSH_SCREW_PITCH, APRON_BRUSH_SCREW_L, LT_FRAME_RHS, DRUM_CAGE_X1)
+                               APRON_BRUSH_SCREW_PITCH, APRON_BRUSH_SCREW_L, LT_FRAME_RHS, DRUM_CAGE_X1,
+                               APRON_PIVOT_SEAL_T, APRON_PIVOT_LEAF, APRON_PIVOT_FIXED, APRON_PIVOT_LAP, APRON_PIVOT_BACK_T)
     WID  = PW
     sL, sR = HP_JAMB_YD_L, HP_JAMB_YD_R + BRACE_RHS   # pull-out strips end at the center-zone jambs (3D _STRIP_NEAR/_FAR)
     STUB = WID - APRON_FIX_W     # 2162 — far pull-out strip ends here; beyond it is the TRAVELLING pivot-corner leaf
@@ -2960,13 +2961,17 @@ def sheet16():
     ax.text((cgL + cgR) / 2, ez + BASE_TOP + SH * 0.3,
             f"DRUM (vertical cage)\nseals the center on the fixed base\n+ bay cap Z{BASE_TOP}→{BAYB} — NO pull-out here",
             ha="center", va="center", fontsize=6.8, fontweight="bold", color="#803030", **FONT)
-    # pivot-corner leaf TRAVELS with the swinging panel up to the pivot line; fixed past-pivot stub at the wall
-    ax.add_patch(Rectangle((STUB, ez), PIVOT_YD - STUB, ATOP, fc=C_PLASTIC, ec=C_OUT, lw=1.4, alpha=0.75))
-    ax.text((STUB + PIVOT_YD) / 2, ez + ATOP * 0.66, f"PIVOT-\nCORNER\nLEAF\n(travels)\nZ0–{int(ATOP)}", ha="center", va="center",
-            fontsize=5.8, fontweight="bold", color="#204060", **FONT)
-    ax.add_patch(Rectangle((PIVOT_YD, ez), WID - PIVOT_YD, ATOP, fc="#B8B8C0", ec=C_OUT, lw=1.0, hatch="xx", alpha=0.6))
+    # pivot corner (Detail H): a plate swings with the leaf up to the pivot line; past it a fixed plate stands on the base
+    (P0, P1), (F0, F1), PZ0 = APRON_PIVOT_LEAF, APRON_PIVOT_FIXED, BASE_TOP + APRON_PIVOT_SEAL_T
+    ax.add_patch(Rectangle((P0, ez + PZ0), P1 - P0, ATOP - PZ0, fc=C_CLEAT, ec=C_OUT, lw=1.4))
+    ax.add_patch(Rectangle((P0, ez + BASE_TOP), P1 - P0, APRON_PIVOT_SEAL_T, fc=C_EPDM, ec="none", zorder=4))
+    ax.add_patch(Rectangle((P1, ez + BASE_TOP), APRON_PIVOT_SEAL_T, SH, fc=C_EPDM, ec="none", zorder=4))
+    ax.add_patch(Rectangle((F0, ez + BASE_TOP), F1 - F0, SH, fc=C_FIXP, ec=C_OUT, lw=1.3, hatch="///"))
+    ax.text((P0 + P1) / 2, ez + BASE_TOP + SH * 0.42, f"PIVOT-\nCORNER\nLEAF PLATE\nZ{fmt_num(PZ0)}–{int(ATOP)}", ha="center", va="center",
+            fontsize=5.4, fontweight="bold", color="#204060", **FONT)
+    _leader(ax, (F0 + F1) / 2, ez + ATOP - 50, WID + 20, ez + ATOP - 20, "FIXED pivot-corner\nplate (Detail H)", color="#5A3F10", fs=6, ha="left")
     # ply LIP CLEAT screwed to the leaf — runs the corner zones, registers each strip top (Z286 band)
-    for y0, y1 in [(HP_STILE_YD0, sL), (sR, STUB)]:                                 # leaf lip cleats (swing with the leaf)
+    for y0, y1 in [(HP_STILE_YD0, sL), (sR, APRON_PIVOT_LEAF[1])]:                                 # leaf lip cleats (swing with the leaf)
         ax.plot([y0, y1], [ez + ATOP - APRON_LIP_DROP / 2, ez + ATOP - APRON_LIP_DROP / 2], color=C_CLEAT, lw=5, solid_capstyle="butt", zorder=6)
     ax.plot([0, HP_FIXED_BOX_YD1], [ez + ATOP - APRON_LIP_DROP / 2] * 2, color=C_FIXP, lw=5, solid_capstyle="butt", zorder=6)   # fixed cleat under the fixed left box
     _leader(ax, HP_FIXED_BOX_YD1 / 2, ez + ATOP - APRON_LIP_DROP / 2, HP_FIXED_BOX_YD1 / 2 + 40, ez + ATOP + 110,
@@ -3113,7 +3118,7 @@ def sheet16():
     draw_dim_h(ax, *[eE(x, 0)[0] for x in (XL0, -LPT)], ebz - DRP * SE - 20, fmt_mm(AX0 - LPT), fs=5.6, font=FONT)
 
     # ══ DETAIL F (top-right) — EXTERIOR SPAN LATCH bridging the lip batten B1 + the strip batten B2 ══
-    f0 = 1860
+    f0 = 1990
     ax.text(f0 + 90, 408, "DETAIL F — exterior span latch (B1↔B2)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
     ax.text(f0 + 90, 392, "1590A13 draw latch bridges the leaf lip batten B1 + the strip batten B2 on the DOOR side · draws the strip UP · clears the darkroom film beam", ha="center", fontsize=4.7, color=C_DIM, **FONT)
     # --- SECTION (ext LEFT → int RIGHT): strip + leaf (right); their coplanar exterior battens B1/B2 (left); span latch (far left) ---
@@ -3182,6 +3187,27 @@ def sheet16():
     draw_dim_v(ax, gG(-6, 0)[0], gG(0, APRON_BRUSH_Z0)[1], gG(0, TIP)[1], f"{fmt_stock(APRON_BRUSH_H)} BRUSH", fs=5.8, font=FONT)
     draw_dim_v(ax, gG(8, 0)[0], gG(0, APRON_BRUSH_SCREW_Z)[1], gG(0, BASE_TOP)[1], f"{fmt_mm(BASE_TOP - APRON_BRUSH_SCREW_Z)}", fs=5.8, font=FONT)
 
+    # ══ DETAIL H (middle center) — the pivot corner, plan section above the base ══
+    SH_, h0, hbz, TOPY = 1.7, 1140, 190, WID
+    def hH(y, x): return (h0 + (TOPY - y) * SH_, hbz + (x - (AX0 - APRON_STRIP_T)) * SH_)
+    def hbox(y0, y1, x0, x1, **k): ax.add_patch(Rectangle(hH(y1, x0), (y1 - y0) * SH_, (x1 - x0) * SH_, ec=C_OUT, lw=1.2, **k))
+    XI, XE = AX0 + APRON_STRIP_T, AX0 - APRON_STRIP_T
+    ax.text(h0 + 125 * SH_, 408, "DETAIL H — pivot corner (plan, 1.7:1)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(h0 + 90 * SH_, 392, "looking down · interior UP, door side DOWN", ha="center", fontsize=5.6, color=C_DIM, **FONT)
+    hbox(P0 - 50, P0, AX0, XI, fc=C_PULL)                                                     # end of the far pull-out strip
+    hbox(P0 - 50, P0 - APRON_PIVOT_LAP, XE, AX0, fc=C_CLEAT, hatch="xxx")                     # its batten B2
+    hbox(P0, P1, AX0, XI, fc=C_CLEAT)                                                         # leaf plate
+    hbox(P0 - APRON_PIVOT_LAP, P0 + APRON_PIVOT_LAP, AX0 - APRON_PIVOT_BACK_T, AX0, fc="#26282C")
+    hbox(P1, P1 + APRON_PIVOT_SEAL_T, AX0, XI, fc=C_EPDM)
+    hbox(F0, F1, AX0, XI, fc=C_FIXP, hatch="///")
+    hbox(F0, F1, XE, AX0, fc=C_FIXP, hatch="///")                                             # fixed cleat
+    ax.text(*hH(P0 - 25, AX0 + APRON_STRIP_T / 2), "strip", ha="center", va="center", fontsize=5.6, fontweight="bold", color="#6B4A00", **FONT)
+    ax.text(*hH((P0 + P1) / 2, AX0 + APRON_STRIP_T / 2), "leaf plate (swings)", ha="center", va="center", fontsize=5.6, fontweight="bold", color="#204060", **FONT)
+    _leader(ax, *hH(P1 + APRON_PIVOT_SEAL_T / 2, XI - 2), *hH(P1 - 30, XI + 34), f"EPDM {fmt_mm(APRON_PIVOT_SEAL_T)}, plate ↔ plate", color=C_EPDM, font=FONT_B, fs=6, ha="left")
+    _leader(ax, *hH((F0 + F1) / 2, XE + 4), *hH(F1, XE - 44), f"FIXED plate on the\nbase + cleat, 18mm\nply, {fmt_mm(F1 - F0)} wide;\n4× #8 × 1-1/4in", color="#5A3F10", font=FONT_B, fs=6, ha="left")
+    _leader(ax, *hH(P0 + 20, AX0 - APRON_PIVOT_BACK_T / 2), *hH(P0 + 42, XE - 44), f"{fmt_in(APRON_PIVOT_BACK_T)} black HDPE backing,\nlaps strip + plate {fmt_mm(APRON_PIVOT_LAP)}\neach; 2× #6 × 5/8in", color=C_OUT, font=FONT_B, fs=6, ha="left")
+    draw_dim_h(ax, hH(P1, 0)[0], hH(P0, 0)[0], hH(0, XE - 10)[1], fmt_mm(P1 - P0), fs=6, font=FONT)
+
     # ══ notes ══
     draw_notes(ax, [
         "PULL-OUT CORNER APRON — operation",
@@ -3192,6 +3218,7 @@ def sheet16():
         "• DRAW LATCHES (Detail F): McMaster 1590A13 toggle draw latches, 4 per strip. TWO BOTTOM latches on the INTERIOR (darkroom) face (one at each strip END) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its 45° chamfer seat. TWO EXTERIOR SPAN latches (one at each strip END) bridge B1↔B2 on the DOOR side (keeper on B1/leaf, body on B2/strip) and draw the strip UP against the leaf/lip. Keeping the top-joint clamp on the coplanar exterior battens keeps it OFF the darkroom face — clear of the film-plane beam that an interior top latch fouled (no shim, no darkroom reach). Nothing passes through the strip or the lip. Light-duty + cheap (1× 10-pack, $9.85, covers all 8 + 2 spare).",
         "• DATUM: the leaf's repeatable hard close-stop sets the strip's top datum (lip on the leaf exterior); the bottom locates in the fixed chamfer. The lip + chamfer LOCATE the strip; the draw latches CLAMP it (2 bottom inside + 2 exterior span). Released, nothing captures the strip — it simply slips up out of the chamfer.",
         "• TRANSPORT: release all four latches (2 bottom from inside + 2 span from the door side), lift each strip up off its chamfer seat and strap it inside; the empty corner lets the leaf sweep through. No floor hinge — nothing folds onto the tray.",
+        f"• PIVOT CORNER (Detail H, Yd {fmt_num(P0)}–{fmt_num(WID)}): no strip fits beside the pivot post. A {fmt_num(P1 - P0)} × {fmt_mm(ATOP - PZ0)} ply plate, Z{fmt_num(PZ0)}–{fmt_num(ATOP)}, swings with the leaf: 2× #8 screws into the far B1, which runs on to the pivot line, over an EPDM strip that wipes the base top. A black HDPE backing on its door side laps the end of the pull-out strip. Past the pivot line a FIXED {fmt_num(F1 - F0)} × {fmt_mm(SH)} plate stands on the base under the far box, on a cleat screwed to both, black sealant along its top. EPDM closes the joint between the two plates.",
         f"• CENTER (drum bay, Yd {fmt_num(sL)}–{fmt_num(sR)}, jamb to jamb): NO pull-out — the fixed base closes Z0–{int(BASE_TOP)} and the drum's own cage seals Z{fmt_num(BASE_TOP)}→{int(BAYB)} (bay cap) as it sweeps. Base continuous under the bay. The {fmt_mm(LT_CAGE_BOT - BASE_TOP)} base↔cage gap is closed by a 1in strip brush (74715T207) in an 8813T54 side-flange holder screwed to the base's interior face (Yd {fmt_num(cgL)}–{fmt_num(cgR)}), bristles sweeping the cage's back bottom rail (Detail G).",
         "• LIGHT SEAL: light-tight joints with EPDM at every seam — the 45° base↔strip chamfer, the strip↔lip butt, and the strip ends↔jambs. The strip lifts straight off its chamfer seat — no binding.",
     ], WID + 380, 892, spacing=19, fs=5.5, title_fs=6.4, color="#403000",

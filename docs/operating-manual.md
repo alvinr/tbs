@@ -665,8 +665,8 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.31 — Turn the top **turnbuckle** until the slack is out of both pins.
 - [ ] 5.5.32 — Tighten both **jam nuts** on the top turnbuckle.
 - [ ] 5.5.33 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
-- [ ] 5.5.34 — Set it on its ply base on the near-walkway wide section.
-- [ ] 5.5.35 — Strap it down with the 2 ratchet straps.
+- [ ] 5.5.34 — Set it on its ply base on the near-walkway wide section, between the first two wide brackets: narrow side along the wall, back against the wall.
+- [ ] 5.5.35 — Strap it down with the 2 ratchet straps, run along the wall to the bracket arm on each side.
 - [ ] 5.5.36 — Check the anti-slide cleats.
 - [ ] 5.5.37 — Stow the **flex duct** alongside.
 - [ ] 5.5.38 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).

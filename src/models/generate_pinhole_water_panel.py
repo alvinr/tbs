@@ -551,10 +551,9 @@ EDGE_CLIP_FOOT = 2 * (ov.PWP_PANEL_X1 - cp.RIBBON_LANE_X[0])   # 34 — the lane
 PANEL_X0, PANEL_X1, PANEL_Z0 = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0   # 18mm-ply extents (single-sourced)
 
 
-# Blue-trunk wall clips sit midway between the near-walkway cantilever stations (one per rib bay), so no clip
-# block lands on a cantilever wall plate.
-_CANT_X0 = ov.WALKWAY_LEFT_X + ov.WALKWAY_W                     # stations at _CANT_X0 + RIB/2 + k*RIB
-TRUNK_CLIP_XS = tuple(x for x in (_CANT_X0 + k * ov.CONTAINER_RIB_SPACING for k in range(12)) if ov.TAP_X + 40 <= x <= cp.BLUE_TRUNK_LANE_X - 90)   # off the end elbows
+# Blue-trunk wall clips sit on the wall flats between the near-walkway brackets, so every clip has a flat to
+# screw to and none lands on a bracket's wall plate.
+TRUNK_CLIP_XS = tuple(x for x in (ov.CONTAINER_FLAT_X + n * ov.CONTAINER_CORR_PITCH for n in range(-6, 7)) if x not in ov.WALKWAY_BRACKET_XS and ov.TAP_X + 40 <= x <= cp.BLUE_TRUNK_LANE_X - 90)   # off the end elbows
 
 
 def wall_clip(x, z, pipe_y, vertical, rp):

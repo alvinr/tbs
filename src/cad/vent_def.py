@@ -254,7 +254,7 @@ def cooler():
 
 def cooler_wall():
     """The pinhole wall behind the box, a recess of the corrugation centered on it, with the inlet's hole."""
-    return Part("c-wall", "Container wall", pinhole_wall(BOX_X - 260, BOX_X + 260, BZ0 - 105, BZ1 + 105, crest=BOX_X + t.CONTAINER_CORR_PITCH / 2, holes=[(IN_X, IN_Z, t.EVAP_WALL_HOLE_D / 2)]),
+    return Part("c-wall", "Container wall", pinhole_wall(BOX_X - 260, BOX_X + 260, BZ0 - 105, BZ1 + 105, holes=[(IN_X, IN_Z, t.EVAP_WALL_HOLE_D / 2)]),
                 "steel", "", "#C9C9C9", make="context")
 
 

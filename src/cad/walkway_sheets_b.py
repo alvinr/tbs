@@ -130,7 +130,7 @@ def sheet4():
     v.dv(X(t.PROC_TRAY_X_L + 160), rim - t.PROC_TRAY_RIM, rim, fmt_mm(t.PROC_TRAY_RIM), color="#4F6652", ref=t.PROC_TRAY_X_L)
     v.lead(tip - 30, gz - 0.5, X(462), y0 + 87 * k, f"GRATE INNER EDGE BEARS ON THE\nARM TIP (Z={fmt_num(gz)}) X={tip} — LIFT TO REMOVE", color=WELD_C, relpos=(0.6, 1), **b)
     v.lead(860, spray_mid(yd), X(880), y0 + 142 * k, "SPRAY BAR BEAM, parked under\nthe section (it runs along X)", relpos=(0, 0.3), **b)
-    v.lead(t.WALKWAY_NEAR_LIFTOUT_X_R - 142, gz - 20, X(640), y0 + 142 * k, "WALL BRACKET ARM (Sheet 2)", relpos=(1, 0.3), **b)
+    v.lead(t.WALKWAY_BRACKET_XS[0] - t.WALKWAY_BRACKET_ARM_W / 2 + 1, gz - 14, X(640), y0 + 142 * k, "WALL BRACKET ARM (Sheet 2)", relpos=(1, 0.3), **b)
     v.lead(700, 20, X(690), y0 - 12, f"RAISED PAN on tapered support strips — floor Z{fmt_num(round(t.tray_floor_z(0, yd), 1))} here\n(Z{fmt_num(t.PROC_TRAY_FLOOR_Z_LOW)} at the near rim, 1:200 up to the far rim)", relpos=(0.1, 1), va="top", **b)
     v.lead(20, 8, X(-20), y0 - 12, "FLOOR-ANCHOR SUB-PLATE: from the door SILL (left)\nto BUTT the TRAY (right); self-tapping screws WF4a", relpos=(0.1, 1), va="top", **b)
     v.dv(X(1020), 0, gz, f"{fmt_mm(gz)} LEDGE", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)

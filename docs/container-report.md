@@ -358,7 +358,7 @@ All interior surfaces are matte black so stray light cannot reflect onto the ima
 | Access + light trap | Hinged panel with a revolving drum light lock at the cargo-door end | [Hinged Panel Report](hinged-panel-report.md), [Light Trap Selection](light-trap-selection.md) |
 | Ventilation | Fan A through the sealed end wall, Fan B on the hinged panel, each behind a light-trap baffle duct | [Ventilation Report](ventilation-report.md) |
 | Electrical | Panel, battery and the external power-panel penetration on the pinhole wall | [Electrical Report](electrical-report.md) |
-| Wall attachments | Through-bolts at the corrugation ribs (<!-- BEGIN fact:container_rib_spacing_mm -->457<!-- END fact:container_rib_spacing_mm -->mm), each with a crush sleeve | [Walkway Report](walkway-report.md) |
+| Wall attachments | Through-bolts on the inner flats of the corrugation (<!-- BEGIN fact:container_corr_pitch_mm -->278<!-- END fact:container_corr_pitch_mm -->mm pitch), each with a crush sleeve | [Walkway Report](walkway-report.md) |
 
 The side walls are corrugated 25–30mm deep, so nothing that needs a flat surface is mounted to them directly.
 

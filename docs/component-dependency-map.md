@@ -199,8 +199,8 @@ flexible coiled cable (with swing slack) from the fixed door frame (Circuit B).*
 | Duct penetration X | <!-- BEGIN cdm:EVAP_DUCT_X -->1,000<!-- END cdm:EVAP_DUCT_X -->mm | `EVAP_DUCT_X` |
 | Duct penetration Z | <!-- BEGIN cdm:EVAP_DUCT_Z -->1,900<!-- END cdm:EVAP_DUCT_Z -->mm | `EVAP_DUCT_Z` |
 | Duct diameter | <!-- BEGIN cdm:EVAP_DUCT_D -->200<!-- END cdm:EVAP_DUCT_D -->mm | `EVAP_DUCT_D` |
-| Cooler body W×D×H | 508×254×711mm | `EVAP_W`/`EVAP_D`/`EVAP_H` |
-| Stow left edge X | <!-- BEGIN cdm:EVAP_STOW_X -->1,450<!-- END cdm:EVAP_STOW_X -->mm | `EVAP_STOW_X` |
+| Cooler body W×D×H | 508×254×711mm; stowed with its depth along X (`EVAP_STOW_L`/`_W`) | `EVAP_W`/`EVAP_D`/`EVAP_H` |
+| Stow left edge X | <!-- BEGIN cdm:EVAP_STOW_X -->1,203<!-- END cdm:EVAP_STOW_X -->mm | `EVAP_STOW_X` |
 | Inverter mount X / Z | 1910 / 1,180mm | `INVERTER_X`/`INVERTER_Z` |
 | Inverter W×H×D | 120×235×72mm | `INVERTER_W`/`INVERTER_H`/`INVERTER_D` |
 
@@ -401,8 +401,8 @@ Permanently installed — no removal for transport mode conversion.*
 | Grate thickness (all sections) | <!-- BEGIN cdm:WALKWAY_GRATE_T -->25<!-- END cdm:WALKWAY_GRATE_T -->mm | `WALKWAY_GRATE_T` |
 | Bracket vertical leg | <!-- BEGIN cdm:WALKWAY_BRACKET_H -->200<!-- END cdm:WALKWAY_BRACKET_H -->mm | `WALKWAY_BRACKET_H` |
 | Bracket plate thickness | <!-- BEGIN cdm:WALKWAY_BRACKET_T -->7.94<!-- END cdm:WALKWAY_BRACKET_T -->mm | `WALKWAY_BRACKET_T` |
-| Bracket spacing | <!-- BEGIN cdm:WALKWAY_BRACKET_SPACING -->457<!-- END cdm:WALKWAY_BRACKET_SPACING -->mm | `WALKWAY_BRACKET_SPACING` |
-| Container rib spacing | <!-- BEGIN cdm:CONTAINER_RIB_SPACING -->457<!-- END cdm:CONTAINER_RIB_SPACING -->mm | `CONTAINER_RIB_SPACING` |
+| Longest span between brackets | <!-- BEGIN cdm:WALKWAY_BRACKET_SPAN -->556<!-- END cdm:WALKWAY_BRACKET_SPAN -->mm | `WALKWAY_BRACKET_SPAN` (stations `WALKWAY_BRACKET_XS`) |
+| Wall flat datum X (placeholder, measure the container) | <!-- BEGIN cdm:CONTAINER_FLAT_X -->2,442<!-- END cdm:CONTAINER_FLAT_X -->mm | `CONTAINER_FLAT_X` |
 | Right-walkway L-angle grate bearer | 1×1×3/16in steel angle | prose — [walkway-report §4.4](walkway-report.md); no constant (#26) |
 | Near walkway Yd | <!-- BEGIN cdm:WALKWAY_NEAR_YD -->0<!-- END cdm:WALKWAY_NEAR_YD -->mm | `WALKWAY_NEAR_YD` |
 | Far walkway Yd | <!-- BEGIN cdm:WALKWAY_FAR_YD -->2,062<!-- END cdm:WALKWAY_FAR_YD -->mm | `WALKWAY_FAR_YD` |
@@ -410,7 +410,7 @@ Permanently installed — no removal for transport mode conversion.*
 | Left walkway unsupported span | <!-- BEGIN cdm:WALKWAY_LEFT_SPAN -->1,762<!-- END cdm:WALKWAY_LEFT_SPAN -->mm | `WALKWAY_LEFT_SPAN` |
 | Right walkway X | <!-- BEGIN cdm:WALKWAY_RIGHT_X -->4,329<!-- END cdm:WALKWAY_RIGHT_X -->mm | `WALKWAY_RIGHT_X` |
 
-*Components: Near/far: 25mm grating on 8mm gusset brackets bolted to corrugated wall ribs.
+*Components: Near/far: 25mm grating on 8mm gusset brackets bolted to the corrugated wall's inner flats.
 
 Right: cantilever rectangle — a closed 2×1×0.120in steel frame (2 long beams at X=4329/4574 +
 2 end beams) picked up at mid-span by 2 arms cantilevering off the IBC corridor uprights (half-lapped

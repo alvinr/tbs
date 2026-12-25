@@ -29,93 +29,93 @@ Each has a before/after picture; the path is under *Details*.
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 49 | Pivot corner (from 15): build it as drawn? | Yes | |
-| 50 | Walkway brackets (from 25 and 34): move them onto the wall's flats? | Yes, final positions after measuring the container | |
-| 51 | Walkway bracket bolts: bring the lower pair closer together? | Yes: ±22mm at most | |
-| 52 | Cooler (from 31): turn it 90° against the wall? | Yes | |
+| 49 | Pivot corner (from 15): build it as drawn? | Yes | Y |
+| 50 | Walkway brackets (from 25 and 34): move them onto the wall's flats? | Yes, final positions after measuring the container | Y |
+| 51 | Walkway bracket bolts: bring the lower pair closer together? | Yes: ±22mm at most | Y |
+| 52 | Cooler (from 31): turn it 90° against the wall? | Yes | Y - but check the angle of the stay, its not at 90 degress to the pinhole wall as shown |
 
 ### Adopting build123d
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 44 | Adopt build123d for the whole project? | Yes | |
-| 45 | Replace today's 2D drawings with the new ones? | Yes, one system at a time after you have looked at its page | |
-| 46 | Replace the remaining Sketchfab views with our own viewer? | Yes, at the merge | |
-| 47 | Merge order: tidy-up first? | Yes | |
-| 48 | When do we add build123d to the project environment and retire SketchUp? | At the merge | |
-| 1 | Use the `bd_warehouse` parts library? | No. Keep the project's own catalog | |
+| 44 | Adopt build123d for the whole project? | Yes | Y |
+| 45 | Replace today's 2D drawings with the new ones? | Yes, one system at a time after you have looked at its page | Y |
+| 46 | Replace the remaining Sketchfab views with our own viewer? | Yes, at the merge | Exaplin how this will work - we need to publish a staic web pages|
+| 47 | Merge order: tidy-up first? | Yes | Y |
+| 48 | When do we add build123d to the project environment and retire SketchUp? | At the merge | Y |
+| 1 | Use the `bd_warehouse` parts library? | No. Keep the project's own catalog | I think we have ouw own layer, which overtime can be replaced by db_warehouse components, leaving the layer we talk to, it just gets thinner and thinner|
 
 ### Pinhole and film plane
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 2 | Close the gap between the pinhole adapter and the corrugated wall? | Yes: add a closure to the design (tidy-up) | |
-| 3 | What thickness and size is the pinhole shim? | Set it from the shim you buy; drawn Ø20 × 0.1mm until then | |
-| 20 | Film plane BR rail seat: move it under the rail? | Yes: center it at X4624 | |
-| 21 | Film plane slide levers: give the stud a hole in its pad? | Yes, with the stud cut to just touch the bar | |
-| 22 | Film plane corner bracket screws (J5): M6×8 instead of M6×10? | Yes, after checking the thread left in the press nut | |
-| 24 | Show the muslin magnets, knobs and strips in 3D? | Yes | |
+| 2 | Close the gap between the pinhole adapter and the corrugated wall? | Yes: add a closure to the design (tidy-up) | Y |
+| 3 | What thickness and size is the pinhole shim? | Set it from the shim you buy; drawn Ø20 × 0.1mm until then | Y |
+| 20 | Film plane BR rail seat: move it under the rail? | Yes: center it at X4624 | Y |
+| 21 | Film plane slide levers: give the stud a hole in its pad? | Yes, with the stud cut to just touch the bar | Y |
+| 22 | Film plane corner bracket screws (J5): M6×8 instead of M6×10? | Yes, after checking the thread left in the press nut | Y |
+| 24 | Show the muslin magnets, knobs and strips in 3D? | Yes | Y |
 
 ### Hinged panel and light trap
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 16 | Hinged panel center-zone face skins: trim the outside one and add both to 3D? | Yes | |
-| 17 | Pivot post: move the thrust collar up 3mm to Z133? | Yes | |
-| 18 | Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm? | Yes | |
-| 19 | Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5? | Yes | |
-| 23 | Light-trap model: leave the far-left rail bracket in place when the rail lifts out? | Yes | |
-| 29 | Apron pull-out strips: cut the blanks 170mm high, not 155mm? | Yes | |
+| 16 | Hinged panel center-zone face skins: trim the outside one and add both to 3D? | Yes | Y |
+| 17 | Pivot post: move the thrust collar up 3mm to Z133? | Yes | Y |
+| 18 | Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm? | Yes | Y |
+| 19 | Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5? | Yes | Y |
+| 23 | Light-trap model: leave the far-left rail bracket in place when the rail lifts out? | Yes | Y |
+| 29 | Apron pull-out strips: cut the blanks 170mm high, not 155mm? | Yes | Y |
 
 ### Spray bar and tray
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 4 | Spray carriage: relieve the wing for the axle head? | Yes: notch the wing's inboard edge | |
-| 5 | Tray gutter bolts: shorten them and pocket the shim? | Yes, after a trial stack-up: M6×12 with a pocket in the gutter shim | |
-| 6 | Tray end panels: bend the gutter step nearer the rim? | Yes: about 2.5mm nearer on the two end panels | |
-| 7 | Spray bar center tee: make room for it? | Measure the real tee first | |
-| 8 | Figure-8 end clamp: accept the pipe standing 3mm off the beam there? | Yes, and check it at fit-up | |
-| 9 | How does a tray end panel climb onto the lap? | Let the sheet flex over about 60mm | |
-| 10 | Where do the five tray slope shims go? | Evenly spaced, 1,074.75mm apart | |
+| 4 | Spray carriage: relieve the wing for the axle head? | Yes: notch the wing's inboard edge | Y |
+| 5 | Tray gutter bolts: shorten them and pocket the shim? | Yes, after a trial stack-up: M6×12 with a pocket in the gutter shim | Y |
+| 6 | Tray end panels: bend the gutter step nearer the rim? | Yes: about 2.5mm nearer on the two end panels | Y |
+| 7 | Spray bar center tee: make room for it? | Measure the real tee first | Y |
+| 8 | Figure-8 end clamp: accept the pipe standing 3mm off the beam there? | Yes, and check it at fit-up | Y |
+| 9 | How does a tray end panel climb onto the lap? | Let the sheet flex over about 60mm | Y |
+| 10 | Where do the five tray slope shims go? | Evenly spaced, 1,074.75mm apart | Y |
 
 ### IBC frame and support boards
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 11 | IBC frame welds W1, W2, W9: change "fillet all around" where the faces are flush? | Yes: call a flush (flare-groove) weld there | |
-| 12 | IBC rear-panel bracket weld (W7): chamfer the plywood? | Yes: a small chamfer | |
-| 13 | IBC side-panel tee-nut (SP1): move the hole in? | Yes: at least 10mm from the board end | |
-| 14 | Walkway arm's rear backing plate: chamfer it over the weld? | Yes: chamfer its lower edge | |
-| 27 | Near-upper support board: move three pipe clips onto their pipes? | Yes | |
-| 28 | Support boards: move the back-post bracket holes in from the edge? | Yes: move the holes in, using a longer landing leg | |
-| 41 | Pressure accumulators: add the band slots? | Yes | |
-| 42 | Filter board: move the joint at X3650? | Yes | |
+| 11 | IBC frame welds W1, W2, W9: change "fillet all around" where the faces are flush? | Yes: call a flush (flare-groove) weld there | Y |
+| 12 | IBC rear-panel bracket weld (W7): chamfer the plywood? | Yes: a small chamfer | Y |
+| 13 | IBC side-panel tee-nut (SP1): move the hole in? | Yes: at least 10mm from the board end | Y |
+| 14 | Walkway arm's rear backing plate: chamfer it over the weld? | Yes: chamfer its lower edge | Y |
+| 27 | Near-upper support board: move three pipe clips onto their pipes? | Yes | Y |
+| 28 | Support boards: move the back-post bracket holes in from the edge? | Yes: move the holes in, using a longer landing leg | Y |
+| 41 | Pressure accumulators: add the band slots? | Yes | Y |
+| 42 | Filter board: move the joint at X3650? | Yes | Y |
 
 ### Walkway
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 26 | Transition brackets: follow Sheet 8's clip positions and widen the plate? | Yes | |
-| 30 | Left walkway floor posts: smaller weld or wider foot? | Yes: widen the foot | |
+| 26 | Transition brackets: follow Sheet 8's clip positions and widen the plate? | Yes | Y |
+| 30 | Left walkway floor posts: smaller weld or wider foot? | Yes: widen the foot | Y |
 
 ### Pinhole wall, ventilation and electrical
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 33 | Solar panels in 3D: flip the tilt? | Yes | |
-| 35 | Fan A louver box and wall pan: change them where they miss the ridges? | Yes, after measuring | |
-| 40 | Chemistry shelf: shorter eye bolts, and correct its position? | Yes to both | |
-| 43 | Fixings nobody has specified: shall I propose them? | Yes: one proposal per item, with a drawing | |
+| 33 | Solar panels in 3D: flip the tilt? | Yes | Y |
+| 35 | Fan A louver box and wall pan: change them where they miss the ridges? | Yes, after measuring | Y |
+| 40 | Chemistry shelf: shorter eye bolts, and correct its position? | Yes to both | Y |
+| 43 | Fixings nobody has specified: shall I propose them? | Yes: one proposal per item, with a drawing | Y |
 
 ### Whole container
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 36 | Floor sub-plate screws: recount after measuring the floor? | Yes | |
-| 37 | Open cargo doors: folded back along the side walls everywhere? | Yes | |
-| 38 | Overview model: show the spray pole only in a separate wash scene? | Yes | |
-| 39 | Container sizes: move them into the constants file? | Yes, once the container is chosen | |
+| 36 | Floor sub-plate screws: recount after measuring the floor? | Yes | Y |
+| 37 | Open cargo doors: folded back along the side walls everywhere? | Yes | Yes, but only show the doors on the lighttrap (already there) and the overview (not there)|
+| 38 | Overview model: show the spray pole only in a separate wash scene? | Yes | No - its should appear int he Overview and processign tray scenes |
+| 39 | Container sizes: move them into the constants file? | Yes, once the container is chosen | Move them to the constants now, they will be refined once the actual container is measured |
 
 ## Details
 
@@ -230,7 +230,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** About 125 × 152mm is open at the pivot corner: the far pull-out strip stops at Yd 2162, the fixed base stops at Z130 and the leaf starts at Z282. Sheet 16 shows a "pivot-corner leaf Z0–282" there, but no such part exists.
 - **Choices:** (a) a small plate with a seal on the leaf or the fixed frame; (b) a longer strip notched round the post; (c) a brush.
 - **Recommendation:** (a) on the leaf, once its swing past the post is checked. **This one lets light into the camera, so it comes first.**
-- **Now:** the new Sheet 16 says no part is drawn there.
+- **Now:** done as decision 49.
 
 ### 16. Hinged panel center-zone face skins: trim the outside one and add both to 3D
 
@@ -300,7 +300,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** 12 of the 36 deck clips have no steel under them, and the near and far deck ends overhang 228mm and 322mm. The project's own limit is 100mm. The near panel X950–1265 and the lift-out piece X580–950 rest on one bracket each. **People stand here, so it ranks with the light gap.**
 - **Choices:** (a) add brackets near the ends and at about X950; (b) move the seams onto existing brackets and shorten the ends; (c) accept it after a load check.
 - **Recommendation:** (a): it meets the limit without recutting the grating plan.
-- **Now:** drawn as designed, clips included.
+- **Now:** done as decision 50: every deck clip has steel under it.
 
 ### 26. Transition brackets: follow Sheet 8's clip positions and widen the plate
 
@@ -342,7 +342,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The stowed cooler (X1450–1958) overlaps the electrical panel's side lip and battery 1 by 123 to 141mm. Moving it toward the doors meets the panel swing at about X1395.
 - **Choices:** (a) find a new spot, checked against both; (b) carry it outside the container.
 - **Recommendation:** (a). **It cannot be stowed as drawn.**
-- **Now:** drawn as designed; the wall elevation shows the overlap dashed.
+- **Now:** done as decision 52.
 
 ### 32. Fan mounting holes: use the datasheet pattern
 
@@ -363,7 +363,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Each system assumes its own place for the wall's ridges. The pinhole, hinged panel, shelf anchors, electrical board, cable riser, wall pan and fan A louver box cannot all be right at a 278mm pitch.
 - **Choices:** (a) one constant, with the pinhole's flat as placeholder until measured; (b) leave each as it is.
 - **Recommendation:** (a). **Measure the container before cutting anything that lands on a wall.**
-- **Now:** the new container drawing uses the pinhole's flat; other sheets keep their own.
+- **Now:** one constant (`CONTAINER_FLAT_X`, the pinhole's flat until measured) places the wall for every system. The fasteners that now miss a flat are decision 53.
 
 ### 35. Fan A louver box and wall pan: change them where they miss the ridges
 
@@ -468,32 +468,39 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The gap is 200 × 152mm, not 125 × 152mm: it also runs under the fixed far box to the wall.
 - **Choices:** (a) an 18mm plate on the leaf (125 × 146mm) with a 3mm backing lapping 30mm behind the pull-out strip, an 18mm fixed plate under the far box (69 × 152mm), and 6mm EPDM between them and on the base; (b) something else.
 - **Recommendation:** (a). The leaf plate clears every fixed part at ten angles from 0° to 56°. Fasteners are still to be detailed.
-- **Now:** proposal only: `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/15-pivot-corner.png`.
+- **Now:** **built** in the definitions, today's 3D scripts, both Sheet 16s (new Detail H), the plywood cut sheets, parts list and report. Clear through the full swing; the closest part passes 23mm away. Two changes from the picture: the backing sits on the door side, because inside it would block the pull-out strip, and the fixed plate is in line with the leaf plate so the seal between them closes. The far strip's batten is 30mm shorter for the backing.
 
 ### 50. Walkway brackets (from 25 and 34): move them onto the wall's flats
 
 - **Problem:** The brackets stand 457mm apart, "one per rib", but the constants give a 278mm corrugation. With the placeholder position only the bracket at X3550 is near a flat. This replaces the brackets recommended in 25: no flat falls near X950 or the deck ends.
 - **Choices:** (a) the same 8 per wall on flats (X774, 1052, 1608, 2164, 2720, 3276, 3832, 4110) and a support under each deck end on the neighboring walkway frame; (b) a bracket on every flat, 13 per wall; (c) keep 457mm and add backing plates.
 - **Recommendation:** (a). The new brackets touch nothing nearby. The longest span grows from 457 to 556mm, so the grating must be load-checked first; the widened deck's panels would be recut.
-- **Now:** proposal only: `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/25-34-walkway-brackets.png`.
+- **Now:** **built** everywhere, with a tube seat under each deck end. The near deck is three panels, not four, and still cuts from two stock panels. Grating at the 556mm span: SF 6.5, 2.0mm under 300 lb. The end pairs stand one pitch apart, so each pair shares one 628mm outside plate. Two safety factors under 2: the seats' safety factor on the floor leg is 1.70, and the widened arm's is 1.80 as before.
 
 ### 51. Walkway bracket bolts: bring the lower pair closer together
 
 - **Problem:** The lower bolts stand ±27mm (standard) and ±32mm (widened) from the center. A 25.4mm sleeve needs them within about ±22mm to sit on a 70mm flat, so the pair misses even on a perfectly placed bracket.
 - **Choices:** (a) narrow the pair to ±22mm; (b) shorter sleeves cut to the slope.
 - **Recommendation:** (a), once the flat is measured and the bolt loads are rechecked.
-- **Now:** unchanged.
+- **Now:** **built:** both brackets at ±22mm, every crush sleeve whole on its flat. Bolt loads recheck unchanged.
 
 ### 52. Cooler (from 31): turn it 90° against the wall
 
 - **Problem:** The bottom transport stay also runs through today's spot, so sliding the cooler along the wall does not work.
 - **Choices:** (a) turned, X1355–1609, Yd 2–510mm: 30mm from the bracket plate, 85mm from the stay; (b) carry it outside the container.
 - **Recommendation:** (a). It goes in after the panel is parked and before the bottom stay, as the manual already says. If the brackets move (50), its X shifts to suit.
-- **Now:** proposal only: `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/31-cooler.png`.
+- **Now:** **built** at X1203–1457, not X1355–1609: the picture's place is taken by the new bracket plate at X1608. Straps run along the wall to the bracket arms either side; its ply base is now 350 × 500mm. **The stay's angle:** you were right to ask. Seen from above it is 89.4° to the pinhole wall, as drawn, and level within 3mm. What the picture left out is the parked panel: the stay meets it 34° off square. The cooler stands 237mm from the stay.
+
+### 53. Other wall bolts that miss a flat: place them after measuring
+
+- **Problem:** With one shared wall position, some wall fasteners outside the walkway fall on a slope or ridge: the stay anchors (X1667, 1757), the panel's wall tab (X90), the cooler box (X955), three of the four shelf-leaf and cleat stations, the shelf's eye bolts, one busbar screw, and outer bolts of the four film-rail wall seats. A crush sleeve needs to be within 22mm of a flat's center.
+- **Choices:** (a) measure the container, set the constant, then move each one to the nearest flat or give it a sleeve cut for the ridge; (b) move them now against the placeholder.
+- **Recommendation:** (a). The placeholder may be wrong by up to half a pitch, so moving them now could be wasted work. The stay anchors come first: they hold the panel on the road.
+- **Now:** drawn as designed.
 
 ## Errors found in today's drawings and models
 
-None of these is fixed yet. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
+Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
 against the source; check the others when each is fixed. **Bold** ones would produce a wrong part.
 
 The fixes belong on `tidy-up`.
@@ -570,8 +577,9 @@ The fixes belong on `tidy-up`.
 | E68 | `parts.py`, `tbs_constants.py:1387`, `:1374`, `:1475` | Wall-pan face said to be 7mm inside (17mm); bolt-m6x20 describes a frame that no longer exists; two out-of-date comments |
 | E69 | Electrical Sheet 8 | The outlet cut-out (84mm) is taller than its cover (72mm), which leaves a 6mm slot above and below |
 | E70 | Electrical plywood | Called sheet D in some places and sheet E in others |
-| E71 | Walkway load check (`walkway_load.py:58`) | The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
-| E72 | `tbs_constants.py:1348` | Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
+| E71 | Walkway load check (`walkway_load.py:58`) | **Fixed with decision 50.** The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
+| E72 | `tbs_constants.py:1348` | **Fixed with decision 52.** Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
+| E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved |
 
 ## What is done
 

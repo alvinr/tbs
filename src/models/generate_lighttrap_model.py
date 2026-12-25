@@ -72,6 +72,7 @@ DRUM_CX, DRUM_CY, DRUM_R, DRUM_H = ov.DRUM_CX, ov.DRUM_CY, ov.DRUM_R, ov.DRUM_H_
 PANEL_CENTER_T = ov.PANEL_CENTER_T            # 120 — center-zone thickness (X)
 PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §2.1)
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
+from tbs_constants import APRON_PIVOT_SEAL_T, APRON_PIVOT_LEAF, APRON_PIVOT_FIXED, APRON_PIVOT_LAP, APRON_PIVOT_BACK_T, APRON_PIVOT_CLEAT_Z
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T, WALKWAY_GRATE_WALL_GAP, WALKWAY_FAR_INNER_YD
 from tbs_constants import LT_STAY_TURN_L, LT_STAY_TURN_D
 from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BORE, LT_BRG_W, LT_STUB_FLANGE_OD,
@@ -1202,7 +1203,7 @@ def walkways_partial():
     t = ov.WALKWAY_GRATE_T
     full_z = ov.WALKWAY_H - t                    # grate-bottom Z (level, Z130 top)
     x0 = ov.WALKWAY_LEFT_X + ov.WALKWAY_W        # = 470 — where the long decks begin
-    liftout_x = ov.WALKWAY_NEAR_LIFTOUT_X_R      # 950 — door-end band end (sweep X≈896 + 50mm)
+    liftout_x = ov.WALKWAY_NEAR_LIFTOUT_X_R   
     w = PARTIAL_X - x0
     return '\n'.join([
         # (the door-end lift-out band moved to liftout_walkways() — a Panel Swing DC child
@@ -1439,7 +1440,7 @@ def surround_rivets():
 # the sweep and blocks the panel. The PULL-OUT strip resolves it by being simply ABSENT during the swing: it
 # lifts out of the sweep (no fold arc) and stows strapped inside. So the strip is a hide-on-swing DC child
 # (shown closed, hidden when swung); the base is static. The far-pivot region (Yd C_WID−APRON_FIX_W..C_WID) is
-# the bottom of the full-height far_leaf strip — no apron there (a strip would foul the Ø89 pivot post).
+# closed by a plate that swings on the leaf's lip cleat up to the pivot line, and a fixed plate past it.
 APRON_X0       = 40 - APRON_STRIP_T        # 22 — apron interior face (inside the 40mm frame zone; clears the pivot post/plate)
 _STRIP_TOP     = PANEL_FLOOR_GAP_SIDE      # 282 — corner leaf bottom = pull-out strip top
 _STRIP_NEAR    = (0, HP_JAMB_YD_L)                               # near corner zone Yd (0..649.2) — ends at the near center-zone jamb
@@ -1449,7 +1450,10 @@ _STRIP_FAR     = (HP_JAMB_YD_R + BRACE_RHS, C_WID - APRON_FIX_W)  # far corner z
 APRON_BASE_BLANK = (C_WID, APRON_BASE_TOP - FLOOR_PLATE_T)                     # (2362, 122) — fixed full-width base, on the 8mm sub-plate
 APRON_NEAR_BLANK = (_STRIP_NEAR[1] - _STRIP_NEAR[0], _STRIP_TOP - APRON_BASE_TOP)  # (649.2, 152) — near pull-out strip
 APRON_FAR_BLANK  = (_STRIP_FAR[1] - _STRIP_FAR[0], _STRIP_TOP - APRON_BASE_TOP)    # (449.2, 152) — far pull-out strip
-STUB_BLANK = (PIVOT_YD - (C_WID - APRON_FIX_W), CORNER_BOT - APRON_BASE_TOP)       # (125, 152) — far-pivot region (far_leaf bottom)
+_PIV_Z0 = APRON_BASE_TOP + APRON_PIVOT_SEAL_T                                       # 136 — pivot-corner leaf plate bottom, on its seal
+APRON_PIVOT_LEAF_BLANK  = (APRON_PIVOT_LEAF[1] - APRON_PIVOT_LEAF[0], _STRIP_TOP - _PIV_Z0)             # (125, 146) — swings with the leaf
+APRON_PIVOT_FIXED_BLANK = (APRON_PIVOT_FIXED[1] - APRON_PIVOT_FIXED[0], _STRIP_TOP - APRON_BASE_TOP)    # (69, 152) — fixed, past the pivot line
+APRON_PIVOT_CLEAT_BLANK = (APRON_PIVOT_FIXED_BLANK[0], APRON_PIVOT_CLEAT_Z[1] - APRON_PIVOT_CLEAT_Z[0]) # (69, 152) — its cleat
 
 
 def _prism_xz(name, xz, y0, ylen, color, alpha=1.0):
@@ -1492,6 +1496,10 @@ def apron_base_geom():
                      [(APRON_X0, FLOOR_PLATE_T), (40, FLOOR_PLATE_T)] + top, y0, y1 - y0, C_PLY, 1.0))
     parts.append(ruby_box("Apron base brush holder (interior face)", 40, cgL, APRON_HOLDER_Z0, APRON_HOLDER_T, cgR - cgL,
                           APRON_HOLDER_Z1 - APRON_HOLDER_Z0, color=C_ALUM))
+    y0, y1 = APRON_PIVOT_FIXED
+    parts += [ruby_box("Apron pivot-corner fixed plate", APRON_X0, y0, APRON_BASE_TOP, APRON_STRIP_T, y1 - y0, _STRIP_TOP - APRON_BASE_TOP, color=C_PLY),
+              ruby_box("Apron pivot-corner cleat", APRON_X0 - APRON_STRIP_T, y0, APRON_PIVOT_CLEAT_Z[0], APRON_STRIP_T, y1 - y0, APRON_PIVOT_CLEAT_Z[1] - APRON_PIVOT_CLEAT_Z[0], color=C_PLY),
+              ruby_box("Apron pivot-corner EPDM", APRON_X0, APRON_PIVOT_LEAF[1], APRON_BASE_TOP, APRON_STRIP_T, APRON_PIVOT_SEAL_T, _STRIP_TOP - APRON_BASE_TOP, color=C_GASKT)]
     for i in range(int((cgR - cgL) // 12)):
         yc = cgL + 6 + i * 12
         parts.append(ruby_box("Apron base brush bristle", 40 + APRON_HOLDER_T / 2 - 1, yc, APRON_HOLDER_Z1, 2, 2, LT_CAGE_BOT - APRON_HOLDER_Z1, color="#141414"))
@@ -1561,7 +1569,7 @@ def apron_strips_geom():
                      y0, y1 - y0, C_PLY, 0.9))
         # B2 — second ply batten on the strip EXTERIOR face (X4..22), coplanar with the leaf lip batten B1
         parts.append(ruby_box(f"Strip batten B2 ({nm})", APRON_X0 - APRON_STRIP_T, y0, _B2_TOP - _B2_H,
-                              APRON_STRIP_T, y1 - y0, _B2_H, color=C_PLY, alpha=0.95))
+                              APRON_STRIP_T, y1 - y0 - (0 if out_lo else APRON_PIVOT_LAP), _B2_H, color=C_PLY, alpha=0.95))
         lats = (y0 + LAT_STILE, y1 - LAT_BAY) if out_lo else (y0 + LAT_BAY, y1 - LAT_STILE)
         for yl in lats:
             parts.append(apron_draw_latch(yl, APRON_BASE_TOP, True))   # bottom — interior strip↔base joint (draws down), one per END
@@ -1577,8 +1585,12 @@ def apron_lip_geom():
     x0, x1 = APRON_X0 - APRON_STRIP_T, APRON_X0          # 4..22 — exterior of the strip face
     z0 = _STRIP_TOP - APRON_LIP_DROP                     # 246 — downstand bottom (register)
     parts = []
-    for nm, (y0, y1) in (("near", (HP_STILE_YD0, _STRIP_NEAR[1])), ("far", _STRIP_FAR)):   # the near cleat starts at the free-edge stile
+    for nm, (y0, y1) in (("near", (HP_STILE_YD0, _STRIP_NEAR[1])), ("far", (_STRIP_FAR[0], APRON_PIVOT_LEAF[1]))):   # the near cleat starts at the free-edge stile, the far one runs on to the pivot line
         parts.append(ruby_box(f"Leaf lip cleat ({nm})", x0, y0, z0, x1 - x0, y1 - y0, _STRIP_TOP - z0, color=C_PLY, alpha=0.95))
+    (y0, y1), t = APRON_PIVOT_LEAF, APRON_PIVOT_BACK_T
+    parts += [ruby_box("Leaf pivot-corner plate", APRON_X0, y0, _PIV_Z0, APRON_STRIP_T, y1 - y0, _STRIP_TOP - _PIV_Z0, color=C_PLY),
+              ruby_box("Leaf pivot-corner backing", APRON_X0 - t, y0 - APRON_PIVOT_LAP, _PIV_Z0, t, 2 * APRON_PIVOT_LAP, z0 - _PIV_Z0, color="#26282C"),
+              ruby_box("Leaf pivot-corner EPDM", APRON_X0, y0, APRON_BASE_TOP, APRON_STRIP_T, y1 - y0, APRON_PIVOT_SEAL_T, color=C_GASKT)]
     return '\n'.join(parts)
 
 

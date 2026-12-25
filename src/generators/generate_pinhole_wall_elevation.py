@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-from tbs_constants import PULL_SW_X, C_LEN, C_HGT, PH_X, PH_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_D, PUMP_PIPE_OD, PUMP_PIPE_WALL, TAP_X, TAP_Z, SHELF_X_L, SHELF_X_R, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_YD_NEAR, SHELF_DEPTH, PULL_CORD_BOTTOM_Z, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_W, WALKWAY_BRACKET_T, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, CONTAINER_RIB_SPACING, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, SPRAY_BAR_FEED_Z, BV05_X, BV05_Z, BV06_Z, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_EVAP, C_ELEC, C_BATT, C_PINHOLE_EQ, ZONE_R_START, BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_FILTER_CAP_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, DIAGRAMS_DIR
+from tbs_constants import PULL_SW_X, C_LEN, C_HGT, PH_X, PH_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_STOW_X, EVAP_H, EVAP_STOW_Z, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_D, PUMP_PIPE_OD, PUMP_PIPE_WALL, TAP_X, TAP_Z, SHELF_X_L, SHELF_X_R, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_YD_NEAR, SHELF_DEPTH, PULL_CORD_BOTTOM_Z, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_W, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, CONTAINER_FLAT_X, CONTAINER_CORR_PITCH, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, SPRAY_BAR_FEED_Z, BV05_X, BV05_Z, BV06_Z, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_EVAP, C_ELEC, C_BATT, C_PINHOLE_EQ, ZONE_R_START, BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_FILTER_CAP_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, DIAGRAMS_DIR
 from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, draw_mixed_pipe, fmt_mm, fmt_dia,
                          draw_pipe_path as _tbs_pipe_path)
 from tbs_title_block import title_block
@@ -154,12 +154,10 @@ ax.plot([0, 0], [0, C_HGT], color=C_OUT, lw=2.0, zorder=2)
 # IBC end wall (X=C_LEN, left in display)
 ax.plot([C_LEN, C_LEN], [0, C_HGT], color=C_OUT, lw=2.0, zorder=2)
 
-# ── Corrugation ribs (faint vertical dashed lines) ─────────────────────────
-rib_x = CONTAINER_RIB_SPACING
-while rib_x < C_LEN:
+# ── Corrugation: the inner flats' centers (faint vertical dashed lines) ────
+for rib_x in range(CONTAINER_FLAT_X % CONTAINER_CORR_PITCH, C_LEN, CONTAINER_CORR_PITCH):
     ax.plot([sx(rib_x), sx(rib_x)], [sz(0), sz(C_HGT)],
             color="#D0D0D0", lw=0.3, ls="--", zorder=1)
-    rib_x += CONTAINER_RIB_SPACING
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 2. CABLE TRUNKING (ceiling, full length)
@@ -214,19 +212,10 @@ ax.text(sx((WK_X_L + WK_X_R) * 0.6), sz(WALKWAY_H + 5),
         f"NEAR WALKWAY DECK (Z={fmt_mm(WALKWAY_H)})", ha="center", va="bottom",
         fontsize=4.5, color=C_DIM, zorder=10, **FONT)
 
-# ── Walkway brackets (cantilever arms at rib positions) ─────────────────────
-# Viewed end-on: brackets project in Yd (toward viewer), so they appear as
-# small rectangles (bracket thickness × vertical leg height), not triangles.
-bx = WK_X_L
-while bx <= WK_X_R:
-    nearest_rib = round(bx / CONTAINER_RIB_SPACING) * CONTAINER_RIB_SPACING
-    if WK_X_L <= nearest_rib <= WK_X_R:
-        # End-on rectangle: WALKWAY_BRACKET_T wide × deck_z_bot tall
-        bw = WALKWAY_BRACKET_T  # 8mm plate thickness (visible width in X)
-        bh = deck_z_bot         # 75mm from floor to grating underside
-        equip_block(nearest_rib - bw / 2, 0, bw, bh,
-                    "", C_STEEL, ec=C_OUT, lw=0.5, zorder=3, alpha=0.6)
-    bx += CONTAINER_RIB_SPACING
+# ── Walkway brackets, end-on: the mounting plate as seen from the darkroom, up to the grating ──
+for bx in WALKWAY_BRACKET_XS:
+    bw = WALKWAY_BRACKET_PLATE_W_WIDE if WALKWAY_NEAR_WIDE_X_L <= bx <= WALKWAY_NEAR_WIDE_X_R else WALKWAY_BRACKET_PLATE_W
+    equip_block(bx - bw / 2, 0, bw, deck_z_bot, "", C_STEEL, ec=C_OUT, lw=0.5, zorder=3, alpha=0.6)
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 3a. PROCESSING TRAY — edge-on in elevation (below walkway deck)
@@ -328,7 +317,7 @@ leader(ax, sx(EVAP_DUCT_X), sz(EVAP_DUCT_Z - duct_r),
        ha="center", va="top", lw=0.6, zorder=10, font=FONT)
 
 # ── Evaporative cooler — transport stowage ghost outline ───────────────────
-equip_block(EVAP_STOW_X, EVAP_STOW_Z, EVAP_W, EVAP_H,
+equip_block(EVAP_STOW_X, EVAP_STOW_Z, EVAP_STOW_L, EVAP_H,
             "EVAP COOLER\n(TRANSPORT\nPOSITION ONLY)", C_EVAP,
             ls="--", alpha=0.25, lw=1.0, zorder=3, label_fs=4.5,
             label_color="#666666")
@@ -800,11 +789,11 @@ ax2.text((WALKWAY_NEAR_WIDE_X_L + WALKWAY_NEAR_WIDE_X_R) / 2,
         fontsize=4, color="#448844", fontweight="bold", zorder=10, **FONT)
 
 # ── Evap cooler transport stowage ghost (plan view) ───────────────────────
-plan_block(EVAP_STOW_X, EVAP_STOW_X + EVAP_W, 0, EVAP_D,
+plan_block(EVAP_STOW_X, EVAP_STOW_X + EVAP_STOW_L, EVAP_STOW_YD, EVAP_STOW_YD + EVAP_STOW_W,
            "EVAP COOLER (TRANSPORT ONLY)", C_EVAP,
            ls="--", alpha=0.25, lw=1.0, zorder=3,
            label_fs=4, label_color="#666666",
-           label_at=((EVAP_STOW_X + SHELF_X_R) / 2, (SHELF_YD_NEAR + SHELF_DEPTH + EVAP_D) / 2))
+           label_at=(EVAP_STOW_X + EVAP_STOW_L / 2, (SHELF_YD_NEAR + SHELF_DEPTH + EVAP_STOW_YD + EVAP_STOW_W) / 2))
 
 # ── Depth dimension lines ───────────────────────────────────────────────────
 # Stacked in the clear walkway band beyond the EP's high-X edge, each traced to its block's far corner.

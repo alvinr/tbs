@@ -5,3 +5,4 @@ build123d==0.15.0
 matplotlib
 numpy
 pyyaml
+scipy==1.18.1

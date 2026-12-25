@@ -53,6 +53,9 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - Sheet 6 has the shaft circlip standing about 1.8mm past the shaft. The 90154A895 datasheet gives no outside diameter; its outline is
     wider than that all round. The trial draws 4.5mm and prints no figure.
     The DIN 471 table for a 75mm shaft gives a 7.0mm wide ring in the Ø72 groove, so about 5.5mm stands past Ø75 at its widest.
+  - Light gets round the drum housing in every drum position by four gaps (decision 82, not answered yet): a 48 × 87mm hole under each
+    center-zone jamb (Z130–217); 30 × 13mm under each of the drum's side seals; 5mm at both ends of the four drum brushes; and up inside the
+    two back cage posts, which are open at both ends. Today's drawings and the SketchUp models have all four.
   - The light-trap model's steel scene means to hide the corner skins, but its name test looks for "corner" and the parts are "Corner skin".
     The web model hides them; the SketchUp generator still shows them.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
@@ -202,4 +205,5 @@ $OUT/v15/bin/python src/cad/clash.py --out $OUT
 $OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap, drum
 $OUT/v15/bin/python src/cad/sweep.py --out $OUT          # --control adds a post it must report
 $OUT/v15/bin/python src/cad/derive_sheet.py --out $OUT
+$OUT/v15/bin/python src/cad/light_check.py                 # about 2 minutes; run it by hand after a change to the panel, drum, fans or wall openings
 ```

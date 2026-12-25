@@ -63,6 +63,8 @@ Each has a before/after picture; the path is under *Details*.
 | 80 | Neighboring pipe clips: in eight places their wood blocks overlap, and in ten a screw sits behind the next pipe | One shared block per pair, with the left clip turned round |  |
 | 81 | P-03 and P-05 switch cables: their clips overlap 4mm | Set one clip 20mm higher |  |
 | 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
+| 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
+| 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
 
 ### Adopting build123d
 
@@ -830,6 +832,35 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). A: run both jambs down 77mm to Z140, level with the cage posts, and make the base brush and its holder 51mm longer at each end (1,064mm). The longer jambs clear everything in the swing by 25mm, as the near back post does today. B: a foam block in each corner. C: slit the foam ring 1-1/4in wide instead of 1in. D: weld a 1/8in cap on the bottom of both posts and both jambs.
 - **Checked:** with all four closed the container is dark in all 8 positions; with any one left open it is not. Gaps up to 3mm were taken as closed by their sealant beads, and the corner zones past the jambs were not part of this test.
 - **To buy:** none expected. The foam rolls, brush (7 ft) and holder (4 ft) are long enough; the caps come from offcuts. The extra 77mm on each jamb comes out of the 335mm and 357mm offcuts on tube sticks 3 and 4.
+- **Now:** nothing changed yet.
+
+### 83. Light round the edge of the hinged panel
+
+- **Problem:** The same light test, run on the panel's edges, found three more paths. Each lets light in on its own.
+    - **A.** Beside the panel, both sides: the fixed boxes and the ends of the apron stand flat against a folded wall. With the folds where we expect them,
+      the wall is up to 28mm away there, from the floor to the top of the box.
+    - **B.** Under the near end of the apron base, 190 × 8mm: the base stands on the 8mm floor plate, which starts 190mm from the wall. At the far end it is 5 × 8mm.
+    - **C.** In the top seal at the near swing cut, 6 × 38mm: the seal on the fixed box and the one on the leaf stop 6mm apart.
+- **Since when:** before this branch; found by the wider light test.
+- **Choices:** (a) as proposed; (b) for A, steel strips cut to the folds and welded, as in decision 2: permanent, but more fitting work.
+- **Recommendation:** (a). A: one 1-1/2in foam strip stood on edge in each fold, floor to top of the box, cut to the measured depth and bedded in black sealant.
+  B: 190mm of 5/16 × 1in bar in the gap, bedded in sealant; sealant alone at the far end. C: make the fixed box's top strip 8mm longer, so it presses against the leaf's strip.
+- **To buy:** one more roll of the panel's foam strip (`panel-epdm-gasket`, $58.33): A needs 4.6m and 2.5m is spare. Where the folds fall is only known
+  on the real container, so order it after [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery). The bar comes from the offcut of `ibcf-bar-cleat-leg`.
+- **Checked:** with these and decision 82's closed, the door end is dark in all 8 drum positions.
+- **Now:** nothing changed yet.
+
+### 84. The cooler outlet's cover on the outside power panel
+
+- **Problem:** The outlet's cover (`cooler-ac-cover`) is drawn 58 × 72mm over a hole 46 × 84mm, so light shows above and below it. The real cover is about
+  137 × 142mm and 78mm deep, for an outlet lying on its side ([dealer listing](https://www.stoneway.com/LEVITON-WIRING-DEVICES-5981-UCL-Leviton-5981-UCL-Extra-Duty-Raintight-1-Gang-While-In-Use-Weather-Resistant-Cover-5-380-Inch-Width-x-5-560-Inch-Height-Horizontal-Mount-Polycarbonate-Clear/p2415816)).
+  At that size it closes the hole, but it runs into the shore inlet's cover and stands about 31mm out past the wall. The panel is meant to have nothing past the wall in transport.
+- **Since when:** before this branch; found by the wider light test.
+- **Choices:** (a) re-space the face plate, and take the cover off for travel with a gasketed blank plate in its place; (b) re-space it and set the whole panel 36mm deeper
+  into the room, so the cover stays on; the hood and its cables move too.
+- **Recommendation:** (a). The inlet goes up 33mm. The outlet turns on its side and goes 19mm right and 8mm up. The hood stays where it is.
+- **To buy:** nothing new for the cover. The blank plate comes from sheet offcuts and the foam. Get Leviton's drawing of the cover before the plate is cut.
+- **Not checked yet:** the wiring behind the moved outlet and inlet; I check it when this is built.
 - **Now:** nothing changed yet.
 
 ## Errors found in today's drawings and models

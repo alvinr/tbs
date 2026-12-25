@@ -36,24 +36,24 @@ Each has a before/after picture; the path is under *Details*.
 | 53 | Other wall bolts that miss a flat: place them after measuring? | Yes | Y |
 | 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board |  Y|
 | 55 | Hinged panel: close the 15mm slot under the leaf's top rail? | Yes: an HDPE strip across the outside | Y |
-| 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | |
-| 57 | Electrical backboard to the wall (from 43): how to fix it? | Onto the flats, 18mm further in; 8 weld studs | |
-| 58 | Side lips to the backboard (from 43): how to fix it? | 8 screws per lip, from the back | |
-| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | 4 bolts each, from the front | |
-| 60 | Battery shelf (from 43): how to fix it? | Steel angle under two edges | |
-| 61 | Battery packs (from 43): how to fix it? | One cam strap round each | |
-| 62 | Inverter (from 43): how to fix it? | Its own four feet, 4 screws | |
-| 63 | Battery contactor (from 43): how to fix it? | On an 18mm block, 4 × M6 | |
-| 64 | Solar controller (MPPT) (from 43): how to fix it? | 4 screws into the cross-member | |
-| 65 | Four battery switches (pumps, inverter, PV, main) (from 43): how to fix it? | Set into the fascia, 4 screws each | |
-| 66 | Fuse box (IP65) (from 43): how to fix it? | Back to the board on washers, 4 × M6 | |
-| 67 | Upper spine to the rear panel (from 43): how to fix it? | 3 cleats, screwed | |
-| 68 | Lower and mouth spine cleats (from 43): how to fix it? | 4 screws per cleat | |
-| 69 | Filter board to the wall (from 43): how to fix it? | 18 weld studs on the flats | |
-| 70 | Power-panel cover hood (from 43): how to fix it? | 4 lengths of M6 rod, welded on | |
-| 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | |
-| 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | |
-| 73 | Hinged panel: inside center skin (from 43): how to fix it? | 42 rivets and a sealant bead | |
+| 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | I think we have to move the cooler duct so that the cargo doors can swing back to the container wall, since they have a secure fixing on that wall|
+| 57 | Electrical backboard to the wall (from 43): how to fix it? | Onto the flats, 18mm further in; 8 weld studs | Y |
+| 58 | Side lips to the backboard (from 43): how to fix it? | 8 screws per lip, from the back | Y |
+| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | 4 bolts each, from the front | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket|
+| 60 | Battery shelf (from 43): how to fix it? | Steel angle under two edges | Y |
+| 61 | Battery packs (from 43): how to fix it? | One cam strap round each | Y |
+| 62 | Inverter (from 43): how to fix it? | Its own four feet, 4 screws | Y |
+| 63 | Battery contactor (from 43): how to fix it? | On an 18mm block, 4 × M6 | Y |
+| 64 | Solar controller (MPPT) (from 43): how to fix it? | 4 screws into the cross-member | Y |
+| 65 | Four battery switches (pumps, inverter, PV, main) (from 43): how to fix it? | Set into the fascia, 4 screws each | Y - but the sectional diagram you showed has the screws off the switch, so check the spec of the switch|
+| 66 | Fuse box (IP65) (from 43): how to fix it? | Back to the board on washers, 4 × M6 | Y |
+| 67 | Upper spine to the rear panel (from 43): how to fix it? | 3 cleats, screwed | Y - but we have to check the spacing so the screws don't clash as you have shown |
+| 68 | Lower and mouth spine cleats (from 43): how to fix it? | 4 screws per cleat | Y - but we have to check the spacing so the screws don't clash as you have shown |
+| 69 | Filter board to the wall (from 43): how to fix it? | 18 weld studs on the flats | Y |
+| 70 | Power-panel cover hood (from 43): how to fix it? | 4 lengths of M6 rod, welded on | maybe - does it need to be welded, or can it be just bolted through? |
+| 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | Y |
+| 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | Y - but the bolt has to secure through the plate bewlo it not just the flange? |
+| 73 | Hinged panel: inside center skin (from 43): how to fix it? | 42 rivets and a sealant bead | Y - however, the rivet was not shown closed, assume it will be |
 
 ### Adopting build123d
 
@@ -549,13 +549,14 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 56. Cargo doors (from 37): how far back should they fold
 
-- **Problem:** Folded flat along the near wall, the door reaches X 1,057. The cooler's duct stands out from that wall from X 900, so the door hits it.
-  The heads of the wall bolts also stand about 15mm outside the container's nominal side, 5mm more than the 10mm gap drawn behind the doors.
-- **Choices:** (a) hold the near door about 20° off the wall, clear of the duct, and fold the far door right back; (b) take the duct off whenever the
-  door is folded back; (c) move the cooler's wall opening past X 1,060, clear of the door.
-- **Recommendation:** (a). Nothing has to be rebuilt and the cooler can run with the doors open; the near door needs a tie to hold it there. The gap
-  behind each door is set by the real hinges, so measure it: the bolt heads need at least 15mm.
-- **Now:** not drawn. The light-trap model still has its doors open at 180°, and the overview has none.
+- **Problem:** Both doors must fold right back to the container wall. The near door then reaches X1,057, and the cooler's duct comes through the wall at X1,000. Wall-bolt heads also stand up to 15mm out on the near wall and 25mm on the far wall, into the 10mm gap drawn behind each door.
+- **Cooler opening:** move the Ø210 hole to X1,330, Z1,520, centered on an inner flat of the wall and 168mm past the door's edge. The baffle box stays where it is, becomes 160mm longer at the bottom, and gains a foot 300mm wide × 390mm high × 100mm deep under the external power panel. Air enters the foot, turns into the box's back channel, then goes under the baffle and up as now.
+- **Checked:** the foot and the longer box clear the swinging panel (more than 5mm, the existing box's own margin), the shelf, the pull cords (11mm) and the stowed cooler. The PV cord and the cooler's power cord hang where the flex now runs, so they move to its right. The cooler stays where it stands, and the flex passes 310mm below the E-stop.
+- **Airflow:** the narrowest passage stays the same size (about 230cm²). The extra turn adds an estimated 20Pa of resistance; the cooler's pressure rating isn't published, so check the flow at commissioning.
+- **Bolt heads:** countersunk M12 bolts, flush in the 5/16in outside plates, for every wall bolt behind a door. Near wall, 19: 4 light-trap box tabs, 8 film-rail saddles, 7 walkway brackets. Far wall, 14: 8 film-rail flanges (turned round, nuts inside), 6 walkway brackets.
+- **Other choice:** leave the heads and let the doors stand about 3° off the wall (about 55mm at the free edge). They would not reach their fixing.
+- **Hold-back fixing:** nothing in the project's reports or spec sheets describes it, so it isn't drawn. Measure it, and the real gap behind the doors, on the container.
+- **Now:** nothing changed yet.
 
 ### 57. Electrical backboard to the wall
 
@@ -676,11 +677,12 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 70. Power-panel cover hood
 
-- **Problem:** It is drawn on four M6 studs about 100mm long, which nobody has specified.
-- **Choices:** (a) as proposed; (b) side flanges on short weld studs, but the nuts would be hard to reach.
-- **Recommendation:** (a). 4 pieces of M6 threaded rod, 100mm long, fillet welded to the inside of the face plate without drilling it, so no light or water gets in. The listed M6 washers and nyloc nuts hold the hood.
-- **Load:** A sheet-metal cover: a few newtons.
-- **To buy:** M6 threaded rod, 0.5m (est. $3–6).
+- **Question:** does it need welding, or can it be bolted through? It can be bolted through, and that is the better choice.
+- **Recommendation:** bolted. Four M6 threaded rods, 115mm long, through Ø6.6 holes in the corners of the 3mm face plate. Outside: a closed cap nut on a bonded sealing washer. Inside: a washer and a threadlocked nut, so each rod stays put. The hood slides over the rods and is held by the washers and nyloc nuts already listed.
+- **Rain and light:** the sealing washer closes each hole and the cap nut closes the thread. The holes sit inside the recessed pan and behind the hood.
+- **Access:** both sides once, at assembly. After that the hood comes off from inside with four nuts.
+- **Welded version:** no holes, but it needs a welder on a 3mm plate next to the cutouts, and a broken stud is a repair job.
+- **To buy:** M6 threaded rod 0.5m (est. $3–6), 4 M6 cap nuts and 4 bonded sealing washers (est. $10–20 in small packs).
 - **Now:** nothing changed yet.
 
 ### 71. Shelf wall plates: welds

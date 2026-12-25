@@ -81,7 +81,7 @@ from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BOR
                            LT_STUB_SHAFT_L, LT_STUB_BOT_L, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO)
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R
-from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
+from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T, CARGO_DOOR_PIN_X, CARGO_DOOR_PIN_YD, CARGO_DOOR_FOLD_YD, CONTAINER_DOOR_END_X
 from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FRAME_STILE_L, DOOR_OPENING_H, DOOR_OPENING_W, DOOR_REVEAL,
                            DOOR_HINGE_X, DOOR_STILE_X, DOOR_SILL_SCREW_L, DOOR_SILL_SCREW_D, DOOR_SILL_SCREW_HEAD_D, DOOR_SILL_SCREW_HEAD_H, DOOR_SILL_SCREW_YDS,
                            DOOR_TAB_T, DOOR_TAB_H, DOOR_TAB_ZS, DOOR_TAB_X0, DOOR_TAB_L, DOOR_TAB_BOLT_DZ, DOOR_TAB_BOLT_X, DOOR_TAB_BACK_W, DOOR_TAB_BACK_T, DOOR_TAB_PLY_NOTCH,
@@ -196,7 +196,7 @@ LIGHTTRAP_POINT_LABELS = [
     (-400, 1181, 1700, "LIGHT-TRAP DRUM\n(revolving door)", -750,    0,  650),
     ( 150,  365,  700, "FAN B (intake)",                    -200, -650, 1000),
     ( 175, 2287, 1600, "PIVOT POST Ø89 CHS\n(= film far-left post)", 550, -200, 700),  # the swing axis
-    (DOOR_HINGE_X, -C_WID / 4, C_HGT / 2, "CARGO DOORS",     -100, -1600,  150),   # mid open near leaf (the DC swings it open after the labels are drawn)
+    (CONTAINER_DOOR_END_X + DOOR_OPENING_W / 4, CARGO_DOOR_FOLD_YD - CARGO_DOOR_LEAF_T, C_HGT / 2, "CARGO DOORS",     -100, -1000,  150),   # mid open near leaf (the DC swings it open after the labels are drawn)
     ("Walkway Near (partial)", "WALKWAYS",                   250, -750,  900),
     ("U-rail REMOVABLE (out for transport) web TL", "FILM-PLANE RAILS\n(left pair removable)", 1400, 0, 300),
     ("Stay inside plate", "TRANSPORT STAY anchor\n(bolted plates; rod→wall when swung)", 300, -300, 700),
@@ -869,7 +869,7 @@ def near_leaf(seals=True):
         for dz in (-DOOR_TAB_BOLT_DZ, DOOR_TAB_BOLT_DZ):
             box.append(draw.ruby_bolt("Fixed left box wall tab bolt M12", xb, -WALL_T - DOOR_TAB_BACK_T, lz + dz, WALL_T + DOOR_TAB_BACK_T + DOOR_TAB_T,
                                       radius=6, axis="y", color=C_STEEL, head="base", nut="far",
-                                      spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))      # head outside on 1 + 2 shim washers
+                                      spec=draw.wall_bolt_spec(True), **draw.wall_bolt(True)))
     # cam-latch STRIKE DOUBLERS under the interior flange at the 2 latch heights — the cam bears on them
     for lz in HP_LATCH_ZS:
         box.append(ruby_box("Cam-latch strike doubler", PLY_X0 - FWT - HP_LATCH_STRIKE_T, HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H // 2,
@@ -1128,15 +1128,20 @@ def _rail_clamp_bar(ys, z):
 
 
 def door_leaf_local(side):
-    """One ghosted ISO cargo-door leaf in LOCAL coords, origin at its vertical
-    hinge. side 'near' (extends +Yd from the Yd=0 corner) or 'far' (extends -Yd
-    from the Yd=C_WID corner), hinged at the doorway's reveal. At RotZ=0 the leaf lies CLOSED across the opening;
-    the DC swings it to ±180° (fully open, flat in the door-frame plane)."""
+    """One ghosted ISO cargo-door leaf in LOCAL coords, origin on its pin line (CARGO_DOOR_PIN_*). At RotZ=0 the leaf
+    lies CLOSED across the opening; the DC turns it 270° about the pin to lie folded back along the side wall."""
     dt = CARGO_DOOR_LEAF_T                     # leaf thickness (X at closed) — single-sourced
     leaf_len = DOOR_OPENING_W / 2 - 3         # half the doorway minus the center meeting gap
-    y0 = 0 if side == "near" else -leaf_len
-    return ruby_box(f"Cargo door leaf {side}", -dt / 2, y0, 0,
+    y0 = DOOR_REVEAL - CARGO_DOOR_PIN_YD
+    return ruby_box(f"Cargo door leaf {side}", DOOR_HINGE_X - dt / 2 - CARGO_DOOR_PIN_X, y0 if side == "near" else -y0 - leaf_len, 0,
                     dt, leaf_len, DOOR_OPENING_H, color=C_STEEL, alpha=0.25)
+
+
+def door_leaves_open():
+    """Both leaves folded back along the side walls, in container coordinates (the overview's static doors)."""
+    leaf_len, dt = DOOR_OPENING_W / 2 - 3, CARGO_DOOR_LEAF_T
+    return '\n'.join(ruby_box(f"Cargo door leaf {side}", CONTAINER_DOOR_END_X, y, 0, leaf_len, dt, DOOR_OPENING_H, color=C_STEEL, alpha=0.25)
+                     for side, y in (("near", CARGO_DOOR_FOLD_YD - dt), ("far", C_WID - CARGO_DOOR_FOLD_YD)))
 
 
 # ── Fan B on the hinge panel (reused from Overview's shared builder) ─────────
@@ -1741,7 +1746,7 @@ def generate_ruby():
     # colliding with the near_leaf()/far_leaf() PANEL builders above.
     door_near = door_leaf_local("near")
     door_far = door_leaf_local("far")
-    door_y0, door_y1 = DOOR_REVEAL, C_WID - DOOR_REVEAL      # leaf hinge lines, at the doorway's two reveals
+    door_y0, door_y1 = CARGO_DOOR_PIN_YD, C_WID - CARGO_DOOR_PIN_YD      # leaf pin lines, outside the two corner posts
 
     tags_ruby = '\n'.join(
         f'  model.layers.add("{t}") unless model.layers["{t}"]' for t in TAGS)
@@ -1924,7 +1929,7 @@ dc_inst = inst
 
 # ═══ Cargo Doors — DYNAMIC COMPONENT (click to close) ═══
 # Parent "Cargo Doors" holds two leaf children whose RotZ is driven by the
-# parent's "shut" attribute (0 = open / ±180°, 1 = closed / 0°). Click the parent
+# parent's "shut" attribute (0 = folded back along the side walls / ±270°, 1 = closed / 0°). Click the parent
 # with the Interact tool → ANIMATE shut 0↔1 swings both leaves together.
 doors_defn = model.definitions.add("Cargo Doors")
 doors_ents = doors_defn.entities
@@ -1932,13 +1937,13 @@ doors_ents = doors_defn.entities
 near_defn = model.definitions.add("Cargo Door Leaf Near")
 ents = near_defn.entities
 {door_near}
-near_inst = doors_ents.add_instance(near_defn, Geom::Transformation.translation([{DOOR_HINGE_X}.mm, {door_y0}.mm, 0]))
+near_inst = doors_ents.add_instance(near_defn, Geom::Transformation.translation([{CARGO_DOOR_PIN_X}.mm, {door_y0}.mm, 0]))
 near_inst.name = "Leaf Near"
 
 far_defn = model.definitions.add("Cargo Door Leaf Far")
 ents = far_defn.entities
 {door_far}
-far_inst = doors_ents.add_instance(far_defn, Geom::Transformation.translation([{DOOR_HINGE_X}.mm, {door_y1}.mm, 0]))
+far_inst = doors_ents.add_instance(far_defn, Geom::Transformation.translation([{CARGO_DOOR_PIN_X}.mm, {door_y1}.mm, 0]))
 far_inst.name = "Leaf Far"
 
 doors_inst = entities.add_instance(doors_defn, Geom::Transformation.new)
@@ -1953,11 +1958,11 @@ doors_inst.set_attribute(dda, "_shut_label", "Shut")
 doors_inst.set_attribute(dda, "onclick", 'ANIMATE("shut", 0, 1)')
 doors_inst.set_attribute(dda, "_onclick_access", "NONE")
 near_inst.set_attribute(dda, "_name", "LeafNear")
-near_inst.set_attribute(dda, "rotz", 180.0)
-near_inst.set_attribute(dda, "_rotz_formula", "180*(1-CargoDoors!shut)")
+near_inst.set_attribute(dda, "rotz", 270.0)
+near_inst.set_attribute(dda, "_rotz_formula", "270*(1-CargoDoors!shut)")
 far_inst.set_attribute(dda, "_name", "LeafFar")
-far_inst.set_attribute(dda, "rotz", -180.0)
-far_inst.set_attribute(dda, "_rotz_formula", "-180*(1-CargoDoors!shut)")
+far_inst.set_attribute(dda, "rotz", -270.0)
+far_inst.set_attribute(dda, "_rotz_formula", "-270*(1-CargoDoors!shut)")
 
 # ═══ Drum Revolve — standalone interactive sub-assembly (its own scene) ═══
 # A SEPARATE copy of the drum + fixed frame on the "Drum Revolve" tag (hidden in every other

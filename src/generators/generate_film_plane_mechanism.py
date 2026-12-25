@@ -28,6 +28,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
+from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG
 from tbs_constants import CONTAINER_FLAT_X, CONTAINER_CORR_PITCH
 from tbs_constants import FP_BR_RAIL_SEAT_T, FP_BR_BEAM_SEAT_T, FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
@@ -36,7 +37,7 @@ from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW
 from tbs_constants import FP_J5_TIP, FP_J5_SUNK, FP_J5_SCREW_L, FP_J5_RELIEF_D, FP_J5_RELIEF_DEPTH, FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
 from tbs_constants import XSLIDE_X_CARR_FILM, FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_RAIL_LINE_X_R, FP_BR_SEAT_W
 from tbs_constants import RWK_UPSTAND_T, RWK_LOCK_SIDE_L, RWK_LOCK_CLR_D, RWK_LOCK_YD_PLATE, RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH  # noqa: E402
-from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF, M12_NUT_H, M12_NUT_AF  # noqa: E402
+from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF
 from tbs_constants import FP_CARRIAGE_INSET, FP_GUIDE_OD, FP_GUIDE_ID, FP_GUIDE_W, FP_GUIDE_X, FP_GUIDE_Z_BOT, FP_GUIDE_Z_TOP, FP_GUIDE_ARM, FP_GUIDE_BOT_GAP, FP_GUIDE_TOP_GAP, FP_GUIDE_SHIM_T, FP_GUIDE_ARM_T, FP_GUIDE_ARM_W, FP_GUIDE_SPINE_T, FP_GUIDE_PIN_L, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP, FP_GUIDE_SCREW_Z, FP_GUIDE_PLAY_SET, FP_GUIDE_PLAY_NOM, FP_RACK_STOP_ZC
 from tbs_constants import FP_LIP_BAR, FP_LIP_X_IN, SKATE_LIP_CLR, FP_LIP_SCREW_L, FP_LIP_SCREW_PITCH, FP_LIP_SCREW_END, FP_LIP_JOINT_GAP, lip_pieces, lip_screw_yds
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
@@ -1635,10 +1636,9 @@ def transport_elev(ax):
     _rect(ax, fy, jt - fh, FP_RAIL_END_FLANGE_T, fh, C_CAR, z=6)                                    # far flange (the stub butts it)
     _rect(ax, fy - FP_STUB_SEAT_L, rz0 - st_, FP_STUB_SEAT_L, st_, C_STEEL, z=6)                    # stub seat + gusset, welded to the flange
     ax.add_patch(Polygon([(fy, rz0 - st_), (fy - FP_STUB_SEAT_L, rz0 - st_), (fy, jt - fh)], closed=True, fc=C_STEEL, ec=OUT, lw=0.9, zorder=6))
-    ax.add_patch(plt.Rectangle((C_WID + 16, jt - fh), 8, fh, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))
+    ax.add_patch(plt.Rectangle((C_WID + 16, jt - fh), FP_FAR_EXT_T, fh, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))
     for bz in (jt - (FP_JOINT_BOLT_EDGE + FP_FAR_BOLT_DZ) * zs, jt - FP_JOINT_BOLT_EDGE * zs):
-        ax.add_patch(plt.Rectangle((fy - 5, bz - 1.8), FP_RAIL_END_FLANGE_T + 35, 3.6, fc="#3A3A42", ec="none", zorder=9))
-        ax.add_patch(plt.Rectangle((C_WID + 24, bz - 5), 6, 10, fc="#6A6A72", ec=OUT, lw=0.5, zorder=10))   # NUT — on the exterior plate
+        ax.add_patch(plt.Rectangle((fy - 5, bz - 1.8), FP_RAIL_END_FLANGE_T + 5 + 16 + FP_FAR_THREAD_ENG, 3.6, fc="#3A3A42", ec="none", zorder=9))   # threaded into the exterior plate
         ax.add_patch(plt.Rectangle((fy - 5, bz - 4.5), 5, 9, fc="#3A3A42", ec=OUT, lw=0.6, zorder=10))      # HEX HEAD — on the flange
     # transport-fold note — the fold is about the VERTICAL pivot (a plan-view motion, 90° to this elevation),
     # so no in-plane arc; the removable simply lifts UP/out of the channel first. Placed below the rail.
@@ -1656,7 +1656,7 @@ def transport_elev(ax):
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, PIVOT_YD, 30, PIVOT_YD - 150, -50, f"swing PIVOT POST (Ø{fmt_stock(PIVOT_POST_OD)} CHS), beside\nthe rail — it carries no rail load",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, C_WID + 20, rz0 + 6, C_WID * 0.60, -50, "far-wall FLANGE BRACKET — flange + gusseted SEAT (stub on it,\n2× M8 down) + EXTERIOR plate + 4× M12 (hex heads INSIDE)",
+    leader(ax, C_WID + 20, rz0 + 6, C_WID * 0.60, -50, "far-wall FLANGE BRACKET — flange + gusseted SEAT (stub on it,\n2× M8 down) + 4× M12 from inside into the TAPPED EXTERIOR plate",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.text(-320, 252, "LEFT RAIL — TRANSPORT DROP-IN  (bottom rail shown, seen from the cargo-door side; the top rail splits the same way)",
             fontsize=8.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
@@ -2096,11 +2096,11 @@ def sheet_e7():
 def _farleft_stack_clear():
     """Outboard (cargo-door side) far-left M12 stack vs the Ø post and the Ø hub, in plan: the bolt runs in Yd, the post and hub
     are vertical, so the plan distance is the true one. The bolts go in from INSIDE: only washer → hex head stand proud of the
-    flange (the nut, split washer and bolt tip are outside the wall). Returns (X overlap of shank vs post, {part: (to post, to hub)})."""
-    from tbs_constants import M12_D, M12_WASHER_OD, M12_WASHER_T, M12_HEAD_AF, M12_HEAD_H, PIVOT_HUB_OD
+    flange (the bolt ends inside the tapped exterior plate). Returns (X overlap of shank vs post, {part: (to post, to hub)})."""
+    from tbs_constants import M12_D, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_T, M12_HEAD_AF, M12_HEAD_H, PIVOT_HUB_OD
     f = C_WID - FP_RAIL_END_FLANGE_T
     bx = RAIL_X_L + FP_FAR_BOLT_X[0]
-    parts = {"washer": (f - M12_WASHER_T, M12_WASHER_OD / 2), "head": (f - M12_WASHER_T - M12_HEAD_H, M12_HEAD_AF / math.sqrt(3))}
+    parts = {"washer": (f - M12_WASHER_T, M12_WASHER_OD / 2), "head": (f - M12_WASHER_T - M12_SPLIT_T - M12_HEAD_H, M12_HEAD_AF / math.sqrt(3))}
     out = {}
     for k, (y, hw) in parts.items():
         d = math.hypot(max(PIVOT_X - (bx + hw), 0, (bx - hw) - PIVOT_X), max(y - PIVOT_YD, 0))
@@ -2113,7 +2113,7 @@ def sheet_e8():
     reset_label_registry()
     fig = plt.figure(figsize=(16, 10.5)); fig.patch.set_facecolor(BG)
     cx = RAIL_X_L                                  # 260 — left rail X
-    fl_t, ext_t = FP_RAIL_END_FLANGE_T, FP_CORNER_SEAT_PLATE_T   # interior flange / exterior plate
+    fl_t, ext_t = FP_RAIL_END_FLANGE_T, FP_FAR_EXT_T   # interior flange / exterior plate
     web = FP_RAIL_WEB
     fx0, fx1 = (cx + d for d in FP_FAR_FLANGE_X)
     bxs = [cx + d for d in FP_FAR_BOLT_X]
@@ -2140,19 +2140,18 @@ def sheet_e8():
     for bx in bxs:
         axA.add_patch(Rectangle((bx - WALL_SLEEVE_OD / 2, C_WID + CONTAINER_WALL_SHEET_T), WALL_SLEEVE_OD, WALL_T - CONTAINER_WALL_SHEET_T,
                                 fc="#D0D0D8", ec=OUT, lw=0.6, zorder=4.5))                                                        # crush sleeve
-        axA.add_patch(Rectangle((bx - 2.5, C_WID - fl_t - 6), 5, WALL_T + fl_t + ext_t + 12, fc=C_BOLT, ec="none", zorder=5))  # shank
-        axA.add_patch(Rectangle((bx - 5, C_WID + WALL_T + ext_t), 10, 5.5, fc="#6A6A72", ec=OUT, lw=0.6, zorder=6))            # NUT — OUTSIDE
+        axA.add_patch(Rectangle((bx - 2.5, C_WID - fl_t - 6), 5, WALL_T + fl_t + FP_FAR_THREAD_ENG + 6, fc=C_BOLT, ec="none", zorder=5))  # shank, threaded into the exterior plate
         axA.add_patch(Rectangle((bx - 5.5, C_WID - fl_t - 5.5), 11, 5.5, fc=C_BOLT, ec=OUT, lw=0.5, zorder=6))               # HEX HEAD — INSIDE
     lx = fx1 + 4
     leader(axA, bxs[1], yf - 5.5, lx, yf - 20, "M12 HEX HEADS inside (container)", ha="left", fs=5.0, color=OUT, font=FONT)
-    leader(axA, bxs[0] - WALL_SLEEVE_OD / 2, C_WID + WALL_T / 2, PIVOT_X - 25, C_WID + WALL_T / 2, f"M12×75 · CRUSH SLEEVE\nØ{fmt_in(WALL_SLEEVE_OD)}/Ø{fmt_num(WALL_SLEEVE_ID)}mm, cut to depth", ha="center", fs=5.0, color=OUT, font=FONT)
+    leader(axA, bxs[0] - WALL_SLEEVE_OD / 2, C_WID + WALL_T / 2, PIVOT_X - 25, C_WID + WALL_T / 2, f"M12×55 · CRUSH SLEEVE\nØ{fmt_in(WALL_SLEEVE_OD)}/Ø{fmt_num(WALL_SLEEVE_ID)}mm, cut to depth", ha="center", fs=5.0, color=OUT, font=FONT)
     draw_dim_h(axA, fx0, fx1, C_WID + WALL_T + ext_t + 8, fmt_mm(fx1 - fx0), fs=5.5, font=FONT, above=False)
     draw_dim_h(axA, bxs[0], bxs[1], y_brk + 32, f"{fmt_mm(bxs[1] - bxs[0])} gauge", fs=5, font=FONT)
     for bx in bxs:
         axA.plot([bx, bx], [y_brk + 32, yf], **WIT)
     leader(axA, cx + FP_STUB_SEAT_W / 2, yf - FP_STUB_SEAT_L + 12, lx, yf - 72, "SEAT under the stub (welded to\nthe flange, gusset below):\n2× M8 flat-head down", ha="left", fs=5.2, color=OUT, font=FONT)
     leader(axA, cx + 10, yf, lx, yf - 40, "rail END butts the flange", ha="left", fs=5.2, color=OUT, font=FONT)
-    leader(axA, fx1, C_WID + WALL_T + ext_t, lx, C_WID + WALL_T + 15, "exterior plate — nuts +\nsplit washers OUTSIDE", ha="left", fs=5.2, color=OUT, font=FONT)
+    leader(axA, fx1, C_WID + WALL_T + ext_t, lx, C_WID + WALL_T + 15, f"{fmt_in(ext_t)} exterior plate, TAPPED\nM12 — nothing proud of it", ha="left", fs=5.2, color=OUT, font=FONT)
     axA.text(230, 2426, "VIEW A — PLAN (looking down, rear-left corner)", fontsize=7, ha="center", fontweight="bold", color=ANNO, **FONT)
 
     # ── VIEW B — SECTION (Yd–Z at the rail plane) — BROKEN: TOP (TL↔roof bracket + container top side rail) + BOTTOM (BL↔floor mount) ──
@@ -2192,13 +2191,11 @@ def sheet_e8():
         ax.add_patch(Rectangle((yf, fz0), fl_t, FP_FAR_FLANGE_H, fc=C_PL, ec=OUT, lw=1.1, zorder=6))              # flange (interior)
         ax.add_patch(Rectangle((C_WID + WALL_T, fz0), ext_t, FP_FAR_FLANGE_H, fc=C_PL, ec=OUT, lw=1.1, zorder=6)) # exterior plate
         # The M12 bolts run in Yd through the flange plate + wall + exterior plate, beside the channel in X (View C),
-        # so the whole shank is drawn: head on the flange, nut on the exterior plate.
+        # so the whole shank is drawn: head on the flange, thread in the exterior plate.
         for bz in (jt - FP_JOINT_BOLT_EDGE - FP_FAR_BOLT_DZ, jt - FP_JOINT_BOLT_EDGE):
-            ax.add_patch(Rectangle((yf - 5.5, bz - 2.5), fl_t + WALL_T + ext_t + 5.5, 5, fc=C_BOLT, ec="none", zorder=7))   # shank: flange + wall + exterior plate
-            ax.add_patch(Rectangle((yf - M12_WASHER_T - M12_HEAD_H, bz - M12_HEAD_AF / 2), M12_HEAD_H, M12_HEAD_AF,
+            ax.add_patch(Rectangle((yf - 5.5, bz - 2.5), fl_t + WALL_T + FP_FAR_THREAD_ENG + 5.5, 5, fc=C_BOLT, ec="none", zorder=7))   # shank: flange + wall + thread in the exterior plate
+            ax.add_patch(Rectangle((yf - M12_WASHER_T - M12_SPLIT_T - M12_HEAD_H, bz - M12_HEAD_AF / 2), M12_HEAD_H, M12_HEAD_AF,
                                    fc=C_BOLT, ec=OUT, lw=0.5, zorder=8))                                          # HEX HEAD — INSIDE (washer on the flange)
-            ax.add_patch(Rectangle((C_WID + WALL_T + ext_t + M12_WASHER_T + M12_SPLIT_T, bz - M12_NUT_AF / 2), M12_NUT_H, M12_NUT_AF,
-                                   fc="#6A6A72", ec=OUT, lw=0.6, zorder=8))                                       # NUT — OUTSIDE (washer + split)
         ax.text(x0 + 4, zt + 6, f"{tag} rail", fontsize=5.6, ha="left", color=OUT, **FONT, zorder=8)
         if top:
             for z in (jt, TOP_RAIL_Z0):
@@ -2262,11 +2259,11 @@ def sheet_e8():
         "FAR-LEFT (REAR) FILM-RAIL BRACKET → FAR WALL (TL top + BL bottom, identical):",
         f"JOINT:  the ~{fmt_mm(yf - LEFT_CUT_YD)} stub sits on a gusseted SEAT ({FP_STUB_SEAT_L}mm long) welded to a {fmt_in(fl_t)} flange plate, 2× M8×12 flat-head down through its bottom flange into the tapped seat, its END butting the flange. "
         f"It is a cantilever off the far wall: the {fmt_dia(round(PIVOT_POST_OD))} pivot post stands beside it and carries no rail load.",
-        f"WALL:  the flange + a {fmt_stock(ext_t)} EXTERIOR plate sandwich the corrugated wall, 4× M12×75 (91280A734), each with a steel crush sleeve in the hollow. Hex heads INSIDE, nut + split washer outside. The bolts stand clear of the "
+        f"WALL:  the flange + a {fmt_stock(ext_t)} EXTERIOR plate sandwich the corrugated wall, 4× M12×55 (91280A727) from INSIDE, through steel crush sleeves into the plate's own threads: {fmt_mm(FP_FAR_THREAD_ENG)} of thread, tip {fmt_mm(FP_FAR_EXT_T - FP_FAR_THREAD_ENG)} short of its outer face, so the cargo door folds back over it. Split + flat washer under the head, Loctite 243, {FP_FAR_BOLT_TORQUE} N·m. The bolts stand clear of the "
         f"{fmt_dia(round(PIVOT_POST_OD))} post on one side and the rack-back stop block on the other.",
         f"CONTAINER TOP SIDE RAIL (TL):  flange, bolts and the coped rail end stop {fmt_mm(FP_JOINT_RAIL_CLR)} under the ASSUMED rail underside (Z{fmt_num(TOP_RAIL_Z0)}); the cope starts {fmt_mm(FP_COPE_RAIL_CLR)} short of its assumed face (Yd {fmt_num(TOP_RAIL_YD0)}). "
         f"MEASURE the rail first: an underside down to Z{fmt_num(FP_TOP_RAIL_Z_MIN)} still leaves {fmt_mm(FP_JOINT_RAIL_MIN)}. The cope can't start further in — the top flange backs the far keeper roller at FP_Y.",
-        f"INSTALL:  bolt both flanges to the wall BEFORE the pivot-post unit goes up — the post and the hub then stand in the way of the X{fmt_num(bxs[0])} bolts. The TL bolts sit below the pivot post's roof bracket ear (Hinged Panel Sheet 18 Detail F).",
+        f"INSTALL:  two people, the far cargo door swung clear: one holds the exterior plate, bedded in sealant, while the other starts the bolts from inside. Fill the four thread ends with sealant and wipe them flush. The same to take it off. Bolt both flanges to the wall BEFORE the pivot-post unit goes up — the post and the hub then stand in the way of the X{fmt_num(bxs[0])} bolts. The TL bolts sit below the pivot post's roof bracket ear (Hinged Panel Sheet 18 Detail F).",
     ], 10, 97, spacing=4.6, fs=7, title_fs=7.6, color=DIM, title_color=ANNO, font=FONT, width=60, wrap=125)
 
     ax_tb = fig.add_axes([0.02, 0.0, 0.96, 0.055]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -2435,8 +2432,9 @@ def sheet_f1():
         ("M6×20 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
         ("M6×8 set screw, flat tip", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
         (f"M6×{FP_GIB_SCREW_L} set screw, flat tip", "X-carriage gib adjusters", f"{FP_GIB_SCREW_N}", "18-8", "Sheet F5"),
-        ("M12×75, sleeve, 2 shims", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
-        ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
+        ("M12×75, sleeve, 2 shims", "right wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
+        ("M12×70 countersunk, sleeve", "near left saddle → wall", "4/seat", "10.9 zinc", "Sheet F9"),
+        ("M12×55 + sleeve", "far-left flange → tapped exterior plate", "4/brkt", "8.8", "Sheet F10"),
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
         ("M8×12 flat-head", "rail end → seat (flush)", "2/end", "18-8", "Sheet F9/F10/F11"),
         (f"M4×{FP_RACK_STOP_SCREW_L} flat-head", "rack-back stop → rail web (flush)", "2/rail", "18-8", "Sheet F2"),
@@ -3620,7 +3618,7 @@ def sheet_f9():
         f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats + side gusset {FP_LIFT_NEAR_LEG_L}×{FP_LIFT_NEAR_LEG_H}mm × {fmt_in(FP_LIFT_NEAR_LEG_T)} (triangle, tip cut flat at {fmt_mm(ush)}).",
         "2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side gusset along its bottom to the seat (outer side only — the inner face stays flush for the rail web) and up its vertical edge to the upstand. Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
-        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
+        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The two LEFT saddles sit behind the folded cargo door: 4× M12×70 countersunk (91263A945) each, Ø24 × 90° countersinks in the exterior plate, heads flush. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
         "RIGHT seats: the rail sits on the seat, end against the upstand, and 2× M8×12 A4 flat-head screw it DOWN into the seat's tapped holes. "
         f"LEFT seats (View D): no tapped holes — 2× {fmt_dia(FP_LIFT_PIN_D)}×{FP_LIFT_NEAR_PIN_L} dowels pressed up through the seat locate the removable, and the "
         "M6 thumb screw (96016A501) through the welded side gusset into the tapped rail web holds it down — no tools.",
@@ -3680,7 +3678,7 @@ def sheet_f10():
     fpm = _fpm()
     CW, CD = fpm.CW_BOT, fpm.CD_BOT
     fl_w, fl_h, fl_t = FP_FAR_FLANGE_X[1] - FP_FAR_FLANGE_X[0], FP_FAR_FLANGE_H, FP_RAIL_END_FLANGE_T
-    ext_t = FP_CORNER_SEAT_PLATE_T
+    ext_t, gus_t = FP_FAR_EXT_T, FP_CORNER_SEAT_PLATE_T
     xc = -FP_FAR_FLANGE_X[0]                                 # rail centreline, from the flange's cargo-door edge
     bx = [d + xc for d in FP_FAR_BOLT_X]
     bz = (fl_h - FP_JOINT_BOLT_EDGE - FP_FAR_BOLT_DZ, fl_h - FP_JOINT_BOLT_EDGE)
@@ -3756,9 +3754,9 @@ def sheet_f10():
         draw_dim_v(ax, -14, bz[0], bz[1], fmt_mm(bz[1] - bz[0]), fs=5.0, font=FONT)
         draw_dim_v(ax, fl_w + 8, seat_z, fl_h, fmt_mm(FP_JOINT_TOP_H), fs=5.0, font=FONT, right=True)
         ax.plot([xc + sw / 2, fl_w + 8], [seat_z] * 2, **WIT)
-        leader(ax, bx[1] + 5, bz[1] + 5, fl_w - 10, fl_h + 14, "4× Ø13.5 — M12 through the far wall", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, bx[1] + 5, bz[1] + 5, fl_w - 10, fl_h + 14, "4× Ø13.5 (flange) · tapped M12 THRU (exterior plate)", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         ax.text(xc + sw / 2 + 3, seat_z - st / 2, "seat", fontsize=4.8, color=DIM, va="center", **FONT)
-        ax.text(0, -56, f"FAR FLANGE {fmt_in(fl_t)} with seat + gusset · EXTERIOR PLATE {fmt_in(ext_t)}: same outline + holes, no seat", fontsize=5.0, color=DIM, **FONT)
+        ax.text(0, -56, f"FAR FLANGE {fmt_in(fl_t)} with seat + gusset · EXTERIOR PLATE {fmt_in(ext_t)}: same outline + hole centers, tapped M12, no seat", fontsize=5.0, color=DIM, **FONT)
 
     def fside(ax):                                           # flange weldment, side: Yd to the left of the flange, as Sheet E8 View B
         st, sl, gh = FP_CORNER_SEAT_T, FP_STUB_SEAT_L, FP_STUB_GUSSET_H
@@ -3792,8 +3790,8 @@ def sheet_f10():
         f"3. THUMB SCREW (McMaster 96016A501): plastic knob {fmt_dia(FP_LIFT_THUMB_HEAD_D)} × {fmt_mm(FP_LIFT_THUMB_HEAD_H)}, M6 × {FP_LIFT_THUMB_L} — up through the bottom leg's Ø6.6 (View A; you can see the rail's tapped hole "
         f"line up before you start it) into an M6×1 tap in the removable's {fmt_mm(FP_RAIL_WALL_T)} bottom flange (F2 Detail F); its tip stops {fmt_mm(FP_RAIL_WALL_T - (FP_LIFT_THUMB_L - FP_LIFT_L_T))} under the roller "
         "track. It is the only far fixing. The near end uses the same screw through the seat's side gusset (F9 View D). Hand-tight — no tools.",
-        f"4. FAR FLANGE (A36, {fmt_in(fl_t)}, 2 OFF) + EXTERIOR PLATE (A36, {fmt_in(ext_t)}, 2 OFF): same outline + 4× M12 pattern, through-bolted across the far wall (hex heads on the flange, nuts outside). TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
-        f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}mm × {fmt_in(FP_CORNER_SEAT_T)}) + GUSSET ({FP_STUB_SEAT_L}×{fmt_num(FP_STUB_GUSSET_H)}mm × {fmt_in(ext_t)} triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
+        f"4. FAR FLANGE (A36, {fmt_in(fl_t)}, 2 OFF) + EXTERIOR PLATE (A36, {fmt_in(ext_t)}, 2 OFF): same outline + 4× M12 pattern: Ø13.5 in the flange, tapped M12×1.75 THRU in the exterior plate (tap drill Ø10.2; drill the pair clamped at Ø10.2, then open the flange). M12×55 from inside, {FP_FAR_BOLT_TORQUE} N·m, no nuts. TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
+        f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}mm × {fmt_in(FP_CORNER_SEAT_T)}) + GUSSET ({FP_STUB_SEAT_L}×{fmt_num(FP_STUB_GUSSET_H)}mm × {fmt_in(gus_t)} triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
         f"The stub's end is screwed down with 2× M8×12 flat-head (as every seated rail end). AWS D1.1; zinc-rich prime. L bracket: 304, break edges, no finish.",
     ]
     _fab_sheet("F10", "film-plane-f10.png", "Left-rail lift-out hardware + far-left fixing — 304 L bracket (thumb screw), far flange with stub seat, exterior plate",

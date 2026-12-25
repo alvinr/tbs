@@ -34,6 +34,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 import matplotlib.patches
 
+from tbs_constants import EP_FACE_YD
 from tbs_constants import WALKWAY_NEAR_WIDE_EAR, WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import *
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_legend, leader, fmt_mm, fmt_dia, fmt_num, LBL_BG
@@ -209,10 +210,10 @@ def floor_plan():
 
     # ── PINHOLE WALL (Y=0 face) — wall-mounted items ──────────────────────────
     # Electrical panel (thin strip at Y=0) — Z=1500–2100 (rev11: dropped 150 for brace-beam clearance)
-    equip_rect(ax, EP_X, 0, EP_W, 80, C_ELEC,
+    equip_rect(ax, EP_X, 0, EP_W, EP_FACE_YD + 80, C_ELEC,
                "ELEC\nPANEL", zorder=7, alpha=0.95)
     # Battery bank (BA_D deep off the wall)
-    equip_rect(ax, BA_X, 0, BA_W, BA_D, C_BATT,
+    equip_rect(ax, BA_X, EP_FACE_YD, BA_W, BA_D, C_BATT,
                "BATT.", zorder=7, alpha=0.85)
     # Chemistry prep shelf — fold-down, drawn deployed (stowed it is flat against the wall)
     equip_rect(ax, SHELF_X_L, SHELF_YD_NEAR, SHELF_W, SHELF_DEPTH, C_WOOD,

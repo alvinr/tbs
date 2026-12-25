@@ -248,7 +248,9 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False, share
     rw  = k.WALKWAY_REINF_W_WIDE if wide else REINF_W   # exterior reinf plate W
     rh  = k.WALKWAY_REINF_H_WIDE if wide else REINF_H   #                       H
     bolt_pat = bolt_pat_wide if wide else bolt_pat_std
-    shank_len = WALL_T + REINF_T + b
+    flush = shared and k.behind_folded_door(x)          # the catalog's lone brackets show the hex-head form
+    reinf_t = k.walkway_reinf_t(x) if shared else REINF_T
+    shank_len = WALL_T + reinf_t + b
     reinf_z0 = max(0, (v - rh) // 2)
 
     parts = []
@@ -278,18 +280,18 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False, share
                           (xg, y_back, 0), (xg, y_back, arm_bot),
                           (xg, y_far, arm_bot), -b, color=C_STEEL))
     # EXTERIOR reinforcing plate on the outside wall face
-    reinf_y0 = (-WALL_T - REINF_T) if sign > 0 else (C_WID + WALL_T)
+    reinf_y0 = (-WALL_T - reinf_t) if sign > 0 else (C_WID + WALL_T)
     span = k.walkway_reinf_span(x) if shared else (x - rw / 2, x + rw / 2)
     if span:
         parts.append(ruby_box(f"{nm} ext reinf plate", span[0], reinf_y0,
-                              reinf_z0, span[1] - span[0], REINF_T, rh, color=C_STEEL))
+                              reinf_z0, span[1] - span[0], reinf_t, rh, color=C_STEEL))
     # M12 through-bolts (3× std / 4× widened) — hex head (exterior) + hex nut (interior)
     for dx, bz in bolt_pat:
         bx = x + dx
-        shank_y0 = (-WALL_T - REINF_T) if sign > 0 else (wall_yd - b)
+        shank_y0 = (-WALL_T - reinf_t) if sign > 0 else (wall_yd - b)
         parts.append(ruby_bolt(f"{nm} bolt M12", bx, shank_y0, bz, shank_len, radius=6,       # hex head OUTSIDE on both walls
                                axis="y", color=C_BOLT, head="base" if sign > 0 else "far", nut="far" if sign > 0 else "base",
-                               spec="91280A734", washers=(3, 1), **draw.M12_NUT_KIT))     # 1 + 2 shim washers under the head
+                               spec=draw.wall_bolt_spec(flush), **draw.wall_bolt(flush)))
     return parts
 
 

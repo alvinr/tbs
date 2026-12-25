@@ -17,6 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
+from tbs_constants import EP_FACE_YD, BA_FRONT_YD
 from tbs_constants import PULL_SW_X, C_LEN, C_HGT, PH_X, PH_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_STOW_X, EVAP_H, EVAP_STOW_Z, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_D, PUMP_PIPE_OD, PUMP_PIPE_WALL, TAP_X, TAP_Z, SHELF_X_L, SHELF_X_R, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_YD_NEAR, SHELF_DEPTH, PULL_CORD_BOTTOM_Z, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_W, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, CONTAINER_FLAT_X, CONTAINER_CORR_PITCH, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, SPRAY_BAR_FEED_Z, BV05_X, BV05_Z, BV06_Z, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_EVAP, C_ELEC, C_BATT, C_PINHOLE_EQ, ZONE_R_START, BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_FILTER_CAP_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, DIAGRAMS_DIR
 from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, draw_mixed_pipe, fmt_mm, fmt_dia,
                          draw_pipe_path as _tbs_pipe_path)
@@ -652,7 +653,7 @@ notes = [
     f"5. Chemistry shelf (dashed) is hinged on the wall, its front edge at Yd {fmt_mm(round(SHELF_YD_NEAR + SHELF_DEPTH))} when folded down.",
     f"6. Cable trunk screwed to the near top side rail's inner face (rail underside Z{TOP_RAIL_Z0}, assumed — measure); every wall/roof clip sits on a CD-welded stud, no hole through the sheet.",
     f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
-    f" left boundary (X={round(cone_left(BA_D))} at the pack face, Yd={BA_D}) by {fmt_mm(round(cone_left(BA_D)) - (BA_X + BA_W))}.",
+    f" left boundary (X={round(cone_left(BA_FRONT_YD))} at the pack face, Yd={BA_FRONT_YD}) by {fmt_mm(round(cone_left(BA_FRONT_YD)) - (BA_X + BA_W))}.",
     f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {fmt_mm(WALKWAY_NEAR_WIDE_W)} widened walkway below.",
     f"9. Processing tray sump at the center pickup (X={PROC_TRAY_DRAIN_X}), floor sloped to the center drain.",
 ]
@@ -667,8 +668,8 @@ draw_notes(ax, notes, C_LEN - 70, -210, spacing=45,
 # The component with the largest egress into the walkway at any X position
 # is drawn solid; others at the same X position are ghosted.
 
-EP_DEPTH_YD     = 160    # electrical panel box depth (mm)
-BA_DEPTH_YD     = BA_D
+EP_DEPTH_YD     = EP_FACE_YD + 142    # electrical panel box depth (mm)
+BA_DEPTH_YD     = BA_FRONT_YD
 
 def plan_sy(yd_mm):
     """Convert Yd (mm from wall) to plan view y coordinate (1.5× exag., wall at the top)."""
@@ -726,7 +727,7 @@ plan_comps = [
     ("ELECTRICAL\nPANEL", EP_X, EP_X + EP_W,
      0, EP_DEPTH_YD, C_ELEC, f"Z = {EP_H_LO}–{EP_H_HI}", (_EP_LBL_X, EP_DEPTH_YD * 0.55, EP_DEPTH_YD * 0.2)),
     ("BATTERY\nBANK", BA_X, BA_X + BA_W,
-     0, BA_DEPTH_YD, C_BATT, f"Z = {BA_H_LO}–{BA_STACK_TOP}", (BA_X + BA_W / 2, (EP_DEPTH_YD + BA_DEPTH_YD) / 2, BA_DEPTH_YD * 1.2)),
+     EP_FACE_YD, BA_DEPTH_YD, C_BATT, f"Z = {BA_H_LO}–{BA_STACK_TOP}", (BA_X + BA_W / 2, (EP_DEPTH_YD + BA_DEPTH_YD) / 2, BA_DEPTH_YD * 1.2)),
     ("CHEMISTRY\nSHELF", SHELF_X_L, SHELF_X_R,
      SHELF_YD_NEAR, SHELF_YD_NEAR + SHELF_DEPTH, C_SHELF, f"Z = {SHELF_H}",
      ((SHELF_X_L + SHELF_X_R) / 2, SHELF_YD_NEAR + SHELF_DEPTH / 2, SHELF_YD_NEAR + SHELF_DEPTH * 0.2)),

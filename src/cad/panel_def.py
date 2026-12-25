@@ -563,8 +563,8 @@ def joints():
     m12 = dict(back=("91166A290", "91202A246", "90591A181"), **fixed)
     for i, q in enumerate(t.DOOR_TAB_ZS):
         for s in (-1, 1):
-            add("Wall-tab bolt", "91280A734", "bolt-m12x75", (t.DOOR_TAB_BOLT_X, -t.WALL_T - t.DOOR_TAB_BACK_T, q + s * t.DOOR_TAB_BOLT_DZ), Y, [f"bn-back-{i}", f"bn-sleeve-{i}{s}", "ctx-wall", f"bn-tab-{i}"],
-                t.WALL_T + t.DOOR_TAB_BACK_T + t.DOOR_TAB_T, under=("91166A290",) * 3, hole=13.5, **m12)
+            add("Wall-tab bolt", "91263A945", "bolt-m12x70-flush", (t.DOOR_TAB_BOLT_X, -t.WALL_T - t.DOOR_TAB_BACK_T, q + s * t.DOOR_TAB_BOLT_DZ), Y, [f"bn-back-{i}", f"bn-sleeve-{i}{s}", "ctx-wall", f"bn-tab-{i}"],
+                t.WALL_T + t.DOOR_TAB_BACK_T + t.DOOR_TAB_T, hole=13.5, **m12)
     # pivot
     top = t.FLOOR_PLATE_T + t.PIVOT_PLATE_T
     for a in (-1, 1):

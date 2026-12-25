@@ -145,7 +145,7 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 | Emergency stop | 1 × exterior red E-stop push button, McMaster 6741K41 (kills the battery contactor from outside, §7.5) |
 | Wall seal | Flange welded to the crests; a 3mm steel closure, cut to the valley profile, welded into each valley the flange bridges at its outer edge; a [Sikaflex-1a](https://www.mcmaster.com/6937T93/) bead along every weld toe — all steel, **water-tight AND light-tight** |
 | PV disconnect | **On the EP fascia** (Blue Sea 6006, switch 2 in the switch row) — *not* on this box |
-| Location | Pinhole wall, X ≈ 1,250–1,590mm (just left of EP) |
+| Location | Pinhole wall, X ≈ 1,528–1,868mm (between the cooler's light-trap box and the EP) |
 | Approximate cost | <!-- BEGIN parts:cost:power-panel-box+power-panel-flashing -->$70–130<!-- END parts:cost:power-panel-box+power-panel-flashing --> (fab pan + hood <!-- BEGIN parts:cost:power-panel-box -->$70–120<!-- END parts:cost:power-panel-box --> + closures and sealant bead <!-- BEGIN parts:cost:power-panel-flashing -->$0–10<!-- END parts:cost:power-panel-flashing -->) |
 
 All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests, with a steel closure welded into each valley it bridges and a polyurethane bead at the weld toes**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
@@ -240,6 +240,7 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 - **Ceiling trunk:** its base screwed to the top side rail's inner face with #12 410 stainless drilling screws at ~500mm centers, through the PVC into the rail's 3mm wall at mid-face; the tip ends in the closed tube's hollow, so no saddle straps are needed. The rail section is assumed (60 × 60 × 3mm) and is measured on arrival.
 - **Cable clips on the wall or roof sheet:** a cushioned (EPDM-lined) zinc P-clip over an M5 × 16 capacitor-discharge (CD) weld stud on an inner flat of the wall corrugation or a roof flat, held by a serrated flange nut (Sheet 3 Detail B). Horizontal wall runs are clipped at every inner flat, 278mm apart, inside the 18in (450mm) conductor support spacing of [ABYC E-11](https://abycinc.org/). The wall riser is fixed through its base the same way above the EP backboard.
 - **Clips on plywood** (EP backboard, filter-skid ply, corridor panel): the same P-clip on a #14 sheet-metal screw.
+- **EP backboard:** its back lies on the wall's inner flats, held by 8 M6 × 30 CD weld studs with Ø18 washers and nyloc nuts (positions on Sheet 5). The side lips are screwed from the board's back (8 × #8 × 2in each) before it is hung. The MPPT cross-member sits on four 50mm angle clips and the battery shelf on two angles, all with #14 screws through the steel into the ply. The gear on the board stands 18mm further into the room than the wall face.
 - **Pull-switch boxes:** two CD-welded M4 studs per box, one through each ear, with a washer and nut. The cords are tugged, so the fixing is permanent.
 
 CD stud welding discharges a capacitor through the stud tip and joins it in a few milliseconds, leaving little or no mark on the reverse of thin sheet ([stud welding](https://en.wikipedia.org/wiki/Stud_welding)). It is hot work: weld every stud (one day with a rented welder, test studs on scrap first) on bare metal before the interior black coat, and touch up the exterior paint over each stud. The stud positions depend on the measured corrugation: the inner-flat X positions along the pinhole wall and the roof flats over the pull switches.
@@ -371,10 +372,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,534<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,538<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,012<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,016<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

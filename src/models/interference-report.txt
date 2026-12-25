@@ -1,6 +1,6 @@
-routing-sources-sha: 08f4af70aa73
+routing-sources-sha: 3eb7b62e071c
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=2474 solids=2721  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=2488 solids=2595  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -13,12 +13,16 @@ solids inside a plywood backing: 0 (advisory)
   [OFFLINE-ONLY] Drain-riser lower spine (18mm ply) x Rear-panel bracket (1×1×3/16 angle)  3.6mm of box — the spine sits in the angle's open corner
   [OFFLINE-ONLY] Pump-run support board (near, 18mm ply) x Support L-bracket (near, 1-1/4×1-1/4×3/16 an  18.0mm of box — the board sits in the angle's open corner, against its leg
   [OFFLINE-ONLY] Station riser P-clip (draw IBC-1) shim block x Support L-bracket (far-upper, 1-1/4×1-1/4×3/  8.7mm of box — the block sits in the angle's open corner, on the board
+  [OFFLINE-ONLY] EP plywood backing panel (18mm) x Cantilever Near 4 (widened) plate  9.5mm of box — the board is notched over the plate
 valve clashes (body, union nut, handle, closed-handle sweep)=0
 label tips off their part=skipped (offline: SketchUp places label anchors at build time)
 pipes through an electrical part=0
 parts inside a walkway cantilever=0
-  [OFFLINE-ONLY] Cantilever Near 4 (widened) plate x Plywood side lip (right, 18mm)  1.0mm of box — the lip is notched over the plate
+  [OFFLINE-ONLY] Cantilever Near 4 (widened) plate x EP plywood backing panel (18mm)  9.5mm of box — the board is notched over the plate
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 x EP plywood backing panel (18mm)  12.0mm of box — the board is notched round the plate and its bolts
+  [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
+  [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
+  [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
 cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
@@ -26,7 +30,7 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 60  (0 OPEN, 60 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 57  (0 OPEN, 57 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
@@ -55,6 +59,9 @@ grip-bolt orientation/grip flags: 60  (0 OPEN, 60 sanctioned)  (EDGE = hole < 1.
   FLOATING  X-way stop set screw M6 TL 2             axis Yd  pierces no structural member @ (712,2288,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
   FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4503,2325,2226)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 TR 2             axis Yd  pierces no structural member @ (4172,2288,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
+  FLOATING  EP lip screw #8 × 2in                    axis Yd  pierces no structural member @ (1826,25,230)  [OK] #8 × 2in wood screws (90031A205) from the EP backboard's back into the edge of an 18mm ply side lip — ply is not in the structural-member list
+  FLOATING  EP clip screw #14 (cross-member)         axis Yd  pierces no structural member @ (1850,105,1430)  [OK] #14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)
+  FLOATING  EP clip screw #14 (lip)                  axis X   pierces no structural member @ (1830,85,1413)  [OK] #14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)
   FLOATING  Ceiling trunk screw #12 1 (into the top  axis Yd  pierces no structural member @ (420,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 2 (into the top  axis Yd  pierces no structural member @ (934,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 3 (into the top  axis Yd  pierces no structural member @ (1448,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
@@ -66,7 +73,8 @@ grip-bolt orientation/grip flags: 60  (0 OPEN, 60 sanctioned)  (EDGE = hole < 1.
   FLOATING  Ceiling trunk screw #12 9 (into the top  axis Yd  pierces no structural member @ (4530,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 10 (into the top axis Yd  pierces no structural member @ (5044,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 11 (into the top axis Yd  pierces no structural member @ (5558,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
-  FLOATING  Riser trunk screw #14 1 (EP backboard)   axis Yd  pierces no structural member @ (2034,-8,1402)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
+  FLOATING  Riser trunk screw #14 1 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1402)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
+  FLOATING  Riser trunk screw #14 2 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1552)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
   FLOATING  Fan B (intake) tee-nut M8 barrel         axis Yd  pierces no structural member @ (6,416,585)  [OK] captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set
   FLOATING  Cage roof rivet                          axis X   pierces no structural member @ (-850,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cage floor rivet                         axis X   pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
@@ -74,16 +82,9 @@ grip-bolt orientation/grip flags: 60  (0 OPEN, 60 sanctioned)  (EDGE = hole < 1.
   FLOATING  Far wall cage rivet                      axis X   pierces no structural member @ (-850,1665,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
-  PROJECT   Hood rod M6                              axis Yd  shank 102mm past the grip @ (1265,64,1845)  [OK] power-panel cover hood: the rod is the standoff — clamped at the face plate by its cap nut and inner nut, it runs on 90mm to the nut on the hood's back
+  PROJECT   Hood rod M6                              axis Yd  shank 102mm past the grip @ (1543,64,1845)  [OK] power-panel cover hood: the rod is the standoff — clamped at the face plate by its cap nut and inner nut, it runs on 90mm to the nut on the hood's back
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 45mm past the grip @ (4662,-8,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
   PROJECT   Door Frame sill screw #14                axis Z   shank 38mm past the grip @ (-28,90,6)  [OK] drives into the container's own door sill, which is assumed and not modeled — the tip runs ~33mm below the sill plate into open space
   PROJECT   Pivot roof bracket rail bolt M10         axis Yd  shank 35mm past the grip @ (135,2337,2358)  [OK] M10×50 (door-frame pack) through the bracket ear into a blind rivet nut in the container's hollow top side rail — the rail is not drawn, the tail ends in its hollow
   PROJECT   Stay bolt M16                            axis Yd  shank 32mm past the grip @ (1667,-1,265)  [OK] M16×90 (22TL84) on the 55.4mm stay grip (two 1/2in plates + the 30mm corrugation): ~10mm (5 threads) past the nut by design — the next stock length, M16×80, falls 0.2mm short of the nut
-  PROJECT   FP far-left bolt M12 BL X222 Z203        axis Yd  shank 25mm past the grip @ (222,2387,203)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 BL X222 Z263        axis Yd  shank 25mm past the grip @ (222,2387,263)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 BL X314 Z203        axis Yd  shank 25mm past the grip @ (314,2387,203)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 BL X314 Z263        axis Yd  shank 25mm past the grip @ (314,2387,263)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 TL X222 Z2233       axis Yd  shank 25mm past the grip @ (222,2387,2233)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 TL X222 Z2293       axis Yd  shank 25mm past the grip @ (222,2387,2293)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 TL X314 Z2233       axis Yd  shank 25mm past the grip @ (314,2387,2233)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
-  PROJECT   FP far-left bolt M12 TL X314 Z2293       axis Yd  shank 25mm past the grip @ (314,2387,2293)  [OK] M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design
+  PROJECT   Fixed left box wall tab bolt M12         axis Yd  shank 26mm past the grip @ (90,-3,470)  [OK] M12×70 countersunk (bolt-m12x70-flush) through the 1/4in tab + 30mm corrugation + 8mm outside plate; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design

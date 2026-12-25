@@ -26,6 +26,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 import os
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube, LBL_BG
+from tbs_constants import EP_FACE_YD, WALKWAY_REINF_FLUSH_T, behind_folded_door
 from tbs_constants import WALKWAY_NEAR_WIDE_EAR, WALKWAY_LEFT_TAB_EAR, WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_SPAN, CONTAINER_CORR_PITCH, walkway_end_seats, WALKWAY_END_SEAT_W, WALKWAY_END_SEAT_L, EVAP_STOW_L, EVAP_STOW_W, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
@@ -438,7 +439,7 @@ def sheet1():
                             alpha=0.6, zorder=5))
     ax.text(EP_X + EP_W / 2, 60, "EP", ha="center", va="center",
             fontsize=5, color=C_EQUIP_GHOST, **FONT, zorder=6, alpha=0.6)
-    ax.add_patch(Rectangle((BA_X, NY), BA_W, BA_D,
+    ax.add_patch(Rectangle((BA_X, NY + EP_FACE_YD), BA_W, BA_D,
                             fc="none", ec=C_EQUIP_GHOST, lw=1.0, ls="--",
                             alpha=0.6, zorder=5))
     ax.text(BA_X + BA_W / 2, 60, "BATT", ha="center", va="center",
@@ -709,7 +710,7 @@ def sheet2():
                             fc=C_REINF, ec=C_OUT, lw=1.0, zorder=4))
     leader(ax, (reinf_yd - 1), (REINF_H * 0.62),
            (reinf_yd - 25), (REINF_H * 0.55),
-           f"REINFORCING\nPLATE\n{REINF_W}\u00d7{REINF_H}\n\u00d7{fmt_in(REINF_T)}\n(EXTERIOR)\nWW4 {_WW['WW4'].split(',')[0]}",
+           f"REINFORCING\nPLATE\n{REINF_W}\u00d7{REINF_H}\n\u00d7{fmt_in(REINF_T)}\n(EXTERIOR; {fmt_in(WALKWAY_REINF_FLUSH_T)}\nBEHIND DOORS)\nWW4 {_WW['WW4'].split(',')[0]}",
            color=C_REINF, fs=5.5,
            ha="center", va="center", arrow_style="-|>", font=FONT)
 
@@ -962,7 +963,8 @@ def sheet2():
         f"2. Cantilever brackets: {fmt_in(BRKT_T)} plate (vert leg + gusset) + {ARM_TUBE} tube arm, bolted to the wall flats (stations on Sheet 1).",
         f"3. Wall is ONE {fmt_mm(CONTAINER_WALL_SHEET_T)} corrugated sheet. Path: head \u2192 flat washer \u2192 reinf plate \u2192 crush sleeve ({fmt_stock(WALL_SLEEVE_OD)} OD/"
         f"{fmt_dia(WALL_SLEEVE_ID)} \u00d7 \u2248{fmt_mm(round(WALL_SLEEVE_L))}, cut to measured depth) \u2192 wall sheet \u2192 bracket \u2192 flat washer \u2192 split lock \u2192 nut."
-        f" M12\u00d7{M12_BOLT_L} Gr 8.8; {WALL_BOLT_HEAD_SHIMS} shim washers under the head; 1 more if the corrugation is shallower.",
+        f" M12\u00d7{M12_BOLT_L} Gr 8.8; {WALL_BOLT_HEAD_SHIMS} shim washers under the head; 1 more if the corrugation is shallower."
+        f" The brackets behind the folded cargo doors (X{", X".join(str(x) for x in WALKWAY_BRACKET_XS if behind_folded_door(x))}, both walls): {fmt_in(WALKWAY_REINF_FLUSH_T)} plate, M12×70 countersunk (91263A945) flush outside, no head washers.",
         f"4. Reinforcing plate = the bolt-head bearing. {_WW4_NOTE}",
         f"5. Gusset reach stops before tray rim at {fmt_mm(PROC_TRAY_YD_NEAR)}.",
         "6. NO legs, NO beam — entire tray floor clear for film loading. Zero tray contact.",
@@ -1834,7 +1836,7 @@ def sheet7():
                             fc=C_REINF, ec=C_OUT, lw=1.0, zorder=4))
     leader(ax, (reinf_yd - 1), (W_REINF_H * 0.6),
            (reinf_yd - 8), (W_REINF_H * 0.54),
-           f"REINF. PLATE\n{W_REINF_W}×{W_REINF_H}×{fmt_in(REINF_T)}\n(EXTERIOR)\nWW4 {_WW['WW4'].split(',')[0]}",
+           f"REINF. PLATE\n{W_REINF_W}×{W_REINF_H}×{fmt_in(REINF_T)}\n(EXTERIOR; {fmt_in(WALKWAY_REINF_FLUSH_T)}\nBEHIND DOORS)\nWW4 {_WW['WW4'].split(',')[0]}",
            color=C_REINF, fs=5.5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
 

@@ -127,7 +127,7 @@ This arrangement requires no permanent external mounting — the cooler is simpl
 | Parameter | Value |
 |-----------|-------|
 | Duct size | 200mm (8") — sized for ~300 CFM at low velocity |
-| Penetration location | Pinhole wall at X=1,000mm, Z=1,900mm |
+| Penetration location | Pinhole wall at X=1,330mm, Z=1,900mm: past the free edge of the near cargo door (X1,057mm) when it is folded right back, so door and duct are both in place |
 | Flexible duct | Ø200mm insulated flex, ~1.2m length, aluminum foil jacket |
 | Elbow | Ø200mm (8") 90° galvanized elbow — vertical riser to horizontal wall entry |
 | Light path | Two 180° turns inside the box (baffle hung from the lid) — no line of sight from the inlet to the top outlet |
@@ -149,7 +149,7 @@ Walkway Sheet 1 shows the stowage position: the teal rectangle on the near walkw
 | Stowage zone | Near walkway wide section, X=1,203–1,457mm, narrow side along the wall |
 | Base plate | 18mm plywood, 350 × 500mm (load distribution; the 500mm runs out from the wall, the depth of the wide deck) |
 | Securing | 2 × 25mm ratchet straps to cantilever bracket arms |
-| Clearance to panel swing sweep | ~55mm (the swing reaches X≈1,395; the cooler starts at X=1,450) |
+| Hinged panel | The cooler goes in after the panel is swung and parked, and comes out before it swings back; no part of the parked panel touches it |
 
 ---
 

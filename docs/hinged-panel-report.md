@@ -602,7 +602,7 @@ heights don't depend on it: the panel top (Z2300) sits just behind the header.
 | Function | Seal landing for the swinging-panel perimeter EPDM (stiles and header plate) + cut seals + housing-surround EPDM |
 | Header plate | Hangs below the container's door header, bolted to its inside face by 8 × M10×50 into blind rivet nuts, heads in the room and 17mm above the leaf top. Its room face is flush with the stiles, so the panel's top EPDM lands on it over its full width (§6 path #4, Sheet 12 Detail B) |
 | Threshold | 6 × #14 × 3½in self-drilling screws (90822A536) down through it into the container's door sill. They hold the foot of both stiles |
-| Wall tabs | Two ¼ × 4in tabs, 152mm long, welded to the room face of the fixed left box at the cam-latch heights (Z500, Z1900), each through-bolted to the near side wall with 2 × M12×75, a crush sleeve per bolt and an outside plate, sealed like every other wall bolt |
+| Wall tabs | Two ¼ × 4in tabs, 152mm long, welded to the room face of the fixed left box at the cam-latch heights (Z500, Z1900), each through-bolted to the near side wall with 2 × M12×70 countersunk bolts (McMaster [91263A945](https://www.mcmaster.com/91263A945/)), a crush sleeve per bolt and an outside plate, sealed like every other wall bolt. The heads lie flush in the outside plate, because the cargo door folds back over it |
 | Tie bolt | 1 × M10×50 through the header plate into a rivet nut in the fixed left box, at Yd150. It stops the latches twisting the box |
 | Fixed boxes | The fixed left box bolts to the near stile across the 15mm EPDM gap: 5 × M8 through the stile and a 15mm spacer sleeve (cut from the 1in DOM sleeve stock, McMaster 7767T236 — the EPDM compression stop) into weld nuts inside the box wall (Sheet 8); the fixed far box bolts to the far stile the same way |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |
@@ -648,8 +648,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,702<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,720<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,590<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,247<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,214<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,808<!-- END costing:hp-swing-high --> |
-| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$989<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,279<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,495<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,054<!-- END costing:hp-total-high -->** |
+| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$980<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,270<!-- END costing:hp-doorframe-high --> |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,486<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,045<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

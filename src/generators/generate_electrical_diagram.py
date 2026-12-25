@@ -592,7 +592,7 @@ def draw_sheet2():
     # ── Pinhole — bottom long wall at X=2874mm (recenterd on new film plane) ─
     ax.add_patch(plt.Circle((ph_x, OY + wt/2), 60,
                  fc="black", ec=C_OUT, lw=1.0, zorder=8))
-    leader(ax, ph_x, OY + wt/2, ph_x + 350, OY - 175,
+    leader(ax, ph_x, OY + wt/2, ph_x + 520, OY - 175,
            f"PINHOLE  Ø{PH_D}\nX={fmt_mm(TBS_PH_X)}  f/{PH_FNO}",
            fs=7.5, ha="center")
 
@@ -789,7 +789,7 @@ def draw_sheet2():
     # ── Pull-cord switches — pinhole wall side, near EP ────────────────────
     PS_X_MM = (PULL_SW_X[0] + PULL_SW_X[1]) / 2 + 20   # pair center (cords at switch X + 20)
     PS_YD   = PULL_SW_YD     # just off pinhole wall
-    PS_SZ   = 80     # symbol radius (mm)
+    PS_SZ   = 55     # symbol radius (mm)
     C_SWITCH = "#E0E0FF"
     for si, (sw_label, sw_x_off) in enumerate([("D", -40), ("F", 40)]):
         sx = ix(PS_X_MM + sw_x_off)
@@ -802,7 +802,7 @@ def draw_sheet2():
     # Pull switch leader
     ps_mid_x = ix(PS_X_MM)
     leader(ax, ps_mid_x, OY + wt + PS_YD * S_yd,
-           ps_mid_x - 550, OY + cwid * 0.22,
+           ps_mid_x - 420, OY + cwid * 0.22,
            "Pull-cord switches\nD=safelight\nF=white",
            fs=6.5, color="#606080")
 
@@ -886,7 +886,7 @@ def draw_sheet2():
            fs=6.5, color="#B8960A")
     # Evap cooler — Cct E (external, duct penetration)
     leader(ax, DUCT_CX, OY + wt / 2,
-           DUCT_CX * 0.1, OY - 200,
+           DUCT_CX * 0.1 - 260, OY - 200,
            f"Evap cooler (E)\n120V AC {EVAP_COOLER_W_AC}W via inverter\nExternal + duct",
            fs=6.5, color=C_EVAP)
     # LED strips — Cct F (label the middle tray strip)
@@ -898,7 +898,7 @@ def draw_sheet2():
            fs=6.5, color="#808000")
     # External power panel
     leader(ax, PP_DX + PP_DW * 4/5, PP_DY + (PP_DH * 0.5),
-           PP_DX + PP_DW * 2, PP_DY - 175,
+           PP_DX + PP_DW * 1.75, PP_DY - 175,
            "External power panel\n3×MC4 + shore/cooler NEMA\nPenetration box (face-mounted)",
            fs=6.5, color="#806030", ha="center")
 
@@ -1323,7 +1323,7 @@ def draw_sheet3():
     ax.plot([duct_cx, duct_cx], [duct_cz + duct_r, tk_y],
             color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
     leader(ax, duct_cx + duct_r, duct_cz,
-           duct_cx + 190, duct_cz - 240,
+           duct_cx + 400, duct_cz - 200,
            f"DUCT PENETRATION\n{fmt_dia(EVAP_DUCT_D)}mm  (Cct E)\nEvap cooler\nexternal",
            fs=6.5, color=C_EVAP)
 
@@ -1354,7 +1354,7 @@ def draw_sheet3():
 
     C_SWITCH = "#E0E0FF"
     for si, (sw_label, sw_color, sw_x_off) in enumerate([
-        ("D", "#FFD700", -60), ("F", "#FFFFF0", 60)
+        ("D", "#FFD700", -40), ("F", "#FFFFF0", 40)
     ]):
         sx = wx(PS_X_MM + sw_x_off)
         sz = (PS_Z_MM)
@@ -1391,8 +1391,8 @@ def draw_sheet3():
                 color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
 
     # Pull switch label
-    leader(ax, wx(PS_X_MM + sw_x_off), (CORD_HANG_Z),
-           wx(PS_X_MM) - 300, (CORD_HANG_Z) - 240,
+    leader(ax, wx(PS_X_MM - sw_x_off), (CORD_HANG_Z),
+           wx(PS_X_MM) + 107, (CORD_HANG_Z) - 240,
            f"Pull-cord switches\nD = safelight (red)\nF = white light\nCords end ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF\n(above the deployed shelf)",
            fs=6.5, color="#606080")
 
@@ -1493,7 +1493,7 @@ def draw_sheet3():
                f"Top side rail\n{fmt_mm(C_HGT - TOP_RAIL_Z0)}", fs=6.0)
 
     # Pull switch cord length
-    ps_dim_x = wx(PS_X_MM)  # mirrored offset
+    ps_dim_x = wx(PS_X_MM) + 107
     draw_dim_v(ax, ps_dim_x, (CORD_HANG_Z), (PS_Z_MM),
                f"Cord {fmt_mm(PS_Z_MM - CORD_HANG_Z)}", fs=6.0, right=True)
 
@@ -1506,7 +1506,7 @@ def draw_sheet3():
                f"BAT  X={BA_X}–{BA_X+BA_W}",
                above=True, fs=6.0)
     # Duct penetration position
-    draw_dim_v(ax, duct_cx + duct_r + 60, OY, duct_cz,
+    draw_dim_v(ax, duct_cx + 57, OY, duct_cz,
                f"Duct Z={fmt_mm(EVAP_DUCT_Z)}", fs=6.0, right=True)
 
     # ── Component key (right of elevation) ────────────────────────────────────
@@ -1759,6 +1759,7 @@ def draw_sheet5():
     internal feed one-line and a fuse schedule. BOTH axes are real mm: panel-relative X (0 = EP_X), Z = real height; drawn
     in world X, then mirrored (_mirror_panel) so it reads as the operator sees it from inside. Component sizes/positions read from tbs_constants (same as the 3D).
     """
+    from tbs_constants import (EP_STUDS, EP_LIP_SCREW_Z, EP_CLIP_L, EP_XM_CLIP_Z, BA_SHELF_SIDE, BA_SHELF_BACK, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD)
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     import calculate_energy_budget as _eb
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
@@ -1927,8 +1928,14 @@ def draw_sheet5():
     _rx0, _rz0 = EP_RISER_X - EP_X - EP_RISER_W / 2, EP_RISER_JOG_Z + 10
     ax.add_patch(R((_rx0, _rz0), EP_RISER_W, eh1 + 60 - _rz0, fc="#E8E8E8", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=2.5))
     varrow(ax, _rx0 + EP_RISER_W / 2, eh1 + 40, eh1 + 85, col=C_OUT, lw=1.0)
-    ax.text(_rx0 + EP_RISER_W + 8, (top + em.RM_Z0) / 2, "40×25 PVC riser trunk\non the wall (behind\nthe MPPT) → ceiling:\nCct A, B, C, D, F", ha="left", va="center",
+    ax.text(_rx0 + EP_RISER_W + 8, em.RM_Z0 - 17, "40×25 PVC riser trunk\n→ Cct A, B, C, D, F", ha="left", va="center",
             fontsize=4.4, color=C_DIM, zorder=6, bbox=dict(fc="white", ec="none", pad=0.5))
+
+    # ── backboard → wall: weld-stud positions (behind the gear) ──
+    for sx_, sz_ in EP_STUDS:
+        ax.add_patch(Circle((sx_ + ox, sz_), WALL_STUD_WASHER_OD / 2, fc="none", ec="#C02020", lw=0.9, ls=(0, (3, 1.5)), zorder=9))
+        ax.add_patch(Circle((sx_ + ox, sz_), 3, fc="#C02020", ec="none", zorder=9))
+    leader(ax, EP_STUDS[1][0] + ox, EP_STUDS[1][1], LCX, EP_STUDS[1][1], f"{len(EP_STUDS)}× M6 weld stud, board → wall (behind the gear)", fs=5.6, color="#C02020", ha="right")
 
     # ── feed one-line ──
     _mcx = _mx + MRBF_L / 2
@@ -1971,6 +1978,10 @@ def draw_sheet5():
         "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
         "· Charge: PV array → MPPT 100/50 → busbars.  Layout mirrors the 3D model; ratings per Sheet 1.",
         f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×{BUSBAR_SCREW_L} zinc pan head through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
+        f"· Backboard on the wall's inner flats: {len(EP_STUDS)}× M6 × 30 CD weld studs (X{EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[0][0])}; X{EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[-1][0])}), {fmt_dia(WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
+        f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
+        f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}, in the corners behind it at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
+        f"· Battery shelf on two angles of the same stock: {fmt_mm(BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
     ], tx, botline - 50, spacing=32, fs=6, wrap=60, width=700)
 
     _mirror_panel(ax, -20, EP_COL_W + 20)                 # operator's view: from inside, facing the board

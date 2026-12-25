@@ -6,6 +6,7 @@ import math
 
 import walkway_def as D
 import generate_corridor_water_panel as cp
+from tbs_constants import WALKWAY_REINF_FLUSH_T, behind_folded_door
 from tbs_constants import (CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, CONTAINER_CORR_VALLEY, CONTAINER_WALL_SHEET_T, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, C_WID, EVAP_STOW_X,
                            EVAP_W, EVAP_WEIGHT_KG, FLOOR_BOLT_L, FLOOR_PLATE_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, IBC_FOOT_PLATE, IBC_FOOT_TRAY_GAP,
                            IBC_FRONT_FOOT_DX, IBC_WH_BOLT_L, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_ARM_Z0,
@@ -104,7 +105,8 @@ def w2():
         f"2. Cantilever brackets: {fmt_in(WALKWAY_BRACKET_T)} plate (vert leg + gusset) + {ARM_TUBE} tube arm, bolted to the wall's inner flats (stations on Sheet 1).",
         f"3. Wall is ONE {fmt_mm(CONTAINER_WALL_SHEET_T)} corrugated sheet. Path: head \u2192 flat washer \u2192 reinf plate \u2192 crush sleeve ({fmt_stock(WALL_SLEEVE_OD)} OD/"
         f"{fmt_dia(WALL_SLEEVE_ID)} × \u2248{fmt_mm(round(WALL_SLEEVE_L))}, cut to measured depth) \u2192 wall sheet \u2192 bracket \u2192 flat washer \u2192 split lock \u2192 nut."
-        f" M12×{M12_BOLT_L} Gr 8.8; {WALL_BOLT_HEAD_SHIMS} shim washers under the head; 1 more if the corrugation is shallower.",
+        f" M12×{M12_BOLT_L} Gr 8.8; {WALL_BOLT_HEAD_SHIMS} shim washers under the head; 1 more if the corrugation is shallower."
+        f" The brackets behind the folded cargo doors (X{", X".join(str(x) for x in WALKWAY_BRACKET_XS if behind_folded_door(x))}, both walls): {fmt_in(WALKWAY_REINF_FLUSH_T)} plate, M12×70 countersunk (91263A945) flush outside, no head washers.",
         f"4. Reinforcing plate = the bolt-head bearing. {WW4_NOTE}",
         f"5. Gusset reach stops before tray rim at {fmt_mm(PROC_TRAY_YD_NEAR)}.",
         "6. NO legs, NO beam — entire tray floor clear for film loading. Zero tray contact.",

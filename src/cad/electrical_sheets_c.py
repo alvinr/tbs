@@ -408,7 +408,7 @@ def wall_elevation():
     w.text(1480, 160, f"CHEMISTRY SHELF\nZ={fmt_mm(t.SHELF_H)}", fs=6, bold=True, bg=True)
     w.lead(1905, 225, px(2190), qy(370), f"BATTERY BANK Z={fmt_num(t.BA_H_LO)}–{fmt_mm(STACK_TOP)};\nELECTRICAL PANEL gear Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_H_HI)}", color=PURPLE)
     w.lead(1470, 252, px(1010), qy(430), "evap cooler, transport position only", ha="left", color=TEAL)
-    for q, a, b, xx in (("battery", 0, t.BA_D, 2340), ("shelf", 0, reach(parts, "shelf:lip-front", "shelf:lip"), 1130), ("filters", 0, reach(parts, "water:F"), 3010)):
+    for q, a, b, xx in (("battery", 0, t.BA_FRONT_YD, 2340), ("shelf", 0, reach(parts, "shelf:lip-front", "shelf:lip"), 1130), ("filters", 0, reach(parts, "water:F"), 3010)):
         w.dv(px(xx), a, b, fmt_mm(b), ref=None, lbl_bg=True)
     s.notes(["NOTES",
              f"1. Blue supply pipe: ½in PVC Sch-40 (OD {fmt_mm(t.PUMP_PIPE_OD)}) at Z={fmt_mm(t.SPRAY_BAR_FEED_Z)} (below the walkway grating), from the IBC zone to the spray bar. BV-05 selector at Z={fmt_mm(t.BV05_Z)}, BV-06 on/off above it at Z={fmt_mm(t.BV06_Z)} (waist height), {fmt_mm(t.PH_X - t.BV05_X)} toward the EP of the pinhole centerline. The chemistry tap branch rises to the shelf.",
@@ -418,7 +418,7 @@ def wall_elevation():
             ["NOTES, CONTINUED",
              f"5. Chemistry shelf is wall-hinged and hung on two chain stays; deployed it projects {fmt_mm(reach(parts, 'shelf:lip'))} into the near walkway zone.",
              f"6. Cable trunk screwed to the near top side rail's inner face (rail underside Z={fmt_mm(t.TOP_RAIL_Z0)}, assumed: measure); every wall/roof clip sits on a CD-welded stud, no hole through the sheet.",
-             f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(t.BA_D)} deep. Its edge (X={fmt_mm(t.BA_X + t.BA_PACK_W)}) clears the pinhole cone's edge (X={fmt_mm(round(t.cone_left(t.BA_D)))} at the pack face, Yd={fmt_mm(t.BA_D)}) by {fmt_mm(round(t.cone_left(t.BA_D)) - t.BA_X - t.BA_PACK_W)}.",
+             f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(t.BA_D)} deep. Its edge (X={fmt_mm(t.BA_X + t.BA_PACK_W)}) clears the pinhole cone's edge (X={fmt_mm(round(t.cone_left(t.BA_FRONT_YD)))} at the pack face, Yd={fmt_mm(t.BA_FRONT_YD)}) by {fmt_mm(round(t.cone_left(t.BA_FRONT_YD)) - t.BA_X - t.BA_PACK_W)}.",
              f"8. EP gear mounted high (Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_H_HI)}) to clear the {fmt_mm(t.WALKWAY_NEAR_WIDE_W)} widened walkway below.",
              f"9. Processing tray sump at the center pickup (X={fmt_mm(sump)}), floor sloped to the center drain."])
     return s

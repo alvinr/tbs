@@ -1009,6 +1009,11 @@ DOOR_FRAME_W     = DOOR_FRAME_YD1 - DOOR_FRAME_YD0   # 2332 — threshold length
 CARGO_DOOR_LEAF_T = 60               # mm
 DOOR_HINGE_X      = -85              # closed leaf mid-plane (X)
 CARGO_DOOR_INNER_X = DOOR_HINGE_X + CARGO_DOOR_LEAF_T / 2    # −55 — closed leaf inner face
+CARGO_DOOR_FOLD_GAP = 10              # open leaf folded back along the side wall: its gap to the container's outside face (mm)
+CARGO_DOOR_FOLD_YD = (C_WID - CONTAINER_EXT_W) / 2 - CARGO_DOOR_FOLD_GAP      # −48 — folded near leaf's wall-side face (the far leaf mirrors it)
+CARGO_DOOR_FOLD_X1 = CONTAINER_DOOR_END_X + DOOR_OPENING_W / 2 - 3      # 1057 — the folded leaf's free edge (X)
+_pin_s, _pin_d = CARGO_DOOR_FOLD_YD + DOOR_HINGE_X - CARGO_DOOR_LEAF_T / 2, CONTAINER_DOOR_END_X - DOOR_REVEAL
+CARGO_DOOR_PIN_X, CARGO_DOOR_PIN_YD = (_pin_s + _pin_d) / 2, (_pin_s - _pin_d) / 2   # −142 / −21 — the one line a leaf turns 270° about, closed → folded back
 BRACE_Z_BOT = RAIL_OFF_BOT           # 150mm — bottom cross-beam Z (raised +50 to clear the Z130 walkway)
 BRACE_Z_TOP = C_HGT - RAIL_OFF_TOP   # 2244mm — top cross-beam Z (dropped 44mm with the film-plane top rail)
 # End portals sit at the rail travel limits (already defined): FP_Y_MIN, FP_Y.
@@ -1323,11 +1328,11 @@ SWUNG_DOOR_CLEARANCE_MM = round(SWUNG_FRAME_MIN_X - CARGO_DOOR_INNER_X)     # 11
 
 # Evaporative cooler — external mount (rev 7: was interior on pinhole wall)
 # Cooler ground-placed outside container, connected via 200mm flex duct
-# through pinhole wall, Z-centered with ext power panel, 150mm gap to its left.
+# through pinhole wall, Z-centered with ext power panel, between the folded cargo door and the panel.
 # PRODUCT (dimension-audit resolution): Hessaire MC18MT, 115V AC 82W / 1300 CFM
 # (run on LOW to match the Ø200 duct), fed by an internal 12V→120V inverter on
 # Circuit E.  Replaces the fictional "Portacool Jetstream 110 12V DC". 508×254×711.
-EVAP_DUCT_X  = 1000    # duct penetration center X (mm) — 150mm left of ext power panel edge
+EVAP_DUCT_X  = 1330    # duct penetration center X (mm) — past the free edge of the near cargo door when it is folded back
 EVAP_DUCT_Z  = 1900    # duct penetration center Z (mm) — Z-centered with ext power panel
 EVAP_DUCT_D  = 200     # duct outer diameter (mm)
 # Cooler inlet = a fabricated light-trap BAFFLE BOX on the pinhole wall's inside face (Ventilation Sheet 5): the cooler flex
@@ -1335,7 +1340,7 @@ EVAP_DUCT_D  = 200     # duct outer diameter (mm)
 # lid, runs DOWN the back channel, under the baffle and UP the front channel, out a slot in the top (two 180° turns — no line
 # of sight for light). A gasketed push-in end cap closes the inlet flush for transport. Sized to stay clear of the hinged
 # panel's 56° transport swing (check_swing_sweep.py): its tightest bands are Z1800–2000 and Z2200 up.
-EVAP_BOX_X0, EVAP_BOX_X1 = 850, 1140    # box width (X) — right of it the pull cords (X1170) + power panel (X1250)
+EVAP_BOX_X0, EVAP_BOX_X1 = 1185, 1475   # box width (X) — between the pull cords and the power panel's cover hood
 EVAP_BOX_Z0, EVAP_BOX_Z1 = 1550, 2150   # box height (Z) — top 50mm under the Z2200 swing band
 EVAP_BOX_T        = 1.0     # galvanized sheet (20 ga), matte black inside
 # Box → wall fixing (2026-12-21): the back plate runs EVAP_BOX_FLANGE past the lid and the floor as two bolting flanges, each
@@ -1396,6 +1401,7 @@ INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever 
 INVERTER_W   = 181.3   # width along X (mm), over the feet
 INVERTER_H   = 259.9   # height (mm), incl. the DC terminals at the top
 INVERTER_D   = 84.4    # protrusion from the backboard (Yd, mm)
+EP_FACE_YD   = 18      # EP backboard front face: the 18mm board sits on the wall's inner flats (Yd 0); every board-mounted depth counts from here
 INVERTER_X   = math.floor(1829 + 400 - 6 - INVERTER_W)   # 2041 — left edge X (mm): against the EP column's right lip (EP_X + EP_COL_W − 6 − W), down to whole mm (EP_X/EP_COL_W defined below; asserted there)
 
 # Circuit E power — the Hessaire MC18MT draws 82W AC; on the 12V battery bus through the
@@ -1406,7 +1412,7 @@ INVERTER_EFFICIENCY = 0.88    # Victron Phoenix 12/375 pure-sine efficiency
 EVAP_COOLER_W_BUS   = round(EVAP_COOLER_W_AC / INVERTER_EFFICIENCY)   # = 97 (12V-bus draw)
 
 # ── External power panel (pinhole wall exterior, near EP) ─────────────────────
-PWR_PANEL_X = 1250   # power panel left edge X (mm) — just left of EP
+PWR_PANEL_X = 1528   # power panel left edge X (mm) — between the cooler's light-trap box and the EP
 PWR_PANEL_W = 340    # face plate width (mm)
 PWR_PANEL_H = 240    # face plate height (mm)
 PWR_PANEL_Z = 1830   # face plate bottom Z (mm) — exterior; kept here (no beam clash). NOTE: the interior
@@ -1484,7 +1490,8 @@ BA_POST_CLR = 50     # clear space over a pack's posts (Renogy fitting drawing, 
 BA_SHELF_T = 18      # ply shelf carrying pack 2
 BA_STACK_Z2  = BA_H_HI + BA_POST_CLR + BA_SHELF_T   # 441 — pack 2 bottom Z
 BA_STACK_TOP = BA_STACK_Z2 + (BA_H_HI - BA_H_LO)    # 654 — battery stack top Z
-BA_D       = 229     # battery bank depth from wall (mm) — the pack's long side
+BA_D       = 229     # battery pack depth (Yd, mm) — the pack's long side; its back stands on the EP backboard (EP_FACE_YD)
+BA_FRONT_YD = EP_FACE_YD + BA_D   # 247 — pack front face
 BA_TERM_INSET = (25, 28)   # M8 post center inset from the pack's short END (along BA_D) and from its long EDGE (along X) — scaled from the manual p6 drawing; + near the wall, − at the room end, diagonal
 CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors supported at least every 18in; every cable P-clip run uses this
 CABLE_CLIP_STRAP = 4.0   # cable P-clip strap + cushion (mm): a clipped cable's center stands r + this off its backing
@@ -1503,7 +1510,7 @@ assert EP_X + 6 <= BA_X and BA_X + BA_W < INVERTER_X and INVERTER_X + INVERTER_W
 EP_NEG_LANE_X = EP_X + EP_COL_W - 29       # battery − 2/0 riser: right edge of the column, outside the IP65 box (X≤+296)
 EP_DISC_Z    = 1080                        # fascia switch row Z — main · PV · Cct-E · pumps in start-up order, chest height
 PV_DISC_Z    = EP_DISC_Z - 35               # PV array-disconnect mount Z (its body is centred at PV_DISC_Z + 35 = the row)
-EP_CTRL_FACE_YD = 100                       # EP access-panel (fascia) front face Yd — the E-stop + master switch mount here (wired from behind)
+EP_CTRL_FACE_YD = EP_FACE_YD + 100         # 118 — EP access-panel (fascia) front face Yd: the E-stop + switches mount here (wired from behind)
 
 # ── Solar array — 3× 200W mono on a 30° ground tilt frame (electrical 3D model) ──
 # Ground-placed on the pinhole-wall exterior side (Yd<0), right edge held at SOLAR_ARRAY_X_R (clear of the pinhole
@@ -1539,10 +1546,10 @@ ENCL_SHELL_D   = 165     # ghosted IP65 enclosure depth into the container (Yd, 
 IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65 box 290×190×140mm (Amazon B08282SQPT), mounted wide
 IP65_ENCL_X = 6                  # left edge, from EP_X — just inside the 18mm plywood side lip (lip interior = EP_X+6 .. EP_X+334)
 IP65_ENCL_Z0 = EP_H_LO + 15      # 1165 — bottom; clears the disconnect row (tops ≤ Z1129) and holds the fuse block / busbars / charge fuse (Z1190–1350)
-IP65_ENCL_YD = 12                # back face off the wall (on the EP plywood)
+IP65_ENCL_YD = EP_FACE_YD + 12   # 30 — back face, on the EP plywood
 # The box's removable internal back plate carries the fuse block, both busbars and the charge fuse; nothing is screwed
 # through the box wall. Plate size, thickness and standoff are ASSUMED (measure on arrival).
-IP65_PLATE_YD = 25               # plate front face (Yd): the 5026, the 5005 and both busbars seat on it
+IP65_PLATE_YD = EP_FACE_YD + 25  # 43 — plate front face (Yd): the 5026, the 5005 and both busbars seat on it
 IP65_PLATE_T = 2                 # plate thickness
 IP65_PLATE_INSET = 5             # plate edge inset from the box's outer faces (X and Z)
 # Ceiling-circuit wall riser: the circuits leave the 5026 as a ribbon behind the battery − cable, out through glands in
@@ -1736,8 +1743,8 @@ SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1300 — folded-up (transport) top; 
 # with clearance instead of dropping through it. Shared by the overview 3D model + the
 # 2D pinhole-wall elevation + electrical Sheet 3 so the cord length stays in sync.
 PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the shelf)
-PULL_SW_X  = (1150, 1205)  # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
-                           # between the cooler-inlet take-off (X≤1140) and the power panel (X≥1250), clear of the 56° transport swing
+PULL_SW_X  = (1070, 1150)  # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
+                           # left of the cooler's light-trap box (X≥1185), clear of the 56° transport swing
                            # (which passes within ~60–80mm of the wall at the ceiling left of X~900 — check_swing_sweep.py)
 PULL_SW_YD = 95           # cord Yd − 20: each switch box is centered on its cord, ears along Yd, the inner ear 18mm clear of the ceiling trunk lid (CEIL_TRUNK_YD1)
 # D + F lighting are RELAY-switched: each pull switch (McMaster 6969N11) only carries a relay coil (~0.155A), the relay
@@ -2239,7 +2246,9 @@ CJ_BACK_CHAMFER = 4      # 45° chamfer on the CJ rear backing plate's bottom ed
 # the IBC retaining-bar wall hanger is the separate 2-bolt / 60-wide unit in the
 # corridor model + the plate schedule, NOT these 150-wide / 4-bolt values).
 FP_RAIL_END_FLANGE_T     = 3/8 * 25.4   # 3/8in A36 · far-left flange plate thickness (mm), cut from the saddle-seat plate; the left stub butts it
-FP_FARLEFT_BOLT_L        = 75    # far-left flange → far-wall through-bolt length, M12×75 (parts.py bolt-m12x75); head + washer inside, washer + split + nut outside
+FP_FAR_EXT_T             = 1/2 * 25.4   # 1/2in A36 · far-left exterior plate, tapped M12 through: no nuts, so the cargo door folds flat over it
+FP_FARLEFT_BOLT_L        = 55    # far-left flange → tapped exterior plate, M12×55 (parts.py bolt-m12x55); head + split + flat washer inside
+FP_FAR_BOLT_TORQUE       = 60    # N·m — below the 90 of the nutted wall bolts: the plate's own threads carry this preload (fp_corner_load C6)
 # Rack-back stop block (¼in thick, FP_RACK_STOP_H tall): at FP_Y the far load roller and far keeper both reach past the stop
 # face (it is the plate's far edge), so the block sits in the band between them — the load roller passes beneath, the keeper
 # above — centred so both keep the same clearance. The wall bolts at the rail ends stand beside the block, not above it (FP_JOINT_BLOCK_CLR).
@@ -2293,7 +2302,8 @@ assert FP_JOINT_RAIL_CLR - (FP_LIFT_NEAR_PIN_L - FP_CORNER_SEAT_T) >= FP_JOINT_R
 assert C_WID - FP_RAIL_COPE_YD >= FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2 + 4, "rail cope: the top flange no longer backs the far keeper at FP_Y"
 assert C_WID - FP_RAIL_COPE_YD >= FP_LIP_YD1 and FP_RAIL_COPE_YD <= FP_LIP_YD0, "rail cope reaches the lip bars"
 assert FP_JOINT_TOP_H - (FP_RAIL_WEB / 2 + FP_RACK_STOP_ZC + FP_RACK_STOP_SCREW_DZ) - 4.5 >= 2.5, "rail cope reaches the rack-stop screw countersinks"
-assert FP_FARLEFT_BOLT_L >= 2 * M12_WASHER_T + FP_RAIL_END_FLANGE_T + CONTAINER_CORRUGATION_DEPTH + FP_CORNER_SEAT_PLATE_T + M12_SPLIT_T + M12_NUT_H + 2 * 1.75, "far-left bolt too short: under 2 threads past the nut"
+FP_FAR_THREAD_ENG  = FP_FARLEFT_BOLT_L - M12_WASHER_T - M12_SPLIT_T - FP_RAIL_END_FLANGE_T - CONTAINER_CORRUGATION_DEPTH   # 10.5 — M12 thread in the tapped exterior plate (mm)
+assert 0.8 * M12_D <= FP_FAR_THREAD_ENG <= FP_FAR_EXT_T - 1.5, "far-left bolt: thread in the exterior plate under 0.8D, or its tip under 1.5mm inside the plate"
 assert FP_JOINT_BLOCK_CLR >= 2.5, "wall-bolt washers too near the rack-back stop block"
 assert min(FP_JOINT_BOLT_EDGE, FP_FAR_FLANGE_H - FP_JOINT_BOLT_EDGE - FP_FAR_BOLT_DZ, FP_SADDLE_EXT_H - FP_JOINT_BOLT_EDGE - FP_SADDLE_BOLT_DZ, FP_CORNER_SEAT_PLATE_W / 2 - FP_SADDLE_BOLT_DX,
            FP_FAR_BOLT_X[0] - FP_FAR_FLANGE_X[0], FP_FAR_FLANGE_X[1] - FP_FAR_BOLT_X[1]) >= 1.5 * M12_D, "rail-end joints: M12 edge distance under 1.5D"
@@ -2420,6 +2430,20 @@ SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3
 SMS14_CLR_D, SMS14_PILOT_D = 6.8, 4.4                    # clearance hole (= the P-clip tab's 0.266in) · 11/64in pilot in ply
 WS8_D, WS8_L, WS8_HEAD_D = 4.17, 31.75, 8.43
 assert STEEL_ANGLE_LEG / 2 >= 2 * SMS14_D and SMS14_L - STEEL_ANGLE_T < EQPANEL_T - 2, "RP1: edge distance in the 1in leg / tip inside the rear panel"
+# Electrical backboard: same studs on the two inner flats behind it (X · Z rows, clear of the gear and cables); #8 × 2in from its back into
+# each side lip, glued; 1×1×3/16in angle clips with #14 × 3/4in screws, every screw through the steel into the ply.
+EP_STUDS = tuple((x, z) for x, zs in ((CONTAINER_FLAT_X - 2 * CONTAINER_CORR_PITCH, (398, 690, 1000, 1385)), (CONTAINER_FLAT_X - CONTAINER_CORR_PITCH, (500, 690, 1000, 1385))) for z in zs)
+EP_LIP_SCREW_Z = tuple(230 + 186 * i for i in range(8))
+EP_CLIP_L = 50                                    # fascia / cross-member clip length (Z, mm)
+EP_XM_CLIP_Z = (1430, 1530)                       # cross-member clip centers
+EP_CLIP_SCREW_IN = round((STEEL_ANGLE_T + STEEL_ANGLE_LEG) / 2, 1)   # 15.1 — screw center from the angle's heel, mid-leg
+EP_CLIP_LIP_DZ = 17                               # a clip's 2 lip screws either side of its one cross-member screw
+EP_CLIP_BITE = round(SMS14_L - STEEL_ANGLE_T, 2)  # 14.25 — #14 thread in the ply
+BA_SHELF_SIDE = (EP_FACE_YD + 10, 200)            # battery shelf's side angle: start Yd, length
+BA_SHELF_BACK = (BA_X + 30, 100)                  # battery shelf's back angle: start X, length
+assert EP_CLIP_BITE <= EQPANEL_T - 3, "EP clip screws: tip at least 3mm inside the 18mm ply"
+assert EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > STEEL_ANGLE_T + 3 and STEEL_ANGLE_LEG - EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > 3, "EP clip screw heads on the 1in leg"
+assert EP_CLIP_LIP_DZ - SMS14_HEAD_D > 3 and EP_CLIP_L / 2 - EP_CLIP_LIP_DZ >= 1.3 * SMS14_D, "EP clip screw spacing"
 BV05_X             = PH_X - 150   # BV-05 selector + BV-06 on/off riser X on the pinhole wall — 150mm toward the EP of the pinhole centerline, clear of the tray-sump suction riser
 BV05_YD            = 0           # BV-05 spray selector on pinhole wall (Yd=0) — reserved (spec; not yet drawn)
 BV05_Z             = 700         # BV-05 spray selector (Blue/Brown) height on the pinhole wall (mm AFF) — below the pinhole assembly (Z1024+)
@@ -2752,8 +2776,19 @@ WALKWAY_WW4_CRESTS = 2          # crests each plate is welded to
 WALKWAY_REINF_W = CONTAINER_CORR_PITCH + CONTAINER_CORR_CREST   # 350 — exterior reinforcing-plate width (mm)
 WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm) = the bracket leg
 WALKWAY_REINF_T = 1/4 * 25.4   # 1/4in plate · exterior reinforcing-plate thickness (mm)
+WALKWAY_REINF_FLUSH_T = 5/16 * 25.4   # 5/16in — the two plates behind the folded cargo doors, whose bolt heads are countersunk
 WALKWAY_REINF_W_WIDE = WALKWAY_REINF_W   # widened bracket — same blank
 WALKWAY_REINF_PAIR_W = WALKWAY_REINF_W + CONTAINER_CORR_PITCH   # 628 — one plate behind two brackets a single pitch apart (mm)
+
+
+def behind_folded_door(x):
+    """True where a wall fixing centered on station x is covered by a cargo door folded back along the side wall."""
+    return x < CARGO_DOOR_FOLD_X1
+
+
+def walkway_reinf_t(x):
+    """Exterior plate thickness behind the bracket at station x."""
+    return WALKWAY_REINF_FLUSH_T if behind_folded_door(x) else WALKWAY_REINF_T
 
 
 def walkway_reinf_span(x):
@@ -4034,6 +4069,8 @@ FASTENERS = {
     # hex head bolts / screws
     "91280A716": dict(kind="hex", d=12, L=30, head_af=19, head_h=7.5),                 # M12×1.75 × 30, class 8.8 zinc
     "91280A722": dict(kind="hex", d=12, L=45, head_af=19, head_h=7.5),                 # M12 × 45
+    "91263A945": dict(kind="flat", d=12, L=70, head_d=24, head_h=6.5, key=8),            # M12 × 70 countersunk, class 10.9: wall bolts behind the folded cargo doors
+    "91280A727": dict(kind="hex", d=12, L=55, head_af=19, head_h=7.5),                 # M12 × 55, fully threaded (91280A727 drawing)
     "91280A734": dict(kind="hex", d=12, L=75, head_af=19, head_h=7.5, thread_min=30),   # M12 × 75, 30mm min thread (91280A734 drawing)
     "91280A737": dict(kind="hex", d=12, L=90, head_af=19, head_h=7.5),                 # M12 × 90
     "91280A739": dict(kind="hex", d=12, L=100, head_af=19, head_h=7.5, thread_min=30),  # M12 × 100 partially threaded, 30mm min thread (91280A739 drawing) — end-wall D-ring plates

@@ -16,19 +16,19 @@
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $107 | $124 | $142 |
-| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,594 | $4,946 | $5,307 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $9,939 | $10,671 | $11,442 |
-| **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,348 | $4,534 | $4,721 |
+| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,616 | $4,968 | $5,329 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $9,936 | $10,668 | $11,439 |
+| **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,352 | $4,538 | $4,726 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,193 | $1,253 | $1,343 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,590 | $4,918 | $5,247 |
-| **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,843 | $3,369 | $3,911 |
-| **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,203 | $3,644 | $4,087 |
+| **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,848 | $3,374 | $3,916 |
+| **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,194 | $3,635 | $4,078 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,702 | $2,711 | $2,720 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $298 | $305 | $310 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$37,722** | **$42,540** | **$55,765** |
+| **TOTAL (excl. own transport, lens)** | **$37,741** | **$42,559** | **$55,785** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -153,11 +153,12 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Muslin magnet knobs — two-arm, M6 female ×86 (McMaster 65035K26) | $155 | $155 | $155 |
 | Muslin magnet receptive tape — rubber + iron-oxide sheet, 4 ft cut to 50mm strips (McMaster 1086N12) | $40 | $40 | $40 |
 | Wall-seat saddles ×4 — 5/16in + 3/8in A36 plate, cut (weld by owner) (ICP-11) | $228 | $228 | $228 |
-| Saddle + far-left-bracket fasteners — 28× M12×75 (91280A734, shared) through-bolts + nuts/washers/splits | $97 | $96 | $96 |
+| Far-left exterior plates ×2 — 1/2in A36, tapped 4× M12 | $24 | $24 | $24 |
+| Saddle + far-left-bracket fasteners — 12× M12×75 (91280A734) + 8× M12×70 countersunk (91263A945), shared, + 8× M12×55 (91280A727, 10-pack) + nuts/washers/splits | $95 | $94 | $94 |
 | Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (3 ft → 24 sleeves) | $39 | $39 | $39 |
 | Exterior wall-bolt sealant — film-plane share (24 of 121 bolts: 16 saddle + 8 far-left bracket, 2 polyurethane cartridges + primer) | $17 | $17 | $17 |
 | Wall-seat saddles + far-left brackets — powder coat, flat black (share of the one batch with the walkway + IBC frame) | $10 | $20 | $30 |
-| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,594** | **$4,946** | **$5,307** |
+| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,616** | **$4,968** | **$5,329** |
 <!-- END costing:film -->
 
 
@@ -180,7 +181,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Corridor plumbing panel structure (23/32" exterior ply backing + drain-riser spine, pump-mount shirt, mount brackets + fasteners, #8 pump-foot + spacer-block screws + finishing washers) | $121 | $116 |
 | Pinhole-wall filter-skid backing ply (23/32" exterior, pieced from 2 sheets) | $58 | $58 |
 | Under-walkway pipe-ribbon supports (4× welded cross-braces) | $18 | $18 |
-| Pump-run support boards + L-brackets + P-clips + bracket screws + SP1 board screws + P-clip screws (#29 — corridor side boards, spine, skid, Blue valve station) | $156 | $155 |
+| Pump-run support boards + L-brackets + P-clips + bracket screws + SP1 board screws + P-clip screws (#29 — corridor side boards, spine, skid, Blue valve station) | $153 | $152 |
 | Filter skid (3× Big Blue 4.5×20 separate housings on mounting brackets + cartridges) | $574 | $590 |
 | Captive tee-nut ply-mount hardware (#30 — M6 pronged tee-nuts incl. the SP1 16 + M6 machine screws + washers, all ply interfaces) | $82 | $87 |
 | Valves and fittings (all 1/2in: BV ball valves incl. Blue station BV-12/13/16/17 + bottom-tier outlet shutoffs BV-14/15, CV-1 + CV-2/CV-3, SV-01 + SV-02 taps, PVC slip tees/elbows/couplings/transition adapters, 2× service unions, 3× X-port camlock dust caps) | $718 | $718 |
@@ -191,7 +192,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Spray bar assembly (1½×1½ SS square beam full-width, side LDPE manifold, 40 jets, single center feed, 4 Ø32 wheels, ball joint, arm + turned adapter + jam nut + clamp collar, hose) | $599 | $624 |
 | Electrical (wiring only — fuse block in Electrical Report) | $24 | $24 |
 | Processing consumables (6-mil poly, pH meter, citric acid, pH buffers, GHS labels, nitrile gloves) | $257 | $257 |
-| **Water system total** | **$9,939** | **$11,442** |
+| **Water system total** | **$9,936** | **$11,439** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*
@@ -270,13 +271,13 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 | Standard wall brackets, 5/16in steel plate (×11) | $112 | $143 | $175 | Near/far walls; 150mm vert × 300mm arm |
 | Widened wall brackets, 3/8in steel plate (×5) | $84 | $102 | $134 | EP/battery/slit zone; 200mm vert × 500mm arm (bump extended a 2nd rib toward IBC, X1055–3083 = 5 bays) |
 | Reinforcing plates, 1/4in, 200mm high (×8 at 350mm, ×4 at 628mm behind the end pairs) | $124 | $160 | $197 | 2026-12-19: widened to span 2 corrugation crests (278mm pitch + 72mm crest) so WW4 always stitches 2 × 50mm on each (+77/+100/+124). Welded to wall exterior behind each bracket |
-| M12×75 partial-thread bolts + nuts + washers (×53) + WF4b leg-bolt split washers (×20) | $175 | $175 | $174 | 2026-12-20: fastener consolidation — M12×75 91280A734 shared (11 packs, 109) + nut/washer/split re-based on today's use (-9/-9/-9) |
+| M12×75 + M12×70 countersunk wall bolts + nuts + washers (×53) + WF4b leg-bolt split washers (×20) | $179 | $179 | $178 | 2026-12-25: the 13 bolts behind the folded cargo doors → M12×70 countersunk 91263A945; M12×75 11 → 9 packs, re-based shares (+4/+4/+4) |
 | Wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (9 ft → 65 sleeves, WF6) | $116 | $116 | $117 | 2026-11-22: one per walkway wall through-bolt, cut to the measured corrugation hollow; McMaster 7767T236 $103.50/8 ft (registry walkway-wall-sleeve) |
 | Transition bearing plates, 3/16in plate 54×500mm (×2) | $5 | $8 | $10 | Welded to arm top at width transitions |
 | Right walkway cantilever frame (long + end beams), 2×1×0.120in steel (~5.4m) | $125 | $139 | $153 | rev12: closed rectangle (2 long + 2 end beams); the 2 center arms are IBC-owned (see the IBC frame §5) |
 | Right walkway wall cleats, 8mm steel (×2) | $20 | $28 | $35 | Left corners — through-bolted to the wall |
 | Combined corner plates, 10mm steel (×4 — interior + exterior pair per right corner) | $100 | $130 | $160 | Right corners — shared with the bottom film rail |
-| WF3 wall bolts — 12× M12×75 91280A734 (shared) + nuts/washers | $32 | $32 | $32 | 2026-12-20: fastener consolidation — all 12 on the one M12×75 SKU (the 91280A734 10-pack absorbed), re-based shares (-5/-5/-5) |
+| WF3 wall bolts — 12× M12×75 91280A734 (shared) + nuts/washers | $33 | $33 | $33 | 2026-12-20: fastener consolidation — all 12 on the one M12×75 SKU (the 91280A734 10-pack absorbed), re-based shares (-5/-5/-5) |
 | Grating clip fixings — 32× zinc 8.8 M6×40 (91280A342) + M6 rivet nuts (2× 25-pack 95105A183) + M6 rivet-nut tool (96349A764) | $68 | $67 | $66 | 2026-12-21: M6 rivet-nut tool firm 96349A764 $36.62 (+11/+1/-8) |
 | 316 SS hold-down clips (Fibergrate 710200 Type M2, Zoro 2 × 25-pack, 32 used) | $326 | $326 | $325 | Near/far/right walkway GRP grating retention |
 | Right-walkway beam locks (WF7) — 2× M6×40 (clip pack) + 2× M6×20 (91287A137, shared) into M6 rivet nuts | $1 | $1 | $0 | 2026-12-21: screws consolidation — #12 × 2in pack retired — M6×40 from the clip pack, M6×20 from the spray pack + rivet nuts (-10/-10/-11) |
@@ -286,7 +287,7 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 | Floor-anchor sub-plate (strongback) + self-drilling TEKs + leg bolts | $133 | $179 | $224 | One continuous self-tapped sub-plate under the 5-leg line (the legs sit at ~one X; cross-member pitch not standardized). ~1,900×350×8 steel (material est) + #14×3½″ TEKs (×20) + 20× M12×30 leg bolts into tapped bosses; finalized on the acquired container |
 | Deck end seats, 2×1×0.120in tube × 160mm (×4) | $24 | $36 | $48 | 2026-12-25: NEW — a support under each end of the near and far decks |
 | Fabrication (brackets, cantilever frame, install) | $345 | $488 | $625 | 11 std + 5 widened brackets, right cantilever frame, 5 left floor-leg brackets, install |
-| **Perimeter walkway total** | **$2,843** | **$3,369** | **$3,911** | |
+| **Perimeter walkway total** | **$2,848** | **$3,374** | **$3,916** | |
 <!-- END costing:walkway -->
 
 ---
@@ -319,7 +320,7 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 | Fixed door frame — 2×1×0.120in RHS, 2× 240in sticks (also yields the leaf top rail) | $357 | $357 | $357 | Metal Supermarkets $212.47 each, firm; threshold + 2 stiles, not weight-bearing (seal + latch load only) |
 | Fixed door frame — header plate + 2 wall tabs, 1/4 × 4in A36 flat bar, 9 ft (door-header-plate) | $100 | $100 | $100 | est., SKU pending; bolts to the container's door header and takes the panel's top EPDM |
 | Fixed door frame — welding/fabrication + BOLTED wall attachment (M10 into the container door header, wall tabs, sill screws) + opening-edge U-channel + fixed far box | $250 | $335 | $420 | Local fab |
-| Fixed door frame — fixings: 8 M10×50 header bolts + 1 tie bolt, washers, 10 M10 rivet nuts (95105A207) + setting tool (96349A866), 4 M12×75 tab bolts (one more 91280A734 pack), 6 sill screws (spares) | $82 | $82 | $82 | 2026-12-21: 8 stile anchors into the corner posts → 2 wall tabs + tie bolt + sill screws: −91280A652 11.11, −1 rivet-nut pack 11.43, +1 M12×75 pack 17.93 (−5) |
+| Fixed door frame — fixings: 8 M10×50 header bolts + 1 tie bolt, washers, 10 M10 rivet nuts (95105A207) + setting tool (96349A866), 4 M12×70 countersunk tab bolts (91263A945, shared), 6 sill screws (spares) | $73 | $73 | $73 | 2026-12-21: 8 stile anchors into the corner posts → 2 wall tabs + tie bolt + sill screws: −91280A652 11.11, −1 rivet-nut pack 11.43, +1 M12×75 pack 17.93 (−5) |
 | Fixed door frame — Sikaflex-1a black polyurethane, stile gaps + header-plate bed (1 cartridge) | $14 | $14 | $14 | 2026-12-21: Sikaflex-1a 6937T93 $14.12 replaces the Maxisil silicone $19.91 (paintable, one sealant product for all steel) (-6/-6/-6) |
 | Fixed door frame — fixed-box plate (8 ga A36, 24 × 96in) + 12mm fixed-left ply sheet | $155 | $215 | $275 | 2026-12-18m: NEW — box/doubler plate stock + the 12mm ply (both unregistered); est. |
 | Fixed door frame — fixed-left-box bolts: M8×60 (91280A550 25-pack) + washers (shared 91166A270) + weld nuts + compression sleeves cut from the DOM sleeve stock | $31 | $31 | $31 | 2026-12-15: the box seals on the EPDM 20mm off the moved frame; est., SKU pending |
@@ -512,19 +513,19 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $205 |
 | Pinhole plate | $107 |
-| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,594 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $9,939 |
-| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,348 |
+| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,616 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $9,936 |
+| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,352 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,193 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,590 |
-| Perimeter walkway (4 sections, removable, GRP grating) | $2,843 |
-| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,203 |
+| Perimeter walkway (4 sections, removable, GRP grating) | $2,848 |
+| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,194 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,702 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $298 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$37,362** |
+| **Scenario A total** | **~$37,381** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -535,20 +536,20 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $235 |
 | Pinhole plate | $124 |
-| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,946 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,671 |
-| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,534 |
+| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,968 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,668 |
+| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,538 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,253 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,918 |
-| Perimeter walkway (4 sections, removable, GRP grating) | $3,369 |
-| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,644 |
+| Perimeter walkway (4 sections, removable, GRP grating) | $3,374 |
+| Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,635 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,711 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $305 |
 | Cyanotype chemistry + substrate (50 prints) | $1,480 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$43,340** |
+| **Scenario B total (excl. CDL)** | **~$43,359** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -556,11 +557,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $42,440 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $42,459 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$134,010–$164,010** |
+| **Scenario C total** | **~$134,029–$164,029** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

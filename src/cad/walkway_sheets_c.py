@@ -32,7 +32,7 @@ def sheet7():
     v.lead(-1, 230, X(-50), Z(236), f"CORRUGATED WALL — ONE {fmt_mm(D.SHEET)}\nCORTEN SHEET (OUTER CRESTS\nOUT OF PLANE)", **c)
     v.lead(-14, hi + t.WALL_SLEEVE_OD / 2 - 1, X(-50), Z(214), f"CRUSH SLEEVE {fmt_stock(t.WALL_SLEEVE_OD)} OD\nDOM, {fmt_dia(t.WALL_SLEEVE_ID)} BORE, ×≈{fmt_mm(round(t.WALL_SLEEVE_L))}\n— CUT TO MEASURED DEPTH", **c)
     v.lead(-corr - rt - 14, hi, X(-68), Z(163), f"2× M12×{N.M12_BOLT_L}\nAT Z={hi}\nABOVE DECK\n(SHEET 11)", **c)
-    v.lead(-corr - rt, 112, X(-68), Z(110), f"REINF. PLATE\n{t.WALKWAY_REINF_W_WIDE}×{t.WALKWAY_REINF_H_WIDE}×{fmt_in(rt)}\n(EXTERIOR)\nWW4 {WW['WW4'].split(',')[0]}", **c | {"color": "#A06010"})
+    v.lead(-corr - rt, 112, X(-68), Z(110), f"REINF. PLATE\n{t.WALKWAY_REINF_W_WIDE}×{t.WALKWAY_REINF_H_WIDE}×{fmt_in(rt)}\n(EXTERIOR; {fmt_in(t.WALKWAY_REINF_FLUSH_T)}\nBEHIND CARGO DOORS)\nWW4 {WW['WW4'].split(',')[0]}", **c | {"color": "#A06010"})
     v.lead(-corr - rt - 14, lo, X(-68), Z(62), f"WF2 · 2× M12×{N.M12_BOLT_L}\n+ WASHER\nAT Z={lo},\nSTRADDLE GUSSET\n(SHEET 11; TURNED\nINTO THE CUT)", **c)
     e = dict(fs=6.4, **BOX)
     v.lead(plate + 14, hi + 4, X(44), Z(196), f"FLAT WASHER + SPLIT LOCK\n+ M12 HEX NUT ({fmt_mm(t.M12_NUT_H)})", relpos=(0, 0.5), **e)

@@ -49,7 +49,7 @@ def e7():
     q = s.view(24, 172, 192, 100, k, t.C_WID + 62, c.zb - 88, look="right")
     bands(q, c.zb - 88, c.zb + 95)
     q.see(["BL-rl-"], solids=[(post(0, c.zb - 45), POST)])
-    q.lead(end + 5, c.zt - 30, 226, 268, "far-wall FLANGE BRACKET — flange + gusseted SEAT\n(stub on it, 2× M8 down) + EXTERIOR plate + 4× M12\n(hex heads INSIDE)", **EDGE)
+    q.lead(end + 5, c.zt - 30, 226, 268, "far-wall FLANGE BRACKET — flange + gusseted SEAT\n(stub on it, 2× M8 down) + 4× M12 from\ninside into the TAPPED EXTERIOR plate", **EDGE)
     q.lead(cut + 30, c.zb - 4, 226, 236, "FAR JOINT — 304 L BRACKET (2×2×¼in, 73mm) bolted\nunder the STUB (2× M6 flat-head, flush); the\nREMOVABLE's end rests on it: one M6 THUMB SCREW up\nthrough its bottom leg into the tapped bottom flange\nties it — no tools, no far dowel (F10). Nothing on\nthe top flange: the rail brake crosses the joint.", **EDGE)
     q.text(cut - 28, c.zc + 22, "REMOVABLE", fs=6)
     q.text(cut + 45, c.zc + 22, "STUB", fs=6, bg=True)
@@ -78,7 +78,7 @@ def e7():
 
 def far_left_clear():
     """Plan distance from the X222 bolt's inside hex head to the pivot post and to its hub."""
-    y = t.C_WID - t.FP_RAIL_END_FLANGE_T - t.M12_WASHER_T - t.M12_HEAD_H
+    y = t.C_WID - t.FP_RAIL_END_FLANGE_T - t.M12_WASHER_T - t.M12_SPLIT_T - t.M12_HEAD_H
     d = math.hypot(max(t.RAIL_X_L + t.FP_FAR_BOLT_X[0] - t.M12_HEAD_AF / math.sqrt(3) - t.PIVOT_X, 0), max(y - t.PIVOT_YD, 0))
     return d - t.PIVOT_POST_OD / 2, d - t.PIVOT_HUB_OD / 2
 
@@ -87,7 +87,7 @@ def e8():
     P, J = D.build(("TL",))
     c = D.Corner("TL")
     s = Sheet("E8", "Far-left (rear) rail bracket → far-wall attachment, clear of the container top side rail", "A 1:1 · B 1:1.8 · C 1:1.3 (mm)", P, J)
-    ft, et, yw = t.FP_RAIL_END_FLANGE_T, t.FP_CORNER_SEAT_PLATE_T, t.C_WID
+    ft, et, yw = t.FP_RAIL_END_FLANGE_T, t.FP_FAR_EXT_T, t.C_WID
     yf, far = yw - ft, ["TL-rl-stub", "TL-rl-far-", "TL-rl-wall-sleeve"]
     fx = [t.RAIL_X_L + q for q in t.FP_FAR_FLANGE_X]
     bx = [t.RAIL_X_L + q for q in t.FP_FAR_BOLT_X]
@@ -108,8 +108,8 @@ def e8():
     v.lead(bx[1] + 8, yf - 6, 262, zz(yf - 14), "M12 HEX HEADS inside (container)", **EDGE)
     v.lead(c.cx + 12, yf, 262, zz(yf - 36), "rail END butts the flange", **EDGE)
     v.lead(c.cx + 17, yf - 60, 262, zz(yf - 74), "SEAT under the stub (welded to\nthe flange, gusset below):\n2× M8 flat-head down", **EDGE)
-    v.lead(fx[1] - 2, yw + t.WALL_T + 5, 262, zz(yw + t.WALL_T + 18), "exterior plate — nuts +\nsplit washers OUTSIDE", **EDGE)
-    v.lead(bx[0] - 10, yw + 14, 24, zz(yw + 58), f"M12×75 · CRUSH SLEEVE\nØ{fmt_in(t.WALL_SLEEVE_OD)}/{fmt_dia(t.WALL_SLEEVE_ID)}, cut to depth")
+    v.lead(fx[1] - 2, yw + t.WALL_T + 5, 262, zz(yw + t.WALL_T + 18), f"{fmt_in(et)} exterior plate, TAPPED\nM12 — nothing proud of it", **EDGE)
+    v.lead(bx[0] - 10, yw + 14, 24, zz(yw + 58), f"M12×55 · CRUSH SLEEVE\nØ{fmt_in(t.WALL_SLEEVE_OD)}/{fmt_dia(t.WALL_SLEEVE_ID)}, cut to depth")
     # B: the top joint and the bottom joint, cut along the rail
     k = 1 / 1.8
     s.title(364, 402, "VIEW B — SECTION (broken; along the rail, toward the cargo doors)", ha="left")

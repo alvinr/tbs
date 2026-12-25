@@ -609,8 +609,8 @@ def symbol(v, j, at, d, z=8):
         return
     for q in (-1, 1):
         line(start, q * minor, tip, q * minor)           # thread root
-        if socket:
+        if socket and c.get("key"):
             line(0, q * c["key"] / 2, socket, q * c["key"] / 2, ls=(0, (3, 2)))
-    if socket:
+    if socket and c.get("key"):
         line(socket, -c["key"] / 2, socket, c["key"] / 2, ls=(0, (3, 2)))
     line(-c.get("head_h", 0) - 3, 0, tip + 4, 0, lw=0.6, ls="-.", color=C_CL)

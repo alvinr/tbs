@@ -3,6 +3,7 @@
 """film_notes.py — the notes block of each film-plane sheet; every number comes from the constants or the definition."""
 import film_def as D
 import fp_corner_load as fl
+from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG
 from tbs_constants import (FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_BR_SEAT_W, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CORNER_PLATE_CUT, CORNER_PLATE_HOLE_EDGE,
                            CORNER_PLATE_HOLE_P0, CORNER_PLATE_HOLE_SP, CORNER_PLATE_LEG, CORNER_PLATE_T, C_WID, FP_BRAKE_SEAT_SCREW_L,
                            FP_BRAKE_SEAT_SCREW_UP, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_BR_BEAM_SEAT_T, FP_BR_CLEAT_UP_H, FP_BR_PLATE_ARM_DROP,
@@ -123,17 +124,17 @@ def e7():
 
 
 def e8():
-    yf, fl_t, ext_t = C_WID - FP_RAIL_END_FLANGE_T, FP_RAIL_END_FLANGE_T, FP_CORNER_SEAT_PLATE_T
+    yf, fl_t, ext_t = C_WID - FP_RAIL_END_FLANGE_T, FP_RAIL_END_FLANGE_T, FP_FAR_EXT_T
     bxs = [RAIL_X_L + d for d in FP_FAR_BOLT_X]
     return [
         "FAR-LEFT (REAR) FILM-RAIL BRACKET → FAR WALL (TL top + BL bottom, identical):",
         f"JOINT:  the ~{fmt_mm(yf - LEFT_CUT_YD)} stub sits on a gusseted SEAT ({FP_STUB_SEAT_L}mm long) welded to a {fmt_in(fl_t)} flange plate, 2× M8×12 flat-head down through its bottom flange into the tapped seat, its END butting the flange. "
         f"It is a cantilever off the far wall: the {fmt_dia(round(PIVOT_POST_OD))} pivot post stands beside it and carries no rail load.",
-        f"WALL:  the flange + a {fmt_stock(ext_t)} EXTERIOR plate sandwich the corrugated wall, 4× M12×75 (91280A734), each with a steel crush sleeve in the hollow. Hex heads INSIDE, nut + split washer outside. The bolts stand clear of the "
+        f"WALL:  the flange + a {fmt_stock(ext_t)} EXTERIOR plate sandwich the corrugated wall, 4× M12×55 (91280A727) from INSIDE, through steel crush sleeves into the plate's own threads: {fmt_mm(FP_FAR_THREAD_ENG)} of thread, tip {fmt_mm(FP_FAR_EXT_T - FP_FAR_THREAD_ENG)} short of its outer face, so the cargo door folds back over it. Split + flat washer under the head, Loctite 243, {FP_FAR_BOLT_TORQUE} N·m. The bolts stand clear of the "
         f"{fmt_dia(round(PIVOT_POST_OD))} post on one side and the rack-back stop block on the other.",
         f"CONTAINER TOP SIDE RAIL (TL):  flange, bolts and the coped rail end stop {fmt_mm(FP_JOINT_RAIL_CLR)} under the ASSUMED rail underside (Z{fmt_num(TOP_RAIL_Z0)}); the cope starts {fmt_mm(FP_COPE_RAIL_CLR)} short of its assumed face (Yd {fmt_num(TOP_RAIL_YD0)}). "
         f"MEASURE the rail first: an underside down to Z{fmt_num(FP_TOP_RAIL_Z_MIN)} still leaves {fmt_mm(FP_JOINT_RAIL_MIN)}. The cope can't start further in — the top flange backs the far keeper roller at FP_Y.",
-        f"INSTALL:  bolt both flanges to the wall BEFORE the pivot-post unit goes up — the post and the hub then stand in the way of the X{fmt_num(bxs[0])} bolts. The TL bolts sit below the pivot post's roof bracket ear (Hinged Panel Sheet 18 Detail F).",
+        f"INSTALL:  two people, the far cargo door swung clear: one holds the exterior plate, bedded in sealant, while the other starts the bolts from inside. Fill the four thread ends with sealant and wipe them flush. The same to take it off. Bolt both flanges to the wall BEFORE the pivot-post unit goes up — the post and the hub then stand in the way of the X{fmt_num(bxs[0])} bolts. The TL bolts sit below the pivot post's roof bracket ear (Hinged Panel Sheet 18 Detail F).",
     ]
 
 
@@ -284,7 +285,7 @@ def f9():
         f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats + side gusset {FP_LIFT_NEAR_LEG_L}×{FP_LIFT_NEAR_LEG_H}mm × {fmt_in(FP_LIFT_NEAR_LEG_T)} (triangle, tip cut flat at {fmt_mm(ush)}).",
         "2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side gusset along its bottom to the seat (outer side only — the inner face stays flush for the rail web) and up its vertical edge to the upstand. Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
-        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
+        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The two LEFT saddles sit behind the folded cargo door: 4× M12×70 countersunk (91263A945) each, Ø24 × 90° countersinks in the exterior plate, heads flush. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
         "RIGHT seats: the rail sits on the seat, end against the upstand, and 2× M8×12 A4 flat-head screw it DOWN into the seat's tapped holes. "
         f"LEFT seats (View D): no tapped holes — 2× {fmt_dia(FP_LIFT_PIN_D)}×{FP_LIFT_NEAR_PIN_L} dowels pressed up through the seat locate the removable, and the "
         "M6 thumb screw (96016A501) through the welded side gusset into the tapped rail web holds it down — no tools.",
@@ -292,7 +293,8 @@ def f9():
 
 
 def f10():
-    fl_t, ext_t, hw, c0, LL = FP_RAIL_END_FLANGE_T, FP_CORNER_SEAT_PLATE_T, FP_LIFT_L_W, -FP_LIFT_L_YD[0], FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]
+    gus_t = FP_CORNER_SEAT_PLATE_T
+    fl_t, ext_t, hw, c0, LL = FP_RAIL_END_FLANGE_T, FP_FAR_EXT_T, FP_LIFT_L_W, -FP_LIFT_L_YD[0], FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]
     return [
         "LEFT-RAIL LIFT-OUT HARDWARE + FAR-LEFT FIXING — per left rail (BL + TL = 2 sets) · 304 / A36 as noted:",
         f"1. L BRACKET (304/304L angle 2×2×¼in, McMaster 8993K69, {LL}mm; horizontal leg trimmed to {fmt_mm(hw)}, just short of the rail lip, vertical leg trimmed to {fmt_mm(FP_LIFT_L_UP)} so it passes 16mm under the transport-swung bay-wall beam; holes located from the vertical leg's INNER face): screwed under the STUB — 2× M6×{FP_BRIDGE_SCREW_L} flat-head "
@@ -303,8 +305,8 @@ def f10():
         f"3. THUMB SCREW (McMaster 96016A501): plastic knob {fmt_dia(FP_LIFT_THUMB_HEAD_D)} × {fmt_mm(FP_LIFT_THUMB_HEAD_H)}, M6 × {FP_LIFT_THUMB_L} — up through the bottom leg's Ø6.6 (View A; you can see the rail's tapped hole "
         f"line up before you start it) into an M6×1 tap in the removable's {fmt_mm(FP_RAIL_WALL_T)} bottom flange (F2 Detail F); its tip stops {fmt_mm(FP_RAIL_WALL_T - (FP_LIFT_THUMB_L - FP_LIFT_L_T))} under the roller "
         "track. It is the only far fixing. The near end uses the same screw through the seat's side gusset (F9 View D). Hand-tight — no tools.",
-        f"4. FAR FLANGE (A36, {fmt_in(fl_t)}, 2 OFF) + EXTERIOR PLATE (A36, {fmt_in(ext_t)}, 2 OFF): same outline + 4× M12 pattern, through-bolted across the far wall (hex heads on the flange, nuts outside). TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
-        f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}mm × {fmt_in(FP_CORNER_SEAT_T)}) + GUSSET ({FP_STUB_SEAT_L}×{fmt_num(FP_STUB_GUSSET_H)}mm × {fmt_in(ext_t)} triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
+        f"4. FAR FLANGE (A36, {fmt_in(fl_t)}, 2 OFF) + EXTERIOR PLATE (A36, {fmt_in(ext_t)}, 2 OFF): same outline + 4× M12 pattern: Ø13.5 in the flange, tapped M12×1.75 THRU in the exterior plate (tap drill Ø10.2; drill the pair clamped at Ø10.2, then open the flange). M12×55 from inside, {FP_FAR_BOLT_TORQUE} N·m, no nuts. TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
+        f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}mm × {fmt_in(FP_CORNER_SEAT_T)}) + GUSSET ({FP_STUB_SEAT_L}×{fmt_num(FP_STUB_GUSSET_H)}mm × {fmt_in(gus_t)} triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
         f"The stub's end is screwed down with 2× M8×12 flat-head (as every seated rail end). AWS D1.1; zinc-rich prime. L bracket: 304, break edges, no finish.",
     ]
 

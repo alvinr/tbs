@@ -200,6 +200,9 @@ def wall_bolt_grip_check():
     out_corner = (cgrip, cneed, WF3_CORNER_BOLT_L - (cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M))
     assert WF3_CORNER_BOLT_L >= cneed, out_corner
     worst = max(out, key=lambda r: r[3])
+    flush_tail = k.FASTENERS["91263A945"]["L"] - (k.WALKWAY_REINF_FLUSH_T + k.CONTAINER_CORRUGATION_DEPTH + k.WALKWAY_WIDE_BRACKET_T + M12_WASHER_T + M12_SPLIT_T + M12_NUT_M)
+    assert flush_tail >= 2 * M12_PITCH, flush_tail
+    assert k.WALKWAY_REINF_FLUSH_T - k.FASTENERS["91263A945"]["head_h"] >= 1, "the countersink runs through the outside plate"
     _row(f"Wall-bolt length (M12×{WALL_BOLT_L}, {WALL_BOLT_SHIMS} head shims)", f"needs {worst[3]:.0f} mm", f"{WALL_BOLT_L} mm", "—",
          f"grip {out[0][2]:.0f} mm std / {out[1][2]:.0f} mm widened = {fmt_num(k.WALKWAY_REINF_T)} plate + "
          f"{k.CONTAINER_CORRUGATION_DEPTH} corrugation (one 1.6 mm sheet) + {fmt_num(out[0][1])}/{fmt_num(out[1][1])} leg; "
@@ -338,11 +341,16 @@ def cross_refs():
 N_WIDE_BRK = sum(k.WALKWAY_NEAR_WIDE_X_L <= x <= k.WALKWAY_NEAR_WIDE_X_R for x in k.WALKWAY_BRACKET_XS)
 N_STD_BRK = 2 * len(k.WALKWAY_BRACKET_XS) - N_WIDE_BRK
 WF1_BOLTS, WF2_BOLTS = 3 * N_STD_BRK, 4 * N_WIDE_BRK
+_BEHIND = [x for x in k.WALKWAY_BRACKET_XS if k.behind_folded_door(x)]
+_wide = sum(k.WALKWAY_NEAR_WIDE_X_L <= x <= k.WALKWAY_NEAR_WIDE_X_R for x in _BEHIND)
+WF1_FLUSH, WF2_FLUSH = 3 * (2 * len(_BEHIND) - _wide), 4 * _wide      # countersunk: behind the folded cargo doors
+N_FLUSH_PLATES = 2 * sum(k.walkway_reinf_span(x) is not None for x in _BEHIND)
+FLUSH_BOLT = f"M12×{k.FASTENERS['91263A945']['L']} countersunk, [91263A945](https://www.mcmaster.com/91263A945/), behind the folded cargo doors"
 FASTENERS = [
-    ("WF1", "Standard bracket → wall rib", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/)",
-     "Gr.8.8 zinc", f"3/brkt × {N_STD_BRK} = {WF1_BOLTS}", "~90 N·m", f"flat both ends + {WALL_BOLT_SHIMS} shims under the head", "plain nut + split-lock"),
-    ("WF2", "Widened bracket → wall rib", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/)",
-     "Gr.8.8 zinc", f"4/brkt × {N_WIDE_BRK} = {WF2_BOLTS}", "~90 N·m", f"flat both ends + {WALL_BOLT_SHIMS} shims under the head", "plain nut + split-lock"),
+    ("WF1", "Standard bracket → wall rib", f"{WF1_BOLTS - WF1_FLUSH} × M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/); {WF1_FLUSH} × {FLUSH_BOLT}",
+     "Gr.8.8 zinc; countersunk 10.9 zinc", f"3/brkt × {N_STD_BRK} = {WF1_BOLTS}", "~90 N·m", f"hex: flat both ends + {WALL_BOLT_SHIMS} shims under the head; countersunk: flat under the nut only", "plain nut + split-lock"),
+    ("WF2", "Widened bracket → wall rib", f"{WF2_BOLTS - WF2_FLUSH} × M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/); {WF2_FLUSH} × {FLUSH_BOLT}",
+     "Gr.8.8 zinc; countersunk 10.9 zinc", f"4/brkt × {N_WIDE_BRK} = {WF2_BOLTS}", "~90 N·m", f"hex: flat both ends + {WALL_BOLT_SHIMS} shims under the head; countersunk: flat under the nut only", "plain nut + split-lock"),
     ("WF3", "Right-walkway wall cleat + combined corner plate → wall", f"M12×{WALL_BOLT_L} hex, [91280A734](https://www.mcmaster.com/91280A734/) (cleats + corner plates)",
      "Gr.8.8 zinc", f"{k.RWK_CLEAT_WALL_BOLTS}/cleat × 2 + {k.FP_BR_PLATE_WALL_BOLTS}/plate × 2 = {k.WF3_WALL_BOLTS}", "~90 N·m", f"flat both ends (+ {WALL_BOLT_SHIMS} head shims on the cleats)", "plain nut + split-lock"),
     ("WF6", "Crush sleeve in the corrugation, every wall bolt (WF1–WF3)", f"Ø{k.WALL_SLEEVE_OD}/Ø{k.WALL_SLEEVE_ID} DOM steel tube × {k.WALL_SLEEVE_L} mm, cut to measured depth",
@@ -541,7 +549,7 @@ def plate_schedule_md():
         ("Reinforcing plate — one bracket", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", f"{fmt_dia(k.M12_CLR_D)} (M12), the bracket's own 3 or 4",
          f"std ±{dx} X @ Z{zlo}; 0 @ Z{zhi} (triangular) · widened ±{dx} X @ Z{zlow} & Z{zhi} (rectangular)", str(2 * (len(spans) - len(pairs)))),
         ("Reinforcing plate — shared by two brackets", f"{k.WALKWAY_REINF_W + k.CONTAINER_CORR_PITCH}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", f"{fmt_dia(k.M12_CLR_D)} (M12), both brackets' own",
-         f"two patterns {k.CONTAINER_CORR_PITCH} apart, on the end pairs of stations", str(2 * len(pairs))),
+         f"two patterns {k.CONTAINER_CORR_PITCH} apart, on the end pairs of stations; the {N_FLUSH_PLATES} at the cargo-door end {k.WALKWAY_REINF_FLUSH_T:.0f} thick, holes countersunk Ø{k.FASTENERS['91263A945']['head_d']} × 90° outside", str(2 * len(pairs))),
         ("Bracket vertical leg — std / widened", f"{k.WALKWAY_BRACKET_PLATE_W}×{k.WALKWAY_BRACKET_H} / {k.WALKWAY_BRACKET_PLATE_W_WIDE}×{k.WALKWAY_WIDE_BRACKET_H}", "8 / 10", "same holes as the reinf plate",
          "same bolt pattern; arm + gusset welded on", f"{N_STD_BRK} / {N_WIDE_BRK}"),
         ("Combined corner plate (interior + exterior pair)", f"{k.FP_CORNER_SEAT_PLATE_W + k.RWK_BEARER_W:.0f}×~271", f"{k.FP_CORNER_SEAT_PLATE_T + 2:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} corner",

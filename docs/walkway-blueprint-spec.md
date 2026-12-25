@@ -151,7 +151,7 @@ they can't drift.
 ## Phase B — Fastener + weld schedule
 
 - [x] **Fastener schedule WF1…WFn** (size/grade/torque/washer/locker, cited): std bracket wall bolt
-  (M12×75 91280A734); widened bracket wall bolt (M12×75); right cleat / combined-corner bolt (M12×75
+  (M12×75 91280A734); widened bracket wall bolt (M12×75); M12×70 countersunk 91263A945 on both behind the folded cargo doors; right cleat / combined-corner bolt (M12×75
   91280A734); floor-anchor sub-plate → sill/cross-members (#14×3½ zinc self-driller, WF4a) + floor-leg foot → sub-plate boss (M12×30, WF4b); grating clips. (The center-arm end-plate
   bolt M12×90 + the half-lap hold-down screws that fix the two arms belong to the **IBC-frame** CJ
   schedule — cross-ref, not scheduled here.)

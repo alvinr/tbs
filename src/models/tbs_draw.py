@@ -489,7 +489,7 @@ def ruby_bolt(name, x, y, z, length, radius=6.0, axis="z", color=None, head="bas
     `spec` = a FASTENERS part number: the fastener is drawn at TRUE size instead.  (x,y,z) + `length` then mark
     the clamped faces — the head bears on the `head` end's face, the joint is `grip` thick (default `length`)
     and the nut bears on its far face.  `washers` = (under the head, under the nut) of `washer_spec`, plus one
-    `lock_spec` (split lock) next to the nut; the head and nut stand off by the washer stack.  The shank is the
+    `lock_spec` (split lock) next to the nut, or under the head when there is no nut; the head and nut stand off by the washer stack.  The shank is the
     catalog length L from under the head, so its tail shows where it really ends (past a nut, or into a tapped
     plate / rivet nut / weld nut when `nut` is None)."""
     if spec is not None:
@@ -511,6 +511,16 @@ def ruby_bolt(name, x, y, z, length, radius=6.0, axis="z", color=None, head="bas
 # The house M12 wall-bolt nut side (plain nut + split lock over a flat washer) and its flat washer — every M12
 # wall-sandwich and CJ bolt runs it (nut-m12-plain + washer-m12-split + washer-m12-flat).
 M12_NUT_KIT = dict(nut_spec="90591A181", washer_spec="91166A290", lock_spec="91202A246")
+
+
+def wall_bolt_spec(flush):
+    """The M12 wall bolt: head flush in the outside plate behind a folded cargo door, else a hex head on 1 + 2 shim washers."""
+    return "91263A945" if flush else "91280A734"
+
+
+def wall_bolt(flush):
+    """The M12 wall bolt's ruby_bolt keywords, less the bolt itself (wall_bolt_spec)."""
+    return dict(washers=(0, 1) if flush else (3, 1), **M12_NUT_KIT)
 
 
 def _ruby_bolt_spec(name, x, y, z, length, axis, color, head, nut, mute, spec, grip, nut_spec, washer_spec,
@@ -538,10 +548,9 @@ def _ruby_bolt_spec(name, x, y, z, length, axis, color, head, nut, mute, spec, g
     n_h, n_n = washers
     c = face
     if washer_spec:
-        W = FASTENERS[washer_spec]
-        for k in range(n_h):
-            out.append(slab(f"{name} washer {k + 1}", c, fastener_t(washer_spec), W["od"] / 2))
-            c -= sgn * fastener_t(washer_spec)
+        for k, w in enumerate([washer_spec] * n_h + ([lock_spec] if lock_spec and not nut else [])):
+            out.append(slab(f"{name} washer {k + 1}", c, fastener_t(w), FASTENERS[w]["od"] / 2))
+            c -= sgn * fastener_t(w)
     bearing = c                                               # under the head
     if head:
         if B["kind"] == "flat":

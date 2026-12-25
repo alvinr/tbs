@@ -24,6 +24,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
+from tbs_constants import EP_FACE_YD
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
 from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_n
@@ -73,10 +74,10 @@ def sheet1():
             fontsize=5.5, color="#CC4444", rotation=64, ha="left", va="top", **FONT)
 
     # battery bank + EP (to the RIGHT of the shelf)
-    ax.add_patch(Rectangle((BA_X, 0), BA_W, BA_D, fc=C_BATT, ec=C_OUT, lw=0.8, alpha=0.7, zorder=4))
-    ax.text(BA_X + BA_W / 2, BA_D / 2, "BATTERY BANK", fontsize=5.5, color="#3a4a20",
+    ax.add_patch(Rectangle((BA_X, EP_FACE_YD), BA_W, BA_D, fc=C_BATT, ec=C_OUT, lw=0.8, alpha=0.7, zorder=4))
+    ax.text(BA_X + BA_W / 2, EP_FACE_YD + BA_D / 2, "BATTERY BANK", fontsize=5.5, color="#3a4a20",
             ha="center", va="center", **FONT)
-    ax.add_patch(Rectangle((EP_X, 0), EP_W, 60, fc=C_ELEC, ec=C_OUT, lw=0.6, alpha=0.4, zorder=3))
+    ax.add_patch(Rectangle((EP_X, 0), EP_W, EP_FACE_YD + 60, fc=C_ELEC, ec=C_OUT, lw=0.6, alpha=0.4, zorder=3))
     # label the EP on its EXPOSED strip to the right of the battery bank (clear of "BATTERY BANK")
     ax.text(BA_X + BA_W + 6, 30, "EP (high)", fontsize=4.5, color="#8a5a10", ha="left", va="center", **FONT)
 

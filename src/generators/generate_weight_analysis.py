@@ -17,9 +17,10 @@ docs/assets/weight-analysis-sheet4.png  — Materials Exhausted state distributi
 docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 """
 
+from tbs_constants import EP_FACE_YD, BA_FRONT_YD
 from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
-from tbs_constants import WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T
+from tbs_constants import WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_FLUSH_T, WALKWAY_REINF_PAIR_W
 from tbs_constants import PROC_TRAY_PAN_KG, PROC_TRAY_PAN_AREA_M2, PROC_TRAY_PANEL_N, PROC_TRAY_SHEET_T, SS304_RHO_KG_M3
 import os
 import math
@@ -46,7 +47,7 @@ except ImportError:
     leader = None
 from plumbing_panel_mass import corridor_panel_mass  # noqa: E402
 from tbs_constants import FP_FRAME_W, FP_FRAME_H, MUSLIN_CUT_W, MUSLIN_CUT_H, CORNER_PLATE_CUT, CORNER_PLATE_LEG, CORNER_PLATE_T  # noqa: E402
-from tbs_constants import BA_PACK_KG, BA_PACK_W, BA_D, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_ANGLE_LEG, FP_ANGLE_T, MAG_N_TOTAL, MAG_TAPE_LEN, PH_X, PH_H, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, IBC_PALLET_H, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, WASTE_IBC_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_OPEN_X_L, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_XS, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_LEFT_X, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_YD_NEAR, SHELF_STOW_TOP_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_D, PUMP_H_LO, PUMP_H_HI, CORRIDOR_YD_NEAR, PANEL_CENTER_T, PANEL_CENTER_W, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_SKIN_T, PANEL_FAN_BAND_Z, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, DRUM_D, DRUM_R, DRUM_H_LT, LT_DRUM_Z_BOT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_SHELL_ARC, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_N, LT_HOUSING_RING_SEG_L, LT_OPENING_DEG, BAY_FRONT_X, BAY_BACK_X, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, FAN_A_YD, FAN_B_YD, C_OUT, C_DIM, C_STEEL, C_ALUM, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_LT_DRUM, C_PROC_ZONE, C_WALL, C_FAN, DIAGRAMS_DIR
+from tbs_constants import BA_PACK_KG, BA_PACK_W, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_ANGLE_LEG, FP_ANGLE_T, MAG_N_TOTAL, MAG_TAPE_LEN, PH_X, PH_H, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, IBC_PALLET_H, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, WASTE_IBC_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_OPEN_X_L, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_XS, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_LEFT_X, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_YD_NEAR, SHELF_STOW_TOP_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_D, PUMP_H_LO, PUMP_H_HI, CORRIDOR_YD_NEAR, PANEL_CENTER_T, PANEL_CENTER_W, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_SKIN_T, PANEL_FAN_BAND_Z, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, DRUM_D, DRUM_R, DRUM_H_LT, LT_DRUM_Z_BOT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_SHELL_ARC, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_N, LT_HOUSING_RING_SEG_L, LT_OPENING_DEG, BAY_FRONT_X, BAY_BACK_X, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, FAN_A_YD, FAN_B_YD, C_OUT, C_DIM, C_STEEL, C_ALUM, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_LT_DRUM, C_PROC_ZONE, C_WALL, C_FAN, DIAGRAMS_DIR
 try:                                    # drawing helper (imports matplotlib) — optional, see above
     from tbs_title_block import title_block
 except ImportError:
@@ -228,6 +229,7 @@ def _walkway_near_far_weight():
     # Exterior reinforcing plate behind each bracket (WW4, one blank for standard + widened)
     reinf_kg = WALKWAY_REINF_W * WALKWAY_REINF_H * WALKWAY_REINF_T / 1e9 * RHO_STEEL
     total_bracket_kg += n_brackets * reinf_kg
+    total_bracket_kg += 2 * WALKWAY_REINF_PAIR_W * WALKWAY_REINF_H * (WALKWAY_REINF_FLUSH_T - WALKWAY_REINF_T) / 1e9 * RHO_STEEL   # the two behind the cargo doors
     # Grating
     grate_area = (walkway_length / 1000) * (WALKWAY_W / 1000)  # m²
     grate_kg = grate_area * GRATING_KG_PER_M2
@@ -483,11 +485,11 @@ def build_components():
                   525, 675, color=C_FAN,
                   calc_note="150mm axial fan on panel, low"),
         Component("Electrical panel", "equipment", 15.0,
-                  EP_X, EP_X + EP_W, 0, 150,
+                  EP_X, EP_X + EP_W, 0, EP_FACE_YD + 150,
                   EP_H_LO, EP_H_HI, color=C_ELEC,
                   calc_note="Wall-mount distribution panel (Z from EP_H_LO/HI; rev11 dropped 150 for brace-beam clearance)"),
         Component("Battery bank", "equipment", BA_PACK_KG,
-                  BA_X, BA_X + BA_PACK_W, 0, BA_D,
+                  BA_X, BA_X + BA_PACK_W, EP_FACE_YD, BA_FRONT_YD,
                   BA_H_LO, BA_H_HI, color=C_BATT,
                   calc_note=f"1× 100Ah LiFePO4 (Renogy RBT12100LFP-H Mini) @ {BA_PACK_KG} kg (standard build; +{BA_PACK_KG} kg for the optional 2nd pack beside it)"),
         Component("Film plane carriage", "equipment",

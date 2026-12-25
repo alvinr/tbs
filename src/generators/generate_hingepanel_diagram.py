@@ -29,6 +29,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Polygon
 import os
+from tbs_constants import FASTENERS
 from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_T, DIAGRAMS_DIR, DRUM_D as LT_HOUSING_D, DRUM_H_LT, LT_HOUSING_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, PANEL_CUT_YD, PIVOT_YD, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, BRACE_RHS, LT_CAGE_TOP, PIVOT_POST_OD, C_HGT, FAN_DIAM, LT_DRUM_OR, LT_OPENING_DEG, RAIL_X_L, FP_Y_MIN, FP_Y, PANEL_CENTER_T, BAY_FRONT_X, BAY_BACK_X, BAY_WALL_T, PANEL_SKIN_T, LT_RIVET_HOLE, LT_RIVET_PITCH, SWUNG_DOOR_CLEARANCE_MM, SWUNG_HEADER_CLEARANCE_MM, DRUM_CX as LT_DRUM_CX, DRUM_CAGE_X0, DRUM_CAGE_X1, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, C_WID
 from tbs_title_block import title_block
 import tbs_drawing
@@ -2025,7 +2026,7 @@ def _frame_ga(mirror=False):
     for tz in DOOR_TAB_ZS:                                                                                    # wall tabs, seen edge-on at the box's wall edge
         ax.add_patch(Rectangle((0, tz - DOOR_TAB_H / 2), 2 * DOOR_TAB_T, DOOR_TAB_H, fc=C_CL, ec=C_OUT, lw=0.8, zorder=9))
     _leader(ax, 0, DOOR_TAB_ZS[1] - DOOR_TAB_H / 3, -425, 1750,
-           f"2× {fmt_in(DOOR_TAB_T)} WALL TABS at the latches\n(edge-on): box → near side wall, 2× M12×75\neach. TIE BOLT M10×{LT_FRAME_ANCHOR_L} at Yd{DOOR_TIE_YD}, Z{DOOR_TIE_Z}:\nheader plate → box (Sheet 19)", color=C_OUT, fs=6)
+           f"2× {fmt_in(DOOR_TAB_T)} WALL TABS at the latches\n(edge-on): box → near side wall, 2× M12×70\neach. TIE BOLT M10×{LT_FRAME_ANCHOR_L} at Yd{DOOR_TIE_YD}, Z{DOOR_TIE_Z}:\nheader plate → box (Sheet 19)", color=C_OUT, fs=6)
     _leader(ax, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS[-1], -350, 2330,
            f"{len(HP_BOX_BOLT_ZS)}× M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box → stile bolts: through the\nframe stile + a {fmt_mm(HP_BOX_SLEEVE_L)} spacer sleeve (EPDM zone)\ninto a weld nut inside the box wall", color=C_OUT, fs=6)
 
@@ -3735,7 +3736,7 @@ def sheet19():
                                DOOR_TAB_ZS, DOOR_TAB_T, DOOR_TAB_H, DOOR_TAB_L, DOOR_TAB_X0, DOOR_TAB_BOLT_X, DOOR_TAB_BOLT_X_RANGE, DOOR_TAB_BOLT_DZ,
                                DOOR_TAB_BACK_W, DOOR_TAB_BACK_T, DOOR_TAB_WELD, DOOR_TAB_PLY_NOTCH, DOOR_TIE_YD, DOOR_TIE_Z, DOOR_TIE_SPACER_N, DOOR_TIE_HEAD_N,
                                DOOR_SILL_SCREW_YDS, DOOR_SILL_SCREW_P, DOOR_SILL_SCREW_L, DOOR_SILL_SCREW_D, DOOR_SILL_SCREW_HEAD_D, DOOR_SILL_SCREW_HEAD_H,
-                               DOOR_SILL_T, DOOR_SILL_SCREW_DRILL_MAX, WALL_SLEEVE_OD, WALL_SLEEVE_L, FP_FARLEFT_BOLT_L, M12_D, M12_HEAD_AF, M12_HEAD_H,
+                               DOOR_SILL_T, DOOR_SILL_SCREW_DRILL_MAX, WALL_SLEEVE_OD, WALL_SLEEVE_L, M12_D, M12_HEAD_AF, M12_HEAD_H,
                                M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_T, M12_NUT_H)
     from door_end_load import frame_check
     fc = frame_check()
@@ -3873,13 +3874,13 @@ def sheet19():
     axs.add_patch(Polygon([(DOOR_TAB_X0, DOOR_TAB_T), (DOOR_TAB_X0 + DOOR_TAB_WELD, DOOR_TAB_T), (DOOR_TAB_X0, DOOR_TAB_T + DOOR_TAB_WELD)], closed=True, fc=C_OUT, ec="none", zorder=8))
     sbox(bx - WALL_SLEEVE_OD / 2, yo + CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_L, fc="#D0D0D8", z=5, lw=0.7)
     sbox(bx - DOOR_TAB_BACK_W / 2, yo - DOOR_TAB_BACK_T, DOOR_TAB_BACK_W, DOOR_TAB_BACK_T, fc=C_STEEL, z=6, lw=1.1, hatch="///")
-    yh = yo - DOOR_TAB_BACK_T - 3 * M12_WASHER_T                                                                      # head outside: 1 washer + 2 shims
-    sbox(bx - M12_D / 2, yh, M12_D, FP_FARLEFT_BOLT_L, fc="#8A8F98", z=7, lw=0.7)
-    sbox(bx - M12_WASHER_OD / 2, yh, M12_WASHER_OD, 3 * M12_WASHER_T, fc=C_STEEL, z=7, lw=0.6)
-    sbox(bx - M12_HEAD_AF / 2, yh - M12_HEAD_H, M12_HEAD_AF, M12_HEAD_H, fc="#3A3A42", z=8)
+    csk = FASTENERS["91263A945"]
+    yh = yo - DOOR_TAB_BACK_T                                                                                         # head flush in the outside plate: the cargo door folds back over it
+    sbox(bx - M12_D / 2, yh, M12_D, csk["L"], fc="#8A8F98", z=7, lw=0.7)
+    axs.add_patch(Polygon([(bx - csk["head_d"] / 2, yh), (bx + csk["head_d"] / 2, yh), (bx + M12_D / 2, yh + csk["head_h"]), (bx - M12_D / 2, yh + csk["head_h"])], closed=True, fc="#3A3A42", ec=C_OUT, lw=0.6, zorder=8))
     sbox(bx - M12_WASHER_OD / 2, DOOR_TAB_T, M12_WASHER_OD, M12_WASHER_T + M12_SPLIT_T, fc=C_STEEL, z=7, lw=0.6)
     sbox(bx - M12_HEAD_AF / 2, DOOR_TAB_T + M12_WASHER_T + M12_SPLIT_T, M12_HEAD_AF, M12_NUT_H, fc="#6A6A72", z=8)
-    axs.plot([bx, bx], [yh - M12_HEAD_H - bw, FW], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=9)
+    axs.plot([bx, bx], [yh - bw, FW], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=9)
     y_rng = 44                                                       # dim rows over the tab
     draw_dim_h(axs, DOOR_TAB_X0, tx1, y_rng + 16, f"{fmt_mm(DOOR_TAB_L)} TAB", fs=5.8, font=FONT)
     draw_dim_h(axs, *DOOR_TAB_BOLT_X_RANGE, y_rng, f"BOLT LINE X{DOOR_TAB_BOLT_X_RANGE[0]}–{DOOR_TAB_BOLT_X_RANGE[1]}: on a wall flat", fs=5.6, font=FONT, lbl_bg=True)
@@ -3889,7 +3890,7 @@ def sheet19():
     axs.text(DOOR_TAB_X0 + 30, HP_LATCH_YD, f"cam-latch pull,\n{LATCH_PULL_N / 1000:g} kN (assumed)", ha="left", va="center", fontsize=6, color="#C02020", **FONT)
     _leader(axs, DOOR_TAB_X0 + 5, 100, lx, 112, f"FIXED LEFT BOX + its {fmt_mm(HP_FIXED_PLY_T)} ply, notched\n{DOOR_TAB_PLY_NOTCH[0]} × {fmt_mm(DOOR_TAB_PLY_NOTCH[1])} over the tab", color=C_OUT, fs=6, ha="left")
     _leader(axs, tx1 - 12, DOOR_TAB_T, lx + 6, 82, f"WALL TAB {fmt_in(DOOR_TAB_T)[:-2]} × {fmt_in(DOOR_TAB_H)} A36, {fmt_mm(DOOR_TAB_WELD)} fillet\non the room side, ends returned", color=C_OUT, fs=6, ha="left")
-    _leader(axs, bx + M12_WASHER_OD / 2, yo - DOOR_TAB_BACK_T - 4, 134, -66, f"2× M12×{FP_FARLEFT_BOLT_L} per tab (91280A734),\n{2 * DOOR_TAB_BOLT_DZ}mm apart (Z), heads outside in\nsealant; plate {DOOR_TAB_BACK_W} × {DOOR_TAB_BACK_W} × {fmt_mm(DOOR_TAB_BACK_T)}", color=C_OUT, fs=6, ha="left")
+    _leader(axs, bx + M12_WASHER_OD / 2, yo - DOOR_TAB_BACK_T - 4, 134, -66, f"2× M12×{csk['L']} countersunk per tab (91263A945),\n{2 * DOOR_TAB_BOLT_DZ}mm apart (Z), heads flush outside, in\nsealant; plate {DOOR_TAB_BACK_W} × {DOOR_TAB_BACK_W} × {fmt_mm(DOOR_TAB_BACK_T)}", color=C_OUT, fs=6, ha="left")
     _leader(axs, bx + WALL_SLEEVE_OD / 2, yo / 2, 150, -34, "CRUSH SLEEVE, cut to\nthe corrugation hollow", color=C_OUT, fs=6, ha="left")
     _leader(axs, DOOR_POST_X_MAX - 34, yo + 8, -66, -60, f"container CORNER POST (assumed): no fixings,\nbut it must stop by X{DOOR_POST_X_MAX}", color="#C02020", fs=6, ha="left")
     _leader(axs, x0 + 3, DOOR_REVEAL + DOOR_FRAME_FIT / 2, -60, 122, f"near STILE,\n{fmt_mm(DOOR_FRAME_FIT)} gap to the\npost: sealant", color=C_OUT, fs=6, ha="left")
@@ -3908,7 +3909,7 @@ def sheet19():
         f"4. Threshold: {len(DOOR_SILL_SCREW_YDS)}× Ø7 through both walls on the 1in side's centerline, #14 × 3½in self-drilling screws (90822A536) down into the door sill. They hold the foot of both stiles.",
         f"5. Box bolts, both stiles: {len(HP_BOX_BOLT_ZS)}× {fmt_dia(HP_BOX_BOLT_D + 1)} through both walls on the face centerline at Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)}: "
         f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} (91280A550) + zinc washer (91166A270), {fmt_stock(HP_BOX_SLEEVE_OD)} OD × {fmt_mm(HP_BOX_SLEEVE_L)} DOM sleeve (cut from 7767T236), weld nut (93975A740) in the box.",
-        f"6. Wall tabs, welded to the box before it goes in: 2 × Ø13.5 match-drilled at install on a corrugation flat, inner or outer, X{DOOR_TAB_BOLT_X_RANGE[0]}–{DOOR_TAB_BOLT_X_RANGE[1]}. M12 as every near-wall joint: 90 N·m, a crush sleeve per bolt, outside plate and heads bedded in sealant. "
+        f"6. Wall tabs, welded to the box before it goes in: 2 × Ø13.5 match-drilled at install on a corrugation flat, inner or outer, X{DOOR_TAB_BOLT_X_RANGE[0]}–{DOOR_TAB_BOLT_X_RANGE[1]}. M12 as every near-wall joint: 90 N·m, a crush sleeve per bolt, outside plate and heads bedded in sealant, heads flush so the cargo door folds back over them. "
         f"Tie bolt: M10×{LT_FRAME_ANCHOR_L} through the header plate into a rivet nut in the box; it stops the latch pull twisting the box. At {LATCH_PULL_N / 1000:g} kN per latch the box moves about {math.ceil(fc['move'] + fc['twist_mm'])}mm.",
         f"7. MEASURE BEFORE CUTTING: doorway width and height, header depth, sill thickness, and that the corner posts stop by the panel plane (X{DOOR_POST_X_MAX}). The cargo doors' inner face is not flat "
         "(lock rods, cam keepers, hinges, seals): keep the seal face flat and plumb, 10mm clear of the closed leaves.",

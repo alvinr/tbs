@@ -18,7 +18,7 @@ import shelf_def as SH
 import tbs_constants as t
 from part import CATALOG, PLY, RHO, ST, Joint, Part         # noqa: F401  (the viewer reads RHO here)
 
-T18 = 18                                                     # every ply board of the panel
+T18 = t.EP_FACE_YD                                           # every ply board of the panel; the backboard sits on the wall's inner flats
 REBATE = 9                                                   # how far the fascia and the cross-member seat into each side lip
 X0, X1, Z0 = em.EP_PLY_X0, em.EP_PLY_X1, em.EP_PLY_Z0
 Z1 = Z0 + em.EP_LIP_H
@@ -44,7 +44,8 @@ CUT = (PX - WT, PX + PW + WT, PZ - WT, PZ + PH + WT)         # the opening in th
 RIM = (CUT[0] - FL, CUT[1] + FL, CUT[2] - FL, CUT[3] + FL)   # the flange's outside
 
 CATALOG.setdefault("92005A326", dict(kind="pan", d=5, L=t.BUSBAR_SCREW_L, head_d=t.M5_PAN_HEAD_D, head_h=t.M5_PAN_HEAD_H))
-S6 = "91070A252"
+S6, S14, S8 = "91070A252", "90190A313", "90031A205"
+CATALOG.setdefault(S8, dict(kind="flat", d=t.WS8_D, L=t.SKID_BLOCK_SCREW_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 
 
 def adder(out):
@@ -61,22 +62,21 @@ def panel():
     out, J = [], []
     add = adder(out)
     ply = "ep-backing-panel"
-    cant = em.ep_cantilever_plates()
     fascia = K.box(XL, FACE - T18, FAS_Z0, XR - XL, T18, FAS_H)
     cross = K.box(XL, FACE - T18, XM_Z0, XR - XL, T18, XM_H)
-    add("back", "EP plywood backing panel (18mm)", K.cut(K.box(X0, -T18, Z0, X1 - X0, T18, Z1 - Z0),
-        *(K.box(a, -T18 - 1, Z0 - 1, b - a, T18 + 2, h - Z0 + 1) for a, b, _, h in em.ep_backing_notches())), ply)
+    add("back", "EP plywood backing panel (18mm)", K.cut(K.box(X0, 0, Z0, X1 - X0, T18, Z1 - Z0),
+        *(K.box(a, -1, Z0 - 1, b - a, T18 + 2, h - Z0 + 1) for a, b, _, h in em.ep_backing_notches())), ply)
     for key, name, x, depth in (("lip-l", "Plywood side lip (left, 18mm, shelf splash wall)", X0, em.EP_SPLASH_D), ("lip-r", "Plywood side lip (right, 18mm)", X1 - T18, em.EP_LIP_D)):
-        over = [K.box(x - 1, -1, Z0 - 1, T18 + 2, tk + 3, h + 2 - Z0 + 1) for a, b, tk, h in cant if a < x + T18 and b > x]
+        over = []
         if key == "lip-r":
             half, d = em.EP_LIP_VALVE_NOTCH_HALF, em.EP_LIP_VALVE_NOTCH_D
-            over.append(K.box(x - 1, depth - d, t.BV05_Z - half, T18 + 2, d + 1, 2 * half))
-        add(key, name, K.cut(K.box(x, 0, Z0, T18, depth, Z1 - Z0), fascia, cross, *over), ply)
+            over.append(K.box(x - 1, T18 + depth - d, t.BV05_Z - half, T18 + 2, d + 1, 2 * half))
+        add(key, name, K.cut(K.box(x, T18, Z0, T18, depth, Z1 - Z0), fascia, cross, *over), ply)
     cx, cz = ESTOP
     add("fascia", "EP access panel (18mm ply, rebated to EP sides)", K.cut(fascia, *yholes(FACE - T18, FACE, em.EP_FASCIA_HOLES),
         K.box(cx - t.ESTOP_WINDOW_W / 2, FACE - T18 - 1, cz - t.ESTOP_WINDOW_H / 2, t.ESTOP_WINDOW_W, T18 + 2, t.ESTOP_WINDOW_H)), ply)
     add("cross", "MPPT cross-member (18mm ply, spans EP sides, rebated)", K.cut(cross, *yholes(FACE - T18, FACE, em.MPPT_XM_HOLES)), ply)
-    add("shelf", "Battery shelf (18mm ply, carries pack 2)", K.box(t.BA_X, 0, t.BA_STACK_Z2 - t.BA_SHELF_T, t.BA_PACK_W, t.BA_D, t.BA_SHELF_T), ply, alpha=1.0)
+    add("shelf", "Battery shelf (18mm ply, carries pack 2)", K.box(t.BA_X, T18, t.BA_STACK_Z2 - t.BA_SHELF_T, t.BA_PACK_W, t.BA_D, t.BA_SHELF_T), ply, alpha=1.0)
 
     w, h, d, y = t.IP65_ENCL_W, t.IP65_ENCL_H, t.IP65_ENCL_D, t.IP65_ENCL_YD
     whole = K.box(ENC_X, y, t.IP65_ENCL_Z0, w, d, h)
@@ -108,7 +108,50 @@ def panel():
                 "spray-cheek-hardware-m5-washer", STEEL, "stainless", make="bought", alpha=1.0)
         stack = t.RELAY_PACKER_N * t.M5_WASHER_T + t.RELAY_TAB_T
         J.append(Joint("Relay tab screw", S6, "panel-apron-latch-screws", (x, FACE + stack, zs), (0, -1, 0), [], stack, "cross", t.RELAY_SCREW_BITE, under=("93475A240",)))
+    fixings(out, J)
     return P.build(out, J)
+
+
+def angle(at, a, b, run):
+    """1×1×3/16in angle, heel at `at`, legs along the unit vectors a and b, extruded by the vector `run`."""
+    def leg(p, q):
+        far = [c + t.STEEL_ANGLE_LEG * i + t.STEEL_ANGLE_T * j + r for c, i, j, r in zip(at, p, q, run)]
+        lo = [min(u, v) for u, v in zip(at, far)]
+        return K.box(*lo, *(abs(v - u) for u, v in zip(at, far)))
+    return K.join(leg(a, b), leg(b, a))
+
+
+def fixings(out, J):
+    """The wall studs, the lips' back screws, the cross-member's clips and the battery shelf's angles; every clip screw goes through the steel into the ply."""
+    m, e, back, reg = t.EP_CLIP_SCREW_IN, t.STEEL_ANGLE_T, FACE - T18, "bracket-angle-stock"
+
+    def clip(key, name, solid):
+        out.append(Part(key, name, solid, "steel", reg, ST))
+
+    def screw(name, key, into, at, d):
+        """`at`: center of the hole on the ply face."""
+        J.append(Joint(name, S14, "pclip-screws", tuple(p - e * q for p, q in zip(at, d)), d, [key], e, into, t.EP_CLIP_BITE, hole=t.SMS14_CLR_D))
+    for i, (x, z) in enumerate(t.EP_STUDS):
+        P.wall_stud(out, f"wall-stud-{i}", "EP backboard", x, z, T18, "back")
+    for lip, x in (("lip-l", X0 + T18 / 2), ("lip-r", X1 - T18 / 2)):
+        for z in t.EP_LIP_SCREW_Z:
+            J.append(Joint("Lip screw", S8, "wood-screw-8x2", (x, 0, z), (0, 1, 0), ["back"], T18, lip, t.SKID_BLOCK_SCREW_L - T18, hole=t.WS8_D + 0.3))
+    for i, (x, d, z) in enumerate(em.ep_clips()):
+        key, lip = f"clip-{i + 1}", "lip-l" if d > 0 else "lip-r"
+        clip(key, "MPPT cross-member clip (1×1×3/16in angle)", angle((x, back, z - t.EP_CLIP_L / 2), (d, 0, 0), (0, -1, 0), (0, 0, t.EP_CLIP_L)))
+        screw("Clip screw, cross-member", key, "cross", (x + d * m, back, z), (0, 1, 0))
+        for s in (-1, 1):
+            screw("Clip screw, lip", key, lip, (x, back - m, z + s * t.EP_CLIP_LIP_DZ), (-d, 0, 0))
+    under, (y0, ly), (x0, lx) = t.BA_STACK_Z2 - t.BA_SHELF_T, t.BA_SHELF_SIDE, t.BA_SHELF_BACK
+    clip("shelf-side", "Battery shelf angle, side", angle((t.BA_X, y0, under), (1, 0, 0), (0, 0, -1), (0, ly, 0)))
+    clip("shelf-back", "Battery shelf angle, back", angle((x0, T18, under), (0, 1, 0), (0, 0, -1), (lx, 0, 0)))
+    side, wall = em.battery_shelf_screws()
+    for ys, into, q, d in ((side[0], "shelf", lambda y: (t.BA_X + m, y, under), (0, 0, 1)), (side[1], "lip-l", lambda y: (t.BA_X, y, under - m), (-1, 0, 0))):
+        for y in ys:
+            screw("Shelf angle screw", "shelf-side", into, q(y), d)
+    for xs, into, q, d in ((wall[0], "shelf", lambda x: (x, T18 + m, under), (0, 0, 1)), (wall[1], "back", lambda x: (x, T18, under - m), (0, -1, 0))):
+        for x in xs:
+            screw("Shelf angle screw", "shelf-back", into, q(x), d)
 
 
 def openings():
@@ -176,7 +219,7 @@ def pan(on_wall=True):
     return P.build(out, [])
 
 
-COVERED = (r"EP plywood backing panel|Plywood side lip|MPPT cross-member|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|"
+COVERED = (r"EP plywood backing panel|Plywood side lip|MPPT cross-member|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood"
 
@@ -203,6 +246,6 @@ def build():
 
 
 SWAP = {"old": COVERED, "anchor": ("EP plywood backing panel", "back"),
-        "like": {"lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "shelf": "Battery shelf", "box": "IP65 enclosure",
+        "like": {"lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "MPPT cross-member clip", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
                  "door": "IP65 enclosure", "plate": "IP65 back plate", "estop": "Interior E-stop mounting plate", "packer-F": "Relay F tab packer", "packer-D": "Relay D tab packer",
                  "Busbar": "Busbar (+) mounting screw", "E-stop": "Interior E-stop mounting plate", "Relay": "Relay F tab screw"}}

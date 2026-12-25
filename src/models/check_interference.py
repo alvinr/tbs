@@ -131,7 +131,8 @@ _OFFLINE_KNOWN = [
     (r"Drain-riser lower spine \(18mm ply\)", r"Rear-panel bracket", 3.6, "the spine sits in the angle's open corner"),
     (r"Pump-run support board \(near, 18mm ply\)", r"Support L-bracket \(near,", 18.0, "the board sits in the angle's open corner, against its leg"),
     (r"Station riser P-clip \(draw IBC-1\) shim block", r"Support L-bracket \(far-upper", 9.0, "the block sits in the angle's open corner, on the board"),
-    (r"Cantilever Near 4 \(widened\) plate", r"Plywood side lip \(right", 1.0, "the lip is notched over the plate"),
+    (r"EP plywood backing panel", r"Cantilever Near 4 \(widened\) plate", 9.6, "the board is notched over the plate"),
+    (r"Cantilever Near 4 \(widened\) plate", r"EP plywood backing panel", 9.6, "the board is notched over the plate"),
     (r"Cantilever Near 4 \(widened\) bolt M12", r"EP plywood backing panel", 12.0, "the board is notched round the plate and its bolts"),
 ]
 
@@ -835,6 +836,12 @@ _SANCTIONED_BOLT = [
     ("Spine cleat screw #8", None, "FLOATING",
      "#8 wood screws (90031A205 / 90031A201) between the rear panel or a spine board and an 18mm ply cleat — ply is not in "
      "the structural-member list. Lengths asserted in generate_corridor_water_panel (no tip through the cleat)"),
+    ("EP lip screw #8", None, "FLOATING",
+     "#8 × 2in wood screws (90031A205) from the EP backboard's back into the edge of an 18mm ply side lip — ply is not in the structural-member list"),
+    ("EP clip screw #14", None, "FLOATING",
+     "#14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)"),
+    ("Battery shelf screw #14", None, "FLOATING",
+     "#14 × 3/4in (90190A313) through the shelf's 1×1×3/16in angle into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)"),
     ("Skid block back screw #8", None, "FLOATING",
      "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
      "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),
@@ -901,8 +908,10 @@ _SANCTIONED_BOLT = [
      "HDPE door-skin blind rivet on the exterior face (x=-6, ahead of the beam at x0) — the skin is excluded from the structural solid set so it reads floating; a rivet, not a grip bolt"),
     ("IBC Wall Through-Bolt M12", None, "PROJECT",
      "projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design"),
+    ("Fixed left box wall tab bolt M12", None, "PROJECT",
+     "M12×70 countersunk (bolt-m12x70-flush) through the 1/4in tab + 30mm corrugation + 8mm outside plate; the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design"),
     ("FP far-left bolt M12", None, "PROJECT",
-     "M12×75 (bolt-m12x75) through the 3/8in flange + 30mm corrugation + 5/16in exterior plate: ~10mm (5.7 threads) past the nut; "
+     "M12×55 (bolt-m12x55) through the 3/8in flange + 30mm corrugation into the tapped 1/2in exterior plate, tip 2mm inside its outer face; "
      "the 30mm wall shell is not in the structural solid set, so the check reads it as projection — by design"),
     ("Thumb screw", None, "PROJECT", "muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design"),
     ("Rail fixing bolt", None, "PROJECT", "rail-fixing bolt — the projecting stem is thread length, by design"),

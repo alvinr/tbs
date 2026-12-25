@@ -505,7 +505,7 @@ def sheet19():
     p.lead(tx + 149, t.DOOR_TAB_T, G + 22, y + 92, "WALL TAB ¼ × 4in A36, 4mm fillet\non the room side, ends returned")
     bx = t.DOOR_TAB_BOLT_X
     p.lead(bx + 16, -18, G + 32, y + 6, "CRUSH SLEEVE, cut to\nthe corrugation hollow")
-    p.lead(bx + 50, -t.WALL_T - 4, G - 34, y - 3, "2× M12×75 per tab (91280A734),\n60mm apart (Z), heads outside in\nsealant; plate 100 × 100 × 8mm")
+    p.lead(bx + 50, -t.WALL_T - 4, G - 34, y - 3, "2× M12×70 countersunk per tab (91263A945),\n60mm apart (Z), heads flush outside, in\nsealant; plate 100 × 100 × 8mm")
     p.lead(-40, -40, X - 38, y - 3, "container CORNER POST (assumed): no fixings,\nbut it must stop by X0", color="#C02020")
     p.lead(-34, t.DOOR_REVEAL + 2, X - 12, y + 80, "near STILE,\n4mm gap to the\npost: sealant", ha="right")
     # the sill screw and the tie bolt

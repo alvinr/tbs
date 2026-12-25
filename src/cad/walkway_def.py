@@ -128,7 +128,7 @@ def bracket(add, J, key, x, near, wide, trans=False, wall=None, sleeves=True, sh
         add(f"{key}-tweld", "Transition plate weld", K.join(*(F.fillet("y", (x + q * t.WALKWAY_TRANSITION_PLATE_W / 2, az + AH), q * TPT, TPT, face, s * run) for q in (-1, 1))), "steel", "", WELD, make="weld")
     add(f"{key}-gusset", f"{name}, gusset", F.across("x", [(face, 0), (face, az), (y0 + s * t.WALKWAY_GUSSET_REACH, az)], x - th / 2, th), "steel", reg, ST)
     out = -WALL if near else t.C_WID + WALL
-    rw, rh, rt = t.WALKWAY_REINF_W, t.WALKWAY_REINF_H, t.WALKWAY_REINF_T
+    rw, rh, rt = t.WALKWAY_REINF_W, t.WALKWAY_REINF_H, t.walkway_reinf_t(x) if shared else t.WALKWAY_REINF_T
     span = t.walkway_reinf_span(x) if shared else (x - rw / 2, x + rw / 2)
     reinf = f"{key}-reinf" if span else f"{key[:-1]}{int(key[-1]) - 1}-reinf"
     if span:
@@ -144,15 +144,15 @@ def bracket(add, J, key, x, near, wide, trans=False, wall=None, sleeves=True, sh
     add(f"{key}-w-reinf", "Weld WW4", K.join(*(I.fillet((x + e * (rw - crest) / 2 - n / 2, out, z), (0, -s, 0), (0, 0, d), (n, 0, 0), q) for e in ((-1, 1) if span else (1,)) for z, d in zip(zs, (-1, 1)))), "steel", "", WELD, make="weld")
     dx, zlo, zhi = (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO_WIDE, t.WALKWAY_BRACKET_UPPER_BOLT_Z) if wide else (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO, t.WALKWAY_BRACKET_UPPER_BOLT_Z)
     pts = [(-dx, zlo), (dx, zlo)] + ([(-dx, zhi), (dx, zhi)] if wide else [(0, zhi)])
-    wall_bolts(add, J, key, [(x + a, b) for a, b in pts], near, rt, th, [reinf, wall, f"{key}-plate"], "Bracket wall bolt (WF2)" if wide else "Bracket wall bolt (WF1)", sleeves=sleeves)
+    wall_bolts(add, J, key, [(x + a, b) for a, b in pts], near, rt, th, [reinf, wall, f"{key}-plate"], "Bracket wall bolt (WF2)" if wide else "Bracket wall bolt (WF1)", sleeves=sleeves, flush=shared and t.behind_folded_door(x))
 
 
-def wall_bolts(add, J, key, pts, near, t_out, t_in, through, name, shims=t.WALL_BOLT_HEAD_SHIMS, sleeves=True):
+def wall_bolts(add, J, key, pts, near, t_out, t_in, through, name, shims=t.WALL_BOLT_HEAD_SHIMS, sleeves=True, flush=False):
     s, y0 = (1, 0) if near else (-1, t.C_WID)
     for n, (x, z) in enumerate(pts, 1):
         if sleeves:
             add(f"{key}-sleeve-{n}", "Crush sleeve (WF6)", F.cyl("y", x, y0 - s * SHEET, z, t.WALL_SLEEVE_OD / 2, -s * t.WALL_SLEEVE_L, t.WALL_SLEEVE_ID / 2), "steel", "walkway-wall-sleeve", SLEEVE)
-        J.append(Joint(name, "91280A734", "bolt-m12x75", (x, y0 - s * (WALL + t_out), z), (0, s, 0), [q for q in through if q], t_out + WALL + t_in, under=(WASHER,) * (1 + shims), back=KIT, hole=HOLE))
+        J.append(Joint(name, *(("91263A945", "bolt-m12x70-flush") if flush else ("91280A734", "bolt-m12x75")), (x, y0 - s * (WALL + t_out), z), (0, s, 0), [q for q in through if q], t_out + WALL + t_in, under=() if flush else (WASHER,) * (1 + shims), back=KIT, hole=HOLE))
 
 
 def corrugated(x, near, z1, x0, x1, z0=0):

@@ -196,7 +196,7 @@ flexible coiled cable (with swing slack) from the fixed door frame (Circuit B).*
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Duct penetration X | <!-- BEGIN cdm:EVAP_DUCT_X -->1,000<!-- END cdm:EVAP_DUCT_X -->mm | `EVAP_DUCT_X` |
+| Duct penetration X | <!-- BEGIN cdm:EVAP_DUCT_X -->1,330<!-- END cdm:EVAP_DUCT_X -->mm | `EVAP_DUCT_X` |
 | Duct penetration Z | <!-- BEGIN cdm:EVAP_DUCT_Z -->1,900<!-- END cdm:EVAP_DUCT_Z -->mm | `EVAP_DUCT_Z` |
 | Duct diameter | <!-- BEGIN cdm:EVAP_DUCT_D -->200<!-- END cdm:EVAP_DUCT_D -->mm | `EVAP_DUCT_D` |
 | Cooler body W×D×H | 508×254×711mm; stowed with its depth along X (`EVAP_STOW_L`/`_W`) | `EVAP_W`/`EVAP_D`/`EVAP_H` |

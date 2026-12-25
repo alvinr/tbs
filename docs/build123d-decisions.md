@@ -413,7 +413,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The plan folds them back along the walls; the light-trap model swings them flat in the door plane.
 - **Choices:** (a) folded back; (b) flat.
 - **Recommendation:** (a): that is how they are held open.
-- **Now:** waiting for decision 56. Folded right back, the near door runs into the cooler's duct and both doors touch bolt heads, so neither model has been changed yet.
+- **Now:** agreed with decision 56 (doors right back, cooler opening moved); built with it.
 
 ### 38. Overview model: show the spray pole only in a separate wash scene
 
@@ -566,7 +566,12 @@ Each has a before/after picture; the path is under *Details*.
   - Bracket strength does not change: the arms set the 1.80 and 1.70 margins, not the wall bolts or the outside plates.
 - **Other choice:** leave the heads and let the doors stand about 3° off the wall (about 55mm at the free edge). They would not reach their fixing.
 - **Hold-back fixing:** nothing in the project's reports or spec sheets describes it, so it isn't drawn. Measure it, and the real gap behind the doors, on the container.
-- **Now:** doors right back, outside position and flush bolts behind both doors agreed; nothing built yet. Choose A, B or C for the light trap, and yes or no to the 5/16in bracket plates and the tapped film-rail plates.
+- **Countersunk bolt:** McMaster [91263A945](https://www.mcmaster.com/91263A945/), M12 × 70mm, zinc-plated alloy steel, 8mm hex, $10.60 per pack of 5 (checked 2026-12-25). The head is Ø24.00 × 6.5mm deep, so a 5/16in plate keeps 1.4mm behind it; a 1/4in plate is still too thin. 25 are needed: 5 packs, $53.00, no spares.
+- **Bolt strength:** class 10.9, read from the McMaster product page (2026-12-25); the PDF drawing does not state it. The 90 N·m wall-bolt torque stands: it puts about 37.5kN in the bolt, and a published table for this reduced-strength countersunk type gives about 97 N·m and 44kN for M12 class 10.9 ([Engineers Edge, ISO 10642](https://engineersedge.com/hardware/countersunk_screws_torque_table_13477.htm)). A class 8 M12 nut is proof-loaded to 74.2kN ([Engineering ToolBox](https://www.engineeringtoolbox.com/metric-nut-proof-load-d_2029.html)); the drawing of nut 90591A181 gives no class. The bolt head is held with an 8mm hex key while the nut is tightened.
+- **Film-rail flanges, decided:** threaded plate, as in the 3D picture. 8 bolts M12×55, McMaster [91280A727](https://www.mcmaster.com/91280A727/), class 8.8, fully threaded, $13.90 per pack of 10 (checked 2026-12-25). Its drawing does not state the finish; the other 91280A parts are listed as zinc, so confirm zinc when ordering.
+- **Tightening them:** 60 N·m with Loctite 243, not 90. At 90 N·m the A36 plate's threads would be within about 5% of yield; at 60 they keep a factor of 1.6, and the clamp is still more than 30 times the working load.
+- **Spares:** none for the 25 countersunk bolts, as decided; 2 for the M12×55.
+- **Now:** built. B for the light trap and panel, doors right back, flush bolts, 5/16in outside plates on the two walkway bracket stations behind the doors, threaded plates on the far film rails. Checkpoint 2 measures the gap behind both folded doors, the hold-back fixing and the stay plate before any of these plates are cut.
 
 ### 57. Electrical backboard to the wall
 
@@ -575,7 +580,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Move the board onto the flats, with everything on it 18mm further into the room, and hold it on 8 M6×30 weld studs (4 on each of the 2 flats behind it), each with an Ø18 washer and a nyloc nut. No hole goes through the wall. The board is drilled after the flats are measured. On the current model the move clears everything except three small things, which I would change with it: the lip's notch for the BV-05 handle (1.3mm deeper), the cable riser's bottom end, and the board's notch over a walkway plate.
 - **Load:** About 50kg with both packs. At 0.8g along the wall that is 49N per stud, plus about 60N of pull. I assumed only 1,000N per stud on the 1.6mm sheet; pull-test one on scrap first.
 - **To buy:** M6×30 weld studs, one 100-pack for 57 and 69 (est. $20–35). The stud-welder rental is already listed.
-- **Now:** nothing changed yet.
+- **Now:** built as proposed: the board on the inner flats, 8 weld studs, everything on it 18mm further into the room. Positions are on electrical Sheet 5.
 
 ### 58. Side lips to the backboard
 
@@ -584,7 +589,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). #8 × 2in flat-head wood screws (`wood-screw-8x2`) from the back of the board, heads flush, 192mm apart, 16 in all, on a glue line. They go in before the board is hung.
 - **Load:** About 20kg on the left lip at 0.8g: 20N per screw against about 370N in plywood edge.
 - **To buy:** None: 22 of the 100-pack used.
-- **Now:** nothing changed yet.
+- **Now:** built as proposed, 8 screws per lip at 186mm.
 
 ### 59. Fascia and MPPT cross-member to the lips
 
@@ -593,7 +598,8 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 8 clips cut from 1×1×3/16in angle, 50mm long and tapped M6, each on the lip's inside face with 2 #14 × 3/4in screws (`pclip-screws`). M6×25 pan-head screws (`panel-machine-screws`) go through the fascia and cross-member from the front, 4 each.
 - **Load:** A 200N pull on a switch handle is 50N per screw.
 - **To buy:** None: 0.4m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`), which has over 0.8m spare.
-- **Now:** nothing changed yet.
+- **Now:** the cross-member is built your way: four 50mm angle clips behind it, screwed through the steel into the ply. The fascia is not built: once the panel is wired, cables and the charger block the screws behind it.
+- **To decide (fascia):** (A) recommended: 4 clips in the front corners, all screws turned from the room; the far-side lip gets 30mm deeper beside the fascia, and the fascia is cut to fit between the lips. (B) the clips behind, as first described: hidden, but the fascia could not come off once wired.
 
 ### 60. Battery shelf
 
@@ -602,7 +608,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 1×1×3/16in angle under the left edge (200mm) and the back edge (100mm), with 10 #14 × 3/4in screws: 5 up into the shelf, 3 into the lip, 2 into the backboard.
 - **Load:** 9.7kg at a 2g bump is 190N, or 38N per screw. The load sits right on the line between the two supports' ends, so the upward screws also stop the free corner dipping.
 - **To buy:** None: 0.3m from the same stick as 59.
-- **Now:** nothing changed yet.
+- **Now:** built as proposed: two angles, 10 #14 screws.
 
 ### 61. Battery packs
 

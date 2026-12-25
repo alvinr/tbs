@@ -282,6 +282,7 @@ def skate_guide_check(P_N=None):
 
 
 RHO_6061 = 2700e-9                    # kg/mm³
+SY_A36 = 250.0                        # MPa — tapped exterior plate yield
 SY_CORTEN = 345.0                     # MPa — container wall sheet yield (weathering steel)
 SHOCK_G = 2.0                         # downward transport / handling shock, as C5's uplift basis
 M8_PROOF_N, M12_PROOF_N = 36.6 * 450.0, 84.3 * 580.0   # N — M8 A2-70 seat screw; M12 class 8.8 wall bolt (stress area × proof stress)
@@ -324,9 +325,14 @@ def stub_joint_check(P_N=None):
     hc = c.WALL_SLEEVE_L / 2                              # corrugation half-depth; half the sheet lies in the two flats, half in the slopes
     s_wall = c.CONTAINER_WALL_SHEET_T * hc * (0.5 + 0.5 / 3)
     sig_wall = M / 2 / (s_wall * (c.FP_FAR_FLANGE_X[1] - c.FP_FAR_FLANGE_X[0]))
-    r = dict(P=P, M_Nm=M / 1000, T=T, sf_screw=M8_PROOF_N / T, sf_flange=SY_6061 / sig_fl, sf_cope=SY_6061 / sig_cope,
+    # the exterior plate's own M12 threads (internal-thread shear area, ISO 898 / FED-STD-H28 form) under the tightening preload
+    pitch, d_min, d2_max = 1.75, 11.701, 11.063
+    a_thr = math.pi / pitch * d_min * (pitch / 2 + 0.57735 * (d_min - d2_max)) * c.FP_FAR_THREAD_ENG
+    preload = c.FP_FAR_BOLT_TORQUE * 1000 / (0.2 * c.M12_D)
+    sf_thread = 0.577 * SY_A36 * a_thr / preload
+    r = dict(preload=preload, sf_thread=sf_thread, P=P, M_Nm=M / 1000, T=T, sf_screw=M8_PROOF_N / T, sf_flange=SY_6061 / sig_fl, sf_cope=SY_6061 / sig_cope,
              sf_weld=WELD_ALLOW_E70 / sig_weld, t_bolt=t_bolt, sf_bolt=M12_PROOF_N / t_bolt, sig_wall=sig_wall, sf_wall=SY_CORTEN / sig_wall)
-    assert min(r["sf_flange"], r["sf_cope"], r["sf_weld"]) >= 1.3 and r["sf_screw"] >= 3 and r["sf_bolt"] >= 5 and r["sf_wall"] >= 3, f"far-left stub joint margin: {r}"
+    assert min(r["sf_flange"], r["sf_cope"], r["sf_weld"]) >= 1.3 and r["sf_screw"] >= 3 and r["sf_bolt"] >= 5 and r["sf_wall"] >= 3 and r["sf_thread"] >= 1.5 and preload > 5 * t_bolt, f"far-left stub joint margin: {r}"
     return r
 
 
@@ -379,7 +385,7 @@ def main():
     j = stub_joint_check(P)
     print(f"\nC6 — FAR-LEFT STUB JOINT (skate at the cut, {SHOCK_G:g} g): {j['P']:.0f} N → {j['M_Nm']:.0f} N·m at the flange; outer M8 {j['T']:.0f} N (SF {j['sf_screw']:.0f}); "
           f"rail flange under its head SF {j['sf_flange']:.1f}; coped section SF {j['sf_cope']:.1f}; seat + gusset weld SF {j['sf_weld']:.1f}; "
-          f"upper M12 {j['t_bolt']:.0f} N each (SF {j['sf_bolt']:.0f}); wall sheet {j['sig_wall']:.0f} MPa (SF {j['sf_wall']:.0f})")
+          f"upper M12 {j['t_bolt']:.0f} N each (SF {j['sf_bolt']:.0f}); tapped plate threads SF {j['sf_thread']:.1f} at {c.FP_FAR_BOLT_TORQUE} N·m ({j['preload'] / 1000:.0f} kN); wall sheet {j['sig_wall']:.0f} MPa (SF {j['sf_wall']:.0f})")
 
     print("\nRendering review sheet:")
     render_png()

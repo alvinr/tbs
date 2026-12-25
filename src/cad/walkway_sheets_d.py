@@ -40,7 +40,7 @@ def sheet9():
     for hx, hy, hr in t.NEAR_GRATE_HOLES:
         v.circle(hx, hy, hr, ec=RED, lw=1.4, zorder=15)
     eq0, eq1 = min(t.EP_X, t.BA_X), max(t.EP_X + t.EP_W, t.BA_X + t.BA_W)
-    v.rect(eq0, 0, eq1 - eq0, t.BA_D, fc="none", ec="#40607A", lw=1.2, ls="--", zorder=15)
+    v.rect(eq0, 0, eq1 - eq0, t.BA_FRONT_YD, fc="none", ec="#40607A", lw=1.2, ls="--", zorder=15)
     v.text((eq0 + eq1) / 2, t.BA_D - 30, "EP PANEL + BATTERY\n(wall-mounted, stacked)", fs=6, color="#2F4A60", bg=True)
     b = dict(fs=6.4, **BOX)
     v.text(x0 + 30, 690, "PROCESSING TRAY (runs on under the deck to Yd80)", fs=6.6, color="#4A7898", ha="left", style="italic")

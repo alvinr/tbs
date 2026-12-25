@@ -203,7 +203,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
-- [ ] 1.3.1 — Open and secure the **cargo doors**.
+- [ ] 1.3.1 — Swing both **cargo doors** right back against the side walls and secure them.
 - [ ] 1.3.2 — Back off both **jam nuts**, then slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.3 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
 - [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom panel eye and stow the **stay**.
@@ -724,6 +724,7 @@ fine Prussian blue particles irritate skin and eyes.
 | Quarterly | Check accumulator pre-charge pressure (should hold 30 PSI) |
 | Quarterly | Inspect check valves CV-1 (X1 fill line) and CV-2 / CV-3 (the two waste legs, at the foot of the drain-riser spine) for proper seating |
 | Annually | Inspect plywood panel for delamination or moisture damage; reseal if needed |
+| When a far-left film-rail bracket comes off or goes back | Two people. Swing the far cargo door clear. One holds the outside plate from outside (it has the threads, there are no nuts); the other turns the four bolts from inside. Refit with fresh sealant and Loctite 243, 60 N·m |
 
 **Filter replacement:** with the master pump switch off (P-04 stopped), set 3W-DV-02 to Waste so nothing flows to the filters. Place a bucket under the housing. Turn the sump
 bowl counter-clockwise with the Big Blue wrench (included with the housing). Remove the spent

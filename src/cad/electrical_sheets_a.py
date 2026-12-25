@@ -10,6 +10,7 @@ import ibc_def as I
 import sheet as S
 import tbs_constants as t
 import vent_sheets as VS
+from tbs_drawing import fmt_dia
 import waterpanel_def as W
 import waterpanel_sheets as WS
 from electrical_sheets_b import Sheet
@@ -150,7 +151,7 @@ def sheet5():
     labels(v, False)
     L = x - 5
     WS.column(v, L, [
-        (t.EP_RISER_X, 1580, "40×25 PVC riser trunk\non the wall (behind the\nMPPT) → ceiling: Cct\nA, B, C, D, F", GREY),
+        (t.EP_RISER_X, 1580, "40×25 PVC riser trunk,\nbehind the MPPT, then up\nthe wall → ceiling: Cct\nA, B, C, D, F", GREY),
         (D.X1 - 5, 1300, "18mm side lip", PLYC),
         (D.ESTOP[0], D.ESTOP[1], "interior E-stop\non its steel plate", RED),
         (t.EP_NEG_LANE_X, 850, "(−) 2/0 riser", C_OUT),
@@ -174,10 +175,10 @@ def sheet5():
         (D.FACE - 6, 1420, "MPPT cross-\nmember", PLYC),
         (t.IP65_ENCL_YD + t.IP65_ENCL_D, 1260, "IP65 box", GREY),
         (D.FACE - 6, 980, "fascia", PLYC),
-        (150, D.ESTOP[1] + 4, "E-stop", RED),
-        (t.INVERTER_D, 330, "inverter", GREY),
+        (150 + t.EP_FACE_YD, D.ESTOP[1] + 4, "E-stop", RED),
+        (t.EP_FACE_YD + t.INVERTER_D, 330, "inverter", GREY),
         (em.EP_SPLASH_D - 25, 700, "splash lip\nbeyond", PLYC),
-        (20, t.EP_POST_Z + 60, "contactor", RED)], fs=6)
+        (t.EP_FACE_YD + 20, t.EP_POST_Z + 60, "contactor", RED)], fs=6)
 
     k2, x2, z0, y2 = 1 / 2.2, 296, 1026, 118
     d = s.view(x2, y2, 440 * k2, 548 * k2, k2, D.X1 + 8, z0, None, look="near")
@@ -210,30 +211,34 @@ def sheet5():
     s.table(x2 - 40, 107, [0, 14, 60, 80, 102], ["POS", "CIRCUIT", "FUSE", "WIRE", "LOAD"], [[a, b, c, e, f"{q:g} W"] for a, b, c, e, q in FUSES], pitch=4.8, fs=6.2, w=120)
     s.text(x2 - 40, 110.5, "FUSE SCHEDULE — BLUE SEA 5026", fs=7.4, bold=True, va="bottom")
     px, pz = em.BUS_X0 + t.BUSBAR_HOLE_INSET, t.EP_H_LO + t.BUSBAR_POS_DZ + t.BUSBAR_H / 2
-    q = s.view(434, 62, 36, 38, 1, 6, pz - 19, None, look="left")
+    q = s.view(434, 69, 36, 32, 1, 6 + t.EP_FACE_YD, pz - 16, None, look="left")
     s.text(452, 106, "DETAIL 1 — BUSBAR SCREW (1:1)", fs=6.6, bold=True, ha="center")
     q.cut(px, [p.key for p in parts if p.key.startswith(("plate", "Busbar (+)"))], fasteners=False)
     VS.pins(q, "Busbar (+) screw")
-    q.lead(29, pz + 10, 476, 97, "busbar base", fs=6)
-    q.lead(24, pz - 12, 476, 66, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
-    q.lead(33, pz, 476, 84, "M5×16 zinc pan\nhead; washer +\nnyloc behind", fs=6)
+    q.lead(29 + t.EP_FACE_YD, pz + 10, 476, 97, "busbar base", fs=6)
+    q.lead(24 + t.EP_FACE_YD, pz - 12, 476, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
+    q.lead(33 + t.EP_FACE_YD, pz, 476, 84, "M5×16 zinc pan\nhead; washer +\nnyloc behind", fs=6)
     rx, rz = em.RM_X0 + t.RELAY_CX[0], em.RM_TOP + t.RELAY_TAB_L - t.RELAY_TAB_HOLE_IN
-    q = s.view(434, 20, 36, 30, 1, 80, rz - 19, None, look="left")
-    s.text(452, 54, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")
+    q = s.view(434, 28, 36, 30, 1, 80 + t.EP_FACE_YD, rz - 19, None, look="left")
+    s.text(452, 62, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")
     q.cut(rx, [p.key for p in parts if p.key.startswith(("cross", "Relay F mounting", "Relay block", "packer-F"))], fasteners=False)
     VS.pins(q, "Relay tab screw")
-    q.lead(103, rz - 4.5, 476, 28, f"{t.RELAY_PACKER_N} M5 washers\npack it out", fs=6)
-    q.lead(108, rz + 1, 476, 42, "#6 × 5/8in screw,\nM5 washer", fs=6)
+    q.lead(103 + t.EP_FACE_YD, rz - 4.5, 476, 36, f"{t.RELAY_PACKER_N} M5 washers\npack it out", fs=6)
+    q.lead(108 + t.EP_FACE_YD, rz + 1, 476, 50, "#6 × 5/8in screw,\nM5 washer", fs=6)
     s.notes(["NOTES",
              "· Feed: Battery (+) → 200A MRBF → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
              "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
              "· Charge: PV array → MPPT 100/50 → busbars. Ratings per Sheet 1. Reach-optimized, on a plywood backboard cut from the chem-shelf sheet.",
-             "· Cct E: 6006 disconnect (3rd in the row) + 40A 5005 ANL below the fascia → inverter, 8 AWG."],
+             "· Cct E: 6006 disconnect (3rd in the row) + 40A 5005 ANL below the fascia → inverter, 8 AWG.",
+             f"· Backboard on the wall's inner flats: {len(t.EP_STUDS)}× M6 × 30 CD weld studs (X{t.EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[0][0])}; X{t.EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[-1][0])}), {fmt_dia(t.WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
+             f"· Side lips: {len(t.EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(t.EP_LIP_SCREW_Z[0])} up at {fmt_mm(t.EP_LIP_SCREW_Z[1] - t.EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
+             f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(t.EP_CLIP_L)}, in the corners behind it at Z{t.EP_XM_CLIP_Z[0]} and {t.EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
+             f"· Battery shelf on two angles of the same stock: {fmt_mm(t.BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(t.BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all."],
             ["MOUNTING",
              f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×16 zinc pan head through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
              f"· The fascia and the MPPT cross-member span the side lips and seat {fmt_mm(D.REBATE)} into each; the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              "· 2× 100Ah Mini packs, stacked (pack 2 on a ply shelf). The backboard is notched over the walkway cantilever's wall plate.",
-             "· Board positions are the 3D model's, with the backboard's back 18mm behind the wall's inner flats; the wall is left out of the section."])
+             "· Board positions are the 3D model's; the wall is left out of the section."])
     return s
 
 

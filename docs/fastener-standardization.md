@@ -28,7 +28,9 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 
 | Family | Shared SKU | Carries |
 |---|---|---|
-| M12 wall bolt | **M12×75 Gr.8.8 zinc PT, 91280A734** (11 × 10-pack) — the ONE wall-bolt length | IBC WH 16, film saddles 20 + far-left 8, walkway WF1/WF2 53 + WF3 12; 2 shim washers under the head (exterior) where the grip suits a 70 so the inside stick-out is unchanged (`WALL_BOLT_HEAD_SHIMS`) |
+| M12 wall bolt | **M12×75 Gr.8.8 zinc PT, 91280A734** (8 × 10-pack) — the one nutted hex wall-bolt length | IBC WH 16, film saddles 12, walkway WF1/WF2 40 + WF3 12; 2 shim washers under the head (exterior) where the grip suits a 70 so the inside stick-out is unchanged (`WALL_BOLT_HEAD_SHIMS`) |
+| M12 flush wall bolt | **M12×70 countersunk, class 10.9 zinc, 91263A945** (5 × 5-pack) | every wall bolt behind the folded cargo doors: light-trap wall tabs 4, near left film saddles 8, walkway brackets 13 |
+| M12 far-rail bolt | **M12×55 Gr.8.8, fully threaded, 91280A727** (1 × 10-pack) | far-left film-rail brackets 8, into their tapped ½in exterior plates |
 | M12 nut lock | plain nut 90591A181 + split 91202A246 | every M12 through-bolt incl. the CJ (the class-10 nyloc retired) |
 | M12 pivot | M12×45 91280A722 | pivot floor plate 4 + roof-bracket cap 3 (the M12×40 25-pack retired) |
 | M10 hex | M10×50 Gr.8.8 zinc 91280A642 | door-frame header plate 8 + tie bolt 1 + pivot roof bracket 3 |

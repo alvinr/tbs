@@ -130,7 +130,7 @@ def doors(add, stand="closed"):
         if stand == "closed":
             body = K.box(x, t.DOOR_REVEAL if k == "near" else W - t.DOOR_REVEAL - leaf, 0, T, leaf, t.DOOR_OPENING_H)
         else:
-            body = K.box(EX0, EY0 - 10 - T if k == "near" else EY1 + 10, 0, leaf, T, t.DOOR_OPENING_H)
+            body = K.box(EX0, t.CARGO_DOOR_FOLD_YD - T if k == "near" else W - t.CARGO_DOOR_FOLD_YD, 0, leaf, T, t.DOOR_OPENING_H)
         add(f"door-{k}", "Cargo door leaf", body, **kind)
 
 

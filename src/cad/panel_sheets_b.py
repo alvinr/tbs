@@ -41,7 +41,7 @@ def frame_ga(n, look, subtitle, scale, head):
     near, far = ((135, "right"), (482, "left")) if inside else ((423, "left"), (76, "right"))
     lab = lambda col, x, z, py, q, **c: v.lead(x, z, col[0], py, q, ha=col[1], **c)
     lab(near, t.HP_BOX_BOLT_YD, t.HP_BOX_BOLT_ZS[-1], 381, f"{len(t.HP_BOX_BOLT_ZS)}× M8×{t.HP_BOX_BOLT_L} box → stile bolts: through the\nframe stile + a {fmt_mm(t.HP_EPDM_GAP)} spacer sleeve (EPDM zone)\ninto a weld nut inside the box wall")
-    lab(near, 3, t.DOOR_TAB_ZS[1] + 40, 344, f"2× ¼in WALL TABS at the latches\n(edge-on): box → near side wall, 2× M12×75\neach. TIE BOLT M10×50 at Yd{t.DOOR_TIE_YD}, Z{t.DOOR_TIE_Z}:\nheader plate → box (Sheet 19)")
+    lab(near, 3, t.DOOR_TAB_ZS[1] + 40, 344, f"2× ¼in WALL TABS at the latches\n(edge-on): box → near side wall, 2× M12×70\neach. TIE BOLT M10×50 at Yd{t.DOOR_TIE_YD}, Z{t.DOOR_TIE_Z}:\nheader plate → box (Sheet 19)")
     lab(near, D.YS0 + 20, 1560, 300, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\neyes are on the near bay beams, Sheet 17)")
     lab(near, 90, 1010, 256, f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(D.FD)} × {fmt_mm(D.FY)} × {fmt_mm(D.FB)} wall (Yd0–{D.FY}),\nZ{ZS}–{ZT}; ends {fmt_mm(t.HP_CUT_GAP)} short of the swing stile\n(EPDM bulb). Exterior wall seals on the EPDM\nagainst the fixed door frame's stile (Sheet 19).")
     lab(near, t.HP_LATCH_YD - 20, t.HP_LATCH_ZS[0] - 28, 196, "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)")

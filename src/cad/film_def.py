@@ -144,9 +144,9 @@ def rail(c, P, J, ghost):
         saddle(c, t.C_WID, P, J, "rail")
 
 
-def wall_bolts(J, tag, ends, spec_wall, d, through, shims=1):
+def wall_bolts(J, tag, ends, spec_wall, d, through, shims=1, flush=False):
     grip = t.WALL_T + sum(spec_wall)
-    bolt_row(J, ends, f"{tag} wall bolt", "91280A734", "bolt-m12x75", d, through, grip, under=("91166A290",) * shims, back=KIT, hole=13.5, moves=False)
+    bolt_row(J, ends, f"{tag} wall bolt", *(("91263A945", "bolt-m12x70-flush") if flush else ("91280A734", "bolt-m12x75")), d, through, grip, under=() if flush else ("91166A290",) * shims, back=KIT, hole=13.5, moves=False)
 
 
 def sleeve(P, key, x, z, near):
@@ -177,7 +177,7 @@ def saddle(c, wall, P, J, on, liftout=False):
     welds += [K.bar([(x + q * pt / 2, face, bot + f), (x + q * (pt / 2 + f), face, bot + f), (x + q * pt / 2, face + s * f, bot + f)], (0, 0, gh - 2 * f)) for q in (-1, 1)]
     add("weld", f"Saddle welds ({c.tag} {end})", K.join(*welds), "steel", "", "#CC4422", make="weld")
     ends = [(x + a, wall - wt - s * pt, jt - t.FP_JOINT_BOLT_EDGE - b) for a in (-t.FP_SADDLE_BOLT_DX, t.FP_SADDLE_BOLT_DX) for b in (t.FP_SADDLE_BOLT_DZ, 0)]
-    wall_bolts(J, c.tag, ends, (pt, pt), (0, s, 0), [g + "ext", f"wall-{end}", g + "back"], shims=1 + t.WALL_BOLT_HEAD_SHIMS)
+    wall_bolts(J, c.tag, ends, (pt, pt), (0, s, 0), [g + "ext", f"wall-{end}", g + "back"], shims=1 + t.WALL_BOLT_HEAD_SHIMS, flush=t.behind_folded_door(x))
     for n, (a, _, b) in enumerate(ends):
         sleeve(P, g + f"sleeve-{n}", a, b, near)
     rail_key, w = f"{c.tag}-rl-{on}", t.FP_RAIL_WALL_T
@@ -211,13 +211,13 @@ def far_flange(c, P, J):
     x0, x1 = (c.cx + q for q in t.FP_FAR_FLANGE_X)
     z0 = jt - t.FP_FAR_FLANGE_H
     add("flange", f"Far flange ({c.tag})", bx(x0, x1, yf, t.C_WID, z0, jt), "steel", "wall-seat-saddle-10mm", ST)
-    add("ext", f"Far exterior plate ({c.tag})", bx(x0, x1, out, out + et, z0, jt), "steel", "wall-seat-saddle-8mm", ST)
+    add("ext", f"Far exterior plate ({c.tag})", bx(x0, x1, out, out + t.FP_FAR_EXT_T, z0, jt), "steel", "far-ext-plate-13mm", ST)
     add("seat", f"Stub seat ({c.tag})", bx(c.cx - sw / 2, c.cx + sw / 2, yf - sl, yf, c.zb - st, c.zb), "steel", "wall-seat-saddle-10mm", ST)
     add("gusset", f"Stub gusset ({c.tag})", triangle(c.cx, et, yf, yf - sl, c.zb - st, t.FP_STUB_GUSSET_H), "steel", "wall-seat-saddle-8mm", ST)
     f = WELD_LEG
     add("weld", f"Stub seat welds ({c.tag})", K.join(*(fillet("x", (yf, c.zb - st), -f, -f, a, sw / 2 - et / 2) for a in (c.cx - sw / 2, c.cx + et / 2))), "steel", "", "#CC4422", make="weld")
     ends = [(c.cx + a, yf, jt - t.FP_JOINT_BOLT_EDGE - b) for a in t.FP_FAR_BOLT_X for b in (t.FP_FAR_BOLT_DZ, 0)]
-    wall_bolts(J, c.tag, ends, (ft, et), (0, 1, 0), [g + "flange", "wall-far", g + "ext"])
+    bolt_row(J, ends, f"{c.tag} wall bolt", "91280A727", "bolt-m12x55", (0, 1, 0), [g + "flange", "wall-far"], ft + t.WALL_T, g + "ext", under=("91202A246", "91166A290"), hole=13.5, moves=False, wall=t.FP_FAR_EXT_T)
     for n, (a, _, b) in enumerate(ends):
         sleeve(P, g + f"sleeve-{n}", a, b, False)
     bolt_row(J, [(c.cx, yf - y, c.zb + t.FP_RAIL_WALL_T) for y in t.FP_BR_SEAT_SCREW_YD], f"{c.tag} seat screw", "92125A280", "fp-br-rail-screw", (0, 0, -1), [c.tag + "-rl-stub"], t.FP_RAIL_WALL_T, g + "seat", moves=False)

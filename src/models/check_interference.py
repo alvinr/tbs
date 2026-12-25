@@ -821,6 +821,8 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Hood rod M6", None, "PROJECT",
+     "power-panel cover hood: the rod is the standoff — clamped at the face plate by its cap nut and inner nut, it runs on 90mm to the nut on the hood's back"),
     ("Stay bolt M16", None, "PROJECT",
      "M16×90 (22TL84) on the 55.4mm stay grip (two 1/2in plates + the 30mm corrugation): ~10mm (5 threads) past the nut by design — the next stock length, M16×80, falls 0.2mm short of the nut"),
     ("Cheek Wing Bolt", "Cheek Wing Nyloc", "EDGE",

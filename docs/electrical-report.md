@@ -138,7 +138,7 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 
 | Parameter | Specification |
 |-----------|--------------|
-| Box | Mild-steel recessed pan: 3mm face plate 17mm inside the wall's inner face, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate |
+| Box | Mild-steel recessed pan: 3mm face plate 17mm inside the wall's inner face, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate, on 4 M6 rods bolted through it: a cap nut on a bonded sealing washer outside, a washer + nyloc nut at the plate and at the hood |
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
 | Shore power | 1 × NEMA 5-15P weatherproof flanged inlet (male) |
 | Cooler output | 1 × NEMA 5-15R weatherproof duplex + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6) |
@@ -371,10 +371,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,508<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,534<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,986<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,012<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
@@ -411,7 +411,7 @@ Shop drawings for the external power panel (§5.4), the one fabricated part of t
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts and the hood studs, each located X + Y from the lower-left datum |
+| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts and the hood-rod holes, each located X + Y from the lower-left datum |
 | 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls and hood pieces; section of the pan through the corrugated wall (flange welded to the crests, valley closures); tolerances, material and finish |
 
 ![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)

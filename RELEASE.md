@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Power-panel cover hood bolted on (decision 70)**: 4 M6 rods through the face plate's corners, sealed outside by a cap nut on a bonded washer; the hood comes off from inside with four nuts. No welding on the plate.
 - **Corridor spine boards and filter board fixed (decisions 67-69)**: six ply cleats, each on four screws staggered in height so none meet; three of the cleats are new, on the upper spine. The filter board hangs on 18 M6 weld studs with no hole through the wall. The stud pack, nuts and screws are in the parts list.
 - **Clash report without SketchUp (research branch only)**: the commit gate accepts a report made from the generated model code (`check_interference.py --offline construction --write`). It fails on a stale report or any finding; the 10 box overlaps the offline run can't rule out are listed one by one with their reasons and depths. Other branches still need the live report.
 - **Spray bar, tray, shelf and solar fixes, from the build123d decisions.** The carriage wings are notched round the axle heads (two wings of each

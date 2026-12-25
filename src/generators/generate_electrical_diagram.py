@@ -21,6 +21,8 @@ import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
 from tbs_constants import MSW_DX, MSW_BOX_ZC
+from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_CAP_IN, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
+                           PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_NUT_H, PWR_HOOD_WASHER_T)
 from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_CLOSURE_T, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in
@@ -2008,8 +2010,8 @@ def draw_sheet6():
     PAN_T, PAN_FL = PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE
     WALL_T   = 3                   # container wall thickness (corrugated steel)
     GASKET_T = 3                   # neoprene gasket thickness
-    MOUNT_HOLE_D = 6               # mounting bolt hole diameter
-    MOUNT_INSET  = 15              # mounting hole inset from plate edge
+    MOUNT_HOLE_D = PWR_HOOD_ROD_HOLE   # cover-hood rod holes
+    MOUNT_INSET  = PWR_HOOD_ROD_IN              # mounting hole inset from plate edge
 
     # MC4 connector layout
     MC4_R    = 8              # MC4 bulkhead connector radius
@@ -2136,7 +2138,7 @@ def draw_sheet6():
     leader(ax_a, (PLATE_W - MOUNT_INSET + MOUNT_HOLE_D),
            (PLATE_H - MOUNT_INSET),
            (PLATE_W + 40), (PLATE_H + 30),
-           f"M{MOUNT_HOLE_D} COVER-HOOD\nSTUDS (×4)",
+           f"M{PWR_HOOD_ROD_D} COVER-HOOD\nRODS (×4), CAP NUT\n+ SEALING WASHER",
            fs=6, color=C_DIM, arrow_style="-|>", font=FONT)
 
     # ═════════════════════════════════════════════════════════════════════════
@@ -2209,6 +2211,15 @@ def draw_sheet6():
     # ── Interior cover hood: back + top, OPEN at the bottom (cables enter from below) ──
     draw_rect(ax_b, face_x1 + hood_d - 3, 0, 3, plate_h_draw, fc=C_STEEL, color=C_OUT, lw=1.0, zorder=6)
     draw_rect(ax_b, face_x1, plate_h_draw - 3, hood_d, 3, fc=C_STEEL, color=C_OUT, lw=1.0, zorder=6)
+    # hood rod: cap nut + sealing washer outside, washer + nyloc at the plate and at the hood's back
+    ry, rh = plate_h_draw - PWR_HOOD_ROD_IN * mm_v, PWR_HOOD_ROD_D * mm_v
+    xh, seal, cap, nut = face_x1 + hood_d, PWR_HOOD_SEAL_T, PWR_HOOD_CAP_H, PWR_HOOD_WASHER_T + PWR_HOOD_NUT_H
+    draw_rect(ax_b, face_x0 - seal - PWR_HOOD_CAP_IN, ry - rh / 2, xh + nut + 4 - (face_x0 - seal - PWR_HOOD_CAP_IN), rh, fc="#D8DCE0", color=C_OUT, lw=0.7, zorder=7)
+    for x_, w_, h_, c_ in ((face_x0 - seal, seal, PWR_HOOD_SEAL_OD, "#3A3A3A"), (face_x0 - seal - cap, cap, PWR_HOOD_CAP_AF, "#C4C8CC"),
+                           (face_x1, nut, PWR_HOOD_CAP_AF, "#C4C8CC"), (xh, nut, PWR_HOOD_CAP_AF, "#C4C8CC")):
+        draw_rect(ax_b, x_, ry - h_ * mm_v / 2, w_, h_ * mm_v, fc=c_, color=C_OUT, lw=0.7, zorder=8)
+    leader(ax_b, xh + nut, ry, xh + 40, sec_h + 14, f"M{PWR_HOOD_ROD_D} × {fmt_mm(PWR_HOOD_ROD_L)} rod: cap nut + sealing\nwasher outside, washer + nyloc inside",
+           fs=5.5, color=C_DIM, ha="left", font=FONT)
 
     # ── Face-mounted devices: mate face OUT into the recess, body + wiring INTO the hood ──
     lab_x = face_x1 + hood_d + 34                 # interior label column, right of the hood
@@ -2631,7 +2642,7 @@ _BOX_W, _BOX_H = PWR_PANEL_W, PWR_PANEL_H                 # 340 × 240 face
 _BOX_CW, _BOX_CH = PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H  # 280 × 180 wall cutout
 _BOX_FL = (PWR_PANEL_W - PWR_PANEL_CUTOUT_W) // 2          # 30mm flange overlap / side
 # face cut layout (single source — MIRRORS draw_sheet6 View A; used by sheets 8 + 9)
-_BOX_MI, _BOX_MD = 15, 6                                   # 4× M6 mounting holes, corner inset / Ø
+_BOX_MI, _BOX_MD = PWR_HOOD_ROD_IN, PWR_HOOD_ROD_HOLE       # 4× M6 hood-rod holes, corner inset / Ø
 _MC4_X, _MC4_GAP, _MC4_D = sum(PP_MC4_XS) / 2, PP_MC4_XS[1] - PP_MC4_XS[0], 17
 _MC4_Y0, _MC4_Y1, _MC4_Y2 = PP_MC4_ZS                     # the 3 string-pair rows (bottom · mid · top)
 _NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H = PP_INLET
@@ -2703,7 +2714,7 @@ def draw_sheet8():
     leader(ax, _EST_X + _EST_D / 2, _EST_Y, W + 22, H * 0.4, f"{fmt_dia(_EST_D)} E-STOP (22mm mount)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _NEMA_X + _NEMA_W, _NEMA_Y + _NEMA_H / 2, W + 22, _NEMA_Y - 4, "SHORE-INLET CUTOUT\n(per inlet template)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _DUP_X + _DUP_W / 2, _DUP_Y, W + 22, _DUP_Y - 44, "1-GANG DUPLEX CUTOUT", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, W - MI, MI, W + 22, 6, f"4× {fmt_dia(MD)} (M{MD}) HOOD STUD · {fmt_mm(MI)} inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, W - MI, MI, W + 22, 6, f"4× {fmt_dia(MD)} HOOD ROD HOLE (M{PWR_HOOD_ROD_D}) · {fmt_mm(MI)} inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     ax.text(W / 2, H + 50, "FACE PLATE — FRONT (EXTERIOR) · every hole/cutout/bolt located X + Y from the datum", ha="center", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
     ax_tb = fig.add_axes([0.055, 0.025, 0.91, 0.085]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -2751,7 +2762,7 @@ def draw_sheet9():
     piece(0, 30, W, H, f"5) HOOD BACK — {W}×{fmt_num(H)}×{fmt_mm(CT)}")
     piece(170, 30, W, CD - CT, f"6) HOOD TOP — {fmt_num(W)}×{fmt_num(CD - CT)}")
     piece(345, 30, H - CT, CD - CT, f"7) HOOD SIDE — {fmt_num(H - CT)}×{fmt_num(CD - CT)} (×2)")
-    ax.text(342, 175, f"Pan = face plate + 4 walls ({fmt_mm(T)}, {fmt_mm(BD)} deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({fmt_mm(CT)}) bolts to the plate's\n4× M{MD} studs ({fmt_mm(MI)} inset); bottom left OPEN.",
+    ax.text(342, 175, f"Pan = face plate + 4 walls ({fmt_mm(T)}, {fmt_mm(BD)} deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({fmt_mm(CT)}) hangs on 4× M{PWR_HOOD_ROD_D} rods through\nthe plate ({fmt_mm(MI)} inset); bottom left OPEN.",
             ha="left", va="bottom", fontsize=6.0, color=C_DIM, **FONT)
     ax.text(265, 458, "PANEL A — PAN, FLANGE + HOOD PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
 

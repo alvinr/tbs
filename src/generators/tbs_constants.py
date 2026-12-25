@@ -1416,7 +1416,7 @@ PWR_PANEL_D = 3      # face plate thickness (mm) — fabricated steel plate carr
 # inside the room, four pan walls run from its edge out through the wall to the skin, and a flange laps the skin.
 PWR_PANEL_PROUD    = 42    # deepest device proud of the face plate's exterior side: the NEMA inlet's weatherproof cover
 PWR_PANEL_SKIN_CLR = 5     # that cover stops this far inside the wall's outer skin
-PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 7 — face plate EXTERIOR surface (Y; +Y = into the room)
+PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 17 — face plate EXTERIOR surface (Y; +Y = into the room)
 PWR_PANEL_SHROUD_T = 3     # pan wall thickness (mm), welded round the face plate's edge
 PWR_PANEL_BOX_D    = PWR_PANEL_FACE_Y + WALL_T     # 47 — pan wall depth: face plate → wall skin
 PWR_PANEL_FLANGE   = 30    # exterior flange round the pan mouth, lapping the corrugation crests
@@ -1425,6 +1425,18 @@ PWR_PANEL_CUTOUT_W = PWR_PANEL_W + 2 * PWR_PANEL_SHROUD_T   # 346 — wall cutou
 PWR_PANEL_CUTOUT_H = PWR_PANEL_H + 2 * PWR_PANEL_SHROUD_T   # 246
 PWR_PANEL_COVER_D  = 90    # interior cover hood depth behind the face plate (encloses the device bodies + terminals)
 PWR_PANEL_COVER_T  = 1.5   # hood sheet (16 ga), open at the bottom for the cable entries
+# Hood fixing: 4 M6 threaded rods through the face plate's corners — a closed cap nut on a bonded sealing washer outside, washer +
+# nyloc inside, then the hood's back on a washer + nyloc.
+PWR_HOOD_ROD_D, PWR_HOOD_ROD_L = 6, 115   # M6 rod, cut length (mm)
+PWR_HOOD_ROD_IN    = 15    # rod center from the plate's edges (mm)
+PWR_HOOD_ROD_HOLE  = 6.6   # clearance hole, face plate + hood back (mm)
+PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T = 14, 2.5     # bonded sealing washer, M6 (mm)
+PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_CAP_IN = 10, 12, 8   # M6 cap nut: hex, height, rod depth inside it (mm)
+PWR_HOOD_ROD_Y0    = PWR_PANEL_FACE_Y - PWR_HOOD_SEAL_T - PWR_HOOD_CAP_IN    # rod's outer end (Yd)
+PWR_HOOD_WASHER_T, PWR_HOOD_NUT_H = 1.6, 6      # M6 washer (93475A250), M6 nyloc (93625A250)
+PWR_HOOD_ROD_TAIL  = (PWR_HOOD_ROD_Y0 + PWR_HOOD_ROD_L) - (PWR_PANEL_FACE_Y + PWR_PANEL_D + PWR_PANEL_COVER_D + PWR_HOOD_WASHER_T + PWR_HOOD_NUT_H)
+assert PWR_HOOD_ROD_TAIL >= 2, "hood rod too short for its nut"
+assert PWR_PANEL_FACE_Y - PWR_HOOD_SEAL_T - PWR_HOOD_CAP_H > -WALL_T, "hood cap nut proud of the wall skin"
 # Face-plate device layout (mm from the plate's lower-left corner, viewed from outside) — SINGLE SOURCE for the
 # 3D model and the face-plate fabrication sheet (Electrical Sheet 8):
 PP_MC4_XS   = (57, 83)              # + / − MC4 bulkhead columns (Ø17 holes)

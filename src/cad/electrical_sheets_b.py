@@ -98,7 +98,7 @@ def sheet6():
     L, R, T = x - 6, x + 232, y + 174
     v.lead(px + t.PP_MC4_XS[0], pz + t.PP_MC4_ZS[-1] + 6, x + 20, T - 4, "SOLAR PV INPUTS (×3 PAIRS): 3×200W array (parallel) → MPPT, IP67 MC4 bulkheads", color=GREEN, bbox=S.td.LBL_BG)
     v.lead(ex + 12, ez - 8, R, y + 34, "EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount ·\n1¼in button · TRIPS BATTERY CONTACTOR", color=RED)
-    v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD STUDS (×4),\nwelded into the plate", color=C_DIM)
+    v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD RODS (×4):\ncap nut on a sealing washer", color=C_DIM)
     ix, iy, iw, ih = t.PP_INLET
     v.lead(px + ix + iw, pz + iy + ih / 2, R, y + 128, "NEMA 5-15P WEATHERPROOF INLET,\n120V AC SHORE POWER,\nunder its flip cover", color=AMBER)
     v.lead(px + t.PP_DUPLEX[0] + 25, pz + t.PP_DUPLEX[1], R, y + 86, "WEATHERPROOF AC OUTLET (120V WR duplex\n+ in-use cover; GFCI at inverter),\nCIRCUIT E COOLER", color=AMBER)
@@ -129,7 +129,7 @@ def sheet6():
     w.lead(em.MC4_PLUS_Y, em.MC4_BUS_Z0 + 40, r, y + 111, "PV+ busbar → MPPT", color=GREEN)
     w.lead(em.MC4_MINUS_Y, em.MC4_BUS_Z0 + 24, r, y + 105, "PV− busbar → MPPT", color=GREEN)
     w.lead(D.IN_Y + 40, ez, r, y + 58, "E-stop contact body\n(beyond)", color=RED)
-    w.lead(D.IN_Y + 72, mz - D.STUD_IN, r, y + 138, "M6 hood stud through\nthe hood's back,\nwasher + nyloc nut", color=C_DIM)
+    w.lead(D.IN_Y + 72, mz - D.STUD_IN, r, y + 138, "M6 hood rod, bolted through\nthe plate and the hood's back,\nwasher + nyloc nut at each", color=C_DIM)
     s.text(r, y + 10, "cables enter the hood from\nbelow and through its side:\nCHARGER, CCT E (inverter), MPPT", fs=6.2, color=C_DIM)
     w.dh(D.SKIN, D.FACE_Y, y - 21, f"{fmt_mm(t.PWR_PANEL_BOX_D)} RECESS", ref=D.RIM[2], above=False)
     w.dh(D.IN_Y, FAR_Y, y - 21, f"{fmt_mm(D.HOOD_D)} HOOD", ref=pz, above=False)
@@ -182,7 +182,7 @@ def sheet8():
     v.lead(px + nx + nw, pz + ny + nh / 2, R, y + 160, "SHORE-INLET CUTOUT\n(per inlet template)")
     v.lead(px + dx + dw, pz + dy + 60, R, y + 118, "1-GANG DUPLEX CUTOUT")
     v.lead(px + ex + t.ESTOP_HOLE_D / 2, pz + ey, R, y + 82, f"{fmt_dia(t.ESTOP_HOLE_D)} E-STOP (22mm mount)")
-    v.lead(px + W - I + 3, pz + I, R, y + 22, f"4× {fmt_dia(D.STUD_D)} (M6) HOOD STUD ·\n{fmt_mm(I)} inset TYP, welded in\nfrom the exterior face")
+    v.lead(px + W - I + 3, pz + I, R, y + 22, f"4× {fmt_dia(D.STUD_D)} HOOD ROD HOLE (M6) ·\n{fmt_mm(I)} inset TYP")
     v.lead(px, pz, x - 20, y - 14, "DATUM (0, 0)", ha="right", bbox=S.td.LBL_BG)
     s.notes(["NOTES", f"1. One plate, {fmt_mm(W)} × {fmt_mm(H)} × {fmt_mm(D.FT)} mild steel. Deburr every edge; the gasket faces stay flat and free of weld.",
              "2. Holes are located by their center, rectangular cutouts by their lower-left corner.",
@@ -222,22 +222,22 @@ def sheet9():
     v.dv(ox + 110, D.SKIN, D.FACE_Y, fmt_mm(t.PWR_PANEL_BOX_D), ref=D.CUT[2])
     s.text(ox + 116, oy - 97, f"4) PAN SIDE (×2), {fmt_mm(D.WT)}", fs=6.8, bold=True)
     hb = piece(s, ox, oy - 194, k, "hood-back", "far", f"5) HOOD BACK, {fmt_mm(D.HT)}")
-    hb.lead(D.PX + D.STUD_IN + 3, D.PZ + D.PH - D.STUD_IN, ox + 34, oy - 162, f"4× {fmt_dia(6.6)}, {fmt_mm(D.STUD_IN)} inset", color=C_DIM)
+    hb.lead(D.PX + D.STUD_IN + 3, D.PZ + D.PH - D.STUD_IN, ox + 34, oy - 162, f"4× {fmt_dia(D.STUD_D)}, {fmt_mm(D.STUD_IN)} inset", color=C_DIM)
     for w in (a, hb):
         for q in (D.STUD_IN, W - D.STUD_IN):
             for r in (D.STUD_IN, H - D.STUD_IN):
-                w.circle(D.PX + q, D.PZ + r, 3 if w is a else 3.3, lw=0.9)
+                w.circle(D.PX + q, D.PZ + r, D.STUD_D / 2, lw=0.9)
     piece(s, ox, oy - 240, k, "hood-top", "top", f"6) HOOD TOP, {fmt_mm(D.HT)}")
     piece(s, ox + 116, oy - 200, k, "hood-left", "left", f"7) HOOD SIDE (×2), {fmt_mm(D.HT)}")
     slots = piece(s, ox + 162, oy - 200, k, "hood-right", "left", "   the +X one")
     slots.lead(em.MC4_PLUS_Y, em.MC4_FEED_Z, ox + 190, oy - 176, f"2× {fmt_dia(2 * em.CCT_WIRE_R + 4)} PV leads,\n{fmt_dia(16)} E-stop link", color=C_DIM)
-    s.text(ox + 116, oy - 220, f"Pan = face plate + 4 walls ({fmt_mm(D.WT)}, {fmt_mm(t.PWR_PANEL_BOX_D)} deep)\nwelded round its EDGE, out to the wall skin; flange\nwelded to the pan mouth. Hood bolts to the plate's\n4× M6 studs; bottom left OPEN.",
+    s.text(ox + 116, oy - 220, f"Pan = face plate + 4 walls ({fmt_mm(D.WT)}, {fmt_mm(t.PWR_PANEL_BOX_D)} deep)\nwelded round its EDGE, out to the wall skin; flange\nwelded to the pan mouth. Hood hangs on 4 M6 rods\nthrough the plate; bottom left OPEN.",
            fs=6.4, color=C_DIM)
 
     x, y, kb, zs = 280, 262, 0.6, D.PZ + D.STUD_IN
     v = s.view(x, y, 268, 122, kb, D.RIM[0] - 20, D.SKIN - 20, None, look="top")
     s.title(x + 134, oy + 24, "PANEL B — PAN THROUGH THE WALL (plan section, 1:1.67)", fs=8.6)
-    s.text(x + 134, oy + 21, f"horizontal cut through the lower hood studs (Z{fmt_num(zs)}), looking down; the closures of the bottom run stand below the plane", fs=6.2, color=C_DIM, ha="center")
+    s.text(x + 134, oy + 21, f"horizontal cut through the lower hood rods (Z{fmt_num(zs)}), looking down; the closures of the bottom run stand below the plane", fs=6.2, color=C_DIM, ha="center")
     v.see(["closure-bottom"], fasteners=False)
     v.cut(zs, [p.key for p in parts if p.key.startswith(("face", "wall-", "flange", "hood", "hull", "stud"))], fasteners=False)
     v.text(D.PX + 8, FAR_Y + 34, "INTERIOR", bold=True, color=C_DIM, ha="left")
@@ -250,7 +250,7 @@ def sheet9():
     v.lead(D.CUT[1] - 1.5, -6, x + 170, y + 40, f"PAN WALL {fmt_mm(D.WT)} through the wall\ncutout ({fmt_mm(t.PWR_PANEL_BOX_D)}: skin → face plate)", ha="right", bbox=S.td.LBL_BG)
     v.lead(D.PX + 90, D.FACE_Y + 1.5, x + 84, y + 70, f"FACE PLATE — {fmt_mm(D.FACE_Y)} inside the wall's interior face", bbox=S.td.LBL_BG)
     v.lead(D.PX + 110, FAR_Y - 0.7, x + 96, y + 108, f"COVER HOOD {fmt_mm(D.HT)}", bbox=S.td.LBL_BG)
-    v.lead(D.PX + D.PW - D.STUD_IN - 3, 66, x + 196, y + 54, "HOOD STUD M6, welded into the plate,\nthrough the hood's back: washer + nyloc nut", ha="right", bbox=S.td.LBL_BG)
+    v.lead(D.PX + D.PW - D.STUD_IN - 3, 66, x + 196, y + 54, f"HOOD ROD M6 × {fmt_mm(t.PWR_HOOD_ROD_L)}: cap nut + sealing washer\noutside; washer + nyloc at plate and hood", ha="right", bbox=S.td.LBL_BG)
     v.lead(c0 - crest / 2 - web * 0.72, -21, x + 14, y + 62, f"CORRUGATED\nWALL: crest {fmt_num(crest)} ·\nweb {fmt_num(web)} ·\nvalley {fmt_mm(t.CONTAINER_CORR_VALLEY)}\n(depth {fmt_mm(t.CONTAINER_CORRUGATION_DEPTH)},\nto scale)", ha="center")
     v.dh(*D.CUT[:2], y - 4, f"{fmt_mm(D.CUT[1] - D.CUT[0])} WALL CUTOUT", ref=D.SKIN, above=False, lbl_bg=True)
     xx, yy = 366, 128

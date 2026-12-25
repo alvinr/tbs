@@ -38,8 +38,7 @@ FT, WT, HT, FL = t.PWR_PANEL_D, t.PWR_PANEL_SHROUD_T, t.PWR_PANEL_COVER_T, t.PWR
 FACE_Y, SKIN, HOOD_D = t.PWR_PANEL_FACE_Y, -t.WALL_T, t.PWR_PANEL_COVER_D
 IN_Y = FACE_Y + FT                                           # the face plate's inner surface
 MC4_HOLE, DUPLEX = 17, (46, 84)                              # MC4 bulkhead hole · 1-gang duplex cut-out, width × height
-STUD_IN, STUD_D = 15, 6                                      # hood studs from the plate's edges
-STUD_L = HOOD_D + 10                                         # through the hood's back, with room for its nut
+STUD_IN, STUD_D = t.PWR_HOOD_ROD_IN, t.PWR_HOOD_ROD_HOLE     # hood rods from the plate's edges · their hole
 CLOSURE = t.PWR_PANEL_CLOSURE_T
 CUT = (PX - WT, PX + PW + WT, PZ - WT, PZ + PH + WT)         # the opening in the wall: the pan's outside
 RIM = (CUT[0] - FL, CUT[1] + FL, CUT[2] - FL, CUT[3] + FL)   # the flange's outside
@@ -155,16 +154,20 @@ def pan(on_wall=True):
     add("flange", "EP pan flange", K.cut(K.box(RIM[0], SKIN - FT, RIM[2], RIM[1] - RIM[0], FT, RIM[3] - RIM[2]), K.box(CUT[0], SKIN - FT - 1, CUT[2], CUT[1] - CUT[0], FT + 2, CUT[3] - CUT[2])))
     back = IN_Y + HOOD_D
     studs = [(PX + x, PZ + y) for x, y, d in rounds if d == STUD_D]
-    add("hood-back", "Power-panel cover hood (back)", K.cut(K.box(PX, back - HT, PZ, PW, HT, PH), *yholes(back - HT, back, [(x, z, 3.3) for x, z in studs])))
+    add("hood-back", "Power-panel cover hood (back)", K.cut(K.box(PX, back - HT, PZ, PW, HT, PH), *yholes(back - HT, back, [(x, z, STUD_D / 2) for x, z in studs])))
     add("hood-top", "Power-panel cover hood (top)", K.box(PX, IN_Y, PZ + PH - HT, PW, HOOD_D - HT, HT))
     add("hood-left", "Power-panel cover hood (left)", K.box(PX, IN_Y, PZ, HT, HOOD_D - HT, PH - HT))
     slots = [(em.MC4_PLUS_Y, em.MC4_FEED_Z, em.CCT_WIRE_R + 2), (em.MC4_MINUS_Y, em.MC4_FEED_Z, em.CCT_WIRE_R + 2), (IN_Y + 34, em._ESTOP_LINK_Z, 8)]
     add("hood-right", "Power-panel cover hood (right)", K.cut(K.box(PX + PW - HT, IN_Y, PZ, HT, HOOD_D - HT, PH - HT), *(K.rod((PX + PW - HT - 1, y, z), (1, 0, 0), r, HT + 2) for y, z, r in slots)))
     for k, (x, z) in enumerate(studs, 1):
         at = lambda y: (x, y, z)
-        add(f"stud-{k}", "Hood stud M6", K.rod(at(FACE_Y), (0, 1, 0), 3, FT + STUD_L), color=ST)
-        add(f"stud-{k}-washer", "Hood stud washer M6", K.cut(K.rod(at(back), (0, 1, 0), 6, 1.6), K.rod(at(back), (0, 1, 0), 3.2, 1.6)), "washer-m6-flat", ST, "stainless", make="bought")
-        add(f"stud-{k}-nut", "Hood stud nut M6", K.cut(K.hexagon(at(back + 1.6), (0, 1, 0), 10, 6), K.rod(at(back + 1.6), (0, 1, 0), 3, 6)), "nut-m6-nyloc", ST, "stainless", make="bought")
+        r, wt, nh, cap = t.PWR_HOOD_ROD_D / 2, t.PWR_HOOD_WASHER_T, t.PWR_HOOD_NUT_H, FACE_Y - t.PWR_HOOD_SEAL_T - t.PWR_HOOD_CAP_H
+        add(f"stud-{k}", "Hood rod M6", K.rod(at(t.PWR_HOOD_ROD_Y0), (0, 1, 0), r, t.PWR_HOOD_ROD_L), "hood-rod-m6", ST, "stainless")
+        add(f"stud-{k}-cap", "Hood rod cap nut M6", K.cut(K.hexagon(at(cap), (0, 1, 0), t.PWR_HOOD_CAP_AF, t.PWR_HOOD_CAP_H), K.rod(at(t.PWR_HOOD_ROD_Y0), (0, 1, 0), r, t.PWR_HOOD_CAP_IN)), "hood-cap-nut-m6", ST, "stainless", make="bought")
+        add(f"stud-{k}-seal", "Hood rod sealing washer M6", K.cut(K.rod(at(FACE_Y - t.PWR_HOOD_SEAL_T), (0, 1, 0), t.PWR_HOOD_SEAL_OD / 2, t.PWR_HOOD_SEAL_T), K.rod(at(FACE_Y - t.PWR_HOOD_SEAL_T), (0, 1, 0), r, t.PWR_HOOD_SEAL_T)), "hood-seal-washer-m6", "#3A3A3A", "stainless", make="bought")
+        for tag, y in (("plate", IN_Y), ("hood", back)):
+            add(f"stud-{k}-{tag}-washer", f"Hood rod washer M6 ({tag})", K.cut(K.rod(at(y), (0, 1, 0), 6, wt), K.rod(at(y), (0, 1, 0), 3.2, wt)), "washer-m6-flat", ST, "stainless", make="bought")
+            add(f"stud-{k}-{tag}-nut", f"Hood rod nut M6 ({tag})", K.cut(K.hexagon(at(y + wt), (0, 1, 0), 10, nh), K.rod(at(y + wt), (0, 1, 0), r, nh)), "nut-m6-nyloc", ST, "stainless", make="bought")
     if on_wall:
         for key, s in closures():
             add(key, "Valley closure (3mm steel)", s, "power-panel-flashing")

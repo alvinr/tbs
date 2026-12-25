@@ -48,6 +48,8 @@ from tbs_constants import M5_PAN_HEAD_D, M5_PAN_HEAD_H, M5_WASHER_OD, M5_WASHER_
 from tbs_constants import RELAY_TAB_W, RELAY_TAB_HOLE_D, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_TAB_T, RELAY_PACKER_N, RELAY_CX, RELAY_SCREW_L, RELAY_SCREW_HEAD_D, RELAY_SCREW_HEAD_H
 from tbs_constants import IBC_BC_SCREW_D, IBC_BC_SCREW_L, SMS14_D
 from tbs_constants import END_WALL_T, FAN_ADAPTER_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
+from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_NUT_H, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
+                           PWR_HOOD_ROD_Y0, PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_WASHER_T)
 from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
@@ -1055,7 +1057,9 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     x0, z0, w, h, t = PWR_PANEL_X, PWR_PANEL_Z, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_SHROUD_T
     # ── Recessed pan: the face plate (devices mount to it) + 4 walls welded round its edge out to the wall skin
     #    + a flange lapping the skin, so every exterior device sits inside the ISO envelope.
-    p.append(draw.ruby_box("EP box front face (flange)", x0, face_y, z0, w, PWR_PANEL_D, h, color=draw.C_STEEL))
+    rods = [(x0 + a, z0 + b) for a in (PWR_HOOD_ROD_IN, w - PWR_HOOD_ROD_IN) for b in (PWR_HOOD_ROD_IN, h - PWR_HOOD_ROD_IN)]
+    p.append(draw.ruby_box("EP box front face (flange)", x0, face_y, z0, w, PWR_PANEL_D, h, color=draw.C_STEEL,
+                           hole_axis="y", holes=[(x, z, PWR_HOOD_ROD_HOLE / 2) for x, z in rods]))
     ys, d = -WALL, PWR_PANEL_BOX_D
     p.append(draw.ruby_box("EP pan wall (left)", x0 - t, ys, z0 - t, t, d, h + 2 * t, color=draw.C_STEEL))
     p.append(draw.ruby_box("EP pan wall (right)", x0 + w, ys, z0 - t, t, d, h + 2 * t, color=draw.C_STEEL))
@@ -1068,12 +1072,23 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     # ── Interior cover hood (back + top + sides, OPEN at the bottom for the cable entries): encloses the device
     #    bodies, MC4 stubs/pigtails/buses and the GFCI terminals behind the face plate.
     ct, yi, cd = PWR_PANEL_COVER_T, PP_IN_Y, PWR_PANEL_COVER_D
-    p.append(draw.ruby_box("Power-panel cover hood (back)", x0, yi + cd - ct, z0, w, ct, h, color=draw.C_STEEL))
+    p.append(draw.ruby_box("Power-panel cover hood (back)", x0, yi + cd - ct, z0, w, ct, h, color=draw.C_STEEL,
+                           hole_axis="y", holes=[(x, z, PWR_HOOD_ROD_HOLE / 2) for x, z in rods]))
     p.append(draw.ruby_box("Power-panel cover hood (top)", x0, yi, z0 + h - ct, w, cd - ct, ct, color=draw.C_STEEL))
     p.append(draw.ruby_box("Power-panel cover hood (left)", x0, yi, z0, ct, cd - ct, h - ct, color=draw.C_STEEL))
     p.append(draw.ruby_box("Power-panel cover hood (right)", x0 + w - ct, yi, z0, ct, cd - ct, h - ct, color=draw.C_STEEL,
                            hole_axis="x", holes=[(MC4_PLUS_Y, MC4_FEED_Z, CCT_WIRE_R + 2), (MC4_MINUS_Y, MC4_FEED_Z, CCT_WIRE_R + 2),
                                                  (PP_IN_Y + 34, _ESTOP_LINK_Z, 8)]))
+    # hood fixing: 4 M6 rods through the plate's corners, closed outside by a cap nut on a bonded sealing washer
+    for rx, rz in rods:
+        rod = lambda n, y, r, ln, c="#B8BCC0", sides=16: p.append(draw.ruby_cylinder(f"Hood rod {n}", rx, y, rz, r, ln, color=c, axis="y", n=sides))
+        hexr = PWR_HOOD_CAP_AF / 2 / math.cos(math.pi / 6)
+        rod("M6", PWR_HOOD_ROD_Y0, PWR_HOOD_ROD_D / 2, PWR_HOOD_ROD_L)
+        rod("cap nut M6", face_y - PWR_HOOD_SEAL_T - PWR_HOOD_CAP_H, hexr, PWR_HOOD_CAP_H, sides=6)
+        rod("sealing washer M6", face_y - PWR_HOOD_SEAL_T, PWR_HOOD_SEAL_OD / 2, PWR_HOOD_SEAL_T, "#3A3A3A")
+        for y in (yi, yi + cd):
+            rod("washer M6", y, 6, PWR_HOOD_WASHER_T)
+            rod("nyloc M6", y + PWR_HOOD_WASHER_T, hexr, PWR_HOOD_NUT_H, sides=6)
 
     def px(uf): return PWR_PANEL_X + uf * PWR_PANEL_W
     def pz(vf): return PWR_PANEL_Z + vf * PWR_PANEL_H

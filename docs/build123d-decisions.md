@@ -693,7 +693,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Access:** both sides once, at assembly. After that the hood comes off from inside with four nuts.
 - **Welded version:** no holes, but it needs a welder on a 3mm plate next to the cutouts, and a broken stud is a repair job.
 - **To buy:** M6 threaded rod 0.5m (est. $3–6), 4 M6 cap nuts and 4 bonded sealing washers (est. $10–20 in small packs).
-- **Now:** agreed, bolted through; not built yet.
+- **Now:** built. The nut on the inside of the plate is a nyloc from the listed pack, so no threadlocker or extra nut is needed.
 
 ### 71. Shelf wall plates: welds
 

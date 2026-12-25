@@ -86,6 +86,12 @@ def hose(pts, r, bend):
     return Solid.sweep(ring, Wire(edges))
 
 
+def bend(a, center, normal, r, deg):
+    """Round bar of radius r starting at point a and turning `deg` about the axis through `center` along the unit vector `normal`."""
+    ring = Face(Wire([Edge.make_circle(r, Plane(origin=a, z_dir=Vector(*normal).cross(Vector(*a) - Vector(*center))))]))
+    return Solid.revolve(ring, deg, Axis(center, normal))
+
+
 def cut(body, *tools):
     return _one(body.cut(*tools)) if tools else body
 

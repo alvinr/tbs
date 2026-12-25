@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""route.py — every pipe, hose and cable as one type: a line through its corner points at its real outside diameter, with a round
+bend at each corner, and the clamps that hold it.
+
+    run = Route("tap", "TAP-01 Branch (3/4in)", [(x, yd, z), …], t.TAP_PIPE_OD, "pvc-three-quarter", C_PIPE_FRESH)
+    parts += run.parts() + run.clamp("tap-clip-1", "Wall-standoff riser P-clip", (x, yd, z), back=(0, 0, 0))
+
+`bend` is the centerline radius a corner is asked for: a fitting's center to its socket bottom, or a cable's least radius. A corner
+without the room for it is drawn tighter and listed by tight().
+"""
+import math
+from dataclasses import dataclass, field
+
+import bought
+import kernel as K
+import tbs_constants as t
+from part import PLY, Part
+
+sub = lambda a, b: tuple(p - q for p, q in zip(a, b))                             # noqa: E731
+go = lambda p, d, s: tuple(a + b * s for a, b in zip(p, d))                       # noqa: E731
+dot = lambda a, b: sum(p * q for p, q in zip(a, b))                               # noqa: E731
+unit = lambda a: go((0, 0, 0), a, 1 / math.hypot(*a))                             # noqa: E731
+cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])     # noqa: E731
+
+
+@dataclass
+class Route:
+    key: str
+    name: str
+    pts: list
+    od: float
+    reg: str                      # parts.py key of the pipe, hose or cable
+    color: str
+    bend: float = 0               # 0 = one outside diameter
+    fitting: str = ""             # parts.py key of the elbow at each corner; without one the line itself bends
+    tag: str = ""
+    _pieces: list = field(default=None, repr=False)
+
+    def pieces(self):
+        """[("leg", start, end) | ("bend", start, center, normal, degrees, radius)] in order along the line."""
+        if self._pieces is None:
+            self._pieces = self._lay()
+        return self._pieces
+
+    def _lay(self):
+        ask, v = self.bend or self.od, []
+        for p in self.pts:
+            p = tuple(map(float, p))
+            if not v or math.dist(p, v[-1]) > 1e-6:
+                v.append(p)
+        out, at = [], v[0]
+        for i in range(1, len(v) - 1):
+            d, e = unit(sub(v[i], v[i - 1])), unit(sub(v[i + 1], v[i]))
+            turn = math.acos(max(-1, min(1, dot(d, e))))
+            if turn < 1e-3:
+                continue
+            last = i + 2 == len(v)
+            # two corners sharing a leg take half of it each; one that ends the line may use the whole leg
+            run = min(ask * math.tan(turn / 2), math.dist(v[i], at), math.dist(v[i], v[i + 1]) * (1 if last else 0.5))
+            r = run / math.tan(turn / 2)
+            a = go(v[i], d, -run)
+            inward = unit(sub(e, go((0, 0, 0), d, dot(e, d))))
+            if math.dist(a, at) > 0.5:
+                out.append(("leg", at, a))
+            out.append(("bend", a, go(a, inward, r), unit(cross(d, e)), math.degrees(turn), r))
+            at = go(v[i], e, run)
+        if math.dist(at, v[-1]) > 0.5:
+            out.append(("leg", at, v[-1]))
+        return out
+
+    def tight(self):
+        """[(corner center, radius)] of the bends drawn tighter than asked for."""
+        return [(q[2], q[5]) for q in self.pieces() if q[0] == "bend" and q[5] < (self.bend or self.od) - 0.05]
+
+    def parts(self):
+        out, n = [], 0
+        for q in self.pieces():
+            n += 1
+            r = self.od / 2
+            if q[0] == "leg":
+                d = sub(q[2], q[1])
+                body, name, reg = K.rod(q[1], unit(d), r, math.hypot(*d)), self.name, self.reg
+            else:
+                body = K.bend(q[1], q[2], q[3], r, q[4]) if q[5] > r else K.ball(go(q[1], sub(q[2], q[1]), 0.3), r)     # tighter than its own radius: a mitered corner
+                name, reg = self.name + " elbow", self.fitting or self.reg
+            out.append(Part(f"{self.key}-{n}", name, body, None, reg, self.color, make="bought", plain=True, tag=self.tag))
+        return out
+
+    def clamp(self, key, name, at, back, side, foot=40.0):
+        """The cushioned loop clamp at the point `at` of the line and the ply block it is screwed to. `back` = a point of the face the
+        block stands on, straight behind the line; `side` = the way the clamp's tab points."""
+        away, along = unit(sub(at, back)), None
+        along = cross(unit(side), away)
+        c = bought.clamp_for(self.od)
+        ro = (self.od + c["H"] - c["ID"]) / 2                # outside of the loop on this line
+        gap = math.dist(at, back) - ro                       # what the block fills
+        out = []
+        if gap > 0.5:
+            reach = max(foot / 2, c["HOLE_C"] + c["HOLE"] / 2 + 4)      # past the screw hole
+            a = go(go(back, side, -foot / 2), along, -foot / 2)
+            b = go(go(go(a, side, foot / 2 + reach), along, foot), away, gap)
+            lo = [min(p, q) for p, q in zip(a, b)]
+            out.append(Part(key + "-block", name + " shim block (ply offcut)", K.box(*lo, *(abs(p - q) for p, q in zip(a, b))), "plywood", "", PLY))
+        return out + bought.put("pipe-support-clips", key, name, at, x=side, y=away, od=self.od)

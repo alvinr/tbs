@@ -155,21 +155,29 @@ def joints():
 
 def neighbors():
     """What stands around the shelf: the deck, TAP-01's pipe, the battery bank, the electrical panel, and the cooler's transport place."""
-    import borrow
-    import generate_electrical_model as em
-    import generate_pinhole_water_panel as pw
-    import generate_walkway_model as wm
+    import bought
+    import electrical_def as E
+    import walkway_def as W
+    import water_routes
     out = []
-    for key, tag, ruby, keep in (("deck", "", wm.walkways(include_right=False), lambda q: q.startswith("Walkway Near")), ("tap", "", pw.tap01_supply(), None),
-                                 ("ba", "", em.battery(), lambda q: q.startswith(("Battery 1", "Battery 2", "Battery shelf"))),
-                                 ("ep", "", em.power_core(), lambda q: q.startswith(("EP plywood", "Plywood side lip (left")))):
-        for k, p in enumerate(borrow.parts(ruby, make="context")):
-            lo, hi = K.bounds(p.solid)
-            if keep(p.name) if keep else (hi[0] < X0 and lo[0] > X0 - 150):
-                p.key, p.alpha = f"{key}-{k}", 1.0
-                p.color = "#E4E4E0" if key == "deck" else p.color
-                out.append(p)
-    out.append(Part("evap", "Evaporative cooler, transport place", K.box(t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z, t.EVAP_STOW_L, t.EVAP_STOW_W, t.EVAP_H), None, "", t.C_EVAP, make="context"))
+
+    def show(key, parts):
+        for k, p in enumerate(parts):
+            p.key, p.alpha, p.make = f"{key}-{k}", 1.0, "context"
+            p.color = "#E4E4E0" if key == "deck" else p.color
+            out.append(p)
+    W.decks(lambda *a: out.append(Part(*a)) if a[0].startswith("deck-near") else None)
+    show("deck", [out.pop() for _ in out[:]][::-1])
+    near = [(p, *K.bounds(p.solid)) for p in water_routes.tap()]
+    show("tap", [p for p, lo, hi in near if hi[0] < X0 and lo[0] > X0 - 150])
+    board, screws = E.panel()
+    keep = {p.key: p for p in board if p.key in ("shelf", "shelf-side", "shelf-back", "back", "lip-l")}
+    bank = [q for n, z in enumerate((t.BA_H_LO, t.BA_STACK_Z2), 1) for q in bought.put("lifepo4-100ah", f"pack-{n}", f"Battery {n} (12V 100Ah LiFePO4)", (t.BA_X, t.EP_FACE_YD, z))]
+    bank += [q for n, z in enumerate(t.BA_STRAP_Z, 1) for q in bought.put("solar-stow-straps", f"strap-{n}", f"Battery {n} strap 1in", (t.BA_X, 0, z))]
+    show("ba", bank + [keep[k] for k in ("shelf", "shelf-side", "shelf-back")]
+         + [Part("", j.name, j.solid, "steel", j.reg, ST) for j in screws if j.name == "Shelf angle screw"])
+    show("ep", [keep["back"], keep["lip-l"]])
+    out += bought.put("evap-cooler-mc18m", "evap", "Evaporative cooler, transport place", (t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z), make="context")
     return out
 
 

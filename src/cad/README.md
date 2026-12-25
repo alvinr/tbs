@@ -9,7 +9,10 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 |---|---|
 | `kernel.py` | the only file definitions reach build123d through: `box rod cone hexagon prism bar turned laid shift cut join`, and the queries |
 | `part.py` | `Part`, `Joint`, the fastener `CATALOG`, `build()` (drills every joint's holes), `tube` |
-| `borrow.py` | solids of parts an existing 3D builder already draws: bought parts, pipes, neighbors shown for context |
+| `bought.py` | the parts the project buys, one shape each from the maker's drawing, found by `parts.py` key and set in place by `put()` |
+| `route.py` | `Route`: a pipe, hose or cable through its corner points at its real outside diameter and bend radius, with its clamps; `tight()` lists bends short of room |
+| `water_routes.py` | the water lines moved over so far: TAP-01 |
+| `borrow.py` | solids of parts an existing 3D builder still draws; it goes when `bought.py` and `route.py` cover everything |
 | `sheet.py` | `Sheet`, `View`: true-scale sections and hidden-line elevations cut from the solids, dimensions, leaders, notes |
 | `sheets.py` | runs a system's sheets, checks the labels, compares the text with today's sheets, builds the side-by-side page |
 | `models.py`, `viewer.py` | today's 3D models as solids, the defined parts put in their place (`SWAPS`), and the web viewer |

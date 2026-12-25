@@ -737,7 +737,7 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 74. E-stop link and the two solar cables above the power panel
 
-- **Problem:** The three cables run one in front of the other at the same height, so a clip block reaching the wall for one cuts through the cable behind it. Four cable-and-block overlaps, and two where a cable runs through another's clip.
+- **Problem:** The three cables run one in front of the other at the same height, so a clip block reaching the wall for one cuts through the cable behind it. Three cable-and-block overlaps, and two where a cable runs through another's clip.
 - **Since when:** before the power panel moved. The cables were already stacked; the blocks came with the clips on 2026-12-22.
 - **Choices:** (a) as proposed; (b) one long block shared by all three cables at one depth: the space under the 120V outlet is too low for three clips.
 - **Recommendation:** (a). Solar − drops out of the hood's open bottom and runs along the wall at height 1,770mm. The E-stop link runs at 1,860mm, so its blocks fit under solar +. The hood's hole for the link moves with it. Solar + stays.

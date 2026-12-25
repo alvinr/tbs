@@ -1393,6 +1393,14 @@ ibc_front_bar_x_mm:
   constant: IBC_FRONT_BAR_X
   unit: mm
   owner: build-checkpoints.md
+ibc_tote_max_l_mm:
+  constant: IBC_TOTE_MAX_L
+  unit: mm
+  owner: ibc-stacking-report.md
+ibc_tote_max_w_mm:
+  constant: IBC_TOTE_MAX_W
+  unit: mm
+  owner: ibc-stacking-report.md
 ibc_foot_tray_gap_mm:
   constant: IBC_FOOT_TRAY_GAP
   unit: mm

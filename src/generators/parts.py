@@ -44,7 +44,7 @@ from dataclasses import dataclass
 import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still owns
 from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
 from tbs_constants import PDH_PINHOLE_D, PH_D_ALTS, PH_D_RAYLEIGH, LG_R441008, PICKUP_STRAINER_GAP
-from tbs_constants import SKID_BLOCK_SCREW_BITE
+from tbs_constants import SKID_BLOCK_SCREW_BITE, IBC_TOTE_MAX_L, IBC_TOTE_MAX_W
 from tbs_constants import FILTER_STANDOFF_T, FILTER_STANDOFF_H, FILTER_BRACKET_W, PWP_FILTER_YD, FILTER_WRENCH_GAP
 from tbs_constants import PWP_STUD_X, PWP_STUD_Z, WALL_STUD_TAIL, FILTER_SCREW_L, FILTER_SCREW_TIP_IN, FILTER_SCREW_ENGAGE, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH, P04_FOOT_SCREW_TIP_IN, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_HINGE_ENGAGE, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_BOLT_TAIL_MAX, SHELF_CLEAT_BOLT_ENGAGE, SHELF_CLEAT_WASHER_N  # flush backs on the pinhole wall
 from tbs_constants import SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END
@@ -269,7 +269,7 @@ PARTS: list[Part] = [
     Part("ibc-tote-1000l", "IBC tote (1,000 L caged)", "water-equipment",
          "water", 4, "ea", 150, 150, "SoCal reconditioner", "Repackify",
          url="https://www.repackify.com/buy-ibc-totes/california",
-         spec="Reconditioned food-grade (prior-food-contents) 275-gal/1,000L caged composite tote, ordered with a 2in NPS male threaded bottom outlet (no factory valve) and a 6in top fill opening that takes the two-port cap (ibc-top-cap). All four: inflow and draw both through the cap (draw by dip tube), bottom outlet capped (ibc-outlet-cap; on IBC-3 and IBC-4 a maintenance clean-out). No cuts through the tote wall. ~$150/ea local SoCal (Container Exchanger food-grade lots have a ~12-tote min; buy 4 local). Firm ~$150.",
+         spec=f"Reconditioned food-grade (prior-food-contents) 275-gal/1,000L caged composite tote, ordered with a 2in NPS male threaded bottom outlet (no factory valve) and a 6in top fill opening that takes the two-port cap (ibc-top-cap). All four: inflow and draw both through the cap (draw by dip tube), bottom outlet capped (ibc-outlet-cap; on IBC-3 and IBC-4 a maintenance clean-out). No cuts through the tote wall. SIZE LIMIT: {IBC_TOTE_MAX_L:,} × {IBC_TOTE_MAX_W:,}mm (length × width, pallet and cage); a true 48 × 40in (1,219 × 1,016mm) tote does not fit, and listings round, so measure before buying. ~$150/ea local SoCal (Container Exchanger food-grade lots have a ~12-tote min; buy 4 local). Firm ~$150.",
          dims="1,200×1,000×1,160", modeled_const="IBC_W/IBC_D/IBC_H_1000", audit_status="✅ FIXED (v2)"),
     Part("xport-recess-box", "X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall", "plumbing-fittings",
          "water", 1, "ea", 30, 60, "Metal Supermarkets", "OnlineMetals",

@@ -96,10 +96,14 @@ Measure both walls. Their folds may not line up with each other.
 
 ## 4. Checkpoint 3: As Parts Arrive
 
+**Before buying the totes,** measure the pallet and cage of one at the seller’s. It must be no more than <!-- BEGIN fact:ibc_tote_max_l_mm -->1200<!-- END fact:ibc_tote_max_l_mm -->mm long and <!-- BEGIN fact:ibc_tote_max_w_mm -->1005<!-- END fact:ibc_tote_max_w_mm -->mm
+wide. A listing that says 48 × 40in may be a rounded 1,200 × 1,000mm tote, which fits, or a true 1,219 × 1,016mm one, which does not.
+
 Measure each part before fitting it. These sizes are estimated or missing from the maker’s datasheet.
 
 | ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
 |:-:|---|---|---|---|---|
+| ☐ | IBC tote: pallet length and width | Longest and widest points of the pallet and the cage, all four totes | 1,200 × 1,000mm | | Up to <!-- BEGIN fact:ibc_tote_max_l_mm -->1200<!-- END fact:ibc_tote_max_l_mm --> × <!-- BEGIN fact:ibc_tote_max_w_mm -->1005<!-- END fact:ibc_tote_max_w_mm -->mm fits. Larger: do not fit it; exchange the tote |
 | ☐ | IBC tote: pallet, bottle top, cage | Pallet height; bottle top above the floor; cage tube and top-rail height | Pallet <!-- BEGIN fact:ibc_pallet_h_mm -->150<!-- END fact:ibc_pallet_h_mm -->mm; tote <!-- BEGIN fact:ibc_h_1000_mm -->1,160<!-- END fact:ibc_h_1000_mm -->mm overall | | Set `IBC_PALLET_H`, `IBC_H_1000` and the `IBC_CAGE_*` sizes; recheck every pipe that starts at a tote |
 | ☐ | IBC tote: top cap and the gap over it | Cap position, height and ports; the gap under the upper pallet | <!-- BEGIN fact:ibc_stack_cap_clear_mm -->50<!-- END fact:ibc_stack_cap_clear_mm -->mm gap | | Set the `IBC_CAP_*` sizes and `IBC_STACK_CAP_CLEAR`; the cap plumbing (construction 1.2, 1.6) waits |
 | ☐ | IBC tote: outlet valve | Shuts tight; thread; height; recess | 2in NPS male, <!-- BEGIN fact:ibc_valve_z_mm -->140<!-- END fact:ibc_valve_z_mm -->mm up | | Set `IBC_VALVE_Z` and the `IBC_OUTLET_*` sizes. Not NPS: change the outlet cap |

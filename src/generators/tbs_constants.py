@@ -2194,6 +2194,12 @@ def ibc_strap_pull_deg(path):
 IBC_CJ_PLATE_T    = 5/16 * 25.4   # 5/16in plate · end-plate + rear backing-plate thickness (X, mm)
 IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe each side
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
+# Largest tote the frame takes as drawn: length from the end wall to the front bars; width between the walkway corner
+# plate's bolt tails on the side wall and the walkway arm's back plate, which stands past the post.
+FP_BR_BOLT_TAIL   = 33     # tail of the M12×75 bolts, in from the side wall (mm) — checked by generate_walkway_model
+IBC_TOTE_MAX_L    = math.floor(C_LEN - IBC_FRONT_BAR_X - IBC_FRONT_BAR_D)                                          # 1200
+IBC_TOTE_MAX_W    = math.floor(CORRIDOR_YD_NEAR - (IBC_CJ_PLATE_W - IBC_FRAME_RHS) / 2 - FP_BR_BOLT_TAIL)          # 1005
+assert IBC_TOTE_MAX_L >= IBC_W and IBC_TOTE_MAX_W >= IBC_D
 # Bolt lengths (parts.py: bolt-m12x75 WH wall, bolt-m12x90 CJ)
 IBC_WH_BOLT_L = 75   # M12×75 91280A734 — the one wall-bolt length (2026-12-20)
 IBC_WH_HANGER_T  = 3/16 * 25.4   # 3/16in plate · wall-hanger inside plate (Yd) — the bars butt it

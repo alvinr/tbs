@@ -683,6 +683,7 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.
     corner_bolts = [(bx, bz) for bx in (x_in + 20, x_out - 20) for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15)]
     assert len(corner_bolts) == k.FP_BR_PLATE_WALL_BOLTS
+    assert din < 0 or abs(blo - 2.5 + k.IBC_WH_BOLT_L - k.FP_BR_BOLT_TAIL) < 0.1
     for bx, bz in corner_bolts:
         out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL,
                              head="base" if din > 0 else "far", nut="far" if din > 0 else "base",          # hex head OUTSIDE on both walls

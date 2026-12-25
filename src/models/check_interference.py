@@ -26,7 +26,8 @@ group's world AABB, classifies them, and reports:
 Run it after every geometry change (this is the discipline that stops the regression).
 
 --offline <model|path.rb> [--no-regen] reads the model's generated .rb (rb_geometry.py) instead of the live model —
-for a quick pre-send check. It never --writes the report (the commit gate attests the LIVE model). Limits: boxes come
+for a quick pre-send check. `--offline construction --write` writes the committed report on the `research` branch only
+(OFFLINE_BRANCH: SketchUp is retired there); every other branch still attests the LIVE model. Limits: boxes come
 from the emitted points (a followme revolve or a face with no orientation line is bounded generously); DC formulas
 are not evaluated (as-built pose); no scenes (every tag pair counts as co-visible); the notch-aware inside tests of
 the cantilever / film-walkway passes fall back to the box overlap; the label-tip pass is skipped.
@@ -115,6 +116,38 @@ _ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__
 REPORT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "interference-report.txt")  # beside this audit tool in src/models/
 # CALL-syntax markers (a mention in a comment must NOT count) — keep in sync with lint.py.
 ROUTING_MARKERS = ("ruby_pipe_run(", "ruby_flex_run(", "ribbon_run(", "spipe(")
+
+
+OFFLINE_BRANCH = "research"   # the one branch whose commit gate accepts an offline report — keep in sync with lint.py
+OFFLINE_SOURCE = f"source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `{OFFLINE_BRANCH}` only)"
+# Box overlaps the offline run cannot rule out (it has no faces to sample); the live audit of the same geometry cleared
+# each one. (part, other part, deepest overlap in mm, why it is not a clash): a deeper overlap is a new finding.
+_OFFLINE_KNOWN = [
+    (r"Pump-mount ply shirt", r"ACC-01 band clamp", 12.7, "the band runs through its two slots in the shirt"),
+    (r"Drain-riser upper spine", r"Fan A \(exhaust\) duct mouth flange bottom", 10.0, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
+    (r"Drain-riser upper spine", r"Fan A \(exhaust\) fan adapter plate bottom", 4.8, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
+    (r"Drain-riser upper spine", r"Fan A \(exhaust\) fan frame bottom", 2.8, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
+    (r"Drain-riser upper spine", r"Fan A \(exhaust\) fan blade right", 6.0, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
+    (r"Drain-riser lower spine \(18mm ply\)", r"Rear-panel bracket", 3.6, "the spine sits in the angle's open corner"),
+    (r"Pump-run support board \(near, 18mm ply\)", r"Support L-bracket \(near,", 18.0, "the board sits in the angle's open corner, against its leg"),
+    (r"Station riser P-clip \(draw IBC-1\) shim block", r"Support L-bracket \(far-upper", 9.0, "the block sits in the angle's open corner, on the board"),
+    (r"Cantilever Near 4 \(widened\) plate", r"Plywood side lip \(right", 1.0, "the lip is notched over the plate"),
+    (r"Cantilever Near 4 \(widened\) bolt M12", r"EP plywood backing panel", 12.0, "the board is notched round the plate and its bolts"),
+]
+
+
+def _offline_known(a, b, depth):
+    """The reason an offline-only box overlap of `a` and `b` is not a clash, or None (live run, unlisted pair, or deeper
+    than listed)."""
+    if _OFFLINE is None:
+        return None
+    return next((why for pa, pb, mm, why in _OFFLINE_KNOWN
+                 if re.match(pa, a) and re.match(pb, b) and depth <= mm + 0.1), None)
+
+
+def _print_offline_known(rows):
+    for a, b, depth, why in rows:
+        print(f"  [OFFLINE-ONLY] {a:.44s} x {b:.44s}  {depth:.1f}mm of box — {why}")
 
 
 _OFFLINE = None   # --offline: the model's generated .rb, read by rb_geometry, stands in for the live SketchUp model
@@ -1404,11 +1437,15 @@ def cantilever_pass(bite=0.5):
     for cn, cb in cants:
         for on, ob in others:
             ov_ = [min(cb[i + 3], ob[i + 3]) - max(cb[i], ob[i]) for i in range(3)]
-            if all(o > bite for o in ov_) and (cn, on) not in seen:
-                seen.add((cn, on)); out.append((cn, on, min(ov_), cb, ob))
+            k = (cn, on) if _OFFLINE is None else (cn, on, round(min(ov_), 1))
+            if all(o > bite for o in ov_) and k not in seen:
+                seen.add(k); out.append((cn, on, min(ov_), cb, ob))
     real = _solid_overlap([[cn, cb, on, ob] for cn, on, _, cb, ob in out])
     out = [(cn, on, o) for (cn, on, o, _, _), r in zip(out, real) if r]
+    known = [(cn, on, o, why) for cn, on, o in out if (why := _offline_known(cn, on, o))]
+    out = [x for x in out if not _offline_known(*x)]
     print(f"parts inside a walkway cantilever={len(out)}")
+    _print_offline_known(known)
     for cn, on, o in out:
         print(f"  CANT  {cn:44.44s}\n    x  PART  {on:44.44s}  overlap {o:.0f}mm")
     return out
@@ -1674,6 +1711,8 @@ def ply_pass(data, bite=1.0):
             if not overlap(P, S, bite) or _in_board_cutout(S, P):
                 continue
             k = (P["n"], S["n"])
+            if _OFFLINE is not None:            # every differing copy of a pair, so a listed one can't hide a deeper one
+                k += (round(min(min(P["mx"][i], S["mx"][i]) - max(P["mn"][i], S["mn"][i]) for i in range(3)), 1),)
             if k in seen or (S["n"], P["n"]) in seen:
                 continue
             if _OFFLINE is not None and not _ply_evidence(P, S, bite):
@@ -1681,8 +1720,14 @@ def ply_pass(data, bite=1.0):
             seen.add(k)
             cands.append((P, S))
     real = _solid_overlap([[S["n"], S["mn"] + S["mx"], P["n"], P["mn"] + P["mx"]] for P, S in cands])
-    out = [(P, S) for (P, S), r in zip(cands, real) if r]
+    out, known = [], []
+    for (P, S), r in zip(cands, real):
+        if r:
+            depth = min(min(P["mx"][i], S["mx"][i]) - max(P["mn"][i], S["mn"][i]) for i in range(3))
+            why = _offline_known(P["n"], S["n"], depth)
+            known.append((P["n"], S["n"], depth, why)) if why else out.append((P, S))
     print(f"solids inside a plywood backing: {len(out)} (advisory)")
+    _print_offline_known(known)
     for P, S in out:
         o = min(min(P["mx"][i], S["mx"][i]) - max(P["mn"][i], S["mn"][i]) for i in range(3))
         c = [round((max(P["mn"][i], S["mn"][i]) + min(P["mx"][i], S["mx"][i])) / 2) for i in range(3)]
@@ -1710,9 +1755,14 @@ def _readability(which):
 if __name__ == "__main__":
     if "--offline" in sys.argv:
         i = sys.argv.index("--offline")
-        if i + 1 >= len(sys.argv) or "--write" in sys.argv:
-            sys.exit("usage: check_interference.py --offline <model|path.rb> [--no-regen] [--solids|--pipes|--bolts|--seams]"
-                     "  (never --write: the committed report attests the LIVE model)")
+        if i + 1 >= len(sys.argv):
+            sys.exit("usage: check_interference.py --offline <model|path.rb> [--no-regen] [--solids|--pipes|--bolts|--seams|--write]")
+        if "--write" in sys.argv:
+            import subprocess
+            branch = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True, cwd=_ROOT_DIR).stdout.strip()
+            if branch != OFFLINE_BRANCH or sys.argv[i + 1] != "construction" or "--no-regen" in sys.argv:
+                sys.exit(f"--offline --write: only `--offline construction --write`, freshly regenerated, on `{OFFLINE_BRANCH}` "
+                         f"(this is `{branch}`): elsewhere the committed report attests the LIVE model")
         _OFFLINE = _load_offline(sys.argv[i + 1], regen="--no-regen" not in sys.argv)
     if "--solids" in sys.argv:
         sys.exit(_readability("solids"))
@@ -1731,6 +1781,8 @@ if __name__ == "__main__":
             bolts_pass(_dump(RUBY)["g"])
         sys.stdout.write(buf.getvalue())
         header = f"routing-sources-sha: {routing_sources_sha(_ROOT_DIR)}\n"
+        if _OFFLINE is not None:
+            header += OFFLINE_SOURCE + "\n"
         with open(REPORT_PATH, "w") as fh:
             fh.write(header + buf.getvalue())
         print(f"\n(written to {os.path.relpath(REPORT_PATH)})")

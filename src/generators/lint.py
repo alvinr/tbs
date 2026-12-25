@@ -577,27 +577,65 @@ def _is_routing_gen(f: str) -> bool:
     return any(mk in t for mk in _ROUTING_MARKERS)
 
 
+# SketchUp is retired on `research`, so there the report may come from the generated .rb instead
+# (`--offline construction --write`; its second line says so). Every other branch still needs the live model's report.
+_OFFLINE_BRANCH = "research"               # keep in sync with check_interference.OFFLINE_BRANCH
+_OFFLINE_COUNTS = ("interferences", "pipe-on-pipe crossings", "pipe butt corners (missing elbow)", "floor sub-plate penetrations",
+                   "solids inside a plywood backing", "valve clashes (body, union nut, handle, closed-handle sweep)",
+                   "pipes through an electrical part", "parts inside a walkway cantilever",
+                   "film-plane parts in a walkway over the focus travel", "cables through an electrical part",
+                   "unsupported spans (>500mm)", "parts inside a container top side rail")
+
+
+def _is_offline_report(rep: str) -> bool:
+    return any(ln.startswith("source: OFFLINE") for ln in rep.splitlines()[:3])
+
+
+def _offline_report_findings(rep: str) -> list[str]:
+    """Everything an offline report still has open: a non-zero count, a count line that is missing, an [OPEN] bolt flag.
+    (Offline-only box overlaps are listed one by one in check_interference._OFFLINE_KNOWN and not counted there.)"""
+    out = []
+    for name in _OFFLINE_COUNTS:
+        m = re.search(rf"(?:^|  ){re.escape(name)}(?:=|: )(\d+)", rep, re.M)
+        if not m:
+            out.append(f"no result for '{name}'")
+        elif int(m.group(1)):
+            out.append(f"{name}: {m.group(1)}")
+    if "grip-bolt orientation/grip flags:" not in rep:
+        out.append("no result for the grip-bolt audit")
+    return out + [ln.strip() for ln in rep.splitlines() if "[OPEN]" in ln]
+
+
 def gate_interference_report() -> tuple[bool, list[str]]:
+    branch = _git(["branch", "--show-current"]).strip()
+    committed = _index_text(_INTERFERENCE_REPORT)
+    offline = committed is not None and _is_offline_report(committed)
+    cmd = "check_interference.py --offline construction --write" if branch == _OFFLINE_BRANCH else "check_interference.py --write"
+    if offline and branch == _OFFLINE_BRANCH and (found := _offline_report_findings(committed)):
+        return False, [f"{_INTERFERENCE_REPORT} (offline) has open findings — fix the geometry and re-run {cmd}:"] + ["  " + f for f in found]
     staged = set(_git(["diff", "--cached", "--name-only"]).split())
     routed = [f for f in sorted(staged) if _is_routing_gen(f)]
     if not routed:
         return True, ["no plumbing-routing generator staged"]
     expected = _routing_sources_sha_index()
-    rep = _index_text(_INTERFERENCE_REPORT)
+    rep = committed
     if rep is None:
         return False, [f"staged a routing change ({', '.join(routed)}) but {_INTERFERENCE_REPORT} is not committed.",
-                       "Audit the LIVE model and stage the report:",
-                       "    python3 src/models/check_interference.py --write && git add src/models/interference-report.txt"]
+                       "Run the audit and stage the report:",
+                       f"    python3 src/models/{cmd} && git add src/models/interference-report.txt"]
+    if offline and branch != _OFFLINE_BRANCH:
+        return False, [f"{_INTERFERENCE_REPORT} was made OFFLINE, which only `{_OFFLINE_BRANCH}` accepts; `{branch}` needs the LIVE model's:",
+                       f"    python3 src/models/{cmd} && git add src/models/interference-report.txt"]
     m = re.search(r"routing-sources-sha:\s*([0-9a-f]+)", rep)
     have = m.group(1) if m else "(none)"
     if have != expected:
         return False, [
             f"{_INTERFERENCE_REPORT} is STALE — its routing-sources-sha {have} != {expected} (the routing "
             f"source changed since the last audit).  Staged routing change: {', '.join(routed)}.",
-            "Re-run the pipe-clash/crossing audit against the LIVE model and stage it:",
-            "    python3 src/models/check_interference.py --write && git add src/models/interference-report.txt",
+            "Re-run the pipe-clash/crossing audit and stage it:",
+            f"    python3 src/models/{cmd} && git add src/models/interference-report.txt",
         ]
-    return True, [f"interference report current with routing sources (sha {expected})"]
+    return True, [f"{'offline ' if offline else ''}interference report current with routing sources (sha {expected})"]
 
 
 # ── GATE: no NEW unsupported span ────────────────────────────────────────────

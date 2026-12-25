@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Clash report without SketchUp (research branch only)**: the commit gate accepts a report made from the generated model code (`check_interference.py --offline construction --write`). It fails on a stale report or any finding; the 10 box overlaps the offline run can't rule out are listed one by one with their reasons and depths. Other branches still need the live report.
 - **Spray bar, tray, shelf and solar fixes, from the build123d decisions.** The carriage wings are notched round the axle heads (two wings of each
   hand). The end tray panels' gutter step is bent 2.5mm nearer the rim, so the steps nest at the seams, and the five slope shims have positions.
   The chemistry shelf's eye bolts are cut to 18mm and 7mm so nothing passes through the board or the wall, and its position is corrected

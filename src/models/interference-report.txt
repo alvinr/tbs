@@ -1,13 +1,24 @@
 routing-sources-sha: 373d415bb708
-model=construction  pipes=2260 solids=2613  interferences=0
+source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
+model=TBS-001 Construction Sequence (offline .rb)  pipes=2474 solids=2613  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 solids inside a plywood backing: 0 (advisory)
+  [OFFLINE-ONLY] Pump-mount ply shirt (18mm) x ACC-01 band clamp (worm-drive, through 2 slo  12.7mm of box — the band runs through its two slots in the shirt
+  [OFFLINE-ONLY] Drain-riser upper spine (18mm ply) x Fan A (exhaust) duct mouth flange bottom  10.0mm of box — the spine's top edge is cut down under the fan; only its riser tab reaches the box's top
+  [OFFLINE-ONLY] Drain-riser upper spine (18mm ply) x Fan A (exhaust) fan adapter plate bottom  4.8mm of box — the spine's top edge is cut down under the fan; only its riser tab reaches the box's top
+  [OFFLINE-ONLY] Drain-riser upper spine (18mm ply) x Fan A (exhaust) fan frame bottom  2.8mm of box — the spine's top edge is cut down under the fan; only its riser tab reaches the box's top
+  [OFFLINE-ONLY] Drain-riser upper spine (18mm ply) x Fan A (exhaust) fan blade right  6.0mm of box — the spine's top edge is cut down under the fan; only its riser tab reaches the box's top
+  [OFFLINE-ONLY] Drain-riser lower spine (18mm ply) x Rear-panel bracket (1×1×3/16 angle)  3.6mm of box — the spine sits in the angle's open corner
+  [OFFLINE-ONLY] Pump-run support board (near, 18mm ply) x Support L-bracket (near, 1-1/4×1-1/4×3/16 an  18.0mm of box — the board sits in the angle's open corner, against its leg
+  [OFFLINE-ONLY] Station riser P-clip (draw IBC-1) shim block x Support L-bracket (far-upper, 1-1/4×1-1/4×3/  8.7mm of box — the block sits in the angle's open corner, on the board
 valve clashes (body, union nut, handle, closed-handle sweep)=0
-label tips off their part=0
+label tips off their part=skipped (offline: SketchUp places label anchors at build time)
 pipes through an electrical part=0
 parts inside a walkway cantilever=0
+  [OFFLINE-ONLY] Cantilever Near 4 (widened) plate x Plywood side lip (right, 18mm)  1.0mm of box — the lip is notched over the plate
+  [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 x EP plywood backing panel (18mm)  12.0mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
 cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
@@ -15,18 +26,17 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 58  (0 OPEN, 58 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 57  (0 OPEN, 57 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 4                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 4               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      FP combined beam lock screw M6 (near)    axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
   EDGE      FP combined beam lock screw M6 (far)     axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] M6 into a rivet nut centered on the 1in side of the closed 2×1 tube (12.7mm each way) — no free edge to tear
-  EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
-  EDGE      Cheek Through-Bolt M5 L                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube L                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
+  EDGE      Cheek Through-Bolt M5 L                  axis Yd D5  edge 4.0mm < 8mm  in Crush Tube L                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
+  EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 8mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
   EDGE      Cheek Wing Bolt M5 L                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 L         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
   EDGE      Cheek Wing Bolt M5 R                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 R         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
-  EDGE      Fan B (intake) fan screw M4              axis X  D4  edge 5.0mm < 6mm  in Fan B (intake) fan frame rig  [OK] the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint
   EDGE      Flange Self-Drilling Screw               axis Z  D5  edge 6.0mm < 7mm  in Pole Mount Flange (igus GFSM  [OK] the igus GFSM-10's own Ø5.3 holes on its 26mm pattern in the 38mm flange (eng-specs datasheet: m 26, h 38, N 5.3) — the maker's hole, not a drilled joint; the #10 self-driller grips the beam top wall
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
@@ -56,10 +66,10 @@ grip-bolt orientation/grip flags: 58  (0 OPEN, 58 sanctioned)  (EDGE = hole < 1.
   FLOATING  Ceiling trunk screw #12 11 (into the top axis Yd  pierces no structural member @ (5558,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Riser trunk screw #14 1 (EP backboard)   axis Yd  pierces no structural member @ (2034,-8,1402)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
   FLOATING  Fan B (intake) tee-nut M8 barrel         axis Yd  pierces no structural member @ (6,416,585)  [OK] captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set
-  FLOATING  Cage roof rivet                          axis Yd  pierces no structural member @ (-850,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Cage floor rivet                         axis Yd  pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-850,697,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-850,1665,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Cage roof rivet                          axis X   pierces no structural member @ (-850,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Cage floor rivet                         axis X   pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Near wall cage rivet                     axis X   pierces no structural member @ (-850,697,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Far wall cage rivet                      axis X   pierces no structural member @ (-850,1665,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 45mm past the grip @ (4662,-8,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design

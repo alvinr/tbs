@@ -50,10 +50,11 @@ for(const list of Object.values(groups)){
 }
 for(const [x,y,z,dx,dy,dz,text,tag] of H.labels){ on[tag]=true; const e=document.createElement('div'); e.className='lab'; e.textContent=text; document.body.append(e); labs.push({a:new THREE.Vector3(x,y,z),b:new THREE.Vector3(x+dx,y+dy,z+dz),e,tag,text});}
 const boxes={}; for(const t of Object.keys(on).filter(t=>t).sort()){const l=document.createElement('label'), c=document.createElement('input'); c.type='checkbox'; c.onchange=()=>{on[t]=c.checked;tagsOn()}; l.append(c,' '+t); $('tags').append(l); boxes[t]=c;}
-const tagsOn=()=>{on['']=true; for(const m of meshes)m.visible=m.userData.tags.every(t=>on[t]); draw()};
+const tagsOn=()=>{on['']=true; for(const m of meshes)m.visible=m.userData.tags.every(t=>on[t]); for(const g of go)g[7].hidden=!g[8].some(m=>m.visible); draw()};
+const go=[];
 const seen=o=>{for(;o;o=o.parent)if(!o.visible)return false; return true};
 // keep the scene's viewing direction (and a close-up's own distance), and set the distance so what it frames fills the window beside the panel
-const frame=s=>{S.updateMatrixWorld(true); const pick=s.focus?m=>m.userData.tags.some(t=>s.focus.includes(t)):!s.fit||s.fit==='all'?seen:m=>m.userData.list.some(p=>s.fit.includes(p[12]));
+const frame=s=>{S.updateMatrixWorld(true); const pick=s.focus?m=>m.userData.tags.some(t=>s.focus.includes(t)):!s.fit||s.fit==='all'?m=>m.visible:m=>m.userData.list.some(p=>s.fit.includes(p[12]));
  const own=meshes.filter(pick).map(m=>new THREE.Box3().setFromObject(m)), b=new THREE.Box3(); if(!own.length)return; for(const o of own)b.union(o);
  const u=$('ui').getBoundingClientRect(), pad=u.height>innerHeight*.4&&u.right<innerWidth*.4?u.right:0, c=b.getCenter(new THREE.Vector3()), tv=Math.tan(cam.fov*Math.PI/360), th=tv*(innerWidth-pad)/innerHeight;
  const d=cam.position.clone().sub(ctl.target).normalize(), r=new THREE.Vector3(0,0,1).cross(d).normalize(), up=d.clone().cross(r); let far=0;
@@ -65,9 +66,10 @@ const show=n=>{const s=H.scenes[n]; for(const t in boxes)on[t]=boxes[t].checked=
 for(const n in H.scenes)$('scene').add(new Option(n)); $('scene').onchange=e=>show(e.target.value);
 
 // motion: a button steps through the ANIMATE stops, the slider holds any position between them
-const go=[], locks=()=>{for(const [key,on,need,why] of H.locks||[]){const a=go.find(g=>g[0].key===key), b=go.find(g=>g[0].key===on); if(!a||!b)continue;
+const uses=(f,key,been=new Set())=>[...(f||'').matchAll(/at\("([^"]+)"\)/g)].some(([,k])=>k===key||!been.has(k)&&been.add(k)&&uses(H.calc[k],key,been));
+const locks=()=>{for(const [key,on,need,why] of H.locks||[]){const a=go.find(g=>g[0].key===key), b=go.find(g=>g[0].key===on); if(!a||!b)continue;
   const no=b[5]()!==need; a[1].disabled=a[3].disabled=no; a[6].textContent=no?why:''}};
-for(const m of H.motions){const h=document.createElement('h2'), b=document.createElement('button'), r=document.createElement('input'); h.textContent=m.label; b.textContent='Animate';
+for(const m of H.motions){const h=document.createElement('h2'), b=document.createElement('button'), r=document.createElement('input'); h.textContent=m.label; const keyed=H.nodes.map((n,k)=>MV.concat('hidden').some(a=>uses(n[a],m.key))?k:-1).filter(k=>k>=0), build=m.stops.length>2&&H.nodes.some(n=>uses(n.hidden,m.key)); b.textContent=build?'Next step':'Animate';
  Object.assign(r,{type:'range',min:Math.min(...m.stops),max:Math.max(...m.stops),step:.005,value:m.stops[0]}); r.setAttribute('aria-label',m.label);
  const steps=H.steps?.[m.key], say=steps&&document.createElement('div'), total=steps&&steps.reduce((a,p)=>a+p.sec,0);
  // stepped motion: the slider runs over the whole sequence, and the panel turns only inside its own step
@@ -77,9 +79,11 @@ for(const m of H.motions){const h=document.createElement('h2'), b=document.creat
    else if(p.swing){st[m.key]=m.stops[0]+(m.stops.at(-1)-m.stops[0])*x*x*(3-2*x); n.fade=x>0?0:1}
    else if(p.fit)n.fade=x; else{n.lift=p.lift*Math.min(1,x/.6); n.fade=1-Math.max(0,x-.6)/.4; if(x>=1)n.fade=0}});
   say.textContent=v<=0?'Deployed':v>=1?'Transport':now<0?'':back?`Step ${steps.length-now} of ${steps.length}: ${steps[now].back}`:`Step ${now+1} of ${steps.length}: ${steps[now].text}`};
- let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; r.value=v; locks(); pose()}; r.oninput=()=>{run++;set(+r.value)};
+ const box=document.createElement('div'), say2=document.createElement('div'); say2.className='say';
+ let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; if(build)say2.textContent=`Step ${m.stops.filter(q=>q<=v+1e-6).length} of ${m.stops.length}`; r.value=v; locks(); pose()}; r.oninput=()=>{run++;set(+r.value)};
  b.onclick=()=>{i=(i+1)%m.stops.length; if(m.stops[i]===at)i=(i+1)%m.stops.length; const a=at,z=m.stops[i],ms=steps?total*1000*Math.abs(z-a):1200,id=++run; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(z); const t0=performance.now(); const f=t=>{if(id!==run)return; const k=Math.min(1,(t-t0)/ms); set(a+(z-a)*(steps?k:k*k*(3-2*k))); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f)};
- $('motions').append(h,b,r); if(steps){say.className='say';$('motions').append(say);staged(at)} const why=document.createElement('div'); why.className='why'; $('motions').append(why); go.push([m,b,set,r,()=>run++,()=>at,why]);}
+ box.append(h,b,r); $('motions').append(box); if(steps){say.className='say';box.append(say);staged(at)} if(build){box.append(say2);set(at)} const why=document.createElement('div'); why.className='why'; box.append(why);
+ const under=k=>{for(;k!==null&&k!==undefined;k=H.nodes[k].parent)if(k===m.node||keyed.includes(k))return true}; go.push([m,b,set,r,()=>run++,()=>at,why,box,meshes.filter(o=>under(o.userData.node))]);}
 locks();
 const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k||MV.concat('hidden').some(a=>H.nodes[k][a]?.includes('"'+g[0].key+'"'))); if(g)return g; k=H.nodes[k].parent}};
 

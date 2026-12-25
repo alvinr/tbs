@@ -212,7 +212,7 @@ def _rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-SWAPS = ("disc_def",)
+SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def"]      # the variable tries one definition alone
 
 
 def pack(parts, nodes, scenes, labels, info):

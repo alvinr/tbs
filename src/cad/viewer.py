@@ -214,12 +214,12 @@ def swapped(name, got):
         for k, a in enumerate(found):
             d = [q - h for q, h in zip(K.bounds(a["solid"])[0], home)]
             for p in made:
-                if p.key.startswith(tuple(rule.get("skip", ())) or "?"):
+                if p.key.startswith((*rule.get("skip", ()), *rule.get("skip_in", {}).get(name, ()), "?")):
                     continue
                 body = K.shift(p.solid, d)
                 was = near(fit(p.key, rule["like"]), k, mid(body))
                 kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""
-                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "solid": body} | look(was, _rgb(p.color), p.alpha))
+                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "solid": body} | look(was, _rgb(rule.get("paint", {}).get(p.color, p.color)), p.alpha))
             for j in js:
                 body = K.shift(j.solid, d)
                 was = near(fit(j.name, rule["like"]), k, mid(body))
@@ -239,7 +239,7 @@ def _rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def", "panel_def", "film_motion"]      # the variable tries one definition alone
+SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def", "panel_def", "film_motion", "walkway_def", "walkway_types_def", "walkway_left_def"]      # the variable tries one definition alone
 
 
 def pack(parts, nodes, scenes, labels, info):

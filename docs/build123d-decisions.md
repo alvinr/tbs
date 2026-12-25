@@ -36,6 +36,12 @@ Nothing here has been applied beyond what its *Now* line says.
 | 22 | Film plane corner bracket screws (J5): M6×8 instead of M6×10? | Yes, after checking the thread left in the press nut | |
 | 23 | Light-trap model: leave the far-left rail bracket in place when the rail lifts out? | Yes | |
 | 24 | Show the muslin magnets, knobs and strips in 3D? | Yes | |
+| 25 | Walkway deck ends: add wall brackets where the grating overhangs? | Yes: brackets near both ends and at about X950 | |
+| 26 | Transition brackets: follow Sheet 8's clip positions and widen the plate? | Yes | |
+| 27 | Near-upper support board: move three pipe clips onto their pipes? | Yes | |
+| 28 | Support boards: move the back-post bracket holes in from the edge? | Yes: move the holes in, using a longer landing leg | |
+| 29 | Apron pull-out strips: cut the blanks 170mm high, not 155mm? | Yes | |
+| 30 | Left walkway floor posts: smaller weld or wider foot? | Yes: widen the foot | |
 
 ## Details
 
@@ -215,6 +221,48 @@ Nothing here has been applied beyond what its *Now* line says.
 - **Recommendation:** (a): it is a one-line change.
 - **Now:** left out, to match today.
 
+### 25. Walkway deck ends: add wall brackets where the grating overhangs
+
+- **Problem:** 12 of the 36 deck clips have no steel under them, and the near and far deck ends overhang 228mm and 322mm. The project's own limit is 100mm. The near panel X950–1265 and the lift-out piece X580–950 rest on one bracket each. **People stand here, so it ranks with the light gap.**
+- **Choices:** (a) add brackets near the ends and at about X950; (b) move the seams onto existing brackets and shorten the ends; (c) accept it after a load check.
+- **Recommendation:** (a): it meets the limit without recutting the grating plan.
+- **Now:** drawn as designed, clips included.
+
+### 26. Transition brackets: follow Sheet 8's clip positions and widen the plate
+
+- **Problem:** Sheet 8, Sheet 10 and the 3D model each place the clips differently; in 3D two of them overlap at the wall corner. On the 40mm plate the tapped holes sit right at its edge.
+- **Choices:** (a) Sheet 8's positions on a wider plate; (b) keep the 40mm plate and move the clips to its middle.
+- **Recommendation:** (a).
+- **Now:** new drawings and 3D follow Sheet 8, on the 40mm plate.
+
+### 27. Near-upper support board: move three pipe clips onto their pipes
+
+- **Problem:** Two "P-05 inlet" clips are at Z1300 but the pipe runs at Z1250. The P-03 suction clip (X4964) sits on the flexible jumper instead of rigid pipe.
+- **Choices:** (a) move the two to Z1250 and slide the third toward the walkway; (b) leave them.
+- **Recommendation:** (a).
+- **Now:** drawn where the 3D model has them, so the misses show.
+
+### 28. Support boards: move the back-post bracket holes in from the edge
+
+- **Problem:** The holes are 3.3mm from the board edge at the back posts (7.9mm at the front), so an Ø8 tee-nut hole breaks out of the ply. Same cause as decision 13.
+- **Choices:** (a) longer landing leg with the hole further in; (b) through bolts and washers instead of tee-nuts.
+- **Recommendation:** (a), and settle it together with decision 13.
+- **Now:** drawn as designed.
+
+### 29. Apron pull-out strips: cut the blanks 170mm high, not 155mm
+
+- **Problem:** The strip with its bottom chamfer is 170mm high, but the plywood blank is 155mm, so the piece would come out 15mm short.
+- **Choices:** (a) 170mm blank; (b) a shorter strip.
+- **Recommendation:** (a): the cut layout has room to check, and the strip has to fill its gap.
+- **Now:** cut sheets keep today's 155mm.
+
+### 30. Left walkway floor posts: smaller weld or wider foot
+
+- **Problem:** A 5mm weld all round does not fit. The 50.8mm post on a 60mm foot leaves 4.6mm each side, and nothing on the tray side.
+- **Choices:** (a) widen the foot; (b) a smaller weld on the sides that have a ledge.
+- **Recommendation:** (a), if the foot stays clear of the tray; otherwise (b).
+- **Now:** drawn as designed.
+
 ## Errors found in today's drawings and models
 
 Found while converting. None is fixed here: the fixes belong on `tidy-up`.
@@ -267,6 +315,18 @@ Found while converting. None is fixed here: the fixes belong on `tidy-up`.
 | E44 | Film Plane E2, E5, E7 (`:679`, `:1518`, `:1659`) | 5,893mm labeled WIDTH (it is the length); subtitle says "spin bearing"; the left rail is captioned from the cargo-door side but drawn from the film side |
 | E45 | Film Plane E9 and the magnet layout | The first top magnet is 19mm in on one and 42mm in on the other |
 | E46 | Film Plane F9, F11 | F11 calls a 6mm fillet all round that would foul the rail and beam (F10 says none on top); F9's bottom fillet has no ledge to sit on |
+| E47 | Support Detail Sheets 1 and 3 (`generate_support_detail.py`) | **Holes marked from Sheet 3 land on the wrong side:** the two near boards are titled as seen from the corridor but drawn mirrored |
+| E48 | Plywood Cut Sheet 2 | **Windows cut in the wrong place:** pieces laid at 90° have their windows mirrored instead of turned (near-lower and near-upper boards) |
+| E49 | Right walkway | The cleat screw heads (Z115 to 119) sit inside the grating, and the near end beam cuts into its wall-cleat plate |
+| E50 | Walkway Section H-H | Shows "30.6mm CLEAR" to the grating but leaves out the bracket arms, where the spray beam has only 5.1mm |
+| E51 | `generate_walkway_model.py:505`, `:516`; Walkway Sheet 5 | Floor-leg post drawn 50.8 × 60mm; the stock is 2 × 2in. Its M12 bolts are drawn Ø8 |
+| E52 | Water and construction models | The water model draws all 16 wall brackets twice; construction draws the combined corner plates twice |
+| E53 | Walkway 3D models | The decks have no spray-bar slits and no far seam |
+| E54 | `walkway-report.md` §3.3 | Slit table is out of date: 420 / 218mm deep; the design gives 430 / 228mm |
+| E55 | Walkway Sheets 3, 4, 8, 9 | Sheet 9 cuts the near slit the full deck depth; Sheet 4 starts the post at the wrong plate; Sheet 3 gives all three pipe slots as 32mm (one is 38mm); Sheet 8 draws the grating at 34.2mm pitch (38.1mm) |
+| E56 | Walkway Sheets 2, 4, 6, 7 and the sections | The tray is drawn on one continuous support (it has five strips); the spray beam is drawn end-on though it runs along the sheet; clear air 68.9 / 68.2mm holds at the tray ends, not where the section is cut |
+| E57 | Walkway Sections B-B, D-D, E-E | B-B shows four straight pipes where three already rise, and leaves out the near deck; D-D names the wrong tote (it is IBC-4); E-E says it shows every run but leaves out the X1 fill |
+| E58 | Walkway sections, blue pipe | Drawn at X4469; the model has X4476.5, which leaves 5mm to the brown P-02 pipe |
 
 ## What is done
 

@@ -13,6 +13,8 @@ Nothing here has been applied beyond what its *Now* line says.
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
 | 1 | Use the `bd_warehouse` parts library? | No. Keep the project's own catalog | |
+| 2 | Close the gap between the pinhole adapter and the corrugated wall? | Yes: add a closure to the design (tidy-up) | |
+| 3 | What thickness and size is the pinhole shim? | Set it from the shim you buy; drawn Ø20 × 0.1mm until then | |
 
 ## Details
 
@@ -28,6 +30,23 @@ Nothing here has been applied beyond what its *Now* line says.
   Its size tables are still worth reading when a standard part needs checking.
 - **Now:** not used. Fastener sizes come from the project's own catalog.
 
+### 2. The pinhole adapter does not close against the wall
+
+- **Problem:** drawn at true size, the Ø240 adapter touches the wall only on the inner flat, which is 72mm wide. The Ø150 cut removes that flat at pinhole height,
+  so the two sides of the adapter stand up to 30mm off the wall, and daylight and rain can come in around it. Today's Sheet 3 draws the wall with its axial scale stretched and
+  its folds shrunk, which hides this. No report describes a seal there.
+- **Choices:** (a) weld two formed closure strips from the adapter's rim to the corrugation; (b) use a square adapter wide enough to reach the next inner flats
+  (about 350mm) with foam or sealant in the folds; (c) measure the real container first, then choose.
+- **Recommendation:** (a), after measuring where the folds fall at the pinhole. It keeps the adapter and everything bolted to it unchanged.
+- **Now:** drawn as designed, with the gap showing in the plan view on the new Sheet 3.
+
+### 3. Pinhole shim size
+
+- **Problem:** the parts registry and report call for an SS-302 shim bonded to the carrier but give neither its thickness nor its outside size.
+- **Choices:** (a) take both from the supplier's part; (b) set them now.
+- **Recommendation:** (a), and add them to `tbs_constants.py`.
+- **Now:** drawn Ø20 × 0.1mm. Nothing else depends on it.
+
 ## Errors found in today's drawings and models
 
 Found while converting. None is fixed here: the fixes belong on `tidy-up`.
@@ -39,6 +58,7 @@ Found while converting. None is fixed here: the fixes belong on `tidy-up`.
 | E3 | `film-plane-mechanism` and `overview` labels | "Film plane 4174 x 1985": the frame is 4174 × 1973mm |
 | E4 | `electrical` model, Cct C2 feed | Two cable bends have a 3.5mm radius on a cable drawn 12mm thick, so they cannot be bent as drawn |
 | E5 | `water` model, all scenes | The camera asks for a parallel view 52 units tall where a 52° lens was probably meant; the web viewer sizes the view to the parts instead |
+| E6 | `pinhole-report.md`, wall aperture section | Says the Ø150 cut clears "the front board's Ø110 scene-side taper bore": the board now has a straight Ø72 bore |
 
 ## What is done
 

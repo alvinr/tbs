@@ -33,6 +33,7 @@ CATALOG = t.FASTENERS | {
     "97525A440": dict(kind="rivet", d=0.125 * IN, L=0.650 * IN, head_d=0.250 * IN, head_h=0.040 * IN, mandrel=0.076 * IN, grip=(0.376 * IN, 0.500 * IN)),
     "95105A183": dict(kind="rivnut", d=6, L=14.7, flange_d=12.7, flange_t=0.8, body_d=9.9, set_L=9.7, drill=10, grip=(0.7, 4.2)),
 }
+CATALOG["2907T56"] = dict(kind="knob", d=t.PDH_TS_D, L=t.PDH_TS_L, head_d=t.PDH_TS_KNOB_D, head_h=t.PDH_TS_KNOB_H, hub_d=t.PDH_TS_HUB_D, hub_h=t.PDH_TS_HUB_H, color="#5A5A62")
 PITCH = {4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 16: 2.0}
 TAP_DRILL = {4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
 CLEAR = {4: 4.5, 5: 5.5, 6: 6.35, 8: 9.0, 10: 11.0, 12: 13.0, 16: 17.0}
@@ -162,6 +163,12 @@ def hardware(j):
     if c["kind"] == "rivet":
         n, w = tail(j)
         return K.join(K.rod(j.at, j.d, r, j.grip), K.cone(j.at, back, c["head_d"] / 2, c["head_d"] / 4, c["head_h"]), K.rod(move(j.at, j.d, j.grip), j.d, w / 2, n))
+    if c["kind"] == "knob":
+        u = (0, 0, 1) if abs(j.d[2]) < 0.9 else (1, 0, 0)
+        w = (back[1] * u[2] - back[2] * u[1], back[2] * u[0] - back[0] * u[2], back[0] * u[1] - back[1] * u[0])
+        rim = [(c["head_d"] / 2 - (5 if k % 2 else 0), math.radians(k * 360 / 14)) for k in range(14)]
+        star = [move(move(move(j.at, back, c["hub_h"]), w, q * math.cos(a)), u, q * math.sin(a)) for q, a in rim]
+        return K.join(K.rod(j.at, j.d, r, c["L"]), K.rod(j.at, back, c["hub_d"] / 2, c["hub_h"]), K.bar(star, [q * (c["head_h"] - c["hub_h"]) for q in back]))
     head = K.hexagon(seat, back, c["head_af"], c["head_h"]) if "head_af" in c else K.rod(seat, back, c["head_d"] / 2, c["head_h"])
     body = K.join(K.rod(seat, j.d, r, c["L"]), head, *([K.rod(seat, back, c["flange_d"] / 2, c["head_h"] / 4)] if "flange_d" in c else []), *rows)
     if j.nut:

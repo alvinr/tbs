@@ -181,6 +181,8 @@ def _leaf(fname, solid_fn):
 
 
 def install():
+    if _ORIG:
+        return
     early = [m for m in sys.modules if re.match(r"generate_\w+$", m) and hasattr(sys.modules[m], "draw")]
     if early:                                    # they copied the unwrapped primitives: their parts would go missing
         raise RuntimeError(f"install() must run before importing {', '.join(early)}")

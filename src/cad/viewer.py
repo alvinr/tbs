@@ -12,6 +12,7 @@ a site: <iframe src="viewer.html?m=lighttrap&scene=Overview">.  web/ needs no th
 import argparse
 import base64
 import gzip
+import importlib
 import json
 import os
 import re
@@ -174,6 +175,46 @@ def drum():
 MOVES = ("x", "y", "z", "rotx", "roty", "rotz", "hidden")
 
 
+def swapped(name, got):
+    """Today's model with every part that a definition in SWAPS covers replaced by the defined one, in the same place, tag and node.
+    The copies are found by the old anchor part; a definition is only ever moved, never turned."""
+    parts, nodes, scenes, labels, info = got
+    for module in SWAPS:
+        D = importlib.import_module(module)
+        rule = D.SWAP
+        old = re.compile(rule["old"])
+        fit = lambda key, table: next((v for q, v in table.items() if key.startswith(q)), None)
+        found = [p for p in parts if p["name"].startswith(rule["anchor"][0])]
+        if not found:
+            continue
+        made, js = D.build(**rule.get("build", {}))
+        home = K.bounds(next(p.solid for p in made if p.key == rule["anchor"][1]))[0]
+        gone = [p for p in parts if old.match(p["name"])]
+        new = []
+        for a in found:
+            d = [q - h for q, h in zip(K.bounds(a["solid"])[0], home)]
+            near = lambda q: next((p for p in gone if p["name"].startswith(q)), a) if q else a
+            for p in made:
+                if p.key.startswith(tuple(rule.get("skip", ())) or "?"):
+                    continue
+                was = near(fit(p.key, rule["like"]))
+                kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""
+                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "rgb": _rgb(p.color), "alpha": p.alpha, "solid": K.shift(p.solid, d)})
+            for j in js:
+                was = near(fit(j.name, rule["like"]))
+                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": _rgb(j.cat.get("color", "#B9BDC4")), "alpha": 1.0, "solid": K.shift(j.solid, d)})
+        parts = [p for p in parts if not old.match(p["name"])] + new
+        info = info | {"swapped": info.get("swapped", []) + [f"{module}: {len(gone)} parts → {len(new)}"]}
+    return parts, nodes, scenes, labels, info
+
+
+def _rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+SWAPS = ("disc_def",)
+
+
 def pack(parts, nodes, scenes, labels, info):
     """→ bytes: gzip of [u32 header length][header JSON, padded][positions f32][indices u32]. A solid used twice is stored once."""
     pos, idx, meta, seen = [], [], [], {}
@@ -205,13 +246,15 @@ def pack(parts, nodes, scenes, labels, info):
                     **{k: _js(dc[f"_{k}_formula"], own) for k in MOVES if f"_{k}_formula" in dc}})
     motions = [{"node": k, "key": f'{nodes[k]["dc"]["_name"]}.{attr}', "stops": stops, "label": nodes[k]["name"]} for k, attr, stops in A.motions(nodes)]
     head = json.dumps({"nv": nv, "parts": meta, "nodes": out, "motions": motions, "calc": calc, "scenes": scenes, "labels": labels, **info}).encode()
+    for q in info.get("swapped", ()):
+        print("  from its definition,", q)
     head += b" " * (-(len(head) + 4) % 4)
     print(f"{info['title']}: {len(meta)} parts, {len(seen)} solids, {ni // 3:,} triangles, {len(motions)} motions, {len(scenes)} scenes, {len(labels)} labels")
     return gzip.compress(struct.pack("<I", len(head)) + head + np.concatenate(pos).tobytes() + np.concatenate(idx).tobytes(), 9)
 
 
 def data(name):
-    return pack(*(SPECIAL[name]() if name in SPECIAL else M.load(name)))
+    return pack(*swapped(name, SPECIAL[name]() if name in SPECIAL else M.load(name)))
 
 
 SPECIAL = {"lighttrap": lighttrap, "drum": drum}
@@ -238,7 +281,7 @@ def main():
         open(f, "wb").write(d)
         print(f"  {f}  {len(d) / 1e6:.2f} MB")
     if a.site:
-        site = os.path.join(here, "..", "..", "..", "docs", "models3d")
+        site = os.path.join(here, "..", "..", "docs", "models3d")
         os.makedirs(site, exist_ok=True)
         for f in ("viewer.html", "viewer.js", a.model + ".bin"):
             shutil.copy(os.path.join(web, f), site)

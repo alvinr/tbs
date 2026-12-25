@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- © 2026 Alvin Richards -->
+# src/cad: parts defined once, drawn in 3D and 2D
+
+A system is one definition (`<name>_def.py`) and one set of sheets (`<name>_sheets.py`). The 3D viewer and the sheets both read the
+definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the short example; the drum (`drum_def.py`, `drum_sheets_*.py`) the long one.
+
+| File | Holds |
+|---|---|
+| `kernel.py` | the only file definitions reach build123d through: `box rod cone hexagon prism bar turned laid shift cut join`, and the queries |
+| `part.py` | `Part`, `Joint`, the fastener `CATALOG`, `build()` (drills every joint's holes), `tube` |
+| `borrow.py` | solids of parts an existing 3D builder already draws: bought parts, pipes, neighbors shown for context |
+| `sheet.py` | `Sheet`, `View`: true-scale sections and hidden-line elevations cut from the solids, dimensions, leaders, notes |
+| `sheets.py` | runs a system's sheets, checks the labels, compares the text with today's sheets, builds the side-by-side page |
+| `models.py`, `viewer.py` | today's 3D models as solids, the defined parts put in their place (`SWAPS`), and the web viewer |
+
+Run with the trial's own environment, never the project `.venv`:
+
+    python src/cad/sheets.py disc --out DIR --compare        # all sheets, faults, missing text, DIR/disc.html
+    python src/cad/sheets.py disc --out DIR --only 3         # one sheet
+
+## Defining a system
+
+- Container coordinates in mm (X along the container, Yd from the pinhole wall, Z up from the floor), unless the system is an assembly of its own.
+  Every size comes from `tbs_constants`; a size that exists only as a literal in today's generator is copied as a named constant at the top of the
+  definition and reported.
+- `Part(key, name, solid, mat, reg, color, make=…)`: `reg` is the `parts.py` key. `make` is `made`, `bought` (datasheet outer shape), `weld` or
+  `context` (a neighbor). Everything cut, drilled or welded is in the solid; fillet welds are parts of their own.
+- `Joint(name, spec, reg, at, d, through, grip, into=, under=, back=, hole=)`: `at` is where the head bears on the first part, `d` points from head to
+  tip, `grip` runs to the far face of the last part in `through`. `under` and `back` list washers and the nut by catalog number. The holes in the
+  parts are cut from the joint; never cut them by hand.
+- `SWAP` says which parts of today's 3D models the definition replaces (see `disc_def.py`).
+
+## Drawing the sheets
+
+- The new sheet must say everything today's sheet says: every view, dimension, callout, table and note. `--compare` lists words that went missing;
+  explain any that stay missing. Notes go in `s.notes()`, which puts them across the bottom of the page.
+- Views are cut or projected from the solids: `view(…, look=…)` then `see()` for an elevation, `cut(at)` for a section, `cut(at, beyond=True)` for a
+  section with what stands behind it. Do not redraw a part's outline by hand. Hand-drawn additions are for what has no solid: threads end-on,
+  arrows, break lines, zones, light paths.
+- `look`: `top` from above (Yd up the page), `plan` with Yd down the page as today's plans draw it, `near` at the pinhole wall from inside (X runs right to
+  left), `far` at the far wall, `left` toward the cargo doors, `right` toward the IBC end, `bottom`.
+- Paper is ANSI C, 558.8 × 431.8mm; views have a stated true scale. Use a detail view instead of exaggerating thickness.
+- `lead(x, z, px, py, text)`, `dh(x0, x1, py, text, ref=z)`, `dv(px, z0, z1, text, ref=x)`: the feature is in part mm, the label in paper mm.
+- Every section shows its fasteners; face views of single parts show bare holes. Every length carries `mm`. American spelling.
+- Finish at 0 label faults, then look at every sheet: views that collide, labels far from their part, empty areas, unreadable text.

@@ -315,7 +315,7 @@ class View:
         items = [(p.solid, p.color) for p in self._picked(only, skip) if p.alpha > 0.3]
         if fasteners:
             keys = {p.key for p in self._picked(only, skip)}
-            items += [(j.solid, "#D0D3D8") for j in self.s.js if set(j.through) & keys]
+            items += [(j.solid, j.cat.get("color", "#D0D3D8")) for j in self.s.js if set(j.through) & keys]
         x0, x1 = sorted((self.x0, self.x1))
         z0, z1 = sorted((self.z0, self.z1))
         keep = []
@@ -411,7 +411,7 @@ _MESH = {}
 def _tri(body):
     """Mesh of a solid and its feature edges: (points, triangles, unit normals, edge ends, the two triangles at each edge)."""
     if id(body) not in _MESH:
-        v, tri = K.mesh(body, 0.15, 0.17)
+        v, tri = K.mesh(body, 0.05, 0.09)
         v, tri = np.array(v, float), np.array(tri, int).reshape(-1, 3)
         _, first, inv = np.unique(np.round(v, 3), axis=0, return_index=True, return_inverse=True)
         v, tri = v[first], inv.reshape(-1)[tri]
@@ -573,6 +573,11 @@ def symbol(v, j, at, d, z=8):
     elif c["kind"] == "hex":
         block(0, tip, r, SCREW, zo=z + 1)
         block(-c["head_h"], 0, c["head_af"] / 2, P.ST, zo=z + 1)
+        socket, start = 0, 0
+    elif c["kind"] == "knob":
+        block(0, tip, r, SCREW, zo=z + 1)
+        block(-c["hub_h"], 0, c["hub_d"] / 2, "#5A5A62", zo=z + 1)
+        block(-c["head_h"], -c["hub_h"], c["head_d"] / 2, "#5A5A62", zo=z + 1)
         socket, start = 0, 0
     elif c["kind"] in ("flange_hex", "pan"):
         block(0, tip * 0.88, r, SCREW, zo=z + 1)

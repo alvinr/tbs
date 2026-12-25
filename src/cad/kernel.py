@@ -82,6 +82,15 @@ def spin(body, deg):
     return body.moved(Location((0, 0, 0), (0, 0, 1), deg))
 
 
+def shift(body, d):
+    return body.moved(Location(d))
+
+
+def laid(body):
+    """Something turned about the Z axis, laid along +Yd: its z becomes Yd."""
+    return body.moved(Location((0, 0, 0), (1, 0, 0), -90))
+
+
 def bounds(body):
     b = body.bounding_box()
     return tuple(b.min), tuple(b.max)

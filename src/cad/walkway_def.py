@@ -13,7 +13,6 @@ import re
 
 import borrow                                              # noqa: F401  first: it records what model builders draw, and finds their folders
 import film_def as F
-import generate_walkway_model as W
 import ibc_def as I
 import kernel as K
 import tbs_constants as t
@@ -61,20 +60,52 @@ def wall_side(p):
     return min(q[1] for q in p)
 
 
+FAR_YD = t.C_WID - GAP - t.WALKWAY_W                      # the far deck's edge toward the tray
+
+
+def near_outlines():
+    """The fixed near deck's two panels: the widened one in front of the electrical panel, with an ear past each joint that covers the
+    wider bracket arm there, and the standard run to its right. The first two corners are the wall side."""
+    (a, b), ear = TRANS, t.WALKWAY_NEAR_WIDE_EAR
+    y, narrow, wide = GAP, GAP + t.WALKWAY_W, GAP + t.WALKWAY_NEAR_WIDE_W
+    return (("widened", [(a, y), (b, y), (b, narrow), (b + ear, narrow), (b + ear, wide), (a - ear, wide), (a - ear, narrow), (a, narrow)]),
+            ("right", rect(b, y, t.WALKWAY_RIGHT_X - b, t.WALKWAY_W)))
+
+
+def left_outline():
+    """The left lift-out deck in one piece: the wider step in front of the drum, and the notch the muslin drops through."""
+    x0, x1, x2 = t.WALKWAY_LEFT_X, X_END, t.WALKWAY_LEFT_X + t.WALKWAY_LEFT_WIDE_W
+    y0, y1, a, b = GAP, t.C_WID - GAP, t.WALKWAY_LEFT_TAB_YD_L, t.WALKWAY_LEFT_TAB_YD_R
+    n0, n1, nx = t.WALKWAY_MUSLIN_NOTCH_YD0, t.WALKWAY_MUSLIN_NOTCH_YD0 + t.WALKWAY_MUSLIN_NOTCH_DY, t.WALKWAY_MUSLIN_NOTCH_L_X0
+    return [(x0, y0), (x0, y1), (x1, y1), (x1, n1), (nx, n1), (nx, n0), (x1, n0), (x1, b), (x2, b), (x2, a), (x1, a), (x1, y0)]
+
+
+def right_outlines():
+    """The right deck's three sections, split at the middle of each cantilever arm."""
+    x0, x1 = t.RWK_X_L, t.RWK_X_L + t.WALKWAY_RIGHT_W
+    a, b = (y + t.RWK_ARM_W / 2 for y in ARM_YDS)
+    n0, n1, nx, y1 = t.WALKWAY_MUSLIN_NOTCH_YD0, t.WALKWAY_MUSLIN_NOTCH_YD0 + t.WALKWAY_MUSLIN_NOTCH_DY, t.WALKWAY_MUSLIN_NOTCH_R_X1, t.C_WID - GAP
+    return (("near", [(x0, GAP), (x1, GAP), (x1, a), (x0, a)]), ("center (corridor bridge)", [(x0, a), (x1, a), (x1, b), (x0, b)]),
+            ("far", [(x0, b), (x1, b), (x1, y1), (x0, y1), (x0, n1), (nx, n1), (nx, n0), (x0, n0)]))
+
+
+def rect(x, y, length, d):
+    return [(x, y), (x + length, y), (x + length, y + d), (x, y + d)]
+
+
 def deck_outlines():
     """{key: (name, outline [(x, yd)], [round holes (x, yd, r)], [slots (x0, yd0, x1, yd1)], color)}: the nine pieces as cut."""
-    rect = lambda x, y, l, d: [(x, y), (x + l, y), (x + l, y + d), (x, y + d)]
-    out = {"deck-near-lift": ("Near deck, door-end lift-out band", rect(*W.near_removable_rect()), [], [], LIFT)}
+    out = {"deck-near-lift": ("Near deck, door-end lift-out band", rect(X_END, GAP, t.WALKWAY_NEAR_LIFTOUT_X_R - X_END, t.WALKWAY_W), [], [], LIFT)}
     tray = t.PROC_TRAY_YD_NEAR
-    for sfx, pts in W.near_fixed_deck_panels():
+    for sfx, pts in near_outlines():
         a, b = pts[0][0], pts[1][0]
         out[f"deck-near-{sfx}"] = (f"Near deck, {sfx} panel", pts, [h for h in t.NEAR_GRATE_HOLES if a < h[0] < b],
                                    [(SLIT[0], tray, SLIT[1], max(q[1] for q in pts) + 1)] if a < SLIT[0] < b else [], GRP)
-    x, y, length, d = W.far_deck_rect()
+    x, y, length, d = X_END, FAR_YD, t.WALKWAY_RIGHT_X - X_END, t.WALKWAY_W
     for n, (a, b) in enumerate(((x, FAR_SEAM), (FAR_SEAM, x + length)), 1):
         out[f"deck-far-{n}"] = (f"Far deck, piece {n}", rect(a, y, b - a, d), [], [(SLIT[0], y - 1, SLIT[1], t.PROC_TRAY_YD_FAR)] if a < SLIT[0] < b else [], GRP)
-    out["deck-left"] = ("Left deck, lift-out", W.left_liftout_pts(), [], [], LIFT)
-    for sfx, pts in W.right_grate_sections_pts():
+    out["deck-left"] = ("Left deck, lift-out", left_outline(), [], [], LIFT)
+    for sfx, pts in right_outlines():
         y0, y1 = min(q[1] for q in pts), max(q[1] for q in pts)
         out[f"deck-right-{sfx.split()[0]}"] = (f"Right deck, {sfx}", pts, [], [(t.RWK_GRATE_SLOT_X[0], a, t.RWK_GRATE_SLOT_X[1], b) for a, b in t.RWK_GRATE_SLOT_YDS if y0 < a < y1], GRP)
     return out

@@ -77,8 +77,8 @@ The list comes from a search of the repo on 2026-12-25. Nothing here is removed 
 
 | Today | What it does | Replaced by | Left to do |
 |---|---|---|---|
-| 11 `models/*.skp` (80 MB) | The 3D models | `src/cad/*_def.py`, drawn by `viewer.py` | All 11 build. Bought parts, pipes and wires still come from the scripts below |
-| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Move the bought parts, pipes and wires over, system by system: electrical, water, IBC, walkway and shelf still read them |
+| 11 `models/*.skp` (80 MB) | The 3D models | `src/cad/*_def.py`, drawn by `viewer.py` | All 11 build. The walkway model no longer runs a script (`walkway_web.py`; `same_model.py` compares it with the old one). The pinhole disc and light-trap models take no part from a script and need only their scenes and motions moved |
+| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Move the bought parts, pipes and wires over (`bought.py`, `route.py`), system by system. Shelf and walkway are done; IBC, water and electrical are left. The IBC definition still reads the frame's layout numbers from the corridor script, and the walkway's pipe sections draw the water lines from it |
 | `src/cad/borrow.py`, `backend.py`, `models.py`, `sketchup_standin.rb` | Let the definitions read those scripts; `models.py` runs them in plain Ruby for the tree, scenes and labels | Scenes, labels and motions kept with each model in `src/cad` | Written last: they go when nothing is borrowed. Ruby goes with them |
 | `check_interference.py`, `check_pipe_supports.py`, `check_swing_sweep.py`, `check_film_plane_motion.py`, `check_spray_sweep.py`, `check_shirt_slots.py`, `rb_geometry.py` | Clash, support and motion checks, read from the `.rb` files or from the live model | `clash.py`, `sweep.py`, `light_check.py`, on the true solids | Bring over the bolt, pipe-bend and support rules and the waiting lists; run old and new side by side until they agree |
 

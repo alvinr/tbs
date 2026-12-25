@@ -12,7 +12,7 @@ separately because it is engaged only when the leaf is swung in.
 
 This is the companion analysis to generate_weight_analysis.py (which carries the
 whole-camera inventory). The two reconcile: this file isolates the swing zone and
-deducts the Ø800 housing aperture from the center skins, so its sandwich figure is
+deducts the personnel opening from the center skins, so its sandwich figure is
 lower than the whole-panel _panel_weight() there.
 
 Run:
@@ -84,8 +84,11 @@ def _rows():
     frame_len = 2 * (w_ctr + H) + 4 * w_ctr
     add("A Skins + frame", "Center RHS frame", f"2×2×0.120in SHS, {frame_len:.1f}m total",
         frame_len * RHS_KG_PER_M, (0.0, float(k.DRUM_CY)))
-    add("A Skins + frame", "HDPE center skins (1/8\")", f"2×1/8\" HDPE, Ø{k.DRUM_D} aperture deducted",
-        2 * (w_ctr * H - aperture) * ts * RHO_HDPE, (0.0, float(k.DRUM_CY)))
+    ext, inn = k.HP_FACE_SKIN_EXT_YD, k.HP_FACE_SKIN_INT_YD
+    skins = ((ext[1] - ext[0]) * (k.HP_FACE_SKIN_EXT_Z1 - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_SKIN_NOTCH ** 2
+             + (inn[1] - inn[0]) * (k.PANEL_Z_TOP - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_OPEN_W * (k.HP_FACE_OPEN_Z[1] - k.HP_FACE_OPEN_Z[0])) / 1e6
+    add("A Skins + frame", "HDPE center skins (1/8\")", "2×1/8\" HDPE, personnel opening deducted",
+        skins * ts * RHO_HDPE, (0.0, float(k.DRUM_CY)))
 
     # ── B. Fixed Ø800 housing (bolts into panel, swings with it) ──
     open_frac = k.LT_OPENING_DEG / 360.0

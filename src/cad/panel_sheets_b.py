@@ -151,7 +151,7 @@ def sheet10():
     lead(PX + 42, 1560, 276, "FIXED Ø89 POST — 3½in OD ×\n0.250in WALL TUBE —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)")
     lead(PX + 55, 800, 200, "MOVING HUB TUBE (Ø112, machined)\nswings with the frame")
     lead(PX + 58, t.PIVOT_HUB_Z[0] - 11, 131, "51118 THRUST BEARING (Ø90×120×22mm)\ncarries ~330 kg vertical\n— single-direction")
-    lead(PX + 74, t.PIVOT_COLLAR_Z0 + 10, 115, "THRUST COLLAR Ø150 × 25mm steel,\nØ3½in (88.9mm) bore — fixed on the post\nat Z130; the 51118 rests on it")
+    lead(PX + 74, t.PIVOT_COLLAR_Z0 + 10, 115, f"THRUST COLLAR Ø150 × 25mm steel,\nØ3½in (88.9mm) bore — fixed on the post\nat Z{t.PIVOT_COLLAR_Z0}; the 51118 rests on it")
     lead(PX + 84, t.FLOOR_PLATE_T + 10, 98, "FLOOR MOUNT PLATE 170×140mm × ¾in (19.1mm)\n— 4× M12×45 Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)")
     lead(t.PROC_TRAY_X_L - 4, 4, 80, f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_stock(t.FLOOR_PLATE_T)})\nshared with the walkway legs —\nself-tapped to the cross-members")
     v.dv(143, 0, H, f"{fmt_mm(H)} floor→ceiling", right=False)

@@ -59,7 +59,7 @@ APR_BASE_W  = _r5up(lt.APRON_BASE_BLANK[0])            # 2365 — fixed full-wid
 APR_BASE_H  = _r5up(lt.APRON_BASE_BLANK[1])            # 125  — base height (122, sub-plate top → 10mm under the cage)
 APR_NEAR_W  = _r5up(lt.APRON_NEAR_BLANK[0])            # 655  — near pull-out strip width (653)
 APR_FAR_W   = _r5up(lt.APRON_FAR_BLANK[0])             # 455  — far pull-out strip width (453)
-APR_STRIP_H = _r5up(lt.APRON_NEAR_BLANK[1])            # 155  — pull-out strip height (152), both strips
+APR_STRIP_H = _r5up(lt.APRON_NEAR_BLANK[1])            # 170  — pull-out strip height, chamfer bottom → leaf bottom, both strips
 APR_LIP_H   = _r5up(APRON_LIP_DROP)                    # 40 — lip cleat B1 height (the 36mm downstand under the leaf; Sheet 16 Detail E)
 APR_LIP_NEAR_W  = _r5up(HP_JAMB_YD_L - HP_STILE_YD0)   # 470 — near leaf lip cleat: free-edge stile → near jamb
 APR_LIP_FIXED_W = _r5up(HP_FIXED_BOX_YD1)              # 175 — fixed lip cleat under the fixed left box
@@ -141,7 +141,7 @@ GROUPS = [
         ]),
         dict(key="panel-bottom-apron", stock=STOCK_8x4, pieces=[
             ("Apron fixed base (full width)", APR_BASE_W, APR_BASE_H, 1, "FIXED full-width base Z8–130 (on the floor-anchor sub-plate), continuous across the door bottom — never moves; 18mm, flat-black interior; hingepanel Sheet 16"),
-            ("Near pull-out apron strip", APR_NEAR_W, APR_STRIP_H, 1, "REMOVABLE corner strip Z130–282, near corner — 45° bottom chamfer + top lip butt; profile on hingepanel Sheet 16"),
+            ("Near pull-out apron strip", APR_NEAR_W, APR_STRIP_H, 1, "REMOVABLE corner strip, near corner — 170mm to the tip of its 45° bottom chamfer, top lip butt; profile on hingepanel Sheet 16"),
             ("Far pull-out apron strip", APR_FAR_W, APR_STRIP_H, 1, "REMOVABLE corner strip, far corner; profile on hingepanel Sheet 16"),
             ("Near leaf lip cleat B1", APR_LIP_NEAR_W, APR_LIP_H, 1, "ply downstand under the leaf, near corner (stile → jamb) — screwed up into the 2×2 bottom beam; Sheet 16 Detail E"),
             ("Fixed lip cleat", APR_LIP_FIXED_W, APR_LIP_H, 1, "ply downstand under the FIXED left box (Yd0 → box end) — screwed up into the box bottom; Sheet 16"),

@@ -243,8 +243,8 @@ def ply2():
         n, segs = W.cut_plan(w0, h0, pl)
         px = x + i * pitch
         v = s.view(px, y0, w0 * k, h0 * k, k, 0, 0, look="top")
-        s.title(px + w0 * k / 2, y0 + h0 * k + 7, f"SHEET {letter}")
-        s.text(px + w0 * k / 2, y0 + h0 * k + 5.5, f"{g['thick']}mm · {w0}×{fmt_mm(h0)} · {100 * sum(p[2] * p[3] for p in shown) / (w0 * h0):.0f}% used · {n} cuts", fs=6, ha="center", color=C_DIM)
+        s.title(px + w0 * k / 2, y0 + h0 * k + 12, f"SHEET {letter}")
+        s.text(px + w0 * k / 2, y0 + h0 * k + 10.5, f"{g['thick']}mm · {w0}×{fmt_mm(h0)} · {100 * sum(p[2] * p[3] for p in shown) / (w0 * h0):.0f}% used · {n} cuts", fs=6, ha="center", color=C_DIM)
         ax = v.ax
         ax.add_patch(Rectangle((0, 0), w0, h0, fc=STOCK, ec=C_OUT, lw=1.6, zorder=2, clip_on=False))
         spots = cuts(ax, segs, skip, w0, h0)

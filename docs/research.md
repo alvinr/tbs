@@ -29,6 +29,10 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [ ] **Answer the rest of the decisions** in `docs/build123d-decisions.md`, then fix its list of errors in today's drawings and models on `tidy-up`.
 - [ ] **Fan holes at the merge** (decision 32): `tidy-up` has the fix, uncommitted until its SketchUp re-send. Point `FAN_SCREW` in
   `src/cad/vent_def.py` at its new `FAN_HOLES` constant; `FAN_HOLE_SP_V` is gone there.
+- [ ] **Own viewer at the merge** (decision 46): pack all 11 models with `viewer.py --site` from the merged tree, swap each Sketchfab embed for the
+  viewer embed as `hinged-panel-report.md` does, then check every page with a local build.
+- [ ] **`bd_warehouse` behind our fastener layer** (decision 1): starts when a release accepts build123d 0.15. The layer stays the interface; its
+  parts are replaced one by one.
 - [ ] **After the merge:** move the bought parts and pipes from the 3D scripts to definitions, and the `src/cad` fastener catalog into the constants.
 - [ ] **Drum questions the trial raised**, for `tidy-up` once decided (each is in today's 3D or parts list, not only in the trial):
   - The two brush holders at the opening edges sit on top of the opening-edge channels: same angle, 40° each side of the opening.

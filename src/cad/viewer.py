@@ -92,7 +92,7 @@ def lighttrap():
     import generate_lighttrap_model as lt
     import tbs_draw as d
     for p in parts:
-        if p["name"].startswith("Corner skin"):                  # the generator means these for "Panel skin" but its name test is case-sensitive
+        if p["name"].startswith(("Corner skin", "Center-zone face skin")):                  # the generator means these for "Panel skin" but its name test is case-sensitive
             p["tag"] = "Panel skin"
     every = sorted({p["tag"] for p in parts})
     hide = lambda *t: [x for x in every if x not in t]

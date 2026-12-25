@@ -92,6 +92,7 @@ from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FR
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_FRAME_T, LT_RIVET_D, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_POST_RIVET_IN, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
+from tbs_constants import HP_FACE_SKIN_EXT_X, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W, HP_FACE_OPEN_Z, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R
 from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_PANEL_YD
 
 # Cargo-door hinge X (DOOR_HINGE_X: vertical hinge axis, at the leaf-thickness centerline just
@@ -426,6 +427,7 @@ def hinge_panel(seals=True):
     # when the walkway is lifted out for transport (hingepanel Sheet 15); the center zone keeps the low bottom over the tray.
     parts.append(corner_beams())
     parts.append(corner_skins())
+    parts.append(face_skins())
     parts.append(pivot_corner_leaf())
 
     # Center-zone FRAME (hingepanel Sheet 8): two 2×2×0.120 RHS jambs, each butted + welded to a drum-cage
@@ -1399,14 +1401,29 @@ def drum_side_light_seals():
     ])
 
 
+def face_skins():
+    """Center-zone face skins (hingepanel Sheet 6): the exterior one between the bay walls, on the cage's back posts, notched
+    round the cage's side rails; the interior one on the frame between the corner channels. Both carry the personnel opening."""
+    ym, (oz0, oz1) = (DRUM_CAGE_YD_L + DRUM_CAGE_YD_R) / 2, HP_FACE_OPEN_Z
+    opening = (ym - HP_FACE_OPEN_W / 2, ym + HP_FACE_OPEN_W / 2, oz0, oz1)
+    (e0, e1), (i0, i1), n = HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_INT_YD, HP_FACE_SKIN_NOTCH
+    zn = HP_FACE_SKIN_EXT_Z1 - n
+    look = dict(color=C_PLASTIC, alpha=0.5, hole_axis="x")
+    return "\n".join([
+        ruby_box("Center-zone face skin exterior (1/8in HDPE)", HP_FACE_SKIN_EXT_X, e0, PANEL_FLOOR_GAP, PANEL_SKIN_T, e1 - e0, HP_FACE_SKIN_EXT_Z1 - PANEL_FLOOR_GAP,
+                 cutouts=[opening, (e0, e0 + n, zn, HP_FACE_SKIN_EXT_Z1), (e1 - n, e1, zn, HP_FACE_SKIN_EXT_Z1)], **look),
+        ruby_box("Center-zone face skin interior (1/8in HDPE)", BRACE_RHS, i0, PANEL_FLOOR_GAP, PANEL_SKIN_T, i1 - i0, PANEL_Z_TOP - PANEL_FLOOR_GAP,
+                 cutouts=[opening], **look)])
+
+
 def surround_rivets():
     """Blind-rivet line tying the HDPE bay surround to the steel center-zone frame at
     the panel-plane lap (Yd = the two center-zone step lines). Rivet heads shown as small
     steel discs @ LT_RIVET_PITCH so the surround reads as FASTENED to the frame, not
     floating. Section detail: hingepanel Sheet 7; flat patterns: hingepanel Sheet 6."""
     yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R          # rivets follow the bay onto the cage faces
-    z0, z1 = PANEL_FLOOR_GAP, PANEL_Z_TOP
-    rr, xr = 6, -7                                        # head Ø exaggerated for visibility; just exterior of panel plane
+    z0, z1 = PANEL_FLOOR_GAP, HP_FACE_SKIN_EXT_Z1 - HP_FACE_SKIN_NOTCH
+    rr, xr = 6, HP_FACE_SKIN_EXT_X - 6                    # head Ø exaggerated for visibility; on the exterior skin
     n = int((z1 - z0 - 120) // LT_RIVET_PITCH) + 1
     parts = []
     for yd in (yL + 8, yR - 8):                            # the two bay-wall ↔ cage-face lap lines
@@ -1448,8 +1465,8 @@ _STRIP_FAR     = (HP_JAMB_YD_R + BRACE_RHS, C_WID - APRON_FIX_W)  # far corner z
 
 # Cut-sheet blanks — SINGLE SOURCE for the plywood cut sheet + hingepanel Sheet 16.
 APRON_BASE_BLANK = (C_WID, APRON_BASE_TOP - FLOOR_PLATE_T)                     # (2362, 122) — fixed full-width base, on the 8mm sub-plate
-APRON_NEAR_BLANK = (_STRIP_NEAR[1] - _STRIP_NEAR[0], _STRIP_TOP - APRON_BASE_TOP)  # (649.2, 152) — near pull-out strip
-APRON_FAR_BLANK  = (_STRIP_FAR[1] - _STRIP_FAR[0], _STRIP_TOP - APRON_BASE_TOP)    # (449.2, 152) — far pull-out strip
+APRON_NEAR_BLANK = (_STRIP_NEAR[1] - _STRIP_NEAR[0], _STRIP_TOP - APRON_BASE_TOP + APRON_CHAM)  # (649.2, 170) — near pull-out strip, chamfer included
+APRON_FAR_BLANK  = (_STRIP_FAR[1] - _STRIP_FAR[0], _STRIP_TOP - APRON_BASE_TOP + APRON_CHAM)    # (449.2, 170) — far pull-out strip
 _PIV_Z0 = APRON_BASE_TOP + APRON_PIVOT_SEAL_T                                       # 136 — pivot-corner leaf plate bottom, on its seal
 APRON_PIVOT_LEAF_BLANK  = (APRON_PIVOT_LEAF[1] - APRON_PIVOT_LEAF[0], _STRIP_TOP - _PIV_Z0)             # (125, 146) — swings with the leaf
 APRON_PIVOT_FIXED_BLANK = (APRON_PIVOT_FIXED[1] - APRON_PIVOT_FIXED[0], _STRIP_TOP - APRON_BASE_TOP)    # (69, 152) — fixed, past the pivot line
@@ -1980,7 +1997,7 @@ if ps_defn
   drum_l = model.layers["Drum shell"]
   ps_defn.entities.grep(Sketchup::Group).each do |g|
     nm = g.name.to_s
-    if nm.include?("corner") || nm.include?("near (swing") || nm.include?("EPDM") || nm.include?("Bay wall") || nm.include?("mount band")
+    if nm.include?("corner") || nm.include?("face skin") || nm.include?("near (swing") || nm.include?("EPDM") || nm.include?("Bay wall") || nm.include?("mount band")
       g.layer = skin_l if skin_l
     elsif nm.include?("Fan B")
       g.layer = fan_l if fan_l

@@ -367,9 +367,10 @@ def sheet6():
         a = YR + 40 if look == "right" else YL - 40
         v = s.view(x, y, (YR - YL + 80) * k, (H2 + 40) * k, k, a, ZC - 20, look=look)
         v.see([key], fasteners=False)
-        lo, hi = ZC + D.OPEN_MARGIN, ZT - D.OPEN_MARGIN
+        lo, hi = t.HP_FACE_OPEN_Z
         sg = v.sx
-        l, m = (YR, YL) if sg < 0 else (YL, YR)
+        (e0, e1), top = (t.HP_FACE_SKIN_EXT_YD, t.HP_FACE_SKIN_EXT_Z1) if key == "cs-ext" else (t.HP_FACE_SKIN_INT_YD, ZT)
+        l, m = (e1, e0) if sg < 0 else (e0, e1)
         s.text(x + 47, y + 186, q, fs=8, bold=True, ha="center", va="bottom")
         s.text(x + 47, y + 184.5, '1/8" HDPE · center zone', fs=6.4, ha="center", color=C_DIM)
         v.text(CY, (lo + hi) / 2, "PERSONNEL OPENING\n(trim to housing\n— Sheet 2 / 7)", color=C_DIM)
@@ -378,11 +379,14 @@ def sheet6():
         v.dv(v.x + abs(m - a) * k - 14, lo, hi, f"{fmt_mm(hi - lo)} opening ht", right=True, lbl_bg=True)
         v.dv(v.x + abs(m - a) * k - 26, ZC, lo, f"{D.OPEN_MARGIN}mm btm margin", right=True, lbl_bg=True)
         v.dh(l, CY - sg * half, v.y + 26, f"{fmt_mm(abs(l - CY) - half)}", lbl_bg=True)
-        v.dv(x - 6, ZC, ZT, fmt_mm(H2), ref=l, right=False)
-        v.dh(l, m, y - 4, fmt_mm(YR - YL), ref=ZC, above=False)
+        v.dv(x - 6, ZC, top, fmt_mm(top - ZC), ref=l, right=False)
+        v.dh(l, m, y - 4, fmt_mm(round(e1 - e0, 1)), ref=ZC, above=False)
         stations(v, key)
         if key == "cs-ext":
-            s.text(x + 47, y - 13, f"2× 33 rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}, into the cage's back posts", fs=6, ha="center", color="#7A5A20")
+            n = t.HP_FACE_SKIN_NOTCH
+            v.dh(l, l + sg * n, y + (top - ZC + 60) * k, fmt_mm(n), ref=top)
+            v.dv(v.x + abs(m - a) * k + 5, top - n, top, f"{fmt_mm(n)}\nnotch", ref=m - sg * n, right=True)
+            s.text(x + 47, y - 13, f"2× {len([j for j in s.js if 'cs-ext' in j.through]) // 2} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}, into the cage's back posts", fs=6, ha="center", color="#7A5A20")
     c0, c1 = t.LT_CAGE_BOT, t.LT_CAGE_TOP
     dep = -t.BAY_FRONT_X
     for x, key, q in ((320, "by-near", "BAY NEAR\nYd WALL"), (440, "by-far", "BAY FAR\nYd WALL")):
@@ -409,7 +413,6 @@ def sheet6():
         v.dv(x - 6, t.BAY_FRONT_X, 0, fmt_mm(dep), ref=cw[1], right=False)
         v.dh(cw[1], cw[0], y - 4, r1(cw[1] - cw[0]), ref=t.BAY_FRONT_X, above=False)
     s.scale_bar(330, 100, 500, k, "0        250       500 mm")
-    s.text(320, 170, f"Caps: cut over the two bay walls,\n{r1(cw[1] - cw[0])}. The center zone is {fmt_mm(YR - YL)} wide.", fs=6.6, color=RED)
     s.text(320, 150, f"Holes: Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)} — caps and walls into the cage rails and posts,\nmouth edge into the angle's upstand.", fs=6.6)
     s.notes(["HDPE SURROUND — FABRICATION NOTES",
              "1. Material: ⅛in black UV-HDPE sheet — US Plastics 46684; interior face flat-black.",
@@ -418,7 +421,8 @@ def sheet6():
              f"4. Side walls + caps stop at the panel plane ({fmt_mm(dep)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
              f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(t.LT_RIVET_PITCH)} (drill Ø{t.LT_RIVET_HOLE}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, ½in (12.7mm) in (HDPE + angle = 0.250in, 97525A425): drill Ø8 through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
              "6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene.",
-             "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan)."])
+             "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
+             "8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels."])
     return s
 
 

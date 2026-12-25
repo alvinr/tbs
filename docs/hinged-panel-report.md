@@ -97,7 +97,7 @@ The transport scheme swings the panel + drum ~<!-- BEGIN fact:panel_swing_deg --
 the **movable assembly** is everything that rotates about that pivot. The breakdown
 below is first-principles from the geometry constants (reproducible via
 `src/generators/generate_movable_panel_weight.py`); it isolates the swing zone
- and deducts the Ø800 housing aperture from the center skins, so it
+ and deducts the personnel opening from the center skins, so it
 is slightly lower than the whole-panel figure carried in the
 [Weight Distribution Report §3.2](weight-distribution-report.md).
 
@@ -108,8 +108,8 @@ is slightly lower than the whole-panel figure carried in the
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
 |  | Corner Al stiffener ribs | 1×1×1/8in 6061 angle, 4 vertical, 5.62m | 2.3 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
-|  | HDPE center skins (1/8") | 2×1/8" HDPE, Ø800 aperture deducted | 12.2 |
-| | **A subtotal** | | **81.6** |
+|  | HDPE center skins (1/8") | 2×1/8" HDPE, personnel opening deducted | 8.6 |
+| | **A subtotal** | | **77.9** |
 | **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
 | | **B subtotal** | | **18.5** |
@@ -134,14 +134,14 @@ is slightly lower than the whole-panel figure carried in the
 | **H · Pivot (rotating)** | Thrust + journal bearings | carry leaf at pivot | 8.0 |
 |  | Pivot collar / hub | clamps to leaf | 5.0 |
 | | **H subtotal** | | **13.0** |
-| | **MOVABLE TOTAL (carried-rotating)** | | **≈268** |
+| | **MOVABLE TOTAL (carried-rotating)** | | **≈264** |
 | | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +6 |
 
-**By material:** steel 190 kg (71%), HDPE 68 kg (25%), plywood 4 kg (1%), EPDM/other 3 kg (1%), aluminum 2 kg (1%).
+**By material:** steel 190 kg (72%), HDPE 64 kg (24%), plywood 4 kg (2%), EPDM/other 3 kg (1%), aluminum 2 kg (1%).
 
-**Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **268 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. The post is fixed at its floor plate and pinned at the roof bracket (§5.5): standing, each end takes 1.3 kN of shear and the floor moment is negligible.
+**Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **264 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. The post is fixed at its floor plate and pinned at the roof bracket (§5.5): standing, each end takes 1.3 kN of shear and the floor moment is negligible.
 
-**Road loads.** Swung and stayed, the panel is checked with the [CTU Code](https://www.imo.org/en/OurWork/Safety/Pages/CTU-Code.aspx) road accelerations, 0.8 g along the container and 0.5 g across it, one at a time with gravity; the stays push or pull as each load needs. The post pulls the roof bracket with up to **2.4 kN** (1.7 kN away from the far wall, 1.7 kN along it), so each of its 3 M10 carries 0.6 kN of tension and 0.6 kN of shear (M10 Gr.8.8 proof load 34.8 kN). The assumed 3mm rail wall is the weak link: it starts to bend at about 9.8 kN (yield line, 4π·Fy·t²/4 with Fy 345 MPa), SF 5.7 with the whole pull on one nut. The floor plate sees up to 2.7 kN of shear and 0.49 kN·m; the moment loads each M12 to 2.7 kN (M12 Gr.8.8 proof load 50.6 kN).
+**Road loads.** Swung and stayed, the panel is checked with the [CTU Code](https://www.imo.org/en/OurWork/Safety/Pages/CTU-Code.aspx) road accelerations, 0.8 g along the container and 0.5 g across it, one at a time with gravity; the stays push or pull as each load needs. The post pulls the roof bracket with up to **2.4 kN** (1.7 kN away from the far wall, 1.7 kN along it), so each of its 3 M10 carries 0.6 kN of tension and 0.6 kN of shear (M10 Gr.8.8 proof load 34.8 kN). The assumed 3mm rail wall is the weak link: it starts to bend at about 9.8 kN (yield line, 4π·Fy·t²/4 with Fy 345 MPa), SF 5.8 with the whole pull on one nut. The floor plate sees up to 2.6 kN of shear and 0.48 kN·m; the moment loads each M12 to 2.7 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
 
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
@@ -195,6 +195,9 @@ post's front face; the upstand rivets to the HDPE **only**, 12.7mm in from the m
 clearance drilled in the post wall behind each rivet so the tail sets clear of the steel (both stacks
 0.245–0.250in, inside the rivet's grip; Sheets 2 and 6).
 The same rivet family is used on the light-trap shell.
+
+The exterior face skin lies on the cage's back posts, between the bay walls and under the roof cap, 1mm clear all round, with
+its two top corners notched for the cage's side rails. The interior one lies on the frame between the corner skins' channels.
 
 The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).
 The housing cut geometry is shared with Light-Trap Sheet 2, so the surround↔housing

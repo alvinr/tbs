@@ -39,6 +39,9 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Hinged panel, from the build123d decisions.** The center-zone face skins are trimmed to fit (exterior 960 × 2,016mm, notched; interior 1,036 × 2,083mm)
+  and now in the 3D models. The thrust collar rises to Z133 to meet its bearing, the bay caps are cut 968.4mm wide, the stay anchor plates are
+  drilled Ø17.5, and the apron strip blanks are 170mm high. The far-left rail bracket stays on the wall when the rail lifts out.
 - **build123d proof of concept.** The water model builds as true solids in build123d from the unmodified SketchUp
   generators (`src/cad/`), with STEP and GLB export, an offline browser viewer and a natively modeled
   wall hanger. The light trap follows with its moving parts: exact swept clearance, a self-hosted viewer that a report page can

@@ -35,6 +35,7 @@ Each has a before/after picture; the path is under *Details*.
 | 52 | Cooler (from 31): turn it 90° against the wall? | Yes | Y - but check the angle of the stay, its not at 90 degress to the pinhole wall as shown |
 | 53 | Other wall bolts that miss a flat: place them after measuring? | Yes | |
 | 54 | Film plane corner screws (J5): how to clear the 1.0mm tips, now that M6×8 is too short? | Relief holes in the backing board | |
+| 55 | Hinged panel: close the 15mm slot under the leaf's top rail? | Yes: an HDPE strip across the outside | |
 
 ### Adopting build123d
 
@@ -42,7 +43,7 @@ Each has a before/after picture; the path is under *Details*.
 |---|---|---|---|
 | 44 | Adopt build123d for the whole project? | Yes | Y |
 | 45 | Replace today's 2D drawings with the new ones? | Yes, one system at a time after you have looked at its page | Y |
-| 46 | Replace the remaining Sketchfab views with our own viewer? | Yes, at the merge | Exaplin how this will work - we need to publish a staic web pages|
+| 46 | Replace the remaining Sketchfab views with our own viewer? | Yes, at the merge | Y (after the explanation) |
 | 47 | Merge order: tidy-up first? | Yes | Y |
 | 48 | When do we add build123d to the project environment and retire SketchUp? | At the merge | Y |
 | 1 | Use the `bd_warehouse` parts library? | No. Keep the project's own catalog | I think we have ouw own layer, which overtime can be replaced by db_warehouse components, leaving the layer we talk to, it just gets thinner and thinner|
@@ -131,7 +132,7 @@ Each has a before/after picture; the path is under *Details*.
   screws, blind rivets, rivet nuts, and any ball bearing over a 10mm bore. Nothing found says they are planned.
 - **Recommendation:** none of these. It covers only the parts the project's catalog already describes in one line each, so waiting does not close the gap.
   Its size tables are still worth reading when a standard part needs checking.
-- **Now:** not used. Fastener sizes come from the project's own catalog.
+- **Now:** our own fastener list stays as the layer the project uses. When a `bd_warehouse` release accepts build123d 0.15, its parts replace what is behind that layer one by one, so the layer gets thinner. Follow-up in `research.md`.
 
 ### 2. The pinhole adapter does not close against the wall
 
@@ -242,28 +243,28 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Sheet 6 and the report have two 1056 × 2083mm skins that no 3D model shows. In place, the outside one runs into the bay walls, roof cap, corner channels, cage posts and top seal.
 - **Choices:** (a) trim and notch it between the bay walls; (b) stand it off; (c) leave it out.
 - **Recommendation:** (a), then show both in 3D.
-- **Now:** on the sheets only.
+- **Now:** done, 3D and both sheets. The outside skin is 960 × 2,016mm, 1mm clear all round, with two 50.8mm corner notches; the panel swings clear. The inside skin also ran into the corner channels, so it is now 1,036mm wide. Trimming showed an open slot above it: decision 55.
 
 ### 17. Pivot post: move the thrust collar up 3mm to Z133
 
 - **Problem:** The collar's top is at Z155 but the thrust bearing's underside is at Z158, so the panel's weight has 3mm of air under it.
 - **Choices:** (a) collar at Z133; (b) a 3mm shim ring.
 - **Recommendation:** (a): it is welded or clamped where you set it, so it costs nothing.
-- **Now:** drawn as designed.
+- **Now:** done. The collar's height now follows from the bearing and the hub.
 
 ### 18. Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm
 
 - **Problem:** Sheet 6 cuts them 1056mm wide; the 3D model has 968.4mm, which is the width across the two bay walls.
 - **Choices:** (a) 968.4mm; (b) 1056mm.
 - **Recommendation:** (a): the wider one would stick out past the walls.
-- **Now:** drawn 968.4mm on the new Sheet 6.
+- **Now:** done on both sheets and in the parts list.
 
 ### 19. Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5
 
 - **Problem:** Sheet 18 Detail C calls Ø16 holes for M16 bolts, which leaves no clearance.
 - **Choices:** (a) Ø17.5; (b) Ø18.
 - **Recommendation:** (a): the normal clearance hole.
-- **Now:** drawn as designed.
+- **Now:** done. 30mm from hole center to plate edge, so 21mm of steel is left.
 
 ### 20. Film plane BR rail seat: move it under the rail
 
@@ -293,7 +294,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The model lifts the wall bracket out with the removable rail, but E7, E8 and F10 screw the fixed stub to it, so the stub is left floating.
 - **Choices:** (a) keep the bracket and stub in place; (b) leave the motion as it is.
 - **Recommendation:** (a).
-- **Now:** unchanged from today.
+- **Now:** done. The swing check passes with the bracket and stub in place. The operating manual already said so.
 
 ### 24. Show the muslin magnets, knobs and strips in 3D
 
@@ -335,7 +336,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The strip with its bottom chamfer is 170mm high, but the plywood blank is 155mm, so the piece would come out 15mm short.
 - **Choices:** (a) 170mm blank; (b) a shorter strip.
 - **Recommendation:** (a): the cut layout has room to check, and the strip has to fill its gap.
-- **Now:** cut sheets keep today's 155mm.
+- **Now:** done. Still five plywood sheets.
 
 ### 30. Left walkway floor posts: smaller weld or wider foot
 
@@ -434,7 +435,7 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 43. Fixings nobody has specified: shall I propose them
 
-- **Problem:** These have no fastener on any sheet or list. Electrical: backboard to wall, side lips, fascia, battery shelf, battery, inverter, contactor, MPPT, switches, and the IP65 box, which floats 12mm off the board. Water: upper spine to rear panel, spine cleats, ply to wall. Other: pan hood, shelf anchor welds, fan duct to its leg.
+- **Problem:** These have no fastener on any sheet or list. Electrical: backboard to wall, side lips, fascia, battery shelf, battery, inverter, contactor, MPPT, switches, and the IP65 box, which floats 12mm off the board. Water: upper spine to rear panel, spine cleats, ply to wall. Other: pan hood, shelf anchor welds, fan duct to its leg, the hinged panel's inside center skin.
 - **Choices:** (a) I propose each one; (b) you specify them.
 - **Recommendation:** (a).
 - **Now:** left out, except the pan hood, drawn on M6 studs.
@@ -444,35 +445,38 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Every drawing that shows parts, and the made parts in all 11 models, now come from one definition. This is the decision the trial was for.
 - **Choices:** (a) adopt it; (b) keep it as a checking tool beside SketchUp; (c) stop.
 - **Recommendation:** (a). It found the errors listed below by drawing the real parts. The cost is a new dependency, held to one file.
-- **Now:** on `research` only; nothing merged or published.
+- **Now:** adopted. It reaches `main` with the merge, after `tidy-up` (47).
 
 ### 45. Replace today's 2D drawings with the new ones
 
 - **Problem:** The new sheets are not in `docs/assets/`; the reports still show today's.
 - **Choices:** (a) system by system; (b) all at once; (c) not yet.
 - **Recommendation:** (a).
-- **Now:** today's drawings untouched.
+- **Now:** decided. Each system's drawings are replaced after you have looked at its page; none replaced yet.
 
 ### 46. Replace the remaining Sketchfab views with our own viewer
 
 - **Problem:** Ten reports still show Sketchfab. The viewer has the same scenes, labels and motions and runs as static files.
 - **Choices:** (a) all at the merge; (b) keep Sketchfab as well.
 - **Recommendation:** (a).
-- **Now:** all 11 models are packed and ready.
+- **Now:** decided, for the merge. Only the hinged-panel report uses the viewer so far.
+- **How it works:** the site stays static. A page holds a frame that opens `viewer.html`; that loads `viewer.js` and one `.bin` file per model, copied
+  with the rest of the site by `publish.sh`. The visitor's browser draws the model. No program runs on a server. We rebuild the `.bin` files before
+  publishing, and lint warns when one is older than its source.
 
 ### 47. Merge order: tidy-up first
 
 - **Problem:** `tidy-up` is changing the same dimensions, and has its own fix for the brush holder size.
 - **Choices:** (a) tidy-up to main, then main into research, regenerate, then research to main; (b) research first.
 - **Recommendation:** (a): the definitions pick up most changes from the constants.
-- **Now:** no merge done.
+- **Now:** decided. No merge done; each one waits for your word.
 
 ### 48. When do we add build123d to the project environment and retire SketchUp
 
 - **Problem:** It is in a trial environment only. The bought parts (pumps, valves, pipes, totes, wiring) still come from the old 3D scripts, which now run without SketchUp.
 - **Choices:** (a) add it at the merge, retire SketchUp then, and move the bought parts over later; (b) move the bought parts first.
 - **Recommendation:** (a): SketchUp itself is already unnecessary.
-- **Now:** SketchUp files untouched.
+- **Now:** decided. Both happen at the merge; nothing installed or deleted yet.
 
 ### 49. Pivot corner (from 15): build it as drawn
 
@@ -517,6 +521,14 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) drill 16 holes, Ø8mm, in the backing board at the screw tips; (b) grind 1mm off each M6×10; (c) sink the heads 1mm less, which leaves them 0.5mm proud of the plate.
 - **Recommendation:** (a): it keeps the screws and their full grip. The holes are 25mm in from the frame's edge, behind the magnet strip, so the strip covers them and the muslin never meets them.
 - **Now:** drawn as designed.
+
+### 55. Hinged panel: close the 15mm slot under the leaf's top rail
+
+- **Problem:** The corner-bay top beams and the drum cage stop at Z2234; the top rail starts at Z2249. Nothing covers the 15mm between them, from one side stile to the other (2,007mm). The corner skins stop lower, at Z2190. In the two corner bays daylight passes straight through; in the center it passes behind the top rail and over the inside skin.
+- **Choices:** (a) a 1/8in HDPE strip on the outside face, from skin offcuts, riveted to the top rail and the corner beams and sealed along the roof cap; (b) EPDM foam pressed into the slot; (c) raise the beams and cage to meet the rail.
+- **Recommendation:** (a): no steel changes, and it uses rivets and sealant already on the list. It has to stay under the top seal (Z2262).
+- **Now:** open in the drawings and models.
+
 
 ## Errors found in today's drawings and models
 

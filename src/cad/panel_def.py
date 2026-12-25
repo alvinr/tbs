@@ -42,7 +42,7 @@ LATCH_YDS = {"near": (t.APRON_LATCH_IN_STILE, YJ - t.APRON_LATCH_IN_BAY), "far":
 PIVOT_LEAF = t.APRON_PIVOT_LEAF
 B2_END = {"near": STRIPS["near"][1], "far": STRIPS["far"][1] - t.APRON_PIVOT_LAP}      # the far batten stops short of the pivot corner's backing
 CENTER = (t.PANEL_CORNER_YD_L, t.PANEL_CORNER_YD_R)
-OPEN_W = round(2 * t.LT_HOUSING_R * math.sin(math.radians(t.LT_OPENING_DEG / 2)))
+OPEN_W = t.HP_FACE_OPEN_W
 OPEN_MARGIN = 430                                                          # face-skin opening: above the bottom edge, below the top edge
 CORR = t.CONTAINER_FLAT_X % t.CONTAINER_CORR_PITCH                         # near-wall corrugation: center of an inner flat
 SHIM = t.PIVOT_ROOF_SHIM_N * t.LT_FRAME_WASHER_T
@@ -366,12 +366,13 @@ def bay(add):
     for k, y, s in (("near", CL - T - a, 1), ("far", CR + T + a, -1)):
         ang = [(XF - a, y), (XF + A, y), (XF + A, y + s * a), (XF, y + s * a), (XF, y + s * A), (XF - a, y + s * A)]
         add(f"by-angle-{k}", f"Mouth-edge angle, {k}", K.prism(ang, C0, h), "6061", "panel-bay-edge-angle", AL)
-    z0, z1, (y0, y1) = t.PANEL_FLOOR_GAP, ZT, CENTER
-    m = (y0 + y1) / 2
+    z0, z1, m = t.PANEL_FLOOR_GAP, ZT, (CL + CR) / 2
+    (e0, e1), (i0, i1), n, ze = t.HP_FACE_SKIN_EXT_YD, t.HP_FACE_SKIN_INT_YD, t.HP_FACE_SKIN_NOTCH, t.HP_FACE_SKIN_EXT_Z1
+    notch = [K.box(-99, y, ze - n, 200, n + 1, n + 1) for y in (e0 - 1, e1 - n)]
     opening = K.box(-99, m - OPEN_W / 2, z0 + OPEN_MARGIN, 300, OPEN_W, z1 - z0 - 2 * OPEN_MARGIN)
     grips = [hole((R - 1, t.HP_PULL_HANDLE_YD, z), (1, 0, 0), t.HP_RIVNUT_FLANGE_D + 0.3, 9) for z in handle_zs()]
-    sheet("cs-ext", "Center-zone face skin, exterior", K.cut(K.box(-SK, y0, z0, SK, y1 - y0, z1 - z0), opening), "panel-pp-skins")
-    sheet("cs-int", "Center-zone face skin, interior", K.cut(K.box(R, y0, z0, SK, y1 - y0, z1 - z0), opening, *grips), "panel-pp-skins")
+    sheet("cs-ext", "Center-zone face skin, exterior", K.cut(K.box(t.HP_FACE_SKIN_EXT_X, e0, z0, SK, e1 - e0, ze - z0), opening, *notch), "panel-pp-skins")
+    sheet("cs-int", "Center-zone face skin, interior", K.cut(K.box(R, i0, z0, SK, i1 - i0, z1 - z0), opening, *grips), "panel-pp-skins")
     x, w = t.DRUM_CX - t.LT_SIDE_SEAL_T / 2, t.LT_SIDE_SEAL_T
     hn, hf = t.DRUM_CY - t.LT_HOUSING_R, t.DRUM_CY + t.LT_HOUSING_R
     for k, a, b in (("near", CL, hn), ("far", hf, CR)):
@@ -573,7 +574,7 @@ def joints():
         for i, (a, b) in enumerate((a, b) for a in (-1, 1) for b in (-1, 1)):
             q = t.LT_STAY_BOLT_OFF
             add("Stay anchor bolt", "22TL84", "sp-stay-wall-bolt", (t.LT_STAY_ANCHOR_X + a * q, -t.WALL_T - t.LT_STAY_PLATE_T, z + b * q), Y, [f"st-out-{k}", f"st-sleeve-{k}{i}", "ctx-wall", f"st-in-{k}"],
-                t.WALL_T + 2 * t.LT_STAY_PLATE_T, under=("25DK62",), back=("25DK62", "22UK12", "22UK56"), hole=t.LT_STAY_BOLT_D, **fixed)
+                t.WALL_T + 2 * t.LT_STAY_PLATE_T, under=("25DK62",), back=("25DK62", "22UK12", "22UK56"), hole=t.LT_STAY_BOLT_HOLE_D, **fixed)
     # leaf
     f = CATALOG["95105A183"]["flange_t"]
     for z in handle_zs():
@@ -605,9 +606,9 @@ def joints():
             rivet("Mouth-edge rivet", (XF + A, y - s * (H + a), z), (0, s, 0), [f"by-angle-{k}", f"by-{k}"], H + a)
             yp = y + s * t.LT_BAY_EDGE_POST_RIVET_IN
             rivet("Post-leg rivet", (XF - a, yp, z), X, [f"by-angle-{k}", member(XF + 1, yp, z)], a + RT)
-        for z in spaced(t.PANEL_FLOOR_GAP, ZT, 60, p):
+        for z in spaced(t.PANEL_FLOOR_GAP, t.HP_FACE_SKIN_EXT_Z1 - t.HP_FACE_SKIN_NOTCH, 60, p):
             yr = y + s * 8
-            rivet("Surround rivet", (-SK, yr, z), X, ["cs-ext", member(t.DRUM_CAGE_X1 - R + 1, yr, z)], SK + RT + t.DRUM_CAGE_X1 - R)
+            rivet("Surround rivet", (t.HP_FACE_SKIN_EXT_X, yr, z), X, ["cs-ext", member(t.DRUM_CAGE_X1 - R + 1, yr, z)], SK + RT)
     # apron
     for x_, ys in (("near", lip_yds("near")), ("far", lip_yds("far"))):
         for y in ys:
@@ -692,11 +693,11 @@ def build(with_drum=False):
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
 SWAP = {
     "old": (r"Door Frame |Pivot (post|floor|roof|thrust|plate)|Fixed (left|far) box|Fixed left ply|Fixed lip cleat|Box→frame|Box tie|Far box→frame|Cam.latch|EPDM (cut|far cut|fixed|pivot|seal top)|"
-            r"Center-zone jamb|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Cage (roof|floor) rivet|"
+            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Cage (roof|floor) rivet|"
             r"(Near|Far) wall (mouth|cage)|Hub |Hinge bracket|Transport eye|Stay (inside|outside|eye|bolt)|Apron |Pull-out apron strip|Strip batten"),
     "anchor": ("Leaf free-edge stile", "lf-stile"),
-    "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "cs-", "se-side", "ty-"),
-    "like": {"sk-": "Corner skin", "Far box bolt": "Fixed far box exterior", "df-": "Door Frame threshold", "w-df": "Door Frame threshold", "Header plate bolt": "Door Frame threshold", "Sill screw": "Door Frame threshold",
+    "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "se-side", "ty-"),
+    "like": {"sk-": "Corner skin", "cs-ext": "Center-zone face skin exterior", "cs-int": "Center-zone face skin interior", "Far box bolt": "Fixed far box exterior", "df-": "Door Frame threshold", "w-df": "Door Frame threshold", "Header plate bolt": "Door Frame threshold", "Sill screw": "Door Frame threshold",
              "bn-ply": "Fixed left ply", "bn-": "Fixed left box exterior", "w-tab-0": "Fixed left box exterior", "w-tab-1": "Fixed left box exterior", "se-cut-far": "EPDM far cut", "se-cut": "EPDM cut seal", "se-fix-far": "EPDM fixed-far",
              "se-fix-corner": "EPDM pivot-corner", "se-fix": "EPDM fixed-panel top", "bf-": "Fixed far box exterior", "Box bolt": "Fixed left box exterior", "Tie bolt": "Fixed left box exterior", "Wall-tab bolt": "Fixed left box exterior",
              "Fixed lip screw": "Fixed left box exterior", "ap-lip-fixed": "Fixed lip cleat", "pv-": "Pivot post", "w-ear": "Pivot post", "w-post": "Pivot post", "Pivot floor bolt": "Pivot post", "Roof ": "Pivot post",

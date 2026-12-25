@@ -329,7 +329,7 @@ def sheet18():
         c.dv(X + 94, za - a, za - q, fmt_mm(a - q), ref=ax_ - bo, right=True)
     c.dv(X - 2, za - hp, za + hp, f"{2 * hp}mm", ref=ax_ + hp, right=False)
     c.dv(X + 5, za - hp, za, fmt_mm(hp), ref=ax_ + hp, right=False)
-    c.text(ax_ - 2, za - 16, "4× Ø16 THRU (M16)", fs=6, ha="center", bg=True)
+    c.text(ax_ - 2, za - 16, f"4× {fmt_dia(t.LT_STAY_BOLT_HOLE_D)} THRU (M16)", fs=6, ha="center", bg=True)
     c.line([ax_ + 26, ax_ + 38], [za - 26, za - 38], color="#555555", lw=0.6)
     c.text(ax_, za + 32, "stay EYE weld (inside\nplate only, Detail D)", fs=6, ha="center", bg=True)
     g = s.view(X + 112, y, 8, 78, k, -2, za - 78, look="left")

@@ -1555,13 +1555,15 @@ def sheet5():
 #   dimensioned off the panel/bay/drum constants, so the set tracks the housing Ø.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet6():
-    W_CTR   = PANEL_CENTER_W               # 1056 — center-zone width (Yd 653..1709)
-    H_PANEL = PANEL_Z_TOP - PANEL_FLOOR_GAP   # center-zone face-skin height (Z217–2300)
+    from tbs_constants import (HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W,
+                               HP_FACE_OPEN_Z, BAY_CAP_W)
+    W_CTR   = PANEL_CENTER_W               # layout column width
+    H_PANEL = PANEL_Z_TOP - PANEL_FLOOR_GAP   # interior face-skin height (Z217–2300)
     H_BAY   = LT_CAGE_TOP - LT_CAGE_BOT       # bay side-wall height (cage bottom → cage top; the caps close top + bottom)
     BAY_D   = BAY_BACK_X - BAY_FRONT_X      # 890 — bay depth (panel plane .. exterior face)
     R_HOUS  = DRUM_R                       # 400 — Ø800 housing seat radius
     RIV_P   = LT_RIVET_PITCH               # 60 — blind-rivet pitch
-    OPEN_W  = round(2 * R_HOUS * math.sin(math.radians(LT_OPENING_DEG / 2)))  # ~514 — 80° passage chord
+    OPEN_W  = HP_FACE_OPEN_W               # 80° passage chord
 
     fig, ax = plt.subplots(figsize=(21, 15))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
@@ -1612,28 +1614,35 @@ def sheet6():
     xC2 = xC1 + W_CTR + GAP                    # lower floor cap
 
     # 1-2 · center-zone face skins (exterior + interior) with the personnel opening
-    for i, (x0, face) in enumerate([(xS1, "EXTERIOR"), (xS2, "INTERIOR")]):
-        blank(x0, yA, W_CTR, H_PANEL)
-        piece_title(x0, yA, W_CTR, yA + H_PANEL - 150, f"{face} FACE SKIN", "1/8\" HDPE · center zone")
+    for i, (x0, face, (s0, s1), h, n) in enumerate([(xS1, "EXTERIOR", HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1 - PANEL_FLOOR_GAP, HP_FACE_SKIN_NOTCH),
+                                                   (xS2, "INTERIOR", HP_FACE_SKIN_INT_YD, H_PANEL, 0)]):
+        w = s1 - s0
+        ax.add_patch(Polygon([(x0, yA), (x0 + w, yA), (x0 + w, yA + h - n), (x0 + w - n, yA + h - n), (x0 + w - n, yA + h),
+                              (x0 + n, yA + h), (x0 + n, yA + h - n), (x0, yA + h - n)], closed=True, fc=C_PLASTIC, ec=C_OUT, lw=1.5, zorder=3))
+        piece_title(x0, yA, w, yA + H_PANEL - 150, f"{face} FACE SKIN", "1/8\" HDPE · center zone")
         # personnel light-lock opening — centered, trimmed to the housing at assembly
-        ox = x0 + (W_CTR - OPEN_W) / 2
-        oy0, oy1 = yA + 430, yA + H_PANEL - 430
+        ox = x0 + (w - OPEN_W) / 2
+        oy0, oy1 = (yA + z - PANEL_FLOOR_GAP for z in HP_FACE_OPEN_Z)
         ax.add_patch(Rectangle((ox, oy0), OPEN_W, oy1 - oy0, fc=BG,
                                ec=C_OUT, lw=1.1, ls=(0, (6, 3)), zorder=4))
-        ax.text(x0 + W_CTR / 2, (oy0 + oy1) / 2,
+        ax.text(x0 + w / 2, (oy0 + oy1) / 2,
                 "PERSONNEL OPENING\n(trim to housing\n— Sheet 2 / 7)",
                 ha="center", va="center", fontsize=6.6, color=C_DIM, **FONT, zorder=5)
         draw_dim_h(ax, ox, ox + OPEN_W, oy1 + 70, f"{fmt_mm(OPEN_W)} personnel opening", fs=6.2, font=FONT)
-        ax.text(x0 + W_CTR / 2, oy1 + 128, f"≥ drum 80° passage (~{fmt_mm(LT_PASSAGE_W)}, §3.1) — operator fits", ha="center", fontsize=5.8, color=C_DIM, **FONT, zorder=6)
+        ax.text(x0 + w / 2, oy1 + 128, f"≥ drum 80° passage (~{fmt_mm(LT_PASSAGE_W)}, §3.1) — operator fits", ha="center", fontsize=5.8, color=C_DIM, **FONT, zorder=6)
         # size + locate the cutout: height (dim_v) beside it, bottom margin, and left edge offset
         opening_h = oy1 - oy0
-        left_margin = (W_CTR - OPEN_W) / 2
+        left_margin = (w - OPEN_W) / 2
         draw_dim_v(ax, ox + OPEN_W + 55, oy0, oy1, f"{fmt_mm(opening_h)} opening ht", fs=6.0, font=FONT, right=True)
         draw_dim_v(ax, ox + OPEN_W + 150, yA, oy0, f"{fmt_mm(oy0 - yA)} btm margin", fs=6.0, font=FONT, right=True)
         draw_dim_h(ax, x0, ox, oy0 - 70, f"{fmt_mm(left_margin)}", fs=6.0, font=FONT)
-        rivet_edge(x0, yA, W_CTR, H_PANEL, "L", holes=(i == 0))
-        draw_dim_v(ax, x0 - 60, yA, yA + H_PANEL, f"{fmt_mm(H_PANEL)}", fs=6.5, font=FONT)
-        draw_dim_h(ax, x0, x0 + W_CTR, yA - 70, f"{fmt_mm(W_CTR)}", fs=6.5, font=FONT)
+        if n:
+            for e in ("L", "R"):
+                rivet_edge(x0, yA, w, h - n, e, inset=DRUM_CAGE_YD_L + 8 - s0)
+            draw_dim_h(ax, x0, x0 + n, yA + h + 45, fmt_mm(n), fs=6.0, font=FONT)
+            draw_dim_v(ax, x0 + w + 45, yA + h - n, yA + h, f"{fmt_mm(n)} notch", fs=6.0, font=FONT, right=True)
+        draw_dim_v(ax, x0 - 60, yA, yA + h, f"{fmt_mm(h)}", fs=6.5, font=FONT)
+        draw_dim_h(ax, x0, x0 + w, yA - 70, f"{fmt_mm(w)}", fs=6.5, font=FONT)
 
     # 3-4 · bay Yd side walls (near + far) — flat rectangles, lap to frame + caps
     for x0, side in [(xW1, "NEAR"), (xW2, "FAR")]:
@@ -1649,16 +1658,16 @@ def sheet6():
     # 5-6 · upper + lower floor/roof caps — PLAIN plates (no cut-out); rivet to the frame perimeter,
     # skin edge butts + caulk (join → Sheet 7 Detail A)
     for x0, cap in [(xC1, "UPPER (ROOF)"), (xC2, "LOWER (FLOOR)")]:
-        blank(x0, yB, W_CTR, BAY_D)
-        piece_title(x0, yB, W_CTR, yB + BAY_D - 70, f"{cap} CAP", "1/8\" HDPE · plain plate")
+        blank(x0, yB, BAY_CAP_W, BAY_D)
+        piece_title(x0, yB, BAY_CAP_W, yB + BAY_D - 70, f"{cap} CAP", "1/8\" HDPE · plain plate")
         # drum footprint shown as a light reference only (NOT a cut — the skin butts the cap underside)
-        ccx = x0 + (PW / 2 - PANEL_CORNER_YD_L)         # drum Yd center within the cap width (1181-653=528)
+        ccx = x0 + BAY_CAP_W / 2                        # the drum axis is on the cage's center
         ccy = yB + (LT_DRUM_CX - BAY_FRONT_X)           # drum depth center from the bay-front edge (=470mm) — single-sourced off DRUM_CX
         ax.add_patch(Circle((ccx, ccy), R_HOUS, fc="none", ec=C_DIM, lw=0.7, ls=(0, (2, 4)), zorder=4))
         ax.text(ccx, ccy, "NO CUT-OUT\nhousing skin butts\nthe cap underside\n(caulk seal)", ha="center", va="center",
                 fontsize=6.4, color=C_DIM, **FONT, zorder=6)
-        rivet_edge(x0, yB, W_CTR, BAY_D, "B", holes=False)
-        draw_dim_h(ax, x0, x0 + W_CTR, yB - 60, f"{fmt_mm(W_CTR)}", fs=6.5, font=FONT)
+        rivet_edge(x0, yB, BAY_CAP_W, BAY_D, "B", holes=False)
+        draw_dim_h(ax, x0, x0 + BAY_CAP_W, yB - 60, f"{fmt_mm(round(BAY_CAP_W, 1))}", fs=6.5, font=FONT)
         draw_dim_v(ax, x0 - 55, yB, yB + BAY_D, f"{fmt_mm(BAY_D)}", fs=6.5, font=FONT, right=False)
 
     # ── scale bar (500mm) ────────────────────────────────────────────────────
@@ -1678,6 +1687,7 @@ def sheet6():
         f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, {fmt_stock(LT_BAY_EDGE_RIVET_IN)} in (HDPE + angle = 0.250in, 97525A425): drill {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
         "6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene.",
         "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
+        "8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels.",
     ]
     draw_notes(ax, notes, xW1, yB + BAY_D, spacing=34, fs=6.5, title_fs=7.0,
                color=C_OUT, title_color=C_OUT, width=2400, wrap=110,
@@ -3470,13 +3480,7 @@ def _sheet18_roof_bracket(ax):
 
 
 def sheet18():
-    from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
-                               PIVOT_PLATE_BOLT_DY, FLOOR_SUBPLATE_WALL_GAP,
-                               LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF,
-                               LT_STAY_BOLT_D, LT_STAY_PANEL_YD,
-                               LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
-                               LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
-                               LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD, LT_STAY_EYE_WELD_PANEL)
+    from tbs_constants import PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX, PIVOT_PLATE_BOLT_DY, FLOOR_SUBPLATE_WALL_GAP, LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF, LT_STAY_BOLT_HOLE_D, LT_STAY_PANEL_YD, LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L, LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN, LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD, LT_STAY_EYE_WELD_PANEL
     from door_end_load import stay_check, JAW_EAR_R
     sc = stay_check()
     fig, ax = plt.subplots(figsize=(18, 15))
@@ -3568,7 +3572,7 @@ def sheet18():
     _leader(ax, *at(2.4 * jr, jr), bx0 + bl + 12, yf - 52, f"3001T514 JAW, ears {sc['ear_clr']:.0f}mm\noff the beam", color=C_OUT, fs=6.0, ha="left")
 
     # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══
-    hp, bo, br = LT_STAY_PLATE_HW, LT_STAY_BOLT_OFF, LT_STAY_BOLT_D / 2
+    hp, bo, br = LT_STAY_PLATE_HW, LT_STAY_BOLT_OFF, LT_STAY_BOLT_HOLE_D / 2
     _edge = LT_STAY_PLATE_HW - LT_STAY_BOLT_OFF
     cx, cy = 865, 70
     ax.text(cx + 20, 205, "DETAIL C — NEAR-WALL ANCHOR PLATE", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
@@ -3594,7 +3598,7 @@ def sheet18():
         ax.plot([cx + ddx, cx + ddx], [cy + bo, cy + hp + 16], **wit)
     for ddz in (-bo, bo):
         ax.plot([cx + bo, cx + hp + 16], [cy + ddz, cy + ddz], **wit)
-    _leader(ax, cx - bo + br * 0.7, cy - bo + br * 0.7, cx, cy - 26, f"4× {fmt_dia(LT_STAY_BOLT_D)} THRU (M16)", color=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
+    _leader(ax, cx - bo + br * 0.7, cy - bo + br * 0.7, cx, cy - 26, f"4× {fmt_dia(LT_STAY_BOLT_HOLE_D)} THRU (M16)", color=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
     _leader(ax, cx, cy + LT_STAY_EYE_T / 2, cx - 10, cy + 26, "stay EYE weld (inside\nplate only, Detail D)", color=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
     # edge view: plate thickness
     evx = cx + hp + 75

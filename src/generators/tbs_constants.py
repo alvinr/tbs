@@ -834,6 +834,7 @@ LT_STAY_PLATE_HW = 75   # anchor plate half-width (mm) → 150×150 A36 plate (s
 LT_STAY_PLATE_T  = 12.7 # anchor plate thickness (mm) — 1/2in A36 flat bar (bending stress ~4 MPa; was 12mm S355)
 LT_STAY_BOLT_OFF = 45   # M16 through-bolt offset from plate center (mm) → 90 square pattern (30mm edge dist kept)
 LT_STAY_BOLT_D   = 16   # M16 through-bolt (mm)
+LT_STAY_BOLT_HOLE_D = 17.5   # its hole in the anchor plates and the wall (mm)
 LT_STAY_BOLT_L   = 90   # M16×90 — grip = 2 plates + sheet + crush sleeve; extra length absorbs corrugation-depth variation
 LT_STAY_SLEEVE_OD = 34.9   # mm — 1-3/8in OD DOM steel tube (crush sleeve in the corrugation hollow)
 LT_STAY_SLEEVE_ID = 22.2   # mm — 1/4in wall (SF ≥2 on the M16 preload at mild-steel yield); clears the M16 shank
@@ -2819,11 +2820,11 @@ PIVOT_FLOOR_BOLT_PAST = PIVOT_FLOOR_BOLT_L - (M12_SPLIT_T + PIVOT_PLATE_T + FLOO
 PIVOT_CBORE_DEPTH   = math.ceil(PIVOT_WELD_NUT_H + PIVOT_FLOOR_BOLT_PAST + 2)   # 18 — nut + tip + 2mm; leaves 10mm of ply over the cross-member
 assert PIVOT_FLOOR_BOLT_PAST >= 2 * 1.75 and PIVOT_CBORE_DEPTH <= CONTAINER_FLOOR_PLY_T - 8
 assert PIVOT_CBORE_D > PIVOT_WELD_NUT_AF / math.cos(math.radians(30)) + 1
-PIVOT_COLLAR_Z0     = 130    # thrust collar bottom Z (clamped on the fixed post)
 PIVOT_COLLAR_OD     = 150    # thrust collar OD
 PIVOT_COLLAR_H      = 25     # thrust collar height
 PIVOT_THRUST_OD     = 120    # 51118 thrust bearing (Ø90 × Ø120 × 22) — OD
 PIVOT_THRUST_H      = 22     # 51118 thrust bearing height; it sits directly under the hub tube (PIVOT_HUB_Z[0])
+PIVOT_COLLAR_Z0     = PIVOT_HUB_Z[0] - PIVOT_THRUST_H - PIVOT_COLLAR_H   # 133 — thrust collar bottom Z: its top carries the bearing's underside
 HP_PULL_HANDLE_HOLE_SPAN = 308.1  # McMaster 1871A65: outer screw-hole centers 12.13in apart (datasheet) — both the panel + drum handles
 HP_PULL_HANDLE_L    = 331    # 1871A65 overall tab-end to tab-end (~13.05in, scaled from the McMaster drawing)
 HP_PULL_HANDLE_HOLE_IN = (HP_PULL_HANDLE_L - HP_PULL_HANDLE_HOLE_SPAN) / 2   # tab end → outer hole CL
@@ -2883,6 +2884,17 @@ HP_SKIN_SLOT_L     = 8        # vertical slot length for the skin → rib rivets
 # length) — a rivet through a leg would sit in the slot the skin slides in, and no tool reaches into a 3/16in slot.
 HP_UCH_W           = 9.525    # 3/8in outside, across the skin
 HP_UCH_H           = 12.7     # 1/2in outside, along the skin (leg)
+# Center-zone face skins (hingepanel Sheet 6). The exterior one lies on the cage's back posts between the bay walls and under
+# the roof cap, its two top corners notched for the cage's side rails; the interior one lies on the frame between the corner channels.
+HP_FACE_SKIN_GAP    = 1        # clear of its neighbors all round (mm)
+HP_FACE_SKIN_EXT_X  = DRUM_CAGE_X1 - BRACE_RHS - PANEL_SKIN_T                                  # -3.98 — outer face
+HP_FACE_SKIN_EXT_YD = (DRUM_CAGE_YD_L + HP_FACE_SKIN_GAP, DRUM_CAGE_YD_R - HP_FACE_SKIN_GAP)     # (701, 1661)
+HP_FACE_SKIN_EXT_Z1 = LT_CAGE_TOP - HP_FACE_SKIN_GAP                                            # 2233
+HP_FACE_SKIN_NOTCH  = BRACE_RHS                                                                 # 50.8 square, each top corner
+HP_FACE_SKIN_INT_YD = (HP_JAMB_YD_L + HP_UCH_H + HP_FACE_SKIN_GAP, HP_JAMB_YD_R + BRACE_RHS - HP_UCH_H - HP_FACE_SKIN_GAP)   # (662.9, 1699.1)
+HP_FACE_OPEN_W      = 514      # personnel opening: the drum's 80° passage chord (mm)
+HP_FACE_OPEN_Z      = (PANEL_FLOOR_GAP + 430, PANEL_Z_TOP - 430)                                # (647, 1870)
+BAY_CAP_W           = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L + 2 * BAY_WALL_T                          # 968.36 — roof + floor caps, across the two bay walls
 HP_UCH_T           = 2.381    # 3/32in wall
 HP_UCH_SLOT        = HP_UCH_W - 2 * HP_UCH_T                      # 3/16in slot the skin floats in
 HP_UCH_LEG         = HP_UCH_H - HP_UCH_T                          # inside leg depth

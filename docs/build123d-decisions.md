@@ -558,10 +558,15 @@ Each has a before/after picture; the path is under *Details*.
 - **Dropped:** swapping box and panel puts the panel behind the folded door. Stacking the box above the panel puts it in the swinging panel's path. Putting the box beyond the panel hits the transport-stay plate and sits over the batteries.
 - **Checked for B on the model:** the panel clears the transport-stay plate by 32mm, and box, panel and switch clear the swinging panel by more than 25mm (today's box: 15mm). Nothing goes deeper into the room than now. Outside, the cooler and flex stay 459mm clear of the pinhole's view, and the panel ends 421mm from the pinhole's front board (699mm now).
 - **Recommendation:** B. It keeps the simple box and the present airflow, and nothing is built yet, so moving the panel costs only drawing changes: the wall-opening, electrical, ventilation, floor-plan and wall-elevation sheets, and both 3D models.
-- **Bolt heads:** countersunk M12 bolts, flush in the 5/16in outside plates, for every wall bolt behind a door. Near wall, 19: 4 light-trap box tabs, 8 film-rail saddles, 7 walkway brackets. Far wall, 14: 8 film-rail flanges (turned round, nuts inside), 6 walkway brackets.
+- **Flush bolts, checked:** an M12 countersunk head is 7.44mm deep and 24.8mm across ([Würth, ISO 10642](https://eshop.wuerth.de/Countersunk-head-screw-with-hexagon-socket-ISO-10642-A2-070-stainless-steel-plain-SCR-CS-ISO10642-A2-070-HS8-M12X30/010012%2030.sku/en/US/EUR)), held with an 8mm hex key while the nut is tightened inside. M12×70 suits every group.
+  - Near wall, 12 bolts (4 light-trap box tabs, 8 film-rail saddles): fits as agreed. 1.25mm of the 5/16in plate is left behind the head, and the crush sleeve backs it.
+  - Walkway brackets, 13 bolts (7 near, 6 far): their outside plates are 1/4in (6.35mm), thinner than the head. **Proposed:** make these two plates 5/16in.
+  - Film-rail flanges, far wall, 8 bolts: a nut inside runs 4mm into the pivot post's roof bracket. **Proposed:** keep the hex heads inside and screw the bolts into a 1/2in outside plate tapped M12. M12×55 bolts end about 2mm below its outer face, and it stands 5mm clear of the door as drawn.
+  - Rain: polyurethane sealant in each countersink and on the threads of the tapped holes, wiped flush.
+  - Bracket strength does not change: the arms set the 1.80 and 1.70 margins, not the wall bolts or the outside plates.
 - **Other choice:** leave the heads and let the doors stand about 3° off the wall (about 55mm at the free edge). They would not reach their fixing.
 - **Hold-back fixing:** nothing in the project's reports or spec sheets describes it, so it isn't drawn. Measure it, and the real gap behind the doors, on the container.
-- **Now:** doors right back, outside position and flush bolts behind both doors agreed; bolts to be built. Choose A, B or C for the light trap.
+- **Now:** doors right back, outside position and flush bolts behind both doors agreed; nothing built yet. Choose A, B or C for the light trap, and yes or no to the 5/16in bracket plates and the tapped film-rail plates.
 
 ### 57. Electrical backboard to the wall
 

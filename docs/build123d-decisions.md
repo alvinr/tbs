@@ -3,18 +3,63 @@
 <!-- Working/internal: decisions for the build123d conversion on the `research` branch — NOT published. -->
 # build123d conversion — decisions for review
 
-Answer each with **Y** (take the recommendation) or **N** plus a word on what you want instead, on its `Answer:` line.
-Nothing here has been applied beyond what its *Now* line says.
+Write **Y** (take the recommendation) or **N** plus a word on what you want instead, in the Answer column. "All Y except 8 and 26" is
+fine too. The numbers are fixed; each has its problem, choices and today's state under *Details*. Nothing here has been applied beyond
+what its *Now* line says.
 
-**Status:** in progress (started 2026-12-24). The summary of what is done is at the end.
+**Status:** all systems converted (2026-12-24); waiting for your answers. What was done is at the end.
 
 ## Decisions
 
+### Decide these first
+
+They let light in, carry people, or would produce a part that does not fit.
+
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
+| 15 | Close the light gap at the hinged panel's pivot corner? | Yes: a small plate with a seal on the leaf, after a swing check | |
+| 25 | Walkway deck ends: add wall brackets where the grating overhangs? | Yes: brackets near both ends and at about X950 | |
+| 31 | Give the evap cooler a new transport spot? | Yes | |
+| 32 | Fan mounting holes: use the datasheet pattern? | Yes | |
+| 34 | Container corrugation: one shared position for all systems? | Yes, set from the real container | |
+
+### Adopting build123d
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 44 | Adopt build123d for the whole project? | Yes | |
+| 45 | Replace today's 2D drawings with the new ones? | Yes, one system at a time after you have looked at its page | |
+| 46 | Replace the remaining Sketchfab views with our own viewer? | Yes, at the merge | |
+| 47 | Merge order: tidy-up first? | Yes | |
+| 48 | When do we add build123d to the project environment and retire SketchUp? | At the merge | |
 | 1 | Use the `bd_warehouse` parts library? | No. Keep the project's own catalog | |
+
+### Pinhole and film plane
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
 | 2 | Close the gap between the pinhole adapter and the corrugated wall? | Yes: add a closure to the design (tidy-up) | |
 | 3 | What thickness and size is the pinhole shim? | Set it from the shim you buy; drawn Ø20 × 0.1mm until then | |
+| 20 | Film plane BR rail seat: move it under the rail? | Yes: center it at X4624 | |
+| 21 | Film plane slide levers: give the stud a hole in its pad? | Yes, with the stud cut to just touch the bar | |
+| 22 | Film plane corner bracket screws (J5): M6×8 instead of M6×10? | Yes, after checking the thread left in the press nut | |
+| 24 | Show the muslin magnets, knobs and strips in 3D? | Yes | |
+
+### Hinged panel and light trap
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 16 | Hinged panel center-zone face skins: trim the outside one and add both to 3D? | Yes | |
+| 17 | Pivot post: move the thrust collar up 3mm to Z133? | Yes | |
+| 18 | Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm? | Yes | |
+| 19 | Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5? | Yes | |
+| 23 | Light-trap model: leave the far-left rail bracket in place when the rail lifts out? | Yes | |
+| 29 | Apron pull-out strips: cut the blanks 170mm high, not 155mm? | Yes | |
+
+### Spray bar and tray
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
 | 4 | Spray carriage: relieve the wing for the axle head? | Yes: notch the wing's inboard edge | |
 | 5 | Tray gutter bolts: shorten them and pocket the shim? | Yes, after a trial stack-up: M6×12 with a pocket in the gutter shim | |
 | 6 | Tray end panels: bend the gutter step nearer the rim? | Yes: about 2.5mm nearer on the two end panels | |
@@ -22,26 +67,44 @@ Nothing here has been applied beyond what its *Now* line says.
 | 8 | Figure-8 end clamp: accept the pipe standing 3mm off the beam there? | Yes, and check it at fit-up | |
 | 9 | How does a tray end panel climb onto the lap? | Let the sheet flex over about 60mm | |
 | 10 | Where do the five tray slope shims go? | Evenly spaced, 1,074.75mm apart | |
+
+### IBC frame and support boards
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
 | 11 | IBC frame welds W1, W2, W9: change "fillet all around" where the faces are flush? | Yes: call a flush (flare-groove) weld there | |
 | 12 | IBC rear-panel bracket weld (W7): chamfer the plywood? | Yes: a small chamfer | |
 | 13 | IBC side-panel tee-nut (SP1): move the hole in? | Yes: at least 10mm from the board end | |
 | 14 | Walkway arm's rear backing plate: chamfer it over the weld? | Yes: chamfer its lower edge | |
-| 15 | Close the light gap at the hinged panel's pivot corner? | Yes: a small plate with a seal on the leaf, after a swing check | |
-| 16 | Hinged panel center-zone face skins: trim the outside one and add both to 3D? | Yes | |
-| 17 | Pivot post: move the thrust collar up 3mm to Z133? | Yes | |
-| 18 | Drum bay floor and roof caps: cut 968.4mm wide, not 1056mm? | Yes | |
-| 19 | Transport-stay anchor plates: open the M16 holes from Ø16 to Ø17.5? | Yes | |
-| 20 | Film plane BR rail seat: move it under the rail? | Yes: center it at X4624 | |
-| 21 | Film plane slide levers: give the stud a hole in its pad? | Yes, with the stud cut to just touch the bar | |
-| 22 | Film plane corner bracket screws (J5): M6×8 instead of M6×10? | Yes, after checking the thread left in the press nut | |
-| 23 | Light-trap model: leave the far-left rail bracket in place when the rail lifts out? | Yes | |
-| 24 | Show the muslin magnets, knobs and strips in 3D? | Yes | |
-| 25 | Walkway deck ends: add wall brackets where the grating overhangs? | Yes: brackets near both ends and at about X950 | |
-| 26 | Transition brackets: follow Sheet 8's clip positions and widen the plate? | Yes | |
 | 27 | Near-upper support board: move three pipe clips onto their pipes? | Yes | |
 | 28 | Support boards: move the back-post bracket holes in from the edge? | Yes: move the holes in, using a longer landing leg | |
-| 29 | Apron pull-out strips: cut the blanks 170mm high, not 155mm? | Yes | |
+| 41 | Pressure accumulators: add the band slots? | Yes | |
+| 42 | Filter board: move the joint at X3650? | Yes | |
+
+### Walkway
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 26 | Transition brackets: follow Sheet 8's clip positions and widen the plate? | Yes | |
 | 30 | Left walkway floor posts: smaller weld or wider foot? | Yes: widen the foot | |
+
+### Pinhole wall, ventilation and electrical
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 33 | Solar panels in 3D: flip the tilt? | Yes | |
+| 35 | Fan A louver box and wall pan: change them where they miss the ridges? | Yes, after measuring | |
+| 40 | Chemistry shelf: shorter eye bolts, and correct its position? | Yes to both | |
+| 43 | Fixings nobody has specified: shall I propose them? | Yes: one proposal per item, with a drawing | |
+
+### Whole container
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 36 | Floor sub-plate screws: recount after measuring the floor? | Yes | |
+| 37 | Open cargo doors: folded back along the side walls everywhere? | Yes | |
+| 38 | Overview model: show the spray pole only in a separate wash scene? | Yes | |
+| 39 | Container sizes: move them into the constants file? | Yes, once the container is chosen | |
 
 ## Details
 
@@ -263,9 +326,138 @@ Nothing here has been applied beyond what its *Now* line says.
 - **Recommendation:** (a), if the foot stays clear of the tray; otherwise (b).
 - **Now:** drawn as designed.
 
+### 31. Give the evap cooler a new transport spot
+
+- **Problem:** The stowed cooler (X1450–1958) overlaps the electrical panel's side lip and battery 1 by 123 to 141mm. Moving it toward the doors meets the panel swing at about X1395.
+- **Choices:** (a) find a new spot, checked against both; (b) carry it outside the container.
+- **Recommendation:** (a). **It cannot be stowed as drawn.**
+- **Now:** drawn as designed; the wall elevation shows the overlap dashed.
+
+### 32. Fan mounting holes: use the datasheet pattern
+
+- **Problem:** The project drills a 162 × 133.3mm rectangle. The fan's datasheet has four holes on a Ø162 circle, at (±81, 0) and (−45.8, ±66.65), so the rectangle misses the frame.
+- **Choices:** (a) datasheet pattern everywhere; (b) keep the rectangle.
+- **Recommendation:** (a). The adapter plates would not fit otherwise.
+- **Now:** new sheets and 3D use the datasheet; constants, report and parts list do not yet.
+
+### 33. Solar panels in 3D: flip the tilt
+
+- **Problem:** The model raises the outer edge, so the panels face the container instead of the sun. The text beside it says the opposite.
+- **Choices:** (a) flip it; (b) leave it.
+- **Recommendation:** (a).
+- **Now:** unchanged in 3D.
+
+### 34. Container corrugation: one shared position for all systems
+
+- **Problem:** Each system assumes its own place for the wall's ridges. The pinhole, hinged panel, shelf anchors, electrical board, cable riser, wall pan and fan A louver box cannot all be right at a 278mm pitch.
+- **Choices:** (a) one constant, with the pinhole's flat as placeholder until measured; (b) leave each as it is.
+- **Recommendation:** (a). **Measure the container before cutting anything that lands on a wall.**
+- **Now:** the new container drawing uses the pinhole's flat; other sheets keep their own.
+
+### 35. Fan A louver box and wall pan: change them where they miss the ridges
+
+- **Problem:** Fan A's corner screws miss the outer ridges. One side of the 406mm wall-pan flange stands over a valley, which leaves a gap for light and water.
+- **Choices:** (a) fan box screws on the middle ridge and a third closing strip on the pan; (b) resize both.
+- **Recommendation:** (a), once decision 34 is settled.
+- **Now:** drawn as designed, with the gap marked.
+
+### 36. Floor sub-plate screws: recount after measuring the floor
+
+- **Problem:** On a 305mm grid the IBC plate crosses two cross-members, giving 4 to 6 screws; the parts list says about 12. The walkway plate misses the first cross-member by 2.5mm and catches only the door sill; its report says about 20.
+- **Choices:** (a) recount after the survey; (b) keep the counts as spares; (c) widen the walkway plate.
+- **Recommendation:** (a), and (c) if the real grid is no better.
+- **Now:** drawn on the nominal grid.
+
+### 37. Open cargo doors: folded back along the side walls everywhere
+
+- **Problem:** The plan folds them back along the walls; the light-trap model swings them flat in the door plane.
+- **Choices:** (a) folded back; (b) flat.
+- **Recommendation:** (a): that is how they are held open.
+- **Now:** new plan folded back; 3D unchanged.
+
+### 38. Overview model: show the spray pole only in a separate wash scene
+
+- **Problem:** The pole and hose stand in the image cone, but the manual takes the pole off for exposure.
+- **Choices:** (a) a separate "wash" scene; (b) leave it.
+- **Recommendation:** (a).
+- **Now:** unchanged.
+
+### 39. Container sizes: move them into the constants file
+
+- **Problem:** Outer size, corner castings, cross-members, posts and bottom rail have no constant. The frame sections are assumed.
+- **Choices:** (a) move them; (b) keep them in the container definition.
+- **Recommendation:** (a).
+- **Now:** named at the top of `container_def.py`.
+
+### 40. Chemistry shelf: shorter eye bolts, and correct its position
+
+- **Problem:** The 4843T13 eye bolt has 32mm of thread, not 18mm, so it stands 14mm below the board and holds the folded shelf 42.5mm off the wall (report: 25mm). The board's front is at 244mm, not 225mm, leaving a 261mm pass instead of 275mm.
+- **Choices:** (a) shorter eye bolts (or cap nuts), and correct the report; (b) recut the board narrower.
+- **Recommendation:** (a): 261mm is still passable. If it feels tight, take (b).
+- **Now:** drawn at the true sizes.
+
+### 41. Pressure accumulators: add the band slots
+
+- **Problem:** The text runs the holding bands through slots in the pump board and cradle block, but no drawing or model has the slots.
+- **Choices:** (a) add them; (b) use a surface strap.
+- **Recommendation:** (a).
+- **Now:** not drawn.
+
+### 42. Filter board: move the joint at X3650
+
+- **Problem:** The joint runs behind the SV-02 block and the F-02 standoff, so their screws straddle it.
+- **Choices:** (a) move the joint; (b) a splice strip behind.
+- **Recommendation:** (a), if the cut sheet allows; otherwise (b).
+- **Now:** drawn as designed.
+
+### 43. Fixings nobody has specified: shall I propose them
+
+- **Problem:** These have no fastener on any sheet or list. Electrical: backboard to wall, side lips, fascia, battery shelf, battery, inverter, contactor, MPPT, switches, and the IP65 box, which floats 12mm off the board. Water: upper spine to rear panel, spine cleats, ply to wall. Other: pan hood, shelf anchor welds, fan duct to its leg.
+- **Choices:** (a) I propose each one; (b) you specify them.
+- **Recommendation:** (a).
+- **Now:** left out, except the pan hood, drawn on M6 studs.
+
+### 44. Adopt build123d for the whole project
+
+- **Problem:** Every drawing that shows parts, and the made parts in all 11 models, now come from one definition. This is the decision the trial was for.
+- **Choices:** (a) adopt it; (b) keep it as a checking tool beside SketchUp; (c) stop.
+- **Recommendation:** (a). It found the errors listed below by drawing the real parts. The cost is a new dependency, held to one file.
+- **Now:** on `research` only; nothing merged or published.
+
+### 45. Replace today's 2D drawings with the new ones
+
+- **Problem:** The new sheets are not in `docs/assets/`; the reports still show today's.
+- **Choices:** (a) system by system; (b) all at once; (c) not yet.
+- **Recommendation:** (a).
+- **Now:** today's drawings untouched.
+
+### 46. Replace the remaining Sketchfab views with our own viewer
+
+- **Problem:** Ten reports still show Sketchfab. The viewer has the same scenes, labels and motions and runs as static files.
+- **Choices:** (a) all at the merge; (b) keep Sketchfab as well.
+- **Recommendation:** (a).
+- **Now:** all 11 models are packed and ready.
+
+### 47. Merge order: tidy-up first
+
+- **Problem:** `tidy-up` is changing the same dimensions, and has its own fix for the brush holder size.
+- **Choices:** (a) tidy-up to main, then main into research, regenerate, then research to main; (b) research first.
+- **Recommendation:** (a): the definitions pick up most changes from the constants.
+- **Now:** no merge done.
+
+### 48. When do we add build123d to the project environment and retire SketchUp
+
+- **Problem:** It is in a trial environment only. The bought parts (pumps, valves, pipes, totes, wiring) still come from the old 3D scripts, which now run without SketchUp.
+- **Choices:** (a) add it at the merge, retire SketchUp then, and move the bought parts over later; (b) move the bought parts first.
+- **Recommendation:** (a): SketchUp itself is already unnecessary.
+- **Now:** SketchUp files untouched.
+
 ## Errors found in today's drawings and models
 
-Found while converting. None is fixed here: the fixes belong on `tidy-up`.
+None of these is fixed yet. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
+against the source; check the others when each is fixed. **Bold** ones would produce a wrong part.
+
+The fixes belong on `tidy-up`.
 
 | # | Where | What is wrong |
 |---|---|---|
@@ -327,8 +519,32 @@ Found while converting. None is fixed here: the fixes belong on `tidy-up`.
 | E56 | Walkway Sheets 2, 4, 6, 7 and the sections | The tray is drawn on one continuous support (it has five strips); the spray beam is drawn end-on though it runs along the sheet; clear air 68.9 / 68.2mm holds at the tray ends, not where the section is cut |
 | E57 | Walkway Sections B-B, D-D, E-E | B-B shows four straight pipes where three already rise, and leaves out the near deck; D-D names the wrong tote (it is IBC-4); E-E says it shows every run but leaves out the X1 fill |
 | E58 | Walkway sections, blue pipe | Drawn at X4469; the model has X4476.5, which leaves 5mm to the brown P-02 pipe |
+| E59 | Overview Sheet 1 (`generate_assembly_overview.py:1003`, `:458`, `:202`, `:267`) | Drum "extends 340mm" (it is 820mm); the two end-zone names are swapped; wall panel labeled P-02 (it is P-04); film plane given as 4,389 × 2,388mm |
+| E60 | `generate_assembly_fabrication.py:132`; `generate_floorplan_diagram.py:246` | Rail offset 100mm (it is 232mm at the floor, 50mm at the roof); tote height 2,336mm (2,333mm) |
+| E61 | `generate_electrical_diagram.py:622`, `:2009` | Sheet 2 draws the drum inside the container; wall drawn 3mm thick and 16mm deep, against 30mm in the constants |
+| E62 | Mini-TBS drawing, model and guide | Top flaps hinge on different edges; the model's pinhole plate (50mm) and shutter (90mm) are smaller than the guide's (3in, 4in); the model has no side walls, pinhole opening or armholes |
+| E63 | Corridor front elevation (Plumbing Panel Sheet 1, Electrical Sheet 4); Ventilation Sheet 5 front view | **Drawn mirrored.** Sheet 5's top slot is also 288 × 95mm, not 282 × 93mm |
+| E64 | Ventilation report, parts list and drawings | "10mm" mouth flange means three different things, and at 10mm the M5 × 16 cannot reach its nut; fan A's wall hole must be Ø160, not Ø150; no parts-list line for the 5mm wall bracket or flange; low and full speed listed, but the fans have no speed control |
+| E65 | Spine views and water parts list | BV-06 should be BV-07; "1in PVC" is mostly ½in; spacer block at Z320 (380 in the model); rest rails 1,087mm (1,037mm) |
+| E66 | Chemistry shelf report and Sheet 1 | Clear of the image cone by 445mm and 466mm; it is 442mm. The M8 tee-nut constant does not match its datasheet |
+| E67 | `generate_pinhole_wall_elevation.py:663` | Shelf called "ceiling-hung" (it hinges on the wall); power panel called outside only, but its hood reaches 110mm inside |
+| E68 | `parts.py`, `tbs_constants.py:1387`, `:1374`, `:1475` | Wall-pan face said to be 7mm inside (17mm); bolt-m6x20 describes a frame that no longer exists; two out-of-date comments |
+| E69 | Electrical Sheet 8 | The outlet cut-out (84mm) is taller than its cover (72mm), which leaves a 6mm slot above and below |
+| E70 | Electrical plywood | Called sheet D in some places and sheet E in others |
 
 ## What is done
 
-- **3D:** all 11 models open in the web viewer with their SketchUp scenes, tags, labels, cameras and click motions, read from each model's own generated script.
-  Every part SketchUp draws is there as a solid; none fails or is missing. Labels no longer overlap, and repeats are shown once.
+**Look here first:** `/Users/alvinrichards/Downloads/tbs-build123d-review/index.html` (a copy to read; delete it when finished).
+
+- **Every system is converted.** Each made part is defined once; its 3D and its 2D sheets come from that definition. Pumps, valves, pipes,
+  totes, wiring and other bought parts still come from the existing 3D scripts.
+- **3D:** all 11 models open in the web viewer with their SketchUp scenes, tags, labels, cameras and motions. The review page shows every scene
+  before and after. Differences you will notice: decks in the sheet colors (green, and yellow where they lift out), the muslin visible in the film
+  plane's motion scenes, the pinhole disc sitting in its holder, and three extra drum scenes in the light trap.
+- **2D:** 146 sheets redrawn from the definitions, each beside today's. No label overlaps another. The wording was compared with today's
+  sheets: what is gone is scale and "not to scale" notes, values that were wrong, and the valve symbol key, since the real valves are drawn.
+- **Not redrawn,** because they hold no part geometry or show a rejected idea: the two tray research sheets, IBC frame Sheet 7 and its load
+  case, film plane E4, E10 and F1, Plywood Cut Sheets 1, Electrical Sheets 1 and 7, the wiring and water schematics, the weight, distortion and
+  portrait images, and the joint studies.
+- **Hinged-panel report:** its embedded model now carries all the defined parts. No other report changed. Nothing is merged or published.
+- **Not checked by a person:** the new sheets were checked by script and by eye at reduced size, not dimension by dimension.

@@ -1,0 +1,240 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""electrical_sheets_a.py — electrical Sheets 4 and 5: pump power on the corridor panel, and the main panel's layout."""
+import functools
+
+import electrical_def as D                                  # first: it installs the recorder the builders below draw into
+import generate_corridor_water_panel as cp
+import generate_electrical_model as em
+import ibc_def as I
+import sheet as S
+import tbs_constants as t
+import vent_sheets as VS
+import waterpanel_def as W
+import waterpanel_sheets as WS
+from electrical_sheets_b import Sheet
+from tbs_constants import C_DIM, C_OUT
+from tbs_drawing import fmt_mm, fmt_num
+
+PLYC, GREY, RED, CC = "#7A5A20", "#5A6066", "#B02A1E", em.CCT["C1"][0]
+LUG = "#1F7A1F"
+
+
+@functools.lru_cache(1)
+def corridor():
+    """The corridor boards, the pumps and everything on circuit C; pipes and valves left out."""
+    parts, J = W.corridor()
+    keep = ("Pump P-", "ACC-01 Acc", "ACC-01 head", "ACC-01 band", "S-0", "Cct C feed", "Cct C bus", "Cct C pump", "Cct C P-", "Cct C branch P-02", "12V dist")
+    seen, got = set(), []
+    for p in W.corridor_fit():
+        spot = (p.name, tuple(round(q) for e in S.K.bounds(p.solid) for q in e))
+        if p.name.startswith(keep) and spot not in seen:
+            seen.add(spot)
+            got.append(p)
+    frame = [p for p in I.build(with_arms=False)[0] if p.key.startswith(("up-", "rail-", "sub"))]
+    return [*parts, *got, *frame], J
+
+
+def sheet4():
+    parts, J = corridor()
+    s = Sheet(4, "PUMP POWER — CIRCUIT C1 (CORRIDOR), SCALE ELEVATIONS", "1:7.5", parts, J)
+    k, y, tall = 1 / 7.5, 74, 2430 / 7.5
+    left = cp.YD_FAR + 31
+    x = 96
+    v = s.view(x, y, 48, tall, k, left, -12, None, look="right")
+    s.title(x + 24, y + tall + 8, "FRONT ELEVATION (1:7.5)")
+    s.text(x + 24, y + tall + 5.5, "from the walkway, looking into the corridor (+X)", fs=6.2, color=C_DIM, ha="center")
+    v.see(past=4726, skip=("up-nf", "up-ff", "strap", "sub"), depth=420, fasteners=False)
+    pumps = (("P-01", "P-01", "Blue supply"), ("P-02", "P-02", "Brown recycle"), ("P-05", "P-05", "Brown drain"), ("P-03", "P-03", "Waste drain"))
+    zs = {n: cp.PSTACK[WS.SHOWN[n]] + cp.PVB_H / 2 for n, _, _ in pumps}
+    for n, _, _ in pumps:
+        v.text(cp.CTR_Y, zs[n], n, fs=7.4, bold=True, bg=True)
+    v.text(cp.CTR_Y, cp.ACC_Z0 + 60, "ACC-01", fs=6.4, bold=True, bg=True)
+    names = {n: q for n, _, q in pumps}
+    WS.column(v, x - 6, [
+        (1230, 2150, f"REAR PANEL — {fmt_mm(W.E)} ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(cp.PH_CUT)}, face X={fmt_num(cp.BACK_X)}", PLYC),
+        (1222, 2050, "12V DIST. BLOCK on\nthe rear panel's face", C_OUT),
+        *((1232, zs[n], f"{n}: {names[n]}", GREY) for n in zs),
+        (1246, 460, "ACC-01: passive accumulator,\nunpowered", GREY),
+        (cp.CTR_Y + 60, 345, f"PUMP SHIRT — {fmt_mm(W.E)} ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, face X={fmt_num(cp.SHIRT_X)}\n(Cct C bus runs in the {fmt_mm(cp.BACK_X - cp.SHIRT_X - W.E)}\nchase behind it)", PLYC),
+        (1290, 1210, "deep-box frame upright", GREY)], ha="right")
+    WS.column(v, x + 54, [
+        (1180, 2330, "CIRCUIT C1 · 12 AWG · 15A, switched at\nthe EP 2-pole master switch, via the\nceiling trunk", CC),
+        (1108, 1812, "S-03: P-03 drain switch\n(near-upper side board,\nbeside BV-07)", C_OUT),
+        (1108, 1425, "S-05: P-05 drain switch\n(near-upper side board,\nbeside BV-02)", C_OUT),
+        (cp.YD_NEAR + 9, 1600, "near-upper side\nboard, edge-on", PLYC)])
+    x2, x0 = 300, 4715
+    w = s.view(x2, y, 62, tall, k, x0, -12, None, look="far")
+    s.title(x2 + 31, y + tall + 8, "SIDE ELEVATION (1:7.5)")
+    s.text(x2 + 31, y + tall + 5.5, "looking away from the pinhole wall (+Yd), near side boards taken off", fs=6.2, color=C_DIM, ha="center")
+    w.see(past=1040, skip=("up-", "strap", "board-n", "brk-", "rail-", "sub", "spine", "mouth", "board-f"), depth=230, fasteners=False)
+    w.hidden("board-n", color=PLYC)
+    for n in zs:
+        w.text(5003, zs[n], n, fs=7.4, bold=True, bg=True)
+    w.text(5003, cp.ACC_Z0 + 60, "ACC-01", fs=6.4, bold=True, bg=True)
+    L, R = x2 - 6, x2 + 72
+    WS.column(w, L, [
+        (4812, 1812, "S-03 SWITCH BOX:\nline in, load out\nthrough its two glands", C_OUT),
+        (4812, 1425, "S-05 SWITCH BOX", C_OUT),
+        (4830, 1290, "14 AWG load to P-05", CC),
+        (4850, 1660, "14 AWG line to S-03", CC),
+        (4770, 1560, "near side boards\n(dashed)", PLYC)], ha="right")
+    WS.column(w, R, [
+        (5099, 2300, "Cct C1 feed, down from\nthe ceiling trunk", CC),
+        (5123, 2050, "12V DIST. BLOCK", C_OUT),
+        (5103, 1640, "Cct C bus: down the chase\nbehind the shirt; an elbow or\nstub taps into each pump's back", CC),
+        (5100, 1030, "tap into P-02", CC),
+        (5100, 707, "tap into P-01: end of the bus", CC),
+        (5135, 1300, "REAR PANEL (edge-on)", PLYC),
+        (5078, 420, "PUMP SHIRT (edge-on)", PLYC)])
+    w.dh(cp.SHIRT_X + W.E, cp.BACK_X, y - 7, f"{fmt_mm(cp.BACK_X - cp.SHIRT_X - W.E)} chase", ref=cp.SHIRT_Z0, above=False)
+    p = s.view(446, y + 200, 96, 62, 0.25, 4740, 1035, None, look="top")
+    s.title(490, y + 270, "PLAN AT S-03 (1:4)")
+    s.text(490, y + 267.5, "cut at Z1812, looking down", fs=6.2, color=C_DIM, ha="center")
+    p.see(past=1812, depth=260, skip=("up-", "strap", "rail-", "sub", "spine", "mouth", "ACC"), fasteners=False, faint=True)
+    p.cut(1812, fasteners=False, only=[q.key for q in parts if q.key.startswith(("rear", "shirt", "block", "board-n", "S-03", "Pump P-03", "Cct C"))])
+    p.lead(4850, 1110, 452, y + 186, "S-03 on the near\nside board", color=C_OUT)
+    p.lead(5005, 1181, 480, y + 272 - 11, "P-03", color=GREY, bbox=S.td.LBL_BG)
+    p.lead(5103, 1190, 516, y + 186, "Cct C lines in\nthe chase", color=CC)
+    s.notes(["CIRCUIT C1 — PUMP POWER",
+             "The 12 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5), runs the ceiling trunk down onto the 12V distribution block on the rear panel, then a 14 AWG marine bus down the shirt chase to each pump.",
+             "The four pumps stack in a single column (bottom→top: ACC-01, P-01, P-02, P-05, P-03); P-04 (Tray drain) is on its own C2 feed (pole 2) to the pinhole-wall filter skid.",
+             f"The EP master switch is the circuit cutoff; the drain pumps also have local switches S-05 / S-03 (IP68 toggles in sealed boxes on the near-upper side board) so they stay off during a wash. C1 runs one pump at a time ({t.PUMP_DRAW_A}A) on its 15A fuse; C2 carries P-04 alone.",
+             "Wet zone: sealed, above the spill line. See Plumbing Report §2.2 / Electrical §7.3. Pipes, valves and the frame's front uprights are left out here: Plumbing Panel Sheet 1."],
+            ["12V DIST. BLOCK",
+             "The switched Circuit-C feed lands here. The MASTER pump switch (one manual cutoff for the whole circuit) is on the EP: see Sheet 5.",
+             "P-01 / P-02 run on their internal pressure switches; the spray selector BV-05 picks which one delivers. The drain pumps P-05 / P-03 are switched locally (S-05 / S-03), ON only for a pump-out.",
+             "14 AWG marine-duplex branches: the bus drops down the chase behind the shirt and taps straight into each pump's back; the P-05 / P-03 leads loop out through the shirt to their switch."])
+    return s
+
+
+@functools.lru_cache(1)
+def board():
+    """The panel with everything mounted on it and every lead that reaches it."""
+    parts, J = D.panel()
+    return [*parts, *D.fitted(em.power_core, em.battery, em.inverter, em.pv_disconnect, em.circuit_runs, em.conduit_clips)], J
+
+
+FUSES = (("A", "Vent fan, exhaust", "5A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "5A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "12 AWG", t.PUMP_DRAW_W),
+         ("C2", "Tray-drain P-04", "10A", "12 AWG", t.PUMP_DRAW_W), ("D", "Safelight", "5A", "12 AWG", t.SAFELIGHT_W), ("E", "Evap cooler (inv.)", "40A", "8 AWG", t.EVAP_COOLER_W_BUS),
+         ("F", "White LED strip ×4", "15A", "12 AWG", t.WHITE_LIGHT_W), ("SC", "Shore charger IN", "20A", "factory", 180))
+
+
+def labels(v, big):
+    """Names on the devices themselves; `big`: the ones only the enlarged view has room for."""
+    X = t.EP_X
+    if big:
+        for n, dx, what in ((1, t.EP_MAIN_DX, "MAIN DISC."), (2, t.PV_DISC_DX, "PV DISC."), (3, em.INV_DISC_CX - X, "CCT E"), (4, em.MSW_X - X, "PUMPS")):
+            v.text(X + dx, t.EP_DISC_Z + 47, str(n), fs=8.4, bold=True, bg=True)
+            v.text(X + dx, t.EP_DISC_Z - 45, what, fs=6.4, bold=True, color=RED, bg=True)
+    v.text(X + 15 + t.MPPT_W / 2, t.EP_H_HI - 40, "MPPT 100/50\n(display)", bold=True, bg=True, fs=6.4)
+    if not big:
+        for x, z, q in ((t.BA_X + t.BA_PACK_W / 2, (t.BA_H_LO + t.BA_H_HI) / 2, "BAT 1"), (t.BA_X + t.BA_PACK_W / 2, t.BA_STACK_Z2 + 100, "BAT 2\n(opt.)"),
+                        (t.INVERTER_X + t.INVERTER_W / 2, t.INVERTER_Z + 110, "INVERTER\n12→120V\n(terminals up)"), (t.CONTACTOR_X + t.CONTACTOR_W / 2, t.EP_POST_Z + 66, "CONT."),
+                        (t.SHORE_CHG_X + 42, t.SHORE_CHG_Z + 90, "SHORE\nCHARGER\n12/15")):
+            v.text(x, z, q, fs=6, bold=True, bg=True)
+
+
+def sheet5():
+    parts, J = board()
+    s = Sheet(5, "MAIN PANEL — LAYOUT, FEED AND FUSE SCHEDULE", "ELEVATION + SECTION 1:5 · ENLARGED 1:2.2 · DETAILS 1:1", parts, J)
+    y, k = 66, 0.2
+    x = 58
+    left = D.X1 + 12
+    v = s.view(x, y, 448 * k, 1450 * k, k, left, D.Z0 - 14, None, look="near")
+    s.title(x + 45, y + 312, "EP PANEL — FRONT ELEVATION (1:5)")
+    s.text(x + 45, y + 309, "from inside, facing the pinhole wall", fs=6.2, color=C_DIM, ha="center")
+    v.see()
+    v.hidden("box", color="#4A6A86")
+    v.hidden("Battery 2", color="#5A48B0")
+    labels(v, False)
+    L = x - 5
+    WS.column(v, L, [
+        (t.EP_RISER_X, 1580, "40×25 PVC riser trunk\non the wall (behind the\nMPPT) → ceiling: Cct\nA, B, C, D, F", GREY),
+        (D.X1 - 5, 1300, "18mm side lip", PLYC),
+        (D.ESTOP[0], D.ESTOP[1], "interior E-stop\non its steel plate", RED),
+        (t.EP_NEG_LANE_X, 850, "(−) 2/0 riser", C_OUT),
+        (em.INV_FUSE_X0 + 20, 780, "40A ANL 5005,\nCct E", "#127A66"),
+        (t.MRBF_X + 50, t.MRBF_Z + 20, "MRBF 200A", RED),
+        (t.INVERTER_X + 170, 520, "Cct E − return,\n8 AWG", "#127A66")], ha="right", fs=6)
+    v.dv(x - 42, t.BA_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.BA_H_LO), ref=D.X1)
+    v.dh(D.X0, D.X1, y - 13, f"{fmt_mm(D.X1 - D.X0)} BACKBOARD", ref=D.Z0, above=False)
+    v.dh(t.EP_X, t.EP_X + t.EP_COL_W, y - 6, f"{fmt_mm(t.EP_COL_W)}", ref=D.Z0, above=False)
+
+    xs, cx = 166, D.ESTOP[0]
+    w = s.view(xs, y, 56, 1450 * k, k, -34, D.Z0 - 14, None, look="left")
+    s.title(xs + 28, y + 312, "SECTION (1:5)")
+    s.text(xs + 28, y + 309, f"X{fmt_num(cx)}, looking toward\nthe cargo doors", fs=6.2, color=C_DIM, ha="center", linespacing=1.1)
+    w.see(past=cx, depth=240, fasteners=False, faint=True)
+    w.cut(cx, fasteners=False)
+    w.dh(0, D.FACE, y - 6, fmt_mm(D.FACE), ref=D.Z0, above=False)
+    w.dh(0, em.EP_SPLASH_D, y - 13, f"{fmt_mm(em.EP_SPLASH_D)} splash lip", ref=D.Z0, above=False)
+    r = xs + 52
+    WS.column(w, r, [
+        (D.FACE - 6, 1420, "MPPT cross-\nmember", PLYC),
+        (t.IP65_ENCL_YD + t.IP65_ENCL_D, 1260, "IP65 box", GREY),
+        (D.FACE - 6, 980, "fascia", PLYC),
+        (150, D.ESTOP[1] + 4, "E-stop", RED),
+        (t.INVERTER_D, 330, "inverter", GREY),
+        (em.EP_SPLASH_D - 25, 700, "splash lip\nbeyond", PLYC),
+        (20, t.EP_POST_Z + 60, "contactor", RED)], fs=6)
+
+    k2, x2, z0, y2 = 1 / 2.2, 296, 1026, 118
+    d = s.view(x2, y2, 440 * k2, 548 * k2, k2, D.X1 + 8, z0, None, look="near")
+    s.title(x2 + 100, y + 312, "FUSE GEAR, ENCLOSURE DOOR + 5026 COVER OFF (1:2.2)")
+    s.text(x2 + 100, y + 309, "the box is dashed; leads as they run", fs=6.2, color=C_DIM, ha="center")
+    d.see()
+    d.hidden("box", color="#4A6A86")
+    labels(d, True)
+    for z, q in ((t.BUSBAR_POS_DZ, "+"), (t.BUSBAR_NEG_DZ, "−")):
+        d.text(em.BUS_X0 + t.BUSBAR_L / 2, t.EP_H_LO + z + t.BUSBAR_H / 2, q, fs=9, bold=True, bg=True)
+    d.text(em.RM_X0 + t.RELAY_MOD_W / 2, em.RM_Z0 + t.RELAY_MOD_H / 2, "RELAYS D·F", fs=6, bold=True, bg=True)
+    for c in t.FUSEBLK_SLOT:
+        fx, _, fz = em.FUSE_POS[c]
+        d.text(fx, fz + (13 if t.FUSEBLK_SLOT[c] % 2 else -12), c, fs=5.4, bold=True, bg=True)
+    WS.column(d, x2 - 6, [
+        (em.RM_X0 + 60, em.RM_TOP + 14, "Relays D·F: one tab each,\n#6 × 5/8in screw + M5\nwasher (Detail 2)", GREY),
+        (D.X1 - 5, 1400, "side lip, 18mm", PLYC),
+        (2090, 1355, f"IP65 enclosure (DC\nterminals) {t.IP65_ENCL_W}×{fmt_num(t.IP65_ENCL_H)}×{fmt_mm(t.IP65_ENCL_D)}\nstainless", GREY),
+        (em.PV_DROP_X, 1220, "PV+ in, 10 AWG", LUG),
+        (2081, 1235, "60A charge fuse,\nBlue Sea 5005\n(MPPT → batt)", GREY),
+        (D.X1 - 30, 1130, "fascia, 18mm", PLYC)], ha="right", fs=6)
+    WS.column(d, x2 + 206, [
+        (1860, 1520, "MPPT on the\ncross-member", GREY),
+        (em.BUS_X0 + 6, t.EP_H_LO + t.BUSBAR_POS_DZ + 16, "+ / − busbars (2301 / 2303):\n2× M5×16 pan head each\n(Detail 1)", RED),
+        (em.FUSE_POS["A"][0], 1282, "A·B out the top edge as\na ribbon (D·F via the\nrelays); − returns", C_OUT),
+        (em._FBLK_X0 + 4, 1240, "Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots (7 used) ·\n2× + stud", GREY),
+        (em.FUSE_POS["C1"][0], 1166, "C1·C2 out the\nbottom edge", CC),
+        (em.MSW_X + 20, 1112, "fascia switch row in\nstart-up order: 1 main ·\n2 PV · 3 Cct-E · 4 pumps\n(shut down 4→1)", RED)], fs=6)
+
+    s.table(x2 - 40, 107, [0, 14, 60, 80, 102], ["POS", "CIRCUIT", "FUSE", "WIRE", "LOAD"], [[a, b, c, e, f"{q:g} W"] for a, b, c, e, q in FUSES], pitch=4.8, fs=6.2, w=120)
+    s.text(x2 - 40, 110.5, "FUSE SCHEDULE — BLUE SEA 5026", fs=7.4, bold=True, va="bottom")
+    px, pz = em.BUS_X0 + t.BUSBAR_HOLE_INSET, t.EP_H_LO + t.BUSBAR_POS_DZ + t.BUSBAR_H / 2
+    q = s.view(434, 62, 36, 38, 1, 6, pz - 19, None, look="left")
+    s.text(452, 106, "DETAIL 1 — BUSBAR SCREW (1:1)", fs=6.6, bold=True, ha="center")
+    q.cut(px, [p.key for p in parts if p.key.startswith(("plate", "Busbar (+)"))], fasteners=False)
+    VS.pins(q, "Busbar (+) screw")
+    q.lead(29, pz + 10, 476, 97, "busbar base", fs=6)
+    q.lead(24, pz - 12, 476, 66, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
+    q.lead(33, pz, 476, 84, "M5×16 zinc pan\nhead; washer +\nnyloc behind", fs=6)
+    rx, rz = em.RM_X0 + t.RELAY_CX[0], em.RM_TOP + t.RELAY_TAB_L - t.RELAY_TAB_HOLE_IN
+    q = s.view(434, 20, 36, 30, 1, 80, rz - 19, None, look="left")
+    s.text(452, 54, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")
+    q.cut(rx, [p.key for p in parts if p.key.startswith(("cross", "Relay F mounting", "Relay block", "packer-F"))], fasteners=False)
+    VS.pins(q, "Relay tab screw")
+    q.lead(103, rz - 4.5, 476, 28, f"{t.RELAY_PACKER_N} M5 washers\npack it out", fs=6)
+    q.lead(108, rz + 1, 476, 42, "#6 × 5/8in screw,\nM5 washer", fs=6)
+    s.notes(["NOTES",
+             "· Feed: Battery (+) → 200A MRBF → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
+             "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
+             "· Charge: PV array → MPPT 100/50 → busbars. Ratings per Sheet 1. Reach-optimized, on a plywood backboard cut from the chem-shelf sheet.",
+             "· Cct E: 6006 disconnect (3rd in the row) + 40A 5005 ANL below the fascia → inverter, 8 AWG."],
+            ["MOUNTING",
+             f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×16 zinc pan head through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
+             f"· The fascia and the MPPT cross-member span the side lips and seat {fmt_mm(D.REBATE)} into each; the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
+             "· 2× 100Ah Mini packs, stacked (pack 2 on a ply shelf). The backboard is notched over the walkway cantilever's wall plate.",
+             "· Board positions are the 3D model's, with the backboard's back 18mm behind the wall's inner flats; the wall is left out of the section."])
+    return s
+
+
+SHEETS = {"electrical-sheet4.png": sheet4, "electrical-sheet5.png": sheet5}

@@ -218,3 +218,21 @@ def unrolled(body, r, mid=0):
         out.append(_loops(f, dev))
     return out
 
+
+def save(bodies, path):
+    """Solids to one file, in order."""
+    from nanocct.BinTools import BinTools
+    BinTools.Write_s(Compound(bodies).wrapped, path)
+
+
+def load(path):
+    """The solids save() wrote, in the same order."""
+    from nanocct.BinTools import BinTools
+    from nanocct.TopoDS import TopoDS_Iterator, TopoDS_Shape
+    got, out = TopoDS_Shape(), []
+    BinTools.Read_s(got, path)
+    it = TopoDS_Iterator(got)
+    while it.More():
+        out.append(Solid.cast(it.Value()))
+        it.Next()
+    return out

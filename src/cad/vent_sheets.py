@@ -1,0 +1,392 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""vent_sheets.py — the ventilation's five sheets, from vent_def.py."""
+import kernel as K
+import part as P
+import sheet as S
+import tbs_constants as t
+import vent_def as D
+from tbs_constants import C_CL, C_DIM, C_OUT
+from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
+
+GENERATOR = "generate_ventilation_diagram.py"
+AIR, HOT = "#2060A0", "#D32F2F"
+S.HATCH.setdefault("5052", "\\\\\\\\")
+BARE = ("louver", "mesh")
+
+
+class Sheet(S.Sheet):
+    SHEETS, TITLE = 5, "VENTILATION SYSTEM"
+    DOC = "TBS-LT · Light Trap & Ventilation"
+
+
+def air(v, *pts, color=AIR, lw=1.8, **k):
+    """An airflow path through points in part mm, with a head on its last leg."""
+    if len(pts) > 2:
+        v.line([p[0] for p in pts[:-1]], [p[1] for p in pts[:-1]], color=color, lw=lw, zorder=25, clip=False)
+    v.ax.annotate("", xy=pts[-1], xytext=pts[-2], zorder=25, annotation_clip=False,
+                  arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, shrinkA=0, shrinkB=0, mutation_scale=11) | k)
+
+
+def pins(v, *names, at=None):
+    """The named fasteners turned into this section; of several in line behind each other, one. `at` keeps those this near the plane."""
+    h, _, u, _, n, _ = v.look
+    seen = set()
+    for j in v.s.js:
+        spot = (j.name, round(j.at[h]), round(j.at[u]))
+        if j.name in names and spot not in seen and (at is None or abs(j.at[n] - at) < 1):
+            seen.add(spot)
+            S.symbol(v, j, (j.at[h], j.at[u]), (j.d[h], j.d[u]))
+
+
+def fan_plan(v, tag, z):
+    """Section through a fan on its duct, seen from above: the blades beyond the plane, then everything the plane cuts."""
+    v.see([f"{tag}-fan", f"{tag}-rotor"], past=z, fasteners=False, faint=True)
+    v.cut(z, fasteners=False)
+    pins(v, f"{tag} fan screw", at=z)
+    pins(v, f"{tag} adapter bolt")
+
+
+def sheet2():
+    parts, J = D.assembly("a")
+    s = Sheet(2, "FAN & BAFFLE DUCT — ASSEMBLY SECTION", "PLAN SECTION 1:2 · DETAILS 1:1, 2:1", parts, J)
+    q, z, yc = D.FAN_A, t.FAN_A_H, t.FAN_A_YD
+    x, y, k = 60, 92, 1 / 2
+    v = s.view(x, y, 238, 232, k, q.x(D.U3) - 14, yc - 232, None, look="top")
+    s.title(x + 119, y + 262, "FAN A — PLAN SECTION THROUGH THE FAN AXIS, LOOKING DOWN (1:2)")
+    s.text(x + 119, y + 259, "screws above and below the plane are turned into it", fs=6.6, color=C_DIM, ha="center")
+    fan_plan(v, "a", z)
+    pins(v, "Bracket screw", "Louver box screw")
+    v.cl(q.x(D.U3) - 10, yc, q.x(D.BOX_FACE) + 16, yc)
+    X = q.x
+    L, R, top, bot = x - 6, x + 244, y + 236, y - 4
+    # air
+    b1, b2 = X(D.U0 + 100), X(D.U0 + 200)
+    air(v, (X(D.U3) - 60, yc + 30), (X(D.U3) - 4, yc + 30), lw=2.4, color=HOT)
+    air(v, (X(D.U2) + 20, yc + 60), (b2 - 22, yc + 60), (b2 - 6, yc + 62), color=HOT, lw=1.2)
+    air(v, (b2 + 8, yc + 62), (b2 + 50, yc + 20), (b1 - 8, yc - 62), color=HOT, lw=1.6)
+    air(v, (b1 + 8, yc - 62), (X(0) - 16, yc - 30), color=HOT, lw=1.6)
+    air(v, (X(D.BOX_FACE) + 14, yc - 30), (X(D.BOX_FACE) + 70, yc - 30), lw=2.4, color=HOT)
+    s.text(x - 34, y + 135, "HOT AIR\nFROM THE\nCONTAINER", fs=7, color=HOT, bold=True, ha="center")
+    s.text(x + 276, y + 112, "OUTSIDE", fs=7, color=HOT, bold=True, ha="center")
+    s.text(x + 20, y + 30, "INTERIOR (container)", fs=8, color=C_DIM, bold=True)
+    s.text(R + 4, y + 26, "EXTERIOR", fs=8, color=C_DIM, bold=True)
+    v.text((b1 + b2) / 2 + 4, yc + 78, "FLAT BLACK\nPOWDER COAT\nALL INTERIOR\nFACES", color="#707070", fs=6.4, bg=True, style="italic")
+    v.lead(b1, yc + 40, x + 146, y + 184, f"Baffle 1 —\n{fmt_mm(D.GAP)} gap\nnear side", ha="left")
+    v.lead(b2, yc - 40, x + 60, y + 50, f"Baffle 2 —\n{fmt_mm(D.GAP)} gap\nfar side", ha="right")
+    v.lead(X(D.U1) + 0.5, yc + 126, x + 30, top + 14, "Duct walls TURN OUT 90° into the mouth\nflange; the adapter plate butts it (Detail B)", ha="left")
+    v.lead(X(D.U2) - 30, yc + 82, L, y + 196, "AXIAL FAN\nOrion OD172SAP-12HB\n" + f"{t.FAN_FRAME_W}×{t.FAN_FRAME_H}×{fmt_mm(t.FAN_BODY_D)}\nCct A · {t.FAN_DRAW_W:g}W · 230 CFM", ha="right")
+    v.lead(X(D.U3) + 6, yc - 40, L, y + 84, "12 AWG wiring → Cct A\n→ electrical panel\n(all inside container)", ha="right", color="#666666")
+    v.lead(X(-10), yc + 215, x + 150, top + 14, "CONTAINER END WALL\ncorrugated steel, cut", ha="left")
+    v.lead(X(2.5), yc + 128, R, y + 214, "WALL BRACKET (L-angle) + #12 drilling screws\n(Detail A)")
+    v.lead(X(D.BOX_FACE) - 4, yc + 166, R, y + 196, f"LOUVER BOX FRAME, {fmt_mm(t.FAN_A_BOX_D)} deep hat section,\nsealed over the valleys (blueprint: Sheet 4)")
+    v.lead(X(D.BOX_FACE) + 5, yc + 100, R, y + 174, "McMaster 5708N17 louver (NEMA 3R,\nmesh filter) on the box face")
+    v.lead(X(D.BOX_FACE + 12), yc + 70, R, y + 150, "mesh filter, behind the opening")
+    v.dh(X(D.U1), X(D.U0), bot - 4, f"{fmt_mm(t.DUCT_DEPTH)} (duct depth)", ref=yc - 100, above=False)
+    v.dh(X(D.U3), X(D.U2), bot - 4, f"{fmt_mm(t.FAN_BODY_D)}\n(fan body)", ref=yc - 86, above=False)
+    v.dh(X(0), X(-t.END_WALL_T), bot - 4, f"{fmt_mm(t.END_WALL_T)}\nwall", ref=yc - 150, above=False)
+    v.dh(X(D.U3), X(0), bot - 20, f"{fmt_mm(round(D.U3, 1))} from the wall's inner flats", ref=(yc - 86, yc - 130), above=False)
+    xx = X(D.U0 + 262)
+    v.dv(v.x + (xx - v.x0) * k, yc - 100, yc + 100, f"{fmt_mm(t.DUCT_HEIGHT)}", lbl_bg=True)
+    v.lead(X(-t.END_WALL_T) + 1, yc + t.FAN_A_BOX_TEK, x + 170, y + 214, "at this pitch the corner screws\nmiss the outer crests", color="#B00020", ha="right")
+    v.dv(x + 229, yc - D.BORE, yc + D.BORE, f"{fmt_dia(t.FAN_DIAM)} hole", ref=X(-30), right=True)
+    # details
+    k, x, y = 1, 420, 228
+    a = s.view(x, y, 88, 100, k, X(D.U0) - 16, yc + 62, "DETAIL A — WALL SIDE (1:1)", look="top")
+    a.cut(z, fasteners=False)
+    pins(a, "Bracket screw", "Louver box screw")
+    for u in ((X(-t.END_WALL_T - t.FAN_A_BOX_D + t.FAN_A_BOX_T), yc + t.LOUVRE_STUD_PX / 2),):
+        a.lead(*u, x + 100, y + 58, "6× 1/4in louver studs →\nØ7 holes in the face, nuts\n" + f"inside the box (stud ends\n{fmt_mm(t.FAN_A_BOX_D - t.LOUVRE_STUD_L)} short of the wall)", fs=6.2)
+    a.lead(X(2.5), yc + 90, x - 8, y + 40, f"Wall mounting BRACKET,\n{fmt_mm(D.LEG_T)}: wraps around\nthe hole edge", ha="right", fs=6.2)
+    a.lead(X(9), yc + D.CORNER, x - 8, y + 66, "4× #12 × 3/4in drilling\nscrews into the wall\n(NO through-bolt)", ha="right", fs=6.2)
+    a.lead(X(-20), yc + D.BORE + 3, x + 100, y + 14, "lip through the wall hole,\n" + f"so the hole is cut {fmt_dia(t.FAN_DIAM + 2 * D.LEG_T)}", fs=6.2)
+    a.lead(X(0) + 1, yc + 150, x + 100, y + 96, "inner flat of the\ncorrugation", fs=6.2)
+    k, x, y = 2, 420, 78
+    b = s.view(x, y, 88, 112, k, X(D.U2) - 10, yc + 76, "DETAIL B — DUCT MOUTH (2:1)", look="top")
+    b.see(["a-fan"], past=z, fasteners=False, faint=True)
+    b.cut(z, fasteners=False)
+    pins(b, "a adapter bolt")
+    pins(b, "a fan screw", at=z)
+    b.lead(X(D.U1) - 2.4, yc + 124, x - 8, y + 106, f"fan ADAPTER plate,\n{fmt_in(t.FAN_ADAPTER_T)} 6061-T6", ha="right", fs=6.2)
+    b.lead(X(D.U1) + 5, yc + D.CORNER, x + 96, y + 90, "4× M5×16 flat head\n(csk in the plate) + nyloc\nthrough both · same both fans", fs=6.2)
+    b.lead(X(D.U1) + 0.4, yc + 107, x + 96, y + 62, "mouth flange, turned out\nof the 22 ga duct wall", fs=6.2)
+    b.lead(X(D.U2 + 5), yc + 81, x - 8, y + 30, f"Fan → adapter plate:\n4× M4×8 pan head (zinc)\nthrough the fan's {fmt_mm(t.FAN_FLANGE_T)}\nfront flange, Ø4.3 holes on\nØ162, into M4 taps in the\nplate (tip flush)", ha="right", fs=6.2)
+    s.notes(["NOTES", f"1. FAN A — Orion OD172SAP-12HB AXIAL FAN ({t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)}), exhaust, wall-mounted at the far end wall (this sheet). It fixes to the steel wall with a bracket wrapping the hole edge + self-drilling screws.",
+             "2. Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing: plywood panel via tee-nuts — see SHEET 3; the airflow is reversed there.",
+             f"3. Total depth in front of the wall (each): {fmt_mm(t.DUCT_DEPTH)} baffle duct + {fmt_mm(t.FAN_BODY_D)} fan = {fmt_mm(t.DUCT_DEPTH + t.FAN_BODY_D)}, plus the {fmt_mm(D.LEG_T)} leg and the {fmt_mm(round(t.FAN_ADAPTER_T, 1))} plate.",
+             f"4. Shadow margins: Fan A → +{fmt_mm(t.FAN_A_MARGIN)} clear of the image-plane right edge · Fan B → +{fmt_mm(round(t.cone_left(t.FAN_B_YD) - t.DUCT_DEPTH - t.FAN_BODY_D))} clear of the cone left edge at its Yd.",
+             "5. The end wall's corrugation is drawn with an outer crest on the hole, so the bracket's screws meet inner flats; its pitch is the side wall's. Measure both on the container."],
+            ["LIGHT-TIGHT",
+             "Each baffle is FULL height, welded to the duct top & bottom (no edge gap); the two plates take opposite sides",
+             f"({fmt_mm(D.GAP)} air gap each) — air winds left↔right (horizontal S-path) while the line of sight stays blocked.",
+             f"The steepest straight line through both gaps leaves the {fmt_dia(t.FAN_DIAM)} bores by the bore edge: keep the bores at {fmt_dia(t.FAN_DIAM)}.",
+             "All inside faces flat black powder coat."])
+    return s
+
+
+def sheet3():
+    parts, J = D.assembly("b")
+    s = Sheet(3, "FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)", "SECTIONS 1:2 · DETAIL 1.5:1", parts, J)
+    q, z, yc = D.FAN_B, t.FAN_B_H, t.FAN_B_YD
+    X, k = q.x, 1 / 2
+    x, y = 100, 208
+    ply = t.PANEL_FAN_PLY_T
+    v = s.view(x, y, 206, 190, k, -20, yc - 190, None, look="top")
+    s.title(x + 103, y + 196, "PLAN SECTION THROUGH THE FAN AXIS, LOOKING DOWN (1:2)")
+    fan_plan(v, "b", z)
+    pins(v, "Adapter plate screw")
+    v.cl(-16, yc, X(D.U3) + 12, yc)
+    L, R = x - 6, x + 212
+    b1, b2 = X(D.U0 + 100), X(D.U0 + 200)
+    air(v, (-80, yc - 30), (-18, yc - 30), lw=2.4)
+    air(v, (X(8), yc + 30), (b1 - 8, yc + 62), lw=1.6)
+    air(v, (b1 + 8, yc + 62), (b1 + 50, yc + 20), (b2 - 8, yc - 62), lw=1.6)
+    air(v, (b2 + 8, yc - 62), (X(D.U1) - 12, yc - 40), lw=1.6)
+    air(v, (X(D.U3) + 4, yc - 25), (X(D.U3) + 60, yc - 25), lw=2.4)
+    s.text(x - 52, y + 84, "OUTSIDE\nAIR IN", fs=7, color=AIR, bold=True, ha="center")
+    s.text(x + 236, y + 90, "INTO\nCONTAINER", fs=7, color=AIR, bold=True, ha="center")
+    v.text((b1 + b2) / 2, yc - 30, "BAFFLE DUCT\nFLAT BLACK\n(light-tight\nS-path)", color="#707070", fs=6.4, bg=True, style="italic")
+    v.lead(ply / 2, yc + 178, x + 40, y + 186, f"{fmt_mm(ply)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)")
+    v.lead(-12, yc + 90, L, y + 178, "McMaster 5708N17 louver\n" + f"({fmt_num(t.LOUVRE_W)}mm × {fmt_stock(t.LOUVRE_H)}, mesh\nfilter behind the hoods) bolted on the\nbench to the adapter plate", ha="right")
+    v.lead(X(D.U2) + 25, yc + 82, R, y + 176, f"{t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)} AXIAL FAN\n(Orion OD172SAP-12HB) — Fan B\n(intake), INSIDE, on the adapter plate\nat the duct mouth (4× M4 into taps)\nSAME joint as Fan A · Cct B · {t.FAN_DRAW_W:g}W")
+    v.lead(X(2.5), yc - 122, x + 58, y + 20, "duct MOUNTING FLANGE\n(on the ply interior face)")
+    v.lead(-t.FAN_B_ADAPT_T - 3, yc - t.FAN_B_ADAPT_SCR_Y, L, y + 34, f"4× #14 × {fmt_in(t.FAN_B_ADAPT_SCR_L)} zinc rounded-head\nsheet-metal screw, plate corners\n({fmt_dia(t.SMS14_CLR_D)}) → ply — louver\nremovable from outside", ha="right")
+    s.text(x - 60, y + 6, "EXTERIOR", fs=8, color=C_DIM, bold=True)
+    s.text(x + 130, y + 20, "INTERIOR (container)", fs=8, color=C_DIM, bold=True)
+    v.dv(x - 8, yc - t.LOUVRE_CUT_W / 2, yc + t.LOUVRE_CUT_W / 2, f"{fmt_mm(t.LOUVRE_CUT_W)}\nlouver opening", ref=0)
+    v.dh(X(D.U0), X(D.U1), y - 4, f"{fmt_mm(t.DUCT_DEPTH)} (baffle duct)", ref=yc - 100, above=False)
+    v.dh(X(D.U2), X(D.U3), y - 4, f"{fmt_mm(t.FAN_BODY_D)}\n(fan body)", ref=yc - 86, above=False)
+    v.dh(0, ply, y - 4, f"{fmt_mm(ply)} ply", ref=yc - 184, above=False)
+    # vertical section
+    y = 50
+    w = s.view(x, y, 206, 132, k, -20, z - 132, None, look="far")
+    s.title(x + 103, y + 135, "UPRIGHT SECTION THROUGH THE FAN AXIS (1:2)")
+    w.see(["b-fan", "b-rotor", "b-baffle"], past=yc, fasteners=False, faint=True)
+    w.cut(yc, fasteners=False)
+    pins(w, "Duct flange bolt")
+    pins(w, "b adapter bolt")
+    w.cl(-16, z, X(D.U3) + 12, z)
+    w.lead(X(D.LEG_T) + 6, z + D.CORNER, x + 60, y + 128, "2× M8×20 + washer from the interior →\ncaptive TEE-NUT in the ply, flange let in flush")
+    w.dv(x - 8, z - D.CORNER, z + D.CORNER, f"{fmt_mm(2 * D.CORNER)}\nM8 pair", ref=0)
+    w.dv(x - 26, z - t.LOUVRE_CUT_H / 2, z + t.LOUVRE_CUT_H / 2, f"{fmt_mm(t.LOUVRE_CUT_H)}\nopening", ref=0)
+    w.text(X(D.U0 + 60), z + 45, "baffles, full height:\nwelded top + bottom", fs=6.2, color=C_DIM, bg=True)
+    # detail
+    k, x, y = 1.5, 416, 160
+    d = s.view(x, y, 74, 150, k, -16, yc + 78, "DETAIL — LOUVER ON THE BAND (1.5:1)", look="top")
+    d.cut(z, fasteners=False)
+    pins(d, "Adapter plate screw")
+    py = yc + t.LOUVRE_STUD_PX / 2
+    d.lead(10.5, py + 1, x + 84, y + 70, f"LOUVER STUD — 6× 1/4in, fixed\nin the louver flange, cut to {fmt_mm(t.LOUVRE_STUD_TRIM)};\npasses through the adapter\nplate (mid pair shown)", fs=6.2)
+    d.lead(4, py - 5, x + 84, y + 36, f"1/4-20 HEX NUT tightened on the\nplate's ply side, sunk in a\n{fmt_dia(t.FAN_B_POCKET_D)} × {fmt_mm(t.FAN_B_POCKET_DEPTH)} POCKET drilled in\nthe band — so the plate lies\nflat on the ply", fs=6.2)
+    d.lead(-t.FAN_B_ADAPT_T / 2, yc + 157, x - 6, y + 142, f"{fmt_stock(t.FAN_B_ADAPT_T)} 5052 ADAPTER\nPLATE {t.FAN_B_ADAPT_W}×{fmt_mm(t.FAN_B_ADAPT_H)}", ha="right", fs=6.2)
+    d.lead(12, yc + t.FAN_B_ADAPT_SCR_Y, x + 84, y + 104, "#14 screw into the ply", fs=6.2)
+    d.dh(0, t.FAN_B_POCKET_DEPTH, y - 5, f"{fmt_mm(t.FAN_B_POCKET_DEPTH)} pocket", ref=py - 7, above=False)
+    d.dh(0, ply, y - 16, f"{fmt_mm(ply)} ply", ref=yc + 99, above=False)
+    s.notes(["NOTES", "1. FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING. Fan A (Sheet 2) fixes to the container END WALL with a bracket + drilling screws (no through-bolt).",
+             f"2. Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(ply)} exterior PLYWOOD band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
+             "3. Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louver is on the exterior.",
+             f"4. Fan B's louver rides on a {fmt_stock(t.FAN_B_ADAPT_T)} adapter plate (nuts in pockets) — 4 screws, duct untouched.",
+             "5. In both sections the plate screws and duct-mouth bolts, which stand above and below the plane, are turned into it."])
+    return s
+
+
+def sheet4():
+    parts, J = D.assembly("a", on_wall=False)
+    s = Sheet(4, "FAN-A LOUVER BOX FRAME", "FRONT VIEW 1:1.5 · SECTION A–A 1:1.5 · DETAIL 2:1", parts, J)
+    q, z, yc, k = D.FAN_A, t.FAN_A_H, t.FAN_A_YD, 1 / 1.5
+    fl, fc, bd, bt = t.FAN_A_EXT_FRAME / 2, t.FAN_A_BOX_FACE / 2, t.FAN_A_BOX_D, t.FAN_A_BOX_T
+    cw, ch = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2
+    px, pz, tek = t.LOUVRE_STUD_PX / 2, t.LOUVRE_STUD_PZ / 2, t.FAN_A_BOX_TEK
+    x, y = 90, 100
+    v = s.view(x, y, 262, 262, k, yc - 196.5, z - 196.5, None, look="left")
+    s.title(x + 131, y + 284, "FRONT VIEW — EXTERIOR FACE (1:1.5)")
+    v.see(["a-box"], fasteners=False, mono=True, lw=1.1)
+    v.cl(yc - cw - 18, z, yc + cw + 18, z)
+    v.cl(yc, z - ch - 18, yc, z + ch + 18)
+    for a, b, py, txt in ((-fl, fl, 14, f"{fmt_mm(2 * fl)} (back flange)"), (-fc, fc, 3, f"{fmt_mm(2 * fc)} (face)")):
+        v.dh(yc + a, yc + b, y + 262 + py, txt, ref=z + (fl if a == -fl else fc))
+    for a, py, txt, ref in ((cw, 4, f"{fmt_mm(2 * cw)} OPENING", z - ch), (px, 16, f"{fmt_stock(2 * px)} STUDS", z - pz), (tek, 28, f"{fmt_mm(2 * tek)} TEK", z - tek)):
+        v.dh(yc - a, yc + a, y - py, txt, ref=ref, above=False)
+    v.dv(x - 2, z - ch, z + ch, fmt_mm(2 * ch), ref=yc - cw)
+    v.dv(x - 16, z - pz, z + pz, fmt_mm(2 * pz), ref=yc - px)
+    v.dv(x - 30, z, z + pz, fmt_mm(pz), ref=yc - px)
+    v.lead(yc + px, z + pz, x + 270, y + 236, "6× Ø7 THROUGH — louver 1/4in studs\n(nuts inside the box)")
+    v.lead(yc + tek, z - tek, x + 270, y + 22, "4× Ø5.5 — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)")
+    ax = yc + cw - 30
+    v.line([ax, ax], [z - fl - 7, z + fl + 6], lw=0.9, ls=(0, (9, 3, 2, 3)), clip=False, zorder=12)
+    for e, va in ((fl + 3, "bottom"), (-fl - 3, "top")):
+        v.text(ax - 5, z + e, "A", fs=9, bold=True, ha="right", va=va)
+    X = q.x
+    x2 = 440
+    w = s.view(x2, y, 60, 262, k, X(-t.END_WALL_T) - 15, z - 196.5, None, look="far")
+    s.title(x2 + 28, y + 284, "SECTION A–A (1:1.5)")
+    w.cut(ax, ["a-box"], fasteners=False)
+    wall = X(-t.END_WALL_T)
+    w.line([wall, wall], [z - fl - 12, z + fl + 12], color="#777777", lw=0.9, ls=(0, (6, 3)), clip=False)
+    w.text(wall - 3, z + fl + 10, "wall crests", fs=6.2, color=C_DIM, ha="right")
+    w.dh(wall, wall + bd, y - 4, fmt_mm(bd), ref=(z - fl, z - fc), above=False)
+    w.lead(wall + bt / 2, z + fl - 8, x2 + 40, y + 268, f"{fmt_stock(bt)} 5052-H32 Al, folded\n+ corners welded or riveted")
+    k, x3, y3 = 2, 462, 190
+    d = s.view(x3, y3, 72, 90, k, wall - 6, z + fl - 42, "DETAIL OF THE FOLD (2:1)", look="far")
+    d.cut(yc + 40, ["a-box"], fasteners=False)
+    pins(d, "Louver box screw")
+    d.dv(x3 + 76, z + fc, z + fl, fmt_mm(fl - fc), ref=(wall + bd, wall + bt), right=True)
+    d.dh(wall, wall + bt, y3 - 4, fmt_stock(bt), ref=z + fc, above=False)
+    s.notes([f"Material: {fmt_stock(bt)} 5052-H32 aluminum sheet, hat section — {fmt_mm(2 * fl)} sq. back flange, {fmt_mm(bd)} walls, {fmt_mm(2 * fc)} sq. face. Deburr all edges.",
+             f"Face: {fmt_num(2 * cw)} × {fmt_mm(2 * ch)} opening for the McMaster 5708N17 louver (its mesh filter sits in the box behind it); 6× Ø7 for the louver's 1/4in studs, nuts inside.",
+             f"The studs ({fmt_mm(t.LOUVRE_STUD_L)}) end {fmt_mm(bd - t.LOUVRE_STUD_L)} short of the wall; the filter ({fmt_mm(t.LOUVRE_FILTER_D)} deep) clears it by {fmt_mm(bd - t.LOUVRE_FILTER_D)}.",
+             "BOX → WALL: 4× #12 × 3/4in 410 SS flanged-hex drilling screws (#3 point) through the back flange corners into the corrugation crests; silicone bead over the valleys.",
+             "Seen from outside the end wall: Yd increases to the right."])
+    return s
+
+
+def sheet5():
+    parts, J = D.assembly("cooler")
+    s = Sheet(5, "COOLER-INLET LIGHT-TRAP BAFFLE BOX", "SECTION + FRONT VIEW 1:2.5 · DETAIL 1.5:1", parts, J)
+    k, x, y = 1 / 2.5, 116, 74
+    z0, z1, zi, xi = D.BZ0, D.BZ1, D.IN_Z, D.IN_X
+    yb, d = t.EVAP_BOX_YD0, t.EVAP_BOX_D
+    h = (D.BH + 180) * k
+    v = s.view(x, y, 116, h, k, -85, z0 - 90, None, look="left")
+    s.title(x + 58, y + h + 20, "SECTION A–A — AT THE INLET CENTER (1:2.5)")
+    v.cut(xi, skip=("coupling",), fasteners=False)
+    pins(v, "Cooler box bolt")
+    v.hidden("coupling", lw=0.8, color=C_OUT)
+    by = yb + t.EVAP_BAFFLE_YD
+    air(v, (yb + 14, zi), (by - 8, zi))
+    air(v, (yb + 40, zi - 120), (yb + 40, z0 + 45), (by + 40, z0 + 40))
+    air(v, (by + 52, z0 + 90), (by + 52, z1 + 40))
+    L, R = x - 6, x + 122
+    v.text(by + 50, z1 + 56, "AIR OUT (top slot)", color=AIR, fs=6.6)
+    v.dh(yb, yb + d, y - 6, fmt_mm(d), ref=z0, above=False)
+    v.dh(0, t.EVAP_BOX_FRONT_YD, y - 18, f"{fmt_mm(t.EVAP_BOX_FRONT_YD)} WALL → FRONT", ref=(z0 - 40, z0), above=False)
+    v.dh(yb, by, y + h + 2, fmt_mm(t.EVAP_BAFFLE_YD), ref=z1)
+    slot = d - t.EVAP_BAFFLE_YD - 2 * t.EVAP_BOX_T
+    v.dh(by + t.EVAP_BOX_T, yb + d - t.EVAP_BOX_T, y + h + 10, f"{fmt_mm(slot)} SLOT", ref=z1)
+    v.dh(D.STUB_Y0, D.STUB_Y1, y + (zi - z0 + 90 + 150) * k, f"STUB {fmt_mm(t.EVAP_STUB_L)}", ref=zi + D.STUB_R, lbl_bg=True)
+    v.dv(R + 2, z0, z1, fmt_mm(D.BH), ref=yb + d, right=True)
+    v.dv(x + 92, z0, z0 + t.EVAP_BAFFLE_GAP, fmt_mm(t.EVAP_BAFFLE_GAP), ref=by, right=True)
+    v.dv(x - 62, z0, zi, fmt_mm(zi - z0), ref=yb)
+    v.lead(by, z0 + 330, R + 18, y + 190, "BAFFLE — hung from the lid,\nstops above the floor")
+    v.lead(D.STUB_Y1 - 4, zi - D.STUB_R, R + 18, y + 156, f"Ø{fmt_in(t.EVAP_STUB_OD)} GALV. DUCT STUB,\nseam-sealed into the back plate;\nits last {fmt_mm(t.EVAP_SEAT_L)} is the coupling's\ngasket seat")
+    v.lead(-33, zi - D.STUB_R - 3, L, y + 130, f"SIKAFLEX-1a BEAD, FROM OUTSIDE\nstub → {fmt_dia(t.EVAP_WALL_HOLE_D)} wall hole\n(the light seal)", ha="right")
+    v.lead(4, z1 + 20, L, y + h + 8, f"{fmt_in(t.EVAP_WALL_BAR_T)} × {fmt_in(t.EVAP_WALL_BAR_W)} A36 BAR, welded\nto the inner flats, tapped M8", ha="right")
+    v.lead(-70, zi + 60, L, y + 224, "push-in coupling\n(on the duct, removable)", ha="right")
+    v.lead(-t.CONTAINER_CORRUGATION_DEPTH + 1, z0 + 60, L, y + 62, f"CONTAINER WALL\n(corrugated, {fmt_mm(t.CONTAINER_CORRUGATION_DEPTH)}; cut in a recess)", ha="right")
+    v.line([0, 0], [z0 - 70, z1 + 70], color="#777777", lw=0.8, ls=(0, (6, 3)))
+    v.lead(0, z0 + 20, L, y + 40, "inner flats, where the bars are welded", ha="right", color="#666666")
+    x = 330
+    w = s.view(x, y, 146, h, k, D.BOX_X + 182.5, z0 - 90, None, look="near")
+    s.title(x + 73, y + h + 20, "FRONT VIEW — FROM THE ROOM (1:2.5)")
+    w.see(skip=("c-wall", "c-bead", "coupling"))
+    w.circle(xi, zi, D.STUB_R, ls=(0, (6, 3)), lw=0.9)
+    w.cl(xi - D.STUB_R - 15, zi, xi + D.STUB_R + 15, zi)
+    w.cl(xi, zi - D.STUB_R - 15, xi, zi + D.STUB_R + 15)
+    w.text(xi, zi + 45, "INLET STUB Ø8in\n(behind)", bg=True)
+    bar = (D.BOX_X + t.EVAP_WALL_BAR_L / 2, D.BOX_X - t.EVAP_WALL_BAR_L / 2)
+    for q, va in ((z1 + 48, "bottom"), (z0 - 48, "top")):
+        w.line([xi, xi], [q, q + (24 if va == "bottom" else -24)], lw=1.6, clip=False, zorder=12)
+        w.text(xi + 8, q + (14 if va == "bottom" else -14), "A", fs=9, bold=True, ha="right")
+    w.dh(D.BX1, xi, y - 4, fmt_mm(D.BX1 - xi), ref=(z0, zi - 100), above=False)
+    w.dh(xi, D.BX0, y - 4, fmt_mm(xi - D.BX0), ref=(zi - 100, z0), above=False)
+    w.dh(D.BX1, D.BX0, y - 15, fmt_mm(D.BW), ref=z0, above=False)
+    w.dh(*bar, y - 26, f"{fmt_mm(t.EVAP_WALL_BAR_L)} WALL BAR", ref=z0 - 12, above=False)
+    b = t.EVAP_WALL_BOLT_DX
+    w.dh(D.BOX_X + b, D.BOX_X - b, y + h + 4, fmt_mm(2 * b), ref=z1 + 12)
+    w.dv(x + 148, z0, zi, fmt_mm(zi - z0), ref=(D.BX0, xi - 100), right=True)
+    w.dv(x + 160, z1, z1 + D.FL, f"{fmt_mm(D.FL)} FLANGE", ref=D.BX0, right=True)
+    w.dv(x + 160, z0 - D.FL, z0 - D.FL / 2, fmt_mm(D.FL / 2), ref=(D.BX0, D.BOX_X - b), right=True)
+    w.dv(x + 176, z0 - D.FL, z1 + D.FL, f"{fmt_mm(D.BH + 2 * D.FL)} BACK PLATE", ref=D.BX0, right=True)
+    w.text(D.BOX_X, z1 - 30, f"TOP SLOT {fmt_num(D.BW - 2 * t.EVAP_BOX_T)} × {fmt_mm(slot)}\n(front half of the top)", color=AIR, bg=True)
+    k, x3, y3 = 1.5, 246, 92
+    e = s.view(x3, y3, 62, 58, k, -14, z0 - 33, "BOLT, 1.5:1", look="left")
+    e.cut(xi, fasteners=False)
+    pins(e, "Cooler box bolt")
+    e.lead(yb + 8, z0 - 16, x3 + 14, y3 - 4, f"M8×{t.EVAP_WALL_BOLT_L} 8.8 + WASHER;\ntail {fmt_mm(round(t.EVAP_WALL_BOLT_TAIL, 1))} into a recess", fs=6.2)
+    s.text(8 + 505, y + h - 60, f"Wall position (container):\nX{D.BX0}–{D.BX1}, Z{z0}–{z1}\n(back plate Z{z0 - D.FL}–{z1 + D.FL})\ninlet center X{xi}, Z{zi}\nbars X{fmt_num(bar[1])}–{fmt_num(bar[0])}", fs=6.4)
+    T, W, H, FL = t.EVAP_BOX_T, D.BW, D.BH, D.FL
+    s.notes([f"CUT LIST — {fmt_mm(T)} (20 ga) galvanized sheet, matte black inside:",
+             f"1  Back plate  {W} × {fmt_num(H + 2 * FL)} ({fmt_mm(FL)} flange above the lid + below the floor), {fmt_dia(t.EVAP_PLATE_HOLE_D)} hole {fmt_mm(xi - D.BX0)} from the edge toward the cargo doors (right, seen from the room) / {fmt_mm(zi - z0 + FL)} up; 4× Ø9 match-drilled to the bar taps",
+             f"2  Sides ×2  {fmt_num(d - T)} × {H}      3  Floor  {fmt_num(W - 2 * T)} × {fmt_num(d - 2 * T)}      4  Front  {fmt_num(W - 2 * T)} × {H}",
+             f"5  Lid (over the back channel only)  {fmt_num(W - 2 * T)} × {t.EVAP_BAFFLE_YD}      6  Baffle  {fmt_num(W - 2 * T)} × {fmt_num(H - t.EVAP_BAFFLE_GAP)} (hangs from the lid, {fmt_mm(t.EVAP_BAFFLE_GAP)} above the floor)",
+             f"7  Inlet stub  Ø8in galvanized duct × {fmt_mm(t.EVAP_STUB_L)}: spot-welded into the back-plate hole, seam-sealed all round; {fmt_mm(t.EVAP_SEAT_L)} inside the box, outer end {fmt_mm(t.EVAP_STUB_RECESS)} inside the outer crests",
+             f"8  Wall bars ×2  {fmt_in(t.EVAP_WALL_BAR_T)} × {fmt_in(t.EVAP_WALL_BAR_W)} A36 flat bar × {fmt_mm(t.EVAP_WALL_BAR_L)} (≥ one corrugation pitch + one inner flat, so each spans a whole inner flat)"],
+            [f"MOUNT: weld the bars level, {fmt_mm(H + FL)} apart (centers), stitch-welded to every inner flat they cross.",
+             f"Tap each bar M8 twice, ≥40mm apart, where it bridges a recess (drawn at ±{fmt_mm(b)}; set over a recess on site); hang the box on 4× M8×{t.EVAP_WALL_BOLT_L} class 8.8 zinc + washer (tail {fmt_mm(round(t.EVAP_WALL_BOLT_TAIL, 1))} into the recess).",
+             f"Seal the stub to the {fmt_dia(t.EVAP_WALL_HOLE_D)} wall hole from OUTSIDE with Sikaflex-1a — light-tight.",
+             "TWO 180° TURNS: in at the back → DOWN the back channel → under the baffle → UP the front channel → out the top. No straight line from the inlet to the slot.",
+             f"Fits the {t.SWING_LOCK_DEG}° transport swing of the hinged panel (front at Yd{t.EVAP_BOX_FRONT_YD}, ≥20mm; check_swing_sweep.py). Air path ≥ ~{t.EVAP_BAFFLE_YD * W / 32400:.0%} of the Ø8in duct area."])
+    return s
+
+
+def sheet1():
+    import borrow
+    import generate_electrical_model as em
+    parts, J = [], []
+    for w in ("a", "b", "cooler"):
+        p, j = D.assembly(w, on_wall=False)
+        parts, J = parts + p, J + j
+    parts += [P.Part(f"trunk-{i}", p.name, p.solid, None, "", p.color, make="context") for i, p in enumerate(borrow.parts(em.cable_trunking(), make="context"))]
+    T = 60                                                # the shell's drawn thickness
+    hull = [("floor", K.box(0, 0, -T, t.C_LEN + t.END_WALL_T, t.C_WID, T)), ("roof", K.box(0, 0, t.C_HGT, t.C_LEN + t.END_WALL_T, t.C_WID, T)),
+            ("panel", K.box(0, 0, 0, t.PANEL_FAN_PLY_T, t.C_WID, t.C_HGT)), ("end", K.box(t.C_LEN, 0, 0, t.END_WALL_T, t.C_WID, t.C_HGT))]
+    parts += [P.Part("hull-" + n, n, b, "steel", "", "#C9C9C9", make="context") for n, b in hull]
+    s = Sheet(1, "CONTAINER LONGITUDINAL SECTION — FANS, COOLER INLET, CABLE TRUNKING", "SECTION 1:17", parts, J)
+    k, x, y = 1 / 17, 60, 130
+    x0, z0 = t.DRUM_CX - t.DRUM_R - 40, -80
+    v = s.view(x, y, 456, 153, k, x0, z0, None, look="far")
+    s.title(x + 230, y + 184, "VENTILATION — LONGITUDINAL SECTION, LOOKING FROM THE PINHOLE WALL (1:17)")
+    v.see(skip=("hull", "a-box", "a-louver"), fasteners=False)
+    v.see(["a-box", "a-louver"], fasteners=False)
+    v.cut(t.FAN_B_YD, ["hull"], fasteners=False)
+    dr = t.DRUM_R
+    v.rect(t.DRUM_CX - dr, 60, 2 * dr, t.C_HGT - 120, fill=False, ls=(0, (6, 3)), lw=1, zorder=3)
+    v.text(t.DRUM_CX, 1500, "DRUM\nLIGHT\nTRAP", color="#2D6A2D", bold=True, fs=7)
+    ax_, az, bx, bz, a, b = t.C_LEN, t.FAN_A_H, 0, t.FAN_B_H, D.FAN_A, D.FAN_B
+    # the cooler and its duct stand outside the pinhole wall, on the viewer's side
+    ghost = dict(color="#4A5A66", lw=1.1, ls=(0, (5, 2.5)), zorder=14)
+    cx, r = D.IN_X, t.EVAP_DUCT_D / 2
+    v.line([cx - t.EVAP_W / 2, cx + t.EVAP_W / 2, cx + t.EVAP_W / 2, cx - t.EVAP_W / 2, cx - t.EVAP_W / 2], [0, 0, t.EVAP_H, t.EVAP_H, 0], **ghost)
+    v.line([cx - r, cx - r], [t.EVAP_H, D.IN_Z], **ghost)
+    v.line([cx + r, cx + r], [t.EVAP_H, D.IN_Z], **ghost)
+    v.circle(cx, D.IN_Z, r, ec="#4A5A66", lw=1.1, ls=(0, (5, 2.5)), zorder=14)
+    v.text(cx, t.EVAP_H / 2, "EVAP COOLER\n(Cct E)\nOUTSIDE —\non ground", fs=6.4, bold=True, bg=True)
+    v.text(4700, 760, f"CONTAINER INTERIOR\n{fmt_mm(t.C_LEN)} long × {fmt_mm(t.C_WID)} wide", color=C_DIM, fs=8.5, style="italic")
+    # airflow
+    f = lambda q: (b.x(D.U3) + 180 + q * (a.x(D.U3) - b.x(D.U3) - 360), bz + (az - bz) * (3 * q * q - 2 * q ** 3) - 420 * q * (1 - q) * (1 - q) * 4)
+    path = [f(i / 40) for i in range(41)]
+    v.line([p[0] for p in path[:-1]], [p[1] for p in path[:-1]], color=AIR, lw=4, alpha=0.5, zorder=6)
+    air(v, path[-2], path[-1], lw=4)
+    v.text(4050, 1250, "cross-ventilation\npath (low → high)", color=AIR, fs=7.5, style="italic")
+    air(v, (-330, bz), (-40, bz), lw=2.6)
+    v.text(-560, bz, "OUTSIDE\nAIR IN", color=AIR, bold=True, fs=7.5, bg=True)
+    air(v, (a.x(D.BOX_FACE) + 30, az), (a.x(D.BOX_FACE) + 330, az), color=HOT, lw=2.6)
+    v.text(a.x(D.BOX_FACE) + 500, az, "HOT AIR\nOUT", color=HOT, bold=True, fs=7.5)
+    air(v, (cx + 40, D.BZ1 + 20), (cx + 40, D.BZ1 + 110), (cx + 330, D.BZ1 + 60), lw=1.6)
+    v.text(b.x(D.U3) + 100, bz + 170, "B", fs=10, bold=True, bg=True)
+    v.text(a.x(D.U3) - 80, az - 160, "A", fs=10, bold=True, bg=True)
+    spec = f"{t.FAN_FRAME_W}×{t.FAN_FRAME_H}×{fmt_mm(t.FAN_BODY_D)}"
+    clear = round(t.cone_left(t.FAN_B_YD) - t.DUCT_DEPTH - t.FAN_BODY_D)
+    X = lambda q: x + (q - x0) * k
+    v.lead(b.x(D.U3), bz + 60, X(1450), y + 30, f"FAN B — LOW POSITION, {fmt_mm(t.FAN_B_H)} AFF\nCct B  |  Orion OD172SAP-12HB axial fan\n{spec} · 5A / 12 AWG (16 AWG swing flex) / {t.FAN_DRAW_W:g}W / 230 CFM\n{fmt_mm(clear)} clear of the cone at Yd {fmt_mm(t.FAN_B_YD)}")
+    v.lead(a.x(D.U3) + 25, az - 78, X(4250), y + 104, f"FAN A — HIGH POSITION, {fmt_mm(t.FAN_A_H)} AFF\nCct A  |  Orion OD172SAP-12HB axial fan\n{spec} · 5A / 12 AWG / {t.FAN_DRAW_W:g}W / 230 CFM")
+    v.lead(b.x(D.U0 + 150), bz - 100, X(420), y - 10, "BAFFLE DUCT, louver outside (Sheet 3)")
+    v.lead(a.x(D.U0 + 150), az + 100, X(4500), y + 168, "BAFFLE DUCT, louver box outside (Sheet 2)")
+    v.lead(cx + 110, D.IN_Z - 60, X(2180), y + 132, f"Light-safe baffled intake\n({fmt_dia(t.EVAP_DUCT_D)}, HIGH — Z={fmt_mm(t.EVAP_DUCT_Z)}; Sheet 5)")
+    v.lead(cx + r, 1000, X(2180), y + 112, "flex duct (up the exterior wall)", color="#4A5A66")
+    v.lead(3000, (t.CEIL_TRUNK_Z0 + t.CEIL_TRUNK_Z1) / 2, X(2300), y + 168, "40 × 25mm PVC cable trunking (Circuits A, B, C1, D, F + E-AC)", ha="left", color="#666666")
+    v.lead(t.DRUM_CX - 200, t.C_HGT - 60, x - 4, y + 178, f"SWING-OUT: CARGO PANEL + DRUM REVOLVE\n~{t.SWING_LOCK_DEG}° ABOUT THE PIVOT POST FOR TRANSPORT;\nLEFT film rail (TL+BL) lifts out to clear\nthe X={t.RAIL_X_L} plane", ha="left", color="#7A3A00", fs=6.2)
+    cols = [0, 95, 190, 285]
+    s.text(x + 10, y - 20, "FAN OPERATING MODES", fs=8.5, bold=True)
+    s.table(x + 10, y - 32, cols, ["MODE", "FAN A — end wall (exhaust)", "FAN B — panel (intake)", "EVAP COOLER"],
+            [["EXPOSURE", "OFF", "OFF", "OFF or standby"], ["LOADING / COATING (safelight)", "ON", "ON", "ON in a cooling month"], ["DEVELOPMENT / WASHING", "ON", "ON", "ON in a cooling month"],
+             ["POST-SESSION VENTILATION", "ON", "ON", "OFF"], ["PRE-COOLING (before entry)", "ON", "ON", "ON in a cooling month (30 min minimum)"]], w=400)
+    s.notes(["NOTES", "1. The fans have no speed control: each is on (full speed) or off.",
+             f"2. TRANSPORT: strike the LEFT film rails + lift out the left walkway → cargo panel + drum SWING ~{t.SWING_LOCK_DEG}° about the pivot post, {fmt_mm(t.SWUNG_DOOR_CLEARANCE_MM)} clear of the closed doors.",
+             "3. The cooler and its flex duct (dashed) stand outside the pinhole wall, on the viewer's side of this section; the light trap is outlined only.",
+             "4. Fan assemblies: Sheets 2 and 3. Cooler inlet box: Sheet 5. The fans stand at different places across the container: "
+             f"Fan A at Yd {fmt_mm(t.FAN_A_YD)}, Fan B at Yd {fmt_mm(t.FAN_B_YD)}."])
+    return s
+
+
+SHEETS = {f"ventilation-sheet{n}.png": f for n, f in enumerate((sheet1, sheet2, sheet3, sheet4, sheet5), 1)}

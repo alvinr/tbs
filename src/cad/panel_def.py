@@ -666,7 +666,7 @@ SWAP = {
             r"Center-zone jamb|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Cage (roof|floor) rivet|"
             r"(Near|Far) wall (mouth|cage)|Hub |Hinge bracket|Transport eye|Stay (inside|outside|eye|bolt)|Apron |Pull-out apron strip|Strip batten"),
     "anchor": ("Leaf free-edge stile", "lf-stile"),
-    "skip": ("ctx-", "cg-", "dr-", "cs-", "se-side", "ty-"),
+    "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "cs-", "se-side", "ty-"),
     "like": {"sk-": "Corner skin", "Far box bolt": "Fixed far box exterior", "df-": "Door Frame threshold", "w-df": "Door Frame threshold", "Header plate bolt": "Door Frame threshold", "Sill screw": "Door Frame threshold",
              "bn-ply": "Fixed left ply", "bn-": "Fixed left box exterior", "w-tab-0": "Fixed left box exterior", "w-tab-1": "Fixed left box exterior", "se-cut-far": "EPDM far cut", "se-cut": "EPDM cut seal", "se-fix-far": "EPDM fixed-far",
              "se-fix-corner": "EPDM pivot-corner", "se-fix": "EPDM fixed-panel top", "bf-": "Fixed far box exterior", "Box bolt": "Fixed left box exterior", "Tie bolt": "Fixed left box exterior", "Wall-tab bolt": "Fixed left box exterior",

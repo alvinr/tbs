@@ -19,15 +19,11 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - Nothing merges to `main` until the proof of concept works end to end.
   - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt`, for this trial only; it joins the
     project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
-- [ ] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*); its output awaits review.
-- [ ] **Convert every system** (asked for 2026-12-24; owner offline about 36 hours). Decisions go in `docs/build123d-decisions.md`, not the chat.
-  Order of work:
-  1. All 11 models in the web viewer, with today's scenes, tags, labels, cameras and motions. Reference: each generated `.rb` run in plain
-     Ruby against a stand-in SketchUp API, so the comparison needs no SketchUp.
-  2. A shared base any system can use: parts, joints, sections and elevations on any plane, notes, checks.
-  3. Each system: a definition (cut, drilled and welded detail), its sheets generated from it, compared with today's sheets, then adjusted.
-  4. A side-by-side page of today's and the new sheets for each system, plus one for the 3D scenes.
-  Limits while it runs: today's sheets in `docs/assets/`, the reports, SketchUp and Sketchfab are not touched; no merge, no publish.
+- [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
+- [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 146 sheets and the made parts of all 11 models come
+  from the definitions. Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
+- [ ] **Answer the decisions** in `docs/build123d-decisions.md`: 48 questions, then 70 errors in today's drawings and models to fix on `tidy-up`.
+- [ ] **After the merge:** move the bought parts and pipes from the 3D scripts to definitions, and the `src/cad` fastener catalog into the constants.
 - [ ] **Drum questions the trial raised**, for `tidy-up` once decided (each is in today's 3D or parts list, not only in the trial):
   - The two brush holders at the opening edges sit on top of the opening-edge channels: same angle, 40° each side of the opening.
   - The opening-edge channels run the full drum height, so their inner legs cut into both caps and the rim-angle ends.

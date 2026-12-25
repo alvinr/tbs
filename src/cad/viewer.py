@@ -12,6 +12,7 @@ a site: <iframe src="viewer.html?m=lighttrap&scene=Overview">.  web/ needs no th
 import argparse
 import base64
 import gzip
+import hashlib
 import importlib
 import json
 import math
@@ -137,7 +138,6 @@ OLD_DRUM = re.compile(r"LT |Drum (frame|top|bottom|upper|lower) |Drum-lock ")
 
 def drum():
     """The light trap with its drum, housing and cage taken from drum_def.py, in the generator's five scenes and motions."""
-    import hashlib
     import drum_def as D
     parts, nodes, scenes, labels, info = lighttrap()
     panel, rotor = (next(k for k, n in enumerate(nodes) if n["name"] == q) for q in ("Panel Swing", "Panel drum rotor"))
@@ -169,8 +169,7 @@ def drum():
     look |= {"focus": mine, "zoom": .9}
     scenes |= {"Drum only": {"on": ["Drum", "Drum shell", "Fasteners, drum"]} | look, "Drum fasteners only": {"on": ["Fasteners, drum", "Fasteners, housing"]} | look,
                "Drum top hub": {"on": [q for q in mine if q != "Drum shell"], "eye": [c[0] - 700, c[1] - 900, 2750], "at": [*c, 2140]}}
-    src = info["source"] + "".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read() for f in ("drum_def.py", "kernel.py"))
-    return parts + new, nodes, scenes, labels, info | {"title": "Light trap", "source": "sha256:" + hashlib.sha256(src.encode()).hexdigest()}
+    return parts + new, nodes, scenes, labels, info | {"title": "Light trap", "swapped": ["drum_def: the drum"]}
 
 
 MOVES = ("x", "y", "z", "rotx", "roty", "rotz", "hidden")
@@ -180,7 +179,7 @@ def swapped(name, got):
     """Today's model with every part that a definition in SWAPS covers replaced by the defined one, in the same place, tag and node.
     The copies are found by the old anchor part; a definition is only ever moved, never turned."""
     parts, nodes, scenes, labels, info = got
-    for module in SWAPS:
+    for module in filter(None, SWAPS):
         D = importlib.import_module(module)
         if hasattr(D, "swap"):                                   # a mechanism whose copies are posed or split over moving parts
             parts, gone, came = D.swap(parts)
@@ -188,6 +187,8 @@ def swapped(name, got):
                 info = info | {"swapped": info.get("swapped", []) + [f"{module}: {gone if isinstance(gone, int) else len(gone)} parts → {came if isinstance(came, int) else len(came)}"]}
             continue
         rule = D.SWAP
+        if rule.get("only", name) != name:
+            continue
         old = re.compile(rule["old"])
         fit = lambda key, table: next((v for q, v in table.items() if key.startswith(q)), None)
         found = [p for p in parts if p["name"].startswith(rule["anchor"][0])]
@@ -196,6 +197,8 @@ def swapped(name, got):
         made, js = D.build(**rule.get("build", {}))
         home = K.bounds(next(p.solid for p in made if p.key == rule["anchor"][1]))[0]
         gone = [p for p in parts if old.match(p["name"])]
+        if not gone:
+            continue
         new = []
         mid = lambda b: [(q + w) / 2 for q, w in zip(*K.bounds(b))]
         where = {id(p): mid(p["solid"]) for p in gone if p["solid"]}
@@ -239,7 +242,22 @@ def _rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def", "panel_def", "film_motion", "walkway_def", "walkway_types_def", "walkway_left_def"]      # the variable tries one definition alone
+# the definitions that fill the models, in this order; the variable tries some of them alone
+def stamps(modules):
+    """{file: sha256} of the definition files a model was drawn from; lint.py compares them with the files as they are."""
+    here, todo, got = os.path.dirname(os.path.abspath(__file__)), list(modules), {}
+    while todo:
+        f = todo.pop() + ".py"
+        if f not in got and os.path.exists(os.path.join(here, f)):
+            text = open(os.path.join(here, f), encoding="utf-8").read()
+            got[f] = hashlib.sha256(text.encode()).hexdigest()
+            todo += re.findall(r"^\s*(?:import|from) (\w+)", text, re.M)
+    return dict(sorted(got.items()))
+
+
+SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else [
+    "disc_def", "spray_def", "spray_tray_def", "ibc_def", "drum_def", "panel_def", "film_motion", "walkway_def", "walkway_types_def", "walkway_left_def",
+    "container_def", "mini_def", "shelf_def", "vent_def", "vent_fan_a_def", "vent_fan_b_def", "waterpanel_def", "waterpanel_skid_def", "electrical_def", "electrical_pan_def"]
 
 
 def pack(parts, nodes, scenes, labels, info):
@@ -281,10 +299,11 @@ def pack(parts, nodes, scenes, labels, info):
 
 
 def data(name):
-    return pack(*swapped(name, SPECIAL[name]() if name in SPECIAL else M.load(name)))
+    *got, info = swapped(name, SPECIAL[name]() if name in SPECIAL else M.load(name))
+    return pack(*got, info | {"defs": stamps(q.split(":")[0] for q in info.get("swapped", ()))})
 
 
-SPECIAL = {"lighttrap": drum}
+SPECIAL = {"lighttrap": lambda: drum() if any(SWAPS) else lighttrap()}
 
 
 def main():

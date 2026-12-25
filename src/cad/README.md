@@ -18,6 +18,9 @@ Run with the trial's own environment, never the project `.venv`:
 
     python src/cad/sheets.py disc --out DIR --compare        # all sheets, faults, missing text, DIR/disc.html
     python src/cad/sheets.py disc --out DIR --only 3         # one sheet
+    python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
+
+Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel. `TBS_SWAPS=` (empty) draws today's 3D parts.
 
 ## Defining a system
 
@@ -29,7 +32,7 @@ Run with the trial's own environment, never the project `.venv`:
 - `Joint(name, spec, reg, at, d, through, grip, into=, under=, back=, hole=)`: `at` is where the head bears on the first part, `d` points from head to
   tip, `grip` runs to the far face of the last part in `through`. `under` and `back` list washers and the nut by catalog number. The holes in the
   parts are cut from the joint; never cut them by hand.
-- `SWAP` says which parts of today's 3D models the definition replaces (see `disc_def.py`).
+- `SWAP` says which parts of today's 3D models the definition replaces (see `disc_def.py`). `only` limits it to one model.
 
 ## Drawing the sheets
 

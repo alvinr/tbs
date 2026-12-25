@@ -440,9 +440,11 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
 
 
 def warn_web_models() -> tuple[bool, list[str]]:
-    """Each docs/models3d/<name>.bin was built from the model its dependencies.yml source_hash describes."""
+    """Each docs/models3d/<name>.bin was built from the model its dependencies.yml source_hash describes, and from the
+    src/cad definitions as they are now."""
     import glob
     import gzip
+    import hashlib
     import json
     import struct
     issues, n = [], 0
@@ -450,8 +452,11 @@ def warn_web_models() -> tuple[bool, list[str]]:
         n += 1
         name = os.path.splitext(os.path.basename(p))[0]
         d = gzip.open(p).read()
-        src = json.loads(d[4:4 + struct.unpack("<I", d[:4])[0]]).get("source")
-        if src != (_deps().ENTRIES.get(name) or {}).get("source_hash"):
+        head = json.loads(d[4:4 + struct.unpack("<I", d[:4])[0]])
+        now = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else None
+        for f in [f for f, was in head.get("defs", {}).items() if now(os.path.join(ROOT, "src", "cad", f)) != was]:
+            issues.append(f"docs/models3d/{name}.bin was built before src/cad/{f} changed — rebuild: cad/viewer.py {name} --site")
+        if head.get("source") != (_deps().ENTRIES.get(name) or {}).get("source_hash"):
             issues.append(f"docs/models3d/{name}.bin is behind the {name} model — rebuild: cad/viewer.py {name} --site "
                           f"(run commands in docs/research.md)")
     return (not issues), (issues or [f"{n} web model(s) match their source_hash"])

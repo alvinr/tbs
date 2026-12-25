@@ -45,7 +45,9 @@ LOOK = {"top": (0, 1, 1, 1, 2, -1),                      # from above: X right, 
         "far": (0, 1, 2, 1, 1, 1),                       # at the far wall from inside
         "left": (1, 1, 2, 1, 0, -1),                     # toward the cargo doors
         "right": (1, -1, 2, 1, 0, 1),                    # toward the IBC end
-        "bottom": (0, 1, 1, -1, 2, 1)}                   # from below
+        "bottom": (0, 1, 1, -1, 2, 1),                   # from below
+        "down": (1, -1, 0, 1, 2, -1),                    # from above with X up the page: Yd runs right to left
+        "over": (0, -1, 1, -1, 2, -1)}                   # from above, facing the pinhole wall: X right to left, Yd down the page
 
 
 def path_of(loops):
@@ -406,12 +408,13 @@ class View:
 
 # ── hidden-line removal ──
 _MESH = {}
+FINENESS = [0.05, 0.09]                                    # mesh deviation in mm and radians; a sheet of thousands of small parts sets it coarser
 
 
 def _tri(body):
     """Mesh of a solid and its feature edges: (points, triangles, unit normals, edge ends, the two triangles at each edge)."""
     if id(body) not in _MESH:
-        v, tri = K.mesh(body, 0.05, 0.09)
+        v, tri = K.mesh(body, *FINENESS)
         v, tri = np.array(v, float), np.array(tri, int).reshape(-1, 3)
         _, first, inv = np.unique(np.round(v, 3), axis=0, return_index=True, return_inverse=True)
         v, tri = v[first], inv.reshape(-1)[tri]

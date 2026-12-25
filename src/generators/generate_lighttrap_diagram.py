@@ -719,7 +719,7 @@ def draw_sheet3():
            f"{fmt_in(LT_RIVET_D)} SS BLIND RIVET (97525A440) through leg +\nflange + HDPE + filler + leg, {fmt_mm(LT_DRUM_CHAN_STACK)} drawn tight",
            fs=6.2, color=C_OUT, ha="left", va="top", arrow_style="->", font=FONT)
     leader(ax, dX(LT_DRUM_FILL_W), dZ(-LT_DRUM_T - LT_DRUM_FILL_T / 2), LXL, dZ(zi),
-           f"FILLER STRIP {fmt_in(LT_DRUM_FILL_T)[:-2]} × {fmt_in(LT_DRUM_FILL_W)} Al,\nin the slot on the bore side", fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+           f"FILLER STRIP {fmt_in(LT_DRUM_FILL_T)[:-2]} × {fmt_in(LT_DRUM_FILL_W)} 6061 Al\n(8975K111), on the bore side: shows\n{fmt_mm(LT_DRUM_FILL_W - LT_DRUM_CHAN_LAP)} past the leg", fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, dX(0), dZ(zi + ct / 2), LXR, dZ(zi), f"INNER leg (drum bore side):\ncut back {fmt_mm(LT_DRUM_CHAN_COPE)} at each end",
            fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
@@ -2630,7 +2630,7 @@ def draw_sheet13():
         ("Mullion tie", "1×1×1/8in 6061-T6 angle", LT_TIE_N, f"{round(LT_TIE_L)}", f"one end mitered {LT_OPENING_DEG // 2}° (short point {round(LT_TIE_L_SHORT)}); Sheet 9 Detail C"),
         ("H-mullion L-clip", "1×1×1/8in 6061-T6 angle", 2 * LT_HBAR_N, f"{LT_HBAR_CLIP_L}", f"ties + clips come from one 8 ft stick (Sheet 9 Detail C)"),
         ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"inner leg cut back {fmt_mm(LT_DRUM_CHAN_COPE)} each end; riveted @{LT_DRUM_CHAN_RIVET_PITCH} (Sheet 3)"),
-        ("Drum channel filler strip", f"{fmt_in(LT_DRUM_FILL_T)[:-2]} × {fmt_in(LT_DRUM_FILL_W)} Al flat bar", LT_DRUM_CHAN_N, f"{round(LT_DRUM_FILL_L)}", "in the channel slot, shell bore side (Sheet 3 DETAIL)"),
+        ("Drum channel filler strip", f"{fmt_in(LT_DRUM_FILL_T)[:-2]} × {fmt_in(LT_DRUM_FILL_W)} 6061 Al bar 8975K111", LT_DRUM_CHAN_N, f"{round(LT_DRUM_FILL_L)}", "in the channel slot, shell bore side (Sheet 3 DETAIL)"),
         ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 4, f"{round(LT_RIM_SEG_L)} arc", f"2 rings at R{fmt_num(LT_CAP_OD / 2)}, each cut in 2 at the stile (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))

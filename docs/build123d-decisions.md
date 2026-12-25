@@ -52,7 +52,7 @@ Each has a before/after picture; the path is under *Details*.
 | 69 | Filter board to the wall (from 43): how to fix it? | 18 weld studs on the flats | |
 | 70 | Power-panel cover hood (from 43): how to fix it? | 4 lengths of M6 rod, welded on | |
 | 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | |
-| 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 16 rivets per fan | |
+| 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | |
 | 73 | Hinged panel: inside center skin (from 43): how to fix it? | 42 rivets and a sealant bead | |
 
 ### Adopting build123d
@@ -695,10 +695,10 @@ Each has a before/after picture; the path is under *Details*.
 ### 72. Fan duct to its wall flange, both fans
 
 - **Problem:** The duct touches its 5mm flange with nothing joining them.
-- **Choices:** (a) as proposed; (b) weld, which burns off the zinc and can't join steel to Fan A's aluminum.
-- **Recommendation:** (a). Turn the duct's wall end out 12mm, cut away at the corners and at Fan B's two M8 bolts. Fix it with 16 1/8in stainless rivets per fan (97525A425; 5.8mm grip, inside its 4.8–6.35mm range) and a sealant bead to keep light out.
-- **Load:** About 2.5kg of fan and plate on the end of a 300mm duct (estimate): about 20N per rivet at a 2g bump.
-- **To buy:** One more 100-pack of 97525A425 ($13.83), shared with 73.
+- **Choices:** (a) as proposed; (b) blind rivets, but their tails would hold the flange off the wall.
+- **Recommendation:** (a). Turn the duct's wall end out 12mm, cut away at the corners and at Fan B's two M8 bolts. Fix it with 8 M4×8 pan-head screws per fan (`fan-screw-m4x8`, as on the fans) into threads tapped in the 5mm flange, and a sealant bead to keep light out. Three M4 washers under each head keep the tips inside the flange, which lies flat on the wall.
+- **Load:** About 2.5kg of fan and plate on the end of a 300mm duct (estimate): about 40N per screw at a 2g bump.
+- **To buy:** None: 24 of the 100 screws used, and 48 of the M4 washers (`cd-stud-washer-m4`).
 - **Now:** nothing changed yet.
 
 ### 73. Hinged panel: inside center skin
@@ -707,7 +707,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) as proposed; (b) screws, if you want the skin to come off.
 - **Recommendation:** (a). 42 of the same rivets, 17 down each side post and 8 along the top rail, about 120mm apart, with the same DP8010 bead behind the edges. The grip is 6.2mm, close to the rivet's 6.35mm limit, as on the outside skin.
 - **Load:** About 5kg of skin: the spacing is for the light seal, not strength.
-- **To buy:** In the pack under 72: 74 rivets for both, and 13 are spare now.
+- **To buy:** One more 100-pack of 97525A425 ($13.83): only 13 are spare now.
 - **Now:** nothing changed yet.
 
 ## Errors found in today's drawings and models

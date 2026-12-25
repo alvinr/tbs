@@ -924,7 +924,7 @@ def _ep_key(name: str):
         return "main-feed"
     if n.startswith("enclosure") or "ep enclosure" in n:
         return "enclosure"
-    if n.startswith("mppt"):
+    if n.startswith("mppt controller"):
         return "mppt"
     if "fuse block" in n:
         return "fuseblock"

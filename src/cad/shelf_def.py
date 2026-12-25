@@ -37,7 +37,7 @@ XS = [X0 + HINGE_IN + k * PITCH for k in range(HINGE_N)]
 EYE_X, EYE_Y, STAY_Z = (X0 + EYE_IN[0], X1 - EYE_IN[0]), FRONT - EYE_IN[1], TOP + t.SHELF_STAY_RISE
 EYE_UP = P.CATALOG["4843T13"]["head_h"] - P.CATALOG["4843T13"]["head_d"] / 2     # seat → center of the eye
 P.CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
-PLY, HDPE, STEEL = "#E9DFC4", "#D9DDE2", "#9AA0A8"
+PLY, HDPE, STEEL, WELD = "#E9DFC4", "#D9DDE2", "#9AA0A8", "#C04040"
 SX = P.CATALOG["91070A252"]["d"]
 
 
@@ -98,6 +98,12 @@ def _stay(x):
     return K.join(*body)
 
 
+def _plate_welds(x, z0, z1, length):
+    """3mm fillets along a wall plate's bottom and top edges, centered on x: one leg on the plate's edge, one on the wall."""
+    g = t.SHELF_WELD_LEG
+    return K.join(*(K.bar([(x - length / 2, 0, z), (x - length / 2, g, z), (x - length / 2, 0, z + s * g)], (length, 0, 0)) for z, s in ((z0, -1), (z1, 1))))
+
+
 def shelf(on_wall=True):
     out = []
     add = lambda *a, **k: out.append(Part(*a, **k))
@@ -113,7 +119,10 @@ def shelf(on_wall=True):
     add("pin", "Piano hinge pin", pin, "stainless", "shelf-piano-hinge", "#8C929A", make="bought", plain=True)
     add("cleat", "Hinge cleat", K.box(X0, BT, CLEAT_Z, W, CT, CLEAT_H), "steel", "shelf-wall-cleat", ST)
     add("backing", "Hinge-backing plate", K.box(X0, 0, HB_Z, W, BT, HB_H), "steel", "shelf-wall-backing", STEEL)
+    for k, x in enumerate(t.SHELF_FLATS_X):
+        add(f"weld-hinge-{k + 1}", "Hinge-backing plate weld", _plate_welds(x, HB_Z, HB_Z + HB_H, t.SHELF_WELD_HINGE_L), "steel", "", WELD, make="weld")
     for k, x in enumerate(EYE_X):
+        add(f"weld-anchor-{k + 1}", "Chain-anchor plate weld", _plate_welds(x, STAY_Z - ANCHOR / 2, STAY_Z + ANCHOR / 2, t.SHELF_WELD_CHAIN_L), "steel", "", WELD, make="weld")
         add(f"anchor-{k + 1}", "Chain-anchor plate", K.box(x - ANCHOR / 2, 0, STAY_Z - ANCHOR / 2, ANCHOR, BT, ANCHOR), "steel", "shelf-wall-backing", STEEL)
         add(f"stay-{k + 1}", "Chain stay with quick links", _stay(x), None, "shelf-chain", "#A9AEB6", make="bought")
     if on_wall:

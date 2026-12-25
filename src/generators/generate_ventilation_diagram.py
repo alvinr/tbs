@@ -16,7 +16,8 @@ import matplotlib.patches as mpatches
 import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
-from tbs_constants import SMS14_D, SMS14_CLR_D
+from tbs_constants import FASTENERS, SMS14_D, SMS14_CLR_D
+from tbs_constants import DUCT_SHEET_T, DUCT_LIP_W, DUCT_LIP_HALF, DUCT_LIP_NOTCH, DUCT_LIP_SCR_R, DUCT_LIP_SCR_P, DUCT_LIP_SCR_L, DUCT_LIP_WASHER_N, DUCT_LIP_WASHER_T, DUCT_LIP_THREAD, FAN_WALL_LEG_T
 from tbs_constants import FAN_ADAPTER_T, PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, LOUVRE_NUT_AF, LOUVRE_NUT_H
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
@@ -40,6 +41,39 @@ C_GND   = "#2C5F2E"
 C_PIPE  = "#6C757D"
 C_VEST  = "#EEF5EE"   # vestibule interior
 TITLE_COL = "#0F2D5E"
+
+
+LIP_DRAW_T = 2.5       # the 0.85mm duct lip, drawn thick enough to see at the sheet's scale
+DUCT_SCR, DUCT_WASHER = FASTENERS["92005A218"], FASTENERS["91166A230"]
+DUCT_SCREW_EXAG = 4    # enlarged duct-screw detail
+
+
+def draw_duct_lip(ax, x, zc):
+    """The duct's wall end turned out on its flange, both sides of the section; `x` = the flange's interior face."""
+    for s in (-1, 1):
+        draw_rect(ax, x, min(zc + s * DUCT_HEIGHT / 2, zc + s * (DUCT_HEIGHT / 2 + DUCT_LIP_W)), LIP_DRAW_T, DUCT_LIP_W, fc=C_STEEL, lw=0.7, zorder=6.5)
+
+
+def draw_duct_screw_detail(ax, x0, z0):
+    """Section through one duct screw, enlarged; (x0, z0) = the flange's wall face on the screw's axis."""
+    e = lambda mm: mm * DUCT_SCREW_EXAG
+    L, T, w = FAN_WALL_LEG_T, DUCT_SHEET_T, DUCT_LIP_WASHER_T
+    at_duct = DUCT_HEIGHT / 2 - DUCT_LIP_SCR_R                              # duct inside face from the screw's axis
+    d, hd, hh, od = DUCT_SCR["d"], DUCT_SCR["head_d"], DUCT_SCR["head_h"], DUCT_WASHER["od"]
+    zb, zh = z0 - e(1.25 * hd), e(2.25 * hd)
+    draw_rect(ax, x0 - e(hh), zb, e(hh), zh, fc="#D9D9D9", lw=0.8, zorder=4)             # what it stands on
+    draw_rect(ax, x0, zb, e(L), zh, fc=C_ALUM, lw=1.2, zorder=5)
+    draw_rect(ax, x0 + e(L), z0 + e(at_duct), e(T), e(DUCT_LIP_W), fc=C_STEEL, lw=0.9, zorder=6)
+    draw_rect(ax, x0 + e(L), z0 + e(at_duct), e(DUCT_LIP_W), e(T), fc=C_STEEL, lw=0.9, zorder=6)
+    for i in range(DUCT_LIP_WASHER_N):
+        draw_rect(ax, x0 + e(L + T + i * w), z0 - e(od / 2), e(w), e(od), fc="#D8DCE0", lw=0.7, zorder=7)
+    seat = L + T + DUCT_LIP_WASHER_N * w
+    draw_rect(ax, x0 + e(seat - DUCT_LIP_SCR_L), z0 - e(d / 2), e(DUCT_LIP_SCR_L), e(d), fc="#8A8F98", lw=0.8, zorder=8)
+    draw_rect(ax, x0 + e(seat), z0 - e(hd / 2), e(hh), e(hd), fc=C_STEEL, lw=0.9, zorder=9)
+    ax.text(x0 + e(4), z0 + e(9.5), "DUCT SCREW, BOTH FANS (4:1)", ha="center", va="bottom", fontsize=9.0, color=TITLE_COL, fontweight="bold", zorder=10)
+    _leader(ax, x0 + e(seat + 2), z0 + e(2), x0 + e(24), z0 + e(6), f"M4×{fmt_mm(DUCT_LIP_SCR_L)} pan head + {DUCT_LIP_WASHER_N} washers")
+    _leader(ax, x0 + e(2.5), z0 + e(-1), x0 + e(-19), z0 + e(3), f"tapped M4 right through\nthe {fmt_mm(L)} flange: {fmt_mm(round(DUCT_LIP_THREAD, 1))} of\nthread, tip short of the wall")
+    _leader(ax, x0 + e(L + 8), z0 + e(at_duct), x0 + e(22), z0 + e(-13), f"duct wall ({fmt_mm(DUCT_SHEET_T)}) turned out\n{fmt_mm(DUCT_LIP_W)}, sealant behind it")
 
 
 def _leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=7.5):
@@ -445,7 +479,7 @@ def draw_sheet2():
     PF_BD   = FAN_BODY_D             # fan body depth (51)
     PF_R    = FAN_DIAM / 2           # 75
     FL_OH   = 30                     # flange overhang above/below duct
-    FL_T    = 5                      # flange plate thickness
+    FL_T    = FAN_WALL_LEG_T         # flange plate thickness
     AP_T    = FAN_ADAPTER_T          # fan adapter plate (3/16in)
     GL_W    = FAN_A_BOX_D + LOUVRE_T + LOUVRE_HOOD   # louvre box + louvre, exterior of the wall
     GL_H    = int(DH * 0.65)         # 130
@@ -537,7 +571,10 @@ def draw_sheet2():
     #    cleanly bolted through and the exterior nut interfered with the wall. ──
     for z0, z1 in [(wz0, HB), (HT, wz1)]:                    # interior-face leg (the duct flange), split at the hole
         draw_rect(ax, DX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    for zc, tz in ((HB, DZ - 14), (HT, DZ + DH + 14)):      # wrap lip at each hole edge + Tek in the overhang, CLEAR of the duct walls
+    draw_duct_lip(ax, DX + FL_T, FCZ)
+    draw_duct_screw_detail(ax, DX + 2 * DUCT_DEPTH + DUCT_LIP_SCR_P, FCZ + DUCT_LIP_W)
+    _leader(ax, DX + FL_T + LIP_DRAW_T, DZ + DH + 6, DX + 95, wz1 + 8, f"duct wall turned out {fmt_mm(DUCT_LIP_W)}:\n8× M4×{DUCT_LIP_SCR_L} into the bracket's threads")
+    for zc, tz in ((HB, DZ - 15), (HT, DZ + DH + 15)):      # wrap lip at each hole edge + Tek in the overhang, CLEAR of the duct walls
         lip_z = zc - FL_T if zc == HB else zc               # lip sits just OUTSIDE the airflow hole
         draw_rect(ax, WALL_X, lip_z, DX + FL_T - WALL_X, FL_T, fc=C_ALUM, lw=1.2, zorder=6)   # wrap lip: over the wall at the hole edge
         tek_screw(ax, DX + FL_T - 10, tz, 20, d=5, head=1)                                    # TEK self-drills into the wall face (clears the duct walls)
@@ -708,7 +745,7 @@ def draw_sheet3():
     PF_BD = FAN_BODY_D              # fan body depth (51)
     PF_R  = FAN_DIAM / 2            # 75
     FL_OH = 30                      # flange overhang past the duct
-    FL_T  = 5                       # flange plate thickness
+    FL_T  = FAN_WALL_LEG_T          # flange plate thickness
     AP_T  = FAN_ADAPTER_T           # fan adapter plate (3/16in)
     PLY_T = PANEL_FAN_PLY_T         # plywood band
     AW, AT = FAN_B_ADAPT_W, FAN_B_ADAPT_T   # louvre adapter plate (1/8in 5052)
@@ -785,6 +822,13 @@ def draw_sheet3():
     #    TEE-NUTS in the ply, at the flange TOP + BOTTOM (above + below this cut — hidden) ──
     for z0, z1 in [(wz0, FCZ - FAN_DIAM / 2), (FCZ + FAN_DIAM / 2, wz1)]:
         draw_rect(ax, MFX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
+    draw_duct_lip(ax, MFX + FL_T, FCZ)
+    for s in (-1, 1):                                       # duct screws, above and below the cut, turned into it
+        x, y = MFX + FL_T + LIP_DRAW_T, FCZ + s * DUCT_LIP_SCR_R
+        draw_rect(ax, MFX + 0.3, y - DUCT_SCR["d"] / 2, x - MFX, DUCT_SCR["d"], fc="#8A8F98", lw=0.6, zorder=9)
+        draw_rect(ax, x, y - DUCT_WASHER["od"] / 2, DUCT_LIP_WASHER_N * DUCT_LIP_WASHER_T, DUCT_WASHER["od"], fc="#D8DCE0", lw=0.5, zorder=9)
+        draw_rect(ax, x + DUCT_LIP_WASHER_N * DUCT_LIP_WASHER_T, y - DUCT_SCR["head_d"] / 2, DUCT_SCR["head_h"], DUCT_SCR["head_d"], fc=C_STEEL, lw=0.7, zorder=9)
+    _leader(ax, x + 3, FCZ - DUCT_LIP_SCR_R - 4, 85, -20, f"8× M4×{DUCT_LIP_SCR_L} duct screw + {DUCT_LIP_WASHER_N} washers, {fmt_mm(2 * DUCT_LIP_SCR_P)} apart on each side,\n{fmt_mm(DUCT_LIP_SCR_R)} off the center line; lip {fmt_mm(2 * DUCT_LIP_HALF)} long a side, cut\naway {fmt_mm(2 * DUCT_LIP_NOTCH)} at the M8 bolts (screw detail: Sheet 2)")
     _leader(ax, MFX + FL_T / 2, wz0 + 4, MFX + 90, wz0 + 4, "duct MOUNTING FLANGE\n(on the ply interior face)")
     hid = dict(fill=False, ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=8)          # hidden: above/below the cut
     ax.add_patch(mpatches.Rectangle((PLY_X0, FCZ - 4), MFX + FL_T - PLY_X0, 8, **hid))         # M8 shank
@@ -853,6 +897,7 @@ def draw_sheet3():
         "band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
         "3. Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louvre is on the exterior.",
         f"4. Fan B's louvre rides on a {fmt_stock(FAN_B_ADAPT_T)} adapter plate (nuts in pockets) — 4 screws, duct untouched.",
+        "5. Screw each duct to its flange on the bench, before the flange goes up; no screw tip may stand past its back.",
     ], x=250, y_top=40, spacing=15, fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=40,
        border_color=C_CL, border_lw=1.0)
 

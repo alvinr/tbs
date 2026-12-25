@@ -15,8 +15,8 @@ from part import AL, RHO, ST, Joint, Part                                   # no
 from shelf_def import pinhole_wall
 
 # sizes that only today's generators hold
-SHEET = 0.85                                              # 22 ga galvanized: duct walls and baffles (registry baffle-metal-fan)
-LEG_T, OVER = 5, 30                                       # wall bracket / duct mounting flange thickness · flange past the duct
+SHEET = t.DUCT_SHEET_T                                    # 22 ga galvanized: duct walls and baffles (registry baffle-metal-fan)
+LEG_T, OVER = t.FAN_WALL_LEG_T, 30                                       # wall bracket / duct mounting flange thickness · flange past the duct
 BAFFLE_W, GAP = 125, t.DUCT_HEIGHT - 125                  # baffle width across the duct · the air gap it leaves
 TEK_D, STUD_HOLE = 5.5, 7                                 # drilling-screw and louver-stud clearance holes in the louver box
 BEAD = 5                                                  # Sikaflex bead over the stub's gap, each way
@@ -119,13 +119,28 @@ def corners(y, z=None):
     return [(a * y, b * (z or y)) for a in (-1, 1) for b in (-1, 1)]
 
 
-def fan(tag, s, side):
-    """Duct, baffles, adapter plate and fan. Baffle 1, by the wall, stands against the duct's `side` wall in Yd (±1), baffle 2 opposite."""
+def lip(s, notch):
+    """The duct's wall end, turned out: one strip a side, the corners cut away; `notch` cuts the top and bottom ones at Fan B's M8 bolts."""
+    a, w, h, u = DW / 2, DW / 2 + SHEET + t.DUCT_LIP_W, t.DUCT_LIP_HALF, (U0, U0 + SHEET)
+    strips = [s.box(*u, *sorted((q * a, q * w)), -h, h) for q in (-1, 1)] + [s.box(*u, -h, h, *sorted((q * a, q * w))) for q in (-1, 1)]
+    if notch:
+        n = t.DUCT_LIP_NOTCH
+        strips = strips[:2] + [K.cut(p, s.box(U0 - 1, U0 + 9, -n, n, *sorted((q * (a + SHEET), q * 200)))) for p, q in zip(strips[2:], (-1, 1))]
+    return strips
+
+
+def lip_screws():
+    r, p = t.DUCT_LIP_SCR_R, t.DUCT_LIP_SCR_P
+    return [q for a in (-1, 1) for b in (-1, 1) for q in ((a * r, b * p), (b * p, a * r))]
+
+
+def fan(tag, s, side, leg):
+    """Duct, baffles, adapter plate and fan; the duct's lip screws into the `leg` on the wall. Baffle 1, by the wall, stands against the duct's `side` wall in Yd (±1), baffle 2 opposite."""
     out = []
     add = lambda k, *a, **q: out.append(Part(f"{tag}-{k}", *a, **q))
     a, T = DW / 2, SHEET
-    duct = K.cut(K.join(s.square(U0, U1, a + T), s.square(U1 - T, U1, FLANGE / 2)), s.square(U0 - 1, U1 + 1, a))
-    add("duct", "Baffle duct, walls turned out into the mouth flange", duct, "galvanized", "baffle-metal-fan", GALV, alpha=0.5)
+    duct = K.cut(K.join(s.square(U0, U1, a + T), s.square(U1 - T, U1, FLANGE / 2), *lip(s, leg == "b-flange")), s.square(U0 - 1, U1 + 1, a))
+    add("duct", "Baffle duct, walls turned out into the mouth flange and the wall lip", duct, "galvanized", "baffle-metal-fan", GALV, alpha=0.5)
     for n, q in ((1, side), (2, -side)):
         u, y0 = U0 + n * t.DUCT_DEPTH / 3, -a if q < 0 else a - BAFFLE_W
         add(f"baffle-{n}", f"Baffle plate {n}", s.box(u - T / 2, u + T / 2, y0, y0 + BAFFLE_W, -a, a), "galvanized", "baffle-metal-fan", BLACK)
@@ -138,6 +153,8 @@ def fan(tag, s, side):
                [f"{tag}-plate", f"{tag}-duct"], t.FAN_ADAPTER_T + SHEET, back=("93625A200",))
     P.bolt_row(J, [s.at(U2 + t.FAN_FLANGE_T, y, z) for y, z in FAN_SCREW], f"{tag} fan screw", "92005A218", "fan-screw-m4x8", s.d(-1),
                [], t.FAN_FLANGE_T, f"{tag}-plate", wall=t.FAN_ADAPTER_T)
+    P.bolt_row(J, [s.at(U0 + SHEET, y, z) for y, z in lip_screws()], f"{tag} duct screw", "92005A218", "fan-screw-m4x8", s.d(-1),
+               [f"{tag}-duct"], SHEET, leg, wall=LEG_T, under=("91166A230",) * t.DUCT_LIP_WASHER_N)
     return out, J
 
 
@@ -155,7 +172,7 @@ BOX_FACE = -(t.END_WALL_T + t.FAN_A_BOX_D)                # u of the louver box'
 
 def fan_a():
     s, tag = FAN_A, "a"
-    out, J = fan(tag, s, 1)
+    out, J = fan(tag, s, 1, "a-bracket")
     add = lambda k, *a, **q: out.append(Part(f"{tag}-{k}", *a, **q))
     wall, T, D = t.END_WALL_T, t.FAN_A_BOX_T, t.FAN_A_BOX_D
     leg = K.join(s.square(0, LEG_T, FLANGE / 2), s.rod(LEG_T, -wall, 0, 0, BORE + LEG_T))
@@ -176,7 +193,7 @@ def fan_a():
 
 def fan_b():
     s, tag = FAN_B, "b"
-    out, J = fan(tag, s, -1)
+    out, J = fan(tag, s, -1, "b-flange")
     add = lambda k, *a, **q: out.append(Part(f"{tag}-{k}", *a, **q))
     ply, T = t.PANEL_FAN_PLY_T, t.FAN_B_ADAPT_T
     add("flange", "Duct mounting flange", K.cut(s.square(0, LEG_T, FLANGE / 2), s.rod(-1, LEG_T + 1, 0, 0, BORE)), "steel", "", ST)

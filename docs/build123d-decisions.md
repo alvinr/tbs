@@ -718,7 +718,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 3mm fillets, top and bottom: 40mm long where the hinge plate crosses each flat (at least 2 flats), and 50mm long on each chain plate. The chain plates move onto flats after measuring (53).
 - **Load:** 91N per chain with 25kg on the shelf. Even one 40mm weld on the 1.6mm sheet carries thousands of newtons.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built: the welds are on both sets of sheets (Shelf Sheet 5), with their sizes and places. The hinge plate's two wall flats are drawn at X1,330mm and X1,608mm; measure them on the container.
 
 ### 72. Fan duct to its wall flange, both fans
 
@@ -727,7 +727,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Turn the duct's wall end out 12mm, cut away at the corners and at Fan B's two M8 bolts. Fix it with 8 M4×8 pan-head screws per fan (`fan-screw-m4x8`, as on the fans) into threads tapped in the 5mm flange, and a sealant bead to keep light out. Three M4 washers under each head keep the tips inside the flange, which lies flat on the wall.
 - **Load:** About 2.5kg of fan and plate on the end of a 300mm duct (estimate): about 40N per screw at a 2g bump.
 - **To buy:** None: 24 of the 100 screws used, and 48 of the M4 washers (`cd-stud-washer-m4`).
-- **Now:** nothing changed yet.
+- **Now:** built, with your point about the plate below the lip checked. The screw goes through the lip and is threaded through the full 5mm plate underneath (4.8mm of thread, about 1.2 times the screw's diameter). That plate is what the wall or the ply band holds: 4 drilling screws on Fan A, 2 M8 bolts on Fan B. A nut behind the plate was compared and dropped: it is 3.2mm thick, so it would hold the plate off the wall, and it can't be reached once the plate is up. Screw each duct to its plate on the bench, check that no tip stands past the plate's back, then fit the plate.
 
 ### 73. Hinged panel: inside center skin
 
@@ -736,7 +736,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 42 of the same rivets, 17 down each side post and 8 along the top rail, about 120mm apart, with the same DP8010 bead behind the edges. The grip is 6.2mm, close to the rivet's 6.35mm limit, as on the outside skin.
 - **Load:** About 5kg of skin: the spacing is for the light seal, not strength.
 - **To buy:** One more 100-pack of 97525A425 ($13.83): only 13 are spare now.
-- **Now:** nothing changed yet.
+- **Now:** built, with one change. The leaf's top rail is only 25mm deep, so it stands 25mm behind this skin and no rivet can reach it. The top 8 go into the drum cage's back rail instead, 66mm lower, 0.8mm behind the skin: press the skin to the rail as they set. The side columns start 58mm from the bottom edge, so they miss the pull handle's feet. The rivets are drawn set. Grip 6.2mm, inside the 6.35mm limit. One more 100-pack bought ($13.83): 529 of 600 used.
 
 ### 74. E-stop link and the two solar cables above the power panel
 

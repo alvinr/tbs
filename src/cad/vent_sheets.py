@@ -100,6 +100,7 @@ def sheet2():
     a.lead(X(2.5), yc + 90, x - 8, y + 40, f"Wall mounting BRACKET,\n{fmt_mm(D.LEG_T)}: wraps around\nthe hole edge", ha="right", fs=6.2)
     a.lead(X(9), yc + D.CORNER, x - 8, y + 66, "4× #12 × 3/4in drilling\nscrews into the wall\n(NO through-bolt)", ha="right", fs=6.2)
     a.lead(X(-20), yc + D.BORE + 3, x + 100, y + 14, "lip through the wall hole,\n" + f"so the hole is cut {fmt_dia(t.FAN_DIAM + 2 * D.LEG_T)}", fs=6.2)
+    a.lead(X(D.U0 + 0.4), yc + 111, x - 8, y + 20, f"duct wall turned out {fmt_mm(t.DUCT_LIP_W)},\n8× M4×8 into the bracket's\nthreads (Sheet 3)", ha="right", fs=6.2)
     a.lead(X(0) + 1, yc + 150, x + 100, y + 96, "inner flat of the\ncorrugation", fs=6.2)
     k, x, y = 2, 420, 78
     b = s.view(x, y, 88, 112, k, X(D.U2) - 10, yc + 76, "DETAIL B — DUCT MOUTH (2:1)", look="top")
@@ -126,7 +127,7 @@ def sheet2():
 
 def sheet3():
     parts, J = D.assembly("b")
-    s = Sheet(3, "FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)", "SECTIONS 1:2 · DETAIL 1.5:1", parts, J)
+    s = Sheet(3, "FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)", "SECTIONS 1:2 · ELEVATION 1:4 · DETAILS 1.5:1, 3:1", parts, J)
     q, z, yc = D.FAN_B, t.FAN_B_H, t.FAN_B_YD
     X, k = q.x, 1 / 2
     x, y = 100, 208
@@ -135,6 +136,7 @@ def sheet3():
     s.title(x + 103, y + 196, "PLAN SECTION THROUGH THE FAN AXIS, LOOKING DOWN (1:2)")
     fan_plan(v, "b", z)
     pins(v, "Adapter plate screw")
+    pins(v, "b duct screw", at=z + t.DUCT_LIP_SCR_P)
     v.cl(-16, yc, X(D.U3) + 12, yc)
     L, R = x - 6, x + 212
     b1, b2 = X(D.U0 + 100), X(D.U0 + 200)
@@ -182,11 +184,31 @@ def sheet3():
     d.lead(12, yc + t.FAN_B_ADAPT_SCR_Y, x + 84, y + 104, "#14 screw into the ply", fs=6.2)
     d.dh(0, t.FAN_B_POCKET_DEPTH, y - 5, f"{fmt_mm(t.FAN_B_POCKET_DEPTH)} pocket", ref=py - 7, above=False)
     d.dh(0, ply, y - 16, f"{fmt_mm(ply)} ply", ref=yc + 99, above=False)
+    # the duct's wall lip
+    k, x, y, R, P = 1 / 4, 446, 332, t.DUCT_LIP_SCR_R, t.DUCT_LIP_SCR_P
+    e = s.view(x, y, 65, 65, k, yc - D.FLANGE / 2, z - D.FLANGE / 2, "DUCT LIP ON ITS FLANGE, FROM INSIDE (1:4)", look="left")
+    e.see(["b-flange", "b-duct"], past=X(D.U0 + 9))
+    e.cut(X(D.U0 + 9), only=["b-duct"], fasteners=False)
+    e.dh(yc - P, yc + P, y - 4, f"{fmt_mm(2 * P)}", ref=z - R, above=False)
+    e.dv(x - 16, z - R, z + R, f"{fmt_mm(2 * R)}\neach way", ref=yc - P)
+    e.dv(x - 5, z - P, z + P, f"{fmt_mm(2 * P)}", ref=yc - R)
+    e.lead(yc + R, z + P, x + 72, y + 62, "8× M4×8 (92005A218)", fs=6.2)
+    e.lead(yc + t.DUCT_LIP_NOTCH, z + D.CORNER - 4, x + 72, y + 50, f"lip cut away {fmt_mm(2 * t.DUCT_LIP_NOTCH)} at\nthe M8 bolts (Fan B)", fs=6.2)
+    e.lead(yc + t.DUCT_LIP_HALF, z - R, x + 72, y + 12, f"lip {fmt_mm(2 * t.DUCT_LIP_HALF)} long a side,\ncorners cut away\n(Fan A's #12 screws)", fs=6.2)
+    k, x, y = 3, 420, 62
+    f = s.view(x, y, 60, 66, k, 13, yc + 97, "DUCT SCREW, SAME ON BOTH FANS (3:1)", look="top")
+    f.cut(z + P, only=["b-duct", "b-flange", "band"])
+    G = x + 68
+    f.lead(X(D.LEG_T + D.SHEET + 4.5), yc + R + 1.5, G, y + 58, f"M4×8 pan head + {t.DUCT_LIP_WASHER_N} washers\n(91166A230) under the head", fs=6.2)
+    f.lead(X(2.5), yc + R, G, y + 42, f"tapped M4 right through the {fmt_mm(D.LEG_T)}\nflange: {fmt_mm(round(t.DUCT_LIP_THREAD, 1))} of thread, tip\nshort of the wall face", fs=6.2)
+    f.lead(X(D.U0 + D.SHEET), yc + 102.6, G, y + 22, f"duct wall turned out {fmt_mm(t.DUCT_LIP_W)};\nsealant bead behind the lip,\nall round", fs=6.2)
+    f.lead(8 + 6, yc + 100, x - 6, y + 12, "ply band (Fan B) /\nend wall (Fan A)", ha="right", fs=6.2)
     s.notes(["NOTES", "1. FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING. Fan A (Sheet 2) fixes to the container END WALL with a bracket + drilling screws (no through-bolt).",
              f"2. Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(ply)} exterior PLYWOOD band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
              "3. Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louver is on the exterior.",
              f"4. Fan B's louver rides on a {fmt_stock(t.FAN_B_ADAPT_T)} adapter plate (nuts in pockets) — 4 screws, duct untouched.",
-             "5. In both sections the plate screws and duct-mouth bolts, which stand above and below the plane, are turned into it."])
+             "5. In both sections the plate screws and duct-mouth bolts, which stand above and below the plane, are turned into it.",
+             "6. DUCT → FLANGE, both fans: screw the duct to its flange on the bench, before the flange goes on the wall or the band. Check that no screw tip stands past the flange's back; add a fourth washer where one does."])
     return s
 
 

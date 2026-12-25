@@ -49,6 +49,7 @@ from tbs_constants import IP65_PLATE_YD, IP65_PLATE_T, IP65_PLATE_INSET, BUSBAR_
 from tbs_constants import M5_PAN_HEAD_D, M5_PAN_HEAD_H, M5_WASHER_OD, M5_WASHER_T, M5_NYLOC_AF, M5_NYLOC_H
 from tbs_constants import RELAY_TAB_W, RELAY_TAB_HOLE_D, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_TAB_T, RELAY_PACKER_N, RELAY_CX, RELAY_SCREW_L, RELAY_SCREW_HEAD_D, RELAY_SCREW_HEAD_H
 from tbs_constants import IBC_BC_SCREW_D, IBC_BC_SCREW_L, SMS14_D
+from tbs_constants import DUCT_SHEET_T, DUCT_LIP_W, DUCT_LIP_HALF, DUCT_LIP_NOTCH, DUCT_LIP_SCR_R, DUCT_LIP_SCR_P, DUCT_LIP_WASHER_N, FAN_WALL_LEG_T
 from tbs_constants import END_WALL_T, FAN_ADAPTER_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_NUT_H, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_ROD_Y0, PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_WASHER_T)
@@ -115,7 +116,7 @@ from tbs_constants import PANEL_FAN_PLY_T as FAN_B_BAND_T   # bare Fan-B ply ban
 from tbs_constants import INV_SCREWS, INV_FOOT_T, MPPT_SCREWS, MPPT_FOOT_T
 from tbs_constants import BA_STRAP_W, BA_STRAP_T, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_FRONT_YD
 from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D, FAN_B_ADAPT_SCR_L
-_FAN_FLT, _FAN_PT = 5, FAN_ADAPTER_T   # duct mounting flange / fan adapter plate thickness (the fan_duct stack)
+_FAN_FLT, _FAN_PT = FAN_WALL_LEG_T, FAN_ADAPTER_T   # duct mounting flange / fan adapter plate thickness (the fan_duct stack)
 
 
 def fan_body_x(wall_x, ext):
@@ -1771,6 +1772,18 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                                           rad * 1.35, color=C_FIX, axis="x", n=6))
 
         leg_face = xi - ext * flt                       # interior face of the bracket leg / duct mounting flange
+        seat = leg_face - ext * DUCT_SHEET_T            # duct's wall lip: each side turned out, corners cut away, M4 screws tapped into the leg
+        r0, lh = dw / 2, DUCT_LIP_HALF
+        halves = ((-lh, -DUCT_LIP_NOTCH), (DUCT_LIP_NOTCH, lh)) if mount == "teenut" else ((-lh, lh),)
+        for s1, side in ((-1, "low"), (1, "high")):
+            e0 = min(s1 * r0, s1 * (r0 + DUCT_LIP_W))
+            out.append(draw.ruby_box(f"{tag} duct wall lip side {side}", min(leg_face, seat), yc + e0, zc - lh, DUCT_SHEET_T, DUCT_LIP_W, 2 * lh, color=draw.C_STEEL))
+            for a, b in halves:
+                out.append(draw.ruby_box(f"{tag} duct wall lip {side}", min(leg_face, seat), yc + a, zc + e0, DUCT_SHEET_T, b - a, DUCT_LIP_W, color=draw.C_STEEL))
+            for s2 in (-1, 1):
+                for y, z in ((s1 * DUCT_LIP_SCR_R, s2 * DUCT_LIP_SCR_P), (s2 * DUCT_LIP_SCR_P, s1 * DUCT_LIP_SCR_R)):
+                    out.append(draw.ruby_bolt(f"{tag} duct screw M4", min(seat, xi), yc + y, zc + z, flt + DUCT_SHEET_T, radius=2, axis="x", color=C_FIX,
+                                              head="base" if ext > 0 else "far", nut=None, spec="92005A218", washer_spec="91166A230", washers=(DUCT_LIP_WASHER_N, 0)))
         corners = [(yc + sy * (dw / 2 + flo / 2), zc + sz * (dh / 2 + flo / 2)) for sy in (-1, 1) for sz in (-1, 1)]
         if mount == "bracket":
             ring(f"{tag} wall bracket leg", min(xi, leg_face), flt, fl_w / 2, draw.C_ALUM)

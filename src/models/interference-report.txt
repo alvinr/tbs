@@ -1,4 +1,4 @@
-routing-sources-sha: 701a40964a10
+routing-sources-sha: 060eecff8a48
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
 model=TBS-001 Construction Sequence (offline .rb)  pipes=2488 solids=2595  interferences=0
 pipe-on-pipe crossings=0
@@ -24,7 +24,7 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1586 and their 741 bends, against 9684 parts
+pipes and cables tested=1586 and their 741 bends, against 9948 parts
 pipes or cables through another part=0
 clashes waiting for a decision=13
   [WAITING] Cct E AC line (inverter -> panel GFCI)
@@ -53,7 +53,7 @@ clashes waiting for a decision=13
     x  PART  IP65 enclosure (ghosted, fuse block + busbars)       187mm of it at (2052,67,1259) — decisions 65 + 66
   [WAITING] PV- feed (MC4 -> MPPT -)
     x  PART  E-stop link P-clip                                   12mm of it at (1693,70,1884) — decision 74
-parts tested against each other=2464
+parts tested against each other=2474
 parts through another part=0
 part clashes waiting for a decision=13
   [WAITING] Battery Contactor (ML-RBS)

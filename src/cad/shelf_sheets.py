@@ -117,7 +117,7 @@ def sheet3():
     v.see(["stay-1"], fasteners=False, zorder=7)
     L, R = x - 6, x + 212
     v.lead(-0.8, 1330, L, y + 262, "PINHOLE WALL", ha="right", color=C_DIM)
-    v.lead(4, D.STAY_Z - 34, L, y + 232, f"{fmt_in(D.BT)} BACKING PLATES (welded to wall)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)", ha="right")
+    v.lead(4, D.STAY_Z - 34, L, y + 232, f"{fmt_in(D.BT)} BACKING PLATES (welded to wall, Sheet 5)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)", ha="right")
     v.lead(D.BT - t.SHELF_EYE_CUT_WALL + 0.5, D.STAY_Z, L, y + 190, f"4843T13 thread cut from {fmt_mm(EYE['L'])}\nto {fmt_mm(t.SHELF_EYE_CUT_WALL)}: tip inside the plate", ha="right")
     v.lead(44, D.STAY_Z + 18, x + 92, y + 262, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=STEEL)
     v.lead(41, 1200, x + 78, y + 100, "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color=GHOST)
@@ -246,6 +246,8 @@ def sheet5():
     y = 266
     b = strip(y, D.HB_Z - 4, 68, f"HINGE-BACKING PLATE — {fmt_in(D.BT)}; {D.HINGE_N}× TAPPED M8, {D.HINGE_N}× {fmt_dia(D.RELIEF)} thru")
     b.see(["backing"], fasteners=False, mono=True)
+    b.see(["weld-hinge-1", "weld-hinge-2"], fasteners=False)
+    b.lead(t.SHELF_FLATS_X[1], D.HB_Z + D.HB_H + 1, x + 200, y + 50, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom, on each wall flat (2)", color=S.WELD)
     for q in D.XS:
         b.thread_end(q, D.M8_Z, 8)
     chain(b, y, D.HB_Z, D.M8_Z, fmt_mm(t.SHELF_W))
@@ -257,6 +259,8 @@ def sheet5():
     a = s.view(ax, ay, 44, 44, k, e + 44, D.STAY_Z - 44, None, look="near")
     s.title(ax, ay + 48, f"CHAIN-ANCHOR PLATE ×{t.SHELF_STAY_N} — {fmt_in(D.BT)} steel", ha="left")
     a.see(["anchor-1"], fasteners=False, mono=True)
+    a.see(["weld-anchor-1"], fasteners=False)
+    a.lead(e - 20, D.STAY_Z - D.ANCHOR / 2 - 1, ax + 60, ay + 6, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_CHAIN_L)},\ntop and bottom, on a wall flat", color=S.WELD)
     a.thread_end(e, D.STAY_Z, 8)
     h = D.ANCHOR / 2
     a.dh(e + h, e, ay - 5, fmt_mm(h), ref=(D.STAY_Z - h, D.STAY_Z), above=False)

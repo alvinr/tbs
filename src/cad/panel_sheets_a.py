@@ -388,6 +388,12 @@ def sheet6():
             v.dh(l, l + sg * n, y + (top - ZC + 60) * k, fmt_mm(n), ref=top)
             v.dv(v.x + abs(m - a) * k + 5, top - n, top, f"{fmt_mm(n)}\nnotch", ref=m - sg * n, right=True)
             s.text(x + 47, y - 13, f"2× {len([j for j in s.js if 'cs-ext' in j.through]) // 2} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}, into the cage's back posts", fs=6, ha="center", color="#7A5A20")
+        else:
+            ys, zs, zr = t.HP_FACE_SKIN_INT_RIVET_YDS, t.HP_FACE_SKIN_INT_RIVET_ZS, t.HP_FACE_SKIN_TOP_RIVET_Z
+            v.dv(v.x + abs(m - a) * k + 5, ZC, zs[0], fmt_mm(zs[0] - ZC), ref=m, right=True)
+            v.dv(v.x + abs(m - a) * k + 5, zr, ZT, fmt_mm(round(ZT - zr, 1)), ref=m, right=True)
+            v.dh(ys[0] if sg > 0 else ys[1], l, y + (H2 + 60) * k, fmt_mm(round(ys[0] - e0, 1)), ref=ZT)
+            s.text(x + 47, y - 13, f"2× {len(zs)} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)} into the jambs · {t.HP_FACE_SKIN_TOP_RIVET_N} @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} into the cage's back rail", fs=6, ha="center", color="#7A5A20")
     c0, c1 = t.LT_CAGE_BOT, t.LT_CAGE_TOP
     dep = -t.BAY_FRONT_X
     for x, key, q in ((320, "by-near", "BAY NEAR\nYd WALL"), (440, "by-far", "BAY FAR\nYd WALL")):
@@ -434,7 +440,7 @@ def sheet6():
              f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(t.LT_RIVET_PITCH)} (drill Ø{t.LT_RIVET_HOLE}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, ½in (12.7mm) in (HDPE + angle = 0.250in, 97525A425): drill Ø8 through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
              "6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene.",
              "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
-             "8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels.",
+             f"8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels. {t.HP_FACE_SKIN_INT_RIVETS} rivets as note 5: {t.HP_FACE_SKIN_INT_RIVET_N} down each jamb @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)}, {t.HP_FACE_SKIN_TOP_RIVET_N} into the cage's back top rail @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} (Z{fmt_num(t.HP_FACE_SKIN_TOP_RIVET_Z)}; the leaf top rail stands behind). Press the skin to the rail while they set. Fit it before the pull handle.",
              f"9. Slot strip: on the exterior face over the {t.LT_CAGE_TOP_CLR}mm slot under the leaf top rail, stile to stile, below the top EPDM. Rivets as note 5: top row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[1])} into the rail, lower row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[0])} into the corner beams. "
              f"Middle hole of each row Ø{t.LT_RIVET_HOLE}, the others slots {t.HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {t.HP_SLOT_STRIP_GAP}mm joints over the jambs."])
     return s
@@ -487,5 +493,5 @@ def sheet7():
     b.text(yl + 44, -13, "continues\n←", fs=6, color=C_DIM, bg=True)
     w.text(yl + 25, x0 + 40, "continues ↑", fs=6, color=C_DIM)
     s.notes(["SURROUND ASSEMBLY",
-             f"The HDPE surround (bay walls, floor/roof caps, face skins) laps the drum CAGE (2×2×0.120in RHS, welded into the panel frame) and is blind-riveted @ {fmt_mm(t.LT_RIVET_PITCH)} + DP8010 bead. The floor/roof caps are PLAIN plates riveted to the frame outside; the housing skin's top/bottom edge butts the cap + a caulk bead (Detail A). Flat patterns → SHEET 6."])
+             f"The HDPE surround (bay walls, floor/roof caps, face skins) laps the drum CAGE (2×2×0.120in RHS, welded into the panel frame) and is blind-riveted @ {fmt_mm(t.LT_RIVET_PITCH)} + DP8010 bead (interior face skin @ about {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)}, same rivet and bead, Sheet 6). The floor/roof caps are PLAIN plates riveted to the frame outside; the housing skin's top/bottom edge butts the cap + a caulk bead (Detail A). Flat patterns → SHEET 6."])
     return s

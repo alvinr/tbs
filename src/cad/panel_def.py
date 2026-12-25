@@ -616,6 +616,12 @@ def joints():
         for z in spaced(t.PANEL_FLOOR_GAP, t.HP_FACE_SKIN_EXT_Z1 - t.HP_FACE_SKIN_NOTCH, 60, p):
             yr = y + s * 8
             rivet("Surround rivet", (t.HP_FACE_SKIN_EXT_X, yr, z), X, ["cs-ext", member(t.DRUM_CAGE_X1 - R + 1, yr, z)], SK + RT)
+    for y, k in zip(t.HP_FACE_SKIN_INT_RIVET_YDS, ("near", "far")):
+        for z in t.HP_FACE_SKIN_INT_RIVET_ZS:
+            rivet("Inside skin rivet", (R + SK, y, z), neg(X), ["cs-int", f"lf-jamb-{k}"], SK + RT)
+    z = t.HP_FACE_SKIN_TOP_RIVET_Z
+    for y in t.HP_FACE_SKIN_TOP_RIVET_YDS:                          # the skin drawn up to the rail as they set
+        rivet("Inside skin rivet", (R + SK, y, z), neg(X), ["cs-int", member(t.DRUM_CAGE_X1 - 1, y, z)], SK + RT)
     for k, ends in zip(("near", "center", "far"), t.HP_SLOT_STRIP_YDS):
         for y in t.hp_slot_strip_rivets(*ends):
             back = ("lf-stile" if y < YS1 else "lf-jamb-near" if YJ < y < YJ + R else "lf-jamb-far" if YJ2 < y < YJ2 + R else "lf-pivot" if y > YP0 else f"lf-beam-{k}-top")
@@ -706,7 +712,7 @@ def build(with_drum=False):
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
 SWAP = {
     "old": (r"Door Frame |Pivot (post|floor|roof|thrust|plate)|Fixed (left|far) box|Fixed left ply|Fixed lip cleat|Box→frame|Box tie|Far box→frame|Cam.latch|EPDM (cut|far cut|fixed|pivot|seal top)|"
-            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Slot strip|Cage (roof|floor) rivet|"
+            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Inside skin rivet|Slot strip|Cage (roof|floor) rivet|"
             r"(Near|Far) wall (mouth|cage)|Hub |Hinge bracket|Transport eye|Stay (inside|outside|eye|bolt)|Apron |Pull-out apron strip|Strip batten"),
     "anchor": ("Leaf free-edge stile", "lf-stile"),
     "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "se-side", "ty-"),
@@ -718,4 +724,4 @@ SWAP = {
              "Holder screw": "Apron fixed base", "Fixed-plate screw": "Apron fixed base", "ap-lip": "Leaf lip cleat", "Lip screw": "Leaf lip cleat", "ap-": "Pull-out apron strip", "al-": "Pull-out apron strip", "Batten screw": "Pull-out apron strip", "Latch screw": "Pull-out apron strip",
              "se-top": "EPDM seal top", "fb-ply": "Fan B mount band", "fb-cleat": "Fan B band top", "fb-": "Fan B band tab", "Band tab bolt": "Fan B band tab", "Cleat screw": "Fan B band top",
              "by-floor": "Bay wall bottom", "by-angle": "Bay edge L", "by-": "Bay wall near", "Cap rivet": "Cage roof rivet", "Side-wall rivet": "Near wall cage rivet", "Mouth-edge rivet": "Near wall mouth-edge",
-             "Post-leg rivet": "Bay edge L", "Surround rivet": "Surround rivet", "ss-": "Slot strip center", "Slot strip rivet": "Slot strip rivet"}}
+             "Post-leg rivet": "Bay edge L", "Surround rivet": "Surround rivet", "Inside skin rivet": "Inside skin rivet", "ss-": "Slot strip center", "Slot strip rivet": "Slot strip rivet"}}

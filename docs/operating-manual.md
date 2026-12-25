@@ -798,6 +798,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Monthly | Inspect Deutsch DT connectors at Fan B flex cable for corrosion |
 | Every 6 months | Check cooler pad condition — replace if mineral buildup reduces airflow |
 | Every 6 months | Inspect baffle duct welds for cracking or corrosion |
+| Every 6 months | Tighten any loose screw at the wall end of each fan duct (8 per duct) |
 | Annually | Replace evaporative cooler pads regardless of condition |
 | Annually | Inspect shade cloth for UV degradation; replace if shade factor drops below 70% |
 

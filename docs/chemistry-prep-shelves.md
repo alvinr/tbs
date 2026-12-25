@@ -89,7 +89,7 @@ tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws in
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
 corrugated, so the cleat (M8×16 bolts over two washers, tips inside the plate's wall face) and both chain anchors (M8 eye bolts) screw into **flat 5/16in steel backing plates
-welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
+welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall. The welds are 3 mm fillets on the plates' top and bottom edges: 40 mm long on each wall flat the hinge plate crosses (at least two), 50 mm long on each chain plate. Each chain plate stands on a flat (measured after delivery: [Build Checkpoints §3.1](build-checkpoints.md#31-side-walls)).
 The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
 **Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M8 eye
@@ -160,7 +160,7 @@ acceptable because the shelf is down only while mixing.
 
 1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); screw the 3/16in HDPE edge strips to the front and both end edges (#6 × 5/8in, sideways into the ply), then the ½in back lip onto the top against the hinge leaf (#8 × 1-1/4in up through the ply, on a Sikaflex-1a bead).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
-3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
+3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor) with 3 mm fillets, top and bottom only: 40 mm on each flat behind the hinge plate, 50 mm on each chain plate (Sheet 5). Don't weld all round, which can burn through or warp the wall sheet; tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
 4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 16 hex screws on both).
 5. Cut the thread of two M8 eye bolts (4843T13) to 18 mm and of the other two to 7 mm; touch up the cut ends with zinc paint. Thread an 18 mm one into each front-corner M8 tee-nut, flush with the ply underside.
 6. Fit a 7 mm eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.

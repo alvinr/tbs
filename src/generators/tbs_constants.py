@@ -1700,6 +1700,12 @@ SHELF_X_R      = 1780    # shelf right edge X (mm)
 SHELF_W        = 600     # shelf width along X (mm)
 SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — welded wall backing plates (hinge + chain anchors), tapped M8
 SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
+SHELF_WELD_LEG = 3        # plate-to-wall fillets, top and bottom edges only (mm); the wall sheet is CONTAINER_WALL_SHEET_T thick
+SHELF_WELD_HINGE_L = 40   # hinge-backing plate: length on each wall flat it crosses (mm)
+SHELF_WELD_CHAIN_L = 50   # chain-anchor plates: length each edge (mm)
+SHELF_FLATS_X = tuple(x for x in (CONTAINER_FLAT_X + n * CONTAINER_CORR_PITCH for n in range(-6, 7))
+                      if SHELF_X_L <= x - SHELF_WELD_HINGE_L / 2 and x + SHELF_WELD_HINGE_L / 2 <= SHELF_X_R)   # 1330, 1608
+assert len(SHELF_FLATS_X) >= 2 and SHELF_WELD_HINGE_L <= CONTAINER_CORR_CREST
 SHELF_HINGE_BARREL = 0.400 * 25.4   # 10.16 — piano-hinge knuckle Ø (14835A33 datasheet)
 SHELF_YD_NEAR  = round(SHELF_BACKING_T + SHELF_CLEAT_T + SHELF_HINGE_BARREL / 2, 2)   # 19.37 — back edge = the hinge pin line, off the wall by the plate, the cleat and half the knuckle
 SHELF_DEPTH    = 225     # shelf depth in Yd (deployed projection) — reduced 300→225 for more walk-around clearance at the chem shelf 
@@ -3002,6 +3008,15 @@ HP_FACE_SKIN_EXT_YD = (DRUM_CAGE_YD_L + HP_FACE_SKIN_GAP, DRUM_CAGE_YD_R - HP_FA
 HP_FACE_SKIN_EXT_Z1 = LT_CAGE_TOP - HP_FACE_SKIN_GAP                                            # 2233
 HP_FACE_SKIN_NOTCH  = BRACE_RHS                                                                 # 50.8 square, each top corner
 HP_FACE_SKIN_INT_YD = (HP_JAMB_YD_L + HP_UCH_H + HP_FACE_SKIN_GAP, HP_JAMB_YD_R + BRACE_RHS - HP_UCH_H - HP_FACE_SKIN_GAP)   # (662.9, 1699.1)
+# Its rivets: a column down each jamb, clear of the pull handle's feet and rivet nuts, and a row into the cage's back top rail (the
+# leaf top rail stands 25mm behind this skin).
+HP_FACE_SKIN_INT_RIVET_N, HP_FACE_SKIN_INT_RIVET_P, HP_FACE_SKIN_INT_RIVET_ZN = 17, 120, 58     # a side · pitch · first one above the bottom edge
+HP_FACE_SKIN_INT_RIVET_ZS = tuple(PANEL_FLOOR_GAP + HP_FACE_SKIN_INT_RIVET_ZN + i * HP_FACE_SKIN_INT_RIVET_P for i in range(HP_FACE_SKIN_INT_RIVET_N))   # 275 … 2195
+HP_FACE_SKIN_INT_RIVET_YDS = ((HP_FACE_SKIN_INT_YD[0] + HP_JAMB_YD_L + BRACE_RHS) / 2, (HP_JAMB_YD_R + HP_FACE_SKIN_INT_YD[1]) / 2)                      # 681.5, 1680.6
+HP_FACE_SKIN_TOP_RIVET_N, HP_FACE_SKIN_TOP_RIVET_P = 8, 118
+HP_FACE_SKIN_TOP_RIVET_YDS = tuple((DRUM_CAGE_YD_L + DRUM_CAGE_YD_R) / 2 + (i - (HP_FACE_SKIN_TOP_RIVET_N - 1) / 2) * HP_FACE_SKIN_TOP_RIVET_P for i in range(HP_FACE_SKIN_TOP_RIVET_N))   # 768 … 1594
+HP_FACE_SKIN_TOP_RIVET_Z = LT_CAGE_TOP - BRACE_RHS / 2                                           # 2208.6 — mid-face of the cage rail
+HP_FACE_SKIN_INT_RIVETS = 2 * HP_FACE_SKIN_INT_RIVET_N + HP_FACE_SKIN_TOP_RIVET_N                # 42
 HP_FACE_OPEN_W      = 514      # personnel opening: the drum's 80° passage chord (mm)
 HP_FACE_OPEN_Z      = (PANEL_FLOOR_GAP + 430, PANEL_Z_TOP - 430)                                # (647, 1870)
 # Slot strip (hingepanel Sheet 6): 1/8in HDPE on the exterior face over the 15mm between the corner beams / drum cage and the
@@ -4006,6 +4021,18 @@ assert FAN_B_BAND_Y0 + 20 < FAN_B_YD - FAN_B_ADAPT_W / 2 and FAN_B_YD + FAN_B_AD
 # Fan B: duct protrudes from panel exterior face (into open doorway / container)
 DUCT_DEPTH  = 300    # baffle duct depth (mm)
 DUCT_HEIGHT = 200    # baffle duct opening height (mm)
+# Duct → its 5mm wall flange: the duct's wall end turned out into a lip, 8× M4×8 per fan into the flange's own threads
+DUCT_SHEET_T    = 0.85                     # 22 ga galvanized
+FAN_WALL_LEG_T  = 5                        # wall bracket (Fan A) / duct mounting flange (Fan B)
+DUCT_LIP_W      = 12                       # lip past the duct wall
+DUCT_LIP_HALF   = 95                       # half-length of each side's lip: the corners are cut away for the #12 screws
+DUCT_LIP_NOTCH  = 11                       # half-width of the cut-away at each Fan-B M8 bolt
+DUCT_LIP_SCR_R  = 107                      # screw line off the fan's center line
+DUCT_LIP_SCR_P  = 60                       # screws at ± this along each side
+DUCT_LIP_SCR_L  = 8                        # M4×8 pan head (92005A218)
+DUCT_LIP_WASHER_N, DUCT_LIP_WASHER_T = 3, 0.8   # M4 washers (91166A230) under each head
+DUCT_LIP_THREAD = DUCT_LIP_SCR_L - DUCT_SHEET_T - DUCT_LIP_WASHER_N * DUCT_LIP_WASHER_T   # 4.75 — thread in the flange
+assert FAN_WALL_LEG_T - 0.5 < DUCT_LIP_THREAD < FAN_WALL_LEG_T   # through the flange's thickness, tip short of the wall face
 
 # Shadow margins — distance from fan assembly to nearest cone edge (at worst depth)
 # Fan A: duct extends inward from X=C_LEN wall
@@ -4132,6 +4159,7 @@ FASTENERS = {
     "91202A246": dict(kind="split", d=12, od=21.1, id=12.7, t=(2.3, 2.7)),             # M12 split lock, zinc
     "91166A280": dict(kind="washer", d=10, od=20, id=10.5, t=(1.8, 2.2)),              # M10 flat, zinc
     "91166A270": dict(kind="washer", d=8, od=16, id=8.4, t=(1.4, 1.8)),                # M8 flat, zinc
+    "91166A230": dict(kind="washer", d=4, od=9, id=4.3, t=(0.7, 0.9)),                 # M4 flat, zinc
     "93475A250": dict(kind="washer", d=6, od=12, id=6.4, t=(1.4, 1.8)),                # M6 flat, 18-8
     "93475A240": dict(kind="washer", d=5, od=10, id=5.3, t=(0.9, 1.1)),                # M5 flat, 18-8
     "95211A160": dict(kind="washer", d=6, od=18, id=6.4, t=(1.4, 1.8)),                # M6 oversized, 316 — tray seam laps

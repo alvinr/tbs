@@ -7,7 +7,7 @@ rewriting this file. Coordinates are mm; angles are degrees from +X, counter-clo
 """
 import math
 
-from build123d import Axis, Compound, Edge, Face, Location, Plane, Rectangle, Shell, Solid, Vector, Wire
+from build123d import Axis, Compound, Edge, Face, Location, Matrix, Plane, Rectangle, Shell, Solid, Vector, Wire
 
 
 def _one(shape):
@@ -70,6 +70,22 @@ def turned(profile, a0=0, a1=360):
     return Solid.revolve(_face([(r * c, r * s, z) for r, z in profile]), a1 - a0, Axis.Z)
 
 
+def hose(pts, r, bend):
+    """Round bar of radius r along the corner points, each corner rounded to the centerline radius `bend`."""
+    v = [Vector(*p) for p in pts]
+    edges, at = [], v[0]
+    for a, b, c in zip(v, v[1:], v[2:]):
+        p, q = (a - b).normalized(), (c - b).normalized()
+        run = bend / math.tan(math.acos(max(-1, min(1, p.dot(q)))) / 2)
+        s, e = b + p * run, b + q * run
+        mid = b + (p + q).normalized() * (math.hypot(run, bend) - bend)
+        edges += [Edge.make_line(at, s), Edge.make_three_point_arc(s, mid, e)]
+        at = e
+    edges.append(Edge.make_line(at, v[-1]))
+    ring = Face(Wire([Edge.make_circle(r, Plane(origin=v[0], z_dir=(v[1] - v[0]).normalized()))]))
+    return Solid.sweep(ring, Wire(edges))
+
+
 def cut(body, *tools):
     return _one(body.cut(*tools)) if tools else body
 
@@ -84,6 +100,13 @@ def spin(body, deg):
 
 def shift(body, d):
     return body.moved(Location(d))
+
+
+def place(body, m, about, to):
+    """Turned by the 3×3 rotation m about the point `about`, which lands on `to`."""
+    c = [sum(m[i][k] * about[k] for k in range(3)) for i in range(3)]
+    pl = Plane(origin=tuple(q - w for q, w in zip(to, c)), x_dir=tuple(m[i][0] for i in range(3)), z_dir=tuple(m[i][2] for i in range(3)))
+    return body.moved(Location(pl))
 
 
 def laid(body):
@@ -144,6 +167,11 @@ def _loops(face, uv):
 def _section(body, plane, uv):
     got = body.intersect((plane * Rectangle(30000, 30000)).face())
     return [_loops(f, uv) for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None for f in q.faces()]
+
+
+def stretch(body, x=1, y=1, z=1):
+    """The body with its sizes along each axis multiplied from the origin: for a fall too slight to see at true scale."""
+    return body.transform_geometry(Matrix([[x, 0, 0, 0], [0, y, 0, 0], [0, 0, z, 0]]))
 
 
 def section(body, az, off=0):

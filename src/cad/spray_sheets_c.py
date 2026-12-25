@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""spray_sheets_c.py — processing-tray drainage: plan, the fall into the gutter, the gutter's fall to the pickup, details."""
+import kernel as K
+import part as P
+import sheet as S
+import spray_def as D
+import spray_tray_def as T
+import tbs_constants as t
+from spray_sheets_a import GRAY, GREEN, WARN, WATER, arrow, bar, block, ground, neighbors
+from spray_sheets_b import Only, tall
+from tbs_drawing import fmt_mm
+
+GY = D.GY
+FLOOR = "#8B6A2F"
+FALL, POOL = "#2E8B57", "#7FA8DB"
+WY = T.YN + 50                                            # B-B's plane, along the gutter's middle
+PARK = 226                                                # the bar's center line near its near end of travel, wheels on the bridges
+
+
+class Sheet(S.Sheet):
+    SHEETS, TITLE, DOC = 4, "PROCESSING TRAY — DRAINAGE", "TBS-001"
+
+
+def pool():
+    gz = T.gutter(T.WX, 0)
+    return block("pool", "Water in the well", K.box(T.W0, T.YN + T.TS, T.TS, T.W1 - T.W0, T.YG - T.YN - 2 * T.TS, gz - T.TS), POOL)
+
+
+def level(x, y):
+    return t.tray_floor_z(x, y)
+
+
+def sheet1():
+    import generate_walkway_model as W
+    pan, js = T.build()
+    parts, bj = bar(skip=("arm", "feed-stripe", "feed-hose"))
+    deck = neighbors(W.walkways(), ("Walkway", "Right walkway"))
+    s = Sheet(1, "PLAN — YD SURFACE FALL + NEAR-RIM GUTTER TO CENTER PICKUP", "PLAN 1:10 — TO SCALE", [*pan, *parts, pool(), *deck], js)
+    x, y, k = 62, 104, 0.1
+    v = s.view(x, y, 455, 240, k, 180, -20, None, look="top")
+    s.title(x + 224, y + 262, "PLAN — Yd surface slope (green) + near-rim gutter to the center pickup well (blue) · 3 panels, 2 seam laps\n(looking down, 1:10; the walkways above it in outline)")
+    v.see(["panel", "bridge"], zorder=1)
+    v.rect(T.XL + T.TS, T.YN + T.TS, T.XR - T.XL - 2 * T.TS, T.YG - T.YN - T.TS, fc=POOL, ec="none", alpha=0.45, zorder=3)
+    v.rect(T.W0, T.YN + T.TS, T.W1 - T.W0, T.YG - T.YN - T.TS, fc="#123E66", zorder=4)
+    v.circle(T.WX, t.PROC_TRAY_PICKUP_YD, 22, fill=True, fc="white", zorder=5)
+    for a, b in T.SEAMS:
+        v.poly([(a, T.YN), (b, T.YN), (b, T.YF), (a, T.YF)], fc="none", ec=S.C_DIM, hatch="////", lw=0.6, zorder=6)
+    v.see(["beam", "manifold", "jet", "cl-", "cr-"], fasteners=False, zorder=7)
+    for p in deck:
+        lo, hi = K.bounds(p.solid)
+        for loops in K.section_level(p.solid, (lo[2] + hi[2]) / 2):
+            q = max(loops, key=lambda c: max(a for a, _ in c) - min(a for a, _ in c))
+            v.poly(q, fc="#9FB6CC", ec=GRAY, alpha=0.28, lw=0.9, ls="--", zorder=8)
+    for q in (1050, 1450, 2850, 3900):
+        arrow(v, q, 1900, q, 760, color=FALL, lw=4)
+    v.text(T.WX, 1960, "SURFACE falls far → near (Yd only — LEVEL across X)", color=GREEN, bold=True, bg=True, fs=8)
+    for a, b in ((900, 1960), (3850, 2820)):
+        arrow(v, a, WY, b, WY, color="#0F3D66", lw=2.6)
+    v.text(1430, 250, "near-rim GUTTER (7mm brake offset) falls 1:400 both ways → center", color=WATER, bold=True, bg=True)
+    v.line([T.WX, T.WX], [-10, t.C_WID + 10], ls=":", color=WARN, lw=1.2, zorder=12)
+    v.line([T.XL - 60, T.XR + 60], [WY, WY], ls=":", color=WARN, lw=1.2, zorder=12)
+    for px, py, q in ((T.WX - 45, t.C_WID - 60, "A"), (T.WX - 45, 20, "A"), (T.XL - 75, WY, "B"), (T.XR + 75, WY, "B")):
+        v.text(px, py, q, color=WARN, bold=True, fs=11)
+    v.dh(T.XL, T.XR, y + 246, f"{fmt_mm(T.XR - T.XL)}  (X{T.XL} → X{T.XR})", ref=T.YF)
+    v.dh(T.XL, T.WX, y - 7, f"{fmt_mm(T.WX - T.XL)}  → PICKUP CL (X{T.WX})", ref=T.YN, above=False)
+    v.dv(x - 8, T.YN, T.YF, f"{fmt_mm(T.YF - T.YN)}  (Yd{T.YN} → Yd{T.YF})", ref=T.XL)
+    R = x + 458
+    v.lead(3420, GY - 12, x + 312, y + 88, "spray beam — level across X\n(clears the walkway arms)")
+    v.lead(T.SEAMS[0][1] - 6, 700, x + 170, y + 66, "SEAM LAP\n(end panel over middle)")
+    v.lead(T.SEAMS[1][1] - 6, 700, x + 322, y + 58, "SEAM LAP\n(end panel over middle)")
+    v.lead(T.WHEELS[0] + 20, 190, x + 52, y + 50, "GUTTER WHEEL BRIDGE\n(loose, 16 ga 316/304)")
+    v.lead(T.WHEELS[1] - 20, 190, x + 418, y + 50, "GUTTER WHEEL BRIDGE\n(loose, 16 ga 316/304)", ha="right")
+    v.lead(T.WX + 60, T.YN + 30, x + 250, y - 18, "single CENTER pickup well 180 × 100mm, pressed 6.4mm below the gutter, bottom on Z0\n(P-04 suction rises through the walkway, up the pinhole wall to P-04)", color="#0F3D66")
+    v.text(620, -10, "PINHOLE-WALL SIDE", color=GRAY)
+    s.notes(["READING THE PLAN", "1. The floor falls 1:200 from the far rim to the near rim and is level across X. Beside the gutter its edge dips with the gutter floor: Sections A-A (Sheet 2) and B-B (Sheet 3)."],
+            ["PICKUP", "2. All water leaves at one point: the pressed well in the middle panel, at the gutter's low point. The gutter falls 1:400 to it from both ends."])
+    return s
+
+
+def sheet2():
+    pan, js = T.build()
+    parts, bj = bar(skip=("feed-stripe",))
+    s = Sheet(2, "SECTION A-A — YD SURFACE FALL INTO THE GUTTER + PICKUP WELL", "Yd 1:5, VERTICAL SCALE EXAGGERATED ×5 (HEIGHTS FULL SIZE) · TRUE-SCALE DETAIL 1:1", [*pan, *parts, pool(), ground(0, 5000)], js + bj)
+    f, k = 5, 0.2
+    z = lambda q: q * f
+    x, y = 56, 252
+    v = s.view(x, y, 460, 96, k, T.YN - 50, z(-4), None, look="left")
+    v.s = Only(s, tall([p for p in s.parts if p.key.startswith(("panel", "shim", "pool", "ground", "beam", "manifold"))], z=f))
+    s.title(x + 230, y + 106, "SECTION A-A (X2386, through the pickup) — surface falls far→near; floor edge dips to the well\n(Yd 1:5; heights exaggerated ×5 = full size on this sheet)")
+    v.see(["shim-slope-2"], fasteners=False, faint=True)
+    v.cut(T.WX, fasteners=False, breaks=False)
+    ys = [T.YG, T.YB]
+    v.line(ys, [z(level(T.WX, q)) for q in ys], ls="--", color=FLOOR, lw=1.2, zorder=12)
+    v.dv(x + 452, z(level(T.WX, T.YN)), z(T.floor(T.WX, T.YF)), "11mm", right=True)
+    v.line([T.YG, T.YF + 70], [z(level(T.WX, T.YN))] * 2, ls=":", color=GRAY, lw=0.7, zorder=3)
+    v.dv(x + 1, 0, z(T.rim_z(T.WX, T.YN)), f"Z{T.rim_z(T.WX, T.YN):.0f}", ref=T.YN)
+    v.lead(1900, z(T.floor(T.WX, 1900)), x + 300, y + 60, "11mm fall over 2200mm (1:200)", color=FLOOR)
+    v.lead(400, z(level(T.WX, 400)), x + 100, y + 60, "level Yd slope (dashed) — the floor at the tray ends", color=FLOOR)
+    v.lead(300, z(T.floor(T.WX, 300)), x + 90, y - 12, "floor edge dips with the gutter (5.6mm at the pickup),\nblends back to the Yd slope over 500mm", color=FLOOR)
+    v.lead(T.YN + 50, z(4), x + 6, y - 20, "pickup WELL — pressed 6.4mm\nbelow the gutter, bottom on Z0", color=WATER)
+    v.lead(T.YG - 4, z(T.gutter(T.WX, 0)), x + 40, y + 78, "gutter floor beside the well (7mm offset below the floor edge)", color=WATER)
+    v.lead(GY - 19, z(50), x + 206, y + 76, "spray beam\n(wheels ride the level floor)", ha="right")
+    v.lead(1500, z(10), x + 300, y - 12, "tapered HDPE slope shim, beyond the cut", color=GRAY)
+    s.text(x + 230, y - 20, "Yd (mm):  near rim (L) → far rim (R)", ha="center", color=GRAY)
+
+    x, y = 80, 92
+    w = s.view(x, y, 400, 88, 1, T.YN - 20, -8, None, look="left")
+    s.title(x + 200, y + 100, "THE NEAR END, TRUE SCALE (1:1)")
+    w.see(["shim-slope-2", "shim-gutter-2"], fasteners=False, faint=True)
+    w.cut(T.WX, ["panel", "pool", "ground"], fasteners=False)
+    w.line([T.YG, T.YN + 380], [level(T.WX, T.YG), level(T.WX, T.YN + 380)], ls="--", color=FLOOR, lw=1.1, zorder=12)
+    gz, e = T.gutter(T.WX, 0), T.floor(T.WX, T.YG)
+    w.dv(x + 132, gz, e, "7mm", ref=T.YG, right=True)
+    w.dv(x + 10, T.TS, gz, "6.4mm", ref=T.YN + 4)
+    w.dh(T.YN, T.YG, y + 50, "100mm GUTTER", ref=(40, e))
+    w.dv(x + 330, 0, T.floor(T.WX, T.YN + 310), f"Z{T.floor(T.WX, T.YN + 310):.1f}", right=True)
+    w.lead(T.YG + 6, e, x + 160, y + 62, f"floor edge Z{e:.1f}", color=FLOOR)
+    w.lead(T.YG + 120, level(T.WX, T.YG + 120), x + 250, y + 62, "level Yd slope (dashed)", color=FLOOR)
+    w.lead(T.YN + 1, 60, x + 34, y + 78, "NEAR RIM, 1.5mm sheet")
+    w.text(T.YN + 200, -4, "CONTAINER FLOOR Z0", bg=True)
+    s.notes(["SECTION A-A", "1. Upper view: heights are drawn full size and Yd at one fifth, so the 1:200 fall can be seen. Lower view: the same cut at true scale.",
+             "2. The beam's wheels run at the tray's two ends, on the level Yd slope (dashed), so the dip beside the pickup does not lower the bar."])
+    return s
+
+
+def arms():
+    import generate_walkway_model as W
+    left = neighbors(W.left_support(), tuple(f"Left cantilever {n} arm" for n in range(1, 6)))
+    right = neighbors(W.right_walkway_cantilever(), ("RWk", "Right"))
+    near = neighbors(W.cantilevers("near"), ("Cantilever Near",))
+    keep = []
+    for name, group in (("arm-l", left), ("arm-r", right), ("arm-n", near)):
+        for i, p in enumerate(group):
+            lo, hi = K.bounds(p.solid)
+            if lo[2] > 85 and hi[2] < 116.5:
+                keep.append(block(f"{name}{i}", p.name, p.solid, "#C6D6E8"))
+    return keep
+
+
+def sheet3():
+    pan, js = T.build()
+    parts, bj = bar(skip=("arm", "joint", "feed"), floor=T.floor(T.WHEELS[0], T.YG) + T.TS, yd=PARK)
+    above = arms()
+    s = Sheet(3, "SECTION B-B — GUTTER TO CENTER PICKUP + BEAM CLEARANCE", "X 1:10, VERTICAL SCALE EXAGGERATED ×10 (HEIGHTS FULL SIZE) · ENDS TRUE SCALE 1:2", [*pan, *parts, *above, pool(), ground(0, 5000)], js + bj)
+    f, k = 10, 0.1
+    z = lambda q: q * f
+    x, y = 54, 236
+    v = s.view(x, y, 455, 126, k, 180, z(-4), None, look="far")
+    s.title(x + 226, y + 142, "SECTION B-B — gutter falls 1:400 to the pickup well; the level beam clears the walkway arms\n(along the gutter's middle, Yd130, looking toward the far rim; X 1:10; heights exaggerated ×10 = full size on this sheet)")
+    rest = tall([p for p in s.parts if p.key.startswith(("panel", "bed", "bridge", "shim-gutter", "pool", "ground", "beam", "cl-w", "cr-w", "arm-"))], z=f)
+    v.s = Only(s, rest)
+    for p in rest:
+        if p.key.startswith("panel"):
+            p.color = "#D5DCE2"
+    v.see(["arm-l", "arm-r"], past=WY, fasteners=False, zorder=1, lw=0.5)
+    v.see(["beam", "cl-w", "cr-w"], past=WY, fasteners=False, zorder=2)
+    v.cut(WY, ["arm-n"], fasteners=False, breaks=False, lw=0.6)
+    v.cut(WY, ["ground", "pool", "shim", "panel", "bed", "bridge"], fasteners=False, breaks=False, lw=0.7)
+    edge = [T.XL, T.WX, T.XR]
+    v.line(edge, [z(T.floor(q, T.YG)) for q in edge], color=FLOOR, lw=1.5, zorder=12)
+    v.line([T.XL, T.XR], [z(level(T.WX, T.YG))] * 2, ls="--", color=FLOOR, lw=1, zorder=12)
+    A0, bt = t.WALKWAY_BRACKET_ARM_Z0, D.ZT
+    top = bt + T.floor(T.WHEELS[0], T.YG) + T.TS - D.FLOOR
+    v.dv(x + 200, z(top), z(A0), " ", ref=1900)
+    v.text(v.X(x + 208), z(82), f"{A0 - top:.1f}mm")
+    v.text(1100, z(82), f"beam top Z{top:.1f}, wheels up on the bridges", color=GREEN)
+    v.text(T.WX, z(55), "spray beam — LEVEL across X", bg=True)
+    v.lead(T.WHEELS[0], z(T.floor(T.WHEELS[0], T.YG) + 1), x + 48, y + 33, "gutter wheel bridge")
+    v.lead(T.WHEELS[1], z(T.floor(T.WHEELS[1], T.YG) + 1), x + 400, y + 33, "gutter wheel bridge", ha="right")
+    v.lead(1700, z(level(T.WX, T.YG)), x + 160, y + 33, "level floor at the gutter edge (dashed) — wheel track", color=FLOOR)
+    v.lead(3650, z(T.floor(3650, T.YG)), x + 300, y - 10, "floor edge — dips toward the pickup", color=FLOOR)
+    v.lead(1100, z(T.gutter(1100, 0)), x + 40, y - 10, "gutter floor — falls 1:400 → center (5.6mm)", color=WATER)
+    v.lead(T.WX, z(4), x + 176, y - 19, "pickup WELL — 6.4mm below the gutter, bottom on Z0", color=WATER)
+    s.text(x + 440, y - 16, "X (mm):  left end → center pickup → right end", ha="right", color=GRAY)
+
+    for i, (x, x0, name) in enumerate(((60, 262, "L"), (322, 4647 - 344, "R"))):
+        y = 92
+        w = s.view(x, y, 172, 74, 0.5, x0, -10, f"{'LEFT' if i == 0 else 'RIGHT'} END, TRUE SCALE (1:2)", look="far")
+        w.see([f"arm-{name.lower()}"], past=WY, fasteners=False, zorder=1)
+        w.see(["beam", "manifold", "jet", "cl-" if i == 0 else "cr-", "clamp"], past=WY - 60, zorder=2)
+        w.cut(WY, ["ground", "shim", "panel", "bridge"], fasteners=False)
+        inner = x0 + 250 if i == 0 else x0 + 90
+        w.dv(x + (160 if i == 0 else 12), top, A0, " ", ref=inner, right=i == 0)
+        w.text(w.X(x + (150 if i == 0 else 22)), (top + A0) / 2, f"{A0 - top:.1f}mm")
+        w.lead(x0 + (215 if i == 0 else 130), 102, x + (178 if i == 0 else -6), y + 62, f"{name} arm\nZ{A0:.1f}–115", ha="left" if i == 0 else "right")
+        w.lead(x0 + (300 if i == 0 else 44), top, x + (178 if i == 0 else -6), y + 40, f"beam top Z{top:.1f}\non the bridges", color=GREEN, ha="left" if i == 0 else "right")
+        w.lead(T.WHEELS[i] + (28 if i == 0 else -28), T.floor(T.WHEELS[i], T.YG) + 1, x + (178 if i == 0 else -6), y + 18, "wheel bridge", ha="left" if i == 0 else "right")
+    s.notes(["CLEARANCE", f"1. beam top Z{bt:.1f} — clears the arms (underside Z{A0:.1f}): the design height, wheels on the Z{D.FLOOR} floor at the near rim. Drawn here with the wheels on the 1.5mm bridges at Yd{PARK}, the beam's highest point at this end."],
+            ["GUTTER", "2. The gutter floor and the floor edge beside it fall together, 7mm apart, 1:400 from each end to the well. The wheel track at each end stays on the level floor."])
+    return s
+
+
+def sheet4():
+    pan, js = T.build()
+    s = Sheet(4, "DETAILS — PICKUP WELL + GUTTER INWARD FALL", "UPPER: VERTICAL SCALE EXAGGERATED, HEIGHTS 4:1 · LOWER: TRUE SCALE 1:1", [*pan, pool(), ground(0, 5000)], js)
+    gz, e = T.gutter(T.WX, 0), T.floor(T.WX, T.YG)
+    k, f = 0.4, 10
+    z = lambda q: q * f
+    x, y = 66, 228
+    v = s.view(x, y, 176, 122, k, T.YN - 30, z(-3), None, look="left")
+    s.title(x + 88, y + 134, "Pickup section (X2386) — well, gutter offset, floor height\n(Yd 1:2.5; heights 4:1)")
+    v.s = Only(s, tall([p for p in s.parts if p.key.startswith(("panel", "pool", "ground", "shim-slope"))], z=f))
+    v.see(["shim-slope-2"], fasteners=False, faint=True)
+    v.cut(T.WX, ["panel", "pool", "ground"], fasteners=False)
+    v.line([T.YN, T.YN + 410], [z(level(T.WX, T.YN)), z(level(T.WX, T.YN + 410))], ls="--", color=FLOOR, lw=1.2, zorder=12)
+    v.dv(x - 4, 0, z(20), "20mm FLOOR AT NEAR RIM", ref=T.YN)
+    v.dv(x + 30, z(T.TS), z(gz), "6.4mm WELL")
+    v.dv(x + 72, z(gz), z(e), "7mm OFFSET", ref=T.YG, right=True)
+    v.lead(T.YG + 110, z(T.floor(T.WX, T.YG + 110)), x + 96, y + 26, f"floor edge Z{e:.1f} — dips with the gutter", color=FLOOR)
+    v.lead(T.YG + 150, z(level(T.WX, T.YG + 150)), x + 56, y + 112, "level Yd slope (tray ends) — blends back over 500mm", color=FLOOR)
+    v.lead(T.YN + 60, z(1), x + 44, y - 8, "pickup well — bottom on the container floor (Z0)", color=WATER)
+    s.text(x + 88, y - 15, "Yd (mm): near rim → inboard", ha="center", color=GRAY)
+
+    x, k, f = 312, 1 / 22, 88
+    z = lambda q: q * f
+    g = s.view(x, y, 206, 122, k, 190, z(-3), None, look="far")
+    s.title(x + 100, y + 134, "Gutter inward fall 1:400 — inside the 20mm floor-height budget\n(X 1:22; heights 4:1)")
+    group = tall([p for p in s.parts if p.key.startswith(("panel", "pool", "ground", "bridge", "bed"))], z=f)
+    g.s = Only(s, group)
+    g.cut(WY, ["panel", "pool", "ground", "bridge", "bed"], fasteners=False, breaks=False)
+    edge = [T.XL, T.WX, T.XR]
+    g.line(edge, [z(T.floor(q, T.YG)) for q in edge], color=FLOOR, lw=1.6, zorder=12)
+    g.line([T.XL, T.XR], [z(level(T.WX, T.YG))] * 2, ls="--", color=FLOOR, lw=1, zorder=12)
+    g.dv(x + 212, 0, z(20), "20mm FLOOR AT NEAR RIM", ref=T.XR, right=True)
+    g.dv(x + 190, z(T.gutter(4350, 0)), z(T.floor(4350, T.YG)), "7mm OFFSET")
+    s.text(x + 100, y - 15, "X (mm): end → center pickup → end", ha="center", color=GRAY)
+    g.lead(T.WHEELS[0] + 30, z(21), x + 26, y + 110, "wheel bridge")
+    g.lead(T.WHEELS[1] - 30, z(21), x + 180, y + 110, "wheel bridge", ha="right")
+    g.lead(2050, z(level(T.WX, T.YG)), x + 60, y + 102, "level floor at the gutter edge Z20.5 (wheel track)", color=FLOOR)
+    g.lead(1500, z(T.floor(1500, T.YG)), x + 72, y + 58, "floor edge — follows the\n7mm offset, dips toward\nthe pickup", color=FLOOR)
+    for (a, b), px, ha in zip(T.SEAMS, (x + 40, x + 158), ("center", "center")):
+        g.lead((a + b) / 2, z(T.gutter(a, 0) + 1), px, y + 26, "SEAM LAP\n(end over middle)", ha=ha)
+    g.lead(4250, z(T.gutter(4250, 0)), x + 160, y - 7, "gutter falls 1:400 → center (5.6mm)", color=WATER)
+    g.lead(T.WX - 30, z(3), x + 6, y - 7, "pickup WELL 6.4mm below the gutter", color=WATER)
+
+    x, y = 66, 96
+    a = s.view(x, y, 176, 84, 1, T.YN - 14, -8, None, look="left")
+    s.title(x + 88, y + 90, "PICKUP SECTION, TRUE SCALE (1:1)")
+    a.see(["shim-gutter-2", "shim-slope-2"], fasteners=False, faint=True)
+    a.cut(T.WX, ["panel", "pool", "ground"], fasteners=False)
+    a.dh(T.YN, T.YG, y + 44, "100mm", ref=(36, e))
+    a.dv(x + 122, 0, e, f"Z{e:.1f}", ref=T.YG + 6, right=True)
+    a.dv(x + 146, 0, 20, "20mm", right=True)
+    a.lead(T.YN + 1, 55, x + 26, y + 72, "NEAR RIM")
+    a.lead(t.PROC_TRAY_PICKUP_YD, 5, x + 26, y + 58, "foot valve center, Yd104", color=WATER)
+    x = 296
+    b = s.view(x, y, 236, 50, 1, T.WX - 118, -8, None, look="far")
+    s.title(x + 118, y + 66, "THE WELL ALONG THE GUTTER, TRUE SCALE (1:1)")
+    b.cut(WY, ["panel", "pool", "ground", "shim-gutter"], fasteners=False)
+    b.line([T.WX - 118, T.WX, T.WX + 118], [T.floor(q, T.YG) for q in (T.WX - 118, T.WX, T.WX + 118)], color=FLOOR, lw=1.1, zorder=3)
+    b.dh(T.W0, T.W1, y + 44, "180mm WELL", ref=gz)
+    b.lead(T.WX - 60, 4, x + 20, y + 34, "WELL, 6.4mm deep below the gutter floor", color=WATER)
+    b.dv(x + 176, gz, e, "7mm", right=True)
+    b.lead(T.WX + 60, T.floor(T.WX + 60, T.YG), x + 170, y + 34, "floor edge, beyond", color=FLOOR)
+    s.notes(["DETAILS", "1. Upper views: heights are drawn four times full size and lengths reduced, so the 1:400 and 1:200 falls can be read. Lower views: the same cuts at true scale."],
+            ["FLOOR HEIGHT", "2. The floor stands 20mm above the container floor at the near rim. The gutter offset (7mm), its fall (5.6mm), the pressed well (6.4mm) and the 1.5mm sheet all fit inside it."])
+    return s
+
+
+SHEETS = {f"tray-slope-sheet{n}.png": f for n, f in enumerate((sheet1, sheet2, sheet3, sheet4), 1)}

@@ -15,6 +15,17 @@ Nothing here has been applied beyond what its *Now* line says.
 | 1 | Use the `bd_warehouse` parts library? | No. Keep the project's own catalog | |
 | 2 | Close the gap between the pinhole adapter and the corrugated wall? | Yes: add a closure to the design (tidy-up) | |
 | 3 | What thickness and size is the pinhole shim? | Set it from the shim you buy; drawn Ø20 × 0.1mm until then | |
+| 4 | Spray carriage: relieve the wing for the axle head? | Yes: notch the wing's inboard edge | |
+| 5 | Tray gutter bolts: shorten them and pocket the shim? | Yes, after a trial stack-up: M6×12 with a pocket in the gutter shim | |
+| 6 | Tray end panels: bend the gutter step nearer the rim? | Yes: about 2.5mm nearer on the two end panels | |
+| 7 | Spray bar center tee: make room for it? | Measure the real tee first | |
+| 8 | Figure-8 end clamp: accept the pipe standing 3mm off the beam there? | Yes, and check it at fit-up | |
+| 9 | How does a tray end panel climb onto the lap? | Let the sheet flex over about 60mm | |
+| 10 | Where do the five tray slope shims go? | Evenly spaced, 1,074.75mm apart | |
+| 11 | IBC frame welds W1, W2, W9: change "fillet all around" where the faces are flush? | Yes: call a flush (flare-groove) weld there | |
+| 12 | IBC rear-panel bracket weld (W7): chamfer the plywood? | Yes: a small chamfer | |
+| 13 | IBC side-panel tee-nut (SP1): move the hole in? | Yes: at least 10mm from the board end | |
+| 14 | Walkway arm's rear backing plate: chamfer it over the weld? | Yes: chamfer its lower edge | |
 
 ## Details
 
@@ -47,6 +58,83 @@ Nothing here has been applied beyond what its *Now* line says.
 - **Recommendation:** (a), and add them to `tbs_constants.py`.
 - **Now:** drawn Ø20 × 0.1mm. Nothing else depends on it.
 
+### 4. Spray carriage: relieve the wing for the axle head
+
+- **Problem:** At all four wheels the axle pin's Ø14 head sits partly under the wing edge that rests on the axle, so the two overlap (23.6mm³ each).
+- **Choices:** (a) notch the wing edge; (b) shorten the wing about 2mm; (c) a longer pin, so the head clears.
+- **Recommendation:** (a): one small cut, and no other part changes.
+- **Now:** drawn as designed, overlap included.
+
+### 5. Tray gutter bolts: shorten them and pocket the shim
+
+- **Problem:** In the gutter the M6×16 seam bolts end about 4mm below the container floor, and their nut and washer sit inside the shim, which has no pocket.
+- **Choices:** (a) M6×12 plus a pocket in the shim; (b) a low-profile fastener or rivet at those two bolts.
+- **Recommendation:** (a) if the washer and nut fit the height there: it is tight, so check it with real parts first. Otherwise (b).
+- **Now:** drawn as designed on Spray Bar Sheet 8, where it shows.
+
+### 6. Tray end panels: bend the gutter step nearer the rim
+
+- **Problem:** All three panels are bent at 100mm, but the end panels lie on top of the middle one, so the steps collide at each seam.
+- **Choices:** (a) bend the end panels' step about 2.5mm nearer the rim; (b) leave it and let the sheet be forced.
+- **Recommendation:** (a): it costs nothing when the panels are folded.
+- **Now:** drawn as designed.
+
+### 7. Spray bar center tee: make room for it
+
+- **Problem:** The center feed tee, at an estimated Ø30 body, runs 3mm into the beam.
+- **Choices:** (a) bow the pipe out around the tee; (b) a spacer between beam and pipe; (c) measure the tee, then choose.
+- **Recommendation:** (c): the 3mm comes from an estimated size.
+- **Now:** drawn with the estimated tee.
+
+### 8. Figure-8 end clamp: accept the pipe standing 3mm off the beam there
+
+- **Problem:** The clamp's wall holds the pipe about 3mm off the beam at each end. The clamp size is an estimate.
+- **Choices:** (a) accept a gentle bow over the last 80mm; (b) thin or notch the clamp.
+- **Recommendation:** (a): the pipe is flexible.
+- **Now:** drawn with the bow.
+
+### 9. How does a tray end panel climb onto the lap
+
+- **Problem:** No drawing says how the end panel rises onto the middle one at the seam.
+- **Choices:** (a) let the 1.5mm sheet flex; (b) fold a small joggle.
+- **Recommendation:** (a): the rise is one sheet thickness plus the silicone.
+- **Now:** drawn as (a).
+
+### 10. Where do the five tray slope shims go
+
+- **Problem:** Nothing gives their positions along the tray.
+- **Choices:** (a) evenly spaced; (b) placed under the seams and wheel tracks.
+- **Recommendation:** (a), unless you want support right under the wheel tracks.
+- **Now:** drawn as (a).
+
+### 11. IBC frame welds W1, W2, W9: change "fillet all around" where the faces are flush
+
+- **Problem:** Where a rail and an upright share the same face there is no corner for a fillet to sit in.
+- **Choices:** (a) keep the wording; (b) call a fillet where there is a corner and a flush weld where there is none.
+- **Recommendation:** (b): the welder will ask otherwise.
+- **Now:** drawn as (b); the notes keep today's words.
+
+### 12. IBC rear-panel bracket weld (W7): chamfer the plywood
+
+- **Problem:** The 4mm fillet on the bracket's upstand side runs into the corner of the plywood.
+- **Choices:** (a) chamfer the ply; (b) weld only the other edge.
+- **Recommendation:** (a): it keeps the weld as calculated.
+- **Now:** drawn as designed.
+
+### 13. IBC side-panel tee-nut (SP1): move the hole in
+
+- **Problem:** The hole is 7.9mm from the end of the board, so the tee-nut's Ø19 flange hangs over the edge by about 1.6mm and meets the bracket.
+- **Choices:** (a) move the hole in; (b) notch the board and bracket.
+- **Recommendation:** (a).
+- **Now:** drawn as designed on IBC Frame Sheet 8.
+
+### 14. Walkway arm's rear backing plate: chamfer it over the weld
+
+- **Problem:** The plate rests on the bottom rail where the 3mm W1 fillet is, so it cannot sit down flat.
+- **Choices:** (a) chamfer the plate; (b) shorten it; (c) leave that weld edge off.
+- **Recommendation:** (a).
+- **Now:** drawn as designed.
+
 ## Errors found in today's drawings and models
 
 Found while converting. None is fixed here: the fixes belong on `tidy-up`.
@@ -59,6 +147,29 @@ Found while converting. None is fixed here: the fixes belong on `tidy-up`.
 | E4 | `electrical` model, Cct C2 feed | Two cable bends have a 3.5mm radius on a cable drawn 12mm thick, so they cannot be bent as drawn |
 | E5 | `water` model, all scenes | The camera asks for a parallel view 52 units tall where a 52° lens was probably meant; the web viewer sizes the view to the parts instead |
 | E6 | `pinhole-report.md`, wall aperture section | Says the Ø150 cut clears "the front board's Ø110 scene-side taper bore": the board now has a straight Ø72 bore |
+| E7 | Spray Bar Sheet 3; `generate_spray_bar_diagram.py` | Walkway slits are drawn 220 and 218mm long. The decks stand 10mm off the wall and the near one is 500mm wide there, so they are 430 and 228mm. The walkway model has no slit at all |
+| E8 | `generate_pinhole_water_panel.py:213` | Tray seam bolts are measured from the wrong panel edge (X1719 / 3190); the drawings and the constant give X1721 / 3188 |
+| E9 | Spray bar in the 3D models | The bar sits about 5.5mm low: its wheels are at Z20 but the tray floor at mid-tray is Z25 to 26 |
+| E10 | `processing-tray-and-spray-bar.md:265`; `tbs_constants.py:3543` comment | Jet height given as about 18mm; the report's own table and the constant give 24.4mm |
+| E11 | `parts.py:748` | Slope shims listed 2,200mm long, 20→30mm. The gutter takes the first 100mm, so 2,100mm fits. The 3D models draw one slab instead of five strips |
+| E12 | Spray Bar Sheet 2 (`generate_spray_bar_diagram.py:900`) | Hose drawn Ø16; the constant is Ø19.05. The collar and adapter also differ from the constants |
+| E13 | Spray Bar Sheet 1 | Titled as seen from the film plane but drawn mirrored |
+| E14 | `generate_spraybar_model.py:305` | "DRAIN SUMP" label points at X4550; the well is at X2386 |
+| E15 | Spray Bar Sheet 2 and the 3D models | The M5 washers on the cheek bolts, in the parts list and on Sheet 12, are missing |
+| E16 | `generate_tray_slope_diagram.py:111`, `:113` | Bridge material says 304; Sheet 11 says 316/304 |
+| E17 | `ibc-frame-load-case.png` | Out of date: shows ¾in bars, 705 N·m and SF 1.42; its own script now gives 1,063 N·m and SF 2.15, as the report says. Re-running it fixes this |
+| E18 | `ibc-stacking-report.md:148` | Says the bar is limited to ¾in depth; it is 1in |
+| E19 | `ibc-stacking-report.md:192` | Lists one flat washer under the end-wall bolt head; `parts.py:2352` has 1 plus 2 shims |
+| E20 | `generate_pinhole_water_panel.py:87` | Draws the walkway cantilever arms a second time in the water model |
+| E21 | `generate_ibc_frame_drawing.py:118`; `generate_corridor_water_panel.py:333` | The lash ring is drawn with guessed sizes, though its drawing is on file and the constants have the real ones |
+| E22 | `generate_ibc_frame_drawing.py:1069`, Sheet 9 note 3 | Say the bar is flush with the uprights; it stands ¼in proud |
+| E23 | `generate_ibc_frame_drawing.py:862`, `:1039` | The 500.8mm overall depth is labeled "450mm FRAME DEPTH" |
+| E24 | IBC Frame Sheets 2, 3, 5 | Leave out the split washer that the walkway-arm note calls for |
+| E25 | IBC Frame Sheet 7 | Prints "152.39999999999998×101.6 mm" |
+| E26 | IBC Plate Schedule | Prints "7.9375 mm"; Plate 8 leaves out the split washer, so its bolt tail reads 9.4mm instead of 6.9mm; Plate 3 is 60mm wide but is said to share the 63.5mm stock |
+| E27 | `generate_ibc_stacking_diagram.py:379`, `:532` | The front elevation is mirrored against Sheets 1, 3 and 5; a note cites Sheet 7 where the lash rings are on Sheet 8 |
+| E28 | `tbs_constants.py:1841`, `:2283` comments | Say 1512kg and 11; the values are 907 and 12 |
+| E29 | `parts.py:690` | Backing plate given as 60 × 205mm; it is 63.5 × 205.8mm |
 
 ## What is done
 

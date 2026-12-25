@@ -14,6 +14,7 @@ import base64
 import gzip
 import importlib
 import json
+import math
 import os
 import re
 import shutil
@@ -191,18 +192,29 @@ def swapped(name, got):
         home = K.bounds(next(p.solid for p in made if p.key == rule["anchor"][1]))[0]
         gone = [p for p in parts if old.match(p["name"])]
         new = []
-        for a in found:
+        mid = lambda b: [(q + w) / 2 for q, w in zip(*K.bounds(b))]
+        where = {id(p): mid(p["solid"]) for p in gone if p["solid"]}
+        by_name = {q: [p for p in gone if p["name"].startswith(q) and p["solid"]] for q in rule["like"].values()}
+
+        def near(q, k, at):
+            """The old part whose tag and node a new one takes: of those called q in the k-th copy, the closest."""
+            if not by_name.get(q):
+                return found[k]
+            n, odd = divmod(len(by_name[q]), len(found))         # a model draws its copies one after the other
+            return min(by_name[q] if odd else by_name[q][k * n:(k + 1) * n], key=lambda p: math.dist(where[id(p)], at))
+        for k, a in enumerate(found):
             d = [q - h for q, h in zip(K.bounds(a["solid"])[0], home)]
-            near = lambda q: next((p for p in gone if p["name"].startswith(q)), a) if q else a
             for p in made:
                 if p.key.startswith(tuple(rule.get("skip", ())) or "?"):
                     continue
-                was = near(fit(p.key, rule["like"]))
+                body = K.shift(p.solid, d)
+                was = near(fit(p.key, rule["like"]), k, mid(body))
                 kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * D.RHO[p.mat]:.2f}kg" if p.mat and p.make == "made" else ""
-                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "rgb": _rgb(p.color), "alpha": p.alpha, "solid": K.shift(p.solid, d)})
+                new.append(was | {"name": p.name, "comp": (p.reg or was["comp"]) + kg, "rgb": _rgb(p.color), "alpha": p.alpha, "solid": body})
             for j in js:
-                was = near(fit(j.name, rule["like"]))
-                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": _rgb(j.cat.get("color", "#B9BDC4")), "alpha": 1.0, "solid": K.shift(j.solid, d)})
+                body = K.shift(j.solid, d)
+                was = near(fit(j.name, rule["like"]), k, mid(body))
+                new.append(was | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": _rgb(j.cat.get("color", "#B9BDC4")), "alpha": 1.0, "solid": body})
         parts = [p for p in parts if not old.match(p["name"])] + new
         info = info | {"swapped": info.get("swapped", []) + [f"{module}: {len(gone)} parts → {len(new)}"]}
     return parts, nodes, scenes, labels, info
@@ -212,7 +224,7 @@ def _rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def"]      # the variable tries one definition alone
+SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else ["disc_def", "spray_def", "spray_tray_def", "ibc_def"]      # the variable tries one definition alone
 
 
 def pack(parts, nodes, scenes, labels, info):

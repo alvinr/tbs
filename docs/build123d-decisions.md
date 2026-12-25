@@ -54,6 +54,11 @@ Each has a before/after picture; the path is under *Details*.
 | 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | Y |
 | 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | Y - but the bolt has to secure through the plate bewlo it not just the flange? |
 | 73 | Hinged panel: inside center skin (from 43): how to fix it? | 42 rivets and a sealant bead | Y - however, the rivet was not shown closed, assume it will be |
+| 74 | E-stop link and the two solar cables: they run through each other's clip blocks | Solar − moves down under the hood; the E-stop link drops 15mm |  |
+| 75 | Fan A's cable: runs into the backboard's top edge and a clip block | Stop it 10mm above the board; move one clip |  |
+| 76 | Walkway arm back plates: 7mm into the lower tote pallets | Cut them 2in wide, flush with the post |  |
+| 77 | Upper near board's lower brackets: 5mm into the Blue #1 pallet | Move the pair up 175mm |  |
+| 78 | Slot strip (from 55): runs 4mm over the transport eye | Notch its lower edge round the eye |  |
 
 ### Adopting build123d
 
@@ -635,7 +640,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). An 18mm plywood block behind it, held by 4 #8 × 1-1/4in screws from the back of the board. The contactor bolts to the block with 4 M6×25 pan-head screws into M6 tee-nuts (`tnut-m6`) set in the block's back. It ends up 3mm further out than drawn.
 - **Load:** The stiff 2/0 cables decide this one, not the weight, so it gets M6 bolts rather than wood screws. The drawing doesn't give the foot's hole size or thickness: check that M6 fits on delivery.
 - **To buy:** None.
-- **Now:** stopped on a clash. The block has to run to X2079 to hold the tee-nuts, and the inverter's 120V cable (X2082, 14mm thick) and one of its clips pass there. Waiting on the cable decision under 65 and 66.
+- **Now:** stopped on a clash. The block has to run to X2079 to hold the tee-nuts, and the inverter's 120V cable (X2082, 14mm thick) and one of its clips pass there. Moving that cable 10mm clears it: part of the cable routes under 66.
 
 ### 64. Solar controller (MPPT)
 
@@ -662,7 +667,9 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Bring it back to 4.8mm off the board: 3 Ø18 washers (`filter-washer`) behind each corner, with the listed M6×25 screws and tee-nuts. The washers keep the screw tips inside the board. Seal the four holes in the box.
 - **Load:** Light: a few newtons per screw.
 - **To buy:** None: 12 washers from the 100-pack.
-- **Now:** nothing changed yet.
+- **Cables (with 63 and 65):** five move together, each checked against every part. The 120V line and the E-stop link go beside the box, on the board, and the solar cable to the MPPT goes in front of them. All three run through the box today. The battery − cable goes straight up on the board, behind the main switch's stud, then steps out and turns into the box at height 1,304mm, 42mm clear of the 120V line. The inverter − lead shifts 7mm there to let it pass.
+- **Battery − bends:** drawn at a 70mm radius, about 4.5 times the cable's 15.5mm diameter. That is an assumption: the maker's sheet gives no minimum. Today's drawing bends it at 23mm.
+- **Now:** nothing changed yet; waiting for a yes to the cable routes.
 
 ### 67. Upper spine to the rear panel
 
@@ -726,6 +733,52 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 42 of the same rivets, 17 down each side post and 8 along the top rail, about 120mm apart, with the same DP8010 bead behind the edges. The grip is 6.2mm, close to the rivet's 6.35mm limit, as on the outside skin.
 - **Load:** About 5kg of skin: the spacing is for the light seal, not strength.
 - **To buy:** One more 100-pack of 97525A425 ($13.83): only 13 are spare now.
+- **Now:** nothing changed yet.
+
+### 74. E-stop link and the two solar cables above the power panel
+
+- **Problem:** The three cables run one in front of the other at the same height, so a clip block reaching the wall for one cuts through the cable behind it. Four cable-and-block overlaps, and two where a cable runs through another's clip.
+- **Since when:** before the power panel moved. The cables were already stacked; the blocks came with the clips on 2026-12-22.
+- **Choices:** (a) as proposed; (b) one long block shared by all three cables at one depth: the space under the 120V outlet is too low for three clips.
+- **Recommendation:** (a). Solar − drops out of the hood's open bottom and runs along the wall at height 1,770mm. The E-stop link runs at 1,860mm, so its blocks fit under solar +. The hood's hole for the link moves with it. Solar + stays.
+- **To buy:** None expected.
+- **Now:** nothing changed yet.
+
+### 75. Fan A's cable at the electrical backboard
+
+- **Problem:** The cable comes down flat on the wall. It ends 12mm inside the backboard's top edge, and passes through the block of a solar + clip at height 1,908mm.
+- **Since when:** both came with decision 57, which brought the board and the panel's cables 18mm into the room.
+- **Choices:** (a) as proposed; (b) step the cable out in front of the board.
+- **Recommendation:** (a). Stop the cable 10mm above the board, where it joins the riser trunk, and move the solar + clip 90mm toward the cooler.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 76. Walkway arm back plates against the lower totes
+
+- **Problem:** The two back plates (65mm wide) are wider than the frame post they sit on (50.8mm). They stand 7mm past it, into the space of the Brown and Waste pallets.
+- **Real or drawing:** real, if the totes stand where they are drawn, touching the posts. In the drawings since 2026-12-19 or earlier.
+- **Choices:** (a) as proposed; (b) set the totes 10mm nearer the walls, which moves their pipes; (c) leave it and place the totes by eye.
+- **Recommendation:** (a). The plate only presses on the 50.8mm post, so the extra width carries nothing. The front plate keeps its width for its weld; the totes slide past it 7mm further from the post.
+- **Tote size matters:** at 1,000mm wide a tote has 46mm to spare against the wall, but only 13mm at the walkway corner plate's bolt tails. A 1,016mm tote (40in pallet) would not fit past them. Checkpoint 3 measures the pallet's height but not its width and length: both should be added.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 77. Upper near support board: lower brackets
+
+- **Problem:** The two lower angle brackets pass behind the board and 5mm into the Blue #1 pallet.
+- **Real or drawing:** real, for the same reason as 76. In the drawings since August 2026. The far board had the same fault, and its brackets were raised.
+- **Choices:** (a) as proposed; (b) raise them 78mm like the far ones: the front one would land behind the BV-02 window with no board to bolt to.
+- **Recommendation:** (a). Move the pair from height 1,275mm to 1,450mm, above the pallet and the window. The tote's cage bars, which are only partly drawn, end 2.5mm inside the pallet's edge: keep the upper totes 5mm off the posts so all four brackets clear them.
+- **To buy:** None.
+- **Now:** nothing changed yet.
+
+### 78. Slot strip at the transport eye
+
+- **Problem:** The strip's lower edge laps 4mm over the eye welded to the bay beam, so it can't lie flat.
+- **Since when:** decision 55. The panel swing still clears at this point (0 hits): the strip and the eye move together.
+- **Choices:** (a) as proposed; (b) a narrower strip on that side, which leaves too little to rivet to the beam.
+- **Recommendation:** (a). A 62 × 8mm notch in the strip's lower edge, with one rivet moved 10mm. The notch stays over the beam, 17mm below the slot, so no light gets in.
+- **To buy:** None.
 - **Now:** nothing changed yet.
 
 ## Errors found in today's drawings and models

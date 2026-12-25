@@ -1401,10 +1401,10 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
 ]
 _RUN_AWAITING = [   # real clashes found and not yet resolved: (run, part, decision). Printed on every run; delete a line with its fix.
     (r"^(E-stop parallel link|Cct E AC line|PV feed \(array)", r"^IP65 enclosure", "decisions 65 + 66"),
-    (r"^E-stop parallel link", r"^Cct E AC line P-clip shim", "decisions 65 + 66: moves with these two cables"),
-    (r"^(E-stop parallel link|PV feed \(MC4)", r"^PV- feed P-clip", "neighboring clips at the same place over the power panel"),
-    (r"^PV-? ?feed \(MC4", r"^E-stop link P-clip", "neighboring clips at the same place over the power panel"),
-    (r"^Fan A EP drop", r"^(EP plywood backing panel|PV\+ feed P-clip shim)", "the drop comes down the wall into the board's top edge and through a clip block"),
+    (r"^E-stop parallel link", r"^Cct E AC line P-clip shim", "decisions 65 + 66"),
+    (r"^(E-stop parallel link|PV feed \(MC4)", r"^PV- feed P-clip", "decision 74"),
+    (r"^PV-? ?feed \(MC4", r"^E-stop link P-clip", "decision 74"),
+    (r"^Fan A EP drop", r"^(EP plywood backing panel|PV\+ feed P-clip shim)", "decision 75"),
 ]
 _RUN_OPENING_MM = 1.0    # a run may touch the edge of the opening drilled for it by this much (the model's circles are polygons)
 

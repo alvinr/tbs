@@ -106,7 +106,7 @@ def _cuts_note(cuts):
 
 # routed cutouts drawn on their piece in the nest (label -> [(u0, u1, v0, v1)])
 CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, min(a1, em.EP_PLY_X1) - em.EP_PLY_X0, b0 - em.EP_PLY_Z0,
-                                       b1 - em.EP_PLY_Z0) for a0, a1, b0, b1 in em.ep_backing_notches()],
+                                       b1 - em.EP_PLY_Z0) for a0, a1, b0, b1 in em.ep_backing_notches() + em.ep_strap_slots()],
            **{_board_label(b): _board_cuts(b) for b in SUPPORT_BOARDS}}
 
 # ── EP electrical backboard — DERIVED from the electrical model's ply extents (single source: the
@@ -166,7 +166,7 @@ GROUPS = [
             ("Cooler stowage base", 350, WALKWAY_NEAR_WIDE_W, 1, "evap-cooler transit stow base — sits on the near walkway at the pinhole wall, under the turned cooler, 2× ratchet straps (walkway Sheet 1); on the UV-white sheet so the SYP packs onto 3 sheets"),
         ]),
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
-            ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet); drill the wall-stud and lip-screw holes from Electrical Sheet 5" + _cuts_note(CUTOUTS["EP electrical backboard"]).replace("valve cutout", "cantilever-plate notch")),
+            ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet); drill the wall-stud and lip-screw holes from Electrical Sheet 5" + _cuts_note(CUTOUTS["EP electrical backboard"][:len(em.ep_backing_notches())]).replace("valve cutout", "cantilever-plate notch") + "; 4 battery-strap slots, 2 grooves in the back (Electrical Sheet 5)"),
             ("EP side lip, shelf side (splash wall)", em.EP_SPLASH_D, em.EP_LIP_H, 1, "−X side lip beside the chem shelf, as deep as the shelf — splash wall between the shelf chemistry and the DC gear; UV-white face toward the shelf, edges sealed; 9mm rebates for the fascia + MPPT cross-member"),
             ("EP side lip, far side", em.EP_LIP_D, em.EP_LIP_H, 1, f"+X side lip; 9mm rebates for the fascia + MPPT cross-member; {em.EP_LIP_VALVE_NOTCH_D}mm-deep relief on the front edge, Z{BV05_Z - em.EP_LIP_VALVE_NOTCH_HALF}–{BV05_Z + em.EP_LIP_VALVE_NOTCH_HALF} (BV-05 handle)"),
             ("EP fascia (switch panel)", em.EP_XM_W, em.EP_FASCIA_H, 1, f"carries the switch row (main · PV · Cct-E · pumps) + the interior E-stop; seated 9mm into both lips; {len(em.EP_FASCIA_HOLES)} drilled cable holes + the E-stop window"),

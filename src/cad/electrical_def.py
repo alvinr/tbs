@@ -65,12 +65,16 @@ def panel():
     fascia = K.box(XL, FACE - T18, FAS_Z0, XR - XL, T18, FAS_H)
     cross = K.box(XL, FACE - T18, XM_Z0, XR - XL, T18, XM_H)
     add("back", "EP plywood backing panel (18mm)", K.cut(K.box(X0, 0, Z0, X1 - X0, T18, Z1 - Z0),
-        *(K.box(a, -1, Z0 - 1, b - a, T18 + 2, h - Z0 + 1) for a, b, _, h in em.ep_backing_notches())), ply)
+        *(K.box(a, -1, Z0 - 1, b - a, T18 + 2, h - Z0 + 1) for a, b, _, h in em.ep_backing_notches()),
+        *(K.box(a, -1, lo, b - a, T18 + 2, hi - lo) for a, b, lo, hi in em.ep_strap_slots()),
+        *(K.box(t.BA_STRAP_SLOTS[0][0], -1, z - t.BA_STRAP_SLOT_H / 2, t.BA_STRAP_SLOTS[1][1] - t.BA_STRAP_SLOTS[0][0], t.BA_STRAP_GROOVE + 1, t.BA_STRAP_SLOT_H) for z in t.BA_STRAP_Z)), ply)
     for key, name, x, depth in (("lip-l", "Plywood side lip (left, 18mm, shelf splash wall)", X0, em.EP_SPLASH_D), ("lip-r", "Plywood side lip (right, 18mm)", X1 - T18, em.EP_LIP_D)):
         over = []
         if key == "lip-r":
             half, d = em.EP_LIP_VALVE_NOTCH_HALF, em.EP_LIP_VALVE_NOTCH_D
             over.append(K.box(x - 1, T18 + depth - d, t.BV05_Z - half, T18 + 2, d + 1, 2 * half))
+        else:
+            over += [K.box(x + T18 - t.BA_STRAP_GROOVE, T18 - 1, z - t.BA_STRAP_SLOT_H / 2, t.BA_STRAP_GROOVE + 1, depth + 2, t.BA_STRAP_SLOT_H) for z in t.BA_STRAP_Z]
         add(key, name, K.cut(K.box(x, T18, Z0, T18, depth, Z1 - Z0), fascia, cross, *over), ply)
     cx, cz = ESTOP
     add("fascia", "EP access panel (18mm ply, rebated to EP sides)", K.cut(fascia, *yholes(FACE - T18, FACE, em.EP_FASCIA_HOLES),
@@ -108,6 +112,9 @@ def panel():
                 "spray-cheek-hardware-m5-washer", STEEL, "stainless", make="bought", alpha=1.0)
         stack = t.RELAY_PACKER_N * t.M5_WASHER_T + t.RELAY_TAB_T
         J.append(Joint("Relay tab screw", S6, "panel-apron-latch-screws", (x, FACE + stack, zs), (0, -1, 0), [], stack, "cross", t.RELAY_SCREW_BITE, under=("93475A240",)))
+    for name, holes, face, foot, into in (("Inverter", t.INV_SCREWS, T18, t.INV_FOOT_T, "back"), ("MPPT", t.MPPT_SCREWS, FACE, t.MPPT_FOOT_T, "cross")):
+        for x, z in holes:
+            J.append(Joint(f"{name} foot screw", S6, "panel-apron-latch-screws", (x, face + foot, z), (0, -1, 0), [], foot, into, t.WS6_L - foot - t.M5_WASHER_T, under=("93475A240",)))
     fixings(out, J)
     return P.build(out, J)
 
@@ -138,7 +145,7 @@ def fixings(out, J):
             J.append(Joint("Lip screw", S8, "wood-screw-8x2", (x, 0, z), (0, 1, 0), ["back"], T18, lip, t.SKID_BLOCK_SCREW_L - T18, hole=t.WS8_D + 0.3))
     for i, (x, d, z) in enumerate(em.ep_clips()):
         key, lip = f"clip-{i + 1}", "lip-l" if d > 0 else "lip-r"
-        clip(key, "MPPT cross-member clip (1×1×3/16in angle)", angle((x, back, z - t.EP_CLIP_L / 2), (d, 0, 0), (0, -1, 0), (0, 0, t.EP_CLIP_L)))
+        clip(key, "Cross-member clip (1×1×3/16in angle)", angle((x, back, z - t.EP_CLIP_L / 2), (d, 0, 0), (0, -1, 0), (0, 0, t.EP_CLIP_L)))
         screw("Clip screw, cross-member", key, "cross", (x + d * m, back, z), (0, 1, 0))
         for s in (-1, 1):
             screw("Clip screw, lip", key, lip, (x, back - m, z + s * t.EP_CLIP_LIP_DZ), (-d, 0, 0))
@@ -219,7 +226,7 @@ def pan(on_wall=True):
     return P.build(out, [])
 
 
-COVERED = (r"EP plywood backing panel|Plywood side lip|MPPT cross-member|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
+COVERED = (r"EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood"
 
@@ -248,4 +255,4 @@ def build():
 SWAP = {"old": COVERED, "anchor": ("EP plywood backing panel", "back"),
         "like": {"lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "MPPT cross-member clip", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
                  "door": "IP65 enclosure", "plate": "IP65 back plate", "estop": "Interior E-stop mounting plate", "packer-F": "Relay F tab packer", "packer-D": "Relay D tab packer",
-                 "Busbar": "Busbar (+) mounting screw", "E-stop": "Interior E-stop mounting plate", "Relay": "Relay F tab screw"}}
+                 "Busbar": "Busbar (+) mounting screw", "E-stop": "Interior E-stop mounting plate", "Relay": "Relay F tab screw", "Inverter": "Inverter foot screw", "MPPT": "MPPT foot screw"}}

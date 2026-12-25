@@ -679,14 +679,15 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.45 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] 5.5.46 — Close and latch the **cargo doors**.
 - [ ] 5.5.47 — Switch off all circuits except the safelight standby.
-- [ ] 5.5.48 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
-- [ ] 5.5.49 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
-- [ ] 5.5.50 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
-- [ ] 5.5.51 — Tighten the 4 strap **ratchets** at the front rings.
-- [ ] 5.5.52 — Re-check their tension after the first 50 km.
-- [ ] 5.5.53 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] 5.5.54 — Check **BV-02** and **BV-07** are closed.
-- [ ] 5.5.55 — Check **S-05** and **S-03** are OFF.
+- [ ] 5.5.48 — Pull each **battery strap** tight at its cam buckle, one round each pack.
+- [ ] 5.5.49 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
+- [ ] 5.5.50 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] 5.5.51 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
+- [ ] 5.5.52 — Tighten the 4 strap **ratchets** at the front rings.
+- [ ] 5.5.53 — Re-check their tension after the first 50 km.
+- [ ] 5.5.54 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] 5.5.55 — Check **BV-02** and **BV-07** are closed.
+- [ ] 5.5.56 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
 Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).

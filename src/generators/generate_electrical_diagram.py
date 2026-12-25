@@ -1760,6 +1760,7 @@ def draw_sheet5():
     in world X, then mirrored (_mirror_panel) so it reads as the operator sees it from inside. Component sizes/positions read from tbs_constants (same as the 3D).
     """
     from tbs_constants import (EP_STUDS, EP_LIP_SCREW_Z, EP_CLIP_L, EP_XM_CLIP_Z, BA_SHELF_SIDE, BA_SHELF_BACK, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD)
+    from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     import calculate_energy_budget as _eb
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
@@ -1798,7 +1799,7 @@ def draw_sheet5():
     _bx = BA_X - EP_X
     for _z, _lb, _a in [(BA_H_LO, "BAT 1", 1), (BA_STACK_Z2, "BAT 2\n(opt.)", 0.45)]:
         ax.add_patch(R((_bx, _z), BA_PACK_W, BA_H_HI - BA_H_LO, fc=C_BATT, ec=C_OUT, lw=1.0, zorder=4, alpha=_a))
-        ax.text(_bx + BA_PACK_W / 2, _z + (BA_H_HI - BA_H_LO) / 2, _lb, ha="center", va="center",
+        ax.text(_bx + BA_PACK_W / 2, _z + (BA_H_HI - BA_H_LO) * 0.8, _lb, ha="center", va="center",
                 fontsize=5.2, color="white", fontweight="bold", zorder=5)
     ax.add_patch(R((_bx, BA_STACK_Z2 - BA_SHELF_T), BA_PACK_W, BA_SHELF_T, fc="#D9B77E", ec=C_OUT, lw=0.7, zorder=4))
     leader(ax, _bx + 5, (BA_H_LO + BA_H_HI) / 2, LCX, 440, "2× 100Ah Mini packs, stacked\n(pack 2 on a ply shelf)", fs=5.6, color=C_DIM, ha="right")
@@ -1937,6 +1938,14 @@ def draw_sheet5():
         ax.add_patch(Circle((sx_ + ox, sz_), 3, fc="#C02020", ec="none", zorder=9))
     leader(ax, EP_STUDS[1][0] + ox, EP_STUDS[1][1], LCX, EP_STUDS[1][1], f"{len(EP_STUDS)}× M6 weld stud, board → wall (behind the gear)", fs=5.6, color="#C02020", ha="right")
 
+    # ── battery straps, inverter + MPPT foot screws ──
+    for zc in BA_STRAP_Z:
+        ax.add_patch(R((_bx - 2, zc - BA_STRAP_W / 2), BA_PACK_W + 4, BA_STRAP_W, fc="#2F5D8A", ec=C_OUT, lw=0.6, zorder=5.5))
+        ax.add_patch(R((_bx + BA_PACK_W / 2 - 22, zc - BA_STRAP_W / 2 - 3), 44, BA_STRAP_W + 6, fc="#B0B0B8", ec=C_OUT, lw=0.6, zorder=5.6))
+    leader(ax, _bx + 5, BA_STRAP_Z[1], LCX, 590, "1in cam-buckle strap round each pack", fs=5.6, color="#2F5D8A", ha="right")
+    for sx_, sz_ in INV_SCREWS + MPPT_SCREWS:
+        ax.add_patch(Circle((sx_ + ox, sz_), M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=9))
+
     # ── feed one-line ──
     _mcx = _mx + MRBF_L / 2
     for pts, lw in ((em.battery_pos_points(), 1.5), (em.main_feed_points(), 1.3)):   # batt(+) via MRBF → main disc → (+) bus
@@ -1982,7 +1991,9 @@ def draw_sheet5():
         f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
         f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}, in the corners behind it at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
         f"· Battery shelf on two angles of the same stock: {fmt_mm(BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
-    ], tx, botline - 50, spacing=32, fs=6, wrap=60, width=700)
+        f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(BA_STRAP_SLOTS[0][0])}–{fmt_num(BA_STRAP_SLOTS[0][1])} and X{fmt_num(BA_STRAP_SLOTS[1][0])}–{fmt_num(BA_STRAP_SLOTS[1][1])}, {fmt_mm(BA_STRAP_SLOT_H)} tall); {fmt_mm(BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
+        "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",
+    ], tx, botline - 40, spacing=26, fs=6, wrap=66, width=760)
 
     _mirror_panel(ax, -20, EP_COL_W + 20)                 # operator's view: from inside, facing the board
     ax.set_xlim(-130, tx + 830)

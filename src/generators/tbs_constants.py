@@ -2441,6 +2441,17 @@ EP_CLIP_LIP_DZ = 17                               # a clip's 2 lip screws either
 EP_CLIP_BITE = round(SMS14_L - STEEL_ANGLE_T, 2)  # 14.25 — #14 thread in the ply
 BA_SHELF_SIDE = (EP_FACE_YD + 10, 200)            # battery shelf's side angle: start Yd, length
 BA_SHELF_BACK = (BA_X + 30, 100)                  # battery shelf's back angle: start X, length
+# Gear on the EP boards. #6 × 5/8in + M5 washer through each foot into 18mm ply (inverter, MPPT); feet ASSUMED where no drawing dimensions them.
+WS6_L = 5 / 8 * 25.4                              # 15.9 — #6 × 5/8in rounded head (91070A252)
+INV_FOOT_T, MPPT_FOOT_T = 2, 3                    # ASSUMED foot thicknesses
+INV_SCREWS = tuple((INVERTER_X + INVERTER_W / 2 + sx * 83, INVERTER_Z + INVERTER_H / 2 + sz * 83) for sx in (-1, 1) for sz in (-1, 1))   # 5mm slots, 166 × 166mm centers (Victron drawing)
+MPPT_SCREWS = tuple((x, z) for x in (EP_X + 23, EP_X + 193) for z in (EP_H_HI - 120, EP_H_HI - 10))   # ASSUMED: the datasheet doesn't show the holes; mark them from the unit
+assert EP_FACE_YD + min(INV_FOOT_T, MPPT_FOOT_T) + M5_WASHER_T - WS6_L > 1.5, "EP gear screws: tip inside the 18mm ply"
+# One 1in cam-buckle strap round each pack at mid-height, through 2 slots in the backboard; 2mm grooves in the lip and the board's back take its thickness.
+BA_STRAP_W, BA_STRAP_T, BA_STRAP_GROOVE = 25.4, 1.5, 2     # strap thickness ASSUMED
+BA_STRAP_Z = tuple(z + (BA_H_HI - BA_H_LO) / 2 for z in (BA_H_LO, BA_STACK_Z2))     # 266.5, 547.5
+BA_STRAP_SLOT_H = 28
+BA_STRAP_SLOTS = ((BA_X - BA_STRAP_GROOVE, BA_X + 3), (BA_X + BA_PACK_W - 2, BA_X + BA_PACK_W + 3))   # X spans: 1833–1838, 1971–1976
 assert EP_CLIP_BITE <= EQPANEL_T - 3, "EP clip screws: tip at least 3mm inside the 18mm ply"
 assert EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > STEEL_ANGLE_T + 3 and STEEL_ANGLE_LEG - EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > 3, "EP clip screw heads on the 1in leg"
 assert EP_CLIP_LIP_DZ - SMS14_HEAD_D > 3 and EP_CLIP_L / 2 - EP_CLIP_LIP_DZ >= 1.3 * SMS14_D, "EP clip screw spacing"
@@ -4087,6 +4098,7 @@ FASTENERS = {
     "90822A536": dict(kind="flange_hex", d=0.242 * _IN, L=3.5 * _IN, head_af=3 / 8 * _IN, head_h=0.24 * _IN,
                       flange_d=0.52 * _IN),                                            # #14 × 3-1/2in, 410 SS
     "90190A313": dict(kind="pan", d=0.242 * _IN, L=0.75 * _IN, head_d=0.476 * _IN, head_h=0.169 * _IN),   # #14 × 3/4in rounded head
+    "91070A252": dict(kind="pan", d=0.138 * _IN, L=0.625 * _IN, head_d=0.270 * _IN, head_h=0.090 * _IN),  # #6 × 5/8in rounded head
     # pan heads (metric)
     "92005A430": dict(kind="pan", d=6, L=25, head_d=12, head_h=4.6),                   # M6 × 25, ISO 7045
     "92005A218": dict(kind="pan", d=4, L=8, head_d=8, head_h=3.1),                     # M4 × 8, ISO 7045

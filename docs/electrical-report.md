@@ -196,7 +196,7 @@ The switches are positioned near the electrical panel, accessible from the near 
 ## 7. Wiring Specification
 
 ### 7.1 Main Panel (Plywood Backboard + IP65 Enclosure)
-An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet D), not bought separately. Its bottom edge (and the right side lip) is notched over the Near 4 walkway cantilever's wall plate, so the plate bolts flat to the wall. The DC-distribution terminals (fuse block + busbars + charge-line fuse) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
+An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet E), not bought separately. Its bottom edge (and the right side lip) is notched over the Near 4 walkway cantilever's wall plate, so the plate bolts flat to the wall. The DC-distribution terminals (fuse block + busbars + charge-line fuse) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
 
 - Victron MPPT controller — on its own forward sub-panel, clear of the fuse-stack risers
 - **PV array disconnect** — DC load-break isolator in the PV path (array → MPPT), wired in-line on the panel (NEC 690.13)
@@ -204,6 +204,7 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 - Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (on the battery + post, ≤180mm), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
 - **Fixings inside the IP65 enclosure** — the fuse block, charge-line fuse and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. Each busbar ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) takes 2× M5×16 zinc-plated pan head screws (ISO 7045) through its #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery − and inverter − share the (−) bar's +X stud; the 5026 negative link takes its −X stud
+- **Battery straps and gear screws** — a 1in cam-buckle strap holds each battery pack to the backboard for transport; the inverter and the MPPT screw to the plywood through their feet (Sheet 5: positions, sizes and slots)
 - **Interior E-stop** — the same McMaster 6741K41 button on a 3mm steel plate over a window in the EP fascia, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
 - Shore charger input — 20A fuse in the 5026's slot 10 (§5.3)
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
@@ -372,10 +373,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,538<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,551<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,016<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,029<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

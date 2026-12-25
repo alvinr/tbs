@@ -112,6 +112,8 @@ from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourc
 # Fan A on the sealed end wall; Fan B terminates at a fixed WALL BOX (the fan itself is
 # on the swing panel, reached by a flex connector — not part of the rigid conduit).
 from tbs_constants import PANEL_FAN_PLY_T as FAN_B_BAND_T   # bare Fan-B ply band; exterior face X=0
+from tbs_constants import INV_SCREWS, INV_FOOT_T, MPPT_SCREWS, MPPT_FOOT_T
+from tbs_constants import BA_STRAP_W, BA_STRAP_T, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_FRONT_YD
 from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D, FAN_B_ADAPT_SCR_L
 _FAN_FLT, _FAN_PT = 5, FAN_ADAPTER_T   # duct mounting flange / fan adapter plate thickness (the fan_duct stack)
 
@@ -735,7 +737,7 @@ def power_core(external_links=True, links_only=False):
     _xm_r = (_ply_r - 18) + _xm_reb
     p.append(draw.ruby_box("EP plywood backing panel (18mm)", _ply_x0, 0, BA_H_LO - 12,
                          _ply_r - _ply_x0, 18, _ply_h, color=draw.C_PLY, alpha=0.3,   # transparent — see the gear mounted on it
-                         cutouts=ep_backing_notches() or None, hole_axis="y"))
+                         cutouts=ep_backing_notches() + ep_strap_slots(), hole_axis="y"))
     # 100mm wooden LIPS (returns) down both vertical sides — a mounting surface for the switches +
     # stiffens the skinny board.
     # The lip on the chem-shelf side (−X) runs out to the shelf's full depth: a splash wall between the shelf's chemistry
@@ -961,7 +963,7 @@ def ep_fixings():
     for x in (EP_PLY_X0 + EQPANEL_T / 2, EP_PLY_X1 - EQPANEL_T / 2):
         p += [draw.ruby_flat_head("EP lip screw #8 × 2in", x, 0, z, WS8_D / 2, SKID_BLOCK_SCREW_L, axis="y", head_end=-1, color=draw.C_STEEL, spec="90031A205") for z in EP_LIP_SCREW_Z]
     for x, d, z in ep_clips():
-        p += ep_angle("MPPT cross-member clip (1×1×3/16in angle)", x, back, z - EP_CLIP_L / 2, ((d, 0, 0), (0, -1, 0)), EP_CLIP_L, "z")
+        p += ep_angle("Cross-member clip (1×1×3/16in angle)", x, back, z - EP_CLIP_L / 2, ((d, 0, 0), (0, -1, 0)), EP_CLIP_L, "z")
         p.append(ep_clip_screw("EP clip screw #14 (cross-member)", x + d * m, back, z, (0, 1, 0)))
         p += [ep_clip_screw("EP clip screw #14 (lip)", x, back - m, z + s * EP_CLIP_LIP_DZ, (-d, 0, 0)) for s in (-1, 1)]
     under, (y0, ly), (x0, lx) = BA_STACK_Z2 - BA_SHELF_T, BA_SHELF_SIDE, BA_SHELF_BACK
@@ -973,6 +975,26 @@ def ep_fixings():
     p += [ep_clip_screw("Battery shelf screw #14", x, EP_FACE_YD + m, under, (0, 0, 1)) for x in wall[0]]
     p += [ep_clip_screw("Battery shelf screw #14 (backboard)", x, EP_FACE_YD, under - m, (0, -1, 0)) for x in wall[1]]
     return p
+
+
+def ep_gear_fixings():
+    """What holds the packs, inverter and MPPT to the EP's boards."""
+    p, steel = [], draw.C_STEEL
+    for name, holes, face, foot in (("Inverter", INV_SCREWS, EP_FACE_YD, INV_FOOT_T), ("MPPT", MPPT_SCREWS, EP_CTRL_FACE_YD, MPPT_FOOT_T)):
+        p += [draw.ruby_bolt(f"{name} foot screw #6 × 5/8in", x, face, z, foot, axis="y", color=steel, head="far", nut=None,
+                             spec="91070A252", washer_spec="93475A240", washers=(1, 0)) for x, z in holes]
+    x0, x1, g, s = BA_X, BA_X + BA_PACK_W, BA_STRAP_T, BA_STRAP_W
+    for n, zc in enumerate(BA_STRAP_Z, 1):
+        nm, zb, a = f"Battery {n} strap 1in", zc - s / 2, 1.0 if n == 1 else 0.28
+        p += [draw.ruby_box(nm, *at, zb, *size, s, color="#2F5D8A", alpha=a) for at, size in (
+            ((x0 - g, 0), (g, BA_FRONT_YD + g)), ((x1, 0), (g, BA_FRONT_YD + g)), ((x0, 0), (BA_PACK_W, g)), ((x0, BA_FRONT_YD), (BA_PACK_W, g)))]
+        p.append(draw.ruby_box(f"{nm} cam buckle", (x0 + x1) / 2 - 22, BA_FRONT_YD + g, zb - 3, 44, 14, s + 6, color=steel, alpha=a))
+    return p
+
+
+def ep_strap_slots():
+    """(x0, x1, z0, z1) of the battery straps' slots through the EP backboard."""
+    return [(a, b, z - BA_STRAP_SLOT_H / 2, z + BA_STRAP_SLOT_H / 2) for z in BA_STRAP_Z for a, b in BA_STRAP_SLOTS]
 
 
 def battery_shelf_screws():
@@ -999,6 +1021,7 @@ def battery():
                            SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, color="#2E7D5A"))
     p.append(shore_charger_leads())
     p += ep_fixings()
+    p += ep_gear_fixings()
     # Pack 1's posts (manual p6): + at the wall end on its −X long edge, − diagonally opposite at the room end. Both
     # lugs lie flat on their posts; the cables leave sideways (+X) under the shelf into the stack↔inverter gap.
     ie, iw = BA_TERM_INSET

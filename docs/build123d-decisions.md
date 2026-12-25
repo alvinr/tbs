@@ -617,7 +617,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). One 1in cam-buckle strap round each pack at mid-height, through 2 slots in the backboard. It lies in 2mm grooves in the lip and in the board's back, so the packs stay where they are. The maker allows other mounting methods besides its own tray.
 - **Load:** 9.7kg at 0.8g is 76N per strap. Check the strap's rating on its label.
 - **To buy:** one more Husky 4-pack (`solar-stow-straps`, $10.98): the solar panels use all four of the listed ones.
-- **Now:** nothing changed yet.
+- **Now:** built. Slots X1833–1838 and X1971–1976, 28mm tall, at Z266.5 and Z547.5; the buckles sit on the pack fronts. Electrical Sheet 5 (old and new), plywood cut sheet E, parts, costs and the operating manual follow.
 
 ### 62. Inverter
 
@@ -626,7 +626,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 4 #6 × 5/8in rounded-head screws (`panel-apron-latch-screws`) with M5 washers, through the 5mm slots on 166 × 166mm centers. The tips stop inside the board.
 - **Load:** I assumed 3kg: at 0.8g that is 6N per screw.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built, on both Sheet 5s, in the 3D model, parts and costs.
 
 ### 63. Battery contactor
 
@@ -635,7 +635,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). An 18mm plywood block behind it, held by 4 #8 × 1-1/4in screws from the back of the board. The contactor bolts to the block with 4 M6×25 pan-head screws into M6 tee-nuts (`tnut-m6`) set in the block's back. It ends up 3mm further out than drawn.
 - **Load:** The stiff 2/0 cables decide this one, not the weight, so it gets M6 bolts rather than wood screws. The drawing doesn't give the foot's hole size or thickness: check that M6 fits on delivery.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** stopped on a clash. The block has to run to X2079 to hold the tee-nuts, and the inverter's 120V cable (X2082, 14mm thick) and one of its clips pass there. Waiting on the cable decision under 65 and 66.
 
 ### 64. Solar controller (MPPT)
 
@@ -644,7 +644,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 4 #6 × 5/8in rounded-head screws with M5 washers. The datasheet doesn't show the holes, so mark them from the unit.
 - **Load:** 1.3kg: under 5N per screw.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built. The hole positions drawn are a placeholder until the unit is here.
 
 ### 65. Four battery switches (pumps, inverter, PV, main)
 

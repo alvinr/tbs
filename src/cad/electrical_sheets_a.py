@@ -130,10 +130,12 @@ def labels(v, big):
             v.text(X + dx, t.EP_DISC_Z - 45, what, fs=6.4, bold=True, color=RED, bg=True)
     v.text(X + 15 + t.MPPT_W / 2, t.EP_H_HI - 40, "MPPT 100/50\n(display)", bold=True, bg=True, fs=6.4)
     if not big:
-        for x, z, q in ((t.BA_X + t.BA_PACK_W / 2, (t.BA_H_LO + t.BA_H_HI) / 2, "BAT 1"), (t.BA_X + t.BA_PACK_W / 2, t.BA_STACK_Z2 + 100, "BAT 2\n(opt.)"),
+        for x, z, q in ((t.BA_X + t.BA_PACK_W / 2, t.BA_H_LO + 170, "BAT 1"), (t.BA_X + t.BA_PACK_W / 2, t.BA_STACK_Z2 + 165, "BAT 2\n(opt.)"),
                         (t.INVERTER_X + t.INVERTER_W / 2, t.INVERTER_Z + 110, "INVERTER\n12→120V\n(terminals up)"), (t.CONTACTOR_X + t.CONTACTOR_W / 2, t.EP_POST_Z + 66, "CONT."),
                         (t.SHORE_CHG_X + 42, t.SHORE_CHG_Z + 90, "SHORE\nCHARGER\n12/15")):
             v.text(x, z, q, fs=6, bold=True, bg=True)
+        for x, z in t.INV_SCREWS + t.MPPT_SCREWS:
+            v.circle(x, z, t.M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=20)
 
 
 def sheet5():
@@ -157,7 +159,8 @@ def sheet5():
         (t.EP_NEG_LANE_X, 850, "(−) 2/0 riser", C_OUT),
         (em.INV_FUSE_X0 + 20, 780, "40A ANL 5005,\nCct E", "#127A66"),
         (t.MRBF_X + 50, t.MRBF_Z + 20, "MRBF 200A", RED),
-        (t.INVERTER_X + 170, 520, "Cct E − return,\n8 AWG", "#127A66")], ha="right", fs=6)
+        (t.INVERTER_X + 170, 520, "Cct E − return,\n8 AWG", "#127A66"),
+        (*t.INV_SCREWS[3], "#6 × 5/8in screw +\nM5 washer, each foot", GREY)], ha="right", fs=6)
     v.dv(x - 42, t.BA_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.BA_H_LO), ref=D.X1)
     v.dh(D.X0, D.X1, y - 13, f"{fmt_mm(D.X1 - D.X0)} BACKBOARD", ref=D.Z0, above=False)
     v.dh(t.EP_X, t.EP_X + t.EP_COL_W, y - 6, f"{fmt_mm(t.EP_COL_W)}", ref=D.Z0, above=False)
@@ -233,8 +236,10 @@ def sheet5():
              f"· Backboard on the wall's inner flats: {len(t.EP_STUDS)}× M6 × 30 CD weld studs (X{t.EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[0][0])}; X{t.EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[-1][0])}), {fmt_dia(t.WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
              f"· Side lips: {len(t.EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(t.EP_LIP_SCREW_Z[0])} up at {fmt_mm(t.EP_LIP_SCREW_Z[1] - t.EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
              f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(t.EP_CLIP_L)}, in the corners behind it at Z{t.EP_XM_CLIP_Z[0]} and {t.EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
-             f"· Battery shelf on two angles of the same stock: {fmt_mm(t.BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(t.BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all."],
+             f"· Battery shelf on two angles of the same stock: {fmt_mm(t.BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(t.BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
+             f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front."],
             ["MOUNTING",
+             "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",
              f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×16 zinc pan head through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
              f"· The fascia and the MPPT cross-member span the side lips and seat {fmt_mm(D.REBATE)} into each; the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              "· 2× 100Ah Mini packs, stacked (pack 2 on a ply shelf). The backboard is notched over the walkway cantilever's wall plate.",

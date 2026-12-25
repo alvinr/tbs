@@ -15,17 +15,17 @@ All prices USD.
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,616 | $5,329 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $9,936 | $11,439 |
-| 6. Electrical — power, circuits, wiring | $4,352 | $4,726 |
+| 6. Electrical — power, circuits, wiring | $4,365 | $4,738 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,194 | $4,078 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,848 | $3,916 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,702 | $2,720 |
-| 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $298 | $310 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,701 | $2,719 |
+| 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $297 | $309 |
 | 8. Cooling & ventilation | $1,193 | $1,343 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,029** | **~$47,063** |
+| **TOTAL (base build + 50-print run)** | **~$38,040** | **~$47,073** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 159 | $6,682–$7,320 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,739–$12,438 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 159 | $6,694–$7,332 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 133 | $10,738–$12,437 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 100 | $5,982–$6,732 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,916–$5,629 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,115–$4,976 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 62 | $6,360–$9,302 |
-| **Total** | | **605** | **$38,793–$46,397** |
+| **Total** | | **605** | **$38,804–$46,408** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -255,7 +255,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| [Cam-buckle straps 1in × 10ft, 4-pack — Husky FH0898T (panel stack tie-down)](https://www.homedepot.com/s/FH0898T) (FH0898T) | 1 4-pack | Local fab | electrical | pinhole-wall | $11 |
+| [Cam-buckle straps 1in × 10ft, 4-pack — Husky FH0898T (panel stack tie-down + battery straps)](https://www.homedepot.com/s/FH0898T) (FH0898T) | 2 4-pack | Local fab | electrical | pinhole-wall | $22 |
 | [Cooler inverter — Victron Phoenix 12/375 GFCI](https://www.invertersupply.com/index.php?main_page=product_info&products_id=200695) (PIN123750510) | 1 ea | Inverter Supply | ventilation | pinhole-wall | $133 |
 | [In-line MC4 PV fuse holder + 15A fuse (per string)](https://www.homedepot.com/p/303158837) (RNG-CNCT-FUSE15) | 3 ea | Local fab | electrical | pinhole-wall | $24–$45 |
 | [LiFePO4 battery, 100Ah 12V (Renogy Mini, self-heating)](https://www.renogy.com/collections/100ah-batteries) (RBT12100LFP-H-US) | 1 ea | Renogy | electrical | pinhole-wall | $357 |
@@ -265,7 +265,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Solar panel, 200W N-type monocrystalline 24V (Renogy RSP200DC)](https://renogy.com/products/200w-n-type-high-efficiency-solar-panel) (RSP200DC-US) | 3 ea | Renogy | electrical | pinhole-wall | $540 |
 | [Victron Blue Smart IP65 12/15 shore backup charger](https://powerwerx.com/victron-bpc121531104r-bluesmart-ip65-1215) (BPC121531104R) | 1 ea | Powerwerx | electrical | pinhole-wall | $176 |
 | [Victron SmartSolar MPPT 100/50 charge controller](https://powerwerx.com/victron-scc110050210-smartsolar-mppt-10050) (SCC110050210) | 1 ea | Powerwerx | electrical | pinhole-wall | $194 |
-| **electrical-power subtotal** | | | | | **$1,662–$1,773** |
+| **electrical-power subtotal** | | | | | **$1,673–$1,784** |
 
 ### fabric-textile
 
@@ -327,7 +327,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | M5 × 16 capacitor-discharge weld stud, ISO 13918 type PT, copper-plated mild steel (100-pack) | 1 100-pack | Stud-welding supplier | electrical | pinhole-wall | $15–$30 |
 | [M5×0.8 × 55 hex head, 18-8 SS (McMaster 92314A657, 50-pack) — carriage cheek through-bolts](https://www.mcmaster.com/92314A657/) (92314A657) | 1 pack-50 | McMaster-Carr | spray | center | $16 |
 | [M5×0.8 nylon-insert locknut, 18-8 SS (McMaster 93625A200) — fan adapter plate](https://www.mcmaster.com/93625A200/) (93625A200) | 24 ea | McMaster-Carr | electrical, spray, ventilation | pinhole-wall, center, whole-container | $9 |
-| [M5 flat washer, 18-8 SS, 5.3 × 10 × 1mm (McMaster 93475A240, 100-pack) — carriage cheeks](https://www.mcmaster.com/93475A240/) (93475A240) | 24 ea | McMaster-Carr | electrical, spray | pinhole-wall, center | $4 |
+| [M5 flat washer, 18-8 SS, 5.3 × 10 × 1mm (McMaster 93475A240, 100-pack) — carriage cheeks](https://www.mcmaster.com/93475A240/) (93475A240) | 32 ea | McMaster-Carr | electrical, spray | pinhole-wall, center | $4 |
 | M6×1.0 closed cap (acorn) nut, 18-8 SS | 4 ea |  | electrical | pinhole-wall | $4–$8 |
 | M6×1.0 threaded rod, 18-8 SS, 0.5m | 1 ea |  | electrical | pinhole-wall | $3–$6 |
 | M6 bonded sealing washer, SS + EPDM | 4 ea |  | electrical | pinhole-wall | $6–$12 |
@@ -407,7 +407,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 86 ea | McMaster-Carr | clamp | far-walkway | $155 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | left | $10 |
-| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop plate + relay tabs](https://www.mcmaster.com/91070A252/) (91070A252) | 57 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
+| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop plate, relay tabs, inverter + MPPT feet](https://www.mcmaster.com/91070A252/) (91070A252) | 65 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
 | [Cam-buckle stow strap, 1in × 4ft, S-hook + loop (2-pack) — pull-out strips](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2?q=WBB3143311) (WBB3143311) | 1 2-pack | Global Industrial | panel | left | $20 |
 | [M6 × 45 flat-head machine screws (ISO 10642, 90°), zinc — apron lip cleats B1](https://www.mcmaster.com/91420A444/) (91420A444) | 1 pack-50 | McMaster-Carr | panel | left | $10 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | left | $61 |
@@ -740,7 +740,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,163–$9,267 |
+| Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,174–$9,278 |
 | McMaster-Carr | 283 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,159–$7,188 |
 | Online Metals | 17 | aluminum, stainless-sheet, steel-structural | $4,871–$5,291 |
 | Steel service center | 32 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,038–$3,737 |

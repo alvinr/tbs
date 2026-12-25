@@ -842,6 +842,10 @@ _SANCTIONED_BOLT = [
      "#14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)"),
     ("Battery shelf screw #14", None, "FLOATING",
      "#14 × 3/4in (90190A313) through the shelf's 1×1×3/16in angle into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)"),
+    ("Inverter foot screw #6", None, "FLOATING",
+     "#6 × 5/8in (91070A252) through the Inverter foot into the 18mm ply EP backboard — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)"),
+    ("MPPT foot screw #6", None, "FLOATING",
+     "#6 × 5/8in (91070A252) through the MPPT foot into the 18mm ply cross-member — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)"),
     ("Skid block back screw #8", None, "FLOATING",
      "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
      "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),
@@ -1689,6 +1693,8 @@ _PLY_SANCTIONED = [   # (solid pattern, ply pattern, reason) — triaged, by des
      "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
     (re.compile(r"^Interior E-stop contact body"), re.compile(r"^EP access panel"),
      "the contact body sits in the fascia's routed E-stop window, behind its steel mounting plate"),
+    (re.compile(r"^Battery \d strap 1in$"), re.compile(r"^EP plywood backing panel"),
+     "the strap lies in a 2mm groove cut across the EP backboard's back and passes through its slots; the groove is not modeled"),
     (re.compile(r"^Cam latch 1619A74 shank"), re.compile(r"^Fixed left ply"),
      "the 1619A74 quarter-turn cam latch mounts through its hole in the fixed left ply (body one side, cam the other)"),
 ]

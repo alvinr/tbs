@@ -41,6 +41,11 @@ def _apply(T, p):
     return tuple(T[i][0] * p[0] + T[i][1] * p[1] + T[i][2] * p[2] + T[i][3] for i in range(3))
 
 
+def _ext_apply(T, e):
+    o = _apply(T, (0.0, 0.0, 0.0))
+    return [_apply(T, p) for p in e[0]], tuple(a - b for a, b in zip(_apply(T, e[1]), o))
+
+
 def _compose(A, B):
     """A ∘ B (apply B first)."""
     return tuple(tuple(sum(A[i][k] * B[k][j] for k in range(3)) + (A[i][3] if j == 3 else 0.0) for j in range(4))
@@ -96,8 +101,58 @@ def _newell(P):
     return tuple(v / ln for v in n) if ln else None
 
 
+def _prism(e):
+    """(profile, axis, u, w, 2D polygon) of one extrusion, for the inside test."""
+    P, v = e
+    n = math.sqrt(sum(c * c for c in v)) or 1.0
+    a = tuple(c / n for c in v)
+    r = (1.0, 0.0, 0.0) if abs(a[0]) < 0.9 else (0.0, 1.0, 0.0)
+    u = (a[1] * r[2] - a[2] * r[1], a[2] * r[0] - a[0] * r[2], a[0] * r[1] - a[1] * r[0])
+    lu = math.sqrt(sum(c * c for c in u))
+    u = tuple(c / lu for c in u)
+    w = (a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0])
+    o = P[0]
+    return o, a, n, u, w, [(sum((p[i] - o[i]) * u[i] for i in range(3)), sum((p[i] - o[i]) * w[i] for i in range(3))) for p in P]
+
+
+def _in_prism(q, f):
+    o, a, n, u, w, poly = f
+    d = (q[0] - o[0], q[1] - o[1], q[2] - o[2])
+    h = d[0] * a[0] + d[1] * a[1] + d[2] * a[2]
+    if not 0.0 < h < n:
+        return False
+    x, y = d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * w[0] + d[1] * w[1] + d[2] * w[2]
+    odd, (x1, y1) = False, poly[-1]
+    for x2, y2 in poly:
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            odd = not odd
+        x1, y1 = x2, y2
+    return odd
+
+
+def solid(g):
+    """An `inside(point)` test for a part read by read(): its extruded bodies less the openings cut through them, or None
+    when some of its faces are not extrusions. An extrusion that starts and ends within the first body is an opening."""
+    if g["mesh"] or not g["ext"]:
+        return None
+    F = [_prism(e) for e in g["ext"]]
+    bodies, cuts = [F[0]], []
+    for f, (P, v) in zip(F[1:], g["ext"][1:]):
+        c = [sum(p[i] for p in P) / len(P) for i in range(3)]
+        (cuts if all(_in_prism([c[i] + k * v[i] for i in range(3)], F[0]) for k in (0.02, 0.5, 0.98)) else bodies).append(f)
+    return lambda q: any(_in_prism(q, f) for f in bodies) and not any(_in_prism(q, f) for f in cuts)
+
+
+def _statements(rb):
+    for raw in rb.split("\n"):
+        line = raw.strip()
+        m = re.match(r"if \w+; (.*); end$", line)          # ruby_prism's openings: 'if hf; hf.reverse! if …; hf.pushpull(…); end'
+        yield from m.group(1).split("; ") if m else (line,)
+
+
 def read(rb: str) -> dict:
-    """Parse model Ruby → {"g": [{n, p, tg, co, mn, mx, hidden, pts}], "title": str} (pts = the part's world vertices)."""
+    """Parse model Ruby → {"g": [{n, p, tg, co, mn, mx, hidden, pts}], "title": str} (pts = the part's world vertices;
+    ext = its extrusions, each (profile points, extrusion vector), in drawing order; mesh = it also has faces that are not extruded)."""
     defs = {}                         # defn var -> its CURRENT definition id (the var `defn` is reused per component)
     nid = 0
     groups, insts = [], []            # insts: (parent defn var | None, child defn var, transform, name, tag)
@@ -106,8 +161,7 @@ def read(rb: str) -> dict:
     cur_defn, g, color = None, None, None
     face_pts, face_dir = None, None
     title = ""
-    for raw in rb.split("\n"):
-        line = raw.strip()
+    for line in _statements(rb):
         if not line or line.startswith("#"):
             continue
         m = re.match(r"(\w+) = model\.definitions\.add\(\"((?:[^\"\\]|\\.)*)\"\)", line)
@@ -125,7 +179,7 @@ def read(rb: str) -> dict:
         m = re.match(r"(\w+) = (\w+(?:\.entities)?)\.add_group$", line)
         if m:
             g = {"var": m.group(1), "n": "", "defn": None if m.group(2) == "entities" else cur_defn,
-                 "pts": [], "faces": False, "hidden": False, "co": None, "tg": ""}
+                 "pts": [], "ext": [], "mesh": False, "faces": False, "hidden": False, "co": None, "tg": ""}
             groups.append(g)
             face_pts = face_dir = None
             continue
@@ -164,6 +218,7 @@ def read(rb: str) -> dict:
             for G in groups:
                 if G["defn"] == did:
                     G["pts"] = [_apply(T, p) for p in G["pts"]]
+                    G["ext"] = [_ext_apply(T, e) for e in G["ext"]]
             for rec in insts:
                 if rec[0] == did:
                     rec[2] = _compose(T, rec[2])
@@ -174,6 +229,7 @@ def read(rb: str) -> dict:
             if last:
                 T = _transform(m.group(1), named_t)
                 last["pts"] = [_apply(T, p) for p in last["pts"]]
+                last["ext"] = [_ext_apply(T, e) for e in last["ext"]]
             continue
         m = re.match(r"mat\.color = Sketchup::Color\.new\((\d+), (\d+), (\d+)\)", line)
         if m:
@@ -231,7 +287,7 @@ def read(rb: str) -> dict:
             face_pts, face_dir = (circles[m.group(1)][0] if m.group(1) in circles else None), None   # a drilled-hole disk
             continue
         if "add_faces_from_mesh" in line or "followme" in line or ".add_faces" in line:
-            g["faces"] = True
+            g["faces"] = g["mesh"] = True
             continue
         m = re.match(r"\w+\.reverse! if \w+\.normal\.([xyz]) ([<>]) 0", line)
         if m:
@@ -260,6 +316,7 @@ def read(rb: str) -> dict:
             dirs = [] if nv is None else [nv] if face_dir else [nv, tuple(-c for c in nv)]   # unknown sense: both ways
             for nv in dirs:
                 g["pts"] += [tuple(p[i] + nv[i] * d for i in range(3)) for p in face_pts]
+                g["ext"].append((list(face_pts), tuple(c * d for c in nv)))
 
     # world transform + parent instance name + inherited tag for each definition, from the instance tree
     paths: dict = {None: [(_IDENT, "root", "")]}
@@ -282,5 +339,6 @@ def read(rb: str) -> dict:
         for T, pname, ptag in paths.get(G["defn"], [(_IDENT, "root", "")]):
             P = [_apply(T, p) for p in G["pts"]] if T is not _IDENT else G["pts"]
             out.append({"n": G["n"], "p": pname, "tg": G["tg"] or ptag, "co": G["co"], "hidden": G["hidden"], "pts": P,
+                        "ext": [_ext_apply(T, e) for e in G["ext"]] if T is not _IDENT else G["ext"], "mesh": G["mesh"],
                         "mn": [min(p[i] for p in P) for i in range(3)], "mx": [max(p[i] for p in P) for i in range(3)]})
     return {"title": title, "g": out}

@@ -583,7 +583,7 @@ _OFFLINE_BRANCH = "research"               # keep in sync with check_interferenc
 _OFFLINE_COUNTS = ("interferences", "pipe-on-pipe crossings", "pipe butt corners (missing elbow)", "floor sub-plate penetrations",
                    "solids inside a plywood backing", "valve clashes (body, union nut, handle, closed-handle sweep)",
                    "pipes through an electrical part", "parts inside a walkway cantilever",
-                   "film-plane parts in a walkway over the focus travel", "cables through an electrical part",
+                   "film-plane parts in a walkway over the focus travel", "pipes or cables through another part",
                    "unsupported spans (>500mm)", "parts inside a container top side rail")
 
 
@@ -660,15 +660,25 @@ def gate_cables_through_parts() -> tuple[bool, list[str]]:
     rep = _index_text(_INTERFERENCE_REPORT)
     if rep is None:
         return True, ["no interference report yet (the routing gate handles its presence)"]
-    m = re.search(r"cables through an electrical part=(\d+)", rep)
+    m = re.search(r"pipes or cables through another part=(\d+)", rep)
     if not m:
-        return False, [f"{_INTERFERENCE_REPORT} has no cable-through-part result — re-run the audit and stage it:",
+        return False, [f"{_INTERFERENCE_REPORT} has no run-through-part result — re-run the audit and stage it:",
                        "    python3 src/models/check_interference.py --write && git add src/models/interference-report.txt"]
     if int(m.group(1)):
         lines = rep[m.start():].splitlines()[1:1 + 2 * int(m.group(1))]
-        return False, ["cable(s) driven through an electrical part mid-run (fuse block, busbar, contactor…) — re-route:"] + \
+        return False, ["pipe(s) or cable(s) driven through another part — re-route, or name the intended contact in check_interference._RUN_CONTACTS:"] + \
                       ["  " + ln.strip() for ln in lines]
-    return True, ["no cable through an electrical part"]
+    return True, ["no new pipe or cable through another part"]
+
+
+# Real clashes found but not yet decided stay in check_interference._RUN_AWAITING: they don't block, so they are repeated here.
+def warn_clashes_waiting() -> tuple[bool, list[str]]:
+    rep = _index_text(_INTERFERENCE_REPORT) or ""
+    m = re.search(r"clashes waiting for a decision=(\d+)", rep)
+    if not m or not int(m.group(1)):
+        return True, []
+    lines = rep[m.end():].splitlines()[1:1 + 2 * int(m.group(1))]
+    return False, [f"{m.group(1)} known pipe/cable clash(es) still in the model, waiting for a decision:"] + ["  " + ln.strip() for ln in lines]
 
 
 # ── WARNING: un-sanctioned grip-bolt orientation/grip flags ──────────────────
@@ -2044,7 +2054,7 @@ GATES = [
     ("report editorial gates (American spelling, sources hyperlinked)", gate_editorial),
     ("plumbing routing change ships a refreshed interference report", gate_interference_report),
     ("no pipe/cable hanging in free air (unsupported span > 500mm, via interference report)", gate_unsupported_spans),
-    ("no cable through an electrical part (via interference report)", gate_cables_through_parts),
+    ("no new pipe or cable through another part (via interference report)", gate_cables_through_parts),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("every subsystem part is in overview + construction (default-include)", gate_aggregate_parts),
@@ -2077,6 +2087,7 @@ WARNINGS = [
     ("optional dep guards use except ImportError (arch/ABI-safe)", warn_narrow_dep_guard),
     ("no local redefinition of a tbs_constants palette color/FONT/BG", warn_local_palette_redef),
     ("grip-bolt orientation/grip flags triaged (--bolts, via interference report)", warn_open_bolt_flags),
+    ("pipe/cable clashes waiting for a decision (via interference report)", warn_clashes_waiting),
     ("no solid inside a plywood backing (via interference report)", warn_ply_intrusions),
     ("one-sided part change (registered part: 3D builder vs 2D sheets)", warn_one_sided_part_change),
     ("purchased parts drawn in 3D: modeled_const + eng-specs datasheet", warn_purchased_part_gaps),

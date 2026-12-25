@@ -19,6 +19,9 @@ group's world AABB, classifies them, and reports:
   4. SOLIDS INSIDE A PLYWOOD BACKING (advisory) — any solid sharing material with a ply board: the pipe pass skips
      ply as an obstacle, so a clip, bracket, filter or plate pushed into a backing was invisible.  Fasteners, pipe and
      cable runs, a support board's routed windows and the triaged _PLY_SANCTIONED joints are exempt (see ply_pass).
+  5. PIPE OR CABLE THROUGH ANY OTHER PART — every straight run against the true shape of every part (enclosures, hoods,
+     clips, blocks, decks). Intended contacts are listed one by one with a reason (_RUN_CONTACTS); real clashes waiting
+     for a decision are listed in _RUN_AWAITING and printed on every run (see runs_pass).
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
     python3 src/models/check_interference.py --offline construction   # same audit, no SketchUp (regenerated .rb)
@@ -425,7 +428,7 @@ def is_named_run(name):
     tee/abutment onto the other line (a branch landing on its bus, a jumper over its run), not a crossing.
     (Caught the Cct C feed dropping through the X4 waste pickup, 2026-11-19.)"""
     n = name.lower()
-    return classify(name)[0] == "pipe" and not any(k in n for k in _FITTING_KEYS)
+    return (classify(name)[0] == "pipe" or (bool(_CABLE_RUN.search(name)) and "clip" not in n)) and not any(k in n for k in _FITTING_KEYS)
 
 
 # ── readability seam audits (--solids / --pipes) ─────────────────────────────
@@ -1151,10 +1154,10 @@ def main():
     elec_hits = electrical_pass()
     cant_hits = cantilever_pass()
     fpw_hits = film_walkway_pass()
-    cable_hits = cable_pass()
+    run_hits = runs_pass()
     span_hits = span_pass()
     rail_hits = rail_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or cable_hits
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or run_hits
                  or span_hits or rail_hits) else 0
 
 
@@ -1336,38 +1339,142 @@ def span_pass():
     return new
 
 
-# ── cables through an electrical part ─────────────────────────────────────────
-# electrical_pass only tests WATER pipes against electrical parts; a cable driven through a fuse block, busbar or
-# contactor was invisible (the EP feeds ran through the 5026 until 2026-12-09).  A cable may only meet a part at its
-# END (landing on a terminal, or through a drilled panel hole next to one): an overlap more than _CABLE_END_MM from
-# both ends of the straight is a cable through the part.
-_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Pull-switch loop)", re.I)
-_CABLE_PART = re.compile(r"fuse block|5026|fuse |busbar|charge-line fuse|mppt|master pump switch|disconnect|contactor|mrbf|"
-                         r"inverter|shore charger|battery \d|e-stop|access panel|cross-member", re.I)
-_CABLE_END_MM = 20.0
+# ── pipes and cables through ANY other part ───────────────────────────────────
+# The first pass tests pipes only against the parts classify() has a class for (pumps, filters, frame, cantilevers…);
+# every other part (enclosures, the inverter, hoods, shelves, clips of another line) was "other" or "skip" and never
+# tested, and the electrical list left the IP65 box out by name, so a 120V cable ran through it unseen until 2026-12-25.
+# This pass tests every straight pipe and cable against the TRUE shape of every part that is not a run itself. Nothing is
+# left out by a word in its name except _RUN_NOT_A_PART (things with no material). Each intended contact is one line of
+# _RUN_CONTACTS with its reason: "end" = allowed only where that straight begins or stops at the part, "thru" = anywhere.
+_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Pull-switch loop|Shore charger [+-]|Fan A (feed|EP drop)|Conduit to Fan)", re.I)
+_RUN_NOT_A_PART = re.compile(r"\(ghost\)|turn arrow|handle swing \(|clearance hole|label|\(context\)|scale person|depth ref|\(Movement|^Type |^Chemistry Bath$", re.I)
+_RUN_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|dowel)s?\b", re.I)
+_RUN_FITTING = re.compile(r"^(BV|SV|CV|3W|X1 one-way)\b|bulkhead", re.I)
+_RUN_END_MM = 25.0
+_IP65_CABLES = (r"^(Circuit [ABDF] return|Circuit [DF] fuse -> relay|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line|Shore charger [+-] lead"
+                r"|5026 neg stud|\(\+\) busbar ->|Battery − cable|Main feed|Relay coil ground)")
+_RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
+    (_IP65_CABLES, r"^IP65 enclosure", "end", "enters through its own gland and lands on the 5026, a busbar or the charge fuse inside"),
+    (r"", r"^5026 (ring|output) terminal", "end", "crimped into its ring terminal, on its own screw"),
+    (r"", r"^Lug: ", "end", "crimped into its lug"),
+    (r"^(Battery − cable|5026 neg stud|Cct E - )", r"^Busbar \(-\)", "end", "lands on a stud of the (−) busbar"),
+    (r"^(Charge line|\(\+\) busbar|Main feed|Cct E \+ )", r"^Busbar \(\+\)", "end", "lands on a stud of the (+) busbar"),
+    (r"^Cct E AC line", r"^Cct E Inverter", "end", "leaves the inverter's AC terminals"),
+    (r"^Battery \+ link", r"^Battery Contactor", "end", "lands on the contactor's input stud"),
+    (r"^E-stop parallel link", r"E-stop contact body", "end", "lands on the E-stop's contact block"),
+    (r"^PV\+ (bus|pigtail)", r"^MC4 PV\d \(\+\) inner", "thru", "the + bus joins the three MC4 stubs"),
+    (r"^Cct E cooler cord", r"^(Evap Cooler|WR duplex)", "end", "plugged into the outlet under its cover, wired into the cooler"),
+    (r"^Cct C ", r"^Pump P-0\d .*body", "end", "wired into the pump"),
+    (r"^Cct C bus", r"^12V distribution block", "end", "lands on the distribution block"),
+    (r"^Fan B flex connector", r"^Fan B ", "end", "from the fan's electrical box into its frame"),
+    (r"^Pull-switch loop", r"^Pull-switch cord grip", "end", "enters the pull-switch box through its cord grip"),
+    (r"^Cct C feed \(EP master", r"^IP65 enclosure", "thru", "routed up through the box by design: its return breaks out to the 5026 inside, and it leaves through the box top with the ceiling circuits"),
+    (r"^PV feed \(MC4", r"^Power-panel cover hood \(right\)", "thru", "through its own hole; the hole is 4mm from the hood's edge and the model draws it 1mm further in"),
+    (r"^ACC-02 -> BV-05", r"^3W-BV-05 ", "end", "made up into BV-05's branch"),
+    (r"^DV-01 -> IBC-4 merge", r"^CV-2 ", "thru", "CV-2 sits in this line"),
+    (r"^DV-02 waste -> IBC-4", r"^CV-3 ", "thru", "CV-3 sits in this line"),
+    (r"^(Circuit [DF]|Cct C|Fan A |Conduit to Fan|Pull-switch loop)", r"^Cable (riser )?[Tt]runking", "thru", "carried inside the trunking"),
+    (r"^(Circuit [DF]|Cct C|Fan A) ", r"^Riser trunk \d CD weld stud", "thru", "loose in the trunking: the cable lies beside the stud's tip"),
+    (r"^Fan A feed", r"^Conduit to Fan A", "end", "joins the fan's conduit"),
+    (r"^BV-05 -> BV-06", r"^(BV-06 |3W-BV-05 )", "thru", "BV-06 sits in this line, which starts at BV-05"),
+    (r"^BV-05 fresh supply", r"^3W-BV-05 ", "end", "ends in BV-05"),
+    (r"^Brown tap -> P-05", r"^BV-02 ", "thru", "BV-02 sits in this line"),
+    (r"^Draw tee -> P-01", r"^BV-01 ", "thru", "BV-01 sits in this line"),
+    (r"^IBC-3 tee -> P-02", r"^BV-03 ", "thru", "BV-03 sits in this line"),
+    (r"^TAP-01 Branch", r"^BV-04 ", "thru", "BV-04 sits in this line"),
+    (r"^IBC-4 dip tube -> BV-15", r"^BV-(07|15) ", "thru", "BV-15 and BV-07 sit in this line"),
+    (r"^IBC-1 dip tube ->", r"^BV-12 ", "thru", "BV-12 sits in this line"),
+    (r"^IBC-2 dip tube ->", r"^BV-13 ", "thru", "BV-13 sits in this line"),
+    (r"^IBC-3 dip tube ->", r"^BV-14 ", "thru", "BV-14 sits in this line"),
+    (r"^X1 fill ->", r"^(BV-16 |X1 one-way valve)", "thru", "BV-16 and the one-way valve sit in this line"),
+    (r"^Fill tee -> IBC-2", r"^BV-17 ", "thru", "BV-17 sits in this line"),
+    (r"^(IBC-[12] dip tube|Draw tee|Blue draw tee)", r"^Blue draw tee", "end", "made up into the Blue draw tee"),
+    (r"^(IBC-3 |Brown tap)", r"^IBC-3 draw tee", "end", "made up into the IBC-3 draw tee"),
+    (r"^(DV-01 |SV-01 -> DV-01)", r"^3W-DV-01 ", "end", "made up into DV-01's adapter"),
+    (r"^(DV-02 |SV-02 -> DV-02)", r"^3W-DV-02 ", "end", "made up into DV-02"),
+    (r"SV-01", r"^SV-01 sample valve", "end", "made up into SV-01's adapter"),
+    (r"SV-02", r"^SV-02 sample valve", "end", "made up into SV-02's adapter"),
+    (r"^P-0\d -> ", r"^P-0\d discharge jumper", "thru", "clamped into the pump's flex jumper"),
+    (r"^IBC-\d dip tube \(tote side\)", r"^IBC(-\d (draw|cap)| .*(bottle|top cap))", "thru", "the dip tube hangs in its tote through the cap"),
+    (r"^Tray sump -> P-04", r"^Tray sump strainer", "end", "made up into the sump strainer"),
+    (r"^Spray-bar supply hose", r"^Pole Handle", "end", "the hose starts at the spray bar's pole handle"),
+]
+_RUN_AWAITING = [   # real clashes found and not yet resolved: (run, part, decision). Printed on every run; delete a line with its fix.
+    (r"^(E-stop parallel link|Cct E AC line|PV feed \(array)", r"^IP65 enclosure", "decisions 65 + 66"),
+    (r"^E-stop parallel link", r"^Cct E AC line P-clip shim", "decisions 65 + 66: moves with these two cables"),
+    (r"^(E-stop parallel link|PV feed \(MC4)", r"^PV- feed P-clip", "neighboring clips at the same place over the power panel"),
+    (r"^PV-? ?feed \(MC4", r"^E-stop link P-clip", "neighboring clips at the same place over the power panel"),
+    (r"^Fan A EP drop", r"^(EP plywood backing panel|PV\+ feed P-clip shim)", "the drop comes down the wall into the board's top edge and through a clip block"),
+]
+_RUN_OPENING_MM = 1.0    # a run may touch the edge of the opening drilled for it by this much (the model's circles are polygons)
 
 
-def cable_pass(bite=1.0):
-    d = _dump(LABEL_RUBY)
-    parts = [(n, b) for n, b in d["g"] if _CABLE_PART.search(n) and not _CABLE_RUN.search(n)
-             and not any(k in n.lower() for k in ("ghost", "label", "ip65"))]
-    out = {}
-    for cn, cb in d["g"]:
-        if not _CABLE_RUN.search(cn) or cn.endswith("elbow"):
+def _run_axis(g):
+    """(start, vector, radius, length) of a straight pipe or cable, or None for anything else."""
+    n = g["n"]
+    if len(g.get("ext", ())) != 1 or len(g["ext"][0][0]) < 12 or "clip" in n.lower():
+        return None
+    cable = _CABLE_RUN.search(n)
+    if not cable and (not (is_run(n) or classify(n)[0] == "pipe") or _RUN_HARDWARE.search(n) or ("->" not in n and _RUN_FITTING.search(n))):
+        return None
+    P, v = g["ext"][0]
+    c = tuple(sum(p[i] for p in P) / len(P) for i in range(3))
+    return c, v, math.dist(P[0], c), _len(v)
+
+
+def _clip_holds(run, clip, c, v):
+    """True when the run lies on the clip's centerline (a clip reaches further on its base side, so on one of the two
+    cross axes) and inside its loop. A neighbor passing through the corner of the clip is off both."""
+    la = max(range(3), key=lambda i: abs(v[i]))
+    off = sorted(abs((clip["mn"][i] + clip["mx"][i]) / 2 - c[i]) for i in range(3) if i != la)
+    inside = all(clip["mn"][i] < c[i] < clip["mx"][i] for i in range(3) if i != la)
+    return inside and off[0] <= 1.0
+
+
+def runs_pass():
+    import rb_geometry
+    src = _OFFLINE or _load_offline("construction")      # the live model gives boxes only; the true shapes are in the .rb
+    gs = [g for g in src["g"] if g["n"] and not g["hidden"]]
+    axes = [(g, _run_axis(g)) for g in gs]
+    runs = [(g, a) for g, a in axes if a]
+    parts = [g for g, a in axes if not a and not _RUN_NOT_A_PART.search(g["n"])
+             and not (g["mesh"] and g["n"].endswith("elbow"))]          # elbows belong to runs: pipe-on-pipe crossings has them
+    found = {}
+    for r, (c, v, rad, L) in runs:
+        near_ = [g for g in parts if all(g["mn"][i] < r["mx"][i] and g["mx"][i] > r["mn"][i] for i in range(3))]
+        if not near_:
             continue
-        rep = rep_of({"n": cn, "mn": cb[:3], "mx": cb[3:]})
-        if rep[0] != "seg":
-            continue
-        for pn, pb in parts:
-            ov_ = [min(cb[i + 3], pb[i + 3]) - max(cb[i], pb[i]) for i in range(3)]
-            if all(o > bite for o in ov_):
-                c = tuple((max(cb[i], pb[i]) + min(cb[i + 3], pb[i + 3])) / 2 for i in range(3))
-                if min(_len(_sub(c, e)) for e in (rep[1], rep[2])) > _CABLE_END_MM:
-                    out.setdefault((cn, pn), (min(ov_), tuple(round(x) for x in c)))
-    print(f"cables through an electrical part={len(out)}")
-    for (cn, pn), (o, c) in out.items():
-        print(f"  CABLE {cn:44.44s}\n    x  ELEC  {pn:44.44s}  overlap {o:.0f}mm at ({c[0]},{c[1]},{c[2]})")
-    return out
+        P, k = r["ext"][0][0], max(4, int(L // 4))
+        s = max(0.0, rad - _RUN_OPENING_MM) / rad
+        ring = [c] + [tuple(c[i] + (p[i] - c[i]) * s for i in range(3)) for p in P[::2]]
+        for g in near_:
+            if run_base(g["n"]) == run_base(r["n"]):
+                continue
+            inside = rb_geometry.solid(g) or (lambda q, g=g: all(g["mn"][i] < q[i] < g["mx"][i] for i in range(3)))
+            ks = [min(max(j / k, 1e-4), 1 - 1e-4) for j in range(k + 1)]
+            hit = [u for u in ks if any(inside(_add(q, _scl(v, u))) for q in ring)]
+            if not hit:
+                continue
+            end = min(hit[0], 1 - hit[-1]) * L
+            if g["n"].endswith("P-clip") or " P-clip (" in g["n"]:
+                if "shim" not in g["n"] and _clip_holds(r, g, c, v):
+                    continue
+            if any(re.search(a, r["n"]) and re.search(b, g["n"]) and (how == "thru" or end <= _RUN_END_MM) for a, b, how, _ in _RUN_CONTACTS):
+                continue
+            key, ln = (r["n"], g["n"]), len(hit) / len(ks) * L
+            if ln > found.get(key, (0,))[0]:
+                found[key] = (ln, tuple(round(x) for x in _add(c, _scl(v, hit[len(hit) // 2]))))
+    waiting = {k: why for k in found for a, b, why in _RUN_AWAITING if re.search(a, k[0]) and re.search(b, k[1])}
+    new = {k: v for k, v in found.items() if k not in waiting}
+    print(f"pipes and cables tested={len(runs)} against {len(parts)} parts")
+    print(f"pipes or cables through another part={len(new)}")
+    for (rn, pn), (ln, q) in sorted(new.items()):
+        print(f"  RUN   {rn:58.58s}\n    x  PART  {pn:52.52s} {ln:.0f}mm of it at ({q[0]},{q[1]},{q[2]})")
+    print(f"clashes waiting for a decision={len(waiting)}")
+    for (rn, pn), why in sorted(waiting.items()):
+        ln, q = found[rn, pn]
+        print(f"  [WAITING] {rn:.58s}\n    x  PART  {pn:52.52s} {ln:.0f}mm of it at ({q[0]},{q[1]},{q[2]}) — {why}")
+    return new
 
 
 _CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")

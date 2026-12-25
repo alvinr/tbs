@@ -17,11 +17,22 @@ They let light in, carry people, or would produce a part that does not fit.
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 15 | Close the light gap at the hinged panel's pivot corner? | Yes: a small plate with a seal on the leaf, after a swing check | |
-| 25 | Walkway deck ends: add wall brackets where the grating overhangs? | Yes: brackets near both ends and at about X950 | |
-| 31 | Give the evap cooler a new transport spot? | Yes | |
-| 32 | Fan mounting holes: use the datasheet pattern? | Yes | |
-| 34 | Container corrugation: one shared position for all systems? | Yes, set from the real container | |
+| 15 | Close the light gap at the hinged panel's pivot corner? | Yes: a small plate with a seal on the leaf, after a swing check | Y |
+| 25 | Walkway deck ends: add wall brackets where the grating overhangs? | Yes: brackets near both ends and at about X950 | Y |
+| 31 | Give the evap cooler a new transport spot? | Yes | Y |
+| 32 | Fan mounting holes: use the datasheet pattern? | Yes | Y |
+| 34 | Container corrugation: one shared position for all systems? | Yes, set from the real container | Y |
+
+### Next: designs from your first answers
+
+Each has a before/after picture; the path is under *Details*.
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 49 | Pivot corner (from 15): build it as drawn? | Yes | |
+| 50 | Walkway brackets (from 25 and 34): move them onto the wall's flats? | Yes, final positions after measuring the container | |
+| 51 | Walkway bracket bolts: bring the lower pair closer together? | Yes: ±22mm at most | |
+| 52 | Cooler (from 31): turn it 90° against the wall? | Yes | |
 
 ### Adopting build123d
 
@@ -452,6 +463,34 @@ They let light in, carry people, or would produce a part that does not fit.
 - **Recommendation:** (a): SketchUp itself is already unnecessary.
 - **Now:** SketchUp files untouched.
 
+### 49. Pivot corner (from 15): build it as drawn
+
+- **Problem:** The gap is 200 × 152mm, not 125 × 152mm: it also runs under the fixed far box to the wall.
+- **Choices:** (a) an 18mm plate on the leaf (125 × 146mm) with a 3mm backing lapping 30mm behind the pull-out strip, an 18mm fixed plate under the far box (69 × 152mm), and 6mm EPDM between them and on the base; (b) something else.
+- **Recommendation:** (a). The leaf plate clears every fixed part at ten angles from 0° to 56°. Fasteners are still to be detailed.
+- **Now:** proposal only: `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/15-pivot-corner.png`.
+
+### 50. Walkway brackets (from 25 and 34): move them onto the wall's flats
+
+- **Problem:** The brackets stand 457mm apart, "one per rib", but the constants give a 278mm corrugation. With the placeholder position only the bracket at X3550 is near a flat. This replaces the brackets recommended in 25: no flat falls near X950 or the deck ends.
+- **Choices:** (a) the same 8 per wall on flats (X774, 1052, 1608, 2164, 2720, 3276, 3832, 4110) and a support under each deck end on the neighboring walkway frame; (b) a bracket on every flat, 13 per wall; (c) keep 457mm and add backing plates.
+- **Recommendation:** (a). The new brackets touch nothing nearby. The longest span grows from 457 to 556mm, so the grating must be load-checked first; the widened deck's panels would be recut.
+- **Now:** proposal only: `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/25-34-walkway-brackets.png`.
+
+### 51. Walkway bracket bolts: bring the lower pair closer together
+
+- **Problem:** The lower bolts stand ±27mm (standard) and ±32mm (widened) from the center. A 25.4mm sleeve needs them within about ±22mm to sit on a 70mm flat, so the pair misses even on a perfectly placed bracket.
+- **Choices:** (a) narrow the pair to ±22mm; (b) shorter sleeves cut to the slope.
+- **Recommendation:** (a), once the flat is measured and the bolt loads are rechecked.
+- **Now:** unchanged.
+
+### 52. Cooler (from 31): turn it 90° against the wall
+
+- **Problem:** The bottom transport stay also runs through today's spot, so sliding the cooler along the wall does not work.
+- **Choices:** (a) turned, X1355–1609, Yd 2–510mm: 30mm from the bracket plate, 85mm from the stay; (b) carry it outside the container.
+- **Recommendation:** (a). It goes in after the panel is parked and before the bottom stay, as the manual already says. If the brackets move (50), its X shifts to suit.
+- **Now:** proposal only: `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/31-cooler.png`.
+
 ## Errors found in today's drawings and models
 
 None of these is fixed yet. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -531,6 +570,8 @@ The fixes belong on `tidy-up`.
 | E68 | `parts.py`, `tbs_constants.py:1387`, `:1374`, `:1475` | Wall-pan face said to be 7mm inside (17mm); bolt-m6x20 describes a frame that no longer exists; two out-of-date comments |
 | E69 | Electrical Sheet 8 | The outlet cut-out (84mm) is taller than its cover (72mm), which leaves a 6mm slot above and below |
 | E70 | Electrical plywood | Called sheet D in some places and sheet E in others |
+| E71 | Walkway load check (`walkway_load.py:58`) | The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
+| E72 | `tbs_constants.py:1348` | Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
 
 ## What is done
 

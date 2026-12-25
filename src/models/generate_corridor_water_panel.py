@@ -20,7 +20,7 @@ import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
 from tbs_constants import WS8_D, WS8_L, WS8_HEAD_D
-from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H, ACC_CRADLE_W, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
+from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H, ACC_CRADLE_W, ACC_SLOT_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T, SIDE_ANGLE_LEG, SP1_HOLE_IN, TEENUT_M6_FLANGE_D, W7_PLY_CHAMFER
 from tbs_constants import SB_CLIP_SCREW_EDGE_MIN, PROC_TRAY_PICKUP_YD
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_Z0, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
@@ -461,11 +461,11 @@ def rear_panel(part="all"):
     # waypoints; radius is generous (RP+3 pipe / 7 cable) so a small routing shift stays in the hole —
     # --pipes remains the drift tripwire.  Both X-thin panels cut along X; the spine (Yd-thin) along Y.
     p = [draw.ruby_box("Rear panel (18mm exterior ply)", BACK_X, YD_NEAR + S, pz0,
-                     EQT, YW_CUT, PH_CUT, color=draw.C_PLY, holes=REAR_HOLES, hole_axis="x")]
+                     EQT, YW_CUT, PH_CUT, color=draw.C_PLY, holes=REAR_HOLES, hole_axis="x", outline=REAR_OUTLINE)]
     # 18mm ply pump-mount shirt: front face hard behind the ACC body (the deepest, back ≈ PXC+ACC_R),
     # spanning the pump-column height; sits in the chase between the bodies and the rear frame.
     p.append(draw.ruby_box("Pump-mount ply shirt (18mm)", SHIRT_X, YD_NEAR + S, SHIRT_Z0,   # SHIRT_X: module constant
-                         EQT, YW_CUT, PANEL_TOP_Z - SHIRT_Z0, color=draw.C_PLY, holes=SHIRT_HOLES, hole_axis="x"))   # top dropped 2191->1900 for the Fan A window (DV-02 is on the skid, Phase 2);
+                         EQT, YW_CUT, PANEL_TOP_Z - SHIRT_Z0, color=draw.C_PLY, holes=SHIRT_HOLES, cutouts=ACC_SHIRT_SLOTS, hole_axis="x"))   # top dropped 2191->1900 for the Fan A window (DV-02 is on the skid, Phase 2);
     #   bottom SHORTENED to 325 (was 275) to clear the brown P-05 inlet elbow now RAISED to z298-318; still backs the pumps
     # Spacer/cleat blocks tying the shirt BACK to the rear panel (and thus the frame) across the
     # 36mm chase (filled by a 2-ply block: the rear panel and the shirt both screw into it) — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
@@ -1003,11 +1003,11 @@ STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01
 STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a full fitting gap below the fill tee (branch up)
 DIP_FOOT_DZ = ov.IBC_PALLET_H + 30               # dip-tube foot above its tote's base: 30mm above the bottle floor — design choice
 DIP_FOOT_Z = IBC_Z0_TOP + DIP_FOOT_DZ            # top-tier (Blue) dip-tube foot
-SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
+SB_NEAR_UP_Z = (1240, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN behind the Z1250 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
 X1_CROSS_Z = CPANEL_X1_BOARD_TOP_Z + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then along the
                                            # far-upper board's corridor face, under the frame's top rail (Z2229)
-SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], math.ceil((X1_CROSS_Z - LC_3225T27["HOLE_C"] + SB_CLIP_SCREW_EDGE_MIN) / 5) * 5)   # 2210 — UPPER far
-#   board — backs the Blue valve-station risers; bottom level with the near-upper board's, top past the X1 crossing's clip screws
+SB_FAR_UP_Z = (1260, math.ceil((X1_CROSS_Z - LC_3225T27["HOLE_C"] + SB_CLIP_SCREW_EDGE_MIN) / 5) * 5)   # 2210 — UPPER far
+#   board — backs the Blue valve-station risers; top past the X1 crossing's clip screws
 SB_FAR_UP_BRK_Z0 = IBC_Z0_TOP + ov.IBC_PALLET_H + 5 + 25   # its lower brackets' center: the board foot sits beside the IBC-2
 #   pallet deck (top Z1310), and the bracket's landing leg behind the ply would cut into it, so those brackets sit 5mm above the deck
 X1_TAB_Z1 = X1_CROSS_Z - RP - 10    # upper spine's riser tab top: just under the X1 crossing's turn
@@ -1201,12 +1201,25 @@ SB_NEAR_CLAMP_Z  = (560, 820, 960)            # 3 clamp rows (near) — 3rd adde
 C_CLIP = "#55575e"                            # cushioned P-clip strap
 
 
-def acc_band_clamp(nm, cx, cy, zc, toward_deg):
-    """A worm-drive band clamp round an accumulator body at height zc. It leaves the body on the backing side
-    (toward_deg, plan angle) where it threads through a slot behind the body, within the cradle's width."""
-    gap = 2 * math.degrees(math.asin((ACC_CRADLE_W / 2 - 4) / ACC_R))
-    return draw.ruby_arc_wall(nm, cx, cy, ACC_R + HOSE_CLAMP_BAND_T, HOSE_CLAMP_BAND_T, HOSE_CLAMP_BAND_W, toward_deg, gap,
-                              z0=zc - HOSE_CLAMP_BAND_W / 2, color=draw.C_STEEL)
+def acc_band_path(reach):
+    """The band's inner line in (toward the backing, across), from the front of the body round to the front again: flat
+    across the backing at `reach` from the body center, ACC_BAND_HALF each side, then tangent onto the body."""
+    d = math.hypot(reach, ACC_BAND_HALF)
+    a = math.atan2(ACC_BAND_HALF, reach) + math.acos(ACC_R / d)          # tangent point, off the backing direction
+    arc = [(ACC_R * math.cos(q), ACC_R * math.sin(q)) for q in (math.pi - 0.005 - i * (math.pi - 0.005 - a) / 24 for i in range(25))]
+    half = arc + [(reach, ACC_BAND_HALF)]
+    return half + [(u, -v) for u, v in reversed(half)]
+
+
+def acc_band_clamp(nm, cx, cy, zc, toward_deg, reach):
+    """A worm-drive band clamp round an accumulator body at height zc, threaded behind its backing (toward_deg, plan
+    angle) `reach` from the body center: ACC-02 through the cradle block's slot, ACC-01 through the shirt's two slots."""
+    c, s = math.cos(math.radians(toward_deg)), math.sin(math.radians(toward_deg))
+    inner = acc_band_path(reach)
+    k = HOSE_CLAMP_BAND_T
+    outer = [(u + k, v + math.copysign(k, v)) if abs(u - reach) < 1e-6 else (u * (1 + k / ACC_R), v * (1 + k / ACC_R)) for u, v in inner]
+    pts = [(cx + u * c - v * s, cy + u * s + v * c) for u, v in inner + outer[::-1]]
+    return draw.ruby_prism(nm, pts, zc - HOSE_CLAMP_BAND_W / 2, HOSE_CLAMP_BAND_W, color=draw.C_STEEL)
 
 
 def loop_clamp(rp):
@@ -1277,12 +1290,21 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
 # Drilled clearance holes through the corridor ply (module-level so the cut sheet counts them).
 HOLE_R_PIPE, HOLE_R_CABLE = RP + 3, 7
 RPH, CBH = HOLE_R_PIPE, HOLE_R_CABLE
+ACC_BAND_HALF = ACC_CRADLE_W / 2 + 1                   # half-width of the band's flat run behind its backing
+ACC_SHIRT_REACH = SHIRT_X + EQT - PXC                  # ACC-01's band runs across the shirt's back face
+def _band_v(u):                                        # half-width of ACC-01's band at u toward the shirt
+    a = math.atan2(ACC_BAND_HALF, ACC_SHIRT_REACH) + math.acos(ACC_R / math.hypot(ACC_SHIRT_REACH, ACC_BAND_HALF))
+    return ACC_BAND_HALF + (ACC_SHIRT_REACH - u) / math.tan(a)
+ACC_SHIRT_SLOTS = [tuple(sorted(CTR_Y + s * v for v in (ACC_BAND_HALF - 2, math.ceil(_band_v(SHIRT_X - PXC) + HOSE_CLAMP_BAND_T + 1))))
+                   + (ACC_Z0 + ACC_BODY_H / 2 - ACC_SLOT_H / 2, ACC_Z0 + ACC_BODY_H / 2 + ACC_SLOT_H / 2) for s in (-1, 1)]   # (Yd0, Yd1, Z0, Z1): beside the bottom spacer blocks
 SHIRT_HOLES = [(COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
                (IBC4_DRAW_YD, X4_WRAP_Z, RPH),    # X4 Waste (P-03) pickup
                (CTR_Y, 1030, CBH),   # Cct-C branch -> P-02 (power cable)
                (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
                (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
                (CTR_Y, 705, CBH)]    # Cct-C pump bus (P-01 elbow tap)
+REAR_OUTLINE = [(BACK_X, YD_NEAR + S), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S), (BACK_X + EQT, YD_NEAR + S + W7_PLY_CHAMFER),
+                (BACK_X + EQT, YD_NEAR + S + YW_CUT - W7_PLY_CHAMFER), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S + YW_CUT), (BACK_X, YD_NEAR + S + YW_CUT)]   # both back edges chamfered over the W7 bracket fillets
 REAR_HOLES = [(DV01_WASTE_YD, MOUTH_WASTE_Z, RPH),      # DV-01 -> IBC-4 merge
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
@@ -1378,7 +1400,8 @@ def mouth_spine():
 
 
 SB_SIDES = ("far", "near", "near-upper", "far-upper")   # the pump-run support boards, in build order
-SB_BRK_H = 50                                            # L-bracket height (a 50mm length of 1×1×3/16 angle)
+SB_BRK_H = 50                                            # L-bracket height (a 50mm length of 1-1/4×1-1/4×3/16 angle)
+assert min(SP1_HOLE_IN - STEEL_ANGLE_T, SB_BX0 + BW_CUT - (SB_X1 - SP1_HOLE_IN)) >= max(10, TEENUT_M6_FLANGE_D / 2), "SP1: tee-nut flange off the end of the side board"
 
 
 def _sb_clip(name, line, fluid, x, z, face, pipe, vertical, **kw):
@@ -1459,9 +1482,9 @@ def support_board_specs():
     for cx in X1_OVER_CLIP_XS:   # the X1 crossing on the far-upper board's face (emitted with the run, plumbing())
         sb["far-upper"]["run_clips"].append(_sb_clip("X1 crossing P-clip (far-upper)", "X1 fill", "blue", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False,
                                                      tab=-1, flush_ok=True))
-    # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
-    for line, fluid, hx, hz in (("P-05 inlet", "brown", PXC - 24, 1300), ("P-05 inlet", "brown", PXC + 36, 1300),
-                                ("P-03 suction", "waste", PXC - 39, 1902)):
+    # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1250) + P-03 grey (Z1902, the clip on rigid pipe short of the flex jumper)
+    for line, fluid, hx, hz in (("P-05 inlet", "brown", PXC - 24, 1250), ("P-05 inlet", "brown", PXC + 36, 1250),
+                                ("P-03 suction", "waste", PXC - 63, 1902)):
         sb["near-upper"]["extra_clips"].append(_sb_clip("Horizontal P-clip (near-upper)", line, fluid, hx, hz, YD_NEAR + EQT, SB_RISER_YD_NEAR, False, flush_ok=SB_FLUSH_OK))
     for s in specs:
         bad = [f"{c['name']} at ({c['x']:.0f}, {c['z']:.0f}): {d:.1f}mm" for c in s["clips"] + s["extra_clips"] + s["run_clips"]
@@ -1497,20 +1520,20 @@ def support_boards(sides=SB_SIDES):
     `sides` selects which boards to emit (far / near / near-upper / far-upper) so the construction
     sequence can stage the FAR boards on a later click; defaults to all (overview/water)."""
     p = []
-    L, T = STEEL_ANGLE_LEG, STEEL_ANGLE_T            # 1×1×3/16 angle leg · thickness
+    L, T = SIDE_ANGLE_LEG, STEEL_ANGLE_T             # 1-1/4×1-1/4×3/16 angle leg · thickness
     sb = {s["side"]: s for s in support_board_specs() if s["side"] in sides}
     for s in sb.values():
         side, ddir, back_yd, (z0, z1) = s["side"], s["ddir"], s["back_yd"], s["z"]
         p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_BX0, s["by"], z0, s["w"], s["t"], z1 - z0,
                                color=draw.C_PLY, cutouts=s["cutouts"], hole_axis="y"))   # ONE sheet, valve windows routed out
         for px, xdir, bz in s["brackets"]:
-            # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (CSK thread-cutting screws, SP2) and a
+            # ONE piece of 1-1/4×1-1/4×3/16 angle: a leg flat on the post inner face (CSK thread-cutting screws, SP2) and a
             # landing leg behind the ply back face (the ply bolts to it, SP1).
             yc = back_yd + (T if ddir < 0 else -T)      # landing leg's outer face
             sy = ddir                                    # from the corner toward the ply
             prof = [(px, yc), (px + xdir * L, yc), (px + xdir * L, yc + sy * T), (px + xdir * T, yc + sy * T),
                     (px + xdir * T, yc + sy * L), (px, yc + sy * L)]
-            p.append(draw.ruby_prism(f"Support L-bracket ({side}, 1×1×3/16 angle)", prof, bz - SB_BRK_H / 2, SB_BRK_H, color=draw.C_STEEL))
+            p.append(draw.ruby_prism(f"Support L-bracket ({side}, 1-1/4×1-1/4×3/16 angle)", prof, bz - SB_BRK_H / 2, SB_BRK_H, color=draw.C_STEEL))
         for c in s["clips"]:
             p.append(clip_on_block(c["name"], c["x"], c["z"], c["face"], c["pipe"], c["vertical"], **c["kw"]))
     for side in ("near", "far", "far-upper", "near-upper"):
@@ -1543,7 +1566,7 @@ def equipment(boards=("far", "near", "near-upper", "far-upper")):
         y0 = (CTR_Y + ACC_R) if sd > 0 else (CTR_Y - ACC_R - 30)
         p.append(draw.ruby_cylinder(f"ACC-01 {tag} port", PXC, y0, ACC_PZ, RP, 30, color=draw.C_PIPE_FITTING, axis="y"))
     p.append(acc_band_clamp("ACC-01 band clamp (worm-drive, through 2 slots in the pump shirt)", PXC, CTR_Y,
-                            ACC_Z0 + ACC_BODY_H / 2, toward_deg=0))   # body stands 2.5mm off the shirt: the band pulls it home
+                            ACC_Z0 + ACC_BODY_H / 2, toward_deg=0, reach=ACC_SHIRT_REACH))   # body stands 2.5mm off the shirt: the band pulls it home
     # P-02 (recycled-spray pump) RELOCATED from the pinhole wall to the corridor column, in P-04's
     # vacated slot — IBC-3 buffer (corridor) → P-02 → ACC-02 (on the filter skid).  Upright like the
     # rest of the column: IN −Yd (from the IBC-3 tap), OUT +Yd (to the ACC-02 cross-panel run).

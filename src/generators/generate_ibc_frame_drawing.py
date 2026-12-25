@@ -57,7 +57,7 @@ from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL
                            WALL_SLEEVE_L, WALL_BOLT_HEAD_SHIMS, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import SMS14_L, WS8_L
-from tbs_constants import DRING_3028T31_WLL_LB, STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
+from tbs_constants import DRING_3028T31_WLL_LB, STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP1_HOLE_IN, W7_PLY_CHAMFER, CJ_BACK_CHAMFER, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS, IBC_BC_SCREW_D,
                            IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N, IBC_MAT_N_STRIPS)
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
@@ -1309,7 +1309,9 @@ def _detail_rear_bracket(ax, dx0, dy0, letter):
     box(sx0, sx1, Y0, Y0 + 70, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5)                     # shirt
     for j in range(cwp.SHIRT_CLEAT_PLIES):                                                         # 2-ply spacer block
         box(sx1 + j * cwp.EQT, sx1 + (j + 1) * cwp.EQT, Y0, Y0 + cwp.SHIRT_CLEAT_W, fc="#E2C79A", ec=C_OUT, lw=1, hatch="//", zorder=5)
-    box(rx0, rx1, Y0, Y0 + 70, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5)                     # rear panel
+    y_top = Y0 + 70
+    ax.add_patch(Polygon([P(rx0, Y0), P(rx1 - W7_PLY_CHAMFER, Y0), P(rx1, Y0 + W7_PLY_CHAMFER), P(rx1, y_top), P(rx0, y_top)],
+                         closed=True, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5))                # rear panel, back edge chamfered over W7
     ax.add_patch(Polygon([P(rx1, Y0), P(rx1 + bl, Y0), P(rx1 + bl, Y0 + bt), P(rx1 + bt, Y0 + bt),
                           P(rx1 + bt, Y0 + bl), P(rx1, Y0 + bl)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=7))   # ONE angle
     for X in (rx1, rx1 + bl):
@@ -1322,7 +1324,7 @@ def _detail_rear_bracket(ax, dx0, dy0, letter):
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)}\n(2 PLY)", fs=5, font=FONT, above=False, lbl_bg=True)
     leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 55, dy0 + 50,
-           "ONE 1×1×3/16in ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
+           f"ONE 1×1×3/16in ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7); ply\nedge chamfered {W7_PLY_CHAMFER}mm", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
            f"RP1: #14 × 3/4in\nrounded head, from\nthe sealed-end side:\nupstand ({fmt_dia(TAB_HOLE_D)}) →\nrear panel", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp3, dx0 + 14, dy0 + 32,
@@ -1349,8 +1351,8 @@ def _detail_side_bracket(ax, ex0, ey0, letter):
     ax.add_patch(Rectangle((qx + 120, qy + 88), 18, 8, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=8))        # tee-nut rectangle (board back/top)
     ax.add_patch(Rectangle((qx + 125, qy + 60), 8, 32, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=8))       # screw shank up through the leg+board
     ax.fill([qx + 123, qx + 135, qx + 132, qx + 126], [qy + 60, qy + 60, qy + 66, qy + 66], color=C_BOLT, zorder=9)  # CSK head under the leg
-    leader(ax, qx + 90, qy + 60, qx + 40, qy - 60, "1×1×3/16in L → post:\n2× 1/4in flat-head thread-cutting\n(92485A705), CSK flush in the leg\n(SP2); the board butts the leg", fs=6, font=FONT, ha="left")
-    leader(ax, qx + 138, qy + 90, qx + 176, qy + 160, "board → tee-nut\n+ CSK (SP1)", fs=6, font=FONT, ha="left")
+    leader(ax, qx + 90, qy + 60, qx + 40, qy - 60, "1-1/4×1-1/4×3/16in L → post:\n2× 1/4in flat-head thread-cutting\n(92485A705), CSK flush in the leg\n(SP2); the board butts the leg", fs=6, font=FONT, ha="left")
+    leader(ax, qx + 138, qy + 90, qx + 176, qy + 160, f"board → tee-nut\n+ CSK (SP1), {SP1_HOLE_IN}mm\nfrom the post face", fs=6, font=FONT, ha="left")
 
 
 def sheet4():
@@ -1435,7 +1437,9 @@ def sheet5():
     ax.text(XOUT0 - 70, az + ah/2 + 26, f"POST notch\narm {fmt_mm(ARM_KEEP['outer'])} / beam {fmt_mm(BEAM_KEEP['outer'])}", fontsize=5.0, ha="center", color=C_DIM, **FONT)
     p_bz, p_ht = az - ah/2 - 12, 140                                                       # end-plate bottom just below the arm; TALLER, extends UP so both bolts sit above the arm
     ax.add_patch(Rectangle((XUP - ep_x, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))  # end-plate (welded to arm, extends up)
-    ax.add_patch(Rectangle((XUP + UPW, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))   # rear backing plate
+    cj_c = CJ_BACK_CHAMFER * KJ
+    ax.add_patch(Polygon([(XUP + UPW + cj_c, p_bz), (XUP + UPW + ep_x, p_bz), (XUP + UPW + ep_x, p_bz + p_ht), (XUP + UPW, p_bz + p_ht), (XUP + UPW, p_bz + cj_c)],
+                         closed=True, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))   # rear backing plate, chamfered over W1
     bz_lo = az + ah/2 + 22
     for bz in (bz_lo, bz_lo + (max(RWK_J6_BOLT_ZS) - min(RWK_J6_BOLT_ZS)) * KJ):           # BOTH bolts ABOVE the arm (bearing-type) — clears the arm AND the corridor rail below
         ax.add_patch(Rectangle((XUP + FRAME_T * KJ, bz - IBC_CJ_SLEEVE_OD / 2 * KJ), IBC_CJ_SLEEVE_L * KJ, IBC_CJ_SLEEVE_OD * KJ,
@@ -1521,7 +1525,7 @@ def sheet5():
     yp0 = zmap(ARM_BP_Z0)                                                                                                 # rear backing plate: same width + top, bottom on the rail top
     ax.plot([cx - pw2, cx + pw2], [yp0, yp0], color=C_OUT, lw=1.0, ls=(0, (6, 3)), zorder=8)
     draw_dim_v(ax, cx - pw2 - 50, yp0, yt, fmt_mm(ARM_EP_Z1 - ARM_BP_Z0), fs=5.6, font=FONT)                               # backing plate height
-    leader(ax, cx - pw2 + pw2 / 3, yp0, cx - pw2 - 140, yb - 6, "REAR BACKING PLATE\nbottom (dashed) — on\nthe bottom-ring X-rail",
+    leader(ax, cx - pw2 + pw2 / 3, yp0, cx - pw2 - 140, yb - 6, f"REAR BACKING PLATE\nfoot (dashed), edge\n{CJ_BACK_CHAMFER}mm × 45° over W1",
            fs=4.8, font=FONT, ha="left", va="top")
 
     # ── DETAIL — HALF-LAP HOLD-DOWN (the screw that secures the beam to the arm at each lap) ──
@@ -1585,9 +1589,10 @@ def sheet6():
     """Sheet 6 — WELD MAP: where every W1–W9 fillet lands on the frame (front elevation, schematic)."""
     W, G = IBC_WELD_LEG, ibc_frame_cutlist.geometry()
     (w3_dem, w3_cap), (w4_dem, w4_cap) = (fl.weld_results()[k] for k in ("W3", "W4"))
+    w1_sf, w2_sf, w9_sf = (c / d for d, c in fl.corner_weld_results().values())
     fig, ax = plt.subplots(figsize=(16.5, 10.5))
     ax.set_xlim(-20, 1360); ax.set_ylim(-360, 900); ax.set_aspect("equal"); ax.axis("off")
-    ax.text(680, 872, "WELD MAP — FILLET WELDS W1–W9 (front elevation, schematic — not to scale)",
+    ax.text(680, 872, "WELD MAP — W1–W9 (front elevation, schematic — not to scale)",
             fontsize=13, fontweight="bold", ha="center", **FONT)
 
     # Schematic of the DEEP 4-leg box: the FRONT corridor upright pair (near + far, solid) PLUS the BACK
@@ -1687,16 +1692,16 @@ def sheet6():
 
     # ── legend ──
     draw_notes(ax, [
-        "WELD SCHEDULE (FILLET, E70xx; §3.5):",
-        f"W1 — Upright ↔ {fmt_in(IBC_FRAME_RHS)} SHS ring rail: {W['W1']}mm fillet, ALL-AROUND (×{N_W1} rail ends; min fillet).",
-        f"W2 — Foot plate ↔ upright base: {W['W2']}mm fillet, ALL-AROUND (×4 feet; min fillet).",
+        "WELD SCHEDULE (E70xx; §3.5) — a fillet where there is a corner, a flush flare-groove weld where two faces line up:",
+        f"W1 — Upright ↔ {fmt_in(IBC_FRAME_RHS)} SHS ring rail: {W['W1']}mm fillet in the corner inside the ring; flush flare-groove weld where the faces line up (×{N_W1} rail ends; SF {w1_sf:.1f} on the corner fillet alone).",
+        f"W2 — Foot plate ↔ upright base: {W['W2']}mm fillet on the open side of the plate; flush flare-groove weld where the plate edge lines up with the upright (×4 feet; SF {w2_sf:.1f} on one side's fillet alone).",
         f"W3 — Corridor-end (BC-C) cleat front plate ↔ upright FRONT face: {W['W3']}mm fillet along its top + bottom edges, 2 × {fmt_stock(FRAME_RHS)} (the upright width) (×{N_BAR} cleats; SF {w3_cap / w3_dem:.0f}, demand {w3_dem / 1000:.1f} kN).",
         f"W4 — Lashing ring ↔ front bar: {W['W4']}mm fillet, ALL-AROUND the ring base (×{N_LASH_RINGS} rings; SF {w4_cap / w4_dem:.1f} vs strap WLL {w4_dem / 1000:.1f} kN).",
         f"W5 — Wall-hanger L-cleat ↔ inside plate: {W['W5']}mm fillet (×{N_BAR} hangers; the bar is SCREWED to the L-cleat's front plate — BC-W self-drillers — not welded).",
         f"W6 — Ribbon cross-beam ↔ walkway bearer: {W['W6']}mm fillet, both ends (×{G['n_ribbon']} — on the plumbing-corridor ribbon, not the tote frame).",
         f"W7 — Rear-panel L-bracket leg ↔ back upright inboard face: {W['W7']}mm fillet, both leg edges (×{G['n_rear_brk']}, at the shirt spacer-block heights; RP2).",
         f"W8 — Walkway-arm CJ end-plate ↔ arm end: {W['W8']}mm fillet, ALL ROUND (×{G['n_arms']}; the arm weldment, Sheet 5).",
-        f"W9 — Front bottom rail ({fmt_in(IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(IBC_FRONT_RAIL_H)} bar) ↔ front upright: {W['W9']}mm fillet, ALL-AROUND (×{N_W9} rail ends).",
+        f"W9 — Front bottom rail ({fmt_in(IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(IBC_FRONT_RAIL_H)} bar) ↔ front upright: {W['W9']}mm fillet on the top + walkway side; flush flare-groove weld on the side in line with the upright (×{N_W9} rail ends; SF {w9_sf:.1f} on the side fillet alone).",
         "Grind zinc back at all weld zones. The side-board L-brackets are screwed with countersunk thread-cutting screws (SP2 — no hot work on the finished frame).",
     ], 44, -70, spacing=24, fs=6.6, font=FONT, width=1200)
 
@@ -1789,7 +1794,7 @@ def _detail_corner_joint(ax, x0, y0):
     draw_dim_v(ax, rx0 + rlen + 40, uy, uy + us, fmt_stock(FRAME_RHS), fs=5.8, font=FONT)
     leader(ax, ux + ut / 2, uy + us * 0.6, ux - 8, uy + us + 50, f"{FRAME_T / 25.4:.3f}in WALL", fs=5.8, font=FONT, ha="left")
     leader(ax, rx0 + fl_ / 2, uy + us + fl_ / 2, rx0 + 40, uy + us + 70,
-           f"W1 — {IBC_WELD_LEG['W1']}mm FILLET,\nALL-AROUND (×{N_W1})", fs=5.8, font=FONT, ha="left")
+           f"W1 — {IBC_WELD_LEG['W1']}mm FILLET\nin the corner,\nflush groove where\nfaces line up (×{N_W1})", fs=5.8, font=FONT, ha="left")
     ax.text(ux + us / 2, uy - 70, "UPRIGHT (CUT)", fontsize=5.6, ha="center", **FONT, zorder=6)
     ax.text(rx0 + rlen / 2, uy - 70, "RING RAIL", fontsize=5.6, ha="center", **FONT, zorder=6)
     ax.text(x0 + 170, y0 + 30, f"{RHS_IN} A500 Gr.B · rails butt between uprights", fontsize=5.4, ha="center", color=C_DIM, **FONT)

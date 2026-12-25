@@ -24,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle
 
-from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_CLEAR_D, SP2_SCREW_HEAD_D, SMS14_CLR_D
+from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SIDE_ANGLE_LEG, SP1_HOLE_IN, SP2_CLEAR_D, SP2_SCREW_HEAD_D, SMS14_CLR_D
 from tbs_constants import (IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_EDGE, IBC_ENDWALL_BOLT_DZ,
                            IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_L, IBC_ENDWALL_DRING_OFF,
                            LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W)
@@ -85,8 +85,8 @@ TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×
 TAB_HOLE_D            = SMS14_CLR_D   # #14 clearance
 TAB_HOLE_TOP          = 25        # hole center down from the tab top
 
-# Side-panel L-bracket (1×1×3/16in angle, bracket-angle-stock; SP1: 1× M6 flat-head into a captive M6 tee-nut).
-PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
+# Side-panel L-bracket (1-1/4×1-1/4×3/16in angle, side-bracket-angle; SP1: 1× M6 flat-head into a captive M6 tee-nut).
+PRUN_LEG, PRUN_T, PRUN_LEN = SIDE_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
 PRUN_HOLE_D                = 6.6  # Ø6.6 clearance for M6 (ISO 273 medium)
 SP2_HOLE_END = PRUN_LEN / 4                  # SP2 screw holes (screw leg): quarter points along the length …
 SP2_HOLE_Y   = (PRUN_T + PRUN_LEG) / 2        # … on the leg flat's CL, measured from the heel
@@ -344,8 +344,8 @@ def sheet2():
     _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#14) — RP1 screw into the rear panel;",
                             f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; 1×1×3/16in angle stock"])
 
-    # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16in angle, 1× Ø6.6/M6) ──
-    _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16in angle · {fmt_mm(PRUN_LEN)} long · ×{_QTY['Side-panel L-bracket (SP)']}")
+    # ── PLATE 6 — SIDE-PANEL L-BRACKET (1-1/4×1-1/4×3/16in angle, 1× Ø6.6/M6) ──
+    _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1-1/4×1-1/4×3/16in angle · {fmt_mm(PRUN_LEN)} long · ×{_QTY['Side-panel L-bracket (SP)']}")
     lx, ly = 1000, 150
     ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
                           (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc="white", ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
@@ -354,11 +354,12 @@ def sheet2():
     draw_dim_h(ax, lx, lx + PRUN_LEG, ly - 13, fmt_in(PRUN_LEG), fs=5.5, font=FONT, above=False)    # horizontal landing-leg outside length
     fx3, fy3 = 1070, 150
     ax.add_patch(Rectangle((fx3, fy3), PRUN_LEN, PRUN_LEG, fc="white", ec=C_OUT, lw=1.5, zorder=4))
-    _hole(ax, fx3 + PRUN_LEN/2, fy3 + PRUN_LEG/2, PRUN_HOLE_D, cl=8)
+    _hole(ax, fx3 + PRUN_LEN/2, fy3 + SP1_HOLE_IN, PRUN_HOLE_D, cl=8)
+    draw_dim_v(ax, fx3 - 12, fy3, fy3 + SP1_HOLE_IN, fmt_mm(SP1_HOLE_IN), fs=5.5, font=FONT)
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN, fy3 + PRUN_LEG + 18, fmt_mm(PRUN_LEN), fs=6, font=FONT)
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN/2, fy3 - 16, fmt_mm(PRUN_LEN / 2), fs=5.5, font=FONT, above=False)
-    ax.text(fx3 + PRUN_LEN/2, fy3 - 45, "landing (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    fx4, fy4 = 1180, 150                                                                             # SCREW-leg face: the 2 SP2 holes
+    ax.text(fx3 + PRUN_LEN/2, fy3 - 45, "landing leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    fx4, fy4 = 1190, 150                                                                             # SCREW-leg face: the 2 SP2 holes
     ax.add_patch(Rectangle((fx4, fy4), PRUN_LEN, PRUN_LEG, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     for hx_ in (fx4 + SP2_HOLE_END, fx4 + PRUN_LEN - SP2_HOLE_END):
         ax.add_patch(Circle((hx_, fy4 + SP2_HOLE_Y), SP2_SCREW_HEAD_D / 2, fc="none", ec=C_OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=8))   # 82° csk Ø
@@ -369,7 +370,7 @@ def sheet2():
            fs=4.6, font=FONT, ha="left", va="top")
     ax.text(fx4 + PRUN_LEN / 2, fy4 + PRUN_LEG + 36, "screw leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head) — SP1 board fixing,",
-                             "mid-length, centered on the leg; 1×1×3/16in angle stock"])
+                             f"mid-length, {SP1_HOLE_IN}mm from the heel; 1-1/4×1-1/4×3/16in angle"])
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [

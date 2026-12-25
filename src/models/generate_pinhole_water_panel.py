@@ -24,12 +24,12 @@ import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
 from tbs_constants import IBC_H_STK_1000
 from tbs_constants import ACC_BODY_H, ACC_CAP_H, CABLE_CLIP_STRAP
-from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCREW_IN, SKID_BLOCK_SCREW_BITE, ACC_CRADLE_W, ACC_CRADLE_H
+from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCREW_IN, SKID_BLOCK_SCREW_BITE, ACC_CRADLE_W, ACC_CRADLE_H, ACC_SLOT_H, ACC_CRADLE_SLOT_IN, ACC_CRADLE_SLOT_D, HOSE_CLAMP_BAND_T
 from tbs_constants import BB_CAP_OD, PROC_TRAY_PICKUP_YD, FILTER_STANDOFF_T, FILTER_EAR_T, FILTER_STANDOFF_H, FILTER_EAR_H, FILTER_BRACKET_W
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, tray_gutter_floor_z, tray_rim_top_z
 from tbs_constants import (PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_SEAM_BOLT_YDS,
                            PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_sheet_z)
-from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, STEEL_ANGLE_LEG, STEEL_ANGLE_T, SIDE_ANGLE_LEG, PWP_JOINT_X, FILTER_BRACKET_W
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
 # ── Sketchfab upload metadata (stamped onto the model on every --send) ────────
@@ -512,7 +512,8 @@ def backing():
     backboard — exterior grade, NOT marine (no water-immersion load)."""
     # extents single-sourced from PWP_PANEL_* (= the plywood cut-sheet backing)
     x0, x1, z0, t = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0, ov.EQPANEL_T
-    return draw.ruby_box("Wall backing (18mm ply)", x0, 0, z0, x1 - x0, t, ov.PWP_PANEL_H, color=draw.C_PLY)
+    return "\n".join(draw.ruby_box(f"Wall backing (18mm ply), half {k}", a, 0, z0, b - a, t, ov.PWP_PANEL_H, color=draw.C_PLY)
+                     for k, (a, b) in enumerate(((x0, PWP_JOINT_X), (PWP_JOINT_X, x1)), 1))
 
 
 def person():
@@ -590,7 +591,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.SB_BX0 + cp.BW_CUT / 2, cp.YD_FAR - cp.EQT, sum(cp.SB_FAR_UP_Z) / 2, "Pump-run board\n(far-upper)", -800, 0, 300),
     # ── steel L-brackets (tip on the bracket) ──
     (cp.BACK_X + cp.EQT + STEEL_ANGLE_LEG / 2, cp.YD_NEAR + cp.S + STEEL_ANGLE_T / 2, cp.SHIRT_CLEAT_Z[0] + cp.SHIRT_CLEAT_H / 2, "Rear-panel L-bracket\n(RP1-3, x6)", 300, 0, -400),
-    (cp.SB_X0 + STEEL_ANGLE_LEG / 2, cp.YD_NEAR - STEEL_ANGLE_T / 2, cp.SB_NEAR_Z[0] + 35, "Support L-bracket\n(SP1/SP2, x16)", -600, 0, -300),
+    (cp.SB_X0 + SIDE_ANGLE_LEG / 2, cp.YD_NEAR - STEEL_ANGLE_T / 2, cp.SB_NEAR_Z[0] + 35, "Support L-bracket\n(SP1/SP2, x16)", -600, 0, -300),
     # ── Phase-2 skid row under the filters (P-04 · SV-02 · DV-02, relocated from the corridor) — leaders +Yd ──
     (ov.PWP_FILTER_X1, SROW_YD, SROW_Z0 + cp.PVB_H / 2, "P-04\n(tray drain)", 0, 470, -180),
     (ov.PWP_FILTER_X2, SROW_YD, SROW_Z0 + 162, "SV-02\n(sample)", 0, 470, -120),
@@ -830,13 +831,13 @@ def skid_row():
     # their own pipes beside them (SV-02: the row-line clips at X3560 / X3820; DV-02: skid_block_clips()).
     # (P-04 has its own integral mounting clip and surface-mounts — no block.)
     for nm, x0, z0, w, d, h in skid_blocks():
-        p.append(draw.ruby_box(nm, x0, SKID_FACE_YD, z0, w, d, h, color=draw.C_PLY))
+        p.append(draw.ruby_box(nm, x0, SKID_FACE_YD, z0, w, d, h, color=draw.C_PLY, cutouts=[ACC_CRADLE_SLOT] if "cradle" in nm else None, hole_axis="x"))
         p += skid_block_screws(nm, x0, z0, w, h)
     # ACC-02 (recycled-spray accumulator) — on the filter skid, in P-02's vacated spot (X=PWP_P02_X); Ø127 × 200 (= ACC-01)
     p.append(draw.ruby_cylinder("ACC-02 Accumulator", ACC2_X, ov.PWP_FILTER_YD, ACC2_Z0, cp.ACC_R, ACC_BODY_H, color=draw.C_ACC))
     p.append(draw.ruby_cylinder("ACC-02 head", ACC2_X, ov.PWP_FILTER_YD, ACC2_Z0 + ACC_BODY_H, cp.ACC_R + 2, ACC_CAP_H, color="#222228", axis="z"))
     p.append(cp.acc_band_clamp("ACC-02 band clamp (worm-drive, through the cradle block)", ACC2_X, ov.PWP_FILTER_YD,
-                            ACC2_Z0 + ACC_BODY_H / 2, toward_deg=270))
+                            ACC2_Z0 + ACC_BODY_H / 2, toward_deg=270, reach=ACC_CRADLE_REACH))
     # ACC-02 IN/OUT ports — ACC-01 style (horizontal, opposite sides at the body BOTTOM); on ±X here since
     # the −Yd side faces the wall.  IN +X (from the P-02 discharge), OUT −X (to BV-05 / the spray bar).
     acc2z = ACC2_Z0 + 28                                 # port Z at the body bottom (= ACC-01's ACC_PZ offset)
@@ -860,6 +861,12 @@ def skid_blocks():
              ACC_CRADLE_W, acc_back - SKID_FACE_YD, ACC_CRADLE_H)]
 
 
+ACC_CRADLE_REACH = cp.ACC_R + ACC_CRADLE_SLOT_IN + (ACC_CRADLE_SLOT_D - HOSE_CLAMP_BAND_T) / 2   # body center → the band, mid-slot
+ACC_CRADLE_SLOT = (ov.PWP_FILTER_YD - cp.ACC_R - ACC_CRADLE_SLOT_IN - ACC_CRADLE_SLOT_D, ov.PWP_FILTER_YD - cp.ACC_R - ACC_CRADLE_SLOT_IN,
+                   ACC2_Z0 + ACC_BODY_H / 2 - ACC_SLOT_H / 2, ACC2_Z0 + ACC_BODY_H / 2 + ACC_SLOT_H / 2)   # (Yd0, Yd1, Z0, Z1), through the block along X
+assert ACC_CRADLE_SLOT[0] - SKID_FACE_YD > SKID_BLOCK_SCREW_BITE, "cradle slot clear of the block's back screws"
+assert all(not a - 10 < PWP_JOINT_X < b + 10 for a, b in [(x0, x0 + w) for _n, x0, _z, w, _d, _h in skid_blocks()]
+           + [(x - FILTER_BRACKET_W / 2, x + FILTER_BRACKET_W / 2) for x in (ov.PWP_FILTER_X1, ov.PWP_FILTER_X2, ov.PWP_FILTER_X3)]), "wall backing joint behind a block or filter standoff"
 assert all(SKID_BLOCK_SCREW_BITE < d for *_, d, _h in skid_blocks()), "a skid block screw would run out of its block's face"
 
 

@@ -106,7 +106,7 @@ def sheet1():
         (1149, 960, "BV-01 (P-01 IN)\nFROM IBC-1 / IBC-2 (BLUE)", BLUE),
         (1149, 600, "BV-03 (P-02 IN)\nFROM IBC-3 (BROWN)", BROWN),
         (cp.YD_NEAR + 9, 780, "NEAR SIDE SUPPORT\nBOARD (edge-on)", PLYC),
-        (cp.CTR_Y - 60, 470, f"ACC-01: 0.75L ACCUM.\n{fmt_dia(127)} × {fmt_mm(t.ACC_BODY_H + 26)}, held by a\nband clamp to the shirt", BLUE),
+        (cp.CTR_Y - 60, 470, f"ACC-01: 0.75L ACCUM.\n{fmt_dia(127)} × {fmt_mm(t.ACC_BODY_H + 26)}, held by a\nband clamp through two\n{fmt_num(cp.ACC_SHIRT_SLOTS[0][1] - cp.ACC_SHIRT_SLOTS[0][0])} × {fmt_mm(t.ACC_SLOT_H)} slots in the shirt", BLUE),
         (1152, 235, "DV-01 WASTE to the\nIBC-4 merge", WASTE),
         (1152, 200, "ACC-01 OUT: TO SPRAY BAR\nand TAP-01, under-walkway ribbon", BLUE),
         (1177, 150, "MOUTH SPINE (edge-on)", PLYC)])
@@ -166,7 +166,7 @@ def sheet1():
             ["7. BV-01 (P-01 suction), BV-02 (P-05 suction), BV-03 (P-02 suction), BV-07 (P-03 suction) — manual ball valves.",
              "8. P-02 pulls IBC-3 (Brown buffer) and discharges to ACC-02 (recycle-spray damper on the pinhole-wall skid) → BV-05 → spray bar.",
              "9. The tray-drain skid (P-04 · SV-02 · DV-02) is on the PINHOLE WALL panel, not here.",
-             "10. Side support boards (edge-on here) carry the suction/discharge risers and the S-05 / S-03 drain-pump switch boxes; each stands on four 1×1×3/16in L-brackets, M6 × 20 flat heads into tee-nuts seated from the corridor face, two ¼in thread-cutting screws into the post.",
+             "10. Side support boards (edge-on here) carry the suction/discharge risers and the S-05 / S-03 drain-pump switch boxes; each stands on four 1-1/4×1-1/4×3/16in L-brackets, M6 × 20 flat heads into tee-nuts seated from the corridor face, two ¼in thread-cutting screws into the post.",
              "11. PIPE: 1/2in PVC Sch-40 pump runs (solvent-weld) + threaded transitions at components; a braided flex jumper (yellow) on the first straight leg after each port turn. Pumps screw to the shirt through their built-in rubber feet (4 × Ø5).",
              f"12. Pump-base Z (AFF): ACC-01 {cp.ACC_Z0} · P-01 {cp.PSTACK['P-01']} · P-02 {cp.PSTACK['P-04']} · P-05 {cp.PSTACK['P-05']} · P-03 {cp.PSTACK['P-03']}.",
              "13. Seen from the walkway the pinhole wall is on the right: IN ports right, OUT ports left."])
@@ -267,7 +267,7 @@ def sheet2():
     v.text(f[1], 1240, "P-04", fs=7, bold=True, bg=True)
     v.text(t.PWP_ACC2_X, 1100, "ACC-02", fs=6.6, bold=True, bg=True)
     v.text(3050, 2050, f"{fmt_num(t.PWP_PANEL_X1 - t.PWP_PANEL_X0)} × {fmt_mm(t.PWP_PANEL_H)}\n18mm EXTERIOR PLY", color=PLYC, bg=True)
-    v.line([D.JOINT_X] * 2, [t.PWP_PANEL_Z0, 1720], color=PLYC, lw=0.7, ls=(0, (6, 3)), zorder=3)
+    v.line([t.PWP_JOINT_X] * 2, [t.PWP_PANEL_Z0, 1720], color=PLYC, lw=0.7, ls=(0, (6, 3)), zorder=3)
     L, R = x - 5, x + w + 6
     column(v, L, [
         (4153, 1900, "F-03 OUT → SV-01, down\nthe wall", BROWN), (4250, t.PWP_SV01_Z, "SV-01 — pH sample tap\n(filtered line, before DV-01)", GOLD), (4387, 700, "→ DV-01 (corridor mouth,\nunder-walkway ribbon)", BROWN),
@@ -300,13 +300,13 @@ def sheet2():
     q.dh(D.E, D.E + t.FILTER_WRENCH_GAP, dy - 5, f"{fmt_mm(t.FILTER_WRENCH_GAP)} wrench gap", ref=2212, above=False)
     key(s, 446, 232)
     s.notes(["PINHOLE WALL FILTER SKID — TRAY-DRAIN RECYCLE + FILTER TRAIN:",
-             f"1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd0), X={t.PWP_PANEL_X0}–{t.PWP_PANEL_X1}, Z={t.PWP_PANEL_Z0}–{fmt_mm(t.PWP_PANEL_Z0 + t.PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply). It is cut as two halves, butt-jointed at X{fmt_num(D.JOINT_X)}.",
+             f"1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd0), X={t.PWP_PANEL_X0}–{t.PWP_PANEL_X1}, Z={t.PWP_PANEL_Z0}–{fmt_mm(t.PWP_PANEL_Z0 + t.PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply). It is cut as two pieces, butt-jointed at X{fmt_num(t.PWP_JOINT_X)}.",
              "2. Tray-drain skid row UNDER the filters: P-04 (tray-sump pump) → SV-02 (pH sample) → 3W-DV-02, on the row line Z≈1312.",
              "3. HORIZONTAL filter bank high on the wall: F-01 (5µm sediment) → F-02 (KDF-55) → F-03 (carbon/GAC); Big Blue 4.5in×20in housings.",
              "4. DV-02 recycle branch feeds F-01; its waste branch drops down the wall to the under-walkway ribbon → corridor → CV-3 → the IBC-4 merge tee.",
              "5. SV-01: pH sample tap on the filtered line, RAISED beside F-03 (Z≈1610), before DV-01."],
             ["6. 3W-DV-01 is at the corridor mouth (off this wall): the filtered line drops down the wall from SV-01 to the under-walkway ribbon and splits there, pH-gated to recycle (IBC-3) or Waste (IBC-4).",
-             "7. ACC-02 (recycle-spray pulsation damper, center-bottom) is fed from P-02 in the corridor and feeds BV-05 → the spray bar. It sits in a cradle block, held by a band clamp.",
+             f"7. ACC-02 (recycle-spray pulsation damper, center-bottom) is fed from P-02 in the corridor and feeds BV-05 → the spray bar. It sits in a cradle block, held by a band clamp through a {fmt_num(t.ACC_CRADLE_SLOT_D)} × {fmt_mm(t.ACC_SLOT_H)} slot cut across the block {fmt_mm(t.ACC_CRADLE_SLOT_IN)} behind its face.",
              "8. Flow: sump → P-04 → SV-02 → DV-02 → F-01 → F-02 → F-03 → SV-01 → DV-01.",
              f"9. Filters at {fmt_mm(t.PWP_FILTER_PITCH)} centers (X{f[1]}/{f[2]}/{f[3]}); heads Z≈{round(t.PWP_FILTER_CAP_Z)}, sump bottoms Z≈{t.PWP_FILTER_BOT_Z} AFF (4.5×20).",
              f"10. PIPE: 1in PVC Sch-40 between the filters, ½in elsewhere; housings in FM25W-KIT brackets, machine-screwed to the ply (detail). Every pipe clips to the ply on an {fmt_mm(cp.CLIP_SHIM)} offcut block, incl. the Z{t.SUMP_SUCTION_WALL_RUN_Z} tray-suction run and the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board."])

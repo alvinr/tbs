@@ -393,7 +393,7 @@ The corridor pump risers and the back-of-panel drain runs cantilever off the pum
 tote taps, so each is backed and clamped rather than left hanging on its solvent-weld joints.
 The method mirrors the rear panel: **18mm exterior-ply boards recessed flush** into the window
 between the IBC-frame front and rear side-posts, carried on **steel L-brackets** — each one piece of
-1×1×3/16 angle, one leg TEK-screwed to the post inner face, the ply bolted to the other — with the runs held to the
+1-1/4×1-1/4×3/16 angle, one leg screwed to the post inner face, the ply bolted to the other — with the runs held to the
 board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
 
 - **Corridor side walls** — two boards per wall, a lower and an upper. Each lower board is tall enough

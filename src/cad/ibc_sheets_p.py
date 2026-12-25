@@ -15,10 +15,10 @@ from tbs_constants import C_DIM
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 
 G, M12 = cl.geometry(), f"{fmt_dia(cl.HOLE_CLR)} (M12)"
-ANGLE = "1×1×3/16in angle"
+ANGLE, SIDE_ANGLE = "1×1×3/16in angle", "1-1/4×1-1/4×3/16in angle"
 UP = t.IBC_BC_CLEAT_T + t.IBC_FRONT_BAR_W                     # an L-cleat's front plate, its underside to the bar's top
 SCREW_Z = t.IBC_FRONT_BAR_W / 2
-LEG = t.STEEL_ANGLE_LEG
+LEG, SIDE_LEG = t.STEEL_ANGLE_LEG, t.SIDE_ANGLE_LEG
 
 
 class Sheet(S.Sheet):
@@ -170,25 +170,26 @@ def sheet2():
     v.dh(a, b, 352, fmt_stock(LEG), ref=d)
     v.dv(448, d - D.RP1_DOWN, d, fmt_mm(D.RP1_DOWN), ref=(a + LEG / 2, a))
     s.text(469, 278, "TAB face", fs=6.4, ha="center", color=C_DIM)
-    plate(s, 250, 240 - 10, 6, "SIDE-PANEL L-BRACKET", f"{ANGLE} · {fmt_mm(cl.SIDE_BRK_H)} long · ×{G['n_side_brk']}")
-    s.text(250, 216, f"1× {fmt_dia(N.PRUN_HOLE_D)} + 90° csk (M6 flat-head) — SP1 board fixing, mid-length, centered on the leg; {ANGLE} stock\n"
+    plate(s, 250, 240 - 10, 6, "SIDE-PANEL L-BRACKET", f"{SIDE_ANGLE} · {fmt_mm(cl.SIDE_BRK_H)} long · ×{G['n_side_brk']}")
+    s.text(250, 216, f"1× {fmt_dia(N.PRUN_HOLE_D)} + 90° csk (M6 flat-head) — SP1 board fixing, mid-length, {fmt_mm(t.SP1_HOLE_IN)} from the heel; {SIDE_ANGLE} stock\n"
            f"screw leg: 2× ¼in flat-head thread-cutting (SP2, drilled in place)", fs=6.8)
     x, y, z = D.SP_X, YN - t.STEEL_ANGLE_T, D.SP_Z
     h = cl.SIDE_BRK_H
     e = s.view(262, 132, 42, 42, 1, x - 8, y - 8, "END SECTION", look="top")
     e.cut(z + h / 2 - 3, only=("sp-angle",), fasteners=False)
-    e.dh(x, x + LEG, 130, fmt_in(LEG), ref=y, above=False)
-    e.dv(258, y, y + LEG, fmt_in(LEG), ref=x)
+    e.dh(x, x + SIDE_LEG, 130, fmt_in(SIDE_LEG), ref=y, above=False)
+    e.dv(258, y, y + SIDE_LEG, fmt_in(SIDE_LEG), ref=x)
     v, (a, b, c, d) = face(s, "sp-angle", 344, 126, "far")
     holes(v, 6, "SP1")
     v.dv(334, c, d, fmt_mm(d - c), ref=a)
-    v.dv(384, c, z, fmt_mm(z - c), ref=(b, x + LEG / 2), right=True)
-    s.text(357, 117, "landing (drilled)\nleg — face", fs=6.4, ha="center", color=C_DIM)
+    v.dh(x, x + t.SP1_HOLE_IN, 122, fmt_mm(t.SP1_HOLE_IN), ref=c, above=False)
+    v.dv(384, c, z, fmt_mm(z - c), ref=(b, x + t.SP1_HOLE_IN), right=True)
+    s.text(357, 113, "landing (drilled)\nleg — face", fs=6.4, ha="center", color=C_DIM)
     v, (a, b, c, d) = face(s, "sp-angle", 424, 126, "left")
     holes(v, 6, "SP2")
     v.dv(414, c, d, fmt_mm(d - c), ref=a)
-    v.lead(y + (t.STEEL_ANGLE_T + LEG) / 2 + 4, z + h / 4 + 3, 466, 176, f"2× {fmt_dia(t.SP2_CLEAR_D)} (F) + 82° csk to\n{fmt_dia(t.SP2_SCREW_HEAD_D)} (SP2), {fmt_mm(h / 4)} from each\n"
-           f"end, {fmt_mm((t.STEEL_ANGLE_T + LEG) / 2)} from the heel;\n#1 pilot on through the post\nwall — drilled in place", va="top")
+    v.lead(y + (t.STEEL_ANGLE_T + SIDE_LEG) / 2 + 4, z + h / 4 + 3, 466, 176, f"2× {fmt_dia(t.SP2_CLEAR_D)} (F) + 82° csk to\n{fmt_dia(t.SP2_SCREW_HEAD_D)} (SP2), {fmt_mm(h / 4)} from each\n"
+           f"end, {fmt_mm((t.STEEL_ANGLE_T + SIDE_LEG) / 2)} from the heel;\n#1 pilot on through the post\nwall — drilled in place", va="top")
     s.text(437, 117, "screw leg — face", fs=6.4, ha="center", color=C_DIM)
     bar(s, 125, 110)
     s.notes(N.PLATES_2)

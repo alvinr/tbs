@@ -197,7 +197,7 @@ def sheet2():
     head(s, "PUMP-RUN SUPPORT BOARDS — MOUNTING DETAILS", "Detail A: flush-mount L-bracket section · Detail B: P-clip · fabrication schedule")
     k = 1.6
     bz = b["brackets"][0][2]
-    xp, yw, face, a, leg = cp.SB_X0, b["back_yd"], b["face_yd"], t.STEEL_ANGLE_T, t.STEEL_ANGLE_LEG
+    xp, yw, face, a, leg = cp.SB_X0, b["back_yd"], b["face_yd"], t.STEEL_ANGLE_T, t.SIDE_ANGLE_LEG
     v = s.view(76, 262, 122 * k, 74 * k, k, xp - 56, yw - 14, look="top")
     X, Y = (lambda q: 76 + (q - xp + 56) * k), (lambda q: 262 + (q - yw + 14) * k)
     s.title(X(xp + 5), 398, "DETAIL A — L-BRACKET FLUSH-MOUNT — PLAN SECTION (near wall; far wall mirrored)")
@@ -206,9 +206,9 @@ def sheet2():
     v.text(xp - 25, yw + 25, f"post\n{fmt_mm(cp.S)}", fs=6.6)
     v.text(xp + 50, yw + 12.5, "18mm ply", fs=7, color="#5C4A28", bg=True)
     v.lead(xp + 3, yw + 17, X(xp + 22), Y(yw + 50), f"screw leg {fmt_in(a)} thick — 2× 1/4in flat-head\nthread-cutting to the post, CSK flush (SP2)", relpos=(0, 0.4), **e)
-    v.lead(xp + leg / 2 + 8, face + 1, X(xp + 40), Y(yw + 36), "pronged tee-nut\n(captive in ply)", relpos=(0, 0.4), color="#5A5E68", **e)
+    v.lead(xp + t.SP1_HOLE_IN + 8, face + 1, X(xp + 40), Y(yw + 36), "pronged tee-nut\n(captive in ply)", relpos=(0, 0.4), color="#5A5E68", **e)
     v.lead(xp + leg - 3, yw - a / 2, X(xp + 40), Y(yw - 24), f"landing leg {fmt_in(leg)}\n(ply bolts here, SP1)", relpos=(0, 0.6), **e)
-    v.lead(xp + leg / 2, yw - a - 0.5, X(xp - 12), Y(yw - 24), f"M6 × {t.SP1_SCREW_L} flat-head screw\n(countersunk in leg, SP1)", ha="right", relpos=(1, 0.6), **e)
+    v.lead(xp + t.SP1_HOLE_IN, yw - a - 0.5, X(xp - 12), Y(yw - 24), f"M6 × {t.SP1_SCREW_L} flat-head screw\n(countersunk in leg, SP1)", ha="right", relpos=(1, 0.6), **e)
     v.lead(xp - 1, yw + 0.3, X(xp - 58), Y(yw - 6), "ply back face FLUSH\nwith post wall-side face", ha="right", relpos=(1, 0.5), color=PLY_INK, **e)
     v.line([xp - 54, xp + 64], [yw, yw], color=PLY_INK, lw=0.7, ls=(0, (6, 3)), zorder=12)
     v.dv(X(xp + 78), yw, face, fmt_mm(cp.EQT), ref=xp + 66)

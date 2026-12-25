@@ -1626,6 +1626,8 @@ SKID_BLOCK_SCREW_BITE = round(SKID_BLOCK_SCREW_L - EQPANEL_T, 1)   # 32.8 — th
 SKID_BLOCK_SCREWS    = 2            # per block
 assert SKID_BLOCK_SCREW_BITE >= 25, "skid block screws: >= 25mm bite in the block"
 ACC_CRADLE_W, ACC_CRADLE_H = 64, 100   # ACC-02 cradle block footprint on the skid ply, X × Z (mm)
+ACC_SLOT_H = 16                        # band-clamp slot height (the 1/2in band + ~1.5mm each side) in the cradle block and the pump shirt (mm)
+ACC_CRADLE_SLOT_IN, ACC_CRADLE_SLOT_D = 8, 5   # cradle slot: ply left in front of it · its own depth, off the block's front face (mm)
 HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T = 12.7, 0.8   # worm-drive band clamp, 1/2in band (mm)
 PLY_RHO_KG_M3 = 600    # exterior plywood density (kg/m³)
 PUMP_D       = 114     # pump protrusion from panel face in -X direction (mm) — real Shurflo 2088 height (4.5"); was 100
@@ -1809,6 +1811,7 @@ PWP_SV01_Z        = 1610                          # SV-01 valve-center Z — rai
 # ── Filter-skid panel layout (2026-08-04 reorg) — single-sourced so the 2D panel diagrams match water.skp ──
 PWP_PANEL_X0      = 2780                          # ply left edge (low X)
 PWP_PANEL_X1      = 4520                          # ply right edge (high X, walkway side) — one straight edge, 3mm short of the BR combined corner plate (asserted below)
+PWP_JOINT_X        = 3470         # butt joint between the wall backing's two halves: between the F-01 and F-02 standoffs, clear of every block and clip on the board
 PWP_PANEL_Z0      = 200                           # ply bottom edge (Z AFF) — extended DOWN onto the near-walkway cantilever
 #   wall-plate tops (Z200) so the low runs (tray-sump suction Z230, the corridor drops) clip to the ply, not the bare wall
 PWP_PANEL_H       = TOP_RAIL_Z0 - PWP_PANEL_Z0    # 2128 — ply backing height (Z 200 → the near top side rail underside); full face, cut as 2 butt-jointed halves
@@ -2197,6 +2200,8 @@ M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
 # CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (3/4 × 1-1/2in bar) ↔ front upright (sized as the W1 ring welds).
 IBC_WELD_LEG = {"W1": 3, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
 IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
+W7_PLY_CHAMFER = 6       # 45° chamfer down both back edges of the rear panel, over the W7 fillets (mm)
+CJ_BACK_CHAMFER = 4      # 45° chamfer on the CJ rear backing plate's bottom edge, over the W1 fillet on the rail (mm)
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
 # platform-beam OUTER end at the side wall (renamed from IBC_WBKT_* 2026-08-15:
 # the name misread as the IBC wall hanger, but this is the film-plane corner seat;
@@ -2323,6 +2328,8 @@ PROC_TRAY_DRAIN_YD = PROC_TRAY_YD_NEAR  # = 80mm — at the near rim (low edge o
 
 STEEL_ANGLE_LEG    = 25.4         # 1×1×3/16in steel equal-leg angle — leg (mm); the plywood mounting-bracket stock (bracket-angle-stock)
 STEEL_ANGLE_T      = 4.8          # 1×1×3/16in steel angle — leg thickness (mm)
+SIDE_ANGLE_LEG     = 31.75        # 1-1/4×1-1/4×3/16in equal-leg angle — leg (mm); the side-board L-brackets (side-bracket-angle), same thickness as STEEL_ANGLE_T
+SP1_HOLE_IN        = 20           # SP1 hole center from the bracket's heel (the post face): the tee-nut flange sits wholly on the ply at both posts (mm)
 # SP2 — IBC side-post L-bracket screws: McMaster 92485A705, 1/4in × 3/4in 82° flat-head thread-cutting (Type F, 410 SS) into a
 # #1-drilled post wall, countersunk flush in the
 # angle leg so the side board butts the leg (IBC frame Sheet 8 Detail D)

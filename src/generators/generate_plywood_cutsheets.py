@@ -28,7 +28,7 @@ from matplotlib.patches import Circle, ConnectionPatch, Rectangle
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
-from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, EP_COL_W, EP_H_HI, BA_H_LO
+from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_JOINT_X, W7_PLY_CHAMFER, PWP_PANEL_H, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, EP_COL_W, EP_H_HI, BA_H_LO
 import generate_corridor_water_panel as cwp                    # noqa: E402  (corridor ply piece dims — single source)
 from tbs_constants import BA_PACK_W, BA_D  # noqa: E402
 from tbs_constants import APRON_LIP_DROP, HP_JAMB_YD_L, HP_STILE_YD0, HP_FIXED_BOX_YD1  # noqa: E402
@@ -51,7 +51,8 @@ def _r5dn(v): v = round(v); return v - v % 5   # between-members boards shrink D
 
 # ── derived cut dimensions (geometry-driven → from tbs_constants; cannot drift) ─────────────
 PINHOLE_W = PWP_PANEL_X1 - PWP_PANEL_X0                  # 1740 — pinhole-wall panel width (X span)
-PINHOLE_HALF = _r5up(PINHOLE_W / 2)                      # 870  — blank for each of 2 butt-jointed halves, trimmed to the 1740 face
+PINHOLE_L = _r5up(PWP_JOINT_X - PWP_PANEL_X0)             # 690  — the wall backing's two butt-jointed pieces, joint clear of the blocks and standoffs
+PINHOLE_R = _r5up(PWP_PANEL_X1 - PWP_JOINT_X)            # 1050
 # Pull-out apron (lighttrap model = authoritative): a FIXED full-width base + 2 removable corner strips
 # + 2 lip battens B1 + 2 strip battens B2. The cut sheet carries each bounding BLANK (rounded up); the 45° chamfer / lip
 # lap / cam-latch holes are dimensioned on hingepanel Sheet 16.
@@ -123,7 +124,7 @@ GROUPS = [
     dict(gid="A", thick=18, grade='23/32" RTD Southern Yellow Pine exterior sheathing',
          sku="Home Depot 303564747", stock=STOCK_8x4, parts=[
         dict(key="corridor-panel-ply-18", stock=STOCK_8x4, pieces=[
-            ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe {fmt_dia(2 * cwp.HOLE_R_PIPE)} / cable {fmt_dia(2 * cwp.HOLE_R_CABLE)}, positions on the panel-layout spine views)"),
+            ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; both back edges chamfered {W7_PLY_CHAMFER}mm × 45°; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe {fmt_dia(2 * cwp.HOLE_R_PIPE)} / cable {fmt_dia(2 * cwp.HOLE_R_CABLE)}, positions on the panel-layout spine views)"),
             ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill beside them); stepped up at the rear-panel end into a tab for the X1 riser, top edge notched for the X1 check valve"),
             ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
             ("Drain-riser lower spine cleat", cwp.SPINE_CLEAT_W, 100, len(cwp.LOW_SPINE_CLEAT_Z), "lower spine → rear panel cleats"),
@@ -132,11 +133,12 @@ GROUPS = [
             ("Mouth spine rear cleat", cwp.MOUTH_CLEAT[0], cwp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
-            ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cwp.SHIRT_HOLES)} drilled clearance holes"),
+            ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cwp.SHIRT_HOLES)} drilled clearance holes + {len(cwp.ACC_SHIRT_SLOTS)} band-clamp slots"),
             ("Shirt standoff cleat strip", cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H, 1, f"one {cwp.SHIRT_CLEAT_W}×{cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H} strip, cut to {cwp.SHIRT_CLEAT_N}× {cwp.SHIRT_CLEAT_H}mm, glued in pairs into {cwp.SHIRT_CLEAT_N // cwp.SHIRT_CLEAT_PLIES} two-ply shirt-to-rear-panel spacer blocks"),
         ]),
         dict(key="pinhole-panel-ply-18", stock=STOCK_8x4, npieced=2, pieces=[
-            ("Pinhole backing half", PINHOLE_HALF, PWP_PANEL_H, 2, f"3× Big Blue filters + P-04/SV-02/DV-02 skid row + the low runs (sump suction, corridor drops); 2 halves butt-jointed → the full {PINHOLE_W}×{PWP_PANEL_H} face (>1219 stock width)"),
+            ("Pinhole backing, EP side", PINHOLE_L, PWP_PANEL_H, 1, f"3× Big Blue filters + P-04/SV-02/DV-02 skid row + the low runs (sump suction, corridor drops); 2 pieces butt-jointed at X{PWP_JOINT_X} → the full {PINHOLE_W}×{PWP_PANEL_H} face (>1219 stock width)"),
+            ("Pinhole backing, IBC side", PINHOLE_R, PWP_PANEL_H, 1, "the other piece of the wall backing: F-02, F-03, SV-02, DV-02 and ACC-02 mount on it"),
             ("Pipe-clip standoff blocks", 40, 40, 1, "one 40×40mm block under EVERY water-pipe P-clip (18mm, stacked or cut to depth for the wider standoffs) — cut from this group's OFFCUTS, no extra stock"),
         ]),
         dict(key="panel-bottom-apron", stock=STOCK_8x4, pieces=[
@@ -175,7 +177,7 @@ GROUPS = [
 ]
 
 # dims that DERIVE from a tbs_constants value (shown with a ᴰ marker in the schedule)
-_DERIVED = {APR_LIP_FAR_W, APR_B2_FAR_W, *APR_PIV_LEAF, *APR_PIV_FIXED, PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
+_DERIVED = {APR_LIP_FAR_W, APR_B2_FAR_W, *APR_PIV_LEAF, *APR_PIV_FIXED, PINHOLE_W, PINHOLE_L, PINHOLE_R, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
             SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H, em.EP_SPLASH_D, em.EP_LIP_H, em.EP_LIP_D, em.EP_XM_W, em.EP_FASCIA_H, em.EP_MPPT_XM_H,
             BA_PACK_W, BA_D,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,

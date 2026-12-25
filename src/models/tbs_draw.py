@@ -103,7 +103,7 @@ def _mute_ctx(mute, alpha):
         return (_CTX_MUTE, _CTX_ALPHA if _CTX_ALPHA is not None else alpha)
     return (_CTX_MUTE if mute is None else mute, _CTX_ALPHA if alpha is None else alpha)
 def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, mute=None,
-             holes=None, hole_axis=None, cutouts=None):
+             holes=None, hole_axis=None, cutouts=None, outline=None):
     """Generate Ruby to create a named box group inside the `ents` context.
 
     Parameters are in mm. x, y, z: origin corner (min X, min Yd, min Z).
@@ -123,20 +123,19 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
     `cutouts` routes RECTANGULAR openings through the same thin axis: each `(a0, a1, b0, b1)` in the same
     in-plane world coords as `holes`.  One reaching (or within 5mm of) a panel edge is cut to that edge as a
     notch, so a single sheet carries every routed window instead of being drawn as strips.
+
+    `outline` replaces the plan rectangle with an (x, y) polygon of the same extent (a chamfered long edge).
     """
     mute, alpha = _mute_ctx(mute, alpha)
     # Sum in millimeters first, then render each corner with the `.mm` suffix.
-    x0, y0, z0 = mm(x), mm(y), mm(z)
-    x1, y1 = mm(x + w), mm(y + d)
-    h_mm = mm(h)
+    z0, h_mm = mm(z), mm(h)
 
+    corners = ", ".join(f"[{mm(px)},{mm(py)},{z0}]" for px, py in outline or ((x, y), (x + w, y), (x + w, y + d), (x, y + d)))
     lines = [
         f'  # {name}',
         f'  grp = ents.add_group',
         f'  grp.name = "{name}"',
-        f'  face = grp.entities.add_face('
-        f'[{x0},{y0},{z0}], [{x1},{y0},{z0}], '
-        f'[{x1},{y1},{z0}], [{x0},{y1},{z0}])',
+        f'  face = grp.entities.add_face({corners})',
         f'  face.reverse! if face.normal.z < 0',
         f'  face.pushpull({h_mm})',
     ]

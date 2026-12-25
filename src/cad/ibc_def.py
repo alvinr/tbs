@@ -11,6 +11,7 @@ import math
 
 import borrow                                               # first: it records what the model builders below draw
 import generate_corridor_water_panel as cp
+from generate_walkway_model import cj_back_outline
 import ibc_frame_cutlist as cl
 import kernel as K
 import tbs_constants as t
@@ -256,7 +257,7 @@ def arms(add):
         body = K.cut(K.box(x0, y, z0, x1 - x0, t.RWK_ARM_W, z1 - z0), *(K.box(b - (1 if b <= x0 + 1 else 0), y - 1, z, t.RWK_BEARER_W + (1 if b <= x0 + 1 else 0), t.RWK_ARM_W + 2, 50) for b, z in laps))
         add(f"arm-{k}", "Walkway cantilever arm", body, "steel", "walkway-cantilever-arms", DARK)
         add(f"cj-end-{k}", "CJ end-plate", K.box(x1, c - EPW / 2, EP_Z0, EP, EPW, EP_Z1 - EP_Z0), "steel", "walkway-cantilever-arms", ST)
-        add(f"cj-back-{k}", "CJ rear backing plate", K.box(t.RWK_X_UP + S, c - EPW / 2, BASE + S, EP, EPW, EP_Z1 - BASE - S), "steel", "walkway-cantilever-arms", ST)
+        add(f"cj-back-{k}", "CJ rear backing plate", K.bar([(x, c - EPW / 2, z) for x, z in cj_back_outline(t.RWK_X_UP + S, BASE + S, EP, EP_Z1 - BASE - S)], (0, EPW, 0)), "steel", "walkway-cantilever-arms", ST)
         for i, z in enumerate(t.RWK_J6_BOLT_ZS, 1):
             add(f"cj-sleeve-{k}-{i}", "CJ crush sleeve", sleeve((t.RWK_X_UP + T, c, z), (1, 0, 0), t.IBC_CJ_SLEEVE_OD, t.IBC_CJ_SLEEVE_ID, t.IBC_CJ_SLEEVE_L), "steel", "ibc-wall-sleeve", "#D0D0D8")
         add(f"w8-{k}", "Weld W8", end_weld(0, x1, -1, (y, y + t.RWK_ARM_W, z0, z1), (c - EPW / 2, c + EPW / 2, EP_Z0, EP_Z1), W["W8"]), "steel", "", WELD, make="weld")
@@ -279,19 +280,20 @@ def boards(add):
     add("ply-shirt", "Pump-mount ply shirt", K.box(cp.SHIRT_X, y, zm - 90, e, 75, 180), "plywood", "", PLY, make="context")
     for k in range(cp.SHIRT_CLEAT_PLIES):
         add(f"ply-block-{k + 1}", "Spacer block ply", K.box(cp.SHIRT_X + e + k * e, y, z, e, cp.SHIRT_CLEAT_W, cp.SHIRT_CLEAT_H), "plywood", "", "#E2C79A", make="context")
-    add("ply-rear", "Rear panel", K.box(BX, y, zm - 90, e, 75, 180), "plywood", "", PLY, make="context")
-    L, a, h, y0 = t.STEEL_ANGLE_LEG, t.STEEL_ANGLE_T, cl.SIDE_BRK_H, YN - t.STEEL_ANGLE_T
+    c = t.W7_PLY_CHAMFER
+    add("ply-rear", "Rear panel", K.prism([(BX, y), (BX + e - c, y), (BX + e, y + c), (BX + e, y + 75), (BX, y + 75)], zm - 90, 180), "plywood", "", PLY, make="context")
+    L, a, h, y0 = t.SIDE_ANGLE_LEG, t.STEEL_ANGLE_T, cl.SIDE_BRK_H, YN - t.STEEL_ANGLE_T
     add("sp-angle", "Side-panel L-bracket", K.prism([(SP_X, y0), (SP_X + L, y0), (SP_X + L, y0 + a), (SP_X + a, y0 + a), (SP_X + a, y0 + L), (SP_X, y0 + L)], SP_Z - h / 2, h), "steel", "pump-support-brackets", ST)
-    x, r = SP_X + L / 2, t.TEENUT_M6_FLANGE_D / 2
+    x, r = SP_X + t.SP1_HOLE_IN, t.TEENUT_M6_FLANGE_D / 2
     add("sp-board", "Side board", K.cut(K.box(SP_X + a, YN, SP_Z - 80, 80, e, 160), K.rod((x, YN + e + 1, SP_Z), (0, -1, 0), 3.95, t.TEENUT_M6_L)), "plywood", "", PLY, make="context")
     add("sp-tnut", "M6 tee-nut", K.cut(K.join(K.rod((x, YN + e, SP_Z), (0, 1, 0), r, t.TEENUT_M6_FLANGE_T), K.rod((x, YN + e, SP_Z), (0, -1, 0), 3.75, t.TEENUT_M6_L - t.TEENUT_M6_FLANGE_T)),
                                        K.rod((x, YN, SP_Z), (0, 1, 0), 2.5, 40)), "steel", "tnut-m6", "#8C96A6", make="bought")
 
 
 def board_joints():
-    y, zm, e, a, L = YN + S + cp.SHIRT_SCREW_YD, cp.SHIRT_CLEAT_Z[0] + cp.SHIRT_CLEAT_H / 2, cp.EQT, t.STEEL_ANGLE_T, t.STEEL_ANGLE_LEG
+    y, zm, e, a, L = YN + S + cp.SHIRT_SCREW_YD, cp.SHIRT_CLEAT_Z[0] + cp.SHIRT_CLEAT_H / 2, cp.EQT, t.STEEL_ANGLE_T, t.SIDE_ANGLE_LEG
     J = [Joint("RP3 screw", "90031A201", "wood-screw-8x1-25", (x, y, zm + s * cp.SHIRT_SCREW_DZ), (d, 0, 0), [key], e) for s in (-1, 1) for x, d, key in ((cp.SHIRT_X, 1, "ply-shirt"), (BX + e, -1, "ply-rear"))]
-    J.append(Joint("SP1 screw", "92125A240", "fp-clevis-screw", (SP_X + L / 2, YN - a, SP_Z), (0, 1, 0), ["sp-angle", "sp-board"], a + e, hole=6.6))
+    J.append(Joint("SP1 screw", "92125A240", "fp-clevis-screw", (SP_X + t.SP1_HOLE_IN, YN - a, SP_Z), (0, 1, 0), ["sp-angle", "sp-board"], a + e, hole=6.6))
     return J + [Joint("SP2 screw", "92485A705", "bracket-tek-screws", (SP_X + a, YN - a + (a + L) / 2, SP_Z + s * cl.SIDE_BRK_H / 4), (-1, 0, 0), ["sp-angle"], a, "up-nf", hole=t.SP2_CLEAR_D, wall=T) for s in (-1, 1)]
 
 

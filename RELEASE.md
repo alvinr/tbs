@@ -39,6 +39,10 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **IBC frame and water panel fixes, from the build123d decisions.** W1, W2 and W9 are a fillet in the corner and a flush groove weld where
+  faces line up, each checked on one fillet alone. The side-board brackets are 1-1/4in angle, so every tee-nut sits wholly on its board. The rear
+  panel and the arm's backing plate are chamfered over their welds, three pipe clips moved onto solid board and rigid pipe, the accumulator bands
+  have their slots, and the filter board's joint is at X3470.
 - **Hinged panel, from the build123d decisions.** The center-zone face skins are trimmed to fit (exterior 960 × 2,016mm, notched; interior 1,036 × 2,083mm)
   and now in the 3D models. The thrust collar rises to Z133 to meet its bearing, the bay caps are cut 968.4mm wide, the stay anchor plates are
   drilled Ø17.5, and the apron strip blanks are 170mm high. The far-left rail bracket stays on the wall when the rail lifts out.

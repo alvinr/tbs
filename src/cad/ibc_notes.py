@@ -20,6 +20,7 @@ PRUN_HOLE_D = 6.6                                         # M6 clearance, ISO 27
 FRAME_WEIGHT = int(cl.frame_weight_kg() + 0.5)
 SIDE_GAP = min(t.BLUE_IBC_Y, t.C_WID - (t.IBC_FAR_Y + t.IBC_D))
 (w3_dem, w3_cap), (w4_dem, w4_cap) = (fl.weld_results()[k] for k in ("W3", "W4"))
+w1_sf, w2_sf, w9_sf = (c / d for d, c in fl.corner_weld_results().values())
 
 # the walkway arm
 REACH, GAP = t.RWK_X_UP - t.RWK_X_L, t.RWK_BEARER_XS[1] - t.RWK_BEARER_XS[0] - t.RWK_BEARER_W
@@ -77,16 +78,16 @@ ARM = [
 ]
 
 WELDS = [
-    "WELD SCHEDULE (FILLET, E70xx; §3.5):",
-    f"W1 — Upright ↔ {fmt_in(t.IBC_FRAME_RHS)} SHS ring rail: {t.IBC_WELD_LEG['W1']}mm fillet, ALL-AROUND (×{N_W1} rail ends; min fillet).",
-    f"W2 — Foot plate ↔ upright base: {t.IBC_WELD_LEG['W2']}mm fillet, ALL-AROUND (×4 feet; min fillet).",
+    "WELD SCHEDULE (E70xx; §3.5) — a fillet where there is a corner, a flush flare-groove weld where two faces line up:",
+    f"W1 — Upright ↔ {fmt_in(t.IBC_FRAME_RHS)} SHS ring rail: {t.IBC_WELD_LEG['W1']}mm fillet in the corner inside the ring; flush flare-groove weld where the faces line up (×{N_W1} rail ends; SF {w1_sf:.1f} on the corner fillet alone).",
+    f"W2 — Foot plate ↔ upright base: {t.IBC_WELD_LEG['W2']}mm fillet on the open side of the plate; flush flare-groove weld where the plate edge lines up with the upright (×4 feet; SF {w2_sf:.1f} on one side's fillet alone).",
     f"W3 — Corridor-end (BC-C) cleat front plate ↔ upright FRONT face: {t.IBC_WELD_LEG['W3']}mm fillet along its top + bottom edges, 2 × {fmt_stock(t.IBC_FRAME_RHS)} (the upright width) (×{N_BAR} cleats; SF {w3_cap / w3_dem:.0f}, demand {w3_dem / 1000:.1f} kN).",
     f"W4 — Lashing ring ↔ front bar: {t.IBC_WELD_LEG['W4']}mm fillet, ALL-AROUND the ring base (×{cl.N_LASH_RINGS} rings; SF {w4_cap / w4_dem:.1f} vs strap WLL {w4_dem / 1000:.1f} kN).",
     f"W5 — Wall-hanger L-cleat ↔ inside plate: {t.IBC_WELD_LEG['W5']}mm fillet (×{N_BAR} hangers; the bar is SCREWED to the L-cleat's front plate — BC-W self-drillers — not welded).",
     f"W6 — Ribbon cross-beam ↔ walkway bearer: {t.IBC_WELD_LEG['W6']}mm fillet, both ends (×{G['n_ribbon']} — on the plumbing-corridor ribbon, not the tote frame).",
     f"W7 — Rear-panel L-bracket leg ↔ back upright inboard face: {t.IBC_WELD_LEG['W7']}mm fillet, both leg edges (×{G['n_rear_brk']}, at the shirt spacer-block heights; RP2).",
     f"W8 — Walkway-arm CJ end-plate ↔ arm end: {t.IBC_WELD_LEG['W8']}mm fillet, ALL ROUND (×{G['n_arms']}; the arm weldment, Sheet 5).",
-    f"W9 — Front bottom rail ({fmt_in(t.IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(t.IBC_FRONT_RAIL_H)} bar) ↔ front upright: {t.IBC_WELD_LEG['W9']}mm fillet, ALL-AROUND (×{N_W9} rail ends).",
+    f"W9 — Front bottom rail ({fmt_in(t.IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(t.IBC_FRONT_RAIL_H)} bar) ↔ front upright: {t.IBC_WELD_LEG['W9']}mm fillet on the top + walkway side; flush flare-groove weld on the side in line with the upright (×{N_W9} rail ends; SF {w9_sf:.1f} on the side fillet alone).",
     "Grind zinc back at all weld zones. The side-board L-brackets are screwed with countersunk thread-cutting screws (SP2 — no hot work on the finished frame).",
 ]
 

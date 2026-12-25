@@ -315,7 +315,7 @@ def sheet5():
     e.lead(c - 4, t.RWK_J6_BOLT_ZS[1] + 4, 530, 416, f"2× {fmt_dia(t.M12_CLR_D)} (M12)\non the CL, both\nplates, drilled\nas a pair", fs=6, va="top")
     e.lead(c - 25, D.EP_Z1 + 5, 424, 412, f"post behind\n({fmt_in(SQ)} SHS)", fs=6, ha="right")
     e.lead(c - 26, BASE + 25, 512, 296, "corridor bottom\nframe rail\n(behind) — no\nbolt near it", fs=6, va="top")
-    e.lead(c + 28, BASE + SQ, 424, 272, "REAR BACKING PLATE\nbottom (dashed) — on\nthe bottom-ring X-rail", fs=6, ha="right")
+    e.lead(c + 28, BASE + SQ, 424, 272, f"REAR BACKING PLATE\nbottom (dashed) — on\nthe bottom-ring X-rail;\npost-side edge {fmt_mm(t.CJ_BACK_CHAMFER)}\n× 45° over W1", fs=6, ha="right")
     # half-lap
     b0 = t.RWK_BEARER_XS[1]
     h = s.view(436, 158, 116, 60, 2, b0 - 4, z0 - 2, "HALF-LAP HOLD-DOWN (×4) — SECTION (post crossing, 2:1)", look="far")

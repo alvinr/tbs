@@ -28,6 +28,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+from tbs_constants import SP1_HOLE_IN, STEEL_ANGLE_T, IBC_FRONT_RAIL_H  # noqa: E402
+from ibc_frame_cutlist import SIDE_BRK_H  # noqa: E402
 from tbs_constants import (STRAP_WLL_LB, STRAP_ASSY_WLL_LB, DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
                            CONTAINER_CORRUGATION_DEPTH,
                            IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T,
@@ -188,6 +190,22 @@ def weld_results():
     return {"W4": (STRAP_WLL_N, fillet_cap(IBC_WELD_LEG["W4"], 110)), "W3": (cleat_dem, fillet_cap(IBC_WELD_LEG["W3"], W3_LEN))}
 
 
+def corner_weld_results():
+    """W1 / W2 / W9 where a rail or foot plate meets an upright: only the edges that make a corner take a fillet, the flush
+    ones a flare-groove weld that is not counted. Each is checked on ONE corner fillet alone against the whole forward
+    reaction of a front upright (its 2 bars per tier × 2 tiers, one end each): {mark: (demand N, capacity N)}."""
+    dem = 2 * IBC_FRONT_BAR_N_PER_TIER * weld_results()["W3"][0]
+    return {m: (dem, fillet_cap(IBC_WELD_LEG[m], L)) for m, L in (("W1", IBC_FRAME_RHS), ("W2", IBC_FRAME_RHS), ("W9", IBC_FRONT_RAIL_H))}
+
+
+def side_bracket_results():
+    """Side-board bracket: the WHOLE corridor panel's mass at 3 g on one board's 4 brackets (one board carries a fraction
+    of it), pulling the landing leg off at SP1: (load N, leg bending MPa, SF on A36 yield, SP2 shear N per screw)."""
+    f = 3 * 9.81 * corridor_panel_mass()["total"] / 4
+    s = f * (SP1_HOLE_IN - STEEL_ANGLE_T) / (SIDE_BRK_H * STEEL_ANGLE_T ** 2 / 6)
+    return f, s, FY_A36 / s, f / 2
+
+
 def weld_schedule():
     lines = ["\n########## WELD SCHEDULE (Phase B) ##########",
              f"  {'weld':<40}{'leg':>6}{'demand':>10}{'cap':>10}{'SF':>7}"]
@@ -199,8 +217,12 @@ def weld_schedule():
     lines.append(f"  {f'W3 front plate->upright (2x{fmt_num(IBC_FRAME_RHS)}mm)':<40}{f'{w3}mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
     lines.append(f"  BC-C/BC-W: {IBC_BC_SCREW_N}x #12-14 self-drillers per joint hold the bar in the L (no thrust path).")
     L = IBC_WELD_LEG
-    lines.append(f"  W1 upright<->ring ({L['W1']}mm all-around), W2 foot-plate<->upright ({L['W2']}mm all-around),")
-    lines.append(f"  W5 hanger seat<->pocket ({L['W5']}mm) — minimum practical fillets; restraint load << capacity.")
+    for m, (d, c) in corner_weld_results().items():
+        lines.append(f"  {f'{m} one corner fillet alone':<40}{f'{L[m]}mm':>6}{d:>9.0f}{c:>9.0f}{c/d:>7.1f}")
+    lines.append("  (W1/W2/W9: fillet where there is a corner, flush flare-groove weld where faces line up — the groove is not counted)")
+    lines.append(f"  W5 hanger seat<->pocket ({L['W5']}mm) — minimum practical fillet; restraint load << capacity.")
+    f, sig, sf, v = side_bracket_results()
+    lines.append(f"  side-board bracket (whole panel mass, 3 g, 4 brackets): {f:.0f} N, leg {sig:.0f} MPa -> SF {sf:.1f}; SP2 {v:.0f} N/screw")
     return "\n".join(lines)
 
 
@@ -620,6 +642,9 @@ def report_values():
         "beam_defl_mm": f"{bm['defl']:.1f}",
         "w3_demand_kn": f"{w['W3'][0] / 1000:.1f}",
         "w3_sf": f"{w['W3'][1] / w['W3'][0]:.0f}",
+        **{f"{m.lower()}_sf": f"{c / d:.1f}" for m, (d, c) in corner_weld_results().items()},
+        "corner_weld_demand_kn": f"{corner_weld_results()['W1'][0] / 1000:.1f}",
+        "side_brk_sf": f"{side_bracket_results()[2]:.1f}",
         "w4_demand_kn": f"{w['W4'][0] / 1000:.1f}",
         "w4_sf": f"{w['W4'][1] / w['W4'][0]:.1f}",
         **{f"{k.lower()}_leg": f"{leg} mm" for k, leg in IBC_WELD_LEG.items()},

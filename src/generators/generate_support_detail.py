@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
 
 from tbs_constants import SP1_SCREW_L, SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H
-from tbs_constants import LC_3225T27, STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L, SP2_PILOT_D, SP2_CLEAR_D, DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
+from tbs_constants import LC_3225T27, SIDE_ANGLE_LEG, SP1_HOLE_IN, STEEL_ANGLE_T, SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L, SP2_PILOT_D, SP2_CLEAR_D, DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock, _data_per_pt
 from tbs_title_block import title_block
 import generate_corridor_water_panel as cp
@@ -52,7 +52,7 @@ EQT = cp.EQT                               # 18mm ply
 S = cp.S                                   # 50.8mm post (2×2×0.120 RHS)
 RP = cp.RP                                 # 10.5mm  (Ø21 riser)
 YD_NEAR, YD_FAR = cp.YD_NEAR, cp.YD_FAR    # corridor side walls
-LT, LL, LH = STEEL_ANGLE_T, STEEL_ANGLE_LEG, cp.SB_BRK_H   # 1×1×3/16 angle thickness / leg / bracket height
+LT, LL, LH = STEEL_ANGLE_T, SIDE_ANGLE_LEG, cp.SB_BRK_H   # 1-1/4×1-1/4×3/16 angle thickness / leg / bracket height
 TEK_PER_BRACKET = 2                        # 1/4in flat-head thread-cutting screws per L-bracket (SP2)
 BOARDS = cp.support_board_specs()          # the 3D builder's own list — far-lower, near-lower, near-upper, far-upper
 SHEET1_ORDER = ("far", "far-upper", "near", "near-upper")   # grouped by wall on Sheet 1
@@ -280,7 +280,7 @@ def draw_sheet1():
     draw_notes(ax_n, [
         "NOTES:",
         f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(bw)} long to fit between the bracket screw legs in the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
-        f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
+        f"2. {n_brk} steel L-brackets in all — one-piece 1-1/4×1-1/4×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
         f"3. {n_clips} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions — screw holes set out on Sheet 3; pipes are drawn over their clamped length.",
         f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(by['far-upper']['run_clips'])} flush P-clips." if "far-upper" in by else "4. —",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(cp.DSW_H)}×{fmt_mm(cp.DSW_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
@@ -325,7 +325,7 @@ def draw_flush_section(ax):
     ax.text(px1 + 92, yd_back + EQT / 2, "18mm ply", ha="center", va="center",
             fontsize=6.6, color="#5C4A28", zorder=6, **FONT)
 
-    # L-bracket: ONE piece of 1×1×3/16 angle — screw leg on the post inner X-face + landing leg behind the ply
+    # L-bracket: ONE piece of 1-1/4×1-1/4×3/16 angle — screw leg on the post inner X-face + landing leg behind the ply
     ax.add_patch(Polygon([(px1, yd_back - LT), (px1 + LL, yd_back - LT), (px1 + LL, yd_back), (px1 + LT, yd_back),
                           (px1 + LT, yd_back - LT + LL), (px1, yd_back - LT + LL)], closed=True,
                          facecolor=C_STEEL_D, edgecolor=C_OUT, linewidth=1.2, zorder=5))
@@ -339,7 +339,7 @@ def draw_flush_section(ax):
                          closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.6, zorder=10))
     # fastener (our conventional #30 ply-mount joint, SP1): M6 FLAT-HEAD (ISO 10642) machine screw from the
     # landing-leg side → captive pronged TEE-NUT in the ply corridor face.  Screw clamps leg→ply.
-    bx = px1 + LT + (LL - LT) / 2                  # mid of the landing leg's free length, clear of the screw leg
+    bx = px1 + SP1_HOLE_IN                          # from the post face: the tee-nut flange clears the board's end
     # shank through the landing leg + into the ply to the tee-nut barrel
     r6 = 2.5                                        # M6 minor radius
     ax.add_patch(Rectangle((bx - r6, yd_back - LT), 2 * r6, SP1_SCREW_L, facecolor=C_CUSH, edgecolor="none", zorder=8))

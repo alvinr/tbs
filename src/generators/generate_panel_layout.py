@@ -41,7 +41,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING
-from tbs_constants import ACC_BODY_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
+from tbs_constants import PWP_JOINT_X, ACC_BODY_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
 from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
@@ -340,7 +340,7 @@ def draw_corridor_panel():
 
     # ── #29 pump-run SIDE SUPPORT BOARDS — edge-on at the near/far corridor walls (this
     #    front-elevation plane cuts through them); each is an 18mm ply board recessed flush on
-    #    TEK-screwed steel L-brackets (SP2), the risers P-clipped to it. NEAR wall = local Yd 0 (lower +
+    #    screwed steel L-brackets (SP2), the risers P-clipped to it. NEAR wall = local Yd 0 (lower +
     #    upper board, the upper backing BV-02/BV-07); FAR wall = local Yd PANEL_W. Z extents from cwp.SB_*.
     SB_T = 18
     for xb, z0b, z1b in ((0, cwp.SB_NEAR_Z[0], cwp.SB_NEAR_Z[1]), (0, cwp.SB_NEAR_UP_Z[0], cwp.SB_NEAR_UP_Z[1]),
@@ -354,7 +354,7 @@ def draw_corridor_panel():
         ax.text(sx(SB_T + 4), sz(z0 + cwp.DSW_H - 4), f"{sw}\nSWITCH\nBOX", ha="left", va="top",
                 fontsize=4.0, color="#4A4F54", fontweight="bold", zorder=10, **FONT)
     leader(ax, sx(SB_T / 2), sz((P05_Z + PUMP_H + P03_Z) / 2), sx(EXIT_L), sz((P05_Z + PUMP_H + P03_Z) / 2),
-           "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)", fs=4.0, color=C_PLY_EC,
+           "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nscrewed\nL-brackets)", fs=4.0, color=C_PLY_EC,
            ha="right", va="center", font=FONT)
     ax.text(sx(CORRIDOR_W + 8), sz(cwp.SB_FAR_Z[0] + 120), "FAR SIDE\nSUPPORT BOARDS\n(edge-on)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
@@ -376,6 +376,8 @@ def draw_corridor_panel():
             fontsize=7, color="white", fontweight="bold", zorder=8, **FONT)
     rect(ACC_YD - ACC_OD / 2 - HOSE_CLAMP_BAND_T, ACC_Z + ACC_BODY_H / 2 - HOSE_CLAMP_BAND_W / 2, ACC_OD + 2 * HOSE_CLAMP_BAND_T,
          HOSE_CLAMP_BAND_W, C_STEEL, C_FRAME, lw=0.6, zorder=7)            # worm-drive band clamp → through the shirt
+    for y0, y1, z0, z1 in cwp.ACC_SHIRT_SLOTS:                              # its two slots, behind the body
+        ax.add_patch(mpatches.Rectangle((sx(y0 - PANEL_YD), sz(z0)), y1 - y0, z1 - z0, fc="none", ec=C_OUT, lw=0.8, ls=(0, (3, 1.5)), zorder=8))
     ax.text(sx(ACC_YD), sz(ACC_Z + ACC_LEN / 2 - 40),
             f"{fmt_dia(ACC_OD)}", ha="center", va="center",
             fontsize=5, color="white", zorder=8, **FONT)
@@ -519,7 +521,7 @@ def draw_corridor_panel():
     leader(ax,
            sx(ACC_YD - ACC_OD / 2), sz(ACC_Z + ACC_LEN / 2),
            sx(EXIT_L), sz(ACC_Z + ACC_LEN / 2 + 60),
-           f"ACC-01: 0.75L ACCUM.\n{fmt_dia(ACC_OD)} × {fmt_mm(ACC_LEN)}\nband clamp through the shirt",
+           f"ACC-01: 0.75L ACCUM.\n{fmt_dia(ACC_OD)} × {fmt_mm(ACC_LEN)}\nband clamp through two\n{fmt_num(cwp.ACC_SHIRT_SLOTS[0][1] - cwp.ACC_SHIRT_SLOTS[0][0])} × {fmt_mm(cwp.ACC_SHIRT_SLOTS[0][3] - cwp.ACC_SHIRT_SLOTS[0][2])} slots in the shirt",
            fs=5.5, color=C_BLUE_EC, ha="right", va="center", font=FONT)
     pump_front_x = cwp.PXC - cwp.PVB_R
 
@@ -782,10 +784,11 @@ def draw_pinhole_panel():
         pw_rect(x0, PWP_ACC2_Z0 + 28 - cwp.RP, ACC_PORT_L, 2 * cwp.RP, C_PIPE_FILL, C_PIPE_EC, lw=0.5, zorder=7)
     pw_rect(PWP_ACC2_X - cwp.ACC_R - HOSE_CLAMP_BAND_T, PWP_ACC2_Z0 + ACC_BODY_H / 2 - HOSE_CLAMP_BAND_W / 2,
             2 * (cwp.ACC_R + HOSE_CLAMP_BAND_T), HOSE_CLAMP_BAND_W, C_STEEL, C_FRAME, lw=0.6, zorder=7)   # band clamp → cradle block
+    ax_p.plot([pwx(PWP_JOINT_X)] * 2, [pwz(PWP_PANEL_Z0), pwz(PWP_PANEL_Z0 + PWP_PANEL_H)], color=C_PLY_EC, lw=0.8, ls=(0, (6, 3)), zorder=3)   # butt joint
     pw_text(PWP_ACC2_X, PWP_ACC2_Z0 + 120, "ACC-02", ha="center", va="center", fontsize=7, color=C_BROWN_EC, fontweight="bold", zorder=8)
-    pw_text(PWP_ACC2_X, PWP_ACC2_Z0 + 66, "RECYCLE\nSPRAY", ha="center", va="center", fontsize=5, color=C_BROWN_EC, zorder=8)
+    pw_text(PWP_ACC2_X, PWP_ACC2_Z0 + 40, "RECYCLE\nSPRAY", ha="center", va="center", fontsize=5, color=C_BROWN_EC, zorder=8)
     leader(ax_p, pwx(PWP_ACC2_X), pwz(PWP_ACC2_Z0), pwx(PWP_ACC2_X) + 40, pwz(460),
-           "ACC-02 pulsation damper\n(P-02 in corridor → ACC-02\n→ BV-05 spray selector)",
+           "ACC-02 pulsation damper\n(P-02 in corridor → ACC-02\n→ BV-05 spray selector);\nband clamp through a slot\nin its cradle block",
            fs=6, color=C_BROWN_EC, ha="left", va="center", font=FONT)
 
     # ════════════════════════════════════════════════════════════════
@@ -928,7 +931,7 @@ def draw_pinhole_panel():
     notes = [
         "PINHOLE WALL FILTER SKID — TRAY-DRAIN RECYCLE + FILTER TRAIN:",
         "1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd≈0),"
-        f" X={PWP_PANEL_X0}–{PWP_PANEL_X1}, Z={PWP_PANEL_Z0}–{fmt_mm(PWP_PANEL_Z0 + PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply).",
+        f" X={PWP_PANEL_X0}–{PWP_PANEL_X1}, Z={PWP_PANEL_Z0}–{fmt_mm(PWP_PANEL_Z0 + PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply), in two pieces butted at X{fmt_mm(PWP_JOINT_X)}.",
         "2. Tray-drain skid row UNDER the filters: P-04 (tray-sump pump) →"
         " SV-02 (pH sample) → 3W-DV-02, on the row line Z≈1312.",
         "3. HORIZONTAL filter bank high on the wall: F-01 (5µm sediment) →"

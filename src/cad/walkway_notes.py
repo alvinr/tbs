@@ -14,7 +14,7 @@ from tbs_constants import (CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, CONTAINER
                            PROC_TRAY_GUTTER_W, PROC_TRAY_SLOPE, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_FAR, PROC_TRAY_YD_NEAR, RAIL_OFF_BOT,
                            RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_BEARER_W, RWK_BEARER_XS, RWK_CLEAT_WALL_BOLTS, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z,
                            RWK_LOCK_TAIL, RWK_SHELF_T, RWK_X_L, RWK_X_R, RWK_X_UP, SOLAR_N, SOLAR_PANEL_L, SOLAR_STOW_X0, SP2_CLEAR_D, SP2_PILOT_D,
-                           SPRAY_BAR_SLIT_W, SPRAY_BAR_SLIT_X, STEEL_ANGLE_LEG, STEEL_ANGLE_T, SWING_LOCK_DEG, WALKWAY_ARM_REACH,
+                           SPRAY_BAR_SLIT_W, SPRAY_BAR_SLIT_X, SIDE_ANGLE_LEG, STEEL_ANGLE_T, SWING_LOCK_DEG, WALKWAY_ARM_REACH,
                            WALKWAY_ARM_REACH_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE,
                            WALKWAY_BRACKET_ARM_Z0, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO,
                            WALKWAY_BRACKET_BOLT_Z_LO_WIDE, WALKWAY_BRACKET_H, WALKWAY_BRACKET_PLATE_W_WIDE, WALKWAY_BRACKET_SPAN, WALKWAY_BRACKET_XS, WALKWAY_END_SEAT_L, WALKWAY_END_SEAT_W, EVAP_STOW_L, WALKWAY_BRACKET_T,
@@ -67,7 +67,7 @@ BOARDS = cp.support_board_specs()
 BOARD = {b["side"]: b for b in BOARDS}
 CLIPS = sum(len(b["clips"] + b["extra_clips"] + b["run_clips"]) for b in BOARDS)
 X0, X1 = cp.SB_X0, cp.SB_X1
-LT, LL, LH = STEEL_ANGLE_T, STEEL_ANGLE_LEG, cp.SB_BRK_H
+LT, LL, LH = STEEL_ANGLE_T, SIDE_ANGLE_LEG, cp.SB_BRK_H
 CUT_MARGIN = 6
 
 
@@ -345,7 +345,7 @@ def b1():
     return [
         "NOTES:",
         f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(BOARDS[0]["w"])} long to fit between the bracket screw legs in the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
-        f"2. {sum(len(b["brackets"]) for b in BOARDS)} steel L-brackets in all — one-piece 1×1×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
+        f"2. {sum(len(b["brackets"]) for b in BOARDS)} steel L-brackets in all — one-piece 1-1/4×1-1/4×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
         f"3. {CLIPS} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions — screw holes set out on Sheet 3; pipes, valves and switches are drawn as they run past each board.",
         f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(BOARD["far-upper"]['run_clips'])} flush P-clips.",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(cp.DSW_H)}×{fmt_mm(cp.DSW_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",

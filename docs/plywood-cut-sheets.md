@@ -47,7 +47,8 @@ continue its stock sheet's cutting order.
 | | | **Total** | **5 sheets** |
 
 Sheets A–D are one SKU, so their parts nest together across subsystems. The pinhole-wall backing is
-wider than a sheet, so it is cut as two butt-jointed halves. Sheet E's UV-white stock yields the
+wider than a sheet, so it is cut as two butt-jointed pieces, 690mm and 1,050mm wide. The joint falls between the F-01 and F-02
+filter standoffs, clear of every block, standoff and pipe clip, and the two solar rest rails bridge it. Sheet E's UV-white stock yields the
 chem-prep work surface, the whole EP ply set and the cooler stowage base: these need only a sealed,
 wipeable face, which the UV coating gives — and the EP's shelf-side lip is the splash wall beside the chem shelf, and moving the base here keeps it off the pine sheets. The pine needs four sheets: the corridor rear board runs up to the
 rear frame rail (so the Circuit-C busbar mounts on its corridor face) and the Blue valve-station side board is cut here too.

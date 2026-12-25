@@ -152,7 +152,7 @@ def boards():
             P.setdefault(p.key, p)
     skid = {p.key: p for p in waterpanel_def.skid()[0]}
     out = {}
-    for label, key in [*PLY_PARTS.items(), ("Pinhole backing half", ("back-1", "back-2"))]:
+    for label, key in [*PLY_PARTS.items(), ("Pinhole backing, EP side", ("back-1",)), ("Pinhole backing, IBC side", ("back-2",))]:
         faces = []
         for body in [P[key].solid] if isinstance(key, str) else [skid[q].solid for q in key]:
             lo, hi = K.bounds(body)

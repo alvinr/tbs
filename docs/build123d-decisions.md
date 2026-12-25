@@ -208,28 +208,28 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Where a rail and an upright share the same face there is no corner for a fillet to sit in.
 - **Choices:** (a) keep the wording; (b) call a fillet where there is a corner and a flush weld where there is none.
 - **Recommendation:** (b): the welder will ask otherwise.
-- **Now:** drawn as (b); the notes keep today's words.
+- **Now:** done: weld table, sheets and report. A fillet goes in the corner and a flush flare-groove weld where faces line up. The groove is not counted for strength: one corner fillet alone holds a front upright's whole forward reaction with a safety factor of 4.1 at W1 and W2, and 3.1 at W9.
 
 ### 12. IBC rear-panel bracket weld (W7): chamfer the plywood
 
 - **Problem:** The 4mm fillet on the bracket's upstand side runs into the corner of the plywood.
 - **Choices:** (a) chamfer the ply; (b) weld only the other edge.
 - **Recommendation:** (a): it keeps the weld as calculated.
-- **Now:** drawn as designed.
+- **Now:** done, on the panel and the cut sheet: 6mm × 45° down both back edges of the rear panel.
 
 ### 13. IBC side-panel tee-nut (SP1): move the hole in
 
 - **Problem:** The hole is 7.9mm from the end of the board, so the tee-nut's Ø19 flange hangs over the edge by about 1.6mm and meets the bracket.
 - **Choices:** (a) move the hole in; (b) notch the board and bracket.
 - **Recommendation:** (a).
-- **Now:** drawn as designed on IBC Frame Sheet 8.
+- **Now:** done, together with 28. The hole is 20mm from the post face at every bracket, 15.2mm from the board end at the front posts, and the tee-nut's Ø19 flange sits wholly on the board.
 
 ### 14. Walkway arm's rear backing plate: chamfer it over the weld
 
 - **Problem:** The plate rests on the bottom rail where the 3mm W1 fillet is, so it cannot sit down flat.
 - **Choices:** (a) chamfer the plate; (b) shorten it; (c) leave that weld edge off.
 - **Recommendation:** (a).
-- **Now:** drawn as designed.
+- **Now:** done: 4mm × 45° on the post side of the bottom edge, well below the bolt holes.
 
 ### 15. Close the light gap at the hinged panel's pivot corner
 
@@ -322,14 +322,14 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Two "P-05 inlet" clips are at Z1300 but the pipe runs at Z1250. The P-03 suction clip (X4964) sits on the flexible jumper instead of rigid pipe.
 - **Choices:** (a) move the two to Z1250 and slide the third toward the walkway; (b) leave them.
 - **Recommendation:** (a).
-- **Now:** drawn where the 3D model has them, so the misses show.
+- **Now:** done. The two P-05 clips are at Z1250 and the P-03 clip is on rigid pipe at X4940. The near-upper board now reaches down to Z1240, so the Z1250 clips screw into solid board.
 
 ### 28. Support boards: move the back-post bracket holes in from the edge
 
 - **Problem:** The holes are 3.3mm from the board edge at the back posts (7.9mm at the front), so an Ø8 tee-nut hole breaks out of the ply. Same cause as decision 13.
 - **Choices:** (a) longer landing leg with the hole further in; (b) through bolts and washers instead of tee-nuts.
 - **Recommendation:** (a), and settle it together with decision 13.
-- **Now:** drawn as designed.
+- **Now:** done. All 16 side-board brackets are the same: 1-1/4 × 1-1/4 × 3/16in angle, 50mm long, with the hole 20mm from the post face (10.6mm from the board end at the back posts). Safety factor 7.9 with the whole corridor panel's weight on one board at 3 g. The wider angle adds $14 to the parts list.
 
 ### 29. Apron pull-out strips: cut the blanks 170mm high, not 155mm
 
@@ -424,14 +424,14 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** The text runs the holding bands through slots in the pump board and cradle block, but no drawing or model has the slots.
 - **Choices:** (a) add them; (b) use a surface strap.
 - **Recommendation:** (a).
-- **Now:** not drawn.
+- **Now:** done. The ACC-02 cradle block has one 5 × 16mm slot; the pump board has two 12 × 16mm slots for ACC-01, beside the spacer blocks. The band has to close on about 5.3in and 5.6in, so the parts list now asks for a clamp that covers both; its part number is still to be found.
 
 ### 42. Filter board: move the joint at X3650
 
 - **Problem:** The joint runs behind the SV-02 block and the F-02 standoff, so their screws straddle it.
 - **Choices:** (a) move the joint; (b) a splice strip behind.
 - **Recommendation:** (a), if the cut sheet allows; otherwise (b).
-- **Now:** drawn as designed.
+- **Now:** done. The joint is at X3470, between the F-01 and F-02 standoffs. The pieces are 690mm and 1,050mm wide and still fit the same plywood sheets, so no splice strip is needed.
 
 ### 43. Fixings nobody has specified: shall I propose them
 

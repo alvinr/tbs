@@ -99,6 +99,7 @@ def geometry():
         "ribbon_L": round(cp.RIBBON_SUP_X[1] - cp.RIBBON_SUP_X[0], 1),   # butts between the long beams' inner faces
         "n_ribbon": len(cp.RIBBON_SUP_YD),
         "angle": (k.STEEL_ANGLE_LEG, k.STEEL_ANGLE_T),
+        "side_angle": (k.SIDE_ANGLE_LEG, k.STEEL_ANGLE_T),
         "arm_L": (k.RWK_X_UP - k.IBC_CJ_PLATE_T) - k.RWK_X_L,       # solid arm: tip (inner long beam) → end-plate
         "n_arms": len(k.RWK_UP_YDS),
         "cj_ep": (k.IBC_CJ_PLATE_W, k.RWK_J6_EP_H, k.IBC_CJ_PLATE_T),
@@ -131,6 +132,7 @@ def members():
     whh = g["wh_plate_h"]
     lh, lv = g["cleat_legs"]
     aL, aT = g["angle"]
+    sL = g["side_angle"][0]
     rw, rt = RIBBON_BAR
     frw, frh = g["front_rail"]
     bw, bt = k.IBC_FRONT_BAR_W, k.IBC_FRONT_BAR_T
@@ -138,10 +140,11 @@ def members():
     A_BAR = bw * bar_d - (bw - 2 * bt) * (bar_d - 2 * bt)
     A_L = lh * CLEAT_T + (lv - CLEAT_T) * CLEAT_T
     A_LEG, A_FP = bar_d * CLEAT_T, lv * CLEAT_T                      # BC-C: leg under the bar + the longer front plate
-    A_ANG = (2 * aL - aT) * aT
+    A_ANG, A_SIDE = (2 * aL - aT) * aT, (2 * sL - aT) * aT
     RHS = f"{fmt_num(S)}×{fmt_num(S)}×3 SHS (2×2×0.120in)"
     BAR = f"{fmt_tube(k.IBC_FRONT_BAR_W, bar_d, k.IBC_FRONT_BAR_T)} RHS"
     ANG = f"1×1×3/16 angle ({fmt_num(aL)}×{fmt_num(aL)}×{fmt_num(aT)})"
+    SIDE_ANG = f"1-1/4×1-1/4×3/16 angle ({fmt_num(sL)}×{fmt_num(sL)}×{fmt_num(aT)})"
     LSEC = f"{fmt_in(CLEAT_T)} ({fmt_num(CLEAT_T)} mm) plate L ({fmt_num(lh)}×{fmt_num(lv)})"
     SCR = f"{k.IBC_BC_SCREW_N}× Ø{SCREW_CLR:g} (15/64in drill) for #12-14 × ¾in self-drillers"
     A500, A36 = "A500 Gr.B", "A36"
@@ -194,9 +197,9 @@ def members():
         Member("Rear-panel bracket (RP)", ANG, A36, f"{REAR_BRK_H} mm long", g["n_rear_brk"],
                "leg welded to the back upright (RP2 / W7), upstand drilled Ø6.8 for the RP1 screw (Plate 5)",
                (("Rear-panel bracket (1×1×3/16 angle)", (aL, aL, REAR_BRK_H), g["n_rear_brk"]),), _kg(A_ANG, REAR_BRK_H)),
-        Member("Side-panel L-bracket (SP)", ANG, A36, f"{SIDE_BRK_H} mm long", g["n_side_brk"],
+        Member("Side-panel L-bracket (SP)", SIDE_ANG, A36, f"{SIDE_BRK_H} mm long", g["n_side_brk"],
                "2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6)",
-               (("Support L-bracket (*", (aL, aL, SIDE_BRK_H), g["n_side_brk"]),), _kg(A_ANG, SIDE_BRK_H)),
+               (("Support L-bracket (*", (sL, sL, SIDE_BRK_H), g["n_side_brk"]),), _kg(A_SIDE, SIDE_BRK_H)),
         Member("Ribbon cross-beam", f"{rw}×{rt} flat bar", A36, f"{fmt_num(g['ribbon_L'])} mm", g["n_ribbon"],
                "butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9)",
                ((f"Ribbon support cross-beam (welded {rw}x{rt} flat bar)", (g["ribbon_L"], rw, rt), g["n_ribbon"]),),
@@ -235,7 +238,7 @@ def members():
                g["n_arms"], f"welded to the arm end (W8); 2× Ø{fmt_num(k.M12_CLR_D)} on the CL (frame Sheet 5)",
                (("RWk CJ end-plate*", g["cj_ep"], g["n_arms"]),), _kg(g["cj_ep"][0] * g["cj_ep"][1], k.IBC_CJ_PLATE_T), False),
         Member("CJ rear backing plate", f"{fmt_in(k.IBC_CJ_PLATE_T)} plate", A36, "×".join(fmt_num(v) for v in g["cj_bp"][:2]) + f" mm × {fmt_in(k.IBC_CJ_PLATE_T)}",
-               g["n_arms"], f"behind the front upright, rests on the bottom-ring X-rail; 2× Ø{fmt_num(k.M12_CLR_D)} (frame Sheet 5)",
+               g["n_arms"], f"behind the front upright, rests on the bottom-ring X-rail, its post-side bottom edge chamfered {k.CJ_BACK_CHAMFER} mm × 45° over the W1 weld; 2× Ø{fmt_num(k.M12_CLR_D)} (frame Sheet 5)",
                (("RWk CJ backing plate*", g["cj_bp"], g["n_arms"]),), _kg(g["cj_bp"][0] * g["cj_bp"][1], k.IBC_CJ_PLATE_T), False),
         Member("CJ crush sleeve", f"{fmt_in(k.IBC_CJ_SLEEVE_OD)} OD DOM tube", "steel", f"{fmt_num(g['cj_sleeve_L'])} mm",
                g["n_cj_bolts"], f"{fmt_dia(k.IBC_CJ_SLEEVE_OD)}/{fmt_dia(k.IBC_CJ_SLEEVE_ID)} (1in × 0.188in wall, the WH sleeve stock); inside the front "
@@ -298,11 +301,11 @@ def stock_summary():
     g = geometry()
     shs = [g["upright_L"]] * 4 + [g["rail_yd_L"]] * 3 + [g["rail_x_L"]] * 4
     bars = [g["near_bar_L"]] * (g["n_bars"] // 2) + [g["far_bar_L"]] * (g["n_bars"] // 2)
-    ang = [REAR_BRK_H] * g["n_rear_brk"] + [SIDE_BRK_H] * g["n_side_brk"]
     return [
         (f"{fmt_num(g['S'])}×{fmt_num(g['S'])}×3 SHS (uprights + rings)", shs, TUBE_STICK_FT),
         (f"{fmt_tube(k.IBC_FRONT_BAR_W, g['bar_d'], k.IBC_FRONT_BAR_T)} RHS (front bars)", bars, TUBE_STICK_FT),
-        ("1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock)", ang, 5),
+        ("1×1×3/16 angle (rear-panel brackets; bracket-angle-stock)", [REAR_BRK_H] * g["n_rear_brk"], 5),
+        ("1-1/4×1-1/4×3/16 angle (side-panel brackets; side-bracket-angle)", [SIDE_BRK_H] * g["n_side_brk"], 3),
         (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", [g["ribbon_L"]] * g["n_ribbon"], 3),
         (f"{fmt_shape(k.RWK_ARM_W, k.RWK_AH)} solid bar (walkway cantilever arms)", [g["arm_L"]] * g["n_arms"], 3),
     ]

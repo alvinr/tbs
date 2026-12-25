@@ -267,9 +267,9 @@ skid run as a flat ribbon under the right-walkway grate. Routing detail is in th
 proud of its back face. SV-02, 3W-DV-02 and ACC-02 each sit on an 18mm-ply offcut block that is glued and
 screwed to the skid from the ply's back face before the skid is hung (2 × #8 × 2in flat heads, countersunk
 flush). The blocks back the valves against their handles; the valves are held by the P-clips on their own
-pipes beside them. Each accumulator is held by a worm-drive band clamp round its body, threaded through a
-slot behind it: in ACC-02's cradle block on the skid, and through two slots in the corridor pump shirt for
-ACC-01.
+pipes beside them. Each accumulator is held by a worm-drive band clamp round its body, threaded behind
+its backing: ACC-02's through a 5 × 16mm slot across its cradle block on the skid, ACC-01's through two 12 × 16mm
+slots in the corridor pump shirt, beside the bottom spacer blocks.
 
 **External ports.** Three 2" NPT bulkheads with camlocks, stacked on the end-wall centerline, let the
 system be filled and drained from a bowser or tanker without opening the cargo doors:

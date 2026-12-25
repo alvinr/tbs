@@ -16,14 +16,13 @@ import part as P
 import tbs_constants as t
 from part import CATALOG, PLY, RHO, ST, Joint, Part         # noqa: F401  (the viewer reads RHO here)
 
-E, L, A = cp.EQT, t.STEEL_ANGLE_LEG, t.STEEL_ANGLE_T
+E, L, A = cp.EQT, t.SIDE_ANGLE_LEG, t.STEEL_ANGLE_T
 YN, YB = cp.YD_NEAR + cp.S, t.CPANEL_YD_FAR                  # both panel boards' Yd edges
 BLOCK, OFFCUT = "#E2C79A", "#D8B682"
 SP1_HOLE = 6.6                                               # M6 clearance in the bracket's landing leg (IBC frame Plate 6)
 EAR_SCREW_X = 60                                             # filter bracket screws ± from the housing center: the bracket publishes no drawing
 RAIL_SCREWS, RAIL_END = 5, 25                                # rest-rail screws per rail, first one from the rail's end
 HOSE_D = 2 * cp.RP + 3                                       # braided jumper over its ½in barbs: nominal
-JOINT_X = (t.PWP_PANEL_X0 + t.PWP_PANEL_X1) / 2              # butt joint between the backing's two halves
 
 CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 CATALOG.setdefault("92485A705", dict(kind="flat", d=t.SP2_SCREW_D, L=t.SP2_SCREW_L, head_d=t.SP2_SCREW_HEAD_D, head_h=t.SP2_SCREW_HEAD_H, key=4))
@@ -43,8 +42,9 @@ def corridor():
     add = adder(out)
     hx = lambda board_x, holes: [K.rod((board_x - 1, y, z), (1, 0, 0), r, E + 2) for y, z, r in holes]
     ply = "corridor-panel-ply-18"
-    add("rear", "Rear panel (18mm exterior ply)", K.cut(K.box(cp.BACK_X, YN, cp.CPANEL_Z0, E, cp.YW_CUT, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES)), ply)
-    add("shirt", "Pump-mount ply shirt (18mm)", K.cut(K.box(cp.SHIRT_X, YN, cp.SHIRT_Z0, E, cp.YW_CUT, cp.PANEL_TOP_Z - cp.SHIRT_Z0), *hx(cp.SHIRT_X, cp.SHIRT_HOLES)),
+    add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, cp.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES)), ply)
+    add("shirt", "Pump-mount ply shirt (18mm)", K.cut(K.box(cp.SHIRT_X, YN, cp.SHIRT_Z0, E, cp.YW_CUT, cp.PANEL_TOP_Z - cp.SHIRT_Z0), *hx(cp.SHIRT_X, cp.SHIRT_HOLES),
+                                                    *(K.box(cp.SHIRT_X - 1, a, c, E + 2, b - a, d - c) for a, b, c, d in cp.ACC_SHIRT_SLOTS)),
         "corridor-panel-shirt-ply", "#D2AC6C")
     for side, y, s, zs in (("n", YN, 1, cp.SHIRT_CLEAT_Z), ("f", cp.YD_FAR - cp.S, -1, cp.SHIRT_CLEAT_Z_FAR)):
         for i, z in enumerate(zs, 1):
@@ -82,8 +82,8 @@ def side_board(add, J, s):
         yc = yw - dd * A
         prof = [(px, yc), (px + q * L, yc), (px + q * L, yc + dd * A), (px + q * A, yc + dd * A), (px + q * A, yc + dd * L), (px, yc + dd * L)]
         brk = f"brk-{side}-{i}"
-        add(brk, f"Support L-bracket ({side}, 1×1×3/16 angle)", K.prism(prof, bz - cp.SB_BRK_H / 2, cp.SB_BRK_H), "pump-support-brackets", ST, "steel")
-        J.append(Joint("SP1 screw", "92125A240", "fp-clevis-screw", (px + q * L / 2, yc, bz), (0, dd, 0), [brk], A, key, hole=SP1_HOLE, nut="98965A320", wall=E))
+        add(brk, f"Support L-bracket ({side}, 1-1/4×1-1/4×3/16 angle)", K.prism(prof, bz - cp.SB_BRK_H / 2, cp.SB_BRK_H), "pump-support-brackets", ST, "steel")
+        J.append(Joint("SP1 screw", "92125A240", "fp-clevis-screw", (px + q * t.SP1_HOLE_IN, yc, bz), (0, dd, 0), [brk], A, key, hole=SP1_HOLE, nut="98965A320", wall=E))
         for w in (-1, 1):
             J.append(Joint("SP2 screw", "92485A705", "bracket-tek-screws", (px + q * A, yc + dd * (A + L) / 2, bz + w * cp.SB_BRK_H / 4), (-q, 0, 0), [brk], A, hole=t.SP2_CLEAR_D))
 
@@ -92,9 +92,9 @@ def skid():
     out, J = [], []
     add = adder(out)
     x0, x1, z0, h = t.PWP_PANEL_X0, t.PWP_PANEL_X1, t.PWP_PANEL_Z0, t.PWP_PANEL_H
-    for k, (a, b) in enumerate(((x0, JOINT_X), (JOINT_X, x1)), 1):
+    for k, (a, b) in enumerate(((x0, t.PWP_JOINT_X), (t.PWP_JOINT_X, x1)), 1):
         add(f"back-{k}", f"Wall backing (18mm ply), half {k}", K.box(a, 0, z0, b - a, E, h), "pinhole-panel-ply-18")
-    half = lambda x: "back-1" if x < JOINT_X else "back-2"
+    half = lambda x: "back-1" if x < t.PWP_JOINT_X else "back-2"
     sf, r0 = t.FILTER_STANDOFF_T, t.FILTER_BRACKET_W / 2
     zc = t.PWP_FILTER_CAP_Z
     for n, fx in enumerate((t.PWP_FILTER_X1, t.PWP_FILTER_X2, t.PWP_FILTER_X3), 1):
@@ -105,7 +105,11 @@ def skid():
             J.append(Joint("Filter screw", "92005A444", "filter-machine-screws", (x, E + sf + t.FILTER_EAR_T, zc), (0, -1, 0), [f"ear-{n}", f"standoff-{n}"], t.FILTER_EAR_T + sf, half(x), nut="98965A320",
                            under=("91100A150",), sink=t.TEENUT_M6_CBORE_DEPTH, wall=E, hole=SP1_HOLE))
     for n, (name, bx, bz, w, d, bh) in enumerate(pw.skid_blocks(), 1):
-        add(f"mount-{n}", name, K.box(bx, E, bz, w, d, bh), "pinhole-panel-ply-18", BLOCK)
+        block = K.box(bx, E, bz, w, d, bh)
+        if "cradle" in name:
+            a, b, c, e = pw.ACC_CRADLE_SLOT
+            block = K.cut(block, K.box(bx - 1, a, c, w + 2, b - a, e - c))
+        add(f"mount-{n}", name, block, "pinhole-panel-ply-18", BLOCK)
         for z in (bz + pw.SKID_BLOCK_SCREW_IN, bz + bh - pw.SKID_BLOCK_SCREW_IN):
             J.append(Joint("Skid block screw", "90031A205", "wood-screw-8x2", (bx + w / 2, 0, z), (0, 1, 0), [half(bx + w / 2)], E, f"mount-{n}", hole=t.WS8_D + 0.3, tap=pw.SKID_BLOCK_SCREW_L - E))
     a, b = t.SOLAR_REST_LOW_X0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L + t.SOLAR_REST_RAIL_OVER
@@ -129,7 +133,7 @@ def joined(ruby):
 
 
 COVERED = ("Rear panel (18mm", "Pump-mount ply shirt", "Shirt-to-panel spacer block", "Drain-riser upper spine", "Drain-riser lower spine", "Mouth spine board",
-           "Mouth spine rear cleat", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply)", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
+           "Mouth spine rear cleat", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply), half 1", "Wall backing (18mm ply), half 2", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
            "3W-DV-02 mounting block", "ACC-02 cradle block", *(f"Filter F{n} {q}" for n in (1, 2, 3) for q in ("standoff block", "bracket ear")))
 GHOST = ("arrow (ghost)", "handle swing")
 

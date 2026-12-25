@@ -76,7 +76,7 @@ C_WALKWAY, C_REMOVABLE, C_ALUM = draw.C_WALKWAY, draw.C_REMOVABLE, draw.C_ALUM
 C_BOLT = "#505058"
 
 # Left lift-out support — FLOOR-LEG CANTILEVER brackets (replaces the edge beam + wall seats).
-LC_LEGX, LC_POST, LC_PW = k.LEFT_WK_CANT_LEG_X, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST_W
+LC_LEGX, LC_POST = k.LEFT_WK_CANT_LEG_X, k.LEFT_WK_CANT_POST
 LC_FOOT, LC_FX0 = k.LEFT_WK_CANT_FOOT, k.LEFT_WK_CANT_FOOT_X0
 LC_FOOT_BOLT_DX, LC_FOOT_BOLT_DY = k.LEFT_WK_CANT_FOOT_BOLT_DX, k.LEFT_WK_CANT_FOOT_BOLT_DY
 LC_ARM_Z0, LC_ARM_W, LC_ARM_WW = k.LEFT_WK_CANT_ARM_Z0, k.LEFT_WK_CANT_ARM_W, k.LEFT_WK_CANT_ARM_W_WIDE
@@ -386,10 +386,10 @@ def _floor_cant_type_parts(x0, reach, suffix, target_x, arm_w):
     return [
         ruby_box(f"Type FloorCant {suffix} sub-plate", x0 - foot_l / 2 - 10, -foot_w / 2 - 20, 0,
                  foot_l + 20, foot_w + 40, pt, color=C_STEEL),
-        ruby_box(f"Type FloorCant {suffix} foot plate", x0 - foot_l / 2, 0, pt,
+        ruby_box(f"Type FloorCant {suffix} foot plate", x0 - foot_l / 2, -foot_w / 2, pt,
                  foot_l, foot_w, foot_t, color=C_STEEL),
-        ruby_box(f"Type FloorCant {suffix} post (2x2x0.120 SHS)", x0 - LC_POST / 2, 0, pt + foot_t,
-                 LC_POST, LC_PW, az1 - (pt + foot_t), color=C_STEEL),      # on the foot, on the sub-plate — post cut shorter by pt
+        ruby_box(f"Type FloorCant {suffix} post (2x2x0.120 SHS)", x0 - LC_POST / 2, -LC_POST / 2, pt + foot_t,
+                 LC_POST, LC_POST, az1 - (pt + foot_t), color=C_STEEL),      # on the foot, on the sub-plate — post cut shorter by pt
         ruby_box(f"Type FloorCant {suffix} arm (to X{target_x})", x0 + LC_POST / 2, -arm_w / 2, az0,
                  reach, arm_w, az1 - az0, color=C_STEEL),
     ]
@@ -482,7 +482,7 @@ def left_floor_cantilevers(part="all"):
     'legs' = only the 5 cantilever brackets (foot/post/arm/bolts); 'all' (default) = both.
     The construction model splits these onto different build steps (plate in Phase 1,
     brackets in Phase 3)."""
-    foot_l, foot_w, foot_t = LC_FOOT           # 128 x 60 x 8
+    foot_l, foot_w, foot_t = LC_FOOT
     pt = FLOOR_PLATE_T                          # floor-anchor sub-plate (strongback) thickness
     az0, az1 = LC_ARM_Z0, GRATE_Z              # 75 .. 115 (grate bottom)
     arm_x0 = LC_LEGX + LC_POST / 2             # 165 — arm starts at the post inner face
@@ -504,8 +504,8 @@ def left_floor_cantilevers(part="all"):
         parts.append(ruby_box(f"Left cantilever {i} foot plate", LC_FX0, y - foot_w / 2, pt,
                               foot_l, foot_w, foot_t, color=C_STEEL))        # foot ON the sub-plate
         parts.append(ruby_box(f"Left cantilever {i} post (2x2x0.120 SHS)",
-                              LC_LEGX - LC_POST / 2, y - LC_PW / 2, pt + foot_t,   # on the foot, on the sub-plate — post cut shorter by pt
-                              LC_POST, LC_PW, az1 - (pt + foot_t), color=C_STEEL))
+                              LC_LEGX - LC_POST / 2, y - LC_POST / 2, pt + foot_t,   # on the foot, on the sub-plate — post cut shorter by pt
+                              LC_POST, LC_POST, az1 - (pt + foot_t), color=C_STEEL))
         parts.append(ruby_box(f"Left cantilever {i} arm (to X{int(reach)})", arm_x0,
                               y - aw / 2, az0, reach - arm_x0, aw, az1 - az0, color=C_STEEL))
         # WF4b — foot → sub-plate tapped-boss bolts (M12), in the INBOARD outrigger clear of the post.

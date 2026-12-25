@@ -488,7 +488,7 @@ STAY_L = [math.dist((t.LT_STAY_ANCHOR_X, t.LT_STAY_PLATE_T + t.LT_STAY_EYE_PIN, 
 def container(add):
     ply, W, H = t.CONTAINER_FLOOR_PLY_T, t.C_WID, t.C_HGT
     ctx = dict(make="context", moves=False)
-    x0, x1, up = -110, 1900, (0, 0, 1)
+    x0, x1, up = t.CONTAINER_DOOR_END_X, 1900, (0, 0, 1)
     bolts = [(PX + a * t.PIVOT_PLATE_BOLT_DX, PY + b * t.PIVOT_PLATE_BOLT_DY) for a in (-1, 1) for b in (-1, 1)]
     add("ctx-floor", "Container floor ply", K.cut(K.box(0, 0, -ply, x1, W, ply), *(K.rod((*q, -t.PIVOT_CBORE_DEPTH), up, t.PIVOT_CBORE_D / 2, 30) for q in bolts)), "plywood", "", "#D8C49A", **ctx)
     add("ctx-plate", "Left floor-anchor sub-plate", K.cut(K.box(0, t.LEFT_SUBPLATE_YD0, 0, t.PROC_TRAY_X_L, t.LEFT_SUBPLATE_YD1 - t.LEFT_SUBPLATE_YD0, t.FLOOR_PLATE_T), *(K.rod((*q, -1), up, t.PIVOT_SUBPLATE_HOLE_D / 2, 20) for q in bolts)),

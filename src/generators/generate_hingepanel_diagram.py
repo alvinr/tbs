@@ -2778,7 +2778,7 @@ def sheet15():
                                WALKWAY_WIDE_BRACKET_H as WALL_LEG_W, WALKWAY_BRACKET_ARM_Z0 as ARM_BOT,
                                PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM,
                                PROC_TRAY_FLOOR_Z_LOW, LT_CAGE_BOT, LT_BBEAM_Z1,
-                               DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST_W)
+                               DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_POST)
     WID       = PW
     ARM_TOP   = WALKWAY_H - WALKWAY_GRATE_T      # 115 — grate seat / arm top
     CLR       = P_CTR - ARM_TOP                  # 60 — clearance over the arm/post tops (= P_SIDE − WALL_LEG)
@@ -2830,9 +2830,9 @@ def sheet15():
 
     # ── left walkway FLOOR-LEG cantilever posts (Yd 250..2110) — fixed; only the grate lifts out ──
     for yd in LEFT_WK_CANT_LEG_YDS:
-        pw = LEFT_WK_CANT_POST_W
+        pw = LEFT_WK_CANT_POST
         ax.add_patch(Rectangle((yd - pw / 2, 0), pw, ARM_BOT, fc=C_STEEL, ec=C_OUT, lw=0.9, zorder=3))
-        ax.add_patch(Rectangle((yd - pw / 2 - 8, 0), pw + 16, 8, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=3))     # foot plate
+        ax.add_patch(Rectangle((yd - LEFT_WK_CANT_FOOT[1] / 2, 0), LEFT_WK_CANT_FOOT[1], 8, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=3))     # foot plate
         ax.add_patch(Rectangle((yd - pw / 2, ARM_BOT), pw, ARM_TOP - ARM_BOT, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=3))
     _leader(ax, 1180, ARM_TOP, 1450, -100,
            f"LEFT walkway FLOOR-LEG cantilevers — FIXED, bolted down (×{len(LEFT_WK_CANT_LEG_YDS)} @ Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)})\nonly the grate lifts out; the posts stay — top Z{ARM_TOP}", color=C_OUT, fs=6.4)

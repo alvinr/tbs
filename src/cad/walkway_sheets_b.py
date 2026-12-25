@@ -198,7 +198,7 @@ def sheet6():
     teks(v, 0, t.PROC_TRAY_X_L)
     foot, fx0, fl = D.FOOT_TOP, D.FX0, D.FOOT_L
     c = dict(fs=6.6, **BOX)
-    v.lead(legx - 26, 70, X(18), Z(158), f"2×2×0.120in STEEL SHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {WW['WW7']}", relpos=(0.8, 0), **c)
+    v.lead(legx - 26, 70, X(18), Z(158), f"2×2×0.120in STEEL SHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {WW['WW7'].replace(', ', ',\n')}", relpos=(0.8, 0), **c)
     v.lead(300, az + 24, X(150), Z(165), f"CANTILEVER ARM {N.LEG_TUBE}\n(top Z{fmt_num(gz)}, {fmt_in(t.WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(t.LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {WW['WW6']}", relpos=(0.7, 0), **c)
     v.lead(420, top, X(395), Z(168), f"{fmt_mm(D.GT)} GRATE (lift-out)", relpos=(0.4, 0), **c)
     arrow(v, std - 20, top + 4, std - 20, top + 34, color=GREEN, lw=2.4)

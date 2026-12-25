@@ -147,12 +147,13 @@ the deck — through the same 350×200mm × 1/4in reinforcing plate. The drilled
 
 **Width transition:** The near deck is three grate panels — the door-end lift-out band (§5.4), the widened panel and a standard panel — that
 butt at the two transition brackets (the end widened brackets), where the grating changes from
-300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm and butt on its centerline. A 40×500×5mm flat
+300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm and butt on its centerline. A 54×500×5mm flat
 bearing plate is welded centered on the arm top at each transition, and that arm is set down 5mm
 so the plate top sits at the deck seat level of the other arms; each panel end bears on half of it. The narrow panel occupies the
 inner 300mm of the arm. Beyond it, the wide panel's outer 200mm band runs <!-- BEGIN fact:walkway_near_wide_ear_mm -->54.25<!-- END fact:walkway_near_wide_ear_mm -->mm past the joint, as an
 ear that covers the rest of the arm and runs on past it, so it holds two whole bars of the 1½in-mesh grating (a one-cell ear could be cut into a sliver); the cut plan places the piece on the bar grid so both ears do; the ear is notched <!-- BEGIN fact:walkway_near_wide_ear_mm -->54.25<!-- END fact:walkway_near_wide_ear_mm --> × 300mm round the narrow panel's end. Stainless hold-down clips retain each panel
-independently on either side of the transition, the wide panel's outer pair on the arm under its ears.
+independently on either side of the transition, the wide panel's outer pair on the arm under its ears. Their screws are
+tapped through the bearing plate and the arm wall 17.1mm either side of the joint, 9.9mm in from the plate's edges.
 
 ![TBS-001 Walkway — Sheet 8: Width Transition Detail](assets/walkway-sheet8.png)
 
@@ -279,7 +280,7 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 | Component | Specification |
 |-----------|--------------|
 | Post (×5) | 2×2×0.120in steel SHS, 99mm tall, standing on its 5/16in foot plate on the 5/16in floor-anchor sub-plate (outside the tray; trimmed by both plates so deck level and clearances hold) |
-| Foot plate | 165×60mm × 5/16in steel plate, bolted with **4× M12×30** into the sub-plate's tapped bosses (§5.2) |
+| Foot plate | 165×70mm × 5/16in steel plate, bolted with **4× M12×30** into the sub-plate's tapped bosses (§5.2) |
 | Arm — standard (×2) | 2×1×0.120in steel tube reaching X=580mm, the grate inner edge (SF 2.06) |
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
 | Positions | Yd 250 / 800 / 1,180 / 1,560 / 2,110 |
@@ -524,7 +525,7 @@ practical fillets for the plate thickness.
 | WW4 | Reinforcing plate → outer corrugation crests | 5mm stitched, 2 × 50mm on each of 2 crests | carries the wall-bolt tension into the wall (§9) |
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
-| WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm all-round | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
+| WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm on 3 sides, 3mm bevel flush on the tray side | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
 | WW8 | Wall cleat — back-plate + shelf | 5mm | AWS D1.1 min; the long beam bears on the shelf, locked by an M6 screw (WF7) |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
@@ -625,13 +626,13 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 <!-- BEGIN load:plates -->
 | Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |
 |-------|-----------|----------|-------|-----------------|-----|
-| Foot plate | 165×60 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±18 | 5 |
+| Foot plate | 165×70 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±18 | 5 |
 | Reinforcing plate — one bracket | 350×200 | 6 | Ø13.5 (M12), the bracket's own 3 or 4 | std ±22 X @ Z42; 0 @ Z175 (triangular) · widened ±22 X @ Z35 & Z175 (rectangular) | 8 |
 | Reinforcing plate — shared by two brackets | 628×200 | 6 | Ø13.5 (M12), both brackets' own | two patterns 278 apart, on the end pairs of stations | 4 |
 | Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | same holes as the reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
 | Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
 | Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
-| Transition bearing plate | 40×500 | 5 | — | welded to the arm top at each 300↔500 width step | 2 |
+| Transition bearing plate | 54×500 | 5 | 4× M6 tapped through plate + arm wall | ±17.1 X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step | 2 |
 | *CJ arm end + backing plates (×4)* | 65×190 | 8 | 2× Ø13.5 (M12) | *IBC-frame plate schedule* | — |
 <!-- END load:plates -->
 
@@ -688,7 +689,7 @@ Shop drawings for the GRP grating (section outlines, cut features, panel joints 
 |-------|------|------------------------|
 | 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, and the WF5 hold-down-clip positions |
 | Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
-| 11 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×60mm floor-leg foot plate (4 holes), each hole located from the plate edges |
+| 11 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×70mm floor-leg foot plate (4 holes), each hole located from the plate edges |
 
 ![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
 

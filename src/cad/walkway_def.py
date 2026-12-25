@@ -37,7 +37,7 @@ TRANS = (t.WALKWAY_NEAR_WIDE_X_L, t.WALKWAY_NEAR_WIDE_X_R)
 X_END = t.WALKWAY_LEFT_X + t.WALKWAY_W                    # near and far decks start here, at the left deck's inner edge
 FAR_SEAM = max(x for x in STATIONS if x - X_END <= t.WALKWAY_GRP_PANEL_L)
 SLIT = (t.SPRAY_BAR_SLIT_X - t.SPRAY_BAR_SLIT_W / 2, t.SPRAY_BAR_SLIT_X + t.SPRAY_BAR_SLIT_W / 2)
-CLIP_IN = 20                                              # clip screw, in from the end of its grate piece
+CLIP_IN = t.WALKWAY_CLIP_IN
 
 LX, LP = t.LEFT_WK_CANT_LEG_X, t.LEFT_WK_CANT_POST
 FOOT_L, FOOT_W, FOOT_T = t.LEFT_WK_CANT_FOOT
@@ -89,34 +89,11 @@ def decks(add):
         add(key, name, body, "GRP", "walkway-grp-panel", color)
 
 
-JOINT_X = 17.1                                          # clip screw to panel joint on a transition plate (Sheet 8)
-JOINT_YDS = {"widened": (120, t.WALKWAY_NEAR_WIDE_W - 80), "standard": (170, t.WALKWAY_W - 40)}
+JOINT_X, JOINT_YDS = t.WALKWAY_JOINT_CLIP_X, {"widened": t.WALKWAY_JOINT_CLIP_YDS_WIDE, "standard": t.WALKWAY_JOINT_CLIP_YDS_STD}
 
 
 def clip_points():
-    """[(piece key, x, yd)] of the hold-down clips: one at each corner of every clipped piece (the left deck has none). At a width
-    transition the two pieces share one plate, and their clips stand where Sheet 8 sets them out; a deck end's clips stand on its seat."""
-    out = []
-    seats = {(key.split("-")[0], x0 if key.endswith("left") else x0 + t.WALKWAY_END_SEAT_W): y0 for key, x0, y0 in t.walkway_end_seats()}
-    for key, (_, pts, *_) in DECKS.items():
-        if key == "deck-left":
-            continue
-        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
-        if key.startswith("deck-right"):
-            out += [(key, x, y) for x in (IX + BW / 2, OX + BW / 2) for y in (min(ys) + CLIP_IN, max(ys) - CLIP_IN)]
-        elif key == "deck-near-widened":
-            out += [(key, x + s * e * JOINT_X, y) for x, s in zip(TRANS, (1, -1)) for e, y in zip((1, -1), JOINT_YDS["widened"])]
-        else:
-            side = key.split("-")[1]
-            for end, s in ((min(xs), 1), (max(xs), -1)):
-                seat = seats.get((side, end))
-                if seat is not None:
-                    out += [(key, end + s * CLIP_IN, y) for y in (seat + CLIP_IN, seat + t.WALKWAY_END_SEAT_L - CLIP_IN)]
-                elif side == "near":
-                    out += [(key, end + s * JOINT_X, y) for y in JOINT_YDS["standard"]]
-                else:
-                    out += [(key, end + s * CLIP_IN, y) for y in (min(ys) + CLIP_IN, max(ys) - CLIP_IN)]
-    return out
+    return [("deck-" + piece, x, y) for piece, x, y in t.walkway_clip_points()]
 
 
 CATALOG.setdefault("typeM-clip", dict(kind="washer", d=t.WALKWAY_CLIP_SCREW_D, od=24, t=(t.WALKWAY_CLIP_CROWN_T,) * 2))
@@ -204,8 +181,8 @@ def left_support(add, J, legs=True):
         add(f"lc{i}-arm", "Floor-leg arm", tube(px + LP, y - aw / 2, AZ, reach - px - LP, aw, AH, AT, "x"), "steel", "walkway-floor-legs", DARK)
         q = LEG["WW6"]
         add(f"lc{i}-w-arm", "Weld WW6", I.end_weld(0, px + LP, 1, (y - min(aw, LP) / 2, y + min(aw, LP) / 2, AZ, GZ), (py, py + LP, FOOT_TOP, GZ), q), "steel", "", WELD, make="weld")
-        q = min(LEG["WW7"], (FOOT_W - LP) / 2)
-        runs = [I.fillet((px, py, FOOT_TOP), (-1, 0, 0), (0, 0, 1), (0, LP, 0), LEG["WW7"])]
+        q = LEG["WW7"]
+        runs = [I.fillet((px, py, FOOT_TOP), (-1, 0, 0), (0, 0, 1), (0, LP, 0), q), K.box(px + LP - AT, py, FOOT_TOP, AT + 0.3, LP, AT)]
         runs += [I.fillet((px, a, FOOT_TOP), (0, d, 0), (0, 0, 1), (LP, 0, 0), q) for a, d in ((py, -1), (py + LP, 1))]
         add(f"lc{i}-w-foot", "Weld WW7", K.join(*runs), "steel", "", WELD, make="weld")
         for dx in t.LEFT_WK_CANT_FOOT_BOLT_DX:

@@ -4,7 +4,7 @@
 frame, roof and cargo doors; and the sample cross-members the floor-anchor drawing is made against.
 
 A bought part. Its outer shape is ISO 668 type 1CC, its corrugation and floor are the constants'; the frame sections marked
-"assumed" have no constant and are for the drawings only. X runs from the cargo doors, Yd from the pinhole wall, Z from the floor.
+"assumed" are nominal constants until the container is measured. X runs from the cargo doors, Yd from the pinhole wall, Z from the floor.
 """
 import math
 
@@ -16,20 +16,18 @@ from part import Joint, Part, build as drilled, tube
 
 RHO = {"steel": 7850, "plywood": 550}
 L, W, H = t.C_LEN, t.C_WID, t.C_HGT
-EXT_L, EXT_W, EXT_H = 6058, 2438, 2591                                     # ISO 668 type 1CC, outside
-CAST_L, CAST_W, CAST_H = 178, 162, 118                                     # ISO 1161 corner casting
-CAST_WALL, CAST_PROUD = 28, 6                                              # casting wall (nominal) · its top above the roof
-EX0, EX1 = -110, EXT_L - 110                                               # door end as the hinged panel's definition has it
+EXT_L, EXT_W, EXT_H = t.CONTAINER_EXT_L, t.CONTAINER_EXT_W, t.CONTAINER_EXT_H
+CAST_L, CAST_W, CAST_H = t.CONTAINER_CAST_L, t.CONTAINER_CAST_W, t.CONTAINER_CAST_H
+EX0, EX1 = t.CONTAINER_DOOR_END_X, t.CONTAINER_DOOR_END_X + EXT_L
 EY0, EY1 = (W - EXT_W) / 2, (W + EXT_W) / 2
-EZ1 = H + t.CONTAINER_ROOF_CORR_DEPTH + CAST_PROUD
+EZ1 = H + t.CONTAINER_ROOF_CORR_DEPTH + t.CONTAINER_CAST_PROUD
 EZ0 = EZ1 - EXT_H
-MEMBER_P, MEMBER_W, MEMBER_H, MEMBER_T = 305, 45, 122, 4                   # cross-member: nominal pitch, flange, height, sheet (CIMC C-section)
+MEMBER_P, MEMBER_W, MEMBER_H, MEMBER_T = t.CONTAINER_MEMBER_PITCH, t.CONTAINER_MEMBER_W, t.CONTAINER_MEMBER_H, t.CONTAINER_MEMBER_T
 MEMBERS = tuple(k * MEMBER_P for k in range(int(L / MEMBER_P) + 1))
 PLY = t.CONTAINER_FLOOR_PLY_T
 D, SH, SHE, DE = t.CONTAINER_CORRUGATION_DEPTH, t.CONTAINER_WALL_SHEET_T, t.CONTAINER_END_WALL_SHEET_T, t.CONTAINER_END_CORRUGATION_DEPTH
 SHELL, FRAME, DOOR, WOOD = "#D9DCDD", "#B9C0C4", "#9CA0A8", "#D8C49A"
-RAIL_H, RAIL_T = 150, 4.5                                                  # bottom side rail (assumed)
-POST = 50                                                                  # corner post across the container (assumed)
+RAIL_H, POST = t.CONTAINER_LOW_RAIL_H, t.CONTAINER_POST_W
 
 
 def folded(a0, a1, center, z0, z1, d, sheet, flat):
@@ -90,7 +88,7 @@ def floor(add):
     for k, x in enumerate(MEMBERS[1:-1], 1):
         add(f"member-{k}", "Container floor cross-member (nominal station)", member(x), **kind)
     for k, y in (("near", EY0), ("far", W)):
-        add(f"rail-low-{k}", "Container bottom side rail (assumed)", tube(EX0 + CAST_L, y, -PLY - RAIL_H + 28, EXT_L - 2 * CAST_L, -EY0, RAIL_H, RAIL_T, "x"), **kind)
+        add(f"rail-low-{k}", "Container bottom side rail (assumed)", tube(EX0 + CAST_L, y, -PLY - RAIL_H + 28, EXT_L - 2 * CAST_L, -EY0, RAIL_H, t.CONTAINER_LOW_RAIL_T, "x"), **kind)
 
 
 def frame(add):
@@ -107,14 +105,14 @@ def frame(add):
     x1 = t.DOOR_POST_X_MAX - 6
     for k, x, dx, dy in (("door", EX0, x1 - EX0, t.DOOR_REVEAL - EY0), ("end", L, EX1 - L, -EY0)):
         for s, y in (("near", EY0), ("far", EY1 - dy)):
-            add(f"post-{k}-{s}", "Container corner post (assumed)", tube(x, y, EZ0 + CAST_H, EXT_H - 2 * CAST_H, dx, dy, 6, "z"), **kind)
+            add(f"post-{k}-{s}", "Container corner post (assumed)", tube(x, y, EZ0 + CAST_H, EXT_H - 2 * CAST_H, dx, dy, t.CONTAINER_POST_T, "z"), **kind)
     rd = t.CONTAINER_ROOF_CORR_DEPTH
     ribs = [K.box(x, 0, H + t.CONTAINER_ROOF_SHEET_T, 100, W, rd - t.CONTAINER_ROOF_SHEET_T) for x in range(120, L - 150, 209)]
     add("roof", "Container roof, 2mm corrugated sheet (ribs assumed)", K.join(K.box(0, 0, H, L, W, t.CONTAINER_ROOF_SHEET_T), *ribs), **kind)
     for i, (x, sx) in enumerate(((EX0, 1), (EX1 - CAST_L, -1))):
         for j, (y, sy) in enumerate(((EY0, 1), (EY1 - CAST_W, -1))):
             for zz, z in enumerate((EZ0, EZ1 - CAST_H)):
-                w = CAST_WALL
+                w = t.CONTAINER_CAST_WALL
                 hollow = K.box(x + w if sx > 0 else x - 1, y + w if sy > 0 else y - 1, z + w if zz else z + w, CAST_L - w + 1, CAST_W - w + 1, CAST_H - 2 * w)
                 mx, my = x + CAST_L / 2, y + CAST_W / 2
                 slot = [K.box(mx - 62, my - 31.5, z - 1 if not zz else z + CAST_H - w - 1, 124, 63, w + 2),

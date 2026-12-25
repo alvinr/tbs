@@ -411,7 +411,7 @@ def weld_rows():
         ("WW5", "Rectangle long ↔ end-beam corners (right walkway)", "5mm", "closed-frame corners; AWS D1.1 min (tube ≤6mm)"),
         ("WW6", "Floor-leg 4×1 arm → 2×2 post (GOVERNING)", "5mm all-round",
          f"root M {m_fl:.0f} N·m → {d6:.0f} N/mm vs {c6:.0f} N/mm, SF {sf6:.1f}"),
-        ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm all-round",
+        ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm on 3 sides, 3mm bevel flush on the tray side",
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
         ("WW8", "Wall cleat — back-plate + shelf", "5mm", "AWS D1.1 min; the long beam bears on the shelf, locked by an M6 screw (WF7)"),
         ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
@@ -548,8 +548,8 @@ def plate_schedule_md():
          "shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall", "4"),
         ("Wall cleat (back + ext + shelf)", "90×(bolt span)", "8", f"2× {fmt_dia(k.M12_CLR_D)} horizontal",
          "below-shelf + above-beam, clear of the beam edge", "2"),
-        ("Transition bearing plate", "40×500", "5", "—",
-         "welded to the arm top at each 300↔500 width step", "2"),
+        ("Transition bearing plate", f"{k.WALKWAY_TRANSITION_PLATE_W}×{k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T:.0f}", "5", f"4× M{k.WALKWAY_CLIP_SCREW_D} tapped through plate + arm wall",
+         f"±{k.WALKWAY_JOINT_CLIP_X} X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step", "2"),
     ]
     lines = ["| Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |",
              "|-------|-----------|----------|-------|-----------------|-----|"]

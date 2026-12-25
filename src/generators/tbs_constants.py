@@ -781,6 +781,15 @@ CONTAINER_WALL_SHEET_T = 1.6      # mm — side-wall Corten sheet; ONE sheet, fo
 # the ceiling, the underside of the roof troughs). The square-tube rail + sheet-on-top arrangement: US 12,703,564 B2 Figs 1–2.
 CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL_T = 60, 3
 CONTAINER_ROOF_CORR_DEPTH, CONTAINER_ROOF_SHEET_T = 20, 2
+# The rest of the container: NOMINAL until the container is measured (docs/build-checkpoints.md, checkpoint 2), then set here.
+CONTAINER_EXT_L, CONTAINER_EXT_W, CONTAINER_EXT_H = 6058, 2438, 2591      # outside size, ISO 668 type 1CC (mm)
+CONTAINER_DOOR_END_X = -110                                               # outer face of the door end (mm)
+CONTAINER_CAST_L, CONTAINER_CAST_W, CONTAINER_CAST_H = 178, 162, 118      # corner casting, ISO 1161 (mm)
+CONTAINER_CAST_WALL, CONTAINER_CAST_PROUD = 28, 6                         # casting wall · its top above the roof (mm)
+CONTAINER_MEMBER_PITCH = 305                                              # floor cross-member centers (mm)
+CONTAINER_MEMBER_W, CONTAINER_MEMBER_H, CONTAINER_MEMBER_T = 45, 122, 4   # CIMC C-section: flange, height, sheet (mm)
+CONTAINER_LOW_RAIL_H, CONTAINER_LOW_RAIL_T = 150, 4.5                     # bottom side rail (assumed, mm)
+CONTAINER_POST_W, CONTAINER_POST_T = 50, 6                                # corner post across the container · its wall (assumed, mm)
 TOP_RAIL_YD0 = C_WID + CONTAINER_CORRUGATION_DEPTH - CONTAINER_TOP_RAIL   # 2332 — far rail inner face (stands 30mm inboard of the wall flats)
 TOP_RAIL_Z0  = C_HGT - CONTAINER_TOP_RAIL                                 # 2328 — rail underside
 TOP_RAIL_NEAR_YD1 = C_WID - TOP_RAIL_YD0                                  # 30 — near (pinhole-wall) rail inner face, the mirror of the far rail
@@ -2771,14 +2780,13 @@ LEFT_WK_CANT_LEG_X    = WALKWAY_LEFT_X - 30           # leg centreline (bare flo
 LEFT_WK_CANT_LEG_YDS  = (250, 800, 1180, 1560, 2110)  # 5 brackets; 3 land on the punch-out (800/1180/1560)
 LEFT_WK_CANT_POST     = 50.8  # post section (mm) — 2×2×0.120in steel SHS (#26 — 50mm nominal isn't stock, 2in is)
 LEFT_WK_CANT_POST_T   = 3     # post wall thickness (mm) ≈ 0.120in
-LEFT_WK_CANT_POST_W   = 60    # bracket width in Yd (mm)
-LEFT_WK_CANT_FOOT     = (165, 60, 5/16 * 25.4)  # foot plate L(X)×W(Yd)×T (mm), 5/16in plate — the post sits on its OUTBOARD end; foot extends INBOARD as an outrigger. Lengthened 128→165 (F3, 2026-08-18) so the 4 floor anchors clear the post footprint (post X224.6–275.4 → clear inboard land X110–224.6).
+LEFT_WK_CANT_FOOT     = (165, 70, 5/16 * 25.4)  # foot plate L(X)×W(Yd)×T (mm), 5/16in plate — the post sits on its OUTBOARD end; foot extends INBOARD as an outrigger. Lengthened 128→165 (F3, 2026-08-18) so the 4 floor anchors clear the post footprint (post X224.6–275.4 → clear inboard land X110–224.6).
 # Foot LEFT edge DERIVED so the foot always sits under the post (inboard edge = post inboard edge; foot then runs outboard).
 # Was hardcoded 38 (correct only while LEG_X=140); it got stranded when FP_X_L moved 150→260 (2026-08-11) cascaded LEG_X→250. (2026-08-16)
 LEFT_WK_CANT_FOOT_X0  = round(LEFT_WK_CANT_LEG_X + LEFT_WK_CANT_POST / 2 - LEFT_WK_CANT_FOOT[0])   # ≈110; foot right edge ≈ post right edge, ~5mm clear of the tray L
 LEFT_WK_CANT_FOOT_BOLT_N = 4  # M12 bolts per foot, down into the floor-anchor sub-plate's tapped bosses (WF4b)
 LEFT_WK_CANT_FOOT_BOLT_DX = (20, 60)  # anchor X offsets from the foot LEFT edge → X FOOT_X0+20/+60 (=130/170), OUTBOARD in the clear land: ~55mm clear of the post (X224.6) for driver access AND best-placed to react the cantilever's uplift (2026-08-18) [F3]
-LEFT_WK_CANT_FOOT_BOLT_DY = 18        # anchor ±Yd from the bracket centreline (within the 60mm foot width) [F3, 2026-08-18]
+LEFT_WK_CANT_FOOT_BOLT_DY = 18        # anchor ±Yd from the bracket centreline (within the 70mm foot width) [F3, 2026-08-18]
 LEFT_WK_CANT_ARM_Z0   = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H  # 89.6 — arm underside Z (mm), derived: grate bottom Z115 − the 1in (25.4) tube depth; dimension the arm from its TOP (Z115). 11.5mm above the full-width 1½ spray-bar top (Z78.1 at the far-left); 25.4mm deep (2×1in × 0.120 steel). #26: 2×⅞ is non-stock — MetalsDepot/Metal Supermarkets carry only 2×1; Option B keeps the deck at 140, so the extra 3.4mm depth costs 3.4mm spray clearance (15→11.6mm). Deeper section ⇒ stronger arm (SF≈2.5 vs 2.1). Also single-sources the RIGHT frame arm (RWK_ARM_BOT).
 LEFT_WK_CANT_ARM_W    = 50.8  # standard arm width in Yd (mm) — 2in of the 2×1in section (1in is the Z-depth)
 LEFT_WK_CANT_ARM_W_WIDE = 101.6  # widened (drum-exit punch-out) arm — 4×1×0.120in tube (4in face in Yd × 25.4 Z). REDESIGNED to US IBC/OSHA: the 605mm punch-out cantilever at 2×1 was only SF 1.04 under the 300 lbf tip load; 4×1 → SF 1.99 (walkway_load.py). Depth spray-bar-capped, so wider not deeper (2026-08-19).
@@ -2792,7 +2800,7 @@ WALKWAY_LEFT_TAB_YD_R = WALKWAY_LEFT_WIDE_YD_R + WALKWAY_LEFT_TAB_EAR  # 1610.8 
 # Left floor-anchor sub-plate (strongback): X0 → the tray near edge, Yd from just short of the first
 # leg foot to just short of the far wall, so the pivot post bolts into the same plate as the 5 legs.
 FLOOR_SUBPLATE_WALL_GAP = 5
-LEFT_SUBPLATE_YD0 = min(LEFT_WK_CANT_LEG_YDS) - LEFT_WK_CANT_FOOT[1] // 2 - 30      # 190
+LEFT_SUBPLATE_YD0 = min(LEFT_WK_CANT_LEG_YDS) - LEFT_WK_CANT_FOOT[1] // 2 - 25      # 190
 LEFT_SUBPLATE_YD1 = C_WID - FLOOR_SUBPLATE_WALL_GAP                                  # 2357
 # Pivot-post floor mount plate: rectangular, since the post axis is only 75mm off the far wall
 # (a round plate would run into it) and the floor plate must stay off the tray (X ≤ PROC_TRAY_X_L).
@@ -3239,7 +3247,7 @@ SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — station-d
 # bracket (2nd and 6th stations), carried by a transition bearing plate welded on that arm (rev 2026-12-11).
 WALKWAY_NEAR_WIDE_X_L = WALKWAY_BRACKET_XS[1]          # 1052 — left transition bracket
 WALKWAY_NEAR_WIDE_X_R = WALKWAY_BRACKET_XS[5]          # 3276 — right transition bracket
-WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it)
+WALKWAY_TRANSITION_PLATE_W = 54     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it): as wide as its side welds leave room for on the flat of the arm
 WALKWAY_TRANSITION_PLATE_T = 3/16 * 25.4   # 3/16in plate · its thickness — the transition arm is set down by this so the deck stays level
 # Molded GRP grating mesh (walkway-grp-panel: 1in deep, 1-1/2in square mesh). A narrow cut feature must hold two WHOLE
 # bars (a hold-down clip's crown bears on two), each cut GRP_EDGE_CLR outside a bar face; the cut plan registers the
@@ -3346,6 +3354,34 @@ WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIEC
 # rivet nut is the shared McMaster 95105A183 (ll-rivnut-m6; eng-specs): Ø10 drill, flange Ø12.7 × 0.8, installed
 # 9.7, grip 0.7–4.2mm. A solid support (the right-walkway flat-bar arms) is tapped M6 direct.
 WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L = 6, 40
+WALKWAY_CLIP_IN = 20                                     # clip screw, in from the end of its grate piece
+WALKWAY_JOINT_CLIP_X = 17.1                              # clip screw to the panel joint, on a transition plate
+WALKWAY_JOINT_CLIP_YDS_WIDE = (120, WALKWAY_NEAR_WIDE_W - 80)    # the widened panel's pair (the outer one on its ear)
+WALKWAY_JOINT_CLIP_YDS_STD = (170, WALKWAY_W - 40)               # the standard panel's pair
+assert WALKWAY_TRANSITION_PLATE_W / 2 - WALKWAY_JOINT_CLIP_X >= 1.5 * WALKWAY_CLIP_SCREW_D, "transition plate: clip screw too near its edge"
+assert WALKWAY_TRANSITION_PLATE_W / 2 + WALKWAY_TRANSITION_PLATE_T <= WALKWAY_BRACKET_ARM_W_WIDE / 2 - 2 * WALKWAY_BRACKET_ARM_T, "transition plate: side weld runs off the flat of the arm"
+
+
+def walkway_clip_points():
+    """[(piece, x, yd)] of the grate hold-down clips: one at each corner of every clipped piece (the left deck has none). A deck
+    end's clips stand on its tube seat; at a width transition the two pieces share one bearing plate."""
+    g, a, b, m = WALKWAY_GRATE_WALL_GAP, WALKWAY_LEFT_X + WALKWAY_W, WALKWAY_RIGHT_X, WALKWAY_CLIP_IN
+    seat = {key: (y + m, y + WALKWAY_END_SEAT_L - m) for key, _, y in walkway_end_seats()}
+    j, std, wide = WALKWAY_JOINT_CLIP_X, WALKWAY_JOINT_CLIP_YDS_STD, WALKWAY_JOINT_CLIP_YDS_WIDE
+    tl, tr = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R
+    seam = max(x for x in WALKWAY_BRACKET_XS if x - a <= WALKWAY_GRP_PANEL_L)
+    far = (C_WID - g - WALKWAY_W + m, C_WID - g - m)
+    beams = [x + RWK_BEARER_W / 2 for x in RWK_BEARER_XS]
+    cuts = [g] + [y + RWK_ARM_W / 2 for y in RWK_UP_YDS] + [C_WID - g]
+    ends = [("near-lift", a + m, seat["near-left"]), ("near-lift", tl - j, std), ("near-right", tr + j, std), ("near-right", b - m, seat["near-right"]),
+            ("far-1", a + m, seat["far-left"]), ("far-1", seam - m, far), ("far-2", seam + m, far), ("far-2", b - m, seat["far-right"])]
+    out = [(piece, x, y) for piece, x, ys in ends for y in ys]
+    out += [("near-widened", x + s * e * j, y) for x, s in ((tl, 1), (tr, -1)) for e, y in zip((1, -1), wide)]
+    out += [("right-" + piece, x, y) for piece, y0, y1 in zip(("near", "center", "far"), cuts, cuts[1:]) for x in beams for y in (y0 + m, y1 - m)]
+    return out
+
+
+assert len(walkway_clip_points()) == WALKWAY_GRATE_CLIP_N
 WALKWAY_CLIP_CROWN_T = 3        # saddle-clip crown thickness over the grate (est. — confirm on the clip at order)
 WALKWAY_CLIP_RIVNUT_DRILL, WALKWAY_CLIP_RIVNUT_FLANGE_D, WALKWAY_CLIP_RIVNUT_FLANGE_T = 10, 12.7, 0.8
 WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L = 9.9, 9.7

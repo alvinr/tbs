@@ -272,7 +272,7 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 | Reinforcing plates, 1/4in, 200mm high (×8 at 350mm, ×4 at 628mm behind the end pairs) | $124 | $160 | $197 | 2026-12-19: widened to span 2 corrugation crests (278mm pitch + 72mm crest) so WW4 always stitches 2 × 50mm on each (+77/+100/+124). Welded to wall exterior behind each bracket |
 | M12×75 partial-thread bolts + nuts + washers (×53) + WF4b leg-bolt split washers (×20) | $175 | $175 | $174 | 2026-12-20: fastener consolidation — M12×75 91280A734 shared (11 packs, 109) + nut/washer/split re-based on today's use (-9/-9/-9) |
 | Wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (9 ft → 65 sleeves, WF6) | $116 | $116 | $117 | 2026-11-22: one per walkway wall through-bolt, cut to the measured corrugation hollow; McMaster 7767T236 $103.50/8 ft (registry walkway-wall-sleeve) |
-| Transition bearing plates, 3/16in plate 40×500mm (×2) | $5 | $8 | $10 | Welded to arm top at width transitions |
+| Transition bearing plates, 3/16in plate 54×500mm (×2) | $5 | $8 | $10 | Welded to arm top at width transitions |
 | Right walkway cantilever frame (long + end beams), 2×1×0.120in steel (~5.4m) | $125 | $139 | $153 | rev12: closed rectangle (2 long + 2 end beams); the 2 center arms are IBC-owned (see the IBC frame §5) |
 | Right walkway wall cleats, 8mm steel (×2) | $20 | $28 | $35 | Left corners — through-bolted to the wall |
 | Combined corner plates, 10mm steel (×4 — interior + exterior pair per right corner) | $100 | $130 | $160 | Right corners — shared with the bottom film rail |

@@ -39,6 +39,9 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Walkway fixes, from the build123d decisions.** The bearing plates at the two width changes are 54mm wide, so the clip screws tap 9.9mm in from
+  the edge; one list of clip positions feeds every sheet. The left walkway's floor-post feet are 70mm wide, with a 5mm weld on three sides and a
+  flush 3mm bevel weld on the tray side. The container's nominal outside sizes are constants, ready for the measured values.
 - **Hinged panel and film plane, from the build123d decisions.** A riveted, sealed HDPE strip in three pieces closes the 15mm slot under the
   leaf's top rail. The film plane's backing board has 16 blind relief holes, Ø8 × 2mm deep, behind the corner-bracket screw tips.
 - **IBC frame and water panel fixes, from the build123d decisions.** W1, W2 and W9 are a fillet in the corner and a flush groove weld where

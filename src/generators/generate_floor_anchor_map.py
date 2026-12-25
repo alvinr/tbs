@@ -35,7 +35,7 @@ C_PLATE = "#7C8B99"
 C_PLY = "#D9C39A"
 C_BOLT = "#3A3A42"     # bolt/TEK heads + shanks (house convention)
 
-PITCH = 305.0           # ~12 in NOMINAL (representative — varies by maker)
+PITCH = float(k.CONTAINER_MEMBER_PITCH)   # ~12 in NOMINAL (representative — varies by maker)
 BAND = 50.0             # screwable top-flange band width shown (~45mm CIMC)
 MEMBERS = [round(i * PITCH) for i in range(int(k.C_LEN / PITCH) + 1)]
 
@@ -199,7 +199,7 @@ def sheet(fig):
 
     # layer callouts — leaders to a right-hand column, each tip on its layer's edge
     LX = 330
-    leader(ax, mx+25, base_y+2, LX * 0.5, base_y-50, "STEEL CROSS-MEMBER\n~4mm C-section, ~45mm flange",
+    leader(ax, mx+25, base_y+2, LX * 0.5, base_y-50, f"STEEL CROSS-MEMBER\n~{fmt_mm(k.CONTAINER_MEMBER_T)} C-section, ~{fmt_mm(k.CONTAINER_MEMBER_W)} flange",
            fs=6, color=C_DIM, font=FONT)
     leader(ax, 300, base_y+18, LX, base_y+26, f"{fmt_mm(PLY)} PLY", fs=6, color="#6B5A33", font=FONT)
     leader(ax, 300, plate_y+4, LX, plate_y+18, f"SUB-PLATE ~{fmt_mm(PT)} STEEL", fs=6.5, color=C_OUT, font=FONT)
@@ -261,7 +261,7 @@ def sheet(fig):
         "Container floor cross-members are NOT standardized:",
         "  - ISO 1496-1 only caps them ≤1,000mm apart",
         "  - CIMC: C-section SPA-H Corten ~4-4.5mm,",
-        "    ~45mm flange, ~122mm high, but PITCH +",
+        f"    ~{fmt_mm(k.CONTAINER_MEMBER_W)} flange, ~{fmt_mm(k.CONTAINER_MEMBER_H)} high, but PITCH +",
         "    STATIONS vary by maker (forklift pockets",
         "    interrupt them).",
         "",

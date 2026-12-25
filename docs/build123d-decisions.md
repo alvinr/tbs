@@ -315,7 +315,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Sheet 8, Sheet 10 and the 3D model each place the clips differently; in 3D two of them overlap at the wall corner. On the 40mm plate the tapped holes sit right at its edge.
 - **Choices:** (a) Sheet 8's positions on a wider plate; (b) keep the 40mm plate and move the clips to its middle.
 - **Recommendation:** (a).
-- **Now:** new drawings and 3D follow Sheet 8, on the 40mm plate.
+- **Now:** done. The plate is 54mm wide, as wide as its welds leave room for on the arm, so each tapped hole is 9.9mm from its edge (6mm screw). Sheets 8 and 10 and the 3D definition now read one list of clip positions, and no two clips overlap. The SketchUp models still leave the clips out.
 
 ### 27. Near-upper support board: move three pipe clips onto their pipes
 
@@ -343,7 +343,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** A 5mm weld all round does not fit. The 50.8mm post on a 60mm foot leaves 4.6mm each side, and nothing on the tray side.
 - **Choices:** (a) widen the foot; (b) a smaller weld on the sides that have a ledge.
 - **Recommendation:** (a), if the foot stays clear of the tray; otherwise (b).
-- **Now:** drawn as designed.
+- **Now:** done. The foot is 70mm wide, which leaves 9.6mm for the 5mm weld on the door side and both long sides. There is no room on the tray side (the foot stops 5mm from the tray), so that side is a 3mm bevel weld, ground flush. Standing on the deck presses that side down onto the foot; the door side carries the pull, and its safety factor stays 3.3. The holes and the plate under the feet are unchanged.
 
 ### 31. Give the evap cooler a new transport spot
 
@@ -379,7 +379,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Fan A's corner screws miss the outer ridges. One side of the 406mm wall-pan flange stands over a valley, which leaves a gap for light and water.
 - **Choices:** (a) fan box screws on the middle ridge and a third closing strip on the pan; (b) resize both.
 - **Recommendation:** (a), once decision 34 is settled.
-- **Now:** drawn as designed, with the gap marked.
+- **Now:** agreed, waiting for the container. Drawn as designed, with the gap marked.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 36. Floor sub-plate screws: recount after measuring the floor
@@ -387,7 +387,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** On a 305mm grid the IBC plate crosses two cross-members, giving 4 to 6 screws; the parts list says about 12. The walkway plate misses the first cross-member by 2.5mm and catches only the door sill; its report says about 20.
 - **Choices:** (a) recount after the survey; (b) keep the counts as spares; (c) widen the walkway plate.
 - **Recommendation:** (a), and (c) if the real grid is no better.
-- **Now:** drawn on the nominal grid.
+- **Now:** agreed, waiting for the container. Drawn on the nominal grid.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 37. Open cargo doors: folded back along the side walls everywhere
@@ -409,7 +409,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Problem:** Outer size, corner castings, cross-members, posts and bottom rail have no constant. The frame sections are assumed.
 - **Choices:** (a) move them; (b) keep them in the container definition.
 - **Recommendation:** (a).
-- **Now:** named at the top of `container_def.py`.
+- **Now:** done. All of them are `CONTAINER_…` values in the constants file, marked nominal until the container is measured. The drawings did not change.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 40. Chemistry shelf: shorter eye bolts, and correct its position

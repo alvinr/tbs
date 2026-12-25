@@ -87,7 +87,7 @@ Measure both walls. Their folds may not line up with each other.
 | ☐ | Interior length | Panel plane to end wall, along both walls, low and high | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm -->mm | | Set `C_LEN`. The tote frame moves with the end wall; checkpoint 4 checks what is left |
 | ☐ | Diagonals | Both floor diagonals, and both at the door end | Square | | **No action set yet.** |
 | ☐ | Floor level and flatness | Water or laser level on a 500mm grid; closer under the tray and the tote frame | Level and flat | | Under the frame: shim the feet ([IBC §3.7](ibc-stacking-report.md#37-datum-tolerance-scheme)). Under the tray: checkpoint 4 sets the shims |
-| ☐ | Floor cross-members, sill, forklift pockets | Underneath, or from the floor-screw lines: each member’s position and width | Nominal spacing | | Size each floor plate and count its screws from the real steel ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)) |
+| ☐ | Floor cross-members, sill, forklift pockets | Underneath, or from the floor-screw lines: each member’s position and width | Nominal spacing | | Set `CONTAINER_MEMBER_PITCH`, `CONTAINER_MEMBER_W`, `CONTAINER_MEMBER_H`, `CONTAINER_MEMBER_T`. Size each floor plate and count its screws from the real steel ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)) |
 
 ---
 

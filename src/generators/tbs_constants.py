@@ -3808,8 +3808,13 @@ FAN_BODY_D  =  51    # fan body depth (mm) — Orion OD172SAP datasheet (eng-spe
 FAN_FRAME_W = 172    # fan frame width (mm), across the duct — datasheet
 FAN_FRAME_H = 150    # fan frame height (mm) — datasheet drawing (150 ±0.5)
 FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
-FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
-FAN_HOLE_SP_V = 133.3  # mounting-hole spacing up the frame (mm) — datasheet
+FAN_HOLE_SP = 162    # c/c of the two mounting holes on the fan's horizontal centerline (mm), 8× Ø4.3 (4 per face) — datasheet
+FAN_HOLE_PAIR_DX = 126.8   # offset pair: across from the farther centerline hole (mm) — datasheet
+FAN_HOLE_PAIR_SP = 133.3   # offset pair: c/c up the frame (mm) — datasheet
+FAN_HOLE_PAIR_X = FAN_HOLE_SP / 2 - FAN_HOLE_PAIR_DX   # -45.8: offset pair from the fan center, across
+FAN_HOLES = ((-FAN_HOLE_SP / 2, 0), (FAN_HOLE_SP / 2, 0),
+             (FAN_HOLE_PAIR_X, -FAN_HOLE_PAIR_SP / 2), (FAN_HOLE_PAIR_X, FAN_HOLE_PAIR_SP / 2))   # (across, up) from the fan center
+assert all(abs(math.hypot(*h) - FAN_HOLE_SP / 2) < 0.5 for h in FAN_HOLES)   # all four on one Ø162 circle (datasheet ±0.5)
 FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
 FAN_A_EXT_FRAME = 380   # Fan A exterior louvre box frame: back flange, square (ventilation Sheet 4)
 # McMaster 5708N17 weather-resistant louvre (eng-specs/5708N17_Weather-Resistant Louvers for Enclosures.pdf): 10.308 × 8.998in

@@ -99,7 +99,7 @@ Detail views of the L-shaped light-safe baffle duct construction for the 6" vent
 
 ![TBS-001 Ventilation — Sheet 2: Fan & Baffle Duct Assembly](assets/ventilation-sheet2.png)
 
-On both fans the duct walls turn out into a 10mm mouth flange; a **3/16in (4.76mm) 6061-T6 aluminum adapter plate** (Ø150 bore) bolts to it with 4× M5 and nuts, and the fan screws to the plate through the four Ø4.3 holes in its 3mm front flange (4× M4 into tapped holes, [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) pattern 162 × 133.3mm). The fan body and baffle duct are identical for both fans, but the **mounting substrate differs** — Fan A bolts to the steel container end wall, while Fan B bolts to the swinging cargo-door panel's plywood band (see Sheet 3, §4.3). Both fans and ducts are fully interior-mounted — only the weatherproof louvre is on the exterior face.
+On both fans the duct walls turn out into a 10mm mouth flange; a **3/16in (4.76mm) 6061-T6 aluminum adapter plate** (Ø150 bore) bolts to it with 4× M5 and nuts, and the fan screws to the plate through the four Ø4.3 holes in its 3mm front flange (4× M4 into tapped holes, [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) pattern: all four on a Ø162 circle, two on the horizontal centerline and two offset to one side; the plate's tap positions are dimensioned on Sheet 2). The fan body and baffle duct are identical for both fans, but the **mounting substrate differs** — Fan A bolts to the steel container end wall, while Fan B bolts to the swinging cargo-door panel's plywood band (see Sheet 3, §4.3). Both fans and ducts are fully interior-mounted — only the weatherproof louvre is on the exterior face.
 
 ---
 

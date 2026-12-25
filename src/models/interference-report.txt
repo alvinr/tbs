@@ -1,4 +1,4 @@
-routing-sources-sha: 41a183f47ec6
+routing-sources-sha: 958531e9743b
 model=construction  pipes=2244 solids=2621  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
@@ -15,7 +15,7 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 58  (0 OPEN, 58 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 57  (0 OPEN, 57 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
@@ -26,7 +26,6 @@ grip-bolt orientation/grip flags: 58  (0 OPEN, 58 sanctioned)  (EDGE = hole < 1.
   EDGE      Cheek Through-Bolt M5 L                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube L                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
   EDGE      Cheek Wing Bolt M5 L                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 L         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
   EDGE      Cheek Wing Bolt M5 R                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 R         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
-  EDGE      Fan B (intake) fan screw M4              axis X  D4  edge 5.0mm < 6mm  in Fan B (intake) fan frame rig  [OK] the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint
   EDGE      Flange Self-Drilling Screw               axis Z  D5  edge 6.0mm < 7mm  in Pole Mount Flange (igus GFSM  [OK] the igus GFSM-10's own Ø5.3 holes on its 26mm pattern in the 38mm flange (eng-specs datasheet: m 26, h 38, N 5.3) — the maker's hole, not a drilled joint; the #10 self-driller grips the beam top wall
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule

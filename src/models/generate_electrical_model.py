@@ -48,7 +48,7 @@ from tbs_constants import M5_PAN_HEAD_D, M5_PAN_HEAD_H, M5_WASHER_OD, M5_WASHER_
 from tbs_constants import RELAY_TAB_W, RELAY_TAB_HOLE_D, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_TAB_T, RELAY_PACKER_N, RELAY_CX, RELAY_SCREW_L, RELAY_SCREW_HEAD_D, RELAY_SCREW_HEAD_H
 from tbs_constants import IBC_BC_SCREW_D, IBC_BC_SCREW_L, SMS14_D
 from tbs_constants import END_WALL_T, FAN_ADAPTER_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLES, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -1603,16 +1603,16 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                             yc + dw / 2 - bf, zc - dh / 2, bft, bf, dh, color=draw.C_FAN))
         # ── duct mouth: the duct walls turn out 90° into a 10mm flange; a 5mm ADAPTER plate (Ø150 bore) butts it
         #    with 4× M5 + nut, and the fan's 3mm front flange screws to the plate with 4× M4 into taps through its
-        #    Ø4.3 holes (162 × 133.3) — the fan sits OUTSIDE the duct, on the plate (ventilation Sheets 2/3) ──
+        #    Ø4.3 holes (FAN_HOLES) — the fan sits OUTSIDE the duct, on the plate (ventilation Sheets 2/3) ──
         sk, fl_w, pr = 10, dw + 2 * flo, FAN_DIAM / 2
         for nm, y0, z0, w, h in (("top", yc - fl_w / 2, zc + dh / 2, fl_w, flo), ("bottom", yc - fl_w / 2, zc - fl_w / 2, fl_w, flo),
                                  ("left", yc - fl_w / 2, zc - dh / 2, flo, dh), ("right", yc + dw / 2, zc - dh / 2, flo, dh)):
             out.append(draw.ruby_box(f"{tag} duct mouth flange {nm}", min(mouth_x, mouth_x + ext * sk), y0, z0,
                                 sk, w, h, color=draw.C_STEEL))
         ax0 = min(mouth_x, mouth_x - ext * pt)
-        for nm, y0, z0, w, h in (("top", yc - fl_w / 2, zc + pr, fl_w, fl_w / 2 - pr), ("bottom", yc - fl_w / 2, zc - fl_w / 2, fl_w, fl_w / 2 - pr),
-                                 ("left", yc - fl_w / 2, zc - pr, fl_w / 2 - pr, 2 * pr), ("right", yc + pr, zc - pr, fl_w / 2 - pr, 2 * pr)):
-            out.append(draw.ruby_box(f"{tag} fan adapter plate {nm}", ax0, y0, z0, pt, w, h, color=draw.C_ALUM))
+        hw = fl_w / 2
+        out.append(draw.ruby_box(f"{tag} fan adapter plate", ax0, yc - hw, zc - hw, pt, fl_w, fl_w, color=draw.C_ALUM,
+                            holes=[(yc, zc, pr)], hole_axis="x"))
         for by in (yc - dw / 2 - flo / 2, yc + dw / 2 + flo / 2):
             for bz in (zc - dh / 2 - flo / 2, zc + dh / 2 + flo / 2):
                 out.append(draw.ruby_bolt(f"{tag} adapter bolt M5", min(mouth_x - ext * pt, mouth_x + ext * sk), by, bz,
@@ -1620,21 +1620,15 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                                     head="base" if ext > 0 else "far", nut="far" if ext > 0 else "base",
                                     spec="92125A212", nut_spec="93625A200"))
         fan_x = mouth_x - pt - bd if ext > 0 else mouth_x + pt   # fan body seats on the adapter plate
-        for sy in (-1, 1):
-            for sz in (-1, 1):
-                out.append(draw.ruby_bolt(f"{tag} fan screw M4", min(mouth_x, mouth_x - ext * (pt + FAN_FLANGE_T)),
-                                    yc + sy * FAN_HOLE_SP / 2, zc + sz * FAN_HOLE_SP_V / 2, pt + FAN_FLANGE_T, radius=2,
-                                    axis="x", color="#3A3A42", head="base" if ext > 0 else "far", nut=None, spec="92005A218"))
-        fr_y0, fr_y1 = yc - fw / 2, yc + fw / 2
-        fr_z0, fr_z1 = zc - fh / 2, zc + fh / 2
-        out.append(draw.ruby_box(f"{tag} fan frame top", fan_x, fr_y0, zc + r,
-                            bd, fw, fr_z1 - (zc + r), color=draw.C_FAN))
-        out.append(draw.ruby_box(f"{tag} fan frame bottom", fan_x, fr_y0, fr_z0,
-                            bd, fw, (zc - r) - fr_z0, color=draw.C_FAN))
-        out.append(draw.ruby_box(f"{tag} fan frame left", fan_x, fr_y0, zc - r,
-                            bd, (yc - r) - fr_y0, 2 * r, color=draw.C_FAN))
-        out.append(draw.ruby_box(f"{tag} fan frame right", fan_x, yc + r, zc - r,
-                            bd, fr_y1 - (yc + r), 2 * r, color=draw.C_FAN))
+        for hy, hz in FAN_HOLES:
+            out.append(draw.ruby_bolt(f"{tag} fan screw M4", min(mouth_x, mouth_x - ext * (pt + FAN_FLANGE_T)),
+                                yc + hy, zc + hz, pt + FAN_FLANGE_T, radius=2,
+                                axis="x", color="#3A3A42", head="base" if ext > 0 else "far", nut=None, spec="92005A218"))
+        fa = math.asin(fh / fw)                        # frame outline: a 172mm circle with flats at the 150mm height
+        arc = [fa * k / 6 for k in range(-6, 7)]
+        out.append(draw.ruby_prism(f"{tag} fan frame", [(yc + sg * fw / 2 * math.cos(t), zc + sg * fw / 2 * math.sin(t))
+                                                       for sg in (1, -1) for t in arc],
+                              fan_x, bd, color=draw.C_FAN, axis="x", holes=[(yc, zc, r)]))
         hub_r = r * 0.26
         out.append(draw.ruby_cylinder(f"{tag} fan hub", fan_x, yc, zc, hub_r, bd,
                                  color=draw.C_STEEL, axis="x"))

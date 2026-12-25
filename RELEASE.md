@@ -80,6 +80,10 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Light-trap rivets matched to their real stacks.** 97525A430 for the shell and mullion flanges, 97525A440 right through
   the mullion at the end clips.
 - **Right walkway's near end beam notched** round the wall-cleat plate it ran through (Walkway Sheet 3).
+- **Fan mounting holes corrected to the datasheet.** The four M4 screws were laid out on a 162 × 133.3mm rectangle, whose
+  corners miss the fan's frame. They now sit on the Orion OD172SAP's own Ø162 circle, in the 3D models, Ventilation
+  Sheets 2 and 3 and the parts list. Sheet 2 gains a dimensioned face view of the fan adapter plate for drilling it. The 3D
+  fan frame and plate have round bores.
 
 ### Research
 

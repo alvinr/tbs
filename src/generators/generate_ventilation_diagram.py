@@ -32,7 +32,7 @@ from tbs_constants import (
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, LBL_BG, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
 from tbs_constants import C_WID, FAN_B_H, FAN_B_YD, FAN_A_MARGIN, SWING_LOCK_DEG, cone_left
-from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
+from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_PAIR_DX, FAN_HOLE_PAIR_SP, FAN_HOLE_PAIR_X, FAN_HOLES, FASTENERS, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -434,7 +434,50 @@ def draw_sheet1():
 # baffle duct housing, and container wall connect.
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _adapter_plate_face(ax, cx, cy, side, bolt):
+    """Fan adapter plate seen square-on from the fan side: outline `side` square, M5 corner bolts at ±`bolt`, fan taps."""
+    fh, half = FASTENERS["92125A212"], side / 2
+    near, far, cap = 18, 38, 66                              # dimension rows + captions, out from the plate edge
+    wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    draw_rect(ax, cx - half, cy - half, side, side, fc=C_ALUM, lw=1.8, zorder=3)
+    ax.add_patch(mpatches.Circle((cx, cy), FAN_DIAM / 2, fc="white", ec=C_OUT, lw=1.6, zorder=4))
+    ax.add_patch(mpatches.Circle((cx, cy), FAN_HOLE_SP / 2, fill=False, ec=C_CL, lw=0.7, ls=(0, (6, 3)), zorder=5))
+    ax.plot([cx - half - 8, cx + half + 8], [cy, cy], color=C_CL, lw=0.7, ls=(0, (6, 3)), zorder=5)
+    ax.plot([cx, cx], [cy - half - 8, cy + half + 8], color=C_CL, lw=0.7, ls=(0, (6, 3)), zorder=5)
+    for hx, hz in FAN_HOLES:
+        ax.add_patch(mpatches.Circle((cx + hx, cy + hz), FASTENERS["92005A218"]["d"] / 2, fc="white", ec=C_OUT, lw=1.1, zorder=7))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for r in (fh["head_d"] / 2, fh["d"] / 2):
+                ax.add_patch(mpatches.Circle((cx + sx * bolt, cy + sz * bolt), r, fc="white", ec=C_OUT, lw=0.9, zorder=7))
+    xl, xr, xp = cx - FAN_HOLE_SP / 2, cx + FAN_HOLE_SP / 2, cx + FAN_HOLE_PAIR_X
+    zp = FAN_HOLE_PAIR_SP / 2
+    top, bot = cy + half, cy - half
+    ax.plot([xl, xl], [cy, top + far], **wit)
+    ax.plot([xr, xr], [cy, top + far], **wit)
+    ax.plot([xp, xp], [cy + zp, top + near], **wit)
+    for sz in (-1, 1):
+        ax.plot([cx - half - near, xp], [cy + sz * zp] * 2, **wit)
+        ax.plot([cx + sz * bolt] * 2, [bot - near, cy - bolt], **wit)
+        ax.plot([cx + bolt, cx + half + near], [cy + sz * bolt] * 2, **wit)
+    dim = dict(fs=7.0, zorder=10, color=C_DIM)
+    draw_dim_h(ax, xp, xr, top + near, fmt_mm(FAN_HOLE_PAIR_DX), **dim)
+    draw_dim_h(ax, xl, xr, top + far, fmt_mm(FAN_HOLE_SP), **dim)
+    draw_dim_v(ax, cx - half - near, cy - zp, cy + zp, fmt_mm(FAN_HOLE_PAIR_SP), right=False, **dim)
+    draw_dim_h(ax, cx - bolt, cx + bolt, bot - near, fmt_mm(2 * bolt), above=False, **dim)
+    draw_dim_h(ax, cx - half, cx + half, bot - far, f"{fmt_mm(side)} sq", above=False, **dim)
+    draw_dim_v(ax, cx + half + near, cy - bolt, cy + bolt, fmt_mm(2 * bolt), **dim)
+    ax.text(cx, top + cap, "FAN ADAPTER PLATE — FACE VIEW (fan side)", ha="center", va="bottom", fontsize=9.0,
+            fontweight="bold", color=TITLE_COL, zorder=10)
+    ax.text(cx, cy, f"{fmt_dia(FAN_DIAM)} bore\n\n4× M4×0.7 tap, all on\na {fmt_dia(FAN_HOLE_SP)} circle\n\n4× {fmt_dia(fh['d'] + 0.5)} csk {fmt_dia(fh['head_d'])}\nfor M5 (corners)",
+            ha="center", va="center", fontsize=7.5, color=C_OUT, zorder=10,
+            bbox=dict(fc="white", ec="none", pad=1.5))
+    ax.text(cx, bot - cap, f"{fmt_in(FAN_ADAPTER_T)} 6061-T6 · 2 off, one per fan, identical:\nturn the plate 180° to suit either face of the fan",
+            ha="center", va="top", fontsize=7.5, color=C_DIM, zorder=10)
+
+
 def draw_sheet2():
+    X0, X1, PLATE_CX = -250, 1200, 1020
 
     # ── Physical dimensions (mm) ─────────────────────────────────────────────
     WALL_T  = 25                     # container wall (exaggerated — real ~2-3mm)
@@ -463,10 +506,10 @@ def draw_sheet2():
     wz1     = DZ + DH + FL_OH        # 380 — wall / flange top
 
     # ── Canvas ────────────────────────────────────────────────────────────────
-    fig, ax = plt.subplots(figsize=(14, 10), dpi=DIAGRAM_DPI)
+    fig, ax = plt.subplots(figsize=(14 * (X1 - X0) / 1100, 10), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
-    ax.set_xlim(-250, 850)
+    ax.set_xlim(X0, X1)
     ax.set_ylim(-100, 500)
     ax.set_aspect("equal")
     ax.axis("off")
@@ -577,7 +620,9 @@ def draw_sheet2():
         draw_bolt(ax, FB - (AP_T - FAN_FLANGE_T) / 2, sz, AP_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
         draw_rect(ax, FB, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)                                   # fan flange ear
     _leader(ax, FX + AP_T / 2, DZ + DH + FL_OH / 2, FX + 30, wz1 + 20, f"Duct walls TURN OUT 90° into the duct flange; the {fmt_in(AP_T)} fan\nADAPTER plate butts it — 4× M5×16 flat head (csk in the plate)\n+ nyloc through both · same both fans")
-    _leader(ax, FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2, FB + 300, DZ - 25, f"Fan → adapter plate: 4× M4×8 pan head (zinc) through the fan's {fmt_mm(FAN_FLANGE_T)} front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{fmt_mm(FAN_HOLE_SP_V)}) into M4 taps in the plate (tip flush)")
+    _leader(ax, FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2, FB + 300, DZ - 25, f"Fan → adapter plate: 4× M4×8 pan head (zinc) through the fan's {fmt_mm(FAN_FLANGE_T)} front-flange\nØ4.3 holes into M4 taps in the plate — 2 in this cut,\n2 above + below it (hidden) · pattern: face view, right")
+    for hu in (-2, 2):                                       # the offset pair, above + below this cut: hidden
+        ax.plot([FB - AP_T, FB + FAN_FLANGE_T], [FCZ + FAN_HOLE_PAIR_X + hu] * 2, color=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=9)
 
     # ── Panel fan body ────────────────────────────────────────────────────────
     draw_rect(ax, FB, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W,
@@ -665,6 +710,8 @@ def draw_sheet2():
     ax.plot([WALL_X + WALL_T, WALL_X + WALL_T], [WZB, WZB - 25],
             color=C_DIM, lw=0.5, ls=":")
     draw_dim_h(ax, FB, FB + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", fs=7.5, zorder=10, color=C_DIM)
+
+    _adapter_plate_face(ax, PLATE_CX, FCZ, DH + 2 * FL_OH, (DH + FL_OH) / 2)
 
     # ── Notes ─────────────────────────────────────────────────────────────────
     draw_notes(ax, [
@@ -817,6 +864,8 @@ def draw_sheet3():
     for sz in (FCZ - FAN_HOLE_SP / 2, FCZ + FAN_HOLE_SP / 2):   # fan → plate: M4 through the 3mm front flange into taps
         draw_bolt(ax, fanx0 - (AP_T - FAN_FLANGE_T) / 2, sz, AP_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
         draw_rect(ax, fanx0, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)
+    for hu in (-2, 2):                                       # the offset pair, above + below this cut: hidden
+        ax.plot([fanx0 - AP_T, fanx0 + FAN_FLANGE_T], [FCZ + FAN_HOLE_PAIR_X + hu] * 2, color=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=9)
     draw_rect(ax, fanx0, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W, fc=C_ALUM, lw=1.8, zorder=5)
     draw_rect(ax, fanx0, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)     # venturi
     ax.plot([fanx0 - 10, fanx0 + PF_BD + 10], [FCZ, FCZ], color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)       # axis CL
@@ -827,7 +876,7 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
+    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps — pattern: Sheet 2) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
 
     # ── Airflow (intake): outside → louvre → band opening → baffle S-path → fan → into container ──
     pc = C_CL

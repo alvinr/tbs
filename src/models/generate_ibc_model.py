@@ -176,7 +176,7 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
 
     Near column (Yd=30): Brown developer below, Blue #1 on top.
     Far column (Yd=1316): Waste below, Blue #2 on top. X spans 4693–5893.
-    ibc-reconfig-v2: 1000L caged composite totes (1168mm), direct-stacked to 2336mm.
+    ibc-reconfig-v2: 1000L caged composite totes (1160mm), stacked on foot pads to 2333mm.
     `alpha` sets the bottle translucency (lower = more transparent).
     `mute` (0–1) desaturates the bottle/pallet colors toward neutral so the stack
     reads as quiet CONTEXT (a faint tint) rather than saturated volumes — used where

@@ -68,6 +68,56 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] Wall-hanger Detail A (IBC frame Sheet 4): fixed on `tidy-up` in `defab2a3e`, now the true bolt-line section. It reaches this
   branch when `main` is next merged in.
 
+## Retiring SketchUp and Sketchfab
+
+**Goal:** archive SketchUp and Sketchfab and take them out of the project, with open-source parts in their place that a script can run from end to end.
+The list comes from a search of the repo on 2026-12-25. Nothing here is removed yet.
+
+### Before the merge
+
+| Today | What it does | Replaced by | Left to do |
+|---|---|---|---|
+| 11 `models/*.skp` (80 MB) | The 3D models | `src/cad/*_def.py`, drawn by `viewer.py` | All 11 build. Bought parts, pipes and wires still come from the scripts below |
+| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Move the bought parts, pipes and wires over, system by system: electrical, water, IBC, walkway and shelf still read them |
+| `src/cad/borrow.py`, `backend.py`, `models.py`, `sketchup_standin.rb` | Let the definitions read those scripts; `models.py` runs them in plain Ruby for the tree, scenes and labels | Scenes, labels and motions kept with each model in `src/cad` | Written last: they go when nothing is borrowed. Ruby goes with them |
+| `check_interference.py`, `check_pipe_supports.py`, `check_swing_sweep.py`, `check_film_plane_motion.py`, `check_spray_sweep.py`, `check_shirt_slots.py`, `rb_geometry.py` | Clash, support and motion checks, read from the `.rb` files or from the live model | `clash.py`, `sweep.py`, `light_check.py`, on the true solids | Bring over the bolt, pipe-bend and support rules and the waiting lists; run old and new side by side until they agree |
+
+### At the merge
+
+| Today | What it does | Replaced by |
+|---|---|---|
+| 11 Sketchfab embeds, one in each of 11 pages (`project-summary`, `engineering-diagrams` and nine reports) | 3D on the site | `docs/models3d/`: `viewer.html`, `viewer.js` and one `.bin` a model. The hinged-panel report already uses it |
+| `strip_embeds()` in `generate_brochure.py`; `publish.sh` lines 58–64 and 642–646 | Drop embeds from the PDF; check the `.rb` before a deploy | The same, for the viewer's embed and the `.bin` files |
+| `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
+| `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
+| `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
+
+### After the merge
+
+- Archive `sketchup_client.py`, `send_model.py`, `resend_models.py` and `push_sketchfab.py`, then the Ruby scripts, in `src/models/archive/`.
+- Move the `.skp` files out of the repo. They stay in git's history; keep one copy outside it.
+- Take the public Sketchfab models down once no page points at them, and cancel `SKETCHFAB_API_TOKEN`. Both need the owner's account and their go-ahead.
+- `CLAUDE.md`, not edited yet: the whole *Generator ↔ 3D Model Sync* section (generated Ruby, `--send`, `resend_models.py`, the registry), the SketchUp column
+  and notes under *Parallel branches*, and the `.skp` and `.rb` lines under *Repository Structure* and *License Headers* need rewriting.
+- Skills, not edited yet: `skill_model_consistency.md` and `skill_plumbing_drawing.md` name SketchUp; `skill_fastener_convention.md` is written round `ruby_bolt`.
+- Also `README.md` (*The 3D SketchUp models*), `.gitignore`, and `component-dependency-map.md`.
+
+### Licenses of the replacements
+
+Read from each installed package's own license files, 2026-12-25.
+
+| Used for | Package | License |
+|---|---|---|
+| Solids | build123d 0.15.0 | Apache-2.0 |
+| Geometry kernel under it | nanocct 8.0.2.2 | Apache-2.0, holding Open CASCADE under LGPL-2.1 with its exception, plus smaller permissive parts |
+| Arrays, light test, sheets | numpy, scipy, matplotlib, PyYAML | BSD, BSD, Matplotlib (PSF style), MIT |
+| Viewer on the site | three.js 0.188.0 | MIT; its notice is in the published `viewer.js` |
+| Packing the viewer | esbuild 0.28.2 | MIT |
+
+Only the viewer is published. The rest is installed by whoever runs the scripts, so the repo ships none of it.
+
+---
+
 ## Findings
 
 ### build123d PoC: the water model (2026-12-24)

@@ -299,55 +299,71 @@ def mark(ax, a, b, w, h, tag, name, badges, windows, pieces, edge):
             bbox=dict(fc="white", ec="none", alpha=0.75 if text == tag else 0.35, pad=0.6))
 
 
-def ply3():
-    letter, g, pl, (x0, y0, x1, y1), pcs, band, name = W.BANDS[0]
+def band_view(s, spec, lx, ly, bx, by, kb):
+    """One band: its place on the stock sheet at (lx, ly), and the band enlarged at (bx, by), scale kb."""
+    letter, g, pl, (x0, y0, x1, y1), pcs, band, name = spec
     w0, h0 = g["stock"]
     n, _ = W.cut_plan(w0, h0, pl)
     long_, wide = y1 - y0, x1 - x0                         # the band stands on its stock sheet; it is drawn turned a quarter clockwise
-    s = Ply(3, f"Enlarged bands — {', '.join(b[6] for b in W.BANDS)}", "BAND 1:1.2 · LOCATOR 1:10 · PIECES TO SCALE", [], [])
-    s.title(279, 402, "PLYWOOD NESTING — ENLARGED BANDS", fs=10.5)
-    s.text(279, 399, f"thin strips of small pieces shown on Sheet 2 as one offcut each ({', '.join(b[6] for b in W.BANDS)}) · dashed red = saw cut, circled number = cutting order · gray-brown = FIXED piece", fs=6.6, ha="center", color=C_DIM)
-    k, ly = 1 / 10, 92
-    v = s.view(26, ly, w0 * k, h0 * k, k, 0, 0, look="top")
-    s.title(26 + w0 * k / 2, ly + h0 * k + 7, f"SHEET {letter} — LOCATOR")
-    s.text(26 + w0 * k / 2, ly + h0 * k + 5.5, f"{g['thick']}mm · {w0}×{fmt_mm(h0)}", fs=6.2, ha="center", color=C_DIM)
+    k = 1 / 20
+    v = s.view(lx, ly, w0 * k, h0 * k, k, 0, 0, look="top")
+    s.title(lx + w0 * k / 2, ly + h0 * k + 7, f"SHEET {letter} — LOCATOR")
+    s.text(lx + w0 * k / 2, ly + h0 * k + 5.5, f"{g['thick']}mm · {w0}×{fmt_mm(h0)}", fs=6.2, ha="center", color=C_DIM)
     v.ax.add_patch(Rectangle((0, 0), w0, h0, fc=STOCK, ec=C_OUT, lw=1.6, zorder=2))
     for a, b, w, h, label, rot in pl:
         v.ax.add_patch(Rectangle((a, b), w, h, fc=FIXED if W._is_fixed(label) else WOOD, ec=C_OUT, lw=0.8, zorder=3))
     v.ax.add_patch(Rectangle((x0, y0), wide, long_, fc="none", ec=CUT, lw=2, zorder=6))
-    kb, bx, by = 1 / 1.2, 180, 240
     run = max(b + h for _, b, _, h, *_ in pcs) - y0
-    drawn = run * 1.25
+    broken = run * 1.25 < long_
+    drawn = run * 1.25 if broken else long_
     u = s.view(bx, by, (drawn + 14) * kb, wide * kb, kb, 0, 0, look="top")
     nums = [q for q, _ in band]
-    s.title(bx + drawn * kb / 2, by + wide * kb + 24, f"BAND {name} — SHEET {letter}, cuts {min(nums)}–{max(nums)} of {n} · {fmt_num(wide)}×{fmt_mm(long_)} offcut (shown turned 90°)")
+    s.title(bx + drawn * kb / 2, by + wide * kb + 19, f"BAND {name} — SHEET {letter}, cuts {min(nums)}–{max(nums)} of {n} · {fmt_num(wide)}×{fmt_mm(long_)} offcut (shown turned 90°)")
     ax = u.ax
     ax.add_patch(Rectangle((0, 0), drawn, wide, fc=STOCK, ec="none", zorder=2))
-    zz = wide / 5
     u.line([drawn, 0, 0, drawn], [0, 0, wide, wide], lw=1.8, zorder=2.5, clip=False)
-    u.line([drawn, drawn, drawn + zz / 2, drawn - zz / 2, drawn, drawn], [0, wide / 2 - zz, wide / 2 - zz / 3, wide / 2 + zz / 3, wide / 2 + zz, wide], lw=1, zorder=5, clip=False)
+    zz = wide / 5 if broken else 0
+    u.line([drawn, drawn, drawn + zz / 2, drawn - zz / 2, drawn, drawn], [0, wide / 2 - zz, wide / 2 - zz / 3, wide / 2 + zz / 3, wide / 2 + zz, wide], lw=1 if broken else 1.8, zorder=5, clip=False)
+    fs = 7.4 if wide * kb > 60 else 5.8
+    spans = set()
     for a, b, w, h, label, rot in sorted(pcs, key=lambda p: p[1]):
         q = b - y0
         ax.add_patch(Rectangle((q, x1 - a - w), h, w, fc=WOOD, ec=C_OUT, lw=1.3, zorder=3, hatch=None))
-        u.text(q + h / 2, x1 - a - w + w * 0.62, label, fs=7.6)
-        u.text(q + h / 2, x1 - a - w + w * 0.3, f"{short(h, w)}mm", fs=7, color=C_DIM)
-        u.dh(q, q + h, by - 20, fmt_mm(h), ref=0, above=False)
-    u.dh(0, drawn, by - 32, f"{fmt_num(long_)}mm BAND (broken — waste past the pieces)", ref=0, above=False)
-    u.dv(bx + (drawn + 14) * kb + 20, 0, wide, fmt_mm(wide), ref=drawn)
-    for i, (q, (ax0, ay0, ax1, ay1)) in enumerate(sorted(band, key=lambda c: c[1][1])):
-        cut = abs(ay1 - ay0) < 1                             # across the band
-        pa, pb = (ay0 - y0, x1 - ax0), (min(ay1 - y0, drawn), x1 - ax1)
+        u.text(q + h / 2, x1 - a - w + w * 0.64, label, fs=fs)
+        u.text(q + h / 2, x1 - a - w + w * 0.28, f"{short(h, w)}mm", fs=fs - 0.6, color=C_DIM)
+        if (q, h) not in spans:                            # pieces side by side share one dimension
+            spans.add((q, h))
+            u.dh(q, q + h, by - 16, fmt_mm(h), ref=0, above=False)
+    u.dh(0, drawn, by - 26, f"{fmt_mm(long_)} BAND" + (" (broken — waste past the pieces)" if broken else ""), ref=0, above=False)
+    u.dv(bx + (drawn + 34) * kb if broken else bx + drawn * kb + 20, 0, wide, fmt_mm(wide), ref=drawn)
+    r = 4.2 / kb
+    across = [q for q, (p0, p1, p2, p3) in sorted(band) if abs(p1 - p3) < 1]
+    starts = {p[1] for p in pcs}
+    for i, (q, (p0, p1, p2, p3)) in enumerate(sorted(band)):
+        pa, pb = (p1 - y0, x1 - p0), (p3 - y0, x1 - p2)
+        if q not in across:                                # a cut along the band may run into the waste
+            pb = (min(pb[0], drawn), pb[1])
         u.line([pa[0], pb[0]], [pa[1], pb[1]], color=CUT, lw=1.6, ls=(0, (6, 2)), zorder=6, clip=False)
-        if cut:
-            top = i % 2 == 0
-            end = (pa[0], wide + 9 if top else -9)
+        if q in across:
+            top = p1 not in starts
+            end = (pa[0], wide + 1.6 * r if top else -1.6 * r)
             u.line([pa[0], pa[0]], [wide if top else 0, end[1]], color=CUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
         else:
-            end = (drawn + 20, pa[1])
-            u.line([drawn, end[0]], [pa[1], pa[1]], color=CUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
-        ax.add_patch(Circle(end, 5, fc="white", ec=CUT, lw=1.1, zorder=9, clip_on=False))
-        ax.text(*end, str(q), ha="center", va="center", fontsize=7.6, fontweight="bold", color=CUT, zorder=10)
+            left = i % 2 == 0 and len(across) == 1
+            end = (-1.8 * r if left else drawn + 1.8 * r, pa[1])
+            u.line([0 if left else drawn, end[0]], [pa[1], pa[1]], color=CUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
+        ax.add_patch(Circle(end, r, fc="white", ec=CUT, lw=1.1, zorder=9, clip_on=False))
+        ax.text(*end, str(q), ha="center", va="center", fontsize=7, fontweight="bold", color=CUT, zorder=10)
     for z in (y0, y1):                                      # from the locator to the enlarged band
-        s.ax.add_line(Line2D([26 + x1 * k, bx], [ly + z * k, by + (wide * kb if z == y1 else 0)], color=CUT, lw=0.9, ls=(0, (4, 3)), zorder=19))
+        s.ax.add_line(Line2D([lx + x1 * k, bx], [ly + z * k, by + (wide * kb if z == y1 else 0)], color=CUT, lw=0.9, ls=(0, (4, 3)), zorder=1.5))
+
+
+def ply3():
+    names = ", ".join(b[6] for b in W.BANDS)
+    s = Ply(3, f"Enlarged bands — {names}", "BANDS 1:1.7 · LOCATORS 1:20 · PIECES TO SCALE", [], [])
+    s.title(279, 402, "PLYWOOD NESTING — ENLARGED BANDS", fs=10.5)
+    s.text(279, 399, f"thin strips of small pieces shown on Sheet 2 as one offcut each ({names}) · dashed red = saw cut, circled number = cutting order · gray-brown = FIXED piece", fs=6.6, ha="center", color=C_DIM)
+    for spec, ly, by in zip(W.BANDS, (244, 92), (270, 160), strict=True):
+        band_view(s, spec, 26, ly, 128, by, 1 / 1.7)
     s.notes(N.p3())
     return s

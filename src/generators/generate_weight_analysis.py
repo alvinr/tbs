@@ -74,7 +74,7 @@ GRATING_KG_PER_M2 = 12.7   # 2.60 lb/sf × 4.882 = 12.7 kg/m² (MS-S-100 datashe
 # (Basco 1200×1000×1160mm) — ~65 kg tare each (HDPE bottle + galvanized cage + steel pallet).
 IBC_EMPTY_KG = 65.0
 # Bottle fillable column: ≈1L per mm of height above the pallet base (a 1000L bottle
-# fills ~1000mm of the 1168mm tote above its 168mm pallet). Used to place water CG.
+# fills ~1000mm of the 1160mm tote above its 168mm pallet). Used to place water CG.
 IBC_BOTTLE_FILL_PER_L = 1.0   # mm of water column per liter (1000L → ~1000mm)
 
 

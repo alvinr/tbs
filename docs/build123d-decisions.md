@@ -140,6 +140,7 @@ Each has a before/after picture; the path is under *Details*.
   (about 350mm) with foam or sealant in the folds; (c) measure the real container first, then choose.
 - **Recommendation:** (a), after measuring where the folds fall at the pinhole. It keeps the adapter and everything bolted to it unchanged.
 - **Now:** drawn as designed, with the gap showing in the plan view on the new Sheet 3.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 3. Pinhole shim size
 
@@ -364,6 +365,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) one constant, with the pinhole's flat as placeholder until measured; (b) leave each as it is.
 - **Recommendation:** (a). **Measure the container before cutting anything that lands on a wall.**
 - **Now:** one constant (`CONTAINER_FLAT_X`, the pinhole's flat until measured) places the wall for every system. The fasteners that now miss a flat are decision 53.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 35. Fan A louver box and wall pan: change them where they miss the ridges
 
@@ -371,6 +373,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) fan box screws on the middle ridge and a third closing strip on the pan; (b) resize both.
 - **Recommendation:** (a), once decision 34 is settled.
 - **Now:** drawn as designed, with the gap marked.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 36. Floor sub-plate screws: recount after measuring the floor
 
@@ -378,6 +381,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) recount after the survey; (b) keep the counts as spares; (c) widen the walkway plate.
 - **Recommendation:** (a), and (c) if the real grid is no better.
 - **Now:** drawn on the nominal grid.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 37. Open cargo doors: folded back along the side walls everywhere
 
@@ -399,6 +403,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) move them; (b) keep them in the container definition.
 - **Recommendation:** (a).
 - **Now:** named at the top of `container_def.py`.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 40. Chemistry shelf: shorter eye bolts, and correct its position
 
@@ -476,6 +481,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) the same 8 per wall on flats (X774, 1052, 1608, 2164, 2720, 3276, 3832, 4110) and a support under each deck end on the neighboring walkway frame; (b) a bracket on every flat, 13 per wall; (c) keep 457mm and add backing plates.
 - **Recommendation:** (a). The new brackets touch nothing nearby. The longest span grows from 457 to 556mm, so the grating must be load-checked first; the widened deck's panels would be recut.
 - **Now:** **built** everywhere, with a tube seat under each deck end. The near deck is three panels, not four, and still cuts from two stock panels. Grating at the 556mm span: SF 6.5, 2.0mm under 300 lb. The end pairs stand one pitch apart, so each pair shares one 628mm outside plate. Two safety factors under 2: the seats' safety factor on the floor leg is 1.70, and the widened arm's is 1.80 as before.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ### 51. Walkway bracket bolts: bring the lower pair closer together
 
@@ -497,6 +503,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) measure the container, set the constant, then move each one to the nearest flat or give it a sleeve cut for the ridge; (b) move them now against the placeholder.
 - **Recommendation:** (a). The placeholder may be wrong by up to half a pitch, so moving them now could be wasted work. The stay anchors come first: they hold the panel on the road.
 - **Now:** drawn as designed.
+- **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
 ## Errors found in today's drawings and models
 

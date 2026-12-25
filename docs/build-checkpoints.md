@@ -1,0 +1,193 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- © 2026 Alvin Richards -->
+
+<style>
+@page { size: landscape; margin: 10mm; }
+.md-typeset table:not([class]) { table-layout: fixed; width: 100%; display: table; }
+.md-typeset table:not([class]) th, .md-typeset table:not([class]) td { min-width: 0; padding: .4em .6em; overflow-wrap: anywhere; }
+.md-typeset table:not([class]) th:first-child { width: 2.2em; }
+.md-typeset table:not([class]) th:nth-child(5) { width: 12%; }
+.md-typeset table:not([class]) th:nth-child(6) { width: 30%; }
+@media print { .md-typeset table:not([class]) { font-size: 8pt; } .md-typeset tr { break-inside: avoid; } }
+</style>
+
+# Build Checkpoints: What to Measure, and When
+
+## 1. Purpose
+
+The design is drawn on nominal container sizes. A real container differs, and so do the parts that arrive. This page
+lists what to measure at each point in the build, and what changes if a measurement doesn't match. Print it and tick it on site.
+
+| # | Checkpoint | When | What it unlocks |
+|:-:|---|---|---|
+| 1 | [Before paying](#2-checkpoint-1-before-paying-for-the-container) | At the seller’s yard | Buying the container |
+| 2 | [After delivery](#3-checkpoint-2-after-delivery) | Before cutting or ordering anything that touches the container | Fabrication quotes, wall and floor fixings, construction Phase 1 |
+| 3 | [As parts arrive](#4-checkpoint-3-as-parts-arrive) | Before each part is fitted | Fitting that part |
+| 4 | [Both ends laid out](#5-checkpoint-4-both-ends-laid-out) | Construction Phase 2 | Cutting the Phase 3 parts |
+| 5 | [Framing complete](#6-checkpoint-5-framing-complete) | End of construction Phase 3 | Electrical and the photo system |
+| 6 | [Before the first exposure](#7-checkpoint-6-before-the-first-exposure) | End of construction Phase 5 | The first print |
+
+**Reading the tables.** X runs along the container from the light-trap panel’s plane, 55mm inside the closed cargo
+doors, toward the end wall. A minus sign means toward the doors. Heights (Z) are from the floor. Names in `CAPITALS` are the
+design constants to change; [§8](#8-how-to-adjust) says how.
+**No action set yet** means the design has no agreed answer: stop and decide before cutting.
+
+---
+
+## 2. Checkpoint 1: Before Paying for the Container
+
+Go or no-go. The light-trap door is built round these sizes, and no seller lists them
+([Container Report §9](container-report.md#9-sourcing-containers-where-to-buy)).
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | Cargo doorway, clear height and width | Doors open; at both sides and mid-width, at the top, middle and bottom | <!-- BEGIN fact:door_opening_h_mm -->2,292<!-- END fact:door_opening_h_mm --> × <!-- BEGIN fact:door_opening_w_mm -->2,340<!-- END fact:door_opening_w_mm -->mm; works down to about 2,250mm high | | Lower than about 2,250mm: look for another container. Otherwise set `DOOR_OPENING_H` / `DOOR_OPENING_W`; the door frame waits ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame), Sheet 19) |
+| ☐ | Door header, inside face | How far it stands into the room from the inner face of the closed doors | No further in than X<!-- BEGIN fact:door_header_x_max_mm -->-22.25<!-- END fact:door_header_x_max_mm -->mm | | Further in: the header plate is shimmed or moved. Decide before paying |
+| ☐ | Door header, wall thickness | Ultrasonic gauge, or at a drain hole or cut edge | 3.8–7.9mm, the grip of rivet nut 95105A207 | | Up to 3.8mm: use rivet nut 95105A199 |
+| ☐ | Rear corner posts, inboard edge | Both posts, full height, from the inner face of the closed doors | Stops by X<!-- BEGIN fact:door_post_x_max_mm -->0<!-- END fact:door_post_x_max_mm -->, the panel plane | | Further in: notch the near and far fixed boxes round the post |
+| ☐ | Door sill, thickness and level | Thickness at an edge; level against the floor at both ends | <!-- BEGIN fact:door_sill_t_mm -->4.5<!-- END fact:door_sill_t_mm -->mm; the threshold screws drill <!-- BEGIN fact:door_sill_screw_drill_max_mm -->5.3<!-- END fact:door_sill_screw_drill_max_mm -->mm at most | | Thicker: pre-drill. Not level with the floor: shim the threshold |
+| ☐ | Top side rails, both walls | Inner face in from the wall; underside above the floor; wall thickness | <!-- BEGIN fact:top_rail_near_yd1_mm -->30<!-- END fact:top_rail_near_yd1_mm -->mm in, underside <!-- BEGIN fact:top_rail_z0_mm -->2,328<!-- END fact:top_rail_z0_mm -->mm up, <!-- BEGIN fact:container_top_rail_t_mm -->3<!-- END fact:container_top_rail_t_mm -->mm wall | | Changes parts, not the choice of container. Record it; checkpoint 2 uses it |
+
+**Go** if the doorway is tall enough and every other row matches or has a fix.
+
+---
+
+## 3. Checkpoint 2: After Delivery
+
+Measure with the container standing where it will be fitted out, on level supports. Nothing that touches the walls, floor or roof is
+cut or ordered before this. The fabrication quotes wait for it too.
+
+### 3.1 Side Walls
+
+Measure both walls. Their folds may not line up with each other.
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | Position of the inner flats, pinhole wall | Mark every flat along the wall at floor level and at pinhole height; measure each center from the end wall and from the door end | One flat centered at X<!-- BEGIN fact:container_flat_x_mm -->2,442<!-- END fact:container_flat_x_mm -->mm, on the pinhole | | Set `CONTAINER_FLAT_X`. Moves the walkway bracket stations, then everything in the row on wall fixings below |
+| ☐ | Position of the inner flats, film-plane wall | Same marks on the opposite wall; compare the two | Lined up with the pinhole wall | | **No action set yet.** One position serves both walls today |
+| ☐ | Corrugation pitch, both walls | Over ten folds, divided by ten | <!-- BEGIN fact:container_corr_pitch_mm -->278<!-- END fact:container_corr_pitch_mm -->mm | | Set `CONTAINER_CORR_PITCH`, re-station the brackets and re-run `walkway_load.py` ([Walkway §3.1](walkway-report.md#31-cantilever-bracket-design)) |
+| ☐ | Corrugation depth, both walls | Straightedge across the inner flats, depth gauge to the outer sheet, several places | <!-- BEGIN fact:container_corrugation_depth_mm -->30<!-- END fact:container_corrugation_depth_mm -->mm | | Set `CONTAINER_CORRUGATION_DEPTH`. Every crush sleeve is cut to the real hollow; recount the shim washers on the M12 × 75mm wall bolts; re-cut the cooler inlet stub |
+| ☐ | Width of the inner and outer flats | Between the bend lines | Inner <!-- BEGIN fact:container_corr_crest_mm -->72<!-- END fact:container_corr_crest_mm -->mm, outer <!-- BEGIN fact:container_corr_valley_mm -->70<!-- END fact:container_corr_valley_mm -->mm | | Set `CONTAINER_CORR_CREST` / `CONTAINER_CORR_VALLEY`. Narrower: recheck that each sleeve still sits on flat sheet |
+| ☐ | Flats under the other wall fixings | At the stay anchors, the panel’s two wall tabs (X62–162mm), the cooler box, the chemistry shelf, the busbars and the film-rail wall seats | Drawn as designed; several miss a flat | | Move each to the nearest flat or give it a sleeve cut for the ridge. **Stay anchors first.** No flat for the tabs: lengthen `DOOR_TAB_L` |
+| ☐ | Folds at the pinhole | Trace the corrugation at pinhole height, Z<!-- BEGIN fact:ph_h_mm -->1253.5<!-- END fact:ph_h_mm -->mm, 200mm each side | Adapter touches the wall on its center flat only | | Closure strips are cut to this trace |
+| ☐ | Folds at the power panel | Trace over X1,250–1,590mm at the flange’s top and bottom edges | Closures cut to the drawn folds | | Cut the 3mm closures to the trace; if a side flange stands over a valley, add a third strip |
+| ☐ | Folds at the clip studs and pull switches | Pinhole-wall flats over X380–2,240mm; roof flats over X1,150–1,250mm | Studs on inner flats | | Shift each clip or drop onto a flat; nudge `PULL_SW_X`. Before the stud-welding day ([Electrical §7.3](electrical-report.md#73-wiring-construction)) |
+
+### 3.2 Ends, Roof and Floor
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | End-wall corrugation depth and folds | Behind Fan A and at the four lashing plates | <!-- BEGIN fact:container_end_corrugation_depth_mm -->36<!-- END fact:container_end_corrugation_depth_mm -->mm deep | | Set `CONTAINER_END_CORRUGATION_DEPTH`; the end-wall sleeves follow. Fan A’s box screws go on the middle ridge |
+| ☐ | End-wall corner posts | How far each reaches from the side wall | Clear of the first 46mm from each side wall | | Move the lashing plates inboard |
+| ☐ | Closed-door inner face | Doors closed: rods, keepers, hinges and seals, over the whole face | Leaves at X<!-- BEGIN fact:cargo_door_inner_x_mm -->-55<!-- END fact:cargo_door_inner_x_mm -->mm; frame at X<!-- BEGIN fact:door_frame_x0_mm -->-40.4<!-- END fact:door_frame_x0_mm -->mm | | Set the frame out from the real face, shim or notch, keeping 10mm to the leaves ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame)) |
+| ☐ | Top side rails, both walls: section, inner face, underside | At X175–335mm and X4,550–4,700mm on each wall | <!-- BEGIN fact:container_top_rail_mm -->60<!-- END fact:container_top_rail_mm --> × <!-- BEGIN fact:container_top_rail_mm -->60<!-- END fact:container_top_rail_mm --> × <!-- BEGIN fact:container_top_rail_t_mm -->3<!-- END fact:container_top_rail_t_mm -->mm; the film-rail joints take an underside down to Z<!-- BEGIN fact:fp_top_rail_z_min_mm -->2,317<!-- END fact:fp_top_rail_z_min_mm -->mm and a face up to <!-- BEGIN fact:fp_top_rail_in_max_mm -->31<!-- END fact:fp_top_rail_in_max_mm -->mm in | | Set `CONTAINER_TOP_RAIL`, `CONTAINER_TOP_RAIL_T`, `TOP_RAIL_YD0`, `TOP_RAIL_Z0`. Underside lower: cut `FP_JOINT_TOP_H` down, not below 47mm. Face further in: move the rack-back stop forward ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport)). The pivot roof bracket, top cross-slides, cable trunk and filter heads wait |
+| ☐ | Roof sheet: fold depth, thickness, on or between the rails | Beside the pivot post and over the film rails | <!-- BEGIN fact:container_roof_corr_depth_mm -->20<!-- END fact:container_roof_corr_depth_mm -->mm deep, <!-- BEGIN fact:container_roof_sheet_t_mm -->2<!-- END fact:container_roof_sheet_t_mm -->mm thick | | Set `CONTAINER_ROOF_CORR_DEPTH` / `CONTAINER_ROOF_SHEET_T`; recheck the roof bracket and the top rail brake |
+| ☐ | Interior height | Floor to ceiling at both ends and mid-length, near both walls | <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm | | Set `C_HGT`. The pivot post, top film rails, tote clearance and drum headroom follow |
+| ☐ | Interior width | Wall flat to wall flat at both ends and mid-length, low and high | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm | | Set `C_WID`. Film-rail lengths and the focal length follow |
+| ☐ | Interior length | Panel plane to end wall, along both walls, low and high | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm -->mm | | Set `C_LEN`. The tote frame moves with the end wall; checkpoint 4 checks what is left |
+| ☐ | Diagonals | Both floor diagonals, and both at the door end | Square | | **No action set yet.** |
+| ☐ | Floor level and flatness | Water or laser level on a 500mm grid; closer under the tray and the tote frame | Level and flat | | Under the frame: shim the feet ([IBC §3.7](ibc-stacking-report.md#37-datum-tolerance-scheme)). Under the tray: checkpoint 4 sets the shims |
+| ☐ | Floor cross-members, sill, forklift pockets | Underneath, or from the floor-screw lines: each member’s position and width | Nominal spacing | | Size each floor plate and count its screws from the real steel ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)) |
+
+---
+
+## 4. Checkpoint 3: As Parts Arrive
+
+Measure each part before fitting it. These sizes are estimated or missing from the maker’s datasheet.
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | IBC tote: pallet, bottle top, cage | Pallet height; bottle top above the floor; cage tube and top-rail height | Pallet <!-- BEGIN fact:ibc_pallet_h_mm -->150<!-- END fact:ibc_pallet_h_mm -->mm; tote <!-- BEGIN fact:ibc_h_1000_mm -->1,160<!-- END fact:ibc_h_1000_mm -->mm overall | | Set `IBC_PALLET_H`, `IBC_H_1000` and the `IBC_CAGE_*` sizes; recheck every pipe that starts at a tote |
+| ☐ | IBC tote: top cap and the gap over it | Cap position, height and ports; the gap under the upper pallet | <!-- BEGIN fact:ibc_stack_cap_clear_mm -->50<!-- END fact:ibc_stack_cap_clear_mm -->mm gap | | Set the `IBC_CAP_*` sizes and `IBC_STACK_CAP_CLEAR`; the cap plumbing (construction 1.2, 1.6) waits |
+| ☐ | IBC tote: outlet valve | Shuts tight; thread; height; recess | 2in NPS male, <!-- BEGIN fact:ibc_valve_z_mm -->140<!-- END fact:ibc_valve_z_mm -->mm up | | Set `IBC_VALVE_Z` and the `IBC_OUTLET_*` sizes. Not NPS: change the outlet cap |
+| ☐ | Spray bar center tee | Body diameter | Ø<!-- BEGIN fact:spray_feed_tee_d_mm -->30<!-- END fact:spray_feed_tee_d_mm --> | | Set `SPRAY_FEED_TEE_D`: it sets how far the pipe bows off the beam |
+| ☐ | Spray bar figure-8 clamp | Wall round each pipe | <!-- BEGIN fact:spray_manifold_clip_wall_mm -->3<!-- END fact:spray_manifold_clip_wall_mm -->mm, so the pipe stands that far off the beam | | Set `SPRAY_MANIFOLD_CLIP_WALL`. A gentle bow is fine; if it is worse, thin or notch the clamp |
+| ☐ | Spray beam arch | On its two carriage stations, dry, pipe fitted: rise at mid-span to a string line | <!-- BEGIN fact:spray_beam_bench_rise_mm -->1.5<!-- END fact:spray_beam_bench_rise_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->1<!-- END fact:spray_beam_camber_tol_mm -->mm | | Re-set the arch before fitting ([Tray & Spray Bar §3.7](processing-tray-and-spray-bar.md#37-structural-analysis)) |
+| ☐ | Tray gutter bolt, trial stack | Bolt, washer, nut, two sheets, silicone, shim and floor, clamped on the bench | M6 × 16mm; ends below the floor | | Try M6 × 12mm with a pocket in the shim; if it won’t close, a low-profile fastener or rivet |
+| ☐ | Tray pickup strainer | Grille diameter and thickness; spigot diameter and length | Sizes in `LG_R441008` | | Set `LG_R441008`; recheck the 3mm gap over the well floor |
+| ☐ | Pinhole shim | Thickness and outside diameter of the shim bought | Ø20 × 0.1mm | | The drawings take the size of the shim bought |
+| ☐ | Pinhole distance from the wall | Holder bolted up on its gasket: wall face to shim | <!-- BEGIN fact:ph_inboard_mm -->24.5<!-- END fact:ph_inboard_mm -->mm | | Set `PDH_GASKET_SET`; the focal length follows |
+| ☐ | Filter bracket and housing | Bracket span, ear and standoff; overall housing length | Bracket <!-- BEGIN fact:filter_bracket_w_mm -->200<!-- END fact:filter_bracket_w_mm --> / <!-- BEGIN fact:filter_ear_h_mm -->40<!-- END fact:filter_ear_h_mm --> / <!-- BEGIN fact:filter_standoff_h_mm -->55<!-- END fact:filter_standoff_h_mm -->mm; housing <!-- BEGIN fact:bb_h_mm -->594<!-- END fact:bb_h_mm -->mm | | Set `FILTER_BRACKET_W`, `FILTER_EAR_H`, `FILTER_STANDOFF_H`, `BB_H`; keep <!-- BEGIN fact:pwp_filter_rail_clr_mm -->8<!-- END fact:pwp_filter_rail_clr_mm -->mm under the top side rail |
+| ☐ | Cooler duct coupling | Length, and its fit in the inlet stub | <!-- BEGIN fact:evap_coupling_l_mm -->108<!-- END fact:evap_coupling_l_mm -->mm long | | Set `EVAP_COUPLING_L`. Too tight or loose in the stub: **No action set yet.** |
+| ☐ | Electrical box back plate | Is there one; thickness; distance off the box back and sides | <!-- BEGIN fact:ip65_plate_t_mm -->2<!-- END fact:ip65_plate_t_mm -->mm thick, face <!-- BEGIN fact:ip65_plate_yd_mm -->25<!-- END fact:ip65_plate_yd_mm -->mm off the wall, <!-- BEGIN fact:ip65_plate_inset_mm -->5<!-- END fact:ip65_plate_inset_mm -->mm in from the sides | | Set `IP65_PLATE_T`, `IP65_PLATE_YD`, `IP65_PLATE_INSET`. An inset plate may push both busbars lower. Before drilling |
+| ☐ | Busbar flange | Thickness and hole diameter | <!-- BEGIN fact:busbar_flange_t_mm -->6.4<!-- END fact:busbar_flange_t_mm -->mm | | Set `BUSBAR_FLANGE_T`. Over 6.5mm: M5 × 20mm screws |
+| ☐ | Relay socket | How far its face stands proud of the tab | <!-- BEGIN fact:relay_packer_n_n -->5<!-- END fact:relay_packer_n_n --> washers under each tab | | Set `RELAY_PACKER_N` |
+| ☐ | Grating clip | Crown thickness and hole size | <!-- BEGIN fact:walkway_clip_crown_t_mm -->3<!-- END fact:walkway_clip_crown_t_mm -->mm crown | | Set `WALKWAY_CLIP_CROWN_T`; recheck the reach of the M6 × 40mm screw |
+
+---
+
+## 5. Checkpoint 4: Both Ends Laid Out
+
+Construction Phase 1 fixes both ends: the tote frame at the end wall, the pivot post and panel at the doors. Everything in
+Phase 3 fits between them. Measure from what stands there, not from the drawings
+([Construction Report §5](construction-report.md#5-phase-2-re-measure)).
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | Tote frame, front uprights | Front face of both corridor uprights from the panel plane, top and bottom; plumb both ways | Bar face X<!-- BEGIN fact:ibc_front_bar_x_mm -->4666.65<!-- END fact:ibc_front_bar_x_mm -->mm; plumb within 2mm over the height | | Re-shim the feet for plumb. Off position: **No action set yet.** The right walkway’s arms, beams and grating wait |
+| ☐ | Corridor width | Between the uprights, top, middle and bottom | <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm, +2 / −0mm | | Set `CORRIDOR_W` before cutting pipe or the center grating. Narrower: **No action set yet.** |
+| ☐ | Front feet to the tray’s right end | Inboard edge of both front feet from the panel plane | <!-- BEGIN fact:ibc_foot_tray_gap_mm -->5<!-- END fact:ibc_foot_tray_gap_mm -->mm clear of the tray, which ends at X<!-- BEGIN fact:proc_tray_x_r_mm -->4,629<!-- END fact:proc_tray_x_r_mm -->mm | | The feet move with the frame. Less than <!-- BEGIN fact:ibc_foot_tray_gap_mm -->5<!-- END fact:ibc_foot_tray_gap_mm -->mm: **No action set yet.** |
+| ☐ | Frame to the right film-rail line | From the front bars, at both walls, low and high | Rail line <!-- BEGIN fact:fp_rail_x_r_trim_mm -->25<!-- END fact:fp_rail_x_r_trim_mm -->mm inboard of X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->mm | | Set `FP_RAIL_X_R_TRIM`; the right rails, wall seats and combined corner plates follow |
+| ☐ | Pivot post | Center from the pinhole wall and from the panel plane, floor and top; plumb both ways | X<!-- BEGIN fact:pivot_x_mm -->175<!-- END fact:pivot_x_mm -->mm, <!-- BEGIN fact:pivot_yd_mm -->2,287<!-- END fact:pivot_yd_mm -->mm from the pinhole wall | | Plumb it at the roof bracket’s shims. Off position: set `PIVOT_X` and re-run the swing check before any left-end part is cut |
+| ☐ | Panel closed | Seal gap all round; gap to the closed cargo doors | Seal squeezed evenly; frame 10mm or more off the leaves | | Shim the door frame ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame)) |
+| ☐ | Panel swung for transport | Swing to the stop. Angle; nearest point to the doors, the header plate and the pinhole wall | <!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->°; <!-- BEGIN fact:swung_door_clearance_mm -->114<!-- END fact:swung_door_clearance_mm -->mm to the doors, <!-- BEGIN fact:swung_header_clearance_mm -->78<!-- END fact:swung_header_clearance_mm -->mm to the header plate | | Re-run the swing check with the measured post; the left walkway, left rails and tray wait |
+| ☐ | Transport stays | Pin to pin, top and bottom, panel swung | Hinged Panel Sheet 17 | | Take it up on the turnbuckles. Beyond their range: **No action set yet.** |
+| ☐ | Far-left flanges | Seat position and height, top and bottom, against the rail line | Rail line X<!-- BEGIN fact:rail_x_l_mm -->260<!-- END fact:rail_x_l_mm -->mm; rail centers Z<!-- BEGIN fact:fp_rail_zc_bot_mm -->270<!-- END fact:fp_rail_zc_bot_mm --> and Z<!-- BEGIN fact:fp_rail_zc_top_mm -->2,300<!-- END fact:fp_rail_zc_top_mm -->mm | | **No action set yet.** The flanges are already bolted to the wall |
+| ☐ | Clear length between the two ends | Pivot floor plate to front feet, at the floor, along both walls | Tray X<!-- BEGIN fact:proc_tray_x_l_mm -->280<!-- END fact:proc_tray_x_l_mm -->–<!-- BEGIN fact:proc_tray_x_r_mm -->4,629<!-- END fact:proc_tray_x_r_mm -->mm | | Set the tray’s end positions before the sheets are bent. Shorter than the tray needs: **No action set yet.** |
+| ☐ | Wall-to-wall width at each rail and at the right walkway | Flat to flat at the four rail heights and along both long beams | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm | | Cut each rail and each long beam to its own measured width |
+| ☐ | Floor height over the tray | Level on a 500mm grid, from the pickup well | Shims rise <!-- BEGIN fact:proc_tray_shim_h_mm -->11<!-- END fact:proc_tray_shim_h_mm -->mm to the far rim; tray floor <!-- BEGIN fact:proc_tray_floor_z_low_mm -->20<!-- END fact:proc_tray_floor_z_low_mm -->mm up at the near rim | | Plane each shim to the measured floor so the tray falls to the near rim and lies level across ([Tray & Spray Bar §2.2](processing-tray-and-spray-bar.md#22-slope-support-tapered-hdpe-shim-strips)) |
+
+**Waiting for this checkpoint:** the film-rail cuts, right wall seats and combined corner plates; the right walkway’s arms, beams and end
+beams; the left walkway frame; all grating cuts; the tray sheets and shims; the spray beam and its pipe.
+
+---
+
+## 6. Checkpoint 5: Framing Complete
+
+Before the electrical work and the photo system go in ([Construction Report §6](construction-report.md#6-phase-3-framing)).
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | Deck level | All four walkways, and across each joint | Z<!-- BEGIN fact:walkway_h_mm -->140<!-- END fact:walkway_h_mm -->mm ±2mm | | **No action set yet.** The limit is in [Walkway §10.3](walkway-report.md#103-datums-tolerances) |
+| ☐ | Film rails: height and level | Each rail at both walls | Centers Z<!-- BEGIN fact:fp_rail_zc_bot_mm -->270<!-- END fact:fp_rail_zc_bot_mm --> and Z<!-- BEGIN fact:fp_rail_zc_top_mm -->2,300<!-- END fact:fp_rail_zc_top_mm -->mm | | **No action set yet.** |
+| ☐ | Film rails: parallel and square | Left to right spacing at both walls, top and bottom; both diagonals | X<!-- BEGIN fact:rail_x_l_mm -->260<!-- END fact:rail_x_l_mm -->mm to <!-- BEGIN fact:fp_rail_x_r_trim_mm -->25<!-- END fact:fp_rail_x_r_trim_mm -->mm inboard of X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->mm | | **No action set yet.** |
+| ☐ | Rack-back stops | Pinhole wall face to each of the four stops | <!-- BEGIN fact:fp_y_mm -->2,262<!-- END fact:fp_y_mm -->mm film-plane depth, equal at all four | | All off by the same amount: set `FP_Y`; the focal length and exposure tables follow. Unequal: **no action set yet** |
+| ☐ | Image center | Middle of the four rails against the marked pinhole position | X<!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm, Z<!-- BEGIN fact:ph_h_mm -->1253.5<!-- END fact:ph_h_mm -->mm | | **No action set yet.** Settle it before the wall hole is cut |
+| ☐ | Tray fall | Water poured at the far rim; level across the width | Falls <!-- BEGIN fact:proc_tray_shim_h_mm -->11<!-- END fact:proc_tray_shim_h_mm -->mm to the near rim; level across | | Correct the shims before they are bonded ([Tray & Spray Bar §2.2](processing-tray-and-spray-bar.md#22-slope-support-tapered-hdpe-shim-strips)) |
+| ☐ | Spray beam clearance | Roll the beam end to end under all the walkway arms | Beam <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm off the tray floor; at least 5.1mm below the right walkway beams ([Walkway §4.1](walkway-report.md#41-the-cantilever-rectangle)) | | Recheck the beam arch (checkpoint 3) and the tray shims first. If both are right: **no action set yet** |
+| ☐ | Light-trap cage clearances | Cage bottom over the left walkway frame and tray rim, through the full swing | Cage bottom Z<!-- BEGIN fact:lt_cage_bot_mm -->140<!-- END fact:lt_cage_bot_mm -->mm | | Re-run the swing check with the measured heights |
+
+---
+
+## 7. Checkpoint 6: Before the First Exposure
+
+These checks are written up elsewhere. Do them there and tick them here.
+
+| ☐ | Check | Procedure |
+|:-:|---|---|
+| ☐ | Bare container is light-tight | [Container Report §7.1](container-report.md#71-light-seal-inspection-and-remediation) |
+| ☐ | Finished camera is light-tight, fans and cooler duct fitted | [Operating Manual §1.8](operating-manual.md#18-light-leak-inspection) |
+| ☐ | Film plane travels through its full tilt and swing | [Operating Manual §1.9](operating-manual.md#19-film-plane-tilt-swing-and-focus) |
+| ☐ | Totes fill and pumps, pipes and spray bar run without leaks | [Operating Manual §0.1](operating-manual.md#01-water-system) |
+| ☐ | Electrical commissioning, both E-stops included | [Electrical Safety §7](electrical-safety-report.md#7-commissioning-checks) |
+
+---
+
+## 8. How to Adjust
+
+1. Write the measurement in the table, with the date.
+2. Change the named constant in `src/generators/tbs_constants.py`.
+3. Run `python3 src/generators/lint.py --cascade <CONSTANT>`. It lists every drawing and 3D model the constant reaches.
+4. Regenerate all of them, and the values in the reports.
+5. Run the clash checks: `check_interference.py`, `check_swing_sweep.py`, `check_film_plane_motion.py` and `check_spray_sweep.py` in
+   `src/models/`. Re-run `walkway_load.py` if a bracket or span moved.
+6. Update the parts list if a size, length or count changed.
+7. Release the parts that were waiting.
+
+---
+
+## 9. See Also
+
+- [Construction Report](construction-report.md): the build order these checkpoints sit between
+- [Container Report §9](container-report.md#9-sourcing-containers-where-to-buy): choosing and inspecting a container
+- [ISO 13920](https://www.iso.org/standard/23282.html): general tolerances for the welded frames

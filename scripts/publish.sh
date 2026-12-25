@@ -115,6 +115,7 @@ MD_FILES=(
     "ventilation-report.md"
     "all-diagrams.md"
     "construction-report.md"
+    "build-checkpoints.md"
     "mini-tbs/mini-tbs.md"
     "mini-tbs/mini-tbs-shopping-list.md"
 )

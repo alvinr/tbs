@@ -23,7 +23,9 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 146 sheets and the made parts of all 11 models come
   from the definitions. Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
-- [ ] **SketchUp re-send for them:** the `.skp` files are behind the scripts. Run `resend_models.py --stale` when SketchUp is free, then push from `tidy-up`.
+- [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
+- [x] **What to measure, and when:** `docs/build-checkpoints.md` holds every measuring task, from before the purchase to the first exposure.
+- [ ] **At the merge:** point the container, tote and receipt measuring lists in `docs/TODO.md` at `docs/build-checkpoints.md`, which replaces them.
 - [ ] **Answer the rest of the decisions** in `docs/build123d-decisions.md`, then fix its list of errors in today's drawings and models on `tidy-up`.
 - [ ] **Fan holes at the merge** (decision 32): `tidy-up` has the fix, uncommitted until its SketchUp re-send. Point `FAN_SCREW` in
   `src/cad/vent_def.py` at its new `FAN_HOLES` constant; `FAN_HOLE_SP_V` is gone there.

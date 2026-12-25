@@ -56,6 +56,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Hinged-panel report: self-hosted 3D model.** The light-trap model is served from the site (`docs/models3d/`) in place of the
   Sketchfab embed. It plays the change to transport mode step by step and interlocks the panel, drum and cargo doors. Each
   scene is zoomed to its own parts, and callouts no longer cover each other.
+- **Build checkpoints page.** What to measure at six points, from before buying the container to the first exposure, with the drawn
+  size beside each and what changes if it differs. The construction and container reports point to it.
 
 ## [0.21] — 2026-12-24
 

@@ -52,6 +52,10 @@ bought or steel is cut.
 
 ## 4. Phase 1 — Geometry Set-Out
 
+**Before this phase:** the container has passed [Checkpoint 1](build-checkpoints.md#2-checkpoint-1-before-paying-for-the-container) before
+purchase and [Checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery) after delivery. Nothing that touches the container is cut before
+Checkpoint 2. Parts are measured as they arrive ([Checkpoint 3](build-checkpoints.md#4-checkpoint-3-as-parts-arrive)).
+
 **Goal:** install the fixed masses that establish the camera's internal datum.
 
 | # | Step | Depends on | Status |
@@ -66,7 +70,7 @@ bought or steel is cut.
 | 1.8 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.7 | ☐ |
 | 1.9 | Bolt the two **film-plane far-left flanges** (TL, BL) to the far wall first: once the pivot post stands, it blocks their bolts ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport), Sheet E8). Then install the **hinge panel** (light-trap door — *excluding* the light-trap drum). Shop-assemble the pivot post, thrust bearing, hub and leaf frame as **one unit** (the hub can't be threaded onto the post in the container), and bring it in on the engine crane or gantry **before** the door frame: foot first, top leaning out about 10°, because the leaf top stands 8mm higher than the doorway. Stand it up about 300mm inside, slide it back onto the 1.8 sub-plate, plumb the post and bolt its floor plate. Then bolt the **roof bracket** to the post top, mark the container's top side rail through it, take it off, drill and set the 3 rivet nuts, and refit it on its shims ([Hinged Panel §5.5](hinged-panel-report.md#55-pivot-post-assembly), Sheet 18 Detail F). Fit the **fixed door frame** last, from outside, with the leaf swung in: tip its top in under the container's door header, walk the foot onto the sill and draw the header plate back against the header's inside face. Set 8 rivet nuts in the header and bolt the plate up; drive the 6 threshold screws into the door sill; bolt both fixed boxes to the stiles and fit the tie bolt; then find a corrugation flat behind each of the fixed left box's two wall tabs, drill through the side wall and fit the M12s with their sleeves and outside plates. Seal round the frame. Its size comes from the **measured doorway** ([Container Report §9](container-report.md#9-sourcing-containers-where-to-buy)); the cargo doors' inner face is not flat (lock rods, cam keepers, hinges, seals stand proud), so keep the seal face flat and plumb and confirm the frame clears the closed leaves by 10mm ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame), Sheet 19) — *prime + seal the wall bolts (§3)* | 1.3, 1.8 | ☐ |
 
-**Exit gate:** frame square, totes restrained, IBC plumbing pressure-checked, left sub-plate fixed.
+**Exit gate:** frame square, totes restrained, IBC plumbing pressure-checked, left sub-plate fixed. Next: [Checkpoint 4](build-checkpoints.md#5-checkpoint-4-both-ends-laid-out).
 
 ---
 
@@ -77,7 +81,7 @@ hard structure is committed.
 
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
-| 2.1 | **Re-measure the actual space left** — reconcile against the model; note deltas | Phase 1 complete | ☐ |
+| 2.1 | **Re-measure the actual space left**: work through [Checkpoint 4](build-checkpoints.md#5-checkpoint-4-both-ends-laid-out), reconcile against the model and note deltas | Phase 1 complete | ☐ |
 
 **Exit gate:** as-built clearances confirmed; designs refined; any cut-lists adjusted to the measured space.
 
@@ -100,7 +104,7 @@ plumbing, the film-plane support, and the walkway.
 | 3.8 | Install the **film-plane beams** (the left stubs screw to the far-left flanges fitted in 1.9) + **combined corner plates** (FP ↔ right-walkway) — *prime + seal the wall bolts (§3)* | 1.9, 3.2 | ☐ |
 | 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.7, 3.8 | ☐ |
 
-**Exit gate:** walkway decked, tray sealed, perimeter proof-loaded.
+**Exit gate:** walkway decked, tray sealed, perimeter proof-loaded, [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) complete.
 
 ---
 

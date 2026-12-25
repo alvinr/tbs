@@ -411,6 +411,8 @@ listing ([Hinged Panel §7](hinged-panel-report.md#7-fixed-door-frame)):
 - **Header and door sill:** the thickness of their steel. The frame's rivet nuts take a 3.8–7.9mm header, its self-drilling screws a sill up to 5.3mm.
 - **Top side rails**, along the top of both side walls: how far the inner face stands in from the wall, and the height of the underside above the floor. The film rails' top ends and the pivot post's roof bracket fit beside them ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport)). They are drawn for 30mm in and 2,328mm up; other sizes change those parts, not the choice of container.
 
+Take [Build Checkpoints §2](build-checkpoints.md#2-checkpoint-1-before-paying-for-the-container) to the yard and fill it in there; §3 lists what to measure after delivery.
+
 A field inspection visit is strongly preferred for any unit over $2,500.
 
 ---

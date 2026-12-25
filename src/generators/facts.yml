@@ -1217,3 +1217,239 @@ lt_drum_cap_top_mm:
   unit: mm
   owner: hinged-panel-report.md
   display: comma
+
+# ── Build-checkpoint sheet: nominal sizes to compare with a measurement. INJECTION-ONLY. ──
+door_opening_h_mm:
+  constant: DOOR_OPENING_H
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+door_opening_w_mm:
+  constant: DOOR_OPENING_W
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+door_header_x_max_mm:
+  constant: DOOR_HEADER_X_MAX
+  unit: mm
+  owner: build-checkpoints.md
+door_post_x_max_mm:
+  constant: DOOR_POST_X_MAX
+  unit: mm
+  owner: build-checkpoints.md
+door_sill_t_mm:
+  constant: DOOR_SILL_T
+  unit: mm
+  owner: build-checkpoints.md
+door_sill_screw_drill_max_mm:
+  constant: DOOR_SILL_SCREW_DRILL_MAX
+  unit: mm
+  owner: build-checkpoints.md
+top_rail_near_yd1_mm:
+  constant: TOP_RAIL_NEAR_YD1
+  unit: mm
+  owner: build-checkpoints.md
+top_rail_z0_mm:
+  constant: TOP_RAIL_Z0
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+container_top_rail_t_mm:
+  constant: CONTAINER_TOP_RAIL_T
+  unit: mm
+  owner: build-checkpoints.md
+container_flat_x_mm:
+  constant: CONTAINER_FLAT_X
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+container_corrugation_depth_mm:
+  constant: CONTAINER_CORRUGATION_DEPTH
+  unit: mm
+  owner: build-checkpoints.md
+container_corr_crest_mm:
+  constant: CONTAINER_CORR_CREST
+  unit: mm
+  owner: build-checkpoints.md
+container_corr_valley_mm:
+  constant: CONTAINER_CORR_VALLEY
+  unit: mm
+  owner: build-checkpoints.md
+ph_h_mm:
+  constant: PH_H
+  unit: mm
+  owner: build-checkpoints.md
+container_end_corrugation_depth_mm:
+  constant: CONTAINER_END_CORRUGATION_DEPTH
+  unit: mm
+  owner: build-checkpoints.md
+cargo_door_inner_x_mm:
+  constant: CARGO_DOOR_INNER_X
+  unit: mm
+  owner: build-checkpoints.md
+door_frame_x0_mm:
+  constant: DOOR_FRAME_X0
+  unit: mm
+  owner: build-checkpoints.md
+container_top_rail_mm:
+  constant: CONTAINER_TOP_RAIL
+  unit: mm
+  owner: build-checkpoints.md
+fp_top_rail_z_min_mm:
+  constant: FP_TOP_RAIL_Z_MIN
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+fp_top_rail_in_max_mm:
+  constant: FP_TOP_RAIL_IN_MAX
+  unit: mm
+  owner: build-checkpoints.md
+container_roof_corr_depth_mm:
+  constant: CONTAINER_ROOF_CORR_DEPTH
+  unit: mm
+  owner: build-checkpoints.md
+container_roof_sheet_t_mm:
+  constant: CONTAINER_ROOF_SHEET_T
+  unit: mm
+  owner: build-checkpoints.md
+ibc_pallet_h_mm:
+  constant: IBC_PALLET_H
+  unit: mm
+  owner: build-checkpoints.md
+ibc_h_1000_mm:
+  constant: IBC_H_1000
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+ibc_stack_cap_clear_mm:
+  constant: IBC_STACK_CAP_CLEAR
+  unit: mm
+  owner: build-checkpoints.md
+ibc_valve_z_mm:
+  constant: IBC_VALVE_Z
+  unit: mm
+  owner: build-checkpoints.md
+spray_feed_tee_d_mm:
+  constant: SPRAY_FEED_TEE_D
+  unit: mm
+  owner: build-checkpoints.md
+spray_manifold_clip_wall_mm:
+  constant: SPRAY_MANIFOLD_CLIP_WALL
+  unit: mm
+  owner: build-checkpoints.md
+ph_inboard_mm:
+  constant: PH_INBOARD
+  unit: mm
+  owner: build-checkpoints.md
+filter_bracket_w_mm:
+  constant: FILTER_BRACKET_W
+  unit: mm
+  owner: build-checkpoints.md
+filter_ear_h_mm:
+  constant: FILTER_EAR_H
+  unit: mm
+  owner: build-checkpoints.md
+filter_standoff_h_mm:
+  constant: FILTER_STANDOFF_H
+  unit: mm
+  owner: build-checkpoints.md
+bb_h_mm:
+  constant: BB_H
+  unit: mm
+  owner: build-checkpoints.md
+pwp_filter_rail_clr_mm:
+  constant: PWP_FILTER_RAIL_CLR
+  unit: mm
+  owner: build-checkpoints.md
+evap_coupling_l_mm:
+  constant: EVAP_COUPLING_L
+  unit: mm
+  owner: build-checkpoints.md
+ip65_plate_t_mm:
+  constant: IP65_PLATE_T
+  unit: mm
+  owner: build-checkpoints.md
+ip65_plate_yd_mm:
+  constant: IP65_PLATE_YD
+  unit: mm
+  owner: build-checkpoints.md
+ip65_plate_inset_mm:
+  constant: IP65_PLATE_INSET
+  unit: mm
+  owner: build-checkpoints.md
+busbar_flange_t_mm:
+  constant: BUSBAR_FLANGE_T
+  unit: mm
+  owner: build-checkpoints.md
+relay_packer_n_n:
+  constant: RELAY_PACKER_N
+  unit: count
+  owner: build-checkpoints.md
+walkway_clip_crown_t_mm:
+  constant: WALKWAY_CLIP_CROWN_T
+  unit: mm
+  owner: build-checkpoints.md
+ibc_front_bar_x_mm:
+  constant: IBC_FRONT_BAR_X
+  unit: mm
+  owner: build-checkpoints.md
+ibc_foot_tray_gap_mm:
+  constant: IBC_FOOT_TRAY_GAP
+  unit: mm
+  owner: build-checkpoints.md
+proc_tray_x_r_mm:
+  constant: PROC_TRAY_X_R
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+fp_rail_x_r_trim_mm:
+  constant: FP_RAIL_X_R_TRIM
+  unit: mm
+  owner: build-checkpoints.md
+pivot_x_mm:
+  constant: PIVOT_X
+  unit: mm
+  owner: build-checkpoints.md
+pivot_yd_mm:
+  constant: PIVOT_YD
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+rail_x_l_mm:
+  constant: RAIL_X_L
+  unit: mm
+  owner: build-checkpoints.md
+fp_rail_zc_bot_mm:
+  constant: FP_RAIL_ZC_BOT
+  unit: mm
+  owner: build-checkpoints.md
+fp_rail_zc_top_mm:
+  constant: FP_RAIL_ZC_TOP
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+proc_tray_x_l_mm:
+  constant: PROC_TRAY_X_L
+  unit: mm
+  owner: build-checkpoints.md
+proc_tray_shim_h_mm:
+  constant: PROC_TRAY_SHIM_H
+  unit: mm
+  owner: build-checkpoints.md
+proc_tray_floor_z_low_mm:
+  constant: PROC_TRAY_FLOOR_Z_LOW
+  unit: mm
+  owner: build-checkpoints.md
+walkway_h_mm:
+  constant: WALKWAY_H
+  unit: mm
+  owner: build-checkpoints.md
+fp_y_mm:
+  constant: FP_Y
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+lt_cage_bot_mm:
+  constant: LT_CAGE_BOT
+  unit: mm
+  owner: build-checkpoints.md

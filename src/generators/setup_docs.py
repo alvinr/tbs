@@ -85,6 +85,7 @@ MD_FILES = [
     ("walkway-routing-sections.md",     (".",           "Walkway Pipe Routing")),
     ("all-diagrams.md",                   (".",           "All Diagrams")),
     ("construction-report.md",            (".",           "Construction Sequence")),
+    ("build-checkpoints.md",              (".",           "Build Checkpoints")),
     ("mini-tbs/mini-tbs.md",          ("mini-tbs",    "Mini-TBS")),
     ("mini-tbs/mini-tbs-shopping-list.md",("mini-tbs",    "Mini-TBS Shopping List")),
 ]
@@ -363,6 +364,7 @@ nav:
       - "Chemistry Prep Shelves": chemistry-prep-shelves.md
     - Construction:
       - "Construction Sequence": construction-report.md
+      - "Build Checkpoints": build-checkpoints.md
       - "Plywood Cut Sheets": plywood-cut-sheets.md
     - "All Diagrams": all-diagrams.md
   - Shopping:
@@ -518,6 +520,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Walkway Pipe Routing](walkway-routing-sections.md) | Five cross-sections scanning pinhole wall &rarr; corridor, showing the pipe-routing envelope under and around the right walkway and the clearance/interference points they surface |
 | [All Diagrams](all-diagrams.md) | Complete visual gallery of every TBS-001 engineering diagram on a single page |
 | [Construction Sequence](construction-report.md) | The build order of record — the phased install sequence for TBS-001 (5 phases, IBC set-out through the photo system), each step gated and validated by a phased 3D construction model |
+| [Build Checkpoints](build-checkpoints.md) | What to measure and when: before buying the container, after delivery, as parts arrive, and after each construction phase, with what changes if a size differs |
 
 """
 

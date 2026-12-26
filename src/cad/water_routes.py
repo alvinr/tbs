@@ -6,7 +6,7 @@ Container coordinates: X along the container toward the sealed end, Yd from the 
 """
 import bought
 import tbs_constants as t
-from route import Route
+from route import Route, clamp
 
 HALF, Q3 = t.PUMP_PIPE_OD, t.TAP_PIPE_OD                     # 1/2in and 3/4in Sch 40
 UP, OUT = (0, 0, 1), (0, 1, 0)
@@ -31,5 +31,5 @@ def tap(swing=False):
                   Q3, "pvc-three-quarter", t.C_PIPE_FRESH)
     out = trunk.parts() + riser.parts() + bought.put("valve-v050fp-supply", "bv-04", "BV-04 (chem tap isolation)", (x, WALL_YD, BV04_Z), z=UP, y=OUT, swing=swing)
     for z in TAP_CLAMP_ZS:
-        out += riser.clamp(f"tap-clamp-{z}", "Wall-standoff riser P-clip", (x, WALL_YD, z), (x, 0, z), (1, 0, 0))
+        out += clamp(f"tap-clamp-{z}", "Wall-standoff riser P-clip", Q3, (x, WALL_YD, z), (x, 0, z), (1, 0, 0))
     return out

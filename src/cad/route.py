@@ -4,7 +4,7 @@
 bend at each corner, and the clamps that hold it.
 
     run = Route("tap", "TAP-01 Branch (3/4in)", [(x, yd, z), …], t.TAP_PIPE_OD, "pvc-three-quarter", C_PIPE_FRESH)
-    parts += run.parts() + run.clamp("tap-clip-1", "Wall-standoff riser P-clip", (x, yd, z), back=(0, 0, 0))
+    parts += run.parts() + clamp("tap-clip-1", "Wall-standoff riser P-clip", t.TAP_PIPE_OD, (x, yd, z), (x, 0, z), side=(1, 0, 0))
 
 `bend` is the centerline radius a corner is asked for: a fitting's center to its socket bottom, or a cable's least radius. A corner
 without the room for it is drawn tighter and listed by tight().
@@ -89,22 +89,30 @@ class Route:
             out.append(Part(f"{self.key}-{n}", name, body, None, reg, self.color, make="bought", plain=True, tag=self.tag))
         return out
 
-    def clamp(self, key, name, at, back, side, foot=40.0):
-        """The cushioned loop clamp at the point `at` of the line and the ply block it is screwed to. `back` = a point of the face the
-        block stands on, straight behind the line; `side` = the way the clamp's tab points."""
-        away, along = unit(sub(at, back)), None
-        along = cross(unit(side), away)
-        c = bought.clamp_for(self.od)
-        ro = (self.od + c["H"] - c["ID"]) / 2                # outside of the loop on this line
-        gap = math.dist(at, back) - ro                       # what the block fills
-        out = []
-        if gap > 0.5:
-            reach = max(foot / 2, c["HOLE_C"] + c["HOLE"] / 2 + 4)      # past the screw hole
-            a = go(go(back, side, -foot / 2), along, -foot / 2)
-            b = go(go(go(a, side, foot / 2 + reach), along, foot), away, gap)
-            lo = [min(p, q) for p, q in zip(a, b)]
-            out.append(Part(key + "-block", name + " shim block (ply offcut)", K.box(*lo, *(abs(p - q) for p, q in zip(a, b))), "plywood", "", PLY))
-        return out + bought.put("pipe-support-clips", key, name, at, x=side, y=away, od=self.od)
+
+def clamp(key, name, od, at, back, side, foot=40.0):
+    """The cushioned loop clamp at the point `at` of a line of diameter `od`, and what it stands on: a ply block, or one or two nylon washers on
+    its screw where the gap is too thin for ply. `back` = a point of the face behind the line; `side` = the way the clamp's tab points."""
+    away = unit(sub(at, back))
+    along = cross(unit(side), away)
+    c = bought.clamp_for(od)
+    ro = (od + c["H"] - c["ID"]) / 2                         # outside of the loop on this line
+    gap, w, out = math.dist(at, back) - ro, t.WASHER_90295A218, []
+    if gap > 2 * w["T_MAX"]:
+        reach = max(foot / 2, c["HOLE_C"] + c["HOLE"] / 2 + 4)      # past the screw hole
+        a = go(go(back, side, -foot / 2), along, -foot / 2)
+        b = go(go(go(a, side, foot / 2 + reach), along, foot), away, gap)
+        lo = [min(p, q) for p, q in zip(a, b)]
+        block = name + " shim block (ply offcut)"
+        out.append(Part(key + "-block" if key else block, block, K.box(*lo, *(abs(p - q) for p, q in zip(a, b))), "plywood", "", PLY))
+    elif gap > 0.5:
+        n = 1 if gap <= w["T_MAX"] + 0.5 else 2
+        for k in range(n):
+            washer = f"{name} spacer washer {k + 1} (nylon, 90295A218)"
+            out.append(Part(f"{key}-washer-{k + 1}" if key else washer, washer, K.rod(go(go(back, side, c["HOLE_C"]), away, k * gap / n), away, w["OD"] / 2, gap / n), None,
+                            "clip-spacer-washer", "#EDE8DA", make="bought", plain=True))
+    return out + bought.put("pipe-support-clips", key, name, at, x=side, y=away, od=od)
+
 
 
 def jumper(name, a, b, od, tag=""):

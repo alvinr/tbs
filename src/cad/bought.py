@@ -267,18 +267,27 @@ def put(reg, key, name, at, x=None, y=None, z=None, alpha=1.0, make="bought", **
             for n, (end, body, color, *see) in enumerate(ITEMS[reg](**size))]
 
 
-def stand_in(parts, new, what):
+def stand_in(parts, new, what, some=False):
     """A model's parts with each one in `new` exchanged for its definition, found by name where it stands: (parts, how many). The model
-    keeps its own paint and see-through, and a definition that is not where, or not what, the model has is refused."""
-    by, n, out = {}, 0, []
+    keeps its own paint and see-through, and a definition that is not where, or not what, the model has is refused. With `some`, `new` holds only some of the parts called by a name: the model keeps
+    the others, and each of `new` must still find its own."""
+    by, used, n, out = {}, set(), 0, []
     for q in new:
         by.setdefault(q.name, []).append((q, [v for c in K.bounds(q.solid) for v in c]))
     for p in parts:
         if p["solid"] and p["name"] in by:
             b = [v for c in K.bounds(p["solid"]) for v in c]
             q, far = min(((q, max(abs(u - v) for u, v in zip(b, w))) for q, w in by[p["name"]]), key=lambda c: c[1])
-            if far > 0.1 or not math.isclose(K.volume(p["solid"]), K.volume(q.solid), rel_tol=0.001):
+            same = far <= 0.1 and math.isclose(K.volume(p["solid"]), K.volume(q.solid), rel_tol=0.001)
+            if some and not same:
+                out.append(p)
+                continue
+            if not same:
                 raise RuntimeError(f"{what}: {q.name} is {far:.2f}mm from where the model has it, {K.volume(q.solid):.0f}mm³ against {K.volume(p['solid']):.0f}mm³")
+            used.add(id(q))
             p, n = p | {"solid": q.solid, "comp": q.reg}, n + 1
         out.append(p)
+    lost = [q.name for q in new if some and id(q) not in used and any(p["name"] == q.name for p in parts)]
+    if lost:
+        raise RuntimeError(f"{what}: {len(lost)} parts stand where the model has none, first {lost[0]}")
     return out, n

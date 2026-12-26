@@ -176,8 +176,8 @@ def skid_fit():
     return fitted(pw.kit, pw.skid_row, pw.skid_plumbing, pw.panel_power, pw.tap01_supply)
 
 
-SWAP = {"old": r"Rear panel \(18mm|Pump-mount ply shirt|Shirt-to-panel spacer block|Drain-riser (upper|lower) spine|Mouth spine (board|rear cleat)|Pump-run support board|Support L-bracket",
+SWAP = {"old": r"Rear panel \(18mm|Pump-mount ply shirt|Shirt-to-panel spacer block|Drain-riser (upper|lower) spine|Mouth spine (board|rear cleat)|Pump-run support board|Support L-bracket|Spine cleat screw",
         "anchor": ("Rear panel (18mm", "rear"),
         "like": {"shirt": "Pump-mount ply shirt", "block": "Shirt-to-panel spacer block", "spine-up": "Drain-riser upper spine", "spine-low": "Drain-riser lower spine (", "spine-cleat": "Drain-riser lower spine cleat",
                  "mouth-cleat": "Mouth spine rear cleat", "mouth": "Mouth spine board", "board-": "Pump-run support board", "brk-": "Support L-bracket", "SP1": "Support L-bracket", "SP2": "Support L-bracket",
-                 "RP3": "Shirt-to-panel spacer block"}}
+                 "RP3": "Shirt-to-panel spacer block", "Spine cleat screw, rear": "Spine cleat screw #8 × 2in", "Spine cleat screw, spine": "Spine cleat screw #8 × 1-1/4in"}}

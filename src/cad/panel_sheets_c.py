@@ -84,7 +84,7 @@ def sheet16():
     v.see(["lf-", "cg-", "bn-", "bf-", "by-"], fasteners=False, faint=True)
     v.see(["ap-", "al-"], skip=("ap-brush",), zorder=3)
     v.see(["ctx-plate"], zorder=3)
-    v.bristles(t.APRON_HOLDER_Z1, t.LT_CAGE_BOT, t.DRUM_CAGE_YD_L, t.DRUM_CAGE_YD_R, pitch=0.7)
+    v.bristles(t.APRON_HOLDER_Z1, t.LT_CAGE_BOT, *t.APRON_BRUSH_YD, pitch=0.7)
     v.hidden("ap-lip", "ap-b2", "al-body-ex", "al-keep-ex")
     v.line([0, W], [0, 0], lw=1.4)
     v.line([0, YJ, YJ, YR, YR, W], [ZS, ZS, ZC, ZC, ZS, ZS], color=BLUE, lw=1.5, ls=(0, (6, 3)), zorder=9)
@@ -100,7 +100,8 @@ def sheet16():
     v.lead(far[1], 170, G, 396, "LATCHES per strip (1590A13):\n2 BOTTOM (solid) — interior, strip↔base,\none per END; 2 SPAN (dashed) — exterior /\ndoor-side, bridge batten B1↔B2, one per END")
     v.lead(2235, 200, G, 372, f"PIVOT CORNER (Detail H): a plate swings with\nthe leaf to Yd{fmt_num(PY)}; a fixed plate closes\nYd{fmt_num(t.APRON_PIVOT_FIXED[0])}–{fmt_num(W)}", color="#204060")
     v.lead(2100, 4, G, 352, "base stands ON the 5/16in\nfloor-anchor sub-plate")
-    v.text(-8, 4, "FLOOR Z0", color=C_DIM, fs=6, ha="right")
+    v.lead(t.LEFT_SUBPLATE_YD0 / 2, t.APRON_PACK_T / 2, L, 336, f"PACKER BAR 5/16 × 1in × {fmt_mm(t.LEFT_SUBPLATE_YD0)},\nbedded in black sealant, where the\nbase stands past the sub-plate;\nfar end: sealant", ha="right", color=LIP)
+    v.text(W + 8, 4, "FLOOR Z0", color=C_DIM, fs=6, ha="left")
     e = D.STRIPS["far"][1]
     v.dh(0, YJ, y0 - 5, f"{r1(YJ)} near strip", ref=0, above=False)
     v.dh(YJ, YR, y0 - 5, f"{r1(YR - YJ)} drum-bay center (fixed, jamb to jamb)", ref=0, above=False)
@@ -180,7 +181,7 @@ def sheet16():
     g.cut(yb, ["ap-", "cg-rail"])
     G = 488
     g.lead(R, 166, G, 180, "cage back BOTTOM rail (2×2 SHS) —\nswings off the brush with the panel")
-    g.lead(AX + AT + 4.5, 128, G, 164, f"1in TIGHT-SEAL STRIP BRUSH (74715T207): 1/8in SS\nbacking, 0.008in black nylon, {fmt_mm(t.DRUM_CAGE_YD_R - t.DRUM_CAGE_YD_L)}\n(Yd{fmt_num(t.DRUM_CAGE_YD_L)}–{fmt_num(t.DRUM_CAGE_YD_R)}); bristles {r1(t.APRON_BRUSH_Z0 + t.APRON_BRUSH_H - t.APRON_HOLDER_Z1)} free,\ntips {fmt_mm(t.APRON_BRUSH_REACH)} past the rail")
+    g.lead(AX + AT + 4.5, 128, G, 164, f"1in TIGHT-SEAL STRIP BRUSH (74715T207): 1/8in SS\nbacking, 0.008in black nylon, {fmt_mm(t.APRON_BRUSH_YD[1] - t.APRON_BRUSH_YD[0])}\n(Yd{fmt_num(t.APRON_BRUSH_YD[0])}–{fmt_num(t.APRON_BRUSH_YD[1])}); bristles {r1(t.APRON_BRUSH_Z0 + t.APRON_BRUSH_H - t.APRON_HOLDER_Z1)} free,\ntips {fmt_mm(t.APRON_BRUSH_REACH)} past the rail")
     g.lead(AX + AT + 5.4, 118, G, 134, "Al HOLDER 8813T54 (Style C) — 5/8in flange on the\nbase face, drill Ø4.5")
     g.lead(AX + AT + 3, t.APRON_BRUSH_SCREW_Z - 2, G, 118, f"#6 × 5/8in rounded-head screw (91070A252)\n@ {t.APRON_BRUSH_SCREW_PITCH}mm, pilot 1/16in")
     g.lead(AX + 12, 100, G, 102, "FIXED BASE, 18mm ply, top Z130", color="#5A3F10")
@@ -447,7 +448,7 @@ def sheet19():
     FW, OH = t.DOOR_FRAME_FACE, t.DOOR_OPENING_H
     s.title(x + 98, y0 + 240, "FIXED DOOR FRAME — INTERIOR ELEVATION (near wall Yd0 at LEFT)", fs=9.5)
     v = s.view(x, y0, 200, 204, k, -20, -50, look="left")
-    v.see(["ctx-header", "ctx-post-near", "ctx-post-far"], fasteners=False, faint=True)
+    v.see(["ctx-header", "ctx-post-near", "ctx-post-far", "ctx-cast"], fasteners=False, faint=True)
     v.see(["df-"], fasteners=False, zorder=3)
     for yb in t.HEADER_PLATE_BOLT_YDS:
         v.circle(yb, zb, 20, fill=True, fc="white", lw=1.0, zorder=7)
@@ -467,7 +468,9 @@ def sheet19():
         s.text(x - 3, y0 + (zc + 50) * k + 1.2, f"Z{zc}", fs=6, color=C_DIM, ha="right")
     ys = t.HEADER_PLATE_BOLT_YDS
     v.dh(Y0, ys[0], y0 + 211, whole(ys[0] - Y0), ref=P1)
-    v.dh(ys[0], ys[-1], y0 + 211, f"{len(ys) - 1}× {t.HEADER_PLATE_BOLT_P}mm = {fmt_mm(ys[-1] - ys[0])}", ref=zb)
+    v.dh(ys[0], ys[1], y0 + 211, whole(ys[1] - ys[0]), ref=zb)
+    v.dh(ys[1], ys[-2], y0 + 211, f"{len(ys) - 3}× {t.HEADER_PLATE_BOLT_P}mm = {fmt_mm(ys[-2] - ys[1])}", ref=zb)
+    v.dh(ys[-2], ys[-1], y0 + 211, whole(ys[-1] - ys[-2]), ref=zb)
     v.dh(Y0, Y1, y0 + 221, f"{fmt_mm(t.DOOR_FRAME_W)} THRESHOLD + HEADER PLATE (cut)", ref=P1)
     ss = t.DOOR_SILL_SCREW_YDS
     v.dh(Y0, ss[0], y0 - 2, whole(ss[0] - Y0), ref=0, above=False)
@@ -486,14 +489,14 @@ def sheet19():
     q(t.DOOR_TIE_YD + 10, t.DOOR_TIE_Z - 8, 24, 1920 + 60, f"1× Ø11 THRU the plate at Yd{t.DOOR_TIE_YD}, Z{t.DOOR_TIE_Z}:\nTIE BOLT into the box")
     q(12, z1 - 10, 24, 1760, "2× ¼in WALL TABS at the cam latches, on the fixed left box\n(edge-on; section at right)")
     q(t.HP_BOX_BOLT_YD + 15, t.HP_BOX_BOLT_ZS[2], 24, 1480, "10× Ø9 THRU — M8 BOX BOLTS, 5 per stile\n(left → fixed left box, right → fixed far box; Sheet 8)")
-    v.lead(W - 30, 2370, G + 2, y0 + 236, "container DOOR HEADER\n+ CORNER POSTS (assumed)", color=C_DIM)
+    v.lead(W - 30, 2370, G + 2, y0 + 236, "container DOOR HEADER,\nCORNER POSTS + CASTINGS\n(assumed)", color=C_DIM)
     s.text(x + 98, y0 - 22, "○ Ø11 header bolt   ■ Ø9 box bolt   ▬ #14 sill screw   ● tie bolt + tabs (blue)", fs=6.4, color=C_DIM, ha="center")
     # the wall tab
     X, y, k = 380, 268, 1 / 2
     s.title(X + 70, y + 148, "PLAN SECTION AT A WALL TAB (near side, at a cam latch)")
     p = s.view(X, y, 142, 128, k, -84, -72, look="top")
     zt = z0 + t.DOOR_TAB_BOLT_DZ
-    p.cut(zt, ["df-stile-near", "se-fix-near", "bn-", "ctx-wall", "ctx-post-near"], skip=("bn-spacer", "bn-strike", "ctx-wall-far"))
+    p.cut(zt, ["df-stile-near", "se-fix-near", "se-fold-near", "bn-", "ctx-wall", "ctx-post-near"], skip=("bn-spacer", "bn-strike", "ctx-wall-far"))
     tx = t.DOOR_TAB_X0
     p.dh(tx, tx + t.DOOR_TAB_L, y + 74, f"{fmt_mm(t.DOOR_TAB_L)} TAB", ref=t.DOOR_TAB_T)
     p.dh(*t.DOOR_TAB_BOLT_X_RANGE, y + 64, f"BOLT LINE X{t.DOOR_TAB_BOLT_X_RANGE[0]}–{t.DOOR_TAB_BOLT_X_RANGE[1]}: on a wall flat", ref=t.DOOR_TAB_T, lbl_bg=True)
@@ -506,8 +509,34 @@ def sheet19():
     bx = t.DOOR_TAB_BOLT_X
     p.lead(bx + 16, -18, G + 32, y + 6, "CRUSH SLEEVE, cut to\nthe corrugation hollow")
     p.lead(bx + 50, -t.WALL_T - 4, G - 34, y - 3, "2× M12×70 countersunk per tab (91263A945),\n60mm apart (Z), heads flush outside, in\nsealant; plate 100 × 100 × 8mm")
-    p.lead(-40, -40, X - 38, y - 3, "container CORNER POST (assumed): no fixings,\nbut it must stop by X0", color="#C02020")
+    p.lead(-52, -57, X - 38, y - 3, "container CORNER POST (assumed): no fixings,\nbut it must stop by X0", color="#C02020")
     p.lead(-34, t.DOOR_REVEAL + 2, X - 12, y + 80, "near STILE,\n4mm gap to the\npost: sealant", ha="right")
+    p.lead(t.HP_FOLD_FOAM_X + 12, -14, X + 8, y + 17, "EPDM strip\nin the fold", color=D.SEAL)
+    # a top corner and the side wall's fold
+    zc, zf, yn = t.HP_CORNER_Z_TOP, t.HP_CAST_Z0, Y0 + t.HEADER_PLATE_NOTCH
+    X, y, k = 12, 312, 1 / 4
+    s.title(X + 24, y + 62, "TOP CORNER (1:4)")
+    s.text(X + 24, y + 60, "near side, from the room; the far one mirrors it", fs=6, ha="center", color=C_DIM)
+    c = s.view(X, y, 50, 30, k, -8, 2240, look="left")
+    c.see(["ctx-cast-near", "ctx-wall", "df-plate", "bn-", "se-cast-near"], skip=("ctx-wall-far", "bn-tie", "bn-tab", "bn-back"), fasteners=False)
+    c.rect(t.HP_CAST_YD, zc, yn - t.HP_CAST_YD, 100, fc="#151515", ec="none", zorder=8)
+    c.circle(ys[0], zb, t.LT_FRAME_ANCHOR_HEAD_S / 2, fill=True, fc="#3A3A42", lw=0.6, zorder=9)
+    c.dh(Y0, yn, y - 5, f"{fmt_mm(t.HEADER_PLATE_NOTCH)} NOTCH", ref=zc, above=False)
+    c.lead(50, 2330, 10, y + 48, f"container CORNER CASTING (nominal: Z{zf},\n{fmt_mm(t.HP_CAST_YD)} in from the wall): MEASURE", color="#C02020", fs=6)
+    c.lead((t.HP_CAST_YD + yn) / 2, 2352, X + 30, y + 38, f"black SEALANT up the\n{fmt_mm(yn - t.HP_CAST_YD)} gap", fs=6)
+    c.lead(ys[0], zb, X + 53, y + 24, f"end bolt,\n{whole(ys[0] - Y0)} from\nplate's end", fs=6)
+    c.lead(4, (zc + zf) / 2, 10, y - 18, f"3/8in closed-cell FOAM {t.HP_CAST_FOAM[0]} × {fmt_mm(t.HP_CAST_FOAM[1])},\nstuck under the casting from X{t.HP_CAST_FOAM_X0} (over\nthe plate's edge), pressed to {fmt_mm(zf - zc)}", color=D.SEAL, fs=6, relpos=(0.1, 1))
+    c.lead(168, 2262, X + 53, y + 4, f"box + ply\ntop Z{fmt_num(zc)},\nas the far\npivot stile", fs=6)
+    s.text(10, y - 29, "CONFIRM AFTER MEASURING (checkpoint 2),\nthen cut", fs=6.4, color="#C02020", bold=True)
+    X, y, k, hw = 14, 206, 1 / 3, t.side_wall_fold(t.HP_FOLD_FOAM_X + t.HP_FOLD_FOAM_T)
+    s.title(X + 30, y + 42, "SIDE-WALL FOLD beside the box (1:3)")
+    s.text(X + 30, y + 40, "plan; floor to the corner casting, both sides", fs=6, ha="center", color=C_DIM)
+    f = s.view(X, y, 60, 27, k, -28, -46, look="top")
+    f.cut(1500, ["df-stile-near", "se-fix-near", "se-fold-near", "bn-", "ctx-wall"], skip=("bn-spacer", "bn-strike", "bn-tab", "bn-back", "ctx-wall-far"), fasteners=False)
+    f0, f1 = t.HP_FOLD_FOAM_X, t.HP_FOLD_FOAM_X + t.HP_FOLD_FOAM_T
+    f.dh(f0, f1, y - 3, fmt_in(t.HP_FOLD_FOAM_T), ref=(-t.side_wall_fold(f0), -hw), above=False)
+    f.lead(f1 - 4, -12, X - 4, y - 16, f"EPDM STRIP {fmt_in(t.HP_EPDM_W)} × {fmt_in(t.HP_FOLD_FOAM_T)} (8694K97) on edge,\nZ0–{fmt_num(t.HP_FOLD_FOAM_L)}, cut to the fold (here up to {math.ceil(hw)}mm\ndeep), bedded in black sealant;\nbelow Z{ZS} it backs the apron", color=D.SEAL, fs=6)
+    s.text(X - 4, y - 29, "CONFIRM AFTER MEASURING: trace the real\nfolds, then cut the strip", fs=6.4, color="#C02020", bold=True)
     # the sill screw and the tie bolt
     y, k = 150, 1 / 1.4
     X = 356

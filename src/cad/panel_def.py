@@ -29,6 +29,7 @@ YS0, YS1 = t.HP_STILE_YD0, t.HP_STILE_YD0 + R                                # f
 YP0 = t.PIVOT_YD - t.HP_STILE_W                                             # pivot-edge stile
 YJ, YJ2 = t.HP_JAMB_YD_L, t.HP_JAMB_YD_R                                    # near faces of the two jambs
 ZB, ZT, ZH = t.HP_STILE_Z0, t.PANEL_Z_TOP, t.LT_CAGE_TOP - R
+ZC = t.HP_CORNER_Z_TOP                                                      # top of whatever stands under the corner castings
 CL, CR = t.DRUM_CAGE_YD_L, t.DRUM_CAGE_YD_R
 XF, C0, C1 = t.BAY_FRONT_X, t.LT_CAGE_BOT, t.LT_CAGE_TOP
 FB, FD, FY = t.HP_FIXED_BOX_T, t.PANEL_CORNER_T - t.HP_FIXED_PLY_T, t.HP_FIXED_BOX_YD1      # fixed box: wall, depth, end
@@ -86,7 +87,8 @@ def door_frame(add):
     add("df-sill", "Door frame threshold", tube(x0, y0, 0, W, D, F, T, "y"), "steel", "sp-door-frame-rhs", DARK)
     add("df-stile-near", "Door frame near stile", tube(x0, y0, F, L, D, F, T, "z"), "steel", "sp-door-frame-rhs", DARK)
     add("df-stile-far", "Door frame far stile", tube(x0, y1 - F, F, L, D, F, T, "z"), "steel", "sp-door-frame-rhs", DARK)
-    add("df-plate", "Door frame header plate", K.box(t.HEADER_PLATE_X0, y0, t.HEADER_PLATE_Z0, t.HEADER_PLATE_T, W, t.HEADER_PLATE_H), "steel", "door-header-plate", "#6A6E76")
+    add("df-plate", "Door frame header plate", K.cut(K.box(t.HEADER_PLATE_X0, y0, t.HEADER_PLATE_Z0, t.HEADER_PLATE_T, W, t.HEADER_PLATE_H),
+                                                    *(K.box(-99, a, ZC, 198, t.HEADER_PLATE_NOTCH + 9, 200) for a in (y0 - 9, y1 - t.HEADER_PLATE_NOTCH))), "steel", "door-header-plate", "#6A6E76")
     w = t.HP_FRAME_WELD
     for k, y in (("near", y0 + F), ("far", y1 - F)):
         s = 1 if k == "near" else -1
@@ -94,7 +96,8 @@ def door_frame(add):
 
 
 def boxes(add):
-    z, h, G, P = ZB, ZT - ZB, t.HP_EPDM_GAP, t.HP_EPDM_W
+    z, h, G, P = ZB, ZC - ZB, t.HP_EPDM_GAP, t.HP_EPDM_W
+    top = ZT - P                                                            # the top strip's lower edge
     far, W = t.HP_FAR_BOX_YD0, t.C_WID
     slot = [K.box(FD - FB - t.HP_LATCH_STRIKE_T - 1, t.HP_LATCH_YD - t.HP_LATCH_SLOT[0] / 2, q - t.HP_LATCH_SHANK_D / 2 - 1, 40, t.HP_LATCH_SLOT[0], t.HP_LATCH_SLOT[1]) for q in t.HP_LATCH_ZS]
     plate = lambda k, n, body: add(k, n, body, "steel", "door-box-plate", ST, moves=False)
@@ -134,10 +137,17 @@ def boxes(add):
     foam = lambda k, n, body: add(k, n, body, None, "panel-epdm-gasket", SEAL, make="bought", moves=False)
     foam("se-cut", "EPDM cut seal, fixed box → free-edge stile", K.box(0, FY, z, t.PANEL_CORNER_T, YS0 - FY, h))
     foam("se-cut-far", "EPDM cut seal, far box → pivot-edge stile", K.box(0, PY, z, FD, far - PY, h))
-    foam("se-fix-top", "EPDM strip, fixed box top", K.cut(K.box(-G, ys + P, ZT - P, G, FY - ys - P, P), *rods))
+    foam("se-fix-top", "EPDM strip, fixed box top", K.cut(K.box(-G, ys + P, top, G, FY + t.HP_TOP_SEAL_PAST - ys - P, ZC - top), *rods))
     foam("se-fix-near", "EPDM strip, near edge", K.cut(K.box(-G, ys, z, G, P, h), *rods))
-    foam("se-fix-far", "EPDM strip, far edge", K.cut(K.box(-G, ye - P, t.PANEL_FLOOR_GAP, G, P, ZT - t.PANEL_FLOOR_GAP), *rods))
-    foam("se-fix-corner", "EPDM strip, past the pivot", K.box(-G, PY, ZT - P, G, ye - P - PY, P))
+    foam("se-fix-far", "EPDM strip, far edge", K.cut(K.box(-G, ye - P, t.PANEL_FLOOR_GAP, G, P, ZC - t.PANEL_FLOOR_GAP), *rods))
+    foam("se-fix-corner", "EPDM strip, past the pivot", K.box(-G, PY, top, G, ye - P - PY, ZC - top))
+    fx, fd, ft = t.HP_CAST_FOAM
+    x, a = t.HP_FOLD_FOAM_X, t.HP_FOLD_FOAM_T
+    fold = [(x, 0), (x + a, 0)] + [(q, -t.side_wall_fold(q)) for q in (x + a, x)]
+    for k, y in (("near", 0), ("far", W - fd)):
+        post = K.box(-100, 0 if k == "near" else W - t.DOOR_REVEAL, ZC - 1, t.DOOR_POST_X_MAX - 6 + 100, t.DOOR_REVEAL, 20)
+        add(f"se-cast-{k}", f"Casting foam pad, {k}", K.cut(K.box(t.HP_CAST_FOAM_X0, y, ZC, fx, fd, t.HP_CAST_Z0 - ZC), post), None, "door-casting-foam", SEAL, make="bought", moves=False)
+        foam(f"se-fold-{k}", f"EPDM fold strip, {k} side wall", K.prism(fold if k == "near" else [(p, W - q) for p, q in fold], 0, t.HP_FOLD_FOAM_L))
 
 
 def axle(add):
@@ -193,15 +203,17 @@ def apron(add):
     base = K.box(AX, 0, z0, AT, t.C_WID, Z - z0)
     seat = [K.bar([(AX - 1, y0, Z_CHAM - 1), (AX - 1, y0, Z + 1), (AX + AT + 1, y0, Z + 1)], (0, y1 - y0, 0)) for y0, y1 in STRIPS.values()]
     add("ap-base", "Apron base, full width", K.cut(base, *seat), "plywood", reg, PLY)
+    add("ap-pack", "Apron base packer bar, 5/16 × 1in", K.box(AX, 0, 0, t.APRON_PACK_W, t.LEFT_SUBPLATE_YD0, t.APRON_PACK_T), "steel", "ibcf-bar-cleat-leg", ST)
+    BL, BR = t.APRON_BRUSH_YD
     h0, h1, w, T, c = t.APRON_HOLDER_Z0, t.APRON_HOLDER_Z1, t.APRON_HOLDER_WALL, t.APRON_HOLDER_T, t.APRON_HOLDER_CH_H
     x, b, m = t.PANEL_CORNER_T, t.APRON_HOLDER_LIP, h1 - c
     prof = [(x, h0), (x + w, h0), (x + w, m), (x + T, m), (x + T, h1), (x + T - (T - b) / 2, h1), (x + T - (T - b) / 2, h1 - w), (x + T - w, h1 - w), (x + T - w, m + w), (x + w, m + w), (x + w, h1 - w),
             (x + (T - b) / 2, h1 - w), (x + (T - b) / 2, h1), (x, h1)]
-    add("ap-holder", "Brush holder (8813T54)", K.bar([(a, CL, q) for a, q in prof], (0, CR - CL, 0)), "6063", "panel-apron-brush-holder", AL)
+    add("ap-holder", "Brush holder (8813T54)", K.bar([(a, BL, q) for a, q in prof], (0, BR - BL, 0)), "6063", "panel-apron-brush-holder", AL)
     cx, bk = x + T / 2, t.APRON_BRUSH_BACKING
-    add("ap-brush-back", "Brush backing, stainless", K.box(cx - bk / 2, CL, t.APRON_BRUSH_Z0, bk, CR - CL, bk), "stainless", "panel-apron-brush", SS, make="bought", plain=True)
+    add("ap-brush-back", "Brush backing, stainless", K.box(cx - bk / 2, BL, t.APRON_BRUSH_Z0, bk, BR - BL, bk), "stainless", "panel-apron-brush", SS, make="bought", plain=True)
     top = t.APRON_BRUSH_Z0 + t.APRON_BRUSH_H
-    add("ap-brush", "Strip brush bristles (74715T207)", K.box(cx - 1, CL, t.APRON_BRUSH_Z0 + bk, 2, CR - CL, top - t.APRON_BRUSH_Z0 - bk), None, "panel-apron-brush", "#1A1A1A", make="bought")
+    add("ap-brush", "Strip brush bristles (74715T207)", K.box(cx - 1, BL, t.APRON_BRUSH_Z0 + bk, 2, BR - BL, top - t.APRON_BRUSH_Z0 - bk), None, "panel-apron-brush", "#1A1A1A", make="bought")
     add("ap-lip-fixed", "Fixed lip cleat, under the fixed box", K.box(AX - AT, 0, LIP0, AT, FY, ZB - LIP0), "plywood", reg, "#B8925A")
 
 
@@ -210,9 +222,11 @@ def leaf(add):
     reg = "panel-rhs-frame"
     M = lambda k, n, body, q=reg: add(k, n, body, "steel", q, ST)
     M("lf-stile", "Leaf free-edge stile", tube(0, YS0, ZB, ZT - ZB, R, R, RT, "z"))
-    M("lf-pivot", "Leaf pivot-edge stile", tube(t.HP_STILE_X0, YP0, ZB, ZT - ZB, t.HP_STILE_W, t.HP_STILE_W, RT, "z"))
-    M("lf-jamb-near", "Center-zone jamb, near", tube(0, YJ, t.PANEL_FLOOR_GAP, t.HP_TOP_RAIL_Z0 - t.PANEL_FLOOR_GAP, R, R, RT, "z"))
-    M("lf-jamb-far", "Center-zone jamb, far", tube(0, YJ2, t.PANEL_FLOOR_GAP, t.HP_TOP_RAIL_Z0 - t.PANEL_FLOOR_GAP, R, R, RT, "z"))
+    M("lf-pivot", "Leaf pivot-edge stile", tube(t.HP_STILE_X0, YP0, ZB, ZC - ZB, t.HP_STILE_W, t.HP_STILE_W, RT, "z"))
+    M("lf-jamb-near", "Center-zone jamb, near", tube(0, YJ, t.HP_JAMB_Z0, t.HP_FRAME_JAMB_L, R, R, RT, "z"))
+    M("lf-jamb-far", "Center-zone jamb, far", tube(0, YJ2, t.HP_JAMB_Z0, t.HP_FRAME_JAMB_L, R, R, RT, "z"))
+    for k, y in (("near", YJ), ("far", YJ2)):
+        M(f"lf-jamb-cap-{k}", f"Jamb foot cap, {k}", K.box(0, y, t.HP_JAMB_Z0 - t.HP_TUBE_CAP_T, R, R, t.HP_TUBE_CAP_T), "xport-recess-box")
     M("lf-top", "Leaf top rail", tube(0, YS1, t.HP_TOP_RAIL_Z0, YP0 - YS1, t.HP_TOP_RAIL_D, R, RT, "y"), "panel-top-rail")
     for k, y0, y1 in (("near", YS1, YJ), ("far", YJ2 + R, YP0)):
         M(f"lf-beam-{k}-bot", f"{k.title()} bay bottom beam", tube(0, y0, ZB, y1 - y0, R, R, RT, "y"))
@@ -249,7 +263,8 @@ def skins(add):
         a0, a1, b0, b1 = y0 - L + gy, y1 + L - gy, z0 - L + gz, z1 + L - gz
         yc = (y0 + y1) / 2
         for face, sg, xf in (("ext", -1, 0), ("int", 1, R)):
-            cuts = [(p - C, q + C) for p, q in t.HP_SKIN_NOTCHES[bay]] if sg > 0 else []
+            cz = t.HP_NOTCH_CLR_Z[bay]
+            cuts = [(p - cz, q + cz) for p, q in t.HP_SKIN_NOTCHES[bay]] if sg > 0 else []
             x = xf + so if sg > 0 else -so - SK
             edge = y0 + C if n == "near" else y1 - C
             bite = [K.box(x - 9, min(edge, edge - 99 if n == "near" else edge), p, 30, 99, q - p) for p, q in cuts]
@@ -386,7 +401,9 @@ def bay(add):
     x, w = t.DRUM_CX - t.LT_SIDE_SEAL_T / 2, t.LT_SIDE_SEAL_T
     hn, hf = t.DRUM_CY - t.LT_HOUSING_R, t.DRUM_CY + t.LT_HOUSING_R
     for k, a, b in (("near", CL, hn), ("far", hf, CR)):
-        add(f"se-side-{k}", f"Drum side light seal, {k}", K.box(x, a, C0 + 50, w, b - a, h - 100), None, "panel-epdm-gasket", SEAL, make="bought")
+        add(f"se-side-{k}", f"Drum side light seal, {k}", K.box(x, a, t.LT_SIDE_SEAL_Z0, w, b - a, h - 100), None, "panel-epdm-gasket", SEAL, make="bought")
+        fy, fz = t.LT_SIDE_FOOT
+        add(f"se-foot-{k}", f"Drum side seal foot, {k}", K.box(x, b - fy if k == "near" else a, t.LT_SIDE_SEAL_Z0 - fz, w, fy, fz), None, "panel-epdm-gasket", SEAL, make="bought")
 
 
 def handle_zs():
@@ -504,6 +521,8 @@ def container(add):
     q, z = t.CONTAINER_TOP_RAIL, t.TOP_RAIL_Z0
     add("ctx-rail", "Container top side rail (assumed)", tube(x0, t.TOP_RAIL_YD0, z, x1 - x0, q, H - z, t.CONTAINER_TOP_RAIL_T, "x"), "steel", "", "#D9C7A0", **ctx)
     add("ctx-wall-far", "Container far wall", K.box(-30, W + d - s, 0, x1, s, z), "steel", "", "#D9C7A0", **ctx)
+    for k, y in (("near", t.HP_CAST_YD - t.CONTAINER_CAST_W), ("far", W - t.HP_CAST_YD)):
+        add(f"ctx-cast-{k}", "Container corner casting (nominal)", K.box(x0, y, t.HP_CAST_Z0, t.CONTAINER_CAST_L, t.CONTAINER_CAST_W, t.CONTAINER_CAST_H), "steel", "", "#D9C7A0", **ctx)
     add("ctx-roof", "Container roof sheet", K.box(x0, 0, H, x1 - x0, W + 30, t.CONTAINER_ROOF_SHEET_T), "steel", "", "#D9C7A0", **ctx)
     for k, y in (("near", -60), ("far", W + t.DOOR_REVEAL - 22)):
         inner = t.DOOR_REVEAL if k == "near" else W - t.DOOR_REVEAL
@@ -661,7 +680,7 @@ def joints():
                 add("Latch screw", "91070A252", "panel-apron-latch-screws", (x + s * 1.6, y, jt - up * (G2 + 16)), (-s, 0, 0), [f"al-keep-{w}-{k}{i}"], 1.6, low, tap=15, moves=w == "ex" and low != "ap-lip-fixed")
     n = 8
     for i in range(n):
-        add("Holder screw", "91070A252", "panel-apron-latch-screws", (AX + AT + t.APRON_HOLDER_WALL, CL + 10 + (CR - CL - 20) * i / (n - 1), t.APRON_BRUSH_SCREW_Z), neg(X), ["ap-holder"], t.APRON_HOLDER_WALL, "ap-base", hole=4.5, tap=15, **fixed)
+        add("Holder screw", "91070A252", "panel-apron-latch-screws", (AX + AT + t.APRON_HOLDER_WALL, t.APRON_BRUSH_YD[0] + 10 + (t.APRON_BRUSH_YD[1] - t.APRON_BRUSH_YD[0] - 20) * i / (n - 1), t.APRON_BRUSH_SCREW_Z), neg(X), ["ap-holder"], t.APRON_HOLDER_WALL, "ap-base", hole=4.5, tap=15, **fixed)
     return J
 
 
@@ -688,7 +707,7 @@ def parts(with_drum=False):
         f(still)
     for f in (leaf, skins, latches, handle, band, bay, hub, lip_and_strips, pivot_leaf, cage):
         f(swing)
-    swing("se-top", "EPDM strip, leaf top", K.box(-t.HP_EPDM_GAP, YS0, ZT - t.HP_EPDM_W, t.HP_EPDM_GAP, PY - YS0, t.HP_EPDM_W), None, "panel-epdm-gasket", SEAL, make="bought")
+    swing("se-top", "EPDM strip, leaf top", K.cut(K.box(-t.HP_EPDM_GAP, YS0, ZT - t.HP_EPDM_W, t.HP_EPDM_GAP, PY - YS0, t.HP_EPDM_W), K.box(-99, YP0, ZC, 198, 199, 99)), None, "panel-epdm-gasket", SEAL, make="bought")
     if with_drum:
         drum(swing)
     return P
@@ -715,16 +734,16 @@ def build(with_drum=False):
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
 SWAP = {
     "old": (r"Door Frame |Pivot (post|floor|roof|thrust|plate)|Fixed (left|far) box|Fixed left ply|Fixed lip cleat|Box→frame|Box tie|Far box→frame|Cam.latch|EPDM (cut|far cut|fixed|pivot|seal top)|"
-            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Inside skin rivet|Slot strip|Cage (roof|floor) rivet|"
+            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Inside skin rivet|Slot strip|Casting foam|Cage (roof|floor) rivet|"
             r"(Near|Far) wall (mouth|cage)|Hub |Hinge bracket|Transport eye|Stay (inside|outside|eye|bolt)|Apron |Pull-out apron strip|Strip batten"),
     "anchor": ("Leaf free-edge stile", "lf-stile"),
-    "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "se-side", "ty-"),
+    "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "se-side", "se-foot", "ty-"),
     "like": {"sk-": "Corner skin", "cs-ext": "Center-zone face skin exterior", "cs-int": "Center-zone face skin interior", "Far box bolt": "Fixed far box exterior", "df-": "Door Frame threshold", "w-df": "Door Frame threshold", "Header plate bolt": "Door Frame threshold", "Sill screw": "Door Frame threshold",
              "bn-ply": "Fixed left ply", "bn-": "Fixed left box exterior", "w-tab-0": "Fixed left box exterior", "w-tab-1": "Fixed left box exterior", "se-cut-far": "EPDM far cut", "se-cut": "EPDM cut seal", "se-fix-far": "EPDM fixed-far",
              "se-fix-corner": "EPDM pivot-corner", "se-fix": "EPDM fixed-panel top", "bf-": "Fixed far box exterior", "Box bolt": "Fixed left box exterior", "Tie bolt": "Fixed left box exterior", "Wall-tab bolt": "Fixed left box exterior",
              "Fixed lip screw": "Fixed left box exterior", "ap-lip-fixed": "Fixed lip cleat", "pv-": "Pivot post", "w-ear": "Pivot post", "w-post": "Pivot post", "Pivot floor bolt": "Pivot post", "Roof ": "Pivot post",
              "st-": "Stay inside plate", "w-st-": "Stay inside plate", "Stay anchor bolt": "Stay inside plate", "ap-base": "Apron fixed base", "ap-holder": "Apron fixed base", "ap-brush": "Apron fixed base",
              "Holder screw": "Apron fixed base", "Fixed-plate screw": "Apron fixed base", "ap-lip": "Leaf lip cleat", "Lip screw": "Leaf lip cleat", "ap-": "Pull-out apron strip", "al-": "Pull-out apron strip", "Batten screw": "Pull-out apron strip", "Latch screw": "Pull-out apron strip",
-             "se-top": "EPDM seal top", "fb-ply": "Fan B mount band", "fb-cleat": "Fan B band top", "fb-": "Fan B band tab", "Band tab bolt": "Fan B band tab", "Cleat screw": "Fan B band top",
+             "se-top": "EPDM seal top", "se-cast": "Casting foam pad", "se-fold": "EPDM fixed-panel top", "fb-ply": "Fan B mount band", "fb-cleat": "Fan B band top", "fb-": "Fan B band tab", "Band tab bolt": "Fan B band tab", "Cleat screw": "Fan B band top",
              "by-floor": "Bay wall bottom", "by-angle": "Bay edge L", "by-": "Bay wall near", "Cap rivet": "Cage roof rivet", "Side-wall rivet": "Near wall cage rivet", "Mouth-edge rivet": "Near wall mouth-edge",
              "Post-leg rivet": "Bay edge L", "Surround rivet": "Surround rivet", "Inside skin rivet": "Inside skin rivet", "ss-": "Slot strip center", "Slot strip rivet": "Slot strip rivet"}}

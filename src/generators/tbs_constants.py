@@ -970,13 +970,14 @@ LT_HOLDER_WASHER_T = 0.43  # #4 18-8 backup washer under each holder rivet's bul
 # top cap and below the bottom cap reaches only the drum bore (round the cap edge at the drum
 # opening) — never a housing opening — and the bore never faces both openings at once.
 LT_END_SEAL_T      = 0.75 * 25.4    # 3/4in — one 8694K97 EPDM strip slit to the band width (the panel's roll); compressed ≈16% in the 16mm gap
-LT_END_SEAL_W      = 25.4   # 1in band (along Z)
+LT_END_SEAL_W      = 31.75  # 1-1/4in band (along Z)
+LT_WIPER_END       = 30.4   # drum end → brush + holder end: 1.35mm inside the foam band, so the two press together
 LT_END_SEAL_R      = LT_HOUSING_R - LT_HOUSING_T                         # 395 — bonded on the housing / band bore
 LT_END_SEAL_HOUS_L = math.radians(LT_HOUSING_ARC / 2) * LT_END_SEAL_R    # 689.4 — one 100° housing arc
 LT_END_SEAL_OPEN_L = math.radians(LT_OPENING_DEG) * LT_END_SEAL_R        # 551.5 — one 80° arc across an opening
 LT_END_SEAL_LEN    = 2 * (2 * LT_END_SEAL_HOUS_L + 2 * LT_END_SEAL_OPEN_L)   # 4963.7 — both rings, per foam layer
 LT_END_SEAL_STOCK  = 7620   # 25 ft 8694K97 roll
-LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 1 roll, slit 1in + a 1/2in offcut
+LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 1 roll, slit 1-1/4in + a 1/4in offcut
 assert LT_END_SEAL_R - LT_END_SEAL_T > LT_CAP_OD / 2, "free foam face (drum opening passing) fouls the cap edge"
 LT_WIPER_SPACING   = LT_SHELL_ARC / (LT_WIPER_N - 1)   # 93.3° between strips on the 280° drum wall
 
@@ -1233,6 +1234,8 @@ LT_HUB_CAP_DZ    = LT_BRG_W / 2 + LT_HUB_RUN_GAP + LT_STUB_FLANGE_T  # 32.5 — 
 LT_HUB_CAP_DZ_LO = LT_BRG_W / 2 + LT_HUB_RUN_GAP                     # 17.5 — lower bearing center → cap face
 DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ       # 2117.35 — drum CAP-TOP Z (top-cap top face)
 LT_DRUM_Z_BOT = LT_LBRG_ZC + LT_HUB_CAP_DZ_LO    # 229.65 — drum BOTTOM Z (bottom-cap underside = drum sill)
+LT_WIPER_Z    = (LT_DRUM_Z_BOT + LT_WIPER_END, DRUM_H_LT - LT_WIPER_END)   # the brushes and their holders, end to end
+assert 0 < LT_END_SEAL_W - LT_WIPER_END <= 3
 LT_BRG_STANDOFF  = LT_STUB_FLANGE_T + LT_HUB_RUN_GAP   # 20 — top cap → upper-bearing bottom
 LT_BEAM_STANDOFF = LT_TBEAM_Z0 - DRUM_H_LT             # 65.15 — top cap → top-beam underside
 LT_LBRG_Z0       = LT_LBRG_ZC - LT_BRG_W / 2           # 199.65 — lower-bearing bottom
@@ -1251,7 +1254,7 @@ LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — opera
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
 # Axle-beam notch: the skin extension is notched round each beam and the gap filled with the panel's 3/4in 8694K97 EPDM
-# (cut from the drum-end seal roll's 1in band), sized so the foam works mid-range (25–50% compression, aim 37.5%).
+# (cut from the drum-end seal roll's 1-1/4in band), sized so the foam works mid-range (25–50% compression, aim 37.5%).
 LT_BEAM_NOTCH_SEAL_T    = 0.75 * 25.4   # 19.05 — 8694K97 free thickness (= HP_EPDM_T)
 LT_BEAM_NOTCH_SEAL_COMP = 0.375         # target compression in the notch gap
 LT_BEAM_NOTCH_SEAL_L    = 300           # ~foam per penetration (wrap + both sides), 4 penetrations
@@ -1260,7 +1263,7 @@ LT_BEAM_NOTCH_W   = round(2 * math.radians(LT_BEAM_NOTCH_DEG) * LT_HOUSING_R)   
 LT_BEAM_NOTCH_GAP = (LT_BEAM_NOTCH_W - LT_AXLE_BEAM_W) / 2                         # 12.1 — foam gap per side of the beam
 LT_BEAM_NOTCH_SEAL_COMP_CUT = 1 - LT_BEAM_NOTCH_GAP / LT_BEAM_NOTCH_SEAL_T          # 0.365 — compression as cut
 assert 0.25 <= LT_BEAM_NOTCH_SEAL_COMP_CUT <= 0.50, LT_BEAM_NOTCH_SEAL_COMP_CUT
-assert LT_END_SEAL_LEN + 4 * LT_BEAM_NOTCH_SEAL_L <= LT_END_SEAL_STRIPS * LT_END_SEAL_STOCK   # the notch seals come off the drum-end roll's 1in band
+assert LT_END_SEAL_LEN + 4 * LT_BEAM_NOTCH_SEAL_L <= LT_END_SEAL_STRIPS * LT_END_SEAL_STOCK   # the notch seals come off the drum-end roll's 1-1/4in band
 # ── Drum LOCK — a retractable (rest-notch) spring plunger, McMaster 97158A120 (eng-specs drawing), screwed through
 # the BOTTOM cap drops into a receiver block welded on the bottom axle beam. It sits on the beam line (90° off the
 # opening centre), so one block each side of the hub locks the drum at EXIT (opening → walkway, the lock pose for
@@ -2977,6 +2980,14 @@ PIVOT_BUSH_OD  = 95
 PIVOT_BUSH_Z   = (PIVOT_HUB_Z[0], PIVOT_HUB_Z[1] - PIVOT_BUSH_L)   # bottom Z of the bottom / top bushing — one at each hub end (flange on the end face); their spacing is the hub's overturning couple
 PIVOT_HUB_OD   = 112    # moving hub tube OD (mm, machined) — rides the Ø89 post on the iglide bushings; Ø112 keeps 10mm to the left rail stub's web (8.5mm wall over the Ø95 bushing bore)
 PANEL_Z_TOP    = 2300   # swing-panel top edge Z (mm)
+# The container's top corner castings hang into the panel's top corners. Their size and place are nominal: CONFIRM AFTER MEASURING
+# (docs/build-checkpoints.md), then cut the notch and the box tops.
+HP_CAST_Z0     = C_HGT + CONTAINER_ROOF_CORR_DEPTH + CONTAINER_CAST_PROUD - CONTAINER_CAST_H   # 2296 — casting underside
+HP_CAST_YD     = CONTAINER_CAST_W - (CONTAINER_EXT_W - C_WID) / 2                                      # 124 — its reach in from the side wall's inner plane
+HP_CORNER_Z_TOP = 2290  # pivot-edge stile, both fixed boxes, the fixed ply and the seals over them stop here
+HP_CAST_FOAM   = (50, 130, 3 / 8 * 25.4)   # closed-cell foam on each casting's underside: X depth · Yd from the side wall · free thickness
+HP_CAST_FOAM_X0 = -22                      # it starts over the header plate's notched edge and runs back over the box; further in, light passes round its end
+assert 0.2 <= 1 - (HP_CAST_Z0 - HP_CORNER_Z_TOP) / HP_CAST_FOAM[2] <= 0.5
 HP_STILE_X0    = 0      # leaf pivot-edge stile (2×2 RHS) X: flush with the door plane, so the far bay-wall beams butt it full-face
 HP_STILE_Z0    = 282    # stile bottom = the leaf's bottom edge (PANEL_FLOOR_GAP_SIDE, level with the bay-wall bottom beam): clears the walkway foot plates in the swing
 HP_STILE_W     = 50     # stile section (mm, 2×2 RHS nominal); also the hinge-bracket width (Yd), on the near side of the pivot line
@@ -3023,13 +3034,16 @@ HP_PULL_HANDLE_FOOT_W = 15   # 1871A65 end-tab width (~0.6in, scaled) — must l
 assert HP_JAMB_YD_L <= HP_PULL_HANDLE_YD - HP_PULL_HANDLE_FOOT_W / 2 and HP_PULL_HANDLE_YD + HP_PULL_HANDLE_FOOT_W / 2 <= HP_JAMB_YD_L + BRACE_RHS
 assert abs(HP_TOP_RAIL_Z0 - LT_CAGE_TOP - LT_CAGE_TOP_CLR) < 1   # cage top ~15mm under the leaf top rail
 # swinging-leaf 2×2×0.120 RHS frame cut list (hingepanel Sheet 8 member schedule; parts panel-rhs-frame)
-HP_FRAME_VERT_L     = PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE                         # 2018 — free-edge stile + pivot-edge vertical (each)
+HP_FRAME_VERT_L     = PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE                         # 2018 — free-edge stile
+HP_FRAME_PIVOT_L    = HP_CORNER_Z_TOP - PANEL_FLOOR_GAP_SIDE                     # 2008 — pivot-edge stile, under the casting
 HP_FRAME_TOP_L      = (PIVOT_YD - BRACE_RHS) - (PANEL_CUT_YD + BRACE_RHS)         # 2005.4 — top rail (2×1×0.120 on edge), between the verticals
 HP_TOP_RAIL_D       = 25.4   # leaf top rail depth (X): 2×1×0.120 RHS standing on edge, 50.8 tall, exterior face flush with the frame — keeps the transport swing clear of the TL film-rail joint
-HP_FRAME_JAMB_L     = HP_TOP_RAIL_Z0 - PANEL_FLOOR_GAP                           # 2032.2 — center-zone jamb (each), under the top rail
+HP_JAMB_Z0          = LT_CAGE_BOT                # center-zone jambs run down level with the cage posts they weld to
+HP_TUBE_CAP_T       = 0.1196 * 25.4              # 11 ga (1/8in) plate cap welded on the open foot of both jambs and the cage's two back posts
+HP_FRAME_JAMB_L     = HP_TOP_RAIL_Z0 - HP_JAMB_Z0                                # 2109.2 — center-zone jamb (each), under the top rail
 HP_FRAME_NEAR_L     = HP_JAMB_YD_L - (PANEL_CUT_YD + BRACE_RHS)                  # 418.4 — near-corner bottom rail / top beam (each)
 HP_FRAME_FAR_L      = (PIVOT_YD - BRACE_RHS) - (HP_JAMB_YD_R + BRACE_RHS)        # 523.4 — far-corner bottom rail / top beam (each)
-HP_FRAME_RHS_TOTAL  = 2 * HP_FRAME_VERT_L + 2 * HP_FRAME_JAMB_L + 2 * (HP_FRAME_NEAR_L + HP_FRAME_FAR_L)   # ≈10.0 m of 2×2×0.120 (the 2×1 top rail is separate)
+HP_FRAME_RHS_TOTAL  = HP_FRAME_VERT_L + HP_FRAME_PIVOT_L + 2 * HP_FRAME_JAMB_L + 2 * (HP_FRAME_NEAR_L + HP_FRAME_FAR_L)   # ≈10.1 m of 2×2×0.120 (the 2×1 top rail is separate)
 HP_FRAME_WELD       = 3      # swinging-frame fillet (mm) — ≈ the 0.120in wall; ER70S-6 MIG (hingepanel Sheet 8 weld schedule)
 HP_JAMB_STITCH_L, HP_JAMB_STITCH_P = 50, 200   # jamb → drum-cage back post: intermittent fillet, length @ pitch, both edges
 HP_EPDM_W           = 38.1   # perimeter EPDM seal strip width (on the door-frame landing) — McMaster 8694K97, 1-1/2in
@@ -3049,7 +3063,10 @@ HEADER_PLATE_Z1     = HEADER_PLATE_Z0 + HEADER_PLATE_H        # 2362.6
 HEADER_PLATE_X0     = -(HP_EPDM_GAP + HEADER_PLATE_T)         # −21.35 — back face, toward the header
 HEADER_PLATE_BOLT_Z = round((DOOR_OPENING_H + HEADER_PLATE_Z1) / 2)     # 2327 — mid-overlap with the header
 HEADER_PLATE_BOLT_P, HEADER_PLATE_BOLT_N = 300, 8                       # M10×50 pitch and count, centered on the plate
-HEADER_PLATE_BOLT_YDS = tuple(C_WID / 2 + (i - (HEADER_PLATE_BOLT_N - 1) / 2) * HEADER_PLATE_BOLT_P for i in range(HEADER_PLATE_BOLT_N))   # 131 … 2231
+HEADER_PLATE_BOLT_IN = 14                                                 # the two end bolts stand this much nearer the middle, clear of the corner notches
+HEADER_PLATE_BOLT_YDS = tuple(C_WID / 2 + (i - (HEADER_PLATE_BOLT_N - 1) / 2) * HEADER_PLATE_BOLT_P + HEADER_PLATE_BOLT_IN * ((i == 0) - (i == HEADER_PLATE_BOLT_N - 1))
+                              for i in range(HEADER_PLATE_BOLT_N))       # 145, 431 … 1931, 2217
+HEADER_PLATE_NOTCH  = 114                                                 # each top corner cut off this long, from HP_CORNER_Z_TOP up
 DOOR_FRAME_STILE_L  = HEADER_PLATE_Z0 - DOOR_FRAME_FACE       # 2210.2 — threshold top → plate bottom
 assert HEADER_PLATE_Z0 <= PANEL_Z_TOP - HP_EPDM_W and HEADER_PLATE_Z0 >= LT_CAGE_TOP + 20   # covers the strip; clears the drum cage top
 # Corner-zone skins (hingepanel Sheet 20, 2026-12-16): each corner is skinned both faces in 1/8in HDPE whose edges
@@ -3182,6 +3199,7 @@ HP_LATCH_STRIKE_IN  = 50     # strike doubler starts this far below the latch ax
 # (near, free-edge stile) and the hub hinge brackets (far, pivot stile). The interior channel stops HP_NOTCH_CLR short of each
 # and the interior skin is notched round it (hingepanel Sheet 20). (z0, z1) per fitting on that corner's stile-side edge.
 HP_NOTCH_CLR = 3
+HP_NOTCH_CLR_Z = {"NEAR": HP_NOTCH_CLR, "FAR": 9}   # channel end → fitting, along Z: the hinge brackets carry a 6mm weld above and below
 HP_SKIN_NOTCHES = {"NEAR": tuple((z - HP_LATCH_H / 2, z + HP_LATCH_H / 2) for z in HP_LATCH_ZS
                                  if z + HP_LATCH_H / 2 > HP_CORNER_BAYS[0][3] - HP_UCH_H),
                    "FAR": tuple((z, z + HP_HINGE_BRKT_H) for z in HP_HINGE_BRKT_ZS)}
@@ -3353,6 +3371,20 @@ LT_RIVET_GRIP_425 = (0.188 * 25.4, 0.250 * 25.4)   # 97525A425 material-thicknes
 assert LT_RIVET_GRIP_425[0] <= BAY_WALL_T + LT_BAY_EDGE_L_T <= LT_RIVET_GRIP_425[1] + 0.01    # HDPE → upstand: 1/8 + 1/8in = 0.250in, the top of the range (as the shell → cap lap; BAY_WALL_T is 1/8in rounded)
 assert LT_RIVET_GRIP_425[0] <= LT_BAY_EDGE_L_T + LT_FRAME_T <= LT_RIVET_GRIP_425[1]          # post leg → post front wall: 6.22
 LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis
+LT_SIDE_SEAL_Z0     = LT_CAGE_BOT + 50          # its bottom, on the cage rail (top: as far below LT_CAGE_TOP)
+LT_SIDE_FOOT        = (DRUM_CY - LT_HOUSING_R - DRUM_CAGE_YD_L - BRACE_RHS, LT_SIDE_SEAL_Z0 - LT_BBEAM_Z1)   # 30.2 × 11.9 — foam block under each side seal, on the axle beam: Yd · Z
+# Foam strips stood on edge in the side walls' folds beside the fixed boxes and the apron's ends, floor → box top; and a steel bar under
+# the apron base's near end, where it stands past the floor plate. Where the folds fall is only known on the container.
+def side_wall_fold(x):
+    """Lining plane → the side wall sheet's inside face, at this X."""
+    d = abs((x - CONTAINER_FLAT_X + CONTAINER_CORR_PITCH / 2) % CONTAINER_CORR_PITCH - CONTAINER_CORR_PITCH / 2)
+    return min(max(d - CONTAINER_CORR_CREST / 2, 0) / CONTAINER_CORR_WEB, 1) * (CONTAINER_CORRUGATION_DEPTH - CONTAINER_WALL_SHEET_T)
+
+
+HP_FOLD_FOAM_X      = 14                        # strip's exterior face (X): it backs both the box and the apron base
+HP_FOLD_FOAM_T, HP_FOLD_FOAM_L = HP_EPDM_T, HP_CAST_Z0           # 8694K97 on edge · length each side, floor to the corner casting (stopped at the box top it leaves a slit)
+APRON_PACK_W, APRON_PACK_T = 25.4, FLOOR_PLATE_T                 # 5/16 × 1in bar, bedded in sealant
+HP_TOP_SEAL_PAST    = 8                         # the fixed box's top strip runs this far past the box, against the leaf's strip
 LT_BRG_OD           = 130    # SKF 6215 drum bearing OD (Ø75 × Ø130 × 25)
 APRON_BASE_TOP      = LT_CAGE_BOT - 10          # 130 — pull-out apron fixed base top, 10mm under the swept cage bottom
 APRON_STRIP_T       = 18                        # 18mm exterior ply (apron base + strips + lip/B2 battens)
@@ -3370,6 +3402,7 @@ APRON_HOLDER_CH_H   = 6.35     # brush channel at the flange top: 7/8in overall 
 APRON_HOLDER_LIP    = APRON_HOLDER_CH_H - APRON_HOLDER_WALL - APRON_BRUSH_BACKING   # 2.37 — channel lip above the backing top
 APRON_HOLDER_Z1     = APRON_BRUSH_Z0 + APRON_BRUSH_BACKING + APRON_HOLDER_LIP   # holder top
 APRON_HOLDER_Z0     = APRON_HOLDER_Z1 - APRON_HOLDER_H                          # holder bottom
+APRON_BRUSH_YD      = (HP_JAMB_YD_L, HP_JAMB_YD_R + BRACE_RHS)   # (649.2, 1712.8) — brush + holder, under both jambs: 1,064mm
 APRON_BRUSH_SCREW_PITCH = 150  # #6 × 5/8in rounded-head screws (91070A252, the latch pack) through the holder flange into the ply face
 APRON_BRUSH_SCREW_L = 15.9     # #6 × 5/8in
 APRON_BRUSH_SCREW_Z = (APRON_HOLDER_Z0 + APRON_BRUSH_Z0 - APRON_HOLDER_WALL) / 2   # screw row, in the flange below the channel

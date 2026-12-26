@@ -39,6 +39,8 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
+from tbs_constants import (APRON_BRUSH_YD, APRON_PACK_T, APRON_PACK_W, HEADER_PLATE_NOTCH, HEADER_PLATE_Z1, HP_CAST_FOAM, HP_CAST_FOAM_X0, HP_CAST_Z0, HP_CORNER_Z_TOP,
+                           HP_JAMB_Z0, HP_TOP_SEAL_PAST, HP_TUBE_CAP_T, LEFT_SUBPLATE_YD0, LT_SIDE_FOOT, LT_SIDE_SEAL_Z0, LT_WIPER_Z)
 from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
@@ -91,7 +93,7 @@ from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FR
                            LT_FRAME_RIVNUT_SET_L)
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_FRAME_T, LT_RIVET_D, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_POST_RIVET_IN, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
-                           HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
+                           HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_NOTCH_CLR_Z, HP_SKIN_NOTCHES)
 from tbs_constants import HP_FACE_SKIN_INT_RIVET_YDS, HP_FACE_SKIN_INT_RIVET_ZS, HP_FACE_SKIN_TOP_RIVET_YDS, HP_FACE_SKIN_TOP_RIVET_Z
 from tbs_constants import HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_RIVET_ZS, HP_SLOT_STRIP_NOTCH, hp_slot_strip_rivets, hp_slot_strip_low_rivets
 from tbs_constants import HP_FACE_SKIN_EXT_X, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W, HP_FACE_OPEN_Z, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R
@@ -298,7 +300,10 @@ def door_frame(include_seal=True):
         ruby_box("Door Frame threshold (2×1×0.120in RHS)", x0, y0, 0, FD, DOOR_FRAME_W, FW, color=C_RAIL),
         ruby_box("Door Frame left stile (2×1×0.120in RHS)", x0, y0, FW, FD, FW, DOOR_FRAME_STILE_L, color=C_RAIL),
         ruby_box("Door Frame right stile (2×1×0.120in RHS)", x0, y1 - FW, FW, FD, FW, DOOR_FRAME_STILE_L, color=C_RAIL),
-        ruby_box("Door Frame header plate (¼×4in flat bar)", HEADER_PLATE_X0, y0, HEADER_PLATE_Z0, HEADER_PLATE_T, DOOR_FRAME_W, HEADER_PLATE_H, color=C_RAIL),
+        ruby_box("Door Frame header plate (¼×4in flat bar)", HEADER_PLATE_X0, y0, HEADER_PLATE_Z0, HEADER_PLATE_T, DOOR_FRAME_W, HEADER_PLATE_H, color=C_RAIL,
+                 hole_axis="x", cutouts=[(a, a + HEADER_PLATE_NOTCH, HP_CORNER_Z_TOP, HEADER_PLATE_Z1) for a in (y0, y1 - HEADER_PLATE_NOTCH)]),
+        *(ruby_box("Casting foam pad (3/8in closed-cell)", HP_CAST_FOAM_X0, a, HP_CORNER_Z_TOP, HP_CAST_FOAM[0], HP_CAST_FOAM[1], HP_CAST_Z0 - HP_CORNER_Z_TOP, color=C_GASKT)
+          for a in (0, C_WID - HP_CAST_FOAM[1])),
     ]
     # header plate → container door header: M10×50, heads inside, into blind rivet nuts in the header's inside face
     for yb in HEADER_PLATE_BOLT_YDS:
@@ -386,7 +391,7 @@ def corner_skins():
         yc = (y0 + y1) / 2
         stile_edge = "near" if nm == "NEAR" else "far"
         for face, sg, xf in (("exterior", -1, 0), ("interior", 1, R)):
-            cuts = [(c0 - C, c1 + C) for c0, c1 in HP_SKIN_NOTCHES[nm]] if sg > 0 else []
+            cuts = [(c0 - HP_NOTCH_CLR_Z[nm], c1 + HP_NOTCH_CLR_Z[nm]) for c0, c1 in HP_SKIN_NOTCHES[nm]] if sg > 0 else []
             xs = xf + sg * so if sg > 0 else xf - so - st          # skin's low-X face
             xo = xf if sg > 0 else xf - W                          # channel's low-X face
             skin = f"Corner skin {nm} {face} (1/8in HDPE)"
@@ -434,12 +439,13 @@ def hinge_panel(seals=True):
     parts.append(pivot_corner_leaf())
 
     # Center-zone FRAME (hingepanel Sheet 8): two 2×2×0.120 RHS jambs, each butted + welded to a drum-cage
-    # post's OUTBOARD face (so cage + frame are one weldment), running from the center-zone bottom up under the
+    # post's OUTBOARD face (so cage + frame are one weldment), running from the cage's own bottom up under the
     # leaf TOP RAIL. The drum header is the cage's own back top rail (drum_frame). The interior pull handle
     # bolts to the near jamb.
-    jz0, jz1 = PANEL_Z_BOT, HP_TOP_RAIL_Z0
+    jz0, jz1 = HP_JAMB_Z0, HP_TOP_RAIL_Z0
     for nm, jy in (("L", HP_JAMB_YD_L), ("R", HP_JAMB_YD_R)):
         parts.append(ruby_box(f"Center-zone jamb {nm} (2×2×0.120 RHS)", 0, jy, jz0, BRACE_RHS, BRACE_RHS, jz1 - jz0, color=C_STEEL))
+        parts.append(ruby_box(f"Center-zone jamb {nm} foot cap (1/8in)", 0, jy, jz0 - HP_TUBE_CAP_T, BRACE_RHS, BRACE_RHS, HP_TUBE_CAP_T, color=C_STEEL))
     # Leaf TOP RAIL — free-edge stile → pivot-edge stile at the panel top (Sheet 8): 2×1×0.120 RHS on edge, exterior flush
     ry0 = LOCK_BOLT[1] + STILE_RHS / 2
     parts.append(ruby_box("Leaf top rail (2×1×0.120 RHS on edge)", 0, ry0, HP_TOP_RAIL_Z0, HP_TOP_RAIL_D,
@@ -681,12 +687,12 @@ def drum_rotor(cx=0, cy=0):
     # center-channel holder: the flat flange bonds + rivets to the drum OD, the channel hangs below
     # it and the bristles cross the gap to the fixed housing bore. Spaced 93° on the 280° wall
     # (from the opening edge) so ≥1 always sits in each 100° housing arc at every rotation → the
-    # annular gap can never carry light (see 2D Sheets 4 & 7). The strips stop short of the
-    # drum-end seal bands on the housing bore.
+    # annular gap can never carry light (see 2D Sheets 4 & 7). The strips end just inside
+    # the drum-end seal bands on the housing bore.
     brz = HOUSING_R - HOUSING_T                  # housing bore — bristle tips reach here
     r0, rw, rh = DRUM_OR, DRUM_OR + LT_WIPER_HOLDER_W, DRUM_OR + LT_WIPER_HOLDER_H
     fl, ch, hb = LT_WIPER_HOLDER_FL / 2, LT_WIPER_HOLDER_CH / 2, LT_WIPER_BACKING / 2
-    zb0, zb1 = ZB + LT_END_SEAL_W + 5, H - LT_END_SEAL_W - 5
+    zb0, zb1 = LT_WIPER_Z
     for k in range(LT_WIPER_N):
         sa = math.radians(180 + od / 2 + k * LT_WIPER_SPACING)
         cr, sr = math.cos(sa), math.sin(sa)
@@ -801,8 +807,9 @@ def axle():
 def swing_top_seal():
     """The swing leaf's top EPDM strip, trimmed to PANEL_CUT..PIVOT (the full-width strips are superseded: the bottom by
     the pull-out apron + its brush, the sides by the fixed boxes' strips). Shared by lighttrap's swing body + panel_pivot()."""
-    return ruby_box("EPDM seal top (trimmed)", -HP_EPDM_GAP, CUT, PANEL_Z_TOP - HP_EPDM_W, HP_EPDM_GAP,
-                    PIVOT_YD - CUT, HP_EPDM_W, color=C_GASKT, alpha=0.5)
+    z0, y1 = PANEL_Z_TOP - HP_EPDM_W, PIVOT_YD - HP_STILE_W                 # lower over the pivot-edge stile, under the casting
+    return '\n'.join(ruby_box("EPDM seal top (trimmed)", -HP_EPDM_GAP, a, z0, HP_EPDM_GAP, b - a, z1 - z0, color=C_GASKT, alpha=0.5)
+                     for a, b, z1 in ((CUT, y1, PANEL_Z_TOP), (y1, PIVOT_YD, HP_CORNER_Z_TOP)))
 
 
 def pivot_link():
@@ -834,7 +841,7 @@ def near_leaf(seals=True):
     near upright. It ends HP_CUT_GAP short of the free-edge stile (the stile dips ~3mm −Yd in the first degree of
     swing); the vertical EPDM cut-seal bulb, bonded to its edge, spans the gap and the closed stile compresses it."""
     CUT = HP_FIXED_BOX_YD1
-    z0, z1 = CORNER_BOT, PANEL_Z_TOP   # bottom aligned to the adjacent swing corner + apron flap top (CORNER_BOT
+    z0, z1 = CORNER_BOT, HP_CORNER_Z_TOP   # bottom aligned to the adjacent swing corner + apron flap top (CORNER_BOT
     #                                    190), NOT the higher PANEL_FLOOR_GAP_SIDE — else the jamb floats above the
     #                                    plywood (2026-09-03: grey jamb left a gap to the plywood)
     gw, gt = HP_EPDM_W, HP_EPDM_GAP
@@ -888,7 +895,7 @@ def near_leaf(seals=True):
     # perimeter EPDM strips + the lip cleat (seals=False omits them)
     if seals:
         ys = DOOR_FRAME_YD0                       # the strips lie on the stile + header plate, whose outer edge stands off the wall
-        box += [ruby_box("EPDM fixed-panel top", -gt, ys, z1 - gw, gt, CUT - ys, gw, color=C_GASKT),
+        box += [ruby_box("EPDM fixed-panel top", -gt, ys, PANEL_Z_TOP - gw, gt, CUT + HP_TOP_SEAL_PAST - ys, z1 - PANEL_Z_TOP + gw, color=C_GASKT),
                 ruby_box("EPDM fixed-panel left", -gt, ys, z0, gt, gw, z1 - z0, color=C_GASKT),
                 fixed_lip_cleat()]
     return '\n'.join(box)
@@ -901,7 +908,7 @@ def far_leaf():
     leaf's pivot-edge stile closes on. Closes the Yd PIVOT_YD..EPDM slot at the door plane. The stile corner swings
     AWAY from it (−Yd, +X), so nothing on the leaf crosses it (hingepanel Sheets 3 Detail D / 8 / 9)."""
     gw, gt = HP_EPDM_W, HP_EPDM_GAP
-    z0, z1 = PANEL_FLOOR_GAP, PANEL_Z_TOP
+    z0, z1 = PANEL_FLOOR_GAP, HP_CORNER_Z_TOP
     zb = HP_STILE_Z0
     FWT, D, y0, y1 = HP_FIXED_BOX_T, HP_FAR_BOX_D, HP_FAR_BOX_YD0, C_WID
     parts = [
@@ -911,7 +918,7 @@ def far_leaf():
         ruby_box("Fixed far box wall-side web", FWT, y1 - FWT, zb, D - 2 * FWT, FWT, z1 - zb, color=C_STEEL, alpha=1.0),
         ruby_box("EPDM far cut seal (fixed-swing joint)", 0, y0 - HP_CUT_SEAL_W, zb, D, HP_CUT_SEAL_W, z1 - zb, color=C_GASKT),
         ruby_box("EPDM fixed-far right (far wall)", -gt, DOOR_FRAME_YD1 - gw, z0, gt, gw, z1 - z0, color=C_GASKT),
-        ruby_box("EPDM pivot-corner seal (past pivot)", -gt, PIVOT_YD, z1 - gw, gt, DOOR_FRAME_YD1 - PIVOT_YD, gw, color=C_GASKT),
+        ruby_box("EPDM pivot-corner seal (past pivot)", -gt, PIVOT_YD, PANEL_Z_TOP - gw, gt, DOOR_FRAME_YD1 - PIVOT_YD, z1 - PANEL_Z_TOP + gw, color=C_GASKT),
     ]
     by = C_WID - HP_BOX_BOLT_YD
     for bz in HP_BOX_BOLT_ZS:
@@ -929,7 +936,7 @@ def pivot_corner_leaf():
     joint is clean steel: leaf stile → hub brackets → post. TRAVELS with the swinging leaf."""
     from tbs_constants import HP_STILE_Z0
     y1 = PIVOT_YD                                      # pivot line (2287)
-    z0, z1 = HP_STILE_Z0, PANEL_Z_TOP
+    z0, z1 = HP_STILE_Z0, HP_CORNER_Z_TOP
     # LEAF PIVOT-EDGE STILE (2×2/50 RHS) at the pivot edge, flush with the door plane like the far bay-wall beams that
     # butt it — the 3 hub hinge brackets (pivot_link, stile face → hub OD) LAND on this stile and are fillet-welded to it, so leaf+hub+cage swing
     # as one weldment (hingepanel Sheet 14). Travels with the leaf.
@@ -967,6 +974,8 @@ def drum_frame():
     for px in (x0, x1 - s):
         for py in (y0, y1 - s):
             p.append(ruby_box("Drum frame post", px, py, zb, s, s, zt - zb, color=c))
+            if px > x0:
+                p.append(ruby_box("Drum frame post foot cap (1/8in)", px, py, zb - HP_TUBE_CAP_T, s, s, HP_TUBE_CAP_T, color=c))
     ca = C_ALUM   # isolated Al top ring
     RTr = LT_TOPRING_OD / 2 - LT_BRG_OD / 2   # ring wall: Ø240 OD down to the Ø130 bearing seat
     RCr = LT_COLLAR_OD / 2 - LT_BRG_OD / 2
@@ -1396,7 +1405,7 @@ def drum_side_light_seals():
     spans the full Yd width (DRUM_CY±HOUSING_R = 781..1581), so these two strips complete a light-tight
     cross-section and block the straight-down-the-side light leak past the drum (2026-09-03)."""
     yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R
-    z0, z1 = LT_CAGE_BOT + 50, LT_CAGE_TOP - 50           # BETWEEN the top/bottom cage beams (190..2184) — the
+    z0, z1 = LT_SIDE_SEAL_Z0, LT_CAGE_TOP - 50           # BETWEEN the top/bottom cage beams (190..2184) — the
     #                                                       beams seal the ends; the baffle must not run through them
     t = ov.BAY_WALL_T
     yhn, yhf = DRUM_CY - HOUSING_R, DRUM_CY + HOUSING_R    # 781 / 1581 — housing outer surface, near / far
@@ -1406,6 +1415,8 @@ def drum_side_light_seals():
     return '\n'.join([
         ruby_box("Drum side light seal (near)", x0, yL, z0, xw, yhn - yL, z1 - z0, color=c),
         ruby_box("Drum side light seal (far)", x0, yhf, z0, xw, yR - yhf, z1 - z0, color=c),
+        *(ruby_box(f"Drum side seal foot ({n})", x0, y, z0 - LT_SIDE_FOOT[1], xw, LT_SIDE_FOOT[0], LT_SIDE_FOOT[1], color=c)     # the axle beam stands lower than the rail beside it
+          for n, y in (("near", yhn - LT_SIDE_FOOT[0]), ("far", yhf))),
     ])
 
 
@@ -1521,9 +1532,9 @@ def apron_base_geom():
     continuous prism per Yd zone (chamfer integral to the base, not a separate wedge): the corner zones
     have the 45° chamfered top (ext-low X22=Z112 → int-high X40=Z130) = the pull-out strip seat (Sheet 16
     Detail D); the center + far-pivot top is flat at Z130. Plus a 1in tight-seal strip brush in a side-flange holder screwed to the base's
-    interior face across the drum-cage width, its bristles standing up past Z130 to sweep the swinging cage's back
+    interior face from jamb to jamb, its bristles standing up past Z130 to sweep the swinging cage's back
     bottom rail (Z140) and close the center gap (Sheet 16 Detail G). Bristles drawn to the rail bottom."""
-    cgL, cgR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R      # 700, 1662 — cage width the top brush spans
+    cgL, cgR = APRON_BRUSH_YD                           # jamb to jamb
     segs = [(_STRIP_NEAR[0], _STRIP_NEAR[1], True),      # near corner — chamfered strip seat
             (_STRIP_NEAR[1], _STRIP_FAR[0], False),      # center drum bay — flat top
             (_STRIP_FAR[0], _STRIP_FAR[1], True),        # far corner — chamfered strip seat
@@ -1534,6 +1545,7 @@ def apron_base_geom():
         top = [(40, APRON_BASE_TOP), (APRON_X0, _Z_BODY)] if cham else [(40, APRON_BASE_TOP), (APRON_X0, APRON_BASE_TOP)]
         parts.append(_prism_xz("Apron fixed base (chamfered seat)" if cham else "Apron fixed base",
                      [(APRON_X0, FLOOR_PLATE_T), (40, FLOOR_PLATE_T)] + top, y0, y1 - y0, C_PLY, 1.0))
+    parts.append(ruby_box("Apron base packer bar (5/16×1in)", APRON_X0, 0, 0, APRON_PACK_W, LEFT_SUBPLATE_YD0, APRON_PACK_T, color=C_STEEL))   # where the base stands past the floor plate
     parts.append(ruby_box("Apron base brush holder (interior face)", 40, cgL, APRON_HOLDER_Z0, APRON_HOLDER_T, cgR - cgL,
                           APRON_HOLDER_Z1 - APRON_HOLDER_Z0, color=C_ALUM))
     y0, y1 = APRON_PIVOT_FIXED

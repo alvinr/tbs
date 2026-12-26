@@ -527,7 +527,7 @@ def draw_sheet2():
         "3. Slide each panel edge into an opening H-mullion (4 total); glue/rivet the sill + header bands "
         "into the H's opposite slot + across the opening. Rivet the panels' top/bottom rows (red) to the rolled "
         f"steel RIVET RING behind the skin (Sheet 9) — drill #30 through skin + ring leg, {2 * LT_HOUSING_RIVET_N} rivets in all.",
-        f"4. LIGHT-SEAL each axle-beam notch (4 total): 3/4in 8694K97 EPDM foam (off the drum-end seal roll's 1in band) wrapped round the beam, "
+        f"4. LIGHT-SEAL each axle-beam notch (4 total): 3/4in 8694K97 EPDM foam (off the drum-end seal roll's {fmt_in(LT_END_SEAL_W)} band) wrapped round the beam, "
         f"{fmt_mm(LT_BEAM_NOTCH_GAP)} gap each side of the {fmt_in(LT_AXLE_BEAM_W)} beam = {LT_BEAM_NOTCH_SEAL_COMP_CUT * 100:.0f}% compression, + a DP8010/silicone bead — static light-tight seal (the notch is otherwise a light leak).",
         "5. Interior face black-pigmented; exterior UV-stabilized — no primer.",
         "FLAT PATTERN · TRUE DEVELOPED SCALE · ALL DIMS IN mm",
@@ -2467,7 +2467,7 @@ def draw_sheet13():
                                DRUM_CAGE_YD_R, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T, LT_BBEAM_H,
                                LT_HOUSING_RING_R, LT_HOUSING_RIVET_PITCH, LT_DRUM_HEIGHT, LT_HOUSING_RING_ARC,
                                LT_HOUSING_RING_SEG_L, LT_HOUSING_RING_N, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_DRUM_CHAN_W,
-                               LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_SHELL_ARC, LT_CAP_OD)
+                               LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_SHELL_ARC, LT_CAP_OD, HP_TUBE_CAP_T)
     R = LT_FRAME_RHS
     post = LT_CAGE_TOP - LT_CAGE_BOT
     x_span = DRUM_CAGE_X1 - DRUM_CAGE_X0
@@ -2478,6 +2478,7 @@ def draw_sheet13():
     rows = [
         ("STEEL — welded cage (part of the swing-panel weldment)", None),
         ("Corner post", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(post)}", "full height Z{0}–{1}".format(LT_CAGE_BOT, LT_CAGE_TOP)),
+        ("Back post foot cap", f"{fmt_stock(HP_TUBE_CAP_T)} A36 sheet, {fmt_stock(R)} square", 2, "—", "welded all round over the open foot (light)"),
         ("Rail, along X (top + bottom, near + far)", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(rail_x)}", "butts between the posts"),
         ("Rail, along Yd (top + bottom, front + back)", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(rail_y)}", "butts between the posts"),
         ("Top axle beam (drum axis)", f"{fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} SHS", 1, f"{round(beam)}", "butts between the X rails"),

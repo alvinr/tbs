@@ -21,7 +21,7 @@ def sheet16():
         "• DATUM: the leaf's repeatable hard close-stop sets the strip's top datum (lip on the leaf exterior); the bottom locates in the fixed chamfer. The lip + chamfer LOCATE the strip; the draw latches CLAMP it (2 bottom inside + 2 exterior span). Released, nothing captures the strip — it simply slips up out of the chamfer.",
         "• TRANSPORT: release all four latches (2 bottom from inside + 2 span from the door side), lift each strip up off its chamfer seat and strap it inside; the empty corner lets the leaf sweep through. No floor hinge — nothing folds onto the tray.",
         f"• PIVOT CORNER (Detail H, Yd {fmt_num(D.PIVOT_LEAF[0])}–{fmt_num(t.C_WID)}): no strip fits beside the pivot post. A {fmt_num(D.PIVOT_LEAF[1] - D.PIVOT_LEAF[0])} × {fmt_mm(t.PANEL_FLOOR_GAP_SIDE - t.APRON_BASE_TOP - t.APRON_PIVOT_SEAL_T)} ply plate, Z{fmt_num(t.APRON_BASE_TOP + t.APRON_PIVOT_SEAL_T)}–{fmt_num(t.PANEL_FLOOR_GAP_SIDE)}, swings with the leaf: 2× #8 screws into the far B1, which runs on to the pivot line, over an EPDM strip that wipes the base top. A black HDPE backing on its door side laps the end of the pull-out strip. Past the pivot line a FIXED {fmt_num(t.APRON_PIVOT_FIXED[1] - t.APRON_PIVOT_FIXED[0])} × {fmt_mm(t.PANEL_FLOOR_GAP_SIDE - t.APRON_BASE_TOP)} plate stands on the base under the far box, on a cleat screwed to both, black sealant along its top. EPDM closes the joint between the two plates.",
-        f"• CENTER (drum bay, Yd {fmt_num(YJ)}–{fmt_num(YR)}, jamb to jamb): NO pull-out — the fixed base closes Z0–{int(t.APRON_BASE_TOP)} and the drum's own cage seals Z{fmt_num(t.APRON_BASE_TOP)}→{int(t.PANEL_FLOOR_GAP)} (bay cap) as it sweeps. Base continuous under the bay. The {fmt_mm(t.LT_CAGE_BOT - t.APRON_BASE_TOP)} base↔cage gap is closed by a 1in strip brush (74715T207) in an 8813T54 side-flange holder screwed to the base's interior face (Yd {fmt_num(t.DRUM_CAGE_YD_L)}–{fmt_num(t.DRUM_CAGE_YD_R)}), bristles sweeping the cage's back bottom rail (Detail G).",
+        f"• CENTER (drum bay, Yd {fmt_num(YJ)}–{fmt_num(YR)}, jamb to jamb): NO pull-out — the fixed base closes Z0–{int(t.APRON_BASE_TOP)} and the drum's own cage seals Z{fmt_num(t.APRON_BASE_TOP)}→{int(t.PANEL_FLOOR_GAP)} (bay cap) as it sweeps. Base continuous under the bay. The {fmt_mm(t.LT_CAGE_BOT - t.APRON_BASE_TOP)} base↔cage gap is closed by a 1in strip brush (74715T207) in an 8813T54 side-flange holder screwed to the base's interior face (Yd {fmt_num(t.APRON_BRUSH_YD[0])}–{fmt_num(t.APRON_BRUSH_YD[1])}, on to the jambs' foot caps), bristles sweeping the cage's back bottom rail (Detail G).",
         "• LIGHT SEAL: light-tight joints with EPDM at every seam — the 45° base↔strip chamfer, the strip↔lip butt, and the strip ends↔jambs. The strip lifts straight off its chamfer seat — no binding.",
     ]
 
@@ -60,20 +60,20 @@ def sheet19():
         f"2. One weldment, {fmt_mm(t.HP_FRAME_WELD)} fillets all round. The plate stands on the stile tops with its room face flush with theirs (the seal plane). Cap the rest of "
         "each open stile end with box-plate offcut; every weld CONTINUOUS (light-tight). Diagonals equal within 2mm. Matte black finish.",
         f"3. Plate: {t.HEADER_PLATE_BOLT_N}× {fmt_dia(t.LT_FRAME_ANCHOR_D + 1)} at Z{t.HEADER_PLATE_BOLT_Z}, M10×{t.LT_FRAME_ANCHOR_L} (91280A642) + washer, heads in the room, into M10 rivet nuts in the header's "
-        f"inside face. The header must stop at least {math.ceil(-t.DOOR_HEADER_X_MAX)}mm outboard of the panel plane (X0). Bed the plate and its ends in Sikaflex-1a (black polyurethane; paints over).",
+        f"inside face. The header must stop at least {math.ceil(-t.DOOR_HEADER_X_MAX)}mm outboard of the panel plane (X0). Bed the plate and its ends in Sikaflex-1a (black polyurethane; paints over). Notch both top corners {fmt_mm(t.HEADER_PLATE_NOTCH)} long from Z{fmt_num(t.HP_CORNER_Z_TOP)} up.",
         f"4. Threshold: {len(t.DOOR_SILL_SCREW_YDS)}× Ø7 through both walls on the 1in side's centerline, #14 × 3½in self-drilling screws (90822A536) down into the door sill. They hold the foot of both stiles.",
         f"5. Box bolts, both stiles: {len(t.HP_BOX_BOLT_ZS)}× {fmt_dia(t.HP_BOX_BOLT_D + 1)} through both walls on the face centerline at Z{', '.join(str(z) for z in t.HP_BOX_BOLT_ZS)}: "
         f"M{t.HP_BOX_BOLT_D}×{t.HP_BOX_BOLT_L} (91280A550) + zinc washer (91166A270), {fmt_stock(t.HP_BOX_SLEEVE_OD)} OD × {fmt_mm(t.HP_BOX_SLEEVE_L)} DOM sleeve (cut from 7767T236), weld nut (93975A740) in the box.",
         f"6. Wall tabs, welded to the box before it goes in: 2 × Ø13.5 match-drilled at install on a corrugation flat, inner or outer, X{t.DOOR_TAB_BOLT_X_RANGE[0]}–{t.DOOR_TAB_BOLT_X_RANGE[1]}. M12 as every near-wall joint: 90 N·m, a crush sleeve per bolt, outside plate and heads bedded in sealant, heads flush so the cargo door folds back over them. "
         f"Tie bolt: M10×{t.LT_FRAME_ANCHOR_L} through the header plate into a rivet nut in the box; it stops the latch pull twisting the box. At {t.LATCH_PULL_N / 1000:g} kN per latch the box moves about {math.ceil(fc['move'] + fc['twist_mm'])}mm.",
-        f"7. MEASURE BEFORE CUTTING: doorway width and height, header depth, sill thickness, and that the corner posts stop by the panel plane (X{t.DOOR_POST_X_MAX}). The cargo doors' inner face is not flat "
+        f"7. MEASURE BEFORE CUTTING: doorway width and height, header depth, sill thickness, that the corner posts stop by the panel plane (X{t.DOOR_POST_X_MAX}), and where the corner castings and the wall folds fall. The cargo doors' inner face is not flat "
         "(lock rods, cam keepers, hinges, seals): keep the seal face flat and plumb, 10mm clear of the closed leaves.",
         "8. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
     ]
 
 
 def sheet20():
-    zr = lambda cuts: ", Z".join(f"{fmt_num(a - t.HP_NOTCH_CLR)}–{fmt_num(b + t.HP_NOTCH_CLR)}" for a, b in cuts)
+    zr = lambda bay: ", Z".join(f"{fmt_num(a - t.HP_NOTCH_CLR_Z[bay])}–{fmt_num(b + t.HP_NOTCH_CLR_Z[bay])}" for a, b in t.HP_SKIN_NOTCHES[bay])
     rows = []
     for name, y0, y1, z0, z1 in t.HP_CORNER_BAYS:
         w, h = y1 - y0, z1 - z0
@@ -95,9 +95,9 @@ def sheet20():
         "under 15%.",
         "5. Rivets (skin → rib only): 1/8in 18-8 SS blind, grip 0.188–0.250in (97525A425, panel-surround-rivets), "
         "drill #30 (Ø3.3); interior faces matte black.",
-        f"6. Interior skins only: the stile-side channel stops {t.HP_NOTCH_CLR}mm short of each fitting welded to the stile, "
+        f"6. Interior skins only: the stile-side channel stops short of each fitting welded to the stile, {t.HP_NOTCH_CLR_Z['NEAR']}mm at the latch bar and {t.HP_NOTCH_CLR_Z['FAR']}mm at the hinge brackets (clear of their 6mm welds), "
         f"and the skin edge is notched round it to {t.HP_NOTCH_CLR}mm inside the bay edge — NEAR: the cam-latch stand-off bar "
-        f"(Z{zr(t.HP_SKIN_NOTCHES['NEAR'])}); FAR: the 3 hub hinge brackets (Z{zr(t.HP_SKIN_NOTCHES['FAR'])}). "
+        f"(Z{zr('NEAR')}); FAR: the 3 hub hinge brackets (Z{zr('FAR')}). "
         "The exterior skin is unbroken.",
         "7. NEAR bottom edge (Z" + fmt_num(t.PANEL_FAN_BAND_Z) + ", the Fan-B band top): no steel behind it — the exterior channel "
         "bonds to the ply face and the interior one to the band's top cleat, both with G/flex 650 epoxy (panel-gflex), "

@@ -53,9 +53,9 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - Sheet 6 has the shaft circlip standing about 1.8mm past the shaft. The 90154A895 datasheet gives no outside diameter; its outline is
     wider than that all round. The trial draws 4.5mm and prints no figure.
     The DIN 471 table for a 75mm shaft gives a 7.0mm wide ring in the Ø72 groove, so about 5.5mm stands past Ø75 at its widest.
-  - Light gets round the drum housing in every drum position by four gaps (decision 82, not answered yet): a 48 × 87mm hole under each
+  - Light gets round the drum housing in every drum position by four gaps (decision 82, since built): a 48 × 87mm hole under each
     center-zone jamb (Z130–217); 30 × 13mm under each of the drum's side seals; 5mm at both ends of the four drum brushes; and up inside the
-    two back cage posts, which are open at both ends. Today's drawings and the SketchUp models have all four.
+    two back cage posts, which are open at both ends. The drawings are corrected; the SketchUp files on this branch still have all four until they are rebuilt.
   - The light-trap model's steel scene means to hide the corner skins, but its name test looks for "corner" and the parts are "Corner skin".
     The web model hides them; the SketchUp generator still shows them.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
@@ -166,7 +166,7 @@ It uses the defined parts and the defined container, takes about 3 minutes, and 
 
 | Motion | Pairs in reach | Result |
 |---|---|---|
-| Leaf swing against the container and what stays in it | 565 | touches only the two corner castings, with the leaf shut (decision 87); closest otherwise 8.9mm at 56° (pivot hub to the wall bolts of the BL rail) |
+| Leaf swing against the container and what stays in it | 565 | clear of the corner castings since decision 87; closest 8.9mm at 56° (pivot hub to the wall bolts of the BL rail) |
 | Leaf swing against the door end's fixed parts | 525 | only the pivot's bearing and two seals touch; closest steel 3.9mm at 0.8° (leaf stile to the fixed left ply) |
 | Leaf standing swung, cargo doors shut | 0 | clear, more than 25mm |
 | Drum, full turn (`turn.py`) | 148 within 5mm, of 36,115 | only the two bearings' own fits touch: stub shafts, retaining rings and end plate. Closest otherwise 3.0mm (drum-lock plunger to its receiver blocks; upper stub shaft's flange to the bearing ring), then 3.9mm (lower stub shaft to its mount plate). The old script's drum gave the same |

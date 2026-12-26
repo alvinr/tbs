@@ -32,8 +32,9 @@ AWAY = re.compile(r"arrow|ghost|muslin|magnet|cooler cord|push-in coupling|flex 
 LOOSE = ("ap-strip", "ap-b2", "al-body", "al-bail", "ty-")         # the lift-out apron strips with their latches; the stays go on when the panel stands swung
 THROUGH = re.compile(r"^Cam (of the|latch) ")                        # the released cams leave by their slots in the fixed box
 MEANT = [(r"^Moving hub tube|^Thrust bearing", r"^Fixed pivot post|^Thrust collar", "the pivot's own bearing"),
-         (r"EPDM", r"^Apron base|^Door frame header plate", "a seal leaving what it presses on")]
-RIDES = re.compile(r"^(Drum side light seal|Housing surround seal)")      # still drawn by the old scripts, on the leaf
+         (r"EPDM", r"^Apron base|^Door frame header plate", "a seal leaving what it presses on"),
+         (r"^Leaf |^EPDM strip, leaf top", r"^Casting foam pad", "sliding out from under the foam that seals its top")]
+RIDES = re.compile(r"^(Drum side (light seal|seal foot)|Housing surround seal)")      # still drawn by the old scripts, on the leaf
 JOB = {}
 
 

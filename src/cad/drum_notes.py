@@ -58,7 +58,7 @@ def sheet2():
         "3. Slide each panel edge into an opening H-mullion (4 total); glue/rivet the sill + header bands "
         "into the H's opposite slot + across the opening. Rivet the panels' top/bottom rows (red) to the rolled "
         f"steel RIVET RING behind the skin (Sheet 9) — drill #30 through skin + ring leg, {2 * LT_HOUSING_RIVET_N} rivets in all.",
-        f"4. LIGHT-SEAL each axle-beam notch (4 total): 3/4in 8694K97 EPDM foam (off the drum-end seal roll's 1in band) wrapped round the beam, "
+        f"4. LIGHT-SEAL each axle-beam notch (4 total): 3/4in 8694K97 EPDM foam (off the drum-end seal roll's {fmt_in(LT_END_SEAL_W)} band) wrapped round the beam, "
         f"{fmt_mm(LT_BEAM_NOTCH_GAP)} gap each side of the {fmt_in(LT_AXLE_BEAM_W)} beam = {LT_BEAM_NOTCH_SEAL_COMP_CUT * 100:.0f}% compression, + a DP8010/silicone bead — static light-tight seal (the notch is otherwise a light leak).",
         "5. Interior face black-pigmented; exterior UV-stabilized — no primer.",
         "FLAT PATTERN · TRUE DEVELOPED SCALE · ALL DIMS IN mm",

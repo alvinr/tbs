@@ -97,7 +97,7 @@ def rotor():
     add("handle", "Pull handle (1871A65)", K.join(K.rod((xg, 0, zc - grip), (0, 0, 1), r, 2 * grip), *bend), "steel", "ll-grab-rail", "#4A4A4A", make="bought")
 
     # running-gap brushes in their bonded holders
-    zb0, zb1 = ZB + t.LT_END_SEAL_W + 5, H - t.LT_END_SEAL_W - 5
+    zb0, zb1 = t.LT_WIPER_Z
     global BRUSH_R
     v, f, c, h, b = t.LT_WIPER_HOLDER_W, t.LT_WIPER_HOLDER_FL / 2, t.LT_WIPER_HOLDER_CH / 2, t.LT_WIPER_HOLDER_H, t.LT_WIPER_BACKING / 2
     BRUSH_R = OR + 2 * v + 2 * b                                # where the brush backing ends and the bristles start
@@ -200,6 +200,8 @@ def housing():
     for px in (x0, x1 - s):
         for py in (y0, y1 - s):
             add(f"post{px:.0f}{py:.0f}", "Cage post", tube(px, py, Z0, Z1 - Z0, s, s, w, "z"), "steel", None, ST, **ctx)
+            if px > x0:
+                add(f"foot{py:.0f}", "Cage post foot cap", K.box(px, py, Z0 - t.HP_TUBE_CAP_T, s, s, t.HP_TUBE_CAP_T), "steel", None, ST, **ctx)
     for z in (Z0, Z1 - s):
         for py in (y0, y1 - s):
             add(f"rail-x{py:.0f}{z:.0f}", "Cage rail", tube(x0 + s, py, z, x1 - x0 - 2 * s, s, s, w, "x"), "steel", None, ST, **ctx)
@@ -253,7 +255,7 @@ def joints():
         (x, y), = across([((IR + OR + t.LT_DRUM_CHAN_W) / 2, s * (G - C) / 2)], az)
         for k in range(n):
             add("Channel → shell", "97525A440", "ll-rivets-long", (x, y, H - CHAN_EDGE - k * t.LT_DRUM_CHAN_RIVET_PITCH), (-c, -q, 0), [f"chan-{side}", "shell"], t.LT_DRUM_CHAN_W)
-    z0, z1, v = ZB + t.LT_END_SEAL_W + 5, H - t.LT_END_SEAL_W - 5, t.LT_WIPER_HOLDER_W
+    (z0, z1), v = t.LT_WIPER_Z, t.LT_WIPER_HOLDER_W
     n = math.ceil((z1 - z0) / t.LT_HOLDER_RIVET_PITCH) + 1
     for k, az in enumerate(wiper_degs()):
         c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
@@ -284,7 +286,7 @@ MEANT = [(r"foam seal", "foam compressed or crossed by"), (r"Mullion → housing
 
 # the drum, housing, hubs and cage of the 3D generators, which this definition replaces
 SWAP = {"old": r"LT |Drum (frame|top|bottom|upper|lower) |Drum-lock ", "anchor": ("LT Drum C-shell", "shell"),
-        "like": {q: "Drum frame rail" for q in ("post", "rail", "beam", "plate", "weld-plate", "ring-seat", "collar", "bearing", "block")}}
+        "like": {q: "Drum frame rail" for q in ("post", "foot", "rail", "beam", "plate", "weld-plate", "ring-seat", "collar", "bearing", "block")}}
 
 
 def build():

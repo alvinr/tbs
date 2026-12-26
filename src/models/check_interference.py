@@ -1570,6 +1570,8 @@ _PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
     (r"^Battery \d strap", r"^(EP plywood backing|Plywood side lip)", "webbing runs in its slot and behind the board"),
     (r"^Battery \+ link bar", r"^(Battery Contactor|MRBF Main Fuse)", "bolted to both studs"),
     (r"(Box|box)→frame spacer sleeve", r"^EPDM ", "the sleeve passes through the foam"),
+    (r"^Apron base brush bristle", r"^(Center-zone jamb . foot cap|Drum frame post foot cap)", "bristles bend under the welded foot caps"),
+    (r"^Casting foam pad", r"^Leaf top rail", "soft foam: the pad's edge, past the casting, is squeezed against the rail's end"),
     (r"^Cam latch 1619A74 shank", r"^(Cam-latch strike doubler|Fixed left )", "through its drilled hole"),
     (r"^Center Feed Barbed Tee", r"^Spray Beam", "through its hole in the beam"),
     (r"^Axle Pin", r"^Wheel ", "the axle in its wheel"),

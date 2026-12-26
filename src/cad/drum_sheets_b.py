@@ -373,6 +373,7 @@ def sheet13(parts, js):
     rows = [
         ("STEEL — welded cage (part of the swing-panel weldment)",),
         row("Corner post", sq, "post", f"full height Z{Z0}–{Z1}mm"),
+        ("Back post foot cap", f"{fmt_stock(t.HP_TUBE_CAP_T)} A36 sheet, {fmt_stock(RHS)} square", n("foot"), "—", "welded all round over the open foot (light)"),
         row("Rail, along X (top + bottom, near + far)", sq, "rail-x", "butts between the posts"),
         row("Rail, along Yd (top + bottom, front + back)", sq, "rail-y", "butts between the posts"),
         row("Top axle beam (drum axis)", f"{fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T)} SHS", "beam-top", "butts between the X rails"),

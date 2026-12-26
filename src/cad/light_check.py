@@ -23,6 +23,7 @@ import numpy as np
 from scipy import ndimage
 
 import container_all
+import drum_def as DR
 import kernel as K
 import tbs_constants as t
 
@@ -141,6 +142,10 @@ ASSUMED = [
         box(-200, 6000, -80, Y1 + 80, t.C_HGT - 8, t.C_HGT + 24), both(-12, 6000, -80, 1, t.TOP_RAIL_Z0 - 8, t.C_HGT + 24), both(-10, 6000, -80, 1, -80, 12),
         both(-12, 6, -80, 12, -80, t.C_HGT + 24), both(-112, 70, -80, 126, 2294, 2416), both(-112, 70, -80, 126, -180, -57)]),
     ("black sealant, door frame stile to corner post (panel report path 1)", [box(-41, -14, 9, 17, -4, 2364), box(-41, -14, 2345, 2353, -4, 2364)]),
+    ("black sealant up the 5mm beside each corner casting, and under the far end of the apron base (panel report paths 3 and 4)", [
+        both(-22, -14, t.HP_CAST_YD - 1, t.DOOR_FRAME_YD0 + t.HEADER_PLATE_NOTCH + 1, t.HP_CORNER_Z_TOP - 1, t.HEADER_PLATE_Z1 + 2), box(20, 42, 2355, Y1 + 1, 0, 10)]),
+    ("the drum's end foam, drawn at its squeezed size: it presses on the drum shell", [
+        ring(DRUM_AXIS, t.LT_DRUM_OR - 2, t.LT_END_SEAL_R, z, z + t.LT_END_SEAL_W) for z in (DR.ZB, DR.H - t.LT_END_SEAL_W)]),
     ("sealant round the cooler stub, along the wall's folds", [ring((t.EVAP_DUCT_X, t.EVAP_DUCT_Z), t.EVAP_STUB_OD / 2 - 4, t.EVAP_WALL_HOLE_D / 2 + 8, -38, 2, "y")]),
     ("the six MC4 bulkheads in their holes in the power panel", [
         ring((t.PWR_PANEL_X + x, t.PWR_PANEL_Z + z), 0, 10, t.PWR_PANEL_FACE_Y - 1, t.PWR_PANEL_FACE_Y + 4, "y") for x in t.PP_MC4_XS for z in t.PP_MC4_ZS]),
@@ -151,13 +156,6 @@ AIR = [box(t.C_LEN - t.DUCT_DEPTH / 2 - 12, t.C_LEN - t.DUCT_DEPTH / 2 - 2, t.FA
 # Paths already found, each closed here as its decision in docs/build123d-decisions.md proposes, so that a run shows only new ones.
 KNOWN = {
     "2": ("round the pinhole adapter, at the wall's folds", [ring((t.PH_X, t.PH_H), 85, 128, -31, 4, "y")]),
-    "82A": ("under each center-zone jamb", [both(-3, 54, 644, 703, -1, 220)]),
-    "82B": ("under the drum's side seals", [both(-432, -408, 740, 785, 174, 196)]),
-    "82C": ("at both ends of the drum brushes", [ring(DRUM_AXIS, 372, 404, 226, 262), ring(DRUM_AXIS, 372, 404, 2084, 2122)]),
-    "82D": ("up the open cage posts and jambs", [both(-3, 54, 646, 754, 136, 145)]),
-    "83A": ("in the side walls' folds beside the fixed boxes and the apron", [both(3, 42, -40, 1, 0, 2310)]),
-    "83B": ("under the ends of the apron base", [box(20, 42, -1, 192, 0, 10), box(20, 42, 2355, Y1 + 1, 0, 10)]),
-    "83C": ("through the top seal at the near swing cut", [box(-16, 2, 172, 182, 2255, 2303)]),
 }
 
 

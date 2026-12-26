@@ -43,10 +43,11 @@ def frame_ga(n, look, subtitle, scale, head):
     lab(near, t.HP_BOX_BOLT_YD, t.HP_BOX_BOLT_ZS[-1], 381, f"{len(t.HP_BOX_BOLT_ZS)}× M8×{t.HP_BOX_BOLT_L} box → stile bolts: through the\nframe stile + a {fmt_mm(t.HP_EPDM_GAP)} spacer sleeve (EPDM zone)\ninto a weld nut inside the box wall")
     lab(near, 3, t.DOOR_TAB_ZS[1] + 40, 344, f"2× ¼in WALL TABS at the latches\n(edge-on): box → near side wall, 2× M12×70\neach. TIE BOLT M10×50 at Yd{t.DOOR_TIE_YD}, Z{t.DOOR_TIE_Z}:\nheader plate → box (Sheet 19)")
     lab(near, D.YS0 + 20, 1560, 300, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\neyes are on the near bay beams, Sheet 17)")
-    lab(near, 90, 1010, 256, f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(D.FD)} × {fmt_mm(D.FY)} × {fmt_mm(D.FB)} wall (Yd0–{D.FY}),\nZ{ZS}–{ZT}; ends {fmt_mm(t.HP_CUT_GAP)} short of the swing stile\n(EPDM bulb). Exterior wall seals on the EPDM\nagainst the fixed door frame's stile (Sheet 19).")
+    lab(near, 90, 1010, 256, f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(D.FD)} × {fmt_mm(D.FY)} × {fmt_mm(D.FB)} wall (Yd0–{D.FY}),\nZ{ZS}–{fmt_num(t.HP_CORNER_Z_TOP)}; ends {fmt_mm(t.HP_CUT_GAP)} short of the swing stile\n(EPDM bulb). Exterior wall seals on the EPDM\nagainst the fixed door frame's stile (Sheet 19).")
     lab(near, t.HP_LATCH_YD - 20, t.HP_LATCH_ZS[0] - 28, 196, "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)")
-    lab(far, (t.HP_FAR_BOX_YD0 + W) / 2, 1900, 330, f"FIXED FAR BOX — 4mm welded tube\n{fmt_mm(D.FD)} × {fmt_mm(W - t.HP_FAR_BOX_YD0)} (Yd{fmt_num(t.HP_FAR_BOX_YD0)}–{W}),\nZ{ZS}–{ZT}; {len(t.HP_BOX_BOLT_ZS)}× M8 to the far stile\n(as the left box); EPDM cut seal on its\nswing face — the pivot stile closes on it")
+    lab(far, (t.HP_FAR_BOX_YD0 + W) / 2, 1900, 330, f"FIXED FAR BOX — 4mm welded tube\n{fmt_mm(D.FD)} × {fmt_mm(W - t.HP_FAR_BOX_YD0)} (Yd{fmt_num(t.HP_FAR_BOX_YD0)}–{W}),\nZ{ZS}–{fmt_num(t.HP_CORNER_Z_TOP)}; {len(t.HP_BOX_BOLT_ZS)}× M8 to the far stile\n(as the left box); EPDM cut seal on its\nswing face — the pivot stile closes on it")
     lab(near, 440, ZS, 72, f"CORNER BOTTOM Z{ZS}, STEPPED UP {fmt_mm(ZS - ZC)} on the center (Z{ZC})\n(clears the bare walkway cantilever legs;\nwalkway removed for transport — Sheet 15)", color=RED)
+    lab(far, t.HP_JAMB_YD_R + R / 2, t.HP_JAMB_Z0 - t.HP_TUBE_CAP_T, 96, f"FOOT CAPS, 11 ga (1/8in), 2 × 2in, welded\nall round: both jambs + both back posts,\nall at Z{t.HP_JAMB_Z0} (light)", color=RED)
     mid = t.DRUM_CY
     for z, ztip, q in ((1950, t.LT_CAGE_TOP - 25, f"DRUM HEADER = the cage's back TOP rail\n(2 × 2in RHS, Z{fmt_num(D.ZH)}–{t.LT_CAGE_TOP}; Light-Trap Sheet 8)"),
                        (420, t.LT_CAGE_BOT + 25, f"SILL = the cage's back BOTTOM rail\n(Z{t.LT_CAGE_BOT}–{fmt_num(t.LT_CAGE_BOT + R)}; the apron base brush sweeps it)")):
@@ -111,7 +112,7 @@ def sheet8():
              f"W5  Jambs → drum-cage back posts' outboard faces: {fmt_mm(t.HP_JAMB_STITCH_L)} @ {fmt_mm(t.HP_JAMB_STITCH_P)} stitch, both edges (×2); seal the gaps between stitches with paintable seam sealer before the finish",
              "W6  Hinge brackets → hub tube + pivot vertical: Sheet 14", "W7  Latch stand-off bar + bridge tab → stile: Sheet 12 Detail A"],
             ["MEMBER SCHEDULE", f"({SHS.replace(' SHS', '')} A500 SHS)", f"Stile Yd{CUT}: 1 × {fmt_mm(round(L('lf-stile')))} · Pivot vert Yd{FAR}: 1 × {fmt_mm(round(L('lf-pivot')))}", f"Center jambs: 2 × {whole(L('lf-jamb-near'))}",
-             f"Corner btm rails: {rows}", f"Corner top beams: {rows}", f"Total 2×2 ≈ {total / 1000:.1f} m", f"Top rail 2×1 edge: 1 × {whole(B('lf-top'))} (header + sill = cage rails)", "Cut lengths ±0.5mm, square ends"],
+             f"Corner btm rails: {rows}", f"Corner top beams: {rows}", f"Total 2×2 ≈ {total / 1000:.1f} m", f"Top rail 2×1 edge: 1 × {whole(B('lf-top'))} (header + sill = cage rails)",  f"Foot caps: {sum(p.key.startswith(('lf-jamb-cap', 'cg-foot')) for p in s.parts)} × 2 × 2in, 11 ga (1/8in), welded all round over the jamb and back-post feet, Z{t.HP_JAMB_Z0} (light)", "Pivot vert + fixed box tops: CONFIRM AFTER MEASURING the corner castings", "Cut lengths ±0.5mm, square ends"],
             ["SEQUENCE", "Sequence: cut all members square, jig flat, tack every joint, check diagonals equal within 2mm, then weld alternate sides joint by joint to limit pull. Grind welds flush on the faces the HDPE skins and U-channels bond to. Matte black finish after welding."])
     return s
 
@@ -286,7 +287,7 @@ def sheet12():
     b.dh(-t.HP_EPDM_GAP, 0, y + 90, "15mm EPDM", ref=ZT - t.HP_EPDM_W, above=False)
     b.text(-55, 2350, "container DOOR\nHEADER (assumed)", fs=6.2)
     b.lead(-17, 2357, G, 372, f"HEADER PLATE ¼ × 4in A36 flat bar\n× {fmt_mm(t.DOOR_FRAME_W)}, welded to the stile tops")
-    b.lead(-7, bz, G, 336, "8× M10×50 (91280A642) + washer into\nM10 rivet nuts 95105A207, @300mm;\nheads 17mm above the leaf top")
+    b.lead(-7, bz, G, 336, f"8× M10×50 (91280A642) + washer into\nM10 rivet nuts 95105A207, @{t.HEADER_PLATE_BOLT_P}mm\n({t.HEADER_PLATE_BOLT_P - t.HEADER_PLATE_BOLT_IN}mm at the ends); heads 17mm above the leaf top")
     b.lead(-6, 2285, G, 300, "1½ × ¾in (38.1 × 19.1mm) EPDM\non the leaf top rail, compressed\nto 15mm on the plate, full width", color=D.SEAL)
     b.lead(24, 2272, G, 262, f"leaf top rail (2×1 RHS on edge)\npanel top Z{ZT}")
     b.lead(-22, 2220, G, 222, "stile beyond, top end capped", color=C_DIM)

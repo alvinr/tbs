@@ -855,7 +855,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). A: run both jambs down 77mm to Z140, level with the cage posts, and make the base brush and its holder 51mm longer at each end (1,064mm). The longer jambs clear everything in the swing by 25mm, as the near back post does today. B: a foam block in each corner. C: slit the foam ring 1-1/4in wide instead of 1in. D: weld a 1/8in cap on the bottom of both posts and both jambs.
 - **Checked:** with all four closed the container is dark in all 8 positions; with any one left open it is not. Gaps up to 3mm were taken as closed by their sealant beads, and the corner zones past the jambs were not part of this test.
 - **To buy:** none expected. The foam rolls, brush (7 ft) and holder (4 ft) are long enough; the caps come from offcuts. The extra 77mm on each jamb comes out of the 335mm and 357mm offcuts on tube sticks 3 and 4.
-- **Now:** nothing changed yet.
+- **Now:** built. The brush tips press 2mm into the caps on the jamb and post feet. The light test on the finished parts finds the container dark in all 8 drum positions.
 
 ### 83. Light round the edge of the hinged panel
 
@@ -871,7 +871,7 @@ Each has a before/after picture; the path is under *Details*.
 - **To buy:** one more roll of the panel's foam strip (`panel-epdm-gasket`, $58.33): A needs 4.6m and 2.5m is spare. Where the folds fall is only known
   on the real container, so order it after [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery). The bar comes from the offcut of `ibcf-bar-cleat-leg`.
 - **Checked:** with these and decision 82's closed, the door end is dark in all 8 drum positions.
-- **Now:** nothing changed yet.
+- **Now:** built at the nominal folds: one strip each side at X14–33mm, up to 24mm deep. The strips run on to the corner casting (Z2,296mm), 6mm past the top of the box: stopped at the box, the light test still found a slit. They are on Sheet 19 marked "confirm after measuring". Checkpoint 2 has a line to trace the folds; order the fifth roll after that.
 
 ### 84. The cooler outlet's cover on the outside power panel
 
@@ -960,7 +960,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Checked:** the rest of the swing, 0 to 56°, clears the castings, posts, header, rails and wall folds; the closest is 8.9mm, the pivot hub to the bottom left film rail's wall bolts.
 - **Checked, light:** a trial on the whole door end, with the trimmed corners in memory only. Trimmed and nothing else: light gets in over the boxes, through the 6mm slit under the casting. Sealant along the notch alone: light still climbs inside the hollow far box, which is open at the bottom, and out at its cut top. Foam alone: light still passes the 5mm gap beside the casting. Foam and sealant together: dark. The trial takes the casting as solid and the foam as pressed tight.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/87-door-corner-castings.png`
-- **Now:** nothing changed. The measuring is on the build checkpoints list.
+- **Now:** built at nominal sizes, marked "confirm after measuring" on Sheets 8 and 19. Each foam pad starts over the header plate's notched edge (X−22mm) and runs back over the box; the light test showed that further in, light passes round its end. The checkpoint row stays. The foam is a new line on the parts list (`door-casting-foam`, no part number yet).
 
 ### 88. Totes: the brackets for the front bars close the way in
 
@@ -1024,7 +1024,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a).
 - **To buy:** none.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/91-hinge-bracket-weld.png`
-- **Now:** nothing changed.
+- **Now:** built.
 
 ### 92. Film plane: its bottom right carriage meets two pipes on the walkway deck
 

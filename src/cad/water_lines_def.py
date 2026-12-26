@@ -198,7 +198,7 @@ def spray_hose():
 
 def build(halves=False):
     """Every line whole; with `halves`, also the halves the building sequence shows one after the other."""
-    return [p for p in fill() + supply() + brown() + waste() + filtering() + under_deck() + water_routes.tap(clamps=False) + water_routes.spray() + spray_hose() if halves or p.tag != "half"]
+    return [p for p in fill() + supply() + brown() + waste() + filtering() + under_deck() + water_routes.tap() + water_routes.spray() + spray_hose() if halves or p.tag != "half"]
 
 
 def swap(parts):

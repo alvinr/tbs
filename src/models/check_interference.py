@@ -872,6 +872,8 @@ _SANCTIONED_BOLT = [
     ("Skid block back screw #8", None, "FLOATING",
      "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
      "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),
+    ("Clip block back screw #8", None, "FLOATING",
+     "#8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block"),
     ("Riser trunk screw #14", None, "FLOATING",
      "#14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set"),
     ("Pivot roof bracket rail bolt", None, "PROJECT",

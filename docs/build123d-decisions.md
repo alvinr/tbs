@@ -1217,13 +1217,23 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Check with the real parts, modeled from the maker's sheet:**
     - **The joint goes together.** 19.0mm of the plug sits in a socket 19.1mm deep, and the rise is 26.4mm as approved.
     - **Both 45° elbows must be Spears** (417-005 and 427-005). Charlotte's 417-005 is longer (page 41 of its catalog) and gives a 27.5mm rise, too high for the cover. Charlotte's only 45° street elbow (page 63) is for another pipe size.
-    - **The cover is strong enough.** Under 300 lb, at the thinnest the plate may arrive (6.1mm): 4.6 in the middle, 3.1 at the free edge. It bends 0.2mm at most and has 0.4mm above the elbows. 3/16in stainless would give only 1.9 at the edge. 3/16in aluminum would have bent 0.9 to 1.4mm and pressed on the elbows.
+    - **The cover is strong enough.** Under 300 lb, at the thinnest the plate may arrive (6.1mm): 4.6 in the middle, 3.0 at the free edge with its bevel. It bends 0.2mm at most and has 0.4mm above the elbows. 3/16in stainless would give only 1.9 at the edge. 3/16in aluminum would have bent 0.9 to 1.4mm and pressed on the elbows.
 - **What the real sizes change,** still to be agreed:
     - The opening grows to 190 × 136mm (was 183 × 132mm). At the old size four elbows cut 1 to 3mm into the grating.
     - The last 90° elbow of SV-01 and of DV-02's waste pipe needs a pocket 3mm deep under the grating.
     - The cover would sit on four of the grating's clips, which stand 7mm up, and the plate is only 3mm above the grating. So it grows to 229 × 212mm and its 4 screws go into those clips' holes; the four clips are left out, and the cover holds the grating down there.
     - The screws are flat-head, sunk flush: M6×45, `panel-bottom-apron-screws`, 11 of its 50 used today.
-- **Film plane over the larger cover:** 8.9mm over most of it. Along the corridor edge, over the two screws there, the film's bottom right tilt carriage passes 3.7mm above it. Beside the cover the nearest part is 2.8mm away.
+    - **One more seat under the grating:** an 87mm piece of the beam's 2 × 1in tube, welded to the corridor side of the walkway arm. The outer beam ends at the arm, so beyond the opening nothing holds the corridor corner of the grating. It clears every part and pipe there; the nearest is DV-02's waste pipe, 7.7mm away.
+- **Grating around the opening,** worked out bar by bar with 300 lb on a 2 × 2in foot, without the four clips and with the 3mm pockets; the target is 2.0, on breaking. The first table missed the far corner:
+
+| Place | Today | Opening, no extra seat | Opening and extra seat |
+|---|---|---|---|
+| Near the pinhole wall, edge between the two beams | 4.7 | 4.7 | 4.7 |
+| Beyond the opening, toward the corridor | 2.8 | **1.6** | **3.4** |
+| The same with the cover's screws out | | **1.2** | **3.3** |
+
+- **Grip tape:** counted as 1mm thick. It stops 20mm short of the cover's corridor edge, so the strip with those two screws stays bare steel. Bevels: 5mm, and 3mm along the corridor edge.
+- **Film plane over the larger cover:** 7.9mm over the tape. Along the corridor edge, over the two screws there, the film's bottom right tilt carriage passes 3.7mm above it. Beside the cover the nearest part is 2.8mm away.
 - **If the plate arrives thick:** the seller allows up to 8.5mm. Then only 1.5mm is left at that edge, too little. Measure it on arrival and return one over 7.2mm, which keeps 2.8mm.
 - **Picture with the real parts:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-real-fittings.png`
 - **Now:** nothing built. It waits on a yes to these changes.
@@ -1237,7 +1247,12 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
     - **On plywood:** wood glue and one flat-head screw from the back of the board, before the board is hung. #8 × 2in, or #8 × 1-1/4in for the 9 blocks that are 15mm deep. The valve blocks on the filter board are already held this way.
     - **On the container wall:** the block's first 18mm layer sits on one M5 welded stud, its nut sunk into the wood; the other layers are glued on over it. This is how the cable clips on the wall are held, with no hole in the steel.
 - **To buy:** nothing. The screws, studs, nuts and glue come out of packs already on the list.
-- **Now:** nothing changed.
+- **Now:** built, on the drawings (Support Detail Sheet 2, Details C and D and the schedule; screw positions on Sheet 3) and in both 3D models. 51 blocks are on plywood and 14 on the container wall. Counted out of the packs: 80 of 100 #8 × 2in screws, 99 of 100 #8 × 1-1/4in, 46 of 100 studs and nuts.
+- **Where the wall sheet folds away behind a block** (approved 2026-12-26): eight blocks had no flat behind them to weld to. Picture: `proposals/98-wall-blocks.png`.
+    - **TAP-01 riser, 4 blocks:** the block's first 18mm layer is 328 × 40mm and reaches a flat at each end, with one stud on each. The top one is 151 × 40mm, on the flat nearer the doors, with two studs 38mm apart like BV-05's: the chemistry shelf's end lip folds up to 9mm off the wall and would hit the long one.
+    - **BV-05 riser, 3 blocks:** the same, 232 × 40mm, to the one free flat, with two studs 38mm apart.
+    - **Tray sump:** the clip moved 78mm along the pipe onto a flat, and the lowest BV-05 clip went up 50mm to make room.
+    - The folds are drawn where we assume them, so they are checked on the container first (build checkpoints).
 
 ### 99. What the E-stops switch, and what stays live
 
@@ -1538,6 +1553,7 @@ The fixes belong on `tidy-up`.
 | E100 | Construction report, steps 1.1 and 1.7 | **Fixed.** The tote frame's top ring was fitted last on site, after the totes; the frame report §3.8 welds it in the shop. Checked on the solids: the totes slide in past the finished frame, so it goes in as one welded piece, in step 1.1 |
 | E101 | `generate_corridor_water_panel.py`, `tee()`; `bought.py` | **Fixed.** ½in tees were drawn Ø39 at the sockets; a real one is about Ø27.4 (the size of the ½in adapter's socket; the tee's maker prints none). At Ø39 the new trunk tee would have cut 1.5mm into the tray's rim; at its real size it clears it by 2mm |
 | E102 | `generate_walkway_model.py`; `walkway_def.py` | **The grating's 32 hold-down clips are in the parts list and on the 2D sheets, but not in the 3D model of the whole container.** The clash check could not see that 97's cover sat on four of them. To be drawn with 97 |
+| E103 | `generate_pinhole_water_panel.py`; `water_clips_def.py` | **One clip on the ACC-02 to BV-05 pipe hung in the air.** It was drawn at X2500 as a clip on the filter board, but the board starts at X2780. Moved to the same pipe's way down beside BV-05, at height 920mm, on a flat of the container wall with a welded stud. Fixed with 98 |
 
 ## What is done
 

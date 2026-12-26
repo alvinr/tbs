@@ -14,6 +14,7 @@ import generate_pinhole_water_panel as pw
 import kernel as K
 import part as P
 import tbs_constants as t
+import water_clips_def
 from part import CATALOG, PLY, RHO, ST, Joint, Part         # noqa: F401  (the viewer reads RHO here)
 
 E, L, A = cp.EQT, t.SIDE_ANGLE_LEG, t.STEEL_ANGLE_T
@@ -41,6 +42,15 @@ def corner_cut(y, s):
     """A bottom corner of the rear panel, off at 45° over the frame's weld there. s: +1 at the near corner."""
     c, z = t.CPANEL_CORNER_CUT, cp.CPANEL_Z0
     return K.bar([(cp.BACK_X - 1, y - s, z - 1), (cp.BACK_X - 1, y + s * (c + 1), z - 1), (cp.BACK_X - 1, y - s, z + c + 1)], (E + 2, 0, 0))
+
+
+def block_screws(out, J, *names):
+    """The clips' plywood blocks: glued, and one flat head each from the back of the board they stand on."""
+    for at, n, spec, L in water_clips_def.screws(*names):
+        back = tuple(p - E * q for p, q in zip(at, n))
+        mid = tuple(p - E / 2 * q for p, q in zip(at, n))
+        board = next(p.key for p in out if p.mat == "plywood" and all(a < m < b for m, a, b in zip(mid, *K.bounds(p.solid))))
+        J.append(Joint("Clip block screw", spec, "wood-screw-8x2" if L == t.SKID_BLOCK_SCREW_L else "wood-screw-8x1-25", back, n, [board], E, hole=t.WS8_D + 0.3))
 
 
 def corridor():
@@ -78,6 +88,7 @@ def corridor():
         P.bolt_row(J, board, "Spine cleat screw, spine", "90031A201", "wood-screw-8x1-25", (0, dy, 0), [on], E, cleat, hole=t.WS8_D + 0.3, tap=t.WS8_L - E)
     for s in cp.support_board_specs():
         side_board(add, J, s)
+    block_screws(out, J, "Station riser", "Riser P-clip", "Blue trunk")
     return P.build(out, J)
 
 
@@ -131,6 +142,7 @@ def skid():
         for i in range(RAIL_SCREWS):
             x = a + RAIL_END + i * (b - a - 2 * RAIL_END) / (RAIL_SCREWS - 1)
             J.append(Joint("Rest-rail screw", "90031A201", "wood-screw-8x1-25", (x, 0, z), (0, 1, 0), [half(x)], E, f"rail-{n}", hole=t.WS8_D + 0.3, tap=t.WS8_L - E))
+    block_screws(out, J, "Skid")
     return P.build(out, J)
 
 
@@ -146,7 +158,7 @@ def joined(ruby):
 
 
 COVERED = ("Rear panel (18mm", "Pump-mount ply shirt", "Shirt-to-panel spacer block", "Drain-riser upper spine", "Drain-riser lower spine", "Mouth spine board",
-           "Mouth spine rear cleat", "Drain-riser upper spine cleat", "Spine cleat screw", "Filter board wall stud", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply), half 1", "Wall backing (18mm ply), half 2", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
+           "Mouth spine rear cleat", "Drain-riser upper spine cleat", "Spine cleat screw", "Clip block back screw", "Filter board wall stud", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply), half 1", "Wall backing (18mm ply), half 2", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
            "3W-DV-02 mounting block", "ACC-02 cradle block", *(f"Filter F{n} {q}" for n in (1, 2, 3) for q in ("standoff block", "bracket ear")))
 GHOST = ("arrow (ghost)", "handle swing")
 
@@ -183,8 +195,8 @@ def skid_fit():
     return fitted(pw.kit, pw.skid_row, pw.skid_plumbing, pw.panel_power, pw.tap01_supply)
 
 
-SWAP = {"old": r"Rear panel \(18mm|Pump-mount ply shirt|Shirt-to-panel spacer block|Drain-riser (upper|lower) spine|Mouth spine (board|rear cleat)|Pump-run support board|Support L-bracket|Spine cleat screw",
+SWAP = {"old": r"Rear panel \(18mm|Pump-mount ply shirt|Shirt-to-panel spacer block|Drain-riser (upper|lower) spine|Mouth spine (board|rear cleat)|Pump-run support board|Support L-bracket|Spine cleat screw|Clip block back screw .*\((Station|Riser|Blue)",
         "anchor": ("Rear panel (18mm", "rear"),
         "like": {"shirt": "Pump-mount ply shirt", "block": "Shirt-to-panel spacer block", "spine-up": "Drain-riser upper spine", "spine-low": "Drain-riser lower spine (", "spine-cleat": "Drain-riser lower spine cleat",
                  "mouth-cleat": "Mouth spine rear cleat", "mouth": "Mouth spine board", "board-": "Pump-run support board", "brk-": "Support L-bracket", "SP1": "Support L-bracket", "SP2": "Support L-bracket",
-                 "RP3": "Shirt-to-panel spacer block", "Spine cleat screw, rear": "Spine cleat screw #8 × 2in", "Spine cleat screw, spine": "Spine cleat screw #8 × 1-1/4in"}}
+                 "RP3": "Shirt-to-panel spacer block", "Spine cleat screw, rear": "Spine cleat screw #8 × 2in", "Spine cleat screw, spine": "Spine cleat screw #8 × 1-1/4in", "Clip block": "Clip block back screw #8 × 2in (Station"}}

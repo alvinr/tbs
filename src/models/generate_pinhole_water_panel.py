@@ -22,7 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
-from tbs_constants import IBC_H_STK_1000, PWP_STUD_X, PWP_STUD_Z, WALL_STUD_HOLE_D
+from tbs_constants import IBC_H_STK_1000, PWP_STUD_X, PWP_STUD_Z, WALL_STUD_HOLE_D, BV05_CLIP_ZS, TAP_CLIP_ZS, wall_clip_strip
 from tbs_constants import ACC_BODY_H, ACC_CAP_H, CABLE_CLIP_STRAP, TRUNK_WALL_YD
 from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCREW_IN, SKID_BLOCK_SCREW_BITE, ACC_CRADLE_W, ACC_CRADLE_H, ACC_SLOT_H, ACC_CRADLE_SLOT_IN, ACC_CRADLE_SLOT_D, HOSE_CLAMP_BAND_T
 from tbs_constants import BB_CAP_OD, PROC_TRAY_PICKUP_YD, FILTER_STANDOFF_T, FILTER_EAR_T, FILTER_STANDOFF_H, FILTER_EAR_H, FILTER_BRACKET_W
@@ -462,10 +462,10 @@ def tap01_supply():
     # (Z<920) along the BARE pinhole wall at Yd64; they clamp to the wall (Yd0) on ~50mm standoff blocks.
     for tx in TRUNK_CLIP_XS:                                  # Blue Supply Trunk (horizontal, Z=fz): band ⊥ the pipe
         p.append(wall_clip(tx, int(fz), yd, False, pr))
-    for tz in (250, 550, 850, 1150):                         # TAP-01 riser (vertical, X=TAP_X): thin-Z band, ~300mm
-        p.append(wall_clip(ov.TAP_X, tz, yd, True, tr))
-    for bz in (250, 500, ov.BV06_Z - cp.VALVE_CLIP_OFF_H):   # BV-05 fresh-supply riser (vertical, X=bvx); top clip clear of BV-06
-        p.append(wall_clip(bvx, bz, yd, True, pr))
+    for tz in TAP_CLIP_ZS:                         # TAP-01 riser (vertical, X=TAP_X): thin-Z band, ~300mm
+        p.append(wall_clip(ov.TAP_X, tz, yd, True, tr, strip=wall_clip_strip(ov.TAP_X, tz)))
+    for bz in (*BV05_CLIP_ZS, ov.BV06_Z - cp.VALVE_CLIP_OFF_H):   # BV-05 fresh-supply riser (vertical, X=bvx); top clip clear of BV-06
+        p.append(wall_clip(bvx, bz, yd, True, pr, strip=wall_clip_strip(ov.BV05_X, bz)))
     return "\n".join(p)
 
 
@@ -540,6 +540,10 @@ PANEL_X0, PANEL_X1, PANEL_Z0 = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0
 # Blue-trunk wall clips sit on the wall flats between the near-walkway brackets, so every clip has a flat to
 # screw to and none lands on a bracket's wall plate.
 TRUNK_CLIP_XS = tuple(x for x in (ov.CONTAINER_FLAT_X + n * ov.CONTAINER_CORR_PITCH for n in range(-6, 7)) if x not in ov.WALKWAY_BRACKET_XS and ov.TAP_X + 40 <= x <= cp.BLUE_TRUNK_LANE_X - 90)   # off the end elbows
+
+
+BV05_DROP_X = ov.BV05_X + cp.DV_REACH + 138      # the ACC-02→BV-05 line's way down to BV-05: clears BV-06's handle
+ACC2_DROP_CLIP_Z = 920                           # its clip, on the wall's flat above BV-05's own
 
 
 SW_CLIP_Z = 1780   # the clip on S-05's line cable, behind the rear panel
@@ -957,7 +961,7 @@ def skid_plumbing(part="all"):
     acc2_out = (ACC2_X - cp.ACC_R - 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 −X OUT tip
     b5rx = ov.BV05_X + cp.DV_REACH                             # BV-05 +X recycled port tip X (2282)
     zb = acc2_out[2]                                        # 998 — panel-bottom run height (= ACC-02 OUT)
-    b5_drop_x = b5rx + 138                                  # 2420 — on the filter lane the drop must clear BV-06's handle sweep (to X2371)
+    b5_drop_x = BV05_DROP_X
     p.append(cp.pvc_run("ACC-02 -> BV-05 (recycled spray)",
         [acc2_out,                                          # off ACC-02's −X OUT port (collinear −X)
          (b5_drop_x, ov.PWP_FILTER_YD, zb),                 # −X straight along ACC-02's own (filter) lane, in front of the P-04 suction riser (standoff clips)
@@ -975,7 +979,7 @@ def skid_plumbing(part="all"):
     # SV-01, and the brown row line → DV-02.  Same clip, bridging each run back to the ply face.
     fy = ov.PWP_FILTER_YD                                   # the ACC-02 lines run on its own (filter) lane — deep standoff blocks
     for rx, ryd, cz, *rr in ((acc2_out[0] - 95, fy, zb), (acc2_in[0] + 95, fy, zb),   # brown ± ACC-02, just past its ports
-                        (2500, fy, zb), (2800, fy, zb), (3100, fy, zb),   # ACC-02→BV-05 recycle run (−X toward BV-05, ~300mm)
+                        (2800, fy, zb), (3100, fy, zb),      # ACC-02→BV-05 recycle run (−X toward BV-05, ~300mm)
                         (3370, fy, zb),                                      # ACC-02→BV-05 run, +X of the P-04 riser
                         (4150, fy, zb), (4300, fy, zb),                     # P-02→ACC-02 recycle run (block −X of the SV-01→DV-01 drop at X4400)
                         (4150, SKID_CLIP_YD, 1050), (4350, SKID_CLIP_YD, 1050),                   # DV-02 waste → IBC-4 run (higher lane, Z1050)
@@ -984,6 +988,7 @@ def skid_plumbing(part="all"):
                         (4370, SV01_Y, 1610),  # +X of SV-01 (forward valve lane, 1/2in past the reducer — standoff); its −X side is the wall-drop elbow off the valve, held by the riser clips
                         (3560, SROW_YD, 1312), (3820, SROW_YD, 1312)): # brown row line → DV-02 (kit-row lane — standoff)
         p.append(cp.clip_on_block("Skid pipe P-clip", rx, cz, skid_face, ryd, False, rp=rr[0] if rr else rp))   # horizontal run
+    p.append(wall_clip(b5_drop_x, ACC2_DROP_CLIP_Z, fy, True, rp))    # the same line's way down, past the board's end: a block on the wall itself
     for cz in skid_block_clips():                           # 3W-DV-02 held by its own vertical pipes, one clip each side
         p.append(cp.clip_on_block("Skid riser P-clip", ov.PWP_FILTER_X3, cz, skid_face, SROW_YD, True, rp=rp))
     # Tray-sump suction supports (relocated routing): standard P-clips on the new along-wall
@@ -992,7 +997,7 @@ def skid_plumbing(part="all"):
     # (Yd0) left of the ply panel edge (PWP_PANEL_X0=2780), the ply face (Yd18) on the panel.
     # clips sit in the clear gaps BETWEEN the near-walkway cantilevers (Near 5 X2576-2696,
     # Near 6 X3033-3153) so no support bracket lands on a cantilever arm/plate.
-    for rx in (2520, 2830, 2980):                         # along-wall horizontal run (at wall_run_z)
+    for rx in (ov.CONTAINER_FLAT_X, 2830, 2980):                         # along-wall horizontal run (at wall_run_z)
         p.append(wall_clip(rx, ov.SUMP_SUCTION_WALL_RUN_Z, SKID_CLIP_YD, False, rp))
     p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD, True, rp=rp))   # P-04 climb, low (joins the 600/1080 clips)
     # Corridor-drop riser clips (SV-01→DV-01, DV-02 waste, P-02→ACC-02) — on the extended skid ply.

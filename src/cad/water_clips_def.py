@@ -13,7 +13,7 @@ import bought
 import kernel as K
 import tbs_constants as t
 import water_routes
-from part import PLY as WOOD, Part
+from part import PLY as WOOD, ST, Part
 from route import clamp
 
 PLY = t.EQPANEL_T
@@ -25,11 +25,46 @@ CLIMB = cp.pump_in(t.PWP_FILTER_X1, ROW, t.PWP_SROW_Z0, "x", face=1)[0] - 40    
 OUT2 = t.PWP_ACC2_X - cp.ACC_R - 30                                                                             # ACC-02's outlet
 SKID_RISERS = [(2830, 1520, LANE), (2830, 1820, LANE), (2830, 2120, LANE), (CLIMB, 340, WALL), (CLIMB, 600, WALL), (CLIMB, 1080, WALL),
                (t.PWP_SV01_X - pw.SV01_DROP_DX, 1780, WALL), (t.PWP_SV01_X - pw.SV01_DROP_DX, 2160, WALL), *((t.PWP_FILTER_X3, z, ROW) for z in pw.skid_block_clips())]
-SKID_RUNS = [*((x, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z, LANE) for x in (OUT2 - 95, 2500, 2800, 3100, 3370)), *((x, 1450, ROW) for x in (3050, 3350, 3650, 3900)),
+SKID_RUNS = [*((x, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z, LANE) for x in (OUT2 - 95, 2800, 3100, 3370)), *((x, 1450, ROW) for x in (3050, 3350, 3650, 3900)),
              (3000, t.PWP_FILTER_TOP_Z - 39, LANE), (3560, t.PWP_SROW_Z0 + 162, ROW), (3820, t.PWP_SROW_Z0 + 162, ROW), *((x, t.SUMP_SUCTION_WALL_RUN_Z, WALL) for x in (2830, 2980))]
 
 
-def on_wall(name, x, z, face, yd, riser, tab=1, block=None, foot=40.0):
+def on_stud(layer, x, y, z):
+    """The welded stud and nut that hold a block's first layer to the container wall at (x, z); cuts the layer's hole and pocket."""
+    rod = lambda y0, d, length: K.rod((x, y + y0, z), (0, 1, 0), d / 2, length)
+    layer.solid = K.cut(layer.solid, rod(-1, t.CLIP_STUD_HOLE_D, t.CLIP_STUD_SEAT + 2), rod(t.CLIP_STUD_SEAT, t.CLIP_STUD_POCKET_D, PLY - t.CLIP_STUD_SEAT))
+    line = layer.name.split(" P-clip")[0]
+    bought_part = lambda what, solid, reg: Part(f"{line} {what}", f"{line} {what}", solid, "steel", reg, ST, make="bought", plain=True)
+    return [bought_part("block CD weld stud M5", rod(0, t.CD_STUD_M5_D, t.CD_STUD_M5_L), "cd-weld-stud-m5"),
+            bought_part("block flange nut M5", rod(t.CLIP_STUD_SEAT, t.CD_NUT_M5_FLANGE_D, t.CD_NUT_M5_H), "cd-stud-nut-m5")]
+
+
+def fixed(out, at, n, strip=None):
+    """The parts of one clip, its block with the hole of what holds it (cp.block_fixing), `at` = the point of the face behind the pipe.
+    `strip` = a first layer that reaches sideways to a flat of the container wall (t.wall_clip_strip)."""
+    b = next((p for p in out if "shim block" in p.name), None)
+    if strip:
+        name, z0 = b.name.replace("shim block (ply offcut)", "back layer (18mm ply)"), K.bounds(b.solid)[0][2]
+        b.solid = K.cut(b.solid, K.box(strip[0], -1, z0 - 1, strip[1] - strip[0], PLY + 1, 50))
+        layer = Part(name, name, K.box(strip[0], 0, z0, strip[1] - strip[0], PLY, 40), "plywood", "", WOOD)
+        layer.blank = layer.solid
+        return out + [layer] + [p for x in strip[2] for p in on_stud(layer, x, 0, at[2])]
+    how = b and cp.block_fixing(at, n, sum(abs(q) * (hi - lo) for q, lo, hi in zip(n, *K.bounds(b.solid))))
+    if not how:
+        return out
+    b.blank = b.solid
+    if how == "stud":
+        return out + on_stud(b, *at)
+    b.solid, b.held = K.cut(b.solid, K.rod(tuple(p - q for p, q in zip(at, n)), n, t.WS8_D * 0.4, how[1] - PLY + 1.5)), (at, n, *how)
+    return out
+
+
+def screws(*names):
+    """What waterpanel_def drives through its boards: (point, way in, catalog number, length) of the clips so named."""
+    return [p.held for p in build() if p.held and p.name.startswith(names)]
+
+
+def on_wall(name, x, z, face, yd, riser, tab=1, block=None, foot=40.0, strip=None):
     """A clip on a face that looks along Yd; its tab points along X on a riser and along Z on a run. `block` = (x0, x1, z0, z1) of a
     block it shares with the next clip, or False on that next clip."""
     out = clamp(None, name, t.PUMP_PIPE_OD, (x, yd, z), (x, face, z), (tab, 0, 0) if riser else (0, 0, tab), foot, block is None)
@@ -37,14 +72,15 @@ def on_wall(name, x, z, face, yd, riser, tab=1, block=None, foot=40.0):
     if block and abs(mount - face) > 2 * t.WASHER_90295A218["T_MAX"]:
         (x0, x1, z0, z1), under = block, name + " shim block (ply offcut)"
         out.append(Part(under, under, K.box(x0, min(face, mount), z0, x1 - x0, abs(mount - face), z1 - z0), "plywood", "", WOOD))
-    return out
+        x = (x0 + x1) / 2
+    return fixed(out, (x, face, z), (0, 1 if yd > face else -1, 0), strip)
 
 
 def boards():
     """The clips on the four side boards."""
     P = []
     for b in cp.support_board_specs():
-        for c in b["clips"] + b["extra_clips"] + b["run_clips"]:
+        for c in b["clips"] + b["extra_clips"] + b["run_clips"] + b["valve_clips"]:
             P += on_wall(c["name"], c["x"], c["z"], c["face"], c["pipe"], c["vertical"], c["kw"].get("tab", 1), c["kw"].get("block"))
     return P
 
@@ -66,10 +102,9 @@ def spines():
         P += on_wall("Mouth spine P-clip", x, z, cp.MOUTH_SPINE_YD0, cp.GAP_CORR_Y, False, tab)
     for x in cp.MOUTH_WASTE_CLIP_XS:
         P += on_wall("Mouth spine P-clip (DV-02 waste)", x, cp.WASTE_PANEL_Z, cp.MOUTH_SPINE_YD0 + PLY, t.RWK_RIBBON_NOTCH_YDS[2], False)
-    for z in (cp.BV01_Z - cp.VALVE_CLIP_OFF_H, cp.BV01_Z + cp.VALVE_CLIP_OFF_H):
-        P += on_wall("Riser P-clip (near)", cp.STN_DRAW_TEE_X, z, cp.YD_NEAR + PLY, cp.VALVE_STANDOFF_YD, True)
     yd = cp.YD_NEAR + cp.S + 21
-    return P + clamp(None, "Blue trunk rear-panel P-clip", t.PUMP_PIPE_OD, (cp.PXC, yd, cp.MOUTH_BLUE_Z), (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (0, 0, 1))
+    return P + fixed(clamp(None, "Blue trunk rear-panel P-clip", t.PUMP_PIPE_OD, (cp.PXC, yd, cp.MOUTH_BLUE_Z), (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (0, 0, 1)),
+                     (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (1 if cp.PXC > cp.FACE_X else -1, 0, 0))
 
 
 def skid():
@@ -98,13 +133,14 @@ def drops():
 
 def bare_wall():
     """The clips on the container's own wall: the sump line beside the filter board, the Blue trunk, TAP-01 and the spray riser."""
-    lane, P = water_routes.WALL_YD, on_wall("Wall-standoff pipe P-clip", 2520, t.SUMP_SUCTION_WALL_RUN_Z, 0, WALL, False)
+    lane, P = water_routes.WALL_YD, on_wall("Wall-standoff pipe P-clip", t.CONTAINER_FLAT_X, t.SUMP_SUCTION_WALL_RUN_Z, 0, WALL, False)
+    P += on_wall("Wall-standoff riser P-clip", pw.BV05_DROP_X, pw.ACC2_DROP_CLIP_Z, 0, LANE, True)
     for x in pw.TRUNK_CLIP_XS:
         P += on_wall("Wall-standoff pipe P-clip", x, int(water_routes.TRUNK_Z), 0, lane, False)
-    for z in (250, 500, t.BV06_Z - cp.VALVE_CLIP_OFF_H):
-        P += on_wall("Wall-standoff riser P-clip", t.BV05_X, z, 0, lane, True)
-    for z in water_routes.TAP_CLAMP_ZS:
-        P += clamp(None, "Wall-standoff riser P-clip", t.TAP_PIPE_OD, (t.TAP_X, lane, z), (t.TAP_X, 0, z), (1, 0, 0))
+    for z in (*t.BV05_CLIP_ZS, t.BV06_Z - cp.VALVE_CLIP_OFF_H):
+        P += on_wall("Wall-standoff riser P-clip", t.BV05_X, z, 0, lane, True, strip=t.wall_clip_strip(t.BV05_X, z))
+    for z in t.TAP_CLIP_ZS:
+        P += fixed(clamp(None, "Wall-standoff riser P-clip", t.TAP_PIPE_OD, (t.TAP_X, lane, z), (t.TAP_X, 0, z), (1, 0, 0)), (t.TAP_X, 0, z), (0, 1, 0), t.wall_clip_strip(t.TAP_X, z))
     return P
 
 

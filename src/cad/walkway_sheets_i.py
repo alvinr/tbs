@@ -13,7 +13,8 @@ import sheet as S
 import tbs_constants as t
 import walkway_notes as N
 import waterpanel_def as WP
-from part import CATALOG, Joint, Part, build as drilled
+import water_clips_def as WC
+from part import CATALOG, PLY, ST, Joint, Part, build as drilled
 from tbs_constants import C_DIM, C_OUT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 from tbs_drawing import fmt_in, fmt_mm, fmt_num, fmt_stock
 
@@ -32,7 +33,7 @@ class Sheet(S.Sheet):
 
 
 def clips(b):
-    return b["clips"] + b["extra_clips"] + b["run_clips"]
+    return b["clips"] + b["extra_clips"] + b["run_clips"] + b["valve_clips"]
 
 
 @functools.lru_cache(1)
@@ -182,6 +183,59 @@ def clip_parts(b, c):
     return out, J, gap
 
 
+BLOCK_X, BLOCK_Z = {"ply": 4400, "wall": t.CONTAINER_FLAT_X}, 1200             # where the two typical blocks are cut
+
+
+def block_details():
+    """A clip on its block, on the filter board and on the bare wall, with what holds the block: the parts Details C and D cut."""
+    out, J, h = [], [], CLAMP["HOLE_C"]
+    for key, x in BLOCK_X.items():
+        face, pipe = (cp.EQT, WC.pw.DROP_YD) if key == "ply" else (0, WC.water_routes.WALL_YD)
+        P = WC.on_wall(f"{key} typical", x, BLOCK_Z, face, pipe, True)
+        for i, p in enumerate(P):
+            p.key = f"{key}-{'block' if 'shim' in p.name else 'clip' if p.name.endswith('typical') else 'nut' if 'nut' in p.name else 'stud'}"
+        block = next(p for p in P if p.key == f"{key}-block")
+        clip = next(p for p in P if p.key == f"{key}-clip")
+        clip.solid = K.cut(clip.solid, K.rod((x, pipe, BLOCK_Z - 30), (0, 0, 1), cp.RP, 60))
+        front = K.bounds(block.solid)[1][1]
+        out += P + [Part(f"{key}-pipe", "Pipe", K.cut(K.rod((x, pipe, BLOCK_Z - 30), (0, 0, 1), cp.RP, 60), K.rod((x, pipe, BLOCK_Z - 31), (0, 0, 1), cp.RP - 2.8, 62)), None, "", C_PIPE_FRESH, make="context")]
+        J.append(Joint("P-clip screw", "90190A313", "pclip-screws", (x + h, front + 2 * CLAMP["T"], BLOCK_Z), (0, -1, 0), [], 2 * CLAMP["T"], f"{key}-block", tap=CATALOG["90190A313"]["L"] - 2 * CLAMP["T"]))
+        if key == "ply":
+            out.append(Part("ply-board", "18mm ply", K.box(x - 50, 0, BLOCK_Z - 40, 110, cp.EQT, 80), "plywood", "", PLY))
+            at, n, spec, L = block.held
+            J.append(Joint("Clip block screw", spec, "wood-screw-8x2", (at[0], 0, at[2]), n, ["ply-board"], cp.EQT, hole=t.WS8_D + 0.3))
+        else:
+            a, w, dip = t.CONTAINER_CORR_VALLEY / 2, t.CONTAINER_CORR_WEB * 0.35, (t.CONTAINER_CORRUGATION_DEPTH - t.CONTAINER_WALL_SHEET_T) * 0.35
+            top = [(x - a - w, -dip), (x - a, 0), (x + a, 0), (x + a + w, -dip)]
+            out.append(Part("wall-sheet", "Container wall", K.prism(top + [(q, y - t.CONTAINER_WALL_SHEET_T) for q, y in reversed(top)], BLOCK_Z - 40, 80), "steel", "", ST, make="context"))
+    return drilled(out, J)
+
+
+def draw_block_details(s, P):
+    e = dict(fs=6.2, **BOX)
+    lay = dict(color="#8A6420", lw=0.7, zorder=14)
+    for key, px, head in (("ply", 352, "DETAIL C — A CLIP'S BLOCK ON PLY"), ("wall", 478, "DETAIL D — ON THE CONTAINER WALL")):
+        x, py = BLOCK_X[key], 128
+        v = s.view(px - 62, py - 16, 124, 104, 1.0, x - 62, -16, look="top")
+        X, Y = (lambda q: px + q - x), (lambda q: py + q)
+        s.title(px, py + 98, head, fs=8)
+        v.cut(BLOCK_Z, only=[f"{key}-", "wall-sheet"] if key == "wall" else ["ply-"])
+        face = cp.EQT if key == "ply" else 0
+        front = next(K.bounds(p.solid)[1][1] for p in P if p.key == f"{key}-block")
+        for q in range(int(face) + 18, int(front), 18):
+            v.line([x - 20, x + 29.6], [q, q], **lay)
+        v.dv(X(x + 44), face, front, fmt_mm(round(front - face, 1)), ref=x + 30)
+        if key == "ply":
+            v.text(x - 36, 9, "18mm ply", fs=6.2, color="#5C4A28", bg=True)
+            v.lead(x + 1, 2, X(x - 30), Y(-12), "#8 × 2in flat-head from the back,\nbefore the board is hung", ha="right", relpos=(1, 0.5), **e)
+            v.lead(x - 16, 30, X(x - 34), Y(40), "block, 18mm layers\nglued to depth\nand to the board", ha="right", relpos=(1, 0.5), color=PLY_INK, **e)
+        else:
+            v.dv(X(x - 26), 0, t.CLIP_STUD_SEAT, fmt_mm(t.CLIP_STUD_SEAT), ref=x - 8, right=False)
+            v.lead(x + 5, t.CLIP_STUD_SEAT + 3, X(x - 34), Y(32), f"M5 flange nut in a\nØ{t.CLIP_STUD_POCKET_D} pocket", ha="right", relpos=(1, 0.5), **e)
+            v.lead(x - 1, 2, X(x - 34), Y(-13), f"M5 × {t.CD_STUD_M5_L} weld stud\non an inner flat", ha="right", relpos=(1, 0.5), **e)
+            v.lead(x - 14, 44, X(x - 34), Y(56), "upper layers glued\non over the nut", ha="right", relpos=(1, 0.5), color=PLY_INK, **e)
+
+
 def sheet2():
     b = N.BOARD["near"]
     P, J = WP.corridor()
@@ -194,8 +248,9 @@ def sheet2():
     Q, L = drilled([Part(board.key, board.name, board.solid, board.mat, "", board.color), *extra], [screw])
     P = [p for p in P if p.key != "board-near"] + [Part(post.key, post.name, post.solid, post.mat, "", post.color, make="context")] + Q
     J = [Joint(j.name, j.spec, j.reg, j.at, j.d, j.through, j.grip, "up-nf", hole=j.hole, tap=j.tap, wall=t.IBC_FRAME_T) if j.spec == "92485A705" else j for j in J]
-    s = Sheet(2, "Flush-mount section + P-clip + schedule", "DETAIL A 1.6:1 · DETAIL B 2:1", P, J + L)
-    head(s, "PUMP-RUN SUPPORT BOARDS — MOUNTING DETAILS", "Detail A: flush-mount L-bracket section · Detail B: P-clip · fabrication schedule")
+    Q2, J2 = block_details()
+    s = Sheet(2, "Flush-mount section + P-clip + clip blocks + schedule", "DETAIL A 1.6:1 · DETAIL B 2:1 · DETAILS C, D 1:1", P + Q2, J + L + J2)
+    head(s, "PUMP-RUN SUPPORT BOARDS — MOUNTING DETAILS", "Detail A: flush-mount L-bracket section · Detail B: P-clip · Details C, D: a clip's block on ply and on the container wall · fabrication schedule")
     k = 1.6
     bz = b["brackets"][0][2]
     xp, yw, face, a, leg = cp.SB_X0, b["back_yd"], b["face_yd"], t.STEEL_ANGLE_T, t.SIDE_ANGLE_LEG
@@ -241,9 +296,12 @@ def sheet2():
              ("Bracket screw", str(2 * n), "1/4in-20 × 3/4in 82° flat-head thread-cutting (Type F), 410 SS, 2 per bracket (SP2)"),
              ("Board mount screw", str(n), f"M6 × {t.SP1_SCREW_L} ISO 10642 flat-head, 18-8 (film-pack share) + captive M6 pronged tee-nut (SP1, board->bracket)"),
              ("P-clip (cushioned)", str(N.CLIPS), "1/2\" loop clamp, EPDM-lined (McMaster 3225T27)"),
-             ("P-clip screw", str(N.CLIPS), "#14 × 3/4in zinc rounded-head sheet-metal screw, one per clip (fills the 3225T27 0.266in tab hole — no washer; pipe restraint only — no tee-nut; 3/4in stays inside the 18mm board)")]
+             ("P-clip screw", str(N.CLIPS), "#14 × 3/4in zinc rounded-head sheet-metal screw, one per clip, no washer"),
+             ("Clip block", str(N.BLOCKS), "18mm ply offcuts glued to depth, one #8 × 2in flat-head each (90031A205)"),
+             *((who, str(n), text) for who, n, text in cp.wall_strip_schedule())]
     s.title(26, 200, "FABRICATION SCHEDULE", ha="left")
-    s.table(26, 194, (0, 78, 96), ("ITEM", "QTY", "SIZE / MATERIAL"), rows, pitch=8.2, fs=6.8, w=500)
+    s.table(26, 194, (0, 78, 96), ("ITEM", "QTY", "SIZE / MATERIAL"), rows, pitch=7.2, fs=6.8, w=240)
+    draw_block_details(s, Q2)
     s.notes(N.b2(), fs=6.4)
     return s
 
@@ -275,6 +333,8 @@ def sheet3():
             v.line([hx, hx], [hz - 6, hz + 6], lw=0.4, zorder=9)
         for u0, u1, w0, w1 in (c["kw"]["block"] for c in clips(b) if c["kw"].get("block")):
             v.rect(u0, w0, u1 - u0, w1 - w0, fc="none", ec=C_DIM, lw=0.7, ls=(0, (4, 2)), zorder=5)
+        for at in filter(None, map(cp.sb_block_screw, clips(b))):
+            v.circle(*at, t.WS8_HEAD_D / 2, fc="none", lw=0.7, ls=(0, (2, 1.5)), zorder=8)
         faint = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4, clip=False)
         tick = dict(color=C_DIM, lw=0.5, zorder=7, clip=False)
         xs = sorted({round(h[0], 1) for h in holes}, key=X)

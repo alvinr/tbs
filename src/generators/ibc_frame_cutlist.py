@@ -352,7 +352,7 @@ def _model_inventory():
     wm_box = wm.ruby_box
 
     def _key(name, dims, color):
-        return (name, tuple(sorted(round(d, 1) for d in dims)) if dims else None, color == draw.C_STEEL and not name.startswith("Spine cleat screw"))   # wood screws, not frame steel
+        return (name, tuple(sorted(round(d, 1) for d in dims)) if dims else None, color == draw.C_STEEL and not name.startswith(("Spine cleat screw", "Clip block back screw")))   # wood screws, not frame steel
 
     def box(name, x, y, z, w, d, h, *a, **kw):
         if name.startswith(ARM_PART):                 # the solid arm is built as notched X-segments: sum them per arm

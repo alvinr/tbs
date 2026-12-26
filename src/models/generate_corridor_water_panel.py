@@ -25,6 +25,7 @@ from tbs_constants import SMS14_L, SB_CLIP_SCREW_EDGE_MIN, PROC_TRAY_PICKUP_YD
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_Z0, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
+from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, CLIP_STUD_SEAT, CLIP_STUD_HOLE_D, CLIP_STUD_POCKET_D, on_inner_flat, BV05_CLIP_ZS, BV05_X, TAP_CLIP_ZS, TAP_X, wall_clip_strip
 from tbs_constants import SKID_BLOCK_SCREW_L, END_WALL_T, IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_BACKING_W, IBC_WH_CLEAT_LEN, IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
 from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH, IBC_BU_SCREW_L
@@ -1226,13 +1227,57 @@ def loop_clamp(rp):
     return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
 
 
-def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y", block=None):
+def block_fixing(at, n, depth):
+    """What holds a clip's plywood block to the face behind it, at the point `at` of that face on the pipe's line (midway where a
+    block carries two clips); n = the unit vector from the face to the pipe. On a board: glue and one #8 flat head from the board's
+    back, (spec, L). On the container wall: "stud", or None where no inner flat of the wall is behind the block."""
+    if n == (0, 1, 0) and at[1] == 0:
+        return "stud" if on_inner_flat(at[0], CLIP_STUD_POCKET_D / 2) else None
+    got = ("90031A205", SKID_BLOCK_SCREW_L) if depth > SKID_BLOCK_SCREW_L - EQT else ("90031A201", WS8_L)
+    if got[1] - EQT >= depth:
+        raise ValueError(f"a clip block {depth:.1f}mm deep at {at}: its back screw comes out of the front")
+    return got
+
+
+def wall_stud_parts(line, x, y, z):
+    """The welded stud and the sunk nut that hold a clip block's first layer to the container wall."""
+    return [draw.ruby_cylinder(f"{line} block CD weld stud M5", x, y, z, CD_STUD_M5_D / 2, CD_STUD_M5_L, color=draw.C_STEEL, axis="y"),
+            draw.ruby_cylinder(f"{line} block flange nut M5", x, y + CLIP_STUD_SEAT, z, CD_NUT_M5_FLANGE_D / 2, CD_NUT_M5_H, color=draw.C_STEEL, axis="y")]
+
+
+def wall_strip_schedule():
+    """The long first layers at the TAP-01 and BV-05 risers, for the cutting schedules; holes from the cargo-door end."""
+    row = lambda who, n, strip: (who, n, f"18mm ply {strip[1] - strip[0]:.0f} × 40mm, Ø{CLIP_STUD_HOLE_D}mm holes " + " and ".join(f"{q - strip[0]:.0f}mm" for q in strip[2]) + " from the door end")
+    return [row("TAP-01 back layer", len(TAP_CLIP_ZS) - 1, wall_clip_strip(TAP_X, TAP_CLIP_ZS[0])), row("TAP-01 top back layer", 1, wall_clip_strip(TAP_X, TAP_CLIP_ZS[-1])),
+            row("BV-05 back layer", len(BV05_CLIP_ZS) + 1, wall_clip_strip(BV05_X, BV05_CLIP_ZS[0]))]
+
+
+def block_fixing_parts(nm, at, n, depth):
+    """block_fixing() as drawn."""
+    got, line = block_fixing(at, n, depth), nm.split(" P-clip")[0]
+    if got is None:
+        return []
+    if got == "stud":
+        return wall_stud_parts(line, *at)
+    spec, L = got
+    k = max(range(3), key=lambda i: abs(n[i]))
+    start = [v - EQT * q for v, q in zip(at, n)]
+    start[k] -= L if n[k] < 0 else 0
+    return [draw.ruby_flat_head(f"Clip block back screw #8 × {'2in' if L == SKID_BLOCK_SCREW_L else '1-1/4in'} ({line})", *start, WS8_D / 2, L, axis="xyz"[k],
+                                head_end=-n[k], color=draw.C_STEEL, spec=spec)]
+
+
+CLIP_FOOT = 40                                       # a clip's block along the pipe (mm)
+
+
+def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=CLIP_FOOT, flush_ok=False, tab=1, face_axis="y", block=None, strip=None):
     """A pipe loop clamp (loop_clamp(rp), at its drawing size) on a ply-offcut standoff block: the cushioned loop
     wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face to the
     loop's outside.  The backing face is a Yd plane (face_axis "y": `cx` = the pipe's X, `face_y`/`pipe_y` = Yd) or an
     X plane (face_axis "x": `cx` = the pipe's Yd, `face_y`/`pipe_y` = X).  The tab runs along the face off a vertical
     pipe (`vertical` = along Z), along Z off a horizontal one (running along the face), on the `tab` side (+1 / -1).
     `block` = the block's own extent (h0, h1, z0, z1) where it carries a neighbor's clip too, or False on that neighbor.
+    `strip` = (h0, h1, the studs' h) of a first layer that reaches sideways to a flat of the container wall (wall_clip_strip).
     Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
     if not flush_ok and abs(pipe_y - face_y) - rp < CLIP_SHIM - 0.5:
         raise ValueError(f"{nm}: pipe {abs(pipe_y - face_y) - rp:.1f}mm off its face — "
@@ -1263,6 +1308,11 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
     elif n1 - n0 > 0.5:
         ext = foot / 2 + max(foot / 2, reach)
         lo = -foot / 2 if tab > 0 else foot / 2 - ext
+        if strip:
+            out.append(box(nm + " back layer (18mm ply)", strip[0], n0, cz - foot / 2, strip[1] - strip[0], EQT, foot, draw.C_PLY))
+            for h in strip[2]:
+                out += wall_stud_parts(nm.split(" P-clip")[0], *w(h, face_y, cz))
+            n0 += EQT
         if block is False:
             pass
         elif block:
@@ -1271,6 +1321,9 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
             out.append(box(nm + " shim block (ply offcut)", cx + lo, n0, cz - foot / 2, ext, n1 - n0, foot, draw.C_PLY))
         else:
             out.append(box(nm + " shim block (ply offcut)", cx - foot / 2, n0, cz + lo, foot, n1 - n0, ext, draw.C_PLY))
+        if block is not False and not strip:
+            mid = (block[0] + block[1]) / 2 if block else cx
+            out += block_fixing_parts(nm, w(mid, face_y, cz), w(0, s, 0), n1 - n0)
     # the clamp as ONE piece: a P-shaped profile (the loop round the pipe + the flat tab on the block) pushed out to
     # the band width along the pipe.  (u, v): u along the tab (its `tab` side), v along the face normal away from
     # the backing; the loop's backing-side tangent is the mount face.
@@ -1291,7 +1344,7 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
     out.append(draw.ruby_prism(nm, [(q[keep[0]], q[keep[1]]) for q in P], base, c["W"], color=C_CLIP, axis=ax))
     return "\n".join(out)
 
-def pair_block(xa, xb, za, zb, rp=RP, foot=40):
+def pair_block(xa, xb, za, zb, rp=RP, foot=CLIP_FOOT):
     """One block under two clips side by side (pipes at xa < xb), their tabs turned outward: (x0, x1, z0, z1)."""
     c = loop_clamp(rp)
     reach = c["HOLE_C"] + c["HOLE"] / 2 + 4
@@ -1529,7 +1582,7 @@ def support_board_specs():
         specs.append(dict(side=side, name=name, tag=tag, wall_yd=wall_yd, ddir=ddir, by=wall_yd - EQT if ddir < 0 else wall_yd,
                           back_yd=wall_yd, face_yd=face_yd, x=(SB_BX0, SB_BX0 + BW_CUT), z=(z0, z1), w=BW_CUT, t=EQT,
                           cutouts=wins, brackets=brackets, risers_x=tuple(risers_x), clamp_z=tuple(clamp_z),
-                          clips=clips, extra_clips=[], run_clips=[]))
+                          clips=clips, extra_clips=[], run_clips=[], valve_clips=[]))
     sb = {s["side"]: s for s in specs}
     # near board also backs the IBC-3 draw riser: BV-14 straddled at BV14_Z ± 50, one more row on the upper leg,
     # one on the lower leg below the −X jog
@@ -1539,6 +1592,8 @@ def support_board_specs():
                          ("P-05 inlet", P05_LIFT_X, 370)):   # lower legs, on the extended board under BV-03's jog
         sb["near"]["extra_clips"].append(_sb_clip("Riser P-clip (near, IBC-3 draw)", line, "brown", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True,
                                                   flush_ok=SB_FLUSH_OK))
+    sb["near"]["valve_clips"] = [_sb_clip("Riser P-clip (near)", "P-01 suction", "blue", STN_DRAW_TEE_X, z, YD_NEAR + EQT, VALVE_STANDOFF_YD, True)
+                                 for z in (BV01_Z - VALVE_CLIP_OFF_H, BV01_Z + VALVE_CLIP_OFF_H)]   # straddle BV-01 on deep blocks; drawn with the riser, in plumbing()
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
     for lane, rx in STN_X.items():
         ryd = STN_YD[lane]
@@ -1577,6 +1632,14 @@ def sb_clip_hole(c):
     hc = loop_clamp(c["kw"].get("rp", RP))["HOLE_C"]
     tab = c["kw"].get("tab", 1)
     return (c["x"] + tab * hc, c["z"]) if c["vertical"] else (c["x"], c["z"] + tab * hc)
+
+
+def sb_block_screw(c):
+    """(X, Z) of the screw from the board's back that holds a side-board clip's block; None where it has no block of its own."""
+    clamp, block = loop_clamp(c["kw"].get("rp", RP)), c["kw"].get("block")
+    if block is False or abs(c["pipe"] - c["face"]) - RP - (clamp["H"] - clamp["ID"]) / 2 <= 2 * WASHER_90295A218["T_MAX"]:
+        return None
+    return ((block[0] + block[1]) / 2 if block else c["x"], c["z"])
 
 
 def sb_clip_edge(b, c):
@@ -1745,8 +1808,8 @@ def plumbing(part="all", tote_side=None):
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
     p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy_rear, BV01_Z, "z", hdir="-x"))
     p.append(valve_riser("BV-01", bvx, BV01_Z))
-    for _cz in (BV01_Z - VALVE_CLIP_OFF_H, BV01_Z + VALVE_CLIP_OFF_H):   # straddle BV-01 on deep blocks off the near board
-        p.append(clip_on_block("Riser P-clip (near)", bvx, _cz, YD_NEAR + EQT, bvy_rear, True))
+    for c in next(s for s in support_board_specs() if s["side"] == "near")["valve_clips"]:
+        p.append(clip_on_block(c["name"], c["x"], c["z"], c["face"], c["pipe"], True))
     # Blue supply IN LINE through ACC-01 (like a filter in the chain): P-01 OUT → ACC IN (+Yd),
     # ACC OUT (−Yd) → trunk out the mouth to the spray bar.
     # The ACC-IN elbow goes OUT HORIZONTALLY (+Yd into the aisle, clear of the P-01 head below) before

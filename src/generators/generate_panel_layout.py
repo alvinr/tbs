@@ -958,7 +958,8 @@ def draw_pinhole_panel():
         "10. PIPE: 1\" PVC Sch-40 (filter loop) / ½\" (recycle-spray); housings in FM25W-KIT"
         " brackets, machine-screwed to the ply (detail). Routes are projected from the 3D; every pipe"
         f" clips to the ply on a {fmt_mm(cwp.CLIP_SHIM)} offcut block (grey), incl. the Z{SUMP_SUCTION_WALL_RUN_Z} tray-suction run and"
-        " the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board.",
+        " the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board."
+        " Each block is glued and held by one #8 flat-head from the ply's back, driven before the board is hung (Support Detail Sheet 2, Detail C).",
     ]
     draw_notes(ax_p, notes, pwx(2600), pwz(1530), spacing=32,
                fs=6.5, wrap=95, width=720, color=C_DIM, title_color=C_NEW, font=FONT)

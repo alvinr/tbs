@@ -1,6 +1,6 @@
-routing-sources-sha: d2bebb871ee6
+routing-sources-sha: b41680601aa2
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=3294 solids=2557  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3354 solids=2557  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -24,10 +24,10 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1868 and their 1163 bends, against 11008 parts
+pipes and cables tested=1868 and their 1163 bends, against 11412 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
-parts tested against each other=2761
+parts tested against each other=2768
 parts through another part=0
 part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
@@ -35,7 +35,7 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 75  (0 OPEN, 75 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 82  (0 OPEN, 82 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
@@ -60,6 +60,13 @@ grip-bolt orientation/grip flags: 75  (0 OPEN, 75 sanctioned)  (EDGE = hole < 1.
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   FLOATING  Spine cleat screw #8 × 2in (rear panel)  axis X   pierces no structural member @ (5148,1233,1545)  [OK] #8 wood screws (90031A205 / 90031A201) between the rear panel or a spine board and an 18mm ply cleat — ply is not in the structural-member list. Lengths asserted in generate_corridor_water_panel (no tip through the cleat)
   FLOATING  Spine cleat screw #8 × 1-1/4in (spine)   axis Yd  pierces no structural member @ (5163,1222,1570)  [OK] #8 wood screws (90031A205 / 90031A201) between the rear panel or a spine board and an 18mm ply cleat — ply is not in the structural-member list. Lengths asserted in generate_corridor_water_panel (no tip through the cleat)
+  FLOATING  Clip block back screw #8 × 2in (Riser)   axis Yd  pierces no structural member @ (4894,1071,901)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
+  FLOATING  Clip block back screw #8 × 2in (Blue tru axis X   pierces no structural member @ (5116,1118,200)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
+  FLOATING  Clip block back screw #8 × 2in (Station  axis Yd  pierces no structural member @ (4778,1291,1389)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
+  FLOATING  Clip block back screw #8 × 2in (Skid ris axis Yd  pierces no structural member @ (2830,25,1520)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
+  FLOATING  Clip block back screw #8 × 1-1/4in (Skid axis Yd  pierces no structural member @ (3196,16,600)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
+  FLOATING  Clip block back screw #8 × 2in (Skid pip axis Yd  pierces no structural member @ (3668,25,998)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
+  FLOATING  Clip block back screw #8 × 1-1/4in (Skid axis Yd  pierces no structural member @ (4150,16,1050)  [OK] #8 wood screw (90031A205 / 90031A201) from the back of an 18mm ply board into a pipe clip's glued ply block — ply is not in the structural solid set; block_fixing() keeps the tip inside the block
   FLOATING  Skid block back screw #8 × 2in (SV-02 mo axis Yd  pierces no structural member @ (3638,25,1296)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Skid block back screw #8 × 2in (3W-DV-02 axis Yd  pierces no structural member @ (3976,25,1300)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)
   FLOATING  Skid block back screw #8 × 2in (ACC-02 c axis Yd  pierces no structural member @ (3857,25,1016)  [OK] #8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)

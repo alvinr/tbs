@@ -71,6 +71,7 @@ class Part:
     blank: object = None          # the solid before its joints were drilled
     plain: bool = False           # a pin or spindle: sections show it whole, without hatching
     tag: str = ""                 # the tag that switches it in the 3D view
+    held: tuple = ()              # a clip's block: the point of its board behind the pipe, the way out from it, and its screw (catalog number, length)
 
 
 @dataclass

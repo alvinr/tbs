@@ -286,7 +286,7 @@ def stand_in(parts, new, what, some=False):
         if p["solid"] and p["name"] in by:
             b = [v for c in K.bounds(p["solid"]) for v in c]
             q, far = min(((q, max(abs(u - v) for u, v in zip(b, w))) for q, w in by[p["name"]]), key=lambda c: c[1])
-            same = far <= 0.1 and math.isclose(K.volume(p["solid"]), K.volume(q.solid), rel_tol=0.001)
+            same = far <= 0.1 and math.isclose(K.volume(p["solid"]), K.volume(q.blank or q.solid), rel_tol=0.001)
             if some and not same:
                 out.append(p)
                 continue

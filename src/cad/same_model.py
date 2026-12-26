@@ -40,9 +40,9 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
             "water": [
                 ("look", r"0\.18\)$", "all that is not water is muted by one rule"),
                 ("look", r"", "a bought part has one color in every model; the old scripts each picked their own shade"),
-                ("comp", r"(shim block|riser block|cross-beam|X-port box).*kg$", "a cut piece shows its weight"),
-                ("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff pipe P-clip", "with the others of its kind"),
-                ("moved", r"RP3 screw|Filter board wall stud|Spine cleat screw|Riser trunk|Ceiling trunk screw", "the boards' screws stay in view when the boards are put away"),
+                ("comp", r"(shim block|back layer|inlet plate|riser block|cross-beam|X-port box).*kg$", "a cut piece shows its weight"),
+                ("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff (pipe|riser) (P-clip|block)", "with the others of its kind"),
+                ("moved", r"RP3 screw|Clip block screw|Filter board wall stud|Spine cleat screw|Riser trunk|Ceiling trunk screw", "the boards' screws stay in view when the boards are put away"),
                 ("moved", r"Weld WW11|Deck end seat", "they show with the deck they carry"),
                 ("only old", r"BR (wall bolt|seat screw)|Beam lock screw, corner plate", "the old set-in left these floating where it leaves the corner plate out"),
                 ("label", r"PINHOLE|ELECTRICAL", "it points at the middle of the defined parts")],

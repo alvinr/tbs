@@ -66,9 +66,10 @@ SUB_ZT = FLOOR_PLATE_T
 UP_X0, UP_X1 = cp.FRONT_X, cp.FRONT_X + cp.S
 BOARDS = cp.support_board_specs()
 BOARD = {b["side"]: b for b in BOARDS}
-CLIPS = sum(len(b["clips"] + b["extra_clips"] + b["run_clips"]) for b in BOARDS)
+CLIPS = sum(len(b["clips"] + b["extra_clips"] + b["run_clips"] + b["valve_clips"]) for b in BOARDS)
 X0, X1 = cp.SB_X0, cp.SB_X1
 LT, LL, LH = STEEL_ANGLE_T, SIDE_ANGLE_LEG, cp.SB_BRK_H
+BLOCKS = sum(cp.sb_block_screw(c) is not None for b in BOARDS for c in b["extra_clips"] + b["valve_clips"])
 CUT_MARGIN = 6
 
 
@@ -361,6 +362,8 @@ def b2():
         "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a plain #14 × 3/4in rounded-head sheet-metal screw that fills the 0.266in clamp hole.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",
+        "5. A clip's block is 18mm ply offcuts glued to depth (wood glue, wood-glue). ON A BOARD (Detail C, here and on the filter board): glued, plus one #8 flat-head from the board's back behind the pipe, countersunk flush, before the board is hung: 2in long, or 1-1/4in for a block under 33mm deep. "
+        "ON THE CONTAINER WALL (Detail D): the first layer goes on an M5 weld stud on an inner flat, its nut sunk; the other layers are glued on over the nut. The wall folds away behind the TAP-01 and BV-05 risers: their first layer is a long strip reaching a flat, on two studs (schedule).",
     ]
 
 
@@ -368,7 +371,7 @@ def b3():
     return [
         "NOTES:",
         "1. Each ⊕ is a P-clip screw hole (the clamp tab's hole center); the thin outline is the clamp tab. X ordinates read along the bottom, Z ordinates up the side away from the datum, both from the DATUM corner: the bottom corner at the front (−X) posts, bottom-left on the far boards and bottom-right on the near boards, seen from the corridor.",
-        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged. Dashed outline = one block carrying two clips, their tabs turned apart.",
+        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged. Dashed outline = one block carrying two clips, their tabs turned apart. The small dashed circle is the block's own #8 × 2in screw, driven from the board's back: on the pipe's line, level with the clip's hole, or midway between the two holes on a shared block (Sheet 2, Detail C).",
         "3. Positions are the 3D model's own clip list (support_board_specs), so this sheet, Sheet 1 and the model cannot disagree.",
     ]
 

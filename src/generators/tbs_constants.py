@@ -1874,6 +1874,19 @@ MSW_BOX_ZC = EP_DISC_Z                               # master pump switch center
 CD_STUD_M5_D, CD_STUD_M5_L = 5, 16                   # P-clip stud: clip tab (~1mm) + M5 serrated flange nut (5mm) + 4mm proud
 CD_NUT_M5_FLANGE_D, CD_NUT_M5_H = 11.8, 5            # M5 serrated flange nut (ISO 4161): flange Ø × height
 assert CD_STUD_M5_L >= 1.5 + CD_NUT_M5_H + 4         # through the trunk base (1.5mm PVC) or a clip tab, nut on, 4mm to spare
+# A pipe clip's plywood block on the container's own wall: its first 18mm layer sits on one M5 stud, the nut sunk into it; the
+# other layers are glued on over the nut.
+CLIP_STUD_SEAT, CLIP_STUD_POCKET_D = 10, 16          # ply left under the nut · pocket Ø, for an 8mm socket
+CLIP_STUD_HOLE_D = 5.5
+assert CLIP_STUD_SEAT + CD_NUT_M5_H + 1 <= CD_STUD_M5_L <= EQPANEL_T, "clip block: the stud is short for its nut, or stands past the first layer"
+
+
+def on_inner_flat(x, half):
+    """Does a part reaching `half` to each side of x stand on one inner flat of a side wall?"""
+    d = (x - CONTAINER_FLAT_X) % CONTAINER_CORR_PITCH
+    return min(d, CONTAINER_CORR_PITCH - d) + half <= CONTAINER_CORR_VALLEY / 2
+
+
 CD_STUD_M4_D, CD_STUD_M4_L = 4, 12                   # pull-switch box stud: the 6mm ear + washer + nut, 2mm proud
 CD_STUD_M4_WASHER_D, CD_STUD_M4_WASHER_T = 9, 0.8    # M4 flat washer (ISO 7089)
 CD_STUD_M4_NUT_AF, CD_STUD_M4_NUT_H = 7, 3.2         # M4 hex nut (ISO 4032)
@@ -2568,6 +2581,26 @@ assert EP_CLIP_BITE <= EQPANEL_T - 3, "EP clip screws: tip at least 3mm inside t
 assert EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > STEEL_ANGLE_T + 3 and STEEL_ANGLE_LEG - EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > 3, "EP clip screw heads on the 1in leg"
 assert EP_CLIP_LIP_DZ - SMS14_HEAD_D > 3 and EP_CLIP_L / 2 - EP_CLIP_LIP_DZ >= 1.3 * SMS14_D, "EP clip screw spacing"
 BV05_X             = PH_X - 150   # BV-05 selector + BV-06 on/off riser X on the pinhole wall — 150mm toward the EP of the pinhole centerline, clear of the tray-sump suction riser
+
+# Two risers stand where the wall folds away behind them, so their blocks' first layer reaches sideways to a flat:
+# (X from, X to, the studs' X). TAP-01's top one stops short of the chem shelf, whose end lip folds up to 9mm off the wall.
+TAP_CLIP_ZS, BV05_CLIP_ZS = (250, 550, 850, 1150), (300, 500)          # BV-05's third clip follows BV-06
+
+
+def wall_clip_strip(x, z):
+    """The first layer of the clip block at height z on the riser at x."""
+    left = CONTAINER_FLAT_X - 5 * CONTAINER_CORR_PITCH
+    if x == BV05_X:
+        return BV05_X - 47, CONTAINER_FLAT_X + CONTAINER_CORR_VALLEY / 2, (CONTAINER_FLAT_X - 22, CONTAINER_FLAT_X + 16)
+    if z > SHELF_H:
+        return left - 35, SHELF_X_L - 12, (left - 19, left + 19)
+    return left - 25, left + CONTAINER_CORR_PITCH + 25, (left, left + CONTAINER_CORR_PITCH)
+
+
+for _x, _zs in ((TAP_X, TAP_CLIP_ZS), (BV05_X, BV05_CLIP_ZS)):
+    for _z in _zs:
+        _a, _b, _studs = wall_clip_strip(_x, _z)
+        assert all(on_inner_flat(q, CLIP_STUD_POCKET_D / 2) and _a + 15 <= q <= _b - 15 for q in _studs), "clip strip: a stud misses its flat or stands at the strip's end"
 BV05_YD            = 0           # BV-05 spray selector on pinhole wall (Yd=0) — reserved (spec; not yet drawn)
 BV05_Z             = 700         # BV-05 spray selector (Blue/Brown) height on the pinhole wall (mm AFF) — below the pinhole assembly (Z1024+)
 BV06_Z             = 900         # BV-06 spray on/off height (mm AFF), directly above BV-05 on the same riser — waist height from the walkway deck

@@ -158,6 +158,7 @@ def neighbors():
     import bought
     import electrical_def as E
     import walkway_def as W
+    import water_clips_def
     import water_routes
     out = []
 
@@ -169,7 +170,8 @@ def neighbors():
     W.decks(lambda *a: out.append(Part(*a)) if a[0].startswith("deck-near") else None)
     show("deck", [out.pop() for _ in out[:]][::-1])
     near = [(p, *K.bounds(p.solid)) for p in water_routes.tap(swing=True)]
-    show("tap", [p for p, lo, hi in near if hi[0] < X0 and lo[0] > X0 - 150])
+    riser = [p for p in water_clips_def.bare_wall() if K.bounds(p.solid)[1][0] < t.SHELF_X_R]
+    show("tap", [p for p, lo, hi in near if hi[0] < X0 and lo[0] > X0 - 150] + riser)
     next(p for p in out if p.name.endswith("lever swing")).alpha = 0.2
     board, screws = E.panel()
     keep = {p.key: p for p in board if p.key in ("shelf", "shelf-side", "shelf-back", "back", "lip-l")}

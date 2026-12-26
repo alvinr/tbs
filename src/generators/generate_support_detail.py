@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from tbs_constants import SP1_SCREW_L, SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H
 from tbs_constants import LC_3225T27, SIDE_ANGLE_LEG, SP1_HOLE_IN, STEEL_ANGLE_T, SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L, SP2_PILOT_D, SP2_CLEAR_D, DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
+from tbs_constants import CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, CD_STUD_M5_D, CD_STUD_M5_L, CLIP_STUD_POCKET_D, CLIP_STUD_SEAT, CONTAINER_CORR_VALLEY, CONTAINER_CORR_WEB, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, FASTENERS, WS8_HEAD_D
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock, _data_per_pt
 from tbs_title_block import title_block
 import generate_corridor_water_panel as cp
@@ -60,7 +61,7 @@ SHEET1_ORDER = ("far", "far-upper", "near", "near-upper")   # grouped by wall on
 
 def board_clips(b):
     """Every P-clip on a board: its riser clamp rows, the other clips support_boards() builds, and the run clips."""
-    return b["clips"] + b["extra_clips"] + b["run_clips"]
+    return b["clips"] + b["extra_clips"] + b["run_clips"] + b["valve_clips"]
 
 
 def board_totals():
@@ -426,20 +427,78 @@ def draw_pclip(ax):
     ax.text(34, 40, "DETAIL B — P-CLIP, MOUNTED AT RIGHT ANGLES TO THE BOARD", ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
 
+def draw_clip_blocks(ax):
+    """Details C and D: plan sections through a clip on its block, on a plywood board and on the container's own wall."""
+    ax.set_xlim(-60, 190)
+    ax.set_ylim(-38, 92)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    LC, spec = LC_3225T27, FASTENERS["90031A205"]
+    ro = LC["H"] / 2
+    half, reach = cp.CLIP_FOOT / 2, LC["HOLE_C"] + LC["HOLE"] / 2 + 4          # the block either side of the pipe
+
+    def clip(x, y):
+        """The clamp and its pipe, the tab on the block's face at y."""
+        ax.add_patch(Circle((x, y + ro), ro, facecolor=C_CLIP, edgecolor=C_OUT, lw=0.8, zorder=5))
+        ax.add_patch(Circle((x, y + ro), ro - LC["T"], facecolor=C_CUSH, edgecolor="none", zorder=5.1))
+        ax.add_patch(Circle((x, y + ro), RP, facecolor=C_BROWN, edgecolor=C_OUT, lw=0.8, zorder=5.2))
+        hx = x + LC["HOLE_C"]
+        _rect(ax, x, y, LC["L"] - ro, 2 * LC["T"], C_CLIP, lw=0.6, z=6)
+        _rect(ax, hx - SMS14_D / 2, y + 2 * LC["T"] - SMS14_L, SMS14_D, SMS14_L, C_CUSH, lw=0.5, z=7)
+        _rect(ax, hx - SMS14_HEAD_D / 2, y + 2 * LC["T"], SMS14_HEAD_D, SMS14_HEAD_H, C_CUSH, lw=0.5, z=7)
+
+    def layers(x, depth, first=0):
+        _rect(ax, x - half, first, half + reach, depth - first, C_PLY, ec=C_PLY_E, lw=1.2, z=3)
+        for k in range(1, int(depth // EQT) + 1):
+            if first < k * EQT < depth:
+                ax.plot([x - half, x + reach], [k * EQT] * 2, color=C_PLY_E, lw=0.7, zorder=3.5)
+    note = dict(fs=5.8, font=FONT, bbox=LBL_BG, va="center")
+
+    x, depth = 0, 34
+    _rect(ax, x - 2 * half, -EQT, 2 * (half + reach), EQT, C_PLY, ec=C_PLY_E, lw=1.4, z=2)
+    layers(x, depth)
+    clip(x, depth)
+    ax.add_patch(Polygon([(x - spec["head_d"] / 2, -EQT), (x + spec["head_d"] / 2, -EQT), (x + spec["d"] / 2, -EQT + spec["head_h"]), (x + spec["d"] / 2, spec["L"] - EQT - 4),
+                          (x, spec["L"] - EQT), (x - spec["d"] / 2, spec["L"] - EQT - 4), (x - spec["d"] / 2, -EQT + spec["head_h"])], closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.5, zorder=7))
+    ax.text(x + 38, -EQT / 2, "18mm ply", ha="center", va="center", fontsize=5.6, color="#5C4A28", zorder=6, **FONT)
+    leader(ax, x, -EQT + 3, x - 26, -30, "#8 × 2in flat-head, from the back", ha="left", color=C_CUSH, **note)
+    leader(ax, x - half + 6, EQT / 2, x - half - 9, depth - 9, "block,\nglued", ha="right", color=C_PLY_E, **note)
+    draw_dim_v(ax, x + 40, 0, depth, f"{fmt_mm(depth)}", fs=5.6, font=FONT, right=True)
+    ax.text(x, 86, "DETAIL C — A CLIP'S BLOCK ON PLY", ha="center", va="center", fontsize=7.4, fontweight="bold", color=C_OUT, **FONT)
+
+    x, depth = 128, 50
+    a, web, dip = CONTAINER_CORR_VALLEY / 2, CONTAINER_CORR_WEB, CONTAINER_CORRUGATION_DEPTH - CONTAINER_WALL_SHEET_T
+    ax.plot([x - a - web * 0.4, x - a, x + a, x + a + web * 0.4], [-0.8 - dip * 0.4, -0.8, -0.8, -0.8 - dip * 0.4], color=C_OUT, lw=2.6, zorder=2)
+    layers(x, depth)
+    _rect(ax, x - CLIP_STUD_POCKET_D / 2, CLIP_STUD_SEAT, CLIP_STUD_POCKET_D, EQT - CLIP_STUD_SEAT, C_BG, lw=0.7, z=4)
+    _rect(ax, x - CD_STUD_M5_D / 2, 0, CD_STUD_M5_D, CD_STUD_M5_L, C_CUSH, lw=0.5, z=7)
+    _rect(ax, x - CD_NUT_M5_FLANGE_D / 2, CLIP_STUD_SEAT, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, C_CLIP, lw=0.5, z=6)
+    clip(x, depth)
+    leader(ax, x - 4, CLIP_STUD_SEAT + 3, x - half - 9, 2 * EQT, f"M5 flange nut in a\nØ{CLIP_STUD_POCKET_D} pocket", ha="right", color=C_CUSH, **note)
+    leader(ax, x, 1, x - 18, -24, f"M5 × {CD_STUD_M5_L} weld stud on an inner flat", ha="left", color=C_CUSH, **note)
+    leader(ax, x + reach - 4, depth - 9, x + reach + 9, depth + 9, "glued on\nover the nut", ha="left", color=C_PLY_E, **note)
+    draw_dim_v(ax, x + 36, 0, EQT, f"{fmt_mm(EQT)}", fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, x + 50, 0, depth, f"{fmt_mm(depth)}", fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, x - 26, 0, CLIP_STUD_SEAT, f"{fmt_mm(CLIP_STUD_SEAT)}", fs=5.6, font=FONT, right=False)
+    ax.text(x, 86, "DETAIL D — ON THE CONTAINER WALL", ha="center", va="center", fontsize=7.4, fontweight="bold", color=C_OUT, **FONT)
+
+
 def draw_sheet2():
     fig = plt.figure(figsize=(20, 13))
     fig.patch.set_facecolor(C_BG)
 
     fig.text(0.5, 0.955, "PUMP-RUN SUPPORT BOARDS — MOUNTING DETAILS", ha="center",
              fontsize=15, fontweight="bold", color=C_OUT, **FONT)
-    fig.text(0.5, 0.925, "Detail A: flush-mount L-bracket section · Detail B: P-clip · fabrication schedule · all dims in mm",
+    fig.text(0.5, 0.925, "Detail A: flush-mount L-bracket section · Detail B: P-clip · Details C, D: a clip's block on ply and on the container wall · fabrication schedule · all dims in mm",
              ha="center", fontsize=8.5, color=C_DIM, **FONT)
 
     ax_sec = fig.add_axes([0.05, 0.42, 0.46, 0.46]); ax_sec.set_facecolor(C_BG)
     draw_flush_section(ax_sec)
 
-    ax_clip = fig.add_axes([0.60, 0.50, 0.34, 0.38]); ax_clip.set_facecolor(C_BG)
+    ax_clip = fig.add_axes([0.60, 0.53, 0.34, 0.35]); ax_clip.set_facecolor(C_BG)
     draw_pclip(ax_clip)
+    ax_blk = fig.add_axes([0.55, 0.265, 0.42, 0.265]); ax_blk.set_facecolor(C_BG)
+    draw_clip_blocks(ax_blk)
 
     # schedule table — every row from support_board_specs()
     n_boards, n_brk, n_clips = board_totals()
@@ -456,7 +515,9 @@ def draw_sheet2():
         ("Bracket screw", f"{TEK_PER_BRACKET * n_brk}", f"1/4in-20 × 3/4in 82° flat-head thread-cutting (Type F), 410 SS, {TEK_PER_BRACKET} per bracket (SP2)"),
         ("Board mount screw", "—", f"M6 × {SP1_SCREW_L} ISO 10642 flat-head, 18-8 (film-pack share) + captive M6 pronged tee-nut (SP1, board->bracket)"),
         ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
-        ("P-clip screw", f"{n_clips}", "#14 × 3/4in zinc rounded-head sheet-metal screw, one per clip (fills the 3225T27 0.266in tab hole — no washer; pipe restraint only — no tee-nut; 3/4in stays inside the 18mm board)"),
+        ("P-clip screw", f"{n_clips}", "#14 × 3/4in zinc rounded-head sheet-metal screw, one per clip, no washer"),
+        ("Clip block", f"{sum(cp.sb_block_screw(c) is not None for b in BOARDS for c in board_clips(b))}", "18mm ply offcuts glued to depth, one #8 × 2in flat-head screw each (90031A205)"),
+        *((who, str(n), text) for who, n, text in cp.wall_strip_schedule()),
     ]
     y = 0.93
     step = 0.86 / len(rows)
@@ -471,14 +532,15 @@ def draw_sheet2():
         if i == 0:
             ax_t.plot([0.0, 1.0], [yy - step * 0.55, yy - step * 0.55], color=C_OUT, lw=0.8)
 
-    ax_nt = fig.add_axes([0.60, 0.14, 0.36, 0.30]); ax_nt.axis("off")
+    ax_nt = fig.add_axes([0.55, 0.07, 0.42, 0.185]); ax_nt.axis("off")
     draw_notes(ax_nt, [
         "NOTES:",
         f"1. L-brackets screwed to the post inner faces (2× 1/4in-20 410 SS flat-head thread-cutting, Type F, SP2: drill #1 (Ø{SP2_PILOT_D}) through leg + post wall, open the leg to F (Ø{SP2_CLEAR_D}) and countersink 82° flush in the {fmt_in(LT)} leg; no weld); the board butts the screw legs; ply back face seats flush with the post wall-side face.",
         "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a plain #14 × 3/4in rounded-head sheet-metal screw that fills the 0.266in clamp hole.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",
-    ], 0.0, 1.0, 0.10, fs=6.9, title_fs=7.4, width=1.0, wrap=64, font=FONT)
+        "5. Clip blocks: 18mm ply offcuts glued to depth. On a board (Detail C): glued, plus one #8 flat-head from the board's back behind the pipe, before the board is hung: 2in long, or 1-1/4in for a block under 33mm deep. On the container wall (Detail D): the first layer goes on an M5 weld stud on an inner flat, its nut sunk; the rest is glued on over the nut. The wall folds away behind the TAP-01 and BV-05 risers: their first layer is a long strip reaching a flat, on two studs (schedule).",
+    ], 0.0, 1.0, 0.075, fs=6.2, title_fs=7.0, width=1.0, wrap=112, font=FONT)
 
     ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -557,6 +619,8 @@ def draw_setting_out(ax, b):
         if c["kw"].get("block"):
             u0, u1, w0, w1 = c["kw"]["block"]
             ax.add_patch(Rectangle((u0, w0), u1 - u0, w1 - w0, facecolor="none", edgecolor=C_DIM, lw=0.7, ls=(0, (4, 2)), zorder=5))
+        if cp.sb_block_screw(c):
+            ax.add_patch(Circle(cp.sb_block_screw(c), WS8_HEAD_D / 2, facecolor="none", edgecolor=C_OUT, lw=0.7, ls=(0, (2, 1.5)), zorder=8))
 
     pitch = ORD_FS * 1.25 * _data_per_pt(ax)
     # X ordinates along the bottom: one witness line per X, from its highest hole down to the tick row
@@ -608,7 +672,7 @@ def draw_sheet3():
     draw_notes(ax_n, [
         "NOTES:",
         "1. Each ⊕ is a P-clip screw hole (the clamp tab's hole center); the thin outline is the clamp tab. X ordinates read along the bottom, Z ordinates up the right, both from the DATUM corner (board bottom-left, face-on).",
-        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged. Dashed outline = one block carrying two clips, their tabs turned apart.",
+        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged. Dashed outline = one block carrying two clips, their tabs turned apart. Small dashed circle = the block's own #8 × 2in screw from the board's back: on the pipe's line, level with the clip's hole, or midway on a shared block (Sheet 2, Detail C).",
         "3. Positions are the 3D model's own clip list (support_board_specs), so this sheet, Sheet 1 and the model cannot disagree.",
     ], 0.0, 1.0, 0.18, fs=7.0, title_fs=7.6, width=1.0, wrap=240, font=FONT)
     ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])

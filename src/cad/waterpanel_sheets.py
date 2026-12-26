@@ -310,7 +310,7 @@ def sheet2():
              f"7. ACC-02 (recycle-spray pulsation damper, center-bottom) is fed from P-02 in the corridor and feeds BV-05 → the spray bar. It sits in a cradle block, held by a band clamp through a {fmt_num(t.ACC_CRADLE_SLOT_D)} × {fmt_mm(t.ACC_SLOT_H)} slot cut across the block {fmt_mm(t.ACC_CRADLE_SLOT_IN)} behind its face.",
              "8. Flow: sump → P-04 → SV-02 → DV-02 → F-01 → F-02 → F-03 → SV-01 → DV-01.",
              f"9. Filters at {fmt_mm(t.PWP_FILTER_PITCH)} centers (X{f[1]}/{f[2]}/{f[3]}); heads Z≈{round(t.PWP_FILTER_CAP_Z)}, sump bottoms Z≈{t.PWP_FILTER_BOT_Z} AFF (4.5×20).",
-             f"10. PIPE: 1in PVC Sch-40 between the filters, ½in elsewhere; housings in FM25W-KIT brackets, machine-screwed to the ply (detail). Every pipe clips to the ply on an {fmt_mm(cp.CLIP_SHIM)} offcut block, incl. the Z{t.SUMP_SUCTION_WALL_RUN_Z} tray-suction run and the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board."])
+             f"10. PIPE: 1in PVC Sch-40 between the filters, ½in elsewhere; housings in FM25W-KIT brackets, machine-screwed to the ply (detail). Every pipe clips to the ply on an {fmt_mm(cp.CLIP_SHIM)} offcut block, incl. the Z{t.SUMP_SUCTION_WALL_RUN_Z} tray-suction run and the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board. Each block is glued and held by one #8 flat-head from the ply's back, driven before the board is hung (Support Detail Sheet 2, Detail C)."])
     return s
 
 

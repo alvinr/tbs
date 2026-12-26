@@ -429,6 +429,10 @@ board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board ele
   corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
   boards and the lower spine, two on the upper spine. Every other clip stands on a ply-offcut block; where two lines run side by side, one block carries both clips, with their tabs turned apart.
+- **How a block is held** — on plywood, wood glue and one flat-head screw from the board's back, driven before the board is
+  hung: #8 × 2in, or #8 × 1-1/4in where the block is under 33mm deep. On the container wall, the block's first 18mm layer goes on one M5 weld
+  stud on an inner flat, its nut sunk, and the other layers are glued on over the nut, so nothing goes through the steel (Support Sheet 2, Details C and D).
+  Behind the TAP-01 and BV-05 risers the wall folds away, so their first layer is a long strip reaching sideways to a flat, on two studs.
 - **Drain-riser spine** — two pieces, so neither needs a hand reaching behind it past a tote. The **lower spine** stands on the near side of the IBC-4 draw riser and the single waste
   riser (one lane, the DV-01 lane, so DV-01 runs straight into the merge tee below it), cleated to the rear
   panel; both risers clamp flush to its far face. The waste riser stands where it turns straight into IBC-4 at the
@@ -686,8 +690,8 @@ Shop drawings for the pump-run support boards (§4.3). The panels, pumps, filter
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | Support 1 | Pump-run support boards (far-lower / far-upper / near-lower / near-upper) | Board elevations: 18mm ply board sizes, routed windows, L-bracket positions, every P-clip on its pipe, and the S-05 / S-03 switch-box positions on the near-upper board |
-| Support 2 | L-bracket mount + P-clip | Plan section of the L-bracket flush mount, the P-clip detail, and the fabrication schedule (boards, L-brackets, P-clips, screws) |
-| Support 3 | P-clip setting-out | Every P-clip screw hole on each board, ordinate-dimensioned from the board's bottom-left corner |
+| Support 2 | L-bracket mount, P-clip and clip blocks | Plan section of the L-bracket flush mount, the P-clip detail, how a clip's block is held on ply and on the container wall, and the fabrication schedule (boards, L-brackets, P-clips, screws) |
+| Support 3 | P-clip setting-out | Every P-clip screw hole and clip-block screw on each board, ordinate-dimensioned from the board's bottom-left corner |
 
 ![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far-lower / far-upper / near-lower / near-upper)](assets/support-detail-sheet1.png)
 

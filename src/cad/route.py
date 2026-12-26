@@ -17,6 +17,8 @@ import kernel as K
 import tbs_constants as t
 from part import PLY, Part
 
+FLEX = "#FFD500"                                              # bright yellow, so a jumper stands out from its line
+
 sub = lambda a, b: tuple(p - q for p, q in zip(a, b))                             # noqa: E731
 go = lambda p, d, s: tuple(a + b * s for a, b in zip(p, d))                       # noqa: E731
 dot = lambda a, b: sum(p * q for p, q in zip(a, b))                               # noqa: E731
@@ -103,3 +105,9 @@ class Route:
             lo = [min(p, q) for p, q in zip(a, b)]
             out.append(Part(key + "-block", name + " shim block (ply offcut)", K.box(*lo, *(abs(p - q) for p, q in zip(a, b))), "plywood", "", PLY))
         return out + bought.put("pipe-support-clips", key, name, at, x=side, y=away, od=self.od)
+
+
+def jumper(name, a, b, od, tag=""):
+    """The braided hose that takes up movement in a pipe, from a to b, drawn ribbed so it reads as a hose. A part's key is its name."""
+    n, d, u = max(8, int(math.dist(a, b) / (od * 0.35))), math.dist(a, b), unit(sub(b, a))
+    return [Part(f"{name}-{i + 1}", name, K.rod(go(a, u, d * i / n), u, od / 2 * (0.8 if i % 2 else 1), d / n), None, "braided-hose", FLEX, make="bought", plain=True, tag=tag) for i in range(n)]

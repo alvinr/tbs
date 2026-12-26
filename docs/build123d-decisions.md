@@ -1111,6 +1111,7 @@ The fixes belong on `tidy-up`.
 | E77 | `generate_film_plane_mechanism_model.py`, `labels()` | Four labels hang on U-joint parts that no longer exist, so they no longer show. The new model has three again, one of them for the rod end that replaced the U-joint; the fourth was about a bushing that is gone too |
 | E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | The front-bar bracket's weld is given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
 | E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
+| E80 | `generate_electrical_model.py:106`, white light cables | Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
 
 ## What is done
 

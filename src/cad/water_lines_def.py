@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""water_lines_def.py — the water lines of the corridor, the totes and the filter board: fill, draw, pump, filter, recycle and drain lines
+with their flexible jumpers. Where they run is still read from the two water panel modules' named positions.
+
+Not here: the lines along the pinhole wall (water_routes, TAP-01), and the blue trunk's floor lane, P-02 to ACC-02, SV-01 to DV-01 and
+DV-02 to IBC-4, which cross the deck side by side.
+
+Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
+"""
+import math
+
+import borrow                                               # noqa: F401  (first: the modules below hold where the lines run)
+import generate_corridor_water_panel as cp
+import generate_ibc_model as ib
+import generate_pinhole_water_panel as pw
+
+import bought
+import tbs_constants as t
+from route import Route, go, jumper, sub, unit
+
+BLUE, BROWN, WASTE, GREY = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE, bought.FITTING
+HALF, ONE = t.PUMP_PIPE_OD, t.PVC40_OD["1"]
+IN, OUT, PX = cp.PORT_TURN_YD_IN, cp.PORT_TURN_YD_OUT, t.CPANEL_PUMP_CX        # the planes the lines turn in off the pumps' ports, and the pumps' X
+OVER, UNDER = cp.X1_HI_Z, cp.STACK_IN_Z                                       # crossing heights over the upper totes' rails, and into the lower totes
+HIGH, LOW = t.IBC_Z0_TOP, t.IBC_Z0_BOT
+CAP_START = 2 * cp.RP + 6                                                     # a cap jumper starts one elbow off the turn
+
+
+def line(name, pts, color, od=HALF, reg="pvc-half", at=None, tote=None):
+    """One line, whole; and, with `at` = the point where its tote's half ends at the corridor face, its two halves too: they are built in
+    different phases. `tote` = (name of the tote's half, whether that half comes first)."""
+    make = lambda n, p, tag="": Route(n, n, p, od, reg, color, bend=t.PVC40_EL90_G["1/2"] if od == HALF else 0, fitting="elbow-half" if od == HALF else "", tag=tag).parts()     # noqa: E731
+    out = make(name, pts)
+    if at:
+        k = next(i for i in range(len(pts) - 1) if abs(math.dist(pts[i], at) + math.dist(at, pts[i + 1]) - math.dist(pts[i], pts[i + 1])) < 1e-6)
+        a, b = (tote[0], name) if tote[1] else (name, tote[0])
+        out += make(a, [*pts[:k + 1], at], "half") + make(b, [at, *pts[k + 1:]], "half")
+    return out
+
+
+def on(name, a, b, start, longest, tag=""):
+    """The flexible jumper on the leg from a to b, `start` past a."""
+    n = min(longest, math.dist(a, b) - start - 6)
+    u = unit(sub(b, a))
+    return jumper(name + " flex jumper", go(a, u, start), go(a, u, start + n), HALF, tag)
+
+
+def at_port(name, pts):
+    """The jumper on the first leg after a port's turn with room for one; `pts` run from the port."""
+    for i in range(1, len(pts) - 1):
+        a, b, turn = pts[i], pts[i + 1], cp.PORT_ELBOW
+        far = turn if i + 2 < len(pts) else 0
+        if math.dist(a, b) - turn - far >= 30:
+            u = unit(sub(b, a))
+            return on(name, go(a, u, turn), go(b, u, -far), 2, 24)
+    raise ValueError(f"{name}: no leg has room for the jumper")
+
+
+def port(slot, side):
+    return PX, (cp.PIY, cp.POY)[side], cp._piz(slot)
+
+
+def into_cap(name, yd, pts, color):
+    """The end of a line into a lower tote's cap: along the tote beside the cap, up, over and down into its bushing."""
+    (cx, cy, top), _ = ib.cap_ports(yd, LOW)
+    s, face = (-1, cp.YD_NEAR) if yd < t.IBC_FAR_Y else (1, t.IBC_FAR_Y)
+    beside = yd + t.IBC_D / 2 - s * (t.IBC_CAP_D / 2 + cp.RP + 10)
+    x = pts[-1][0]
+    pts = [*pts, (x, beside, UNDER), (cx, beside, UNDER), (cx, beside, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, top + cp.CAP_BUSH_H)]
+    out = line(name, pts, color, at=(x, face, UNDER), tote=(name + " (tote side)", False))
+    a, b = (cx, beside, UNDER), (x, beside, UNDER)
+    return out + on(name, a, b, CAP_START, 90) + on(name + " (tote side)", a, b, CAP_START, 90, "half")
+
+
+def fill():
+    """X1 through its one-way valve and over the spine to the valve station, then over the rails into both upper totes."""
+    y, xt = cp.STN_FILL_YD, cp.STN_X["fill IBC-2"]
+    x1, xd, xj, z = cp.STN_X["fill IBC-1"], cp.STN_X["X1 drop"], cp.BACK_X - cp.RP - 5, cp.X1_CROSS_Z
+    (ax, ay, az), _ = ib.cap_ports(t.BLUE_IBC_Y, HIGH)
+    _, (bx, by, bz) = ib.cap_ports(t.IBC_FAR_Y, HIGH)
+    ty, rise = cp.X1_TEE_Y, cp.X1_RISE_X
+    out = line("X1 fill -> IBC-1 top cap", [(cp.XPORT_IN_X, ty, cp.X1_TEE_Z), (rise, ty, cp.X1_TEE_Z), (rise, ty, z), (xj, ty, z), (xj, cp.X1_OVER_YD, z), (xd, cp.X1_OVER_YD, z), (xd, y, z),
+                                            (xd, y, cp.STN_TEE_Z), (x1, y, cp.STN_TEE_Z), (x1, y, OVER), (x1, ay, OVER), (ax, ay, OVER), (ax, ay, az + cp.CAP_BUSH_H)], BLUE,
+               at=(x1, cp.YD_NEAR, OVER), tote=("X1 fill (tote side) -> IBC-1 top cap", False))
+    out += line("Fill tee -> IBC-2 top cap", [(xt, y, cp.STN_TEE_Z), (xt, y, OVER), (xt, by, OVER), (bx, by, OVER), (bx, by, bz + cp.CAP_BUSH_H)], BLUE,
+                at=(xt, t.IBC_FAR_Y, OVER), tote=("X1 fill (tote side) -> IBC-2 top cap", False))
+    return out + on("X1 fill (IBC-1 cap)", (ax, ay, OVER), (x1, ay, OVER), CAP_START, 90) + on("X1 fill (IBC-2 cap)", (bx, by, OVER), (xt, by, OVER), CAP_START, 90)
+
+
+def supply():
+    """Both upper totes' draws to the tee, P-01, ACC-01 and the blue trunk to where it drops under the deck."""
+    x, y, z, out = cp.STN_DRAW_TEE_X, cp.STN_DRAW_YD, cp.STN_DRAW_TEE_Z, []
+    for tote, cap, face in (("IBC-1", ib.cap_ports(t.BLUE_IBC_Y, HIGH)[1], cp.YD_NEAR), ("IBC-2", ib.cap_ports(t.IBC_FAR_Y, HIGH)[0], t.IBC_FAR_Y)):
+        rx, (cx, cy, _) = cp.STN_X[f"draw {tote}"], cap
+        out += line(f"{tote} dip tube -> draw tee", [(cx, cy, cp.DIP_FOOT_Z), (cx, cy, OVER), (rx, cy, OVER), (rx, y, OVER), (rx, y, z), (x, y, z)], BLUE,
+                    at=(rx, face, OVER), tote=(f"{tote} dip tube (tote side) -> corridor face", True))
+        out += on(f"{tote} draw (cap)", (cx, cy, OVER), (rx, cy, OVER), CAP_START, 90)
+    p, near, off, loop = port("P-01", 0), cp.SB_RISER_YD_NEAR, cp.VALVE_STANDOFF_YD, 1210
+    suction = [p, (PX, IN, p[2]), (x, IN, p[2]), (x, near, p[2]), (x, near, cp.BV01_TURN_Z), (x, off, cp.BV01_TURN_Z), (x, off, loop), (x, y, loop), (x, y, z)]
+    out += line("Draw tee -> P-01 suction", suction, BLUE) + at_port("P-01 suction jumper", suction[:5])
+    q, a, b = port("P-01", 1), cp.acc_in(), cp.acc_out()
+    turn = a[1] + 2 * cp.RP
+    rise = [q, (PX, turn, q[2]), (PX, turn, a[2]), a]
+    out += line("P-01 -> ACC-01 (in)", rise, BLUE) + at_port("P-01 discharge jumper", rise)
+    yb, zb, hx = b[1] - 20, cp.MOUTH_BLUE_Z, cp.BLUE_TRUNK_HANDOFF_X
+    return out + line("Blue supply trunk -> spray bar / TAP-01 (off-panel)", [b, (PX, yb, b[2]), (PX, yb, zb), (PX, cp.GAP_CORR_Y, zb), (hx, cp.GAP_CORR_Y, zb), (hx, cp.GAP_CORR_Y, cp.BLUE_TRUNK_HANDOFF_Z)], BLUE)
+
+
+def brown():
+    """IBC-3's draw to P-02 and P-05, and P-05 to its port in the end wall."""
+    _, (cx, cy, _) = ib.cap_ports(t.BROWN_IBC_Y, LOW)
+    (tx, ty, tz), dx, lx, jog, ex, dy = cp.IBC3_TEE, cp.IBC3_DRAW_X, cp.IBC3_LOW_X, cp.IBC3_JOG_Z, cp.IBC3_CAP_EXIT_X, cp.IBC3_DIP_YD
+    out = line("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [(cx, cy, LOW + cp.DIP_FOOT_DZ), (cx, cy, cp.CAP_HI_Z), (ex, cy, cp.CAP_HI_Z), (ex, cy, UNDER), (ex, dy, UNDER), (dx, dy, UNDER), (dx, ty, UNDER),
+                                                            (dx, ty, jog), (lx, ty, jog), (lx, ty, tz), (tx, ty, tz)], BROWN,
+               at=(dx, cp.YD_NEAR, UNDER), tote=("IBC-3 dip tube (tote side) -> corridor face", True))
+    out += on("IBC-3 draw (cap)", (ex, dy, UNDER), (dx, dy, UNDER), CAP_START, 90)
+    p2, (lo, hi), off = port("P-04", 0), cp.BV03_JOG_Z, cp.VALVE_STANDOFF_YD
+    s2 = [p2, (PX, ty, p2[2]), (tx, ty, p2[2]), (tx, ty, hi), (tx, off, hi), (tx, off, lo), (tx, ty, lo), (tx, ty, tz)]
+    out += line("IBC-3 tee -> P-02 suction", s2, BROWN) + at_port("P-02 suction jumper", s2)
+    p5, vx, vy, bx, loop, low = port("P-05", 0), cp.BV_FWD_X, cp.BV02_YD, 5070, 1250, cp.P05_CROSS_Z
+    s5 = [p5, (PX, vy, p5[2]), (vx, vy, p5[2]), (vx, vy, loop), (bx, vy, loop), (bx, vy, low), (bx, ty, low), (cp.P05_LIFT_X, ty, low), (cp.P05_LIFT_X, ty, tz), (tx + 30, ty, tz)]
+    out += line("Brown tap -> P-05 inlet", s5, BROWN) + at_port("P-05 suction jumper", s5[:4])
+    q, step = port("P-05", 1), cp.SHIRT_X - 21.5
+    d5 = [q, (PX, OUT, q[2]), (step, OUT, q[2]), (step, cp.COL_R, q[2]), (cp.XPORT_IN_X, cp.COL_R, q[2])]
+    return out + line("P-05 -> X3 end-wall port", d5, BROWN) + at_port("P-05 discharge jumper", d5)
+
+
+def waste():
+    """The merge into IBC-4, its draw to P-03, and P-03 to its port in the end wall."""
+    m = cp.MERGE4
+    out = into_cap("Waste merge -> IBC-4 top cap", t.WASTE_IBC_Y, [m, (*m[:2], cp.WASTE_ENTRY_Z)], WASTE)
+    _, (cx, cy, _) = ib.cap_ports(t.WASTE_IBC_Y, LOW)
+    p, x, y, z, vx, vy, jx = port("P-03", 0), cp.IBC4_DRAW_X, cp.IBC4_DRAW_YD, cp.X4_WRAP_Z, cp.BV_FWD_X, cp.BV02_YD, cp.SHIRT_X - 31.5
+    draw = [p, (PX, vy, p[2]), (vx, vy, p[2]), (vx, vy, z), (jx, vy, z), (jx, y, z), (x, y, z), (x, y, UNDER), (x, cy, UNDER), (x, cy, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, LOW + cp.DIP_FOOT_DZ)]
+    out += line("IBC-4 dip tube -> BV-15 -> P-03", draw, WASTE, at=(x, t.IBC_FAR_Y, UNDER), tote=("IBC-4 dip tube (tote side) -> corridor face", False))
+    out += on("IBC-4 draw (cap)", (x, cy, UNDER), (x, cp.YD_FAR, UNDER), CAP_START, 90) + at_port("P-03 suction jumper", draw[:4])
+    q, back = port("P-03", 1), cp.BACK_X - 14
+    d3 = [q, (PX, OUT, q[2]), (back, OUT, q[2]), (back, cp.COL_R, q[2]), (back, cp.COL_R, t.EXT_DRAIN_4_H), (cp.XPORT_IN_X, cp.COL_R, t.EXT_DRAIN_4_H)]
+    return out + line("P-03 -> X4 end-wall port", d3, WASTE) + at_port("P-03 discharge jumper", d3)
+
+
+def filtering():
+    """The sump to P-04, SV-02, DV-02 and the three filters, F3 to SV-01, and DV-01's two outlets."""
+    row, fy, fz, wall, r = pw.SROW_YD, t.PWP_FILTER_YD, t.PWP_FILTER_TOP_Z - 39, pw.SKID_CLIP_YD, t.BB_OD / 2
+    lz, x3, f = t.PWP_SROW_Z0 + 162, t.PWP_FILTER_X3, r + 30
+    sock = t.SV_3525N13["L"] / 2 + t.FA_4880K81["L"] - t.FA_4880K81["THR_ENG"] - t.FA_4880K81["SOCK_DEPTH"]      # a sampling valve's center to the pipe's end
+    p, q = cp.pump_in(t.PWP_FILTER_X1, row, t.PWP_SROW_Z0, "x", face=1), cp.pump_out(t.PWP_FILTER_X1, row, t.PWP_SROW_Z0, "x", face=1)
+    out = line("Tray sump -> P-04 suction", pw.p04_suction_pts(), BROWN) + on("P-04 suction jumper", p, (p[0] - 40, *p[1:]), 2, 24) + on("P-04 discharge jumper", q, (q[0] + 40, *q[1:]), 2, 24)
+    out += line("P-04 -> SV-02", [q, (t.PWP_FILTER_X2 - sock, row, lz)], BROWN) + line("SV-02 -> DV-02", [(t.PWP_FILTER_X2 + sock, row, lz), (x3 - cp.DV_REACH, row, lz)], BROWN)
+    out += line("DV-02 feed -> F1 (recycle)", [(x3, row, lz + cp.DV_REACH), (x3, row, 1450), (2830, row, 1450), (2830, fy, 1450), (2830, fy, fz), (t.PWP_FILTER_X1 - f, fy, fz)], BROWN)
+    for a, b, xa, xb in (("F1", "F2", t.PWP_FILTER_X1, t.PWP_FILTER_X2), ("F2", "F3", t.PWP_FILTER_X2, x3)):
+        out += line(f"{a} out -> {b} in", [(xa + f, fy, fz), (xb - f, fy, fz)], BROWN, ONE, "pvc-1in")
+    end, step, hand = x3 + f, x3 + f - HALF, (x3 + f, wall + 25, fz)
+    out += line("Filter F3 out port", [(x3 + r - 6, fy, fz), (step, fy, fz)], GREY, ONE, "pvc-1in") + line("Filter F3 out port (1/2in)", [(step, fy, fz), (end, fy, fz), hand], GREY)
+    drop, (sx, sy, sz) = t.PWP_SV01_X - pw.SV01_DROP_DX, (t.PWP_SV01_X, pw.SV01_Y, t.PWP_SV01_Z)
+    out += line("F3 -> SV-01 (wall-mounted drop)", [hand, (end, wall, fz), (drop, wall, fz), (drop, wall, sz), (drop, sy, sz), (sx - sock, sy, sz)], BROWN)
+    a, m = t.MA_4880K61, cp.MERGE4
+    x, y, z = pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ
+    mouth = t.DV_SMC639["RUN_L"] / 2 + a["L"] - a["THR_ENG"]
+    pipe, rx, wx, board = mouth - a["SOCK_DEPTH"], x + mouth + HALF + 1, x - mouth - cp.EL_H - 2, cp.SB_RISER_YD_FAR
+    out += into_cap("DV-01 recycle -> IBC-3 top cap", t.BROWN_IBC_Y, [(x + pipe, y, z), (rx, y, z), (rx, board, z), (rx, board, UNDER), (4748, board, UNDER)], BROWN)
+    return out + line("DV-01 -> IBC-4 merge", [(x - pipe, y, z), (wx, y, z), (wx, cp.DV01_WASTE_YD, z), m], WASTE)
+
+
+def build(halves=False):
+    """Every line whole; with `halves`, also the halves the building sequence shows one after the other."""
+    return [p for p in fill() + supply() + brown() + waste() + filtering() if halves or p.tag != "half"]
+
+
+def swap(parts):
+    out, n = bought.stand_in(parts, build(halves=True), "water_lines_def")
+    return out, n, n

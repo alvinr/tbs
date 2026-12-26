@@ -53,10 +53,16 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),
     (r"^Seam lap silicone", r"^Tray panel", "the sealant bed in its own lap"),
     (r"^ACC-0\d Accumulator", r"^ACC-0\d band clamp", "the band round its own body"),
-    *((rf"^{tee} ", rf"^({tee} |{lines})", "one bought tee and the lines glued into it")
+    *((rf"^({tee} |{lines})", rf"^({tee} |{lines})", "one bought tee and the lines glued into it")
       for tee, lines in (("IBC-4 waste merge tee", "DV-01 -> IBC-4 merge|DV-02 waste -> IBC-4|Waste merge -> IBC-4"), ("Blue draw tee", "Draw tee -> P-01|IBC-[12] dip tube"),
                          ("X1 fill tee", "X1 fill -> IBC-1|Fill tee -> IBC-2"), (r"IBC-3 draw tee \(P-02 / P-05\)", "IBC-3 dip tube|IBC-3 tee -> P-02|Brown tap"))),
     (r"^IBC-\d cap draw bushing", r"^IBC-\d dip tube", "the dip tube goes down through its bushing"),
+    *((rf"^{jumper}.* flex jumper$", rf"^{line}( elbow)?$", "the jumper spliced into its own line")
+      for jumper, line in (("P-01 suction", "Draw tee -> P-01 suction"), ("P-01 discharge", r"P-01 -> ACC-01 \(in\)"), ("P-02 suction", "IBC-3 tee -> P-02 suction"), ("P-03 suction", "IBC-4 dip tube -> BV-15 -> P-03"),
+                           ("P-03 discharge", "P-03 -> X4 end-wall port"), ("P-04 suction", "Tray sump -> P-04 suction"), ("P-04 discharge", "P-04 -> SV-02"), ("P-05 suction", "Brown tap -> P-05 inlet"),
+                           ("P-05 discharge", "P-05 -> X3 end-wall port"), (r"IBC-1 draw \(cap\)", "IBC-1 dip tube -> draw tee"), (r"IBC-2 draw \(cap\)", "IBC-2 dip tube -> draw tee"),
+                           (r"IBC-3 draw \(cap\)", "IBC-3 dip tube -> BV-14 -> P-02/P-05 tee"), (r"IBC-4 draw \(cap\)", "IBC-4 dip tube -> BV-15 -> P-03"), (r"X1 fill \(IBC-1 cap\)", "X1 fill -> IBC-1 top cap"),
+                           (r"X1 fill \(IBC-2 cap\)", "Fill tee -> IBC-2 top cap"))),
     (r"^X\d .*camlock adapter", r"^X\d .*dust cap", "the dust cap closes over the camlock adapter"),
 ]
 MERGE = "fixed on tidy-up, comes with the merge"
@@ -76,6 +82,7 @@ WAITING = [                                                   # (part, part, dec
     (r"^Wall-standoff pipe P-clip", r"^Tray panel", "decision 79"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
     (r"^Pull-switch loop P-clip", r"^Container near side wall", "drawing error E76: the cable is drawn 3mm too close to the wall"),
+    (r"^Circuit F drop X4753", r"^IBC-1 dip tube", "drawing error E80: the cable is drawn on past the light strip it feeds"),
     (r"^Acetal wheel", r"^(Tray panel|Slope shim)", "drawing error E9: the bar is drawn 5.5mm low"),
     (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
     (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),

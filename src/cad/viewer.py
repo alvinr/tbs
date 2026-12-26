@@ -262,7 +262,7 @@ def stamps(modules):
 
 SWAPS = os.environ["TBS_SWAPS"].split(",") if "TBS_SWAPS" in os.environ else [
     "disc_def", "spray_def", "spray_tray_def", "ibc_def", "tote_def", "drum_def", "panel_def", "film_motion", "walkway_def", "walkway_types_def", "walkway_left_def",
-    "container_def", "mini_def", "shelf_def", "vent_def", "vent_fan_a_def", "vent_fan_b_def", "waterpanel_def", "waterpanel_skid_def", "water_kit_def", "electrical_def", "electrical_pan_def"]
+    "container_def", "mini_def", "shelf_def", "vent_def", "vent_fan_a_def", "vent_fan_b_def", "waterpanel_def", "waterpanel_skid_def", "water_kit_def", "water_lines_def", "electrical_def", "electrical_pan_def"]
 
 
 def pack(parts, nodes, scenes, labels, info):

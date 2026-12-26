@@ -12,6 +12,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `bought.py` | the parts the project buys, one shape each from the maker's drawing, found by `parts.py` key and set in place by `put()` |
 | `tote_def.py` | the four totes in place with their friction pads, caps and breathers |
 | `water_kit_def.py` | the water equipment in place: pumps, accumulators, filters, valves, line fittings, and the port box in the sealed end wall |
+| `water_lines_def.py` | the water lines with their flexible jumpers, less those an open decision may move |
 | `route.py` | `Route`: a pipe, hose or cable through its corner points at its real outside diameter and bend radius, with its clamps; `tight()` lists bends short of room |
 | `water_routes.py` | the water lines moved over so far: TAP-01 |
 | `borrow.py` | solids of parts an existing 3D builder still draws; it goes when `bought.py` and `route.py` cover everything |

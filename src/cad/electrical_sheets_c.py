@@ -137,7 +137,7 @@ def sheet2():
             ("BAT", C_BATT, "BATTERY BANK (BAT)", f"1×100Ah LiFePO4 12V (std; busbar wired for a\n2nd pack) | pinhole-wall face, X={fmt_mm(t.BA_X)}"),
             ("A", "#D8E2EA", "EXHAUST FAN — Cct A", f"Orion OD172SAP axial | 5A / 12 AWG / {FANS} |\nsealed end wall, above X1 | Yd={fmt_mm(t.FAN_A_YD)}"),
             ("B", "#D8E2EA", "INTAKE FAN — Cct B", f"Orion OD172SAP axial | 5A / 12 AWG / {FANS} |\ncargo-door panel (X=0), low | Yd={fmt_mm(t.FAN_B_YD)}"),
-            ("C1/C2", "#F0A070", "PUMPS — Cct C1 + C2", "P-01/02/03/05 corridor (C1, 15A/12 AWG) + P-04\ntray drain (C2, 10A/12 AWG) | 2-pole master switch"),
+            ("C1/C2", "#F0A070", "PUMPS — Cct C1 + C2", "P-01/02/03/05 corridor (C1, 15A/14 AWG) + P-04\ntray drain (C2, 10A/14 AWG) | 2-pole master switch"),
             ("D", "#FFD700", "SAFELIGHT — Cct D", f"3× red LED strips | 5A / 12 AWG / {t.SAFELIGHT_W}W |\nacross the ceiling at X≈500, 2250, 4150mm"),
             ("E", C_EVAP, "EVAP COOLER — Cct E", f"120V AC {t.EVAP_COOLER_W_AC}W via inverter ({t.EVAP_COOLER_W_BUS}W on 12V bus) |\n40A / 8 AWG DC + GFCI | duct at X={fmt_mm(t.EVAP_DUCT_X)}"),
             ("F", "#FFFFE8", "WHITE LED STRIPS — Cct F", f"4× COB | 15A / 12 AWG / {t.WHITE_LIGHT_W}W | pull-cord\nswitch, non-operational only"),

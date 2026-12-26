@@ -136,16 +136,17 @@ ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
 The pump circuit is **dual-fused** off the Blue Sea fuse block, both legs under one **2-pole
 master pump switch on the Electrical Panel (EP)** ([Electrical Report §7.2–7.3](electrical-report.md)):
 
-- **C1** (15A fuse, 12 AWG dry feed) runs the ceiling trunk to a **12V DC distribution block**
+- **C1** (15A fuse, 14 AWG) runs the ceiling trunk to a **12V DC distribution block**
   (positive + shared negative bus) on the front face of the corridor panel's rear board, above the
   pump shirt and facing the corridor, so it can be reached for service; its cables run down the gap
   between the shirt and the rear board, and a short 14 AWG marine-duplex branch through the shirt
   feeds each of the four corridor pumps.
-- **C2** (10A fuse, 12 AWG) is P-04's own run to the Pinhole Wall filter skid (§2.1).
+- **C2** (10A fuse, 14 AWG) feeds P-04 on the Pinhole Wall filter skid (§2.1). It shares one 4-core cable with C1 as far as the
+  ceiling trunk above P-04, where its two cores turn off.
 
 | Item | Spec |
 |------|------|
-| Feed | C1: 12 AWG, 15A fuse (four corridor pumps) · C2: 12 AWG, 10A fuse (P-04) |
+| Feed | One 14 AWG 4-core round boat cable: C1, 15A fuse (four corridor pumps) · C2, 10A fuse (P-04) |
 | Master switch | 1 × Blue Sea 6010 dual-circuit (2-pole) m-Series switch, **switch 4 on the EP fascia** — one cutoff for both legs |
 | Drain-pump switches | **S-05** (P-05) and **S-03** (P-03) — IP68 SPST toggles in sealed boxes on the near-upper side board, beside BV-02 / BV-07; OFF except during a pump-out |
 | Distribution | 12V DC + / − bus block on the rear of the plumbing panel, fed from C1 |

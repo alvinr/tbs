@@ -655,7 +655,7 @@ def labels_ruby():
 # The coiled spray hose after the riser-top elbow: forward and low to the pole area (below the pinhole, Z1024), a long droop for slack, up beside the pole to its top feed
 SPRAY_HOSE_PTS = [(2380, 480, 720), (2410, 660, 440), (2420, 633, 1303)]
 
-PUMP_WIRE_R = 4                                                      # the pumps' cable, radius (16 AWG pair)
+PUMP_WIRE_R = 4                                                      # a pump's own 2-core cable, and P-04's two cores in their loom: radius
 PUMP_TAP_X = cp.PXC + cp.PVB_R - 10                                  # 5024 — tap tip, 10mm into each pump's back
 PUMP_BUS_X = (cp.SHIRT_X + cp.EQT + cp.BACK_X) / 2                   # bus lane: the middle of the shirt / rear-panel chase
 
@@ -685,7 +685,7 @@ def pump_routes():
                    (PUMP_TAP_X, by, z_lo)]}      # P-01's own cable, beside P-02's to below that pump's tap
     # P-04 (on the filter skid), AROUND the filters: down out of the ceiling trunk at the pinhole-side plywood edge, back under the top side
     # rail onto the ply face, DROP the edge (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under P-04, then tap +Yd into
-    # its body from the wall side.  Never passes through a filter or the Yd104 skid-plumbing plane.
+    # its body from the wall side: Cct C2's two cores of the shared cable, whose jacket is slit in the trunk here.  Never passes through a filter or the Yd104 skid-plumbing plane.
     z, face = SROW_Z0 + cp.PVB_R, ov.EQPANEL_T + PUMP_WIRE_R + CABLE_CLIP_STRAP   # on its P-clips on the backing's face (the strap stands it off)
     out["branch P-04"] = [(P04_DROP_X, TY, TZ), (P04_DROP_X, TY, em.WALL_DROP_Z + 4), (P04_DROP_X, face, em.WALL_DROP_Z + 4 - (TY - face)), (P04_DROP_X, face, z), (P04_BODY_X, face, z), (P04_BODY_X, SROW_YD - 14, z)]
     # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03
@@ -742,16 +742,16 @@ def panel_power(include_switch=True, part="all"):
     import generate_electrical_model as em
     p, R, C = [], pump_routes(), pump_clips()
     PWR = C_CCT_C1                 # Cct-C magenta: matches fuse C, distinct from every water color
-    run = lambda name, pts: p.append(draw.ruby_pipe_run(name, pts, PUMP_WIRE_R, color=PWR))      # noqa: E731
-    clips = lambda key: p.append(draw.ruby_clip_run(PUMP_RUN_NAMES[key][1], C[key][0], avoid=C[key][1], r=PUMP_WIRE_R))      # noqa: E731
+    run = lambda name, pts, r=PUMP_WIRE_R, **kw: p.append(draw.ruby_pipe_run(name, pts, r, color=PWR, **kw))      # noqa: E731
+    clips = lambda key: p.append(draw.ruby_clip_run(PUMP_RUN_NAMES[key][1], C[key][0], avoid=C[key][1], r=em.PUMP_FEED_R if key == "feed" else PUMP_WIRE_R))      # noqa: E731
     if include_switch and do_link:   # standalone: draw the REAL EP master switch (owned by em)
         p.append(em.master_switch())
     if part == "all":
-        run(PUMP_RUN_NAMES["feed"][0], R["feed"])
+        run(PUMP_RUN_NAMES["feed"][0], R["feed"], em.PUMP_FEED_R, elbow_r=em.PUMP_FEED_BEND, min_bend=em.PUMP_FEED_BEND)
     else:
         for k in ("ep_link", "corridor"):
             if k == part:
-                run(FEED_PART_NAMES[k], feed_parts()[k])
+                run(FEED_PART_NAMES[k], feed_parts()[k], em.PUMP_FEED_R, elbow_r=em.PUMP_FEED_BEND, min_bend=em.PUMP_FEED_BEND)
     if do_corr:
         clips("feed")
         run(PUMP_RUN_NAMES["branch P-04"][0], R["branch P-04"])

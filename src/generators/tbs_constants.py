@@ -1613,6 +1613,7 @@ CEIL_TRUNK_YD0 = TOP_RAIL_NEAR_YD1                       # 30 — trunk base on 
 CEIL_TRUNK_YD1 = CEIL_TRUNK_YD0 + EP_RISER_W             # 55 — trunk lid (room) face
 CEIL_TRUNK_Z1  = C_HGT - 5                               # 2383 — trunk top, 5mm under the roof
 CEIL_TRUNK_Z0  = CEIL_TRUNK_Z1 - EP_RISER_D              # 2343 — trunk bottom
+PUMP_CABLE_OD = 0.408 * 25.4                             # 10.4 — the pumps' 4-core 14 AWG round boat cable (awcwire B6W14T-4: 0.408in)
 CEIL_TRUNK_SCREW_SP = 500                                # trunk-to-rail screw pitch (mm)
 CEIL_TRUNK_SCREW_Z = TOP_RAIL_Z0 + CONTAINER_TOP_RAIL / 2   # 2358 — screw line, mid-height of the rail face
 assert TOP_RAIL_Z0 <= CEIL_TRUNK_Z0 and CEIL_TRUNK_Z0 <= CEIL_TRUNK_SCREW_Z <= CEIL_TRUNK_Z1 <= C_HGT

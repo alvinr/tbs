@@ -311,9 +311,9 @@ def draw_sheet1():
          f"Sealed end wall (X={fmt_mm(C_LEN)})  |  above X1, in corridor  |  Yd={fmt_mm(FAN_A_YD)}", C_ALUM),
         ("B", f"VENTILATION FAN\nINTAKE  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          f"Cargo door panel (X=0)  |  low position  |  Yd={fmt_mm(FAN_B_YD)}", C_ALUM),
-        ("C1", "WATER PUMPS\n(corridor)",       "15A", "12 AWG", f"{PUMP_DRAW_W}W",
+        ("C1", "WATER PUMPS\n(corridor)",       "15A", "14 AWG", f"{PUMP_DRAW_W}W",
          f"P-01/02/03/05, corridor panel (Yd={CORRIDOR_YD_NEAR}–{fmt_mm(CORRIDOR_YD_FAR)})  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),
-        ("C2", "TRAY-DRAIN PUMP\n(P-04)",       "10A", "12 AWG", f"{PUMP_DRAW_W}W",
+        ("C2", "TRAY-DRAIN PUMP\n(P-04)",       "10A", "14 AWG", f"{PUMP_DRAW_W}W",
          "P-04, filter skid  |  own fuse  |  2-pole master switch gangs C1+C2", C_PUMP_TINT),
         ("D", "SAFELIGHT\ninterior + drum",  "5A",  "12 AWG", f"{SAFELIGHT_W}W",
          "3× red LED strips (ceiling, N–S) + drum  |  pull-cord switch", "#FFEEDD"),
@@ -950,7 +950,7 @@ def draw_sheet2():
         ("B",     C_ALUM,    "INTAKE FAN — Cct B",
          f"Orion OD172SAP axial  |  5A / 12 AWG / {FAN_DRAW_W:g}W  |  Cargo door panel (X=0), low  |  Yd={fmt_mm(FAN_B_YD)}"),
         ("C1/C2", C_PUMP,    "PUMPS — Cct C1 + C2",
-         f"P-01/02/03/05 corridor (C1, 15A/12 AWG) + P-04 tray drain (C2, 10A/12 AWG)  |  12V DC  |  2-pole master switch"),
+         f"P-01/02/03/05 corridor (C1, 15A/14 AWG) + P-04 tray drain (C2, 10A/14 AWG)  |  12V DC  |  2-pole master switch"),
         ("D",     "#FFD700", "SAFELIGHT — Cct D",
          f"3× red LED strips  |  5A / 12 AWG / {SAFELIGHT_W}W  |  Ceiling N–S at X≈{', '.join(str(x) for x in SL_POSITIONS)}"),
         ("E",     C_EVAP,    "EVAP COOLER — Cct E",
@@ -1656,7 +1656,7 @@ def draw_sheet4():
                 hidden = min(a[0], b[0]) > chase_x and max(z0, z1) <= CPANEL_SHIRT_Z1
                 ax.plot([ya, yb], [z0, z1], color=CC, lw=2.0, ls=(0, (3, 2)) if hidden else "-",
                         solid_capstyle="round", zorder=10 if not hidden else 5.5)
-    ax.text(pcx, em.TRUNK_Z + 40, "CIRCUIT C1 · 12 AWG · 15A\n(switched at the EP 2-pole master switch,\nvia the ceiling trunk)",
+    ax.text(pcx, em.TRUNK_Z + 40, "CIRCUIT C1 · 14 AWG · 15A\n(switched at the EP 2-pole master switch,\nvia the ceiling trunk)",
             ha="center", va="bottom", fontsize=6.4, color=CC, fontweight="bold")
     _bus_z = (pl.P05_Z + ph + pl.P03_Z) / 2
     leader(ax, pcx, _bus_z, CORRIDOR_W + 70, _bus_z + 250,
@@ -1684,7 +1684,7 @@ def draw_sheet4():
         "14 AWG marine-duplex branches: the bus drops down the chase behind the shirt and taps "
         "straight into each pump's back; the P-05 / P-03 leads loop out through the shirt to their switch.",
         "",
-        "P-04 (Tray drain) is on its own circuit C2 from the EP, on the pinhole-wall filter skid.",
+        "P-04 (Tray drain) is on its own circuit C2, on the pinhole-wall filter skid. C1 and C2 share one 4-core cable; C2's two cores leave it in the ceiling trunk above P-04.",
         "",
         "ACC-01 is a passive accumulator — unpowered.",
     ], -90 - 740, 1450, spacing=32, fs=6.2, width=740, wrap=44)
@@ -1697,7 +1697,7 @@ def draw_sheet4():
     # ── Notes + title block (clear band below the panel) ──
     draw_notes(ax, [
         "CIRCUIT C1 — PUMP POWER:",
-        "The 12 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5),",
+        "The 14 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5),",
         "runs the ceiling trunk down onto the 12V distribution block on the rear panel, then a 14 AWG",
         "marine bus down the shirt chase to each pump. The four pumps stack in a single column",
         "(bottom→top: ACC-01, P-01, P-02, P-05, P-03); P-04 (Tray drain) is on its own C2 feed",
@@ -1773,8 +1773,8 @@ def draw_sheet5():
     CIRCUITS5 = [
         ("A", "Vent fan — exhaust",  "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#C0392B"),
         ("B", "Vent fan — intake",   "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#E67E22"),
-        ("C1", "Corridor pumps",     "15A", "12 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C1),
-        ("C2", "Tray-drain P-04",    "10A", "12 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C2),
+        ("C1", "Corridor pumps",     "15A", "14 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C1),
+        ("C2", "Tray-drain P-04",    "10A", "14 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C2),
         ("D", "Safelight",           "5A",  "12 AWG", f"{SAFELIGHT_W} W",   "#8E44AD"),
         ("E", "Evap cooler (inv.)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS} W",   "#16A085"),
         ("F", "White LED strip ×4",  "15A", "12 AWG", f"{_eb.WHITE_LIGHT_W} W",  "#F1C40F"),

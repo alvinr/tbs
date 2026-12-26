@@ -14,8 +14,8 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,614 | $5,327 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,016 | $11,556 |
-| 6. Electrical — power, circuits, wiring | $4,434 | $4,853 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,086 | $11,626 |
+| 6. Electrical — power, circuits, wiring | $4,407 | $4,826 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,093 | $4,161 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,544** | **~$47,675** |
+| **TOTAL (base build + 50-print run)** | **~$38,587** | **~$47,718** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 163 | $6,753–$7,428 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 163 | $6,727–$7,402 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,820–$12,534 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 104 | $6,061–$6,848 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 105 | $6,131–$6,918 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,915–$5,628 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 63 | $6,643–$9,614 |
-| **Total** | | **615** | **$39,306–$47,028** |
+| **Total** | | **616** | **$39,350–$47,072** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -176,8 +176,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | [(−) DC busbar — Blue Sea 2303, 150A, 4 × 1/4in-20 studs](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (2303) | 1 ea | Waytek Wire | electrical | pinhole-wall | $33 |
 | 10 AWG solar wire (PV wire), black, 25 ft — power-panel pigtails + feeds | 1 25 ft | Renogy | electrical | pinhole-wall | $12–$25 |
 | [10mm split corrugated wire loom, drop runs](https://www.amazon.com/Split-Wire-Loom-Tubing-Polyethylene/dp/B017L3GWIW) (B017L3GWIW) | 10 m | Amazon | electrical | whole-container | $30 |
-| [12 AWG tinned hook-up wire, black — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-0-hook-up-wire-tinned-copper) (WRT12-0) | 3 spool | Waytek Wire | electrical | pinhole-wall | $39 |
-| [12 AWG tinned hook-up wire, red — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-2-hook-up-wire-tinned-copper) (WRT12-2) | 3 spool | Waytek Wire | electrical | pinhole-wall | $39 |
+| [12 AWG tinned hook-up wire, black — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-0-hook-up-wire-tinned-copper) (WRT12-0) | 2 spool | Waytek Wire | electrical | pinhole-wall | $26 |
+| [12 AWG tinned hook-up wire, red — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-2-hook-up-wire-tinned-copper) (WRT12-2) | 2 spool | Waytek Wire | electrical | pinhole-wall | $26 |
 | [12/24V PWM single-color LED dimmer — Super Bright LEDs LDK-8A](https://www.superbrightleds.com/ldk-8a-12-24-volt-dc-single-color-led-dimmer) (LDK-8A) | 2 ea | Super Bright LEDs | electrical | pinhole-wall | $20 |
 | [12–10 AWG ring terminal, #8 stud, nylon-insulated w/ brass sleeve — McMaster 7113K459 (25-pack)](https://www.mcmaster.com/7113K459/) (7113K459) | 1 25-pack | McMaster-Carr | electrical | pinhole-wall | $14 |
 | [12–10 AWG ring terminal, 3/8in stud, nylon-insulated w/ brass sleeve — McMaster 7113K464 (25-pack, PV disconnect)](https://www.mcmaster.com/7113K464/) (7113K464) | 1 25-pack | McMaster-Carr | electrical | pinhole-wall | $16 |
@@ -247,11 +247,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | [PV cable 10 AWG, 40 ft MC4-terminated (black) — Renogy RNG-EXTCB-40FT-10-US ×2](https://www.renogy.com/products/10awg-solar-extension-cable) (RNG-EXTCB-40FT-10-US) | 2 ea | Renogy | electrical | pinhole-wall | $80–$120 |
 | [Relay socket with 5 wire leads — McMaster 8228K14](https://www.mcmaster.com/8228K14/) (8228K14) | 2 ea | McMaster-Carr | electrical | pinhole-wall | $25 |
 | [Remote battery switch — Blue Sea ML-RBS 500A magnetic-latch (E-stop trip)](https://www.invertersupply.com/index.php?main_page=product_info&products_id=5288) (7700) | 1 ea | Inverter Supply | electrical | pinhole-wall | $264 |
+| [Round boat cable, 14 AWG 4-core, tinned copper, UL 1426 — pump feed](https://nassaunationalcable.com/products/14-awg-4-conductor-white-jacket-round-boat-cable) | 30 ft | Nassau National Cable | water | right | $70 |
 | [SBL COB 12V red LED safelight strip, 5m reel (Circuit D)](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc) (STN-B-BRED-O12A-08F5M-12V) | 1 reel | Super Bright LEDs | electrical | whole-container | $90 |
 | [Shore-charger output fuse — 20A ATO blade in the 5026's slot 10](https://www.waytekwire.com/item/47020/) (47020) | 1 ea | Waytek Wire | electrical | pinhole-wall | $0 |
 | [Single MRBF terminal fuse block, 3/8in stud — Blue Sea 5191](https://powerwerx.com/mrbf-terminal-fuse-block-300a) (5191-BSS) | 1 ea | Powerwerx | electrical | pinhole-wall | $42 |
 | [Solderless clamp-on LED strip → pigtail connector, 8mm single-color, 22 AWG](https://www.superbrightleds.com/) | 8 ea | Super Bright LEDs | electrical | whole-container | $12 |
-| **electrical-distribution subtotal** | | | | | **$2,592–$2,673** |
+| **electrical-distribution subtotal** | | | | | **$2,636–$2,717** |
 
 ### electrical-power
 
@@ -773,8 +774,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Local powder coater | 3 | adhesives-finishes | $100–$300 |
 | Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 2 | bearings-motion | $288 |
-| Waytek Wire | 16 | electrical-distribution, electrical-power | $243 |
 | Digi-Key | 1 | ducting-ventilation | $234 |
+| Waytek Wire | 16 | electrical-distribution, electrical-power | $217 |
 | Bearings Direct | 2 | bearings-motion | $201 |
 | Snyder Industries | 1 | plumbing-fittings | $171 |
 | LED Profiles | 1 | electrical-distribution | $162 |
@@ -790,6 +791,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Stud-welding supplier | 3 | fasteners-hardware | $45–$85 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
+| Nassau National Cable | 1 | electrical-distribution | $70 |
 | The Cary Company | 1 | plumbing-fittings | $66 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
 | B&H | 1 | tools-safety | $58 |

@@ -240,8 +240,9 @@ CHG_FUSE_STUD_YD = _FBLK_YD + ANL_BLK_H
 TRUNK_Z = ov.C_HGT - 13        # the ceiling trunk's top row, at roof-clip height: the cables that cross the ceiling leave through the lid here
 # Each ceiling circuit has its OWN Yd lane up the riser on the board, in the ribbon order (A … F, then the Cct C pump feed — C1 — in front), so no
 # jog to the riser crosses another, and its own on the wall, spread so the pull-switch loop passes behind them.
-CCT_RISER_YD = {"A": 10.5, "D": 16.5, "B": 22.5, "F": 28.5, "C1": 35}
-CCT_WALL_LANE_YD = {"A": 12, "D": 17.3, "B": 22.6, "F": 28, "C1": 35}
+CCT_RISER_YD = {"A": 9.3, "D": 14.6, "B": 20, "F": 25.5, "C1": 33.3}
+CCT_WALL_LANE_YD = {"A": 12, "D": 14.9, "B": 20.2, "F": 25.5, "C1": 33.3}
+CCT_WALL_DX = {"A": 7}           # A lies beside D: behind it there is no room for A and the pull-switch loop
 # The riser trunk is in two pieces: on the backboard up to the board's top edge, then on the wall. Between them each cable steps
 # EP_FACE_YD back to its wall lane at its own Z, the rearmost lowest, so no step crosses another cable.
 EP_TOP_Z = EP_PLY_Z0 + EP_LIP_H                 # 1572 — backboard top edge
@@ -249,11 +250,11 @@ CCT_BOARD_STEP_Z = {"A": EP_TOP_Z + 9, "D": EP_TOP_Z + 16, "B": EP_TOP_Z + 23, "
 EP_RISER_WALL_Z0 = EP_TOP_Z + 50                # 1622 — bottom of the riser's wall piece
 # In the ceiling trunk (inside Yd31.5–53.5, Z2344.5–2381.5) the cables lie in three rows, so a branch to a light passes over or under the rest:
 # C1 and F at the top, D under them, A (to the +X end) and B (to the −X end) at the bottom. (yd, z) of each.
-CCT_TRUNK_YD = {"A": 44, "D": 42, "B": 44, "F": 47.5, "C1": 35}
+CCT_TRUNK_YD = {"A": 44, "D": 45, "B": 44, "F": 50.3, "C1": 36.9}
 CCT_TRUNK_Z = {"A": TRUNK_Z - 25, "D": TRUNK_Z - 15, "B": TRUNK_Z - 25, "F": TRUNK_Z, "C1": TRUNK_Z}
 # Riser → trunk: each cable leaves the riser's open top at its own Z under the rail (Yd < 30 stops at TOP_RAIL_Z0), the front lane lowest. A, B
 # and C1 step sideways first (X), out of the way of D and F; then each goes forward to its lane and up through the trunk's bottom face.
-CCT_STEP_Z = {"C1": EP_RISER_Z1 + 6, "F": EP_RISER_Z1 + 13, "B": EP_RISER_Z1 + 20, "D": EP_RISER_Z1 + 27, "A": EP_RISER_Z1 + 34}
+CCT_STEP_Z = {"C1": EP_RISER_Z1 + 6, "F": EP_RISER_Z1 + 14, "B": EP_RISER_Z1 + 21, "D": EP_RISER_Z1 + 28, "A": EP_RISER_Z1 + 35}
 CCT_STEP_DX = {"A": 14, "D": 0, "B": -14, "F": 0, "C1": 26}
 assert max(CCT_STEP_Z.values()) + 2.5 < TOP_RAIL_Z0
 WALL_DROP_Z = TOP_RAIL_Z0 - 10     # a circuit dropping down the wall leaves the trunk bottom and steps back under the rail here
@@ -261,7 +262,7 @@ CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the
 CCT_WALL_YD = CCT_WIRE_R + 4   # a cable clipped flat to the wall's inner flat (P-clip loop round it)
 assert LOADS["B"][1] == CCT_WALL_YD
 CCT_BEND = 2 * CCT_WIRE_R      # every ceiling-circuit bend: the 2r project standard
-from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX  # noqa: E402
+from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX, PUMP_CABLE_OD  # noqa: E402
 from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC
 from tbs_constants import CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M4_WASHER_D, CD_STUD_M4_WASHER_T, CD_STUD_M4_NUT_AF, CD_STUD_M4_NUT_H
 from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, SMS14_L
@@ -347,7 +348,8 @@ def glands():
 
 
 # ── Every cable on the board: {name: (label, start terminal, end terminal, radius, color)}. The turns in between are in electrical_routes.VIA.
-PUMP_FEED_R, ESTOP_LINE_R = 4, 4
+PUMP_FEED_R, ESTOP_LINE_R = PUMP_CABLE_OD / 2, 4
+PUMP_FEED_BEND = 7                        # its bends as drawn: the tight ones on the board are where the four cores run without their jacket
 CONTACTOR_BODY_UP, CONTACTOR_FOOT_UP = 22, 6   # its studs' length below the body · its feet's lower edge over the stud tips (scaled off the 7700 drawing)
 CONTACTOR_STUDS = [(CONTACTOR_X + CONTACTOR_W / 2 + d * 24.13, CONTACTOR_YD + 26.16, EP_POST_Z + 13.5) for d in (-1, 1)]   # both at the bottom, 48.26mm apart
 BATTERY_POS = (BA_X + BA_TERM_INSET[1], EP_FACE_YD + BA_TERM_INSET[0])      # pack 1's posts (manual p6): + at the wall end on its −X long edge
@@ -734,9 +736,10 @@ def riser_top(cct, jz=EP_RISER_JOG_Z):
     edge, up the wall riser, out of its open top, forward under the near top side rail at its own step height, and up into the
     ceiling trunk to its trunk lane (x, yd, z)."""
     ry, wy, ty, sz, bz = CCT_RISER_YD[cct], CCT_WALL_LANE_YD[cct], CCT_TRUNK_YD[cct], CCT_STEP_Z[cct], CCT_BOARD_STEP_Z[cct]
-    x = EP_RISER_X + CCT_STEP_DX[cct]
-    on_board = [(EP_RISER_X, EP_FACE_YD + ry, jz), (EP_RISER_X, EP_FACE_YD + ry, bz), (EP_RISER_X, wy, bz)]
-    return _dedup([*(on_board if jz < bz else [(EP_RISER_X, wy, jz)]), (EP_RISER_X, wy, sz), (x, wy, sz), (x, ty, sz), (x, ty, CCT_TRUNK_Z[cct])])
+    x, wx = EP_RISER_X + CCT_STEP_DX[cct], EP_RISER_X + CCT_WALL_DX.get(cct, 0)
+    on_board = [(EP_RISER_X, EP_FACE_YD + ry, jz), (EP_RISER_X, EP_FACE_YD + ry, bz), (wx, wy, bz)]
+    step = [(x, wy, sz)] if abs(ty - wy) > 2 * PUMP_FEED_R else []      # C1's lanes are nearly in line: it goes straight across
+    return _dedup([*(on_board if jz < bz else [(wx, wy, jz)]), (wx, wy, sz), *step, (x, ty, sz), (x, ty, CCT_TRUNK_Z[cct])])
 
 
 def run_phases(cct, load):
@@ -1395,7 +1398,7 @@ def cct_c_feed():
 
 def pump_feed_head():
     """The switched pump cable: master switch LOAD → up through the box → riser → ceiling trunk (x, yd, z)."""
-    return _dedup([*wire_points("pump feed"), *riser_top("C1", EP_RISER_JOG_Z + 10)])
+    return _dedup([*wire_points("pump feed")[:-1], *riser_top("C1", EP_RISER_JOG_Z + 10)[1:]])
 
 
 def trunk_span():

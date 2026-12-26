@@ -134,10 +134,12 @@ def pumps(phased=False):
     P, held = [], pw.pump_clips()
     for run, pts in pw.pump_routes().items():
         name, clip = pw.PUMP_RUN_NAMES[run]
+        r = em.PUMP_FEED_R if run == "feed" else pw.PUMP_WIRE_R
+        stock = "pump-cable-14-4" if run in ("feed", "branch P-04") else "water-wire-14awg"      # P-04's two wires are cores of the feed's cable
         lengths = {pw.FEED_PART_NAMES[k]: q for k, q in pw.feed_parts().items()} if phased and run == "feed" else {name: pts}
         for name, pts in lengths.items():
-            P += cable(name, pts, pw.PUMP_WIRE_R, "water-wire-14awg", t.C_CCT_C1)
-        P += clips(clip, held[run][0], avoid=held[run][1], r=pw.PUMP_WIRE_R)
+            P += cable(name, pts, r, stock, t.C_CCT_C1, em.PUMP_FEED_BEND if run == "feed" else 0)
+        P += clips(clip, held[run][0], avoid=held[run][1], r=r)
     x, y, z, w, d, h = pw.dist_block_box()
     return P + bought.put("pump-dist-block", None, "12V distribution block (Cct C, rear)", (x, y, z), w=w, d=d, h=h)
 

@@ -60,7 +60,7 @@ def sheet4():
         (cp.CTR_Y + 60, 345, f"PUMP SHIRT — {fmt_mm(W.E)} ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, face X={fmt_num(cp.SHIRT_X)}\n(the pump cables run in the {fmt_mm(cp.BACK_X - cp.SHIRT_X - W.E)}\nchase behind it)", PLYC),
         (1290, 1210, "deep-box frame upright", GREY)], ha="right")
     WS.column(v, x + 54, [
-        (1180, 2330, "CIRCUIT C1 · 12 AWG · 15A, switched at\nthe EP 2-pole master switch, via the\nceiling trunk", CC),
+        (1180, 2330, "CIRCUIT C1 · 14 AWG · 15A, switched at\nthe EP 2-pole master switch, via the\nceiling trunk", CC),
         (1108, 1812, "S-03: P-03 drain switch\n(near-upper side board,\nbeside BV-07)", C_OUT),
         (1108, 1425, "S-05: P-05 drain switch\n(near-upper side board,\nbeside BV-02)", C_OUT),
         (cp.YD_NEAR + 9, 1600, "near-upper side\nboard, edge-on", PLYC)])
@@ -98,8 +98,8 @@ def sheet4():
     p.lead(5005, 1181, 480, y + 272 - 11, "P-03", color=GREY, bbox=S.td.LBL_BG)
     p.lead(5103, 1190, 516, y + 186, "Cct C lines in\nthe chase", color=CC)
     s.notes(["CIRCUIT C1 — PUMP POWER",
-             "The 12 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5), runs the ceiling trunk down onto the 12V distribution block on the rear panel, then a 14 AWG marine bus down the shirt chase to each pump.",
-             "The four pumps stack in a single column (bottom→top: ACC-01, P-01, P-02, P-05, P-03); P-04 (Tray drain) is on its own C2 feed (pole 2) to the pinhole-wall filter skid.",
+             "The 14 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5), runs the ceiling trunk down onto the 12V distribution block on the rear panel, then a 14 AWG marine bus down the shirt chase to each pump.",
+             "The four pumps stack in a single column (bottom→top: ACC-01, P-01, P-02, P-05, P-03); P-04 (Tray drain) is on its own C2 feed (pole 2) to the pinhole-wall filter skid. C1 and C2 share one 4-core cable; C2's two cores leave it in the ceiling trunk above P-04.",
              f"The EP master switch is the circuit cutoff; the drain pumps also have local switches S-05 / S-03 (IP68 toggles in sealed boxes on the near-upper side board) so they stay off during a wash. C1 runs one pump at a time ({t.PUMP_DRAW_A}A) on its 15A fuse; C2 carries P-04 alone.",
              "Wet zone: sealed, above the spill line. See Plumbing Report §2.2 / Electrical §7.3. Pipes, valves and the frame's front uprights are left out here: Plumbing Panel Sheet 1."],
             ["12V DIST. BLOCK",
@@ -116,8 +116,8 @@ def board():
     return [*parts, *D.fitted(em.power_core, em.battery, em.inverter, em.pv_disconnect, em.circuit_runs, em.conduit_clips)], J
 
 
-FUSES = (("A", "Vent fan, exhaust", "5A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "5A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "12 AWG", t.PUMP_DRAW_W),
-         ("C2", "Tray-drain P-04", "10A", "12 AWG", t.PUMP_DRAW_W), ("D", "Safelight", "5A", "12 AWG", t.SAFELIGHT_W), ("E", "Evap cooler (inv.)", "40A", "8 AWG", t.EVAP_COOLER_W_BUS),
+FUSES = (("A", "Vent fan, exhaust", "5A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "5A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "14 AWG", t.PUMP_DRAW_W),
+         ("C2", "Tray-drain P-04", "10A", "14 AWG", t.PUMP_DRAW_W), ("D", "Safelight", "5A", "12 AWG", t.SAFELIGHT_W), ("E", "Evap cooler (inv.)", "40A", "8 AWG", t.EVAP_COOLER_W_BUS),
          ("F", "White LED strip ×4", "15A", "12 AWG", t.WHITE_LIGHT_W), ("SC", "Shore charger IN", "20A", "factory", 180))
 
 

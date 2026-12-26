@@ -26,6 +26,7 @@ import check_interference as I
 
 BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
 CONTACTS = [                                                  # (part, part, why it is meant)
+    (r"^Cct C branch P-04", r"^Cct C feed", "one 4-core cable: C2's two cores leave its jacket in the ceiling trunk"),
     (r"^Cct C feed \(EP", r"^Cct C return, pump cable breakout", "one 4-core cable: the return leaves its jacket in the fuse box"),
     (r"^Cct E \+ feed", r"^Main feed", "both land on the (+) busbar's lowest stud"),
     (r"^(Container |Cargo door|ISO 1161)", r"^(Container |Cargo door|ISO 1161)", "the container itself, one welded shell with its own doors"),
@@ -75,7 +76,6 @@ CONTACTS = [                                                  # (part, part, why
 MERGE = "fixed on tidy-up, comes with the merge"
 CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)", "D": r"^Circuit D (ceiling|drop|feed)", "F": r"^Circuit F (ceiling|drop|feed)"}
 WAITING = [                                                   # (part, part, decision)
-    (r"^Cct C branch P-04", r"^Cct C feed", "decision 103: what the pump cable is, and where P-04's wires leave it"),
     (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),

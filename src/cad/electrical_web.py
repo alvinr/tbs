@@ -30,7 +30,7 @@ WHERE = (("Solar Array", "Solar Array", r"Solar Panel|Tilt Frame|PV cable"),
          ("Battery Bank", "Battery", r"Battery|Shore charger|Main fuse|MRBF|Contactor|Lug: (battery - (ring|barrel)|main fuse|contactor)"),
          ("Conduit Clips", "Clips", r"Ceiling trunk screw|Riser trunk "),
          ("Lighting Fixtures", "Lighting", r"White LED Strip|Safelight Strip|Pull Cord|Pull Switch|Pull-switch (cord grip|jumper)"),
-         ("Circuit Runs", "Circuit Runs", r"Cable (Trunking|riser)|Inverter (disconnect|fuse)|S-0\d |Fan B flex|Circuit [ABDF] (?!fuse)|Cct [CE]|5026 neg stud|\(\+\) busbar ->|12V distribution"),
+         ("Circuit Runs", "Circuit Runs", r"Cable (Trunking|riser)|Inverter (disconnect|fuse)|S-0\d |Fan B coiled cord|Circuit [ABDF] (?!fuse)|Cct [CE]|5026 neg stud|\(\+\) busbar ->|12V distribution"),
          ("Power Core", "Power Core", r""))
 
 

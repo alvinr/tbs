@@ -25,7 +25,7 @@ LUG = "#1F7A1F"
 def corridor():
     """The corridor boards, the pumps and everything on circuit C; pipes and valves left out."""
     parts, J = W.corridor()
-    keep = ("Pump P-", "ACC-01 Acc", "ACC-01 head", "ACC-01 band", "S-0", "Cct C feed", "Cct C bus", "Cct C pump", "Cct C P-", "Cct C branch P-02", "12V dist")
+    keep = ("Pump P-", "ACC-01 Acc", "ACC-01 head", "ACC-01 band", "S-0", "Cct C feed", "Cct C P-", "Cct C branch P-01", "Cct C branch P-02", "12V dist")
     seen, got = set(), []
     for p in W.corridor_fit():
         spot = (p.name, tuple(round(q) for e in S.K.bounds(p.solid) for q in e))
@@ -57,7 +57,7 @@ def sheet4():
         (1222, 2050, "12V DIST. BLOCK on\nthe rear panel's face", C_OUT),
         *((1232, zs[n], f"{n}: {names[n]}", GREY) for n in zs),
         (1246, 460, "ACC-01: passive accumulator,\nunpowered", GREY),
-        (cp.CTR_Y + 60, 345, f"PUMP SHIRT — {fmt_mm(W.E)} ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, face X={fmt_num(cp.SHIRT_X)}\n(Cct C bus runs in the {fmt_mm(cp.BACK_X - cp.SHIRT_X - W.E)}\nchase behind it)", PLYC),
+        (cp.CTR_Y + 60, 345, f"PUMP SHIRT — {fmt_mm(W.E)} ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, face X={fmt_num(cp.SHIRT_X)}\n(the pump cables run in the {fmt_mm(cp.BACK_X - cp.SHIRT_X - W.E)}\nchase behind it)", PLYC),
         (1290, 1210, "deep-box frame upright", GREY)], ha="right")
     WS.column(v, x + 54, [
         (1180, 2330, "CIRCUIT C1 · 12 AWG · 15A, switched at\nthe EP 2-pole master switch, via the\nceiling trunk", CC),
@@ -83,9 +83,9 @@ def sheet4():
     WS.column(w, R, [
         (5099, 2300, "Cct C1 feed, down from\nthe ceiling trunk", CC),
         (5123, 2050, "12V DIST. BLOCK", C_OUT),
-        (5103, 1640, "Cct C bus: down the chase\nbehind the shirt; an elbow or\nstub taps into each pump's back", CC),
-        (5100, 1030, "tap into P-02", CC),
-        (5100, 707, "tap into P-01: end of the bus", CC),
+        (5103, 1640, "14 AWG, one cable per pump:\ndown the chase behind the\nshirt, into each pump's back", CC),
+        (5100, 1030, "into P-02", CC),
+        (5100, 707, "into P-01", CC),
         (5135, 1300, "REAR PANEL (edge-on)", PLYC),
         (5078, 420, "PUMP SHIRT (edge-on)", PLYC)])
     w.dh(cp.SHIRT_X + W.E, cp.BACK_X, y - 7, f"{fmt_mm(cp.BACK_X - cp.SHIRT_X - W.E)} chase", ref=cp.SHIRT_Z0, above=False)

@@ -117,10 +117,10 @@ from tbs_constants import (WHITE_LED_LANE, WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, 
                            WHITE_LED_CORR_YD, WHITE_LED_CORR_L)
 LED_PANELS = ([(x, WHITE_LED_TRAY_YD, WHITE_LED_LANE, WHITE_LED_TRAY_L) for x in WHITE_LED_TRAY_X]
               + [(ov.IBC_COL_X, yd, WHITE_LED_CORR_L, WHITE_LED_LANE) for yd in WHITE_LED_CORR_YD])
-# Circuit-drop endpoints (x, yd, z) — conduit lands per the overview.
-LED_ENDS = ([(x + WHITE_LED_LANE / 2, WHITE_LED_TRAY_YD, ov.C_HGT - 40) for x in WHITE_LED_TRAY_X]
-            + [(ov.IBC_COL_X + 60, yd + WHITE_LED_LANE / 2, ov.C_HGT - 40) for yd in WHITE_LED_CORR_YD])
-SAFE_ENDS = [(sx + 20, 100, ov.C_HGT - 25) for sx in SAFE_XS]
+# Circuit-drop endpoints (x, yd, z): each cable turns up into its strip's channel, 10mm in from the end of a tray strip.
+LED_ENDS = ([(x + WHITE_LED_LANE / 2, WHITE_LED_TRAY_YD + 10, ov.C_HGT - LED_CH_H) for x in WHITE_LED_TRAY_X]
+            + [(ov.IBC_COL_X + 60, yd + WHITE_LED_LANE / 2, ov.C_HGT - LED_CH_H) for yd in WHITE_LED_CORR_YD])
+SAFE_ENDS = [(sx + 20, 110, ov.C_HGT - LED_CH_H) for sx in SAFE_XS]
 # Ceiling pull-cord switches (D, F) — in the ~80mm clear band ahead of the pinhole wall, left of the
 # cooler-inlet take-off and right of the power panel's left edge, clear of the transport swing (tbs_constants PULL_SW_X). Single-sourced so electrical + overview draw the SAME switches.
 from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourced (3D + every 2D sheet)
@@ -212,7 +212,7 @@ RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   
 RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
 SHORE_NEG_SCREW = (0, 3)                   # the shore charger's black lead
 SHORE_LEAD_R = 2.5                         # the charger's factory leads (gauge unpublished; 12-10 AWG assumed)
-LOOP_X, LOOP_YD = EP_X + EP_COL_W - 69, 4            # pull-switch loop cable: up the wall here, then −X under the rail behind the riser
+LOOP_X, LOOP_YD = EP_X + EP_COL_W - 69, SWITCH_LOOP_CABLE_OD / 2 + 4            # pull-switch loop cable: up the wall here, then −X under the rail behind the riser
 LOOP_RUN_Z = EP_RISER_Z1 + 7                         # ... along the wall at this Z, over the riser top and behind the riser cables
 LOOP_STEP_X = EP_RISER_X - EP_RISER_W / 2 - 25       # ... forward under the rail into the trunk here, −X of the riser (never crosses its cables)
 LOOP_TRUNK_YD = 34                                   # its lane in the trunk, under the circuit lanes (Z = the D box cord grip)
@@ -237,20 +237,24 @@ CHG_FUSE_X0, CHG_FUSE_Z0 = EP_X + 225, IP65_ENCL_Z0 + 30
 CHG_FUSE_XC = CHG_FUSE_X0 + ANL_BLK_W / 2
 CHG_FUSE_STUD_Z = [CHG_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (-1, 1)]   # bottom (MPPT in), top (out)
 CHG_FUSE_STUD_YD = _FBLK_YD + ANL_BLK_H
-TRUNK_Z = ov.C_HGT - 13        # the circuits' run height in the ceiling trunk (on the near top side rail's face), near its top so
-                               # the cross-outs to the ceiling loads leave through the lid at roof-clip height
-# Each ceiling circuit has its OWN Yd lane up the wall riser and its OWN Yd lane across the ceiling trunk. Riser lanes
-# rise with the ribbon order (A … F, then the Cct C pump feed — C1 — right of it), so no jog to the riser crosses another.
+TRUNK_Z = ov.C_HGT - 13        # the ceiling trunk's top row, at roof-clip height: the cables that cross the ceiling leave through the lid here
+# Each ceiling circuit has its OWN Yd lane up the riser on the board, in the ribbon order (A … F, then the Cct C pump feed — C1 — in front), so no
+# jog to the riser crosses another, and its own on the wall, spread so the pull-switch loop passes behind them.
 CCT_RISER_YD = {"A": 10.5, "D": 16.5, "B": 22.5, "F": 28.5, "C1": 35}
+CCT_WALL_LANE_YD = {"A": 12, "D": 17.3, "B": 22.6, "F": 28, "C1": 35}
 # The riser trunk is in two pieces: on the backboard up to the board's top edge, then on the wall. Between them each cable steps
 # EP_FACE_YD back to its wall lane at its own Z, the rearmost lowest, so no step crosses another cable.
 EP_TOP_Z = EP_PLY_Z0 + EP_LIP_H                 # 1572 — backboard top edge
 CCT_BOARD_STEP_Z = {"A": EP_TOP_Z + 9, "D": EP_TOP_Z + 16, "B": EP_TOP_Z + 23, "F": EP_TOP_Z + 30, "C1": EP_TOP_Z + 39}
 EP_RISER_WALL_Z0 = EP_TOP_Z + 50                # 1622 — bottom of the riser's wall piece
-CCT_TRUNK_YD = {"A": 34, "D": 38, "B": 42, "F": 46, "C1": 51}     # inside the trunk (Yd30–55), same order; C1 steps 16mm to fit its two r8 bends
-# Riser → trunk: each cable leaves the riser's open top, steps forward UNDER the rail (Yd < 30 stops at TOP_RAIL_Z0) at its
-# own Z — the outermost lane lowest, so no step crosses another cable — and rises into the trunk through its bottom face.
-CCT_STEP_Z = {"C1": EP_RISER_Z1 + 4, "F": EP_RISER_Z1 + 11, "B": EP_RISER_Z1 + 18, "D": EP_RISER_Z1 + 25, "A": EP_RISER_Z1 + 32}
+# In the ceiling trunk (inside Yd31.5–53.5, Z2344.5–2381.5) the cables lie in three rows, so a branch to a light passes over or under the rest:
+# C1 and F at the top, D under them, A (to the +X end) and B (to the −X end) at the bottom. (yd, z) of each.
+CCT_TRUNK_YD = {"A": 44, "D": 42, "B": 44, "F": 47.5, "C1": 35}
+CCT_TRUNK_Z = {"A": TRUNK_Z - 25, "D": TRUNK_Z - 15, "B": TRUNK_Z - 25, "F": TRUNK_Z, "C1": TRUNK_Z}
+# Riser → trunk: each cable leaves the riser's open top at its own Z under the rail (Yd < 30 stops at TOP_RAIL_Z0), the front lane lowest. A, B
+# and C1 step sideways first (X), out of the way of D and F; then each goes forward to its lane and up through the trunk's bottom face.
+CCT_STEP_Z = {"C1": EP_RISER_Z1 + 6, "F": EP_RISER_Z1 + 13, "B": EP_RISER_Z1 + 20, "D": EP_RISER_Z1 + 27, "A": EP_RISER_Z1 + 34}
+CCT_STEP_DX = {"A": 14, "D": 0, "B": -14, "F": 0, "C1": 26}
 assert max(CCT_STEP_Z.values()) + 2.5 < TOP_RAIL_Z0
 WALL_DROP_Z = TOP_RAIL_Z0 - 10     # a circuit dropping down the wall leaves the trunk bottom and steps back under the rail here
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
@@ -539,14 +543,14 @@ def _run_points(cct, load):
     """The orthogonal fuse → trunk → load route (x, yd, z) for a single-load circuit — the 3D run and the
     2D wiring sheets both draw THIS."""
     lx, lyd, lz = load
-    tyd = CCT_TRUNK_YD[cct]         # this circuit's OWN lane across the trunk width (side-by-side bundle)
+    tyd, tz = CCT_TRUNK_YD[cct], CCT_TRUNK_Z[cct]         # this circuit's OWN lane and row in the trunk
     if lyd < CEIL_TRUNK_YD0:        # a wall load: down out of the trunk, back under the rail to the wall, down the wall
         tail = [(lx, tyd, WALL_DROP_Z), (lx, lyd, WALL_DROP_Z), (lx, lyd, lz)]
     else:                           # a room load: out through the lid toward it (Yd), drop perpendicular (Z)
-        tail = [(lx, lyd, TRUNK_Z), (lx, lyd, lz)]
+        tail = [(lx, tyd, TRUNK_Z), (lx, lyd, TRUNK_Z), (lx, lyd, lz)]
     return _dedup([
         *up_head(cct),              # off its screw, into the ribbon, out the box top, up the wall riser into the trunk
-        (lx, tyd, TRUNK_Z),         # run ALONG the trunk to the load's X (X)
+        (lx, tyd, tz),              # run ALONG the trunk to the load's X (X)
         *tail,
     ])
 
@@ -715,7 +719,7 @@ def relays():
     p += [ep_run(k, elbow_r=CCT_BEND) for k in ("D feed", "F feed")] + [ep_run("relay ground", elbow_r=RET_BEND)]
     ((ln, lpts),) = relay_coil_points().items()
     p.append(draw.ruby_pipe_run(ln, lpts, SWITCH_LOOP_CABLE_OD / 2, color="#6B7280", elbow_r=6))
-    p.append(draw.ruby_clip_run("Pull-switch loop", lpts[2:5], r=3))   # up the wall + along it under the rail
+    p.append(draw.ruby_clip_run("Pull-switch loop", lpts[2:5], r=SWITCH_LOOP_CABLE_OD / 2))   # up the wall + along it under the rail
     return '\n'.join(p)
 
 
@@ -729,16 +733,17 @@ def riser_top(cct, jz=EP_RISER_JOG_Z):
     """Circuit `cct` from its riser lane at height jz (the riser's foot): up the riser on the backboard, back to its wall lane over the board's top
     edge, up the wall riser, out of its open top, forward under the near top side rail at its own step height, and up into the
     ceiling trunk to its trunk lane (x, yd, z)."""
-    ry, ty, sz, bz = CCT_RISER_YD[cct], CCT_TRUNK_YD[cct], CCT_STEP_Z[cct], CCT_BOARD_STEP_Z[cct]
-    on_board = [(EP_RISER_X, EP_FACE_YD + ry, jz), (EP_RISER_X, EP_FACE_YD + ry, bz), (EP_RISER_X, ry, bz)]
-    return [*(on_board if jz < bz else [(EP_RISER_X, ry, jz)]), (EP_RISER_X, ry, sz), (EP_RISER_X, ty, sz), (EP_RISER_X, ty, TRUNK_Z)]
+    ry, wy, ty, sz, bz = CCT_RISER_YD[cct], CCT_WALL_LANE_YD[cct], CCT_TRUNK_YD[cct], CCT_STEP_Z[cct], CCT_BOARD_STEP_Z[cct]
+    x = EP_RISER_X + CCT_STEP_DX[cct]
+    on_board = [(EP_RISER_X, EP_FACE_YD + ry, jz), (EP_RISER_X, EP_FACE_YD + ry, bz), (EP_RISER_X, wy, bz)]
+    return _dedup([*(on_board if jz < bz else [(EP_RISER_X, wy, jz)]), (EP_RISER_X, wy, sz), (x, wy, sz), (x, ty, sz), (x, ty, CCT_TRUNK_Z[cct])])
 
 
 def run_phases(cct, load):
     """A single-load circuit in its two building phases: "trunk" = the cable from the load to the ceiling trunk above the riser, "riser" = from there
     down to the fuse. They meet in the trunk, past the bend."""
     pts = _run_points(cct, load)
-    j = next(k for k, q in enumerate(pts) if q[2] == TRUNK_Z)      # into the ceiling trunk above the riser
+    j = next(k for k, q in enumerate(pts) if q[2] == CCT_TRUNK_Z[cct])      # into the ceiling trunk above the riser
     split = (pts[j][0] + math.copysign(60, load[0] - pts[j][0]), *pts[j][1:])
     return {"trunk": [split, *pts[j + 1:]], "riser": [*pts[:j + 1], split]}
 
@@ -756,21 +761,21 @@ def _run(cct, load, part="all"):
 def off_trunk(pts, load):
     """The clipped part of a single-load circuit: the cross off its trunk lane + the drop to the load (Fan A's far-end cross/drop, Fan B's wall
     drop). The along-ceiling leg sits in the trunk."""
-    return pts[next(k for k, q in enumerate(pts) if q[2] == TRUNK_Z and q[0] == load[0]):]
+    return pts[next(k for k, q in enumerate(pts) if q[0] == load[0]):]
 
 
 def light_runs(cct, ends):
     """A lighting circuit to its fixtures: ([(name, points, bend radius or None)], the stretches that are clipped). A feed from the relay to the
     ceiling line, a spine along the trunk over all fixtures, and a cross + drop at each one (its own Yd)."""
-    what, tyd, ends = CCT[cct][1], CCT_TRUNK_YD[cct], sorted(ends)       # this circuit's OWN lane across the trunk width
-    brs = [_dedup([(x, tyd, TRUNK_Z), (x, yd, TRUNK_Z), (x, yd, z)]) for x, yd, z in ends]
+    what, tyd, tz, ends = CCT[cct][1], CCT_TRUNK_YD[cct], CCT_TRUNK_Z[cct], sorted(ends)       # this circuit's OWN lane and row in the trunk
+    brs = [_dedup([(x, tyd, tz), (x, yd, tz), (x, yd, z)]) for x, yd, z in ends]
     runs = [(f"Circuit {cct} feed ({what})", up_head(cct), CCT_BEND),
-            (f"Circuit {cct} ceiling spine ({what})", _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), None)]     # the end fixtures' drops bend off the spine itself
+            (f"Circuit {cct} ceiling spine ({what})", _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), CCT_BEND)]     # the end fixtures' drops bend off the spine itself
     longest = {}
     for (x, yd, z), br in zip(ends, brs):
         if abs(yd - tyd) > abs(longest.get(x, (tyd, None))[0] - tyd):
             longest[x] = (yd, br)
-    runs += [(f"Circuit {cct} drop X{int(x)} ({what})", br, None) for (x, _, _), br in list(zip(ends, brs))[1:-1] if len(br) > 1]
+    runs += [(f"Circuit {cct} drop X{int(x)} ({what})", br, CCT_BEND) for (x, _, _), br in list(zip(ends, brs))[1:-1] if len(br) > 1]
     # Clip only the LONG drops (the corridor light's cable crosses the corridor off the trunk), once per X — two fixtures
     # at one X share the stub, so only the longer branch is clipped; the tray/safelight stubs sit at the ceiling.
     return runs, [br for _, (yd, br) in sorted(longest.items()) if abs(yd - tyd) > 200]
@@ -1179,7 +1184,7 @@ def pv_inner_terminals():
     return '\n'.join(p)
 
 
-def external_panel(include_estop=True, include_disconnect=True, include_inner=True):
+def external_panel(include_estop=True, include_disconnect=True, include_inner=True, include_cooler=True):
     """Fabricated wall-penetration box (exterior flange front face + shroud open to the
     interior) + MC4 PV bulkheads, NEMA weatherproof shore inlet, WR duplex cooler outlet
     (Circuit E) under an in-use cover, the exterior E-stop, and the PV disconnect.
@@ -1255,7 +1260,8 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     # Evap cooler BODY + its Cct-E 120V cooler cord (GFCI -> cooler) — SINGLE OWNER (cooler()),
     # also composed by the overview's evap_cooler(). The DC feed + inverter->GFCI AC line are
     # their own components; this closes the Cct E chain: GFCI outlet -> cord -> cooler.
-    p.append(cooler())
+    if include_cooler:
+        p.append(cooler())
     return '\n'.join(p)
 
 

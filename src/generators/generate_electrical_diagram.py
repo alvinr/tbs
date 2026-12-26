@@ -21,7 +21,7 @@ import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
 from tbs_constants import MSW_DX, MSW_BOX_ZC, SOLAR_ARRAY_ISC_TXT, SOLAR_ARRAY_TXT, SOLAR_N
-from tbs_constants import (PV_HOOD_HOLE, PV_HOOD_HOLE_UP, PV_HOOD_HOLE_YD, M5_PAN_HEAD_D, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP, OUTLET_STRAP_L, OUTLET_STRAP_W, OUTLET_W, PP_BLANK_FOAM_W, PP_BLANK_GAP, PP_BLANK_HOLE, PP_BLANK_T, PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_PV_BUS, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_MOUNT)
+from tbs_constants import (CONTAINER_CORRUGATION_DEPTH, PV_HOOD_HOLE, PV_HOOD_HOLE_UP, PV_HOOD_HOLE_YD, M5_PAN_HEAD_D, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP, OUTLET_STRAP_L, OUTLET_STRAP_W, OUTLET_W, PP_BLANK_FOAM_W, PP_BLANK_GAP, PP_BLANK_HOLE, PP_BLANK_T, PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_PV_BUS, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_MOUNT)
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_CAP_IN, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_NUT_H, PWR_HOOD_WASHER_T)
 from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_CLOSURE_T, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
@@ -470,7 +470,7 @@ def draw_sheet2():
     def ix(x_mm):
         return OX + wt + x_mm * S_xi  # = x_mm
 
-    PAD_X_L   = 1300
+    PAD_X_L   = 1500
     PAD_X_R   = 4800
     PAD_Y_BOT = 1800
     PAD_Y_TOP = 1350
@@ -520,7 +520,7 @@ def draw_sheet2():
                      fc=C_STEEL, ec=C_OUT, lw=0.5, zorder=3))
 
     # Wall labels on exterior faces
-    ax.text(OX - 60, OY + cwid/2,
+    ax.text(OX - 60, OY + cwid * 0.86,
             "CARGO DOOR\n(X=0)",
             fontsize=7.0, color=C_OUT, ha="right", va="center",
             fontweight="bold")
@@ -619,11 +619,11 @@ def draw_sheet2():
             ax.text(ex+ew/2, cy_e - 60, sublabel,
                     ha="center", va="center", fontsize=5.5, color=C_DIM, zorder=6)
 
-    # LEFT END ZONE (X=0–260mm) — light trap drum only (waste drums eliminated rev 5)
-    # Drum centerd at X=0 (spans cargo door wall); only draw interior half X=0–DRUM_R
-    from tbs_constants import C_LT_DRUM
-    equip(0, C_WID//2 - DRUM_R, DRUM_R, DRUM_D, "LT DRUM\n(partial)", C_LT_DRUM,
-          f"{fmt_dia(DRUM_D)}mm axis\nYd={C_WID//2 - DRUM_R}–{C_WID//2 + DRUM_R}mm")
+    # LEFT END — the light-trap drum stands outside the door plane, in its bay
+    from tbs_constants import C_LT_DRUM, DRUM_CX
+    drum_x, drum_y = ix(DRUM_CX), OY + wt + C_WID / 2 * S_yd
+    ax.add_patch(plt.Circle((drum_x, drum_y), DRUM_R * S_xi, fc=C_LT_DRUM, ec=C_OUT, lw=1.0, zorder=5, alpha=0.88))
+    ax.text(drum_x, drum_y, f"LT DRUM\n{fmt_dia(DRUM_D)}, axis X{fmt_num(DRUM_CX)}", ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_OUT, zorder=6)
 
     # ── Ghost: hinged panel + drum in TRANSPORT position (SWUNG ~56°) ────────
     # rev10: the panel + drum REVOLVE ~56° about the Ø89 pivot (PIVOT_X, PIVOT_YD)
@@ -658,14 +658,14 @@ def draw_sheet2():
                      alpha=GHOST_ALPHA, zorder=4))
 
     # Drum — swung center
-    gd_cx, gd_cy = _pt(PANEL_CENTER_T / 2, C_WID / 2)
+    gd_cx, gd_cy = _pt(DRUM_CX, C_WID / 2)
     gd_r = DRUM_R * S_xi
     ax.add_patch(plt.Circle((gd_cx, gd_cy), gd_r,
                  fc=C_LT_DRUM, ec=GHOST_EC, lw=1.0, ls=GHOST_LS,
                  alpha=GHOST_ALPHA, zorder=4))
 
     # Label
-    ax.text(gd_cx, gd_cy, f"Panel + drum\n(swung {SWING_LOCK_DEG}°, transport)",
+    ax.text(gd_cx + 110, gd_cy + 60, f"Panel + drum\n(swung {SWING_LOCK_DEG}°, transport)",
             ha="center", va="center", fontsize=6.0, color="#808080",
             style="italic", zorder=5)
 
@@ -833,7 +833,7 @@ def draw_sheet2():
 
     for cct in ("A", "B"):                                   # fans: fuse → trunk → across the ceiling → down onto the load
         _pts = em._run_points(cct, em.LOADS[cct])
-        plan_run(_pts[next(k for k, q in enumerate(_pts) if q[2] == em.TRUNK_Z):], em.CCT[cct][0])
+        plan_run(_pts[next(k for k, q in enumerate(_pts) if q[2] == em.CCT_TRUNK_Z[cct]):], em.CCT[cct][0])
     plan_run([(FA_X - ix(0) - 110, FAN_A_YD), (em.LOADS["A"][0], FAN_A_YD)], em.CCT["A"][0])   # Fan A body → the wall symbol
     bx, by_, _ = em.fan_b_flex_points()[0]                   # Fan B: wall box + coiled cord out to the fan on the swinging panel
     ax.add_patch(mpatches.Rectangle((ix(bx - 40), OY + wt), 80, 60, fc=em.CCT["B"][0], ec=C_OUT, lw=0.8, zorder=6))
@@ -870,7 +870,7 @@ def draw_sheet2():
            fs=6.5, ha="right")
     # Fan B — Intake (cargo door panel)
     leader(ax, FB_X - 50, FB_Y + 50,
-           FB_X - 480, FB_Y + 350,
+           FB_X - 480, FB_Y + 220,
            f"Intake fan (B)\nOD172SAP  {FAN_DRAW_W:g}W",
            fs=6.5)
     # Pump — Cct C1 (corridor pumps on the plumbing panel)
@@ -931,7 +931,7 @@ def draw_sheet2():
     draw_dim_h(ax, fp_l_x, fp_r_x, DIM_Y - 425,
                f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}",
                above=False, fs=7.5)
-    draw_dim_v(ax, DIM_X-250, OY, OY+cwid,  f"{fmt_mm(C_WID)}  (optical depth / interior width)", fs=7.5)
+    draw_dim_v(ax, ix(DRUM_CX - DRUM_R) - 590, OY, OY+cwid,  f"{fmt_mm(C_WID)}  (optical depth / interior width)", fs=7.5)
 
     # ── Component key (right of container) ───────────────────────────────────
     KX = C_LEN + WT_MM + 1550
@@ -1056,7 +1056,7 @@ def _ceiling_fixing_details(ax, x0, ztop, width, zbot):
         q = em.riser_top(c, zlo)
         axa.plot([p[1] for p in q], [p[2] for p in q], color=em.CCT[c][0], lw=1.4, solid_joinstyle="round", zorder=4)
     for c, ty in em.CCT_TRUNK_YD.items():
-        axa.add_patch(mpatches.Circle((ty, em.TRUNK_Z), em.CCT_WIRE_R, fc=em.CCT[c][0], ec=C_OUT, lw=0.3, zorder=5))
+        axa.add_patch(mpatches.Circle((ty, em.CCT_TRUNK_Z[c]), em.PUMP_FEED_R if c == "C1" else em.CCT_WIRE_R, fc=em.CCT[c][0], ec=C_OUT, lw=0.3, zorder=5))
     cy = PULL_SW_YD + 20                                                                         # a pull-switch box, beyond
     axa.add_patch(mpatches.Rectangle((cy - MSW_BOX_H / 2, roof - MSW_BOX_D), MSW_BOX_H, MSW_BOX_D, fc="none", ec=C_OUT, lw=0.8, ls=ghost))
     axa.add_patch(mpatches.Rectangle((cy - MSW_BOX_EAR_SPAN / 2, roof - MSW_BOX_EAR_T), MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, fc="none",
@@ -1611,7 +1611,7 @@ def draw_sheet4():
            f"REAR PANEL — {fmt_mm(pl.PANEL_T)} ply\n{fmt_num(PW)} × {fmt_mm(PH)}, face X={fmt_num(CPANEL_X)}", fs=6.0, color=C_OUT, ha="right")
     leader(ax, pl.BOARD_Y0, CPANEL_SHIRT_Z0 + 60, -95, CPANEL_SHIRT_Z0 + 60,
            f"PUMP SHIRT — {fmt_mm(pl.PANEL_T)} ply\n{fmt_num(PW)} × {fmt_mm(pl.SHIRT_H)}, face X={fmt_num(CPANEL_SHIRT_X)}\n"
-           f"(Cct C bus runs in the {fmt_mm(CPANEL_X - CPANEL_SHIRT_X - EQPANEL_T)} chase behind it)", fs=5.6, color=C_OUT, ha="right")
+           f"(the pump cables run in the {fmt_mm(CPANEL_X - CPANEL_SHIRT_X - EQPANEL_T)} chase behind it)", fs=5.6, color=C_OUT, ha="right")
     sb0, sb1 = cwp.SB_NEAR_UP_Z
     ax.add_patch(R((0, sb0), EQPANEL_T, sb1 - sb0, fc="#E4D8B4", ec="#A09060", lw=0.8, zorder=3))
 
@@ -1660,7 +1660,7 @@ def draw_sheet4():
             ha="center", va="bottom", fontsize=6.4, color=CC, fontweight="bold")
     _bus_z = (pl.P05_Z + ph + pl.P03_Z) / 2
     leader(ax, pcx, _bus_z, CORRIDOR_W + 70, _bus_z + 250,
-           "Cct C bus — down the chase\n(dashed: behind the shirt);\n● = tap into the pump back",
+           "One cable per pump, down the chase\n(dashed: behind the shirt);\n● = into the pump back",
            fs=5.8, color=CC, ha="left")
 
     # ── Drain-pump switches S-05 / S-03 on the near-upper side board (edge-on here) ──
@@ -2045,7 +2045,6 @@ def draw_sheet6():
     CUT_W    = PWR_PANEL_CUTOUT_W  # wall cutout = the pan's outside
     CUT_H    = PWR_PANEL_CUTOUT_H
     PAN_T, PAN_FL = PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE
-    WALL_T   = 3                   # container wall thickness (corrugated steel)
     GASKET_T = 3                   # neoprene gasket thickness
     MOUNT_HOLE_D = PWR_HOOD_ROD_HOLE   # cover-hood rod holes
     MOUNT_INSET  = PWR_HOOD_ROD_IN              # mounting hole inset from plate edge
@@ -2197,7 +2196,7 @@ def draw_sheet6():
 
     # Depth (horizontal) axis — exaggerated for readability; real values in the leaders
     flange_t = 5                     # flange plate (drawn)
-    corr_d   = 16                    # corrugation crest->valley depth
+    corr_d   = CONTAINER_CORRUGATION_DEPTH * mm_v     # crest to valley, at the height axis's scale
     sheet_t  = 7                     # steel sheet thickness
     crest_x  = 0                     # wall skin (corrugation crests) — the flange seats here
     valley_x = crest_x + corr_d
@@ -2782,7 +2781,6 @@ def draw_sheet9():
     """External Power Panel — RECESSED PAN & WALL MOUNT (monochrome fab sheet).
     Panel A: the pan, flange and hood as separate pieces, each dimensioned.
     Panel B: a section at a pan side wall showing the pan through the corrugated wall."""
-    from tbs_constants import CONTAINER_CORRUGATION_DEPTH
     W, H = _BOX_W, _BOX_H
     FT, T, FL = PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE
     BD, CD, CT = PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T

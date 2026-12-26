@@ -198,7 +198,7 @@ def corner(s, x, y, k):
         q = em.riser_top(c, z0)
         v.line([p[1] for p in q], [p[2] for p in q], color=em.CCT[c][0], lw=1.6, zorder=8)
     for c, yd in em.CCT_TRUNK_YD.items():
-        v.circle(yd, em.TRUNK_Z, em.CCT_WIRE_R, fill=True, fc=em.CCT[c][0], ec=C_OUT, lw=0.4, zorder=9)
+        v.circle(yd, em.CCT_TRUNK_Z[c], em.PUMP_FEED_R if c == "C1" else em.CCT_WIRE_R, fill=True, fc=em.CCT[c][0], ec=C_OUT, lw=0.4, zorder=9)
     front = t.PWP_FILTER_YD - t.BB_OD / 2
     v.line([front, front, 400], [z0, t.PWP_FILTER_TOP_Z, t.PWP_FILTER_TOP_Z], color=C_DIM, lw=0.8, ls=(0, (4, 2)))
     v.dv(x + (-46 - a0) * k, t.TOP_RAIL_Z0, t.C_HGT, fmt_mm(t.CONTAINER_TOP_RAIL))

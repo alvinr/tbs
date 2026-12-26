@@ -84,6 +84,8 @@ Each has a before/after picture; the path is under *Details*.
 | 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | |
 | 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | |
 | 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Raise fan B 250mm, to 950mm above the floor; every angle the rails allow is then clear | |
+| 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | |
+| 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | |
 
 ### Adopting build123d
 
@@ -1366,6 +1368,33 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-fan-b-film-corner.png`
 - **Now:** the fan is where it was. The lower limits are in the report and the manual.
 
+### 103. The pump cable
+
+- **Problem:** Both pump circuits (C1, the corridor pumps; C2, the tray drain) leave the pump switch as one drawn cable. It goes in through the bottom of the fuse box, picks up its two black return wires inside, and leaves through the top. One gland each way, as agreed in 94. The parts list has no such cable, only single 12 AWG wires, and a round gland does not seal round four loose wires.
+- **Choices:**
+    - **(a) One 4-core cable, 14 AWG, about 10.3mm thick.** Its jacket is opened twice: inside the fuse box, where the returns join, and in the ceiling trunk above P-04, where C2's two wires turn off. No splices and no new holes.
+    - **(b) Four single wires, each in its own gland.** That needs 21 of the small glands; the kit has 18. It also crowds the top of the box, which has 1mm between nuts now.
+- **Recommendation:** (a). 14 AWG is right for the 15A fuse. The corridor pumps lose about 0.65V along the way at 5.2A, against 0.4V with 12 AWG.
+- **Changes with (a):** the cable is drawn 8mm thick today, so its lane in the ceiling trunk needs about 2mm more room. The report's "12 AWG" for this run becomes 14 AWG.
+- **To buy for (a):** 1 × round boat cable, 14 AWG 4-core, tinned copper, UL 1426, 30ft; outside about 10.3mm ([one maker's figure: 0.408in](https://www.awcwire.com/product/b6w14t-4)). Check that the kit's 3/8in glands close on 10.3mm.
+- **Today's drawing of P-04's cable** leaving the shared one in the trunk (E83) is right with (a).
+- **Now:** nothing changed. P-02 has its own cable from the block (E83).
+
+### 104. What the solar panels stand on
+
+- **Problem:** The drawings show three plain rails and two posts that run 20 to 35mm into the panels. The parts list has a tilt kit per panel and a "ground base" with no sizes. The kit is made to be bolted to a roof. No drawing, report or manual step says what stops the wind lifting the panels.
+- **How much wind:** at a 45mph gust, about 25kg of lift and 14kg of push on each panel. A panel with its kit weighs 14kg.
+- **Choices:**
+    - **(a) One frame:** the three kits bolted to two aluminum angles, 1-1/2 × 1-1/2 × 1/8in, 8ft long, laid along the wall. The three panels are 2,352mm wide together, so 8ft (2,438mm) covers them. Six 50lb sandbags on the angles hold it in gusts to 45mph. Above that, lay the panels flat or bring them in.
+    - **(b) The same frame with ground stakes** in place of the sandbags. Lighter to carry, but no use on concrete or rock.
+- **Recommendation:** (a). It works on any ground, and the bags can be filled on site.
+- **Not wood:** Renogy says the kit is [not for wood or plastic](https://au.renogy.com/pages/rv-tilt-mount-brackets-faq), which move with heat.
+- **To buy for (a):** 2 × 6061 aluminum angle 1-1/2 × 1-1/2 × 1/8in, 8ft; 6 × sandbag, 50lb size, empty; bolts for the kit's brackets, after its holes are measured (the maker does not publish them).
+- **Assumed:** a wind-force factor of 1.2 and a grip of 0.5 between frame and ground; no shelter from the container.
+- **The manual** gets a step for the bags and the wind limit. The angles need a place to travel.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/104-solar-frame.png`
+- **Now:** nothing changed.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1378,7 +1407,7 @@ The fixes belong on `tidy-up`.
 | E1 | `walkway` model, "Cantilevers" scene | The combined corner plate's beam seat ignores the display offset, so it draws as a 2.3m bar out to X6874. The real corners are right |
 | E2 | `walkway` and `overview` labels | "TRANSITION PLATE ×2 (40×500.475×4.762499999999999mm)": unrounded number |
 | E3 | `film-plane-mechanism` and `overview` labels | "Film plane 4174 x 1985": the frame is 4174 × 1973mm |
-| E4 | `electrical` model, Cct C2 feed | Two cable bends have a 3.5mm radius on a cable drawn 12mm thick, so they cannot be bent as drawn |
+| E4 | `electrical` model, Cct C2 feed | **Fixed with decision 94.** Two cable bends have a 3.5mm radius on a cable drawn 12mm thick, so they cannot be bent as drawn |
 | E5 | `water` model, all scenes | The camera asks for a parallel view 52 units tall where a 52° lens was probably meant; the web viewer sizes the view to the parts instead |
 | E6 | `pinhole-report.md`, wall aperture section | Says the Ø150 cut clears "the front board's Ø110 scene-side taper bore": the board now has a straight Ø72 bore |
 | E7 | Spray Bar Sheet 3; `generate_spray_bar_diagram.py` | Walkway slits are drawn 220 and 218mm long. The decks stand 10mm off the wall and the near one is 500mm wide there, so they are 430 and 228mm. The walkway model has no slit at all |
@@ -1435,7 +1464,7 @@ The fixes belong on `tidy-up`.
 | E58 | Walkway sections, blue pipe | Drawn at X4469; the model has X4476.5, which leaves 5mm to the brown P-02 pipe |
 | E59 | Overview Sheet 1 (`generate_assembly_overview.py:1003`, `:458`, `:202`, `:267`) | Drum "extends 340mm" (it is 820mm); the two end-zone names are swapped; wall panel labeled P-02 (it is P-04); film plane given as 4,389 × 2,388mm |
 | E60 | `generate_assembly_fabrication.py:132`; `generate_floorplan_diagram.py:246` | Rail offset 100mm (it is 232mm at the floor, 50mm at the roof); tote height 2,336mm (2,333mm) |
-| E61 | `generate_electrical_diagram.py:622`, `:2009` | Sheet 2 draws the drum inside the container; wall drawn 3mm thick and 16mm deep, against 30mm in the constants |
+| E61 | `generate_electrical_diagram.py:622`, `:2009` | **Fixed.** The drum is a circle at its own place, outside the door; the wall is 30mm deep at the section's scale. Was: Sheet 2 draws the drum inside the container; wall drawn 3mm thick and 16mm deep, against 30mm in the constants |
 | E62 | Mini-TBS drawing, model and guide | Top flaps hinge on different edges; the model's pinhole plate (50mm) and shutter (90mm) are smaller than the guide's (3in, 4in); the model has no side walls, pinhole opening or armholes |
 | E63 | Corridor front elevation (Plumbing Panel Sheet 1, Electrical Sheet 4); Ventilation Sheet 5 front view | **Drawn mirrored.** Sheet 5's top slot is also 288 × 95mm, not 282 × 93mm |
 | E64 | Ventilation report, parts list and drawings | "10mm" mouth flange means three different things, and at 10mm the M5 × 16 cannot reach its nut; fan A's wall hole must be Ø160, not Ø150; **still open:** the first two. Fixed: both wall plates have a parts line (`fan-wall-plate`), and the report no longer lists two fan speeds |
@@ -1443,24 +1472,24 @@ The fixes belong on `tidy-up`.
 | E66 | Chemistry shelf report and Sheet 1 | Clear of the image cone by 445mm and 466mm; it is 442mm. The M8 tee-nut constant does not match its datasheet |
 | E67 | `generate_pinhole_wall_elevation.py:663` | Shelf called "ceiling-hung" (it hinges on the wall); power panel called outside only, but its hood reaches 110mm inside |
 | E68 | `parts.py`, `tbs_constants.py:1387`, `:1374`, `:1475` | Wall-pan face said to be 7mm inside (17mm); bolt-m6x20 describes a frame that no longer exists; two out-of-date comments |
-| E69 | Electrical Sheet 8 | The outlet cut-out (84mm) is taller than its cover (72mm), which leaves a 6mm slot above and below |
-| E70 | Electrical plywood | Called sheet D in some places and sheet E in others |
+| E69 | Electrical Sheet 8 | **Fixed with decision 93.** The opening is 70 × 43mm, behind a 137 × 141mm cover. Was: the outlet cut-out (84mm) is taller than its cover (72mm), which leaves a 6mm slot above and below |
+| E70 | Electrical plywood | **Fixed.** It is sheet E everywhere. Was: called sheet D in some places and sheet E in others |
 | E71 | Walkway load check (`walkway_load.py:58`) | **Fixed with decision 50.** The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
 | E72 | `tbs_constants.py:1348` | **Fixed with decision 52.** Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
 | E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved. The end beam: decision 101 |
 | E74 | `parts.py`, J5 screw | **Fixed with decision 22.** Said the 10mm screw ends flush with the frame; it stands 1.0mm past it |
 | E75 | `check_swing_sweep.py:35` | The swing check skips every part with TL or BL in its name, so the left film rails' wall seats and the left film corners were never tested. `src/cad/sweep.py` tests them: clear, 8.9mm at the closest |
-| E76 | `generate_electrical_model.py`, pull-switch loop | The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
+| E76 | `generate_electrical_model.py`, pull-switch loop | **Fixed.** The cable stands 6.5mm off the wall, its true half-width plus the clip's strap. Was: The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
 | E77 | `generate_film_plane_mechanism_model.py`, `labels()` | Four labels hang on U-joint parts that no longer exist, so they no longer show. The new model has three again, one of them for the rod end that replaced the U-joint; the fourth was about a bushing that is gone too |
 | E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | **Fixed with decision 88.** The front-bar bracket's weld was given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
 | E79 | `walkway_load.py`, walkway report load table | **Fixed with decision 85.** The outside plates' bending between two wall folds was not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
-| E80 | `generate_electrical_model.py:106`, white light cables | Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
-| E81 | `generate_electrical_model.py`, ceiling cables | The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |
+| E80 | `generate_electrical_model.py:106`, white light cables | **Fixed.** Every light's cable, red and white, now turns up into its strip and stops there; the red ones had stopped 18mm short. Was: Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
+| E81 | `generate_electrical_model.py`, ceiling cables | **Fixed.** Three rows in the trunk: C1 and F on top, D under them, A and B at the bottom. Nothing touches, with every bend at its real radius. Was: The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |
 | E82 | `generate_electrical_model.py`, thin wires at the fuse box | **Fixed with decision 94.** Two pairs drawn through each other: the D and F returns (2.6mm), and the relay ground through the charge line (1.2mm). Move one of each pair a few millimeters |
-| E83 | `generate_pinhole_water_panel.py`, `panel_power()` | **P-04's cable is drawn branching off the corridor pumps' feed in the ceiling. The report gives it its own fuse (C2) and its own cable from the master switch.** P-02 is drawn tapped off one shared cable down the panel; the report gives each corridor pump its own from the distribution block |
+| E83 | `generate_pinhole_water_panel.py`, `panel_power()` | **P-02 fixed:** P-01 and P-02 each have their own cable from the block, side by side. **P-04 waits on decision 103:** what the pump cable is. Was: P-04's cable is drawn branching off the corridor pumps' feed in the ceiling. The report gives it its own fuse (C2) and its own cable from the master switch. P-02 is drawn tapped off one shared cable down the panel; the report gives each corridor pump its own from the distribution block |
 | E84 | `generate_electrical_model.py:1552`, solar cables | **Fixed with decision 93.** Drawn as one coiled + and − pair, wound through each other. The parts list has six straight cables, a pair per panel. Now six straight cables, one pair for each panel |
-| E85 | `generate_electrical_model.py`, `solar_array()` | The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
-| E86 | `overview` model | The cooler and its cord are in it twice, in the same place: once with the electrical parts, once with the duct |
+| E85 | `generate_electrical_model.py`, `solar_array()` | **Waits on decision 104.** The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
+| E86 | `overview` model | **Fixed.** Was: The cooler and its cord are in it twice, in the same place: once with the electrical parts, once with the duct |
 | E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
 | E88 | Solar cables inside the power panel | **Fixed with decision 95.** Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them. Now two Blue Sea 2314 busbars |
 | E89 | Solar + cable, power panel to the switch | **Fixed with decision 93.** Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable. Now all solar cables drawn at 6.9mm; the hood's hole is 11mm with a grommet |

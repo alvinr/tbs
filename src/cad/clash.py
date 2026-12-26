@@ -37,7 +37,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Weld W1$", r"^Weld W1$", "the beads of two rails meet on one post; each is drawn full length"),
     (r"^Weld W2$", r"^Weld W9$", "the beads meet in the corner; each is drawn full length"),
     (r"^(End-wall D-ring|Lash ring) 3028T31$", r"^(End-wall D-ring|Lash ring) clip 3028T31$|^Ratchet strap", "the ring in its own clip, the strap through its ring"),
-    (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking", "drawing only: the flat webbing's corner; taut, the strap runs clear (check_interference.py)"),
+    (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking|^Circuit A", "drawing only: the flat webbing's corner; taut, the strap runs clear (check_interference.py)"),
     (r"^IBC-\d dip tube", r"^IBC .* (bottle|top cap)", "the dip tube goes down through its cap"),
     (r"^(Bearing (ring|collar) → mount plate|End retainer|Cap → (stile plug|stub flange)|Bottom cap → stub)", r"^(Bearing mount plate|Upper stub|Lower stub|Stile end plug)", "a screw in its tapped hole"),
     (r"^Stile plug lock", r"^(Handle stile|Stile end plug)", "a screw in its tapped hole"),
@@ -74,17 +74,12 @@ CONTACTS = [                                                  # (part, part, why
 MERGE = "fixed on tidy-up, comes with the merge"
 CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)", "D": r"^Circuit D (ceiling|drop|feed)", "F": r"^Circuit F (ceiling|drop|feed)"}
 WAITING = [                                                   # (part, part, decision)
-    (r"^Cct C branch P-02", r"^Cct C bus", "drawing error E83: each pump has its own cable from the distribution block"),
-    (r"^Cct C branch P-04", r"^Cct C feed", "drawing error E83: P-04 has its own cable from the master switch"),
-    *((CCT[a], CCT[b], "drawing error E81: ceiling cables drawn 4mm apart at one height; in the trunk they lie loose") for a, b in ("AB", "AC", "AD", "AF", "BC", "BD", "BF", "CD", "CF", "DF")),
-    (r"^Solar Panel", r"^Tilt Frame", "drawing error E85: the frame is a block-in, not the bought kit"),
-    (r"^Evap Cooler", r"^Evap Cooler", "drawing error E86: the overview draws the cooler twice"),
+    (r"^Cct C branch P-04", r"^Cct C feed", "decision 103: what the pump cable is, and where P-04's wires leave it"),
+    (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
     (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^End beam, near", r"^Wall cleat plate", "decision 101: the agreed place meets four pipes"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
-    (r"^Pull-switch loop P-clip", r"^Container near side wall", "drawing error E76: the cable is drawn 3mm too close to the wall"),
-    (r"^Circuit F drop X4753", r"^IBC-1 dip tube", "drawing error E80: the cable is drawn on past the light strip it feeds"),
     (r"^Acetal wheel", r"^(Tray panel|Slope shim)", "drawing error E9: the bar is drawn 5.5mm low"),
     (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
     (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),

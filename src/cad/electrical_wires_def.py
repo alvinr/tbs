@@ -104,7 +104,7 @@ def relay_coils():
     """The one cable from the relays to the pull switches, and the jumper between the two switch boxes."""
     P = []
     for name, pts in em.relay_coil_points().items():
-        P += cable(name, pts, t.SWITCH_LOOP_CABLE_OD / 2, "switch-loop-cable", "#6B7280", 6) + clips("Pull-switch loop", pts[2:5], r=3)
+        P += cable(name, pts, t.SWITCH_LOOP_CABLE_OD / 2, "switch-loop-cable", "#6B7280", 6) + clips("Pull-switch loop", pts[2:5], r=t.SWITCH_LOOP_CABLE_OD / 2)
     return P + cable("Pull-switch jumper (18/4 cut from the loop roll, D box -> F box)", em.pull_switch_jumper_points(), t.SWITCH_LOOP_CABLE_OD / 2, "switch-loop-cable", "#6B7280", 4.4)
 
 

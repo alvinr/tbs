@@ -178,7 +178,7 @@ bound is within 0.25mm of the closest points. Pairs within 5mm are then measured
 line up. For every pair listed the bound and the measured distance agree within 0.15mm. The brushes, seals and gaskets are left out, as they are meant to touch. It takes half a
 minute on 4 processes. With two blocks added (`--control`), it reports the one set 2mm into the shell and measures the other at 1.00mm.
 
-`film_reach.py` sets the film plane at both ends of its travel and at its tilt and swing limits, 15 poses: decisions 89 and 90.
+`film_reach.py` sets the film plane at both ends of its travel, over the corridor pipes and at its tilt and swing limits, 16 poses: decisions 89, 90 and 92.
 
 ### Publishing the 3D models on the site (2026-12-24)
 

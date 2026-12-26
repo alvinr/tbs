@@ -65,13 +65,14 @@ Each has a before/after picture; the path is under *Details*.
 | 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
 | 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
 | 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
-| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall, panel corners cut |  |
+| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall, panel corners cut. New question G: leave the outside plates at 1/4in |  |
 | 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Cut that corner off behind the casting and close it with a diagonal rail, once the casting is measured |  |
 | 87 | Hinged panel: its top corners are 4mm up into the castings at the cargo doors, and the header plate runs into them | Notch the header plate, stop the corner parts 10mm lower, move two bolts 14mm |  |
-| 88 | Totes: the brackets for the front bars are on the frame first, and no tote fits between them | Screw the corridor-end brackets on after the totes; wall hangers after the totes too |  |
+| 88 | Totes: the brackets for the front bars are on the frame first, and no tote fits between them | Screw the corridor-end brackets on after the totes, six screws each; wall hangers after the totes too |  |
 | 89 | Film fully back: its two top corners run 18mm into the container's top side rail | Measure the rail first; if it is as assumed, set the four back stops 24mm forward |  |
 | 90 | Film plane: its tightest combined poses run into the filters and pipes on the pinhole wall | Lower limits when the right side comes toward the pinhole |  |
 | 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm |  |
+| 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening |  |
 
 ### Adopting build123d
 
@@ -889,7 +890,9 @@ Each has a before/after picture; the path is under *Details*.
   - **E.** Grind the miter weld flush there.
   - **F.** Cut 5mm off the panel's two bottom corners.
 - **To buy:** none.
-- **Not checked yet:** the outside plate's load check at 190mm, and the wall shelf's without the 19mm of weld. I run both before building.
+- **Checked, B:** the plate carries the same at 190mm as at 200mm: its highest stress changes by less than 1%. The bolt that pulls is at the top, 25mm from the upper edge, and that stays. The lowest bolts keep 25mm (2.1 times their diameter). The welds have 42 times what they need.
+- **Checked, D:** the wall shelf's weld, 71mm long instead of 90mm and with the load at the shelf's outer edge, has a safety factor of 9.0 (11.4 with the full weld).
+- **New, from the same check (G):** the outside plate itself has never been checked in bending. With 300 lb on the arm's tip the upper bolts pull it in between two folds of the wall, 206mm apart. The wall sheet takes a fifth to a quarter of the pull. The 1/4in plate's highest stress is 204MPa behind a standard bracket (safety factor 1.2) and 271MPa behind a widened one (0.9: it starts to bend there). That is a small spot at the plate's top edge; by a rough estimate the load has to be about 2.5 times higher before the whole plate folds. Today's 200mm plates have the same weakness. Choices: (a) leave it, as the load is one person at the very tip; (b) 3/8in plates behind the widened brackets (safety factor about 1.7), with longer bolts there. I recommend (a).
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/85-walkway-welds.png` (A, B and C).
 - **Now:** nothing changed yet.
 
@@ -902,31 +905,36 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a), decided for good once the casting is measured. Only the bottle is then under the casting, 43mm below it, so the tote can travel 20 to 30mm high. Nothing stands on the upper totes. The cut cage loses its stacking rating.
 - **Straps:** the four straps and their D-rings stay clear of the cut corner: the nearest strap is 160mm from the diagonal rail, the nearest ring 278mm from the casting.
 - **To buy:** none yet; a short piece of 1in tube and clamps if (a) is built.
-- **Not checked yet:** the cage's strength with the corner cut, under the straps, and whether the seller's cages have this shape.
+- **Checked:** cutting the corner does not weaken the cage under the straps. I modeled the cage as a frame of 1in tube with a 1mm wall, uprights 150mm apart and rails 200mm apart, without counting the bottle's support, and pulled each strap with its share of half the tote's weight (2,367 N). The makers do not publish these sizes, so I also tried 0.7in and 0.8in tube, a 1.5mm wall and uprights 120 to 200mm apart. In every case the highest stress in the cage changes by less than 1%, and at the cut corner it stays below what the corner sees today (117MPa in the diagonal, 126MPa in the uncut rail).
+- **Also seen, cut or not:** the highest stress is where the straps cross the front top rail, about 475MPa in that model, more than plain steel tube can take. The real cage has the bottle behind it, so this is on the safe side, but the straps should only be pulled snug, with edge protectors on the front rail.
+- **Not checked yet:** whether the seller's cages have this shape. That is a measurement when the totes arrive.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/86-tote-corner.png`
 - **Now:** nothing changed. The measuring is on the build checkpoints list.
 
 ### 87. Hinged panel: its top corners meet the castings at the cargo doors
 
+- **Changed after the light test:** trimming alone lets light in. The recommendation now adds foam under each casting and a bead of sealant.
 - **Problem:** The same castings stand at the door end, down to Z2296. The panel's top edge is at Z2300 there, so the pivot-side stile, both fixed boxes, the ply and the seals are 4mm up into them. The door frame's header plate goes up to Z2363 and runs 109mm into each casting. The two end bolts of that plate touch them too.
 - **Real or drawing:** Real, as far as the drawn sizes go; the casting's height rests on the assumed roof.
 - **Choices:** (a) trim the corners as below; (b) lower the whole panel 10mm: only 5mm is then left over the drum cage.
-- **Recommendation:** (a). Notch the header plate's two top corners (114mm long, from Z2290 up). Stop the pivot stile, both fixed boxes, the ply and the seals over them at Z2290. Move the plate's two end bolts 14mm toward the middle. The seal still laps the header plate 28mm there, not 38mm.
-- **To buy:** none.
+- **Recommendation:** (a). Notch the header plate's two top corners (114mm long, from Z2290 up). Stop the pivot stile, both fixed boxes, the ply and the seals over them at Z2290. Move the plate's two end bolts 14mm toward the middle. The seal still laps the header plate 28mm there, not 38mm. Then close the 6mm slit this leaves under each casting: 3/8in closed-cell black foam stuck to the casting's underside, 50mm deep and 130mm long, pressed to 6mm by the boxes and the stile; and black sealant up the 5mm gap between the notch and the casting's side.
+- **To buy:** a short length of 3/8in closed-cell black foam, 2in wide (300mm used). The sealant is on the parts list.
 - **Checked:** the rest of the swing, 0 to 56°, clears the castings, posts, header, rails and wall folds; the closest is 8.9mm, the pivot hub to the bottom left film rail's wall bolts.
-- **Not checked yet:** the light test with the trimmed corners. I run it before building.
+- **Checked, light:** a trial on the whole door end, with the trimmed corners in memory only. Trimmed and nothing else: light gets in over the boxes, through the 6mm slit under the casting. Sealant along the notch alone: light still climbs inside the hollow far box, which is open at the bottom, and out at its cut top. Foam alone: light still passes the 5mm gap beside the casting. Foam and sealant together: dark. The trial takes the casting as solid and the foam as pressed tight.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/87-door-corner-castings.png`
 - **Now:** nothing changed. The measuring is on the build checkpoints list.
 
 ### 88. Totes: the brackets for the front bars close the way in
 
+- **Changed after the load check:** six screws per bracket, not four.
 - **Problem:** The build steps stand the tote frame first and then bring the totes in from the film side. The frame's corridor-end brackets are welded on and reach 90mm into each tote's way. The hangers on the side walls reach 24mm in. That leaves 886mm for a tote 1,000mm wide. It holds for all four totes.
 - **Real or drawing:** Real.
 - **Choices:** (a) screw the eight corridor-end brackets on after the totes; (b) totes first, then the frame: it would have to slide into a gap of its own width, with the corridor pipes still to come.
-- **Recommendation:** (a): 4 self-drilling screws per bracket through its front plate into the upright, in place of its weld. Bolt the eight wall hangers on after the totes; that changes only the order.
+- **Recommendation:** (a): 6 self-drilling screws per bracket, in two columns of three, through its front plate into the upright, in place of its weld. The plate and the packer behind it get clearance holes, so the screw only has to drill the upright's 3mm wall. Bolt the eight wall hangers on after the totes; that changes only the order.
 - **Later:** to swap a tote, the front bars and brackets come off, and for an upper tote the film plane's top right rail and its wall seat as well.
-- **To buy:** 32 self-drilling screws, #12-14, longer than the ones in the parts list.
-- **Not checked yet:** the screws under the load on one bracket (1,893 N in the load case). I run it before building.
+- **To buy:** 48 self-drilling screws, #12-14 × 1-1/4in, #3 point (the ones in the parts list are 3/4in).
+- **Checked:** the bar pushes with 1,893 N in the 0.8 g braking case without friction pads. It bows and bears on the plate's far end, 90mm out from the upright, so the plate pries at the screws. A screw holds about 5,690 N in the 3mm wall (by the usual thread pull-out formula). The worst of four screws sees 3,090 N, a safety factor of 1.8, under the project's target of 2. The worst of six sees 2,060 N: 2.8. With the pads it is 7.4.
+- **Also seen, today's welded bracket too:** the front plate starts to bend at that same load (safety factor 0.9 on bending, 2.2 on breaking; 2.4 on bending with the pads). The rule for the 0.8 g case is that nothing may break, so I recommend leaving the plate as it is. The frame report gives the weld a safety factor of 44 because it leaves out the 90mm; with it, 3.2 (E78).
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/88-tote-way-in.png`
 - **Now:** nothing changed.
 
@@ -949,9 +957,24 @@ Each has a before/after picture; the path is under *Details*.
   - Flat, the film cannot come to the rails' front end at 100mm: fan B on the panel stops it at about 560mm.
 - **Real or drawing:** Real.
 - **Choices:** (a) give the lower limits for that side; (b) move the filters and pipes, which were just settled.
-- **Recommendation:** (a). With the right side toward the pinhole: at 40° tilt no more than 13° of swing, and at 28° swing no more than 1° of tilt. The other side keeps today's limits. Flat, no nearer than 560mm.
+- **Recommendation:** (a), with the table below in the report and the manual. With the right side toward the pinhole: at 40° tilt no more than 13° of swing, and at 28° swing no more than 1° of tilt. The other side keeps today's limits. Flat, no nearer than 560mm.
 - **To buy:** none.
-- **Not checked yet:** the poses between these corners; I work out a full table when it is agreed. The spray bar's pole and hose must be laid by before the film is tilted.
+- **Checked:** every 5° of tilt against every whole degree of swing, 390 poses, with the film centered at mid-rail and the right side toward the pinhole. The most swing that touches nothing:
+
+  | Tilt | Top toward the pinhole | Bottom toward the pinhole | Rails alone |
+  |---|---|---|---|
+  | 0° | 28° | 28° | 28° |
+  | 5° | 26° | 27° | 28° |
+  | 10° | 24° | 25° | 26° |
+  | 15° | 21° | 22° | 24° |
+  | 20° | 19° | 20° | 22° |
+  | 25° | 17° | 20° | 20° |
+  | 30° | 16° | 18° | 18° |
+  | 35° | 15° | 18° | 17 to 18° |
+  | 40° | 13° | 16° | 17° |
+
+  What stops it is filter F3 with the top forward, and the solar rest rail with the bottom forward. These are touching limits: stay 1° under them. The table leaves out the two pipes on the walkway deck, which are decision 92. The left side toward the pinhole keeps the rails' own limits at the full-tilt and full-swing corners tested.
+- **Also:** the spray bar's pole and hose must be laid by before the film is tilted.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/90-film-pose-limits.png`
 - **Now:** nothing changed.
 
@@ -963,6 +986,18 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a).
 - **To buy:** none.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/91-hinge-bracket-weld.png`
+- **Now:** nothing changed.
+
+### 92. Film plane: its bottom right carriage meets two pipes on the walkway deck
+
+- **Problem:** Next to the corridor four pipes come up through the right walkway's deck, step over the walkway arm on top of the grating, and go down again. Two of them (the blue trunk and the P-02 line) stand up to Z162.7. The film's bottom right carriage passes over them with its underside at Z161.2, so it runs 1.5mm into both. The part it rolls on passes only 1.2mm over all four. Flat, this happens with the film between about 910 and 1,080mm from the pinhole wall, so the film cannot be pushed through to its front half. It also happens at small swings around mid-rail, for example flat with 3 to 7° of swing. The earlier check missed it, as it only set the flat film at both ends and at mid-rail.
+- **Real or drawing:** Real. The pipes also stand 23mm above a deck that people walk on.
+- **Choices:** (a) lower the step-over into the deck's thickness, as below; (b) move the two pipes 36mm toward the film, out of the carriage's way: no room, the inner walkway beam is there; (c) keep the film away from there: loses the front half of its travel.
+- **Recommendation:** (a). Join the two slots in the grating into one opening, 128mm × 156mm, and let the four pipes cross the arm inside the deck, 3mm above the arm and flush with the deck's top. 45° elbows in place of the 90° ones. The carriage then has 22mm. The grating still rests on the arm on both sides of the opening, over 59mm and 58mm.
+- **Follows from it:** the P-02 line and the blue trunk move about 10mm along the corridor where they go down, to leave room for the 45° bends.
+- **To buy:** 16 elbows, 45°, in place of 16 of the 90° ones.
+- **Not checked yet:** the real length of the 45° elbows, and the moved pipes against the corridor's clips. I run both before building.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/92-film-carriage-pipes.png`
 - **Now:** nothing changed.
 
 ## Errors found in today's drawings and models
@@ -1051,6 +1086,8 @@ The fixes belong on `tidy-up`.
 | E75 | `check_swing_sweep.py:35` | The swing check skips every part with TL or BL in its name, so the left film rails' wall seats and the left film corners were never tested. `src/cad/sweep.py` tests them: clear, 8.9mm at the closest |
 | E76 | `generate_electrical_model.py`, pull-switch loop | The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
 | E77 | `generate_film_plane_mechanism_model.py`, `labels()` | Four labels hang on U-joint parts that no longer exist, so they no longer show. The new model has three again, one of them for the rod end that replaced the U-joint; the fourth was about a bushing that is gone too |
+| E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | The front-bar bracket's weld is given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
+| E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.2 behind a standard bracket, 0.9 behind a widened one (decision 85, G) |
 
 ## What is done
 

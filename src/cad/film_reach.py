@@ -5,7 +5,7 @@
 
     python film_reach.py [--jobs 6] [--near 10]          # exit 1 when a moving part runs into something
 
-The plane is set flat at both ends of its travel and at mid-rail, then to full tilt, full swing and the two combined limits, each both ways.
+The plane is set flat at both ends of its travel, at mid-rail and over the pipes by the corridor, then to full tilt, full swing and the two combined limits, each both ways.
 The rest of the container stands as when printing, the spray bar's pole and hose laid by. A skate against its own rail is left to check_film_plane_motion.py.
 """
 import argparse
@@ -25,10 +25,11 @@ import tbs_constants as t
 MID = (t.FP_Y + t.FP_Y_MIN) / 2
 T, S, ST, TS = t.MAX_TILT_DEG, t.MAX_SWING_DEG, t.MAX_SWING_AT_FULL_TILT, t.MAX_TILT_AT_FULL_SWING
 NEAR = 560                                                 # flat, the frame passes fan B; the rails run on to FP_Y_MIN for a tilted or swung edge
-POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes", 0, 0, NEAR), ("flat, mid-rail", 0, 0, MID)]
+POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes", 0, 0, NEAR), ("flat, over the corridor pipes", 0, 0, 1000), ("flat, mid-rail", 0, 0, MID)]
 POSES += [(f"tilt {a}°, swing {b}°", a, b, MID) for a, b in ((T, 0), (-T, 0), (0, S), (0, -S), *((i * T, j * ST) for i in (1, -1) for j in (1, -1)), *((i * TS, j * S) for i in (1, -1) for j in (1, -1)))]
 LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89"),
+           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor)", "decision 92"),
            (r"", r"^(Filter F[23] sump|SV-01 |P-02 -> ACC-02|Solar rest rail)", "decision 90")]
 REST = []
 

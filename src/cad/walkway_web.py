@@ -12,7 +12,7 @@ import walkway_types_def as TY
 from part import Part
 from webmodel import Model, pick, turn_arrow
 
-SHELL, BATH = "#EFEDE4", "#2E6FA0"
+SHELL = "#EFEDE4"
 OUTSIDE = {D.REINF: "#B0B0B8"}                                # orange tells the outside plates apart on the sheets; in 3D they are steel
 TAGS = ["Container", "Processing Tray", "Walkways", "Cantilevers", "Cantilever Types", "Right Cantilever", "Film Plane", "Film Plane Left", "IBC Frame", "Left Support", "Labels"]
 
@@ -21,13 +21,6 @@ def container():
     """The floor and the far wall only: the roof and the near wall would stand in the way."""
     return [Part("floor", "Floor (ghost)", K.box(0, 0, -t.WALL_T, t.C_LEN, t.C_WID, t.WALL_T), None, "", SHELL, make="context", alpha=0.22),
             Part("wall-far", "Side wall far (ghost)", K.box(0, t.C_WID, 0, t.C_LEN, t.WALL_T, t.C_HGT), None, "", SHELL, make="context", alpha=0.14)]
-
-
-def bath():
-    """The chemistry in the tray, 8mm below the rim."""
-    x0, y0, x1, y1, s = t.PROC_TRAY_X_L, t.PROC_TRAY_YD_NEAR, t.PROC_TRAY_X_R, t.PROC_TRAY_YD_FAR, 2
-    z = t.tray_floor_z((x0 + x1) / 2, (y0 + y1) / 2)
-    return Part("bath", "Chemistry Bath", K.box(x0 + s, y0 + s, z, x1 - x0 - 2 * s, y1 - y0 - 2 * s, t.PROC_TRAY_RIM - t.SPRAY_BAR_TRAY_FLOOR - 8), None, "", BATH, make="context", alpha=0.45)
 
 
 def lock_arrows(J):
@@ -46,7 +39,7 @@ def model():
     m = Model("Walkway Model", TAGS)
     m.add("Container (ghost)", "Container", container())
     P, J = TR.build()
-    m.add("Processing Tray", "Processing Tray", [bath(), *P], J, TR.P.RHO)
+    m.add("Processing Tray", "Processing Tray", [TR.bath(), *P], J, TR.P.RHO)
     P, J = D.build()
     m.add("Walkway Decks (near/far/left + right grate)", "Walkways", pick(P, J, "deck-")[0], (), D.RHO)
     for comp, tag, keys, names in (("Wall Cantilevers", "Cantilevers", r"c[nf]\d", "Bracket wall"), ("Right Walkway (cantilever rectangle)", "Right Cantilever", r"rb-|rc-|arm-|cj-|w8-|BR-|es-\w+-right", "Beam lock|BR seat"),

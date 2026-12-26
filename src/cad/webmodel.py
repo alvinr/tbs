@@ -41,18 +41,25 @@ class Model:
         self.title, self.tags = title, tags
         self.parts, self.nodes, self.scenes, self.labels = [], [], {}, []
 
-    def add(self, comp, tag, parts, joints=(), rho=None, paint=None):
-        """One component on one tag. `paint` = {definition color: color in 3D}."""
+    def hinge(self, comp, at, dc, parent=None):
+        """A component that moves on a click, its parts drawn from their own hinge point; `at` is that point (in the parent's frame) and
+        `dc` its drive: _name, a value, a _rot?_formula, and onclick = ANIMATE("value", from, to) on the part that is clicked."""
+        up = next((k for k, n in enumerate(self.nodes) if n["name"] == parent), None)
+        self.nodes.append({"name": comp, "parent": up, "T": [[1, 0, 0, at[0]], [0, 1, 0, at[1]], [0, 0, 1, at[2]]], "shift": IDENT, "dc": dc})
+
+    def add(self, comp, tag, parts, joints=(), rho=None, paint=None, alpha=1.0, top=None):
+        """One component on one tag. `paint` = {definition color: color in 3D}; `alpha` makes all of it see-through; `top` = the component
+        it belongs to, for a part of a moving one."""
         at = next((k for k, n in enumerate(self.nodes) if n["name"] == comp), None)
         if at is None:
             self.nodes.append({"name": comp, "parent": None, "T": IDENT, "shift": IDENT, "dc": {}})
             at = len(self.nodes) - 1
-        base = {"top": comp, "tags": [tag], "node": at}
+        base = {"top": top or comp, "tags": [tag], "node": at}
         for p in parts:
             kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * rho[p.mat]:.2f}kg" if p.mat and rho and p.make == "made" else ""
-            self.parts.append(base | {"name": p.name, "comp": (p.reg or comp) + kg, "rgb": rgb((paint or {}).get(p.color, p.color)), "alpha": p.alpha, "solid": p.solid})
+            self.parts.append(base | {"name": p.name, "comp": (p.reg or comp) + kg, "rgb": rgb((paint or {}).get(p.color, p.color)), "alpha": min(alpha, p.alpha), "solid": p.solid})
         for j in joints:
-            self.parts.append(base | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": rgb(j.cat.get("color", "#B9BDC4")), "alpha": 1.0, "solid": j.solid})
+            self.parts.append(base | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": rgb(j.cat.get("color", "#B9BDC4")), "alpha": alpha, "solid": j.solid})
 
     def bounds(self, comp=None):
         b = [K.bounds(p["solid"]) for p in self.parts if comp in (None, p["top"])]
@@ -68,8 +75,8 @@ class Model:
     def scene(self, name, on, eye, at, fov=35.0, **k):
         self.scenes[name] = {"on": list(on), "eye": eye, "at": at, "up": [0.0, 0.0, 1.0], "fov": fov, **k}
 
-    def label(self, at, text, lead, tag):
-        k = min(LEADER, LEADER_MAX / math.hypot(*lead))
+    def label(self, at, text, lead, tag, full=False):
+        k = 1 if full else min(LEADER, LEADER_MAX / math.hypot(*lead))
         self.labels.append([*at, *(k * v for v in lead), text, tag, None])
 
     def top_of(self, comp):
@@ -80,6 +87,11 @@ class Model:
         if not down:
             raise ValueError(f"nothing of {comp} under its middle: give the label a point")
         return x, y, z1 + 1 - min(down)
+
+    def middle_of(self, name):
+        """The middle of the first part whose name starts with `name`."""
+        lo, hi = K.bounds(next(p["solid"] for p in self.parts if p["name"].startswith(name)))
+        return tuple((a + b) / 2 for a, b in zip(lo, hi))
 
     def done(self, first=None):
         unknown = {q for s in self.scenes.values() for q in s["on"]} - set(self.tags)

@@ -150,6 +150,13 @@ def build():
     return P.build(tray(), joints())
 
 
+def bath(alpha=0.45):
+    """The chemistry in the tray, 8mm below the rim: shown in the 3D models, never drawn."""
+    x0, y0, x1, y1, s = t.PROC_TRAY_X_L, t.PROC_TRAY_YD_NEAR, t.PROC_TRAY_X_R, t.PROC_TRAY_YD_FAR, 2
+    z = t.tray_floor_z((x0 + x1) / 2, (y0 + y1) / 2)
+    return Part("bath", "Chemistry Bath", K.box(x0 + s, y0 + s, z, x1 - x0 - 2 * s, y1 - y0 - 2 * s, t.PROC_TRAY_RIM - t.SPRAY_BAR_TRAY_FLOOR - 8), None, "", "#2E6FA0", make="context", alpha=alpha)
+
+
 # ── the same three panels before forming, laid up as the pan with the rims folded flat ──
 def flat():
     """→ (blanks, joints): outline, rim notches, seam holes and the pressed well's outline, at sheet thickness."""

@@ -13,6 +13,7 @@ import re
 import sys
 from collections import Counter
 
+import assembly as A
 import kernel as K
 import models as M
 import viewer as V
@@ -23,19 +24,27 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                         ("moved", r"Beam lock screw, corner plate", "the old set-in hung the near one on the bracket catalog's tag"),
                         ("label", r"TRANSITION PLATE", "its sizes are rounded"),
                         ("look", r"Processing Tray: ", "the old set-in gave the whole tray the color of the plastic shims"),
-                        ("look", r"lip screw", "the old set-in made these screws see-through with the rail")]}
+                        ("look", r"lip screw", "the old set-in made these screws see-through with the rail")],
+            "spraybar": [("only old", r"Axle Pin head", "the clevis pin is defined with its head"),
+                         ("look", r"Processing Tray: ", "the old set-in gave the whole tray the color of the plastic shims"),
+                         ("label", r"FEED POLE|CENTER FEED|MANIFOLD TIES", "it points at the middle of the defined part")]}
 
 
-def facts(p):
-    lo, hi = K.bounds(p["solid"])
+def facts(p, nodes):
+    T = A.world(nodes, p["node"])                            # where its node stands, before anything is clicked: nothing is turned
+    lo, hi = ([q + r[3] for q, r in zip(b, T)] for b in K.bounds(p["solid"]))
     return {"name": p["name"], "top": p["top"], "tags": tuple(p["tags"]), "comp": p["comp"], "box": (*lo, *hi), "v": K.volume(p["solid"]), "look": (tuple(p["rgb"]), round(p["alpha"], 2))}
 
 
-def parts(old, new):
-    out, left = [], [facts(p) for p in new]
-    for a in (facts(p) for p in old if p["solid"] is not None):
+def parts(old, new, was, now):
+    out, left = [], [facts(p, now) for p in new]
+    for a in (facts(p, was) for p in old if p["solid"] is not None):
         off = lambda b: max(map(abs, map(float.__sub__, map(float, a["box"]), map(float, b["box"]))))          # noqa: B023, E731
-        fit = [b for b in left if off(b) <= NEAR and abs(a["v"] - b["v"]) <= max(5, 0.002 * a["v"])]
+        same = lambda b, far: off(b) <= far and abs(a["v"] - b["v"]) <= max(5, 0.002 * a["v"])     # noqa: B023, E731
+        fit = [b for b in left if same(b, NEAR)]
+        if not fit:
+            fit = sorted((b for b in left if (b["name"], b["top"]) == (a["name"], a["top"]) and same(b, 1)), key=off)[:1]
+            out += [("shifted", f'{a["top"]}: {a["name"]}, {off(b):.1f}mm') for b in fit]
         if not fit:
             out.append(("only old", f'{a["top"]}: {a["name"]} at {[round(v, 1) for v in a["box"]]}'))
             continue
@@ -71,22 +80,44 @@ def scenes(old, new):
 
 
 def labels(old, new):
-    out = []
-    for a, b in zip(old, new):
-        if a[6:] != b[6:]:
-            out.append(("label", f"{a[6:8]} → {b[6:8]}"))
+    out, left = [], list(new)
+    for a in old:
+        b = next((b for b in left if b[6:] == a[6:]), None)
+        if b is None:
+            out.append(("label", f"only old: {a[6:8]}"))
+            continue
+        left.remove(b)
         if math.dist(a[:3], b[:3]) > 1 or math.dist(a[3:6], b[3:6]) > 1:
             out.append(("label", f"{b[6]!r} stands {math.dist(a[:3], b[:3]):.1f}mm from its old point"))
-    return out + ([("label", f"{len(old)} → {len(new)}")] if len(old) != len(new) else [])
+    return out + [("label", f"only new: {b[6:8]}") for b in left]
+
+
+def motions(old, new):
+    """The click motions: the same moving nodes, and every formula the same but for numbers, whose largest difference is given."""
+    drive = lambda nodes: {n["dc"]["_name"]: {"at": f"{[r[3] for r in n['T']]}"} | {k: str(v) for k, v in n["dc"].items() if not k.endswith(("_access", "_label", "_lengthunits"))} for n in nodes if n["dc"]}     # noqa: E731
+    a, b, out = drive(old), drive(new), []
+    if [*a] != [*b]:
+        out.append(("motion", f"moving nodes {[*a]} → {[*b]}"))
+    num = r"(?<![A-Za-z_\d])\d+(?:\.\d+)?"
+    for n in a.keys() & b.keys():
+        for k in a[n].keys() | b[n].keys():
+            p, q = a[n].get(k, ""), b[n].get(k, "")
+            if p == q:
+                continue
+            bare = lambda f: re.sub(r"\s|(?<=[,(\[])-", "", re.sub(num, "#", f)).replace("+-", "-").replace("*-", "*")     # noqa: E731
+            far = [abs(float(u) - float(v)) for u, v in zip(re.findall(num, p), re.findall(num, q))]
+            if bare(p) == bare(q) and max(far) < 1e-6:        # written 0 or 0.0
+                continue
+            out.append(("motion", f"{n}.{k}: {p} → {q}" if bare(p) != bare(q) else f"{n}: numbers differ by up to {math.ceil(max(far))}"))
+    return sorted(set(out))
 
 
 def main():
     name = sys.argv[1]
     old = V.swapped(name, V.SPECIAL[name]() if name in V.SPECIAL else M.load(name))        # first: the recorder must be in place before a builder draws
     new = importlib.import_module(V.WEB[name]).model()
-    diff = parts(old[0], new[0]) + scenes(old[2], new[2]) + labels(old[3], new[3])
-    if [n["dc"] for n in old[1] if n["dc"]] != [n["dc"] for n in new[1] if n["dc"]]:
-        diff.append(("motion", "the click motions differ"))
+    diff = parts(old[0], new[0], old[1], new[1]) + scenes(old[2], new[2]) + labels(old[3], new[3])
+    diff += motions(old[1], new[1])
     why = lambda d: next((q[2] for q in ACCEPTED.get(name, ()) if re.fullmatch(q[0], d[0]) and re.search(q[1], d[1])), None)     # noqa: E731
     odd = [d for d in diff if not why(d)]
     for d, n in Counter(odd).most_common(60):

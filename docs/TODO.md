@@ -15,6 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
+- [ ] **External pinhole shutter: design the plate + mechanism** (`aperture-dark-slide`; added 2026-12-26). Operating Manual §3.2 and §3.4 already work a sliding shutter from an exterior handle, with a closed stop, but nothing designs it: the only part is a $15 to $30 "dark slide / cap" with no size, and no drawing or model shows it. To settle: slide or flap; light seal on the corrugated outside face over the Ø150 wall cut; clear of the pinhole's field of view when open; opens without shaking the camera; positive open and closed stops; weather cover and lock; stays inside the shipping envelope or comes off for transport; whether it also covers a fitted lens. Then cascade: 3D builder (+ overview, construction), a 2D sheet, `parts.py` + costs, Pinhole Report §5, manual steps.
 - [ ] Light-trap build: dry-fit the drum channel over shell + holder flange + strip and test one rivet on an offcut before gluing.
 
 **Owner sourcing — open**

@@ -1369,6 +1369,18 @@ ip65_plate_t_mm:
   constant: IP65_PLATE_T
   unit: mm
   owner: build-checkpoints.md
+m6006_flange_t_mm:
+  constant: M6006_FLANGE_T
+  unit: mm
+  owner: build-checkpoints.md
+m6006_stud_reach_mm:
+  constant: M6006_STUD_YD
+  unit: mm
+  owner: build-checkpoints.md
+contactor_foot_t_mm:
+  constant: CONTACTOR_FOOT_T
+  unit: mm
+  owner: build-checkpoints.md
 ip65_plate_yd_mm:
   constant: IP65_PLATE_YD
   unit: mm

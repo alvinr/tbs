@@ -1,6 +1,6 @@
-routing-sources-sha: b2ff55da7fbf
+routing-sources-sha: 103c22aee330
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=2488 solids=2595  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3032 solids=2629  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -24,54 +24,18 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1586 and their 741 bends, against 9964 parts
+pipes and cables tested=1782 and their 1069 bends, against 10412 parts
 pipes or cables through another part=0
-clashes waiting for a decision=13
-  [WAITING] Cct E AC line (inverter -> panel GFCI)
-    x  PART  IP65 enclosure (ghosted, fuse block + busbars)       124mm of it at (2082,33,1226) — decisions 65 + 66
-  [WAITING] Cct E AC line (inverter -> panel GFCI) elbow
-    x  PART  IP65 back plate (removable, ASSUMED 2mm)             5mm of it at (2082,39,1298) — decisions 65 + 66
-  [WAITING] Cct E AC line (inverter -> panel GFCI) elbow
-    x  PART  IP65 enclosure (ghosted, fuse block + busbars)       20mm of it at (2082,59,1304) — decisions 65 + 66
-  [WAITING] E-stop parallel link (interior -> exterior E-stop)
-    x  PART  Cct E AC line P-clip shim block (ply offcut)         12mm of it at (2066,28,1512) — decisions 65 + 66
-  [WAITING] E-stop parallel link (interior -> exterior E-stop)
-    x  PART  IP65 enclosure (ghosted, fuse block + busbars)       187mm of it at (2066,28,1260) — decisions 65 + 66
-  [WAITING] E-stop parallel link (interior -> exterior E-stop)
-    x  PART  PV- feed P-clip                                      12mm of it at (1830,60,1875) — decision 74
-  [WAITING] E-stop parallel link (interior -> exterior E-stop)
-    x  PART  PV- feed P-clip shim block (ply offcut)              12mm of it at (1830,60,1875) — decision 74
-  [WAITING] Fan A EP drop (down the pinhole wall to the EP, Cct A)
-    x  PART  EP plywood backing panel (18mm)                      12mm of it at (2180,11,1564) — decision 75
-  [WAITING] Fan A EP drop (down the pinhole wall to the EP, Cct A)
-    x  PART  PV+ feed P-clip shim block (ply offcut)              28mm of it at (2180,11,1909) — decision 75
-  [WAITING] PV feed (MC4 -> array disconnect, top)
-    x  PART  E-stop link P-clip shim block (ply offcut)           12mm of it at (1695,32,1884) — decision 74
-  [WAITING] PV feed (MC4 -> array disconnect, top)
-    x  PART  PV- feed P-clip shim block (ply offcut)              12mm of it at (1832,32,1884) — decision 74
-  [WAITING] PV feed (array disconnect -> MPPT, top)
-    x  PART  IP65 enclosure (ghosted, fuse block + busbars)       187mm of it at (2052,67,1259) — decisions 65 + 66
-  [WAITING] PV- feed (MC4 -> MPPT -)
-    x  PART  E-stop link P-clip                                   12mm of it at (1693,70,1884) — decision 74
-parts tested against each other=2466
+clashes waiting for a decision=0
+parts tested against each other=2535
 parts through another part=0
-part clashes waiting for a decision=5
-  [WAITING] Battery Contactor (ML-RBS)
-    x  PART  Cct E AC line P-clip                                 3.0mm at (2073,38,640) — decisions 65 + 66
-  [WAITING] Charge-line Fuse (60A, MPPT -> battery)
-    x  PART  PV+ feed P-clip shim block (ply offcut)              3.0mm at (2064,50,1254) — decisions 65 + 66
-  [WAITING] IBC Blue #1 pallet deck
-    x  PART  Support L-bracket (near-upper, 1-1/4×1-1/4×3/16 angl 4.8mm at (4740,1044,1275) — decision 77
-  [WAITING] IP65 enclosure (ghosted, fuse block + busbars)
-    x  PART  PV+ feed P-clip                                      12.0mm at (2052,67,1254) — decisions 65 + 66
-  [WAITING] IP65 enclosure (ghosted, fuse block + busbars)
-    x  PART  PV+ feed P-clip shim block (ply offcut)              12.0mm at (2052,50,1254) — decisions 65 + 66
+part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
   [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2358)
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 59  (0 OPEN, 59 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 69  (0 OPEN, 69 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
@@ -82,7 +46,12 @@ grip-bolt orientation/grip flags: 59  (0 OPEN, 59 sanctioned)  (EDGE = hole < 1.
   EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 8mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
   EDGE      Cheek Wing Bolt M5 L                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 L         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
   EDGE      Cheek Wing Bolt M5 R                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 R         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
+  EDGE      Master pump switch (Cct C, on EP) screw  axis Yd D5  edge 5.4mm < 7mm  in Master pump switch (Cct C, o  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
+  EDGE      Main Disconnect (m-Series) screw #10 x 1 axis Yd D5  edge 5.4mm < 7mm  in Main Disconnect (m-Series) b  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
+  EDGE      Inverter disconnect (Blue Sea 6006) scre axis Yd D5  edge 5.4mm < 7mm  in Inverter disconnect (Blue Se  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
+  EDGE      PV Array Disconnect (Blue Sea 6006) scre axis Yd D5  edge 5.4mm < 7mm  in PV Array Disconnect (Blue Se  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
   EDGE      Flange Self-Drilling Screw               axis Z  D5  edge 6.0mm < 7mm  in Pole Mount Flange (igus GFSM  [OK] the igus GFSM-10's own Ø5.3 holes on its 26mm pattern in the 38mm flange (eng-specs datasheet: m 26, h 38, N 5.3) — the maker's hole, not a drilled joint; the #10 self-driller grips the beam top wall
+  EDGE      Contactor screw M6 × 25                  axis Yd D6  edge 6.3mm < 9mm  in Battery Contactor feet        [OK] the contactor's own foot holes, 76.2 × 114.3mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
@@ -103,6 +72,11 @@ grip-bolt orientation/grip flags: 59  (0 OPEN, 59 sanctioned)  (EDGE = hole < 1.
   FLOATING  EP lip screw #8 × 2in                    axis Yd  pierces no structural member @ (1826,25,230)  [OK] #8 × 2in wood screws (90031A205) from the EP backboard's back into the edge of an 18mm ply side lip — ply is not in the structural-member list
   FLOATING  EP clip screw #14 (cross-member)         axis Yd  pierces no structural member @ (1850,105,1430)  [OK] #14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)
   FLOATING  EP clip screw #14 (lip)                  axis X   pierces no structural member @ (1830,85,1413)  [OK] #14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)
+  FLOATING  EP clip screw #14 (fascia)               axis Yd  pierces no structural member @ (1850,113,885)  [OK] #14 × 3/4in (90190A313) through a 1×1×3/16in angle clip into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)
+  FLOATING  Contactor block screw #8 × 1-1/4in       axis Yd  pierces no structural member @ (1990,16,565)  [OK] #8 × 1-1/4in (90031A201) from the EP backboard's back into the 18mm ply contactor block — ply is not in the structural-member list; 13.75mm bite, tip inside the block
+  FLOATING  Contactor tee-nut M6 barrel              axis Yd  pierces no structural member @ (1989,25,532)  [OK] captive tee-nut set flush in 18mm ply (EP backboard, contactor block), which is not in the structural solid set
+  FLOATING  IP65 box screw M6 × 25                   axis Yd  pierces no structural member @ (1900,13,1200)  [OK] M6 × 25 through the fuse box's back and 3 washers into a tee-nut in the 18mm EP backboard — ply is not in the structural-member list; tip inside the ply
+  FLOATING  IP65 box tee-nut M6 barrel               axis Yd  pierces no structural member @ (1900,7,1200)  [OK] captive tee-nut set flush in 18mm ply (EP backboard, contactor block), which is not in the structural solid set
   FLOATING  Inverter foot screw #6 × 5/8in           axis Yd  pierces no structural member @ (2049,13,252)  [OK] #6 × 5/8in (91070A252) through the Inverter foot into the 18mm ply EP backboard — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)
   FLOATING  MPPT foot screw #6 × 5/8in               axis Yd  pierces no structural member @ (1852,114,1440)  [OK] #6 × 5/8in (91070A252) through the MPPT foot into the 18mm ply cross-member — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)
   FLOATING  Ceiling trunk screw #12 1 (into the top  axis Yd  pierces no structural member @ (420,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
@@ -116,7 +90,7 @@ grip-bolt orientation/grip flags: 59  (0 OPEN, 59 sanctioned)  (EDGE = hole < 1.
   FLOATING  Ceiling trunk screw #12 9 (into the top  axis Yd  pierces no structural member @ (4530,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 10 (into the top axis Yd  pierces no structural member @ (5044,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 11 (into the top axis Yd  pierces no structural member @ (5558,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
-  FLOATING  Riser trunk screw #14 1 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1402)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
+  FLOATING  Riser trunk screw #14 1 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1452)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
   FLOATING  Riser trunk screw #14 2 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1552)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
   FLOATING  Fan B (intake) tee-nut M8 barrel         axis Yd  pierces no structural member @ (6,416,585)  [OK] captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set
   FLOATING  Cage roof rivet                          axis X   pierces no structural member @ (-850,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt

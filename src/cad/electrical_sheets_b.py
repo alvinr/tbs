@@ -16,7 +16,7 @@ FAR_Y = D.IN_Y + D.HOOD_D
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE = 9, "ELECTRICAL & SYSTEMS"
+    SHEETS, TITLE = 10, "ELECTRICAL & SYSTEMS"
     DOC = "TBS-ELEC · Electrical & Systems"
 
 
@@ -130,11 +130,11 @@ def sheet6():
     w.lead(em.MC4_MINUS_Y, em.MC4_BUS_Z0 + 24, r, y + 105, "PV− busbar → MPPT", color=GREEN)
     w.lead(D.IN_Y + 40, ez, r, y + 58, "E-stop contact body\n(beyond)", color=RED)
     w.lead(D.IN_Y + 72, mz - D.STUD_IN, r, y + 138, "M6 hood rod, bolted through\nthe plate and the hood's back,\nwasher + nyloc nut at each", color=C_DIM)
-    s.text(r, y + 10, "cables enter the hood from\nbelow and through its side:\nCHARGER, CCT E (inverter), MPPT", fs=6.2, color=C_DIM)
+    s.text(r, y + 10, "cables enter the hood from below;\nonly PV+ comes through its side", fs=6.2, color=C_DIM)
     w.dh(D.SKIN, D.FACE_Y, y - 21, f"{fmt_mm(t.PWR_PANEL_BOX_D)} RECESS", ref=D.RIM[2], above=False)
     w.dh(D.IN_Y, FAR_Y, y - 21, f"{fmt_mm(D.HOOD_D)} HOOD", ref=pz, above=False)
     w.dv(x2 + 103, pz, mz, f"{fmt_mm(D.PH)} PLATE", ref=FAR_Y, right=True)
-    w.lead(em.cct_e_ac_points()[-3][1], em.cct_e_ac_points()[-3][2] + 10, r, y + 26, "Cct E AC line, up from\nthe inverter", color=ORANGE)
+    w.lead(em.wire_points("120V")[-3][1], em.wire_points("120V")[-3][2] + 10, r, y + 26, "Cct E AC line, up from\nthe inverter", color=ORANGE)
     schematic(s, 60, 44)
     s.notes(["NOTES",
              f"1. Deepest device (shore-inlet cover, {fmt_mm(t.PWR_PANEL_PROUD)}) ends {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the skin: within the ISO envelope.",

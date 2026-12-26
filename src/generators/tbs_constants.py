@@ -1503,11 +1503,11 @@ CABLE_CLIP_SHIM_MIN = 6.0   # a cable P-clip standing further than this off its 
 EP_COL_W     = 400                         # EP column width (mm), 2026-12-11 widened 340 → 400 for working room (right edge X2229)
 assert EP_W == EP_COL_W
 EP_POST_Z    = 520                         # contactor bottom Z: over the inverter's terminals (Z416), right of the battery stack
-CONTACTOR_X  = EP_X + 150                  # contactor left edge X — overhangs the 29mm stack↔inverter cable gap so the + link rises straight in
+CONTACTOR_X  = EP_X + 150                  # contactor left edge X
 SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H = 105, 60, 190   # Victron Blue Smart IP65 12/15 (eng-specs/Folder-A5-Blue-Smart-IP65-Charger-120V…pdf): 60 × 105 × 190mm
 SHORE_CHG_X, SHORE_CHG_Z = EP_X + 6, BA_STACK_TOP + 14 + BA_POST_CLR   # over the stack, 50mm above pack 2's posts
 assert EP_X + 6 <= BA_X and BA_X + BA_W < INVERTER_X and INVERTER_X + INVERTER_W <= EP_X + EP_COL_W - 6, "stack + inverter must sit between the EP side lips"
-EP_NEG_LANE_X = EP_X + EP_COL_W - 29       # battery − 2/0 riser: right edge of the column, outside the IP65 box (X≤+296)
+EP_NEG_LANE_X = EP_X + EP_COL_W - 29       # the inverter − lead's drop, at the column's right edge
 EP_DISC_Z    = 1080                        # fascia switch row Z — main · PV · Cct-E · pumps in start-up order, chest height
 PV_DISC_Z    = EP_DISC_Z - 35               # PV array-disconnect mount Z (its body is centred at PV_DISC_Z + 35 = the row)
 EP_CTRL_FACE_YD = EP_FACE_YD + 100         # 118 — EP access-panel (fascia) front face Yd: the E-stop + switches mount here (wired from behind)
@@ -1544,12 +1544,16 @@ SOLAR_REST_LOW_X0  = 3225    # both rails start here — right of the vertical b
 # Sizes only; positions computed in the builder. Consumed by generate_electrical_model.py.
 ENCL_SHELL_D   = 165     # ghosted IP65 enclosure depth into the container (Yd, mm)
 IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65 box 290×190×140mm (Amazon B08282SQPT), mounted wide
-IP65_ENCL_X = 6                  # left edge, from EP_X — just inside the 18mm plywood side lip (lip interior = EP_X+6 .. EP_X+334)
-IP65_ENCL_Z0 = EP_H_LO + 15      # 1165 — bottom; clears the disconnect row (tops ≤ Z1129) and holds the fuse block / busbars / charge fuse (Z1190–1350)
-IP65_ENCL_YD = EP_FACE_YD + 12   # 30 — back face, on the EP plywood
+IP65_ENCL_X = 51                 # left edge, from EP_X: the 120V line, the E-stop link and the solar cable to the charger pass between it and the shelf-side lip
+IP65_ENCL_Z0 = EP_H_LO + 30      # 1180 — bottom: room over the fascia top (Z1145) for the floor glands
+IP65_WASHER_N = 3                # M6 × Ø18 washers behind each corner of the box
+IP65_WASHER_OD = 18
+IP65_WASHER_T = 1.6              # filter-washer, nominal (1.4–1.8mm)
+IP65_ENCL_YD = EP_FACE_YD + IP65_WASHER_N * IP65_WASHER_T   # 22.8 — back face, on the washers
+IP65_SCREWS = tuple((EP_X + IP65_ENCL_X + x, IP65_ENCL_Z0 + z) for x in (20, IP65_ENCL_W - 20) for z in (20, IP65_ENCL_H - 20))   # the box's 4 M6 × 25 into tee-nuts in the backboard (hole pattern ASSUMED: drilled to suit)
 # The box's removable internal back plate carries the fuse block, both busbars and the charge fuse; nothing is screwed
 # through the box wall. Plate size, thickness and standoff are ASSUMED (measure on arrival).
-IP65_PLATE_YD = EP_FACE_YD + 25  # 43 — plate front face (Yd): the 5026, the 5005 and both busbars seat on it
+IP65_PLATE_YD = IP65_ENCL_YD + 13   # 35.8 — plate front face (Yd): the 5026, the 5005 and the (−) busbar seat on it
 IP65_PLATE_T = 2                 # plate thickness
 IP65_PLATE_INSET = 5             # plate edge inset from the box's outer faces (X and Z)
 # Ceiling-circuit wall riser: the circuits leave the 5026 as a ribbon behind the battery − cable, out through glands in
@@ -1557,7 +1561,7 @@ IP65_PLATE_INSET = 5             # plate edge inset from the box's outer faces (
 # WALL (behind the MPPT) into the ceiling trunk — never a free span in the air.
 EP_RISER_X = EP_X + 205                                  # vertical trunk centerline X (right of fuse F, left of the Cct E AC riser)
 EP_RISER_W, EP_RISER_D = 25, 40                          # trunk X width × Yd depth (the ceiling trunk's 40×25 section)
-EP_RISER_JOG_Z = IP65_ENCL_Z0 + IP65_ENCL_H + 7          # cables cross the box top at this Z, back to the wall
+EP_RISER_JOG_Z = 1412                                    # cables cross from their box-top glands (24mm tall) to the riser from this Z up, behind the MPPT cross-member
 EP_RISER_Z1 = TOP_RAIL_Z0 - 40                           # 2288 — riser top, under the near top side rail: the cables leave its open top and bend forward under the rail into the ceiling trunk
 # Ceiling cable trunk (40×25 PVC) on the NEAR top side rail's inner face: base against the rail (Yd30), 25 deep, 40 tall,
 # fixed through its base into the closed tube with #12 drilling screws (no hole in the wall or roof sheet). It sits 5mm
@@ -1573,6 +1577,7 @@ assert CEIL_TRUNK_Z0 - (FP_RAIL_ZC_TOP + FP_RAIL_WEB / 2) >= 5    # clear of the
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
 MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
 CABLE_8AWG_R = 0.22 * 25.4 / 2   # 2.79 — 8 AWG battery wire radius: McMaster 6948K891 / 6948K892, 0.22in OD (Cct-E inverter feed)
+CABLE_2_0_BEND = 78              # tightest bend allowed in it, centerline (mm): 5 × its outside diameter
 CABLE_2_0_R = 0.61 * 25.4 / 2    # 7.75 — 2/0 battery wire radius: McMaster 6948K851 / 6948K831, 0.61in OD (eng-specs)
 ANL_BLK_L, ANL_BLK_W, ANL_BLK_H = 114.3, 38.1, 41.87   # Blue Sea 5005 ANL fuse block + cover: 4.500 × 1.500 × 1.649in (eng-specs/5005.jpg)
 ANL_STUD_PITCH = 61.72          # 5005 stud centers, 5/16in-18 (M8) studs (eng-specs/5005.jpg)
@@ -1587,8 +1592,10 @@ FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8, "SC": 10}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch; SC = the shore-charger INPUT, its 20A fuse protecting the factory lead. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
-BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top 0.75mm under the box's outer top
-BUSBAR_DX = 15                                     # both bars' −X end, from EP_X
+BUSBAR_NEG_DX, BUSBAR_POS_DX = 283, 319            # both bars stand upright at the box's main-switch end: center X from EP_X; the (+) bar lines up with the main switch's load stud
+BUSBAR_DZ = 63                                     # their bottom end above EP_H_LO (Z1213): clear of the floor glands' nuts
+BUSBAR_POS_SPACER = 20                             # the (+) bar stands on 20mm spacers, so the straight 2/0 main feed clears the fascia's back
+
 BUSBAR_HOLE_PITCH = 133.35                         # the 2 mounting holes ("for #10 screws") c/c, both bars (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_HOLE_INSET = (BUSBAR_L - BUSBAR_HOLE_PITCH) / 2   # 10.8 — hole center from each end
 # Stud positions are scaled off the plan views (not dimensioned): 2301 at 2.39 px/mm puts both 1/4in studs 26mm in from the
@@ -1604,10 +1611,20 @@ BUSBAR_BODY_INSET = 18                             # raised stud body ends this 
 M5_PAN_HEAD_D, M5_PAN_HEAD_H = 9.5, 3.5
 M5_WASHER_OD, M5_WASHER_T = 10, 1
 M5_NYLOC_AF, M5_NYLOC_H = 8, 5
-BUSBAR_SCREW_L = 16             # flange 6.4 + plate 2 + washer 1 + nyloc 5 = 14.4 → 2 threads past the nut. A ×20 would stand 5.6mm past it
+BUSBAR_STUD_PROUD = 14           # the 1/4in studs over the bar's face (ASSUMED: measure)
+BUSBAR_POS_SPACER_D = 10         # round spacer, clear hole for M5
+BUSBAR_SCREW_L_POS = 35         # (+) bar: flange 6.4 + spacer 20 + plate 2 + washer 1 + nyloc 5 = 34.4
+BUSBAR_SCREW_L = 16             # (−) bar: flange 6.4 + plate 2 + washer 1 + nyloc 5 = 14.4 → 2 threads past the nut. A ×20 would stand 5.6mm past it
                                 # and reach the box back (the plate sits ~10mm off it); use ×20 only if the flange measures over 6.5mm
 # Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:
 M6006_FACE, M6006_BODY_D, M6006_KNOB_L = 74.93, 45.58, 38.76   # square face · body depth · knob proud of the body
+M6006_HOLE_D = 67                # front-panel mounting: the round hole in the fascia (data sheet)
+M6006_SCREW_P = 55.25            # its 4 corner screws, #10 × 1in, c/c both ways (data sheet)
+M6006_FLANGE_T = 12              # front flange at the screw holes, ASSUMED (scaled): measure on delivery
+M6006_REAR_D, M6006_STUD_YD = 24, 33   # its body behind the panel's face (scaled off the data sheet) · a cable's center on its studs, back from that face (ASSUMED: measure)
+M6006_STUD_L = 40                 # its rear studs' length (scaled off the data sheet: measure)
+M6006_STUD_DX = 22.7             # its 3/8in studs, each side of center
+WS10_D, WS10_L, WS10_HEAD_D, WS10_HEAD_H = 4.83, 25.4, 9.5, 3   # #10 × 1in Phillips pan-head wood screw (head: no wider than this)
 # EP fascia switch row (2026-12-11), one row in START-UP order read left → right facing the board (= −X): 1 main disconnect,
 # 2 PV disconnect, 3 Cct-E (cooler) disconnect, 4 Cct-C master pump switch (Blue Sea 6010 dual-circuit — the same m-Series body);
 # shut down 4 → 1. The E-stop sits alone below the row. Four 74.93mm bodies on a whole-mm pitch (≈20mm clear between
@@ -1623,7 +1640,8 @@ M6006_DIAL_D, M6006_PADDLE_W = 50, 16                          # knob dial Ø + 
 DISCONNECT_D = M6006_FACE                                       # face size the 2D panel sheets draw
 CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 95.25, 51.56, 138.94  # Blue Sea ML-RBS 7700 (eng-specs/7700_7702_7622_7623.jpg), studs down
 MRBF_L, MRBF_W, MRBF_H = 60.9, 20.0, 44.5   # Blue Sea 5191 MRBF holder + 5187 200A fuse (eng-specs/5191.jpg, 5175-5190_Dimensions.jpg): length X · width Yd · stud height
-MRBF_X, MRBF_Z = EP_X + 140, 672            # above the contactor; its + riser at X+170 stays clear of the − riser (X+200)
+MRBF_STUD_IN, MRBF_POST_IN = 14.5, 12.7      # its 3/8in stud from the raised end · its Ø9.5 post hole from the flat end
+MRBF_TURN_DEG = 45                          # on the battery + post, turned this far toward the room: clears the battery shelf's two angles
 
 # ── Plumbing-panel ply (both panels) + the corridor C1 endpoint ───────
 # The corridor plumbing panel's boards (rear panel + pump shirt) are the CPANEL_* constants below
@@ -2397,6 +2415,7 @@ TEENUT_M6_L      = 12.1                                  # M6 pronged tee-nut (9
 SP1_SCREW_ENGAGE = round(SP1_SCREW_L - (STEEL_ANGLE_T + EQPANEL_T - TEENUT_M6_L), 1)     # 9.3 — thread in the tee-nut (mm)
 assert 1.5 * 6 <= SP1_SCREW_ENGAGE <= TEENUT_M6_L, "SP1 screw: thread in the tee-nut / tip inside the ply"
 TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T = 19, 1.2      # 98965A320 flange (datasheet) (mm)
+TEENUT_M6_BARREL_D = 7.5                                  # its barrel (datasheet) (mm)
 TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH = 20, 1.5    # pinhole-wall skid ply: every M6 tee-nut flange counterbored flush in the back face (mm)
 assert TEENUT_M6_CBORE_D > TEENUT_M6_FLANGE_D and TEENUT_M6_CBORE_DEPTH >= TEENUT_M6_FLANGE_T
 # Pinhole-wall skid ply sits hard on the wall's inner flats, and the corrugation phase is unknown until measured, so nothing
@@ -2449,6 +2468,9 @@ EP_STUDS = tuple((x, z) for x, zs in ((CONTAINER_FLAT_X - 2 * CONTAINER_CORR_PIT
 EP_LIP_SCREW_Z = tuple(230 + 186 * i for i in range(8))
 EP_CLIP_L = 50                                    # fascia / cross-member clip length (Z, mm)
 EP_XM_CLIP_Z = (1430, 1530)                       # cross-member clip centers
+EP_FASCIA_CLIP_Z = (885, 1005)                    # fascia clip centers: in the front corners, under the switch flanges
+EP_LIP_FASCIA_D = 30                              # the +X lip runs this much deeper beside the fascia, to carry those clips
+EP_FASCIA_CLR = 1                                 # fascia cut this much short of each lip
 EP_CLIP_SCREW_IN = round((STEEL_ANGLE_T + STEEL_ANGLE_LEG) / 2, 1)   # 15.1 — screw center from the angle's heel, mid-leg
 EP_CLIP_LIP_DZ = 17                               # a clip's 2 lip screws either side of its one cross-member screw
 EP_CLIP_BITE = round(SMS14_L - STEEL_ANGLE_T, 2)  # 14.25 — #14 thread in the ply
@@ -2459,12 +2481,23 @@ WS6_L = 5 / 8 * 25.4                              # 15.9 — #6 × 5/8in rounded
 INV_FOOT_T, MPPT_FOOT_T = 2, 3                    # ASSUMED foot thicknesses
 INV_SCREWS = tuple((INVERTER_X + INVERTER_W / 2 + sx * 83, INVERTER_Z + INVERTER_H / 2 + sz * 83) for sx in (-1, 1) for sz in (-1, 1))   # 5mm slots, 166 × 166mm centers (Victron drawing)
 MPPT_SCREWS = tuple((x, z) for x in (EP_X + 23, EP_X + 193) for z in (EP_H_HI - 120, EP_H_HI - 10))   # ASSUMED: the datasheet doesn't show the holes; mark them from the unit
+# The contactor stands on an 18mm ply block: 4 #8 × 1-1/4in from the backboard's back, then 4 M6 × 25 into tee-nuts in the block's back.
+CONTACTOR_BLOCK = (1977, 516, 102, 148)           # x, z, width, height
+CONTACTOR_YD = EP_FACE_YD + EQPANEL_T             # 36 — the contactor's back
+CONTACTOR_FOOT_T = 6                              # ASSUMED (the drawing gives neither the foot's thickness nor its hole size)
+CONTACTOR_HOLES = tuple((CONTACTOR_X + CONTACTOR_W / 2 + sx * 38.1, EP_POST_Z + CONTACTOR_H / 2 + sz * 57.15) for sx in (-1, 1) for sz in (-1, 1))   # 76.2 × 114.3mm (7700 drawing)
+CONTACTOR_BLOCK_SCREWS = tuple((x, z) for x in (1990, 2063) for z in (565, 614))
+CONTACTOR_TIP_RELIEF = 5                          # the tee-nut holes run on this far into the backboard's face: a thinner foot lets the M6 tips through the block
+assert CONTACTOR_YD + CONTACTOR_FOOT_T + 1.4 - 25 > EP_FACE_YD - CONTACTOR_TIP_RELIEF + 1, "contactor screws bottom in the backboard"
+# The main fuse (5191) bolts to pack 1's + post; the battery shelf has a slot over it, so the nut, cable end and fuse lift off from above.
+BA_SHELF_FUSE_SLOT = (1862, 1912, 49, 149)        # x0, x1, Yd0, Yd1
 assert EP_FACE_YD + min(INV_FOOT_T, MPPT_FOOT_T) + M5_WASHER_T - WS6_L > 1.5, "EP gear screws: tip inside the 18mm ply"
 # One 1in cam-buckle strap round each pack at mid-height, through 2 slots in the backboard; 2mm grooves in the lip and the board's back take its thickness.
 BA_STRAP_W, BA_STRAP_T, BA_STRAP_GROOVE = 25.4, 1.5, 2     # strap thickness ASSUMED
 BA_STRAP_Z = tuple(z + (BA_H_HI - BA_H_LO) / 2 for z in (BA_H_LO, BA_STACK_Z2))     # 266.5, 547.5
 BA_STRAP_SLOT_H = 28
 BA_STRAP_SLOTS = ((BA_X - BA_STRAP_GROOVE, BA_X + 3), (BA_X + BA_PACK_W - 2, BA_X + BA_PACK_W + 3))   # X spans: 1833–1838, 1971–1976
+assert BA_STRAP_SLOTS[1][1] < CONTACTOR_BLOCK[0], "strap slot under the contactor block"
 assert EP_CLIP_BITE <= EQPANEL_T - 3, "EP clip screws: tip at least 3mm inside the 18mm ply"
 assert EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > STEEL_ANGLE_T + 3 and STEEL_ANGLE_LEG - EP_CLIP_SCREW_IN - SMS14_HEAD_D / 2 > 3, "EP clip screw heads on the 1in leg"
 assert EP_CLIP_LIP_DZ - SMS14_HEAD_D > 3 and EP_CLIP_L / 2 - EP_CLIP_LIP_DZ >= 1.3 * SMS14_D, "EP clip screw spacing"
@@ -4174,6 +4207,7 @@ FASTENERS = {
     "91166A270": dict(kind="washer", d=8, od=16, id=8.4, t=(1.4, 1.8)),                # M8 flat, zinc
     "91166A230": dict(kind="washer", d=4, od=9, id=4.3, t=(0.7, 0.9)),                 # M4 flat, zinc
     "93475A250": dict(kind="washer", d=6, od=12, id=6.4, t=(1.4, 1.8)),                # M6 flat, 18-8
+    "91100A150": dict(kind="washer", d=6, od=18, id=6.4, t=(1.4, 1.8)),                # M6 oversized, zinc
     "93475A240": dict(kind="washer", d=5, od=10, id=5.3, t=(0.9, 1.1)),                # M5 flat, 18-8
     "95211A160": dict(kind="washer", d=6, od=18, id=6.4, t=(1.4, 1.8)),                # M6 oversized, 316 — tray seam laps
     "25DK62":    dict(kind="washer", d=16, od=30, id=17, t=(3.0, 3.0)),                # M16 flat (Grainger)

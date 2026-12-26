@@ -156,9 +156,9 @@ def sheet5():
         (t.EP_RISER_X, 1580, "40×25 PVC riser trunk,\nbehind the MPPT, then up\nthe wall → ceiling: Cct\nA, B, C, D, F", GREY),
         (D.X1 - 5, 1300, "18mm side lip", PLYC),
         (D.ESTOP[0], D.ESTOP[1], "interior E-stop\non its steel plate", RED),
-        (t.EP_NEG_LANE_X, 850, "(−) 2/0 riser", C_OUT),
+        (em.wire_points("battery -")[-2][0], 850, "battery − 2/0", C_OUT),
         (em.INV_FUSE_X0 + 20, 780, "40A ANL 5005,\nCct E", "#127A66"),
-        (t.MRBF_X + 50, t.MRBF_Z + 20, "MRBF 200A", RED),
+        (em.EP_FASCIA_X0 + em.EP_FASCIA_W - 8, t.EP_FASCIA_CLIP_Z[0], "fascia clips, 4:\nscrews from the room", GREY),
         (t.INVERTER_X + 170, 520, "Cct E − return,\n8 AWG", "#127A66"),
         (*t.INV_SCREWS[3], "#6 × 5/8in screw +\nM5 washer, each foot", GREY)], ha="right", fs=6)
     v.dv(x - 42, t.BA_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.BA_H_LO), ref=D.X1)
@@ -190,8 +190,8 @@ def sheet5():
     d.see()
     d.hidden("box", color="#4A6A86")
     labels(d, True)
-    for z, q in ((t.BUSBAR_POS_DZ, "+"), (t.BUSBAR_NEG_DZ, "−")):
-        d.text(em.BUS_X0 + t.BUSBAR_L / 2, t.EP_H_LO + z + t.BUSBAR_H / 2, q, fs=9, bold=True, bg=True)
+    for tag, q in (("+", "+"), ("-", "−")):
+        d.text(em.BUS_AT[tag][0], em.BUS_Z0 + 78, q, fs=9, bold=True, bg=True)
     d.text(em.RM_X0 + t.RELAY_MOD_W / 2, em.RM_Z0 + t.RELAY_MOD_H / 2, "RELAYS D·F", fs=6, bold=True, bg=True)
     for c in t.FUSEBLK_SLOT:
         fx, _, fz = em.FUSE_POS[c]
@@ -202,25 +202,26 @@ def sheet5():
         (2090, 1355, f"IP65 enclosure (DC\nterminals) {t.IP65_ENCL_W}×{fmt_num(t.IP65_ENCL_H)}×{fmt_mm(t.IP65_ENCL_D)}\nstainless", GREY),
         (em.PV_DROP_X, 1220, "PV+ in, 10 AWG", LUG),
         (2081, 1235, "60A charge fuse,\nBlue Sea 5005\n(MPPT → batt)", GREY),
+        (em.BUS_AT["+"][0], 1225, "+ / − busbars (2301 /\n2303), upright (Detail 1)", RED),
         (D.X1 - 30, 1130, "fascia, 18mm", PLYC)], ha="right", fs=6)
     WS.column(d, x2 + 206, [
         (1860, 1520, "MPPT on the\ncross-member", GREY),
-        (em.BUS_X0 + 6, t.EP_H_LO + t.BUSBAR_POS_DZ + 16, "+ / − busbars (2301 / 2303):\n2× M5×16 pan head each\n(Detail 1)", RED),
-        (em.FUSE_POS["A"][0], 1282, "A·B out the top edge as\na ribbon (D·F via the\nrelays); − returns", C_OUT),
+        (em.EP_GLANDS["B +"][2], t.IP65_ENCL_Z0 + t.IP65_ENCL_H + 10, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top, one\nper cable (Sheet 10)", C_OUT),
         (em._FBLK_X0 + 4, 1240, "Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots (7 used) ·\n2× + stud", GREY),
-        (em.FUSE_POS["C1"][0], 1166, "C1·C2 out the\nbottom edge", CC),
+        (em.FUSE_POS["C1"][0], 1166, f"C1·C2; {sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in\nthe floor (Sheet 10)", CC),
         (em.MSW_X + 20, 1112, "fascia switch row in\nstart-up order: 1 main ·\n2 PV · 3 Cct-E · 4 pumps\n(shut down 4→1)", RED)], fs=6)
 
     s.table(x2 - 40, 107, [0, 14, 60, 80, 102], ["POS", "CIRCUIT", "FUSE", "WIRE", "LOAD"], [[a, b, c, e, f"{q:g} W"] for a, b, c, e, q in FUSES], pitch=4.8, fs=6.2, w=120)
     s.text(x2 - 40, 110.5, "FUSE SCHEDULE — BLUE SEA 5026", fs=7.4, bold=True, va="bottom")
-    px, pz = em.BUS_X0 + t.BUSBAR_HOLE_INSET, t.EP_H_LO + t.BUSBAR_POS_DZ + t.BUSBAR_H / 2
+    px, pz = em.BUS_AT["+"][0], em.BUS_Z0 + t.BUSBAR_HOLE_INSET
     q = s.view(434, 69, 36, 32, 1, 6 + t.EP_FACE_YD, pz - 16, None, look="left")
     s.text(452, 106, "DETAIL 1 — BUSBAR SCREW (1:1)", fs=6.6, bold=True, ha="center")
-    q.cut(px, [p.key for p in parts if p.key.startswith(("plate", "Busbar (+)"))], fasteners=False)
+    q.cut(px, [p.key for p in parts if p.key.startswith(("plate", "bus-spacer", "Busbar (+)"))], fasteners=False)
     VS.pins(q, "Busbar (+) screw")
-    q.lead(29 + t.EP_FACE_YD, pz + 10, 476, 97, "busbar base", fs=6)
-    q.lead(24 + t.EP_FACE_YD, pz - 12, 476, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
-    q.lead(33 + t.EP_FACE_YD, pz, 476, 84, "M5×16 zinc pan\nhead; washer +\nnyloc behind", fs=6)
+    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + 4, pz + 10, 476, 97, "busbar base", fs=6)
+    q.lead(t.IP65_PLATE_YD + 10, pz + 5, 476, 91, f"spacer {fmt_mm(t.BUSBAR_POS_SPACER)}", fs=6)
+    q.lead(t.IP65_PLATE_YD - 1, pz - 12, 476, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
+    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + t.BUSBAR_FLANGE_T + 2, pz, 476, 82, f"M5×{t.BUSBAR_SCREW_L_POS} zinc pan\nhead ((−) bar:\n×{t.BUSBAR_SCREW_L}, no spacer)", fs=6)
     rx, rz = em.RM_X0 + t.RELAY_CX[0], em.RM_TOP + t.RELAY_TAB_L - t.RELAY_TAB_HOLE_IN
     q = s.view(434, 28, 36, 30, 1, 80 + t.EP_FACE_YD, rz - 19, None, look="left")
     s.text(452, 62, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")
@@ -229,20 +230,21 @@ def sheet5():
     q.lead(103 + t.EP_FACE_YD, rz - 4.5, 476, 36, f"{t.RELAY_PACKER_N} M5 washers\npack it out", fs=6)
     q.lead(108 + t.EP_FACE_YD, rz + 1, 476, 50, "#6 × 5/8in screw,\nM5 washer", fs=6)
     s.notes(["NOTES",
-             "· Feed: Battery (+) → 200A MRBF → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
+             "· Feed: 200A MRBF main fuse on the battery + post → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
              "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
              "· Charge: PV array → MPPT 100/50 → busbars. Ratings per Sheet 1. Reach-optimized, on a plywood backboard cut from the chem-shelf sheet.",
              "· Cct E: 6006 disconnect (3rd in the row) + 40A 5005 ANL below the fascia → inverter, 8 AWG.",
              f"· Backboard on the wall's inner flats: {len(t.EP_STUDS)}× M6 × 30 CD weld studs (X{t.EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[0][0])}; X{t.EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[-1][0])}), {fmt_dia(t.WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
              f"· Side lips: {len(t.EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(t.EP_LIP_SCREW_Z[0])} up at {fmt_mm(t.EP_LIP_SCREW_Z[1] - t.EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
              f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(t.EP_CLIP_L)}, in the corners behind it at Z{t.EP_XM_CLIP_Z[0]} and {t.EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
-             f"· Battery shelf on two angles of the same stock: {fmt_mm(t.BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(t.BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
-             f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front."],
+             "· 2× 100Ah Mini packs, stacked (pack 2 on a ply shelf). The backboard is notched over the walkway cantilever's wall plate.",
+             f"· Battery shelf on two angles of the same stock: {fmt_mm(t.BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(t.BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all."],
             ["MOUNTING",
              "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",
-             f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×16 zinc pan head through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
-             f"· The fascia and the MPPT cross-member span the side lips and seat {fmt_mm(D.REBATE)} into each; the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
-             "· 2× 100Ah Mini packs, stacked (pack 2 on a ply shelf). The backboard is notched over the walkway cantilever's wall plate.",
+             f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads (Detail 1) through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
+             f"· The MPPT cross-member seats {fmt_mm(D.REBATE)} into each side lip; the fascia sits between them on 4 clips (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
+             f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
+             f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
              "· Board positions are the 3D model's; the wall is left out of the section."])
     return s
 

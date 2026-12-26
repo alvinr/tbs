@@ -77,8 +77,8 @@ STEPS = [
         lambda: _join(cp.equipment(boards=("near", "near-upper")), cp.rear_panel(part="clips"), cp.plumbing(part="corridor", tote_side=("without", TOTES)), cp.drains_ports(tote_side=("without", TOTES)),
                       pw.kit(part="recycle", ibc3_cap_split=True), pw.kit(part="waste"), pw.skid_plumbing(part="merge"),
                       pw.panel_power(include_switch=False, part="corridor"))),
-    (1, "1.5", "P1 Fan A",         "Fan A (exhaust) + its Cct-A electrical run to the EP drop + far pump-run support boards",  # before the far IBCs bury it; Cct-A pre-run down the pinhole wall to the EP drop (EP in Phase 4).  The FAR-wall support board (DV-01/P-02/P-01 risers) reveals here, one click after its risers
-        lambda: _join(em.fans(which="A"), ov.fan_wiring(which="A", a_to_ep=True), cp.support_boards(sides=("far", "far-upper")))),
+    (1, "1.5", "P1 Fan A",         "Fan A (exhaust) + its Cct-A cable to the ceiling trunk above the riser, left coiled there + far pump-run support boards",  # before the far IBCs bury it; the cable goes down the riser in 4.3.  The FAR-wall support board (DV-01/P-02/P-01 risers) reveals here, one click after its risers
+        lambda: _join(em.fans(which="A"), ov.fan_wiring(which="A"), cp.support_boards(sides=("far", "far-upper")))),
     (1, "1.6", "P1 IBC-4",         "IBC-4 (Waste, far column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + waste-merge cap inflow, bushings, flex jumpers",   # [1.6] the runs under the upper pallet can't go in once Blue #2 is stacked
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="far-bottom"), ib.top_caps(fitted=cp.CAP_FITTED, fitted_out=cp.CAP_FITTED_OUT, cols="far-bottom"), cp.plumbing(part="corridor", tote_side=("only", ("IBC-4",))),
                       cp.drains_ports(tote_side=("only", ("IBC-4",))))),
@@ -117,8 +117,8 @@ STEPS = [
         lambda: em.external_panel(include_estop=False, include_disconnect=False)),
     (4, "4.2", "P4 Electrical Panel",  "Interior EP + E-stop + PV disconnect + cables + batteries + inverter",  # first click: interior core, links, E-stop, PV disconnect, batteries, Cct-E inverter
         lambda: _join(em.ep_interior(external_links=True), em.external_estop(), em.pv_disconnect())),
-    (4, "4.3", "P4 Corridor Wiring",   "Connect Cct-C corridor wiring to the EP (EP drop)",  # [4.3] the corridor run was pre-installed to the pinhole wall in Phase 1; this closes the EP drop
-        lambda: pw.panel_power(include_switch=False, part="ep_link")),
+    (4, "4.3", "P4 Corridor Wiring",   "Connect the Cct-C corridor wiring and Fan A's Cct-A cable to the EP (down the riser)",  # [4.3] the corridor run was pre-installed to the pinhole wall in Phase 1; this closes the EP drop
+        lambda: _join(pw.panel_power(include_switch=False, part="ep_link"), em._run("A", em.LOADS["A"], part="riser"))),
     (4, "4.4", "P4 Lights",            "Lights",                                 # [4.4]
         lambda: ov.lighting_wiring()),
     (4, "4.5", "P4 Wiring + Fit-out",  "Fan B + its Cct-B wiring + shelf",  # [4.5] (Fan A + Cct-A in Phase 1; external cooler/solar excluded)

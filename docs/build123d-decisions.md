@@ -623,7 +623,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 8 clips cut from 1×1×3/16in angle, 50mm long and tapped M6, each on the lip's inside face with 2 #14 × 3/4in screws (`pclip-screws`). M6×25 pan-head screws (`panel-machine-screws`) go through the fascia and cross-member from the front, 4 each.
 - **Load:** A 200N pull on a switch handle is 50N per screw.
 - **To buy:** None: 0.4m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`), which has over 0.8m spare.
-- **Now:** the cross-member is built your way: four 50mm angle clips behind it, screwed through the steel into the ply. The fascia is not built yet.
+- **Now:** built. The cross-member is on four clips behind it; the fascia is on four in its front corners, between the lips. All of them take #14 × 3/4in screws straight into the plywood, so nothing is tapped. **Taking the fascia off, fully wired:** no clip or screw head touches a switch or a cable. Take out the 8 lip screws, open the fuse box and unbolt the main feed at the (+) busbar: that cable is one straight 160mm piece and holds the fascia. The fascia then comes about 90mm forward on its other cables, far enough to undo them.
 - **Fascia, decided:** 4 clips in the front corners, all screws turned from the room. The far-side lip gets 30mm deeper beside the fascia, and the fascia is cut to fit between the lips. Clips behind it would be hidden, but once the panel is wired, cables and the charger block their screws and the fascia could not come off.
 
 ### 60. Battery shelf
@@ -660,7 +660,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). An 18mm plywood block behind it, held by 4 #8 × 1-1/4in screws from the back of the board. The contactor bolts to the block with 4 M6×25 pan-head screws into M6 tee-nuts (`tnut-m6`) set in the block's back. It ends up 3mm further out than drawn.
 - **Load:** The stiff 2/0 cables decide this one, not the weight, so it gets M6 bolts rather than wood screws. The drawing doesn't give the foot's hole size or thickness: check that M6 fits on delivery.
 - **To buy:** None.
-- **Now:** stopped on a clash. The block has to run to X2079 to hold the tee-nuts, and the inverter's 120V cable (X2082, 14mm thick) and one of its clips pass there. Moving that cable 10mm clears it. Your Y stands; it gets built together with the cable routes in 94.
+- **Now:** built, with the 120V cable moved clear.
 
 ### 64. Solar controller (MPPT)
 
@@ -682,7 +682,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Measure first:** the data sheet does not give the thickness of the switch's front flange at the screw hole. Scaled from its drawing it is about 12mm, which makes 1in right: 13mm of the screw goes into the 18mm fascia. If you measure under 8mm, use 3/4in; over 14mm, use 1-1/4in. Check too that the hole is flat and not countersunk.
 - **Load:** Hand loads only.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/65-battery-switch-screws.png`
-- **Now:** nothing changed yet. Your Y stands; it gets built together with 94, because the large holes need today's cables moved first.
+- **Now:** built. The 16 screws and the flange thickness are still to come from you and the switch.
 
 ### 66. Fuse box (IP65)
 
@@ -691,7 +691,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Bring it back to 4.8mm off the board: 3 Ø18 washers (`filter-washer`) behind each corner, with the listed M6×25 screws and tee-nuts. The washers keep the screw tips inside the board. Seal the four holes in the box.
 - **Load:** Light: a few newtons per screw.
 - **To buy:** None: 12 washers from the 100-pack.
-- **Now:** nothing changed yet. The fixing stands; the box's place and all its cable routes are now in 94, which replaces the earlier proposal here.
+- **Now:** built, in the place 94 gives it.
 
 ### 67. Upper spine to the rear panel
 
@@ -768,7 +768,7 @@ Each has a before/after picture; the path is under *Details*.
 - **If you say no to 94:** the earlier version stands, with the link crossing above the board at 1,860mm.
 - **To buy:** None expected.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/74-estop-solar-cables.png`
-- **Now:** nothing changed yet.
+- **Now:** built. The hood's side has one hole, for solar +.
 
 ### 75. Fan A's cable at the electrical backboard
 
@@ -779,7 +779,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). The cable goes down inside the riser and no clip moves. In step 1.5 it is run to the ceiling trunk above the riser and left coiled there, with about 1.5m spare. It goes down in phase 4, when the board and riser are up. Step 1.5 of the construction report gets that wording.
 - **To buy:** None.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/75-fan-a-cable.png`
-- **Now:** nothing changed yet.
+- **Now:** built, and step 1.5 and 4.3 of the construction report say it.
 
 ### 76. Walkway arm back plates against the lower totes
 
@@ -798,7 +798,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) as proposed; (b) raise them 78mm like the far ones: the front one would land behind the BV-02 window with no board to bolt to.
 - **Recommendation:** (a). Move the pair from height 1,275mm to 1,450mm, above the pallet and the window. The tote's cage bars, which are only partly drawn, end 2.5mm inside the pallet's edge: keep the upper totes 5mm off the posts so all four brackets clear them.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built: the pair is at height 1,450mm.
 
 ### 78. Slot strip at the transport eye
 
@@ -1109,7 +1109,7 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **With 96:** the main fuse moves to the battery, so the table's second cable runs from the contactor to the main switch, at 112mm, and battery + to contactor bends at 83mm. Nothing else here changes.
 - **To buy:** four 20mm spacers and two longer M5 screws for the + busbar.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/94-fuse-box-and-cables.png`
-- **Now:** nothing changed.
+- **Now:** built, with every wire on the board routed one by one and checked with its real bends. Three things differ from the text above: the bonding wire has its own gland, so there are 22 (11 floor, 11 top; 5 of 3/8in); six top glands sit 8mm further from the wall than first drawn, clear of the back plate; and the bonding wire goes out through the top to bare wall just above the board.
 
 ### 95. Power panel: joining the solar cables
 
@@ -1167,7 +1167,7 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Measure on delivery:** how far the battery's posts stand above or below its top, and the height of the fuse holder's cap. Neither maker's sheet gives them.
 - **To buy:** nothing. The copper bar (`contactor-mrbf-link`, $7.44) comes off the list. The cable ends stay the same six.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/96-main-fuse-contactor.png`
-- **Now:** nothing changed.
+- **Now:** built. The battery + to contactor bend is 80mm, not 83mm: the cable end at the contactor sits a little lower than I had it. The limit is 78mm.
 
 ### 97. Pipes across the walkway arm, with real elbows
 
@@ -1304,7 +1304,7 @@ The fixes belong on `tidy-up`.
 | E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
 | E80 | `generate_electrical_model.py:106`, white light cables | Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
 | E81 | `generate_electrical_model.py`, ceiling cables | The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |
-| E82 | `generate_electrical_model.py`, thin wires at the fuse box | Two pairs drawn through each other: the D and F returns (2.6mm), and the relay ground through the charge line (1.2mm). Move one of each pair a few millimeters |
+| E82 | `generate_electrical_model.py`, thin wires at the fuse box | **Fixed with decision 94.** Two pairs drawn through each other: the D and F returns (2.6mm), and the relay ground through the charge line (1.2mm). Move one of each pair a few millimeters |
 | E83 | `generate_pinhole_water_panel.py`, `panel_power()` | **P-04's cable is drawn branching off the corridor pumps' feed in the ceiling. The report gives it its own fuse (C2) and its own cable from the master switch.** P-02 is drawn tapped off one shared cable down the panel; the report gives each corridor pump its own from the distribution block |
 | E84 | `generate_electrical_model.py:1552`, solar cables | Drawn as one coiled + and − pair, wound through each other. The parts list has six straight cables, a pair per panel. Goes with decision 93 |
 | E85 | `generate_electrical_model.py`, `solar_array()` | The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
@@ -1312,10 +1312,10 @@ The fixes belong on `tidy-up`.
 | E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
 | E88 | Solar cables inside the power panel | Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them: decision 95 |
 | E89 | Solar + cable, power panel to the switch | Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable |
-| E90 | All four thick (2/0) battery cables | Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that; similar cable needs 78 to 116mm.** New routes for all four: decision 94 |
-| E91 | Pump wires C1 and C2, fuse box to the pump switch | Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
-| E92 | Copper bar, battery contactor to main fuse | Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** The reports also put this fuse on the battery post, not up there: decision 96 |
-| E93 | Solar charger, battery − wire | In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
+| E90 | All four thick (2/0) battery cables | **Fixed with decision 94.** Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that; similar cable needs 78 to 116mm.** New routes for all four: decision 94 |
+| E91 | Pump wires C1 and C2, fuse box to the pump switch | **Fixed with decision 94.** Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
+| E92 | Copper bar, battery contactor to main fuse | **Fixed with decision 96.** Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** The reports also put this fuse on the battery post, not up there: decision 96 |
+| E93 | Solar charger, battery − wire | **Fixed with decision 94.** In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
 
 ## What is done
 

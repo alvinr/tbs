@@ -26,6 +26,8 @@ import check_interference as I
 
 BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
 CONTACTS = [                                                  # (part, part, why it is meant)
+    (r"^Cct C feed \(EP", r"^Cct C return, pump cable breakout", "one 4-core cable: the return leaves its jacket in the fuse box"),
+    (r"^Cct E \+ feed", r"^Main feed", "both land on the (+) busbar's lowest stud"),
     (r"^(Container |Cargo door|ISO 1161)", r"^(Container |Cargo door|ISO 1161)", "the container itself, one welded shell with its own doors"),
     (r"^Weld WW[12]$", r"^(Weld WW3$|Transition plate weld|(Standard|Widened) wall bracket, gusset)", "the beads meet in the corner; each is drawn full length"),
     (r"^Weld WW6$", r"^Floor-leg arm", "the bead on its own joint"),
@@ -71,14 +73,10 @@ CONTACTS = [                                                  # (part, part, why
 MERGE = "fixed on tidy-up, comes with the merge"
 CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)", "D": r"^Circuit D (ceiling|drop|feed)", "F": r"^Circuit F (ceiling|drop|feed)"}
 WAITING = [                                                   # (part, part, decision)
-    (r"^(E-stop parallel link|PV- feed \(MC4)", r"^Power-panel cover hood", "decision 74"),
     (r"^Evap Cooler", r"^PV cord", "decision 93"),
-    (r"^(Circuit |Cct C|Cct E [-+] |Charge line|Relay coil|Battery − cable|Main feed|Shore charger|5026 neg stud|\(\+\) busbar ->)", r"^IP65 enclosure \(body\)", "decision 94"),
     (r"^Cct C branch P-02", r"^Cct C bus", "drawing error E83: each pump has its own cable from the distribution block"),
     (r"^Cct C branch P-04", r"^Cct C feed", "drawing error E83: P-04 has its own cable from the master switch"),
     *((CCT[a], CCT[b], "drawing error E81: ceiling cables drawn 4mm apart at one height; in the trunk they lie loose") for a, b in ("AB", "AC", "AD", "AF", "BC", "BD", "BF", "CD", "CF", "DF")),
-    (r"^Circuit D return", r"^Circuit F return", "drawing error E82: two thin wires drawn through each other"),
-    (r"^Charge line", r"^Relay coil ground", "drawing error E82: two thin wires drawn through each other"),
     (r"^PV cord", r"^PV cord", "drawing error E84: one coiled pair stands for six straight cables"),
     (r"^Solar Panel", r"^Tilt Frame", "drawing error E85: the frame is a block-in, not the bought kit"),
     (r"^Evap Cooler", r"^Evap Cooler", "drawing error E86: the overview draws the cooler twice"),

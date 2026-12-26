@@ -729,8 +729,7 @@ def panel_power(include_switch=True, part="all"):
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg if it is in the way
         hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
-    head = [(fx, fy, fz), (fx, em.C_FEED_YD, fz), (em.C_FEED_X, em.C_FEED_YD, fz),
-            *em.riser_points(em.C_FEED_X, em.C_FEED_YD, "C1", em.C_FEED_JZ)]   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, up through the IP65 box top and the wall riser into the ceiling trunk
+    head = em.pump_feed_head()
     nh = len(head)
     feed = head + [(pwr_edge_x, TY, TZ),
             (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # along the trunk to the clear drop lane, +Yd to the block Yd, DROP to under the rail

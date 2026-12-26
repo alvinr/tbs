@@ -843,8 +843,8 @@ def draw_sheet2():
     ax.add_patch(mpatches.Rectangle((ix(pw.P04_BODY_X - 50), OY + wt + pw.SROW_YD - 30), 100, 60, fc=C_CCT_C2, ec=C_OUT, lw=0.8, zorder=6))
     leader(ax, ix(pw.P04_BODY_X), OY + wt + pw.SROW_YD + 30, ix(pw.P04_BODY_X) + 200, OY + wt + 760,
            "P-04 tray drain (Cct C2)\nfilter skid", fs=6.0, color=C_CCT_C2)
-    plan_run([(p[0], p[1]) for p in em.cct_e_ac_points()], "#E8884A", lw=1.6)   # E: inverter AC line → external-panel GFCI
-    ax.plot([ix(em.cct_e_ac_points()[-1][0]), DUCT_CX], [OY + wt / 2, OY + wt / 2], color="#E8884A", lw=1.6, ls="--", zorder=5)   # GFCI → cooler cord (outside)
+    plan_run([(p[0], p[1]) for p in em.wire_points("120V")], "#E8884A", lw=1.6)   # E: inverter AC line → external-panel GFCI
+    ax.plot([ix(em.wire_points("120V")[-1][0]), DUCT_CX], [OY + wt / 2, OY + wt / 2], color="#E8884A", lw=1.6, ls="--", zorder=5)   # GFCI → cooler cord (outside)
     for x_end, yd_end, _ in em.SAFE_ENDS:                    # D / F fixtures: a drop off the trunk to each
         plan_run([(x_end, em.CCT_TRUNK_YD["D"]), (x_end, yd_end)], em.CCT["D"][0], lw=1.4)
     for x_end, yd_end, _ in em.LED_ENDS:
@@ -1272,7 +1272,7 @@ def draw_sheet3():
                  fc="#404848", ec=C_OUT, lw=1.0, zorder=6))
     ax.text(wx(INVERTER_X + INVERTER_W / 2), INVERTER_Z + INVERTER_H / 2, "INV\n(Cct E)", ha="center", va="center",
             fontsize=5.5, color="white", fontweight="bold", zorder=7)
-    _ac = em.cct_e_ac_points()
+    _ac = em.wire_points("120V")
     ax.plot([wx(q[0]) for q in _ac], [q[2] for q in _ac], color="#E8884A", lw=1.8, zorder=7)
     ax.text(wx(_ac[-1][0]) - 25, PWR_PANEL_Z - 20, "120V AC line\n→ panel GFCI", ha="right", va="top", fontsize=5.5, color="#E8884A", zorder=7)
 
@@ -1763,11 +1763,8 @@ def draw_sheet5():
     from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     import calculate_energy_budget as _eb
-    from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
-                               FUSEBLK_W, BUSBAR_L, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT,
-                               BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, MRBF_X, MRBF_Z, MRBF_L, INVERTER_X,
-                               INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z,
-                               CONTACTOR_W, CONTACTOR_H, MRBF_H)
+    from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H, FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT, BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, INVERTER_X, INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, CONTACTOR_W, CONTACTOR_H, CONTACTOR_BLOCK, BA_SHELF_FUSE_SLOT, IP65_SCREWS, IP65_WASHER_N, M6006_HOLE_D, M6006_SCREW_P, MRBF_POST_IN, MRBF_STUD_IN, EP_CLIP_SCREW_IN, EP_FASCIA_CLIP_Z, EP_LIP_FASCIA_D, EQPANEL_T, STEEL_ANGLE_LEG, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER
+    import generate_electrical_model as em
     R = mpatches.Rectangle
     # letter, circuit name, fuse, wire, load, color (= 3D model CCT color)
     CIRCUITS5 = [
@@ -1802,17 +1799,22 @@ def draw_sheet5():
         ax.text(_bx + BA_PACK_W / 2, _z + (BA_H_HI - BA_H_LO) * 0.8, _lb, ha="center", va="center",
                 fontsize=5.2, color="white", fontweight="bold", zorder=5)
     ax.add_patch(R((_bx, BA_STACK_Z2 - BA_SHELF_T), BA_PACK_W, BA_SHELF_T, fc="#D9B77E", ec=C_OUT, lw=0.7, zorder=4))
-    leader(ax, _bx + 5, (BA_H_LO + BA_H_HI) / 2, LCX, 440, "2× 100Ah Mini packs, stacked\n(pack 2 on a ply shelf)", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, _bx + 5, (BA_H_LO + BA_H_HI) / 2, LCX, 330, "2× 100Ah Mini packs, stacked\n(pack 2 on a ply shelf)", fs=5.6, color=C_DIM, ha="right")
     # ── Shore charger over the stack ──
     ax.add_patch(R((SHORE_CHG_X - EP_X, SHORE_CHG_Z), SHORE_CHG_W, SHORE_CHG_H, fc="#2E7D5A", ec=C_OUT, lw=0.9, zorder=4))
     ax.text(SHORE_CHG_X - EP_X + SHORE_CHG_W / 2, SHORE_CHG_Z + SHORE_CHG_H / 2, "SHORE\nCHARGER\n12/15", ha="center", va="center", fontsize=4.6, color="white", fontweight="bold", zorder=5)
-    # ── Contactor + MRBF (over the inverter) ──
+    # ── Contactor on its ply block (over the inverter) + the main fuse on battery 1's + post ──
     _cx = CONTACTOR_X - EP_X
+    _kx, _kz, _kw, _kh = CONTACTOR_BLOCK
+    ax.add_patch(R((_kx - EP_X, _kz), _kw, _kh, fc="#D9B77E", ec=C_OUT, lw=0.7, zorder=3.8))
     ax.add_patch(R((_cx, EP_POST_Z), CONTACTOR_W, CONTACTOR_H, fc="#C42B1C", ec=C_OUT, lw=0.9, zorder=4))
     ax.text(_cx + CONTACTOR_W / 2, EP_POST_Z + CONTACTOR_H / 2, "CONT.", ha="center", va="center", fontsize=4.5, color="white", fontweight="bold", zorder=5)
-    _mx = MRBF_X - EP_X
-    ax.add_patch(R((_mx, MRBF_Z), MRBF_L, MRBF_H, fc="#222222", ec=C_OUT, lw=0.8, zorder=4))
-    ax.text(_mx - 4, MRBF_Z + MRBF_H / 2, "MRBF", ha="right", va="center", fontsize=4.3, color=C_OUT)
+    leader(ax, _kx - EP_X + 3, _kz + _kh - 3, LCX, 640, "Contactor on an 18mm ply block: 4× M6×25 into tee-nuts;\nblock 4× #8 × 1-1/4in from the board's back", fs=5.6, color=C_DIM, ha="right")
+    _fx, _, _fz = em.FUSE_STUD
+    _s0, _s1 = BA_SHELF_FUSE_SLOT[:2]
+    ax.add_patch(R((em.BATTERY_POS[0] - EP_X - MRBF_POST_IN, BA_H_HI), _fx - em.BATTERY_POS[0] + MRBF_POST_IN + MRBF_STUD_IN, _fz - BA_H_HI - 8, fc="#222222", ec=C_OUT, lw=0.8, zorder=4.6))
+    ax.add_patch(R((_s0 - EP_X, BA_STACK_Z2 - BA_SHELF_T), _s1 - _s0, BA_SHELF_T, fc="white", ec=C_OUT, lw=0.6, ls=(0, (3, 1.5)), zorder=4.3))
+    leader(ax, em.BATTERY_POS[0] - EP_X, BA_H_HI + 8, LCX, 385, "200A MRBF main fuse, on the battery + post;\nit lifts out through the slot in the shelf", fs=5.6, color="#8B1A1A", ha="right")
     # ── Inverter beside the stack, terminals up ──
     _ix = INVERTER_X - EP_X
     ax.add_patch(R((_ix, INVERTER_Z), INVERTER_W, INVERTER_H, fc="#404848", ec=C_OUT, lw=1.0, zorder=4))
@@ -1822,16 +1824,25 @@ def draw_sheet5():
     from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX
     dz = EP_DISC_Z
     _h6 = DISCONNECT_D / 2                                # Blue Sea 6006: square body + rotary knob (dial + paddle)
+    ax.add_patch(R((em.EP_FASCIA_X0 - EP_X, em.EP_FASCIA_Z0), em.EP_FASCIA_W, em.EP_FASCIA_H, fc="#EFE0C2", ec=C_OUT, lw=0.8, zorder=3.9, alpha=0.6))
+    for _x, _d in ((em.EP_PLY_X0 + EQPANEL_T, 1), (em.EP_PLY_X1 - EQPANEL_T, -1)):        # the fascia's front clips
+        for _z in EP_FASCIA_CLIP_Z:
+            ax.add_patch(R((min(_x, _x + _d * STEEL_ANGLE_LEG) - EP_X, _z - EP_CLIP_L / 2), STEEL_ANGLE_LEG, EP_CLIP_L, fc="#B0B0B8", ec=C_OUT, lw=0.6, zorder=6.4))
+            ax.add_patch(mpatches.Circle((_x + _d * EP_CLIP_SCREW_IN - EP_X, _z), 5, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=6.5))
+    leader(ax, em.EP_PLY_X0 + EQPANEL_T + 8 - EP_X, EP_FASCIA_CLIP_Z[0], LCX, 812, "Fascia: 4 clips in its front corners (also Z{}),\n2 screws to the lip + 1 to the fascia, all from the room".format(EP_FASCIA_CLIP_Z[1]), fs=5.6, color=C_DIM, ha="right")
 
     def _m6006(cx, cz):
         ax.add_patch(R((cx - _h6, cz - _h6), DISCONNECT_D, DISCONNECT_D, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
+        ax.add_patch(mpatches.Circle((cx, cz), M6006_HOLE_D / 2, fc="none", ec=C_OUT, lw=0.5, ls=(0, (3, 1.5)), zorder=5.7))
+        for a in (-1, 1):
+            for b in (-1, 1):
+                ax.add_patch(mpatches.Circle((cx + a * M6006_SCREW_P / 2, cz + b * M6006_SCREW_P / 2), 3.5, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=5.8))
         ax.add_patch(mpatches.Circle((cx, cz), M6006_DIAL_D / 2, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=5.5))
         ax.add_patch(R((cx - M6006_PADDLE_W / 2, cz - M6006_DIAL_D / 2), M6006_PADDLE_W, M6006_DIAL_D, fc="#A81A22", ec=C_OUT, lw=0.5, zorder=5.6))
     _m6006(EP_MAIN_DX, dz)
     ax.text(EP_MAIN_DX, dz - _h6 - 4, "MAIN DISC.", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=8, bbox=LBL_BG)
     _m6006(MSW_DX, MSW_BOX_ZC)                            # master pump switch: Blue Sea 6010 dual circuit (same m-Series body)
     ax.text(MSW_DX, MSW_BOX_ZC - _h6 - 4, "PUMPS", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=8, bbox=LBL_BG)
-    msw_x, msw_w, msw_h = MSW_DX - _h6, 2 * _h6, _h6         # body left edge / width; feed lands on its top (from the row)
     _pvx = PV_DISC_X - EP_X
     _m6006(_pvx, PV_DISC_Z + 35)
     ax.text(_pvx, PV_DISC_Z + 35 - _h6 - 4, "PV DISC.", ha="center", va="top", fontsize=4.4, color="#D43A2F", fontweight="bold", zorder=6)
@@ -1845,13 +1856,13 @@ def draw_sheet5():
 
     # ── IP65 enclosure (fuse block 5026 + busbars + charge fuse) at chest height ──
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
-    leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H, LCX, 1410, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H, LCX, 1410, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless,\n4× M6×25 into tee-nuts, {IP65_WASHER_N} washers behind each corner", fs=5.6, color=C_DIM, ha="right")
+    for _x, _z in IP65_SCREWS:
+        ax.add_patch(mpatches.Circle((_x - EP_X, _z), 6, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=7))
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
-    import generate_electrical_model as em
-    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L, M6006_FACE
-    from tbs_constants import (RELAY_CX, RELAY_TAB_W, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_PACKER_N, M5_WASHER_OD, M5_PAN_HEAD_D,
-                               BUSBAR_DX, BUSBAR_HOLE_INSET, BUSBAR_HOLE_PITCH, BUSBAR_POS_STUD_INSET, BUSBAR_NEG_STUDS, BUSBAR_SCREW_L)
+    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
+    from tbs_constants import RELAY_CX, RELAY_TAB_W, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_PACKER_N, M5_WASHER_OD, M5_PAN_HEAD_D, BUSBAR_HOLE_INSET, BUSBAR_HOLE_PITCH, BUSBAR_SCREW_L
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
@@ -1875,18 +1886,24 @@ def draw_sheet5():
     for q in em.POS_STUDS:
         ax.add_patch(Circle((q[0] + ox, q[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
     top = IP65_ENCL_Z0 + IP65_ENCL_H
-    for c in ("A", "B"):                                  # + ribbon off the top-edge screws, to the box-top glands
-        pts = [q for q in em.up_head(c) if q[2] <= top + 1] + [(em.RIB_X[c], em.RIB_YD, top)]
-        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol[c], lw=1.1, zorder=7)
-    for pts in em.return_points().values():                # − returns onto the negative-bus screws
-        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#202020", lw=0.6, ls=(0, (3, 1)), zorder=7)
-    for nm, pts in em.shore_lead_points().items():          # shore charger's factory leads → slot 10 + the − bus
-        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#C0392B" if "red" in nm else "#202020", lw=0.9, zorder=7)
+    for _nm, (_side, _size, _x, _) in em.EP_GLANDS.items():   # one gland per cable: floor and top
+        _r, _, _h = em.GLAND_SIZE[_size]
+        ax.add_patch(R((_x + ox - _r, IP65_ENCL_Z0 - _h if _side == "floor" else top), 2 * _r, _h, fc="#5A5A5A", ec=C_OUT, lw=0.4, zorder=6.8, alpha=0.8))
+
+    def wire(key, lw=0.9, zorder=7, **kw):                # a cable exactly as the 3D model routes it
+        pts = em.wire_points(key)
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=kw.pop("color", em.EP_WIRES[key][4]), lw=lw, zorder=zorder, **kw)
+    for c in "ABDF":                                      # + to the riser (D and F by way of the relays), − returns dashed onto the − bus
+        wire(c, color=ccol[c], lw=1.0)
+        wire(c + " -", color="#202020", lw=0.6, ls=(0, (3, 1)))
+    for c in "DF":
+        wire(c + " feed", color=ccol[c], lw=1.0)
+    for c in ("shore +", "shore -", "5026 -", "5026 +", "charge +", "charge bus", "charge -", "bond", "relay ground"):
+        wire(c)
     ax.add_patch(R((em.INV_FUSE_X0 + ox, em.INV_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # Cct E: 5005 below the fascia, 6006 on it
-    _h6e = M6006_FACE / 2
-    ax.add_patch(R((em.INV_DISC_CX - _h6e + ox, em.INV_DISC_CZ - _h6e), M6006_FACE, M6006_FACE, fc="#D43A2F", ec=C_OUT, lw=0.7, zorder=5))
-    for pts in em.cct_e_pos_points().values():
-        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol["E"], lw=1.1, zorder=7)
+    _m6006(em.INV_DISC_CX + ox, em.INV_DISC_CZ)
+    for c in ("inverter +", "inverter link", "inverter out", "inverter -"):
+        wire(c, color="#202020" if c.endswith("-") else ccol["E"], lw=1.1, zorder=4.8)
     leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, 900, "Cct E: 6006 disconnect (3rd in the row)\n+ 40A 5005 ANL below the fascia → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
     ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS\nD·F", ha="center", va="center", fontsize=4.0,
@@ -1899,20 +1916,18 @@ def draw_sheet5():
            "Relays D·F: one tab each, #6 × 5/8in screw + M5 washer\ninto the MPPT cross-member ({} M5 washers pack it out)".format(RELAY_PACKER_N),
            fs=5.6, color=C_DIM, ha="right")
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1287, "A·B out the top edge as a ribbon\n(D·F via the relays on the MPPT cross-member);\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
-    bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
-    ax.add_patch(R((BUSBAR_DX, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
-    ax.add_patch(R((BUSBAR_DX, bbn), BUSBAR_L, BUSBAR_H, fc="#2C2C2C", ec=C_OUT, lw=0.7, zorder=4))
-    ax.text(BUSBAR_DX + BUSBAR_L / 2, bbp + BUSBAR_H / 2, "+", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
-    ax.text(BUSBAR_DX + BUSBAR_L / 2, bbn + BUSBAR_H / 2, "−", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
-    for bz0, nst in ((bbp, [BUSBAR_POS_STUD_INSET, BUSBAR_L - BUSBAR_POS_STUD_INSET]), (bbn, BUSBAR_NEG_STUDS)):
-        for hx in (BUSBAR_HOLE_INSET, BUSBAR_L - BUSBAR_HOLE_INSET):     # M5 pan heads in the #10 mounting holes
-            ax.add_patch(Circle((BUSBAR_DX + hx, bz0 + BUSBAR_H / 2), M5_PAN_HEAD_D / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=5))
-        for sx_ in nst:                                                   # 1/4in studs
-            ax.add_patch(Circle((BUSBAR_DX + sx_, bz0 + BUSBAR_H / 2), 3.2, fc="#B0B0B0", ec=C_OUT, lw=0.4, zorder=5))
-    leader(ax, BUSBAR_DX + BUSBAR_HOLE_INSET, bbp + BUSBAR_H / 2, LCX, 1343,
-           f"+ / − busbars (2301 / 2303): 2× M5×{BUSBAR_SCREW_L} pan head each\nthrough the #10 holes + the box back plate", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.EP_GLANDS["B +"][2] + ox, top + 9, LCX, 1500, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top: A·B + and all − returns, relay feeds,\npump cable, relay ground, bonding wire", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.EP_GLANDS["shore -"][2] + ox, IP65_ENCL_Z0 - 9, LCX, 1135, f"{sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in the floor: main feed, battery −, inverter ±,\ncharger ±, shore ±, C1 · C2 and the pump cable", fs=5.6, color=C_DIM, ha="right")
+    for tag, col in (("+", "#C0392B"), ("-", "#2C2C2C")):  # the busbars stand upright
+        bx = em.BUS_AT[tag][0] + ox
+        ax.add_patch(R((bx - BUSBAR_H / 2, em.BUS_Z0), BUSBAR_H, BUSBAR_L, fc=col, ec=C_OUT, lw=0.7, zorder=4))
+        ax.text(bx, em.BUS_Z0 + BUSBAR_L / 2, {"+": "+", "-": "−"}[tag], ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
+        for hz in (BUSBAR_HOLE_INSET, BUSBAR_L - BUSBAR_HOLE_INSET):      # M5 pan heads in the #10 mounting holes
+            ax.add_patch(Circle((bx, em.BUS_Z0 + hz), M5_PAN_HEAD_D / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=5))
+        for z_ in em.BUS_STUD_Z[tag]:                                     # 1/4in studs
+            ax.add_patch(Circle((bx, z_), 3.2, fc="#B0B0B0", ec=C_OUT, lw=0.4, zorder=5))
+    leader(ax, em.BUS_AT["-"][0] + ox, em.BUS_Z0 + BUSBAR_L - BUSBAR_HOLE_INSET, LCX, 1320,
+           f"+ / − busbars (2301 / 2303), upright, 2 screws each:\nM5×{BUSBAR_SCREW_L_POS} on {fmt_mm(BUSBAR_POS_SPACER)} spacers (+), M5×{BUSBAR_SCREW_L} (−)", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.CHG_FUSE_X0 - EP_X, em.CHG_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # 5005 on the box back plate
     leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + 10, LCX, 1185, "60A charge fuse, Blue Sea 5005 (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
 
@@ -1925,11 +1940,11 @@ def draw_sheet5():
     ax.text(60, eh1 + 36, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
 
     # ── ceiling-circuit wall riser: out the IP65 box-top glands, back across the box top, up a 40×25 PVC trunk
-    #    on the wall (behind the MPPT — hidden) to the ceiling trunk ──
+    # ── Cable riser: on the wall (behind the MPPT, hidden) to the ceiling trunk ──
     _rx0, _rz0 = EP_RISER_X - EP_X - EP_RISER_W / 2, EP_RISER_JOG_Z + 10
     ax.add_patch(R((_rx0, _rz0), EP_RISER_W, eh1 + 60 - _rz0, fc="#E8E8E8", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=2.5))
     varrow(ax, _rx0 + EP_RISER_W / 2, eh1 + 40, eh1 + 85, col=C_OUT, lw=1.0)
-    ax.text(_rx0 + EP_RISER_W + 8, em.RM_Z0 - 17, "40×25 PVC riser trunk\n→ Cct A, B, C, D, F", ha="left", va="center",
+    ax.text(_rx0 + EP_RISER_W + 8, eh1 + 78, "40×25 PVC riser trunk\n→ Cct A, B, C, D, F", ha="left", va="center",
             fontsize=4.4, color=C_DIM, zorder=6, bbox=dict(fc="white", ec="none", pad=0.5))
 
     # ── backboard → wall: weld-stud positions (behind the gear) ──
@@ -1947,17 +1962,14 @@ def draw_sheet5():
         ax.add_patch(Circle((sx_ + ox, sz_), M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=9))
 
     # ── feed one-line ──
-    _mcx = _mx + MRBF_L / 2
-    for pts, lw in ((em.battery_pos_points(), 1.5), (em.main_feed_points(), 1.3)):   # batt(+) via MRBF → main disc → (+) bus
-        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#8B1A1A", lw=lw, zorder=3)
-    ax.text(_mcx + 12, (MRBF_Z + MRBF_H + em.MAIN_RUN_Z) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
-    ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")
-    for cc in ("C1", "C2"):                                # fuse C1/C2 → master sw
-        pts = em.cct_c_line_points(cc)
-        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color={"C1": C_CCT_C1, "C2": C_CCT_C2}[cc], lw=1.3, zorder=3)
-    _cfx = em.C_FEED_X + ox                               # switched Cct C feed rises in front of the block to the riser
-    ax.plot([msw_x + msw_w / 2, _cfx], [dz + msw_h, dz + msw_h], color=C_CCT_C1, lw=1.4, zorder=7.5)
-    varrow(ax, _cfx, dz + msw_h, eh1 + 18, col=C_CCT_C1, lw=1.4)
+    for c, lw in (("battery +", 2.2), ("contactor out", 2.2), ("main feed", 2.2)):   # battery + post fuse → contactor → main disconnect → (+) busbar
+        wire(c, color="#8B1A1A", lw=lw, zorder=5.2)
+    wire("battery -", color="#202020", lw=2.2, zorder=3.7)
+    for c in ("C1", "C2", "C2 out", "pump feed"):          # fuses C1/C2 → master switch → up through the box to the riser
+        wire(c, color=C_CCT_C2 if c.startswith("C2") else C_CCT_C1, lw=1.2, zorder=4.9)
+    for c in ("120V", "estop trip", "estop link", "PV + in", "PV + out", "PV -"):
+        q = [(x + ox, z) for x, _, z in em.wire_points(c) if z < eh1 + 60]
+        ax.plot(*zip(*q), color=em.EP_WIRES[c][4], lw=0.9, zorder=3.6, ls=(0, (6, 2)))
     ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, eh1 + 62, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
 
     # ── Fuse schedule table (right, same mm coordinate space) ──
@@ -1983,13 +1995,15 @@ def draw_sheet5():
     ax.plot([tx - 20, tx + 790], [botline, botline], color=C_OUT, lw=0.8)
     draw_notes(ax, [
         "NOTES",
-        "· Feed: Battery (+) → 200A MRBF → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
+        "· Feed: Battery (+) post fuse, 200A MRBF → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
         "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
         "· Charge: PV array → MPPT 100/50 → busbars.  Layout mirrors the 3D model; ratings per Sheet 1.",
-        f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2× M5×{BUSBAR_SCREW_L} zinc pan head through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
+        f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
         f"· Backboard on the wall's inner flats: {len(EP_STUDS)}× M6 × 30 CD weld studs (X{EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[0][0])}; X{EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[-1][0])}), {fmt_dia(WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
         f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
         f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}, in the corners behind it at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
+        f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. The switches sit in Ø{M6006_HOLE_D} holes, 4 #10 × 1in screws each on {M6006_SCREW_P}mm centers; pilot the holes.",
+        f"· +X side lip: {fmt_mm(EP_LIP_FASCIA_D)} deeper beside the fascia, for its clips. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
         f"· Battery shelf on two angles of the same stock: {fmt_mm(BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
         f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(BA_STRAP_SLOTS[0][0])}–{fmt_num(BA_STRAP_SLOTS[0][1])} and X{fmt_num(BA_STRAP_SLOTS[1][0])}–{fmt_num(BA_STRAP_SLOTS[1][1])}, {fmt_mm(BA_STRAP_SLOT_H)} tall); {fmt_mm(BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
         "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",

@@ -201,16 +201,20 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 - Victron MPPT controller — on its own forward sub-panel, clear of the fuse-stack risers
 - **PV array disconnect** — DC load-break isolator in the PV path (array → MPPT), wired in-line on the panel (NEC 690.13)
 - Blue Sea 5026 12-circuit fuse block with busbars (7 used: A, B, C1, C2, D, F + the shore-charger input on slot 10 — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
-- Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (on the battery + post, ≤180mm), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
+- Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (bolted straight onto the battery + post, turned toward the room, under a slot in the battery shelf so the fuse lifts out), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
-- **Fixings inside the IP65 enclosure** — the fuse block, charge-line fuse and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. Each busbar ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) takes 2× M5×16 zinc-plated pan head screws (ISO 7045) through its #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery − and inverter − share the (−) bar's +X stud; the 5026 negative link takes its −X stud
+- **IP65 enclosure** — 4× M6×25 screws into tee-nuts in the backboard, with three Ø18 washers behind each corner; seal the four holes. One cable gland per cable: 11 in the floor, 11 in the top. The two busbars stand upright, the (+) one on 20mm spacers so the 2/0 main feed runs straight up into it
+- **2/0 battery cables** — no bend tighter than 78mm (5 × the cable's 15.5mm diameter; the maker of the [6948K851](https://www.mcmaster.com/6948K851/) wire publishes no limit). Crimp the main feed's second lug after its gland is on
+- **Fascia switches** — each Blue Sea m-Series switch sits in a Ø67 hole in the fascia on four #10 × 1in screws; drill pilot holes, only 3mm of plywood is left beside the hole. The fascia sits between the side lips on four angle clips in its front corners: to reach behind it, take out the 8 lip screws and unbolt the main feed at the (+) busbar; the fascia then comes about 90mm forward on its other cables, far enough to undo them
+- **Battery contactor** — on an 18mm plywood block, 4× M6×25 into tee-nuts; the block takes 4× #8 × 1-1/4in screws from the back of the board
+- **Fixings inside the IP65 enclosure** — the fuse block, charge-line fuse and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. The busbars ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) take two zinc-plated M5 pan head screws each (ISO 7045; ×35 through the (+) bar's spacers, ×16 on the (−) bar) through the #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery −, inverter − and charger − each have a stud of the (−) bar; the 5026 negative link and the bonding wire share its top stud
 - **Battery straps and gear screws** — a 1in cam-buckle strap holds each battery pack to the backboard for transport; the inverter and the MPPT screw to the plywood through their feet (Sheet 5: positions, sizes and slots)
 - **Interior E-stop** — the same McMaster 6741K41 button on a 3mm steel plate over a window in the EP fascia, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
 - Shore charger input — 20A fuse in the 5026's slot 10 (§5.3)
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
 
 **Sheet 5 — Main Panel Layout**
-Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimized so every service item is reachable without a stool**: bottom-to-top the stacked battery pair (low, set-and-forget) with the inverter beside it (terminals up) and the contactor, MRBF and shore charger above, a single **fascia switch row** at chest height in start-up order, left to right facing the board (1 main disconnect · 2 PV disconnect · 3 Circuit-E disconnect · 4 Circuit-C master pump switch; shut down 4 → 1), with the interior E-stop alone below it, the Blue Sea 5026 fuse block + +/− busbars in the IP65 enclosure (also chest height), and the MPPT display at the top of the reachable stack. The internal feed one-line is **Battery(+) → 200A MRBF → main disconnect → (+) busbar → fuse stack → circuits** (and the PV-charge path through the MPPT). A fuse schedule lists each position's circuit, rating, wire gauge and load.
+Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimized so every service item is reachable without a stool**: bottom-to-top the stacked battery pair (low, set-and-forget) with the inverter beside it (terminals up), the 200A MRBF fuse on the battery + post, and the contactor and shore charger above, a single **fascia switch row** at chest height in start-up order, left to right facing the board (1 main disconnect · 2 PV disconnect · 3 Circuit-E disconnect · 4 Circuit-C master pump switch; shut down 4 → 1), with the interior E-stop alone below it, the Blue Sea 5026 fuse block + +/− busbars in the IP65 enclosure (also chest height), and the MPPT display at the top of the reachable stack. The internal feed one-line is **Battery(+) → 200A MRBF → contactor → main disconnect → (+) busbar → fuse stack → circuits** (and the PV-charge path through the MPPT). A fuse schedule lists each position's circuit, rating, wire gauge and load.
 
 ![TBS-ELEC Sheet 5 — Main Panel Layout + Fuse Schedule](assets/electrical-sheet5.png)
 
@@ -225,7 +229,7 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 | E | Evaporative cooler **inverter** (12V DC input) — own 5005 40A ANL + 6006 disconnect off the (+) busbar | 40A | 8 AWG | ~1m (busbar → inverter) |
 | E-AC | Inverter 120V AC out → panel cooler outlet | (GFCI at inverter) | 12 AWG (fixed run in trunk) | ~4m |
 | F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m lit, <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A) |
-| — | Main battery fuse | 200A | 2/0 AWG | ~0.5m (battery to busbar) |
+| — | Main battery fuse | 200A | 2/0 AWG | ~1.4m (battery → contactor → main disconnect → busbar) |
 | — | PV array disconnect (load-break isolator) | — | 10 AWG | array → MPPT (at power panel) |
 | — | MPPT charge-line fuse | 60A | 6 AWG | MPPT → battery (~0.5m) |
 | — | E-stop control loop (exterior **+** interior, parallel) | — | 2× 12 AWG | both → ML-RBS trip |
@@ -262,7 +266,7 @@ Scale engineering elevation of the corridor-pump (C1) distribution on the plumbi
 
 ![TBS-ELEC Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)](assets/electrical-sheet4.png)
 
-**Grounding:** the protective ground is **equipotential bonding, not a site earth electrode**. The container steel shell, the inverter and cooler chassis, the AC equipment-ground, and the DC negative are all **permanently bonded to one point** at the main panel (4 AWG green/yellow to the battery-negative busbar). This bonding is what clears a fault — any positive-to-metal or AC-line-to-metal fault becomes a low-impedance short back to that point that opens the fuse or trips the GFCI — and it works **on any surface**, so the system does not depend on a ground driven into the earth (the same way an RV, boat, or portable generator is grounded; see §7.6).
+**Grounding:** the protective ground is **equipotential bonding, not a site earth electrode**. The container steel shell, the inverter and cooler chassis, the AC equipment-ground, and the DC negative are all **permanently bonded to one point** at the main panel (4 AWG green/yellow from the battery-negative busbar to a lug on bare steel of the pinhole wall, just above the backboard). This bonding is what clears a fault — any positive-to-metal or AC-line-to-metal fault becomes a low-impedance short back to that point that opens the fuse or trips the GFCI — and it works **on any surface**, so the system does not depend on a ground driven into the earth (the same way an RV, boat, or portable generator is grounded; see §7.6).
 
 An **8-foot copper earth stake is optional, not a requirement** — its one practical benefit is **static dissipation**: a sun-baked steel box in a dry desert can build a static charge, and bleeding it to earth cuts nuisance zaps and settles less dust on drying prints. It is **not** lightning protection, and it is **not** part of the electrical-safety design (that's the bonding above). It is therefore a **soil-site option**: driven beside the power panel and clamped to the main-panel earth terminal; **on a hard surface (concrete, asphalt), or any deployment where static isn't a concern, it is omitted** — the bonding provides the full fault protection regardless. A convenient existing earth (building ground, grounded metal water pipe) serves in its place ([Operating Manual §1.5.13](operating-manual.md)). When the container is set **directly on bare soil** its own steel corner castings are in contact with earth and bleed static on their own — so even on soil the stake is only worth driving if the container is leveled up on **timber sleepers** ([Operating Manual §1.2.2](operating-manual.md)), which insulate the castings from the ground. Either way the inverter chassis, AC equipment-ground, and cooler ground tie to the same single point.
 
@@ -308,7 +312,8 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead (6 AWG) close to
   the battery protects the charge conductor, which the 200 A main fuse is too large to cover.
 - **Main fuse at the battery terminal** — a terminal-mount MRBF fuse on the battery + post
-  (≤180 mm, per ABYC E-11) protects the main cable along its whole length.
+  (≤180 mm, per ABYC E-11) protects the main cable along its whole length. It bolts straight onto the post, so no
+  battery + cable runs without a fuse.
 - **Battery terminal covers** over both posts/busbar, so a dropped tool cannot bridge them.
 - **Sealed wet-zone connections** — pump circuits in the IBC corridor / tray end use
   sealed Amphenol AT (DT-compatible) 2-pin pairs, one per pump, tinned marine-grade wire,
@@ -373,10 +378,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,551<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,573<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,029<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,051<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

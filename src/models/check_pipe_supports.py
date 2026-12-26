@@ -66,7 +66,9 @@ def build_instrumented():
                           k.get("cutouts") or []))
         return orig_box(name, x, y, z, w, dd, h, color, *a, **k)
 
-    def wrap(name, waypoints, r, color=None, alpha=None, elbow_r=None, n=16, seg=8, mute=0.0):
+    def wrap(name, waypoints, r, color=None, alpha=None, elbow_r=None, n=16, seg=8, mute=0.0, min_bend=None):
+        if min_bend:                                   # a flexible cable: ruby_pipe_run itself refuses a bend under its limit
+            return orig(name, waypoints, r, color, alpha, elbow_r, n, seg, mute, min_bend)
         R = elbow_r if elbow_r is not None else 2.0 * r
         V = []
         for p in waypoints:

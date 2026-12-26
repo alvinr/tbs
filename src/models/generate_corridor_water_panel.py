@@ -1010,6 +1010,7 @@ X1_CROSS_Z = CPANEL_X1_BOARD_TOP_Z + RP    # 2211 — the X1 crossing toward the
 SB_FAR_UP_Z = (1260, math.ceil((X1_CROSS_Z - LC_3225T27["HOLE_C"] + SB_CLIP_SCREW_EDGE_MIN) / 5) * 5)   # 2210 — UPPER far
 #   board — backs the Blue valve-station risers; top past the X1 crossing's clip screws
 SB_FAR_UP_BRK_Z0 = IBC_Z0_TOP + ov.IBC_PALLET_H + 5 + 25   # its lower brackets' center: the board foot sits beside the IBC-2
+SB_NEAR_UP_BRK_Z0 = 1450                                 # near-upper lower L-brackets: above the Blue #1 pallet and the BV-02 window
 #   pallet deck (top Z1310), and the bracket's landing leg behind the ply would cut into it, so those brackets sit 5mm above the deck
 X1_TAB_Z1 = X1_CROSS_Z - RP - 10    # upper spine's riser tab top: just under the X1 crossing's turn
 
@@ -1513,6 +1514,8 @@ def support_board_specs():
             for bz in (z0 + 35, z1 - 35):
                 if side == "far-upper" and bz < SB_FAR_UP_BRK_Z0:
                     bz = SB_FAR_UP_BRK_Z0
+                if side == "near-upper" and bz < SB_NEAR_UP_BRK_Z0:
+                    bz = SB_NEAR_UP_BRK_Z0
                 if side == "near" and SB_NEAR_NOTCH[0] <= px and bz < SB_NEAR_NOTCH[3]:
                     bz = SB_NEAR_NOTCH[3] + 35          # back post: the board starts above the notch
                 brackets.append((px, xdir, bz))

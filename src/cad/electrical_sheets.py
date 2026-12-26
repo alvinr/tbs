@@ -4,6 +4,7 @@
 import electrical_sheets_a as A
 import electrical_sheets_b as B
 import electrical_sheets_c as C
+import electrical_sheets_d as F
 
 GENERATOR = ["generate_electrical_diagram.py", "generate_pinhole_wall_elevation.py"]
-SHEETS = {**A.SHEETS, **B.SHEETS, **C.SHEETS}
+SHEETS = {**A.SHEETS, **B.SHEETS, **C.SHEETS, **F.SHEETS}

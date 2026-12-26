@@ -301,7 +301,7 @@ def _pt_near_box(pt, box, margin):
 # ── centerline geometry (precise pipe-on-pipe crossing detection) ────────────
 # AABB overlap can't tell a real crossing from two parallel neighbours or an end-to-end join, so the
 # pipe-on-pipe pass reduces each pipe leaf to its CENTERLINE and measures the true distance between
-# lines.  Every straight pipe segment is axis-aligned, so its AABB is tight and the centerline exact.
+# lines.  An axis-aligned segment's AABB is tight and its centerline exact; a sloped one uses its drawn axis.
 def _sub(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
 def _add(a, b): return (a[0] + b[0], a[1] + b[1], a[2] + b[2])
 def _scl(a, s): return (a[0] * s, a[1] * s, a[2] * s)
@@ -852,6 +852,16 @@ _SANCTIONED_BOLT = [
      "#6 × 5/8in (91070A252) through the Inverter foot into the 18mm ply EP backboard — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)"),
     ("MPPT foot screw #6", None, "FLOATING",
      "#6 × 5/8in (91070A252) through the MPPT foot into the 18mm ply cross-member — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)"),
+    ("screw #10 x 1in", None, "EDGE",
+     "the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint"),
+    ("Contactor screw M6", "Battery Contactor", "EDGE",
+     "the contactor's own foot holes, 76.2 × 114.3mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint"),
+    ("Contactor block screw #8", None, "FLOATING",
+     "#8 × 1-1/4in (90031A201) from the EP backboard's back into the 18mm ply contactor block — ply is not in the structural-member list; 13.75mm bite, tip inside the block"),
+    ("tee-nut M6 barrel", None, "FLOATING",
+     "captive tee-nut set flush in 18mm ply (EP backboard, contactor block), which is not in the structural solid set"),
+    ("IP65 box screw M6", None, "FLOATING",
+     "M6 × 25 through the fuse box's back and 3 washers into a tee-nut in the 18mm EP backboard — ply is not in the structural-member list; tip inside the ply"),
     ("Skid block back screw #8", None, "FLOATING",
      "#8 × 2in wood screw (90031A205) from the skid ply's back face into a ply-offcut mounting block — ply is not in "
      "the structural solid set; 32.8mm bite in the block (SKID_BLOCK_SCREW_BITE)"),
@@ -1075,7 +1085,9 @@ def main():
     # neighbours + joins, missed thin crossings).
     leaves = [p for p in pipes if is_run(p["n"]) or is_named_run(p["n"])]
     for L in leaves:
-        L["rep"] = rep_of(L)
+        ax_ = _run_axis(L)
+        sloped = ax_ and sum(abs(k) > 0.05 * ax_[3] for k in ax_[1]) > 1     # its box is far wider than the cable: use the drawn axis
+        L["rep"] = ("seg", ax_[0], _add(ax_[0], ax_[1]), ax_[2]) if sloped else rep_of(L)
         L["arrowless"] = not is_run(L["n"])
     junctions = [g for g in data if is_junction(g["n"])]
     JTOL = 20.0   # mm — a run end "abuts" a junction if within this of its fitting body
@@ -1139,7 +1151,7 @@ def main():
             if key not in worst or gap < worst[key][0]:
                 worst[key] = (gap, tuple(round(x) for x in mid), round(d), round(clear))
 
-    corners = butt_corners(pipes, junctions)
+    corners = butt_corners(pipes, junctions + [g for g in data if g["n"].startswith("Lug: ")])   # two cable lugs on one stud are no corner
 
     print(f"pipe-on-pipe crossings={len(worst)}")
     for key in sorted(worst, key=lambda k: worst[k][0]):
@@ -1350,17 +1362,28 @@ def span_pass():
 # This pass tests every straight pipe and cable against the TRUE shape of every part that is not a run itself. Nothing is
 # left out by a word in its name except _RUN_NOT_A_PART (things with no material). Each intended contact is one line of
 # _RUN_CONTACTS with its reason: "end" = allowed only where that straight begins or stops at the part, "thru" = anywhere.
-_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Pull-switch loop|Shore charger [+-]|Fan A (feed|EP drop)|Conduit to Fan)", re.I)
+_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV(?! Array Disconnect)|Bonding wire|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Pull-switch loop|Shore charger [+-]|Conduit to Fan)", re.I)
 _RUN_NOT_A_PART = re.compile(r"\(ghost\)|turn arrow|handle swing \(|clearance hole|label|\(context\)|scale person|depth ref|\(Movement|^Type |^Chemistry Bath$", re.I)
 _RUN_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|dowel)s?\b", re.I)
 _RUN_FITTING = re.compile(r"^(BV|SV|CV|3W|X1 one-way)\b|bulkhead", re.I)
 _RUN_END_MM = 25.0
-_IP65_CABLES = (r"^(Circuit [ABDF] return|Circuit [DF] fuse -> relay|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line|Shore charger [+-] lead"
+_IP65_CABLES = (r"^(Circuit [ABDF] (return|riser drop|feed|\()|Circuit [DF] fuse -> relay|Bonding wire|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line|Shore charger [+-] lead"
                 r"|5026 neg stud|\(\+\) busbar ->|Battery − cable|Main feed|Relay coil ground)")
+_IP65_GLANDS = {     # gland (generate_electrical_model.EP_GLANDS) -> the one cable that may pass through it
+    "main feed": r"^Main feed", "battery -": r"^Battery − cable", "bond": r"^Bonding wire", "inverter +": r"^Cct E \+ feed \(8 AWG, \(\+\)", "inverter -": r"^Cct E - ",
+    "C1": r"^Cct C1 feed", "C2": r"^Cct C2 feed", "pump feed in": r"^Cct C feed", "pump feed out": r"^Cct C feed", "shore +": r"^Shore charger \+", "shore -": r"^Shore charger -",
+    "charge +": r"^Charge line \(MPPT -> charge", "charge -": r"^Charge line \(MPPT - ", "relay ground": r"^Relay coil ground",
+    "A +": r"^Circuit A (\(|\+|riser)", "B +": r"^Circuit B (\(|\+)", **{f"{c} -": rf"^Circuit {c} return" for c in "ABDF"}, **{f"{c} relay": rf"^Circuit {c} fuse" for c in "DF"}}
+_STUD_CABLES = (     # (cable, the stud it ends on)
+    (r"^Battery \+ ", r"^Battery contactor stud"), (r"^Battery \+ link", r"^Main fuse holder stud"), (r"^(Battery \+ cable|Main feed)", r"^Main Disconnect .* stud"),
+    (r"^(Cct C feed|Cct C[12] )", r"^Master pump switch .* stud"), (r"^Cct E \+ ", r"^Inverter disconnect .* stud"), (r"^PV feed", r"^PV Array Disconnect .* stud"),
+    (r"^(Bonding wire|Charge line|Battery − cable|Cct E - |5026 neg stud)", r"^Busbar \(-\) stud"), (r"^(Main feed|Charge line|Cct E \+ |\(\+\) busbar)", r"^Busbar \(\+\) stud"))
 _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
+    *((cable, rf"^IP65 cable gland \S+ (nut )?\({re.escape(own)}\)", "thru", "through its own gland in the fuse box") for own, cable in _IP65_GLANDS.items()),
     (_IP65_CABLES, r"^IP65 enclosure", "end", "enters through its own gland and lands on the 5026, a busbar or the charge fuse inside"),
     (r"", r"^5026 (ring|output) terminal", "end", "crimped into its ring terminal, on its own screw"),
     (r"", r"^Lug: ", "end", "crimped into its lug"),
+    *((cable, stud, "end", "lands on the stud in its lug") for cable, stud in _STUD_CABLES),
     (r"^(Battery − cable|5026 neg stud|Cct E - )", r"^Busbar \(-\)", "end", "lands on a stud of the (−) busbar"),
     (r"^(Charge line|\(\+\) busbar|Main feed|Cct E \+ )", r"^Busbar \(\+\)", "end", "lands on a stud of the (+) busbar"),
     (r"^Cct E AC line", r"^Cct E Inverter", "end", "leaves the inverter's AC terminals"),
@@ -1377,9 +1400,8 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     (r"^ACC-02 -> BV-05", r"^3W-BV-05 ", "end", "made up into BV-05's branch"),
     (r"^DV-01 -> IBC-4 merge", r"^CV-2 ", "thru", "CV-2 sits in this line"),
     (r"^DV-02 waste -> IBC-4", r"^CV-3 ", "thru", "CV-3 sits in this line"),
-    (r"^(Circuit [DF]|Cct C|Fan A |Conduit to Fan|Pull-switch loop)", r"^Cable (riser )?[Tt]runking", "thru", "carried inside the trunking"),
-    (r"^(Circuit [DF]|Cct C|Fan A) ", r"^Riser trunk \d CD weld stud", "thru", "loose in the trunking: the cable lies beside the stud's tip"),
-    (r"^Fan A feed", r"^Conduit to Fan A", "end", "joins the fan's conduit"),
+    (r"^(Circuit [ADF]|Cct C|Conduit to Fan|Pull-switch loop)", r"^Cable (riser )?[Tt]runking", "thru", "carried inside the trunking"),
+    (r"^(Circuit [ADF]|Cct C) ", r"^Riser trunk \d CD weld stud", "thru", "loose in the trunking: the cable lies beside the stud's tip"),
     (r"^BV-05 -> BV-06", r"^(BV-06 |3W-BV-05 )", "thru", "BV-06 sits in this line, which starts at BV-05"),
     (r"^BV-05 fresh supply", r"^3W-BV-05 ", "end", "ends in BV-05"),
     (r"^Brown tap -> P-05", r"^BV-02 ", "thru", "BV-02 sits in this line"),
@@ -1404,11 +1426,6 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     (r"^Spray-bar supply hose", r"^Pole Handle", "end", "the hose starts at the spray bar's pole handle"),
 ]
 _RUN_AWAITING = [   # real clashes found and not yet resolved: (run, part, decision). Printed on every run; delete a line with its fix.
-    (r"^(E-stop parallel link|Cct E AC line|PV feed \(array)", r"^IP65 (enclosure|back plate)", "decisions 65 + 66"),
-    (r"^E-stop parallel link", r"^Cct E AC line P-clip shim", "decisions 65 + 66"),
-    (r"^(E-stop parallel link|PV feed \(MC4)", r"^PV- feed P-clip", "decision 74"),
-    (r"^PV-? ?feed \(MC4", r"^E-stop link P-clip", "decision 74"),
-    (r"^Fan A EP drop", r"^(EP plywood backing panel|PV\+ feed P-clip shim)", "decision 75"),
 ]
 _RUN_OPENING_MM = 1.0    # a run may touch the edge of the opening drilled for it by this much (the model's circles are polygons)
 
@@ -1520,7 +1537,7 @@ def runs_pass():
 _PART_BITE_MM = 1.0
 _PART_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|nyloc|hook)s?\b|\bM\d+\b", re.I)
 _PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on the pattern belongs to it
-    (r"^(5026|Lug: 5026|Lug: battery - on|Fuse |Busbar|Charge-line Fuse|IP65)", "the fuse box: the enclosure is drawn solid, its contents sit inside"),
+    (r"^(5026|Lug: 5026|Lug: .* on the \([-+]\) busbar|Fuse |Busbar|Charge-line Fuse|IP65 (?!cable gland))", "the fuse box: the enclosure is drawn solid, its contents sit inside"),
     (r"^Rod end ", "the rod-end joint: ball, race, body, clevis and pin"),
     (r"^IBC Blue #1 ", "one tote: bottle, cage, pallet and outlet"),
     (r"^IBC Blue #2 ", "one tote: bottle, cage, pallet and outlet"),
@@ -1529,6 +1546,7 @@ _PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on 
     (r"^Corner U-channel 9001K936 ", "one U-channel, drawn as a web and two legs"),
     (r"^Corner rib ", "one angle, drawn as two legs"),
     (r"^Cheek Angle ", "one angle, drawn as two legs"),
+    (r"^Fascia clip ", "one angle, drawn as two legs"),
     (r"^Battery shelf angle ", "one angle, drawn as two legs"),
     (r"^Cross-member clip ", "one angle, drawn as two legs"),
     (r"^Cam latch ", "one latch: head, shank, handle arm and grip"),
@@ -1547,6 +1565,8 @@ _PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on 
     (r"^X\d .*(camlock adapter|dust cap)", "the dust cap closes over the camlock adapter"),
 ]
 _PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
+    (r"^IP65 cable gland", r"^IP65 enclosure", "screwed through the box: body outside, nut inside"),
+    (r"^IP65 cable gland", r"^IP65 cable gland", "a gland's body and its own nut"),
     (r"^Battery \d strap", r"^(EP plywood backing|Plywood side lip)", "webbing runs in its slot and behind the board"),
     (r"^Battery \+ link bar", r"^(Battery Contactor|MRBF Main Fuse)", "bolted to both studs"),
     (r"(Box|box)→frame spacer sleeve", r"^EPDM ", "the sleeve passes through the foam"),
@@ -1556,18 +1576,14 @@ _PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
     (r"^Wheel ", r"^(Processing Tray Floor|Tray Shim Base)", "the bar is drawn 5.5mm low, on a level floor (drawing error E9 in build123d-decisions.md)"),
     (r"^Zip Tie", r"^(Arm Tube|Feed Hose|Zip Tie)", "pulled tight round the hose and tube; the ties each side of the pole joint touch"),
     (r"^Pole Handle", r"^(Feed Hose|Telescoping Pole)", "the pole ends in the handle, and the feed hose starts there"),
-    (r"^(EP access panel|MPPT cross-member)", r"^Plywood side lip", "seated in its rebate"),
+    (r"^MPPT cross-member", r"^Plywood side lip", "seated in its rebate"),
     (r"^(D-Ring Holder|End-wall D-ring|IBC .* cage top rail)", r"^IBC tote strap", "the strap through its ring or over the cage"),
     (r"^Cable Trunking", r"^IBC tote strap", "drawing only: the flat webbing's corner stands 18mm above the cage it lies on"),
     (r"^Guide bracket", r"^Guide pin", "the pin in its bore"),
     (r"^Seat dowel", r"^(Saddle seat|U-rail )", "the dowel in its hole"),
     (r"^ICP-02 Disc", r"^Pinhole aperture", "the aperture is in the disc"),
 ]
-_PART_AWAITING = [   # real clashes found and not yet resolved: (part, part, decision)
-    (r"^IP65 enclosure|^Charge-line Fuse", r"^PV\+ feed P-clip", "decisions 65 + 66"),
-    (r"^Battery Contactor", r"^Cct E AC line P-clip", "decisions 65 + 66"),
-    (r"^IBC Blue #1 pallet deck", r"^Support L-bracket \(near-upper", "decision 77"),
-]
+_PART_AWAITING = []  # real clashes found and not yet resolved: (part, part, decision)
 
 
 def _part_overlap(a, b):
@@ -1936,12 +1952,14 @@ _PLY_NOT_OBSTACLE = ("container", "end wall", "side wall", "pinhole wall", "door
                      "exclusion", "(movement ", "flex jumper",
                      "cargo door leaf")   # the ghosted ISO door leaves are swung open by a DC (closed at its local pose)
 _PLY_SANCTIONED = [   # (solid pattern, ply pattern, reason) — triaged, by design
-    (re.compile(r"^(MPPT cross-member|EP access panel)"), re.compile(r"^Plywood side lip"),
-     "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
-    (re.compile(r"^Plywood side lip"), re.compile(r"^(MPPT cross-member|EP access panel)"),
-     "the EP fascia and the MPPT cross-member are housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^MPPT cross-member"), re.compile(r"^Plywood side lip"),
+     "the MPPT cross-member is housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Plywood side lip"), re.compile(r"^MPPT cross-member"),
+     "the MPPT cross-member is housed 9mm into a rebate in each side lip; the rebate is not modeled"),
     (re.compile(r"^Interior E-stop contact body"), re.compile(r"^EP access panel"),
      "the contact body sits in the fascia's routed E-stop window, behind its steel mounting plate"),
+    (re.compile(r"^(Master pump switch|Main Disconnect|Inverter disconnect|PV Array Disconnect).* body"), re.compile(r"^EP access panel"),
+     "the switch's body sits in its own drilled hole in the fascia"),
     (re.compile(r"^Battery \d strap 1in$"), re.compile(r"^EP plywood backing panel"),
      "the strap lies in a 2mm groove cut across the EP backboard's back and passes through its slots; the groove is not modeled"),
     (re.compile(r"^Cam latch 1619A74 shank"), re.compile(r"^Fixed left ply"),

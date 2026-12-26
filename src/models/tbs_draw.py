@@ -880,11 +880,13 @@ def ruby_component_label(name, text, dx, dy, dz):
 
 
 def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
-                  elbow_r=None, n=16, seg=8, mute=None):
+                  elbow_r=None, n=16, seg=8, mute=None, min_bend=None):
     """Pipe run through axis-aligned `waypoints`: straight segments joined by a
     swept-torus elbow fitting at every interior vertex (short-radius elbow,
     centerline radius = 1x pipe diameter per skill_plumbing_drawing). Direction
-    changes happen only at fittings — no diagonals, no butt corners."""
+    changes happen only at fittings — no diagonals, no butt corners.
+    min_bend: the run is a flexible cable, free to lie at any angle; a bend squeezed by its legs below this centerline
+    radius (mm) is an error."""
     R = elbow_r if elbow_r is not None else 2.0 * r
     V = []
     for p in waypoints:                  # drop repeated waypoints (a zero-length leg has no direction)
@@ -909,6 +911,8 @@ def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
         T = min(T, _vlen(_vsub(V[i], start)),
                 _vlen(_vsub(V[i+1], V[i])) * (1.0 if i + 1 == len(V) - 1 else 0.5))
         Rc = T / math.tan(theta / 2.0)
+        if min_bend and Rc < 0.99 * min_bend:
+            raise ValueError(f"{name}: {Rc:.1f}mm bend at {V[i]}, under the cable's {min_bend:.0f}mm")
         A = _vadd(V[i], _vscale(d_in, -T))
         B = _vadd(V[i], _vscale(d_out, T))
         n_in = _vunit(_vsub(d_out, _vscale(d_in, _vdot(d_out, d_in))))

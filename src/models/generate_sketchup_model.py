@@ -37,7 +37,7 @@ import math
 import argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
-from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, END_WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_FLAT_X, CONTAINER_CORR_PITCH, WALKWAY_BRACKET_XS, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_GASKET_T_INST, PH_INBOARD, PDH_MOUNT_BOLT_L, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
+from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, END_WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_FLAT_X, CONTAINER_CORR_PITCH, WALKWAY_BRACKET_XS, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_GASKET_T_INST, PH_INBOARD, PDH_MOUNT_BOLT_L, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
 from tbs_constants import SHELF_HINGE_BARREL, SHELF_STAY_RISE, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_FRONT_LIP_L, SHELF_END_LIP_L
 
 from tbs_draw import *            # shared drawing/material primitives (Phase 0 extraction)
@@ -528,15 +528,13 @@ def lighting_wiring():
     return '\n'.join(parts)
 
 
-def fan_wiring(which="both", a_to_ep=False):
+def fan_wiring(which="both"):
     """Power conduits to the two ventilation fans — Cct-A rigid run to Fan A (exhaust, far end)
     and Cct-B rigid run + wall box + flexible jumper to Fan B (intake, near end). On its OWN tag
     so the Ventilation scene shows the fan cables without the rest of the Lighting & Wiring.
     `which`: "both" (default), "A", or "B" — the construction model installs Fan A's conduit early
     (with Fan A, before the far IBC column) and Fan B's later. The shared EP feeds are drawn only
-    for "both" (they connect back to the EP, installed in the electrical phase).
-    a_to_ep=True (construction Phase 1, which="A"): also run Cct-A along the pinhole-wall ceiling
-    trunk and DOWN to the EP drop point, so it's pre-run and waiting for the Phase-4 EP."""
+    for "both" (they connect back to the EP, installed in the electrical phase)."""
     parts = []
     cz = C_HGT
     # Conduits to the ventilation fans (orthogonal runs off the ceiling trunking,
@@ -551,20 +549,8 @@ def fan_wiring(which="both", a_to_ep=False):
     #   (perpendicular entry). Rigid all the way — Fan A doesn't move.
     fa_x = (C_LEN - DUCT_DEPTH) + FAN_BODY_D / 2     # fan-body center X (5618)
     fa_top = FAN_A_H + DUCT_HEIGHT / 2               # fan-housing top Z (2300)
-    if which == "A":   # construction phase draws the grey load-side conduit; the overview ("both") uses em._run("A")
-        parts.append(ruby_pipe_run("Conduit to Fan A (exhaust, Cct A)",
-                                   [(fa_x, tya, czr),
-                                    (fa_x, FAN_A_YD, czr),
-                                    (fa_x, FAN_A_YD, fa_top)],
-                                   fcr, color=C_TRUNK))
-    if which == "A" and a_to_ep:
-        # Pre-run Cct-A along the pinhole-wall ceiling trunk from the Fan A tap to the EP column,
-        # then DOWN the pinhole wall to the EP drop point (the EP itself lands in Phase 4).
-        ep_x, ep_yd = em.LOOP_X + 20, fcr + 4          # just +X of the pull-switch loop's wall rise (it runs −X under the rail from there)
-        parts.append(ruby_pipe_run("Fan A feed (Fan A tap -> pinhole-wall trunk to EP, Cct A)",
-                                   [(fa_x, tya, czr), (ep_x, tya, czr)], fcr, color=C_TRUNK))
-        parts.append(ruby_pipe_run("Fan A EP drop (down the pinhole wall to the EP, Cct A)",
-                                   [(ep_x, tya, czr), (ep_x, tya, wdz), (ep_x, ep_yd, wdz), (ep_x, ep_yd, EP_H_HI)], fcr, color=C_TRUNK))   # out of the trunk bottom, back under the rail, down the wall
+    if which == "A":   # construction phase 1: the cable to the ceiling trunk above the riser; it goes down the riser in phase 4 (em._run part="riser")
+        parts.append(em._run("A", em.LOADS["A"], part="trunk"))
     # → Fan B (intake, Cct B): in the NEAR corner by the pinhole wall (rev9/B2 swap).
     #   The rigid conduit taps the ceiling trunking and DROPS STRAIGHT DOWN THE PINHOLE
     #   WALL (Yd≈18) at X≈300 (near the door end, by Fan B) to a wall-mounted electrical

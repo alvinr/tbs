@@ -83,6 +83,7 @@ Each has a before/after picture; the path is under *Details*.
 | 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | |
 | 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | |
 | 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | |
+| 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Raise fan B 250mm, to 950mm above the floor; every angle the rails allow is then clear | |
 
 ### Adopting build123d
 
@@ -1020,7 +1021,7 @@ Each has a before/after picture; the path is under *Details*.
   What stops it is filter F3 with the top forward, and the solar rest rail with the bottom forward. At 28° of swing the film is clear up to 2° of tilt with the top forward and 1° with the bottom forward, so the limit there is no tilt. The table leaves out the two pipes on the walkway deck, which are decision 92. The left side toward the pinhole keeps the rails' own limits at the full-tilt and full-swing corners tested.
 - **Also:** the spray bar's pole and hose must be laid by before the film is tilted.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/90-film-pose-limits.png`
-- **Now:** built. The table is in the film plane report §5 and the manual, step 1.9, and the 3D check now tests every row of it. At 35° of tilt with the bottom forward the limit is 17°, not 18°: the rails stop at 17.5°. **What I said about the left side was wrong:** I had tested only its end positions, and the corner has to pass through fan B's duct to reach some of them. The report and the manual now give the true limits for the left side too. Decision 102 asks whether to move the fan.
+- **Now:** built. The table is in the film plane report §5 and the manual, step 1.9, and the 3D check now tests every row of it. At 35° of tilt with the bottom forward the limit is 17°, not 18°: the rails stop at 17.5°. **What I said about the left side was wrong:** I had tested only its end positions, and the corner has to pass through fan B's duct to reach some of them. The report and the manual now give the true limits for the left side too. They hold in one order, which the manual now gives: tilt first, then swing, and back the other way round. Every step on the way was checked. Decision 102 asks whether to move the fan.
 
 ### 91. Hinged panel: a skin channel touches the hinge bracket welds
 
@@ -1204,7 +1205,7 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 
 - **Without the cover:** the gaps between the pipes are 13mm, smaller than the grating's own holes, but beside them is a pocket of about 70 × 58mm, 27mm deep, where a heel fits and a tool falls through. A foot would also stand on the pipes: 300 lb on one pipe is about 34 to 75MPa, too much for PVC. So the cover is needed. An edge bar is not, as the grating edges lie on the beams.
 - **At the corridor edge,** outside the cover, the two pipes lie in a 59mm gap in the grating with 2 to 8mm beside them. A 3mm rubber strip under them on the beam takes a foot's weight.
-- **Checked:** the new pipes and the cover against every part in the container, and against the film plane in 30 positions. The only part they meet is the mouth board, at the hole that moves.
+- **Checked:** the new pipes and the cover against every part in the container, and against the film plane in 30 positions. Every position on the way to its limits has since been checked too: the lowest corner never comes below 3mm over the deck. Today's pipes are touched by up to 4mm, all four of them. The only part they meet is the mouth board, at the hole that moves.
 - **To buy:** 1/2in Sch-40 PVC, socket ends: 6 × 45° elbow (Charlotte or Spears 417-005) and 6 × 45° street elbow (Spears 427-005), sold singly. In place of 92's 16 elbows. For the cover: one 3/16 × 12 × 12in 6061-T6 plate, the same as the fan plates; a little 1/8in rubber and grip tape. The M6×45 screws and M6 rivet nuts come out of packs already on the list.
 - **Sources:** [Spears Sch-40 fitting dimensions](https://parts.spearsmfg.com/sourcebook/SCH40TECH_40-1_T.pdf), page 32; Charlotte's sheet on file, `eng-specs/charlotte-specs.pdf`.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-pipes-over-arm.png`
@@ -1345,10 +1346,22 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Real or drawing:** Real.
 - **Choices:**
     - (a) Leave the fan and keep the lower limits. They are already in the report and the manual, so the film is safe either way.
-    - **(b) Raise fan B by 110mm**, from 700mm to 810mm above the floor. The bar then passes 7mm under the duct. The plywood band it is bolted to is tall enough.
-- **Recommendation:** (b). It gives the left side back everything the rails allow, except at 40° of tilt with the bottom forward, where the frame touches the fan's body by 3mm at 6° of swing. The fan is not made yet, so it is only a change on paper: the hole in the band, the outside louver, the fan's cable and its drawings.
+    - **(b) Raise fan B by 250mm**, from 700mm to 950mm above the floor. The bar then passes 147mm under the duct.
+- **Recommendation:** (b). It gives the left side back everything the rails allow. The fan is not made yet, so it is only a change on paper: the hole in the band, the outside louver, the fan's box and cable, and its drawings.
+- **Why 950mm:** I first proposed 810mm. The bar clears there, but at 40° of tilt with the bottom forward the film's frame still touches the fan's body. Heights tried, at the closest film position:
+
+| Fan center above the floor | Frame to fan |
+|---|---|
+| 810mm | touches by 3mm |
+| 850mm | just touching |
+| 870mm | 2.6mm |
+| 910mm | 5.9mm |
+| **950mm** | **12.5mm** |
+| 1,010mm | 20.3mm |
+
+- **How high can it go?** To about 1,050mm, where the duct's flange reaches the wood strip along the top of the plywood band. At 950mm it ends 107mm below that strip, and 20mm to the side of the nearest steel tab.
 - **To buy:** none.
-- **Checked for (b):** 132 film positions with the fan raised, against everything near that corner. Only that one touches the fan. The fan's cable has to move up with it. The air path and the light test are not yet checked with the fan higher.
+- **Checked at 950mm,** on a trial copy with the fan, its louver, box and cable moved: no new contact with anything in the container; dark, with no straight line of light through the duct; the panel swings to transport without touching; and nothing stands in the air within 800mm of the fan or 480mm of the louver. The duct is the same one, so the airflow is too. The air comes in 250mm higher and still crosses up to fan A at 2,000mm.
 - **Flat film:** still no nearer than 560mm, with either choice.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-fan-b-film-corner.png`
 - **Now:** the fan is where it was. The lower limits are in the report and the manual.

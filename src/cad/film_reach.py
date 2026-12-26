@@ -10,6 +10,7 @@ report's table (FP_RIGHT_FWD_SWING, FP_LEFT_FWD_SWING).
 The rest of the container stands as when printing, the spray bar's pole and hose laid by. A skate against its own rail is left to check_film_plane_motion.py.
 """
 import argparse
+import math
 import multiprocessing as mp
 import os
 import re
@@ -29,9 +30,12 @@ POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes"
 POSES += [(f"tilt {k * a}°, swing {way * b}°", k * a, way * b, MID) for way, table in ((-1, t.FP_RIGHT_FWD_SWING), (1, t.FP_LEFT_FWD_SWING))     # swing > 0: left side toward the pinhole
           for a, two in table.items() for k, b in zip((1, -1), two) if a or k > 0]
 POSES.append((f"tilt {T}°, swing 0°", T, 0, MID))
+# --way: the order the manual gives, tilt set first and then swung out to each limit
+WAY = [(f"on the way: tilt {k * a}°", k * a, 0, MID) for k in (1, -1) for a in (x * 2.5 for x in range(1, int(T / 2.5) + 1)) if (k * a, 0) not in {p[1:3] for p in POSES}]
+WAY += [(f"on the way: tilt {tilt}°, swing {math.copysign(b, swing):.0f}°", tilt, math.copysign(b, swing), MID) for _, tilt, swing, _ in POSES[4:] for b in range(2, abs(swing), 2)]
 LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89"),
-           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor)", "decision 97")]
+           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor|SV-01 -> DV-01|DV-02 waste)", "decision 97")]
 REST = []
 
 
@@ -78,14 +82,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--near", type=float, default=10)
+    ap.add_argument("--way", action="store_true", help="also every step on the way to each limit (about 10 minutes)")
     a = ap.parse_args()
+    poses = POSES + WAY * a.way
     rest = fixed()
     path = os.path.join(tempfile.gettempdir(), f"tbs-reach-{os.getpid()}")
     K.save([s for _, s in rest], path)
     bad = 0
     try:
         with mp.get_context("spawn").Pool(a.jobs, initializer=_load, initargs=(path, [n for n, _ in rest])) as pool:
-            for label, hits, gaps, n in pool.imap(one, [(p, a.near) for p in POSES]):
+            for label, hits, gaps, n in pool.imap(one, [(p, a.near) for p in poses]):
                 why = {h: clash.I._pair_reason(WAITING, h[0], h[1]) for h in hits}
                 new = [h for h in hits if not why[h]]
                 bad += len(new)
@@ -96,7 +102,7 @@ def main():
                     print(f"    {g[0]:5.1f}mm  {g[1]:.50s}  |  {g[2]:.60s}")
     finally:
         os.remove(path)
-    print(f"{len(rest)} fixed parts, {len(POSES)} poses")
+    print(f"{len(rest)} fixed parts, {len(poses)} poses")
     raise SystemExit(bool(bad))
 
 

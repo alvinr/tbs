@@ -193,6 +193,8 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 
 **Largest swing at each tilt — set by the equipment round the plane:** in most combined settings the film or a corner meets something before the rails run out. With the right side toward the pinhole it is filter F3 when the top is forward and the solar panels' rest rail when the bottom is. With the left side toward it, the lower left corner's Z way meets fan B's duct on the hinged panel. The limits below are 1° inside the last pose that touches nothing, from a sweep of every 5° of tilt against every whole degree of swing on the 3D solids; where the rails stop the plane first, they are the rail limit. Full swing needs the right side toward the pinhole and no tilt; C8 is inside the rail limit but not inside these.
 
+**Order and depth:** the limits hold when the tilt is set first and the swing after it, and undone the other way round. Swung first, the lower left corner meets fan B's duct at 17° whatever tilt is meant to follow. They also hold only with the plane's center at mid-rail. From there the tilted and swung plane may roll back, all four skates by the same amount, until the first is 50mm short of its rack-back stop; right at the stop a tilted corner's rod end touches the far wall. Nearer than mid-rail the plane stays flat.
+
 <!-- BEGIN filmpose:side-limits -->
 | Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |
 |---|---|---|---|---|

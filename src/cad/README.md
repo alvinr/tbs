@@ -37,7 +37,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/clash.py --only walkway shelf --both       # clashes of these systems, beside the same test on the old parts
     python src/cad/sweep.py --out DIR                         # the leaf's swing, about 3 minutes
     python src/cad/turn.py --out DIR                          # the drum's full turn, half a minute
-    python src/cad/film_reach.py                             # the film plane's limits, about 3 minutes
+    python src/cad/film_reach.py                             # the film plane's limits, about 3 minutes; --way adds every step on the way to them
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
 
 Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel. `TBS_SWAPS=` (empty) draws today's 3D parts.

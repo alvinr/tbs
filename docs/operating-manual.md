@@ -309,7 +309,11 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
-**Limits.** Flat: no nearer the pinhole wall than 560mm. Tilted or swung, the plane meets filter F3, the solar rest rail or fan B's duct, so swing no further than this:
+**Limits.** Flat: no nearer the pinhole wall than 560mm. Tilted or swung, the plane meets filter F3, the solar rest rail or fan B's duct, so swing no further than the table below.
+
+**Order.** Start flat at mid-rail (1,181mm). Set the tilt first, then swing. Coming back, take out the swing first, then the tilt. The other way round, a corner can hit fan B's duct.
+
+**Other depths.** The table holds only with the center of the plane at mid-rail. To stand further back, tilt and swing at mid-rail, then roll all four skates back by the same amount, stopping when the first is 50mm short of its rack-back stop. Nearer than mid-rail, keep the plane flat.
 
 <!-- BEGIN filmpose:side-limits-manual -->
 | Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |
@@ -334,7 +338,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
-  - **Compound (limited):** a coordinated set of four depths, inside the limits above.
+  - **Compound (limited):** tilt first, then swing, inside the limits above.
 - [ ] 1.9.5 — Check the three **rail brakes** are locked.
 - [ ] 1.9.6 — Tighten the three **slide levers** firmly (they hold the plane's weight); lift and turn a handle to point it clear of the walkway if needed.
 

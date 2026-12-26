@@ -3,6 +3,7 @@
 """walkway_web.py — the walkway's 3D model: the perimeter walkway with its supports, the tray under it, the film-plane corners and the
 tote frame it is bolted to, and the catalog of its bracket types."""
 import film_def as F
+import film_web as FW
 import ibc_def as I
 import kernel as K
 import spray_tray_def as TR
@@ -10,7 +11,7 @@ import tbs_constants as t
 import walkway_def as D
 import walkway_types_def as TY
 from part import Part
-from webmodel import Model, pick, turn_arrow
+from webmodel import Model, pick
 
 SHELL = "#EFEDE4"
 OUTSIDE = {D.REINF: "#B0B0B8"}                                # orange tells the outside plates apart on the sheets; in 3D they are steel
@@ -21,18 +22,6 @@ def container():
     """The floor and the far wall only: the roof and the near wall would stand in the way."""
     return [Part("floor", "Floor (ghost)", K.box(0, 0, -t.WALL_T, t.C_LEN, t.C_WID, t.WALL_T), None, "", SHELL, make="context", alpha=0.22),
             Part("wall-far", "Side wall far (ghost)", K.box(0, t.C_WID, 0, t.C_LEN, t.WALL_T, t.C_HGT), None, "", SHELL, make="context", alpha=0.14)]
-
-
-def lock_arrows(J):
-    """Which way each clamping lever tightens."""
-    out = []
-    for j in J:
-        if j.name.endswith("lock lever"):
-            up = tuple(-q for q in j.d)
-            arm = {"X": (1, 0, 0), "Z": (0, -1, 0)}[j.name[3]]
-            turn = (j.d[1] * arm[2] - j.d[2] * arm[1], j.d[2] * arm[0] - j.d[0] * arm[2], j.d[0] * arm[1] - j.d[1] * arm[0])
-            out.append(turn_arrow(j.name, f"{j.name[:2]} {j.name[3]} carriage lock lever", j.at, up, arm, turn, t.FP_LOCK_LEVER_HUB_H + 2, 30))
-    return out
 
 
 def model():
@@ -51,7 +40,7 @@ def model():
     for side, tag in (("right", "Film Plane"), ("left", "Film Plane Left")):
         of = r"[BT]" + side[0].upper()
         parts, joints = pick(P, J, of, of)
-        m.add(f"Film-Plane Support Beams ({side})", tag, parts + lock_arrows(joints), joints, F.RHO)
+        m.add(f"Film-Plane Support Beams ({side})", tag, parts + FW.lock_arrows(joints), joints, F.RHO)
     P, J = I.build(with_arms=False)
     m.add("IBC Corridor Frame (deep box)", "IBC Frame", *pick(P, J, r"up-|rail-|sub|foot-|rpb|w[1279]-"), I.RHO)
 

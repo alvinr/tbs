@@ -29,7 +29,22 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                          ("look", r"Processing Tray: ", "the old set-in gave the whole tray the color of the plastic shims"),
                          ("label", r"FEED POLE|CENTER FEED|MANIFOLD TIES", "it points at the middle of the defined part")],
             "mini-tbs": [("look", r"Tape|Rubber band", "the old set-in gave the tape and the bands the color of the sleeve or box they sit on"),
-                         ("only (old|new)", r"^Light cone", "a true cone in place of 32 flat sides, and see-through blue: the old viewer missed its color")]}
+                         ("only (old|new)", r"^Light cone", "a true cone in place of 32 flat sides, and see-through blue: the old viewer missed its color")],
+            "film-plane-mechanism": [
+                ("look", r"lip screw", "the old set-in made these screws see-through with the rail"),
+                ("shifted", r"Whole plane \w+: .*, 0\.8mm", "the old set-in stood the frame 0.8mm behind its corner brackets"),
+                ("shifted", r"Whole plane \w+: .*, 1\.0mm", "the old script stood the skates 1mm off in these three scenes"),
+                ("only old", r"Film panel \(near-invisible", "the defined board takes the clicks"),
+                ("only old", r"Container shell.*Depth rail \w\w (web|flange)", "each rail is one piece, not three boxes"),
+                ("only new", r"Container shell.*Depth rail \w\w at", "each rail is one piece, not three boxes"),
+                ("name|comp", r"Depth rail \w\w (top|bottom) lip", "the lip bars carry their part key"),
+                ("comp", r"Movement (base \()?\w\w.*(rail|lip|angle|board)", "a cut piece shows no weight"),
+                ("only (old|new)", r"Movement T[LR]: (Film frame angle|ACM)", "the old model's frame is 12mm too tall, so its cut pieces ended 12mm higher"),
+                ("motion", r"(PanelTiltB\w|Plane\w+): numbers differ by up to [1-6]$", "each turns about the true joint: the old model's frame is 12mm too tall and its joint 0.8mm off"),
+                ("motion", r"PanelTiltT\w: numbers differ by up to 12$", "each turns about the true joint: the old model's frame is 12mm too tall and its joint 0.8mm off"),
+                ("label", r"^'CLICK.*12\.0mm", "it hangs from the frame's true top edge"),
+                ("label", r"PINHOLE|Film plane \d+ x|as far as the rails|U-joint limit", "its words were wrong: pinhole on the far wall, frame 1985mm tall, a limit set by the U-joint"),
+                ("label", r"only new: .*(TILT|SWING|ROD END)", "in the old model it hung on a U-joint part that is gone, so it no longer showed")]}
 
 
 def facts(p, nodes):

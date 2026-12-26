@@ -40,7 +40,7 @@ import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from electrical_routes import VIA
 from tbs_constants import (BA_SHELF_FUSE_SLOT, BUSBAR_SCREW_L_POS, BUSBAR_DZ, BUSBAR_NEG_DX, BUSBAR_POS_DX, BUSBAR_POS_SPACER, CONTACTOR_BLOCK, CONTACTOR_BLOCK_SCREWS, CONTACTOR_FOOT_T, CONTACTOR_HOLES,
-                           CONTACTOR_YD, EP_FASCIA_CLIP_Z, EP_FASCIA_CLR, EP_LIP_FASCIA_D, IP65_SCREWS, IP65_WASHER_N, IP65_WASHER_T, M6006_FLANGE_T, M6006_HOLE_D, M6006_REAR_D,
+                           CONTACTOR_YD, EP_FASCIA_CLR, EP_FASCIA_SCREW_Z, IP65_SCREWS, IP65_WASHER_N, IP65_WASHER_T, M6006_FLANGE_T, M6006_HOLE_D, M6006_REAR_D,
                            M6006_SCREW_P, M6006_STUD_DX, M6006_STUD_YD, MRBF_POST_IN, MRBF_STUD_IN, MRBF_TURN_DEG, TEENUT_M6_BARREL_D, TEENUT_M6_CBORE_DEPTH, TEENUT_M6_FLANGE_D,
                            TEENUT_M6_FLANGE_T, TEENUT_M6_L, BUSBAR_STUD_PROUD, BUSBAR_POS_SPACER_D, M6006_STUD_L, IP65_WASHER_OD, WS10_D, WS10_HEAD_D, WS10_HEAD_H, WS10_L, WS8_L)
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
@@ -182,14 +182,14 @@ from tbs_constants import SHELF_DEPTH  # noqa: E402
 EP_SPLASH_D = SHELF_DEPTH                  # shelf-side lip depth: as deep as the chem shelf beside it (spill / splash wall)
 EP_PLY_X0, EP_PLY_X1, EP_PLY_Z0 = EP_X - EP_PLY_MARGIN, EP_X + EP_COL_W + EP_PLY_MARGIN, BA_H_LO - EP_PLY_MARGIN   # EP backboard extents
 # The EP's 18mm ply cut pieces (sizes shared with the plywood cut sheets): two side lips (the shelf-side one a splash
-# wall as deep as the chem shelf), the MPPT cross-member, seated 9mm into a rebate in each lip, and the fascia, cut to fit between
-# the lips and clipped to them from the front, so it comes off with the panel fully wired.
+# wall as deep as the chem shelf), the MPPT cross-member, seated 9mm into a rebate in each lip, and the fascia, screwed to the
+# lips from outside, so it comes off with the panel fully wired.
 EP_LIP_H, EP_LIP_D = (EP_H_HI + 12) - (BA_H_LO - 12), 100
 # The +X lip's front edge is relieved where the BV-05 selector handle swings past it (pinhole wall, Z ≈ BV05_Z).
 EP_LIP_VALVE_NOTCH_D, EP_LIP_VALVE_NOTCH_HALF = 24, 60  # 5mm behind the lever: notch depth back from the lip front (Yd) · half-height about BV05_Z
 EP_XM_W = (EP_PLY_X1 - EP_PLY_X0) - 2 * 18 + 2 * 9
 EP_MPPT_XM_H = MPPT_H + 30
-EP_FASCIA_X0, EP_FASCIA_W = EP_PLY_X0 + EQPANEL_T + EP_FASCIA_CLR, (EP_PLY_X1 - EP_PLY_X0) - 2 * (EQPANEL_T + EP_FASCIA_CLR)   # 1836, 386
+EP_FASCIA_X0, EP_FASCIA_W = EP_PLY_X0 + EQPANEL_T, (EP_PLY_X1 - EP_PLY_X0) - EQPANEL_T   # from the splash wall to the far lip's outside face
 
 
 def ep_cantilever_plates():
@@ -870,8 +870,8 @@ def power_core(external_links=True, links_only=False):
         nm = "Plywood side lip (left, 18mm, shelf splash wall)" if side == "left" else f"Plywood side lip ({side}, 18mm)"
         z_lo, z_hi = BA_H_LO - 12, BA_H_LO - 12 + _ply_h
         if side == "right":                                # one board, its front edge relieved where the BV-05 handle swings
-            nz0, nz1 = BV05_Z - EP_LIP_VALVE_NOTCH_HALF, BV05_Z + EP_LIP_VALVE_NOTCH_HALF   # ... and deeper beside the fascia, for its clips
-            spans = [(z_lo, nz0, ld), (nz0, nz1, ld - EP_LIP_VALVE_NOTCH_D), (nz1, _ACCESS_Z0, ld), (_ACCESS_Z0, _ACCESS_Z1, ld + EP_LIP_FASCIA_D), (_ACCESS_Z1, z_hi, ld)]
+            nz0, nz1 = BV05_Z - EP_LIP_VALVE_NOTCH_HALF, BV05_Z + EP_LIP_VALVE_NOTCH_HALF   # ... and cut back where the fascia laps it
+            spans = [(z_lo, nz0, ld), (nz0, nz1, ld - EP_LIP_VALVE_NOTCH_D), (nz1, _ACCESS_Z0 - EP_FASCIA_CLR, ld), (_ACCESS_Z0 - EP_FASCIA_CLR, _ACCESS_Z1 + EP_FASCIA_CLR, ld - EQPANEL_T), (_ACCESS_Z1 + EP_FASCIA_CLR, z_hi, ld)]
         else:
             spans = [(z_lo, z_hi, ld)]
         for z0_, z1_, d_ in spans:
@@ -936,7 +936,7 @@ def power_core(external_links=True, links_only=False):
     # a CLEAR spot (left-center, in the gap between the contactor top ~Z714 and the inverter ~Z1180,
     # left of the wiring risers) so it isn't buried under the cables.
     ies_cx, ies_cz = EP_X + EP_ESTOP_DX, EP_ESTOP_Z
-    # EP access/control panel: a SINGLE ply fascia cut to fit between the two EP side lips, clipped to them from the front (ep_fixings). The
+    # EP access/control panel: a SINGLE ply fascia, lapped over the far lip and butted to the splash wall, screwed to both (ep_fixings). The
     # switches and the E-stop sit in it, all WIRED FROM THE REAR; the distribution wiring stays in the enclosure above.
     p.append(draw.ruby_box("EP access panel (18mm ply, between the EP sides)",
                          EP_FASCIA_X0, _ACCESS_YB, _ACCESS_Z0, EP_FASCIA_W,
@@ -982,12 +982,12 @@ def ep_clip_screw(name, x, y, z, d):
 
 
 def ep_clips(zs=EP_XM_CLIP_Z):
-    """The cross-member's (or the fascia's) clips: (x of the lip's inside face, direction away from the lip, center Z)."""
+    """The cross-member's clips: (x of the lip's inside face, direction away from the lip, center Z)."""
     return [(x, d, z) for x, d in ((EP_PLY_X0 + EQPANEL_T, 1), (EP_PLY_X1 - EQPANEL_T, -1)) for z in zs]
 
 
 def ep_fixings():
-    """What holds the EP's ply together and to the wall: 8 weld studs, the lips' back screws, the cross-member's and the fascia's clips, the battery shelf's angles."""
+    """What holds the EP's ply together and to the wall: 8 weld studs, the lips' back screws, the cross-member's clips, the fascia's screws, the battery shelf's angles."""
     p, m, back = [], EP_CLIP_SCREW_IN, EP_CTRL_FACE_YD - EQPANEL_T
     for x, z in EP_STUDS:
         p += draw.wall_stud_m6("EP backboard", x, z, EP_FACE_YD)
@@ -997,11 +997,9 @@ def ep_fixings():
         p += ep_angle("Cross-member clip (1×1×3/16in angle)", x, back, z - EP_CLIP_L / 2, ((d, 0, 0), (0, -1, 0)), EP_CLIP_L, "z")
         p.append(ep_clip_screw("EP clip screw #14 (cross-member)", x + d * m, back, z, (0, 1, 0)))
         p += [ep_clip_screw("EP clip screw #14 (lip)", x, back - m, z + s * EP_CLIP_LIP_DZ, (-d, 0, 0)) for s in (-1, 1)]
-    front = EP_CTRL_FACE_YD
-    for x, d, z in ep_clips(EP_FASCIA_CLIP_Z):
-        p += ep_angle("Fascia clip (1×1×3/16in angle)", x, front, z - EP_CLIP_L / 2, ((d, 0, 0), (0, 1, 0)), EP_CLIP_L, "z")
-        p.append(ep_clip_screw("EP clip screw #14 (fascia)", x + d * m, front, z, (0, -1, 0)))
-        p += [ep_clip_screw("EP clip screw #14 (lip)", x, front + m, z + s * EP_CLIP_LIP_DZ, (-d, 0, 0)) for s in (-1, 1)]
+    for z in EP_FASCIA_SCREW_Z:
+        p.append(draw.ruby_flat_head("Fascia screw #8 × 2in, far lip", EP_PLY_X1 - EQPANEL_T / 2, EP_CTRL_FACE_YD - SKID_BLOCK_SCREW_L, z, WS8_D / 2, SKID_BLOCK_SCREW_L, axis="y", head_end=1, color=draw.C_STEEL, spec="90031A205"))
+        p.append(draw.ruby_flat_head("Fascia screw #8 × 2in, splash wall", EP_PLY_X0, EP_CTRL_FACE_YD - EQPANEL_T / 2, z, WS8_D / 2, SKID_BLOCK_SCREW_L, axis="x", head_end=-1, color=draw.C_STEEL, spec="90031A205"))
     under, (y0, ly), (x0, lx) = BA_STACK_Z2 - BA_SHELF_T, BA_SHELF_SIDE, BA_SHELF_BACK
     p += ep_angle("Battery shelf angle (side)", BA_X, y0, under, ((1, 0, 0), (0, 0, -1)), ly, "y")
     p += ep_angle("Battery shelf angle (back)", x0, EP_FACE_YD, under, ((0, 1, 0), (0, 0, -1)), lx, "x")

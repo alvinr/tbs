@@ -158,7 +158,7 @@ def sheet5():
         (D.ESTOP[0], D.ESTOP[1], "interior E-stop\non its steel plate", RED),
         (em.wire_points("battery -")[-2][0], 850, "battery − 2/0", C_OUT),
         (em.INV_FUSE_X0 + 20, 780, "40A ANL 5005,\nCct E", "#127A66"),
-        (em.EP_FASCIA_X0 + em.EP_FASCIA_W - 8, t.EP_FASCIA_CLIP_Z[0], "fascia clips, 4:\nscrews from the room", GREY),
+        (D.X1 - D.T18 / 2, t.EP_FASCIA_SCREW_Z[0], "fascia screws, #8 × 2in:\n2 here, 2 through the\nsplash wall", GREY),
         (t.INVERTER_X + 170, 520, "Cct E − return,\n8 AWG", "#127A66"),
         (*t.INV_SCREWS[3], "#6 × 5/8in screw +\nM5 washer, each foot", GREY)], ha="right", fs=6)
     v.dv(x - 42, t.BA_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.BA_H_LO), ref=D.X1)
@@ -241,7 +241,7 @@ def sheet5():
             ["MOUNTING",
              "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",
              f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads (Detail 1) through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
-             f"· The MPPT cross-member seats {fmt_mm(D.REBATE)} into each side lip; the fascia sits between them on 4 clips (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
+             f"· The MPPT cross-member seats {fmt_mm(D.REBATE)} into each side lip; the fascia laps the far lip and butts against the splash wall on 4 #8 × 2in screws (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
              f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
              "· Board positions are the 3D model's; the wall is left out of the section."])

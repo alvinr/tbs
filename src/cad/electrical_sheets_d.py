@@ -24,10 +24,9 @@ def fascia(s, x, y):
     k, x0, z0, w, h = 1 / 2.5, em.EP_FASCIA_X0, em.EP_FASCIA_Z0, em.EP_FASCIA_W, em.EP_FASCIA_H
     v = s.view(x, y, (w + 12) * k, (h + 12) * k, k, x0 + w + 6, z0 - 6, None, look="near")
     s.title(x + w * k / 2, y + h * k + 27, "FASCIA, BARE — FRONT (1:2.5)")
-    v.see(["fascia"], fasteners=False, mono=True, skip=("fascia-clip",))
-    for cx_, d, cz_ in em.ep_clips(t.EP_FASCIA_CLIP_Z):
-        v.rect(min(cx_, cx_ + d * t.STEEL_ANGLE_LEG), cz_ - t.EP_CLIP_L / 2, t.STEEL_ANGLE_LEG, t.EP_CLIP_L, fc="none", ec="#888888", lw=0.5, ls=(0, (3, 1.5)), zorder=9)
-        v.circle(cx_ + d * t.EP_CLIP_SCREW_IN, cz_, 1.6, fc="white", ec=C_OUT, lw=0.7, zorder=9)
+    v.see(["fascia"], fasteners=False, mono=True)
+    for sz in t.EP_FASCIA_SCREW_Z:                           # pilots in the edge that meets the splash wall
+        v.line([x0, x0 + t.SKID_BLOCK_SCREW_L - D.T18], [sz, sz], color="#888888", lw=0.8, ls=(0, (3, 1.5)), zorder=9)
     for hx, hz, _ in em.EP_FASCIA_HOLES:
         for a in (-1, 1):
             for b in (-1, 1):
@@ -47,7 +46,7 @@ def fascia(s, x, y):
     v.dv(right, cz - t.ESTOP_WINDOW_H / 2, cz + t.ESTOP_WINDOW_H / 2, mm(t.ESTOP_WINDOW_H), ref=b, right=True)
     WS.column(v, right + 14, [
         (holes[-1] - 24, hz + 24, f"4× {fmt_dia(t.M6006_HOLE_D)} THRU, each with 4 pilot\nholes on {fmt_mm(t.M6006_SCREW_P)} centers\n(#10 × 1in screws)", C_OUT),
-        (x0 + t.EP_CLIP_SCREW_IN, t.EP_FASCIA_CLIP_Z[1], f"clip screw pilots, {fmt_mm(t.EP_CLIP_SCREW_IN)} from\nthe lip, Z{t.EP_FASCIA_CLIP_Z[0]} and {t.EP_FASCIA_CLIP_Z[1]}", GREY)], fs=6)
+        (x0 + 20, t.EP_FASCIA_SCREW_Z[1], f"Ø3mm pilots in this edge, mid-ply,\n{' and '.join(fmt_mm(q - z0) for q in t.EP_FASCIA_SCREW_Z)} up; countersunk\n{fmt_dia(t.WS8_D + 0.3)} holes at the same heights,\n{fmt_mm(D.T18 / 2)} from the other edge", GREY)], fs=6)
 
 
 def lip(s, x, y):
@@ -55,16 +54,16 @@ def lip(s, x, y):
     v = s.view(x, y, 150 * k, (em.EP_LIP_H + 10) * k, k, t.EP_FACE_YD - 10, z0 - 5, None, look="left")
     s.title(x + 13, y + em.EP_LIP_H * k + 13, "FAR SIDE LIP (1:5)")
     v.see(["lip-r"], fasteners=False, mono=True)
-    fr, deep = t.EP_FACE_YD + em.EP_LIP_D, t.EP_FACE_YD + em.EP_LIP_D + t.EP_LIP_FASCIA_D
+    fr = t.EP_FACE_YD + em.EP_LIP_D
+    f0, f1 = em.EP_FASCIA_Z0 - t.EP_FASCIA_CLR, em.EP_FASCIA_Z0 + em.EP_FASCIA_H + t.EP_FASCIA_CLR
     v.dh(t.EP_FACE_YD, fr, y - 6, mm(em.EP_LIP_D), ref=z0, above=False)
-    v.dh(t.EP_FACE_YD, deep, y - 14, mm(deep - t.EP_FACE_YD), ref=(z0, em.EP_FASCIA_Z0), above=False)
     n0, n1 = t.BV05_Z - em.EP_LIP_VALVE_NOTCH_HALF, t.BV05_Z + em.EP_LIP_VALVE_NOTCH_HALF
-    stops = [z0, n0, n1, em.EP_FASCIA_Z0, em.EP_FASCIA_Z0 + em.EP_FASCIA_H, D.XM_Z0, D.XM_Z0 + D.XM_H, z0 + em.EP_LIP_H]
+    stops = [z0, n0, n1, f0, f1, D.XM_Z0, D.XM_Z0 + D.XM_H, z0 + em.EP_LIP_H]
     for a, b in zip(stops, stops[1:]):
         v.dv(x + 36, a, b, mm(b - a), ref=fr, right=True, fs=5.6)
     v.dv(x - 6, z0, z0 + em.EP_LIP_H, mm(em.EP_LIP_H), ref=t.EP_FACE_YD)
     WS.column(v, x + 54, [
-        (deep - 4, em.EP_FASCIA_Z0 + 60, f"{fmt_mm(t.EP_LIP_FASCIA_D)} deeper\nbeside the\nfascia, for\nits clips", PLYC),
+        (D.FACE - D.T18 - 4, f0 + 60, f"cut back {fmt_mm(D.T18)}\nwhere the\nfascia laps\nthis lip", PLYC),
         (fr - 10, n0 + (n1 - n0) / 5, f"{fmt_mm(em.EP_LIP_VALVE_NOTCH_D)} deep\nrelief (BV-05\nhandle)", PLYC),
         (fr - 8, D.XM_Z0 + D.XM_H / 6, f"rebate {fmt_mm(D.REBATE)} deep,\nMPPT cross-\nmember", PLYC)], fs=6)
 
@@ -175,7 +174,7 @@ def sheet10():
     s.table(380, 200, [0, 12, 44, 60, 98], ["HOLE", "CABLE", "GLAND", "FROM DOOR-SIDE EDGE", "FROM BACK"], rows, pitch=4.35, fs=5.8, w=124)
     details(s, 194, 200)
     s.notes(["NOTES",
-             f"1. All 18mm plywood from the chem-shelf sheet (Plywood Cut Sheets). The fascia is cut {fmt_mm(t.EP_FASCIA_CLR)} short of each lip; 4 angle clips, 1 × 1 × 3/16in × {fmt_mm(t.EP_CLIP_L)}, sit in its front corners.",
+             f"1. All 18mm plywood from the chem-shelf sheet (Plywood Cut Sheets). The fascia goes on last, its switches wired: 2 #8 × 2in from the room into the far lip, 2 through the splash wall from under the chem shelf.",
              "2. FASCIA OFF OR FUSE BOX OPEN: MAKE THE PANEL DEAD FIRST and check with a meter, Electrical Report §7.7. Switch 1 or an E-stop alone leaves solar and shore power on the busbar.",
              f"3. Only 3mm of plywood is left between a switch screw and its {fmt_dia(t.M6006_HOLE_D)} hole: drill a pilot for each."],
             ["BEFORE DRILLING",

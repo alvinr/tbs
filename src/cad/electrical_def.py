@@ -78,9 +78,9 @@ def panel():
     for key, name, x, depth in (("lip-l", "Plywood side lip (left, 18mm, shelf splash wall)", X0, em.EP_SPLASH_D), ("lip-r", "Plywood side lip (right, 18mm)", X1 - T18, em.EP_LIP_D)):
         over, board = [], K.box(x, T18, Z0, T18, depth, Z1 - Z0)
         if key == "lip-r":
-            board = K.join(board, K.box(x, T18, FAS_Z0, T18, depth + t.EP_LIP_FASCIA_D, FAS_H))
             half, d = em.EP_LIP_VALVE_NOTCH_HALF, em.EP_LIP_VALVE_NOTCH_D
             over.append(K.box(x - 1, T18 + depth - d, t.BV05_Z - half, T18 + 2, d + 1, 2 * half))
+            over.append(K.box(x - 1, FACE - T18, FAS_Z0 - t.EP_FASCIA_CLR, T18 + 2, T18 + 1, FAS_H + 2 * t.EP_FASCIA_CLR))
         else:
             over += [K.box(x + T18 - t.BA_STRAP_GROOVE, T18 - 1, z - t.BA_STRAP_SLOT_H / 2, t.BA_STRAP_GROOVE + 1, depth + 2, t.BA_STRAP_SLOT_H) for z in t.BA_STRAP_Z]
         add(key, name, K.cut(board, cross, *over), ply)
@@ -164,7 +164,7 @@ def angle(at, a, b, run):
 
 
 def fixings(out, J):
-    """The wall studs, the lips' back screws, the cross-member's and the fascia's clips and the battery shelf's angles; every clip screw goes through the steel into the ply."""
+    """The wall studs, the lips' back screws, the cross-member's clips, the fascia's screws and the battery shelf's angles; every clip screw goes through the steel into the ply."""
     m, e, back, reg = t.EP_CLIP_SCREW_IN, t.STEEL_ANGLE_T, FACE - T18, "bracket-angle-stock"
 
     def clip(key, name, solid):
@@ -184,12 +184,9 @@ def fixings(out, J):
         screw("Clip screw, cross-member", key, "cross", (x + d * m, back, z), (0, 1, 0))
         for s in (-1, 1):
             screw("Clip screw, lip", key, lip, (x, back - m, z + s * t.EP_CLIP_LIP_DZ), (-d, 0, 0))
-    for i, (x, d, z) in enumerate(em.ep_clips(t.EP_FASCIA_CLIP_Z)):
-        key, lip = f"fascia-clip-{i + 1}", "lip-l" if d > 0 else "lip-r"
-        clip(key, "Fascia clip (1×1×3/16in angle)", angle((x, FACE, z - t.EP_CLIP_L / 2), (d, 0, 0), (0, 1, 0), (0, 0, t.EP_CLIP_L)))
-        screw("Clip screw, fascia", key, "fascia", (x + d * m, FACE, z), (0, -1, 0))
-        for s in (-1, 1):
-            screw("Clip screw, lip", key, lip, (x, FACE + m, z + s * t.EP_CLIP_LIP_DZ), (-d, 0, 0))
+    for z in t.EP_FASCIA_SCREW_Z:
+        J.append(Joint("Fascia screw, far lip", S8, "wood-screw-8x2", (X1 - T18 / 2, FACE, z), (0, -1, 0), ["fascia"], T18, "lip-r", t.SKID_BLOCK_SCREW_L - T18, hole=t.WS8_D + 0.3))
+        J.append(Joint("Fascia screw, splash wall", S8, "wood-screw-8x2", (X0, FACE - T18 / 2, z), (1, 0, 0), ["lip-l"], T18, "fascia", t.SKID_BLOCK_SCREW_L - T18, hole=t.WS8_D + 0.3))
     under, (y0, ly), (x0, lx) = t.BA_STACK_Z2 - t.BA_SHELF_T, t.BA_SHELF_SIDE, t.BA_SHELF_BACK
     clip("shelf-side", "Battery shelf angle, side", angle((t.BA_X, y0, under), (1, 0, 0), (0, 0, -1), (0, ly, 0)))
     clip("shelf-back", "Battery shelf angle, back", angle((x0, T18, under), (0, 1, 0), (0, 0, -1), (lx, 0, 0)))
@@ -285,7 +282,7 @@ def blank():
     return P.build(out, [])
 
 
-COVERED = (r"Contactor block|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia clip|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
+COVERED = (r"Contactor block|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5|spacer)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod |Solar busbar \(.\) (mounting screw|sealing|M5) "
 
@@ -312,6 +309,6 @@ def build():
 
 
 SWAP = {"old": COVERED, "anchor": ("EP plywood backing panel", "back"),
-        "like": {"fascia-clip": "Fascia clip", "lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "Cross-member clip", "block": "Contactor block", "box-washer": "IP65 box washers", "bus-spacer": "Busbar (+) spacer", "Contactor": "Contactor screw", "IP65": "IP65 box screw", "Switch": "Main Disconnect (m-Series) screw", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
+        "like": {"Fascia": "Fascia screw", "lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "Cross-member clip", "block": "Contactor block", "box-washer": "IP65 box washers", "bus-spacer": "Busbar (+) spacer", "Contactor": "Contactor screw", "IP65": "IP65 box screw", "Switch": "Main Disconnect (m-Series) screw", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
                  "door": "IP65 enclosure", "plate": "IP65 back plate", "estop": "Interior E-stop mounting plate", "packer-F": "Relay F tab packer", "packer-D": "Relay D tab packer",
                  "Busbar": "Busbar (+) mounting screw", "E-stop": "Interior E-stop mounting plate", "Relay": "Relay F tab screw", "Inverter": "Inverter foot screw", "MPPT": "MPPT foot screw"}}

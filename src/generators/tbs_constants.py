@@ -2518,11 +2518,12 @@ assert STEEL_ANGLE_LEG / 2 >= 2 * SMS14_D and SMS14_L - STEEL_ANGLE_T < EQPANEL_
 # each side lip, glued; 1×1×3/16in angle clips with #14 × 3/4in screws, every screw through the steel into the ply.
 EP_STUDS = tuple((x, z) for x, zs in ((CONTAINER_FLAT_X - 2 * CONTAINER_CORR_PITCH, (398, 690, 1000, 1385)), (CONTAINER_FLAT_X - CONTAINER_CORR_PITCH, (500, 690, 1000, 1385))) for z in zs)
 EP_LIP_SCREW_Z = tuple(230 + 186 * i for i in range(8))
-EP_CLIP_L = 50                                    # fascia / cross-member clip length (Z, mm)
+EP_CLIP_L = 50                                    # cross-member clip length (Z, mm)
 EP_XM_CLIP_Z = (1430, 1530)                       # cross-member clip centers
-EP_FASCIA_CLIP_Z = (885, 1005)                    # fascia clip centers: in the front corners, under the switch flanges
-EP_LIP_FASCIA_D = 30                              # the +X lip runs this much deeper beside the fascia, to carry those clips
-EP_FASCIA_CLR = 1                                 # fascia cut this much short of each lip
+# Fascia: laps the far lip, whose front edge is cut back by the ply's thickness there, and butts against the shelf-side splash wall, which runs on
+# past it; two #8 × 2in a side, from the room into the far lip's edge and through the splash wall into the fascia's edge.
+EP_FASCIA_SCREW_Z = (880, 1030)                   # under the chem shelf (Z1057), so a driver reaches the splash wall's outside
+EP_FASCIA_CLR = 1                                 # above and below it in the far lip's cut-back
 EP_CLIP_SCREW_IN = round((STEEL_ANGLE_T + STEEL_ANGLE_LEG) / 2, 1)   # 15.1 — screw center from the angle's heel, mid-leg
 EP_CLIP_LIP_DZ = 17                               # a clip's 2 lip screws either side of its one cross-member screw
 EP_CLIP_BITE = round(SMS14_L - STEEL_ANGLE_T, 2)  # 14.25 — #14 thread in the ply

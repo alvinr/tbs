@@ -1766,7 +1766,7 @@ def draw_sheet5():
     from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     import calculate_energy_budget as _eb
-    from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H, FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT, BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, INVERTER_X, INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, CONTACTOR_W, CONTACTOR_H, CONTACTOR_BLOCK, BA_SHELF_FUSE_SLOT, IP65_SCREWS, IP65_WASHER_N, M6006_HOLE_D, M6006_SCREW_P, MRBF_POST_IN, MRBF_STUD_IN, EP_CLIP_SCREW_IN, EP_FASCIA_CLIP_Z, EP_LIP_FASCIA_D, EQPANEL_T, STEEL_ANGLE_LEG, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER
+    from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H, FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT, BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, INVERTER_X, INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, CONTACTOR_W, CONTACTOR_H, CONTACTOR_BLOCK, BA_SHELF_FUSE_SLOT, IP65_SCREWS, IP65_WASHER_N, M6006_HOLE_D, M6006_SCREW_P, MRBF_POST_IN, MRBF_STUD_IN, EP_FASCIA_SCREW_Z, EQPANEL_T, SKID_BLOCK_SCREW_L, WS8_HEAD_D, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER
     import generate_electrical_model as em
     R = mpatches.Rectangle
     # letter, circuit name, fuse, wire, load, color (= 3D model CCT color)
@@ -1828,11 +1828,11 @@ def draw_sheet5():
     dz = EP_DISC_Z
     _h6 = DISCONNECT_D / 2                                # Blue Sea 6006: square body + rotary knob (dial + paddle)
     ax.add_patch(R((em.EP_FASCIA_X0 - EP_X, em.EP_FASCIA_Z0), em.EP_FASCIA_W, em.EP_FASCIA_H, fc="#EFE0C2", ec=C_OUT, lw=0.8, zorder=3.9, alpha=0.6))
-    for _x, _d in ((em.EP_PLY_X0 + EQPANEL_T, 1), (em.EP_PLY_X1 - EQPANEL_T, -1)):        # the fascia's front clips
-        for _z in EP_FASCIA_CLIP_Z:
-            ax.add_patch(R((min(_x, _x + _d * STEEL_ANGLE_LEG) - EP_X, _z - EP_CLIP_L / 2), STEEL_ANGLE_LEG, EP_CLIP_L, fc="#B0B0B8", ec=C_OUT, lw=0.6, zorder=6.4))
-            ax.add_patch(mpatches.Circle((_x + _d * EP_CLIP_SCREW_IN - EP_X, _z), 5, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=6.5))
-    leader(ax, em.EP_PLY_X0 + EQPANEL_T + 8 - EP_X, EP_FASCIA_CLIP_Z[0], LCX, 812, "Fascia: 4 clips in its front corners (also Z{}),\n2 screws to the lip + 1 to the fascia, all from the room".format(EP_FASCIA_CLIP_Z[1]), fs=5.6, color=C_DIM, ha="right")
+    _fx = em.EP_PLY_X1 - EQPANEL_T / 2 - EP_X              # the fascia laps the far lip; its other two screws come through the splash wall
+    for _z in EP_FASCIA_SCREW_Z:
+        ax.add_patch(mpatches.Circle((_fx, _z), WS8_HEAD_D / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=6.5))
+        ax.plot([em.EP_PLY_X0 - EP_X, em.EP_PLY_X0 + SKID_BLOCK_SCREW_L - EP_X], [_z, _z], color=C_OUT, lw=1.0, ls=(0, (3, 1.5)), zorder=6.5)
+    leader(ax, em.EP_PLY_X0 + 30 - EP_X, EP_FASCIA_SCREW_Z[0], LCX, 812, "Fascia: 4 #8 × 2in, Z{} and {}: 2 from the room into the far lip,\n2 through the splash wall, from under the chem shelf".format(*EP_FASCIA_SCREW_Z), fs=5.6, color=C_DIM, ha="right")
 
     def _m6006(cx, cz):
         ax.add_patch(R((cx - _h6, cz - _h6), DISCONNECT_D, DISCONNECT_D, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
@@ -2006,7 +2006,7 @@ def draw_sheet5():
         f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
         f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}, in the corners behind it at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
         f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. The switches sit in Ø{M6006_HOLE_D} holes, 4 #10 × 1in screws each on {M6006_SCREW_P}mm centers; pilot the holes.",
-        f"· +X side lip: {fmt_mm(EP_LIP_FASCIA_D)} deeper beside the fascia, for its clips. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
+        f"· +X side lip: front edge cut back {fmt_mm(EQPANEL_T)} where the fascia laps it; Ø3mm pilots for its 4 screws. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
         f"· Battery shelf on two angles of the same stock: {fmt_mm(BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
         f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(BA_STRAP_SLOTS[0][0])}–{fmt_num(BA_STRAP_SLOTS[0][1])} and X{fmt_num(BA_STRAP_SLOTS[1][0])}–{fmt_num(BA_STRAP_SLOTS[1][1])}, {fmt_mm(BA_STRAP_SLOT_H)} tall); {fmt_mm(BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
         "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",

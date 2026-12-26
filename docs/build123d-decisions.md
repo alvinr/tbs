@@ -39,7 +39,7 @@ Each has a before/after picture; the path is under *Details*.
 | 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | I think we have to move the cooler duct so that the cargo doors can swing back to the container wall, since they have a secure fixing on that wall|
 | 57 | Electrical backboard to the wall (from 43): how to fix it? | Onto the flats, 18mm further in; 8 weld studs | Y |
 | 58 | Side lips to the backboard (from 43): how to fix it? | 8 screws per lip, from the back | Y |
-| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | Cross-member built your way. Fascia: 4 clips in the front corners, all screws turned from the room; built with 65 and 94 | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket. Fascia: A, clips in front |
+| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | Cross-member built your way, on 4 clips. Fascia changed on 2026-12-26 at your request: no clips, 4 #8 × 2in wood screws straight between the boards | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket. Fascia: A, clips in front |
 | 60 | Battery shelf (from 43): how to fix it? | Steel angle under two edges | Y |
 | 61 | Battery packs (from 43): how to fix it? | One cam strap round each | Y |
 | 62 | Inverter (from 43): how to fix it? | Its own four feet, 4 screws | Y |
@@ -78,8 +78,8 @@ Each has a before/after picture; the path is under *Details*.
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 | 2314 (sheet on file) |
 | 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar | Y |
 | 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows and a cover plate over the opening; two of the four pipes stay level into the corridor | I don't think your diagram is accurate, shown me with actual parts to do that transition, the full catalog is on file |
-| 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | |
-| 99 | E-stops: the drawings disagree on how they work, and solar and shore power stay on after one is pressed | Two push-to-make contacts side by side, with the two fuses the maker asks for; move both charge wires to the battery side of the contactor | |
+| 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | Y |
+| 99 | E-stops: the drawings disagree on how they work, and solar and shore power stay on after one is pressed | Two push-to-make contacts side by side, with the two fuses the maker asks for; move both charge wires to the battery side of the contactor | Y |
 | 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | Y |
 | 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | Y |
 | 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | Lets go back to the orginal position and remove ther leg off the plats on the left side to macth the right |
@@ -629,9 +629,11 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) as proposed; (b) screws through the lips' outside faces, but only 32mm is free beside the shelf.
 - **Recommendation:** (a). 8 clips cut from 1×1×3/16in angle, 50mm long and tapped M6, each on the lip's inside face with 2 #14 × 3/4in screws (`pclip-screws`). M6×25 pan-head screws (`panel-machine-screws`) go through the fascia and cross-member from the front, 4 each.
 - **Load:** A 200N pull on a switch handle is 50N per screw.
-- **To buy:** None: 0.4m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`), which has over 0.8m spare.
-- **Now:** built. The cross-member is on four clips behind it; the fascia is on four in its front corners, between the lips. All of them take #14 × 3/4in screws straight into the plywood, so nothing is tapped. **Taking the fascia off, fully wired:** no clip or screw head touches a switch or a cable. Make the panel dead first: the full steps, with the meter checks, are in [Electrical Report §7.7](electrical-report.md#panel-dead). The main feed is one straight 160mm piece and holds the fascia, so it is unbolted at the (+) busbar; the fascia then comes about 90mm forward on its other cables, far enough to undo them.
-- **Fascia, decided:** 4 clips in the front corners, all screws turned from the room. The far-side lip gets 30mm deeper beside the fascia, and the fascia is cut to fit between the lips. Clips behind it would be hidden, but once the panel is wired, cables and the charger block their screws and the fascia could not come off.
+- **To buy:** None: 0.2m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`) and 4 more screws from the `wood-screw-8x2` pack.
+- **Now, cross-member:** on four clips behind it, #14 × 3/4in screws straight into the plywood, nothing tapped.
+- **Now, fascia:** screwed straight to the lips, no brackets, and nothing hidden behind it. The far lip's front edge is cut back 18mm and the fascia laps it: 2 #8 × 2in screws from the room. The splash wall beside the shelf can't be lapped, because it runs 125mm further into the room than the fascia; there the fascia butts against it, and 2 of the same screws go through the wall into the fascia's edge. They sit under the shelf, where a driver reaches them with the shelf up.
+- **Strength:** 32.8mm of each screw is in the second board. Pulled straight out of a plywood edge that takes about 2,200N ([Wood Handbook, eq. 8-10a](https://research.fs.usda.gov/download/treesearch/37424.pdf), three quarters of it for end grain, density 0.45 assumed) against 50N. The screws are mid-ply, 9mm from each face, over twice their thickness: drill Ø3mm pilots.
+- **Taking the fascia off, fully wired:** no screw head touches a switch or a cable. Make the panel dead first: the full steps, with the meter checks, are in [Electrical Report §7.7](electrical-report.md#panel-dead). The main feed is one straight 160mm piece and holds the fascia, so it is unbolted at the (+) busbar; the fascia then comes about 90mm forward on its other cables, far enough to undo them.
 
 ### 60. Battery shelf
 

@@ -190,6 +190,7 @@ These checks are written up elsewhere. Do them there and tick them here.
 |:-:|---|---|
 | ☐ | Bare container is light-tight | [Container Report §7.1](container-report.md#71-light-seal-inspection-and-remediation) |
 | ☐ | Finished camera is light-tight, fans and cooler duct fitted | [Operating Manual §1.8](operating-manual.md#18-light-leak-inspection) |
+| ☐ | Both fans together move at least 10 air changes per hour | Close the doors, fit the louver filters, run both fans. Tape a 200 × 200mm cardboard tunnel, 600mm long, over fan A’s room side and read an airspeed meter at nine points across its open end. The average must be at least 1.75 m/s: that is 147 CFM, 10 changes of the container’s 25 m³ ([Ventilation Report §7](ventilation-report.md)) |
 | ☐ | Film plane travels through its full tilt and swing | [Operating Manual §1.9](operating-manual.md#19-film-plane-tilt-swing-and-focus) |
 | ☐ | Totes fill and pumps, pipes and spray bar run without leaks | [Operating Manual §0.1](operating-manual.md#01-water-system) |
 | ☐ | Electrician checks the 120V wiring: shore inlet to charger, and inverter to cooler outlet | Before either line is first switched on: cable and boxes against the local code, grounds, the solid wire in the two inlets' wells (their maker lists stranded wire), and that each GFCI trips ([Electrical §7.6](electrical-report.md#ac-safety)) |

@@ -60,6 +60,7 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                 ("motion", r"PanelTiltT\w: numbers differ by up to 12$", "each turns about the true joint: the old model's frame is 12mm too tall and its joint 0.8mm off"),
                 ("label", r"^'CLICK.*12\.0mm", "it hangs from the frame's true top edge"),
                 ("label", r"PINHOLE|Film plane \d+ x|as far as the rails|U-joint limit", "its words were wrong: pinhole on the far wall, frame 1985mm tall, a limit set by the U-joint"),
+                ("label", r"only new: .*the rails' limit; less on most sides", "the old model still names the U-joint's 45° limit"),
                 ("label", r"only new: .*(TILT|SWING|ROD END)", "in the old model it hung on a U-joint part that is gone, so it no longer showed")]}
 
 

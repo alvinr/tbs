@@ -118,7 +118,7 @@ def draw_sheet1():
     # 1. Solar array  y=12.0–13.1
     rbox(ax, LX, 319.5, LW, 23.75,
          "SOLAR ARRAY",
-         f"{SOLAR_ARRAY_TXT}  |  {SOLAR_ARRAY_ISC_TXT} combined",
+         f"{SOLAR_ARRAY_TXT}, in parallel  |  {SOLAR_ARRAY_ISC_TXT} combined",
          fc=C_SOLAR, ts=9.5, ss=8.0)
 
     # 2. MPPT  y=10.3–11.2

@@ -25,6 +25,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
 - [x] **What to measure, and when:** `docs/build-checkpoints.md` holds every measuring task, from before the purchase to the first exposure.
+- [ ] **What the solar panels stand on** (decision 104): left open to revisit, nothing built. The drawn frame runs into the panels and nothing holds them
+  down in wind. The choices, wind loads and parts are in `docs/build123d-decisions.md`, section 104; error E85 stays open with it.
 - [ ] **At the merge:** point the container, tote and receipt measuring lists in `docs/TODO.md` at `docs/build-checkpoints.md`, which replaces them.
 - [ ] **Answer the rest of the decisions** in `docs/build123d-decisions.md`, then fix its list of errors in today's drawings and models on `tidy-up`.
 - [ ] **Fan holes at the merge** (decision 32): `tidy-up` has the fix, uncommitted until its SketchUp re-send. Point `FAN_SCREW` in

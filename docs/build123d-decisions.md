@@ -1047,7 +1047,7 @@ Each has a before/after picture; the path is under *Details*.
 - **To buy:** 16 elbows, 45°, in place of 16 of the 90° ones.
 - **Not checked yet:** the real length of the 45° elbows, and the moved pipes against the corridor's clips. I run both before building.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/92-film-carriage-pipes.png`
-- **Now:** stopped. With the elbows' real lengths the pipes do not go together as agreed: decision 97.
+- **Now:** the revised 45° plan was approved on 2026-12-26: a 45° elbow with a 45° street elbow plugged straight into it, plug cut 4mm, 26.4mm rise, all four lines as in `92-real-elbows.png`. It is worked out in decision 97.
 
 ### 93. Solar cables and the cooler
 
@@ -1212,8 +1212,21 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Checked:** the new pipes and the cover against every part in the container, and against the film plane in 30 positions. Every position on the way to its limits has since been checked too: the lowest corner never comes below 3mm over the deck. Today's pipes are touched by up to 4mm, all four of them. The only part they meet is the mouth board, at the hole that moves.
 - **To buy:** 1/2in Sch-40 PVC, socket ends: 6 × 45° elbow (Charlotte or Spears 417-005) and 6 × 45° street elbow (Spears 427-005), sold singly. In place of 92's 16 elbows. For the cover: one 3/16 × 12 × 12in 6061-T6 plate, the same as the fan plates; a little 1/8in rubber and grip tape. The M6×45 screws and M6 rivet nuts come out of packs already on the list.
 - **Sources:** [Spears Sch-40 fitting dimensions](https://parts.spearsmfg.com/sourcebook/SCH40TECH_40-1_T.pdf), page 32; Charlotte's sheet on file, `eng-specs/charlotte-specs.pdf`.
-- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-pipes-over-arm.png`
-- **Now:** nothing changed.
+- **First picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-pipes-over-arm.png`
+- **Approved on 2026-12-26:** the 45° pipe plan (see 92), and the cover in 1/4in 304 stainless instead of aluminum, with the rubber strips, 4 M6 screws and the lower support bar, provided the check with real parts confirms it. Plate: `walkway-pipe-cover-plate`, [McMaster 8983K361](https://www.mcmaster.com/8983K361/), 1/4 × 12 × 12in, $74.09.
+- **Check with the real parts, modeled from the maker's sheet:**
+    - **The joint goes together.** 19.0mm of the plug sits in a socket 19.1mm deep, and the rise is 26.4mm as approved.
+    - **Both 45° elbows must be Spears** (417-005 and 427-005). Charlotte's 417-005 is longer (page 41 of its catalog) and gives a 27.5mm rise, too high for the cover. Charlotte's only 45° street elbow (page 63) is for another pipe size.
+    - **The cover is strong enough.** Under 300 lb, at the thinnest the plate may arrive (6.1mm): 4.6 in the middle, 3.1 at the free edge. It bends 0.2mm at most and has 0.4mm above the elbows. 3/16in stainless would give only 1.9 at the edge. 3/16in aluminum would have bent 0.9 to 1.4mm and pressed on the elbows.
+- **What the real sizes change,** still to be agreed:
+    - The opening grows to 190 × 136mm (was 183 × 132mm). At the old size four elbows cut 1 to 3mm into the grating.
+    - The last 90° elbow of SV-01 and of DV-02's waste pipe needs a pocket 3mm deep under the grating.
+    - The cover would sit on four of the grating's clips, which stand 7mm up, and the plate is only 3mm above the grating. So it grows to 229 × 212mm and its 4 screws go into those clips' holes; the four clips are left out, and the cover holds the grating down there.
+    - The screws are flat-head, sunk flush: M6×45, `panel-bottom-apron-screws`, 11 of its 50 used today.
+- **Film plane over the larger cover:** 8.9mm over most of it. Along the corridor edge, over the two screws there, the film's bottom right tilt carriage passes 3.7mm above it. Beside the cover the nearest part is 2.8mm away.
+- **If the plate arrives thick:** the seller allows up to 8.5mm. Then only 1.5mm is left at that edge, too little. Measure it on arrival and return one over 7.2mm, which keeps 2.8mm.
+- **Picture with the real parts:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-real-fittings.png`
+- **Now:** nothing built. It waits on a yes to these changes.
 
 ### 98. How a pipe clip's block is held
 
@@ -1376,7 +1389,11 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Checked at 950mm,** on a trial copy with the fan, its louver, box and cable moved: no new contact with anything in the container; dark, with no straight line of light through the duct; the panel swings to transport without touching; and nothing stands in the air within 800mm of the fan or 480mm of the louver. The duct is the same one, so the airflow is too. The air comes in 250mm higher and still crosses up to fan A at 2,000mm.
 - **Flat film:** still no nearer than 560mm, with either choice.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-fan-b-film-corner.png`
-- **Now:** the fan is where it was. The lower limits are in the report and the manual.
+- **Checked again on 2026-12-26 with the whole moving film assembly,** in all 4,267 positions the rails allow:
+    - **At 700mm** the frame is part of the clash, as you said: 645 positions touch, all with the left side toward the pinhole. The frame's left edge goes 10mm into the fan's body, and its corner plate 9.5mm. The slide goes 7mm into the end of the duct.
+    - **At 950mm** nothing touches. The nearest is the frame's left edge, 12.5mm beside the fan's body.
+- **Picture with the frame:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-film-frame-fan-b.png`
+- **Now:** the fan is where it was. The lower limits are in the report and the manual. It waits on your answer to the new picture.
 
 ### 103. The pump cable
 
@@ -1520,6 +1537,7 @@ The fixes belong on `tidy-up`.
 | E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. **Fixed with decision 100b.** |
 | E100 | Construction report, steps 1.1 and 1.7 | **Fixed.** The tote frame's top ring was fitted last on site, after the totes; the frame report §3.8 welds it in the shop. Checked on the solids: the totes slide in past the finished frame, so it goes in as one welded piece, in step 1.1 |
 | E101 | `generate_corridor_water_panel.py`, `tee()`; `bought.py` | **Fixed.** ½in tees were drawn Ø39 at the sockets; a real one is about Ø27.4 (the size of the ½in adapter's socket; the tee's maker prints none). At Ø39 the new trunk tee would have cut 1.5mm into the tray's rim; at its real size it clears it by 2mm |
+| E102 | `generate_walkway_model.py`; `walkway_def.py` | **The grating's 32 hold-down clips are in the parts list and on the 2D sheets, but not in the 3D model of the whole container.** The clash check could not see that 97's cover sat on four of them. To be drawn with 97 |
 
 ## What is done
 

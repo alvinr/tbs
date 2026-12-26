@@ -1,7 +1,10 @@
 {
  "docs/build123d-decisions.md": {
   "1.5.2": "Plug each panel's MC4 leads into its pair of MC4 bulkheads on the exterior power panel, with the cables on the pinhole side of the cooler: longest pair to the panel farthest from the power panel.",
-  "1.5.7": "Check both E-stops are released: the interior one below the fascia switch row, the exterior one on the power panel."
+  "1.5.7": "Check both E-stops are released: the interior one below the fascia switch row, the exterior one on the power panel.",
+  "1.6.1": "Switch ON the exhaust fan (circuit A).",
+  "1.6.2": "Switch ON the intake fan (circuit B).",
+  "5.2.4": "Switch OFF the ventilation fans (circuits A and B)."
  },
  "docs/electrical-report.md": {
   "1.2.3": "Correct up to 50mm with timber sleepers under the corner castings.",

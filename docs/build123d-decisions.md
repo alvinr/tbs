@@ -87,6 +87,7 @@ Each has a before/after picture; the path is under *Details*.
 | 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | Y |
 | 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | Leave in to TODO to revisit - it may be there already |
 | 105 | Film rails, left side: the near thumb screw's knob sits 8mm from the wall bolt, no room for a gloved hand | Move the screw 25mm further from the wall, and make its side plate a plain rectangle | Y (2026-12-26) |
+| 106 | Both fans: rated 10 to 13.2V, but the battery is charged at up to 14.6V; the airflow estimate is also just under 10 air changes per hour | A 12V converter in each fan's circuit, and the faster 12HHB fan | |
 
 ### Adopting build123d
 
@@ -1475,6 +1476,56 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Manual:** no change to the steps; only the plate's name.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/105-thumb-screw.png`
 
+### 106. Fan voltage and airflow
+
+- **Problem 1, voltage:** the fans are rated 10 to 13.2V ([Orion data sheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf)) and run straight off the battery.
+    - The battery's manual asks for charging at 14.6V, and its own protection cuts off at 15.0V (Renogy manual, on file).
+    - The solar charger's factory setting is 14.4V, then 13.8V to hold ([Victron](https://www.victronenergy.com/upload/documents/Datasheet-SmartSolar-charge-controller-MPPT-100-30-&-100-50-EN.pdf)). The shore charger's lithium setting is 14.2V, then 13.5V.
+    - So the design figure is 14.6V. Even the holding voltage is over the fans' limit.
+    - The fans run in daylight whenever someone is inside, so they do run while charging. As designed they cannot.
+- **Problem 2, airflow:** the present fans move an estimated 128 to 144 CFM, 8.7 to 9.8 air changes per hour. The target is 10.
+- **Problem 3, found on the way:** neither fan has a switch, though the manual switches them on and off (E105).
+- **Real or drawing:** Real, all three.
+- **Choices:** (a) to (c) use one small converter per fan, so one failure does not stop both.
+
+| | (a) 12HHB fans | (b) 24HHB fans | (c) present 12HB fans |
+|---|---|---|---|
+| Converter, one per fan | Orion-Tr 12/12-9 | Orion-Tr 12/24-5 | Orion-Tr 12/12-9 |
+| CFM, estimated | 150 to 169 | 152 to 170 | 128 to 144 |
+| Air changes per hour | 10.2 to 11.5 | 10.3 to 11.6 | 8.7 to 9.8 |
+| Noise, per fan | 56 dBA | 56 dBA | 52 dBA |
+| Load on the converter | 4.2A of 9A | 2.1A of 5A | 1.9A of 9A |
+| Heat from both converters | 15W | 14W | 7W |
+| Three prints, cooling month (now 1,238 Wh) | 1,675 Wh | 1,667 Wh | 1,282 Wh |
+| Solar left over in the worst month (now 1,253 Wh) | 816 Wh | 824 Wh | 1,210 Wh |
+| No sun, one battery (now 1.0 day) | 0.7 day | 0.7 day | 0.9 day |
+| Fuse before and after each converter | 10A, 10A | 10A, 5A | 10A, 10A |
+| Voltage lost on the way to fan B | 0.7V | 0.35V | 0.3V |
+| Extra cost, fans and converters | about $79 | about $70, single-fan price not seen | about $128 |
+
+- **(d) a fan rated to 14.6V in the same frame:** I found none. The widest range I found is 6 to 14V (Comair Rotron); Sanyo Denki stops at 13.8V. An older Orion sheet gave these same fans 8 to 14V.
+- **Fuses and wire:** the 5A fuses on circuits A and B go up to 10A; the 12 AWG wire is thick enough. The second fuse is needed because a shorted converter gives up to 32A, too much for fan B's 16 AWG coiled cord.
+- **Starting:** Orion gives no starting current. The converter allows 12.5A for 10 seconds (6.3A for the 24V one), about three times what one fan runs at.
+- **Electrical noise:** the converter meets the household emission standard, and its output ripple is 2mV. Nothing on this bus is sensitive to it.
+- **Space:** a free piece of wall above the panel takes both, one over the other, on one ply board. Nothing has to move. I have measured the space, not drawn the cables.
+- **Recommendation:** (a), set to 12.8V, with a small switch per fan on the converter's own on/off terminal. If you would rather hear the airflow result first, (c) uses the same converters, and only the fans change later.
+- **To buy for (a):** 2 fans OD172SAP-12HHB ([$92.85, Onlinecomponents](https://www.onlinecomponents.com/en/productdetail/orion-fans/od172sap12hhb-49233505.html)) in place of the 2 at $116.88; 2 converters ORI121210110 ([$63.75, US Solar Supplier](https://ussolarsupplier.com/products/victron-energy-orion-tr-12-12-9a-110w-isolated-dc-dc-converter-ori121210110)); 2 fuse holders with 10A fuses; 2 small switches.
+- **Everything else on the 12V bus, against 14.6V:**
+
+| Load | Limit | At 14.6V |
+|---|---|---|
+| Battery contactor | 9 to 16V | Fine |
+| Cooler's inverter | 9.2 to 17V ([Victron](https://www.victronenergy.com/media/pg/Inverter_VE.Direct_120V_-_HW15/en/technical-specifications.html)) | Fine |
+| LED dimmers | 12V or 24V | Fine |
+| Pumps, all five | Sheet says "12 VDC nominal", no upper limit | Ask the maker |
+| Two light relays | 12V coil, no upper limit on the sheet | Ask the maker |
+| White LED strips | 12V, no range published | Ask the maker. They will run brighter and hotter |
+| Red safelight strips | 12V, no range. The maker says 12V strips suit a vehicle's 12V system | Probably fine, but brighter: do the safelight fog test while the battery is charging |
+
+  There is no solenoid valve and no water level sensor in the parts list.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/106-fan-supply.png`
+- **Now:** nothing changed, except that the ventilation report gives the airflow as an estimate.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1588,6 +1639,7 @@ The fixes belong on `tidy-up`.
 | E102 | `generate_walkway_model.py`; `walkway_def.py` | **Fixed with 97.** The grating's 32 hold-down clips were in the parts list and on the 2D sheets, but not in the 3D model of the whole container. The clash check could not see that 97's cover sat on four of them. The 28 that stay are drawn |
 | E103 | `generate_pinhole_water_panel.py`; `water_clips_def.py` | **One clip on the ACC-02 to BV-05 pipe hung in the air.** It was drawn at X2500 as a clip on the filter board, but the board starts at X2780. Moved to the same pipe's way down beside BV-05, at height 920mm, on a flat of the container wall with a welded stud. Fixed with 98 |
 | E104 | film Sheets E7 and F9; both 3D models | **Fixed with 105.** The near thumb screw's knob had no room for a hand beside the wall bolt |
+| E105 | Operating manual 1.6.1, 1.6.2 and 5.2.4; electrical report | **The fans have no switch.** The manual switches them on and off, but neither the parts list nor the drawings has a switch in circuit A or B. Goes with decision 106 |
 
 ## What is done
 

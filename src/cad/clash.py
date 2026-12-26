@@ -85,7 +85,6 @@ WAITING = [                                                   # (part, part, dec
     (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
     (r"^PV[+-] bus", r"^PV[+-] pigtail", "decision 95"),
     (r"^PV feed \(MC4", r"^Power-panel cover hood", "drawing error E89: the cable is drawn too thick for its hole"),
-    (r"^CJ rear backing plate", r"pallet deck$", "decision 76"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^Weld WW[12]$", r"^(Near|Far) deck|^Transition bearing plate", "decision 85"),
     (r"^Weld WW4$", r"^Container bottom side rail", "decision 85"),
@@ -96,8 +95,6 @@ WAITING = [                                                   # (part, part, dec
     (r"^IBC Blue #\d cage", r"^ISO 1161 corner casting", "decision 86"),
     (r"^(Door frame header plate|Header plate (bolt|nut|washer)|EPDM strip|Fixed (left|far) (box|ply)|Leaf pivot-edge stile)", r"^ISO 1161 corner casting", "decision 87"),
     (r"^Fillet weld W6, bracket → stile", r"^U-channel 9001K936", "decision 91"),
-    (r"^(Stay eye, panel|Fillet weld, eye → bay beam)", r"^Slot strip", "decision 78"),
-    (r"^Wall-standoff pipe P-clip", r"^Tray panel", "decision 79"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
     (r"^Pull-switch loop P-clip", r"^Container near side wall", "drawing error E76: the cable is drawn 3mm too close to the wall"),
     (r"^Circuit F drop X4753", r"^IBC-1 dip tube", "drawing error E80: the cable is drawn on past the light strip it feeds"),
@@ -125,7 +122,8 @@ def _common(pair):
 def moved():
     """Bought parts and pipes that have left the old scripts but still stand in the assembled model as those draw them."""
     import shelf_def as D
-    return [("shelf_def", p.name, p.solid) for p in D.neighbors() if p.key.startswith(("tap", "ba")) and not p.name.startswith("Battery shelf")]
+    return [("shelf_def", p.name, p.solid) for p in D.neighbors()
+            if p.key.startswith("ba") and not p.name.startswith("Battery shelf") or p.name.endswith("lever swing")]
 
 
 def parts(today):

@@ -77,6 +77,8 @@ Each has a before/after picture; the path is under *Details*.
 | 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 | Y |
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 | 2314 (sheet on file) |
 | 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar | Y |
+| 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows; two of the four pipes stay level into the corridor | |
+| 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | |
 
 ### Adopting build123d
 
@@ -787,7 +789,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). The plate only presses on the 50.8mm post, so the extra width carries nothing. The front plate keeps its width for its weld; the totes slide past it 7mm further from the post.
 - **Tote size matters:** at 1,000mm wide a tote has 46mm to spare against the wall, but only 13mm at the walkway corner plate's bolt tails. A 1,016mm tote (40in pallet) would not fit past them. Checkpoint 3 measures the pallet's height but not its width and length: both should be added.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built. The plates are 50.8 × 155.6mm (2in flat bar). A tote may now be up to 1,013mm wide; checkpoint 3 has rows for the pallet's length and width.
 
 ### 77. Upper near support board: lower brackets
 
@@ -805,7 +807,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) as proposed; (b) a narrower strip on that side, which leaves too little to rivet to the beam.
 - **Recommendation:** (a). A 62 × 8mm notch in the strip's lower edge, with one rivet moved 10mm. The notch stays over the beam, 17mm below the slot, so no light gets in.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built, on both Sheet 6s, in the 3D model and in the report.
 
 ### 79. Blue supply pipe at the tray rim
 
@@ -815,7 +817,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). The pipe and its clip blocks move 5mm toward the wall, which leaves 2mm between clip and rim and 5mm between pipe and rim. The riser to
   BV-05 moves with it, and so does its opening in the walkway grating. The straight run clears every bracket.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built. The TAP-01 riser and the riser to BV-05 moved with the pipe, and so did their two openings in the near walkway.
 
 ### 80. Neighboring pipe clips: blocks and screws
 
@@ -829,7 +831,7 @@ Each has a before/after picture; the path is under *Details*.
   all eight, with a straight run for the screwdriver at every screw. At the IBC-1 pair the block starts flush with the board's edge, against the bracket. The nearest other
   block is 10mm away. On the pump board the left clips only turn round; they have no block.
 - **To buy:** None; the blocks are plywood offcuts.
-- **Now:** nothing changed yet.
+- **Now:** built, 8 shared blocks. They are dashed on support detail Sheet 3 and listed on the plywood cut sheet. How a block is held to its board: decision 98.
 
 ### 81. P-03 and P-05 switch cable clips
 
@@ -838,7 +840,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) as proposed; (b) one clip round both cables, a size not in the parts list.
 - **Recommendation:** (a). The P-03 clip moves up to 1,800mm. Nothing is in the way there.
 - **To buy:** None.
-- **Now:** nothing changed yet.
+- **Now:** built.
 
 ### 82. Light round the drum housing
 
@@ -1033,7 +1035,7 @@ Each has a before/after picture; the path is under *Details*.
 - **To buy:** 16 elbows, 45°, in place of 16 of the 90° ones.
 - **Not checked yet:** the real length of the 45° elbows, and the moved pipes against the corridor's clips. I run both before building.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/92-film-carriage-pipes.png`
-- **Now:** nothing changed.
+- **Now:** stopped. With the elbows' real lengths the pipes do not go together as agreed: decision 97.
 
 ### 93. Solar cables and the cooler
 
@@ -1165,6 +1167,36 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Measure on delivery:** how far the battery's posts stand above or below its top, and the height of the fuse holder's cap. Neither maker's sheet gives them.
 - **To buy:** nothing. The copper bar (`contactor-mrbf-link`, $7.44) comes off the list. The cable ends stay the same six.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/96-main-fuse-contactor.png`
+- **Now:** nothing changed.
+
+### 97. Pipes across the walkway arm, with real elbows
+
+- **Problem:** Decision 92 lowers the four pipes only 24mm between the two 45° elbows of each step. Two real elbows touching each other already take 36mm, so they would run 16mm into each other.
+- **Same in today's drawing:** its 90° elbows need 64mm between centers and have 48mm. Two of the pipes also run 26mm apart, and the elbows are 28mm wide.
+- **Real or drawing:** Real.
+- **Choices:** (a) as below; (b) one elbow with a plain bent pipe: PVC cannot be bent this tightly; (c) leave the pipes on top of the deck: the film carriage hits them.
+- **Recommendation:** (a).
+    - Each step is one ordinary 45° elbow with a 45° street elbow (one plug end) pushed straight into it, the plug cut 4mm shorter. That makes a step of 26mm.
+    - SV-01 and DV-02's waste pipe step down again after the arm, as agreed. The P-02 line and the blue trunk stay level into the corridor.
+    - The blue trunk moves 8mm, so the elbows clear each other.
+    - The P-02 line's hole in the corridor mouth board moves 29mm down. That saves two 90° elbows.
+    - The opening in the grating is about 180 × 132mm and runs out to the deck's corridor edge beside the arm, for the two level pipes.
+- **Result:** the pipes end 1.4mm above the deck and the elbows 4.7mm, against 23mm today. The film carriage passes 16.5mm over them.
+- **Checked:** the new pipes against every part in the container. The only part they meet is the mouth board, at the hole that moves.
+- **To buy:** 1/2in Sch-40 PVC, socket ends: 6 × 45° elbow (Charlotte or Spears 417-005) and 6 × 45° street elbow (Spears 427-005), sold singly. In place of 92's 16 elbows.
+- **Sources:** [Spears Sch-40 fitting dimensions](https://parts.spearsmfg.com/sourcebook/SCH40TECH_40-1_T.pdf), page 32; Charlotte's sheet on file, `eng-specs/charlotte-specs.pdf`.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/92-real-elbows.png`
+- **Now:** nothing changed.
+
+### 98. How a pipe clip's block is held
+
+- **Problem:** The clip is screwed to its plywood block, but no drawing or report says what holds the block. The clip's own screw is 3/4in long and ends inside the block.
+- **Where:** 52 blocks on plywood boards, 15 to 108mm deep, and 13 on the container's own wall, 33 to 50mm deep.
+- **Choices:** (a) as below; (b) glue only: nothing holds the block while the glue sets, or if it lets go; (c) long screws from the front: they need a second hole beside the clip, and on the wall they would go through the steel.
+- **Recommendation:** (a).
+    - **On plywood:** wood glue and one flat-head screw from the back of the board, before the board is hung. #8 × 2in, or #8 × 1-1/4in for the 9 blocks that are 15mm deep. The valve blocks on the filter board are already held this way.
+    - **On the container wall:** the block's first 18mm layer sits on one M5 welded stud, its nut sunk into the wood; the other layers are glued on over it. This is how the cable clips on the wall are held, with no hole in the steel.
+- **To buy:** nothing. The screws, studs, nuts and glue come out of packs already on the list.
 - **Now:** nothing changed.
 
 ## Errors found in today's drawings and models

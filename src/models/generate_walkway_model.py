@@ -367,7 +367,7 @@ def _rwk_arm_type_parts(x0):
         draw.ruby_box("Type RWk IBC upright (50x50 RHS)", x0, 0, 0, s, s, armt + 220, color=draw.C_STEEL),
         draw.ruby_box("Type RWk cantilever arm (solid 2x1 flat bar)", x0 - reach, 0, armb, reach - ep_t, aw, ah, color=draw.C_STEEL),
         draw.ruby_box("Type RWk CJ end-plate (welded to arm)", x0 - ep_t, ac_y - ep_w / 2, ep_bz, ep_t, ep_w, ep_h, color=draw.C_STEEL),
-        draw.ruby_prism("Type RWk CJ backing plate (rear)", cj_back_outline(x0 + s, bp_bz, ep_t, bp_h), ac_y - ep_w / 2, ep_w, color=draw.C_STEEL, axis="y"),
+        draw.ruby_prism("Type RWk CJ backing plate (rear)", cj_back_outline(x0 + s, bp_bz, ep_t, bp_h), ac_y - k.IBC_CJ_BACK_W / 2, k.IBC_CJ_BACK_W, color=draw.C_STEEL, axis="y"),
     ]
     for bz in ov.RWK_J6_BOLT_ZS:                                    # 2× M12, both above the arm (bearing-type)
         parts.append(draw.ruby_bolt("Type RWk CJ bolt M12", x0 - ep_t, ac_y, bz, s + 2 * ep_t,
@@ -718,7 +718,7 @@ def ibc_cantilever_arms(x_to=None):
         parts += _rwk_xbeam(f"RWk center cantilever Yd{yd}", yd, x_to, RWK_X_UP - ep_t)   # arm ends SHORT so the end-plate isn't buried in it
         ac_y = yd + RWK_ARM_W / 2.0
         parts.append(ruby_box(f"RWk CJ end-plate Yd{yd}", RWK_X_UP - ep_t, ac_y - ep_w/2, ep_bz, ep_t, ep_w, ep_h, color=C_STEEL))       # welded to arm end (between arm + upright)
-        parts.append(draw.ruby_prism(f"RWk CJ backing plate Yd{yd}", cj_back_outline(RWK_X_UP + IBC_FRAME_RHS, bp_bz, ep_t, bp_h), ac_y - ep_w/2, ep_w, color=C_STEEL, axis="y"))  # rear backing plate — sits on the bottom rail (bp_bz)
+        parts.append(draw.ruby_prism(f"RWk CJ backing plate Yd{yd}", cj_back_outline(RWK_X_UP + IBC_FRAME_RHS, bp_bz, ep_t, bp_h), ac_y - k.IBC_CJ_BACK_W/2, k.IBC_CJ_BACK_W, color=C_STEEL, axis="y"))  # rear backing plate — sits on the bottom rail (bp_bz)
         for bz in RWK_J6_BOLT_ZS:                                           # 2 M12 — CENTRAL column (Yd 0), BOTH above the arm (bearing-type); clears the rail AND the welded arm
             bx0 = RWK_X_UP - ep_t                                           # shank start = end-plate front (−X) face
             grip = IBC_FRAME_RHS + 2 * ep_t                                 # end-plate + upright + backing plate

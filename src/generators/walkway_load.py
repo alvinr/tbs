@@ -563,7 +563,7 @@ def plate_schedule_md():
              "|-------|-----------|----------|-------|-----------------|-----|"]
     for r in rows:
         lines.append("| " + " | ".join(r) + " |")
-    lines.append(f"| *CJ arm end + backing plates (×4)* | 65×190 | 8 | 2× {fmt_dia(k.M12_CLR_D)} (M12) | *IBC-frame plate schedule* | — |")
+    lines.append(f"| *CJ arm end + backing plates (×4)* | 65×190 end · 50.8×155.6 back | 8 | 2× {fmt_dia(k.M12_CLR_D)} (M12) | *IBC-frame plate schedule* | — |")
     return "\n".join(lines)
 
 

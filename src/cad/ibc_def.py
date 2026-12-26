@@ -32,7 +32,7 @@ FEET = {k: (ux + S / 2 + (t.IBC_FRONT_FOOT_DX if k[1] == "f" else 0), YN if k[0]
         for k, (ux, _) in UPS.items()}                     # center X, lower Yd, bolt-row Yd
 SUB_X0 = min(f[0] for f in FEET.values()) - t.IBC_FOOT_PLATE / 2
 SUB_X1 = max(f[0] for f in FEET.values()) + t.IBC_FOOT_PLATE / 2 + cl.SUBPLATE_TAIL
-EP, EPW = t.IBC_CJ_PLATE_T, t.IBC_CJ_PLATE_W
+EP, EPW, BPW = t.IBC_CJ_PLATE_T, t.IBC_CJ_PLATE_W, t.IBC_CJ_BACK_W
 EP_Z0, EP_Z1 = t.RWK_ARM_TOP - t.IBC_CJ_PLATE_DROP, t.RWK_ARM_TOP - t.IBC_CJ_PLATE_DROP + t.RWK_J6_EP_H
 RING_OUT = t.LT_STAY_RING_H - t.LT_STAY_RING_ROD          # straight leg → far rod, between rod centers
 LASH_Z = t.IBC_LASH_RING_BAR_Z + BAR_H / 2
@@ -258,7 +258,7 @@ def arms(add):
         add(f"cj-end-{k}", "CJ end-plate", K.box(x1, c - EPW / 2, EP_Z0, EP, EPW, EP_Z1 - EP_Z0), "steel", "walkway-cantilever-arms", ST)
         a, b, n = t.RWK_X_UP + S, BASE + S, t.CJ_BACK_CHAMFER                      # its lower edge on the post side clears weld W1 on the rail
         back = [(a + n, b), (a + EP, b), (a + EP, EP_Z1), (a, EP_Z1), (a, b + n)]
-        add(f"cj-back-{k}", "CJ rear backing plate", K.bar([(x, c - EPW / 2, z) for x, z in back], (0, EPW, 0)), "steel", "walkway-cantilever-arms", ST)
+        add(f"cj-back-{k}", "CJ rear backing plate", K.bar([(x, c - BPW / 2, z) for x, z in back], (0, BPW, 0)), "steel", "walkway-cantilever-arms", ST)
         for i, z in enumerate(t.RWK_J6_BOLT_ZS, 1):
             add(f"cj-sleeve-{k}-{i}", "CJ crush sleeve", sleeve((t.RWK_X_UP + T, c, z), (1, 0, 0), t.IBC_CJ_SLEEVE_OD, t.IBC_CJ_SLEEVE_ID, t.IBC_CJ_SLEEVE_L), "steel", "ibc-wall-sleeve", "#D0D0D8")
         add(f"w8-{k}", "Weld W8", end_weld(0, x1, -1, (y, y + t.RWK_ARM_W, z0, z1), (c - EPW / 2, c + EPW / 2, EP_Z0, EP_Z1), W["W8"]), "steel", "", WELD, make="weld")

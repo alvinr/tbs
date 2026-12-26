@@ -18,6 +18,7 @@ figures can't drift from the geometry, and the money can't drift from the regist
 
     python3 src/generators/generate_plywood_cutsheets.py     # → docs/assets/plywood-cutsheets-sheet1/2/3.png
 """
+import math
 import os
 import sys
 import textwrap
@@ -35,7 +36,7 @@ from tbs_constants import APRON_LIP_DROP, HP_JAMB_YD_L, HP_STILE_YD0, HP_FIXED_B
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 from tbs_constants import BV05_Z, WALKWAY_NEAR_WIDE_W  # noqa: E402
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
-from tbs_drawing import draw_notes, draw_dim_h, draw_dim_v, leader, fmt_num, fmt_dia   # noqa: E402
+from tbs_drawing import draw_notes, draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_num, fmt_dia   # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
 
 TOTAL_SHEETS = 3
@@ -82,6 +83,7 @@ LOWSP_W = _r5dn(cwp.LOW_SPINE_X[1] - cwp.LOW_SPINE_X[0])        # drain-riser LO
 LOWSP_H = round(cwp.LOW_SPINE_Z[1] - cwp.LOW_SPINE_Z[0])        # drain-riser LOWER spine height
 SUPPORT_BOARDS = cwp.support_board_specs()                     # pump-run side boards — the 3D builder's own list
 PUMPRUN_H = {b["side"]: round(b["z"][1] - b["z"][0]) for b in SUPPORT_BOARDS}
+PAIR_BLOCK_W = max(math.ceil(k["block"][1] - k["block"][0]) for b in SUPPORT_BOARDS for c in b["clips"] + b["extra_clips"] + b["run_clips"] if (k := c["kw"]).get("block"))
 MOUTH_W = _r5dn(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0])     # mouth spine board length
 MOUTH_H = round(cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])      # mouth spine height (floor-standing)
 
@@ -139,7 +141,7 @@ GROUPS = [
         dict(key="pinhole-panel-ply-18", stock=STOCK_8x4, npieced=2, pieces=[
             ("Pinhole backing, EP side", PINHOLE_L, PWP_PANEL_H, 1, f"3× Big Blue filters + P-04/SV-02/DV-02 skid row + the low runs (sump suction, corridor drops); 2 pieces butt-jointed at X{PWP_JOINT_X} → the full {PINHOLE_W}×{PWP_PANEL_H} face (>1219 stock width)"),
             ("Pinhole backing, IBC side", PINHOLE_R, PWP_PANEL_H, 1, "the other piece of the wall backing: F-02, F-03, SV-02, DV-02 and ACC-02 mount on it"),
-            ("Pipe-clip standoff blocks", 40, 40, 1, "one 40×40mm block under EVERY water-pipe P-clip (18mm, stacked or cut to depth for the wider standoffs) — cut from this group's OFFCUTS, no extra stock"),
+            ("Pipe-clip standoff blocks", *cwp.CLIP_BLOCK_FACE, 1, f"one {fmt_num(cwp.CLIP_BLOCK_FACE[0])}×{fmt_mm(cwp.CLIP_BLOCK_FACE[1])} block under each water-pipe P-clip that stands off its board, and one {fmt_num(PAIR_BLOCK_W)}×{fmt_mm(cwp.CLIP_BLOCK_FACE[1])} block under each two clips side by side (18mm, stacked or cut to depth for the wider standoffs) — cut from this group's OFFCUTS, no extra stock"),
         ]),
         dict(key="panel-bottom-apron", stock=STOCK_8x4, pieces=[
             ("Apron fixed base (full width)", APR_BASE_W, APR_BASE_H, 1, "FIXED full-width base Z8–130 (on the floor-anchor sub-plate), continuous across the door bottom — never moves; 18mm, flat-black interior; hingepanel Sheet 16"),

@@ -90,15 +90,18 @@ class Route:
         return out
 
 
-def clamp(key, name, od, at, back, side, foot=40.0):
+def clamp(key, name, od, at, back, side, foot=40.0, block=True):
     """The cushioned loop clamp at the point `at` of a line of diameter `od`, and what it stands on: a ply block, or one or two nylon washers on
-    its screw where the gap is too thin for ply. `back` = a point of the face behind the line; `side` = the way the clamp's tab points."""
+    its screw where the gap is too thin for ply. `back` = a point of the face behind the line; `side` = the way the clamp's tab points. Without `block`, a
+    neighbor's block carries it."""
     away = unit(sub(at, back))
     along = cross(unit(side), away)
     c = bought.clamp_for(od)
     ro = (od + c["H"] - c["ID"]) / 2                         # outside of the loop on this line
     gap, w, out = math.dist(at, back) - ro, t.WASHER_90295A218, []
-    if gap > 2 * w["T_MAX"]:
+    if gap > 2 * w["T_MAX"] and not block:
+        pass
+    elif gap > 2 * w["T_MAX"]:
         reach = max(foot / 2, c["HOLE_C"] + c["HOLE"] / 2 + 4)      # past the screw hole
         a = go(go(back, side, -foot / 2), along, -foot / 2)
         b = go(go(go(a, side, foot / 2 + reach), along, foot), away, gap)

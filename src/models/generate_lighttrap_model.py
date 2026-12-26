@@ -93,7 +93,7 @@ from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
 from tbs_constants import HP_FACE_SKIN_INT_RIVET_YDS, HP_FACE_SKIN_INT_RIVET_ZS, HP_FACE_SKIN_TOP_RIVET_YDS, HP_FACE_SKIN_TOP_RIVET_Z
-from tbs_constants import HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_RIVET_ZS, hp_slot_strip_rivets
+from tbs_constants import HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_RIVET_ZS, HP_SLOT_STRIP_NOTCH, hp_slot_strip_rivets, hp_slot_strip_low_rivets
 from tbs_constants import HP_FACE_SKIN_EXT_X, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W, HP_FACE_OPEN_Z, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R
 from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_PANEL_YD
 
@@ -1432,9 +1432,10 @@ def slot_strip():
     parts = []
     for name, (y0, y1) in zip(("near", "center", "far"), HP_SLOT_STRIP_YDS):
         z0, rows = (HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS[1:]) if name == "center" else (HP_SLOT_STRIP_Z[0], HP_SLOT_STRIP_RIVET_ZS)
-        parts.append(ruby_box(f"Slot strip {name} (1/8in HDPE)", -PANEL_SKIN_T, y0, z0, PANEL_SKIN_T, y1 - y0, HP_SLOT_STRIP_Z[1] - z0, color=C_PLASTIC, alpha=0.6))
+        parts.append(ruby_box(f"Slot strip {name} (1/8in HDPE)", -PANEL_SKIN_T, y0, z0, PANEL_SKIN_T, y1 - y0, HP_SLOT_STRIP_Z[1] - z0, color=C_PLASTIC, alpha=0.6,
+                              **({"cutouts": [(HP_SLOT_STRIP_NOTCH[0], HP_SLOT_STRIP_NOTCH[1], z0, z0 + HP_SLOT_STRIP_NOTCH[2])], "hole_axis": "x"} if name == "near" else {})))   # clears the transport eye
         parts += [ruby_cylinder("Slot strip rivet", -PANEL_SKIN_T - 1, y, z, LT_RIVET_D, 1, axis="x", n=8, color="#C9CCD2")
-                  for y in hp_slot_strip_rivets(y0, y1) for z in rows]
+                  for z in rows for y in (hp_slot_strip_rivets if z == HP_SLOT_STRIP_RIVET_ZS[1] else hp_slot_strip_low_rivets)(y0, y1)]
     return "\n".join(parts)
 
 

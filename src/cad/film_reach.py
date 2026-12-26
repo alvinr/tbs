@@ -29,7 +29,7 @@ POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes"
 POSES += [(f"tilt {a}°, swing {b}°", a, b, MID) for a, b in ((T, 0), (-T, 0), (0, S), (0, -S), *((i * T, j * ST) for i in (1, -1) for j in (1, -1)), *((i * TS, j * S) for i in (1, -1) for j in (1, -1)))]
 LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89"),
-           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor)", "decision 92"),
+           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor)", "decision 97"),
            (r"", r"^(Filter F[23] sump|SV-01 |P-02 -> ACC-02|Solar rest rail)", "decision 90")]
 REST = []
 

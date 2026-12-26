@@ -2395,7 +2395,7 @@ PARTS: list[Part] = [
          note="2026-12-22: 91280A770 (fully threaded, pack of 5 — not 10, $18.64) → 91280A739 partially threaded $11.12/5 × 2. 2026-12-22: new — the 1 × 1-1/2in end-wall plate needs M12×100 (M12×90 short)"),
     Part("walkway-arm-endplates", "Walkway-arm end + backing plates (CJ)", "steel-structural",
          "ibc-frame", 4, "ea", 3, 6, "Local fab",   # CJ plates — IBC-owned, reconciled from 'walkway' 2026-08-19
-         spec="5/16in mild-steel plate, 65×190mm (arm 50.8 wide + weld toe; 190 tall so the raised upper bolt keeps ≥1.5·D edge to the plate top), 2× Ø13.5 for M12 (M12_CLR_D) in a central column, both above the arm at 30mm pitch — 2 end-plates (welded to the arm ends, 5mm fillet all round) + 2 rear backing plates (plain), one set per arm. Cut+drill from A36 flat plate."),
+         spec="5/16in mild-steel plate, 65×190mm (arm 50.8 wide + weld toe; 190 tall so the raised upper bolt keeps ≥1.5·D edge to the plate top), 2× Ø13.5 for M12 (M12_CLR_D) in a central column, both above the arm at 30mm pitch — 2 end-plates (welded to the arm ends, 5mm fillet all round) + 2 rear backing plates (plain, 2in wide × 155.6mm, flush with the post's sides so the totes slide past), one set per arm. Cut+drill from A36 flat plate."),
     Part("walkway-arm-sleeves", "Walkway-arm CJ crush sleeves", "steel-structural",
          "ibc-frame", 4, "ea", 0, 0, "Local fab",   # CJ sleeves — IBC-owned, reconciled from 'walkway' 2026-08-19
          spec=f"4 × {IBC_CJ_SLEEVE_L:g}mm cut from the ibc-wall-sleeve stock (1in OD × 0.188in wall DOM, McMaster 7767T236, Ø15.9 bore over the M12) — one per CJ through-bolt, inside the front upright, length = the upright's inside width (IBC_CJ_SLEEVE_L)."),

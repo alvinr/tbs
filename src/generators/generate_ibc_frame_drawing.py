@@ -51,7 +51,7 @@ from tbs_constants import IBC_FRONT_BAR_PROUD, IBC_BAR_PACKER_T
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, fmt_tube, wood_screw_shank
-from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W,
+from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W, IBC_CJ_BACK_W,
                            IBC_CJ_PLATE_DROP, IBC_WH_BOLT_L, IBC_CJ_BOLT_L, IBC_WELD_LEG, M12_CLR_D, M12_D,
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
                            WALL_SLEEVE_L, WALL_BOLT_HEAD_SHIMS, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
@@ -999,7 +999,7 @@ def sheet3():
         _rhs_rect(ax, ARM_X_TIP_L, post_yd, (FX_FRONT - ARM_EP_T) - ARM_X_TIP_L, ARM_W,
                   fc=C_ARM, alpha=0.9, zo=7)                                            # solid arm, ends at its end-plate
         _rhs_rect(ax, FX_FRONT - ARM_EP_T, ac_y - ARM_EP_W / 2, ARM_EP_T, ARM_EP_W, fc=C_STEEL, alpha=0.9, zo=8)          # CJ end-plate
-        _rhs_rect(ax, FX_FRONT + FRAME_RHS, ac_y - ARM_EP_W / 2, ARM_EP_T, ARM_EP_W, fc=C_STEEL, alpha=0.9, zo=8)         # rear backing plate
+        _rhs_rect(ax, FX_FRONT + FRAME_RHS, ac_y - IBC_CJ_BACK_W / 2, ARM_EP_T, IBC_CJ_BACK_W, fc=C_STEEL, alpha=0.9, zo=8)         # rear backing plate
         fastener(ax, FX_FRONT - ARM_EP_T - M12_WASHER_T, ac_y, IBC_CJ_BOLT_L, CJ_GRIP, w_head=(ZN_WASHER,),
                  w_nut=(ZN_WASHER,), nut=CJ_NUT)                                       # the 2 CJ bolts (one above the other) project here
     # Rewrapped to narrow lines (rule 66) + short leader (rule 67) so the block
@@ -1522,10 +1522,12 @@ def sheet5():
     hole_r = M12_CLR_D / 2 * (yt - yb) / (zt - zb)                                                                      # holes drawn at the plate's Z scale
     leader(ax, cx + hole_r * 0.7, zmap(z_hi) + hole_r * 0.7, cx + pw2 + 84, yt,
            f"2× {fmt_dia(M12_CLR_D)} (M12)\non the CL, both\nplates, drilled\nas a pair", fs=5.0, font=FONT, ha="left", va="top")
-    yp0 = zmap(ARM_BP_Z0)                                                                                                 # rear backing plate: same width + top, bottom on the rail top
-    ax.plot([cx - pw2, cx + pw2], [yp0, yp0], color=C_OUT, lw=1.0, ls=(0, (6, 3)), zorder=8)
+    yp0 = zmap(ARM_BP_Z0)                                                                                                 # rear backing plate: same top, as wide as the post, bottom on the rail top
+    bw2 = pw2 * IBC_CJ_BACK_W / ARM_EP_W
+    ax.plot([cx - bw2, cx - bw2, cx + bw2, cx + bw2], [yt, yp0, yp0, yt], color=C_OUT, lw=1.0, ls=(0, (6, 3)), zorder=8)
+    draw_dim_h(ax, cx - bw2, cx + bw2, yb - 24, f"{fmt_stock(IBC_CJ_BACK_W)} backing plate", fs=5.2, font=FONT, above=False)
     draw_dim_v(ax, cx - pw2 - 50, yp0, yt, fmt_mm(ARM_EP_Z1 - ARM_BP_Z0), fs=5.6, font=FONT)                               # backing plate height
-    leader(ax, cx - pw2 + pw2 / 3, yp0, cx - pw2 - 140, yb - 6, f"REAR BACKING PLATE\nfoot (dashed), edge\n{CJ_BACK_CHAMFER}mm × 45° over W1",
+    leader(ax, cx - bw2 + pw2 / 3, yp0, cx - pw2 - 140, yb - 6, f"REAR BACKING PLATE\n(dashed), foot edge\n{CJ_BACK_CHAMFER}mm × 45° over W1",
            fs=4.8, font=FONT, ha="left", va="top")
 
     # ── DETAIL — HALF-LAP HOLD-DOWN (the screw that secures the beam to the arm at each lap) ──

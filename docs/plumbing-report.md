@@ -405,7 +405,7 @@ board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board ele
   blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
   bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction) and the S-05 / S-03 pump switches. The far-upper board backs the Blue valve-station
-  risers (§3.1), each clipped to it on its own standoff block, and the X1 fill run rides over its top edge. Each riser is pulled flush onto its board plane, and the DV-01 recycle
+  risers (§3.1), each clipped to it on a standoff block, and the X1 fill run rides over its top edge. Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far-lower board between DV-01 and IBC-3. The near-lower board reaches down past the
   IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
   below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far-lower
@@ -427,7 +427,7 @@ board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board ele
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
   corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
-  boards and the lower spine, two on the upper spine. Every other clip stands on a ply-offcut block.
+  boards and the lower spine, two on the upper spine. Every other clip stands on a ply-offcut block; where two lines run side by side, one block carries both clips, with their tabs turned apart.
 - **Drain-riser spine** — two pieces, so neither needs a hand reaching behind it past a tote. The **lower spine** stands on the near side of the IBC-4 draw riser and the single waste
   riser (one lane, the DV-01 lane, so DV-01 runs straight into the merge tee below it), cleated to the rear
   panel; both risers clamp flush to its far face. The waste riser stands where it turns straight into IBC-4 at the

@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """water_lines_def.py — the water lines of the corridor, the totes and the filter board: fill, draw, pump, filter, recycle and drain lines
-with their flexible jumpers. Where they run is still read from the two water panel modules' named positions.
+with their flexible jumpers, and water_routes' lines along the pinhole wall. Where they run is still read from the two water panel modules' named positions.
 
-Not here: the lines along the pinhole wall (water_routes, TAP-01), and the blue trunk's floor lane, P-02 to ACC-02, SV-01 to DV-01 and
-DV-02 to IBC-4, which cross the deck side by side.
+Not here: the blue trunk's floor lane, P-02 to ACC-02, SV-01 to DV-01 and DV-02 to IBC-4, which cross the walkway arm side by side
+(decision 97), and the coiled spray hose.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
@@ -17,6 +17,7 @@ import generate_pinhole_water_panel as pw
 
 import bought
 import tbs_constants as t
+import water_routes
 from route import Route, go, jumper, sub, unit
 
 BLUE, BROWN, WASTE, GREY = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE, bought.FITTING
@@ -165,7 +166,7 @@ def filtering():
 
 def build(halves=False):
     """Every line whole; with `halves`, also the halves the building sequence shows one after the other."""
-    return [p for p in fill() + supply() + brown() + waste() + filtering() if halves or p.tag != "half"]
+    return [p for p in fill() + supply() + brown() + waste() + filtering() + water_routes.tap(clamps=False) + water_routes.spray() if halves or p.tag != "half"]
 
 
 def swap(parts):

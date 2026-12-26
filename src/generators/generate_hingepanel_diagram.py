@@ -1560,7 +1560,7 @@ def sheet5():
 #   dimensioned off the panel/bay/drum constants, so the set tracks the housing Ø.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet6():
-    from tbs_constants import (HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS, HP_SLOT_STRIP_GAP, LT_CAGE_TOP_CLR, hp_slot_strip_rivets, HP_SKIN_SLOT_L, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W,
+    from tbs_constants import (HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS, HP_SLOT_STRIP_NOTCH, HP_SLOT_STRIP_NUDGE, hp_slot_strip_low_rivets, HP_SLOT_STRIP_GAP, LT_CAGE_TOP_CLR, hp_slot_strip_rivets, HP_SKIN_SLOT_L, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W,
                                HP_FACE_OPEN_Z, BAY_CAP_W, HP_FACE_SKIN_INT_RIVETS, HP_FACE_SKIN_INT_RIVET_N, HP_FACE_SKIN_INT_RIVET_P, HP_FACE_SKIN_INT_RIVET_YDS, HP_FACE_SKIN_INT_RIVET_ZS,
                                HP_FACE_SKIN_TOP_RIVET_N, HP_FACE_SKIN_TOP_RIVET_P, HP_FACE_SKIN_TOP_RIVET_YDS, HP_FACE_SKIN_TOP_RIVET_Z)
     W_CTR   = PANEL_CENTER_W               # layout column width
@@ -1691,8 +1691,14 @@ def sheet6():
         zb, rows = (HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_RIVET_ZS[1:]) if i == 1 else (HP_SLOT_STRIP_Z[0], HP_SLOT_STRIP_RIVET_ZS)
         h, sta = HP_SLOT_STRIP_Z[1] - zb, hp_slot_strip_rivets(p0, p1)
         blank(xs, ys, p1 - p0, h)
-        for y in sta:
-            for z in rows:
+        if i == 0:
+            a, b, up = HP_SLOT_STRIP_NOTCH
+            ax.add_patch(Rectangle((xs + a - p0, ys - 2), b - a, up + 2, fc=BG, ec="none", zorder=4))
+            ax.plot([xs + v - p0 for v in (a, a, b, b)], [ys, ys + up, ys + up, ys], color=C_OUT, lw=1.2, zorder=5)
+            _leader(ax, xs + b - p0, ys + up, xs + p1 - p0 + 24, ys - 112, f"notch {fmt_num(b - a)} × {fmt_mm(up)}\n(transport eye)", fs=5.4, font=FONT, ha="left")
+            draw_dim_h(ax, xs, xs + a - p0, ys - 36, fmt_mm(round(a - p0, 1)), fs=5.4, font=FONT, above=False)
+        for z in rows:
+            for y in sta if z == HP_SLOT_STRIP_RIVET_ZS[1] else hp_slot_strip_low_rivets(p0, p1):
                 ax.add_patch(Circle((xs + y - p0, ys + z - zb), 5, fc="none", ec="#A8763A", lw=0.8, zorder=7))
         draw_dim_h(ax, xs, xs + p1 - p0, ys - 78, fmt_mm(round(p1 - p0, 1)), fs=6.0, font=FONT)
         draw_dim_v(ax, xs - 40, ys, ys + h, fmt_mm(round(h, 1)), fs=6.0, font=FONT)
@@ -1720,7 +1726,7 @@ def sheet6():
         f"8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels. {HP_FACE_SKIN_INT_RIVETS} rivets as note 5: {HP_FACE_SKIN_INT_RIVET_N} down each jamb @ {fmt_mm(HP_FACE_SKIN_INT_RIVET_P)}, {HP_FACE_SKIN_TOP_RIVET_N} into the cage's back top rail @ {fmt_mm(HP_FACE_SKIN_TOP_RIVET_P)} (Z{fmt_num(HP_FACE_SKIN_TOP_RIVET_Z)}; the leaf top rail stands behind). One unbroken DP8010 bead up both jambs and across the back posts and rail. Press the skin to the rail while they set. Fit it before the pull handle.",
     ]
     notes.append(f"9. Slot strip: on the exterior face over the {LT_CAGE_TOP_CLR}mm slot under the leaf top rail, stile to stile, below the top EPDM. Rivets as note 5: top row Z{fmt_num(HP_SLOT_STRIP_RIVET_ZS[1])} into the rail, lower row Z{fmt_num(HP_SLOT_STRIP_RIVET_ZS[0])} into the corner beams. "
-                 f"Middle hole of each row {fmt_dia(LT_RIVET_HOLE)}, the others slots {HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {HP_SLOT_STRIP_GAP}mm joints over the jambs.")
+                 f"Middle hole of each row {fmt_dia(LT_RIVET_HOLE)}, the others slots {HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {HP_SLOT_STRIP_GAP}mm joints over the jambs. The near piece's lower edge is notched {fmt_mm(HP_SLOT_STRIP_NOTCH[1] - HP_SLOT_STRIP_NOTCH[0])} × {fmt_mm(HP_SLOT_STRIP_NOTCH[2])} round the transport eye, and the beam rivet beside the notch sits {fmt_mm(HP_SLOT_STRIP_NUDGE)} further along.")
     draw_notes(ax, notes, xW1, yB + BAY_D, spacing=34, fs=6.5, title_fs=7.0,
                color=C_OUT, title_color=C_OUT, width=2400, wrap=110,
                border_color=C_DIM, font=FONT)

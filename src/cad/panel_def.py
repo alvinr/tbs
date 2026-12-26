@@ -378,8 +378,11 @@ def bay(add):
         a, b = t.HP_SLOT_STRIP_CAP_Z if k == "center" else t.HP_SLOT_STRIP_Z[0], t.HP_SLOT_STRIP_Z[1]
         ys, u = t.hp_slot_strip_rivets(y0, y1), (t.HP_SKIN_SLOT_L - d) / 2
         slots = [K.join(K.box(-9, y - u, z - d / 2, 18, 2 * u, d), hole((-9, y - u, z), (1, 0, 0), d, 18), hole((-9, y + u, z), (1, 0, 0), d, 18))
-                 for y in ys if y != ys[len(ys) // 2] for z in (rows[1:] if k == "center" else rows)]
-        sheet(f"ss-{k}", f"Slot strip, {k}", K.cut(K.box(-SK, y0, a, SK, y1 - y0, b - a), *slots), "panel-pp-skins")
+                 for z, row in ((rows[1], ys), (rows[0], t.hp_slot_strip_low_rivets(y0, y1))) if k != "center" or z == rows[1]
+                 for i, y in enumerate(row) if i != len(row) // 2]
+        n0, n1, up = t.HP_SLOT_STRIP_NOTCH                      # round the transport eye on the beam
+        cuts = [*slots, K.box(-9, n0, a - 1, 18, n1 - n0, up + 1)] if k == "near" else slots
+        sheet(f"ss-{k}", f"Slot strip, {k}", K.cut(K.box(-SK, y0, a, SK, y1 - y0, b - a), *cuts), "panel-pp-skins")
     x, w = t.DRUM_CX - t.LT_SIDE_SEAL_T / 2, t.LT_SIDE_SEAL_T
     hn, hf = t.DRUM_CY - t.LT_HOUSING_R, t.DRUM_CY + t.LT_HOUSING_R
     for k, a, b in (("near", CL, hn), ("far", hf, CR)):
@@ -624,10 +627,10 @@ def joints():
         rivet("Inside skin rivet", (R + SK, y, z), neg(X), ["cs-int", member(t.DRUM_CAGE_X1 - 1, y, z)], SK + RT)
     for k, ends in zip(("near", "center", "far"), t.HP_SLOT_STRIP_YDS):
         for y in t.hp_slot_strip_rivets(*ends):
-            back = ("lf-stile" if y < YS1 else "lf-jamb-near" if YJ < y < YJ + R else "lf-jamb-far" if YJ2 < y < YJ2 + R else "lf-pivot" if y > YP0 else f"lf-beam-{k}-top")
             rivet("Slot strip rivet", (-SK, y, t.HP_SLOT_STRIP_RIVET_ZS[1]), X, [f"ss-{k}", "lf-stile" if y < YS1 else "lf-pivot" if y > YP0 else "lf-top"], SK + RT)
-            if k != "center":
-                rivet("Slot strip rivet", (-SK, y, t.HP_SLOT_STRIP_RIVET_ZS[0]), X, [f"ss-{k}", back], SK + RT)
+        for y in t.hp_slot_strip_low_rivets(*ends) if k != "center" else ():
+            back = "lf-stile" if y < YS1 else "lf-jamb-near" if YJ < y < YJ + R else "lf-jamb-far" if YJ2 < y < YJ2 + R else "lf-pivot" if y > YP0 else f"lf-beam-{k}-top"
+            rivet("Slot strip rivet", (-SK, y, t.HP_SLOT_STRIP_RIVET_ZS[0]), X, [f"ss-{k}", back], SK + RT)
     # apron
     for x_, ys in (("near", lip_yds("near")), ("far", lip_yds("far"))):
         for y in ys:

@@ -21,7 +21,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
 from tbs_constants import WS8_D, WS8_L, WS8_HEAD_D
 from tbs_constants import ACC_D, ACC_BODY_H, ACC_CAP_H, ACC_CRADLE_W, ACC_SLOT_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T, SIDE_ANGLE_LEG, SP1_HOLE_IN, TEENUT_M6_FLANGE_D, W7_PLY_CHAMFER
-from tbs_constants import SB_CLIP_SCREW_EDGE_MIN, PROC_TRAY_PICKUP_YD
+from tbs_constants import SMS14_L, SB_CLIP_SCREW_EDGE_MIN, PROC_TRAY_PICKUP_YD
 from tbs_constants import CPANEL_ACC_Z0, CPANEL_PUMP_BASE_Z, PUMP_BODY_H, PUMP_CAP_H
 from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_Z0, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
@@ -1230,12 +1230,13 @@ def loop_clamp(rp):
     return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
 
 
-def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y"):
+def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y", block=None):
     """A pipe loop clamp (loop_clamp(rp), at its drawing size) on a ply-offcut standoff block: the cushioned loop
     wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face to the
     loop's outside.  The backing face is a Yd plane (face_axis "y": `cx` = the pipe's X, `face_y`/`pipe_y` = Yd) or an
     X plane (face_axis "x": `cx` = the pipe's Yd, `face_y`/`pipe_y` = X).  The tab runs along the face off a vertical
     pipe (`vertical` = along Z), along Z off a horizontal one (running along the face), on the `tab` side (+1 / -1).
+    `block` = the block's own extent (h0, h1, z0, z1) where it carries a neighbor's clip too, or False on that neighbor.
     Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
     if not flush_ok and abs(pipe_y - face_y) - rp < CLIP_SHIM - 0.5:
         raise ValueError(f"{nm}: pipe {abs(pipe_y - face_y) - rp:.1f}mm off its face — "
@@ -1266,7 +1267,11 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
     elif n1 - n0 > 0.5:
         ext = foot / 2 + max(foot / 2, reach)
         lo = -foot / 2 if tab > 0 else foot / 2 - ext
-        if vertical:
+        if block is False:
+            pass
+        elif block:
+            out.append(box(nm + " shim block (ply offcut)", block[0], n0, block[2], block[1] - block[0], n1 - n0, block[3] - block[2], draw.C_PLY))
+        elif vertical:
             out.append(box(nm + " shim block (ply offcut)", cx + lo, n0, cz - foot / 2, ext, n1 - n0, foot, draw.C_PLY))
         else:
             out.append(box(nm + " shim block (ply offcut)", cx - foot / 2, n0, cz + lo, foot, n1 - n0, ext, draw.C_PLY))
@@ -1289,6 +1294,17 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
     base = (cz if vertical else cx) - c["W"] / 2
     out.append(draw.ruby_prism(nm, [(q[keep[0]], q[keep[1]]) for q in P], base, c["W"], color=C_CLIP, axis=ax))
     return "\n".join(out)
+
+def pair_block(xa, xb, za, zb, rp=RP, foot=40):
+    """One block under two clips side by side (pipes at xa < xb), their tabs turned outward: (x0, x1, z0, z1)."""
+    c = loop_clamp(rp)
+    reach = c["HOLE_C"] + c["HOLE"] / 2 + 4
+    return (xa - reach, xb + reach, min(za, zb) - foot / 2, max(za, zb) + foot / 2)
+
+
+_REACH = loop_clamp(RP)["HOLE_C"] + loop_clamp(RP)["HOLE"] / 2 + 4
+CLIP_BLOCK_FACE = (math.ceil(20 + _REACH), 40)               # a clip's block, across the pipe × along it
+
 
 # Drilled clearance holes through the corridor ply (module-level so the cut sheet counts them).
 HOLE_R_PIPE, HOLE_R_CABLE = RP + 3, 7
@@ -1447,8 +1463,26 @@ SB_BRK_H = 50                                            # L-bracket height (a 5
 assert min(SP1_HOLE_IN - STEEL_ANGLE_T, SB_BX0 + BW_CUT - (SB_X1 - SP1_HOLE_IN)) >= max(10, TEENUT_M6_FLANGE_D / 2), "SP1: tee-nut flange off the end of the side board"
 
 
+SB_PAIR_DX = 45   # risers closer than this share a clip block (mm)
+
+
 def _sb_clip(name, line, fluid, x, z, face, pipe, vertical, **kw):
     return dict(name=name, line=line, fluid=fluid, x=x, z=z, face=face, pipe=pipe, vertical=vertical, kw=kw)
+
+
+def turn_pairs(clips):
+    """Where two risers stand too close for the left clip's screw to be reached past the right one, turn the left clip's tab
+    away and, where they stand off the board on ply, put both on one block."""
+    c = loop_clamp(RP)
+    ro = RP + (c["H"] - c["ID"]) / 2
+    for a in clips:
+        for b in clips:
+            if 0 < b["x"] - a["x"] < SB_PAIR_DX and abs(b["z"] - a["z"]) < 40:
+                a["kw"].update(tab=-1)
+                b["kw"].update(tab=1)
+                if abs(a["pipe"] - a["face"]) - ro > 2 * WASHER_90295A218["T_MAX"]:
+                    a["kw"].update(block=pair_block(a["x"], b["x"], a["z"], b["z"]))
+                    b["kw"].update(block=False)
 
 
 def support_board_specs():
@@ -1491,6 +1525,7 @@ def support_board_specs():
                 on_jog = rx == IBC3_TEE[0] and BV03_JOG_Z[0] - 25 <= cz <= BV03_JOG_Z[1] + 25   # off the board there
                 if z_lo + 25 <= cz <= z_hi - 25 and not on_valve and not on_jog:   # only where the riser runs, never on a valve
                     clips.append(_sb_clip(f"Riser P-clip ({side})", *line_of(rx, cz), rx, cz, face_yd, ryd, True, flush_ok=SB_FLUSH_OK))
+        turn_pairs(clips)
         name, tag = {"far": ("far-lower", "far"), "near": ("near-lower", "near-lo"),
                      "near-upper": ("near-upper", "near-hi"), "far-upper": ("far-upper", "far-hi")}[side]
         specs.append(dict(side=side, name=name, tag=tag, wall_yd=wall_yd, ddir=ddir, by=wall_yd - EQT if ddir < 0 else wall_yd,
@@ -1522,6 +1557,7 @@ def support_board_specs():
             if min(rx + tb * LC_3225T27["HOLE_C"] - SB_BX0, SB_BX0 + BW_CUT - rx - tb * LC_3225T27["HOLE_C"]) < SB_CLIP_SCREW_EDGE_MIN:
                 tb = -tb   # a tab off the board's end would split the ply: the screw goes toward the valve instead
             sb["far-upper"]["extra_clips"].append(_sb_clip(f"Station riser P-clip ({lane})", lane, "blue", rx, cz, YD_FAR - EQT, ryd, True, tab=tb))
+    turn_pairs(sb["far-upper"]["extra_clips"])
     for cx in X1_OVER_CLIP_XS:   # the X1 crossing on the far-upper board's face (emitted with the run, plumbing())
         sb["far-upper"]["run_clips"].append(_sb_clip("X1 crossing P-clip (far-upper)", "X1 fill", "blue", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False,
                                                      tab=-1, flush_ok=True))
@@ -1531,7 +1567,7 @@ def support_board_specs():
         sb["near-upper"]["extra_clips"].append(_sb_clip("Horizontal P-clip (near-upper)", line, fluid, hx, hz, YD_NEAR + EQT, SB_RISER_YD_NEAR, False, flush_ok=SB_FLUSH_OK))
     for s in specs:
         bad = [f"{c['name']} at ({c['x']:.0f}, {c['z']:.0f}): {d:.1f}mm" for c in s["clips"] + s["extra_clips"] + s["run_clips"]
-               for d in [sb_clip_edge(s, c)] if d < SB_CLIP_SCREW_EDGE_MIN]
+               for d in [sb_clip_edge(s, c)] if d < SB_CLIP_SCREW_EDGE_MIN and abs(c["face"] - c["pipe"]) - RP < SMS14_L]   # a screw into a standoff block stops in the block
         if bad:
             raise ValueError(f"{s['name']} board: P-clip screw under {SB_CLIP_SCREW_EDGE_MIN}mm from an edge — " + "; ".join(bad))
     return specs

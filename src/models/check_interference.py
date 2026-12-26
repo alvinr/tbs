@@ -1566,13 +1566,7 @@ _PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
 _PART_AWAITING = [   # real clashes found and not yet resolved: (part, part, decision)
     (r"^IP65 enclosure|^Charge-line Fuse", r"^PV\+ feed P-clip", "decisions 65 + 66"),
     (r"^Battery Contactor", r"^Cct E AC line P-clip", "decisions 65 + 66"),
-    (r"pallet deck$", r"^RWk CJ backing plate", "decision 76"),
     (r"^IBC Blue #1 pallet deck", r"^Support L-bracket \(near-upper", "decision 77"),
-    (r"^Slot strip near", r"^Transport eye", "decision 78"),
-    (r"^Tray Rim Near", r"^Wall-standoff pipe P-clip", "decision 79"),
-    (r"^Station riser P-clip .*shim", r"^Station riser P-clip .*shim", "decision 80"),
-    (r"^Skid riser P-clip shim", r"^Skid riser P-clip shim", "decision 80"),
-    (r"^Cct C P-03 switch line P-clip", r"^Cct C P-05 switch line P-clip", "decision 81"),
 ]
 
 

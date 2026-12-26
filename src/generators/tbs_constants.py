@@ -2198,13 +2198,14 @@ def ibc_strap_pull_deg(path):
 # Walkway-arm CJ end-plate + rear backing plate — mirror of generate_walkway_model.ibc_cantilever_arms() (ep_t, ep_w,
 # ep_bz = arm top − drop), policed by ibc_frame_cutlist.check_against_model().
 IBC_CJ_PLATE_T    = 5/16 * 25.4   # 5/16in plate · end-plate + rear backing-plate thickness (X, mm)
-IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe each side
+IBC_CJ_PLATE_W    = 65     # end-plate width (Yd, mm) — the 2in arm + weld toe each side
+IBC_CJ_BACK_W     = IBC_FRAME_RHS   # rear backing-plate width (Yd, mm) — flush with the post, clear of the lower totes' pallets
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
 # Largest tote the frame takes as drawn: length from the end wall to the front bars; width between the walkway corner
-# plate's bolt tails on the side wall and the walkway arm's back plate, which stands past the post.
+# plate's bolt tails on the side wall and the corridor posts.
 FP_BR_BOLT_TAIL   = 33     # tail of the M12×75 bolts, in from the side wall (mm) — checked by generate_walkway_model
 IBC_TOTE_MAX_L    = math.floor(C_LEN - IBC_FRONT_BAR_X - IBC_FRONT_BAR_D)                                          # 1200
-IBC_TOTE_MAX_W    = math.floor(CORRIDOR_YD_NEAR - (IBC_CJ_PLATE_W - IBC_FRAME_RHS) / 2 - FP_BR_BOLT_TAIL)          # 1005
+IBC_TOTE_MAX_W    = math.floor(CORRIDOR_YD_NEAR - FP_BR_BOLT_TAIL)          # 1013
 assert IBC_TOTE_MAX_L >= IBC_W and IBC_TOTE_MAX_W >= IBC_D
 # Bolt lengths (parts.py: bolt-m12x75 WH wall, bolt-m12x90 CJ)
 IBC_WH_BOLT_L = 75   # M12×75 91280A734 — the one wall-bolt length (2026-12-20)
@@ -3038,6 +3039,13 @@ def hp_slot_strip_rivets(y0, y1):
     return [round((y0 + y1) / 2 + k * half / n, 1) for k in range(-n, n + 1)]
 
 
+
+def hp_slot_strip_low_rivets(y0, y1):
+    """The same stations for the row on the corner beams, with the one beside the transport eye's notch moved clear of it."""
+    a, b, _ = HP_SLOT_STRIP_NOTCH
+    return [y + HP_SLOT_STRIP_NUDGE if a - HP_SLOT_STRIP_NUDGE < y < b + HP_SLOT_STRIP_NUDGE / 2 else y for y in hp_slot_strip_rivets(y0, y1)]
+
+
 HP_SLOT_STRIP_RIVET_N = sum((1 if i == 1 else 2) * len(hp_slot_strip_rivets(*p)) for i, p in enumerate(HP_SLOT_STRIP_YDS))   # 35
 assert HP_SLOT_STRIP_RIVET_ZS[1] - LT_RIVET_HOLE / 2 >= HP_TOP_RAIL_Z0 + 2 * LT_FRAME_T - 0.1      # on the rail's flat, past its corner radius
 assert HP_SLOT_STRIP_Z[0] > LT_CAGE_TOP - BRACE_RHS + HP_UCH_H + 5                                # clear of the corner skins' top channel
@@ -3221,6 +3229,8 @@ assert HEADER_PLATE_Z0 - HP_BOX_BOLT_ZS[-1] >= 1.5 * HP_BOX_BOLT_D and HP_BOX_BO
 assert HP_BOX_BOLT_YD + HP_BOX_NUT_W / 2 < C_WID - HP_FAR_BOX_YD0 - HP_FIXED_BOX_T - 5       # weld nuts clear the far box's swing-side web
 assert HP_BOX_BOLT_YD + HP_BOX_SLEEVE_OD / 2 <= DOOR_FRAME_YD0 + HP_EPDM_W                   # sleeves stay inside the EPDM strip
 LT_STAY_PANEL_YD    = 300      # panel eye CL (Yd) on the near bay top + bottom beams — inboard along the beam, clear of the fixed left box through the swing
+HP_SLOT_STRIP_NOTCH = (LT_STAY_PANEL_YD - LT_STAY_EYE_W / 2 - 5, LT_STAY_PANEL_YD + LT_STAY_EYE_W / 2 + 5, 8)   # (269, 331, 8) — notch in the near slot strip's lower edge over the top eye: from · to (Yd) · height (mm)
+HP_SLOT_STRIP_NUDGE = 10       # the beam rivet beside the notch moves this far from it (mm)
 LT_STAY_EP_CLR      = 30       # wall-anchor plate edge → the EP plywood backboard (mm)
 EP_PLY_MARGIN       = 12       # EP plywood backboard overhang past the electrical column each side (mm)
 LT_STAY_ANCHOR_X    = EP_X - EP_PLY_MARGIN - LT_STAY_EP_CLR - LT_STAY_PLATE_HW   # 1712 — wall-anchor plate CL (X from the door-end frame): as far toward the panel's swung eye as the EP backboard allows
@@ -3260,6 +3270,8 @@ def ibc_endwall_ring_x(ring_yd):
     return C_LEN - (IBC_ENDWALL_PLATE_T if ring_yd in IBC_ENDWALL_PLATED_YDS else 0)
 LT_STAY_RING_CORNER_R = 5      # D-ring rod-centerline radius at the two straight-leg corners (scaled from the McMaster drawing)
 LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the eye is centered on the tube by eye
+assert HP_SLOT_STRIP_Z[0] + HP_SLOT_STRIP_NOTCH[2] >= LT_STAY_Z[1] + LT_STAY_EYE_T / 2 + LT_STAY_EYE_WELD_PANEL + 0.5   # the notch clears the eye and its weld
+assert LT_CAGE_TOP - HP_SLOT_STRIP_Z[0] - HP_SLOT_STRIP_NOTCH[2] >= 15                                                # and stays on the beam, below the slot it covers
 assert LT_STAY_PANEL_YD - LT_STAY_EYE_W / 2 > HP_FIXED_BOX_YD1 + 50   # the panel eye clears the fixed left box with margin
 LT_BAY_EDGE_L_LEG   = 25.4   # bay side-wall mouth-edge L-angle leg — 1 × 1 × 1/8in 6061-T6 (Grainger 2EYP1, the light trap's angle)
 LT_BAY_EDGE_L_T     = 0.125 * 25.4   # 3.175 — its thickness
@@ -3533,9 +3545,10 @@ RWK_GRATE_SLOT_YDS = [(52, 84), (980, 1012), (1098, 1136)]   # (Yd0,Yd1) per ban
 # NEAR walkway: round holes for the 3 vertical risers that cross the deck near the pinhole wall — the
 # tray-sump→P-04 suction, the TAP-01 fresh-water branch, and the BV-05 fresh-supply trunk.  (cx, cy, r);
 # r = pipe OD/2 + ~6mm clearance.  X positions: tray-drain, TAP_X and the BV-05 riser (BV05_X) are constants.
+TRUNK_WALL_YD      = PROC_TRAY_YD_NEAR - 16                   # 64 — the blue trunk, TAP-01 and BV-05 risers along the pinhole wall: 5mm off the tray's near rim, room for a clip between
 NEAR_GRATE_HOLES   = [(PROC_TRAY_DRAIN_X, 104, 16),          # tray-sump → P-04 suction riser (Ø21 → Ø32)
-                      (TAP_X,             69, 18),           # TAP-01 fresh-water branch riser (Ø25, 3/4in → Ø36)
-                      (BV05_X,            69, 16)]           # BV-05 fresh-supply trunk riser (Ø21 → Ø32)
+                      (TAP_X,             TRUNK_WALL_YD, 18),           # TAP-01 fresh-water branch riser (Ø25, 3/4in → Ø36)
+                      (BV05_X,            TRUNK_WALL_YD, 16)]           # BV-05 fresh-supply trunk riser (Ø21 → Ø32)
 # Inner long beam is CRANKED outboard around the muslin-drop rod slot: the rigid muslin batten drops
 # straight down at the tray edge (X=RWK_X_L), which sits over the inner beam — so over the notch Yd the
 # beam is jogged outboard by the full notch depth (its inboard face moves R_X0→R_X1) with angled ramps,

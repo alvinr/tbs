@@ -425,8 +425,12 @@ def sheet6():
         v = s.view(x, 116, (p1 - p0 + 24) * k, 8, k, p1 + 12, zb - 12, look="right")
         v.see([f"ss-{q}"], fasteners=False)
         mid = x + (p1 - p0 + 24) * k / 2
-        v.dh(p1, p0, 111, fmt_mm(round(p1 - p0, 1)), ref=zb, above=False)
+        v.dh(p1, p0, 103 if q == "near" else 111, fmt_mm(round(p1 - p0, 1)), ref=zb, above=False)
         v.dv(x - 4, zb, t.HP_SLOT_STRIP_Z[1], fmt_mm(round(t.HP_SLOT_STRIP_Z[1] - zb, 1)), ref=p1, right=False)
+        if q == "near":
+            a, b, up = t.HP_SLOT_STRIP_NOTCH
+            v.dh(a, p0, 111, fmt_mm(round(a - p0, 1)), ref=zb, above=False)
+            v.lead(b, zb + up / 2, x + (p1 - b) * k - 12, 93, f"notch {fmt_mm(b - a)} × {fmt_mm(up)}\n(transport eye)", fs=5.8, ha="right", va="top")
         s.text(mid, 131, f"SLOT STRIP, {q.upper()}", fs=7, bold=True, ha="center")
         s.text(mid, 127, f"{len(sta)} a row @ {fmt_mm(round(sta[1] - sta[0], 1))}, {1 if q == 'center' else 2} row{'' if q == 'center' else 's'}", fs=5.8, ha="center", color="#7A5A20")
         x += (p1 - p0 + 24) * k + 20
@@ -442,7 +446,7 @@ def sheet6():
              "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
              f"8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels. {t.HP_FACE_SKIN_INT_RIVETS} rivets as note 5: {t.HP_FACE_SKIN_INT_RIVET_N} down each jamb @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)}, {t.HP_FACE_SKIN_TOP_RIVET_N} into the cage's back top rail @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} (Z{fmt_num(t.HP_FACE_SKIN_TOP_RIVET_Z)}; the leaf top rail stands behind). One unbroken DP8010 bead up both jambs and across the back posts and rail. Press the skin to the rail while they set. Fit it before the pull handle.",
              f"9. Slot strip: on the exterior face over the {t.LT_CAGE_TOP_CLR}mm slot under the leaf top rail, stile to stile, below the top EPDM. Rivets as note 5: top row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[1])} into the rail, lower row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[0])} into the corner beams. "
-             f"Middle hole of each row Ø{t.LT_RIVET_HOLE}, the others slots {t.HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {t.HP_SLOT_STRIP_GAP}mm joints over the jambs."])
+             f"Middle hole of each row Ø{t.LT_RIVET_HOLE}, the others slots {t.HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {t.HP_SLOT_STRIP_GAP}mm joints over the jambs. The near piece's lower edge is notched {fmt_mm(t.HP_SLOT_STRIP_NOTCH[1] - t.HP_SLOT_STRIP_NOTCH[0])} × {fmt_mm(t.HP_SLOT_STRIP_NOTCH[2])} round the transport eye, and the beam rivet beside the notch sits {fmt_mm(t.HP_SLOT_STRIP_NUDGE)} further along."])
     return s
 
 

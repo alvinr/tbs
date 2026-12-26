@@ -2,7 +2,7 @@
 # © 2026 Alvin Richards
 """water_kit_def.py — the water system's equipment in place: pumps, accumulators, filters, valves, line fittings, and the port box in
 the sealed end wall. The shapes of the bought ones are bought.py's; the plywood behind them is waterpanel_def's and the lines are
-water_routes'. The spray line's selector and shut-off (3W-BV-05, BV-06) and TAP-01's valve belong to their lines.
+water_routes', which also has the spray line's selector and shut-off (3W-BV-05, BV-06) and TAP-01's valve; their turning arrows are here.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. A part's key is its name.
 """
@@ -14,6 +14,7 @@ import generate_pinhole_water_panel as pw
 import bought
 import kernel as K
 import tbs_constants as t
+import water_routes
 from part import PLY, ST, Part
 from webmodel import turn_arrow
 
@@ -70,6 +71,9 @@ def valves():
     for name, key, at, inlet, up, lever in (("3W-DV-01", "valve-3way-1in", (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ), W, NEAR, E),
                                             ("3W-DV-02", "valve-3way-half", (t.PWP_FILTER_X3, pw.SROW_YD, pw.PWP_SV02_Z), BACK, FAR, UP)):
         P += bought.put(key, None, name, at, x=inlet, y=up, lever=-1) + _arrow(name, at, up, lever, tuple(-a for a in inlet), t.DV_SMC639, True)
+    x, y, _ = water_routes.BV05
+    P += _arrow("BV-04 (chem tap isolation)", (t.TAP_X, y, water_routes.BV04_Z), FAR, UP, BACK, t.BV_SMC250) + _arrow("BV-06 (spray on/off)", (x, y, t.BV06_Z), FAR, UP, E, t.BV_SMC250)
+    P += _arrow("3W-BV-05 (Blue/Brown selector)", water_routes.BV05, FAR, UP, BACK, t.DV_SMC639, True)
     for tag, key, at in (("SV-01", "sample-tap-sv01", (t.PWP_SV01_X, pw.SV01_Y, t.PWP_SV01_Z)), ("SV-02", "sample-tap-sv02", (t.PWP_FILTER_X2, pw.SROW_YD, pw.PWP_SV02_Z))):
         name, d = f"{tag} sample valve", t.SV_3525N13
         P += bought.put(key, None, name, at, y=FAR, z=UP) + bought.put("sv-spout", None, name, (*at[:2], at[2] - d["OUT_FACE"]), y=FAR, z=W) + _arrow(name, at, FAR, W, E, d, True)

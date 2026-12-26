@@ -101,7 +101,7 @@ def geometry():
         "arm_L": (k.RWK_X_UP - k.IBC_CJ_PLATE_T) - k.RWK_X_L,       # solid arm: tip (inner long beam) → end-plate
         "n_arms": len(k.RWK_UP_YDS),
         "cj_ep": (k.IBC_CJ_PLATE_W, k.RWK_J6_EP_H, k.IBC_CJ_PLATE_T),
-        "cj_bp": (k.IBC_CJ_PLATE_W,                                  # rear backing plate: bottom-ring X-rail top → end-plate top
+        "cj_bp": (k.IBC_CJ_BACK_W,                                   # rear backing plate: bottom-ring X-rail top → end-plate top
                   round(k.RWK_ARM_TOP - k.IBC_CJ_PLATE_DROP + k.RWK_J6_EP_H - A.FRAME_BASE_Z - S, 1), k.IBC_CJ_PLATE_T),
         "cj_sleeve_L": k.IBC_CJ_SLEEVE_L,                           # CJ crush sleeve: the upright's inside bore
         "n_cj_bolts": len(k.RWK_UP_YDS) * len(k.RWK_J6_BOLT_ZS),

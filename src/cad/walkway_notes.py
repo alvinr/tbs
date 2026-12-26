@@ -349,7 +349,7 @@ def b1():
         f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(BOARDS[0]["w"])} long to fit between the bracket screw legs in the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
         f"2. {sum(len(b["brackets"]) for b in BOARDS)} steel L-brackets in all — one-piece 1-1/4×1-1/4×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
         f"3. {CLIPS} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions — screw holes set out on Sheet 3; pipes, valves and switches are drawn as they run past each board.",
-        f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(BOARD["far-upper"]['run_clips'])} flush P-clips.",
+        f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), on standoff blocks (two side by side share one block); the X1 fill run rides just over its top edge on {len(BOARD["far-upper"]['run_clips'])} flush P-clips.",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(cp.DSW_H)}×{fmt_mm(cp.DSW_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
     ]
 
@@ -368,7 +368,7 @@ def b3():
     return [
         "NOTES:",
         "1. Each ⊕ is a P-clip screw hole (the clamp tab's hole center); the thin outline is the clamp tab. X ordinates read along the bottom, Z ordinates up the side away from the datum, both from the DATUM corner: the bottom corner at the front (−X) posts, bottom-left on the far boards and bottom-right on the near boards, seen from the corridor.",
-        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged.",
+        f"2. Mark out on the board's corridor face before it goes in; screw each clamp with one #14 × 3/4in rounded-head sheet-metal screw (Sheet 2). Where a pipe stands off the face, the tab lands on a ply-offcut block or nylon washers (Sheet 2, Detail B) — the hole position is unchanged. Dashed outline = one block carrying two clips, their tabs turned apart.",
         "3. Positions are the 3D model's own clip list (support_board_specs), so this sheet, Sheet 1 and the model cannot disagree.",
     ]
 

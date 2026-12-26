@@ -633,7 +633,7 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 | Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
 | Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
 | Transition bearing plate | 54×500 | 5 | 4× M6 tapped through plate + arm wall | ±17.1 X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step | 2 |
-| *CJ arm end + backing plates (×4)* | 65×190 | 8 | 2× Ø13.5 (M12) | *IBC-frame plate schedule* | — |
+| *CJ arm end + backing plates (×4)* | 65×190 end · 50.8×155.6 back | 8 | 2× Ø13.5 (M12) | *IBC-frame plate schedule* | — |
 <!-- END load:plates -->
 
 ---

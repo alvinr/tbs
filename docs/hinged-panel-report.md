@@ -204,7 +204,8 @@ leaf's own top rail stands 25mm behind this skin, so nothing fastens to it. The 
 A **slot strip** closes the 15mm between the corner beams and drum cage below and the leaf's top rail above, from one side stile to
 the other. It is three pieces of the same HDPE on the exterior face, cut from the skin offcuts and butted over the two center-zone
 jambs, with solid steel behind each 4mm joint. The outer two lap the corner beams; the center one stands on the roof cap. All three
-rivet to the top rail and stop just under the top EPDM. The middle hole of each row is round and the rest are slots, so the HDPE can
+rivet to the top rail and stop just under the top EPDM. The near one is notched in its lower edge round the transport eye on the
+beam; the notch stays over the beam, so it lets no light in. The middle hole of each row is round and the rest are slots, so the HDPE can
 grow; a black silicone bead behind the strip, along the roof cap and in the joints keeps the light out (Sheets 3 and 6).
 
 The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).

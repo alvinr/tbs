@@ -273,6 +273,8 @@ def sheet3():
             v.circle(hx, hz, CLAMP["HOLE"] / 2, fc="white", lw=0.9, zorder=8)
             v.line([hx - 6, hx + 6], [hz, hz], lw=0.4, zorder=9)
             v.line([hx, hx], [hz - 6, hz + 6], lw=0.4, zorder=9)
+        for u0, u1, w0, w1 in (c["kw"]["block"] for c in clips(b) if c["kw"].get("block")):
+            v.rect(u0, w0, u1 - u0, w1 - w0, fc="none", ec=C_DIM, lw=0.7, ls=(0, (4, 2)), zorder=5)
         faint = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4, clip=False)
         tick = dict(color=C_DIM, lw=0.5, zorder=7, clip=False)
         xs = sorted({round(h[0], 1) for h in holes}, key=X)

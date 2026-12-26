@@ -833,14 +833,14 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Before each cooling session | Trip-test the Circuit-E cooler-outlet GFCI; cord and outlet undamaged |
 | Monthly | Check the ceiling trunk screws, the cable P-clips on their studs and the conduit routing for chafe |
 | Monthly | Inspect the sealed AT connectors at the corridor pumps for corrosion |
-| Monthly | Terminals for corrosion/discoloration (heat); re-grease as needed; fuse and disconnect tight |
+| Monthly | Make the main panel dead first ([Electrical Report §7.7](electrical-report.md#panel-dead)). Terminals for corrosion/discoloration (heat); re-grease as needed; fuse and disconnect tight |
 | Every 6 months | Clean solar panel surfaces; check MC4 connector seals |
 | Every 6 months | Inspect EPDM gasket on external power panel for compression set |
 | Annually | Test battery BMS function (charge/discharge cycle under monitoring) |
 | Annually | Inspect the ground-stake connection and measure earth resistance *(only if the optional earth stake is deployed — §1.5.16)* |
 | Annually | Check pull-cord switch mechanisms for wear |
 
-Use insulated tools at the busbar.
+Before opening the fuse box, taking the fascia off or changing the main fuse, make the main panel dead ([Electrical Report §7.7](electrical-report.md#panel-dead)): switch 1 or an E-stop alone leaves solar and shore power on the busbar. Use insulated tools.
 
 ### Walkway ([Walkway Report §12](walkway-report.md))
 

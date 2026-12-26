@@ -109,7 +109,7 @@ This report maps each gap to its control; it does not re-specify the hardware.
 |---|---|---|
 | **#1** — DC short / arc | **Two E-stops (interior + exterior)** → magnetic-latch battery contactor; manual main disconnect; terminal-mount main fuse at the battery post; **PV array disconnect** (isolates the charge side the E-stops don't reach); **MPPT charge-line fuse**; **per-parallel-pack MRBF fuse**; chafe protection; equipotential bonding | elec §7.5, §5.1–5.2 |
 | **#2** — wet-zone corrosion | Sealed IP-rated wet-zone connectors + tinned marine wire + dielectric grease; wet wiring elevated above the spill line with drip loops | elec §7.5 |
-| **#3** — busbar arc-flash | Battery terminal covers + insulated-tool rule (the main disconnect also de-energizes the bus) | elec §7.5 |
+| **#3** — busbar arc-flash | Battery terminal covers + insulated-tool rule (the bus is dead only with the battery, solar and shore feeds all off) | elec §7.5, §7.7 |
 | **#4** — battery thermal | Battery **sited low + shaded + in the cooled-air path** so it stays in the ≤55 °C charge window (the BMS blocks charging above 55 °C); commissioning temperature check | elec §5.2 |
 | **#5** — shore AC | Shore AC terminates at the exterior charger only; site RCD/GFCI rule (§6) | §6 |
 | **#6** — Circuit-E AC | Single-point neutral-ground bond + mandatory GFCI + equipotential bond + DC fuse/disconnect + transformer galvanic isolation | elec §7.6 |

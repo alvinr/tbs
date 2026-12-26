@@ -203,9 +203,9 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 - Blue Sea 5026 12-circuit fuse block with busbars (7 used: A, B, C1, C2, D, F + the shore-charger input on slot 10 — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
 - Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (bolted straight onto the battery + post, turned toward the room, under a slot in the battery shelf so the fuse lifts out), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
-- **IP65 enclosure** — 4× M6×25 screws into tee-nuts in the backboard, with three Ø18 washers behind each corner; seal the four holes. One cable gland per cable: 11 in the floor, 11 in the top. The two busbars stand upright, the (+) one on 20mm spacers so the 2/0 main feed runs straight up into it
+- **IP65 enclosure** — 4× M6×25 screws into tee-nuts in the backboard, with three Ø18 washers behind each corner; seal the four holes. One cable gland per cable: 11 in the floor, 11 in the top. Fit all 22 on the bench, in the empty box: a deep socket turns each body from outside while long-nose pliers hold its nut across two open flats inside. Then hang the box and, with the fascia and the MPPT cross-member still off, pull the cables in and tighten each cap with slim long-nose pliers (jaws under 5mm thick), the back row first. The two busbars stand upright, the (+) one on 20mm spacers so the 2/0 main feed runs straight up into it
 - **2/0 battery cables** — no bend tighter than 78mm (5 × the cable's 15.5mm diameter; the maker of the [6948K851](https://www.mcmaster.com/6948K851/) wire publishes no limit). Crimp the main feed's second lug after its gland is on
-- **Fascia switches** — each Blue Sea m-Series switch sits in a Ø67 hole in the fascia on four #10 × 1in screws; drill pilot holes, only 3mm of plywood is left beside the hole. The fascia sits between the side lips on four angle clips in its front corners: to reach behind it, take out the 8 lip screws and unbolt the main feed at the (+) busbar; the fascia then comes about 90mm forward on its other cables, far enough to undo them
+- **Fascia switches** — each Blue Sea m-Series switch sits in a Ø67 hole in the fascia on four #10 × 1in screws; drill pilot holes, only 3mm of plywood is left beside the hole. The fascia sits between the side lips on four angle clips in its front corners: to reach behind it, make the panel dead first and follow the steps in [§7.7](#panel-dead)
 - **Battery contactor** — on an 18mm plywood block, 4× M6×25 into tee-nuts; the block takes 4× #8 × 1-1/4in screws from the back of the board
 - **Fixings inside the IP65 enclosure** — the fuse block, charge-line fuse and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. The busbars ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) take two zinc-plated M5 pan head screws each (ISO 7045; ×35 through the (+) bar's spacers, ×16 on the (−) bar) through the #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery −, inverter − and charger − each have a stud of the (−) bar; the 5026 negative link and the bonding wire share its top stud
 - **Battery straps and gear screws** — a 1in cam-buckle strap holds each battery pack to the backboard for transport; the inverter and the MPPT screw to the plywood through their feet (Sheet 5: positions, sizes and slots)
@@ -298,14 +298,15 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
   push-buttons wired in parallel**: a **red McMaster 6741K41 button on the external
   power-panel face** (kills the DC system from outside, without entry) **and the same
   button on the EP face inside** (so an operator already in the container kills it without
-  going out to the panel). Pressing either opens the contactor and de-energizes the entire
-  DC system. The magnetic latch holds the contactor open at **zero standby current**; reset
+  going out to the panel). Pressing either opens the contactor and cuts the battery
+  off. Solar and shore charging still feed the busbar until fascia switch 2 is off and the shore
+  cord is out (§7.7). The magnetic latch holds the contactor open at **zero standby current**; reset
   is at the contactor's manual lever. A low-current 2 × 12 AWG control loop (both buttons in
   parallel) runs to the contactor, the exterior leg penetrating the pinhole wall through a
   sealed gland.
 - **Battery main disconnect switch** (Blue Sea m-Series 300A) between the contactor and
-  the distribution busbar — a manual isolator for maintenance / service
-  de-energization (the 200A fuse is overcurrent protection, not a switch).
+  the distribution busbar — a manual isolator for the battery feed, one step of making the
+  panel dead (§7.7) (the 200A fuse is overcurrent protection, not a switch).
 - **PV array disconnect** — a Blue Sea 6006 DC battery switch (300 A / 48 V DC) on the array→MPPT
   line, on the EP fascia, isolates the *charge* side (which the battery-side E-stops do not
   reach) for service or fault; MC4 connectors are not load-break rated (NEC 690.13).
@@ -364,6 +365,37 @@ otherwise, and the cooler cord unplugs from the in-use-covered GFCI outlet and s
 for transport ([Operating Manual §5.2, §5.5](operating-manual.md)). The
 [Electrical Safety Report](electrical-safety-report.md) carries the full hazard assessment
 including this AC branch.
+
+### 7.7 Making the Main Panel Dead {#panel-dead}
+
+Do this before opening the fuse box, taking the fascia off or tightening any terminal. Switch 1 or an E-stop
+alone does not make the panel dead: the battery, the solar charger and the shore charger each feed the (+) busbar.
+
+| Live part | Fed by | Dead once |
+|---|---|---|
+| (+) busbar, fuse block, and the stud of switch 1 joined to the busbar | Battery through switch 1; solar through the 60A fuse; shore charger through the 20A fuse | Switches 1 and 2 are off and the shore cord is out |
+| Switch 1's other stud and its cable from the contactor | Battery, through the contactor | The contactor is locked off |
+| Switch 2's panel-side stud and the joined solar cables in the power panel: up to 41V in daylight | Solar panels | The panels are unplugged outside |
+| The wires to both E-stops | Battery side of the contactor | The main fuse is off |
+| Shore charger's 120V side | Shore cord | The cord is out |
+| Inverter and solar charger inputs | Their own stored charge | The meter reads 0V |
+| Battery posts | Battery | **Never: keep them covered** |
+
+1. Outside: unplug the **shore cord** from the power panel.
+2. Inside: turn the fascia switches off in reverse order, **4, 3, 2, 1**.
+3. Outside: unplug all six **solar leads** from the power panel. Only do this with switch 2 off: the plugs arc if pulled under load.
+4. Turn the **contactor's knob** right to LOCK OFF and pass a cable tie through its hole
+   ([maker's instructions](https://images.boatid.com/blue-sea-systems/items/pdf/7700-installation-instructions.pdf)).
+5. With an insulated tool, undo the nut on the **main fuse**, lift the cable end and the fuse off, and cover the post and the
+   cable end. Do the same at the second battery pack's fuse, if fitted.
+6. Try the **meter** on the battery posts: it must read the battery's voltage.
+7. Open the fuse box. **Check with the meter** from the (+) busbar to the (−) busbar, and to bare wall steel: 0V on both. If not, stop and find the source.
+8. To take the fascia off: take out the 8 lip screws, unbolt the main feed at the (+) busbar, and bring the fascia about 90mm forward on its other cables.
+9. Before touching anything behind it, **check with the meter** both studs of all four switches and the E-stop's terminals, each against the (−) busbar: 0V.
+   Then try the meter on the battery posts once more.
+
+To put it back: main feed tight, fascia and fuse box closed, main fuse and its cable on, cable tie off and the contactor's knob back to REMOTE and pushed in,
+solar leads in, then [Operating Manual §1.5](operating-manual.md) from step 1.5.7. Plug the shore cord in last.
 
 ## 8. Parts List
 

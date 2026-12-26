@@ -79,6 +79,7 @@ Each has a before/after picture; the path is under *Details*.
 | 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar | Y |
 | 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows and a cover plate over the opening; two of the four pipes stay level into the corridor | |
 | 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | |
+| 99 | E-stops: the drawings disagree on how they work, and solar and shore power stay on after one is pressed | Two push-to-make contacts side by side, with the two fuses the maker asks for; move both charge wires to the battery side of the contactor | |
 
 ### Adopting build123d
 
@@ -623,7 +624,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 8 clips cut from 1×1×3/16in angle, 50mm long and tapped M6, each on the lip's inside face with 2 #14 × 3/4in screws (`pclip-screws`). M6×25 pan-head screws (`panel-machine-screws`) go through the fascia and cross-member from the front, 4 each.
 - **Load:** A 200N pull on a switch handle is 50N per screw.
 - **To buy:** None: 0.4m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`), which has over 0.8m spare.
-- **Now:** built. The cross-member is on four clips behind it; the fascia is on four in its front corners, between the lips. All of them take #14 × 3/4in screws straight into the plywood, so nothing is tapped. **Taking the fascia off, fully wired:** no clip or screw head touches a switch or a cable. Take out the 8 lip screws, open the fuse box and unbolt the main feed at the (+) busbar: that cable is one straight 160mm piece and holds the fascia. The fascia then comes about 90mm forward on its other cables, far enough to undo them.
+- **Now:** built. The cross-member is on four clips behind it; the fascia is on four in its front corners, between the lips. All of them take #14 × 3/4in screws straight into the plywood, so nothing is tapped. **Taking the fascia off, fully wired:** no clip or screw head touches a switch or a cable. Make the panel dead first: the full steps, with the meter checks, are in [Electrical Report §7.7](electrical-report.md#panel-dead). The main feed is one straight 160mm piece and holds the fascia, so it is unbolted at the (+) busbar; the fascia then comes about 90mm forward on its other cables, far enough to undo them.
 - **Fascia, decided:** 4 clips in the front corners, all screws turned from the room. The far-side lip gets 30mm deeper beside the fascia, and the fascia is cut to fit between the lips. Clips behind it would be hidden, but once the panel is wired, cables and the charger block their screws and the fascia could not come off.
 
 ### 60. Battery shelf
@@ -1214,6 +1215,33 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **To buy:** nothing. The screws, studs, nuts and glue come out of packs already on the list.
 - **Now:** nothing changed.
 
+### 99. What the E-stops switch, and what stays live
+
+Two questions, 99a and 99b. Found while working out how to make the panel dead (59).
+
+**99a. The buttons**
+
+- **Problem:** Sheet 7 draws both buttons as push-to-break contacts in series, holding the contactor in. The contactor does not work that way: it stays
+  where it is, and opens only when 12V is put on its orange wire ([maker's instructions](https://images.boatid.com/blue-sea-systems/items/pdf/7700-installation-instructions.pdf)).
+  Wired as Sheet 7, pressing a button would do nothing. The electrical report and Sheet 1 have the two buttons side by side, which is right for this contactor.
+- **Also missing:** the maker asks for a 10A fuse on the contactor's own supply and a 2A fuse on the buttons' supply. Neither is in the parts list or drawn.
+- **Real or drawing:** Real: the button needs a push-to-make contact, and I cannot tell from its sheet (`6741K41`) which contacts it has.
+- **Choices:** (a) keep the contactor, two push-to-make buttons side by side, plus the two fuses; (b) another contactor that needs power to stay closed, with push-to-break buttons in series.
+  A broken wire then opens it by itself, but it draws current all the time and has to be bought and fitted.
+- **Recommendation:** (a). Its weak point is that a broken wire or blown fuse goes unnoticed, so the operating manual gets a test press of each button at every setup (step 1.5.7).
+
+**99b. Solar and shore power**
+
+- **Problem:** The report said an E-stop cuts the whole 12V system. It cuts only the battery. The solar charger (up to 50A) and the shore charger (15A) both feed the busbar beyond the contactor,
+  so in daylight, or on shore power, the busbar and the circuits can stay live. I have corrected the wording in both reports.
+- **Choices:** (a) leave the wiring, with a label at both buttons: "then switch 2 off and shore cord out"; (b) move the two charge wires to the battery side of the contactor, as Sheet 7 already draws the solar one.
+  Then one press kills the busbar, and the battery still charges.
+- **Recommendation:** (b), as an E-stop should need one press. **Not checked yet:** where the solar charger's 60A fuse and the shore charger's 20A fuse then go, and the new cable routes. I work that out, with a picture, if you say Y.
+- **To buy:** the two small fuses and holders for 99a; for 99b perhaps one more fuse holder.
+- **If you say Y:** check on McMaster's page for 6741K41 that it has a normally-open contact.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-estop-wiring.png`
+- **Now:** nothing changed.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1316,6 +1344,8 @@ The fixes belong on `tidy-up`.
 | E91 | Pump wires C1 and C2, fuse box to the pump switch | **Fixed with decision 94.** Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
 | E92 | Copper bar, battery contactor to main fuse | **Fixed with decision 96.** Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** The reports also put this fuse on the battery post, not up there: decision 96 |
 | E93 | Solar charger, battery − wire | **Fixed with decision 94.** In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
+| E94 | Electrical Sheet 7, E-stop loop | **Two push-to-break buttons in series "hold" the contactor in. This contactor latches, so they would never open it.** Decision 99a |
+| E95 | Electrical Sheet 7, solar charge line | Drawn to the battery + post; the 3D model, Sheet 5 and the report take it to the (+) busbar. Which is right depends on decision 99b |
 
 ## What is done
 

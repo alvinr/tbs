@@ -176,12 +176,13 @@ def sheet10():
     details(s, 194, 200)
     s.notes(["NOTES",
              f"1. All 18mm plywood from the chem-shelf sheet (Plywood Cut Sheets). The fascia is cut {fmt_mm(t.EP_FASCIA_CLR)} short of each lip; 4 angle clips, 1 × 1 × 3/16in × {fmt_mm(t.EP_CLIP_L)}, sit in its front corners.",
-             "2. Fascia off: take out the 8 lip screws and unbolt the main feed at the (+) busbar; the fascia then comes about 90mm forward on its other cables, far enough to undo them.",
+             "2. FASCIA OFF OR FUSE BOX OPEN: MAKE THE PANEL DEAD FIRST and check with a meter, Electrical Report §7.7. Switch 1 or an E-stop alone leaves solar and shore power on the busbar.",
              f"3. Only 3mm of plywood is left between a switch screw and its {fmt_dia(t.M6006_HOLE_D)} hole: drill a pilot for each."],
             ["BEFORE DRILLING",
              "4. Measure the glands (body and nut), the switch flange, the contactor's foot and the box's back plate: these sizes are not published (Build Checkpoints §4).",
              "5. Gland positions run from the box's edge nearer the cargo doors and from its back; the solid circle is the gland's body, the dashed one its nut inside.",
-             f"6. Set the tee-nuts in the backboard and the contactor block, and screw the block on from behind, before the board is hung."])
+             f"6. Set the tee-nuts in the backboard and the contactor block, and screw the block on from behind, before the board is hung.",
+             "7. Fit all 22 glands in the empty box on the bench: a deep socket on the body outside, long-nose pliers on the nut inside. With the fascia and cross-member off, pull the cables in and tighten the caps, back row first."])
     return s
 
 

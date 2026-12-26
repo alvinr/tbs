@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""sweep.py — swept clearance of the hinged panel's swing and the drum's turn, on the defined parts.
+"""sweep.py — swept clearance of the hinged panel's swing, on the defined parts.  The drum's own turn is turn.py's.
 
 Conservative advancement: at angle a the two solids are d apart; no point of the mover travels more than r·Δa, so the
 pair cannot meet before a + d/r.  Stepping by that bound leaves no angle unchecked, unlike
 sampling fixed steps.  Which parts move, stay or are out for transport is check_swing_sweep.py's own list.
 
-    python sweep.py --out DIR [--jobs 6] [--drum] [--control]     # --control: add a post in the path, which must be reported
+    python sweep.py --out DIR [--jobs 6] [--control]     # --control: add a post in the path, which must be reported
 """
 import argparse
 import csv
@@ -37,11 +37,10 @@ RIDES = re.compile(r"^(Drum side light seal|Housing surround seal)")      # stil
 JOB = {}
 
 
-def load(control=False, drum=False):
+def load(control=False):
     """JOB[case] = (movers, fixed, axis point, start°, end°); parts are (component, name, solid) in the container's frame."""
     import check_swing_sweep as C
     import container_def
-    import drum_def as D
     import kernel as K
     import panel_def as P
     import tbs_constants as t
@@ -76,11 +75,6 @@ def load(control=False, drum=False):
         [m for m in leaf if not THROUGH.search(m[1])], [q for q in own if not C.LT_DESIGNED_CONTACT.search(q[1])], pivot, C.LT_START_DEG, float(t.SWING_LOCK_DEG))
     shut = [("doors", p.name, p.solid) for p in container_def.build("closed")[0] if p.name.startswith("Cargo door")]
     JOB["leaf standing swung, cargo doors shut"] = (leaf, shut, pivot, float(t.SWING_LOCK_DEG), float(t.SWING_LOCK_DEG))
-    if not drum:
-        return
-    made, js = D.build()
-    side = lambda m: [("drum", p.name, p.solid) for p in made if p.moves == m and not SEAL.search(p.name)] + [("drum", f"{j.name}: {j.spec}", j.solid) for j in js if j.moves == m]
-    JOB["drum in its housing"] = (side(True), side(False), (0.0, 0.0), 0.0, 360.0)
 
 
 def shortlist(case):
@@ -104,21 +98,6 @@ def shortlist(case):
     return [(case, int(i), int(j), float(min(rmax[i], fr[j]))) for i, j in np.argwhere(close)], len(M) * len(F)
 
 
-def ring(s, px, py):
-    """(r min, r max, z min, z max) about the pivot: the space the part sweeps in a full turn."""
-    from build123d import Edge
-    b = s.bounding_box()
-    v = np.array([tuple(q) for q in s.tessellate(0.05, 0.1)[0]])
-    return (s.distance(Edge.make_line((px, py, b.min.Z - 1), (px, py, b.max.Z + 1))),
-            np.hypot(v[:, 0] - px, v[:, 1] - py).max() + 0.05, b.min.Z, b.max.Z)
-
-
-def apart(m, f, px, py):
-    """Least distance two parts can have at any angle, from their radius and height ranges alone."""
-    a, b = ring(m, px, py), ring(f, px, py)
-    return math.hypot(max(0, a[0] - b[1], b[0] - a[1]), max(0, a[2] - b[3], b[2] - a[3]))
-
-
 def advance(job):
     """→ (case, i, j, closest mm, at °, distances computed, verdict)."""
     from build123d import Location
@@ -131,9 +110,6 @@ def advance(job):
         nonlocal n
         n += 1
         return m.moved(Location((px, py, 0)) * Location((0, 0, 0), (0, 0, 1), a) * Location((-px, -py, 0))).distance(f)
-    if end - start >= 360 and (lb := apart(m, f, px, py)) > HIT:      # no angle can close it: 15° samples only size the gap
-        d, a = min((gap(a), a) for a in np.arange(start, end, 15.0))
-        return case, i, j, d, a, n, f"clear, never under {lb:.2f}mm"
     a, best, at, step = start, 1e9, start, 0.0
     while True:
         d = gap(a)
@@ -163,17 +139,16 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--control", action="store_true")
-    ap.add_argument("--drum", action="store_true", help="the drum's full turn in its housing too (slow)")
     a = ap.parse_args()
     t = time.time()
-    load(a.control, a.drum)
+    load(a.control)
     todo, total = [], {}
     for case in JOB:
         s, total[case] = shortlist(case)
         todo += s
     print(f"loaded + shortlisted {len(todo)} pairs in {time.time() - t:.1f}s", flush=True)
     t = time.time()
-    with mp.get_context("spawn").Pool(a.jobs, initializer=load, initargs=(a.control, a.drum)) as pool:
+    with mp.get_context("spawn").Pool(a.jobs, initializer=load, initargs=(a.control,)) as pool:
         res = list(pool.imap_unordered(advance, todo, chunksize=4))
     print(f"{sum(r[5] for r in res):,} exact distances in {time.time() - t:.1f}s")
     rows, bad = [], 0

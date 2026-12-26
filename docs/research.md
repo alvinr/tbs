@@ -169,7 +169,14 @@ It uses the defined parts and the defined container, takes about 3 minutes, and 
 | Leaf swing against the container and what stays in it | 565 | touches only the two corner castings, with the leaf shut (decision 87); closest otherwise 8.9mm at 56° (pivot hub to the wall bolts of the BL rail) |
 | Leaf swing against the door end's fixed parts | 525 | only the pivot's bearing and two seals touch; closest steel 3.9mm at 0.8° (leaf stile to the fixed left ply) |
 | Leaf standing swung, cargo doors shut | 0 | clear, more than 25mm |
-| Drum, full turn | 250 | measured on the old script's drum: only the three bearing fits touch; closest otherwise 3.0mm (drum-lock plunger to its receiver blocks). The defined drum has been tested at two positions; its full turn (`--drum`) had not finished after 24 minutes |
+| Drum, full turn (`turn.py`) | 148 within 5mm, of 36,115 | only the two bearings' own fits touch: stub shafts, retaining rings and end plate. Closest otherwise 3.0mm (drum-lock plunger to its receiver blocks; upper stub shaft's flange to the bearing ring), then 3.9mm (lower stub shaft to its mount plate). The old script's drum gave the same |
+
+**What the drum's result rests on.** `turn.py` uses no angle step. Over a full turn every point of the drum passes every angle, so the closest two
+parts ever come is the distance between their outlines in radius and height alone. The surfaces are cut into triangles that lie within 0.02mm
+of the true surface. The range of radius and height each one fills gives a distance the parts can never come under; triangles are halved until that
+bound is within 0.25mm of the closest points. Pairs within 5mm are then measured on the solids, with the drum turned to where the two closest points
+line up. For every pair listed the bound and the measured distance agree within 0.15mm. The brushes, seals and gaskets are left out, as they are meant to touch. It takes half a
+minute on 4 processes. With two blocks added (`--control`), it reports the one set 2mm into the shell and measures the other at 1.00mm.
 
 `film_reach.py` sets the film plane at both ends of its travel and at its tilt and swing limits, 15 poses: decisions 89 and 90.
 
@@ -240,7 +247,7 @@ catalog number, a position, a direction and what it passes through; the holes ar
   "exaggerated" are gone), rivet part numbers that were "pending", added units, and the Sheet 10, Sheet 9 and circlip corrections listed under *Open*.
 - **`drum_draw.py` checks each sheet as it draws it:** overlapping labels, leaders through labels, labels on the drawing without backing, text off the page.
 - **Not covered:** the mullion end clips, the support-strip fasteners, tolerances and surface finish. The overlap check
-  tests two drum positions; `sweep.py --drum` turns it all the way round, but takes over 24 minutes and has not been run to the end.
+  tests two drum positions; `turn.py` covers the full turn.
 - **Weight:** the drum comes to 44.8kg without its brushes and fasteners; the weight report says 55.0kg for the whole drum. Part of that is its stub shafts,
   taken as two 150mm bars (10.4kg) where the turned parts are 3.4kg.
 

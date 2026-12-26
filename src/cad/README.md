@@ -19,7 +19,8 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `models.py`, `viewer.py` | today's 3D models as solids, the defined parts put in their place (`SWAPS`), and the web viewer |
 | `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`. So far: the walkway, the film plane, the spray bar and the classroom camera |
 | `clash.py` | which parts share space, on the solids themselves; uses the contact and waiting lists of `check_interference.py`, and its own for welds, sleeves and the container |
-| `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport; `--drum` adds the drum's turn (over 24 minutes) |
+| `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
+| `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
 | `film_reach.py` | the film plane at each end of its travel and at its tilt and swing limits, against everything around it |
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
 
@@ -30,6 +31,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/same_model.py walkway                     # a model from definitions alone against the old one
     python src/cad/clash.py --only walkway shelf --both       # clashes of these systems, beside the same test on the old parts
     python src/cad/sweep.py --out DIR                         # the leaf's swing, about 3 minutes
+    python src/cad/turn.py --out DIR                          # the drum's full turn, half a minute
     python src/cad/film_reach.py                             # the film plane's limits, about 3 minutes
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
 

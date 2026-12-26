@@ -170,21 +170,22 @@ B2 punch-out bay.*
 | Fan B center height AFF (low) | <!-- BEGIN cdm:FAN_B_H -->700<!-- END cdm:FAN_B_H -->mm | `FAN_B_H` |
 | Fan A Yd position (above the X1 fill port, plumbing corridor) | <!-- BEGIN cdm:FAN_A_YD -->1,181<!-- END cdm:FAN_A_YD -->mm | `FAN_A_YD` |
 | Fan B Yd position (near pinhole wall, near corner — rev9/B2 swap) | <!-- BEGIN cdm:FAN_B_YD -->416<!-- END cdm:FAN_B_YD -->mm | `FAN_B_YD` |
-| Baffle duct depth | <!-- BEGIN cdm:DUCT_DEPTH -->300<!-- END cdm:DUCT_DEPTH -->mm | `DUCT_DEPTH` |
+| Fan A baffle duct depth | <!-- BEGIN cdm:DUCT_DEPTH -->300<!-- END cdm:DUCT_DEPTH -->mm | `DUCT_DEPTH` |
+| Fan B baffle duct depth | <!-- BEGIN cdm:FAN_B_DUCT_DEPTH -->225<!-- END cdm:FAN_B_DUCT_DEPTH -->mm | `FAN_B_DUCT_DEPTH` |
 | Baffle duct height | <!-- BEGIN cdm:DUCT_HEIGHT -->200<!-- END cdm:DUCT_HEIGHT -->mm | `DUCT_HEIGHT` |
 | Fan A shadow margin (from cone) | <!-- BEGIN cdm:FAN_A_MARGIN -->869<!-- END cdm:FAN_A_MARGIN -->mm | `FAN_A_MARGIN` |
-| Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->1,709<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
+| Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->1,784<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
 
 *Components: Fan A — 150mm compact axial panel fan, sealed end wall, exhaust, Circuit A,
 in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor directly **above the X1 fill port** — the only
 full-height clear channel past the 1,000L direct-stack. Fan B —
 identical fan, mounted on hinged panel (near corner zone by the pinhole wall,
  so its conduit runs along the pinhole wall near the pivot side), intake,
-Circuit B, low position. Fan A mounts on interior face of a 300mm deep light-safe baffle duct with 2 offset
+Circuit B, low position. Fan A mounts on interior face of a <!-- BEGIN fact:fan_a_duct_mm -->300<!-- END fact:fan_a_duct_mm -->mm deep light-safe baffle duct with 2 offset
 steel baffles (65% height each, horizontal S-path); exterior face has a passive weatherproof louvre grille.
-Fan B has the same baffle duct protruding from the panel exterior face — draws fresh air from the
-open doorway during operation. Fan B swings with the panel about the pivot; wiring via
-flexible coiled cable (with swing slack) from the fixed door frame (Circuit B).*
+Fan B's duct is <!-- BEGIN fact:fan_b_duct_mm -->225<!-- END fact:fan_b_duct_mm -->mm deep, on the panel's interior face — draws fresh air from the
+open doorway during operation. Fan B swings with the panel about the pivot; a coiled cable from
+its box on the pinhole wall is unplugged before the swing (Circuit B).*
 
 *Report: [Ventilation & Cooling System](ventilation-report.md) — authoritative specification for fan system, baffle ducts, operating modes, and shade canopy.*
 

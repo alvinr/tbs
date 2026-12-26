@@ -21,7 +21,7 @@ from tbs_constants import DUCT_SHEET_T, DUCT_LIP_W, DUCT_LIP_HALF, DUCT_LIP_NOTC
 from tbs_constants import FAN_ADAPTER_T, PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, LOUVRE_NUT_AF, LOUVRE_NUT_H
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
-    FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
+    FAN_DIAM, DUCT_DEPTH, FAN_B_DUCT_DEPTH, FAN_B_MARGIN, DUCT_HEIGHT,
     EVAP_DUCT_Z, EVAP_DUCT_X, EVAP_DUCT_D, C_HGT, C_LEN, WALL_T,
     EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP,
     EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_BOX_YD0, EVAP_BOX_FRONT_YD, EVAP_BOX_FLANGE, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W,
@@ -708,9 +708,9 @@ def draw_sheet2():
         "NOTES",
         f"1. FAN A — Orion OD172SAP-12HB AXIAL FAN ({FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)})  ·  wall-mounted (this sheet)",
         "Fan A (exhaust, far end wall) fixes to the steel wall with an L-bracket wrapping the hole edge + Tek self-drilling screws.",
-        "2. Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing — see SHEET 3.",
-        f"3. Total depth from wall (each):  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}",
-        f"Shadow margins:  Fan A → +{fmt_mm(FAN_A_MARGIN)} clear of the image-plane right edge  ·  Fan B → +{fmt_mm(round(cone_left(FAN_B_YD) - DUCT_DEPTH - PF_BD))} clear of the cone left edge at its Yd  ✓",
+        "2. Fan B (intake, cargo-door panel) uses the SAME fan body, a shorter baffle duct and a DIFFERENT fixing — see SHEET 3.",
+        f"3. Total depth from wall:  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}; Fan B's duct is {fmt_mm(FAN_B_DUCT_DEPTH)} (SHEET 3)",
+        f"Shadow margins:  Fan A → +{fmt_mm(FAN_A_MARGIN)} clear of the image-plane right edge  ·  Fan B → +{fmt_mm(FAN_B_MARGIN)} clear of the cone left edge at its Yd  ✓",
     ], x=300, y_top=80, spacing=15,
        fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=60,
        border_color=C_CL, border_lw=1.0)
@@ -738,7 +738,7 @@ def draw_sheet2():
 
 def draw_sheet3():
 
-    DD    = DUCT_DEPTH               # 300 baffle duct
+    DD    = FAN_B_DUCT_DEPTH
     DH    = DUCT_HEIGHT             # 200
     SK    = 10                      # duct housing wall
     BF_T  = 6                       # baffle plate (exaggerated)
@@ -871,7 +871,7 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
+    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 130, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
 
     # ── Airflow (intake): outside → louvre → band opening → baffle S-path → fan → into container ──
     pc = C_CL
@@ -885,13 +885,13 @@ def draw_sheet3():
     ax.text(-200, pz0 - 30, "EXTERIOR", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
     ax.text(DX + DD * 0.65, DZ - 85, "INTERIOR (container)", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
 
-    draw_dim_h(ax, DX, DX + DD, DZ - 55, f"{fmt_mm(DUCT_DEPTH)}  (baffle duct)", fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, DX, DX + DD, DZ - 55, f"{fmt_mm(DD)}  (baffle duct)", fs=7.5, zorder=10, color=C_DIM)
     draw_dim_h(ax, PLY_X0, PLY_X1, pz1 + 8, f"{fmt_mm(PLY_T)} ply", fs=7, zorder=10, color=C_DIM)
     draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", fs=7.5, zorder=10, color=C_DIM)
 
     draw_notes(ax, [
         "NOTES",
-        "1. FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING",
+        f"1. FAN B — SAME FAN and FAN JOINT as Fan A, a SHORTER DUCT ({fmt_mm(FAN_B_DUCT_DEPTH)}), DIFFERENT FIXING",
         "Fan A (sheet 2) fixes to the container END WALL with an L-bracket + Tek screws (no through-bolt).",
         f"2. Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(PLY_T)} exterior PLYWOOD",
         "band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",

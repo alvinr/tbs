@@ -1025,7 +1025,7 @@ Each has a before/after picture; the path is under *Details*.
   What stops it is filter F3 with the top forward, and the solar rest rail with the bottom forward. At 28° of swing the film is clear up to 2° of tilt with the top forward and 1° with the bottom forward, so the limit there is no tilt. The table leaves out the two pipes on the walkway deck, which are decision 92. The left side toward the pinhole keeps the rails' own limits at the full-tilt and full-swing corners tested.
 - **Also:** the spray bar's pole and hose must be laid by before the film is tilted.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/90-film-pose-limits.png`
-- **Now:** built. The table is in the film plane report §5 and the manual, step 1.9, and the 3D check now tests every row of it. At 35° of tilt with the bottom forward the limit is 17°, not 18°: the rails stop at 17.5°. **What I said about the left side was wrong:** I had tested only its end positions, and the corner has to pass through fan B's duct to reach some of them. The report and the manual now give the true limits for the left side too. They hold in one order, which the manual now gives: tilt first, then swing, and back the other way round. Every step on the way was checked. Decision 102 asks whether to move the fan.
+- **Now:** built. The table is in the film plane report §5 and the manual, step 1.9, and the 3D check now tests every row of it. At 35° of tilt with the bottom forward the limit is 17°, not 18°: the rails stop at 17.5°. **What I said about the left side was wrong:** I had tested only its end positions, and the corner has to pass through fan B's duct to reach some of them. The report and the manual now give the true limits for the left side too. They hold in one order, which the manual now gives: tilt first, then swing, and back the other way round. Every step on the way was checked. **Since 102** the left side has everything the rails allow, the flat film may come to 330mm, and the order no longer matters.
 
 ### 91. Hinged panel: a skin channel touches the hinge bracket welds
 
@@ -1416,7 +1416,15 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **At 700mm** the frame is part of the clash, as you said: 645 positions touch, all with the left side toward the pinhole. The frame's left edge goes 10mm into the fan's body, and its corner plate 9.5mm. The slide goes 7mm into the end of the duct.
     - **At 950mm** nothing touches. The nearest is the frame's left edge, 12.5mm beside the fan's body.
 - **Picture with the frame:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-film-frame-fan-b.png`
-- **Now:** the fan is where it was. The lower limits are in the report and the manual. It waits on your answer to the new picture.
+- **Your question, does the box need to be that deep?** No. You approved on 2026-12-26: duct 225mm deep instead of 300mm, fan left at 700mm.
+- **Now:** built. The fan sits 75mm nearer the panel.
+    - **Film:** nothing touches in any position the film can reach. The nearest is the tilt slide, 11.7mm from the fan's frame. The left side now swings as far as the rails allow: 28° with no tilt, 22° at 20°, 17° at 40°.
+    - **Flat film:** to 330mm from the pinhole wall instead of 560mm. What stops it now is the buckle on battery 1's strap: it touches at 310mm.
+    - **Order:** tilt and swing can be set in either order. The right side's limits are as before: filter F3 and the solar rest rail set them.
+    - **Fan cable:** it now runs along the pinhole wall to its box, so the film clears it. The manual never told anyone to unplug it before the panel swings; it has a step for that now, and one for plugging it in again.
+    - **Light and air:** still dark, with no straight line through the duct. The baffles stand 75mm apart, as wide as the gaps the air already passes beside them.
+    - **Fan A** keeps its 300mm duct. 225mm would fit there too.
+- **Picture as built:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-shorter-duct.png`
 
 ### 103. The pump cable
 

@@ -292,10 +292,9 @@ MAX_TILT_AT_FULL_SWING = 7.0    # max tilt (°) at MAX_SWING_DEG
 # bottom): {tilt °: (max swing with the top toward the pinhole, with the bottom toward it)}, plane centered at mid-rail. Each is 1° inside the
 # last clear pose of a 1° sweep on the solids; src/cad/film_reach.py tests every row.
 FP_RIGHT_FWD_SWING = {0: (28, 28), 5: (25, 26), 10: (23, 24), 15: (20, 21), 20: (18, 19), 25: (16, 20), 30: (15, 18), 35: (14, 17), 40: (12, 15)}
-# With its LEFT side toward the pinhole the lower left corner's Z way meets fan B's duct on the hinged panel (the same table, the duct taken as
-# solid; the rails stop it first from 15° of tilt with the top toward the pinhole).
-FP_LEFT_FWD_SWING = {0: (17, 17), 5: (19, 14), 10: (21, 12), 15: (24, 10), 20: (22, 8), 25: (20, 6), 30: (18, 4), 35: (17, 2), 40: (17, 0)}
-FP_FLAT_MIN = 560               # flat, the plane comes no nearer the pinhole wall than this (mm, joint depth): fan B is in the way
+# With its LEFT side toward the pinhole nothing is in the way: the rails stop it first (the same table, whole degrees inside max_swing_at()).
+FP_LEFT_FWD_SWING = {0: (28, 28), 5: (28, 28), 10: (26, 26), 15: (24, 24), 20: (22, 22), 25: (20, 20), 30: (18, 18), 35: (17, 17), 40: (17, 17)}
+FP_FLAT_MIN = 330               # flat, the plane comes no nearer the pinhole wall than this (mm, joint depth): the lower frame angle stops 17mm short of battery 1's strap buckle
 UJOINT_STUB_OD = 9.53  # 3/8" 304 stub-shaft OD (mm) — matches bore (parts.py fp-stub-shaft)
 # RETENTION (J3/J4): 3/8" KEYWAY bore (3/32×3/64 key) + set screw — the stub is keyed (anti-rotation)
 # and the joint's set screw locks it axially. Needle-bearing, stainless, 45° confirmed (2026-08-13).
@@ -4308,7 +4307,8 @@ assert FAN_B_BAND_Y0 + 20 < FAN_B_YD - FAN_B_ADAPT_W / 2 and FAN_B_YD + FAN_B_AD
 # Baffle duct (one per fan, welded galvanized steel)
 # Fan A: duct extends into container interior from wall
 # Fan B: duct protrudes from panel exterior face (into open doorway / container)
-DUCT_DEPTH  = 300    # baffle duct depth (mm)
+DUCT_DEPTH  = 300    # Fan A's baffle duct depth (mm)
+FAN_B_DUCT_DEPTH = 225   # Fan B's: its fan stands clear of the film's left edge and its slides in every position the stops allow
 DUCT_HEIGHT = 200    # baffle duct opening height (mm)
 # Duct → its 5mm wall flange: the duct's wall end turned out into a lip, 8× M4×8 per fan into the flange's own threads
 DUCT_SHEET_T    = 0.85                     # 22 ga galvanized
@@ -4326,9 +4326,9 @@ assert 0.9 * 4 < DUCT_LIP_THREAD < FAN_WALL_LEG_T - 4 * 0.1       # about one di
 # Shadow margins — distance from fan assembly to nearest cone edge (at worst depth)
 # Fan A: duct extends inward from X=C_LEN wall
 FAN_A_MARGIN = C_LEN - ZONE_R_START - FAN_DIAM // 2 - DUCT_DEPTH   # = 869mm ✓
-# Fan B: on the door-end panel at Yd FAN_B_YD; its baffle duct + fan body reach DUCT_DEPTH + FAN_BODY_D inboard of X0.
+# Fan B: on the door-end panel at Yd FAN_B_YD; its baffle duct + fan body reach FAN_B_DUCT_DEPTH + FAN_BODY_D inboard of X0.
 # Shadow margin = the image cone's left edge at that Yd, less that reach.
-FAN_B_MARGIN = round(cone_left(FAN_B_YD) - DUCT_DEPTH - FAN_BODY_D)   # ≈1,705mm
+FAN_B_MARGIN = round(cone_left(FAN_B_YD) - FAN_B_DUCT_DEPTH - FAN_BODY_D)
 
 # ── Output directories ────────────────────────────────────────────────────────
 DIAGRAMS_DIR = os.environ.get("TBS_DIAGRAMS_DIR") or os.path.join(PROJECT_ROOT, "docs", "assets")  # co-located with the docs that cite them (assets/<name>) so GitHub renders them in-repo; env override: lint regenerates to a temp dir to byte-diff the cascade
@@ -4509,4 +4509,4 @@ if __name__ == "__main__":
     print(f"  Ext drain port: H={EXT_DRAIN_H}mm  Yd={EXT_DRAIN_YD}mm")
     print(f"  Fan A (exhaust):far end wall  H={FAN_A_H}mm AFF  Ø{FAN_DIAM}mm  margin={FAN_A_MARGIN}mm")
     print(f"  Fan B (intake): door panel    H={FAN_B_H}mm AFF  Ø{FAN_DIAM}mm  margin={FAN_B_MARGIN}mm")
-    print(f"  Baffle duct:    {DUCT_DEPTH}mm deep × {DUCT_HEIGHT}mm H")
+    print(f"  Baffle duct:    A {DUCT_DEPTH}mm, B {FAN_B_DUCT_DEPTH}mm deep × {DUCT_HEIGHT}mm H")

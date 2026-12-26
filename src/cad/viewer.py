@@ -43,7 +43,7 @@ def _js(formula, own):
     return re.sub(r"(?:(\w+)!)?\b([a-z_]\w*)\b", lambda m: f'at("{m[1] or own}.{m[2]}")', f"({f})")
 
 
-# Panel swing in the order of the operating manual §5.5.8-5.5.49, and §1.3 in reverse: (caption, caption in reverse, component, what happens to it, seconds).
+# Panel swing in the order of the operating manual §5.5.8-5.5.50, and §1.3 in reverse: (caption, caption in reverse, component, what happens to it, seconds).
 # The generator switches these parts at half swing; `lift` is the travel (mm) before a part fades out.
 SWING_STEPS = [("Turn the drum to face the walkway and lock it", "Unlock the drum and turn it back", None,
                 {"turn": "DrumRevolve.pos", "to": 2}, 1.6),

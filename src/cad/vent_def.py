@@ -37,8 +37,11 @@ class Stack:
     """Places a fan's parts: `u` runs from the inside face of what the duct stands on into the container; y and z from the fan's
     center line. `ext` is the sign of X toward the outside."""
 
-    def __init__(self, xi, ext, yc, zc):
-        self.xi, self.ext, self.yc, self.zc = xi, ext, yc, zc
+    def __init__(self, xi, ext, yc, zc, depth):
+        self.xi, self.ext, self.yc, self.zc, self.depth = xi, ext, yc, zc, depth
+        self.u1 = LEG_T + depth                           # the duct's mouth, where the adapter plate butts
+        self.u2 = self.u1 + t.FAN_ADAPTER_T               # the fan's seat
+        self.u3 = self.u2 + t.FAN_BODY_D
 
     def x(self, u):
         return self.xi - self.ext * u
@@ -61,9 +64,6 @@ class Stack:
 
 
 U0 = LEG_T                                                # duct starts on the leg's inside face
-U1 = LEG_T + t.DUCT_DEPTH                                 # its mouth, where the adapter plate butts
-U2 = U1 + t.FAN_ADAPTER_T                                 # the fan's seat
-U3 = U2 + t.FAN_BODY_D
 
 
 def _fan(s):
@@ -71,25 +71,25 @@ def _fan(s):
     r, h, f = t.FAN_FRAME_W / 2, t.FAN_FRAME_H / 2, t.FAN_FLANGE_T
     disk = lambda u0, u1, q: K.cut(s.rod(u0, u1, 0, 0, q), s.box(u0 - 1, u1 + 1, -200, 200, h, 200), s.box(u0 - 1, u1 + 1, -200, 200, -200, -h))
     skin = t.FAN_VENTURI_D / 2
-    frame = K.join(disk(U2, U2 + f, r), disk(U3 - f, U3, r), disk(U2, U3, skin + 2.2))
-    frame = K.cut(frame, s.rod(U2 - 1, U3 + 1, 0, 0, skin), *(s.rod(U2 - 1, U3 + 1, y, z, 4.3 / 2) for y, z in FAN_SCREW))
+    frame = K.join(disk(s.u2, s.u2 + f, r), disk(s.u3 - f, s.u3, r), disk(s.u2, s.u3, skin + 2.2))
+    frame = K.cut(frame, s.rod(s.u2 - 1, s.u3 + 1, 0, 0, skin), *(s.rod(s.u2 - 1, s.u3 + 1, y, z, 4.3 / 2) for y, z in FAN_SCREW))
     hub = t.FAN_VENTURI_D * 0.265
     blades = []
     for k in range(5):
         a = math.radians(72 * k + 20)
         c, q, w = math.cos(a), math.sin(a), 24
-        root = [s.at(U2 + 14 + e * 22, (hub - 2) * c - (e * w * 2 - w) * q, (hub - 2) * q + (e * w * 2 - w) * c) for e in (0, 1)]
+        root = [s.at(s.u2 + 14 + e * 22, (hub - 2) * c - (e * w * 2 - w) * q, (hub - 2) * q + (e * w * 2 - w) * c) for e in (0, 1)]
         n = 1.5
         sec = [root[0], root[1], P.move(root[1], s.d(1), n), P.move(root[0], s.d(1), n)]
         L = skin - 5 - hub
         blades.append(K.cut(K.bar(sec, (0, L * c, L * q)), *()))
-    bar = lambda a: K.bar([s.at(U3 - 7, hub * 0.5 * math.cos(a) - 4 * math.sin(a), hub * 0.5 * math.sin(a) + 4 * math.cos(a)),
-                           s.at(U3 - 7, hub * 0.5 * math.cos(a) + 4 * math.sin(a), hub * 0.5 * math.sin(a) - 4 * math.cos(a)),
-                           s.at(U3 - 1, hub * 0.5 * math.cos(a) + 4 * math.sin(a), hub * 0.5 * math.sin(a) - 4 * math.cos(a)),
-                           s.at(U3 - 1, hub * 0.5 * math.cos(a) - 4 * math.sin(a), hub * 0.5 * math.sin(a) + 4 * math.cos(a))],
+    bar = lambda a: K.bar([s.at(s.u3 - 7, hub * 0.5 * math.cos(a) - 4 * math.sin(a), hub * 0.5 * math.sin(a) + 4 * math.cos(a)),
+                           s.at(s.u3 - 7, hub * 0.5 * math.cos(a) + 4 * math.sin(a), hub * 0.5 * math.sin(a) - 4 * math.cos(a)),
+                           s.at(s.u3 - 1, hub * 0.5 * math.cos(a) + 4 * math.sin(a), hub * 0.5 * math.sin(a) - 4 * math.cos(a)),
+                           s.at(s.u3 - 1, hub * 0.5 * math.cos(a) - 4 * math.sin(a), hub * 0.5 * math.sin(a) + 4 * math.cos(a))],
                           (0, (skin + 1 - hub * 0.5) * math.cos(a), (skin + 1 - hub * 0.5) * math.sin(a)))
-    rotor = K.join(s.rod(U2 + 6, U3 - 8, 0, 0, hub), *blades)
-    frame = K.join(frame, s.rod(U3 - 7.5, U3 - 1, 0, 0, hub - 1), *(bar(math.radians(q)) for q in (30, 150, 270)))
+    rotor = K.join(s.rod(s.u2 + 6, s.u3 - 8, 0, 0, hub), *blades)
+    frame = K.join(frame, s.rod(s.u3 - 7.5, s.u3 - 1, 0, 0, hub - 1), *(bar(math.radians(q)) for q in (30, 150, 270)))
     return frame, rotor
 
 
@@ -139,19 +139,19 @@ def fan(tag, s, side, leg):
     out = []
     add = lambda k, *a, **q: out.append(Part(f"{tag}-{k}", *a, **q))
     a, T = DW / 2, SHEET
-    duct = K.cut(K.join(s.square(U0, U1, a + T), s.square(U1 - T, U1, FLANGE / 2), *lip(s, leg == "b-flange")), s.square(U0 - 1, U1 + 1, a))
+    duct = K.cut(K.join(s.square(U0, s.u1, a + T), s.square(s.u1 - T, s.u1, FLANGE / 2), *lip(s, leg == "b-flange")), s.square(U0 - 1, s.u1 + 1, a))
     add("duct", "Baffle duct, walls turned out into the mouth flange and the wall lip", duct, "galvanized", "baffle-metal-fan", GALV, alpha=0.5)
     for n, q in ((1, side), (2, -side)):
-        u, y0 = U0 + n * t.DUCT_DEPTH / 3, -a if q < 0 else a - BAFFLE_W
+        u, y0 = U0 + n * s.depth / 3, -a if q < 0 else a - BAFFLE_W
         add(f"baffle-{n}", f"Baffle plate {n}", s.box(u - T / 2, u + T / 2, y0, y0 + BAFFLE_W, -a, a), "galvanized", "baffle-metal-fan", BLACK)
-    add("plate", "Fan adapter plate", K.cut(s.square(U1, U2, FLANGE / 2), s.rod(U1 - 1, U2 + 1, 0, 0, BORE)), "6061", "fan-adapter-plate", AL)
+    add("plate", "Fan adapter plate", K.cut(s.square(s.u1, s.u2, FLANGE / 2), s.rod(s.u1 - 1, s.u2 + 1, 0, 0, BORE)), "6061", "fan-adapter-plate", AL)
     frame, rotor = _fan(s)
     add("fan", "Axial fan OD172SAP, frame", frame, None, "axial-fan-150", "#3C4046", make="bought")
     add("rotor", "Axial fan OD172SAP, hub and blades", rotor, None, "axial-fan-150", "#5C646C", make="bought", plain=True)
     J = []
-    P.bolt_row(J, [s.at(U2, y, z) for y, z in corners(CORNER)], f"{tag} adapter bolt", "92125A212", "fp-hanger-screw", s.d(-1),
+    P.bolt_row(J, [s.at(s.u2, y, z) for y, z in corners(CORNER)], f"{tag} adapter bolt", "92125A212", "fp-hanger-screw", s.d(-1),
                [f"{tag}-plate", f"{tag}-duct"], t.FAN_ADAPTER_T + SHEET, back=("93625A200",))
-    P.bolt_row(J, [s.at(U2 + t.FAN_FLANGE_T, y, z) for y, z in FAN_SCREW], f"{tag} fan screw", "92005A218", "fan-screw-m4x8", s.d(-1),
+    P.bolt_row(J, [s.at(s.u2 + t.FAN_FLANGE_T, y, z) for y, z in FAN_SCREW], f"{tag} fan screw", "92005A218", "fan-screw-m4x8", s.d(-1),
                [], t.FAN_FLANGE_T, f"{tag}-plate", wall=t.FAN_ADAPTER_T)
     P.bolt_row(J, [s.at(U0 + SHEET, y, z) for y, z in lip_screws()], f"{tag} duct screw", "92005A218", "fan-screw-m4x8", s.d(-1),
                [f"{tag}-duct"], SHEET, leg, wall=LEG_T, under=("91166A230",) * t.DUCT_LIP_WASHER_N)
@@ -165,8 +165,8 @@ def nuts(tag, s, face):
             for k, (y, z) in enumerate(stud_places())]
 
 
-FAN_A = Stack(A_X, 1, t.FAN_A_YD, t.FAN_A_H)
-FAN_B = Stack(B_X, -1, t.FAN_B_YD, t.FAN_B_H)
+FAN_A = Stack(A_X, 1, t.FAN_A_YD, t.FAN_A_H, t.DUCT_DEPTH)
+FAN_B = Stack(B_X, -1, t.FAN_B_YD, t.FAN_B_H, t.FAN_B_DUCT_DEPTH)
 BOX_FACE = -(t.END_WALL_T + t.FAN_A_BOX_D)                # u of the louver box's outside face
 
 

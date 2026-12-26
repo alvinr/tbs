@@ -1405,7 +1405,7 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     (r"^Cct E cooler cord", r"^(Evap Cooler|WR duplex)", "end", "plugged into the outlet under its cover, wired into the cooler"),
     (r"^Cct C ", r"^Pump P-0\d .*body", "end", "wired into the pump"),
     (r"^Cct C branch P-0[12]", r"^12V distribution block", "end", "lands on the distribution block"),
-    (r"^Fan B flex connector", r"^Fan B ", "end", "from the fan's electrical box into its frame"),
+    (r"^Fan B coiled cord", r"^Fan B ", "end", "from the fan's electrical box into its frame"),
     (r"^Pull-switch loop", r"^Pull-switch cord grip", "end", "enters the pull-switch box through its cord grip"),
     (r"^Cct C feed \(EP master", r"^IP65 enclosure", "thru", "routed up through the box by design: its return breaks out to the 5026 inside, and it leaves through the box top with the ceiling circuits"),
     (r"^ACC-02 -> BV-05", r"^3W-BV-05 ", "end", "made up into BV-05's branch"),

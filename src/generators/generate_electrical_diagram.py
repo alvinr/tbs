@@ -835,9 +835,9 @@ def draw_sheet2():
         _pts = em._run_points(cct, em.LOADS[cct])
         plan_run(_pts[next(k for k, q in enumerate(_pts) if q[2] == em.CCT_TRUNK_Z[cct]):], em.CCT[cct][0])
     plan_run([(FA_X - ix(0) - 110, FAN_A_YD), (em.LOADS["A"][0], FAN_A_YD)], em.CCT["A"][0])   # Fan A body → the wall symbol
-    bx, by_, _ = em.fan_b_flex_points()[0]                   # Fan B: wall box + coiled cord out to the fan on the swinging panel
+    bx = em._FANB_BOX_X                                      # Fan B: wall box + coiled cord out to the fan on the swinging panel
     ax.add_patch(mpatches.Rectangle((ix(bx - 40), OY + wt), 80, 60, fc=em.CCT["B"][0], ec=C_OUT, lw=0.8, zorder=6))
-    plan_run([em.fan_b_flex_points()[0][:2], em.fan_b_flex_points()[1][:2], (0, FAN_B_YD)], em.CCT["B"][0], ls="--")
+    plan_run([q[:2] for q in em.fan_b_flex_points()], em.CCT["B"][0], ls="--")
     leader(ax, ix(bx), OY + wt + 30, OX - 1240, OY + wt + 230, "Fan B wall box\n+ coiled cord (Cct B)", fs=6.0, color=em.CCT["B"][0])
     plan_run([(pw.DIST_BLOCK_X, em.CCT_TRUNK_YD["C1"]), (pw.DIST_BLOCK_X, cwp.CTR_Y)], C_CCT_C1, lw=2.2)   # C1: trunk → across to the corridor block
     plan_run([(pw.P04_DROP_X, 20), (pw.P04_DROP_X, 60), (pw.P04_BODY_X, 60), (pw.P04_BODY_X, pw.SROW_YD)], C_CCT_C2, lw=2.2)   # C2: P-04 branch

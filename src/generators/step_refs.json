@@ -14,8 +14,8 @@
   "0.5.5": "Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).",
   "0.5.8": "Lay fresh 6-mil black LDPE liner over the tray, lapping 50mm over the rims.",
   "1.3.16": "Back off both jam nuts, then slack the top wall-stay turnbuckle.",
-  "1.3.33": "Lift the drum-lock knob and twist it into its rest notch (drum lock off).",
-  "1.3.34": "Do the dark-adaptation check .",
+  "1.3.34": "Lift the drum-lock knob and twist it into its rest notch (drum lock off).",
+  "1.3.35": "Do the dark-adaptation check .",
   "1.4.5": "Step into the drum and turn it through to the interior.",
   "1.4.7": "Check no light is visible at any drum position.",
   "1.5.16": "On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).",
@@ -24,7 +24,7 @@
   "5.1.5": "Rinse the roller trays, rollers and brushes in the tray right away.",
   "5.2.7": "Open switch 2, the PV disconnect. Leave switch 1 (main) closed for the safelight standby and shore charging.",
   "5.4.11": "Book a liquid-waste hauler or a wastewater plant that accepts the water.",
-  "5.5.42": "Take down the shade canopy and carry it in.",
+  "5.5.43": "Take down the shade canopy and carry it in.",
   "5.5.7": "Fold up and latch the chemistry prep shelf.",
   "5.5.8": "Turn the drum until its opening faces the walkway.",
   "TU.1": "Remove the X1 dust cap.",
@@ -37,14 +37,14 @@
   "TU.22": "Disconnect and re-cap the port, cam levers vertical."
  },
  "docs/research.md": {
-  "5.5.49": "Tighten both jam nuts on the bottom turnbuckle.",
+  "5.5.50": "Tighten both jam nuts on the bottom turnbuckle.",
   "5.5.8": "Turn the drum until its opening faces the walkway."
  },
  "docs/subject-composition-report.md": {
   "1.1.3": "The main subject stands at least 9m from the pinhole wall, so it renders sharp from 5m away ([Subject Composition §8](subject-composition-report.md))."
  },
  "src/cad/viewer.py": {
-  "5.5.49": "Tighten both jam nuts on the bottom turnbuckle.",
+  "5.5.50": "Tighten both jam nuts on the bottom turnbuckle.",
   "5.5.8": "Turn the drum until its opening faces the walkway."
  },
  "src/generators/alt_process_changes.txt": {

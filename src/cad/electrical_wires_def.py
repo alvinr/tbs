@@ -126,7 +126,7 @@ def circuits(phased=False):
             P += cable(name, pts, em.CCT_WIRE_R, "wire-12awg-red", em.CCT[c][0], bend or 0)
         for pts in clipped:
             P += clips(f"Circuit {c} drop", pts, r=em.CCT_WIRE_R)
-    return P + coil("Fan B flex connector (box -> fan, Cct B)", em.fan_b_flex_points(), 5, "coiled-cable-16awg", em.CCT["B"][0])
+    return P + coil("Fan B coiled cord (box -> fan, Cct B)", em.fan_b_flex_points(), 5, "coiled-cable-16awg", em.CCT["B"][0])
 
 
 def pumps(phased=False):

@@ -136,7 +136,7 @@ def pivot(s):
     s.text(510, 165, "tilt   max swing", bold=True, fs=6)
     for n in range(5):
         s.text(510, 160 - 5 * n, f"{10 * n:3d}°   {math.floor(2 * max_swing_at(10 * n)) / 2:g}°", fs=6)
-    s.text(510, 135, f"ball cone never binds\n(swing ≤ {a:g}° of ±{t.FP_ROD_END_SWIVEL / 2:g}°)\nLess where equipment is\nin the way: report §5", fs=6)
+    s.text(510, 135, f"ball cone never binds\n(swing ≤ {a:g}° of ±{t.FP_ROD_END_SWIVEL / 2:g}°)\nLess with the right side\ntoward the pinhole: report §5", fs=6)
 
 
 def inside(s, tag, x, y, w, h, z0):

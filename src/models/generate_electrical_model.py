@@ -59,7 +59,7 @@ from tbs_constants import DUCT_SHEET_T, DUCT_LIP_W, DUCT_LIP_HALF, DUCT_LIP_NOTC
 from tbs_constants import END_WALL_T, FAN_ADAPTER_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_NUT_H, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_ROD_Y0, PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_WASHER_T)
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_DUPLEX, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
+from tbs_constants import FAN_B_DUCT_DEPTH, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_DUPLEX, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
 from tbs_constants import (
     OUTLET_D, OUTLET_FACE, OUTLET_GASKET, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_STRAP_L, OUTLET_STRAP_T, OUTLET_STRAP_W, OUTLET_W, PP_DUPLEX_COVER_D,
     PP_DUPLEX_COVER_T, PP_MC4_ZS, PP_PV_BUS, PV_BUS_BASE_H, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_COVER_L, PV_BUS_COVER_T, PV_BUS_H, PV_BUS_L,
@@ -137,7 +137,7 @@ _FAN_FLT, _FAN_PT = FAN_WALL_LEG_T, FAN_ADAPTER_T   # duct mounting flange / fan
 
 def fan_body_x(wall_x, ext):
     """X of the fan body's mid-depth: substrate interior face → duct flange → baffle duct → adapter plate → fan."""
-    return wall_x - ext * (_FAN_FLT + DUCT_DEPTH + _FAN_PT + FAN_BODY_D / 2)
+    return wall_x - ext * (_FAN_FLT + (DUCT_DEPTH if ext > 0 else FAN_B_DUCT_DEPTH) + _FAN_PT + FAN_BODY_D / 2)
 
 
 _FAN_A_X = fan_body_x(C_LEN, +1)
@@ -521,7 +521,7 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("White LED Strip (Cct F)", "WHITE LED STRIP (Cct F)", 300, 520, -350),
     ("Safelight Strip (Cct D)", "SAFELIGHT STRIP (Cct D)", -300, 520, -350),
     ("Cable Trunking (40x25 PVC)", "CABLE TRUNK\n40x25 PVC, ceiling", 400, 420, -300),
-    ("Fan B flex connector (box -> fan, Cct B)", "FAN B FEED (Cct B)\nwall box -> flex jumper", 320, 650, 760),
+    ("Fan B coiled cord (box -> fan, Cct B)", "FAN B FEED (Cct B)\nwall box -> flex jumper", 320, 650, 760),
     (*LOADS["A"], "FAN A FEED (Cct A)\nlands on the fan, sealed end", 400, -550, -400),   # the run's computed end (the fan itself is a ghost here)
 ]
 
@@ -1569,13 +1569,14 @@ def fan_b_flex():
     fixed wall box out to Fan B on the swinging panel, unplugged before the panel swings. em owns
     the Cct-B conductor; the overview + construction models call THIS rather than keep a copy, so
     the flex can't drift from the box (`_FANB_BOX_X`) the way it did (overview at 420, em at 300)."""
-    return draw.ruby_coil_cord("Fan B flex connector (box -> fan, Cct B)", fan_b_flex_points(), r=5, color=CCT["B"][0])
+    return draw.ruby_coil_cord("Fan B coiled cord (box -> fan, Cct B)", fan_b_flex_points(), r=5, color=CCT["B"][0])
 
 
 def fan_b_flex_points():
-    """Wall box → Fan B frame's near face (clear of the adapter plate) — the cord's ends (x, yd, z)."""
-    return [(_FANB_BOX_X, 55, FAN_B_H),
-            (fan_body_x(FAN_B_BAND_T, -1) + FAN_BODY_D / 4, FAN_B_YD - FAN_FRAME_W / 2, FAN_B_H)]
+    """Wall box → Fan B frame's near face, as (x, yd, z): out of the box's door side, along the wall and out to the fan, on the door
+    side of everything on the film's frame and slides."""
+    x = fan_body_x(FAN_B_BAND_T, -1) - FAN_BODY_D / 4
+    return [(_FANB_BOX_X - 40, 38, FAN_B_H), (x, 38, FAN_B_H), (x, FAN_B_YD - FAN_FRAME_W / 2, FAN_B_H)]
 
 
 # ── Ventilation fans + light-safe baffle ducts (Phase 1: owner = electrical; Cct A/B) ──
@@ -1636,7 +1637,7 @@ def fans(which="both"):
       Fan B (intake)  — cargo-door panel (X=0, left), low (Z=600).
 
     Each fan sits at the INTERIOR mouth of a box-section baffle duct bolted to
-    the wall interior: DUCT_DEPTH (300mm, along the fan axis) x DUCT_W (200mm,
+    the wall interior: DUCT_DEPTH (Fan A) or FAN_B_DUCT_DEPTH (along the fan axis) x DUCT_W (200mm,
     Yd) x DUCT_HEIGHT (200mm, Z), translucent galvanized steel. Inside, two
     150x150mm flat baffle plates are offset top/bottom at 1/3 and 2/3 depth to
     break the line of sight (light-safe S-path) while passing full airflow.
@@ -1668,7 +1669,7 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
     r, bd = FAN_VENTURI_D / 2, FAN_BODY_D     # Ø144.5 venturi, 51mm body (Orion OD172SAP-12HB)
     fw, fh = FAN_FRAME_W, FAN_FRAME_H         # 172 × 150 frame
     pt = _FAN_PT                              # fan adapter plate on the duct mouth flange
-    dd, dh = DUCT_DEPTH, DUCT_HEIGHT          # 300 deep (axis), 200 tall (Z)
+    dd, dh = DUCT_DEPTH if mount == "bracket" else FAN_B_DUCT_DEPTH, DUCT_HEIGHT
     dw = DUCT_HEIGHT                          # 200 wide (Yd) — square section
     bf, bft = 125, 8                          # baffle plates: FULL height (Z, welded top +
                                               # bottom) × 125 wide (Yd) — leaves a 75mm airflow

@@ -28,7 +28,7 @@ HIT = 0.02                # mm: at or below this the solids touch
 SEAL = re.compile(r"EPDM|brush|bristle|wiper|seal|gasket", re.I)
 MAX_N = 800
 # out, folded or put away before the panel swings (operating manual §5.5)
-AWAY = re.compile(r"arrow|ghost|muslin|magnet|cooler cord|push-in coupling|flex duct|evap cooler|Fan B flex connector|^Shelf board|removable section|, (door-end )?lift-out|^Water in", re.I)
+AWAY = re.compile(r"arrow|ghost|muslin|magnet|cooler cord|push-in coupling|flex duct|evap cooler|Fan B coiled cord|^Shelf board|removable section|, (door-end )?lift-out|^Water in", re.I)
 LOOSE = ("ap-strip", "ap-b2", "al-body", "al-bail", "ty-")         # the lift-out apron strips with their latches; the stays go on when the panel stands swung
 THROUGH = re.compile(r"^Cam (of the|latch) ")                        # the released cams leave by their slots in the fixed box
 MEANT = [(r"^Moving hub tube|^Thrust bearing", r"^Fixed pivot post|^Thrust collar", "the pivot's own bearing"),

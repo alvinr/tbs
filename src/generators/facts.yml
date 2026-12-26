@@ -1405,6 +1405,18 @@ rwk_cover_t_max_mm:
   constant: RWK_COVER_T_MAX
   unit: mm
   owner: walkway-report.md
+fan_a_duct_mm:
+  constant: DUCT_DEPTH
+  unit: mm
+  owner: ventilation-report.md
+fan_b_duct_mm:
+  constant: FAN_B_DUCT_DEPTH
+  unit: mm
+  owner: ventilation-report.md
+fp_flat_min_mm:
+  constant: FP_FLAT_MIN
+  unit: mm
+  owner: film-plane-mechanism-report.md
 rwk_hub_free_mm:
   constant: RWK_HUB_FREE
   unit: mm

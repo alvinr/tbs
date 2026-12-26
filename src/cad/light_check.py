@@ -152,7 +152,7 @@ ASSUMED = [
 ]
 # The fan ducts must let air through, so the flood is stopped inside each and sight() looks for a straight line instead.
 AIR = [box(t.C_LEN - t.DUCT_DEPTH / 2 - 12, t.C_LEN - t.DUCT_DEPTH / 2 - 2, t.FAN_A_YD - 100, t.FAN_A_YD + 100, t.FAN_A_H - 100, t.FAN_A_H + 100),
-       box(t.DUCT_DEPTH / 2 + 18, t.DUCT_DEPTH / 2 + 28, t.FAN_B_YD - 100, t.FAN_B_YD + 100, t.FAN_B_H - 100, t.FAN_B_H + 100)]
+       box(t.FAN_B_DUCT_DEPTH / 2 + 18, t.FAN_B_DUCT_DEPTH / 2 + 28, t.FAN_B_YD - 100, t.FAN_B_YD + 100, t.FAN_B_H - 100, t.FAN_B_H + 100)]
 # Paths already found, each closed here as its decision in docs/build123d-decisions.md proposes, so that a run shows only new ones.
 KNOWN = {
     "2": ("round the pinhole adapter, at the wall's folds", [ring((t.PH_X, t.PH_H), 85, 128, -31, 4, "y")]),

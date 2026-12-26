@@ -83,7 +83,7 @@ WAITING = [                                                   # (part, part, dec
     (r"^Solar Panel", r"^Tilt Frame", "drawing error E85: the frame is a block-in, not the bought kit"),
     (r"^Evap Cooler", r"^Evap Cooler", "drawing error E86: the overview draws the cooler twice"),
     (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
-    (r"^PV[+-] bus", r"^PV[+-] pigtail", "drawing error E88: no part joins the three cables"),
+    (r"^PV[+-] bus", r"^PV[+-] pigtail", "decision 95"),
     (r"^PV feed \(MC4", r"^Power-panel cover hood", "drawing error E89: the cable is drawn too thick for its hole"),
     (r"^CJ rear backing plate", r"pallet deck$", "decision 76"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),

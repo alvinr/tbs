@@ -74,7 +74,8 @@ Each has a before/after picture; the path is under *Details*.
 | 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm |  |
 | 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening |  |
 | 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side |  |
-| 94 | Fuse box: the cables enter too close together for a gland each, and no sheet shows the holes | Move the crowded ones apart and give each its gland |  |
+| 94 | Fuse box: the sealed cable glands in the parts list do not fit, and no sheet shows the holes | Rubber grommets with sealant, from the kit already in the list; six cables move |  |
+| 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 |  |
 
 ### Adopting build123d
 
@@ -1031,24 +1032,67 @@ Each has a before/after picture; the path is under *Details*.
 - **Real or drawing:** Real. That way is blocked whenever the cooler is out.
 - **Choices:** (a) round the cooler on the side of the power panel; (b) move the cooler about 450mm toward the cargo doors: its duct then slants across to the inlet and gets longer.
 - **Recommendation:** (a). The solar sockets are right above that side, so the cables pass 56mm clear of the cooler and go straight up the wall.
-- **Cable length:** about 4.3, 3.6 and 3.5m for the three panels, 11.4m for each of the two 40ft (12.2m) cables. Cut to these lengths, not in three equal pieces of 4.06m: the first would be too short.
+- **Cable length:** 4.3, 3.6 and 3.5m for the three panels stand: 11.4m for each of the two 40ft (12.2m) cables, 0.8m left over. Cut to these lengths, not in three equal pieces of 4.06m: the first would have only 0.3 to 0.4m of slack.
+- **Checked with the panels' own leads:** the datasheet (`eng-specs/RSP200DC-G1_Datasheet.pdf`) draws the junction box in the middle of one short end, with 700mm leads leaving it about 130mm from that edge (scaled off the drawing). After the leads, the cables need:
+
+| Panel | Junction box at the high edge | Junction box at the low edge | Cut length | Slack |
+|---|---|---|---|---|
+| 1 | 3.70m | 3.74m | 4.3m | 0.6m |
+| 2 | 3.03m | 3.31m | 3.6m | 0.3 to 0.6m |
+| 3 | 2.92m | 3.24m | 3.5m | 0.3 to 0.6m |
+
+- **Which way up:** either works; the high edge is better, with more slack and the joints off the ground. Shorter cuts would save nothing, as the cable comes in 40ft lengths.
+- **In-line fuse:** it plugs in between the panel's + lead and the cable, so it only adds reach. Its length is not published, so none is counted.
 - **Follows from it:** the parts list's cut lengths, and one line in the operating manual where the panels are plugged in (step 1.5.2).
 - **To buy:** None.
-- **Not checked yet:** the length of the panels' own leads, which adds to the reach.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/93-solar-cables-cooler.png`
 - **Now:** nothing changed.
 
 ### 94. Fuse box: the cable entries
 
-- **Problem:** The parts list calls for sealed glands where cables enter the box, but no sheet shows a hole. As drawn, several cables are too close for that. The battery − and inverter − cables enter 14mm apart and their glands need about 25mm; the four ceiling circuits enter 6mm apart and need about 16mm.
-- **Real or drawing:** Real: the holes cannot be drilled where the cables are drawn.
-- **Choices:** (a) move the crowded cables apart, a gland each; (b) one slot per wall with a rubber strip round all the cables: nothing moves, but the box is no longer sealed against splashes.
-- **Recommendation:** (a). On the right-hand wall inverter + goes up 5mm and inverter − down 18mm. On top the four ceiling circuits stand 18mm apart and the F relay wire moves 7mm. In the bottom the two pump wires, C1 and C2, move 3mm each and the shore charger's lead 7mm. A new sheet view gives every hole its place and size.
-- **Goes with 66,** which moves the box and the battery cable; build them together.
-- **To buy:** probably two larger glands (PG21, for 13 to 18mm cable) for the battery − and main feed cables. The small ones come from the kit in the list.
-- **Not checked yet:** what sizes the kit holds; the moved wires against the parts inside the box; and the height above the box. A gland stands about 25mm out, and the ceiling cables are drawn turning 7mm above it. I check all three before building.
-- **Source for the gland sizes:** [Hammond 1427NCG table](https://www.tme.eu/Document/adfb237419040f1b23a4b489d1ea9b47/1427ncg.pdf), [PG gland spanner sizes](https://www.farnell.com/datasheets/2904538.pdf).
+- **Problem:** The parts list calls for sealed glands where cables enter the box, and no sheet shows a hole. I checked the glands against the parts round them, with the box where it is and where 66 puts it. They fail in both places:
+    - **Floor:** the wire ends under the fuse block sit 5mm above the floor. A gland's nut is 5.5 to 6.7mm thick and 22mm across its corners, and the wires are 13mm apart.
+    - **Left-hand wall, as you face the box:** the battery − cable needs a 34mm long gland outside. That leaves 25mm for a bend that needs about 70mm. Turning the gland round, nut outside, leaves about 45mm.
+    - **Top:** the smallest gland stands about 21mm high, and the ceiling cables turn 7mm above the box. They could turn 30mm higher, but that does not help the other two sides.
+- **Real or drawing:** Real: the box cannot be wired with glands.
+- **What the gland kit holds:** 38 glands: 18 of 1/4in, 10 of 3/8in, 8 of 1/2in and 2 of 3/4in NPT. Together they take cables of 2.5 to 17.8mm ([listing](https://www.amazon.com/MAKERELE-NPT-Waterproof-Adjustable-Connectors/dp/B08R84YJ7X)). So the sizes were right; the room is missing.
+- **Choices:** (a) a rubber grommet in every hole, with a bead of sealant round the cable; (b) glands, with a larger box or the fuse block and busbars rearranged; (c) one slot per side with a rubber strip.
+- **Recommendation:** (a). A grommet stands only about 3 to 4mm proud. The box stands indoors, behind the electrical panel's side boards, so it needs to keep out splashes and dust, not water under pressure. It no longer counts as IP65; the parts list would say so.
+- **What moves:** the four ceiling circuits on top, by 15, 3, 8 and 20mm, to 18mm apart, and they turn 3mm higher. Inverter − goes 10mm down. The charge line from its fuse to the busbar stays inside the box: today it leaves through the top and comes back in, right above the busbar, where no grommet fits. That saves two holes. Everything else stays.
+- **Checked:** every grommet and moved wire against the parts inside and the cables round the box, with the box in both places. Nothing touches, once the solar and 120V cables have moved out as 66 has it. The tightest gaps are about 1mm between neighboring grommets.
+- **Goes with 66,** which moves the box and the solar cable out of the way of circuit F; build them together. A new sheet view gives every hole its place and size.
+- **To buy:** None if the grommet kit in the list fits. Its listing gives eight sizes, 1/4 to 1in, but not whether that is the hole or the bore. Needed bores: 15.5mm (2), 10mm (1), 8mm (3), about 5 to 6mm (6) and 4mm or less (5). Measure the kit before drilling. The glands ($18.98) would have no use in this box.
+- **Assumed:** the grommets' outside sizes, 10 to 28mm across.
+- **Found on the way:** the thick main feed cable is drawn with bends it cannot make (E90). That needs a new route under the box, which I will bring as options together with 66.
+- **Sources:** gland sizes [Heyco](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6749/3460.pdf); 1/4in nut [Ferrules Direct](https://www.ferrulesdirect.com/products/nptl14); small gland height from the PG-7 cord grip in the parts list, [McMaster 69915K47](https://www.mcmaster.com/69915K47/), as the kit's own is not published.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/94-fuse-box-glands.png`
+- **Now:** nothing changed.
+
+### 95. Power panel: joining the solar cables
+
+- **Problem:** Inside the power panel three + cables come off the solar sockets and one goes on to the solar switch; the same for −. The drawings show two bare wires where they meet (E88). No part in the list does this job.
+- **Real or drawing:** Real: a part has to be bought.
+- **What it must do:** for + and for −, each:
+
+| | Needed |
+|---|---|
+| Terminals | 4: three cables in, one out, all 10 AWG |
+| Current | 32A: three panels at 6.85A short-circuit is 20.6A, times 1.25 twice, the usual solar margins |
+| Voltage | 41V DC, the panels' open-circuit voltage at −10°C |
+| Cover | Insulated base and a cover: these cables are live whenever the sun shines |
+| Room, + side | 43 × 194mm |
+| Room, − side | 39 × 234mm |
+| Depth | up to 88mm to the hood, less the cables |
+
+- **Choices:**
+    - (a) **Two [Blue Sea 2314](https://www.bluesea.com/products/2314/Common_100A_Mini_BusBar_-_5_Gang_with_Cover) busbars:** five #8 screws, 100A, 48V DC, clear cover included. 107 × 22mm ([size](https://www.fisheriessupply.com/blue-sea-systems-minibus-100-ampere-common-buses-with-cover/2314)).
+    - (b) **Two [WAGO 221-615](https://aurora2.versantus.co.uk/sites/default/files/221-615.pdf) lever connectors:** five wires up to 10 AWG, 41A, 450V, 37 × 21 × 10mm. Small and closed, but they need a holder, and I could not confirm the US rating.
+    - (c) **A [Renogy 3-to-1 connector pair](https://www.renogy.com/collections/all-products/products/3-to-1-solar-branch-connectors-mmmf-fffm-pair):** 50A, 1,000V, plugs straight onto the sockets' inner ends. No size is published, so I cannot say it fits.
+    - (d) No new part, all three cables on to the switch: works for +, but the − cables end at the charger's single clamp, which is not meant for three.
+- **Recommendation:** (a), one busbar beside each row of sockets. Both fit in the model without touching anything. It is the same make as the busbars in the fuse box, with ring ends that hold when the container is trucked. Its 48V limit leaves 7V over the coldest case.
+- **Still open:** the busbar's height is not published in what I could read, though 88mm is ample. Its four M5 mounting screws go through the outside plate and need sealing washers.
+- **To buy:** two busbars, price to confirm; four M5 screws, nuts and sealing washers; eight ring ends from the 25-pack in the list (`ring-term-8-12awg`), once its count is checked.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/95-solar-joining-part.png`
 - **Now:** nothing changed.
 
 ## Errors found in today's drawings and models
@@ -1147,8 +1191,10 @@ The fixes belong on `tidy-up`.
 | E85 | `generate_electrical_model.py`, `solar_array()` | The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
 | E86 | `overview` model | The cooler and its cord are in it twice, in the same place: once with the electrical parts, once with the duct |
 | E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
-| E88 | Solar cables inside the power panel | **Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them; one has to be picked** |
+| E88 | Solar cables inside the power panel | Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them: decision 95 |
 | E89 | Solar + cable, power panel to the switch | Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable |
+| E90 | Main feed, main switch to the fuse box (2/0 cable) | Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that.** Its maker gives no limit; a [similar, very flexible cable](https://nassaunationalcable.com/products/2-0-awg-1-cores-h01n2-d-bare-copper-polychloroprene-flexible-welding-cable-4702101) asks for 7.5 times its thickness when fixed, and the [most flexible kind](https://nassaunationalcable.com/en-ca/products/2-0-awg-1-core-h01n2-e-extremely-flexible-bc-polychloroprene-welding-cable-4712101) 5 times, about 78mm. Needs a new route, with 66. The other 2/0 cables need the same check, and so does the 70mm assumed in 66 |
+| E91 | Pump wires C1 and C2, fuse box to the pump switch | Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
 
 ## What is done
 

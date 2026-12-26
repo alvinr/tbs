@@ -54,29 +54,29 @@ Each has a before/after picture; the path is under *Details*.
 | 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | Y |
 | 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | Y - but the bolt has to secure through the plate bewlo it not just the flange? |
 | 73 | Hinged panel: inside center skin (from 43): how to fix it? | Built with 42 rivets and a sealant bead, rivets drawn closed. **One question left: OK with the top 8 rivets 66mm lower, into the drum cage's rail? I recommend yes** | Y - however, the rivet was not shown closed, assume it will be |
-| 74 | E-stop link and the two solar cables: they run through each other's clip blocks | Solar − moves down under the hood; the E-stop link comes up beside the solar charger and in at the hood's open bottom |  |
-| 75 | Fan A's cable: runs into the backboard's top edge and a clip block | It comes down inside the cable riser; no clip moves |  |
-| 76 | Walkway arm back plates: 7mm into the lower tote pallets | Cut them 2in wide, flush with the post |  |
-| 77 | Upper near board's lower brackets: 5mm into the Blue #1 pallet | Move the pair up 175mm |  |
-| 78 | Slot strip (from 55): runs 4mm over the transport eye | Notch its lower edge round the eye |  |
-| 79 | Blue supply pipe along the tray: its five wall clips sit 3mm past the tray rim's face | Move the pipe and clips 5mm toward the wall |  |
-| 80 | Neighboring pipe clips: in eight places their wood blocks overlap, and in ten a screw sits behind the next pipe | One shared block per pair, with the left clip turned round |  |
-| 81 | P-03 and P-05 switch cables: their clips overlap 4mm | Set one clip 20mm higher |  |
-| 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
-| 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
-| 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
-| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm up from the floor line, end beam 10mm off the wall, panel corners cut. New question G: thicker outside plates, 3/8in and 1/2in |  |
-| 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Cut that corner off behind the casting and close it with a diagonal rail, once the casting is measured |  |
-| 87 | Hinged panel: its top corners are 4mm up into the castings at the cargo doors, and the header plate runs into them | Notch the header plate, stop the corner parts 10mm lower, move two bolts 14mm |  |
-| 88 | Totes: the brackets for the front bars are on the frame first, and no tote fits between them | Screw the corridor-end brackets on after the totes, six screws each; wall hangers after the totes too |  |
-| 89 | Film fully back: its two top corners run 18mm into the container's top side rail | Measure the rail first; if it is as assumed, set the four back stops 24mm forward |  |
-| 90 | Film plane: its tightest combined poses run into the filters and pipes on the pinhole wall | Lower limits when the right side comes toward the pinhole |  |
-| 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm |  |
-| 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening |  |
-| 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side |  |
-| 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 |  |
+| 74 | E-stop link and the two solar cables: they run through each other's clip blocks | Solar − moves down under the hood; the E-stop link comes up beside the solar charger and in at the hood's open bottom | Y |
+| 75 | Fan A's cable: runs into the backboard's top edge and a clip block | It comes down inside the cable riser; no clip moves | Y |
+| 76 | Walkway arm back plates: 7mm into the lower tote pallets | Cut them 2in wide, flush with the post | Y |
+| 77 | Upper near board's lower brackets: 5mm into the Blue #1 pallet | Move the pair up 175mm | Y |
+| 78 | Slot strip (from 55): runs 4mm over the transport eye | Notch its lower edge round the eye | Y |
+| 79 | Blue supply pipe along the tray: its five wall clips sit 3mm past the tray rim's face | Move the pipe and clips 5mm toward the wall | Y |
+| 80 | Neighboring pipe clips: in eight places their wood blocks overlap, and in ten a screw sits behind the next pipe | One shared block per pair, with the left clip turned round | Y |
+| 81 | P-03 and P-05 switch cables: their clips overlap 4mm | Set one clip 20mm higher | Y |
+| 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring | Y |
+| 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip | Y |
+| 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel | Y |
+| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm up from the floor line, end beam 10mm off the wall, panel corners cut. New question G: thicker outside plates, 3/8in and 1/2in | Y |
+| 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Cut that corner off behind the casting and close it with a diagonal rail, once the casting is measured | Y |
+| 87 | Hinged panel: its top corners are 4mm up into the castings at the cargo doors, and the header plate runs into them | Notch the header plate, stop the corner parts 10mm lower, move two bolts 14mm | Y |
+| 88 | Totes: the brackets for the front bars are on the frame first, and no tote fits between them | Screw the corridor-end brackets on after the totes, six screws each; wall hangers after the totes too | Y |
+| 89 | Film fully back: its two top corners run 18mm into the container's top side rail | Measure the rail first; if it is as assumed, set the four back stops 24mm forward | Y |
+| 90 | Film plane: its tightest combined poses run into the filters and pipes on the pinhole wall | Lower limits when the right side comes toward the pinhole | Y |
+| 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm | Y |
+| 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening | Y |
+| 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side | Y |
+| 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 | Y |
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 | 2314 (sheet on file) |
-| 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar |  |
+| 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar | Y |
 
 ### Adopting build123d
 

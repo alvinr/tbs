@@ -13,7 +13,7 @@ residual gaps.
 
 It covers the 12 V DC power system (solar → MPPT → LiFePO4 → distribution → loads),
 its interaction with the conductive enclosure and the wet zones, and the **two AC
-interfaces** — the external shore-power charger and the dedicated **Circuit-E cooler
+interfaces** — the shore-power line to the charger and the dedicated **Circuit-E cooler
 inverter** (12 V→120 V; isolation/GFCI design in [electrical §7.6](electrical-report.md#ac-safety)).
 It does **not** re-derive the power budget or component selection — see the
 [Electrical Report](electrical-report.md).
@@ -44,11 +44,14 @@ threshold for DC, which is itself far higher than for AC ([IEC/TS 60479-1 body-c
 effects](https://webstore.iec.ch/publication/62920)). **You cannot get a dangerous
 shock from the 12 V system, even standing in chemistry.**
 
-**The one exception — Circuit E.** A single 12 V→120 V pure-sine inverter powers the
+**The first exception — Circuit E.** A single 12 V→120 V pure-sine inverter powers the
 *outdoor* evaporative cooler; its 120 V AC output **is** a real shock hazard. It is the
 *only* AC originating inside the box, kept off the 12 V distribution and contained by a
 GFCI + single-point-bonding design ([electrical §7.6](electrical-report.md#ac-safety)) —
-assessed as **Hazard #6** below. Everything *else* in the container is 12 V ELV.
+assessed as **Hazard #6** below.
+
+**The second — shore power.** While the shore cord is plugged in, site 120 V AC runs from the inlet on the
+power panel to the charger on the electrical board: **Hazard #5**. Everything *else* in the container is 12 V ELV.
 
 So for the 12 V system the hazard model shifts from **electrocution → fire / arc /
 corrosion / thermal**.
@@ -92,7 +95,7 @@ gap is now **closed** by the §5 controls.
 | 2 | **Corroded wet-zone connections** | Developer/fixer vapor + condensation attacks unsealed terminals → high-resistance joints (heating) or intermittent faults. The 5 Shurflo pumps live in the wet IBC corridor / tray end | Med | High | IP65 enclosure (clean side only) | **Anderson Powerpole — not sealed**; wire not tinned → **closed (§5 #2):** sealed IP-rated connectors + tinned wire + dielectric grease |
 | 3 | **Battery busbar arc-flash** | 200 A+ available; a dropped wrench arcs, throws molten metal, burns | High | Low | Fusing limits duration | **No terminal covers**; no insulated-tool note → **closed (§5 #3):** terminal covers + insulated-tool rule |
 | 4 | **Battery thermal / venting** | Cells can vent under BMS failure / overcharge / abuse; container reaches 60 °C, and the BMS blocks charging above 55 °C (mid-day charge lock-out) | High | Low | LiFePO4 (very stable), 60 °C rating, BMS | Charge lock-out > 55 °C → **closed (§5 #4):** thermal siting — low/shaded/cooled-air (§5.2); confirm < 55 °C at commissioning |
-| 5 | **Shore-power AC** | Grid AC feeds the exterior charger only — but the *site supply* and any extension cord are a genuine electrocution hazard | High | Low | AC kept exterior (IP65 charger); never distributed inside | Depends on site RCD/GFCI + the ELV-boundary rule → **managed (§5 #5 / §6):** exterior-only AC, site-RCD rule, commissioning check |
+| 5 | **Shore-power AC** | Grid AC runs from the power panel's inlet to the charger on the electrical board inside; that line, the *site supply* and any extension cord are a genuine electrocution hazard | High | Low | One short line to one IP65 charger, on the dry side of the board; never distributed further | Depends on site RCD/GFCI: neither the inverter's GFCI nor an E-stop acts on it → **managed (§5 #5 / §6):** site-RCD rule, shore cord out to make it dead, commissioning check |
 | 6 | **Circuit-E cooler inverter (120 V AC)** | The only interior-derived AC: a 12 V→120 V inverter feeds an outdoor, water-wetted cooler beside the grounded steel box — a line-to-metal shock path | High | Low | Separately-derived source, single-point neutral-ground bond; **GFCI** on the cooler outlet; shell/chassis/cooler equipotential bond; DC-side fuse + dedicated disconnect; transformer galvanic isolation ([electrical §7.6](electrical-report.md#ac-safety)) | → **managed (§6 / §7.6):** cooler unplugged + inverter DC-disconnect for transport; periodic GFCI trip test |
 
 ---
@@ -111,7 +114,7 @@ This report maps each gap to its control; it does not re-specify the hardware.
 | **#2** — wet-zone corrosion | Sealed IP-rated wet-zone connectors + tinned marine wire + dielectric grease; wet wiring elevated above the spill line with drip loops | elec §7.5 |
 | **#3** — busbar arc-flash | Battery terminal covers + insulated-tool rule (the bus is dead only with the battery, solar and shore feeds all off) | elec §7.5, §7.7 |
 | **#4** — battery thermal | Battery **sited low + shaded + in the cooled-air path** so it stays in the ≤55 °C charge window (the BMS blocks charging above 55 °C); commissioning temperature check | elec §5.2 |
-| **#5** — shore AC | Shore AC terminates at the exterior charger only; site RCD/GFCI rule (§6) | §6 |
+| **#5** — shore AC | Shore AC ends at the charger on the board; site RCD/GFCI rule (§6) | §6 |
 | **#6** — Circuit-E AC | Single-point neutral-ground bond + mandatory GFCI + equipotential bond + DC fuse/disconnect + transformer galvanic isolation | elec §7.6 |
 
 The #1–#3 / #5 measures were the cheap, high-value first tranche; all are now specified
@@ -121,13 +124,13 @@ and cascaded into the electrical BOM.
 
 ## 6. The ELV Boundary — the Rule That Matters Most
 
-The design holds the **12 V ELV boundary intact: no grid AC is distributed inside the container.**
-The one designed-in AC branch — the Circuit-E cooler inverter — is deliberately isolated
-and GFCI-protected (§7.6); apart from it, everything inside is 12 V ELV and this is a
+The design holds the **12 V ELV boundary: no grid AC is distributed to the loads inside the container.**
+Two AC lines are designed in. The Circuit-E cooler line is isolated and GFCI-protected (electrical §7.6); the
+shore line runs only from the power panel's inlet to the charger on the board beside it. Apart from them, everything inside is 12 V ELV and this is a
 fire-risk-management problem (fusing, isolation, sealing, bonding), not a life-safety
 electrocution one.
 
-- The shore-power AC input terminates at the **exterior** Victron charger only — no AC
+- The shore-power AC input ends at the Victron charger on the electrical board — no AC
   extension cord or generator output enters the wet interior.
 - The shore charger relies on the deployment **site's AC supply being on an RCD/GFCI-protected
   circuit**; the container adds no shore-side RCD of its own.

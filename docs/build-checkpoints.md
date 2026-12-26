@@ -187,6 +187,7 @@ These checks are written up elsewhere. Do them there and tick them here.
 | ☐ | Finished camera is light-tight, fans and cooler duct fitted | [Operating Manual §1.8](operating-manual.md#18-light-leak-inspection) |
 | ☐ | Film plane travels through its full tilt and swing | [Operating Manual §1.9](operating-manual.md#19-film-plane-tilt-swing-and-focus) |
 | ☐ | Totes fill and pumps, pipes and spray bar run without leaks | [Operating Manual §0.1](operating-manual.md#01-water-system) |
+| ☐ | Electrician checks the 120V wiring: shore inlet to charger, and inverter to cooler outlet | Before either line is first switched on: cable and boxes against the local code, grounds, and that each GFCI trips ([Electrical §7.6](electrical-report.md#ac-safety)) |
 | ☐ | Electrical commissioning, both E-stops included | [Electrical Safety §7](electrical-safety-report.md#7-commissioning-checks) |
 
 ---

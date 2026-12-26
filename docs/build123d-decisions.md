@@ -1251,46 +1251,73 @@ Two questions, 99a and 99b. Found while working out how to make the panel dead (
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-estop-wiring.png`
 - **Now:** nothing changed.
 
-### 100. Shore power: the 120V cable from the inlet to the charger
+### 100. The two 120V lines: shore inlet to charger, inverter to cooler outlet
 
-Two questions, 100a and 100b. This is E96, written out.
+Two questions, 100a and 100b. This is E96, written out. **Reworked 2026-12-26:** the first version recommended a cut extension cord as the permanent
+wiring. The electrical code does not allow that, so fixed cable in boxes is now recommended.
 
 **100a. Shore inlet to shore charger**
 
-- **Problem:** Outside is an inlet for a 120V extension cord, inside is a charger with a two-blade plug on 1.8m of cable. Nothing is drawn or listed between them. The report also calls the cooler's inverter the only 120V in the container; this is a second one, and an E-stop does not switch it off.
+- **Problem:** Outside is an inlet for a 120V extension cord, inside is a charger with a two-blade plug on 1.8m of cable. Nothing is drawn or listed between them.
 - **Real or drawing:** Real. It is mains wiring, and today whoever builds it has to invent it.
 - **Choices:**
-    - (a) A short 3-core cord on the inlet's terminals, with a molded socket on its end. The charger's own plug goes in, uncut.
-    - (b) The same, but ending in an outlet box screwed to the board. Neater, but another box, cover and cord grip.
-    - (c) Cut the charger's plug off and wire its cable to the inlet. Nothing to buy, but it alters the charger (warranty), and changing it means opening the hood.
-- **Recommendation:** (a).
-- **Route:** from the inlet down inside the hood, out through its open bottom, then forward to the inner face of the board's left side and down it. The socket sits there at Z1355 to 1430. The charger's cable goes on down, under the access panel's bottom edge and back to the charger. New cord 0.73m, charger's cable 0.78m, so 1.0m of it is spare, tied up on the same side below the socket.
-- **Cable:** 14 AWG, 3-core, outdoor type (SJOOW or SJTW, about 9.4mm thick). The site's 15A breaker protects that size; the charger itself takes about 2A.
-- **Hood edge:** the cord hangs 20mm clear of it. A push-on rubber strip on the edge, and a clip at the top of the board's side, keep it that way.
-- **Clips:** 6, on the board's left side: two for the cord, one each side of the plug joint so that it cannot shake loose, two for the charger's cable.
-- **Distance from 12V:** 37mm or more on the board's side, 19mm beside the charger, 25mm inside the hood. Both cables have their own jacket.
-- **Distance from the wet side:** the chemistry shelf stands just beyond the board's left side. That 18mm ply is the splash wall, and the cable stays on its dry side, 28mm back from the front edge.
-- **Ground and neutral (report 7.6):** the cord's ground wire goes on a bolt of the steel plate, so a fault to the steel trips the site's breaker. Shore neutral is joined to ground nowhere in the container and never touches the inverter's.
-- **GFCI:** the inverter's does not cover this line. Either the operator uses a GFCI outlet on site, or a GFCI on a short cord goes first in line and covers the extension cord too. I recommend buying one.
-- **With 99b:** that moves only the charger's 12V wires, which leave the charger the other way. This route fits both answers. The label from 99b ("shore cord out") covers this cable as well.
-- **Not known:** which end of the charger its 120V cable leaves; the datasheet does not show it. I assumed the top; from the bottom the way is shorter. And whether the listed inlet `nema-inlet` is the right one: the shop's title for B0CLDC8X5J says "5-15R outlet", which would be a socket. It must have blades (5-15P).
+    - **(a) Fixed wiring.** A box behind the inlet, 1.3m of fixed cable down the board's left side, and an outlet box beside the charger. The charger's own plug goes in, uncut.
+    - (b) A cut extension cord on the inlet's terminals, clipped down the board, with its molded socket for the charger's plug.
+    - (c) Cut the charger's plug off and wire its cable to the inlet. It alters the charger (warranty), and changing it means opening the hood.
 
-**100b. The cooler's 120V line inside**
+| | (a) Fixed cable in boxes | (b) Cut extension cord |
+|---|---|---|
+| Electrical code | Follows it | **Breaks two rules.** NEC 400.12: flexible cord may not replace fixed wiring, and may not be fastened to building surfaces ([code article](https://www.ecmweb.com/national-electrical-code/qa/article/21216469/code-qa-where-can-you-not-use-flexible-cords-and-flexible-cables)) |
+| Live terminals | In closed boxes | The inlet's screws open to the hood, beside the solar cables |
+| Damp and chemistry vapor | Cable rated for wet and corrosive places, plastic boxes, an outlet under a closed cover | A jacketed cord is fine; the plug joint hangs open |
+| Parts | 2 boxes, an outlet, a cover, cable, 2 cable connectors | 1 cord |
+| Work | Four boxes to fit over both lines; tight in the hood | Less |
 
-- **Problem:** The parts list makes this line from loose 12 AWG red and black wire. There is no ground wire in it, and report 7.6 depends on one.
-- **Recommendation:** the same 3-core cord, plugged into the inverter's GFCI outlet and wired to the cooler outlet's three screws. It keeps its drawn route. **Not checked yet:** room for a plug at the inverter.
+- **Recommendation:** (a). The report bases this circuit's safety on the same code, so I can't recommend against it here.
+
+**100b. Inverter to cooler outlet**
+
+- **Problem 1:** The parts list makes this line from loose 12 AWG red and black wire: no ground wire, which report 7.6 depends on, and no jacket.
+- **Problem 2, new (E99):** The drawings start this line at the inverter's top. The maker's drawing has the 120V outlet at the other end. With the DC terminals up, as mounted, **the outlet faces down, 65mm above the walkway.** Only a flat plug fits there.
+- **Choices:**
+    - **(a) Fixed wiring.** A short cord with a flat plug from the inverter up to an inlet box on the board's right side; from there the same fixed cable, on today's route, to a box behind the cooler outlet.
+    - (b) An extension cord, cut, all the way from the inverter to the cooler outlet. It breaks the same two rules.
+- **Recommendation:** (a). The inverter has only a plug outlet, no terminals, so something must plug in. In (a) that is a whole, uncut cord 0.6m long, not fastened to anything.
+
+**The fixed wiring (a), both lines**
+
+- **Cable:** 14/2 with ground, type UF-B. It is allowed in wet and corrosive places ([code article](https://www.ecmweb.com/national-electrical-code/qa/article/21173416/code-qa-permitted-uses-of-uf-cable)); ordinary house cable (NM-B) is for dry rooms only. It is flat, 4.3 × 10.7mm ([Southwire](https://www.southwire.com/wire-cable/building-wire/uf-b-copper-cable/p/13057501)). Wires in a 1/2in plastic conduit are also allowed, but 21mm thick: they do not fit today's cable routes.
+- **Boxes:** 4 plastic one-gang boxes, 115 × 71 × 58mm (Carlon E980DFN). At every box a connector clamps the cable; the ground wire goes on every device.
+- **Shore line, 1.25m:** out of the inlet's box, down past the cooler outlet's box, out of the hood's open bottom, then to the inner face of the board's left side and down it to the outlet box at Z675 to 817, beside the charger. Nearest part 5.7mm (a hood rod). The chemistry shelf is on the other side of that 18mm ply.
+- **Cooler line:** from the inlet box on the board's right side, over the inverter at Z490 to 605, across to today's route. Nearest part 5.7mm.
+- **Room in the hood:** the two boxes fit side by side behind the plate, 58mm deep of the 88mm there is. It is tight: 1.4mm under the hood's top. The solar + cable's clip is in the way of the cooler outlet's box and must move down about 10mm.
+- **Ground and neutral (report 7.6):** the shore line's ground goes on a bolt of the steel plate. Shore neutral is joined to ground nowhere in the container and never touches the inverter's.
+- **GFCI:** at the site end, as before. The inverter's own does not cover the shore line. The operator uses a GFCI outlet on site, or a GFCI on a short cord goes first in line and covers the extension cord too. I recommend buying one.
+- **Not known:** whether a portable container counts as a structure under the code, and what your county asks for, is for an electrician to say. **"Electrician checks the 120V wiring" is now on the build checkpoints.**
+- **Also not known:** which end of the charger its cable leaves. With the outlet right beside it, it reaches either way.
+
+**The inlet**
+
+- The listed `nema-inlet` (Amazon B0CLDC8X5J) is titled "5-15R outlet", which would be a socket. It must have blades.
+- **I suggest Leviton 5278-CWP instead**, sold by its maker as a 5-15P male inlet ([Leviton](https://leviton.com/products/5278-cwp), with a dimensioned drawing).
+- **Depth fits:** 26.8mm proud of the plate, 42mm allowed. Behind the plate it needs 42.1mm.
+- **The opening does not fit as drawn:** it needs a round 48mm hole and four screws, 47.6 × 82.6mm apart, not a 55 × 45mm cut-out. Its cover is 72 × 116mm. Upright it would hit the cooler outlet's cover, so it goes **on its side**, moved 10mm toward the hood's edge and 7.5mm up. That leaves 15mm to the cooler outlet's cover and 5mm to a hood nut.
 
 **Both**
 
-- **To buy:**
-    - 1 × 15ft outdoor extension cord, 14 AWG 3-core, plug 5-15P, socket 5-15R. Cut in two: socket end 0.95m for the shore inlet, plug end 2.25m for the cooler outlet.
-    - 1 × GFCI on a short cord, 15A 120V, 5-15P to 5-15R, outdoor type.
-    - 1 × outdoor extension cord for the site, 14 AWG 3-core, 25ft or longer. None is in the parts list.
-    - 1 more 25-pack `conduit-support-clips` ($8.75): the 50 we have are all used.
-    - 0.4m push-on rubber edge strip for 1.5mm sheet.
-- **If you say Y:** I also need the inlet's listing checked, and a photo of the charger showing where the cables leave it if you already have one.
+- **To buy for (a):**
+    - 1 × 50ft roll 14/2 UF-B with ground.
+    - 4 × one-gang PVC box, 1/2in hub, Carlon E980DFN or equal.
+    - 4 × 1/2in cable connector for flat 14/2 UF-B, watertight, nonmetallic.
+    - 2 × Leviton 5278-CWP inlet (one replaces `nema-inlet`).
+    - 1 more `cooler-ac-outlet` ($5.43) and 1 more `cooler-ac-cover` ($19.08), for the charger's outlet.
+    - 1 × 2ft cord, 14 or 16 AWG 3-core, flat angled plug 5-15P to socket 5-15R.
+- **To buy either way:** 1 × GFCI on a short cord, 15A 120V, outdoor; 1 × outdoor extension cord for the site, 14 AWG 3-core, 25ft or longer.
+- **To buy for (b) only:** 1 × 15ft outdoor extension cord to cut, 1 more 25-pack `conduit-support-clips` ($8.75), 0.4m rubber edge strip.
+- **With 99b:** that moves only the charger's 12V wires. This route fits both answers.
+- **Checked:** boxes, cable and plug space against today's drawn parts. **Not checked:** the lids' swing, and the boxes against the makers' own drawings.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/100-shore-cable.png`
-- **Now:** nothing changed.
+- **Now:** nothing built. Report 7.6 and the safety report say what is true of today's design.
 
 ## Errors found in today's drawings and models
 
@@ -1399,6 +1426,7 @@ The fixes belong on `tidy-up`.
 | E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too. Decision 100 |
 | E97 | Solar array labels, electrical Sheets 1, 6 and 7 | **Fixed.** Said 12V and 30A. The panels are 24V-class and give 20.6A together. Now both come from one place |
 | E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
+| E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. Decision 100b |
 
 ## What is done
 

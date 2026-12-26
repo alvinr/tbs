@@ -52,7 +52,7 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 | F | White LED strip ×4 (general lighting) | ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W | Non-operational periods only |
 | **Total peak (all on)** | | **<!-- BEGIN energy:peak-w -->393<!-- END energy:peak-w -->W** | Not all simultaneous |
 
-> **Circuit E is the only AC load.** The cooler is a commodity 120V AC swamp cooler driven by a dedicated 12V→120V pure-sine inverter; its <!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac --> W AC draw is **<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W on the 12 V battery bus** (÷0.88 inverter efficiency). See [§7.6 AC Isolation & Safety](#ac-safety) for the grounding/GFCI design.
+> **Circuit E is the only 120V load the battery feeds.** The cooler is a commodity 120V AC swamp cooler driven by a dedicated 12V→120V pure-sine inverter; its <!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac --> W AC draw is **<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W on the 12 V battery bus** (÷0.88 inverter efficiency). See [§7.6 AC Isolation & Safety](#ac-safety) for the grounding/GFCI design.
 
 ### 3.1 Energy & Autonomy (summary)
 
@@ -286,11 +286,11 @@ Interior elevation of the pinhole wall face, looking from inside the container. 
 
 ### 7.5 Circuit Protection & Electrical Safety
 
-This is a 12 V DC (extra-low-voltage) system whose **only** 120 V AC element is the
-dedicated cooler inverter (Circuit E, §7.6); everywhere else the dominant electrical
+This is a 12 V DC (extra-low-voltage) system with two 120 V AC lines: the cooler's, from its
+inverter (Circuit E), and the shore line to the charger (both §7.6); everywhere else the dominant electrical
 hazard is **DC short-circuit / arc / fire**, not shock — see the dedicated
 [Electrical Safety Report](electrical-safety-report.md) for the full hazard assessment.
-The 120 V AC cooler branch introduces a genuine **shock** hazard that is contained by the
+The 120 V AC lines carry a genuine **shock** hazard, contained by the
 isolation/GFCI/bonding design in §7.6. The following protective measures are part of the build:
 
 - **Emergency cut-off — two E-stops (inside + outside)** — a magnetic-latch battery
@@ -328,13 +328,18 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
   to the battery-negative reference (6 AWG), in addition to the shell bond in §7.3, so any
   positive-to-metal fault clears cleanly through a fuse.
 
-### 7.6 Circuit E — AC Isolation & Safety {#ac-safety}
+### 7.6 120V AC — Isolation & Safety {#ac-safety}
 
-Circuit E is the system's **only** 120 V AC branch: a dedicated 12 V→120 V pure-sine
-inverter (**Victron Phoenix 12/375, GFCI version**) powering one outdoor, water-wetted
-evaporative cooler beside a grounded steel box. That combination — lethal AC + a wet
-appliance + a conductive enclosure — is a real **shock** hazard, contained by five
-code-anchored rules:
+Two separate 120 V AC lines run inside the container, and nothing joins them:
+
+- **Circuit E, the cooler.** A 12 V→120 V pure-sine inverter (**Victron Phoenix 12/375, GFCI
+  version**) powers one outdoor, water-wetted evaporative cooler beside a grounded steel box.
+- **The shore line.** Site power, when it is plugged in, from the inlet on the power panel to the
+  shore charger on the electrical board (§5.3).
+
+Lethal AC, a wet appliance and a conductive enclosure together are a real **shock** hazard,
+contained by five code-anchored rules. They are written for Circuit E; what applies to the shore
+line follows them.
 
 1. **Single neutral-ground bond (one source).** The NEC permits exactly one
    neutral-to-ground bond in a system. The inverter is treated as a **separately derived
@@ -353,13 +358,18 @@ code-anchored rules:
 4. **DC-side protection + positive isolation.** The inverter's 12V feed is fused off the
    (+) busbar on the backboard (40A ANL, 8 AWG, ~1 m) with a **dedicated DC disconnect**, so the entire AC
    subsystem is hard-isolated whenever the cooler is not running — which is most of the time.
-   The external E-stop (§7.5) also kills it with everything else.
+   **An E-stop does not replace this disconnect.** It opens only the battery's contactor (§7.5); the
+   inverter hangs on the (+) busbar, so on solar or shore power it can keep running.
 5. **Galvanic isolation vs. bonding — by design.** A transformer pure-sine inverter already
    isolates the AC live/neutral conductors from the 12V battery side; rules 1–3 deliberately
    bond only the **safety grounds** to one point. Isolation (of the current-carrying
    conductors) and single-point bonding (of the grounds) are complementary, not in conflict.
 
-**No site earth required.** The shock protection above comes from the inverter's single neutral-ground bond + the GFCI + the equipotential bonding — the fault current returns through the *bonding* (rule 3), not through the earth — so the system is fully protected **on any surface, soil or concrete**, with no ground rod driven. The optional 8-ft earth stake (§7.3) only adds a supplementary site earth when the container sits on soil.
+**The shore line.** Its neutral is joined to ground at the site's supply and nowhere in the container. The
+inverter's GFCI does not cover it, and neither E-stop switches it: it is dead only when the shore cord is out.
+It therefore takes a GFCI-protected supply outside ([Operating Manual §1.5](operating-manual.md)).
+
+**No site earth required.** Circuit E's shock protection comes from the inverter's single neutral-ground bond + the GFCI + the equipotential bonding — the fault current returns through the *bonding* (rule 3), not through the earth — so the system is fully protected **on any surface, soil or concrete**, with no ground rod driven. The optional 8-ft earth stake (§7.3) only adds a supplementary site earth when the container sits on soil.
 
 The AC branch is energized only during sessions: the inverter DC disconnect isolates it
 otherwise, and the cooler cord unplugs from the in-use-covered GFCI outlet and stows inside

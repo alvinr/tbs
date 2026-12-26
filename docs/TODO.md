@@ -107,6 +107,7 @@ Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the plac
   - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family). With the coupling in hand, confirm it seats in the Ø8in stub, and the stub's real OD against the Ø210 wall hole (`EVAP_WALL_HOLE_D`; may need ~216 for the bead) before the hole is cut.
   - [ ] Flex duct: F6IFD8X300 (silver jacket) is indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.
   - [ ] Commissioning light test: cooler running in sun, duct plugged in, cyanotype strip at the box outlet in the closed container for a session — expect no exposure.
+- [ ] **Solar array ground frame** (`solar-mount-frame`; to revisit, reported from `research` 2026-12-26): the part's "ground base" has no sizes, the drawn posts run 20 to 35mm into the panels, and nothing holds the panels down in wind (about 25kg of lift per panel in a 45mph gust). Proposal on file: the three Renogy tilt kits on two 8 ft aluminum angles with six 50 lb sandbags; see decision 104 in `docs/build123d-decisions.md` on the `research` branch. If adopted: parts, costs, Electrical drawings + model, and a manual step for the bags and wind limit.
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
 - [ ] Optional: louvres (McMaster 5708N17) — re-check the through-flow with the mesh filter's pressure drop (≥10 ACH, ventilation-report §7).
 

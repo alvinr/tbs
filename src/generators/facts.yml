@@ -1413,6 +1413,10 @@ fan_b_duct_mm:
   constant: FAN_B_DUCT_DEPTH
   unit: mm
   owner: ventilation-report.md
+fp_lift_thumb_room_mm:
+  constant: FP_LIFT_THUMB_ROOM
+  unit: mm
+  owner: film-plane-mechanism-report.md
 fp_flat_min_mm:
   constant: FP_FLAT_MIN
   unit: mm

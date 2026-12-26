@@ -198,7 +198,7 @@ FP_XBAR_GAP        = 65   # film top/bottom edge → near face of the purple X b
 FP_LIFT_PIN_DX     = 9    # near dowels sit this far inboard (+X) of the rail's bottom-flange centerline (mm)
 FP_LIFT_PIN_D      = 8    # left-rail lift-out: Ø8 304 dowels, pressed in, chamfered — locate the removable section at its near end (saddle seat) (mm)
 FP_LIFT_NEAR_PIN_YD = (22, 62)  # near-end dowels in the saddle seat, from the back-plate inboard face (mm) — before the rollers' reach (Yd≈97)
-FP_LIFT_NEAR_THUMB_YD = 34  # near-end M6 thumb screw (cargo-door side, through the seat's side gusset into an M6 thread tapped in the web), from the back-plate inboard face (mm)
+FP_LIFT_NEAR_THUMB_YD = 59  # near-end M6 thumb screw (cargo-door side, through the seat's side plate into an M6 thread tapped in the web), from the back-plate inboard face (mm) — leaves a hand's room between its knob and the saddle's upper M12 (FP_LIFT_THUMB_ROOM)
 FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
 FP_LIFT_L_W        = 44   # far-joint L bracket: horizontal leg trimmed to this from the vertical leg's outer face (mm) — 0.35mm short of the rail lip
 FP_LIFT_L_YD       = (-28, 45)  # far-joint L bracket span about the cut (mm): the lap under the removable stops 10mm clear of the transport-swung leaf (strip batten, BL)
@@ -209,13 +209,13 @@ FP_LIFT_THUMB_YD   = -14  # far-joint M6 thumb screw, about the cut (mid-lap): u
 FP_RAIL_STOW_X0    = 760  # transport: both removable left-rail sections lie flat on their webs on the far walkway grating from here (clear of the purple X-slide, X<=719), bungeed down (mm)
 FP_RAIL_STOW_YD    = (2080, 2170)  # their two lanes (web edge nearest the pinhole wall), each 76mm wide — under the film frame's bottom edge (Z267), wall-bolt heads at Yd>=2346 (mm)
 FP_LIFT_NEAR_PIN_L = 20   # near dowels Ø8 × 20: pressed through the 3/8in seat, ~5.4mm proud above the bottom flange (mm)
-FP_LIFT_NEAR_LEG_T = 1/4 * 25.4   # 1/4in A36 (the door-header-plate bar's offcut) · near-end side gusset: A36 triangle in the seat/upstand corner at the cargo-door edge, welded bottom + upstand edge, inner face flush with the rail web (mm)
-FP_LIFT_NEAR_LEG_L = 100  # side gusset leg along the seat top, from the upstand face (fits the 102mm of seat) (mm)
-FP_LIFT_NEAR_LEG_H = 70   # side gusset leg up the upstand, from the seat top, before its tip is cut flat at the upstand top (FP_JOINT_TOP_H) — the thumb hole's edge sits ≥20mm from the slope (mm)
-FP_LIFT_THUMB_Z    = 21   # near thumb screw above the rail's bottom face (hole edge 21.9mm off the gusset's sloped edge) (mm)
+FP_LIFT_NEAR_LEG_T = 1/4 * 25.4   # 1/4in A36 (the door-header-plate bar's offcut) · near-end side plate: A36 rectangle FP_LIFT_NEAR_LEG_L × FP_JOINT_TOP_H standing on the seat at the cargo-door edge, welded bottom + upstand edge, inner face flush with the rail web (mm)
+FP_LIFT_NEAR_LEG_L = 100  # side plate along the seat top, from the upstand face (fits the 102mm of seat) (mm)
+FP_LIFT_THUMB_Z    = 21   # near thumb screw above the rail's bottom face (hole edge 17.7mm off the side plate's bottom edge) (mm)
 FP_LIFT_THUMB_HEAD_D = 38    # thumb screw 96016A501: plastic knob Ø38 × 12.2, M6 × 10 thread (datasheet) (mm)
 FP_LIFT_THUMB_HEAD_H = 12.2
 FP_LIFT_THUMB_L    = 10   # thread length under the knob (mm)
+FP_LIFT_THUMB_ROOM = 21   # near thumb screw: knob to the saddle's M12 wall bolt, screwed home (mm; measured on the solids, Sheet E7)
 FP_LIFT_FAR_THUMB_X = 0   # far thumb screw: vertical, up through the L's bottom leg into a tap in the rail's bottom flange, ON the flange centerline (centered on the rail once the far dowel was dropped; the Ø38 knob then covers the flange width) — hole edge ~16mm from the L's free edge, > 1.5d (mm)
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
 FP_GIB_SCREW_N     = 2    # M6×8 flat-tip set screws per gib (92605A127, the end-stop screw), through the X carriage's film-side wall onto the brass gib

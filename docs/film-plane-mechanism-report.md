@@ -116,7 +116,7 @@ Each of the **8 rail ends** anchors to the container:
 
 The container shell carries the lateral rigidity, so no cross-cage is needed. The wall is one 1.6mm corrugated sheet, so every wall through-bolt carries a steel **crush sleeve** (1in OD × 0.188in wall) that fills the corrugation hollow behind the exterior plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (the shared detail and check are in [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design)). The saddles cost ~110mm of carriage travel at each end, which the design does not need.
 
-**Right vs left.** The **right** rails (TR + BR) are **permanently fixed**: each rail end sits on its seat and two M8 flat-heads screw it down. Each **left** rail (TL + BL) is split near the pivot post: a fixed **stub** (about 220mm) stays screwed to its seat on the far wall, and the **removable section** (about 2,120mm) lifts out with no tools so the hinge panel can swing for transport. Its near end drops onto two Ø8 dowels in the saddle seat, which locate the section; its far end rests on a 304 L bracket bolted under the stub. Each end is held by one M6 thumb screw threaded into a tap in the rail. At the near end the screw goes in from the cargo-door side through a triangular side gusset welded to the saddle seat and its upstand; at the far end it comes up through the L bracket's bottom leg into the rail's bottom flange, where you can see the hole line up. The far end has no dowel.
+**Right vs left.** The **right** rails (TR + BR) are **permanently fixed**: each rail end sits on its seat and two M8 flat-heads screw it down. Each **left** rail (TL + BL) is split near the pivot post: a fixed **stub** (about 220mm) stays screwed to its seat on the far wall, and the **removable section** (about 2,120mm) lifts out with no tools so the hinge panel can swing for transport. Its near end drops onto two Ø8 dowels in the saddle seat, which locate the section; its far end rests on a 304 L bracket bolted under the stub. Each end is held by one M6 thumb screw threaded into a tap in the rail. At the near end the screw goes in from the cargo-door side through a side plate welded to the saddle seat and its upstand, its knob <!-- BEGIN fact:fp_lift_thumb_room_mm -->21<!-- END fact:fp_lift_thumb_room_mm -->mm clear of the wall bolt beside it so a gloved hand can turn it; at the far end it comes up through the L bracket's bottom leg into the rail's bottom flange, where you can see the hole line up. The far end has no dowel.
 
 ![Sheet E7 — Rail mounting and the left-rail transport lift-out](assets/film-plane-e7.png)
 
@@ -246,7 +246,7 @@ See the **[Master Shopping List, filtered to the film-plane system](master-shopp
 **Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,614<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
-*Quantities: 8 rail ends = 4 wall-seat saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 upstand + 1 gusset (5/16in plate; the seat 3/8in) + 4× M12 through-bolts; the two left saddles add a side gusset and two dowels. Hold-downs: the BR and TR rail ends and the left stubs are screwed down to their seats with 2× M8 flat-head, countersunk flush in the rail's bottom flange; the left removable sections sit on dowels with a thumb screw at each end.*
+*Quantities: 8 rail ends = 4 wall-seat saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 upstand + 1 gusset (5/16in plate; the seat 3/8in) + 4× M12 through-bolts; the two left saddles add a side plate and two dowels. Hold-downs: the BR and TR rail ends and the left stubs are screwed down to their seats with 2× M8 flat-head, countersunk flush in the rail's bottom flange; the left removable sections sit on dowels with a thumb screw at each end.*
 
 **Local SoCal metal sourcing:**
 
@@ -280,7 +280,7 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 | F6 | Hanger plate | ⅜in 304 plate with the Ø13 rod-end shank hole |
 | F7 | Corner gusset | Laser-cut ¼" 304 flat L-plate profile and drilling — the clevis mount |
 | F8 | Frame weldment | 2×2×⅛" 6061 angle frame, the 4 corner welds, member section with ACM backing |
-| F9 | Wall-seat saddle (ICP-11) | A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left seat with dowels + welded side gusset |
+| F9 | Wall-seat saddle (ICP-11) | A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left seat with dowels + welded side plate |
 | F10 | Left-rail lift-out hardware | 304 L bracket (thumb screw), far flange with its stub seat, tapped exterior plate |
 | F11 | BR combined corner plate | Plate, walkway shelf + upstand, tapped BR rail seat, exterior plate |
 | F12 | Corner clevis U | 36mm ring of 2×2×0.18in 304 tube with one wall cut off — bolt hole and base screws |
@@ -301,7 +301,7 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 
 ![Sheet F8 — Frame weldment: 2×2×⅛" 6061 angle frame, the 4 corner welds, member section + ACM backing](assets/film-plane-f8.png)
 
-![Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment, exterior plate, left seat with dowels + side gusset](assets/film-plane-f9.png)
+![Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment, exterior plate, left seat with dowels + side plate](assets/film-plane-f9.png)
 
 ![Sheet F10 — Left-rail lift-out hardware: 304 L bracket, far flange](assets/film-plane-f10.png)
 

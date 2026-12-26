@@ -83,9 +83,10 @@ Each has a before/after picture; the path is under *Details*.
 | 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | Y |
 | 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | Y |
 | 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Built your way: the beam stays where it was, and the left wall plate is cut off at the long beam's face | Lets go back to the orginal position and remove ther leg off the plats on the left side to macth the right |
-| 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Raise fan B 250mm, to 950mm above the floor; every angle the rails allow is then clear | Check the film plane frame, the slides are not the full extend of the clash in my view |
+| 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Fan B's duct 225mm deep instead of 300mm, the fan at the same height; every angle the rails allow is then clear | Check the film plane frame, the slides are not the full extend of the clash in my view |
 | 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | Y |
 | 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | Leave in to TODO to revisit - it may be there already |
+| 105 | Film rails, left side: the near thumb screw's knob sits 8mm from the wall bolt, no room for a gloved hand | Move the screw 25mm further from the wall, and make its side plate a plain rectangle | Y (2026-12-26) |
 
 ### Adopting build123d
 
@@ -1458,6 +1459,22 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/104-solar-frame.png`
 - **Now:** nothing changed.
 
+### 105. The thumb screw beside the wall bolt
+
+- **Problem:** you spotted it on film Sheet E7. On both left rails the near thumb screw's knob sat 8.2mm from the saddle's M12 wall bolt, and 1.4mm once backed out 10mm. It is worked by hand on every change to transport.
+- **Real or drawing:** Real.
+- **Approved:** the screw 25mm further from the pinhole wall, with its thread in the rail moved the same. The triangular side gusset becomes a plain plate, 100 × 50mm, same thickness.
+- **Now:** built. The knob has 21.2mm to the bolt when tight and 17.8mm when backed out 10mm.
+- **Checked:**
+    - **Panel swing:** more than 40mm past the knob and the plate.
+    - **Lifting out:** both rails lift off their dowels and come away. The upper one still clears the container's top side rail.
+    - **Film travel:** nothing touches. The rollers stop short of the screw's tip, as before.
+    - **Plate:** the hole is 17.7mm from the nearest edge. Both plates still come from the door header plate's offcut, ripped down the middle. That leaves 1.6mm for the saw cut, so use a bandsaw. If a wider cut takes a millimeter off the height, it does no harm.
+    - **Weld:** the bead along the bottom must stay flat where the knob turns. Sheet F9 says so.
+    - **Far thumb screws:** nothing within 60mm of the knob except the joint it holds.
+- **Manual:** no change to the steps; only the plate's name.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/105-thumb-screw.png`
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1570,6 +1587,7 @@ The fixes belong on `tidy-up`.
 | E101 | `generate_corridor_water_panel.py`, `tee()`; `bought.py` | **Fixed.** ½in tees were drawn Ø39 at the sockets; a real one is about Ø27.4 (the size of the ½in adapter's socket; the tee's maker prints none). At Ø39 the new trunk tee would have cut 1.5mm into the tray's rim; at its real size it clears it by 2mm |
 | E102 | `generate_walkway_model.py`; `walkway_def.py` | **Fixed with 97.** The grating's 32 hold-down clips were in the parts list and on the 2D sheets, but not in the 3D model of the whole container. The clash check could not see that 97's cover sat on four of them. The 28 that stay are drawn |
 | E103 | `generate_pinhole_water_panel.py`; `water_clips_def.py` | **One clip on the ACC-02 to BV-05 pipe hung in the air.** It was drawn at X2500 as a clip on the filter board, but the board starts at X2780. Moved to the same pipe's way down beside BV-05, at height 920mm, on a flat of the container wall with a welded stud. Fixed with 98 |
+| E104 | film Sheets E7 and F9; both 3D models | **Fixed with 105.** The near thumb screw's knob had no room for a hand beside the wall bolt |
 
 ## What is done
 

@@ -233,7 +233,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.28 — Refit the **left walkway** and the door-end near-deck lift-out.
 - [ ] 1.3.29 — Unhook the bungees and lift both **rail sections** off the far walkway grating.
 - [ ] 1.3.30 — Lower each **left removable rail section** (BL, TL) into place — near end onto the two dowels in the saddle seat, far end resting on the L bracket.
-- [ ] 1.3.31 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset; TL from a step stool on the walkway).
+- [ ] 1.3.31 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side plate; TL from a step stool on the walkway).
 - [ ] 1.3.32 — Hand-tighten each far-end **thumb screw** up through the L bracket's bottom leg (check the rail's tapped hole is lined up first; TL from a step stool on the walkway).
 - [ ] 1.3.33 — Check the film plane is square and planar to datum.
 - [ ] 1.3.34 — Lift the **drum-lock knob** and twist it into its rest notch (drum lock off).

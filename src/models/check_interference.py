@@ -885,7 +885,7 @@ _SANCTIONED_BOLT = [
     ("X-way stop set screw", None, "FLOATING",
      "M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set"),
     ("Seat thumb screw", None, "FLOATING",
-     "left-rail near-end thumb screw through the seat side gusset into the tapped web of the removable rail — outside the structural solid set"),
+     "left-rail near-end thumb screw through the seat side plate into the tapped web of the removable rail — outside the structural solid set"),
     ("Rail joint thumb screw", None, "FLOATING",
      "left-rail lift-out thumb screw up through the L bracket into the tapped bottom flange of the removable rail — rail + bracket are outside the structural solid set"),
     ("Rod end shank", "Rod end body", "EDGE",

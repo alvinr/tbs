@@ -142,7 +142,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Rail lips (¼in square 6061 bar, 4 × 8 ft + M3 flat-heads + fab, F2 Detail L) + J1 M8×20 flat-heads (split from the rail-seat M8×12 pack) | $98 | $119 | $140 |
 | 304 flat-bar Z/X cross-slides (×4) + J1 spacers + UHMW pads + gibs + way end-stop set screws | $192 | $193 | $193 |
 | McMaster 5128A63 hold-down toggle clamps (×2, BL + BR) + seat angles, lengthened M4 spindles, M4×8 seat + rack-stop screws; TR star-knob brake (2907T56 + 6mm seat + cup + disc springs) | $86 | $98 | $117 |
-| Left-rail tool-free lift-out + transport stowage (304 L brackets + welded seat side gussets, bungees, Ø8 near dowels, 4× M6 thumb screws — near into the tapped web, far up into the tapped bottom flange, 4× M6×12 flat-head into the tapped L); rail-seat screws (12× M8×12 flat-head) | $93 | $93 | $93 |
+| Left-rail tool-free lift-out + transport stowage (304 L brackets + welded seat side plates, bungees, Ø8 near dowels, 4× M6 thumb screws — near into the tapped web, far up into the tapped bottom flange, 4× M6×12 flat-head into the tapped L); rail-seat screws (12× M8×12 flat-head) | $93 | $93 | $93 |
 | Corner fab — X + Z carriages (304 bar at its stock section + slot/notch/tap + J2 weld, ×4 each), J1 spacer machining (×4), lift-out L-bracket fab (×2), rack-back stops (6061 bar + fab, ×4) | $570 | $759 | $948 |
 | Corner gusset, ¼" 304 flat L-plate (×4) — cut from one ¼ × 6in 304 flat bar, 2 ft | $88 | $88 | $88 |
 | Corner mechanism fasteners — M4×12 toggle-clamp screws (×4) + M4×8 flat-heads, one 100-pack (ACM→frame ×30, rack stops ×8, brake seats ×6) + J5 gusset→frame M6×10 flat-head + M6 flush nut (×16) | $41 | $41 | $41 |

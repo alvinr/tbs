@@ -184,7 +184,7 @@ def saddle(c, wall, P, J, on, liftout=False):
     if not liftout:
         bolt_row(J, [(x, face + s * (pt + y), top + w) for y in t.FP_BR_SEAT_SCREW_YD], f"{c.tag} seat screw", "92125A280", "fp-br-rail-screw", (0, 0, -1), [rail_key], w, g + "seat", moves=False)
         return
-    # the drop-in end: two dowels stand in the seat, a thumb screw through the side gusset holds the rail down
+    # the drop-in end: two dowels stand in the seat, a thumb screw through the side plate holds the rail down
     pins = [(x + t.FP_LIFT_PIN_DX, face + y) for y in t.FP_LIFT_NEAR_PIN_YD]
     seat = next(p for p in P if p.key == g + "seat")
     held = next(p for p in P if p.key == rail_key)
@@ -193,9 +193,9 @@ def saddle(c, wall, P, J, on, liftout=False):
     held.solid = K.cut(held.solid, *(cyl("z", a, b, top - 1, r + 0.1, w + 2) for a, b in pins))
     for n, (a, b) in enumerate(pins):
         add(f"dowel-{n}", "Lift-out dowel Ø8", cyl("z", a, b, top - st, r, t.FP_LIFT_NEAR_PIN_L), "stainless", "fp-liftout-dowel", SS, make="bought", plain=True)
-    lt, ln, lh, y0 = t.FP_LIFT_NEAR_LEG_T, t.FP_LIFT_NEAR_LEG_L, t.FP_LIFT_NEAR_LEG_H, face + pt
-    prof = [(y0, top), (y0 + ln, top), (y0 + ln * (1 - t.FP_JOINT_TOP_H / lh), jt), (y0, jt)]
-    add("side", f"Saddle side gusset ({c.tag} near)", across("x", prof, c.wo - lt, lt), "steel", "fp-liftout-bracket-fab", ST)
+    lt, ln, y0 = t.FP_LIFT_NEAR_LEG_T, t.FP_LIFT_NEAR_LEG_L, face + pt
+    prof = [(y0, top), (y0 + ln, top), (y0 + ln, jt), (y0, jt)]
+    add("side", f"Saddle side plate ({c.tag} near)", across("x", prof, c.wo - lt, lt), "steel", "fp-liftout-bracket-fab", ST)
     J.append(Joint(f"{c.tag} near thumb screw", "96016A501", "fp-liftout-thumb-screw", (c.wo - lt, face + t.FP_LIFT_NEAR_THUMB_YD, top + t.FP_LIFT_THUMB_Z), (1, 0, 0), [g + "side"], lt, rail_key, hole=6.6, moves=False))
 
 

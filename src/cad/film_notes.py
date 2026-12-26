@@ -13,7 +13,7 @@ from tbs_constants import (FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, F
                            FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GUIDE_ARM, FP_GUIDE_PLAY_SET, FP_GUIDE_SCREW_L, FP_GUIDE_SHIM_T, FP_GUIDE_TOP_GAP,
                            FP_HANGER_BOLT_X, FP_HANGER_T, FP_HANGER_W, FP_J1_SCREW_ENGAGE, FP_J1_SCREW_L, FP_J1_SCREW_Z, FP_J1_SPACER_W,
                            FP_JOINT_RAIL_CLR, FP_JOINT_RAIL_MIN, FP_JOINT_TOP_H, FP_LIFT_L_T, FP_LIFT_L_UP, FP_LIFT_L_W, FP_LIFT_L_YD,
-                           FP_LIFT_NEAR_LEG_H, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_PIN_L, FP_LIFT_PIN_D, FP_LIFT_THUMB_HEAD_D,
+                           FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_PIN_L, FP_LIFT_PIN_D, FP_LIFT_THUMB_HEAD_D,
                            FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIP_BAR, FP_LIP_JOINT_GAP, FP_LIP_SCREW_END, FP_LIP_SCREW_L, FP_LIP_SCREW_PITCH,
                            FP_RACK_STOP_H, FP_RACK_STOP_L, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_L, FP_RACK_STOP_ZC, FP_RAIL_COPE_D,
                            FP_RAIL_COPE_YD, FP_RAIL_END_FLANGE_T, FP_RAIL_FLANGE, FP_RAIL_STOCK_LEN, FP_RAIL_WALL_T, FP_RAIL_WEB, FP_RAIL_WEB_T,
@@ -111,7 +111,7 @@ def e7():
         f"{fmt_num(PIVOT_YD)}) and sweeps the X{RAIL_X_L} rail line, so the near ~{fmt_mm(LEFT_CUT_YD - FP_SADDLE_RAIL_END)} of BOTH left rails (top + "
         "bottom) LIFTS OUT. The fixed STUB parks the corner: its end sits on a gusseted seat welded to the far-wall flange, 2× M8 flat-head down (F10).",
         "3. TOOL-FREE LIFT-OUT (both left rails). NEAR END: the removable drops onto 2× Ø8 dowels in the saddle seat and an M6 "
-        "thumb screw from the cargo-door side, through a triangular side gusset welded to the seat + upstand, ties it (F9 View D). FAR "
+        "thumb screw from the cargo-door side, through a side plate welded to the seat + upstand, ties it (F9 View D). FAR "
         "JOINT: a 304 L bracket bolted under the STUB laps under the removable's end and carries it; one M6 thumb screw up "
         "through the L's bottom leg, into an M6 thread tapped in the rail's bottom flange, ties them — no far dowel (F10). Nothing stands on the top "
         "flange (the rail brake crosses the joint) or proud inside the channel where the skate rolls. No floor post at the cut — "
@@ -282,13 +282,13 @@ def f9():
         "WALL-SEAT SADDLE (ICP-11) — 4 OFF (TR-near + TR-far right seats, View B holes; BL-near + TL-near left drop-in seats, View D):",
         "GENERAL TOL: linear ±1.0mm; hole position ±0.5mm; welds per AWS D1.1, 5mm fillet all round UNO.",
         f"1. A36 MILD STEEL, cut: back-plate {fmt_num(pw)}×{fmt_num(bph)}mm × {fmt_in(pt)} · exterior plate {fmt_num(pw)}×{fmt_num(exh)}mm × {fmt_in(pt)} · seat {sw}×{proj}mm × {fmt_in(st)} · "
-        f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats + side gusset {FP_LIFT_NEAR_LEG_L}×{FP_LIFT_NEAR_LEG_H}mm × {fmt_in(FP_LIFT_NEAR_LEG_T)} (triangle, tip cut flat at {fmt_mm(ush)}).",
-        "2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side gusset along its bottom to the seat (outer side only — the inner face stays flush for the rail web) and up its vertical edge to the upstand. Drill the 4× Ø13.5 through the back-plate and the exterior plate "
+        f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats + side plate {FP_LIFT_NEAR_LEG_L}×{fmt_mm(ush)} × {fmt_in(FP_LIFT_NEAR_LEG_T)}.",
+        "2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side plate along its bottom to the seat (outer side only — the inner face stays flush for the rail web) and up its vertical edge to the upstand. Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
         f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The two LEFT saddles sit behind the folded cargo door: 4× M12×70 countersunk (91263A945) each, Ø24 × 90° countersinks in the exterior plate, heads flush. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
         "RIGHT seats: the rail sits on the seat, end against the upstand, and 2× M8×12 A4 flat-head screw it DOWN into the seat's tapped holes. "
         f"LEFT seats (View D): no tapped holes — 2× {fmt_dia(FP_LIFT_PIN_D)}×{FP_LIFT_NEAR_PIN_L} dowels pressed up through the seat locate the removable, and the "
-        "M6 thumb screw (96016A501) through the welded side gusset into the tapped rail web holds it down — no tools.",
+        "M6 thumb screw (96016A501) through the welded side plate into the tapped rail web holds it down — no tools.",
     ]
 
 
@@ -304,7 +304,7 @@ def f10():
         f"{fmt_dia(FP_LIFT_PIN_D)} +0.006/+0.015 × {FP_LIFT_NEAR_PIN_L}, 18-8) pressed through the saddle seat (F9 View D) into {fmt_dia(FP_LIFT_PIN_D + 0.2)} holes in the removable's bottom flange (F2 Detail N).",
         f"3. THUMB SCREW (McMaster 96016A501): plastic knob {fmt_dia(FP_LIFT_THUMB_HEAD_D)} × {fmt_mm(FP_LIFT_THUMB_HEAD_H)}, M6 × {FP_LIFT_THUMB_L} — up through the bottom leg's Ø6.6 (View A; you can see the rail's tapped hole "
         f"line up before you start it) into an M6×1 tap in the removable's {fmt_mm(FP_RAIL_WALL_T)} bottom flange (F2 Detail F); its tip stops {fmt_mm(FP_RAIL_WALL_T - (FP_LIFT_THUMB_L - FP_LIFT_L_T))} under the roller "
-        "track. It is the only far fixing. The near end uses the same screw through the seat's side gusset (F9 View D). Hand-tight — no tools.",
+        "track. It is the only far fixing. The near end uses the same screw through the seat's side plate (F9 View D). Hand-tight — no tools.",
         f"4. FAR FLANGE (A36, {fmt_in(fl_t)}, 2 OFF) + EXTERIOR PLATE (A36, {fmt_in(ext_t)}, 2 OFF): same outline + 4× M12 pattern: Ø13.5 in the flange, tapped M12×1.75 THRU in the exterior plate (tap drill Ø10.2; drill the pair clamped at Ø10.2, then open the flange). M12×55 from inside, {FP_FAR_BOLT_TORQUE} N·m, no nuts. TL and BL are identical; the top edges stop {fmt_mm(FP_JOINT_TOP_H)} above the rail's bottom face, under the container's top side rail (E8).",
         f"5. STUB SEAT (A36, {FP_STUB_SEAT_L}×{FP_STUB_SEAT_W}mm × {fmt_in(FP_CORNER_SEAT_T)}) + GUSSET ({FP_STUB_SEAT_L}×{fmt_num(FP_STUB_GUSSET_H)}mm × {fmt_in(gus_t)} triangle), welded square to the flange: 5mm fillet under the seat, at its two ends and down both sides of the gusset — none on the seat's top face, where the rail sits. "
         f"The stub's end is screwed down with 2× M8×12 flat-head (as every seated rail end). AWS D1.1; zinc-rich prime. L bracket: 304, break edges, no finish.",

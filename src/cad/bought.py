@@ -285,7 +285,7 @@ def stand_in(parts, new, what, some=False):
             if not same:
                 raise RuntimeError(f"{what}: {q.name} is {far:.2f}mm from where the model has it, {K.volume(q.solid):.0f}mm³ against {K.volume(p['solid']):.0f}mm³")
             used.add(id(q))
-            p, n = p | {"solid": q.solid, "comp": q.reg}, n + 1
+            p, n = p | {"solid": q.solid, "comp": q.reg or p["comp"]}, n + 1
         out.append(p)
     lost = [q.name for q in new if some and id(q) not in used and any(p["name"] == q.name for p in parts)]
     if lost:

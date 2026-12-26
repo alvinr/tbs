@@ -370,7 +370,7 @@ def at(parts, js, yd=GY, floor=FLOOR):
 
 
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
-SWAP = {"old": r"Spray Beam |Side Poly Manifold|Water in Manifold|Manifold (Fold-Back|Figure-8|Tie)|Nozzle (Barb Neck|Body)|Carriage Wing [LR]|Wheel [LR]$|Axle (Pin 10mm|Saddle)|Cheek |Crush Tube|"
+SWAP = {"old": r"Spray Beam |Side Poly Manifold|Water in Manifold|Manifold (Fold-Back|Figure-8|Tie)|Nozzle (Barb Neck|Body)|Carriage Wing [LR]|Wheel [LR]$|Axle (Pin 10mm|Pin head|Saddle)|Cheek |Crush Tube|"
                r"Pole Mount Flange|Flange S|Ball-Joint (Housing|Stud)|Arm (M10|Adapter|Tube|Clamp)|Telescoping Pole|Pole Handle|Feed Hose|Center Feed|Zip Tie",
         "anchor": ("Spray Beam ", "beam"),
         "like": {"cl-": "Carriage Wing L", "L ": "Carriage Wing L", "cr-": "Carriage Wing R", "R ": "Carriage Wing R", "joint-": "Pole Mount Flange", "Ball-joint": "Pole Mount Flange",

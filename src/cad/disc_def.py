@@ -89,6 +89,6 @@ def build(turn=45, on_wall=True):
 
 
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
-SWAP = {"old": r"ICP-0|M6 mount hole|M6 tapped hole|Stud clearance hole|Adapter gasket|Neoprene light-seal|Pinhole aperture|Star knob",
-        "anchor": ("ICP-01B Aperture plate (3/8in)", "plate-b"), "skip": ("adapter", "wall"),
-        "like": {"plate-a": "ICP-01A", "gasket": "Adapter gasket", "washer": "Neoprene light-seal", "carrier": "ICP-02", "shim": "ICP-02", "ring": "ICP-03", "Star knob": "Star knob 1"}}
+SWAP = {"old": r"ICP-0|Wall-frame adapter|M6×\d+ mount bolt|M6 mount hole|M6 tapped hole|Stud clearance hole|Adapter gasket|Neoprene light-seal|Pinhole aperture|Star knob",
+        "anchor": ("ICP-01B Aperture plate (3/8in)", "plate-b"), "skip": ("wall",), "skip_in": {"pinhole-disc-holder": ("adapter",)},
+        "like": {"adapter": "Wall-frame adapter", "Mount": "M6×25 mount bolt 1", "plate-a": "ICP-01A", "gasket": "Adapter gasket", "washer": "Neoprene light-seal", "carrier": "ICP-02", "shim": "ICP-02", "ring": "ICP-03", "Star knob": "Star knob 1"}}

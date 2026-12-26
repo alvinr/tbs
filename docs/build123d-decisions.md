@@ -39,7 +39,7 @@ Each has a before/after picture; the path is under *Details*.
 | 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | I think we have to move the cooler duct so that the cargo doors can swing back to the container wall, since they have a secure fixing on that wall|
 | 57 | Electrical backboard to the wall (from 43): how to fix it? | Onto the flats, 18mm further in; 8 weld studs | Y |
 | 58 | Side lips to the backboard (from 43): how to fix it? | 8 screws per lip, from the back | Y |
-| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | Cross-member built your way. **One question left: fascia clips (A) in the front corners, all screws turned from the room, or (B) behind it? I recommend A** | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket|
+| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | Cross-member built your way. Fascia: 4 clips in the front corners, all screws turned from the room; built with 65 and 94 | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket. Fascia: A, clips in front |
 | 60 | Battery shelf (from 43): how to fix it? | Steel angle under two edges | Y |
 | 61 | Battery packs (from 43): how to fix it? | One cam strap round each | Y |
 | 62 | Inverter (from 43): how to fix it? | Its own four feet, 4 screws | Y |
@@ -53,7 +53,7 @@ Each has a before/after picture; the path is under *Details*.
 | 70 | Power-panel cover hood (from 43): how to fix it? | 4 lengths of M6 rod, welded on | maybe - does it need to be welded, or can it be just bolted through? |
 | 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | Y |
 | 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | Y - but the bolt has to secure through the plate bewlo it not just the flange? |
-| 73 | Hinged panel: inside center skin (from 43): how to fix it? | Built with 42 rivets and a sealant bead, rivets drawn closed. **One question left: OK with the top 8 rivets 66mm lower, into the drum cage's rail? I recommend yes** | Y - however, the rivet was not shown closed, assume it will be |
+| 73 | Hinged panel: inside center skin (from 43): how to fix it? | Built with 42 rivets and a sealant bead, rivets drawn closed; the top 8 are 66mm lower, into the drum cage's rail | Y - however, the rivet was not shown closed, assume it will be. Keep the top 8 rivets 66mm lower |
 | 74 | E-stop link and the two solar cables: they run through each other's clip blocks | Solar − moves down under the hood; the E-stop link comes up beside the solar charger and in at the hood's open bottom | Y |
 | 75 | Fan A's cable: runs into the backboard's top edge and a clip block | It comes down inside the cable riser; no clip moves | Y |
 | 76 | Walkway arm back plates: 7mm into the lower tote pallets | Cut them 2in wide, flush with the post | Y |
@@ -621,8 +621,8 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). 8 clips cut from 1×1×3/16in angle, 50mm long and tapped M6, each on the lip's inside face with 2 #14 × 3/4in screws (`pclip-screws`). M6×25 pan-head screws (`panel-machine-screws`) go through the fascia and cross-member from the front, 4 each.
 - **Load:** A 200N pull on a switch handle is 50N per screw.
 - **To buy:** None: 0.4m of 1×1×3/16in angle from the listed 60in stick (`bracket-angle-stock`), which has over 0.8m spare.
-- **Now:** the cross-member is built your way: four 50mm angle clips behind it, screwed through the steel into the ply. The fascia is not built: once the panel is wired, cables and the charger block the screws behind it.
-- **To decide (fascia):** (A) recommended: 4 clips in the front corners, all screws turned from the room; the far-side lip gets 30mm deeper beside the fascia, and the fascia is cut to fit between the lips. (B) the clips behind, as first described: hidden, but the fascia could not come off once wired.
+- **Now:** the cross-member is built your way: four 50mm angle clips behind it, screwed through the steel into the ply. The fascia is not built yet.
+- **Fascia, decided:** 4 clips in the front corners, all screws turned from the room. The far-side lip gets 30mm deeper beside the fascia, and the fascia is cut to fit between the lips. Clips behind it would be hidden, but once the panel is wired, cables and the charger block their screws and the fascia could not come off.
 
 ### 60. Battery shelf
 

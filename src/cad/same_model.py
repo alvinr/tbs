@@ -27,7 +27,9 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                         ("look", r"lip screw", "the old set-in made these screws see-through with the rail")],
             "spraybar": [("only old", r"Axle Pin head", "the clevis pin is defined with its head"),
                          ("look", r"Processing Tray: ", "the old set-in gave the whole tray the color of the plastic shims"),
-                         ("label", r"FEED POLE|CENTER FEED|MANIFOLD TIES", "it points at the middle of the defined part")]}
+                         ("label", r"FEED POLE|CENTER FEED|MANIFOLD TIES", "it points at the middle of the defined part")],
+            "mini-tbs": [("look", r"Tape|Rubber band", "the old set-in gave the tape and the bands the color of the sleeve or box they sit on"),
+                         ("only (old|new)", r"^Light cone", "a true cone in place of 32 flat sides, and see-through blue: the old viewer missed its color")]}
 
 
 def facts(p, nodes):

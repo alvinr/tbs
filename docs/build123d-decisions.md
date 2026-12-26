@@ -46,7 +46,7 @@ Each has a before/after picture; the path is under *Details*.
 | 63 | Battery contactor (from 43): how to fix it? | On an 18mm block, 4 × M6 | Y |
 | 64 | Solar controller (MPPT) (from 43): how to fix it? | 4 screws into the cross-member | Y |
 | 65 | Four battery switches (pumps, inverter, PV, main) (from 43): how to fix it? | Set into the fascia, 4 screws each | Y - but the sectional diagram you showed has the screws off the switch, so check the spec of the switch|
-| 66 | Fuse box (IP65) (from 43): how to fix it? | Back to the board on washers, 4 × M6 | Y |
+| 66 | Fuse box (IP65) (from 43): how to fix it? | Back to the board on washers, 4 × M6. Its place and cables are now part of 94 | Y |
 | 67 | Upper spine to the rear panel (from 43): how to fix it? | 3 cleats, screwed | Y - but we have to check the spacing so the screws don't clash as you have shown |
 | 68 | Lower and mouth spine cleats (from 43): how to fix it? | 4 screws per cleat | Y - but we have to check the spacing so the screws don't clash as you have shown |
 | 69 | Filter board to the wall (from 43): how to fix it? | 18 weld studs on the flats | Y |
@@ -74,7 +74,7 @@ Each has a before/after picture; the path is under *Details*.
 | 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm |  |
 | 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening |  |
 | 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side |  |
-| 94 | Fuse box: the sealed cable glands in the parts list do not fit, and no sheet shows the holes | Rubber grommets with sealant, from the kit already in the list; six cables move |  |
+| 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 |  |
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 |  |
 
 ### Adopting build123d
@@ -657,7 +657,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). An 18mm plywood block behind it, held by 4 #8 × 1-1/4in screws from the back of the board. The contactor bolts to the block with 4 M6×25 pan-head screws into M6 tee-nuts (`tnut-m6`) set in the block's back. It ends up 3mm further out than drawn.
 - **Load:** The stiff 2/0 cables decide this one, not the weight, so it gets M6 bolts rather than wood screws. The drawing doesn't give the foot's hole size or thickness: check that M6 fits on delivery.
 - **To buy:** None.
-- **Now:** stopped on a clash. The block has to run to X2079 to hold the tee-nuts, and the inverter's 120V cable (X2082, 14mm thick) and one of its clips pass there. Moving that cable 10mm clears it: part of the cable routes under 66.
+- **Now:** stopped on a clash. The block has to run to X2079 to hold the tee-nuts, and the inverter's 120V cable (X2082, 14mm thick) and one of its clips pass there. Moving that cable 10mm clears it. Your Y stands; it gets built together with the cable routes in 94.
 
 ### 64. Solar controller (MPPT)
 
@@ -675,7 +675,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Cut a Ø67 hole for each switch and fix it with 4 #8 × 1in flat-head screws (`wood-screw-8x1`) and finishing washers on 55.25mm centers, 16 in all.
 - **Load:** Hand loads only. Blue Sea calls for #10 screws; #8 is a little smaller and already in the list.
 - **To buy:** None: 20 of the 100 screws used. The finishing washers are shared with the pump feet.
-- **Now:** nothing changed yet.
+- **Now:** nothing changed yet. Your Y stands; it gets built together with 94, because the large holes need today's cables moved first.
 
 ### 66. Fuse box (IP65)
 
@@ -684,9 +684,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). Bring it back to 4.8mm off the board: 3 Ø18 washers (`filter-washer`) behind each corner, with the listed M6×25 screws and tee-nuts. The washers keep the screw tips inside the board. Seal the four holes in the box.
 - **Load:** Light: a few newtons per screw.
 - **To buy:** None: 12 washers from the 100-pack.
-- **Cables (with 63 and 65):** five move together, each checked against every part. The 120V line and the E-stop link go beside the box, on the board, and the solar cable to the MPPT goes in front of them. All three run through the box today. The battery − cable goes straight up on the board, behind the main switch's stud, then steps out and turns into the box at height 1,304mm, 42mm clear of the 120V line. The inverter − lead shifts 7mm there to let it pass.
-- **Battery − bends:** drawn at a 70mm radius, about 4.5 times the cable's 15.5mm diameter. That is an assumption: the maker's sheet gives no minimum. Today's drawing bends it at 23mm.
-- **Now:** nothing changed yet; waiting for a yes to the cable routes.
+- **Now:** nothing changed yet. The fixing stands; the box's place and all its cable routes are now in 94, which replaces the earlier proposal here.
 
 ### 67. Upper spine to the rear panel
 
@@ -1048,24 +1046,55 @@ Each has a before/after picture; the path is under *Details*.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/93-solar-cables-cooler.png`
 - **Now:** nothing changed.
 
-### 94. Fuse box: the cable entries
+### 94. Fuse box and the thick battery cables
 
-- **Problem:** The parts list calls for sealed glands where cables enter the box, and no sheet shows a hole. I checked the glands against the parts round them, with the box where it is and where 66 puts it. They fail in both places:
-    - **Floor:** the wire ends under the fuse block sit 5mm above the floor. A gland's nut is 5.5 to 6.7mm thick and 22mm across its corners, and the wires are 13mm apart.
-    - **Left-hand wall, as you face the box:** the battery − cable needs a 34mm long gland outside. That leaves 25mm for a bend that needs about 70mm. Turning the gland round, nut outside, leaves about 45mm.
-    - **Top:** the smallest gland stands about 21mm high, and the ceiling cables turn 7mm above the box. They could turn 30mm higher, but that does not help the other two sides.
-- **Real or drawing:** Real: the box cannot be wired with glands.
-- **What the gland kit holds:** 38 glands: 18 of 1/4in, 10 of 3/8in, 8 of 1/2in and 2 of 3/4in NPT. Together they take cables of 2.5 to 17.8mm ([listing](https://www.amazon.com/MAKERELE-NPT-Waterproof-Adjustable-Connectors/dp/B08R84YJ7X)). So the sizes were right; the room is missing.
-- **Choices:** (a) a rubber grommet in every hole, with a bead of sealant round the cable; (b) glands, with a larger box or the fuse block and busbars rearranged; (c) one slot per side with a rubber strip.
-- **Recommendation:** (a). A grommet stands only about 3 to 4mm proud. The box stands indoors, behind the electrical panel's side boards, so it needs to keep out splashes and dust, not water under pressure. It no longer counts as IP65; the parts list would say so.
-- **What moves:** the four ceiling circuits on top, by 15, 3, 8 and 20mm, to 18mm apart, and they turn 3mm higher. Inverter − goes 10mm down. The charge line from its fuse to the busbar stays inside the box: today it leaves through the top and comes back in, right above the busbar, where no grommet fits. That saves two holes. Everything else stays.
-- **Checked:** every grommet and moved wire against the parts inside and the cables round the box, with the box in both places. Nothing touches, once the solar and 120V cables have moved out as 66 has it. The tightest gaps are about 1mm between neighboring grommets.
-- **Goes with 66,** which moves the box and the solar cable out of the way of circuit F; build them together. A new sheet view gives every hole its place and size.
-- **To buy:** None if the grommet kit in the list fits. Its listing gives eight sizes, 1/4 to 1in, but not whether that is the hole or the bore. Needed bores: 15.5mm (2), 10mm (1), 8mm (3), about 5 to 6mm (6) and 4mm or less (5). Measure the kit before drilling. The glands ($18.98) would have no use in this box.
-- **Assumed:** the grommets' outside sizes, 10 to 28mm across.
-- **Found on the way:** the thick main feed cable is drawn with bends it cannot make (E90). That needs a new route under the box, which I will bring as options together with 66.
-- **Sources:** gland sizes [Heyco](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6749/3460.pdf); 1/4in nut [Ferrules Direct](https://www.ferrulesdirect.com/products/nptl14); small gland height from the PG-7 cord grip in the parts list, [McMaster 69915K47](https://www.mcmaster.com/69915K47/), as the kit's own is not published.
-- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/94-fuse-box-glands.png`
+One question for the fuse box. It replaces the cable routes of 66 and the earlier version of 94, and answers E90.
+
+- **Problem:**
+    - **Bends:** all four thick (2/0) cables are drawn with 15mm bends. The cable itself is 15.5mm thick. The main feed has seven such turns in a row.
+    - **Entries:** the sealed glands in the parts list do not fit where the cables enter. On the floor the wire ends sit 5mm up, with no room for a gland's nut. On the left-hand wall a gland leaves the battery − cable 25mm to bend in. On top the cables turn inside the gland.
+    - **Lines in the way:** the 120V line, the E-stop link and a solar cable run through the box.
+- **Real or drawing:** Real: it cannot be built as drawn.
+- **Bend limit used:** the maker of the listed cable ([6948K851](https://www.mcmaster.com/6948K851/)) publishes none. I used 5 times its thickness, 78mm, as the least and 7.5 times, 116mm, as preferred. That is what makers ask of similar cable when it is fixed in place ([5 times](https://nassaunationalcable.com/en-ca/products/2-0-awg-1-core-h01n2-e-extremely-flexible-bc-polychloroprene-welding-cable-4712101), [7.5 times](https://nassaunationalcable.com/products/2-0-awg-1-cores-h01n2-d-bare-copper-polychloroprene-flexible-welding-cable-4702101)).
+
+**Tightest bend of each thick cable, with 44mm straight at each cable end:**
+
+| Cable | Today | Box where 66 had it, through the left-hand wall | Recommended |
+|---|---|---|---|
+| Battery + to contactor | 15mm, fails | 82mm, least | 82mm, least |
+| Main fuse to main switch | 15mm, fails | 131mm, preferred | 131mm, preferred |
+| Battery − to fuse box | 15mm, fails (70mm in 66, fails) | rubber grommet 84mm, least; gland 48mm, fails; gland turned round 65mm, fails | 199mm, preferred |
+| Main switch to fuse box | 15mm, fails | rubber grommet 87mm, least; gland 49mm, fails; gland turned round 67mm, fails | straight, no bend |
+
+**Choices:**
+
+| | (a) Today's box, rubber grommets | (b) A larger IP65 box | (c) Today's box, moved and rearranged |
+|---|---|---|---|
+| Fits the board | Yes | No. The side boards, the switches below and the solar charger above leave 388 × about 195mm, and the cables that pass need part of the width | Yes |
+| Thick cables | Two just over the least bend | – | Main feed straight, battery − at 199mm |
+| Within reach | As today | The solar charger would have to go above its 1,560mm reach line | Yes: the box goes 15mm up |
+| What else moves | Six thin wires, battery − and main feed | Solar charger and relays | The box's inside; six cables outside it |
+| Cost | None | $94 to $146 | About four spacers and two longer screws |
+| IP65 | Lost | Kept | Kept |
+
+- **Larger boxes looked at:** 350 × 250 × 150mm steel with a plate, IP66, [$94.32](https://www.newark.com/c/enclosures-racks-cabinets/enclosures-boxes-cases/metal-enclosures?external-height-metric=350mm), or IP65, [$146.42](https://www.walmart.com/ip/Metal-Enclosure-IP65-Waterproof-Electrical-Box-for-Indoor-and-Outdoor-Projects-Includes-Mounting-Plate-and-Wall-Bracket-350-250-150mm-14-10-6/15556905615): 30mm too tall. A 300 × 200 × 150mm box such as [nVent M300200150SSE](https://www.farnell.com/datasheets/2028606.pdf) would fit, but it is only 10mm larger each way and does nothing that (c) does not; I found no US price.
+- **Recommendation:** (c). It keeps IP65, uses the box and gland kit already in the list, and gives the thick cables their easiest routes.
+- **What (c) changes at the box** (left and right as you face the board):
+    - The box moves 45mm left and 15mm up. It is fixed as in 66: 4 × M6 on washers.
+    - Inside, the two busbars stand upright on the left, the + one on 20mm spacers. The charge fuse stands beside them and the fuse block on the right, 35mm above the floor.
+    - Main feed: one straight piece, about 160mm from switch to busbar. Its second end is crimped after the gland is on.
+    - Battery −: up behind the main switch and straight in through the floor.
+    - Every cable has its own gland: 11 in the floor and 10 in the top. That is 2 of 3/4in, 4 of 3/8in and 15 of 1/4in; the kit has 2, 10 and 18.
+    - The ceiling cables turn 35 to 45mm higher, and their trunk starts higher to match.
+- **What (c) changes round the box:** the 120V line, the E-stop link and the solar cable to the charger pass on the right of the box instead of the left. The first two get shorter. The charger's two battery wires come down on that side and up through the floor.
+- **Checked:** the box, everything inside it, every gland and its nut, the four thick cables and the six moved cables against the board's parts. Nothing touches. The tightest places are 1mm between the main feed's gland and the top of the switch panel, and between neighboring gland nuts.
+- **Not checked:** the thin wires inside the box, one by one. They get routed when this is built.
+- **Assumed:** the gland kit publishes no outside sizes, so I used [Heyco's](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6749/3460.pdf) and the PG-7 grip in the parts list. The switch's data sheet does not give how far its studs reach back; I used 33mm behind the panel's face. Measure both before drilling. The relay ground wire is too thin for the smallest gland, so it becomes 12 AWG like the rest.
+- **If you prefer (a):** the safety report's hazard 2, corroded connections, would rest on the closed box, a bead of sealant at every hole, tinned wire and ends, and grease on the terminals. The report already counts the box as covering the clean side only; the pumps in the wet zone have their own sealed connectors. Its "IP65 distribution enclosure" line would have to change.
+- **What changes in 63, 65 and 66:** 63 and 65 keep your Y as written and are built together with this. 66 keeps its fixing; its place and cable routes are replaced. 74 and 75 deal with the same E-stop and solar cables further up, so I recheck them against the new routes before building.
+- **Found on the way:** the copper bar between the contactor and the main fuse cannot be fitted as drawn (E92), and the solar charger's battery − wire is missing from the drawings (E93).
+- **To buy:** four 20mm spacers and two longer M5 screws for the + busbar.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/94-fuse-box-and-cables.png`
 - **Now:** nothing changed.
 
 ### 95. Power panel: joining the solar cables
@@ -1193,8 +1222,10 @@ The fixes belong on `tidy-up`.
 | E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
 | E88 | Solar cables inside the power panel | Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them: decision 95 |
 | E89 | Solar + cable, power panel to the switch | Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable |
-| E90 | Main feed, main switch to the fuse box (2/0 cable) | Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that.** Its maker gives no limit; a [similar, very flexible cable](https://nassaunationalcable.com/products/2-0-awg-1-cores-h01n2-d-bare-copper-polychloroprene-flexible-welding-cable-4702101) asks for 7.5 times its thickness when fixed, and the [most flexible kind](https://nassaunationalcable.com/en-ca/products/2-0-awg-1-core-h01n2-e-extremely-flexible-bc-polychloroprene-welding-cable-4712101) 5 times, about 78mm. Needs a new route, with 66. The other 2/0 cables need the same check, and so does the 70mm assumed in 66 |
+| E90 | All four thick (2/0) battery cables | Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that; similar cable needs 78 to 116mm.** New routes for all four: decision 94 |
 | E91 | Pump wires C1 and C2, fuse box to the pump switch | Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
+| E92 | Copper bar, battery contactor to main fuse | Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** Either the contactor turns upside down or the fuse moves; I bring options after 94. If it turns over, the battery + cable's 82mm bend needs a new check |
+| E93 | Solar charger, battery − wire | In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
 
 ## What is done
 

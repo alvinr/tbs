@@ -77,7 +77,7 @@ Each has a before/after picture; the path is under *Details*.
 | 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 | Y |
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 | 2314 (sheet on file) |
 | 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar | Y |
-| 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows; two of the four pipes stay level into the corridor | |
+| 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows and a cover plate over the opening; two of the four pipes stay level into the corridor | |
 | 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | |
 
 ### Adopting build123d
@@ -1181,11 +1181,26 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
     - The blue trunk moves 8mm, so the elbows clear each other.
     - The P-02 line's hole in the corridor mouth board moves 29mm down. That saves two 90° elbows.
     - The opening in the grating is about 180 × 132mm and runs out to the deck's corridor edge beside the arm, for the two level pipes.
-- **Result:** the pipes end 1.4mm above the deck and the elbows 4.7mm, against 23mm today. The film carriage passes 16.5mm over them.
-- **Checked:** the new pipes against every part in the container. The only part they meet is the mouth board, at the hole that moves.
-- **To buy:** 1/2in Sch-40 PVC, socket ends: 6 × 45° elbow (Charlotte or Spears 417-005) and 6 × 45° street elbow (Spears 427-005), sold singly. In place of 92's 16 elbows.
+    - The last support bar under the pipes is welded 2mm lower, so the pipes cross just below the top of the deck.
+    - A cover plate, 205 × 211mm of 3/16in aluminum, goes over the opening on 1/8in rubber strips, with 4 M6 screws into the two beams. Beveled edges and grip tape.
+    - The joint between the two deck panels steps 35mm sideways at the corridor edge. Without that, a loose piece of 58 × 35mm is left there.
+- **Result:** the pipes end 0.4mm below the deck and the elbows 2.9mm above it, against 23mm above today. The cover's top is 8mm above the deck. The film plane passes 13.2mm over the cover.
+- **Film plane, tightest place:** at the deck's corridor edge its tilt slide hangs lowest, 3mm above the deck itself and 3.4mm above the two level pipes. The cover stops 34mm short of that edge to stay out of its way.
+- **Is the deck strong enough?** Under a 300 lb point load; the target is 2.0:
+
+| Place | Safety factor |
+|---|---|
+| Strips left beside the opening (55 and 58mm wide) | 21, on breaking; each lies on a beam along its whole length |
+| Edges of the opening across the walkway (143mm between the beams) | 5.1, on breaking |
+| Cover plate, load in the middle | 3.2 |
+| Cover plate, load at its free edge | 2.2, bends 1.4mm |
+
+- **Without the cover:** the gaps between the pipes are 13mm, smaller than the grating's own holes, but beside them is a pocket of about 70 × 58mm, 27mm deep, where a heel fits and a tool falls through. A foot would also stand on the pipes: 300 lb on one pipe is about 34 to 75MPa, too much for PVC. So the cover is needed. An edge bar is not, as the grating edges lie on the beams.
+- **At the corridor edge,** outside the cover, the two pipes lie in a 59mm gap in the grating with 2 to 8mm beside them. A 3mm rubber strip under them on the beam takes a foot's weight.
+- **Checked:** the new pipes and the cover against every part in the container, and against the film plane in 30 positions. The only part they meet is the mouth board, at the hole that moves.
+- **To buy:** 1/2in Sch-40 PVC, socket ends: 6 × 45° elbow (Charlotte or Spears 417-005) and 6 × 45° street elbow (Spears 427-005), sold singly. In place of 92's 16 elbows. For the cover: one 3/16 × 12 × 12in 6061-T6 plate, the same as the fan plates; a little 1/8in rubber and grip tape. The M6×45 screws and M6 rivet nuts come out of packs already on the list.
 - **Sources:** [Spears Sch-40 fitting dimensions](https://parts.spearsmfg.com/sourcebook/SCH40TECH_40-1_T.pdf), page 32; Charlotte's sheet on file, `eng-specs/charlotte-specs.pdf`.
-- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/92-real-elbows.png`
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-pipes-over-arm.png`
 - **Now:** nothing changed.
 
 ### 98. How a pipe clip's block is held

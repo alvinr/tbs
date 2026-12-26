@@ -30,7 +30,7 @@ from tbs_drawing import mirror_view, draw_dim_h, draw_dim_v, leader, draw_notes,
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet)
 from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, SAFE_XS, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
-from tbs_constants import PH_FNO  # noqa: E402
+from tbs_constants import AC_BOX, AC_BOX_SCREW_PITCH, PH_FNO, PP_BLANK_HOLE, PP_INLET_BODY, PP_INLET_COVER, PP_INLET_HOLE, PP_INLET_SCREWS  # noqa: E402
 from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L  # noqa: E402
 WL_TRAY_N, WL_CORR_N = len(WHITE_LED_TRAY_X), len(WHITE_LED_CORR_YD)
 WL_TRAY_XS = '/'.join(str(x) for x in WHITE_LED_TRAY_X)
@@ -1275,7 +1275,7 @@ def draw_sheet3():
             fontsize=5.5, color="white", fontweight="bold", zorder=7)
     _ac = em.wire_points("120V")
     ax.plot([wx(q[0]) for q in _ac], [q[2] for q in _ac], color="#E8884A", lw=1.8, zorder=7)
-    ax.text(wx(_ac[-1][0]) - 25, PWR_PANEL_Z - 20, "120V AC line\n→ panel GFCI", ha="right", va="top", fontsize=5.5, color="#E8884A", zorder=7)
+    ax.text(wx(_ac[-1][0]) - 25, PWR_PANEL_Z - 20, "120V AC cable\n→ cooler outlet", ha="right", va="top", fontsize=5.5, color="#E8884A", zorder=7)
 
     # ── Where circuits leave the trunk to cross the ceiling (into the page): A → Fan A, C1 → the corridor block ──
     for x_off, txt, col in ((em.LOADS["A"][0], "Cct A ⊗ across the ceiling\nto Fan A (end wall)", em.CCT["A"][0]),
@@ -1805,7 +1805,19 @@ def draw_sheet5():
     leader(ax, _bx + 5, (BA_H_LO + BA_H_HI) / 2, LCX, 330, "2× 100Ah Mini packs, stacked\n(pack 2 on a ply shelf)", fs=5.6, color=C_DIM, ha="right")
     # ── Shore charger over the stack ──
     ax.add_patch(R((SHORE_CHG_X - EP_X, SHORE_CHG_Z), SHORE_CHG_W, SHORE_CHG_H, fc="#2E7D5A", ec=C_OUT, lw=0.9, zorder=4))
-    ax.text(SHORE_CHG_X - EP_X + SHORE_CHG_W / 2, SHORE_CHG_Z + SHORE_CHG_H / 2, "SHORE\nCHARGER\n12/15", ha="center", va="center", fontsize=4.6, color="white", fontweight="bold", zorder=5)
+    ax.text(SHORE_CHG_X - EP_X + SHORE_CHG_W / 2, SHORE_CHG_Z + SHORE_CHG_H * 0.8, "SHORE CHARGER\n12/15", ha="center", va="center", fontsize=3.5, color="white", fontweight="bold", zorder=5)
+    import electrical_ac as ac
+    # ── 120V boxes on the side lips: the shore charger's outlet, the inverter cord's inlet ──
+    for _nm, _, _c, _al, (_k, _at, *_how) in ac.box("inverter inlet") + [q for q in ac.inverter_inlet() if "inlet box" not in q[0]] + [q for q in ac.charger_outlet() if "screw" not in q[0]]:
+        if _k == "box":
+            _w, _h = _how[0][0], _how[0][2]
+        else:
+            _w, _h = (2 * _how[1], _how[2]) if _how[0] == "z" else (_how[2], 2 * _how[1])
+            _at = (_at[0] - (_how[1] if _how[0] == "z" else 0), 0, _at[2] - (_how[1] if _how[0] != "z" else 0))
+        ax.add_patch(R((_at[0] - EP_X, _at[2]), _w, _h, fc=_c, ec=C_OUT, lw=0.5, alpha=_al or 1, zorder=4.7))
+    for _q, _lb in ((ac.FRONT["charger outlet"][0], "120V\nOUT"), (ac.FRONT["inverter inlet"][0], "120V\nIN")):
+        ax.text(_q[0] - EP_X + (15 - AC_BOX[2] if _lb.endswith("OUT") else 0), _q[2] + (0 if _lb.endswith("OUT") else 42), _lb, ha="center", va="center", fontsize=4, fontweight="bold", zorder=9, bbox=dict(fc="white", ec="none", pad=0.4))
+    ax.plot(*zip(*((q[0] - EP_X, q[2]) for q in em.wire_points("AC cord"))), color="#2B2B30", lw=2.4, zorder=4.6)
     # ── Contactor on its ply block (over the inverter) + the main fuse on battery 1's + post ──
     _cx = CONTACTOR_X - EP_X
     _kx, _kz, _kw, _kh = CONTACTOR_BLOCK
@@ -1970,7 +1982,7 @@ def draw_sheet5():
     wire("battery -", color="#202020", lw=2.2, zorder=3.7)
     for c in ("C1", "C2", "C2 out", "pump feed"):          # fuses C1/C2 → master switch → up through the box to the riser
         wire(c, color=C_CCT_C2 if c.startswith("C2") else C_CCT_C1, lw=1.2, zorder=4.9)
-    for c in ("120V", "estop trip", "estop link", "PV + in", "PV + out", "PV -"):
+    for c in ("120V", "shore AC", "estop trip", "estop link", "PV + in", "PV + out", "PV -"):
         q = [(x + ox, z) for x, _, z in em.wire_points(c) if z < eh1 + 60]
         ax.plot(*zip(*q), color=em.EP_WIRES[c][4], lw=0.9, zorder=3.6, ls=(0, (6, 2)))
     ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, eh1 + 62, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
@@ -2000,6 +2012,7 @@ def draw_sheet5():
         "NOTES",
         "· Feed: Battery (+) post fuse, 200A MRBF → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
         "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
+        "· 120V: the shore charger plugs into its own outlet box on the side lip; the inverter's whole 2ft cord plugs up into an inlet box on the other lip, open at the bottom. Four one-gang PVC boxes, 14/2 UF-B between them, ground on every device; the inlet's steel plate is piece 9 of Sheet 9.",
         "· Charge: PV array → MPPT 100/50 → busbars.  Layout mirrors the 3D model; ratings per Sheet 1.",
         f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
         f"· Backboard on the wall's inner flats: {len(EP_STUDS)}× M6 × 30 CD weld studs (X{EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[0][0])}; X{EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[-1][0])}), {fmt_dia(WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
@@ -2058,8 +2071,7 @@ def draw_sheet6():
     MC4_DEPTH = 40            # MC4 bulkhead protrusion behind plate (mm)
 
     # NEMA inlet
-    NEMA_X, NEMA_Y, NEMA_W, NEMA_H = PP_INLET   # shore-inlet cutout: left, bottom, w, h
-    NEMA_DEPTH = 45           # NEMA body protrusion behind plate (mm)
+    NEMA_X, NEMA_Y = PP_INLET   # shore-inlet center
 
     # AC outlet position (Circuit E — evap cooler, 120V) — repurposed DT_* anchors
     DT_R     = 10             # connector body radius (mm)
@@ -2121,8 +2133,7 @@ def draw_sheet6():
                   fontsize=7, color=C_MC4, fontweight="bold", **FONT, zorder=6)
 
     # NEMA 5-15 weatherproof inlet (male) — right side, shore-power feed in
-    draw_nema_inlet(ax_a, NEMA_X + NEMA_W / 2, NEMA_Y + NEMA_H / 2,
-                    w=NEMA_W, h=NEMA_H)
+    draw_nema_inlet(ax_a, NEMA_X, NEMA_Y, PP_INLET_COVER, PP_INLET_BODY[0], PP_INLET_SCREWS)
 
     # Weatherproof AC outlet — Circuit E (evap cooler, 120V):
     # Leviton W5320 WR duplex under a 5981-UCL bubble in-use cover
@@ -2163,9 +2174,9 @@ def draw_sheet6():
            "SOLAR PV INPUTS (×3 PAIRS)\n3×200W array (parallel) → MPPT\nIP67 MC4 bulkheads",
            fs=6.5, color=C_MC4, ha="left", arrow_style="-|>", font=FONT)
 
-    leader(ax_a, (NEMA_X + NEMA_W + 5), (NEMA_Y + NEMA_H / 2),
-           (PLATE_W + 40), (NEMA_Y + NEMA_H / 2 + 10),
-           "NEMA 5-15P\nWEATHERPROOF INLET\n120V AC SHORE POWER",
+    leader(ax_a, NEMA_X + PP_INLET_COVER[0] / 2, NEMA_Y,
+           (PLATE_W + 40), (NEMA_Y + 10),
+           "NEMA 5-15P INLET, on its side\n(Leviton 5278-CWP, flip cover)\n120V AC SHORE POWER",
            fs=6.5, color=C_AC, ha="left", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (DT_X + PP_DUPLEX_COVER[0] / 2), (DT_Y),
@@ -2381,7 +2392,8 @@ def draw_sheet6():
     sbox(ax_c, 5, row_bot, 28, 9,
          "SHORE POWER", "120V AC grid", fc=C_NEMA, tc=C_AC)
     sarrow(ax_c, 33, row_bot + 4.5, 45, col=C_AC)
-    ax_c.text(39, row_bot + 6.5, "AC cord", fontsize=6, color=C_AC,
+    ax_c.text(87.5, row_bot + 6.5, "14/2 UF-B", fontsize=6, color=C_AC, ha="center", **FONT)
+    ax_c.text(39, row_bot + 6.5, "GFCI, cord", fontsize=6, color=C_AC,
               ha="center", **FONT)
 
     sbox(ax_c, 45, row_bot, 30, 9,
@@ -2411,7 +2423,7 @@ def draw_sheet6():
     sbox(ax_c, 45, row_cool, 30, 9,
          "PENETRATION BOX", "120V AC WR outlet", fc=C_ALUM)
     sarrow(ax_c, 100, row_cool + 4.5, 75, col=C_DT)
-    ax_c.text(87.5, row_cool + 6.5, "from inverter", fontsize=6, color=C_DT,
+    ax_c.text(87.5, row_cool + 6.5, "14/2 UF-B", fontsize=6, color=C_DT,
               ha="center", **FONT)
 
     sbox(ax_c, 100, row_cool, 32, 9,
@@ -2689,7 +2701,7 @@ _BOX_FL = (PWR_PANEL_W - PWR_PANEL_CUTOUT_W) // 2          # 30mm flange overlap
 _BOX_MI, _BOX_MD = PWR_HOOD_ROD_IN, PWR_HOOD_ROD_HOLE       # 4× M6 hood-rod holes, corner inset / Ø
 _MC4_X, _MC4_GAP, _MC4_D = sum(PP_MC4_XS) / 2, PP_MC4_XS[1] - PP_MC4_XS[0], 17
 _MC4_Y0, _MC4_Y1, _MC4_Y2 = PP_MC4_ZS                     # the 3 string-pair rows (bottom · mid · top)
-_NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H = PP_INLET
+_NEMA_X, _NEMA_Y = PP_INLET
 _DUP_X, _DUP_Y, _DUP_W, _DUP_H = PP_DUPLEX
 _EST_X, _EST_Y, _EST_D = *PP_ESTOP_XY, ESTOP_HOLE_D
 
@@ -2716,13 +2728,17 @@ def draw_sheet8():
         draw_circle(ax, mc4L, cy, _MC4_D / 2, lw=1.2, color=C_OUT, zorder=5)
         draw_circle(ax, mc4R, cy, _MC4_D / 2, lw=1.2, color=C_OUT, zorder=5)
     draw_circle(ax, _EST_X, _EST_Y, _EST_D / 2, lw=1.4, color=C_OUT, zorder=5)
-    draw_rect(ax, _NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H, fc="white", color=C_OUT, lw=1.2, zorder=5)
+    draw_circle(ax, _NEMA_X, _NEMA_Y, PP_INLET_HOLE / 2, lw=1.2, color=C_OUT, zorder=5)
+    inl_w, inl_h = PP_INLET_SCREWS
+    for i_ in (-1, 1):
+        draw_circle(ax, _NEMA_X + i_ * AC_BOX_SCREW_PITCH / 2, _NEMA_Y, PP_BLANK_HOLE / 2, lw=1.0, color=C_OUT, zorder=5)
+        for j_ in (-1, 1):
+            draw_circle(ax, _NEMA_X + i_ * inl_w / 2, _NEMA_Y + j_ * inl_h / 2, OUTLET_SCREW_TAP / 2, lw=1.0, color=C_OUT, zorder=5)
     draw_rect(ax, _DUP_X - _DUP_W / 2, _DUP_Y - _DUP_H / 2, _DUP_W, _DUP_H, fc="white", color=C_OUT, lw=1.2, zorder=5)
     ax.plot(0, 0, marker="s", ms=6, mfc="white", mec=C_OUT, zorder=6)
     ax.text(7, -7, "DATUM (0,0)", ha="left", va="top", fontsize=5.5, color=C_OUT, **FONT)
 
     # cutout near-edge (datum-side) coords — a rectangle is located by an EDGE, not a centre
-    nema_xL, nema_yB = _NEMA_X, _NEMA_Y
     dup_xL, dup_yB = _DUP_X - _DUP_W / 2, _DUP_Y - _DUP_H / 2
     scr_L, scr_R = _DUP_X - OUTLET_SCREW_PITCH / 2, _DUP_X + OUTLET_SCREW_PITCH / 2     # the outlet's #6-32 screws
     (b1x, b1y), (b2x, b2y), bh = *PP_PV_BUS, PV_BUS_MOUNT / 2                          # solar busbar screws
@@ -2730,21 +2746,21 @@ def draw_sheet8():
         for s_ in (-1, 1):
             draw_circle(ax, bx, by + s_ * bh, PV_BUS_BOLT_HOLE / 2, lw=1.0, color=C_OUT, zorder=5)
     for xs_ in (scr_L, scr_R):
-        draw_circle(ax, xs_, _DUP_Y, OUTLET_SCREW_TAP / 2, lw=1.0, color=C_OUT, zorder=5)
+        draw_circle(ax, xs_, _DUP_Y, PP_BLANK_HOLE / 2, lw=1.0, color=C_OUT, zorder=5)
     # ── baseline dim_h (X) stacked below · circles by centre, cutouts by their LEFT + shared RIGHT edge ──
-    x_feat = [(MI, MI), (mc4L, _MC4_Y0), (mc4R, _MC4_Y0), (b2x, b2y - bh), (_EST_X, _EST_Y), (scr_L, _DUP_Y), (dup_xL, dup_yB), (nema_xL, nema_yB), (scr_R, _DUP_Y), (W - MI, MI)]
+    x_feat = [(MI, MI), (mc4L, _MC4_Y0), (mc4R, _MC4_Y0), (b2x, b2y - bh), (_EST_X, _EST_Y), (scr_L, _DUP_Y), (dup_xL, dup_yB), (_NEMA_X, _NEMA_Y), (scr_R, _DUP_Y), (W - MI, MI)]
     for k, (xv, _) in enumerate(x_feat):
         draw_dim_h(ax, 0, xv, -30 - k * 18.4, fmt_mm(round(xv, 1)), fs=5.2, above=False, font=FONT)
     draw_dim_h(ax, 0, W, -30 - 10 * 18.4, f"{fmt_mm(W)} OVERALL", fs=6.4, above=False, font=FONT)
     # ── baseline dim_v (Y) stacked left · circles by centre, cutouts by their BOTTOM edge ──
     y_feat = [(MI, MI), (dup_yB, dup_xL), (b1y - bh, b1x), (_DUP_Y, scr_L), (_MC4_Y0, mc4L), (_EST_Y, _EST_X), (b2y - bh, b2x), (_MC4_Y1, mc4L),
-              (_MC4_Y2, mc4L), (b1y + bh, b1x), (nema_yB, nema_xL), (b2y + bh, b2x), (H - MI, MI)]
+              (_MC4_Y2, mc4L), (b1y + bh, b1x), (b2y + bh, b2x), (_NEMA_Y, _NEMA_X), (H - MI, MI)]
     for k, (yv, _) in enumerate(y_feat):
         draw_dim_v(ax, -30 - k * 15.4, 0, yv, fmt_mm(round(yv, 1)), fs=5.2, font=FONT)
     draw_dim_v(ax, -30 - 13 * 15.4, 0, H, f"{fmt_mm(H)} OVERALL", fs=6.4, font=FONT)
     # ── internal cutout dimensions: width (dim_h, below the cutout) + height (dim_v, left of it) ──
-    draw_dim_h(ax, nema_xL, nema_xL + _NEMA_W, nema_yB - 11, f"{fmt_mm(_NEMA_W)}", fs=5.2, above=False, font=FONT)
-    draw_dim_v(ax, nema_xL - 11, nema_yB, nema_yB + _NEMA_H, f"{fmt_mm(_NEMA_H)}", fs=5.2, font=FONT)
+    draw_dim_h(ax, _NEMA_X - inl_w / 2, _NEMA_X + inl_w / 2, _NEMA_Y - inl_h / 2 - 12, fmt_mm(inl_w), fs=5.2, above=False, font=FONT)
+    draw_dim_v(ax, _NEMA_X - inl_w / 2 - 11, _NEMA_Y - inl_h / 2, _NEMA_Y + inl_h / 2, fmt_mm(inl_h), fs=5.2, font=FONT)
     draw_dim_h(ax, dup_xL, dup_xL + _DUP_W, dup_yB - 11, f"{fmt_mm(_DUP_W)}", fs=5.2, above=False, font=FONT)
     draw_dim_v(ax, dup_xL + 14, dup_yB, dup_yB + _DUP_H, f"{fmt_mm(_DUP_H)}", fs=5.2, font=FONT)
     # wall-cutout size (top)
@@ -2760,9 +2776,10 @@ def draw_sheet8():
     # ── size leaders (right) ──
     leader(ax, mc4L - _MC4_D / 2, _MC4_Y2, -10, H + 22, f"6× {fmt_dia(_MC4_D)} MC4 PANEL HOLE ({fmt_mm(_MC4_GAP)} pitch)", fs=6, color=C_DIM, ha="right", arrow_style="-|>", font=FONT)
     leader(ax, _EST_X, _EST_Y + _EST_D / 2, _EST_X, _EST_Y + 34, f"{fmt_dia(_EST_D)} E-STOP\n(22mm mount)", fs=6, color=C_DIM, ha="center", arrow_style="-|>", font=FONT)
-    leader(ax, _NEMA_X + _NEMA_W, _NEMA_Y + _NEMA_H / 2, W + 22, _NEMA_Y - 4, "SHORE-INLET CUTOUT\n(per inlet template)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, _NEMA_X + PP_INLET_HOLE / 2 - 1, _NEMA_Y + 8, W + 22, _NEMA_Y + 24, f"SHORE INLET: {fmt_dia(PP_INLET_HOLE)} hole,\n4× {fmt_dia(OUTLET_SCREW_TAP)}, tap #6-32", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, _NEMA_X + AC_BOX_SCREW_PITCH / 2 + 2, _NEMA_Y, W + 22, _NEMA_Y - 14, f"2× {fmt_dia(PP_BLANK_HOLE)}, countersunk, {fmt_mm(AC_BOX_SCREW_PITCH)} apart:\nthe box behind the inlet", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _DUP_X + _DUP_W / 2, _DUP_Y + _DUP_H / 2 - 4, W + 22, _DUP_Y + 44, f"COOLER OUTLET, on its side:\n{fmt_mm(_DUP_W)} × {fmt_mm(_DUP_H)}", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, scr_R + 1.5, _DUP_Y, W + 22, _DUP_Y - 12, f"2× {fmt_dia(OUTLET_SCREW_TAP)}, tap #6-32,\n{fmt_mm(OUTLET_SCREW_PITCH)} apart: the outlet's\nown screws", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, scr_R + 1.5, _DUP_Y, W + 22, _DUP_Y - 12, f"2× {fmt_dia(PP_BLANK_HOLE)}, {fmt_mm(OUTLET_SCREW_PITCH)} apart: one pair\nof screws holds cover, outlet\nand the box behind", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, b2x + 2, b2y + bh + 2, W * 0.62, H + 38, f"4× {fmt_dia(PV_BUS_BOLT_HOLE)} SOLAR BUSBAR SCREW (M5), {fmt_mm(round(PV_BUS_MOUNT, 1))} apart in each pair", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, W - MI, MI, W + 22, 6, f"4× {fmt_dia(MD)} HOOD ROD HOLE (M{PWR_HOOD_ROD_D}) · {fmt_mm(MI)} inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     ax.text(W / 2, -230, f"Before cutting, get Leviton's drawing of the outlet's cover (5981-UCL, about {fmt_mm(round(PP_DUPLEX_COVER[0]))} × {fmt_mm(round(PP_DUPLEX_COVER[1]))} × {fmt_mm(round(PP_DUPLEX_COVER_D))}): it must clear the inlet's cover and share the outlet's two screws.",
@@ -2821,6 +2838,15 @@ def draw_sheet9():
     for s8 in (-1, 1):
         draw_circle(ax, x8 + (cw / 2 + s8 * OUTLET_SCREW_PITCH / 2) * s_, y8, PP_BLANK_HOLE / 2 * s_, lw=0.9, color=C_OUT, zorder=5)
     leader(ax, x8 + (cw / 2 - OUTLET_SCREW_PITCH / 2) * s_, y8 - 1, 482, -20, f"2× {fmt_dia(PP_BLANK_HOLE)}, {fmt_mm(OUTLET_SCREW_PITCH)} apart", fs=5.4, color=C_DIM, ha="right", font=FONT)
+    x9, y9, (iw, ih) = 440, 345, PP_INLET_SCREWS
+    piece(x9, y9, *map(round, AC_BOX[:2]), f"9) CCT E INLET\nPLATE, {fmt_mm(FT)}")
+    cx9, cy9 = x9 + AC_BOX[0] / 2 * s_, y9 + AC_BOX[1] / 2 * s_
+    draw_circle(ax, cx9, cy9, PP_INLET_HOLE / 2 * s_, lw=0.9, color=C_OUT, zorder=5)
+    for i9 in (-1, 1):
+        draw_circle(ax, cx9 + i9 * AC_BOX_SCREW_PITCH / 2 * s_, cy9, PP_BLANK_HOLE / 2 * s_, lw=0.9, color=C_OUT, zorder=5)
+        for j9 in (-1, 1):
+            draw_circle(ax, cx9 + i9 * iw / 2 * s_, cy9 + j9 * ih / 2 * s_, OUTLET_SCREW_TAP / 2 * s_, lw=0.9, color=C_OUT, zorder=5)
+    ax.text(x9 - 14, y9 - 36, f"{fmt_dia(PP_INLET_HOLE)} hole; 4× {fmt_dia(OUTLET_SCREW_TAP)}, tap #6-32,\n{fmt_mm(iw)} × {fmt_mm(ih)}; 2× {fmt_dia(PP_BLANK_HOLE)},\n{fmt_mm(AC_BOX_SCREW_PITCH)} apart; all centered", ha="left", va="top", fontsize=5.4, color=C_DIM, **FONT)
     ax.text(342, 175, f"Pan = face plate + 4 walls ({fmt_mm(T)}, {fmt_mm(BD)} deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({fmt_mm(CT)}) hangs on 4× M{PWR_HOOD_ROD_D} rods through\nthe plate ({fmt_mm(MI)} inset); bottom left OPEN.",
             ha="left", va="bottom", fontsize=6.0, color=C_DIM, **FONT)
     ax.text(265, 458, "PANEL A — PAN, FLANGE + HOOD PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)

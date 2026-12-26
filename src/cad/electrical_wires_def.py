@@ -23,7 +23,7 @@ GRAY, GREEN = "#9AA0A6", "#2D7A2D"
 # What each of the board's cables is cut from (parts.py keys), and the bend it is laid with where that is not one outside diameter
 STOCK = {**dict.fromkeys(("main feed", "battery +", "contactor out"), "battery-cable-2-0-red"), "battery -": "battery-cable-2-0-black", "bond": "ground-wire-4awg",
          **dict.fromkeys(("inverter +", "inverter link", "inverter out"), "inverter-feed-8awg-red"), "inverter -": "inverter-feed-8awg-black",
-         **dict.fromkeys(("PV + in", "PV + out", "PV -"), "pv-wire-10awg"), **dict.fromkeys(("shore +", "shore -"), "shore-charger"), "120V": "cooler-ac-outlet",
+         **dict.fromkeys(("PV + in", "PV + out", "PV -"), "pv-wire-10awg"), **dict.fromkeys(("shore +", "shore -"), "shore-charger"), "120V": "ufb-cable-14-2", "shore AC": "ufb-cable-14-2", "AC cord": "inverter-cord",
          **dict.fromkeys(("A -", "B -", "D -", "F -", "C -", "relay ground"), "wire-12awg-blk")}
 BEND = {**dict.fromkeys(("shore +", "shore -"), 3 * em.SHORE_LEAD_R), **dict.fromkeys(("D feed", "F feed"), em.CCT_BEND), **dict.fromkeys(("A -", "B -", "D -", "F -", "relay ground"), em.RET_BEND),
         **dict.fromkeys(("charge +", "charge bus", "charge -"), 2.5 * em.CHG_LINE_R), "bond": 12, **dict.fromkeys(("battery +", "contactor out", "battery -"), 300)}
@@ -60,7 +60,7 @@ def board():
     for key, c, axis in em.EP_CLIPS:
         step = [10 * (k == axis) for k in "xyz"]
         P += clips(em.EP_WIRES[key][0].split(" (")[0], [[a - b for a, b in zip(c, step)], [a + b for a, b in zip(c, step)]], spacing=20, r=em.EP_WIRES[key][3], foot=1,
-                   face=(lambda _: (0, lip)) if key == "PV + out" and axis == "z" else em.wall_backing)
+                   face=(lambda _: (0, lip)) if em.on_lip(key, c, axis) else em.wall_backing)
     return P
 
 

@@ -124,7 +124,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Parameter | Specification |
 |-----------|--------------|
 | Model | Victron Blue Smart IP65 12/15 |
-| Input | 100–240V AC, NEMA 5-15 (standard US outlet) |
+| Input | 100–240V AC, NEMA 5-15: its own plug goes into a covered outlet beside it on the electrical board (§7.6) |
 | Output | 12V DC, 15A (180W) |
 | Full charge time from flat | ~7 hours standard (100Ah ÷ 15A); ~14h with the 2nd pack |
 | Inlet | NEMA 5-15P weatherproof flanged inlet (male) in external power panel (pinhole wall exterior) |
@@ -140,9 +140,9 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 |-----------|--------------|
 | Box | Mild-steel recessed pan: 3mm face plate 17mm inside the wall's inner face, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate, on 4 M6 rods bolted through it: a cap nut on a bonded sealing washer outside, a washer + nyloc nut at the plate and at the hood |
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
-| Shore power | 1 × NEMA 5-15P weatherproof flanged inlet (male) |
+| Shore power | 1 × NEMA 5-15P inlet (male), [Leviton 5278-CWP](https://leviton.com/products/5278-cwp), on its side under its flip cover, with a one-gang box behind it (§7.6) |
 | Solar joining | Inside the hood, 2 × [Blue Sea 2314](https://www.bluesea.com/products/2314/Common_100A_Mini_BusBar_-_5_Gang_with_Cover) covered busbars, 100A / 48V DC: three pigtails and one 10 AWG feed on each, + to the PV disconnect and − to the MPPT. The panels in parallel give 20.6A at 41V at most (−10°C) |
-| Cooler output | 1 × NEMA 5-15R weatherproof duplex on its side + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6). The cover comes off for transport and a foam-faced travel plate goes on |
+| Cooler output | 1 × NEMA 5-15R weatherproof duplex on its side + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6), with a one-gang box behind it. The cover comes off for transport and a foam-faced travel plate goes on |
 | Emergency stop | 1 × exterior red E-stop push button, McMaster 6741K41 (kills the battery contactor from outside, §7.5) |
 | Wall seal | Flange welded to the crests; a 3mm steel closure, cut to the valley profile, welded into each valley the flange bridges at its outer edge; a [Sikaflex-1a](https://www.mcmaster.com/6937T93/) bead along every weld toe — all steel, **water-tight AND light-tight** |
 | PV disconnect | **On the EP fascia** (Blue Sea 6006, switch 2 in the switch row) — *not* on this box |
@@ -228,7 +228,8 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 | C2 | Tray-drain pump **P-04** (own feed off the 2-pole master switch) | 10A | 14 AWG (two cores of the same 4-core cable) | ~5m (EP → filter skid) |
 | D | Safelight (3× ceiling strips + drum) | 5A | 12 AWG | ~15m (3 branches + drum) |
 | E | Evaporative cooler **inverter** (12V DC input) — own 5005 40A ANL + 6006 disconnect off the (+) busbar | 40A | 8 AWG | ~1m (busbar → inverter) |
-| E-AC | Inverter 120V AC out → panel cooler outlet | (GFCI at inverter) | 12 AWG (fixed run in trunk) | ~4m |
+| E-AC | Inverter 120V AC out → panel cooler outlet | (GFCI at inverter) | 2ft cord to an inlet box, then 14/2 UF-B | ~1.7m |
+| Shore AC | Shore inlet → shore charger's outlet | (GFCI at the site end) | 14/2 UF-B | ~1.3m |
 | F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m lit, <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A) |
 | — | Main battery fuse | 200A | 2/0 AWG | ~1.4m (battery → contactor → main disconnect → busbar) |
 | — | PV array disconnect (load-break isolator) | — | 10 AWG | array → MPPT (at power panel) |
@@ -255,7 +256,7 @@ CD stud welding discharges a capacitor through the stud tip and joins it in a fe
 - Interior connections: ring terminals, compression lugs and ferrules on the fuse block, busbars, switch and device studs — no in-line plug connectors
 - Plug connectors: Deutsch DT-compatible 2-pin weatherproof connectors (IP67) on the Fan B flex cable, and sealed Amphenol AT pairs at each corridor pump (below). (The cooler is **120V AC** and terminates at the panel's GFCI-fed weatherproof outlet, **not** a DT connector — see Circuit E below and §7.6.)
 - **Circuit B flex connector (panel-mounted intake fan):** Fan B is mounted low on the swinging hinged panel. The wire run from the fuse block routes along the ceiling trunking to the fixed door frame, then crosses to the panel via a 1m coiled cable (16 AWG, 2-conductor, silicone-jacketed) with Deutsch DT 2-pin connectors at each end. Anchor the fixed end to the door frame top rail; anchor the panel end to the swinging frame near the pivot. The service loop hangs in the ceiling zone above and the wire drops down the panel to the low fan.
-- **Circuit E (evaporative cooler, via inverter):** The cooler is a 120V AC unit operating outside the container during sessions. The **DC side** is short: an 8 AWG feed (~1m) from the (+) busbar through its own 40A ANL fuse (Blue Sea 5005) and DC disconnect (Blue Sea 6006) — the switch third in the EP fascia switch row, the fuse on the backboard in the open slot just below the fascia (replaceable from the front) — to the wall-mounted inverter, with the − lead straight from the (−) busbar; the inverter end of each lead is a crimped ferrule in the inverter's screw-clamp terminal. The **AC side** runs from the inverter's GFCI output up the electrical board to the external power panel, about 2m, and terminates at the panel's weatherproof GFCI-fed NEMA 5-15R outlet (in-use cover). Outside, the cooler's own cord plugs into the outlet; it is unplugged and stowed with the cooler for transport. Full grounding/GFCI design in §7.6.
+- **Circuit E (evaporative cooler, via inverter):** The cooler is a 120V AC unit operating outside the container during sessions. The **DC side** is short: an 8 AWG feed (~1m) from the (+) busbar through its own 40A ANL fuse (Blue Sea 5005) and DC disconnect (Blue Sea 6006) — the switch third in the EP fascia switch row, the fuse on the backboard in the open slot just below the fascia (replaceable from the front) — to the wall-mounted inverter, with the − lead straight from the (−) busbar; the inverter end of each lead is a crimped ferrule in the inverter's screw-clamp terminal. The **AC side** is a short cord from the inverter's GFCI outlet to an inlet box above it, then a fixed cable up the electrical board to the external power panel, about 1.7m, and terminates at the panel's weatherproof GFCI-fed NEMA 5-15R outlet (in-use cover). Outside, the cooler's own cord plugs into the outlet; it is unplugged and stowed with the cooler for transport. Full grounding/GFCI design in §7.6.
 - **Circuit C (water pumps P-01–P-05) — dual-fused, one 2-pole master switch.** The pump circuit splits into two independently-fused branches, both gated by a single **2-pole master pump switch on the EP** — a Blue Sea 6010 m-Series dual-circuit ON/OFF, the same body and red knob as the other fascia switches (switch 4 in the row) — one turn kills every pump (the single cutoff, upstream of everything), but each circuit carries only one pump, so nothing is uprated:
     - **C1 — corridor pumps** (15A fuse, two cores of the 14 AWG 4-core pump cable, which loses about 0.65V at one pump's <!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A): runs along the ceiling trunking to a **12V DC distribution block** (positive bus + shared negative bus) on the front face of the corridor panel's rear board, above the pump shirt and facing the corridor (reachable for service; its cables run down the shirt / rear-board gap), feeding each corridor pump via a short **14 AWG marine-duplex** branch (~0.5–1m; <!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A per pump). The four corridor pumps stack in a single column (bottom→top: **ACC-01** accumulator, **P-01** Blue fresh → spray bar, **P-02** Brown recycle → spray bar, **P-05** Brown drain-out → X3, **P-03** Waste drain-out → X4), one working at a time: the spray selector BV-05 picks P-01 or P-02 during a wash (the other dead-heads and its pressure switch holds it off), and the drain pumps P-05 / P-03 run only through their local switches **S-05 / S-03** (sealed 1-pole rockers on the corridor near-upper side board, beside BV-02 / BV-07), OFF except during a pump-out.
     - **C2 — tray-drain pump P-04** (10A fuse, the other two cores): in the same 4-core cable as C1 from the EP to the ceiling trunk above **P-04**, where its two cores leave the opened jacket, with no splice, and drop in split loom to P-04 on the Pinhole-Wall filter skid (tray-sump drain → filter skid).
@@ -365,9 +366,24 @@ line follows them.
    bond only the **safety grounds** to one point. Isolation (of the current-carrying
    conductors) and single-point bonding (of the grounds) are complementary, not in conflict.
 
+**How both lines are wired.** A flexible cord may not stand in for fixed wiring or be fastened to a building's surfaces
+([NEC 400.12](https://www.ecmweb.com/national-electrical-code/qa/article/21216469/code-qa-where-can-you-not-use-flexible-cords-and-flexible-cables)), so both are fixed:
+
+- **Cable:** 14/2 UF-B with ground, [allowed in wet and corrosive places](https://www.ecmweb.com/national-electrical-code/qa/article/21173416/code-qa-permitted-uses-of-uf-cable), clamped by a watertight connector into a
+  one-gang PVC box at each end. The ground wire goes on every device and on the steel plate each one stands on.
+- **Shore line:** from the box behind the shore inlet down the board's left side lip to an outlet box in front of the
+  shore charger; the charger's own plug goes in there.
+- **Cooler line:** the inverter has only a plug outlet, and with its DC terminals up that outlet faces down, 65mm above
+  the walkway. A whole, uncut 2ft cord with a flat plug goes from it up to an inlet box on the board's right side lip.
+  The box is open at the bottom, so nothing can drip into it, and its inlet stands on a 3mm steel plate
+  (Sheet 9, piece 9). The fixed cable starts there and ends in the box behind the cooler outlet.
+- **An electrician checks both lines** before either is first switched on
+  ([Build Checkpoints](build-checkpoints.md)), including the solid wire in the inlets' wells: their
+  maker lists stranded wire.
+
 **The shore line.** Its neutral is joined to ground at the site's supply and nowhere in the container. The
 inverter's GFCI does not cover it, and neither E-stop switches it: it is dead only when the shore cord is out.
-It therefore takes a GFCI-protected supply outside ([Operating Manual §1.5](operating-manual.md)).
+It therefore starts with a GFCI on a short cord at the site's outlet, which covers the extension cord too ([Operating Manual §1.5](operating-manual.md)).
 
 **No site earth required.** Circuit E's shock protection comes from the inverter's single neutral-ground bond + the GFCI + the equipotential bonding — the fault current returns through the *bonding* (rule 3), not through the earth — so the system is fully protected **on any surface, soil or concrete**, with no ground rod driven. The optional 8-ft earth stake (§7.3) only adds a supplementary site earth when the container sits on soil.
 
@@ -421,10 +437,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,615<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,901<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,093<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,379<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
@@ -461,8 +477,8 @@ Shop drawings for the external power panel (§5.4), the one fabricated part of t
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts, the duplex's two tapped holes, the solar busbars' screw holes and the hood-rod holes, each located X + Y from the lower-left datum |
-| 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls, hood pieces and the cooler outlet's travel plate; section of the pan through the corrugated wall (flange welded to the crests, valley closures); tolerances, material and finish |
+| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore inlet's round hole with its six screw holes, the duplex cutout with its two, the solar busbars' screw holes and the hood-rod holes, each located X + Y from the lower-left datum |
+| 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls, hood pieces, the cooler outlet's travel plate and the plate for the inverter's inlet; section of the pan through the corrugated wall (flange welded to the crests, valley closures); tolerances, material and finish |
 
 ![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
 

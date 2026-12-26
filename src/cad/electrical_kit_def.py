@@ -13,6 +13,7 @@ import generate_corridor_water_panel as cp
 import generate_electrical_model as em
 
 import bought
+import electrical_ac as ac
 import bought_electric                                      # noqa: F401  (adds the electrical shapes)
 import kernel as K
 import tbs_constants as t
@@ -64,8 +65,33 @@ def board():
     return P + bought.put("estop-internal", None, "Interior E-stop", (t.EP_X + t.EP_ESTOP_DX, FACE + t.ESTOP_PLATE_T, t.EP_ESTOP_Z), plate=t.ESTOP_PLATE_T)
 
 
+def mains():
+    """The 120V side: the shore inlet, the four boxes with their connectors, the charger's outlet, and the inverter's inlet with its cord's ends."""
+    P = []
+    for name, reg, color, alpha, (kind, at, *how) in ac.shore_inlet() + ac.box("cooler outlet") + ac.charger_outlet() + ac.inverter_inlet():
+        if kind == "box":
+            size, axis, cutouts, holes = how
+            solid, i = K.box(*at, *size), "xyz".index(axis)
+            u, v = [k for k in range(3) if k != i]
+            a, n, way = at[i] - 1, size[i] + 2, [k == i for k in range(3)]
+            for a0, a1, b0, b1 in cutouts:
+                lo, wide = [0, 0, 0], [0, 0, 0]
+                lo[i], lo[u], lo[v], wide[i], wide[u], wide[v] = a, a0, b0, n, a1 - a0, b1 - b0
+                solid = K.cut(solid, K.box(*lo, *wide))
+            for p, q, r in holes:
+                start = [0, 0, 0]
+                start[i], start[u], start[v] = a, p, q
+                solid = K.cut(solid, K.rod(tuple(start), tuple(map(int, way)), r, n))
+        else:
+            axis, r, n = how
+            solid = K.rod(at, tuple(int(k == axis) for k in "xyz"), r, n)
+        made = dict(make="made") if reg == "power-panel-box" else dict(make="bought", plain=True)
+        P.append(Part(name, name, solid, "steel" if reg == "power-panel-box" else None, reg, color, **made, **({"alpha": alpha} if alpha else {})))
+    return P
+
+
 def outside():
-    """The power panel's fittings: solar sockets, shore inlet, cooler outlet and cover, emergency stop."""
+    """The power panel's fittings: solar sockets, cooler outlet and cover, emergency stop."""
     face, P, zs = t.PWR_PANEL_FACE_Y, [], [t.PWR_PANEL_Z + v * t.PWR_PANEL_H for v in em.MC4_PAIR_VF]
     for sign, x in PV:
         for i, z in enumerate(zs, 1):
@@ -76,8 +102,6 @@ def outside():
             P += bought.put("mc4-connectors", None, f"PV cable {i} ({sign}) plug", (x1, y1, z1))
     for (x, z), (sign, _) in zip(em.PV_BUS_C, PV):
         P += bought.put("pv-busbar-2314", None, f"Solar busbar ({sign})", (x, em.PP_IN_Y, z))
-    x, z, w, h = t.PP_INLET
-    P += bought.put("nema-inlet", None, "", (t.PWR_PANEL_X + x + w / 2, face, t.PWR_PANEL_Z + z + h / 2), y=IN, z=UP)
     P += bought.put("cooler-ac-outlet", None, "", (em.OUTLET_X, face, em.OUTLET_Z), y=IN, z=UP) + bought.put("cooler-ac-cover", None, "WR duplex in-use cover", (em.OUTLET_X, face, em.OUTLET_Z), y=IN, z=UP)
     x, z = t.PP_ESTOP_XY
     return P + bought.put("estop-external", None, "E-stop", (t.PWR_PANEL_X + x, face, t.PWR_PANEL_Z + z), y=IN, z=UP, plate=t.PWR_PANEL_D)
@@ -129,7 +153,7 @@ def solar_array():
 
 
 def build():
-    return solar_array() + switches() + enclosure() + board() + outside() + lights() + drain_switches() + cooler(), []
+    return solar_array() + switches() + enclosure() + board() + mains() + outside() + lights() + drain_switches() + cooler(), []
 
 
 def swap(parts):

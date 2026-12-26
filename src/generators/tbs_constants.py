@@ -1431,8 +1431,8 @@ PWR_PANEL_Z = 1830   # face plate bottom Z (mm) — exterior; kept here (no beam
 PWR_PANEL_D = 3      # face plate thickness (mm) — fabricated steel plate carrying the devices
 # The panel is a RECESSED steel pan so nothing projects past the ISO shipping envelope: the face plate sits just
 # inside the room, four pan walls run from its edge out through the wall to the skin, and a flange laps the skin.
-PWR_PANEL_PROUD    = 42    # deepest device proud of the face plate's exterior side in transport: the NEMA inlet's weatherproof cover (the cooler outlet's cover comes off)
-PWR_PANEL_SKIN_CLR = 5     # that cover stops this far inside the wall's outer skin
+PWR_PANEL_PROUD    = 42    # room for the devices proud of the face plate in transport: the E-stop is the deepest (the cooler outlet's cover comes off)
+PWR_PANEL_SKIN_CLR = 5     # that room ends this far inside the wall's outer skin
 PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 17 — face plate EXTERIOR surface (Y; +Y = into the room)
 PWR_PANEL_SHROUD_T = 3     # pan wall thickness (mm), welded round the face plate's edge
 PWR_PANEL_BOX_D    = PWR_PANEL_FACE_Y + WALL_T     # 47 — pan wall depth: face plate → wall skin
@@ -1469,14 +1469,18 @@ ESTOP_HOLE_D = 22.3                 # standard 22mm operator cutout
 ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T = 44, 70, 3   # interior E-stop's steel plate over a window in the 18mm EP fascia
                                     # (a 22mm operator clamps ≤6mm; the exterior one mounts in the 3mm face plate)
 ESTOP_WINDOW_W, ESTOP_WINDOW_H = ESTOP_BODY_W + 4, ESTOP_BODY_H + 4   # fascia window the body passes through
-PP_INLET    = (218.5, 171, 55, 45)  # shore-inlet cutout: left, bottom, w, h
-PP_INLET_COVER = (72, 57)           # shore-inlet weatherproof cover, w × h (centered on the inlet)
+# Shore inlet, lying on its side: Leviton 5278-CWP, NEMA 5-15P (eng-specs/leviton-5278-cwp-drawing.jpg; opening and screws: its instructions).
+PP_INLET = (256, 201)               # its CENTER on the face plate: x, y
+PP_INLET_HOLE = 58                  # round opening, 2.3in
+PP_INLET_COVER, PP_INLET_COVER_D = (115.9, 72.2), 26.8      # flange with its flip cover, long side × short side · proud of the plate
+PP_INLET_FLANGE_T, PP_INLET_LID_L = 11, 80                   # flange alone · open flip cover, both scaled from the drawing
+PP_INLET_BODY, PP_INLET_SCREWS = (42.8, 42.1), (82.6, 47.6)  # body behind the plate, diameter × depth · its four #6-32 screws, tapped into the plate
 # Cooler outlet, lying on its side: Leviton W5320 (eng-specs/w5320-dimensional-drawing-RS-en-leviton.pdf). Its strap lies on the plate's
 # outside over a gasket; its two #6-32 screws, which hold the in-use cover too, are tapped into the plate either side of the opening.
 OUTLET_L, OUTLET_W, OUTLET_D = 67.3, 33.6, 25.4      # body: along the strap, across it, overall depth
 OUTLET_TERM_W, OUTLET_FACE = 40.4, 5.2               # over the terminal screws · faces proud of the strap
 OUTLET_STRAP_L, OUTLET_STRAP_W, OUTLET_STRAP_T = 106.7, 33.3, 1.3   # strap (thickness scaled from the drawing)
-OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP = 83, 2.7       # its #6-32 mounting screws · tap drill
+OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP = 83, 2.7       # its #6-32 mounting screws, through the plate into the box behind it · #6-32 tap drill
 OUTLET_GASKET = (120, 56, 2.4)                       # neoprene gasket under the strap, w × h × thickness, cut close round the body
 PP_DUPLEX   = (246, 79, 70, 43)     # its opening: CENTER x, y, w, h — passes the terminals, leaves steel for the two screws
 # Leviton 5981-UCL in-use cover, horizontal (dealer sizes 5.38 × 5.56 × 3.08in). It stands past the wall skin, so it comes off for
@@ -1484,8 +1488,16 @@ PP_DUPLEX   = (246, 79, 70, 43)     # its opening: CENTER x, y, w, h — passes 
 PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_DUPLEX_COVER_T = (136.7, 141.2), 78.2, 3   # w × h · depth · wall (assumed)
 PP_BLANK_T, PP_BLANK_GAP, PP_BLANK_FOAM_T, PP_BLANK_FOAM_W, PP_BLANK_HOLE = PWR_PANEL_COVER_T, 14, 3 / 4 * 25.4, 12.7, 4   # hood-sheet offcut · its height off the plate = the foam squeezed · foam strip as bought, slit width · #6-32 clearance
 PP_COVER_GAP = 15                   # clear gap between the two covers (inlet above, outlet below)
-assert PP_INLET[1] + PP_INLET[3] / 2 - PP_INLET_COVER[1] / 2 - PP_DUPLEX[1] - PP_DUPLEX_COVER[1] / 2 >= PP_COVER_GAP, "inlet and outlet covers too close"
+assert PP_INLET[1] - PP_INLET_COVER[1] / 2 - PP_DUPLEX[1] - PP_DUPLEX_COVER[1] / 2 >= PP_COVER_GAP, "inlet and outlet covers too close"
 assert PWR_PANEL_FACE_Y - PP_BLANK_GAP - PP_BLANK_T - 5 > -WALL_T, "blank plate or its screw heads proud of the wall skin"
+# 120V side in fixed cable and closed boxes: 14/2 UF-B with ground between one-gang PVC boxes (Carlon E980DFN or equal).
+AC_BOX, AC_BOX_WALL = (115.3, 71.1, 58.4), 3         # long side × short side × depth · wall (assumed)
+AC_BOX_SCREW_PITCH = 83.3                            # the box's own two #6-32 screws: the one-gang device pitch, 3.28in
+AC_HUB_D, AC_HUB_L = 26, 22                          # watertight 1/2in cable connector outside the box (assumed: no part chosen yet)
+AC_CABLE = (10.7, 4.3)                               # the flat cable, wide × thick; drawn round at its wide side
+AC_HUB_YD, AC_INLET_HUB_DX = 50, 40                  # the panel boxes' connectors: Yd of both · the shore box's, from its center toward the board
+AC_CHARGER_AT, AC_INVERTER_AT = (171.55, 746.15), (88, 558)         # center (Yd, Z) of the open front: the charger's outlet box on the left side lip, facing the board; the inverter's inlet box on the right one, facing down
+AC_CORD_PLUG, AC_CORD_SOCKET = (2147, 60, 176), (34, 50)             # inverter cord: flat plug under the inverter's outlet, X, Yd, bottom Z · socket diameter × length
 # Solar joining busbars, on the plate's inner face: Blue Sea 2314 with cover (eng-specs/2314.jpg), one for + and one for −, upright.
 PV_BUS_L, PV_BUS_W, PV_BUS_H, PV_BUS_TERM = 106.68, 22.86, 31.75, 15.88   # base · overall height with the cover · terminal level
 PV_BUS_PITCH, PV_BUS_STUD, PV_BUS_MOUNT = 10.41, 64.77, 90.49             # #8-32 screws (5) · #10-32 studs · M5 mounting holes
@@ -1498,7 +1510,7 @@ RING8_D = 0.38 * 25.4               # #8 ring terminal's ring (7113K459)
 PV_CABLE_OD = 6.9
 PV_CABLE_HOLE = 13                  # its two holes through the 18mm MPPT cross-member
 PV_HOOD_HOLE = 11                   # its hole in the hood's side, lined with a rubber grommet from the assortment
-PV_HOOD_HOLE_YD, PV_HOOD_HOLE_UP = 32, 44   # that hole: distance off the wall's inner face, height above the hood's bottom edge
+PV_HOOD_HOLE_YD, PV_HOOD_HOLE_UP = 32, 34   # that hole: distance off the wall's inner face, height above the hood's bottom edge
 PV_PLUG_D, PV_PLUG_L = 19, 45       # cable plug in a bulkhead socket: assumed, no size published (docs/build-checkpoints.md)
 
 # ── Pinhole wall face (Y = 0, shadow-free) ────────────────────────────────────

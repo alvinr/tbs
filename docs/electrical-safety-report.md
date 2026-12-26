@@ -132,8 +132,10 @@ electrocution one.
 
 - The shore-power AC input ends at the Victron charger on the electrical board — no AC
   extension cord or generator output enters the wet interior.
-- The shore charger relies on the deployment **site's AC supply being on an RCD/GFCI-protected
-  circuit**; the container adds no shore-side RCD of its own.
+- The shore line starts with **a GFCI on a short cord at the site's outlet**, carried with the camera, so the
+  extension cord and the line inside are covered whatever the site has.
+- Both lines are fixed 14/2 UF-B cable with a ground wire, ending in closed boxes ([electrical §7.6](electrical-report.md#ac-safety));
+  an electrician checks them before first use.
 - The Circuit-E AC branch is energized **only during sessions** and isolated at the inverter
   DC-disconnect otherwise (§7.6); its GFCI carries a periodic trip test.
 

@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from electrical_routes import VIA
+import electrical_ac as ac
 from tbs_constants import (BA_SHELF_FUSE_SLOT, BUSBAR_SCREW_L_POS, BUSBAR_DZ, BUSBAR_NEG_DX, BUSBAR_POS_DX, BUSBAR_POS_SPACER, CONTACTOR_BLOCK, CONTACTOR_BLOCK_SCREWS, CONTACTOR_FOOT_T, CONTACTOR_HOLES,
                            CONTACTOR_YD, EP_FASCIA_CLR, EP_FASCIA_SCREW_Z, IP65_SCREWS, IP65_WASHER_N, IP65_WASHER_T, M6006_FLANGE_T, M6006_HOLE_D, M6006_REAR_D,
                            M6006_SCREW_P, M6006_STUD_DX, M6006_STUD_YD, MRBF_POST_IN, MRBF_STUD_IN, MRBF_TURN_DEG, TEENUT_M6_BARREL_D, TEENUT_M6_CBORE_DEPTH, TEENUT_M6_FLANGE_D,
@@ -58,7 +59,7 @@ from tbs_constants import DUCT_SHEET_T, DUCT_LIP_W, DUCT_LIP_HALF, DUCT_LIP_NOTC
 from tbs_constants import END_WALL_T, FAN_ADAPTER_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_NUT_H, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_ROD_Y0, PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_WASHER_T)
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_DUPLEX, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
 from tbs_constants import (
     OUTLET_D, OUTLET_FACE, OUTLET_GASKET, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_STRAP_L, OUTLET_STRAP_T, OUTLET_STRAP_W, OUTLET_W, PP_DUPLEX_COVER_D,
     PP_DUPLEX_COVER_T, PP_MC4_ZS, PP_PV_BUS, PV_BUS_BASE_H, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_COVER_L, PV_BUS_COVER_T, PV_BUS_H, PV_BUS_L,
@@ -262,7 +263,7 @@ CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the
 CCT_WALL_YD = CCT_WIRE_R + 4   # a cable clipped flat to the wall's inner flat (P-clip loop round it)
 assert LOADS["B"][1] == CCT_WALL_YD
 CCT_BEND = 2 * CCT_WIRE_R      # every ceiling-circuit bend: the 2r project standard
-from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX, PUMP_CABLE_OD  # noqa: E402
+from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX, PUMP_CABLE_OD, PP_INLET_HOLE, AC_CABLE  # noqa: E402
 from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC
 from tbs_constants import CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M4_WASHER_D, CD_STUD_M4_WASHER_T, CD_STUD_M4_NUT_AF, CD_STUD_M4_NUT_H
 from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, SMS14_L
@@ -427,8 +428,9 @@ def _ep_wires():
         "PV + in": ("PV feed (+ solar busbar -> array disconnect, top)", pv_bus_end(0, 0), sw(PV_TERM_X[1]), PV_LINE_R, green),
         "PV + out": ("PV feed (array disconnect -> MPPT, top)", sw(PV_TERM_X[0]), (PV_MPPT_X - 4, EP_CTRL_FACE_YD, _MPPT_PV_Z[0]), PV_LINE_R, green),
         "PV -": ("PV- feed (- solar busbar -> MPPT -)", pv_bus_end(1, 0), (PV_MPPT_X - 20, EP_CTRL_FACE_YD, _MPPT_PV_Z[1]), PV_LINE_R, gray),
-        "120V": ("Cct E AC line (inverter -> panel GFCI)", (INVERTER_X + INVERTER_W / 2, EP_FACE_YD + 11, INVERTER_Z + INVERTER_H),
-                 (OUTLET_X, OUTLET_BACK_YD, OUTLET_Z), 7, "#E8884A"),
+        "120V": ("Cct E AC line (inlet box -> cooler outlet box)", ac.cable_end("inverter inlet"), ac.cable_end("cooler outlet"), AC_CABLE[0] / 2, "#E8884A"),
+        "shore AC": ("Shore charger AC line (shore inlet box -> outlet box)", ac.cable_end("shore inlet"), ac.cable_end("charger outlet"), AC_CABLE[0] / 2, "#E8B04A"),
+        "AC cord": ("Cct E AC cord (inverter -> inlet box)", *ac.cord_ends(), 4, "#303030"),
         "main feed": ("Main feed (disconnect → busbar +)", sw(MAIN_TERM_X[0]), _on_bar("+", 0, CABLE_2_0_R), CABLE_2_0_R, C_RED),
         "battery +": ("Battery + link (main fuse -> contactor)", FUSE_STUD, CONTACTOR_STUDS[0], CABLE_2_0_R, C_RED),
         "contactor out": ("Battery + cable (2/0 AWG, contactor → main disconnect)", CONTACTOR_STUDS[1], sw(MAIN_TERM_X[1]), CABLE_2_0_R, C_RED),
@@ -448,11 +450,29 @@ def wire_points(key):
 
 # P-clips on the board's cables: (cable, center, axis the cable runs along there). Each stands on the surface behind it, the solar cable
 # to the charger on the shelf-side lip (the 120V line runs behind it).
-EP_CLIPS = (("120V", (2092, 29, 690), "z"), ("120V", (1975, 29, 962), "x"), ("120V", (1857, 29, 1200), "z"), ("120V", (1857, 29, 1520), "z"), ("120V", (1857, 11, 1690), "z"),
-            ("estop trip", (2026.6, 52, 760), "z"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1706, 52, 1860), "x"),
-            ("PV + in", (1735, 32, 1874), "x"), ("PV + in", (1900, 32, 1874), "x"), ("PV + in", (2150, 56, 1908), "x"), ("PV + in", (2210, 56, 1520), "z"), ("PV + in", (2160, 40, 1133), "x"),
-            ("PV + out", (1955, 47, 1010), "x"), ("PV + out", (1857, 47, 1290), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 29, 1045), "z"),
-            ("inverter -", (2200, 29, 640), "z"), ("inverter out", (2148.7, 27.5, 850), "z"))
+EP_CLIPS = (("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212, z), "z") for z in (1540, 1200, 910)), ("120V", (2092, 29, 790), "z"), ("120V", (1975, 29, 962), "x"), ("120V", (1857, 29, 1200), "z"), ("120V", (1857, 29, 1520), "z"), ("120V", (1857, 11, 1690), "z"),
+            ("estop trip", (2026.6, 52, 760), "z"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
+            ("PV + in", (1735, 32, 1864), "x"), ("PV + in", (1900, 32, 1864), "x"), ("PV + in", (2150, 56, 1908), "x"), ("PV + in", (2210, 56, 1520), "z"), ("PV + in", (2160, 40, 1133), "x"),
+            ("PV + out", (1955, 47, 1010), "x"), ("PV + out", (1857, 47, 1290), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 24, 1045), "z"),
+            ("inverter -", (2200, 24, 660), "z"), ("inverter out", (2148.7, 27.5, 850), "z"))
+
+
+def on_lip(key, c, axis):
+    """Whether this clip stands on the shelf-side lip's inner face."""
+    return axis == "z" and (key == "PV + out" or key == "shore AC" and c[2] < EP_TOP_Z)
+
+
+def ac_parts(rows):
+    """Boxes and rods of electrical_ac as this model draws them."""
+    out = []
+    for name, _, color, alpha, (kind, (x, y, z), *how) in rows:
+        if kind == "box":
+            (w, d, h), axis, cutouts, holes = how
+            out.append(draw.ruby_box(name, x, y, z, w, d, h, color=color, alpha=alpha, **(dict(hole_axis=axis, cutouts=cutouts, holes=holes) if cutouts or holes else {})))
+        else:
+            axis, r, length = how
+            out.append(draw.ruby_cylinder(name, x, y, z, r, length, color=color, axis=axis))
+    return out
 
 
 def ep_cable_clips(*keys):
@@ -462,7 +482,7 @@ def ep_cable_clips(*keys):
         if key in keys:
             d = [10 * (k == ax) for k in "xyz"]
             out.append(draw.ruby_clip_run(EP_WIRES[key][0].split(" (")[0], [[a - b for a, b in zip(c, d)], [a + b for a, b in zip(c, d)]], spacing=20, r=EP_WIRES[key][3], foot=1,
-                                          face=(lambda _: (0, lip)) if key == "PV + out" and ax == "z" else wall_backing))
+                                          face=(lambda _: (0, lip)) if on_lip(key, c, ax) else wall_backing))
     return '\n'.join(out)
 
 
@@ -1069,6 +1089,7 @@ def battery():
     p.append(draw.ruby_box("Battery Contactor feet", CONTACTOR_X, CONTACTOR_YD, EP_POST_Z + CONTACTOR_FOOT_UP, CONTACTOR_W, CONTACTOR_FOOT_T, CONTACTOR_BODY_UP - CONTACTOR_FOOT_UP, color="#C42B1C"))
     p += [draw.ruby_cylinder("Battery contactor stud 3/8in", x, y, EP_POST_Z, 4.76, CONTACTOR_BODY_UP, color=draw.C_STEEL, axis="z") for x, y, _ in CONTACTOR_STUDS]
     p.append(main_fuse())
+    p += [*ac_parts(ac.charger_outlet()), ep_run("shore AC"), ep_cable_clips("shore AC")]
     p.append(draw.ruby_box("Shore charger (Victron Blue Smart IP65 12/15)", SHORE_CHG_X, EP_FACE_YD, SHORE_CHG_Z,
                            SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, color="#2E7D5A"))
     p.append(shore_charger_leads())
@@ -1200,7 +1221,7 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     rods = [(x0 + a, z0 + b) for a in (PWR_HOOD_ROD_IN, w - PWR_HOOD_ROD_IN) for b in (PWR_HOOD_ROD_IN, h - PWR_HOOD_ROD_IN)]
     p.append(draw.ruby_box("EP box front face (flange)", x0, face_y, z0, w, PWR_PANEL_D, h, color=draw.C_STEEL,
                            hole_axis="y", cutouts=[outlet_opening()],
-                           holes=[(x, z, PWR_HOOD_ROD_HOLE / 2) for x, z in rods] + [(x, z + s * PV_BUS_MOUNT / 2, PV_BUS_BOLT_HOLE / 2) for x, z in PV_BUS_C for s in (-1, 1)]))
+                           holes=[(ac.AT["shore inlet"][0], ac.AT["shore inlet"][2], PP_INLET_HOLE / 2)] + [(x, z, PWR_HOOD_ROD_HOLE / 2) for x, z in rods] + [(x, z + s * PV_BUS_MOUNT / 2, PV_BUS_BOLT_HOLE / 2) for x, z in PV_BUS_C for s in (-1, 1)]))
     ys, d = -WALL, PWR_PANEL_BOX_D
     p.append(draw.ruby_box("EP pan wall (left)", x0 - t, ys, z0 - t, t, d, h + 2 * t, color=draw.C_STEEL))
     p.append(draw.ruby_box("EP pan wall (right)", x0 + w, ys, z0 - t, t, d, h + 2 * t, color=draw.C_STEEL))
@@ -1242,13 +1263,7 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
                                   8, MC4_STUB_OUT, color="#9AA0A6", axis="y"))
     if include_inner:
         p.append(pv_inner_terminals())
-    # NEMA 5-15 weatherproof shore inlet + its translucent flip-cover, mounted proud
-    ix, iz = PWR_PANEL_X + PP_INLET[0] + PP_INLET[2] / 2, PWR_PANEL_Z + PP_INLET[1] + PP_INLET[3] / 2   # inlet center
-    p.append(draw.ruby_box("NEMA 5-15 shore inlet", ix - 30, face_y - 30,
-                         iz - 22.5, 60, 30, 45, color="#FFF0CC"))
-    cw, ch = PP_INLET_COVER
-    p.append(draw.ruby_box("NEMA inlet weatherproof cover", ix - cw / 2, face_y - 42,
-                         iz - ch / 2, cw, 12, ch, color="#D6E6F5", alpha=0.5))
+    p += ac_parts(ac.shore_inlet() + ac.box("cooler outlet"))
     # Cooler AC feed — Leviton W5320 WR duplex under a 5981-UCL bubble in-use cover
     p.append(cooler_outlet())
     # E-stop on the exterior face.
@@ -1283,7 +1298,7 @@ def cooler_outlet():
          box("Cooler outlet strap", OUTLET_STRAP_L, strap, OUTLET_STRAP_T, OUTLET_STRAP_W, draw.C_STEEL, **hole(OUTLET_L, OUTLET_W)),
          box("Cooler outlet gasket (neoprene)", gw, strap + OUTLET_STRAP_T, gt, gh, "#2A2A2A", **hole(OUTLET_L, OUTLET_W))]
     for s in (-1, 1):
-        p.append(draw.ruby_cylinder("Cooler outlet screw #6-32", x + s * OUTLET_SCREW_PITCH / 2, strap - 2, z, 1.75, 2 + OUTLET_STRAP_T + gt + PWR_PANEL_D + 2, color=draw.C_STEEL, axis="y"))
+        p.append(draw.ruby_cylinder("Cooler outlet screw #6-32", x + s * OUTLET_SCREW_PITCH / 2, strap - 2, z, 1.75, 2 + OUTLET_STRAP_T + gt + PWR_PANEL_D + 8, color=draw.C_STEEL, axis="y"))
     (w, h), d, t = PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_DUPLEX_COVER_T
     clear = dict(color="#D6E6F5", alpha=0.35)
     y0 = PWR_PANEL_FACE_Y - d
@@ -1320,15 +1335,14 @@ def inverter_box():
 
 def inverter():
     """Circuit-E 12->120V inverter, mounted on the EP plywood panel (lower section, below
-    the main gear), + its 120V AC output line across to the external panel's GFCI outlet."""
+    the main gear), its short cord to the inlet box, + the 120V cable from there to the box behind the cooler outlet."""
     p = [inverter_box()]
-    p.append(ep_run("120V"))
-    p.append(ep_cable_clips("120V"))
+    p += [*ac_parts(ac.inverter_inlet()), ep_run("AC cord"), ep_run("120V"), ep_cable_clips("120V")]
     return '\n'.join(p)
 
 
 def cct_e_ac_points():
-    """The inverter's 120V AC line → the external panel's GFCI (x, yd, z) — the 3D run and the 2D sheets draw THIS."""
+    """The 120V cable from the inverter's inlet box to the cooler outlet's box (x, yd, z) — the 3D run and the 2D sheets draw THIS."""
     return wire_points("120V")
 
 

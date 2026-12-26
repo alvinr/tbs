@@ -26,7 +26,7 @@ TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "Ext
 WHERE = (("Solar Array", "Solar Array", r"Solar Panel|Tilt Frame|PV cable"),
          ("PV Interior Terminals + Disconnect", "Power Core", r"MC4 PV.*inner|Solar busbar|PV Array Disconnect|PV[+-] pigtail|Lug: solar"),
          ("External Power Panel", "External Panel", r"MC4 PV|Cooler outlet|NEMA|WR duplex|E-stop (neck|button|contact)|Evap Cooler|Hood rod|EP (box|pan)|Power-panel cover|Cct E cooler cord"),
-         ("Circuit-E Inverter", "Inverter", r"Cct E Inverter|Cct E AC line"),
+         ("Circuit-E Inverter", "Inverter", r"Cct E (Inverter|AC |inlet)|Inverter inlet box"),
          ("Battery Bank", "Battery", r"Battery|Shore charger|Main fuse|MRBF|Contactor|Lug: (battery - (ring|barrel)|main fuse|contactor)"),
          ("Conduit Clips", "Clips", r"Ceiling trunk screw|Riser trunk "),
          ("Lighting Fixtures", "Lighting", r"White LED Strip|Safelight Strip|Pull Cord|Pull Switch|Pull-switch (cord grip|jumper)"),

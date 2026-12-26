@@ -263,7 +263,7 @@ def sheet3():
         v.circle(xx, t.PULL_CORD_BOTTOM_Z, 14, fill=True, fc="white", ec="#50508A", lw=0.9, zorder=13)
         v.text(xx, t.C_HGT - 74, q, bold=True, fs=6.4, bg=True)
     v.text(2030, 1390, "ELECTRICAL\nPANEL (EP)", bold=True, fs=6.6, bg=True)
-    v.lead(1660, 1605, px(1790), py(1700), "120V AC line\n→ panel GFCI", color="#B4561A", bbox=S.td.LBL_BG)
+    v.lead(1660, 1605, px(1790), py(1700), "120V AC cable\n→ cooler outlet", color="#B4561A", bbox=S.td.LBL_BG)
     v.lead(1890, 1490, px(1760), py(1490), "MPPT +\nfuse block", color=C_OUT, bbox=S.td.LBL_BG)
     v.text(1905, 350, "BAT", bold=True, fs=6.6, bg=True)
     v.text(2130, 330, "INV\n(Cct E)", bold=True, fs=6, bg=True)

@@ -201,13 +201,14 @@ def fixings(out, J):
 
 def openings():
     """Everything cut in the face plate, from its lower-left corner: → (round (x, y, diameter), square (left, bottom, w, h))."""
-    ix, iy, iw, ih = t.PP_INLET
+    (ix, iy), (sl, sw) = t.PP_INLET, t.PP_INLET_SCREWS
     dx, dy = t.PP_DUPLEX[:2]
-    return ([(x, y, MC4_HOLE) for x in t.PP_MC4_XS for y in t.PP_MC4_ZS] + [(*t.PP_ESTOP_XY, t.ESTOP_HOLE_D)]
+    return ([(x, y, MC4_HOLE) for x in t.PP_MC4_XS for y in t.PP_MC4_ZS] + [(*t.PP_ESTOP_XY, t.ESTOP_HOLE_D), (ix, iy, t.PP_INLET_HOLE)]
+            + [(ix + i * sl / 2, iy + j * sw / 2, t.OUTLET_SCREW_TAP) for i in (-1, 1) for j in (-1, 1)] + [(ix + s * t.AC_BOX_SCREW_PITCH / 2, iy, t.PP_BLANK_HOLE) for s in (-1, 1)]
             + [(x, y, STUD_D) for x in (STUD_IN, PW - STUD_IN) for y in (STUD_IN, PH - STUD_IN)]
             + [(x, y + s * t.PV_BUS_MOUNT / 2, t.PV_BUS_BOLT_HOLE) for x, y in t.PP_PV_BUS for s in (-1, 1)]
-            + [(dx + s * t.OUTLET_SCREW_PITCH / 2, dy, t.OUTLET_SCREW_TAP) for s in (-1, 1)],
-            [(ix, iy, iw, ih), (dx - DUPLEX[0] / 2, dy - DUPLEX[1] / 2, *DUPLEX)])
+            + [(dx + s * t.OUTLET_SCREW_PITCH / 2, dy, t.PP_BLANK_HOLE) for s in (-1, 1)],
+            [(dx - DUPLEX[0] / 2, dy - DUPLEX[1] / 2, *DUPLEX)])
 
 
 def closures(crest=t.CONTAINER_FLAT_X):

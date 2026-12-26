@@ -827,6 +827,10 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Cct E inlet box screw", None, "FLOATING", "#6-32 x 1/2in: through the steel inlet plate into the plastic box's own molded screw boss (not modeled)"),
+    ("Inverter inlet box screw", None, "FLOATING", "#6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)"),
+    ("Shore charger outlet box screw", None, "FLOATING", "#6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)"),
+    ("Cct E inlet cover screw", None, "FLOATING", "the inlet's own #6-32 screws, tapped into the 3mm steel inlet plate"),
     ("Hood rod M6", None, "PROJECT",
      "power-panel cover hood: the rod is the standoff — clamped at the face plate by its cap nut and inner nut, it runs on 90mm to the nut on the hood's back"),
     ("Stay bolt M16", None, "PROJECT",

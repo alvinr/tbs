@@ -15,17 +15,17 @@ All prices USD.
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,614 | $5,327 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,086 | $11,626 |
-| 6. Electrical — power, circuits, wiring | $4,407 | $4,826 |
+| 6. Electrical — power, circuits, wiring | $4,633 | $5,172 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,093 | $4,161 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,773 | $2,791 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,772 | $2,790 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $297 | $309 |
 | 8. Cooling & ventilation | $1,223 | $1,373 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,587** | **~$47,718** |
+| **TOTAL (base build + 50-print run)** | **~$38,812** | **~$48,063** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 163 | $6,727–$7,402 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,820–$12,534 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 170 | $6,953–$7,748 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,819–$12,534 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 105 | $6,131–$6,918 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,915–$5,628 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 63 | $6,643–$9,614 |
-| **Total** | | **616** | **$39,350–$47,072** |
+| **Total** | | **623** | **$39,575–$47,416** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -174,6 +174,7 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-----|----------|---------|-------|-----------|
 | [(+) DC busbar — Blue Sea 2301, 150A, 2 × 1/4in-20 studs + 10 × #8 screws](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (2301) | 1 ea | Waytek Wire | electrical | pinhole-wall | $24 |
 | [(−) DC busbar — Blue Sea 2303, 150A, 4 × 1/4in-20 studs](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (2303) | 1 ea | Waytek Wire | electrical | pinhole-wall | $33 |
+| 1/2in watertight nonmetallic cable connector for flat 14/2 UF-B — 120V boxes | 4 ea | Elliott Electric | electrical | pinhole-wall | $12–$32 |
 | 10 AWG solar wire (PV wire), black, 25 ft — power-panel pigtails + feeds | 1 25 ft | Renogy | electrical | pinhole-wall | $12–$25 |
 | [10mm split corrugated wire loom, drop runs](https://www.amazon.com/Split-Wire-Loom-Tubing-Polyethylene/dp/B017L3GWIW) (B017L3GWIW) | 10 m | Amazon | electrical | whole-container | $30 |
 | [12 AWG tinned hook-up wire, black — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-0-hook-up-wire-tinned-copper) (WRT12-0) | 2 spool | Waytek Wire | electrical | pinhole-wall | $26 |
@@ -182,8 +183,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | [12–10 AWG ring terminal, #8 stud, nylon-insulated w/ brass sleeve — McMaster 7113K459 (25-pack)](https://www.mcmaster.com/7113K459/) (7113K459) | 1 25-pack | McMaster-Carr | electrical | pinhole-wall | $14 |
 | [12–10 AWG ring terminal, 3/8in stud, nylon-insulated w/ brass sleeve — McMaster 7113K464 (25-pack, PV disconnect)](https://www.mcmaster.com/7113K464/) (7113K464) | 1 25-pack | McMaster-Carr | electrical | pinhole-wall | $16 |
 | [14 AWG duplex marine wire](https://www.waytekwire.com/product/multi-conductor-marine-cable-mcb14-2) (MCB14-2) | 25 ft | Waytek Wire | water | right | $17 |
+| [14/2 UF-B cable with ground, solid copper, 50 ft (Southwire 13054222) — both 120V lines](https://www.homedepot.com/p/Southwire-50-ft-14-2-Gray-Solid-CU-UF-B-W-G-Wire-13054222/202316407) (13054222) | 1 50 ft | Local fab | electrical | pinhole-wall | $58–$60 |
 | [16 AWG coiled (retractile) cable, 2-cond](https://www.amazon.com/dp/B0GYFNXM9Z) (B0GYFNXM9Z) | 1 ea | Amazon | ventilation | left | $26 |
 | [18/4 AWG CMP alarm cable, 50 ft — Syston 5703-50WH (relay coils ↔ pull switches)](https://www.zoro.com/syston-cable-technology-184-fire-alarm-security-cable-100-stranded-copper-plenum-cmp-unshielded-low-voltage-use-50-ft-5703-50wh/i/G121723021/) (5703-50WH) | 1 50 ft roll | Zoro | electrical | whole-container | $10–$20 |
+| 2 ft extension cord, 14 AWG 3-core, flat angled plug 5-15P to one 5-15R, 15A 125V — inverter to its inlet box | 1 ea | Newegg | electrical | pinhole-wall | $9–$16 |
 | [2/0 AWG battery wire, black, 10 ft — McMaster 6948K831](https://www.mcmaster.com/6948K831/) (6948K831) | 1 10 ft | McMaster-Carr | electrical | pinhole-wall | $73 |
 | [2/0 AWG battery wire, red, 10 ft — McMaster 6948K851](https://www.mcmaster.com/6948K851/) (6948K851) | 1 10 ft | McMaster-Carr | electrical | pinhole-wall | $73 |
 | [2/0 AWG tinned-copper compression lug, 1/4in stud — McMaster 6926K324](https://www.mcmaster.com/6926K324/) (6926K324) | 2 ea | McMaster-Carr | electrical | pinhole-wall | $15 |
@@ -230,16 +233,19 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Drain-pump switches S-05 / S-03 — McMaster 8002K71 wet-location toggle, SPST On-Off maintained, IP68](https://www.mcmaster.com/8002K71-8002K43/) (8002K71) | 2 ea | McMaster-Carr | electrical | right | $36 |
 | [External emergency cut-off — red E-stop push button](https://www.mcmaster.com/6741K41/) (6741K41) | 1 ea | McMaster-Carr | electrical | pinhole-wall | $48 |
 | [HitLights 12V COB LED strip 4000K, 16.4ft reel (Circuit F, ×2)](https://hitlights.com/products/premium-12v-cob-led-strip-light-single-color-ul-listed-16-4ft-ip-20-white-pcb) (L2712V-40D3-1630-U) | 2 reel | HitLights | electrical | whole-container | $75–$85 |
+| In-line GFCI on a 2 ft cord, 15A 120V, outdoor rated — site end of the shore line | 1 ea | Local fab | electrical | pinhole-wall | $25–$60 |
 | [Interior emergency cut-off — red E-stop push button (paralleled to exterior)](https://www.mcmaster.com/6741K41/) (6741K41) | 1 ea | McMaster-Carr | electrical | pinhole-wall | $48 |
 | [IP65 enclosure 290×190×140mm, stainless (fuse block + busbars, on the plywood)](https://www.amazon.com/dp/B08282SQPT) (B08282SQPT) | 1 ea | Amazon | electrical | pinhole-wall | $25 |
 | [LED Profiles 981 slimline channel + diffuser, 8 ft (×6)](https://ledprofiles.com/collections/all-led-channels/products/slimline-ultra-low-profile-led-channel-981-series) (981ASL) | 6 8ft length | LED Profiles | electrical | whole-container | $162 |
-| [Leviton 5981-UCL raintight while-in-use device-mount cover, 1-gang — cooler outlet](https://www.homedepot.com/s/5981-UCL) (5981-UCL) | 1 ea | Local fab | electrical | pinhole-wall | $19 |
-| [Leviton W5320-T0W 15A/125V tamper + weather-resistant duplex receptacle — cooler outlet](https://www.homedepot.com/p/202078774) (W5320-T0W) | 1 ea | Local fab | electrical | pinhole-wall | $5 |
+| [Leviton 5278-CWP power inlet, 15A 125V, NEMA 5-15P male, with flip cover — shore power + inverter line](https://www.homedepot.com/p/Leviton-15-Amp-125-Volt-Straight-Blade-Grounding-Power-Inlet-Outlet-Gray-5278-CWP-001-05278-CWP/301304898) (5278-CWP) | 2 ea | Local fab | electrical | pinhole-wall | $60–$62 |
+| [Leviton 5981-UCL raintight while-in-use device-mount cover, 1-gang — cooler outlet + shore charger's outlet](https://www.homedepot.com/s/5981-UCL) (5981-UCL) | 2 ea | Local fab | electrical | pinhole-wall | $38 |
+| [Leviton W5320-T0W 15A/125V tamper + weather-resistant duplex receptacle — cooler outlet + shore charger's outlet](https://www.homedepot.com/p/202078774) (W5320-T0W) | 2 ea | Local fab | electrical | pinhole-wall | $11 |
 | [Lighting relay — McMaster 9672K112 (12V, 40A SPST-NO, tab mount, partial surge suppression)](https://www.mcmaster.com/9672K112/) (9672K112) | 2 ea | McMaster-Carr | electrical | pinhole-wall | $28 |
 | [Master pump switch (Circuit C) — Blue Sea 6010 m-Series dual-circuit ON/OFF battery switch](https://powerwerx.com/bluesea-6010-dual-battery-switch) (6010-BSS) | 1 ea | Powerwerx | electrical | pinhole-wall | $46 |
 | [MC4 bulkhead passthrough pairs, IP67 panel-mount](https://powerwerx.com/mc4-bulkhead-passthrough-solar-input) (MC4-Bulkhead) | 3 pair | Powerwerx | electrical | pinhole-wall | $9 |
 | MC4 male/female connector pairs, 10 AWG (field-crimped) | 1 pack | Renogy | electrical | pinhole-wall | $10–$18 |
-| [NEMA 5-15P weatherproof flanged inlet — male, shore power (flush power panel)](https://www.amazon.com/dp/B0CLDC8X5J) (B0CLDC8X5J) | 1 ea | Amazon | electrical | pinhole-wall | $10 |
+| [One-gang PVC FS box, 18 cu in, one 1/2in hub (Carlon E980DFN or equal) — 120V lines](https://dkhardware.com/1-gang-18-cu-in-one-1-2-in-hub-type-fse-fs-box-e980dfn-ctn-product-3156989.html) (E980DFN) | 4 ea | DK Hardware | electrical | pinhole-wall | $22–$50 |
+| Outdoor extension cord, 14 AWG 3-core, 25 ft or longer, 5-15P to 5-15R — shore power | 1 ea | Local fab | electrical | pinhole-wall | $20–$40 |
 | [PG-7 cord grip — McMaster 69915K47 (pull-switch boxes)](https://www.mcmaster.com/69915K47/) (69915K47) | 3 ea | McMaster-Carr | electrical | whole-container | $11 |
 | [Pull-chain ceiling switch — McMaster 6969N11 (one per lighting relay coil)](https://www.mcmaster.com/6969N11/) (6969N11) | 2 ea | McMaster-Carr | electrical | whole-container | $19 |
 | [Pull-switch box — McMaster 6515N11](https://www.mcmaster.com/6515N11/) (6515N11) | 2 ea | McMaster-Carr | electrical | whole-container | $30 |
@@ -252,7 +258,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Shore-charger output fuse — 20A ATO blade in the 5026's slot 10](https://www.waytekwire.com/item/47020/) (47020) | 1 ea | Waytek Wire | electrical | pinhole-wall | $0 |
 | [Single MRBF terminal fuse block, 3/8in stud — Blue Sea 5191](https://powerwerx.com/mrbf-terminal-fuse-block-300a) (5191-BSS) | 1 ea | Powerwerx | electrical | pinhole-wall | $42 |
 | [Solderless clamp-on LED strip → pigtail connector, 8mm single-color, 22 AWG](https://www.superbrightleds.com/) | 8 ea | Super Bright LEDs | electrical | whole-container | $12 |
-| **electrical-distribution subtotal** | | | | | **$2,636–$2,717** |
+| **electrical-distribution subtotal** | | | | | **$2,857–$3,052** |
 
 ### electrical-power
 
@@ -346,6 +352,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M10×1.5 × 25 hex head, black-oxide 18-8 stainless, fully threaded (McMaster 92314A787, 10-pack) — upper end-retainer plate screw](https://www.mcmaster.com/92314A787/) (92314A787) | 1 pack-10 | McMaster-Carr | lightlock | left | $10 |
 | [M10×1.5 × 45 hex-drive flat head, ISO 10642 class 10.9 black-oxide (McMaster 91294A336, 10-pack) — F3 lower steel collar → mount plate](https://www.mcmaster.com/91294A336/) (91294A336) | 1 pack-10 | McMaster-Carr | lightlock | left | $12 |
 | [M10×1.5 × 50 hex-drive flat head, ISO 10642 class 10.9 black-oxide (McMaster 91294A337, 10-pack) — F2 upper Al ring → mount plate + F4 stile → cap](https://www.mcmaster.com/91294A337/) (91294A337) | 1 pack-10 | McMaster-Carr | lightlock | left | $13 |
+| #6-32 machine screws, 18-8 stainless: 4 × 1/2in flat head + 2 × 1in pan head — 120V boxes | 1 set | Local fab | electrical | pinhole-wall | $4–$10 |
 | [Worm-drive clamp with smooth band, 127–165mm (5 to 6-1/2in) ID, 1/2in band (McMaster 45945K37) — accumulator body → cradle / pump shirt](https://www.mcmaster.com/45945K37/) (45945K37) | 2 ea | McMaster-Carr | water | right | $27 |
 | [32× 1/4in × 3/4in flat-head thread-cutting screws, 410 SS (side-board bracket → post, SP2) — 2× 25-pack (McMaster 92485A705)](https://www.mcmaster.com/92485A705/) (92485A705) | 32 ea | McMaster-Carr | water | right | $18 |
 | [Unthreaded spacer for M5, 20mm long, about 10mm OD, zinc-plated steel or aluminum — under the (+) busbar](https://www.mcmaster.com/products/spacers/unthreaded-spacers~/) | 2 ea | McMaster-Carr | electrical | pinhole-wall | $2–$8 |
@@ -413,7 +420,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 86 ea | McMaster-Carr | clamp | far-walkway | $155 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | left | $10 |
-| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop plate, relay tabs, inverter + MPPT feet](https://www.mcmaster.com/91070A252/) (91070A252) | 65 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
+| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop plate, relay tabs, inverter + MPPT feet, 120V boxes](https://www.mcmaster.com/91070A252/) (91070A252) | 73 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
 | [Cam-buckle stow strap, 1in × 4ft, S-hook + loop (2-pack) — pull-out strips](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2?q=WBB3143311) (WBB3143311) | 1 2-pack | Global Industrial | panel | left | $20 |
 | [M6 × 45 flat-head machine screws (ISO 10642, 90°), zinc — apron lip cleats B1](https://www.mcmaster.com/91420A444/) (91420A444) | 1 pack-50 | McMaster-Carr | panel | left | $10 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | left | $61 |
@@ -421,7 +428,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + M6 screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | left | $6 |
 | [M6 × 25 pan-head machine screws (ISO 7045 / ISO 7380 button), zinc — ply-mount joints](https://www.mcmaster.com/92005A430/) (92005A430) | 12 ea | McMaster-Carr | front-board, water | pinhole-wall | $10 |
 | [1/8" 18-8 SS blind rivets, grip 0.188–0.250in — HDPE surround + corner-skin ribs (100-pack ×5)](https://www.mcmaster.com/97525A425/) (97525A425) | 5 pack | McMaster-Carr | panel | left | $69 |
-| [#14 × 3/4in Phillips rounded-head sheet-metal screw, zinc (McMaster 90190A313) — pipe + cable clips on ply, rear-panel brackets (RP1), Fan-B louvre plate](https://www.mcmaster.com/90190A313/) (90190A313) | 189 ea | McMaster-Carr | electrical, panel, water | pinhole-wall, left, right | $28 |
+| [#14 × 3/4in Phillips rounded-head sheet-metal screw, zinc (McMaster 90190A313) — pipe + cable clips on ply, rear-panel brackets (RP1), Fan-B louvre plate](https://www.mcmaster.com/90190A313/) (90190A313) | 192 ea | McMaster-Carr | electrical, panel, water | pinhole-wall, left, right | $28 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/93475A250/) (93475A250) | 4 ea | McMaster-Carr | front-board | pinhole-wall | $1 |
 | [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 5 25-pack | McMaster-Carr | water | right | $78 |
 | [Cushioned loop clamp, 1-1/8in ID (3/4in pipe), 304 SS / EPDM — 5-pack](https://www.mcmaster.com/3225T251/) (3225T251) | 1 5-pack | McMaster-Carr | water | right | $10 |
@@ -472,7 +479,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 90 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,279–$4,522** |
+| **fasteners-hardware subtotal** | | | | | **$4,283–$4,532** |
 
 ### optics
 
@@ -751,13 +758,13 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,038–$9,053 |
+| Local fab | 101 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,230–$9,309 |
 | McMaster-Carr | 288 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,286–$7,387 |
 | Online Metals | 17 | aluminum, stainless-sheet, steel-structural | $4,871–$5,291 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 16 | plastics-sheet, plumbing-fittings | $2,313 |
-| Amazon | 42 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,109–$2,124 |
+| Amazon | 41 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,099–$2,114 |
 | Renogy | 6 | electrical-distribution, electrical-power | $1,179–$1,330 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,176 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
@@ -796,6 +803,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
 | B&H | 1 | tools-safety | $58 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
+| DK Hardware | 1 | electrical-distribution | $22–$50 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $34–$50 |
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
 | DripDepot | 4 | fasteners-hardware, plumbing-fittings | $38–$40 |
@@ -804,9 +812,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | Aircraft Spruce | 2 | adhesives-finishes | $32–$36 |
 | Staples | 1 | tools-safety | $35 |
 | Ruland | 1 | fasteners-hardware | $28–$33 |
+| Elliott Electric | 1 | electrical-distribution | $12–$32 |
 | SK Grimes | 1 | optics | $10–$30 |
 | Stouffer | 1 | tools-safety | $24 |
 | Global Industrial | 1 | fasteners-hardware | $20 |
+| Newegg | 1 | electrical-distribution | $9–$16 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
 | SaltwaterAquarium.com | 1 | plumbing-fittings | $5 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |

@@ -33,21 +33,23 @@ def draw_mc4_bulkhead(ax, cx, cy, r=8, positive=True, z=6):
             fontsize=8, fontweight="bold", color=col if positive else C_OUT, zorder=z + 1)
 
 
-def draw_nema_inlet(ax, cx, cy, w=52, h=52, z=6):
-    """NEMA 5-15 weatherproof power INLET (male) — flanged body with two flat
-    blades + ground pin, under a weatherproof cover shown IN PLACE across the
-    face (same translucent-cover style as the WR duplex in-use cover)."""
+def draw_nema_inlet(ax, cx, cy, cover, body, screws, z=6):
+    """Leviton 5278-CWP power INLET (male) on its side: well diameter `body`, flip cover and screw pattern as (w, h) (mm); two flat
+    blades + ground pin under the clear cover."""
+    (w, h), (sw, sh) = cover, screws
     # flanged body (the part bolted to the panel)
-    ax.add_patch(mpatches.FancyBboxPatch((cx - w / 2, cy - h / 2), w, h,
-                 boxstyle="round,pad=1,rounding_size=6", fc=C_NEMA, ec=C_AC, lw=1.4, zorder=z))
+    ax.add_patch(mpatches.Circle((cx, cy), body / 2, fc=C_NEMA, ec=C_AC, lw=1.4, zorder=z))
+    for i in (-1, 1):
+        for j in (-1, 1):
+            ax.add_patch(mpatches.Circle((cx + i * sw / 2, cy + j * sh / 2), 2.6, fc="#8A8F96", ec=C_OUT, lw=0.8, zorder=z))
     # inlet face: two flat male blades + round ground pin
     for dx in (-7, 7):
         ax.add_patch(mpatches.Rectangle((cx + dx - 1.6, cy - 2), 3.2, 14,
                      fc="#909098", ec=C_OUT, lw=0.8, zorder=z + 0.4))
     ax.add_patch(mpatches.Circle((cx, cy - 9), 3.2, fc="#909098", ec=C_OUT, lw=0.8, zorder=z + 0.4))
     # weatherproof cover IN PLACE across the face (translucent, contents visible)
-    ax.add_patch(mpatches.FancyBboxPatch((cx - w / 2 - 6, cy - h / 2 - 6), w + 12, h + 12,
-                 boxstyle="round,pad=2,rounding_size=12", fc="#EAF4FF", ec="#5A7A9A",
+    ax.add_patch(mpatches.FancyBboxPatch((cx - w / 2, cy - h / 2), w, h,
+                 boxstyle="round,pad=0,rounding_size=12", fc="#EAF4FF", ec="#5A7A9A",
                  lw=1.4, alpha=0.6, zorder=z + 1.2))
 
 

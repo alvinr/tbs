@@ -33,7 +33,7 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
             "electrical": [
                 ("moved", r"Battery Bank → Power Core", "the old set-in hung all the board's screws and clips on the battery's tag"),
                 ("only (old|new)", r"Transport Locks", "the stays' anchors are the light trap's own parts; the old script drew each bolt in five pieces"),
-                ("comp", r"shim block", "a cut piece shows its weight"),
+                ("comp", r"shim block|inlet plate", "a cut piece shows its weight"),
                 ("look", r"", "a bought part has one color in every model; the old scripts each picked their own shade"),
                 ("scene", r"(Overview|Labeled|Distribution): (eye|at)", "aimed at the middle of the parts, 200mm further in: the old one also counted what is not drawn"),
                 ("label", r"BUSBARS", "it points at the middle of the bar")],

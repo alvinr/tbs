@@ -1490,7 +1490,7 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
     finally:
         d.ruby_box, d.ruby_cylinder = ob, oc
     X, Z, H = t.PWR_PANEL_X, t.PWR_PANEL_Z, t.PWR_PANEL_H
-    ix, iz = X + t.PP_INLET[0] + t.PP_INLET[2] / 2, Z + t.PP_INLET[1] + t.PP_INLET[3] / 2
+    ix, iz = X + t.PP_INLET[0], Z + t.PP_INLET[1]
     want = {"NEMA 5-15 shore inlet": (ix, iz), "NEMA inlet weatherproof cover": (ix, iz),
             "WR duplex outlet (Cct E cooler)": (X + t.PP_DUPLEX[0], Z + t.PP_DUPLEX[1]),
             "WR duplex in-use cover": (X + t.PP_DUPLEX[0], Z + t.PP_DUPLEX[1]),

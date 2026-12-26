@@ -132,7 +132,8 @@ def labels(v, big):
     if not big:
         for x, z, q in ((t.BA_X + t.BA_PACK_W / 2, t.BA_H_LO + 170, "BAT 1"), (t.BA_X + t.BA_PACK_W / 2, t.BA_STACK_Z2 + 165, "BAT 2\n(opt.)"),
                         (t.INVERTER_X + t.INVERTER_W / 2, t.INVERTER_Z + 110, "INVERTER\n12→120V\n(terminals up)"), (t.CONTACTOR_X + t.CONTACTOR_W / 2, t.EP_POST_Z + 66, "CONT."),
-                        (t.SHORE_CHG_X + 42, t.SHORE_CHG_Z + 90, "SHORE\nCHARGER\n12/15")):
+                        (t.SHORE_CHG_X + 48, t.SHORE_CHG_Z + 140, "SHORE\nCHARGER"),
+                        (t.EP_X + 24, t.AC_CHARGER_AT[1], "120V\nOUT"), (t.EP_X + t.EP_COL_W - 41, t.AC_INVERTER_AT[1] + 38, "120V\nIN")):
             v.text(x, z, q, fs=6, bold=True, bg=True)
         for x, z in t.INV_SCREWS + t.MPPT_SCREWS:
             v.circle(x, z, t.M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=20)
@@ -159,7 +160,7 @@ def sheet5():
         (em.wire_points("battery -")[-2][0], 850, "battery − 2/0", C_OUT),
         (em.INV_FUSE_X0 + 20, 780, "40A ANL 5005,\nCct E", "#127A66"),
         (D.X1 - D.T18 / 2, t.EP_FASCIA_SCREW_Z[0], "fascia screws, #8 × 2in:\n2 here, 2 through the\nsplash wall", GREY),
-        (t.INVERTER_X + 170, 520, "Cct E − return,\n8 AWG", "#127A66"),
+        (2200, 668, "Cct E − return,\n8 AWG", "#127A66"),
         (*t.INV_SCREWS[3], "#6 × 5/8in screw +\nM5 washer, each foot", GREY)], ha="right", fs=6)
     v.dv(x - 42, t.BA_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.BA_H_LO), ref=D.X1)
     v.dh(D.X0, D.X1, y - 13, f"{fmt_mm(D.X1 - D.X0)} BACKBOARD", ref=D.Z0, above=False)
@@ -234,6 +235,7 @@ def sheet5():
              "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
              "· Charge: PV array → MPPT 100/50 → busbars. Ratings per Sheet 1. Reach-optimized, on a plywood backboard cut from the chem-shelf sheet.",
              "· Cct E: 6006 disconnect (3rd in the row) + 40A 5005 ANL below the fascia → inverter, 8 AWG.",
+             "· 120V: the shore charger plugs into its own outlet box on the near side lip; the inverter's whole 2ft cord plugs up into an inlet box on the other lip, open at the bottom. 14/2 UF-B between the boxes, ground on every device.",
              f"· Backboard on the wall's inner flats: {len(t.EP_STUDS)}× M6 × 30 CD weld studs (X{t.EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[0][0])}; X{t.EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[-1][0])}), {fmt_dia(t.WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
              f"· Side lips: {len(t.EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(t.EP_LIP_SCREW_Z[0])} up at {fmt_mm(t.EP_LIP_SCREW_Z[1] - t.EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
              f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(t.EP_CLIP_L)}, in the corners behind it at Z{t.EP_XM_CLIP_Z[0]} and {t.EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",

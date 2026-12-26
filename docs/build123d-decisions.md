@@ -1312,7 +1312,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - The listed `nema-inlet` (Amazon B0CLDC8X5J) is titled "5-15R outlet", which would be a socket. It must have blades.
 - **I suggest Leviton 5278-CWP instead**, sold by its maker as a 5-15P male inlet ([Leviton](https://leviton.com/products/5278-cwp), with a dimensioned drawing).
 - **Depth fits:** 26.8mm proud of the plate, 42mm allowed. Behind the plate it needs 42.1mm.
-- **The opening does not fit as drawn:** it needs a round 48mm hole and four screws, 47.6 × 82.6mm apart, not a 55 × 45mm cut-out. Its cover is 72 × 116mm. Upright it would hit the cooler outlet's cover, so it goes **on its side**, moved 10mm toward the hood's edge and 7.5mm up. That leaves 15mm to the cooler outlet's cover and 5mm to a hood nut.
+- **The opening does not fit as drawn:** it needs a round 58mm hole and four screws, 47.6 × 82.6mm apart, not a 55 × 45mm cut-out. Its cover is 72 × 116mm. Upright it would hit the cooler outlet's cover, so it goes **on its side**, moved 10mm toward the hood's edge and 7.5mm up. That leaves 15mm to the cooler outlet's cover and 5mm to a hood nut.
 
 **Both**
 
@@ -1328,7 +1328,11 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **With 99b:** that moves only the charger's 12V wires. This route fits both answers.
 - **Checked:** boxes, cable and plug space against today's drawn parts. **Not checked:** the lids' swing, and the boxes against the makers' own drawings.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/100-shore-cable.png`
-- **Now:** nothing built. Report 7.6 and the safety report say what is true of today's design.
+- **Now:** built as agreed, both lines. Four details came up on the way:
+    - The box over the inverter opens **downward**, not sideways: sideways, the cord's socket hit the contactor. It is also drier that way.
+    - Its inlet stands on a small steel plate (Sheet 9, piece 9), because the inlet's four screws miss the box's own two.
+    - The shore charger's outlet box and its clear cover stand in front of the lower half of the charger, 25mm clear of it.
+    - The Cct E − wire moves 5mm closer to the board, and the solar + cable passes 10mm lower through the hood, with its hole.
 
 ### 101. The near end beam of the right walkway, and four pipes
 
@@ -1510,10 +1514,10 @@ The fixes belong on `tidy-up`.
 | E93 | Solar charger, battery − wire | **Fixed with decision 94.** In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
 | E94 | Electrical Sheet 7, E-stop loop | **Two push-to-break buttons in series "hold" the contactor in. This contactor latches, so they would never open it.** Decision 99a |
 | E95 | Electrical Sheet 7, solar charge line | Drawn to the battery + post; the 3D model, Sheet 5 and the report take it to the (+) busbar. Which is right depends on decision 99b |
-| E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too. Decision 100 |
+| E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too. **Fixed with decision 100.** |
 | E97 | Solar array labels, electrical Sheets 1, 6 and 7 | **Fixed.** Said 12V and 30A. The panels are 24V-class and give 20.6A together. Now both come from one place |
 | E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
-| E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. Decision 100b |
+| E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. **Fixed with decision 100b.** |
 | E100 | Construction report, steps 1.1 and 1.7 | **Fixed.** The tote frame's top ring was fitted last on site, after the totes; the frame report §3.8 welds it in the shop. Checked on the solids: the totes slide in past the finished frame, so it goes in as one welded piece, in step 1.1 |
 | E101 | `generate_corridor_water_panel.py`, `tee()`; `bought.py` | **Fixed.** ½in tees were drawn Ø39 at the sockets; a real one is about Ø27.4 (the size of the ½in adapter's socket; the tee's maker prints none). At Ø39 the new trunk tee would have cut 1.5mm into the tray's rim; at its real size it clears it by 2mm |
 

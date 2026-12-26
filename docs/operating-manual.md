@@ -272,7 +272,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.5.16 — On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).
 - [ ] 1.5.17 — Clamp the **stake** to the main-panel earth terminal (or bond to a building ground or grounded water pipe instead).
 
-> **Shore power:** only from an RCD/GFCI-protected supply, into the NEMA 5-15 inlet on the exterior (Victron IP65 charger). Never run an extension cord or generator into the wet interior. Leave it connected whenever available.
+> **Shore power:** plug the **GFCI on its short cord** into the site's outlet, press its TEST button (it must trip) and RESET, then run the outdoor extension cord from it to the shore inlet on the power panel (Victron IP65 charger). Never run an extension cord or generator into the wet interior. Leave it connected whenever available.
 
 ### 1.6 Ventilation and Cooling
 - [ ] 1.6.1 — Switch ON the **exhaust fan** (circuit A).

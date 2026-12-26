@@ -52,8 +52,8 @@ def schematic(s, x, y):
     s.text(col[2] + 100, y + 74, "CONTAINER INTERIOR", fs=7, color=C_DIM, bold=True, ha="center")
     blue = "#CBD8E6"
     rows = (("SOLAR PANELS", t.SOLAR_ARRAY_TXT, "#DDF0DD", "MC4 bulkhead ×3", "MPPT CONTROLLER", "Victron 100/50", "#FBF2CC", GREEN, "MC4", "10 AWG PV", 1),
-            ("SHORE POWER", "120V AC grid", "#FBEFC8", "NEMA 5-15P inlet", "SHORE CHARGER", "Victron IP65 12/15", "#F3ECCB", AMBER, "AC cord", "120V AC", 1),
-            ("EVAP COOLER", "120V AC · 82W", "#FBDDC2", "120V AC WR outlet", "INVERTER + FUSE", "12→120V · Cct E 40A DC", "#FBF2CC", ORANGE, "AC cord", "from inverter", -1),
+            ("SHORE POWER", "120V AC grid", "#FBEFC8", "NEMA 5-15P inlet", "SHORE CHARGER", "Victron IP65 12/15", "#F3ECCB", AMBER, "GFCI, AC cord", "14/2 UF-B", 1),
+            ("EVAP COOLER", "120V AC · 82W", "#FBDDC2", "120V AC WR outlet", "INVERTER + FUSE", "12→120V · Cct E 40A DC", "#FBF2CC", ORANGE, "AC cord", "14/2 UF-B", -1),
             ("EMERGENCY E-STOP", "McMaster 6741K41", "#F3D3D0", "E-stop button", "BATTERY CONTACTOR", "ML-RBS, in battery + feed", "#F3D3D0", PURPLE, "", "control 2×12 AWG", 1))
     got = []
     for i, (a, a2, fc, mid, b, b2, fb, c, t1, t2, way) in enumerate(rows):
@@ -99,8 +99,8 @@ def sheet6():
     v.lead(px + t.PP_MC4_XS[0], pz + t.PP_MC4_ZS[-1] + 6, x + 20, T - 4, "SOLAR PV INPUTS (×3 PAIRS): 3×200W array (parallel) → MPPT, IP67 MC4 bulkheads", color=GREEN, bbox=S.td.LBL_BG)
     v.lead(ex + 12, ez - 8, R, y + 34, "EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount ·\n1¼in button · TRIPS BATTERY CONTACTOR", color=RED)
     v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD RODS (×4):\ncap nut on a sealing washer", color=C_DIM)
-    ix, iy, iw, ih = t.PP_INLET
-    v.lead(px + ix + iw, pz + iy + ih / 2, R, y + 128, "NEMA 5-15P WEATHERPROOF INLET,\n120V AC SHORE POWER,\nunder its flip cover", color=AMBER)
+    ix, iy = t.PP_INLET
+    v.lead(px + ix + t.PP_INLET_COVER[0] / 2, pz + iy, R, y + 128, "NEMA 5-15P INLET, on its side\n(Leviton 5278-CWP), 120V AC SHORE\nPOWER, under its flip cover", color=AMBER)
     v.lead(px + t.PP_DUPLEX[0] + t.PP_DUPLEX_COVER[0] / 2, pz + t.PP_DUPLEX[1], R, y + 86, "WEATHERPROOF AC OUTLET (120V WR duplex\non its side; GFCI at inverter), CIRCUIT E\nCOOLER, under its clear in-use cover:\ncover off, travel plate on for transport", color=AMBER)
     v.lead(D.RIM[1] - 10, D.RIM[2] + 12, R, y + 14, f"PAN FLANGE {fmt_mm(D.FL)}, on the wall skin", color=C_DIM)
     v.lead(D.RIM[0] - 8, pz + 20, L, y + 10, "corrugated\ncontainer wall", ha="right", color=C_DIM)
@@ -108,7 +108,7 @@ def sheet6():
     v.dh(*D.RIM[:2], y - 15, f"{fmt_mm(D.RIM[1] - D.RIM[0])} OVER THE FLANGE", ref=D.RIM[2], above=False)
     v.dv(x - 6, pz, pz + D.PH, fmt_mm(D.PH), ref=px)
 
-    x2, k2, cut_x = 384, 1 / 1.75, px + ix + iw / 2 + 2
+    x2, k2, cut_x = 384, 1 / 1.75, px + ix + 2
     w = s.view(x2 - 7, y - 14, 115, 184, k2, D.SKIN - 38, D.RIM[2] - 5, None, look="left")
     s.title(x2 + 50, y + 190, "VIEW B — CROSS-SECTION, RECESSED PAN (1:1.75)")
     s.text(x2 + 50, y + 187, f"vertical cut through the inlet and the outlet (X{fmt_num(cut_x)}), looking toward the cargo doors", fs=6.4, color=C_DIM, ha="center")
@@ -124,17 +124,18 @@ def sheet6():
     w.lead(-18, D.RIM[2] + 1.5, l, y - 4, f"VALLEY CLOSURES {fmt_mm(D.CLOSURE)} steel,\nwelded in at the flange edge;\nSikaflex-1a at the weld toes\n(water- + light-tight)", ha="right")
     w.lead(D.FACE_Y + 1.5, mz - 12, r, y + 158, f"FACE PLATE {fmt_mm(D.FT)}, {fmt_mm(D.FACE_Y)} inside\nthe wall (devices surface-\nmounted + gasketed)")
     w.lead(FAR_Y - 0.7, mz - 60, r, y + 122, f"COVER HOOD {fmt_mm(D.HT)}, {fmt_mm(D.HOOD_D)} deep\n(back + top + sides;\nopen bottom)")
-    w.lead(D.FACE_Y - 34, pz + iy + 30, l, y + 128, "shore inlet + cover:\nthe deepest device\nin transport", ha="right", color=AMBER)
+    w.lead(D.FACE_Y - 20, pz + iy + 20, l, y + 128, "shore inlet + cover:\nthe deepest device\nin transport", ha="right", color=AMBER)
     w.lead(D.FACE_Y - t.PP_DUPLEX_COVER_D + 2, pz + t.PP_DUPLEX[1], l, y + 74, f"cooler outlet +\nin-use cover,\n{fmt_mm(round(t.PP_DUPLEX_COVER_D - t.PWR_PANEL_BOX_D))} past the wall", ha="right", color=AMBER)
-    w.lead(D.IN_Y + t.PV_BUS_H - 3, em.PV_BUS_C[1][1] + 30, r, y + 111, "PV− busbar → MPPT", color=GREEN)
-    w.lead(em.PV_FEED_YD + 3, em.MC4_FEED_Z + 14, r, y + 50, "PV+ busbar → solar\nswitch → MPPT", color=GREEN)
-    w.lead(D.IN_Y + 40, ez, r, y + 66, "E-stop contact body\n(beyond)", color=RED)
+    w.lead(D.IN_Y + 14, pz + 140, r, y + 108, "PV− busbar → MPPT", color=GREEN)
+    w.lead(em.PV_FEED_YD + 3, em.MC4_FEED_Z, r, y + 44, "PV+ busbar → solar\nswitch → MPPT", color=GREEN)
+    w.lead(D.IN_Y + 30, pz + t.PP_DUPLEX[1] + t.AC_BOX[1] / 2 + 4, r, y + 92, "E-stop contact body\n(beyond)", color=RED)
     w.lead(D.IN_Y + 72, mz - D.STUD_IN, r, y + 138, "M6 hood rod, bolted through\nthe plate and the hood's back,\nwasher + nyloc nut at each", color=C_DIM)
+    w.lead(D.IN_Y + 50, pz + t.PP_DUPLEX[1], r, y + 72, "one-gang box behind each\n120V device; the plate\ncloses it", color=C_DIM)
     s.text(r, y + 10, "cables enter the hood from below;\nonly PV+ comes through its side", fs=6.2, color=C_DIM)
     w.dh(D.SKIN, D.FACE_Y, y - 21, f"{fmt_mm(t.PWR_PANEL_BOX_D)} RECESS", ref=D.RIM[2], above=False)
     w.dh(D.IN_Y, FAR_Y, y - 21, f"{fmt_mm(D.HOOD_D)} HOOD", ref=pz, above=False)
     w.dv(x2 + 103, pz, mz, f"{fmt_mm(D.PH)} PLATE", ref=FAR_Y, right=True)
-    w.lead(em.wire_points("120V")[-3][1], em.wire_points("120V")[-3][2] + 10, r, y + 26, "Cct E AC line, up from\nthe inverter", color=ORANGE)
+    w.lead(em.wire_points("120V")[-1][1] + 3, em.wire_points("120V")[-1][2] - 10, r, y + 26, "14/2 UF-B up from the\ninverter's inlet box", color=ORANGE)
     schematic(s, 60, 44)
     s.notes(["NOTES",
              f"1. In transport the deepest device (shore-inlet cover, {fmt_mm(t.PWR_PANEL_PROUD)}) ends {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the skin: within the ISO envelope. The cooler outlet's cover comes off first; the travel plate (Sheet 9) goes on in its place.",
@@ -159,7 +160,7 @@ def sheet8():
     rounds, squares = D.openings()
     for cx, cy, q in rounds:
         v.cross(px + cx, pz + cy, q / 2 + 3)
-    (nx, ny, nw, nh), (dx, dy, dw, dh) = squares
+    ((dx, dy, dw, dh),), (nx, ny), (sw, sh) = squares, t.PP_INLET, t.PP_INLET_SCREWS
     ex, ey = t.PP_ESTOP_XY
     m1, m2 = t.PP_MC4_XS
     z1, z2, z3 = t.PP_MC4_ZS
@@ -175,18 +176,21 @@ def sheet8():
     for i, (q, at) in enumerate([(I, I), (c1 - half, b1), (z1, m1), (c2 - half, b2), (z2, m1), (z3, m1), (c1 + half, b1), (c2 + half, b2), (H - I, I)]):
         v.dv(left - 8 * (i + 1), pz, pz + q, size(q), ref=(px, px + at))
     v.dv(left - 82, pz, pz + H, f"{fmt_mm(H)} OVERALL", ref=px, fs=7.4)
-    for i, (q, at) in enumerate([(dy, dx + dw), (oy, s2), (ey, ex), (ny, nx + nw)]):
+    for i, (q, at) in enumerate([(dy, dx + dw), (oy, s2), (ey, ex), (ny, nx + t.AC_BOX_SCREW_PITCH / 2)]):
         v.dv(right + 8 * i, pz, pz + q, size(q), ref=(px + W, px + at), right=True)
     for (ax, ay, aw, ah) in squares:
         v.dh(px + ax, px + ax + aw, v.y + (ay - 10 + 8) * k, fmt_mm(aw), above=False, lbl_bg=True)
-        v.dv(v.x + (ax - (9 if ay > 100 else 20) + 8) * k, pz + ay, pz + ay + ah, fmt_mm(ah), lbl_bg=True)
+        v.dv(v.x + (ax - 12) * k, pz + ay, pz + ay + ah, fmt_mm(ah), lbl_bg=True)
+    v.dh(px + nx - sw / 2, px + nx + sw / 2, v.y + (ny - sh / 2 - 4) * k, fmt_mm(sw), above=False, lbl_bg=True)
+    v.dv(v.x + (nx - sw / 2 - 4) * k, pz + ny - sh / 2, pz + ny + sh / 2, fmt_mm(sh), lbl_bg=True)
     v.dh(a, b, y + 207, f"{fmt_mm(b - a)} WALL CUTOUT · {fmt_mm(d - c)} tall", ref=d)
     R = right + 36
     v.lead(px + m1 - D.MC4_HOLE / 2, pz + z3 + 2, x - 4, y + 212, f"6× {fmt_dia(D.MC4_HOLE)} MC4 PANEL HOLE ({fmt_mm(m2 - m1)} pitch)", ha="right")
     v.lead(px + b2 + 2, pz + c2 + half + 2, x + 226, y + 212, f"4× {fmt_dia(t.PV_BUS_BOLT_HOLE)} SOLAR BUSBAR SCREW (M5), {fmt_mm(t.PV_BUS_MOUNT)} apart in each pair")
-    v.lead(px + nx + nw, pz + ny + nh / 2, R, y + 160, "SHORE-INLET CUTOUT\n(per inlet template)")
+    v.lead(px + nx + t.PP_INLET_HOLE / 2 - 2, pz + ny + 10, R, y + 178, f"SHORE INLET: {fmt_dia(t.PP_INLET_HOLE)} hole,\n4× {fmt_dia(t.OUTLET_SCREW_TAP)}, tap #6-32")
+    v.lead(px + nx + t.AC_BOX_SCREW_PITCH / 2 + 2, pz + ny - 1, R, y + 148, f"2× {fmt_dia(t.PP_BLANK_HOLE)}, countersunk, {fmt_mm(t.AC_BOX_SCREW_PITCH)}\napart: the box behind the inlet")
     v.lead(px + dx + dw, pz + dy + dh - 5, R, y + 118, f"COOLER OUTLET, on its side:\n{fmt_mm(dw)} × {fmt_mm(dh)}")
-    v.lead(px + s2 + 1, pz + oy, R, y + 92, f"2× {fmt_dia(t.OUTLET_SCREW_TAP)}, tap #6-32, {fmt_mm(t.OUTLET_SCREW_PITCH)} apart:\nthe outlet's own screws")
+    v.lead(px + s2 + 1, pz + oy, R, y + 62, f"2× {fmt_dia(t.PP_BLANK_HOLE)}, {fmt_mm(t.OUTLET_SCREW_PITCH)} apart: one pair of\nscrews holds cover, outlet + box")
     v.lead(px + ex, pz + ey + t.ESTOP_HOLE_D / 2, x + 128, y + 126, f"{fmt_dia(t.ESTOP_HOLE_D)} E-STOP\n(22mm mount)", ha="center")
     v.lead(px + W - I + 3, pz + I, R, y + 22, f"4× {fmt_dia(D.STUD_D)} HOOD ROD HOLE (M6) ·\n{fmt_mm(I)} inset TYP")
     v.lead(px, pz, x - 20, y - 14, "DATUM (0, 0)", ha="right", bbox=S.td.LBL_BG)
@@ -213,7 +217,8 @@ def piece(s, x, y, k, key, look, name):
 
 def sheet9():
     parts, J = assembly()
-    s = Sheet(9, "EXTERNAL POWER PANEL — RECESSED PAN & WALL MOUNT", "PIECES 1:4 · SECTIONS 1:1.67, 1:1", [*parts, *D.blank()[0]], J)
+    plate = next(p for p in D.fitted(em.inverter) if p.name.startswith("Cct E inlet plate"))
+    s = Sheet(9, "EXTERNAL POWER PANEL — RECESSED PAN & WALL MOUNT", "PIECES 1:4 · SECTIONS 1:1.67, 1:1", [*parts, *D.blank()[0], plate], J)
     k = 0.25
     W, H = D.PW, D.PH
     ox, oy = 34, 366
@@ -242,6 +247,13 @@ def sheet9():
     s.text(ox + 116, oy - 220, f"Pan = face plate + 4 walls ({fmt_mm(D.WT)}, {fmt_mm(t.PWR_PANEL_BOX_D)} deep)\nwelded round its EDGE, out to the wall skin; flange\nwelded to the pan mouth. Hood hangs on 4 M6 rods\nthrough the plate; bottom left OPEN.",
            fs=6.4, color=C_DIM)
 
+    q = piece(s, ox + 206, oy - 126, k, plate.key, "top", f"9) CCT E INLET PLATE, {fmt_mm(t.PWR_PANEL_D)}")
+    (cx, _, _), cy = em.ac.FRONT["inverter inlet"][0], t.AC_INVERTER_AT[0]
+    for i in (-1, 1):
+        q.circle(cx, cy + i * t.AC_BOX_SCREW_PITCH / 2, t.PP_BLANK_HOLE / 2, lw=0.9)
+        for j in (-1, 1):
+            q.circle(cx + j * t.PP_INLET_SCREWS[1] / 2, cy + i * t.PP_INLET_SCREWS[0] / 2, t.OUTLET_SCREW_TAP / 2, lw=0.9)
+    s.text(ox + 192, oy - 140, f"{fmt_dia(t.PP_INLET_HOLE)} hole; 4× {fmt_dia(t.OUTLET_SCREW_TAP)}, tap\n#6-32, {fmt_mm(t.PP_INLET_SCREWS[0])} × {fmt_mm(t.PP_INLET_SCREWS[1])};\n2× {fmt_dia(t.PP_BLANK_HOLE)}, {fmt_mm(t.AC_BOX_SCREW_PITCH)} apart;\nall centered", fs=6.2, color=C_DIM)
     p = piece(s, ox + 200, oy - 242, k, "blank", "far", f"8) TRAVEL PLATE, {fmt_mm(t.PP_BLANK_T)}")
     for q in (-1, 1):
         p.circle(em.OUTLET_X + q * t.OUTLET_SCREW_PITCH / 2, em.OUTLET_Z, t.PP_BLANK_HOLE / 2, lw=0.9)

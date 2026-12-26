@@ -166,7 +166,7 @@ def outlet():
     body = slab(t.OUTLET_L, -50, 100, t.OUTLET_W)
     return [("WR duplex outlet (Cct E cooler)", slab(t.OUTLET_L, gt + st + t.OUTLET_FACE - t.OUTLET_D, t.OUTLET_D, t.OUTLET_W), "#FFF0CC"),
             ("Cooler outlet strap", K.cut(slab(t.OUTLET_STRAP_L, gt, st, t.OUTLET_STRAP_W), body), ST), ("Cooler outlet gasket (neoprene)", K.cut(slab(gw, 0, gt, gh), body), "#2A2A2A"),
-            *(("Cooler outlet screw #6-32", K.rod((s * t.OUTLET_SCREW_PITCH / 2, gt + st + 2, 0), (0, -1, 0), 1.75, 2 + st + gt + t.PWR_PANEL_D + 2), ST) for s in (-1, 1))]
+            *(("Cooler outlet screw #6-32", K.rod((s * t.OUTLET_SCREW_PITCH / 2, gt + st + 2, 0), (0, -1, 0), 1.75, 2 + st + gt + t.PWR_PANEL_D + 8), ST) for s in (-1, 1))]
 
 
 def outlet_cover():
@@ -175,12 +175,6 @@ def outlet_cover():
     (w, h), d, s, look = t.PP_DUPLEX_COVER, t.PP_DUPLEX_COVER_D, t.PP_DUPLEX_COVER_T, (CLEAR, 0.35)
     side = lambda x: K.box(x, 0, -h / 2, s, d - s, h - s)                                 # noqa: E731
     return [("", K.box(-w / 2, d - s, -h / 2, w, s, h), *look), (" top", K.box(-w / 2, 0, h / 2 - s, w, d - s, s), *look), (" left", side(w / 2 - s), *look), (" right", side(-w / 2), *look)]
-
-
-def shore_inlet():
-    """NEMA 5-15 inlet with its flip cover. Origin: its center on the plate's outer face; y outward."""
-    w, h = t.PP_INLET_COVER
-    return [("NEMA 5-15 shore inlet", K.box(-30, 0, -22.5, 60, 30, 45), "#FFF0CC"), ("NEMA inlet weatherproof cover", K.box(-w / 2, 30, -h / 2, w, 12, h), CLEAR, 0.5)]
 
 
 def light_strip(length, color="#FFF6D8"):
@@ -214,6 +208,6 @@ crimped = lambda shape: shape                                        # noqa: E73
 bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "bonding-lug"), crimped), "pump-dist-block": lambda w, d, h: block(w, d, h, "#3A3A42")(),
                  "battery-disconnect": switch, "fuse-block-5026": fuse_block, "mppt-charge-fuse": anl_block, "inverter-dc-protection": anl_block, "dc-busbar-pos": lambda studs: busbar(studs, "#C0392B"), "dc-busbar-neg": busbar,
                  "ml-rbs-contactor": contactor, "mrbf-200a": post_fuse, "relay-12v-iso": relay, "estop-internal": estop, "estop-external": estop, "cable-grommets": gland, "pv-busbar-2314": solar_busbar,
-                 "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "nema-inlet": shore_inlet, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
+                 "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
                  "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch,
                  "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")}

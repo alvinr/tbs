@@ -4,8 +4,6 @@
 
 IBC-1 and IBC-2 (Blue) stand on IBC-3 (Brown) and IBC-4 (Waste). Every part's key is its name and starts with the tote's name.
 """
-import math
-
 import bought as B
 import kernel as K
 import tbs_constants as t
@@ -36,15 +34,6 @@ def caps():
 
 
 def swap(parts):
-    """The totes a model shows, each part exchanged for its definition where it stands; a model's own paint and see-through stay."""
-    new = {p.name: p for p in totes() + caps()}
-    out, came = [], 0
-    for p in parts:
-        q = p["solid"] and new.get(p["name"])
-        if q:
-            a, b = ([v for c in K.bounds(s) for v in c] for s in (p["solid"], q.solid))
-            if max(map(abs, map(float.__sub__, a, b))) > 0.1 or not math.isclose(K.volume(p["solid"]), K.volume(q.solid), rel_tol=0.001):
-                raise RuntimeError(f"{q.name} is not where, or not what, the model has it")
-            p, came = p | {"solid": q.solid, "comp": q.reg}, came + 1
-        out.append(p)
-    return out, came, came
+    """The totes a model shows, each part exchanged for its definition where it stands."""
+    out, n = B.stand_in(parts, totes() + caps(), "tote_def")
+    return out, n, n

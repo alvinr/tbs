@@ -15,6 +15,11 @@ import tbs_constants as t
 from part import SS, ST, Part
 
 RED, VALVE, CLAMP, WEB = "#C0202A", "#80808A", "#55575E", "#2F5D8A"
+DARK, HEAD, FITTING, PUMP, ACC, FILTER = "#33343A", "#1A1A1A", "#9AA0A6", "#E8884A", "#5A9ACC", "#3A6EA5"
+PUMP_R, PORT_DROP = 50, 18                                    # pump body as modeled; its port centers below the body's top
+ACC_PORT_Z, ACC_PORT_L = 28, 30                               # accumulator ports as modeled: height above the base, length
+TEE_CUFF, BRASS = 12, "#B8B840"                              # tee socket cuffs as modeled
+BB_CAP_H = 78                                                 # filter housing's head as modeled
 PALLET = "#3A3A3A"
 OUTLET_FACE = 6                                               # the outlet valve stands this far inside the pallet's front
 Z = (0, 0, 1)
@@ -107,7 +112,145 @@ def breather():
     return [("", K.rod((0, 0, 0), Z, t.IBC_BREATHER_HEAD_D / 2, t.IBC_BREATHER_HEAD_H), "#202020")]
 
 
-ITEMS = {"valve-v050fp-supply": ball_valve, "valve-v050fp-wall": ball_valve, "valve-v050fp-corridor": ball_valve, "pipe-support-clips": loop_clamp,
+def pump():
+    """Shurflo 2088 pump standing on its base. Origin: center of the base; z up, x toward the outlet."""
+    r, h, tip = PUMP_R, t.PUMP_BODY_H, t.PUMP_YD_SPAN / 2
+    return [(" body", K.rod((0, 0, 0), Z, r, h), PUMP), (" head", K.rod((0, 0, h), Z, r + 3, t.PUMP_CAP_H), DARK),
+            *((f" {n} port", K.rod((s * r, 0, h - PORT_DROP), (s, 0, 0), t.PUMP_PIPE_OD / 2, tip - r), FITTING) for n, s in (("in", -1), ("out", 1)))]
+
+
+def accumulator():
+    """SeaFlo 0.75 L accumulator, its two ports low on opposite sides. Origin: center of the base; z up, x toward the inlet."""
+    r, h = t.ACC_D / 2, t.ACC_BODY_H
+    return [(" Accumulator", K.rod((0, 0, 0), Z, r, h), ACC), (" head", K.rod((0, 0, h), Z, r + 2, t.ACC_CAP_H), DARK),
+            *((f" {n} port", K.rod((s * r, 0, ACC_PORT_Z), (s, 0, 0), t.PUMP_PIPE_OD / 2, ACC_PORT_L), FITTING) for n, s in (("in", 1), ("out", -1)))]
+
+
+def band_clamp(reach):
+    """1/2in worm-drive band round an accumulator and behind its backing. Origin: center of the body, mid band; z along the body, x toward
+    the backing, where the band lies flat `reach` from the center."""
+    r, k, half = t.ACC_D / 2, t.HOSE_CLAMP_BAND_T, t.ACC_CRADLE_W / 2 + 1
+    a, a0 = math.atan2(half, reach) + math.acos(r / math.hypot(reach, half)), math.pi - 0.005      # where the band leaves the body; the front, where it closes
+    side = [(r * math.cos(q), r * math.sin(q)) for q in (a0 - i * (a0 - a) / 24 for i in range(25))] + [(reach, half)]
+    inner = side + [(u, -v) for u, v in reversed(side)]
+    outer = [(u + k, v + math.copysign(k, v)) if u == reach else (u * (1 + k / r), v * (1 + k / r)) for u, v in inner]
+    return [("", K.prism(inner + outer[::-1], -t.HOSE_CLAMP_BAND_W / 2, t.HOSE_CLAMP_BAND_W), ST)]
+
+
+def filter_housing(ports=("in", "out")):
+    """Big Blue 4.5 x 20in housing with a 1in stub in the `ports` given. Origin: center of the head's top; z up, x toward the outlet."""
+    r, h, cap = t.BB_OD / 2, t.BB_H, BB_CAP_H
+    return [(" sump", K.rod((0, 0, -h), Z, r, h - cap), FILTER), (" cap", K.rod((0, 0, -cap), Z, t.BB_CAP_OD / 2, cap), HEAD),
+            *((f" {n} port", K.rod((s * (r - 6), 0, -cap / 2), (s, 0, 0), t.PVC40_OD["1"] / 2, 36), FITTING) for n, s in (("in", -1), ("out", 1)) if n in ports),
+            (" PR button", K.rod((0, 0, 0), Z, 6, 9), ST)]
+
+
+def three_way(lever=1):
+    """SMC 639 three-way ball valve. Origin: its center; x toward the inlet, y up the stem, z along the run. The lever lies over the "+"
+    port, the one at +z, or at -z with `lever` -1."""
+    d = t.DV_SMC639
+    b, r, top = d["BODY"] / 2, d["HUB_D"] / 2, d["H_TOP"] - d["HT"]
+    return [(" body", K.box(-b, -r, -b, 2 * b, 2 * r, 2 * b), BRASS),
+            *((f" run {n}", K.rod((0, 0, s * b), (0, 0, s), r, d["RUN_L"] / 2 - b), BRASS) for n, s in (("+", lever), ("-", -lever))),
+            (" branch", K.rod((b, 0, 0), (1, 0, 0), r, d["BR_L"] - b), BRASS), (" handle stem", K.rod((0, r, 0), (0, 1, 0), 6, top - r), RED),
+            (" handle lever", K.box(-d["HW"] / 2, top, min(-lever * d["HW"] / 2, lever * d["REACH"]), d["HW"], d["HT"], d["REACH"] + d["HW"] / 2), RED)]
+
+
+def sample_valve():
+    """McMaster 3525N13 in-line sampling valve. Origin: center of the line; x along the line, y up the stem, z away from the outlet. The
+    line stays open; a quarter turn of the lever opens the outlet."""
+    d = t.SV_3525N13
+    h, w, top = d["BODY_H"] / 2, d["BODY_W"], d["H_TOP"] - d["HT"]
+    return [("", K.rod((-d["L"] / 2, 0, 0), (1, 0, 0), d["D_THR"] / 2, d["L"]), BRASS),
+            (" body block", K.box(-w / 2, -h, -d["BACK"] - h, w, 2 * h, 2 * d["BACK"] + h), BRASS),
+            (" sampling outlet", K.rod((0, 0, -d["OUT_FACE"]), Z, d["D_OUT"] / 2, d["OUT_FACE"] - h), BRASS),
+            (" handle stem", K.rod((0, h, 0), (0, 1, 0), 5, top - h), RED),
+            (" handle", K.box(-d["HW"] / 2, top, d["BACK"] - d["HL"], d["HW"], d["HT"], d["HL"]), RED)]
+
+
+def spout():
+    """2in PVC nipple in the sampling valve's outlet. Origin: the valve's outlet face; z away from the valve."""
+    d = t.NIP_9173K31
+    return [(" spout", K.rod((0, 0, -d["THR_ENG"]), Z, d["D"] / 2, d["L"]), "#3C3F44")]
+
+
+def check_valve():
+    """SMC 685 one-way valve. Origin: its center; z the way the water flows."""
+    d = t.CV_SMC685
+    a, b = -d["L"] / 2, d["BODY_OFF"] - d["L"] / 2
+    c = b + d["BODY_L"]
+    return [("", K.rod((0, 0, b), Z, d["D"] / 2, c - b), "#8A2BE2"), *((" hex end", K.rod((0, 0, u), Z, d["D_HEX"] / 2, v - u), "#8A2BE2") for u, v in ((a, b), (c, d["L"] / 2)))]
+
+
+def tee():
+    """1/2in slip tee. Origin: where its bores cross; z along the run, x toward the branch."""
+    r, h, b, cuff = t.PUMP_PIPE_OD / 2, t.TEE40_HALF["HALF"], t.TEE40_HALF["H"], TEE_CUFF
+    x = (1, 0, 0)
+    return [(" run", K.rod((0, 0, -h), Z, r + 5, 2 * h), FITTING), (" branch", K.rod((0, 0, 0), x, r + 5, b), FITTING),
+            *((" socket cuff", K.rod(p, q, r + 9, cuff), FITTING) for p, q in (((0, 0, -h), Z), ((0, 0, h - cuff), Z), ((b - cuff, 0, 0), x)))]
+
+
+def female_adapter():
+    """1/2in slip x female adapter on a threaded end. Origin: that end; z out along the line."""
+    d = t.FA_4880K81
+    return [(" socket", K.rod((0, 0, -d["THR_ENG"]), Z, d["D"] / 2, d["L"]), FITTING)]
+
+
+def male_adapter():
+    """1/2in slip x male adapter in a threaded port. Origin: the port's face; z out along the line."""
+    d = t.MA_4880K61
+    a = d["L"] - d["SOCK_L"] - d["HEX_T"] - d["THR_ENG"]
+    b = a + d["HEX_T"]
+    return [(" thread", K.rod((0, 0, -d["THR_ENG"]), Z, d["D_THR"] / 2, a + d["THR_ENG"]), FITTING), (" hex socket", K.rod((0, 0, a), Z, d["D_HEX"] / 2, b - a), FITTING),
+            (" socket", K.rod((0, 0, b), Z, d["D_SOCK"] / 2, d["SOCK_L"]), FITTING)]
+
+
+def cap_bushing():
+    """2 x 1/2in reducing bushing in a tote cap's port, the part above the cap. Origin: center of the port on the cap's top."""
+    d = t.BUSH_4596K437
+    return [("", K.rod((0, 0, 0), Z, d["AF"] / 2, d["HEAD_T"]), FITTING)]
+
+
+def bulkhead(plate):
+    """Banjo TF200 2in tank fitting through a plate this thick. Origin: center of the flange's bearing face, outside; z outward."""
+    out, nut, r = t.XPORT_BULK_FLANGE_T, t.XPORT_BULK_NUT_T, t.XPORT_BULK_FLANGE_D / 2
+    return [(" bulkhead body (TF200)", K.rod((0, 0, out - t.XPORT_BULK_L), Z, 38, t.XPORT_BULK_L - out), FITTING),
+            (" bulkhead nut", K.hexagon((0, 0, -plate - nut), Z, r * math.sqrt(3), nut), FITTING), (" bulkhead flange", K.rod((0, 0, 0), Z, r, out), FITTING)]
+
+
+def camlock():
+    """2in male cam adapter in a tank fitting, the part outside it. Origin: the fitting's outer face; z outward."""
+    return [(" camlock adapter", K.rod((0, 0, 0), Z, t.XPORT_ADAPTER_D / 2, t.XPORT_ADAPTER_L - t.XPORT_NPT_ENGAGE), FITTING)]
+
+
+def dust_cap(beyond):
+    """2in dust cap on a male cam adapter. Origin: the adapter's outer end; z outward; it stands `beyond` past that end."""
+    back = (t.XPORT_CAP_L - beyond) / 2
+    return [(" dust cap", K.rod((0, 0, -back), Z, t.XPORT_CAP_D / 2, back + beyond), ST)]
+
+
+def dosing_plug():
+    """Tapered rubber plug, its taper drawn in two steps. Origin: center of its small end, on the bottle's top."""
+    h, d = t.IBC_DOSE_PLUG_L / 2, t.IBC_DOSE_PLUG_D_TOP
+    return [("", K.rod((0, 0, 0), Z, (t.IBC_DOSE_HOLE_D + d) / 4, h), "#E02020"), (" top", K.rod((0, 0, h), Z, d / 2, h), "#E02020")]
+
+
+def strainer():
+    """Lifegard strainer face down in the tray's well. Origin: center of its underside."""
+    d = t.LG_R441008
+    return [("", K.rod((0, 0, 0), Z, d["DISC_D"] / 2, d["DISC_T"]), FITTING)]
+
+
+def coupling():
+    """1/2in slip coupling. Origin: center of its lower end."""
+    return [("", K.rod((0, 0, 0), Z, t.COUPLING_HALF["D"] / 2, t.COUPLING_HALF["L"]), FITTING)]
+
+
+ITEMS = {"valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-sv01": sample_valve, "sample-tap-sv02": sample_valve, "sv-spout": spout,
+         "check-valve-half": check_valve, "tee-half": tee, "pvc-female-adapter-half": female_adapter, "pvc-adapter-half": male_adapter, "ibc-npt-bushing": cap_bushing,
+         "bulkhead-2in": bulkhead, "camlock-2in-male": camlock, "camlock-dust-cap-2in": dust_cap, "ibc-cap-vent-stopper": dosing_plug, "tray-pickup-strainer": strainer,
+         "coupling-half": coupling,
+         "shurflo-2088": pump, "seaflo-accumulator": accumulator, "acc-band-clamp": band_clamp, "bigblue-housing": filter_housing, "valve-v050fp-supply": ball_valve, "valve-v050fp-wall": ball_valve, "valve-v050fp-corridor": ball_valve, "pipe-support-clips": loop_clamp,
          "ibc-tote-1000l": tote, "ibcf-antislip-mat": friction_pad, "ibc-top-cap": tote_cap, "ibc-breather": breather, "lifepo4-100ah": battery, "solar-stow-straps": battery_strap, "evap-cooler-mc18m": cooler}
 SIZED = {"pipe-support-clips": lambda od: "pipe-support-clips" if od < 24 else "pipe-support-clips-3q"}
 
@@ -122,3 +265,20 @@ def put(reg, key, name, at, x=None, y=None, z=None, alpha=1.0, make="bought", **
     own = SIZED[reg](**size) if reg in SIZED else reg
     return [Part(key + (f"-{n}" if n else "") if key else name + end, name + end, K.place(body, m, (0, 0, 0), at), None, own, color, make=make, alpha=see[0] if see else alpha, plain=True)
             for n, (end, body, color, *see) in enumerate(ITEMS[reg](**size))]
+
+
+def stand_in(parts, new, what):
+    """A model's parts with each one in `new` exchanged for its definition, found by name where it stands: (parts, how many). The model
+    keeps its own paint and see-through, and a definition that is not where, or not what, the model has is refused."""
+    by, n, out = {}, 0, []
+    for q in new:
+        by.setdefault(q.name, []).append((q, [v for c in K.bounds(q.solid) for v in c]))
+    for p in parts:
+        if p["solid"] and p["name"] in by:
+            b = [v for c in K.bounds(p["solid"]) for v in c]
+            q, far = min(((q, max(abs(u - v) for u, v in zip(b, w))) for q, w in by[p["name"]]), key=lambda c: c[1])
+            if far > 0.1 or not math.isclose(K.volume(p["solid"]), K.volume(q.solid), rel_tol=0.001):
+                raise RuntimeError(f"{what}: {q.name} is {far:.2f}mm from where the model has it, {K.volume(q.solid):.0f}mm³ against {K.volume(p['solid']):.0f}mm³")
+            p, n = p | {"solid": q.solid, "comp": q.reg}, n + 1
+        out.append(p)
+    return out, n

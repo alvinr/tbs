@@ -52,6 +52,12 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Pole T-handle", r"^Telescoping pool pole", "the handle clamped on its own pole"),
     (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),
     (r"^Seam lap silicone", r"^Tray panel", "the sealant bed in its own lap"),
+    (r"^ACC-0\d Accumulator", r"^ACC-0\d band clamp", "the band round its own body"),
+    *((rf"^{tee} ", rf"^({tee} |{lines})", "one bought tee and the lines glued into it")
+      for tee, lines in (("IBC-4 waste merge tee", "DV-01 -> IBC-4 merge|DV-02 waste -> IBC-4|Waste merge -> IBC-4"), ("Blue draw tee", "Draw tee -> P-01|IBC-[12] dip tube"),
+                         ("X1 fill tee", "X1 fill -> IBC-1|Fill tee -> IBC-2"), (r"IBC-3 draw tee \(P-02 / P-05\)", "IBC-3 dip tube|IBC-3 tee -> P-02|Brown tap"))),
+    (r"^IBC-\d cap draw bushing", r"^IBC-\d dip tube", "the dip tube goes down through its bushing"),
+    (r"^X\d .*camlock adapter", r"^X\d .*dust cap", "the dust cap closes over the camlock adapter"),
 ]
 MERGE = "fixed on tidy-up, comes with the merge"
 WAITING = [                                                   # (part, part, decision)
@@ -126,7 +132,8 @@ def reason(x, y, xrun, yrun, box, boxes):
     if why:
         return "waiting", why
     if xrun and yrun:
-        return ("meant", "one line") if I.run_base(x) == I.run_base(y) else None
+        why = "one line" if I.run_base(x) == I.run_base(y) else I._pair_reason(CONTACTS, x, y)       # a tee's round body counts as a run
+        return ("meant", why) if why else None
     for run, part, k in ((x, y, 0), (y, x, 1)):
         if not (xrun, yrun)[k]:
             continue

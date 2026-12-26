@@ -65,7 +65,7 @@ Each has a before/after picture; the path is under *Details*.
 | 82 | Light round the drum housing: four small gaps let it into the container | Longer jambs, 4 welded caps, 2 foam blocks, a wider foam ring |  |
 | 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
 | 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
-| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall, panel corners cut. New question G: leave the outside plates at 1/4in |  |
+| 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm up from the floor line, end beam 10mm off the wall, panel corners cut. New question G: thicker outside plates, 3/8in and 1/2in |  |
 | 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Cut that corner off behind the casting and close it with a diagonal rail, once the casting is measured |  |
 | 87 | Hinged panel: its top corners are 4mm up into the castings at the cargo doors, and the header plate runs into them | Notch the header plate, stop the corner parts 10mm lower, move two bolts 14mm |  |
 | 88 | Totes: the brackets for the front bars are on the frame first, and no tote fits between them | Screw the corridor-end brackets on after the totes, six screws each; wall hangers after the totes too |  |
@@ -884,16 +884,39 @@ Each has a before/after picture; the path is under *Details*.
 - **Choices:** (a) as recommended below; (b) A: set the decks 5mm further from the wall, which moves every deck cut; B: weld the plates to the rail instead, once it is measured.
 - **Recommendation:** (a).
   - **A.** A 6mm × 45° bevel under the wall edge of the decks and the transition plates, sealed with resin on the decks.
-  - **B.** Cut the outside plates 190mm high, not 200mm. The lowest bolt keeps 25mm to the edge.
+  - **B.** Start the outside plates 10mm higher, clear of the rail. The lowest bolt keeps 25mm to the edge. Their new heights are in G.
   - **C.** Start the near end beam 10mm off the wall.
   - **D.** Leave that 19mm of weld out.
   - **E.** Grind the miter weld flush there.
   - **F.** Cut 5mm off the panel's two bottom corners.
 - **To buy:** none.
-- **Checked, B:** the plate carries the same at 190mm as at 200mm: its highest stress changes by less than 1%. The bolt that pulls is at the top, 25mm from the upper edge, and that stays. The lowest bolts keep 25mm (2.1 times their diameter). The welds have 42 times what they need.
+- **Checked, B:** taking 10mm off the bottom changes the plate's highest stress by less than 1%, as the bolts that pull are at the top. The lowest bolts keep 25mm (2.1 times their diameter). The welds have 42 times what they need.
 - **Checked, D:** the wall shelf's weld, 71mm long instead of 90mm and with the load at the shelf's outer edge, has a safety factor of 9.0 (11.4 with the full weld).
-- **New, from the same check (G):** the outside plate itself has never been checked in bending. With 300 lb on the arm's tip the upper bolts pull it in between two folds of the wall, 206mm apart. The wall sheet takes a fifth to a quarter of the pull. The 1/4in plate's highest stress is 204MPa behind a standard bracket (safety factor 1.2) and 271MPa behind a widened one (0.9: it starts to bend there). That is a small spot at the plate's top edge; by a rough estimate the load has to be about 2.5 times higher before the whole plate folds. Today's 200mm plates have the same weakness. Choices: (a) leave it, as the load is one person at the very tip; (b) 3/8in plates behind the widened brackets (safety factor about 1.7), with longer bolts there. I recommend (a).
-- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/85-walkway-welds.png` (A, B and C).
+- **New, from the same check (G): the outside plates are too thin.** They had never been checked in bending. With 300 lb on the arm's tip, the upper bolts pull the plate in between two folds of the wall, 206mm apart. The walkway report asks for a safety factor of 2.0 on yield. Today's plates reach 1.1 behind a standard bracket, 0.8 behind a widened one, and 1.2 for the 5/16in plate behind the folded cargo doors.
+
+  | Fix | Standard | Widened | Verdict |
+  |---|---|---|---|
+  | 5/16in, 203mm high (8in bar) | 1.9 | 1.4 | Too weak |
+  | 3/8in, 203mm high | **2.8** | 2.0 | Enough for the standard brackets only |
+  | 1/2in, 203mm high | over 4 | **3.9** | Enough. Too thick behind the doors: the flush bolts would be 1.5mm short |
+  | 1/4in, any height up to 300mm | 1.5 | 1.4 | Height alone does not do it |
+  | 5/16in, 254mm high (10in bar) | 2.2 | 2.2 | Hits the transport stay's plate at X1,608mm |
+  | 3/8in, 254mm high | 3.3 | **3.2** | Enough. Also hits the stay's plate at X1,608mm |
+  | 1/4in with a 1in bar welded on edge | 2.4 | 2.0 | Stands 32mm out; only 18mm is free behind the doors |
+
+  **I recommend three plates, all from stock flat bar:**
+  - **Standard brackets, 7 plates:** 3/8in × 203mm. Safety factor 2.8, and 2.7 for the pair behind the far door.
+  - **Widened brackets at X1,608, 2,164, 2,720 and 3,276mm, 4 plates:** 1/2in × 203mm. Safety factor 3.9.
+  - **The pair behind the near door, X774 and X1,052mm, 1 plate:** 3/8in × 254mm. Safety factor 3.2.
+  - All start 10mm above the floor line, clear of the bottom rail (B).
+  - **Weight:** 90kg, against 56kg today: 34kg more.
+  - **Cost:** about $400 to $500 for all the steel, $150 to $190 of it for the added weight, at $2.00 to $2.50 a pound ([Online Metals, 3/8 × 8in A36 bar](https://www.onlinemetals.com/buy/hot-roll-steel/0-375-x-8-mild-steel-rectangle-bar-a36-hot-rolled/pid/10068): $25.42 for 1 ft, $405.89 for 20 ft). The parts list carries $144 to $240 for today's plates, which is low at that price.
+  - **M12 × 75mm bolts:** same bolts, same count. Behind the 1/2in plates leave out the two shim washers under the head. The bolts then stand 4.2 to 4.5mm past the nut; 3.5mm is the least.
+  - **M12 × 70mm flush bolts:** the 25 you sourced still fit, 5.2 to 6.7mm past the nut. The countersink leaves 3.0mm of plate under it, 1.4mm today.
+  - **Behind the doors:** the gap to the door drops from 10.1 to 8.5mm. Checkpoint 2 already measures it before the plates are cut.
+  - **What the model assumes:** the plate alone carries the pull. The 1.6mm wall sheet helps by 4 to 10%, which is not counted. The plate rests on the flat outer folds, which push but do not pull, and is held by its stitch welds. The bolt holes and countersinks are cut out. Stress is averaged over a patch one plate thickness wide, on A36 steel at 250MPa.
+  - **How sure it is:** a finer grid moves the results by 1 to 2%. The distance between the folds matters most. If the folds are 246mm apart instead of 206mm, the three plates still reach 2.2, 3.0 and 2.8. With 3/8in × 203mm behind the widened brackets it would fall to 1.4, which is why I don't recommend that. The folds are measured at checkpoint 2, before cutting.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/85-walkway-welds.png` (A, B and C) and `85-outside-plates.png` in the same folder (G).
 - **Now:** nothing changed yet.
 
 ### 86. Upper totes: the cages meet the container's corner castings
@@ -957,23 +980,23 @@ Each has a before/after picture; the path is under *Details*.
   - Flat, the film cannot come to the rails' front end at 100mm: fan B on the panel stops it at about 560mm.
 - **Real or drawing:** Real.
 - **Choices:** (a) give the lower limits for that side; (b) move the filters and pipes, which were just settled.
-- **Recommendation:** (a), with the table below in the report and the manual. With the right side toward the pinhole: at 40° tilt no more than 13° of swing, and at 28° swing no more than 1° of tilt. The other side keeps today's limits. Flat, no nearer than 560mm.
+- **Recommendation:** (a), with the table below in the report and the manual. With the right side toward the pinhole: at 40° tilt no more than 12° of swing with the top forward, or 15° with the bottom forward, and at 28° swing no tilt. These limits are 1° inside the last clear pose. The other side keeps today's limits. Flat, no nearer than 560mm.
 - **To buy:** none.
-- **Checked:** every 5° of tilt against every whole degree of swing, 390 poses, with the film centered at mid-rail and the right side toward the pinhole. The most swing that touches nothing:
+- **Checked:** every 5° of tilt against every whole degree of swing, 390 poses, with the film centered at mid-rail and the right side toward the pinhole. The limit is in bold; the last pose that touches nothing is in brackets. The limit is 1° less, except where the rails stop the film first:
 
   | Tilt | Top toward the pinhole | Bottom toward the pinhole | Rails alone |
   |---|---|---|---|
-  | 0° | 28° | 28° | 28° |
-  | 5° | 26° | 27° | 28° |
-  | 10° | 24° | 25° | 26° |
-  | 15° | 21° | 22° | 24° |
-  | 20° | 19° | 20° | 22° |
-  | 25° | 17° | 20° | 20° |
-  | 30° | 16° | 18° | 18° |
-  | 35° | 15° | 18° | 17 to 18° |
-  | 40° | 13° | 16° | 17° |
+  | 0° | **28°** (28°) | **28°** (28°) | 28° |
+  | 5° | **25°** (26°) | **26°** (27°) | 28° |
+  | 10° | **23°** (24°) | **24°** (25°) | 26° |
+  | 15° | **20°** (21°) | **21°** (22°) | 24° |
+  | 20° | **18°** (19°) | **19°** (20°) | 22° |
+  | 25° | **16°** (17°) | **20°** (20°) | 20° |
+  | 30° | **15°** (16°) | **18°** (18°) | 18° |
+  | 35° | **14°** (15°) | **18°** (18°) | 17 to 18° |
+  | 40° | **12°** (13°) | **15°** (16°) | 17° |
 
-  What stops it is filter F3 with the top forward, and the solar rest rail with the bottom forward. These are touching limits: stay 1° under them. The table leaves out the two pipes on the walkway deck, which are decision 92. The left side toward the pinhole keeps the rails' own limits at the full-tilt and full-swing corners tested.
+  What stops it is filter F3 with the top forward, and the solar rest rail with the bottom forward. At 28° of swing the film is clear up to 2° of tilt with the top forward and 1° with the bottom forward, so the limit there is no tilt. The table leaves out the two pipes on the walkway deck, which are decision 92. The left side toward the pinhole keeps the rails' own limits at the full-tilt and full-swing corners tested.
 - **Also:** the spray bar's pole and hose must be laid by before the film is tilted.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/90-film-pose-limits.png`
 - **Now:** nothing changed.
@@ -1087,7 +1110,7 @@ The fixes belong on `tidy-up`.
 | E76 | `generate_electrical_model.py`, pull-switch loop | The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
 | E77 | `generate_film_plane_mechanism_model.py`, `labels()` | Four labels hang on U-joint parts that no longer exist, so they no longer show. The new model has three again, one of them for the rod end that replaced the U-joint; the fourth was about a bushing that is gone too |
 | E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | The front-bar bracket's weld is given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
-| E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.2 behind a standard bracket, 0.9 behind a widened one (decision 85, G) |
+| E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
 
 ## What is done
 

@@ -41,6 +41,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking|^Circuit A", "drawing only: the flat webbing's corner; taut, the strap runs clear (check_interference.py)"),
     (r"^IBC-\d dip tube", r"^IBC .* (bottle|top cap)", "the dip tube goes down through its cap"),
     (r"^(Bearing (ring|collar) → mount plate|End retainer|Cap → (stile plug|stub flange)|Bottom cap → stub)", r"^(Bearing mount plate|Upper stub|Lower stub|Stile end plug)", "a screw in its tapped hole"),
+    (r"^Grate clip", r"^(Transition bearing plate|Widened wall bracket, arm)", "a screw in its tapped hole"),
     (r"^Stile plug lock", r"^(Handle stile|Stile end plug)", "a screw in its tapped hole"),
     (r"^Bottom cap$", r"^Drum-lock plunger", "a screw in its tapped hole"),
     (r"^(B|T)[LR] [XZ](-way stop| lock lever)", r"^[XZ] (lock lever|\((swing|tilt)\) (way|carriage))", "a screw in its tapped hole"),

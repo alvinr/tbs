@@ -101,7 +101,7 @@ def spines():
     for x, z, tab in cp.MOUTH_CLIPS:
         P += on_wall("Mouth spine P-clip", x, z, cp.MOUTH_SPINE_YD0, cp.GAP_CORR_Y, False, tab)
     for x in cp.MOUTH_WASTE_CLIP_XS:
-        P += on_wall("Mouth spine P-clip (DV-02 waste)", x, cp.WASTE_PANEL_Z, cp.MOUTH_SPINE_YD0 + PLY, t.RWK_RIBBON_NOTCH_YDS[2], False)
+        P += on_wall("Mouth spine P-clip (DV-02 waste)", x, cp.WASTE_PANEL_Z, cp.MOUTH_SPINE_YD0 + PLY, t.RWK_RIBBON_TURN_YDS[2], False)
     yd = cp.YD_NEAR + cp.S + 21
     return P + fixed(clamp(None, "Blue trunk rear-panel P-clip", t.PUMP_PIPE_OD, (cp.PXC, yd, cp.MOUTH_BLUE_Z), (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (0, 0, 1)),
                      (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (1 if cp.PXC > cp.FACE_X else -1, 0, 0))

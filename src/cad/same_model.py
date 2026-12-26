@@ -20,7 +20,7 @@ import viewer as V
 
 NEAR = 0.1                                                    # mm
 # model: [(what, a pattern in the difference, why it is right)]
-ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Weld W3)", "the old set-in left these floating where it leaves the retaining bars out"),
+ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Weld W3|BC-U screw)", "the old set-in left these floating where it leaves the retaining bars out"),
                         ("moved", r"Beam lock screw, corner plate", "the old set-in hung the near one on the bracket catalog's tag"),
                         ("label", r"TRANSITION PLATE", "its sizes are rounded"),
                         ("look", r"Processing Tray: ", "the old set-in gave the whole tray the color of the plastic shims"),
@@ -43,7 +43,7 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                 ("comp", r"(shim block|back layer|inlet plate|riser block|cross-beam|X-port box).*kg$", "a cut piece shows its weight"),
                 ("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff (pipe|riser) (P-clip|block)", "with the others of its kind"),
                 ("moved", r"RP3 screw|Clip block screw|Filter board wall stud|Spine cleat screw|Riser trunk|Ceiling trunk screw", "the boards' screws stay in view when the boards are put away"),
-                ("moved", r"Weld WW11|Deck end seat", "they show with the deck they carry"),
+                ("moved", r"Weld WW11|Deck end seat|Grate clip", "they show with the deck they carry"),
                 ("only old", r"BR (wall bolt|seat screw)|Beam lock screw, corner plate", "the old set-in left these floating where it leaves the corner plate out"),
                 ("label", r"PINHOLE|ELECTRICAL", "it points at the middle of the defined parts")],
             "film-plane-mechanism": [

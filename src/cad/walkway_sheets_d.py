@@ -79,6 +79,65 @@ def chain(v, stops, py, ref, least=25):
             v.dh(a, b, py, fmt_mm(round(b - a, 1)), fs=5.6, above=False, ref=ref)
 
 
+def detail_h(s):
+    """The pipe opening at the near joint and its cover plate, 1:3, seen from above as the right grate is drawn: tray edge down, far wall left."""
+    k, x0, y0, edge = 1 / 3, 330, 315, t.RWK_X_L + t.WALKWAY_RIGHT_W
+    (ox0, ox1), (oy0, oy1), (e0, e1), rx = t.RWK_OPEN_X, t.RWK_OPEN_YD, t.RWK_OPEN_EXIT_YD, t.RWK_X_L
+    hi, lo = 1304, 944
+    v = s.view(x0, y0, (hi - lo) * k, (t.WALKWAY_RIGHT_W + 12) * k, k, hi, rx - 6, look="top-turned")
+    X, Z = (lambda q: x0 + (hi - q) * k), (lambda q: y0 + (q - rx + 6) * k)
+    s.text(x0 + 32, Z(edge) + 17, "DETAIL H — PIPE OPENING AT THE NEAR JOINT (from above) · 1:3", fs=7.4, bold=True, va="bottom")
+    joint, far = (q + t.RWK_ARM_W / 2 for q in t.RWK_UP_YDS)
+    for _, pts in t.rwk_deck_outlines()[:2]:
+        v.poly([(yd, x) for x, yd in pts], fc="#E9EDE4", lw=1.6, zorder=3)
+    dash = dict(fc="none", lw=0.8, ls=(0, (4, 2.5)))
+    for a, b, c, d in t.RWK_ELBOW_POCKETS:
+        v.rect(b, a, d - b, c - a, ec="#8A5A2B", zorder=5, **dash)
+    (cx0, cx1), (cy0, cy1) = t.RWK_COVER_X, t.RWK_COVER_YD
+    v.rect(cy0, cx0, cy1 - cy0, cx1 - cx0, fc="none", ec="#2060A0", lw=1, ls=(0, (8, 2, 1, 2)), zorder=6)
+    for x, yd in t.rwk_cover_screws():
+        v.circle(yd, x, t.RWK_LOCK_CLR_D / 2 + 1, fc="white", lw=0.9, zorder=7)
+        v.cross(yd, x, 6)
+    b = dict(fs=6, **BOX)
+    v.text(1000, rx + 12, "NEAR SECTION", fs=5.6)
+    v.text((oy1 + far) / 2 + 8, edge - 22, "CENTER SECTION", fs=5.6)
+    for p, q in ((far, oy1), (oy1, joint), (joint, oy0)):
+        v.dh(q, p, y0 - 5, fmt_mm(round(p - q, 1)), fs=5.6, above=False, ref=rx)
+    for p, q in ((far, e1), (e1, e0), (e0, joint)):
+        v.dh(q, p, Z(edge) + 5, fmt_mm(round(p - q, 1)), fs=5.6, ref=edge)
+    for p, q in ((rx, ox0), (ox0, ox1), (ox1, edge)):
+        v.dv(X(lo) + 5, p, q, fmt_mm(q - p), fs=5.6, ref=oy0)
+    (a, p0, c, p1), (a2, q0, c2, q1) = t.RWK_ELBOW_POCKETS
+    v.lead(p1 - 6, c - 20, x0 - 2, y0 - 14, f"POCKETS ×2, {fmt_mm(t.RWK_ELBOW_POCKET_DEPTH)} deep in the UNDERSIDE, over the two turning elbows. From the opening / from the tray edge:\n"
+           f"{fmt_num(p0 - oy1)}–{fmt_mm(p1 - oy1)} / {fmt_num(a - rx)}–{fmt_mm(c - rx)}   ·   {fmt_num(q0 - oy1)}–{fmt_mm(q1 - oy1)} / {fmt_num(a2 - rx)}–{fmt_mm(c2 - rx)}", relpos=(0.1, 1), va="top", **(b | dict(color="#8A5A2B")))
+
+    w, h = cy1 - cy0, cx1 - cx0
+    px = 478
+    v = s.view(px, y0, w * k + 2, h * k + 2, k, cy1 + 3, cx0 - 3, look="top-turned")
+    X, Z = (lambda q: px + (cy1 + 3 - q) * k), (lambda q: y0 + (q - cx0 + 3) * k)
+    s.text(px - 10, Z(cx1) + 26, "PIPE COVER — 1 off, 1/4in 304", fs=7.4, bold=True, va="bottom")
+    s.text(px - 10, Z(cx1) + 22, "stainless, same view · 1:3", fs=6.2, va="bottom")
+    bv, be = t.RWK_COVER_BEVEL, t.RWK_COVER_BEVEL_EDGE
+    v.rect(cy0, cx0, w, h, fc="#DDE1E6", lw=1.6, zorder=3)
+    v.rect(cy0 + bv, cx0 + bv, w - 2 * bv, h - bv - be, fc="none", lw=0.6, zorder=4)
+    tx0, ty0, tx1, ty1 = t.RWK_COVER_TAPE
+    v.rect(ty0, tx0, ty1 - ty0, tx1 - tx0, ec="#2E2E32", zorder=4, **dash)
+    holes = t.rwk_cover_screws()
+    for x, yd in holes:
+        v.circle(yd, x, t.RWK_LOCK_CLR_D, fc="white", lw=0.8, zorder=5)
+        v.circle(yd, x, t.RWK_LOCK_CLR_D / 2, fc="white", lw=0.8, zorder=6)
+        v.cross(yd, x, 8)
+    xs, ys = sorted({q[0] for q in holes}), sorted({q[1] for q in holes})
+    for p, q in ((cy1, ys[1]), (ys[1], ys[0]), (ys[0], cy0)):
+        v.dh(q, p, y0 - 5, fmt_mm(round(p - q, 1)), fs=5.6, above=False, ref=cx0)
+    v.dh(cy0, cy1, y0 - 11, fmt_mm(w), fs=5.8, above=False, ref=cx0)
+    for p, q in ((cx0, xs[0]), (xs[0], xs[1]), (xs[1], cx1)):
+        v.dv(px - 4, p, q, fmt_mm(round(q - p, 1)), fs=5.6, right=False, ref=cy1)
+    v.dv(X(cy0) + 5, cx0, cx1, fmt_mm(h), fs=5.8, ref=cy0)
+    v.text((cy0 + cy1) / 2, (cx0 + cx1) / 2, "GRIP TAPE\n(dashed)", fs=5.6)
+    s.text(px - 10, y0 - 21, f"4× {fmt_dia(t.RWK_LOCK_CLR_D)}, 90° countersunk flush for\nM6 × {t.RWK_COVER_SCREW_L} flat heads. Bevel {fmt_mm(bv)} × 45°,\n{fmt_mm(be)} on the corridor edge (top).", fs=6)
+
+
 def sheet10():
     P, J = subset("deck-", P=(q := D.build())[0], J=q[1])
     J = [j for j in J if j.name.startswith("Grate clip")]
@@ -123,9 +182,13 @@ def sheet10():
     v = s.view(px, y, t.WALKWAY_LR_GRATE_L * k + 1, (RW + 6) * k, k, far + 3, rx - 3, look="top-turned")
     outline(v, "deck-right")
     head(y + RW * k + 6, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs split at the arm centers · {marks(v, 'deck-right')} clips (WF5) · from above: tray edge DOWN, far wall LEFT")
-    for q in joints:
-        v.line([q, q], [rx - 20, rx + RW + 20], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
-    v.text((t.RWK_GRATE_SLOT_YDS[-1][1] + joints[1]) / 2, rx + RW / 2, "CENTER\nBRIDGE", fs=5.4)
+    edge = rx + RW
+    v.line([joints[1]] * 2, [rx - 20, edge + 20], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
+    v.line([joints[0]] * 2, [rx - 20, t.RWK_OPEN_X[0]], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
+    v.line([t.RWK_OPEN_EXIT_YD[0]] * 2, [t.RWK_OPEN_X[1], edge + 20], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
+    for a_, c_ in t.rwk_cover_screws():
+        v.circle(c_, a_, 9, fc="white", ec=ink, lw=1.2, zorder=16)
+    v.text((t.RWK_OPEN_YD[1] + joints[1]) / 2, rx + RW / 2, "CENTER\nBRIDGE", fs=5.4)
     v.text(n0 - 20, rx + nd / 2, f"MUSLIN NOTCH {nd}×{fmt_mm(nw)}", fs=6, ha="left")
     v.dv(px - 6, rx, rx + RW, fmt_mm(RW), right=False, fs=5.8)
     v.dv(X(n0 + nw) - 3, rx, rx + nd, fmt_mm(nd), right=False, fs=5.6, lbl_bg=True)
@@ -134,8 +197,10 @@ def sheet10():
     sx0, sx1 = (q - rx for q in t.RWK_GRATE_SLOT_X)
     v.dv(X(near) + 5, rx, rx + sx0, fmt_mm(sx0), fs=5.6, ref=t.RWK_GRATE_SLOT_YDS[0][0])
     v.dv(X(near) + 11, rx + sx0, rx + sx1, fmt_mm(sx1 - sx0), fs=5.6, ref=t.RWK_GRATE_SLOT_YDS[0][0])
-    slots = " · ".join(f"{fmt_mm(p - G)}–{fmt_mm(q - G)}" for p, q in t.RWK_GRATE_SLOT_YDS)
-    v.lead(t.RWK_GRATE_SLOT_YDS[0][0] + 10, rx + sx1 - 6, X(near) + 24, y + 22, f"RIBBON PIPE SLOTS ×{len(t.RWK_GRATE_SLOT_YDS)} (Sheet 3), {fmt_num(sx0)}–{fmt_mm(sx1)}\nfrom the tray edge; from the near wall edge:\n{slots}", relpos=(0, 0.8), **b)
+    (a0, a1), = t.RWK_GRATE_SLOT_YDS
+    v.lead(a0 + 10, rx + sx1 - 6, X(near) + 24, y + 22, f"RIBBON PIPE SLOT (Sheet 3), {fmt_num(sx0)}–{fmt_mm(sx1)} from\nthe tray edge, {fmt_mm(a0 - G)}–{fmt_mm(a1 - G)} from the near wall edge", relpos=(0, 0.8), **b)
+    v.lead(t.RWK_OPEN_YD[0] + 20, t.RWK_OPEN_X[1], X(980) + 6, y + RW * k + 3.4, "PIPE OPENING: DETAIL H", relpos=(0, 0.5), **b)
+    detail_h(s)
 
     # near: X left to right, tray up
     y = 178
@@ -176,7 +241,7 @@ def sheet10():
     v.dv(X(s0) - 3, fy, t.PROC_TRAY_YD_FAR, f"{fmt_mm(t.PROC_TRAY_YD_FAR - fy)} SLIT", right=False, fs=5.6, lbl_bg=True)
     chain(v, (x0, s0, s1, D.FAR_SEAM, x1), y - 6, fy)
     s.ax.add_patch(Rectangle((px, y - 17), 2, 2, fc=ink, ec="none", zorder=20))
-    s.text(px + 4, y - 16, "= FRP hold-down clip (WF5)      ▲ = wall bracket flanking the slit", fs=6.6, va="center")
+    s.text(px + 4, y - 16, "= FRP hold-down clip (WF5)      ▲ = wall bracket flanking the slit      ○ = screw of the pipe cover (DETAIL H)", fs=6.6, va="center")
     s.notes(N.w10())
     return s
 

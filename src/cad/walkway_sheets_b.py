@@ -34,6 +34,9 @@ def sheet3():
     sx0, sx1 = t.RWK_GRATE_SLOT_X
     for a, b in t.RWK_GRATE_SLOT_YDS:
         v.rect(sx0, a, sx1 - sx0, b - a, **red)
+    v.poly(t.RWK_OPEN_OUTLINE, **red)
+    (cx0, cx1), (cy0, cy1) = t.RWK_COVER_X, t.RWK_COVER_YD
+    v.rect(cx0, cy0, cx1 - cx0, cy1 - cy0, fc="none", ec="#2060A0", lw=1.1, zorder=16.5)
     v.rect(xl, t.RWK_CRANK_N0, t.RWK_CRANK_DX, t.RWK_CRANK_N1 - t.RWK_CRANK_N0, **red)
     v.ax.plot([xl + t.RWK_CRANK_DX / 2], [(t.RWK_CRANK_N0 + t.RWK_CRANK_N1) / 2], marker="v", color=RED, ms=8, zorder=17)
     yn, yf = (y + t.RWK_ARM_W / 2 for y in D.ARM_YDS)
@@ -57,8 +60,11 @@ def sheet3():
     px = X(4790)
     v.lead(xr - w / 2, yf + 10, px, Z(1560), "HALF-LAP JOINT\n(arm + long beam\ncross-halved, flush top)", **c)
     v.lead(xr - w / 2, (bay0 + bay1) / 2, px, Z(1180), f"OUTER BEAM OMITTED HERE\n(~{fmt_mm(round(bay1 - bay0))} open corridor bay\nbetween the arms — ribbon\npipes cross in the clear)", color=RED, **c)
-    slots = ", ".join(fmt_num(round(b - a)) for a, b in t.RWK_GRATE_SLOT_YDS[:-1]) + " + " + fmt_num(round(t.RWK_GRATE_SLOT_YDS[-1][1] - t.RWK_GRATE_SLOT_YDS[-1][0]))
-    v.lead(sx1, sum(t.RWK_GRATE_SLOT_YDS[1]) / 2, px, Z(830), f"RIBBON PIPE SLOT (×3)\n{fmt_mm(round(sx1 - sx0))} (X) × {slots}mm (Yd),\nspans the 4 lanes — drilled clearance\nat the end-drop / loop-over rise /\ncorridor drop", color=RED, **c)
+    seat = t.RWK_DECK_SEAT_YD1 - bay0
+    v.lead(xr - 8, t.RWK_DECK_SEAT_YD1 - 10, px, Z(1010), f"DECK SEAT\n{fmt_mm(round(seat))} of the beam tube,\nwelded to the arm (WW11)", color=FRAME, **c)
+    v.lead(cx1, cy0 + 15, px, Z(830), f"PIPE OPENING under a\n{fmt_num(cx1 - cx0)} × {fmt_mm(cy1 - cy0)} stainless cover:\nthe 4 lanes step over the arm\n(Sheet 10, DETAIL H)", color=RED, **c)
+    slot = t.RWK_GRATE_SLOT_YDS[0]
+    v.lead(sx1, slot[1] - 4, px, Z(430), f"RIBBON PIPE SLOT\n{fmt_mm(sx1 - sx0)} (X) × {fmt_mm(slot[1] - slot[0])} (Yd): the lanes\nturn at the pinhole wall", color=RED, **c)
     v.lead(rail + 20, D.PLATE_T, px, Z(230), f"COMBINED CORNER PLATE\n(right corners) shared with the\nBR film rail — {fmt_in(D.PLATE_T)}, {t.FP_BR_PLATE_WALL_BOLTS}× M12,\npermanently bolted\nWF3 bolts · WW9 welds · {WW['WW9']}", color=PLATE, **c)
     # sizes
     v.dh(xl, xr, y0 - 6, fmt_mm(t.WALKWAY_RIGHT_W), ref=0, above=False)

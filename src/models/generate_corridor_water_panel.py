@@ -29,6 +29,7 @@ from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT
 from tbs_constants import SKID_BLOCK_SCREW_L, END_WALL_T, IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_BACKING_W, IBC_WH_CLEAT_LEN, IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
 from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH, IBC_BU_SCREW_L
+from tbs_constants import PVC45_SOCKET, PVC45_STREET, PVC90_SOCKET, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_LEAN_YDS, RWK_PIPE_LEVEL, RWK_RIBBON_TURN_YDS
 import ibc_frame_cutlist as cl
 from tbs_constants import IBC_FRONT_BAR_X, IBC_BAR_PACKER_T
 from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, LG_R441008, COUPLING_HALF, PICKUP_STRAINER_GAP, PROC_TRAY_SHEET_T, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
@@ -63,82 +64,41 @@ C_HANDLE = "#C0202A"                      # red diverter handle
 C_STRAP = "#C08020"                       # tote transport strap (2in webbing)
 C_SPOUT = "#3C3F44"                       # dark-gray Sch80 PVC sample spout
 
-# ── Under-walkway pipe RIBBON (rev11) ────────────────────────────────────────
-# The four corridor↔pinhole-wall lines (brown→P-02, blue filter return, brown sump
-# pickup, blue→TAP-01) used to stack at different Z in the congested tray↔IBC gap
-# (choked by the deep-box feet + the two cantilever arms).  They now run as a FLAT
-# RIBBON — side-by-side in X, hugged to the tray's outer/right rim — in the dead space
-# UNDER the right-walkway grate.  At the first cantilever (nearest the pinhole wall) each
-# lane makes a staggered turn to a grate SLOT on the IBC edge, rises through it, and turns
-# into the corridor.  ribbon_run() returns the traverse; callers add each line's end stubs.
-RIBBON_Z       = ov.WALKWAY_H - ov.WALKWAY_GRATE_T - ov.PUMP_PIPE_OD / 2   # 104.5 — FLUSH: pipe crown at the
-#   deck underside (Z115).  RAISED from the old Z98 so the corridor exit never has to dip toward the tray floor —
-#   the whole over-tray run now clears the spray-carriage crown (Z66) by ~28mm the entire way to the corridor.
+# ── Under-walkway pipe RIBBON ────────────────────────────────────────────────
+# The four corridor↔pinhole-wall lines run side by side as a flat ribbon under the right-walkway grate, between its two
+# long beams. At the near cantilever arm they step up over the steel on real 45° elbows, inside the depth of the grating
+# and under a cover plate (tbs_constants RWK_PIPE_*, RWK_OPEN_*, RWK_COVER_*). ribbon_run() returns the traverse.
+RIBBON_Z       = ov.WALKWAY_H - ov.WALKWAY_GRATE_T - ov.PUMP_PIPE_OD / 2   # 104.35 — FLUSH: pipe crown at the
+#   deck underside (Z115); the whole over-tray run clears the spray-carriage crown (Z66) by ~28mm.
 # 4 flat ribbon lanes, DERIVED to sit evenly in the clear channel BETWEEN the walkway long beams (inner
-# outboard face .. outer inboard face). Was hardcoded [4556,4530,4504,4478] for the OLD wider channel;
-# F1 shortened the right walkway (outer beam 4629→4574), narrowing the channel to ~143mm, so lanes 0/1
-# clashed the moved beam — deriving keeps all 4 clear of BOTH beams for good (2026-08-18).
+# outboard face .. outer inboard face), clear of both beams.
 _LANE_R, _LANE_CLR = 10.5, 10                                   # OD21 ribbon radius / min gap from each beam face
 _ch_out = ov.RWK_X_R - ov.RWK_BEARER_W - _LANE_CLR - _LANE_R    # outermost lane centre (off the outer-beam inboard face)
 _ch_in  = ov.RWK_X_L + ov.RWK_BEARER_W + _LANE_CLR + _LANE_R    # innermost lane centre (off the inner-beam outboard face)
-RIBBON_LANE_X  = [round(_ch_out - i * (_ch_out - _ch_in) / 3) for i in range(4)]   # ~[4503,4469,4434,4400], index-matched to RWK_RIBBON_NOTCH_YDS
-RIBBON_YD_UP   = 1000                           # up-through-grate Yd — just BEFORE the first cantilever (Yd1046-1086)
-RIBBON_YD_DOWN = 1110                           # down-through-grate Yd — just PAST the cantilever (Yd1086); = lane-0 crest far-end (RWK_RIBBON_NOTCH_YDS[0]) so the sump over-crest length matches pipe 1 (2026-07-24)
-RIBBON_OVER_Z  = ov.WALKWAY_H + 12              # 142 — loop crest, just above the grate (130) / cantilever top (115) — kept low
-RIBBON_SUP_YD  = [200, 450, 700, 950]           # welded cross-beam supports along the under-grate ribbon span
+RIBBON_LANE_X  = [round(_ch_out - i * (_ch_out - _ch_in) / 3) for i in range(4)]   # [4503,4469,4434,4400], index-matched to RWK_RIBBON_TURN_YDS
+RIBBON_SUP_YD  = [200, 450, *RWK_PIPE_LEAN_YDS]  # welded cross-beam supports along the under-grate ribbon span
 RIBBON_SUP_BAR = (25, 3)                        # cross-beam flat bar: width (Yd) × thickness
 RIBBON_SUP_L   = 143                            # whole-mm cut, centered in the 143.4 gap between the long beams' inner faces
 _rib_c         = (ov.RWK_X_L + ov.RWK_X_R) / 2   # (0.2mm each side, taken up by the W6 fillet)
 RIBBON_SUP_X   = (_rib_c - RIBBON_SUP_L / 2, _rib_c + RIBBON_SUP_L / 2)
 RIBBON_SUP_TOP_Z = round(RIBBON_Z - ov.PUMP_PIPE_OD / 2, 2)  # bar top = the flush ribbon lines' soffit: the pipes rest on it
-# Corridor exit: the flush ribbon crosses the OUTER long beam (X4589-4629, Z80-115) through an OPEN-TOP NOTCH at
-# each lane (the beam's grate-bearing web is kept; a shallow slot from the top clears the OD21 pipe at RIBBON_Z),
-# stays flush PAST the tray edge, and only THEN drops down the tray-edge↔upright slot (clear of the carriage,
-# which ends at X4599) into the corridor.  A flush under-beam crossing is impossible — the carriage crown (Z66)
-# to beam soffit (Z80) gap is 14mm < the 21mm pipe — so the beam is notched rather than the pipe dipped.
-RIBBON_BEAM_X  = (ov.RWK_X_R - 40, ov.RWK_X_R)  # 4589-4629 — outer long beam span (the notched member)
-RIBBON_SLOT_X  = ov.PROC_TRAY_X_R + 12          # 4641 — drop lane in the tray-edge↔upright gap (X4629-4673,
-#   clear Z16-150), PAST the carriage travel (X≤4599); each corridor exit drops here, never over the tray.
-BLUE_TRUNK_HANDOFF_X = RIBBON_SLOT_X + 50        # 4691 — 50mm +X of the slot so the drop clears the X4 pickup (X4637); PAST the tray
-BLUE_TRUNK_HANDOFF_Z = RIBBON_Z + 50            # the corridor trunk hands off 50mm above the ribbon; the ribbon run carries the elbow
-#   edge (4629), like every other ribbon line (never over the open basin; was 4616, which dropped ~13mm
-#   inside the tray footprint).  The drop is at the corridor Yd (GAP_CORR_Y), clear of the film-plane bottom
-#   rail (low Yd).  ribbon_run(1) picks up here.
-BLUE_TRUNK_LANE_X = RIBBON_LANE_X[0] - (ov.PUMP_PIPE_OD + 5)   # 4477 — nudged +X toward the brown P-02 lane (X4503), min OD21 + 5mm gap
+RIBBON_SUP_TOPS = [RIBBON_SUP_TOP_Z] * 3 + [round(RWK_PIPE_Z0 - ov.PUMP_PIPE_OD / 2, 2)]     # the last bar sits 1.8mm lower
+BLUE_TRUNK_HANDOFF_X = ov.PROC_TRAY_X_R + 62     # 4691 — in the tray-edge↔upright gap, clear of the X4 pickup (X4637); PAST the tray
+BLUE_TRUNK_HANDOFF_Z = RIBBON_Z + 50            # the corridor trunk hands off here; the ribbon run carries the elbow
 
-def ribbon_run(i, corridor_pt, near_pt, up_yd=None, lane_x=None):
-    """Waypoints for ribbon lane i (0..3), from the CORRIDOR connection (X in the corridor, past
-    the tray edge) to the pinhole-wall (near-rim) connection.  On the corridor side the line stays
-    FLUSH under the deck: it comes off its downstream pickup, jogs into the tray-edge↔upright drop
-    slot (X4641, clear of the spray-carriage which ends at X4599), RISES to the flush ribbon Z, then
-    crosses the OUTER long beam through an OPEN-TOP NOTCH into the lane (never dipping toward the
-    tray).  It then LOOPS UP over the first cantilever (never through it — Rule 5), drops back into
-    the under-grate ribbon channel, and runs −Yd to the near rim.  corridor_pt Yd must be past the
-    cantilever end (>1086).  up_yd (default = corridor_pt Yd) sets where the loop-over rises."""
-    lx, oz = (lane_x if lane_x is not None else RIBBON_LANE_X[i]), RIBBON_OVER_Z
-    cy, cz = corridor_pt[1], corridor_pt[2]
-    uc = up_yd if up_yd is not None else cy        # loop-over rise Yd on the corridor side
-    ny = near_pt[1]                                 # this line's own near-end Yd
-    if cz >= RIBBON_Z:
-        # FLUSH entry: the line already rides at the ribbon Z, so it goes STRAIGHT −X through the
-        # outer-beam OPEN-TOP NOTCH to the lane — no slot-and-dip.  The dip is only for a line coming
-        # UP from a LOW pickup; forcing a flush line through it makes a +X-slot→−X-lane 180° reversal
-        # (a zero-length elbow).  (Outer beam X4523-4574 is notched open above Z92 across Yd1097-1265;
-        # the spray carriage ends at X4599, −X of this crossing — both clear at flush.)
-        head = [corridor_pt]
-    else:
-        head = [corridor_pt,
-                (RIBBON_SLOT_X, cy, cz),           # to the drop slot X, in the corridor PAST the tray edge (still at the pickup Z)
-                (RIBBON_SLOT_X, cy, RIBBON_Z)]     # RISE up the slot to FLUSH under the deck (X>4599 → clear of the carriage)
-    pts = head + [
-           (lx, cy, RIBBON_Z),                     # −X through the OPEN-TOP NOTCH in the outer beam to the lane, at flush
-           (lx, uc, RIBBON_Z),                     # −Yd (flush under the grate) to the loop-over rise Yd
-           (lx, uc, oz),                           # UP to the over-crest height
-           (lx, RIBBON_YD_UP, oz),                 # −Yd OVER the first cantilever to just before it
-           (lx, RIBBON_YD_UP, RIBBON_Z),           # DOWN through the grate into the ribbon channel
-           (lx, ny, RIBBON_Z),                     # −Yd along the ribbon (under the grate) to the near-end Yd
-           (lx, ny, near_pt[2]),                   # to the near-end Z
-           near_pt]                                # to this line's pinhole-wall connection
+
+def ribbon_run(i, corridor_pt, near_pt):
+    """Waypoints for ribbon lane i (0..3), from the CORRIDOR connection (X in the corridor, past the tray edge) to the
+    pinhole-wall (near-rim) connection: straight −X into the lane at the turn Yd, over the near cantilever arm on 45° elbows,
+    then under the grating to the near rim, leaning up to the deck-flush height between the last two support bars. A lane of
+    RWK_PIPE_LEVEL enters at the crest height; the others come in low and step up."""
+    lx, cy, ny = RIBBON_LANE_X[i], corridor_pt[1], near_pt[1]
+    (b1, b2), (a1, a2), (hi, lo) = RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_LEAN_YDS
+    level = i in RWK_PIPE_LEVEL
+    assert corridor_pt[2] == (RWK_PIPE_Z1 if level else RWK_PIPE_Z0), f"ribbon lane {i} enters at the wrong height"
+    step = [] if level else [(lx, a2, RWK_PIPE_Z0), (lx, b2, RWK_PIPE_Z1)]
+    pts = [corridor_pt, (lx, cy, corridor_pt[2]), *step, (lx, b1, RWK_PIPE_Z1), (lx, a1, RWK_PIPE_Z0),
+           (lx, lo, RWK_PIPE_Z0), (lx, hi, RIBBON_Z), (lx, ny, RIBBON_Z), (lx, ny, near_pt[2]), near_pt]
     out = [pts[0]]                                 # drop consecutive duplicates (near_pt may sit on the lane)
     for q in pts[1:]:
         if q != out[-1]:
@@ -146,16 +106,61 @@ def ribbon_run(i, corridor_pt, near_pt, up_yd=None, lane_x=None):
     return out
 
 
+def _real_fittings():
+    """{corner point: fitting} of the ribbon's elbows drawn at the maker's size, where the room is tight: the 45° pairs at the
+    arm and the four turns into the corridor."""
+    (b1, b2), (a1, a2), out = RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, {}
+    for i, x in enumerate(RIBBON_LANE_X):
+        level = i in RWK_PIPE_LEVEL
+        out |= {(x, a1, RWK_PIPE_Z0): "street", (x, b1, RWK_PIPE_Z1): "45", (x, RWK_RIBBON_TURN_YDS[i], RWK_PIPE_Z1 if level else RWK_PIPE_Z0): "90"}
+        out |= {} if level else {(x, a2, RWK_PIPE_Z0): "street", (x, b2, RWK_PIPE_Z1): "45"}
+    return {tuple(round(q, 2) for q in k): v for k, v in out.items()}
+
+
+REAL_FITTINGS = _real_fittings()
+FITTING = {"45": (PVC45_SOCKET, "45° elbow"), "street": (PVC45_STREET, "45° street elbow"), "90": (PVC90_SOCKET, "90° elbow")}      # sizes and name
+
+
+def fitted(pts):
+    """A line split at its REAL_FITTINGS: [("run", points) | (fitting, center, way to the previous point, way to the next, the arm that is a
+    plug or None)]. A run ends at the bottom of the fitting's socket; a street elbow's plug sits in its neighbor's socket, with no pipe between."""
+    kind = [REAL_FITTINGS.get(tuple(round(float(q), 2) for q in p)) for p in pts]
+    out, run = [], [pts[0]]
+    toward = lambda a, b: tuple((q - p) / math.dist(a, b) for p, q in zip(a, b))
+    for k in range(1, len(pts)):
+        c = pts[k]
+        if kind[k] is None or k == len(pts) - 1:
+            run.append(c)
+            continue
+        back, on = toward(c, pts[k - 1]), toward(c, pts[k + 1])
+        plug = next((d for d, n in ((back, k - 1), (on, k + 1)) if kind[k] == "street" and kind[n] == "45"), None)
+        size = FITTING[kind[k]][0]
+        end = lambda d: tuple(p + (size.get("J1", size["J"])) * q for p, q in zip(c, d))
+        if {kind[k], kind[k - 1]} != {"street", "45"}:
+            out.append(("run", [*run, end(back)]))
+        out.append((kind[k], c, back, on, plug))
+        run = [end(on)]
+    return out + [("run", run)]
+
+
+def fitting_hubs(name, kind, c, back, on, plug, color):
+    """A real elbow as two plain hubs, center to socket mouth (a street elbow's plug side: to its shoulder)."""
+    size, what = FITTING[kind]
+    reach = lambda d: size["J"] if d == plug else size.get("H1", size["H"])
+    return "\n".join(draw.ruby_pipe(f"{name} {what}{tail}", c, tuple(p + reach(d) * q for p, q in zip(c, d)), size["M"] / 2, color)
+                     for d, tail in ((back, ""), (on, " (second hub)")))
+
+
 def ribbon_supports():
     """Welded cross-beams butted between the two right-walkway long bearers' inner faces (W6),
     carrying the under-walkway pipe ribbon (the four lines rest on them; no clips — the grating above caps them).  Flat
-    bars at intervals in Yd, their tops at the flush ribbon's pipe soffit."""
+    bars at intervals in Yd, their tops at the pipes' soffit."""
     p = []
     x0, x1 = RIBBON_SUP_X
     w, t = RIBBON_SUP_BAR
-    for yd in RIBBON_SUP_YD:
+    for yd, top in zip(RIBBON_SUP_YD, RIBBON_SUP_TOPS):
         p.append(draw.ruby_box(f"Ribbon support cross-beam (welded {w}x{t} flat bar)",
-                             x0, yd - w / 2, RIBBON_SUP_TOP_Z - t, x1 - x0, w, t, color=draw.C_STEEL))
+                             x0, yd - w / 2, top - t, x1 - x0, w, t, color=draw.C_STEEL))
     return "\n".join(p)
 
 
@@ -558,10 +563,10 @@ MERGE_CV_DX = 90       # CV-2 sits on the DV-01 leg this far −X of the merge t
                        # can't drain back through DV-01 (SMC 685 spring poppet: any orientation — eng-specs/PVDFCHK685-8F8F-B_0_33LB.pdf)
 MOUTH_BLUE_Z  = 200    # ACC-01 Blue outlet crossing — 35mm under the waste crossing, same Yd lane
 MERGE_CV3_Z = MERGE4[2] - TEE40_HALF["HALF"] - CV_SMC685["L"] / 2 - 4   # CV-3 center on DV-02's rise, just under the tee's bottom socket
-WASTE_PANEL_Z = RIBBON_Z   # DV-02 waste leg runs STRAIGHT at the flush ribbon Z from the walkway crossing through
+WASTE_PANEL_Z = RWK_PIPE_Z0   # DV-02 waste leg runs STRAIGHT at the lane's own Z from the walkway crossing through
                            # the rear panel (over the frame's rear ring-rail) — the pipe (pinhole kit) AND its
                            # rear-panel clearance hole read this one value.
-MOUTH_RECYCLE_Z = 160  # P-02→ACC-02 crossing of the corridor mouth: over the DV-02 waste run, through the mouth spine
+MOUTH_RECYCLE_Z = RWK_PIPE_Z1  # 128.9 — P-02→ACC-02 crossing of the corridor mouth: over the DV-02 waste run, through the mouth spine
                                           # shared IBC-4 waste merge — now SURFACE-MOUNTED on the drain-riser
                                           # spine (Yd1195 ≈ spine −Yd face 1206 − pipe radius), so the DV-01
                                           # riser + DV-02 drop both clamp to the spine and only the tote-entry
@@ -957,7 +962,8 @@ def pvc_run(name, waypoints, r, color=None, elbow_r=None, **k):
     other lines keep the default bend."""
     if elbow_r is None and "HDPE" not in name:
         elbow_r = {RP: EL_H}.get(r)
-    return draw.ruby_pipe_run(name, waypoints, r, color=color, elbow_r=elbow_r, **k)
+    parts = fitted(waypoints) if r == RP else [("run", waypoints)]
+    return "\n".join(draw.ruby_pipe_run(name, q[1], r, color=color, elbow_r=elbow_r, **k) if q[0] == "run" else fitting_hubs(name, *q, color) for q in parts)
 
 
 def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a stack key
@@ -1374,7 +1380,7 @@ SHIRT_HOLES = [(COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
 REAR_OUTLINE = [(BACK_X, YD_NEAR + S), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S), (BACK_X + EQT, YD_NEAR + S + W7_PLY_CHAMFER),
                 (BACK_X + EQT, YD_NEAR + S + YW_CUT - W7_PLY_CHAMFER), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S + YW_CUT), (BACK_X, YD_NEAR + S + YW_CUT)]   # both back edges chamfered over the W7 bracket fillets
 REAR_HOLES = [(DV01_WASTE_YD, MOUTH_WASTE_Z, RPH),      # DV-01 -> IBC-4 merge
-              (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
+              (RWK_RIBBON_TURN_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
               (COL_R, EXT_DRAIN_4_H, RPH),     # P-03 -> X4 end-wall port (drops in the chase first)
               (IBC4_DRAW_YD, X4_WRAP_Z, RPH)]     # X4 Waste (P-03) pickup
@@ -1503,7 +1509,7 @@ def mouth_spine():
     for cx, cz, tb in MOUTH_CLIPS:
         p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb, flush_ok=SB_FLUSH_OK))
     for cx in MOUTH_WASTE_CLIP_XS:   # the DV-02 waste run passes the board's +Yd face
-        p.append(clip_on_block("Mouth spine P-clip (DV-02 waste)", cx, WASTE_PANEL_Z, y0 + EQT, ov.RWK_RIBBON_NOTCH_YDS[2], False, flush_ok=SB_FLUSH_OK))
+        p.append(clip_on_block("Mouth spine P-clip (DV-02 waste)", cx, WASTE_PANEL_Z, y0 + EQT, RWK_RIBBON_TURN_YDS[2], False, flush_ok=SB_FLUSH_OK))
     return "\n".join(p)
 
 

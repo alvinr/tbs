@@ -1218,7 +1218,7 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
     - **The joint goes together.** 19.0mm of the plug sits in a socket 19.1mm deep, and the rise is 26.4mm as approved.
     - **Both 45° elbows must be Spears** (417-005 and 427-005). Charlotte's 417-005 is longer (page 41 of its catalog) and gives a 27.5mm rise, too high for the cover. Charlotte's only 45° street elbow (page 63) is for another pipe size.
     - **The cover is strong enough.** Under 300 lb, at the thinnest the plate may arrive (6.1mm): 4.6 in the middle, 3.0 at the free edge with its bevel. It bends 0.2mm at most and has 0.4mm above the elbows. 3/16in stainless would give only 1.9 at the edge. 3/16in aluminum would have bent 0.9 to 1.4mm and pressed on the elbows.
-- **What the real sizes change,** still to be agreed:
+- **What the real sizes change** (approved 2026-12-26):
     - The opening grows to 190 × 136mm (was 183 × 132mm). At the old size four elbows cut 1 to 3mm into the grating.
     - The last 90° elbow of SV-01 and of DV-02's waste pipe needs a pocket 3mm deep under the grating.
     - The cover would sit on four of the grating's clips, which stand 7mm up, and the plate is only 3mm above the grating. So it grows to 229 × 212mm and its 4 screws go into those clips' holes; the four clips are left out, and the cover holds the grating down there.
@@ -1236,7 +1236,15 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Film plane over the larger cover:** 7.9mm over the tape. Along the corridor edge, over the two screws there, the film's bottom right tilt carriage passes 3.7mm above it. Beside the cover the nearest part is 2.8mm away.
 - **If the plate arrives thick:** the seller allows up to 8.5mm. Then only 1.5mm is left at that edge, too little. Measure it on arrival and return one over 7.2mm, which keeps 2.8mm.
 - **Picture with the real parts:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/97-real-fittings.png`
-- **Now:** nothing built. It waits on a yes to these changes.
+- **The elbows' own tolerance:** Spears allows the hubs ±1.6mm and the lengths ±0.8mm, against 0.4mm between the elbows and the cover.
+    - At worst a hub would stand 1.4mm into the cover. The fix uses none of the film plane's clearance: buy 8 of each, use the smallest 6, and sand the top of any hub over 27.9mm flat, by 1.5mm at most. That leaves 2.4mm of wall, over five times what the pumps' 45 psi needs.
+    - The lengths are taken up by trimming the street elbow's plug until the lower pipe lies on its support bar.
+    - The two level pipes' last 90° elbows lie under the same cover, so the smallest are picked for those too.
+    - The gaps to other parts shrink from 1.2 to 2.1mm down to 0.4 to 1.3mm at worst, and stay open. Only where the blue trunk's and the P-02 line's elbows pass each other could two of the largest touch; picking the smallest avoids it.
+- **Now:** built, in both 3D models, on the drawings (walkway Sheets 3 and 10 with Detail H, routing sections D-D with a view along a pipe), in the parts list and in the reports. The build checkpoints list the plate, the hubs, the grating with its rubber, and a dry fit under the cover.
+    - Bought: Spears [417-005](https://www.pvcfittingsonline.com/products/417-005-1-2-schedule-40-pvc-45-ell) and [427-005](https://www.pvcfittingsonline.com/products/1-2-sch-40-pvc-45-street-elbow-spig-x-soc-427-005), 8 of each, $0.66 and $0.63.
+    - **Small corrections on the way:** the pocket for SV-01's last elbow is 11mm longer than first drawn, open to the opening. The two clips at the far deck's seam moved 5mm toward it: their rivet nuts would have cut into the arm's side. The center section's four screws (two of them the cover's) also moved 5mm toward their joints: they stood only 5mm from the cut ends of the outer beam.
+    - **Checked:** no part touches another, and the film plane touches nothing in 323 positions. The new closest part is a grating clip at the corridor edge, 1.8mm beside the film's bottom right tilt carriage. It was always there, but not drawn. The clip's maker gives no sizes, so it is on the checkpoints.
 
 ### 98. How a pipe clip's block is held
 
@@ -1552,7 +1560,7 @@ The fixes belong on `tidy-up`.
 | E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. **Fixed with decision 100b.** |
 | E100 | Construction report, steps 1.1 and 1.7 | **Fixed.** The tote frame's top ring was fitted last on site, after the totes; the frame report §3.8 welds it in the shop. Checked on the solids: the totes slide in past the finished frame, so it goes in as one welded piece, in step 1.1 |
 | E101 | `generate_corridor_water_panel.py`, `tee()`; `bought.py` | **Fixed.** ½in tees were drawn Ø39 at the sockets; a real one is about Ø27.4 (the size of the ½in adapter's socket; the tee's maker prints none). At Ø39 the new trunk tee would have cut 1.5mm into the tray's rim; at its real size it clears it by 2mm |
-| E102 | `generate_walkway_model.py`; `walkway_def.py` | **The grating's 32 hold-down clips are in the parts list and on the 2D sheets, but not in the 3D model of the whole container.** The clash check could not see that 97's cover sat on four of them. To be drawn with 97 |
+| E102 | `generate_walkway_model.py`; `walkway_def.py` | **Fixed with 97.** The grating's 32 hold-down clips were in the parts list and on the 2D sheets, but not in the 3D model of the whole container. The clash check could not see that 97's cover sat on four of them. The 28 that stay are drawn |
 | E103 | `generate_pinhole_water_panel.py`; `water_clips_def.py` | **One clip on the ACC-02 to BV-05 pipe hung in the air.** It was drawn at X2500 as a clip on the filter board, but the board starts at X2780. Moved to the same pipe's way down beside BV-05, at height 920mm, on a flat of the container wall with a welded stud. Fixed with 98 |
 
 ## What is done

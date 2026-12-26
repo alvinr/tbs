@@ -15,12 +15,16 @@ def water_3d():
     if _W3D is None:
         import tbs_draw as d
         runs, flex, checks, clips, colors = {}, [], {}, [], {}
-        o_run, o_flex, o_cyl, o_clip = d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block
+        o_run, o_flex, o_cyl, o_clip, o_pvc = d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block, cwp.pvc_run
 
         def run(name, wps, r, *a, **k):
             runs.setdefault(name, [tuple(map(float, q)) for q in wps])
             colors.setdefault(name, k.get("color", a[0] if a else None))
             return o_run(name, wps, r, *a, **k)
+
+        def pvc(name, wps, r, *a, **k):                      # the whole line, before it is split at its 45° elbows
+            runs.setdefault(name, [tuple(map(float, q)) for q in wps])
+            return o_pvc(name, wps, r, *a, **k)
 
         def fl(name, wps, r, *a, **k):
             flex.append((name, [tuple(map(float, q)) for q in wps]))
@@ -38,12 +42,12 @@ def water_3d():
             clips.append((nm, float(cx), float(cz), float(face_y), float(pipe_y), vertical))
             return o_clip(nm, cx, cz, face_y, pipe_y, vertical, *a, **k)
 
-        d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block = run, fl, cyl, clip
+        d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block, cwp.pvc_run = run, fl, cyl, clip, pvc
         try:
             import generate_pinhole_water_panel as pw
             ruby = pw.build()
         finally:
-            d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block = o_run, o_flex, o_cyl, o_clip
+            d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block, cwp.pvc_run = o_run, o_flex, o_cyl, o_clip, o_pvc
         runs = {n: w for n, w in runs.items() if f'grp.name = "{n}"' in ruby}    # emitted runs only
         _W3D = {"runs": runs, "flex": flex, "checks": checks, "clips": clips, "colors": colors}
     return _W3D

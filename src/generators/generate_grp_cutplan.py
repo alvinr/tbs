@@ -5,7 +5,7 @@
 
 Every walkway grate piece is taken from the SAME outline functions the walkway 3D model builds
 from (generate_walkway_model: near_removable_rect, near_fixed_deck_panels, far_deck_rect,
-left_liftout_pts, right_grate_sections_pts), so the cut plan follows the model. Integral tabs and
+left_liftout_pts) and tbs_constants (rwk_deck_outlines), so the cut plan follows the model. Integral tabs and
 notches (near bump-out + its arm-covering ears, left punch-out, muslin notches) stay part of their piece. A run longer
 than a panel (molded GRP tops out at 10 ft) gets one seam on the last wall bracket inside the panel
 length, so the seam lands over a support. Pieces are nested bottom-left on their real outlines (both
@@ -24,7 +24,7 @@ from matplotlib.patches import Rectangle, Polygon
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "models"))
 import generate_walkway_model as wm                      # noqa: E402
-from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_XS  # noqa: E402
+from tbs_constants import rwk_deck_outlines, DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_XS  # noqa: E402
 from tbs_constants import GRP_MESH_P, GRP_BAR_W, GRP_EDGE_CLR, WALKWAY_NEAR_WIDE_EAR, grp_strip_holds_two_bars  # noqa: E402
 from tbs_drawing import fmt_num, fmt_stock, draw_dim_h  # noqa: E402
 
@@ -77,7 +77,7 @@ def pieces():
     _, _, l, d = wm.far_deck_rect()
     raw.append(("Far deck", _rect(l, d)))
     raw.append(("Left lift-out — punch-out + notch integral", _norm(wm.left_liftout_pts(), swap=True)))
-    for sfx, pts in wm.right_grate_sections_pts():
+    for sfx, pts in rwk_deck_outlines():
         raw.append((f"Right — {sfx}", _norm(pts, swap=True)))
     out = []
     for label, pts in raw:
@@ -250,7 +250,7 @@ def main():
     fig.text(0.5, 0.008, "ALL PIECES DRAWN GRIT FACE UP (the walking face, seen from above) — mark out and cut with the grit face up; a flipped piece is a mirror-image part · "
              "piece outlines come from the walkway 3D model · white = cut piece (tabs, ears + notches integral) · "
              "hatched = offcut · heavy dashed line = seam, on a wall bracket within the 10 ft panel length · "
-             "riser holes + ribbon slots are field-cut at fit-up", ha="center", fontsize=6.5, color="#505050")
+             "riser holes, the ribbon slot + the 3mm elbow pockets are field-cut at fit-up", ha="center", fontsize=6.5, color="#505050")
     fig.tight_layout(rect=(0, 0.045, 1, 0.97))
     out = os.path.join(DIAGRAMS_DIR, "grp-cutplan.png")
     fig.savefig(out, dpi=DIAGRAM_DPI, facecolor="white", bbox_inches="tight")

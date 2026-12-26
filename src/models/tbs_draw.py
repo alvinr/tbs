@@ -215,7 +215,7 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
 
     lines.append('')
     return '\n'.join(lines)
-def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, axis="z", x_slot=None):
+def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, axis="z", x_slot=None, pockets=()):
     """A prism from an arbitrary polygon, pushpulled by h. Same material handling as ruby_box. Used for
     NOTCHED grates so the deck is ONE continuous piece (a bite cut out of one edge), and for flat L-plates
     (e.g. the film-plane corner gusset) so a bent/cut part reads as a SINGLE piece, not overlapping boxes.
@@ -229,7 +229,8 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
     reads as passing through a hole/slot, not fused into the deck (see check_interference.py --pipes).
     Each entry is either a ROUND hole `(cx, cy, r)` or a rectangular SLOT `(x0, y0, x1, y1)`, in mm
     XY world coords; each must sit strictly INSIDE the polygon (coplanar-face pushpull, same robust
-    drill as ruby_box — Group#subtract chaining is unreliable in this SketchUp)."""
+    drill as ruby_box — Group#subtract chaining is unreliable in this SketchUp).
+    `pockets` (Z prism) = blind cuts up into the underside, (x0, y0, x1, y1, depth)."""
     mute, alpha = _mute_ctx(mute, alpha)
     z0, h_mm = mm(z), mm(h)
     if axis == "y":                                          # profile (x, zc) in the X-Z plane at Y=z0, extrude +Y
@@ -275,6 +276,9 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
                          f'[{mm(x0)},{mm(y0)},{z0}], [{mm(x1)},{mm(y0)},{z0}], '
                          f'[{mm(x1)},{mm(y1)},{z0}], [{mm(x0)},{mm(y1)},{z0}])')
         lines.append('  if hf; hf.reverse! if hf.normal.z < 0; hf.pushpull(%s); end' % h_mm)   # through to the far face → cutout
+    for x0, y0, x1, y1, deep in pockets:
+        lines.append(f'  hf = grp.entities.add_face([{mm(x0)},{mm(y0)},{z0}], [{mm(x1)},{mm(y0)},{z0}], [{mm(x1)},{mm(y1)},{z0}], [{mm(x0)},{mm(y1)},{z0}])')
+        lines.append(f'  if hf; hf.reverse! if hf.normal.z < 0; hf.pushpull({mm(deep)}); end')
     if x_slot is not None:                                   # Z prism only: a rectangular slot RUNNING ALONG X, end face → end face
         sx, y0, y1, zs0, zs1, depth = x_slot                 # (end-face x, y0, y1, z0, z1, length through)
         lines.append(f'  sf = grp.entities.add_face([{mm(sx)},{mm(y0)},{mm(zs0)}], [{mm(sx)},{mm(y1)},{mm(zs0)}], '
@@ -879,6 +883,9 @@ def ruby_component_label(name, text, dx, dy, dz):
         f'end')
 
 
+PIPE_LEAN = math.radians(1)       # a turn this small is the pipe leaning, not an elbow
+
+
 def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
                   elbow_r=None, n=16, seg=8, mute=None, min_bend=None):
     """Pipe run through axis-aligned `waypoints`: straight segments joined by a
@@ -904,6 +911,10 @@ def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
         d_out = _vunit(_vsub(V[i+1], V[i]))
         theta = math.acos(max(-1.0, min(1.0, _vdot(d_in, d_out))))
         if theta < 1e-3:                 # collinear — keep running straight
+            continue
+        if theta < PIPE_LEAN:            # the pipe itself gives this much: no fitting
+            out.append(ruby_pipe(name, start, V[i], r, color, alpha, n, mute=mute))
+            start = V[i]
             continue
         T = R * math.tan(theta / 2.0)
         # each bend may take the leg left over by the previous bend, and at most half of the next leg (two bends that

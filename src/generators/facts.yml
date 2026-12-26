@@ -1401,6 +1401,30 @@ walkway_clip_crown_t_mm:
   constant: WALKWAY_CLIP_CROWN_T
   unit: mm
   owner: build-checkpoints.md
+rwk_cover_t_max_mm:
+  constant: RWK_COVER_T_MAX
+  unit: mm
+  owner: walkway-report.md
+rwk_hub_free_mm:
+  constant: RWK_HUB_FREE
+  unit: mm
+  owner: plumbing-report.md
+rwk_hub_max_mm:
+  constant: RWK_HUB_MAX
+  unit: mm
+  owner: build-checkpoints.md
+rwk_hub_sand_mm:
+  constant: RWK_HUB_SAND
+  unit: mm
+  owner: plumbing-report.md
+rwk_hub_wall_mm:
+  constant: RWK_HUB_WALL
+  unit: mm
+  owner: plumbing-report.md
+walkway_grate_clip_n:
+  constant: WALKWAY_GRATE_CLIP_N
+  unit: ""
+  owner: walkway-report.md
 ibc_front_bar_x_mm:
   constant: IBC_FRONT_BAR_X
   unit: mm

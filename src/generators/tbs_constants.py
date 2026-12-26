@@ -3664,7 +3664,8 @@ WALKWAY_GRP_PANEL_L = 3048            # 10 ft molded-GRP panel length (mm)
 WALKWAY_RIGHT_GRATE_PIECES = len(RWK_UP_YDS) + 1                        # 3 — split at the cantilever-arm centers
 WALKWAY_NEAR_GRATE_PIECES  = 3                                          # door-end lift-out band · widened · standard
 WALKWAY_FAR_GRATE_PIECES   = math.ceil((WALKWAY_RIGHT_X - (WALKWAY_LEFT_X + WALKWAY_W)) / WALKWAY_GRP_PANEL_L)   # 2 — one seam
-WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIECES + WALKWAY_FAR_GRATE_PIECES)   # 32
+RWK_COVER_SCREW_N = 4                                    # corners held by the pipe cover's screws instead of clips
+WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIECES + WALKWAY_FAR_GRATE_PIECES) - RWK_COVER_SCREW_N   # 28
 # Clip hold-down into a CLOSED tube (2026-12-19): the saddle (Type M) clip's crown bears on the grate top and one A4
 # M6 screw drops between the bars into an M6 RIVET NUT set in the support tube's top wall — blind (no access inside
 # the tube), a full machine thread the 0.120in wall can't give, and the screw comes out for a lift-out piece. The
@@ -3672,6 +3673,8 @@ WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIEC
 # 9.7, grip 0.7–4.2mm. A solid support (the right-walkway flat-bar arms) is tapped M6 direct.
 WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L = 6, 40
 WALKWAY_CLIP_IN = 20                                     # clip screw, in from the end of its grate piece
+WALKWAY_SEAM_CLIP_X = 15                                 # clip screw to the far deck's seam: the rivet nut clears the side walls of the 2in arm.
+#   Also at both ends of the right deck's center section: 10mm in from the ends of the outer beam's two runs
 WALKWAY_JOINT_CLIP_X = 17.1                              # clip screw to the panel joint, on a transition plate
 WALKWAY_JOINT_CLIP_YDS_WIDE = (120, WALKWAY_NEAR_WIDE_W - 80)    # the widened panel's pair (the outer one on its ear)
 WALKWAY_JOINT_CLIP_YDS_STD = (170, WALKWAY_W - 40)               # the standard panel's pair
@@ -3679,8 +3682,11 @@ assert WALKWAY_TRANSITION_PLATE_W / 2 - WALKWAY_JOINT_CLIP_X >= 1.5 * WALKWAY_CL
 assert WALKWAY_TRANSITION_PLATE_W / 2 + WALKWAY_TRANSITION_PLATE_T <= WALKWAY_BRACKET_ARM_W_WIDE / 2 - 2 * WALKWAY_BRACKET_ARM_T, "transition plate: side weld runs off the flat of the arm"
 
 
-def walkway_clip_points():
-    """[(piece, x, yd)] of the grate hold-down clips: one at each corner of every clipped piece (the left deck has none). A deck
+assert WALKWAY_BRACKET_ARM_W / 2 - WALKWAY_SEAM_CLIP_X - WALKWAY_BRACKET_ARM_T > 6.5, "far seam: a clip's rivet nut meets the side wall of the arm"
+
+
+def walkway_corner_points():
+    """[(piece, x, yd)] of the hold-down screws: one at each corner of every fixed grate piece (the left deck has none). A deck
     end's clips stand on its tube seat; at a width transition the two pieces share one bearing plate."""
     g, a, b, m = WALKWAY_GRATE_WALL_GAP, WALKWAY_LEFT_X + WALKWAY_W, WALKWAY_RIGHT_X, WALKWAY_CLIP_IN
     seat = {key: (y + m, y + WALKWAY_END_SEAT_L - m) for key, _, y in walkway_end_seats()}
@@ -3691,14 +3697,27 @@ def walkway_clip_points():
     beams = [x + RWK_BEARER_W / 2 for x in RWK_BEARER_XS]
     cuts = [g] + [y + RWK_ARM_W / 2 for y in RWK_UP_YDS] + [C_WID - g]
     ends = [("near-lift", a + m, seat["near-left"]), ("near-lift", tl - j, std), ("near-right", tr + j, std), ("near-right", b - m, seat["near-right"]),
-            ("far-1", a + m, seat["far-left"]), ("far-1", seam - m, far), ("far-2", seam + m, far), ("far-2", b - m, seat["far-right"])]
+            ("far-1", a + m, seat["far-left"]), ("far-1", seam - WALKWAY_SEAM_CLIP_X, far), ("far-2", seam + WALKWAY_SEAM_CLIP_X, far), ("far-2", b - m, seat["far-right"])]
     out = [(piece, x, y) for piece, x, ys in ends for y in ys]
     out += [("near-widened", x + s * e * j, y) for x, s in ((tl, 1), (tr, -1)) for e, y in zip((1, -1), wide)]
-    out += [("right-" + piece, x, y) for piece, y0, y1 in zip(("near", "center", "far"), cuts, cuts[1:]) for x in beams for y in (y0 + m, y1 - m)]
+    out += [("right-" + piece, x, y) for piece, y0, y1 in zip(("near", "center", "far"), cuts, cuts[1:]) for x in beams for y in (y0 + (m if piece != "center" else WALKWAY_SEAM_CLIP_X), y1 - (m if piece != "center" else WALKWAY_SEAM_CLIP_X))]
     return out
 
 
-assert len(walkway_clip_points()) == WALKWAY_GRATE_CLIP_N
+def rwk_cover_screws():
+    """[(x, yd)] of the pipe cover's four screws: it stands on the corners where the near and center sections of the right deck meet,
+    so its screws take those four clips' places and hold the grating there."""
+    joint = RWK_UP_YDS[0] + RWK_ARM_W / 2
+    return [(x, y) for piece, x, y in walkway_corner_points() if piece in ("right-near", "right-center") and abs(y - joint) < 2 * WALKWAY_CLIP_IN]
+
+
+def walkway_clip_points():
+    """[(piece, x, yd)] of the grate hold-down clips: every corner but the four under the pipe cover."""
+    cover = rwk_cover_screws()
+    return [p for p in walkway_corner_points() if p[1:] not in cover]
+
+
+assert len(walkway_clip_points()) == WALKWAY_GRATE_CLIP_N and len(rwk_cover_screws()) == RWK_COVER_SCREW_N
 WALKWAY_CLIP_CROWN_T = 3        # saddle-clip crown thickness over the grate (est. — confirm on the clip at order)
 WALKWAY_CLIP_RIVNUT_DRILL, WALKWAY_CLIP_RIVNUT_FLANGE_D, WALKWAY_CLIP_RIVNUT_FLANGE_T = 10, 12.7, 0.8
 WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L = 9.9, 9.7
@@ -3725,23 +3744,77 @@ assert WALKWAY_CLIP_RIVNUT_FLANGE_D <= RWK_AH - 4 * WALKWAY_BRACKET_ARM_T and WA
 # appropriate (2026-08-17).  The plate top rises to Z227 (bottom unchanged at Z37).
 RWK_J6_BOLT_ZS = (WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_UPPER_BOLT_Z + 30.0)   # Z175 / Z205 — lower bolt matches the cantilever grate-clearance rule (nut clears the deck by WALKWAY_BOLT_GRATE_CLEAR), upper 30mm above; both well above the arm (raised from Z140/Z170 so the nuts torque clear of the dropped-in grate)
 RWK_J6_EP_H    = 190.0                                       # end-plate height: top (Z227) clears the raised upper bolt (Z205) by 22mm ≥ 1.5·D (M12 edge), and the base bears at Z37 — verified by check_interference.py --bolts
-# Under-walkway ribbon CROSSING Yds — one per lane, where the FLUSH pipe crosses the outer-beam line into the
-# corridor.  The outer beam is OMITTED over the IBC-corridor bay between the two cantilever arms (see
-# generate_sketchup_model.right_walkway_cantilever), so the pipes cross in the clear — no beam notch.  These
-# Yds are the single source the corridor pipe routing (cp.ribbon_run / the sump line) reads back for its
-# crossing Yd, so the routing stays inside the open bay (the lane crossings all fall in ~1097-1266).
-RWK_RIBBON_NOTCH_YDS = [1110, 1132, 1202, 1241]        # lanes 0,1,2,3 corridor-crossing Yd (index-matched to cp.RIBBON_LANE_X); lane 2 (DV-02 waste) runs on under the mouth spine, clear of its floor tab
-RWK_NOTCH_FLOOR      = RWK_GRATE_Z - PUMP_PIPE_OD - 2  # 91.7 — flush-pipe soffit datum (Z115 − ½in pipe OD 21.3 − 2); 3D slot floor only, never dimensioned; retained as the generic open-top slot floor in _rwk_long_beam
+# ── Pipes across the near right-walkway arm ───────────────────────────────────────────────────────────
+# The four under-walkway lines step up over the arm on real 45° elbows: a socket elbow (Spears 417-005) with a street
+# elbow (Spears 427-005) pushed straight into it, its plug cut PVC45_PLUG_CUT shorter so the crest stays below the deck.
+# mm, 1/2in Sch 40, Spears SCH40TECH p. 32: H center → socket end, J center → socket bottom, M hub Ø; the street elbow's
+# H/J are its plug side, H1/J1 its socket side. Charlotte's 417-005 is longer and gives a rise too high for the cover.
+PVC45_SOCKET = dict(H=1 * 25.4, J=1/4 * 25.4, M=(1 + 3/32) * 25.4)
+PVC45_STREET = dict(H=(1 + 3/8) * 25.4, H1=(1 + 1/8) * 25.4, J=15/32 * 25.4, J1=1/4 * 25.4, M=(1 + 3/16) * 25.4)
+PVC90_SOCKET = dict(H=PVC40_EL90_H["1/2"], J=PVC40_EL90_G["1/2"], M=(1 + 3/32) * 25.4)
+PVC45_PLUG_CUT = 4
+PVC40_SOCKET_HALF = (0.848 * 25.4, 0.836 * 25.4)         # 1/2in socket Ø at the mouth and at the bottom (ASTM D2466)
+PVC40_BORE_HALF = 15.8                                   # 1/2in Sch 40 pipe bore Ø
+RWK_PIPE_RISE = (PVC45_SOCKET["J"] + PVC45_STREET["H"] - PVC45_PLUG_CUT) * math.sqrt(0.5)      # 26.4 — one step, up and along
+RWK_PIPE_Z0 = 102.55                                     # pipe center each side of the arm: 1.8mm under the deck-flush lanes
+RWK_PIPE_Z1 = RWK_PIPE_Z0 + RWK_PIPE_RISE                # 128.9 — over the arm: the pipe tops end 0.4mm under the deck
+RWK_PIPE_CREST_YDS = (1038, 1105)                        # the socket elbows' centers, either side of the arm
+RWK_PIPE_FOOT_YDS = (RWK_PIPE_CREST_YDS[0] - RWK_PIPE_RISE, RWK_PIPE_CREST_YDS[1] + RWK_PIPE_RISE)      # the street elbows' centers
+RWK_PIPE_LEAN_YDS = (700, 950)                           # the lanes lean from the deck-flush height down to RWK_PIPE_Z0 between these two support bars
+RWK_PIPE_LEVEL = (0, 1)                                  # lanes that stay at the crest into the corridor (P-02, Blue trunk); the others step down again
+assert RWK_PIPE_Z1 + PUMP_PIPE_OD / 2 < WALKWAY_H and RWK_PIPE_Z1 - PVC45_SOCKET["M"] / 2 >= RWK_ARM_TOP - 0.05, "pipes over the arm: out of the deck, or on the arm"
+# The outer beam is OMITTED over the IBC-corridor bay between the two cantilever arms, so the lanes turn into the corridor in
+# the clear at these Yds (index-matched to cp.RIBBON_LANE_X); lane 2 (DV-02 waste) runs on under the mouth spine, clear of its floor tab.
+RWK_RIBBON_TURN_YDS = (1123, 1152.35, 1202, 1241)
+RWK_NOTCH_FLOOR      = RWK_GRATE_Z - PUMP_PIPE_OD - 2  # 91.7 — generic open-top slot floor in _rwk_long_beam; never dimensioned
 
-# ── Walkway grate pipe-clearance cutouts (ov.ruby_prism holes=) ───────────────────────────────────────
-# Real drilled openings so a pipe reads as passing THROUGH the grate, mirroring the plywood-panel scheme
-# (ruby_box holes=).  RIGHT walkway: 3 Yd-band SLOTS spanning the 4 ribbon lanes in X, where the ribbon
-# crosses the deck — the pinhole-wall-end drop, the loop-over RISE (cp.RIBBON_YD_UP≈1000), and the corridor
-# DROP (cp.RIBBON_YD_DOWN≈1110).  NEAR walkway: 1 round hole at the tray-sump→P-04 suction riser.  X span =
-# the 4 lanes (cp.RIBBON_LANE_X ≈4400..4503) + pipe-OD clearance; set here as the grate's cut schedule
-# because ov (the grate builder) can't import cp.  Each cut must sit strictly inside its grate section.
-RWK_GRATE_SLOT_X   = (4388, 4516)                            # X0..X1 — all 4 ribbon lanes + ~12mm clearance each side
-RWK_GRATE_SLOT_YDS = [(52, 84), (980, 1012), (1098, 1136)]   # (Yd0,Yd1) per band: pinhole-end drop / loop-over rise / corridor drop
+# ── The opening in the right deck over that crossing, and its cover ───────────────────────────────────
+RWK_OPEN_X, RWK_OPEN_YD = (4384, 4520), (980, 1170)      # the opening over the elbows
+RWK_OPEN_EXIT_YD = (1106, 1165)                          # it runs on to the deck's corridor edge for the two level lanes
+RWK_ELBOW_POCKETS = ((4417, 1170, 4480, 1223), (4383, 1206, 4446, 1262))   # 3mm deep under the grating (x0, yd0, x1, yd1): the turning elbows of lanes 2 and 3, the first open to the opening
+RWK_ELBOW_POCKET_DEPTH = 3
+RWK_COVER_X, RWK_COVER_YD = (4329, 4558), (972, 1184)
+RWK_COVER_T, RWK_COVER_RUBBER_T = 1/4 * 25.4, 1/8 * 25.4
+RWK_COVER_T_MAX = 7.2                                    # a thicker plate (the seller allows 8.5) leaves the film's corner carriage too little: return it
+RWK_COVER_BEVEL, RWK_COVER_BEVEL_EDGE = 5, 3             # all round · along the corridor edge, where the screws are
+RWK_COVER_TAPE = (RWK_COVER_X[0] + 7, RWK_COVER_YD[0] + 7, RWK_COVER_X[1] - 20, RWK_COVER_YD[1] - 7)     # 1mm grip tape: stops short of the corridor edge, where the film's carriage passes lowest
+RWK_COVER_TAPE_T = 1
+RWK_COVER_RUBBER = [(RWK_COVER_X[0], RWK_COVER_YD[0]), (RWK_COVER_X[1], RWK_COVER_YD[0]), (RWK_COVER_X[1], RWK_OPEN_EXIT_YD[0]), (RWK_OPEN_X[1], RWK_OPEN_EXIT_YD[0]),
+                    (RWK_OPEN_X[1], RWK_OPEN_YD[0]), (RWK_OPEN_X[0], RWK_OPEN_YD[0]), (RWK_OPEN_X[0], RWK_OPEN_YD[1]), (RWK_OPEN_X[1], RWK_OPEN_YD[1]),
+                    (RWK_OPEN_X[1], RWK_OPEN_EXIT_YD[1]), (RWK_COVER_X[1], RWK_OPEN_EXIT_YD[1]), (RWK_COVER_X[1], RWK_COVER_YD[1]), (RWK_COVER_X[0], RWK_COVER_YD[1])]     # strips on the deck round the opening
+RWK_OPEN_OUTLINE = [(RWK_OPEN_X[0], RWK_OPEN_YD[0]), (RWK_OPEN_X[1], RWK_OPEN_YD[0]), (RWK_OPEN_X[1], RWK_OPEN_EXIT_YD[0]), (RWK_X_L + WALKWAY_RIGHT_W, RWK_OPEN_EXIT_YD[0]),
+                    (RWK_X_L + WALKWAY_RIGHT_W, RWK_OPEN_EXIT_YD[1]), (RWK_OPEN_X[1], RWK_OPEN_EXIT_YD[1]), (RWK_OPEN_X[1], RWK_OPEN_YD[1]), (RWK_OPEN_X[0], RWK_OPEN_YD[1])]
+RWK_COVER_Z = (WALKWAY_H + RWK_COVER_RUBBER_T, WALKWAY_H + RWK_COVER_RUBBER_T + RWK_COVER_T)     # 143.2 – 149.5
+# The makers allow the hubs ±1/16in and the center-to-face lengths ±1/32in. A hub lies on the arm, so a big one would lift the cover:
+# pick the smallest, and sand the top of one over RWK_HUB_FREE. The lengths are taken up by trimming the street elbow's plug.
+RWK_COVER_SAG = 0.23                                     # the cover's most bend under 300 lb
+RWK_HUB_FREE = math.floor((RWK_COVER_Z[0] - RWK_ARM_TOP - RWK_COVER_SAG) * 10) / 10      # 27.9 — hub Ø that clears the bent cover as it is
+RWK_HUB_MAX = round(PVC45_SOCKET["M"] + 1/16 * 25.4, 1)            # 29.4 — the largest the maker may send
+RWK_HUB_SAND = round(RWK_HUB_MAX - RWK_HUB_FREE, 1)                # 1.5 — most to sand off the top of one
+RWK_HUB_WALL = round(RWK_HUB_FREE - RWK_HUB_MAX / 2 - PVC40_SOCKET_HALF[0] / 2, 1)     # 2.4 — wall left on that one
+assert 2 * 13.8 * RWK_HUB_WALL / (PVC40_SOCKET_HALF[0] + RWK_HUB_WALL) > 5 * 0.31, "a sanded hub is too thin for the pumps' 45 psi (PVC design stress 13.8MPa)"
+RWK_COVER_SCREW_L = 45                                   # M6 flat head, flush in the cover, into the clip's own rivet nut
+RWK_DECK_SEAT_YD1 = 1183.6                               # the deck seat on the near arm's corridor side: 2×1 tube, arm face → here
+RWK_DECK_SEAT_REST_T = 1/8 * 25.4                        # rubber under the two level pipes on that seat
+RWK_DECK_SEAT_REST = (4536, 1108, RWK_X_R, 1163)         # (x0, yd0, x1, yd1): past P-02's elbow, to the seat's edge
+RWK_LAP_DRILL_Z = 102                                    # at the outer beam's laps the clips' Ø10 holes run on into the arm, to here: the nut and screw end in it
+
+
+def rwk_deck_outlines():
+    """[(suffix, outline)] of the right deck's three sections, split at the middle of each cantilever arm; the near joint steps
+    round the opening over the pipe crossing, whose two halves the near and center sections carry."""
+    x0, x1, (a, b), (c, d), (p, q) = RWK_X_L, RWK_X_L + WALKWAY_RIGHT_W, RWK_OPEN_X, RWK_OPEN_YD, RWK_OPEN_EXIT_YD
+    near, far = (y + RWK_ARM_W / 2 for y in RWK_UP_YDS)
+    y0, y1, n0, n1, nx = WALKWAY_GRATE_WALL_GAP, C_WID - WALKWAY_GRATE_WALL_GAP, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_YD0 + WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_R_X1
+    return [("near", [(x0, y0), (x1, y0), (x1, p), (b, p), (b, c), (a, c), (a, near), (x0, near)]),
+            ("center (corridor bridge)", [(x0, near), (a, near), (a, d), (b, d), (b, q), (x1, q), (x1, far), (x0, far)]),
+            ("far", [(x0, far), (x1, far), (x1, y1), (x0, y1), (x0, n1), (nx, n1), (nx, n0), (x0, n0)])]
+
+
+# ── Walkway grate pipe-clearance cutouts ──────────────────────────────────────────────────────────────
+# RIGHT walkway: one slot across the four lanes at their drop beside the pinhole wall. NEAR walkway: the riser holes below.
+RWK_GRATE_SLOT_X   = (4388, 4516)                        # X0..X1 — all 4 lanes + ~12mm clearance each side
+RWK_GRATE_SLOT_YDS = [(52, 84)]
 # NEAR walkway: round holes for the 3 vertical risers that cross the deck near the pinhole wall — the
 # tray-sump→P-04 suction, the TAP-01 fresh-water branch, and the BV-05 fresh-supply trunk.  (cx, cy, r);
 # r = pipe OD/2 + ~6mm clearance.  X positions: tray-drain, TAP_X and the BV-05 riser (BV05_X) are constants.
@@ -4336,6 +4409,7 @@ FASTENERS = {
     "91280A739": dict(kind="hex", d=12, L=100, head_af=19, head_h=7.5, thread_min=30),  # M12 × 100 partially threaded, 30mm min thread (91280A739 drawing) — end-wall D-ring plates
     "91280A642": dict(kind="hex", d=10, L=50, head_af=17, head_h=6.4),                 # M10×1.5 × 50
     "91280A083": dict(kind="hex", d=8, L=20, head_af=13, head_h=5.4),                  # M8×1.25 × 20
+    "91420A444": dict(kind="flat", d=6, L=45, head_d=11, head_h=3, drive="phillips"),   # M6×1.0 × 45 zinc: apron lip cleats, pipe cover
     "91280A342": dict(kind="hex", d=6, L=40, head_af=10, head_h=4),                    # M6×1.0 × 40, class 8.8
     "91287A137": dict(kind="hex", d=6, L=20, head_af=10, head_h=4),                    # M6×1.0 × 20, 18-8
     "92314A657": dict(kind="hex", d=5, L=55, head_af=8, head_h=3.5),                   # M5×0.8 × 55, 18-8

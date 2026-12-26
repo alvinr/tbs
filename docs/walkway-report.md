@@ -212,6 +212,18 @@ into near, center, and far sections; the **center section bridges the open bay**
 the two arms. That short center span carries a little flex, accepted
 over the low‑traffic corridor.
 
+**Pipe opening and cover.** The four pipes step over the near arm inside the grating's depth, through a 190 × 136mm opening at the near
+joint that runs out to the corridor edge beside the arm. An 87mm **deck seat** of the beam's own tube, welded to
+the arm (WW11), holds the center section's corridor corner. A **1/4in 304 stainless plate**, 229 × 212mm, covers the opening on 1/8in rubber strips.
+Its four M6×45 flat-head screws take the place of four grating clips, so it also holds the grating down there. Two pockets 3mm deep in the
+grating's underside clear the pipes' last elbows. Load check, 300 lb on a 2 × 2in foot: grating beside the opening 3.4 (3.3 with
+the cover's screws out), cover 4.6 in the middle and 3.0 at its free edge, against a target of 2.0. Cut sizes: Sheet 10, Detail H. How the elbows are fitted:
+[Plumbing Report §7.1](plumbing-report.md#71-corridor-pinhole-wall-ribbon-under-the-right-walkway).
+
+The film plane passes over the cover: 7.9mm above its grip tape, and 3.7mm above the bare strip along the corridor edge. So measure the
+plate on arrival and return one thicker than <!-- BEGIN fact:rwk_cover_t_max_mm -->7.2<!-- END fact:rwk_cover_t_max_mm -->mm. Along the same edge the carriage passes 1.8mm beside the outer clips
+at the center joint: set those clips with their long side along the deck and nothing standing further out than 12mm from their screws.
+
 **Cranked inner beam at the muslin-rod slot.** The muslin-drop notch on the right walkway
 sits at the tray-facing edge, directly over the **inner** long beam — and the
 rigid batten on the muslin's bottom edge has to drop straight down through it into the tray. Rather
@@ -421,7 +433,7 @@ nut in the closed 2×1 tube's top wall. The tube has no flange to hook and no ac
 rivet-nut thread survives repeated removal (tapped M6 at the right-walkway flat-bar arms and the Sheet 8
 bearing plates). There is one clip at each corner of every clipped
 grate piece — no intermediate clips and none shared across a butt joint — so the 8 clipped pieces (near 3, far 2,
-right 3) take 32 (WF5).
+right 3) take <!-- BEGIN fact:walkway_grate_clip_n -->28<!-- END fact:walkway_grate_clip_n -->: the pipe cover's four screws hold the other four corners (WF5).
 
 **Right walkway** uses the same clips and M6 fixings on the 2×1 long beams of the cantilever rectangle (§4.1).
 
@@ -522,7 +534,7 @@ practical fillets for the plate thickness.
 | WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 65 | — | — | — |
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ hex-washer-head self-driller | 410 stainless | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
 | WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss (tip into a floor-ply relief hole) | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
-| WF5 | Grating hold-down clip → bracket arm / long beam (closed tube) | Type M saddle clip + M6×40 zinc 8.8 hex screw into an M6 rivet nut ([95105A183](https://www.mcmaster.com/95105A183/), Ø10 drill) in the tube top wall; tapped M6 in a solid flat-bar arm | 316 SS clip; zinc 8.8 screw + zinc steel rivet nut | 32: one at each corner of every clipped piece | snug (~5 N·m) | — | — |
+| WF5 | Grating hold-down clip → bracket arm / long beam (closed tube) | Type M saddle clip + M6×40 zinc 8.8 hex screw into an M6 rivet nut ([95105A183](https://www.mcmaster.com/95105A183/), Ø10 drill) in the tube top wall; tapped M6 in a solid flat-bar arm | 316 SS clip; zinc 8.8 screw + zinc steel rivet nut | 28: one at each corner of every clipped piece but the 4 under the pipe cover | snug (~5 N·m) | — | — |
 | WF7 | Right-walkway beam locks — inner beam → wall-cleat shelf · outer beam → corner-plate upstand | M6×40 hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf · M6×20 hex ([91287A137](https://www.mcmaster.com/91287A137/)) from outboard into an M6 rivet nut in the beam wall | zinc 8.8 · 18-8 | 1/cleat × 2 + 1/plate × 2 = 4 | snug (~5 N·m) | — | Loctite 243 |
 | CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×90 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
 <!-- END load:fasteners -->
@@ -542,7 +554,7 @@ practical fillets for the plate thickness.
 | WW8 | Wall cleat — back-plate + shelf | 5mm | along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7) |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
-| WW11 | Deck end seat → end floor-leg arm tip / inner long beam side | 5mm | all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9) |
+| WW11 | Deck end seat → end floor-leg arm tip / inner long beam side; deck seat → near cantilever arm, beside the pipe opening | 5mm | all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9) |
 | CJ/W (IBC-owned) | Half-lap seat + arm end-plate welds | 5mm | IBC-frame schedule — cross-ref, not scheduled here |
 <!-- END load:welds -->
 
@@ -704,7 +716,7 @@ Shop drawings for the GRP grating (section outlines, cut features, panel joints 
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, and the WF5 hold-down-clip positions |
+| 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, the WF5 hold-down-clip positions, and Detail H: the pipe opening and its cover plate |
 | Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
 | 11 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×70mm floor-leg foot plate (4 holes), each hole located from the plate edges |
 

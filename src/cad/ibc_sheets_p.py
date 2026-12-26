@@ -224,7 +224,7 @@ def sheet3():
     s.text(174, 258, "FRONT-PLATE FACE (plate end left)", fs=6.4, ha="center", color=C_DIM)
     w, th = cl.RIBBON_BAR
     plate(s, 244, top, 9, "RIBBON CROSS-BEAM", f"A36 {w}×{th}mm flat bar · {fmt_mm(G['ribbon_L'])} long · ×{G['n_ribbon']}")
-    s.text(244, 384, "plain bar — no holes; square-cut both ends\nbutts between the right-walkway long beams' inner faces;\nthe ribbon lines rest on it; welded W6 both ends", fs=6.8)
+    s.text(244, 384, f"plain bar — no holes; square-cut both ends\nbutts between the right-walkway long beams' inner faces;\nthe ribbon lines rest on it; welded W6 both ends;\ntops at Z{fmt_num(A.RIBBON_SUP_TOPS[0])}, the one at Yd{fmt_num(A.RIBBON_SUP_YD[-1])} at Z{fmt_num(A.RIBBON_SUP_TOPS[-1])}", fs=6.8)
     v, (a, b, c, d) = face(s, "ribbon", 250, 318, "top")
     v.dh(a, b, 353, fmt_mm(b - a), ref=d)
     v.dv(242, c, d, fmt_mm(d - c), ref=a)

@@ -92,10 +92,11 @@ def build_instrumented():
             w = [V[i + 1][k] - V[i][k] for k in range(3)]
             return math.acos(max(-1.0, min(1.0, sum(u[k] * w[k] for k in range(3)) / (math.hypot(*u) * math.hypot(*w)))))
         Tn = [R * math.tan(turn(i) / 2.0) for i in range(len(V))]
-        # A diagonal leg is allowed only as a standard 45° offset: both of its ends turn exactly 45°.
+        # A diagonal leg is allowed only as a standard 45° offset (both of its ends turn exactly 45°) or as a pipe leaning under a degree.
         for i in range(1, len(V)):
             if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1:
-                if not (abs(math.degrees(turn(i - 1)) - 45) < 1 and abs(math.degrees(turn(i)) - 45) < 1):
+                lean = max(turn(i - 1), turn(i)) < d.PIPE_LEAN
+                if not lean and not (abs(math.degrees(turn(i - 1)) - 45) < 1 and abs(math.degrees(turn(i)) - 45) < 1):
                     short.add(f"{name} @diagonal leg {i}")
         for i in range(1, len(V)):                     # each leg must hold the elbows at both of its ends
             if math.dist(V[i], V[i - 1]) < 0.98 * (Tn[i - 1] + Tn[i]):

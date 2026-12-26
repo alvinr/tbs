@@ -26,6 +26,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 import os
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube, LBL_BG
+from tbs_constants import RWK_COVER_BEVEL, RWK_COVER_BEVEL_EDGE, RWK_COVER_RUBBER_T, RWK_COVER_SCREW_L, RWK_COVER_SCREW_N, RWK_COVER_T, RWK_COVER_T_MAX, RWK_COVER_TAPE, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_COVER_YD, RWK_DECK_SEAT_YD1, RWK_ELBOW_POCKETS, RWK_ELBOW_POCKET_DEPTH, RWK_LOCK_CLR_D, RWK_OPEN_EXIT_YD, RWK_OPEN_OUTLINE, RWK_OPEN_X, RWK_OPEN_YD, rwk_cover_screws, rwk_deck_outlines
 from tbs_constants import WALKWAY_DECK_BEVEL, EP_FACE_YD, WALKWAY_REINF_H_TALL, WALKWAY_REINF_T_WIDE, WALKWAY_REINF_Z0, walkway_head_shims, behind_folded_door
 from tbs_constants import WALKWAY_NEAR_WIDE_EAR, WALKWAY_LEFT_TAB_EAR, WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import RWK_CLEAT_CX, RWK_CLEAT_EXT_W, RWK_CLEAT_X, RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_SPAN, CONTAINER_CORR_PITCH, walkway_end_seats, WALKWAY_END_SEAT_W, WALKWAY_END_SEAT_L, EVAP_STOW_L, EVAP_STOW_W, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
@@ -1112,7 +1113,7 @@ def sheet3():
                             fc=C_GRATE, ec="none", alpha=0.30, zorder=4, hatch="++"))
     for jy in ARM_YDS:   # the two grate butt joints (on the arms)
         ax.plot([WK_L_X, WK_R_X], [jy, jy], color=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=5)
-    leader(ax, (WK_L_X + (WK_R_X - WK_L_X) * 0.5), (ARM_YDS[0]),
+    leader(ax, (WK_L_X + (WK_R_X - WK_L_X) * 0.3), (ARM_YDS[1]),
            (GUT_X - 150), (C_WID * 0.40),
            "GRATE IN 3 SECTIONS\n(split at the arm centers;\ncenter section bridges the\nopen corridor bay)",
            color=C_OUT, fs=5.5, ha="left", va="center", arrow_style="-|>", font=FONT)
@@ -1122,9 +1123,15 @@ def sheet3():
     for (sy0, sy1) in RWK_GRATE_SLOT_YDS:
         ax.add_patch(Rectangle((sx0, sy0), sx1 - sx0, sy1 - sy0, fc="#FFFFFF", ec="#C03028",
                                lw=1.0, ls=(0, (3, 2)), zorder=9))
-    _mid = RWK_GRATE_SLOT_YDS[1]   # loop-over band
-    leader(ax, (sx0 + sx1) / 2, (_mid[0] + _mid[1]) / 2, (WK_R_X + 330), (_mid[0] + _mid[1]) / 2 - 150,
-           f"RIBBON PIPE SLOT (×3)\n{fmt_mm(round(sx1 - sx0))} (X) × {fmt_mm(round(_mid[1] - _mid[0]))} (Yd),\nspans the 4 lanes — drilled clearance\nat the end-drop / loop-over rise / corridor drop",
+    ax.add_patch(Polygon(RWK_OPEN_OUTLINE, closed=True, fc="#FFFFFF", ec="#C03028", lw=1.0, ls=(0, (3, 2)), zorder=9))
+    (cx0, cx1), (cy0, cy1) = RWK_COVER_X, RWK_COVER_YD
+    ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fc="none", ec="#2060A0", lw=1.0, zorder=10))
+    leader(ax, cx1, RWK_UP_YDS[0], (WK_R_X + 330), cy0 - 130,
+           f"PIPE OPENING under a\n{fmt_num(cx1 - cx0)} × {fmt_mm(cy1 - cy0)} stainless cover:\nthe 4 lanes step over the arm\n(Sheet 10, DETAIL H)",
+           color="#C03028", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
+    _end = RWK_GRATE_SLOT_YDS[0]
+    leader(ax, (sx0 + sx1) / 2, (_end[0] + _end[1]) / 2, (WK_R_X + 330), _end[1] + 380,
+           f"RIBBON PIPE SLOT\n{fmt_mm(sx1 - sx0)} (X) × {fmt_mm(_end[1] - _end[0])} (Yd): the lanes\nturn at the pinhole wall",
            color="#C03028", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
 
     # ── SHS frame: 2 long beams + 2 end beams ────────────────────────────────
@@ -1137,6 +1144,9 @@ def sheet3():
     for (oy0, oy1) in RWK_OUTER_RUNS:
         ax.add_patch(Rectangle(((WK_R_X - SHS), (oy0)), (SHS), (oy1 - oy0),
                                 fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=8, alpha=0.9))
+    ax.add_patch(Rectangle((RWK_X_R - RWK_BEARER_W, bay0), RWK_BEARER_W, RWK_DECK_SEAT_YD1 - bay0, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=8, alpha=0.9))      # deck seat
+    leader(ax, RWK_X_R - RWK_BEARER_W / 2, (bay0 + RWK_DECK_SEAT_YD1) / 2, (WK_R_X + 330), ((bay0 + bay1) / 2 - 90), f"DECK SEAT: {fmt_mm(round(RWK_DECK_SEAT_YD1 - bay0))} of the beam\ntube, welded to the arm (WW11)",
+           color=C_OUT, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
     # open-bay marker (no beam here) + callout
     ax.plot([WK_R_X - SHS / 2, WK_R_X - SHS / 2], [bay0, bay1], color="#C03028",
             lw=1.1, ls=(0, (2, 2)), zorder=9)
@@ -2454,6 +2464,67 @@ def sheet9():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 10 — Grate cut-plan (GRP nesting)
 # ═══════════════════════════════════════════════════════════════════════════════
+def _detail_h(ax, px, py):
+    """DETAIL H (enlarged): the pipe opening at the near joint and its cover plate, from above with the tray edge down and the far wall left."""
+    BIG = 2.4
+    edge, (ox0, ox1), (oy0, oy1), (e0, e1) = RWK_X_L + WALKWAY_RIGHT_W, RWK_OPEN_X, RWK_OPEN_YD, RWK_OPEN_EXIT_YD
+    joint, far = (q + RWK_ARM_W / 2 for q in RWK_UP_YDS)
+    lo = 950
+
+    def frame(x0, yd_left, x_low):
+        """Page positions and dimension lines of one view: Yd falls to the right from yd_left, X rises from x_low."""
+        U, V = (lambda q: x0 + (yd_left - q) * BIG), (lambda x: py + (x - x_low) * BIG)
+        dh = lambda p, q, y, **k: draw_dim_h(ax, U(p), U(q), y, fmt_mm(round(p - q, 1)), fs=4.5, font=FONT, **k)
+        dv = lambda x, p, q, **k: draw_dim_v(ax, x, V(p), V(q), fmt_mm(round(q - p, 1)), fs=4.5, font=FONT, **k)
+        return U, V, dh, dv
+
+    U, V, dh, dv = frame(px, far, RWK_X_L)
+    dash = dict(fc="none", lw=0.8, ls=(0, (4, 2.5)))
+    ax.text(px, V(edge) + 210, f"DETAIL H — PIPE OPENING AT THE NEAR JOINT\n(from above) · {BIG}× the plan", ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
+    for _, pts in rwk_deck_outlines()[:2]:
+        ax.add_patch(Polygon([(U(max(v, lo)), V(x)) for x, v in pts], closed=True, fc="#F1F3EE", ec=C_OUT, lw=1.4, zorder=5))
+    for a, b, c, d in RWK_ELBOW_POCKETS:
+        ax.add_patch(Rectangle((U(d), V(a)), (d - b) * BIG, (c - a) * BIG, ec="#8A5A2B", zorder=6, **dash))
+    (cx0, cx1), (cy0, cy1) = RWK_COVER_X, RWK_COVER_YD
+    ax.add_patch(Rectangle((U(cy1), V(cx0)), (cy1 - cy0) * BIG, (cx1 - cx0) * BIG, fc="none", ec="#2060A0", lw=1.0, ls=(0, (8, 2, 1, 2)), zorder=7))
+    for x, v in rwk_cover_screws():
+        ax.add_patch(Circle((U(v), V(x)), RWK_LOCK_CLR_D / 2 * BIG, fc="white", ec=C_OUT, lw=0.9, zorder=8))
+    ax.text(U((e1 + far) / 2), V(edge) - 35, "CENTER", ha="center", va="center", fontsize=5, color=C_OUT, zorder=9, **FONT)
+    ax.text(U(995), py + 95, "NEAR", ha="center", va="center", fontsize=5, color=C_OUT, zorder=9, **FONT)
+    for p, q in ((far, oy1), (oy1, joint), (joint, oy0)):
+        dh(p, q, py - 45, above=False)
+    for p, q in ((far, e1), (e1, e0), (e0, joint)):
+        dh(p, q, V(edge) + 45)
+    for p, q in ((RWK_X_L, ox0), (ox0, ox1), (ox1, edge)):
+        dv(U(lo) + 45, p, q, right=True)
+    (a, p0, c, p1), (a2, q0, c2, q1) = RWK_ELBOW_POCKETS
+    leader(ax, U(q1 - 8), V(a2 + 8), px - 60, py - 200, f"POCKETS ×2, {fmt_mm(RWK_ELBOW_POCKET_DEPTH)} deep in the UNDERSIDE,\nover the two turning elbows.\nFrom the opening / from the tray edge:\n"
+           f"{fmt_num(p0 - oy1)}–{fmt_mm(p1 - oy1)} / {fmt_num(a - RWK_X_L)}–{fmt_mm(c - RWK_X_L)}   and    {fmt_num(q0 - oy1)}–{fmt_mm(q1 - oy1)} / {fmt_num(a2 - RWK_X_L)}–{fmt_mm(c2 - RWK_X_L)}",
+           color="#8A5A2B", fs=5, ha="left", va="center", arrow_style="-|>", font=FONT)
+
+    ox, w, h = U(lo) + 330, cy1 - cy0, cx1 - cx0
+    U, V, dh, dv = frame(ox, cy1, cx0)
+    bv, be = RWK_COVER_BEVEL, RWK_COVER_BEVEL_EDGE
+    ax.text(ox - 60, V(cx1) + 130, f"PIPE COVER — 1 off, {fmt_in(RWK_COVER_T)} 304\nstainless, same view", ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
+    ax.add_patch(Rectangle((ox, py), w * BIG, h * BIG, fc="#DDE1E6", ec=C_OUT, lw=1.4, zorder=5))
+    ax.add_patch(Rectangle((ox + bv * BIG, py + bv * BIG), (w - 2 * bv) * BIG, (h - bv - be) * BIG, fc="none", ec=C_OUT, lw=0.6, zorder=6))
+    tx0, ty0, tx1, ty1 = RWK_COVER_TAPE
+    ax.add_patch(Rectangle((U(ty1), V(tx0)), (ty1 - ty0) * BIG, (tx1 - tx0) * BIG, ec="#2E2E32", zorder=6, **dash))
+    holes = rwk_cover_screws()
+    for x, v in holes:
+        for r in (RWK_LOCK_CLR_D, RWK_LOCK_CLR_D / 2):
+            ax.add_patch(Circle((U(v), V(x)), r * BIG, fc="white", ec=C_OUT, lw=0.8, zorder=7))
+    xs, ys = sorted({q[0] for q in holes}), sorted({q[1] for q in holes})
+    for p, q in ((cy1, ys[1]), (ys[1], ys[0]), (ys[0], cy0)):
+        dh(p, q, py - 45, above=False)
+    dh(cy1, cy0, py - 110, above=False)
+    for p, q in ((cx0, xs[0]), (xs[0], xs[1]), (xs[1], cx1)):
+        dv(ox - 35, p, q, right=False)
+    dv(U(cy0) + 40, cx0, cx1, right=True)
+    ax.text(U((cy0 + cy1) / 2), V((cx0 + cx1) / 2), "GRIP TAPE\n(dashed)", ha="center", va="center", fontsize=5, color=C_OUT, zorder=8, **FONT)
+    ax.text(ox - 60, py - 190, f"4× {fmt_dia(RWK_LOCK_CLR_D)}, 90° countersunk flush for M6 × {RWK_COVER_SCREW_L}\nflat heads. Bevel {fmt_mm(bv)} × 45°, {fmt_mm(be)} on the\ncorridor edge (top).", ha="left", va="top", fontsize=5, color=C_OUT, **FONT)
+
+
 def sheet10():
     """Sheet 10 — GRATE CUT-PLAN: the 4 molded-FRP grate sections (9 pieces) laid out for the fabricator,
     each dimensioned with its cut features (spray-bar slits, drum-exit punch-out, near bump-out,
@@ -2490,9 +2561,9 @@ def sheet10():
 
     fig, ax = plt.subplots(figsize=(18, 11))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    ax.set_xlim(-500, 4400); ax.set_ylim(-700, 3800)
+    ax.set_xlim(-500, 4400); ax.set_ylim(-700, 3980)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.text(1950, 3720, "GRATE CUT-PLAN — 4 molded-FRP sections, 9 pieces (fabricator drawing)",
+    ax.text(1950, 3900, "GRATE CUT-PLAN — 4 molded-FRP sections, 9 pieces (fabricator drawing)",
             ha="center", va="bottom", fontsize=10, color=C_OUT, fontweight="bold", **FONT)
 
     def joint(x, y0, y1):
@@ -2522,7 +2593,7 @@ def sheet10():
     ax.text(yd((lw_l + lw_r) / 2), y + W + (lw_w - W) / 2, f"DRUM-EXIT\nPUNCH-OUT\n{fmt_mm(lw_w)} deep",
             ha="center", va="center", fontsize=6, color=C_OUT, fontweight="bold", **FONT, zorder=7)
     ax.add_patch(Rectangle((yd(mn0 + mnw), y + W - mnd), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))  # muslin notch
-    ax.text(0, y + lw_w + 80, "LEFT WALKWAY GRATE (removable lift-out) — 1 pc, no clips (gravity) · from above: tray edge UP, far wall LEFT",
+    ax.text(0, y + lw_w + 80, "LEFT WALKWAY GRATE (removable lift-out) — 1 pc, no clips (gravity)\nfrom above: tray edge UP, far wall LEFT",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
     draw_dim_h(ax, 0, lr_len, y - 170, f"{fmt_mm(lr_len)}", fs=4.5, above=False, font=FONT)
     draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", fs=5.5, right=False, font=FONT)
@@ -2539,13 +2610,17 @@ def sheet10():
     ax.add_patch(Rectangle((0, y), lr_len, RW, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
     ax.add_patch(Rectangle((yd(mn0 + mnw), y), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))
     rj = [round(u + RWK_ARM_W / 2) for u in RWK_UP_YDS]      # splits at the cantilever-arm centers (Yd)
-    for jx in rj:
-        joint(yd(jx), y, y + RW)
-    ax.text(yd((RWK_GRATE_SLOT_YDS[-1][1] + rj[1]) / 2), y + RW / 2, "CENTER\nBRIDGE", ha="center", va="center",
+    joint(yd(rj[1]), y, y + RW)
+    (ox0, ox1), oy0, oe = [v - RWK_X_L for v in RWK_OPEN_X], RWK_OPEN_YD[0], RWK_OPEN_EXIT_YD
+    ax.add_patch(Polygon([(yd(v), y + x - RWK_X_L) for x, v in RWK_OPEN_OUTLINE], closed=True, fc="#FFFFFF", ec=C_CUT, lw=1.1, zorder=6))
+    for jx, a, b in ((rj[0], -20, ox0), (oe[0], ox1, RW + 20)):                     # the near joint steps round the opening
+        ax.plot([yd(jx)] * 2, [y + a, y + b], color=C_OUT, lw=1.6, ls=(0, (5, 3)), zorder=8)
+    ax.plot([yd(v) for _, v in rwk_cover_screws()], [y + x - RWK_X_L for x, _ in rwk_cover_screws()], ls="", marker="o", ms=4, mfc="white", mec=C_CLIP, zorder=9)
+    ax.text(yd((RWK_OPEN_YD[1] + rj[1]) / 2), y + RW / 2, "CENTER\nBRIDGE", ha="center", va="center",
             fontsize=4.5, color=C_OUT, **FONT, zorder=7)
     nc = clips("right", lambda x, v: (yd(v), y + x - RWK_X_L))
     n_clips = nc
-    ax.text(0, y + RW + 60, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs split at the arm centers · {nc} clips (WF5) · from above: tray edge DOWN, far wall LEFT",
+    ax.text(0, y + RW + 60, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs · {nc} clips (WF5) · tray edge DOWN, far wall LEFT",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
     draw_dim_h(ax, 0, lr_len, y - 170, f"{fmt_mm(lr_len)}", fs=4.5, above=False, font=FONT)
     draw_dim_v(ax, -60, y, y + RW, f"{fmt_mm(RW)}", fs=4.5, right=False, font=FONT)
@@ -2560,10 +2635,12 @@ def sheet10():
         ax.add_patch(Rectangle((yd(b1), y + sx0), b1 - b0, sx1 - sx0, fc="#FFFFFF", ec=C_CUT, lw=1.1, zorder=6))
     draw_dim_v(ax, lr_len + 30, y, y + sx0, f"{fmt_mm(sx0)}", fs=4.5, right=True, font=FONT)
     draw_dim_v(ax, lr_len + 75, y + sx0, y + sx1, f"{fmt_mm(sx1 - sx0)}", fs=4.5, right=True, font=FONT)
-    leader(ax, yd(sum(RWK_GRATE_SLOT_YDS[0]) / 2), y + sx1, lr_len + 140, y + RW + 10,
-           f"RIBBON PIPE SLOTS ×{len(RWK_GRATE_SLOT_YDS)} (Sheet 3), {fmt_num(sx0)}–{fmt_num(sx1)} from the tray edge,\nfrom the near wall edge: "
-           + " · ".join(f"{fmt_mm(b0 - gap)}–{fmt_mm(b1 - gap)}" for b0, b1 in RWK_GRATE_SLOT_YDS),
+    s0, s1 = RWK_GRATE_SLOT_YDS[0]
+    leader(ax, yd((s0 + s1) / 2), y + sx1, lr_len + 140, y + 60,
+           f"RIBBON PIPE SLOT (Sheet 3), {fmt_num(sx0)}–{fmt_mm(sx1)} from the tray edge,\n{fmt_mm(s0 - gap)}–{fmt_mm(s1 - gap)} from the near wall edge",
            color=C_CUT, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
+    leader(ax, yd((oy0 + rj[0]) / 2), y + ox1, yd(oy0) + 130, y + RW + 28, "PIPE OPENING: DETAIL H", color=C_CUT, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
+    _detail_h(ax, 2560, 2970)
 
     # ── NEAR piece (4049 × 300, widened to 500 over X1165-3193, spray slit, GRP seam) ──
     y = 1350
@@ -2630,7 +2707,7 @@ def sheet10():
         "GRATE CUT-PLAN NOTES:",
         f"1. Material: {fmt_stock(WALKWAY_GRATE_T)} molded GRP, vinyl-ester, grit top (McNichols MS-S-100); ships 3'×10' (914×3048mm).",
         f"2. Only the far run ({fmt_mm(nf_len)}) exceeds the 3,048 panel: ONE seam, landed on a bracket. Near = 3 panels, right = 3; every joint on a support.",
-        f"3. HOLD-DOWN CLIPS (WF5): 316 SS Type M saddle clips, ONE AT EACH CORNER of every clipped piece (■) — no intermediates, none shared across a joint: {WALKWAY_GRATE_CLIP_N} in all ({WALKWAY_GRATE_CLIP_N // 4} pieces × 4; the widened near piece's outer pair at its ear tips, over the transition arms)."
+        f"3. HOLD-DOWN CLIPS (WF5): 316 SS Type M saddle clips, ONE AT EACH CORNER of every clipped piece (■) — no intermediates, none shared across a joint: {WALKWAY_GRATE_CLIP_N} in all ({(WALKWAY_GRATE_CLIP_N + RWK_COVER_SCREW_N) // 4} pieces × 4, less the {RWK_COVER_SCREW_N} corners held by the pipe cover's screws, ○; the widened near piece's outer pair at its ear tips, over the transition arms)."
         f" Each takes an 8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} screw into an M{WALKWAY_CLIP_SCREW_D} rivet nut in the support tube's top wall (tapped M{WALKWAY_CLIP_SCREW_D} where the support is solid or carries a bearing plate) — Sheet 2.",
         "4. LEFT walkway lifts out by gravity — NO clips (removed before panel transport).",
         f"5. WALL EDGES: every grate wall edge stands {fmt_mm(gap)} off the wall, clear of the bracket plates. Near/far keep the"
@@ -2638,8 +2715,9 @@ def sheet10():
         f"6. SPRAY-BAR SLIT: deck inner edge to the tray lip only ({fmt_mm(near_slit)} near, {fmt_mm(far_slit)} far; plan view, Yd up). The grate on"
         f" EACH side of the slit bears on the flanking wall bracket (▲, X{fmt_num(flL + WALKWAY_LEFT_X + WALKWAY_W)} / X{fmt_num(flR + WALKWAY_LEFT_X + WALKWAY_W)}) — both sides supported.",
         f"7. BEVEL the underside of the near + far decks' wall edges {fmt_mm(WALKWAY_DECK_BEVEL)} × 45°: it clears the weld on top of the bracket arms. Field-seal all cut edges and the bevel (epoxy kit); cut features: spray-bar slits, drum-exit punch-out (left),"
-        f" near bump-out + its 2 ears, muslin notches (left+right), {len(NEAR_GRATE_HOLES)} riser holes (near) and {len(RWK_GRATE_SLOT_YDS)} ribbon pipe slots (right)."
+        f" near bump-out + its 2 ears, muslin notches (left+right), {len(NEAR_GRATE_HOLES)} riser holes (near), the ribbon pipe slot and the pipe opening with its 2 pockets (right)."
         " All dims from tbs_constants — see report §8 + §10.4.",
+        f"8. PIPE COVER: 304 stainless on {fmt_in(RWK_COVER_RUBBER_T)} rubber strips laid on the deck round the opening, {RWK_COVER_SCREW_N}× M6 × {RWK_COVER_SCREW_L} flat heads into the rivet nuts below; {fmt_mm(RWK_COVER_TAPE_T)} grip tape, stopping {fmt_mm(RWK_COVER_X[1] - RWK_COVER_TAPE[2])} short of the corridor edge. MEASURE THE PLATE ON ARRIVAL: over {fmt_mm(RWK_COVER_T_MAX)} thick, return it (the film's carriage passes over that edge).",
     ]
     ax.plot([-380], [460], marker="s", ms=3.4, color=C_CLIP)
     ax.text(-350, 460, "= FRP hold-down clip (WF5)", ha="left", va="center", fontsize=6.5, color=C_CLIP, **FONT)

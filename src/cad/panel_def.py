@@ -15,7 +15,6 @@ from part import (AL, CATALOG, IN, PLY, RHO, SS, ST, Joint, Part, build as _dril
 
 CATALOG |= {
     "91280A550": dict(kind="hex", d=8, L=t.HP_BOX_BOLT_L, head_af=13, head_h=5.4),
-    "91420A444": dict(kind="flat", d=6, L=45, head_d=11, head_h=3, key=4),
     "91070A252": dict(kind="pan", d=0.138 * IN, L=0.625 * IN, head_d=0.270 * IN, head_h=0.090 * IN),
     "90031A201": dict(kind="flat", d=0.164 * IN, L=1.25 * IN, head_d=0.332 * IN, head_h=0.1 * IN, key=3),
     "93975A740": dict(kind="weld_nut", d=8, af=t.HP_BOX_NUT_W, h=t.HP_BOX_NUT_H),

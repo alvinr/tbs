@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import tbs_draw as draw                          # shared drawing/material primitives
 import tbs_constants as k                       # right-hanger constants ov doesn't re-export
-from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_X, WALKWAY_W
 
 ruby_box = draw.ruby_box
 ruby_cylinder = draw.ruby_cylinder
@@ -72,6 +72,7 @@ R_X, R_W = ov.WALKWAY_RIGHT_X, k.WALKWAY_RIGHT_W
 REINF_W = k.WALKWAY_REINF_W
 
 C_STEEL, C_TRAY, C_SHELL = draw.C_STEEL, draw.C_TRAY, draw.C_SHELL
+C_RUBBER = "#2E2E32"
 C_WALKWAY, C_REMOVABLE, C_ALUM = draw.C_WALKWAY, draw.C_REMOVABLE, draw.C_ALUM
 C_BOLT = "#505058"
 
@@ -207,7 +208,8 @@ def walkway_decks():
              far_deck(),
              # Left deck — removable lift-out (distinct color) as ONE continuous piece: drum-exit punch-out tab +
              # muslin-drop notch both integral (no butt-jointed add-on).
-             left_liftout_grate("Walkway Left (removable)", GRATE_Z, t, C_REMOVABLE)]
+             left_liftout_grate("Walkway Left (removable)", GRATE_Z, t, C_REMOVABLE),
+             grate_clips(False)]
     return '\n'.join(parts)
 
 
@@ -793,38 +795,38 @@ def left_liftout_grate(name, z, t, color, alpha=None):
     return ruby_prism(name, left_liftout_pts(), z, t, color=color, alpha=alpha)
 
 
-def right_grate_sections_pts():
-    """[(suffix, outline)] of the right deck's three sections (split at the cantilever-arm centers) — shared with the GRP cut plan."""
-    gx0, gx1 = RWK_X_L, RWK_X_L + WALKWAY_RIGHT_W
-    jn = RWK_UP_YDS[0] + RWK_ARM_W / 2.0
-    jf = RWK_UP_YDS[1] + RWK_ARM_W / 2.0
-    ny0 = WALKWAY_MUSLIN_NOTCH_YD0
-    ny1 = ny0 + WALKWAY_MUSLIN_NOTCH_DY
-    nx1 = WALKWAY_MUSLIN_NOTCH_R_X1
-    return [("near", [(gx0, PLATE_BUTT), (gx1, PLATE_BUTT), (gx1, jn), (gx0, jn)]),
-            ("center (corridor bridge)", [(gx0, jn), (gx1, jn), (gx1, jf), (gx0, jf)]),
-            ("far", [(gx0, jf), (gx1, jf), (gx1, C_WID - PLATE_BUTT), (gx0, C_WID - PLATE_BUTT),
-                     (gx0, ny1), (nx1, ny1), (nx1, ny0), (gx0, ny0)])]
+def grate_clips(right):
+    """The saddle clips and their M6 screws (WF5) on the right deck, or on the near and far decks."""
+    out = []
+    for piece, x, y in k.walkway_clip_points():
+        if piece.startswith("right-") == right:
+            out.append(ruby_cylinder(f"Grate clip ({piece})", x, y, k.WALKWAY_H, 2 * k.WALKWAY_CLIP_SCREW_D, k.WALKWAY_CLIP_CROWN_T, color=C_STEEL))
+            out.append(ruby_bolt(f"Grate clip screw M6 ({piece})", x, y, k.WALKWAY_H + k.WALKWAY_CLIP_CROWN_T - k.WALKWAY_CLIP_SCREW_L, k.WALKWAY_CLIP_SCREW_L, radius=3, axis="z",
+                                 color="#3A3A42", head="far", nut=None, spec="91280A342"))
+    return "\n".join(out)
+
+
+def pipe_cover():
+    """The stainless cover over the pipes' crossing of the near arm: its rubber strips, grip tape and four flush screws, and the
+    rubber the two level pipes rest on at the deck's corridor edge."""
+    (x0, x1), (y0, y1), (z0, z1), L = k.RWK_COVER_X, k.RWK_COVER_YD, k.RWK_COVER_Z, k.RWK_COVER_SCREW_L
+    at, (tx0, ty0, tx1, ty1), (rx0, ry0, rx1, ry1) = k.rwk_cover_screws(), k.RWK_COVER_TAPE, k.RWK_DECK_SEAT_REST
+    out = [ruby_prism("Pipe cover rubber strips", k.RWK_COVER_RUBBER, k.WALKWAY_H, k.RWK_COVER_RUBBER_T, color=C_RUBBER),
+           ruby_prism("Pipe cover plate (1/4in 304 stainless)", [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0, z1 - z0, color="#C9CCD2", holes=[(x, y, k.RWK_LOCK_CLR_D / 2) for x, y in at]),
+           ruby_box("Pipe cover grip tape", tx0, ty0, z1, tx1 - tx0, ty1 - ty0, k.RWK_COVER_TAPE_T, color=C_RUBBER),
+           ruby_box("Pipe rest rubber", rx0, ry0, RWK_ARM_TOP, rx1 - rx0, ry1 - ry0, k.RWK_DECK_SEAT_REST_T, color=C_RUBBER)]
+    return "\n".join(out + [draw.ruby_flat_head("Pipe cover screw M6 x 45", x, y, z1 - L, 3, L, color="#3A3A42", spec="91420A444") for x, y in at])
 
 
 def right_walkway_grate(name="Right walkway grate (cantilevered)"):
-    """The right walkway deck in THREE butt-jointed sections, split at the cantilever-arm CENTERS
-    (Yd RWK_UP_YDS + RWK_ARM_W/2): a NEAR section (wall→near-arm center), a CENTER section that
-    BRIDGES the beam-free IBC-corridor bay (near-arm→far-arm center), and a FAR section (far-arm
-    center→wall) carrying the muslin-drop notch. Each joint lands on a cantilever arm, so the
-    center section's own rigidity spans the ~170mm open bay where the outer beam is omitted (the
-    ribbon pipes cross clear beneath it). Factored out so it can sit on the Walkways tag."""
-    z, t = RWK_GRATE_Z, WALKWAY_GRATE_T
-    jn = RWK_UP_YDS[0] + RWK_ARM_W / 2.0                  # near-arm center — joint 1
-    jf = RWK_UP_YDS[1] + RWK_ARM_W / 2.0                  # far-arm center  — joint 2
-    # Ribbon pipe-clearance SLOTS (ruby_prism holes=) drilled into whichever section contains each band:
-    sx0, sx1 = RWK_GRATE_SLOT_X
-    def _slots_in(y_lo, y_hi):
-        return [(sx0, b0, sx1, b1) for (b0, b1) in RWK_GRATE_SLOT_YDS if y_lo <= b0 and b1 <= y_hi]
-    bands = {"near": (0, jn), "center (corridor bridge)": (jn, jf), "far": (jf, C_WID)}
-    out = [ruby_prism(f"{name} {sfx}", pts, z, t, color=C_WALKWAY, holes=_slots_in(*bands[sfx]))
-           for sfx, pts in right_grate_sections_pts()]
-    return '\n'.join(out)
+    """The right walkway deck in THREE butt-jointed sections, split at the cantilever-arm CENTERS (rwk_deck_outlines): a NEAR
+    section, a CENTER section that BRIDGES the beam-free IBC-corridor bay, and a FAR section carrying the muslin-drop notch.
+    Each joint lands on a cantilever arm. The near joint steps round the opening over the pipe crossing, which has its cover."""
+    (sx0, sx1), slots, pockets = RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, [(*p, k.RWK_ELBOW_POCKET_DEPTH) for p in k.RWK_ELBOW_POCKETS]
+    out = [ruby_prism(f"{name} {sfx}", pts, RWK_GRATE_Z, WALKWAY_GRATE_T, color=C_WALKWAY, holes=[(sx0, a, sx1, b) for a, b in slots] if sfx == "near" else None,
+                      pockets=pockets if sfx.startswith("center") else ())
+           for sfx, pts in k.rwk_deck_outlines()]
+    return "\n".join([*out, grate_clips(True), pipe_cover()])
 
 
 def right_walkway_cantilever(include_combined=True, include_grate=True):
@@ -860,6 +862,9 @@ def right_walkway_cantilever(include_combined=True, include_grate=True):
         if include_combined:
             parts += fp_combined_corner_plate(wall_yd, din)
     parts += end_seats("right")
+    # The outer beam stops at the near arm: this seat carries the center grate's corridor corner beside the pipe opening.
+    seat0 = RWK_UP_YDS[0] + RWK_ARM_W
+    parts.append(ruby_box("RWk deck seat (near arm)", RWK_X_R - RWK_BEARER_W, seat0, RWK_BEARER_Z0, RWK_BEARER_W, k.RWK_DECK_SEAT_YD1 - seat0, RWK_ARM_TOP - RWK_BEARER_Z0, color=C_STEEL))
     if include_grate:
         parts.append(right_walkway_grate())
     return '\n'.join(parts)

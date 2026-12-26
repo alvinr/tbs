@@ -461,7 +461,8 @@ def sheet3():
     ax.text(bx + rL / 2, by - 88, "EDGE", fontsize=5.2, ha="center", **FONT, zorder=6)
     _specbox(ax, 480, 690, ["plain bar — no holes; square-cut both ends",
                             "butts between the right-walkway long beams' inner",
-                            "faces; the ribbon lines rest on it; welded W6 both ends"])
+                            "faces; the ribbon lines rest on it; welded W6 both ends;",
+                            f"tops at Z{fmt_num(cl.A.RIBBON_SUP_TOPS[0])}, the one at Yd{fmt_num(cl.A.RIBBON_SUP_YD[-1])} at Z{fmt_num(cl.A.RIBBON_SUP_TOPS[-1])}"])
 
     # ── PLATE 8 — FA2 ANCHOR SECTION (×2): foot plate → tapped sub-plate → floor-ply relief ──
     _panel(ax, 920, 420, 420, 340, "PLATE 8 — FA2 ANCHOR SECTION",

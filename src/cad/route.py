@@ -16,6 +16,7 @@ import bought
 import kernel as K
 import tbs_constants as t
 from part import PLY, Part
+from tbs_draw import PIPE_LEAN
 
 FLEX = "#FFD500"                                              # bright yellow, so a jumper stands out from its line
 
@@ -56,6 +57,10 @@ class Route:
             d, e = unit(sub(v[i], v[i - 1])), unit(sub(v[i + 1], v[i]))
             turn = math.acos(max(-1, min(1, dot(d, e))))
             if turn < 1e-3:
+                continue
+            if turn < PIPE_LEAN:                              # the pipe itself gives this much: no fitting
+                out.append(("leg", at, v[i]))
+                at = v[i]
                 continue
             last = i + 2 == len(v)
             # two corners sharing a leg take half of it each; one that ends the line may use the whole leg

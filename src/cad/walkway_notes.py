@@ -7,13 +7,14 @@ import math
 import walkway_def as D
 import generate_corridor_water_panel as cp
 from tbs_constants import WALKWAY_DECK_BEVEL, WALKWAY_REINF_H_TALL, WALKWAY_REINF_T_WIDE, WALKWAY_REINF_Z0, behind_folded_door
-from tbs_constants import (CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, CONTAINER_CORR_VALLEY, CONTAINER_WALL_SHEET_T, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, C_WID, EVAP_STOW_X,
+from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_COVER_SCREW_L, RWK_COVER_SCREW_N, RWK_COVER_T_MAX, RWK_COVER_TAPE, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_HUB_FREE, RWK_HUB_SAND, RWK_HUB_WALL, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS,
+                           CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, CONTAINER_CORR_VALLEY, CONTAINER_WALL_SHEET_T, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, C_WID, EVAP_STOW_X,
                            EVAP_W, EVAP_WEIGHT_KG, FLOOR_BOLT_L, FLOOR_PLATE_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, IBC_FOOT_PLATE, IBC_FOOT_TRAY_GAP,
                            IBC_FRONT_FOOT_DX, IBC_WH_BOLT_L, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_ARM_Z0,
                            LEFT_WK_CANT_FOOT_BOLT_DY, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_STD_REACH,
                            LEFT_WK_CANT_WIDE_REACH, M12_CLR_D, NEAR_GRATE_HOLES, PANEL_FLOOR_GAP, PROC_OPEN_AREA, PROC_OPEN_X_L, PROC_OPEN_X_R,
                            PROC_TRAY_GUTTER_W, PROC_TRAY_SLOPE, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_FAR, PROC_TRAY_YD_NEAR, RAIL_OFF_BOT,
-                           RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_BEARER_W, RWK_BEARER_XS, RWK_CLEAT_WALL_BOLTS, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z,
+                           RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_BEARER_W, RWK_BEARER_XS, RWK_CLEAT_WALL_BOLTS, RWK_GRATE_Z,
                            RWK_LOCK_TAIL, RWK_SHELF_T, RWK_X_L, RWK_X_R, RWK_X_UP, SOLAR_N, SOLAR_PANEL_L, SOLAR_STOW_X0, SP2_CLEAR_D, SP2_PILOT_D,
                            SPRAY_BAR_SLIT_W, SPRAY_BAR_SLIT_X, SIDE_ANGLE_LEG, STEEL_ANGLE_T, SWING_LOCK_DEG, WALKWAY_ARM_REACH,
                            WALKWAY_ARM_REACH_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE,
@@ -56,8 +57,6 @@ BEAM_XS = list(RWK_BEARER_XS)
 BEAM_W = RWK_BEARER_W
 CHAN_X0 = BEAM_XS[0] + BEAM_W
 CHAN_X1 = BEAM_XS[1]
-RIBBON_OVER_Z = cp.RIBBON_OVER_Z
-RIBBON_YD_UP = cp.RIBBON_YD_UP
 FOOT_CX = cp.FRONT_X + cp.S / 2 + IBC_FRONT_FOOT_DX
 FOOT_X0, FOOT_X1 = FOOT_CX - IBC_FOOT_PLATE / 2, FOOT_CX + IBC_FOOT_PLATE / 2
 ARM_X0, ARM_X1, ARM_ZB, ARM_ZT = WALKWAY_RIGHT_X, RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP
@@ -227,7 +226,7 @@ def w10():
         "GRATE CUT-PLAN NOTES:",
         f"1. Material: {fmt_stock(WALKWAY_GRATE_T)} molded GRP, vinyl-ester, grit top (McNichols MS-S-100); ships 3'×10' (914×3048mm).",
         f"2. Only the far run ({fmt_mm(WALKWAY_RIGHT_X - D.X_END)}) exceeds the 3,048 panel: ONE seam, landed on a bracket. Near = 3 panels, right = 3; every joint on a support, the four deck ends at the corners on their tube seats (Sheet 1).",
-        f"3. HOLD-DOWN CLIPS (WF5): 316 SS Type M saddle clips, ONE AT EACH CORNER of every clipped piece (■) — no intermediates, none shared across a joint: {WALKWAY_GRATE_CLIP_N} in all ({WALKWAY_GRATE_CLIP_N // 4} pieces × 4; the widened near piece's outer pair at its ear tips, over the transition arms)."
+        f"3. HOLD-DOWN CLIPS (WF5): 316 SS Type M saddle clips, ONE AT EACH CORNER of every clipped piece (■) — no intermediates, none shared across a joint: {WALKWAY_GRATE_CLIP_N} in all ({(WALKWAY_GRATE_CLIP_N + RWK_COVER_SCREW_N) // 4} pieces × 4, less the {RWK_COVER_SCREW_N} corners held by the pipe cover's screws, ○; the widened near piece's outer pair at its ear tips, over the transition arms)."
         f" Each takes an 8.8 ZINC M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} screw into an M{WALKWAY_CLIP_SCREW_D} rivet nut in the support tube's top wall (tapped M{WALKWAY_CLIP_SCREW_D} where the support is solid or carries a bearing plate) — Sheet 2.",
         "4. LEFT walkway lifts out by gravity — NO clips (removed before panel transport).",
         f"5. WALL EDGES: every grate wall edge stands {fmt_mm(D.GAP)} off the wall, clear of the bracket plates. Near/far keep the"
@@ -235,8 +234,9 @@ def w10():
         f"6. SPRAY-BAR SLIT: deck inner edge to the tray lip only ({fmt_mm(WALKWAY_ARM_REACH_WIDE - PROC_TRAY_YD_NEAR)} near, {fmt_mm(PROC_TRAY_YD_FAR - WALKWAY_FAR_INNER_YD)} far; plan view, Yd up). The grate on"
         f" EACH side of the slit bears on the flanking wall bracket (▲, X{fmt_num(max(x for x in D.STATIONS if x < SPRAY_BAR_SLIT_X))} / X{fmt_num(min(x for x in D.STATIONS if x > SPRAY_BAR_SLIT_X))}) — both sides supported.",
         f"7. BEVEL the underside of the near + far decks' wall edges {fmt_mm(WALKWAY_DECK_BEVEL)} × 45°: it clears the weld on top of the bracket arms. Field-seal all cut edges and the bevel (epoxy kit); cut features: spray-bar slits, drum-exit punch-out (left),"
-        f" near bump-out + its 2 ears, muslin notches (left+right), {len(NEAR_GRATE_HOLES)} riser holes (near) and {len(RWK_GRATE_SLOT_YDS)} ribbon pipe slots (right)."
+        f" near bump-out + its 2 ears, muslin notches (left+right), {len(NEAR_GRATE_HOLES)} riser holes (near), the ribbon pipe slot and the pipe opening with its 2 pockets (right)."
         " All dims from tbs_constants — see report §8 + §10.4.",
+        f"8. PIPE COVER: 304 stainless on {fmt_in(RWK_COVER_RUBBER_T)} rubber strips laid on the deck round the opening, {RWK_COVER_SCREW_N}× M6 × {RWK_COVER_SCREW_L} flat heads into the rivet nuts below; {fmt_mm(RWK_COVER_TAPE_T)} grip tape, stopping {fmt_mm(RWK_COVER_X[1] - RWK_COVER_TAPE[2])} short of the corridor edge. MEASURE THE PLATE ON ARRIVAL: over {fmt_mm(RWK_COVER_T_MAX)} thick, return it (the film's carriage passes over that edge).",
     ]
 
 
@@ -308,7 +308,7 @@ def s1():
         "SECTION B-B NOTES",
         "1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈62), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
         f"2. The four lanes ({fmt_mm(RIBBON_PITCH)} pitch, FLUSH — pipe crown at the deck underside Z{fmt_num(DECK_ZB)}) sit in the clear channel BETWEEN the two {BEAM_TUBE} long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR))} at the near rim — the pan is raised), tucked under the grate.",
-        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station.",
+        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station; the bar at Yd{cp.RIBBON_SUP_YD[-1]} is {fmt_mm(round(cp.RIBBON_SUP_TOP_Z - cp.RIBBON_SUP_TOPS[-1], 1))} lower (top Z{fmt_num(cp.RIBBON_SUP_TOPS[-1])}).",
         "4. Lane order (outer → inner): brown P-02 → ACC-02, blue trunk → TAP-01, gray DV-02 waste → IBC-4, brown SV-01 → DV-01 filtered return.",
         "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01.",
     ]
@@ -328,10 +328,11 @@ def s3():
     return [
         "SECTION D-D NOTES  (frame = water.skp deep-box cp.frame())",
         f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X{fmt_num(UP_X0)}, front foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} (Z{fmt_num(SUB_ZT)}–{fmt_num(FRAME_Z0)}) on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, its left edge {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray; the upright and bottom ring rail stand on the foot at Z{fmt_num(FRAME_Z0)}.",
-        f"2. The four-lane ribbon LOOPS UP OVER the cantilever here: it rose through the grate at Yd{RIBBON_YD_UP} and crests at Z{fmt_num(RIBBON_OVER_Z)}, passing OVER the arm top (Z{fmt_num(ARM_ZT)}) and deck top (Z{fmt_num(WALKWAY_H)}) — never through the steel (Rule 5).  It drops back through the grate past Yd{cp.RIBBON_YD_DOWN}.",
-        "3. No pipe threads the tray-rim↔upright gap at this plane — the old low-crosser pinch is designed out by the loop-over.",
-        f"4. Past the cantilever each lane stays FLUSH (crown Z{fmt_num(DECK_ZB)}) and crosses the OPEN corridor bay (Yd~1097–1266) — the outer beam is omitted between the two cantilever arms, so there is no beam to cross — then drops the tray-edge slot (X{fmt_num(PROC_TRAY_X_R)}–{fmt_num(UP_X0)}, clear of the carriage) into the corridor — in-plane in E-E.",
-        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the ribbon crest clears the arm top — no soffit graze; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
+        f"2. The four lanes STEP OVER the arm here, inside the deck's depth. Each step is a 45° street elbow glued straight into a 45° elbow (both Spears): from Z{fmt_num(RWK_PIPE_Z0)} at Yd{fmt_num(round(RWK_PIPE_FOOT_YDS[0]))} to Z{fmt_num(round(RWK_PIPE_Z1, 1))} at Yd{RWK_PIPE_CREST_YDS[0]}. Over the arm (top Z{fmt_num(ARM_ZT)}) the pipe tops end {fmt_mm(round(WALKWAY_H - RWK_PIPE_Z1 - PUMP_PIPE_OD / 2, 1))} under the deck top and the elbows {fmt_mm(round(RWK_PIPE_Z1 + PVC45_SOCKET['M'] / 2 - WALKWAY_H, 1))} above it, under the cover (walkway Sheet 10, DETAIL H).",
+        f"3. SV-01 and DV-02's waste pipe step down again past the arm (Yd{RWK_PIPE_CREST_YDS[1]}–{fmt_num(round(RWK_PIPE_FOOT_YDS[1]))}); P-02 and the blue trunk stay level into the corridor. No pipe threads the tray-rim↔upright gap at this plane.",
+        f"4. Past the arm the lanes turn into the corridor at Yd{', '.join(fmt_num(round(q)) for q in RWK_RIBBON_TURN_YDS)} (from the corridor side inward), through the OPEN bay (Yd~1097–1266): the outer beam is omitted between the two cantilever arms, so there is no beam to cross — in-plane in E-E. The first two rest on rubber on the deck seat.",
+        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the pipes pass {fmt_mm(round(RWK_PIPE_Z1 - PUMP_PIPE_OD / 2 - ARM_ZT, 1))} over the arm top; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
+        f"6. FIT: the maker allows the hubs ±1/16in and the lengths ±1/32in. Pick the smallest hubs; one over {fmt_dia(RWK_HUB_FREE)} is sanded flat on top, at most {fmt_mm(round(RWK_HUB_SAND, 1))} ({fmt_mm(round(RWK_HUB_WALL, 1))} of wall stays), until the cover lies free of it. Trim each street elbow's plug until the lower pipe lies on its support bar.",
     ]
 
 
@@ -339,7 +340,7 @@ def s5():
     return [
         "SECTION F-F NOTES",
         f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray.",
-        f"2. The ribbon loops over the NEAR cantilever only and drops into the corridor by Yd{cp.RIBBON_YD_DOWN} — no line crosses this far cantilever.",
+        f"2. The lanes step over the NEAR arm only and turn into the corridor by Yd{RWK_RIBBON_TURN_YDS[-1]} — no line crosses this far cantilever.",
         f"3. The nearest corridor lane is the brown SV-01 → DV-01 return (Yd{cp.COL_R}), just −Yd of this plane — ghosted.  See E-E for the lanes in-plane.",
     ]
 

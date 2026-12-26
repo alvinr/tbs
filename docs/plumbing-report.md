@@ -621,17 +621,28 @@ the whole over-tray run clears the spray-bar carriage beneath it, and the two
 middle lanes alternate (Blue trunk / Brown sump) so the blue and brown lines never
 cross, and the ribbon stays out of the congested tray↔IBC gap.
 
-At the first cantilever (nearest the pinhole wall) each line **loops up over the
-cantilever** — then returns to the flush ribbon
-height. Rather than dipping under the walkway support beam (which would foul the
-spray carriage), each line crosses the **open corridor bay** — the outer long beam is
-run in two simply-supported segments and omitted over the ~170 mm bay between the two
-cantilever arms, so there is no beam to cross — and drops the **tray-edge slot** — clear
-of the carriage travel — into the corridor, where it rises to its equipment connection. The pump-suction lines carry their own
-service turns (P-04's sump pickup rises straight out of the widened sump well and
-elbows flat into the ribbon lane at flush height — no over-deck loop; DV-01's filtered
-return makes a square 90° turn into the diverter's IN port). The ribbon is carried by four welded steel cross-braces between the walkway
-bearers, with the lines clipped to them. The full set of cross-sections — routing
+At the near cantilever arm each line **steps up over the steel** on real 45° elbows, inside the depth of the
+grating, and passes just below the top of the deck. P-02's line and the Blue trunk stay level from there into the
+corridor; SV-01's line and DV-02's waste step down again. All four turn into the corridor through the **open bay**:
+the outer long beam is omitted between the two cantilever arms, so there is no beam to cross. A stainless
+**cover plate** closes the opening in the grating over the crossing
+([Walkway Report §4.1](walkway-report.md#41-the-cantilever-rectangle), walkway Sheet 10, Detail H).
+
+**Fitting the step.** Each step is a 45° street elbow (Spears 427-005) glued straight into a 45° elbow (Spears
+417-005). Both must be Spears: Charlotte's 45° elbow is longer and stands too high for the cover. The elbows lie on the
+arm with the cover just above them, and the maker allows the hubs ±1/16in and the lengths ±1/32in, so fit them to the parts in hand:
+
+1. Measure the hubs of all eight 417-005 elbows and of ten 90° elbows from the box. Use the six smallest 45° elbows for the steps, and
+   the two smallest 90° elbows for the last turns of P-02's line and the Blue trunk, which lie under the same cover.
+2. A hub up to <!-- BEGIN fact:rwk_hub_free_mm -->27.9<!-- END fact:rwk_hub_free_mm -->mm needs no work. Sand a larger one flat on top, never more than
+   <!-- BEGIN fact:rwk_hub_sand_mm -->1.5<!-- END fact:rwk_hub_sand_mm -->mm. That leaves <!-- BEGIN fact:rwk_hub_wall_mm -->2.4<!-- END fact:rwk_hub_wall_mm -->mm of wall, good for over
+   five times the pumps' 45 psi cut-off, with the glued pipe inside it as well.
+3. Trim each street elbow's plug a little at a time, starting at 2mm off. It is right (about 4mm off) when, pushed together dry, the
+   lower pipe lies on its support bar while the upper elbow lies on the arm. Leave at least 17mm of plug.
+4. Lay the cover on its rubber strips. A 0.3mm feeler gauge must pass over every elbow. Only then glue.
+
+The ribbon lies on four welded steel cross-braces between the walkway bearers; the one nearest the arm is 1.8mm lower. P-04's
+sump pickup rises straight out of the sump well and turns flat into its lane. The full set of cross-sections — routing
 envelope, clearances, and the open-bay corridor entry — is in
 [Walkway Pipe Routing](walkway-routing-sections.md); routing is verified
 collision-free by `src/models/check_interference.py` (the ribbon is a sanctioned

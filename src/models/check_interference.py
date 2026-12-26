@@ -140,6 +140,8 @@ _OFFLINE_KNOWN = [
     (r"EP plywood backing panel", r"Cantilever Near 4 \(widened\) plate", 9.6, "the board is notched over the plate"),
     (r"Cantilever Near 4 \(widened\) plate", r"EP plywood backing panel", 9.6, "the board is notched over the plate"),
     (r"Cantilever Near 4 \(widened\) bolt M12", r"EP plywood backing panel", 12.0, "the board is notched round the plate and its bolts"),
+    (r"RWk center cantilever Yd1046 full", r".* 45° elbow", 2.0, "the leaning hub passes the bar's corner; its level hub lies on the bar"),
+    (r"RWk center cantilever Yd1046 notch", r"Pipe cover screw M6", 1.5, "the rivet nut's Ø10 hole runs on into the arm under the screw's tip"),
 ]
 
 
@@ -402,7 +404,7 @@ def run_base(name):
     changed = True
     while changed:
         changed = False
-        for suf in (" elbow", " flex jumper", " jumper", " entry", " (1in)"):
+        for suf in (" elbow", " (second hub)", " 45°", " 45° street", " 90°", " flex jumper", " jumper", " entry", " (1in)"):
             if n.endswith(suf):
                 n = n[:-len(suf)]; changed = True
     return n
@@ -827,6 +829,8 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Grate clip screw M6", None, "FLOATING", "into a rivet nut in a deck end seat's or bracket arm's tube top wall, or a tapped transition plate (small walkway steel, not in the structural solid set); walkway_def.landing() proves the support under every clip"),
+    ("Grate clip screw M6", None, "PROJECT", "the 28mm is the clip's crown and the 1in grating above the beam: the clamped stack, not in the structural solid set"),
     ("Cct E inlet box screw", None, "FLOATING", "#6-32 x 1/2in: through the steel inlet plate into the plastic box's own molded screw boss (not modeled)"),
     ("Inverter inlet box screw", None, "FLOATING", "#6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)"),
     ("Shore charger outlet box screw", None, "FLOATING", "#6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)"),

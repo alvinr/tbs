@@ -22,6 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
+from tbs_constants import RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS
 from tbs_constants import IBC_H_STK_1000, PWP_STUD_X, PWP_STUD_Z, WALL_STUD_HOLE_D, BV05_CLIP_ZS, TAP_CLIP_ZS, wall_clip_strip
 from tbs_constants import ACC_BODY_H, ACC_CAP_H, CABLE_CLIP_STRAP, TRUNK_WALL_YD
 from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCREW_IN, SKID_BLOCK_SCREW_BITE, ACC_CRADLE_W, ACC_CRADLE_H, ACC_SLOT_H, ACC_CRADLE_SLOT_IN, ACC_CRADLE_SLOT_D, HOSE_CLAMP_BAND_T
@@ -352,7 +353,7 @@ def kit(part="all", ibc3_cap_split=False):
           (svx + 50, sv_y, svz),                                               # +X out (dog-leg)
           (blane, sv_y, svz),                                                  # +X at Z1010 OVER the inner beam to the lane X (over the walkway, not under)
           (blane, DROP_YD, svz)]                                                     # −Yd to the ribbon near-rim Yd (still Z1010) — top of the drop
-         + cp.ribbon_run(3, (DCX, DCY, cp.RIBBON_Z), (blane, DROP_YD, svz), up_yd=cp.RIBBON_YD_DOWN)[::-1][1:]  # FLUSH entry on the corridor end (no dip) + under-walkway ribbon (lane 3)
+         + cp.ribbon_run(3, (DCX, DCY, RWK_PIPE_Z0), (blane, DROP_YD, svz))[::-1][1:]  # level into the lane, over the arm + under the walkway (lane 3)
          + [dv_in_pe])[::-1]                                                            # rise straight up into the bottom-port male adapter
     pipe("SV-01 -> DV-01 (single filtered line)", _sv_dv, draw.C_IBC_BROWN)
     # 5. DV-01 RECYCLE (run+, +X) → IBC-3 BUFFER tote — the recycle loop's buffer; P-02 pulls from IBC-3.
@@ -428,10 +429,10 @@ def tap01_supply():
     # swapped so the blue TAP-01 trunk and the brown tray-sump alternate, and the blue/brown no longer cross.)
     p.append(cp.pvc_run("Blue trunk: corridor -> ribbon -> outside-rim strip",
         [(cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.BLUE_TRUNK_HANDOFF_Z)] +   # picks up the corridor trunk's drop so the corner gets its elbow
-        cp.ribbon_run(1, (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.RIBBON_Z), (cp.BLUE_TRUNK_LANE_X, yd, fz), up_yd=cp.RIBBON_YD_DOWN, lane_x=cp.BLUE_TRUNK_LANE_X)
-        + [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz)], pr, color=draw.C_BLUE))   # hands off 50mm along the wall leg so the corner gets its elbow  # FLUSH entry; nudged +X toward the brown lane (lane_x) — STRAIGHT back (no U)
+        cp.ribbon_run(1, (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, RWK_PIPE_Z1), (cp.RIBBON_LANE_X[1], yd, fz))
+        + [(cp.RIBBON_LANE_X[1] - 50, yd, fz)], pr, color=draw.C_BLUE))   # hands off 50mm along the wall leg so the corner gets its elbow
     p.append(cp.pvc_run("Blue Supply Trunk (1/2in PVC)",   # along the wall from the ribbon, elbow up into TAP-01
-        [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz), (ov.TAP_X, yd, fz), (ov.TAP_X, yd, fz + 50)], pr, color=draw.C_BLUE))
+        [(cp.RIBBON_LANE_X[1] - 50, yd, fz), (ov.TAP_X, yd, fz), (ov.TAP_X, yd, fz + 50)], pr, color=draw.C_BLUE))
     # BV-05 3W SELECTOR (fresh ↔ recycled → spray bar) — relocated FORWARD (Yd) + UP (Z) onto a bracket off
     # the pinhole wall, close to the spray-bar pole-top feed (2420,633,1303) so the delivery coil is short.
     #   run = fresh (−Yd, up from the trunk) ↔ spray (+Yd, to the coil); branch = recycled IN (+X, from ACC-02).
@@ -539,7 +540,7 @@ PANEL_X0, PANEL_X1, PANEL_Z0 = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0
 
 # Blue-trunk wall clips sit on the wall flats between the near-walkway brackets, so every clip has a flat to
 # screw to and none lands on a bracket's wall plate.
-TRUNK_CLIP_XS = tuple(x for x in (ov.CONTAINER_FLAT_X + n * ov.CONTAINER_CORR_PITCH for n in range(-6, 7)) if x not in ov.WALKWAY_BRACKET_XS and ov.TAP_X + 40 <= x <= cp.BLUE_TRUNK_LANE_X - 90)   # off the end elbows
+TRUNK_CLIP_XS = tuple(x for x in (ov.CONTAINER_FLAT_X + n * ov.CONTAINER_CORR_PITCH for n in range(-6, 7)) if x not in ov.WALKWAY_BRACKET_XS and ov.TAP_X + 40 <= x <= cp.RIBBON_LANE_X[1] - 90)   # off the end elbows
 
 
 BV05_DROP_X = ov.BV05_X + cp.DV_REACH + 138      # the ACC-02→BV-05 line's way down to BV-05: clears BV-06's handle
@@ -900,9 +901,8 @@ def skid_plumbing(part="all"):
     # Mirrors the (now-freed) tray-sump ribbon path: out to the near-rim lane FIRST (clear of the tray
     # basin), drop, +X under the walkway to lane 2, up-and-over the cantilever, down into the corridor,
     # then rise onto the IBC-4 merge tee.
-    RZ, OVZ = cp.RIBBON_Z, cp.RIBBON_OVER_Z
     wlx   = cp.RIBBON_LANE_X[2]                           # lane 2 — freed now the sump goes direct to P-04
-    gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]                    # lane-2 outer-beam notch Yd (single-sourced)
+    gapyd = RWK_RIBBON_TURN_YDS[2]                        # lane 2's turn into the corridor
     CLIPY = SKID_CLIP_YD                                  # clip plane — one block off the ply (= the F3→SV-01 filtered-line Yd)
     dv_waste = (ov.PWP_FILTER_X3, SROW_YD, lz - cp.DV_REACH)   # DV-02 −Z waste side port
     mx4, my4, mz4 = cp.MERGE4                             # the LOW merge tee (DV-02 rises into its bottom port)
@@ -911,13 +911,8 @@ def skid_plumbing(part="all"):
          (dv_waste[0], CLIPY, 1050),                      # −Yd onto the clip plane (clamped to the ply)
          (wlx, CLIPY, 1050),                              # +X along the ply to lane 2 (clear of the relocated SV-01 at X3976)
          (wlx, DROP_YD, 1050),                                 # +Yd clear of the RWk end beam (Yd0) before dropping
-         (wlx, DROP_YD, RZ),                                   # DROP between the walkway beams into the ribbon (past the end beam, in front of the tray box)
-         (wlx, cp.RIBBON_YD_UP, RZ),                      # +Yd along the lane (under the grate) to before the cantilever
-         (wlx, cp.RIBBON_YD_UP, OVZ),                     # UP over the cantilever (Rule 5)
-         (wlx, cp.RIBBON_YD_DOWN, OVZ),                   # +Yd past the cantilever
-         (wlx, cp.RIBBON_YD_DOWN, RZ),                    # DOWN through the grate into the corridor
-         (wlx, gapyd, RZ),                                # +Yd to the notch Yd (flush under the grate)
-         (mx4, gapyd, cp.WASTE_PANEL_Z),                  # +X STRAIGHT at the flush Z, over the rear ring-rail and THROUGH the rear-panel hole, to the merge X (the front rail is already low at Z49 and clears)
+         *cp.ribbon_run(2, (mx4, gapyd, RWK_PIPE_Z0), (wlx, DROP_YD, cp.RIBBON_Z))[-1:0:-1],      # DROP between the walkway beams, +Yd along the lane, over the arm and down again to the turn
+         (mx4, gapyd, cp.WASTE_PANEL_Z),                  # +X STRAIGHT at the lane's Z, over the rear ring-rail and THROUGH the rear-panel hole, to the merge X (the front rail is already low at Z49 and clears)
          (mx4, my4, cp.WASTE_PANEL_Z),                    # −Yd 50mm onto the merge lane, still above the ring-rail
          cp.MERGE4]                                       # short RISE into the tee's bottom port
     if part == "all":
@@ -938,19 +933,15 @@ def skid_plumbing(part="all"):
     # walkway to the near rim, then −X along the near rim to the skid and up into ACC-02's bottom IN.
     p2o = cp.pump_out(cp.PXC, cp.CTR_Y, cp.PSTACK["P-04"], "y", 1)      # P-02 OUT (+Yd) (4984,1261,1102)
     L0  = cp.RIBBON_LANE_X[0]                                           # lane 0
-    g0  = ov.RWK_RIBBON_NOTCH_YDS[0]                                    # lane-0 outer-beam notch Yd (1110)
     acc2_in = (ACC2_X + cp.ACC_R + 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 +X IN-port tip
     exitX = cp.MOUTH_RECYCLE_X                                          # −X of the ACC-01/P-01 column (bodies X≥4921) so the drop clears them
-    cpt = (4616, g0 + 13, RZ)                                           # ribbon entry at flush Z (flush branch); Yd1123 — nudged +Yd toward the film-plane wall so the flush run + hump-rise clear the cantilever +Yd edge (Yd1097) by ~15mm; X pulled −X to clear the CJ end-plate (−X face X4646)
-    npt = (L0, DROP_YD, RZ)                                                  # near-rim junction (Yd65, clear of the end beam)
+    cpt = (exitX, RWK_RIBBON_TURN_YDS[0], cp.MOUTH_RECYCLE_Z)             # level with the lane's crest over the arm
+    npt = (L0, DROP_YD, cp.RIBBON_Z)                                                  # near-rim junction (Yd65, clear of the end beam)
     rpy = cp.SB_RISER_YD_FAR                                            # 1285 — P-02 discharge riser on the FAR support board (flush)
-    midz = RZ                                                          # flush ribbon Z
     lead  = [p2o, (p2o[0], rpy, p2o[2]),                                # +Yd OUT of the +Yd OUT port onto the board riser plane
              (exitX, rpy, p2o[2]),                                      # −X OUT of the pump column (+Yd side, above P-01/ACC-01)
              (exitX, rpy, cp.MOUTH_RECYCLE_Z),                          # DROP to the mouth crossing Z (over the DV-02 waste run)
-             (exitX, cpt[1], cp.MOUTH_RECYCLE_Z),                       # −Yd through the mouth spine's hole to the ribbon-entry Yd (1123)
-             (exitX, cpt[1], midz),                                     # DROP to the flush ribbon Z
-             cpt]                                                       # −X STRAIGHT back to the 90° ribbon-entry turn — no duck (the lowered blue trunk at z210 clears it)
+             cpt]                                                       # −Yd through the mouth spine's hole to the lane's turn Yd (1123), then −X straight into the lane
     cross = cp.ribbon_run(0, cpt, npt)                                  # cpt → over the cantilever → npt
     cp.port_jumper(p, "P-02 discharge jumper", lead)
     tail  = [npt, (L0, DROP_YD, acc2_in[2]), (L0, ov.PWP_FILTER_YD, acc2_in[2]),   # up the drop, then +Yd onto ACC-02's own (filter) lane

@@ -1397,8 +1397,8 @@ def spine_view(side):
         run3d("P-01 -> ACC-01 (in)", C_BLUEB, zorder=9)
         # P-02 → down the far board → under-walkway ribbon → ACC-02 on the skid
         run3d("P-02 -> ACC-02 (recycle spray)", C_BROWNB, zorder=10, xmin=GAPX + 1)
-        _flowhead(GAPX + 1, cwp.RIBBON_Z, "left", C_BROWNB)
-        note(GAPX - 10, cwp.RIBBON_Z + 40, "→ ACC-02 (skid)\nunder-walkway ribbon", C_BROWNB, ha="right")
+        _flowhead(GAPX + 1, cwp.MOUTH_RECYCLE_Z, "left", C_BROWNB)
+        note(GAPX - 10, cwp.MOUTH_RECYCLE_Z + 40, "→ ACC-02 (skid)\nunder-walkway ribbon", C_BROWNB, ha="right")
         # DV-01 RECYCLE → up the far board → −X → −Yd under IBC-3's cage rail → +X over the bottle top → its top cap
         rc = run3d("DV-01 recycle -> IBC-3 top cap", C_BROWNB, zorder=11)
         rx, rz = rc[0][0][-1], rc[0][1][-1]

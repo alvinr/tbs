@@ -14,18 +14,18 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,614 | $5,327 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,086 | $11,626 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,085 | $11,625 |
 | 6. Electrical — power, circuits, wiring | $4,633 | $5,172 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
-| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,093 | $4,161 |
+| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,183 | $4,270 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,772 | $2,790 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $297 | $309 |
 | 8. Cooling & ventilation | $1,223 | $1,373 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,812** | **~$48,063** |
+| **TOTAL (base build + 50-print run)** | **~$38,901** | **~$48,171** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 170 | $6,953–$7,747 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,819–$12,533 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 105 | $6,131–$6,918 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 107 | $6,130–$6,917 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,915–$5,628 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
-| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 63 | $6,643–$9,614 |
-| **Total** | | **623** | **$39,575–$47,416** |
+| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,733–$9,724 |
+| **Total** | | **628** | **$39,664–$47,524** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -68,6 +68,7 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-----|----------|---------|-------|-----------|
 | [3M Scotch-Weld DP8010 structural acrylic adhesive (1.52 fl oz / 45 mL cartridge)](https://hausoftools.com/products/3m-scotch-weld-structural-plastic-adhesive-dp8010-blue-45-mlduo-pak) (3M 7100036717) | 14 ea | Haus of Tools | lightlock, panel, tray | left, center | $900 |
 | Anodize — seat plate + aperture plate + ring (service) | 1 job | Pac-Nor Anodizing | front-board | pinhole-wall | $40–$80 |
+| Anti-slip grit tape, about 1mm thick — top of the pipe cover | 1 roll |  | walkway | whole-container | $8–$20 |
 | [Dielectric grease, marine-grade (terminal protection)](https://www.amazon.com/dp/B0D6R543V2) (B0D6R543V2) | 1 ea | Amazon | electrical | pinhole-wall | $9 |
 | [Exterior wall-bolt sealant — one-part polyurethane, 10.1 fl oz cartridge (from the 2 shared cartridges' surplus)](https://www.mcmaster.com/6937T93/) (6937T93) | 122 lot | McMaster-Carr | film, ibc-frame, swing, ventilation, walkway | left, right, far-walkway, whole-container | $28 |
 | [Flat black aerosol, 12 oz — Rust-Oleum Stops Rust Protective Enamel 7776830 (light-trap weld touch-in)](https://www.homedepot.com/p/Rust-Oleum-Stops-Rust-12-oz-Protective-Enamel-Flat-Black-Spray-Paint-7776830/100670370) (7776830) | 3 can | Local fab | lightlock, walkway | left, whole-container | $21 |
@@ -89,7 +90,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
 | [Titebond II Premium wood glue, 16 oz](https://www.homedepot.com/p/Titebond-II-16-oz-Premium-Wood-Glue-5004/100144210) (5004) | 1 16 oz | Local fab | panel | left | $9 |
 | [West System G/flex 650-8 toughened epoxy (two 4 fl oz bottles)](https://www.aircraftspruce.com/catalog/cspages/gflex3.php) (650-8) | 2 ea | Aircraft Spruce | panel, shelf | pinhole-wall, left | $32–$36 |
-| **adhesives-finishes subtotal** | | | | | **$1,630–$1,918** |
+| **adhesives-finishes subtotal** | | | | | **$1,638–$1,938** |
 
 ### aluminum
 
@@ -517,8 +518,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | 1/2" ID × 3/4" OD reinforced braided PVC hose, 20 ft coil | 1 20ft coil | Local fab | spray | center | $20–$28 |
 | [1/2" MNPT × 1/2" hose barb (McMaster 48315K91)](https://www.mcmaster.com/48315K91/) (48315K91) | 8 ea | McMaster-Carr | water | right | $13 |
 | [1/2" NPT poppet check valve (SMC Series 685) — CV-1 (X1 fill) + CV-2 / CV-3 (waste legs into the IBC-4 merge)](https://www.usplastic.com/catalog/item.aspx?itemid=36847) (22210) | 3 ea | US Plastic Corp | water | right | $33 |
+| [1/2" PVC Sch-40 45° elbow, socket × socket (Spears 417-005)](https://www.pvcfittingsonline.com/products/417-005-1-2-schedule-40-pvc-45-ell) (417-005) | 8 ea | PVC Fittings Online | water | right | $5 |
+| [1/2" PVC Sch-40 45° street elbow, plug × socket (Spears 427-005)](https://www.pvcfittingsonline.com/products/1-2-sch-40-pvc-45-street-elbow-spig-x-soc-427-005) (427-005) | 8 ea | PVC Fittings Online | water | right | $5 |
 | [1/2" PVC Sch-40 pipe](https://www.homedepot.com/p/319692959) (30-05010HD) | 24 stick | Local fab | water | right | $115 |
-| [1/2" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812033) (PVC023000600HD) | 161 ea | Local fab | water | right | $119 |
+| [1/2" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812033) (PVC023000600HD) | 145 ea | Local fab | water | right | $107 |
 | [1/2" PVC Sch-40 slip coupling](https://www.homedepot.com/p/203811331) (PVC021000600HD) | 5 ea | Local fab | water | right | $4 |
 | [1/2" PVC Sch-40 slip tee](https://www.homedepot.com/p/203812195) (PVC024000600HD) | 10 ea | Local fab | water | right | $8 |
 | [1/2" PVC slip×MNPT male adapter](https://www.homedepot.com/p/203811636) (PVC021090600HD) | 47 ea | Local fab | water | right | $37 |
@@ -551,7 +554,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,686–$1,726** |
+| **plumbing-fittings subtotal** | | | | | **$1,685–$1,725** |
 
 ### seals-gaskets
 
@@ -568,16 +571,18 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Neoprene light-seal washer (Ø82×Ø72×1/16in) — cut from sheet](https://www.grainger.com/product/Rubber-Strip-Neoprene-398ZW9) (398ZW9) | 1 6x6 sheet | Grainger | front-board | pinhole-wall | $2 |
 | [Neoprene rubber sheet, 3/32 × 12 × 12in — full-face adapter gasket](https://www.mcmaster.com/1370N342/) (1370N342) | 1 ea | McMaster-Carr | front-board | pinhole-wall | $9 |
 | Power-panel wall seal — steel valley closures + polyurethane bead | 1 lot | Local fab | electrical | pinhole-wall | $0–$10 |
+| Rubber sheet, 1/8 × 12 × 12in, 70A — strips under the pipe cover | 1 sheet |  | walkway | whole-container | $8–$15 |
 | [SBR rubber sheet ¼in × 36in, sold by the foot (McMaster 8634K14) — friction pads under the totes](https://www.mcmaster.com/8634K14/) (8634K14) | 2 ft | McMaster-Carr | ibc-frame | right | $64 |
 | [Tight-seal strip brush, 5/16in backing, black nylon — running-gap light-seal wiper (×4 lines)](https://www.mcmaster.com/74405T126/) (74405T126) | 4 8ft | McMaster-Carr | lightlock | left | $116 |
-| **seals-gaskets subtotal** | | | | | **$772–$813** |
+| **seals-gaskets subtotal** | | | | | **$780–$828** |
 
 ### stainless-sheet
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
 | 316 or 304 SS sheet, 16 ga (0.0598in), 60 × 120in, 2B mill finish (whichever quotes cheaper) | 3 ea | Online Metals | tray | center | $1,050–$1,470 |
-| **stainless-sheet subtotal** | | | | | **$1,050–$1,470** |
+| [Pipe cover, right walkway — 1/4 × 12 × 12in multipurpose 304 stainless plate](https://www.mcmaster.com/8983K361/) (8983K361) | 1 plate | McMaster-Carr | walkway | whole-container | $74 |
+| **stainless-sheet subtotal** | | | | | **$1,124–$1,544** |
 
 ### steel-structural
 
@@ -758,8 +763,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 101 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,230–$9,309 |
-| McMaster-Carr | 288 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,286–$7,387 |
+| Local fab | 101 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,218–$9,297 |
+| McMaster-Carr | 289 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,360–$7,461 |
 | Online Metals | 17 | aluminum, stainless-sheet, steel-structural | $4,871–$5,291 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
@@ -798,6 +803,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Stud-welding supplier | 3 | fasteners-hardware | $45–$85 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
+| — | 5 | adhesives-finishes, fasteners-hardware, seals-gaskets | $35–$73 |
 | Nassau National Cable | 1 | electrical-distribution | $70 |
 | The Cary Company | 1 | plumbing-fittings | $66 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
@@ -807,7 +813,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | CountryMax (Aqueon) | 1 | seals-gaskets | $34–$50 |
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
 | DripDepot | 4 | fasteners-hardware, plumbing-fittings | $38–$40 |
-| — | 3 | fasteners-hardware | $19–$38 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
 | Aircraft Spruce | 2 | adhesives-finishes | $32–$36 |
 | Staples | 1 | tools-safety | $35 |
@@ -818,6 +823,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Global Industrial | 1 | fasteners-hardware | $20 |
 | Newegg | 1 | electrical-distribution | $9–$16 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
+| PVC Fittings Online | 2 | plumbing-fittings | $10 |
 | SaltwaterAquarium.com | 1 | plumbing-fittings | $5 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |

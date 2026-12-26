@@ -26,7 +26,7 @@ from the pinhole wall across to the plumbing corridor. (Sections
 |--------|---------|---------------|
 | **B‑B** | ≈ 62 (near end) | the four ribbon lanes in the channel between the long beams, near their pinhole‑wall end |
 | **C‑C** | ≈ 450 (mid‑tray) | the ribbon passing above the tray, under the grate — a sanctioned pass over the exclusion zone |
-| **D‑D** | ≈ 1066 (near cantilever) | the ribbon looping *over* the cantilever, and the foot under the tray |
+| **D‑D** | ≈ 1066 (near cantilever) | the ribbon stepping *over* the cantilever arm under its cover plate, and the foot under the tray |
 | **E‑E** | corridor pump‑column bay | a faithful X–Z *elevation* of the whole corridor plumbing — every real pipe run, projected from the 3D model (captured live, so it can't drift) |
 | **F‑F** | ≈ 1286 (far cantilever) | the far cantilever, mirroring D‑D (no line crosses it) |
 
@@ -61,13 +61,12 @@ its **front upright** and its **front foot (150 × 150) — extending
 25 mm under the tray**. The walkway support (cantilever arm plus the hatched long
 bearers) carries the deck.
 
-The ribbon **loops up over the cantilever** here. It rises through the grate, crests,
-then passes over the arm top and the grate, clearing the arm by ≈ 16 mm
-— and drops back to the **flush ribbon height**, so it never passes through the
-cantilever steel and never dips toward the tray. No line threads the tray‑rim↔upright gap at this
-plane. Past the cantilever each lane stays flush, crosses the **open corridor bay** (the outer
-beam is omitted between the two cantilever arms, so there is no beam to cross), and only then
-drops the tray‑edge slot into the corridor to run into the pumps — they appear in‑plane in E‑E.
+The four lanes **step up over the arm** here, inside the depth of the grating. Each step is a pair of 45° elbows; the
+view along a lane on the same sheet shows it from the side. The pipes pass 3.3mm over the arm and end just under the top
+of the deck, and a stainless **cover plate** on rubber closes the opening above them. SV‑01's line and DV‑02's waste step down again past the
+arm; P‑02's line and the Blue trunk stay level. No line threads the tray‑rim↔upright gap at this
+plane. The lanes then turn into the corridor through the **open bay** (the outer
+beam is omitted between the two cantilever arms, so there is no beam to cross); they appear in‑plane in E‑E.
 
 ## 5. Section E‑E — Corridor Plumbing Elevation
 
@@ -93,8 +92,8 @@ top Z71.4). The IBC tote‑fill and draw lines, which belong to the IBC stack, a
 ![TBS-001 — Walkway Routing Section F-F: through the far cantilever](assets/walkway-sections-sheet5.png)
 
 The mirror of D‑D on the far side of the corridor: the far cantilever arm and far
-foot (again extending under the tray). The ribbon loops over the **near** cantilever only and has
-dropped into the corridor, so no line crosses this far cantilever; the nearest line is
+foot (again extending under the tray). The ribbon steps over the **near** arm only and has
+turned into the corridor, so no line crosses this far cantilever; the nearest line is
 the brown SV‑01 → DV‑01 filtered‑return lane.
 
 ## 7. Sections G‑G / H‑H — Tray Slope, Support & Spray‑Carriage Clearance
@@ -118,15 +117,13 @@ Drawn 1:1 against `water.skp`, the sections show the clearances the plan views d
    the whole over‑tray run **above the spray‑carriage crown by ≈ 28 mm** — the carriage sweeps
    the full tray width and length, so the ribbon must clear it everywhere it is over the
    tray. The welded cross‑braces keep the lanes off the tray.
-2. **Loop‑over clears the cantilever** — the crest clears the cantilever‑arm top by
-   ≈ 16 mm and passes just over the grate; the loop keeps the lines out of the cantilever
-   steel entirely (D‑D). Past the cantilever each line returns to the flush — never dipping.
+2. **The step over the near arm** — the pipes pass 3.3mm over the arm top, and the elbows' hubs lie on it. The cover above them
+   stands 10.5mm over the deck, and the film plane passes over it (D‑D; walkway Sheet 10, Detail H).
 3. **Open‑bay corridor entry** — a flush pipe cannot pass *under* the outer long beam (carriage
    crown to the beam soffit leaves only 14 mm, less than the 21 mm pipe), so rather than notch a
    primary bending member the **outer beam is run in two simply‑supported segments** (wall combined
    plate → cantilever arm) and omitted over the ~170 mm open bay between the two cantilever
-   arms (the IBC‑corridor crossing). Each line crosses that open bay flush with no beam to clear, then drops the tray‑edge
-   slot — which sits past the carriage travel — into the corridor, where the existing routing
+   arms (the IBC‑corridor crossing). Each line crosses that open bay with no beam to clear and enters the corridor, where the existing routing
    rises it to the pumps. The walkway grate is split at the two cantilever‑arm centers so its
    center section bridges the open bay; the short span carries a little flex, accepted over the
    low‑traffic corridor. No pinch remains at the tray‑rim↔upright gap.

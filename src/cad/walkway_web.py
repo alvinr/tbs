@@ -30,7 +30,8 @@ def model():
     P, J = TR.build()
     m.add("Processing Tray", "Processing Tray", [TR.bath(), *P], J, TR.P.RHO)
     P, J = D.build()
-    m.add("Walkway Decks (near/far/left + right grate)", "Walkways", pick(P, J, "deck-")[0], (), D.RHO)
+    m.add("Walkway Decks (near/far/left + right grate)", "Walkways", *pick(P, J, r"deck-|cover|rest-"), D.RHO)
+    J = [j for j in J if not j.name.startswith(("Grate clip", "Pipe cover"))]
     for comp, tag, keys, names in (("Wall Cantilevers", "Cantilevers", r"c[nf]\d", "Bracket wall"), ("Right Walkway (cantilever rectangle)", "Right Cantilever", r"rb-|rc-|arm-|cj-|w8-|BR-|es-\w+-right", "Beam lock|BR seat"),
                                    ("Left Walkway Support", "Left Support", r"lc|sub-left|es-\w+-left", None)):
         m.add(comp, tag, *pick(P, J, keys, names), D.RHO, OUTSIDE)

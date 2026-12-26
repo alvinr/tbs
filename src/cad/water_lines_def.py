@@ -3,7 +3,7 @@
 """water_lines_def.py — the water lines of the corridor, the totes and the filter board: fill, draw, pump, filter, recycle and drain lines
 with their flexible jumpers, and water_routes' lines along the pinhole wall. Where they run is still read from the two water panel modules' named positions.
 
-The four that cross the walkway arm side by side run as they do today; decision 97 may move them.
+The four that cross the walkway arm side by side step over it on real 45° elbows, a street elbow in a plain one.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
@@ -29,10 +29,38 @@ HIGH, LOW = t.IBC_Z0_TOP, t.IBC_Z0_BOT
 CAP_START = 2 * cp.RP + 6                                                     # a cap jumper starts one elbow off the turn
 
 
+H45 = math.sqrt(0.5)
+
+
+def real_elbow(line_name, n, kind, c, back, on, plug, color, tag):
+    """One elbow at the maker's size: a hub and a tapered socket on each arm; a street elbow's plug is cut shorter, as fitted."""
+    size, what = cp.FITTING[kind]
+    r, bore, (s0, s1) = size["M"] / 2, t.PVC40_BORE_HALF / 2, (q / 2 for q in t.PVC40_SOCKET_HALF)
+    body, cuts = [K.ball(c, r)], [K.ball(c, bore)]
+    for d in (back, on):
+        if d == plug:
+            reach = size["H"] - t.PVC45_PLUG_CUT
+            body += [K.rod(c, d, r, size["J"]), K.rod(c, d, HALF / 2, reach)]
+        else:
+            reach, j = (size["H1"], size["J1"]) if plug else (size["H"], size["J"])
+            body.append(K.rod(c, d, r, reach))
+            cuts.append(K.cone(go(c, d, j), d, s1, s0, reach - j + 0.01))
+        cuts.append(K.rod(c, d, bore, reach + 1))
+    reg = {"45": "elbow-45-half", "street": "street-elbow-45-half", "90": "elbow-half"}[kind]
+    return Part(f"{line_name} fitting {n}", f"{line_name} {what}", K.cut(K.join(*body), *cuts), None, reg, color, make="bought", plain=True, tag=tag)
+
+
 def line(name, pts, color, od=HALF, reg="pvc-half", at=None, tote=None):
     """One line, whole; and, with `at` = the point where its tote's half ends at the corridor face, its two halves too: they are built in
     different phases. `tote` = (name of the tote's half, whether that half comes first)."""
-    make = lambda n, p, tag="": Route(n, n, p, od, reg, color, bend=t.PVC40_EL90_G["1/2"] if od == HALF else 0, fitting="elbow-half" if od == HALF else "", tag=tag).parts()     # noqa: E731
+    bend, elbow = (t.PVC40_EL90_G["1/2"], "elbow-half") if od == HALF else (0, "")
+
+    def make(n, p, tag=""):
+        out, runs = [], 0
+        for q in cp.fitted(p) if od == HALF else [("run", p)]:
+            runs += q[0] == "run"
+            out += Route(n + (f" run {runs}" if runs > 1 else ""), n, q[1], od, reg, color, bend=bend, fitting=elbow, tag=tag).parts() if q[0] == "run" else [real_elbow(n, len(out), *q, color, tag)]
+        return out
     out = make(name, pts)
     if at:
         k = next(i for i in range(len(pts) - 1) if abs(math.dist(pts[i], at) + math.dist(at, pts[i + 1]) - math.dist(pts[i], pts[i + 1])) < 1e-6)
@@ -169,25 +197,24 @@ def under_deck():
     """The four lines side by side under the right walkway, up and over its arm, and the bars they rest on: the blue trunk to the pinhole wall,
     P-02 to ACC-02, SV-01 to DV-01 and DV-02 to IBC-4."""
     flat, drop, near, row, wall = cp.RIBBON_Z, pw.DROP_YD, t.TRUNK_WALL_YD, pw.SROW_YD, pw.SKID_CLIP_YD
-    hx, bx, gap = cp.BLUE_TRUNK_HANDOFF_X, water_routes.BLUE_X, cp.GAP_CORR_Y
-    out = line("Blue trunk: corridor -> ribbon -> outside-rim strip", [(hx, gap, cp.BLUE_TRUNK_HANDOFF_Z), *cp.ribbon_run(1, (hx, gap, flat), (bx, near, t.SPRAY_BAR_FEED_Z), up_yd=cp.RIBBON_YD_DOWN, lane_x=bx),
+    hx, bx, gap = cp.BLUE_TRUNK_HANDOFF_X, cp.RIBBON_LANE_X[1], cp.GAP_CORR_Y
+    out = line("Blue trunk: corridor -> ribbon -> outside-rim strip", [(hx, gap, cp.BLUE_TRUNK_HANDOFF_Z), *cp.ribbon_run(1, (hx, gap, t.RWK_PIPE_Z1), (bx, near, t.SPRAY_BAR_FEED_Z)),
                                                                        (bx - 50, near, t.SPRAY_BAR_FEED_Z)], BLUE)
-    p, lane, far, ex, ez, y0 = port("P-04", 1), cp.RIBBON_LANE_X[0], cp.SB_RISER_YD_FAR, cp.MOUTH_RECYCLE_X, cp.MOUTH_RECYCLE_Z, t.RWK_RIBBON_NOTCH_YDS[0] + 13
+    p, lane, far, ex, ez, y0 = port("P-04", 1), cp.RIBBON_LANE_X[0], cp.SB_RISER_YD_FAR, cp.MOUTH_RECYCLE_X, cp.MOUTH_RECYCLE_Z, t.RWK_RIBBON_TURN_YDS[0]
     acc = (t.PWP_ACC2_X + t.ACC_D / 2 + bought.ACC_PORT_L, t.PWP_FILTER_YD, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z)
-    lead = [p, (PX, far, p[2]), (ex, far, p[2]), (ex, far, ez), (ex, y0, ez), (ex, y0, flat)]
-    out += line("P-02 -> ACC-02 (recycle spray)", [*lead, *cp.ribbon_run(0, (4616, y0, flat), (lane, drop, flat)), (lane, drop, acc[2]), (lane, acc[1], acc[2]), acc], BROWN)
+    lead = [p, (PX, far, p[2]), (ex, far, p[2]), (ex, far, ez), (ex, y0, ez)]
+    out += line("P-02 -> ACC-02 (recycle spray)", [*lead[:-1], *cp.ribbon_run(0, lead[-1], (lane, drop, flat)), (lane, drop, acc[2]), (lane, acc[1], acc[2]), acc], BROWN)
     out += at_port("P-02 discharge jumper", lead)
     lane, sv, reach = cp.RIBBON_LANE_X[3], (t.PWP_SV01_X, pw.SV01_Y, t.PWP_SV01_Z), t.SV_3525N13["L"] / 2 + t.FA_4880K81["L"] - t.FA_4880K81["THR_ENG"] - t.FA_4880K81["SOCK_DEPTH"]
     d, a, (vx, vy, vz) = t.DV_SMC639, t.MA_4880K61, (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ)
     inlet = (vx, vy, vz - d["BR_L"] - a["L"] + a["THR_ENG"] + a["SOCK_DEPTH"])
-    out += line("SV-01 -> DV-01 (single filtered line)", [inlet, *cp.ribbon_run(3, (vx, vy, flat), (lane, drop, sv[2]), up_yd=cp.RIBBON_YD_DOWN), (lane, sv[1], sv[2]), (sv[0] + reach, *sv[1:])], BROWN)
-    lane, x3, z3, low, m, cross, panel = cp.RIBBON_LANE_X[2], t.PWP_FILTER_X3, t.PWP_SROW_Z0 + 162 - cp.DV_REACH, 1050, cp.MERGE4, t.RWK_RIBBON_NOTCH_YDS[2], cp.WASTE_PANEL_Z
-    waste_line = [(x3, row, z3), (x3, row, low), (x3, wall, low), (lane, wall, low), (lane, drop, low), (lane, drop, flat), (lane, cp.RIBBON_YD_UP, flat), (lane, cp.RIBBON_YD_UP, cp.RIBBON_OVER_Z),
-                  (lane, cp.RIBBON_YD_DOWN, cp.RIBBON_OVER_Z), (lane, cp.RIBBON_YD_DOWN, flat), (lane, cross, flat), (m[0], cross, panel), (m[0], m[1], panel), m]
-    out += line("DV-02 waste -> IBC-4", waste_line, WASTE, at=(cp.FRONT_X - 40, cross, flat), tote=("DV-02 waste -> IBC-4 (merge stub)", False))
-    (x0, x1), (w, h), top = cp.RIBBON_SUP_X, cp.RIBBON_SUP_BAR, cp.RIBBON_SUP_TOP_Z
+    out += line("SV-01 -> DV-01 (single filtered line)", [inlet, *cp.ribbon_run(3, (vx, vy, t.RWK_PIPE_Z0), (lane, drop, sv[2])), (lane, sv[1], sv[2]), (sv[0] + reach, *sv[1:])], BROWN)
+    lane, x3, z3, low, m, cross, panel = cp.RIBBON_LANE_X[2], t.PWP_FILTER_X3, t.PWP_SROW_Z0 + 162 - cp.DV_REACH, 1050, cp.MERGE4, t.RWK_RIBBON_TURN_YDS[2], cp.WASTE_PANEL_Z
+    waste_line = [(x3, row, z3), (x3, row, low), (x3, wall, low), (lane, wall, low), (lane, drop, low), *cp.ribbon_run(2, (m[0], cross, panel), (lane, drop, flat))[::-1], (m[0], m[1], panel), m]
+    out += line("DV-02 waste -> IBC-4", waste_line, WASTE, at=(cp.FRONT_X - 40, cross, panel), tote=("DV-02 waste -> IBC-4 (merge stub)", False))
+    (x0, x1), (w, h) = cp.RIBBON_SUP_X, cp.RIBBON_SUP_BAR
     name = f"Ribbon support cross-beam (welded {w}x{h} flat bar)"
-    return out + [Part(f"ribbon-bar-{y}", name, K.box(x0, y - w / 2, top - h, x1 - x0, w, h), "steel", "ribbon-support-beam", "#B0B0B8") for y in cp.RIBBON_SUP_YD]
+    return out + [Part(f"ribbon-bar-{y}", name, K.box(x0, y - w / 2, top - h, x1 - x0, w, h), "steel", "ribbon-support-beam", "#B0B0B8") for y, top in zip(cp.RIBBON_SUP_YD, cp.RIBBON_SUP_TOPS)]
 
 
 def spray_hose():
@@ -202,5 +229,21 @@ def build(halves=False):
 
 
 def swap(parts):
-    out, n = bought.stand_in(parts, build(halves=True), "water_lines_def")
-    return out, n, n
+    """The model draws a real elbow as two plain hubs, under one name and with "(second hub)": the first gives its place to the elbow, the second goes."""
+    names = tuple(what for _, what in cp.FITTING.values())
+    real, new = [], []
+    for p in build(halves=True):
+        (real if p.name.endswith(names) else new).append(p)
+    out, gone = [], 0
+    for p in parts:
+        if p["name"].endswith(tuple(f"{q} (second hub)" for q in names)):
+            gone += 1
+            continue
+        if p["name"].endswith(names):
+            mid = lambda s: [(a + b) / 2 for a, b in zip(*K.bounds(s))]
+            q = min((r for r in real if r.name == p["name"]), key=lambda r: math.dist(mid(r.solid), mid(p["solid"])))
+            p = p | {"solid": q.solid, "comp": q.reg}
+            gone += 1
+        out.append(p)
+    out, n = bought.stand_in(out, new, "water_lines_def")
+    return out, n + gone, n + gone // 2

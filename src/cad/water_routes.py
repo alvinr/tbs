@@ -16,7 +16,7 @@ UP, OUT = (0, 0, 1), (0, 1, 0)
 # The four lanes under the right walkway: evenly spaced between the two long beams, the first nearest the totes
 _IN, _OUT = t.RWK_X_L + t.RWK_BEARER_W + 20.5, t.RWK_X_R - t.RWK_BEARER_W - 20.5      # half a line and 10mm off each beam
 LANE_X = [round(_OUT - k * (_OUT - _IN) / 3) for k in range(4)]
-BLUE_X = LANE_X[0] - (HALF + 5)                              # the Blue trunk's own lane, 5mm off its neighbor
+BLUE_X = LANE_X[1]                                           # the Blue trunk's lane
 
 WALL_YD = t.TRUNK_WALL_YD                                    # the lane along the pinhole wall, just off the tray's near rim
 TRUNK_Z = t.SPRAY_BAR_FEED_Z

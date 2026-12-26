@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import ibc_layout as A                         # noqa: E402  (where the frame's members stand)
 import tbs_constants as k                      # noqa: E402
 try:
-    from tbs_drawing import fmt_num, fmt_dia, fmt_in, fmt_shape, fmt_tube    # noqa: E402
+    from tbs_drawing import fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_shape, fmt_tube    # noqa: E402
 except ImportError:                            # dependency-free weight-gate path: only the masses are read there
     def fmt_num(v): return f"{v:g}"
     def fmt_dia(v): return f"Ø{v:g}"
@@ -201,7 +201,7 @@ def members():
                "2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6)",
                (("Support L-bracket (*", (sL, sL, SIDE_BRK_H), g["n_side_brk"]),), _kg(A_SIDE, SIDE_BRK_H)),
         Member("Ribbon cross-beam", f"{rw}×{rt} flat bar", A36, f"{fmt_num(g['ribbon_L'])} mm", g["n_ribbon"],
-               "butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9)",
+               f"butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9); the one at Yd{fmt_num(A.RIBBON_SUP_YD[-1])} sits {fmt_mm(round(A.RIBBON_SUP_TOPS[0] - A.RIBBON_SUP_TOPS[-1], 1))} lower",
                ((f"Ribbon support cross-beam (welded {rw}x{rt} flat bar)", (g["ribbon_L"], rw, rt), g["n_ribbon"]),),
                _kg(rw * rt, g["ribbon_L"]), False),
         Member("Weld-on lashing ring", "forged ring + base", "—", "purchased", N_LASH_RINGS,

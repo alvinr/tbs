@@ -22,7 +22,7 @@ BOX = dict(bbox=dict(fc="white", ec="none", pad=1))
 TRAY_INK, FRAME_INK, FREE = "#3C5A6E", "#B03030", "#3C7A40"
 OD, SOFFIT = 21, cp.RIBBON_SUP_TOP_Z
 # lane, what it carries, name on the drawing, its pipe in the 3D model
-LANES = list(zip((cp.RIBBON_LANE_X[0], cp.BLUE_TRUNK_LANE_X, *cp.RIBBON_LANE_X[2:]), (C_PIPE_RECYCLE, C_PIPE_FRESH, C_PIPE_WASTE, C_PIPE_RECYCLE),
+LANES = list(zip(cp.RIBBON_LANE_X, (C_PIPE_RECYCLE, C_PIPE_FRESH, C_PIPE_WASTE, C_PIPE_RECYCLE),
                  ("P-02 → ACC-02 (brown)", "Blue trunk → TAP-01 (blue)", "DV-02 waste → IBC-4 (waste)", "SV-01 → DV-01 (filtered) (brown)"),
                  ("P-02 -> ACC-02", "Blue trunk:", "DV-02 waste ->", "SV-01 -> DV-01")))
 
@@ -49,7 +49,7 @@ def plumbing():
 def scene():
     """Right walkway, tote frame, tray, totes, ribbon and its supports: the neighborhood these sections cut."""
     P, J = D.build()
-    keep = ("rb-", "rc-", "deck-right", "deck-near-right", "arm-", "cj-", "w8-", "BR-")
+    keep = ("rb-", "rc-", "deck-right", "deck-near-right", "arm-", "cj-", "w8-", "BR-", "cover", "rest-")
     P = [p for p in P if p.key.startswith(keep)]
     Q, L = I.build(with_arms=False)
     J = [j for j in J if (set(j.through) | {j.into}) & {p.key for p in P}] + L
@@ -154,8 +154,10 @@ def frame_section(n, k_, yd, letter, title, subtitle, notes):
     names = tuple(r[3] for r in LANES)
     v.see([f"foot-{k_}f"], fasteners=True, faint=True, zorder=3.4)
     v.see([f"bar-{k_}-1"], fasteners=False, zorder=3.5)
-    v.cut(yd, only=["rb-", f"arm-{k_}", f"cj-", f"w8-{k_}", f"up-{k_}f", f"rail-bot-x-{k_}", "sub", f"foot-{k_}f", f"bc-fp-{k_}-1", f"bc-pk-{k_}-1", *(names if k_ == "n" else ())], pull=9)
-    grate_cut(v, t.WALKWAY_RIGHT_X, t.WALKWAY_RIGHT_X + t.WALKWAY_RIGHT_W)
+    v.cut(yd, only=["rb-", f"arm-{k_}", f"cj-", f"w8-{k_}", f"up-{k_}f", f"rail-bot-x-{k_}", "sub", f"foot-{k_}f", f"bc-fp-{k_}-1", f"bc-pk-{k_}-1", *((*names, "cover") if k_ == "n" else ())], pull=9)
+    left, right = t.WALKWAY_RIGHT_X, t.WALKWAY_RIGHT_X + t.WALKWAY_RIGHT_W
+    for a, b in ((left, t.RWK_OPEN_X[0]), (t.RWK_OPEN_X[1], right)) if k_ == "n" else ((left, right),):
+        grate_cut(v, a, b, base=left)
     s.notes(notes, fs=6.2)
     return s, v, X, Z
 
@@ -166,15 +168,37 @@ def sheet3():
     rim, xr = t.tray_rim_top_z(t.PROC_TRAY_X_R, 1066), t.PROC_TRAY_X_R
     v.text(4808, 572, "IBC-4 tote beyond\n(IBC-3 tote stands just\nin front of the plane)", fs=6, color="#666666", bg=True)
     v.text(4805, 380, f"AVAILABLE ROUTING\nSPACE (corridor,\nX{fmt_num(N.UP_X1)}→{fmt_num(cp.BACK_X)} between\nthe frame uprights)", fs=6.6, bold=True, color=FREE)
-    v.text(4800, 285, "(past the cantilever the lanes\nstay FLUSH, cross the OPEN\ncorridor bay (no outer beam\nbetween the arms), then drop\nthe tray-edge slot — in-plane\nin E-E)", fs=5.8, color=C_DIM)
-    over = cp.RIBBON_OVER_Z
-    lanes(v, [(lx - 5, over + 10) for lx, *_ in LANES], X(4390), [Z(q) for q in (330, 304, 278, 252)])
-    v.text(4560, 262, f"4-lane ribbon LOOPING OVER\nthe cantilever (crest Z{fmt_num(over)})", fs=6.4, bold=True)
-    v.dv(X(4598), D.GZ, over - OD / 2, "", ref=(4600, cp.RIBBON_LANE_X[0]))
-    v.text(4604, (D.GZ + over - OD / 2) / 2, f"{fmt_mm(over - OD / 2 - D.GZ)}\nover arm top", fs=6, ha="left", color=C_DIM)
+    v.text(4800, 285, "(past the arm the lanes turn\ninto the corridor through the\nOPEN bay, no outer beam\nbetween the arms — in-plane\nin E-E)", fs=5.8, color=C_DIM)
+    over, top = t.RWK_PIPE_Z1, t.RWK_COVER_Z[1] + t.RWK_COVER_TAPE_T
+    lanes(v, [(lx - 5, over + 7) for lx, *_ in LANES], X(4390), [Z(q) for q in (280, 256, 232, 208)])
+    v.lead(t.RWK_COVER_X[1] - 30, t.RWK_COVER_Z[1], X(4545), Z(215), f"PIPE COVER, {fmt_in(t.RWK_COVER_T)} 304 stainless\non {fmt_in(t.RWK_COVER_RUBBER_T)} rubber, grip tape on top", relpos=(0.3, 0), fs=6.2, **BOX)
+    v.dv(X(4598), t.WALKWAY_H, top, "", ref=(4575, t.RWK_COVER_X[1]))
+    v.text(4604, (t.WALKWAY_H + top) / 2, f"{fmt_mm(round(top - t.WALKWAY_H, 1))} over the deck", fs=6, ha="left", color=C_DIM)
+    profile(s, 52, 292)
     v.lead(xr - 1, rim - 14, X(4230), Z(14), f"processing tray right-end rim\n(raised pan, floor\nZ{fmt_num(round(TR.floor(xr, 1066), 1))})", color=TRAY_INK, fs=6, ha="right", relpos=(1, 0.5), **BOX)
     v.dh(xr, N.UP_X0, Z(52), f"{fmt_mm(N.UP_X0 - xr)} gap\n(rim→upright)", ref=(rim, 60), fs=6, lbl_bg=True)
     return s
+
+
+def profile(s, px, py):
+    """The filtered line cut lengthwise at the near arm: the step up over it and down again, inside the deck's depth."""
+    x, a, b, za, zb, k = cp.RIBBON_LANE_X[3], 925, 1262, 80, 160, 1 / 1.8
+    v = s.view(px, py, (b - a) * k, (zb - za) * k, k, a, za, look="left")
+    X, Z = (lambda q: px + (q - a) * k), (lambda q: py + (q - za) * k)
+    s.title((X(a) + X(b)) / 2, Z(zb) + 13, "ALONG A LANE — SV-01 → DV-01 stepping over the near arm · 1:1.8", fs=7.6)
+    v.see([LANES[3][3]], past=x + 14, fasteners=False, zorder=6)
+    v.cut(x, only=["arm-n", "cover", "Ribbon support"], fasteners=False)
+    for y0, y1 in ((a, t.RWK_OPEN_YD[0]), (t.RWK_OPEN_YD[1], b)):
+        grate_cut(v, y0, y1)
+    _, p0, _, p1 = t.RWK_ELBOW_POCKETS[1]
+    v.rect(p0, D.GZ, p1 - p0, t.RWK_ELBOW_POCKET_DEPTH, fc="white", lw=0.8, zorder=5)
+    c = dict(fs=6.2, **BOX)
+    y1, y2, z0, z1 = t.RWK_PIPE_FOOT_YDS[0], t.RWK_PIPE_CREST_YDS[0], t.RWK_PIPE_Z0, t.RWK_PIPE_Z1
+    v.lead(y2, z1 + 10, X(960), Z(zb) + 5, "45° ELBOW, Spears 417-005", relpos=(0.7, 0), **c)
+    v.lead(y1 - 4, z0 - 10, X(935), Z(za) - 10, "45° STREET ELBOW, Spears 427-005, its plug trimmed about\n4mm and glued straight into the elbow above it", relpos=(0.6, 1), va="top", **c)
+    v.lead(t.RWK_UP_YDS[0] + t.RWK_ARM_W / 2, D.GZ - 18, X(1100), Z(za) - 10, "near arm, 2 × 1in solid bar", relpos=(0.2, 1), va="top", **c)
+    v.lead(1200, z0 + 9, X(1190), Z(zb) + 5, f"{fmt_mm(t.RWK_ELBOW_POCKET_DEPTH)} pocket over\nthe turning elbow", relpos=(0.4, 0), **c)
+    v.dv(X(a) - 5, z0, z1, f"{fmt_mm(round(z1 - z0, 1))} step", right=False, ref=(y1 - 60, y2))
 
 
 def sheet5():

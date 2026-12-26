@@ -16,8 +16,8 @@ so there is no beam to cross) — i.e. the vertical clearances the ribbon actual
     Sheet 1 — SECTION B-B · near-end ribbon transitions under the RIGHT walkway (X–Z)
 
 Geometry is single-sourced: structure from tbs_constants.py; the ribbon lanes/loop-over
-from generate_corridor_water_panel.py (module `cp` — RIBBON_LANE_X, RIBBON_Z, RIBBON_OVER_Z,
-RIBBON_YD_UP, RIBBON_SUP_YD, ribbon_supports()).
+from generate_corridor_water_panel.py (module `cp` — RIBBON_LANE_X, RIBBON_Z,
+RIBBON_SUP_YD, ribbon_supports()).
 
     /usr/bin/python3 src/generators/generate_walkway_sections.py
 """
@@ -26,15 +26,17 @@ import os, re, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle
+from matplotlib.patches import Rectangle, Circle, Polygon
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path, fmt_mm, fmt_num, fmt_shape, fmt_in, fmt_tube
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path, fmt_dia, fmt_mm, fmt_num, fmt_shape, fmt_in, fmt_tube
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "models"))
 import generate_corridor_water_panel as cp   # ribbon geometry (single source)
 import generate_pinhole_water_panel as pw    # P-02/DV-01/SV-01 + ribbon corridor ends (water.skp build)
 from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_SUMP_D, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, tray_floor_z, tray_sheet_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
 from tbs_constants import IBC_FRONT_BAR_D, IBC_FRONT_BAR_X, IBC_Z0_BOT
+from tbs_constants import PUMP_PIPE_OD, PVC45_SOCKET, PVC45_STREET, PVC90_SOCKET, RWK_ARM_W, RWK_COVER_RUBBER_T, RWK_COVER_T, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_COVER_YD, RWK_COVER_Z, RWK_ELBOW_POCKETS
+from tbs_constants import RWK_ELBOW_POCKET_DEPTH, RWK_HUB_FREE, RWK_HUB_SAND, RWK_HUB_WALL, RWK_OPEN_X, RWK_OPEN_YD, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS, RWK_UP_YDS
 from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP, IBC_BAR_ZS, IBC_FRONT_BAR_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H
 from tbs_constants import SPRAY_BAR_TRAY_FLOOR, RWK_AH, IBC_FRAME_RHS, WALKWAY_BRACKET_ARM_T
 from tbs_constants import FLOOR_PLATE_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FOOT_TRAY_GAP, IBC_FRONT_FOOT_DX
@@ -44,6 +46,7 @@ from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_DIM, C_STEEL, C_PIPE_F
 C_GHOST = "#9AA0A8"
 C_FLOOR = "#E0DDD8"
 C_GRATE = "#8C8C94"   # grate deck
+C_RUBBER, C_STAINLESS = "#2E2E32", "#C9CCD2"   # pipe cover: strips, plate
 C_TRAY  = "#A6B4A6"
 C_IBC_B = "#6B4A2E"
 C_BLUE  = C_PIPE_FRESH
@@ -75,8 +78,6 @@ RIBBON_LANES = [   # (X, color, tag)  — index-matched to cp.RIBBON_LANE_X
     (cp.RIBBON_LANE_X[3], C_BROWN, "SV-01 → DV-01 (filtered)"),
 ]
 RIBBON_Z      = cp.RIBBON_Z            # 104.5 — FLUSH under the grate (pipe crown at deck underside Z115)
-RIBBON_OVER_Z = cp.RIBBON_OVER_Z       # 142 — loop crest just above the grate (over the cantilever)
-RIBBON_YD_UP  = cp.RIBBON_YD_UP        # 1000 — where the ribbon rises to loop over the first cantilever
 RIBBON_PITCH  = round((cp.RIBBON_LANE_X[0] - cp.RIBBON_LANE_X[-1]) / (len(cp.RIBBON_LANE_X) - 1))
 BEAM_TUBE = fmt_tube(RWK_BEARER_W, RWK_AH, WALKWAY_BRACKET_ARM_T, mm=False)
 CHAN_X0 = BEAM_XS[0] + BEAM_W          # 4369 — inner edge of the channel (inner beam)
@@ -95,6 +96,54 @@ def _ribbon_circles(ax, z=None, r=None, z0=12, label=False, fs=5.4):
     for (xx, col, tag) in RIBBON_LANES:
         ax.add_patch(Circle((xx, z), r, facecolor=col, edgecolor=C_OUT, lw=0.8, zorder=z0))
         ax.add_patch(Circle((xx, z), r * 0.42, facecolor="white", edgecolor=col, lw=0.5, zorder=z0 + 1))
+
+
+def _bar(ax, p, q, d, z0):
+    """A pipe or hub of Ø d from p to q, seen from the side."""
+    n = math.dist(p, q)
+    ux, uz = (q[0] - p[0]) / n * d / 2, (q[1] - p[1]) / n * d / 2
+    ax.add_patch(Polygon([(p[0] - uz, p[1] + ux), (q[0] - uz, q[1] + ux), (q[0] + uz, q[1] - ux), (p[0] + uz, p[1] - ux)], closed=True, fc=C_BROWN, ec=C_OUT, lw=0.8, zorder=z0))
+
+
+def _lane_profile(ax, px, pz):
+    """The filtered line seen from the side at the near arm, drawn at (px, pz): up over it on a street elbow and an elbow, and down again."""
+    y0, y1, (b1, b2), (a1, a2), turn = 925, 1262, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_RIBBON_TURN_YDS[3]
+    r45, z0, z1, sup, pocket = math.sqrt(0.5), RWK_PIPE_Z0, RWK_PIPE_Z1, cp.RIBBON_SUP_BAR, RWK_ELBOW_POCKETS[1]
+
+    def at(yd, z):
+        return px + yd - y0, pz + z
+
+    def hub(c, u, n, d, z):
+        _bar(ax, at(*c), at(c[0] + u[0] * n, c[1] + u[1] * n), d, z)
+    ax.text(px + (y1 - y0) / 2, pz + RWK_COVER_Z[1] + 26, "ALONG A LANE — SV-01 → DV-01 stepping over the near arm · 1:1", fontsize=6.2, ha="center", va="bottom", color=C_OUT, fontweight="bold", zorder=13, **FONT)
+    _rect(ax, *at(RWK_UP_YDS[0], ARM_ZB), RWK_ARM_W, ARM_ZT - ARM_ZB, C_STEEL, lw=1.0, z0=6, hatch="////")
+    _rect(ax, *at(cp.RIBBON_SUP_YD[-1] - sup[0] / 2, cp.RIBBON_SUP_TOPS[-1] - sup[1]), sup[0], sup[1], C_STEEL, lw=0.8, z0=6)
+    _rect(ax, *at(y0, DECK_ZB), RWK_OPEN_YD[0] - y0, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=5)
+    _rect(ax, *at(RWK_OPEN_YD[1], DECK_ZB + RWK_ELBOW_POCKET_DEPTH), y1 - RWK_OPEN_YD[1], WALKWAY_GRATE_T - RWK_ELBOW_POCKET_DEPTH, C_GRATE, lw=1.0, z0=5)
+    _rect(ax, *at(RWK_OPEN_YD[1], DECK_ZB), pocket[1] - RWK_OPEN_YD[1], RWK_ELBOW_POCKET_DEPTH, C_GRATE, lw=1.0, z0=5)
+    for a, b in ((RWK_COVER_YD[0], RWK_OPEN_YD[0]), (RWK_OPEN_YD[1], RWK_COVER_YD[1])):
+        _rect(ax, *at(a, WALKWAY_H), b - a, RWK_COVER_RUBBER_T, C_RUBBER, lw=0.5, z0=8)
+    _rect(ax, *at(RWK_COVER_YD[0], RWK_COVER_Z[0]), RWK_COVER_YD[1] - RWK_COVER_YD[0], RWK_COVER_T, C_STAINLESS, lw=1.0, z0=8, hatch="////")
+    for p, q, z in ((y0, a1, z0), (b1, b2, z1), (a2, turn, z0)):
+        _bar(ax, at(p, z), at(q, z), PUMP_PIPE_OD, 9)
+    for b, a, s in ((b1, a1, 1), (b2, a2, -1)):                                   # s = the way toward the arm's middle
+        hub((a, z0), (-s, 0), PVC45_STREET["H1"], PVC45_STREET["M"], 10)
+        hub((a, z0), (s * r45, r45), PVC45_STREET["J"], PVC45_STREET["M"], 10)
+        hub((b, z1), (s, 0), PVC45_SOCKET["H"], PVC45_SOCKET["M"], 11)
+        hub((b, z1), (-s * r45, -r45), PVC45_SOCKET["H"], PVC45_SOCKET["M"], 11)
+        for c, d in (((b, z1), PVC45_SOCKET["M"]), ((a, z0), PVC45_STREET["M"])):
+            ax.add_patch(Circle(at(*c), d / 2 - 0.4, fc=C_BROWN, ec="none", zorder=11.5))
+    hub((turn, z0), (-1, 0), PVC90_SOCKET["H"], PVC90_SOCKET["M"], 10)
+    ax.add_patch(Circle(at(turn, z0), PVC90_SOCKET["M"] / 2, fc=C_BROWN, ec=C_OUT, lw=0.8, zorder=10))
+    note = dict(fs=5.2, arrow_style="-|>", font=FONT)
+    over, under = RWK_COVER_Z[1] + 13, ARM_ZB - 16                                # label heights above the cover and below the arm
+    spots = [at(y0 + 12, over), at(y0 + 2, under), at(b2 + 22, under), at(b2 + 95, over)]
+    leader(ax, *at(b1, z1 + PVC45_SOCKET["M"] / 3), *spots[0], "45° ELBOW, Spears 417-005", ha="left", va="center", **note)
+    leader(ax, *at(a1 - 4, z0 - PVC45_STREET["M"] / 3), *spots[1], "45° STREET ELBOW, Spears 427-005, its plug\ntrimmed about 4mm, glued into the elbow above", ha="left", va="top", **note)
+    leader(ax, *at(RWK_UP_YDS[0] + RWK_ARM_W - 8, ARM_ZB), *spots[2], "near arm, 2 × 1in solid bar", ha="left", va="top", **note)
+    leader(ax, *at(turn - PVC90_SOCKET["M"] / 2, DECK_ZB + RWK_ELBOW_POCKET_DEPTH - 1), *spots[3], f"{fmt_mm(RWK_ELBOW_POCKET_DEPTH)} pocket over\nthe turning elbow", ha="left", va="center", **note)
+    draw_dim_v(ax, px - 5, pz + z0, pz + z1, f"{fmt_mm(round(z1 - z0, 1))} step", fs=5.2, right=False, font=FONT)
+
 
 # ── Cantilever-zone members (diagram-of-record detail dims, verified against live water.skp) ──
 # water.skp restraint = cp.frame() DEEP 4-leg box: FRONT upright X RWK_X_UP; the front foot is shifted +X
@@ -360,7 +409,7 @@ def sheet1():
         "SECTION B-B NOTES",
         "1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈62), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
         f"2. The four lanes ({fmt_mm(RIBBON_PITCH)} pitch, FLUSH — pipe crown at the deck underside Z{fmt_num(DECK_ZB)}) sit in the clear channel BETWEEN the two {BEAM_TUBE} long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(rim_top)} at the near rim — the pan is raised), tucked under the grate.",
-        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station.",
+        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station; the bar at Yd{cp.RIBBON_SUP_YD[-1]} is {fmt_mm(round(cp.RIBBON_SUP_TOP_Z - cp.RIBBON_SUP_TOPS[-1], 1))} lower (top Z{fmt_num(cp.RIBBON_SUP_TOPS[-1])}).",
         "4. Lane order (outer → inner): brown P-02 → ACC-02, blue trunk → TAP-01, gray DV-02 waste → IBC-4, brown SV-01 → DV-01 filtered return.",
         "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01.",
     ]
@@ -532,7 +581,11 @@ def sheet3():
     _rect(ax, ARM_X0, ARM_ZB, ARM_X1 - ARM_X0, ARM_ZT - ARM_ZB, C_STEEL, lw=1.0, z0=6)     # cantilever arm
     for bx in BEAM_XS:                                                                      # long bearers (Yd-running, cut)
         _rect(ax, bx, BEAM_Z_BOT, BEAM_W, DECK_ZB - BEAM_Z_BOT, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
-    _rect(ax, WALKWAY_RIGHT_X, DECK_ZB, WALKWAY_RIGHT_W, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=7)  # deck
+    right = WALKWAY_RIGHT_X + WALKWAY_RIGHT_W
+    for a, b in ((WALKWAY_RIGHT_X, RWK_OPEN_X[0]), (RWK_OPEN_X[1], right)):      # deck, each side of the pipe opening
+        _rect(ax, a, DECK_ZB, b - a, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=7)
+        _rect(ax, a, WALKWAY_H, min(b, RWK_COVER_X[1]) - a, RWK_COVER_RUBBER_T, C_RUBBER, lw=0.5, z0=8)
+    _rect(ax, RWK_COVER_X[0], RWK_COVER_Z[0], RWK_COVER_X[1] - RWK_COVER_X[0], RWK_COVER_T, C_STAINLESS, lw=1.0, z0=8, hatch="////")
     leader(ax, 4500, ARM_ZB, 4358, 66,
            f"walkway support: cantilever arm\n+ long bearers (hatched), tops Z{fmt_num(ARM_ZT)}, {fmt_in(RWK_AH)} deep\n[arm clamps to the deep-box upright X{fmt_num(UP_X0)}]",
            color="#3A3A40", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FONT)
@@ -556,23 +609,21 @@ def sheet3():
            f"retaining bar Z{RAIL_ZB}–{RAIL_ZT}", color=C_DIM, fs=6, ha="left", va="center",
            arrow_style="-|>", font=FONT)
 
-    # ── The RIBBON LOOPS UP OVER the cantilever here — 4 lanes at the crest (RIBBON_OVER_Z), clearing the arm ──
-    # At Yd≈1066 (mid-cantilever) the ribbon has risen through the grate (at Yd1000) and crests at
-    # RIBBON_OVER_Z, passing OVER the arm top (Z115) / deck top (Z140) — never through the steel (Rule 5).
-    _ribbon_circles(ax, z=RIBBON_OVER_Z, z0=12)
-    ax.text(CHAN_X1 + 68, RIBBON_OVER_Z + OD, f"4-lane ribbon LOOPING OVER\nthe cantilever (crest Z{fmt_num(RIBBON_OVER_Z)})",
-            fontsize=5.6, ha="center", va="bottom", color=C_OUT, fontweight="bold", zorder=13, **FONT)
-    for (xx, col, tag), lz in zip(RIBBON_LANES, (400, 370, 340, 310)):
+    # ── The four lanes step over the arm inside the deck's depth, under the cover ──
+    _ribbon_circles(ax, z=RWK_PIPE_Z1, z0=12)
+    leader(ax, RWK_BEARER_XS[1], RWK_COVER_Z[1], CHAN_X1 + 30, 215, f"PIPE COVER, {fmt_in(RWK_COVER_T)} 304 stainless\non {fmt_in(RWK_COVER_RUBBER_T)} rubber, grip tape on top",
+           color=C_OUT, fs=5.6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
+    for (xx, col, tag), lz in zip(RIBBON_LANES, (278, 254, 230, 206)):
         cn = {C_BLUE: "blue", C_BROWN: "brown", C_WASTE: "waste"}[col]
-        leader(ax, xx, RIBBON_OVER_Z, CHAN_X0 + 30, lz - 100, f"{tag} ({cn})", color=col, fs=5.4,
+        leader(ax, xx, RWK_PIPE_Z1, CHAN_X0 + 30, lz, f"{tag} ({cn})", color=col, fs=5.4,
                ha="right", va="center", arrow_style="-|>", font=FONT, relpos=(1, 0.5))
-    # crest clears the arm top
-    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, "", fs=5.2, right=True, font=FONT)
-    ax.text(CHAN_X1 + 68, (ARM_ZT + RIBBON_OVER_Z - OD / 2) / 2, f"{fmt_mm(RIBBON_OVER_Z - OD / 2 - ARM_ZT)}\nover arm top",
+    cover_top = RWK_COVER_Z[1] + RWK_COVER_TAPE_T
+    draw_dim_v(ax, CHAN_X1 + 60, WALKWAY_H, cover_top, "", fs=5.2, right=True, font=FONT)
+    ax.text(CHAN_X1 + 68, (WALKWAY_H + cover_top) / 2, f"{fmt_mm(round(cover_top - WALKWAY_H, 1))}\nover the deck",
             fontsize=5.2, ha="left", va="center", color=C_DIM, zorder=13, **FONT)
-    # past the cantilever each lane comes back to FLUSH and crosses the OPEN corridor bay (no outer beam) into the corridor
-    ax.text((UP_X1 + X_HI) / 2 - 20, 245, "(past the cantilever the lanes\nstay FLUSH, cross the OPEN\ncorridor bay (no outer beam\nbetween the arms), then drop\nthe tray-edge slot — in-plane\nin E-E)",
+    ax.text((UP_X1 + X_HI) / 2 - 20, 245, "(past the arm the lanes turn\ninto the corridor through the\nOPEN bay, no outer beam\nbetween the arms — in-plane\nin E-E)",
             fontsize=5.0, ha="center", va="center", color=C_DIM, zorder=10, **FONT)
+    _lane_profile(ax, X_LO + 22, 244)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
     draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{fmt_mm(RAIL_ZB - BRAIL_Z)}\n(rail→rail)", fs=5.4, right=True, font=FONT)
@@ -582,12 +633,13 @@ def sheet3():
     notes = [
         "SECTION D-D NOTES  (frame = water.skp deep-box cp.frame())",
         f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X{fmt_num(UP_X0)}, front foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} (Z{fmt_num(SUB_ZT)}–{fmt_num(FRAME_Z0)}) on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, its left edge {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray; the upright and bottom ring rail stand on the foot at Z{fmt_num(FRAME_Z0)}.",
-        f"2. The four-lane ribbon LOOPS UP OVER the cantilever here: it rose through the grate at Yd{RIBBON_YD_UP} and crests at Z{fmt_num(RIBBON_OVER_Z)}, passing OVER the arm top (Z{fmt_num(ARM_ZT)}) and deck top (Z{fmt_num(WALKWAY_H)}) — never through the steel (Rule 5).  It drops back through the grate past Yd{cp.RIBBON_YD_DOWN}.",
-        "3. No pipe threads the tray-rim↔upright gap at this plane — the old low-crosser pinch is designed out by the loop-over.",
-        f"4. Past the cantilever each lane stays FLUSH (crown Z{fmt_num(DECK_ZB)}) and crosses the OPEN corridor bay (Yd~1097–1266) — the outer beam is omitted between the two cantilever arms, so there is no beam to cross — then drops the tray-edge slot (X{fmt_num(PROC_TRAY_X_R)}–{fmt_num(UP_X0)}, clear of the carriage) into the corridor — in-plane in E-E.",
-        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the ribbon crest clears the arm top — no soffit graze; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
+        f"2. The four lanes STEP OVER the arm here, inside the deck's depth. Each step is a 45° street elbow glued straight into a 45° elbow (both Spears): from Z{fmt_num(RWK_PIPE_Z0)} at Yd{fmt_num(round(RWK_PIPE_FOOT_YDS[0]))} to Z{fmt_num(round(RWK_PIPE_Z1, 1))} at Yd{RWK_PIPE_CREST_YDS[0]}. Over the arm (top Z{fmt_num(ARM_ZT)}) the pipe tops end {fmt_mm(round(WALKWAY_H - RWK_PIPE_Z1 - PUMP_PIPE_OD / 2, 1))} under the deck top and the elbows {fmt_mm(round(RWK_PIPE_Z1 + PVC45_SOCKET['M'] / 2 - WALKWAY_H, 1))} above it, under the cover (walkway Sheet 10, DETAIL H).",
+        f"3. SV-01 and DV-02's waste pipe step down again past the arm (Yd{RWK_PIPE_CREST_YDS[1]}–{fmt_num(round(RWK_PIPE_FOOT_YDS[1]))}); P-02 and the blue trunk stay level into the corridor. No pipe threads the tray-rim↔upright gap at this plane.",
+        f"4. Past the arm the lanes turn into the corridor at Yd{', '.join(fmt_num(round(q)) for q in RWK_RIBBON_TURN_YDS)} (from the corridor side inward), through the OPEN bay (Yd~1097–1266): the outer beam is omitted between the two cantilever arms, so there is no beam to cross — in-plane in E-E. The first two rest on rubber on the deck seat.",
+        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the pipes pass {fmt_mm(round(RWK_PIPE_Z1 - PUMP_PIPE_OD / 2 - ARM_ZT, 1))} over the arm top; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
+        f"6. FIT: the maker allows the hubs ±1/16in and the lengths ±1/32in. Pick the smallest hubs; one over {fmt_dia(RWK_HUB_FREE)} is sanded flat on top, at most {fmt_mm(round(RWK_HUB_SAND, 1))} ({fmt_mm(round(RWK_HUB_WALL, 1))} of wall stays), until the cover lies free of it. Trim each street elbow's plug until the lower pipe lies on its support bar.",
     ]
-    draw_notes(ax, notes, X_LO + 8, Z_HI - 60, 7.6, fs=6.2,
+    draw_notes(ax, notes, X_LO + 8, Z_HI - 20, 7.6, fs=6.2,
                font=FONT, width=285, wrap=72, border_color=C_DIM, border_lw=0.7)
 
     title_block(ax, "SHEET 3 OF 6",
@@ -773,7 +825,7 @@ def sheet5():
     notes = [
         "SECTION F-F NOTES",
         f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray.",
-        f"2. The ribbon loops over the NEAR cantilever only and drops into the corridor by Yd{cp.RIBBON_YD_DOWN} — no line crosses this far cantilever.",
+        f"2. The lanes step over the NEAR arm only and turn into the corridor by Yd{RWK_RIBBON_TURN_YDS[-1]} — no line crosses this far cantilever.",
         f"3. The nearest corridor lane is the brown SV-01 → DV-01 return (Yd{cp.COL_R}), just −Yd of this plane — ghosted.  See E-E for the lanes in-plane.",
     ]
     draw_notes(ax, notes, X_LO + 8, Z_HI - 60, 7.4, fs=6.0,

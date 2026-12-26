@@ -64,8 +64,8 @@ def model():
     m.add("Context", "Context", [*SC.room(), next(p for p in SC.shared() if p.name.startswith("Container near top side rail"))])
     P, J = D.build(corner=False)
     P = [p for p in P if not p.key.startswith(("deck-far", "BR"))]
-    comp, right = "Walkways + cantilevers + brackets", r"deck-right|rb-|rc-|arm-|cj-|w8-|es-\w+-right"
-    ours, held = pick(P, J, right, r"CJ|Half-lap|Cleat|Beam lock screw, cleat")
+    comp, right = "Walkways + cantilevers + brackets", r"deck-right|rb-|rc-|arm-|cj-|w8-|es-\w+-right|cover|rest-"
+    ours, held = pick(P, J, right, r"CJ|Half-lap|Cleat|Beam lock screw, cleat|Pipe cover screw")
     m.add(comp, "Walkway", ours, held, D.RHO, {D.REINF: "#B0B0B8"}, faint=FAINT)
     m.add(comp, "Walkway", [p for p in P if p not in ours], [j for j in J if j not in held and not j.name.startswith(("BR", "Beam lock"))], D.RHO, {D.REINF: "#B0B0B8"}, faint=FAINT, also={"Walkway Perimeter": ""})
     P, J = F.build(ghost=True, plates=False)

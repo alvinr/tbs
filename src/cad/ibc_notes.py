@@ -20,7 +20,7 @@ BACK_BOLT_PITCH = G["wh_plate_h"] - 2 * cl.WH_EDGE
 PRUN_HOLE_D = 6.6                                         # M6 clearance, ISO 273 medium
 FRAME_WEIGHT = int(cl.frame_weight_kg() + 0.5)
 SIDE_GAP = min(t.BLUE_IBC_Y, t.C_WID - (t.IBC_FAR_Y + t.IBC_D))
-(w3_dem, w3_cap), (w4_dem, w4_cap) = (fl.weld_results()[k] for k in ("W3", "W4"))
+w4_dem, w4_cap = fl.weld_results()["W4"]
 w1_sf, w2_sf, w9_sf = (c / d for d, c in fl.corner_weld_results().values())
 
 # the walkway arm
@@ -34,7 +34,7 @@ sf_post = fl._z_solid(t.RWK_ARM_W, ARM_KEEP["outer"]) * fl.FY_A36 / 1e3 / m_post
 FRONT = [
     "FRONT ELEVATION NOTES:",
     f"1. RESTRAINT, not load-bearing: the totes DIRECT-STACK cage-on-cage on {fmt_in(t.IBC_MAT_T)} rubber friction mats (one under each tote, floor + between tiers; {fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} ceiling headroom, no deck between tiers). A DEEP 4-LEG BOX (front + back upright pairs, {A.DEPTH}mm apart, tied by top + bottom rings) at the IBC front restrains them.",
-    f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into a {fmt_in(t.IBC_BC_CLEAT_T)} plate L-cleat and is held by {t.IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall: the corridor end on the upright (BC-C, front plate welded to the upright face, W3), the wall end on the wall hanger (BC-W).",
+    f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into a {fmt_in(t.IBC_BC_CLEAT_T)} plate L-cleat and is held by {t.IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall: the corridor end on the upright (BC-C; its front plate is screwed to the upright's face after the totes are in, BC-U), the wall end on the wall hanger (BC-W).",
     f"3. IBC anatomy: Basco 275-gal caged tote, {t.IBC_W}×{t.IBC_D}×{t.IBC_H_1000}mm — {t.IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage. Brown/Waste bottom, Blue on top.",
     f"4. Cage top rail ({t.IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; the lashing straps bear on it.",
     f"5. Tote outlet: 2\" NPS male, capped (no factory valve), centered on the {t.IBC_D:,}mm walkway (−X) face, CL Z={t.IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
@@ -53,7 +53,7 @@ SIDE = [
 PLAN = [
     "PLAN VIEW NOTES (RESTRAINT-ONLY FRAME):",
     f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {A.DEPTH}mm apart) between Yd {A.YD_NEAR}/{A.YD_FAR} (outer faces) on {fmt_in(t.IBC_FOOT_PLATE)} × {fmt_in(t.IBC_FOOT_PLATE_D)} × {fmt_in(t.IBC_FOOT_PLATE_T)} floor feet ({t.IBC_FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
-    f"2. Front retaining bars ({BAR_STOCK} RHS) run in Yd at the IBC front (wall → upright per column), front face flush with the uprights' front face, and stop the totes sliding out the front; each end drops into an L-cleat whose front plate (dark, on the −X face) is screwed to the bar — the corridor end's plate laps the upright and is welded to it (BC-C, W3), the wall end's is on the wall hanger (BC-W).",
+    f"2. Front retaining bars ({BAR_STOCK} RHS) run in Yd at the IBC front (wall → upright per column), front face ¼in proud of the uprights' front face, and stop the totes sliding out the front; each end drops into an L-cleat whose front plate (dark, on the −X face) is screwed to the bar — the corridor end's plate laps the upright and is screwed to it (BC-C, BC-U), the wall end's is on the wall hanger (BC-W).",
     f"3. {t.CORRIDOR_W}mm plumbing corridor (Yd {A.YD_NEAR}-{A.YD_FAR}) stays clear between the IBC columns.",
     f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({t.IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
     f"5. RIGHT-WALKWAY CANTILEVER ARMS: 2× {fmt_shape(t.RWK_ARM_W, t.RWK_AH)} SOLID steel bar project off the front (−X) to carry the right walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
@@ -64,7 +64,7 @@ BAR_ENDS = [
     "NOTES:",
     f"1. All welds E70xx per §3.5 (W1–W9, Sheet 6); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: Sheet {9} + §3.7.",
     f"2. Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance; a crush sleeve spans the corrugation hollow and sealant beds every exterior penetration. The bar drops into the L-cleat welded to the inside plate (W5) — {t.IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall (BC-W).",
-    f"3. Cleat (B): the corridor end drops into a {BC_PLATE} plate L-cleat whose front plate runs on across the upright's front face over a {fmt_in(t.IBC_BAR_PACKER_T)} packer (the {fmt_in(t.IBC_FRONT_BAR_D)}-deep bar stands {fmt_in(t.IBC_FRONT_BAR_PROUD)} proud), plate + packer fillet-welded there top + bottom (W3, 2 × {fmt_stock(t.IBC_FRAME_RHS)}); {t.IBC_BC_SCREW_N}× #12-14 × {fmt_in(t.IBC_BC_SCREW_L)} self-drillers through Ø{cl.SCREW_CLR:g} holes in the front plate into the bar's front wall (BC-C) — nothing passes through the bar or past the tote face.",
+    f"3. Cleat (B): the corridor end drops into a {BC_PLATE} plate L-cleat whose front plate runs on across the upright's front face over a {fmt_in(t.IBC_BAR_PACKER_T)} packer (the {fmt_in(t.IBC_FRONT_BAR_D)}-deep bar stands {fmt_in(t.IBC_FRONT_BAR_PROUD)} proud), screwed there after the totes are in, {t.IBC_BU_N}× #12-14 × {fmt_in(t.IBC_BU_SCREW_L)} self-drillers through Ø{cl.SCREW_CLR:g} holes in plate + packer (BC-U); {t.IBC_BC_SCREW_N}× #12-14 × {fmt_in(t.IBC_BC_SCREW_L)} self-drillers through Ø{cl.SCREW_CLR:g} holes in the front plate into the bar's front wall (BC-C) — nothing passes through the bar or past the tote face.",
     "4. Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm); the end-plate is welded to the arm (W8), no weld on the frame → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
     f"5. Where used: A/B {N_BAR} retaining-bar ends each · lash rings, rear-panel + side-panel brackets → Sheet 8 · walkway-arm CJ ({cl.geometry()['n_cj_bolts']}× M12) → Sheet 5.",
 ]
@@ -82,7 +82,7 @@ WELDS = [
     "WELD SCHEDULE (E70xx; §3.5) — a fillet where there is a corner, a flush flare-groove weld where two faces line up:",
     f"W1 — Upright ↔ {fmt_in(t.IBC_FRAME_RHS)} SHS ring rail: {t.IBC_WELD_LEG['W1']}mm fillet in the corner inside the ring; flush flare-groove weld where the faces line up (×{N_W1} rail ends; SF {w1_sf:.1f} on the corner fillet alone).",
     f"W2 — Foot plate ↔ upright base: {t.IBC_WELD_LEG['W2']}mm fillet on the open side of the plate; flush flare-groove weld where the plate edge lines up with the upright (×4 feet; SF {w2_sf:.1f} on one side's fillet alone).",
-    f"W3 — Corridor-end (BC-C) cleat front plate ↔ upright FRONT face: {t.IBC_WELD_LEG['W3']}mm fillet along its top + bottom edges, 2 × {fmt_stock(t.IBC_FRAME_RHS)} (the upright width) (×{N_BAR} cleats; SF {w3_cap / w3_dem:.0f}, demand {w3_dem / 1000:.1f} kN).",
+    "W3 — not used: the corridor-end cleats are screwed to the uprights after the totes are in (BC-U).",
     f"W4 — Lashing ring ↔ front bar: {t.IBC_WELD_LEG['W4']}mm fillet, ALL-AROUND the ring base (×{cl.N_LASH_RINGS} rings; SF {w4_cap / w4_dem:.1f} vs strap WLL {w4_dem / 1000:.1f} kN).",
     f"W5 — Wall-hanger L-cleat ↔ inside plate: {t.IBC_WELD_LEG['W5']}mm fillet (×{N_BAR} hangers; the bar is SCREWED to the L-cleat's front plate — BC-W self-drillers — not welded).",
     f"W6 — Ribbon cross-beam ↔ walkway bearer: {t.IBC_WELD_LEG['W6']}mm fillet, both ends (×{G['n_ribbon']} — on the plumbing-corridor ribbon, not the tote frame).",
@@ -119,9 +119,9 @@ RINGS = [
 
 FAB = [
     "MATERIAL + FABRICATION NOTES (IBC-CORRIDOR METAL FRAME):",
-    f"1. All frame RHS: {RHS_IN} steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {t.IBC_WELD_LEG['W1']}mm, W2 foot↔upright {t.IBC_WELD_LEG['W2']}mm, W3 BC-C cleat front plate↔upright front face {t.IBC_WELD_LEG['W3']}mm (top + bottom), W4 lashing ring {t.IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {t.IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {t.IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {t.IBC_WELD_LEG['W8']}mm, W9 front bottom rail {t.IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
+    f"1. All frame RHS: {RHS_IN} steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {t.IBC_WELD_LEG['W1']}mm, W2 foot↔upright {t.IBC_WELD_LEG['W2']}mm, W4 lashing ring {t.IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {t.IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {t.IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {t.IBC_WELD_LEG['W8']}mm, W9 front bottom rail {t.IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
     f"2. Floor feet (×4): {fmt_in(t.IBC_FOOT_PLATE)} × {fmt_in(t.IBC_FOOT_PLATE_D)} × {fmt_in(t.IBC_FOOT_PLATE_T)} plate welded to each leg base, flush with its tote-side face; each bolts ({t.IBC_FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(t.IBC_FRONT_FOOT_DX)} clear of the tray.",
-    f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {t.IBC_BC_SCREW_N}× #12-14 × {fmt_in(t.IBC_BC_SCREW_L)} self-drillers through Ø{cl.SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {fmt_in(t.IBC_WH_HANGER_T)} inside wall plate, W5). Nothing passes through the bar or past the tote face.",
+    f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face ¼in proud of the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {t.IBC_BC_SCREW_N}× #12-14 × {fmt_in(t.IBC_BC_SCREW_L)} self-drillers through Ø{cl.SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, held by {t.IBC_BU_N}× BC-U screws driven after the totes are in), wall end BC-W (L welded to the {fmt_in(t.IBC_WH_HANGER_T)} inside wall plate, W5). Nothing passes through the bar or past the tote face.",
     f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_BACK} EXTERIOR backing plate clamp the container wall with 2× M12×{t.IBC_WH_BOLT_L} (WH, hex heads outside on a flat washer + {t.WALL_BOLT_HEAD_SHIMS} shims, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
     f"5. Weld-on lashing rings (×{cl.N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Sheet 8, Details A + B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {t.STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",
     "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Finish after welding + drilling: powder coat, flat black, one batch with the walkway (mask threads + faying faces); paint fallback (§3.8).",
@@ -137,7 +137,7 @@ PLATES_1 = [
 PLATES_2 = [
     "NOTES:",
     f"1. Holes: Plate 4 Ø{cl.SCREW_CLR:g} (#12 self-drillers), Plate 5 {fmt_dia(t.SMS14_CLR_D)} (#14 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head, SP1) and 2× {fmt_dia(t.SP2_CLEAR_D)} + 82° csk to {fmt_dia(t.SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
-    "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 front plate welds to the upright's front face, top + bottom edges (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
+    "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 front plate screws to the upright's front face through its packer, after the totes are in (BC-U; the packer takes the same 6 holes); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
 ]
 
 PLATES_3 = [

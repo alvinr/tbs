@@ -52,12 +52,14 @@ WH_BOLT_ABOVE = 58       # upper WH bolt above the bar top
 WH_EDGE = 18             # WH hole centre from each plate end
 CLEAT_T = k.IBC_BC_CLEAT_T          # bar-end L-cleat plate thickness (5/16in)
 CLEAT_LEN_C = k.IBC_BC_CLEAT_LEN    # corridor-end (BC-C) L-cleat length along the bar
-CLEAT_FP_LEN_C = CLEAT_LEN_C + k.IBC_FRAME_RHS   # its front plate: the L length + the upright's front face (W3 laps there)
+CLEAT_FP_LEN_C = CLEAT_LEN_C + k.IBC_FRAME_RHS   # its front plate: the L length + the upright's front face (BC-U screws there)
 WH_SEAT_END = HANGER_T + k.IBC_WH_CLEAT_LEN   # wall-end L-cleat's corridor end, from the wall face
 CLEAT_LEN_W = k.IBC_WH_CLEAT_LEN   # wall-end (BC-W) L-cleat length: from the inside plate's face (welded W5)
 # BC self-drillers: IBC_BC_SCREW_N side by side, IBC_BC_SCREW_PITCH apart, centered on each L's length along the bar
 SCREW_YD_C = tuple(CLEAT_LEN_C / 2 + s * k.IBC_BC_SCREW_PITCH / 2 for s in (-1, 1))   # from the upright end of the L
 SCREW_YD_W = tuple(CLEAT_LEN_W / 2 + s * k.IBC_BC_SCREW_PITCH / 2 for s in (-1, 1))   # from the plate (welded) end of the L
+SCREW_YD_U = tuple((k.IBC_FRAME_RHS + s * k.IBC_BU_PITCH_YD) / 2 for s in (-1, 1))      # BC-U columns, across the upright from the bar's end
+SCREW_Z_U = tuple((k.IBC_FRONT_BAR_W - CLEAT_T) / 2 + n * k.IBC_BU_PITCH_Z for n in (-1, 0, 1))   # BC-U rows, from the bar seat
 SCREW_CLR = 5.95         # #12 free-fit clearance drill (15/64in) in the front plate; the screw drills + threads the bar wall
 SUBPLATE_TAIL = 30       # sub-plate run past the back feet' +X edge
 REAR_BRK_H = 60          # rear-panel bracket height (angle length)
@@ -178,14 +180,14 @@ def members():
                (("Wall Hanger Plate", (WH_PLATE_W, HANGER_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, HANGER_T)),
         Member("Bar-end L-cleat — corridor (BC-C)", LSEC, A36,
                f"leg {CLEAT_LEN_C} mm, front plate {fmt_num(CLEAT_FP_LEN_C)} mm", g["n_bars"],
-               f"bar drops into the L; the front plate runs on across the upright's front face over the {fmt_in(k.IBC_BAR_PACKER_T)} packer, fillet-welded top + bottom "
-               f"(W3); {SCR} at {' / '.join(fmt_num(v) for v in SCREW_YD_C)} mm from the upright end (Plate 4)",
+               f"bar drops into the L; the front plate runs on across the upright's front face over the {fmt_in(k.IBC_BAR_PACKER_T)} packer, screwed there after the totes are in: "
+               f"{k.IBC_BU_N}× {fmt_dia(SCREW_CLR)} for #12-14 × {fmt_in(k.IBC_BU_SCREW_L)} self-drillers (BC-U); {SCR} at {' / '.join(fmt_num(v) for v in SCREW_YD_C)} mm from the upright end (Plate 4)",
                (("Bar cleat leg (BC-C)", (bar_d, CLEAT_LEN_C, CLEAT_T), g["n_bars"]),
-                ("Bar cleat front plate (BC-C/W3)", (CLEAT_T, CLEAT_FP_LEN_C, lv), g["n_bars"])),
+                ("Bar cleat front plate (BC-C)", (CLEAT_T, CLEAT_FP_LEN_C, lv), g["n_bars"])),
                _kg(A_LEG, CLEAT_LEN_C) + _kg(A_FP, CLEAT_FP_LEN_C)),
         Member("Bar-cleat packer (BC-C)", f"{fmt_in(k.IBC_BAR_PACKER_T)} × {fmt_in(S)} flat bar", A36, f"{fmt_num(lv)} mm long", g["n_bars"],
                f"between each corridor-end front plate and the upright's front face, so the {fmt_in(bar_d)}-deep bar stands "
-               f"{fmt_in(k.IBC_FRONT_BAR_PROUD)} proud and its back face stays off the tote; welded with the plate (W3, top + bottom)",
+               f"{fmt_in(k.IBC_FRONT_BAR_PROUD)} proud and its back face stays off the tote; the plate's {k.IBC_BU_N} BC-U clearance holes run on through it",
                (("Bar cleat packer (BC-C, 1/4in)", (k.IBC_BAR_PACKER_T, S, lv), g["n_bars"]),), _kg(k.IBC_BAR_PACKER_T * S, lv)),
         Member("Bar-end L-cleat — wall (BC-W)", LSEC, A36, f"{CLEAT_LEN_W} mm long", g["n_bars"],
                f"starts at the inside plate's face; bar drops into the L; {SCR} at "
@@ -263,11 +265,11 @@ def frame_steel_kg():
 
 def frame_weight_kg():
     """IBC restraint-frame weight: the cut-list steel + its hardware (FA2 foot + WH wall + end-wall D-ring M12s, BC-C + BC-W bar
-    self-drillers), plus the weld/primer allowance, plus the friction mats. The weight analysis and frame Sheet 7 both
+    self-drillers, BC-U cleat self-drillers), plus the weld/primer allowance, plus the friction mats. The weight analysis and frame Sheet 7 both
     read this."""
     g = geometry()
     n_m12 = len(g["foot_bolts"]) + 2 * g["n_bars"] + 2 * len(k.IBC_ENDWALL_PLATED_YDS)
-    n_scr = 2 * g["n_bars"] * k.IBC_BC_SCREW_N
+    n_scr = g["n_bars"] * (2 * k.IBC_BC_SCREW_N + k.IBC_BU_N)
     return (frame_steel_kg() + n_m12 * M12_KG + n_scr * BC_SCREW_KG) * WELD_ALLOW + mat_kg()
 
 

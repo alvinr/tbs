@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Totes can go in past the frame (decision 88)**: the eight front-bar cleats are screwed to the frame's uprights after the totes are in (6 × #12-14 × 1-1/4in self-drillers each) instead of welded on, and the wall hangers go on after the totes too. As welded, they left 886mm for a tote 1,000mm wide.
 - **Walkway outside plates and welds (decision 85)**: the plates behind the wall brackets are now 3/8in and 1/2in flat bar, checked in bending between the wall's folds (safety factor 2.7 or more; the 1/4in plates reached 0.8 to 1.2), and start 10mm higher, clear of the container's bottom rail. The near and far decks have a 6mm bevel over the bracket welds.
 - **120V wiring, reports corrected.** The electrical and safety reports now name both 120V lines in the container (the cooler's and the shore charger's), and say that an E-stop switches neither off. An electrician's check of both lines is on the build checkpoints.
 - **Door end made light-tight (decisions 82, 83, 87, 91)**: the panel's center jambs run down to the cage posts' feet and all four feet are capped; the base brush runs jamb to jamb; the drum's foam rings are 1-1/4in wide, so the drum brushes end on them. Foam strips close the side walls' folds beside the panel, a packer bar closes the gap under the base, and the panel's top corners are cut back and sealed round the container's corner castings (nominal sizes, to be confirmed at checkpoint 2). Skin channels stop clear of the hinge bracket welds.

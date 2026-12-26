@@ -130,7 +130,7 @@ def sheet2():
     fpL = cl.CLEAT_FP_LEN_C
     plate(s, 30, top, 4, "BAR-END L-CLEAT (BC-C)", f"A36 {fmt_in(D.LT)} plate L · leg {fmt_mm(t.IBC_BC_CLEAT_LEN)} + front plate {fmt_mm(fpL)} · ×{count('bc-leg')}")
     s.text(30, 378, f"bar {N.BAR_STOCK} drops into the L;\n{t.IBC_BC_SCREW_N}× 15/64in (Ø{cl.SCREW_CLR:.1f}, #12 clearance) in the front plate, bar mid-height;\n"
-           f"W3: {t.IBC_WELD_LEG['W3']}mm fillet, top + bottom edges × {fmt_stock(SQ)} on the upright face", fs=6.8)
+           f"{t.IBC_BU_N}× more on the upright, through the {fmt_in(D.PK)} packer too (BC-U, #12-14 × {fmt_in(t.IBC_BU_SCREW_L)})", fs=6.8)
     z3, y1 = D.bar_z(3), YN - cl.SCREW_YD_C[0]
     e = s.view(52, 262, 56, 76, 1, D.BAR_X - 20, z3 - 15, "END SECTION")
     e.cut(y1, only=("bc-leg-n-3", "bc-fp-n-3", "bar-n-3"))
@@ -138,24 +138,27 @@ def sheet2():
     e.dh(D.BAR_X - D.LT, D.BAR_X + D.BAR_D, 262, fmt_mm(D.LT + D.BAR_D), ref=z3 - D.LT, above=False)
     e.lead(D.BAR_X - D.LT - 6, z3 + 24, 46, 268, "#12-14 × ¾in\nself-driller\n(BC-C)", ha="right")
     v, (a, b, c, d) = face(s, "bc-fp-n-3", 142, 272, "right")
-    holes(v, 5, "BC-C screw n-3")
+    holes(v, 5, "BC-C screw n-3", "BC-U screw n-3")
     v.line([YN, YN], [c, d], lw=0.8, ls=(0, (4, 2)))
-    for z in (c, d):
-        v.line([b, YN], [z, z], lw=2.8, color=S.WELD)
-    v.text((b + YN) / 2, (c + d) / 2, "upright\nlap", fs=6.4, color=C_DIM)
-    v.dh(b, a, 351, fmt_mm(fpL), ref=d)
-    v.dh(b, YN, 340, fmt_stock(SQ), ref=d)
+    u, w = (YN + o for o in cl.SCREW_YD_U)
+    v.dh(b, w, 335, fmt_mm(round(b - w, 1)), ref=d - 8)
+    v.dh(w, u, 335, fmt_mm(t.IBC_BU_PITCH_YD), ref=d - 8)
+    rows = [z3 + o for o in cl.SCREW_Z_U]
+    for lo, hi in zip([c] + rows, rows):
+        v.dv(134, lo, hi, fmt_mm(round(hi - lo, 1)), ref=w)
+    v.dh(b, a, 357, fmt_mm(fpL), ref=d)
+    v.dh(b, YN, 346, fmt_stock(SQ), ref=d)
     y2 = YN - cl.SCREW_YD_C[1]
     v.dh(b, y1, 262, fmt_mm(b - y1), ref=z3 + SCREW_Z, above=False)
     v.dh(y1, y2, 262, fmt_mm(y1 - y2), ref=z3 + SCREW_Z, above=False)
     v.dv(292, c, d, fmt_mm(d - c), ref=a, right=True)
     v.dv(306, z3, z3 + SCREW_Z, fmt_mm(SCREW_Z), ref=(a, y2), right=True)
-    s.text(212, 252, "front plate — face (W3 = heavy edges)", fs=6.4, ha="center", color=C_DIM)
+    s.text(212, 252, "front plate — face; left of the dashed line it laps the upright", fs=6.4, ha="center", color=C_DIM)
     q = s.view(52, 96, 56, 152, 1, D.BAR_X - 20, y2 - 28, None, look="top")
     q.cut(z3 + SCREW_Z + 0.01, only=("bc-fp-n-3", "bar-n-3", "up-nf", "bc-pk-n-3"))
     q.text(FX + 14, YN + 26, "upright", fs=6.4, rotation=90)
-    s.text(116, 226, "PLAN (top-down), NEAR column (far column = mirror) —\nthe front plate laps the upright face over the ¼in packer (W3);\n"
-           "2 self-drillers into the bar's front wall, none through it", fs=6.4, color=C_DIM)
+    s.text(116, 226, "PLAN (top-down), NEAR column (far column = mirror) —\nthe front plate laps the upright face over the ¼in packer;\n"
+           f"{t.IBC_BU_N} self-drillers into the upright, {t.IBC_BC_SCREW_N} into the bar's front wall, none through it", fs=6.4, color=C_DIM)
     zc = A.SHIRT_CLEAT_Z[1] + A.SHIRT_CLEAT_H / 2
     plate(s, 340, top, 5, "REAR-PANEL TAB", f"{ANGLE} · {fmt_mm(cl.REAR_BRK_H)} long · ×{count('rpb')}")
     s.text(340, 378, f"1× {fmt_dia(t.SMS14_CLR_D)} (#14) — RP1 screw into the rear panel; {fmt_mm(D.RP1_DOWN)} from the\ntab top, centered on the leg; {ANGLE} stock", fs=6.8)

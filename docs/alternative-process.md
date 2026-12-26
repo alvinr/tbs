@@ -781,7 +781,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.51 — Switch off all circuits except the safelight standby.
 - [ ] A5.5.52 — Pull each **battery strap** tight at its cam buckle, one round each pack.
 - [ ] A5.5.53 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
-- [ ] A5.5.54 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] A5.5.54 — Check every **self-drilling screw** in the front-bar cleats is seated: 2 into the bar at each of the 16 cleats, 6 into the upright at each of the 8 corridor ends ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
 - [ ] A5.5.55 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
 - [ ] A5.5.56 — Tighten the 4 strap **ratchets** at the front rings.
 - [ ] A5.5.57 — Re-check their tension after the first 50 km.

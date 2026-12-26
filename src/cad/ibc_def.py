@@ -147,9 +147,6 @@ def restraint(add):
             add(f"bc-fp-{k}", "Bar cleat front plate", K.box(BAR_X - LT, y0, z - LT, LT, n, fp_h), "steel", "ibcf-bar-cleat", ST)
             y0, n = band(up, up + into * S)
             add(f"bc-pk-{k}", "Bar cleat packer", K.box(BAR_X, y0, z - LT, PK, S, fp_h), "steel", "ibcf-bar-packer", "#8E98A8")
-            q = W["W3"]
-            add(f"w3-{k}", "Weld W3", K.join(fillet((FX, y0, z + BAR_H), (-1, 0, 0), (0, 0, 1), (0, S, 0), q), fillet((FX, y0, z - LT), (-1, 0, 0), (0, 0, -1), (0, S, 0), q)),
-                "steel", "", WELD, make="weld")
             lo, hi, p0, p1 = wh_z(i)
             y0, n = band(wall, plate)
             add(f"wh-plate-{k}", "Wall hanger plate", K.box(HX0, y0, p0, cl.WH_PLATE_W, HT, p1 - p0), "steel", "ibcf-hangers", ST)
@@ -313,6 +310,10 @@ def joints():
             for bz in wh_z(i)[:2]:
                 J.append(Joint(f"Wall-hanger bolt {k}", "91280A734", "bolt-m12x75", (WX, wall - into * (t.WALL_T + BP), bz), (0, into, 0), [f"wh-back-{k}", f"wall-{side}", f"wh-plate-{k}"], grip,
                                hole=HOLE, under=(WASHER,) * (1 + t.WALL_BOLT_HEAD_SHIMS), back=(WASHER, SPLIT, NUT)))
+            for off in cl.SCREW_YD_U:
+                for dz in cl.SCREW_Z_U:
+                    J.append(Joint(f"BC-U screw {k}", "12-14x1-1/4", "ibcf-bc-post-screws", (BAR_X - LT, up + into * off, bar_z(i) + dz), (1, 0, 0), [f"bc-fp-{k}", f"bc-pk-{k}"], LT + PK,
+                                   f"up-{side}f", tap=T, hole=cl.SCREW_CLR))
             for name, key, ys in (("BC-C", f"bc-fp-{k}", [up - into * o for o in cl.SCREW_YD_C]), ("BC-W", f"wh-fp-{k}", [wall + into * (HT + o) for o in cl.SCREW_YD_W])):
                 for y in ys:
                     J.append(Joint(f"{name} screw {k}", "90822A580", "ibcf-bc-screws", (BAR_X - LT, y, z), (1, 0, 0), [key], LT, f"bar-{k}", tap=t.IBC_FRONT_BAR_T, hole=cl.SCREW_CLR))
@@ -357,5 +358,5 @@ SWAP = {"whole": 591, "old": r"Frame (upright|rail)|Floor-anchor sub-plate|Foot 
                r"IBC Wall (Backing|Through)|End-wall D-ring|IBC tote strap",
         "anchor": ("Floor-anchor sub-plate", "sub"), "skip": ("wall-",), "build": {"with_arms": False},
         "like": {"up-": "Frame upright", "rail-bot-y": "Frame rail (Yd)", "rail-top-y": "Frame rail (Yd)", "rail-": "Frame rail (X)", "foot-": "Foot plate", "rpb": "Rear-panel bracket", "w7": "Rear-panel bracket",
-                 "bar-": "Front Retaining Bar", "bc-": "Bar cleat", "wh-": "Wall Hanger", "lash-": "D-Ring Holder", "dr-": "End-wall D-ring", "strap": "IBC tote strap", "w3": "Bar cleat", "w4": "D-Ring Holder", "w5": "Wall Hanger",
+                 "bar-": "Front Retaining Bar", "bc-": "Bar cleat", "wh-": "Wall Hanger", "lash-": "D-Ring Holder", "dr-": "End-wall D-ring", "strap": "IBC tote strap", "w4": "D-Ring Holder", "w5": "Wall Hanger",
                  "Wall-hanger bolt": "IBC Wall Through-Bolt", "BC-": "BC self-drilling", "End-wall": "End-wall D-ring", "Foot bolt": "Foot→plate bolt", "RP1": "Rear-panel bracket"}}

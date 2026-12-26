@@ -20,11 +20,7 @@ def mark(v, *keys, lw=2.0):
     for p in v.s.parts:
         if p.make == "weld" and any(p.key.startswith(q) for q in keys):
             a, b, c, d = v.ext(p.key)
-            if p.key.startswith("w3"):                      # two runs, along the cleat's top and bottom edges
-                for z in (c, d):
-                    v.line([a, b], [z, z], color=RED, lw=lw, zorder=12)
-            else:
-                v.rect(a, c, b - a, d - c, fc="none" if min(b - a, d - c) > 12 else RED, ec=RED, lw=lw * 0.6, zorder=12)
+            v.rect(a, c, b - a, d - c, fc="none" if min(b - a, d - c) > 12 else RED, ec=RED, lw=lw * 0.6, zorder=12)
 
 
 def sheet6():
@@ -34,7 +30,7 @@ def sheet6():
     v = s.view(36, 118, 270, h, k, 2395, z0, "FRONT PAIR + RETAINING BARS (looking toward the sealed end)", look="right")
     front = ["up-nf", "up-ff", "rail-bot-y-f", "rail-top-y-f", "sub", "foot-nf", "foot-ff", "bar", "bc-", "wh-plate", "wh-leg", "wh-fp", "lash"]
     v.see(front, lw=0.5, fasteners=False)
-    mark(v, "w1-top-y-f", "w9", "w2-nf", "w2-ff", "w3", "w4-", "w5")
+    mark(v, "w1-top-y-f", "w9", "w2-nf", "w2-ff", "w4-", "w5")
     v.cl(1181, z0 + 10, 1181, TOP + 40)
     v.text(1181, 1150, "CORRIDOR\n(rings tie\nthe uprights)", fs=6, color=C_DIM, bg=True)
     v.text(1816, D.bar_z(4) + 130, "FAR RETAINING BARS (×2/tier)", fs=6.4, color=C_DIM)
@@ -42,7 +38,6 @@ def sheet6():
     v.lead(YF - 25, TOP - 90, 130, 384, "FAR UPRIGHT", ha="right", color=C_DIM)
     v.lead(YN + 25, TOP - 90, 214, 384, "NEAR UPRIGHT", color=C_DIM)
     v.lead(YN + SQ, TOP - 40, 214, 366, f"W1 (×{N.N_W1} SHS ring-rail ends)", fs=7, va="top")
-    v.lead(YF, D.bar_z(3) + 60, 118, 262, f"W3 (×{N.N_BAR} cleats,\ntop + bottom edges)", ha="right", fs=7)
     v.lead(1842, D.LASH_Z - 14, 82, 262, f"W4 (×{len(t.IBC_LASH_RING_YDS)} rings,\ntop tier)", ha="right", fs=7)
     v.lead(12, D.bar_z(2) + 20, 292, 214, f"W5 (×{N.N_BAR} hangers)", ha="right", fs=7)
     v.lead(YN + SQ + 3, BASE + 15, 214, 150, f"W9 (×{N.N_W9} front bottom\nrail ends)", fs=7)

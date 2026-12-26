@@ -2277,7 +2277,7 @@ IBC_CJ_SLEEVE_L  = round(IBC_FRAME_RHS - 2 * IBC_FRAME_T, 1)   # 44.8
 assert IBC_CJ_SLEEVE_OD < IBC_FRAME_RHS - 2 * IBC_FRAME_T and IBC_CJ_SLEEVE_ID > IBC_FOOT_BOLT_D + 1   # fits the bore, clears the M12
 # Bar-end L-cleats (BC-C at the corridor upright, BC-W at the wall hanger): a horizontal leg the bar sits on + a
 # FRONT PLATE on the bar's −X face. At the corridor end the front plate runs on past the bar end across the
-# upright's full front face (IBC_FRAME_RHS) and is fillet-welded there along its top + bottom edges (W3); at the
+# upright's full front face (IBC_FRAME_RHS) and is screwed to it over the packer (BC-U), after the totes are in; at the
 # wall end the L is welded to the hanger inside plate (W5). Each front plate is screwed to the bar's front wall —
 # nothing runs through the bar, so nothing reaches past the tote face.
 IBC_BC_CLEAT_T  = 7.94    # 5/16in plate — L leg + front plate
@@ -2288,6 +2288,13 @@ IBC_BC_SCREW_HEAD_D = round(0.432 * 25.4, 2)   # 10.97 — washer-face Ø, 90822
 IBC_BC_SCREW_HEAD_H = round(0.194 * 25.4, 2)   # 4.93 — head height incl. the washer face, 90822A580 drawing
 IBC_BC_SCREW_N  = 2       # screws per joint, side by side along the bar at its mid-height
 IBC_BC_SCREW_PITCH = 40   # their spacing along the bar (Yd), centered on the L's length along the bar (mm)
+# Corridor-end cleat → upright (BC-U): self-drillers in two columns through the front plate and its packer (clearance holes in both)
+# into the upright's front wall. The bar bears on the plate's far end, so the plate pries about the upright's corridor edge.
+IBC_BU_SCREW_L  = 1.25 * 25.4   # under the head: front plate 5/16in + packer 1/4in + the upright's 0.120in wall + the drill point
+IBC_BU_COLS, IBC_BU_ROWS = 2, 3
+IBC_BU_PITCH_YD = 30      # between the columns, centered on the upright (mm)
+IBC_BU_PITCH_Z  = 20      # between the rows, centered on the front plate's height (mm)
+IBC_BU_N = IBC_BU_COLS * IBC_BU_ROWS    # per cleat
 # M12 hardware envelopes for the fastener stacks drawn in section (McMaster drawings in eng-specs/: 92800A481 +
 # 91280A732 hex heads, 93475A290 + 91166A290 flat washers (2.3–2.7 thick), 91202A246 split washer, 90591A181 nut,
 # 94645A230 zinc nyloc; the 18-8 nyloc 93625A400 has no drawing on file — it is the DIN 985 envelope, which the 93625A
@@ -2302,7 +2309,7 @@ M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
 # Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W1/W2/W4/W9 join
 # 0.120in (3mm) walls (upright base, ring rails, front bar), so their leg is the wall thickness. W8 = the walkway-arm
 # CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (3/4 × 1-1/2in bar) ↔ front upright (sized as the W1 ring welds).
-IBC_WELD_LEG = {"W1": 3, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
+IBC_WELD_LEG = {"W1": 3, "W2": 3, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
 IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 CPANEL_CORNER_CUT = 5    # 45° cut off the rear panel's two bottom corners, over the W1 welds of the back bottom rail (mm)
 W7_PLY_CHAMFER = 6       # 45° chamfer down both back edges of the rear panel, over the W7 fillets (mm)
@@ -4259,6 +4266,8 @@ FASTENERS = {
     # drilling / sheet-metal screws (inch)
     "90822A580": dict(kind="flange_hex", d=0.216 * _IN, L=0.75 * _IN, head_af=5 / 16 * _IN, head_h=0.194 * _IN,
                       flange_d=0.432 * _IN),                                           # #12-14 × 3/4in, 410 SS
+    "12-14x1-1/4": dict(kind="flange_hex", d=0.216 * _IN, L=1.25 * _IN, head_af=5 / 16 * _IN, head_h=0.194 * _IN,
+                        flange_d=0.432 * _IN),                                         # the same screw, 1-1/4in long: no part number yet
     "90822A536": dict(kind="flange_hex", d=0.242 * _IN, L=3.5 * _IN, head_af=3 / 8 * _IN, head_h=0.24 * _IN,
                       flange_d=0.52 * _IN),                                            # #14 × 3-1/2in, 410 SS
     "90190A313": dict(kind="pan", d=0.242 * _IN, L=0.75 * _IN, head_d=0.476 * _IN, head_h=0.169 * _IN),   # #14 × 3/4in rounded head

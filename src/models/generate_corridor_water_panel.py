@@ -27,7 +27,8 @@ from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_Z0, CPANEL_F
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
 from tbs_constants import SKID_BLOCK_SCREW_L, END_WALL_T, IBC_WH_HANGER_T, IBC_WH_BACKING_T, IBC_WH_BACKING_W, IBC_WH_CLEAT_LEN, IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
-from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH
+from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH, IBC_BU_SCREW_L
+import ibc_frame_cutlist as cl
 from tbs_constants import IBC_FRONT_BAR_X, IBC_BAR_PACKER_T
 from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, LG_R441008, COUPLING_HALF, PICKUP_STRAINER_GAP, PROC_TRAY_SHEET_T, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
@@ -314,18 +315,22 @@ def tote_restraint():
         wdir = -1 if i == 0 else 1             # toward-wall direction the cleat leg extends UNDER the bar
         for bz in bar_zs:
             p.append(draw.ruby_box("Front Retaining Bar", front_x, y0, bz, bar_d, y1 - y0, bar_h, color=draw.C_STEEL))
-            # BC-C/W3 corridor-end connection (Detail B): an L-cleat — a horizontal leg the bar sits on + a FRONT
+            # BC-C corridor-end connection (Detail B): an L-cleat — a horizontal leg the bar sits on + a FRONT
             # PLATE on the bar's −X face that runs on past the bar end across the upright's whole front face, where
-            # it is fillet-welded along its top + bottom edges (W3). The bar drops into the L; 2 self-drillers fix
+            # it is screwed on after the totes are in (BC-U). The bar drops into the L; 2 self-drillers fix
             # the front plate to the bar's front wall (they secure the bar — the forward thrust bears on the plate).
             llen = IBC_BC_CLEAT_LEN                                                   # leg reach along the bar (Yd)
             leg_y0 = cor_yd - llen if wdir < 0 else cor_yd
             fp_y0 = leg_y0 if wdir < 0 else cor_yd - S                           # front plate: L length + the upright width
             p.append(draw.ruby_box("Bar cleat leg (BC-C)", front_x, leg_y0, bz - lt, bar_d, llen, lt, color=draw.C_STEEL))          # horizontal leg UNDER the bar
-            p.append(draw.ruby_box("Bar cleat front plate (BC-C/W3)", front_x - lt, fp_y0, bz - lt, lt, llen + S, bar_h + lt, color=draw.C_STEEL))  # on the bar FRONT (−X) face, over the packer on the upright, welded to the upright
+            p.append(draw.ruby_box("Bar cleat front plate (BC-C)", front_x - lt, fp_y0, bz - lt, lt, llen + S, bar_h + lt, color=draw.C_STEEL))  # on the bar FRONT (−X) face, over the packer on the upright, screwed to the upright
             pk_y0 = cor_yd if wdir < 0 else cor_yd - S                                # the packer fills the upright-width part of the front plate
             p.append(draw.ruby_box("Bar cleat packer (BC-C, 1/4in)", front_x, pk_y0, bz - lt, pk_t, S, bar_h + lt, color=draw.C_STEEL))
             p += front_plate_screws("BC-C", cor_yd + wdir * llen / 2, bz)
+            for col in cl.SCREW_YD_U:
+                for row in cl.SCREW_Z_U:
+                    p.append(draw.ruby_bolt("BC self-drilling screw #12-14x1-1/4 (BC-U)", front_x - lt, cor_yd - wdir * col, bz + row, IBC_BU_SCREW_L,
+                                            radius=scr_r, axis="x", color=C_BOLT, head="base", nut=None, spec="12-14x1-1/4"))
     # D-ring lashing holders — the 4 strap front ends, on the top tier's lower bar (the bottom tier carries no strap).
     # Yd positions clear of the corridor-end cleat legs (near leg 956–1046, far leg 1316–1406) so the
     # D-ring holders don't intersect them; the inner pair also sets where its strap crosses the top (IBC_LASH_RING_YD_IN).

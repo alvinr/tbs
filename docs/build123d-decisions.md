@@ -980,7 +980,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Checked:** the bar pushes with 1,893 N in the 0.8 g braking case without friction pads. It bows and bears on the plate's far end, 90mm out from the upright, so the plate pries at the screws. A screw holds about 5,690 N in the 3mm wall (by the usual thread pull-out formula). The worst of four screws sees 3,090 N, a safety factor of 1.8, under the project's target of 2. The worst of six sees 2,060 N: 2.8. With the pads it is 7.4.
 - **Also seen, today's welded bracket too:** the front plate starts to bend at that same load (safety factor 0.9 on bending, 2.2 on breaking; 2.4 on bending with the pads). The rule for the 0.8 g case is that nothing may break, so I recommend leaving the plate as it is. The frame report gives the weld a safety factor of 44 because it leaves out the 90mm; with it, 3.2 (E78).
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/88-tote-way-in.png`
-- **Now:** nothing changed.
+- **Now:** built. The screws sit in two columns 30mm apart and three rows 20mm apart, mark BC-U on the sheets. The load table in the frame report has the worst screw (2.8 without pads, 7.4 with) and the plate (2.2 on breaking). Weld W3 is gone from the weld map, and its number stays unused. The build order, the frame report and the manual's transport check say what goes on after the totes. The report has a short passage on swapping a tote.
 
 ### 89. Film fully back: the top corners meet the container's top side rail
 
@@ -1368,7 +1368,7 @@ The fixes belong on `tidy-up`.
 | E19 | `ibc-stacking-report.md:192` | Lists one flat washer under the end-wall bolt head; `parts.py:2352` has 1 plus 2 shims |
 | E20 | `generate_pinhole_water_panel.py:87` | Draws the walkway cantilever arms a second time in the water model |
 | E21 | `generate_ibc_frame_drawing.py:118`; `generate_corridor_water_panel.py:333` | The lash ring is drawn with guessed sizes, though its drawing is on file and the constants have the real ones |
-| E22 | `generate_ibc_frame_drawing.py:1069`, Sheet 9 note 3 | Say the bar is flush with the uprights; it stands ¼in proud |
+| E22 | `generate_ibc_frame_drawing.py:1069`, Sheet 9 note 3 | **Fixed with decision 88.** Said the bar is flush with the uprights; it stands ¼in proud |
 | E23 | `generate_ibc_frame_drawing.py:862`, `:1039` | The 500.8mm overall depth is labeled "450mm FRAME DEPTH" |
 | E24 | IBC Frame Sheets 2, 3, 5 | Leave out the split washer that the walkway-arm note calls for |
 | E25 | IBC Frame Sheet 7 | Prints "152.39999999999998×101.6 mm" |
@@ -1424,7 +1424,7 @@ The fixes belong on `tidy-up`.
 | E75 | `check_swing_sweep.py:35` | The swing check skips every part with TL or BL in its name, so the left film rails' wall seats and the left film corners were never tested. `src/cad/sweep.py` tests them: clear, 8.9mm at the closest |
 | E76 | `generate_electrical_model.py`, pull-switch loop | The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
 | E77 | `generate_film_plane_mechanism_model.py`, `labels()` | Four labels hang on U-joint parts that no longer exist, so they no longer show. The new model has three again, one of them for the rod end that replaced the U-joint; the fourth was about a bushing that is gone too |
-| E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | The front-bar bracket's weld is given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
+| E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | **Fixed with decision 88.** The front-bar bracket's weld was given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
 | E79 | `walkway_load.py`, walkway report load table | **Fixed with decision 85.** The outside plates' bending between two wall folds was not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
 | E80 | `generate_electrical_model.py:106`, white light cables | Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
 | E81 | `generate_electrical_model.py`, ceiling cables | The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |

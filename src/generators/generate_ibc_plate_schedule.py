@@ -24,14 +24,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle
 
+from tbs_constants import IBC_BAR_PACKER_T, IBC_BU_N, IBC_BU_SCREW_L
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SIDE_ANGLE_LEG, SP1_HOLE_IN, SP2_CLEAR_D, SP2_SCREW_HEAD_D, SMS14_CLR_D
 from tbs_constants import (IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_EDGE, IBC_ENDWALL_BOLT_DZ,
                            IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_L, IBC_ENDWALL_DRING_OFF,
                            LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W)
-from tbs_constants import (M12_D, M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_NYLOC_SS_AF, M12_NYLOC_SS_H,
-                           IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N,
-                           IBC_FRONT_BAR_T, IBC_WELD_LEG, FLOOR_BOLT_L, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_PLATE_T,
-                           CONTAINER_FLOOR_PLY_T)
+from tbs_constants import M12_D, M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_NYLOC_SS_AF, M12_NYLOC_SS_H, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N, IBC_FRONT_BAR_T, FLOOR_BOLT_L, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_PLATE_T, CONTAINER_FLOOR_PLY_T
 from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
                            IBC_FOOT_BOLT_N, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                            IBC_FRONT_FOOT_DX, DIAGRAM_DPI, FONT, BG, DIAGRAMS_DIR,
@@ -68,7 +66,7 @@ POCK_BP_HOLE_EDGE = cl.WH_EDGE   # WH holes on the inside plate, from each end (
 
 # Bar-end cleat — corridor end (BC-C). Matches the 3D model (generate_corridor_water_panel.tote_restraint): a
 # horizontal leg the bar sits on + a FRONT PLATE on the bar's −X face that runs on past the bar end across the
-# upright's whole front face, fillet-welded there along its top + bottom edges (W3). The bar drops into the L; 2
+# upright's whole front face, screwed there through a packer (BC-U). The bar drops into the L; 2
 # self-drillers through clearance holes in the front plate fix it to the bar's front wall only.
 CLEAT_LEG   = cl.CLEAT_LEN_C           # leg length ALONG the bar (Yd)
 CLEAT_FP    = cl.CLEAT_FP_LEN_C        # front-plate length: the leg + the upright width
@@ -267,7 +265,7 @@ def sheet2():
     ax.text(670, 405, "PLATE FABRICATION SCHEDULE — ANGLE BRACKETS", fontsize=12,
             fontweight="bold", ha="center", **FONT)
 
-    # ── PLATE 4 — BAR-END L-CLEAT (BC-C): leg under the bar + a front plate lapping onto the upright, welded there (W3) ──
+    # ── PLATE 4 — BAR-END L-CLEAT (BC-C): leg under the bar + a front plate lapping onto the upright, screwed there (BC-U) ──
     S = IBC_FRAME_RHS
     _panel(ax, 20, 40, 420, 340, "PLATE 4 — BAR-END L-CLEAT (BC-C)",
            f"A36 {fmt_in(CLEAT_T)} plate L · leg {fmt_mm(CLEAT_LEG)} + front plate {fmt_mm(CLEAT_FP)} · ×{_QTY['Bar-end L-cleat — corridor (BC-C)']}")
@@ -286,16 +284,26 @@ def sheet2():
     ax.text(cx - 6, cy + CLEAT_UP + 14, "END SECTION", fontsize=4.8, ha="left", color=C_DIM, **FONT, zorder=7)
     leader(ax, cx - IBC_BC_SCREW_HEAD_H, sz_ - IBC_BC_SCREW_HEAD_D / 2, cx - 26, cy + 6,
            "#12-14 × ¾in\nself-driller\n(BC-C)", fs=4.6, font=FONT, ha="right", va="center", color=C_DIM)
-    # FACE of the front plate — the upright lap on the LEFT (W3 top + bottom), the L leg to the right, 2 screw holes
+    # FACE of the front plate — the upright lap on the LEFT (6 holes, BC-U), the L leg to the right, 2 holes
     fx, fy = 235, 165
     ax.add_patch(Rectangle((fx, fy), CLEAT_FP, CLEAT_UP, fc="white", ec=C_OUT, lw=1.5, zorder=4))
     ax.plot([fx + S, fx + S], [fy, fy + CLEAT_UP], color=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=5)   # upright edge / bar end
-    for yy, va_ in ((fy + CLEAT_UP, "bottom"), (fy, "top")):                                          # W3 fillets along the lap's top + bottom edges
-        ax.plot([fx, fx + S], [yy, yy], color=C_OUT, lw=2.6, zorder=6, solid_capstyle="butt")
     hy_ = fy + CLEAT_T + SCREW_Z
     for sy_ in cl.SCREW_YD_C:
         _hole(ax, fx + S + sy_, hy_, cl.SCREW_CLR, cl=6)
-    ax.text(fx + S / 2, fy + CLEAT_UP / 2, "upright\nlap", fontsize=4.4, ha="center", va="center", color=C_DIM, **FONT, zorder=6)
+    ux, uz = [fx + S - o for o in reversed(cl.SCREW_YD_U)], [fy + CLEAT_T + o for o in cl.SCREW_Z_U]
+    for x_ in ux:
+        for y_ in uz:
+            _hole(ax, x_, y_, cl.SCREW_CLR, cl=5)
+    row, col_a, col_b = fy - 32, fx - 14, fx - 30                          # the dimension lines, below and left of the plate
+    for x0_, x1_ in ((fx, ux[0]), (ux[0], ux[1])):
+        draw_dim_h(ax, x0_, x1_, row, fmt_mm(x1_ - x0_), fs=4.4, font=FONT, above=False)
+    for x_ in ux:
+        ax.plot([x_, x_], [uz[0], row], **_WIT)
+    draw_dim_v(ax, col_a, uz[0], uz[-1], f"2 × {fmt_mm(uz[1] - uz[0])}", fs=5.2, font=FONT)
+    draw_dim_v(ax, col_b, fy, uz[0], fmt_mm(uz[0] - fy), fs=4.4, font=FONT)
+    for y_ in uz:
+        ax.plot([col_b, ux[0]], [y_, y_], **_WIT)
     draw_dim_h(ax, fx, fx + CLEAT_FP, fy + CLEAT_UP + 30, fmt_mm(CLEAT_FP), fs=6, font=FONT)
     draw_dim_h(ax, fx, fx + S, fy + CLEAT_UP + 12, fmt_stock(S), fs=5.2, font=FONT)
     for sy_ in cl.SCREW_YD_C:
@@ -305,25 +313,28 @@ def sheet2():
     draw_dim_v(ax, fx + CLEAT_FP + 16, fy, fy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=5.5, font=FONT)
     draw_dim_v(ax, fx + CLEAT_FP + 40, fy + CLEAT_T, hy_, fmt_mm(SCREW_Z), fs=5.2, font=FONT)        # holes up from the bar seat
     ax.plot([fx + CLEAT_FP, fx + CLEAT_FP + 40], [fy + CLEAT_T, fy + CLEAT_T], **_WIT)
-    ax.text(fx + CLEAT_FP / 2, fy - 43, "front plate — face (W3 = heavy edges)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(fx + CLEAT_FP / 2 + 8, fy - 52, "front plate — face (dashed: upright edge)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     # PLAN VIEW (top-down) — FAR column (−Yd along +x, X depth along +y → seen from above); the near-column cleat mirrors it
     px0, pyb = 70, 62
-    ax.add_patch(Rectangle((px0 + CLEAT_LEG, pyb + CLEAT_T), S, S, fc="none", ec=C_OUT, ls=(0, (4, 2)), alpha=0.5, lw=1.0, zorder=4))     # upright (corridor end)
-    ax.text(px0 + CLEAT_LEG + S / 2, pyb + CLEAT_T + S / 2, "upright", fontsize=4.2, ha="center", va="center", color=C_DIM, **FONT, zorder=7)
+    pk_y = pyb + CLEAT_T
+    up_y = pk_y + IBC_BAR_PACKER_T
+    ax.add_patch(Rectangle((px0 + CLEAT_LEG, pk_y), S, IBC_BAR_PACKER_T, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=6))                        # packer
+    ax.add_patch(Rectangle((px0 + CLEAT_LEG, up_y), S, S, fc="none", ec=C_OUT, ls=(0, (4, 2)), alpha=0.5, lw=1.0, zorder=4))     # upright (corridor end)
+    ax.text(px0 + CLEAT_LEG + S / 2, up_y + S * 0.75, "upright", fontsize=4.2, ha="center", va="center", color=C_DIM, **FONT, zorder=7)
     ax.add_patch(Rectangle((px0, pyb + CLEAT_T), CLEAT_LEG, barW, fc="none", ec=C_OUT, ls=(0, (4, 2)), alpha=0.35, lw=1.0, zorder=5))   # bar on the leg
     ax.add_patch(Rectangle((px0, pyb), CLEAT_FP, CLEAT_T, fc="white", ec=C_OUT, lw=1.2, zorder=6))                       # front plate: L length + the upright lap
-    for sy_ in cl.SCREW_YD_C:
-        sxp = px0 + CLEAT_LEG - sy_
-        ax.add_patch(Rectangle((sxp - IBC_BC_SCREW_D / 2, pyb), IBC_BC_SCREW_D, IBC_BC_SCREW_L, fc=C_SHANK, ec=C_OUT, lw=0.6, zorder=8))
+    for sy_, L_ in [(-o, IBC_BC_SCREW_L) for o in cl.SCREW_YD_C] + [(o, IBC_BU_SCREW_L) for o in cl.SCREW_YD_U]:
+        sxp = px0 + CLEAT_LEG + sy_
+        ax.add_patch(Rectangle((sxp - IBC_BC_SCREW_D / 2, pyb), IBC_BC_SCREW_D, L_, fc=C_SHANK, ec=C_OUT, lw=0.6, zorder=8))
         ax.add_patch(Rectangle((sxp - IBC_BC_SCREW_HEAD_D / 2, pyb - IBC_BC_SCREW_HEAD_H), IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H,
                                fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=9))
     ax.text(px0 - 2, pyb + CLEAT_T / 2, "front\nplate", fontsize=4.0, ha="right", va="center", color=C_DIM, **FONT, zorder=7)
-    ax.text(px0 + CLEAT_FP + 10, pyb + S / 2 - 6, "PLAN (top-down), FAR column\n(near column = mirror) — the front\nplate laps the upright face (W3);\n2 self-drillers into the bar's\nfront wall, none through it",
+    ax.text(px0 + CLEAT_FP + 10, pyb + S / 2 - 6, "PLAN (top-down), FAR column\n(near column = mirror) — the front\nplate is screwed to the upright\n(BC-U) and to the bar's front\nwall (BC-C), none through it",
             fontsize=4.0, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
     _specbox(ax, 40, 318, [f"bar {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)} drops into the L;",
                            f"{IBC_BC_SCREW_N}× 15/64in (Ø{cl.SCREW_CLR:.1f}, #12 clearance) in the front plate, bar mid-height;",
-                           f"W3: {IBC_WELD_LEG['W3']}mm fillet, top + bottom edges × {fmt_stock(S)} on the upright face",
-                           "end section (L) · front-plate face (R) · plan (below)"])
+                           f"{IBC_BU_N}× more on the upright, through the packer too (BC-U);",
+                           f"BC-U screws #12-14 × {fmt_in(IBC_BU_SCREW_L)}; plan view below"])
 
     # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16in angle, 1× #14 clearance hole) ──
     _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16in angle · {fmt_mm(TAB_H)} long · ×{_QTY['Rear-panel bracket (RP)']}")
@@ -376,7 +387,7 @@ def sheet2():
     draw_notes(ax, [
         "NOTES:",
         f"1. Holes: Plate 4 Ø{cl.SCREW_CLR:g} (#12 self-drillers), Plate 5 {fmt_dia(TAB_HOLE_D)} (#14 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head, SP1) and 2× {fmt_dia(SP2_CLEAR_D)} + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
-        "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 front plate welds to the upright's front face, top + bottom edges (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
+        "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 front plate screws to the upright's front face through its packer, after the totes are in (BC-U; the packer takes the same 6 holes); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
     ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860)
 
     title_block(ax, f"PLATE SHEET 2 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",

@@ -687,7 +687,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.51 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.52 — Pull each **battery strap** tight at its cam buckle, one round each pack.
 - [ ] 5.5.53 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
-- [ ] 5.5.54 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] 5.5.54 — Check every **self-drilling screw** in the front-bar cleats is seated: 2 into the bar at each of the 16 cleats, 6 into the upright at each of the 8 corridor ends ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
 - [ ] 5.5.55 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
 - [ ] 5.5.56 — Tighten the 4 strap **ratchets** at the front rings.
 - [ ] 5.5.57 — Re-check their tension after the first 50 km.
@@ -765,7 +765,8 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Annually | Inspect frame welds (all joints) for fatigue cracking |
 | Annually | Touch up the frame's powder coat where chipped or rusted (7776830 flat-black aerosol) |
 | Every 6 months | Inspect the friction pads (3 under each tote pallet runner) for tears, or pads crept out from under the runner |
-| Annually | Check the 2 self-drilling screws in each front-bar cleat are seated and tight |
+| Annually | Check the self-drilling screws in the front-bar cleats are seated and tight: 2 into each bar end, 6 into the upright at each corridor end |
+| As needed | To swap a tote, take its front bars, cleats and wall hangers off first ([IBC Stacking Report §3.8](ibc-stacking-report.md#38-assembly-weld-sequence)) |
 | Annually | Inspect the wall-hanger bolts and the upright floor-anchor bolts for loosening; re-torque to the [IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication) schedule |
 | Annually | Flush all internal pipes with clean water; inspect for biofilm |
 | As needed | Replace camlock gaskets if leaking |

@@ -29,11 +29,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from tbs_constants import SP1_HOLE_IN, STEEL_ANGLE_T, IBC_FRONT_RAIL_H  # noqa: E402
-from ibc_frame_cutlist import SIDE_BRK_H  # noqa: E402
+from ibc_frame_cutlist import SIDE_BRK_H, SCREW_YD_U  # noqa: E402
 from tbs_constants import (STRAP_WLL_LB, STRAP_ASSY_WLL_LB, DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
                            CONTAINER_CORRUGATION_DEPTH,
                            IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T,
-                           IBC_FRONT_BAR_N_PER_TIER, IBC_WELD_LEG, IBC_BC_SCREW_N,
+                           IBC_FRONT_BAR_N_PER_TIER, IBC_WELD_LEG, IBC_BC_SCREW_N, IBC_BC_SCREW_D, IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BU_N, IBC_BU_ROWS,
                            RWK_ARM_W, RWK_AH, RWK_X_UP, RWK_X_L, RWK_BEARER_W,
                            RWK_BEARER_XS, RWK_UP_YDS, RWK_ARM_BOT, RWK_ARM_TOP, RWK_HL_TIP, RWK_HL_POST,
                            RWK_J6_BOLT_ZS, C_WID, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BOLT_DZ,
@@ -77,9 +77,12 @@ WALL_T     = 1.6      # container corrugated side-wall sheet thickness (mm)
 # M12 fasteners (coarse 1.75): tensile stress area
 AS_M12   = 84.3       # mm^2
 N_HANGER_BOLTS = 2    # M12x75 Gr.8.8 per wall hanger (one identical hanger per bar)
-# Bar -> upright (BC-C): the bar bears forward on the L-cleat's front plate, which is fillet-welded to the upright's
-# front face along its top + bottom edges (W3, 2 × the upright width). The self-drillers only keep the bar in the L.
-W3_LEN = 2 * IBC_FRAME_RHS   # mm of W3 fillet per joint
+# Bar -> upright (BC-U): the bar bows and bears on the wall end of the L-cleat's front plate, CLEAT_LEN out from the
+# upright, so the plate pries about the upright's corridor edge and the screw column nearest the bar pulls hardest.
+# Pull-out of one self-driller in the upright's wall: 0.85·t·d·Fu (AISI S100 J4.4.1).
+BU_COLS = sorted(IBC_FRAME_RHS - y for y in SCREW_YD_U)          # the two screw columns, from the edge the plate pries about
+BU_PULL_PER_N = (IBC_FRAME_RHS + IBC_BC_CLEAT_LEN) * BU_COLS[-1] / (IBC_BU_ROWS * sum(d * d for d in BU_COLS))
+BU_CAP = 0.85 * IBC_FRAME_T * IBC_BC_SCREW_D * 400.0
 FUB_88   = 800.0      # Gr.8.8 ultimate (MPa)
 
 # Lashing (per stack)
@@ -130,10 +133,11 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
     bear_cap = N_HANGER_BOLTS * FU_MILD * 12.0 * WALL_T
     sf_wall_bear = bear_cap / r_wall if r_wall else float("inf")
 
-    # 3. Front-bar -> upright cleat: the front plate's W3 fillets in shear (per-bar upright-end reaction)
+    # 3. Front-bar -> upright cleat: the worst BC-U screw in pull-out, and the front plate bending at the upright's edge
     r_upr = bc_fwd / (2.0 * n_bars_per_tote)
-    cleat_cap = fillet_cap(IBC_WELD_LEG["W3"], W3_LEN)
-    sf_cleat = cleat_cap / r_upr if r_upr else float("inf")
+    pull = r_upr * BU_PULL_PER_N
+    z_fp = (bar[1] + IBC_BC_CLEAT_T) * IBC_BC_CLEAT_T ** 2 / 6      # the front plate's own section; the leg under the bar is not counted
+    m_fp = r_upr * IBC_BC_CLEAT_LEN
 
     # 4. Tiedown straps over the stack, side to side: aggregate WLL vs 1/2 the tote weight (393.106(d))
     sf_strap = (n_straps * ASSY_WLL_N) / (TIEDOWN_FRAC * m * G)
@@ -143,7 +147,9 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
         "bar": (m_dem, m_cap, sf_bar),
         "hanger_bolt": (r_wall, bolt_shear_cap(FUB_88, N_HANGER_BOLTS), sf_hanger_bolt),
         "wall_bear": (r_wall, bear_cap, sf_wall_bear),
-        "cleat": (r_upr, cleat_cap, sf_cleat),
+        "cleat": (pull, BU_CAP, BU_CAP / pull if pull else float("inf")),
+        "plate": (m_fp / 1e3, z_fp * 1.5 * FU_MILD / 1e3, z_fp * 1.5 * FU_MILD / m_fp if m_fp else float("inf")),
+        "plate_yield_sf": z_fp * FY_A36 / m_fp if m_fp else float("inf"),
         "strap": (TIEDOWN_FRAC * m * G, n_straps * ASSY_WLL_N, sf_strap),
     }
 
@@ -166,7 +172,8 @@ def _fmt(r):
     row(f"front bar bending (Z={z:.0f}mm3, wk)", r["bar"], "Nm")
     row("wall-hanger bolts (2x M12x75 8.8)", r["hanger_bolt"], "N")
     row("wall bearing (1.6mm, 2 holes)", r["wall_bear"], "N")
-    row(f"bar->upright cleat (W3 2x{fmt_num(IBC_FRAME_RHS)}mm)", r["cleat"], "N")
+    row(f"bar->upright cleat, worst of {IBC_BU_N} BC-U", r["cleat"], "N")
+    row("cleat front plate, breaking", r["plate"], "Nm")
     row("tiedown straps (393.106(d))", r["strap"], "N")
     return "\n".join(lines)
 
@@ -183,18 +190,15 @@ def fillet_cap(leg_mm, length_mm):
 
 
 def weld_results():
-    """W4 lashing ring -> front bar (one strap's WLL; ~110mm fillet around the ring base) and W3 bar-end cleat front
-    plate -> upright front face (per-bar reaction BC/4, loaded, bare; top + bottom fillets across the upright width):
-    (demand N, capacity N) each."""
-    cleat_dem = blocking_force_mu(M_LOADED, CX_FWD, MU) / (2.0 * IBC_FRONT_BAR_N_PER_TIER)
-    return {"W4": (STRAP_WLL_N, fillet_cap(IBC_WELD_LEG["W4"], 110)), "W3": (cleat_dem, fillet_cap(IBC_WELD_LEG["W3"], W3_LEN))}
+    """W4 lashing ring -> front bar (one strap's WLL; ~110mm fillet around the ring base): (demand N, capacity N)."""
+    return {"W4": (STRAP_WLL_N, fillet_cap(IBC_WELD_LEG["W4"], 110))}
 
 
 def corner_weld_results():
     """W1 / W2 / W9 where a rail or foot plate meets an upright: only the edges that make a corner take a fillet, the flush
     ones a flare-groove weld that is not counted. Each is checked on ONE corner fillet alone against the whole forward
     reaction of a front upright (its 2 bars per tier × 2 tiers, one end each): {mark: (demand N, capacity N)}."""
-    dem = 2 * IBC_FRONT_BAR_N_PER_TIER * weld_results()["W3"][0]
+    dem = blocking_force_mu(M_LOADED, CX_FWD, MU)      # 2 × bars per tier × a quarter of the tote's thrust each
     return {m: (dem, fillet_cap(IBC_WELD_LEG[m], L)) for m, L in (("W1", IBC_FRAME_RHS), ("W2", IBC_FRAME_RHS), ("W9", IBC_FRONT_RAIL_H))}
 
 
@@ -211,10 +215,8 @@ def weld_schedule():
              f"  {'weld':<40}{'leg':>6}{'demand':>10}{'cap':>10}{'SF':>7}"]
     w = weld_results()
     ring_dem, ring_cap = w["W4"]
-    w4, w3 = IBC_WELD_LEG["W4"], IBC_WELD_LEG["W3"]
+    w4 = IBC_WELD_LEG["W4"]
     lines.append(f"  {f'W4 lashing ring->bar ({w4}mm, all-around)':<40}{f'{w4}mm':>6}{ring_dem:>9.0f}{ring_cap:>9.0f}{ring_cap/ring_dem:>7.1f}")
-    cleat_dem, cleat_cap = w["W3"]
-    lines.append(f"  {f'W3 front plate->upright (2x{fmt_num(IBC_FRAME_RHS)}mm)':<40}{f'{w3}mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
     lines.append(f"  BC-C/BC-W: {IBC_BC_SCREW_N}x #12-14 self-drillers per joint hold the bar in the L (no thrust path).")
     L = IBC_WELD_LEG
     for m, (d, c) in corner_weld_results().items():
@@ -536,7 +538,7 @@ def render_png(path=None):
         (f"   … same bars, WLL case ({CX_FWD_WLL} g, no mat)", f"{rLw['bar'][0]:,.0f} N·m", f"{rLw['bar'][1]:,.0f} N·m", rLw['bar'][2], ""),
         ("Wall-hanger bolts WH (2× M12×75, shear)",      f"{rL['hanger_bolt'][0]:,.0f} N", f"{rL['hanger_bolt'][1]:,.0f} N", rL['hanger_bolt'][2], ""),
         ("Corrugated-wall bearing (backing plate)",      f"{rL['wall_bear'][0]:,.0f} N", f"{rL['wall_bear'][1]:,.0f} N", rL['wall_bear'][2], ""),
-        (f"Corridor cleat BC-C (W3 2× {fmt_num(IBC_FRAME_RHS)}mm fillet)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
+        (f"Corridor cleat BC-U (worst of {IBC_BU_N} screws, pull-out)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
         ("2× 2\" straps vs ½ tote weight (393.106(d))",   f"{rL['strap'][0]:,.0f} N", f"{rL['strap'][1]:,.0f} N", rL['strap'][2], ""),
         ("Walkway-arm end-plate CJ (service, +1 kN)",    f"{m_conn:,.0f} N·m", f"{endplate_cap:,.0f} N", sf_endplate, "svc"),
         ("Front upright bending (service)",              f"{m_conn:,.0f} N·m", "—", sf_upr, "svc"),
@@ -607,7 +609,8 @@ def _transport_table():
         f"| Front retaining bar — WLL case ({CX_FWD_WLL} g) | {rLw['bar'][0]:,.0f} N·m | {rLw['bar'][1]:,.0f} N·m | {rLw['bar'][2]:.2f} | — |",
         f"| Wall-hanger bolts ({N_HANGER_BOLTS} × M12×75 Gr.8.8 per bar) | {rL['hanger_bolt'][0]:,.0f} N | {_sig(rL['hanger_bolt'][1])} N | {_sf(rL['hanger_bolt'][2])} | — |",
         f"| Wall bearing ({wh_plate} plate, {WALL_T}mm wall, {N_HANGER_BOLTS} holes) | {rL['wall_bear'][0]:,.0f} N | {_sig(rL['wall_bear'][1])} N | {_sf(rL['wall_bear'][2])} | — |",
-        f"| Bar → upright cleat (front plate W3, 2 × {fmt_num(IBC_FRAME_RHS)}mm × {IBC_WELD_LEG['W3']}mm fillet) | {rL['cleat'][0]:,.0f} N | {_sig(rL['cleat'][1])} N | {_sf(rL['cleat'][2])} | — |",
+        f"| Bar → upright cleat (worst of {IBC_BU_N} screws BC-U, pull-out of the {IBC_FRAME_T:.0f}mm wall) | {rL['cleat'][0]:,.0f} N | {_sig(rL['cleat'][1])} N | {_sf(rL['cleat'][2])} | {_sf(rLm['cleat'][2])} |",
+        f"| Cleat front plate — bending at the upright's edge, breaking | {rL['plate'][0]:,.0f} N·m | {rL['plate'][1]:,.0f} N·m | {_sf(rL['plate'][2])} | {_sf(rLm['plate'][2])} |",
         f"| Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | {rL['strap'][0]:,.0f} N | {_sig(rL['strap'][1])} N | {_sf(rL['strap'][2])} | — |",
     ]
     return "\n".join(rows)
@@ -620,7 +623,7 @@ def report_values():
     rLm = compute(M_LOADED, "loaded+mat", mu=MU_MAT, n_bars_per_tote=n, n_straps=2)
     rD = compute(M_DRAINED, "drained", n_bars_per_tote=n, n_straps=2)
     r1 = compute(M_LOADED, "one bar", n_bars_per_tote=1)
-    down = ("hanger_bolt", "wall_bear", "cleat", "strap")
+    down = ("hanger_bolt", "wall_bear", "cleat", "plate", "strap")
     svc, nt, bm, w = service_results(), notch_results(), beam_results(), weld_results()
     return {
         "transport_table": "\n" + _transport_table() + "\n",
@@ -640,8 +643,9 @@ def report_values():
         "notch_post_sf": f"{nt['sf_post']:.1f}",
         "beam_sf": f"{bm['sf']:.1f}",
         "beam_defl_mm": f"{bm['defl']:.1f}",
-        "w3_demand_kn": f"{w['W3'][0] / 1000:.1f}",
-        "w3_sf": f"{w['W3'][1] / w['W3'][0]:.0f}",
+        "bar_end_n": f"{rL['hanger_bolt'][0]:,.0f}",
+        "plate_yield_sf": f"{rL['plate_yield_sf']:.1f}",
+        "plate_yield_mat_sf": f"{rLm['plate_yield_sf']:.1f}",
         **{f"{m.lower()}_sf": f"{c / d:.1f}" for m, (d, c) in corner_weld_results().items()},
         "corner_weld_demand_kn": f"{corner_weld_results()['W1'][0] / 1000:.1f}",
         "side_brk_sf": f"{side_bracket_results()[2]:.1f}",

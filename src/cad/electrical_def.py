@@ -228,7 +228,7 @@ def pan(on_wall=True):
 
 COVERED = (r"EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5)|Relay [DF] (tab (packer|screw)|M5 washer)")
-PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood"
+PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod "
 
 
 def joined(got):

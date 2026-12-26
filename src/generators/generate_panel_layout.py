@@ -44,7 +44,7 @@ from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FIT
 from tbs_constants import PWP_STUD_X, PWP_STUD_Z, WALL_STUD_D, WALL_STUD_L, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD
 from tbs_constants import PWP_JOINT_X, ACC_BODY_H, HOSE_CLAMP_BAND_W, HOSE_CLAMP_BAND_T
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
-from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
+from tbs_constants import CPANEL_CORNER_CUT, CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
 from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
 from tbs_constants import FILTER_STANDOFF_T, FILTER_STANDOFF_H, FILTER_EAR_T, FILTER_EAR_H, BB_CAP_OD
 from tbs_constants import FILTER_SCREW_L, FILTER_SCREW_TIP_IN, TEENUT_M6_L, TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH
@@ -534,7 +534,7 @@ def draw_corridor_panel():
         "CORRIDOR PLUMBING PANEL — IBC PLUMBING CORRIDOR:",
         f"1. Rear panel: {fmt_mm(PANEL_T)} exterior ply, {fmt_mm(PANEL_W)} × {fmt_mm(PANEL_H)}, recessed between the"
         f" deep-box frame's rear uprights — front face X={fmt_num(CPANEL_X)}, Yd={fmt_num(CPANEL_YD)}–{fmt_num(CPANEL_YD + PANEL_W)},"
-        f" Z={fmt_num(CPANEL_Z0)}–{fmt_num(CPANEL_Z1)} AFF; screwed to the frame's angle brackets.",
+        f" Z={fmt_num(CPANEL_Z0)}–{fmt_num(CPANEL_Z1)} AFF; screwed to the frame's angle brackets. Both bottom corners cut {fmt_mm(CPANEL_CORNER_CUT)} × 45°, clear of the frame's welds.",
         f"2. Pump shirt: {fmt_mm(PANEL_T)} exterior ply, {fmt_mm(PANEL_W)} × {fmt_mm(SHIRT_H)}, front face X={fmt_num(CPANEL_SHIRT_X)},"
         f" Z={fmt_num(CPANEL_SHIRT_Z0)}–{fmt_num(CPANEL_SHIRT_Z1)}; tied to the rear panel by {cwp.SHIRT_CLEAT_PLIES}-ply spacer blocks"
         f" ({fmt_mm(CPANEL_X - CPANEL_SHIRT_X - PANEL_T)} cable chase). Its top stops under Fan A's baffle duct.",

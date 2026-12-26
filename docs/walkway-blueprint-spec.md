@@ -105,8 +105,8 @@ confirms "saved + uploaded" for every re-sent model. Only then start Phase 1.
   sheet 1 label reconciled.
 - [x] **Add the un-parametrized blueprint dimensions as constants.** DONE + scoped (Phase 1.2, commit
   `c01542cd`):
-  - **Promoted** (were duplicated in the model + diagram): reinforcing-plate blanks (`WALKWAY_REINF_W/H/T`
-    100/180/6 std, `_W_WIDE/_H_WIDE` 120/220), gusset reach (`WALKWAY_GUSSET_REACH` 70), wall-bolt edge
+  - **Promoted** (were duplicated in the model + diagram): reinforcing plates (`WALKWAY_REINF_*`,
+    `walkway_reinf_size()`), gusset reach (`WALKWAY_GUSSET_REACH` 70), wall-bolt edge
     distances. **Standard** bracket = `WALKWAY_BRACKET_BOLT_DX` **27** (Sheet 2 View B; 23mm edge on the
     100mm plate); **widened** bracket = `WALKWAY_BRACKET_BOLT_DX_WIDE` **32** (Sheet 7 View B; 120mm plate).
     `_BOLT_Z_LO` 42 / `_LO_WIDE` 35. The 3D model had drifted to ±32 for BOTH — corrected in Phase 1.3 to

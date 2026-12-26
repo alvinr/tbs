@@ -20,7 +20,7 @@ docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 from tbs_constants import EP_FACE_YD, BA_FRONT_YD
 from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
-from tbs_constants import WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_FLUSH_T, WALKWAY_REINF_PAIR_W
+from tbs_constants import walkway_reinf_plates
 from tbs_constants import PROC_TRAY_PAN_KG, PROC_TRAY_PAN_AREA_M2, PROC_TRAY_PANEL_N, PROC_TRAY_SHEET_T, SS304_RHO_KG_M3
 import os
 import math
@@ -226,10 +226,8 @@ def _walkway_near_far_weight():
     bracket_vol = (0.5 * 0.150 * 0.300 + 0.150 * 0.100) * 0.008  # m³
     bracket_kg = bracket_vol * RHO_STEEL  # ≈ 2.7 kg per bracket
     total_bracket_kg = n_brackets * bracket_kg
-    # Exterior reinforcing plate behind each bracket (WW4, one blank for standard + widened)
-    reinf_kg = WALKWAY_REINF_W * WALKWAY_REINF_H * WALKWAY_REINF_T / 1e9 * RHO_STEEL
-    total_bracket_kg += n_brackets * reinf_kg
-    total_bracket_kg += 2 * WALKWAY_REINF_PAIR_W * WALKWAY_REINF_H * (WALKWAY_REINF_FLUSH_T - WALKWAY_REINF_T) / 1e9 * RHO_STEEL   # the two behind the cargo doors
+    # Exterior reinforcing plates (WW4), averaged over the two walls
+    total_bracket_kg += sum((x1 - x0) * t * h for _, x0, x1, t, h in walkway_reinf_plates()) / 2 / 1e9 * RHO_STEEL
     # Grating
     grate_area = (walkway_length / 1000) * (WALKWAY_W / 1000)  # m²
     grate_kg = grate_area * GRATING_KG_PER_M2

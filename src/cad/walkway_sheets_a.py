@@ -133,7 +133,7 @@ def sheet2():
     v.lead(-1, 226, 118, 398, f"CORRUGATED WALL — ONE {fmt_mm(D.SHEET)}\nCORTEN SHEET (OUTER CRESTS\nOUT OF PLANE)", **c)
     v.lead(-14, hi + t.WALL_SLEEVE_OD / 2 - 1, 118, 377, f"CRUSH SLEEVE {fmt_stock(t.WALL_SLEEVE_OD)} OD DOM,\n{fmt_dia(t.WALL_SLEEVE_ID)} BORE, ×≈{fmt_mm(round(t.WALL_SLEEVE_L))}\n— CUT TO MEASURED DEPTH", **c)
     v.lead(-corr - rt - 14, hi, 92, 336, f"1× M12×{N.M12_BOLT_L}\nAT Z={hi}\n(ON GUSSET CL\nIN X — SHEET 11);\nNUT SIDE: FLAT +\nSPLIT LOCK + NUT", **c)
-    v.lead(-corr - rt, 112, 92, 282, f"REINFORCING PLATE\n{t.WALKWAY_REINF_W}×{t.WALKWAY_REINF_H}×{fmt_in(rt)}\n(EXTERIOR; {fmt_in(t.WALKWAY_REINF_FLUSH_T)}\nBEHIND CARGO DOORS)\nWW4 {WW['WW4'].split(',')[0]}", **c | {"color": "#A06010"})
+    v.lead(-corr - rt, 112, 92, 282, f"REINFORCING PLATE\n{fmt_mm(t.WALKWAY_REINF_W)}\n× {fmt_in(t.WALKWAY_REINF_H)} × {fmt_in(rt)}\n(EXTERIOR)\nWW4 {WW['WW4'].split(',')[0]}", **c | {"color": "#A06010"})
     v.lead(-corr - rt - 14, lo, 92, 232, f"WF1 · 2× M12×{N.M12_BOLT_L}\nGr 8.8 + 3 WASHERS\nAT Z={lo}\n(STRADDLE GUSSET\nIN X — SHEET 11;\nTURNED INTO THE CUT)", **c)
     # over the deck
     e = dict(fs=6.4, bbox=dict(fc="white", ec="none", pad=1))

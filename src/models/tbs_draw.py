@@ -514,13 +514,13 @@ M12_NUT_KIT = dict(nut_spec="90591A181", washer_spec="91166A290", lock_spec="912
 
 
 def wall_bolt_spec(flush):
-    """The M12 wall bolt: head flush in the outside plate behind a folded cargo door, else a hex head on 1 + 2 shim washers."""
+    """The M12 wall bolt: head flush in the outside plate behind a folded cargo door, else a hex head."""
     return "91263A945" if flush else "91280A734"
 
 
-def wall_bolt(flush):
-    """The M12 wall bolt's ruby_bolt keywords, less the bolt itself (wall_bolt_spec)."""
-    return dict(washers=(0, 1) if flush else (3, 1), **M12_NUT_KIT)
+def wall_bolt(flush, shims=2):
+    """The M12 wall bolt's ruby_bolt keywords, less the bolt itself (wall_bolt_spec): a washer and the shims under a hex head."""
+    return dict(washers=(0, 1) if flush else (1 + shims, 1), **M12_NUT_KIT)
 
 
 def _ruby_bolt_spec(name, x, y, z, length, axis, color, head, nut, mute, spec, grip, nut_spec, washer_spec,

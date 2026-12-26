@@ -1,6 +1,6 @@
-routing-sources-sha: dc1ee0c28c24
+routing-sources-sha: 8e0509de2993
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=3066 solids=2629  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3066 solids=2565  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -24,7 +24,7 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1780 and their 1101 bends, against 10558 parts
+pipes and cables tested=1780 and their 1101 bends, against 10494 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
 parts tested against each other=2588

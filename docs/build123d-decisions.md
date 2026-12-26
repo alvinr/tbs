@@ -80,6 +80,9 @@ Each has a before/after picture; the path is under *Details*.
 | 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows and a cover plate over the opening; two of the four pipes stay level into the corridor | |
 | 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | |
 | 99 | E-stops: the drawings disagree on how they work, and solar and shore power stay on after one is pressed | Two push-to-make contacts side by side, with the two fuses the maker asks for; move both charge wires to the battery side of the contactor | |
+| 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | |
+| 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | |
+| 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | |
 
 ### Adopting build123d
 
@@ -932,7 +935,10 @@ Each has a before/after picture; the path is under *Details*.
   - **What the model assumes:** the plate alone carries the pull. The 1.6mm wall sheet helps by 4 to 10%, which is not counted. The plate rests on the flat outer folds, which push but do not pull, and is held by its stitch welds. The bolt holes and countersinks are cut out. Stress is averaged over a patch one plate thickness wide, on A36 steel at 250MPa.
   - **How sure it is:** a finer grid moves the results by 1 to 2%. The distance between the folds matters most. If the folds are 246mm apart instead of 206mm, the three plates still reach 2.2, 3.0 and 2.8. With 3/8in × 203mm behind the widened brackets it would fall to 1.4, which is why I don't recommend that. The folds are measured at checkpoint 2, before cutting.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/85-walkway-welds.png` (A, B and C) and `85-outside-plates.png` in the same folder (G).
-- **Now:** nothing changed yet.
+- **Now:** built, except C. A, B, D, E and F are as recommended, and the solid check no longer finds any weld in a neighbor.
+  - **C does not fit.** Moved 10mm off the wall, the near end beam meets four pipes. It stays as it was; decision 101 has the choices.
+  - **G:** the plates are 7 × 3/8 × 8in, 4 × 1/2 × 8in and 1 × 3/8 × 10in flat bar. The check now sits in the walkway report. Modeled on the whole plate as cut, the standard plate comes out at 2.7, not 2.8; the others are as above. With the folds 246mm apart: 2.1, 3.0 and 2.9.
+  - **Parts list:** plates $396 to $492. 32 fewer shim washers, so one pack less.
 
 ### 86. Upper totes: the cages meet the container's corner castings
 
@@ -1319,6 +1325,19 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/100-shore-cable.png`
 - **Now:** nothing built. Report 7.6 and the safety report say what is true of today's design.
 
+### 101. The near end beam of the right walkway, and four pipes
+
+- **Problem:** The right walkway's near end beam runs 7.9mm into its wall plate (E73). In 85 C you agreed to start it 10mm off the wall. When I built that, its other side ran 7.5mm into the Blue trunk's elbow and 2mm into the elbows of three more lines (SV-01 to DV-01, DV-02 waste, P-02 to ACC-02). I should have checked the pipes before proposing it.
+- **Real or drawing:** Real. The steel cannot be welded up as drawn today, and cannot be moved as agreed.
+- **Choices:**
+    - **(a) A narrower beam, here only:** 1 × 1 × 0.120in square tube instead of 2 × 1in, 10mm off the wall. The nearest pipe is then 18mm away. The top stays level with the other beams.
+    - (b) Keep the 2 × 1in beam and cut a 22 × 27mm corner out of the wall plate. The beam starts 3mm off the wall, and the trunk's elbow is 2.5mm away.
+    - (c) Move the four pipes 10mm further from the wall. It moves their clips, elbows and the riser holes in the deck.
+- **Recommendation:** (a). It is 143mm of tube, and nothing else changes. With 300 lb on its middle the tube bends at 26MPa, a tenth of what the steel takes. The deck still rests on 25mm of it.
+- **To buy for (a):** 143mm of 1 × 1 × 0.120in A500 or A513 steel square tube, 1 piece. Zoro sells [6ft for $38.59](https://www.zoro.com/zoro-select-carbonsteelsquaretube-6ft-l-1in-w-htsq11120-72/i/G914563353/). Decision 86 needs a short piece of the same tube, so one length does both.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/101-near-end-beam.png`
+- **Now:** the beam is as before, 7.9mm into the plate. Nothing changed.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1400,13 +1419,13 @@ The fixes belong on `tidy-up`.
 | E70 | Electrical plywood | Called sheet D in some places and sheet E in others |
 | E71 | Walkway load check (`walkway_load.py:58`) | **Fixed with decision 50.** The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
 | E72 | `tbs_constants.py:1348` | **Fixed with decision 52.** Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
-| E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved |
+| E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved. The end beam: decision 101 |
 | E74 | `parts.py`, J5 screw | **Fixed with decision 22.** Said the 10mm screw ends flush with the frame; it stands 1.0mm past it |
 | E75 | `check_swing_sweep.py:35` | The swing check skips every part with TL or BL in its name, so the left film rails' wall seats and the left film corners were never tested. `src/cad/sweep.py` tests them: clear, 8.9mm at the closest |
 | E76 | `generate_electrical_model.py`, pull-switch loop | The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
 | E77 | `generate_film_plane_mechanism_model.py`, `labels()` | Four labels hang on U-joint parts that no longer exist, so they no longer show. The new model has three again, one of them for the rod end that replaced the U-joint; the fourth was about a bushing that is gone too |
 | E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | The front-bar bracket's weld is given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
-| E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
+| E79 | `walkway_load.py`, walkway report load table | **Fixed with decision 85.** The outside plates' bending between two wall folds was not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
 | E80 | `generate_electrical_model.py:106`, white light cables | Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
 | E81 | `generate_electrical_model.py`, ceiling cables | The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |
 | E82 | `generate_electrical_model.py`, thin wires at the fuse box | **Fixed with decision 94.** Two pairs drawn through each other: the D and F returns (2.6mm), and the relay ground through the charge line (1.2mm). Move one of each pair a few millimeters |

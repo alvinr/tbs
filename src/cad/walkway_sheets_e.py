@@ -5,7 +5,7 @@ import kernel as K
 import tbs_constants as t
 import walkway_def as D
 import walkway_notes as N
-from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num
+from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 from walkway_base import WELD_C, WW, Part, Sheet, about, drilled, subset
 
 BOX = dict(bbox=dict(fc="white", ec="none", pad=1))
@@ -25,15 +25,16 @@ def plate_face(s, x0, y0, k, n, wide, title, labels):
     dx, lo = (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO_WIDE) if wide else (t.WALKWAY_BRACKET_BOLT_DX, t.WALKWAY_BRACKET_BOLT_Z_LO)
     aw, ww = (t.WALKWAY_BRACKET_ARM_W_WIDE, "WW2") if wide else (t.WALKWAY_BRACKET_ARM_W, "WW1")
     hi, rw, crest, half = t.WALKWAY_BRACKET_UPPER_BOLT_Z, t.WALKWAY_REINF_W, t.CONTAINER_CORR_CREST, t.CONTAINER_CORR_PITCH / 2
+    rz0, rz1 = t.WALKWAY_REINF_Z0, t.WALKWAY_REINF_Z0 + t.WALKWAY_REINF_H
     w = 360 * k
-    v = s.view(x0, y0, w, 206 * k, k, xb + 180, -3, look="near")
+    v = s.view(x0, y0, w, (rz1 + 6) * k, k, xb + 180, -3, look="near")
     X, Z = (lambda q: x0 + w / 2 + q * k), (lambda q: y0 + (q + 3) * k)               # q = mm to the right of the center line
-    s.title(X(0), Z(h) + 24, title)
+    s.title(X(0), Z(rz1) + 24, title)
     for e in (-1, 1):
-        v.rect(xb + e * half - crest / 2, 0, crest, h, fc="#F0F0F0", ec="none", zorder=1)
-        for z in (0, h):
+        v.rect(xb + e * half - crest / 2, 0, crest, rz1, fc="#F0F0F0", ec="none", zorder=1)
+        for z in (rz0, rz1):
             v.line([xb + e * half - t.WALKWAY_WW4_STITCH_L / 2, xb + e * half + t.WALKWAY_WW4_STITCH_L / 2], [z, z], color=WELD_C, lw=3.4, zorder=12)
-    v.rect(xb - rw / 2, 0, rw, h, fc="none", lw=1.4, ls="-.", zorder=11)
+    v.rect(xb - rw / 2, rz0, rw, t.WALKWAY_REINF_H, fc="none", lw=1.4, ls="-.", zorder=11)
     v.see([f"{key}-plate"], fasteners=False)
     v.hidden(f"{key}-gusset", f"{key}-arm")
     v.rect(xb - th / 2, 0, th, D.AZ, fc="#7C8690", ec="none", alpha=0.45, zorder=7)
@@ -46,9 +47,9 @@ def plate_face(s, x0, y0, k, n, wide, title, labels):
     v.text(xb - rw / 2 + 36, (D.GZ + D.TOP) / 2, f"GRATE {fmt_mm(D.GT)}", fs=5.6, color=GHOST)
     v.text(xb + half, h / 2 - 40, "OUTER CREST", fs=6, rotation=90, color=t.C_DIM)
     c = dict(fs=6, **BOX)
-    s.text(X(0), Z(h) + 13, f"MOUNTING PLATE\n{fmt_mm(th)} STEEL · {pw}×{fmt_mm(h)}", fs=6.8, bold=True, ha="center", va="center")
-    v.lead(xb - half - 15, h, X(182), Z(h) + 14, f"WW4 · {WW['WW4'].split(',')[0]}\n{t.WALKWAY_WW4_STITCHES} × {fmt_mm(t.WALKWAY_WW4_STITCH_L)} per crest\n(top + bottom edge)", color=WELD_C, relpos=(0, 0.2), **c)
-    v.dh(xb + half - crest / 2, xb + half + crest / 2, Z(h) + 4, f"{fmt_mm(crest)} CREST", fs=5.8)
+    s.text(X(0), Z(rz1) + 13, f"MOUNTING PLATE\n{fmt_mm(th)} STEEL · {pw}×{fmt_mm(h)}", fs=6.8, bold=True, ha="center", va="center")
+    v.lead(xb - half - 15, rz1, X(182), Z(rz1) + 14, f"WW4 · {WW['WW4'].split(',')[0]}\n{t.WALKWAY_WW4_STITCHES} × {fmt_mm(t.WALKWAY_WW4_STITCH_L)} per crest\n(top + bottom edge)", color=WELD_C, relpos=(0, 0.2), **c)
+    v.dh(xb + half - crest / 2, xb + half + crest / 2, Z(rz1) + 4, f"{fmt_mm(crest)} CREST", fs=5.8)
     hole = f"M12 ({fmt_mm(D.HOLE)} CLR)"
     side = X(pw / 2 + 7)
     v.lead(xb - th / 2, 62, side, Z(56), f"GUSSET {fmt_mm(th)}\nWW3 · {WW['WW3']}", relpos=(0, 0.5), **c)
@@ -64,6 +65,8 @@ def plate_face(s, x0, y0, k, n, wide, title, labels):
     for a, b in ((0, lo), (lo, hi), (hi, h)):
         v.dv(q, a, b, fmt_mm(b - a), ref=xb + pw / 2, right=False)
     v.dv(q - 9, 0, h, fmt_mm(h), ref=xb + pw / 2, right=False)
+    v.dv(X(rw / 2) + 26, rz0, rz1, f"{fmt_stock(t.WALKWAY_REINF_H)} EXTERIOR PLATE", ref=xb - rw / 2, fs=6)
+    v.dv(X(rw / 2) + 26, 0, rz0, fmt_mm(rz0), ref=xb - rw / 2, fs=6)
     v.dh(xb + pw / 2, xb + dx, Z(lo - 20), fmt_mm(pw / 2 - dx), above=False, lbl_bg=True, fs=6)
     v.dh(xb + dx, xb - dx, Z(lo - 20), fmt_mm(2 * dx), above=False, lbl_bg=True, fs=6)
     v.dh(xb + pw / 2, xb - pw / 2, y0 - 5, f"{fmt_mm(pw)} PLATE", above=False, ref=0)

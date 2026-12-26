@@ -37,12 +37,19 @@ def adder(out):
     return add
 
 
+def corner_cut(y, s):
+    """A bottom corner of the rear panel, off at 45° over the frame's weld there. s: +1 at the near corner."""
+    c, z = t.CPANEL_CORNER_CUT, cp.CPANEL_Z0
+    return K.bar([(cp.BACK_X - 1, y - s, z - 1), (cp.BACK_X - 1, y + s * (c + 1), z - 1), (cp.BACK_X - 1, y - s, z + c + 1)], (E + 2, 0, 0))
+
+
 def corridor():
     out, J = [], []
     add = adder(out)
     hx = lambda board_x, holes: [K.rod((board_x - 1, y, z), (1, 0, 0), r, E + 2) for y, z, r in holes]
     ply = "corridor-panel-ply-18"
-    add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, cp.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES)), ply)
+    add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, cp.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES),
+                                                        *(corner_cut(y, s) for y, s in ((YN, 1), (YN + cp.YW_CUT, -1)))), ply)
     add("shirt", "Pump-mount ply shirt (18mm)", K.cut(K.box(cp.SHIRT_X, YN, cp.SHIRT_Z0, E, cp.YW_CUT, cp.PANEL_TOP_Z - cp.SHIRT_Z0), *hx(cp.SHIRT_X, cp.SHIRT_HOLES),
                                                     *(K.box(cp.SHIRT_X - 1, a, c, E + 2, b - a, d - c) for a, b, c, d in cp.ACC_SHIRT_SLOTS)),
         "corridor-panel-shirt-ply", "#D2AC6C")

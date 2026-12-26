@@ -2304,6 +2304,7 @@ M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
 # CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (3/4 × 1-1/2in bar) ↔ front upright (sized as the W1 ring welds).
 IBC_WELD_LEG = {"W1": 3, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
 IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
+CPANEL_CORNER_CUT = 5    # 45° cut off the rear panel's two bottom corners, over the W1 welds of the back bottom rail (mm)
 W7_PLY_CHAMFER = 6       # 45° chamfer down both back edges of the rear panel, over the W7 fillets (mm)
 CJ_BACK_CHAMFER = 4      # 45° chamfer on the CJ rear backing plate's bottom edge, over the W1 fillet on the rail (mm)
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
@@ -2861,15 +2862,18 @@ WALKWAY_BRACKET_PLATE_W_WIDE = 120  # widened-bracket mounting plate width (mm) 
 # Exterior reinforcing plate (WW4, 2026-12-19): each bracket's bolt group sits on an outer-corrugation VALLEY (the inner
 # flat its crush sleeves bear on), so a plate centered there that is one pitch + one crest wide spans BOTH neighboring
 # outer crest flats in full — wherever the station falls on the wall — and the WW4 stitches (2 per crest, top + bottom
-# edge) each get a whole crest flat. Same blank for the standard and widened brackets (both bolt groups sit in one valley).
+# edge) each get a whole crest flat. The upper bolts bend the plate between those crests, so its thickness follows the load
+# (walkway_load.REINF_SF): 3/8in behind a standard bracket, 1/2in behind a widened one. Behind the folded near door, where the
+# flush bolts and the door's gap rule 1/2in out, a taller 3/8in plate does it.
 WALKWAY_WW4_STITCH_L = 50       # WW4 stitch-weld length (mm)
 WALKWAY_WW4_STITCHES = 2        # stitches per crest (top + bottom plate edge)
 WALKWAY_WW4_CRESTS = 2          # crests each plate is welded to
 WALKWAY_REINF_W = CONTAINER_CORR_PITCH + CONTAINER_CORR_CREST   # 350 — exterior reinforcing-plate width (mm)
-WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm) = the bracket leg
-WALKWAY_REINF_T = 1/4 * 25.4   # 1/4in plate · exterior reinforcing-plate thickness (mm)
-WALKWAY_REINF_FLUSH_T = 5/16 * 25.4   # 5/16in — the two plates behind the folded cargo doors, whose bolt heads are countersunk
-WALKWAY_REINF_W_WIDE = WALKWAY_REINF_W   # widened bracket — same blank
+WALKWAY_REINF_Z0 = 10          # its bottom edge above the floor line (mm): clear of the container's bottom rail, so the lower WW4 can be made
+WALKWAY_REINF_H = 8 * 25.4     # 8in flat bar · its height (mm)
+WALKWAY_REINF_H_TALL = 10 * 25.4   # 10in flat bar — the one plate behind the folded near door
+WALKWAY_REINF_T = 3/8 * 25.4   # 3/8in flat bar · its thickness (mm)
+WALKWAY_REINF_T_WIDE = 1/2 * 25.4   # 1/2in flat bar — behind a widened bracket
 WALKWAY_REINF_PAIR_W = WALKWAY_REINF_W + CONTAINER_CORR_PITCH   # 628 — one plate behind two brackets a single pitch apart (mm)
 
 
@@ -2878,9 +2882,17 @@ def behind_folded_door(x):
     return x < CARGO_DOOR_FOLD_X1
 
 
-def walkway_reinf_t(x):
-    """Exterior plate thickness behind the bracket at station x."""
-    return WALKWAY_REINF_FLUSH_T if behind_folded_door(x) else WALKWAY_REINF_T
+def walkway_reinf_size(x, near):
+    """(thickness, height) of the exterior plate behind the bracket at station x of the near or far wall."""
+    if near and behind_folded_door(x):
+        return WALKWAY_REINF_T, WALKWAY_REINF_H_TALL
+    wide = near and WALKWAY_NEAR_WIDE_X_L <= x <= WALKWAY_NEAR_WIDE_X_R
+    return (WALKWAY_REINF_T_WIDE if wide else WALKWAY_REINF_T), WALKWAY_REINF_H
+
+
+def walkway_head_shims(reinf_t):
+    """Shim washers under a bracket's hex heads: none behind the 1/2in plate, which takes up their length."""
+    return 0 if reinf_t > WALKWAY_REINF_T else WALL_BOLT_HEAD_SHIMS
 
 
 def walkway_reinf_span(x):
@@ -2890,13 +2902,20 @@ def walkway_reinf_span(x):
         return None
     last = x + CONTAINER_CORR_PITCH if x + CONTAINER_CORR_PITCH in WALKWAY_BRACKET_XS else x
     return x - WALKWAY_REINF_W / 2, last + WALKWAY_REINF_W / 2
-WALKWAY_REINF_H_WIDE = 200   # widened-bracket reinforcing-plate height (mm) — = the widened vertical leg (WALKWAY_WIDE_BRACKET_H); covers the raised upper bolt Z175 with 25mm edge
+
+
+def walkway_reinf_plates():
+    """Every exterior plate as (near wall?, x0, x1, thickness, height)."""
+    return [(near, *span, *walkway_reinf_size(x, near)) for near in (True, False) for x in WALKWAY_BRACKET_XS if (span := walkway_reinf_span(x))]
+
+
 assert CONTAINER_CORR_CREST >= WALKWAY_WW4_STITCH_L, "a WW4 stitch no longer fits on one crest flat"
 WALKWAY_GUSSET_REACH = 70    # gusset triangle reach from the wall face (mm) — < the 80mm tray-rim standoff so the gusset clears the rim
 WALKWAY_BRACKET_BOLT_DX = 22        # wall-bolt X offset from CL (mm), both brackets — as far apart as the crush sleeves allow on one inner flat
 assert WALKWAY_BRACKET_BOLT_DX + WALL_SLEEVE_OD / 2 <= CONTAINER_CORR_VALLEY / 2, "a bracket's crush sleeve runs off the inner flat"
 WALKWAY_BRACKET_BOLT_Z_LO = 42       # standard bracket: lower-pair bolt Z (mm) — the 2 bolts flanking the gusset
 WALKWAY_BRACKET_BOLT_Z_LO_WIDE = 35  # widened bracket:  lower-pair bolt Z (mm)
+assert WALKWAY_BRACKET_BOLT_Z_LO_WIDE - WALKWAY_REINF_Z0 >= 2 * 12, "the lowest wall bolt is under 2 diameters from the exterior plate's edge"
 # rev10: the panel + drum SWING ~56° about the pivot for transport and the swinging cage
 # rides the Z130 floor gap — its underside passes OVER the Z115 door-end bracket tops, so
 # NO walkway bracket is struck for transport (the old WALKWAY_BRACKET_DEMOUNT_X is retired).
@@ -3507,6 +3526,7 @@ WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (m
 # and the wall arms reach the gap further so the grate inner edge stays supported; the left/right decks run wall to
 # wall in Yd and are trimmed.
 WALKWAY_GRATE_WALL_GAP = math.ceil(WALKWAY_WIDE_BRACKET_T)       # 10 — whole mm, at least the widest wall plate
+WALKWAY_DECK_BEVEL     = 6    # 45° bevel under the wall edge of the near and far decks and the transition plates, over the weld on top of each bracket arm (mm)
 WALKWAY_LR_GRATE_L     = C_WID - 2 * WALKWAY_GRATE_WALL_GAP      # 2342 — left/right deck length (Yd) between the plates
 WALKWAY_ARM_REACH      = WALKWAY_GRATE_WALL_GAP + WALKWAY_W            # 310 — standard near/far wall-arm reach from the wall face (tip = grate inner edge)
 WALKWAY_ARM_REACH_WIDE = WALKWAY_GRATE_WALL_GAP + WALKWAY_NEAR_WIDE_W  # 510 — widened (EP/battery) wall-arm reach

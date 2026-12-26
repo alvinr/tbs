@@ -71,6 +71,8 @@ def bracket_section(v, x, reach, y1):
     strip = min(t.PROC_TRAY_SHIM_XS, key=lambda q: abs(q - x))
     v.cut(strip + t.PROC_TRAY_SHIM_W / 2, only=["shim-slope"], fasteners=False, zorder=3.5)
     grate_cut(v, D.GAP, D.GAP + reach)
+    b = t.WALKWAY_DECK_BEVEL
+    v.poly([(D.GAP, D.GZ), (D.GAP + b, D.GZ), (D.GAP, D.GZ + b)], fc="white", lw=0.7, zorder=5.4)
     for a in range(2):
         v.rect(D.GAP + (reach - 220) / 2 + a * 120, t.WALKWAY_H, 100, 15, fc="#FFD700", ec="#B89600", alpha=0.35, ls="--", zorder=3)
     return pan

@@ -89,11 +89,11 @@ Each bracket is a welded assembly — a 5/16in steel plate (vertical mounting le
 
 **Attachment:** 3× M12 through-bolts per bracket (M12×75 hex except behind the cargo doors), in a triangular pattern. The container
 side wall is a single 1.6mm corrugated Corten sheet. The bracket leg (5/16in) bolts against the
-inner face of a corrugation, and a 1/4in exterior reinforcing plate (350×200mm) gives the bolt heads a bearing face. The two plates behind the folded cargo doors (X774 + X1,052mm on each wall) are 5/16in, with M12×70 countersunk bolts (McMaster [91263A945](https://www.mcmaster.com/91263A945/), class 10.9) flush in their outer face, so the doors lie right back over them. Each plate is centered on the bolt
+inner face of a corrugation, and an exterior reinforcing plate, 350mm of 3/8 × 8in flat bar, gives the bolt heads a bearing face. Its bottom edge stands 10mm above the floor line, clear of the container's bottom rail. The two plates behind the folded cargo doors (X774 + X1,052mm on each wall) take M12×70 countersunk bolts (McMaster [91263A945](https://www.mcmaster.com/91263A945/), class 10.9) flush in their outer face, so the doors lie right back over them; the near one is 10in high, because it also backs a widened bracket and the door leaves no room for a thicker plate. Each plate is centered on the bolt
 valley; it spans both neighboring outer crest flats (278mm pitch + 72mm crest) and is stitch-welded to each
 (WW4, 2 × 50mm, top + bottom edge); where two neighboring brackets land one pitch apart, their plates are cut as one. Each bolt therefore passes
-through the leg, the wall sheet and the ~30mm corrugation depth to the plate: a 44mm grip (46mm
-on the widened bracket), which the M12×75 covers with a flat washer each end plus two shim washers under the head, a split-lock and
+through the leg, the wall sheet and the ~30mm corrugation depth to the plate: a 47mm grip (52mm
+on the widened bracket), which the M12×75 covers with a flat washer each end plus two shim washers under the head (none behind the widened brackets' thicker plate), a split-lock and
 the nut, with 6–8mm protruding (§9). A steel **crush sleeve** (1in OD × 0.188in wall DOM tube,
 WF6) on each bolt fills the corrugation hollow between the sheet and the plate, so the 90 N·m
 preload clamps plate, sleeve, sheet and leg instead of collapsing the corrugation. Each sleeve
@@ -133,7 +133,7 @@ pinhole-side counterpart to the left drum-exit punch-out (Sheet 5).
 | Arm reach | 310mm (10mm wall stand-off + 300mm grate) | 510mm |
 | Gusset reach | 70mm | 70mm (tray rim constrained) |
 | Bolt pattern | 3x M12 triangular (2+1) | 4x M12 rectangular (2+2) |
-| Reinforcing plate | 350×200×6mm; 628mm wide where two brackets stand one pitch apart | same |
+| Reinforcing plate | 350mm of 3/8 × 8in bar; 628mm where two brackets stand one pitch apart | 350mm of 1/2 × 8in bar; at X1,052 the 3/8 × 10in plate shared with X774 |
 
 The gusset reach remains 70mm on both bracket types — limited by the processing
 tray rim. Both bracket types share the 200mm vertical leg (sized so the raised
@@ -143,7 +143,7 @@ engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
 pattern — two lower bolts straddling the 10mm gusset at ±22mm X, two upper 35mm above
-the deck — through the same 350×200mm reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+the deck — through a thicker reinforcing plate, 350mm of 1/2 × 8in bar. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Width transition:** The near deck is three grate panels — the door-end lift-out band (§5.4), the widened panel and a standard panel — that
 butt at the two transition brackets (the end widened brackets), where the grating changes from
@@ -453,8 +453,12 @@ so they cannot drift from the geometry.
 | Wall bracket WIDE arm | 681 N·m | 1222 N·m | 1.80 | 3×1×0.120 tube, 510 mm; deflection-governed, tip L/107 |
 | Wall bolt tension (M12 8.8) | 3110 N | 60696 N | 20 | root-moment couple, 133 mm lever |
 | Reinforcing plate → outer crests (WW4) | 3110 N | 203616 N | 65 | 5 mm stitch welds, 200 mm (2 × 50 mm on each of the 2 bridged crests) |
+| Reinforcing plate bending — standard bracket, 3/8 × 8in | 93 MPa | 250 MPa | 2.7 | the upper bolts pull it in between two wall crests; plate model, see below the table |
+| Reinforcing plate bending — far pair behind the folded door, 3/8 × 8in | 93 MPa | 250 MPa | 2.7 | the upper bolts pull it in between two wall crests; plate model, see below the table |
+| Reinforcing plate bending — widened bracket, 1/2 × 8in | 64 MPa | 250 MPa | 3.9 | the upper bolts pull it in between two wall crests; plate model, see below the table |
+| Reinforcing plate bending — near pair behind the folded door, 3/8 × 10in | 78 MPa | 250 MPa | 3.2 | the upper bolts pull it in between two wall crests; plate model, see below the table |
 | Crush sleeve under preload | 122 MPa | 250 MPa | 2.05 | Ø25.4/Ø15.9 tube, 37.5 kN at 90 N·m; bears on the 1.6 mm sheet at SF 2.83 (Corten 345 MPa) |
-| Wall-bolt length (M12×75, 2 head shims) | needs 73 mm | 75 mm | — | grip 44 mm std / 46 mm widened = 6.4 plate + 30 corrugation (one 1.6 mm sheet) + 7.9/9.5 leg; protrudes 5.8–7.4 mm past the nut |
+| Wall-bolt length (M12×75; 2 head shims std, none widened) | needs 74 mm | 75 mm | — | grip 47 mm std / 52 mm widened = 9.5/12.7 plate + 30 corrugation (one 1.6 mm sheet) + 7.9/9.5 leg; protrudes 4.2–4.5 mm past the nut |
 | Floor-leg STD arm | 406 N·m | 838 N·m | 2.06 | 2×1×0.120, 305 mm cant. |
 | Floor-leg punch-out arm | 807 N·m | 1605 N·m | 1.99 | 4×1×0.120, 605 mm cant. |
 | Floor-leg post | 807 N·m | 2158 N·m | 2.68 | 2×2×0.120 SHS |
@@ -475,11 +479,19 @@ uniform load and 2.0mm of deflection under the 300 lbf point load. The wall-cant
 load (a rare position; distributed standing deflects far less). The **left-walkway floor-leg** punch-out arm
 is a **4×1×0.120in tube** (SF 1.99) for its 605mm reach. The wall-bolt tension
 does not punch the 1.6mm sheet: the exterior plate carries it into the outer crests through its WW4 stitch welds
-(SF 68), and the crush sleeve carries the bolt preload across the corrugation hollow (SF 2.05; the sheet bears on it
+(SF 65), and the crush sleeve carries the bolt preload across the corrugation hollow (SF 2.05; the sheet bears on it
 at SF 2.83). Two items carry fabrication conditions rather than a clean margin: the wall-bolt grip and sleeve length
 depend on the corrugation depth measured on the purchased container, and the **floor-leg overturning uplift** (~2.4 kN/leg) is carried
 into the continuous floor-anchor sub-plate (§5.2), whose self-drillers engage the door-end sill and the
 steel cross-members (~5.3 kN each).
+
+**The exterior plates in bending.** The upper bolts pull each plate in between two folds of the wall, 206mm apart. The factors in the
+table come from a thin-plate model, `src/cad/plate_bending.py`: the plate alone carries the pull (the wall sheet's help, 4 to 10%, is
+not counted), it rests on the flat outer crests, which push but do not pull, and its stitch welds hold it there. Bolt holes and
+countersinks are cut out, the steel is A36 at 250MPa, and the stress is averaged over a patch one plate thickness wide. The distance
+between the folds matters most: at 246mm instead of 206mm the factors fall to 2.1 behind a standard bracket, 3.0 behind a widened one
+and 2.9 for the near pair behind the cargo door. **Measure the folds before the plates are cut**
+([Build Checkpoints §3.1](build-checkpoints.md#31-side-walls)).
 
 The **right walkway** is a **2×1×0.120in cantilever frame** — a continuous inner beam, two outer-beam
 segments, and two end beams, with an **open bay in the outer rail over the corridor** — picked up at mid-span
@@ -504,7 +516,7 @@ practical fillets for the plate thickness.
 | Mark | Joint | Fastener | Grade | Qty | Torque | Washer | Locker |
 |------|-------|----------|-------|-----|--------|--------|--------|
 | WF1 | Standard bracket → wall rib | 24 × M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/); 9 × M12×70 countersunk, [91263A945](https://www.mcmaster.com/91263A945/), behind the folded cargo doors | Gr.8.8 zinc; countersunk 10.9 zinc | 3/brkt × 11 = 33 | ~90 N·m | hex: flat both ends + 2 shims under the head; countersunk: flat under the nut only | plain nut + split-lock |
-| WF2 | Widened bracket → wall rib | 16 × M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/); 4 × M12×70 countersunk, [91263A945](https://www.mcmaster.com/91263A945/), behind the folded cargo doors | Gr.8.8 zinc; countersunk 10.9 zinc | 4/brkt × 5 = 20 | ~90 N·m | hex: flat both ends + 2 shims under the head; countersunk: flat under the nut only | plain nut + split-lock |
+| WF2 | Widened bracket → wall rib | 16 × M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/); 4 × M12×70 countersunk, [91263A945](https://www.mcmaster.com/91263A945/), behind the folded cargo doors | Gr.8.8 zinc; countersunk 10.9 zinc | 4/brkt × 5 = 20 | ~90 N·m | flat both ends, no shims; countersunk: flat under the nut only | plain nut + split-lock |
 | WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×75 hex, [91280A734](https://www.mcmaster.com/91280A734/) (cleats + corner plates) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends (+ 2 head shims on the cleats) | plain nut + split-lock |
 | WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 65 | — | — | — |
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ hex-washer-head self-driller | 410 stainless | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
@@ -526,7 +538,7 @@ practical fillets for the plate thickness.
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm on 3 sides, 3mm bevel flush on the tray side | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
-| WW8 | Wall cleat — back-plate + shelf | 5mm | AWS D1.1 min; the long beam bears on the shelf, locked by an M6 screw (WF7) |
+| WW8 | Wall cleat — back-plate + shelf | 5mm | along the underside, and on top beside the long beam; none on top where the end beam lies. The long beam bears on the shelf, locked by an M6 screw (WF7) |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
 | WW11 | Deck end seat → end floor-leg arm tip / inner long beam side | 5mm | all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9) |
@@ -551,7 +563,8 @@ the IBC frame and the film-plane wall saddles ([ibc-stacking-report §3.8](ibc-s
 the tapped threads, rivet-nut holes and bearing faces are masked. The exterior reinforcing plates (welded on site, over the
 container's paint system) and the TEK-screwed floor sub-plates are painted instead: Rust-Oleum Stops Rust Clean Metal Primer
 and 7776502 flat black. Site-drilled holes, chips and screw heads are touched up with the 7776830 flat-black aerosol.
-The GRP grating needs no coating; only its cut edges are sealed (the Fibergrate edge-seal kit).
+The GRP grating needs no coating; only its cut edges are sealed (the Fibergrate edge-seal kit). That includes the 6mm × 45° bevel
+under the wall edge of the near and far decks, which clears the weld on top of each bracket arm.
 
 ### 10.3 Datums & Tolerances
 
@@ -627,8 +640,11 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 | Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |
 |-------|-----------|----------|-------|-----------------|-----|
 | Foot plate | 165×70 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±18 | 5 |
-| Reinforcing plate — one bracket | 350×200 | 6 | Ø13.5 (M12), the bracket's own 3 or 4 | std ±22 X @ Z42; 0 @ Z175 (triangular) · widened ±22 X @ Z35 & Z175 (rectangular) | 8 |
-| Reinforcing plate — shared by two brackets | 628×200 | 6 | Ø13.5 (M12), both brackets' own | two patterns 278 apart, on the end pairs of stations; the 2 at the cargo-door end 8 thick, holes countersunk Ø24 × 90° outside | 4 |
+| Reinforcing plate — standard bracket | 350×203.2 (8in bar), bottom edge at Z10 | 9.5 | Ø13.5 (M12), the bracket's own | ±22 X @ Z42; 0 @ Z175 (triangular) | 4 |
+| Reinforcing plate — widened bracket | 350×203.2 (8in bar), bottom edge at Z10 | 12.7 | Ø13.5 (M12), the bracket's own | ±22 X @ Z35 & Z175 (rectangular) | 4 |
+| Reinforcing plate — right-hand end pair | 628×203.2 (8in bar), bottom edge at Z10 | 9.5 | Ø13.5 (M12), the bracket's own | both brackets' patterns, 278 apart | 2 |
+| Reinforcing plate — far pair behind the cargo door | 628×203.2 (8in bar), bottom edge at Z10 | 9.5 | Ø13.5 (M12), the bracket's own | both brackets' patterns, 278 apart; countersunk Ø24 × 90° outside | 1 |
+| Reinforcing plate — near pair behind the cargo door | 628×254 (10in bar), bottom edge at Z10 | 9.5 | Ø13.5 (M12), the bracket's own | both brackets' patterns, 278 apart; countersunk Ø24 × 90° outside | 1 |
 | Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | same holes as the reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
 | Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
 | Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |

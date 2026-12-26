@@ -26,6 +26,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
 | `film_reach.py` | the film plane at each end of its travel and at its tilt and swing limits, against everything around it |
+| `plate_bending.py` | the walkway's exterior plates in bending between two folds of the wall; `--between 246` for a wall that measures differently |
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
 
 Run with the trial's own environment, never the project `.venv`:

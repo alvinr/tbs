@@ -82,7 +82,6 @@ WAITING = [                                                   # (part, part, dec
     (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^End beam, near", r"^Wall cleat plate", "decision 101: the agreed place meets four pipes"),
-    (r"^IBC Blue #\d cage", r"^ISO 1161 corner casting", "decision 86"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
     (r"^Pull-switch loop P-clip", r"^Container near side wall", "drawing error E76: the cable is drawn 3mm too close to the wall"),
     (r"^Circuit F drop X4753", r"^IBC-1 dip tube", "drawing error E80: the cable is drawn on past the light strip it feeds"),

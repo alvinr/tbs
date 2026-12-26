@@ -309,15 +309,34 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
-- [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth (full focal length: back against the **rack-back stop**, [Film Plane Mechanism](film-plane-mechanism-report.md)).
-- [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR) — at tilt 0 the plane settles 1mm onto the bottom way stops — then slide the **Z and X cross-slides** to take up the arc.
-- [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL and BR, and turn the TR **star knob** down until it stops (step stool; TL has none — it follows the plane).
+**Limits.** Flat: no nearer the pinhole wall than 560mm. Tilted or swung, the plane meets filter F3, the solar rest rail or fan B's duct, so swing no further than this:
+
+<!-- BEGIN filmpose:side-limits-manual -->
+| Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |
+|---|---|---|---|---|
+| 0° | 28° | 28° | 17° | 17° |
+| 5° | 25° | 26° | 19° | 14° |
+| 10° | 23° | 24° | 21° | 12° |
+| 15° | 20° | 21° | 24° | 10° |
+| 20° | 18° | 19° | 22° | 8° |
+| 25° | 16° | 20° | 20° | 6° |
+| 30° | 15° | 18° | 18° | 4° |
+| 35° | 14° | 17° | 17° | 2° |
+| 40° | 12° | 15° | 17° | 0° |
+
+*Largest swing at each tilt, by which side and edge are toward the pinhole; plane centered at mid-rail (1,181mm).*
+<!-- END filmpose:side-limits-manual -->
+
+- [ ] 1.9.1 — Lay the **spray bar's pole and hose** by, out of the film plane's way.
+- [ ] 1.9.2 — At each corner, roll the **skate** along its U-channel to the target depth (full focal length: back against the **rack-back stop**, [Film Plane Mechanism](film-plane-mechanism-report.md)).
+- [ ] 1.9.3 — Release the three **slide levers** (X at BL, Z at BL and BR) — at tilt 0 the plane settles 1mm onto the bottom way stops — then slide the **Z and X cross-slides** to take up the arc.
+- [ ] 1.9.4 — Throw the **rail brake** to lock the skate at BL and BR, and turn the TR **star knob** down until it stops (step stool; TL has none — it follows the plane).
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
-  - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
-- [ ] 1.9.4 — Check the three **rail brakes** are locked.
-- [ ] 1.9.5 — Tighten the three **slide levers** firmly (they hold the plane's weight); lift and turn a handle to point it clear of the walkway if needed.
+  - **Compound (limited):** a coordinated set of four depths, inside the limits above.
+- [ ] 1.9.5 — Check the three **rail brakes** are locked.
+- [ ] 1.9.6 — Tighten the three **slide levers** firmly (they hold the plane's weight); lift and turn a handle to point it clear of the walkway if needed.
 
 ## 5. Phase 2 — Loading the Image Plane
 **Time: ~45 minutes. Red safelight only (circuit D) — no white light, no daylight.**
@@ -689,7 +708,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.53 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
 - [ ] 5.5.54 — Check every **self-drilling screw** in the front-bar cleats is seated: 2 into the bar at each of the 16 cleats, 6 into the upright at each of the 8 corridor ends ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
 - [ ] 5.5.55 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
-- [ ] 5.5.56 — Tighten the 4 strap **ratchets** at the front rings.
+- [ ] 5.5.56 — Tighten the 4 strap **ratchets** at the front rings until snug, no more, with an **edge protector** under each strap on the cage's front top rail.
 - [ ] 5.5.57 — Re-check their tension after the first 50 km.
 - [ ] 5.5.58 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
 - [ ] 5.5.59 — Check **BV-02** and **BV-07** are closed.

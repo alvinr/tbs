@@ -1119,13 +1119,13 @@ def view_b(ax):
     ax.text(2, cy - 62, "plan view at a corner · rod end McMaster 6960T25 (+ boot 2435N203)", fontsize=5.0, color=DIM, ha="left", **FONT)
     # combined limit — generated from the rail-depth check (film_plane_poses)
     tx = 140
-    ax.text(tx, 128, "COMBINED LIMIT\n(rail depth)", fontsize=5.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-    ax.text(tx, 110, "tilt   max swing", fontsize=5.4, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-    ry = 102
+    ax.text(tx, 128, "COMBINED LIMIT\n(rails alone)", fontsize=5.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
+    ax.text(tx, 106, "tilt   max swing", fontsize=5.4, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
+    ry = 98
     for t in fpp.LIMIT_TILTS:
         ax.text(tx, ry, f"{t:>3g}°   {fpp.max_swing_at(t):g}°", fontsize=5.4, color=DIM, ha="left", va="top", **FONT)
         ry -= 8
-    ax.text(tx, ry - 2, f"ball cone never\nbinds (swing ≤\n{fpp.max_swing_at(0):g}° of ±{FP_ROD_END_SWIVEL / 2:g}°)", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
+    ax.text(tx, ry - 2, f"ball cone never\nbinds (swing ≤\n{fpp.max_swing_at(0):g}° of ±{FP_ROD_END_SWIVEL / 2:g}°)\nless where equipment\nis in the way:\nreport §5", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
     ax.text(0, 146, "B — HOW THE CORNER PIVOTS  (bolt = tilt · ball cone = swing)",
             fontsize=8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 

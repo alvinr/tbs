@@ -45,7 +45,7 @@ import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still
 from tbs_constants import M6006_FLANGE_T, M6006_HOLE_D, M6006_SCREW_P
 from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
 from tbs_constants import PDH_PINHOLE_D, PH_D_ALTS, PH_D_RAYLEIGH, LG_R441008, PICKUP_STRAINER_GAP
-from tbs_constants import SKID_BLOCK_SCREW_BITE, IBC_TOTE_MAX_L, IBC_TOTE_MAX_W
+from tbs_constants import SKID_BLOCK_SCREW_BITE, IBC_TOTE_MAX_L, IBC_TOTE_MAX_W, IBC_CUT_TUBE_L
 from tbs_constants import FILTER_STANDOFF_T, FILTER_STANDOFF_H, FILTER_BRACKET_W, PWP_FILTER_YD, FILTER_WRENCH_GAP
 from tbs_constants import PWP_STUD_X, PWP_STUD_Z, WALL_STUD_TAIL, FILTER_SCREW_L, FILTER_SCREW_TIP_IN, FILTER_SCREW_ENGAGE, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH, P04_FOOT_SCREW_TIP_IN, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_HINGE_ENGAGE, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_BOLT_TAIL_MAX, SHELF_CLEAT_BOLT_ENGAGE, SHELF_CLEAT_WASHER_N  # flush backs on the pinhole wall
 from tbs_constants import SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END
@@ -681,6 +681,16 @@ PARTS: list[Part] = [
          note="2026-12-22: imperial stock — 5/16 × 2-1/2in flat bar (was a 60mm-wide cut plate, est. $4–7 ea). 2026-12-19: new — end-wall D-ring mount option B"),
     Part("ibcf-strap", '2" (50mm) ratchet strap, 3,333 lb WLL', "fasteners-hardware",
          "ibc-frame", 4, "ea", 16.98, 16.98, "Home Depot", part_no="82827", url="https://www.homedepot.com/p/331257450", spec="Transport securing: top-tier front lash ring → over the top tote → end-wall D-ring (2 per stack × 2 stacks). Keeper 82827 heavy-duty 2\"×27ft, 3,333 lb (~1,512 kg) WLL / 10,000 lb break — width corrected 25mm→50mm (a 1\" strap can't hold the 1,100 kg the restraint needs). Aggregate WLL vs the 49 CFR 393.106(d) half-weight rule: SF 6.3 loaded (ibc_frame_load.py)."),
+    Part("tote-corner-tube", "Steel square tube 1 × 1 × 0.120in, 6 ft — across the upper totes' cut cage corners", "steel-structural",
+         "ibc-frame", 1, "6 ft stick", 38.59, 38.59, "Zoro", url="https://www.zoro.com/zoro-select-carbonsteelsquaretube-6ft-l-1in-w-htsq11120-72/i/G914563353/", modeled_const="IBC_CUT_TUBE",
+         dims=f"ORDER: steel square tube 1 × 1 × 0.120in × 6 ft. CUT: 2 × {IBC_CUT_TUBE_L:.0f}mm",
+         spec=f"The container's two corner castings at the sealed end hang over the wall-side rear corner of each upper tote's cage. That corner is cut off (two top rails and the corner post) and one {IBC_CUT_TUBE_L:.0f}mm piece is clamped across it, under the rail ends (IBC Stacking Sheet 4). Zoro HTSQ11120-72, $38.59 (checked 2026-12-26). Order after checkpoint 3: the castings and the cages are measured first."),
+    Part("tote-corner-clamps", "Tube clamp, zinc-plated steel, for a 1in tube crossing a cage rail at 45° — cut cage corners", "fasteners-hardware",
+         "ibc-frame", 4, "ea", 5, 10, "McMaster-Carr",
+         spec="One at each end of the two corner tubes: it holds the 1in square tube tight under the cage's top rail where they cross at 45°. Pick the clamp once the cage's own rail is measured (round or flattened, about 1in): two U-bolts through a small plate do the same. SKU pending; est. $5–10 each."),
+    Part("strap-edge-protectors", "Corner protector for 2in straps, plastic or rubber (4-pack) — upper totes' front top rails", "fasteners-hardware",
+         "ibc-frame", 1, "4-pack", 8, 15, "Home Depot",
+         spec="One under each of the 4 tote straps where it turns over the cage's front top rail: spreads the bend on the thin cage tube. Any protector for a 2in (50mm) strap. SKU pending; est. $8–15 the 4-pack."),
     Part("ibcf-antislip-mat", "SBR rubber sheet ¼in × 36in, sold by the foot (McMaster 8634K14) — friction pads under the totes", "seals-gaskets",
          "ibc-frame", 2, "ft", 32.05, 32.05, "McMaster-Carr", part_no="8634K14", url="https://www.mcmaster.com/8634K14/", datasheet="eng-specs/8634K14_Economical Abrasion-Resistant SBR Rubber.pdf",
          spec="Friction pads under every tote at the 4 interfaces (2 on the container floor + 2 on the lower-tote cage tops): 3 pads under each long pallet runner (both ends + middle), 6 per tote, 24 in all, each 3 × 12in (IBC_MAT_*). Only the pads touch, so each tote's whole weight bears on rubber and the friction credit equals a full mat: an unrated mat resists 50% of the weight on it (49 CFR 393.108(g)), cutting the front-bar forward-blocking demand (ibc_frame_load.py). ¼in (6.35mm) SBR, 36in wide: 24 pads of 3 × 12in nest in 2 ft (12 across the width × 2 rows). The ¼in pads lift the stack only 12.7mm (headroom 55mm; the ¾in stall-mat strips lifted it 38mm and put the top-tote cap pipes into the ceiling). $32.05/ft (checked 2026-12-19).",

@@ -182,7 +182,7 @@ def model():
     lim = t.MAX_TILT_DEG, t.MAX_SWING_DEG, t.MAX_SWING_AT_FULL_TILT
     plane_demo(m, "Tilt", lim[0], 0, f"tilt ±{lim[0]:g}°")
     plane_demo(m, "Swing", 0, lim[1], f"swing ±{lim[1]:g}°")
-    plane_demo(m, "Combo", lim[0], lim[2], f"tilt ±{lim[0]:g}° + swing ±{lim[2]:g}° (as far as the rails allow)")
+    plane_demo(m, "Combo", lim[0], lim[2], f"tilt ±{lim[0]:g}° + swing ±{lim[2]:g}° (the rails' limit; less on most sides, see the report)")
     scenes(m)
     labels(m)
     return m.done()

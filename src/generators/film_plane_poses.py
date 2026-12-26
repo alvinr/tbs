@@ -16,9 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tbs_constants import (FP_Y, FP_Y_MIN, FP_X_L, FP_X_R, PH_INBOARD,  # noqa: E402
-                           MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT, MAX_TILT_AT_FULL_SWING, PH_F, PH_D,
-                           FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1)
+from tbs_constants import FP_Y, FP_Y_MIN, FP_X_L, FP_X_R, PH_INBOARD, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT, MAX_TILT_AT_FULL_SWING, PH_F, PH_D, FP_LEFT_FWD_SWING, FP_RIGHT_FWD_SWING, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
 import generate_film_plane_mechanism_model as _fpm  # noqa: E402 — the same exact pose the 3D demos use
 
@@ -121,7 +119,9 @@ def max_tilt_at(swing: float) -> float:
 
 
 def check_limits() -> list:
-    errs = []
+    errs = [f"{side} allows {max(v)}° of swing at {t}° of tilt but the rails only {max_swing_at(t)}°"
+            for side, table in (("FP_RIGHT_FWD_SWING", FP_RIGHT_FWD_SWING), ("FP_LEFT_FWD_SWING", FP_LEFT_FWD_SWING))
+            for t, v in table.items() if max(v) > max_swing_at(t)]
     if max_swing_at(MAX_TILT_DEG) != MAX_SWING_AT_FULL_TILT:
         errs.append(f"MAX_SWING_AT_FULL_TILT is {MAX_SWING_AT_FULL_TILT}° but the rails allow {max_swing_at(MAX_TILT_DEG)}°")
     if max_tilt_at(MAX_SWING_DEG) != MAX_TILT_AT_FULL_SWING:
@@ -140,6 +140,13 @@ def emit_combined_limit() -> str:
     rows.append("")
     rows.append(f"*Plane centered at mid-rail ({MID_DEPTH:,.0f}mm), corners following the corner joints exactly (incl. the in-plane "
                 f"twist). Rail travel {FP_Y_MIN}–{FP_Y:,}mm sets the limit; the rod end's ball cone (swing ≤ {MAX_SWING_DEG:g}° of ±32.5°) never binds.*")
+    return "\n".join(rows)
+
+
+def emit_side_limits() -> str:
+    rows = ["| Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |", "|---|---|---|---|---|"]
+    rows += [f"| {t}° | {a}° | {b}° | {c}° | {d}° |" for (t, (a, b)), (c, d) in zip(FP_RIGHT_FWD_SWING.items(), FP_LEFT_FWD_SWING.values())]
+    rows += ["", f"*Largest swing at each tilt, by which side and edge are toward the pinhole; plane centered at mid-rail ({MID_DEPTH:,.0f}mm).*"]
     return "\n".join(rows)
 
 
@@ -240,6 +247,8 @@ BLOCKS = {
     "pose-table": ("film-plane-mechanism-report.md", emit_pose_table),
     "render-table": ("distortion-renders.md", emit_render_table),
     "combined-limit": ("film-plane-mechanism-report.md", emit_combined_limit),
+    "side-limits": ("film-plane-mechanism-report.md", emit_side_limits),
+    "side-limits-manual": ("operating-manual.md", emit_side_limits),
 }
 
 

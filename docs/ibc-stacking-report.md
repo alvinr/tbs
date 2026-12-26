@@ -56,6 +56,8 @@ The body of the report covers what the stacking system is and why; the shop draw
 | Full weight (at the <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L design ceiling) | ~1,065 kg per tote |
 | Total tare (4 totes) | ~260 kg; water load see [weight-distribution report](weight-distribution-report.md) |
 
+**Cut cage corner, both upper totes.** The container's two corner castings at the sealed end reach 124mm in from the side wall, 123mm in from the end wall and down to Z2,296mm, below the top of the upper cages (Z2,333mm). So each upper tote has the wall-side rear corner of its cage cut off before it goes in: the two top rails end 198mm short of the corner, the corner post is cut 1,074mm above the pallet's underside (just under the bottle's top), and a 293mm piece of 1in square tube is clamped across under the two rail ends, 10mm behind the casting (Stacking Sheet 4). Only the bottle is then under the casting, 43mm below it. The cut does not raise the stress in the cage under the straps. A cut cage has no stacking rating: nothing may stand on it, and an upper tote must not be used as a lower one. These are nominal sizes: measure the castings and the cages before cutting ([Build Checkpoints](build-checkpoints.md)).
+
 ### 2.2 Tote Assignments
 
 | Tote | Position | Circuit | Function |
@@ -307,7 +309,8 @@ plate, shim to datum A, and bolt the four feet into the plate's tapped bosses (F
 hangers and the bar-end cleats off: a tote needs the full width to pass.
 
 **Phase 4 — Load the totes + secure.** Lay three friction pads under each pallet runner's line on the floor, set
-the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4) — before each top tote goes in, hook and mouse its two straps' wall ends on the end-wall D-rings and lay the straps along the ceiling. With all four totes in,
+the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4) — before each top tote goes in, hook and mouse its two straps' wall ends on the end-wall D-rings and lay the straps along the ceiling. Cut the corner of the two upper cages first (§2.1), and lift each upper tote
+in empty: clear of the lower cage and its pads, then back to the end wall, then down. With all four totes in,
 through-bolt each wall hanger to the side wall via its exterior backing plate (WH; the plate spreads the load into the thin
 corrugated wall), and screw each corridor-end cleat, with its packer behind it, to the upright (BC-U, 6 screws). Drop the
 front retaining bars into their L-cleats and drive 2 self-drilling screws through each cleat's front plate into the
@@ -390,7 +393,8 @@ Frame Sheet 7 carries this cut list and the stock summary for the shop; the fabr
 | Routing | Top-tier front lash ring → up the tote face → over the top tote to a side edge → down that side to an end-wall D-ring beside the back corner (Sheet 2). The outer strap runs in the 46mm wall gap to the Z1976 ring (pulls 37° above the ring's axis); the corridor strap wraps the deep-box frame's top-back corner (13mm clear) and runs down the tote face below Fan A to the Z1280 ring (pulls 60°) |
 | Total straps | 4 (2 per stack, one each side) |
 | Install | Bolt all 4 end-wall D-ring plates before the bottom totes go in. Hook and mouse each strap's wall end on its D-ring before the top tote goes in; tension and release only at the front ratchet |
-| Pre-transport | Ratcheted tight for transport ([Operating Manual §5.5](operating-manual.md)) |
+| Tension | Snug, no more, with an edge protector on the cage's front top rail under each strap: that bend is the most heavily loaded spot of the cage |
+| Pre-transport | Checked snug before every move ([Operating Manual §5.5](operating-manual.md)) |
 
 ### 4.3 Wall Trapping
 
@@ -481,9 +485,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$2,395<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$3,002<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$2,461<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$3,095<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,995<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$3,602<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$3,061<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$3,695<!-- END costing:ibc-total-high -->** |
 
 ---
 

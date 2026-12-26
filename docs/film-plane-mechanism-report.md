@@ -51,8 +51,8 @@ The four-corner mechanism provides tilt, swing and back focus. Corners are label
 | **Tilt (bottom)** | BL + BR together | 100–2,262mm | Perspective convergence, keystone |
 | **Swing (left)** | TL + BL together | 100–2,262mm | Left-right perspective skew |
 | **Swing (right)** | TR + BR together | 100–2,262mm | Left-right perspective skew |
-| **Compound (limited)** | Tilt + swing together | 100–2,262mm | Combined tilt+swing within the rail-depth limit (§5); the plane twists a few degrees in its own plane, taken up by the rod-end balls |
-| **Back focus** | All 4 together | 100–2,262mm | Uniform magnification change |
+| **Compound (limited)** | Tilt + swing together | 100–2,262mm | Combined tilt+swing within the limits in §5; the plane twists a few degrees in its own plane, taken up by the rod-end balls |
+| **Back focus** | All 4 together | 560–2,262mm (fan B stops the flat plane) | Uniform magnification change |
 
 **Maximum tilt angle** (single-axis): **<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°** — set by the cross-slide Z travel (245mm); the depth rails alone would allow ~65°.
 
@@ -177,7 +177,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 *Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.*
 <!-- END filmpose:pose-table -->
 
-**Combined tilt+swing limit — set by rail depth:** the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the rod-end ball stays inside its ±32.5° cone, and the motion check (`check_film_plane_motion.py`) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's rod-end ball turns to allow it.
+**Combined tilt+swing limit of the rails alone:** the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the rod-end ball stays inside its ±32.5° cone, and the motion check (`check_film_plane_motion.py`) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's rod-end ball turns to allow it.
 
 <!-- BEGIN filmpose:combined-limit -->
 | Tilt | Max swing | | Swing | Max tilt |
@@ -190,6 +190,26 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 
 *Plane centered at mid-rail (1,181mm), corners following the corner joints exactly (incl. the in-plane twist). Rail travel 100–2,262mm sets the limit; the rod end's ball cone (swing ≤ 28° of ±32.5°) never binds.*
 <!-- END filmpose:combined-limit -->
+
+**Largest swing at each tilt — set by the equipment round the plane:** in most combined settings the film or a corner meets something before the rails run out. With the right side toward the pinhole it is filter F3 when the top is forward and the solar panels' rest rail when the bottom is. With the left side toward it, the lower left corner's Z way meets fan B's duct on the hinged panel. The limits below are 1° inside the last pose that touches nothing, from a sweep of every 5° of tilt against every whole degree of swing on the 3D solids; where the rails stop the plane first, they are the rail limit. Full swing needs the right side toward the pinhole and no tilt; C8 is inside the rail limit but not inside these.
+
+<!-- BEGIN filmpose:side-limits -->
+| Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |
+|---|---|---|---|---|
+| 0° | 28° | 28° | 17° | 17° |
+| 5° | 25° | 26° | 19° | 14° |
+| 10° | 23° | 24° | 21° | 12° |
+| 15° | 20° | 21° | 24° | 10° |
+| 20° | 18° | 19° | 22° | 8° |
+| 25° | 16° | 20° | 20° | 6° |
+| 30° | 15° | 18° | 18° | 4° |
+| 35° | 14° | 17° | 17° | 2° |
+| 40° | 12° | 15° | 17° | 0° |
+
+*Largest swing at each tilt, by which side and edge are toward the pinhole; plane centered at mid-rail (1,181mm).*
+<!-- END filmpose:side-limits -->
+
+The plane also stops short of the front end of its rails when flat: the frame meets fan B on the hinged panel, so a flat plane comes no nearer than 560mm from the pinhole wall. The spray bar's pole and hose are laid by before the plane is moved.
 
 ---
 

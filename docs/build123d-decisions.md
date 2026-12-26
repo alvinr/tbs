@@ -953,7 +953,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Also seen, cut or not:** the highest stress is where the straps cross the front top rail, about 475MPa in that model, more than plain steel tube can take. The real cage has the bottle behind it, so this is on the safe side, but the straps should only be pulled snug, with edge protectors on the front rail.
 - **Not checked yet:** whether the seller's cages have this shape. That is a measurement when the totes arrive.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/86-tote-corner.png`
-- **Now:** nothing changed. The measuring is on the build checkpoints list.
+- **Now:** built at nominal sizes, marked “confirm after measuring” (Stacking Sheet 4, both versions, and the 3D models). The tube is 1in square, 293mm long. It laps 25mm lower than the picture, under the rail ends instead of between them, because a clamp needs the rails to run past it: the rails end 198mm short of the corner, 20mm past the tube, not 215mm. The clamps are picked once the cage's own rail is measured. Straps snug with edge protectors: in the frame report and the manual. The checkpoint rows stay.
 
 ### 87. Hinged panel: its top corners meet the castings at the cargo doors
 
@@ -1020,7 +1020,7 @@ Each has a before/after picture; the path is under *Details*.
   What stops it is filter F3 with the top forward, and the solar rest rail with the bottom forward. At 28° of swing the film is clear up to 2° of tilt with the top forward and 1° with the bottom forward, so the limit there is no tilt. The table leaves out the two pipes on the walkway deck, which are decision 92. The left side toward the pinhole keeps the rails' own limits at the full-tilt and full-swing corners tested.
 - **Also:** the spray bar's pole and hose must be laid by before the film is tilted.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/90-film-pose-limits.png`
-- **Now:** nothing changed.
+- **Now:** built. The table is in the film plane report §5 and the manual, step 1.9, and the 3D check now tests every row of it. At 35° of tilt with the bottom forward the limit is 17°, not 18°: the rails stop at 17.5°. **What I said about the left side was wrong:** I had tested only its end positions, and the corner has to pass through fan B's duct to reach some of them. The report and the manual now give the true limits for the left side too. Decision 102 asks whether to move the fan.
 
 ### 91. Hinged panel: a skin channel touches the hinge bracket welds
 
@@ -1338,6 +1338,21 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/101-near-end-beam.png`
 - **Now:** the beam is as before, 7.9mm into the plate. Nothing changed.
 
+### 102. Film plane: the lower left corner meets fan B
+
+- **Problem:** With the left side toward the pinhole, the tilt slide bar on the film's lower left corner runs into fan B's duct on the hinged panel. In 90 I told you that side was clear up to the rails' own limits. That was wrong: the end positions are clear, but the bar has to pass through the duct to get there.
+- **What it costs today:** with no tilt, 17° of swing instead of 28°. With the bottom forward as well it drops quickly: 12° of swing at 10° of tilt, 8° at 20°, none at 40°. Full 28° swing works only with the right side toward the pinhole and no tilt.
+- **Real or drawing:** Real.
+- **Choices:**
+    - (a) Leave the fan and keep the lower limits. They are already in the report and the manual, so the film is safe either way.
+    - **(b) Raise fan B by 110mm**, from 700mm to 810mm above the floor. The bar then passes 7mm under the duct. The plywood band it is bolted to is tall enough.
+- **Recommendation:** (b). It gives the left side back everything the rails allow, except at 40° of tilt with the bottom forward, where the frame touches the fan's body by 3mm at 6° of swing. The fan is not made yet, so it is only a change on paper: the hole in the band, the outside louver, the fan's cable and its drawings.
+- **To buy:** none.
+- **Checked for (b):** 132 film positions with the fan raised, against everything near that corner. Only that one touches the fan. The fan's cable has to move up with it. The air path and the light test are not yet checked with the fan higher.
+- **Flat film:** still no nearer than 560mm, with either choice.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/102-fan-b-film-corner.png`
+- **Now:** the fan is where it was. The lower limits are in the report and the manual.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1446,6 +1461,7 @@ The fixes belong on `tidy-up`.
 | E97 | Solar array labels, electrical Sheets 1, 6 and 7 | **Fixed.** Said 12V and 30A. The panels are 24V-class and give 20.6A together. Now both come from one place |
 | E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
 | E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. Decision 100b |
+| E100 | Construction report, step 1.7 | The tote frame's top ring is fitted last on site, after the totes; the frame report §3.8 welds it in the shop. One of the two is wrong |
 
 ## What is done
 

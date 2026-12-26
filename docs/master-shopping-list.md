@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,614 | $5,327 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $9,949 | $11,462 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,015 | $11,555 |
 | 6. Electrical — power, circuits, wiring | $4,425 | $4,835 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,590 | $5,247 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,468** | **~$47,563** |
+| **TOTAL (base build + 50-print run)** | **~$38,534** | **~$47,656** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 163 | $6,754–$7,429 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,820–$12,534 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 101 | $5,993–$6,753 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 104 | $6,060–$6,847 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,915–$5,628 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 63 | $6,634–$9,597 |
-| **Total** | | **612** | **$39,230–$46,917** |
+| **Total** | | **615** | **$39,297–$47,010** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -458,7 +458,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Axle saddle clamps ×8 (304 SS 1/8 × 1/2in flat-bar stock, McMaster 8992K113, 2 ft)](https://www.mcmaster.com/8992K113/) (8992K113) | 1 2 ft bar | McMaster-Carr | spray | center | $8 |
 | [#10 × 1in 18-8 SS self-drilling screws (25-pack)](https://www.mcmaster.com/90415A129/) (90415A129) | 1 25-pack | McMaster-Carr | spray | center | $6 |
 | [Nylon zip ties, 8in (200mm)](https://www.harborfreight.com/8-inch-black-cable-ties-pack-of-100-34635.html) (34635) | 1 100-pack | Harbor Freight | spray | center | $3 |
+| Corner protector for 2in straps, plastic or rubber (4-pack) — upper totes' front top rails | 1 4-pack | Local fab | ibc-frame | right | $8–$15 |
 | [#10 × 1in Phillips pan-head (rounded-head) wood screw, zinc — four battery switches → fascia](https://www.mcmaster.com/products/wood-screws/screw-size~no-10/) | 1 pack | McMaster-Carr | electrical | pinhole-wall | $8–$15 |
+| Tube clamp, zinc-plated steel, for a 1in tube crossing a cage rail at 45° — cut cage corners | 4 ea | McMaster-Carr | ibc-frame | right | $20–$40 |
 | [Half-lap hold-down screws (M5×25 flat-head, 18-8 SS, McMaster 92125A216, 50-pack)](https://www.mcmaster.com/92125A216/) (92125A216) | 4 ea | McMaster-Carr | ibc-frame | right | $4 |
 | [M6 twist-resistant rivet nut, 0.7–4.2mm grip (McMaster 95105A183, 25-pack) — grating clip anchors + right beam locks](https://www.mcmaster.com/95105A183/) (95105A183) | 2 pack-25 | McMaster-Carr | walkway | whole-container | $20 |
 | [M6 × 40 hex head screw, class 8.8 zinc (McMaster 91280A342, 50-pack) — grating clip fixings (WF5) + left beam locks (WF7)](https://www.mcmaster.com/91280A342/) (91280A342) | 1 pack-50 | McMaster-Carr | walkway | whole-container | $11 |
@@ -469,7 +471,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 90 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,243–$4,449** |
+| **fasteners-hardware subtotal** | | | | | **$4,271–$4,504** |
 
 ### optics
 
@@ -641,6 +643,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Steel angle 1×1×3/16in, 60in — rear-panel bracket + skid standoff stock | 1 ea | Steel service center | water | right | $40 |
 | Steel backing plate — 5/16 × 2-1/2in A36 flat bar, cut 154mm (end wall, exterior) | 1 3 ft bar | Steel service center | ibc-frame | right | $15–$25 |
 | [Steel flat bar 25×3mm — ribbon support cross-brace](https://www.mcmaster.com/6775T373/) (6775T373) | 1 3ft bar | McMaster-Carr | water | pinhole-wall | $18 |
+| [Steel square tube 1 × 1 × 0.120in, 6 ft — across the upper totes' cut cage corners](https://www.zoro.com/zoro-select-carbonsteelsquaretube-6ft-l-1in-w-htsq11120-72/i/G914563353/) | 1 6 ft stick | Zoro | ibc-frame | right | $39 |
 | Transition bearing plate | 2 ea | Local fab | walkway | whole-container | $5–$10 |
 | Upper end-retainer plate blank — mild steel Ø90 × 4mm disc (Ø10.5 c'bore) | 1 ea | Local fab | lightlock | left | $3 |
 | Walkway-arm CJ crush sleeves | 4 ea | Local fab | ibc-frame | right | $0 |
@@ -652,7 +655,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,636–$9,278** |
+| **steel-structural subtotal** | | | | | **$7,675–$9,317** |
 
 ### substrate-fabric
 
@@ -747,8 +750,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 95 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,030–$9,038 |
-| McMaster-Carr | 287 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,257–$7,330 |
+| Local fab | 96 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,038–$9,053 |
+| McMaster-Carr | 288 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $7,277–$7,370 |
 | Online Metals | 17 | aluminum, stainless-sheet, steel-structural | $4,871–$5,291 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
@@ -764,9 +767,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | Local machine shop | 1 | fabrication-labor | $250–$500 |
 | Grainger | 10 | aluminum, fasteners-hardware, seals-gaskets | $497 |
 | Metals Depot | 3 | steel-structural | $373–$441 |
+| Zoro | 4 | electrical-distribution, fasteners-hardware, steel-structural | $392–$402 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
-| Zoro | 3 | electrical-distribution, fasteners-hardware | $354–$364 |
 | Local powder coater | 3 | adhesives-finishes | $100–$300 |
 | Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 2 | bearings-motion | $288 |

@@ -22,7 +22,7 @@ import re
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle
+from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1, XPORT_CAP_D, XPORT_CAP_LEVER_SPAN, XPORT_PITCH, CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CORRIDOR_YD_NEAR, PUMP_X, CPANEL_ZONE_W, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_N, DIAGRAMS_DIR
 sys_models = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
@@ -46,6 +46,8 @@ import ibc_frame_cutlist as cl              # frame weight + wall-hanger/cleat s
 RHS_IN = fmt_tube(IBC_FRAME_RHS, IBC_FRAME_RHS, IBC_FRAME_T, mm=False)
 import ibc_frame_load as fl                 # tote tare
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
+from tbs_constants import (IBC_CUT_RAIL, IBC_CUT_CAST_X, IBC_CUT_GAP, IBC_CUT_TUBE, IBC_CUT_TUBE_L, IBC_CAGE_RAIL_W, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y,
+                           ibc_cut_tube, HP_CAST_YD, HP_CAST_Z0, IBC_CUT_POST_Z)
 from tbs_constants import (IBC_STRAP_PAIRS, IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_Z_CORR, ibc_endwall_ring_z, ibc_strap_pull_deg, IBC_ENDWALL_DRING_YDS, IBC_ENDWALL_DRING_OFF,
                            ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
                            LT_STAY_RING_W, LT_STAY_RING_H, IBC_MAT_PAD_XS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_X, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
@@ -531,7 +533,7 @@ def sheet2():
         "SECURING NOTES:",
         "1. Fastening + weld CONSTRUCTION details (cleat, wall hanger, lash-ring weld, brackets) → see IBC SUPPORT FRAME fabrication set, Sheets 4 + 7.",
         f"2. The {cl.N_LASH_RINGS} weld-on lash rings sit on the top tier's lower retaining bar (2 per bar, Yd {', '.join(fmt_num(y) for y in ring_yds)}) — one per strap; the bottom tier carries no ring.",
-        f"3. Each strap: ratchet on its front ring, up the tote face, over the top tote to a side edge, down that side to a 3028T31 D-ring on the END WALL beside the back corner (side gaps Z{rz}, corridor pair Z{rzc}; clip CL {fmt_mm(IBC_ENDWALL_DRING_OFF)} off the tote side) — the corridor straps wrap the deep-box frame's top-back corner; 2 per stack, one each side. Hook the wall end before the top tote goes in; tension only at the front ratchet; re-check after 50 km.",
+        f"3. Each strap: ratchet on its front ring, up the tote face, over the top tote to a side edge, down that side to a 3028T31 D-ring on the END WALL beside the back corner (side gaps Z{rz}, corridor pair Z{rzc}; clip CL {fmt_mm(IBC_ENDWALL_DRING_OFF)} off the tote side) — the corridor straps wrap the deep-box frame's top-back corner; 2 per stack, one each side. Hook the wall end before the top tote goes in; tension only at the front ratchet, snug, with an edge protector on the cage's front top rail; re-check after 50 km.",
         f"4. All 4 end-wall D-rings: clip welded (W4) to an inside plate through-bolted across the end wall to an exterior backing plate (2× M12×{IBC_ENDWALL_BOLT_L}, crush sleeves, sealant — Detail A); fit them before the totes go in. The corridor pair sits at Z{rzc}, its backing plates clear under the X-port box flange outside the wall.",
         f"5. The totes are otherwise trapped by the side walls ({fmt_mm(SIDE_GAP)} gap each side) + the sealed end wall; friction pads under each tote.",
     ], -240, -150, spacing=66, fs=7, font=FONT, width=2800, wrap=120)
@@ -856,6 +858,47 @@ def _cap_center(yd, z0):
 #   - Equipment panel with pumps and filters
 #   - Pipe sizing and material annotations
 # ═══════════════════════════════════════════════════════════════════════════════
+C_CAST = "#C9A66B"
+
+
+def _cut_corner(ax, far, P, lw=0.8, zorder=12):
+    """An upper tote's cut cage corner in plan, under the container's corner casting; P maps (X, Yd) to the sheet."""
+    y0, side = (IBC_FAR_Y, 1) if far else (BLUE_IBC_Y, -1)
+    wall, edge = (C_WID, y0 + IBC_D) if far else (0, y0)
+    r, c, xe = IBC_CAGE_RAIL_W / 2, IBC_CAGE_INSET, IBC_COL_X + IBC_W
+    box = lambda x_, y_, u, v, z, **k: ax.add_patch(Polygon([P(x_, y_), P(u, y_), P(u, v), P(x_, v)], closed=True, zorder=z, **k))
+    x_lo, y_in = xe - IBC_W / 4, edge - side * IBC_D / 4
+    box(x_lo, edge - side * (c - r), xe - IBC_CUT_RAIL, edge - side * (c + r), zorder, fc=C_STEEL, ec=C_OUT, lw=lw)
+    box(xe - c - r, y_in, xe - c + r, edge - side * IBC_CUT_RAIL, zorder, fc=C_STEEL, ec=C_OUT, lw=lw)
+    ax.add_patch(Polygon([P(*p) for p in ibc_cut_tube(far, IBC_COL_X, y0)], closed=True, fc="#5B8C5A", ec=C_OUT, lw=lw, zorder=zorder - 0.5))
+    box(IBC_CUT_CAST_X, wall, C_LEN, wall - side * HP_CAST_YD, zorder + 1, fc=C_CAST, ec=C_OUT, lw=lw, ls="--", alpha=0.75)
+
+
+def _cut_corner_detail(ax, ox, oy, k=2):
+    """The near upper tote's cut corner, enlarged k times, its corner of the container at (ox, oy)."""
+    P = lambda x_, y_: (ox + (x_ - C_LEN) * k, oy + y_ * k)
+    xe, c, r = IBC_COL_X + IBC_W, IBC_CAGE_INSET, IBC_CAGE_RAIL_W / 2
+    x_lo, y_hi, band = xe - IBC_W / 4, BLUE_IBC_Y + IBC_D / 4, SHELL_T / 2
+    ax.add_patch(Polygon([P(x_lo, BLUE_IBC_Y + IBC_BOTTLE_INSET_Y), P(xe - IBC_BOTTLE_INSET_X, BLUE_IBC_Y + IBC_BOTTLE_INSET_Y),
+                          P(xe - IBC_BOTTLE_INSET_X, y_hi), P(x_lo, y_hi)], closed=True, fc=C_BLUE_IBC, ec="none", alpha=0.35, zorder=4))
+    for a, b, u, v in ((x_lo, -band, C_LEN + band, 0), (C_LEN, 0, C_LEN + band, y_hi)):
+        ax.add_patch(Polygon([P(a, b), P(u, b), P(u, v), P(a, v)], closed=True, fc=C_WALL, ec=C_OUT, lw=0.8, hatch="///", zorder=3))
+    _cut_corner(ax, False, P)
+    x_tag = P(C_LEN + band, 0)[0] + band
+    ax.text(P(x_lo, 0)[0], P(0, y_hi)[1] + 3 * SHELL_T,
+            f"CUT CAGE CORNER, BOTH UPPER TOTES (plan ×{k}; far tote = mirror)\nCONFIRM AFTER MEASURING the castings and the cages",
+            ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(*P(x_lo + IBC_CUT_RAIL / 2, BLUE_IBC_Y + IBC_CUT_RAIL), "bottle of the\nupper tote", ha="center", va="center", fontsize=6, color=C_DIM, **FONT, zorder=10)
+    leader(ax, *P(IBC_CUT_CAST_X + r, r), P(x_lo, 0)[0], P(0, -band)[1] - SHELL_T,
+           f"container's corner casting (nominal): underside Z{HP_CAST_Z0:g}, below the cage top Z{IBC_H_STK_1000:.0f}", fs=5.5, ha="left", va="top", font=FONT)
+    mx, my = (sum(v) / 4 for v in zip(*ibc_cut_tube(False, IBC_COL_X, BLUE_IBC_Y)))
+    leader(ax, *P(mx + IBC_CUT_RAIL / 4, my + IBC_CUT_RAIL / 4), x_tag, P(0, y_hi)[1],
+           f"{fmt_in(IBC_CUT_TUBE)} square tube,\n{IBC_CUT_TUBE_L:.0f}mm, under the\nrail ends, {fmt_mm(IBC_CUT_GAP)} behind\nthe casting; clamped\nto each rail", fs=5.5, ha="left", va="top", font=FONT)
+    leader(ax, *P(xe - c, BLUE_IBC_Y + IBC_CUT_RAIL), x_tag, P(0, BLUE_IBC_Y + IBC_CUT_RAIL / 2)[1],
+           f"both top rails end\n{IBC_CUT_RAIL:.0f}mm short of the\npallet's corner; corner\npost cut {IBC_CUT_POST_Z:.0f}mm above\nthe pallet's underside", fs=5.5, ha="left", va="top", font=FONT)
+    draw_dim_h(ax, P(xe - IBC_CUT_RAIL, 0)[0], P(xe, 0)[0], P(0, BLUE_IBC_Y / 2)[1], f"{IBC_CUT_RAIL:.0f}mm", fs=5.5, font=FONT)
+
+
 def sheet4():
 
     # Plan view of IBC zone + corridor
@@ -1037,7 +1080,7 @@ def sheet4():
         ax.add_patch(Circle((cx, cy), IBC_CAP_D / 2, fc="white" if top else "none", ec=C_OUT,
                             lw=1.2 if top else 0.8, ls="-" if top else "--", alpha=0.9, zorder=7 if top else 6))
         near = yd < IBC_FAR_Y
-        lx = cx + (330 if top else -330)
+        lx = cx + (105 if top else -330)                      # clear of the cut cage corner
         ly = cy + (-330 if near else 330)
         leader(ax, cx, cy, lx, ly, f"{tote} TOP CAP (Cary 26WA34)\n{inflow}\n{draw_}",
                fs=5.5, color=C_OUT, ha="left" if top else "right", va="top" if near else "bottom", font=FONT)
@@ -1091,6 +1134,10 @@ def sheet4():
     # IBC depth (near column)
     draw_dim_v(ax, (IBC_COL_X - 80), (BLUE_IBC_Y), (near_col_r),
                f"{IBC_D}mm", fs=5.5, font=FONT)
+
+    for far in (False, True):
+        _cut_corner(ax, far, lambda x_, y_: (x_, y_), lw=0.5)
+    _cut_corner_detail(ax, leg_x + IBC_W / 2 + SHELL_T, -SHELL_T)
 
     # Wall clearance
     draw_dim_v(ax, (IBC_COL_X - 120), (0), (BLUE_IBC_Y),

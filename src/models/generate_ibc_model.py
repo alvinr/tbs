@@ -40,6 +40,7 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y,
                            IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
                            IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W, IBC_BREATHER_HEAD_D, IBC_BREATHER_HEAD_H, IBC_BREATHER_OFF, IBC_BOTTLE_TOP_Z,
                            IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
+                           IBC_CUT_RAIL, IBC_CUT_POST_Z, IBC_CUT_TUBE, IBC_CUT_TUBE_Z, ibc_cut_tube,
                            IBC_Z0_BOT, IBC_Z0_TOP, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS)
 
 TOTES = [
@@ -231,16 +232,22 @@ def _pallet(nm, yd, z0, col, alpha):
 
 def _cage(nm, yd, z0, alpha):
     """Ghost of the cage's frame as a cube: the top perimeter rail (inset IBC_CAGE_INSET from the pallet edges, no
-    cross bars, as on the Schütz MX) plus the four vertical corner bars from the pallet top up to the rail."""
+    cross bars, as on the Schütz MX) plus the four vertical corner bars from the pallet top up to the rail. The upper totes'
+    wall-side rear corner is cut off under the container's corner casting, with a square tube across it."""
     r, ci = IBC_CAGE_RAIL_W / 2, IBC_CAGE_INSET
     zc = z0 + IBC_H_1000 - r
     x0, x1, y0, y1 = IBC_COL_X + ci, IBC_COL_X + IBC_W - ci, yd + ci, yd + IBC_D - ci
     a = max(alpha, 0.5)
     cyl = lambda lbl, x, y, L, ax: draw.ruby_cylinder(f"{nm} cage {lbl}", x, y, zc, r, L, color=draw.C_STEEL, alpha=a, n=12, axis=ax)
-    return "\n".join([cyl("top rail -Yd", x0, y0, x1 - x0, "x"), cyl("top rail +Yd", x0, y1, x1 - x0, "x"),
-                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0, y1 - y0, "y")] +
+    upper, far = z0 == IBC_Z0_TOP, yd == IBC_FAR_Y
+    cut = IBC_CUT_RAIL - ci if upper else 0
+    lost = {True: 4, False: 2}[far] if upper else None
+    tube = [draw.ruby_prism(f"{nm} cage corner tube", ibc_cut_tube(far, IBC_COL_X, yd), z0 + IBC_CUT_TUBE_Z, IBC_CUT_TUBE,
+                            color=draw.C_STEEL)] if upper else []
+    return "\n".join(tube + [cyl("top rail -Yd", x0, y0, x1 - x0 - (0 if far else cut), "x"), cyl("top rail +Yd", x0, y1, x1 - x0 - (cut if far else 0), "x"),
+                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0 + (0 if far else cut), y1 - y0 - cut, "y")] +
                      [draw.ruby_cylinder(f"{nm} cage corner bar {i}", cx, cy, z0 + IBC_PALLET_H, IBC_CAGE_TUBE_D / 2,
-                                         IBC_H_1000 - IBC_PALLET_H - r, color=draw.C_STEEL, alpha=a, n=12, axis="z")
+                                         (IBC_CUT_POST_Z if i == lost else IBC_H_1000 - r) - IBC_PALLET_H, color=draw.C_STEEL, alpha=a, n=12, axis="z")
                       for i, (cx, cy) in enumerate(((x0, y0), (x1, y0), (x0, y1), (x1, y1)), 1)])
 
 

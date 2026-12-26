@@ -77,9 +77,9 @@ def cooler():
     return [("", K.box(0, 0, 0, t.EVAP_D, t.EVAP_W, t.EVAP_H), t.C_EVAP)]
 
 
-def tote(liquid, clear):
+def tote(liquid, clear, cut=None):
     """1,000 L caged tote. Origin: lower corner of its pallet; x along its 1,200mm, z up; the outlet faces -x. `liquid` colors the bottle,
-    `clear` is how solid it looks."""
+    `clear` is how solid it looks. `cut` ("-Yd" or "+Yd") is the side whose rear cage corner is cut off, under the container's casting."""
     L, D, w, deck, pal, c = t.IBC_W, t.IBC_D, t.IBC_PALLET_RUNNER_W, t.IBC_PALLET_DECK_OFF, t.IBC_PALLET_H, t.IBC_CAGE_INSET
     ix, iy, r, top = t.IBC_BOTTLE_INSET_X, t.IBC_BOTTLE_INSET_Y, t.IBC_CAGE_RAIL_W / 2, t.IBC_H_1000 - t.IBC_CAGE_RAIL_W / 2
     q, z0, face, see = t.IBC_OUTLET_RECESS_W / 2, t.IBC_OUTLET_RECESS_Z0, OUTLET_FACE, max(clear, 0.5)
@@ -89,17 +89,25 @@ def tote(liquid, clear):
                ("runner -X", 0, w, w, D - 2 * w, 0, deck), ("runner +X", L - w, w, w, D - 2 * w, 0, deck))
     rails = (("-Yd", c, c, (1, 0, 0), L), ("+Yd", c, D - c, (1, 0, 0), L), ("-X", c, c, (0, 1, 0), D), ("+X", L - c, c, (0, 1, 0), D))
     corners = ((c, c), (L - c, c), (c, D - c), (L - c, D - c))
+    off = lambda n: t.IBC_CUT_RAIL - c if cut and n in (cut, "+X") else 0
+    start = lambda n: off(n) if n == "+X" and cut == "-Yd" else 0
+    post = lambda i: t.IBC_CUT_POST_Z if i == {"-Yd": 2, "+Yd": 4}.get(cut) else top
     return [*((f" pallet {n}", K.box(x, y, z, a, b, h), PALLET) for n, x, y, a, b, z, h in runners),
             (" bottle", K.box(ix, iy, pal, L - 2 * ix, D - 2 * iy, t.IBC_BOTTLE_TOP_Z - pal), liquid, clear),
             (" outlet recess (D)", K.bar([(ix - 2, y, z) for y, z in dict.fromkeys(recess)], (2, 0, 0)), PALLET),
             (" outlet fitting DN50", K.rod((face, D / 2, t.IBC_VALVE_Z), (1, 0, 0), t.IBC_OUTLET_FIT_D / 2, ix + t.IBC_OUTLET_RECESS_DEPTH - face), ST),
-            *((f" cage top rail {n}", K.rod((x, y, top), d, r, run - 2 * c), ST, see) for n, x, y, d, run in rails),
-            *((f" cage corner bar {i}", K.rod((x, y, pal), Z, t.IBC_CAGE_TUBE_D / 2, top - pal), ST, see) for i, (x, y) in enumerate(corners, 1))]
+            *((f" cage top rail {n}", K.rod((x, y + start(n), top), d, r, run - 2 * c - off(n)), ST, see) for n, x, y, d, run in rails),
+            *((f" cage corner bar {i}", K.rod((x, y, pal), Z, t.IBC_CAGE_TUBE_D / 2, post(i) - pal), ST, see) for i, (x, y) in enumerate(corners, 1))]
 
 
 def friction_pad():
     """1/4in rubber under a pallet runner. Origin: lower corner; x along the runner."""
     return [("", K.box(0, 0, 0, t.IBC_MAT_STRIP_L, t.IBC_MAT_STRIP_W, t.IBC_MAT_T), "#2B2B2B")]
+
+
+def tote_corner_tube(far):
+    """1in square tube across an upper tote's cut cage corner. Origin: the tote's."""
+    return [("", K.bar([(x, y, t.IBC_CUT_TUBE_Z) for x, y in t.ibc_cut_tube(far)], (0, 0, t.IBC_CUT_TUBE)), ST)]
 
 
 def tote_cap():
@@ -251,7 +259,7 @@ ITEMS = {"valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-
          "bulkhead-2in": bulkhead, "camlock-2in-male": camlock, "camlock-dust-cap-2in": dust_cap, "ibc-cap-vent-stopper": dosing_plug, "tray-pickup-strainer": strainer,
          "coupling-half": coupling,
          "shurflo-2088": pump, "seaflo-accumulator": accumulator, "acc-band-clamp": band_clamp, "bigblue-housing": filter_housing, "valve-v050fp-supply": ball_valve, "valve-v050fp-wall": ball_valve, "valve-v050fp-corridor": ball_valve, "pipe-support-clips": loop_clamp,
-         "ibc-tote-1000l": tote, "ibcf-antislip-mat": friction_pad, "ibc-top-cap": tote_cap, "ibc-breather": breather, "lifepo4-100ah": battery, "solar-stow-straps": battery_strap, "evap-cooler-mc18m": cooler}
+         "ibc-tote-1000l": tote, "tote-corner-tube": tote_corner_tube, "ibcf-antislip-mat": friction_pad, "ibc-top-cap": tote_cap, "ibc-breather": breather, "lifepo4-100ah": battery, "solar-stow-straps": battery_strap, "evap-cooler-mc18m": cooler}
 SIZED = {"pipe-support-clips": lambda od: "pipe-support-clips" if od < 24 else "pipe-support-clips-3q"}
 
 

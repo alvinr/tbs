@@ -132,11 +132,11 @@ def pivot(s):
     a = t.MAX_SWING_DEG
     plan_of(s, "BL", 300, 92, 46, 50, 1 / 2.4, swing=a)
     s.text(323, 150, f"SWING {a:g}°: ball tips in its\nhousing (cone ±{t.FP_ROD_END_SWIVEL / 2:g}°)", fs=6.2, color=PURPLE, ha="center")
-    s.text(510, 178, "COMBINED LIMIT\n(rail depth)", bold=True, fs=6.4)
-    s.text(510, 168, "tilt   max swing", bold=True, fs=6)
+    s.text(510, 178, "COMBINED LIMIT\n(rails alone)", bold=True, fs=6.4)
+    s.text(510, 165, "tilt   max swing", bold=True, fs=6)
     for n in range(5):
-        s.text(510, 162 - 5 * n, f"{10 * n:3d}°   {math.floor(2 * max_swing_at(10 * n)) / 2:g}°", fs=6)
-    s.text(510, 135, f"ball cone never binds\n(swing ≤ {a:g}° of ±{t.FP_ROD_END_SWIVEL / 2:g}°)", fs=6)
+        s.text(510, 160 - 5 * n, f"{10 * n:3d}°   {math.floor(2 * max_swing_at(10 * n)) / 2:g}°", fs=6)
+    s.text(510, 135, f"ball cone never binds\n(swing ≤ {a:g}° of ±{t.FP_ROD_END_SWIVEL / 2:g}°)\nLess where equipment is\nin the way: report §5", fs=6)
 
 
 def inside(s, tag, x, y, w, h, z0):

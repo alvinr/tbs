@@ -5,7 +5,8 @@
 
     python film_reach.py [--jobs 6] [--near 10]          # exit 1 when a moving part runs into something
 
-The plane is set flat at both ends of its travel, at mid-rail and over the pipes by the corridor, then to full tilt, full swing and the two combined limits, each both ways.
+The plane is set flat at both ends of its travel, at mid-rail and over the pipes by the corridor, then to full tilt and to every limit in the film plane
+report's table (FP_RIGHT_FWD_SWING, FP_LEFT_FWD_SWING).
 The rest of the container stands as when printing, the spray bar's pole and hose laid by. A skate against its own rail is left to check_film_plane_motion.py.
 """
 import argparse
@@ -23,14 +24,14 @@ import kernel as K
 import tbs_constants as t
 
 MID = (t.FP_Y + t.FP_Y_MIN) / 2
-T, S, ST, TS = t.MAX_TILT_DEG, t.MAX_SWING_DEG, t.MAX_SWING_AT_FULL_TILT, t.MAX_TILT_AT_FULL_SWING
-NEAR = 560                                                 # flat, the frame passes fan B; the rails run on to FP_Y_MIN for a tilted or swung edge
-POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes", 0, 0, NEAR), ("flat, over the corridor pipes", 0, 0, 1000), ("flat, mid-rail", 0, 0, MID)]
-POSES += [(f"tilt {a}°, swing {b}°", a, b, MID) for a, b in ((T, 0), (-T, 0), (0, S), (0, -S), *((i * T, j * ST) for i in (1, -1) for j in (1, -1)), *((i * TS, j * S) for i in (1, -1) for j in (1, -1)))]
+T = t.MAX_TILT_DEG
+POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes", 0, 0, t.FP_FLAT_MIN), ("flat, over the corridor pipes", 0, 0, 1000), ("flat, mid-rail", 0, 0, MID)]
+POSES += [(f"tilt {k * a}°, swing {way * b}°", k * a, way * b, MID) for way, table in ((-1, t.FP_RIGHT_FWD_SWING), (1, t.FP_LEFT_FWD_SWING))     # swing > 0: left side toward the pinhole
+          for a, two in table.items() for k, b in zip((1, -1), two) if a or k > 0]
+POSES.append((f"tilt {T}°, swing 0°", T, 0, MID))
 LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89"),
-           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor)", "decision 97"),
-           (r"", r"^(Filter F[23] sump|SV-01 |P-02 -> ACC-02|Solar rest rail)", "decision 90")]
+           (r"^(X \(swing\) (carriage|way) \(BR|X carriage UHMW|Hanger plate \(BR)", r"^(P-02 -> ACC-02|Blue trunk: corridor)", "decision 97")]
 REST = []
 
 

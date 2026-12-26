@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Film plane limits (decision 90)**: tilted and swung, the plane meets filter F3, the solar rest rail or fan B's duct before its rails run out, so the film plane report and the Operating Manual give the largest swing for each tilt on each side, and 560mm as the nearest flat position.
+- **Upper totes clear the container's corner castings (decision 86)**: one corner of each upper tote's cage is cut off and a 1in tube clamped across it. Nominal sizes, to be confirmed when the container and the totes are measured. The tote straps are pulled snug only, over edge protectors.
 - **Totes can go in past the frame (decision 88)**: the eight front-bar cleats are screwed to the frame's uprights after the totes are in (6 × #12-14 × 1-1/4in self-drillers each) instead of welded on, and the wall hangers go on after the totes too. As welded, they left 886mm for a tote 1,000mm wide.
 - **Walkway outside plates and welds (decision 85)**: the plates behind the wall brackets are now 3/8in and 1/2in flat bar, checked in bending between the wall's folds (safety factor 2.7 or more; the 1/4in plates reached 0.8 to 1.2), and start 10mm higher, clear of the container's bottom rail. The near and far decks have a 6mm bevel over the bracket welds.
 - **120V wiring, reports corrected.** The electrical and safety reports now name both 120V lines in the container (the cooler's and the shore charger's), and say that an E-stop switches neither off. An electrician's check of both lines is on the build checkpoints.

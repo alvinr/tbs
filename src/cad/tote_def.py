@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""tote_def.py — the four caged totes in place, on their friction pads, each with its top cap and breather. The shapes are bought.py's.
+"""tote_def.py — the four caged totes in place, on their friction pads, each with its top cap and breather. The upper two have their wall-side rear cage corner cut off. The shapes are bought.py's.
 
 IBC-1 and IBC-2 (Blue) stand on IBC-3 (Brown) and IBC-4 (Waste). Every part's key is its name and starts with the tote's name.
 """
@@ -19,7 +19,10 @@ def totes(alpha=0.55):
         for side, y0 in (("-Yd", y), ("+Yd", y + t.IBC_D - t.IBC_MAT_STRIP_W)):
             for i, x in enumerate(t.IBC_MAT_PAD_XS, 1):
                 P += B.put("ibcf-antislip-mat", None, f"{name} friction mat pad {side} {i}", (t.IBC_COL_X + x, y0, z - t.IBC_MAT_T))
-        P += B.put("ibc-tote-1000l", None, name, (t.IBC_COL_X, y, z), liquid=liquid, clear=alpha)
+        far = y == t.IBC_FAR_Y
+        P += B.put("ibc-tote-1000l", None, name, (t.IBC_COL_X, y, z), liquid=liquid, clear=alpha, cut=("+Yd" if far else "-Yd") if z == HIGH else None)
+        if z == HIGH:
+            P += B.put("tote-corner-tube", None, f"{name} cage corner tube", (t.IBC_COL_X, y, z), far=far)
     return P
 
 

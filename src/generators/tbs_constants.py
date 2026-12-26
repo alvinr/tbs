@@ -288,6 +288,14 @@ UJOINT_ANGLE  = 45     # max operating angle per side (deg)
 # film_plane_poses.py gate recomputes them from the exact pose and fails if they drift.
 MAX_SWING_AT_FULL_TILT = 17.0   # max swing (°) at MAX_TILT_DEG
 MAX_TILT_AT_FULL_SWING = 7.0    # max tilt (°) at MAX_SWING_DEG
+# With the plane's RIGHT side toward the pinhole the wall's equipment stops it first (filter F3 at the top, the solar rest rail at the
+# bottom): {tilt °: (max swing with the top toward the pinhole, with the bottom toward it)}, plane centered at mid-rail. Each is 1° inside the
+# last clear pose of a 1° sweep on the solids; src/cad/film_reach.py tests every row.
+FP_RIGHT_FWD_SWING = {0: (28, 28), 5: (25, 26), 10: (23, 24), 15: (20, 21), 20: (18, 19), 25: (16, 20), 30: (15, 18), 35: (14, 17), 40: (12, 15)}
+# With its LEFT side toward the pinhole the lower left corner's Z way meets fan B's duct on the hinged panel (the same table, the duct taken as
+# solid; the rails stop it first from 15° of tilt with the top toward the pinhole).
+FP_LEFT_FWD_SWING = {0: (17, 17), 5: (19, 14), 10: (21, 12), 15: (24, 10), 20: (22, 8), 25: (20, 6), 30: (18, 4), 35: (17, 2), 40: (17, 0)}
+FP_FLAT_MIN = 560               # flat, the plane comes no nearer the pinhole wall than this (mm, joint depth): fan B is in the way
 UJOINT_STUB_OD = 9.53  # 3/8" 304 stub-shaft OD (mm) — matches bore (parts.py fp-stub-shaft)
 # RETENTION (J3/J4): 3/8" KEYWAY bore (3/32×3/64 key) + set screw — the stub is keyed (anti-rotation)
 # and the joint's set screw locks it axially. Needle-bearing, stainless, 45° confirmed (2026-08-13).
@@ -3010,6 +3018,21 @@ PANEL_Z_TOP    = 2300   # swing-panel top edge Z (mm)
 # (docs/build-checkpoints.md), then cut the notch and the box tops.
 HP_CAST_Z0     = C_HGT + CONTAINER_ROOF_CORR_DEPTH + CONTAINER_CAST_PROUD - CONTAINER_CAST_H   # 2296 — casting underside
 HP_CAST_YD     = CONTAINER_CAST_W - (CONTAINER_EXT_W - C_WID) / 2                                      # 124 — its reach in from the side wall's inner plane
+# The two at the sealed end hang over the wall-side rear corner of each upper tote's cage: that corner is cut off and a square tube laps under
+# the rail ends, across the corner, behind the casting. Nominal too: CONFIRM AFTER MEASURING the castings and the cages.
+IBC_CUT_CAST_X = CONTAINER_DOOR_END_X + CONTAINER_EXT_L - CONTAINER_CAST_L   # 5770 — the casting's face toward the room
+IBC_CUT_GAP    = 10     # casting corner → tube (mm)
+IBC_CUT_TUBE   = 25.4   # 1in square tube (parts.py tote-corner-tube)
+IBC_CUT_AT     = C_LEN - IBC_CUT_CAST_X + HP_CAST_YD + (IBC_CUT_GAP + IBC_CUT_TUBE / 2) * math.sqrt(2) - BLUE_IBC_Y - IBC_CAGE_INSET   # 218 — cage corner → where the tube crosses each rail
+IBC_CUT_RAIL   = IBC_CUT_AT - 20                     # 198 — the two rails end this far short of the pallet's corner, 20mm past the tube for the clamp
+IBC_CUT_POST_Z = IBC_BOTTLE_TOP_Z - 6                # the corner post is cut here, above the tote base
+IBC_CUT_TUBE_Z = IBC_H_1000 - IBC_CAGE_RAIL_W - IBC_CUT_TUBE   # tube underside, above the tote base
+IBC_CUT_TUBE_L = math.sqrt(2) * (IBC_CUT_AT - IBC_CAGE_INSET) + 2 * 3   # 293 — 3mm past each crossing: the end wall is close
+def ibc_cut_tube(far, x0=0, y0=0):
+    """Plan outline of the corner tube of an upper tote whose pallet starts at (x0, y0); `far` for the far column."""
+    c, h, w = IBC_CAGE_INSET, IBC_CUT_TUBE_L / 2, IBC_CUT_TUBE / 2
+    mx, my, q = IBC_W - (IBC_CUT_AT + c) / 2, (IBC_CUT_AT + c) / 2, math.sqrt(0.5)
+    return [(x0 + mx + q * (a - b), y0 + (IBC_D - my - q * (a + b) if far else my + q * (a + b))) for a, b in ((-h, -w), (h, -w), (h, w), (-h, w))]
 HP_CORNER_Z_TOP = 2290  # pivot-edge stile, both fixed boxes, the fixed ply and the seals over them stop here
 HP_CAST_FOAM   = (50, 130, 3 / 8 * 25.4)   # closed-cell foam on each casting's underside: X depth · Yd from the side wall · free thickness
 HP_CAST_FOAM_X0 = -22                      # it starts over the header plate's notched edge and runs back over the box; further in, light passes round its end

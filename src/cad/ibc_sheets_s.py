@@ -289,7 +289,7 @@ def sheet3():
 def sheet4():
     P, J = parts()
     lines, ports, boards, pumps = plumbing()
-    s = Sheet(4, "INTERNAL PLUMBING PLAN — IBC LAYOUT, TOP-CAP CONNECTIONS & VALVES", "1:8 — VIEW LOOKING DOWN · CORRIDOR 1:5", P + lines + ports + boards + pumps, J)
+    s = Sheet(4, "INTERNAL PLUMBING PLAN — IBC LAYOUT, TOP-CAP CONNECTIONS & VALVES", "1:8 — VIEW LOOKING DOWN · CORRIDOR AND CORNER 1:5", P + lines + ports + boards + pumps, J)
     k, x0 = 1 / 8, 4185
     top = ("IBC Blue",)
     v = s.view(40, 92, 222, 308, k, x0, -50, "PLAN — LOOKING DOWN (top tier; the lines of both tiers drawn over it)", look="top")
@@ -339,6 +339,20 @@ def sheet4():
     c.lead(FX + 15, YN + 6, 290, 172, f"DEEP 4-LEG BOX FRAME\n{N.RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{FX}\n+ back X{BX}, {A.DEPTH}mm deep)", va="top")
     pipe_legend(s, 372, 392, "BLUE — X1 fill into IBC-1/IBC-2 caps; their dip-tube draws →\nBV-12/BV-13 → P-01", "BROWN — DV-01 recycle into IBC-3's cap; IBC-3 draw → BV-14 →\nP-02 / P-05 → X3",
                 "WASTE — merge (CV-2 / CV-3) into IBC-4's cap; IBC-4 draw →\nBV-15 → P-03 → X4", " (BV-12…BV-17)")
+    y0, xe = NEAR_Y, COL + t.IBC_W
+    d = s.view(398, 74, 74, 62, 1 / 5, 5560, -30, None, look="top")
+    s.title(435, 146, "CUT CAGE CORNER, BOTH UPPER TOTES (1:5; far tote = mirror)")
+    s.text(435, 141, "CONFIRM AFTER MEASURING the castings and the cages", fs=6.4, ha="center", color="#A03020")
+    d.see(("IBC Blue #1",), fasteners=False, faint=True, zorder=1)
+    d.see(["IBC Blue #1 cage corner tube"], fasteners=False, zorder=2)
+    d.see(["IBC Blue #1 cage top rail"], fasteners=False, zorder=3)
+    d.rect(t.IBC_CUT_CAST_X, 0, t.C_LEN - t.IBC_CUT_CAST_X, t.HP_CAST_YD, fc="#C9A66B", ec=C_OUT, lw=0.8, ls="--", alpha=0.75, zorder=5)
+    d.cut(D.LASH_Z, only=("wall-", "skin"), fasteners=False, lw=0.6)
+    d.dh(xe - t.IBC_CUT_RAIL, xe, 71, f"{t.IBC_CUT_RAIL:.0f}mm", ref=y0 + t.IBC_CAGE_INSET, above=False)
+    d.lead(t.IBC_CUT_CAST_X + 20, t.HP_CAST_YD - 20, 345, 88, f"container's corner casting\n(nominal): underside Z{t.HP_CAST_Z0:g},\nbelow the cage top Z{t.IBC_H_STK_1000:.0f}", va="top")
+    x, y = (sum(q) / 4 for q in zip(*t.ibc_cut_tube(False, COL, y0)))
+    d.lead(x + 40, y + 40, 484, 134, f"{fmt_in(t.IBC_CUT_TUBE)} square tube, {t.IBC_CUT_TUBE_L:.0f}mm, under\nthe rail ends, {fmt_mm(t.IBC_CUT_GAP)} behind the\ncasting; clamped to each rail", va="top")
+    d.lead(xe - t.IBC_CAGE_INSET, y0 + t.IBC_CUT_RAIL, 484, 108, f"both top rails end {t.IBC_CUT_RAIL:.0f}mm short of\nthe pallet's corner; corner post cut\n{t.IBC_CUT_POST_Z:.0f}mm above the pallet's underside", va="top")
     s.notes(N.PIPES_PLAN)
     return s
 

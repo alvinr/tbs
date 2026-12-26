@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
-from tbs_constants import MSW_DX, MSW_BOX_ZC
+from tbs_constants import MSW_DX, MSW_BOX_ZC, SOLAR_ARRAY_ISC_TXT, SOLAR_ARRAY_TXT, SOLAR_N
 from tbs_constants import (PV_HOOD_HOLE, PV_HOOD_HOLE_UP, PV_HOOD_HOLE_YD, M5_PAN_HEAD_D, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP, OUTLET_STRAP_L, OUTLET_STRAP_W, OUTLET_W, PP_BLANK_FOAM_W, PP_BLANK_GAP, PP_BLANK_HOLE, PP_BLANK_T, PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_PV_BUS, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_MOUNT)
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_CAP_IN, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_NUT_H, PWR_HOOD_WASHER_T)
@@ -118,7 +118,7 @@ def draw_sheet1():
     # 1. Solar array  y=12.0–13.1
     rbox(ax, LX, 319.5, LW, 23.75,
          "SOLAR ARRAY",
-         "3 × 200W monocrystalline  |  12V nominal  |  Isc = 30A combined",
+         f"{SOLAR_ARRAY_TXT}  |  {SOLAR_ARRAY_ISC_TXT} combined",
          fc=C_SOLAR, ts=9.5, ss=8.0)
 
     # 2. MPPT  y=10.3–11.2
@@ -2357,7 +2357,7 @@ def draw_sheet6():
 
     # Solar path (top row)
     sbox(ax_c, 5, row_top, 28, 9,
-         "SOLAR PANELS", "3×200W  12V", fc="#E8F5E8", tc=C_MC4)
+         "SOLAR PANELS", SOLAR_ARRAY_TXT, fc="#E8F5E8", tc=C_MC4)
     sarrow(ax_c, 33, row_top + 4.5, 45, col=C_MC4)
     ax_c.text(39, row_top + 6.5, "MC4", fontsize=6, color=C_MC4,
               ha="center", **FONT)
@@ -2580,7 +2580,7 @@ def draw_sheet7():
 
     # ═══ GENERATION + CHARGE CHAIN (left, vertical) ═══
     GX = 210
-    box(GX, 1150, 150, 74, "PV ARRAY", "3×200W · Isc 30A", fc="#DFF0D8")
+    box(GX, 1150, 150, 74, "PV ARRAY", f"{SOLAR_N}×200W · {SOLAR_ARRAY_ISC_TXT}", fc="#DFF0D8")
     wire([(GX, 1113), (GX, 1076)]); disconnect(GX, 1054, "PV\nDISC")
     txt(GX + 26, 1054, "50A", fs=6, ha="left", c=RED)
     wire([(GX, 1032), (GX, 992)]); box(GX, 950, 150, 66, "MPPT", "Victron 100/50", fc="#FCF3CF")

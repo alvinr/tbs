@@ -51,7 +51,7 @@ def schematic(s, x, y):
     s.text(col[0] + 24, y + 74, "EXTERIOR", fs=7, color=C_DIM, bold=True, ha="center")
     s.text(col[2] + 100, y + 74, "CONTAINER INTERIOR", fs=7, color=C_DIM, bold=True, ha="center")
     blue = "#CBD8E6"
-    rows = (("SOLAR PANELS", "3×200W · 12V", "#DDF0DD", "MC4 bulkhead ×3", "MPPT CONTROLLER", "Victron 100/50", "#FBF2CC", GREEN, "MC4", "10 AWG PV", 1),
+    rows = (("SOLAR PANELS", t.SOLAR_ARRAY_TXT, "#DDF0DD", "MC4 bulkhead ×3", "MPPT CONTROLLER", "Victron 100/50", "#FBF2CC", GREEN, "MC4", "10 AWG PV", 1),
             ("SHORE POWER", "120V AC grid", "#FBEFC8", "NEMA 5-15P inlet", "SHORE CHARGER", "Victron IP65 12/15", "#F3ECCB", AMBER, "AC cord", "120V AC", 1),
             ("EVAP COOLER", "120V AC · 82W", "#FBDDC2", "120V AC WR outlet", "INVERTER + FUSE", "12→120V · Cct E 40A DC", "#FBF2CC", ORANGE, "AC cord", "from inverter", -1),
             ("EMERGENCY E-STOP", "McMaster 6741K41", "#F3D3D0", "E-stop button", "BATTERY CONTACTOR", "ML-RBS, in battery + feed", "#F3D3D0", PURPLE, "", "control 2×12 AWG", 1))

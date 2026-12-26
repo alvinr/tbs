@@ -1546,6 +1546,9 @@ SOLAR_PANEL_L  = 1262    # panel long dim (mm) — up the tilt
 SOLAR_PANEL_W  = 764     # panel short dim (mm) — along X
 SOLAR_PANEL_T  = 30      # panel thickness (mm)
 SOLAR_N        = 3       # number of panels
+SOLAR_PANEL_ISC = 6.85   # A, one panel (datasheet)
+SOLAR_ARRAY_TXT = f"{SOLAR_N}×200W · 24V-class, in parallel"
+SOLAR_ARRAY_ISC_TXT = f"Isc {round(SOLAR_N * SOLAR_PANEL_ISC + 1e-6, 1)}A"
 SOLAR_TILT_DEG = 30      # tilt from horizontal (facing away from the container)
 SOLAR_GAP      = 30      # gap between panels along X (mm)
 SOLAR_ARRAY_X_R = 2350   # array right edge X (mm) — held clear of the pinhole at X=2399

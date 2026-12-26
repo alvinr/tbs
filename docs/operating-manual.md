@@ -236,7 +236,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.31 — Hand-tighten each far-end **thumb screw** up through the L bracket's bottom leg (check the rail's tapped hole is lined up first; TL from a step stool on the walkway).
 - [ ] 1.3.32 — Check the film plane is square and planar to datum.
 - [ ] 1.3.33 — Lift the **drum-lock knob** and twist it into its rest notch (drum lock off).
-- [ ] 1.3.34 — Do the dark-adaptation check (§1.4.5).
+- [ ] 1.3.34 — Do the dark-adaptation check (§1.4.5 to §1.4.7).
 
 ### 1.4 Light Trap — Revolving Drum Panel
 - [ ] 1.4.1 — Check the **drum panel** is closed.
@@ -605,7 +605,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.2.8 — Leave the **shore charger** connected overnight if available.
 
 ### 5.3 Securing the Container Overnight
-- [ ] 5.3.1 — Lock the drum and bring the exterior equipment in: do §5.5.8 to §5.5.42 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's §1.3 unlocks it (1.3.31).
+- [ ] 5.3.1 — Lock the drum and bring the exterior equipment in: do §5.5.8 to §5.5.42 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's §1.3 unlocks it (1.3.33).
 - [ ] 5.3.2 — Close and latch the **cargo doors**.
 - [ ] 5.3.3 — Next session: set up again from §5.6.
 
@@ -696,7 +696,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.60 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
-Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).
+Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5 to §1.4.7).
 
 ## 10. Maintenance
 

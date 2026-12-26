@@ -1251,6 +1251,47 @@ Two questions, 99a and 99b. Found while working out how to make the panel dead (
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-estop-wiring.png`
 - **Now:** nothing changed.
 
+### 100. Shore power: the 120V cable from the inlet to the charger
+
+Two questions, 100a and 100b. This is E96, written out.
+
+**100a. Shore inlet to shore charger**
+
+- **Problem:** Outside is an inlet for a 120V extension cord, inside is a charger with a two-blade plug on 1.8m of cable. Nothing is drawn or listed between them. The report also calls the cooler's inverter the only 120V in the container; this is a second one, and an E-stop does not switch it off.
+- **Real or drawing:** Real. It is mains wiring, and today whoever builds it has to invent it.
+- **Choices:**
+    - (a) A short 3-core cord on the inlet's terminals, with a molded socket on its end. The charger's own plug goes in, uncut.
+    - (b) The same, but ending in an outlet box screwed to the board. Neater, but another box, cover and cord grip.
+    - (c) Cut the charger's plug off and wire its cable to the inlet. Nothing to buy, but it alters the charger (warranty), and changing it means opening the hood.
+- **Recommendation:** (a).
+- **Route:** from the inlet down inside the hood, out through its open bottom, then forward to the inner face of the board's left side and down it. The socket sits there at Z1355 to 1430. The charger's cable goes on down, under the access panel's bottom edge and back to the charger. New cord 0.73m, charger's cable 0.78m, so 1.0m of it is spare, tied up on the same side below the socket.
+- **Cable:** 14 AWG, 3-core, outdoor type (SJOOW or SJTW, about 9.4mm thick). The site's 15A breaker protects that size; the charger itself takes about 2A.
+- **Hood edge:** the cord hangs 20mm clear of it. A push-on rubber strip on the edge, and a clip at the top of the board's side, keep it that way.
+- **Clips:** 6, on the board's left side: two for the cord, one each side of the plug joint so that it cannot shake loose, two for the charger's cable.
+- **Distance from 12V:** 37mm or more on the board's side, 19mm beside the charger, 25mm inside the hood. Both cables have their own jacket.
+- **Distance from the wet side:** the chemistry shelf stands just beyond the board's left side. That 18mm ply is the splash wall, and the cable stays on its dry side, 28mm back from the front edge.
+- **Ground and neutral (report 7.6):** the cord's ground wire goes on a bolt of the steel plate, so a fault to the steel trips the site's breaker. Shore neutral is joined to ground nowhere in the container and never touches the inverter's.
+- **GFCI:** the inverter's does not cover this line. Either the operator uses a GFCI outlet on site, or a GFCI on a short cord goes first in line and covers the extension cord too. I recommend buying one.
+- **With 99b:** that moves only the charger's 12V wires, which leave the charger the other way. This route fits both answers. The label from 99b ("shore cord out") covers this cable as well.
+- **Not known:** which end of the charger its 120V cable leaves; the datasheet does not show it. I assumed the top; from the bottom the way is shorter. And whether the listed inlet `nema-inlet` is the right one: the shop's title for B0CLDC8X5J says "5-15R outlet", which would be a socket. It must have blades (5-15P).
+
+**100b. The cooler's 120V line inside**
+
+- **Problem:** The parts list makes this line from loose 12 AWG red and black wire. There is no ground wire in it, and report 7.6 depends on one.
+- **Recommendation:** the same 3-core cord, plugged into the inverter's GFCI outlet and wired to the cooler outlet's three screws. It keeps its drawn route. **Not checked yet:** room for a plug at the inverter.
+
+**Both**
+
+- **To buy:**
+    - 1 × 15ft outdoor extension cord, 14 AWG 3-core, plug 5-15P, socket 5-15R. Cut in two: socket end 0.95m for the shore inlet, plug end 2.25m for the cooler outlet.
+    - 1 × GFCI on a short cord, 15A 120V, 5-15P to 5-15R, outdoor type.
+    - 1 × outdoor extension cord for the site, 14 AWG 3-core, 25ft or longer. None is in the parts list.
+    - 1 more 25-pack `conduit-support-clips` ($8.75): the 50 we have are all used.
+    - 0.4m push-on rubber edge strip for 1.5mm sheet.
+- **If you say Y:** I also need the inlet's listing checked, and a photo of the charger showing where the cables leave it if you already have one.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/100-shore-cable.png`
+- **Now:** nothing changed.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1355,7 +1396,9 @@ The fixes belong on `tidy-up`.
 | E93 | Solar charger, battery − wire | **Fixed with decision 94.** In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
 | E94 | Electrical Sheet 7, E-stop loop | **Two push-to-break buttons in series "hold" the contactor in. This contactor latches, so they would never open it.** Decision 99a |
 | E95 | Electrical Sheet 7, solar charge line | Drawn to the battery + post; the 3D model, Sheet 5 and the report take it to the (+) busbar. Which is right depends on decision 99b |
-| E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too |
+| E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too. Decision 100 |
+| E97 | Solar array labels, electrical Sheets 1, 6 and 7 | **Fixed.** Said 12V and 30A. The panels are 24V-class and give 20.6A together. Now both come from one place |
+| E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
 
 ## What is done
 

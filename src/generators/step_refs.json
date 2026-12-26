@@ -1,0 +1,71 @@
+{
+ "docs/build123d-decisions.md": {
+  "1.5.2": "Plug each panel's MC4 leads into its pair of MC4 bulkheads on the exterior power panel, with the cables on the pinhole side of the cooler: longest pair to the panel farthest from the power panel.",
+  "1.5.7": "Check both E-stops are released: the interior one below the fascia switch row, the exterior one on the power panel."
+ },
+ "docs/electrical-report.md": {
+  "1.2.3": "Correct up to 50mm with timber sleepers under the corner castings.",
+  "1.5.17": "Clamp the stake to the main-panel earth terminal (or bond to a building ground or grounded water pipe instead).",
+  "1.5.7": "Check both E-stops are released: the interior one below the fascia switch row, the exterior one on the power panel."
+ },
+ "docs/operating-manual.md": {
+  "0.1.31": "Check the spray pattern is even across the full image-plane width.",
+  "0.5.1": "Check the interior for water ingress.",
+  "0.5.5": "Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).",
+  "0.5.8": "Lay fresh 6-mil black LDPE liner over the tray, lapping 50mm over the rims.",
+  "1.3.16": "Back off both jam nuts, then slack the top wall-stay turnbuckle.",
+  "1.3.33": "Lift the drum-lock knob and twist it into its rest notch (drum lock off).",
+  "1.3.34": "Do the dark-adaptation check .",
+  "1.4.5": "Step into the drum and turn it through to the interior.",
+  "1.4.7": "Check no light is visible at any drum position.",
+  "1.5.16": "On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).",
+  "1.7.3": "Release the chemistry prep shelf's cam latch.",
+  "4.2.6": "Switch ON the master pump switch (P-02 and P-04 run).",
+  "5.1.5": "Rinse the roller trays, rollers and brushes in the tray right away.",
+  "5.2.7": "Open switch 2, the PV disconnect. Leave switch 1 (main) closed for the safelight standby and shore charging.",
+  "5.4.11": "Book a liquid-waste hauler or a wastewater plant that accepts the water.",
+  "5.5.42": "Take down the shade canopy and carry it in.",
+  "5.5.7": "Fold up and latch the chemistry prep shelf.",
+  "5.5.8": "Turn the drum until its opening faces the walkway.",
+  "TU.1": "Remove the X1 dust cap.",
+  "TU.11": "Book the hauler .",
+  "TU.12": "Put on nitrile gloves.",
+  "TU.13": "Remove the dust cap on X3 (Brown) or X4 (Waste).",
+  "TU.16": "Waste (X4): open BV-07.",
+  "TU.17": "Waste (X4): open BV-15 (IBC-4 draw, at the corridor mouth, beside BV-07).",
+  "TU.20": "Close BV-02 / BV-07.",
+  "TU.22": "Disconnect and re-cap the port, cam levers vertical."
+ },
+ "docs/research.md": {
+  "5.5.49": "Tighten both jam nuts on the bottom turnbuckle.",
+  "5.5.8": "Turn the drum until its opening faces the walkway."
+ },
+ "docs/subject-composition-report.md": {
+  "1.1.3": "The main subject stands at least 9m from the pinhole wall, so it renders sharp from 5m away ([Subject Composition §8](subject-composition-report.md))."
+ },
+ "src/cad/viewer.py": {
+  "5.5.49": "Tighten both jam nuts on the bottom turnbuckle.",
+  "5.5.8": "Turn the drum until its opening faces the walkway."
+ },
+ "src/generators/alt_process_changes.txt": {
+  "5.4.3": "Set up the IBC-4 pump-out , with a short hose into a waste container in place of the hauler's hose.",
+  "5.4.8": "If IBC-3 will be pumped out, repeat at X3 with BV-02 and S-05."
+ },
+ "src/generators/costing.py": {
+  "2.4.5": "Pour the chilled mix through a paper filter in the funnel into the roller tray; the green crystals stay in the filter."
+ },
+ "src/generators/generate_film_plane_mechanism.py": {
+  "2.2.5": "Top edge first: lay it along the top strip and set a magnet, by its knob, every 150mm, from the center out (28 magnets).",
+  "2.2.8": "Bottom edge (28 magnets), tensioning the fabric downward."
+ },
+ "src/generators/parts.py": {
+  "0.4.23": "Gaffer tape",
+  "0.4.3": "3 × 2-liter graduated mixing jugs",
+  "0.4.4": "Funnel, stirring rod, paper filters, a dark sealable container (≥3 L) for the mixed sensitizer and an ice chest with ice packs (sundries, bought locally)",
+  "0.4.5": "Digital scale",
+  "0.4.6": "18\" foam rollers + 2 roller trays (one set per coat)",
+  "1.1.1": "Ground is level to within 5° (spirit level on the container floor after delivery).",
+  "2.4.2": "Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the dark sealable container.",
+  "2.4.5": "Pour the chilled mix through a paper filter in the funnel into the roller tray; the green crystals stay in the filter."
+ }
+}

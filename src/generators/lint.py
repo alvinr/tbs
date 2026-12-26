@@ -87,6 +87,13 @@ def gate_film_poses() -> tuple[bool, list[str]]:
 
 
 # ── GATE: Alternative Process procedure is generated from the Operating Manual + its change file ──
+def gate_step_refs() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "check_step_refs.py")],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
+# ── GATE: energy doc-blocks match calculate_energy_budget.py (the block injector) ──
 def gate_alt_procedure() -> tuple[bool, list[str]]:
     r = subprocess.run([sys.executable, os.path.join(HERE, "alt_procedure.py")],
                        capture_output=True, text=True)
@@ -2057,6 +2064,7 @@ GATES = [
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),
     ("Alternative Process procedure (generated from the Operating Manual + change file)", gate_alt_procedure),
+    ("Operating Manual step references point at the step they were written for", gate_step_refs),
     ("film-plane pose tables (generated from the constants)", gate_film_poses),
     ("optics tables (generated from the constants)", gate_optics_tables),
     ("costing reconciliation", gate_costing),

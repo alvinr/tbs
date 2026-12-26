@@ -75,7 +75,7 @@ Each has a before/after picture; the path is under *Details*.
 | 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening |  |
 | 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side |  |
 | 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 |  |
-| 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 |  |
+| 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 | 2314 (sheet on file) |
 | 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar |  |
 
 ### Adopting build123d
@@ -1131,7 +1131,8 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
     - (c) **A [Renogy 3-to-1 connector pair](https://www.renogy.com/collections/all-products/products/3-to-1-solar-branch-connectors-mmmf-fffm-pair):** 50A, 1,000V, plugs straight onto the sockets' inner ends. No size is published, so I cannot say it fits.
     - (d) No new part, all three cables on to the switch: works for +, but the − cables end at the charger's single clamp, which is not meant for three.
 - **Recommendation:** (a), one busbar beside each row of sockets. Both fit in the model without touching anything. It is the same make as the busbars in the fuse box, with ring ends that hold when the container is trucked. Its 48V limit leaves 7V over the coldest case.
-- **Still open:** the busbar's height is not published in what I could read, though 88mm is ample. Its four M5 mounting screws go through the outside plate and need sealing washers.
+- **Checked against the maker's drawing (`eng-specs/2314.jpg`):** 106.7 × 22.9mm, and at least 31.8mm high with the cover on, in 88mm of depth. The screws are 10.4mm apart and the listed ring ends 9.7mm wide, so they fit side by side with 0.7mm to spare. Three cables in and one out use four of the five #8 screws; the two #10 studs stay free.
+- **Mounting:** two M5 screws per busbar, 90.5mm apart, through the outside plate with sealing washers.
 - **To buy:** two busbars, price to confirm; four M5 screws, nuts and sealing washers; eight ring ends from the 25-pack in the list (`ring-term-8-12awg`), once its count is checked.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/95-solar-joining-part.png`
 - **Now:** nothing changed.

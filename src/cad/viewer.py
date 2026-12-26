@@ -311,7 +311,7 @@ def data(name):
     return pack(*got, info | {"defs": stamps(q.split(":")[0] for q in info.get("swapped", ()))})
 
 
-WEB = {"walkway": "walkway_web", "spraybar": "spraybar_web", "mini-tbs": "mini_web", "film-plane-mechanism": "film_web"}                              # models that are built from definitions alone; same_model.py compares them with the old ones
+WEB = {"walkway": "walkway_web", "spraybar": "spraybar_web", "mini-tbs": "mini_web", "film-plane-mechanism": "film_web", "electrical": "electrical_web", "water": "water_web"}                              # models that are built from definitions alone; same_model.py compares them with the old ones
 SPECIAL = {"lighttrap": lambda: drum() if any(SWAPS) else lighttrap()}
 
 

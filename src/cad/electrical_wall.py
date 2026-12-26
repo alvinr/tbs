@@ -38,9 +38,10 @@ def raw(tag, *builders, skip=()):
 
 
 def disc():
-    parts, J = disc_def.build(on_wall=False)
+    parts, J = disc_def.build()
+    parts = [p for p in parts if p.key != "wall"]
     lo, hi = K.bounds(next(p for p in parts if p.key == "plate-a").solid)
-    d = (t.PH_X - (lo[0] + hi[0]) / 2, 0, t.PH_H - (lo[2] + hi[2]) / 2)
+    d = (t.PH_X - (lo[0] + hi[0]) / 2, -disc_def.AD0, t.PH_H - (lo[2] + hi[2]) / 2)            # the adapter on the wall's face
     for q in (*parts, *J):
         q.solid = K.shift(q.solid, d)
     return parts, J

@@ -30,6 +30,22 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                          ("label", r"FEED POLE|CENTER FEED|MANIFOLD TIES", "it points at the middle of the defined part")],
             "mini-tbs": [("look", r"Tape|Rubber band", "the old set-in gave the tape and the bands the color of the sleeve or box they sit on"),
                          ("only (old|new)", r"^Light cone", "a true cone in place of 32 flat sides, and see-through blue: the old viewer missed its color")],
+            "electrical": [
+                ("moved", r"Battery Bank → Power Core", "the old set-in hung all the board's screws and clips on the battery's tag"),
+                ("only (old|new)", r"Transport Locks", "the stays' anchors are the light trap's own parts; the old script drew each bolt in five pieces"),
+                ("comp", r"shim block", "a cut piece shows its weight"),
+                ("look", r"", "a bought part has one color in every model; the old scripts each picked their own shade"),
+                ("scene", r"(Overview|Labeled|Distribution): (eye|at)", "aimed at the middle of the parts, 200mm further in: the old one also counted what is not drawn"),
+                ("label", r"BUSBARS", "it points at the middle of the bar")],
+            "water": [
+                ("look", r"0\.18\)$", "all that is not water is muted by one rule"),
+                ("look", r"", "a bought part has one color in every model; the old scripts each picked their own shade"),
+                ("comp", r"(shim block|riser block|cross-beam|X-port box).*kg$", "a cut piece shows its weight"),
+                ("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff pipe P-clip", "with the others of its kind"),
+                ("moved", r"RP3 screw|Filter board wall stud|Spine cleat screw|Riser trunk|Ceiling trunk screw", "the boards' screws stay in view when the boards are put away"),
+                ("moved", r"Weld WW11|Deck end seat", "they show with the deck they carry"),
+                ("only old", r"BR (wall bolt|seat screw)|Beam lock screw, corner plate", "the old set-in left these floating where it leaves the corner plate out"),
+                ("label", r"PINHOLE|ELECTRICAL", "it points at the middle of the defined parts")],
             "film-plane-mechanism": [
                 ("look", r"lip screw", "the old set-in made these screws see-through with the rail"),
                 ("shifted", r"Whole plane \w+: .*, 0\.8mm", "the old set-in stood the frame 0.8mm behind its corner brackets"),

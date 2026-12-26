@@ -69,8 +69,8 @@ def outside():
     face, P, zs = t.PWR_PANEL_FACE_Y, [], [t.PWR_PANEL_Z + v * t.PWR_PANEL_H for v in em.MC4_PAIR_VF]
     for sign, x in PV:
         for i, z in enumerate(zs, 1):
-            P += bought.put("mc4-bulkhead", None, f"MC4 PV{i} ({sign})", (x, face, z), y=IN, z=UP, length=em.MC4_STUB_OUT)
-            P += bought.put("mc4-bulkhead", None, f"MC4 PV{i} ({sign}) inner", (x, em.PP_IN_Y, z), length=em.MC4_STUB)
+            P += bought.put("mc4-bulkhead", None, f"MC4 PV{i} ({sign})", (x, face, z), y=IN, z=UP, length=em.MC4_STUB_OUT, sign=sign)
+            P += bought.put("mc4-bulkhead", None, f"MC4 PV{i} ({sign}) inner", (x, em.PP_IN_Y, z), length=em.MC4_STUB, sign=sign)
             P += bought.put("mc4-connectors", None, f"MC4 PV{i} ({sign}) inner plug", (x, em.PP_IN_Y + em.MC4_STUB, z))
             *_, (x1, y1, z1) = em.solar_cable_points(i - 1, sign)
             P += bought.put("mc4-connectors", None, f"PV cable {i} ({sign}) plug", (x1, y1, z1))
@@ -110,8 +110,26 @@ def cooler():
     return bought.put("evap-cooler-mc18m", None, "Evap Cooler (Hessaire MC18M, external)", (t.EVAP_DUCT_X + t.EVAP_W / 2, -t.WALL_T - t.EVAP_D - 100, 0), x=OUT, y=(-1, 0, 0))
 
 
+def solar_array():
+    """The three panels on their tilt, on a stand-in frame of three rails and two posts (decision 104)."""
+    th, w, long, thick, x0, y0, z0 = math.radians(t.SOLAR_TILT_DEG), t.SOLAR_PANEL_W, t.SOLAR_PANEL_L, t.SOLAR_PANEL_T, t.SOLAR_ARRAY_X, t.SOLAR_ARRAY_YD, t.SOLAR_ARRAY_Z
+    up, top, span = (0, -math.sin(th), math.cos(th)), z0 + 120 + long * math.sin(th), t.SOLAR_N * w + (t.SOLAR_N - 1) * t.SOLAR_GAP
+    low = (y0 - long * math.cos(th), z0 + 120)
+    P = []
+    for i in range(t.SOLAR_N):
+        x = x0 + i * (w + t.SOLAR_GAP)
+        name = f"Solar Panel {i + 1} (200W)"
+        P.append(Part(name, name, K.bar([(x, y0, top), (x + w, y0, top), (x + w, *low), (x, *low)], tuple(-thick * q for q in up)), None, "solar-panel-200w", "#1B3A6B", make="bought", alpha=0.3))
+    rail = lambda name, x, y, along, d, h: P.append(Part(f"{name} {x:.0f}", name, K.box(x, y, z0, along, d, h), None, "solar-mount-frame", "#B0B0B8", make="bought"))     # noqa: E731
+    rail("Tilt Frame front rail", x0, low[0] - 20, span, 40, 120)
+    rail("Tilt Frame back rail", x0, y0 - 20, span, 40, 60)
+    for x in (x0, x0 + span - 40):
+        rail("Tilt Frame back leg", x, y0 - 20, 40, 40, top - z0)
+    return P
+
+
 def build():
-    return switches() + enclosure() + board() + outside() + lights() + drain_switches() + cooler(), []
+    return solar_array() + switches() + enclosure() + board() + outside() + lights() + drain_switches() + cooler(), []
 
 
 def swap(parts):

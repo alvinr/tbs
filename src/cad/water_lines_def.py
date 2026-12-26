@@ -3,8 +3,7 @@
 """water_lines_def.py — the water lines of the corridor, the totes and the filter board: fill, draw, pump, filter, recycle and drain lines
 with their flexible jumpers, and water_routes' lines along the pinhole wall. Where they run is still read from the two water panel modules' named positions.
 
-Not here: the blue trunk's floor lane, P-02 to ACC-02, SV-01 to DV-01 and DV-02 to IBC-4, which cross the walkway arm side by side
-(decision 97), and the cross-beams that carry them.
+The four that cross the walkway arm side by side run as they do today; decision 97 may move them.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
@@ -16,8 +15,10 @@ import generate_ibc_model as ib
 import generate_pinhole_water_panel as pw
 
 import bought
+import kernel as K
 import tbs_constants as t
 import water_routes
+from part import Part
 from route import Route, coil, go, jumper, sub, unit
 
 BLUE, BROWN, WASTE, GREY = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE, bought.FITTING
@@ -164,6 +165,31 @@ def filtering():
     return out + line("DV-01 -> IBC-4 merge", [(x - pipe, y, z), (wx, y, z), (wx, cp.DV01_WASTE_YD, z), m], WASTE)
 
 
+def under_deck():
+    """The four lines side by side under the right walkway, up and over its arm, and the bars they rest on: the blue trunk to the pinhole wall,
+    P-02 to ACC-02, SV-01 to DV-01 and DV-02 to IBC-4."""
+    flat, drop, near, row, wall = cp.RIBBON_Z, pw.DROP_YD, t.TRUNK_WALL_YD, pw.SROW_YD, pw.SKID_CLIP_YD
+    hx, bx, gap = cp.BLUE_TRUNK_HANDOFF_X, water_routes.BLUE_X, cp.GAP_CORR_Y
+    out = line("Blue trunk: corridor -> ribbon -> outside-rim strip", [(hx, gap, cp.BLUE_TRUNK_HANDOFF_Z), *cp.ribbon_run(1, (hx, gap, flat), (bx, near, t.SPRAY_BAR_FEED_Z), up_yd=cp.RIBBON_YD_DOWN, lane_x=bx),
+                                                                       (bx - 50, near, t.SPRAY_BAR_FEED_Z)], BLUE)
+    p, lane, far, ex, ez, y0 = port("P-04", 1), cp.RIBBON_LANE_X[0], cp.SB_RISER_YD_FAR, cp.MOUTH_RECYCLE_X, cp.MOUTH_RECYCLE_Z, t.RWK_RIBBON_NOTCH_YDS[0] + 13
+    acc = (t.PWP_ACC2_X + t.ACC_D / 2 + bought.ACC_PORT_L, t.PWP_FILTER_YD, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z)
+    lead = [p, (PX, far, p[2]), (ex, far, p[2]), (ex, far, ez), (ex, y0, ez), (ex, y0, flat)]
+    out += line("P-02 -> ACC-02 (recycle spray)", [*lead, *cp.ribbon_run(0, (4616, y0, flat), (lane, drop, flat)), (lane, drop, acc[2]), (lane, acc[1], acc[2]), acc], BROWN)
+    out += at_port("P-02 discharge jumper", lead)
+    lane, sv, reach = cp.RIBBON_LANE_X[3], (t.PWP_SV01_X, pw.SV01_Y, t.PWP_SV01_Z), t.SV_3525N13["L"] / 2 + t.FA_4880K81["L"] - t.FA_4880K81["THR_ENG"] - t.FA_4880K81["SOCK_DEPTH"]
+    d, a, (vx, vy, vz) = t.DV_SMC639, t.MA_4880K61, (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ)
+    inlet = (vx, vy, vz - d["BR_L"] - a["L"] + a["THR_ENG"] + a["SOCK_DEPTH"])
+    out += line("SV-01 -> DV-01 (single filtered line)", [inlet, *cp.ribbon_run(3, (vx, vy, flat), (lane, drop, sv[2]), up_yd=cp.RIBBON_YD_DOWN), (lane, sv[1], sv[2]), (sv[0] + reach, *sv[1:])], BROWN)
+    lane, x3, z3, low, m, cross, panel = cp.RIBBON_LANE_X[2], t.PWP_FILTER_X3, t.PWP_SROW_Z0 + 162 - cp.DV_REACH, 1050, cp.MERGE4, t.RWK_RIBBON_NOTCH_YDS[2], cp.WASTE_PANEL_Z
+    waste_line = [(x3, row, z3), (x3, row, low), (x3, wall, low), (lane, wall, low), (lane, drop, low), (lane, drop, flat), (lane, cp.RIBBON_YD_UP, flat), (lane, cp.RIBBON_YD_UP, cp.RIBBON_OVER_Z),
+                  (lane, cp.RIBBON_YD_DOWN, cp.RIBBON_OVER_Z), (lane, cp.RIBBON_YD_DOWN, flat), (lane, cross, flat), (m[0], cross, panel), (m[0], m[1], panel), m]
+    out += line("DV-02 waste -> IBC-4", waste_line, WASTE, at=(cp.FRONT_X - 40, cross, flat), tote=("DV-02 waste -> IBC-4 (merge stub)", False))
+    (x0, x1), (w, h), top = cp.RIBBON_SUP_X, cp.RIBBON_SUP_BAR, cp.RIBBON_SUP_TOP_Z
+    name = f"Ribbon support cross-beam (welded {w}x{h} flat bar)"
+    return out + [Part(f"ribbon-bar-{y}", name, K.box(x0, y - w / 2, top - h, x1 - x0, w, h), "steel", "ribbon-support-beam", "#B0B0B8") for y in cp.RIBBON_SUP_YD]
+
+
 def spray_hose():
     """The coiled hose from the riser on the pinhole wall to the top of the spray bar's pole, with a slack loop in front of the pinhole. It carries either water."""
     pts = [(t.BV05_X, t.TRUNK_WALL_YD + 2 * HALF, water_routes.SPRAY_TOP_Z), *pw.SPRAY_HOSE_PTS]
@@ -172,7 +198,7 @@ def spray_hose():
 
 def build(halves=False):
     """Every line whole; with `halves`, also the halves the building sequence shows one after the other."""
-    return [p for p in fill() + supply() + brown() + waste() + filtering() + water_routes.tap(clamps=False) + water_routes.spray() + spray_hose() if halves or p.tag != "half"]
+    return [p for p in fill() + supply() + brown() + waste() + filtering() + under_deck() + water_routes.tap(clamps=False) + water_routes.spray() + spray_hose() if halves or p.tag != "half"]
 
 
 def swap(parts):

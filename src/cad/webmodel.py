@@ -20,6 +20,7 @@ from part import Part
 IDENT = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
 LEADER, LEADER_MAX = 0.6, 400                                # a label's offset is drawn at this scale, no longer than this
 ARROW = "#E02828"
+NEUTRAL = (190, 190, 195)                                    # the gray that context fades toward
 rgb = lambda h: tuple(int(h[k:k + 2], 16) for k in (1, 3, 5))                     # noqa: E731
 
 
@@ -47,19 +48,23 @@ class Model:
         up = next((k for k, n in enumerate(self.nodes) if n["name"] == parent), None)
         self.nodes.append({"name": comp, "parent": up, "T": [[1, 0, 0, at[0]], [0, 1, 0, at[1]], [0, 0, 1, at[2]]], "shift": IDENT, "dc": dc})
 
-    def add(self, comp, tag, parts, joints=(), rho=None, paint=None, alpha=1.0, top=None):
+    def add(self, comp, tag, parts, joints=(), rho=None, paint=None, alpha=1.0, top=None, faint=None, also=None):
         """One component on one tag. `paint` = {definition color: color in 3D}; `alpha` makes all of it see-through; `top` = the component
-        it belongs to, for a part of a moving one."""
+        it belongs to, for a part of a moving one; `faint` = (how far toward gray, alpha) for what only stands round the subject; `also` =
+        {second tag: a pattern}: the parts whose name fits show only while both tags do."""
         at = next((k for k, n in enumerate(self.nodes) if n["name"] == comp), None)
         if at is None:
             self.nodes.append({"name": comp, "parent": None, "T": IDENT, "shift": IDENT, "dc": {}})
             at = len(self.nodes) - 1
-        base = {"top": top or comp, "tags": [tag], "node": at}
+        base = {"top": top or comp, "node": at}
+        gray, alpha = faint or (0, alpha)
+        color = lambda h: tuple(round(c * (1 - gray) + n * gray) for c, n in zip(rgb(h), NEUTRAL))          # noqa: E731
+        tags = lambda name: [tag, *(q for q, names in (also or {}).items() if re.match(names, name))]       # noqa: E731
         for p in parts:
             kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * rho[p.mat]:.2f}kg" if p.mat and rho and p.make == "made" else ""
-            self.parts.append(base | {"name": p.name, "comp": (p.reg or comp) + kg, "rgb": rgb((paint or {}).get(p.color, p.color)), "alpha": min(alpha, p.alpha), "solid": p.solid})
+            self.parts.append(base | {"name": p.name, "comp": (p.reg or comp) + kg, "rgb": color((paint or {}).get(p.color, p.color)), "alpha": min(alpha, p.alpha), "solid": p.solid, "tags": tags(p.name)})
         for j in joints:
-            self.parts.append(base | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": rgb(j.cat.get("color", "#B9BDC4")), "alpha": alpha, "solid": j.solid})
+            self.parts.append(base | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": color(j.cat.get("color", "#B9BDC4")), "alpha": alpha, "solid": j.solid, "tags": tags(j.name)})
 
     def bounds(self, comp=None):
         b = [K.bounds(p["solid"]) for p in self.parts if comp in (None, p["top"])]

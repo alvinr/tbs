@@ -77,15 +77,15 @@ Each has a before/after picture; the path is under *Details*.
 | 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 | Y |
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 | 2314 (sheet on file) |
 | 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar | Y |
-| 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows and a cover plate over the opening; two of the four pipes stay level into the corridor | |
+| 97 | Pipes across the walkway arm (from 92): real 45° elbows are longer than drawn | Same idea with a shorter pair of elbows and a cover plate over the opening; two of the four pipes stay level into the corridor | I don't think your diagram is accurate, shown me with actual parts to do that transition, the full catalog is on file |
 | 98 | Pipe clip blocks (from 80): nothing says how a block is held to its board or to the wall | Glue and one screw from behind on plywood; one welded stud on the container wall | |
 | 99 | E-stops: the drawings disagree on how they work, and solar and shore power stay on after one is pressed | Two push-to-make contacts side by side, with the two fuses the maker asks for; move both charge wires to the battery side of the contactor | |
-| 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | |
-| 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | |
-| 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | |
-| 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Raise fan B 250mm, to 950mm above the floor; every angle the rails allow is then clear | |
-| 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | |
-| 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | |
+| 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | Y |
+| 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | Y |
+| 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | Lets go back to the orginal position and remove ther leg off the plats on the left side to macth the right |
+| 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Raise fan B 250mm, to 950mm above the floor; every angle the rails allow is then clear | Check the film plane frame, the slides are not the full extend of the clash in my view |
+| 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | Y |
+| 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | Leave in to TODO to revisit - it may be there already |
 
 ### Adopting build123d
 

@@ -68,9 +68,9 @@ def anl_block():
     return [("", K.box(0, 0, 0, t.ANL_BLK_W, t.ANL_BLK_H, t.ANL_BLK_L), "#222222")]
 
 
-def busbar(studs):
+def busbar(studs, color="#2A2A2A"):
     """Upright busbar with 1/4in studs at the heights given. Origin: center of its width on its back, at the lower end."""
-    w, f, e, r = t.BUSBAR_H, t.BUSBAR_FLANGE_T, t.BUSBAR_BODY_INSET, "#C0392B"
+    w, f, e, r = t.BUSBAR_H, t.BUSBAR_FLANGE_T, t.BUSBAR_BODY_INSET, color
     return [(" base flange", K.box(-w / 2, 0, 0, w, f, t.BUSBAR_L), r), ("", K.box(-w / 2, f, e, w, t.BUSBAR_W - f, t.BUSBAR_L - 2 * e), r),
             *((" stud 1/4in", K.rod((0, t.BUSBAR_W, z), Y, 3.2, t.BUSBAR_STUD_PROUD), ST) for z in studs)]
 
@@ -149,9 +149,9 @@ def solar_busbar():
             (" cover", K.box(-w / 2, t.PV_BUS_H - t.PV_BUS_COVER_T, -cl / 2, w, t.PV_BUS_COVER_T, cl), CLEAR, 0.45)]
 
 
-def bulkhead_half(length):
-    """One side of an MC4 bulkhead connector. Origin: its center on the plate; y out from the plate."""
-    return [("", K.rod((0, 0, 0), Y, 8, length), "#2D7A2D")]
+def bulkhead_half(length, sign="+"):
+    """One side of an MC4 bulkhead connector, green for + and gray for −. Origin: its center on the plate; y out from the plate."""
+    return [("", K.rod((0, 0, 0), Y, 8, length), "#2D7A2D" if sign == "+" else "#9AA0A6")]
 
 
 def plug():
@@ -183,9 +183,9 @@ def shore_inlet():
     return [("NEMA 5-15 shore inlet", K.box(-30, 0, -22.5, 60, 30, 45), "#FFF0CC"), ("NEMA inlet weatherproof cover", K.box(-w / 2, 30, -h / 2, w, 12, h), CLEAR, 0.5)]
 
 
-def light_strip(length):
+def light_strip(length, color="#FFF6D8"):
     """Light strip in its 981ASL channel. Origin: center of one end on the ceiling; z down, x along it."""
-    return [("", K.box(0, -t.LED_CH_W / 2, 0, length, t.LED_CH_W, t.LED_CH_H), "#FFF6D8", 0.4)]
+    return [("", K.box(0, -t.LED_CH_W / 2, 0, length, t.LED_CH_W, t.LED_CH_H), color, 0.4)]
 
 
 def pull_switch(title, cord):
@@ -212,8 +212,8 @@ def cord_grip(axis):
 crimped = lambda shape: shape                                        # noqa: E731  (a lug is shaped by the wire and the stud it joins)
 
 bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "bonding-lug"), crimped), "pump-dist-block": lambda w, d, h: block(w, d, h, "#3A3A42")(),
-                 "battery-disconnect": switch, "fuse-block-5026": fuse_block, "mppt-charge-fuse": anl_block, "inverter-dc-protection": anl_block, "dc-busbar-pos": busbar, "dc-busbar-neg": busbar,
+                 "battery-disconnect": switch, "fuse-block-5026": fuse_block, "mppt-charge-fuse": anl_block, "inverter-dc-protection": anl_block, "dc-busbar-pos": lambda studs: busbar(studs, "#C0392B"), "dc-busbar-neg": busbar,
                  "ml-rbs-contactor": contactor, "mrbf-200a": post_fuse, "relay-12v-iso": relay, "estop-internal": estop, "estop-external": estop, "cable-grommets": gland, "pv-busbar-2314": solar_busbar,
-                 "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "nema-inlet": shore_inlet, "led-strip": light_strip, "safelight-strip": light_strip,
+                 "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "nema-inlet": shore_inlet, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
                  "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch,
                  "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")}

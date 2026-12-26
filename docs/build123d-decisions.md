@@ -66,7 +66,12 @@ Each has a before/after picture; the path is under *Details*.
 | 83 | Light round the hinged panel's edge: wall folds, under the apron base, and a 6mm slot in the top seal | Foam strip in each fold, a steel bar, a longer top strip |  |
 | 84 | Outside power panel: the cooler outlet's real cover is twice the size drawn, and light shows round the hole | Re-space the plate; cover off for travel |  |
 | 85 | Welds that touch their neighbors: the walkway's deck edges, outside plates and near end beam; the pump panel's bottom corners | 6mm bevel under the deck edges, outside plates 10mm shorter, end beam 10mm off the wall, panel corners cut |  |
-| 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Step that one cage corner down 42mm, once the casting is measured |  |
+| 86 | Upper totes: the wall-side rear corner of each cage is 37mm up into a container corner casting | Cut that corner off behind the casting and close it with a diagonal rail, once the casting is measured |  |
+| 87 | Hinged panel: its top corners are 4mm up into the castings at the cargo doors, and the header plate runs into them | Notch the header plate, stop the corner parts 10mm lower, move two bolts 14mm |  |
+| 88 | Totes: the brackets for the front bars are on the frame first, and no tote fits between them | Screw the corridor-end brackets on after the totes; wall hangers after the totes too |  |
+| 89 | Film fully back: its two top corners run 18mm into the container's top side rail | Measure the rail first; if it is as assumed, set the four back stops 24mm forward |  |
+| 90 | Film plane: its tightest combined poses run into the filters and pipes on the pinhole wall | Lower limits when the right side comes toward the pinhole |  |
+| 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm |  |
 
 ### Adopting build123d
 
@@ -892,12 +897,73 @@ Each has a before/after picture; the path is under *Details*.
 
 - **Problem:** A container has a steel casting in each corner. By its ISO size, the two top ones at the sealed end reach 124mm in from the side wall, 123mm in from the end wall, and down to Z2296. The upper totes' cages stand at Z2333, with their wall-side rear corner under the casting. As drawn, neither upper tote can go in: 37mm too high.
 - **Real or drawing:** Real, as far as the drawn sizes go. The old models left the castings out. The castings' height over the floor follows from the assumed roof, and the tote's cage is its maker's outer size, so both need measuring.
-- **Choices:** (a) step that corner of the two upper cages down 42mm: cut the rail ends and the post top, and join them with a lower piece of tube; (b) move both upper totes 126mm toward the film: they would stand past the lower totes, the front bars and the walkway; (c) move them 80mm toward the corridor, which takes 160mm of its 270mm; (d) shorter upper totes, which hold less than the 1,800 L of clean water planned.
-- **Recommendation:** (a), decided for good once the casting is measured. Nothing stands on the upper totes, and the bottle's top is 43mm under the casting. The cut cage loses its stacking rating.
+- **How a tote gets in:** Empty, lifted in front of the lower tote until it clears that cage and its rubber pads, then moved 1.2m to the end wall and let down. It cannot slide on the pads, so it has to travel a little high. Under the roof there is 55mm for that. Over the last 123mm its corner is under the casting. The way past the front uprights is decision 88. The film plane's right rails, their wall seats and the cable trunk go in after the totes.
+- **Choices:** (a) cut the corner off: end the two top rails about 215mm short of the corner, cut the corner post to just under the bottle's top, and clamp a diagonal piece of tube across, 10mm behind the casting; (b) step the corner down 42mm, as first proposed: that leaves only 5mm to lift the tote on the way in, too little; (c) no pads under the totes: gains 13mm of the 37mm, and the restraint loses the pads' friction (safety factor 5.73 down to 2.15); (d) move the totes toward the film or the corridor by 126mm or 80mm: no room; (e) shorter upper totes, which hold less than the 1,800 L of clean water planned.
+- **Recommendation:** (a), decided for good once the casting is measured. Only the bottle is then under the casting, 43mm below it, so the tote can travel 20 to 30mm high. Nothing stands on the upper totes. The cut cage loses its stacking rating.
+- **Straps:** the four straps and their D-rings stay clear of the cut corner: the nearest strap is 160mm from the diagonal rail, the nearest ring 278mm from the casting.
 - **To buy:** none yet; a short piece of 1in tube and clamps if (a) is built.
-- **Not checked yet:** the cage's strength with the stepped corner under the straps, and whether the seller's cages have this shape.
+- **Not checked yet:** the cage's strength with the corner cut, under the straps, and whether the seller's cages have this shape.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/86-tote-corner.png`
 - **Now:** nothing changed. The measuring is on the build checkpoints list.
+
+### 87. Hinged panel: its top corners meet the castings at the cargo doors
+
+- **Problem:** The same castings stand at the door end, down to Z2296. The panel's top edge is at Z2300 there, so the pivot-side stile, both fixed boxes, the ply and the seals are 4mm up into them. The door frame's header plate goes up to Z2363 and runs 109mm into each casting. The two end bolts of that plate touch them too.
+- **Real or drawing:** Real, as far as the drawn sizes go; the casting's height rests on the assumed roof.
+- **Choices:** (a) trim the corners as below; (b) lower the whole panel 10mm: only 5mm is then left over the drum cage.
+- **Recommendation:** (a). Notch the header plate's two top corners (114mm long, from Z2290 up). Stop the pivot stile, both fixed boxes, the ply and the seals over them at Z2290. Move the plate's two end bolts 14mm toward the middle. The seal still laps the header plate 28mm there, not 38mm.
+- **To buy:** none.
+- **Checked:** the rest of the swing, 0 to 56°, clears the castings, posts, header, rails and wall folds; the closest is 8.9mm, the pivot hub to the bottom left film rail's wall bolts.
+- **Not checked yet:** the light test with the trimmed corners. I run it before building.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/87-door-corner-castings.png`
+- **Now:** nothing changed. The measuring is on the build checkpoints list.
+
+### 88. Totes: the brackets for the front bars close the way in
+
+- **Problem:** The build steps stand the tote frame first and then bring the totes in from the film side. The frame's corridor-end brackets are welded on and reach 90mm into each tote's way. The hangers on the side walls reach 24mm in. That leaves 886mm for a tote 1,000mm wide. It holds for all four totes.
+- **Real or drawing:** Real.
+- **Choices:** (a) screw the eight corridor-end brackets on after the totes; (b) totes first, then the frame: it would have to slide into a gap of its own width, with the corridor pipes still to come.
+- **Recommendation:** (a): 4 self-drilling screws per bracket through its front plate into the upright, in place of its weld. Bolt the eight wall hangers on after the totes; that changes only the order.
+- **Later:** to swap a tote, the front bars and brackets come off, and for an upper tote the film plane's top right rail and its wall seat as well.
+- **To buy:** 32 self-drilling screws, #12-14, longer than the ones in the parts list.
+- **Not checked yet:** the screws under the load on one bracket (1,893 N in the load case). I run it before building.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/88-tote-way-in.png`
+- **Now:** nothing changed.
+
+### 89. Film fully back: the top corners meet the container's top side rail
+
+- **Problem:** The container's top side rail is assumed to stand 30mm in from the wall, down to Z2328. The film rails are notched for it, but the corner parts that ride on them are not. With the film fully back, the X carriage is 21mm into the rail and 18mm up, and the hanger and skate plates touch it. The models show the film 25mm short of fully back, so no check saw it. At the bottom right the X carriage also touches the wall plate by 1.1mm. At full swing with 7° of tilt the top corners touch the rail by 3.5mm.
+- **Real or drawing:** Real if the rail is as assumed. It is the container's part, so measuring settles it.
+- **Choices:** (a) set the four back stops 24mm forward; (b) lower the top rails and the film 20mm: a smaller image; (c) redesign the top corners' carriage and hanger.
+- **Recommendation:** Measure the rail first. If it stands no more than 6mm in from the wall, or its underside is at Z2348 or higher, move the stops only 3mm, for the bottom plate. Otherwise (a): the focal length goes from 2,237.5mm to 2,213.5mm, about 1%.
+- **To buy:** none.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/89-film-top-rail.png`
+- **Now:** nothing changed. The measuring is on the build checkpoints list.
+
+### 90. Film plane: the tightest poses meet the pinhole wall's equipment
+
+- **Problem:** The limits in the report and manual come from the rails alone. Full tilt (40°) and full swing (28°) on their own are clear of everything, both ways. Combined, they are clear with the left side toward the pinhole. With the right side toward it, they are not:
+  - 40° tilt with the top forward: from 14° of swing the film meets filter F3 (57mm in at the 17° limit), then F2.
+  - 40° tilt with the bottom forward: at 17° the frame touches the solar rest rail and a pipe by 4mm.
+  - 28° swing: from 3° of tilt with the top forward it meets filter F3 (66mm at the 7° limit); from 2° with the bottom forward it meets a pipe, then the solar rest rail.
+  - Flat, the film cannot come to the rails' front end at 100mm: fan B on the panel stops it at about 560mm.
+- **Real or drawing:** Real.
+- **Choices:** (a) give the lower limits for that side; (b) move the filters and pipes, which were just settled.
+- **Recommendation:** (a). With the right side toward the pinhole: at 40° tilt no more than 13° of swing, and at 28° swing no more than 1° of tilt. The other side keeps today's limits. Flat, no nearer than 560mm.
+- **To buy:** none.
+- **Not checked yet:** the poses between these corners; I work out a full table when it is agreed. The spray bar's pole and hose must be laid by before the film is tilted.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/90-film-pose-limits.png`
+- **Now:** nothing changed.
+
+### 91. Hinged panel: a skin channel touches the hinge bracket welds
+
+- **Problem:** The aluminum channel that holds the inside corner skin stops 3mm short of each hinge bracket, but the bracket's weld is 6mm wide. The channel's ends sit 2mm in the weld.
+- **Real or drawing:** Real.
+- **Choices:** (a) stop the channel 9mm from each bracket; (b) grind the welds at those ends.
+- **Recommendation:** (a).
+- **To buy:** none.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/91-hinge-bracket-weld.png`
+- **Now:** nothing changed.
 
 ## Errors found in today's drawings and models
 
@@ -982,6 +1048,8 @@ The fixes belong on `tidy-up`.
 | E72 | `tbs_constants.py:1348` | **Fixed with decision 52.** Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
 | E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved |
 | E74 | `parts.py`, J5 screw | **Fixed with decision 22.** Said the 10mm screw ends flush with the frame; it stands 1.0mm past it |
+| E75 | `check_swing_sweep.py:35` | The swing check skips every part with TL or BL in its name, so the left film rails' wall seats and the left film corners were never tested. `src/cad/sweep.py` tests them: clear, 8.9mm at the closest |
+| E76 | `generate_electrical_model.py`, pull-switch loop | The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |
 
 ## What is done
 

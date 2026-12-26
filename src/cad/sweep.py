@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""sweep.py — swept clearance of the light trap's moving assemblies on exact solids (PoC).
+"""sweep.py — swept clearance of the hinged panel's swing and the drum's turn, on the defined parts.
 
 Conservative advancement: at angle a the two solids are d apart; no point of the mover travels more than r·Δa, so the
 pair cannot meet before a + d/r.  Stepping by that bound leaves no angle unchecked, unlike
 sampling fixed steps.  Which parts move, stay or are out for transport is check_swing_sweep.py's own list.
 
-    python sweep.py --out DIR [--jobs 6] [--control]     # --control: add a post in the path, which must be reported
+    python sweep.py --out DIR [--jobs 6] [--drum] [--control]     # --control: add a post in the path, which must be reported
 """
 import argparse
 import csv
@@ -19,83 +19,68 @@ import time
 
 import numpy as np
 
+import container_all  # noqa: F401 — first: it sets the paths to the constants and the old scripts
+import check_interference as I
+import clash
+
 WINDOW = 25.0             # mm: pairs that never come this close are only proven clear, not measured
 HIT = 0.02                # mm: at or below this the solids touch
 SEAL = re.compile(r"EPDM|brush|bristle|wiper|seal|gasket", re.I)
 MAX_N = 800
+# out, folded or put away before the panel swings (operating manual §5.5)
+AWAY = re.compile(r"arrow|ghost|muslin|magnet|cooler cord|push-in coupling|flex duct|evap cooler|Fan B flex connector|^Shelf board|removable section|, (door-end )?lift-out|^Water in", re.I)
+LOOSE = ("ap-strip", "ap-b2", "al-body", "al-bail", "ty-")         # the lift-out apron strips with their latches; the stays go on when the panel stands swung
+THROUGH = re.compile(r"^Cam (of the|latch) ")                        # the released cams leave by their slots in the fixed box
+MEANT = [(r"^Moving hub tube|^Thrust bearing", r"^Fixed pivot post|^Thrust collar", "the pivot's own bearing"),
+         (r"EPDM", r"^Apron base|^Door frame header plate", "a seal leaving what it presses on")]
+RIDES = re.compile(r"^(Drum side light seal|Housing surround seal)")      # still drawn by the old scripts, on the leaf
 JOB = {}
 
 
-def load(control=False):
-    """JOB[case] = (movers, fixed, axis point, start°, end°); parts are (component, name, solid) in the model frame."""
-    import assembly as A
-    import backend as B
-    import lighttrap_b3d as L
-    _, nodes, parts = L.build()
+def load(control=False, drum=False):
+    """JOB[case] = (movers, fixed, axis point, start°, end°); parts are (component, name, solid) in the container's frame."""
     import check_swing_sweep as C
+    import container_def
+    import drum_def as D
+    import kernel as K
+    import panel_def as P
     import tbs_constants as t
-    from build123d import Box, Compound, Pos, Sphere
-    first = len(B.COMPONENTS)
-    import generate_sketchup_model as ov
-    ruby = ov.generate_ruby()
-
-    lt = [(p["comp"], p["name"], p["solid"], p["node"]) for p in parts]
-    swing_nodes = {k for k, n in enumerate(nodes) if n["defn"] == "Panel Swing" or
-                   (n["parent"] is not None and nodes[n["parent"]]["defn"] == "Panel Swing" and "_hidden_formula" not in n["dc"])}
-    mov = [(c, n, s) for c, n, s, k in lt if k in swing_nodes and not C.SWING_NOT_MOVING.search(n) and not C.SWING_ERASED.search(n)]
-    fixed = []
-    for comp, _tag, ids in B.COMPONENTS[first:]:
-        if comp not in C.OBSTACLE_COMPONENTS:
+    boxed = lambda q: K.box(*q[:3], *(b - a for a, b in zip(q[:3], q[3:])))
+    made, js = P.build(with_drum=True)
+    out = {p.key for p in made if p.key.startswith(LOOSE)}
+    keeper = {j.through[0]: j.moves for j in js if j.through[0].startswith("al-keep")}      # a strip latch's keeper stays on what it is screwed to
+    loose = lambda j: out & {*j.through, j.into}
+    leaf = [("leaf", p.name, p.solid) for p in made if keeper.get(p.key, p.moves) and p.key not in out]
+    leaf += [("leaf", f"{j.name}: {j.spec}", j.solid) for j in js if j.moves and not loose(j)]
+    own = [("door end", p.name, p.solid) for p in made if not keeper.get(p.key, p.moves) and p.key not in out and not p.key.startswith("ctx-")]
+    own += [("door end", f"{j.name}: {j.spec}", j.solid) for j in js if not j.moves and not loose(j)]
+    room = [("container", p.name, p.solid) for p in container_def.build("folded")[0]]
+    for who, n, s in clash.parts(False):                     # the rest of the container, as it stands for transport
+        if who in ("container_def", "panel_def", "drum_def") or not n or I._RUN_NOT_A_PART.search(n) or AWAY.search(n):
             continue
-        for i in ids:
-            n, s = B.PARTS[i]["name"], B.PARTS[i]["solid"]
-            if s is None:                                    # a bend tighter than its own radius: a sphere that encloses it
-                g = B.PARTS[i]["args"]
-                s = Pos(*g["A"]) * Sphere(g["r"] + 1.5 * g["Rc"])
-            if C.TRANSPORT_AWAY.search(n) and not C.TRANSPORT_STAYS.search(n):
-                continue
-            if n.startswith("Walkway Near"):                 # its door-end section is lifted out for transport
-                s = s.intersect(Pos(t.WALKWAY_NEAR_LIFTOUT_X_R + 5000, 0, 0) * Box(10000, 10000, 10000))
-                cut = s.solids() if s else []
-                if not cut:
-                    continue
-                s = Compound(cut)
-            fixed.append((comp, n, s))
-    import rb_geometry
-    raw = {(c, n) for c, n in A.read(ruby)[1] if c in C.OBSTACLE_COMPONENTS}    # drawn in raw Ruby: tested as their boxes
-    text = B.MARK.sub("", ruby)
-    boxes = [(g["p"], g["n"], g["mn"], g["mx"]) for g in rb_geometry.read(text)["g"] if (g["p"], g["n"]) in raw]
-    for c, n in sorted(raw - {b[:2] for b in boxes}):         # round plates that rb_geometry does not read: circle ± depth
-        for block in text.split("grp = ents.add_group")[1:]:
-            if f'grp.name = "{n}"' not in block:
-                continue
-            circ = re.findall(r"add_circle\(\[([-\d.]+)\.mm, ?([-\d.]+)\.mm, ?([-\d.]+)\.mm\], \[0, ?1, ?0\], ([\d.]+)\.mm", block)
-            push = re.findall(r"pushpull\((-?[\d.]+)\.mm\)", block)
-            if circ and push:
-                x, y, z, r = max((tuple(map(float, q)) for q in circ), key=lambda q: q[3])
-                h = max(abs(float(q)) for q in push)
-                boxes.append((c, n, (x - r, y - h, z - r), (x + r, y + h, z + r)))
-    left = raw - {b[:2] for b in boxes}
-    if left:
-        raise RuntimeError(f"obstacles left out: {sorted(left)}")
-    for c, n, lo, hi in boxes:
-        fixed.append((c, n + " (as a box)", Pos(*[(a + b) / 2 for a, b in zip(lo, hi)]) * Box(*[max(b - a, 0.01) for a, b in zip(lo, hi)])))
-    for n, b in C.stowed().items():
-        fixed.append(("Transport stowage", n, Pos(*[(b[i] + b[i + 3]) / 2 for i in range(3)]) * Box(*[b[i + 3] - b[i] for i in range(3)])))
+        if who == "vent_fan_b_def" or RIDES.search(n):
+            leaf.append(("leaf", n, s))
+            continue
+        lo, hi = K.bounds(s)
+        if any(hi[k] < C._REGION[2 * k] or lo[k] > C._REGION[2 * k + 1] for k in range(3)):
+            continue
+        if re.search("[Ll]ip( screw|\\b)", n) and hi[0] < t.RAIL_X_L + t.FP_RAIL_FLANGE and hi[1] < t.LEFT_CUT_YD + 1:      # the lips of the lifted-out rail lengths
+            continue
+        room.append((who or "old scripts", n, s))
+    room += [("stowed", n, boxed(b)) for n, b in C.stowed().items()]
     if control:
-        fixed.append(("CONTROL", "Control post Ø20", Pos(1200, 700, 1000) * Box(20, 20, 400)))
-    own = [(c, n, s) for c, n, s, _ in lt if c in C.LT_FIXED_COMPONENTS and not C.LT_DESIGNED_CONTACT.search(n)]
+        room.append(("CONTROL", "Control post 20 x 20mm", K.box(1190, 690, 800, 20, 20, 400)))
     pivot = (t.PIVOT_X, t.PIVOT_YD)
-    JOB["panel swing vs room"] = (mov, fixed, pivot, 0.0, float(t.SWING_LOCK_DEG))
-    JOB["panel swing vs light trap's fixed parts"] = (
-        [m for m in mov if not C.LT_SWING_THROUGH.search(m[1])], own, pivot, C.LT_START_DEG, float(t.SWING_LOCK_DEG))
-    frame = next(k for k, n in enumerate(nodes) if n["name"].startswith("Drum Revolve"))
-    rotor = next(k for k, n in enumerate(nodes) if n["name"].startswith("Drum Rotor"))
-    at = Pos(ov.DRUM_CX, ov.DRUM_CY, 0) if hasattr(ov, "DRUM_CX") else A.location(nodes[rotor]["T"])
-    c = tuple(at.position)[:2]
-    JOB["drum revolve vs housing + frame"] = (
-        [(a, n, s.moved(at)) for a, n, s, k in lt if k == rotor and not SEAL.search(n)],
-        [(a, n, s) for a, n, s, k in lt if k == frame and not SEAL.search(n)], c, 0.0, 360.0)
+    JOB["leaf against the container and what is in it"] = (leaf, room, pivot, C.LT_START_DEG, float(t.SWING_LOCK_DEG))
+    JOB["leaf against the door end's fixed parts"] = (
+        [m for m in leaf if not THROUGH.search(m[1])], [q for q in own if not C.LT_DESIGNED_CONTACT.search(q[1])], pivot, C.LT_START_DEG, float(t.SWING_LOCK_DEG))
+    shut = [("doors", p.name, p.solid) for p in container_def.build("closed")[0] if p.name.startswith("Cargo door")]
+    JOB["leaf standing swung, cargo doors shut"] = (leaf, shut, pivot, float(t.SWING_LOCK_DEG), float(t.SWING_LOCK_DEG))
+    if not drum:
+        return
+    made, js = D.build()
+    side = lambda m: [("drum", p.name, p.solid) for p in made if p.moves == m and not SEAL.search(p.name)] + [("drum", f"{j.name}: {j.spec}", j.solid) for j in js if j.moves == m]
+    JOB["drum in its housing"] = (side(True), side(False), (0.0, 0.0), 0.0, 360.0)
 
 
 def shortlist(case):
@@ -178,31 +163,36 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--control", action="store_true")
+    ap.add_argument("--drum", action="store_true", help="the drum's full turn in its housing too (slow)")
     a = ap.parse_args()
     t = time.time()
-    load(a.control)
+    load(a.control, a.drum)
     todo, total = [], {}
     for case in JOB:
         s, total[case] = shortlist(case)
         todo += s
     print(f"loaded + shortlisted {len(todo)} pairs in {time.time() - t:.1f}s", flush=True)
     t = time.time()
-    with mp.get_context("spawn").Pool(a.jobs, initializer=load, initargs=(a.control,)) as pool:
+    with mp.get_context("spawn").Pool(a.jobs, initializer=load, initargs=(a.control, a.drum)) as pool:
         res = list(pool.imap_unordered(advance, todo, chunksize=4))
     print(f"{sum(r[5] for r in res):,} exact distances in {time.time() - t:.1f}s")
-    rows = []
+    rows, bad = [], 0
     for case, (mov, fix, _, a0, a1) in JOB.items():
         got = sorted((r for r in res if r[0] == case), key=lambda r: r[3])
         hits = [r for r in got if r[6] == "touch"]
+        why = lambda r: I._pair_reason(clash.WAITING + MEANT, mov[r[1]][1], fix[r[2]][1])
+        new = [r for r in hits if not why(r)]
         open_ = [r for r in got if r[6] == "unresolved"]
         print(f"\n{case}: {len(mov)} moving × {len(fix)} fixed, {a0:g}° to {a1:g}°; {total[case]:,} pairs, "
               f"{len(got)} within reach, {len(hits)} touch, {len(open_)} unresolved")
-        for r in got[:10]:
-            print(f"  {r[3]:7.2f}mm at {r[4]:6.2f}°  {mov[r[1]][1][:52]}  |  {fix[r[2]][1][:52]}")
+        bad += len(new) + len(open_)
+        for r in new + [r for r in hits if r not in new] + [r for r in got if r not in hits][:8]:
+            print(f"  {r[3]:7.2f}mm at {r[4]:6.2f}°  {mov[r[1]][1][:52]}  |  {fix[r[2]][1][:52]}" + ("" if r not in hits else f" — {why(r) or 'NEW'}"))
         rows += [(case, round(r[3], 3), round(r[4], 2), r[6], mov[r[1]][1], fix[r[2]][0], fix[r[2]][1]) for r in got]
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "sweep-control.csv" if a.control else "sweep.csv"), "w", newline="") as f:
         csv.writer(f).writerows([("case", "clearance_mm", "at_deg", "verdict", "moving", "fixed_component", "fixed"), *rows])
+    raise SystemExit(bool(bad))
 
 
 if __name__ == "__main__":

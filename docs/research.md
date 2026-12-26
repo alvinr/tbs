@@ -162,13 +162,16 @@ nothing as built and 10 overlaps when one bolt is moved 3mm.
 doors, drum in 90° steps, what is lifted out for transport) is not written down twice.
 
 `sweep.py` checks the motion on exact solids. Each angle step is bounded by the distance just measured, so no angle is skipped.
-It takes about 90 s; a post added in the path is reported (14 touches).
+It uses the defined parts and the defined container, takes about 3 minutes, and reports a post added in the path (11 touches).
 
 | Motion | Pairs in reach | Result |
 |---|---|---|
-| Panel swing against the room | 206 | clear; closest 15.8mm at 56° (far bay top beam to the film-rail thumb screw) |
-| Panel swing against its own fixed frame | 230 | only the top EPDM seal touches, at the closed end; closest steel 3.9mm at 0.8° (leaf stile to the fixed left ply) |
-| Drum, full turn | 250 | only the three bearing fits touch; closest otherwise 3.0mm (drum-lock plunger to its receiver blocks) |
+| Leaf swing against the container and what stays in it | 565 | touches only the two corner castings, with the leaf shut (decision 87); closest otherwise 8.9mm at 56° (pivot hub to the wall bolts of the BL rail) |
+| Leaf swing against the door end's fixed parts | 525 | only the pivot's bearing and two seals touch; closest steel 3.9mm at 0.8° (leaf stile to the fixed left ply) |
+| Leaf standing swung, cargo doors shut | 0 | clear, more than 25mm |
+| Drum, full turn | 250 | measured on the old script's drum: only the three bearing fits touch; closest otherwise 3.0mm (drum-lock plunger to its receiver blocks). The defined drum has been tested at two positions; its full turn (`--drum`) had not finished after 24 minutes |
+
+`film_reach.py` sets the film plane at both ends of its travel and at its tilt and swing limits, 15 poses: decisions 89 and 90.
 
 ### Publishing the 3D models on the site (2026-12-24)
 
@@ -237,7 +240,7 @@ catalog number, a position, a direction and what it passes through; the holes ar
   "exaggerated" are gone), rivet part numbers that were "pending", added units, and the Sheet 10, Sheet 9 and circlip corrections listed under *Open*.
 - **`drum_draw.py` checks each sheet as it draws it:** overlapping labels, leaders through labels, labels on the drawing without backing, text off the page.
 - **Not covered:** the mullion end clips, the support-strip fasteners, tolerances and surface finish. The overlap check
-  tests two drum positions; the continuous sweep is still `sweep.py` on the converted model.
+  tests two drum positions; `sweep.py --drum` turns it all the way round, but takes over 24 minutes and has not been run to the end.
 - **Weight:** the drum comes to 44.8kg without its brushes and fasteners; the weight report says 55.0kg for the whole drum. Part of that is its stub shafts,
   taken as two 150mm bars (10.4kg) where the turned parts are 3.4kg.
 
@@ -253,7 +256,8 @@ $OUT/v15/bin/python src/cad/clash.py
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)
 $OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap, drum
-$OUT/v15/bin/python src/cad/sweep.py --out $OUT          # --control adds a post it must report
+$OUT/v15/bin/python src/cad/sweep.py --out $OUT          # about 3 minutes; --control adds a post it must report
+$OUT/v15/bin/python src/cad/film_reach.py                  # about 3 minutes
 $OUT/v15/bin/python src/cad/derive_sheet.py --out $OUT
 $OUT/v15/bin/python src/cad/light_check.py                 # about 2 minutes; run it by hand after a change to the panel, drum, fans or wall openings
 ```

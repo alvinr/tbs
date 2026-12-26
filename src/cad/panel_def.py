@@ -406,7 +406,7 @@ def hub(add):
         for j, (zz, s) in enumerate(((z, -1), (z + H, 1))):
             add(f"w-brk-{i}{j}", "Fillet weld W6, bracket → stile", fillet((x0, YP0, zz), (6, 0, 0), (0, 0, s * 6), (0, PY - YP0, 0)), "steel", "sp-pivot-mounts", WELD, make="weld")
             arc = [(PX - math.sqrt(r * r - (y - PY) ** 2), y) for y in (YP0 + (PY - YP0) * q / 10 for q in range(11))]
-            add(f"w-hub-{i}{j}", "Fillet weld W6, bracket → hub", K.prism(arc + [(x - 6, y) for x, y in reversed(arc)], zz if s > 0 else zz - 5, 5), "steel", "sp-pivot-mounts", WELD, make="weld")
+            add(f"w-hub-{i}{j}", "Fillet weld W6, bracket → hub", K.cut(K.prism(arc + [(x - 6, y) for x, y in reversed(arc)], zz if s > 0 else zz - 5, 5), K.rod(P(zz - 9), up, r, 20)), "steel", "sp-pivot-mounts", WELD, make="weld")
 
 
 HUB_BORE, BUSH_BORE = 3.5 * IN, 90                                         # DOM tube as bought; JFM-9095 and 51118 bore

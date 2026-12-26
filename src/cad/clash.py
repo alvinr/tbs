@@ -8,7 +8,8 @@
     python clash.py --only walkway --both  # beside the same test on the parts the old scripts draw
 
 Intended contacts and clashes waiting for a decision are the lists of src/models/check_interference.py; CONTACTS and WAITING
-add what only the defined parts show. Boxes shortlist the pairs, the common solid decides. Bolts, screws, nuts, washers and rivets are left out.
+add what only the defined parts show. Boxes shortlist the pairs, the common solid decides. Bolts, screws, nuts, washers and rivets are
+tested against the container's corner castings only.
 """
 import argparse
 import math
@@ -25,6 +26,7 @@ import check_interference as I
 
 BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
 CONTACTS = [                                                  # (part, part, why it is meant)
+    (r"^(Container |Cargo door|ISO 1161)", r"^(Container |Cargo door|ISO 1161)", "the container itself, one welded shell with its own doors"),
     (r"^Weld WW[12]$", r"^(Weld WW3$|Transition plate weld|(Standard|Widened) wall bracket, gusset)", "the beads meet in the corner; each is drawn full length"),
     (r"^Weld WW6$", r"^Floor-leg arm", "the bead on its own joint"),
     (r"^Weld WW7$", r"^Floor-leg post", "goes through the tube's wall where the post is flush with the foot"),
@@ -35,7 +37,23 @@ CONTACTS = [                                                  # (part, part, why
     (r"^(End-wall D-ring|Lash ring) 3028T31$", r"^(End-wall D-ring|Lash ring) clip 3028T31$|^Ratchet strap", "the ring in its own clip, the strap through its ring"),
     (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking", "drawing only: the flat webbing's corner; taut, the strap runs clear (check_interference.py)"),
     (r"^IBC-\d dip tube", r"^IBC .* (bottle|top cap)", "the dip tube goes down through its cap"),
+    (r"^(Bearing (ring|collar) → mount plate|End retainer|Cap → (stile plug|stub flange)|Bottom cap → stub)", r"^(Bearing mount plate|Upper stub|Lower stub|Stile end plug)", "a screw in its tapped hole"),
+    (r"^Stile plug lock", r"^(Handle stile|Stile end plug)", "a screw in its tapped hole"),
+    (r"^Bottom cap$", r"^Drum-lock plunger", "a screw in its tapped hole"),
+    (r"^(B|T)[LR] [XZ](-way stop| lock lever)", r"^[XZ] (lock lever|\((swing|tilt)\) (way|carriage))", "a screw in its tapped hole"),
+    (r"brake knob", r"brake seat", "a screw in its tapped hole"),
+    (r"^Star knob", r"^ICP-01A", "a screw in its tapped hole"),
+    (r"^Shell → rim angle", r"^Rim angle", "the last rivet's washer face on the lip's rolled end; it holds that lip"),
+    (r"^Strip brush", r"^(H-mullion|Header band|Sill band|Housing arc|Cage (post|rail)|Apron)", "bristles bent by what they brush on"),
+    (r"^Toggle clamp", r"^Toggle clamp", "one bought clamp"),
+    (r"^Axle Pin head", r"^Axle clevis pin", "one bought pin and its clevis"),
+    (r"^90° down-jet", r"^Water in", "the water in the jet"),
+    (r"cable tie", r"^(Feed hose|Side manifold)", "the tie round its own pipe"),
+    (r"^Pole T-handle", r"^Telescoping pool pole", "the handle clamped on its own pole"),
+    (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),
+    (r"^Seam lap silicone", r"^Tray panel", "the sealant bed in its own lap"),
 ]
+MERGE = "fixed on tidy-up, comes with the merge"
 WAITING = [                                                   # (part, part, decision)
     (r"^CJ rear backing plate", r"pallet deck$", "decision 76"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
@@ -46,6 +64,16 @@ WAITING = [                                                   # (part, part, dec
     (r"^End beam, near", r"^Wall cleat plate", "decision 85"),
     (r"^Weld W1$", r"^Rear panel", "decision 85"),
     (r"^IBC Blue #\d cage", r"^ISO 1161 corner casting", "decision 86"),
+    (r"^(Door frame header plate|Header plate (bolt|nut|washer)|EPDM strip|Fixed (left|far) (box|ply)|Leaf pivot-edge stile)", r"^ISO 1161 corner casting", "decision 87"),
+    (r"^Fillet weld W6, bracket → stile", r"^U-channel 9001K936", "decision 91"),
+    (r"^(Stay eye, panel|Fillet weld, eye → bay beam)", r"^Slot strip", "decision 78"),
+    (r"^Wall-standoff pipe P-clip", r"^Tray panel", "decision 79"),
+    (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
+    (r"^Pull-switch loop P-clip", r"^Container near side wall", "drawing error E76: the cable is drawn 3mm too close to the wall"),
+    (r"^Acetal wheel", r"^(Tray panel|Slope shim)", "drawing error E9: the bar is drawn 5.5mm low"),
+    (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
+    (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),
+    (r"^Pole T-handle", r"^Spray-bar supply hose", MERGE),
 ]
 S = []
 
@@ -119,7 +147,9 @@ def reason(x, y, xrun, yrun, box, boxes):
 
 def find(today, only, jobs):
     """→ (parts tested, pairs measured, {(name, name): (state, why, depth, middle)}, errors)."""
-    P = [p for p in parts(today) if p[1] and not I._RUN_NOT_A_PART.search(p[1]) and not I._PART_HARDWARE.search(p[1])]
+    P = [p for p in parts(today) if p[1] and not I._RUN_NOT_A_PART.search(p[1])]
+    hard = np.array([bool(I._PART_HARDWARE.search(p[1])) for p in P])
+    cast = np.array(["corner casting" in p[1] for p in P])
     path = os.path.join(tempfile.gettempdir(), f"tbs-clash-{os.getpid()}-{int(today)}")
     K.save([p[2] for p in P], path)
     box = [K.bounds(p[2]) for p in P]
@@ -128,6 +158,7 @@ def find(today, only, jobs):
     todo = []
     for i in range(len(P)):
         near = np.all((lo[i] < hi[i + 1:] - BITE) & (hi[i] > lo[i + 1:] + BITE), axis=1)
+        near &= (~(hard[i + 1:] | hard[i])) | cast[i] | cast[i + 1:]
         todo += [(i, int(j) + i + 1) for j in np.nonzero(near)[0] if mine[i] or mine[int(j) + i + 1]]
     try:
         with mp.get_context("spawn").Pool(jobs, initializer=_load, initargs=(path,)) as pool:

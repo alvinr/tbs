@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""film_reach.py — the film plane at its limits against everything in the container, on the solids themselves.
+
+    python film_reach.py [--jobs 6] [--near 10]          # exit 1 when a moving part runs into something
+
+The plane is set flat at both ends of its travel and at mid-rail, then to full tilt, full swing and the two combined limits, each both ways.
+The rest of the container stands as when printing, the spray bar's pole and hose laid by. A skate against its own rail is left to check_film_plane_motion.py.
+"""
+import argparse
+import multiprocessing as mp
+import os
+import re
+import tempfile
+
+import numpy as np
+
+import container_all  # noqa: F401 — first: it sets the paths to the constants and the old scripts
+import clash
+import film_def as F
+import kernel as K
+import tbs_constants as t
+
+MID = (t.FP_Y + t.FP_Y_MIN) / 2
+T, S, ST, TS = t.MAX_TILT_DEG, t.MAX_SWING_DEG, t.MAX_SWING_AT_FULL_TILT, t.MAX_TILT_AT_FULL_SWING
+NEAR = 560                                                 # flat, the frame passes fan B; the rails run on to FP_Y_MIN for a tilted or swung edge
+POSES = [("flat, racked back", 0, 0, t.FP_Y), ("flat, as far forward as it goes", 0, 0, NEAR), ("flat, mid-rail", 0, 0, MID)]
+POSES += [(f"tilt {a}°, swing {b}°", a, b, MID) for a, b in ((T, 0), (-T, 0), (0, S), (0, -S), *((i * T, j * ST) for i in (1, -1) for j in (1, -1)), *((i * TS, j * S) for i in (1, -1) for j in (1, -1)))]
+LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
+WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89"),
+           (r"", r"^(Filter F[23] sump|SV-01 |P-02 -> ACC-02|Solar rest rail)", "decision 90")]
+REST = []
+
+
+def _load(path, names):
+    global REST
+    REST = list(zip(names, K.load(path)))
+
+
+def one(job):
+    """→ (pose, [(moving, fixed, common mm, where)], [(gap mm, moving, fixed)], parts moved)."""
+    (label, tilt, swing, yd), near = job
+    P, J = F.build(tilt=tilt, swing=swing, yd=yd)
+    mov = [(F.group(p.key), p.name, p.solid) for p in P if p.moves] + [(F.group(j.through[0]), f"{j.name}: {j.spec}", j.solid) for j in J if j.moves]
+    box = lambda Q: np.array([[*K.bounds(q)[0], *K.bounds(q)[1]] for q in Q])
+    M, R = box([m[2] for m in mov]), box([r[1] for r in REST])
+    hits, gaps = [], []
+    for i, (g, n, s) in enumerate(mov):
+        sep = np.maximum(R[:, :3] - M[i, 3:], M[i, :3] - R[:, 3:]).max(1)
+        for j in np.nonzero(sep < near)[0]:
+            (own, name), body = REST[j]
+            if own == "rail" and g == "sk":
+                continue
+            d = s.distance(body)
+            if d > 0.02:
+                gaps.append((round(d, 1), n, name))
+                continue
+            c = K.common(s, body)
+            bite = min(h - q for q, h in zip(*c[1:])) if c else 0
+            if bite > clash.BITE:
+                hits.append((n, name, round(bite, 1), tuple(round((q + h) / 2) for q, h in zip(*c[1:]))))
+            else:
+                gaps.append((0.0, n, name))
+    return label, hits, sorted(gaps), len(mov)
+
+
+def fixed():
+    """[((definition or "rail", name), solid)] of everything the plane does not carry."""
+    P, J = F.build()
+    rest = [(("rail", p.name), p.solid) for p in P if not p.moves and not p.key.startswith("wall")] + [(("rail", f"{j.name}: {j.spec}"), j.solid) for j in J if not j.moves]
+    return rest + [((own, n), s) for own, n, s in clash.parts(False) if own != "film_motion" and n and not clash.I._RUN_NOT_A_PART.search(n) and "arrow" not in n and not LAID_BY.search(n)]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--near", type=float, default=10)
+    a = ap.parse_args()
+    rest = fixed()
+    path = os.path.join(tempfile.gettempdir(), f"tbs-reach-{os.getpid()}")
+    K.save([s for _, s in rest], path)
+    bad = 0
+    try:
+        with mp.get_context("spawn").Pool(a.jobs, initializer=_load, initargs=(path, [n for n, _ in rest])) as pool:
+            for label, hits, gaps, n in pool.imap(one, [(p, a.near) for p in POSES]):
+                why = {h: clash.I._pair_reason(WAITING, h[0], h[1]) for h in hits}
+                new = [h for h in hits if not why[h]]
+                bad += len(new)
+                print(f"{label}: {n} moving parts, {len(new)} into something, {len(hits) - len(new)} waiting" + ("" if hits or not gaps else f"; closest {gaps[0][0]}mm, {gaps[0][1]} to {gaps[0][2]}"))
+                for h in new + [h for h in hits if why[h]]:
+                    print(f"  {h[0]:.50s}  ×  {h[1]:.60s}  {h[2]}mm at {h[3]} — {why[h] or 'NEW'}")
+                for g in gaps[:4]:
+                    print(f"    {g[0]:5.1f}mm  {g[1]:.50s}  |  {g[2]:.60s}")
+    finally:
+        os.remove(path)
+    print(f"{len(rest)} fixed parts, {len(POSES)} poses")
+    raise SystemExit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

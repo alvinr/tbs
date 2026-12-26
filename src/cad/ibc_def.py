@@ -201,13 +201,8 @@ def lashing(add, pulled):
             add(f"strap-{i}", "Ratchet strap 2in", strap(fyd, ryd), None, "ibcf-strap", STRAP, make="bought")
 
 
-def strap_path(fyd, ryd):
-    """ibc_strap_path(), from the lash ring's rod instead of the clip's middle."""
-    return [(LEG_X, fyd, LASH_Z + RING_OUT), *t.ibc_strap_path(fyd, ryd)[1:]]
-
-
 def strap(fyd, ryd):
-    pts, w, h = strap_path(fyd, ryd), t.IBC_STRAP_W / 2, t.IBC_STRAP_T
+    pts, w, h = t.ibc_strap_path(fyd, ryd), t.IBC_STRAP_W / 2, t.IBC_STRAP_T
     out = 1 if ryd > pts[3][1] else -1
     runs = []
     for k, (a, b) in enumerate(zip(pts, pts[1:])):
@@ -354,9 +349,9 @@ def build(pulled=True, with_arms=True, with_boards=False):
 
 
 # The parts of today's 3D models this definition replaces. The walkway arms stay with the walkway's parts: they carry its tags.
-SWAP = {"whole": 591, "old": r"Frame (upright|rail)|Floor-anchor sub-plate|Foot plate|Foot→plate bolt|Rear-panel bracket|Front Retaining Bar|Bar cleat|BC self-drilling|D-Ring Holder|Wall Hanger|"
+SWAP = {"whole": 591, "old": r"Frame (upright|rail)|Floor-anchor sub-plate|Foot plate|Foot→plate bolt|Rear-panel bracket|Front Retaining Bar|Bar cleat|BC self-drilling|Lash ring|Wall Hanger|"
                r"IBC Wall (Backing|Through)|End-wall D-ring|IBC tote strap",
         "anchor": ("Floor-anchor sub-plate", "sub"), "skip": ("wall-",), "build": {"with_arms": False},
         "like": {"up-": "Frame upright", "rail-bot-y": "Frame rail (Yd)", "rail-top-y": "Frame rail (Yd)", "rail-": "Frame rail (X)", "foot-": "Foot plate", "rpb": "Rear-panel bracket", "w7": "Rear-panel bracket",
-                 "bar-": "Front Retaining Bar", "bc-": "Bar cleat", "wh-": "Wall Hanger", "lash-": "D-Ring Holder", "dr-": "End-wall D-ring", "strap": "IBC tote strap", "w4": "D-Ring Holder", "w5": "Wall Hanger",
+                 "bar-": "Front Retaining Bar", "bc-": "Bar cleat", "wh-": "Wall Hanger", "lash-": "Lash ring", "dr-": "End-wall D-ring", "strap": "IBC tote strap", "w4": "Lash ring", "w5": "Wall Hanger",
                  "Wall-hanger bolt": "IBC Wall Through-Bolt", "BC-": "BC self-drilling", "End-wall": "End-wall D-ring", "Foot bolt": "Foot→plate bolt", "RP1": "Rear-panel bracket"}}

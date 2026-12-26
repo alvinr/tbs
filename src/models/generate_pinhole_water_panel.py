@@ -75,24 +75,6 @@ def context():
     return "\n".join(p)
 
 
-# Cascade hint: walkway_full() reuses wm.walkways(), which draws the near-wide bump-out and the
-# muslin-drop notches — so water.skp inherits WALKWAY_NEAR_WIDE_X_R, WALKWAY_MUSLIN_NOTCH_L_X0,
-# WALKWAY_MUSLIN_NOTCH_R_X0. Named here so the grep-based missing-cascade check flags water.skp
-# when any of them change (the deps are indirect via ov.*, which the import scan can't see).
-def walkway_full():
-    """Real walkway geometry so the cantilevers + brackets read: perimeter decks
-    (near with punch-out, stopping at the IBC; left; right — FAR deck erased post-build),
-    the wall gusset brackets, and the IBC-end cantilever arms."""
-    p = []
-    for fn in ("walkways", "walkway_brackets", "ibc_cantilever_arms"):
-        try:
-            r = getattr(wm, fn)()      # walkway builders now owned by the walkway model (Phase 1)
-            p.append("\n".join(r) if isinstance(r, (list, tuple)) else r)
-        except Exception as e:
-            print(f"  (skip {fn}: {e})", file=sys.stderr)
-    return "\n".join(p)
-
-
 def film_plane_beams():
     """The RIGHT-side (IBC-end) film-plane corners (BR + TR) — the REAL detailed mechanism reused verbatim
     from the dedicated model (fpm.corner()): web-vertical 3×1.5 U-channel rails (flanged, end-flanges) +
@@ -210,7 +192,7 @@ def processing_tray(alpha=None):
         prof = [(y, tray_sheet_z(sx0, y)) for y in ys]
         prof = [(y, z) for y, z in prof] + [(y, z + t) for y, z in reversed(prof)]
         parts.append(draw.ruby_prism(f"Tray Seam Lap {k_}", prof, sx0, sx1 - sx0, color=draw.C_TRAY, alpha=alpha, axis="x"))
-        bx = (sx1 - PROC_TRAY_SEAM_BOLT_EDGE) if sx0 + (sx1 - sx0) / 2 > cx else (sx0 + PROC_TRAY_SEAM_BOLT_EDGE)
+        bx = (sx0 + PROC_TRAY_SEAM_BOLT_EDGE) if sx0 > cx else (sx1 - PROC_TRAY_SEAM_BOLT_EDGE)   # in from the end panel's cut edge
         for j, byd in enumerate(PROC_TRAY_SEAM_BOLT_YDS):
             y = yn + byd
             parts.append(draw.ruby_cylinder(f"Tray Seam {k_} bolt head M6 {j + 1}", bx, y, tray_sheet_z(bx, y) + t, 5, 4,
@@ -457,6 +439,7 @@ def tap01_supply():
     dvt = cp.DV_REACH                          # diverter port-tip reach
     p.append(cp.diverter("3W-BV-05 (Blue/Brown selector)", b5x, b5y, b5z, run="z", branch="x+", handle="y+", color=draw.C_VALVE))
     # Fresh supply: tap the trunk, rise straight into the −Z fresh port
+    p.append(cp.tee("BV-05 trunk tee", b5x, b5y, fz, run="x", branch="z+"))
     p.append(cp.pvc_run("BV-05 fresh supply (trunk -> selector)",
         [(b5x, b5y, fz),                              # tap the blue trunk
          (b5x, b5y, b5z - dvt)], pr, color=draw.C_BLUE))  # UP into the −Z fresh port
@@ -1043,7 +1026,7 @@ def build():
     comps, tags = [], set()
     # (name, tag, builder) — builders whose tag is in MUTE_TAGS build muted at source via draw.muted().
     for name, tag, builder in [("Context", "Context", context),
-                         ("Walkways + cantilevers + brackets", "Walkway", walkway_full),
+                         ("Walkways + cantilevers + brackets", "Walkway", wm.walkways),
                          ("Film-plane support beams", "Film Plane", film_plane_beams),
                          ("Processing tray (ghost)", "Processing Tray", processing_tray),
                          ("Spray Bar", "Spray Bar", sb.spray_bar),
@@ -1114,7 +1097,7 @@ model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.lay
 # in-model callout labels on the 'Labels' tag (shown only in the Labeled scene)
 {labels_ruby()}
 v = model.active_view
-v.camera = Sketchup::Camera.new(Geom::Point3d.new(800.mm, 6000.mm, 2300.mm), Geom::Point3d.new(2950.mm, 200.mm, 1100.mm), Geom::Vector3d.new(0,0,1), false, 52)
+v.camera = Sketchup::Camera.new(Geom::Point3d.new(800.mm, 6000.mm, 2300.mm), Geom::Point3d.new(2950.mm, 200.mm, 1100.mm), Geom::Vector3d.new(0,0,1), true, 52)
 # Context/backdrop is built muted AT SOURCE (ov.muted() wraps the MUTE_TAGS builders above), so no
 # post-build re-coloring pass is needed.  Keep ModelTransparency OFF so the per-material alpha renders
 # as translucency (not a global X-ray that would leak across scenes).

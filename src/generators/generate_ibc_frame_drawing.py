@@ -50,7 +50,8 @@ from tbs_constants import WALL_SLEEVE_OD, IBC_CJ_SLEEVE_OD, IBC_CJ_SLEEVE_ID, IB
 from tbs_constants import IBC_FRONT_BAR_PROUD, IBC_BAR_PACKER_T, IBC_BU_N, IBC_BU_SCREW_L, IBC_BU_PITCH_YD, IBC_BU_PITCH_Z
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, fmt_tube, wood_screw_shank
+from tbs_constants import LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_H, LT_STAY_RING_ROD, LT_STAY_RING_W
+from tbs_drawing import d_ring_outline, draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, fmt_tube, wood_screw_shank
 from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W, IBC_CJ_BACK_W,
                            IBC_CJ_PLATE_DROP, IBC_WH_BOLT_L, IBC_CJ_BOLT_L, IBC_WELD_LEG, M12_CLR_D, M12_D,
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
@@ -114,11 +115,19 @@ FX_POSTS = [FX_FRONT, FX_BACK]        # front + back upright stations
 LIP_H = 40    # height above platform
 LIP_T = 5     # thickness (steel plate)
 
-# Weld-on lashing ring (McMaster 3028T31): 1½in ID × ½in thick, integral weld base
-RING_ID    = 38.1
-RING_T     = 12.7
 RING_WLL_LB = DRING_3028T31_WLL_LB
-RING_BASE_W, RING_BASE_T = 21, 10   # integral weld base, as drawn (schematic — no McMaster base drawing on file)
+
+
+def _lash_ring(ax, cx, cz, k=1.0, z=7, lw=1.0):
+    """McMaster 3028T31 from the front, at k:1: the weld-on clip centered on (cx, cz), its ring hanging down."""
+    outer, inner = ([(cx + u * k, cz - v * k) for u, v in q] for q in d_ring_outline())
+    ax.add_patch(Polygon([*outer, outer[0], inner[0], *inner[::-1]], closed=True, fc=C_STEEL, ec="none", zorder=z))
+    for q in (outer, inner):
+        ax.add_patch(Polygon(q, closed=True, fc="none", ec=C_OUT, lw=lw, zorder=z + 0.1))
+    w, h = LT_STAY_RING_BASE_L * k, LT_STAY_RING_BASE_W * k
+    ax.add_patch(Rectangle((cx - w / 2, cz - h / 2), w, h, fc=C_STEEL, ec=C_OUT, lw=lw, zorder=z + 0.2))
+
+
 C_SEAL     = "#2E6B3A"     # exterior wall-bolt sealant bead
 SEAL_LEG   = 3             # sealant fillet, drawn
 LASH_RING_YDS = IBC_LASH_RING_YDS   # ring Yd stations on the top tier's lower bar (2 per bar)
@@ -546,8 +555,7 @@ def sheet1():
         _wall_hanger(0, +1, bz)
         _wall_hanger(C_WID, -1, bz)
     for ydh in LASH_RING_YDS:    # weld-on lashing rings on the top tier's lower bar (2 per bar) — matches 3D
-        ax.add_patch(Circle(((ydh), (IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2)), (RING_ID + RING_T) / 2,
-                            fc="none", ec=C_STEEL, lw=2.0, zorder=11))
+        _lash_ring(ax, ydh, IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2, z=11, lw=0.6)
 
     # ── Each bar's CORRIDOR-END connection (BC-C): the L-cleat's front plate runs on across the upright's front face and
     #    is screwed there (BC-U); 2 self-drillers fix it to the bar.  (Details on Sheet 4.)
@@ -1248,19 +1256,19 @@ def _detail_lash_rings(ax, lx0, ly0, letter):
     KC = 1.8
     sx0, sz0 = lx0 + 75, ly0 + 175                                 # END SECTION: bar front face (X) / bar bottom (Z)
     BW, BD = IBC_FRONT_BAR_W, IBC_FRONT_BAR_D
-    rb_w, rb_t = RING_BASE_W, RING_BASE_T
+    rb_w, rb_t, rod, zc = LT_STAY_RING_BASE_W, LT_STAY_RING_BASE_H, LT_STAY_RING_ROD, sz0 + BW / 2 * KC
     ax.add_patch(Rectangle((sx0, sz0), BD * KC, BW * KC, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.2, zorder=5))          # bar, end section
     ax.add_patch(Rectangle((sx0 - rb_t * KC, sz0 + (BW - rb_w) / 2 * KC), rb_t * KC, rb_w * KC, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=6))   # weld base on the FRONT face
-    ax.add_patch(Rectangle((sx0 - (rb_t + RING_T) * KC, sz0 + (BW / 2 - RING_ID - RING_T) * KC), RING_T * KC,
-                           (RING_ID + 2 * RING_T) * KC, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=6))                    # ring, folded down (edge-on)
+    ax.add_patch(Rectangle((sx0 - (rb_t + rod) / 2 * KC, zc - (LT_STAY_RING_H - rod / 2) * KC), rod * KC, LT_STAY_RING_H * KC,
+                           fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5.5))                                                # ring, hanging (edge-on)
     for zz, sd in ((sz0 + (BW - rb_w) / 2 * KC, 'down'), (sz0 + (BW + rb_w) / 2 * KC, 'up')):
         _weld_tick(ax, sx0 - rb_t * KC / 2, zz, side=sd, size=5)                                                    # W4 base ↔ bar front face
-    ax.text(sx0 + BD * KC / 2, sz0 + (BW / 2 - RING_ID - RING_T) * KC - 10, "END SECTION", fontsize=5.2, ha="center", va="top", **FONT)
+    ax.text(sx0 + BD * KC / 2, zc - LT_STAY_RING_H * KC - 10, "END SECTION", fontsize=5.2, ha="center", va="top", **FONT)
     ax.text(sx0 + BD * KC + 4, sz0 + BW * KC + 8, "+X (tote) →", fontsize=4.8, ha="left", color=C_DIM, **FONT)
     leader(ax, sx0 - rb_t * KC / 2, sz0 + (BW + rb_w) / 2 * KC, lx0 + 12, ly0 + 345,
            f"base FILLET {IBC_WELD_LEG['W4']}mm\nALL-AROUND to the bar\nFRONT face (W4)", fs=5.4, font=FONT, ha="left", va="top")
     # FACE ELEVATION of the near bar (the far bar mirrors it) — Yd stations not to scale
-    KE = 1.0
+    KE = 0.8
     fx0_, fx1_ = lx0 + 140, lx0 + 360
     fz0 = ly0 + 200
 
@@ -1270,10 +1278,8 @@ def _detail_lash_rings(ax, lx0, ly0, letter):
     ax.text((fx0_ + fx1_) / 2, fz0 + BW * KE + 34, "NEAR BAR — FRONT FACE", fontsize=5.2, ha="center", **FONT, zorder=8)
     for yd in LASH_RING_YDS[:2]:
         rx = fx(yd)
-        ax.add_patch(Rectangle((rx - rb_w / 2 * KE, fz0 + (BW - rb_w) / 2 * KE), rb_w * KE, rb_w * KE, fc=C_STEEL, ec=C_OUT, lw=1, zorder=7))
-        ax.add_patch(Circle((rx, fz0 + (BW / 2 - RING_ID / 2 - RING_T / 2) * KE), (RING_ID / 2 + RING_T / 2) * KE,
-                            fc="none", ec=C_OUT, lw=2.2, zorder=8))                                               # ring folded down
-    zd = fz0 - (RING_ID + RING_T) * KE
+        _lash_ring(ax, rx, fz0 + BW / 2 * KE, KE)
+    zd = fz0 + (BW / 2 - LT_STAY_RING_H - 15) * KE
     draw_dim_h(ax, fx0_, fx(LASH_RING_YDS[0]), zd, fmt_mm(LASH_RING_YDS[0] - HANGER_T), fs=5.2, font=FONT, above=False)
     draw_dim_h(ax, fx(LASH_RING_YDS[0]), fx(LASH_RING_YDS[1]), zd, fmt_mm(LASH_RING_YDS[1] - LASH_RING_YDS[0]), fs=5.2, font=FONT, above=False)
     draw_dim_h(ax, fx(LASH_RING_YDS[1]), fx1_, zd, fmt_mm(NEAR_COL_R - LASH_RING_YDS[1]), fs=5.2, font=FONT, above=False)
@@ -1804,26 +1810,25 @@ def _detail_corner_joint(ax, x0, y0):
 def _detail_lashing_ring(ax, x0, y0, letter):
     """Weld-on lashing ring W4: elevation on the front-bar face."""
     # ── DETAIL B — WELD-ON LASHING RING (W4): elevation on the front-bar face ──
-    K = DET_K
+    K = 1.6
     _dcell(ax, x0, y0, 340, 380, f"DETAIL {letter} — LASHING RING, W4 ({K:g}:1)")
     bx0, bz0 = x0 + 15, y0 + 230
     bh = IBC_FRONT_BAR_W * K
     ax.add_patch(Rectangle((bx0, bz0), 310, bh, fc="white", ec=C_OUT, lw=1.4, zorder=4))                 # front bar face
     _break(ax, bx0 + 310, bz0 - 4, bz0 + bh + 4)
     ax.text(bx0 + 42, bz0 + bh - 8, BAR_STOCK, fontsize=5.6, va="top", **FONT, zorder=8)
-    rcx = bx0 + 140
-    ro, ri = (RING_ID / 2 + RING_T) * K, RING_ID / 2 * K
-    rcz = bz0 + bh / 2 - ro + 18                                                         # ring folded down from its base
-    ax.add_patch(Circle((rcx, rcz), ro, fc="white", ec=C_OUT, lw=1.6, zorder=6))
-    ax.add_patch(Circle((rcx, rcz), ri, fc="white", ec=C_OUT, lw=1.2, zorder=7))
-    bw_, bt_ = 46, 26
-    ax.add_patch(Rectangle((rcx - bw_ / 2, bz0 + bh / 2 - bt_ / 2), bw_, bt_, fc="white", ec=C_OUT, lw=1.4, hatch="xx", zorder=8))  # integral weld base
+    rcx = bx0 + 165
+    bw_, bt_, zc, ro = LT_STAY_RING_BASE_L * K, LT_STAY_RING_BASE_W * K, bz0 + bh / 2, LT_STAY_RING_W / 2 * K
+    zlow = zc - (LT_STAY_RING_H - LT_STAY_RING_ROD / 2) * K                              # bottom of the hanging ring
+    _lash_ring(ax, rcx, zc, K, z=6, lw=1.3)
     for sx_ in (-1, 1):
         ax.add_patch(Polygon([(rcx + sx_ * bw_ / 2, bz0 + bh / 2 - bt_ / 2), (rcx + sx_ * bw_ / 2, bz0 + bh / 2 + bt_ / 2),
                               (rcx + sx_ * (bw_ / 2 + IBC_WELD_LEG["W4"] * K), bz0 + bh / 2 - bt_ / 2)], closed=True, fc=C_OUT, ec=C_OUT, zorder=8))
     draw_dim_v(ax, bx0 + 30, bz0, bz0 + bh, fmt_stock(IBC_FRONT_BAR_W), fs=5.8, font=FONT)
-    draw_dim_h(ax, rcx - ri, rcx + ri, rcz - ro - 22, f"{fmt_dia(RING_ID)} ID", fs=5.8, font=FONT, above=False)
-    leader(ax, rcx - (ri + ro) / 2, rcz - 10, bx0 + 6, rcz - 60, f"{fmt_stock(RING_T)}\nTHK RING", fs=5.8, font=FONT, ha="left")
+    draw_dim_h(ax, rcx - ro, rcx + ro, zlow - 22, fmt_stock(LT_STAY_RING_W), fs=5.8, font=FONT, above=False)
+    draw_dim_h(ax, rcx - bw_ / 2, rcx + bw_ / 2, bz0 + bh + 12, f"{fmt_stock(LT_STAY_RING_BASE_L)} CLIP", fs=5.8, font=FONT)
+    draw_dim_v(ax, rcx - ro - 14, zlow, zlow + LT_STAY_RING_H * K, fmt_stock(LT_STAY_RING_H), fs=5.8, font=FONT)
+    leader(ax, rcx + ro * 0.62, zlow + ro * 0.2, rcx + ro + 12, zlow - 24, f"{fmt_stock(LT_STAY_RING_ROD)} ROD", fs=5.8, font=FONT, ha="left")
     leader(ax, rcx + bw_ / 2 + 4, bz0 + bh / 2 - 6, rcx + ro + 12, bz0 - 14,
            f"W4 — {IBC_WELD_LEG['W4']}mm\nFILLET, ALL-\nAROUND THE\nBASE (×{N_LASH_RINGS})", fs=5.8, font=FONT, ha="left", va="top")
     ax.text(x0 + 170, y0 + 30, f"McMaster 3028T31 · ring {RING_WLL_LB:,} lb WLL · assembly",

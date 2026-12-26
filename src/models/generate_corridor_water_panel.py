@@ -320,12 +320,13 @@ def tote_restraint():
                 for row in cl.SCREW_Z_U:
                     p.append(draw.ruby_bolt("BC self-drilling screw #12-14x1-1/4 (BC-U)", front_x - lt, cor_yd - wdir * col, bz + row, IBC_BU_SCREW_L,
                                             radius=scr_r, axis="x", color=C_BOLT, head="base", nut=None, spec="12-14x1-1/4"))
-    # D-ring lashing holders — the 4 strap front ends, on the top tier's lower bar (the bottom tier carries no strap).
+    # Lash rings — the 4 strap front ends, on the top tier's lower bar (the bottom tier carries no strap), pulled up by their straps.
     # Yd positions clear of the corridor-end cleat legs (near leg 956–1046, far leg 1316–1406) so the
-    # D-ring holders don't intersect them; the inner pair also sets where its strap crosses the top (IBC_LASH_RING_YD_IN).
+    # rings don't intersect them; the inner pair also sets where its strap crosses the top (IBC_LASH_RING_YD_IN).
     for ydh in IBC_LASH_RING_YDS:
-        p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, IBC_LASH_RING_BAR_Z + bar_h / 2, 16, 10,
-                                  color=draw.C_STEEL, axis="x"))
+        bh, bl, bw, zr = LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, IBC_LASH_RING_BAR_Z + bar_h / 2
+        p.append(draw.ruby_box("Lash ring 3028T31 clip", front_x - bh, ydh - bl / 2, zr - bw / 2, bh, bl, bw, color=draw.C_STEEL))
+        p.append(draw.ruby_d_ring_3028t31("Lash ring 3028T31", lambda u, v, y=ydh: (front_x - bh / 2, y + u, zr + v)))
     # Wall joist hangers — ONE identical 2-bolt hanger per bar (symmetric pair, fab-identical), each
     # through-bolted (2× M12×75) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
     # penetrations (same as the old 4 hangers × 4 bolts); each bar-end carries only ¼ of the tote
@@ -513,7 +514,7 @@ assert SPINE_X_END < XPORT_IN_X - 5, "upper spine end runs into the X-port bulkh
 CTR_Y  = (YD_NEAR + YD_FAR) / 2          # 1181 — corridor center
 RP     = ov.PUMP_PIPE_OD / 2            # 1/2" pipe radius
 EL_H   = PVC40_EL90_G["1/2"]             # 1/2" elbow: center to socket bottom
-TEE_BR, TEE_CR = RP + 5, RP + 9   # tee(): body radius, socket-cuff radius, branch reach
+TEE_BR, TEE_CR = TEE40_HALF["D_BODY"] / 2, TEE40_HALF["D_SOCK"] / 2   # tee(): body radius, socket-cuff radius, branch reach
 # CLIP STANDOFF RULE: every pipe P-clip sits on a ply-offcut block and the pipe's surface stands at
 # least CLIP_SHIM (one 18mm ply thickness) off its backing face, so in-line fittings / check valves /
 # couplings clear the face.  `clip_on_block()` draws block + strap; lanes below are set from it.

@@ -1,6 +1,6 @@
-routing-sources-sha: 223e1ba9fa6c
+routing-sources-sha: afa6baedbec3
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=3158 solids=2565  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3168 solids=2557  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -24,10 +24,10 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1816 and their 1135 bends, against 10798 parts
+pipes and cables tested=1816 and their 1135 bends, against 10948 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
-parts tested against each other=2596
+parts tested against each other=2733
 parts through another part=0
 part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
@@ -99,8 +99,8 @@ grip-bolt orientation/grip flags: 71  (0 OPEN, 71 sanctioned)  (EDGE = hole < 1.
   FLOATING  Cage floor rivet                         axis X   pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Near wall cage rivet                     axis X   pierces no structural member @ (-850,697,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Far wall cage rivet                      axis X   pierces no structural member @ (-850,1665,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
-  FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
+  FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,66)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
+  FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,66)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   PROJECT   Hood rod M6                              axis Yd  shank 102mm past the grip @ (1543,64,1845)  [OK] power-panel cover hood: the rod is the standoff — clamped at the face plate by its cap nut and inner nut, it runs on 90mm to the nut on the hood's back
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 45mm past the grip @ (4662,-8,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
   PROJECT   Door Frame sill screw #14                axis Z   shank 38mm past the grip @ (-28,90,6)  [OK] drives into the container's own door sill, which is assumed and not modeled — the tip runs ~33mm below the sill plate into open space

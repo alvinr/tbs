@@ -93,7 +93,7 @@ STEPS = [
     # ── Phase 3 — Framing (Phase 2 = re-measure, no geometry) ──
     (3, "3.1", "P3 Wall Backing",      "Pinhole-wall ply backing (semi-transparent backdrop for the plumbing build)",   # [3.1] the wall backing goes up first as a semi-transparent, plywood-colored backdrop so the skid/plumbing (3.4) reads through it; Phase 4+ it ghosts like all other prior geometry
         lambda: _wall_backing_backdrop()),
-    (3, "3.2", "P3 Far+Right Cantilevers", "Cantilevers — far wall + right-end rectangle",   # [3.2]
+    (3, "3.2", "P3 Far+Right Cantilevers", "Cantilevers — far wall + right-end rectangle with its combined corner plates",   # [3.2]
         lambda: _join(wm.walkway_brackets(which="far"),
                       wm.right_walkway_cantilever(include_combined=True, include_grate=False))),
     (3, "3.3", "P3 Near Cantilevers",  "Cantilevers — near wall",           # [3.3] near-wall brackets go in before the ribbons/skid so the space is fully framed first
@@ -107,8 +107,8 @@ STEPS = [
         lambda: pw.processing_tray()),
     (3, "3.7", "P3 Left Cantilevers",  "Left-walkway floor-leg cantilevers (bolt onto the Phase-1 sub-plate)",  # [3.7] brackets only — the sub-plate they bolt to was laid at 1.8
         lambda: '\n'.join(wm.left_floor_cantilevers(part="legs"))),
-    (3, "3.8", "P3 Film-Plane Beams",  "Film-plane beams + combined corner plates",  # [3.8] (+ FP↔walkway corner plates)
-        lambda: _join(fp.film_plane_mechanism(part="beams"), wm.fp_combined_corner_plates())),
+    (3, "3.8", "P3 Film-Plane Beams",  "Film-plane beams (onto the combined corner plates of 3.2)",  # [3.8]
+        lambda: fp.film_plane_mechanism(part="beams")),
     (3, "3.9", "P3 Walkway",           "Walkway grating (all sections)",     # [3.9] — grates only; supports are 3.2/3.3/3.8
         lambda: wm.walkways(include_right=True, include_right_hangers=False, grates_only=True)),
 

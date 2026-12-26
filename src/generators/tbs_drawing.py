@@ -1142,6 +1142,31 @@ def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4
 # ── McMaster 3028T31 weld-on D-ring (the IBC tote-strap rings) ──────────────────────────────
 # A 3/8in rod bent into a D: a straight leg held in a 2 × 15/16in weld-on clip, two straight sides and a semicircular
 # top; 3-5/16in wide and 2-11/16in tall overall (straight-leg outer edge → arc outer).
+def mirror_view(ax, xm):
+    """Mirror all that is drawn so far about x = xm, for a view facing a wall on which the drawn axis runs right to left.
+    Text keeps its glyphs: its anchor moves and its alignment swaps side."""
+    import matplotlib.transforms as mtrans
+    flip = mtrans.Affine2D().scale(-1, 1).translate(2 * xm, 0) + ax.transData
+    swap = {"left": "right", "right": "left"}
+    for ln in ax.lines:
+        ln.set_xdata([2 * xm - x for x in ln.get_xdata()])
+    for pa in ax.patches:
+        pa.set_transform(flip)
+    for da in ax.artists:
+        if isinstance(da, _DimArrows):
+            da.p1, da.p2 = ((2 * xm - x, y) for x, y in (da.p1, da.p2))
+    for t in ax.texts:
+        if hasattr(t, "xy"):
+            t.xy = (2 * xm - t.xy[0], t.xy[1])
+            t.xyann = (2 * xm - t.xyann[0], t.xyann[1])
+        else:
+            t.set_x(2 * xm - t.get_position()[0])
+            dx = (t.get_transform().transform((0, 0)) - ax.transData.transform((0, 0)))[0] if t.get_transform() != ax.transData else 0
+            if abs(dx) > 0.01:                              # a vertical dimension's label: over to the other side of its line
+                t.set_transform(_pt_offset(ax, -dx * 72.0 / ax.figure.dpi, 0))
+        t.set_ha(swap.get(t.get_ha(), t.get_ha()))
+
+
 def d_ring_path(off=0.0, n_arc=24):
     """The D-ring rod centerline offset by `off` (+ outward) in local (u, v): right corner → semicircle → left corner;
     the straight leg (v = 0 on the centerline) closes it. off = 0 → the centerline (the 3D model sweeps the rod on it)."""

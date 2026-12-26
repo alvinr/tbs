@@ -56,7 +56,8 @@ CONTACTS = [                                                  # (part, part, why
     (r"^ACC-0\d Accumulator", r"^ACC-0\d band clamp", "the band round its own body"),
     *((rf"^({tee} |{lines})", rf"^({tee} |{lines})", "one bought tee and the lines glued into it")
       for tee, lines in (("IBC-4 waste merge tee", "DV-01 -> IBC-4 merge|DV-02 waste -> IBC-4|Waste merge -> IBC-4"), ("Blue draw tee", "Draw tee -> P-01|IBC-[12] dip tube"),
-                         ("X1 fill tee", "X1 fill -> IBC-1|Fill tee -> IBC-2"), (r"IBC-3 draw tee \(P-02 / P-05\)", "IBC-3 dip tube|IBC-3 tee -> P-02|Brown tap"))),
+                         ("X1 fill tee", "X1 fill -> IBC-1|Fill tee -> IBC-2"), (r"IBC-3 draw tee \(P-02 / P-05\)", "IBC-3 dip tube|IBC-3 tee -> P-02|Brown tap"),
+                         ("BV-05 trunk tee", "Blue Supply Trunk|BV-05 fresh supply"))),
     (r"^IBC-\d cap draw bushing", r"^IBC-\d dip tube", "the dip tube goes down through its bushing"),
     *((rf"^{jumper}.* flex jumper$", rf"^{line}( elbow)?$", "the jumper spliced into its own line")
       for jumper, line in (("P-01 suction", "Draw tee -> P-01 suction"), ("P-01 discharge", r"P-01 -> ACC-01 \(in\)"), ("P-02 suction", "IBC-3 tee -> P-02 suction"), ("P-03 suction", "IBC-4 dip tube -> BV-15 -> P-03"),
@@ -76,11 +77,9 @@ CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)"
 WAITING = [                                                   # (part, part, decision)
     (r"^Cct C branch P-04", r"^Cct C feed", "decision 103: what the pump cable is, and where P-04's wires leave it"),
     (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
-    (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^End beam, near", r"^Wall cleat plate", "decision 101: the agreed place meets four pipes"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
-    (r"^Acetal wheel", r"^(Tray panel|Slope shim)", "drawing error E9: the bar is drawn 5.5mm low"),
     (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
     (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),
     (r"^Pole T-handle", r"^Spray-bar supply hose", MERGE),

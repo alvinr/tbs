@@ -22,9 +22,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import generate_sketchup_model as ov          # ruby helpers + component()
-from tbs_constants import SPRAY_CARRIAGE_AXLE_HEAD_D, SPRAY_CARRIAGE_AXLE_HEAD_T, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W
 import tbs_draw as draw                          # shared drawing/material primitives
+from tbs_constants import SPRAY_CARRIAGE_AXLE_HEAD_D, SPRAY_CARRIAGE_AXLE_HEAD_T, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W
 
 from tbs_constants import SPRAY_JET_NECK_L, SPRAY_JET_NECK_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP, SPRAY_NOZZLE_TIP_D
 from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE
@@ -44,18 +43,14 @@ from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R, SPRAY_MANIFOL
                            SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID, SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D,
                            SPRAY_FEED_TEE_BRANCH, SPRAY_FEED_BARB_IN, SPRAY_FEED_STUB_L, SPRAY_FEED_ELBOW_LEG,
                            SPRAY_FEED_ELBOW_D, SPRAY_FEED_ELBOW_Y)
-from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CARRIAGE_FOOT_W, SPRAY_CARRIAGE_X0,
-                           SPRAY_CHEEK_LEG, SPRAY_CHEEK_T, SPRAY_CHEEK_L, SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_BOLT_EDGE,
-                           SPRAY_CHEEK_BOLT_XP, SPRAY_CHEEK_BOLT_RISE, SPRAY_CHEEK_GRIP, SPRAY_CHEEK_BOLT_L,
-                           SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_L, SPRAY_CHEEK_WING_Y, SPRAY_CHEEK_WING_BOLT_L,
-                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H, PROC_TRAY_FLOOR_Z_LOW)
+from tbs_constants import SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CARRIAGE_FOOT_W, SPRAY_CARRIAGE_X0, SPRAY_CHEEK_LEG, SPRAY_CHEEK_T, SPRAY_CHEEK_L, SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_BOLT_EDGE, SPRAY_CHEEK_BOLT_XP, SPRAY_CHEEK_BOLT_RISE, SPRAY_CHEEK_GRIP, SPRAY_CHEEK_BOLT_L, SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_L, SPRAY_CHEEK_WING_Y, SPRAY_CHEEK_WING_BOLT_L, SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H
 from tbs_constants import SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L
-from tbs_constants import SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_AXLE_Z, SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, C_ALUM, C_STEEL
+from tbs_constants import SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_TOP_RISE, SPRAY_BAR_AXLE_RISE, SPRAY_PARK_FLOOR_Z, SPRAY_PARK_YD, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, C_ALUM, C_STEEL
 
 TAGS = ["Beam", "Carriage L", "Carriage R", "Tray Ref", "Feed & Pole", "Tray", "Labels"]
 
 # Representative gantry Yd position (it travels in Yd; park it mid-tray).
-GY = (PROC_TRAY_YD_NEAR + PROC_TRAY_YD_FAR) // 2        # 1180
+GY = SPRAY_PARK_YD
 
 # Colors
 C_NYLON  = "#33343A"   # acetal (Delrin) wheels
@@ -73,7 +68,8 @@ MXL, MXR = SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R        # manifold fold apexes 
 C_FITTING = "#9A9AA2"  # neutral grey barbed fittings
 C_TIE = "#1E1E1E"      # UV-black nylon cable ties
 S = SPRAY_BAR_BEAM                                       # 38.1 (Yd width — 1½in sq)
-ZB, ZT = SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP               # 29 .. 67.1 (@ low corner)
+FLOOR = SPRAY_PARK_FLOOR_Z                              # tray floor under the parked bar's wheels
+ZB, ZT = FLOOR + SPRAY_BAR_BEAM_BOT_RISE, FLOOR + SPRAY_BAR_BEAM_TOP_RISE
 
 
 def _fold_back(xa, sgn, cy, cz):
@@ -190,9 +186,9 @@ def _carriage(xend, side, din):
     Each wing hangs on a 304 angle cheek through-bolted across the beam (SPRAY_CHEEK_*). Wheel and axle share one
     X station, SPRAY_CARRIAGE_X_C in from the beam end; the wings and the cheeks share one X footprint, SPRAY_CARRIAGE_X0 past the open beam end to SPRAY_CARRIAGE_X_IN in from it."""
     parts = []
-    ww, wd, az = SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_AXLE_Z  # 20, 32, 36
+    ww, wd, az = SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_DIA, FLOOR + SPRAY_BAR_AXLE_RISE  # 20, 32, 36
     half = SPRAY_BAR_WHEEL_SP / 2          # 100 — wheel offset in Yd
-    plate_z = PROC_TRAY_FLOOR_Z_LOW + SPRAY_CARRIAGE_PLATE_RISE   # wing underside = the axle top
+    plate_z = FLOOR + SPRAY_CARRIAGE_PLATE_RISE   # wing underside = the axle top
     plate_t = SPRAY_CARRIAGE_PLATE_T
     plate_top = plate_z + plate_t
     cxc = xend + din * SPRAY_CARRIAGE_X_C   # wheel / axle CL
@@ -249,7 +245,7 @@ def _carriage(xend, side, din):
                                              SPRAY_CHEEK_BOLT_D / 2, SPRAY_CHEEK_WING_BOLT_L, axis="z", head_end=-1, color=C_BOLT, spec="92125A212"))   # flat head, csk flush in the wing underside
             parts.append(draw.ruby_hex_nut(f"Cheek Wing Nyloc M5 {side}", bx_, wy, cz0 + ct, SPRAY_M5_AF,
                                            SPRAY_M5_NYLOC_H, color=C_BOLT))
-    bz = PROC_TRAY_FLOOR_Z_LOW + SPRAY_CHEEK_BOLT_RISE
+    bz = FLOOR + SPRAY_CHEEK_BOLT_RISE
     g2 = SPRAY_CHEEK_GRIP / 2
     for bx_ in clamp_xs:
         parts.append(draw.ruby_cylinder(f"Cheek Through-Bolt M5 {side}", bx_, GY - g2, bz, SPRAY_CHEEK_BOLT_D / 2,
@@ -291,7 +287,7 @@ def tray_ref_patch():
     only in the carriage-only scenes (the Combined / Processing Tray scenes have the
     REAL tray, so the ref patch would double up under the beam)."""
     return draw.ruby_box("Tray Floor (ref)",
-                       XL - 60, GY - half_band(), ov.PROC_TRAY_FLOOR_Z_LOW - 2,
+                       XL - 60, GY - half_band(), FLOOR - 2,
                        (XR - XL) + 120, 2 * half_band(), 2,
                        color=C_TRAY, alpha=0.25)
 

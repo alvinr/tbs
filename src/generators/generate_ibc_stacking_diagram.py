@@ -73,7 +73,6 @@ FRAME_WEIGHT   = int(cl.frame_weight_kg() + 0.5)   # kg — the restraint frame 
 HANGER_T, EXT_T, CLEAT_T = cl.HANGER_T, cl.EXT_PLATE_T, cl.CLEAT_T
 WH_BOLT_BELOW, WH_EDGE, WH_SEAT_END = cl.WH_BOLT_BELOW, cl.WH_EDGE, cl.WH_SEAT_END
 WH_PLATE_H     = cl.geometry()["wh_plate_h"]
-RING_R         = 15     # lash-ring marker radius (drawn)
 SHELL_T        = CONTAINER_CORRUGATION_DEPTH   # side-wall / floor / ceiling band, drawn
 SIDE_GAP       = min(BLUE_IBC_Y, C_WID - (IBC_FAR_Y + IBC_D))   # tote ↔ side-wall gap (each side)
 FAN_A_FLANGE_OVER = 30  # Fan A wall bracket / mouth flange overhang past the duct (electrical model fan_duct: flo)
@@ -257,8 +256,7 @@ def sheet1():
             ax.add_patch(Rectangle(((min(wo, wo - din * EXT_T)), (pz0)), (EXT_T),
                                    (WH_PLATE_H), fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))      # exterior backing plate
     for ydh in IBC_LASH_RING_YDS:
-        ax.add_patch(Circle(((ydh), (IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2)), (RING_R),
-                            fc="none", ec=C_STEEL, lw=2.0, zorder=11))
+        _lash_ring_front(ax, ydh, 11, pull=-1)
 
     # Corridor label + restraint callouts (lighter).
     corr_cx = (near_col_r + far_col_l) / 2
@@ -343,8 +341,15 @@ def sheet1():
 # SHEET 2 — Securing arrangement (the rigger's plan): front elevation (Yd–Z) + side elevation (X–Z) of the strap
 # route, and Detail A (plan) of an end-wall D-ring in the 46mm gap.
 # ═══════════════════════════════════════════════════════════════════════════════
-def _endwall_ring_face(ax, xz, zorder=8):
-    """The end-wall D-ring seen on its face (side elevation): ring pulled out −X, plane X–Z. xz(u, v) maps the ring's
+def _lash_ring_front(ax, yd, zorder, pull=1):
+    """A lash ring on the top tier's lower bar from the front: its clip, the ring pulled up by the strap (pull = 1) or hanging (-1)."""
+    z, bl, bw = IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
+    _ring_face(ax, lambda u, v: (yd + u, z + pull * v), zorder)
+    ax.add_patch(Rectangle((yd - bl / 2, z - bw / 2), bl, bw, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=zorder + 0.2))
+
+
+def _ring_face(ax, xz, zorder=8):
+    """A 3028T31 ring seen on its face: an end-wall ring from the side, a lash ring from the front. xz(u, v) maps the ring's
     local (u along the straight leg, v away from it) to the page."""
     from matplotlib.path import Path
     from matplotlib.patches import PathPatch, Polygon
@@ -396,7 +401,7 @@ def sheet2():
            f"8 front retaining bars\n(2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]})\nconstruction → Frame Sheet 4",
            color=C_FRAME, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     for yd in ring_yds:
-        ax.add_patch(Circle((yd, ring_z), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
+        _lash_ring_front(ax, yd, 8)
     for (fyd, ryd), P in zip(IBC_STRAP_PAIRS, paths):      # front run up the tote face, top run edge-on, side run down to the ring
         rzr = ibc_endwall_ring_z(ryd)
         ax.plot([fyd, fyd] + [p[1] for p in P[3:]], [P[0][2], P[2][2]] + [p[2] for p in P[3:]], color=C_STRAP, lw=2.6, zorder=7)
@@ -434,8 +439,8 @@ def sheet2():
             ax.add_patch(Rectangle((sx(IBC_COL_X + px), z0 - MAT_T), IBC_MAT_STRIP_L, MAT_T, fc=C_RUBBER, ec=C_OUT, lw=0.6, zorder=3))
     for bz in bar_zs:
         ax.add_patch(Rectangle((sx(IBC_FRONT_BAR_X), bz), IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
-    ring_sym_r = 16                         # lash-ring symbol radius (end-on view)
-    ax.add_patch(Circle((sx(IBC_FRONT_BAR_X - 6), ring_z), ring_sym_r, fc="none", ec=C_STRAP, lw=2.4, zorder=8))
+    ax.add_patch(Rectangle((sx(IBC_FRONT_BAR_X - bh), ring_z - bw / 2), bh, bw, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=8.2))          # clip, end-on
+    ax.add_patch(Rectangle((sx(IBC_FRONT_BAR_X - (bh + rod) / 2), ring_z - rod / 2), rod, LT_STAY_RING_H, fc="#9AA0A8", ec=C_OUT, lw=0.8, zorder=8))   # ring, edge-on
     hid = dict(fc="none", ec=C_DIM, lw=0.8, ls=(0, (4, 3)), zorder=3)              # corridor items behind the near stack
     ax.add_patch(Rectangle((sx(cp.FRONT_X), cp.FRAME_BASE_Z), cp.BACK_X - cp.FRONT_X, cp.TOP_Z - cp.FRAME_BASE_Z, **hid))
     xbz0, xbz1 = XPORT_BOX_Z0 - XPORT_BOX_T, XPORT_BOX_Z1 + XPORT_BOX_T
@@ -448,10 +453,10 @@ def sheet2():
     xm0 = ibc_endwall_ring_x(paths[0][-1][1])
     x_leg = xm0 - bh / 2
     ph = IBC_ENDWALL_PLATE_H
-    _endwall_ring_face(ax, lambda u, v: (sx(x_leg - v), rzc + u), zorder=4)                                        # corridor ring (hidden)
+    _ring_face(ax, lambda u, v: (sx(x_leg - v), rzc + u), zorder=4)                                        # corridor ring (hidden)
     ax.add_patch(Rectangle((sx(xm0), rzc - ph / 2), C_LEN - xm0, ph, **hid))
     ax.add_patch(Rectangle((sx(C_LEN) + SHELL_T, rzc - ph / 2), IBC_ENDWALL_BACKING_T, ph, **hid))
-    _endwall_ring_face(ax, lambda u, v: (sx(x_leg - v), rz + u))
+    _ring_face(ax, lambda u, v: (sx(x_leg - v), rz + u))
     ax.add_patch(Rectangle((sx(xm0), rz - ph / 2), C_LEN - xm0, ph, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=8))          # inside plate
     ax.add_patch(Rectangle((sx(C_LEN) + SHELL_T, rz - ph / 2), IBC_ENDWALL_BACKING_T, ph, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=8))   # backing plate
     pull, pull_c = ibc_strap_pull_deg(paths[0]), ibc_strap_pull_deg(paths[1])
@@ -1008,9 +1013,8 @@ def sheet4():
     # ── D-ring lashing points (on the FRONT retaining bars, at the box front) ──
     dring_color = "#D0A030"
     for dyd in IBC_LASH_RING_YDS:
-        ax.add_patch(Circle(((box_front_x), (dyd)),
-                             (10), fc=dring_color, ec=C_OUT,
-                             lw=0.8, zorder=11))
+        ax.add_patch(Rectangle((IBC_FRONT_BAR_X - LT_STAY_RING_BASE_H, dyd - LT_STAY_RING_BASE_L / 2), LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L,
+                               fc=dring_color, ec=C_OUT, lw=0.8, zorder=11))
     ax.text((box_front_x - 10), (IBC_LASH_RING_YDS[0] - 25),
             f"LASH RING (TYP. {cl.N_LASH_RINGS}x)", ha="right", va="top",
             fontsize=5, color=dring_color, fontweight="bold", **FONT, zorder=15)

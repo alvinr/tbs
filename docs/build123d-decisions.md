@@ -1377,6 +1377,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Recommendation:** (a). 14 AWG is right for the 15A fuse. The corridor pumps lose about 0.65V along the way at 5.2A, against 0.4V with 12 AWG.
 - **Changes with (a):** the cable is drawn 8mm thick today, so its lane in the ceiling trunk needs about 2mm more room. The report's "12 AWG" for this run becomes 14 AWG.
 - **To buy for (a):** 1 × round boat cable, 14 AWG 4-core, tinned copper, UL 1426, 30ft; outside about 10.3mm ([one maker's figure: 0.408in](https://www.awcwire.com/product/b6w14t-4)). Check that the kit's 3/8in glands close on 10.3mm.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/103-pump-cable.png`
 - **Today's drawing of P-04's cable** leaving the shared one in the trunk (E83) is right with (a).
 - **Now:** nothing changed. P-02 has its own cable from the block (E83).
 
@@ -1384,13 +1385,17 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 
 - **Problem:** The drawings show three plain rails and two posts that run 20 to 35mm into the panels. The parts list has a tilt kit per panel and a "ground base" with no sizes. The kit is made to be bolted to a roof. No drawing, report or manual step says what stops the wind lifting the panels.
 - **How much wind:** at a 45mph gust, about 25kg of lift and 14kg of push on each panel. A panel with its kit weighs 14kg.
+    - **Method:** wind pressure 0.613 × speed² (20.1m/s) = 248Pa, times a force factor of 1.2, on a panel of 1,262 × 764mm: 287N square to the panel at 30°.
+    - **Checked against the US wind code**, ASCE 7-16, for a panel on the ground treated as an open sloping roof. Its factors at 30° are 1.8 for lift and 0.85 each for gusts, height and direction ([worked example with the code's table](https://skyciv.com/docs/tech-notes/loading/solar-panel-wind-load-calculation-asce-7-16/)). That gives 23kg of lift and 13kg of push, a little less than above.
+    - **Hold with six bags:** 180kg in all, less 75kg of lift, leaves 105kg on the ground. At a grip of 0.5 that holds 52kg; the push is 43kg.
 - **Choices:**
     - **(a) One frame:** the three kits bolted to two aluminum angles, 1-1/2 × 1-1/2 × 1/8in, 8ft long, laid along the wall. The three panels are 2,352mm wide together, so 8ft (2,438mm) covers them. Six 50lb sandbags on the angles hold it in gusts to 45mph. Above that, lay the panels flat or bring them in.
     - **(b) The same frame with ground stakes** in place of the sandbags. Lighter to carry, but no use on concrete or rock.
 - **Recommendation:** (a). It works on any ground, and the bags can be filled on site.
 - **Not wood:** Renogy says the kit is [not for wood or plastic](https://au.renogy.com/pages/rv-tilt-mount-brackets-faq), which move with heat.
 - **To buy for (a):** 2 × 6061 aluminum angle 1-1/2 × 1-1/2 × 1/8in, 8ft; 6 × sandbag, 50lb size, empty; bolts for the kit's brackets, after its holes are measured (the maker does not publish them).
-- **Assumed:** a wind-force factor of 1.2 and a grip of 0.5 between frame and ground; no shelter from the container.
+- **Kit sizes drawn:** Renogy's 50in kit: fixed brackets 50 × 1.97 × 0.98in (1,270 × 50 × 25mm), tilt legs 22.64 × 1.18 × 0.79in (575 × 30 × 20mm), 7.2lb ([Renogy's listing](https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets)).
+- **Assumed, not measured or published:** the 45mph limit is my choice; the grip of 0.5 between frame and ground; full 50lb bags; no shelter, and no speeding up of the wind, from the container; where the kit's holes are.
 - **The manual** gets a step for the bags and the wind limit. The angles need a place to travel.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/104-solar-frame.png`
 - **Now:** nothing changed.
@@ -1408,11 +1413,11 @@ The fixes belong on `tidy-up`.
 | E2 | `walkway` and `overview` labels | "TRANSITION PLATE ×2 (40×500.475×4.762499999999999mm)": unrounded number |
 | E3 | `film-plane-mechanism` and `overview` labels | "Film plane 4174 x 1985": the frame is 4174 × 1973mm |
 | E4 | `electrical` model, Cct C2 feed | **Fixed with decision 94.** Two cable bends have a 3.5mm radius on a cable drawn 12mm thick, so they cannot be bent as drawn |
-| E5 | `water` model, all scenes | The camera asks for a parallel view 52 units tall where a 52° lens was probably meant; the web viewer sizes the view to the parts instead |
+| E5 | `water` model, all scenes | **Fixed.** A 52° lens, as in the other models. Was: The camera asks for a parallel view 52 units tall where a 52° lens was probably meant; the web viewer sizes the view to the parts instead |
 | E6 | `pinhole-report.md`, wall aperture section | Says the Ø150 cut clears "the front board's Ø110 scene-side taper bore": the board now has a straight Ø72 bore |
 | E7 | Spray Bar Sheet 3; `generate_spray_bar_diagram.py` | Walkway slits are drawn 220 and 218mm long. The decks stand 10mm off the wall and the near one is 500mm wide there, so they are 430 and 228mm. The walkway model has no slit at all |
-| E8 | `generate_pinhole_water_panel.py:213` | Tray seam bolts are measured from the wrong panel edge (X1719 / 3190); the drawings and the constant give X1721 / 3188 |
-| E9 | Spray bar in the 3D models | The bar sits about 5.5mm low: its wheels are at Z20 but the tray floor at mid-tray is Z25 to 26 |
+| E8 | `generate_pinhole_water_panel.py:213` | **Fixed.** The bolts are at X1721 and X3188. Was: Tray seam bolts are measured from the wrong panel edge (X1719 / 3190); the drawings and the constant give X1721 / 3188 |
+| E9 | Spray bar in the 3D models | **Fixed.** The bar is drawn 6mm higher, its wheels on the floor at mid-tray. Was: The bar sits about 5.5mm low: its wheels are at Z20 but the tray floor at mid-tray is Z25 to 26 |
 | E10 | `processing-tray-and-spray-bar.md:265`; `tbs_constants.py:3543` comment | Jet height given as about 18mm; the report's own table and the constant give 24.4mm |
 | E11 | `parts.py:748` | Slope shims listed 2,200mm long, 20→30mm. The gutter takes the first 100mm, so 2,100mm fits. The 3D models draw one slab instead of five strips |
 | E12 | Spray Bar Sheet 2 (`generate_spray_bar_diagram.py:900`) | Hose drawn Ø16; the constant is Ø19.05. The collar and adapter also differ from the constants |
@@ -1423,8 +1428,8 @@ The fixes belong on `tidy-up`.
 | E17 | `ibc-frame-load-case.png` | Out of date: shows ¾in bars, 705 N·m and SF 1.42; its own script now gives 1,063 N·m and SF 2.15, as the report says. Re-running it fixes this |
 | E18 | `ibc-stacking-report.md:148` | Says the bar is limited to ¾in depth; it is 1in |
 | E19 | `ibc-stacking-report.md:192` | Lists one flat washer under the end-wall bolt head; `parts.py:2352` has 1 plus 2 shims |
-| E20 | `generate_pinhole_water_panel.py:87` | Draws the walkway cantilever arms a second time in the water model |
-| E21 | `generate_ibc_frame_drawing.py:118`; `generate_corridor_water_panel.py:333` | The lash ring is drawn with guessed sizes, though its drawing is on file and the constants have the real ones |
+| E20 | `generate_pinhole_water_panel.py:87` | **Fixed.** Drawn once. Was: Draws the walkway cantilever arms a second time in the water model |
+| E21 | `generate_ibc_frame_drawing.py:118`; `generate_corridor_water_panel.py:333` | **Fixed.** The ring and its clip are drawn at their real sizes in the models and on frame Sheets 1 and 8 and stacking Sheets 1, 2 and 4. Was: The lash ring is drawn with guessed sizes, though its drawing is on file and the constants have the real ones |
 | E22 | `generate_ibc_frame_drawing.py:1069`, Sheet 9 note 3 | **Fixed with decision 88.** Said the bar is flush with the uprights; it stands ¼in proud |
 | E23 | `generate_ibc_frame_drawing.py:862`, `:1039` | The 500.8mm overall depth is labeled "450mm FRAME DEPTH" |
 | E24 | IBC Frame Sheets 2, 3, 5 | Leave out the split washer that the walkway-arm note calls for |
@@ -1455,7 +1460,7 @@ The fixes belong on `tidy-up`.
 | E49 | Right walkway | The cleat screw heads (Z115 to 119) sit inside the grating, and the near end beam cuts into its wall-cleat plate |
 | E50 | Walkway Section H-H | Shows "30.6mm CLEAR" to the grating but leaves out the bracket arms, where the spray beam has only 5.1mm |
 | E51 | `generate_walkway_model.py:505`, `:516`; Walkway Sheet 5 | Floor-leg post drawn 50.8 × 60mm; the stock is 2 × 2in. Its M12 bolts are drawn Ø8 |
-| E52 | Water and construction models | The water model draws all 16 wall brackets twice; construction draws the combined corner plates twice |
+| E52 | Water and construction models | **Fixed.** Each is drawn once. In the build order the combined corner plates go in at step 3.2, with the right walkway frame that ends on them, not at 3.8. Was: The water model draws all 16 wall brackets twice; construction draws the combined corner plates twice |
 | E53 | Walkway 3D models | The decks have no spray-bar slits and no far seam |
 | E54 | `walkway-report.md` §3.3 | Slit table is out of date: 420 / 218mm deep; the design gives 430 / 228mm |
 | E55 | Walkway Sheets 3, 4, 8, 9 | Sheet 9 cuts the near slit the full deck depth; Sheet 4 starts the post at the wrong plate; Sheet 3 gives all three pipe slots as 32mm (one is 38mm); Sheet 8 draws the grating at 34.2mm pitch (38.1mm) |
@@ -1466,9 +1471,9 @@ The fixes belong on `tidy-up`.
 | E60 | `generate_assembly_fabrication.py:132`; `generate_floorplan_diagram.py:246` | Rail offset 100mm (it is 232mm at the floor, 50mm at the roof); tote height 2,336mm (2,333mm) |
 | E61 | `generate_electrical_diagram.py:622`, `:2009` | **Fixed.** The drum is a circle at its own place, outside the door; the wall is 30mm deep at the section's scale. Was: Sheet 2 draws the drum inside the container; wall drawn 3mm thick and 16mm deep, against 30mm in the constants |
 | E62 | Mini-TBS drawing, model and guide | Top flaps hinge on different edges; the model's pinhole plate (50mm) and shutter (90mm) are smaller than the guide's (3in, 4in); the model has no side walls, pinhole opening or armholes |
-| E63 | Corridor front elevation (Plumbing Panel Sheet 1, Electrical Sheet 4); Ventilation Sheet 5 front view | **Drawn mirrored.** Sheet 5's top slot is also 288 × 95mm, not 282 × 93mm |
+| E63 | Corridor front elevation (Plumbing Panel Sheet 1, Electrical Sheet 4); Ventilation Sheet 5 front view | **Fixed.** The three views read as you see them; the slot is 288 × 95mm. Was: Drawn mirrored. Sheet 5's top slot is also 288 × 95mm, not 282 × 93mm |
 | E64 | Ventilation report, parts list and drawings | "10mm" mouth flange means three different things, and at 10mm the M5 × 16 cannot reach its nut; fan A's wall hole must be Ø160, not Ø150; **still open:** the first two. Fixed: both wall plates have a parts line (`fan-wall-plate`), and the report no longer lists two fan speeds |
-| E65 | Spine views and water parts list | BV-06 should be BV-07; "1in PVC" is mostly ½in; spacer block at Z320 (380 in the model); rest rails 1,087mm (1,037mm) |
+| E65 | Spine views and water parts list | **Fixed.** Was: BV-06 should be BV-07; "1in PVC" is mostly ½in; spacer block at Z320 (380 in the model); rest rails 1,087mm (1,037mm) |
 | E66 | Chemistry shelf report and Sheet 1 | Clear of the image cone by 445mm and 466mm; it is 442mm. The M8 tee-nut constant does not match its datasheet |
 | E67 | `generate_pinhole_wall_elevation.py:663` | Shelf called "ceiling-hung" (it hinges on the wall); power panel called outside only, but its hood reaches 110mm inside |
 | E68 | `parts.py`, `tbs_constants.py:1387`, `:1374`, `:1475` | Wall-pan face said to be 7mm inside (17mm); bolt-m6x20 describes a frame that no longer exists; two out-of-date comments |
@@ -1490,7 +1495,7 @@ The fixes belong on `tidy-up`.
 | E84 | `generate_electrical_model.py:1552`, solar cables | **Fixed with decision 93.** Drawn as one coiled + and − pair, wound through each other. The parts list has six straight cables, a pair per panel. Now six straight cables, one pair for each panel |
 | E85 | `generate_electrical_model.py`, `solar_array()` | **Waits on decision 104.** The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
 | E86 | `overview` model | **Fixed.** Was: The cooler and its cord are in it twice, in the same place: once with the electrical parts, once with the duct |
-| E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
+| E87 | `generate_pinhole_water_panel.py:460` | **Fixed.** A ½in tee. The parts list has ten; the models now draw five. Was: The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
 | E88 | Solar cables inside the power panel | **Fixed with decision 95.** Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them. Now two Blue Sea 2314 busbars |
 | E89 | Solar + cable, power panel to the switch | **Fixed with decision 93.** Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable. Now all solar cables drawn at 6.9mm; the hood's hole is 11mm with a grommet |
 | E90 | All four thick (2/0) battery cables | **Fixed with decision 94.** Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that; similar cable needs 78 to 116mm.** New routes for all four: decision 94 |
@@ -1504,6 +1509,7 @@ The fixes belong on `tidy-up`.
 | E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
 | E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. Decision 100b |
 | E100 | Construction report, steps 1.1 and 1.7 | **Fixed.** The tote frame's top ring was fitted last on site, after the totes; the frame report §3.8 welds it in the shop. Checked on the solids: the totes slide in past the finished frame, so it goes in as one welded piece, in step 1.1 |
+| E101 | `generate_corridor_water_panel.py`, `tee()`; `bought.py` | **Fixed.** ½in tees were drawn Ø39 at the sockets; a real one is about Ø27.4 (the size of the ½in adapter's socket; the tee's maker prints none). At Ø39 the new trunk tee would have cut 1.5mm into the tray's rim; at its real size it clears it by 2mm |
 
 ## What is done
 

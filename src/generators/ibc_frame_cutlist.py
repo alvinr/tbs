@@ -206,7 +206,7 @@ def members():
                _kg(rw * rt, g["ribbon_L"]), False),
         Member("Weld-on lashing ring", "forged ring + base", "—", "purchased", N_LASH_RINGS,
                "not a cut member — on the top tier's lower front bar (the strap front ends), W4",
-               (("D-Ring Holder", None, N_LASH_RINGS),), None, False),
+               (("Lash ring 3028T31 clip", None, N_LASH_RINGS),), None, False),
         Member("End-wall D-ring (3028T31)", "forged ring + clip", "—", "purchased", len(k.IBC_ENDWALL_DRING_YDS),
                f"not a cut member — beside each stack's back corner on the sealed END WALL, clip vertical (side gaps "
                f"Z{k.IBC_ENDWALL_DRING_Z}, corridor pair Z{k.IBC_ENDWALL_DRING_Z_CORR}), each welded (W4) to its inside plate; "
@@ -361,6 +361,8 @@ def _model_inventory():
             inv[_key(name, (w, d, h), kw.get("color"))] += 1
         if name == "Floor-anchor sub-plate":
             inv.pos["sub_plate"].append((x, y))
+        if name == "Lash ring 3028T31 clip":
+            inv.pos["rings"].append(round(y + d / 2, 1))
         return orig["ruby_box"](name, x, y, z, w, d, h, *a, **kw)
 
     def prism(name, pts, z, h, *a, **kw):
@@ -372,8 +374,6 @@ def _model_inventory():
         inv[_key(name, None, kw.get("color"))] += 1
         if name == "Foot→plate bolt M12":
             inv.pos["foot_bolts"].append((cx, cy))
-        if name == "D-Ring Holder":
-            inv.pos["rings"].append(round(cy, 1))
         return orig["ruby_cylinder"](name, cx, cy, cz, radius, height, *a, **kw)
 
     draw.ruby_box, draw.ruby_prism, draw.ruby_cylinder = box, prism, cyl

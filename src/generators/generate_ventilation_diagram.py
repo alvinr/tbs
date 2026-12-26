@@ -989,7 +989,7 @@ def draw_sheet4():
 # ─────────────────────────────────────────────────────────────────────────────
 def draw_sheet5():
     # MILLIMETRES, aspect-equal. SECTION A-A: Yd across (wall inner flats at 0, room to the right), Z up from the box floor.
-    # FRONT VIEW: X across from the box's left edge, Z up from the box floor. Both 1:1.
+    # FRONT VIEW: from the room, X running right to left across the box, Z up from the box floor. Both 1:1.
     C = "#1A1A1A"; CL = "#2060A0"
     W, H, D, T = EVAP_BOX_X1 - EVAP_BOX_X0, EVAP_BOX_Z1 - EVAP_BOX_Z0, EVAP_BOX_D, EVAP_BOX_T
     BY, GAP, R = EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_DUCT_D / 2
@@ -1032,7 +1032,7 @@ def draw_sheet5():
     draw_dim_h(ax, Y0, Y0 + D, -55, f"{fmt_mm(D)}", fs=8, above=False)
     draw_dim_h(ax, 0, EVAP_BOX_FRONT_YD, -105, f"{fmt_mm(EVAP_BOX_FRONT_YD)} WALL → FRONT", fs=8, above=False)
     draw_dim_h(ax, Y0, Y0 + BY, H + 50, f"{fmt_mm(BY)}", fs=8)
-    draw_dim_h(ax, Y0 + BY + TT, Y0 + D, H + 50, f"{fmt_mm(D - BY - TT)} SLOT", fs=8)
+    draw_dim_h(ax, Y0 + BY + TT, Y0 + D, H + 50, f"{fmt_mm(D - BY - 2 * T)} SLOT", fs=8)
     draw_dim_h(ax, SY0, SY1, IZ + RS + 30, f"STUB {fmt_mm(EVAP_STUB_L)}", fs=8, lbl_bg=True)
     draw_dim_v(ax, Y0 + D + 26, 0, H, f"{fmt_mm(H)}", fs=8, right=True)
     draw_dim_v(ax, Y0 + BY + 30, 0, GAP, f"{fmt_mm(GAP)}", fs=8, right=True)
@@ -1060,21 +1060,21 @@ def draw_sheet5():
         for sx in (-1, 1):
             ax.add_patch(mpatches.Circle((FX + W / 2 + sx * EVAP_WALL_BOLT_DX, zc), EVAP_WALL_BOLT_D / 2 + 3, fc="#404040", ec=C, lw=0.6, zorder=5))
     ax.add_patch(mpatches.Rectangle((FX + TT, H - TT), W - 2 * TT, TT, fc="none", ec=CL, lw=1.0, hatch="....", zorder=5))
-    ax.add_patch(mpatches.Circle((FX + IX, IZ), RS, fc="none", ec=C, lw=1.0, ls=(0, (6, 3)), zorder=5))
-    ax.plot([FX + IX - RS - 15, FX + IX + RS + 15], [IZ, IZ], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
-    ax.plot([FX + IX, FX + IX], [IZ - RS - 15, IZ + RS + 15], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
-    ax.text(FX + IX, IZ, "INLET STUB Ø8in\n(behind)", ha="center", va="center", fontsize=8, color=C, bbox=LBL_BG, zorder=6)
+    ax.add_patch(mpatches.Circle((FX + W - IX, IZ), RS, fc="none", ec=C, lw=1.0, ls=(0, (6, 3)), zorder=5))
+    ax.plot([FX + W - IX - RS - 15, FX + W - IX + RS + 15], [IZ, IZ], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
+    ax.plot([FX + W - IX, FX + W - IX], [IZ - RS - 15, IZ + RS + 15], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
+    ax.text(FX + W - IX, IZ, "INLET STUB Ø8in\n(behind)", ha="center", va="center", fontsize=8, color=C, bbox=LBL_BG, zorder=6)
     for sy in (-200, H + 75):
-        ax.plot([FX + IX, FX + IX], [sy, sy + 22], color=C, lw=1.6)
-        ax.text(FX + IX - 8, sy + 11, "A", ha="right", va="center", fontsize=10, fontweight="bold", color=C)
+        ax.plot([FX + W - IX, FX + W - IX], [sy, sy + 22], color=C, lw=1.6)
+        ax.text(FX + W - IX - 8, sy + 11, "A", ha="right", va="center", fontsize=10, fontweight="bold", color=C)
     draw_dim_h(ax, FX, FX + W, -FL - 30, f"{fmt_mm(W)}", fs=8, above=False)
-    draw_dim_h(ax, FX, FX + IX, -FL - 70, f"{fmt_mm(IX)}", fs=8, above=False)
+    draw_dim_h(ax, FX + W - IX, FX + W, -FL - 70, f"{fmt_mm(IX)}", fs=8, above=False)
     draw_dim_h(ax, BX0, BX0 + BL, -FL - 110, f"{fmt_mm(BL)} WALL BAR", fs=8, above=False)
     draw_dim_h(ax, FX + W / 2 - EVAP_WALL_BOLT_DX, FX + W / 2 + EVAP_WALL_BOLT_DX, H + FL + 18, f"{fmt_mm(2 * EVAP_WALL_BOLT_DX)}", fs=8)
     draw_dim_v(ax, FX + W + 26, 0, IZ, f"{fmt_mm(IZ)}", fs=8, right=True)
     draw_dim_v(ax, BX0 + BL + 20, H, H + FL, f"{fmt_mm(FL)} FLANGE", fs=8, right=True)
     draw_dim_v(ax, BX0 + BL + 20, -FL, ZB, f"{fmt_mm(FL / 2)}", fs=8, right=True)
-    ax.text(FX + W / 2, H - 50, f"TOP SLOT {fmt_num(W - 2 * TT)} × {fmt_mm(D - BY - TT)} (front half of the top)", ha="center", fontsize=8, color=CL, zorder=6)
+    ax.text(FX + W / 2, H - 50, f"TOP SLOT {fmt_num(W - 2 * T)} × {fmt_mm(D - BY - 2 * T)} (front half of the top)", ha="center", fontsize=8, color=CL, zorder=6)
     draw_dim_v(ax, FX + W + 110, -FL, H + FL, f"{fmt_mm(H + 2 * FL)} BACK PLATE", fs=8, right=True)
     ax.text(FX + W + 170, H * 0.42, f"Wall position (container):\nX{EVAP_BOX_X0}–{EVAP_BOX_X1}, Z{EVAP_BOX_Z0}–{EVAP_BOX_Z1}\n"
             f"(back plate Z{EVAP_BOX_Z0 - FL}–{EVAP_BOX_Z1 + FL})\ninlet center X{EVAP_DUCT_X}, Z{EVAP_DUCT_Z}\n"

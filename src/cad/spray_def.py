@@ -13,16 +13,16 @@ import part as P
 import tbs_constants as t
 from part import AL, RHO, SS, Joint, Part                                   # noqa: F401  (the viewer reads RHO here)
 
-GY = (t.PROC_TRAY_YD_NEAR + t.PROC_TRAY_YD_FAR) // 2      # parked position of the beam's center line
+GY = t.SPRAY_PARK_YD                                     # parked position of the beam's center line
 CX = t.SPRAY_BAR_SLIT_X                                   # beam center: ball joint, feed, walkway slit
-FLOOR = t.PROC_TRAY_FLOOR_Z_LOW                           # tray floor under the wheels
+FLOOR = t.SPRAY_PARK_FLOOR_Z                              # tray floor under the parked bar's wheels
 B, WALL = t.SPRAY_BAR_BEAM_W, t.SPRAY_BAR_BEAM_T
-ZB, ZT = t.SPRAY_BAR_Z_BOT, t.SPRAY_BAR_Z_TOP
+ZB, ZT = FLOOR + t.SPRAY_BAR_BEAM_BOT_RISE, FLOOR + t.SPRAY_BAR_BEAM_TOP_RISE
 OD, ID = t.SPRAY_BAR_POLY_OD, t.SPRAY_BAR_POLY_ID
 PY, PZ = B / 2 + OD / 2, ZB + t.SPRAY_BAR_BEAM_H / 2      # manifold center: off the beam's center line, height
 PLATE_Z = FLOOR + t.SPRAY_CARRIAGE_PLATE_RISE             # wing underside = top of the axle
 PLATE_T, PLATE_TOP = t.SPRAY_CARRIAGE_PLATE_T, PLATE_Z + t.SPRAY_CARRIAGE_PLATE_T
-AXLE_Z = t.SPRAY_BAR_AXLE_Z
+AXLE_Z = FLOOR + t.SPRAY_BAR_AXLE_RISE
 BALL_Z = ZT + t.SPRAY_JOINT_BALL_Z
 _U = (0.0, t.SPRAY_POLE_HAND_YD - GY, t.SPRAY_POLE_HAND_Z - BALL_Z)
 U = tuple(v / math.hypot(*_U) for v in _U)                # arm axis, ball center → operator's hand

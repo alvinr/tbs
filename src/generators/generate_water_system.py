@@ -685,7 +685,7 @@ def draw_sheet2():
     ax2.add_patch(plt.Circle((cwp.PXC, cwp.CTR_Y), cwp.ACC_R, fc=C_PUMP, ec="#805000", lw=1.2, alpha=0.6, zorder=3))
     leader(ax2, cwp.PXC - cwp.ACC_R, cwp.CTR_Y,
            3900, 1620,
-           "CORRIDOR PLUMBING PANEL\nP-01/P-02/P-03/P-05 · ACC-01 (one column)\nBV-01/02/03/06",
+           "CORRIDOR PLUMBING PANEL\nP-01/P-02/P-03/P-05 · ACC-01 (one column)\nBV-01/02/03/07",
            fs=6, color="#E65100", ha="center")
 
     # ── Processing tray (304 SS, three panels at two shingle seam laps, 50mm rim) ─

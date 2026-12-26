@@ -2049,7 +2049,8 @@ PVC40_SOCK = {"1/2": 17.5, "3/4": 18.3, "1": 22.2}
 # 1in Sch40 S x S x S tee (Charlotte 401-010): L 3-1/8in overall (run half 39.7), H 1-9/16in center to branch end.
 TEE40_1IN = {"HALF": 39.7, "H": 39.7}
 # 1/2in Sch40 S x S x S tee (Charlotte 401-005): L 2-1/2in overall (run half 31.75), H 1-1/4in center to branch end.
-TEE40_HALF = {"HALF": 31.75, "H": 31.75}
+# Socket OD as the ½in adapter's (MA_4880K61, 1.08in): Charlotte prints none; body between the sockets ESTIMATED.
+TEE40_HALF = {"HALF": 31.75, "H": 31.75, "D_SOCK": 27.4, "D_BODY": 25.4}
 # Sch40 90° socket elbow, intersection of center lines to socket bottom (Charlotte G: 1/2in 406-005 1/2in, 1in 406-010 11/16in).
 PVC40_EL90_G = {"1/2": 12.7, "1": 17.5}
 # ... and center to hub end (Charlotte H: 1/2in 406-005 1-1/4in, 1in 406-010 1-19/32in): sets how close a fitting can sit to it.
@@ -2229,7 +2230,7 @@ def ibc_strap_path(front_yd, ring_yd):
     top = IBC_H_STK_1000
     edge_yd = min((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, IBC_FAR_Y, IBC_FAR_Y + IBC_D), key=lambda e: abs(e - ring_yd))
     out_s = 1 if ring_yd > edge_yd else -1                     # outward (off the tote) direction in Yd
-    A = (fx - 6, front_yd, IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2)
+    A = (fx - LT_STAY_RING_BASE_H / 2, front_yd, IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2 + LT_STAY_RING_H - LT_STAY_RING_ROD)   # the lash ring's far rod, pulled up
     B = (fx - t / 2, front_yd, IBC_BAR_ZS[3] + IBC_FRONT_BAR_W + t / 2)
     C = (IBC_COL_X + IBC_CAGE_INSET - IBC_CAGE_RAIL_W / 2, front_yd, top + t / 2)
     rz = ibc_endwall_ring_z(ring_yd)
@@ -3796,6 +3797,9 @@ SPRAY_BAR_BRACKET_DROP = round(SPRAY_BAR_AXLE_RISE - SPRAY_BAR_BEAM_BOT_RISE, 2)
 
 def spray_beam_bot_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_BOT_RISE
 def spray_beam_top_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_TOP_RISE
+
+SPRAY_PARK_YD        = (PROC_TRAY_YD_NEAR + PROC_TRAY_YD_FAR) // 2      # the bar's center line as the 3D models draw it, mid-tray
+SPRAY_PARK_FLOOR_Z   = tray_floor_z(0, SPRAY_PARK_YD + SPRAY_BAR_WHEEL_SP / 2)   # the tray floor there, under the wheels nearer the far rim
 
 # Legacy ABSOLUTE Z references, evaluated at the LOW (sump) corner (floor = PROC_TRAY_FLOOR_Z_LOW).
 # The beam actually rides the local floor — these are the low-corner values for context/labels.

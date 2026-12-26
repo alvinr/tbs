@@ -49,7 +49,7 @@ from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_W
 from tbs_constants import FILTER_STANDOFF_T, FILTER_STANDOFF_H, FILTER_EAR_T, FILTER_EAR_H, BB_CAP_OD
 from tbs_constants import FILTER_SCREW_L, FILTER_SCREW_TIP_IN, TEENUT_M6_L, TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T, TEENUT_M6_CBORE_D, TEENUT_M6_CBORE_DEPTH
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
+from tbs_drawing import mirror_view, draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp   # corridor-panel geometry — single source for the side-section (was hard-coded + stale)
@@ -294,7 +294,7 @@ def draw_ball_valve(x, z, label, color):
 # ═══════════════════════════════════════════════════════════════════════════
 #  CORRIDOR PLUMBING PANEL — FRONT ELEVATION
 #  Looking at panel from open end (viewer facing +X toward sealed wall).
-#  LEFT = near wall (Yd=1046), RIGHT = far wall (Yd=1316).
+#  RIGHT = near wall (Yd=1046), LEFT = far wall (Yd=1316); drawn along Yd, then mirrored (mirror_view).
 #  Single upright pump column: ACC-01 + P-01 + P-02 + P-05 + P-03.
 # ═══════════════════════════════════════════════════════════════════════════
 def draw_corridor_panel():
@@ -362,8 +362,8 @@ def draw_corridor_panel():
 
     # ── PUMPS — SINGLE VERTICAL COLUMN ────────────────────────────────────
     #   Bottom→top: ACC-01 (below P-01), P-01, P-02, P-05, P-03 — all on the corridor
-    #   center (3D CTR_Y).  Each upright body takes its IN port on the −Yd (LEFT) side and its
-    #   OUT on +Yd (RIGHT), 127mm across the tips (Shurflo 2088-554-144 datasheet).
+    #   center (3D CTR_Y).  Each upright body takes its IN port on the −Yd (near) side and its
+    #   OUT on +Yd (far), 127mm across the tips (Shurflo 2088-554-144 datasheet).
     _draw_pump(PUMP_COL_C, P01_Z, "P-01", "BLUE\nSUPPLY", C_BLUE, C_BLUE_EC)
     _draw_pump(PUMP_COL_C, P04_Z, "P-02", "BROWN\nRECYCLE", C_BROWN, C_BROWN_EC)
     _draw_pump(PUMP_COL_C, P05_Z, "P-05", "BROWN\nDRAIN", C_BROWN, C_BROWN_EC)
@@ -526,6 +526,8 @@ def draw_corridor_panel():
            fs=5.5, color=C_BLUE_EC, ha="right", va="center", font=FONT)
     pump_front_x = cwp.PXC - cwp.PVB_R
 
+    mirror_view(ax, sx(CORRIDOR_W / 2))                  # drawn along Yd; seen from the walkway, Yd runs right to left
+
     # ── CROSS-SECTION STRIP ─────────────────────────────────────────
     _corridor_cross_section()
 
@@ -564,7 +566,7 @@ def draw_corridor_panel():
                fs=6, wrap=80, width=425, color=C_DIM, title_color=C_NEW, font=FONT)
 
     # ── SYMBOL KEY ──────────────────────────────────────────────────
-    draw_symbol_key(ax, 600, 1350, r=11, row=58, fs=6.5, w=300)
+    draw_symbol_key(ax, 600, 2560, r=11, row=58, fs=6.5, w=300)
 
     # ── TITLE BLOCK ─────────────────────────────────────────────────
     title_block(ax, "CORRIDOR PANEL",
@@ -616,24 +618,24 @@ def _corridor_cross_section():
     Z_CS_MAX = 250
 
     def cs_yd(yd_mm):
-        return CS_LEFT + yd_mm / YD_MAX * CS_W_IN
+        return CS_LEFT + (1 - yd_mm / YD_MAX) * CS_W_IN
 
     def cs_z(z_mm):
         return CS_BOT + z_mm / Z_CS_MAX * CS_H_IN
 
     ax.text(CS_LEFT + CS_W_IN / 2, CS_BOT + CS_H_IN + 16,
-            "CROSS-SECTION — PANEL IN IBC CORRIDOR (looking along X axis)",
+            "CROSS-SECTION — PANEL IN IBC CORRIDOR (looking toward the sealed end)",
             ha="center", va="bottom",
             fontsize=6.5, color=C_DIM, fontweight="bold", zorder=10, **FONT)
     ax.plot([cs_yd(0), cs_yd(0)], [cs_z(-20), cs_z(Z_CS_MAX)],
             color=C_WALL, lw=4.0, zorder=3)
-    ax.text(cs_yd(0) - 4, cs_z(Z_CS_MAX / 2),
-            "WALL\nYd=0", ha="right", va="center",
+    ax.text(cs_yd(0) + 4, cs_z(Z_CS_MAX / 2),
+            "WALL\nYd=0", ha="left", va="center",
             fontsize=4, color=C_WALL_HATCH, zorder=10, **FONT)
     ax.plot([cs_yd(0), cs_yd(YD_MAX)], [cs_z(0), cs_z(0)],
             color=C_OUT, lw=1.5, zorder=3)
     ax.add_patch(mpatches.Rectangle(
-        (cs_yd(0), cs_z(0)), WALKWAY_W / YD_MAX * CS_W_IN, WALKWAY_Z / Z_CS_MAX * CS_H_IN,
+        (cs_yd(WALKWAY_W), cs_z(0)), WALKWAY_W / YD_MAX * CS_W_IN, WALKWAY_Z / Z_CS_MAX * CS_H_IN,
         fc=C_WALK, ec=C_NEW, lw=1.0, zorder=4, alpha=0.6))
     ax.text(cs_yd(WALKWAY_W / 2), cs_z(WALKWAY_Z / 2),
             f"WALKWAY\n{fmt_mm(WALKWAY_W)}", ha="center", va="center",
@@ -641,14 +643,14 @@ def _corridor_cross_section():
     C_IBC_CS = "#E0D8C8"
     C_IBC_CS_EC = "#B0A898"
     ax.add_patch(mpatches.Rectangle(
-        (cs_yd(IBC_NEAR_YD), cs_z(0)),
+        (cs_yd(IBC_NEAR_END), cs_z(0)),
         IBC_D / YD_MAX * CS_W_IN, cs_z(Z_CS_MAX) - cs_z(0),
         fc=C_IBC_CS, ec=C_IBC_CS_EC, lw=1.0, zorder=2, alpha=0.35))
     ax.text(cs_yd(IBC_NEAR_YD + IBC_D / 2), cs_z(Z_CS_MAX * 0.5),
             "NEAR IBC\nCOLUMN", ha="center", va="center",
             fontsize=4.5, color=C_IBC_CS_EC, zorder=3, **FONT)
     ax.add_patch(mpatches.Rectangle(
-        (cs_yd(CORRIDOR_FAR), cs_z(0)),
+        (cs_yd(YD_MAX), cs_z(0)),
         (YD_MAX - CORRIDOR_FAR) / YD_MAX * CS_W_IN, cs_z(Z_CS_MAX) - cs_z(0),
         fc=C_IBC_CS, ec=C_IBC_CS_EC, lw=1.0, zorder=2, alpha=0.35))
     ax.text(cs_yd((CORRIDOR_FAR + YD_MAX) / 2), cs_z(Z_CS_MAX * 0.5),
@@ -657,7 +659,7 @@ def _corridor_cross_section():
     for yd_edge in [IBC_NEAR_END, CORRIDOR_FAR]:
         ax.plot([cs_yd(yd_edge), cs_yd(yd_edge)], [cs_z(0), cs_z(Z_CS_MAX)],
                 color=C_IBC_CS_EC, lw=1.0, zorder=3)
-    panel_left_draw = cs_yd(CPANEL_YD)
+    panel_left_draw = cs_yd(CPANEL_YD + PANEL_W)
     panel_w_draw = PANEL_W / YD_MAX * CS_W_IN
     ax.add_patch(mpatches.Rectangle(
         (panel_left_draw, cs_z(40)),
@@ -667,10 +669,10 @@ def _corridor_cross_section():
             "REAR\nPANEL\n+ SHIRT",
             ha="center", va="center",
             fontsize=4.0, color=C_PLY_EC, fontweight="bold", zorder=10, **FONT)
-    draw_dim_h(ax, cs_yd(IBC_NEAR_END), cs_yd(CORRIDOR_FAR), cs_z(Z_CS_MAX + 10),
+    draw_dim_h(ax, cs_yd(CORRIDOR_FAR), cs_yd(IBC_NEAR_END), cs_z(Z_CS_MAX + 10),
                f"{fmt_mm(CORRIDOR_W)} CORRIDOR", fs=5.5, color=C_DIM, font=FONT)
     ax.text(cs_yd(YD_MAX / 2), cs_z(-15) - 14.4,
-            "Yd (mm from pinhole wall) →", ha="center", va="top",
+            "← Yd (mm from pinhole wall)", ha="center", va="top",
             fontsize=5.5, color=C_DIM, zorder=10, **FONT)
 
 
@@ -1141,7 +1143,7 @@ def spine_view(side):
            f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + mounting detail live in Note 1
            color="#7A6A40", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks
-    for bz in (320, 920, 1560):
+    for bz in (cwp.SHIRT_CLEAT_Z if _NEAR == "-Yd" else cwp.SHIRT_CLEAT_Z_FAR):
         _rect(SHIRTX1, bz, PANX - SHIRTX1, 80, C_PLYB, ec=C_OUT, lw=0.6, z0=7)
     draw_dim_h(axb, SHIRTX1, PANX, 60, f"{fmt_mm(PANX - SHIRTX1)}\nchase",
                fs=5, above=False, font=FB)
@@ -1434,13 +1436,13 @@ def spine_view(side):
         f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, screwed through their built-in rubber feet (4 × Ø5) to a {fmt_mm(SHIRTX1 - SHIRTX0)} pump-mount shirt that backs the bodies (X={fmt_num(SHIRTX0)}–{fmt_num(SHIRTX1)}, Z={fmt_num(SHIRT_ZB)}–{fmt_num(SHIRT_ZT)}).",
         f"2. A ~{round(PANX - SHIRTX1)}mm chase gap separates the shirt back (X={fmt_num(SHIRTX1)}) and the rear-panel front (X={fmt_num(PANX)}); six ply spacer blocks bridge it.",
         f"3. Rear panel: 18mm ply, X={fmt_num(PANX)}–{fmt_num(PANX1)}, Z={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={fmt_num(cwp.LOW_SPINE_X[0])}–{fmt_num(cwp.LOW_SPINE_X[1])}, Z={fmt_num(cwp.LOW_SPINE_Z[0])}–{fmt_num(cwp.LOW_SPINE_Z[1])}). Six ply cleats ({fmt_num(cwp.SPINE_CLEAT_W)} × 18 × {fmt_mm(cwp.SPINE_CLEAT_H)}, dashed; 3 upper, 2 lower, 1 mouth spine) tie the spine boards to it, each on 2× #8 × 2in through the rear panel and 2× #8 × 1-1/4in through the spine, staggered in Z.",
-        "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
+        "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/07), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
         f"5. View B (+Yd discharge face): P-05 → X3 (Z={fmt_num(X3_PORT_Z)}) and P-03 → X4 (Z={fmt_num(X4_PORT_Z)}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
         f"6. IBC-4 merge tee, low at the foot of the spine (Z{fmt_num(cwp.MERGE4[2])}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg can't back-feed the other; ONE riser climbs the spine to IBC-4.",
         "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the distribution block on the rear panel's front face (above the pump shirt); they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) is on its own fuse, C2 (pole 2).",
         f"8. Spine riser X-lanes (3D): IBC-4 draw {fmt_num(cwp.IBC4_DRAW_X)}, waste merge + riser {fmt_num(cwp.MERGE4[0])}, X1 station drop {fmt_num(X1X)}. End-wall ports: X1 fill Z{fmt_num(X1_PORT_Z)}, X3 Z{fmt_num(X3_PORT_Z)}, X4 Z{fmt_num(X4_PORT_Z)}.",
         "9. X1 fill runs 2\" DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the upper pallet's open underside and down into the cap.",
-        f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. The IBC-4 draw riser and the waste riser P-clip flush (tabs on nylon washers) to the lower spine; the X3 / X4 lines to the upper spine's far face. ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
+        f"10. PIPE: 1/2\" PVC Sch-40 throughout, threaded at components. The IBC-4 draw riser and the waste riser P-clip flush (tabs on nylon washers) to the lower spine; the X3 / X4 lines to the upper spine's far face. ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
     ], mxa(7200), 2440, spacing=34, fs=7, ha="left", width=1000, wrap=55, font=FB)
 
     # ── SYMBOL KEY (top-left screen corner; mxa anchors the screen-left edge,

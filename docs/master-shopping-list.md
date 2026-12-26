@@ -682,7 +682,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| 2×4 SPF stud, 8 ft — solar-panel transport rest rails (2 × 1,087mm) | 1 ea | Local fab | electrical | pinhole-wall | $4–$8 |
+| 2×4 SPF stud, 8 ft — solar-panel transport rest rails (2 × 1,037mm) | 1 ea | Local fab | electrical | pinhole-wall | $4–$8 |
 | **timber-sheet subtotal** | | | | | **$4–$8** |
 
 ### tools-safety

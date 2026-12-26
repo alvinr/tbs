@@ -192,10 +192,10 @@ def check_valve():
 
 def tee():
     """1/2in slip tee. Origin: where its bores cross; z along the run, x toward the branch."""
-    r, h, b, cuff = t.PUMP_PIPE_OD / 2, t.TEE40_HALF["HALF"], t.TEE40_HALF["H"], TEE_CUFF
+    body, sock, h, b, cuff = t.TEE40_HALF["D_BODY"] / 2, t.TEE40_HALF["D_SOCK"] / 2, t.TEE40_HALF["HALF"], t.TEE40_HALF["H"], TEE_CUFF
     x = (1, 0, 0)
-    return [(" run", K.rod((0, 0, -h), Z, r + 5, 2 * h), FITTING), (" branch", K.rod((0, 0, 0), x, r + 5, b), FITTING),
-            *((" socket cuff", K.rod(p, q, r + 9, cuff), FITTING) for p, q in (((0, 0, -h), Z), ((0, 0, h - cuff), Z), ((b - cuff, 0, 0), x)))]
+    return [(" run", K.rod((0, 0, -h), Z, body, 2 * h), FITTING), (" branch", K.rod((0, 0, 0), x, body, b), FITTING),
+            *((" socket cuff", K.rod(p, q, sock, cuff), FITTING) for p, q in (((0, 0, -h), Z), ((0, 0, h - cuff), Z), ((b - cuff, 0, 0), x)))]
 
 
 def female_adapter():

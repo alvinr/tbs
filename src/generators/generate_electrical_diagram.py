@@ -26,7 +26,7 @@ from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_CAP_IN, PWR
                            PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_NUT_H, PWR_HOOD_WASHER_T)
 from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_CLOSURE_T, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
+from tbs_drawing import mirror_view, draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet)
 from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, SAFE_XS, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
@@ -1671,7 +1671,9 @@ def draw_sheet4():
         leader(ax, EQPANEL_T, z0 + cwp.DSW_H / 2, -95, z0 + cwp.DSW_H / 2 + 30,
                f"{sw} — {nm} drain switch\n(near-upper side board,\nbeside {side})", fs=5.6, color=C_OUT, ha="right")
 
-    # ── Right-side callouts ──
+    mirror_view(ax, CORRIDOR_W / 2)                      # drawn along Yd; seen from the walkway, Yd runs right to left
+
+    # ── Left-side callouts ──
     draw_notes(ax, [
         "12V DIST. BLOCK",
         "The switched Circuit-C feed lands here. The MASTER pump switch (one manual cutoff for the whole "
@@ -1685,11 +1687,11 @@ def draw_sheet4():
         "P-04 (Tray drain) is on its own circuit C2 from the EP, on the pinhole-wall filter skid.",
         "",
         "ACC-01 is a passive accumulator — unpowered.",
-    ], CORRIDOR_W + 90, 1450, spacing=32, fs=6.2, width=740, wrap=44)
+    ], -90 - 740, 1450, spacing=32, fs=6.2, width=740, wrap=44)
 
-    # xlim encompasses ALL content — the CORRIDOR leader (left) and the notes block (right) — so the
+    # xlim encompasses ALL content — the notes block (left) and the pump-shirt leader (right) — so the
     # transAxes title block spans the full page width (and its left cell is wide enough for the © line).
-    ax.set_xlim(-431, 1433)
+    ax.set_xlim(CORRIDOR_W - 1433, CORRIDOR_W + 431)
     ax.set_ylim(-820, em.TRUNK_Z + 300)
 
     # ── Notes + title block (clear band below the panel) ──
@@ -1704,7 +1706,7 @@ def draw_sheet4():
         f"side board) so they stay off during a wash. C1 runs one pump at a time ({PUMP_DRAW_A}A) on its 15A fuse;",
         "C2 carries P-04 alone. Wet zone: sealed, above the spill line.",
         "See Plumbing Report §2.2 / Electrical §7.3.",
-    ], -280, -80, spacing=44, fs=6.6, width=1600)
+    ], CORRIDOR_W - 1400, -80, spacing=44, fs=6.6, width=1600)
 
     title_block(ax, "SHEET 4 OF 9",
                 drawing_title="PUMP POWER",

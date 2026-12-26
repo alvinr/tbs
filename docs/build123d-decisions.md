@@ -73,6 +73,8 @@ Each has a before/after picture; the path is under *Details*.
 | 90 | Film plane: its tightest combined poses run into the filters and pipes on the pinhole wall | Lower limits when the right side comes toward the pinhole |  |
 | 91 | Hinged panel: a skin channel's cut ends sit 2mm in the hinge bracket welds | Stop the channel 9mm from each bracket, not 3mm |  |
 | 92 | Film plane: its bottom right carriage runs 1.5mm into two pipes that step over the walkway arm on top of the deck | Let the pipes cross the arm inside the deck's thickness, in one opening |  |
+| 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side |  |
+| 94 | Fuse box: the cables enter too close together for a gland each, and no sheet shows the holes | Move the crowded ones apart and give each its gland |  |
 
 ### Adopting build123d
 
@@ -1023,6 +1025,32 @@ Each has a before/after picture; the path is under *Details*.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/92-film-carriage-pipes.png`
 - **Now:** nothing changed.
 
+### 93. Solar cables and the cooler
+
+- **Problem:** Outside, the solar cables run along the ground from the panels to the pinhole wall at X1,174. The cooler stands there, X1,076 to 1,584, so they go straight through it, 80mm above the ground.
+- **Real or drawing:** Real. That way is blocked whenever the cooler is out.
+- **Choices:** (a) round the cooler on the side of the power panel; (b) move the cooler about 450mm toward the cargo doors: its duct then slants across to the inlet and gets longer.
+- **Recommendation:** (a). The solar sockets are right above that side, so the cables pass 56mm clear of the cooler and go straight up the wall.
+- **Cable length:** about 4.3, 3.6 and 3.5m for the three panels, 11.4m for each of the two 40ft (12.2m) cables. Cut to these lengths, not in three equal pieces of 4.06m: the first would be too short.
+- **Follows from it:** the parts list's cut lengths, and one line in the operating manual where the panels are plugged in (step 1.5.2).
+- **To buy:** None.
+- **Not checked yet:** the length of the panels' own leads, which adds to the reach.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/93-solar-cables-cooler.png`
+- **Now:** nothing changed.
+
+### 94. Fuse box: the cable entries
+
+- **Problem:** The parts list calls for sealed glands where cables enter the box, but no sheet shows a hole. As drawn, several cables are too close for that. The battery − and inverter − cables enter 14mm apart and their glands need about 25mm; the four ceiling circuits enter 6mm apart and need about 16mm.
+- **Real or drawing:** Real: the holes cannot be drilled where the cables are drawn.
+- **Choices:** (a) move the crowded cables apart, a gland each; (b) one slot per wall with a rubber strip round all the cables: nothing moves, but the box is no longer sealed against splashes.
+- **Recommendation:** (a). On the right-hand wall inverter + goes up 5mm and inverter − down 18mm. On top the four ceiling circuits stand 18mm apart and the F relay wire moves 7mm. In the bottom the two pump wires, C1 and C2, move 3mm each and the shore charger's lead 7mm. A new sheet view gives every hole its place and size.
+- **Goes with 66,** which moves the box and the battery cable; build them together.
+- **To buy:** probably two larger glands (PG21, for 13 to 18mm cable) for the battery − and main feed cables. The small ones come from the kit in the list.
+- **Not checked yet:** what sizes the kit holds; the moved wires against the parts inside the box; and the height above the box. A gland stands about 25mm out, and the ceiling cables are drawn turning 7mm above it. I check all three before building.
+- **Source for the gland sizes:** [Hammond 1427NCG table](https://www.tme.eu/Document/adfb237419040f1b23a4b489d1ea9b47/1427ncg.pdf), [PG gland spanner sizes](https://www.farnell.com/datasheets/2904538.pdf).
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/94-fuse-box-glands.png`
+- **Now:** nothing changed.
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1112,6 +1140,15 @@ The fixes belong on `tidy-up`.
 | E78 | `ibc_frame_load.py`, `docs/ibc-stacking-report.md` load table | The front-bar bracket's weld is given a safety factor of 44. The check leaves out that the bar bears 90mm out from the upright; with that it is 3.2, and the bracket's front plate, not listed at all, starts to bend at 0.9 of the 0.8 g load without pads |
 | E79 | `walkway_load.py`, walkway report load table | The outside plates' bending between two wall folds is not checked: safety factor 1.1 behind a standard bracket, 0.8 behind a widened one, 1.2 behind the folded doors; the target is 2.0 (decision 85, G) |
 | E80 | `generate_electrical_model.py:106`, white light cables | Each cable is drawn 33mm down past the light strip it feeds (it ends at Z2348, the strip is at Z2381). At the corridor's near strip, X4753, that end goes 5mm into IBC-1's draw pipe. Ended at the strip, the cable passes 3mm over the pipe. Goes with the electrical system |
+| E81 | `generate_electrical_model.py`, ceiling cables | The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |
+| E82 | `generate_electrical_model.py`, thin wires at the fuse box | Two pairs drawn through each other: the D and F returns (2.6mm), and the relay ground through the charge line (1.2mm). Move one of each pair a few millimeters |
+| E83 | `generate_pinhole_water_panel.py`, `panel_power()` | **P-04's cable is drawn branching off the corridor pumps' feed in the ceiling. The report gives it its own fuse (C2) and its own cable from the master switch.** P-02 is drawn tapped off one shared cable down the panel; the report gives each corridor pump its own from the distribution block |
+| E84 | `generate_electrical_model.py:1552`, solar cables | Drawn as one coiled + and − pair, wound through each other. The parts list has six straight cables, a pair per panel. Goes with decision 93 |
+| E85 | `generate_electrical_model.py`, `solar_array()` | The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
+| E86 | `overview` model | The cooler and its cord are in it twice, in the same place: once with the electrical parts, once with the duct |
+| E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
+| E88 | Solar cables inside the power panel | **Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them; one has to be picked** |
+| E89 | Solar + cable, power panel to the switch | Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable |
 
 ## What is done
 

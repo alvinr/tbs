@@ -63,9 +63,28 @@ CONTACTS = [                                                  # (part, part, why
                            (r"IBC-3 draw \(cap\)", "IBC-3 dip tube -> BV-14 -> P-02/P-05 tee"), (r"IBC-4 draw \(cap\)", "IBC-4 dip tube -> BV-15 -> P-03"), (r"X1 fill \(IBC-1 cap\)", "X1 fill -> IBC-1 top cap"),
                            (r"X1 fill \(IBC-2 cap\)", "Fill tee -> IBC-2 top cap"))),
     (r"^X\d .*camlock adapter", r"^X\d .*dust cap", "the dust cap closes over the camlock adapter"),
+    (r"^BV-05 -> BV-06 .*stripe$", r"^BV-05 -> BV-06 \(up the pinhole wall\)$", "the brown marking on the blue pipe"),
+    (r"^BV-05 -> BV-06", r"^Spray-bar supply hose", "the hose starts in the outlet of the riser's top elbow"),
+    (r"^Circuit [AB] ", r"^Cable (riser )?[Tt]runking", "carried inside the trunking, which is drawn solid"),
+    (r"^Cct C return, pump feed cable breakout", r"^Cct C feed", "the return is a core of the feed's own cable and leaves it here"),
 ]
 MERGE = "fixed on tidy-up, comes with the merge"
+CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)", "D": r"^Circuit D (ceiling|drop|feed)", "F": r"^Circuit F (ceiling|drop|feed)"}
 WAITING = [                                                   # (part, part, decision)
+    (r"^(E-stop parallel link|PV- feed \(MC4)", r"^Power-panel cover hood", "decision 74"),
+    (r"^Evap Cooler", r"^PV cord", "decision 93"),
+    (r"^(Circuit |Cct C|Cct E [-+] |Charge line|Relay coil|Battery − cable|Main feed|Shore charger|5026 neg stud|\(\+\) busbar ->)", r"^IP65 enclosure \(body\)", "decision 94"),
+    (r"^Cct C branch P-02", r"^Cct C bus", "drawing error E83: each pump has its own cable from the distribution block"),
+    (r"^Cct C branch P-04", r"^Cct C feed", "drawing error E83: P-04 has its own cable from the master switch"),
+    *((CCT[a], CCT[b], "drawing error E81: ceiling cables drawn 4mm apart at one height; in the trunk they lie loose") for a, b in ("AB", "AC", "AD", "AF", "BC", "BD", "BF", "CD", "CF", "DF")),
+    (r"^Circuit D return", r"^Circuit F return", "drawing error E82: two thin wires drawn through each other"),
+    (r"^Charge line", r"^Relay coil ground", "drawing error E82: two thin wires drawn through each other"),
+    (r"^PV cord", r"^PV cord", "drawing error E84: one coiled pair stands for six straight cables"),
+    (r"^Solar Panel", r"^Tilt Frame", "drawing error E85: the frame is a block-in, not the bought kit"),
+    (r"^Evap Cooler", r"^Evap Cooler", "drawing error E86: the overview draws the cooler twice"),
+    (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
+    (r"^PV[+-] bus", r"^PV[+-] pigtail", "drawing error E88: no part joins the three cables"),
+    (r"^PV feed \(MC4", r"^Power-panel cover hood", "drawing error E89: the cable is drawn too thick for its hole"),
     (r"^CJ rear backing plate", r"pallet deck$", "decision 76"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^Weld WW[12]$", r"^(Near|Far) deck|^Transition bearing plate", "decision 85"),

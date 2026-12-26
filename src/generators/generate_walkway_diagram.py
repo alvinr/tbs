@@ -28,7 +28,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube, LBL_BG
 from tbs_constants import WALKWAY_DECK_BEVEL, EP_FACE_YD, WALKWAY_REINF_H_TALL, WALKWAY_REINF_T_WIDE, WALKWAY_REINF_Z0, walkway_head_shims, behind_folded_door
 from tbs_constants import WALKWAY_NEAR_WIDE_EAR, WALKWAY_LEFT_TAB_EAR, WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
-from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_SPAN, CONTAINER_CORR_PITCH, walkway_end_seats, WALKWAY_END_SEAT_W, WALKWAY_END_SEAT_L, EVAP_STOW_L, EVAP_STOW_W, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
+from tbs_constants import RWK_CLEAT_CX, RWK_CLEAT_EXT_W, RWK_CLEAT_X, RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_SPAN, CONTAINER_CORR_PITCH, walkway_end_seats, WALKWAY_END_SEAT_W, WALKWAY_END_SEAT_L, EVAP_STOW_L, EVAP_STOW_W, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
 from tbs_constants import WALKWAY_JOINT_CLIP_X, WALKWAY_JOINT_CLIP_YDS_STD, WALKWAY_JOINT_CLIP_YDS_WIDE, walkway_clip_points, WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T, SPRAY_BAR_BEAM_W, IBC_WH_BOLT_L, WALL_BOLT_HEAD_SHIMS
 from tbs_constants import CONTAINER_FLOOR_PLY_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_BOLT_L, M12_D
@@ -84,7 +84,7 @@ from tbs_constants import (M12_HEAD_H as M12_HEAD_K, M12_HEAD_AF as M12_HEX_AF, 
 # Right-walkway corner hardware thicknesses, as generate_walkway_model builds them.
 RWK_CLEAT_T = WALKWAY_BRACKET_T          # wall-cleat back/ext plate (the 3D's bt)
 FP_COMBINED_PLATE_T = WALKWAY_WIDE_BRACKET_T   # combined corner plate (the 3D's pt)
-RWK_CLEAT_W = 90                         # wall-cleat plate width in X (the 3D's x ± 45)
+RWK_CLEAT_W = RWK_CLEAT_X[1] - RWK_CLEAT_X[0]   # inside plate + shelf, cut at the inner beam's face
 RWK_SHELF_D = 55                         # cleat shelf / combined-plate beam seat projection off the wall (Yd)
 RWK_CLEAT_BOLT_LO = RWK_ARM_BOT - RWK_SHELF_T - 30   # lower wall bolt, 30mm under the shelf (the 3D's bolt_lo)
 RWK_CLEAT_EDGE = 18                      # plate edge past each wall bolt (≥1.5·D)
@@ -1195,15 +1195,14 @@ def sheet3():
 
     # ── Corner supports (footprints as the 3D: _rwk_wall_cleat + fp_combined_corner_plate) ──
     # Left corners: wall cleat — back plate on the wall + the shelf the inner beam lands on
-    cleat_cx = WK_L_X + SHS // 2
     for wall, din in ((0, 1), (C_WID, -1)):
         plate_y = wall if din > 0 else wall - RWK_CLEAT_T
         shelf_y = wall if din > 0 else wall - RWK_SHELF_D
-        ax.add_patch(Rectangle((cleat_cx - RWK_CLEAT_W / 2, shelf_y), RWK_CLEAT_W, RWK_SHELF_D,
+        ax.add_patch(Rectangle((RWK_CLEAT_X[0], shelf_y), RWK_CLEAT_W, RWK_SHELF_D,
                                 fc=C_PLATE, ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=6, alpha=0.5))
-        ax.add_patch(Rectangle((cleat_cx - RWK_CLEAT_W / 2, plate_y), RWK_CLEAT_W, RWK_CLEAT_T,
+        ax.add_patch(Rectangle((RWK_CLEAT_X[0], plate_y), RWK_CLEAT_W, RWK_CLEAT_T,
                                 fc=C_PLATE, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))
-    leader(ax, (cleat_cx - RWK_CLEAT_W / 2), (RWK_SHELF_D / 2),
+    leader(ax, RWK_CLEAT_X[0], (RWK_SHELF_D / 2),
            (GUT_X - 150), (C_WID * 0.24),
            f"WALL CLEAT (left corners;\ndetail on Sheet 11)\nback-plate + ext. plate +\nshelf, {RWK_CLEAT_WALL_BOLTS}× M12 through-bolts\nWF3 bolts · WW8 welds · {_WW['WW8']}",
            color=C_PLATE, fs=5.5, ha="left", va="center", arrow_style="-|>", font=FONT)
@@ -2934,19 +2933,19 @@ def sheet11():
     draw_notes(axC, ["WALL CLEAT NOTES:",
                      f"1. {fmt_in(RWK_CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
                      f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-                     f"2. The shelf is welded to the back-plate (WW8), but not on top on the end beam's side: that beam lies there. The inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
+                     f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
                      "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
                      ], a2 + 5, -30, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
                wrap=70, width=b2 - a2 - 10)
 
     # ── PANEL 6 — wall-cleat back-plate face (−Yd) ─────────────────────────────────────────────────────
     axF = axs2[2]
-    cw2 = RWK_CLEAT_W / 2
+    cw2, cut = RWK_CLEAT_CX - RWK_CLEAT_X[0], RWK_CLEAT_X[1] - RWK_CLEAT_CX   # from the room X runs right to left: the cut edge is on the left
     axF.text(0, Z_HI - 5, "WALL CLEAT PLATE — FACE (−Yd)", ha="center", va="top", fontsize=8, color=C_OUT,
              fontweight="bold", **FONT, zorder=15)
-    axF.add_patch(Rectangle((-cw2, RWK_CLEAT_Z0), RWK_CLEAT_W, RWK_CLEAT_Z1 - RWK_CLEAT_Z0,
+    axF.add_patch(Rectangle((-cut, RWK_CLEAT_Z0), RWK_CLEAT_W, RWK_CLEAT_Z1 - RWK_CLEAT_Z0,
                             fc=C_BRKT, ec=C_OUT, lw=2.0, zorder=5, alpha=0.85))
-    axF.add_patch(Rectangle((-cw2, shelf_z0), RWK_CLEAT_W, RWK_SHELF_T, fc="none", ec=C_OUT, lw=1.0, ls="--", zorder=6))
+    axF.add_patch(Rectangle((-cut, shelf_z0), RWK_CLEAT_W, RWK_SHELF_T, fc="none", ec=C_OUT, lw=1.0, ls="--", zorder=6))
     axF.add_patch(Rectangle((-RWK_BEARER_W / 2, RWK_ARM_BOT), RWK_BEARER_W, RWK_ARM_TOP - RWK_ARM_BOT,
                             fc="none", ec=C_GHOST, lw=0.9, ls=(0, (4, 3)), zorder=6))
     axF.text(cw2 + 4, shelf_z0 + RWK_SHELF_T / 2, "SHELF (hidden)", ha="left", va="center", fontsize=5,
@@ -2955,7 +2954,7 @@ def sheet11():
              color=C_GHOST, **FONT)
     holes(axF, [(0, RWK_CLEAT_BOLT_LO), (0, WALKWAY_BRACKET_UPPER_BOLT_Z)])
     leader(axF, HOLE_R_B + 1, WALKWAY_BRACKET_UPPER_BOLT_Z, cw2 + 8, WALKWAY_BRACKET_UPPER_BOLT_Z + 20,
-           f"2× {fmt_dia(HOLE_D)} CLR\n(M12, WF3) on CL", color=C_BOLT, fs=5.5, ha="left", va="bottom",
+           f"2× {fmt_dia(HOLE_D)} CLR\n(M12, WF3)", color=C_BOLT, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
     fdx = -cw2 - 14
     draw_dim_v(axF, fdx, RWK_CLEAT_Z0, RWK_CLEAT_BOLT_LO, f"{fmt_mm(RWK_CLEAT_EDGE)}", fs=6, right=True, font=FONT)
@@ -2964,13 +2963,15 @@ def sheet11():
     draw_dim_v(axF, fdx, WALKWAY_BRACKET_UPPER_BOLT_Z, RWK_CLEAT_Z1, f"{fmt_mm(RWK_CLEAT_EDGE)}", fs=6, right=True, font=FONT)
     draw_dim_v(axF, fdx - 10, RWK_CLEAT_Z0, RWK_CLEAT_Z1, f"{fmt_mm(RWK_CLEAT_Z1 - RWK_CLEAT_Z0)}", fs=6,
                right=False, font=FONT)
-    draw_dim_h(axF, -cw2, cw2, RWK_CLEAT_Z0 - 14, f"{fmt_mm(RWK_CLEAT_W)} PLATE", fs=6, above=False, font=FONT)
+    for u0, u1 in ((-cut, 0), (0, cw2)):
+        draw_dim_h(axF, u0, u1, RWK_CLEAT_Z0 - 8, f"{fmt_mm(round(u1 - u0, 1))}", fs=6, above=False, font=FONT)
+    draw_dim_h(axF, -cut, cw2, RWK_CLEAT_Z0 - 20, f"{fmt_mm(RWK_CLEAT_W)} PLATE", fs=6, above=False, font=FONT)
     a3, b3 = axF.get_xlim()
     draw_notes(axF, ["CLEAT PLATE NOTES:",
-                     f"1. Back-plate + exterior plate: {RWK_CLEAT_W}×{fmt_num(RWK_CLEAT_Z1 - RWK_CLEAT_Z0)}×{fmt_in(RWK_CLEAT_T)} steel, same holes.",
-                     f"2. Shelf {RWK_CLEAT_W}×{fmt_num(RWK_SHELF_D - RWK_CLEAT_T)}mm × {fmt_in(RWK_SHELF_T)} (projects {fmt_mm(RWK_SHELF_D)} from the wall), top Z{fmt_num(RWK_ARM_BOT)}.",
+                     f"1. Back-plate {fmt_num(RWK_CLEAT_W)}×{fmt_num(RWK_CLEAT_Z1 - RWK_CLEAT_Z0)}×{fmt_in(RWK_CLEAT_T)} steel, cut at the beam's face to clear the end beam; exterior plate {RWK_CLEAT_EXT_W}mm wide, centered on the holes. The far cleat is the mirror image.",
+                     f"2. Shelf {fmt_num(RWK_CLEAT_W)}×{fmt_num(RWK_SHELF_D - RWK_CLEAT_T)}mm × {fmt_in(RWK_SHELF_T)} (projects {fmt_mm(RWK_SHELF_D)} from the wall), top Z{fmt_num(RWK_ARM_BOT)}.",
                      f"3. Plate bottom Z{fmt_num(RWK_CLEAT_Z0)}; holes at Z{fmt_num(RWK_CLEAT_BOLT_LO)} / Z{WALKWAY_BRACKET_UPPER_BOLT_Z}.",
-                     ], a3 + 5, -30, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
+                     ], a3 + 5, -36, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
                wrap=55, width=b3 - a3 - 10)
 
     axT = fig.add_axes([0.02, 0.003, 0.96, 0.07]); axT.axis("off")

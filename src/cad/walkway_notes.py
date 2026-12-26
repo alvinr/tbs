@@ -288,7 +288,7 @@ def w11c():
         "WALL CLEAT NOTES:",
         f"1. {fmt_in(D.CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
         f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-        f"2. The shelf is welded to the back-plate (WW8), but not on top on the end beam's side: that beam lies there. The inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
+        f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
         "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
     ]
 
@@ -296,8 +296,8 @@ def w11c():
 def w11d():
     return [
         "CLEAT PLATE NOTES:",
-        f"1. Back-plate + exterior plate: {D.CLEAT_W}×{fmt_num(D.CLEAT_Z[1] - D.CLEAT_Z[0])}×{fmt_in(D.CLEAT_T)} steel, same holes.",
-        f"2. Shelf {D.CLEAT_W}×{fmt_num(D.SHELF_D - D.CLEAT_T)}mm × {fmt_in(RWK_SHELF_T)} (projects {fmt_mm(D.SHELF_D)} from the wall), top Z{fmt_num(RWK_ARM_BOT)}.",
+        f"1. Back-plate {fmt_num(D.CLEAT_W)}×{fmt_num(D.CLEAT_Z[1] - D.CLEAT_Z[0])}×{fmt_in(D.CLEAT_T)} steel, cut at the beam's face to clear the end beam; exterior plate {D.CLEAT_EXT_W}mm wide, centered on the holes. The far cleat is the mirror image.",
+        f"2. Shelf {fmt_num(D.CLEAT_W)}×{fmt_num(D.SHELF_D - D.CLEAT_T)}mm × {fmt_in(RWK_SHELF_T)} (projects {fmt_mm(D.SHELF_D)} from the wall), top Z{fmt_num(RWK_ARM_BOT)}.",
         f"3. Plate bottom Z{fmt_num(D.CLEAT_Z[0])}; holes at Z{fmt_num(D.CLEAT_LO)} / Z{WALKWAY_BRACKET_UPPER_BOLT_Z}.",
     ]
 

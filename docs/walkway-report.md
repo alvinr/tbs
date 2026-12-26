@@ -235,7 +235,7 @@ carry stiffly on the corner supports alone (load check: §9).
 
 | Corner | Support | Fixing |
 |--------|---------|--------|
-| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one M6×40 hex screw down through it into a tapped hole (WF7) |
+| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on; the back-plate and shelf end at the beam's face, so the end beam lies on the wall beside them | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one M6×40 hex screw down through it into a tapped hole (WF7) |
 | Right, near + far | **Combined corner plate** — a single 3/8in plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one M6×20 hex screw from outboard into a rivet nut in its side wall (WF7) |
 
 The **combined corner plate** is the key coupling: the walkway's right long beam
@@ -467,6 +467,7 @@ so they cannot drift from the geometry.
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
 | Soffit clearance — spray beam | beam top Z73–84 | soffit Z89.6 | — | min 5.1 mm at the far end of travel (Yd2280) |
 | Cranked inner beam — miter welds (WW10) | 354 N·m | 250 MPa | 2.5 | 300 lbf at the bend nearest midspan of the 1,063 mm far-arm → cleat span; 45° bend = bending + torsion, 100 MPa von Mises in the tube; CJP miter butt develops the tube |
+| Right-walkway wall cleat | 104 MPa | 250 MPa | 2.4 | 300 lbf at the shelf's tip: plate at a bolt hole; shelf 59 MPa; weld WW8 330 vs 1018 N/mm, SF 3.1 |
 | RWK long beam (cross-ref) | person + grate | SF 7.3 | 7.3 | ibc_frame_load.outer_beam_frame_check — two SS segments (open corridor bay), full section |
 | RWK arm half-lap notch (cross-ref) | 267 N·m | SF 2.13 | 2.13 | ibc_frame_load.arm_notch_check — solid-bar rebalanced split |
 | Arm→upright CJ (IBC-owned) | 418 N·m | SF 29 | 29 | ibc_frame_load.service_loads — drawn on IBC-frame Sheet 5, cross-ref only |
@@ -538,7 +539,7 @@ practical fillets for the plate thickness.
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm on 3 sides, 3mm bevel flush on the tray side | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
-| WW8 | Wall cleat — back-plate + shelf | 5mm | along the underside, and on top beside the long beam; none on top where the end beam lies. The long beam bears on the shelf, locked by an M6 screw (WF7) |
+| WW8 | Wall cleat — back-plate + shelf | 5mm | along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7) |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
 | WW11 | Deck end seat → end floor-leg arm tip / inner long beam side | 5mm | all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9) |
@@ -647,7 +648,7 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 | Reinforcing plate — near pair behind the cargo door | 628×254 (10in bar), bottom edge at Z10 | 9.5 | Ø13.5 (M12), the bracket's own | both brackets' patterns, 278 apart; countersunk Ø24 × 90° outside | 1 |
 | Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | same holes as the reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
 | Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
-| Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
+| Wall cleat (back + ext + shelf) | 70.8 (back, shelf) / 90 (ext)×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
 | Transition bearing plate | 54×500 | 5 | 4× M6 tapped through plate + arm wall | ±17.1 X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step | 2 |
 | *CJ arm end + backing plates (×4)* | 65×190 end · 50.8×155.6 back | 8 | 2× Ø13.5 (M12) | *IBC-frame plate schedule* | — |
 <!-- END load:plates -->

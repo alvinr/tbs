@@ -52,7 +52,7 @@ def sheet3():
     v.lead(xl + t.RWK_CRANK_DX / 2, t.RWK_CRANK_N0 + 6, 12, Z(1790), f"MUSLIN ROD DROPS HERE\n(inner beam CRANKED out {fmt_mm(t.RWK_CRANK_DX)}\nto clear the full notch —\n{fmt_num(t.RWK_CRANK_DEG)}° ramps either side of the\njog, mitered + welded: DETAIL G)", color=RED, **c)
     v.lead(xl + 130, yf - 8, 12, Z(1420), "CENTER CANTILEVER ARM (×2)\n2×1in solid flat bar off the IBC\ncorridor uprights", color=FRAME, **c)
     v.lead(xl + 120, yn, 12, Z(1000), "GRATE IN 3 SECTIONS\n(split at the arm centers;\ncenter section bridges the\nopen corridor bay)", **c)
-    v.lead(D.CLEAT_X - D.CLEAT_W / 2, 12, 12, Z(270), f"WALL CLEAT (left corners;\ndetail on Sheet 11)\nback-plate + ext. plate + shelf,\n{t.RWK_CLEAT_WALL_BOLTS}× M12 through-bolts\nWF3 bolts · WW8 welds · {WW['WW8']}", color=PLATE, **c)
+    v.lead(D.CLEAT_X0, 12, 12, Z(270), f"WALL CLEAT (left corners;\ndetail on Sheet 11)\nback-plate + ext. plate + shelf,\n{t.RWK_CLEAT_WALL_BOLTS}× M12 through-bolts\nWF3 bolts · WW8 welds · {WW['WW8']}", color=PLATE, **c)
     c = dict(ha="left", fs=6.2, relpos=(0, 0.5), **BOX)
     px = X(4790)
     v.lead(xr - w / 2, yf + 10, px, Z(1560), "HALF-LAP JOINT\n(arm + long beam\ncross-halved, flush top)", **c)

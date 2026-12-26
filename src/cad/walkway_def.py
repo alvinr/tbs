@@ -46,7 +46,9 @@ TAB_LEGS = [y for y in t.LEFT_WK_CANT_LEG_YDS if t.WALKWAY_LEFT_WIDE_YD_L <= y <
 
 IX, OX = t.RWK_BEARER_XS                                  # inner and outer long beams, lower X face
 BW, BZ, BH = t.RWK_BEARER_W, t.RWK_BEARER_Z0, t.RWK_AH
-CLEAT_X, CLEAT_W, CLEAT_T = IX + BW // 2, 90, t.WALKWAY_BRACKET_T
+CLEAT_X, CLEAT_EXT_W, CLEAT_T = t.RWK_CLEAT_CX, t.RWK_CLEAT_EXT_W, t.WALKWAY_BRACKET_T
+CLEAT_X0, CLEAT_X1 = t.RWK_CLEAT_X
+CLEAT_W = CLEAT_X1 - CLEAT_X0
 CLEAT_LO, CLEAT_HI = t.RWK_ARM_BOT - t.RWK_SHELF_T - 30, t.WALKWAY_BRACKET_UPPER_BOLT_Z
 CLEAT_Z = CLEAT_LO - 18, CLEAT_HI + 18
 SHELF_D = 55                                              # shelf edge off the wall's inner face
@@ -299,15 +301,15 @@ def rectangle(add, J, cleats=True):
 
 def cleat(add, J, side, near, wall=None, beam=True):
     s, y0 = (1, 0) if near else (-1, t.C_WID)
-    x0, x1, key = CLEAT_X - CLEAT_W / 2, CLEAT_X + CLEAT_W / 2, f"rc-{side}"
+    x0, x1, key = CLEAT_X0, CLEAT_X1, f"rc-{side}"
     zs, out, st = t.RWK_ARM_BOT, y0 - s * WALL, t.RWK_SHELF_T
     add(f"{key}-plate", "Wall cleat plate", F.bx(x0, x1, y0, y0 + s * CLEAT_T, *CLEAT_Z), "steel", "walkway-right-cleats", ST)
-    add(f"{key}-ext", "Wall cleat exterior plate", F.bx(x0, x1, out, out - s * CLEAT_T, *CLEAT_Z), "steel", "walkway-right-cleats", REINF)
+    add(f"{key}-ext", "Wall cleat exterior plate", F.bx(CLEAT_X - CLEAT_EXT_W / 2, CLEAT_X + CLEAT_EXT_W / 2, out, out - s * CLEAT_T, *CLEAT_Z), "steel", "walkway-right-cleats", REINF)
     face = y0 + s * CLEAT_T
     add(f"{key}-shelf", "Wall cleat shelf", F.bx(x0, x1, face, y0 + s * SHELF_D, zs - st, zs), "steel", "walkway-right-cleats", ST)
     q = LEG["WW8"]
     add(f"{key}-w8", "Weld WW8", K.join(I.fillet((x0, face, zs - st), (0, s, 0), (0, 0, -1), (CLEAT_W, 0, 0), q),
-                                        *(I.fillet((a, face, zs), (0, s, 0), (0, 0, 1), (b, 0, 0), q) for a, b in ((x0, IX - x0),))), "steel", "", WELD, make="weld")   # none on top at the end beam's side: the beam lies there
+                                        *(I.fillet((a, face, zs), (0, s, 0), (0, 0, 1), (b, 0, 0), q) for a, b in ((x0, IX - x0),))), "steel", "", WELD, make="weld")
     wall_bolts(add, J, key, [(CLEAT_X, CLEAT_LO), (CLEAT_X, CLEAT_HI)], near, CLEAT_T, CLEAT_T, [f"{key}-ext", wall, f"{key}-plate"], "Cleat wall bolt (WF3)")
     J.append(Joint("Beam lock screw, cleat (WF7)", "91280A342", "walkway-clip-screw", (CLEAT_X, y0 + s * t.RWK_LOCK_YD_CLEAT, t.RWK_ARM_TOP), (0, 0, -1),
                    ["rb-in-1" if near else "rb-in-5"] if beam else [], BH, f"{key}-shelf", hole=t.RWK_LOCK_CLR_D, wall=st))

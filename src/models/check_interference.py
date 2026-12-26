@@ -506,7 +506,6 @@ _SANCTIONED_SOLID = [
     # SEATED structural connections — the member bears IN/ON a cleat/seat by design (the engagement
     # represents the bearing; a flush butt would float the beam off its seat):
     ("long beam", "wall cleat plate", "left long beam seated in its wall cleat"),
-    ("end beam", "wall cleat plate", "end beam seated in its wall cleat"),
     ("long beam", "fp combined", "right long beam seated on the combined corner plate"),
     ("u-rail", "saddle seat", "film depth-rail bears on its wall-seat saddle (336)"),
     ("u-rail", "saddle upstand", "film depth-rail END butts/bolts to the saddle upstand (inside-face joint, 336)"),

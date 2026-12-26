@@ -78,7 +78,6 @@ WAITING = [                                                   # (part, part, dec
     (r"^Cct C branch P-04", r"^Cct C feed", "decision 103: what the pump cable is, and where P-04's wires leave it"),
     (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
-    (r"^End beam, near", r"^Wall cleat plate", "decision 101: the agreed place meets four pipes"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
     (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
     (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),

@@ -17,7 +17,7 @@ docs/assets/weight-analysis-sheet4.png  — Materials Exhausted state distributi
 docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 """
 
-from tbs_constants import EP_FACE_YD, BA_FRONT_YD
+from tbs_constants import EP_FACE_YD, BA_FRONT_YD, RWK_CLEAT_X
 from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
 from tbs_constants import walkway_reinf_plates
@@ -244,7 +244,8 @@ def _walkway_right_weight():
     frame_len = 2 * (C_WID / 1000) + 2 * (WALKWAY_RIGHT_W / 1000) + 2 * 0.405
     frame_kg = frame_len * shs_kg_m
     # 2 wall cleats (left corners): back-plate + ext plate + shelf, 8-10mm
-    cleat_kg = 2 * (2 * (0.090 * 0.065 * 0.008) + 0.090 * 0.055 * 0.010) * RHO_STEEL
+    _cleat_w = (RWK_CLEAT_X[1] - RWK_CLEAT_X[0]) / 1000
+    cleat_kg = 2 * ((_cleat_w + 0.090) * 0.163 * 0.008 + _cleat_w * 0.047 * 0.0095) * RHO_STEEL
     # 2 combined corner plates (right): interior + exterior 150×150×10 + 2 seats each
     plate_kg = 2 * (2 * (0.150 * 0.167 * 0.010) + 2 * (0.150 * 0.055 * 0.012)) * RHO_STEEL
     bolt_kg = 2.0                                              # M12 through-bolts + clamps

@@ -146,14 +146,16 @@ def sheet11():
     v.hidden("rc-n-shelf")
     v.rect(D.CLEAT_X - D.BW / 2, shelf, D.BW, D.BH, fc="none", ec=GHOST, lw=1, ls=(0, (4, 3)), zorder=9)
     cross_holes(v, [(D.CLEAT_X, D.CLEAT_LO), (D.CLEAT_X, D.CLEAT_HI)], D.HOLE / 2)
-    half, right = D.CLEAT_W / 2, 462 + (D.CLEAT_W / 2 + 8) * k
-    v.lead(D.CLEAT_X - half, shelf - st / 2, right, Z(shelf - 12), "SHELF (hidden)", relpos=(0, 0.5), **c)
+    right = 462 + (D.CLEAT_X - D.CLEAT_X0 + 8) * k
+    v.lead(D.CLEAT_X0, shelf - st / 2, right, Z(shelf - 12), "SHELF (hidden)", relpos=(0, 0.5), **c)
     v.lead(D.CLEAT_X - D.BW / 2, shelf + 16, right, Z(shelf + 20), "BEAM (ghost)", color=GHOST, relpos=(0, 0.5), **c)
-    v.lead(D.CLEAT_X - D.HOLE / 2, bolt, right, Z(bolt + 10), f"2× {fmt_dia(D.HOLE)} CLR\n(M12, WF3) on CL", relpos=(0, 0.5), **c)
-    q, edge = 462 - half * k - 5, D.CLEAT_X + half
+    v.lead(D.CLEAT_X - D.HOLE / 2, bolt, right, Z(bolt + 10), f"2× {fmt_dia(D.HOLE)} CLR\n(M12, WF3)", relpos=(0, 0.5), **c)
+    q, edge = 462 - (D.CLEAT_X1 - D.CLEAT_X) * k - 5, D.CLEAT_X1
     for a, b in ((zlo, D.CLEAT_LO), (D.CLEAT_LO, D.CLEAT_HI), (D.CLEAT_HI, zhi)):
         v.dv(q, a, b, fmt_mm(round(b - a, 1)), right=False, ref=edge)
     v.dv(q - 9, zlo, zhi, fmt_mm(zhi - zlo), right=False, ref=edge)
-    v.dh(D.CLEAT_X + half, D.CLEAT_X - half, Z(zlo) - 7, f"{fmt_mm(D.CLEAT_W)} PLATE", above=False, ref=zlo)
+    for a, b in ((D.CLEAT_X1, D.CLEAT_X), (D.CLEAT_X, D.CLEAT_X0)):
+        v.dh(a, b, Z(zlo) - 5, fmt_mm(round(a - b, 1)), above=False, ref=zlo)
+    v.dh(D.CLEAT_X1, D.CLEAT_X0, Z(zlo) - 12, f"{fmt_mm(D.CLEAT_W)} PLATE", above=False, ref=zlo)
     s.notes(N.w11s(), N.w11w(), N.w11a() + N.w11b(), N.w11c() + N.w11d(), fs=5.8)
     return s

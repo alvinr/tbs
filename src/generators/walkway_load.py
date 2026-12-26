@@ -313,6 +313,17 @@ def crank_weld_check():
             f"  bend moment {m:.0f} N·m (span {span:.0f} mm) -> {svm:.0f} MPa von Mises at the {k.RWK_CRANK_DEG:.0f}° miter: SF {sf:.1f} on Fy {FY:.0f} MPa")
 
 
+def cleat_check():
+    """The right walkway's wall cleat: 300 lbf at the shelf's tip. The weld on top of the shelf reaches from the plate's edge to the beam only."""
+    w, t, s = k.RWK_CLEAT_X[1] - k.RWK_CLEAT_X[0], k.WALKWAY_BRACKET_T, k.RWK_SHELF_T
+    m = P_CONC * (55 - t) / 1e3
+    shelf, plate = m * 1e3 / _z_solid(w, s), m * 1e3 / _z_solid(w - k.M12_CLR_D, t)
+    d, c, sf = _moment_weld(m, s, k.RWK_X_L - k.RWK_CLEAT_X[0], 5)
+    _row("Right-walkway wall cleat", f"{plate:.0f} MPa", f"{FY:.0f} MPa", f"{FY / plate:.1f}", f"300 lbf at the shelf's tip: plate at a bolt hole; shelf {shelf:.0f} MPa; weld WW8 {d:.0f} vs {c:.0f} N/mm, SF {sf:.1f}")
+    return ("\n## RIGHT-WALKWAY WALL CLEAT ##\n"
+            f"  {m:.0f} N·m: plate {plate:.0f} MPa (SF {FY / plate:.1f}), shelf {shelf:.0f} MPa (SF {FY / shelf:.1f}), WW8 SF {sf:.1f}; cut edge {k.RWK_CLEAT_X[1] - k.RWK_CLEAT_CX:.1f} mm from the bolts")
+
+
 # ── 11-12. Right cantilever rectangle + arm->upright CJ (cross-referenced) ────
 def soffit_clearance_check():
     """Arm / beam soffit vs the tray rim and the traveling spray beam over the whole 1:200 tray
@@ -435,7 +446,7 @@ def weld_rows():
          f"root M {m_fl:.0f} N·m → {d6:.0f} N/mm vs {c6:.0f} N/mm, SF {sf6:.1f}"),
         ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm on 3 sides, 3mm bevel flush on the tray side",
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
-        ("WW8", "Wall cleat — back-plate + shelf", "5mm", "along the underside, and on top beside the long beam; none on top where the end beam lies. The long beam bears on the shelf, locked by an M6 screw (WF7)"),
+        ("WW8", "Wall cleat — back-plate + shelf", "5mm", "along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7)"),
         ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
         ("WW10", f"Cranked inner long beam — {k.RWK_CRANK_MITER_DEG:g}° miter butt joints at the 4 bends (right walkway)",
          "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),
@@ -573,7 +584,7 @@ def plate_schedule_md():
          "same bolt pattern; arm + gusset welded on", f"{N_STD_BRK} / {N_WIDE_BRK}"),
         ("Combined corner plate (interior + exterior pair)", f"{k.FP_CORNER_SEAT_PLATE_W + k.RWK_BEARER_W:.0f}×~271", f"{k.FP_CORNER_SEAT_PLATE_T + 2:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} corner",
          "shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall", "4"),
-        ("Wall cleat (back + ext + shelf)", "90×(bolt span)", "8", f"2× {fmt_dia(k.M12_CLR_D)} horizontal",
+        ("Wall cleat (back + ext + shelf)", f"{fmt_num(k.RWK_CLEAT_X[1] - k.RWK_CLEAT_X[0])} (back, shelf) / {k.RWK_CLEAT_EXT_W} (ext)×(bolt span)", "8", f"2× {fmt_dia(k.M12_CLR_D)} horizontal",
          "below-shelf + above-beam, clear of the beam edge", "2"),
         ("Transition bearing plate", f"{k.WALKWAY_TRANSITION_PLATE_W}×{k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T:.0f}", "5", f"4× M{k.WALKWAY_CLIP_SCREW_D} tapped through plate + arm wall",
          f"±{k.WALKWAY_JOINT_CLIP_X} X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step", "2"),
@@ -626,6 +637,7 @@ def full_report():
         corner_plate_check(),
         soffit_clearance_check(),
         crank_weld_check(),
+        cleat_check(),
         cross_refs(),
         # reuse the detailed IBC-frame blocks verbatim (single source):
         arm_notch_check(),

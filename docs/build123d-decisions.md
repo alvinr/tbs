@@ -82,7 +82,7 @@ Each has a before/after picture; the path is under *Details*.
 | 99 | E-stops: the drawings disagree on how they work, and solar and shore power stay on after one is pressed | Two push-to-make contacts side by side, with the two fuses the maker asks for; move both charge wires to the battery side of the contactor | Y |
 | 100a | 120V line, shore inlet to shore charger: not drawn, not listed | Fixed cable in boxes, not a cut extension cord | Y |
 | 100b | 120V line, inverter to cooler outlet: no ground wire, and drawn from the wrong end of the inverter | The same fixed cable, with a short plug-in cord at the inverter | Y |
-| 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Make this one beam from 1in square tube | Lets go back to the orginal position and remove ther leg off the plats on the left side to macth the right |
+| 101 | Right walkway, near end beam: 10mm off the wall, as agreed in 85 C, it meets four pipes | Built your way: the beam stays where it was, and the left wall plate is cut off at the long beam's face | Lets go back to the orginal position and remove ther leg off the plats on the left side to macth the right |
 | 102 | Film plane, lower left corner: it meets fan B's duct, so the left side swings less than the rails allow | Raise fan B 250mm, to 950mm above the floor; every angle the rails allow is then clear | Check the film plane frame, the slides are not the full extend of the clash in my view |
 | 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | Y |
 | 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | Leave in to TODO to revisit - it may be there already |
@@ -1341,7 +1341,11 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Recommendation:** (a). It is 143mm of tube, and nothing else changes. With 300 lb on its middle the tube bends at 26MPa, a tenth of what the steel takes. The deck still rests on 25mm of it.
 - **To buy for (a):** 143mm of 1 × 1 × 0.120in A500 or A513 steel square tube, 1 piece. Zoro sells [6ft for $38.59](https://www.zoro.com/zoro-select-carbonsteelsquaretube-6ft-l-1in-w-htsq11120-72/i/G914563353/). Decision 86 needs a short piece of the same tube, so one length does both.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/101-near-end-beam.png`
-- **Now:** the beam is as before, 7.9mm into the plate. Nothing changed.
+- **Now:** built your way. The beam is where it was. The left wall plate and its shelf end at the long beam's face, as the right-hand corner plate does; the far one is cut the same, so the two are mirror images.
+    - The plate is 70.8mm wide (it was 90mm). Both bolts stay where they were, 25.8mm from the cut edge.
+    - Strength with 300 lb on the shelf's tip: plate 2.4 times what it needs, shelf 4.3, weld 3.1.
+    - The plate outside the wall stays 90mm wide, so the wall is held as before.
+    - The Blue trunk's elbow is still the nearest pipe, 2.55mm from the beam; the other three are 8mm away.
 
 ### 102. Film plane: the lower left corner meets fan B
 
@@ -1483,7 +1487,7 @@ The fixes belong on `tidy-up`.
 | E70 | Electrical plywood | **Fixed.** It is sheet E everywhere. Was: called sheet D in some places and sheet E in others |
 | E71 | Walkway load check (`walkway_load.py:58`) | **Fixed with decision 50.** The grating is checked for a 245–300mm span. Between the near and far brackets it spans about 457mm; the safety factor quoted does not cover that |
 | E72 | `tbs_constants.py:1348` | **Fixed with decision 52.** Says the panel swing reaches X1395 at the near wall; the swing check finds the cooler's height clear from X1240 |
-| E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved. The end beam: decision 101 |
+| E73 | Right walkway, near end | The near end beam cuts 2,060mm³ into its wall-cleat plate, and the corner plate overlaps the first right bracket plate by 23mm³. Both were there before the brackets moved. **The end beam fixed with decision 101** |
 | E74 | `parts.py`, J5 screw | **Fixed with decision 22.** Said the 10mm screw ends flush with the frame; it stands 1.0mm past it |
 | E75 | `check_swing_sweep.py:35` | The swing check skips every part with TL or BL in its name, so the left film rails' wall seats and the left film corners were never tested. `src/cad/sweep.py` tests them: clear, 8.9mm at the closest |
 | E76 | `generate_electrical_model.py`, pull-switch loop | **Fixed.** The cable stands 6.5mm off the wall, its true half-width plus the clip's strap. Was: The cable up the wall at X2160 is drawn 4mm off the wall, so its two clips sit 3mm in the wall sheet. It needs 7mm. Goes with the electrical system |

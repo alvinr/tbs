@@ -3605,6 +3605,10 @@ FP_BR_PLATE_WALL_BOLTS = 4
 WF3_WALL_BOLTS = 2 * (RWK_CLEAT_WALL_BOLTS + FP_BR_PLATE_WALL_BOLTS)   # = 12
 RWK_BEARER_W = 50.8                                    # 2in — long-beam width in X (2×1in section)
 RWK_BEARER_XS = (RWK_X_L, RWK_X_R - RWK_BEARER_W)      # long-beam left edges
+RWK_CLEAT_CX = RWK_X_L + int(RWK_BEARER_W) // 2        # 4354 — wall cleat: its two wall bolts, under the inner beam's middle
+RWK_CLEAT_EXT_W = 90                                   # outside plate, centered on the bolts (mm)
+RWK_CLEAT_X = (RWK_CLEAT_CX - RWK_CLEAT_EXT_W / 2, RWK_X_L + RWK_BEARER_W)   # 4309–4379.8 — inside plate + shelf: end at the inner beam's face, clear of the end beam
+assert RWK_CLEAT_X[1] - RWK_CLEAT_CX >= 1.5 * 12, "wall cleat: M12 too near the cut edge"
 RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.5mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).
 RWK_X_UP = IBC_COL_X - 20                              # 4673 — deep-box FRONT upright (= cp.FRONT_X); reconciled from the stale +60/4734 portal (flag 4)
 RWK_UP_YDS = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)   # 1046, 1266

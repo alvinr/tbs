@@ -623,10 +623,11 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     piy = wall_yd if din > 0 else wall_yd - bt
     poy = -WALL_T - bt if din > 0 else C_WID + WALL_T
     shelf_y = wall_yd if din > 0 else wall_yd - 55
+    x0, w = x + k.RWK_CLEAT_X[0] - k.RWK_CLEAT_CX, k.RWK_CLEAT_X[1] - k.RWK_CLEAT_X[0]
     out = [
-        ruby_box(f"RWk wall cleat plate ({tag})", x - 45, piy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
-        ruby_box(f"RWk wall cleat ext plate ({tag})", x - 45, poy, pz0, 90, bt, pz1 - pz0, color=C_STEEL),
-        ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - st, 90, 55, st, color=C_STEEL),
+        ruby_box(f"RWk wall cleat plate ({tag})", x0, piy, pz0, w, bt, pz1 - pz0, color=C_STEEL),
+        ruby_box(f"RWk wall cleat ext plate ({tag})", x - k.RWK_CLEAT_EXT_W / 2, poy, pz0, k.RWK_CLEAT_EXT_W, bt, pz1 - pz0, color=C_STEEL),
+        ruby_box(f"RWk wall cleat shelf ({tag})", x0, shelf_y, shelf_top - st, w, 55, st, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + bt
     wall_bz = (bolt_lo, bolt_hi)                             # 2 HORIZONTAL M12 wall bolts (WF3), both CLEAR of the beam

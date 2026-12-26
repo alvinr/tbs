@@ -39,13 +39,13 @@ Each has a before/after picture; the path is under *Details*.
 | 56 | Cargo doors (from 37): how far back should they fold? | Near door held about 20° off the wall, far door right back | I think we have to move the cooler duct so that the cargo doors can swing back to the container wall, since they have a secure fixing on that wall|
 | 57 | Electrical backboard to the wall (from 43): how to fix it? | Onto the flats, 18mm further in; 8 weld studs | Y |
 | 58 | Side lips to the backboard (from 43): how to fix it? | 8 screws per lip, from the back | Y |
-| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | 4 bolts each, from the front | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket|
+| 59 | Fascia and MPPT cross-member to the lips (from 43): how to fix it? | Cross-member built your way. **One question left: fascia clips (A) in the front corners, all screws turned from the room, or (B) behind it? I recommend A** | have the screws go through the L bracjet into the wood (not through the wood into the bracket) - check clearance for the pan heads on the L bracket|
 | 60 | Battery shelf (from 43): how to fix it? | Steel angle under two edges | Y |
 | 61 | Battery packs (from 43): how to fix it? | One cam strap round each | Y |
 | 62 | Inverter (from 43): how to fix it? | Its own four feet, 4 screws | Y |
 | 63 | Battery contactor (from 43): how to fix it? | On an 18mm block, 4 × M6 | Y |
 | 64 | Solar controller (MPPT) (from 43): how to fix it? | 4 screws into the cross-member | Y |
-| 65 | Four battery switches (pumps, inverter, PV, main) (from 43): how to fix it? | Set into the fascia, 4 screws each | Y - but the sectional diagram you showed has the screws off the switch, so check the spec of the switch|
+| 65 | Four battery switches (pumps, inverter, PV, main) (from 43): how to fix it? | Set into the fascia, 4 #10 screws each (was #8) | Y - but the sectional diagram you showed has the screws off the switch, so check the spec of the switch|
 | 66 | Fuse box (IP65) (from 43): how to fix it? | Back to the board on washers, 4 × M6. Its place and cables are now part of 94 | Y |
 | 67 | Upper spine to the rear panel (from 43): how to fix it? | 3 cleats, screwed | Y - but we have to check the spacing so the screws don't clash as you have shown |
 | 68 | Lower and mouth spine cleats (from 43): how to fix it? | 4 screws per cleat | Y - but we have to check the spacing so the screws don't clash as you have shown |
@@ -53,9 +53,9 @@ Each has a before/after picture; the path is under *Details*.
 | 70 | Power-panel cover hood (from 43): how to fix it? | 4 lengths of M6 rod, welded on | maybe - does it need to be welded, or can it be just bolted through? |
 | 71 | Shelf wall plates: welds (from 43): how to fix it? | 3mm fillets on the flats only | Y |
 | 72 | Fan duct to its wall flange, both fans (from 43): how to fix it? | Turned-out edge, 8 M4 screws per fan | Y - but the bolt has to secure through the plate bewlo it not just the flange? |
-| 73 | Hinged panel: inside center skin (from 43): how to fix it? | 42 rivets and a sealant bead | Y - however, the rivet was not shown closed, assume it will be |
-| 74 | E-stop link and the two solar cables: they run through each other's clip blocks | Solar − moves down under the hood; the E-stop link drops 15mm |  |
-| 75 | Fan A's cable: runs into the backboard's top edge and a clip block | Stop it 10mm above the board; move one clip |  |
+| 73 | Hinged panel: inside center skin (from 43): how to fix it? | Built with 42 rivets and a sealant bead, rivets drawn closed. **One question left: OK with the top 8 rivets 66mm lower, into the drum cage's rail? I recommend yes** | Y - however, the rivet was not shown closed, assume it will be |
+| 74 | E-stop link and the two solar cables: they run through each other's clip blocks | Solar − moves down under the hood; the E-stop link comes up beside the solar charger and in at the hood's open bottom |  |
+| 75 | Fan A's cable: runs into the backboard's top edge and a clip block | It comes down inside the cable riser; no clip moves |  |
 | 76 | Walkway arm back plates: 7mm into the lower tote pallets | Cut them 2in wide, flush with the post |  |
 | 77 | Upper near board's lower brackets: 5mm into the Blue #1 pallet | Move the pair up 175mm |  |
 | 78 | Slot strip (from 55): runs 4mm over the transport eye | Notch its lower edge round the eye |  |
@@ -76,6 +76,7 @@ Each has a before/after picture; the path is under *Details*.
 | 93 | Solar cables: drawn straight through the cooler where it stands outside | Lead them round the cooler on the power panel's side |  |
 | 94 | Fuse box, with 66 and E90: glands do not fit, and the thick cables are drawn with bends they cannot make | Keep the box and its glands: move it 45mm left and 15mm up, rearrange the inside, bring the cables in from below. It stays IP65 |  |
 | 95 | Power panel: no part joins the three solar + cables, nor the three − cables | Two small covered busbars, Blue Sea 2314 |  |
+| 96 | Main fuse and battery contactor (E92): the copper bar between them cannot be fitted | Put the main fuse on the battery + post, as the reports say; the contactor stays, a cable replaces the bar |  |
 
 ### Adopting build123d
 
@@ -670,11 +671,15 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 65. Four battery switches (pumps, inverter, PV, main)
 
+- **Changed since your answer:** #10 screws instead of #8, checked against the switch's data sheet as you asked.
 - **Problem:** They are drawn 46mm proud. That matches Blue Sea's front-panel mounting, which needs a Ø67 hole, but the fascia only has small cable holes.
+- **Your point about the screws:** the data sheet puts them in the switch's own corners, on 55.25mm centers, just outside the round hole. My earlier section was cut straight through the middle, where there are no screws. The new picture is cut corner to corner.
 - **Choices:** (a) as proposed; (b) on the surface: no big holes, but the switches stand 64mm proud.
-- **Recommendation:** (a). Cut a Ø67 hole for each switch and fix it with 4 #8 × 1in flat-head screws (`wood-screw-8x1`) and finishing washers on 55.25mm centers, 16 in all.
-- **Load:** Hand loads only. Blue Sea calls for #10 screws; #8 is a little smaller and already in the list.
-- **To buy:** None: 20 of the 100 screws used. The finishing washers are shared with the pump feet.
+- **Recommendation:** (a). Cut a Ø67 hole for each switch and fix it with 4 #10 screws, 16 in all. Drill pilot holes: only 3mm of wood is left between each screw and the round hole.
+- **To buy:** 16 of #10 × 1in Phillips pan-head (rounded-head) wood screws, zinc, head no wider than 9.5mm. None in the list is a #10 wood screw. McMaster's [No. 10 wood screws](https://www.mcmaster.com/products/wood-screws/screw-size~no-10/) page has the size; I can't read part numbers there, so please send the one you pick.
+- **Measure first:** the data sheet does not give the thickness of the switch's front flange at the screw hole. Scaled from its drawing it is about 12mm, which makes 1in right: 13mm of the screw goes into the 18mm fascia. If you measure under 8mm, use 3/4in; over 14mm, use 1-1/4in. Check too that the hole is flat and not countersunk.
+- **Load:** Hand loads only.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/65-battery-switch-screws.png`
 - **Now:** nothing changed yet. Your Y stands; it gets built together with 94, because the large holes need today's cables moved first.
 
 ### 66. Fuse box (IP65)
@@ -752,20 +757,26 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 74. E-stop link and the two solar cables above the power panel
 
+- **Changed for 94:** the E-stop link now comes up on the right of the fuse box, so it no longer crosses above the board or needs a hole in the hood. Solar − is as before.
 - **Problem:** The three cables run one in front of the other at the same height, so a clip block reaching the wall for one cuts through the cable behind it. Three cable-and-block overlaps, and two where a cable runs through another's clip.
 - **Since when:** before the power panel moved. The cables were already stacked; the blocks came with the clips on 2026-12-22.
 - **Choices:** (a) as proposed; (b) one long block shared by all three cables at one depth: the space under the 120V outlet is too low for three clips.
-- **Recommendation:** (a). Solar − drops out of the hood's open bottom and runs along the wall at height 1,770mm. The E-stop link runs at 1,860mm, so its blocks fit under solar +. The hood's hole for the link moves with it. Solar + stays.
+- **Recommendation:** (a). Solar − drops out of the hood's open bottom and runs along the wall at height 1,770mm. The E-stop link comes up beside the solar charger, passes in front of solar −, and goes in at the hood's open bottom to the E-stop at height 1,860mm. Solar + stays. The hood's side then needs one hole instead of three.
+- **Checked:** the new routes, their clip blocks and 94's 120V line, against every part there. Nothing touches; the tightest gap is 4mm, to the 120V line.
+- **If you say no to 94:** the earlier version stands, with the link crossing above the board at 1,860mm.
 - **To buy:** None expected.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/74-estop-solar-cables.png`
 - **Now:** nothing changed yet.
 
 ### 75. Fan A's cable at the electrical backboard
 
-- **Problem:** The cable comes down flat on the wall. It ends 12mm inside the backboard's top edge, and passes through the block of a solar + clip at height 1,908mm.
-- **Since when:** both came with decision 57, which brought the board and the panel's cables 18mm into the room.
-- **Choices:** (a) as proposed; (b) step the cable out in front of the board.
-- **Recommendation:** (a). Stop the cable 10mm above the board, where it joins the riser trunk, and move the solar + clip 90mm toward the cooler.
+- **Changed:** 94 does not touch this cable, but the recheck showed my first proposal was wrong. It said the cable joins the riser trunk at the board's top; it is drawn 146mm to the left of it.
+- **Problem:** In the build-order model the cable comes down flat on the wall, runs 12mm into the backboard's top edge, and passes through the block of a solar + clip at height 1,908mm.
+- **Real or drawing:** Drawing. The electrical model has the same cable (circuit A) coming down inside the riser with the other ceiling cables.
+- **Choices:** (a) as proposed; (b) keep a second route on the wall, stopped 10mm above the board, and move the clip 90mm.
+- **Recommendation:** (a). The cable goes down inside the riser and no clip moves. In step 1.5 it is run to the ceiling trunk above the riser and left coiled there, with about 1.5m spare. It goes down in phase 4, when the board and riser are up. Step 1.5 of the construction report gets that wording.
 - **To buy:** None.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/75-fan-a-cable.png`
 - **Now:** nothing changed yet.
 
 ### 76. Walkway arm back plates against the lower totes
@@ -1093,6 +1104,7 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **If you prefer (a):** the safety report's hazard 2, corroded connections, would rest on the closed box, a bead of sealant at every hole, tinned wire and ends, and grease on the terminals. The report already counts the box as covering the clean side only; the pumps in the wet zone have their own sealed connectors. Its "IP65 distribution enclosure" line would have to change.
 - **What changes in 63, 65 and 66:** 63 and 65 keep your Y as written and are built together with this. 66 keeps its fixing; its place and cable routes are replaced. 74 and 75 deal with the same E-stop and solar cables further up, so I recheck them against the new routes before building.
 - **Found on the way:** the copper bar between the contactor and the main fuse cannot be fitted as drawn (E92), and the solar charger's battery − wire is missing from the drawings (E93).
+- **With 96:** the main fuse moves to the battery, so the table's second cable runs from the contactor to the main switch, at 112mm, and battery + to contactor bends at 83mm. Nothing else here changes.
 - **To buy:** four 20mm spacers and two longer M5 screws for the + busbar.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/94-fuse-box-and-cables.png`
 - **Now:** nothing changed.
@@ -1122,6 +1134,36 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Still open:** the busbar's height is not published in what I could read, though 88mm is ample. Its four M5 mounting screws go through the outside plate and need sealing washers.
 - **To buy:** two busbars, price to confirm; four M5 screws, nuts and sealing washers; eight ring ends from the 25-pack in the list (`ring-term-8-12awg`), once its count is checked.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/95-solar-joining-part.png`
+- **Now:** nothing changed.
+
+### 96. Main fuse and battery contactor
+
+- **Problem:** The copper bar runs from the contactor's top up to the main fuse. The contactor's drawing has both studs at the bottom, so there is nothing at the top to bolt it to.
+- **Also wrong:** the electrical report and the safety report put this fuse on the battery + post, within 180mm of it. The drawings leave about 480mm of cable, the contactor and the bar without a fuse.
+- **Real or drawing:** Real: it cannot be built as drawn.
+- **Bend limit:** as in 94: 78mm least, 116mm preferred.
+
+| | (a) Turn the contactor over, fuse on its stud | (b) Fuse under the contactor, on its stud | (c) Cable instead of the bar | (d) Fuse on the battery + post |
+|---|---|---|---|---|
+| Cable with no fuse | about 595mm | about 480mm | about 830mm | none |
+| Battery + to contactor, bend | 108mm | 90mm | 90mm | 83mm |
+| Next thick cable, bend | 113mm | 106mm | 74mm, fails | 112mm |
+| Data sheet allows it | It shows studs down only; the maker's instructions name no direction | Yes, as drawn | Yes, as drawn | Yes, as drawn |
+| 63's block and screws | Same block; screws move about 5mm | No change | No change | No change |
+| Second battery | No change | No change | No change | Fits; its shelf gets a slot |
+| Changing the fuse | Easy, from the front | Easy, from the front | Easy, but a cable loop hangs in front of the contactor | Harder: 180mm in, under the shelf, or from above through the slot |
+
+- **Sources:** [contactor instructions, same series and body](https://productimageserver.com/literature/ownersManual/53464OM.pdf); [fuse holder, made to sit on a battery post, switch or busbar](https://www.bluesea.com/products/5191/MRBF_Terminal_Fuse_Block_-_30_to_300A).
+- **Recommendation:** (d). It is the only one that leaves no cable without a fuse, and it is what both reports already promise. A main fuse is rarely changed, so harder access is a fair price.
+- **What changes with (d):**
+    - The fuse holder bolts to the battery + post, turned 45° toward the room so it clears the shelf's two brackets by 5mm.
+    - A 50 × 100mm slot in the battery shelf above it lets the nut, cable end and fuse lift off. The second battery still rests on the shelf all round the slot.
+    - The battery + cable runs from the fuse to the contactor. A second thick cable runs from the contactor to the main switch, clear of the contactor's front and its manual lever.
+    - The copper bar goes, and the space above the contactor is free.
+- **Checked:** the three thick cables together, against the board's parts and 94's moved cables. Nothing touches; the tightest gaps are about 2mm, to the shelf and the fascia. The fuse's stud ends 5mm below the shelf.
+- **Measure on delivery:** how far the battery's posts stand above or below its top, and the height of the fuse holder's cap. Neither maker's sheet gives them.
+- **To buy:** nothing. The copper bar (`contactor-mrbf-link`, $7.44) comes off the list. The cable ends stay the same six.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/96-main-fuse-contactor.png`
 - **Now:** nothing changed.
 
 ## Errors found in today's drawings and models
@@ -1224,7 +1266,7 @@ The fixes belong on `tidy-up`.
 | E89 | Solar + cable, power panel to the switch | Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable |
 | E90 | All four thick (2/0) battery cables | Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that; similar cable needs 78 to 116mm.** New routes for all four: decision 94 |
 | E91 | Pump wires C1 and C2, fuse box to the pump switch | Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
-| E92 | Copper bar, battery contactor to main fuse | Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** Either the contactor turns upside down or the fuse moves; I bring options after 94. If it turns over, the battery + cable's 82mm bend needs a new check |
+| E92 | Copper bar, battery contactor to main fuse | Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** The reports also put this fuse on the battery post, not up there: decision 96 |
 | E93 | Solar charger, battery − wire | In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
 
 ## What is done

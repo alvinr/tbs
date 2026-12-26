@@ -72,7 +72,7 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 | Configuration | 3 panels in parallel (~31V, ~20.6A combined Isc) into the Victron MPPT 100/50 — the 24V-class panels keep the MPPT's start-up headroom over the battery in desert heat |
 | Mounting | One Renogy 50in tilt-mount kit per panel on a ground base, 30° from horizontal; array right edge at X=2,350 (clear of the pinhole), running to the door end |
 | Orientation | Due south (azimuth 180°) |
-| Cable | 10 AWG PV cable, MC4 connectors |
+| Cable | 10 AWG PV cable, MC4 connectors: a + and a − cable for each panel, 4.3, 3.6 and 3.5m long, led round the pinhole side of the evaporative cooler and up the wall to the power panel |
 | String fuses | 15A in-line MC4 fuse on each panel's + lead (the panel's max series fuse is 15A; 3 strings in parallel can back-feed a fault ~17A) — the strings stay separate to the wall on 3 MC4 bulkhead pairs |
 | **PV disconnect** | **Blue Sea 6006 DC battery switch (300 A / 48 V DC — sized against the array's ~21 A / ~37 V, since the panels are 3× parallel 24V-class, not a high-voltage string), readily accessible at the power panel** — isolates the array from the MPPT for service/fault ([NEC 690.13](https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70)). MC4 connectors are **not** load-break rated, and the external E-stop kills only the battery side — this kills the charge side |
 | Wall entry | Via the external power-panel enclosure (§5.4) — the PV cables join the single sealed wall-bundle penetration |
@@ -141,14 +141,15 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 | Box | Mild-steel recessed pan: 3mm face plate 17mm inside the wall's inner face, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate, on 4 M6 rods bolted through it: a cap nut on a bonded sealing washer outside, a washer + nyloc nut at the plate and at the hood |
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
 | Shore power | 1 × NEMA 5-15P weatherproof flanged inlet (male) |
-| Cooler output | 1 × NEMA 5-15R weatherproof duplex + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6) |
+| Solar joining | Inside the hood, 2 × [Blue Sea 2314](https://www.bluesea.com/products/2314/Common_100A_Mini_BusBar_-_5_Gang_with_Cover) covered busbars, 100A / 48V DC: three pigtails and one 10 AWG feed on each, + to the PV disconnect and − to the MPPT. The panels in parallel give 20.6A at 41V at most (−10°C) |
+| Cooler output | 1 × NEMA 5-15R weatherproof duplex on its side + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6). The cover comes off for transport and a foam-faced travel plate goes on |
 | Emergency stop | 1 × exterior red E-stop push button, McMaster 6741K41 (kills the battery contactor from outside, §7.5) |
 | Wall seal | Flange welded to the crests; a 3mm steel closure, cut to the valley profile, welded into each valley the flange bridges at its outer edge; a [Sikaflex-1a](https://www.mcmaster.com/6937T93/) bead along every weld toe — all steel, **water-tight AND light-tight** |
 | PV disconnect | **On the EP fascia** (Blue Sea 6006, switch 2 in the switch row) — *not* on this box |
 | Location | Pinhole wall, X ≈ 1,528–1,868mm (between the cooler's light-trap box and the EP) |
 | Approximate cost | <!-- BEGIN parts:cost:power-panel-box+power-panel-flashing -->$70–130<!-- END parts:cost:power-panel-box+power-panel-flashing --> (fab pan + hood <!-- BEGIN parts:cost:power-panel-box -->$70–120<!-- END parts:cost:power-panel-box --> + closures and sealant bead <!-- BEGIN parts:cost:power-panel-flashing -->$0–10<!-- END parts:cost:power-panel-flashing -->) |
 
-All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests, with a steel closure welded into each valley it bridges and a polyurethane bead at the weld toes**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
+All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. In transport the deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The cooler outlet's cover is 78mm deep and stands about 31mm past the skin, so it is fitted only on site; the travel plate takes its place on the same two screws. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests, with a steel closure welded into each valley it bridges and a polyurethane bead at the weld toes**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the solar busbars → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
 
 ![External Power Panel — Sheet 6: arrangement, wall section, wiring](assets/electrical-sheet6.png)
 
@@ -300,8 +301,8 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
   button on the EP face inside** (so an operator already in the container kills it without
   going out to the panel). Pressing either opens the contactor and cuts the battery
   off. Solar and shore charging still feed the busbar until fascia switch 2 is off and the shore
-  cord is out (§7.7). The magnetic latch holds the contactor open at **zero standby current**; reset
-  is at the contactor's manual lever. A low-current 2 × 12 AWG control loop (both buttons in
+  cord is out (§7.7). The magnetic latch holds the contactor open at **zero standby current**; to
+  reset, find the cause, release both buttons, then push the contactor's knob in until it latches. A low-current 2 × 12 AWG control loop (both buttons in
   parallel) runs to the contactor, the exterior leg penetrating the pinhole wall through a
   sealed gland.
 - **Battery main disconnect switch** (Blue Sea m-Series 300A) between the contactor and
@@ -394,7 +395,7 @@ alone does not make the panel dead: the battery, the solar charger and the shore
 9. Before touching anything behind it, **check with the meter** both studs of all four switches and the E-stop's terminals, each against the (−) busbar: 0V.
    Then try the meter on the battery posts once more.
 
-To put it back: main feed tight, fascia and fuse box closed, main fuse and its cable on, cable tie off and the contactor's knob back to REMOTE and pushed in,
+To put it back: main feed tight, fascia and fuse box closed, main fuse and its cable on, both E-stops released, cable tie off, the contactor's knob back to REMOTE and pushed in until it latches,
 solar leads in, then [Operating Manual §1.5](operating-manual.md) from step 1.5.7. Plug the shore cord in last.
 
 ## 8. Parts List
@@ -410,10 +411,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,573<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,629<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,051<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,107<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
@@ -450,8 +451,8 @@ Shop drawings for the external power panel (§5.4), the one fabricated part of t
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts and the hood-rod holes, each located X + Y from the lower-left datum |
-| 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls and hood pieces; section of the pan through the corrugated wall (flange welded to the crests, valley closures); tolerances, material and finish |
+| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts, the duplex's two tapped holes, the solar busbars' screw holes and the hood-rod holes, each located X + Y from the lower-left datum |
+| 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls, hood pieces and the cooler outlet's travel plate; section of the pan through the corrugated wall (flange welded to the crests, valley closures); tolerances, material and finish |
 
 ![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
 

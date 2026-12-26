@@ -39,7 +39,7 @@ IGNORE = [
 ]
 EXCLUDE = {
     "construction": [
-        (r"^solar panel |^tilt frame |^pv cord ", "solar array — owner exclusion 2026-12-23"),
+        (r"^solar panel |^tilt frame |^pv cable ", "solar array — owner exclusion 2026-12-23"),
         (r"top cap flex jumper$|^cct c feed \(ep master sw", "construction splits the run across its build steps (renamed pieces)"),
         (r"^circuit [ab] \((exhaust|intake) fan\)|^circuit [ab] p-clip$", "construction draws the fan feeds as ov.fan_wiring conduit (by design)"),
     ],

@@ -1420,7 +1420,7 @@ PWR_PANEL_Z = 1830   # face plate bottom Z (mm) — exterior; kept here (no beam
 PWR_PANEL_D = 3      # face plate thickness (mm) — fabricated steel plate carrying the devices
 # The panel is a RECESSED steel pan so nothing projects past the ISO shipping envelope: the face plate sits just
 # inside the room, four pan walls run from its edge out through the wall to the skin, and a flange laps the skin.
-PWR_PANEL_PROUD    = 42    # deepest device proud of the face plate's exterior side: the NEMA inlet's weatherproof cover
+PWR_PANEL_PROUD    = 42    # deepest device proud of the face plate's exterior side in transport: the NEMA inlet's weatherproof cover (the cooler outlet's cover comes off)
 PWR_PANEL_SKIN_CLR = 5     # that cover stops this far inside the wall's outer skin
 PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 17 — face plate EXTERIOR surface (Y; +Y = into the room)
 PWR_PANEL_SHROUD_T = 3     # pan wall thickness (mm), welded round the face plate's edge
@@ -1458,12 +1458,37 @@ ESTOP_HOLE_D = 22.3                 # standard 22mm operator cutout
 ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T = 44, 70, 3   # interior E-stop's steel plate over a window in the 18mm EP fascia
                                     # (a 22mm operator clamps ≤6mm; the exterior one mounts in the 3mm face plate)
 ESTOP_WINDOW_W, ESTOP_WINDOW_H = ESTOP_BODY_W + 4, ESTOP_BODY_H + 4   # fascia window the body passes through
-PP_INLET    = (195, 138, 55, 45)    # shore-inlet cutout: left, bottom, w, h — its cover top sits ~57mm below the plate top
+PP_INLET    = (218.5, 171, 55, 45)  # shore-inlet cutout: left, bottom, w, h
 PP_INLET_COVER = (72, 57)           # shore-inlet weatherproof cover, w × h (centered on the inlet)
-PP_DUPLEX_COVER = (58, 72)          # duplex in-use cover, w × h (centered on the outlet)
-PP_COVER_GAP = 25                   # clear gap between the two covers (inlet above, outlet below)
-PP_DUPLEX   = (227, PP_INLET[1] + PP_INLET[3] / 2 - PP_INLET_COVER[1] / 2 - PP_COVER_GAP - PP_DUPLEX_COVER[1] / 2,
-               46, 84)              # 1-gang duplex cutout: CENTER x, y (71), w, h
+# Cooler outlet, lying on its side: Leviton W5320 (eng-specs/w5320-dimensional-drawing-RS-en-leviton.pdf). Its strap lies on the plate's
+# outside over a gasket; its two #6-32 screws, which hold the in-use cover too, are tapped into the plate either side of the opening.
+OUTLET_L, OUTLET_W, OUTLET_D = 67.3, 33.6, 25.4      # body: along the strap, across it, overall depth
+OUTLET_TERM_W, OUTLET_FACE = 40.4, 5.2               # over the terminal screws · faces proud of the strap
+OUTLET_STRAP_L, OUTLET_STRAP_W, OUTLET_STRAP_T = 106.7, 33.3, 1.3   # strap (thickness scaled from the drawing)
+OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP = 83, 2.7       # its #6-32 mounting screws · tap drill
+OUTLET_GASKET = (120, 56, 2.4)                       # neoprene gasket under the strap, w × h × thickness, cut close round the body
+PP_DUPLEX   = (246, 79, 70, 43)     # its opening: CENTER x, y, w, h — passes the terminals, leaves steel for the two screws
+# Leviton 5981-UCL in-use cover, horizontal (dealer sizes 5.38 × 5.56 × 3.08in). It stands past the wall skin, so it comes off for
+# transport and a gasketed blank plate of the same outline goes on in its place.
+PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_DUPLEX_COVER_T = (136.7, 141.2), 78.2, 3   # w × h · depth · wall (assumed)
+PP_BLANK_T, PP_BLANK_GAP, PP_BLANK_FOAM_T, PP_BLANK_FOAM_W, PP_BLANK_HOLE = PWR_PANEL_COVER_T, 14, 3 / 4 * 25.4, 12.7, 4   # hood-sheet offcut · its height off the plate = the foam squeezed · foam strip as bought, slit width · #6-32 clearance
+PP_COVER_GAP = 15                   # clear gap between the two covers (inlet above, outlet below)
+assert PP_INLET[1] + PP_INLET[3] / 2 - PP_INLET_COVER[1] / 2 - PP_DUPLEX[1] - PP_DUPLEX_COVER[1] / 2 >= PP_COVER_GAP, "inlet and outlet covers too close"
+assert PWR_PANEL_FACE_Y - PP_BLANK_GAP - PP_BLANK_T - 5 > -WALL_T, "blank plate or its screw heads proud of the wall skin"
+# Solar joining busbars, on the plate's inner face: Blue Sea 2314 with cover (eng-specs/2314.jpg), one for + and one for −, upright.
+PV_BUS_L, PV_BUS_W, PV_BUS_H, PV_BUS_TERM = 106.68, 22.86, 31.75, 15.88   # base · overall height with the cover · terminal level
+PV_BUS_PITCH, PV_BUS_STUD, PV_BUS_MOUNT = 10.41, 64.77, 90.49             # #8-32 screws (5) · #10-32 studs · M5 mounting holes
+PP_PV_BUS = ((15, 120.35), (106, 148))   # + / − busbar centers: beside the sockets; the − one stands up so its cables clear the E-stop body
+PV_BUS_BOLT_HOLE = 5.5
+PV_BUS_BASE_H, PV_BUS_BODY_L, PV_BUS_COVER_L, PV_BUS_COVER_T = 5, 79, 83, 6   # base flange, raised body and cover, scaled from the drawing
+PV_PIGTAIL_SCREW = ((1, 2, 4), (1, 2, 3))   # busbar #8 screw taken by the PV1, PV2, PV3 pigtails, on the + and the − busbar (0 = the feed)
+RING8_D = 0.38 * 25.4               # #8 ring terminal's ring (7113K459)
+# Solar cable, 10 AWG: conductor 3.02 + 2 × (0.85 insulation + 1.08 sheath), Renogy's published 10 AWG figures.
+PV_CABLE_OD = 6.9
+PV_CABLE_HOLE = 13                  # its two holes through the 18mm MPPT cross-member
+PV_HOOD_HOLE = 11                   # its hole in the hood's side, lined with a rubber grommet from the assortment
+PV_HOOD_HOLE_YD, PV_HOOD_HOLE_UP = 32, 44   # that hole: distance off the wall's inner face, height above the hood's bottom edge
+PV_PLUG_D, PV_PLUG_L = 19, 45       # cable plug in a bulkhead socket: assumed, no size published (docs/build-checkpoints.md)
 
 # ── Pinhole wall face (Y = 0, shadow-free) ────────────────────────────────────
 EP_X       = 1829    # electrical panel/column left edge X (mm). The column right edge (EP_X + EP_COL_W = 2229)
@@ -1527,6 +1552,10 @@ SOLAR_ARRAY_X_R = 2350   # array right edge X (mm) — held clear of the pinhole
 SOLAR_ARRAY_X  = SOLAR_ARRAY_X_R - (SOLAR_N * SOLAR_PANEL_W + (SOLAR_N - 1) * SOLAR_GAP)   # −2 — left edge, at the door end
 SOLAR_ARRAY_YD = -900    # array near-edge stand-off from the pinhole wall (mm, exterior)
 SOLAR_ARRAY_Z  = 0       # array base on the ground
+# The six cables, a + and − pair per panel, go along the ground to the power panel's side of the cooler, then up the wall.
+SOLAR_CABLE_X, SOLAR_CABLE_PITCH = 1640, 22   # first pair beside the cooler (56mm off it) · pair to pair
+SOLAR_CABLE_TURN_YD, SOLAR_CABLE_WALL_YD = -400, -80   # they turn toward the wall in front of the cooler · their line up the wall
+SOLAR_CABLE_CUT = (4.3, 3.6, 3.5)             # cut length (m) for panels 1, 2, 3: + and − alike
 # Transport stowage: the 3 panels stand on their long edge on the near-walkway deck in front of the pinhole-wall filter
 # skid, leaning against two timber REST RAILS fixed to the skid's ply backing (so the glass never touches the pipes), foam
 # between panels, end chocks on the deck, straps round the rails + stack and down to the walkway cantilever arms.

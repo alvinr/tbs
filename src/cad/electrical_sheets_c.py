@@ -114,7 +114,7 @@ def sheet2():
     v.lead(em._FANB_BOX_X, 40, x + 2, py(-330), "Fan B wall box + coiled cord\nto the fan (Cct B)", color=em.CCT["B"][0])
     v.lead(1000, -300, px(-100), py(-620), f"EVAP COOLER (E): 120V AC, {t.EVAP_COOLER_W_AC}W via the\ninverter, outside, on the duct at X{fmt_num(t.EVAP_DUCT_X)}", color=TEAL)
     v.lead(1480, -28, px(1900), py(-230), "EXTERNAL POWER PANEL: 3× MC4,\nshore inlet, cooler outlet, E-stop;\na pan through the wall", color="#806030")
-    v.lead(1195, -500, px(1900), py(-560), "PV cable 10 AWG, MC4 ends,\nto the external power panel", color=GREEN)
+    v.lead(1215, -500, px(1900), py(-560), "PV cable 10 AWG, MC4 ends,\nto the external power panel", color=GREEN)
     v.lead(SWITCH_X[0], 115, px(640), py(520), "PULL-CORD SWITCHES\nD = safelight, F = white", color="#50508A", bbox=S.td.LBL_BG)
     v.lead(2160, 90, px(1600), py(960), "ELECTRICAL PANEL (EP):\nMPPT + fuse block", color="#806000", bbox=S.td.LBL_BG)
     v.lead(1880, 190, px(1180), py(740), "BATTERY BANK (BAT): 1×100Ah\nLiFePO4 + 2nd-pack slot", color=PURPLE, bbox=S.td.LBL_BG)

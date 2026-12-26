@@ -38,7 +38,7 @@ PX, PZ, PW, PH = t.PWR_PANEL_X, t.PWR_PANEL_Z, t.PWR_PANEL_W, t.PWR_PANEL_H
 FT, WT, HT, FL = t.PWR_PANEL_D, t.PWR_PANEL_SHROUD_T, t.PWR_PANEL_COVER_T, t.PWR_PANEL_FLANGE
 FACE_Y, SKIN, HOOD_D = t.PWR_PANEL_FACE_Y, -t.WALL_T, t.PWR_PANEL_COVER_D
 IN_Y = FACE_Y + FT                                           # the face plate's inner surface
-MC4_HOLE, DUPLEX = 17, (46, 84)                              # MC4 bulkhead hole · 1-gang duplex cut-out, width × height
+MC4_HOLE, DUPLEX = 17, t.PP_DUPLEX[2:]                       # MC4 bulkhead hole · the cooler outlet's opening, width × height
 STUD_IN, STUD_D = t.PWR_HOOD_ROD_IN, t.PWR_HOOD_ROD_HOLE     # hood rods from the plate's edges · their hole
 CLOSURE = t.PWR_PANEL_CLOSURE_T
 CUT = (PX - WT, PX + PW + WT, PZ - WT, PZ + PH + WT)         # the opening in the wall: the pan's outside
@@ -206,7 +206,9 @@ def openings():
     ix, iy, iw, ih = t.PP_INLET
     dx, dy = t.PP_DUPLEX[:2]
     return ([(x, y, MC4_HOLE) for x in t.PP_MC4_XS for y in t.PP_MC4_ZS] + [(*t.PP_ESTOP_XY, t.ESTOP_HOLE_D)]
-            + [(x, y, STUD_D) for x in (STUD_IN, PW - STUD_IN) for y in (STUD_IN, PH - STUD_IN)],
+            + [(x, y, STUD_D) for x in (STUD_IN, PW - STUD_IN) for y in (STUD_IN, PH - STUD_IN)]
+            + [(x, y + s * t.PV_BUS_MOUNT / 2, t.PV_BUS_BOLT_HOLE) for x, y in t.PP_PV_BUS for s in (-1, 1)]
+            + [(dx + s * t.OUTLET_SCREW_PITCH / 2, dy, t.OUTLET_SCREW_TAP) for s in (-1, 1)],
             [(ix, iy, iw, ih), (dx - DUPLEX[0] / 2, dy - DUPLEX[1] / 2, *DUPLEX)])
 
 
@@ -247,7 +249,7 @@ def pan(on_wall=True):
     add("hood-back", "Power-panel cover hood (back)", K.cut(K.box(PX, back - HT, PZ, PW, HT, PH), *yholes(back - HT, back, [(x, z, STUD_D / 2) for x, z in studs])))
     add("hood-top", "Power-panel cover hood (top)", K.box(PX, IN_Y, PZ + PH - HT, PW, HOOD_D - HT, HT))
     add("hood-left", "Power-panel cover hood (left)", K.box(PX, IN_Y, PZ, HT, HOOD_D - HT, PH - HT))
-    add("hood-right", "Power-panel cover hood (right)", K.cut(K.box(PX + PW - HT, IN_Y, PZ, HT, HOOD_D - HT, PH - HT), K.rod((PX + PW - HT - 1, em.MC4_PLUS_Y, em.MC4_FEED_Z), (1, 0, 0), em.CCT_WIRE_R + 2, HT + 2)))
+    add("hood-right", "Power-panel cover hood (right)", K.cut(K.box(PX + PW - HT, IN_Y, PZ, HT, HOOD_D - HT, PH - HT), K.rod((PX + PW - HT - 1, em.PV_FEED_YD, em.MC4_FEED_Z), (1, 0, 0), t.PV_HOOD_HOLE / 2, HT + 2)))
     for k, (x, z) in enumerate(studs, 1):
         at = lambda y: (x, y, z)
         r, wt, nh, cap = t.PWR_HOOD_ROD_D / 2, t.PWR_HOOD_WASHER_T, t.PWR_HOOD_NUT_H, FACE_Y - t.PWR_HOOD_SEAL_T - t.PWR_HOOD_CAP_H
@@ -262,6 +264,19 @@ def pan(on_wall=True):
             add(key, "Valley closure (3mm steel)", s, "power-panel-flashing")
         hull = K.cut(SH.pinhole_wall(PX - 260, PX + PW + 260, PZ - 140, PZ + PH + 140), K.box(CUT[0], -100, CUT[2], CUT[1] - CUT[0], 200, CUT[3] - CUT[2]))
         add("hull", "Container wall (corrugated steel)", hull, "", "#9AA0A6", make="context", moves=False)
+    return P.build(out, [])
+
+
+def blank():
+    """The plate that closes the cooler outlet for transport, in place of its cover: hood sheet, a slit-foam frame round its edge and two pads that
+    hold the outlet's strap. Drawn where it goes, on the outlet's own two screws, the foam squeezed."""
+    out = []
+    (w, h), (x, z) = t.PP_DUPLEX_COVER, (em.OUTLET_X, em.OUTLET_Z)
+    y1, strip, r = FACE_Y - t.PP_BLANK_GAP, t.PP_BLANK_FOAM_W, t.PP_BLANK_HOLE / 2
+    ends = [(x + s * t.OUTLET_SCREW_PITCH / 2, z, r) for s in (-1, 1)]
+    out.append(Part("blank", "Cooler outlet travel plate (1.5mm steel)", K.cut(K.box(x - w / 2, y1 - t.PP_BLANK_T, z - h / 2, w, t.PP_BLANK_T, h), *yholes(y1 - t.PP_BLANK_T, y1, ends)), "steel", "power-panel-box", STEEL))
+    out.append(Part("blank-foam", "Travel plate foam frame", K.cut(K.box(x - w / 2, y1, z - h / 2, w, t.PP_BLANK_GAP, h), K.box(x - w / 2 + strip, y1 - 1, z - h / 2 + strip, w - 2 * strip, t.PP_BLANK_GAP + 2, h - 2 * strip)),
+                    "epdm", "panel-epdm-gasket", "#3A3A3A"))
     return P.build(out, [])
 
 

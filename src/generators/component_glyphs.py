@@ -51,20 +51,20 @@ def draw_nema_inlet(ax, cx, cy, w=52, h=52, z=6):
                  lw=1.4, alpha=0.6, zorder=z + 1.2))
 
 
-def draw_wr_duplex_outlet(ax, cx, cy, w=40, h=58, z=6):
-    """Leviton W5320 WR duplex receptacle under a 5981-UCL bubble in-use cover."""
-    ax.add_patch(mpatches.FancyBboxPatch((cx - w / 2 - 6, cy - h / 2 - 6), w + 12, h + 12,
-                 boxstyle="round,pad=2,rounding_size=12", fc="#EAF4FF", ec="#5A7A9A",
-                 lw=1.4, alpha=0.6, zorder=z + 1.2))          # bubble in-use cover
-    ax.add_patch(mpatches.FancyBboxPatch((cx - w / 2, cy - h / 2), w, h,
-                 boxstyle="round,pad=1,rounding_size=6", fc=C_NEMA, ec=C_AC, lw=1.4, zorder=z))
-    for ry in (cy + h * 0.22, cy - h * 0.22):               # two receptacles (duplex)
-        ax.add_patch(mpatches.Ellipse((cx, ry), w * 0.62, h * 0.30, fc="white",
-                     ec=C_AC, lw=1.0, zorder=z + 0.4))
-        for dx in (-5, 5):
-            ax.add_patch(mpatches.Rectangle((cx + dx - 1.3, ry - 1), 2.6, 9,
-                         fc="#333333", ec="none", zorder=z + 0.6))
-        ax.add_patch(mpatches.Circle((cx, ry - 6), 2.2, fc="#333333", ec="none", zorder=z + 0.6))
+def draw_wr_duplex_outlet(ax, cx, cy, body, strap, cover, screws, z=6):
+    """Leviton W5320 WR duplex receptacle on its side under a 5981-UCL in-use cover: body, strap and cover as (w, h), screws the pitch (mm)."""
+    (w, h), (sw, sh), (cw, ch) = body, strap, cover
+    ax.add_patch(mpatches.FancyBboxPatch((cx - cw / 2, cy - ch / 2), cw, ch, boxstyle="round,pad=0,rounding_size=6", fc="#EAF4FF", ec="#5A7A9A",
+                                         lw=1.4, alpha=0.6, zorder=z - 0.4))          # clear in-use cover
+    ax.add_patch(mpatches.Rectangle((cx - sw / 2, cy - sh / 2), sw, sh, fc="#C4C8CC", ec=C_OUT, lw=0.9, zorder=z))
+    ax.add_patch(mpatches.Rectangle((cx - w / 2, cy - h / 2), w, h, fc=C_NEMA, ec=C_AC, lw=1.4, zorder=z + 0.1))
+    for rx in (cx - w * 0.27, cx + w * 0.27):               # two receptacles, turned with the strap
+        ax.add_patch(mpatches.Ellipse((rx, cy), w * 0.42, h * 0.84, fc="white", ec=C_AC, lw=1.0, zorder=z + 0.4))
+        for dy in (-h * 0.18, h * 0.18):
+            ax.add_patch(mpatches.Rectangle((rx - w * 0.02, cy + dy - h * 0.04), w * 0.12, h * 0.08, fc="#333333", ec="none", zorder=z + 0.6))
+        ax.add_patch(mpatches.Circle((rx - w * 0.1, cy), h * 0.07, fc="#333333", ec="none", zorder=z + 0.6))
+    for s in (-1, 1):
+        ax.add_patch(mpatches.Circle((cx + s * screws / 2, cy), 2.6, fc="#8A8F96", ec=C_OUT, lw=0.8, zorder=z + 0.6))
 
 
 def draw_estop_22mm(ax, cx, cy, r=20, z=6):

@@ -9,7 +9,7 @@ import sheet as S
 import tbs_constants as t
 from matplotlib.patches import FancyBboxPatch
 from tbs_constants import C_DIM, C_OUT
-from tbs_drawing import fmt_dia, fmt_mm, fmt_num
+from tbs_drawing import fmt_dia, fmt_mm, fmt_num, fmt_stock
 
 GREEN, AMBER, ORANGE, RED, PURPLE = "#1F7A1F", "#8A6206", "#B4561A", "#C42B1C", "#5A38A0"
 FAR_Y = D.IN_Y + D.HOOD_D
@@ -25,7 +25,7 @@ def assembly():
     """The pan in its wall with every device and lead the 3D model puts in it (the cooler outside left out)."""
     parts, J = D.pan()
     links = [p for p in D.fitted(lambda: em.power_core(links_only=True), em.inverter) if "Inverter" not in p.name]
-    return [*parts, *(p for p in D.fitted(em.external_panel) if "ooler" not in p.name.replace("Cct E cooler)", "") and "PV Array" not in p.name), *links], J
+    return [*parts, *(p for p in D.fitted(em.external_panel) if not p.name.startswith(("Evap Cooler", "Cct E cooler cord")) and "PV Array" not in p.name), *links], J
 
 
 def box(s, x, y, w, h, name, sub, fc):
@@ -101,7 +101,7 @@ def sheet6():
     v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD RODS (×4):\ncap nut on a sealing washer", color=C_DIM)
     ix, iy, iw, ih = t.PP_INLET
     v.lead(px + ix + iw, pz + iy + ih / 2, R, y + 128, "NEMA 5-15P WEATHERPROOF INLET,\n120V AC SHORE POWER,\nunder its flip cover", color=AMBER)
-    v.lead(px + t.PP_DUPLEX[0] + 25, pz + t.PP_DUPLEX[1], R, y + 86, "WEATHERPROOF AC OUTLET (120V WR duplex\n+ in-use cover; GFCI at inverter),\nCIRCUIT E COOLER", color=AMBER)
+    v.lead(px + t.PP_DUPLEX[0] + t.PP_DUPLEX_COVER[0] / 2, pz + t.PP_DUPLEX[1], R, y + 86, "WEATHERPROOF AC OUTLET (120V WR duplex\non its side; GFCI at inverter), CIRCUIT E\nCOOLER, under its clear in-use cover:\ncover off, travel plate on for transport", color=AMBER)
     v.lead(D.RIM[1] - 10, D.RIM[2] + 12, R, y + 14, f"PAN FLANGE {fmt_mm(D.FL)}, on the wall skin", color=C_DIM)
     v.lead(D.RIM[0] - 8, pz + 20, L, y + 10, "corrugated\ncontainer wall", ha="right", color=C_DIM)
     v.dh(px, px + D.PW, y - 7, f"{fmt_mm(D.PW)} FACE PLATE", ref=pz, above=False)
@@ -109,7 +109,7 @@ def sheet6():
     v.dv(x - 6, pz, pz + D.PH, fmt_mm(D.PH), ref=px)
 
     x2, k2, cut_x = 384, 1 / 1.75, px + ix + iw / 2 + 2
-    w = s.view(x2, y - 14, 108, 184, k2, D.SKIN - 26, D.RIM[2] - 5, None, look="left")
+    w = s.view(x2 - 7, y - 14, 115, 184, k2, D.SKIN - 38, D.RIM[2] - 5, None, look="left")
     s.title(x2 + 50, y + 190, "VIEW B — CROSS-SECTION, RECESSED PAN (1:1.75)")
     s.text(x2 + 50, y + 187, f"vertical cut through the inlet and the outlet (X{fmt_num(cut_x)}), looking toward the cargo doors", fs=6.4, color=C_DIM, ha="center")
     w.see(past=cut_x, depth=215, fasteners=False, skip=("hull",), faint=False)
@@ -117,18 +117,18 @@ def sheet6():
     top = y + 174
     s.text(x2 - 6, top + 6, "EXTERIOR", fs=7.4, bold=True, color=C_DIM, ha="center")
     s.text(x2 + 78, top + 6, "INTERIOR", fs=7.4, bold=True, color=C_DIM, ha="center")
-    l, r = x2 - 8, x2 + 113
+    l, r = x2 - 12, x2 + 113
     mz = pz + D.PH
     w.lead(D.SKIN + 24, mz + 1.5, l, y + 158, f"PAN WALLS {fmt_mm(D.WT)} × {fmt_mm(t.PWR_PANEL_BOX_D)} deep,\nwelded round the plate edge;\nFLANGE {fmt_mm(D.FL)} on the crests", ha="right")
     w.lead(D.SKIN - 1.5, D.RIM[3] - 14, l, y + 173, "pan flange", ha="right")
     w.lead(-18, D.RIM[2] + 1.5, l, y - 4, f"VALLEY CLOSURES {fmt_mm(D.CLOSURE)} steel,\nwelded in at the flange edge;\nSikaflex-1a at the weld toes\n(water- + light-tight)", ha="right")
     w.lead(D.FACE_Y + 1.5, mz - 12, r, y + 158, f"FACE PLATE {fmt_mm(D.FT)}, {fmt_mm(D.FACE_Y)} inside\nthe wall (devices surface-\nmounted + gasketed)")
     w.lead(FAR_Y - 0.7, mz - 60, r, y + 122, f"COVER HOOD {fmt_mm(D.HT)}, {fmt_mm(D.HOOD_D)} deep\n(back + top + sides;\nopen bottom)")
-    w.lead(D.FACE_Y - 34, pz + iy + 30, l, y + 128, "shore inlet + cover:\nthe deepest device", ha="right", color=AMBER)
-    w.lead(D.FACE_Y - 28, pz + t.PP_DUPLEX[1], l, y + 74, "cooler outlet +\nin-use cover", ha="right", color=AMBER)
-    w.lead(em.MC4_PLUS_Y, em.MC4_BUS_Z0 + 40, r, y + 111, "PV+ busbar → MPPT", color=GREEN)
-    w.lead(em.MC4_MINUS_Y, em.MC4_BUS_Z0 + 24, r, y + 105, "PV− busbar → MPPT", color=GREEN)
-    w.lead(D.IN_Y + 40, ez, r, y + 58, "E-stop contact body\n(beyond)", color=RED)
+    w.lead(D.FACE_Y - 34, pz + iy + 30, l, y + 128, "shore inlet + cover:\nthe deepest device\nin transport", ha="right", color=AMBER)
+    w.lead(D.FACE_Y - t.PP_DUPLEX_COVER_D + 2, pz + t.PP_DUPLEX[1], l, y + 74, f"cooler outlet +\nin-use cover,\n{fmt_mm(round(t.PP_DUPLEX_COVER_D - t.PWR_PANEL_BOX_D))} past the wall", ha="right", color=AMBER)
+    w.lead(D.IN_Y + t.PV_BUS_H - 3, em.PV_BUS_C[1][1] + 30, r, y + 111, "PV− busbar → MPPT", color=GREEN)
+    w.lead(em.PV_FEED_YD + 3, em.MC4_FEED_Z + 14, r, y + 50, "PV+ busbar → solar\nswitch → MPPT", color=GREEN)
+    w.lead(D.IN_Y + 40, ez, r, y + 66, "E-stop contact body\n(beyond)", color=RED)
     w.lead(D.IN_Y + 72, mz - D.STUD_IN, r, y + 138, "M6 hood rod, bolted through\nthe plate and the hood's back,\nwasher + nyloc nut at each", color=C_DIM)
     s.text(r, y + 10, "cables enter the hood from below;\nonly PV+ comes through its side", fs=6.2, color=C_DIM)
     w.dh(D.SKIN, D.FACE_Y, y - 21, f"{fmt_mm(t.PWR_PANEL_BOX_D)} RECESS", ref=D.RIM[2], above=False)
@@ -137,7 +137,7 @@ def sheet6():
     w.lead(em.wire_points("120V")[-3][1], em.wire_points("120V")[-3][2] + 10, r, y + 26, "Cct E AC line, up from\nthe inverter", color=ORANGE)
     schematic(s, 60, 44)
     s.notes(["NOTES",
-             f"1. Deepest device (shore-inlet cover, {fmt_mm(t.PWR_PANEL_PROUD)}) ends {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the skin: within the ISO envelope.",
+             f"1. In transport the deepest device (shore-inlet cover, {fmt_mm(t.PWR_PANEL_PROUD)}) ends {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the skin: within the ISO envelope. The cooler outlet's cover comes off first; the travel plate (Sheet 9) goes on in its place.",
              "2. Every device is surface-mounted and gasketed to the face plate and wired from the interior side. Face plate cut-outs: Sheet 8; pan, flange and hood pieces: Sheet 9.",
              "3. The wall's corrugation is drawn with an inner flat on the pinhole; its phase and pitch are to be measured before the closures are cut."])
     return s
@@ -146,15 +146,15 @@ def sheet6():
 def sheet8():
     parts, J = assembly()
     s = Sheet(8, "EXTERNAL POWER PANEL — FACE PLATE FABRICATION", "1:1.25 · pan, flange + hood pieces on Sheet 9", parts, J)
-    k, x, y = 0.8, 152, 128
+    k, x, y = 0.8, 126, 142
     px, pz, W, H = D.PX, D.PZ, D.PW, D.PH
     v = s.view(x, y, (W + 16) * k, (H + 16) * k, k, px - 8, pz - 8, None, look="far")
-    s.title(x + 136, y + 222, "FACE PLATE — FRONT (EXTERIOR)")
-    s.text(x + 136, y + 219, "every hole, cutout and stud located X + Y from the datum", fs=6.6, color=C_DIM, ha="center")
+    s.title(x + 136, y + 218, "FACE PLATE — FRONT (EXTERIOR)")
+    s.text(x + 136, y + 215, "every hole, cutout and stud located X + Y from the datum", fs=6.6, color=C_DIM, ha="center")
     v.see(["face"], fasteners=False, mono=True, lw=1.4)
     a, b, c, d = D.CUT
     v.poly([(a, c), (b, c), (b, d), (a, d)], fc="none", ec="#808080", lw=0.9, ls=(0, (6, 4)))
-    v.text(px + W / 2, pz + H - 9, "WALL CUTOUT (HIDDEN)", color="#707070", style="italic", bg=True)
+    v.text(px + W / 2 - 20, pz + H - 9, "WALL CUTOUT (HIDDEN)", color="#707070", style="italic", bg=True)
     v.rect(px - 2, pz - 2, 4, 4, zorder=20)
     rounds, squares = D.openings()
     for cx, cy, q in rounds:
@@ -163,30 +163,37 @@ def sheet8():
     ex, ey = t.PP_ESTOP_XY
     m1, m2 = t.PP_MC4_XS
     z1, z2, z3 = t.PP_MC4_ZS
-    I = D.STUD_IN
-    xs = [(I, I), (m1, z1), (m2, z1), (ex, ey), (nx, ny), (dx, dy), (nx + nw, ny), (W - I, I)]
-    ys = [(I, I), (dy, dx), (z1, m1), (ey, ex), (z2, m1), (ny, nx), (z3, m1), (H - I, I)]
-    low, left = y - 2, x - 2
-    for i, (q, at) in enumerate(xs):
-        v.dh(px, px + q, low - 7 * (i + 1), fmt_mm(q), ref=(pz, pz + at), above=False)
-    v.dh(px, px + W, low - 66, f"{fmt_mm(W)} OVERALL", ref=pz, above=False, fs=7.4)
-    for i, (q, at) in enumerate(ys):
-        v.dv(left - 8 * (i + 1), pz, pz + q, fmt_mm(q), ref=(px, px + at))
-    v.dv(left - 76, pz, pz + H, f"{fmt_mm(H)} OVERALL", ref=px, fs=7.4)
+    I, half = D.STUD_IN, t.PV_BUS_MOUNT / 2
+    (b1, c1), (b2, c2) = t.PP_PV_BUS
+    ox, oy = t.PP_DUPLEX[:2]
+    s1, s2 = ox - t.OUTLET_SCREW_PITCH / 2, ox + t.OUTLET_SCREW_PITCH / 2
+    low, left, right = y - 2, x - 2, x + (W + 8) * k + 8
+    size = lambda q: fmt_mm(round(q, 1))
+    for i, (q, at) in enumerate([(I, I), (m1, z1), (m2, z1), (b2, c2 - half), (ex, ey), (s1, oy), (dx, dy), (nx, ny), (s2, oy), (W - I, I)]):
+        v.dh(px, px + q, low - 6.4 * (i + 1), size(q), ref=(pz, pz + at), above=False)
+    v.dh(px, px + W, low - 71, f"{fmt_mm(W)} OVERALL", ref=pz, above=False, fs=7.4)
+    for i, (q, at) in enumerate([(I, I), (c1 - half, b1), (z1, m1), (c2 - half, b2), (z2, m1), (z3, m1), (c1 + half, b1), (c2 + half, b2), (H - I, I)]):
+        v.dv(left - 8 * (i + 1), pz, pz + q, size(q), ref=(px, px + at))
+    v.dv(left - 82, pz, pz + H, f"{fmt_mm(H)} OVERALL", ref=px, fs=7.4)
+    for i, (q, at) in enumerate([(dy, dx + dw), (oy, s2), (ey, ex), (ny, nx + nw)]):
+        v.dv(right + 8 * i, pz, pz + q, size(q), ref=(px + W, px + at), right=True)
     for (ax, ay, aw, ah) in squares:
         v.dh(px + ax, px + ax + aw, v.y + (ay - 10 + 8) * k, fmt_mm(aw), above=False, lbl_bg=True)
-        v.dv(v.x + (ax - 9 + 8) * k, pz + ay, pz + ay + ah, fmt_mm(ah), lbl_bg=True)
-    v.dh(a, b, y + 212, f"{fmt_mm(b - a)} WALL CUTOUT · {fmt_mm(d - c)} tall", ref=d)
-    R = x + 292
-    v.lead(px + m1 - D.MC4_HOLE / 2, pz + z3 + 2, x + 8, y + 206, f"6× {fmt_dia(D.MC4_HOLE)} MC4 PANEL HOLE ({fmt_mm(m2 - m1)} pitch)", ha="right")
+        v.dv(v.x + (ax - (9 if ay > 100 else 20) + 8) * k, pz + ay, pz + ay + ah, fmt_mm(ah), lbl_bg=True)
+    v.dh(a, b, y + 207, f"{fmt_mm(b - a)} WALL CUTOUT · {fmt_mm(d - c)} tall", ref=d)
+    R = right + 36
+    v.lead(px + m1 - D.MC4_HOLE / 2, pz + z3 + 2, x - 4, y + 212, f"6× {fmt_dia(D.MC4_HOLE)} MC4 PANEL HOLE ({fmt_mm(m2 - m1)} pitch)", ha="right")
+    v.lead(px + b2 + 2, pz + c2 + half + 2, x + 226, y + 212, f"4× {fmt_dia(t.PV_BUS_BOLT_HOLE)} SOLAR BUSBAR SCREW (M5), {fmt_mm(t.PV_BUS_MOUNT)} apart in each pair")
     v.lead(px + nx + nw, pz + ny + nh / 2, R, y + 160, "SHORE-INLET CUTOUT\n(per inlet template)")
-    v.lead(px + dx + dw, pz + dy + 60, R, y + 118, "1-GANG DUPLEX CUTOUT")
-    v.lead(px + ex + t.ESTOP_HOLE_D / 2, pz + ey, R, y + 82, f"{fmt_dia(t.ESTOP_HOLE_D)} E-STOP (22mm mount)")
+    v.lead(px + dx + dw, pz + dy + dh - 5, R, y + 118, f"COOLER OUTLET, on its side:\n{fmt_mm(dw)} × {fmt_mm(dh)}")
+    v.lead(px + s2 + 1, pz + oy, R, y + 92, f"2× {fmt_dia(t.OUTLET_SCREW_TAP)}, tap #6-32, {fmt_mm(t.OUTLET_SCREW_PITCH)} apart:\nthe outlet's own screws")
+    v.lead(px + ex, pz + ey + t.ESTOP_HOLE_D / 2, x + 128, y + 126, f"{fmt_dia(t.ESTOP_HOLE_D)} E-STOP\n(22mm mount)", ha="center")
     v.lead(px + W - I + 3, pz + I, R, y + 22, f"4× {fmt_dia(D.STUD_D)} HOOD ROD HOLE (M6) ·\n{fmt_mm(I)} inset TYP")
     v.lead(px, pz, x - 20, y - 14, "DATUM (0, 0)", ha="right", bbox=S.td.LBL_BG)
     s.notes(["NOTES", f"1. One plate, {fmt_mm(W)} × {fmt_mm(H)} × {fmt_mm(D.FT)} mild steel. Deburr every edge; the gasket faces stay flat and free of weld.",
              "2. Holes are located by their center, rectangular cutouts by their lower-left corner.",
-             "3. The four pan walls are welded round the plate's edge (Sheet 9); paint matte black after welding."])
+             "3. The four pan walls are welded round the plate's edge (Sheet 9); paint matte black after welding.",
+             f"4. Before cutting, get Leviton's drawing of the cover (5981-UCL, about {fmt_mm(round(t.PP_DUPLEX_COVER[0]))} × {fmt_mm(round(t.PP_DUPLEX_COVER[1]))} × {fmt_mm(round(t.PP_DUPLEX_COVER_D))}): it must clear the shore inlet's cover and share the outlet's two screws."])
     return s
 
 
@@ -206,7 +213,7 @@ def piece(s, x, y, k, key, look, name):
 
 def sheet9():
     parts, J = assembly()
-    s = Sheet(9, "EXTERNAL POWER PANEL — RECESSED PAN & WALL MOUNT", "PIECES 1:4 · SECTIONS 1:1.67, 1:1", parts, J)
+    s = Sheet(9, "EXTERNAL POWER PANEL — RECESSED PAN & WALL MOUNT", "PIECES 1:4 · SECTIONS 1:1.67, 1:1", [*parts, *D.blank()[0]], J)
     k = 0.25
     W, H = D.PW, D.PH
     ox, oy = 34, 366
@@ -223,17 +230,22 @@ def sheet9():
     s.text(ox + 116, oy - 97, f"4) PAN SIDE (×2), {fmt_mm(D.WT)}", fs=6.8, bold=True)
     hb = piece(s, ox, oy - 194, k, "hood-back", "far", f"5) HOOD BACK, {fmt_mm(D.HT)}")
     hb.lead(D.PX + D.STUD_IN + 3, D.PZ + D.PH - D.STUD_IN, ox + 34, oy - 162, f"4× {fmt_dia(D.STUD_D)}, {fmt_mm(D.STUD_IN)} inset", color=C_DIM)
-    for w in (a, hb):
-        for q in (D.STUD_IN, W - D.STUD_IN):
-            for r in (D.STUD_IN, H - D.STUD_IN):
-                w.circle(D.PX + q, D.PZ + r, D.STUD_D / 2, lw=0.9)
+    for q, r, d in D.openings()[0]:
+        if d < D.MC4_HOLE:
+            a.circle(D.PX + q, D.PZ + r, d / 2, lw=0.9)
+        if d == D.STUD_D:
+            hb.circle(D.PX + q, D.PZ + r, d / 2, lw=0.9)
     piece(s, ox, oy - 240, k, "hood-top", "top", f"6) HOOD TOP, {fmt_mm(D.HT)}")
     piece(s, ox + 116, oy - 200, k, "hood-left", "left", f"7) HOOD SIDE (×2), {fmt_mm(D.HT)}")
     slots = piece(s, ox + 162, oy - 200, k, "hood-right", "left", "   the +X one")
-    slots.lead(em.MC4_PLUS_Y, em.MC4_FEED_Z, ox + 190, oy - 176, f"2× {fmt_dia(2 * em.CCT_WIRE_R + 4)} PV leads,\n{fmt_dia(16)} E-stop link", color=C_DIM)
+    slots.lead(em.PV_FEED_YD, em.MC4_FEED_Z, ox + 190, oy - 176, f"{fmt_dia(t.PV_HOOD_HOLE)} for PV+,\nrubber grommet", color=C_DIM)
     s.text(ox + 116, oy - 220, f"Pan = face plate + 4 walls ({fmt_mm(D.WT)}, {fmt_mm(t.PWR_PANEL_BOX_D)} deep)\nwelded round its EDGE, out to the wall skin; flange\nwelded to the pan mouth. Hood hangs on 4 M6 rods\nthrough the plate; bottom left OPEN.",
            fs=6.4, color=C_DIM)
 
+    p = piece(s, ox + 200, oy - 242, k, "blank", "far", f"8) TRAVEL PLATE, {fmt_mm(t.PP_BLANK_T)}")
+    for q in (-1, 1):
+        p.circle(em.OUTLET_X + q * t.OUTLET_SCREW_PITCH / 2, em.OUTLET_Z, t.PP_BLANK_HOLE / 2, lw=0.9)
+    p.lead(em.OUTLET_X - t.OUTLET_SCREW_PITCH / 2, em.OUTLET_Z - 3, ox + 184, oy - 254, f"2× {fmt_dia(t.PP_BLANK_HOLE)}, {fmt_mm(t.OUTLET_SCREW_PITCH)} apart", color=C_DIM, ha="right")
     x, y, kb, zs = 280, 262, 0.6, D.PZ + D.STUD_IN
     v = s.view(x, y, 268, 122, kb, D.RIM[0] - 20, D.SKIN - 20, None, look="top")
     s.title(x + 134, oy + 24, "PANEL B — PAN THROUGH THE WALL (plan section, 1:1.67)", fs=8.6)
@@ -242,7 +254,7 @@ def sheet9():
     v.cut(zs, [p.key for p in parts if p.key.startswith(("face", "wall-", "flange", "hood", "hull", "stud"))], fasteners=False)
     v.text(D.PX + 8, FAR_Y + 34, "INTERIOR", bold=True, color=C_DIM, ha="left")
     v.text(D.PX + 218, -22, "EXTERIOR", bold=True, color=C_DIM)
-    c0 = t.CONTAINER_FLAT_X - 4 * t.CONTAINER_CORR_PITCH
+    c0 = t.CONTAINER_FLAT_X - ((t.CONTAINER_FLAT_X - D.PX - 40) // t.CONTAINER_CORR_PITCH) * t.CONTAINER_CORR_PITCH   # the first valley inside the pan
     crest, web = t.CONTAINER_CORR_CREST, t.CONTAINER_CORR_WEB
     v.lead(c0 + 2, -14, x + 60, y - 14, f"VALLEY CLOSURE (beyond): {fmt_mm(D.CLOSURE)} plate cut to the valley\nprofile, welded in at the flange's top + bottom edges;\nSikaflex-1a at the toes")
     v.lead(D.RIM[0] + 14, D.SKIN - 1.5, x + 4, y - 14, f"{fmt_mm(D.FL)} FLANGE on the\ncrests, fillet-welded")
@@ -269,7 +281,8 @@ def sheet9():
              "Linear ±0.5mm · hole positions ±0.4mm · deburr all cut edges.",
              f"Material: mild steel — {fmt_mm(D.FT)} face plate, {fmt_mm(D.WT)} pan walls + flange, {fmt_mm(D.HT)} hood; pan welds continuous.",
              f"Recess: the face plate sits {fmt_mm(D.FACE_Y)} inside the room; the deepest device ({fmt_mm(t.PWR_PANEL_PROUD)}) stops {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the wall skin (ISO envelope).",
-             "Finish: matte-black, LIGHT-TIGHT inside and out (pinhole camera: any leak fogs the print); paint the exterior to match."],
+             "Finish: matte-black, LIGHT-TIGHT inside and out (pinhole camera: any leak fogs the print); paint the exterior to match.",
+             f"Travel plate (8): goes on in place of the cooler outlet's cover for transport, on the outlet's own two screws. Stick {fmt_stock(t.PP_BLANK_FOAM_W)}-wide strips of the {fmt_mm(round(t.PP_BLANK_FOAM_T))} EPDM foam round its edge and one across each end of the outlet's strap; tighten until the foam is about {fmt_mm(t.PP_BLANK_GAP)} thick."],
             ["WALL",
              f"Cut a {fmt_mm(D.CUT[1] - D.CUT[0])} × {fmt_mm(D.CUT[3] - D.CUT[2])} opening. Weld the flange to the crests; weld a {fmt_mm(D.CLOSURE)} steel closure, cut to the measured corrugation profile, into every valley the flange's top and bottom runs bridge, at the flange edge; run a Sikaflex-1a bead along every weld toe: water- AND light-tight, all steel.",
              "Where a side run of the flange stands over a valley instead of a crest, as the one toward the sealed end does here, close that edge the same way with a flat strip.",

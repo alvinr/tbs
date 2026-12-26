@@ -932,6 +932,8 @@ def _ep_key(name: str):
     m = re.search(r"\bfuse ([a-g])\b", n)
     if m:
         return "fuse-" + m.group(1)
+    if n.startswith("solar busbar"):
+        return None
     if "busbar (+)" in n:
         return "busbar+"
     if "busbar (-)" in n:

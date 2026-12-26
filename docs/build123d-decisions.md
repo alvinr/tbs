@@ -884,7 +884,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Recommendation:** (a). The inlet goes up 33mm. The outlet turns on its side and goes 19mm right and 8mm up. The hood stays where it is.
 - **To buy:** nothing new for the cover. The blank plate comes from sheet offcuts and the foam. Get Leviton's drawing of the cover before the plate is cut.
 - **Not checked yet:** the wiring behind the moved outlet and inlet; I check it when this is built.
-- **Now:** nothing changed yet.
+- **Now:** built. The opening for the outlet is 70 × 43mm, not the 84 × 46mm in the picture: the outlet's own two screws sit 83mm apart, so they would have fallen into the larger hole. They are tapped into the plate, and the outlet sits on a rubber gasket. The inlet also moves 24mm toward the pinhole, as in the picture, and its cover clears the outlet's cover by 15mm. The light test finds no way in here any more. For travel: cover off, travel plate on, same two screws.
 
 ### 85. Welds that touch their neighbors
 
@@ -1058,7 +1058,7 @@ Each has a before/after picture; the path is under *Details*.
 - **Follows from it:** the parts list's cut lengths, and one line in the operating manual where the panels are plugged in (step 1.5.2).
 - **To buy:** None.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/93-solar-cables-cooler.png`
-- **Now:** nothing changed.
+- **Now:** built. The cables go up the wall 80mm out from its inner face, behind the cooler's line. Lengths in the model are 2.9 to 3.6m, inside the three cuts.
 
 ### 94. Fuse box and the thick battery cables
 
@@ -1138,7 +1138,7 @@ One question for the fuse box. It replaces the cable routes of 66 and the earlie
 - **Mounting:** two M5 screws per busbar, 90.5mm apart, through the outside plate with sealing washers.
 - **To buy:** two busbars, price to confirm; four M5 screws, nuts and sealing washers; eight ring ends from the 25-pack in the list (`ring-term-8-12awg`), once its count is checked.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/95-solar-joining-part.png`
-- **Now:** nothing changed.
+- **Now:** built, with two of the 2314 busbars. The + one is 14mm nearer the hood's side and the − one 28mm higher than in the picture, so that the cables bend clear of the sockets and the E-stop. The + cable leaves the hood 10mm lower, through a rubber grommet. About 5m of solar wire for the inside is a new line in the parts list: the leftovers of the two long cables are too short.
 
 ### 96. Main fuse and battery contactor
 
@@ -1224,20 +1224,29 @@ Two questions, 99a and 99b. Found while working out how to make the panel dead (
 - **Problem:** Sheet 7 draws both buttons as push-to-break contacts in series, holding the contactor in. The contactor does not work that way: it stays
   where it is, and opens only when 12V is put on its orange wire ([maker's instructions](https://images.boatid.com/blue-sea-systems/items/pdf/7700-installation-instructions.pdf)).
   Wired as Sheet 7, pressing a button would do nothing. The electrical report and Sheet 1 have the two buttons side by side, which is right for this contactor.
-- **Also missing:** the maker asks for a 10A fuse on the contactor's own supply and a 2A fuse on the buttons' supply. Neither is in the parts list or drawn.
+- **Also missing:** the maker asks for a fuse of at least 10A on the contactor's own supply and one of at least 2A on the buttons' supply. Both supplies connect directly to the battery side,
+  in 16 AWG wire or thicker. Neither fuse is in the parts list or drawn.
 - **Real or drawing:** Real: the button needs a push-to-make contact, and I cannot tell from its sheet (`6741K41`) which contacts it has.
 - **Choices:** (a) keep the contactor, two push-to-make buttons side by side, plus the two fuses; (b) another contactor that needs power to stay closed, with push-to-break buttons in series.
-  A broken wire then opens it by itself, but it draws current all the time and has to be bought and fitted.
-- **Recommendation:** (a). Its weak point is that a broken wire or blown fuse goes unnoticed, so the operating manual gets a test press of each button at every setup (step 1.5.7).
+  A broken wire then opens it by itself, and so does a battery voltage that drops far enough. But it draws current all the time and has to be bought and fitted.
+- **Weak points of (a):**
+    - A broken wire or blown fuse goes unnoticed until the button is needed.
+    - Opening the contactor takes 9 to 16V. If a fault pulls the battery below 9V, the button may not open it, and only the main fuse protects then.
+- **Recommendation:** (a). It keeps the contactor already chosen and draws nothing at rest. The main fuse sits on the battery post, so a short that pulls the voltage down is its job.
+  The operating manual gets a test press of each button at every setup (step 1.5.7), which finds a broken wire.
+- **A button that stays pressed in:** the contactor opens at once (20ms). After 5 seconds of a held signal it ignores the buttons for about 10 seconds. So in the test, press, see it open, release, and wait 10 seconds before the next button.
+- **Reset:** find the cause, release both buttons, then push the contactor's knob in until it latches. The knob works by hand even without power; the maker does not say whether it would close the contactor while a button is still pressed in, so treat that as not known.
 
 **99b. Solar and shore power**
 
 - **Problem:** The report said an E-stop cuts the whole 12V system. It cuts only the battery. The solar charger (up to 50A) and the shore charger (15A) both feed the busbar beyond the contactor,
   so in daylight, or on shore power, the busbar and the circuits can stay live. I have corrected the wording in both reports.
 - **Choices:** (a) leave the wiring, with a label at both buttons: "then switch 2 off and shore cord out"; (b) move the two charge wires to the battery side of the contactor, as Sheet 7 already draws the solar one.
-  Then one press kills the busbar, and the battery still charges.
-- **Recommendation:** (b), as an E-stop should need one press. **Not checked yet:** where the solar charger's 60A fuse and the shore charger's 20A fuse then go, and the new cable routes. I work that out, with a picture, if you say Y.
-- **To buy:** the two small fuses and holders for 99a; for 99b perhaps one more fuse holder.
+  Then one press kills the busbar and every circuit.
+- **What stays live after a press with (b):** both charge wires, from the chargers through their fuses to the battery side of the contactor. Solar and shore power go on charging the battery.
+  In a battery fire they still have to be cut by hand.
+- **Recommendation:** (b), plus the label from (a) at both buttons: "battery fire: switch 2 off and shore cord out". **Not checked yet:** where the solar charger's 60A fuse and the shore charger's 20A fuse then go, and the new cable routes. I work that out, with a picture, if you say Y.
+- **To buy:** the two small fuses and holders for 99a; for 99b perhaps one more fuse holder, and two labels.
 - **If you say Y:** check on McMaster's page for 6741K41 that it has a normally-open contact.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-estop-wiring.png`
 - **Now:** nothing changed.
@@ -1334,18 +1343,19 @@ The fixes belong on `tidy-up`.
 | E81 | `generate_electrical_model.py`, ceiling cables | The cables lie in one row at one height, 4mm apart although they are 5mm thick, and each branch to a light runs straight through its neighbors. There is room: the cables fill about a fifth of the trunk. Draw them in two rows, the branches under the rest. Same between the wall trunk and the ceiling trunk |
 | E82 | `generate_electrical_model.py`, thin wires at the fuse box | **Fixed with decision 94.** Two pairs drawn through each other: the D and F returns (2.6mm), and the relay ground through the charge line (1.2mm). Move one of each pair a few millimeters |
 | E83 | `generate_pinhole_water_panel.py`, `panel_power()` | **P-04's cable is drawn branching off the corridor pumps' feed in the ceiling. The report gives it its own fuse (C2) and its own cable from the master switch.** P-02 is drawn tapped off one shared cable down the panel; the report gives each corridor pump its own from the distribution block |
-| E84 | `generate_electrical_model.py:1552`, solar cables | Drawn as one coiled + and − pair, wound through each other. The parts list has six straight cables, a pair per panel. Goes with decision 93 |
+| E84 | `generate_electrical_model.py:1552`, solar cables | **Fixed with decision 93.** Drawn as one coiled + and − pair, wound through each other. The parts list has six straight cables, a pair per panel. Now six straight cables, one pair for each panel |
 | E85 | `generate_electrical_model.py`, `solar_array()` | The panels' frame is three plain rails and two posts, which stand 20 to 35mm into the panels. The parts list has a bought tilt kit and a ground base per panel |
 | E86 | `overview` model | The cooler and its cord are in it twice, in the same place: once with the electrical parts, once with the duct |
 | E87 | `generate_pinhole_water_panel.py:460` | The riser to BV-05 starts in the middle of the blue supply trunk with no tee drawn |
-| E88 | Solar cables inside the power panel | Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them: decision 95 |
-| E89 | Solar + cable, power panel to the switch | Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable |
+| E88 | Solar cables inside the power panel | **Fixed with decision 95.** Three + cables end on a "busbar" drawn as a bare wire, and three − cables on another. No part in the list joins them. Now two Blue Sea 2314 busbars |
+| E89 | Solar + cable, power panel to the switch | **Fixed with decision 93.** Drawn 12mm thick through a 9mm hole in the cover hood. The report has 10 AWG cable, which is thinner; draw its real size and check the hole. Same for the solar − cable. Now all solar cables drawn at 6.9mm; the hood's hole is 11mm with a grommet |
 | E90 | All four thick (2/0) battery cables | **Fixed with decision 94.** Drawn with 15mm bends. **The cable is 15.5mm thick and cannot do that; similar cable needs 78 to 116mm.** New routes for all four: decision 94 |
 | E91 | Pump wires C1 and C2, fuse box to the pump switch | **Fixed with decision 94.** Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
 | E92 | Copper bar, battery contactor to main fuse | **Fixed with decision 96.** Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** The reports also put this fuse on the battery post, not up there: decision 96 |
 | E93 | Solar charger, battery − wire | **Fixed with decision 94.** In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
 | E94 | Electrical Sheet 7, E-stop loop | **Two push-to-break buttons in series "hold" the contactor in. This contactor latches, so they would never open it.** Decision 99a |
 | E95 | Electrical Sheet 7, solar charge line | Drawn to the battery + post; the 3D model, Sheet 5 and the report take it to the (+) busbar. Which is right depends on decision 99b |
+| E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too |
 
 ## What is done
 

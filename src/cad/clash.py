@@ -73,16 +73,12 @@ CONTACTS = [                                                  # (part, part, why
 MERGE = "fixed on tidy-up, comes with the merge"
 CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)", "D": r"^Circuit D (ceiling|drop|feed)", "F": r"^Circuit F (ceiling|drop|feed)"}
 WAITING = [                                                   # (part, part, decision)
-    (r"^Evap Cooler", r"^PV cord", "decision 93"),
     (r"^Cct C branch P-02", r"^Cct C bus", "drawing error E83: each pump has its own cable from the distribution block"),
     (r"^Cct C branch P-04", r"^Cct C feed", "drawing error E83: P-04 has its own cable from the master switch"),
     *((CCT[a], CCT[b], "drawing error E81: ceiling cables drawn 4mm apart at one height; in the trunk they lie loose") for a, b in ("AB", "AC", "AD", "AF", "BC", "BD", "BF", "CD", "CF", "DF")),
-    (r"^PV cord", r"^PV cord", "drawing error E84: one coiled pair stands for six straight cables"),
     (r"^Solar Panel", r"^Tilt Frame", "drawing error E85: the frame is a block-in, not the bought kit"),
     (r"^Evap Cooler", r"^Evap Cooler", "drawing error E86: the overview draws the cooler twice"),
     (r"^BV-05 fresh supply", r"^Blue Supply Trunk", "drawing error E87: the tee between them is not drawn"),
-    (r"^PV[+-] bus", r"^PV[+-] pigtail", "decision 95"),
-    (r"^PV feed \(MC4", r"^Power-panel cover hood", "drawing error E89: the cable is drawn too thick for its hole"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^Weld WW[12]$", r"^(Near|Far) deck|^Transition bearing plate", "decision 85"),
     (r"^Weld WW4$", r"^Container bottom side rail", "decision 85"),

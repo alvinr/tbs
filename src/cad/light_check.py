@@ -158,7 +158,6 @@ KNOWN = {
     "83A": ("in the side walls' folds beside the fixed boxes and the apron", [both(3, 42, -40, 1, 0, 2310)]),
     "83B": ("under the ends of the apron base", [box(20, 42, -1, 192, 0, 10), box(20, 42, 2355, Y1 + 1, 0, 10)]),
     "83C": ("through the top seal at the near swing cut", [box(-16, 2, 172, 182, 2255, 2303)]),
-    "84": ("round the power panel's outlet", [box(1700, 1790, 16, 21, 1855, 1947)]),
 }
 
 

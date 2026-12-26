@@ -597,7 +597,7 @@ def evap_cooler():
     cw, cd, ch = EVAP_W, EVAP_D, EVAP_H          # 508 × 254 × 711 (Hessaire MC18M)
     # Cct-E chain — all SINGLE-SOURCED from the electrical model (em), so the overview can't drift
     # from electrical.skp. (It HAD drifted: the overview's copy ran the AC line + cooler cord to a
-    # stale GFCI height 0.325·PWR_PANEL_H vs em's _OUTLET_VF, so they didn't reach the real outlet.)
+    # stale GFCI height, so they didn't reach the real outlet.)
     import generate_electrical_model as em
     parts.append(em.cooler())      # cooler body + Cct-E cooler cord (panel GFCI -> cooler)
 

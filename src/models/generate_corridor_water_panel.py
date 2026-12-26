@@ -205,16 +205,8 @@ def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None):
     return "\n".join(p)
 
 
-def frame(part="all", brackets=True):
-    """Deep 4-leg box (uprights + butt-jointed rings + feet) with REAR-panel brackets only.
-
-    part="posts" emits the skeleton (uprights + bottom ring + feet + rear-panel brackets);
-    part="rails" emits only the top ring. The construction model installs the posts BEFORE the
-    IBC totes and the top ring AFTER — it would otherwise trap the totes and block the far column
-    going in. part="all" (default) = both, byte-identical to the single-pass output (uprights,
-    bottom ring, top ring, then feet/brackets)."""
-    posts = part in ("all", "posts")
-    rails = part in ("all", "rails")
+def frame(brackets=True):
+    """Deep 4-leg box, shop-welded in one piece: uprights, butt-jointed top and bottom rings and feet, with REAR-panel brackets only."""
     p = []
     ft = ov.IBC_FOOT_PLATE_T                               # foot-plate thickness
     pt = ov.FLOOR_PLATE_T                                  # floor-anchor sub-plate (strongback) thickness
@@ -224,46 +216,43 @@ def frame(part="all", brackets=True):
     # The low front Yd-rail is NARROWED (IBC_FRONT_RAIL_W) and flush with the front uprights' +X face so it
     # runs BETWEEN the front foot's two bolts — their heads stay clear (no access holes).
     front_rail_cx = FRONT_RAIL_CX
-    if posts:
-        for ux in box_xs:                                  # 4 corner uprights
-            for yd in up_yds:
-                p.append(draw.ruby_box("Frame upright", ux, yd, base, S, S, TOP_Z - base, color=draw.C_STEEL))
+    for ux in box_xs:                                  # 4 corner uprights
+        for yd in up_yds:
+            p.append(draw.ruby_box("Frame upright", ux, yd, base, S, S, TOP_Z - base, color=draw.C_STEEL))
     for rz in (base, TOP_Z - S):                           # bottom ring on the foot plate + top ring, rails BUTT between uprights
-        if (posts if rz == base else rails):
-            for ux in box_xs:
-                # The FRONT bottom Yd-rail is LOW (IBC_FRONT_RAIL_H) + NARROW (IBC_FRONT_RAIL_W), flush with the
-                # uprights' +X face so the front foot bolts straddle it with the heads clear (no access holes).  The corridor blue clears it
-                # overhead: the supply trunk crosses at Z210 and only drops to the flush Z104.5 lane at X4641,
-                # −X of the rail face — there is no low Z50 crossing.
-                front_bot = rz == base and ux == FRONT_X
-                rx, rw, rh = (front_rail_cx - ov.IBC_FRONT_RAIL_W / 2, ov.IBC_FRONT_RAIL_W, ov.IBC_FRONT_RAIL_H) if front_bot else (ux, S, S)
-                p.append(draw.ruby_box("Frame rail (Yd)", rx, RAIL_YD_Y0, rz, rw, RAIL_YD_L, rh, color=draw.C_STEEL))
-            for yd in up_yds:
-                p.append(draw.ruby_box("Frame rail (X)", RAIL_X_X0, yd, rz, RAIL_X_L, S, S, color=draw.C_STEEL))
-    if posts:
-        # Floor feet: each upright stands on a foot plate that runs from its outer (tote-side) face INBOARD
-        # only — its corridor-side tab carries the 2× M12 into the sub-plate's tapped bosses, so
-        # neither plate reaches under a bottom-tote pallet.  The FRONT feet shift +X (IBC_FRONT_FOOT_DX) to
-        # clear the processing-tray basin.  The sub-plate spans the corridor between the uprights' outer faces
-        # and self-taps into the cross-members (FA1 — winged TEKs are a container-dependent fab detail, drawn
-        # on the floor-anchor 2D sheet, not modeled here).
-        fp, fd, bpc = ov.IBC_FOOT_PLATE, ov.IBC_FOOT_PLATE_D, ov.IBC_FOOT_BOLT_PCD / 2
-        feet = []
         for ux in box_xs:
-            cx = ux + S / 2 + (ov.IBC_FRONT_FOOT_DX if ux == FRONT_X else 0.0)
-            for yd, sy in ((YD_NEAR, +1), (YD_FAR, -1)):
-                y0 = yd if sy > 0 else yd - fd
-                feet.append((cx - fp / 2, y0, yd + sy * (fd - IBC_FOOT_BOLT_EDGE)))
-        sx0 = min(f[0] for f in feet)
-        sx1 = max(f[0] for f in feet) + fp + 30
-        p.append(draw.ruby_box("Floor-anchor sub-plate", sx0, YD_NEAR, 0, sx1 - sx0, YD_FAR - YD_NEAR, pt, color=draw.C_STEEL))
-        for px0, y0, by in feet:
-            p.append(draw.ruby_box("Foot plate", px0, y0, pt, fp, fd, ft, color=draw.C_STEEL))   # foot ON the sub-plate
-            for dx in (-bpc, bpc):
-                p.append(draw.ruby_bolt("Foot→plate bolt M12", px0 + fp / 2 + dx, by, pt, ft, radius=7, axis="z", color=C_BOLT, head="far", nut=None,
-                                        spec="91280A716", washer_spec="91202A246", washers=(1, 0)))  # FA2 into the sub-plate's tapped hole, split lock under the head
-        if brackets:
-            p.append(rear_panel_brackets())
+            # The FRONT bottom Yd-rail is LOW (IBC_FRONT_RAIL_H) + NARROW (IBC_FRONT_RAIL_W), flush with the
+            # uprights' +X face so the front foot bolts straddle it with the heads clear (no access holes).  The corridor blue clears it
+            # overhead: the supply trunk crosses at Z210 and only drops to the flush Z104.5 lane at X4641,
+            # −X of the rail face — there is no low Z50 crossing.
+            front_bot = rz == base and ux == FRONT_X
+            rx, rw, rh = (front_rail_cx - ov.IBC_FRONT_RAIL_W / 2, ov.IBC_FRONT_RAIL_W, ov.IBC_FRONT_RAIL_H) if front_bot else (ux, S, S)
+            p.append(draw.ruby_box("Frame rail (Yd)", rx, RAIL_YD_Y0, rz, rw, RAIL_YD_L, rh, color=draw.C_STEEL))
+        for yd in up_yds:
+            p.append(draw.ruby_box("Frame rail (X)", RAIL_X_X0, yd, rz, RAIL_X_L, S, S, color=draw.C_STEEL))
+    # Floor feet: each upright stands on a foot plate that runs from its outer (tote-side) face INBOARD
+    # only — its corridor-side tab carries the 2× M12 into the sub-plate's tapped bosses, so
+    # neither plate reaches under a bottom-tote pallet.  The FRONT feet shift +X (IBC_FRONT_FOOT_DX) to
+    # clear the processing-tray basin.  The sub-plate spans the corridor between the uprights' outer faces
+    # and self-taps into the cross-members (FA1 — winged TEKs are a container-dependent fab detail, drawn
+    # on the floor-anchor 2D sheet, not modeled here).
+    fp, fd, bpc = ov.IBC_FOOT_PLATE, ov.IBC_FOOT_PLATE_D, ov.IBC_FOOT_BOLT_PCD / 2
+    feet = []
+    for ux in box_xs:
+        cx = ux + S / 2 + (ov.IBC_FRONT_FOOT_DX if ux == FRONT_X else 0.0)
+        for yd, sy in ((YD_NEAR, +1), (YD_FAR, -1)):
+            y0 = yd if sy > 0 else yd - fd
+            feet.append((cx - fp / 2, y0, yd + sy * (fd - IBC_FOOT_BOLT_EDGE)))
+    sx0 = min(f[0] for f in feet)
+    sx1 = max(f[0] for f in feet) + fp + 30
+    p.append(draw.ruby_box("Floor-anchor sub-plate", sx0, YD_NEAR, 0, sx1 - sx0, YD_FAR - YD_NEAR, pt, color=draw.C_STEEL))
+    for px0, y0, by in feet:
+        p.append(draw.ruby_box("Foot plate", px0, y0, pt, fp, fd, ft, color=draw.C_STEEL))   # foot ON the sub-plate
+        for dx in (-bpc, bpc):
+            p.append(draw.ruby_bolt("Foot→plate bolt M12", px0 + fp / 2 + dx, by, pt, ft, radius=7, axis="z", color=C_BOLT, head="far", nut=None,
+                                    spec="91280A716", washer_spec="91202A246", washers=(1, 0)))  # FA2 into the sub-plate's tapped hole, split lock under the head
+    if brackets:
+        p.append(rear_panel_brackets())
     return "\n".join(p)
 
 

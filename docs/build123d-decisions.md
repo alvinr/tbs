@@ -1461,7 +1461,7 @@ The fixes belong on `tidy-up`.
 | E97 | Solar array labels, electrical Sheets 1, 6 and 7 | **Fixed.** Said 12V and 30A. The panels are 24V-class and give 20.6A together. Now both come from one place |
 | E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
 | E99 | `generate_electrical_model.py`, inverter's 120V line | **Starts at the wrong end of the inverter.** It leaves from the top, where the DC terminals are. The maker's drawing has the 120V outlet at the opposite end: facing down, 65mm above the walkway. Decision 100b |
-| E100 | Construction report, step 1.7 | The tote frame's top ring is fitted last on site, after the totes; the frame report §3.8 welds it in the shop. One of the two is wrong |
+| E100 | Construction report, steps 1.1 and 1.7 | **Fixed.** The tote frame's top ring was fitted last on site, after the totes; the frame report §3.8 welds it in the shop. Checked on the solids: the totes slide in past the finished frame, so it goes in as one welded piece, in step 1.1 |
 
 ## What is done
 

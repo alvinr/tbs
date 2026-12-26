@@ -561,18 +561,22 @@ def shore_charger_leads():
     return '\n'.join(ep_run(k, elbow_r=3 * SHORE_LEAD_R) for k in ("shore +", "shore -"))
 
 
+def terminal_lands():
+    """Every wire that lands on the 5026: [(tag, (x, yd, z), the way its barrel points (axis, sign), wire radius, stud radius)]."""
+    lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else (SHORE_LEAD_R if c == "SC" else WIRE_12AWG_R), 2.4)
+             for c in FUSEBLK_SLOT]
+    lands += [(f"{c} -", neg_screw(*RET_SCREW[c]), ("y", 1), RET_R, 2.4) for c in RET_SCREW]
+    return lands + [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2),
+                    ("relay coil gnd", neg_screw(*RELAY_GND_SCREW), ("y", 1), RET_R, 2.4),
+                    ("shore charger -", neg_screw(*SHORE_NEG_SCREW), ("y", 1), SHORE_LEAD_R, 2.4)]
+
+
 def terminal_lugs():
     """A right-angle (flag) ring terminal at every wire landing on the 5026: the ring flat on the terminal under its
     screw head, the crimp barrel turned 90° along the wire's last leg (up / down off the output screws, out from the
     face for the returns + bus links)."""
     face, p = _FBLK_FACE, []
-    lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else (SHORE_LEAD_R if c == "SC" else WIRE_12AWG_R), 2.4)
-             for c in FUSEBLK_SLOT]
-    lands += [(f"{c} -", neg_screw(*RET_SCREW[c]), ("y", 1), RET_R, 2.4) for c in RET_SCREW]
-    lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2),
-              ("relay coil gnd", neg_screw(*RELAY_GND_SCREW), ("y", 1), RET_R, 2.4),
-              ("shore charger -", neg_screw(*SHORE_NEG_SCREW), ("y", 1), SHORE_LEAD_R, 2.4)]
-    for tag, (x, _, z), (ax_, sgn), wr, pr in lands:
+    for tag, (x, _, z), (ax_, sgn), wr, pr in terminal_lands():
         ring_r, br, bl = pr + 2.4, wr + 0.7, (5 if ax_ == "z" else 9)
         p.append(draw.ruby_cylinder(f"5026 ring terminal ({tag}) ring", x, face, z, ring_r, 1.2, color="#C9A227", axis="y"))
         if ax_ == "z":
@@ -730,51 +734,53 @@ def riser_top(cct, jz=EP_RISER_JOG_Z):
     return [*(on_board if jz < bz else [(EP_RISER_X, ry, jz)]), (EP_RISER_X, ry, sz), (EP_RISER_X, ty, sz), (EP_RISER_X, ty, TRUNK_Z)]
 
 
-def _run(cct, load, part="all"):
-    """part (build-order model): "trunk" = the cable from the load to the ceiling trunk above the riser, "riser" = from there down to the fuse."""
+def run_phases(cct, load):
+    """A single-load circuit in its two building phases: "trunk" = the cable from the load to the ceiling trunk above the riser, "riser" = from there
+    down to the fuse. They meet in the trunk, past the bend."""
     pts = _run_points(cct, load)
     j = next(k for k, q in enumerate(pts) if q[2] == TRUNK_Z)      # into the ceiling trunk above the riser
-    split = (pts[j][0] + math.copysign(60, load[0] - pts[j][0]), *pts[j][1:])     # the two parts meet in the trunk, past the bend
+    split = (pts[j][0] + math.copysign(60, load[0] - pts[j][0]), *pts[j][1:])
+    return {"trunk": [split, *pts[j + 1:]], "riser": [*pts[:j + 1], split]}
+
+
+def _run(cct, load, part="all"):
+    """part (build-order model) = one of run_phases."""
+    pts = _run_points(cct, load) if part == "all" else run_phases(cct, load)[part]
     if part == "riser":
-        return draw.ruby_pipe_run(f"Circuit {cct} riser drop ({CCT[cct][1]})", [*pts[:j + 1], split], CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
-    pts = [split, *pts[j + 1:]] if part == "trunk" else pts
+        return draw.ruby_pipe_run(f"Circuit {cct} riser drop ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
     run = draw.ruby_pipe_run(f"Circuit {cct} ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
-    # P-clips on the out-of-trunk part — the cross off the trunk lane + the drop to the load (the
-    # Fan A far-end cross/drop, the Fan B wall drop). The along-ceiling leg sits in the trunk.
-    i = next(k for k, q in enumerate(pts) if q[2] == TRUNK_Z and q[0] == load[0])   # off the trunk at the load X
-    clips = draw.ruby_clip_run(f"Circuit {cct}", pts[i:], r=CCT_WIRE_R)
+    clips = draw.ruby_clip_run(f"Circuit {cct}", off_trunk(pts, load), r=CCT_WIRE_R)
     return run + ("\n" + clips if clips else "")
 
 
-def _multi_run(cct, ends):
-    """Circuit feeding MULTIPLE ceiling fixtures (LED / safelight): a fuse-block feed
-    onto the ceiling line, a ceiling spine spanning all fixture Xs, and a perpendicular
-    cross+drop at EACH fixture (its own Yd) — all orthogonal, so every light connects."""
-    col, fx, fy, fz = CCT[cct][0], *FUSE_POS[cct]
-    tyd = CCT_TRUNK_YD[cct]         # this circuit's OWN lane across the trunk width
-    ends = sorted(ends)
+def off_trunk(pts, load):
+    """The clipped part of a single-load circuit: the cross off its trunk lane + the drop to the load (Fan A's far-end cross/drop, Fan B's wall
+    drop). The along-ceiling leg sits in the trunk."""
+    return pts[next(k for k, q in enumerate(pts) if q[2] == TRUNK_Z and q[0] == load[0]):]
+
+
+def light_runs(cct, ends):
+    """A lighting circuit to its fixtures: ([(name, points, bend radius or None)], the stretches that are clipped). A feed from the relay to the
+    ceiling line, a spine along the trunk over all fixtures, and a cross + drop at each one (its own Yd)."""
+    what, tyd, ends = CCT[cct][1], CCT_TRUNK_YD[cct], sorted(ends)       # this circuit's OWN lane across the trunk width
     brs = [_dedup([(x, tyd, TRUNK_Z), (x, yd, TRUNK_Z), (x, yd, z)]) for x, yd, z in ends]
-    p = [
-        draw.ruby_pipe_run(f"Circuit {cct} feed ({CCT[cct][1]})",
-                         up_head(cct),
-                         CCT_WIRE_R, color=col, elbow_r=CCT_BEND),
-        draw.ruby_pipe_run(f"Circuit {cct} ceiling spine ({CCT[cct][1]})",     # the end fixtures' drops bend off the spine itself
-                         _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), CCT_WIRE_R, color=col),
-    ]
+    runs = [(f"Circuit {cct} feed ({what})", up_head(cct), CCT_BEND),
+            (f"Circuit {cct} ceiling spine ({what})", _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), None)]     # the end fixtures' drops bend off the spine itself
     longest = {}
     for (x, yd, z), br in zip(ends, brs):
         if abs(yd - tyd) > abs(longest.get(x, (tyd, None))[0] - tyd):
             longest[x] = (yd, br)
-    for i, ((x, yd, z), br) in enumerate(zip(ends, brs)):
-        if len(br) > 1 and 0 < i < len(ends) - 1:
-            p.append(draw.ruby_pipe_run(f"Circuit {cct} drop X{int(x)} ({CCT[cct][1]})",
-                                      br, CCT_WIRE_R, color=col))
+    runs += [(f"Circuit {cct} drop X{int(x)} ({what})", br, None) for (x, _, _), br in list(zip(ends, brs))[1:-1] if len(br) > 1]
     # Clip only the LONG drops (the corridor light's cable crosses the corridor off the trunk), once per X — two fixtures
     # at one X share the stub, so only the longer branch is clipped; the tray/safelight stubs sit at the ceiling.
-    for x, (yd, br) in sorted(longest.items()):
-        if abs(yd - tyd) > 200:
-            p.append(draw.ruby_clip_run(f"Circuit {cct} drop", br, r=CCT_WIRE_R))
-    return '\n'.join(p)
+    return runs, [br for _, (yd, br) in sorted(longest.items()) if abs(yd - tyd) > 200]
+
+
+def _multi_run(cct, ends):
+    """A lighting circuit in 3D: light_runs, with its P-clips."""
+    runs, clipped = light_runs(cct, ends)
+    return '\n'.join([*(draw.ruby_pipe_run(name, pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=bend) for name, pts, bend in runs),
+                      *(draw.ruby_clip_run(f"Circuit {cct} drop", br, r=CCT_WIRE_R) for br in clipped)])
 
 
 def context():
@@ -1039,6 +1045,9 @@ def battery_shelf_screws():
     return ([y0 + 20, y0 + ly / 2, y0 + ly - 20], [y0 + 40, y0 + ly / 2 + 20, y0 + ly - 40]), ([x0 + 20, x0 + lx - 20], [x0 + 40, x0 + lx - 40])
 
 
+BATTERY_LUGS = (("battery -", BATTERY_NEG, (1, 0)), ("main fuse", FUSE_STUD, (0, 1)), ("contactor in", CONTACTOR_STUDS[0], (0, 1)), ("contactor out", CONTACTOR_STUDS[1], (0, 1)))            # the 2/0 lugs that lie flat on a stud: (name, stud, way the cable leaves)
+
+
 def battery():
     """2x 100Ah Mini packs STACKED at the column's left (pack 2 = optional, ghosted, on a ply shelf) with the inverter beside them; contactor
     above the inverter, shore charger above the stack. The main fuse sits on pack 1's + post, under a slot in the shelf: its cable goes to the
@@ -1061,7 +1070,7 @@ def battery():
     p += ep_gear_fixings()
     neg_x, neg_y, lug_z = BATTERY_NEG
     p += [ep_run(k, elbow_r=300) for k in ("battery +", "contactor out", "battery -")]   # one smooth curve each: every bend takes all the length its points leave it
-    for tag, (x, y, z), d, post in (("battery -", BATTERY_NEG, (1, 0), 4), ("main fuse", FUSE_STUD, (0, 1), 4), ("contactor in", CONTACTOR_STUDS[0], (0, 1), 4), ("contactor out", CONTACTOR_STUDS[1], (0, 1), 4)):
+    for tag, (x, y, z), d in BATTERY_LUGS:
         p.append(draw.ruby_cylinder(f"Lug: {tag} ring", x, y, z - CABLE_2_0_R, 11, 2.4, color="#C9A227"))
         b = (x + 12 * d[0], y + 12 * d[1], z)
         p.append(draw.ruby_cylinder(f"Lug: {tag} barrel", *b, CABLE_2_0_R + 0.7, 26, color="#C9A227", axis="x" if d[0] else "y"))
@@ -1278,28 +1287,21 @@ def cooler_outlet():
     return '\n'.join(p)
 
 
+def cooler_cord_points():
+    """The cooler's cord, outlet to cooler (x, yd, z)."""
+    out = PWR_PANEL_FACE_Y - OUTLET_GASKET[2] - OUTLET_STRAP_T - OUTLET_FACE   # the outlet's face
+    drop = -WALL - 15                     # the cord hangs down inside the cover, in front of the pan's flange
+    return [(OUTLET_X, out, OUTLET_Z), (OUTLET_X, drop, OUTLET_Z), (OUTLET_X, drop, PWR_PANEL_Z - PWR_PANEL_FLANGE - 20),
+            (EVAP_DUCT_X + EVAP_W / 2 - 80, -WALL - EVAP_D / 2 - 100, EVAP_H - 70)]      # the cooler's top inlet
+
+
 def cooler():
     """SINGLE OWNER of the external evap-cooler BODY + its Cct-E 120V cooler cord (panel GFCI ->
     cooler). external_panel() and the overview's evap_cooler() both call this, so neither can
-    drift — the overview had a ported copy whose GFCI height had gone stale (0.325 vs _OUTLET_VF),
-    so its cord didn't reach the real outlet. The Ø200 supply duct stays with the overview (no
-    ventilation sub-model owns it)."""
-    cw, cd, ch = EVAP_W, EVAP_D, EVAP_H
-    cx = EVAP_DUCT_X - cw / 2
-    cyd = -WALL - cd - 100         # ground stand-off off the pinhole wall
-    gfci_x, gfci_z = OUTLET_X, OUTLET_Z
-    out = PWR_PANEL_FACE_Y - OUTLET_GASKET[2] - OUTLET_STRAP_T - OUTLET_FACE   # the outlet's face
-    drop = -WALL - 15                     # the cord hangs down inside the cover, in front of the pan's flange
-    inx = cx + cw - 80                    # cooler-top inlet
-    p = [draw.ruby_box("Evap Cooler (Hessaire MC18M, external)", cx, cyd, 0,
-                       cw, cd, ch, color=draw.C_EVAP)]
-    p.append(draw.ruby_coil_cord("Cct E cooler cord (panel GFCI -> cooler, flexible)",
-                               [(gfci_x, out, gfci_z),
-                                (gfci_x, drop, gfci_z),
-                                (gfci_x, drop, PWR_PANEL_Z - PWR_PANEL_FLANGE - 20),
-                                (inx, cyd + cd / 2, ch - 70)],
-                               r=5, color="#E8884A"))
-    return '\n'.join(p)
+    drift. The Ø200 supply duct stays with the overview (no ventilation sub-model owns it)."""
+    return '\n'.join([draw.ruby_box("Evap Cooler (Hessaire MC18M, external)", EVAP_DUCT_X - EVAP_W / 2, -WALL - EVAP_D - 100, 0,      # 100mm off the wall
+                                    EVAP_W, EVAP_D, EVAP_H, color=draw.C_EVAP),
+                      draw.ruby_coil_cord("Cct E cooler cord (panel GFCI -> cooler, flexible)", cooler_cord_points(), r=5, color="#E8884A")])
 
 
 def inverter_box():

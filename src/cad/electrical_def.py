@@ -48,6 +48,7 @@ CATALOG.setdefault("92005A326", dict(kind="pan", d=5, L=t.BUSBAR_SCREW_L, head_d
 S6, S14, S8, S8S, M6 = "91070A252", "90190A313", "90031A205", "90031A201", "92005A430"
 M5L, S10 = "M5x35", "#10x1in"                                # supplier numbers still to come
 CATALOG.setdefault(M5L, dict(kind="pan", d=5, L=t.BUSBAR_SCREW_L_POS, head_d=t.M5_PAN_HEAD_D, head_h=t.M5_PAN_HEAD_H))
+CATALOG.setdefault("hood-seal-washer-m6", dict(kind="washer", d=6, od=t.PWR_HOOD_SEAL_OD, id=6.4, t=(t.PWR_HOOD_SEAL_T,) * 2, color="#3A3A3A"))
 CATALOG.setdefault(S10, dict(kind="pan", d=t.WS10_D, L=t.WS10_L, head_d=t.WS10_HEAD_D, head_h=t.WS10_HEAD_H))
 CATALOG.setdefault(S8S, dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 CATALOG.setdefault(S8, dict(kind="flat", d=t.WS8_D, L=t.SKID_BLOCK_SCREW_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
@@ -231,7 +232,7 @@ def closures(crest=t.CONTAINER_FLAT_X):
 
 def pan(on_wall=True):
     """The recessed pan, its flange and hood; on_wall adds the closures and the corrugated wall they are welded to."""
-    out = []
+    out, J = [], []
 
     def add(key, name, solid, reg="power-panel-box", color=STEEL, mat="steel", **k):
         out.append(Part(key, name, solid, mat, reg, color, **k))
@@ -259,12 +260,16 @@ def pan(on_wall=True):
         for tag, y in (("plate", IN_Y), ("hood", back)):
             add(f"stud-{k}-{tag}-washer", f"Hood rod washer M6 ({tag})", K.cut(K.rod(at(y), (0, 1, 0), 6, wt), K.rod(at(y), (0, 1, 0), 3.2, wt)), "washer-m6-flat", ST, "stainless", make="bought")
             add(f"stud-{k}-{tag}-nut", f"Hood rod nut M6 ({tag})", K.cut(K.hexagon(at(y + wt), (0, 1, 0), 10, nh), K.rod(at(y + wt), (0, 1, 0), r, nh)), "nut-m6-nyloc", ST, "stainless", make="bought")
+    for sign, (x, zc) in zip("+-", em.PV_BUS_C):
+        for z in (zc - t.PV_BUS_MOUNT / 2, zc + t.PV_BUS_MOUNT / 2):
+            J.append(Joint(f"Solar busbar ({sign}) screw", M5L, "busbar-screw-m5x35", (x, FACE_Y, z), (0, 1, 0), ["face"], FT + t.PV_BUS_BASE_H, hole=t.PV_BUS_BOLT_HOLE,
+                           under=("hood-seal-washer-m6",), back=("93475A240", "93625A200")))
     if on_wall:
         for key, s in closures():
             add(key, "Valley closure (3mm steel)", s, "power-panel-flashing")
         hull = K.cut(SH.pinhole_wall(PX - 260, PX + PW + 260, PZ - 140, PZ + PH + 140), K.box(CUT[0], -100, CUT[2], CUT[1] - CUT[0], 200, CUT[3] - CUT[2]))
         add("hull", "Container wall (corrugated steel)", hull, "", "#9AA0A6", make="context", moves=False)
-    return P.build(out, [])
+    return P.build(out, J)
 
 
 def blank():
@@ -282,7 +287,7 @@ def blank():
 
 COVERED = (r"Contactor block|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia clip|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5|spacer)|Relay [DF] (tab (packer|screw)|M5 washer)")
-PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod "
+PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod |Solar busbar \(.\) (mounting screw|sealing|M5) "
 
 
 def joined(got):

@@ -106,11 +106,10 @@ def _common(pair):
         return i, j, f"{type(e).__name__}: {e}"
 
 
-def moved():
-    """Bought parts and pipes that have left the old scripts but still stand in the assembled model as those draw them."""
+def swings():
+    """The room the valves' levers take, which the models do not draw."""
     import shelf_def as D
-    return [("shelf_def", p.name, p.solid) for p in D.neighbors()
-            if p.key.startswith("ba") and not p.name.startswith("Battery shelf") or p.name.endswith("lever swing")]
+    return [("shelf_def", p.name, p.solid) for p in D.neighbors() if p.name.endswith("lever swing")]
 
 
 def parts(today):
@@ -119,10 +118,7 @@ def parts(today):
     out = [(own, name, body) for (tag, name, _, _, own), body in zip(rows, K.load(path), strict=True) if tag not in ("Optical Cone", "Image Cone")]
     if today:
         return out
-    new = moved()
-    there = np.array([[*K.bounds(b)[0], *K.bounds(b)[1]] for _, _, b in new])
-    out = [q for q in out if q[0] or np.abs(there - [*K.bounds(q[2])[0], *K.bounds(q[2])[1]]).max(1).min() > 1]
-    return out + new + [("container_def", p.name, p.solid) for p in A.container("folded")[0]]
+    return out + swings() + [("container_def", p.name, p.solid) for p in A.container("folded")[0]]
 
 
 def is_run(name, body):

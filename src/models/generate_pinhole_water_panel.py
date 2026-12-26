@@ -469,10 +469,7 @@ def tap01_supply():
          hose_out], pr))
     p.append(cp.ball_valve("BV-06 (spray on/off)", b5x, b5y, ov.BV06_Z, "z", hdir="+y"))   # 2-way ON/OFF — WALL-mounted, reach height
     p.append(draw.ruby_coil_cord("Spray-bar supply hose (BV-06 -> spray bar, coiled)",
-        [hose_out,                                     # out of the riser-top elbow
-         (2380, 480, 720),                             # FORWARD-low to the pole area (below the pinhole Z1024)
-         (2410, 660, 440),                             # LONG service loop — droop down for slack (forward of the pinhole)
-         (2420, 633, 1303)], r=7, color=draw.C_PIPE_FRESH, color2=draw.C_PIPE_RECYCLE))    # MIXED stripe — UP alongside the pole to the pole-top feed
+        [hose_out, *SPRAY_HOSE_PTS], r=7, color=draw.C_PIPE_FRESH, color2=draw.C_PIPE_RECYCLE))    # MIXED stripe — UP alongside the pole to the pole-top feed
     # TAP-01 chem branch (3/4in) up over the shelf + BV-04 isolation (overview path)
     p.append(cp.pvc_run("TAP-01 Branch (3/4in)",
         [(ov.TAP_X, yd, fz + 50), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),
@@ -672,136 +669,120 @@ def labels_ruby():
     return '\n'.join(rows)
 
 
-def panel_power(include_switch=True, part="all"):
-    """Circuit-C power + cabling to the TWO plumbing panels ONLY (no other electrical shown).
-    Routed to NEVER cross a pipe (plumbing-skill rule): the corridor run lives in the CHASE
-    between the pump-mount shirt and the rear panel — a clear vertical channel behind the pump
-    bodies. Ceiling feed → master switch + 12V distribution block in the chase → vertical bus
-    down the chase → short back-taps to each pump (behind the body). One branch runs along the
-    ceiling (in the tote-free corridor lane) to the Pinhole-Wall panel → P-02.
+# The coiled spray hose after the riser-top elbow: forward and low to the pole area (below the pinhole, Z1024), a long droop for slack, up beside the pole to its top feed
+SPRAY_HOSE_PTS = [(2380, 480, 720), (2410, 660, 440), (2420, 633, 1303)]
 
-    part="corridor" = everything EXCEPT the final EP drop (the dist block, bus, pump taps, P-02
-    branch + the ceiling feed run STOPPING at the pinhole-wall trunk above the EP) — the
-    construction model installs this in Phase 1, wired to the pinhole wall. part="ep_link" = just
-    the EP-drop segment (+ master switch), connected in Phase 4. "all" (default) = the original
-    single feed run + everything, byte-identical."""
-    do_corr = part in ("all", "corridor")
-    do_link = part in ("all", "ep_link")
-    from tbs_constants import C_CCT_C1
+PUMP_WIRE_R = 4                                                      # the pumps' cable, radius (16 AWG pair)
+PUMP_TAP_X = cp.PXC + cp.PVB_R - 10                                  # 5024 — tap tip, 10mm into each pump's back
+PUMP_BUS_X = (cp.SHIRT_X + cp.EQT + cp.BACK_X) / 2                   # bus lane: the middle of the shirt / rear-panel chase
+
+
+def pump_routes():
+    """{run: (x, yd, z) points} of the pump cables: the feed from the panel's master switch to the distribution block, the bus from there to
+    the corridor pumps, each drain pump's way through its switch ("line P-05", "load P-05", …) and the branches to P-02 and P-04. The 3D
+    runs, their clips and the build123d definitions all draw THESE.
+
+    The corridor's part lies in the chase between the pump-mount shirt and the rear panel, a clear vertical channel behind the pump bodies,
+    so no cable crosses a pipe (plumbing-skill rule)."""
     import generate_electrical_model as em
-    PWR = C_CCT_C1                                  # Cct-C color (magenta) — matches fuse C; distinct from every water color
-    cr = 4                                          # thin 16 AWG conductor (was 7 — too fat; crowded the fuse-D feed + battery − riser)
-    p = []
-    TY, TZ = em.CCT_TRUNK_YD["C1"], em.TRUNK_Z      # pinhole-wall ceiling trunking line — the Cct C lane of electrical.skp's trunk
-    ptop = cp.PSTACK['P-03'] + cp.PVB_H              # 1920 — top of the pump column
-    BKX = (cp.SHIRT_X + cp.EQT + cp.BACK_X) / 2       # bus lane: the middle of the shirt / rear-panel chase
-    by  = cp.CTR_Y                                    # 1181 — corridor center (tote-free, between back uprights)
-    fr = ov.BB_OD / 2
-    pwr_edge_x = P04_DROP_X
-    p04_body_x = P04_BODY_X
-    epx = 1979                                       # EP fuse-block C X (electrical.skp)
-    swx = epx + 200                                  # 2179 — master switch 200mm toward the IBC end (clear of the EP kit)
-    z_lo = cp.PSTACK['P-01'] + 90                     # 705  — lowest pump tap
-    z_hi = cp.PSTACK['P-03'] + 90                     # 1830 — highest pump tap
-    zc   = DIST_BLOCK_Z
-    # ── MASTER SWITCH on the ELECTRICAL PANEL — one cutoff upstream of EVERYTHING (avoids a
-    #    corridor switch + its through-panel wiring; puts BOTH P-02 and the corridor pumps
-    #    downstream of it).  Red disconnect lever like the DV handles. ──
-    if include_switch:   # standalone: draw the REAL EP master switch (owned by em) + feed off it
-        import generate_electrical_model as em
-        if do_link:
-            p.append(em.master_switch())
-        fx, fy, fz = em.MASTER_SW_POS
-    else:                # EP present (overview + water): feed off the EP panel's OWN master switch, ON the panel
-        import generate_electrical_model as em
-        fx, fy, fz = em.MASTER_SW_POS
-    # ── feed: EP master switch → Yd20 ceiling trunk (per electrical.skp, clear of the center
-    #    LEDs) → down to the corridor 12V DISTRIBUTION BLOCK.  Split at index 2 = (fx,TY,TZ), the
-    #    pinhole-wall ceiling trunk above the EP: corridor side (Phase 1) vs EP drop (Phase 4). ──
+    TY, TZ = em.CCT_TRUNK_YD["C1"], em.TRUNK_Z       # pinhole-wall ceiling trunking line — the Cct C lane of electrical.skp's trunk
+    by, zc = cp.CTR_Y, DIST_BLOCK_Z                  # 1181 — corridor center (tote-free, between back uprights)
     # The busbar sits on the rear panel's FRONT face above the pump shirt, facing the corridor.  The feed crosses at
     # the ceiling, passes UNDER the frame's top ring rail at the busbar Yd, and drops straight onto the busbar top.
-    cx_clear = DIST_BLOCK_X                           # drop lane: over the busbar, just −X of the rear uprights (5104+)
-    urz      = cp.TOP_Z - ov.IBC_FRAME_RHS - 60       # 2185 — under the top ring rail (bottom 2245), above the panel/pumps
+    drop = DIST_BLOCK_X                              # over the busbar, just −X of the rear uprights (5104+)
+    urz = cp.TOP_Z - ov.IBC_FRAME_RHS - 60           # 2185 — under the top ring rail (bottom 2245), above the panel/pumps
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),
-    # right through the BKX/by cable drop: the feed + bus jog +Yd around it, between that pipe and the spine face (Yd1206).
-    x4z = cp.X4_WRAP_Z
-    jog_yd = cp.IBC4_DRAW_YD - cp.RP - 8              # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
-    def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg if it is in the way
-        hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
-        return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
-    head = em.pump_feed_head()
-    nh = len(head)
-    feed = head + [(pwr_edge_x, TY, TZ),
-            (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # along the trunk to the clear drop lane, +Yd to the block Yd, DROP to under the rail
-            (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
+    # right through the bus drop: the bus passes that leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side).
+    x4z, jog = cp.X4_WRAP_Z, cp.IBC4_DRAW_YD - cp.RP - 8
+    z_lo = cp.PSTACK['P-01'] + 90                    # 705  — lowest pump tap
+    hit = z_lo < x4z < zc and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
+    round_x4 = [(PUMP_BUS_X, by, x4z + 40), (PUMP_BUS_X, jog, x4z + 40), (PUMP_BUS_X, jog, x4z - 40), (PUMP_BUS_X, by, x4z - 40)] if hit else []
+    out = {"feed": [*em.pump_feed_head(), (P04_DROP_X, TY, TZ), (drop, TY, TZ), (drop, by, TZ), (drop, by, urz), (drop, by, zc + 45)],
+           "bus": [(PUMP_BUS_X, by, zc), *round_x4, (PUMP_BUS_X, by, z_lo), (PUMP_TAP_X, by, z_lo)]}      # ends on P-01; P-02 tees off it
+    # P-04 (on the filter skid), AROUND the filters: down out of the ceiling trunk at the pinhole-side plywood edge, back under the top side
+    # rail onto the ply face, DROP the edge (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under P-04, then tap +Yd into
+    # its body from the wall side.  Never passes through a filter or the Yd104 skid-plumbing plane.
+    z, face = SROW_Z0 + cp.PVB_R, ov.EQPANEL_T + PUMP_WIRE_R + CABLE_CLIP_STRAP   # on its P-clips on the backing's face (the strap stands it off)
+    out["branch P-04"] = [(P04_DROP_X, TY, TZ), (P04_DROP_X, TY, em.WALL_DROP_Z), (P04_DROP_X, face, em.WALL_DROP_Z), (P04_DROP_X, face, z), (P04_BODY_X, face, z), (P04_BODY_X, SROW_YD - 14, z)]
+    # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03
+    # switch on the near-upper board (line) → back behind the pump → pump tap (load).
+    X, YC, YL = cp.DSW_CABLE_X, cp.DSW_CABLE_YD, cp.DSW_LOAD_YD
+    for pump in ("P-05", "P-03"):
+        ly = cp.DSW_LINE_YD[pump]                     # own riser lane off the block, clear of the feed drop (by)
+        zg = cp.DSW_Z0[pump] - cp.DSW_GLAND_L          # gland mouths, under the box
+        zl, zd = (zg - cp.DSW_RUN_DZ[0 if cp.DSW_UPPER[pump] == c else 1] for c in ("line", "load"))
+        ztap, zp = cp.PSTACK[pump] + 90, cp.DSW_PANEL_Z[pump]
+        gl, gd = cp.dsw_gland_x(pump, "line"), cp.dsw_gland_x(pump, "load")
+        out[f"line {pump}"] = [(PUMP_BUS_X, ly, zc - 45), (PUMP_BUS_X, ly, zp), (X, ly, zp), (X, YC, zp), *([(X, YC, zl)] if zl != zp else []), (gl, YC, zl), (gl, YC, zg)]
+        out[f"load {pump}"] = [(gd, YC, zg), (gd, YC, zd), (X, YC, zd), (X, YL, zd), *([(X, YL, ztap)] if ztap != zd else []), (PUMP_TAP_X, YL, ztap)]
+    z = cp.PSTACK["P-04"] + 90                        # P-02 stands in P-04's vacated slot
+    out["branch P-02"] = [(PUMP_BUS_X, by, z), (PUMP_TAP_X, by, z)]
+    return out
+
+
+def pump_clips():
+    """{run: (the stretch of it that is clipped, what its clips stay clear of)}; the rest lies in the trunk, the riser or the panel's own box."""
+    R, r = pump_routes(), cp.PVB_R
+    bodies = [((cp.PXC - r, cp.CTR_Y - r, z0), (cp.PXC + r, cp.CTR_Y + r, z0 + cp.PVB_H + cp.PCAP_H)) for z0 in cp.PSTACK.values()]          # the pump bodies the switch cables run beside
+    band, ly = PUMP_WIRE_R + CABLE_CLIP_STRAP, cp.DSW_LINE_YD["P-05"]
+    beside = ((PUMP_BUS_X - band, ly - band, SW_CLIP_Z - 4 * band), (PUMP_BUS_X + band, ly + band, SW_CLIP_Z + 6))   # P-03's line runs 12mm beside P-05's: its clip steps up past that one
+    return {"feed": (R["feed"][-4:], ()), "branch P-04": (R["branch P-04"][2:], draw.run_boxes(p04_suction_pts(), cp.RP)), "bus": (R["bus"], ()),
+            "line P-05": (R["line P-05"], bodies), "load P-05": (R["load P-05"], bodies), "line P-03": (R["line P-03"], bodies + [beside]), "load P-03": (R["load P-03"], bodies),
+            "branch P-02": (R["branch P-02"], ())}
+
+
+PUMP_RUN_NAMES = {"feed": ("Cct C feed (EP master sw -> corridor dist block)", "Cct C feed"), "branch P-04": ("Cct C branch P-04 (filter skid)", "Cct C branch P-04"),
+                  "bus": ("Cct C bus + P-01 elbow tap (rear)", "Cct C pump bus"), "branch P-02": ("Cct C branch P-02",) * 2,
+                  **{f"line {p}": (f"Cct C {p} switch line (bus -> {p.replace('P', 'S')})", f"Cct C {p} switch line") for p in ("P-05", "P-03")},
+                  **{f"load {p}": (f"Cct C {p} switch load ({p.replace('P', 'S')} -> {p})", f"Cct C {p} switch load") for p in ("P-05", "P-03")}}      # run, its clips
+FEED_PART_NAMES = {"ep_link": "Cct C feed (EP master sw -> pinhole-wall ceiling)", "corridor": "Cct C feed (pinhole-wall ceiling -> corridor dist block)"}
+
+
+def feed_parts():
+    """The feed in its two building phases: up the panel to the ceiling trunk (phase 4), and from there to the corridor (phase 1). They meet
+    mid-span on the ceiling, not at a corner."""
+    import generate_electrical_model as em
+    feed, n = pump_routes()["feed"], len(em.pump_feed_head())
+    mid = ((feed[n - 1][0] + feed[n][0]) / 2, *feed[n][1:])
+    return {"ep_link": feed[:n] + [mid], "corridor": [mid] + feed[n:]}
+
+
+def panel_power(include_switch=True, part="all"):
+    """The pumps' power and cabling, for both plumbing panels (no other electrical shown), from the master switch on the ELECTRICAL PANEL: one
+    cutoff upstream of every pump.
+
+    part="corridor" = everything EXCEPT the drop to the electrical panel, which the construction model installs in Phase 1, wired to the
+    pinhole wall; part="ep_link" = that drop alone (+ master switch), connected in Phase 4; "all" (default) = one feed run + everything."""
+    do_corr, do_link = part in ("all", "corridor"), part in ("all", "ep_link")
+    from tbs_constants import C_CCT_C1
+    import generate_electrical_model as em
+    p, R, C = [], pump_routes(), pump_clips()
+    PWR = C_CCT_C1                 # Cct-C magenta: matches fuse C, distinct from every water color
+    run = lambda name, pts: p.append(draw.ruby_pipe_run(name, pts, PUMP_WIRE_R, color=PWR))      # noqa: E731
+    clips = lambda key: p.append(draw.ruby_clip_run(PUMP_RUN_NAMES[key][1], C[key][0], avoid=C[key][1], r=PUMP_WIRE_R))      # noqa: E731
+    if include_switch and do_link:   # standalone: draw the REAL EP master switch (owned by em)
+        p.append(em.master_switch())
     if part == "all":
-        p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> corridor dist block)", feed, cr, color=PWR))
+        run(PUMP_RUN_NAMES["feed"][0], R["feed"])
     else:
-        mid = ((feed[nh - 1][0] + feed[nh][0]) / 2, TY, TZ)     # hand off mid-span on the ceiling, not at the corner (no butt corner)
-        if do_link:
-            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:nh] + [mid], cr, color=PWR))
-        if do_corr:
-            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", [mid] + feed[nh:], cr, color=PWR))
-    if part == "all" or do_corr:
-        # P-clip supports on the corridor-exposed part of the feed (the Yd-traverse + the drop onto the
-        # dist block, out past the ceiling trunk) — mirrors the plumbing pipe-support-clips.
-        p.append(draw.ruby_clip_run("Cct C feed", feed[nh + 1:], r=cr))
-    # ── P-04 (tray-drain pump, relocated to the filter skid) taps the trunk off the master-switch
-    #    feed → drops down the pinhole wall (Yd20, behind the skid) → into P-04's body from the wall
-    #    side.  (P-02 is now a corridor-column pump — wired off the corridor bus below.) ──
-    p4z  = SROW_Z0 + cp.PVB_R                         # P-04 body-center Z on the skid
-    p4ty = SROW_YD - 14                               # just behind the surface-mounted P-04 body (wall side; clears the Yd104 skid plumbing in front)
+        for k in ("ep_link", "corridor"):
+            if k == part:
+                run(FEED_PART_NAMES[k], feed_parts()[k])
     if do_corr:
-        # Route AROUND the filters: down out of the ceiling trunk at the pinhole-side plywood edge, back under the top side
-        # rail onto the ply face, DROP the edge (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under
-        # P-04, then tap +Yd into P-04's body.  Never passes through a filter or the Yd104 skid-plumbing plane.
-        fy04 = ov.EQPANEL_T + cr + CABLE_CLIP_STRAP   # on its P-clips on the backing's face (the strap stands it off)
-        _p04br = [(pwr_edge_x, TY, TZ), (pwr_edge_x, TY, em.WALL_DROP_Z), (pwr_edge_x, fy04, em.WALL_DROP_Z),
-                  (pwr_edge_x, fy04, p4z), (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
-        p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
-        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br[2:], avoid=draw.run_boxes(p04_suction_pts(), cp.RP), r=cr))
-        # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
+        clips("feed")
+        run(PUMP_RUN_NAMES["branch P-04"][0], R["branch P-04"])
+        clips("branch P-04")
         p.append(draw.ruby_box("12V distribution block (Cct C, rear)", *dist_block_box(), color="#3A3A42"))   # on the rear panel's front face, facing the corridor
-        # power bus down the back, with SMOOTH elbows turning into the TOP (P-03) and BOTTOM (P-01)
-        # pumps as one continuous run; the two middle pumps tee off the bus.
-        xin = cp.PXC + cp.PVB_R - 10                      # 5024 — tap tip, 10mm into each pump back
-        bus_pts = [(BKX, by, zc)] + _jog(zc, z_lo) + [(BKX, by, z_lo), (xin, by, z_lo)]   # block → down the chase (around the X4 crossing) to P-01 (P-02 tees off below)
-        p.append(draw.ruby_pipe_run("Cct C bus + P-01 elbow tap (rear)", bus_pts, cr, color=PWR))
-        # P-clips carrying the pump-feed bus down the rear of the corridor plumbing panel.
-        p.append(draw.ruby_clip_run("Cct C pump bus", bus_pts, r=cr))
-        # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03
-        # switch on the near-upper board (line) → back behind the pump → pump tap (load).
+        run(PUMP_RUN_NAMES["bus"][0], R["bus"])
+        clips("bus")
         p += cp.drain_pump_switches()
-        pump_bodies = [((cp.PXC - cp.PVB_R, cp.CTR_Y - cp.PVB_R, z0), (cp.PXC + cp.PVB_R, cp.CTR_Y + cp.PVB_R, z0 + cp.PVB_H + cp.PCAP_H))
-                       for z0 in cp.PSTACK.values()]          # clip keep-outs: the pump bodies the switch cables run beside
-        clip_keepout, band = [], cr + CABLE_CLIP_STRAP
         for pump in ("P-05", "P-03"):
-            ly = cp.DSW_LINE_YD[pump]                     # own riser lane off the block, clear of the feed drop (by)
-            zg = cp.DSW_Z0[pump] - cp.DSW_GLAND_L          # gland mouths, under the box
-            zrun = {c: zg - cp.DSW_RUN_DZ[0 if cp.DSW_UPPER[pump] == c else 1] for c in ("line", "load")}
-            zl, zd = zrun["line"], zrun["load"]
-            ztap = cp.PSTACK[pump] + 90
-            zp = cp.DSW_PANEL_Z[pump]
-            gl, gd = cp.dsw_gland_x(pump, "line"), cp.dsw_gland_x(pump, "load")
-            line = [(BKX, ly, zc - 45), (BKX, ly, zp), (cp.DSW_CABLE_X, ly, zp), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zp)]
-            if zl != zp:
-                line.append((cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zl))
-            line += [(gl, cp.DSW_CABLE_YD, zl), (gl, cp.DSW_CABLE_YD, zg)]
-            load = [(gd, cp.DSW_CABLE_YD, zg), (gd, cp.DSW_CABLE_YD, zd), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zd), (cp.DSW_CABLE_X, cp.DSW_LOAD_YD, zd)]
-            if ztap != zd:
-                load.append((cp.DSW_CABLE_X, cp.DSW_LOAD_YD, ztap))
-            load.append((xin, cp.DSW_LOAD_YD, ztap))
-            p.append(draw.ruby_pipe_run(f"Cct C {pump} switch line (bus -> {pump.replace('P', 'S')})", line, cr, color=PWR))
-            p.append(draw.ruby_pipe_run(f"Cct C {pump} switch load ({pump.replace('P', 'S')} -> {pump})", load, cr, color=PWR))
-            p.append(draw.ruby_clip_run(f"Cct C {pump} switch line", line, avoid=pump_bodies + clip_keepout, r=cr))
-            clip_keepout = [((BKX - band, ly - band, SW_CLIP_Z - 4 * band), (BKX + band, ly + band, SW_CLIP_Z + 6))]   # the next line runs 12mm beside: its clip steps up past this one
-            p.append(draw.ruby_clip_run(f"Cct C {pump} switch load", load, avoid=pump_bodies, r=cr))
-        # corridor branch tap: P-02 (in P-04's vacated slot)
-        for label, key in (("P-02", "P-04"),):
-            z = cp.PSTACK[key] + 90
-            _br = [(BKX, by, z), (xin, by, z)]
-            p.append(draw.ruby_pipe_run(f"Cct C branch {label}", _br, cr, color=PWR))
-            p.append(draw.ruby_clip_run(f"Cct C branch {label}", _br, r=cr))
+            run(PUMP_RUN_NAMES[f"line {pump}"][0], R[f"line {pump}"])
+            run(PUMP_RUN_NAMES[f"load {pump}"][0], R[f"load {pump}"])
+            clips(f"line {pump}")
+            clips(f"load {pump}")
+        run(PUMP_RUN_NAMES["branch P-02"][0], R["branch P-02"])
+        clips("branch P-02")
     return "\n".join(p)
 
 

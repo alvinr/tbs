@@ -122,3 +122,29 @@ def jumper(name, a, b, od, tag=""):
     """The braided hose that takes up movement in a pipe, from a to b, drawn ribbed so it reads as a hose. A part's key is its name."""
     n, d, u = max(8, int(math.dist(a, b) / (od * 0.35))), math.dist(a, b), unit(sub(b, a))
     return [Part(f"{name}-{i + 1}", name, K.rod(go(a, u, d * i / n), u, od / 2 * (0.8 if i % 2 else 1), d / n), None, "braided-hose", FLEX, make="bought", plain=True, tag=tag) for i in range(n)]
+
+
+def coil(name, pts, r, reg, color, stripe=None):
+    """A coiled cord or hose of radius r: on every leg a helix between two straight ends, in short straight pieces; `stripe` = the color of every
+    second half turn. A part's key is its name."""
+    radius, pitch, per_turn, out = 5.6 * r, 18.0 * r, 8, []
+
+    def piece(a, b, k=0):
+        out.append(Part(name, name, K.rod(a, unit(sub(b, a)), r, math.dist(a, b)), None, reg, stripe if stripe and k // (per_turn // 2) % 2 else color, make="bought", plain=True))
+    for a, b in zip(pts, pts[1:]):
+        n, d = math.dist(a, b), unit(sub(b, a))
+        end = min(max(0.10 * n, 3.0 * r), 0.30 * n)
+        p, length = go(a, d, end), n - 2 * end
+        piece(a, p)
+        if length > pitch / 2:
+            u = unit(cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0)))
+            w, steps, last = cross(d, u), max(8, round(length / pitch * per_turn)), p
+            for k in range(1, steps + 1):
+                q = 2 * math.pi * length / pitch * k / steps
+                at = go(go(go(p, d, length * k / steps), u, radius * math.cos(q)), w, radius * math.sin(q))
+                piece(last, at, k - 1)
+                last = at
+            p = go(p, d, length)
+            piece(last, p)
+        piece(p, b)
+    return out

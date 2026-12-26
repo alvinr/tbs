@@ -85,7 +85,7 @@ def sheet6():
     v = s.view(x, y, 225, 168, k, D.RIM[0] - 22, D.RIM[2] - 15, None, look="far")
     s.title(x + 112, y + 182, "VIEW A — FRONT ELEVATION, EXTERIOR FACE (1:2)")
     s.text(x + 112, y + 179, "from outside, looking in through the pinhole wall (+Yd)", fs=6.4, color=C_DIM, ha="center")
-    v.see(fasteners=False, past=-60)
+    v.see(past=-60)
     px, pz = D.PX, D.PZ
     for zf in t.PP_MC4_ZS:
         for q, c in zip(t.PP_MC4_XS, ("white", C_OUT)):
@@ -112,7 +112,7 @@ def sheet6():
     w = s.view(x2 - 7, y - 14, 115, 184, k2, D.SKIN - 38, D.RIM[2] - 5, None, look="left")
     s.title(x2 + 50, y + 190, "VIEW B — CROSS-SECTION, RECESSED PAN (1:1.75)")
     s.text(x2 + 50, y + 187, f"vertical cut through the inlet and the outlet (X{fmt_num(cut_x)}), looking toward the cargo doors", fs=6.4, color=C_DIM, ha="center")
-    w.see(past=cut_x, depth=215, fasteners=False, skip=("hull",), faint=False)
+    w.see(past=cut_x, depth=215, skip=("hull",), faint=False)
     w.cut(cut_x, skip=("NEMA inlet", "WR duplex in"), fasteners=False)
     top = y + 174
     s.text(x2 - 6, top + 6, "EXTERIOR", fs=7.4, bold=True, color=C_DIM, ha="center")

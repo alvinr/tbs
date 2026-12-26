@@ -4,7 +4,7 @@
 with their flexible jumpers, and water_routes' lines along the pinhole wall. Where they run is still read from the two water panel modules' named positions.
 
 Not here: the blue trunk's floor lane, P-02 to ACC-02, SV-01 to DV-01 and DV-02 to IBC-4, which cross the walkway arm side by side
-(decision 97), and the coiled spray hose.
+(decision 97), and the cross-beams that carry them.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
@@ -18,7 +18,7 @@ import generate_pinhole_water_panel as pw
 import bought
 import tbs_constants as t
 import water_routes
-from route import Route, go, jumper, sub, unit
+from route import Route, coil, go, jumper, sub, unit
 
 BLUE, BROWN, WASTE, GREY = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE, bought.FITTING
 HALF, ONE = t.PUMP_PIPE_OD, t.PVC40_OD["1"]
@@ -164,9 +164,15 @@ def filtering():
     return out + line("DV-01 -> IBC-4 merge", [(x - pipe, y, z), (wx, y, z), (wx, cp.DV01_WASTE_YD, z), m], WASTE)
 
 
+def spray_hose():
+    """The coiled hose from the riser on the pinhole wall to the top of the spray bar's pole, with a slack loop in front of the pinhole. It carries either water."""
+    pts = [(t.BV05_X, t.TRUNK_WALL_YD + 2 * HALF, water_routes.SPRAY_TOP_Z), *pw.SPRAY_HOSE_PTS]
+    return coil("Spray-bar supply hose (BV-06 -> spray bar, coiled)", pts, 7, "spray-braided-hose", BLUE, BROWN)
+
+
 def build(halves=False):
     """Every line whole; with `halves`, also the halves the building sequence shows one after the other."""
-    return [p for p in fill() + supply() + brown() + waste() + filtering() + water_routes.tap(clamps=False) + water_routes.spray() if halves or p.tag != "half"]
+    return [p for p in fill() + supply() + brown() + waste() + filtering() + water_routes.tap(clamps=False) + water_routes.spray() + spray_hose() if halves or p.tag != "half"]
 
 
 def swap(parts):

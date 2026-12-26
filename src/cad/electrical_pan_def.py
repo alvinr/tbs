@@ -12,4 +12,4 @@ def build():
 SWAP = {"old": D.PAN_COVERED, "anchor": ("EP box front face", "face"),
         "like": {"wall-left": "EP pan wall (left)", "wall-right": "EP pan wall (right)", "wall-bottom": "EP pan wall (bottom)", "wall-top": "EP pan wall (top)", "flange": "EP pan flange",
                  "hood-back": "Power-panel cover hood (back)", "hood-top": "Power-panel cover hood (top)", "hood-left": "Power-panel cover hood (left)", "hood-right": "Power-panel cover hood (right)",
-                 "stud": "Power-panel cover hood (back)"}}
+                 "stud": "Power-panel cover hood (back)", "Solar": "Solar busbar (+) mounting screw"}}

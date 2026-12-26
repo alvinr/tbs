@@ -991,15 +991,8 @@ def run_boxes(waypoints, r):
             for a, b in zip(V, V[1:])]
 
 
-def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
-                  color="#55575e", mute=None, avoid=(), r=None, face=None, foot=40.0):
-    """Saddle / P-clip pipe supports every ~`spacing` mm along a run's polyline, each thin along
-    the LOCAL pipe axis and wider across (⊥ the run), bridging the run to its backing. Mirrors the
-    plumbing-panel pipe-support-clips. Call it with the SAME point-list the run is drawn from, so
-    the clips can never drift off the pipe. (The interference check treats 'clip' solids as intended
-    pipe contact, not a clash.)  `face(center)` -> (axis 0/1/2, plane) names the backing behind a clip; a clip
-    standing more than CABLE_CLIP_SHIM_MIN off it gets a ply-offcut shim block filling the gap: the clip's own width
-    along the cable, `foot` across it (under the tab's screw)."""
+def clip_spots(waypoints, spacing=None, band=None, thick=12.0, avoid=(), r=None, face=None, foot=40.0):
+    """Where ruby_clip_run puts its clips: [((corner, size) of the clip, (corner, size) of its shim block or None)]."""
     from tbs_constants import CABLE_CLIP_SHIM_MIN
     if spacing is None:
         from tbs_constants import CABLE_CLIP_SP
@@ -1022,10 +1015,8 @@ def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
         t = carry
         while t <= L:
             ax = max(abs(u[0]), abs(u[1]), abs(u[2]))
-            sx = thick if abs(u[0]) == ax else band
-            sy = thick if abs(u[1]) == ax else band
-            sz = thick if abs(u[2]) == ax else band
-            half = (sx / 2, sy / 2, sz / 2)
+            size = tuple(thick if abs(q) == ax else band for q in u)
+            half = tuple(q / 2 for q in size)
 
             def _clear(tt):          # the clip at tt overlaps no keep-out box (by more than 0.5mm)
                 cc = _vadd(a, _vscale(u, tt))
@@ -1040,19 +1031,34 @@ def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
                         t0 = ok[0]
                         break
             c = _vadd(a, _vscale(u, t0))
-            out.append(ruby_box(f"{name} P-clip", c[0] - sx / 2, c[1] - sy / 2, c[2] - sz / 2,
-                                sx, sy, sz, color=color, mute=mute))
-            fb = face(c) if face else None
+            block, fb = None, face(c) if face else None
             if fb:
                 fa, plane = fb
                 back = c[fa] - half[fa] if plane < c[fa] else c[fa] + half[fa]
                 if abs(back - plane) > CABLE_CLIP_SHIM_MIN:
-                    ext = [(sx, sy, sz)[k] if (sx, sy, sz)[k] == thick else max(foot, (sx, sy, sz)[k]) for k in range(3)]
+                    ext = [size[k] if size[k] == thick else max(foot, size[k]) for k in range(3)]
                     lo_ = [c[k] - ext[k] / 2 for k in range(3)]
                     lo_[fa], ext[fa] = min(back, plane), abs(back - plane)
-                    out.append(ruby_box(f"{name} P-clip shim block (ply offcut)", *lo_, *ext, color=C_PLY, mute=mute))
+                    block = tuple(lo_), tuple(ext)
+            out.append(((tuple(q - h for q, h in zip(c, half)), size), block))
             t += spacing
-        carry = t - L
+        carry = t - L                                  # keep the cadence continuous across vertices
+    return out
+
+
+def ruby_clip_run(name, waypoints, color="#55575e", mute=None, **kw):
+    """Saddle / P-clip pipe supports every ~`spacing` mm along a run's polyline, each thin along
+    the LOCAL pipe axis and wider across (⊥ the run), bridging the run to its backing. Mirrors the
+    plumbing-panel pipe-support-clips. Call it with the SAME point-list the run is drawn from, so
+    the clips can never drift off the pipe. (The interference check treats 'clip' solids as intended
+    pipe contact, not a clash.)  `face(center)` -> (axis 0/1/2, plane) names the backing behind a clip; a clip
+    standing more than CABLE_CLIP_SHIM_MIN off it gets a ply-offcut shim block filling the gap: the clip's own width
+    along the cable, `foot` across it (under the tab's screw)."""
+    out = []
+    for (at, size), block in clip_spots(waypoints, **kw):
+        out.append(ruby_box(f"{name} P-clip", *at, *size, color=color, mute=mute))
+        if block:
+            out.append(ruby_box(f"{name} P-clip shim block (ply offcut)", *block[0], *block[1], color=C_PLY, mute=mute))
     return '\n'.join(out)
 def ruby_tee(name, node, run_dir, branch_dir, r, color=None, alpha=None, n=16, mute=None):
     """Tee fitting body at a branch point: a fat run-through stub (along

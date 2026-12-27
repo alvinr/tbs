@@ -250,8 +250,8 @@ def combined(P, J):
         ly, lz = wall + s * t.RWK_LOCK_YD_PLATE, (t.RWK_ARM_BOT + t.RWK_ARM_TOP) / 2
         add("cleat", f"Walkway beam seat + upstand ({end})", K.cut(across("y", cleat, face, s * BR_SEAT_D), cyl("x", up - 1, ly, lz, t.RWK_LOCK_CLR_D / 2, t.RWK_UPSTAND_T + 2),
                                                                   cyl("x", up - 1, ly, lz, t.RWK_LOCK_SPOT_D / 2, 1 + t.RWK_LOCK_SPOT_DEPTH)), "steel", "wall-seat-saddle-10mm", ST)
-        add("seat", f"BR rail seat ({end})", bx(c.cx - t.FP_BR_SEAT_W / 2, c.cx + t.FP_BR_SEAT_W / 2, face, face + s * BR_SEAT_D, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb), "steel", "wall-seat-saddle-10mm", ST)
-        f, seats = t.J2_FILLET, ((x0, up + t.RWK_UPSTAND_T, sz0, t.RWK_ARM_BOT), (c.cx - t.FP_BR_SEAT_W / 2, c.cx + t.FP_BR_SEAT_W / 2, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb))
+        add("seat", f"BR rail seat ({end})", bx(c.cx - t.FP_BR_SEAT_DX[0], c.cx + t.FP_BR_SEAT_DX[1], face, face + s * BR_SEAT_D, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb), "steel", "wall-seat-saddle-10mm", ST)
+        f, seats = t.J2_FILLET, ((x0, up + t.RWK_UPSTAND_T, sz0, t.RWK_ARM_BOT), (c.cx - t.FP_BR_SEAT_DX[0], c.cx + t.FP_BR_SEAT_DX[1], c.zb - t.FP_BR_RAIL_SEAT_T, c.zb))
         welds = [fillet("x", (face, lo), s * f, -f, a, b - a) for a, b, lo, _ in seats]
         welds += [K.bar([(e, face, lo), (e + q * f, face, lo), (e, face + s * f, lo)], (0, 0, hi - lo)) for a, b, lo, hi in seats for e, q in ((a, -1), (b, 1)) if e != x0]
         add("weld", f"Combined plate welds ({end})", K.join(*welds), "steel", "", "#CC4422", make="weld")

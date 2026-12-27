@@ -665,7 +665,7 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
                    [(x_in, RWK_ARM_BOT - k.FP_BR_BEAM_SEAT_T), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT - k.FP_BR_BEAM_SEAT_T), (RWK_X_R + k.RWK_UPSTAND_T, RWK_ARM_BOT + FP_BR_CLEAT_UP_H),
                     (RWK_X_R, RWK_ARM_BOT + FP_BR_CLEAT_UP_H), (RWK_X_R, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
                    sy, 55, color=C_STEEL, axis="y"),
-        ruby_box(f"FP combined BR rail seat ({tag})", cx - k.FP_RAIL_X_R_TRIM - k.FP_BR_SEAT_W / 2, sy, rail_bot - k.FP_BR_RAIL_SEAT_T, k.FP_BR_SEAT_W, 55, k.FP_BR_RAIL_SEAT_T, color=C_STEEL),
+        ruby_box(f"FP combined BR rail seat ({tag})", cx - k.FP_RAIL_X_R_TRIM - k.FP_BR_SEAT_DX[0], sy, rail_bot - k.FP_BR_RAIL_SEAT_T, k.FP_BR_SEAT_W, 55, k.FP_BR_RAIL_SEAT_T, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + pt
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.

@@ -92,7 +92,7 @@ The holder passes full light to about 54° off the axis on the diagonals through
 - **Tilted or swung at mid-rail:** the edge toward the pinhole goes black (8% of the picture at 20° tilt, 14% at 12° swing).
 - **Tilted or swung, then rolled fully back:** the whole picture is lit up to 30° tilt or 12° swing alone. At 40° tilt 1% goes black, at 20° swing 9%.
 
-The star knobs and the cut in the container wall set the limit, so a wider countersink would gain nothing. Light also falls off naturally toward the edges, as it does from any pinhole.
+What makes the black areas depends on the direction. To the sides it is the edge of the cut in the container wall, from 61° off the axis. On the diagonals it is the star knobs, from 55°. Above and below it is the pinhole carrier, from about 65°; the aperture plate behind it would stop the light 1° later, so a wider countersink would gain almost nothing. Light also falls off naturally toward the edges, as it does from any pinhole.
 
 ![Image Coverage — light on the picture by film position](assets/image-coverage.png)
 

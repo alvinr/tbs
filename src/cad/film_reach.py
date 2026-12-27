@@ -36,7 +36,7 @@ WAY += [(f"on the way: tilt {tilt}°, swing {math.copysign(b, swing):.0f}°", ti
 LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89")]
 TIGHT = 1                                                     # mm: closer than this is a fault, as no build is that exact
-CLOSE = [(r"^(Carriage plate|BR J1 screw)", r"^BR rail seat \(far\)", "decision 120")]
+CLOSE = []
 ROLLS = [(r"^Load roller", r"seat screw", "the roller runs over the flush head")]
 REST = []
 

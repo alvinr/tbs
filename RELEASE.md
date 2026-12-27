@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Room for the film's bottom right carriage plate (decision 120)**: the rail seat on both right corner plates is 52mm wide in place of 60mm, with the 8mm off the carriage's side. The plate passes with 7.8mm to spare where it had none; no travel lost.
+- **The Image Coverage sheet says what makes the dark areas**: the edge of the wall cut at the sides, the carrier's star knobs on the diagonals, the carrier above and below.
 - **The pinhole lights more of a film rolled forward (decision 108)**: the carrier's countersink goes from 100° to 120°. A new Image Coverage sheet shows how much of the picture is lit at each film position; the manual gives the depths for a whole picture (1,370mm back when flat). The line-of-sight sheet draws equipment beside the cone as beside it, and shows the limit of the pinhole's light.
 - **Longer screws in the film's corner clevises (decision 111)**: M6×25 in place of M6×20, which ended level with its locknut; $9 more. The build checkpoints say to watch the 1.1mm to the rod-end boot at full swing.
 - **Moving fits are checked**: `fit_check.py` measures every round part in its hole and the flat slides, and fails on a pair that should move and has no room. It found three: the panel's hub on its post, the film skate's rollers on their axles, and the film's X slides (decision 119, open). `film_reach.py` now fails on a gap under 1mm as well; it found the bottom right carriage plate rubbing on its rail's far seat (decision 120, open).

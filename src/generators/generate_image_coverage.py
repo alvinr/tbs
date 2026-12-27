@@ -23,6 +23,7 @@ from tbs_title_block import title_block
 MID = (FP_Y_MIN + FP_Y) / 2                                                # mid-rail: halfway along the rails
 LIGHT = LinearSegmentedColormap.from_list("light", ["#101820", "#B08020", "#FFF0C0"])
 KEPT = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "image_coverage.npz"))
+DARK = KEPT["limit"] + 0.5                                                  # no light from this angle off the axis, one for each direction from level round to upright
 CORNER = dict(zip([k for k in KEPT.files if KEPT[k].ndim == 2 and k != "rolled"], KEPT["corner"]))
 PANELS = [("square, racked back", f"FLAT, RACKED FULLY BACK (Yd {FP_Y}mm)"), ("square, Yd 1400", "FLAT, Yd 1400mm"), ("square, mid-rail", f"FLAT, MID-RAIL (Yd {MID:.0f}mm)"),
           ("tilt 20°", "TILT 20°, TOP FORWARD, AT MID-RAIL"), (f"tilt {MAX_TILT_DEG:g}°", f"TILT {MAX_TILT_DEG:g}°, TOP FORWARD, AT MID-RAIL"), ("square, fully forward", f"FLAT, FULLY FORWARD (Yd {FP_FLAT_MIN}mm)"),
@@ -87,10 +88,10 @@ def draw_sheet1():
     wide = 3 * FP_IMAGE_W + 2 * GX
     base = 3700                                                             # the maps stand above the section and the table
     x0, x1, z0, z1 = -1000, wide + 300, -500, base + 3 * (FP_IMAGE_H + GZ) + 250
-    fig = plt.figure(figsize=(18, 18 * (z1 - z0) / (x1 - x0) + 1.9))
+    fig = plt.figure(figsize=(18, 18 * (z1 - z0) / (x1 - x0) + 2.1))
     fig.patch.set_facecolor(BG)
     h = fig.get_figheight()
-    ax = fig.add_axes([0, 1.9 / h, 1, 1 - 1.9 / h])
+    ax = fig.add_axes([0, 2.1 / h, 1, 1 - 2.1 / h])
     ax.axis("off")
     for i, (key, title) in enumerate(PANELS):
         coverage_map(ax, (i % 3) * (FP_IMAGE_W + GX), base + (2 - i // 3) * (FP_IMAGE_H + GZ), key, title)
@@ -102,11 +103,12 @@ def draw_sheet1():
     ax.set_xlim(x0, x1)
     ax.set_ylim(z0, z1)
     ax.set_aspect("equal")
-    draw_notes_panel(fig, [0.05, 0.75 / h, 0.9, 1.05 / h], [
+    draw_notes_panel(fig, [0.05, 0.75 / h, 0.9, 1.25 / h], [
         "NOTES",
         f"1. Traced through the holder as built: Ø{PH_D}mm pinhole, {PDH_CARRIER_CSK}° carrier countersink, star knobs, bores and wall cut. Other directions of tilt and swing mirror those shown.",
-        f"2. Shading is the holder's only. Light also falls off naturally toward the edges: the corners get {100 * CORNER['square, racked back']:.0f}% of the center's light racked back, {100 * CORNER['square, Yd 1400']:.0f}% at Yd 1400mm.",
-        "3. No fixed equipment shades a lit part of the picture in these positions, except the recycled-water pipe below the pinhole, 0.1% of the picture with the film fully forward.",
+        f"2. What makes the black: to the sides the edge of the cut in the container wall (from {DARK[0]:g}° off the axis), on the diagonals the star knobs (from {DARK.min():g}°), above and below the pinhole carrier (from {DARK[-1]:g}°).",
+        f"3. Shading is the holder's only. Light also falls off naturally toward the edges: the corners get {100 * CORNER['square, racked back']:.0f}% of the center's light racked back, {100 * CORNER['square, Yd 1400']:.0f}% at Yd 1400mm.",
+        "4. No fixed equipment shades a lit part of the picture in these positions, except the recycled-water pipe below the pinhole, 0.1% of the picture with the film fully forward.",
     ], fs=8)
     tb = fig.add_axes([0.03, 0, 0.94, 0.75 / h])
     tb.axis("off")

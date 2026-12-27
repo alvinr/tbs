@@ -148,11 +148,12 @@ Each has a before/after picture; the path is under *Details*.
 | 117 | With real points on the screws, 11 of them stop less than 1mm from the far side of the wood: 2 on the cable riser (0.45mm) and 9 in the pipe-clip blocks on the filter skid (0.85mm) | A shorter screw we already buy for the 2 on the riser. Leave the 9 in the blocks as they are | Shorter screws are ok |
 | 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | Make all three fixes |
 | 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4½ × ¼in tube for the hub with a ring welded in each end, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $100 to $330 more, an estimate | will be dependant if we can source a suitable component; give me the spec of what you need, and the current spec and supplier |
-| 120 | The film's bottom right carriage plate has no room past the rail's far seat. It rubs whenever the film is racked fully back, and at four of the tilt and swing limits | Make the seat 8mm narrower on that side: a 7.8mm gap. No travel lost, no cost | |
+| 120 | The film's bottom right carriage plate has no room past the rail's far seat. It rubs whenever the film is racked fully back, and at four of the tilt and swing limits | Make the seat 8mm narrower on that side: a 7.8mm gap. No travel lost, no cost | approved |
 | 121 | Corridor pipes: four side steps of 34 to 50mm are too short for two real elbows, and there is no room to move the pipes apart | One 45° and one 90° elbow in three of them; the recycled water's riser goes straight up from its valve, with no step | |
 | 122 | Filter board: four short straights of 23 to 57mm have no room for two real elbows | A 45° and a 90° elbow behind SV-01; two steps go away, because the long pipe before or after them runs slightly out of square; SV-01 slides 10mm along the board, toward the totes | |
 | 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | |
 | 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | |
+| 125 | On all four totes the dip tube can't be fitted as drawn: a Ø21.3mm pipe through a ½in threaded hole of about Ø18.4mm. Nothing else is shown holding it | Tap the bushing's hole from below as well, and screw the dip tube up into it with a ½in adapter | |
 
 ### Adopting build123d
 
@@ -1983,7 +1984,8 @@ What to look for: DOM steel tube, ASTM A513 type 5, 4⅜in outside × ⅜in wall
 - **Rings:** two, 110mm long, from one 12in piece of [4in × ¼in wall DOM, $69.17](https://www.speedymetals.com/p-3583-4-od-x-250-wall-dom-steel-tube.aspx). The stock is 4.000 to 4.011in outside and the hub's bore 3.987 to 4.000in, so the rings don't go in as bought. Turn each to 0.1mm under the bore it goes in, about Ø101.2mm.
 - **Ring welds:** the outer end sits flush with the tube's end, in a 5mm bevel, with a groove weld all round that is then faced flat. The inner end is 110mm down the tube, where no torch reaches. It gets four plug welds from outside, through Ø12 holes 98mm from the tube's end and at 45° to the brackets.
 - **Wall at the bushings after boring to Ø95:** 9.6mm: 6.35mm of tube and 3.1mm of ring. The ring's own bore starts at 88.6 to 88.9mm, so it cleans up all round with 3mm a side.
-- **Order of work:** rings in; brackets on; measure the bow and press it straight if needed; bore both seats and face both ends in one set-up, with a bar right through the tube; press the bushings in and try the hub on the post; weld the brackets to the leaf last, with the post through the hub.
+- **Order of work:** rings in; brackets on; measure the bow and press it straight if needed; bore both seats and face both ends in one set-up, with a bar right through the tube; weld the brackets to the leaf with the post through the hub and two plain steel stand-in bushings in the seats; let it cool; check the seats are still Ø95 and pull in the real bushings last, with a threaded rod through the hub.
+- **Why stand-ins:** the plastic bushings take 90°C, 120°C for a short time ([iglide J data](https://cdn.automationdirect.com/static/manuals/igus/iglide-j.pdf)). The top bracket sits right over the upper one, and a weld on it could pass that. So no plastic is in the hub while anything is welded. The stand-ins are two 40mm sleeves, Ø95 outside and bored to slide on the post, from the 80mm left over of the ring stock.
 - **How far the bracket welds pull:** all six are on one side, so they bow the tube toward the leaf. My estimate is about 3mm with 6mm fillets and 1.4mm with 4mm. **So make them 4mm.** They then carry about 3MPa. 3mm is the usual least for plate this thick (from memory of AWS D1.1, not looked up). The upper bracket sits over a ring. The middle and lower ones sit on bare tube, which may go a few tenths out of round there. That does no harm with 6mm of gap.
 
 | Gap in the middle, a side | C, mm | A, mm |
@@ -2006,6 +2008,7 @@ What to look for: DOM steel tube, ASTM A513 type 5, 4⅜in outside × ⅜in wall
 | Getting it straight | $50 to $200 (a guess), or pay for a straight tube | likely none |
 | Total | $500 to $755 | $480 to $605 |
 
+- **For the structural sign-off** the report already asks for on the hub and its brackets ([Hinged Panel Report §5.5](hinged-panel-report.md)), add: the 4mm bracket fillets in place of 6mm; 3mm as the least size for this plate, which I gave from memory; the ring's groove weld and its four plug welds; the plug holes near the bushings; and the pull of the welds, which is my estimate.
 - **C or A?** C. It weighs less, costs about the same or less, and its size is listed for sale. The welds alone could pull A further than its whole gap. A's one advantage, nothing welded inside, doesn't make up for that. C's weak point is the ring work, which needs a shop that can bore both ends of a 1.9m tube in line. A needs the same shop.
 
 **Post options**
@@ -2062,8 +2065,8 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Checked:** the narrower seat against every moving part of the film plane in all 39 poses. The closest is then the load roller, 5.1mm above the seat with the rail's flange between them, as at every corner.
 - **Changes if yes:** Film Plane Sheet F11, the walkway sheets that draw the same corner plate, the report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/120-carriage-seat.png`
-- **Now:** nothing changed.
-- **OK to make the seat 52mm wide (A)?**
+- **Now:** built as option A, 2026-12-27, at both walls. The seat reaches 22mm from the rail's centerline on the carriage's side and 30mm on the other. The weld under it is 52mm long in place of 60mm. Sheet F11 says to keep the carriage's side clear. Film check, 39 poses: the plate no longer meets the seat in any of them, and nothing else changed.
+- **Found on the way, not changed:** Sheet F11 asks for a 6mm fillet all round on this plate; the walkway's weld list (WW9) says 5mm. The 6mm on the drawing is the safe one to weld to.
 
 ### 121. Four side steps in the corridor
 
@@ -2115,7 +2118,19 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
     - **A. Threaded elbows.** One side has the pipe thread, so it screws straight into the port and the adapter goes. Its center then stands 21mm (male thread) or 18mm (female) from the port. Seven places take the male one, Spears 410-005; the tank's two ports have a male thread and take the female one, Spears 407-005. The pipes over the caps drop 4.6mm and stay 7mm above the bottle.
     - **B. A flexible hose at each port.** A bend needs more room than there is at the caps.
 - **Recommended:** A.
-- **Checked:** the maker's sizes for both parts, and that each fits the space drawn. **Not checked:** how the dip tube is held in the two draw caps when an elbow takes the thread from above. The drawings don't show it.
+- **Checked:** the maker's sizes for both parts, and that each fits the space drawn. **The dip tubes** in the two lower draw caps need their own fix, with or without these elbows: question 125. The two work together, because 125 holds the tube from below and leaves the top thread free for the elbow.
+- **Is there room to screw them in?** I turned each elbow on the real parts:
+
+| Elbow | Turning it in | What stands next to it | Undoing it later |
+|---|---|---|---|
+| Lower tote caps (4) | free all round, but it needs 14mm above it to start its thread | the pallet of the upper tote, 6mm over the fitted elbow | with the upper tote lifted off, and one cut (below) |
+| Filter F3's outlet | free all round | nothing within reach | cut the pipe down to SV-01 |
+| DV-01, waste side | not in place: it meets the rear board and a frame upright | rear board, upright, blue trunk | cut its pipe, then take the valve off |
+| DV-01, recycle side | not in place: it meets the valve's handle | the handle | take the handle off, cut the riser |
+| Tank ACC-01, both ports | not in place: each meets a side board | side boards; a frame upright by the outlet | inlet: open the hose clamp at P-01 and take the tank off with the elbow on it; outlet: cut the pipe below it |
+
+- **So the order matters.** Screw the caps' elbows in before the upper tote goes on, which is the build order already. Screw the elbows into DV-01 and ACC-01 on the bench, turned to their final direction, then mount the valve and the tank. Glue the pipes in last. Not checked: the path of the tank and valve into place with the elbows on them.
+- **Undoing one:** once its pipes are glued in, no elbow can turn a full circle. The caps' stop after 10 to 60° at the cap itself or the tote's breather. Only the tank's inlet comes apart without cutting. The same is true of the adapters drawn today, so A makes it no worse. There is straight pipe to cut and join with a coupling (about $1) at F3, DV-01's riser, the tank's outlet and both draw caps. On the two inflow caps and DV-01's waste side the elbows stand hub to hub or nearly so, and a cut there costs one or two new elbows.
 - **Cost:** a few dollars; both parts need a price. One shop lists the 410-005 as "furniture grade, not meant for plumbing" while also calling it NSF approved, so ask before buying.
 - **Sources:** [Spears 410-005 sheet](https://static.raptorsupplies.com/catalog/product/datasheet/spears-valves-410-005.pdf), [Spears 407-005 sheet](https://static.raptorsupplies.com/catalog/product/datasheet/spears-valves-407-005.pdf), [shop page of the 410-005](https://www.pvcfittingsonline.com/410-005-1-2-schedule-40-pvc-90-street-ell.html)
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/123-elbow-at-port.png`
@@ -2141,6 +2156,24 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/124-hubs-touch.png`
 - **Now:** nothing changed. The check lists them on every run.
 - **OK to move them?**
+
+### 125. What holds the dip tubes
+
+- **Problem:** each tote is drawn from through a dip tube, a ½in pipe that hangs from its top cap to 30mm above the floor. The drawings run it straight through the reducing bushing in the cap. The pipe is Ø21.3mm. The bushing's ½in pipe thread leaves a hole of about Ø18.4mm. So the pipe can't go through, and no part on the list holds or seals it.
+- **Real or drawing?** Real, on all four totes. The clash check has it as an intended contact ("the dip tube goes down through its bushing"), so it never showed.
+- **Why the seal matters:** a leak above the water lets the pump draw air.
+- **Options:**
+    - **A. Tap the bushing from below too.** The bushing on the list (`ibc-npt-bushing`, McMaster 4596K437) is 35.6mm long. A ½in pipe thread takes about 14mm, so one from each end leaves about 8mm between them. The dip tube gets a ½in male adapter glued on top and screws up into the bushing. The pipe or elbow above screws in from the top, as now. All standard ½in parts, sealed with thread tape, and the tube comes out with the bushing.
+    - **B. A ½in tank fitting** in place of the bushing, threaded from both sides as sold ([Banjo TF050](https://www.zoro.com/i/G2270107/), glass-filled polypropylene). It needs a 1⅝in hole in a cap without the 2in port. That means another cap, and I have no size for how far its flange stands up. There are only 6mm to spare under the upper pallet.
+    - **C. Bore the bushing's underside and glue the tube in.** Fewer joints, but the glued length is short, and a worn tube then costs a bushing.
+- **Recommended:** A, on the four draw caps only. The inflow caps have no tube and stay as they are.
+- **Fits:** the adapter is about Ø29mm and goes down through the cap's 2in port with the bushing. Build order: tube and adapter into the bushing, bushing into the cap, then the line on top.
+- **Not checked:** the bushing's underside. McMaster's sheet shows only the top and the side. It needs about 28mm of solid plastic round the hole; if it is hollow there, B is the way. Search found no 2 × ½in plastic bushing sold with both threads, only iron ones, which would rust.
+- **Cost, estimated:** four adapters, about $3; a ½in pipe tap, $15 to $25.
+- **Changes if yes:** the water and IBC sheets that show a cap, the dip tubes in 3D, the plumbing report, the parts list, and the clash check's rule.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/125-dip-tube.png`
+- **Now:** nothing changed.
+- **OK to tap the four bushings from below (A)?**
 
 ## Errors found in today's drawings and models
 

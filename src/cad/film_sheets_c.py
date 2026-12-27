@@ -124,7 +124,7 @@ def f3():
     P, J = D.build(("BL", "BR", "TR"), rails=False, muslin=False)
     s = Sheet("F3", "Acetal skate (4-wheel) — tapped Ø10 axles, carriage-plate hole coordinates, rail-brake seats + TR springs", "A 2:1 · B 1:1 · C 1.2:1 · G 1.2:1 (mm)", P, J)
     c, r = D.Corner("BR"), t.SKATE_AXLE_OD / 2
-    s.title(20, 402, "A — SKATE AXLES  (Ø10 304 bar, turned; 2:1)", ha="left")
+    s.title(20, 402, "A — SKATE AXLES  (Ø10 304 bar, turned; 2:1) AND ROLLERS", ha="left")
     for n, (key, name, z, L) in enumerate((("BR-sk-load0-axle", "LOAD", c.zc + t.SKATE_LOAD_Z, t.SKATE_AXLE_LEN), ("BR-sk-keep0-axle", "KEEPER", c.zc + t.SKATE_KEEPER_Z, t.SKATE_KEEPER_AXLE_LEN))):
         y = 356 - 48 * n
         v = s.view(50, y, 110, 28, 2, c.pin - 5, z - 7)
@@ -142,6 +142,15 @@ def f3():
             v.lead(g0 + 0.5, z - r + 0.2, 90, y - 16, f"DIN 471 groove Ø{D.GROOVE_D} × 1.1mm (Ø10 circlip)")
         else:
             v.lead(c.pin + 6, z + 2.5, 40, y + 37, f"M6×1 tapped {t.SKATE_AXLE_TAP_DEPTH}mm deep (plate end)")
+    for y, key, name, od, wide, up in ((356, "load0", "LOAD", t.SKATE_ROLLER_OD, t.SKATE_ROLLER_W, t.SKATE_LOAD_Z), (306, "keep0", "KEEPER", t.SKATE_KEEPER_OD, t.SKATE_KEEPER_W, t.SKATE_KEEPER_Z)):
+        z = c.zc + up
+        v = s.view(212, y - 4, 28, 36, 1, c.cx - 14, z - 18)
+        s.text(226, y + 40, f"{name} roller ×8 (1:1)", bold=True, fs=6.4, ha="center")
+        v.cut(c.py - t.SKATE_ROLLER_SP / 2, [f"BR-sk-{key}-roller"], fasteners=False)
+        v.cl(c.cx - wide / 2 - 3, z, c.cx + wide / 2 + 3, z)
+        v.dh(c.cx - wide / 2, c.cx + wide / 2, y - 6, fmt_mm(wide), ref=z - od / 2, above=False)
+        v.dv(210, z - od / 2, z + od / 2, fmt_dia(od), ref=c.cx - wide / 2)
+        v.dv(244, z - t.SKATE_ROLLER_BORE_D / 2, z + t.SKATE_ROLLER_BORE_D / 2, f"{fmt_dia(t.SKATE_ROLLER_BORE_D)} +{t.SKATE_ROLLER_BORE_TOL:g}/0", ref=c.cx + wide / 2, right=True)
     # C: brake seats
     q = D.Corner("TR")
     k, y, base = 1.2, 226, q.zt

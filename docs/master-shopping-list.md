@@ -128,7 +128,7 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-----|----------|---------|-------|-----------|
 | [1-1/4" OD acetal load rollers — Delrin rod (cut ×8)](https://www.mcmaster.com/8576K232/) (8576K232) | 1 1 ft rod | McMaster-Carr | film | far-walkway | $11 |
 | [1⅛" OD black Delrin keeper rollers — acetal rod, 1 ft (cut ×8)](https://www.mcmaster.com/8576K22/) (8576K22) | 1 1 ft rod | McMaster-Carr | film | far-walkway | $10 |
-| [Acetal roller wheels ×4 (Delrin rod stock, Ø32×20, Ø10 bore)](https://www.mcmaster.com/8576K232/) (8576K232) | 1 1 ft rod | McMaster-Carr | spray | center | $11 |
+| [Acetal roller wheels ×4 (Delrin rod stock, Ø32×20, Ø10.5 bore)](https://www.mcmaster.com/8576K232/) (8576K232) | 1 1 ft rod | McMaster-Carr | spray | center | $11 |
 | [Ball bearing 6001-2RS, 12mm bore × 28mm OD × 8mm wide, double sealed, stainless (KSM SS6001-2RS, Japan) — skate guide rollers](https://www.mrosupply.com/bearings/96617898_ss6001-2rs_ksm/) (KSM SS6001-2RS) | 10 ea | MRO Supply | film | far-walkway | $128 |
 | [Ball joint rod end cover, neoprene, for ½in bore (Ø1.71 × 1.54in)](https://www.mcmaster.com/2435N203/) (2435N203) | 4 ea | McMaster-Carr | film | far-walkway | $44 |
 | [Flange ball joint — igus igubal GFSM-10-AG-ES (4-hole flange, M10 stainless ball stud)](https://www.igus.com/product/igubal_GFSM?artnr=GFSM-10-AG-ES) (GFSM-10-AG-ES) | 1 ea | igus | spray | center | $27 |

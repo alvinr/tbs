@@ -276,7 +276,7 @@ def axle(c, name, x0, x1, y, z, P, J):
     groove = cyl("x", clip - s * 0.05, y, z, r + 1, s * 1.1, GROOVE_D / 2)
     big = name.startswith("load")
     add("axle", f"{'Load' if big else 'Keeper'} axle Ø10", K.cut(bx_rod(c.pin, tip, y, z, r), groove), "stainless", "fp-skate-axle", SS, plain=True)
-    add("roller", f"{'Load' if big else 'Keeper'} roller", cyl("x", x0, y, z, (t.SKATE_ROLLER_OD if big else t.SKATE_KEEPER_OD) / 2, x1 - x0, r), "acetal", "fp-skate-roller" if big else "fp-skate-keeper", ACETAL if big else "#8A8F96")
+    add("roller", f"{'Load' if big else 'Keeper'} roller", cyl("x", x0, y, z, (t.SKATE_ROLLER_OD if big else t.SKATE_KEEPER_OD) / 2, x1 - x0, t.SKATE_ROLLER_BORE_D / 2), "acetal", "fp-skate-roller" if big else "fp-skate-keeper", ACETAL if big else "#8A8F96")
     add("sleeve", "Axle spacer sleeve", cyl("x", near, y, z, 7, c.pin - near, r), "acetal", "fp-axle-spacer", POLY)
     add("washer", "Axle washer", cyl("x", far, y, z, 9, -s * wt, r + 0.25), "stainless", "fp-axle-washer", SS, make="bought")
     add("circlip", "Circlip DIN 471", cyl("x", far - s * wt, y, z, 7.5, -s * ct, GROOVE_D / 2), "stainless", "fp-axle-circlip", "#3A3A42", make="bought")

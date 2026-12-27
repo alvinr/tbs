@@ -226,7 +226,8 @@ FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through th
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
 XSLIDE_CARR_H      = 54   # Z carriage height (Z) (mm) — the cut length off its ¾ × 2½in bar; from XSLIDE_CARR_WALL on the film side of the purple bar
 XSLIDE_SLOT_CLR    = 0.05 # running clearance in each machined slot over the bar + its pads / gib (mm); slots toleranced +0.1/0
-XSLIDE_X_SLOT_W    = XSLIDE_BAR_T + 2 * XSLIDE_UHMW_T + XSLIDE_SLOT_CLR   # 12.8 — X-carriage through-slot across Y: bar + a pad each face
+XSLIDE_X_SLOT_PLAY = (0.10, 0.20)   # room left in the X-carriage slot over the bar and its own two pads, measured before it is milled (mm): a pad is 3.2 ±0.3
+XSLIDE_X_SLOT_W    = round(XSLIDE_BAR_T + 2 * XSLIDE_UHMW_T + sum(XSLIDE_X_SLOT_PLAY) / 2, 2)   # 12.9 — X-carriage through-slot across Y with nominal pads
 XSLIDE_X_SLOT_H    = XSLIDE_BAR_W + XSLIDE_GIB_T + XSLIDE_SLOT_CLR        # 44.5 — X-carriage through-slot in Z: bar + the gib
 XSLIDE_Z_SLOT_W    = XSLIDE_BAR_T + XSLIDE_UHMW_T + XSLIDE_SLOT_CLR       # 9.6 — Z-carriage open slot across X: edge-on green bar + one pad
 # Carriages are cut from stock 304 bar and keep the bar's delivered section (no squaring to size): only the cut
@@ -308,6 +309,7 @@ SKATE_KEEPER_OD = 28.575 # keeper roller OD (mm) = 1⅛" Delrin (captive under t
 SKATE_ROLLER_W  = 20     # roller width (mm, cut)
 SKATE_AXLE_OD   = 10     # axle OD (mm) — Ø10 304 shaft, M6 tapped one end, DIN 471 circlip groove the other (F3)
 SKATE_KEEPER_W  = 12     # keeper roller width (mm, cut)
+SKATE_ROLLER_BORE_D, SKATE_ROLLER_BORE_TOL = 10.5, 0.1   # bore of the load and keeper rollers, +0.1/0 (mm): the acetal turns on the Ø10 h9 axle, as on the spray wheels
 SKATE_AXLE_WASHER_T = 1.6   # DIN 433 M10 washer under the circlip (mm)
 SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
 SKATE_AXLE_END_MIN  = 1.0   # least shaft left beyond the circlip groove (mm); SKATE_AXLE_END (below) tops it up to a whole-mm axle
@@ -457,6 +459,7 @@ assert FP_LIP_KEEPER_CLR > SKATE_KEEPER_CLR, "keeper spacer would reach the top 
 # UPLIFT: the top guide sits FP_GUIDE_TOP_GAP under the top flange, less than the keeper gap, so on uplift the guide's outer ring
 # is the FIRST stop (its axial capacity is checked in fp_corner_load C5); the keepers are the backstop.
 assert FP_GUIDE_TOP_GAP < SKATE_KEEPER_CLR
+assert (SKATE_ROLLER_BORE_D + SKATE_ROLLER_BORE_TOL - SKATE_AXLE_OD) / 2 + 0.05 < FP_GUIDE_BOT_GAP   # the skate hangs that much lower on its rollers
 # lips run over the guides' travel (the guide sits at the skate centre), 5mm past each end
 FP_LIP_YD0 = math.floor(FP_Y_MIN + FP_SKATE_YC - FP_GUIDE_OD / 2) - 5    # 110
 FP_LIP_YD1 = math.ceil(FP_Y + FP_SKATE_YC + FP_GUIDE_OD / 2) + 5         # 2310

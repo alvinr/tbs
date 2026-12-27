@@ -63,11 +63,10 @@ TIGHT = [                                                     # (inner, outer, w
 ]
 WAITING = [
     (r"^Fixed pivot post", r"^(Moving hub tube|iglide bushing|Thrust bearing)", "decision 119"),
-    (r"^(Load|Keeper) axle", r"^(Load|Keeper) roller", "decision 119"),
 ]
 PAD_TOL = 0.0125 * 25.4                                       # UHMW strip 4196A14 is 0.125 ±0.0125in thick
 FLAT = [                                                      # (what slides, gap, least it needs, why, decision it waits for)
-    ("Film X (swing) carriage on its bar", t.XSLIDE_SLOT_CLR, 2 * PAD_TOL, "two pads, each up to 0.32mm thicker than nominal", "decision 119"),
+    ("Film X (swing) carriage on its bar", t.XSLIDE_X_SLOT_PLAY[0], 0.1, "slot milled to its own two pads, measured", ""),
     ("Film Z (tilt) carriage on its bar", t.FP_ZKEEP_CLR, PAD_TOL, "one pad, up to 0.32mm thicker than nominal", ""),
     ("Film guide roller under the rail's top flange", t.FP_GUIDE_TOP_GAP, 0.3, "rolls clear until the skate lifts", ""),
     ("Film keeper roller under the rail's top flange", t.SKATE_KEEPER_CLR, 1, "rolls clear until the skate lifts", ""),

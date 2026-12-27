@@ -44,7 +44,7 @@ from tbs_constants import FP_LIP_BAR, FP_LIP_X_IN, SKATE_LIP_CLR, FP_LIP_SCREW_L
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
-from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, FP_CORNER_SEAT_BOLT_D, SKATE_ROLLER_W, SKATE_AXLE_LEN, FP_RAIL_END_FLANGE_T, WALKWAY_WIDE_BRACKET_T, XSLIDE_GIB_T, XSLIDE_CARR_WALL, DIBOND_T
+from tbs_constants import SKATE_ROLLER_BORE_D, SKATE_ROLLER_BORE_TOL, XSLIDE_X_SLOT_PLAY, FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, FP_CORNER_SEAT_BOLT_D, SKATE_ROLLER_W, SKATE_AXLE_LEN, FP_RAIL_END_FLANGE_T, WALKWAY_WIDE_BRACKET_T, XSLIDE_GIB_T, XSLIDE_CARR_WALL, DIBOND_T
 from tbs_title_block import title_block
 from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v, dim_arrows,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry,
@@ -2940,8 +2940,8 @@ def sheet_f3():
         "ACETAL SKATE — 4 OFF (one per corner), each a 4-wheel skate on a fab carriage plate:",
         "CLEARANCE DRILLS (carriage plate, close fit UNO): M8→Ø9, M6→Ø6.6 (axle holes countersunk 90° on the OUTER face), M4→Ø4.5.",
         f"1. LOAD rollers — 2/skate, {fmt_dia(SKATE_ROLLER_OD)} ({fmt_in(SKATE_ROLLER_OD)}, {SKATE_ROLLER_W}mm wide) cut from Delrin rod (McMaster 8576K232), "
-        f"{fmt_dia(SKATE_AXLE_OD)} bore. Gravity-seated on the U-channel bottom flange — they carry the corner weight.",
-        f"2. KEEPER rollers — 2/skate, {fmt_dia(SKATE_KEEPER_OD)} ({fmt_in(SKATE_KEEPER_OD)}, {SKATE_KEEPER_W}mm wide) black Delrin rod (8576K22), {fmt_dia(SKATE_AXLE_OD)} bore. "
+        f"bore {fmt_dia(SKATE_ROLLER_BORE_D)} +{SKATE_ROLLER_BORE_TOL:g}/0: the acetal turns on the axle, dry. Gravity-seated on the U-channel bottom flange — they carry the corner weight.",
+        f"2. KEEPER rollers — 2/skate, {fmt_dia(SKATE_KEEPER_OD)} ({fmt_in(SKATE_KEEPER_OD)}, {SKATE_KEEPER_W}mm wide) black Delrin rod (8576K22), the same bore. "
         f"Captive {fmt_mm(SKATE_KEEPER_CLR)} under the top flange — the backstop on uplift: the top guide ({FP_GUIDE_TOP_GAP:g}mm under the flange) meets it first (fp_corner_load C5).",
         f"3. AXLES (View A) — {fmt_dia(SKATE_AXLE_OD)} 304 bar: load {fmt_mm(SKATE_AXLE_LEN)}, keeper {fmt_mm(SKATE_KEEPER_AXLE_LEN)}. Each butts the plate's "
         f"rail-side face; an M6×{SKATE_AXLE_SCREW_L} A4 flat-head from the OUTER face clamps it, head flush ({fmt_mm(SKATE_AXLE_SCREW_ENGAGE)} of thread in the axle; Loctite 243). Stack on the axle: spacer "
@@ -3243,7 +3243,7 @@ def sheet_f5():
         f"1. X carriage: {fmt_num(L)} × {fmt_num(D)} × {fmt_mm(H)} block with a {fmt_num(FP_HANGER_W)} × {fmt_mm(D - nf)} deep NOTCH across its back face, full height. "
         f"The hanger plate (F6, {fmt_in(FP_HANGER_T)}) seats in the notch, {fmt_mm(D - nf - FP_HANGER_T)} under the cheeks; the cheeks bear on its edges so a side load at the rod end cannot "
         f"rotate it, and 2× M5 flat-head screws at ±{fmt_mm(FP_HANGER_BOLT_X)} on the centreline clamp it to the notch floor (taps drawn hidden — their axis lies in Views A/B).",
-        f"2. Through-slot {fmt_num(slot_w)} × {fmt_mm(slot_h)} (+0.1/0) for the purple X way ({fmt_in(bt)} × {fmt_in(bw)} 304 flat) + a UHMW pad on each face + the gib on its "
+        f"2. Through-slot {fmt_num(slot_w)} × {fmt_mm(slot_h)} (height +0.1/0; width: bar + this carriage's 2 pads, measured, plus {XSLIDE_X_SLOT_PLAY[0]:.2f} to {XSLIDE_X_SLOT_PLAY[1]:.2f}mm) for the purple X way ({fmt_in(bt)} × {fmt_in(bw)} 304 flat) + a UHMW pad on each face + the gib on its "
         f"film-side edge: {fmt_mm(sy0)} from the front face; in Z the wall under the gib is {fmt_mm(film_wall)}, tapped {FP_GIB_SCREW_N}× M6 THRU at ±{fmt_mm(FP_GIB_SCREW_X)} on the slot's centerline for the gib set screws (M6×{FP_GIB_SCREW_L} flat tip, F4). Set the drag, then Loctite 243.",
         f"3. Z carriage: {fmt_num(zw + FP_ZKEEP_CLR + FP_ZKEEP_LIP_T)} × {fmt_num(zd)} × {fmt_mm(zh)}, a C (T-slot) wrapping the edge-on green Z way: "
         f"{fmt_mm(FP_ZKEEP_LIP_T)} lips reach {fmt_mm(FP_ZKEEP_LIP_W)} behind its edges with {fmt_mm(FP_ZKEEP_CLR)} running clearance off its back — the pad carries the "
@@ -3253,7 +3253,7 @@ def sheet_f5():
         f"No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress {_XBAR_SF[3]:.0f} MPa at the full-length lever (safety factor {_XBAR_SF[4]:.1f}, {_XBAR_SF[5]:.1f} at 2× dynamic).",
         f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
         f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Cut each lever's 16mm stud to {fmt_mm(FP_LOCK_STUD_L)}: it passes the {fmt_dia(FP_LOCK_PAD_HOLE_D)} hole in the pad (F4) and grips the bar with the hub still {fmt_mm(FP_LOCK_STUD_L - FP_ZLOCK_REACH)} (Z) or {fmt_mm(FP_LOCK_STUD_L - FP_XLOCK_REACH)} (X) off the carriage. Set the pose, then lock; the gibs only drag.",
-        "6. Break all edges 0.5mm. General tolerance ±0.2mm on machined features; the outside faces are the bar as rolled (304 bar tolerance), not toleranced here; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
+        "6. Break all edges 0.5mm. General tolerance ±0.2mm on machined features; the outside faces are the bar as rolled (304 bar tolerance), not toleranced here; the Z carriage's slot width +0.1/−0mm. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
     _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 weld",
                [([0.02, 0.40, 0.30, 0.52], (-30, L + 80), (-56, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),

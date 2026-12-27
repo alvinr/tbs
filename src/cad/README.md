@@ -28,6 +28,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`, all 11 of them |
 | `container_parts.py` | every part in the container by the component it belongs to, for the models that show several systems |
 | `clash.py` | which parts share space, on the solids themselves; uses the lists in `contact_rules.py`, and its own for welds, sleeves and the container |
+| `fit_check.py` | every round part in a round hole: a pair that turns or slides has the gap its fit needs, and one with no gap has a reason not to move (about 1 min) |
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
 | `joint_check.py` | every bolt, screw and rivet on the solids: holds something, 1.5 diameters from an edge, long enough for its nut, not standing far out; a pointed screw with enough full thread in the wood, its tip 1mm or more inside it (about 40 s) |
 | `line_check.py` | every pipe, duct and cable: room for its real elbows and bends, tees on their ports, one-way valves in a straight, clips on a pipe, no more than 500mm between supports (about 20 s) |
@@ -47,6 +48,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/clash.py --only walkway shelf --both       # clashes of these systems, beside the same test on the old parts
     python src/cad/sweep.py --out DIR                         # the leaf's swing, about 3 minutes
     python src/cad/turn.py --out DIR                          # the drum's full turn, half a minute
+    python src/cad/fit_check.py                              # gaps of every round fit and the flat slides, about a minute
     python src/cad/film_reach.py                             # the film plane's limits, about 3 minutes; --way adds every step on the way to them
     python src/cad/image_light.py                            # the light on the picture, about 4 minutes; `--csk 120` tries another countersink
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d

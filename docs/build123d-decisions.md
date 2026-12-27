@@ -147,6 +147,7 @@ Each has a before/after picture; the path is under *Details*.
 | 116 | The two brush holders at the drum's opening edges can't take a second rivet row: their outer flange hangs over the opening, with no shell behind it | Move them 16.5mm in from the edge, as already drawn on the other branch, and rivet both flanges there. The two middle holders already have both rows |"yes - 116, option for the extra rivets": option A (2026-12-27) |
 | 117 | With real points on the screws, 11 of them stop less than 1mm from the far side of the wood: 2 on the cable riser (0.45mm) and 9 in the pipe-clip blocks on the filter skid (0.85mm) | A shorter screw we already buy for the 2 on the riser. Leave the 9 in the blocks as they are | Shorter screws are ok |
 | 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | Make all three fixes |
+| 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4⅜ × ⅜in tube for the hub, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $80 to $380 more, an estimate | |
 
 ### Adopting build123d
 
@@ -1914,6 +1915,61 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Now:** built, all three. Sheet 20 has the order of fitting as five numbered steps with a small picture, and construction step 1.9 points to it. The felt is JVCC FELT-065 from FindTape, black polyester, 1.5mm thick: one 50 ft roll at $15.73, slit in two; 15.2m of the 30.5m is used. It holds the skin against the glued leg, so the corner is 62mm skin to skin, not 63.5mm.
 - **Checked on the built parts, 30K warmer and colder:** the far skins stay 0.8mm off the channel web and at least 1.1mm inside it; the end rivets move 3.4mm of the 3.9mm the slots allow; the ribs keep at least 1.3mm of their gap. The taller skins still fit the four sheets on the list. Traced with the felt in, no light worth counting gets round the edges.
 - **Still to try:** the felt's drag, on an offcut first (build checkpoint 3). Its glue is rated to 66°C; the outside channels behind closed doors in full summer sun may come near that.
+
+### 119. The hub has no room to turn on the pivot post
+
+- **Problem:** the hub is a 4½ × ½in wall steel tube. Its bore is 3.5in (88.9mm), and the post is 3.5in outside. Only the two ends are bored out, for the bushings. In between, 1,670mm of tube sits on the post with no gap. The definition, `sp-pivot-hub` and the report all say the same.
+- **Real or drawing?** Real. A real tube makes it worse: at this size the bore may be up to 0.33mm under its nominal size, never over ([Boyer Steel, A513 type 5 tolerances](https://www.boyersteel.com/resource-astm-specifications/a513-t-5-d-o-m/)). The hub could not be slid on, let alone turn, and the bushings would carry nothing.
+- **Why no check saw it:** the clash check looks for shared space, and touching shares none.
+
+**The bushings are loose too**
+
+- igus gives the Ø90 bushing as E10 once pressed in: 90.07 to 90.21mm (data sheet JFM-9095-100). On an 88.9mm post that is 1.2 to 1.3mm of play. igus means it for an h9 shaft, which gives 0.07 to 0.30mm.
+- The bushings are 1,770mm apart and the leaf's free edge is 2,107mm from the post. So the free edge hangs **1.5mm** low, and the leaf's top leans 1.5mm against its foot. It stays that way: the weight always pulls the same side.
+- The post is an as-bought welded tube. Its outside can be ±0.23mm off as mechanical tube, or ±0.67mm as structural tube. That makes the free edge 1.1 to 1.8mm low, or 0.6 to 2.4mm.
+- **Is a bought tube good enough to run in the bushings?** Not as it comes. igus asks for a smooth shaft, Ra 0.1 to 0.3µm ([iglide J data](https://cdn.automationdirect.com/static/manuals/igus/iglide-j.pdf)). Polishing, which is on the list today, fixes the finish but not the size, and the post can't be turned up to 90mm.
+
+**Hub options**
+
+| | Tube | Gap to the post, all round | Wall in the middle / at the bushings | Weight | Stress at 3.0kN·m, middle / ends | Material, 74in | Work |
+|---|---|---|---|---|---|---|---|
+| Today | 4½ × ½in, turned to Ø112 | none | 11.6 / 8.5mm | 52kg | 36 / 45MPa | about $480 | turn the outside, bore the ends |
+| **A** | **4⅜ × ⅜in, outside as bought (Ø111.1)** | **1.3 to 1.6mm** | **9.5 / 8.1mm** | **44kg** | **42 / 48MPa** | **$450 to $555** | **bore the ends only** |
+| B | today's tube, bored to Ø92 right through | 1.55mm | 10 / 8.5mm | 46kg | 40 / 45MPa | about $480 | the same, and 1,670mm of deep boring: $300 to $600 more, my guess |
+| C | 4½ × ¼in with a ring welded in each end, bored after | 6.4mm | 6.4 / 9.7mm | 33kg | 54 / 39MPa | about $285, and the rings | make, weld and bore two rings: $150 to $250, my guess |
+
+- Prices: Speedy Metals sells a 60in cut of [4½ × ½in for $391.55, 4½ × ⅜in for $341.82 and 4½ × ¼in for $228.27](https://www.speedymetals.com/p-3573-4-12-od-x-375-wall-dom-steel-tube.aspx); the table scales them to 74in. For the 4⅜ × ⅜in tube I found one price, [$89.66 for 12in](https://rivercityspecialtytubeco.com/products/4-375-od-x-375-wall-x-3-625-id-dom-steel-tube-astm-a513-type-5); [Team Tube](https://teamtubellc.com/en/products/dom-tubing) lists the size too. A full-length price needs a quote. Today's estimate of $250 to $420 is too low even for today's tube.
+- **Strength:** every option is far below the tube's yield, about 480MPa. The three hinge brackets keep their 6mm welds, which carry only about 2MPa. The wall under them is thick enough in A and B. In C it is about as thick as the weld, so it would pull out of round more.
+- A 4½ × ⅜in tube does not work: its bore (95.25mm) is already larger than the bushing's seat.
+- A leaves 10.4mm to the left rail's stub, against 10mm today. C leaves 8.9mm.
+
+**Post options**
+
+1. **Sleeves (recommended).** Wrap one turn of stainless shim strip, about 0.020in thick, round the post at each bushing and bond it, with the seam on a side that never carries load. Measure the post first and pick the thickness that brings it to 89.7 to 89.95mm. The play drops to 0.1 to 0.5mm and the free edge to 0.1 to 0.6mm low. The strip is smooth as bought. One 6 × 50in or 6 × 100in roll does both: $50 to $78 ([Zoro](https://www.zoro.com/precision-brand-shim-stock-roll-cold-302-ss-00200-in-width-6-22390/i/G1721316/)). The bottom sleeve runs down through the thrust bearing and centers it.
+2. **Polish only**, as today, and accept the 1.5mm. It would turn: the load is light, 1.3MPa against 35MPa allowed. But the bearing stays off center and the seals take the lean.
+3. **A thicker post turned to Ø90** over its 2,273mm: the best fit, but a long lathe job and a new post.
+
+**Two smaller things in the same place**
+
+- The bushing has a 2.5mm flange that nobody drew. At the foot it sits between the hub and the thrust bearing. Start the hub 2.5mm higher (Z182.5) and let the flange carry it: 1.7MPa, a light load.
+- The hub weighs 44 to 52kg, and the leaf's weight table counts 5kg for "collar / hub". The thrust bearing then carries about 303 to 311kg, not 264kg. It is still under the 330kg design load, and the bending on the post doesn't change.
+
+**Every other pair that turns or slides**
+
+I measured all 659 round fits in the container, and compared the flat slides' gaps with their parts' tolerances. Two more faults, the rest are as they should be:
+
+- **Film skate rollers (fault):** the 8 load and 8 keeper rollers are acetal, Ø10 bore on a Ø10 axle, with no tolerance given. They could bind. The spray bar's acetal wheels have it right: Ø10.5 +0.1/0. Use the same.
+- **Film X slides (fault):** each slot has 0.05 to 0.15mm of room over the bar and its two plastic pads. The pads are bought 3.2mm ±0.3mm thick (data sheet 4196A14). So a slide can come out 0.6mm too tight to go on, or 0.8mm loose. Mill each slot after its pads are measured: bar plus both pads, plus 0.10 to 0.20mm. It costs nothing.
+- **Fine:** the drum's stub shafts in their ball bearings, the guide rollers' bearings, the tilt bolts in the rod ends, the cam latches, the piano hinge, the brake stack, the lift-out dowels, the spray wheels, the film's Z slides, guide and keeper rollers under the rail's flange, and the leaf's free edge past the fixed box.
+- **Now a check:** `fit_check.py` fails on any round pair with no gap unless its reason is listed, and on any moving pair outside its limits. These three faults are listed as waiting for this answer.
+
+- **Recommended:** hub A, sleeves on the post, the hub 2.5mm higher, the rollers bored Ø10.5 +0.1/0, and the X slots milled to their pads. Cost over today's list: about $30 to $305 for the tube, $50 to $78 for the strip; no turning of the outside. All estimates until quoted.
+- **Changes if yes:** Hinged Panel Sheets 10 and 14, the film skate and slide sheets, the report, the parts list and costs, the weight table.
+- **Not checked:** the full-length tube price, and how much the hub pulls out of round when the brackets are welded. Bore the ends after that welding.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/119-pivot-hub.png`
+- **Now:** nothing changed in the design.
+- **OK to use hub A with the sleeves?**
+- **OK to bore the film rollers Ø10.5 and mill the X slots to their measured pads?**
 
 ## Errors found in today's drawings and models
 

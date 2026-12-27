@@ -248,6 +248,22 @@ def bores(body):
     return out
 
 
+def rounds(body):
+    """Every round face, whichever way it points: [(is a hole, radius, start, direction, length)]."""
+    out = set()
+    for f in body.faces():
+        ax = f.axis_of_rotation if f.geom_type.name == "CYLINDER" else None
+        if ax is None:
+            continue
+        p, d, mid = ax.position, ax.direction, f.position_at(0.5, 0.5)
+        if max(d, key=abs) < 0:
+            d = d * -1
+        hole = f.normal_at(mid).dot(p + d * (mid - p).dot(d) - mid) > 0
+        along = [(v.center() - p).dot(d) for v in f.vertices()] or [0]
+        out.add((hole, round(f.radius, 4), tuple(p + d * min(along)), tuple(d), max(along) - min(along)))
+    return sorted(out)
+
+
 def unrolled(body, r, mid=0):
     """Flat pattern of a cylindrical shell about the Z axis, read off its face of radius r: [(developed length from angle mid, z)] loops."""
     out = []

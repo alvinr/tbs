@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Moving fits are checked**: `fit_check.py` measures every round part in its hole and the flat slides, and fails on a pair that should move and has no room. It found three: the panel's hub on its post, the film skate's rollers on their axles, and the film's X slides (decision 119, open).
 - **Corner skins of the hinged panel can be fitted, don't rattle and have room to grow (decision 118)**: an order of fitting on Hinged Panel Sheet 20 and in the construction sequence; black felt tape in the channels (+$16); far skins 2mm taller, rivet slots 11mm, ribs 2mm short at the top. The corner is now 62mm skin to skin. Checked for 30K either way. The felt is tried on an offcut first (build checkpoint 3).
 - **Shorter screws hold the cable riser to the electrical panel (decision 117)**: #6 × 5/8in in place of #14 × 3/4in, whose tip stopped 0.45mm inside the 18mm board; now 3.6mm. No pack more or less.
 - **Threads drawn on every section**: bolts, screws and tapped holes show their threads by the usual conventions, right through a tapped plate; small ones keep the simple form. All 14 systems.

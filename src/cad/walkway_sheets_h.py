@@ -4,11 +4,10 @@
 band. The nesting is the shop's packing of the blanks; every piece's finished outline, holes and windows come from its defined part."""
 import functools
 
-import borrow                                               # noqa: F401  (first: it installs the recorder)
-import generate_grp_cutplan as G
-import generate_plywood_cutsheets as W
+import grp_cut as G
 import kernel as K
 import panel_def
+import ply_cut as W
 import sheet as S
 import shelf_def
 import tbs_constants as t

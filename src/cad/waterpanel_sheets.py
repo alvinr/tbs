@@ -3,13 +3,13 @@
 """waterpanel_sheets.py — the plumbing panels' four sheets, from waterpanel_def.py and the 3D model's own pumps, valves and pipes."""
 import functools
 
-import borrow                                               # noqa: F401  first: it records what the builders below draw
-import generate_corridor_water_panel as cp
-import generate_pinhole_water_panel as pw
+import corridor_at as cp
+import skid_at as pw
 import ibc_def as I
 import kernel as K
 import sheet as S
 import tbs_constants as t
+import water_parts as WP
 import waterpanel_def as D
 from part import CATALOG
 from tbs_constants import C_DIM, C_OUT
@@ -33,13 +33,13 @@ def corridor():
     """The corridor boards with everything they carry, and the frame uprights and rails they stand between."""
     parts, J = D.corridor()
     frame = [p for p in I.build(with_arms=False)[0] if p.key.startswith(("up-", "rail-", "sub"))]
-    return [*parts, *D.corridor_fit(), *frame], J
+    return [*parts, *WP.corridor_fit(), *frame], J
 
 
 @functools.lru_cache(1)
 def skid():
     parts, J = D.skid()
-    return [*parts, *D.skid_fit()], J
+    return [*parts, *WP.skid_fit()], J
 
 
 def column(v, px, rows, ha="left", fs=6.2, top=None, low=None, gap=2.4):
@@ -129,13 +129,13 @@ def sheet1():
         (1080, 1240, "P-05 suction, along the\nnear-upper board", BROWN),
         (cp.YD_NEAR + 9, 1560, "NEAR SIDE SUPPORT\nBOARD (edge-on)", PLYC),
         (1181, 1620, f"PUMP SHIRT — {fmt_mm(D.E)} exterior ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, face X={fmt_num(cp.SHIRT_X)}\n(pumps + ACC-01 mount to it)", PLYC)])
-    lo.dv(24, cp.CPANEL_Z0, 1240, f"{fmt_mm(cp.PH_CUT)} REAR PANEL →", ref=(1262, 1262))
+    lo.dv(24, t.CPANEL_Z0, 1240, f"{fmt_mm(cp.PH_CUT)} REAR PANEL →", ref=(1262, 1262))
     lo.dv(16, cp.SHIRT_Z0, 1240, f"{fmt_mm(t.CPANEL_SHIRT_H)} SHIRT →", ref=(1262, 1262))
     up.dv(296, 1200, t.CPANEL_Z1, f"→ Z{fmt_num(t.CPANEL_Z1)}", ref=(1262, 1262))
     up.dv(288, 1200, t.CPANEL_SHIRT_Z1, f"→ Z{fmt_num(t.CPANEL_SHIRT_Z1)}", ref=(1262, 1262))
     up.dv(536, cp.PSTACK["P-05"], cp.PSTACK["P-05"] + cp.PVB_H, fmt_mm(cp.PVB_H), ref=(1130, 1130), right=True)
     lo.dh(cp.YD_NEAR, cp.YD_FAR, y - 13, f"{fmt_num(t.CORRIDOR_W)}mm CORRIDOR", ref=0, above=False)
-    lo.dh(D.YN, D.YB, y - 6, f"{fmt_mm(cp.YW_CUT)} BOARDS", ref=cp.CPANEL_Z0, above=False)
+    lo.dh(D.YN, D.YB, y - 6, f"{fmt_mm(cp.YW_CUT)} BOARDS", ref=t.CPANEL_Z0, above=False)
     tips = (cp.CTR_Y - cp.PUMP_YD_SPAN / 2, cp.CTR_Y + cp.PUMP_YD_SPAN / 2)
     up.dh(*tips, y - 6, f"{fmt_mm(cp.PUMP_YD_SPAN)} PORT TIPS", ref=pz("P-05"), above=False)
     up.dh(lane_in, tips[0], y - 13, f"≈{round(tips[0] - lane_in)}mm", ref=pz("P-05"), above=False)
@@ -158,7 +158,7 @@ def sheet1():
             v.lead(5300, 1215, x + 122, y + 9, "DRAIN-RISER UPPER SPINE", color=PLYC, fs=6)
     v.lead(5480, 1128, x + 168, y + 2, "LOWER SPINE", color=PLYC, fs=6)
     s.notes(["CORRIDOR PLUMBING PANEL — IBC PLUMBING CORRIDOR:",
-             f"1. Rear panel: {fmt_mm(D.E)} exterior ply, {fmt_mm(cp.YW_CUT)} × {fmt_mm(cp.PH_CUT)}, recessed between the deep-box frame's rear uprights — front face X={fmt_num(cp.BACK_X)}, Yd={fmt_num(D.YN)}–{fmt_num(D.YB)}, Z={fmt_num(cp.CPANEL_Z0)}–{fmt_num(t.CPANEL_Z1)} AFF; screwed to the frame's six angle brackets. Both bottom corners cut {fmt_mm(t.CPANEL_CORNER_CUT)} × 45°, clear of the frame's welds.",
+             f"1. Rear panel: {fmt_mm(D.E)} exterior ply, {fmt_mm(cp.YW_CUT)} × {fmt_mm(cp.PH_CUT)}, recessed between the deep-box frame's rear uprights — front face X={fmt_num(cp.BACK_X)}, Yd={fmt_num(D.YN)}–{fmt_num(D.YB)}, Z={fmt_num(t.CPANEL_Z0)}–{fmt_num(t.CPANEL_Z1)} AFF; screwed to the frame's six angle brackets. Both bottom corners cut {fmt_mm(t.CPANEL_CORNER_CUT)} × 45°, clear of the frame's welds.",
              f"2. Pump shirt: {fmt_mm(D.E)} exterior ply, {fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, front face X={fmt_num(cp.SHIRT_X)}, Z={fmt_num(cp.SHIRT_Z0)}–{fmt_num(t.CPANEL_SHIRT_Z1)}; tied to the rear panel by {cp.SHIRT_CLEAT_PLIES}-ply spacer blocks ({fmt_mm(cp.BACK_X - cp.SHIRT_X - D.E)} cable chase), two #8 × 1-1/4in screws into each face. Its top stops under Fan A's baffle duct.",
              f"3. Equipment hangs toward the walkway (−X): pump axis X={fmt_num(cp.PXC)}, body front X={fmt_num(cp.PXC - cp.PVB_R)} ({fmt_mm(cp.SHIRT_X - cp.PXC + cp.PVB_R)} proud of the shirt). The Cct C1 12V distribution block sits on the rear panel face above the shirt; its bus and pump taps run down the chase.",
              "4. SINGLE vertical pump column, 4 transfer pumps upright and in line (bottom→top): ACC-01, P-01 (Blue supply), P-02 (Brown recycle), P-05 (Brown drain), P-03 (Waste drain).",
@@ -223,7 +223,7 @@ def spine(n, side):
                   (5670, 1840, "X1 one-way valve CV-1, in the\nspine's top notch", PURPLE), (5400, 1600, f"DRAIN-RISER UPPER SPINE\n18mm ply, X={fmt_num(cp.SPINE_X0)}–{fmt_num(cp.SPINE_X_END)}, Z={fmt_num(cp.SPINE_Z0)}–{fmt_num(cp.SPINE_Z1)}, tab by the panel to Z{fmt_num(cp.X1_TAB_Z1)}", PLYC),
                   (b - 60, 900, f"DRAIN-RISER LOWER SPINE\nX={fmt_num(a)}–{fmt_num(b)}, Z={fmt_num(c)}–{fmt_num(d)}; the IBC-4 draw\nand waste risers P-clip flush to this face", PLYC), (mx, mz, "IBC-4 MERGE TEE", WASTE),
                   (5293, 195, "dip tubes stand in the totes\nbeyond (totes left out)", GREY), (5860, 1420, "RECESS BOX in the end wall", GREY)]
-    rows_e += [(cp.BACK_X + 9, 2000, f"18mm REAR PANEL (edge-on), X={fmt_num(cp.BACK_X)}–{fmt_num(cp.BACK_X + D.E)}\nZ={fmt_num(cp.CPANEL_Z0)}–{fmt_num(t.CPANEL_Z1)}", PLYC),
+    rows_e += [(cp.BACK_X + 9, 2000, f"18mm REAR PANEL (edge-on), X={fmt_num(cp.BACK_X)}–{fmt_num(cp.BACK_X + D.E)}\nZ={fmt_num(t.CPANEL_Z0)}–{fmt_num(t.CPANEL_Z1)}", PLYC),
                (cp.SHIRT_X + 9, 1220, "18mm PUMP-MOUNT SHIRT", PLYC), (cp.SHIRT_X + 36, cp.SHIRT_CLEAT_Z[1] + 60, "6× SPACER BLOCKS across the\n36mm chase", PLYC)]
     column(v, away, rows_w, ha=ha[away])
     column(v, inner, rows_e, ha=ha[inner])

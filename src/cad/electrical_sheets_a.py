@@ -3,14 +3,16 @@
 """electrical_sheets_a.py — electrical Sheets 4 and 5: pump power on the corridor panel, and the main panel's layout."""
 import functools
 
-import electrical_def as D                                  # first: it installs the recorder the builders below draw into
-import generate_corridor_water_panel as cp
-import generate_electrical_model as em
+import electrical_def as D
+import electrical_parts as EP
+import corridor_at as cp
+import electrical_at as em
 import ibc_def as I
 import sheet as S
 import tbs_constants as t
 import vent_sheets as VS
 from tbs_drawing import fmt_dia
+import water_parts as WP
 import waterpanel_def as W
 import waterpanel_sheets as WS
 from electrical_sheets_b import Sheet
@@ -27,7 +29,7 @@ def corridor():
     parts, J = W.corridor()
     keep = ("Pump P-", "ACC-01 Acc", "ACC-01 head", "ACC-01 band", "S-0", "Cct C feed", "Cct C P-", "Cct C branch P-01", "Cct C branch P-02", "12V dist")
     seen, got = set(), []
-    for p in W.corridor_fit():
+    for p in WP.corridor_fit():
         spot = (p.name, tuple(round(q) for e in S.K.bounds(p.solid) for q in e))
         if p.name.startswith(keep) and spot not in seen:
             seen.add(spot)
@@ -113,7 +115,7 @@ def sheet4():
 def board():
     """The panel with everything mounted on it and every lead that reaches it."""
     parts, J = D.panel()
-    return [*parts, *D.fitted(em.power_core, em.battery, em.inverter, em.pv_disconnect, em.circuit_runs, em.conduit_clips)], J
+    return [*parts, *EP.board()], [*J, *EP.trunk_screws()]
 
 
 FUSES = (("A", "Vent fan, exhaust", "10A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "10A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "14 AWG", t.PUMP_DRAW_W),
@@ -254,7 +256,7 @@ def sheet5():
              f"· Both cross-members seat {fmt_mm(D.REBATE)} into each side lip; the fascia laps the far lip and butts against the splash wall on 4 #8 × 2in screws (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
              f"· 5005 fuse blocks: 2 #10 × 1in each, {fmt_mm(t.ANL_HOLE_P)} apart. 5045: 2 #8 × 1in, {fmt_mm(t.FUSE4_HOLES[1] - t.FUSE4_HOLES[0])} apart. Tie the 60A line's drop to the Cct E feed with cable ties.",
-             f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
+             f"· 2/0 cables: no bend under {fmt_mm(t.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
              "· Board positions are the 3D model's; the wall is left out of the section."])
     return s
 

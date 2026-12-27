@@ -4,8 +4,10 @@
 
 import panel_def as D
 import tbs_constants as t
+import vent_def as V
+from part import beside
 from sheet import symbol
-from panel_draw import (C_CL, C_DIM, C_OUT, EXT, INT, RED, WARN, Sheet, arrow, fan, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock,
+from panel_draw import (C_CL, C_DIM, C_OUT, EXT, INT, RED, WARN, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock,
                         fmt_tube, r1, swung)
 
 R, W, ZT, ZC, ZS = D.R, t.C_WID, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE
@@ -22,7 +24,7 @@ VIOLET, STEELY = "#5A5AA0", "#4A5A70"
 
 
 def sheet1():
-    s = Sheet(1, "FRONT ELEVATION — EXTERIOR VIEW", "SCALE 1:8", drum=True, extra=fan())
+    s = Sheet(1, "FRONT ELEVATION — EXTERIOR VIEW", "SCALE 1:8", drum=True, extra=beside(V.assembly("b", on_wall=False), prefix="fn-"))
     s.text(279, 420, "EXTERIOR VIEW — near wall (Yd 0) at RIGHT, far wall at LEFT", fs=8, color=C_DIM, ha="center", style="italic")
     v = s.view(125, 62, 315, 322, 1 / 8, 2440, -110, look="right")
     top = t.C_HGT
@@ -32,6 +34,9 @@ def sheet1():
         v.line([W + 60, -60], [z, z], lw=1.2)
         v.text(-20, z - 34 if z else -62, q, fs=6, color=C_DIM, ha="left")
     v.see(skip=("ctx-", "df-", "w-df", "bn-back", "bn-sleeve", "st-", "w-st", "pv-", "ty-", "se-fix", "se-top", "ap-", "al-", "w-post", "w-ear"))
+    for j in s.js:
+        if j.name == "Adapter plate screw":
+            v.circle(j.at[1], j.at[2], j.cat["head_d"] / 2)
     v.hidden("pv-post", color=VIOLET, lw=0.9)
     v.hidden("ph-handle", color="#1B3A80", lw=0.8)
     v.hidden("lf-jamb-near", color=C_OUT, lw=0.5)

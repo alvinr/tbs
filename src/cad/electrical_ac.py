@@ -2,7 +2,7 @@
 # © 2026 Alvin Richards
 """electrical_ac.py — the 120V side's boxes and devices, as plain boxes and rods: the shore inlet and its box, the box behind the cooler
 outlet, the shore charger's outlet box, and the inverter's inlet box with its short cord. The old model builder and the build123d
-definitions both draw THESE; the cables between the boxes are generate_electrical_model.EP_WIRES.
+definitions both draw THESE; the cables between the boxes are electrical_at.EP_WIRES.
 
 A shape is ("box", (x, yd, z), (w, d, h), axis, cutouts, holes) — cutouts (a0, a1, b0, b1) and holes (a, b, radius) go right through along
 `axis`, in the other two axes' order — or ("rod", (x, yd, z), axis, radius, length)."""

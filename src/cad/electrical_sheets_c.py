@@ -6,13 +6,26 @@ import functools
 import math
 import re
 
-import electrical_wall as Q                                 # first: it installs the recorder the builders draw into
-import generate_electrical_model as em
-import generate_corridor_water_panel as cp
+import electrical_kit_def as KIT
+import electrical_parts as EP
+import electrical_wall as Q
+import electrical_wires_def as WIRES
+import electrical_at as em
+import corridor_at as cp
+import film_def as F
+import ibc_def as I
 import kernel as K
+import panel_def as LT
 import sheet as S
+import skid_at as pw
+import spray_tray_def as TRAY
 import tbs_constants as t
+import tote_def as TOTE
 import vent_sheets as VS
+import vent_def as V
+import walkway_def as WK
+import water_parts as WP
+import waterpanel_def as W
 import waterpanel_sheets as WS
 from electrical_sheets_b import Sheet
 from matplotlib.patches import Rectangle
@@ -25,8 +38,11 @@ FANS = f"{t.FAN_DRAW_W:g}W"
 SPAN = lambda a, b: f"X{fmt_num(a)}–{fmt_mm(b)}"                                           # noqa: E731
 SWITCH_X = [x + t.MSW_BOX_H / 2 - 6 for x in t.PULL_SW_X]
 OVERHEAD = r"line:(Container near top|White LED|Safelight)"
-COOLER_X = K.bounds(next(p for p in Q.raw("evap", Q.ov.evap_cooler)[0] if p.name.startswith("Evap Cooler")).solid)[0][0]
+COOLER_X = K.bounds(next(p for p in KIT.cooler() if p.name.startswith("Evap Cooler")).solid)[0][0]
 STACK_TOP = t.BA_STACK_Z2 + t.BA_H_HI - t.BA_H_LO
+
+
+OUT = re.compile(r"strap-|ty-|[BT]L-rl-(removable|lip-\w+-0)")                              # the totes' straps, the transport stay, and the lift-out rails over fan B's cord
 
 
 def in_plan(p):
@@ -37,11 +53,10 @@ def in_plan(p):
 @functools.lru_cache(1)
 def container():
     parts, J = Q.gear()
-    more = [Q.group("shell", Q.shell("far", "end", "ply"))[0],
-            Q.raw("deck", Q.wm.walkways)[0], Q.raw("tray", Q.pw.processing_tray, skip=("Chemistry",))[0],
-            Q.raw("film", Q.fp.film_plane_mechanism)[0], Q.raw("ibc", Q.ib.ibc_stack, Q.cp.frame)[0],
-            Q.raw("corr", Q.cp.rear_panel, Q.cp.equipment)[0], Q.raw("drum", Q.lt.drum, Q.lt.drum_frame, Q.lt.light_trap_bay)[0],
-            Q.raw("panel", Q.lt.panel_pivot, Q.lt.door_frame)[0], Q.raw("solar", em.solar_array)[0]]
+    own = lambda made: [p for p in made if p.make != "context" and not OUT.match(p.key)]                              # noqa: E731
+    systems = {"deck": WK.build()[0], "tray": TRAY.build()[0], "film": F.build()[0], "panel": LT.build()[0], "ibc": I.build(with_arms=False)[0], "corr": W.corridor()[0]}
+    more = [Q.group("shell", Q.shell("far", "end", "ply"))[0], *(Q.group(tag, own(made))[0] for tag, made in systems.items()), Q.group("ibc", TOTE.totes())[0],
+            Q.group("corr", WP.lines("Corridor equipment"))[0], Q.group("cooler", V.flex_duct() + WIRES.cooler_cord())[0], Q.group("solar", EP.fitted("Solar Array"))[0]]
     for p in more[-1]:
         p.alpha = 1.0
     fans = [Q.group(f"fan-{w}", *Q.V.assembly(w, on_wall=False)) for w in "ab"]
@@ -269,7 +284,7 @@ def sheet3():
     v.text(2130, 330, "INV\n(Cct E)", bold=True, fs=6, bg=True)
     v.text(1420, 2000, "EXT POWER\nPANEL", bold=True, fs=6.2, bg=True)
     v.text(em._FANB_BOX_X, t.FAN_B_H, "B", bold=True, fs=6.6, bg=True)
-    for xx, c, q in ((em.LOADS["A"][0], "A", "Cct A ⊗ across the ceiling\nto Fan A (end wall)"), (Q.pw.DIST_BLOCK_X, "C1", "Cct C1 ⊗ across the ceiling\nto the corridor block")):
+    for xx, c, q in ((em.LOADS["A"][0], "A", "Cct A ⊗ across the ceiling\nto Fan A (end wall)"), (pw.DIST_BLOCK_X, "C1", "Cct C1 ⊗ across the ceiling\nto the corridor block")):
         v.circle(xx, t.C_HGT - 110, 20, fill=True, fc="white", ec=em.CCT[c][0], lw=1.2, zorder=12)
         v.line([xx - 14, xx + 14], [t.C_HGT - 124, t.C_HGT - 96], color=em.CCT[c][0], lw=1.0, zorder=13)
         v.line([xx - 14, xx + 14], [t.C_HGT - 96, t.C_HGT - 124], color=em.CCT[c][0], lw=1.0, zorder=13)

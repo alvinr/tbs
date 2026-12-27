@@ -2,7 +2,7 @@
 # © 2026 Alvin Richards
 """electrical_sheets_d.py — electrical Sheet 10: the main panel's boards, the fuse box's drilling and how the gear is bolted on."""
 import electrical_def as D                                  # first: it installs the recorder the builders below draw into
-import generate_electrical_model as em
+import electrical_at as em
 import tbs_constants as t
 import vent_sheets as VS
 import waterpanel_sheets as WS

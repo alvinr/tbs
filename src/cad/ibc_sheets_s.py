@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""ibc_sheets_s.py — the stacking and securing sheets, from ibc_def.py; the totes, their plumbing and the port box as today's 3D
-builders draw them."""
+"""ibc_sheets_s.py — the stacking and securing sheets, from ibc_def.py, with the totes, their plumbing and the port box."""
 import functools
 import math
 import re
 
-import borrow                                               # first: it records what the pipe builders below draw
-import generate_corridor_water_panel as cp
+import corridor_at as cp
 import ibc_def as D
 import ibc_frame_cutlist as cl
 import ibc_layout as A
@@ -16,6 +14,9 @@ import kernel as K
 import sheet as S
 import tbs_constants as t
 import tote_def as TD
+import water_kit_def as WKIT
+import water_parts as WP
+import waterpanel_def as W
 from ibc_sheets_a import BASE, BROWN, BX, FX, GREY, SQ, TOP, YF, YN, Z1, Z2, Z3, Z4
 from part import PLY, Part
 from tbs_constants import C_CL, C_DIM, C_OUT
@@ -27,7 +28,7 @@ FAR_TOTES, NEAR_TOTES = ("IBC Blue #2", "IBC Waste"), ("IBC Blue #1", "IBC Brown
 NEAR_Y, FAR_Y, COL = t.BLUE_IBC_Y, t.IBC_FAR_Y, t.IBC_COL_X
 SHELL = ("wall-", "floor", "roof")
 RUN = re.compile(r"(IBC-[1-4]|BV-1[2-7]|CV-1|X1 one-way|Fill tee|X1 fill|Blue draw tee|DV-01 (recycle|->)|Waste merge|P-05 -> X3|P-03 -> X4)")
-NOT_RUN = re.compile(r"ghost|swing|P-clip|washer|bulkhead|camlock|dust cap|block \(18mm")
+NOT_RUN = re.compile(r"ghost|swing|P-clip|washer|bulkhead|camlock|dust cap|block \(18mm|DV-01 -> IBC-4 merge")
 CAPS = (("IBC-1", NEAR_Y, 1, "X1 FILL in (BV-16)", "DRAW → BV-12 → P-01"), ("IBC-2", FAR_Y, 1, "X1 FILL in (BV-17)", "DRAW → BV-13 → P-01"),
         ("IBC-3", NEAR_Y, 0, "DV-01 RECYCLE in", "DRAW → BV-14 → P-02 / P-05"), ("IBC-4", FAR_Y, 0, "WASTE MERGE in\n(CV-2 / CV-3)", "DRAW → BV-15 → P-03"))
 BLUE, RECYCLE, WASTE = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE
@@ -35,10 +36,6 @@ BLUE, RECYCLE, WASTE = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE
 
 class Sheet(S.Sheet):
     SHEETS, TITLE, DOC = 5, "IBC STACKING & SECURING", "TBS-001"
-
-
-def text(ruby):
-    return ruby if isinstance(ruby, str) else "\n".join(ruby)
 
 
 def pale(parts, f):
@@ -54,21 +51,20 @@ def parts():
     P.append(Part("floor", "Container floor", K.box(x0, 0, -t.CONTAINER_FLOOR_PLY_T, t.C_LEN - x0, t.C_WID, t.CONTAINER_FLOOR_PLY_T), "plywood", "", PLY, make="context"))
     P.append(Part("roof", "Container ceiling", K.box(x0, 0, t.C_HGT, t.C_LEN + e - x0, t.C_WID, t.CONTAINER_ROOF_SHEET_T), "steel", "", D.SKIN, make="context"))
     P.append(Part("skin", "End wall, outer flat", K.box(t.C_LEN + e - s, -30, 0, s, t.C_WID + 60, t.C_HGT), "steel", "", "#E4E4E4", make="context"))
-    return pale(TD.totes(), 0.5) + pale(TD.caps(), 0.8) + borrow.parts(text(cp.xport_box())) + P, J
+    return pale(TD.totes(), 0.5) + pale(TD.caps(), 0.8) + [p for p in WKIT.ports() if p.name.startswith("X-port box")] + P, J
 
 
 @functools.cache
 def plumbing():
     """(tote lines with their valves and flex jumpers, the ports in the end wall, the corridor panel's boards, its pumps)"""
-    import generate_pinhole_water_panel as pw
-    everything = borrow.parts(text(cp.plumbing())) + borrow.parts(text(cp.drains_ports())) + borrow.parts(text(pw.kit(part="recycle")))
+    everything = WP.lines(less=WP.BESIDE)
     lines = [p for p in everything if RUN.match(p.name) and not NOT_RUN.search(p.name)]
     for p in lines:
         if "flex jumper" in p.name:
             p.color = FLEX
     ports = [p for p in everything if re.match(r"X[134] ", p.name) and re.search(r"bulkhead|camlock|dust cap", p.name)]
-    boards = [p for p in borrow.parts(text(cp.rear_panel(part="boards"))) if p.name.startswith(("Rear panel", "Pump-mount"))]
-    pumps = [p for p in borrow.parts(text(cp.equipment())) if re.match(r"Pump P-|ACC-01", p.name)]
+    boards = [p for p in W.corridor()[0] if p.name.startswith(("Rear panel", "Pump-mount"))]
+    pumps = [p for p in everything if re.match(r"Pump P-0[1235]|ACC-01", p.name)]
     return lines, ports, boards, pumps
 
 

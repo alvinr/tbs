@@ -294,18 +294,6 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False, share
     return parts
 
 
-def near_cantilever_plates():
-    """Footprint of each NEAR-wall interior mounting plate (x0, x1, thickness off the wall, height) — what
-    anything mounted on the near wall face low down must clear."""
-    out = []
-    for x in k.WALKWAY_BRACKET_XS:
-        wide = WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR
-        w = k.WALKWAY_BRACKET_PLATE_W_WIDE if wide else k.WALKWAY_BRACKET_PLATE_W
-        out.append((x - w / 2, x + w / 2, k.WALKWAY_WIDE_BRACKET_T if wide else BRK_T,
-                    k.WALKWAY_WIDE_BRACKET_H if wide else BRK_H))
-    return out
-
-
 def cantilevers(which="both"):
     """Near + far wall-cantilevered gusset brackets IN SITU, each shown with its
     full through-wall detail through the ghosted side walls. STANDARD brackets are

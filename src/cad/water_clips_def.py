@@ -5,9 +5,8 @@ are read from the one list their sheets also use (support_board_specs); the rest
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
-import borrow                                               # noqa: F401  (first: the two modules below hold where the lines run)
-import generate_corridor_water_panel as cp
-import generate_pinhole_water_panel as pw
+import corridor_at as cp
+import skid_at as pw
 
 import bought
 import kernel as K

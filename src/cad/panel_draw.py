@@ -5,13 +5,10 @@ strip brush, slotted-hole and weld marks, and the fan and louvre that hang on th
 import functools
 import math
 
-import borrow                                                               # noqa: F401  (first: it installs the recorder)
-import generate_lighttrap_model as LT
 import kernel as K
 import panel_def as D
 import sheet as S
 import tbs_constants as t
-from part import Part
 from sheet import TITLE, WELD                                               # noqa: F401  (the sheets read these here)
 from tbs_constants import C_CL, C_DIM, C_OUT                                # noqa: F401
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_shape, fmt_stock, fmt_tube      # noqa: F401
@@ -30,17 +27,12 @@ def built(drum=False):
     return D.build(with_drum=drum)
 
 
-def fan():
-    """Fan B with its louvre, adapter plate and duct, as the 3D model draws them."""
-    return [Part("fn-" + q.key, q.name, q.solid, q.mat, q.reg, q.color, make="context", alpha=q.alpha, plain=True) for q in borrow.parts(LT.fan_b(), make="context")]
-
-
 class Sheet(S.Sheet):
     SHEETS, TITLE, DOC = 20, "HINGED LIGHT-TRAP PANEL", "TBS-001 · Hinged Light-Trap Panel"
 
-    def __init__(self, n, subtitle, scale_note, drum=False, extra=(), **k):
+    def __init__(self, n, subtitle, scale_note, drum=False, extra=((), ()), **k):
         P, J = built(drum)
-        super().__init__(n, subtitle, f"{scale_note} · ALL DIMS IN mm", [*P, *extra], J, **k)
+        super().__init__(n, subtitle, f"{scale_note} · ALL DIMS IN mm", [*P, *extra[0]], [*J, *extra[1]], **k)
 
     def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True, look="far"):
         return View(self, x, y, w, h, scale, x0, z0, title, hatch, look)
@@ -105,8 +97,3 @@ def swung(x, y, deg):
 
 def arrow(v, a, b, color="#C07000", lw=1.8, **k):
     v.ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, **k), zorder=20, annotation_clip=False)
-
-
-def neighbors(ruby, prefix):
-    """A neighbor system's parts as its own 3D builder draws them, keys under `prefix`."""
-    return [Part(prefix + q.key, q.name, q.solid, q.mat or "steel", q.reg, q.color, make="context", plain=True) for q in borrow.parts(ruby, make="context")]

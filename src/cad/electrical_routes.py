@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""Cable routes on the electrical board: the turns (x, yd, z) between each cable's two terminals, which generate_electrical_model.py
+"""Cable routes on the electrical board: the turns (x, yd, z) between each cable's two terminals, which electrical_at.py
 computes (EP_WIRES). The three thick 2/0 cables are points on one smooth curve; every other cable runs square to the board."""
 
 VIA = {

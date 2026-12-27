@@ -2,15 +2,14 @@
 # © 2026 Alvin Richards
 """waterpanel_def.py — the two plumbing panels' plywood, brackets and fasteners, defined once: the corridor panel (rear panel, pump
 shirt, spacer blocks, drain-riser spines, mouth spine, side support boards with their L-brackets) and the pinhole-wall filter
-skid (backing, standoff and mounting blocks, rest rails). Pumps, filters, valves, pipes, clips and switches are the 3D
-model's own, borrowed as they stand.
+skid (backing, standoff and mounting blocks, rest rails). Pumps, filters, valves, pipes, clips and switches are
+water_parts.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. corridor() and skid() build
 one panel each; build() is the corridor panel, which the 3D view swaps in here, and waterpanel_skid_def swaps in the skid.
 """
-import borrow                                               # first: it records what the model builders below draw
-import generate_corridor_water_panel as cp
-import generate_pinhole_water_panel as pw
+import corridor_at as cp
+import skid_at as pw
 import kernel as K
 import part as P
 import tbs_constants as t
@@ -27,7 +26,7 @@ HOSE_D = 2 * cp.RP + 3                                       # braided jumper ov
 
 CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 CATALOG.setdefault("92485A705", dict(kind="flat", d=t.SP2_SCREW_D, L=t.SP2_SCREW_L, head_d=t.SP2_SCREW_HEAD_D, head_h=t.SP2_SCREW_HEAD_H, key=4))
-CATALOG.setdefault("90031A205", dict(kind="flat", d=t.WS8_D, L=pw.SKID_BLOCK_SCREW_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
+CATALOG.setdefault("90031A205", dict(kind="flat", d=t.WS8_D, L=t.SKID_BLOCK_SCREW_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 CATALOG.setdefault("92005A444", dict(kind="pan", d=6, L=t.FILTER_SCREW_L, head_d=12, head_h=4.6))
 CATALOG.setdefault("91100A150", dict(od=18, id=6.4, t=(t.FILTER_WASHER_T, t.FILTER_WASHER_T)))
 
@@ -40,7 +39,7 @@ def adder(out):
 
 def corner_cut(y, s):
     """A bottom corner of the rear panel, off at 45° over the frame's weld there. s: +1 at the near corner."""
-    c, z = t.CPANEL_CORNER_CUT, cp.CPANEL_Z0
+    c, z = t.CPANEL_CORNER_CUT, t.CPANEL_Z0
     return K.bar([(cp.BACK_X - 1, y - s, z - 1), (cp.BACK_X - 1, y + s * (c + 1), z - 1), (cp.BACK_X - 1, y - s, z + c + 1)], (E + 2, 0, 0))
 
 
@@ -58,7 +57,7 @@ def corridor():
     add = adder(out)
     hx = lambda board_x, holes: [K.rod((board_x - 1, y, z), (1, 0, 0), r, E + 2) for y, z, r in holes]
     ply = "corridor-panel-ply-18"
-    add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, cp.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES),
+    add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, t.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES),
                                                         *(corner_cut(y, s) for y, s in ((YN, 1), (YN + cp.YW_CUT, -1)))), ply)
     add("shirt", "Pump-mount ply shirt (18mm)", K.cut(K.box(cp.SHIRT_X, YN, cp.SHIRT_Z0, E, cp.YW_CUT, cp.PANEL_TOP_Z - cp.SHIRT_Z0), *hx(cp.SHIRT_X, cp.SHIRT_HOLES),
                                                     *(K.box(cp.SHIRT_X - 1, a, c, E + 2, b - a, d - c) for a, b, c, d in cp.ACC_SHIRT_SLOTS)),
@@ -134,8 +133,8 @@ def skid():
             a, b, c, e = pw.ACC_CRADLE_SLOT
             block = K.cut(block, K.box(bx - 1, a, c, w + 2, b - a, e - c))
         add(f"mount-{n}", name, block, "pinhole-panel-ply-18", BLOCK)
-        for z in (bz + pw.SKID_BLOCK_SCREW_IN, bz + bh - pw.SKID_BLOCK_SCREW_IN):
-            J.append(Joint("Skid block screw", "90031A205", "wood-screw-8x2", (bx + w / 2, 0, z), (0, 1, 0), [half(bx + w / 2)], E, f"mount-{n}", hole=t.WS8_D + 0.3, tap=pw.SKID_BLOCK_SCREW_L - E))
+        for z in (bz + t.SKID_BLOCK_SCREW_IN, bz + bh - t.SKID_BLOCK_SCREW_IN):
+            J.append(Joint("Skid block screw", "90031A205", "wood-screw-8x2", (bx + w / 2, 0, z), (0, 1, 0), [half(bx + w / 2)], E, f"mount-{n}", hole=t.WS8_D + 0.3, tap=t.SKID_BLOCK_SCREW_L - E))
     a, b = t.SOLAR_REST_LOW_X0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L + t.SOLAR_REST_RAIL_OVER
     for n, z in enumerate(t.SOLAR_REST_RAIL_Z, 1):
         add(f"rail-{n}", "Solar rest rail (2x4)", K.box(a, E, z - t.SOLAR_REST_RAIL_H / 2, b - a, t.SOLAR_REST_RAIL_T, t.SOLAR_REST_RAIL_H), "solar-stow-kit", OFFCUT, "spruce")
@@ -151,48 +150,6 @@ RHO.setdefault("spruce", 450)
 
 def build():
     return corridor()
-
-
-def joined(ruby):
-    return ruby if isinstance(ruby, str) else "\n".join(ruby)
-
-
-COVERED = ("Rear panel (18mm", "Pump-mount ply shirt", "Shirt-to-panel spacer block", "Drain-riser upper spine", "Drain-riser lower spine", "Mouth spine board",
-           "Mouth spine rear cleat", "Drain-riser upper spine cleat", "Spine cleat screw", "Clip block back screw", "Filter board wall stud", "Pump-run support board", "Support L-bracket", "Wall backing (18mm ply), half 1", "Wall backing (18mm ply), half 2", "Solar rest rail", "Skid block back screw", "SV-02 mounting block",
-           "3W-DV-02 mounting block", "ACC-02 cradle block", *(f"Filter F{n} {q}" for n in (1, 2, 3) for q in ("standoff block", "bracket ear")))
-GHOST = ("arrow (ghost)", "handle swing")
-
-
-def fitted(*builders):
-    """The borrowed parts of these builders, less the ones defined here and the swing envelopes of the valve handles."""
-    got, seen, hoses = [], {}, {}
-    for b in builders:
-        for p in borrow.parts(joined(b()), skip=COVERED):
-            if any(q in p.name for q in GHOST):
-                continue
-            if p.name.endswith("flex jumper"):                   # drawn there as ribs flush with the pipe it covers
-                hoses.setdefault(p.name, []).append(p)
-                continue
-            seen[p.name] = n = seen.get(p.name, 0) + 1
-            p.key = p.name + (f" #{n}" if n > 1 else "")
-            got.append(p)
-    for name, ribs in hoses.items():
-        ends = [K.bounds(q.solid) for q in ribs]
-        lo, hi = [min(e[0][k] for e in ends) for k in range(3)], [max(e[1][k] for e in ends) for k in range(3)]
-        n = max(range(3), key=lambda k: hi[k] - lo[k])
-        at = [lo[k] if k == n else (lo[k] + hi[k]) / 2 for k in range(3)]
-        body = K.rod(at, tuple(float(k == n) for k in range(3)), HOSE_D / 2, hi[n] - lo[n])
-        got.append(Part(name, name, body, None, "", ribs[0].color, make="bought"))
-    return got
-
-
-def corridor_fit():
-    """Everything the corridor boards carry, up to the X-port box in the end wall."""
-    return fitted(cp.rear_panel, cp.equipment, cp.plumbing, cp.drains_ports, cp.drain_pump_switches, pw.kit, pw.skid_plumbing, pw.tap01_supply, pw.panel_power)
-
-
-def skid_fit():
-    return fitted(pw.kit, pw.skid_row, pw.skid_plumbing, pw.panel_power, pw.tap01_supply)
 
 
 SWAP = {"old": r"Rear panel \(18mm|Pump-mount ply shirt|Shirt-to-panel spacer block|Drain-riser (upper|lower) spine|Mouth spine (board|rear cleat)|Pump-run support board|Support L-bracket|Spine cleat screw|Clip block back screw .*\((Station|Riser|Blue)",

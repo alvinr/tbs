@@ -42,6 +42,8 @@ import tbs_draw as draw                          # shared drawing/material primi
 from tbs_constants import (APRON_BRUSH_YD, APRON_PACK_T, APRON_PACK_W, HEADER_PLATE_NOTCH, HEADER_PLATE_Z1, HP_CAST_FOAM, HP_CAST_FOAM_X0, HP_CAST_Z0, HP_CORNER_Z_TOP,
                            HP_JAMB_Z0, HP_TOP_SEAL_PAST, HP_TUBE_CAP_T, LEFT_SUBPLATE_YD0, LT_SIDE_FOOT, LT_SIDE_SEAL_Z0, LT_WIPER_Z)
 from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
+from lighttrap_labels import (LIGHTTRAP_LABELS, LIGHTTRAP_POINT_LABELS)  # noqa: E402, F401
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -74,6 +76,7 @@ DRUM_CX, DRUM_CY, DRUM_R, DRUM_H = ov.DRUM_CX, ov.DRUM_CY, ov.DRUM_R, ov.DRUM_H_
 PANEL_CENTER_T = ov.PANEL_CENTER_T            # 120 — center-zone thickness (X)
 PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §2.1)
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
+from tbs_constants import APRON_STRIP_TOP, APRON_STRIP_NEAR, APRON_STRIP_FAR, APRON_PIVOT_LEAF_Z0
 from tbs_constants import APRON_PIVOT_SEAL_T, APRON_PIVOT_LEAF, APRON_PIVOT_FIXED, APRON_PIVOT_LAP, APRON_PIVOT_BACK_T, APRON_PIVOT_CLEAT_Z
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T, WALKWAY_GRATE_WALL_GAP, WALKWAY_FAR_INNER_YD
 from tbs_constants import LT_STAY_TURN_L, LT_STAY_TURN_D
@@ -103,7 +106,6 @@ from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W,
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
 # this hinge so a Dynamic-Component RotZ swings it open/closed.
 PANEL_FLOOR_GAP_SIDE = PANEL_FLOOR_GAP_SIDE   # 282 — corner-zone stepped bottom (clears the bare walkway cantilever legs; hingepanel Sheet 15)
-from tbs_constants import APRON_FIX_W   # far-pivot fixed-stub width (Yd): no pull-out strip there (would foul the Ø89 pivot post)
 YD_L, YD_R = ov.PANEL_CORNER_YD_L, ov.PANEL_CORNER_YD_R   # 653, 1709 step lines
 FAN_B_YD, FAN_B_H = ov.FAN_B_YD, ov.FAN_B_H
 
@@ -182,28 +184,6 @@ TAGS = ["Context", "Door Frame", "Pivot Axle",
         "Drum Revolve",       # standalone interactive drum+frame sub-assembly (its own scene); hidden elsewhere
         "Bottom Apron",       # fixed full-width base (static) + removable pull-out strips (hide-on-swing DC child)
         "Labels"]             # add_text callouts — shown only in the "Labeled" scene
-
-
-# ── "Labeled" scene callouts (project rule: every .skp gets a Labeled scene) ──
-# (top-level component instance name, text, leader Δx, Δy, Δz mm). Δy pulls a
-# callout OUT toward the viewer (camera looks from −X/−Y); keep Δz modest.
-LIGHTTRAP_LABELS = [
-    ("Fixed Door Frame",                "DOOR FRAME",                    -500, -200,  800),
-    ("Panel Swing",                     "HINGE PANEL\n(swings 56° for transport)", 550, -100, 1250),
-    ("Processing Tray (partial)",       "PROCESSING TRAY",                950,  500,  300),
-]
-# Point-anchored (x,y,z,text,Δx,Δy,Δz), or (part name,text,Δx,Δy,Δz) for a tip on that part. Used for parts nested in a DC (drum, Fan B)
-# AND for components whose bounds-CENTRE lands between paired parts (walkways) or off
-# the rail (film-plane rails) — anchor on the actual near member.
-LIGHTTRAP_POINT_LABELS = [
-    (-400, 1181, 1700, "LIGHT-TRAP DRUM\n(revolving door)", -750,    0,  650),
-    ( 150,  365,  700, "FAN B (intake)",                    -200, -650, 1000),
-    ( 175, 2287, 1600, "PIVOT POST Ø89 CHS\n(= film far-left post)", 550, -200, 700),  # the swing axis
-    (CONTAINER_DOOR_END_X + DOOR_OPENING_W / 4, CARGO_DOOR_FOLD_YD - CARGO_DOOR_LEAF_T, C_HGT / 2, "CARGO DOORS",     -100, -1000,  150),   # mid open near leaf (the DC swings it open after the labels are drawn)
-    ("Walkway Near (partial)", "WALKWAYS",                   250, -750,  900),
-    ("U-rail REMOVABLE (out for transport) web TL", "FILM-PLANE RAILS\n(left pair removable)", 1400, 0, 300),
-    ("Stay inside plate", "TRANSPORT STAY anchor\n(bolted plates; rod→wall when swung)", 300, -300, 700),
-]
 
 
 def lighttrap_labels():
@@ -1493,18 +1473,6 @@ def surround_rivets():
 # (shown closed, hidden when swung); the base is static. The far-pivot region (Yd C_WID−APRON_FIX_W..C_WID) is
 # closed by a plate that swings on the leaf's lip cleat up to the pivot line, and a fixed plate past it.
 APRON_X0       = 40 - APRON_STRIP_T        # 22 — apron interior face (inside the 40mm frame zone; clears the pivot post/plate)
-_STRIP_TOP     = PANEL_FLOOR_GAP_SIDE      # 282 — corner leaf bottom = pull-out strip top
-_STRIP_NEAR    = (0, HP_JAMB_YD_L)                               # near corner zone Yd (0..649.2) — ends at the near center-zone jamb
-_STRIP_FAR     = (HP_JAMB_YD_R + BRACE_RHS, C_WID - APRON_FIX_W)  # far corner zone Yd (1712.8..2162) — starts at the far jamb
-
-# Cut-sheet blanks — SINGLE SOURCE for the plywood cut sheet + hingepanel Sheet 16.
-APRON_BASE_BLANK = (C_WID, APRON_BASE_TOP - FLOOR_PLATE_T)                     # (2362, 122) — fixed full-width base, on the 8mm sub-plate
-APRON_NEAR_BLANK = (_STRIP_NEAR[1] - _STRIP_NEAR[0], _STRIP_TOP - APRON_BASE_TOP + APRON_CHAM)  # (649.2, 170) — near pull-out strip, chamfer included
-APRON_FAR_BLANK  = (_STRIP_FAR[1] - _STRIP_FAR[0], _STRIP_TOP - APRON_BASE_TOP + APRON_CHAM)    # (449.2, 170) — far pull-out strip
-_PIV_Z0 = APRON_BASE_TOP + APRON_PIVOT_SEAL_T                                       # 136 — pivot-corner leaf plate bottom, on its seal
-APRON_PIVOT_LEAF_BLANK  = (APRON_PIVOT_LEAF[1] - APRON_PIVOT_LEAF[0], _STRIP_TOP - _PIV_Z0)             # (125, 146) — swings with the leaf
-APRON_PIVOT_FIXED_BLANK = (APRON_PIVOT_FIXED[1] - APRON_PIVOT_FIXED[0], _STRIP_TOP - APRON_BASE_TOP)    # (69, 152) — fixed, past the pivot line
-APRON_PIVOT_CLEAT_BLANK = (APRON_PIVOT_FIXED_BLANK[0], APRON_PIVOT_CLEAT_Z[1] - APRON_PIVOT_CLEAT_Z[0]) # (69, 152) — its cleat
 
 
 def _prism_xz(name, xz, y0, ylen, color, alpha=1.0):
@@ -1535,10 +1503,10 @@ def apron_base_geom():
     interior face from jamb to jamb, its bristles standing up past Z130 to sweep the swinging cage's back
     bottom rail (Z140) and close the center gap (Sheet 16 Detail G). Bristles drawn to the rail bottom."""
     cgL, cgR = APRON_BRUSH_YD                           # jamb to jamb
-    segs = [(_STRIP_NEAR[0], _STRIP_NEAR[1], True),      # near corner — chamfered strip seat
-            (_STRIP_NEAR[1], _STRIP_FAR[0], False),      # center drum bay — flat top
-            (_STRIP_FAR[0], _STRIP_FAR[1], True),        # far corner — chamfered strip seat
-            (_STRIP_FAR[1], C_WID, False)]               # far-pivot — flat top
+    segs = [(APRON_STRIP_NEAR[0], APRON_STRIP_NEAR[1], True),      # near corner — chamfered strip seat
+            (APRON_STRIP_NEAR[1], APRON_STRIP_FAR[0], False),      # center drum bay — flat top
+            (APRON_STRIP_FAR[0], APRON_STRIP_FAR[1], True),        # far corner — chamfered strip seat
+            (APRON_STRIP_FAR[1], C_WID, False)]               # far-pivot — flat top
     # The base stands ON the left floor-anchor sub-plate (which runs under it from X0), so it starts at Z = FLOOR_PLATE_T.
     parts = []
     for y0, y1, cham in segs:
@@ -1549,9 +1517,9 @@ def apron_base_geom():
     parts.append(ruby_box("Apron base brush holder (interior face)", 40, cgL, APRON_HOLDER_Z0, APRON_HOLDER_T, cgR - cgL,
                           APRON_HOLDER_Z1 - APRON_HOLDER_Z0, color=C_ALUM))
     y0, y1 = APRON_PIVOT_FIXED
-    parts += [ruby_box("Apron pivot-corner fixed plate", APRON_X0, y0, APRON_BASE_TOP, APRON_STRIP_T, y1 - y0, _STRIP_TOP - APRON_BASE_TOP, color=C_PLY),
+    parts += [ruby_box("Apron pivot-corner fixed plate", APRON_X0, y0, APRON_BASE_TOP, APRON_STRIP_T, y1 - y0, APRON_STRIP_TOP - APRON_BASE_TOP, color=C_PLY),
               ruby_box("Apron pivot-corner cleat", APRON_X0 - APRON_STRIP_T, y0, APRON_PIVOT_CLEAT_Z[0], APRON_STRIP_T, y1 - y0, APRON_PIVOT_CLEAT_Z[1] - APRON_PIVOT_CLEAT_Z[0], color=C_PLY),
-              ruby_box("Apron pivot-corner EPDM", APRON_X0, APRON_PIVOT_LEAF[1], APRON_BASE_TOP, APRON_STRIP_T, APRON_PIVOT_SEAL_T, _STRIP_TOP - APRON_BASE_TOP, color=C_GASKT)]
+              ruby_box("Apron pivot-corner EPDM", APRON_X0, APRON_PIVOT_LEAF[1], APRON_BASE_TOP, APRON_STRIP_T, APRON_PIVOT_SEAL_T, APRON_STRIP_TOP - APRON_BASE_TOP, color=C_GASKT)]
     for i in range(int((cgR - cgL) // 12)):
         yc = cgL + 6 + i * 12
         parts.append(ruby_box("Apron base brush bristle", 40 + APRON_HOLDER_T / 2 - 1, yc, APRON_HOLDER_Z1, 2, 2, LT_CAGE_BOT - APRON_HOLDER_Z1, color="#141414"))
@@ -1564,7 +1532,7 @@ def apron_draw_latch(yl, jt, keeper_below):
     face (X40), axis VERTICAL, spanning a strip joint at Z=jt. TWO per strip end — one at each joint:
       • keeper_below=True  → the BOTTOM joint (strip↔base, jt=APRON_BASE_TOP): KEEPER on the fixed BASE below,
         LEVER BODY on the STRIP above; thrown, it draws the strip DOWN onto its 45° chamfer seat.
-      • keeper_below=False → the TOP joint (strip↔leaf, jt=_STRIP_TOP): KEEPER on the swinging LEAF above,
+      • keeper_below=False → the TOP joint (strip↔leaf, jt=APRON_STRIP_TOP): KEEPER on the swinging LEAF above,
         LEVER BODY on the STRIP below; thrown, it draws the strip UP against the leaf bottom + lip register.
     Nothing passes through the strip or lip, so released the strip simply slips out of the chamfer (the
     chamfer, not the latch, allows removal). Operated from inside, like every other latch (Sheet 16 Detail F)."""
@@ -1581,7 +1549,7 @@ def apron_draw_latch(yl, jt, keeper_below):
     ])
 
 
-_B2_TOP = _STRIP_TOP - APRON_LIP_DROP - APRON_B2_GAP   # 242 — strip batten (B2) top, under the lip batten bottom (Z246)
+_B2_TOP = APRON_STRIP_TOP - APRON_LIP_DROP - APRON_B2_GAP   # 242 — strip batten (B2) top, under the lip batten bottom (Z246)
 _B2_H   = APRON_B2_H               # strip batten height (Z196..242)
 
 
@@ -1615,9 +1583,9 @@ def apron_strips_geom():
     LAT_BAY, LAT_STILE = APRON_LATCH_IN_BAY, APRON_LATCH_IN_STILE   # inboard (drum-bay side) inset; OUTBOARD inset keeps the
     #                                                    latch off the door-frame END stile (DOOR_FRAME_YD0/YD1 +
     #                                                    its 2in face) for screw purchase + access
-    for nm, (y0, y1), out_lo in (("near", _STRIP_NEAR, True), ("far", _STRIP_FAR, False)):
+    for nm, (y0, y1), out_lo in (("near", APRON_STRIP_NEAR, True), ("far", APRON_STRIP_FAR, False)):
         parts.append(_prism_xz(f"Pull-out apron strip ({nm})",
-                     [(APRON_X0, _Z_BODY), (40, APRON_BASE_TOP), (40, _STRIP_TOP), (APRON_X0, _STRIP_TOP)],
+                     [(APRON_X0, _Z_BODY), (40, APRON_BASE_TOP), (40, APRON_STRIP_TOP), (APRON_X0, APRON_STRIP_TOP)],
                      y0, y1 - y0, C_PLY, 0.9))
         # B2 — second ply batten on the strip EXTERIOR face (X4..22), coplanar with the leaf lip batten B1
         parts.append(ruby_box(f"Strip batten B2 ({nm})", APRON_X0 - APRON_STRIP_T, y0, _B2_TOP - _B2_H,
@@ -1635,13 +1603,13 @@ def apron_lip_geom():
     strip's exterior top butts + seals against. Travels with the leaf (Panel Swing child, always present —
     stays when the strip is pulled out), so it is NOT hidden on swing."""
     x0, x1 = APRON_X0 - APRON_STRIP_T, APRON_X0          # 4..22 — exterior of the strip face
-    z0 = _STRIP_TOP - APRON_LIP_DROP                     # 246 — downstand bottom (register)
+    z0 = APRON_STRIP_TOP - APRON_LIP_DROP                     # 246 — downstand bottom (register)
     parts = []
-    for nm, (y0, y1) in (("near", (HP_STILE_YD0, _STRIP_NEAR[1])), ("far", (_STRIP_FAR[0], APRON_PIVOT_LEAF[1]))):   # the near cleat starts at the free-edge stile, the far one runs on to the pivot line
-        parts.append(ruby_box(f"Leaf lip cleat ({nm})", x0, y0, z0, x1 - x0, y1 - y0, _STRIP_TOP - z0, color=C_PLY, alpha=0.95))
+    for nm, (y0, y1) in (("near", (HP_STILE_YD0, APRON_STRIP_NEAR[1])), ("far", (APRON_STRIP_FAR[0], APRON_PIVOT_LEAF[1]))):   # the near cleat starts at the free-edge stile, the far one runs on to the pivot line
+        parts.append(ruby_box(f"Leaf lip cleat ({nm})", x0, y0, z0, x1 - x0, y1 - y0, APRON_STRIP_TOP - z0, color=C_PLY, alpha=0.95))
     (y0, y1), t = APRON_PIVOT_LEAF, APRON_PIVOT_BACK_T
-    parts += [ruby_box("Leaf pivot-corner plate", APRON_X0, y0, _PIV_Z0, APRON_STRIP_T, y1 - y0, _STRIP_TOP - _PIV_Z0, color=C_PLY),
-              ruby_box("Leaf pivot-corner backing", APRON_X0 - t, y0 - APRON_PIVOT_LAP, _PIV_Z0, t, 2 * APRON_PIVOT_LAP, z0 - _PIV_Z0, color="#26282C"),
+    parts += [ruby_box("Leaf pivot-corner plate", APRON_X0, y0, APRON_PIVOT_LEAF_Z0, APRON_STRIP_T, y1 - y0, APRON_STRIP_TOP - APRON_PIVOT_LEAF_Z0, color=C_PLY),
+              ruby_box("Leaf pivot-corner backing", APRON_X0 - t, y0 - APRON_PIVOT_LAP, APRON_PIVOT_LEAF_Z0, t, 2 * APRON_PIVOT_LAP, z0 - APRON_PIVOT_LEAF_Z0, color="#26282C"),
               ruby_box("Leaf pivot-corner EPDM", APRON_X0, y0, APRON_BASE_TOP, APRON_STRIP_T, y1 - y0, APRON_PIVOT_SEAL_T, color=C_GASKT)]
     return '\n'.join(parts)
 
@@ -1651,8 +1619,8 @@ def fixed_lip_cleat():
     section as the leaf lip cleat, screwed up into the box bottom — keeps the light path under the box closed while the
     swinging cleat ends at the free-edge stile (Sheet 16)."""
     x0, x1 = APRON_X0 - APRON_STRIP_T, APRON_X0
-    z0 = _STRIP_TOP - APRON_LIP_DROP
-    return ruby_box("Fixed lip cleat (under the fixed left box)", x0, 0, z0, x1 - x0, HP_FIXED_BOX_YD1, _STRIP_TOP - z0, color=C_PLY, alpha=0.95)
+    z0 = APRON_STRIP_TOP - APRON_LIP_DROP
+    return ruby_box("Fixed lip cleat (under the fixed left box)", x0, 0, z0, x1 - x0, HP_FIXED_BOX_YD1, APRON_STRIP_TOP - z0, color=C_PLY, alpha=0.95)
 
 
 # ── Assemble the Ruby script ─────────────────────────────────────────────────

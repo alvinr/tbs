@@ -3,15 +3,14 @@
 """electrical_def.py — the electrical panel's made parts, defined once: the plywood column (backboard, side lips, fascia, MPPT
 cross-member, battery shelf), the IP65 enclosure with its back plate, the interior E-stop's plate and their screws; and the
 external power panel (recessed pan, flange, cover hood, valley closures). Fuse block, switches, batteries, inverter, lights,
-cables and clips are the 3D model's own, borrowed as they stand.
+cables and clips are electrical_parts.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. panel() and pan() build one
 assembly each; build() is the panel, which the 3D view swaps in here, and electrical_pan_def swaps in the pan.
 """
 import re
 
-import borrow                                               # first: it records what the model builders below draw
-import generate_electrical_model as em
+import electrical_at as em
 import kernel as K
 import part as P
 import shelf_def as SH
@@ -313,23 +312,6 @@ def blank():
 COVERED = (r"Contactor block|Fuse block screw|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|(MPPT|Fan converter) cross-member|Fan switch plate|MPPT aluminum sheet|Converter screw|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5|spacer)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod |Solar busbar \(.\) (mounting screw|sealing|M5) "
-
-
-def joined(got):
-    return got if isinstance(got, str) else "\n".join(got)
-
-
-def fitted(*builders):
-    """The borrowed parts of these builders, less the ones defined here."""
-    got, seen, made = [], {}, re.compile(f"{COVERED}|{PAN_COVERED}")
-    for b in builders:
-        for p in borrow.parts(joined(b())):
-            if made.match(p.name):
-                continue
-            seen[p.name] = n = seen.get(p.name, 0) + 1
-            p.key = p.name + (f" #{n}" if n > 1 else "")
-            got.append(p)
-    return got
 
 
 def build():

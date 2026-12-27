@@ -5,9 +5,8 @@ and pumps, the solar cables and the cooler's cord. The points each one runs thro
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. A part's key is its name.
 """
-import borrow                                               # noqa: F401  (first: the two modules below hold where the cables run)
-import generate_electrical_model as em
-import generate_pinhole_water_panel as pw
+import electrical_at as em
+import skid_at as pw
 import tbs_draw as draw
 
 import bought
@@ -97,12 +96,12 @@ def solar():
     P, turn, ring = [], t.PV_CABLE_OD, t.RING8_D / 2
     for pole, (sym, bx, color) in enumerate((("+", em._MC4P_X, GREEN), ("-", em._MC4M_X, GRAY))):
         for i, vf in enumerate(em.MC4_PAIR_VF):
-            z, screw = t.PWR_PANEL_Z + vf * t.PWR_PANEL_H, em.PV_PIGTAIL_SCREW[pole][i]
+            z, screw = t.PWR_PANEL_Z + vf * t.PWR_PANEL_H, t.PV_PIGTAIL_SCREW[pole][i]
             out, (ex, ey, ez) = em.PP_IN_Y + em.MC4_STUB + t.PV_PLUG_L, em.pv_bus_end(pole, screw)
             deep, lane = out + turn, ex + turn
             P += cable(f"PV{sym} pigtail {i + 1} (MC4 -> {sym} busbar)", [(bx, out, z), (bx, deep, z), (lane, deep, ez), (lane, ey, ez), (ex, ey, ez)], em.PV_LINE_R, "pv-wire-10awg", color)
             P += cable(f"PV cable {i + 1} ({sym}) (panel -> power panel)", em.solar_cable_points(i, sym), turn / 2, "pv-cable-10awg", GREEN if sym == "+" else "#1A1A1A", 4 * turn)
-        for tag, i in [(f"PV{k + 1}", n) for k, n in enumerate(em.PV_PIGTAIL_SCREW[pole])] + [("feed", 0)]:
+        for tag, i in [(f"PV{k + 1}", n) for k, n in enumerate(t.PV_PIGTAIL_SCREW[pole])] + [("feed", 0)]:
             P += crimp(f"Lug: solar {sym} {tag}", lug(em.PV_LINE_R, ring, off=em.PV_LINE_R, start=ring, barrel=em.PV_LUG_REACH - ring, wall=0.2), em.pv_bus_screw(pole, i), (1, 0, 0), OUT)
     return P
 

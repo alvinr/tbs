@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """ibc_notes.py — the notes on the tote frame's sheets, every number read from the constants, the cut list or the load check."""
-import borrow                                               # noqa: F401  first: the load check weighs the pump panel from its 3D script
 import ibc_frame_cutlist as cl
 import ibc_frame_load as fl
 import ibc_layout as A

@@ -5,13 +5,13 @@ brackets and screws come from waterpanel_def.py; pipes, valves, clips and switch
 corridor, the face the clips are screwed to, so on the near boards X runs right to left."""
 import functools
 
-import borrow                                               # noqa: F401  first: it records what the pipe builders below draw
-import generate_corridor_water_panel as cp
+import corridor_at as cp
 import ibc_def as I
 import kernel as K
 import sheet as S
 import tbs_constants as t
 import walkway_notes as N
+import water_parts as WL
 import waterpanel_def as WP
 import water_clips_def as WC
 from part import CATALOG, PLY, ST, Joint, Part, build as drilled
@@ -42,7 +42,7 @@ def corridor():
     P, J = WP.corridor()
     keep = lambda key: key.startswith(("board-", "brk-"))
     P = [p for p in P if keep(p.key)]
-    return P, [j for j in J if any(keep(k) for k in j.through)], WP.corridor_fit()
+    return P, [j for j in J if any(keep(k) for k in j.through)], WL.corridor_fit()
 
 
 def fitted(b):
@@ -148,9 +148,9 @@ def sheet1():
                 zb = cp.DSW_Z0[pump]
                 sw = f"S-{pump[2:]}"
                 if pump == "P-05":
-                    v.lead(cp.DSW_X + cp.DSW_W * 0.6, zb + cp.DSW_H, X(x1 - 58), Z(zb + cp.DSW_H + 100), f"{sw}\n({pump} drain switch)", ha="center", relpos=(1, 0.5), **c)
+                    v.lead(cp.DSW_X + cp.DSW_W * 0.6, zb + t.DSW_BOX_H, X(x1 - 58), Z(zb + t.DSW_BOX_H + 100), f"{sw}\n({pump} drain switch)", ha="center", relpos=(1, 0.5), **c)
                 else:
-                    v.lead(cp.DSW_X, zb + cp.DSW_H * 0.75, right + 14, Z(zb + cp.DSW_H) + 12, f"{sw}\n({pump} drain\nswitch)", relpos=(0, 0.3), **c)
+                    v.lead(cp.DSW_X, zb + t.DSW_BOX_H * 0.75, right + 14, Z(zb + t.DSW_BOX_H) + 12, f"{sw}\n({pump} drain\nswitch)", relpos=(0, 0.3), **c)
                 v.dv(right + 16 + 8 * i, z0, zb, fmt_mm(zb - z0), ref=cp.DSW_X, fs=6)
             v.dh(x0, cp.DSW_X, low, fmt_mm(cp.DSW_X - x0), above=False, ref=z0, fs=6)
             v.dh(cp.DSW_X, cp.DSW_X + cp.DSW_W, low, fmt_mm(cp.DSW_W), above=False, ref=cp.DSW_Z0["P-05"], fs=6)

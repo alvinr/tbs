@@ -8,9 +8,8 @@ Container coordinates: X along the container toward the sealed end, Yd from the 
 """
 import math
 
-import borrow                                               # noqa: F401  (first: the two modules below hold where the gear stands)
-import generate_corridor_water_panel as cp
-import generate_electrical_model as em
+import corridor_at as cp
+import electrical_at as em
 
 import bought
 import electrical_ac as ac
@@ -139,6 +138,11 @@ def fan_supply():
         P += bought.put("fan-fuse-holder", None, f"Fan {c} output fuse holder (10A)", t.FAN_HOLD_AT[c])
     x, z = t.FAN_SW_AT
     return P + bought.put("fan-switches", None, "", (x, FACE + t.FAN_SW_PLATE_T, z), dx=t.FAN_SW_DX)
+
+
+def fan_b_box():
+    """The box on the near wall where circuit B ends and fan B's coiled cord plugs in; it stays put when the panel swings."""
+    return Part("fan-b-box", "Fan B electrical box (Cct B — flex connector to fan, unplugged for swing)", K.box(em.LOADS["B"][0] - 40, 0, t.FAN_B_H - 45, 80, 60, 90), None, "", "#D8D8F0", make="bought")
 
 
 def cooler():

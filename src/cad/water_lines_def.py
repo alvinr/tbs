@@ -9,10 +9,8 @@ Container coordinates: X along the container toward the sealed end, Yd from the 
 """
 import math
 
-import borrow                                               # noqa: F401  (first: the modules below hold where the lines run)
-import generate_corridor_water_panel as cp
-import generate_ibc_model as ib
-import generate_pinhole_water_panel as pw
+import corridor_at as cp
+import skid_at as pw
 
 import bought
 import kernel as K
@@ -93,7 +91,7 @@ def port(slot, side):
 
 def into_cap(name, yd, pts, color):
     """The end of a line into a lower tote's cap: along the tote beside the cap, up, over and down into its bushing."""
-    (cx, cy, top), _ = ib.cap_ports(yd, LOW)
+    (cx, cy, top), _ = cp.cap_ports(yd, LOW)
     s, face = (-1, cp.YD_NEAR) if yd < t.IBC_FAR_Y else (1, t.IBC_FAR_Y)
     beside = yd + t.IBC_D / 2 - s * (t.IBC_CAP_D / 2 + cp.RP + 10)
     x = pts[-1][0]
@@ -107,8 +105,8 @@ def fill():
     """X1 through its one-way valve and over the spine to the valve station, then over the rails into both upper totes."""
     y, xt = cp.STN_FILL_YD, cp.STN_X["fill IBC-2"]
     x1, xd, xj, z = cp.STN_X["fill IBC-1"], cp.STN_X["X1 drop"], cp.BACK_X - cp.RP - 5, cp.X1_CROSS_Z
-    (ax, ay, az), _ = ib.cap_ports(t.BLUE_IBC_Y, HIGH)
-    _, (bx, by, bz) = ib.cap_ports(t.IBC_FAR_Y, HIGH)
+    (ax, ay, az), _ = cp.cap_ports(t.BLUE_IBC_Y, HIGH)
+    _, (bx, by, bz) = cp.cap_ports(t.IBC_FAR_Y, HIGH)
     ty, rise = cp.X1_TEE_Y, cp.X1_RISE_X
     out = line("X1 fill -> IBC-1 top cap", [(cp.XPORT_IN_X, ty, cp.X1_TEE_Z), (rise, ty, cp.X1_TEE_Z), (rise, ty, z), (xj, ty, z), (xj, cp.X1_OVER_YD, z), (xd, cp.X1_OVER_YD, z), (xd, y, z),
                                             (xd, y, cp.STN_TEE_Z), (x1, y, cp.STN_TEE_Z), (x1, y, OVER), (x1, ay, OVER), (ax, ay, OVER), (ax, ay, az + cp.CAP_BUSH_H)], BLUE,
@@ -121,7 +119,7 @@ def fill():
 def supply():
     """Both upper totes' draws to the tee, P-01, ACC-01 and the blue trunk to where it drops under the deck."""
     x, y, z, out = cp.STN_DRAW_TEE_X, cp.STN_DRAW_YD, cp.STN_DRAW_TEE_Z, []
-    for tote, cap, face in (("IBC-1", ib.cap_ports(t.BLUE_IBC_Y, HIGH)[1], cp.YD_NEAR), ("IBC-2", ib.cap_ports(t.IBC_FAR_Y, HIGH)[0], t.IBC_FAR_Y)):
+    for tote, cap, face in (("IBC-1", cp.cap_ports(t.BLUE_IBC_Y, HIGH)[1], cp.YD_NEAR), ("IBC-2", cp.cap_ports(t.IBC_FAR_Y, HIGH)[0], t.IBC_FAR_Y)):
         rx, (cx, cy, _) = cp.STN_X[f"draw {tote}"], cap
         out += line(f"{tote} dip tube -> draw tee", [(cx, cy, cp.DIP_FOOT_Z), (cx, cy, OVER), (rx, cy, OVER), (rx, y, OVER), (rx, y, z), (x, y, z)], BLUE,
                     at=(rx, face, OVER), tote=(f"{tote} dip tube (tote side) -> corridor face", True))
@@ -139,7 +137,7 @@ def supply():
 
 def brown():
     """IBC-3's draw to P-02 and P-05, and P-05 to its port in the end wall."""
-    _, (cx, cy, _) = ib.cap_ports(t.BROWN_IBC_Y, LOW)
+    _, (cx, cy, _) = cp.cap_ports(t.BROWN_IBC_Y, LOW)
     (tx, ty, tz), dx, lx, jog, ex, dy = cp.IBC3_TEE, cp.IBC3_DRAW_X, cp.IBC3_LOW_X, cp.IBC3_JOG_Z, cp.IBC3_CAP_EXIT_X, cp.IBC3_DIP_YD
     out = line("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [(cx, cy, LOW + cp.DIP_FOOT_DZ), (cx, cy, cp.CAP_HI_Z), (ex, cy, cp.CAP_HI_Z), (ex, cy, UNDER), (ex, dy, UNDER), (dx, dy, UNDER), (dx, ty, UNDER),
                                                             (dx, ty, jog), (lx, ty, jog), (lx, ty, tz), (tx, ty, tz)], BROWN,
@@ -160,7 +158,7 @@ def waste():
     """The merge into IBC-4, its draw to P-03, and P-03 to its port in the end wall."""
     m = cp.MERGE4
     out = into_cap("Waste merge -> IBC-4 top cap", t.WASTE_IBC_Y, [m, (*m[:2], cp.WASTE_ENTRY_Z)], WASTE)
-    _, (cx, cy, _) = ib.cap_ports(t.WASTE_IBC_Y, LOW)
+    _, (cx, cy, _) = cp.cap_ports(t.WASTE_IBC_Y, LOW)
     p, x, y, z, vx, vy, jx = port("P-03", 0), cp.IBC4_DRAW_X, cp.IBC4_DRAW_YD, cp.X4_WRAP_Z, cp.BV_FWD_X, cp.BV02_YD, cp.SHIRT_X - 31.5
     draw = [p, (PX, vy, p[2]), (vx, vy, p[2]), (vx, vy, z), (jx, vy, z), (jx, y, z), (x, y, z), (x, y, UNDER), (x, cy, UNDER), (x, cy, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, LOW + cp.DIP_FOOT_DZ)]
     out += line("IBC-4 dip tube -> BV-15 -> P-03", draw, WASTE, at=(x, t.IBC_FAR_Y, UNDER), tote=("IBC-4 dip tube (tote side) -> corridor face", False))

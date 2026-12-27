@@ -11,7 +11,6 @@ from the doors on the near (pinhole) wall, cf3 = the same station on the far wal
 import math
 import re
 
-import borrow                                              # noqa: F401  first: it records what model builders draw, and finds their folders
 import film_def as F
 import ibc_def as I
 import kernel as K

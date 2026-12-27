@@ -9,7 +9,7 @@ fastener. Nothing here draws threads: the sheets draw a joint's internals from t
 import math
 import os
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
@@ -74,6 +74,16 @@ class Part:
     held: tuple = ()              # a clip's block: the point of its board behind the pipe, the way out from it, and its screw (catalog number, length)
 
 
+def numbered(parts):
+    """The parts with their names for keys, the second of a name marked " #2" and so on, so that a drawing can pick them."""
+    out, seen = [], {}
+    for p in parts:
+        seen[p.name] = n = seen.get(p.name, 0) + 1
+        p.key = p.name + (f" #{n}" if n > 1 else "")
+        out.append(p)
+    return out
+
+
 @dataclass
 class Joint:
     name: str                     # the pattern it belongs to
@@ -102,6 +112,14 @@ class Joint:
     @property
     def az(self):
         return math.degrees(math.atan2(self.at[1], self.at[0])) % 360
+
+
+def beside(made, *keys, prefix="wk-"):
+    """(parts, joints) of a neighbor system for a drawing's context, `prefix` before their keys: the parts whose key starts with one of `keys`, welds left out."""
+    parts = [replace(p, key=prefix + p.key, mat=p.mat or "steel", make="context", plain=True) for p in made[0] if p.key.startswith(keys or "") and p.make != "weld"]
+    here = {p.key for p in parts}
+    J = [replace(j, through=[prefix + q for q in j.through]) for j in made[1]]
+    return parts, [j for j in J if here & set(j.through)]
 
 
 def thick(spec):

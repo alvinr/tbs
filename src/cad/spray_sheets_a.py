@@ -3,13 +3,14 @@
 """spray_sheets_a.py — spray bar assembly sheets 1–7, from spray_def.py and spray_tray_def.py."""
 import math
 
-import borrow                                                               # installs the recorder: before any builder import
 import kernel as K
 import part as P
 import sheet as S
 import spray_def as D
 import spray_tray_def as T
 import tbs_constants as t
+import walkway_def as W
+import water_parts as WP
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num
 
 GRAY, WATER, WARN, GREEN, HOSE = "#707078", "#2979B8", "#CC2020", "#2E7D32", "#2979B8"
@@ -65,17 +66,11 @@ def broken(v, x, z0, z1):
     v.line([x, x, x + a, x - a, x, x], [z0, m - 2 * a, m - a, m + a, m + 2 * a, z1], clip=False, lw=0.9, zorder=26)
 
 
-def neighbors(ruby, only=None):
-    got = borrow.parts(ruby, make="context")
-    return [p for p in got if not only or p.key.startswith(only)]
-
-
 # ── 2 ──
 def sheet2():
     parts, js = bar(skip=("arm-hosetie",))
     base, tj = tray("panel-r", "panel-m", "shim-slope-5", "shim-slope-3", "shim-gutter")
-    import generate_walkway_model as W
-    deck = neighbors(W.walkways(), ("Walkway Near (fixed) — widened",))
+    deck, _ = P.beside(W.build(), "deck-near-widened")
     wall = block("wall", "Pinhole wall", K.box(CX - 200, -t.WALL_T, 0, 400, t.WALL_T, 1500), "#C9C9C9")
     s = Sheet(2, "CROSS SECTION — BEAM ASSEMBLY (LOOKING ALONG X, TOWARD THE CARGO DOORS)", "A + B 1:1 · CONTEXT 1:8", [*parts, *base, *deck, wall, ground(0, 5000)], js + tj)
     bz, bt, cl = D.ZB + UP, D.ZT + UP, FL + t.SPRAY_CHEEK_BOLT_RISE
@@ -152,7 +147,7 @@ def sheet2():
     c = s.view(x, y, 176, 180, k, -60, -40, "WHERE IT STANDS (1:8)", look="left")
     c.see(["arm", "feed", "joint", "cl-", "jet-01", "manifold"], fasteners=False)
     c.cut(CX - 90, ["beam", "panel-m", "ground", "wall"], fasteners=False, breaks=False)
-    c.see(["Walkway Near"], fasteners=False, faint=True, zorder=1)
+    c.see(["wk-deck-near"], fasteners=False, faint=True, zorder=1)
     g = t.WALKWAY_GRATE_WALL_GAP
     c.dh(g, g + t.WALKWAY_W, y + 34, f"{t.WALKWAY_W}mm WALKWAY", ref=t.WALKWAY_H)
     c.dv(x + 88, 0, t.WALKWAY_H, f"{t.WALKWAY_H}mm\nDECK HGT", ref=520, right=True)
@@ -170,22 +165,21 @@ def sheet2():
 
 
 def sheet1():
-    import generate_pinhole_water_panel as pw
-    import generate_walkway_model as W
     parts, js = bar()
     pan, tj = tray()
-    deck = slotted(neighbors(W.walkways(), ("Walkway Near", "Walkway Left")))
-    arms = neighbors(W.cantilevers("near"), tuple(f"Cantilever Near {q}" for q in "0123456789"))
-    feed = neighbors(pw.tap01_supply(), ("BV-06", "BV-05", "3W-BV-05", "Spray-bar supply hose"))
-    feed = [p for p in feed if "ghost" not in p.name and "arrow" not in p.name and "swing" not in p.name]
+    deck = P.beside(W.build(), "deck-near", "deck-left")[0]
+    arms, bolts = P.beside(W.build(), "cn")
+    for p in arms:
+        p.color = P.ST
+    feed, _ = P.beside((WP.lines("TAP-01 + spray-bar supply"), ()), "BV-06", "BV-05", "3W-BV-05", "Spray-bar supply hose")
     wall = block("endwall", "Container end wall", K.box(-t.WALL_T, -30, 0, t.WALL_T, 2400, 1960), "#C9C9C9")
-    s = Sheet(1, "GANTRY ELEVATION — X-Z SECTION FROM FILM PLANE", "ELEVATION 1:6 · DETAILS 1:2", [*parts, *pan, *deck, *arms, *feed, wall, ground(-60, 5000)], js + tj)
+    s = Sheet(1, "GANTRY ELEVATION — X-Z SECTION FROM FILM PLANE", "ELEVATION 1:6 · DETAILS 1:2", [*parts, *pan, *deck, *arms, *feed, wall, ground(-60, 5000)], js + tj + bolts)
     x, y, k = 34, 44, 1 / 6
     x0 = 2790
     v = s.view(x, y, 2850 * k, 1985 * k, k, x0, -35, None, look="near")
     s.title(250, y + 336, "GANTRY ELEVATION — VIEW FROM FILM PLANE\n(1:6, true scale: cut along the tray inboard of the bar, looking toward the pinhole wall; X runs right to left)")
-    v.see(["Walkway", "Cantilever", "BV-0", "3W-", "Spray-bar supply"], fasteners=False, faint=True, zorder=1)
-    v.see(["beam", "manifold", "jet", "tie", "cl-", "clamp", "joint", "arm", "feed", "Spray-bar supply"], zorder=2)
+    v.see(["wk-deck", "wk-cn", "wk-BV-0", "wk-3W-", "wk-Spray-bar supply"], faint=True, zorder=1)
+    v.see(["beam", "manifold", "jet", "tie", "cl-", "clamp", "joint", "arm", "feed", "wk-Spray-bar supply"], zorder=2)
     v.cut(GY + 200, ["panel", "shim", "ground", "endwall"], fasteners=False)
     z = t.WALKWAY_H
     op = 1640
@@ -211,7 +205,7 @@ def sheet1():
     a = s.view(dx, dy, 124, 78, 0.5, 520, -4, "DETAIL A — LEFT END (1:2)", look="near")
     a.cut(GY + 200, ["panel", "shim", "ground"], beyond=None, fasteners=False)
     a.see(["beam", "manifold", "jet", "tie", "cl-", "clamp"])
-    a.see(["Walkway Left"], fasteners=False, faint=True, zorder=1)
+    a.see(["wk-deck-left"], fasteners=False, faint=True, zorder=1)
     a.lead(326, FL + 8, dx + 128, dy + 6, "CARRIAGE\n(SEE CROSS\nSECTION)")
     a.dv(dx - 5, FL, D.ZB + UP, f"{fmt_mm(t.SPRAY_BAR_BEAM_BOT_RISE)}\nBEAM CLR", ref=516, right=False)
     a.lead(480, D.ZT + UP - 2, dx - 6, dy + 66, f"{BEAM} — {fmt_mm(t.SPRAY_BEAM_TUBE_L)} LONG\n— SIDE 3/4\" LDPE MANIFOLD + {t.SPRAY_BAR_N_NOZZLES} NOZZLES", ha="right")
@@ -222,7 +216,7 @@ def sheet1():
     c = s.view(dx, dy, 124, 74, 0.5, CX + 124, -4, "AT THE BEAM CENTER (1:2)", look="near")
     c.cut(GY + 200, ["panel", "shim", "ground"], fasteners=False)
     c.see(["beam", "manifold", "jet", "tie", "joint", "arm", "feed"])
-    c.see(["Walkway Near"], fasteners=False, faint=True, zorder=1)
+    c.see(["wk-deck-near"], fasteners=False, faint=True, zorder=1)
     for q in D.JETS[18:22]:
         fan(c, q, D.PZ + UP - t.SPRAY_JET_DROP, FL)
     c.lead(CX + 14, z - 10, dx - 6, dy + 72, f"{t.SPRAY_BAR_SLIT_W}mm SLIT (NEAR WALKWAY\nAT POLE POSITION)", ha="right")
@@ -247,21 +241,12 @@ def body(v, x, z, tall):
 SLITS = ((t.PROC_TRAY_YD_NEAR, t.WALKWAY_GRATE_WALL_GAP + t.WALKWAY_NEAR_WIDE_W), (t.C_WID - t.WALKWAY_GRATE_WALL_GAP - t.WALKWAY_W, t.PROC_TRAY_YD_FAR))
 
 
-def slotted(deck):
-    """The decks with the pole slit cut from the tray lip to the inner edge: the walkway model leaves it out."""
-    w = t.SPRAY_BAR_SLIT_W
-    for p in deck:
-        p.solid = K.cut(p.solid, *(K.box(CX - w / 2, a, 0, w, b - a, 400) for a, b in SLITS))
-    return deck
-
-
 def sheet3():
-    import generate_walkway_model as W
     parts, js = bar(skip=("feed-stripe",))
     pan, tj = tray("panel")
-    deck = slotted(neighbors(W.walkways(), ("Walkway", "Right walkway")))
+    deck = P.beside(W.build(), "deck")[0]
     for p in deck:
-        p.color = "#EAD9C2" if "removable" in p.name else "#CDD0D4"
+        p.color = "#EAD9C2" if "lift-out" in p.name else "#CDD0D4"
     s = Sheet(3, "PLAN VIEW — WALKWAYS & SLIT POSITIONS", "PLAN 1:12 · SLIT DETAIL 1:5", [*parts, *pan, *deck], js + tj)
     x, y, k = 34, 60, 1 / 12
     v = s.view(x, y, t.C_LEN * k, t.C_WID * k, k, 0, 0, None, look="top")
@@ -269,7 +254,7 @@ def sheet3():
     v.rect(0, 0, t.C_LEN, t.C_WID, fc="none", lw=2, zorder=20)
     v.see(["panel"], fasteners=False, zorder=1)
     v.see(["beam", "manifold", "jet", "cl-", "cr-", "arm", "joint", "feed"], fasteners=False, zorder=3)
-    v.see(["Walkway", "Right"], fasteners=False, zorder=4)
+    v.see(["wk-deck"], fasteners=False, zorder=4)
     w = t.SPRAY_BAR_SLIT_W
     for a, b in SLITS:
         v.rect(CX - w / 2, a, w, b - a, fc="#FF6666", ec=WARN, lw=1.2, alpha=0.55, zorder=12)
@@ -293,7 +278,7 @@ def sheet3():
         z0 = 0 if i == 0 else t.C_WID - 560
         q = s.view(dx, dy, 120, 112, 0.2, CX - 300, z0, f"{name} WALKWAY SLIT (1:5)", look="top")
         q.see(["panel"], fasteners=False, zorder=1)
-        q.see(["Walkway"], fasteners=False, zorder=4)
+        q.see(["wk-deck"], fasteners=False, zorder=4)
         q.rect(CX - w / 2, a, w, b - a, fc="#FF6666", ec=WARN, lw=1, alpha=0.45, zorder=12)
         q.cl(CX, z0 + 5, CX, z0 + 555)
         q.dv(dx + 128, a, b, fmt_mm(b - a), ref=CX + w / 2, right=True)

@@ -6,8 +6,7 @@ here is made or bought.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. A part's key is its name.
 """
-import borrow                                               # noqa: F401  (first: the module below holds the end wall's opening)
-import generate_corridor_water_panel as cp
+import corridor_at as cp
 
 import bought
 import film_def as F

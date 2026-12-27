@@ -6,11 +6,11 @@ import math
 import kernel as K
 import panel_def as D
 import panel_notes as N
-import tbs_constants as t
-from panel_draw import (C_CL, C_DIM, C_OUT, WELD, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, neighbors, r1, swung)
-
-import generate_walkway_model as WK
 import spray_tray_def as TRAY
+import tbs_constants as t
+import walkway_def as WK
+from panel_draw import (C_CL, C_DIM, C_OUT, WELD, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, r1, swung)
+from part import beside
 
 R, W, H, ZT, ZC, ZS = D.R, t.C_WID, t.C_HGT, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE
 YJ, YR, PX, PY = t.HP_JAMB_YD_L, t.HP_JAMB_YD_R + R, t.PIVOT_X, t.PIVOT_YD
@@ -19,11 +19,10 @@ whole = lambda v: fmt_mm(round(v))
 
 
 def sheet15():
-    legs = neighbors("\n".join(WK.left_floor_cantilevers("legs")), "wk-")
-    walls = neighbors(WK.cantilevers(), "wk-")
+    deck, bolts = beside(WK.build(), "lc", "cn1-", "cf1-")
     tray = [q for q in TRAY.build()[0] if q.key.startswith("panel-")]
     s = Sheet(15, "TRANSPORT-SWING BOTTOM CLEARANCE — DRUM CAGE vs FIXED POSTS/TRAY + PANEL vs WALL BRACKETS", "SECTION Yd–Z 1:6",
-              extra=[*legs, *(q for q in walls if q.key.startswith(("wk-Cantilever Near 1 ", "wk-Cantilever Far 1 "))), *tray])
+              extra=([*deck, *tray], bolts))
     k, x0, y0 = 1 / 6, 82, 200
     top = 480
     s.title(279, y0 + 118, "BOTTOM CLEARANCE CROSS-SECTION (Yd–Z · looking toward the cargo door)", fs=10.5)
@@ -34,8 +33,8 @@ def sheet15():
     leaf = ["lf-", "cg-", "by-", "sk-", "uc-", "fb-ply", "fb-cleat", "ap-lip-near", "ap-lip-far"]
     v.see(leaf, fasteners=False, zorder=2)
     v.see(["panel-l"], fasteners=False, zorder=3)
-    v.see(["wk-Cantilever"], fasteners=False, zorder=4)
-    v.cut(WK.LC_LEGX, ["wk-Left"], zorder=6, fasteners=False)
+    v.see(["wk-cn1", "wk-cf1"], zorder=4)
+    v.see([f"wk-lc{n}-{q}" for n in range(1, len(t.LEFT_WK_CANT_LEG_YDS) + 1) for q in ("foot", "post")], zorder=6, fasteners=False)
     v.line([-60, W + 60], [0, 0], lw=1.6, clip=False)
     for y in (0, W):
         v.line([y, y], [0, top], lw=2.2, clip=False)

@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """spray_sheets_c.py — processing-tray drainage: plan, the fall into the gutter, the gutter's fall to the pickup, details."""
+import re
+
 import kernel as K
 import part as P
 import sheet as S
 import spray_def as D
 import spray_tray_def as T
 import tbs_constants as t
-from spray_sheets_a import GRAY, GREEN, WARN, WATER, arrow, bar, block, ground, neighbors
+import walkway_def as W
+from spray_sheets_a import GRAY, GREEN, WARN, WATER, arrow, bar, block, ground
 from spray_sheets_b import Only, tall
 from tbs_drawing import fmt_mm
 
@@ -32,10 +35,9 @@ def level(x, y):
 
 
 def sheet1():
-    import generate_walkway_model as W
     pan, js = T.build()
     parts, bj = bar(skip=("arm", "feed-stripe", "feed-hose"))
-    deck = neighbors(W.walkways(), ("Walkway", "Right walkway"))
+    deck = P.beside(W.build(), "deck")[0]
     s = Sheet(1, "PLAN — YD SURFACE FALL + NEAR-RIM GUTTER TO CENTER PICKUP", "PLAN 1:10 — TO SCALE", [*pan, *parts, pool(), *deck], js)
     x, y, k = 62, 104, 0.1
     v = s.view(x, y, 455, 240, k, 180, -20, None, look="top")
@@ -130,10 +132,9 @@ def sheet2():
 
 
 def arms():
-    import generate_walkway_model as W
-    left = neighbors(W.left_support(), tuple(f"Left cantilever {n} arm" for n in range(1, 6)))
-    right = neighbors(W.right_walkway_cantilever(), ("RWk", "Right"))
-    near = neighbors(W.cantilevers("near"), ("Cantilever Near",))
+    walkway = W.build()[0]
+    left, near = ([p for p in walkway if p.make != "weld" and re.fullmatch(q, p.key)] for q in (r"lc\d-arm", r"cn.*"))
+    right = [p for p in walkway if p.make != "weld" and p.key.startswith(("r", "arm-", "cj-", "es-near-right", "es-far-right", "deck-right"))]
     keep = []
     for name, group in (("arm-l", left), ("arm-r", right), ("arm-n", near)):
         for i, p in enumerate(group):

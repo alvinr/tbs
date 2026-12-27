@@ -12,6 +12,7 @@ import kernel as K
 import part as P
 import tbs_constants as t
 from part import AL, RHO, ST, Joint, Part                                   # noqa: F401  (the viewer reads RHO here)
+from route import Route
 from shelf_def import pinhole_wall
 
 # sizes that only today's generators hold
@@ -280,6 +281,12 @@ def coupling():
     y0 = STUB_Y1 - t.EVAP_COUPLING_L
     return Part("coupling", "Push-in coupling on the flex duct", K.cut(K.rod((IN_X, y0, IN_Z), (0, 1, 0), r, t.EVAP_COUPLING_L), K.rod((IN_X, y0 - 1, IN_Z), (0, 1, 0), r - 1, t.EVAP_COUPLING_L + 2)),
                 None, "duct-coupling-gasket-200", ST, make="context")
+
+
+def flex_duct():
+    """The cooler's flex duct: up the outside of the wall from the cooler, one turn, and into the stub on its coupling."""
+    out = -t.WALL_T - 100 - t.EVAP_D / 2
+    return Route("flex", "Evap Flex Duct", [(IN_X, out, t.EVAP_H), (IN_X, out, IN_Z), (IN_X, STUB_Y1 - t.EVAP_COUPLING_L, IN_Z)], t.EVAP_DUCT_D, "flex-duct-200", "#8090A0").parts()
 
 
 def assembly(which, on_wall=True):

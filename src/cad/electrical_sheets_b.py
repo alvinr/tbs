@@ -2,9 +2,11 @@
 # © 2026 Alvin Richards
 """electrical_sheets_b.py — electrical Sheets 6, 8 and 9: the external power panel, from electrical_def.pan()."""
 import functools
+import re
 
-import electrical_def as D                                  # first: it installs the recorder the builders below draw into
-import generate_electrical_model as em
+import electrical_def as D
+import electrical_parts as EP
+import electrical_at as em
 import sheet as S
 import tbs_constants as t
 from matplotlib.patches import FancyBboxPatch
@@ -24,8 +26,8 @@ class Sheet(S.Sheet):
 def assembly():
     """The pan in its wall with every device and lead the 3D model puts in it (the cooler outside left out)."""
     parts, J = D.pan()
-    links = [p for p in D.fitted(lambda: em.power_core(links_only=True), em.inverter) if "Inverter" not in p.name]
-    return [*parts, *(p for p in D.fitted(em.external_panel) if not p.name.startswith(("Evap Cooler", "Cct E cooler cord")) and "PV Array" not in p.name), *links], J
+    links = [p for p in EP.fitted("Power Core", "Circuit-E Inverter", "Circuit Runs") if re.match(r"E-stop (parallel|trip)|PV-? ?feed|Cct E (AC|inlet)", p.name)]
+    return [*parts, *EP.power_panel(), *links], J
 
 
 def box(s, x, y, w, h, name, sub, fc):
@@ -217,7 +219,7 @@ def piece(s, x, y, k, key, look, name):
 
 def sheet9():
     parts, J = assembly()
-    plate = next(p for p in D.fitted(em.inverter) if p.name.startswith("Cct E inlet plate"))
+    plate = next(p for p in EP.fitted("Circuit-E Inverter") if p.name.startswith("Cct E inlet plate"))
     s = Sheet(9, "EXTERNAL POWER PANEL — RECESSED PAN & WALL MOUNT", "PIECES 1:4 · SECTIONS 1:1.67, 1:1", [*parts, *D.blank()[0], plate], J)
     k = 0.25
     W, H = D.PW, D.PH

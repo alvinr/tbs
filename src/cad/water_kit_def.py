@@ -6,10 +6,8 @@ water_routes', which also has the spray line's selector and shut-off (3W-BV-05, 
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. A part's key is its name.
 """
-import borrow                                               # noqa: F401  (first: the two modules below hold where the lines run)
-import generate_corridor_water_panel as cp
-import generate_ibc_model as ib
-import generate_pinhole_water_panel as pw
+import corridor_at as cp
+import skid_at as pw
 
 import bought
 import kernel as K
@@ -98,7 +96,7 @@ def fittings():
     for name, yd, z, outer in (("IBC-1 cap fill", t.BLUE_IBC_Y, high, 0), ("IBC-1 cap draw", t.BLUE_IBC_Y, high, 1), ("IBC-2 cap draw", t.IBC_FAR_Y, high, 0), ("IBC-2 cap fill", t.IBC_FAR_Y, high, 1),
                                ("DV-01 recycle -> IBC-3 top cap cap inflow", t.BROWN_IBC_Y, low, 0), ("IBC-3 cap draw", t.BROWN_IBC_Y, low, 1),
                                ("Waste merge -> IBC-4 top cap cap inflow", t.WASTE_IBC_Y, low, 0), ("IBC-4 cap draw", t.WASTE_IBC_Y, low, 1)):
-        P += bought.put("ibc-npt-bushing", None, f"{name} bushing {size}", ib.cap_ports(yd, z)[outer])
+        P += bought.put("ibc-npt-bushing", None, f"{name} bushing {size}", cp.cap_ports(yd, z)[outer])
     well = (t.PROC_TRAY_DRAIN_X, t.PROC_TRAY_PICKUP_YD, cp.SUMP_STRAINER_Z0)
     P += bought.put("tray-pickup-strainer", None, "Tray sump strainer grille (Lifegard R441008)", well)
     P += bought.put("coupling-half", None, "Tray sump strainer coupling (1/2in slip)", (*well[:2], well[2] + t.LG_R441008["DISC_T"]))

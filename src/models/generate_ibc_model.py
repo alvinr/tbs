@@ -30,18 +30,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import generate_walkway_model as wm   # walkway builders (Phase 1)   # helpers + component builders (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives (adds src/generators to path)
-from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_H_1000, BROWN_IBC_Y,
-                           BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D,
-                           IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0,
-                           IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH,
-                           IBC_OUTLET_ADAPTER_L, IBC_OUTLET_ADAPTER_NUT_D,
-                           IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
-                           IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
-                           IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
-                           IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W, IBC_BREATHER_HEAD_D, IBC_BREATHER_HEAD_H, IBC_BREATHER_OFF, IBC_BOTTLE_TOP_Z,
-                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
-                           IBC_CUT_RAIL, IBC_CUT_POST_Z, IBC_CUT_TUBE, IBC_CUT_TUBE_Z, ibc_cut_tube,
-                           IBC_Z0_BOT, IBC_Z0_TOP, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS)
+from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_H_1000, BROWN_IBC_Y, BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D,
+                           IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0, IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH, IBC_OUTLET_ADAPTER_L,
+                           IBC_OUTLET_ADAPTER_NUT_D, IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D, IBC_CAP_D, IBC_CAP_H, IBC_CAP_PORT_D, IBC_CAP_VENT_H,
+                           IBC_BOTTLE_TOP_Z, IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W, IBC_BREATHER_HEAD_D, IBC_BREATHER_HEAD_H, IBC_BREATHER_OFF, IBC_BOTTLE_TOP_Z,
+                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D, IBC_CUT_RAIL, IBC_CUT_POST_Z, IBC_CUT_TUBE, IBC_CUT_TUBE_Z, ibc_cut_tube, IBC_Z0_BOT,
+                           IBC_Z0_TOP, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS)
+sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
+from corridor_at import (cap_ports)  # noqa: E402, F401
 
 TOTES = [
     ("IBC Brown (developer)", BROWN_IBC_Y, IBC_Z0_BOT, draw.C_IBC_BROWN),
@@ -270,14 +266,6 @@ def outlet_adapters(plugged=()):
         parts.append(draw.ruby_cylinder(f"{nm} outlet adapter 3/4in GHT", x_nut - ght_l, yc, zc,
                                         IBC_OUTLET_ADAPTER_GHT_D / 2, ght_l, color="#B08D57", axis="x"))
     return "\n".join(parts)
-
-
-def cap_ports(yd, z0):
-    """(inflow-port, vent-port) centers (x, y, z_top) on a tote's top cap. The inflow port faces the corridor
-    (+Yd on the near column, −Yd on the far column), the vent port the outer wall."""
-    xc, yc, zt = IBC_COL_X + IBC_W / 2, yd + IBC_D / 2, z0 + IBC_CAP_TOP_Z
-    to_corr = 1 if yd < IBC_FAR_Y else -1
-    return (xc, yc + to_corr * IBC_CAP_PORT_OFF, zt), (xc, yc - to_corr * IBC_CAP_PORT_OFF, zt)
 
 
 def top_caps(fitted=(), fitted_out=(), cols="both"):

@@ -5,15 +5,15 @@ tray, the tote frame and the totes around it."""
 import functools
 import math
 
-import borrow                                               # first: it records what the pipe builders below draw
-import generate_corridor_water_panel as cp
-import generate_pinhole_water_panel as pw
+import corridor_at as cp
+import skid_at as pw
 import ibc_def as I
 import spray_tray_def as TR
 import tbs_constants as t
 import tote_def as TD
 import walkway_def as D
 import walkway_notes as N
+import water_parts as WP
 from tbs_constants import C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, IBC_COL_X
 from tbs_drawing import fmt_in, fmt_mm, fmt_num
 from walkway_base import WATER, Section, floor_line, grate_cut, tray
@@ -27,24 +27,6 @@ LANES = list(zip(cp.RIBBON_LANE_X, (C_PIPE_RECYCLE, C_PIPE_FRESH, C_PIPE_WASTE, 
                  ("P-02 -> ACC-02", "Blue trunk:", "DV-02 waste ->", "SV-01 -> DV-01")))
 
 
-def text(ruby):
-    return ruby if isinstance(ruby, str) else "\n".join(ruby)
-
-
-@functools.lru_cache(1)
-def plumbing():
-    """Every pipe, fitting, clip and pump of the corridor and its runs under the walkway, as the 3D model builds them."""
-    out, seen = [], {}
-    for b in (cp.plumbing, cp.drains_ports, cp.equipment, pw.kit, pw.skid_plumbing, pw.tap01_supply):
-        for p in borrow.parts(text(b())):
-            if "ghost" in p.name or "handle swing" in p.name:
-                continue
-            seen[p.name] = n = seen.get(p.name, 0) + 1
-            p.key = p.name + (f" #{n}" if n > 1 else "")
-            out.append(p)
-    return out
-
-
 @functools.lru_cache(1)
 def scene():
     """Right walkway, tote frame, tray, totes, ribbon and its supports: the neighborhood these sections cut."""
@@ -53,8 +35,8 @@ def scene():
     P = [p for p in P if p.key.startswith(keep)]
     Q, L = I.build(with_arms=False)
     J = [j for j in J if (set(j.through) | {j.into}) & {p.key for p in P}] + L
-    ribbon = [p for p in plumbing() if p.key.startswith(tuple(r[3] for r in LANES)) or "Blue Supply Trunk" in p.key]
-    return P + Q + tray() + ribbon + borrow.parts(text(cp.ribbon_supports())), J, TD.totes()
+    ribbon = [p for p in WP.lines(less=WP.BESIDE) if p.key.startswith(tuple(r[3] for r in LANES)) or "Blue Supply Trunk" in p.key]
+    return P + Q + tray() + ribbon + WP.lines("Ribbon support cross-beams"), J, TD.totes()
 
 
 def base(n, subtitle, note):

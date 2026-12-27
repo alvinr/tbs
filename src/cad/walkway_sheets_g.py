@@ -2,10 +2,11 @@
 # © 2026 Alvin Richards
 """walkway_sheets_g.py — routing sheets E-E (every pipe run of the plumbing corridor, numbered) and G-G / H-H (the tray's slope and what
 clears the spray bar above it)."""
+import functools
 import re
 
-import walkway_sheets_f as F                                # first: it installs the recorder the pipe builders draw into
-import generate_corridor_water_panel as cp
+import walkway_sheets_f as F
+import corridor_at as cp
 import ibc_def as I
 import kernel as K
 import spray_def as BAR
@@ -13,6 +14,8 @@ import spray_tray_def as TR
 import tbs_constants as t
 import walkway_def as D
 import walkway_notes as N
+import water_parts as WP
+import waterpanel_def as W
 from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse
 from tbs_constants import C_DIM, C_OUT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, tray_floor_z, tray_rim_top_z, tray_sheet_z
@@ -52,8 +55,13 @@ HOW = """HOW TO READ THIS SHEET
   stand on the Z{} sub-plate + foot-plate stack."""
 
 
+@functools.cache
+def lines():
+    return WP.lines(less=WP.BESIDE)
+
+
 def run_parts(key):
-    return [p for p in F.plumbing() if re.fullmatch(re.escape(key) + r"( elbow)?( #\d+)?", p.key) and K.bounds(p.solid)[1][0] > X_LO]
+    return [p for p in lines() if re.fullmatch(re.escape(key) + r"( elbow)?( #\d+)?", p.key) and K.bounds(p.solid)[1][0] > X_LO]
 
 
 def anchors():
@@ -83,18 +91,18 @@ def corridor_view(s, x0, y0, k, title):
 
 def sheet4():
     frame = [p for p in I.build(with_arms=False)[0] if p.key.startswith(("up-", "rail-", "sub", "foot-"))]
-    s = Section(4, "Walkway routing sections — E-E corridor plumbing elevation", "1:7 · X–Z LOOKING ALONG +Yd", frame + F.plumbing(), [])
+    boards = [p for p in W.corridor()[0] if p.key.startswith(("board-far", "brk-far", "mouth"))]
+    s = Section(4, "Walkway routing sections — E-E corridor plumbing elevation", "1:7 · X–Z LOOKING ALONG +Yd", frame + lines() + boards, [])
     k, y0 = 1 / 7, 52
     s.title(150, 412, "ELEVATION E-E · CORRIDOR PLUMBING (pump-column bay)", fs=10)
     v = corridor_view(s, 22, y0, k, "THE RUNS, NUMBERED (blue in front, then brown, then waste)")
     order = sorted(range(len(LIST)), key=lambda i: (C_PIPE_WASTE, C_PIPE_RECYCLE, C_PIPE_FRESH).index(LIST[i][2]))
     for color, z in ((C_PIPE_WASTE, 10), (C_PIPE_RECYCLE, 12), (C_PIPE_FRESH, 14)):
         v.see(solids=[(p.solid, color) for i in order if LIST[i][2] == color for p in run_parts(LIST[i][0])], only=["none"], fasteners=False, zorder=z)
-    pumps = [(p.solid, p.color) for p in F.plumbing() if p.key.startswith(("Pump P-", "ACC-01"))]
+    pumps = [(p.solid, p.color) for p in lines() if p.key.startswith(("Pump P-", "ACC-01"))]
     v.see(only=["none"], solids=pumps, fasteners=False, zorder=16)
     w = corridor_view(s, 192, y0, k, "AS BUILT, SEEN FROM THE NEAR TOTE")
-    hide = ("Pump-run support board (near", "Support L-bracket (near")
-    w.see([p.key for p in F.plumbing() if not p.key.startswith(hide)], fasteners=False, zorder=10)
+    w.see([p.key for p in lines() + boards], fasteners=False, zorder=10)
     for u in (v, w):
         for name, slot in (("P-01", "P-01"), ("P-02", "P-04"), ("P-05", "P-05"), ("P-03", "P-03")):
             u.text(cp.PXC, cp.PSTACK[slot] + cp.PVB_H * 0.4, name, fs=6, bold=True, bg=True)

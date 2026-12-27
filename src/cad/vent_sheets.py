@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """vent_sheets.py — the ventilation's five sheets, from vent_def.py."""
+import electrical_trunk_def as TRUNK
 import kernel as K
 import part as P
 import sheet as S
@@ -342,13 +343,11 @@ def sheet5():
 
 
 def sheet1():
-    import borrow
-    import generate_electrical_model as em
     parts, J = [], []
     for w in ("a", "b", "cooler"):
         p, j = D.assembly(w, on_wall=False)
         parts, J = parts + p, J + j
-    parts += [P.Part(f"trunk-{i}", p.name, p.solid, None, "", p.color, make="context") for i, p in enumerate(borrow.parts(em.cable_trunking(), make="context"))]
+    parts += [P.Part(f"trunk-{i}", p.name, p.solid, None, "", p.color, make="context") for i, p in enumerate(TRUNK.build()[0]) if p.name.startswith("Cable")]
     T = 60                                                # the shell's drawn thickness
     hull = [("floor", K.box(0, 0, -T, t.C_LEN + t.END_WALL_T, t.C_WID, T)), ("roof", K.box(0, 0, t.C_HGT, t.C_LEN + t.END_WALL_T, t.C_WID, T)),
             ("panel", K.box(0, 0, 0, t.PANEL_FAN_PLY_T, t.C_WID, t.C_HGT)), ("end", K.box(t.C_LEN, 0, 0, t.END_WALL_T, t.C_WID, t.C_HGT))]

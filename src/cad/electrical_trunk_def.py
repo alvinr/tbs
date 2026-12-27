@@ -5,8 +5,7 @@ screw that bonds the panel to the wall. The trunk is drawn as its closed outside
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
-import borrow                                               # noqa: F401  (first: the module below holds where the trunk runs)
-import generate_electrical_model as em
+import electrical_at as em
 
 import kernel as K
 import part as P

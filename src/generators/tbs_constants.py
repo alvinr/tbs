@@ -3577,6 +3577,17 @@ APRON_PIVOT_FIXED   = (PIVOT_YD + APRON_PIVOT_SEAL_T, C_WID)                  # 
 APRON_PIVOT_LAP     = 30     # backing laps this far over the strip's end and over the leaf plate (mm)
 APRON_PIVOT_BACK_T  = 3.175  # 1/8in black HDPE, a panel-skin offcut (mm)
 APRON_PIVOT_CLEAT_Z = (94, 246)   # fixed plate's cleat, lapping the base below and the plate above (mm)
+APRON_STRIP_TOP     = PANEL_FLOOR_GAP_SIDE                                        # 282 — corner leaf bottom = pull-out strip top
+APRON_STRIP_NEAR    = (0, HP_JAMB_YD_L)                                           # near corner zone Yd (0..649.2), to the near center-zone jamb
+APRON_STRIP_FAR     = (HP_JAMB_YD_R + BRACE_RHS, C_WID - APRON_FIX_W)             # far corner zone Yd (1712.8..2162), from the far jamb
+# The apron pieces as cut from the sheet: the plywood cut sheets and hingepanel Sheet 16 both read these.
+APRON_BASE_BLANK    = (C_WID, APRON_BASE_TOP - FLOOR_PLATE_T)                     # (2362, 122) — fixed full-width base, on the 8mm sub-plate
+APRON_NEAR_BLANK    = (APRON_STRIP_NEAR[1] - APRON_STRIP_NEAR[0], APRON_STRIP_TOP - APRON_BASE_TOP + APRON_CHAM)  # (649.2, 170), chamfer included
+APRON_FAR_BLANK     = (APRON_STRIP_FAR[1] - APRON_STRIP_FAR[0], APRON_STRIP_TOP - APRON_BASE_TOP + APRON_CHAM)    # (449.2, 170)
+APRON_PIVOT_LEAF_Z0 = APRON_BASE_TOP + APRON_PIVOT_SEAL_T                         # 136 — pivot-corner leaf plate bottom, on its seal
+APRON_PIVOT_LEAF_BLANK  = (APRON_PIVOT_LEAF[1] - APRON_PIVOT_LEAF[0], APRON_STRIP_TOP - APRON_PIVOT_LEAF_Z0)      # (125, 146) — swings with the leaf
+APRON_PIVOT_FIXED_BLANK = (APRON_PIVOT_FIXED[1] - APRON_PIVOT_FIXED[0], APRON_STRIP_TOP - APRON_BASE_TOP)         # (69, 152) — fixed, past the pivot line
+APRON_PIVOT_CLEAT_BLANK = (APRON_PIVOT_FIXED_BLANK[0], APRON_PIVOT_CLEAT_Z[1] - APRON_PIVOT_CLEAT_Z[0])           # (69, 152) — its cleat
 APRON_LATCH_W       = 22     # 1590A13 draw latch width (0.87in)
 APRON_LATCH_PRJ     = 13     # 1590A13 projection off the mounting face (0.50in)
 APRON_LATCH_BODY_H  = 46     # 1590A13 lever body length (Z)

@@ -17,7 +17,12 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `scenery_def.py` | what the models show round the parts: a person for scale, bare walls and floor, the chemistry in the tray, the lock levers' turn arrows |
 | `route.py` | `Route`: a pipe, hose or cable through its corner points at its real outside diameter and bend radius, `clamp()` for the clips that hold it; `tight()` lists bends short of room |
 | `water_routes.py` | the water lines moved over so far: TAP-01 |
-| `borrow.py` | solids of parts an existing 3D builder still draws; it goes when `bought.py` and `route.py` cover everything |
+| `electrical_at.py`, `corridor_at.py`, `skid_at.py`, `electrical_routes.py`, `electrical_ac.py` | where the electrical parts, the corridor's plumbing and the pinhole-wall water panel stand, and the paths of the cables |
+| `electrical_parts.py`, `water_parts.py` | those systems' parts as the neighbors' sheets need them: chosen by component, already fitted |
+| `electrical_labels.py`, `water_labels.py`, `lighttrap_labels.py` | the 3D models' label tables |
+| `clip_rule.py` | how far apart pipe and cable clips may stand |
+| `ply_cut.py`, `grp_cut.py` | the plywood and grating cut plans: pieces, nesting and saw cuts |
+| `borrow.py` | unused: read parts from the old 3D builders; it goes with `backend.py` and `models.py` |
 | `sheet.py` | `Sheet`, `View`: true-scale sections and hidden-line elevations cut from the solids, dimensions, leaders, notes |
 | `sheets.py` | runs a system's sheets, checks the labels, compares the text with today's sheets, builds the side-by-side page |
 | `models.py`, `viewer.py` | today's 3D models as solids, the defined parts put in their place (`SWAPS`), and the web viewer |

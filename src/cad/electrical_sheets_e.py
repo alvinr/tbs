@@ -3,7 +3,7 @@
 """electrical_sheets_e.py — electrical Sheet 11: the vent fans' converters on the main panel's top cross-member and their two switches in the fascia."""
 import electrical_def as D                                  # first: it installs the recorder the builders below draw into
 import electrical_sheets_a as A
-import generate_electrical_model as em
+import electrical_at as em
 import tbs_constants as t
 import vent_sheets as VS
 import waterpanel_sheets as WS

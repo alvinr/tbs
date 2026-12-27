@@ -462,7 +462,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 ![Muslin magnet layout — all four edges at 150mm, top first from the center out, then the sides, then the bottom](assets/film-plane-muslin-magnet-layout.png)
 
-- [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
+- [ ] A2.2.1 — Switch ON the **safelight** (circuit D pull chain, at the ceiling above the near walkway). **Red only.**
 - [ ] A2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
 - [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] A2.2.4 — Take out the pre-cut muslin.
@@ -524,6 +524,10 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 - [ ] A2.6.2 — Wait **15–20 minutes** until the coat turns from glossy to matte.
 - [ ] A2.6.3 — Touch a corner with a gloved fingertip: nothing transfers.
 - [ ] A2.6.4 — Switch OFF **fans A and B** at their switches: they stay off for the exposure.
+- [ ] A2.6.5 — Check the **white light** (circuit F) is OFF.
+- [ ] A2.6.6 — Put on the **red LED headlamp** and switch it on.
+- [ ] A2.6.7 — Switch OFF the **safelight** (circuit D): it stays off for the exposure.
+- [ ] A2.6.8 — Leave through the **drum**. Take your phone and the headlamp out with you.
 
 > **Do not proceed with a wet coat.**
 <!-- END altproc:phase2 -->
@@ -539,7 +543,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 **Lighting: red safelight on entry; white light (Circuit F) once the first wash begins.**
 
 #### A4.1 Entering and Removing the Muslin
-- [ ] A4.1.1 — Enter through the **drum**.
+- [ ] A4.1.1 — Enter through the **drum** with the **red LED headlamp** on.
 - [ ] A4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] A4.1.3 — Switch ON **fans A and B** at their switches.
 - [ ] A4.1.4 — Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆

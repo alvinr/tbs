@@ -272,7 +272,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.5.15 — Check the label is beside each E-stop: "battery fire: switch 2 off and shore cord out".
 - [ ] 1.5.16 — Close switch 1, the **main disconnect** (left end of the fascia switch row).
 - [ ] 1.5.17 — Close switch 2, the **PV disconnect**.
-- [ ] 1.5.18 — Read the battery voltage on the MPPT display: 12.6–13.2V.
+- [ ] 1.5.18 — Read the battery voltage in the VictronConnect app: 12.6–13.2V.
 - [ ] 1.5.19 — Below 12.0V: charge before proceeding.
 - [ ] 1.5.20 — Close switch 3, the **Circuit-E disconnect** (cooler inverter).
 - [ ] 1.5.21 — Leave switch 4, the **master pump switch**, OFF (it goes ON at 4.2.6).
@@ -372,7 +372,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 ![Muslin magnet layout — all four edges at 150mm, top first from the center out, then the sides, then the bottom](assets/film-plane-muslin-magnet-layout.png)
 
-- [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
+- [ ] 2.2.1 — Switch ON the **safelight** (circuit D pull chain, at the ceiling above the near walkway). **Red only.**
 - [ ] 2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
 - [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] 2.2.4 — Take out the pre-cut muslin.
@@ -432,6 +432,10 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 - [ ] 2.6.2 — Wait **15–20 minutes** until the coat turns from glossy to matte.
 - [ ] 2.6.3 — Touch a corner with a gloved fingertip: nothing transfers.
 - [ ] 2.6.4 — Switch OFF **fans A and B** at their switches: they stay off for the exposure.
+- [ ] 2.6.5 — Check the **white light** (circuit F) is OFF.
+- [ ] 2.6.6 — Put on the **red LED headlamp** and switch it on.
+- [ ] 2.6.7 — Switch OFF the **safelight** (circuit D): it stays off for the exposure.
+- [ ] 2.6.8 — Leave through the **drum**. Take your phone and the headlamp out with you.
 
 > **Do not proceed with a wet coat.**
 
@@ -469,18 +473,19 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 
 ### 3.2 Opening the Shutter
 - [ ] 3.2.1 — Check both **drum-panel cam latches** are engaged.
-- [ ] 3.2.2 — Set the timer.
-- [ ] 3.2.3 — Open the **pinhole shutter** from the exterior handle.
+- [ ] 3.2.2 — Switch OFF the **evaporative cooler** at its own control: it stays off for the exposure.
+- [ ] 3.2.3 — Set the timer.
+- [ ] 3.2.4 — Open the **pinhole shutter** from the exterior handle.
 
 > **During exposure:** do not open any doors, stand in front of the pinhole wall, or let shadows cross the pinhole.
 
 ### 3.3 Monitoring During Exposure
-- [ ] 3.3.1 — Every 15 minutes, read the battery voltage on the MPPT display.
-- [ ] 3.3.2 — Below 11.8V: switch off the **evaporative cooler**.
+- [ ] 3.3.1 — Stay outside until the **shutter** is closed: the lights, fans and cooler are all off.
 
 ### 3.4 Closing the Shutter
 - [ ] 3.4.1 — At the calculated time, close the **shutter** from the exterior handle.
 - [ ] 3.4.2 — Check the **slide** is at its closed stop and the plate covers the aperture.
+- [ ] 3.4.3 — Hot weather: switch ON the **evaporative cooler** at its own control.
 
 **GO/NO-GO checkpoint:** Shutter confirmed closed. Elapsed time within ± 2 min of target.
 
@@ -489,7 +494,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 **Lighting: red safelight on entry; white light (Circuit F) once the first wash begins.**
 
 ### 4.1 Entering and Removing the Muslin
-- [ ] 4.1.1 — Enter through the **drum**.
+- [ ] 4.1.1 — Enter through the **drum** with the **red LED headlamp** on.
 - [ ] 4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] 4.1.3 — Switch ON **fans A and B** at their switches.
 - [ ] 4.1.4 — Put on gloves (the unwashed print carries sensitizer).

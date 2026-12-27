@@ -180,7 +180,7 @@ The table sets the fan, cooler and shade duty for each phase of a session. The f
 |------|---------------|----------------|-------------|-------|
 | Pre-cooling (before entry) | ON | ON | ON in a cooling month (30 min minimum) | Erected |
 | Loading / coating (safelight) | ON | ON | ON in a cooling month | Erected |
-| Exposure | OFF | OFF | OFF or standby | Erected |
+| Exposure | OFF | OFF | OFF, at its own control | Erected |
 | Development / washing | ON | ON | ON in a cooling month | Erected |
 | Post-session ventilation | ON | ON | OFF | — |
 

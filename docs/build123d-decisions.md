@@ -1837,7 +1837,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **OK to tape these three as well?**
 - **Answered on 2026-12-27:** parts 1 and 2 yes; for part 3 something better than tape. That is decision 115.
 
-- **Now:** nothing changed in the manual or the reports. If you agree, the Alternative Process steps follow, since they are made from the manual.
+- **Now:** parts 1 and 2 written in on 2026-12-27, as above: the manual, the Alternative Process steps made from it, the two reports, the ventilation sheet's table and three rows in the build checkpoints (safelight fog test, heat during an exposure, the cooler's own switch). The "Now" lines above quote the text as it was before. Part 3 is built with decision 115.
 - **Also found:** the two light dimmers on the parts list (`led-dimmer`) are not in any 3D model or drawing. They sit after the light relays, so they are dead when the lights are off, but they need a place.
 
 ### 115. Hiding the lights on the electrical panel

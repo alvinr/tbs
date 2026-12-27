@@ -400,7 +400,7 @@ def sheet1():
     cols = [0, 95, 190, 285]
     s.text(x + 10, y - 20, "FAN OPERATING MODES", fs=8.5, bold=True)
     s.table(x + 10, y - 32, cols, ["MODE", "FAN A — end wall (exhaust)", "FAN B — panel (intake)", "EVAP COOLER"],
-            [["EXPOSURE", "OFF", "OFF", "OFF or standby"], ["LOADING / COATING (safelight)", "ON", "ON", "ON in a cooling month"], ["DEVELOPMENT / WASHING", "ON", "ON", "ON in a cooling month"],
+            [["EXPOSURE", "OFF", "OFF", "OFF, at its own control"], ["LOADING / COATING (safelight)", "ON", "ON", "ON in a cooling month"], ["DEVELOPMENT / WASHING", "ON", "ON", "ON in a cooling month"],
              ["POST-SESSION VENTILATION", "ON", "ON", "OFF"], ["PRE-COOLING (before entry)", "ON", "ON", "ON in a cooling month (30 min minimum)"]], w=400)
     s.notes(["NOTES", "1. The fans have no speed control: each is on (full speed) or off.",
              f"2. TRANSPORT: strike the LEFT film rails + lift out the left walkway → cargo panel + drum SWING ~{t.SWING_LOCK_DEG}° about the pivot post, {fmt_mm(t.SWUNG_DOOR_CLEARANCE_MM)} clear of the closed doors.",

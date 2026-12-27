@@ -31,10 +31,10 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=2132 and their 1253 bends, against 11780 parts
+pipes and cables tested=2132 and their 1253 bends, against 11818 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
-parts tested against each other=2840
+parts tested against each other=2859
 parts through another part=0
 part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 1 allowlisted

@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Corner skins of the hinged panel can be fitted, don't rattle and have room to grow (decision 118)**: an order of fitting on Hinged Panel Sheet 20 and in the construction sequence; black felt tape in the channels (+$16); far skins 2mm taller, rivet slots 11mm, ribs 2mm short at the top. The corner is now 62mm skin to skin. Checked for 30K either way. The felt is tried on an offcut first (build checkpoint 3).
 - **Shorter screws hold the cable riser to the electrical panel (decision 117)**: #6 × 5/8in in place of #14 × 3/4in, whose tip stopped 0.45mm inside the 18mm board; now 3.6mm. No pack more or less.
 - **Threads drawn on every section**: bolts, screws and tapped holes show their threads by the usual conventions, right through a tapped plate; small ones keep the simple form. Light trap and hinged panel first.
 - **Hinged panel sheets reviewed**: Sheet 2 shows how the frame is held to the pivot post (offset cut, plus a larger detail), Sheet 3 has the person centered in the drum, Sheet 4 shows the hinge bracket on the post in the closed and the swung position, and Sheet 20 says what holds the corner skins and what carries their weight.

@@ -48,9 +48,9 @@ while keeping the corners flush with the container walls.
 
 | Zone | Width (mm) | Thickness (mm) | Construction |
 |------|-----------|----------------|--------------|
-| Near corner | 653 | 63.5 (fixed box 40) | Fixed left box (Yd 0–173.6, does not swing): 4mm welded steel tube + 12mm ply, 40mm deep. Swinging bay: 2×2×0.120in steel frame with 1/8" HDPE skins floating in bonded 9001K936 channels off both faces, a 1"×1"×⅛" Al angle rib on each, 63.5mm skin to skin; below 1,225mm the bay is the bare **18mm-ply Fan-B mount band** |
+| Near corner | 653 | 62 (fixed box 40) | Fixed left box (Yd 0–173.6, does not swing): 4mm welded steel tube + 12mm ply, 40mm deep. Swinging bay: 2×2×0.120in steel frame with 1/8" HDPE skins floating in bonded 9001K936 channels off both faces, a 1"×1"×⅛" Al angle rib on each, 62mm skin to skin; below 1,225mm the bay is the bare **18mm-ply Fan-B mount band** |
 | Center | 1,056 | 120 | 1/8" HDPE skin + 2×2×0.120in steel SHS frame + 1/8" HDPE skin |
-| Far corner | 653 | 63.5 | 2×2×0.120in steel frame with 1/8" HDPE skins floating in bonded 9001K936 channels off both faces, a 1"×1"×⅛" Al angle rib on each, 63.5mm skin to skin |
+| Far corner | 653 | 62 | 2×2×0.120in steel frame with 1/8" HDPE skins floating in bonded 9001K936 channels off both faces, a 1"×1"×⅛" Al angle rib on each, 62mm skin to skin |
 
 The step between the corner and center zones houses the light-trap housing; the corner
 zones are flush-faced panels that seal against the fixed door frame.
@@ -102,7 +102,7 @@ is slightly lower than the whole-panel figure carried in the
 |-------|-----------|-------------|---:|
 | **A · Skins + frame** | Fan ply band (18mm) | Fan B corner, 0.415m × 0.89m, set into the bay | 4.0 |
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
-|  | Corner Al stiffener ribs | 1×1×1/8in 6061 angle, 4 vertical, 5.62m | 2.3 |
+|  | Corner Al stiffener ribs | 1×1×1/8in 6061 angle, 4 vertical, 5.61m | 2.3 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE + the slot strip, personnel opening deducted | 8.8 |
 | | **A subtotal** | | **78.2** |
@@ -153,10 +153,16 @@ container payload.
 The skins are black-pigmented 1/8" HDPE: light-tight, moisture- and chemical-proof in the
 wet darkroom, and weld-sealed with the same material and process as the drum and housing.
 Each corner skin is held by the aluminum U-channels bonded to the frame round its four edges, and floats in
-them to absorb HDPE's higher thermal expansion: no fastener joins the skin to the frame. One
+them to absorb HDPE's higher thermal expansion: no fastener joins the skin to the frame. Black
+polyester felt tape on each channel's outer leg
+([JVCC FELT-065](https://www.findtape.com/JVCC-FELT-065-Polyester-Felt-Tape/p668/), 1.5mm) takes up the play,
+so the skin slides but doesn't rattle. One
 vertical 1"×1"×⅛" aluminum rib on its centerline keeps it flat. The rib stands on the bottom beam (in the near
 corner on the Fan B band and its cleat) and carries the skin's weight through the one round-hole rivet near mid-height; its other
-rivets run in slots (Sheet 20). Light reaching the room round the skins' edges is under
+rivets run in 11mm slots, and the rib stops 2mm short of the beam above (Sheet 20). At 30K warmer or colder than
+the day they are fitted, the skins still clear the channel webs by 0.8mm, stay at least 1.1mm inside the channels, and move 3.4mm of
+the 3.9mm the slots allow. The skins go in on the bench, before the drum bay's: three channels are glued, the rib is stood
+in the bay, the skin slides in sideways, and the last channel is glued over its edge (Sheet 20 gives the order). Light reaching the room round the skins' edges is under
 0.01% of the image's own brightness, by a ray trace of the channel section in full sun. The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
 up to 1,225mm) for rigid fan/duct mounting and screw retention. The band is bare exterior ply
 set into the near corner bay, its exterior face flush with the frame's, on six flat tabs welded
@@ -648,11 +654,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,713<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,731<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,728<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,747<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,593<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,250<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,214<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,808<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$990<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,295<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,510<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,084<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,525<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,100<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

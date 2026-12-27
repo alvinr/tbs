@@ -18,7 +18,7 @@ CY, CX = t.DRUM_CY, t.DRUM_CX
 EPDM = f"{fmt_in(t.HP_EPDM_W)[:-2]} × {fmt_in(t.HP_EPDM_T)} ({round(t.HP_EPDM_W, 1)} × {round(t.HP_EPDM_T, 1)}mm)"
 GAP = fmt_mm(t.HP_EPDM_GAP)
 SKIN = "1/8″ HDPE"
-THICK = fmt_stock(R + 2 * (t.HP_SKIN_STANDOFF + t.PANEL_SKIN_T))
+THICK = fmt_mm(R + 2 * (t.HP_SKIN_STANDOFF + t.PANEL_SKIN_T))
 PAST = t.DOOR_FRAME_X0 - (CX - t.LT_HOUSING_R)
 AA = 1000                                                                    # the plan section's height
 TOP_BRKT = t.HP_HINGE_BRKT_ZS[2]
@@ -146,7 +146,7 @@ def sheet2():
     v.lead(t.HP_FAR_BOX_YD0 - 3, 14, L, 344, "FAR CUT — EPDM CUT SEAL\n(bulb on the fixed far box\nswing face, Sheet 3 Detail D)", ha="right", color=D.SEAL)
     v.lead(FAR + 30, t.PIVOT_X + 32, L, 402, f"PIVOT POST Ø{round(t.PIVOT_POST_OD)} CHS\n(vertical swing axis)", ha="right", color=VIOLET)
     v.lead(step[1], t.PIVOT_X + 50, 262, 350, f"THE CUT STEPS UP TO Z{fmt_num(AH)} IN THIS BOX,\nthrough the top hinge bracket: frame stile →\nbracket → hub tube → bushing → post.\nDetails below, Sheets 14 and 10", color=VIOLET)
-    v.lead(2060, R + 5, L, 366, "FAR BAY — ⅛in HDPE skins floating in\n9001K936 channels on both faces of the 2×2\nframe + an Al angle rib each,\n2½in (63.5mm) skin to skin (Sheet 20)", ha="right")
+    v.lead(2060, R + 5, L, 366, "FAR BAY — ⅛in HDPE skins floating in\n9001K936 channels on both faces of the 2×2\nframe + an Al angle rib each,\n" + f"{THICK} skin to skin (Sheet 20)", ha="right")
     v.lead(2180, -5, L, 325, "OUTER SKIN — ⅛in HDPE", ha="right")
     v.lead(t.DOOR_FRAME_YD1 - 25, -28, L, 303, f"{fmt_tube(t.DOOR_FRAME_FACE, t.DOOR_FRAME_DEPTH, t.DOOR_FRAME_T)}\nRHS DOOR-FRAME STILE\n(X{t.DOOR_FRAME_X0}..{fmt_num(t.DOOR_STILE_X - 0) if t.DOOR_STILE_X < -30 else -15}; threshold beyond)\n{EPDM} EPDM, closed\nto {GAP} between it + the panel", ha="right")
     v.lead(*v.at("ctx-post-far", 0.5, 0.3), L, 268, "CONTAINER REAR CORNER POST\n(assumed): sealant gap only,\nno fixings (Sheet 19)", ha="right")
@@ -252,19 +252,19 @@ def sheet3():
     s.text(436, y + h + 2.5, "section at a corner zone  ·  EPDM on the header plate", fs=6, ha="center", va="bottom", color=C_DIM)
     s.title(436, y + h + 6, "DETAIL C — PANEL TOP SEAL (1:2.4)")
     c = s.view(X, y, 104, h, k, -132, 2192)
-    c.cut(t.HEADER_PLATE_BOLT_YDS[1], skip=("sk-", "uc-", "rib-"), pull=60)
+    c.cut(t.HEADER_PLATE_BOLT_YDS[1], skip=("sk-", "uc-", "ft-", "rib-"), pull=60)
     c.text(-110, 2212, "EXTERIOR", color=EXT, bold=True, ha="left")
     c.text(108, 2222, "INTERIOR", color=INT, bold=True)
     arrow(c, (-104, 2275), (-28, 2275))
     c.text(-124, 2252, "ext. light stopped\nby the plate", fs=5.8, color=WARN, ha="left")
     c.dv(442, ZT, t.C_HGT, fmt_mm(t.C_HGT - ZT), ref=30, right=False)
-    c.lead(-52, 2374, G, 388, "Container door header (assumed, measure)")
+    c.lead(-52, 2374 + 4.8 / k, G, 388, "Container door header (assumed, measure)")
     c.lead(-18, 2350, G, 380, f"HEADER PLATE — ¼ × 4in flat bar,\nZ{fmt_num(t.HEADER_PLATE_Z0)}–{fmt_num(t.HEADER_PLATE_Z0 + t.HEADER_PLATE_H)} (Sheet 12 Detail B)")
     c.lead(-9, t.HEADER_PLATE_BOLT_Z, G, 362, f"M10×50 + rivet nut, {len(t.HEADER_PLATE_BOLT_YDS)} along the header")
     c.lead(-7, 2280, G, 350, f"{EPDM} EPDM,\ncompressed to {GAP}")
     c.lead(20, 2262, G, 335, "Leaf top rail — 2×1×0.120in RHS on edge (Sheet 8)")
     c.lead(-1, 2243, G, 325, "SLOT STRIP — ⅛in HDPE, riveted + sealed (Sheet 6)")
-    c.lead(40, 2205, G, 312, "Corner bay top beam — 2×2×0.120in RHS; the skins'\n9001K936 channels end just below (Sheet 20)")
+    c.lead(R - 1.5, 2205, G, 312, "Corner bay top beam — 2×2×0.120in RHS; the skins'\n9001K936 channels end just below (Sheet 20)")
     # detail D: cut seal
     y, h = 226, 58
     s.text(436, y + h + 2.5, f"plan section at the fixed↔swing joint (Yd{CUT} / Yd{FAR})", fs=6, ha="center", va="bottom", color=C_DIM)
@@ -288,12 +288,12 @@ def sheet3():
     b.text(-108, 178, "ext. light\nstopped by the\npull-out strip", fs=5.8, color=WARN, ha="left")
     b.dv(425, 0, ZS, f"{fmt_mm(ZS)}\ncorner gap", ref=30, right=False, lbl_bg=True)
     b.lead(10, 338, G, 200, "Fan-B ply band (18mm, bare)\non the beam (Sheet 13)", color="#6B4A10")
-    b.lead(30, 308, G, 186, "Leaf bottom beam — 2×2×0.120in RHS\n(corner bay bottom at the step line)")
+    b.lead(R - 1.5, 308, G, 186, "Leaf bottom beam — 2×2×0.120in RHS\n(corner bay bottom at the step line)")
     b.lead(12, 264, G, 170, "LIP cleat B1 (ply) — downstand under the\nleaf; the strip top butts it (Sheet 16)")
     b.lead(12, 215, G, 154, "B2 batten on the strip — door-side span\nlatches bridge B1 ↔ B2 (Sheet 16)")
     b.lead(33, 175, G, 138, "PULL-OUT strip (removable) — lifts out\nof the chamfer for the transport swing")
     b.lead(33, 118, G, 122, "FIXED apron base — 45° chamfer\nseat + EPDM (never moves)")
-    b.lead(-26, 25, G, 104, "Door-frame threshold (2×1×0.120in RHS,\nX-40.4..-15) — no seal lip")
+    b.lead(-26 + 3.6 / k, 25, G, 104, "Door-frame threshold (2×1×0.120in RHS,\nX-40.4..-15) — no seal lip")
     return s
 
 
@@ -357,7 +357,7 @@ def sheet5():
     v.cut(Y, ["lf-jamb-near", "cs-int", "ph-"])
     v.lead(R - 6, zs[0], 100, 374, "M6 RIVNUT (0.7–4.2mm grip)\n(set in the RHS wall from outside,\nbefore the skin goes on)", ha="right")
     v.lead(face - 1, Z + 40, 178, 284, f"⅛in ({round(t.PANEL_SKIN_T, 1)}mm)\nHDPE interior\nskin", color=STEELY)
-    v.lead(22, Z - 160, 100, 120, f"near center-zone JAMB\n{fmt_tube(R, R, t.LT_FRAME_T)}\nsteel RHS (hollow)", ha="right")
+    v.lead(1.5, Z - 160, 100, 120, f"near center-zone JAMB\n{fmt_tube(R, R, t.LT_FRAME_T)}\nsteel RHS (hollow)", ha="right")
     v.lead(face + FT + 4, zs[1], 262, 384, f"M6 × {fmt_mm(t.HP_PULL_HANDLE_SCREW_L)} hex, 18-8\n2 per tab = 4 per handle")
     v.lead(face + FT, Z + L / 2 - 50, 262, 322, f"flat end tab {FT / 25.4:.2f}in ({round(FT, 1)}mm) thick")
     v.lead(face + t.HP_PULL_HANDLE_STANDOFF - 3, Z + 20, 262, 254, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black")
@@ -479,7 +479,7 @@ def sheet6():
              "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
              f"8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels. {t.HP_FACE_SKIN_INT_RIVETS} rivets as note 5: {t.HP_FACE_SKIN_INT_RIVET_N} down each jamb @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)}, {t.HP_FACE_SKIN_TOP_RIVET_N} into the cage's back top rail @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} (Z{fmt_num(t.HP_FACE_SKIN_TOP_RIVET_Z)}; the leaf top rail stands behind). One unbroken DP8010 bead up both jambs and across the back posts and rail. Press the skin to the rail while they set. Fit it before the pull handle.",
              f"9. Slot strip: on the exterior face over the {t.LT_CAGE_TOP_CLR}mm slot under the leaf top rail, stile to stile, below the top EPDM. Rivets as note 5: top row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[1])} into the rail, lower row Z{fmt_num(t.HP_SLOT_STRIP_RIVET_ZS[0])} into the corner beams. "
-             f"Middle hole of each row Ø{t.LT_RIVET_HOLE}, the others slots {t.HP_SKIN_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {t.HP_SLOT_STRIP_GAP}mm joints over the jambs. The near piece's lower edge is notched {fmt_mm(t.HP_SLOT_STRIP_NOTCH[1] - t.HP_SLOT_STRIP_NOTCH[0])} × {fmt_mm(t.HP_SLOT_STRIP_NOTCH[2])} round the transport eye, and the beam rivet beside the notch sits {fmt_mm(t.HP_SLOT_STRIP_NUDGE)} further along."])
+             f"Middle hole of each row Ø{t.LT_RIVET_HOLE}, the others slots {t.HP_SLOT_STRIP_SLOT_L}mm long. Bed on black silicone, not DP8010 (the strip slides on its slots); the same bead along the roof cap and in the {t.HP_SLOT_STRIP_GAP}mm joints over the jambs. The near piece's lower edge is notched {fmt_mm(t.HP_SLOT_STRIP_NOTCH[1] - t.HP_SLOT_STRIP_NOTCH[0])} × {fmt_mm(t.HP_SLOT_STRIP_NOTCH[2])} round the transport eye, and the beam rivet beside the notch sits {fmt_mm(t.HP_SLOT_STRIP_NUDGE)} further along."])
     return s
 
 
@@ -498,7 +498,7 @@ def sheet7():
         v.poly([(x, top), (x + sg * 5, top), (x, top - 5)], fc="#8A6A2B", zorder=9)
     v.dv(80, top, top + t.BAY_WALL_T, "⅛in", ref=x0, right=False)
     v.lead(x0 + 30, top + t.BAY_WALL_T, 150, 362, "plain floor/roof CAP ⅛in HDPE\n(no cut-out — sits on the frame)", color=STEELY)
-    v.lead(x0 + 9, top - 6, 74, 326, f"1/8\" 18-8 SS blind rivet · cap → beam OUTER wall\n(blind head sets inside the RHS hollow) @ {fmt_mm(t.LT_RIVET_PITCH)}", ha="right")
+    v.lead(x0 + 8, top - 4.5, 74, 326, f"1/8\" 18-8 SS blind rivet · cap → beam OUTER wall\n(blind head sets inside the RHS hollow) @ {fmt_mm(t.LT_RIVET_PITCH)}", ha="right")
     v.lead(x0 + 1, top - 40, 74, 290, "frame top/bottom BEAM 2×2×0.120in SHS\n(HOLLOW — cap rivets to its outer wall)", ha="right")
     v.lead(xs[-1] + 2, top - 2, 260, 326, "silicone CAULK fillet\n(skin edge ↔ cap seal)", color="#8A5A2B")
     v.lead(xs[-1], top - 40, 260, 280, "Ø800 housing OUTER SKIN 3/16in HDPE\nextends to the beam outer face (Sheet 2/9)\n— top/bottom edge BUTTS the cap")
@@ -517,15 +517,15 @@ def sheet7():
             symbol(b, j, (j.at[1], j.at[0]), (j.d[1], j.d[0]))
     b.lead(yl + 40, -2, X - 8, y + 150, "HDPE surround lap\n⅛in skin/wall", ha="right", color=STEELY)
     b.lead(yl + 8, -5, 500, y + 146, f"1/8\" 18-8 SS blind rivet\nMcMaster 97525A425\ndrill Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}")
-    b.lead(yl + 30, 24, X - 8, y + 196, "drum-CAGE post 2×2×0.120in SHS\n(welded into the panel frame)", ha="right")
-    b.lead(yl - 6, 25, 500, y + 214, "center-zone jamb, welded to the\ncage post (Sheet 8 W5)")
+    b.lead(yl + R - 1.5, 24, X - 8, y + 196, "drum-CAGE post 2×2×0.120in SHS\n(welded into the panel frame)", ha="right")
+    b.lead(yl - 1.5, 25, 500, y + 214, "center-zone jamb, welded to the\ncage post (Sheet 8 W5)")
     b.lead(yl - 1.6, -8, 500, y + 172, "bay side wall stops at the panel\nplane against the jamb", color=STEELY)
     w = s.view(X, y + 8, 122, 104, k, yl + 52, x0 - 4, look="deck")
     z = t.LT_CAGE_BOT + 30
     w.cut(z, ["cg-post", "by-near", "by-angle-near"], pull=1)
     w.poly([(yl - 2 * D.SK, x0 + t.LT_BAY_EDGE_L_LEG), (yl - D.SK, x0 + t.LT_BAY_EDGE_L_LEG), (yl - D.SK, x0 + t.LT_BAY_EDGE_L_LEG + 3.2)], fc=D.SEAL, zorder=9)
     w.lead(yl - D.SK - 1, x0 + t.LT_BAY_EDGE_L_LEG + 1, 500, y + 66, "DP8010 sealant fillet\n(seals the skin↔skin butt)", color=D.SEAL)
-    w.lead(yl - 5, x0 + 40, 500, y + 96, "HDPE also laps + rivets into\nthe STEEL SIDE face of the post\n(fasten FRONT + SIDE faces —\nnot the front only)")
+    w.lead(yl - D.SK - 0.6, x0 + 40, 500, y + 96, "HDPE also laps + rivets into\nthe STEEL SIDE face of the post\n(fasten FRONT + SIDE faces —\nnot the front only)")
     w.lead(yl + 9, x0 - 3, 500, y + 22, "edge angle: post leg on the\nFRONT face (its rivets are at\nother stations, Sheet 2)")
     b.text(yl + 44, -13, "continues\n←", fs=6, color=C_DIM, bg=True)
     w.text(yl + 25, x0 + 40, "continues ↑", fs=6, color=C_DIM)

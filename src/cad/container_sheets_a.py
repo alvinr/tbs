@@ -13,7 +13,7 @@ import tbs_constants as t
 from matplotlib.patches import FancyArrowPatch
 from container_draw import BLUE, BROWN, CONE, H, L, LEFT, PH, RAILC, RED, RIGHT, W, WASTE, WHITE
 from tbs_constants import C_DIM
-from tbs_drawing import fmt_dia, fmt_mm, fmt_num, fmt_stock
+from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
 LAMP = "#7A5C00"
 X0, X1 = -1050, 6150
@@ -202,12 +202,12 @@ def door_end():
             v.lead(-60, 1040, px(200), py(1560), "DOORS OPEN\nfolded back along\nthe side walls", ha="center", color=C_DIM, **WHITE)
             v.lead(330, -18, px(560), py(-330), "Fixed door\nframe (X=0)", **WHITE)
             v.lead(1900, -7, px(2300), py(-240), "EPDM seal", color="#5A3020")
-            v.lead(470, 30, px(620), py(760), f"Corner zone {fmt_stock(t.HP_CORNER_ENV_T)}\nskin to skin", **WHITE)
+            v.lead(470, 30, px(620), py(760), f"Corner zone {fmt_mm(t.HP_CORNER_ENV_T)}\nskin to skin", **WHITE)
             v.lead(t.HP_LATCH_YD, t.HP_LATCH_FACE_X, px(560), py(1120), f"Cam latches ×{len(t.HP_LATCH_ZS)} (McMaster 1619A74,\ninterior face, Z{' + Z'.join(str(z) for z in t.HP_LATCH_ZS)})", color=RED, **WHITE)
         v.line([c[0] - 60, c[0] + 60], [c[1]] * 2, color=t.C_CL, lw=0.7, zorder=13)
         v.line([c[0]] * 2, [c[1] - 60, c[1] + 60], color=t.C_CL, lw=0.7, zorder=13)
         v.text(c[0], c[1] - 170, f"Light trap\n{fmt_dia(t.DRUM_D)}mm", fs=6.8, bold=True, **WHITE)
         v.dh(0, W, y - 7, f"{fmt_mm(W)} inside", ref=-110)
-    M.legend(s, 14, 60, [("#4A6C8A", f"Panel corner zone (swinging {fmt_stock(t.HP_CORNER_ENV_T)}, fixed box {fmt_mm(t.PANEL_CORNER_T)})"), ("#B0B0B8", f"Panel center zone ({fmt_mm(t.PANEL_CENTER_T)} at the drum's door)"),
+    M.legend(s, 14, 60, [("#4A6C8A", f"Panel corner zone (swinging {fmt_mm(t.HP_CORNER_ENV_T)}, fixed box {fmt_mm(t.PANEL_CORNER_T)})"), ("#B0B0B8", f"Panel center zone ({fmt_mm(t.PANEL_CENTER_T)} at the drum's door)"),
                         ("#C8D8E8", "Revolving light trap drum"), ("#9CA0A8", "ISO container door"), ("white", "Ghost, dashed (operational position)")], cols=2)
     return s

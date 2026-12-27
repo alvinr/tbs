@@ -1910,8 +1910,9 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Recommended:** A. About $20 for the felt, which is my estimate; no part is picked yet.
 - **Not checked:** how much the felt drags when the skin slides in; a short offcut will show it.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/118-corner-skins.png`
-- **Now:** Sheet 20 and the report say how the skins are held and what carries them. The three fixes are not built.
-- **OK to build all three (A)?**
+- **Now:** built, all three. Sheet 20 has the order of fitting as five numbered steps with a small picture, and construction step 1.9 points to it. The felt is JVCC FELT-065 from FindTape, black polyester, 1.5mm thick: one 50 ft roll at $15.73, slit in two; 15.2m of the 30.5m is used. It holds the skin against the glued leg, so the corner is 62mm skin to skin, not 63.5mm.
+- **Checked on the built parts, 30K warmer and colder:** the far skins stay 0.8mm off the channel web and at least 1.1mm inside it; the end rivets move 3.4mm of the 3.9mm the slots allow; the ribs keep at least 1.3mm of their gap. The taller skins still fit the four sheets on the list. Traced with the felt in, no light worth counting gets round the edges.
+- **Still to try:** the felt's drag, on an offcut first (build checkpoint 3). Its glue is rated to 66°C; the outside channels behind closed doors in full summer sun may come near that.
 
 ## Errors found in today's drawings and models
 

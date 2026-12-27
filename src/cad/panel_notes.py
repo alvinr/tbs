@@ -79,17 +79,17 @@ def sheet20():
         w, h = y1 - y0, z1 - z0
         gy, gz = t.hp_skin_gap(w + 2 * t.HP_UCH_LEG), t.hp_skin_gap(h + 2 * t.HP_UCH_LEG)
         rows.append(f"{name}: skin {r1(w + 2 * (t.HP_UCH_LEG - gy))} × {r1(h + 2 * (t.HP_UCH_LEG - gz))} (the {r1(w)} × {r1(h)} bay, edges {gy}mm off the channel web "
-                    f"each side and {gz}mm each end); 2 ribs × {round(h)}mm; {2 * len(D.rib_zs(z0, z1))} rib rivets")
+                    f"each side and {gz}mm each end); 2 ribs × {round(h - t.HP_RIB_TOP_GAP)}mm; {2 * len(D.rib_zs(z0, z1))} rib rivets")
     return [
         "CORNER-ZONE SKINS — FABRICATION",
         f"1. Skins: 1/8in black HDPE (panel-pp-skins), both faces of each corner — 4 pieces. {rows[0]}. {rows[1]}.",
         f"2. HOW THE SKIN IS HELD: by the channels round its four edges, not by rivets into the frame. An Al U-channel (McMaster 9001K936, panel-u-channel; {fmt_in(t.HP_UCH_SLOT)} slot) runs round every skin "
         "edge, its inner leg BONDED flat on the frame face with DP8010 along its full length, open end flush with the "
         "frame's bay edge — no rivets (a rivet head would sit in the slot the skin slides in). Bond to clean, primed "
-        f"steel. The skin sits centered in the slot, {fmt_stock(t.HP_SKIN_STANDOFF)} off the frame face, cut short "
+        f"steel. Black felt tape ({r1(t.HP_FELT_W)} × {fmt_mm(t.HP_FELT_T)}, panel-skin-felt) on the outer leg takes up the play, so the skin lies {r1(t.HP_SKIN_STANDOFF)} off the frame face and can't rattle. It is cut short "
         f"(note 1) so it floats — it moves ~10× steel ({t.HP_SKIN_CTE * 1e6:.0f}e-6/K over a {t.HP_SKIN_DT}K swing).",
-        f"3. Ribs: one 1×1×1/8in Al angle per skin on the corner CL, ends butted to the frame (no end fixing). The rib STANDS on the "
-        "bottom beam (NEAR: on the band's ply and cleat) and carries the skin's weight by the round-hole rivet. Rivet the skin "
+        f"3. Ribs: one 1×1×1/8in Al angle per skin on the corner CL, no end fixing. The rib STANDS on the "
+        "bottom beam (NEAR: on the band's ply and cleat) and carries the skin's weight by the round-hole rivet; it stops " + f"{fmt_mm(t.HP_RIB_TOP_GAP)} short of the beam above, so it can grow. Rivet the skin "
         f"to it at {t.HP_SKIN_RIVET_P}mm: ROUND Ø3.3 hole at the middle rivet (the datum), Ø3.3 × {t.HP_SKIN_SLOT_L}mm VERTICAL "
         "slots at the rest, so the skin grows both ways from mid-height.",
         "4. No horizontal ribs: the bays are more than 3:1 tall, so a horizontal rib would cut the mid-bay deflection by "
@@ -103,4 +103,16 @@ def sheet20():
         "7. NEAR bottom edge (Z" + fmt_num(t.PANEL_FAN_BAND_Z) + ", the Fan-B band top): no steel behind it — the exterior channel "
         "bonds to the ply face and the interior one to the band's top cleat, both with G/flex 650 epoxy (panel-gflex), "
         "not DP8010 (Sheet 13 Detail C).",
+    ]
+
+
+def fitting():
+    return [
+        "ORDER OF FITTING — on the bench, before the drum bay's skins go on",
+        "1. Stick the felt to the outer legs of all four channels. Glue three of them to the frame: top, bottom and, for an INTERIOR skin, the outer edge (the stile); for an EXTERIOR skin, the drum side. Let the adhesive set.",
+        "2. Stand the rib in the bay, loose.",
+        "3. Slide the skin in sideways from the open side. INTERIOR: from the drum side, so its notches run onto the latch bar or the hinge brackets. EXTERIOR: from the outer edge, because the drum bay stands in the way.",
+        "4. Glue the last channel to the frame, its slot over the skin's edge. No adhesive on the skin: it must slide.",
+        "5. Rivet the skin to the rib: the round hole first, then the others in the middle of their slots.",
+        "Try the felt first on an offcut of skin and channel: the skin must slide by hand.",
     ]

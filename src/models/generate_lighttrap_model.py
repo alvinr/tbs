@@ -96,7 +96,7 @@ from tbs_constants import (DOOR_FRAME_YD0, DOOR_FRAME_YD1, DOOR_FRAME_W, DOOR_FR
                            LT_FRAME_RIVNUT_SET_L)
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_RHS, LT_FRAME_T, LT_RIVET_D, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_POST_RIVET_IN, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_HOLDER_T, APRON_HOLDER_Z0, APRON_HOLDER_Z1, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
-                           HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_NOTCH_CLR_Z, HP_SKIN_NOTCHES)
+                           HP_RIB_W, HP_RIB_T, HP_RIB_TOP_GAP, HP_FELT_T, HP_FELT_W, HP_NOTCH_CLR, HP_NOTCH_CLR_Z, HP_SKIN_NOTCHES)
 from tbs_constants import HP_FACE_SKIN_INT_RIVET_YDS, HP_FACE_SKIN_INT_RIVET_ZS, HP_FACE_SKIN_TOP_RIVET_YDS, HP_FACE_SKIN_TOP_RIVET_Z
 from tbs_constants import HP_SLOT_STRIP_Z, HP_SLOT_STRIP_CAP_Z, HP_SLOT_STRIP_YDS, HP_SLOT_STRIP_RIVET_ZS, HP_SLOT_STRIP_NOTCH, hp_slot_strip_rivets, hp_slot_strip_low_rivets
 from tbs_constants import HP_FACE_SKIN_EXT_X, HP_FACE_SKIN_EXT_YD, HP_FACE_SKIN_EXT_Z1, HP_FACE_SKIN_NOTCH, HP_FACE_SKIN_INT_YD, HP_FACE_OPEN_W, HP_FACE_OPEN_Z, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R
@@ -360,13 +360,17 @@ def corner_skins():
                     p.append(ruby_box(f"{tag} web", xo, web[0], web[2], W, web[1] - web[0], web[3] - web[2], color=C_ALUM))
                     for leg, xl in (("bonded leg", xf - T if sg < 0 else xf), ("outer leg", xo if sg < 0 else xo + W - T)):
                         p.append(ruby_box(f"{tag} {leg}", xl, ya, za, T, yb - ya, zb_ - za, color=C_ALUM))
-            # rib: flat leg on the skin's inner face, upright leg into the cavity (ends butted to the frame)
+                    f = H - HP_FELT_W                              # felt on the outer leg, from its open end
+                    fa = (ya + f, yb, za, zb_) if edge == "near" else (ya, yb - f, za, zb_) if edge == "far" else \
+                         (ya, yb, za + f, zb_) if edge == "bottom" else (ya, yb, za, zb_ - f)
+                    p.append(ruby_box(f"Corner felt strip {nm} {face} {edge}", xo + T if sg < 0 else xo + W - T - HP_FELT_T, fa[0], fa[2], HP_FELT_T, fa[1] - fa[0], fa[3] - fa[2], color=C_GASKT))
+            # rib: flat leg on the skin's inner face, upright leg into the cavity (stands on the frame, a gap at the top)
             xr = xf + sg * so - (HP_RIB_T if sg > 0 else 0)
             p.append(ruby_box(f"Corner rib {nm} {face} (1×1×1/8in Al angle) flat", xr, yc - HP_RIB_W / 2, z0,
-                              HP_RIB_T, HP_RIB_W, z1 - z0, color=C_ALUM))
+                              HP_RIB_T, HP_RIB_W, z1 - z0 - HP_RIB_TOP_GAP, color=C_ALUM))
             xu = xr - HP_RIB_W + HP_RIB_T if sg > 0 else xr
             p.append(ruby_box(f"Corner rib {nm} {face} (1×1×1/8in Al angle) upright", xu, yc - HP_RIB_T / 2, z0,
-                              HP_RIB_W, HP_RIB_T, z1 - z0, color=C_ALUM))
+                              HP_RIB_W, HP_RIB_T, z1 - z0 - HP_RIB_TOP_GAP, color=C_ALUM))
     return '\n'.join(p)
 
 

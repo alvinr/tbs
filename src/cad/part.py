@@ -18,7 +18,7 @@ import kernel as K                                                          # no
 import tbs_constants as t                                                   # noqa: E402
 
 IN = 25.4
-RHO = {"6061": 2700, "6063": 2700, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230, "SBR": 1500}     # kg/m³
+RHO = {"6061": 2700, "6063": 2700, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230, "SBR": 1500, "felt": 200}     # kg/m³
 AL, ST, SS, FOAM, PLY = "#C8D8E8", "#B0B0B8", "#C9CCD2", "#3A3A3A", "#C8A060"
 
 # Fasteners not yet in tbs_constants.FASTENERS, read off the drawings in eng-specs/

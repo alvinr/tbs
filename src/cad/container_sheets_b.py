@@ -14,7 +14,7 @@ import walkway_def as WD
 from container_draw import BLUE, BROWN, CONE, GREEN, H, L, LEFT, OPT, PH, RAILC, RED, RIGHT, W, WASTE, WHITE
 from container_sheets_a import BACKING, X0, X1
 from tbs_constants import C_DIM
-from tbs_drawing import fmt_dia, fmt_mm, fmt_num, fmt_stock
+from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
 GHOST = dict(ec="#55555F", lw=0.9, ls=(0, (5, 3)), fc="none", zorder=11)
 _A = math.radians(t.SWING_LOCK_DEG)
@@ -108,7 +108,7 @@ def end_view():
     for q in (t.PANEL_CORNER_YD_L, t.PANEL_CORNER_YD_R):
         v.line([q, q], [130, 2300], color="#C04010", lw=1.0, ls=(0, (5, 3)), zorder=9)
     LX, RX = 12, px(2470)
-    v.lead(450, 1900, LX, py(2180), f"HINGED PANEL (STEPPED)\n{W}×{fmt_mm(H)} opening\nSwinging corners: {fmt_stock(t.HP_CORNER_ENV_T)}\n(skin to skin)\nFixed box: {fmt_mm(t.PANEL_CORNER_T)}\nCenter: {fmt_mm(t.PANEL_CENTER_T)}")
+    v.lead(450, 1900, LX, py(2180), f"HINGED PANEL (STEPPED)\n{W}×{fmt_mm(H)} opening\nSwinging corners: {fmt_mm(t.HP_CORNER_ENV_T)}\n(skin to skin)\nFixed box: {fmt_mm(t.PANEL_CORNER_T)}\nCenter: {fmt_mm(t.PANEL_CENTER_T)}")
     v.text(cy, 1000, f"REVOLVING DRUM\nVERTICAL AXIS\n{fmt_dia(t.DRUM_D)} × {fmt_num(t.LT_DRUM_HEIGHT)}mm H", bold=True, fs=7.4, **WHITE)
     v.lead(t.FAN_B_YD - 60, t.FAN_B_H, LX, py(900), f"FAN B  INTAKE\n(LOW H={fmt_mm(t.FAN_B_H)})\nYd={fmt_mm(t.FAN_B_YD)}", color="#205C38")
     v.lead(120, 1650, LX, py(1500), "Fixed left box, plywood lined,\nbolted to the door frame")

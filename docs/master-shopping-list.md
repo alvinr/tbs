@@ -19,13 +19,13 @@ All prices USD.
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,183 | $4,270 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,713 | $2,731 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,728 | $2,747 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $297 | $309 |
 | 8. Cooling & ventilation | $1,175 | $1,325 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,109** | **~$48,427** |
+| **TOTAL (base build + 50-print run)** | **~$39,124** | **~$48,443** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 182 | $7,262–$8,104 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,763–$12,478 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,779–$12,493 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 107 | $6,133–$6,920 |
 | far-walkway | the film-plane wall, up to the far walkway | 83 | $4,915–$5,628 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **640** | **$39,873–$47,781** |
+| **Total** | | **641** | **$39,888–$47,796** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -573,6 +573,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
 | [Aquarium silicone sealant, 10 oz — tray seam beds + bead](https://www.countrymax.com/aqueon-silicone-clear-aquarium-sealant-10oz-bottle/) (015952) | 2 ea | CountryMax (Aqueon) | tray | center | $34–$50 |
+| [Black polyester felt tape, 1.5mm thick × 3/4in × 50 ft, adhesive back (JVCC FELT-065)](https://www.findtape.com/JVCC-FELT-065-Polyester-Felt-Tape/p668/) (FELT-065/07550B) | 1 50 ft roll | FindTape | panel | left | $16 |
 | [Blended EPDM foam strip, 3/4in thick × 1-1/2in wide × 25 ft, adhesive back](https://www.mcmaster.com/8694K97/) (8694K97) | 4 25 ft roll | McMaster-Carr | panel | left | $233 |
 | [Bolt-on aluminum holder for 1/8 × 1/8in-backing tight-seal brush, Style C straight flange, 4 ft (McMaster 8813T54) — apron-base brush](https://www.mcmaster.com/8813T54/) (8813T54) | 1 4 ft | McMaster-Carr | panel | left | $17 |
 | [Center-channel aluminum holder for 5/16in strip brush (×4 lines)](https://www.mcmaster.com/8813T42-8813T426/) (8813T426) | 4 8ft | McMaster-Carr | lightlock | left | $141 |
@@ -586,7 +587,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Rubber sheet, 1/8 × 12 × 12in, 70A — strips under the pipe cover | 1 sheet |  | walkway | whole-container | $8–$15 |
 | [SBR rubber sheet ¼in × 36in, sold by the foot (McMaster 8634K14) — friction pads under the totes](https://www.mcmaster.com/8634K14/) (8634K14) | 2 ft | McMaster-Carr | ibc-frame | right | $64 |
 | [Tight-seal strip brush, 5/16in backing, black nylon — running-gap light-seal wiper (×4 lines)](https://www.mcmaster.com/74405T126/) (74405T126) | 4 8ft | McMaster-Carr | lightlock | left | $116 |
-| **seals-gaskets subtotal** | | | | | **$722–$770** |
+| **seals-gaskets subtotal** | | | | | **$738–$786** |
 
 ### stainless-sheet
 
@@ -837,6 +838,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Stouffer | 1 | tools-safety | $24 |
 | Global Industrial | 1 | fasteners-hardware | $20 |
 | Newegg | 1 | electrical-distribution | $9–$16 |
+| FindTape | 1 | seals-gaskets | $16 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
 | PVC Fittings Online | 2 | plumbing-fittings | $10 |
 | Platt | 1 | electrical-distribution | $4–$6 |

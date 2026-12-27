@@ -148,7 +148,7 @@ def sheet10():
         v.circle(PX + a, t.PIVOT_ROOF_BOLT_Z, 8, fill=True, fc=C_OUT, zorder=9)
     L = 128
     lead = lambda x, z, py, q, **c: v.lead(x, z, L, py, q, ha="right", **c)
-    lead(330, t.TOP_RAIL_Z0 + 20, 392, f"CONTAINER TOP SIDE RAIL, beyond\n(assumed {t.CONTAINER_TOP_RAIL} × {t.CONTAINER_TOP_RAIL} × {t.CONTAINER_TOP_RAIL_T}mm RHS — measure)", color=C_DIM)
+    lead(330, t.TOP_RAIL_Z0 + 2, 392, f"CONTAINER TOP SIDE RAIL, beyond\n(assumed {t.CONTAINER_TOP_RAIL} × {t.CONTAINER_TOP_RAIL} × {t.CONTAINER_TOP_RAIL_T}mm RHS — measure)", color=C_DIM)
     lead(PX + 58, t.PIVOT_ROOF_CAP_Z0 + 9, 366, "ROOF BRACKET — cap bolted\nto the post end, ear on\n3× M10 rivet nuts in the\ncontainer's top side rail\n(Sheet 18 Detail F)")
     lead(PX + 47, t.PIVOT_BUSH_Z[1] + 50, 326, "iglide J flange bushing (×2, one at\neach hub end)\nJFM-9095-100 — Ø95 OD × 100mm,\npressed into the hub;\nradial + overturning couple")
     lead(PX + 42, 1560, 276, "FIXED Ø89 POST — 3½in OD ×\n0.250in WALL TUBE —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)")
@@ -183,7 +183,7 @@ def sheet10():
     b.lead(PX - 56, 168, G, 170, "51118, hub on its top race")
     b.lead(PX - 70, 140, G, 152, "thrust collar on the post")
     b.lead(PX - 48, 32, G, 128, "8mm fillet weld all round")
-    b.lead(PX - 60, 45, G, 108, "M12×45 + split washer; weld nut\nin the sub-plate's floor counterbore")
+    b.lead(PX - 60, 45 - 2.2 / k, G, 108, "M12×45 + split washer; weld nut\nin the sub-plate's floor counterbore")
     s.notes(["FRAME → HUB BRACKET", "3 hinge brackets FILLET-WELDED to both the hub tube and the leaf's pivot-edge stile (hub + leaf + cage = one weldment). Drawn full-size on SHEET 14 (Frame → Pivot-Post Connection)."])
     return s
 
@@ -230,7 +230,7 @@ def sheet11():
     v.lead(yc, zc + D.DUCT_TEE / 2, G, 328, "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 hex bolt\n+ washer from inside (duct flange)", color=tan)
     v.lead(yc - t.FAN_B_ADAPT_SCR_Y, zc - t.FAN_B_ADAPT_SCR_Z, G, 90, f"4× Ø{t.SMS14_PILOT_D} × {fmt_mm(int(t.FAN_B_ADAPT_SCR_L - t.FAN_B_ADAPT_T))} DEEP pilot\n(#14 × {fmt_in(t.FAN_B_ADAPT_SCR_L)} zinc sheet-metal screw, adapter plate)")
     # sections through one of each hole
-    for x, z, u, title, tips in ((420, zc, yc - t.LOUVRE_STUD_PX / 2, "NUT POCKET (1:1)", ((4, 5, "Ø14 pocket"), (15, 2, "Ø7.2 thru"))), (420, q[1], t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, "TEE-NUT HOLE (1:1)", ((0.6, 9, "tee-nut flange, exterior"), (12, 4, "M8 barrel in the Ø10 hole")))):
+    for x, z, u, title, tips in ((420, zc, yc - t.LOUVRE_STUD_PX / 2, "NUT POCKET (1:1)", ((4, 7, "Ø14 pocket"), (15, 3.6, "Ø7.2 thru"))), (420, q[1], t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, "TEE-NUT HOLE (1:1)", ((0.6, 9, "tee-nut flange, exterior"), (12, 4, "M8 barrel in the Ø10 hole")))):
         y = 250 if z == zc else 170
         w = s.view(x, y, 44, 50, 1, -12, u - 25, title, look="top")
         w.cut(z, ["fb-ply", "fb-tee"], fasteners=False)
@@ -293,7 +293,7 @@ def sheet12():
     b.lead(-6, 2285, G, 300, "1½ × ¾in (38.1 × 19.1mm) EPDM\non the leaf top rail, compressed\nto 15mm on the plate, full width", color=D.SEAL)
     b.lead(24, 2272, G, 262, f"leaf top rail (2×1 RHS on edge)\npanel top Z{ZT}")
     b.lead(-22, 2220, G, 222, "stile beyond, top end capped", color=C_DIM)
-    b.lead(16, 2229, G, 196, "near bay top beam", color=C_DIM)
+    b.lead(16, 2232.5, G, 196, "near bay top beam", color=C_DIM)
     s.notes(["TOP SEAL", f"The header must stop at least {round(-t.DOOR_HEADER_X_MAX + 0.5)}mm outboard of the panel plane (X0): MEASURE. Bed the plate in Sikaflex-1a.",
              f"The plate clears the drum cage top (Z{t.LT_CAGE_TOP}) by {whole(zp - t.LT_CAGE_TOP)}; the bottom edge seals on the pull-out apron (Sheet 16)."])
     return s
@@ -334,7 +334,7 @@ def sheet13():
     s.text(X + 74, 408, "vertical section, mid-bay · exterior left → interior right", fs=6.6, ha="center", color=C_DIM)
     at = D.cleat_yds()[1]
     c = s.view(X, 160, 148, 220, k, -20.5, 1160)
-    c.cut(at, ["sk-near", "uc-near", "fb-ply", "fb-cleat"], pull=1)
+    c.cut(at, ["sk-near", "uc-near", "ft-near", "fb-ply", "fb-cleat"], pull=1)
     c.dh(0, R, 393, "2in frame depth", ref=zb)
     c.dh(0, T, 384, fmt_mm(T), ref=zb)
     c.dh(T, T + t.HP_BAND_CLEAT_T, 384, r1(t.HP_BAND_CLEAT_T), ref=zb)
@@ -344,9 +344,10 @@ def sheet13():
     c.lead(6, 1175, L, 176, "18mm Fan-B ply", ha="right", color="#6B4A10")
     c.lead(R - 6, 1192, G, 200, "CLEAT 32.8mm × 1½in (38.1mm) ×\n415mm — a 2×4 ripped;\nG/flex-glued to the ply, face FLUSH\nwith the frame's interior face")
     c.lead(1, zb - t.HP_BAND_CLEAT_H / 2, L, 222, "4× #8 × 1-1/4in flat-head wood\nscrew from the exterior face", ha="right")
-    c.lead(-5, zb - 6, L, 282, "9001K936 channel — inner leg\nG/flex-bonded to the PLY face", ha="right")
-    c.lead(R + 5, zb - 6, G, 300, "9001K936 channel — inner leg\nG/flex-bonded to the CLEAT face")
+    c.lead(-5, zb - 11.5, L, 282, "9001K936 channel — inner leg\nG/flex-bonded to the PLY face", ha="right")
+    c.lead(R + 6, zb - 11.5, G, 236, "9001K936 channel — inner leg\nG/flex-bonded to the CLEAT face")
     c.lead(R + 6, 1280, G, 350, "1/8in HDPE skins float in the\nchannels, as every edge (Sheet 20)")
+    c.lead(R + t.HP_UCH_W - t.HP_UCH_T - t.HP_FELT_T / 2, zb - 1, G, 300, "black felt on the outer leg")
     s.notes(["PLY BAND → FRAME", f"1. The band sits in the near corner bay on the bottom beam, {r1((t.FAN_B_BAND_W - t.FAN_B_BAND_W_CUT) / 2)} clear of the stile + jamb each side, exterior face flush with the frame's.",
              "2. 6 tabs, 3 on the stile + 3 on the jamb (Z from the band bottom: Sheet 11). Weld them with the ply clamped in place so each tab bears on it.",
              "3. Bond the near skins' bottom channels with G/flex 650 (aluminum → wood); every other channel edge is DP8010 on primed steel (Sheet 20)."])
@@ -385,6 +386,6 @@ def sheet14():
     e = s.view(x + 60, 92, 130, 76, 0.5, 246, t.HP_HINGE_BRKT_ZS[1] - 40, "BRACKET AND ITS WELDS, FROM THE NEAR WALL (1:2)", look="near")
     e.see(["hb-", "lf-pivot", "w-"], skip=("w-st", "w-tab", "w-beam", "w-jamb", "w-top", "w-la", "w-pe", "w-ear", "w-post", "w-df"), fasteners=False)
     e.dv(x + 196, t.HP_HINGE_BRKT_ZS[1], t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=100, right=True)
-    e.lead(60, t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H + 3, x + 206, 158, "W6 fillet welds along the\nbracket's top and bottom edges", color="#B03010")
+    e.lead(54, t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H + 2, x + 206, 158, "W6 fillet welds along the\nbracket's top and bottom edges", color="#B03010")
     s.notes(["NOTES", "Each bracket is a solid steel block the stile's width, on the near-wall side of the pivot line; its hub end is saddle-cut to the tube and FILLET-WELDED to it, its other end to the leaf's PIVOT-EDGE STILE — so the hub + leaf frame + drum cage swing as ONE weldment about the fixed post. No bolts pass through the closed stile; all-welded steel."])
     return s

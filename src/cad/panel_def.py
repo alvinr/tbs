@@ -277,10 +277,13 @@ def skins(add):
                     K.box(xo + T, p0 - 9, q0 + g, W - 2 * T, p1 - p0 + 18, q1 - q0 + 99 - T + (T if g > 0 else 0))
                 own = [K.box(xo - 1, p0 - 1, p, W + 2, H + 2, q - p) for p, q in cuts] if e == n else []
                 add(f"uc-{n}-{face}-{e}", f"U-channel 9001K936, {n} {word}, {e} edge", K.cut(body, slot, *own), "6063", "panel-u-channel", AL)
+                fx, FW, FT = (xo + W - T - t.HP_FELT_T if sg > 0 else xo + T), t.HP_FELT_W, t.HP_FELT_T
+                strip = {"near": (y0 - FW, z0 - H, FW, z1 - z0 + 2 * H), "far": (y1, z0 - H, FW, z1 - z0 + 2 * H), "bot": (y0, z0 - FW, y1 - y0, FW), "top": (y0, z1, y1 - y0, FW)}[e]
+                add(f"ft-{n}-{face}-{e}", f"Felt strip, {n} {word}, {e} edge", K.cut(K.box(fx, *strip[:2], FT, *strip[2:]), *own), "felt", "panel-skin-felt", "#101010")
             A, a = t.HP_RIB_W, t.HP_RIB_T
             xr = xf + sg * so
             ang = [(xr, yc - A / 2), (xr, yc + A / 2), (xr - sg * a, yc + A / 2), (xr - sg * a, yc + a / 2), (xr - sg * A, yc + a / 2), (xr - sg * A, yc - a / 2), (xr - sg * a, yc - a / 2), (xr - sg * a, yc - A / 2)]
-            add(f"rib-{n}-{face}", f"Rib angle, {n} {word}", K.prism(ang, z0, z1 - z0), "6061", "panel-corner-stiffener", AL)
+            add(f"rib-{n}-{face}", f"Rib angle, {n} {word}", K.prism(ang, z0, z1 - z0 - t.HP_RIB_TOP_GAP), "6061", "panel-corner-stiffener", AL)
 
 
 def rib_zs(z0, z1):
@@ -390,7 +393,7 @@ def bay(add):
     rows, d = t.HP_SLOT_STRIP_RIVET_ZS, t.LT_RIVET_HOLE
     for i, (k, (y0, y1)) in enumerate(zip(("near", "center", "far"), t.HP_SLOT_STRIP_YDS)):
         a, b = t.HP_SLOT_STRIP_CAP_Z if k == "center" else t.HP_SLOT_STRIP_Z[0], t.HP_SLOT_STRIP_Z[1]
-        ys, u = t.hp_slot_strip_rivets(y0, y1), (t.HP_SKIN_SLOT_L - d) / 2
+        ys, u = t.hp_slot_strip_rivets(y0, y1), (t.HP_SLOT_STRIP_SLOT_L - d) / 2
         slots = [K.join(K.box(-9, y - u, z - d / 2, 18, 2 * u, d), hole((-9, y - u, z), (1, 0, 0), d, 18), hole((-9, y + u, z), (1, 0, 0), d, 18))
                  for z, row in ((rows[1], ys), (rows[0], t.hp_slot_strip_low_rivets(y0, y1))) if k != "center" or z == rows[1]
                  for i, y in enumerate(row) if i != len(row) // 2]
@@ -732,7 +735,7 @@ def build(with_drum=False):
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
 SWAP = {
     "old": (r"Door Frame |Pivot (post|floor|roof|thrust|plate)|Fixed (left|far) box|Fixed left ply|Fixed lip cleat|Box→frame|Box tie|Far box→frame|Cam.latch|EPDM (cut|far cut|fixed|pivot|seal top)|"
-            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Inside skin rivet|Slot strip|Casting foam|Cage (roof|floor) rivet|"
+            r"Center-zone (jamb|face skin)|Leaf |Near bay |Far bay |Corner (skin|U-channel|rib|felt)|Pull handle|Fan B (mount band|band)|Bay (wall|edge)|Surround rivet|Inside skin rivet|Slot strip|Casting foam|Cage (roof|floor) rivet|"
             r"(Near|Far) wall (mouth|cage)|Hub |Hinge bracket|Transport eye|Stay (inside|outside|eye|bolt)|Apron |Pull-out apron strip|Strip batten"),
     "anchor": ("Leaf free-edge stile", "lf-stile"),
     "skip": ("fb-tee-6", "fb-tee-7", "ctx-", "cg-", "dr-", "se-side", "se-foot", "ty-"),

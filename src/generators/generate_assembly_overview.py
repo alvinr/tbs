@@ -30,7 +30,7 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock, fmt_num
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_num
 from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_LIP_TOP_R, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
@@ -1020,7 +1020,7 @@ ax_op.text(C_WID - 160, 15, "EPDM seal",
 
 # Panel thickness dims
 draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X + HP_CORNER_X0,
-           OP_PANEL_X + HP_CORNER_X1, f"{fmt_stock(HP_CORNER_ENV_T)}", fs=FS_SM - 1, lbl_bg=True)
+           OP_PANEL_X + HP_CORNER_X1, f"{fmt_mm(HP_CORNER_ENV_T)}", fs=FS_SM - 1, lbl_bg=True)
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
            OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}", fs=FS_SM - 1, right=True)
 
@@ -1039,7 +1039,7 @@ ax_op.text(latch_label_yd, latch_label_x - 40,
 
 # ── Shared legend (bottom center of figure) ─────────────────────────────────
 legend_items3 = [
-    (C_HINGE_PANEL,    f"Panel corner zone (swinging {fmt_stock(HP_CORNER_ENV_T)},\nfixed box {fmt_mm(PANEL_CORNER_T)})"),
+    (C_HINGE_PANEL,    f"Panel corner zone (swinging {fmt_mm(HP_CORNER_ENV_T)},\nfixed box {fmt_mm(PANEL_CORNER_T)})"),
     (C_PANEL_C,  "Panel center zone (120mm)"),
     (C_LT_DRUM, "Revolving light trap drum"),
     (C_CONT_DR,  "ISO container door"),

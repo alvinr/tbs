@@ -109,7 +109,7 @@ def sheet16():
     # section A, at a latch
     k, y0 = 1 / 3, 196
     a = s.view(94, y0, 58, 120, k, -55, -20, "SECTION A — corner apron (1:3)")
-    keys = ["ap-", "al-", "lf-beam-far-bot", "sk-far", "uc-far", "ctx-plate", "ctx-floor", "ctx-sill", "df-sill"]
+    keys = ["ap-", "al-", "lf-beam-far-bot", "sk-far", "uc-far", "ft-far", "ctx-plate", "ctx-floor", "ctx-sill", "df-sill"]
     a.see(["al-bail"], past=far[0], fasteners=False)
     a.cut(far[0], keys, skip=("ap-lip-fixed",), fasteners=False)
     a.pin("Latch screw", at=far[0])
@@ -142,7 +142,6 @@ def sheet16():
     f.text(R / 2 + 4, 297, "leaf", bold=True, color="#204060", ha="center", bg=True)
     f.lead(AX - AT - 11, jt - 10, G, 226, "keeper on B1 (leaf), body on B2 (strip);\nthrown, the bail draws the strip UP against\nthe lip", color=GREEN)
     f.lead(AX, 262, G, 292, "B1 + B2 COPLANAR on the door side — the\nspan latch needs no shim and no\ndarkroom reach", color=LIP)
-    f.lead(R + 5, 288, G, 312, "corner skin in its bottom channel")
     s.text(G, 262, "exterior-operated (cargo doors open in use);\nnothing projects past the darkroom face →\nclears the film beam", fs=6, color="#555555")
     # detail D, the chamfer
     d = s.view(464, 212, 84, 96, 3, 17, 108, "DETAIL D — base↔strip chamfer (3:1)")
@@ -161,7 +160,7 @@ def sheet16():
     y1 = 92
     q = [j.at[1] for j in s.js if j.name == "Lip screw" and j.at[1] > W / 2][1]
     c = s.view(94, y1, 80, 88, 1, -14, 240, "DETAIL E — leaf lip register (1:1)")
-    c.cut(q, ["ap-", "lf-beam-far-bot", "sk-far", "uc-far"], skip=("ap-lip-fixed",))
+    c.cut(q, ["ap-", "lf-beam-far-bot", "sk-far", "uc-far", "ft-far"], skip=("ap-lip-fixed",))
     c.line([-14, 66], [ZS, ZS], color=BLUE, lw=0.9, ls=(0, (4, 3)), zorder=9)
     c.rect(AX - 0.6, D.LIP0, 2.4, ZS - D.LIP0, fc=D.SEAL, ec="none", zorder=7)
     L, G = 88, 180
@@ -220,7 +219,7 @@ def sheet17():
         v.turned_part(key, deg, t.LT_STAY_Z[1], zorder=4)
     v.line([wall[1] - 40, eye[1] + 40], [wall[0], eye[0]], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=12)
     at = lambda px, yd: swung(px, yd, deg)[::-1]
-    v.lead(*at(R / 2, t.LT_STAY_PANEL_YD + 90), 98, y0 + 100, "near bay beam\n(2×2 RHS, top + bottom)", ha="right")
+    v.lead(*at(R - 1.5, t.LT_STAY_PANEL_YD + 90), 98, y0 + 100, "near bay beam\n(2×2 RHS, top + bottom)", ha="right")
     v.lead(eye[1] - 6, eye[0] + 8, 98, y0 + 66, "panel EYE, jaw pinned to it\n(Sheet 18 Detail B)", ha="right")
     v.lead((eye[1] + wall[1]) / 2, (eye[0] + wall[0]) / 2 + 12, 300, y0 + 100, "3/4in jaw-jaw\nturnbuckle (2996T533)")
     v.lead(8, wall[0] - 70, 436, y0 + 50, "near-wall anchor, bolted\nthrough the wall\n(Sheet 18 Detail C)")
@@ -507,7 +506,7 @@ def sheet19():
     p.lead(tx + 6, 120, G, y + 107, "FIXED LEFT BOX + its 12mm ply,\nnotched 14 × 114mm over the tab")
     p.lead(tx + 149, t.DOOR_TAB_T, G + 22, y + 92, "WALL TAB ¼ × 4in A36, 4mm fillet\non the room side, ends returned")
     bx = t.DOOR_TAB_BOLT_X
-    p.lead(bx + 16, -18, G + 32, y + 6, "CRUSH SLEEVE, cut to\nthe corrugation hollow")
+    p.lead(bx + 16 - 1.8 / k, -18, G + 32, y + 6, "CRUSH SLEEVE, cut to\nthe corrugation hollow")
     p.lead(bx + 50, -t.WALL_T - 4, G - 34, y - 3, "2× M12×70 countersunk per tab (91263A945),\n60mm apart (Z), heads flush outside, in\nsealant; plate 100 × 100 × 8mm")
     p.lead(-52, -57, X - 38, y - 3, "container CORNER POST (assumed): no fixings,\nbut it must stop by X0", color="#C02020")
     p.lead(-34, t.DOOR_REVEAL + 2, X - 12, y + 80, "near STILE,\n4mm gap to the\npost: sealant", ha="right")
@@ -563,7 +562,7 @@ def sheet19():
 
 
 def sheet20():
-    s = Sheet(20, "CORNER-ZONE SKINS — HDPE BOTH FACES · FLOATING EDGES IN BONDED U-CHANNEL · VERTICAL Al RIB", "ELEVATIONS 1:11 · SECTION 1:1.6 · DETAIL 2.5:1")
+    s = Sheet(20, "CORNER-ZONE SKINS — HDPE BOTH FACES · FLOATING EDGES IN BONDED U-CHANNEL · VERTICAL Al RIB", "ELEVATIONS 1:11 · SECTION 1:1.6 · DETAIL 2.5:1 · FITTING 1:22")
     k, y0 = 1 / 11, 170
     corners = (("NEAR", t.PANEL_CUT_YD, YJ + R, t.PANEL_FAN_BAND_Z, 66), ("FAR", t.HP_JAMB_YD_R, PY, ZS, 186))
     for (nm, a, b, zb, x), (_, by0, by1, z0, z1) in zip(corners, t.HP_CORNER_BAYS):
@@ -585,7 +584,8 @@ def sheet20():
                 v.rect(yr - 5, z - 14, 10, 28, fc="white", lw=0.8, zorder=9)
         v.dh(b, a, y0 + 196, f"{fmt_mm(round(b - a))} (frame)", ref=ZT)
         v.dv(x + w + 7, zb, ZT, f"{fmt_mm(ZT - zb)} (frame)", ref=a, right=True)
-        v.dv(x - 6, z0, z1, f"{round(z1 - z0)}mm RIB", ref=yc, right=False)
+        rib = z1 - t.HP_RIB_TOP_GAP
+        v.dv(x - 6, z0, rib, f"{round(rib - z0)}mm RIB", ref=yc, right=False)
         mid = (a + b) / 2
         if nm == "NEAR":
             v.dh(mid, a, y0 + (zb - 235 - ZS + 14) * k, f"{fmt_mm(round(mid - a))}\nto rib CL", ref=(z0, zb), above=False, lbl_bg=True)
@@ -595,18 +595,18 @@ def sheet20():
             v.lead(hi[1] - 1, 1500, 160, y0 + 150, "skin edge\n(blue)", color="#2E86C1", ha="right")
             v.lead(yc + 14, 700, 160, y0 + 60, "Al rib behind\n(white dashed),\nstanding on the\nbottom beam;\nround hole at\nthe datum rivet,\nslots elsewhere", ha="right")
     _, by0, by1, z0, z1 = t.HP_CORNER_BAYS[1]
-    keys = ["lf-jamb-far", "sk-far", "uc-far", "rib-far"]
+    keys = ["lf-jamb-far", "sk-far", "uc-far", "ft-far", "rib-far"]
     z = D.rib_datum(z0, z1)
     X, y, k = 300, 316, 1 / 1.6
     s.title(X + 110, y + 78, "SECTION AT A RIB (plan, 1:1.6)")
     s.text(X + 110, y + 76, "far corner, from the center-zone jamb to the rib · exterior at the top", fs=6.4, ha="center", color=C_DIM)
     c = s.view(X, y, 220, 48, k, t.HP_JAMB_YD_R - 6, 64, look="aside")
     c.cut(z, keys)
-    c.lead(t.HP_JAMB_YD_R + 25, 25, 294, y + 60, "2×2×0.120in RHS\nframe (stile /\njamb / rail)", ha="right")
-    c.lead(1850, -4, X + 90, y + 62, "1/8in HDPE skin (both faces) — held by the channels, loose in the slot")
-    c.lead(1981, 40, X + 214, y - 12, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", ha="right")
+    c.lead(t.HP_JAMB_YD_R + 14, 1.5, 294, y + 60, "2×2×0.120in RHS\nframe (stile /\njamb / rail)", ha="right")
+    c.lead(1850, -4, X + 90, y + 62, "1/8in HDPE skin (both faces) — held by the channels, felt on their outer legs")
+    c.lead((by0 + by1) / 2, 42, X + 214, y - 12, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", ha="right")
     c.lead(YR - 4, 58, X + 6, y - 12, "9001K936 Al U-channel ½in × ⅜in, 3/16in slot —\ninner leg BONDED to the frame face (DP8010)")
-    X, y, k = 356, 196, 2.5
+    X, y, k = 304, 196, 2.5
     s.title(X + 52, y + 70, "THE FLOATING EDGE (2.5:1)")
     d = s.view(X, y, 105, 62, k, YR - 18, 9, look="aside")
     d.cut(z, keys, fasteners=False)
@@ -614,10 +614,30 @@ def sheet20():
     d.line([YR - t.HP_UCH_LEG, YR], [0, 0], color="#D4A017", lw=2.6, zorder=9)
     web = YR - t.HP_UCH_LEG
     d.dh(web, lo[1], y + 64, whole(lo[1] - web), ref=lo[0])
-    d.dv(X + 110, 0, -t.HP_SKIN_STANDOFF, fmt_stock(t.HP_SKIN_STANDOFF), ref=YR + 14, right=True, perpendicular=False)
+    d.dv(X + 110, 0, -t.HP_SKIN_STANDOFF, r1(t.HP_SKIN_STANDOFF), ref=YR + 14, right=True, perpendicular=False)
     d.lead(YR - 10, -9, X - 6, y + 58, "9001K936 channel", ha="right")
     d.lead(YR - 6, 0, X - 6, y + 34, "DP8010 bond line, inner leg\non the primed frame face", ha="right", color="#8A6A00")
     d.lead(YR - 14, 2, X - 6, y + 10, "2×2 RHS wall", ha="right")
-    d.lead(YR + 16, -5, X + 110, y + 56, "1/8in HDPE skin —\nno fastener\nat its edges")
-    s.notes(N.sheet20())
+    d.lead(YR + 16, -5, X + 92, y - 6, "1/8in HDPE skin —\nno fastener\nat its edges", ha="right")
+    d.lead(YR - 3, t.HP_UCH_T + t.HP_FELT_T / 2 - t.HP_UCH_W, X + 66, y + 58, f"black felt, {fmt_mm(t.HP_FELT_T)} × {r1(t.HP_FELT_W)},\nstuck to the outer leg")
+    k, y = 1 / 22, 180
+    slide = by1 - by0 + 50
+    for X, off, head in ((448, slide, "FITTING, STEPS 1 TO 3"), (516, 0, "STEPS 4 AND 5")):
+        w = (PY - t.HP_JAMB_YD_R) * k
+        over = slide * k if off else 0
+        s.title(X + (w + over) / 2, y + 100, head, fs=8)
+        q = s.view(X, y, w + over, 96, k, t.HP_JAMB_YD_R - over / k, ZS - 14, look="left")
+        q.see(["lf-jamb-far", "lf-pivot", "lf-beam-far", "lf-top", "hb-", "uc-far-int-top", "uc-far-int-bot", "uc-far-int-far", "rib-far-int", *([] if off else ["uc-far-int-near", "Rib rivet"])],
+              fasteners=False, solids=[(K.shift(s.by["sk-far-int"].solid, (0, -off, 0)), "#4A6C8A")])
+        yc, zm = (by0 + by1) / 2, (z0 + z1) / 2
+        if off:
+            for n, a, b in (("1", yc + 130, z1 - 60), ("1", yc + 130, z0 + 60), ("1", by1 - 50, zm + 330), ("2", yc, zm + 330), ("3", by0 - 300, zm + 330)):
+                q.tag(a, b, n)
+            arrow(q, (by0 - 420, zm - 330), (by0 - 90, zm - 330), color="white", lw=2.0)
+        else:
+            q.rect(yc - t.HP_RIB_W / 2, z0, t.HP_RIB_W, rib - z0, fc="none", ec="white", lw=0.8, ls=(0, (3, 2)), zorder=8)
+            for a, b, n in ((by0 + 60, zm + 330, "4"), (yc + 110, D.rib_datum(z0, z1), "5")):
+                q.tag(a, b, n)
+    s.text(496, y - 3, "far interior skin, seen from the room;\nthe numbers are the steps below", fs=6.4, ha="center", color=C_DIM)
+    s.notes(N.sheet20(), N.fitting())
     return s

@@ -3241,7 +3241,11 @@ HP_SKIN_DT         = 30       # design temperature swing (K)
 HP_SKIN_RIVET_P    = 300      # skin → rib rivet pitch (mm)
 HP_RIB_W           = 25.4     # skin rib: 1×1×1/8in Al angle, leg (mm)
 HP_RIB_T           = 3.175    # skin rib wall (mm)
-HP_SKIN_SLOT_L     = 8        # vertical slot length for the skin → rib rivets (mm), Ø3.3 wide
+HP_SKIN_SLOT_L     = 11       # vertical slot length for the skin → rib rivets (mm), Ø3.3 wide
+HP_RIB_TOP_GAP     = 2        # each rib is cut this much shorter than its bay, the gap at the top, so it can grow (mm)
+# Black felt tape on the channel's outer leg: takes up the play round the skin, so it can't rattle (FindTape FELT-065, 3/4in slit in two).
+HP_FELT_T          = 1.5      # felt + adhesive (59 mil)
+HP_FELT_W          = 9.525    # half of 3/4in; the leg is 10.3mm deep inside
 # Edge channel, McMaster 9001K936 (6063, 2026-12-17): its inner leg is BONDED flat on the frame face (DP8010, full
 # length) — a rivet through a leg would sit in the slot the skin slides in, and no tool reaches into a 3/16in slot.
 HP_UCH_W           = 9.525    # 3/8in outside, across the skin
@@ -3267,10 +3271,11 @@ HP_FACE_OPEN_W      = 514      # personnel opening: the drum's 80° passage chor
 HP_FACE_OPEN_Z      = (PANEL_FLOOR_GAP + 430, PANEL_Z_TOP - 430)                                # (647, 1870)
 # Slot strip (hingepanel Sheet 6): 1/8in HDPE on the exterior face over the 15mm between the corner beams / drum cage and the
 # leaf top rail, stile to stile. Three pieces, butted over the jambs (solid steel behind each joint); the center one stands on
-# the roof cap. Each piece grows from a round hole at its middle, the other holes are slots HP_SKIN_SLOT_L long.
+# the roof cap. Each piece grows from a round hole at its middle, the other holes are slots HP_SLOT_STRIP_SLOT_L long.
 HP_SLOT_STRIP_Z     = (LT_CAGE_TOP - 25, PANEL_Z_TOP - HP_EPDM_W - 0.4)                          # (2209, 2261.5) — corner pieces: lap the beam, stop under the top EPDM
 HP_SLOT_STRIP_CAP_Z = LT_CAGE_TOP + BAY_WALL_T + HP_FACE_SKIN_GAP                               # 2238.2 — center piece's bottom, on a sealant bead on the roof cap
 HP_SLOT_STRIP_GAP   = 4        # joint between two pieces, sealed (mm)
+HP_SLOT_STRIP_SLOT_L = 8       # its rivets' slots (mm), Ø3.3 wide
 HP_SLOT_STRIP_RIVET_ZS = (LT_CAGE_TOP - 15, 2257)                                               # row on the beams · row on the top rail
 HP_SLOT_STRIP_YDS   = (((PANEL_CUT_YD + 25 - BRACE_RHS / 2) + BRACE_RHS - 25, HP_JAMB_YD_L + BRACE_RHS / 2 - HP_SLOT_STRIP_GAP / 2),
                        (HP_JAMB_YD_L + BRACE_RHS / 2 + HP_SLOT_STRIP_GAP / 2, HP_JAMB_YD_R + BRACE_RHS / 2 - HP_SLOT_STRIP_GAP / 2),
@@ -3294,7 +3299,7 @@ def hp_slot_strip_low_rivets(y0, y1):
 HP_SLOT_STRIP_RIVET_N = sum((1 if i == 1 else 2) * len(hp_slot_strip_rivets(*p)) for i, p in enumerate(HP_SLOT_STRIP_YDS))   # 35
 assert HP_SLOT_STRIP_RIVET_ZS[1] - LT_RIVET_HOLE / 2 >= HP_TOP_RAIL_Z0 + 2 * LT_FRAME_T - 0.1      # on the rail's flat, past its corner radius
 assert HP_SLOT_STRIP_Z[0] > LT_CAGE_TOP - BRACE_RHS + HP_UCH_H + 5                                # clear of the corner skins' top channel
-assert max(b - a for a, b in HP_SLOT_STRIP_YDS) / 2 * HP_SKIN_CTE * HP_SKIN_DT <= (HP_SKIN_SLOT_L - LT_RIVET_HOLE) / 2   # the slots take the growth
+assert max(b - a for a, b in HP_SLOT_STRIP_YDS) / 2 * HP_SKIN_CTE * HP_SKIN_DT <= (HP_SLOT_STRIP_SLOT_L - LT_RIVET_HOLE) / 2   # the slots take the growth
 BAY_CAP_RIVET_SHIFT = 19    # the first cap rivet beside each front corner post stands this much further along: the post is open-ended, so the rivet bites the rail
 
 
@@ -3311,11 +3316,11 @@ BAY_CAP_W           = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L + 2 * BAY_WALL_T          
 HP_UCH_T           = 2.381    # 3/32in wall
 HP_UCH_SLOT        = HP_UCH_W - 2 * HP_UCH_T                      # 3/16in slot the skin floats in
 HP_UCH_LEG         = HP_UCH_H - HP_UCH_T                          # inside leg depth
-HP_SKIN_STANDOFF   = HP_UCH_T + (HP_UCH_SLOT - PANEL_SKIN_T) / 2  # frame face → skin, skin centered in the slot
-HP_CORNER_X0       = -(HP_SKIN_STANDOFF + PANEL_SKIN_T)             # -6.35 — swinging corner bay: exterior skin's outer face
-HP_CORNER_X1       = BRACE_RHS + HP_SKIN_STANDOFF + PANEL_SKIN_T    # 57.15 — interior skin's outer face
-HP_CORNER_ENV_T    = HP_CORNER_X1 - HP_CORNER_X0                    # 63.5 — swinging corner, skin to skin (PANEL_CORNER_T = the fixed left box + ply)
-assert HP_UCH_SLOT > PANEL_SKIN_T
+HP_SKIN_STANDOFF   = HP_UCH_T + (HP_UCH_SLOT - HP_FELT_T - PANEL_SKIN_T) / 2  # 2.42 — frame face → skin, held toward the bonded leg by the felt
+HP_CORNER_X0       = -(HP_SKIN_STANDOFF + PANEL_SKIN_T)             # -5.6 — swinging corner bay: exterior skin's outer face
+HP_CORNER_X1       = BRACE_RHS + HP_SKIN_STANDOFF + PANEL_SKIN_T    # 56.4 — interior skin's outer face
+HP_CORNER_ENV_T    = HP_CORNER_X1 - HP_CORNER_X0                    # 62.0 — swinging corner, skin to skin (PANEL_CORNER_T = the fixed left box + ply)
+assert HP_UCH_SLOT > PANEL_SKIN_T + HP_FELT_T and HP_FELT_W < HP_UCH_LEG
 LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
 LT_HANDLE_STILE_W   = 38.1   # drum cap-to-cap handle stile section (mm) — 1.500in stock
 LT_HANDLE_STILE_L   = round((DRUM_H_LT - LT_CAP_TOP_T) - (LT_DRUM_Z_BOT + LT_CAP_BOT_T))   # stile cut length, cap inner face → cap inner face (mm)
@@ -3353,8 +3358,9 @@ assert HP_BAND_TAB_ZS[-1] + HP_BAND_TAB_H / 2 < FAN_B_BAND_H_CUT - HP_BAND_CLEAT
 
 
 def hp_skin_gap(span):
-    """End gap (mm) a floating skin edge keeps from the channel web over a span (bay + both slot depths)."""
-    return math.ceil(HP_SKIN_CTE * span * HP_SKIN_DT / 2) + 1
+    """End gap (mm) a floating skin edge keeps from the channel web over a span (bay + both slot depths): its growth and 1mm, but no
+    more than half the slot, so that a shrinking edge stays in as far as a growing one stays off the web."""
+    return min(math.ceil(HP_SKIN_CTE * span * HP_SKIN_DT / 2) + 1, int(HP_UCH_LEG / 2))
 
 # The free edge swings on an arc about the pivot, so in the first ~1° it moves slightly −Yd before it clears the 40mm
 # corner zone in X: HP_CUT_DIP = how far the stile's near face dips toward the fixed left box. The box + ply end

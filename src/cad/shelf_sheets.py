@@ -47,12 +47,12 @@ def sheet1():
     v.text(1480, 160, f"CHEM SHELF\n{fmt_num(t.SHELF_W)}×{fmt_mm(t.SHELF_DEPTH)}\n(deployed)", bold=True, color="#5a4a18", fs=7.5)
     v.text(2330, 468, f"WIDENED NEAR WALKWAY ({fmt_mm(w)})", color=C_DIM, bg=True)
     v.text(1904, 150, "BATTERY\nBANK", fs=6.4, bg=True)
-    v.lead(920, -12, 66, 150, "PINHOLE WALL (Yd=0)", ha="right")
+    v.lead(920, -28, 66, 150, "PINHOLE WALL (Yd=0)", ha="right")
     v.lead(1960, -9, 340, 146, f"EP (high): backing panel and the\n{fmt_mm(t.SHELF_DEPTH)} splash-wall lip beside the shelf")
     v.lead(t.TAP_X, 95, 66, 238, "TAP-01", color=BLUE, ha="right")
     v.lead(1560, D.PIN_Y, 262, 146, "PIANO HINGE on pinhole wall (back edge)", ha="center", color=STEEL)
     v.lead(1880, t.EVAP_D, 318, 253, "EVAP (stow, slides under)", color="#3a5060", bbox=dict(fc="white", ec="none", pad=1))
-    v.dv(x + (2090 - x0) * k, D.FRONT + t.SHELF_LIP_T, w + 10, f"{fmt_mm(round(w + 10 - D.FRONT - t.SHELF_LIP_T))} pass (deployed)", ref=(D.X1, 2085), right=True)
+    v.dv(x + (1120 - x0) * k, D.FRONT + t.SHELF_LIP_T, w + 10, f"{fmt_mm(round(w + 10 - D.FRONT - t.SHELF_LIP_T))} pass (deployed)", ref=(D.X0, 1125), right=True)
     v.dh(D.X0, D.X1, 134, fmt_mm(t.SHELF_W), ref=0, above=False)
     v.dv(56, 0, D.FRONT, f"{fmt_mm(round(D.FRONT))} from the wall", ref=(900, D.X0))
     s.notes(["CHEM SHELF — WALL-HINGED FOLD-DOWN (PLAN):",
@@ -126,7 +126,7 @@ def sheet3():
     v.lead(41, 1200, x + 78, y + 100, "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color=GHOST)
     v.lead(150, 1187, x + 158, y + 178, "SS CHAIN STAY (tension)\ncarries the deployed load;\nslackens when shelf folds up", color=STEEL)
     v.lead(95, D.BOT + 5, R, y + 34, f"SHELF BOARD\n{fmt_mm(t.SHELF_T)} ply, no frame\n(tee-nut attach)", color="#5a4a18")
-    v.lead(D.EYE_Y, D.TOP - 30, R, y + 14, f"M8 eye bolt 4843T13 in an M8 tee-nut,\nthread cut to {fmt_mm(t.SHELF_EYE_CUT_BOARD)}, flush below", color=STEEL)
+    v.lead(D.EYE_Y, D.TOP - 21, R, y + 14, f"M8 eye bolt 4843T13 in an M8 tee-nut,\nthread cut to {fmt_mm(t.SHELF_EYE_CUT_BOARD)}, flush below", color=STEEL)
     v.dv(R + 6, t.SHELF_H, D.STAY_Z, f"{fmt_mm(STAY_RISE)} — chain anchor above the hinge line", ref=(D.FRONT, 60))
     k, x, y = 2, 378, 92
     z0 = 996
@@ -250,7 +250,7 @@ def sheet5():
     b = strip(y, D.HB_Z - 4, 68, f"HINGE-BACKING PLATE — {fmt_in(D.BT)}; {D.HINGE_N}× TAPPED M8, {D.HINGE_N}× {fmt_dia(D.RELIEF)} thru")
     b.see(["backing"], fasteners=False, mono=True)
     b.see(["weld-hinge-1", "weld-hinge-2"], fasteners=False)
-    b.lead(t.SHELF_FLATS_X[1], D.HB_Z + D.HB_H + 1, x + 200, y + 50, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom, on each wall flat (2)", color=S.WELD)
+    b.lead(t.SHELF_FLATS_X[0], D.HB_Z + D.HB_H + 1, x + 190, y + 50, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom, on each wall flat (2)", color=S.WELD)
     for q in D.XS:
         b.thread_end(q, D.M8_Z, 8)
     chain(b, y, D.HB_Z, D.M8_Z, fmt_mm(t.SHELF_W))

@@ -2066,7 +2066,7 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Changes if yes:** Film Plane Sheet F11, the walkway sheets that draw the same corner plate, the report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/120-carriage-seat.png`
 - **Now:** built as option A, 2026-12-27, at both walls. The seat reaches 22mm from the rail's centerline on the carriage's side and 30mm on the other. The weld under it is 52mm long in place of 60mm. Sheet F11 says to keep the carriage's side clear. Film check, 39 poses: the plate no longer meets the seat in any of them, and nothing else changed.
-- **Found on the way, not changed:** Sheet F11 asks for a 6mm fillet all round on this plate; the walkway's weld list (WW9) says 5mm. The 6mm on the drawing is the safe one to weld to.
+- **The welds on this plate:** Sheet F11 said 6mm all round, the walkway's weld list (WW9) 5mm. They are the same weld, so both now say 6mm. Two more faults came out with it. "All round" can't be done: the rail and the beam lie on the seats, so nothing is welded on top (E46). And the 3D left out the weld up the walkway cleat's upstand, which the weld list asks for. It is needed: without it the beam's seat would hold only 1.4 times its load at the weld's breaking strength; with it, over 11 times.
 
 ### 121. Four side steps in the corridor
 
@@ -2129,7 +2129,11 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 | DV-01, recycle side | not in place: it meets the valve's handle | the handle | take the handle off, cut the riser |
 | Tank ACC-01, both ports | not in place: each meets a side board | side boards; a frame upright by the outlet | inlet: open the hose clamp at P-01 and take the tank off with the elbow on it; outlet: cut the pipe below it |
 
-- **So the order matters.** Screw the caps' elbows in before the upper tote goes on, which is the build order already. Screw the elbows into DV-01 and ACC-01 on the bench, turned to their final direction, then mount the valve and the tank. Glue the pipes in last. Not checked: the path of the tank and valve into place with the elbows on them.
+- **So the order matters.** Screw the caps' elbows in before the upper tote goes on, which is the build order already. Screw the elbows into DV-01 and ACC-01 on the bench, turned to their final direction, then mount the valve and the tank. Glue the pipes in last.
+- **Can they go into place with the elbows on?** Searched on the real parts, sliding only, with every pipe still off:
+    - **Valve DV-01: yes.** It comes straight down from above, 266mm clear, before the check valve and the merge tee are fitted.
+    - **Tank ACC-01 with both elbows: no.** The two elbows stand 256mm across and the side boards are 234mm apart. Each elbow ends up in its board's pipe notch, so the tank can't slide in from the corridor.
+    - **What works:** fit the far side board after the tank. The tank then goes in with both elbows on: from the corridor, 14mm to the far side, then back. With only one elbow on, it goes in past both boards. If A is agreed, the far board becomes the last of the two to go on, and the build notes must say so.
 - **Undoing one:** once its pipes are glued in, no elbow can turn a full circle. The caps' stop after 10 to 60° at the cap itself or the tote's breather. Only the tank's inlet comes apart without cutting. The same is true of the adapters drawn today, so A makes it no worse. There is straight pipe to cut and join with a coupling (about $1) at F3, DV-01's riser, the tank's outlet and both draw caps. On the two inflow caps and DV-01's waste side the elbows stand hub to hub or nearly so, and a cut there costs one or two new elbows.
 - **Cost:** a few dollars; both parts need a price. One shop lists the 410-005 as "furniture grade, not meant for plumbing" while also calling it NSF approved, so ask before buying.
 - **Sources:** [Spears 410-005 sheet](https://static.raptorsupplies.com/catalog/product/datasheet/spears-valves-410-005.pdf), [Spears 407-005 sheet](https://static.raptorsupplies.com/catalog/product/datasheet/spears-valves-407-005.pdf), [shop page of the 410-005](https://www.pvcfittingsonline.com/410-005-1-2-schedule-40-pvc-90-street-ell.html)
@@ -2230,7 +2234,7 @@ The fixes belong on `tidy-up`.
 | E43 | Film Plane E1 to E3 (`generate_film_plane_mechanism.py:112`, `:133`) | Use the untrimmed right rail (X4649, now 4624); E3 centers the pinhole at half height instead of 1,253.5mm |
 | E44 | Film Plane E2, E5, E7 (`:679`, `:1518`, `:1659`) | 5,893mm labeled WIDTH (it is the length); subtitle says "spin bearing"; the left rail is captioned from the cargo-door side but drawn from the film side |
 | E45 | Film Plane E9 and the magnet layout | The first top magnet is 19mm in on one and 42mm in on the other |
-| E46 | Film Plane F9, F11 | F11 calls a 6mm fillet all round that would foul the rail and beam (F10 says none on top); F9's bottom fillet has no ledge to sit on |
+| E46 | Film Plane F9, F11 | F11 called a 6mm fillet all round that would foul the rail and beam (F10 says none on top): fixed 2026-12-27; F9's bottom fillet has no ledge to sit on |
 | E47 | Support Detail Sheets 1 and 3 (`generate_support_detail.py`) | **Holes marked from Sheet 3 land on the wrong side:** the two near boards are titled as seen from the corridor but drawn mirrored |
 | E48 | Plywood Cut Sheet 2 | **Windows cut in the wrong place:** pieces laid at 90° have their windows mirrored instead of turned (near-lower and near-upper boards) |
 | E49 | Right walkway | The cleat screw heads (Z115 to 119) sit inside the grating, and the near end beam cuts into its wall-cleat plate |

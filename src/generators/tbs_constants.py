@@ -2456,6 +2456,8 @@ FP_BR_PLATE_BOLT_DROP = 55   # low wall-bolt row below the walkway arm top (mm) 
 FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height above its seat (mm, whole — 0.4 under the 1in beam's top)
 FP_BR_RAIL_SEAT_T = 1/2 * 25.4   # ½in plate · BR film-rail seat block; its TOP is the rail datum (rail box bottom), so the plate grows downward
 FP_BR_BEAM_SEAT_T = 1/2 * 25.4   # ½in plate · walkway-beam seat (the L cleat's shelf); its top is RWK_ARM_BOT
+FP_BR_SEAT_D = 55   # both seats' projection off the corner plate (mm)
+FP_BR_SEAT_FILLET = 6   # fillet leg (mm) of both seats on the corner plate (WW9) — under each and up its open ends, incl. the full upstand; nothing on top, where the beam and the rail lie
 
 # Equipment-panel support frame — the wet-end panel is pushed back to butt the
 # film-plane (-X) face of the MIDDLE corridor upright station, which is extended

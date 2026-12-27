@@ -554,7 +554,7 @@ practical fillets for the plate thickness.
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm on 3 sides, 3mm bevel flush on the tray side | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
 | WW8 | Wall cleat — back-plate + shelf | 5mm | along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7) |
-| WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
+| WW9 | Combined corner plate — walkway beam seat + upstand, and the BR film-rail seat | 6mm | under each seat and up its open ends, the full height of the upstand; none on top, where the beam and the rail lie. Beam seat: 1612 N at mid-seat → 108 N/mm, SF 11.3. Film-plane Sheet F11 |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
 | WW11 | Deck end seat → end floor-leg arm tip / inner long beam side; deck seat → near cantilever arm, beside the pipe opening | 5mm | all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9) |
 | CJ/W (IBC-owned) | Half-lap seat + arm end-plate welds | 5mm | IBC-frame schedule — cross-ref, not scheduled here |

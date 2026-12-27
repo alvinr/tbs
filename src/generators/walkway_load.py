@@ -271,11 +271,15 @@ def floor_leg_check():
 
 
 # ── 10. Combined corner plate (shared walkway beam + film rail) ──────────────
-def corner_plate_check():
+def _corner_reaction():
     # The RWK closed rectangle sheds its deck load to 4 corners + 2 mid-span arms. A conservative
     # corner reaction = a person (300 lbf) standing at a corner + the corner's share of the deck.
     deck_uniform = LL * k.WALKWAY_RIGHT_W * k.C_WID  # N (whole deck)
-    r_corner = P_CONC + deck_uniform / 6.0            # person + 1/6 of the deck (4 corners + 2 arms)
+    return P_CONC + deck_uniform / 6.0            # person + 1/6 of the deck (4 corners + 2 arms)
+
+
+def corner_plate_check():
+    r_corner = _corner_reaction()
     # combined corner plate on 4× M12 to the wall: bolt shear governs; group cap is huge.
     bolt_cap = 4 * 0.6 * FUB_88 * AS_M12
     sf = bolt_cap / r_corner
@@ -422,6 +426,18 @@ def _moment_weld(m_nm, depth_mm, weld_len_mm, leg):
     return dem, cap, cap / dem
 
 
+def _beam_seat_weld():
+    """WW9: the walkway-beam cleat on the corner plate as a line weld — its underside plus the outboard end, seat to
+    upstand top. Corner reaction at mid-seat, elastic. Returns (reaction N, demand N/mm, SF)."""
+    r = _corner_reaction()
+    b = k.RWK_X_R + k.RWK_UPSTAND_T - (k.RAIL_X_R + k.FP_CORNER_SEAT_PLATE_W / 2 - k.FP_BR_PLATE_W)
+    v = k.FP_BR_BEAM_SEAT_T + k.FP_BR_CLEAT_UP_H
+    zc = v * v / 2 / (b + v)
+    i = b * zc**2 + v**3 / 12 + v * (v / 2 - zc)**2
+    dem = math.hypot(r * k.FP_BR_SEAT_D / 2 * (v - zc) / i, r / (b + v))
+    return r, dem, _fillet_cap_permm(k.FP_BR_SEAT_FILLET) / dem
+
+
 def weld_rows():
     """(mark, joint, leg, note-with-SF). Governing throats load-checked; the rest AWS D1.1 minimums."""
     # WW1 std bracket ARM(2×1)→leg: root moment 400 N·m over the tube depth 25.4, top weld 50.8 long.
@@ -434,6 +450,7 @@ def weld_rows():
     d6, c6, sf6 = _moment_weld(m_fl, k.WALKWAY_BRACKET_ARM_H, k.LEFT_WK_CANT_ARM_W_WIDE, 5)
     # WW7 floor-leg post→foot: same base moment over the 50.8 post depth, top weld 50.8 long.
     d7, c7, sf7 = _moment_weld(m_fl, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST, 5)
+    ww9 = _beam_seat_weld()
     return [
         ("WW1", f"Std bracket 2×1 arm → {fmt_in(k.WALKWAY_BRACKET_T)} leg (GOVERNING)", "5mm all-round",
          f"root M {P_CONC*k.WALKWAY_ARM_REACH/1e3:.0f} N·m → {d1:.0f} N/mm vs {c1:.0f} N/mm, SF {sf1:.1f}"),
@@ -447,7 +464,8 @@ def weld_rows():
         ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm on 3 sides, 3mm bevel flush on the tray side",
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
         ("WW8", "Wall cleat — back-plate + shelf", "5mm", "along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7)"),
-        ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
+        ("WW9", "Combined corner plate — walkway beam seat + upstand, and the BR film-rail seat", f"{k.FP_BR_SEAT_FILLET}mm",
+         f"under each seat and up its open ends, the full height of the upstand; none on top, where the beam and the rail lie. Beam seat: {ww9[0]:.0f} N at mid-seat → {ww9[1]:.0f} N/mm, SF {ww9[2]:.1f}. Film-plane Sheet F11"),
         ("WW10", f"Cranked inner long beam — {k.RWK_CRANK_MITER_DEG:g}° miter butt joints at the 4 bends (right walkway)",
          "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),
         ("WW11", "Deck end seat → end floor-leg arm tip / inner long beam side; deck seat → near cantilever arm, beside the pipe opening", "5mm", "all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9)"),

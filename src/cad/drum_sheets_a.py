@@ -204,7 +204,7 @@ def sheet4(parts, js):
     a.dv(100, ri, H, f"{fmt_stock(TT)} CAP", perpendicular=True)
     xr = D.CR - t.LT_RIM_LEG / 2
     a.dh(xr, D.CR, a.y + (H - 38 - a.z0) * 2.5, r1(t.LT_RIM_LEG / 2), above=False, ref=(H - 15, H - 33))
-    a.dv(136, H - cap.grip, H, f"{r1(cap.grip)} GRIP", lbl_bg=True)
+    a.dv(136, H - cap.grip, H, f"{r1(cap.grip)} GRIP", shift=24)
     a.lead(D.CR - 5.4, zr, 98, 290, f"SS {fmt_in(t.LT_RIVET_D)} BLIND RIVET\n(radial, low-profile head)\nthrough shell + lip · ~{fmt_mm(t.LT_RIVET_PITCH)}\ncircumferential pitch", ha="right")
     a.lead(D.CR - 2, ri - 23, 98, 250, f"RIM ANGLE {fmt_shape(t.LT_RIM_LEG, t.LT_RIM_LEG, t.LT_RIM_T)},\nrolled to R{fmt_num(D.CR)}\n6061-T6 Al — UNDER the cap,\nlip toward the drum interior", ha="right")
     a.lead(xr - 2, H - cap.grip - 1, 98, 322, f"FLAT LEG → CAP rivet ({r1(cap.grip)} grip)\n(SS blind, {D.RIM_RIVETS} per cap, ≤{fmt_mm(t.LT_RIM_RIVET_PITCH)} apart)", ha="right", color=C_DIM)

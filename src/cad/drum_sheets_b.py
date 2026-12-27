@@ -354,7 +354,7 @@ def sheet11(parts, js):
     b = s.view(382, 170, 70, 225, 1 / 2, c - 90, zc - 225, title="VIEW B — HANDLE ARRANGEMENT  (section on the stile · 1:2)")
     b.cut(0, only=("stile", "handle"))
     b.dv(372, lo[2], hi[2], f"{fmt_stock(HL)} HANDLE", ref=hi[0])
-    b.dh(lo[0], hi[0], 186, f"{fmt_stock(t.HP_PULL_HANDLE_STANDOFF)} STANDOFF", above=False, ref=(zc - 90, lo[2]), lbl_bg=True)
+    b.dh(lo[0], hi[0], 186, f"{fmt_stock(t.HP_PULL_HANDLE_STANDOFF)} STANDOFF", above=False, ref=(zc - 90, lo[2]), shift=-8)
     b.lead(lo[0] + 6, zc + 60, 462, 330, f"McMaster 1871A65 — Ø{fmt_in(t.HP_PULL_HANDLE_BAR_D)} bent\nrod, flat end tabs; 4× M6 × {fmt_mm(t.HP_PULL_HANDLE_SCREW_L)}\nscrews (2 per tab) into RIVET-NUTS\nin the 0.120in RHS wall")
     zt = zc + HL / 2 - t.HP_PULL_HANDLE_FOOT_H / 2
     d = s.view(462, 210, 78, 84, 1.5, c - S / 2 - 22, zt - 28, title="VIEW C — TAB + RIVET-NUTS  (3:2)")

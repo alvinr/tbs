@@ -178,6 +178,16 @@ def fitting_spacing(runs, tees, cvs, tol=0.5):
     return sorted(out)
 
 
+def _ring(c, d, r, n=36):
+    """n points on the circle of radius r round c, square to the unit vector d."""
+    k = min(range(3), key=lambda i: abs(d[i]))
+    u = [(i == k) - d[k] * d[i] for i in range(3)]
+    s = math.hypot(*u)
+    u = [v / s for v in u]
+    w = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]]
+    return [[c[i] + r * (math.cos(a) * u[i] + math.sin(a) * w[i]) for i in range(3)] for a in (2 * math.pi * j / n for j in range(n))]
+
+
 def ply_penetrations(segs, plies, bite=1.0):
     """Pipes that enter a plywood part.  A pipe may pass THROUGH a ply panel only along its thin axis
     and only through a drilled hole at least as big as the pipe; any other overlap (no hole, an
@@ -206,6 +216,12 @@ def ply_penetrations(segs, plies, bite=1.0):
                         inside &= lo[i] - (r - bite) < q[i] < hi[i] + (r - bite)
                 if not inside:
                     continue
+                if hax and max(map(abs, dirv)) < 0.99:   # on the slant the box above is too wide: test the wall itself
+                    i0, i1 = PLANE[hax]
+                    wall = [w for w in _ring(q, dirv, r - bite) if all(lo[i] < w[i] < hi[i] for i in range(3))]
+                    if all(any(a0 <= w[i0] <= a1 and b0 <= w[i1] <= b1 for a0, a1, b0, b1 in cuts)
+                           or any(math.hypot(w[i0] - ha, w[i1] - hb) <= hr for ha, hb, hr in holes) for w in wall):
+                        continue
                 if hax and cuts:                       # inside a routed cutout / edge notch: no ply there
                     i0, i1 = PLANE[hax]
                     sp = [(q[i], q[i]) if abs(dirv[i]) > 0.99 else (q[i] - r + 0.5, q[i] + r - 0.5) for i in (i0, i1)]

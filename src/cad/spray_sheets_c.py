@@ -249,7 +249,7 @@ def sheet4():
     a.dv(x + 122, 0, e, f"Z{e:.1f}", ref=T.YG + 6, right=True)
     a.dv(x + 146, 0, 20, "20mm", right=True)
     a.lead(T.YN + 1, 55, x + 26, y + 72, "NEAR RIM")
-    a.lead(t.PROC_TRAY_PICKUP_YD, 5, x + 26, y + 58, "foot valve center, Yd104", color=WATER)
+    a.lead(t.PROC_TRAY_PICKUP_YD, 5, x + 26, y + 58, f"foot valve center, Yd{t.PROC_TRAY_PICKUP_YD}", color=WATER)
     x = 296
     b = s.view(x, y, 236, 50, 1, T.WX - 118, -8, None, look="far")
     s.title(x + 118, y + 66, "THE WELL ALONG THE GUTTER, TRUE SCALE (1:1)")

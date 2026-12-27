@@ -428,8 +428,9 @@ if both_flags:
     note_col = C_BLOCK
     note_bg  = "#FFF0F0"
 else:
-    note = ("All equipment clears the optical cone in both plan and elevation.  "
-            f"End zones X=0–{ZONE_L_END}mm and X={ZONE_R_START}–{C_LEN}mm are provably shadow-free.")
+    note = ("With the film racked back, all equipment clears the optical cone in both plan and elevation.  "
+            f"End zones X=0–{ZONE_L_END}mm and X={ZONE_R_START}–{C_LEN}mm are provably shadow-free.\n"
+            f"With the film fully forward (Yd={FP_FLAT_MIN}mm) the recycled-water pipe below the pinhole shades 0.1% of the picture.")
     note_col = C_CLEAR
     note_bg  = "#F0FFF0"
 

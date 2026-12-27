@@ -210,7 +210,7 @@ def floor_plan():
 # what the clearance sheet checks: name on the drawing → how its parts' keys start
 ITEMS = {"Light trap drum": ("Light Trap/",), "Hinged panel, pivot": ("Pivot Axle/", "Light Seal/"), "Electrical panel": ("Electrical/EP plywood", "Electrical/EP access", "Electrical/Plywood side", "Electrical/MPPT", "Electrical/Cct E Inverter"), "Battery bank": ("Electrical/Battery 1", "Electrical/Battery 2", "Electrical/Battery shelf"), "Chemistry prep shelf": ("Shelf/",),
          "Evap duct box": ("Evap Cooler/Cooler b",), "Filter panel": ("Plumbing Panel/Filter", "Plumbing Panel/Wall", "Plumbing Panel/Pump P-04"), "Pump manifold": ("Plumbing Panel/Pump P-01", "Plumbing Panel/Pump P-02", "Plumbing Panel/Pump P-03", "Plumbing Panel/Pump P-05", "Plumbing Panel/Pump-mount", "Plumbing Panel/Rear"), "Blue IBC #1 over\nBrown IBC": ("IBC Stack/IBC Blue #1", "IBC Stack/IBC Brown"),
-         "Blue IBC #2 over\nWaste IBC-4": ("IBC Stack/IBC Blue #2", "IBC Stack/IBC Waste"), "IBC frame + bars": ("IBC Rack/",), "Processing tray": ("Processing Tray/",), "Walkways": ("Walkways/",), "Spray bar, pole off": ("Spray Bar/",)}
+         "Blue IBC #2 over\nWaste IBC-4": ("IBC Stack/IBC Blue #2", "IBC Stack/IBC Waste"), "Recycled-water pipe, ACC-02 to BV-05": ("Plumbing Panel/ACC-02 -> BV-05",), "IBC frame + bars": ("IBC Rack/",), "Processing tray": ("Processing Tray/",), "Walkways": ("Walkways/",), "Spray bar, pole off": ("Spray Bar/",)}
 WASH = ("Telescoping pool pole", "Pole T-handle", "Spray-bar supply hose", "Feed hose", "Hose cable tie")            # up in the light only while washing
 
 
@@ -348,7 +348,7 @@ def sight():
     s.text(ex + 1280 * k, ey + 2640 * k + 4.6, f"Cone spread in HEIGHT — Pinhole at H={fmt_num(t.PH_H)}mm", ha="center", fs=6.4, color=C_DIM)
     tx = 330
     s.text(tx, ey + 158, "CLEARANCE, tested on the parts as drawn", bold=True, fs=8)
-    low = s.table(tx, ey + 148, (0, 58, 116, 158), ("Item", "Where", "Film racked back", "Film at any depth"), [(n.replace("\n", " "), f"X={where[n][0][0]:.0f} to {fmt_mm(round(where[n][1][0]))}, Z to {fmt_mm(round(where[n][1][2]))}", "CLEAR" if not hit[n] else "IN CONE", "CLEAR" if not near[n] else "ARM LAID BY, note 2" if n.startswith("Spray bar") else "IN LIGHT") for n in ITEMS], w=205, pitch=6.2)
+    low = s.table(tx, ey + 148, (0, 64, 118, 154), ("Item", "Where", "Film racked back", "Film at any depth"), [(n.replace("\n", " "), f"X={where[n][0][0]:.0f} to {fmt_mm(round(where[n][1][0]))}, Z to {fmt_mm(round(where[n][1][2]))}", "CLEAR" if not hit[n] else "IN CONE", "CLEAR" if not near[n] else "ARM LAID BY, note 2" if n.startswith("Spray bar") else "0.1%, fully forward only, note 1" if n.startswith("Recycled") else "IN LIGHT") for n in ITEMS], w=205, pitch=6.2)
     s.text(tx, low - 6, "GREEN border = equipment clear of optical cone\nRED border = equipment inside optical cone (shadow risk)", fs=6.6, color="#1A1A1A")
     rest = in_cone([p for p in parts if not p.key.startswith(("Film Plane/", "Pinhole/", "c-"))])
     late = {p.name for p in in_light([p for p in parts if not p.key.startswith(("Film Plane/", "Pinhole/", "c-", "Spray Bar/"))])} - {"ACC-02 -> BV-05 (recycled spray)"}
@@ -357,7 +357,7 @@ def sight():
     clear = not rest and not any(hit.values())
     if not clear:
         print("in the image cone:", {n: [p.name for p in q][:4] for n, q in (hit | {"any": rest}).items() if q})
-    s.text(tx, low - 16, ("All equipment clears the optical cone in both plan and elevation.\n" if clear else "Items marked IN CONE reach into the image cone.\n") + f"End zones X=0–{fmt_mm(t.ZONE_L_END)} and X={t.ZONE_R_START}–{fmt_mm(L)} are provably shadow-free.", fs=7, bold=True, color=GREEN if clear else RED)
+    s.text(tx, low - 16, ("With the film racked back, all equipment clears the optical cone in both\nplan and elevation. " if clear else "Items marked IN CONE reach into the image cone.\n") + f"End zones X=0–{fmt_mm(t.ZONE_L_END)} and X={t.ZONE_R_START}–{fmt_mm(L)} are provably shadow-free.", fs=7, bold=True, color=GREEN if clear else RED)
     s.text(tx, low - 25, NOTE_1, fs=6.4, color=C_DIM)
     s.text(tx, low - 39, "2. The spray bar's pole, arm and supply hose are laid by before the film comes forward, so they are not tested.\n    The film plane is tested against its own envelope in the film-plane report.", fs=6.4, color=C_DIM)
     return s

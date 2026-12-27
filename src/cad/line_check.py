@@ -8,6 +8,7 @@
     ELBOW    a straight is too short for the real elbows at its two ends: their hubs would overlap
     BEND     a cable or hose bends tighter than it may
     SLANT    a rigid pipe runs neither along an axis nor at 45°
+    HUB      the hub of a 90° elbow, 31.8mm long and wider than its pipe, stands in something the pipe itself clears
     TEE      a line meets a tee off its three ports, or with its elbow inside the socket
     VALVE    a one-way valve is not on a straight pipe, or runs into the elbow or tee beside it
     CLIP     a pipe or cable clip has no line through its middle
@@ -35,34 +36,33 @@ SPAN, GAP, SLACK = 500.0, 10.0, 0.98                          # mm · mm · a le
 RIGID = re.compile(r"^pvc")
 CLIPS = re.compile(r"^(pipe|conduit)-support-clips")
 KNOWN = [       # (kind, line or clip, reason)
+    ("HUB", r" flex jumper$| jumper, ", "the hose starts at the hub's face, 3 to 5mm further along than drawn"),
     ("BEND", r"^Circuit A \(exhaust fan\)|^Circuit [AD] return|^Circuit F feed", "a side step of 7 to 10mm drawn with square corners; the cable takes it as a slant"),
     ("BEND", r"^Evap Flex Duct", "0.9 of its diameter, in the 178mm between the cooler's stub and the wall; no least radius published for it"),
     ("SPAN", r"-> IBC-. top cap|-> draw tee|-> BV-1[45] ->", "a pipe over a tote, from its cap to the first clip: left as it is on 2026-12-11"),
     ("SPAN", r"^PV cable", "the solar panels' loose cables, on the ground and up the outside wall to their plugs; unplugged for travel"),
     ("SPAN", r"^Evap Flex Duct", "the cooler's loose duct outside; taken off for travel"),
 ]
-SHORT = [       # (line, its straights too short for the real elbows at their ends): decision 109
-    ("Blue supply trunk -> spray bar / TAP-01 (off-panel)", (1,)),
-    ("Blue trunk: corridor -> ribbon -> outside-rim strip", (1, 4)),
-    ("DV-01 recycle -> IBC-3 top cap", (2, 7, 8, 9)),
-    ("DV-02 feed -> F1 (recycle)", (3,)),
-    ("DV-02 waste -> IBC-4", (2, 4)),
-    ("F3 -> SV-01 (wall-mounted drop)", (1, 2)),
-    ("Filter F3 out port (1/2in)", (1,)),
-    ("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", (3, 8)),
-    ("IBC-4 dip tube -> BV-15 -> P-03", (9,)),
-    ("P-01 -> ACC-01 (in)", (3,)),
-    ("P-03 -> X4 end-wall port", (3,)),
-    ("P-05 -> X3 end-wall port", (2, 3)),
-    ("SV-01 -> DV-01 (single filtered line)", (5,)),
-    ("Tray sump -> P-04 suction", (2, 5)),
-    ("Waste merge -> IBC-4 top cap", (4, 5, 6)),
-    ("X1 fill -> IBC-1 top cap", (4, 6)),
-]
 WAITING = [     # real faults, not yet decided: printed on every run
-    *(("ELBOW", rf"^{re.escape(line)}, straight ({'|'.join(map(str, legs))})$", "decision 109: real elbows are longer than drawn") for line, legs in SHORT),
-    ("TEE", r"^Draw tee -> P-01 suction, Blue draw tee$", "decision 109: real elbows are longer than drawn"),
+    ("ELBOW", r"^P-03 -> X4 end-wall port, straight 3$|^X1 fill -> IBC-1 top cap, straight 2$|^DV-01 recycle -> IBC-3 top cap, straight 2$|^DV-02 waste -> IBC-4, straight 2$", "decision 121"),
+    ("HUB", r"^P-03 -> X4 end-wall port, Rear panel", "decision 121"),
+    ("ELBOW", r"^SV-01 -> DV-01 \(single filtered line\), straight 5$|^DV-02 waste -> IBC-4, straight 4$|^DV-02 feed -> F1 \(recycle\), straight 3$|^F3 -> SV-01 \(wall-mounted drop\), straight 2$", "decision 122"),
+    ("HUB", r"^DV-02 waste -> IBC-4, SV-01 -> DV-01|^SV-01 -> DV-01 .*, Skid pipe P-clip", "decision 122"),
+    ("ELBOW", r"^Filter F3 out port \(1/2in\), straight 1$|^P-01 -> ACC-01 \(in\), straight 3$|^Blue supply trunk -> spray bar / TAP-01 \(off-panel\), straight 1$"
+              r"|^DV-01 recycle -> IBC-3 top cap, straight 9$|^Waste merge -> IBC-4 top cap, straight 6$", "decision 123"),
+    ("HUB", r", (Filter F3 (cap|out port)|ACC-01 (in|out) port|3W-DV-01 (waste|recycle) male adapter .*|.*bushing \(2in MNPT x 1/2in FNPT\))$", "decision 123"),
+    ("HUB", r", (Right deck, near|End beam, near|BV-12 \(IBC-1 draw\)|Riser P-clip \(near-upper\)|Horizontal P-clip \(near-upper\)|Blue trunk rear-panel P-clip)$", "decision 124"),
 ]
+
+
+def beyond(end, prev):
+    """How far the hub of the real elbow whose socket holds this end of a pipe reaches along the pipe; 0 where no such elbow stands there."""
+    for c, kind in cp.REAL_FITTINGS.items():
+        size, d = cp.FITTING[kind][0], math.dist(c, end)
+        j, h = ((size["J1"], size["H1"]) if kind == "street" else (size["J"], size["H"]))
+        if abs(d - j) < 0.1 and dot(unit(sub(prev, end)), unit(sub(end, c))) > 0.999:
+            return h - j
+    return 0
 
 
 def corners(line):
@@ -81,14 +81,15 @@ def corners(line):
     v = keep + v[-1:]
     a = [0, *(turn(*v[i - 1:i + 2]) for i in range(1, len(v) - 1)), 0]
     hub = t.PVC40_EL90_H["1/2"] if line.fitting == "elbow-half" else 0
-    return v, [hub if hub and q > PIPE_LEAN else (line.bend or line.od) * math.tan(q / 2) for q in a], a
+    a_end = [beyond(v[0], v[1]), beyond(v[-1], v[-2])] if hub else [0, 0]
+    return v, [a_end[0] if i == 0 else a_end[1] if i == len(a) - 1 else hub if hub and q > PIPE_LEAN else (line.bend or line.od) * math.tan(q / 2) for i, q in enumerate(a)], a
 
 
-def bends(line):
+def bends(line, more):
     v, take, turn = corners(line)
     rigid = RIGID.search(line.reg)
     for i in range(1, len(v)):
-        room, need = math.dist(v[i], v[i - 1]), take[i - 1] + take[i]
+        room, need = math.dist(v[i], v[i - 1]) + more.get((id(line), i), 0), take[i - 1] + take[i]
         if rigid and room < SLACK * need:
             yield "ELBOW", line.name, f"straight {i}", f"{room:.0f}mm between corners, its elbows take {need:.0f}mm"
         d = sorted(abs(q) for q in unit(sub(v[i], v[i - 1])))
@@ -98,6 +99,40 @@ def bends(line):
     for kind, _, at, _, _, *radius in (q for q in line.pieces() if q[0] == "bend" and not rigid):
         if radius[0] < 0.99 * least:
             yield kind.upper(), line.name, "", f"{radius[0]:.1f}mm radius at ({', '.join(f'{c:.0f}' for c in at)}), least {least:.1f}mm"
+
+
+def on_through(lines):
+    """Where one line goes on straight under the next one's name: → {(line, its straight there): the length the other adds}."""
+    ends, more = [(q, corners(q)[0]) for q in lines if RIGID.search(q.reg)], {}
+    for a, va in ends:
+        for b, vb in ends:
+            if a is not b and a.od == b.od and math.dist(va[-1], vb[0]) < 0.1 and dot(unit(sub(va[-1], va[-2])), unit(sub(vb[1], vb[0]))) > 0.999:
+                more[id(a), len(va) - 1], more[id(b), 1] = math.dist(*vb[:2]), math.dist(*va[-2:])
+    return more
+
+
+def hubs(lines, solids, more):
+    """The hubs of the 90° elbows, each in what it stands in: a part with a depth of more than 0.4mm all three ways."""
+    names = {q.name for q in lines if any(k == id(q) for k, _ in more)}
+    for line in lines:
+        if line.fitting != "elbow-half":
+            continue
+        v, _, turn = corners(line)
+        joined = [i for i in (1, len(v) - 1) if (id(line), i) in more]
+        for i in range(1, len(v) - 1):
+            if turn[i] < 1.4:
+                continue
+            worst = {}
+            for w in (v[i - 1], v[i + 1]):
+                hub = K.rod(v[i], unit(sub(w, v[i])), t.PVC90_SOCKET["M"] / 2, t.PVC90_SOCKET["H"])
+                lo, hi = K.bounds(hub)
+                for p, (a, b) in solids:
+                    if p.line is not line and all(a[k] < hi[k] - 0.4 and b[k] > lo[k] + 0.4 for k in range(3)):
+                        deep = max((min(q - o for o, q in zip(*c)) for c in K.shared(hub, p.solid)), default=0)
+                        worst[p.name] = max(deep, worst.get(p.name, 0))
+            for name, deep in worst.items():
+                if deep > 0.4 and not (name in names and {i, i + 1} & set(joined)):
+                    yield "HUB", line.name, name, f"{deep:.1f}mm into it, elbow at ({', '.join(f'{c:.0f}' for c in v[i])})"
 
 
 def tee_at(p, tees):
@@ -199,12 +234,13 @@ def everything():
 
 
 def faults(parts, lines, tees, valves):
-    legs = straights(lines)
-    out = [q for line in lines for q in (*bends(line), *at_tees(line, tees))]
+    legs, more = straights(lines), on_through(lines)
+    out = [q for line in lines for q in (*bends(line, more), *at_tees(line, tees))]
     out += at_valves(lines, tees, valves)
     out += [("CLIP", p.name, "", "no line through its middle, at ({:.0f}, {:.0f}, {:.0f})".format(*((a + b) / 2 for a, b in zip(*K.bounds(p.solid))))) for p in parts if CLIPS.search(p.reg) and not held(p, legs)]
     solids = [(p.solid, K.bounds(p.solid)) for p in parts if not p.line and not NO_MATERIAL.search(p.name) and "stripe" not in p.name and "jumper" not in p.name]
-    return out + list(spans(legs, solids))
+    whole = [(p, K.bounds(p.solid)) for p in parts if not NO_MATERIAL.search(p.name) and "stripe" not in p.name]
+    return out + list(spans(legs, solids)) + list(hubs(lines, whole, more))
 
 
 def why(row, table):

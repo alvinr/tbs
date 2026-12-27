@@ -2109,6 +2109,7 @@ TEE40_HALF = {"HALF": 31.75, "H": 31.75, "D_SOCK": 27.4, "D_BODY": 25.4}
 PVC40_EL90_G = {"1/2": 12.7, "1": 17.5}
 # ... and center to hub end (Charlotte H: 1/2in 406-005 1-1/4in, 1in 406-010 1-19/32in): sets how close a fitting can sit to it.
 PVC40_EL90_H = {"1/2": 31.8, "1": 40.5}
+PVC40_EL90_PAIR = math.ceil(2 * PVC40_EL90_H["1/2"])      # 64 — least distance between two 1/2in elbows' corners: their hubs just meet (mm)
 # McMaster vibration-damping loop clamps, 304 SS + EPDM cushion (eng-specs/3225T27, 3225T34, 3225T251 ...pdf). Labeled:
 # ID, loop outside height H (the loop wall = (H - ID) / 2), overall length L, band width W, band thickness T, mounting hole
 # Ø and its distance from the loop center. 3225T27 = 1/2in pipe, 3225T251 = 3/4in pipe, 3225T34 = 1in pipe + the 1in hose.
@@ -2676,7 +2677,7 @@ BV06_Z             = 900         # BV-06 spray on/off height (mm AFF), directly 
 PROC_TRAY_SUMP_W   = 180        # center pickup well width in X (mm) — a local well at the gutter low point
 #   (X=PROC_TRAY_DRAIN_X); hosts the brown P-04 suction strainer, well bottom on the container floor (Z0).
 PROC_TRAY_SUMP_D   = 100        # pickup well extent in Yd (mm)
-PROC_TRAY_PICKUP_YD = PROC_TRAY_DRAIN_YD + 24    # = 104 — sump foot-valve center Yd in the well (Yd80–180); the P-04 suction rises here
+PROC_TRAY_PICKUP_YD = PROC_TRAY_DRAIN_YD + 31    # = 111 — sump foot-valve center Yd in the well (Yd80–180); the P-04 suction rises here, one elbow pair in front of its lane on the wall
 PROC_TRAY_SUMP_Z   = 20         # floor height above the container floor at the near rim (mm) — the gutter + pressed well fit below it
 SUMP_SUCTION_WALL_RUN_Z = 230   # P-04 suction along-wall horizontal height (mm) — ABOVE the near-walkway
                                 # cantilever wall-plates (top Z200); the suction rises to this up the wall
@@ -3930,7 +3931,7 @@ RWK_GRATE_SLOT_YDS = [(52, 84)]
 # tray-sump→P-04 suction, the TAP-01 fresh-water branch, and the BV-05 fresh-supply trunk.  (cx, cy, r);
 # r = pipe OD/2 + ~6mm clearance.  X positions: tray-drain, TAP_X and the BV-05 riser (BV05_X) are constants.
 TRUNK_WALL_YD      = PROC_TRAY_YD_NEAR - 16                   # 64 — the blue trunk, TAP-01 and BV-05 risers along the pinhole wall: 5mm off the tray's near rim, room for a clip between
-NEAR_GRATE_HOLES   = [(PROC_TRAY_DRAIN_X, 104, 16),          # tray-sump → P-04 suction riser (Ø21 → Ø32)
+NEAR_GRATE_HOLES   = [(PROC_TRAY_DRAIN_X, PROC_TRAY_PICKUP_YD, 16),          # tray-sump → P-04 suction riser (Ø21 → Ø32)
                       (TAP_X,             TRUNK_WALL_YD, 18),           # TAP-01 fresh-water branch riser (Ø25, 3/4in → Ø36)
                       (BV05_X,            TRUNK_WALL_YD, 16)]           # BV-05 fresh-supply trunk riser (Ø21 → Ø32)
 # Inner long beam is CRANKED outboard around the muslin-drop rod slot: the rigid muslin batten drops
@@ -4044,7 +4045,7 @@ SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 73.4
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' pitch footprints span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
-SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 54.35mm — beam mid-height @ low corner
+SPRAY_BAR_FEED_Z     = WALKWAY_H - WALKWAY_GRATE_T - PUMP_PIPE_OD / 2 - PVC40_EL90_PAIR   # = 40.35mm — the blue trunk along the pinhole wall, one elbow pair below its lane under the right walkway
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
 # (eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf): flange h 38 square (= the 1.5in beam top), A1 6.5 thick, holes N Ø5.3 on an

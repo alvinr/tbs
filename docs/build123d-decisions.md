@@ -147,8 +147,12 @@ Each has a before/after picture; the path is under *Details*.
 | 116 | The two brush holders at the drum's opening edges can't take a second rivet row: their outer flange hangs over the opening, with no shell behind it | Move them 16.5mm in from the edge, as already drawn on the other branch, and rivet both flanges there. The two middle holders already have both rows |"yes - 116, option for the extra rivets": option A (2026-12-27) |
 | 117 | With real points on the screws, 11 of them stop less than 1mm from the far side of the wood: 2 on the cable riser (0.45mm) and 9 in the pipe-clip blocks on the filter skid (0.85mm) | A shorter screw we already buy for the 2 on the riser. Leave the 9 in the blocks as they are | Shorter screws are ok |
 | 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | Make all three fixes |
-| 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4⅜ × ⅜in tube for the hub, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $80 to $380 more, an estimate | |
+| 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4⅜ × ⅜in tube for the hub, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $80 to $380 more, an estimate | will be dependant if we can source a suitable component; give me the spec of what you need, and the current spec and supplier |
 | 120 | The film's bottom right carriage plate has no room past the rail's far seat. It rubs whenever the film is racked fully back, and at four of the tilt and swing limits | Make the seat 8mm narrower on that side: a 7.8mm gap. No travel lost, no cost | |
+| 121 | Corridor pipes: four side steps of 34 to 50mm are too short for two real elbows, and there is no room to move the pipes apart | One 45° and one 90° elbow in three of them; the recycled water's riser goes straight up from its valve, with no step | |
+| 122 | Filter board: four short straights of 23 to 57mm have no room for two real elbows | A 45° and a 90° elbow behind SV-01; two steps go away, because the long pipe before or after them runs slightly out of square; SV-01 slides 10mm along the board, toward the totes | |
+| 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | |
+| 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | |
 
 ### Adopting build123d
 
@@ -1676,8 +1680,12 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **C. Union or street elbows.** A street elbow saves the pipe between two hubs. I have no maker's size for the 90° one.
 - **Recommended:** A for the first two groups, B for the three plain steps in the third (X1 fill, IBC-3 draw, P-05, whose other short straight then has room too), and a drawing from me for each one left over.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/109-elbows.png`
-- **Now:** nothing moved. `line_check.py` lists all 30 on every run and fails on any new one.
-- **OK to re-lay these pipes that way?**
+- **Now:** built where it fits (2026-12-27). Of the 30:
+    - **15 fixed.** Lanes moved 3 to 14mm at the tote caps, the tray sump, the P-01 suction and the blue trunk's turn down to the tray; two 45° elbows in the three plain steps. The pump board has a small notch at its far edge for the P-05 pipe, and the rear panel's X3 hole is Ø31 instead of Ø27.
+    - **2 were not real.** The pipe only changes its name there, in the middle of a straight.
+    - **13 are left,** in questions 121 to 123. Two of them, on either side of the sample tap SV-01, were in the group to move by a few millimeters. Both would move the tap: forward, the film frame touches its handle at full swing; sideways, it is your choice (122).
+- **The check is stricter now.** `line_check.py` also tests each 90° elbow's hub, 31.8mm long and 27.8mm wide, against everything around it. That found what is in question 124.
+- **Cost:** $1 less: six 90° elbows swapped for 45°.
 
 ### 110. Rivets over the open ends of the bay's corner posts
 
@@ -1940,7 +1948,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 | | Tube | Gap to the post, all round | Wall in the middle / at the bushings | Weight | Stress at 3.0kN·m, middle / ends | Material, 74in | Work |
 |---|---|---|---|---|---|---|---|
 | Today | 4½ × ½in, turned to Ø112 | none | 11.6 / 8.5mm | 52kg | 36 / 45MPa | about $480 | turn the outside, bore the ends |
-| **A** | **4⅜ × ⅜in, outside as bought (Ø111.1)** | **1.3 to 1.6mm** | **9.5 / 8.1mm** | **44kg** | **42 / 48MPa** | **$450 to $555** | **bore the ends only** |
+| **A** | **4⅜ × ⅜in, outside as bought (Ø111.1)** | **1.3 to 1.6mm, if both tubes are straight** | **9.5 / 8.1mm** | **44kg** | **42 / 48MPa** | **$450 to $555** | **bore the ends only** |
 | B | today's tube, bored to Ø92 right through | 1.55mm | 10 / 8.5mm | 46kg | 40 / 45MPa | about $480 | the same, and 1,670mm of deep boring: $300 to $600 more, my guess |
 | C | 4½ × ¼in with a ring welded in each end, bored after | 6.4mm | 6.4 / 9.7mm | 33kg | 54 / 39MPa | about $285, and the rings | make, weld and bore two rings: $150 to $250, my guess |
 
@@ -1948,6 +1956,25 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Strength:** every option is far below the tube's yield, about 480MPa. The three hinge brackets keep their 6mm welds, which carry only about 2MPa. The wall under them is thick enough in A and B. In C it is about as thick as the weld, so it would pull out of round more.
 - A 4½ × ⅜in tube does not work: its bore (95.25mm) is already larger than the bushing's seat.
 - A leaves 10.4mm to the left rail's stub, against 10mm today. C leaves 8.9mm.
+
+**Which tubes would work**
+
+What to look for: DOM steel tube, ASTM A513 type 5, 4⅜in outside × ⅜in wall (3.625in bore), 74in long, ordered to its outside and inside sizes, bowed no more than 0.5mm over its length. On today's list (`sp-pivot-hub`): 4½ × ½in, 76in, turned to Ø112, Metal Supermarkets or Speedy Metals, $250 to $420 estimated, no part number. That one does not work.
+
+| | Limit | Why |
+|---|---|---|
+| Smallest bore | 3.625in (92.08mm); 91.75mm at the bottom of its tolerance | 1.3mm of gap a side to a post at the top of its own tolerance |
+| Largest bore | 94.0mm (3.70in) | leaves 0.5mm a side for the Ø95 seats to cut clean all round; bow and set-up can take 0.3mm of it. At 3.625in there is 1.5 to 1.6mm |
+| Bow, hub and post added together | 1.0mm at a 3.625in bore, 1.9mm at 93.7 to 94mm | the gap, less 0.25mm to run in and 0.1mm for bending under load |
+| Largest outside | 4½in as bought (114.6mm at most) | 7.7mm to the left rail's wall bolts and 8.9mm to its stub, against 9.0 and 10mm today. It would touch at Ø130 |
+| Smallest outside | 4¼in, with a 5/16in wall | 6.5mm of wall at the bushings, 61MPa |
+| Shortest length | 73⅝in (1,870mm); 74in is better | 1,867.5mm finished, 1.3mm to face at each end |
+
+- **Straightness decides it.** The standard allows 0.030in in 3ft ([A513 straightness, Boyer Steel](https://www.boyersteel.com/resource-astm-specifications/a513-t-5-d-o-m/)). In proportion that is 1.6mm over the hub, and 1.5mm over the post between its bushings if the post's tube is held to the same. Together they could close the whole gap of hub A. So measure both, and straighten them if they are over 1.0mm together.
+- **4½ × 7/16in** works: the same 3.625in bore, 9.6mm of wall at the bushings, 53kg. One search found nobody who stocks it.
+- **Turning a 4½in tube down** to Ø112 is fine, but it only gains 1.2mm of room. The three hinge brackets are cut to the tube that arrives: 68mm long at 4½in, 69mm today.
+- **Don't take** 4½ × ½in or 4¼ × ⅜in (3.5in bore), unless bored to about 93mm right through, or 4½ × ⅜in, unless rings are welded in its ends.
+- **If no straight tube can be had:** option C. Its gap of 6mm a side takes any tube within the standard.
 
 **Post options**
 
@@ -1969,12 +1996,12 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Fine:** the drum's stub shafts in their ball bearings, the guide rollers' bearings, the tilt bolts in the rod ends, the cam latches, the piano hinge, the brake stack, the lift-out dowels, the spray wheels, the film's Z slides, guide and keeper rollers under the rail's flange, and the leaf's free edge past the fixed box.
 - **Now a check:** `fit_check.py` fails on any round pair with no gap unless its reason is listed, and on any moving pair outside its limits. These three faults are listed as waiting for this answer.
 
-- **Recommended:** hub A, sleeves on the post, the hub 2.5mm higher, the rollers bored Ø10.5 +0.1/0, and the X slots milled to their pads. Cost over today's list: about $30 to $305 for the tube, $50 to $78 for the strip; no turning of the outside. All estimates until quoted.
+- **Recommended:** hub A if a straight tube can be had, otherwise C; sleeves on the post, the hub 2.5mm higher, the rollers bored Ø10.5 +0.1/0, and the X slots milled to their pads. Cost over today's list: about $30 to $305 for the tube, $50 to $78 for the strip; no turning of the outside. All estimates until quoted.
 - **Changes if yes:** Hinged Panel Sheets 10 and 14, the film skate and slide sheets, the report, the parts list and costs, the weight table.
-- **Not checked:** the full-length tube price, and how much the hub pulls out of round when the brackets are welded. Bore the ends after that welding.
+- **Not checked:** the straightness of the post's tube as bought, the full-length tube price, and how much the hub pulls out of round when the brackets are welded. Bore the ends after that welding.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/119-pivot-hub.png`
-- **Now:** nothing changed in the design.
-- **OK to use hub A with the sleeves?**
+- **Now:** waiting for a tube that can be bought (answered 2026-12-27). Nothing changed in the design.
+- **OK to use hub A with the sleeves?** Depends on the tube.
 - **OK to bore the film rollers Ø10.5 and mill the X slots to their measured pads?**
 
 ### 120. The bottom right carriage plate rubs on the far rail seat
@@ -2005,6 +2032,83 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/120-carriage-seat.png`
 - **Now:** nothing changed.
 - **OK to make the seat 52mm wide (A)?**
+
+### 121. Four side steps in the corridor
+
+- **Problem:** two ½in elbows need 64mm between their centers. These steps have less, and the pipes can't move further apart:
+
+| Step | Has | Why it can't grow |
+|---|---|---|
+| A. P-03 to the X4 port, behind the pump board | 42mm | far tote on one side, the board's bracket on the other |
+| B. X1 fill, at the top of the valve station | 34mm | the board behind it, the valves in front |
+| C. Recycled water, from DV-01 to its riser | 42mm | P-02's pipe |
+| D. DV-02's waste, below the waste tote | 50mm | the lines side by side on both sides of it |
+
+- **Real or drawing:** Real.
+- **Recommended:**
+    - **A and D:** a 45° and a 90° elbow. The step then runs at a slant, 60 and 70mm between centers, and the pair needs 57. For A, cut the pump board's top far corner away (31 × 26mm) and open the rear panel's X4 hole from Ø27 to Ø31.
+    - **B:** a 45° street elbow (427-005) pushed straight into the 90° elbow, as under the walkway. It needs 47.7mm and has 48.1.
+    - **C:** no step. The riser goes straight up from the valve, 42mm nearer the middle of the corridor, on deeper clip blocks. One elbow fewer. It needs 123's threaded elbow at the valve.
+- **Checked:** each new path against every part of the container. Nothing in the way but the parts named here.
+- **Cost:** about $2 in elbows. Not checked: the depth and screws of C's clip blocks.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/121-corridor-steps.png`
+- **Now:** nothing changed.
+- **OK to build A to D that way?**
+
+### 122. Four short straights on the filter board
+
+- **Problem:** the same fault on the board with the filters:
+    - **A.** Behind the sample tap SV-01: 52mm. The tap can't come forward, because the film frame would touch its handle at full swing.
+    - **B.** DV-02's waste pipe, where it turns down: 23mm.
+    - **C.** DV-02's feed to filter F1, at the foot of the riser: 29mm.
+    - **D.** Filter F3's outlet to the pipe down to SV-01: 57mm.
+- **Real or drawing:** Real.
+- **Options for B and C:** no pair of elbows fits a step under 34mm. Either the step goes, or a pipe moves into the space of its neighbor.
+- **Recommended:**
+    - **A:** a 45° and a 90° elbow, 74mm between centers. The clip beside it moves 28mm toward the tap.
+    - **B:** no step. The down pipe leans 23mm over its 946mm (1.4°), so it reaches its place at the deck by itself. Its clip blocks get shallower toward the top. One hub is sanded 1.5mm flat where it passes SV-01's pipe, the same limit as at the walkway arm.
+    - **C:** no step. The long level pipe runs 29mm out of square over its 1,146mm (1.4°). Both its elbows turn with it and stay square. Its clip blocks get deeper toward F1. You will see it from above only.
+    - **D:** SV-01 and the pipe down to it move along the board toward the totes, the tap 10mm and the pipe 7mm. The tap comes no nearer the film.
+- **Checked:** each new path against every part of the container, and D also against the film in its 39 end positions.
+- **Cost:** none; two elbows fewer, one 45° more.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/122-filter-board-steps.png`
+- **Now:** nothing changed.
+- **OK to build A to D that way?**
+
+### 123. The last elbow stands in its port
+
+- **Problem:** in nine places the elbow next to a port is closer than its own hub is long, so the hub would stand 6 to 17mm inside the port's fitting: filter F3's outlet, the four lower tote caps, both outlets of the 3-way valve DV-01, and both ports of the pressure tank ACC-01.
+- **Real or drawing:** Real. There is no room to move the elbows out: the upper totes' pallets, the far tote and the board's edge are in the way.
+- **Options:**
+    - **A. Threaded elbows.** One side has the pipe thread, so it screws straight into the port and the adapter goes. Its center then stands 21mm (male thread) or 18mm (female) from the port. Seven places take the male one, Spears 410-005; the tank's two ports have a male thread and take the female one, Spears 407-005. The pipes over the caps drop 4.6mm and stay 7mm above the bottle.
+    - **B. A flexible hose at each port.** A bend needs more room than there is at the caps.
+- **Recommended:** A.
+- **Checked:** the maker's sizes for both parts, and that each fits the space drawn. **Not checked:** how the dip tube is held in the two draw caps when an elbow takes the thread from above. The drawings don't show it.
+- **Cost:** a few dollars; both parts need a price. One shop lists the 410-005 as "furniture grade, not meant for plumbing" while also calling it NSF approved, so ask before buying.
+- **Sources:** [Spears 410-005 sheet](https://static.raptorsupplies.com/catalog/product/datasheet/spears-valves-410-005.pdf), [Spears 407-005 sheet](https://static.raptorsupplies.com/catalog/product/datasheet/spears-valves-407-005.pdf), [shop page of the 410-005](https://www.pvcfittingsonline.com/410-005-1-2-schedule-40-pvc-90-street-ell.html)
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/123-elbow-at-port.png`
+- **Now:** nothing changed.
+- **OK to use threaded elbows there?**
+
+### 124. Other things the elbow hubs touch
+
+- **Problem:** the models drew an elbow as wide as its pipe. Its real hub is 6.5mm wider and 32mm long, and it touches these:
+
+| What | How far in |
+|---|---|
+| A. The right walkway's grating, over four pipes that turn up through it | 3.2mm |
+| B. Valve BV-12, above its elbow | 6mm |
+| C. Three pipe clips: P-03's suction, P-05's inlet, the blue trunk behind the pump board | 4 to 13mm |
+
+- **Real or drawing:** Real, though the clips would have been shifted by hand on the day.
+- **Recommended:**
+    - **A:** the four pipes fall 1.8mm toward the wall instead of rising 1.8mm. Their support bars drop to suit, their openings in the grating get 2mm wider, and the blue trunk on the wall sits 3.5mm lower. The trunk's hub also touches the walkway's end beam by 0.7mm; sand it there. The other choice, cutting pockets in the grating, weakens it.
+    - **B:** the loop below the valve 7mm lower.
+    - **C:** the clips 20, 8 and 4mm along their pipes, clear of the hubs.
+- **Cost:** none.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/124-hubs-touch.png`
+- **Now:** nothing changed. The check lists them on every run.
+- **OK to move them?**
 
 ## Errors found in today's drawings and models
 

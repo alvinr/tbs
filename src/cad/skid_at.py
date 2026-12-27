@@ -37,10 +37,10 @@ _FILT_FCY = PWP_FILTER_YD               # 147 — filter body center Yd
 _FILT_CZ  = PWP_FILTER_TOP_Z - BB_H / 2    # 2023 — Big-Blue filter body center Z
 
 # Phase-2 skid row (P-04 · SV-02 · DV-02, under the filters) — single-sourced for skid_row/plumbing/labels
-SROW_YD, SROW_Z0 = PROC_TRAY_PICKUP_YD, PWP_SROW_Z0   # Yd104 — the skid-row lane (surface-mounted on the ply), straight above the sump pickup
+SROW_YD, SROW_Z0 = PROC_TRAY_PICKUP_YD, PWP_SROW_Z0   # Yd111 — the skid-row lane (surface-mounted on the ply), straight above the sump pickup
 SKID_FACE_YD = 18                          # skid-panel ply front face
 SKID_CLIP_YD = SKID_FACE_YD + cp.CLIP_SHIM + cp.RP   # 46.5 — skid riser/run plane: one clip block off the ply (= the F3→SV-01 wall lane)
-SV01_Y = SKID_CLIP_YD + 75                         # SV-01 valve lane: 75mm forward of the wall lane (cup access)
+SV01_Y = SKID_CLIP_YD + 75                         # SV-01 valve lane: 75mm forward of the wall lane (cup access); further out the film frame would touch its handle at full swing
 DROP_YD = SKID_CLIP_YD + 2 * cp.RP + 1.5     # 69 — the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02):
 
 #   just clear of the skid lane, still inside the tray near-rim strip (rim Yd80)
@@ -92,7 +92,7 @@ def pump_routes():
                    (PUMP_TAP_X, by, z_lo)]}      # P-01's own cable, beside P-02's to below that pump's tap
     # P-04 (on the filter skid), AROUND the filters: down out of the ceiling trunk at the pinhole-side plywood edge, back under the top side
     # rail onto the ply face, DROP the edge (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under P-04, then tap +Yd into
-    # its body from the wall side: Cct C2's two cores of the shared cable, whose jacket is slit in the trunk here.  Never passes through a filter or the Yd104 skid-plumbing plane.
+    # its body from the wall side: Cct C2's two cores of the shared cable, whose jacket is slit in the trunk here.  Never passes through a filter or the skid row's plumbing plane.
     z, face = SROW_Z0 + cp.PVB_R, EQPANEL_T + PUMP_WIRE_R + CABLE_CLIP_STRAP   # on its P-clips on the backing's face (the strap stands it off)
     out["branch P-04"] = [(P04_DROP_X, TY, TZ), (P04_DROP_X, TY, em.WALL_DROP_Z + 4), (P04_DROP_X, face, em.WALL_DROP_Z + 4 - (TY - face)), (P04_DROP_X, face, z), (P04_BODY_X, face, z), (P04_BODY_X, SROW_YD - 14, z)]
     # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03

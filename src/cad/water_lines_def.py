@@ -93,7 +93,7 @@ def into_cap(name, yd, pts, color):
     """The end of a line into a lower tote's cap: along the tote beside the cap, up, over and down into its bushing."""
     (cx, cy, top), _ = cp.cap_ports(yd, LOW)
     s, face = (-1, cp.YD_NEAR) if yd < t.IBC_FAR_Y else (1, t.IBC_FAR_Y)
-    beside = yd + t.IBC_D / 2 - s * (t.IBC_CAP_D / 2 + cp.RP + 10)
+    beside = yd + t.IBC_D / 2 - s * (t.IBC_CAP_PORT_OFF + t.PVC40_EL90_PAIR)
     x = pts[-1][0]
     pts = [*pts, (x, beside, UNDER), (cx, beside, UNDER), (cx, beside, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, top + cp.CAP_BUSH_H)]
     out = line(name, pts, color, at=(x, face, UNDER), tote=(name + " (tote side)", False))
@@ -104,11 +104,11 @@ def into_cap(name, yd, pts, color):
 def fill():
     """X1 through its one-way valve and over the spine to the valve station, then over the rails into both upper totes."""
     y, xt = cp.STN_FILL_YD, cp.STN_X["fill IBC-2"]
-    x1, xd, xj, z = cp.STN_X["fill IBC-1"], cp.STN_X["X1 drop"], cp.BACK_X - cp.RP - 5, cp.X1_CROSS_Z
+    x1, xd, z = cp.STN_X["fill IBC-1"], cp.STN_X["X1 drop"], cp.X1_CROSS_Z
     (ax, ay, az), _ = cp.cap_ports(t.BLUE_IBC_Y, HIGH)
     _, (bx, by, bz) = cp.cap_ports(t.IBC_FAR_Y, HIGH)
     ty, rise = cp.X1_TEE_Y, cp.X1_RISE_X
-    out = line("X1 fill -> IBC-1 top cap", [(cp.XPORT_IN_X, ty, cp.X1_TEE_Z), (rise, ty, cp.X1_TEE_Z), (rise, ty, z), (xj, ty, z), (xj, cp.X1_OVER_YD, z), (xd, cp.X1_OVER_YD, z), (xd, y, z),
+    out = line("X1 fill -> IBC-1 top cap", [(cp.XPORT_IN_X, ty, cp.X1_TEE_Z), (rise, ty, cp.X1_TEE_Z), (rise, ty, z), *cp.X1_STEP, (xd, cp.X1_OVER_YD, z), (xd, y, z),
                                             (xd, y, cp.STN_TEE_Z), (x1, y, cp.STN_TEE_Z), (x1, y, OVER), (x1, ay, OVER), (ax, ay, OVER), (ax, ay, az + cp.CAP_BUSH_H)], BLUE,
                at=(x1, cp.YD_NEAR, OVER), tote=("X1 fill (tote side) -> IBC-1 top cap", False))
     out += line("Fill tee -> IBC-2 top cap", [(xt, y, cp.STN_TEE_Z), (xt, y, OVER), (xt, by, OVER), (bx, by, OVER), (bx, by, bz + cp.CAP_BUSH_H)], BLUE,
@@ -124,7 +124,7 @@ def supply():
         out += line(f"{tote} dip tube -> draw tee", [(cx, cy, cp.DIP_FOOT_Z), (cx, cy, OVER), (rx, cy, OVER), (rx, y, OVER), (rx, y, z), (x, y, z)], BLUE,
                     at=(rx, face, OVER), tote=(f"{tote} dip tube (tote side) -> corridor face", True))
         out += on(f"{tote} draw (cap)", (cx, cy, OVER), (rx, cy, OVER), CAP_START, 90)
-    p, near, off, loop = port("P-01", 0), cp.SB_RISER_YD_NEAR, cp.VALVE_STANDOFF_YD, 1210
+    p, near, off, loop = port("P-01", 0), cp.SB_RISER_YD_NEAR, cp.VALVE_STANDOFF_YD, cp.BV01_LOOP_Z
     suction = [p, (PX, IN, p[2]), (x, IN, p[2]), (x, near, p[2]), (x, near, cp.BV01_TURN_Z), (x, off, cp.BV01_TURN_Z), (x, off, loop), (x, y, loop), (x, y, z)]
     out += line("Draw tee -> P-01 suction", suction, BLUE) + at_port("P-01 suction jumper", suction[:5])
     q, a, b = port("P-01", 1), cp.acc_in(), cp.acc_out()
@@ -138,9 +138,9 @@ def supply():
 def brown():
     """IBC-3's draw to P-02 and P-05, and P-05 to its port in the end wall."""
     _, (cx, cy, _) = cp.cap_ports(t.BROWN_IBC_Y, LOW)
-    (tx, ty, tz), dx, lx, jog, ex, dy = cp.IBC3_TEE, cp.IBC3_DRAW_X, cp.IBC3_LOW_X, cp.IBC3_JOG_Z, cp.IBC3_CAP_EXIT_X, cp.IBC3_DIP_YD
+    (tx, ty, tz), dx, lx, ex, dy = cp.IBC3_TEE, cp.IBC3_DRAW_X, cp.IBC3_LOW_X, cp.IBC3_CAP_EXIT_X, cp.IBC3_DIP_YD
     out = line("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [(cx, cy, LOW + cp.DIP_FOOT_DZ), (cx, cy, cp.CAP_HI_Z), (ex, cy, cp.CAP_HI_Z), (ex, cy, UNDER), (ex, dy, UNDER), (dx, dy, UNDER), (dx, ty, UNDER),
-                                                            (dx, ty, jog), (lx, ty, jog), (lx, ty, tz), (tx, ty, tz)], BROWN,
+                                                            *cp.IBC3_STEP, (lx, ty, tz), (tx, ty, tz)], BROWN,
                at=(dx, cp.YD_NEAR, UNDER), tote=("IBC-3 dip tube (tote side) -> corridor face", True))
     out += on("IBC-3 draw (cap)", (ex, dy, UNDER), (dx, dy, UNDER), CAP_START, 90)
     p2, (lo, hi), off = port("P-04", 0), cp.BV03_JOG_Z, cp.VALVE_STANDOFF_YD
@@ -149,8 +149,8 @@ def brown():
     p5, vx, vy, bx, loop, low = port("P-05", 0), cp.BV_FWD_X, cp.BV02_YD, 5070, 1250, cp.P05_CROSS_Z
     s5 = [p5, (PX, vy, p5[2]), (vx, vy, p5[2]), (vx, vy, loop), (bx, vy, loop), (bx, vy, low), (bx, ty, low), (cp.P05_LIFT_X, ty, low), (cp.P05_LIFT_X, ty, tz), (tx + 30, ty, tz)]
     out += line("Brown tap -> P-05 inlet", s5, BROWN) + at_port("P-05 suction jumper", s5[:4])
-    q, step = port("P-05", 1), cp.SHIRT_X - 21.5
-    d5 = [q, (PX, OUT, q[2]), (step, OUT, q[2]), (step, cp.COL_R, q[2]), (cp.XPORT_IN_X, cp.COL_R, q[2])]
+    q = port("P-05", 1)
+    d5 = [q, (PX, OUT, q[2]), *cp.P05_STEP, (cp.XPORT_IN_X, cp.COL_R, q[2])]
     return out + line("P-05 -> X3 end-wall port", d5, BROWN) + at_port("P-05 discharge jumper", d5)
 
 

@@ -154,7 +154,7 @@ def pickup():
     v.lead(115, 200, R, y + 160, "SUCTION, 1/2in Sch 40 PVC, up through\nthe walkway's slot", color=SUCTION)
     v.lead(70, 230, R, y + 178, "turns to the wall lane, then along\nthe wall to P-04 (Elevation B)", color=SUCTION)
     v.lead(300, 130, R, y + 128, "WALKWAY GRATING, hung from the wall", color="#6D4C41")
-    v.lead(74, 60, x - 58, y + 82, "Blue supply trunk\n(1/2in PVC)", color=BLUE)
+    v.lead(t.TRUNK_WALL_YD + 6, t.SPRAY_BAR_FEED_Z + 6, x - 58, y + 82, "Blue supply trunk\n(1/2in PVC)", color=BLUE)
     v.lead(118, 30, R, y + 106, "1/2in SLIP COUPLING", color=GRAY)
     v.lead(126, 7, R, y + 78, f"STRAINER, Lifegard R441008, face down,\n{t.PICKUP_STRAINER_GAP:g}mm off the well's bottom; measure it at receipt", color=GRAY)
     v.lead(330, T.floor(T.WX, 330) + FLOOD, R, y + 56, f"WATER, {FLOOD}mm on the floor", color=WATER)

@@ -1,6 +1,6 @@
-routing-sources-sha: 81650daf505a
+routing-sources-sha: 559180f3207f
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=3714 solids=2559  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3726 solids=2559  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -31,14 +31,15 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=2132 and their 1253 bends, against 11818 parts
+pipes and cables tested=2156 and their 1241 bends, against 11818 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
 parts tested against each other=2859
 parts through another part=0
 part clashes waiting for a decision=0
-unsupported spans (>500mm)=0 new, 1 allowlisted
+unsupported spans (>500mm)=0 new, 2 allowlisted
   [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2358)
+  [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,648,1109)
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──

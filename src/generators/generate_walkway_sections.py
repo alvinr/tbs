@@ -287,7 +287,8 @@ def _capture_corridor_pipes():
     """Run the water.skp pipe builders with a capturing shim and return the corridor runs as
     (name, xz_pts, matplotlib_color), ordered BACK->FRONT (gray, brown, blue) for _draw_lanes."""
     cap, built = [], set()
-    orig = cp.draw.ruby_pipe_run                                   # draw is shared by cp + pw
+    orig, split = cp.draw.ruby_pipe_run, cp.fitted                 # draw is shared by cp + pw
+    cp.fitted = lambda way: [("run", way)]                         # one entry per line: not cut at its 45° elbows
     # each captured run returns a unique token; only runs whose token reaches the builder's OUTPUT are
     # kept — a builder may construct a run it then drops (e.g. the wall-P-02 suction when P-02 is in the corridor)
     cp.draw.ruby_pipe_run = lambda nm, way, *a, **k: (
@@ -304,7 +305,7 @@ def _capture_corridor_pipes():
                 continue                                          # a builder we don't need may need SU; skip it
             built.update(int(t) for t in re.findall(r"#CAP(\d+)#", out if isinstance(out, str) else "\n".join(out)))
     finally:
-        cp.draw.ruby_pipe_run = orig
+        cp.draw.ruby_pipe_run, cp.fitted = orig, split
     cap = [c for i, c in enumerate(cap) if i in built]
     # IBC tote-top FILL + equalization lines belong to the IBC stack (ghosted here) and the
     # IBC-stacking diagram — they'd only float sparse tags in the upper band, so omit them from

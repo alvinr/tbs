@@ -632,7 +632,7 @@ the outer long beam is omitted between the two cantilever arms, so there is no b
 417-005). Both must be Spears: Charlotte's 45° elbow is longer and stands too high for the cover. The elbows lie on the
 arm with the cover just above them, and the maker allows the hubs ±1/16in and the lengths ±1/32in, so fit them to the parts in hand:
 
-1. Measure the hubs of all eight 417-005 elbows and of ten 90° elbows from the box. Use the six smallest 45° elbows for the steps, and
+1. Measure the hubs of all fourteen 417-005 elbows and of ten 90° elbows from the box. Use the six smallest 45° elbows for the steps, and
    the two smallest 90° elbows for the last turns of P-02's line and the Blue trunk, which lie under the same cover.
 2. A hub up to <!-- BEGIN fact:rwk_hub_free_mm -->27.9<!-- END fact:rwk_hub_free_mm -->mm needs no work. Sand a larger one flat on top, never more than
    <!-- BEGIN fact:rwk_hub_sand_mm -->1.5<!-- END fact:rwk_hub_sand_mm -->mm. That leaves <!-- BEGIN fact:rwk_hub_wall_mm -->2.4<!-- END fact:rwk_hub_wall_mm -->mm of wall, good for over

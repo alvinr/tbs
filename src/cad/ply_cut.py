@@ -99,7 +99,7 @@ GROUPS = [
     dict(gid="A", thick=18, grade='23/32" RTD Southern Yellow Pine exterior sheathing',
          sku="Home Depot 303564747", stock=STOCK_8x4, parts=[
         dict(key="corridor-panel-ply-18", stock=STOCK_8x4, pieces=[
-            ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; both back edges chamfered {W7_PLY_CHAMFER}mm × 45°, both bottom corners cut {CPANEL_CORNER_CUT}mm × 45°; {len(cp.REAR_HOLES)} drilled clearance holes (pipe {fmt_dia(2 * cp.HOLE_R_PIPE)} / cable {fmt_dia(2 * cp.HOLE_R_CABLE)}, positions on the panel-layout spine views)"),
+            ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; both back edges chamfered {W7_PLY_CHAMFER}mm × 45°, both bottom corners cut {CPANEL_CORNER_CUT}mm × 45°; {len(cp.REAR_HOLES)} drilled clearance holes (pipe {fmt_dia(2 * cp.HOLE_R_PIPE)}, the X3 pipe's {fmt_dia(2 * cp.X3_HOLE_R)} / cable {fmt_dia(2 * cp.HOLE_R_CABLE)}, positions on the panel-layout spine views)"),
             ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill beside them); stepped up at the rear-panel end into a tab for the X1 riser, top edge notched for the X1 check valve"),
             ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
             ("Drain-riser spine cleat", cp.SPINE_CLEAT_W, 100, len(cp.LOW_SPINE_CLEAT_Z + cp.UP_SPINE_CLEAT_Z), "upper (3) + lower (2) spine → rear panel cleats"),
@@ -108,7 +108,7 @@ GROUPS = [
             ("Mouth spine rear cleat", cp.MOUTH_CLEAT[0], cp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
-            ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cp.SHIRT_HOLES)} drilled clearance holes + {len(cp.ACC_SHIRT_SLOTS)} band-clamp slots"),
+            ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cp.SHIRT_HOLES)} drilled clearance holes + {len(cp.ACC_SHIRT_SLOTS)} band-clamp slots + 1 notch in the far edge for the P-05 line, {fmt_mm(round(cp.X3_NOTCH[1] - cp.X3_NOTCH[0]))} deep × {fmt_mm(cp.X3_NOTCH[3] - cp.X3_NOTCH[2])} high, centered {fmt_mm(cp.EXT_DRAIN_3_H - cp.SHIRT_Z0)} above its foot"),
             ("Shirt standoff cleat strip", cp.SHIRT_CLEAT_W, cp.SHIRT_CLEAT_N * cp.SHIRT_CLEAT_H, 1, f"one {cp.SHIRT_CLEAT_W}×{cp.SHIRT_CLEAT_N * cp.SHIRT_CLEAT_H} strip, cut to {cp.SHIRT_CLEAT_N}× {cp.SHIRT_CLEAT_H}mm, glued in pairs into {cp.SHIRT_CLEAT_N // cp.SHIRT_CLEAT_PLIES} two-ply shirt-to-rear-panel spacer blocks"),
         ]),
         dict(key="pinhole-panel-ply-18", stock=STOCK_8x4, npieced=2, pieces=[

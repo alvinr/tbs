@@ -60,7 +60,7 @@ def corridor():
     add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, t.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES),
                                                         *(corner_cut(y, s) for y, s in ((YN, 1), (YN + cp.YW_CUT, -1)))), ply)
     add("shirt", "Pump-mount ply shirt (18mm)", K.cut(K.box(cp.SHIRT_X, YN, cp.SHIRT_Z0, E, cp.YW_CUT, cp.PANEL_TOP_Z - cp.SHIRT_Z0), *hx(cp.SHIRT_X, cp.SHIRT_HOLES),
-                                                    *(K.box(cp.SHIRT_X - 1, a, c, E + 2, b - a, d - c) for a, b, c, d in cp.ACC_SHIRT_SLOTS)),
+                                                    *(K.box(cp.SHIRT_X - 1, a, c, E + 2, b - a, d - c) for a, b, c, d in cp.SHIRT_CUTS)),
         "corridor-panel-shirt-ply", "#D2AC6C")
     for side, y, s, zs in (("n", YN, 1, cp.SHIRT_CLEAT_Z), ("f", cp.YD_FAR - cp.S, -1, cp.SHIRT_CLEAT_Z_FAR)):
         for i, z in enumerate(zs, 1):

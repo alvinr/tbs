@@ -14,19 +14,19 @@ on the rear panel facing the operator (added next).  Reuses generate_sketchup_mo
 import sys, os, argparse, math
 sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
 from corridor_at import (MOUTH_CLEAT, SHIRT_CLEAT_N,
-                         ACC_BAND_HALF, ACC_PZ, ACC_R, ACC_SHIRT_REACH, ACC_SHIRT_SLOTS, ACC_Z0, BACK_X, BLUE_TRUNK_HANDOFF_X, BLUE_TRUNK_HANDOFF_Z, BV01_TURN_Z, BV01_Z,  # noqa: E402, F401
+                         ACC_BAND_HALF, ACC_PZ, ACC_R, ACC_SHIRT_REACH, ACC_SHIRT_SLOTS, ACC_Z0, BACK_X, BLUE_TRUNK_HANDOFF_X, BLUE_TRUNK_HANDOFF_Z, BV01_LOOP_Z, BV01_TURN_Z, BV01_Z,  # noqa: E402, F401
                          BV02_YD, BV02_Z, BV03_JOG_Z, BV03_Z, BV07_Z, BV14_Z, BV15_X, BV_FWD_X, BW_CUT, CAP_BUSH_H, CAP_HI_Z, CLIP_FOOT, CLIP_SHIM, COL_R, CTR_Y,
                          DIP_FOOT_DZ, DIP_FOOT_Z, DSW_CABLE_YD, DSW_X, DSW_Z0, DV01_WASTE_YD, DVB, DV_REACH, EL_H, EQT, FACE_X, FITTING, FRAME_BASE_Z, FRONT_X, GAP_CORR_Y,
-                         IBC3_CAP_EXIT_X, IBC3_DIP_YD, IBC3_DOSE_HOLE, IBC3_DRAW_X, IBC3_JOG_Z, IBC3_LOW_X, IBC3_TEE, IBC4_DRAW_X, IBC4_DRAW_YD, LOW_SPINE_CLEAT_Z,
+                         IBC3_CAP_EXIT_X, IBC3_DIP_YD, IBC3_DOSE_HOLE, IBC3_DRAW_X, IBC3_LOW_X, IBC3_STEP, IBC3_TEE, IBC4_DRAW_X, IBC4_DRAW_YD, LOW_SPINE_CLEAT_Z,
                          LOW_SPINE_X, LOW_SPINE_YD0, LOW_SPINE_Z, MERGE4, MERGE_CV3_Z, MERGE_CV_DX, MOUTH_BLUE_Z, MOUTH_CLIPS, MOUTH_RECYCLE_X, MOUTH_RECYCLE_Z,
                          MOUTH_SPINE_X, MOUTH_SPINE_YD0, MOUTH_SPINE_Z, MOUTH_WASTE_CLIP_XS, P05_CROSS_Z, P05_LIFT_X, PANEL_TOP_Z, PCAP_H, PH_CUT, PIY, PORT_ELBOW,
-                         PORT_REACH, PORT_TURN_YD_IN, PORT_TURN_YD_OUT, POY, PSTACK, PVB_H, PVB_R, PXC, REAR_HOLES, REAR_OUTLINE, RIBBON_LANE_X, RIBBON_SUP_BAR,
+                         P05_STEP, PORT_REACH, PORT_TURN_YD_IN, PORT_TURN_YD_OUT, POY, PSTACK, PVB_H, PVB_R, PXC, REAR_HOLES, REAR_OUTLINE, RIBBON_LANE_X, RIBBON_SUP_BAR,
                          RIBBON_SUP_TOPS, RIBBON_SUP_TOP_Z, RIBBON_SUP_X, RIBBON_SUP_YD, RIBBON_Z, RP, RPH, S, SB_BRK_H, SB_BX0, SB_FAR_NOTCH, SB_FAR_UP_Z, SB_FAR_Z,
                          SB_FLUSH_OK, SB_NEAR_NOTCH, SB_NEAR_UP_Z, SB_NEAR_Z, SB_RISER_YD_FAR, SB_RISER_YD_NEAR, SB_X0, SB_X1, SHIRT_CLEAT_H, SHIRT_CLEAT_PLIES,
-                         SHIRT_CLEAT_W, SHIRT_CLEAT_Z, SHIRT_CLEAT_Z_FAR, SHIRT_HOLES, SHIRT_SCREW_YD, SHIRT_X, SHIRT_Z0, SPINE_CLEAT_H, SPINE_CLEAT_W, SPINE_FACE_NEAR,
+                         SHIRT_CLEAT_W, SHIRT_CLEAT_Z, SHIRT_CLEAT_Z_FAR, SHIRT_CUTS, SHIRT_HOLES, SHIRT_SCREW_YD, SHIRT_X, SHIRT_Z0, SPINE_CLEAT_H, SPINE_CLEAT_W, SPINE_FACE_NEAR,
                          SPINE_X0, SPINE_X_END, SPINE_Z0, SPINE_Z1, STACK_IN_Z, STN_DRAW_TEE_X, STN_DRAW_TEE_Z, STN_DRAW_YD, STN_FILL_YD, STN_TEE_Z, STN_VALVE_Z,
                          STN_VALVE_ZS, STN_X, STN_YD, SUMP_STRAINER_Z0, TOP_Z, TURN_ARROW_R, UP_SPINE_CLEAT_Z, VALVE_CLIP_OFF_H, VALVE_STANDOFF_YD, WASTE_ENTRY_Z,
-                         WASTE_PANEL_Z, X1_CROSS_Z, X1_CV_X, X1_HI_Z, X1_OVER_YD, X1_RISE_CLIP_ZS, X1_RISE_X, X1_SPINE_CLIP_XS, X1_TAB_CLIP_X, X1_TAB_Z1, X1_TEE_Y, X1_TEE_Z,
+                         WASTE_PANEL_Z, X1_CROSS_Z, X1_CV_X, X1_HI_Z, X1_OVER_YD, X1_RISE_CLIP_ZS, X1_RISE_X, X1_SPINE_CLIP_XS, X1_STEP, X1_TAB_CLIP_X, X1_TAB_Z1, X1_TEE_Y, X1_TEE_Z,
                          X4_WRAP_Z, XPORT_ADAPTER_X1, XPORT_BACK_X, XPORT_BOX_Y0, XPORT_BOX_Y1, XPORT_CAP_BEYOND, XPORT_IN_X, YD_FAR, YD_NEAR, YW_CUT, _piz, _r5dn, acc_in,
                          acc_out, block_fixing, board_cutouts, dsw_gland_x, fitted, loop_clamp, pair_block, pump_in, pump_out, ribbon_run, sb_block_screw, sb_clip_hole,
                          spine_cleats, spine_profile, sump_pipe_end, support_board_specs, wall_strip_schedule)
@@ -49,7 +49,7 @@ from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_
 from tbs_constants import RWK_RIBBON_TURN_YDS
 import ibc_frame_cutlist as cl
 from tbs_constants import IBC_FRONT_BAR_X, IBC_BAR_PACKER_T
-from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, MA_4880K61, LG_R441008, COUPLING_HALF, WASHER_90295A218, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_NUT_T, XPORT_ADAPTER_D, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1
+from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_CAP_PORT_OFF, PVC40_EL90_PAIR, IBC_CAP_TOP_Z, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, MA_4880K61, LG_R441008, COUPLING_HALF, WASHER_90295A218, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_NUT_T, XPORT_ADAPTER_D, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 DEPTH   = IBC_BOX_DEPTH                  # deep box (≈⅓ tote depth)
 
@@ -369,7 +369,7 @@ def rear_panel(part="all"):
     # 18mm ply pump-mount shirt: front face hard behind the ACC body (the deepest, back ≈ PXC+ACC_R),
     # spanning the pump-column height; sits in the chase between the bodies and the rear frame.
     p.append(draw.ruby_box("Pump-mount ply shirt (18mm)", SHIRT_X, YD_NEAR + S, SHIRT_Z0,   # SHIRT_X: module constant
-                         EQT, YW_CUT, PANEL_TOP_Z - SHIRT_Z0, color=draw.C_PLY, holes=SHIRT_HOLES, cutouts=ACC_SHIRT_SLOTS, hole_axis="x"))   # top dropped 2191->1900 for the Fan A window (DV-02 is on the skid, Phase 2);
+                         EQT, YW_CUT, PANEL_TOP_Z - SHIRT_Z0, color=draw.C_PLY, holes=SHIRT_HOLES, cutouts=SHIRT_CUTS, hole_axis="x"))   # top dropped 2191->1900 for the Fan A window (DV-02 is on the skid, Phase 2);
     #   bottom SHORTENED to 325 (was 275) to clear the brown P-05 inlet elbow now RAISED to z298-318; still backs the pumps
     # Spacer/cleat blocks tying the shirt BACK to the rear panel (and thus the frame) across the
     # 36mm chase (filled by a 2-ply block: the rear panel and the shirt both screw into it) — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
@@ -742,7 +742,7 @@ def _cap_inflow(p, nm, yd, approach, col, split=False):
     pallet's open underside and turns down (hard elbow) into the cap's 2in x 1/2in bushing. Flex jumper on the X run."""
     (cx, cy, ctop), _ = ib.cap_ports(yd, IBC_Z0_BOT)
     into = -1 if yd < IBC_FAR_Y else 1
-    yr = yd + IBC_D / 2 - into * (IBC_CAP_D / 2 + RP + 10)
+    yr = yd + IBC_D / 2 - into * (IBC_CAP_PORT_OFF + PVC40_EL90_PAIR)
     x, bz = approach[-1][0], ctop + CAP_BUSH_H
     tail = [(cx, yr, STACK_IN_Z), (cx, yr, CAP_HI_Z), (cx, cy, CAP_HI_Z), (cx, cy, bz)]
     if not split:
@@ -1157,7 +1157,7 @@ def plumbing(part="all", tote_side=None):
     z01 = _piz("P-01")
     bvx, bvy = FRONT_X + 221, SB_RISER_YD_NEAR   # the P-01 suction comes along the near board face
     bvy_rear = VALVE_STANDOFF_YD                           # and steps +Yd off it BELOW BV-01, so the valve stands clear of the board
-    loopz = 1210                                 # then crosses +Yd to the draw plane, above the P-02 suction and below the tee
+    loopz = BV01_LOOP_Z                                 # then crosses +Yd to the draw plane, above the P-02 suction and below the tee
     turnz = BV01_TURN_Z
     _p01s = ([pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, z01),
           (bvx, bvy, turnz), (bvx, bvy_rear, turnz), (bvx, bvy_rear, loopz),
@@ -1296,8 +1296,8 @@ def drains_ports(tote_side=None):
                                     CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
         if _tote_split(tote_side, nm):
             sides.setdefault(nm, []).append(p[-1])
-    oy, cz, xj = X1_OVER_YD, X1_CROSS_Z, BACK_X - RP - 5      # xj: the step out turns in front of the rear panel, −X of the far upright
-    fill1 = [(XPORT_IN_X, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, cz), (xj, ty, cz), (xj, oy, cz), (xd, oy, cz),
+    oy, cz = X1_OVER_YD, X1_CROSS_Z
+    fill1 = [(XPORT_IN_X, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, cz), *X1_STEP, (xd, oy, cz),
              (xd, fy, cz),                                                 # step back onto the station plane, then straight down
              (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z), (x1r, y1r, X1_HI_Z)]
     fill1_tote = [(x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)]
@@ -1346,7 +1346,7 @@ def drains_ports(tote_side=None):
         sides["IBC-3"] = cap3
     cap_wp = [(d3x, d3y, IBC_Z0_BOT + DIP_FOOT_DZ), (d3x, d3y, CAP_HI_Z), (IBC3_CAP_EXIT_X, d3y, CAP_HI_Z),
               (IBC3_CAP_EXIT_X, d3y, STACK_IN_Z), (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z)]
-    corr_wp = [(IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
+    corr_wp = [(IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, ty3, STACK_IN_Z), *IBC3_STEP,
                (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)]
     if not _tote_split(tote_side, "IBC-3"):
         pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", cap_wp + corr_wp, draw.C_IBC_BROWN)
@@ -1392,11 +1392,11 @@ def drains_ports(tote_side=None):
         raise ValueError(f"X3 port Z{EXT_DRAIN_3_H} must equal the P-05 discharge Z{p5o[2]} (the X3 run is straight)")
     p += xport("X3 Brown drain", COL_R, EXT_DRAIN_3_H)   # the bottom port, under X4
     # P-05 OUT → +Yd stub → step onto a clear back lane (between the spine +Yd face 1224 and the far
-    # upright 1266; +Yd of the pump body 1231) — the −Yd step is done in the OPEN −X of the shirt, NOT in
-    # the chase — then STRAIGHT +X through the shirt + panel (round holes) and along the spine's far face to X3,
+    # upright 1266; +Yd of the pump body 1231) on two 45° elbows, through a notch in the shirt's far edge,
+    # then STRAIGHT +X through the panel (round hole) and along the spine's far face to X3,
     # stacked directly under X4 on the same lane.
     x3lane = COL_R
-    _p05 = [p5o, (PXC, PORT_TURN_YD_OUT, p5o[2]), (SHIRT_X - 21.5, PORT_TURN_YD_OUT, p5o[2]), (SHIRT_X - 21.5, x3lane, p5o[2]),
+    _p05 = [p5o, (PXC, PORT_TURN_YD_OUT, p5o[2]), *P05_STEP,
             (XPORT_IN_X, x3lane, p5o[2])]
     pipe("P-05 -> X3 end-wall port", _p05, draw.C_IBC_BROWN)   # OUT turns one elbow out of the port
     port_jumper(p, "P-05 discharge jumper", _p05)

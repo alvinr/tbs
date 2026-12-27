@@ -9,6 +9,46 @@ what its *Now* line says.
 
 **Status:** all systems converted (2026-12-24); your answers are in and applied (2026-12-25), except 37, which waits for 56, and 43, whose proposals are 57 to 73. What was done is at the end.
 
+## Sheet review
+
+What has been reviewed and signed off. Once a sheet is signed off, any commit that changes it says so in the last column, with the reason, so
+a sign-off is never out of date without showing it.
+
+### 2D sheets
+
+| System | Sheets | Status | Signed off | What was asked for | Commit | Changed since sign-off |
+|---|---|---|---|---|---|---|
+| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing; then the same on all 13 sheets. 3. Sheet 8: the drum lock itself shown in cross section | Being built | |
+| Hinged panel (`panel`) | 20 | Not reviewed yet | | | | |
+| Film plane (`film`) | 20 | Not reviewed yet | | | | |
+| Walkway (`walkway`) | 23 | Not reviewed yet | | | | |
+| Water system (`water`) | 3 | Not reviewed yet | | | | |
+| Water panel (`waterpanel`) | 4 | Not reviewed yet | | | | |
+| Spray bar and tray (`spray`) | 18 | Not reviewed yet | | | | |
+| Tote frame (`ibc`) | 16 | Not reviewed yet | | | | |
+| Electrical (`electrical`) | 10 | Not reviewed yet | | | | |
+| Ventilation (`vent`) | 5 | Not reviewed yet | | | | |
+| Pinhole disc holder (`disc`) | 5 | Not reviewed yet | | | | |
+| Shelf (`shelf`) | 5 | Not reviewed yet | | | | |
+| Container (`container`) | 8 | Not reviewed yet | | | | |
+| Mini TBS (`mini`) | 1 | Not reviewed yet | | | | |
+
+### 3D models
+
+| Model | Status | Signed off | What was asked for | Commit | Changed since sign-off |
+|---|---|---|---|---|---|
+| `lighttrap` | Not reviewed yet | | | | |
+| `film-plane-mechanism` | Not reviewed yet | | | | |
+| `walkway` | Not reviewed yet | | | | |
+| `water` | Not reviewed yet | | | | |
+| `spraybar` | Not reviewed yet | | | | |
+| `ibc-stack` | Not reviewed yet | | | | |
+| `electrical` | Not reviewed yet | | | | |
+| `pinhole-disc-holder` | Not reviewed yet | | | | |
+| `mini-tbs` | Not reviewed yet | | | | |
+| `overview` | Not reviewed yet | | | | |
+| `construction` | Not reviewed yet | | | | |
+
 ## Decisions
 
 ### Decide these first
@@ -94,9 +134,9 @@ Each has a before/after picture; the path is under *Details*.
 | 110 | Light trap: 6 of the rivets that hold the bay's roof and floor sheets go into the open ends of the two back corner posts | Move each 19mm along, onto the rail beside the post | Y |
 | 111 | Film corners: the 8 screws that hold the clevises end level with the top of their locknuts | Use the M6×25 screw cut to 22mm; it then stands 1.9mm out of the nut | Option B, leave at 25mm uncut for now |
 | 112 | Right walkway: the next grating clip (Yd 1276) stands 1.8mm from the same tilt slide as 107's | Move it 6mm inward on its beam too | Y |
-| 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | If we leave it out, do we allow light through? |
+| 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | If we leave it out, do we allow light through? "no light gets in without it - remove the strip" (2026-12-27) |
 | 114 | The exposure: the safelight is never switched off, the cooler is on in one place and off in another, and three lights on the electrical panel are not covered | Safelight off; cooler off at its own control, outside; tape over the lights of the solar charger, inverter and shore charger | Y - but we need a better solution than "tape over the lights" |
-| 115 | Five units on the electrical panel have lights the film can see, and tape is not good enough. None can be turned off in its settings | Five small black hoods, fixed for good, open at the top: the film sees none of the lights and nothing has to be done before an exposure. About $25 to $45 | |
+| 115 | Five units on the electrical panel have lights the film can see, and tape is not good enough. None can be turned off in its settings | Five small black hoods, fixed for good, open at the top: the film sees none of the lights and nothing has to be done before an exposure. About $25 to $45 | option A (2026-12-27) |
 
 ### Adopting build123d
 

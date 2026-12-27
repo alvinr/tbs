@@ -12,7 +12,7 @@ import sys
 from dataclasses import dataclass, field, replace
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
+sys.path.insert(0, os.path.join(_HERE, "..", "generators"))
 
 import kernel as K                                                          # noqa: E402
 import tbs_constants as t                                                   # noqa: E402
@@ -73,6 +73,7 @@ class Part:
     tag: str = ""                 # the tag that switches it in the 3D view
     held: tuple = ()              # a clip's block: the point of its board behind the pipe, the way out from it, and its screw (catalog number, length)
     own: str = ""                 # the definition it comes from, where the whole container is put together
+    line: object = None           # the pipe, hose or cable it is a piece of
 
 
 def numbered(parts):

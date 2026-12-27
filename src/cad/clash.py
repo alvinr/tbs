@@ -7,7 +7,7 @@
     python clash.py --only walkway shelf   # only pairs with a part of these systems
     python clash.py --only walkway --both  # beside the same test on the parts the old scripts draw
 
-Intended contacts and clashes waiting for a decision are the lists of src/models/check_interference.py; CONTACTS and WAITING
+Intended contacts and clashes waiting for a decision are the lists of contact_rules.py; CONTACTS and WAITING
 add what only the defined parts show. Boxes shortlist the pairs, the common solid decides. Bolts, screws, nuts, washers and rivets are
 tested against the container's corner castings only.
 """
@@ -22,7 +22,7 @@ import numpy as np
 
 import container_all as A
 import kernel as K
-import check_interference as I
+import contact_rules as I
 
 BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
 CONTACTS = [                                                  # (part, part, why it is meant)
@@ -39,7 +39,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Weld W1$", r"^Weld W1$", "the beads of two rails meet on one post; each is drawn full length"),
     (r"^Weld W2$", r"^Weld W9$", "the beads meet in the corner; each is drawn full length"),
     (r"^(End-wall D-ring|Lash ring) 3028T31$", r"^(End-wall D-ring|Lash ring) clip 3028T31$|^Ratchet strap", "the ring in its own clip, the strap through its ring"),
-    (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking|^Circuit A", "drawing only: the flat webbing's corner; taut, the strap runs clear (check_interference.py)"),
+    (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking|^Circuit A", "drawing only: the flat webbing's corner; taut, the strap runs clear"),
     (r"^IBC-\d dip tube", r"^IBC .* (bottle|top cap)", "the dip tube goes down through its cap"),
     (r"^(Bearing (ring|collar) → mount plate|End retainer|Cap → (stile plug|stub flange)|Bottom cap → stub)", r"^(Bearing mount plate|Upper stub|Lower stub|Stile end plug)", "a screw in its tapped hole"),
     (r"^Grate clip", r"^(Transition bearing plate|Widened wall bracket, arm)", "a screw in its tapped hole"),
@@ -151,7 +151,7 @@ def reason(x, y, xrun, yrun, box, boxes):
                 return "meant", "its own clip"
     unit = next((w for p, w in I._PART_ONE_UNIT if re.search(p, x) and re.search(p, y)), None)
     w = unit or I._pair_reason(I._PART_CONTACTS, x, y) or I._pair_reason(CONTACTS, x, y)
-    return ("meant", w) if w else ("meant", "listed in check_interference._SANCTIONED_SOLID") if I.is_sanctioned_solid(x, y) else None
+    return ("meant", w) if w else ("meant", "listed in contact_rules._SANCTIONED_SOLID") if I.is_sanctioned_solid(x, y) else None
 
 
 def find(today, only, jobs):

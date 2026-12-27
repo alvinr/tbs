@@ -90,6 +90,9 @@ Each has a before/after picture; the path is under *Details*.
 | 106 | Both fans: rated 10 to 13.2V, but the battery is charged at up to 14.6V; the airflow estimate is also just under 10 air changes per hour | A 12V converter in each fan's circuit, and the faster 12HHB fan | 106 can proceed (2026-12-26). On the place: "yes, put the converters and switched on the same panel, make 200mm taller. Think about switch location as access by out regular human (1.8m tall) withou a stool. If that means relocating the switches lower, then do that." (2026-12-26). On the panel with the solar charger raised: "Third. View looks Good." (2026-12-26) |
 | 107 | Right walkway: one grating clip stands 1.8mm from the film's bottom right tilt slide | Move that one clip 6mm inward on its beam | yes (2026-12-26) |
 | 108 | The pinhole carrier's countersink cuts the picture off when the film is forward of Yd 1770, or tilted or swung at mid-rail | Widen the countersink from 100° to 120°, and say in the reports and the manual how far back the film must stand for a whole picture | |
+| 109 | Water pipes: 29 straights are too short for the two real elbows at their ends, by 5 to 41mm | Move the lanes that miss by 5 to 7mm; put two 45° elbows in the tight steps; bring you the rest one by one, drawn | |
+| 110 | Light trap: 6 of the rivets that hold the bay's roof and floor sheets go into the open ends of the two back corner posts | Move each 19mm along, onto the rail beside the post | |
+| 111 | Film corners: the 8 screws that hold the clevises end level with the top of their locknuts | Use the M6×25 screw cut to 22mm; it then stands 1.9mm out of the nut | |
 
 ### Adopting build123d
 
@@ -1593,6 +1596,52 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Now:** nothing built. `image_light.py` traces the light and fails if any position lights less than today's.
 - **OK to widen the countersink to 120° and put the film depths in the reports and the manual?**
 
+### 109. Real elbows are longer than the short steps in the pipes
+
+- **Problem:** a ½in elbow reaches 31.8mm from its center to the face of its hub, so two on one straight need 63.6mm between corners. 29 straights in 16 lines have less, and one elbow stands 61mm from a tee that needs 64mm.
+- **Real or drawing:** Real. The models draw an elbow as a bend in the pipe, without its hub, so no clash showed. The old pipe check allowed 42.6mm. Decision 92 was the same fault under the right walkway, and that one is fixed.
+- **Where:**
+
+| How short | Straights | Lines |
+|---|---|---|
+| 5 to 7mm (57 to 59mm, needs 63.6) | 10 | The loops over the IBC-3 and IBC-4 caps (recycle, waste, both draws); tray sump to P-04, both turns; DV-02 waste, first turn; filter F3 to SV-01 |
+| 11 to 14mm (50 to 52mm) | 3 | SV-01 to DV-01; DV-02 waste at tote height; blue trunk's turn down to the tray |
+| 19 to 41mm (23 to 45mm) | 9 | P-05 to X3 (two), P-03 to X4, X1 fill (two), DV-01 recycle, IBC-3 draw to its tee, DV-02 feed to F1, DV-02 waste behind the skid |
+| Last elbow too near a port or cap | 7 | F3 outlet (two), ACC-01 in and out, both cap elbows on the lower totes, blue trunk's first elbow |
+
+- **Options:**
+    - **A. Longer steps.** Move one lane of each pair so the corners stand 64mm apart. No new parts. Easy for the first group; the corridor boards have no room for all of the third.
+    - **B. Two 45° elbows in a step.** They fit a step of 36mm or more and take the same length along the pipe. The elbow is the 417-005 already on the parts list for 97.
+    - **C. Union or street elbows.** A street elbow saves the pipe between two hubs. I have no maker's size for the 90° one.
+- **Recommended:** A for the first two groups, B for the three plain steps in the third (X1 fill, IBC-3 draw, P-05, whose other short straight then has room too), and a drawing from me for each one left over.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/109-elbows.png`
+- **Now:** nothing moved. `line_check.py` lists all 30 on every run and fails on any new one.
+- **OK to re-lay these pipes that way?**
+
+### 110. Rivets over the open ends of the bay's corner posts
+
+- **Problem:** the bay's roof and floor sheets are riveted to the cage every 60mm. Six of those rivets stand over the open end of a 2in corner post, where there is nothing to grip.
+- **Real or drawing:** Real. The drawings place the rivets by even spacing from the corner.
+- **Options:**
+    - **A. Move each 19mm along, onto the rail beside the post.** The first rivet is then 59mm from the corner instead of 40mm. Same count.
+    - **B. Weld a cap plate on the posts.** Four small plates and their welds, to keep the spacing.
+- **Recommended:** A. The sheet is held on both sides of the corner within one normal spacing.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/110-corner-rivets.png`
+- **Now:** nothing moved.
+- **OK to move the six rivets?**
+
+### 111. The clevis screws end level with their locknuts
+
+- **Problem:** each film corner's clevis is held by two M6×20 screws through 14.1mm of metal into a 6mm nylon locknut. The screw ends level with the top of the nut. A nylon locknut should have a thread or two showing, or the nylon may not grip.
+- **Real or drawing:** Real, measured on the parts. The next size, M6×25, stands 4.9mm out and comes within 1.1mm of the rod end's rubber boot at 28° of swing.
+- **Options:**
+    - **A. M6×25 (92125A242) cut to 22mm.** 1.9mm out of the nut, 3.9mm clear of the boot. Eight cuts.
+    - **B. M6×25 as bought.** No cutting; 1.1mm to a soft boot.
+    - **C. Leave it.**
+- **Recommended:** A.
+- **Now:** nothing changed.
+- **OK to use the M6×25 cut to 22mm?**
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1711,6 +1760,8 @@ The fixes belong on `tidy-up`.
 | E107 | Parts list `tee-half`; Water System Sheet 1; plumbing report §4.1 | **Fixed.** Ten ½in tees listed, five in the design: the old count of six plus the four 1in tees moved over when the 1in pipe went. Sheet 1 drew SV-02 on a branch (it sits in the line), left two tees unmarked, and still gave 1in pipe and 1 gal accumulators |
 | E108 | Operating manual | **Fixed with 106.** The ventilation report and the energy table have the fans off for the exposure, but the manual never switched them off before it or on again after |
 | E109 | Main panel, 3D models and Electrical Sheets 5 and 10 | **Fixed with 106.** The solar charger's solar wires were drawn going in through its back and its screw holes were guessed. The real terminals are in one row underneath, and the slots are 176 × 71.5mm apart |
+| E110 | `plumbing_panel_mass.py`; weight report; tote frame report | **Fixed.** The pump panel's weight counted 5.8m of pump cable as pipe full of water, and each one-way valve three times. It weighs 52kg, not 55kg |
+| E111 | `walkway_def.py`, right walkway's pipe cover | **Fixed.** The cover's fourth screw was listed through the center grating piece; the near piece is under it, and now has its hole |
 
 ## What is done
 

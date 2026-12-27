@@ -21,7 +21,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.join(HERE, "..", "generators")
 ASSETS = os.path.join(HERE, "..", "..", "docs", "assets")
-sys.path[:0] = [os.path.join(HERE, "..", "models"), GEN]
+sys.path.insert(0, GEN)
 
 
 def words(fig):

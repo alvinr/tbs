@@ -22,8 +22,8 @@ import time
 import numpy as np
 from scipy.spatial import cKDTree
 
-import container_all  # noqa: F401 — first: it sets the paths to the constants and the old scripts
-import check_interference as I
+import container_all  # noqa: F401 — first: it sets the path to the constants
+import contact_rules as I
 import clash
 import sweep
 

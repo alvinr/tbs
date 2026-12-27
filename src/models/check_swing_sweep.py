@@ -19,6 +19,8 @@ import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [_HERE, os.path.join(_HERE, "..", "generators")]
+sys.path.append(os.path.join(_HERE, "..", "cad"))
+from swing_rules import LT_DESIGNED_CONTACT, LT_START_DEG, REGION as _REGION, stowed  # noqa: E402
 _NUM = r"(-?[\d.]+?)\.mm"
 
 # Overview components holding FIXED parts that live in the swing's reach (pinhole wall / ceiling / floor near the
@@ -38,13 +40,10 @@ TRANSPORT_STAYS = re.compile(r"U-rail STUB|Rail far flange|FP far-left|Rail join
 SWING_ERASED = re.compile(r"^(EPDM seal left|EPDM seal right|EPDM seal bottom L$|EPDM seal bottom R$|EPDM seal top$)"
                           r"|^(U-rail|Rail far flange|Rail joint|Bridge |Saddle|Seat |FP |Hub )")
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
-_REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)
 # The light trap's OWN fixed parts (lighttrap ruby): the door frame, the fixed left box + ply, the fixed far strip.
 # Their EPDM / brush seals are designed contacts; and a part the closed leaf already touches is only a hit if the
 # swing still runs into it past LT_START_DEG (the first fraction of a degree is the seal/butt line opening).
 LT_FIXED_COMPONENTS = ("Fixed Door Frame", "Fixed left panel", "Fixed far box")
-LT_DESIGNED_CONTACT = re.compile(r"EPDM|brush|bristle|^Casting foam pad", re.I)
-LT_START_DEG = 0.5
 LT_SWING_THROUGH = re.compile(r"Cam latch", re.I)   # leaf parts that pass THROUGH the fixed box by design (the released cam + shank leave by its slot)
 
 
@@ -169,18 +168,6 @@ def lt_obstacles():
         b = _bbox(P, v)
         boxes[(comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))] = b
     return boxes
-
-
-def stowed():
-    """Items carried INSIDE for transport, at their stowed positions (tbs_constants) — the swing must clear them too."""
-    import tbs_constants as t
-    n, th, foam = t.SOLAR_N, t.SOLAR_PANEL_T, t.SOLAR_STOW_FOAM
-    sy0 = t.SOLAR_REST_FACE_YD
-    return {"Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
-                                               sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W],
-            "Left rail sections (stowed on the far walkway)": [t.FP_RAIL_STOW_X0, t.FP_RAIL_STOW_YD[0], t.WALKWAY_H,
-                                                              t.FP_RAIL_STOW_X0 + t.LEFT_CUT_YD - t.FP_CORNER_SEAT_PLATE_T, t.FP_RAIL_STOW_YD[1] + t.FP_RAIL_WEB,
-                                                              t.WALKWAY_H + t.FP_RAIL_FLANGE]}
 
 
 def cooler_hits():

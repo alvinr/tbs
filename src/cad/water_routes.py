@@ -39,6 +39,9 @@ PIPE_IN = 33                                                 # a pipe's end from
 BAND, BAND_PITCH = 60, 120                                   # brown bands on a line that carries either water
 
 
+TEE = ("BV-05 trunk tee", (*BV05[:2], TRUNK_Z), (0, 0, 1), (1, 0, 0))      # name, where its bores cross, toward the branch, along the run
+
+
 def bands(line):
     """The brown bands on a blue line that carries either water, along each straight between its corners."""
     P, keep, name = [], 1.25 * line.od, line.name + " stripe"
@@ -58,5 +61,5 @@ def spray():
     fresh = Route("bv05-fresh", "BV-05 fresh supply (trunk -> selector)", [(x, y, TRUNK_Z), (x, y, z - port)], color=t.C_PIPE_FRESH, bend=t.PVC40_EL90_G["1/2"], **half)
     used = Route("bv05-used", "ACC-02 -> BV-05 (recycled spray)", [acc, (run, *acc[1:]), (run, lane, z), (run, y, z), (x + port, y, z)], color=t.C_PIPE_RECYCLE, bend=t.PVC40_EL90_G["1/2"], **half)
     up = Route("bv06-riser", "BV-05 -> BV-06 (up the pinhole wall)", [(x, y, z + port), (x, y, SPRAY_TOP_Z), (x, y + 2 * HALF, SPRAY_TOP_Z)], color=t.C_PIPE_FRESH, **half)
-    return (bought.put("tee-half", None, "BV-05 trunk tee", (x, y, TRUNK_Z), x=UP, z=(1, 0, 0)) + fresh.parts() + used.parts() + up.parts() + bands(up) + bought.put("valve-3way-half", "bv-05", "3W-BV-05 (Blue/Brown selector)", BV05, x=(1, 0, 0), y=OUT)
+    return (bought.put("tee-half", None, *TEE[:2], x=TEE[2], z=TEE[3]) + fresh.parts() + used.parts() + up.parts() + bands(up) + bought.put("valve-3way-half", "bv-05", "3W-BV-05 (Blue/Brown selector)", BV05, x=(1, 0, 0), y=OUT)
             + bought.put("valve-v050fp-supply", "bv-06", "BV-06 (spray on/off)", (x, y, t.BV06_Z), z=UP, y=OUT))

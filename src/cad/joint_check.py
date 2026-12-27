@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""joint_check.py — every bolt, screw and rivet of every definition against the parts it holds, on the solids themselves.
+
+    python joint_check.py [--only walkway_def panel_def] [--all]     # exit 1 on a fault that is neither in KNOWN nor in WAITING; --all prints the explained ones too
+
+    MISSES   the fastener's line does not run through a part it is meant to hold
+    EDGE     its center is nearer than 1.5 diameters to an edge of that part, a slot or cutout counted as an edge
+    SHORT    its tip does not come out of its nut
+    LOOSE    a fastener drawn as a part of its own touches nothing but other fasteners
+    PROUD    its tip stands more than 25mm past everything it holds
+"""
+import argparse
+import importlib
+import math
+import multiprocessing as mp
+import re
+import sys
+
+import container_all
+import kernel as K
+import vent_def
+from contact_rules import _PART_HARDWARE as HARDWARE
+from part import CATALOG, move, thick
+
+EDGE, PROUD, GRACE = 1.5, 25.0, 1.0                          # diameters · mm · mm off the edge rule, for a hole exactly on it
+DEFS = ("disc_def", "drum_def", "electrical_def", "electrical_pan_def", "electrical_trunk_def", "film_def", "ibc_def", "panel_def", "shelf_def", "spray_def", "spray_tray_def",
+        "vent_def", "vent_fan_a_def", "vent_fan_b_def", "walkway_def", "waterpanel_def", "waterpanel_skid_def")
+NEIGHBORS = {"band": vent_def.band, "endwall": vent_def.end_wall}           # what the fans screw to, drawn by other definitions
+LOOSE = re.compile(r"^(?!.*(nut|washer|sleeve|weld,|plate|stack|ring|cover$|barrel|elbow|->|Lug)).*\b(bolt|screw|stud)s?\b", re.I)      # a fastener drawn as a part: studs welded to the wall, bought units' own screws
+KNOWN = [       # (kind, fastener, part, reason)
+    ("EDGE", r"^Cap → stub flange", r"^Upper stub", "M8 centered in a 20.5mm wide flange, 6.2mm of steel each side of the hole (tbs_constants LT_STUB_FLANGE_LIG); six share the drum's weight"),
+    ("EDGE", r"^Switch screw", r"^EP access panel", "the battery switch's own corner holes round the opening for its body"),
+    ("EDGE", r"^Clip screw, lip", r"^Cross-member clip|^Plywood side lip", "#14 beside the clip's other leg; the 18mm ply behind has the rest of the lip"),
+    ("EDGE", r"^.. lip screw", r"^Depth rail|^Rail lip", "M3 on the center of a 1/4in bar, the widest the rollers leave room for; one every 300mm, they locate the lip"),
+    ("EDGE", r"^.. stop screw", r"^Rack-back stop|^Depth rail", "two M4 in a 13mm block between the load roller and the keeper; the block is pushed along the screws' heads, not off them"),
+    ("EDGE", r"^.. tilt bolt", r"^Clevis U", "the leg ends are cut round the bolt so that they clear the hanger over the whole tilt and swing (FP_CLEVIS_END_R)"),
+    ("EDGE", r"^Roof cap bolt", r"^Post-end plug", "the plug is a disc welded into the post's end: its rim is held all round"),
+    ("EDGE", r"^Stay anchor bolt", r"^Container near wall", "the 1.6mm corrugated sheet is clamped between two 1/2in plates; the crush sleeve carries the bolt"),
+    ("EDGE", r"^Slot strip rivet", r"^Slot strip", "slots along the strip, so that the plastic can grow"),
+    ("EDGE", r"^Latch screw", r"^Strip batten", "#6 wood screw beside the latch's own second hole; the latch pulls along the batten"),
+    ("EDGE", r"^[LR] saddle bolt", r"^Axle saddle|^Carriage wing", "M6 on the center of a 1/2in saddle; the axle is held between the two bolts"),
+    ("EDGE", r"^Ball-joint screw", r"^Spray beam", "the igus housing's own 26mm hole pattern on the 1-1/2in beam"),
+    ("PROUD", r"^Header plate bolt|^Roof ear bolt", "", "into a rivet nut in the container's hollow rail: the rest of the bolt ends in its hollow"),
+    ("PROUD", r"^Sill screw", "", "into the container's door sill, drawn as a plate; its section is not known yet"),
+    ("PROUD", r"^Clip block screw", "", "from the back of the board into a pipe clip's ply block, which water_clips_def draws"),
+]
+WAITING = [     # real faults, not yet decided: printed on every run
+    ("MISSES", r"^Cap rivet", r"^Cage post", "decision 110: stands over the open end of a corner post, nothing to grip"),
+    ("SHORT", r"^.. clevis screw", "", "decision 111: M6×20 ends level with the top of its nut"),
+]
+
+
+def spans(body, j, limit, reach):
+    """Where the fastener's line, or lines just beside it where the part is already bored, run in the part: [(from, to)] from its seat, those that begin before `limit`."""
+    start = move(j.at, j.d, -1)
+    runs = lambda p: [(a - 1, b - 1) for a, b in K.along(body, p, j.d, reach + 1) if b - a > 0.2 and a - 1 < limit]
+    got = runs(start)
+    if got:
+        return got
+    u = (0, 0, 1) if abs(j.d[2]) < 0.9 else (1, 0, 0)
+    w = (j.d[1] * u[2] - j.d[2] * u[1], j.d[2] * u[0] - j.d[0] * u[2], j.d[0] * u[1] - j.d[1] * u[0])
+    n = math.hypot(*w)
+    w = tuple(q / n for q in w)
+    u = (j.d[1] * w[2] - j.d[2] * w[1], j.d[2] * w[0] - j.d[0] * w[2], j.d[0] * w[1] - j.d[1] * w[0])
+    for r in (own(j) + 1.5, own(j) + 4):
+        ring = [runs(move(move(start, w, r * math.cos(math.radians(a))), u, r * math.sin(math.radians(a)))) for a in range(0, 360, 45)]
+        if any(all(ring[(k + m) % 8] for m in (0, 1, 4, 5)) for k in range(4)):              # two neighboring lines and the two across from them
+            return min((q for q in ring if q), key=len)
+    return []
+
+
+def own(j):
+    """Radius of the hole the fastener or its nut needs."""
+    return max(j.cat["d"], j.hole, CATALOG[j.nut].get("drill", 0) if j.nut else 0) / 2
+
+
+def edge(body, p, d, cache, key):
+    """The least distance from p to an edge of the part, in the plane square to the fastener. A circle round the fastener, its hole or the rim of a washer or plug, is no edge."""
+    c = sum(a * b for a, b in zip(p, d))
+    k = key, tuple(round(q, 3) for q in d), round(c, 1)
+    if k not in cache:
+        o = tuple(q * c for q in d)
+        cache[k] = o, K.slice_across(body, o, d)
+    o, faces = cache[k]
+    x, y = K.in_plane(o, d, p)
+    best = 1e9
+    for loop in (q for f in faces for q in f):
+        far = [math.hypot(a - x, b - y) for a, b in loop]
+        if max(far) - min(far) < 1:
+            continue
+        for (a, b), (e, f) in zip(loop, [*loop[1:], loop[0]]):
+            n = (e - a) ** 2 + (f - b) ** 2
+            t = max(0, min(1, ((x - a) * (e - a) + (y - b) * (f - b)) / n)) if n else 0
+            best = min(best, math.hypot(a + t * (e - a) - x, b + t * (f - b) - y))
+    return best
+
+
+def check(name):
+    """→ [(kind, definition, fastener, part, value, limit)] and the number of fasteners."""
+    D = importlib.import_module(name)
+    P, J = D.build(with_drum=True) if name == "panel_def" else D.build()
+    by, out, cache = {p.key: p for p in P}, [], {}
+    for key, of in NEIGHBORS.items():
+        if any(key in (*j.through, j.into) for j in J):
+            by[key] = of()
+    for j in J:
+        c, d = j.cat, j.cat["d"]
+        who = f"{j.name}: {j.spec}"
+        last = 0
+        for key in [*j.through, *([j.into] if j.into else [])]:
+            p = by[key]
+            body = p.blank or p.solid
+            got = spans(body, j, j.grip - 0.3 if key != j.into else max(j.grip + 3, c["L"]), j.grip + max(60, c["L"]))
+            if not got:
+                out.append(("MISSES", name, who, p.name, 0, 0))
+                continue
+            if key == j.into:
+                got = got[:1]
+            last = max(last, got[-1][1])
+            if p.make == "bought":                           # its maker's own holes
+                continue
+            near = min(edge(body, move(j.at, j.d, (a + b) / 2), j.d, cache, key) for a, b in got)
+            if near < EDGE * d - GRACE:
+                out.append(("EDGE", name, who, p.name, near, EDGE * d))
+        past = c["L"] - last - sum(thick(q) for q in (*j.under, *j.back))
+        if past > PROUD:
+            out.append(("PROUD", name, who, "", past, PROUD))
+        if c["kind"] in ("rivet", "set"):
+            continue
+        nuts = [q for q in j.back if "af" in CATALOG[q] and "h" in CATALOG[q]]
+        if nuts:
+            free = c["L"] - sum(thick(q) for q in (*j.under, *j.back)) - j.grip
+            if free < -0.05:
+                out.append(("SHORT", name, who, nuts[-1], free, 0))
+    return out, len(J)
+
+
+def loose():
+    """Fasteners drawn as parts: each must stand in, or against, something that is not a fastener."""
+    P = [(p, K.bounds(p.solid)) for p in container_all.contents()]
+    out, n = [], 0
+    for p, (lo, hi) in P:
+        if not LOOSE.search(p.name) or ": " in p.name:
+            continue
+        n += 1
+        near = [q for q, (a, b) in P if q is not p and not HARDWARE.search(q.name) and all(a[i] < hi[i] + 0.5 and b[i] > lo[i] - 0.5 for i in range(3))]
+        grown = K.box(*(v - 0.5 for v in lo), *(b - a + 1 for a, b in zip(lo, hi)))
+        if not any(K.overlap(grown, q.solid) > 0.5 for q in near):
+            out.append(("LOOSE", p.tag, p.name, "", 0, 0))
+    return out, n
+
+
+def why(row, table):
+    kind, _, who, part, *_ = row
+    return next((w for k, a, b, w in table if k == kind and re.search(a, who) and re.search(b, part)), None)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", default=DEFS)
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--jobs", type=int, default=6)
+    a = ap.parse_args()
+    with mp.get_context("spawn").Pool(a.jobs) as pool:
+        got = pool.map(check, a.only, chunksize=1)
+    if a.only == DEFS:
+        got.append(loose())
+    rows = {}
+    for out, _ in got:
+        for r in out:
+            q = rows.setdefault(r[:4], [0, r])
+            q[0] += 1
+            if r[4] < q[1][4]:
+                q[1] = r
+    count = {"NEW": 0, "waiting": 0, "explained": 0}
+    for n, r in sorted(rows.values(), key=lambda q: (q[1][0], q[1][1])):
+        wait, known = why(r, WAITING), why(r, KNOWN)
+        state = "waiting" if wait else "explained" if known else "NEW"
+        count[state] += 1
+        if a.all or state != "explained":
+            size = "" if r[0] in ("MISSES", "LOOSE") else f" {r[4]:.1f}mm" + (f" of {r[5]:.1f}mm" if r[5] else "")
+            print(f"  {state:9s} {r[0]:6s} {n:3d}× {r[2]:.60s}{f', {r[3]:.50s}' if r[3] else ''}{size}  [{r[1]}]{' — ' + (wait or known) if wait or known else ''}")
+    print(f"{sum(n for _, n in got):,} fasteners in {len(a.only)} definitions: {count['NEW']} new fault(s), {count['waiting']} waiting for a decision, {count['explained']} explained")
+    sys.exit(bool(count["NEW"]))
+
+
+if __name__ == "__main__":
+    main()

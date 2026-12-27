@@ -156,6 +156,13 @@ def common(a, b):
     return sum(s.volume for s in got), tuple(min(b[0][k] for b in box) for k in range(3)), tuple(max(b[1][k] for b in box) for k in range(3))
 
 
+def shared(a, b):
+    """The boxes of the separate places where two solids meet: [(low corner, high corner)]."""
+    got = a.intersect(b)
+    got = [s for q in (got if isinstance(got, (list, tuple)) else [got]) if q is not None for s in q.solids()]
+    return [bounds(s) for s in got]
+
+
 def round_bar(body):
     """True for a plain cylinder: a straight pipe, cable or pin."""
     kinds = sorted(f.geom_type.name for f in body.faces())
@@ -208,6 +215,17 @@ def slice(body, n, at, h, v):
     """Cut faces on the plane where axis n (0 X, 1 Yd, 2 Z) equals `at`, each a list of loops in the (h, v) axes."""
     o, z, x = ([1.0 if k == q else 0.0 for k in range(3)] for q in (n, n, h))
     return _section(body, Plane([c * at for c in o], x_dir=x, z_dir=z), lambda p: (tuple(p)[h], tuple(p)[v]))
+
+
+def slice_across(body, p, d):
+    """Cut faces on the plane through point p square to the unit vector d, each a list of loops [(x, y)] in the plane, p at (0, 0)."""
+    pl = Plane(origin=p, z_dir=d)
+    return _section(body, pl, lambda v: tuple(pl.to_local_coords(v))[:2])
+
+
+def in_plane(o, d, p):
+    """Point p in the coordinates slice_across() gives for the plane through o."""
+    return tuple(Plane(origin=o, z_dir=d).to_local_coords(Vector(*p)))[:2]
 
 
 def section_level(body, z):

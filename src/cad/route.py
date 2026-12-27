@@ -91,8 +91,14 @@ class Route:
             else:
                 body = K.bend(q[1], q[2], q[3], r, q[4]) if q[5] > r else K.ball(go(q[1], sub(q[2], q[1]), 0.3), r)     # tighter than its own radius: a mitered corner
                 name, reg = self.name + " elbow", self.fitting or self.reg
-            out.append(Part(f"{self.key}-{n}", name, body, None, reg, self.color, make="bought", plain=True, tag=self.tag))
+            out.append(Part(f"{self.key}-{n}", name, body, None, reg, self.color, make="bought", plain=True, tag=self.tag, line=self))
         return out
+
+
+def clamp_radius(od):
+    """Outside radius of the loop of the clamp for a line of this diameter."""
+    c = bought.clamp_for(od)
+    return (od + c["H"] - c["ID"]) / 2
 
 
 def clamp(key, name, od, at, back, side, foot=40.0, block=True):
@@ -102,8 +108,7 @@ def clamp(key, name, od, at, back, side, foot=40.0, block=True):
     away = unit(sub(at, back))
     along = cross(unit(side), away)
     c = bought.clamp_for(od)
-    ro = (od + c["H"] - c["ID"]) / 2                         # outside of the loop on this line
-    gap, w, out = math.dist(at, back) - ro, t.WASHER_90295A218, []
+    gap, w, out = math.dist(at, back) - clamp_radius(od), t.WASHER_90295A218, []
     if gap > 2 * w["T_MAX"] and not block:
         pass
     elif gap > 2 * w["T_MAX"]:

@@ -27,8 +27,11 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `viewer.py`, `assembly.py` | the web viewer, and the node tree its motions turn |
 | `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`, all 11 of them |
 | `container_parts.py` | every part in the container by the component it belongs to, for the models that show several systems |
-| `clash.py` | which parts share space, on the solids themselves; uses the contact and waiting lists of `check_interference.py`, and its own for welds, sleeves and the container |
+| `clash.py` | which parts share space, on the solids themselves; uses the lists in `contact_rules.py`, and its own for welds, sleeves and the container |
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
+| `joint_check.py` | every bolt, screw and rivet on the solids: holds something, 1.5 diameters from an edge, long enough for its nut, not standing far out (about 10 s) |
+| `line_check.py` | every pipe, duct and cable: room for its real elbows and bends, tees on their ports, one-way valves in a straight, clips on a pipe, no more than 500mm between supports (about 20 s) |
+| `contact_rules.py`, `swing_rules.py` | which contacts are meant, and which parts move, stay or come out for the swing; the old checks in `src/models` read them from here |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
 | `film_reach.py` | the film plane at each end of its travel and at its tilt and swing limits, against everything around it |
 | `image_light.py` | how much of the picture the pinhole lights at 13 film positions, traced through the real holder, panel and film frame; fails if any lights less than recorded (decision 108) |

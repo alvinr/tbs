@@ -80,15 +80,24 @@ def valves():
     return P
 
 
+CHECK_VALVES = [        # (name, center, the way the water flows)
+    ("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", (cp.MERGE4[0] - cp.MERGE_CV_DX, *cp.MERGE4[1:]), E),
+    ("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", (*cp.MERGE4[:2], cp.MERGE_CV3_Z), UP),
+    ("X1 one-way valve", (cp.X1_CV_X, cp.X1_TEE_Y, cp.X1_TEE_Z), E)]
+TEES = [                # (name, where its bores cross, toward the branch, along the run)
+    ("IBC-4 waste merge tee", cp.MERGE4, (-1, 0, 0), UP),
+    ("Blue draw tee", (cp.STN_DRAW_TEE_X, cp.STN_DRAW_YD, cp.STN_DRAW_TEE_Z), (0, 0, -1), E),
+    ("X1 fill tee", (cp.STN_X["fill IBC-2"], cp.STN_FILL_YD, cp.STN_TEE_Z), UP, E),
+    ("IBC-3 draw tee (P-02 / P-05)", cp.IBC3_TEE, UP, E)]
+
+
 def fittings():
     """One-way valves, tees, the three-way valve's adapters, the bushings in the tote caps, the sump strainer and the dosing plug."""
     P, W = [], (0, 0, -1)
-    m, d1, run = cp.MERGE4, (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ), t.DV_SMC639["RUN_L"] / 2
-    for name, at, flow in (("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", (m[0] - cp.MERGE_CV_DX, *m[1:]), E), ("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", (*m[:2], cp.MERGE_CV3_Z), UP),
-                           ("X1 one-way valve", (cp.X1_CV_X, cp.X1_TEE_Y, cp.X1_TEE_Z), E)):
+    d1, run = (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ), t.DV_SMC639["RUN_L"] / 2
+    for name, at, flow in CHECK_VALVES:
         P += bought.put("check-valve-half", None, name, at, z=flow, y=FAR)
-    for name, at, branch, along in (("IBC-4 waste merge tee", m, (-1, 0, 0), UP), ("Blue draw tee", (cp.STN_DRAW_TEE_X, cp.STN_DRAW_YD, cp.STN_DRAW_TEE_Z), W, E),
-                                    ("X1 fill tee", (cp.STN_X["fill IBC-2"], cp.STN_FILL_YD, cp.STN_TEE_Z), UP, E), ("IBC-3 draw tee (P-02 / P-05)", cp.IBC3_TEE, UP, E)):
+    for name, at, branch, along in TEES:
         P += bought.put("tee-half", None, name, at, x=branch, z=along)
     for port, at, out in (("inlet", (*d1[:2], d1[2] - t.DV_SMC639["BR_L"]), W), ("recycle", (d1[0] + run, *d1[1:]), E), ("waste", (d1[0] - run, *d1[1:]), (-1, 0, 0))):
         P += bought.put("pvc-adapter-half", None, f"3W-DV-01 {port} male adapter", at, z=out, y=FAR)

@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Bolt and pipe rules on the real parts**: `joint_check.py` and `line_check.py` replace the old checks' bolt, pipe-bend and pipe-support rules, and fail on anything new. They raised three questions (decisions 109 to 111): short straights between water-pipe elbows, six rivets over open tube ends, and eight clevis screws level with their nuts.
+- **Pump panel weight corrected, 55 to 52kg**: it is now weighed from the Python definitions. The old figure counted pump cable as water-filled pipe and each one-way valve three times. The weight report, transport options and tote frame load check follow.
 - **All 11 web 3D models built from the Python definitions alone**: parts, scenes, labels, tags and click motions of the overview, construction, light trap, tote and pinhole disc models moved into `src/cad`, joining the six already there. The old scripts are read only to compare the two. In the light-trap viewer the tray, walkways and wall stays are now the defined parts, and the cargo doors have a tag of their own.
 - **DV-01 waste run on the new tote sheets**: Tote Sheets 4 and 5 now show the line from DV-01 into the IBC-4 waste merge tee, with DV-01, CV-2 and CV-3, as the published sheets already do.
 - **New drawings no longer read the SketchUp scripts for parts**: every part, neighbor and coordinate on the 148 new sheets now comes from the Python definitions. A few neighbors are drawn truer as a result: real elbows, hollow tubes and the tote straps.

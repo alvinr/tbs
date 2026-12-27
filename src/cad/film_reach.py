@@ -18,7 +18,7 @@ import tempfile
 
 import numpy as np
 
-import container_all  # noqa: F401 — first: it sets the paths to the constants and the old scripts
+import container_all  # noqa: F401 — first: it sets the path to the constants
 import clash
 import film_def as F
 import kernel as K

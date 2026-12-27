@@ -160,7 +160,8 @@ def clips(P, J):
             arm = next(p for p in P if p.key == key.replace("tplate", "arm"))
             arm.solid = K.cut(arm.solid, K.rod((x, y, GZ), (0, 0, -1), TAP_DRILL[t.WALKWAY_CLIP_SCREW_D] / 2, TPT + AT + 1))
     for x, y in cover:
-        deck = "deck-right-near" if y < ARM_YDS[0] + t.RWK_ARM_W / 2 else "deck-right-center"
+        probe = K.box(x - 1, y - 1, GZ + 1, 2, 2, 2)
+        deck = next(p.key for p in P if p.key.startswith("deck-right") and K.common(p.solid, probe))
         J.append(Joint("Pipe cover screw", "91420A444", "panel-bottom-apron-screws", (x, y, t.RWK_COVER_Z[1]), (0, 0, -1), ["cover", "cover-rubber", deck], t.RWK_COVER_Z[1] - GZ, landing(P, x, y)[0], nut="95105A183", wall=AT))
     for p in P:
         if p.key in ("arm-n", "arm-f"):

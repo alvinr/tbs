@@ -80,9 +80,28 @@ The list comes from a search of the repo on 2026-12-25. Nothing here is removed 
 | Today | What it does | Replaced by | Left to do |
 |---|---|---|---|
 | 11 `models/*.skp` (80 MB) | The 3D models | `src/cad/*_def.py`, drawn by `viewer.py` | Done: all 11 build from definitions alone, with their scenes, labels and motions (`<name>_web.py`). `same_model.py` compares each with the old one and finds no difference without a recorded reason |
-| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Every part, neighbor and coordinate the definitions and sheets use now comes from `src/cad` or `tbs_constants.py`. Still reading the scripts: the comparisons (`same_model.py`, `clash.py --both`), the contact lists and part rules the clash and swing checks import from the old checks (last row), and the tote frame's load check, which weighs the pump panel from the water script (`plumbing_panel_mass.py`) |
+| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Every part, neighbor and coordinate the definitions and sheets use now comes from `src/cad` or `tbs_constants.py`. Only the comparisons still read the scripts (`same_model.py`, `clash.py --both`). The lists of intended contacts and the pump panel's weight, which the tote frame's load check uses, now come from `src/cad` too, and the old checks read them from there |
 | `src/cad/old/`: `backend.py`, `models.py`, `sketchup_standin.rb`, `old_model.py` and three more | Run those scripts in plain Ruby for their parts, tree, scenes and labels | Scenes, labels and motions kept with each model in `src/cad` | Done. The folder is there only for the comparisons and goes with the old scripts, and Ruby with it |
-| `check_interference.py`, `check_pipe_supports.py`, `check_swing_sweep.py`, `check_film_plane_motion.py`, `check_spray_sweep.py`, `check_shirt_slots.py`, `rb_geometry.py` | Clash, support and motion checks, read from the `.rb` files or from the live model | `clash.py`, `sweep.py`, `light_check.py`, on the true solids | `clash.py` is run beside the old check for shelf, walkway and tote frame, with every difference explained. Bring over the bolt, pipe-bend and support rules. With them: `plumbing_panel_mass.py`, which weighs the pump panel for the tote frame's load check from the water script, weighs it from the definitions |
+| `check_interference.py`, `check_pipe_supports.py`, `check_swing_sweep.py`, `check_film_plane_motion.py`, `check_spray_sweep.py`, `check_shirt_slots.py`, `rb_geometry.py` | Clash, support and motion checks, read from the `.rb` files or from the live model | `clash.py`, `joint_check.py` (bolts), `line_check.py` (bends, elbows, tees, one-way valves, clips, spans), `sweep.py`, `turn.py`, `film_reach.py`, `light_check.py`, on the true solids | Done: every rule of the old checks is in one of the new ones. See *The bolt and pipe rules, old and new* below |
+
+### The bolt and pipe rules, old and new
+
+The old bolt check tested boxes, and only against the steel it knew. It gave 90 flags, each with a written reason and none a real fault: most came from
+plywood, tube and wall it did not count as something to bolt to. The new one follows each of 2,037 fasteners through the real parts. A line below can
+stand for several of the same fastener.
+
+| Rule | Old check | New check |
+|---|---|---|
+| Bolt holds nothing | 58 flags, none a fault | **1 line, a fault: six rivets over open tube ends (decision 110).** A second, a cover screw listed through the wrong grating piece, is fixed |
+| Hole nearer than 1.5 diameters to an edge | 23 flags, none a fault | 39 lines, each explained in `joint_check.py`; none a fault |
+| Bolt standing more than 25mm out | 9 flags, none a fault | 5 lines, all ending in a hollow rail, the door sill or a clip's block |
+| Bolt too short for its nut | not tested | **4 lines, the 8 clevis screws (decision 111)** |
+| Elbow without room | tested by the pipe's diameter; one known | **29 straights and a tee, by the elbow's real hub (decision 109)** |
+| Pipe off an axis or 45°, tee off its ports, one-way valve in a bend, empty clip | 0 | 0 |
+| Straight without support for 500mm | 4 tote-top pipes known | The same, 4 more tote-top pipes (503 to 585mm; the old check took the tote's box for its tank), and the loose solar cables and cooler duct outside |
+| Pipe through a board without a hole | 0 | `clash.py` tests it on the same solids |
+
+Each rule was also given a part made wrong on purpose, and reported it.
 
 ### At the merge
 

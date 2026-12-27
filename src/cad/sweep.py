@@ -5,7 +5,7 @@
 
 Conservative advancement: at angle a the two solids are d apart; no point of the mover travels more than r·Δa, so the
 pair cannot meet before a + d/r.  Stepping by that bound leaves no angle unchecked, unlike
-sampling fixed steps.  Which parts move, stay or are out for transport is check_swing_sweep.py's own list.
+sampling fixed steps.  Which parts move, stay or are out for transport is swing_rules.py's list.
 
     python sweep.py --out DIR [--jobs 6] [--control]     # --control: add a post in the path, which must be reported
 """
@@ -19,9 +19,9 @@ import time
 
 import numpy as np
 
-import container_all  # noqa: F401 — first: it sets the paths to the constants and the old scripts
-import check_interference as I
+import container_all  # noqa: F401 — first: it sets the path to the constants
 import clash
+from contact_rules import _RUN_NOT_A_PART, _pair_reason
 
 WINDOW = 25.0             # mm: pairs that never come this close are only proven clear, not measured
 HIT = 0.02                # mm: at or below this the solids touch
@@ -39,10 +39,10 @@ JOB = {}
 
 def load(control=False):
     """JOB[case] = (movers, fixed, axis point, start°, end°); parts are (component, name, solid) in the container's frame."""
-    import check_swing_sweep as C
     import container_def
     import kernel as K
     import panel_def as P
+    import swing_rules as C
     import tbs_constants as t
     boxed = lambda q: K.box(*q[:3], *(b - a for a, b in zip(q[:3], q[3:])))
     made, js = P.build(with_drum=True)
@@ -56,13 +56,13 @@ def load(control=False):
     own += [("door end", f"{j.name}: {j.spec}", j.solid) for j in js if not j.moves and not loose(j)]
     room = [("container", p.name, p.solid) for p in container_def.build("folded")[0]]
     for who, n, s in clash.parts(False):                     # the rest of the container, as it stands for transport
-        if who in ("container_def", "panel_def", "drum_def") or not n or I._RUN_NOT_A_PART.search(n) or AWAY.search(n):
+        if who in ("container_def", "panel_def", "drum_def") or not n or _RUN_NOT_A_PART.search(n) or AWAY.search(n):
             continue
         if who == "vent_fan_b_def":
             leaf.append(("leaf", n, s))
             continue
         lo, hi = K.bounds(s)
-        if any(hi[k] < C._REGION[2 * k] or lo[k] > C._REGION[2 * k + 1] for k in range(3)):
+        if any(hi[k] < C.REGION[2 * k] or lo[k] > C.REGION[2 * k + 1] for k in range(3)):
             continue
         if re.search("[Ll]ip( screw|\\b)", n) and hi[0] < t.RAIL_X_L + t.FP_RAIL_FLANGE and hi[1] < t.LEFT_CUT_YD + 1:      # the lips of the lifted-out rail lengths
             continue
@@ -156,7 +156,7 @@ def main():
     for case, (mov, fix, _, a0, a1) in JOB.items():
         got = sorted((r for r in res if r[0] == case), key=lambda r: r[3])
         hits = [r for r in got if r[6] == "touch"]
-        why = lambda r: I._pair_reason(clash.WAITING + MEANT, mov[r[1]][1], fix[r[2]][1])
+        why = lambda r: _pair_reason(clash.WAITING + MEANT, mov[r[1]][1], fix[r[2]][1])
         new = [r for r in hits if not why(r)]
         open_ = [r for r in got if r[6] == "unresolved"]
         print(f"\n{case}: {len(mov)} moving × {len(fix)} fixed, {a0:g}° to {a1:g}°; {total[case]:,} pairs, "

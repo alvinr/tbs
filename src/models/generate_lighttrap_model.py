@@ -116,7 +116,7 @@ C_DRUM, C_GASKT, C_RAIL, C_CARR = draw.C_DRUM, draw.C_GASKT, draw.C_RAIL, draw.C
 # with each other — nor with the steel-grey structure:
 #   C_SEAL  (green)  = the BRUSH seals — a moving part runs through them (drum running gap, apron base).
 #   C_GASKT (brown)  = the EPDM compression seals (panel perimeter on all four edges, the vertical
-#                      cut seals, and the housing-surround ring) — the project-standard gasket brown.
+#                      and cut seals) — the project-standard gasket brown.
 # (Both were formerly two shades of GREEN, which read as one thing; brown EPDM + green brush is the
 # clear split. The door-frame seal LIPS are NOT C_RAIL steel-grey — that read as structure, 2026-07-18.)
 C_SEAL  = "#2FA84F"   # BRUSH seals (green)
@@ -241,38 +241,11 @@ def context(left_walkway=True, x_far=None):
 
 # ── Fixed RHS door frame (seal landing, X just outboard of the panel) ────────
 
-def housing_surround_seal():
-    """Interface-2 EPDM ring sealing the Ø800 housing surround to the frame, all
-    the way around the aperture (concentric inboard of the panel-perimeter seal,
-    interface 1). Exterior door plane (X=-20..0), housing footprint (Yd
-    APER_L..APER_R, Z floor-gap..housing-top). Bonded to the housing, so it
-    RETRACTS WITH THE HOUSING — the transport model builds it on the moving
-    housing rather than on the fixed frame."""
-    gw_h, gt_h = HP_EPDM_W, HP_EPDM_GAP    # gasket face width, closed X-thickness
-    hx0 = -gt_h                            # exterior face
-    hz0, hz1 = PANEL_FLOOR_GAP, DRUM_H     # housing footprint Z (130..2100)
-    parts = [
-        ruby_box("Housing surround seal bottom", hx0, APER_L, hz0,
-                 gt_h, APER_R - APER_L, gw_h, color=C_GASKT),
-        ruby_box("Housing surround seal top", hx0, APER_L, hz1 - gw_h,
-                 gt_h, APER_R - APER_L, gw_h, color=C_GASKT),
-        ruby_box("Housing surround seal left", hx0, APER_L, hz0,
-                 gt_h, gw_h, hz1 - hz0, color=C_GASKT),
-        ruby_box("Housing surround seal right", hx0, APER_R - gw_h, hz0,
-                 gt_h, gw_h, hz1 - hz0, color=C_GASKT),
-    ]
-    return '\n'.join(parts)
-
-
-def door_frame(include_seal=True):
+def door_frame():
     """Fixed door frame, one weldment inside the container's cargo doorway (DOOR_OPENING_W × DOOR_OPENING_H): a 2×1×0.120in
     RHS threshold + two stiles at X DOOR_FRAME_X0..DOOR_FRAME_X0+DOOR_FRAME_DEPTH and a ¼×4in HEADER PLATE across the stile
     tops, bolted to the inside face of the container's door header. Stiles + plate share one landing plane, one
-    compressed-EPDM gap (HP_EPDM_GAP) exterior of the panel, so the perimeter EPDM compresses on them (hingepanel Sheet 19).
-
-    include_seal: append the interface-2 housing-surround EPDM ring (default True
-    = operating; byte-identical). The transport model passes False and rebuilds
-    that ring on the MOVING housing instead, so the seal retracts with it."""
+    compressed-EPDM gap (HP_EPDM_GAP) exterior of the panel, so the perimeter EPDM compresses on them (hingepanel Sheet 19)."""
     FW, FD = DOOR_FRAME_FACE, DOOR_FRAME_DEPTH   # 2in seal-landing FACE (Yd) × 1in DEPTH (X)
     x0, y0, y1 = DOOR_FRAME_X0, DOOR_FRAME_YD0, DOOR_FRAME_YD1
     dark, brass, d = "#40444A", "#C08040", LT_FRAME_ANCHOR_D
@@ -298,12 +271,6 @@ def door_frame(include_seal=True):
     for yb in DOOR_SILL_SCREW_YDS:
         parts += [ruby_cylinder("Door Frame sill screw #14", DOOR_STILE_X, yb, FW - DOOR_SILL_SCREW_L, DOOR_SILL_SCREW_D / 2, DOOR_SILL_SCREW_L, axis="z", n=8, color=dark),
                   ruby_cylinder("Door Frame sill screw #14 head", DOOR_STILE_X, yb, FW, DOOR_SILL_SCREW_HEAD_D / 2, DOOR_SILL_SCREW_HEAD_H, axis="z", n=12, color=dark)]
-
-    # ── Interface 2: drum-housing surround → frame EPDM ring (built by
-    # housing_surround_seal()). It is bonded to the housing, so the transport
-    # model passes include_seal=False and rebuilds it on the moving housing. ──
-    if include_seal:
-        parts.append(housing_surround_seal())
     return '\n'.join(parts)
 
 
@@ -1666,9 +1633,7 @@ def generate_ruby():
     # the transport-stay anchor (X≈1694, beyond the PARTIAL_X tray/walkway crop).
     static_comps = [
         component("Context", "Context", context(x_far=WALL_FAR)),
-        # include_seal=False — the housing-surround EPDM ring is bonded to the moving
-        # housing, so it must NOT also be drawn on the fixed frame.
-        component("Fixed Door Frame", "Door Frame", door_frame(include_seal=False)),
+        component("Fixed Door Frame", "Door Frame", door_frame()),
         component("Pivot Axle (Ø89 post + bearings)", "Pivot Axle", axle()),
         component("Fixed left panel", "Near Leaf", near_leaf()),
         component("Fixed far box", "Far Leaf", far_leaf()),

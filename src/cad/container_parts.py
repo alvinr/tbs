@@ -81,7 +81,7 @@ def panel():
     door = door[0], [j for j in door[1] if j.name in ("Header plate bolt", "Sill screw")]
     bay = pick(P, J, r"by-|se-side|se-foot", r"(Cap|Side-wall|Mouth-edge|Post-leg|Surround) rivet")
     held = {id(q) for part in (door, bay) for things in part for q in things}
-    return {"Light-Trap Door Frame": (door[0] + of(PD, PD.surround_seal())[0], door[1]), "Light-Trap Bay": bay, "Panel & Pivot Axle": ([p for p in P if id(p) not in held], [j for j in J if id(j) not in held])}
+    return {"Light-Trap Door Frame": door, "Light-Trap Bay": bay, "Panel & Pivot Axle": ([p for p in P if id(p) not in held], [j for j in J if id(j) not in held])}
 
 
 def whole_drum():

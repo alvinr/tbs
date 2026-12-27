@@ -84,12 +84,8 @@ face and compresses to a 15mm closed gap (21%) against the 2in seal-landing face
 The panel swings away from the landings (+X), so the strips lift straight off. Within about 250mm of the pivot,
 the top strip slides sideways about 3mm per degree before it clears its compression.
 
-A **second** EPDM gasket from the same strip — the **housing-surround seal** — runs as a ring around
-the Ø800 light-trap housing aperture. Because the housing is **fixed** (only the drum
-rotates inside it), this gasket seals the fixed surround to the frame independently of
-the moving panel, all the way around the opening the housing passes through. It sits in
-the same exterior door plane, concentric inboard of the panel-perimeter seal (see
-§6, light-path #5).
+The light trap's housing needs no gasket to the panel: it is riveted to it over a sealant bead and swings with it
+(§6, path #5).
 
 ### 2.4 Movable-Panel Weight Breakdown
 
@@ -127,9 +123,8 @@ is slightly lower than the whole-panel figure carried in the
 |  | Bearing mount plates (2) | Ø240×12.7 steel | 9.0 |
 | | **E subtotal** | | **90.3** |
 | **F · Seals** | Perimeter EPDM gasket | 38.1 × 19.05mm, 9.0m | 0.9 |
-|  | Housing-surround EPDM ring | 38.1 × 19.05mm, Ø800 | 0.3 |
 |  | Drum wipers + felt/brush | top/bottom + opening edges | 2.0 |
-| | **F subtotal** | | **3.2** |
+| | **F subtotal** | | **2.9** |
 | **G · Latches** | Cam latches (2) | ~0.5 kg each | 1.0 |
 | **H · Pivot (rotating)** | Thrust + journal bearings | carry leaf at pivot | 8.0 |
 |  | Pivot collar / hub | clamps to leaf | 5.0 |
@@ -578,9 +573,9 @@ position. Five light ingress paths are sealed:
 | 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED boxes (the left box, Yd0–173.6, and the far box past the pivot, Yd2293–2362) along vertical cuts. Both are the same 4mm welded steel tube, bolted to the door-frame stiles across the EPDM gap; the strips and spacers sit on the stile faces, 15mm in from the side walls. An EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. The fixed left box and its ply end 6mm short of the swinging stile, which dips about 3mm toward them in the first degree of swing; the seal bulb spans the gap. At the pivot end the leaf's pivot-edge stile swings away from the far box, so the same 6mm gap holds. (Sheet 3, Detail D.) Behind each box and the apron's ends the side wall folds away; a full-width strip of the same foam stands on edge in each fold, from the floor to the corner casting (Z2,296mm), cut to the measured fold and bedded in black sealant (Sheet 19). |
 | 3 | Panel bottom → 217mm floor gap | **Pull-out corner apron** (Sheet 16) — a **fixed full-width base** (Z8–130 on the floor-anchor sub-plate, continuous, never moves) + two **removable pull-out strips** at the corner zones (Z130–282, 18mm ext ply); the drum-bay center has no pull-out (the fixed base + the drum's own vertical cage seal it). Each strip locates in a 45° chamfer in the base and butts a ply **lip cleat B1** (a downstand under the leaf); **1590A13 draw latches** hold it — four per strip: two bottom latches (interior, one at each strip end) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its chamfer seat, and two exterior **span latches** (one at each strip end) bridge B1 and a second coplanar batten **B2** on the strip's exterior face, drawing it UP to the leaf/lip on the door side (so nothing projects into the darkroom — this clears the film-plane beam that an interior top latch fouled); the chamfer also gravity-seats the strip; released, nothing passes through the strip or lip, so the strip slips out of the chamfer. EPDM at every joint, flat-black interior. **The strips are removable, not fixed** — the panel swings as a pure horizontal rotation about the vertical pivot (the leaf bottom sweeps sideways at the seal plane, it never lifts), so a fixed apron reaching that plane would block the swing; the pull-out strip is simply absent during the swing (no fold arc) and stows strapped inside. Sheet 16 Details A–F. |
 | 4 | Panel top → door frame | The panel's EPDM top strip (on the leaf top rail, Z2262–2300) compresses on the **header plate**, a ¼ × 4in bar (Z2261–2362.6, face in the frame's landing plane) that covers the gap below the container's door header. The plate is bedded on the header in black polyurethane sealant (Sikaflex-1a, paintable), ends included, and welded light-tight to the stile tops. It clears the drum cage top (Z2234) by 27mm. (Sheet 3 Detail C, Sheet 12 Detail B.) The plate's two top corners are notched round the container's corner castings. Under each casting a pad of 3/8in closed-cell black foam, 50 × 130mm, runs from the notched plate back over the box and is pressed to 6mm by the box or the pivot-edge vertical, and black sealant fills the 5mm between notch and casting (Sheet 19; confirm the sizes at [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery)). The left box's top strip runs 8mm past the box, so it presses on the leaf's strip across the swing cut. Below the rail, the slot strip (§2.6, Sheet 6) closes the 15mm to the corner beams and the drum cage. |
-| 5 | Housing surround → door frame | The Ø800 light-trap housing carries the revolving drum and swings with the panel. A **second EPDM gasket** (same strip) rings the housing aperture (floor gap up to the housing top), concentric **inboard** of the panel-perimeter seal (#1), seated in the door plane. In the closed position it seals the housing surround to the frame all the way around the opening — light-tight. (3D: the `door_frame()` "Housing surround seal", in both the light-trap and overview models.) |
+| 5 | Light-trap housing → panel | No gasket: solid parts close it. The Ø800 housing is riveted to the panel over a sealant bead, its roof cap is closed with a silicone bead, and it swings with the panel, so the joint never opens. The outer seals (paths #1 to #4) close the gap between the panel and the door frame; the drum's own side, end and beam seals close the way through the light trap |
 
-**Seal verification:** The five seals are verified light-tight by a dark-adaptation check
+**Seal verification:** All five paths are verified light-tight by a dark-adaptation check
 inside the container with all seals engaged, after every mode conversion
 ([Operating Manual §1.4 and §1.8](operating-manual.md)).
 
@@ -603,7 +598,7 @@ heights don't depend on it: the panel top (Z2300) sits just behind the header.
 |-----------|-------|
 | Members | One weldment: a 2,332mm threshold and two stiles in 2 × 1 × 0.120in (50.8 × 25.4 × 3.05mm) steel RHS, the same tube as the leaf top rail, and a ¼ × 4in flat-bar **header plate** across the stile tops (Sheet 19) |
 | Position | X−40.4 to −15: one closed EPDM gap (15mm) exterior of the panel (X0), so the 3/4in perimeter EPDM compresses 21% between the frame and the panel's exterior face. Each stile stands 4mm off its corner post, the gap sealed with Sikaflex-1a. The frame clears the closed cargo-door leaves (inner face X−55) by 14.6mm; the leaves' inner face isn't flat (lock rods, keepers, hinges), so set the frame out from the actual door |
-| Function | Seal landing for the swinging-panel perimeter EPDM (stiles and header plate) + cut seals + housing-surround EPDM |
+| Function | Seal landing for the swinging-panel perimeter EPDM (stiles and header plate) + cut seals |
 | Header plate | Hangs below the container's door header, bolted to its inside face by 8 × M10×50 into blind rivet nuts, heads in the room and 17mm above the leaf top. Its room face is flush with the stiles, so the panel's top EPDM lands on it (§6 path #4, Sheet 12 Detail B). Both top corners are notched 114mm long from Z2,290mm up, round the container's corner castings (Sheet 19) |
 | Threshold | 6 × #14 × 3½in self-drilling screws (90822A536) down through it into the container's door sill. They hold the foot of both stiles |
 | Wall tabs | Two ¼ × 4in tabs, 152mm long, welded to the room face of the fixed left box at the cam-latch heights (Z500, Z1900), each through-bolted to the near side wall with 2 × M12×70 countersunk bolts (McMaster [91263A945](https://www.mcmaster.com/91263A945/)), a crush sleeve per bolt and an outside plate, sealed like every other wall bolt. The heads lie flush in the outside plate, because the cargo door folds back over it |
@@ -649,11 +644,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,771<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,790<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,713<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,731<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,593<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,250<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,214<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,808<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$990<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,295<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,568<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,143<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,510<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,084<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

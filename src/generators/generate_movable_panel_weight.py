@@ -140,7 +140,6 @@ def _rows():
     xsec = (k.HP_EPDM_W / 1000.0) * (k.HP_EPDM_T / 1000.0)
     perim = 2 * H + 2 * (w_near + w_ctr + w_far)
     add("F Seals", "Perimeter EPDM gasket", f"{k.HP_EPDM_W:g} × {k.HP_EPDM_T:g}mm, {perim:.1f}m", perim * xsec * RHO_EPDM)
-    add("F Seals", "Housing-surround EPDM ring", f"{k.HP_EPDM_W:g} × {k.HP_EPDM_T:g}mm, Ø{k.DRUM_D}", house_circ * xsec * RHO_EPDM)
     add("F Seals", "Drum wipers + felt/brush", "top/bottom + opening edges", 2.0)
 
     # ── G. Latches ──

@@ -18,7 +18,7 @@ a sign-off is never out of date without showing it.
 
 | System | Sheets | Status | Signed off | What was asked for | Commit | Changed since sign-off |
 |---|---|---|---|---|---|---|
-| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | Being built | |
+| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | `156df9c8e` | Decision 113 (gasket ring removed): no sheet drew the ring, so none changes. It is gone from the 3D models, report and costs. |
 | Hinged panel (`panel`) | 20: `hingepanel-sheet1` to `hingepanel-sheet20` | Reviewed 2026-12-27, changes under way. Not signed off yet | | 1. Sheet 2: show how the frame is secured to the post. 2. Sheet 3: the person centered in the drum. 3. Sheet 4: the hinge frame's connection to the pivot post. 4. and 5. Sheets 6 and 11: white boxes behind text look like cut slots. 6. and 7. Sheet 13 Detail C and Sheet 16: screws need their points. 8. Sheet 20: how is the HDPE secured in the U-channel? | Being built | |
 | Film plane (`film`) | 20 | Not reviewed yet | | | | |
 | Walkway (`walkway`) | 23 | Not reviewed yet | | | | |
@@ -1710,7 +1710,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Is the ring a second line of defense?** No. I pulled the panel's outer strips 5mm back from the frame, as if the panel were badly latched, with the drum at 0° and 90°. Light then comes in over the top of the panel (Z2272), and it does so just the same with the ring in place. The ring presses on nothing, so it can't back the strips up.
 - **Can the test see a missing seal?** Yes. With the drum's side seals taken out as well, it finds the light at once.
 - **What it can't tell:** it takes every bead and joint of 3mm or less as sealed. The dark check inside the container (manual, 1.8) settles that on the real thing, with or without the ring.
-- **Now:** nothing removed.
+- **Now:** built. The ring is out of the 3D models, the report, the weights and the costs.
 - **OK to leave the ring out?**
 
 ### 114. What stays on during the exposure

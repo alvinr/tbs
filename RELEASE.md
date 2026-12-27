@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **No gasket ring round the light trap's housing (decision 113)**: it pressed on nothing, and the door end is dark without it at all 8 drum positions. One foam roll fewer (−$59). The report's seal path 5 now says what does close that joint.
 - **Brush holders riveted through both flanges**: the two middle holders on the light trap's drum get a second row of rivets, half a pitch from the first: 100 rivets in all, one more washer pack. The two end holders can't take one yet (question 116). Light Trap Sheets 3, 4 and 7, 3D, report, costs (+$3).
 - **The drum lock shown in cross section**: Light Trap Sheet 8 Detail L cuts body, thread, spring, pin and knob in both positions, at 3:2. The maker's drawing gives the outline only, so the inside is marked typical. The 3D lock now has the maker's outline.
 - **Leader lines kept short, and checked**: `sheets.py` counts a needlessly long leader as a label fault and moves its label to the nearest clear spot. Light Trap sheets redrawn with it; the other systems follow.

@@ -51,7 +51,6 @@ def load(control=False):
     loose = lambda j: out & {*j.through, j.into}
     leaf = [("leaf", p.name, p.solid) for p in made if keeper.get(p.key, p.moves) and p.key not in out]
     leaf += [("leaf", f"{j.name}: {j.spec}", j.solid) for j in js if j.moves and not loose(j)]
-    leaf += [("leaf", p.name, p.solid) for p in P.surround_seal()]
     own = [("door end", p.name, p.solid) for p in made if not keeper.get(p.key, p.moves) and p.key not in out and not p.key.startswith("ctx-")]
     own += [("door end", f"{j.name}: {j.spec}", j.solid) for j in js if not j.moves and not loose(j)]
     room = [("container", p.name, p.solid) for p in container_def.build("folded")[0]]

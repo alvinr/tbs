@@ -68,7 +68,7 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                 ("label", r"only new: .*(TILT|SWING|ROD END)", "in the old model it hung on a U-joint part that is gone, so it no longer showed")]}
 SHADE = ("look", r"", "a bought part has one color in every model, and no part is see-through because of what it replaced; the old scripts each picked their own shade")
 CUT = ("comp", r"(shim block|back layer|inlet plate|riser block|cross-beam|X-port box).*kg$", "a cut piece shows its weight")
-KEYED = ("comp|name", r"Drum side|Housing surround seal|Cage |axle beam|Flex Duct|Cargo door leaf", "it carries its part key and the name its sheets use")
+KEYED = ("comp|name", r"Drum side|Cage |axle beam|Flex Duct|Cargo door leaf", "it carries its part key and the name its sheets use")
 WATER = [("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff (pipe|riser) (P-clip|block)", "with the others of its kind"),
          ("moved", r"Clip block screw|Spine cleat screw", "with the clip or the board it holds")]
 HANDLE = ("only new", r"Pull handle \(1871A65\)", "the drum's handle, which the old script left out")

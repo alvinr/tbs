@@ -41,7 +41,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # generate_sketchup_model.py (which would trip the interference-report gate).
 from tbs_constants import (APRON_BRUSH_YD, APRON_PACK_T, APRON_PACK_W, HEADER_PLATE_NOTCH, HEADER_PLATE_Z1, HP_CAST_FOAM, HP_CAST_FOAM_X0, HP_CAST_Z0, HP_CORNER_Z_TOP,
                            HP_JAMB_Z0, HP_TOP_SEAL_PAST, HP_TUBE_CAP_T, LEFT_SUBPLATE_YD0, LT_SIDE_FOOT, LT_SIDE_SEAL_Z0, LT_WIPER_Z)
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import bay_cap_rivets, LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
 sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
 from lighttrap_labels import (LIGHTTRAP_LABELS, LIGHTTRAP_POINT_LABELS)  # noqa: E402, F401
 
@@ -1302,25 +1302,12 @@ def bay(part="all"):
 def cage_face_rivets():
     """Blind-rivet rows tying the ROOF + FLOOR HDPE to the drum-cage top/bottom perimeter rails — the same
     fixing the side panels show (Sheet 2: HDPE riveted straight to the cage). Full perimeter on each face."""
-    yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R
-    x0, x1 = ov.BAY_FRONT_X, BAY_BACK_X                    # caps stop at the panel plane
     zc, z0 = LT_CAGE_TOP, LT_CAGE_BOT
     rr = 5
     p = []
-    # near/far edges — rivet rows running in X (along the near/far cage rails)
-    nx = int((x1 - x0 - 80) // LT_RIVET_PITCH)
-    for i in range(nx + 1):
-        xc = x0 + 40 + i * LT_RIVET_PITCH
-        for yd in (yL + 8, yR - 8):
-            p.append(draw.ruby_cylinder("Cage roof rivet", xc, yd, zc, rr, 6, axis="z", n=8, color="#C9CCD2"))
-            p.append(draw.ruby_cylinder("Cage floor rivet", xc, yd, z0 - 6, rr, 6, axis="z", n=8, color="#C9CCD2"))
-    # front/back edges — rivet rows running in Yd (along the front/back cage rails)
-    ny = int((yR - yL - 80) // LT_RIVET_PITCH)
-    for i in range(ny + 1):
-        yc = yL + 40 + i * LT_RIVET_PITCH
-        for xd in (x0 + 8,):
-            p.append(draw.ruby_cylinder("Cage roof rivet", xd, yc, zc, rr, 6, axis="z", n=8, color="#C9CCD2"))
-            p.append(draw.ruby_cylinder("Cage floor rivet", xd, yc, z0 - 6, rr, 6, axis="z", n=8, color="#C9CCD2"))
+    for xc, yd in bay_cap_rivets():
+        p.append(draw.ruby_cylinder("Cage roof rivet", xc, yd, zc, rr, 6, axis="z", n=8, color="#C9CCD2"))
+        p.append(draw.ruby_cylinder("Cage floor rivet", xc, yd, z0 - 6, rr, 6, axis="z", n=8, color="#C9CCD2"))
     return '\n'.join(p)
 
 

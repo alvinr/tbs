@@ -1631,8 +1631,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **B. Weld a cap plate on the posts.** Four small plates and their welds, to keep the spacing.
 - **Recommended:** A. The sheet is held on both sides of the corner within one normal spacing.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/110-corner-rivets.png`
-- **Now:** nothing moved.
-- **OK to move the six rivets?**
+- **Now:** built as A (2026-12-27). The first rivet of each row is 59mm from the corner, the next 41mm further on. All six now grip the rail.
 
 ### 111. The clevis screws end level with their locknuts
 

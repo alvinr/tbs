@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Six rivets on the light trap's roof and floor sheets moved 19mm along (decision 110)**: they stood over the open ends of the two front corner posts, with nothing to grip; they now bite the rail. Hinged Panel Sheet 6, 3D model and report.
 - **Water System Sheets 2, 3 and 4 drawn from the Python definitions**: the equipment layout shows every pipe, pump and filter in its place, the drainage plan shows the suction pipe's real way to P-04, and the pickup is drawn as a true section with an elevation and a plan of its pipe. They correct the pickup's place, the deck height and the suction pipe's route and size.
 - **Bolt and pipe rules on the real parts**: `joint_check.py` and `line_check.py` replace the old checks' bolt, pipe-bend and pipe-support rules, and fail on anything new. They raised three questions (decisions 109 to 111): short straights between water-pipe elbows, six rivets over open tube ends, and eight clevis screws level with their nuts.
 - **Pump panel weight corrected, 55 to 52kg**: it is now weighed from the Python definitions. The old figure counted pump cable as water-filled pipe and each one-way valve three times. The weight report, transport options and tote frame load check follow.

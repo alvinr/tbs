@@ -185,7 +185,8 @@ Light-Trap Sheet 9), and its top/bottom edge **butts the
 cap underside**, sealed by a **silicone caulk bead** (no weld, no neoprene). The
 surround is fastened to the **drum cage** (2×2×0.120in SHS) by a **lapped, blind-riveted joint**
 — the HDPE laps the cage posts/rails (front + side faces) and is set with 1/8" 18-8
-stainless blind rivets on a regular pitch, with a DP8010 sealant bead along the lap for
+stainless blind rivets on a regular pitch (on the roof and floor sheets the first rivet beside each front corner post stands
+59mm from the corner, on the rail: the post's end is open), with a DP8010 sealant bead along the lap for
 light-tightness. Because the **cage is welded to the panel's center-zone jambs** (one
 weldment), riveting to the cage ties the surround to the panel structure — it is not a
 floating skin. At each bay wall's **mouth edge** a 1 × 1 × 1/8in aluminum angle is an outside edge trim: the HDPE

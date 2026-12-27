@@ -3290,6 +3290,18 @@ HP_SLOT_STRIP_RIVET_N = sum((1 if i == 1 else 2) * len(hp_slot_strip_rivets(*p))
 assert HP_SLOT_STRIP_RIVET_ZS[1] - LT_RIVET_HOLE / 2 >= HP_TOP_RAIL_Z0 + 2 * LT_FRAME_T - 0.1      # on the rail's flat, past its corner radius
 assert HP_SLOT_STRIP_Z[0] > LT_CAGE_TOP - BRACE_RHS + HP_UCH_H + 5                                # clear of the corner skins' top channel
 assert max(b - a for a, b in HP_SLOT_STRIP_YDS) / 2 * HP_SKIN_CTE * HP_SKIN_DT <= (HP_SKIN_SLOT_L - LT_RIVET_HOLE) / 2   # the slots take the growth
+BAY_CAP_RIVET_SHIFT = 19    # the first cap rivet beside each front corner post stands this much further along: the post is open-ended, so the rivet bites the rail
+
+
+def bay_cap_rivets():
+    """[(x, yd)] of the rivets that hold the bay's roof and floor sheet to the drum cage: along both sides, then along the front."""
+    def row(a, b, shift):
+        n = int((b - a - 80) // LT_RIVET_PITCH) + 1
+        return [a + 40 + i * LT_RIVET_PITCH + (shift if i == 0 else 0) for i in range(n)]
+    return ([(x, yd) for x in row(BAY_FRONT_X, BAY_BACK_X, BAY_CAP_RIVET_SHIFT) for yd in (DRUM_CAGE_YD_L + 8, DRUM_CAGE_YD_R - 8)]
+            + [(BAY_FRONT_X + 8, yd) for yd in row(DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, BAY_CAP_RIVET_SHIFT)])
+
+
 BAY_CAP_W           = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L + 2 * BAY_WALL_T                          # 968.36 — roof + floor caps, across the two bay walls
 HP_UCH_T           = 2.381    # 3/32in wall
 HP_UCH_SLOT        = HP_UCH_W - 2 * HP_UCH_T                      # 3/16in slot the skin floats in

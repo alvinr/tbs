@@ -629,8 +629,7 @@ def joints():
     rv, p, H, g = dict(spec="97525A425", reg="panel-surround-rivets"), t.LT_RIVET_PITCH, t.BAY_WALL_T, t.BAY_WALL_T + RT
     rivet = lambda name, at, d, through, grip: J.append(Joint(name, rv["spec"], rv["reg"], at, d, through, grip))
     for z, s, k in ((C1 + H, -1, "by-roof"), (C0 - H, 1, "by-floor")):
-        rows = [(x, y) for x in spaced(XF, t.BAY_BACK_X, 40, p) for y in (CL + 8, CR - 8)] + [(XF + 8, y) for y in spaced(CL, CR, 40, p)]
-        for x, y in rows:
+        for x, y in t.bay_cap_rivets():
             rivet("Cap rivet", (x, y, z), (0, 0, s), [k, member(x, y, z + s * (H + 1))], g)
     A, a = t.LT_BAY_EDGE_RIVET_IN, t.LT_BAY_EDGE_L_T
     for k, y, s in (("near", CL, 1), ("far", CR, -1)):

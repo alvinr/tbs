@@ -68,7 +68,7 @@ def member(s, x, y):
     v.dv(r + 4, z0, t.EP_LIP_TOP_L, mm(t.EP_LIP_TOP_L - z0), ref=D.XL, right=True)
     WS.column(v, r + 20, [
         (xs[-1], zs[1], f"8× Ø2.5 pilot, 12mm deep.\nMaker gives no hole drawing:\n{fmt_num(t.FAN_CONV_HOLE_W)} × {fmt_mm(t.FAN_CONV_HOLE_H)} is scaled\nfrom a photo. Mark from the unit", C_OUT),
-        (D.XL + 5, z0 + 12, f"each end seats {fmt_mm(D.REBATE)}\ninto its lip's rebate", PLYC)], fs=6)
+        (D.XL, z0 + 12, f"each end seats {fmt_mm(D.REBATE)}\ninto its lip's rebate", PLYC)], fs=6)
 
 
 def section(s, x, y):

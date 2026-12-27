@@ -67,9 +67,9 @@ def lip(s, x, y):
     v.dv(x - 6, z0, t.EP_LIP_TOP_R, mm(tall), ref=t.EP_FACE_YD)
     WS.column(v, x + 54, [
         (D.FACE - D.T18 - 4, f0 + 60, f"cut back {fmt_mm(D.T18)}\nwhere the\nfascia laps\nthis lip", PLYC),
-        (fr - 10, n0 + (n1 - n0) / 5, f"{fmt_mm(em.EP_LIP_VALVE_NOTCH_D)} deep\nrelief (BV-05\nhandle)", PLYC),
-        (fr - 8, t.FAN_XM_Z0 + 20, "rebate for the\nfan converters'\ncross-member,\nsame depth\n(Sheet 11)", PLYC),
-        (fr - 8, D.XM_Z0 + D.XM_H / 6, f"rebate {fmt_mm(D.REBATE)} deep,\nMPPT cross-\nmember", PLYC)], fs=6)
+        (fr - em.EP_LIP_VALVE_NOTCH_D, n0 + (n1 - n0) / 5, f"{fmt_mm(em.EP_LIP_VALVE_NOTCH_D)} deep\nrelief (BV-05\nhandle)", PLYC),
+        (fr, t.FAN_XM_Z0 + 20, "rebate for the\nfan converters'\ncross-member,\nsame depth\n(Sheet 11)", PLYC),
+        (fr, D.XM_Z0 + D.XM_H / 6, f"rebate {fmt_mm(D.REBATE)} deep,\nMPPT cross-\nmember", PLYC)], fs=6)
 
 
 def box_face(s, x, y, side):

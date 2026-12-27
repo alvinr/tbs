@@ -114,7 +114,7 @@ def sheet6():
     w = s.view(x2 - 7, y - 14, 115, 184, k2, D.SKIN - 38, D.RIM[2] - 5, None, look="left")
     s.title(x2 + 50, y + 190, "VIEW B — CROSS-SECTION, RECESSED PAN (1:1.75)")
     s.text(x2 + 50, y + 187, f"vertical cut through the inlet and the outlet (X{fmt_num(cut_x)}), looking toward the cargo doors", fs=6.4, color=C_DIM, ha="center")
-    w.see(past=cut_x, depth=215, skip=("hull",), faint=False)
+    w.see(past=cut_x, depth=250, skip=("hull",), faint=False)
     w.cut(cut_x, skip=("NEMA inlet", "WR duplex in"), fasteners=False)
     top = y + 174
     s.text(x2 - 6, top + 6, "EXTERIOR", fs=7.4, bold=True, color=C_DIM, ha="center")
@@ -195,7 +195,7 @@ def sheet8():
     v.lead(px + s2 + 1, pz + oy, R, y + 62, f"2× {fmt_dia(t.PP_BLANK_HOLE)}, {fmt_mm(t.OUTLET_SCREW_PITCH)} apart: one pair of\nscrews holds cover, outlet + box")
     v.lead(px + ex, pz + ey + t.ESTOP_HOLE_D / 2, x + 128, y + 126, f"{fmt_dia(t.ESTOP_HOLE_D)} E-STOP\n(22mm mount)", ha="center")
     v.lead(px + W - I + 3, pz + I, R, y + 22, f"4× {fmt_dia(D.STUD_D)} HOOD ROD HOLE (M6) ·\n{fmt_mm(I)} inset TYP")
-    v.lead(px, pz, x - 20, y - 14, "DATUM (0, 0)", ha="right", bbox=S.td.LBL_BG)
+    v.lead(px - 1.6, pz - 1.6, x - 20, y - 14, "DATUM (0, 0)", ha="right", bbox=S.td.LBL_BG)
     s.notes(["NOTES", f"1. One plate, {fmt_mm(W)} × {fmt_mm(H)} × {fmt_mm(D.FT)} mild steel. Deburr every edge; the gasket faces stay flat and free of weld.",
              "2. Holes are located by their center, rectangular cutouts by their lower-left corner.",
              "3. The four pan walls are welded round the plate's edge (Sheet 9); paint matte black after welding.",

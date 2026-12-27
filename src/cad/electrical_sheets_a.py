@@ -80,8 +80,8 @@ def sheet4():
         (4812, 1812, "S-03 SWITCH BOX:\nline in, load out\nthrough its two glands", C_OUT),
         (4812, 1425, "S-05 SWITCH BOX", C_OUT),
         (4830, 1290, "14 AWG load to P-05", CC),
-        (4850, 1660, "14 AWG line to S-03", CC),
-        (4770, 1560, "near side boards\n(dashed)", PLYC)], ha="right")
+        (4833, 1700, "14 AWG line to S-03", CC),
+        (4728, 1560, "near side boards\n(dashed)", PLYC)], ha="right")
     WS.column(w, R, [
         (5099, 2300, "Cct C1 feed, down from\nthe ceiling trunk", CC),
         (5123, 2050, "12V DIST. BLOCK", C_OUT),
@@ -205,7 +205,7 @@ def sheet5():
     d.text(em.RM_X0 + t.RELAY_MOD_W / 2, em.RM_Z0 + t.RELAY_MOD_H / 2, "RELAYS D·F", fs=6, bold=True, bg=True)
     for c in t.FUSEBLK_SLOT:
         fx, _, fz = em.FUSE_POS[c]
-        d.text(fx, fz + (13 if t.FUSEBLK_SLOT[c] % 2 else -12), c, fs=5.4, bold=True, bg=True)
+        d.tag(fx, fz + (13 if t.FUSEBLK_SLOT[c] % 2 else -12), c, fs=5.4)
     WS.column(d, x2 - 6, [
         (em.RM_X0 + 60, em.RM_TOP + 14, "Relays D·F: one tab each,\n#6 × 5/8in screw + M5\nwasher (Detail 2)", GREY),
         (D.X1 - 5, 1400, "side lip, 18mm", PLYC),
@@ -223,14 +223,14 @@ def sheet5():
     s.table(x2 - 40, 107, [0, 14, 60, 80, 102], ["POS", "CIRCUIT", "FUSE", "WIRE", "LOAD"], [[a, b, c, e, f"{q:g} W"] for a, b, c, e, q in FUSES] + [[*q, ""] for q in BATTERY_FUSES], pitch=4.8, fs=6.2, w=120)
     s.text(x2 - 40, 110.5, "FUSE SCHEDULE", fs=7.4, bold=True, va="bottom")
     px, pz = em.BUS_AT["+"][0], em.BUS_Z0 + t.BUSBAR_HOLE_INSET
-    q = s.view(456, 69, 36, 32, 1, 6 + t.EP_FACE_YD, pz - 16, None, look="left")
+    q = s.view(456, 69, 45, 32, 1, 6 + t.EP_FACE_YD, pz - 16, None, look="left")
     s.text(474, 106, "DETAIL 1 — BUSBAR SCREW (1:1)", fs=6.6, bold=True, ha="center")
     q.cut(px, [p.key for p in parts if p.key.startswith(("plate", "bus-spacer", "Busbar (+)"))], fasteners=False)
     VS.pins(q, "Busbar (+) screw")
-    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + 4, pz + 10, 498, 97, "busbar base", fs=6)
-    q.lead(t.IP65_PLATE_YD + 10, pz + 5, 498, 91, f"spacer {fmt_mm(t.BUSBAR_POS_SPACER)}", fs=6)
-    q.lead(t.IP65_PLATE_YD - 1, pz - 12, 498, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
-    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + t.BUSBAR_FLANGE_T + 2, pz, 498, 82, f"M5×{t.BUSBAR_SCREW_L_POS} zinc pan\nhead ((−) bar:\n×{t.BUSBAR_SCREW_L}, no spacer)", fs=6)
+    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + 4, pz + 10, 507, 97, "busbar base", fs=6)
+    q.lead(t.IP65_PLATE_YD + 10, pz + 5, 507, 91, f"spacer {fmt_mm(t.BUSBAR_POS_SPACER)}", fs=6)
+    q.lead(t.IP65_PLATE_YD - 1, pz - 12, 507, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
+    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + t.BUSBAR_FLANGE_T + 2, pz, 507, 82, f"M5×{t.BUSBAR_SCREW_L_POS} zinc pan\nhead ((−) bar:\n×{t.BUSBAR_SCREW_L}, no spacer)", fs=6)
     rx, rz = em.RM_X0 + t.RELAY_CX[0], em.RM_TOP + t.RELAY_TAB_L - t.RELAY_TAB_HOLE_IN
     q = s.view(384, 70, 36, 30, 1, 80 + t.EP_FACE_YD, rz - 19, None, look="left")
     s.text(402, 106, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")

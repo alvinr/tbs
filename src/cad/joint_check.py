@@ -49,13 +49,12 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("EDGE", r"^Ball-joint screw", r"^Spray beam", "the igus housing's own 26mm hole pattern on the 1-1/2in beam"),
     ("PROUD", r"^Header plate bolt|^Roof ear bolt", "", "into a rivet nut in the container's hollow rail: the rest of the bolt ends in its hollow"),
     ("PROUD", r"^Sill screw", "", "into the container's door sill, drawn as a plate; its section is not known yet"),
+    ("BREAKS", r"^Clip block screw", r"^Skid", "its tip stops 0.85mm inside the block's front face; a shorter screw would lose 6mm of hold (decision 117)"),
     ("PROUD", r"^Clip block screw", "", "from the back of the board into a pipe clip's ply block, which water_clips_def draws"),
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
     ("SHORT", r"^.. clevis screw", "", "decision 111: M6×20 ends level with the top of its nut"),
     ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
-    ("BREAKS", r"^Riser trunk screw", r"^EP plywood", "decision 117: its tip stops 0.45mm inside the board's back face"),
-    ("BREAKS", r"^Clip block screw", r"^Skid", "decision 117: its tip stops 0.85mm inside the block's front face"),
 ]
 
 

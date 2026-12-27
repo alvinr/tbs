@@ -51,8 +51,8 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 nyloc / washer, 316 | 94205A250 nyloc (24 of 50) / 95211A160 Ø18 oversized washer (24 of 25) | tray seam (with the 316 M6×16 bolt: the wet joint all 316) |
 | M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; film guides + walkway half-laps |
 | #8 wood FH | #8×1-1/4 90031A201 (67 of 100) | pump feet 20, shirt spacer blocks 24, apron battens + Fan-B cleat 13, solar rest rails 10 |
-| #14 rounded | #14×3/4 zinc sheet-metal 90190A313 (155 of 200) | pipe P-clips 123, rear-panel brackets 6, Fan-B louvre plate 4, cable clips on ply 22 |
-| #6 rounded | #6×5/8 91070A252 (44 of 50) | apron latches + brush holder 32, pump-switch enclosures 8, E-stop plate 4 |
+| #14 rounded | #14×3/4 zinc sheet-metal 90190A313 (212 of 300) | pipe P-clips 125, rear-panel brackets 6, Fan-B louvre plate 4, cable clips, cross-members and battery shelf on ply 77 |
+| #6 rounded | #6×5/8 91070A252 (83 of 100) | apron latches + brush holder 34, switch boxes and plates, relays, inverter, fan converters, 120V boxes and cable riser 40, chem-shelf lips 9 |
 | #12 drill, long | #12-14×1¼ 410 SS hex washer head, #3 point (48 of 50, SKU pending) | front-bar cleats → uprights 48 (through plate + packer) |
 | #12 drill | #12×3/4 410 SS flanged hex drilling 90822A580 (41 of 50) | front-bar cleats 32, bonding lug 1, Fan-A louvre box 4 + wall bracket 4 |
 

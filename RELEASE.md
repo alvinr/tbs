@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Shorter screws hold the cable riser to the electrical panel (decision 117)**: #6 × 5/8in in place of #14 × 3/4in, whose tip stopped 0.45mm inside the 18mm board; now 3.6mm. No pack more or less.
 - **Threads drawn on every section**: bolts, screws and tapped holes show their threads by the usual conventions, right through a tapped plate; small ones keep the simple form. Light trap and hinged panel first.
 - **Hinged panel sheets reviewed**: Sheet 2 shows how the frame is held to the pivot post (offset cut, plus a larger detail), Sheet 3 has the person centered in the drum, Sheet 4 shows the hinge bracket on the post in the closed and the swung position, and Sheet 20 says what holds the corner skins and what carries their weight.
 - **No white boxes behind labels on a part**: they read as slots. The part keeps its color under the label and the lettering turns white where the part is dark. `sheets.py` counts a white box, a label on a part's lines and a faint label as faults on every sheet.

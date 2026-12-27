@@ -1,4 +1,4 @@
-routing-sources-sha: b6cef9f31f3f
+routing-sources-sha: 81650daf505a
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
 model=TBS-001 Construction Sequence (offline .rb)  pipes=3714 solids=2559  interferences=0
 pipe-on-pipe crossings=0
@@ -31,10 +31,10 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=2132 and their 1253 bends, against 11788 parts
+pipes and cables tested=2132 and their 1253 bends, against 11780 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
-parts tested against each other=2844
+parts tested against each other=2840
 parts through another part=0
 part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
@@ -115,11 +115,11 @@ grip-bolt orientation/grip flags: 90  (0 OPEN, 90 sanctioned)  (EDGE = hole < 1.
   FLOATING  Ceiling trunk screw #12 9 (into the top  axis Yd  pierces no structural member @ (4530,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 10 (into the top axis Yd  pierces no structural member @ (5044,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
   FLOATING  Ceiling trunk screw #12 11 (into the top axis Yd  pierces no structural member @ (5558,22,2358)  [OK] #12 drilling screw through the ceiling trunk's base into the container's near top side rail — the rail is context geometry, outside the structural solid set; the tip ends in its hollow
-  FLOATING  Riser trunk screw #14 1 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1452)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
-  FLOATING  Riser trunk screw #14 2 (EP backboard)   axis Yd  pierces no structural member @ (2034,10,1552)  [OK] #14 sheet-metal screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
+  FLOATING  Riser trunk screw #6 1 (EP backboard)    axis Yd  pierces no structural member @ (2034,12,1452)  [OK] #6 × 5/8in plywood screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
+  FLOATING  Riser trunk screw #6 2 (EP backboard)    axis Yd  pierces no structural member @ (2034,12,1552)  [OK] #6 × 5/8in plywood screw through the wall riser's base into the 18mm EP backboard, which is not in the structural solid set
   FLOATING  Fan B (intake) tee-nut M8 barrel         axis Yd  pierces no structural member @ (6,416,585)  [OK] captive tee-nut set flush in the 18mm Fan-B ply band, which is not in the structural solid set
-  FLOATING  Cage roof rivet                          axis X   pierces no structural member @ (-850,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Cage floor rivet                         axis X   pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Cage roof rivet                          axis X   pierces no structural member @ (-831,708,2237)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Cage floor rivet                         axis X   pierces no structural member @ (-831,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Near wall cage rivet                     axis X   pierces no structural member @ (-850,697,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Far wall cage rivet                      axis X   pierces no structural member @ (-850,1665,170)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,66)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg

@@ -25,7 +25,7 @@ def build():
         out.append(pvc(f"riser-{k}", f"Cable riser trunking (40x25 PVC, on the {on})", em.EP_RISER_X - t.EP_RISER_W / 2, y, z0, t.EP_RISER_W, t.EP_RISER_D, z1 - z0))
     for i, z in enumerate(em.riser_fix_zs(), 1):
         if z <= em.EP_TOP_Z:
-            J.append(Joint("Riser trunk screw (EP backboard)", "90190A313", "pclip-screws", (em.EP_RISER_X, t.EP_FACE_YD + BASE, z), INTO_WALL, [], BASE))
+            J.append(Joint("Riser trunk screw (EP backboard)", "91070A252", "panel-apron-latch-screws", (em.EP_RISER_X, t.EP_FACE_YD + BASE, z), INTO_WALL, [], BASE, hole=4))
             continue
         fix = lambda name, y, r, length, reg: out.append(Part(f"riser-{i} {name}", f"Riser trunk {i} {name}", K.rod((em.EP_RISER_X, y, z), (0, 1, 0), r, length), None, reg, ST, make="bought", plain=True))     # noqa: E731, B023
         fix("CD weld stud M5", 0, t.CD_STUD_M5_D / 2, t.CD_STUD_M5_L, "cd-weld-stud-m5")

@@ -119,7 +119,7 @@ RM_FACE = RM_Y0 + RELAY_MOD_D
 from tbs_constants import PP_INLET_HOLE  # noqa: E402
 from tbs_constants import MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC
 from tbs_constants import CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M4_WASHER_D, CD_STUD_M4_WASHER_T, CD_STUD_M4_NUT_AF, CD_STUD_M4_NUT_H
-from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, SMS14_L
+from tbs_constants import CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, FASTENERS, SMS14_L, WS6_L
 
 
 PV_MPPT_X = EP_X + 200                    # the MPPT's PV inputs sit about here (the PV leads' MPPT end, fixed)
@@ -993,12 +993,12 @@ def conduit_clips():
         p.append(draw.ruby_bolt(f"Ceiling trunk screw #12 {i + 1} (into the top side rail)", sx, yh - IBC_BC_SCREW_L,
                                 CEIL_TRUNK_SCREW_Z, IBC_BC_SCREW_L, radius=IBC_BC_SCREW_D / 2, axis="y", color=C_CLIP,
                                 head="far", nut=None, spec="90822A580"))
-    # The riser, each piece fixed through its base near both ends: #14 screws into the EP backboard, M5 CD-welded studs on the
+    # The riser, each piece fixed through its base near both ends: #6 screws into the EP backboard, M5 CD-welded studs on the
     # wall's inner flat with a flange nut inside.
     for i, sz in enumerate(riser_fix_zs()):
         if sz <= EP_TOP_Z:
-            p.append(draw.ruby_bolt(f"Riser trunk screw #14 {i + 1} (EP backboard)", EP_RISER_X, EP_FACE_YD + 1.5 - SMS14_L, sz, SMS14_L,
-                                    radius=SMS14_D / 2, axis="y", color=C_CLIP, head="far", nut=None, spec="90190A313"))
+            p.append(draw.ruby_bolt(f"Riser trunk screw #6 {i + 1} (EP backboard)", EP_RISER_X, EP_FACE_YD + 1.5 - WS6_L, sz, WS6_L,
+                                    radius=FASTENERS["91070A252"]["d"] / 2, axis="y", color=C_CLIP, head="far", nut=None, spec="91070A252"))
         else:
             p += cd_stud_m5(f"Riser trunk {i + 1}", EP_RISER_X, 0, sz, "y", C_CLIP, base_t=1.5)
     return '\n'.join(p)

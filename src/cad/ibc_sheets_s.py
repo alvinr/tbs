@@ -27,8 +27,8 @@ TOTE = {"IBC-1": "IBC Blue #1", "IBC-2": "IBC Blue #2", "IBC-3": "IBC Brown (dev
 FAR_TOTES, NEAR_TOTES = ("IBC Blue #2", "IBC Waste"), ("IBC Blue #1", "IBC Brown")
 NEAR_Y, FAR_Y, COL = t.BLUE_IBC_Y, t.IBC_FAR_Y, t.IBC_COL_X
 SHELL = ("wall-", "floor", "roof")
-RUN = re.compile(r"(IBC-[1-4]|BV-1[2-7]|CV-1|X1 one-way|Fill tee|X1 fill|Blue draw tee|DV-01 (recycle|->)|Waste merge|P-05 -> X3|P-03 -> X4)")
-NOT_RUN = re.compile(r"ghost|swing|P-clip|washer|bulkhead|camlock|dust cap|block \(18mm|DV-01 -> IBC-4 merge")
+RUN = re.compile(r"(IBC-[1-4]|BV-1[2-7]|3W-DV-01|CV-[1-3]|X1 one-way|Fill tee|X1 fill|Blue draw tee|DV-01 (recycle|->)|Waste merge|P-05 -> X3|P-03 -> X4)")
+NOT_RUN = re.compile(r"ghost|swing|P-clip|washer|bulkhead|camlock|dust cap|block \(18mm")
 CAPS = (("IBC-1", NEAR_Y, 1, "X1 FILL in (BV-16)", "DRAW → BV-12 → P-01"), ("IBC-2", FAR_Y, 1, "X1 FILL in (BV-17)", "DRAW → BV-13 → P-01"),
         ("IBC-3", NEAR_Y, 0, "DV-01 RECYCLE in", "DRAW → BV-14 → P-02 / P-05"), ("IBC-4", FAR_Y, 0, "WASTE MERGE in\n(CV-2 / CV-3)", "DRAW → BV-15 → P-03"))
 BLUE, RECYCLE, WASTE = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE
@@ -219,13 +219,13 @@ def pipe_legend(s, x, y, blue, brown, waste, valves=""):
     swatches(s, x, y, [(None, None, 0, blue, BLUE), (None, None, 0, brown, RECYCLE), (None, None, 0, waste, WASTE),
                        (None, None, 0, "FLEX JUMPER — 1/2in braided PVC hose + barbs, at every cap line", FLEX),
                        ("BV-14", "near", 0.07, f"BALL VALVE — SMC PVC250 1/2in, quarter-turn{valves}", None),
-                       ("X1 one-way valve", "near", 0.12, "CHECK VALVE — CV-1 on the X1 fill", None),
+                       ("X1 one-way valve", "near", 0.12, "CHECK VALVE — CV-1 X1 fill, CV-2 / CV-3 waste merge", None),
                        ("IBC Blue #1 top cap", "top", 0.045, "TOP CAP — Cary 26WA34 (2× 2in NPT, each a 2in × 1/2in bushing)", None)])
 
 
 def valve_tags(v, places):
     for tag, (px, py, ha) in places.items():
-        key = "X1 one-way valve" if tag == "CV-1" else next(p.key for p in v.s.parts if p.key.startswith(tag) and p.key.endswith("body block"))
+        key = "X1 one-way valve" if tag == "CV-1" else next(p.key for p in v.s.parts if p.key.startswith(tag) and p.key.endswith(("body block", "merge)")))
         v.lead(*v.at(key), px, py, tag, ha=ha, fs=6.6)
 
 
@@ -329,7 +329,7 @@ def sheet4():
     draw_lines(c, lines, ports, 0.6)
     c.cut(D.LASH_Z, only=("wall-e", "skin"), fasteners=False)
     valve_tags(c, {"BV-12": (300, 268, "center"), "BV-16": (318, 268, "center"), "BV-17": (336, 268, "center"), "BV-13": (356, 268, "center"), "CV-1": (498, 268, "center"),
-                   "BV-14": (312, 188, "center"), "BV-15": (340, 188, "center")})
+                   "BV-14": (312, 188, "center"), "BV-15": (340, 188, "center"), "CV-2": (456, 188, "center")})
     c.lead(A.SHIRT_X + 40, 1110, 366, 188, "CORRIDOR PLUMBING PANEL\n"
            f"Rear panel + pump shirt ({A.EQT}mm exterior ply)\nP-01/P-02/P-03/P-05 pumps (Shurflo 2088)\nACC-01 accumulator (125 PSI)\n(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)", color="#7A6A38", va="top")
     c.lead(FX + 15, YN + 6, 290, 172, f"DEEP 4-LEG BOX FRAME\n{N.RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{FX}\n+ back X{BX}, {A.DEPTH}mm deep)", va="top")
@@ -374,6 +374,8 @@ def sheet5():
         a, b = v.at(f"{TOTE[tote]} top cap")
         near = y == NEAR_Y
         v.lead(a, b - 20, v.x + (2416 - (150 if near else t.C_WID - 150)) * k, v.y + (b - 310) * k, f"{tote} TOP CAP\n{inflow}\n{draw}", ha="right" if near else "left", fs=6.2, va="top")
+    for key, tag, px, ha in (("3W-DV-01 branch", "DV-01", 130, "right"), ("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", "CV-3", 202, "left")):
+        v.lead(*v.at(key), px, 158, tag, ha=ha, fs=6.2)
     # the corridor, enlarged: upper part
     z0, q = 925, 1 / 4.9
     c = s.view(372, 96, 68, 302, q, 1348, z0, "PLUMBING CORRIDOR\n(1:4.9, above the lower totes)", look="right")

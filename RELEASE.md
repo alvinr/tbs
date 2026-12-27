@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **DV-01 waste run on the new tote sheets**: Tote Sheets 4 and 5 now show the line from DV-01 into the IBC-4 waste merge tee, with DV-01, CV-2 and CV-3, as the published sheets already do.
 - **New drawings no longer read the SketchUp scripts for parts**: every part, neighbor and coordinate on the 148 new sheets now comes from the Python definitions. A few neighbors are drawn truer as a result: real elbows, hollow tubes and the tote straps.
 - **Light on the picture measured (decision 108, open)**: a new check, `image_light.py`, traces the pinhole's light through the real holder at 13 film positions. The carrier's 100° countersink darkens the corners once the film stands forward of Yd 1770; options are written up, nothing is built.
 - **One grating clip moved 6mm in (decision 107)**: the right walkway's clip beside the film's bottom right tilt slide now clears it by 7.8mm (was 1.8mm). Marked on Walkway Sheet 10; the blueprint spec's clip count corrected to 28.

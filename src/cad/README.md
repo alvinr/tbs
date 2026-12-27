@@ -26,6 +26,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
 | `film_reach.py` | the film plane at each end of its travel and at its tilt and swing limits, against everything around it |
+| `image_light.py` | how much of the picture the pinhole lights at 13 film positions, traced through the real holder, panel and film frame; fails if any lights less than recorded (decision 108) |
 | `plate_bending.py` | the walkway's exterior plates in bending between two folds of the wall; `--between 246` for a wall that measures differently |
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
 
@@ -38,6 +39,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/sweep.py --out DIR                         # the leaf's swing, about 3 minutes
     python src/cad/turn.py --out DIR                          # the drum's full turn, half a minute
     python src/cad/film_reach.py                             # the film plane's limits, about 3 minutes; --way adds every step on the way to them
+    python src/cad/image_light.py                            # the light on the picture, about 4 minutes; `--csk 120` tries another countersink
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
 
 Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel. `TBS_SWAPS=` (empty) draws today's 3D parts.

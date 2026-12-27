@@ -89,6 +89,7 @@ Each has a before/after picture; the path is under *Details*.
 | 105 | Film rails, left side: the near thumb screw's knob sits 8mm from the wall bolt, no room for a gloved hand | Move the screw 25mm further from the wall, and make its side plate a plain rectangle | Y (2026-12-26) |
 | 106 | Both fans: rated 10 to 13.2V, but the battery is charged at up to 14.6V; the airflow estimate is also just under 10 air changes per hour | A 12V converter in each fan's circuit, and the faster 12HHB fan | 106 can proceed (2026-12-26). On the place: "yes, put the converters and switched on the same panel, make 200mm taller. Think about switch location as access by out regular human (1.8m tall) withou a stool. If that means relocating the switches lower, then do that." (2026-12-26). On the panel with the solar charger raised: "Third. View looks Good." (2026-12-26) |
 | 107 | Right walkway: one grating clip stands 1.8mm from the film's bottom right tilt slide | Move that one clip 6mm inward on its beam | yes (2026-12-26) |
+| 108 | The pinhole carrier's countersink cuts the picture off when the film is forward of Yd 1770, or tilted or swung at mid-rail | Widen the countersink from 100° to 120°, and say in the reports and the manual how far back the film must stand for a whole picture | |
 
 ### Adopting build123d
 
@@ -1560,6 +1561,37 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - The screw drops through the middle of the grating's opening, about 12mm from the bar on each side. The clip still bears on the same two bars.
     - The next clip, 35mm away, belongs to the center section and has not moved.
 - **Still 1.8mm:** that next clip (X4549, Yd 1276) is just as close to the slide. The answer covers one clip, so it stays as it is until you say otherwise.
+
+### 108. How much of the picture the pinhole lights
+
+- **Problem:** the pinhole sits at the bottom of a 100° countersink in the 5mm carrier. The countersink passes full light to 52° from straight ahead, half at 56° and none past 60°. The corners of the picture stand further out than that as soon as the film comes forward.
+- **Real or drawing:** Real. Today's reports allow for the racked-back film only, where the corners stand at 46° and everything is lit.
+- **What I measured,** on the real parts (carrier, plates, wall, star knobs, panel and film frame). "Dimmed" is less light than a bare pinhole would give there:
+
+| Film position | As drawn: no light / dimmed | B, 120° countersink | C, 120° and knobs clear |
+|---|---|---|---|
+| Square, racked back | 0% / 0% | 0% / 0% | 0% / 0% |
+| Square, Yd 1400 | 0% / 19% | 0% / 0% | 0% / 0% |
+| Square, mid-rail (Yd 1181) | 10% / 23% | 0% / 7% | 0% / 5% |
+| Square, fully forward | 90% / 4% | 87% / 3% | 85% / 4% |
+| Swing 12°, center at mid-rail | 17% / 9% | 14% / 3% | 13% / 2% |
+| Swing 28°, center at mid-rail | 25% / 4% | 23% / 2% | 21% / 2% |
+| Tilt 40°, center at mid-rail | 18% / 14% | 15% / 3% | 13% / 3% |
+
+- **How far back the film must stand, square:** as drawn, full light everywhere from about Yd 1770 back, and no black corners from Yd 1380. With 120°: Yd 1360 and Yd 1200.
+- **Tilted or swung film gains most from rolling back,** which the manual already allows after the angles are set. With the center as far back as the rails let it go:
+    - tilt 20° or swing 12°: no black, as drawn; 1% and 6% dimmed. With 120°: all lit.
+    - tilt 40°: 3% black as drawn, 1% with 120°. Swing 20°: 11% and 8%.
+- **What still limits it at 120°:** the star knobs from 53.5° on the diagonals, then the cut in the container wall at 60.5°. A wider countersink than 120° gains nothing without a bigger hole in the wall.
+- **Natural fall-off is separate.** Even a bare pinhole gives the mid-rail corners about 4% of the light at the center, against 23% when racked back. No holder changes that.
+- **The panel is not the limit.** Its parts stand outside the lit area in every position, so decision 106 takes nothing from the picture.
+- **Options:**
+    - **A. Say it, change nothing.** The film plane report and the manual give the depths above. Tilts and swings are used rolled back.
+    - **B. A 120° countersink, and say it.** The carrier's hole widens from Ø15 to Ø20 at its outer face; the shim, its Ø3 hole and every other part stay. 120° is a stock countersink angle. One line in the parts' safety test needs rewriting, as it now demands that the knobs stand outside the whole cone.
+    - **C. As B, with the star knobs moved out or replaced by lower ones.** It gains 1 to 2% of the picture and needs a new ring, seat plate and knobs.
+- **Recommended:** B. It costs one different cutter and lights nearly the whole picture at mid-rail.
+- **Now:** nothing built. `image_light.py` traces the light and fails if any position lights less than today's.
+- **OK to widen the countersink to 120° and put the film depths in the reports and the manual?**
 
 ## Errors found in today's drawings and models
 

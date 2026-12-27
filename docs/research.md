@@ -268,5 +268,6 @@ $OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundl
 $OUT/v15/bin/python src/cad/sweep.py --out $OUT          # about 3 minutes; --control adds a post it must report
 $OUT/v15/bin/python src/cad/film_reach.py                  # about 3 minutes
 $OUT/v15/bin/python src/cad/derive_sheet.py --out $OUT
+$OUT/v15/bin/python src/cad/image_light.py                 # about 4 minutes; after a change to the pinhole holder, wall cut, electrical panel or film frame
 $OUT/v15/bin/python src/cad/light_check.py                 # about 2 minutes; run it by hand after a change to the panel, drum, fans or wall openings
 ```

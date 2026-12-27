@@ -361,7 +361,7 @@ Classifying the BOM by this rule:
 
 | Category | Connection | Parts |
 |---|---|---|
-| **Run joints — SLIP** | glued PVC socket | tees, elbows, cross, couplings, pipe |
+| **Run joints — SLIP** | glued PVC socket | tees, elbows, couplings, pipe |
 | **Component interfaces — THREADED** | NPT (via slip×NPT adapter) | ball/diverter/check valves, camlocks, tank bulkheads, pump & filter ports, sample taps, accumulator |
 
 ### 4.2 Material: PVC Schedule 40 (justification)

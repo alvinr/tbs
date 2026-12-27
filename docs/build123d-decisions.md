@@ -1655,6 +1655,7 @@ The fixes belong on `tidy-up`.
 | E104 | film Sheets E7 and F9; both 3D models | **Fixed with 105.** The near thumb screw's knob had no room for a hand beside the wall bolt |
 | E105 | Operating manual 1.6.1, 1.6.2 and 5.2.4; electrical report | **The fans have no switch.** The manual switches them on and off, but neither the parts list nor the drawings has a switch in circuit A or B. Goes with decision 106 |
 | E106 | Parts list; old 3D model; Electrical Sheets 1 and 7 | **Fixed with 99.** The 6 AWG cable for the charge line was not on the parts list. The contactor's own wires were drawn leaving at its top; they leave at the bottom. The 40A fuse block had no screws. Sheet 1's shore charger arrow pointed away from the battery; Sheet 7 gave the pumps 12 AWG (14) and the solar switch 50A (300A) |
+| E107 | Parts list `tee-half`; Water System Sheet 1; plumbing report §4.1 | **Fixed.** Ten ½in tees listed, five in the design: the old count of six plus the four 1in tees moved over when the 1in pipe went. Sheet 1 drew SV-02 on a branch (it sits in the line), left two tees unmarked, and still gave 1in pipe and 1 gal accumulators |
 
 ## What is done
 

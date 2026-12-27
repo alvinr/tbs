@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Water tees and flow diagram reconciled**: the parts list carried ten ½in tees; the design has five (X1 fill, Blue draw, IBC-3 draw, IBC-4 waste merge, and the trunk tee under the spray selector), so it now lists five and a spare. Water System Sheet 1 marks all five, draws SV-02 in the line as built, and gives the pipes as ½in PVC and the accumulators as 0.75L.
 - **E-stops: one press now cuts every circuit**: the solar and shore charge wires join the battery ahead of the contactor, each through a fuse there, so neither can keep the busbar live. The two buttons are push-to-make, side by side, on a 2A fuse, with a 10A fuse on the contactor's own supply; both are McMaster 8382K265 now, with a label beside each for a battery fire. The operating manual test-presses both at every setup.
 - **Airflow figure corrected**: the two fans together move an estimated 128–144 CFM, 8.7–9.8 air changes per hour, just under the 10 per hour target; the ventilation report shows how that is worked out. Measuring it, with both fans running, is now a check before the first exposure.
 - **Room for a hand at the film rails' near thumb screws (decision 105)**: on both left rails the screw moves 25mm further from the pinhole wall, so its knob stands 21mm from the saddle's wall bolt instead of 8mm. The triangular side gusset it passes through is now a plain 100 × 50mm plate. Sheet E7 shows the near end from above.

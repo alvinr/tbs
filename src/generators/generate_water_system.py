@@ -133,8 +133,8 @@ def valve(ax, x, y, color=C_BLUE, zorder=5, size=1.5, label="V"):
     ax.add_patch(tri2)
 
 def flex_conn(ax, x, y, color=C_BLUE, zorder=7, n=4, amp=1.5, length=7.5, horiz=False):
-    """Flexible-connector symbol — a short coil marking the 1" flex jumper fitted at
-    each IBC tote penetration. It de-couples the fixed tote from the semi-rigid
+    """Flexible-connector symbol — a short coil marking the ½" flex jumper fitted at
+    each IBC tote penetration and pump port. It de-couples the fixed tote from the semi-rigid
     plumbing panel so the solvent-weld PVC joints don't fatigue over time."""
     t = np.linspace(0, 1, 60)
     if horiz:
@@ -289,6 +289,7 @@ def draw_sheet1():
     L_RECY  = 111.25    # recycled-brown spray (ACC-02 -> selector)
     L_FRESH = 127.5    # blue fresh supply (ACC-01 -> chem prep + selector)
     L_DVREC = 153.75    # DV-01 recycle -> IBC-3 buffer (dashed)
+    L_REJECT = 87.5    # DV-01 → CV-2 → the merge tee on the waste riser
     WASTE_LO = 76.25   # DV-02 heavy-contam waste run (= DV02_Y, so the black branch runs straight, no dog-leg)
     IBC3_RISER = 192.5
     WRX = W_X - W_W / 2 - 7.5       # waste inflow riser X — just LEFT of IBC-4 (outside the wall), so it elbows IN
@@ -346,19 +347,19 @@ def draw_sheet1():
     ax1.text(P01_X, P01_Y - 4, "P-01\n12VDC\n3.5 GPM", ha="center", va="top", fontsize=6, color=C_PUMP)
     pipe(ax1, P01_X + PR, P01_Y, ACC1_X, P01_Y, C_BLUE)
     pipe(ax1, ACC1_X, P01_Y, ACC1_X, 138 + 5.25, C_BLUE)
-    box(ax1, ACC1_X, 138, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(ACC1_X, 138, "ACC-01\n1 GAL", ha="center", va="center", fontsize=6, color=C_BLUE)
+    box(ax1, ACC1_X, 138, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(ACC1_X, 138, "ACC-01\n0.75L", ha="center", va="center", fontsize=6, color=C_BLUE)
 
     pipe(ax1, ACC1_X, 138 - 5.25, ACC1_X, L_FRESH, C_BLUE)
     pipe(ax1, ACC1_X, L_FRESH, SEL_X - 3.5, L_FRESH, C_BLUE)
     pipe_bridge(ax1, 160, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BROWN_L)     # over the P-02/ACC-02 riser
     pipe_bridge(ax1, 242.5, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BROWN_L)     # over DV-01 recycle riser
     pipe_bridge(ax1, WRX, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BLACK_L)     # over waste riser
-    ax1.text(196, L_FRESH + 4.5, '1" BLUE — FRESH SUPPLY', ha="left", fontsize=6.8, color=C_BLUE)
+    ax1.text(196, L_FRESH + 4.5, '½" BLUE — FRESH SUPPLY', ha="left", fontsize=6.8, color=C_BLUE)
 
     # TAP-01 chem prep — RAISED to a short drop just below the fresh line, clear of every
     # brown/black horizontal (chem prep needs clean water, so it stays high on the isolated blue line)
     TAP_X = 315
-    pipe(ax1, TAP_X, L_FRESH, TAP_X, 122 + VR, C_BLUE)
+    pipe(ax1, TAP_X, L_FRESH, TAP_X, 122 + VR, C_BLUE); ax1.plot([TAP_X], [L_FRESH], "o", ms=4.5, color=C_BLUE, zorder=6)
     valve(ax1, TAP_X, 122, color=C_BLUE)
     ax1.text(TAP_X + 5, 123.5, "BV-04", ha="left", va="center", fontsize=6, color=C_BLUE)
     pipe(ax1, TAP_X, 122 - VR, TAP_X, 117.5, C_BLUE)
@@ -405,13 +406,13 @@ def draw_sheet1():
     ax1.text(165, 140, "P-02\n12VDC\n3.5 GPM", ha="left", fontsize=6, color=C_PUMP)
     pipe(ax1, 160, 143.75 - PR, 160, 117.5 + 5.25, C_BROWN)
     box(ax1, 160, 118.5, 20, 10.5, fc="#EFEBE9", ec=C_BROWN, lw=1.5, zorder=3)
-    ax1.text(160, 118.5, "ACC-02\n1 GAL", ha="center", va="center", fontsize=6, color=C_BROWN)
+    ax1.text(160, 118.5, "ACC-02\n0.75L", ha="center", va="center", fontsize=6, color=C_BROWN)
     pipe(ax1, 160, 117.5 - 5.25, 160, L_RECY, C_BROWN)
     pipe(ax1, 160, L_RECY, SEL_X, L_RECY, C_BROWN)
     pipe_bridge(ax1, 242.5, L_RECY, color=C_BROWN, lw=LW_PIPE, bg=C_BROWN_L)     # under DV-01 recycle riser
     pipe_bridge(ax1, WRX, L_RECY, color=C_BROWN, lw=LW_PIPE, bg=C_BLACK_L)     # over waste riser
     arrow_pipe(ax1, 322.5, L_RECY, 332.5, L_RECY, color=C_BROWN)
-    ax1.text(180, L_RECY + 4.25, '1" BROWN — RECYCLED SPRAY', ha="left", fontsize=6.2, color=C_BROWN)
+    ax1.text(180, L_RECY + 4.25, '½" BROWN — RECYCLED SPRAY', ha="left", fontsize=6.2, color=C_BROWN)
 
     # P-05 buffer drain-out → exterior port X3
     BD_X = 133.75
@@ -453,11 +454,11 @@ def draw_sheet1():
     pipe(ax1, 242.5, 87.5 + DVR, 242.5, L_DVREC, C_BROWN, style="--")   # riser passes UNDER the fresh/recycled runs (they hump over it)
     pipe(ax1, 242.5, L_DVREC, IBC3_RISER, L_DVREC, C_BROWN, style="--"); arrow_pipe(ax1, 215, L_DVREC, 205, L_DVREC, color=C_BROWN)
     ax1.text(217.5, L_DVREC + 4.5, "RECYCLE → IBC-3 BUFFER", ha="center", fontsize=5.6, color=C_BROWN, style="italic")
-    pipe(ax1, 242.5 + DVR, 87.5, WRX, 87.5, C_BLACK)
+    pipe(ax1, 242.5 + DVR, L_REJECT, WRX, L_REJECT, C_BLACK); ax1.plot([WRX], [L_REJECT], "o", ms=4.5, color=C_BLACK, zorder=6)
     check_valve(ax1, 253, 87.5, 25, 0, color=C_BLACK)
     ax1.text(253, 82, "CV-2", ha="center", fontsize=5.2, color=C_BLACK)
     arrow_pipe(ax1, 260.5, 87.5, WRX - 1.5, 87.5, color=C_BLACK)
-    ax1.text(262.5, 92.5, "REJECT → IBC-4", ha="center", fontsize=5.4, color=C_BLACK, style="italic")
+    ax1.text(WRX + 2.5, L_REJECT, "REJECT → IBC-4", ha="left", va="center", fontsize=5.4, color=C_BLACK, style="italic")
 
     # ═══ BLACK SYSTEM — waste ══════════════════════════════════════════════════════
     tank(ax1, W_X, W_Y, W_W, W_H, fc="#D5D5D0", ec=C_WASTE_IBC, lw=2, label="IBC-4", sublabel="264 gal (1000L)\nWASTE")
@@ -507,7 +508,7 @@ def draw_sheet1():
     flex_conn(ax1, 160, 151.25, color=C_BROWN, **_pf); flex_conn(ax1, 160, 136.25, color=C_BROWN, **_pf)   # P-02 suction / discharge
     flex_conn(ax1, BD_X, 198.75, color=C_BROWN, **_pf); flex_conn(ax1, BD_X, 218.75, color=C_BROWN, **_pf)  # P-05 suction / discharge
     flex_conn(ax1, WD_X, 207, color=C_BLACK, **_pf); flex_conn(ax1, WD_X, 224.5, color=C_BLACK, **_pf)  # P-03 suction / discharge
-    flex_conn(ax1, 390, 97, color=C_BROWN, **_pf); flex_conn(ax1, 390, 82.5, color=C_BROWN, **_pf)  # P-04 suction (1" tray hose) / discharge
+    flex_conn(ax1, 390, 97, color=C_BROWN, **_pf); flex_conn(ax1, 390, 86.2, color=C_BROWN, **dict(_pf, length=3))  # P-04 suction (1" tray hose) / discharge
 
     # ═══ PROCESSING AREA ═══════════════════════════════════════════════════════════
     ax1.add_patch(plt.Rectangle((342.5, 87.5), 95, 137.5, fc="#C8E6C9", ec="#388E3C", lw=1.5, zorder=2))
@@ -523,10 +524,10 @@ def draw_sheet1():
     pump(ax1, 390, 91.25, color=C_PUMP); ax1.text(395, 90, "P-04\n12VDC", ha="left", fontsize=6, color=C_PUMP)
     ax1.text(436.25, 118.75, "† P-04 drives F1→F3 —\n  verify head vs. 3× Δp\n  (Phase-2)", ha="right", va="top", fontsize=5.0, color="#555555", style="italic", zorder=6)
 
-    pipe(ax1, 390, 85, 399.5, 85, C_BROWN)
-    valve(ax1, 402, 85, color="#F9A825", size=1.25, label="SV"); pipe(ax1, 402, 83, 402, 78.5, C_BROWN)
-    ax1.add_patch(plt.Circle((402, 76.75), 1.375, fc="white", ec="#E65100", lw=1.5, zorder=6))   # OPEN sample-egress point
-    ax1.text(405.5, 82.5, "SV-02", ha="left", fontsize=6, color="#E65100")
+    P04_X, SV2_Y = 390, 82
+    valve(ax1, P04_X, SV2_Y, color="#F9A825", size=1.25, label="SV"); pipe(ax1, P04_X + 2, SV2_Y, P04_X + 7.5, SV2_Y, C_BROWN)
+    ax1.add_patch(plt.Circle((P04_X + 8.9, SV2_Y), 1.375, fc="white", ec="#E65100", lw=1.5, zorder=6))   # OPEN sample-egress point
+    ax1.text(P04_X + 12, SV2_Y, "SV-02 · pH tap", ha="left", va="center", fontsize=6, color="#E65100")
 
     DV02_Y = 76.25
     pipe(ax1, 390, 91.25 - PR, 390, DV02_Y + DVR, C_BROWN)
@@ -566,7 +567,7 @@ def draw_sheet1():
     ax1.add_patch(plt.Rectangle((BOX_X, BOX_Y), BOX_W, BOX_H, fc="white", ec=C_FRAME, lw=1, zorder=6))
     ax1.text(BOX_X + BOX_W / 2, ly + 1.5, "LEGEND", ha="center", fontsize=7.5, fontweight="bold", color=C_TITLE, zorder=7)
     legend_items = [
-        (C_BLUE,  "-",  "Blue  — Clean supply (1\" HDPE) — ISOLATED"),
+        (C_BLUE,  "-",  "Blue  — Clean supply (½\" PVC) — ISOLATED"),
         (C_BROWN, "-",  "Brown — Used / recycled water"),
         (C_BLACK, "-",  "Black — Waste water"),
         (C_BROWN, "--", "Dashed — Recycle / fill / return"),
@@ -597,7 +598,7 @@ def draw_sheet1():
         (lambda x, y: valve(ax1, x, y, color=C_FRAME, size=1.4, zorder=8),            "BV-xx  Manual ball valve"),
         (lambda x, y: diverter(ax1, x, y, color="#757575", size=1.4, zorder=8),       "3W-DV / 3W-BV-05  3-way diverter / selector"),
         (lambda x, y: check_valve(ax1, x, y, 1, 0, color=C_BLACK, size=1.8, zorder=8), "CV-x  Check valve (arrow = permitted flow)"),
-        (lambda x, y: flex_conn(ax1, x, y, color=C_BLUE, horiz=True, amp=1.2, length=8, zorder=8), "Flex connector (1\" jumper at each tote)"),
+        (lambda x, y: flex_conn(ax1, x, y, color=C_BLUE, horiz=True, amp=1.2, length=8, zorder=8), "Flex connector (½\" jumper)"),
         (lambda x, y: filter_sym(ax1, x, y - 0.4, label="F", zorder=8),               "F1–F3  Filter housing"),
         (lambda x, y: ext_port(ax1, x, y, color=C_FRAME, label="X", size=2.6, zorder=8), "X1/X3/X4  End-wall bulkhead port"),
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),

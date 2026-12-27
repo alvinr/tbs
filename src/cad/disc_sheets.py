@@ -142,7 +142,7 @@ def sheet3():
     w.dh(D.PB, D.PT, Z, fmt_stock(t.PDH_PLATE_A_T), above=False, ref=44)
     w.dh(D.CAR1, D.CAR1 + t.PDH_RING_T, Z - 8, fmt_stock(t.PDH_RING_T), above=False, ref=36)
     w.lead(D.PB + 0.8, 38.5, 326, 200, f"LIGHT-SEAL WASHER 1/16in\n{fmt_dia(t.PDH_WASHER_OD)} × {fmt_dia(t.PDH_WASHER_ID)}", ha="right")
-    w.lead(4, 50.5, 326, 240, f"{fmt_dia(t.PDH_TS_B_CLR)} clearance\nfor the stud tail", ha="right")
+    w.lead(4, 53.6, 326, 240, f"{fmt_dia(t.PDH_TS_B_CLR)} clearance\nfor the stud tail", ha="right")
     w.lead(D.CAR1, 39.2, 456, 166, f"carrier stands {fmt_mm(t.PDH_DISC_PROUD)} proud of plate A:\nthe ring loads the seal, not the plate")
     p = s.view(330, 88, 139, 44, 0.5, -139, -42, "PLAN SECTION AT THE PINHOLE (1:2) — the wall's corrugation", look="top")
     p.cut(0)

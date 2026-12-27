@@ -101,10 +101,10 @@ def f5():
     p.dv(200, y0, ly, fmt_mm(ly - y0), ref=c.zin, right=True)
     p.dv(208, y0, c.py0, fmt_mm(c.py0 - y0), ref=c.zin + 30, right=True)
     p.dv(200, c.py0, pb, f"{fmt_in(t.XSLIDE_BAR_T)}", ref=c.zin, right=True)
-    p.lead(back + 1.5, y1 - 7, 98, 226, f"LIP {fmt_mm(t.FP_ZKEEP_LIP_T)}", ha="right")
+    p.lead(back, y1 - 7, 98, 226, f"LIP {fmt_mm(t.FP_ZKEEP_LIP_T)}", ha="right")
     p.lead(heel + 0.2, y0 + 7.5, 98, 134, f"{fmt_mm(t.FP_ZKEEP_CLR)} clear", ha="right")
     p.lead(c.zin - 3, ly - 2.5, 218, 122, "M6 tapped THRU the inboard wall\n(Z lock, View D)")
-    p.lead(back + 5, (y0 + y1) / 2, 98, 182, "C toward the J1 spacer:\ngreen bar edge-on\n+ UHMW pad; lips hook\nbehind its edges", ha="right")
+    p.lead(floor, (y0 + y1) / 2, 98, 182, "C toward the J1 spacer:\ngreen bar edge-on\n+ UHMW pad; lips hook\nbehind its edges", ha="right")
     p.lead(c.zin + 3, pb + 3, 218, 222, "J2: purple bar end butts the inboard\nface, 6mm fillet weld ALL ROUND\n(dashed bar, F4)")
     z0, z1 = c.zcz
     d = about(s, 340, 118, 130, 112, k, (y0 + y1) / 2, (z0 + z1) / 2, look="right")
@@ -230,8 +230,8 @@ def f8():
     b.line([x0, x0 + m], [z0, z0 + m], color="#CC4422", lw=2.4, zorder=9)
     b.lead(x0 + 30, z0 + 30, 200, 172, "MITER + fillet weld all-round\n(4 corners identical)")
     b.dv(66, z0, z0 + m, f"{fmt_stock(m)} leg", ref=x0)
-    b.lead(*D.j5(D.Corner("BL"))[0][:2], 200, 130, f"press-fit nut M6 in Ø{D.PRESS_D},\n2 per member (gusset, F7)")
     q = D.j5(D.Corner("BL"))[0]
+    b.lead(q[0] + D.PRESS_D / 2, q[1], 200, 130, f"press-fit nut M6 in Ø{D.PRESS_D},\n2 per member (gusset, F7)")
     r = s.view(466, 84, 34, 64, 2, D.PARK - 7.5, q[1] - 16, "D — J5 RELIEF IN THE ACM (2:1)", look="left")
     r.cut(q[0], ["frame-fr-bottom", "frame-fr-acm-0", "BL-fr-gusset", "BL-fr-press-nut-0"], fasteners=True)
     r.lead(D.PARK - t.FP_ANGLE_T - 1, q[1] + 3.6, 506, 140, f"RELIEF HOLE Ø{t.FP_J5_RELIEF_D} × {t.FP_J5_RELIEF_DEPTH}mm\nDEEP, BLIND, from the ACM's\nback, 16 off: one at each J5\ntip ({fmt_mm(t.FP_J5_TIP)} past the leg)")
@@ -514,7 +514,7 @@ def f12():
     a.dv(48, y0, top, fmt_mm(top - y0), ref=c.jx - W / 2)
     a.dv(68, y0, hb, fmt_mm(hb - y0), ref=c.jx - W / 2)
     a.dv(198, y0, y0 + th, fmt_mm(th), ref=c.jx + W / 2, right=True)
-    a.lead(c.jx + 10, y0 + W - th / 2, 60, 350, "saw off the WELD-SEAM wall of the tube; break the cut edges")
+    a.lead(c.jx + 10, y0 + W, 60, 350, "saw off the WELD-SEAM wall of the tube; break the cut edges")
     # the leg face: seen along X, turned so the base is down like View A
     leg = [(z, y0 + u) for u, z in t.clevis_leg_profile()]
     b = s.view(262, 210, 120, 150, k, -30, y0 - 12, "B — LEG FACE", look="top")
@@ -527,7 +527,7 @@ def f12():
     b.dv(272, y0, hb, fmt_mm(hb - y0), ref=(-L / 2, 0))
     b.dv(258, y0, top, fmt_mm(top - y0), ref=(-L / 2, 0))
     b.lead(4.6, hb + 4.6, 372, 318, f"Ø{D.CLEVIS_BORE} THRU both legs —\ndrill in ONE pass (aligned)")
-    b.lead(t.FP_CLEVIS_END_R * 0.87, hb - 6, 372, 280, f"R{t.FP_CLEVIS_END_R} about the hole center,\nsides blended tangent")
+    b.lead(t.FP_CLEVIS_END_R * 0.26, hb + t.FP_CLEVIS_END_R * 0.966, 372, 336, f"R{t.FP_CLEVIS_END_R} about the hole center,\nsides blended tangent")
     d = about(s, 420, 215, 125, 110, 1.8, c.jx, c.jz, "C — BASE (underside)")
     d.see([C], fasteners=False, mono=True)
     q = t.FP_CLEVIS_SCREW_X

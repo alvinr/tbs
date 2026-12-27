@@ -39,7 +39,7 @@ def e5():
         v.text(a, z, "A", bold=True, fs=8, bg=True)
     v.lead(y0 + 60, c.zc - 4, 14, 236, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", **WHITE)
     v.lead(c.brake_y - 40, c.zt + 30, 14, 372, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along\nthe rail: base on a 304 seat angle, M4 spindle lengthened to\nthe top flange, handle toward the pinhole (Section A-A)")
-    v.lead(c.ty - 40, c.zt + 70, 14, 350, "2x2 6061 Al frame angle + ACM/muslin (dashed) —\nrises UP (the rigid plane)")
+    v.lead(c.ty - 50.8, c.zt + 70, 14, 350, "2x2 6061 Al frame angle + ACM/muslin (dashed) —\nrises UP (the rigid plane)")
     v.lead(c.py + 34, c.zt + 4, 196, 372, "CARRIAGE PLATE 6061-T6 (red) — the skate axles + J1\nhang off it (hole pattern + dimensions: Sheet F3)", color=RED)
     v.lead(b + 8, c.zc + 9, 214, 346, "4-wheel acetal skate (dashed) — Ø1¼in (31.8mm) LOAD\nrollers on the bottom flange + Ø1⅛in (28.6mm) KEEPER\nrollers under the top flange (captive) + 2 GUIDE\nrollers between them (F3 Detail G)", **WHITE)
     v.lead(c.bc + 10, c.zb - 60, 212, 262, f"Z (TILT) way {t.XSLIDE_Z_BAR_LEN}mm — 304 flat bar on a J1\nspacer, in front of the plate (green)", color=GREEN)
@@ -176,10 +176,10 @@ def e6():
         v.dv(x + 176, *c.pz, fmt_stock(t.XSLIDE_BAR_W), ref=c.pend, right=True)
         if not top:
             v.dv(x + 188, t.WALKWAY_H, fz, f"{fz - t.WALKWAY_H}mm", ref=c.fcx + 370, right=True)
-        rows = [(f"purple X (swing) way {t.XSLIDE_X_BAR_LEN}mm — outside the film edge", PURPLE, (c.fcx + 190, sum(c.pz) / 2)),
+        rows = [(f"purple X (swing) way {t.XSLIDE_X_BAR_LEN}mm — outside the film edge", PURPLE, (c.fcx + (190 if top else 300), sum(c.pz) / 2)),
                 (f"CORNER BRACKET — 304 ¼in L-plate (F7), J5 4× M6;\nthe clevis U sits {abs(c.jx - c.fcx):.0f}mm in from the corner", "#1A1A1A", (c.fcx + 120, fz + c.sz * 90)),
                 ("X carriage + 304 hanger → rod end (Section B)", "#1A1A1A", (c.jx + 12, sum(c.pz) / 2)),
-                ("Z carriage — rides the green way", RED, (c.zin - 5, sum(c.zcz) / 2 + c.sz * 12)),
+                ("Z carriage —\nrides the green way", RED, (c.zin - 5, sum(c.zcz) / 2 + c.sz * 12)),
                 ("carriage plate (on the skate)", RED, (c.pout - 2, fz + c.sz * 55)),
                 (f"green Z (tilt) way {t.XSLIDE_Z_BAR_LEN}mm — edge-on, outboard of the frame", GREEN, (c.go, fz + c.sz * 330)),
                 ("film frame (2x2 6061) + ACM — turns with the plane", "#1A1A1A", (c.fcx + 25, fz + c.sz * 432))]

@@ -189,7 +189,8 @@ def e3():
             if a:
                 v.line([y, y], [c.zc, z], color=col, lw=1.3, zorder=14)
             v.rect(y - 40, c.zc - 26, 80, 52, fc=col, ec=col, alpha=0.45, zorder=16)
-            v.text(y, c.zc, tag[0], fs=7, bold=True, color=col, bg=True)
+            if a:
+                v.text(y, c.zc, tag[0], fs=7, bold=True, color=col, bg=True)
     arc(v, mid, CZ, 380, 90, 110, GREEN, "20°")
     arc(v, mid, CZ, 560, 90, 130, RED, "40°")
     f = lambda a: frame_at(a, 0)["TL"]

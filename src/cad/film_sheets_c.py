@@ -311,7 +311,7 @@ def f4():
         v.dv(x - 2, lo[b], hi[b], fmt_mm(hi[b] - lo[b]), ref=lo[a])
         if "pad" in key:                                  # the lock lever's stud passes the pad
             u, w = (c.jx, c.xcz[1] - t.FP_XLOCK_FROM_FILM) if "xc" in key else (c.zy0 + t.FP_ZLOCK_Y, c.zcz[1] - D.ZLOCK_END)
-            v.dh(lo[a], u, y + 56, fmt_mm(u - lo[a]), ref=(hi[b], w))
+            v.dh(lo[a], u, y + 58, fmt_mm(u - lo[a]), ref=(hi[b], w))
             v.dv(x + 80, w, hi[b], fmt_mm(hi[b] - w), ref=(u, hi[a]), right=True)
             v.lead(u + 2.5, w - 2.5, x + 86, y + 6, fmt_dia(t.FP_LOCK_PAD_HOLE_D))
     # F

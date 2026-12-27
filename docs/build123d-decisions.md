@@ -95,6 +95,7 @@ Each has a before/after picture; the path is under *Details*.
 | 111 | Film corners: the 8 screws that hold the clevises end level with the top of their locknuts | Use the M6×25 screw cut to 22mm; it then stands 1.9mm out of the nut | |
 | 112 | Right walkway: the next grating clip (Yd 1276) stands 1.8mm from the same tilt slide as 107's | Move it 6mm inward on its beam too | |
 | 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | |
+| 114 | The exposure: the safelight is never switched off, the cooler is on in one place and off in another, and three lights on the electrical panel are not covered | Safelight off; cooler off at its own control, outside; tape over the lights of the solar charger, inverter and shore charger | |
 
 ### Adopting build123d
 
@@ -1665,6 +1666,106 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Recommended:** A. After the change the light test runs again at all 8 drum positions.
 - **Now:** nothing removed.
 - **OK to leave the ring out?**
+
+### 114. What stays on during the exposure
+
+- **Problem:** the manual never switches the safelight off before the shutter opens, three documents disagree about the cooler, and only the two fan converters' lights are taped.
+- **Real or drawing:** Real, in the written procedure. No part moves, and nothing is bought: the tape and the red headlamp are already on the parts list.
+- The three parts can be answered separately. Line numbers are today's.
+
+**Part 1. The safelight**
+
+- **Now:**
+    - `operating-manual.md:373`, 2.2.1: "Switch ON the **safelight** (circuit D, electrical panel). **Red only.**"
+    - `operating-manual.md:432`, 2.6.4, the last step before the exposure: "Switch OFF **fans A and B** at their switches: they stay off for the exposure."
+    - `operating-manual.md:491`, 4.1.2, on coming back in: "Switch ON the **safelight** (circuit D). **Red only.**"
+    - `electrical-report.md:50`: "Loading phase only (~45 min)". `daily-consumption-report.md:41` counts 0W for the exposure.
+- **Conflict:** 4.1.2 switches on a light that nobody switched off. The energy table takes it as off. The manual also never tells the operator to leave before opening the shutter.
+- **What red light does:** by the project's own sources, nothing the print should show. A red safelight is listed as safe, and the sensitizer's response falls to near zero by 500nm ([Photosensitive Plane Options §3.5](photosensitive-plane-options.md)); the strips are 620nm.
+    - The useful light is 320 to 410nm ([Chemistry and Toxicology §2.1](chemistry-toxicology-report.md)). Ware works out an efficiency of 0.65 at 365nm and only 0.03 at 420nm ([*Cyanomicon* p331](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). He gives no figure for red, and lists a poor safelight among the causes of fog (p246).
+    - So "off" is a precaution. It also saves 24 Wh a print, and it is the state the light-leak inspection (1.8) tests.
+    - No test of the safelight itself is written down anywhere, though 106 refers to one.
+- **Options:** **A.** Off, and the operator leaves by the red headlamp. **B.** Leave it on, and count it in the energy table.
+- **Recommended:** A.
+- **New text, manual:**
+    - 2.2.1 becomes: "Switch ON the **safelight** (circuit D pull chain, at the ceiling above the near walkway). **Red only.**" The chain is there, not on the electrical panel.
+    - After 2.6.4, new steps:
+        - "2.6.5 — Check the **white light** (circuit F) is OFF."
+        - "2.6.6 — Put on the **red LED headlamp** and switch it on."
+        - "2.6.7 — Switch OFF the **safelight** (circuit D): it stays off for the exposure."
+        - "2.6.8 — Leave through the **drum**. Take your phone and the headlamp out with you."
+    - 4.1.1 becomes: "Enter through the **drum** with the **red LED headlamp** on." 4.1.2 stays: that is where the safelight goes back on.
+- **New text, elsewhere:**
+    - `electrical-report.md:50`: "Loading, and from coming back in until the first wash; off for the exposure".
+    - `build-checkpoints.md`, a new row in Checkpoint 6 (check, procedure): "Safelight does not fog the coat | Coat a scrap of muslin, cover half, leave it 60 minutes under the safelight with the battery charging, wash it: both halves must look the same".
+- **OK to switch the safelight off, with these steps?**
+
+**Part 2. The cooler**
+
+- **Now:**
+    - `operating-manual.md:477`, 3.3.2: "Below 11.8V: switch off the **evaporative cooler**." So it is running.
+    - `ventilation-report.md:183`, the exposure row: "OFF or standby".
+    - `daily-consumption-report.md:41`: "**Exposure** (fans and cooler off)", 0W. `calculate_energy_budget.py:119` says the same.
+    - `electrical-report.md:51`: "Continuous during operation".
+- **Conflict:** on, off, and a "standby" that nothing defines. The nearest real thing is the cooler off with its inverter left on: 6W, or 1W in the inverter's ECO mode, where its green light blinks ([Victron](https://www.victronenergy.com/media/pg/Inverter_VE.Direct_120V_-_HW15/en/technical-specifications.html)).
+
+| During the exposure | On | Cooler off, inverter on ("standby") | Both off |
+|---|---|---|---|
+| Light path | Dark: the duct stays connected and its box has two 180° turns. The inverter's green light is on | Same duct. The inverter's light is on | Same duct. No inverter light |
+| Movement | Air blows into a closed room with both fans off. Muslin that bulges 10mm shifts the picture there about 5mm halfway out to the side, 7mm three quarters of the way | Still air | Still air |
+| Humidity at the muslin | On the report's 42°C, 15% day the cooled air comes in at 24 to 27°C and about 60 to 80% humidity | Drifts back to the day's | Same |
+| Temperature inside | Held at 25 to 32°C | Rises. It would settle 10 to 15°C higher, 35 to 47°C on the hottest days; nobody has worked out how far it gets in 37.5 minutes | Same |
+| Battery, each print | 58 Wh | 4 Wh | None |
+| Three prints a day | 1,849 Wh, not 1,675 | About 1,686 Wh | 1,675 Wh |
+| Solar left over in November, 3 or 4 prints | 642 or 61 Wh, not 816 or 293 | About 805 or 278 Wh | 816 or 293 Wh |
+| Two batteries, no sun | 1.3 days | 1.4 days | 1.4 days |
+
+- **What decides it:** movement. The bulge sizes are examples; the real draft has not been measured. Humidity does not: Ware finds it has "very little effect" on printing (*Cyanomicon* p182), though the manual's fault table blames uneven humidity for uneven color. Warmth does not hurt the coat either: he dries paper at 40°C (same page). Nobody is inside.
+- **The catch:** the manual says not to enter above 40°C, and the inverter's switch is inside. If the cooler is switched off with that switch, a hot container has to be entered to cool it again.
+- **Recommended:** the middle column. Switch the cooler off at its own control, outside, just before the shutter opens, and on again as soon as it closes. The inverter stays on, with its light taped (part 3).
+- **To check when it arrives:** that the cooler has its own off switch. I have no maker's manual for it; the ventilation report has it run "on LOW". If it has none, unplug it at the power panel.
+- **Found on the way:** 1.5.18 and 3.3.1 read the battery voltage "on the MPPT display". The solar charger has no display: it shows voltage in the VictronConnect phone app ([Victron](https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/en/monitoring.html)). During the exposure the operator is outside, and I can't say whether the signal gets through the steel. With everything off there is little left to watch.
+- **New text, manual:**
+    - 1.5.18: "Read the battery voltage in the VictronConnect app: 12.6–13.2V."
+    - 3.2 becomes:
+        - "3.2.1 — Check both **drum-panel cam latches** are engaged."
+        - "3.2.2 — Switch OFF the **evaporative cooler** at its own control: it stays off for the exposure."
+        - "3.2.3 — Set the timer."
+        - "3.2.4 — Open the **pinhole shutter** from the exterior handle."
+    - 3.3, both steps replaced by one: "3.3.1 — Stay outside until the **shutter** is closed: the lights, fans and cooler are all off."
+    - After 3.4.2, a new step: "3.4.3 — Hot weather: switch ON the **evaporative cooler** at its own control."
+- **New text, elsewhere:**
+    - `ventilation-report.md:183`: "OFF, at its own control" in place of "OFF or standby".
+    - `electrical-report.md:51`: "In a cooling month, whenever someone is inside and for the pre-cooling; off for the exposure".
+    - `daily-consumption-report.md:41`: no change. The inverter's 4 Wh a print is under 1%.
+    - `build-checkpoints.md`, a new row in Checkpoint 6: "Heat during an exposure | Cooler and fans off, container closed for 40 minutes on a hot day: read the thermometer before and after: below 40°C". If it is hotter, run the cooler before going in.
+- **OK to have the cooler off for the exposure, switched outside?**
+
+**Part 3. Lights on the pinhole wall**
+
+- **Now:** `operating-manual.md:314`, 1.8.6: "Look at both **fan converters** (top of the electrical panel) with the fans running: no green light may show past the black tape. If it does, renew the tape." `build-checkpoints.md:136` has the same two only.
+- **Conflict:** three more units on the electrical panel have lights, and nothing covers them. I traced straight lines in the 3D model from the front of each to the film, racked back and well forward:
+
+| Lit part | Its lights | Powered during the exposure? | Can the film see it? | What to do |
+|---|---|---|---|---|
+| Solar charger | Blue, green and yellow | Always: it is wired ahead of every switch, and the sun is out | Yes, nearly all of the film | Tape |
+| Cooler inverter | Green power, red alarm | Yes, with part 2 as recommended | Yes, about two thirds of the film | Tape |
+| Shore charger | A row of status lights | Only with shore power plugged in | Partly: up to a third of the film, past the edges of the panel's cover board | Tape |
+| Fan converters, two | Green, one each | Their switches are off; the maker doesn't say if the light goes out | Yes, all of it | Taped already (106) |
+| Safelight and white light | Red, white | No, with part 1 | Yes | Off |
+
+- **Nothing to do:** the battery switches, E-stops, fan switches, fuse blocks, relays and battery show no light on the sheets I have. The contactor has only an output for a separate light, which we don't buy. The in-line GFCI is outside.
+- **To look at on the real units:** whether the inverter's GFCI outlet has a light of its own, and whether the thermometer's screen lights up.
+- **How much it matters:** green, yellow and red are colors the coat hardly sees. The solar charger's **blue** light is the one near its range. Victron gives no brightness for it, so I can't work out the effect; it is small, but it shines all through the exposure and tape costs nothing.
+- **Options:** **A.** Tape all of them. **B.** Switch off what can be switched off. The solar charger can't be, so B needs tape too.
+- **Recommended:** A, as for the converters. Fold one end of each piece so it lifts: the inverter's red alarm and the chargers' fault lights sit under it.
+- **New text, manual:**
+    - 1.8.6: "Look at the **electrical panel**: no light may show past the black tape on the two **fan converters**, the **solar charger**, the **inverter** and the **shore charger**. Have the fans running, the inverter on and shore power plugged in if you use it. If a light shows, renew the tape."
+- **New text, `build-checkpoints.md`,** a row after line 136: "Other lights on the electrical panel | Solar charger charging, inverter on, shore charger plugged in, room dark: a flap of black gaffer tape over the lights on each | No light shows | | A second layer of tape".
+- **OK to tape these three as well?**
+
+- **Now:** nothing changed in the manual or the reports. If you agree, the Alternative Process steps follow, since they are made from the manual.
+- **Also found:** the two light dimmers on the parts list (`led-dimmer`) are not in any 3D model or drawing. They sit after the light relays, so they are dead when the lights are off, but they need a place.
 
 ## Errors found in today's drawings and models
 

@@ -1,0 +1,200 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""water_sheets.py — the water system's scale drawings: where the equipment stands, how the tray drains, the pickup and its pipe to P-04.
+
+Sheet 1, the schematic, has no geometry and stays as authored (generate_water_system.py).
+"""
+import container_all as A
+import container_draw as M
+import kernel as K
+import spray_tray_def as T
+import tbs_constants as t
+from container_draw import BLUE, L, W, WHITE
+from spray_sheets_a import GRAY, WARN, WATER, arrow
+from tbs_drawing import fmt_mm, fmt_num
+
+SKID, SUCTION, FLOOR = "#C05000", "#5A3A1E", "#8B6A2F"
+WET = ("Spray Bar/", "Plumbing Panel/", "Water Plumbing/", "Water Hookups/", "IBC Stack/")
+YD_FALL = t.PROC_TRAY_FLOOR_Z_HIGH - t.tray_floor_z(T.WX, T.YN)
+GUTTER_FALL = t.PROC_TRAY_GUTTER_Z_END - t.PROC_TRAY_GUTTER_Z_CENTER
+SLOPE, GUTTER_SLOPE = round(1 / t.PROC_TRAY_SLOPE), round(1 / t.PROC_TRAY_GUTTER_SLOPE)
+WELL = f"{t.PROC_TRAY_SUMP_W} × {fmt_mm(t.PROC_TRAY_SUMP_D)}"
+FLOOD = 6                                                    # mm of water on the floor, drawn on the pickup detail
+
+
+def sheet(n, title, subtitle, scale, parts, js):
+    return M.Sheet(n, 4, title, "Water System", subtitle, scale, parts, js)
+
+
+def middle(gear, *names):
+    """Center of the parts whose names start with any of these."""
+    got = [K.bounds(p.solid) for p in gear if p.name.startswith(names)]
+    return [(min(lo[i] for lo, _ in got) + max(hi[i] for _, hi in got)) / 2 for i in range(3)]
+
+
+def layout():
+    box, js = A.container()
+    gear = [p for p in M.contents() if p.key.startswith(WET + ("Processing Tray/", "IBC Rack/"))]
+    s = sheet(2, "WATER SYSTEM EQUIPMENT LAYOUT", "Plan view (inside the container), roof and walkways taken away", "PLAN 1:15", [*box, *gear], js)
+    k, x, y = 1 / 15, 74, 120
+    v = s.view(x, y, 6120 * k, 2560 * k, k, -110, -100, look="top")
+    s.title(x + 3060 * k, y + 2560 * k + 30, f"CONTAINER INTERIOR — PLAN VIEW ({fmt_num(L)} × {fmt_mm(W)}), WATER EQUIPMENT ONLY")
+    v.see(["c-near", "c-far", "c-end", "c-ply", "Processing Tray/", "IBC Rack/", *WET], past=2385, lw=0.35, fasteners=False)
+    px, py = lambda q: x + (q + 110) * k, lambda q: y + (q + 100) * k
+    M.zones(v, py(W) + 8, extra=("(light trap only)", "", "(4 totes, 2 × 2)"))
+    cx = t.IBC_COL_X + t.IBC_W / 2
+    for yd, name in ((t.BLUE_IBC_Y, "IBC-1 BLUE (top, ~900L clean)\nIBC-3 BROWN (bottom, recycle)"), (t.IBC_FAR_Y, "IBC-2 BLUE (top, ~900L clean)\nIBC-4 WASTE (bottom)")):
+        M.chip(v, cx + 60, yd + t.IBC_D / 2, name, BLUE)
+    for a, b in T.SEAMS:
+        v.poly([(a, T.YN), (b, T.YN), (b, T.YF), (a, T.YF)], fc="none", ec="#2E7D32", hatch="////", lw=0.5, zorder=6)
+    for nm, a, w in zip("ABC", t.PROC_TRAY_PANEL_X0, t.PROC_TRAY_PANEL_WS):
+        v.text(a + w / 2 + (150 if nm == "B" else 0), 1560, f"TRAY PANEL {nm}\n{fmt_num(w)} (REF) × {fmt_mm(t.PROC_TRAY_D)}", color="#1B5E20", **WHITE)
+    v.text(1000, 2110, f"PROCESSING TRAY: 304 SS, {fmt_mm(t.PROC_TRAY_RIM)} rim, {t.PROC_TRAY_PANEL_N} panels, the end panels lap over the middle", color="#1B5E20", ha="left", **WHITE)
+    yd = middle(gear, "Spray beam")[1]
+    v.text(1250, yd + 130, f"SPRAY BAR: 3/4in LDPE manifold on a {fmt_mm(t.SPRAY_BEAM_TUBE_L)} beam, one feed at the center", color=BLUE, **WHITE)
+    for to in (T.YN + 330, T.YF - 330):
+        arrow(v, 520, yd + (110 if to > yd else -110), 520, to, color="#FFD54F", lw=2.4)
+    v.text(560, 700, "slides in Yd,\nnear rim to far rim", color=BLUE, ha="left", **WHITE)
+
+    low = y - 12
+    v.lead(t.TAP_X, middle(gear, "TAP-01")[1], px(700), low, "TAP-01 with BV-04\n(chemistry water)", color=BLUE)
+    v.lead(t.BV05_X, 70, px(1500), low, "BV-05 selector, BV-06\n(water for the spray bar)", color=BLUE)
+    v.lead(T.WX, t.PROC_TRAY_PICKUP_YD, px(2230), low, f"PICKUP WELL, P-04 draws here\nX={fmt_mm(T.WX)}, Yd={fmt_mm(t.PROC_TRAY_PICKUP_YD)}", color="#1B5E20")
+    v.lead(t.PWP_FILTER_X2, t.PWP_FILTER_YD, px(3230), low, "FILTER BOARD on the pinhole wall, above the tray\nF1, F2, F3 · P-04 · SV-02 · DV-02 · ACC-02 · SV-01", color=SKID)
+    vx = t.IBC_COL_X - 25
+    v.lead(vx, t.IBC_FAR_Y + t.IBC_D / 2, px(3650), py(1960), "TOTE OUTLETS (walkway side)\nIBC-4 clean-out capped, IBC-2 plugged", color=BLUE, lbl_bg=True)
+    v.lead(vx, t.BLUE_IBC_Y + t.IBC_D / 2, px(3500), py(720), "TOTE OUTLETS (walkway side)\nIBC-3 clean-out capped, IBC-1 plugged", color=BLUE, lbl_bg=True)
+    side = px(L) + 12
+    v.lead(t.ZONE_R_START + 370, 1181, side, py(620), "PUMP PANEL in the corridor\nbetween the totes:\nP-01, P-02, P-03, P-05,\nACC-01, DV-01, BV-01,\nBV-02, BV-03, BV-07", color=SKID)
+    v.lead(L + 40, 1181, side, py(1700), "END-WALL PORTS\nX1 fill, X3 and X4\npump-out", color=GRAY)
+    v.dh(0, L, y - 32, f"{fmt_mm(L)} (CONTAINER INTERIOR)", ref=0, above=False)
+    v.dh(0, t.ZONE_L_END, y - 24, f"{fmt_mm(t.ZONE_L_END)}", ref=0, color=M.LEFT)
+    v.dh(t.ZONE_R_START, L, y - 24, f"RIGHT END ZONE {fmt_mm(L - t.ZONE_R_START)}", ref=0, color=M.RIGHT)
+    v.dh(t.IBC_COL_X, t.IBC_COL_X + t.IBC_W, py(W) + 20, f"totes {fmt_mm(t.IBC_W)}", ref=W)
+    v.dv(x - 6, 0, W, fmt_mm(W), ref=0)
+    v.dv(side + 14, t.CORRIDOR_YD_NEAR, t.CORRIDOR_YD_FAR, f"{fmt_mm(t.CORRIDOR_W)} corridor", ref=t.IBC_COL_X + t.IBC_W, right=True)
+    s.text(px(1600), y - 3, "PINHOLE WALL (Yd=0)", ha="center", va="center", bold=True)
+    s.notes(["EQUIPMENT", "1. Every pipe, pump, valve and filter is drawn where it is fitted. Each run is named on the pipe schematic, Sheet 1; the boards are dimensioned on the plumbing panel sheets."],
+            ["LEFT OFF", "2. The walkways, the film plane, the wiring and the electrical panel. They are on the container floor plan."])
+    return s
+
+
+def drainage():
+    pan, js = T.build()
+    gear = [p for p in M.contents(5) if p.key.startswith("Plumbing Panel/") and p.name.startswith(("Tray sump", "Pump P-04", "P-04 suction"))]
+    deck = [p for p in M.contents() if p.key.startswith("Walkways/") and ("deck" in p.name.lower() or "grate" in p.name.lower())]
+    s = sheet(3, "PROCESSING TRAY DRAINAGE PLAN", "Plan view (water flow direction)", "PLAN 1:10 — TO SCALE", [*pan, *gear, *deck], js)
+    k, x, y = 0.1, 66, 96
+    v = s.view(x, y, 446, 238, k, 230, -10, look="top")
+    s.title(x + 223, y + 258, "WHERE THE WATER GOES: down the floor to the near rim, along the gutter to the well, up the suction pipe to P-04")
+    v.see(["panel", "bridge"], fasteners=False, zorder=1)
+    v.rect(T.XL + T.TS, T.YG, T.XR - T.XL - 2 * T.TS, T.YF - T.YG - T.TS, fc="#C8E6C9", ec="none", alpha=0.45, zorder=3)
+    v.rect(T.XL + T.TS, T.YN + T.TS, T.XR - T.XL - 2 * T.TS, T.YG - T.YN - T.TS, fc="#9CC3E8", ec="none", alpha=0.6, zorder=3)
+    v.rect(T.W0, T.YN + T.TS, T.W1 - T.W0, T.YG - T.YN - T.TS, fc="#123E66", zorder=4)
+    for a, b in T.SEAMS:
+        v.poly([(a, T.YN), (b, T.YN), (b, T.YF), (a, T.YF)], fc="none", ec="#2E7D32", hatch="////", lw=0.6, zorder=5)
+    for p in deck:
+        lo, hi = K.bounds(p.solid)
+        for loops in K.section_level(p.solid, (lo[2] + hi[2]) / 2):
+            q = max(loops, key=lambda c: max(a for a, _ in c) - min(a for a, _ in c))
+            v.poly(q, fc="#8D6E63", ec="#6D4C41", alpha=0.16, lw=0.9, ls="--", zorder=6)
+    v.see(["Plumbing Panel/"], fasteners=False, zorder=8)
+    for i in range(9):
+        q = T.XL + (T.XR - T.XL) * (i + 0.5) / 9
+        for yd in (760, 1180, 1600, 2020):
+            arrow(v, q, yd, q, yd - 170, color="#1976D2", lw=1.6)
+        if abs(q - T.WX) > 200:
+            g = 170 if q < T.WX else -170
+            arrow(v, q - g / 2, T.YN + 50, q + g / 2, T.YN + 50, color="#0F3D66", lw=1.8)
+    v.text((T.XL + T.XR) / 2, T.YF - 60, "FAR RIM (HIGH)", color="#1565C0", bold=True, fs=8, bg=True)
+    v.text(1250, 250, "NEAR-RIM GUTTER (LOW)", color=WARN, bold=True, fs=8, bg=True)
+    v.text((T.XL + T.XR) / 2, 1305, f"FLOOR FALLS 1:{SLOPE}, far rim to near rim\n({fmt_mm(YD_FALL)} over {fmt_mm(T.YF - T.YN)}), level across X", color="#0D47A1", bold=True, fs=7.5, bg=True)
+    v.text(1250, 390, f"GUTTER ({fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} below the floor's edge) falls 1:{GUTTER_SLOPE} to the well\n({fmt_mm(GUTTER_FALL)} over the longer side, {fmt_mm(max(T.WX - T.XL, T.XR - T.WX))})", color="#0D47A1", bg=True)
+    v.lead(T.W1 - 20, T.YG - 20, x + 236, y + 53, f"PICKUP WELL {WELL},\n{fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter: the low point", color=WARN, lbl_bg=True)
+    v.lead(2800, 47, x + 262, y - 12, "P-04 SUCTION, 1/2in PVC: straight up from the well through the walkway,\nthen along the pinhole wall and up to P-04", color=SUCTION)
+    v.lead(3300, 110, x + 330, y + 40, f"PUMP P-04 on the\nfilter board, {fmt_num(t.PWP_SROW_Z0)}mm up", color=SKID, lbl_bg=True)
+    for (a, b), at in zip(T.SEAMS, (x + 172, x + 318)):
+        v.lead(b, 800, at, y + 89, "SEAM LAP\n(end panel over middle)", color="#1B5E20", lbl_bg=True)
+    R = x + 450
+    v.text(v.X(R), 2200, f"FAR WALKWAY\n({fmt_mm(t.WALKWAY_W)}, dashed)", ha="left", color="#6D4C41")
+    v.text(v.X(R), 350, f"NEAR WALKWAY\n({fmt_mm(t.WALKWAY_W)}, wider\nat the middle, dashed)", ha="left", color="#6D4C41")
+    v.lead(T.WHEELS[1] + 25, T.YN + 90, R, y + 22, "GUTTER WHEEL\nBRIDGE, one at\neach end", color="#333333")
+    v.dh(T.XL, T.XR, y + 246, fmt_mm(T.XR - T.XL), ref=T.YF)
+    v.dh(T.XL, T.WX, y - 6, f"{fmt_mm(T.WX - T.XL)} from the left edge", ref=T.YN, above=False)
+    v.dv(x - 6, T.YN, T.YF, fmt_mm(T.YF - T.YN), ref=T.XL)
+    s.notes(["FALL", f"1. The floor falls only toward the near rim. The gutter, a {fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} press-brake step, carries the water from both ends to the one well at X={fmt_mm(T.WX)}, Yd={fmt_mm(t.PROC_TRAY_PICKUP_YD)}.",
+             f"2. The longest way falls {fmt_mm(YD_FALL)} down the floor and {fmt_mm(GUTTER_FALL)} along the gutter."],
+            ["PICKUP", f"3. The well's bottom rests on the container floor. The suction leaves upward: nothing goes through the tray's floor.",
+             "4. The walkway hangs from the wall, so no leg stands in the tray near the pickup."],
+            ["TRAY", f"5. 304 SS, {fmt_mm(t.PROC_TRAY_RIM)} rim, {t.PROC_TRAY_PANEL_N} panels bolted at {t.PROC_TRAY_PANEL_N - 1} seam laps, on tapered HDPE strips.",
+             f"6. Two loose {fmt_mm(t.PROC_TRAY_BRIDGE_W)} wide 16 ga bridges carry the spray bar's wheels over the gutter. Falls in section: tray drainage Sheets 2 to 4."])
+    return s
+
+
+def pickup():
+    box, bj = A.container()
+    pan, js = T.build()
+    near = [p for p in M.contents(5) if p.key.startswith(("Plumbing Panel/", "Walkways/", "Spray Bar/Blue"))]
+    s = sheet(4, "PROCESSING TRAY DRAIN — PICKUP AND SUCTION TO P-04", f"Section at X={fmt_mm(T.WX)} through the well · elevation and plan of the suction pipe", "DETAIL A 1:1.5 · ELEVATION B 1:10 · PLAN C 1:5", [*pan, *near, *box], js)
+    k, x, y = 1 / 1.5, 70, 196
+    v = s.view(x, y, 300, 186, k, -34, -12, look="left")
+    s.title(x + 150, y + 196, f"DETAIL A — THE WELL AND THE PICKUP (cut at X={fmt_mm(T.WX)}, looking toward the doors)")
+    v.see(["shim-slope-2"], fasteners=False, faint=True)
+    gz, e = T.gutter(T.WX, 0), T.floor(T.WX, T.YG)
+    v.rect(T.YN + T.TS, T.TS, T.YG - T.YN - T.TS, e + FLOOD - T.TS, fc="#BBDDF5", ec="none", alpha=0.8, zorder=1)
+    v.poly([(T.YG, e), (420, T.floor(T.WX, 420)), (420, T.floor(T.WX, 420) + FLOOD), (T.YG, e + FLOOD)], fc="#BBDDF5", ec="none", alpha=0.8, zorder=1)
+    v.see(["Plumbing Panel/Tray sump"], past=T.WX + 30, fasteners=False, zorder=3)
+    v.cut(T.WX, ["panel", "c-near", "c-ply", "Walkways/", "Spray Bar/"], fasteners=False)
+    deck = t.WALKWAY_H
+    v.dv(x + 30, 0, T.rim_z(T.WX, T.YN), f"{fmt_num(round(T.rim_z(T.WX, T.YN), 1))}mm RIM", ref=T.YN)
+    v.dv(x + 286, 0, deck, f"{fmt_mm(deck)} DECK", right=True)
+    v.dh(0, T.YN, y - 4, fmt_mm(T.YN), ref=0, above=False)
+    v.dh(T.YN, T.YG, y - 4, f"{fmt_mm(T.YG - T.YN)} WELL", ref=0, above=False)
+    R = x + 312
+    v.lead(115, 200, R, y + 160, "SUCTION, 1/2in Sch 40 PVC, up through\nthe walkway's slot", color=SUCTION)
+    v.lead(70, 230, R, y + 178, "turns to the wall lane, then along\nthe wall to P-04 (Elevation B)", color=SUCTION)
+    v.lead(300, 130, R, y + 128, "WALKWAY GRATING, hung from the wall", color="#6D4C41")
+    v.lead(74, 60, x - 58, y + 82, "Blue supply trunk\n(1/2in PVC)", color=BLUE)
+    v.lead(118, 30, R, y + 106, "1/2in SLIP COUPLING", color=GRAY)
+    v.lead(126, 7, R, y + 78, f"STRAINER, Lifegard R441008, face down,\n{t.PICKUP_STRAINER_GAP:g}mm off the well's bottom; measure it at receipt", color=GRAY)
+    v.lead(330, T.floor(T.WX, 330) + FLOOD, R, y + 56, f"WATER, {FLOOD}mm on the floor", color=WATER)
+    v.lead(260, T.floor(T.WX, 260), R, y + 42, f"FLOOR falls 1:{SLOPE}. Its edge dips to Z{e:.1f}\nbeside the well (Z{t.PROC_TRAY_SUMP_Z:g} at the tray's ends)", color=FLOOR)
+    v.lead(370, 8, R, y + 22, f"HDPE STRIP, {fmt_mm(t.PROC_TRAY_SHIM_W)} wide, tapered", color=GRAY)
+    v.lead(166, 3, x + 168, y - 16, f"WELL {WELL}, {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below\nthe gutter, bottom on the container floor", color="#0D47A1")
+
+    x, y = 60, 36
+    run = ["Plumbing Panel/Tray sump", "Plumbing Panel/Pump P-04", "Plumbing Panel/P-04"]
+    b = s.view(x, y, 126, 140, 0.1, 3500, -20, look="near")
+    s.title(x + 63, y + 144, "ELEVATION B — WELL TO P-04 (from inside, facing the pinhole wall)")
+    b.see([*run, "Plumbing Panel/Wall", "Plumbing Panel/Filter"], fasteners=False, zorder=3)
+    b.cut(T.YN + 50, ["panel", "c-ply"], fasteners=False)
+    b.cut(300, ["Walkways/"], fasteners=False)
+    q = x + 131
+    b.lead(t.PWP_FILTER_X1 + 50, 1240, x - 4, y + 132, "P-04", color=SKID, ha="right")
+    b.lead(2850, 1000, q, y + 104, "FILTER BOARD,\n18mm plywood", color=GRAY)
+    b.lead(3186, 700, q, y + 74, "SUCTION up the board\n(1/2in PVC)", color=SUCTION)
+    b.lead(2700, t.SUMP_SUCTION_WALL_RUN_Z + 10, q, y + 44, "along the wall, over\nthe walkway's brackets", color=SUCTION)
+    b.lead(2262, 128, q, y + 22, "WALKWAY", color="#6D4C41")
+    b.lead(2376, 40, q, y + 8, "PICKUP in the well", color=GRAY)
+    b.dv(x - 8, 0, t.SUMP_SUCTION_WALL_RUN_Z, fmt_mm(t.SUMP_SUCTION_WALL_RUN_Z), ref=3400)
+    b.dv(x - 18, 0, t.PWP_SROW_Z0, f"{fmt_num(t.PWP_SROW_Z0)}mm TO P-04", ref=3350)
+    x, y = 262, 66
+    c = s.view(x, y, 250, 60, 0.2, 2260, -20, look="top")
+    s.title(x + 125, y + 74, "PLAN C — THE SAME PIPE FROM ABOVE")
+    c.see(["panel", "c-near"], fasteners=False, faint=True, zorder=1)
+    c.see(run, fasteners=False, zorder=3)
+    c.dh(T.WX, t.PWP_FILTER_X1, y + 66, fmt_mm(t.PWP_FILTER_X1 - T.WX), ref=t.PROC_TRAY_PICKUP_YD)
+    c.dv(x - 6, 0, t.PROC_TRAY_PICKUP_YD, fmt_mm(t.PROC_TRAY_PICKUP_YD), ref=T.WX)
+    c.lead(T.WX + 24, t.PROC_TRAY_PICKUP_YD - 10, x + 44, y + 44, "PICKUP in the well", color=GRAY, lbl_bg=True)
+    c.lead(2800, 56, x + 96, y + 32, "SUCTION in the wall lane, outside the tray's rim", color=SUCTION, lbl_bg=True)
+    c.lead(t.PWP_FILTER_X1 + 30, 150, x + 206, y + 52, "P-04", color=SKID, lbl_bg=True)
+    s.text(x + 125, y - 4, "PINHOLE WALL (Yd=0)", ha="center", bold=True)
+    s.notes(["PICKUP", f"1. The well's bottom sits on the container floor (Z0), {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter. The pickup lifts out for cleaning, without tools. A tapered strip under the gutter sets the gutter's fall.",
+             "2. P-04 is a Shurflo 2088, 12V DC, self-priming, on the filter board."],
+            ["FLOW", "3. Tray → well → P-04 → SV-02 sample tap → DV-02. From DV-02 to the filters F1, F2, F3 → SV-01 → DV-01, or to waste.",
+             "4. DV-01 sends the filtered water to IBC-3 (recycle) or to IBC-4 (waste)."])
+    return s
+
+
+GENERATOR = "generate_water_system.py"
+SHEETS = {"water-system-sheet2.png": layout, "water-system-sheet3.png": drainage, "water-system-sheet4.png": pickup}

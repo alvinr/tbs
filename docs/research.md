@@ -20,7 +20,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt`, for this trial only; it joins the
     project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
 - [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
-- [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 146 sheets and the made parts of all 11 models come
+- [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 151 sheets and the made parts of all 11 models come
   from the definitions. Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.

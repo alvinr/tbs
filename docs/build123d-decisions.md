@@ -93,6 +93,8 @@ Each has a before/after picture; the path is under *Details*.
 | 109 | Water pipes: 29 straights are too short for the two real elbows at their ends, by 5 to 41mm | Move the lanes that miss by 5 to 7mm; put two 45° elbows in the tight steps; bring you the rest one by one, drawn | |
 | 110 | Light trap: 6 of the rivets that hold the bay's roof and floor sheets go into the open ends of the two back corner posts | Move each 19mm along, onto the rail beside the post | |
 | 111 | Film corners: the 8 screws that hold the clevises end level with the top of their locknuts | Use the M6×25 screw cut to 22mm; it then stands 1.9mm out of the nut | |
+| 112 | Right walkway: the next grating clip (Yd 1276) stands 1.8mm from the same tilt slide as 107's | Move it 6mm inward on its beam too | |
+| 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | |
 
 ### Adopting build123d
 
@@ -1642,6 +1644,28 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Now:** nothing changed.
 - **OK to use the M6×25 cut to 22mm?**
 
+### 112. The second grating clip beside the film's tilt slide
+
+- **Problem:** 107 moved one of two clips that stand 1.8mm from the film's bottom right tilt slide. The other (X4549, Yd 1276, on the center grating piece) is just as close.
+- **Real or drawing:** Real. A clip set a little out of place would rub the slide.
+- **Options:**
+    - **A. Move it 6mm inward on its beam,** as in 107. It then clears by about 7.8mm.
+    - **B. Leave it,** and check the gap when the clips are fitted. The checkpoint list asks for that now.
+- **Recommended:** A. Same screw, same beam, one hole moved.
+- **Now:** nothing moved.
+- **OK to move this clip as well?**
+
+### 113. The gasket ring round the light trap's opening
+
+- **Problem:** the report seals the housing to the panel with a ring of the panel's foam strip round the opening (seal path 5). On the real parts the ring presses on nothing.
+- **Real or drawing:** Real. With the ring taken out, the light test of the door end stays dark with the drum at 0°, 90° and 220°.
+- **Options:**
+    - **A. Leave it out.** 5.47m less strip. Four rolls (30.5m) then do for the remaining 27m or so, one roll fewer: $58.33.
+    - **B. Keep it,** and give it something to press on. That needs a new flange round the opening.
+- **Recommended:** A. After the change the light test runs again at all 8 drum positions.
+- **Now:** nothing removed.
+- **OK to leave the ring out?**
+
 ## Errors found in today's drawings and models
 
 Fixed ones say so; the rest are open. They came out of drawing the real parts. The fan holes, cooler clash, deck overhangs and solar tilt were checked again
@@ -1762,6 +1786,7 @@ The fixes belong on `tidy-up`.
 | E109 | Main panel, 3D models and Electrical Sheets 5 and 10 | **Fixed with 106.** The solar charger's solar wires were drawn going in through its back and its screw holes were guessed. The real terminals are in one row underneath, and the slots are 176 × 71.5mm apart |
 | E110 | `plumbing_panel_mass.py`; weight report; tote frame report | **Fixed.** The pump panel's weight counted 5.8m of pump cable as pipe full of water, and each one-way valve three times. It weighs 52kg, not 55kg |
 | E111 | `walkway_def.py`, right walkway's pipe cover | **Fixed.** The cover's fourth screw was listed through the center grating piece; the near piece is under it, and now has its hole |
+| E112 | Water System Sheets 3 and 4 | **Fixed on the new sheets.** Today's put the pickup at Yd80 (104), the walkway 100mm up (140), the suction pipe along the deck through the tray's middle (it runs in the wall lane, 230mm up), and call it 1in in one view (½in) |
 
 ## What is done
 
@@ -1772,10 +1797,10 @@ The fixes belong on `tidy-up`.
 - **3D:** all 11 models open in the web viewer with their SketchUp scenes, tags, labels, cameras and motions. The review page shows every scene
   before and after. Differences you will notice: decks in the sheet colors (green, and yellow where they lift out), the muslin visible in the film
   plane's motion scenes, the pinhole disc sitting in its holder, and three extra drum scenes in the light trap.
-- **2D:** 146 sheets redrawn from the definitions, each beside today's. No label overlaps another. The wording was compared with today's
+- **2D:** 151 sheets redrawn from the definitions, each beside today's. No label overlaps another. The wording was compared with today's
   sheets: what is gone is scale and "not to scale" notes, values that were wrong, and the valve symbol key, since the real valves are drawn.
 - **Not redrawn,** because they hold no part geometry or show a rejected idea: the two tray research sheets, IBC frame Sheet 7 and its load
-  case, film plane E4, E10 and F1, Plywood Cut Sheets 1, Electrical Sheets 1 and 7, the wiring and water schematics, the weight, distortion and
+  case, film plane E4, E10 and F1, Plywood Cut Sheets 1, Electrical Sheets 1 and 7, the wiring schematics, Water System Sheet 1 (the schematic), the weight, distortion and
   portrait images, and the joint studies.
 - **Hinged-panel report:** its embedded model now carries all the defined parts. No other report changed. Nothing is merged or published.
 - **Not checked by a person:** the new sheets were checked by script and by eye at reduced size, not dimension by dimension.

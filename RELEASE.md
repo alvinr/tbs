@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Water System Sheets 2, 3 and 4 drawn from the Python definitions**: the equipment layout shows every pipe, pump and filter in its place, the drainage plan shows the suction pipe's real way to P-04, and the pickup is drawn as a true section with an elevation and a plan of its pipe. They correct the pickup's place, the deck height and the suction pipe's route and size.
 - **Bolt and pipe rules on the real parts**: `joint_check.py` and `line_check.py` replace the old checks' bolt, pipe-bend and pipe-support rules, and fail on anything new. They raised three questions (decisions 109 to 111): short straights between water-pipe elbows, six rivets over open tube ends, and eight clevis screws level with their nuts.
 - **Pump panel weight corrected, 55 to 52kg**: it is now weighed from the Python definitions. The old figure counted pump cable as water-filled pipe and each one-way valve three times. The weight report, transport options and tote frame load check follow.
 - **All 11 web 3D models built from the Python definitions alone**: parts, scenes, labels, tags and click motions of the overview, construction, light trap, tote and pinhole disc models moved into `src/cad`, joining the six already there. The old scripts are read only to compare the two. In the light-trap viewer the tray, walkways and wall stays are now the defined parts, and the cargo doors have a tag of their own.
@@ -116,7 +117,7 @@ bullets only under its own sub-heading, so merges don't collide here.
   embed, and Sheet 1 cut from the solids. Findings are in `docs/research.md`; the SketchUp workflow is unchanged.
 - **Drum and housing defined once (trial).** One Python definition generates the checks, all 13 light-trap sheets with their fastener
   internals, and the drum in the light-trap web model, with the SketchUp scenes and callouts. Not used by any report yet.
-- **Every system defined once in Python (trial).** Each made part has one definition; 146 sheets and the made parts of all 11 3D models are
+- **Every system defined once in Python (trial).** Each made part has one definition; 151 sheets and the made parts of all 11 3D models are
   generated from it. The models open in the self-hosted viewer with their scenes, build steps and motions. The published drawings
   are unchanged. Open choices and the errors found are in `docs/build123d-decisions.md`.
 - **Walkway brackets on the wall's flats.** The near and far brackets stand on inner flats of the corrugation, up to 556mm apart, with

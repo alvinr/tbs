@@ -40,6 +40,7 @@ sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) f
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 import electrical_ac as ac
+import electrical_hoods as hoods
 from tbs_constants import (BA_SHELF_FUSE_SLOT, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER, CONTACTOR_BLOCK, CONTACTOR_BLOCK_SCREWS, CONTACTOR_FOOT_T, CONTACTOR_HOLES,
                            CONTACTOR_YD, EP_FASCIA_CLR, EP_FASCIA_SCREW_Z, IP65_SCREWS, IP65_WASHER_N, IP65_WASHER_T, M6006_FLANGE_T, M6006_HOLE_D, M6006_REAR_D,
                            M6006_SCREW_P, M6006_STUD_DX, MRBF_POST_IN, MRBF_TURN_DEG, TEENUT_M6_BARREL_D, TEENUT_M6_CBORE_DEPTH, TEENUT_M6_FLANGE_D, TEENUT_M6_FLANGE_T,
@@ -48,7 +49,7 @@ from tbs_constants import ANL_BASE_T, ESTOP_BODY_UP, FUSE4_BODY, FUSE4_EAR_H, FU
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H
 from tbs_constants import (BA_SHELF_BACK, BA_SHELF_SIDE, EP_CLIP_L, EP_CLIP_LIP_DZ, EP_CLIP_SCREW_IN, EP_FACE_YD, EP_LIP_SCREW_Z, EP_STUDS, SKID_BLOCK_SCREW_L, SMS14_L,
                            STEEL_ANGLE_LEG, STEEL_ANGLE_T, WS8_D)
-from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, FAN_CONV_D, FAN_CONV_FOOT_T, FAN_CONV_H, FAN_CONV_LED, FAN_CONV_TAPE_D, FAN_CONV_W, FAN_CONV_X,
+from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, FAN_CONV_D, FAN_CONV_FOOT_T, FAN_CONV_H, FAN_CONV_W, FAN_CONV_X,
                            FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_BASE, FAN_HOLD_COVER_H, FAN_HOLD_COVER_L, FAN_HOLD_L, FAN_HOLD_W, FAN_SW_AT, FAN_SW_DX, FAN_SW_PLATE_H,
                            FAN_SW_PLATE_T, FAN_SW_PLATE_W, FAN_XM_CUT_X, FAN_XM_H, FAN_XM_Z0, TOGGLE_BODY_D, TOGGLE_BODY_H, TOGGLE_BODY_W, TOGGLE_BUSH_D, TOGGLE_BUSH_L,
                            TOGGLE_D, TOGGLE_L)
@@ -399,6 +400,18 @@ def ep_interior(external_links=True):
     return '\n'.join([power_core(external_links=external_links), battery(), inverter(), cct_e_feed()])
 
 
+def light_hoods():
+    """The panel's lights and the five hoods that keep them off the film."""
+    p = [draw.ruby_cylinder(f"Panel light ({unit})", *at, 2.5, 0.5, color="#39C45A", axis="z" if unit == "inverter" else "y") for unit, lights in hoods.LIGHTS.items() for at in lights]
+    for unit, (sheet, tape) in hoods.HOODS.items():
+        p += [draw.ruby_box(f"Light hood ({unit})", *b, color="#26282B") for b in sheet]
+        p += [draw.ruby_box(f"Light hood tape ({unit})", *b, color="#101010") for b in tape]
+    for x, z in hoods.SCREWS:
+        p.append(draw.ruby_cylinder("Light screen screw #10 × 1in", x, EP_CTRL_FACE_YD - WS10_L, z, WS10_D / 2, WS10_L, color=draw.C_STEEL, axis="y"))
+        p.append(draw.ruby_cylinder("Light screen screw #10 × 1in head", x, EP_CTRL_FACE_YD, z, WS10_HEAD_D / 2, WS10_HEAD_H, color=draw.C_STEEL, axis="y"))
+    return p
+
+
 def fan_supply(xl, xr):
     """Above the solar charger, on their own cross-member from xl to xr: for each fan a converter that holds its voltage inside the fan's range and a fuse on the
     converter's output, with the wires from the fuse box and between them. The output cables are the first stretch of circuits A and B (_run)."""
@@ -406,13 +419,13 @@ def fan_supply(xl, xr):
     p = [draw.ruby_box("Fan converter cross-member (18mm ply, spans EP sides, rebated)", x0, face - EQPANEL_T, z0, xr - x0, EQPANEL_T, z1 - z0, color=draw.C_PLY, alpha=0.3)
          for x0, z0, z1 in ((xl, FAN_XM_Z0, EP_LIP_TOP_L), (FAN_XM_CUT_X, EP_LIP_TOP_L, FAN_XM_Z0 + FAN_XM_H))]
     for c in "AB":
-        x, (lx, lz), (hx, hy, hz) = FAN_CONV_X[c], FAN_CONV_LED, FAN_HOLD_AT[c]
+        x, (hx, hy, hz) = FAN_CONV_X[c], FAN_HOLD_AT[c]
         p.append(draw.ruby_box(f"Fan {c} converter (Victron Orion-Tr 12/12-9)", x, face, FAN_CONV_Z, FAN_CONV_W, FAN_CONV_D, FAN_CONV_H, color="#2E6DB4"))
-        p.append(draw.ruby_cylinder(f"Fan {c} converter light, taped over", x + lx, face + FAN_CONV_D, FAN_CONV_Z + lz, FAN_CONV_TAPE_D / 2, 0.5, color="#202020", axis="y"))
         p.append(draw.ruby_box(f"Fan {c} output fuse holder (10A)", hx - FAN_HOLD_W / 2, hy - FAN_HOLD_BASE / 2, hz, FAN_HOLD_W, FAN_HOLD_BASE, FAN_HOLD_L, color="#222222"))
         p.append(draw.ruby_box(f"Fan {c} output fuse holder (10A) cover", hx - FAN_HOLD_W / 2, hy + FAN_HOLD_BASE / 2, hz + (FAN_HOLD_L - FAN_HOLD_COVER_L) / 2, FAN_HOLD_W, FAN_HOLD_COVER_H, FAN_HOLD_COVER_L, color="#222222"))
         p += [draw.ruby_bolt("Converter screw #6 × 5/8in", hx, face, hz, FAN_CONV_FOOT_T, axis="y", color=steel, head="far", nut=None, spec="91070A252") for hx, hz in fan_conv_holes(c)]
     p += [ep_run(k, elbow_r=2 * EP_WIRES[k][3]) for k in FAN_SUP_WIRES]
+    p += light_hoods()
     return [*p, ep_cable_clips("A fuse +", "B fuse +", "fan switches")]
 
 

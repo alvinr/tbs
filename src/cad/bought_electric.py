@@ -19,6 +19,7 @@ STUD_38, RUBBER = 4.76, "#3A3A3A"                                      # 3/8in s
 LUG_WALL, LUG_T = 0.7, 1.2                                            # a crimped barrel's wall over its wire; a ring's thickness
 GLAND_SIZE = {"1/4": (8.7, 11.0, 21.0), "3/8": (11.0, 13.9, 24.3), "3/4": (17.3, 19.0, 34.0)}      # body radius, nut radius over its corners, height outside
 GLAND_NUT_T = 7.3
+LIGHT_R, GREEN = 2.5, "#39C45A"                                       # an indicator light
 
 
 def hexbar(p, axis, r, length):
@@ -56,10 +57,10 @@ def fan_switches(dx):
 
 
 def converter():
-    """Victron Orion-Tr 12/12-9, terminals down, with the tape dot over its light. Origin: lower left corner of its back."""
+    """Victron Orion-Tr 12/12-9, terminals down, and its light. Origin: lower left corner of its back."""
     x, z = t.FAN_CONV_LED
     return [("converter (Victron Orion-Tr 12/12-9)", K.box(0, 0, 0, t.FAN_CONV_W, t.FAN_CONV_D, t.FAN_CONV_H), "#2E6DB4"),
-            ("converter light, taped over", K.rod((x, t.FAN_CONV_D, z), Y, t.FAN_CONV_TAPE_D / 2, 0.5), BLACK)]
+            ("converter light", K.rod((x, t.FAN_CONV_D, z), Y, LIGHT_R, 0.5), GREEN)]
 
 
 def inline_holder():
@@ -128,10 +129,18 @@ def block(w, d, h, color):
     return lambda: [("", K.box(0, 0, 0, w, d, h), color)]
 
 
+def mppt():
+    """Victron SmartSolar 100/50, terminals underneath, and its three lights. Origin: lower left corner of its back."""
+    x, z = t.MPPT_LED
+    return block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0")() + [
+        (f" light ({c})", K.rod((x + s * t.MPPT_LED_PITCH, t.MPPT_D, z), Y, LIGHT_R, 0.5), q) for s, c, q in ((1, "bulk", "#3F8CFF"), (0, "absorption", "#F2C230"), (-1, "float", GREEN))]
+
+
 def inverter():
-    """The cooler's inverter, terminals up. Origin: lower left corner of its back."""
+    """The cooler's inverter, terminals and lights up. Origin: lower left corner of its back."""
     return block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")() + [
-        (f" battery terminal ({p})", K.box(dx - t.INV_TERM_W / 2, t.INV_TERM_YD[0], t.INVERTER_H, t.INV_TERM_W, t.INV_TERM_YD[1] - t.INV_TERM_YD[0], t.INV_TERM_UP), "#2A2A2A") for p, dx in t.INV_TERM_DX.items()]
+        (f" battery terminal ({p})", K.box(dx - t.INV_TERM_W / 2, t.INV_TERM_YD[0], t.INVERTER_H, t.INV_TERM_W, t.INV_TERM_YD[1] - t.INV_TERM_YD[0], t.INV_TERM_UP), "#2A2A2A") for p, dx in t.INV_TERM_DX.items()] + [
+        (f" light ({c})", K.rod((dx, t.INV_LED_YD, t.INVERTER_H), Z, LIGHT_R, 0.5), q) for dx, c, q in zip(t.INV_LED_DX, ("alarm", "power"), (RED, GREEN))]
 
 
 def relay():
@@ -245,4 +254,4 @@ bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "dc-lu
                  "ml-rbs-contactor": contactor, "mrbf-200a": post_fuse, "relay-12v-iso": relay, "estop-internal": estop, "estop-external": estop, "cable-grommets": gland, "pv-busbar-2314": solar_busbar,
                  "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
                  "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch, "fan-switches": fan_switches, "fan-converter": converter, "fan-fuse-holder": inline_holder,
-                 "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "mppt-wirebox": block(t.MPPT_COVER[0], t.MPPT_COVER[2], t.MPPT_COVER[1], "#2A2A2E"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": inverter}
+                 "mppt-100-50": mppt, "mppt-wirebox": block(t.MPPT_COVER[0], t.MPPT_COVER[2], t.MPPT_COVER[1], "#2A2A2E"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": inverter}

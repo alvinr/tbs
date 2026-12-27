@@ -11,6 +11,7 @@ assembly each; build() is the panel, which the 3D view swaps in here, and electr
 import re
 
 import electrical_at as em
+import electrical_hoods as hoods
 import kernel as K
 import part as P
 import shelf_def as SH
@@ -26,6 +27,7 @@ XL, XR = X0 + T18 - REBATE, X1 - T18 + REBATE
 FAS_Z0, FAS_H = em.EP_FASCIA_Z0, em.EP_FASCIA_H
 FXM_Z0, FXM_H = t.FAN_XM_Z0, t.FAN_XM_H                      # the fans' cross-member
 RHO.setdefault("5052", 2680)
+RHO.setdefault("VHB", 590)
 XM_Z0, XM_H = t.MPPT_XM_Z0, t.MPPT_XM_H
 ENC_X, ENC_T = t.EP_X + t.IP65_ENCL_X, em.IP65_SHEET_T
 ESTOP = (t.EP_X + t.EP_ESTOP_DX, t.EP_ESTOP_Z)
@@ -165,6 +167,16 @@ def panel():
                 "spray-cheek-hardware-m5-washer", STEEL, "stainless", make="bought", alpha=1.0)
         stack = t.RELAY_PACKER_N * t.M5_WASHER_T + t.RELAY_TAB_T
         J.append(Joint("Relay tab screw", S6, "panel-apron-latch-screws", (x, FACE + stack, zs), (0, -1, 0), [], stack, "cross", t.RELAY_SCREW_BITE, under=("93475A240",)))
+    for unit, (sheet, tape) in hoods.HOODS.items():
+        key = f"hood-{unit}"
+        solid = K.join(*(K.box(*b) for b in sheet))
+        if unit == "shore charger":
+            solid = K.cut(solid, *yholes(FACE - T18 - t.HOOD_T, FACE - T18, [(x, z, t.HOOD_SCREW_PILOT / 2) for x, z in hoods.SCREWS]))
+        add(key, f"Light hood ({unit})", solid, "panel-light-hoods", "#26282B", "5052", alpha=1.0)
+        for n, b in enumerate(tape, 1):
+            add(f"{key}-tape{n}", f"Light hood tape ({unit})", K.box(*b), "light-hood-tape", "#101010", "VHB", make="bought", alpha=1.0)
+    for x, z in hoods.SCREWS:
+        J.append(Joint("Light screen screw", S10, "switch-screw-10x1", (x, FACE, z), (0, -1, 0), ["fascia"], T18, "hood-shore charger", t.HOOD_T))
     for x, z in t.INV_SCREWS:
         J.append(Joint("Inverter foot screw", S6, "panel-apron-latch-screws", (x, T18 + t.INV_FOOT_T, z), (0, -1, 0), [], t.INV_FOOT_T, "back", t.WS6_L - t.INV_FOOT_T - t.M5_WASHER_T, under=("93475A240",)))
     for x, z in t.MPPT_SCREWS:
@@ -309,7 +321,7 @@ def blank():
     return P.build(out, [])
 
 
-COVERED = (r"Contactor block|Fuse block screw|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|(MPPT|Fan converter) cross-member|Fan switch plate|MPPT aluminum sheet|Converter screw|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
+COVERED = (r"Light hood |Light screen screw|Contactor block|Fuse block screw|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|(MPPT|Fan converter) cross-member|Fan switch plate|MPPT aluminum sheet|Converter screw|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5|spacer)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod |Solar busbar \(.\) (mounting screw|sealing|M5) "
 
@@ -319,6 +331,6 @@ def build():
 
 
 SWAP = {"old": COVERED, "anchor": ("EP plywood backing panel", "back"),
-        "like": {"Fascia": "Fascia screw", "lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "fan-cross": "Fan converter cross-member", "fan-plate": "Fan switch plate", "mppt-plate": "MPPT aluminum sheet", "Fan switch": "Fan switch plate", "Converter": "Converter screw", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "Cross-member clip", "block": "Contactor block", "box-washer": "IP65 box washers", "bus-spacer": "Busbar (+) spacer", "Contactor": "Contactor screw", "IP65": "IP65 box screw", "Switch": "Main Disconnect (m-Series) screw", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
+        "like": {"Fascia": "Fascia screw", **{f"hood-{u}{q}": f"Light hood{' tape' if q else ''} ({u})" for u in hoods.HOODS for q in ("", "-tape1", "-tape2")}, "Light screen": "Light screen screw", "lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "fan-cross": "Fan converter cross-member", "fan-plate": "Fan switch plate", "mppt-plate": "MPPT aluminum sheet", "Fan switch": "Fan switch plate", "Converter": "Converter screw", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "Cross-member clip", "block": "Contactor block", "box-washer": "IP65 box washers", "bus-spacer": "Busbar (+) spacer", "Contactor": "Contactor screw", "IP65": "IP65 box screw", "Switch": "Main Disconnect (m-Series) screw", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
                  "door": "IP65 enclosure", "plate": "IP65 back plate", "estop": "Interior E-stop mounting plate", "packer-F": "Relay F tab packer", "packer-D": "Relay D tab packer",
                  "Busbar": "Busbar (+) mounting screw", "E-stop": "Interior E-stop mounting plate", "Relay": "Relay F tab screw", "Inverter": "Inverter foot screw", "MPPT": "MPPT foot screw"}}

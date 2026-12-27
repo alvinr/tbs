@@ -1428,6 +1428,7 @@ INVERTER_X   = math.floor(1829 + 400 - 6 - INVERTER_W)   # 2041 — left edge X 
 # Its two battery terminals, terminals up and seen from the room: near the right-hand (low-X) edge, − outside, + inside. Scaled off Victron's drawing.
 INV_TERM_DX = {"-": 43.4, "+": 55.5}   # center from the INVERTER_X edge
 INV_TERM_W, INV_TERM_YD, INV_TERM_UP = 12.1, (9, 50), 11.7   # each one's width · near and far face off the backboard · height past the case
+INV_LED_DX, INV_LED_YD = (118, 129), 65.4   # its green and red lights on the same end: from the INVERTER_X edge · off the backboard. Scaled off Victron's drawing of the plain 12/375, whose end is the same
 
 # Circuit E power — the Hessaire MC18MT draws 82W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift
@@ -2605,6 +2606,7 @@ MPPT_PLATE_T = 3.175
 MPPT_SCREWS = tuple((MPPT_XC + sx * 88, MPPT_Z + MPPT_H - z) for sx in (-1, 1) for z in (30.4, 101.9))   # its R4 slots (drawing)
 MPPT_TERM_DX = {"BAT+": 15.6, "BAT-": 5.2, "PV-": -5.2, "PV+": -15.6}   # its terminals on the underside, from its middle: battery on the left as you face it (scaled off the drawing)
 MPPT_TERM_YD = 41.6                               # ... and off its back (scaled)
+MPPT_LED, MPPT_LED_PITCH = (32, 23), 7            # middle one of its three lights: from the −X edge · above the bottom · spacing (scaled off the drawing)
 MPPT_COVER = (162, 37, 47, 26)                    # WireBox-M terminal cover (SCC950200000): width · drop below the charger · depth · its back off the plate; scaled off Victron's guide
 # The contactor stands on an 18mm ply block: 4 #8 × 1-1/4in from the backboard's back, then 4 M6 × 25 into tee-nuts in the block's back.
 CONTACTOR_BLOCK = (1977, 516, 102, 148)           # x, z, width, height
@@ -2627,8 +2629,7 @@ FAN_CONV_HOLE_W, FAN_CONV_HOLE_H = 98.3, 83.9             # mounting-hole spacin
 FAN_CONV_FOOT_T = 3                                       # its mounting ears, scaled
 FAN_CONV_TERM = {"OUT+": 20.3, "OUT-": 30, "IN-": 40, "IN+": 49.6, "REM-": 59.5, "REM+": 69.7}   # terminals from the −X edge, scaled off the photo
 FAN_CONV_TERM_YD = 22                                     # ... and off the board's face, scaled
-FAN_CONV_LED = (12.6, 23.9)                               # its green on/off light: from the −X edge · above the bottom (scaled); taped over
-FAN_CONV_TAPE_D = 12                                      # the tape dot, drawn
+FAN_CONV_LED = (12.6, 23.9)                               # its green on/off light: from the −X edge · above the bottom (scaled)
 FAN_HOLD_L, FAN_HOLD_W, FAN_HOLD_BASE = 50, 17.2, 12      # Littelfuse FHAC0002ZXJ in-line ATO fuse holder: length, width, base (datasheet)
 FAN_HOLD_COVER_L, FAN_HOLD_COVER_H = 21.2, 20             # its cover, closed over the fuse (datasheet)
 FAN_HOLD_YD = 124.5                                       # the holders' and output wires' line in front of the member
@@ -2641,6 +2642,19 @@ FAN_SW_AT, FAN_SW_DX = (1915, 985), 20                    # middle of the plate 
 FAN_SW_PLATE_W, FAN_SW_PLATE_H, FAN_SW_PLATE_T = 84, 60, 3
 FAN_SW_WINDOW_W, FAN_SW_WINDOW_H = 64, 36                 # the opening behind it
 assert FAN_SW_PLATE_T <= 3.3 and 2 * FAN_SW_DX + TOGGLE_BODY_W + 4 <= FAN_SW_WINDOW_W and TOGGLE_BODY_H + 4 <= FAN_SW_WINDOW_H and 2 * FAN_SW_DX > TOGGLE_BODY_W + 4
+# Five hoods of thin sheet keep the panel's lights off the film (electrical Sheet 12). Lengths are over the outside of the bends. The lights' places are scaled
+# off the makers' pictures, so the hoods are cut after the units arrive, from the real ones.
+HOOD_T, HOOD_BEND_R = 1.02, 1.0                           # 0.040in 5052-H32 · inside bend radius
+HOOD_BEND_OFF = round(2 * (HOOD_BEND_R + HOOD_T) - math.pi / 2 * (HOOD_BEND_R + 0.42 * HOOD_T), 1)   # 1.8 — what a blank loses at each 90° bend
+HOOD_TAPE_T, HOOD_TAPE_W = 1.1, 12.7                      # 3M VHB 5952, 0.045 × 1/2in
+HOOD_LIP = 12                                             # the lip that carries the tape; with its wall's edge, as wide as the tape
+HOOD_POCKET = (24, 22, 12, 26)                            # width · depth off the case · below the light · above it (open top)
+HOOD_COLLAR_X, HOOD_COLLAR_YD, HOOD_COLLAR_H = (INVERTER_X + 112, INVERTER_X + 137), (75, 91), 23   # between its on/off switch, the case's edge and the AC cord
+HOOD_SCREEN_X, HOOD_SCREEN_Z, HOOD_SCREEN_BACK = (SHORE_CHG_X + 1, 132), (690, 875), 28     # x, width · its height range, 25mm of it behind the fascia · the side bent back
+HOOD_SCREW_X, HOOD_SCREW_Z = (1890, 1950), 862            # #10 × 1in from the room through the fascia: undone, the fascia comes off and the screen stays behind the outlet box
+HOOD_SCREW_PILOT = 3.6                                    # in the screen: the screw cuts its own thread
+assert HOOD_SCREEN_Z[1] - (EP_H_LO - 300) == 25 and WS10_L - EQPANEL_T - HOOD_T > 5
+assert EP_FACE_YD + INV_LED_YD - 2.75 - HOOD_T > HOOD_COLLAR_YD[0] and EP_FACE_YD + INV_LED_YD + 2.75 + HOOD_T < HOOD_COLLAR_YD[1]
 # The main fuse (5191) bolts to pack 1's + post; the battery shelf has a slot over it, so the nut, cable end and fuse lift off from above.
 BA_SHELF_FUSE_SLOT = (1862, 1912, 49, 149)        # x0, x1, Yd0, Yd1
 assert EP_FACE_YD + INV_FOOT_T + M5_WASHER_T - WS6_L > 1.5, "EP gear screws: tip inside the 18mm ply"

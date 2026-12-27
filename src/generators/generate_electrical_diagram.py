@@ -1765,7 +1765,7 @@ def draw_sheet5():
     from tbs_constants import (EP_STUDS, EP_LIP_SCREW_Z, EP_CLIP_L, EP_XM_CLIP_Z, BA_SHELF_SIDE, BA_SHELF_BACK, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD)
     from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS, MPPT_Z, MPPT_XC, MPPT_PLATE, MPPT_COVER, SMS14_HEAD_D
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
-    from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, FAN_CONV_H, FAN_CONV_TAPE_D, FAN_CONV_LED, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_L, FAN_HOLD_W,
+    from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, FAN_CONV_H, HOOD_LIP, HOOD_POCKET, FAN_CONV_LED, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_L, FAN_HOLD_W,
                                FAN_SUPPLY_V, FAN_SW_AT, FAN_SW_DX, FAN_SW_PLATE_H, FAN_SW_PLATE_W, FAN_XM_CLIP_Z, FAN_XM_CUT_X, FAN_XM_H, FAN_XM_Z0, TOGGLE_BUSH_D)
     import calculate_energy_budget as _eb
     from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_HI, EP_COL_W, EP_X, MPPT_W, MPPT_H, FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT, BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, INVERTER_X, INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, CONTACTOR_W, CONTACTOR_H, CONTACTOR_BLOCK, BA_SHELF_FUSE_SLOT, IP65_SCREWS, IP65_WASHER_N, M6006_HOLE_D, M6006_SCREW_P, MRBF_POST_IN, MRBF_STUD_IN, EP_FASCIA_SCREW_Z, EQPANEL_T, SKID_BLOCK_SCREW_L, WS8_HEAD_D, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER
@@ -1811,11 +1811,11 @@ def draw_sheet5():
         _cx = FAN_CONV_X[c] - EP_X
         ax.add_patch(R((_cx, FAN_CONV_Z), FAN_CONV_W, FAN_CONV_H, fc="#2E6DB4", ec=C_OUT, lw=0.9, zorder=7.2))
         ax.text(_cx + FAN_CONV_W / 2, FAN_CONV_Z + FAN_CONV_H * 0.62, f"FAN {c}\n12→{FAN_SUPPLY_V:g}V", ha="center", va="center", fontsize=4.4, color="white", fontweight="bold", zorder=7.4)
-        ax.add_patch(mpatches.Circle((_cx + FAN_CONV_LED[0], FAN_CONV_Z + FAN_CONV_LED[1]), FAN_CONV_TAPE_D / 2, fc="#202020", ec="none", zorder=7.4))
+        ax.add_patch(R((_cx + FAN_CONV_LED[0] - HOOD_POCKET[0] / 2, FAN_CONV_Z + FAN_CONV_LED[1] - HOOD_POCKET[2]), HOOD_POCKET[0] + HOOD_LIP, HOOD_POCKET[2] + HOOD_POCKET[3], fc="#202020", ec="none", zorder=7.4))
         ax.add_patch(R((FAN_HOLD_AT[c][0] - EP_X - FAN_HOLD_W / 2, FAN_HOLD_AT[c][2]), FAN_HOLD_W, FAN_HOLD_L, fc="#222222", ec=C_OUT, lw=0.6, zorder=7.5))
         ax.add_patch(mpatches.Circle((FAN_SW_AT[0] - EP_X + (FAN_SW_DX if c == "A" else -FAN_SW_DX), FAN_SW_AT[1]), TOGGLE_BUSH_D / 2, fc="#C0202A", ec=C_OUT, lw=0.5, zorder=6.2))
     ax.add_patch(R((FAN_SW_AT[0] - EP_X - FAN_SW_PLATE_W / 2, FAN_SW_AT[1] - FAN_SW_PLATE_H / 2), FAN_SW_PLATE_W, FAN_SW_PLATE_H, fc="#B0B0B8", ec=C_OUT, lw=0.8, zorder=5))
-    leader(ax, FAN_CONV_X["B"] - EP_X + FAN_CONV_LED[0], FAN_CONV_Z + FAN_CONV_LED[1], LCX, FAN_CONV_Z + 70, f"Fan converters A and B (Orion-Tr 12/12-9, set to {FAN_SUPPLY_V:g}V)\nand a 10A output fuse each, on their own cross-member;\nblack tape over their green lights", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, FAN_CONV_X["B"] - EP_X + FAN_CONV_LED[0], FAN_CONV_Z + FAN_CONV_LED[1], LCX, FAN_CONV_Z + 70, f"Fan converters A and B (Orion-Tr 12/12-9, set to {FAN_SUPPLY_V:g}V)\nand a 10A output fuse each, on their own cross-member;\nblack hoods over their green lights", fs=5.6, color=C_DIM, ha="right")
     leader(ax, FAN_SW_AT[0] - EP_X - FAN_SW_PLATE_W / 2 + 4, FAN_SW_AT[1] - 5, LCX, FAN_SW_AT[1] - 95, "Switches FAN A and FAN B", fs=5.6, color=C_DIM, ha="right")
 
     # ── Battery stack (bottom-left, set-and-forget): pack 1 on the pad, optional pack 2 on a ply shelf ──

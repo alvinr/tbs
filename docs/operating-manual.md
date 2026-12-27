@@ -311,7 +311,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.3 — Switch OFF the **white light** (circuit F).
 - [ ] 1.8.4 — Switch OFF the **safelight** (circuit D).
 - [ ] 1.8.5 — Stand still **5 minutes** for dark adaptation.
-- [ ] 1.8.6 — Look at both **fan converters** (top of the electrical panel) with the fans running: no green light may show past the black tape. If it does, renew the tape.
+- [ ] 1.8.6 — Stand where the film hangs and look at the **electrical panel**, fans and cooler running: no light may show past the five black hoods. If one does, press the hood back on or refit it.
 - [ ] 1.8.7 — Inspect all seams, door perimeters and duct penetrations for light.
 - [ ] 1.8.8 — Seal any leaks with black silicone or gaffer tape.
 - [ ] 1.8.9 — Repeat the inspection.

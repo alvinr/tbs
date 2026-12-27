@@ -25,7 +25,7 @@ def top(s, x, y):
     s.text(x + w * k / 2, y + h * k + 10, "from inside, facing the pinhole wall", fs=6.2, color=C_DIM, ha="center")
     v.see()
     for c in "AB":
-        v.text(t.FAN_CONV_X[c] + t.FAN_CONV_W / 2, t.FAN_CONV_Z + t.FAN_CONV_H / 2 + 6, f"FAN {c} CONVERTER\nOrion-Tr 12/12-9\nset to {t.FAN_SUPPLY_V}V", fs=6.4, bold=True, bg=True)
+        v.text(t.FAN_CONV_X[c] + t.FAN_CONV_W / 2, t.FAN_CONV_Z + t.FAN_CONV_H - 22, f"FAN {c} CONVERTER\nOrion-Tr 12/12-9\nset to {t.FAN_SUPPLY_V}V", fs=6.4, bold=True, bg=True)
         hx, _, hz = t.FAN_HOLD_AT[c]
         v.text(hx, hz + t.FAN_HOLD_L / 2, f"{c}\n10A", fs=5.4, bold=True, bg=True)
     left = x - 6
@@ -36,7 +36,7 @@ def top(s, x, y):
     for a, b in zip(stops, stops[1:]):
         v.dh(a, b, y - 6, mm(a - b), ref=t.FAN_CONV_Z, above=False, fs=5.8)
     WS.column(v, x + w * k + 8, [
-        (t.FAN_CONV_X["B"] + t.FAN_CONV_LED[0], t.FAN_CONV_Z + t.FAN_CONV_LED[1], "opaque black tape over each\nconverter's green light", C_OUT),
+        (t.FAN_CONV_X["B"] + t.FAN_CONV_LED[0], t.FAN_CONV_Z + t.FAN_CONV_LED[1], "black hood over each\nconverter's light (Sheet 12)", C_OUT),
         (t.FAN_XM_CUT_X, t.EP_LIP_TOP_L + 20, "corner cut away: the solar and\nshore cables pass here", PLYC),
         (D.X0 + 9, t.EP_LIP_TOP_L - 10, "shelf-side lip's tongue\n(Detail B)", PLYC),
         (t.FAN_CONV_X["B"] + 25, t.FAN_XM_Z0 + 8, "fan converter cross-member,\n18mm ply", PLYC),
@@ -193,7 +193,7 @@ def sheet11():
              f"2. The converters' terminals are {deck(t.FAN_CONV_Z)}: a step stool is needed to set them, once. The switches are used from the deck.",
              "3. The switches only turn the converters off; the wires to them stay live. To work on a circuit, take out its 10A fuse in the 5026.",
              f"4. Keep {fmt_mm(t.MPPT_AIR)} clear above and below the solar charger and leave the converters' tops open. A green 10 AWG wire runs from its ground screw to the bonding cable's screw on the container; its sheet is bonded through its feet, bare metal to bare metal.",
-             "5. Tape over both green lights with opaque black tape and check them in the light test: they may stay lit with the switch off."],
+             "5. A black hood hides each converter's green light and the solar charger's three (Sheet 12). The converters' may stay lit with the switch off."],
             ["CUTTING",
              "6. Cross-member and lips: 18mm plywood, cut with the panel's other boards (Plywood Cut Sheets). The lips' lower parts are on Sheet 10.",
              "7. The cross-member is held as the charger's is: three 1 × 1 × 3/16in angle clips behind it, #14 × 3/4in screws, 2 to the lip and 1 to the member.",

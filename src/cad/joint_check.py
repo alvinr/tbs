@@ -49,6 +49,8 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("EDGE", r"^Ball-joint screw", r"^Spray beam", "the igus housing's own 26mm hole pattern on the 1-1/2in beam"),
     ("PROUD", r"^Header plate bolt|^Roof ear bolt", "", "into a rivet nut in the container's hollow rail: the rest of the bolt ends in its hollow"),
     ("PROUD", r"^Sill screw", "", "into the container's door sill, drawn as a plate; its section is not known yet"),
+    ("BITE", r"^Light screen screw", "", "cuts its own thread in 1mm sheet, about 700N to pull out (0.65 × thickness × screw diameter × 228MPa); the screen weighs 80g"),
+    ("BREAKS", r"^Light screen screw", "", "goes right through the 1mm sheet; its point ends 14mm short of the shore charger"),
     ("BREAKS", r"^Clip block screw", r"^Skid", "its tip stops 0.85mm inside the block's front face; a shorter screw would lose 6mm of hold (decision 117)"),
     ("PROUD", r"^Clip block screw", "", "from the back of the board into a pipe clip's ply block, which water_clips_def draws"),
 ]

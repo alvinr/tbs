@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Hoods over the electrical panel's lights (decision 115)**: five fixed black sheet-aluminum hoods hide the lights of the solar charger, both fan converters, the inverter and the shore charger from the film, in place of tape on the converters. New electrical Sheet 12 with the flat blanks. The film sees none of the lights, square, tilted or swung. One 5052 sheet and a roll of mounting tape added (+$31 to +$38); manual step 1.8.6 and three build checkpoints updated.
 - **Room for the film's bottom right carriage plate (decision 120)**: the rail seat on both right corner plates is 52mm wide in place of 60mm, with the 8mm off the carriage's side. The plate passes with 7.8mm to spare where it had none; no travel lost. The seats' welds are 6mm on every drawing and list, under each seat and up its open ends; the 3D now shows the one up the walkway cleat's upstand.
 - **The cooler inverter's battery cables end at its real terminals (E113)**: they were drawn on the wrong side of it. Both have new paths past the charge fuse, with one more clip.
 - **Safelight and cooler off for the exposure (decision 114)**: the operator puts on the red headlamp, switches the safelight off and leaves through the drum; the cooler goes off at its own control outside, just before the shutter opens, and back on after it closes. Battery readings come from the VictronConnect app, since the solar charger has no display. Three new checks on the finished camera.

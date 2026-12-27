@@ -1815,7 +1815,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 
 **Part 3. Lights on the pinhole wall**
 
-- **Now:** `operating-manual.md:314`, 1.8.6: "Look at both **fan converters** (top of the electrical panel) with the fans running: no green light may show past the black tape. If it does, renew the tape." `build-checkpoints.md:136` has the same two only.
+- **Then (before 115 was built):** the light check in the operating manual looked at the two **fan converters** only: no green light past their black tape. `build-checkpoints.md` had the same two only.
 - **Conflict:** three more units on the electrical panel have lights, and nothing covers them. I traced straight lines in the 3D model from the front of each to the film, racked back and well forward:
 
 | Lit part | Its lights | Powered during the exposure? | Can the film see it? | What to do |
@@ -1873,11 +1873,24 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Recommended:** A. It is the only one that works without the operator. C can be added later if the cooler turns out to have no switch of its own (114, part 2).
 - **How they fix on:** folded from thin aluminum, painted matte black. The pockets and the collar stick to the units' cases with permanent double-sided mounting tape, so no maker's case is drilled. They cover about a tenth of a converter's face.
 - **To check on the real units:** where each light really sits. I took the places from the makers' pictures, so the hoods are cut after the units arrive. The shore charger's manual asks for good ventilation and gives no figure, so feel it after an hour's charging with the screen on.
-- **If you say yes,** the hoods replace the converters' tape, and the check in the manual (1.8.6) becomes: no light may show from where the film hangs.
+- **In the manual,** the hoods replace the converters' tape, and the panel's light check is now: no light may show from where the film hangs.
 - **Found on the way:** the inverter's battery terminals are drawn on the wrong side (E113). The real ones are on the side towards the cargo doors, so its lights sit clear of the cables. The collar was tested with the lights where Victron shows them.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/115-panel-lights.png`
-- **Now:** nothing built. The two converters keep their tape for the time being.
-- **OK to build the five hoods (A)?**
+- **Built (2026-12-27), option A.** Drawn on the new electrical Sheet 12, in the 3D model, the parts list, the manual and the build checkpoints. What came out differently from the text above:
+    - **Inverter collar:** 25 × 16mm and 23mm tall, in place of 32 × 18mm. I had left the 18mm backboard out when I placed the lights; they stand 17mm further out than I said. The narrower collar fits between the on/off switch, the edge of the case and the cooler's cord (3.4mm to the cord). It has one taped lip, which covers a few of the inverter's air slots.
+    - **Shore charger screen:** 132 × 185mm. Its 2 screws go in from the room, through the cover board, in place of from behind. With screws from behind, the cover board could not come off, because the screen hangs behind the outlet box. Undo the 2 screws and the board comes off; the screen stays.
+    - **Solar charger pocket:** the real case steps down about 2mm and rounds off at one side. The 3D has a plain box, so that hood's walls are left long and trimmed to the case.
+- **Measured again on the built parts:**
+
+| Check | Result |
+|---|---|
+| Film that sees the lights, with the hoods: square (two depths), tilted 40° either way, swung 28° either way | 0.0% for all five units, in straight lines |
+| Film's closest pass to the solar charger's hood, 39 positions | 108mm (128mm to the bare charger) |
+| Closest pass to the other four hoods | 135mm or more |
+| Cooling air | The three pockets stay inside the outline of their unit, so nothing is added above or below it. The screen stands 21mm in front of the shore charger, open at the bottom and one side |
+
+- **Tape:** 3M VHB 5952, good for [93°C for days or weeks](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8651/3m-vhb-tape-595.pdf). The solar charger is rated for air up to 60°C. Victron gives no figure for its case, so measuring the case is a build checkpoint.
+- **To price:** `panel-light-hoods`, a 12 × 12in sheet of 0.040in 5052-H32, [Speedy Metals](https://www.speedymetals.com/p-1937-004-5052-h32-aluminum-sheet.aspx), $6.55. `light-hood-tape`, 3M VHB 5952, black, 0.045 × 1/2in × 5 yd, [Zoro](https://www.zoro.com/k/3m-vhb-tape-5952/), $23.75 to $31.45: the price comes from a search listing I could not find again, so the item number needs confirming.
 
 ### 116. The second rivet row on the two end brush holders
 

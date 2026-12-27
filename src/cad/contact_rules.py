@@ -358,6 +358,7 @@ _PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on 
 _PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
     (r"^IP65 cable gland", r"^IP65 enclosure", "screwed through the box: body outside, nut inside"),
     (r"^BV-05 trunk tee", r"^BV-05 trunk tee", "one bought tee"),
+    (r"^Light hood ", r"^(Light hood tape|MPPT Controller|Fan [AB] converter|Cct E Inverter|EP access panel)", "on its tape, its edges against the unit's case; the screen against the back of the fascia"),
     (r"^Wheel ", r"^Processing Tray Floor", "the wheels stand on the tray floor, the bar parked mid-tray"),
     (r"^IP65 cable gland", r"^IP65 cable gland", "a gland's body and its own nut"),
     (r"^Battery \d strap", r"^(EP plywood backing|Plywood side lip)", "webbing runs in its slot and behind the board"),

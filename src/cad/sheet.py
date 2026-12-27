@@ -58,13 +58,36 @@ def path_of(loops):
     return Path(v, c)
 
 
+LEAD_OK, LEAD_CUT, LEAD_MAX, LEAD_SAVE = 40, 0.5, 80, 20    # leaders, sheet mm: see Sheet.needless
+
+
+def _near(p, x0, y0, x1, y1):
+    """The point of a box nearest p."""
+    return min(max(p[0], x0), x1), min(max(p[1], y0), y1)
+
+
+def _name(q):
+    return q.get_text().split("\n")[0][:44]
+
+
+def _over(p, b):
+    return ((p[:, 0] > b[0]) & (p[:, 0] < b[2]) & (p[:, 1] > b[1]) & (p[:, 1] < b[3])).any()
+
+
+def _crossing(a, b, c, d):
+    side = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0
+
+
 class Sheet:
     SHEETS, TITLE, DOC = 1, "", ""                      # a system's own Sheet class sets these three
+    LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
+    SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
 
     def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
         self.n, self.parts, self.js, (self.w, self.h) = n, parts, js, size
         self.by = {p.key: p for p in parts}
-        self.d, self.said = (0, 0), []
+        self.d, self.said, self.moved = (0, 0), [], []
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
         self.ax.set_xlim(0, self.w)
@@ -109,9 +132,116 @@ class Sheet:
         rows = (np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3].min(axis=2) < 250).any(axis=1).nonzero()[0]
         return tuple((1 - q / self.fig.bbox.height) * self.h for q in (rows[0], rows[-1] + 1))
 
+    def _leaders(self):
+        return [q for q in self.fig.findobj(Annotation) if q.get_visible() and q.get_text().strip() and q.arrow_patch is not None]
+
+    def leaders(self):
+        """[(mm of dotted line outside the label, label)], longest first."""
+        self.fig.canvas.draw()
+        R, out = self.fig.canvas.get_renderer(), []
+        for q in self._leaders():
+            tip, b = q._get_position_xy(R), Text.get_window_extent(q, R)
+            out.append((math.dist(tip, _near(tip, b.x0, b.y0, b.x1, b.y1)) / (MM * self.fig.dpi), _name(q)))
+        return sorted(out, key=lambda q: -q[0])
+
+    def needless(self, fix=False):
+        """[(label, its leader's mm, the mm from a clear spot)] of every leader that is longer than it has to be; `fix` moves their labels there.
+
+        Up to LEAD_OK mm passes. Longer, it is needless when a clear spot stands at LEAD_CUT of the length or less; past LEAD_MAX, when one
+        saves LEAD_SAVE. A clear spot is off the drawing and off every label, and its line crosses no more than today's does. A leader with
+        no such spot is long because the drawing round its feature is full: it passes. LEAD_KEEP lists the exceptions, each with its reason."""
+        from scipy.ndimage import binary_fill_holes, maximum_filter
+        px, fig = MM * self.fig.dpi, self.fig
+        long = {name for mm, name in self.leaders() if mm > LEAD_OK and not any(n == self.n and name.startswith(k) for n, k in self.LEAD_KEEP)}
+        lab = self._leaders()
+        if not long:
+            return []
+        R = fig.canvas.get_renderer()
+        texts = [q for q in fig.findobj(Text) if q.get_visible() and q.get_text().strip() and q.axes is not None and q.get_window_extent(R).width > 0]
+        box = lambda q: (lambda b: np.array([b.x0, b.y0, b.x1, b.y1]))(Text.get_window_extent(q, R))
+        fixed = [box(q) for q in texts if q not in lab]
+        for q in texts:
+            q.set_visible(False)
+        fig.canvas.draw()
+        ink = np.asarray(fig.canvas.buffer_rgba())[::-1, :, :3].min(axis=2) < 230          # row 0 at the foot of the page; a pale background tint is not drawing
+        for q in texts:
+            q.set_visible(True)
+        body = binary_fill_holes(ink)
+        n, m = body.shape
+        near = maximum_filter(body, size=int(2.4 * px))
+        tip, at = {q: np.array(q._get_position_xy(R)) for q in lab}, {q: box(q) for q in lab}
+        for b in fixed:
+            near[max(0, int(b[1] - 1.5 * px)):int(b[3] + 1.5 * px), max(0, int(b[0] - 2.5 * px)):int(b[2] + 2.5 * px)] = True
+        rows, _ = np.nonzero(near)
+        x0, x1, y0, y1 = int(8 * px), m - 8 * px, rows.min(), rows.max()
+        total = np.zeros((n + 1, m + 1), np.int32)
+        total[1:, 1:] = near.cumsum(0).cumsum(1)
+        sample = np.linspace(0, 1, 60)[:, None]
+
+        def cost(q, b):
+            """mm of line, twice where it runs over the drawing, and a price on every line, label and leader it crosses."""
+            t0, a = tip[q], np.array(_near(tip[q], *b))
+            p = t0 + (a - t0) * sample
+            on = lambda g: g[np.clip(p[:, 1].astype(int), 0, n - 1), np.clip(p[:, 0].astype(int), 0, m - 1)]
+            c = math.dist(t0, a) / px * (1 + on(body).mean()) + 1.5 * np.count_nonzero(np.diff(on(ink).astype(int)) > 0) + 60 * any(_over(p, f) for f in fixed)
+            for o in lab:
+                if o is not q:
+                    e, g = at[o], np.array(_near(tip[o], *at[o]))
+                    c += 60 * bool(_over(p, e)) + 60 * bool(_over(tip[o] + (g - tip[o]) * sample, b)) + 40 * _crossing(t0, a, tip[o], g)
+                    c += 200 * (min(b[2], e[2]) - max(b[0], e[0]) > -3 * px and min(b[3], e[3]) - max(b[1], e[1]) > -2 * px)
+            return c
+
+        def spot(q):
+            (w, h), mm = at[q][2:] - at[q][:2], math.dist(tip[q], _near(tip[q], *at[q])) / px
+            if mm <= LEAD_OK:
+                return None
+            x, y = np.arange(x0, int(x1 - w), step), np.arange(int(y0), int(y1 - h), step)
+            if not len(x) or not len(y):
+                return None
+            X, Y = np.meshgrid(x, y)
+            u, v = X + int(w) + 1, Y + int(h) + 1
+            free = total[v, u] - total[Y, u] - total[v, X] + total[Y, X] == 0
+            far = np.hypot(np.maximum(np.maximum(X - tip[q][0], tip[q][0] - X - w), 0), np.maximum(np.maximum(Y - tip[q][1], tip[q][1] - Y - h), 0)) / px
+            most = max(mm * LEAD_CUT, mm - LEAD_SAVE if mm > LEAD_MAX else 0)
+            r = np.nonzero(free & (far > 5) & (far <= most))
+            best = (cost(q, at[q]) * most / mm, None)
+            for i in np.argsort(far[r])[:900]:
+                k = (r[0][i], r[1][i])
+                if far[k] >= best[0]:
+                    break
+                b = np.array([X[k], Y[k], X[k] + w, Y[k] + h])
+                c = cost(q, b)
+                if c < best[0]:
+                    best = (c, b, far[k])
+            return None if best[1] is None else (_name(q), mm, best[2], best[1])
+
+        step = max(1, int(1.2 * px))
+        look = [q for q in lab if _name(q) in long]
+        look.sort(key=lambda q: -math.dist(tip[q], _near(tip[q], *at[q])))
+        if not fix:
+            return [r[:3] for r in map(spot, look) if r]
+        done = {}
+        for _ in range(6):                                                       # one label's move can open or close another's spot
+            got = 0
+            for q in look:
+                if r := spot(q):
+                    at[q], got = r[3], got + 1
+                    done.setdefault(q, r)
+            if not got:
+                break
+        for q in done:
+            b, t0 = at[q], tip[q]
+            q.set_ha("left" if b[0] > t0[0] else "right" if b[2] < t0[0] else "center")
+            q._arrow_relpos = tuple(np.clip((t0 - b[:2]) / (b[2:] - b[:2]), 0, 1))
+            e, to = box(q), q.axes.transData
+            q.set_position(to.inverted().transform(to.transform(q.get_position()) + b[:2] - e[:2]))
+        return [r[:3] for r in done.values()]
+
     def finish(self):
         """Notes under the lowest view, title block under the notes, page closed up to its content; the scales stay true."""
         self.block.set_visible(False)
+        if self.SHORTEN:
+            self.moved = self.needless(fix=True)
         top, low = self._ink()
         if self.said:
             shown = [q for q in self.fig.axes if q is not self.block]
@@ -157,7 +287,7 @@ class Sheet:
         return y
 
     def faults(self):
-        """Labels that overlap each other, sit on the drawing without a white backing, or leave the page."""
+        """Labels that overlap each other, sit on the drawing without a white backing, leave the page or stand needlessly far from their feature."""
         self.fig.canvas.draw()
         R, ink = self.fig.canvas.get_renderer(), []
         page = self.fig.bbox
@@ -178,6 +308,7 @@ class Sheet:
                 for m, b in zip(texts, box):
                     if m is not q and ((p[:, 0] > b.x0 + 2) & (p[:, 0] < b.x1 - 2) & (p[:, 1] > b.y0 + 2) & (p[:, 1] < b.y1 - 2)).any():
                         ink.append(f"leader of '{name(q)}' crosses: {name(m)}")
+        ink += [f"long leader ({mm:.0f}mm, a clear spot stands {spot:.0f}mm away): {name}" for name, mm, spot in self.needless()]
         blocks = [q for q in self.ax.get_children() if type(q).__name__ == "_NotesBlock"]
         for q in texts + blocks:
             q.set_visible(False)
@@ -195,6 +326,7 @@ class Sheet:
 
     def save(self, path, check=True):
         self.finish()
+        self.led = self.leaders()
         bad = self.faults() if check else []
         if self.top - self.foot > self.h + 0.5:
             bad.append(f"sheet is {self.top - self.foot - self.h:.0f}mm taller than ANSI C")

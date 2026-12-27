@@ -38,11 +38,13 @@ def words(fig):
 
 
 def draw(job):
-    name, png, out = job
+    name, png, out, shorten = job
     t0 = time.time()
+    import sheet
+    sheet.Sheet.SHORTEN = shorten
     s = importlib.import_module(name + "_sheets").SHEETS[png]()
     bad = s.save(os.path.join(out, png))
-    return png, time.time() - t0, bad, words(s.fig)
+    return png, time.time() - t0, bad, words(s.fig), s.led, s.moved
 
 
 def today(script):
@@ -95,6 +97,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", default="", help="parts of the PNG names, comma separated; a number means that sheet")
     ap.add_argument("--compare", action="store_true")
+    ap.add_argument("--as-placed", action="store_true", help="leave every label where the sheet puts it, to see which leaders the check finds")
     ap.add_argument("--jobs", type=int, default=3)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -105,9 +108,11 @@ def main():
     with ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as pool:
         old = [pool.submit(today, q) for q in scripts] if a.compare else []
         rows, new = [], {}
-        for png, dt, bad, said in pool.map(draw, [(a.system, p, a.out) for p in todo]):
+        for png, dt, bad, said, led, moved in pool.map(draw, [(a.system, p, a.out, not a.as_placed) for p in todo]):
             new[png] = said
-            print(f"{png}  {dt:.0f}s  {len(bad)} label faults")
+            mm = [q for q, _ in led]
+            print(f"{png}  {dt:.0f}s  {len(bad)} label faults" + (f"  {len(mm)} leaders, {sum(mm) / len(mm):.0f}mm on average, longest {mm[0]:.0f}mm: {led[0][1]}" if mm else "")
+                  + (f"  · moved nearer: {len(moved)}" if moved else ""))
             for q in bad:
                 print("   ", q)
         was = {k: v for f in old for k, v in f.result().items()}

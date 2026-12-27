@@ -23,7 +23,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `clip_rule.py` | how far apart pipe and cable clips may stand |
 | `ply_cut.py`, `grp_cut.py` | the plywood and grating cut plans: pieces, nesting and saw cuts |
 | `sheet.py` | `Sheet`, `View`: true-scale sections and hidden-line elevations cut from the solids, dimensions, leaders, notes |
-| `sheets.py` | runs a system's sheets, checks the labels, compares the text with today's sheets, builds the side-by-side page |
+| `sheets.py` | runs a system's sheets, checks the labels and their leaders, compares the text with today's sheets, builds the side-by-side page |
 | `viewer.py`, `assembly.py` | the web viewer, and the node tree its motions turn |
 | `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`, all 11 of them |
 | `container_parts.py` | every part in the container by the component it belongs to, for the models that show several systems |
@@ -76,5 +76,10 @@ Systems: container disc drum electrical film ibc mini panel shelf spray vent wal
   left), `far` at the far wall, `left` toward the cargo doors, `right` toward the IBC end, `bottom`.
 - Paper is ANSI C, 558.8 × 431.8mm; views have a stated true scale. Use a detail view instead of exaggerating thickness.
 - `lead(x, z, px, py, text)`, `dh(x0, x1, py, text, ref=z)`, `dv(px, z0, z1, text, ref=x)`: the feature is in part mm, the label in paper mm.
+- Leaders are as short as they can be while the label stays clear of the drawing. `sheets.py` checks it: over 40mm of paper, a leader is a label fault
+  when a clear spot stands at half its length or nearer, and over 80mm, when one saves 20mm. A clear spot is off the drawing and off every other label,
+  and its line crosses no more than the present one does. A leader with no such spot is long because the drawing round its feature is full, and passes.
+  Drawing a sheet moves the flagged labels to their clear spots and leaves all others where the sheet's code puts them; the check then runs on the result.
+  `--as-placed` moves nothing, to show what the check finds. An exception goes in the Sheet class's `LEAD_KEEP`, as (sheet, start of the label): reason.
 - Every section shows its fasteners; face views of single parts show bare holes. Every length carries `mm`. American spelling.
 - Finish at 0 label faults, then look at every sheet: views that collide, labels far from their part, empty areas, unreadable text.

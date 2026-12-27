@@ -108,22 +108,32 @@ def rotor():
         brush = [(OR + 2 * v, -b), (OR + 2 * v + 2 * b, -b), (OR + 2 * v + 2 * b, -1.6), (HB, -1.6), (HB, 1.6), (OR + 2 * v + 2 * b, 1.6), (OR + 2 * v + 2 * b, b), (OR + 2 * v, b)]
         add(f"brush-{k}", f"Strip brush {k + 1} (74405T126)", K.prism(across(brush, az), zb0, zb1 - zb0), None, "ll-wiper-brush", "#202020", make="bought")
 
-    add("lock", "Drum-lock plunger (97158A120)", plunger(t.LT_TLOCK_KNOB_TOP, 0), "stainless", "ll-drum-lock-plunger", "#8C929A", make="bought", plain=True)
+    add("lock", "Drum-lock plunger (97158A120)", plunger(0), "stainless", "ll-drum-lock-plunger", "#8C929A", make="bought", plain=True)
     return P
 
 
-def plunger(knob, pin):
-    """The drum lock with its knob top `knob` above the drum floor and its pin `pin` out of the threaded body."""
+def lock_section(pin):
+    """The drum lock's turned parts as half profiles [(radius, height above the thread end)], pin `pin` out of the body. The outline is
+    97158A120's drawing; that drawing shows no inside, so everything inside is a typical spring plunger's: a shouldered pin on a stem
+    fixed in the knob, a spring between the shoulder and the closed top of the body."""
+    R, C, N, S, W, L = t.LT_TLOCK_THREAD / 2, t.LT_TLOCK_COLLAR_D / 2, t.LT_TLOCK_NECK_D / 2, t.LT_TLOCK_SLEEVE_D / 2, t.LT_TLOCK_KNOB_D / 2, t.LT_TLOCK_L
+    p, z0, z1, up = t.LT_TLOCK_PIN_D / 2, t.LT_TLOCK_THREAD_L, t.LT_TLOCK_THREAD_L + t.LT_TLOCK_COLLAR_T, t.LT_TLOCK_TRAVEL - pin
+    k0, k1, lift = L - t.LT_TLOCK_KNOB_L, L - t.LT_TLOCK_HEAD_L, lambda prof: [(r, z + up) for r, z in prof]
+    seat, top, wall = 5, 48, 4                                   # typical: the pin shoulder's ledge, the top of the spring, the body's end wall
+    body = [(p, 0), (p, seat), (5.6, seat), (5.6, top), (2.6, top), (2.6, top + wall), (N, top + wall), (N, z1 + 5), (C, z1), (C, z0), (R, z0), (R, 0)]
+    pin_ = lift([(0, -t.LT_TLOCK_TRAVEL), (p - 1, -t.LT_TLOCK_TRAVEL), (p, 1 - t.LT_TLOCK_TRAVEL), (p, seat), (5.4, seat), (5.4, seat + 3), (2.5, seat + 3), (2.5, L - 4), (0, L - 4)])
+    knob = lift([(N + 0.3, k0), (N + 0.3, top + wall + 2), (2.5, top + wall + 2), (2.5, L - 4), (0, L - 4), (0, L), (4, L - 0.15), (8, L - 0.65), (12, L - 1.5), (W - 2, L - 2.5), (W - 0.7, L - 3.4), (W, L - 4.6), (W, L - 6.6), (W - 0.7, L - 7.7),
+                 (W - 1.8, k1), (S + 1.9, k1 - 1.5), (S + 0.7, k1 - 2.7), (S, k1 - 3.3), (S, k0)])
+    return {"body": body, "pin": pin_, "knob": knob, "spring": (seat + 3 + up, top, 4.1, 1.1, 9)}      # from, to, coil radius, wire, coils
+
+
+def plunger(pin):
+    """The drum lock, solid to its outline, pin `pin` out of the threaded body."""
     x, y, _ = polar(t.LT_TLOCK_R, t.LT_TLOCK_ANG, 0)
-    fl, up, seat = ZB + TB, (0, 0, 1), t.LT_TLOCK_COLLAR_T
-    k0 = fl + knob - t.LT_TLOCK_KNOB_L
-    b = [K.rod((x, y, t.LT_TLOCK_TIP_RUN), up, t.LT_TLOCK_THREAD / 2, t.LT_TLOCK_THREAD_L), K.rod((x, y, fl), up, t.LT_TLOCK_COLLAR_D / 2, seat),
-         K.rod((x, y, k0), up, t.LT_TLOCK_KNOB_D / 2, t.LT_TLOCK_KNOB_L)]
-    if k0 > fl + seat:
-        b.append(K.rod((x, y, fl + seat), up, t.LT_TLOCK_NECK_D / 2, k0 - fl - seat))
-    if pin:
-        b.append(K.rod((x, y, t.LT_TLOCK_TIP_RUN - pin), up, t.LT_TLOCK_PIN_D / 2, pin))
-    return K.join(*b)
+    q = lock_section(pin)
+    body = [(0, 0), *q["body"][11:5:-1], (0, q["body"][5][1])]
+    solid = [K.turned(prof) for prof in (body, q["pin"], [(0, q["knob"][0][1]), *q["knob"][5:]])]
+    return K.shift(K.join(*solid), (x, y, t.LT_TLOCK_TIP_RUN))
 
 
 def wiper_degs():
@@ -260,9 +270,10 @@ def joints():
     for k, az in enumerate(wiper_degs()):
         c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
         off = (t.LT_WIPER_HOLDER_CH + t.LT_WIPER_HOLDER_FL) / 4 * (-1 if k == t.LT_WIPER_N - 1 else 1)
-        (x, y), = across([(OR + v, off)], az)
-        for i in range(n):
-            add("Brush holder → shell", "97525A425", "ll-holder-rivets", (x, y, z0 + (i + 0.5) * (z1 - z0) / n), (-c, -q, 0), [f"holder-{k}", "shell"], v + t.LT_DRUM_T + t.LT_HOLDER_WASHER_T, washer=t.LT_HOLDER_WASHER_T)
+        for row in range(t.LT_HOLDER_RIVET_ROWS[k]):
+            (x, y), = across([(OR + v, off * (1 - 2 * row))], az)
+            for i in range(n - row):
+                add("Brush holder → shell", "97525A425", "ll-holder-rivets", (x, y, z0 + (i + (1 + row) / 2) * (z1 - z0) / n), (-c, -q, 0), [f"holder-{k}", "shell"], v + t.LT_DRUM_T + t.LT_HOLDER_WASHER_T, washer=t.LT_HOLDER_WASHER_T)
     m = t.LT_HOUSING_RIVETS_PER_ARC
     for k, mid in (("far", 90), ("near", 270)):
         for end, z in (("top", t.LT_HOUSING_RIVET_Z_TOP), ("bot", t.LT_HOUSING_RIVET_Z_BOT)):

@@ -138,6 +138,9 @@ Each rule was also given a part made wrong on purpose, and reported it.
 - `CLAUDE.md`, not edited yet: the whole *Generator ↔ 3D Model Sync* section (generated Ruby, `--send`, `resend_models.py`, the registry), the SketchUp column
   and notes under *Parallel branches*, and the `.skp` and `.rb` lines under *Repository Structure* and *License Headers* need rewriting.
 - Skills, not edited yet: `skill_model_consistency.md` and `skill_plumbing_drawing.md` name SketchUp; `skill_fastener_convention.md` is written round `ruby_bolt`.
+  `skill_label_placement.md`, principle 1, needs this added: "On a sheet drawn from `src/cad`, `sheets.py` enforces this. A leader over 40mm of paper is a
+  label fault when a clear spot stands at half its length or nearer, and over 80mm, when one saves 20mm; the label is moved there when the sheet is drawn.
+  One that has to stay is listed in the Sheet class's `LEAD_KEEP` with its reason."
 - Also `README.md` (*The 3D SketchUp models*), `.gitignore`, and `component-dependency-map.md`.
 
 ### Licenses of the replacements

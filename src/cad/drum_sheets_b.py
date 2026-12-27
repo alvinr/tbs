@@ -111,8 +111,37 @@ def sheet7(parts, js):
     return s
 
 
+def lock_cut(v, x, z, pin):
+    """The drum lock cut on its axis: body with its thread, pin, knob and spring, each hatched as its own part."""
+    q = D.lock_section(pin)
+    r0, r1 = t.LT_TLOCK_THREAD / 2, t.LT_TLOCK_THREAD / 2 - 0.6134 * t.LT_TLOCK_PITCH
+    n = int(t.LT_TLOCK_THREAD_L / t.LT_TLOCK_PITCH)
+    teeth = [(r, k * t.LT_TLOCK_PITCH + u) for k in range(n, -1, -1) for r, u in ((r1, 0), (r0, -t.LT_TLOCK_PITCH / 2)) if k or not u]
+    body = q["body"][:10] + teeth
+    for prof, fc, hatch in ((body, "#B9BFC7", "////"), (q["knob"], "#8C929A", "////"), (q["pin"], "#DDE1E6", "\\\\\\\\")):
+        side = lambda pts, k: [(x + k * r, z + u) for r, u in pts][::k]
+        on = [k for k, (r, _) in enumerate(prof) if r == 0]
+        if not on:
+            outline = [side(prof, 1), side(prof, -1)]
+        elif on[0] == 0:
+            outline = [side(prof, 1) + side(prof, -1)]
+        else:                                                                    # meets the axis in the middle of its run: bore first, then the outside
+            outline = [side(prof[:on[1]], 1) + side(prof[:on[1]], -1) + side(prof[on[1]:], -1) + side(prof[on[1]:], 1)]
+        for h in outline:
+            v.poly(h, fc=fc, hatch=hatch, lw=0.7, zorder=9)
+    a, b, r, w, n = q["spring"]
+    for k in range(n + 1):                                                       # the coil: cut wire each side, the turns behind it
+        u = a + w / 2 + (b - a - w) * k / n
+        v.circle(x + r, z + u, w / 2, fill=True, fc="#5A6068", ec=C_OUT, lw=0.4, zorder=11)
+        if k < n:
+            m = u + (b - a - w) / n / 2
+            v.circle(x - r, z + m, w / 2, fill=True, fc="#5A6068", ec=C_OUT, lw=0.4, zorder=11)
+            v.line([x + r, x - r], [z + u, z + m], color="#5A6068", lw=0.8, zorder=8.5)
+    v.line([x, x], [z - pin - 4, z + t.LT_TLOCK_L + 14 - pin], color=C_CL, lw=0.5, ls=(0, (10, 3, 2, 3)), zorder=12)
+
+
 def sheet8(parts, js):
-    s = Sheet(8, "SUPPORT FRAME — GENERAL ARRANGEMENT (INTEGRATED STEEL CAGE)", "ELEVATION + PLAN 1:6 · DETAIL L 1:1 · CUT SECTIONS 1:1 + 1:3 · ALL DIMS IN mm", parts, js, size=(863.6, 558.8))
+    s = Sheet(8, "SUPPORT FRAME — GENERAL ARRANGEMENT (INTEGRATED STEEL CAGE)", "ELEVATION + PLAN 1:6 · DETAIL L 3:2 · CUT SECTIONS 1:1 + 1:3 · ALL DIMS IN mm", parts, js, size=(863.6, 558.8))
     v = s.view(118, 150, 174, 376, 1 / 6, -522, Z0 - 70, hatch=False)
     s.title(205, 546, "ELEVATION — SECTION ON THE AXLE-BEAM LINE (drum axis)")
     for p in parts:                                                              # the posts stand behind the cut
@@ -166,7 +195,7 @@ def sheet8(parts, js):
     a = math.radians(D.OPEN / 2)
     p.lead(HR * math.cos(a) + 12, YB - 16, 622, 545, f"1×1×1/8in Al ANGLE SUPPORT STRIP (×4: each opening, top + bottom) — rail-to-rail across\nthe opening; the H-mullion ends bolt to the up-leg via an L-clip (M{t.LT_HBAR_END_BOLT} + {t.LT_HBAR_CLIP_RIVETS}× 97525A425 rivets\n— Sheet 9 note 5)", color="#8A6A20")
     p.lead(HR * math.cos(a), HR * math.sin(a), 622, 508, f"Al H-MULLION ({t.LT_HBAR_N} total, Eagle SGN-113 H-divider)\n— the arc panels slide into the H slots (no welded seam);\nends bolt to the support strips — see Sheet 9")
-    p.lead(t.LT_AXLE_BEAM_W / 2, 120, 622, 440, f"AXLE BEAM {fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T)} SHS\ncarries central SKF 6215 at midspan")
+    p.lead(t.LT_AXLE_BEAM_W / 2, 150, 535, 468, f"AXLE BEAM\n{fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T).replace(' (', chr(10) + '(')}\nSHS, carries central\nSKF 6215 at midspan", lbl_bg=True)
     # cut sections of the stock, off the solids
     s.title(760, 502, "FRAME MEMBER (RHS) + BEARING MOUNT PLATE — cut sections:", fs=7.6)
     q = s.view(712, 430, 54, 54, 1, XA - 1.6, YA - 1.6)
@@ -180,32 +209,35 @@ def sheet8(parts, js):
     q.dh(-t.LT_BRG_PLATE_OD / 2, t.LT_BRG_PLATE_OD / 2, 426, fmt_dia(t.LT_BRG_PLATE_OD), above=False)
     s.text(815, 455, f"{fmt_dia(t.LT_BRG_PLATE_OD)} × {fmt_stock(t.LT_BRG_PLATE_T)} STEEL\nbearing mount plate (×2) (1:3)\nwelded across the beam ·\nring/collar bolt to it", ha="center", fs=6.4)
     # detail L: the far block, on the axle-beam line
-    s.title(680, 322, "DETAIL L — DRUM LOCK  (1:1 · section on the axle-beam line, seen from inside)")
+    s.title(680, 322, "DETAIL L — DRUM LOCK  (3:2 · section on the axle-beam line, seen from inside)")
     top, floor, R, bl, bt = t.LT_TLOCK_BLK_TOP, ZB + D.TB, t.LT_TLOCK_R, t.LT_TLOCK_BLK_L, t.LT_TLOCK_BLK_TOP
     keep = ("beam-bot", "skin", "foam-bot", "shell", "cap-bot", "rim-bot", "block", "ring-bot", "weld-ring-bot")
-    for x, on in ((500, False), (690, True)):
-        d = s.view(x, 132, 150, 184, 1, 258, Z0 - 8)
+    for x, on in ((478, False), (684, True)):
+        d = s.view(x, 108, 168, 207, 3 / 2, 294, B0 - 9)
         d.cut(90, only=keep)
-        body = s.by["lock"].solid if not on else D.plunger(t.LT_TLOCK_KNOB_TOP - t.LT_TLOCK_TRAVEL, t.LT_TLOCK_TRAVEL)
-        for loops in K.section(body, 90):
-            d.face(s.by["lock"], loops, zorder=9)
+        lock_cut(d, R, t.LT_TLOCK_TIP_RUN, t.LT_TLOCK_TRAVEL * on)
         for q in (-1, 1):
             weld(d, R + q * bl / 2, B0, q * t.LT_TLOCK_WELD, t.LT_TLOCK_WELD)
-            d.line([R + q * t.LT_TLOCK_THREAD / 2 * 0.88] * 2, [t.LT_TLOCK_TIP_RUN, floor], lw=0.4, zorder=11)
-        right = d.x + (R + bl / 2 - d.x0)
+        right = d.x + (R + bl / 2 - d.x0) * 1.5
         if on:
             tip = t.LT_TLOCK_TIP_RUN - t.LT_TLOCK_TRAVEL
             d.dv(right + 9, tip, bt, f"{fmt_mm(t.LT_TLOCK_ENGAGE)} ENGAGED", right=True, ref=R, perpendicular=True, lbl_bg=True)
-            d.dv(right - bl - 9, bt - t.LT_TLOCK_HOLE_DEPTH, bt, f"{fmt_dia(t.LT_TLOCK_HOLE_D)} × {fmt_mm(t.LT_TLOCK_HOLE_DEPTH)}", ref=R, perpendicular=True, lbl_bg=True)
+            d.dv(right - bl * 1.5 - 9, bt - t.LT_TLOCK_HOLE_DEPTH, bt, f"{fmt_dia(t.LT_TLOCK_HOLE_D)} × {fmt_mm(t.LT_TLOCK_HOLE_DEPTH)}", ref=R, perpendicular=True, lbl_bg=True)
         else:
             d.dv(right + 9, B0, bt, r1(bt - B0), right=True, ref=R, lbl_bg=True)
             d.dv(right + 26, bt, t.LT_TLOCK_TIP_RUN, f"{fmt_mm(t.LT_TLOCK_RUN_CLR)} CLEAR", right=True, ref=R, perpendicular=True, lbl_bg=True)
             d.dv(right + 9, floor, floor + t.LT_TLOCK_KNOB_TOP, f"{fmt_mm(t.LT_TLOCK_KNOB_TOP)} KNOB", right=True, ref=R, lbl_bg=True)
-            d.dh(R - bl / 2, R + bl / 2, 129, fmt_stock(bl), above=False, ref=B0)
-            d.lead(R - t.LT_TLOCK_KNOB_D / 2, floor + t.LT_TLOCK_KNOB_TOP - 8, 492, 304, f"RETRACTABLE SPRING PLUNGER (McMaster 97158A120) —\n{fmt_dia(t.LT_TLOCK_PIN_D)} pin, {fmt_mm(t.LT_TLOCK_TRAVEL)} travel, {fmt_dia(t.LT_TLOCK_KNOB_D)} knob; M16×1.5 × {fmt_mm(t.LT_TLOCK_THREAD_L)}\n"
+            d.dh(R - bl / 2, R + bl / 2, 105, fmt_stock(bl), above=False, ref=B0)
+            d.lead(R - t.LT_TLOCK_KNOB_D / 2, floor + t.LT_TLOCK_KNOB_TOP - 5, 472, 304, f"RETRACTABLE SPRING PLUNGER (McMaster 97158A120) —\n{fmt_dia(t.LT_TLOCK_PIN_D)} pin, {fmt_mm(t.LT_TLOCK_TRAVEL)} travel, {fmt_dia(t.LT_TLOCK_KNOB_D)} knob; M16×1.5 × {fmt_mm(t.LT_TLOCK_THREAD_L)}\n"
                    f"thread through the {fmt_stock(D.TB)} cap, collar bedded in\nDP8010 on the cap top (light-tight); stainless, captive", ha="right")
-            d.lead(R - bl / 2, B0 + 14, 492, 206, f"RECEIVER BLOCK ×2 — {fmt_stock(bl)} (Yd) × {fmt_stock(t.LT_TLOCK_BLK_W)} (X)\n× {fmt_mm(t.LT_TLOCK_BLK_H)}, 1 × 1-1/2in 1018 bar; {fmt_mm(t.LT_TLOCK_WELD)} fillet all\nround on the bottom-beam top, Yd {yd[0]} + {yd[1]}\n(R{fmt_mm(R)} each side of the hub)", ha="right")
-        s.text(x + 75, 121, f"LOCKED (every swing) — knob twisted out of the\nnotch, pin {fmt_mm(t.LT_TLOCK_ENGAGE)} into the block" if on else f"RUN — knob up in its rest notch, pin\n{fmt_mm(t.LT_TLOCK_RUN_CLR)} over the block; drum turns",
+            d.lead(R - bl / 2, B0 + 14, 472, 170, f"RECEIVER BLOCK ×2 — {fmt_stock(bl)} (Yd) × {fmt_stock(t.LT_TLOCK_BLK_W)} (X)\n× {fmt_mm(t.LT_TLOCK_BLK_H)}, 1 × 1-1/2in 1018 bar; {fmt_mm(t.LT_TLOCK_WELD)} fillet all\nround on the bottom-beam top, Yd {yd[0]} + {yd[1]}\n(R{fmt_mm(R)} each side of the hub)", ha="right")
+            z = t.LT_TLOCK_TIP_RUN
+            for r, up, words in ((-6.8, 32, "BODY — stainless, collar and thread in one piece"), (-4.1, 27, "SPRING — pushes the pin down"), (0, 9.5, "PIN — shouldered, on a stem fixed in the knob"),
+                                 (-11, 50, "KNOB — lifts the pin; twist to rest it up")):
+                d.lead(R + r, z + up, 472, z + up, words, ha="right", fs=6.2)
+            d.lead(R - t.LT_TLOCK_THREAD / 2, floor - D.TB / 2, 472, 220, f"M16×1.5, {fmt_mm(D.TB)} of thread\nin the tapped cap", ha="right", fs=6.2)
+            s.text(x + 84, 88, "Outline from the maker's drawing (97158A120). It shows no inside:\npin shoulder, stem, spring and bore are drawn TYPICAL.", fs=6.2, color=C_DIM, ha="center")
+        s.text(x + 40, 99, f"LOCKED (every swing) — knob twisted out of the\nnotch, pin {fmt_mm(t.LT_TLOCK_ENGAGE)} into the block" if on else f"RUN — knob up in its rest notch, pin\n{fmt_mm(t.LT_TLOCK_RUN_CLR)} over the block; drum turns",
                fs=6.8, color=RED if on else "#2E6B3A", ha="center", bold=True)
     s.notes(N.sheet8(), N.sheet8b())
     return s

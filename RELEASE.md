@@ -39,6 +39,9 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Brush holders riveted through both flanges**: the two middle holders on the light trap's drum get a second row of rivets, half a pitch from the first: 100 rivets in all, one more washer pack. The two end holders can't take one yet (question 116). Light Trap Sheets 3, 4 and 7, 3D, report, costs (+$3).
+- **The drum lock shown in cross section**: Light Trap Sheet 8 Detail L cuts body, thread, spring, pin and knob in both positions, at 3:2. The maker's drawing gives the outline only, so the inside is marked typical. The 3D lock now has the maker's outline.
+- **Leader lines kept short, and checked**: `sheets.py` counts a needlessly long leader as a label fault and moves its label to the nearest clear spot. Light Trap sheets redrawn with it; the other systems follow.
 - **Six rivets on the light trap's roof and floor sheets moved 19mm along (decision 110)**: they stood over the open ends of the two front corner posts, with nothing to grip; they now bite the rail. Hinged Panel Sheet 6, 3D model and report.
 - **Water System Sheets 2, 3 and 4 drawn from the Python definitions**: the equipment layout shows every pipe, pump and filter in its place, the drainage plan shows the suction pipe's real way to P-04, and the pickup is drawn as a true section with an elevation and a plan of its pipe. They correct the pickup's place, the deck height and the suction pipe's route and size.
 - **Bolt and pipe rules on the real parts**: `joint_check.py` and `line_check.py` replace the old checks' bolt, pipe-bend and pipe-support rules, and fail on anything new. They raised three questions (decisions 109 to 111): short straights between water-pipe elbows, six rivets over open tube ends, and eight clevis screws level with their nuts.

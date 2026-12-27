@@ -18,8 +18,8 @@ a sign-off is never out of date without showing it.
 
 | System | Sheets | Status | Signed off | What was asked for | Commit | Changed since sign-off |
 |---|---|---|---|---|---|---|
-| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing; then the same on all 13 sheets. 3. Sheet 8: the drum lock itself shown in cross section | Being built | |
-| Hinged panel (`panel`) | 20 | Not reviewed yet | | | | |
+| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | Being built | |
+| Hinged panel (`panel`) | 20: `hingepanel-sheet1` to `hingepanel-sheet20` | Reviewed 2026-12-27, changes under way. Not signed off yet | | 1. Sheet 2: show how the frame is secured to the post. 2. Sheet 3: the person centered in the drum. 3. Sheet 4: the hinge frame's connection to the pivot post. 4. and 5. Sheets 6 and 11: white boxes behind text look like cut slots. 6. and 7. Sheet 13 Detail C and Sheet 16: screws need their points. 8. Sheet 20: how is the HDPE secured in the U-channel? | Being built | |
 | Film plane (`film`) | 20 | Not reviewed yet | | | | |
 | Walkway (`walkway`) | 23 | Not reviewed yet | | | | |
 | Water system (`water`) | 3 | Not reviewed yet | | | | |
@@ -137,6 +137,7 @@ Each has a before/after picture; the path is under *Details*.
 | 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | If we leave it out, do we allow light through? "no light gets in without it - remove the strip" (2026-12-27) |
 | 114 | The exposure: the safelight is never switched off, the cooler is on in one place and off in another, and three lights on the electrical panel are not covered | Safelight off; cooler off at its own control, outside; tape over the lights of the solar charger, inverter and shore charger | Y - but we need a better solution than "tape over the lights" |
 | 115 | Five units on the electrical panel have lights the film can see, and tape is not good enough. None can be turned off in its settings | Five small black hoods, fixed for good, open at the top: the film sees none of the lights and nothing has to be done before an exposure. About $25 to $45 | option A (2026-12-27) |
+| 116 | The two brush holders at the drum's opening edges can't take a second rivet row: their outer flange hangs over the opening, with no shell behind it | Move them 16.5mm in from the edge, as already drawn on the other branch, and rivet both flanges there. The two middle holders already have both rows | |
 
 ### Adopting build123d
 
@@ -1851,6 +1852,21 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/115-panel-lights.png`
 - **Now:** nothing built. The two converters keep their tape for the time being.
 - **OK to build the five hoods (A)?**
+
+### 116. The second rivet row on the two end brush holders
+
+- **Problem:** you asked for both flanges of every brush holder to be riveted. The two middle holders now have both rows. The two end ones can't: they are centered on the drum's opening edges, so one flange has the shell behind it and the other hangs over the opening. That is also why the last holder's row was on the opposite side to the rest.
+- **Real or drawing?** Real. Those two holders also stand in the same place as the edge channels, a clash we already knew of.
+- **Already fixed elsewhere:** the other branch moved the end brushes 16.5mm in from the edge. The outer flange then slides into the edge channel's slot, and one longer rivet (97525A440) goes through channel, flange, shell, a thin filler strip and channel again. It comes across at the merge. It has one row; the inner flange is free.
+- **Options:**
+  - **A.** Take that layout as it is and add a second row through the inner flange: rivet 97525A425 with a washer inside, half a pitch from the first row.
+  - **B.** Take that layout with its one row. The flange in the channel is held on both sides, and the bond does the main work.
+  - **C.** Leave the end holders where they are, with one row each. The clash with the edge channels stays.
+- **Recommended:** A. Every flange is then riveted, and it costs nothing extra: 32 more rivets and washers come out of packs already on the list.
+- **Light:** the other branch's spacing is 91.7° on the drum and 85° across the opening, under the 100° a housing panel covers, so a brush always stands in each panel. I will test it on the built model.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/116-end-holders.png`
+- **Now:** the end holders keep their one row. Sheets 4 and 7 say so.
+- **OK to add the second row (A) when that layout comes across?**
 
 ## Errors found in today's drawings and models
 

@@ -836,15 +836,15 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         ax.plot([bx, bx], [iz(2 * w + bk), iz(GAPmm)], color="#111", lw=0.6, zorder=7)
         ax.plot([bx, bx + IS * 6], [iz(GAPmm), iz(GAPmm)], color="#111", lw=0.6, zorder=7)
     # flange → shell securing: DP8010 bond (PRIMARY, spreads the load over the soft HDPE) + ONE row of
-    # blind rivets along one side of the channel, with a backup washer on the blind (inside) face.
+    # blind rivets through each flange, half a pitch apart, with a backup washer on the blind (inside) face.
     ax.plot([ix(-fl), ix(fl)], [iz(0), iz(0)], color=C_GASKT, lw=3.2, zorder=6)                    # DP8010 bond line (flange → shell)
-    for rx in (-(ch + fl) / 2,):
+    for rx in (-(ch + fl) / 2, (ch + fl) / 2):
         blind_rivet(ax, ix(rx), iz((HWmm - LT_DRUM_T) / 2), 90, IS * (LT_DRUM_T + HWmm), d=IS * LT_RIVET_D)
         draw_rect(ax, ix(rx) - IS * 3, iz(-LT_DRUM_T) - IS * 1.4, IS * 6, IS * 1.4, fc=C_STEEL, lw=0.6, zorder=6)  # backup washer
     draw_dim_v(ax, ix(-fl - 4), iz(0), iz(GAPmm), f"{fmt_mm(GAPmm)} GAP", fs=6.2, font=FONT)
     draw_dim_v(ax, ix(fl + 4), iz(0), iz(hh), f"{fmt_mm(hh)}\nHOLDER", fs=6.2, right=True, font=FONT)
     leader(ax, ix(-(ch + fl) / 2), iz(HWmm), ix(-32), iz(-LT_DRUM_T) - 120,
-           textwrap.fill(f"8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange): flange DP8010-BONDED to the HDPE shell (brown — spreads the load, no pull-through) + ONE row of 1/8in blind rivets @ {LT_HOLDER_RIVET_PITCH}mm along one side of the channel, backup washer inside", 62),
+           textwrap.fill(f"8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange): flange DP8010-BONDED to the HDPE shell (brown — spreads the load, no pull-through) + 1/8in blind rivets @ {LT_HOLDER_RIVET_PITCH}mm, a row through EACH flange half a pitch apart (right-hand rivet beyond the cut; the two end holders: one row), backup washer inside", 62),
            fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, ix(0), iz(GAPmm), ix(-32), iz(GAPmm + HTmm) + 16,
            f"74405T126 STRIP BRUSH (5/16\" backing)\n0.010\" black nylon, {fmt_mm(LT_WIPER_TRIM)} trim", fs=6.0, color=C_OUT,
@@ -1535,7 +1535,7 @@ def draw_sheet7():
     notes = [
         "SEALS & LIGHT-PATH",
         "Amber rays = the light path — daylight enters an aligned opening and is stopped by the drum's opaque wall before it can reach the far opening; at mid-rotation both openings are blocked at entry.",
-        f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A425, ONE row @ {LT_HOLDER_RIVET_PITCH}mm along one side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
+        f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A425, @ {LT_HOLDER_RIVET_PITCH}mm: one row through EACH flange of the 2 middle holders, one row on the 2 at the opening edges); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
         f"Strip count: {LT_WIPER_SPACING:.0f}° spacing ≤ the {int(round(180 - LT_OPENING_DEG))}° housing material arc, so ≥1 strip always sits in each arc between the openings at every rotation → the annular gap can never carry light EXT↔INT.",
         f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black EPDM foam RING at each end — the two {int(round(180 - LT_OPENING_DEG))}° arcs on the fixed housing bore + a {LT_OPENING_DEG}° arc across each opening on the sill / header band — compressed by the drum OD, closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam rings seal its ends.",
         f"End spaces (above the top cap, below the bottom cap): the ring shuts them off both housing openings, so each reaches only the drum bore, round the cap edge where the drum opening passes ({fmt_mm(LT_END_SEAL_R - LT_END_SEAL_T - LT_CAP_OD / 2)} clear of the free foam face) — and the bore faces at most one opening. No EXT↔INT path runs through them at any rotation.",

@@ -968,7 +968,9 @@ LT_WIPER_HOLDER_W  = 1.27   # holder wall (mm) — 0.050in (8813T426)
 LT_WIPER_HOLDER_H  = 12.19  # holder overall height, flange face → slot face (mm) — 0.480in (8813T426)
 LT_WIPER_HOLDER_FL = 31.75  # holder flange width (mm) — 1.250in (8813T426)
 LT_WIPER_HOLDER_CH = 11.43  # holder channel outer width (mm) — 0.450in (8813T426)
-LT_HOLDER_RIVET_PITCH = 120 # holder flange → drum OD blind rivets: ONE row along one side of the channel (mm pitch); the DP8010 bond is primary
+LT_HOLDER_RIVET_PITCH = 120 # holder flange → drum OD blind rivets, mm pitch along each row; the DP8010 bond is primary
+LT_HOLDER_RIVET_ROWS  = (1, 2, 2, 1)   # rows per holder, from the opening edge: a row through each flange, half a pitch apart; the two end holders
+                                       # straddle the opening edge, so only one of their flanges has shell behind it
 LT_HOLDER_WASHER_T = 0.43  # #4 18-8 backup washer under each holder rivet's bulb, 0.017in (92141A005) — part of the rivet grip
 # Drum-end light seal — a black closed-cell foam band bonded to the housing bore at the top and
 # bottom of the drum, wiped by the drum OD; closes the ends of the running gap. Thicker than
@@ -1285,6 +1287,7 @@ LT_TLOCK_YD       = (DRUM_CY - LT_TLOCK_R, DRUM_CY + LT_TLOCK_R)   # 861 / 1501 
 LT_TLOCK_PIN_D    = 8      # 97158A120 pin Ø8.000 −0.035
 LT_TLOCK_TRAVEL   = 8      # pin projection beyond the thread end, extended (97158A120 drawing) = its travel
 LT_TLOCK_THREAD   = 16     # M16×1.5 thread, tapped through the cap
+LT_TLOCK_PITCH    = 1.5
 LT_TLOCK_THREAD_L = 12     # thread length, collar face → thread start
 LT_TLOCK_L        = 67.3   # thread start → knob end, pin extended
 LT_TLOCK_COLLAR_D = 23     # integral collar Ø, seats on the cap top (scaled from the drawing — confirm at receipt)
@@ -1292,6 +1295,8 @@ LT_TLOCK_COLLAR_T = 2      # collar thickness (scaled — confirm at receipt)
 LT_TLOCK_NECK_D   = 16     # neck Ø between collar and knob (scaled — confirm at receipt)
 LT_TLOCK_KNOB_D   = 35     # knob Ø (97158A120 drawing)
 LT_TLOCK_KNOB_L   = 29.7   # knob length to the end (scaled — confirm at receipt)
+LT_TLOCK_SLEEVE_D = 26     # knob Ø below its head (scaled — confirm at receipt)
+LT_TLOCK_HEAD_L   = 8.5    # knob head length, full Ø to the end (scaled — confirm at receipt)
 LT_TLOCK_HANG     = LT_TLOCK_THREAD_L - LT_CAP_BOT_T                    # 4.06 — thread below the cap underside
 LT_TLOCK_TIP_RUN  = LT_DRUM_Z_BOT - LT_TLOCK_HANG                       # 224.39 — retracted pin tip (= thread end)
 LT_TLOCK_RUN_CLR  = 3      # retracted pin / thread end → block top, the running clearance

@@ -38,7 +38,7 @@ def sheet1(parts, js):
     v.text(-D.OR + 35, zm, f"DRUM OPENING ({D.OPEN}°), turned to the exterior", fs=6.2, color=C_DIM, rotation=90)
     # left column
     v.lead(0, B1 + 25, 172, 392, f"TOP AXLE BEAM {fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T)} (end-on)\non the {fmt_dia(t.LT_BRG_PLATE_OD)} mount plate\n(spans Yd — full span on Sheet 8)", ha="right", color=C_DIM)
-    v.lead(-t.LT_BRG_OD / 2, H + 34, 172, 372, f"UPPER: {fmt_stock(TT)} Al cap → {fmt_dia(t.LT_STUB_FLANGE_OD)} steel flange →\n{fmt_dia(t.LT_BRG_BORE)} stub shaft → SKF 6215-2RS1 C3 ({fmt_dia(t.LT_BRG_BORE)} bore)\n"
+    v.lead(t.LT_BRG_OD / 2, H + 34, 172, 372, f"UPPER: {fmt_stock(TT)} Al cap → {fmt_dia(t.LT_STUB_FLANGE_OD)} steel flange →\n{fmt_dia(t.LT_BRG_BORE)} stub shaft → SKF 6215-2RS1 C3 ({fmt_dia(t.LT_BRG_BORE)} bore)\n"
            f"HANGS below the top beam · hard-anodized\nAl ring, {N.RING_SCREWS} flat head · {fmt_dia(t.LT_RETAINER_OD)} end-retainer plate", ha="right")
     v.lead(-HR + 2, 2010, 172, 346, f"FIXED HOUSING\n{fmt_dia(t.DRUM_D)} · {fmt_mm(t.LT_HOUSING_T)} (3/16in)\nUV-HDPE, sill + header\nbands cut here", ha="right")
     grip = K.bounds(s.by["handle"].solid)
@@ -240,14 +240,20 @@ def sheet4(parts, js):
     j = min((j for j in js if j.name == "Brush holder → shell" and j.through[0] == "holder-2"), key=lambda j: abs(j.at[2] - 1200))
     h = s.view(378, 108, 160, 76, 2.5, -32, D.OR - 8, title="HOLDER PROFILE — section ⊥ brush  (5:2)")
     h.level(j.at[2], only=("shell", "holder-2", "brush-2", "skin", "sill"), page=90 - D.wiper_degs()[2])
-    f = t.LT_WIPER_HOLDER_FL / 2
+    f, off = t.LT_WIPER_HOLDER_FL / 2, (t.LT_WIPER_HOLDER_CH + t.LT_WIPER_HOLDER_FL) / 4
+    far = off * math.copysign(1, math.sin(math.radians(j.az - D.wiper_degs()[2])))
+    symbol(h, j, (far, D.OR + t.LT_WIPER_HOLDER_W), (0, -1), z=0.5)               # half a pitch behind the cut: head and tail show, the shank is hidden
+    for q in (-1, 1):
+        h.line([far + q * j.cat["d"] / 2] * 2, [D.IR, D.OR + t.LT_WIPER_HOLDER_W], lw=0.6, ls=(0, (4, 2.5)), zorder=8)
     h.line([-f, f], [D.OR + 0.05] * 2, color=GLUE, lw=2.6, zorder=7)
     h.dv(371, D.OR, HB, f"{fmt_mm(t.LT_RUN_GAP)} GAP", ref=-28)
     h.dv(543, D.OR, D.OR + t.LT_WIPER_HOLDER_H, f"{fmt_mm(t.LT_WIPER_HOLDER_H)}\nHOLDER", right=True, ref=6)
     h.text(20, (HB + HR) / 2 - 0.4, "FIXED HOUSING (bore)", fs=6.4, bg=True)
     s.text(366, 122, "ROTATING\nDRUM OD", fs=6.4, color=C_DIM, ha="right")
     h.lead(-1, HB - 2.5, 362, 176, f"74405T126 STRIP BRUSH (5/16\" backing)\n0.010\" black nylon, {fmt_mm(t.LT_WIPER_TRIM)} trim", ha="right")
-    h.lead(-f + 2, D.OR + 1, 378, 98, f"8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange): flange DP8010-BONDED to the HDPE shell\n(brown — spreads the load, no pull-through) + ONE row of 1/8in blind rivets @ {t.LT_HOLDER_RIVET_PITCH}mm along one side of the\nchannel, backup washer inside")
+    h.lead(-f + 2, D.OR + 1, 378, 104, f"8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange):\nflange DP8010-BONDED to the HDPE shell (brown — spreads the load,\nno pull-through) + 1/8in blind rivets @ {t.LT_HOLDER_RIVET_PITCH}mm, backup washer inside")
+    h.lead(far, D.OR + t.LT_WIPER_HOLDER_W + 1, 540, 176, "SECOND ROW, half a pitch along:\nthis rivet stands beyond the cut")
+    s.text(378, 90, "Holders 2 and 3 (drawn): a row through EACH flange. Holders 1 and 4, at the opening edges: one row,\nthrough the flange that has shell behind it.", fs=6.4)
     s.notes(N.sheet4())
     return s
 
@@ -258,7 +264,7 @@ def sheet5(parts, js):
     u = s.view(48, 245, 2 * r * .75, 106, .75, -r, H - 14)
     u.cut(90, skip=("rail", "post", "shell", "rim", "skin", "ring-top", "foam", "weld-ring", "strip"))
     u.cl(0, H - 25, 0, Z1 + 12)
-    s.title(147, 414, "UPPER HUB — DRUM TOP")
+    s.title(147, 398, "UPPER HUB — DRUM TOP")
     y = lambda z: u.y + (z - u.z0) * .75
     u.lead(-110, B1 - 6, 14, 402, f"MOUNT PLATE — {t.LT_FRAME_MOUNT_BOLT_TOP}×M{t.LT_SEAT_BOLT_D} tapped, {fmt_dia(t.LT_BRG_PLATE_BORE_UP)} center hole\n({fmt_dia(t.LT_BRG_PLATE_OD)} × {fmt_stock(t.LT_BRG_PLATE_T)} steel, welded to\nthe beam; {fmt_mm(round(t.LT_BRG_PLATE_WELD_L))} of weld)")
     u.lead(-41, H + 47, 84, 402, f"END-RETAINER PLATE —\n{fmt_dia(t.LT_RETAINER_OD)}×{t.LT_RETAINER_T} steel,\nM10×{t.LT_RETAINER_SCREW_L} hex head into the shaft end")
@@ -277,8 +283,8 @@ def sheet5(parts, js):
     lo = s.view(335, 258, 2 * r * .75, 93, .75, -r, Z0 - 6)
     lo.cut(90, skip=("rail", "post", "shell", "rim", "skin", "ring-bot", "foam", "weld-ring", "strip", "block", "lock"))
     lo.cl(0, Z0 - 16, 0, ZB + 22)
-    s.title(434, 414, "LOWER HUB — DRUM BOTTOM")
-    lo.lead(100, ZB + 4, 400, 400, f"BOTTOM CAP {fmt_stock(D.TB)} 6061-T6 Al — {fmt_dia(t.LT_LSTUB_SPIGOT_D)} spigot bore +\n{N.LSTUB_BOLTS} CSK into the stub end face (ligament {fmt_mm(t.LT_LSTUB_LIG)})")
+    s.title(434, 398, "LOWER HUB — DRUM BOTTOM")
+    lo.lead(66, ZB + 4, 440, 379, f"BOTTOM CAP {fmt_stock(D.TB)} 6061-T6 Al — {fmt_dia(t.LT_LSTUB_SPIGOT_D)} spigot bore +\n{N.LSTUB_BOLTS} CSK into the stub end face (ligament {fmt_mm(t.LT_LSTUB_LIG)})")
     lo.lead(110, B0 + 6, 478, 246, f"MOUNT PLATE — {t.LT_FRAME_MOUNT_BOLT_BOT}×M{t.LT_SEAT_BOLT_D} tapped\n({fmt_dia(t.LT_BRG_PLATE_OD)} × {fmt_stock(t.LT_BRG_PLATE_T)} steel,\nwelded to the beam)")
     lo.lead(100, t.LT_COLLAR_Z0 + 14, 400, 246, f"COLLAR → MOUNT PLATE: {N.COLLAR_SCREWS}\nflat head, tapped (plate welded to beam)")
     lo.lead(-85, t.LT_COLLAR_Z0 + 20, 318, 232, f"STEEL FLOOR COLLAR (BOLTED, not welded) — FLOATING bearing:\nthe outer race is deliberately NOT axially retained. The plain {fmt_dia(t.LT_BRG_OD)} H7\nbore locates it radially + it slides freely for thermal growth; the bearing\n"
@@ -286,7 +292,7 @@ def sheet5(parts, js):
     lo.dh(-t.LT_COLLAR_OD / 2, t.LT_COLLAR_OD / 2, 366, f"{fmt_dia(t.LT_COLLAR_OD)} COLLAR OD", ref=t.LT_COLLAR_Z0 + t.LT_COLLAR_H)
     lo.dv(328, t.LT_COLLAR_Z0, t.LT_COLLAR_Z0 + t.LT_COLLAR_H, f"{r1(t.LT_COLLAR_H)} COLLAR H", ref=-120, fs=5.8)
     lo.dv(318, Z0, B0, f"{fmt_stock(t.LT_BBEAM_H)} BEAM H", ref=-r, fs=5.8)
-    s.text(434, 411, "plain stub (no flange) · collar ends at the bearing face", fs=6.2, color=C_DIM, ha="center")
+    s.text(434, 395, "plain stub (no flange) · collar ends at the bearing face", fs=6.2, color=C_DIM, ha="center")
     # across the beam, on the plane of the bolt that sits under it
     s.move(-160, 26)
     m = s.view(415, 60, 106, 112, 1, -53, B1 - 58, title="MOUNT-PLATE DETAIL  (1:1, section across the beam at R100mm)")
@@ -366,7 +372,7 @@ def sheet6(parts, js):
         v.text(-268, 24, "OPENING CL", fs=6, color=C_DIM, bg=True)
         if key == "cap-top":
             v.circle(0, 0, t.LT_STUB_FLANGE_OD / 2, ls=(0, (3, 2)))
-            v.lead(t.LT_STUB_FLANGE_PCD / 2 + 4, 0, x + 70, 325, f"{fmt_dia(t.LT_STUB_FLANGE_OD)} flange\nfootprint", fs=6)
+            v.lead(t.LT_STUB_FLANGE_PCD / 2 + 4, 0, x + 52, 318, f"{fmt_dia(t.LT_STUB_FLANGE_OD)} flange\nfootprint", fs=6, lbl_bg=True)
         else:
             v.dv(x + 40, 0, t.LT_TLOCK_R, f"R{fmt_mm(t.LT_TLOCK_R)}", lbl_bg=True)
             v.lead(6, t.LT_TLOCK_R - 6, x + 60, 370, f"M16×1.5 THRU at R{fmt_mm(t.LT_TLOCK_R)}\n— drum-lock plunger,\nSheet 8 DETAIL L", fs=6, color=C_CL)

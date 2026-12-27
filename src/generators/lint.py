@@ -934,7 +934,7 @@ def _ep_key(name: str):
         return "enclosure"
     if n.startswith("mppt controller"):
         return "mppt"
-    if "fuse block" in n:
+    if n.startswith("fuse block base"):
         return "fuseblock"
     m = re.search(r"\bfuse ([a-g])\b", n)
     if m:

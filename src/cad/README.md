@@ -22,11 +22,11 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `electrical_labels.py`, `water_labels.py`, `lighttrap_labels.py` | the 3D models' label tables |
 | `clip_rule.py` | how far apart pipe and cable clips may stand |
 | `ply_cut.py`, `grp_cut.py` | the plywood and grating cut plans: pieces, nesting and saw cuts |
-| `borrow.py` | unused: read parts from the old 3D builders; it goes with `backend.py` and `models.py` |
 | `sheet.py` | `Sheet`, `View`: true-scale sections and hidden-line elevations cut from the solids, dimensions, leaders, notes |
 | `sheets.py` | runs a system's sheets, checks the labels, compares the text with today's sheets, builds the side-by-side page |
-| `models.py`, `viewer.py` | today's 3D models as solids, the defined parts put in their place (`SWAPS`), and the web viewer |
-| `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`. So far: the walkway, the film plane, the spray bar and the classroom camera |
+| `viewer.py`, `assembly.py` | the web viewer, and the node tree its motions turn |
+| `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`, all 11 of them |
+| `container_parts.py` | every part in the container by the component it belongs to, for the models that show several systems |
 | `clash.py` | which parts share space, on the solids themselves; uses the contact and waiting lists of `check_interference.py`, and its own for welds, sleeves and the container |
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
@@ -34,6 +34,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `image_light.py` | how much of the picture the pinhole lights at 13 film positions, traced through the real holder, panel and film frame; fails if any lights less than recorded (decision 108) |
 | `plate_bending.py` | the walkway's exterior plates in bending between two folds of the wall; `--between 246` for a wall that measures differently |
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
+| `old/` | the old SketchUp scripts run in plain Ruby, for `same_model.py` and `clash.py --both` only; goes when those scripts do. `TBS_SWAPS=` (empty) leaves their parts as they draw them |
 
 Run with the trial's own environment, never the project `.venv`:
 
@@ -47,7 +48,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/image_light.py                            # the light on the picture, about 4 minutes; `--csk 120` tries another countersink
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
 
-Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel. `TBS_SWAPS=` (empty) draws today's 3D parts.
+Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel.
 
 ## Defining a system
 

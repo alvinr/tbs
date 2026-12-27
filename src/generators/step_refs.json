@@ -47,7 +47,7 @@
  "docs/subject-composition-report.md": {
   "1.1.3": "The main subject stands at least 9m from the pinhole wall, so it renders sharp from 5m away ([Subject Composition §8](subject-composition-report.md))."
  },
- "src/cad/viewer.py": {
+ "src/cad/lighttrap_web.py": {
   "5.5.50": "Tighten both jam nuts on the bottom turnbuckle.",
   "5.5.8": "Turn the drum until its opening faces the walkway."
  },

@@ -9,15 +9,19 @@ Compares every part (component, tags, name, registry key, box, volume, color), e
 """
 import importlib
 import math
+import os
 import re
 import sys
 from collections import Counter
 
 import assembly as A
 import kernel as K
-import models as M
 import viewer as V
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "old"))
+import old_model                                             # noqa: E402
+
+UP = [0.0, 0.0, 1.0]                                          # a camera that names no way up stands upright
 NEAR = 0.1                                                    # mm
 # model: [(what, a pattern in the difference, why it is right)]
 ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Weld W3|BC-U screw)", "the old set-in left these floating where it leaves the retaining bars out"),
@@ -62,6 +66,28 @@ ACCEPTED = {"walkway": [("only old", r"IBC Corridor Frame.*(Bar cleat packer|Wel
                 ("label", r"PINHOLE|Film plane \d+ x|as far as the rails|U-joint limit", "its words were wrong: pinhole on the far wall, frame 1985mm tall, a limit set by the U-joint"),
                 ("label", r"only new: .*the rails' limit; less on most sides", "the old model still names the U-joint's 45° limit"),
                 ("label", r"only new: .*(TILT|SWING|ROD END)", "in the old model it hung on a U-joint part that is gone, so it no longer showed")]}
+SHADE = ("look", r"", "a bought part has one color in every model, and no part is see-through because of what it replaced; the old scripts each picked their own shade")
+CUT = ("comp", r"(shim block|back layer|inlet plate|riser block|cross-beam|X-port box).*kg$", "a cut piece shows its weight")
+KEYED = ("comp|name", r"Drum side|Housing surround seal|Cage |axle beam|Flex Duct|Cargo door leaf", "it carries its part key and the name its sheets use")
+WATER = [("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff (pipe|riser) (P-clip|block)", "with the others of its kind"),
+         ("moved", r"Clip block screw|Spine cleat screw", "with the clip or the board it holds")]
+HANDLE = ("only new", r"Pull handle \(1871A65\)", "the drum's handle, which the old script left out")
+POINTS = ("label", r"stands", "it points at the middle or the top of the defined part")
+ACCEPTED |= {
+    "ibc-stack": [SHADE, CUT, *WATER, POINTS, ("label", r"RIGHT-WALKWAY SUPPORT", "without the number of the revision that brought it")],
+    "construction": [SHADE, CUT, KEYED, *WATER, HANDLE],
+    "lighttrap": [
+        KEYED, HANDLE, ("look", r"", "the panel's screws, seals and latches in their own colors; the old set-in gave them the color of the plywood"),
+        ("only (old|new)|name|comp", r"\((partial|cargo end|door-end, removable)\)|Left walkway|Left deck, lift-out|Deck end seat|Left-walkway floor-leg|Walkways|Lift-out Walkways", "the tray and the walkways are the defined ones, cut off at the same place, with their clips, shims and end seats"),
+        ("only (old|new)|name|comp", r"Stay (rod|clevis)|Turnbuckle|Clevis pin|Jaw end", "the wall stays are the defined turnbuckles"),
+        ("moved", r"EPDM fold strip, far", "on the far box, which it seals"),
+        ("moved", r"Apron base packer bar", "it is screwed to the base and stays on it when the strips come off"),
+        ("moved|scene", r"Cargo door leaf|^(Overview|Labeled|Steel .*): (on|focus)", "the doors have a tag of their own"), POINTS],
+    "overview": [
+        SHADE, CUT, KEYED, *WATER, HANDLE, ("only (old|new)", r"Evap Cooler & Duct", "the flexible duct is one hose, not fourteen rings, and its coupling has the defined name"), POINTS,
+        ("label", r"Labels Water Systems|TAP-01|BV-04|PINHOLE\\n\(optical", "each valve, pump and tank is named once; the old scene printed the water and the tote model's labels over each other"),
+        ("label", r"PINHOLE \(far wall|Film plane \d+ x|TRANSITION PLATE", "its words were wrong: pinhole on the far wall, frame 1985mm tall, sizes not rounded"),
+        ("label", r"only new: .*(TILT|SWING|ROD END|LOWER rails|DOOR FRAME|HINGE PANEL)", "in the old scene it hung on a part that is gone, so it no longer showed")]}
 
 
 def facts(p, nodes):
@@ -108,7 +134,7 @@ def scenes(old, new):
                         out.append(("scene", f"{n}: seen from {ways[0]} → {ways[1]}"))
                 elif a.get("fit") != "all" and math.dist(a[k], b[k]) > 1:
                     out.append(("scene", f"{n}: {k} {a[k]} → {b[k]}"))
-            elif (sorted(a[k]) != sorted(b[k])) if k == "on" else a.get(k) != b.get(k):
+            elif ({*a[k]} != {*b[k]}) if k in ("on", "focus") and k in a and k in b else a.get(k, UP) != b.get(k) if k == "up" else a.get(k) != b.get(k):
                 out.append(("scene", f"{n}: {k} {a.get(k)} → {b.get(k)}"))
     return out
 
@@ -148,7 +174,7 @@ def motions(old, new):
 
 def main():
     name = sys.argv[1]
-    old = V.swapped(name, V.SPECIAL[name]() if name in V.SPECIAL else M.load(name))        # first: the recorder must be in place before a builder draws
+    old = old_model.load(name)                               # first: the recorder must be in place before a builder draws
     new = importlib.import_module(V.WEB[name]).model()
     diff = parts(old[0], new[0], old[1], new[1]) + scenes(old[2], new[2]) + labels(old[3], new[3])
     diff += motions(old[1], new[1])

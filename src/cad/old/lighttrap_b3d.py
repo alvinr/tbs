@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 
 import assembly as A
 import backend as B
+import ruby_tree as R
 
 # The generator's own post-build Ruby: seals erased from the swing, and sub-parts moved to hideable tags.
 ERASED = re.compile(r"EPDM seal left|EPDM seal right|EPDM seal bottom L$|EPDM seal bottom R$|EPDM seal top$")
@@ -37,7 +38,7 @@ def build():
     import generate_lighttrap_model as lt
     B.install_lighttrap(lt)
     ruby = lt.generate_ruby()
-    nodes, unmarked = A.read(ruby)
+    nodes, unmarked = R.read(ruby)
     if unmarked:
         raise RuntimeError(f"Ruby groups with no solid: {unmarked}")
     parts = []
@@ -87,11 +88,11 @@ def posed(nodes, parts, state):
     comps = defaultdict(list)
     loc, shown = {}, {}
     for k, n in enumerate(nodes):
-        T, rot = n["T"], A.evaluate(nodes, k, "rotz", state)
+        T, rot = n["T"], R.evaluate(nodes, k, "rotz", state)
         L = Location([T[i][3] for i in range(3)], (0, 0, 1), rot) if rot is not None else A.location(T)
         p = n["parent"]
         loc[k] = loc[p] * L if p is not None else L
-        shown[k] = (p is None or shown[p]) and not A.evaluate(nodes, k, "hidden", state)
+        shown[k] = (p is None or shown[p]) and not R.evaluate(nodes, k, "hidden", state)
     for p in parts:
         k = p["node"]
         if p["solid"] is None or not shown[k] or p["tag"] == "Drum Revolve":

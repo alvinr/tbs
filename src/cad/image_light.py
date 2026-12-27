@@ -166,7 +166,7 @@ def _load(path, names):
 def fixed():
     """The camera's fixed parts by name, less the holder itself, the film's own parts and what the models draw as light."""
     path, rows = A.stored()
-    return path, [None if tag in ("Optical Cone", "Image Cone") or own in ("film_motion", "film_def", "disc_def") or NOT_A_PART.search(name) or film_reach.LAID_BY.search(name) else name for tag, name, _, _, own in rows]
+    return path, [None if tag in ("Optical Cone", "Image Cone") or own in ("film_def", "disc_def") or NOT_A_PART.search(name) or film_reach.LAID_BY.search(name) else name for tag, name, _, _, own in rows]
 
 
 def main():

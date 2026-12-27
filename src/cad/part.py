@@ -72,6 +72,7 @@ class Part:
     plain: bool = False           # a pin or spindle: sections show it whole, without hatching
     tag: str = ""                 # the tag that switches it in the 3D view
     held: tuple = ()              # a clip's block: the point of its board behind the pipe, the way out from it, and its screw (catalog number, length)
+    own: str = ""                 # the definition it comes from, where the whole container is put together
 
 
 def numbered(parts):
@@ -104,6 +105,7 @@ class Joint:
     hole: float = 0               # clearance hole, where it is not the standard one
     sink: float = 0               # tee-nut in `into`: how deep its flange is let into the far face
     wall: float = 0               # thickness of `into` where the fastener goes in, when it is tapped or riveted through
+    own: str = ""
 
     @property
     def cat(self):

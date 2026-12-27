@@ -27,6 +27,8 @@ def contents(small=40):
     for p in A.contents():
         if p.key.startswith(OUTSIDE) or max(b - a for a, b in zip(*K.bounds(p.solid))) < small:
             continue
+        if p.alpha <= 0.35:                                  # what the 3D view shows see-through is left off, so that the gear behind it shows
+            p.alpha = 0.3
         for q, color in LOOKS.items():
             if p.name.startswith(q):
                 p.alpha, p.color = 1.0, color or p.color

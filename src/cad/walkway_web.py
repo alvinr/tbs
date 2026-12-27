@@ -56,12 +56,13 @@ def model():
     m.scene("Cantilevers", ["Cantilever Types"], [c + 8800 * q / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2) ** 0.5 for c, q in zip(types, d)], types, 46)
     m.scene("Labeled", whole + ["Labels"], eye, at, fit="all", zoom=0.8)
     labels(m)
+    type_labels(m)
     return m.done()
 
 
-def labels(m):
+def labels(m, tag="Labels"):
     top, seat = t.WALKWAY_H, D.GZ
-    say = lambda at, text, lead: m.label(at, text, lead, "Labels")                # noqa: E731
+    say = lambda at, text, lead: m.label(at, text, lead, tag)                # noqa: E731
     say(m.top_of("Processing Tray"), "PROCESSING TRAY", (400, -700, 700))
     say((2400, 150, top), "NEAR WALKWAY", (0, -900, 550))
     say((710, 150, top), "NEAR LIFT-OUT\n(removable for transport)", (-350, -800, 700))
@@ -74,7 +75,10 @@ def labels(m):
     w, reach = t.WALKWAY_TRANSITION_PLATE_W, t.WALKWAY_ARM_REACH_WIDE - t.WALKWAY_WIDE_BRACKET_T
     say((D.TRANS[0] - w / 4, (t.WALKWAY_W + t.WALKWAY_NEAR_WIDE_W) / 2, seat),
         f"TRANSITION PLATE ×2 ({w}×{reach:.0f}×{t.WALKWAY_TRANSITION_PLATE_T:.1f}mm)\ngrate panels butt on it (X{D.TRANS[0]} / X{D.TRANS[1]})", (-350, 600, 500))
-    X = TY.X
+
+
+def type_labels(m):
+    X, seat = TY.X, D.GZ
     say = lambda x, z, text, lead: m.label((X[x], 0, z), text, lead, "Cantilever Types")                # noqa: E731
     std, wide = int(t.LEFT_WK_CANT_STD_REACH), int(t.LEFT_WK_CANT_WIDE_REACH)
     say("short", seat, f"FLOOR-LEG CANTILEVER — standard reach\n2x2 post on bare floor + 2x1 arm to the\ngrate inner edge (X={std})", (-200, -300, 800))

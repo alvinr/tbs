@@ -34,7 +34,6 @@ THROUGH = re.compile(r"^Cam (of the|latch) ")                        # the relea
 MEANT = [(r"^Moving hub tube|^Thrust bearing", r"^Fixed pivot post|^Thrust collar", "the pivot's own bearing"),
          (r"EPDM", r"^Apron base|^Door frame header plate", "a seal leaving what it presses on"),
          (r"^Leaf |^EPDM strip, leaf top", r"^Casting foam pad", "sliding out from under the foam that seals its top")]
-RIDES = re.compile(r"^(Drum side (light seal|seal foot)|Housing surround seal)")      # still drawn by the old scripts, on the leaf
 JOB = {}
 
 
@@ -52,13 +51,14 @@ def load(control=False):
     loose = lambda j: out & {*j.through, j.into}
     leaf = [("leaf", p.name, p.solid) for p in made if keeper.get(p.key, p.moves) and p.key not in out]
     leaf += [("leaf", f"{j.name}: {j.spec}", j.solid) for j in js if j.moves and not loose(j)]
+    leaf += [("leaf", p.name, p.solid) for p in P.surround_seal()]
     own = [("door end", p.name, p.solid) for p in made if not keeper.get(p.key, p.moves) and p.key not in out and not p.key.startswith("ctx-")]
     own += [("door end", f"{j.name}: {j.spec}", j.solid) for j in js if not j.moves and not loose(j)]
     room = [("container", p.name, p.solid) for p in container_def.build("folded")[0]]
     for who, n, s in clash.parts(False):                     # the rest of the container, as it stands for transport
         if who in ("container_def", "panel_def", "drum_def") or not n or I._RUN_NOT_A_PART.search(n) or AWAY.search(n):
             continue
-        if who == "vent_fan_b_def" or RIDES.search(n):
+        if who == "vent_fan_b_def":
             leaf.append(("leaf", n, s))
             continue
         lo, hi = K.bounds(s)
@@ -66,7 +66,7 @@ def load(control=False):
             continue
         if re.search("[Ll]ip( screw|\\b)", n) and hi[0] < t.RAIL_X_L + t.FP_RAIL_FLANGE and hi[1] < t.LEFT_CUT_YD + 1:      # the lips of the lifted-out rail lengths
             continue
-        room.append((who or "old scripts", n, s))
+        room.append((who, n, s))
     room += [("stowed", n, boxed(b)) for n, b in C.stowed().items()]
     if control:
         room.append(("CONTROL", "Control post 20 x 20mm", K.box(1190, 690, 800, 20, 20, 400)))

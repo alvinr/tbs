@@ -205,8 +205,8 @@ def scenes(m):
     see("Labeled", plane + ["Labels"], (2400.0, t.FP_Y - 400.0, half), 7200)
 
 
-def labels(m):
-    say = lambda at, text, lead: m.label(at, text, lead, "Labels")                # noqa: E731
+def labels(m, tag="Labels", less=()):
+    say = lambda at, text, lead: text.startswith(tuple(less)) or m.label(at, text, lead, tag)                # noqa: E731
     on = lambda key: tuple((a + b) / 2 for a, b in zip(*K.bounds(next(p.solid for p in whole()[0] if p.key == key))))         # noqa: E731
     say((t.PH_X, 0, t.PH_H), "PINHOLE — the film plane faces it across the throw", (60, -50, 30))
     say(on("frame-fr-top"), f"Film plane {t.FP_FRAME_W} x {t.FP_FRAME_H} (bottom @Z{t.FP_FRAME_Z0} above the walkway, weight on the bottom rails; the top rails only guide)", (60, 45, 20))

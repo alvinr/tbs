@@ -78,10 +78,15 @@ def model():
     for name, on in (("Overview", whole), ("Plumbing", plumbing), ("Plumbing (labeled)", [*plumbing, "Plywood", "Labels", "Backing Solid"]),
                      ("Plumbing + IBC", [*plumbing, "Plywood", "IBC Outlet Adapters", "IBC Top Caps", "IBC", "IBC Frame", "Corridor Frame", "Walkway"]), ("Labeled", [*whole, "Labels", "Labels Context"])):
         m.scene(name, on, eye, at, 52)
-    for rows, tag in ((LABEL_POINTS, "Labels"), (LABEL_CONTEXT_POINTS, "Labels Context")):
-        for x, y, z, text, *lead in rows:
-            m.label((x, y, z), text, lead, tag)
+    labels(m, "Labels", LABEL_POINTS)
+    labels(m, "Labels Context", LABEL_CONTEXT_POINTS)
     for comp, text, *lead in LABEL_INSTANCES:
         (x0, y0, z0), (x1, _, z1) = m.bounds(comp)
         m.label(((x0 + x1) / 2, y0, (z0 + z1) / 2), text, lead, "Labels Context")
     return m.done()
+
+
+def labels(m, tag, rows, less=()):
+    for x, y, z, text, *lead in rows:
+        if not text.startswith(tuple(less)):
+            m.label((x, y, z), text, lead, tag)

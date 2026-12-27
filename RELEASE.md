@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **All 11 web 3D models built from the Python definitions alone**: parts, scenes, labels, tags and click motions of the overview, construction, light trap, tote and pinhole disc models moved into `src/cad`, joining the six already there. The old scripts are read only to compare the two. In the light-trap viewer the tray, walkways and wall stays are now the defined parts, and the cargo doors have a tag of their own.
 - **DV-01 waste run on the new tote sheets**: Tote Sheets 4 and 5 now show the line from DV-01 into the IBC-4 waste merge tee, with DV-01, CV-2 and CV-3, as the published sheets already do.
 - **New drawings no longer read the SketchUp scripts for parts**: every part, neighbor and coordinate on the 148 new sheets now comes from the Python definitions. A few neighbors are drawn truer as a result: real elbows, hollow tubes and the tote straps.
 - **Light on the picture measured (decision 108, open)**: a new check, `image_light.py`, traces the pinhole's light through the real holder at 13 film positions. The carrier's 100° countersink darkens the corners once the film stands forward of Yd 1770; options are written up, nothing is built.

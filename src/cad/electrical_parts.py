@@ -27,13 +27,14 @@ def component(p):
     return next(comp for comp, _, names in WHERE if re.match(names, p.name))
 
 
-def system():
-    """→ {component: (tag, parts, joints)}: every electrical part, sorted by WHERE."""
+def system(phased=False):
+    """→ {component: (tag, parts, joints)}: every electrical part, sorted by WHERE; `phased` = some cables in the lengths the build order puts in."""
     got = {comp: (tag, [], []) for comp, tag, _ in WHERE}
     for M in (D, KIT, PAN, TRUNK, WIRES):
-        for k, things in enumerate(M.build(), 1):
+        for k, things in enumerate(M.build(phased) if M is WIRES else M.build(), 1):
             for p in things:
                 got[component(p)][k].append(p)
+                p.own = M.__name__
     return got
 
 

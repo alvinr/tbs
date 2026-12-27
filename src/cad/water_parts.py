@@ -32,17 +32,19 @@ def component(p):
     return next(comp for comp, _, names in WHERE if re.match(names, p.name))
 
 
-def system():
-    """→ {component: (tag, parts, joints)}: every part of the water system, sorted by WHERE; a valve both its line and the kit place is kept once."""
+def system(halves=False):
+    """→ {component: (tag, parts, joints)}: every part of the water system, sorted by WHERE; a valve both its line and the kit place is kept once.
+    `halves` = in two halves, the lines the build order puts in one half after the other."""
     got, seen = {comp: (tag, [], []) for comp, tag, _ in WHERE}, set()
     for M in (LINES, KIT, CLIPS, PANEL, SKID):
-        made = M.build()
+        made = [p for p in LINES.build(halves) if not (halves and p.tag == "whole")] if M is LINES else M.build()
         for k, things in enumerate(made if isinstance(made, tuple) else (made,), 1):
             for p in things:
                 at = (p.name, *(round(v) for q in K.bounds(p.solid) for v in q))
                 if at not in seen:
                     seen.add(at)
                     got[component(p)][k].append(p)
+                    p.own = M.__name__
     return got
 
 

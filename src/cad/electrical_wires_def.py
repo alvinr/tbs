@@ -7,7 +7,7 @@ Container coordinates: X along the container toward the sealed end, Yd from the 
 """
 import electrical_at as em
 import skid_at as pw
-import tbs_draw as draw
+import clip_rule
 
 import bought
 import kernel as K
@@ -40,7 +40,7 @@ def cable(name, pts, r, reg, color, bend=0):
 def clips(name, pts, **kw):
     """The P-clips along a cable and the ply blocks under those that stand off their backing."""
     P = []
-    for (at, size), block in draw.clip_spots(pts, **kw):
+    for (at, size), block in clip_rule.clip_spots(pts, **kw):
         P.append(Part(f"{name} P-clip", f"{name} P-clip", K.box(*at, *size), None, "conduit-support-clips", CLIP, make="bought", plain=True))
         if block:
             under = f"{name} P-clip shim block (ply offcut)"

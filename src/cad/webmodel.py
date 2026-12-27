@@ -14,6 +14,7 @@ A definition's part or joint takes its place by the component it is added to, so
 import math
 import re
 
+import assembly as A
 import kernel as K
 from part import Part
 
@@ -42,29 +43,31 @@ class Model:
         self.title, self.tags = title, tags
         self.parts, self.nodes, self.scenes, self.labels = [], [], {}, []
 
-    def hinge(self, comp, at, dc, parent=None):
+    def hinge(self, comp, at, dc, parent=None, turn=0):
         """A component that moves on a click, its parts drawn from their own hinge point; `at` is that point (in the parent's frame) and
-        `dc` its drive: _name, a value, a _rot?_formula, and onclick = ANIMATE("value", from, to) on the part that is clicked."""
+        `dc` its drive: _name, a value, a _rot?_formula, and onclick = ANIMATE("value", from, to) on the part that is clicked; `turn` = how far
+        it stands turned about the vertical at rest (°)."""
+        c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
         up = next((k for k, n in enumerate(self.nodes) if n["name"] == parent), None)
-        self.nodes.append({"name": comp, "parent": up, "T": [[1, 0, 0, at[0]], [0, 1, 0, at[1]], [0, 0, 1, at[2]]], "shift": IDENT, "dc": dc})
+        self.nodes.append({"name": comp, "parent": up, "T": [[c, -s, 0, at[0]], [s, c, 0, at[1]], [0, 0, 1, at[2]]], "shift": IDENT, "dc": dc})
 
-    def add(self, comp, tag, parts, joints=(), rho=None, paint=None, alpha=1.0, top=None, faint=None, also=None):
+    def add(self, comp, tag, parts, joints=(), rho=None, paint=None, alpha=1.0, top=None, faint=None, also=None, bolts=None):
         """One component on one tag. `paint` = {definition color: color in 3D}; `alpha` makes all of it see-through; `top` = the component
-        it belongs to, for a part of a moving one; `faint` = (how far toward gray, alpha) for what only stands round the subject; `also` =
-        {second tag: a pattern}: the parts whose name fits show only while both tags do."""
+        it belongs to, for a part of a moving one; `faint` = (how far toward gray, alpha[, the gray]) for what only stands round the subject; `also` =
+        {second tag: a pattern}: the parts whose name fits show only while both tags do; `bolts` = one color for all its fasteners."""
         at = next((k for k, n in enumerate(self.nodes) if n["name"] == comp), None)
         if at is None:
             self.nodes.append({"name": comp, "parent": None, "T": IDENT, "shift": IDENT, "dc": {}})
             at = len(self.nodes) - 1
         base = {"top": top or comp, "node": at}
-        gray, alpha = faint or (0, alpha)
-        color = lambda h: tuple(round(c * (1 - gray) + n * gray) for c, n in zip(rgb(h), NEUTRAL))          # noqa: E731
+        gray, alpha, neutral = (*(faint or (0, alpha)), NEUTRAL)[:3]
+        color = lambda h: tuple(round(c * (1 - gray) + n * gray) for c, n in zip(rgb(h), neutral))          # noqa: E731
         tags = lambda name: [tag, *(q for q, names in (also or {}).items() if re.match(names, name))]       # noqa: E731
         for p in parts:
             kg = f" · {p.mat} · {K.volume(p.solid) * 1e-9 * rho[p.mat]:.2f}kg" if p.mat and rho and p.make == "made" else ""
-            self.parts.append(base | {"name": p.name, "comp": (p.reg or comp) + kg, "rgb": color((paint or {}).get(p.color, p.color)), "alpha": min(alpha, p.alpha), "solid": p.solid, "tags": tags(p.name)})
+            self.parts.append(base | {"name": p.name, "comp": (p.reg or comp) + kg, "rgb": color((paint or {}).get(p.color, p.color)), "alpha": min(alpha, p.alpha), "solid": p.solid, "tags": tags(p.name), "own": p.own})
         for j in joints:
-            self.parts.append(base | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": color(j.cat.get("color", "#B9BDC4")), "alpha": alpha, "solid": j.solid, "tags": tags(j.name)})
+            self.parts.append(base | {"name": f"{j.name}: {j.spec}", "comp": j.reg, "rgb": color(bolts or j.cat.get("color", "#B9BDC4")), "alpha": alpha, "solid": j.solid, "tags": tags(j.name), "own": j.own})
 
     def bounds(self, comp=None):
         b = [K.bounds(p["solid"]) for p in self.parts if comp in (None, p["top"])]
@@ -93,10 +96,12 @@ class Model:
             raise ValueError(f"nothing of {comp} under its middle: give the label a point")
         return x, y, z1 + 1 - min(down)
 
-    def middle_of(self, name):
-        """The middle of the first part whose name starts with `name`."""
-        lo, hi = K.bounds(next(p["solid"] for p in self.parts if p["name"].startswith(name)))
-        return tuple((a + b) / 2 for a, b in zip(lo, hi))
+    def middle_of(self, name, high=False):
+        """The middle of the first part whose name starts with `name`, or of the highest."""
+        named = [p for p in self.parts if p["name"].startswith(name)]
+        p = max(named, key=lambda p: K.bounds(p["solid"])[1][2]) if high else named[0]
+        at = [(a + b) / 2 for a, b in zip(*K.bounds(p["solid"]))]
+        return tuple(sum(u * v for u, v in zip(r, at)) + r[3] for r in A.world(self.nodes, p["node"]))
 
     def done(self, first=None):
         unknown = {q for s in self.scenes.values() for q in s["on"]} - set(self.tags)

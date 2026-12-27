@@ -2,8 +2,8 @@
 # © 2026 Alvin Richards
 """container_all.py — everything in the container, assembled, for the drawings that show the whole of it.
 
-The parts are the overview model's, each finished system taken from its own definition exactly as the 3D viewer takes it, standing
-in the container of container_def. Assembling takes over a minute, so the solids are kept in the temporary folder until a source changes.
+The parts are the overview model's (overview_web.py), standing in the container of container_def. Assembling takes most of a minute, so the
+solids are kept in the temporary folder until a source changes.
 """
 import glob
 import hashlib
@@ -16,25 +16,28 @@ import time
 
 import container_def as C
 import kernel as K
-import models
-import viewer
+import overview_web
 from part import Part
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-SHELL = ("Pinhole Wall (Yd=0)", "Film Plane Wall", "Far End Wall", "Container ")            # today's plain slabs, and a rail the container has
+SHELL = {"Container Shell", "Container Floor", "Container Far Wall"}                       # container() draws it whole
 
 
 def _key():
     h = hashlib.sha256()
-    for f in sorted(glob.glob(os.path.join(_HERE, "*.py")) + glob.glob(os.path.join(_HERE, "..", "models", "*.py")) + glob.glob(os.path.join(_HERE, "..", "generators", "*.py"))):
+    for f in sorted(glob.glob(os.path.join(_HERE, "*.py")) + glob.glob(os.path.join(_HERE, "old", "*.py")) + glob.glob(os.path.join(_HERE, "..", "models", "*.py")) + glob.glob(os.path.join(_HERE, "..", "generators", "*.py"))):
         if not os.path.basename(f).startswith("container_sheets"):
             h.update(open(f, "rb").read())
     return h.hexdigest()[:16]
 
 
 def _assemble(path):
-    today = not any(viewer.SWAPS)
-    got = [p for p in viewer.swapped("overview", models.load("overview"))[0] if p["solid"] and (today or not p["name"].startswith(SHELL))]
+    if path.endswith("-today"):                              # clash.py --both: the same test on what the old script draws
+        sys.path.insert(0, os.path.join(_HERE, "old"))
+        import models
+        got = [p for p in models.load("overview")[0] if p["solid"]]
+    else:
+        got = [p for p in overview_web.model()[0] if p["top"] not in SHELL]
     own = f"{path}.{os.getpid()}"
     K.save([p["solid"] for p in got], own)
     with open(own + ".names", "wb") as f:
@@ -50,7 +53,7 @@ def stored(today=False):
     """→ (file of solids, [(tag, name, rgb, alpha, the definition it comes from or "")]), in the same order. `today`: as the old scripts draw it, shell and all."""
     path = os.path.join(tempfile.gettempdir(), f"tbs-contents-{_key()}{'-today' if today else ''}")
     if not os.path.exists(path):                             # in a process of its own: a model loads only where no builder has run yet
-        subprocess.run([sys.executable, os.path.abspath(__file__), path], check=True, env=os.environ | ({"TBS_SWAPS": ""} if today else {}))
+        subprocess.run([sys.executable, os.path.abspath(__file__), path], check=True)
     with open(path + ".names", "rb") as f:
         return path, pickle.load(f)
 

@@ -59,7 +59,7 @@ def line(name, pts, color, od=HALF, reg="pvc-half", at=None, tote=None):
             runs += q[0] == "run"
             out += Route(n + (f" run {runs}" if runs > 1 else ""), n, q[1], od, reg, color, bend=bend, fitting=elbow, tag=tag).parts() if q[0] == "run" else [real_elbow(n, len(out), *q, color, tag)]
         return out
-    out = make(name, pts)
+    out = make(name, pts, "whole" if at else "")
     if at:
         k = next(i for i in range(len(pts) - 1) if abs(math.dist(pts[i], at) + math.dist(at, pts[i + 1]) - math.dist(pts[i], pts[i + 1])) < 1e-6)
         a, b = (tote[0], name) if tote[1] else (name, tote[0])
@@ -98,7 +98,7 @@ def into_cap(name, yd, pts, color):
     pts = [*pts, (x, beside, UNDER), (cx, beside, UNDER), (cx, beside, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, top + cp.CAP_BUSH_H)]
     out = line(name, pts, color, at=(x, face, UNDER), tote=(name + " (tote side)", False))
     a, b = (cx, beside, UNDER), (x, beside, UNDER)
-    return out + on(name, a, b, CAP_START, 90) + on(name + " (tote side)", a, b, CAP_START, 90, "half")
+    return out + on(name, a, b, CAP_START, 90, "whole") + on(name + " (tote side)", a, b, CAP_START, 90, "half")
 
 
 def fill():
@@ -222,7 +222,7 @@ def spray_hose():
 
 
 def build(halves=False):
-    """Every line whole; with `halves`, also the halves the building sequence shows one after the other."""
+    """Every line whole; with `halves`, also the halves the building sequence shows one after the other (Part.tag tells which)."""
     return [p for p in fill() + supply() + brown() + waste() + filtering() + under_deck() + water_routes.tap() + water_routes.spray() + spray_hose() if halves or p.tag != "half"]
 
 

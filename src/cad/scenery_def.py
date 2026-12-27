@@ -6,9 +6,10 @@ here is made or bought.
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up. A part's key is its name.
 """
-import corridor_at as cp
+import math
 
 import bought
+import corridor_at as cp
 import film_def as F
 import kernel as K
 import spray_tray_def as TR
@@ -45,6 +46,33 @@ def shared():
         corner, way = p.name[:2], p.name[3]
         p.name = p.key = f"{way} ({'swing' if way == 'X' else 'tilt'}) carriage lock lever M6 {corner} handle turn arrow (ghost)"
     return [_show("Container near top side rail (context, 60x60 RHS)", K.box(0, t.TOP_RAIL_NEAR_YD0, t.TOP_RAIL_Z0, t.C_LEN, r, r), SHELL, 0.35), TR.bath(), *turns]
+
+
+LENS = (t.PH_X, t.PH_INBOARD, t.PH_H)
+FILM = [(x, t.FP_Y, z) for x, z in ((t.FP_X_L, 0), (t.FP_X_R, 0), (t.FP_X_R, t.FP_H), (t.FP_X_L, t.FP_H))]
+CIRCLE_R = max(math.dist((t.PH_X, t.FP_Y, t.PH_H), q) for q in FILM)                # the circle on the film plane that just holds the film
+
+
+def _tube(a, b, r):
+    n = math.dist(a, b)
+    return K.rod(a, tuple((q - p) / n for p, q in zip(a, b)), r, n)
+
+
+def optical_cone():
+    """The light's way from the pinhole to the film, as thin edges."""
+    edges = [(LENS, q) for q in FILM] + [(p, q) for p, q in zip(FILM, FILM[1:] + FILM[:1])]
+    return [_show("Optical Cone", K.join(*(_tube(a, b, 2) for a, b in edges)), "#C8C8C8", 1.0)]
+
+
+def image_cone(n=96, dash=120):
+    """The image circle on the film plane and four lines to it from the pinhole, dashed."""
+    pts = [(t.PH_X + CIRCLE_R * math.cos(2 * math.pi * i / n), t.FP_Y, t.PH_H + CIRCLE_R * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    dashes = [(pts[i], pts[(i + 1) % n]) for i in range(0, n, 2)]
+    for q in pts[::n // 4]:
+        far = math.dist(LENS, q)
+        at = lambda s: tuple(a + (b - a) * min(1, s / far) for a, b in zip(LENS, q))              # noqa: B023, E731
+        dashes += [(at(2 * k * dash), at((2 * k + 1) * dash)) for k in range(max(1, int(far // (2 * dash))))]
+    return [_show("IMAGE CIRCLE cone", _tube(a, b, 5), "#E07A10", 1.0) for a, b in dashes]
 
 
 def swap(parts):

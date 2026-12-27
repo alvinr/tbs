@@ -74,7 +74,7 @@ def fixed():
     """[((definition or "rail", name), solid)] of everything the plane does not carry."""
     P, J = F.build()
     rest = [(("rail", p.name), p.solid) for p in P if not p.moves and not p.key.startswith("wall")] + [(("rail", f"{j.name}: {j.spec}"), j.solid) for j in J if not j.moves]
-    return rest + [((own, n), s) for own, n, s in clash.parts(False) if own != "film_motion" and n and not clash.I._RUN_NOT_A_PART.search(n) and "arrow" not in n and not LAID_BY.search(n)]
+    return rest + [((own, n), s) for own, n, s in clash.parts(False) if own != "film_def" and n and not clash.I._RUN_NOT_A_PART.search(n) and "arrow" not in n and not LAID_BY.search(n)]
 
 
 def main():

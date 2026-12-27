@@ -42,7 +42,12 @@ def model():
         m.scene(name, on, eye, at, fit="all", zoom=0.92)
     m.scene("Labeled", whole + ["Labels"], eye, at, fit="all", zoom=0.8)
 
-    say = lambda at, text, lead: m.label(at, text, lead, "Labels")                # noqa: E731
+    labels(m)
+    return m.done()
+
+
+def labels(m, tag="Labels"):
+    say = lambda at, text, lead: m.label(at, text, lead, tag)                # noqa: E731
     say((*[(a + b) / 2 for a, b in zip(*m.bounds("Processing Tray"))][:2], m.bounds("Processing Tray")[1][2]), "PROCESSING TRAY", (500, -700, 700))
     say((1400, S.GY, S.ZT), "SPRAY BEAM\n(38 sq RHS, open ends + side 3/4-in LDPE manifold)", (0, -900, 650))
     say((t.SPRAY_BEAM_X_L, S.GY, 60), "WHEEL CARRIAGE\n(saddle clamp + 2 wheels)", (-750, -350, 600))
@@ -53,4 +58,3 @@ def model():
     say(m.middle_of("Manifold cable tie"), f"MANIFOLD TIES\n({t.SPRAY_MANIFOLD_TIES} nylon @ {t.SPRAY_MANIFOLD_TIE_PITCH}mm)", (-300, -600, 500))
     say(m.middle_of("Figure-8 end clamp"), "FOLD-BACK END\n(figure-8 clamp)", (300, 500, 400))
     say((4550, 80, 0), "DRAIN SUMP", (200, -600, 450))
-    return m.done()

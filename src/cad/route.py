@@ -16,7 +16,7 @@ import bought
 import kernel as K
 import tbs_constants as t
 from part import PLY, Part
-from tbs_draw import PIPE_LEAN
+from clip_rule import PIPE_LEAN
 
 FLEX = "#FFD500"                                              # bright yellow, so a jumper stands out from its line
 

@@ -61,7 +61,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - The light-trap model's steel scene means to hide the corner skins, but its name test looks for "corner" and the parts are "Corner skin".
     The web model hides them; the SketchUp generator still shows them.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
-  `lint.py` warns when one falls behind its generator, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
+  `lint.py` warns when one falls behind the definitions or the constants it is built from, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
 - [x] Light-trap Sheet 1 drew three walls that are not on its section plane: redrawn on `tidy-up` in `dba27b29a` as a true section. The same
   commit cuts a 48mm gap in each rolled rim angle at the pull-handle stile. When `main` is next merged in, rebuild
   `docs/models3d/lighttrap.bin` and compare the drum trial's derived section with the new sheet.
@@ -79,9 +79,9 @@ The list comes from a search of the repo on 2026-12-25. Nothing here is removed 
 
 | Today | What it does | Replaced by | Left to do |
 |---|---|---|---|
-| 11 `models/*.skp` (80 MB) | The 3D models | `src/cad/*_def.py`, drawn by `viewer.py` | All 11 build. Every part of the walkway, film plane, spray bar and classroom camera models comes from a definition (`<name>_web.py`; `same_model.py` compares each with the old one). The pinhole disc and light-trap models take no part from a script and need only their scenes and motions moved |
-| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Every part, neighbor and coordinate the definitions and sheets use now comes from `src/cad` or `tbs_constants.py`. Still reading the scripts: the scenes and motions (next row), the comparison `same_model.py`, and the tote frame's load check, which weighs the pump panel from the water script (`plumbing_panel_mass.py`) |
-| `src/cad/borrow.py`, `backend.py`, `models.py`, `sketchup_standin.rb` | Let the definitions read those scripts; `models.py` runs them in plain Ruby for the tree, scenes and labels | Scenes, labels and motions kept with each model in `src/cad` | Nothing borrows a part any more, so `borrow.py` is unused. Next: move the scenes, labels and motions, then retire all four. Ruby goes with them |
+| 11 `models/*.skp` (80 MB) | The 3D models | `src/cad/*_def.py`, drawn by `viewer.py` | Done: all 11 build from definitions alone, with their scenes, labels and motions (`<name>_web.py`). `same_model.py` compares each with the old one and finds no difference without a recorded reason |
+| Ruby scripts: 12 `generate_*_model.py` / `*_water_panel.py`, `tbs_draw.py`, `water_3d.py` | Draw every part as SketchUp Ruby | Definitions | Every part, neighbor and coordinate the definitions and sheets use now comes from `src/cad` or `tbs_constants.py`. Still reading the scripts: the comparisons (`same_model.py`, `clash.py --both`), the contact lists and part rules the clash and swing checks import from the old checks (last row), and the tote frame's load check, which weighs the pump panel from the water script (`plumbing_panel_mass.py`) |
+| `src/cad/old/`: `backend.py`, `models.py`, `sketchup_standin.rb`, `old_model.py` and three more | Run those scripts in plain Ruby for their parts, tree, scenes and labels | Scenes, labels and motions kept with each model in `src/cad` | Done. The folder is there only for the comparisons and goes with the old scripts, and Ruby with it |
 | `check_interference.py`, `check_pipe_supports.py`, `check_swing_sweep.py`, `check_film_plane_motion.py`, `check_spray_sweep.py`, `check_shirt_slots.py`, `rb_geometry.py` | Clash, support and motion checks, read from the `.rb` files or from the live model | `clash.py`, `sweep.py`, `light_check.py`, on the true solids | `clash.py` is run beside the old check for shelf, walkway and tote frame, with every difference explained. Bring over the bolt, pipe-bend and support rules. With them: `plumbing_panel_mass.py`, which weighs the pump panel for the tote frame's load check from the water script, weighs it from the definitions |
 
 ### At the merge
@@ -202,10 +202,9 @@ needed beyond the site's own hosting. Tested in a local MkDocs build at desktop 
   panel's 35 rotor parts the same motion, so the Drum button works in every scene.
 - The panel swing plays in the order of the operating manual (§5.5.8 to §5.5.50): drum turned to the walkway and locked, film rails out, walkway out, apron strips off, 56° swing,
   wall stays on, and the reverse for set-up. The SketchUp model switches all of these at half swing. The step list is written by hand
-  in `viewer.py`; the build fails if it misses a part that the generator switches.
+  in `lighttrap_web.py`.
 - The cargo doors move only with the panel in transport, and the panel only with the doors open, because the deployed drum stands through
   the doorway. The SketchUp model lets both move freely.
-- The scene list for the light trap is restated in `viewer.py`, because the generator builds its scenes in raw Ruby.
 
 ### One source for 3D and 2D (2026-12-24)
 
@@ -235,7 +234,7 @@ catalog number, a position, a direction and what it passes through; the holes ar
 |---|---|
 | `drum_check.py` | All solids valid; fastener counts match the parts list, except the two rivet rows the stile gap changes (60 and 32, as `tidy-up` now has); grip and thread depth measured in the solids; overlaps with the drum at 0° and 180°; weights |
 | `drum_sheets.py` | All 13 light-trap sheets, every view cut from the solids at a true scale; the flat patterns and hole positions are read back from the solids |
-| `viewer.py drum` | The light-trap web model with its drum, housing and cage taken from the definition (1.71 MB), in the SketchUp model's five scenes with its motions and callouts, plus three drum close-ups |
+| `viewer.py lighttrap` | The light-trap web model with its drum, housing and cage taken from the definition (1.71 MB), in the SketchUp model's five scenes with its motions and callouts, plus three drum close-ups |
 
 - **Fastener internals work without 3D threads.** The solids carry the holes. The sheet draws the thread, countersink, socket, tapped-hole
   end, rivet tail or rivet nut at the fastener's own position, from its catalog sizes. A bearing's races, ball and seals work the same way.
@@ -259,15 +258,15 @@ catalog number, a position, a direction and what it passes through; the holes ar
 uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python -r src/cad/requirements.txt
 $OUT/v15/bin/python src/cad/drum_check.py
 $OUT/v15/bin/python src/cad/drum_sheets.py --out $OUT
-$OUT/v15/bin/python src/cad/water_b3d.py --out $OUT --check
+$OUT/v15/bin/python src/cad/old/water_b3d.py --out $OUT --check
 $OUT/v15/bin/python src/cad/clash.py
 # viewer.py also needs a three.js bundle
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)
-$OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or: lighttrap, drum
+$OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or any other model
 $OUT/v15/bin/python src/cad/sweep.py --out $OUT          # about 3 minutes; --control adds a post it must report
 $OUT/v15/bin/python src/cad/film_reach.py                  # about 3 minutes
-$OUT/v15/bin/python src/cad/derive_sheet.py --out $OUT
+$OUT/v15/bin/python src/cad/old/derive_sheet.py --out $OUT
 $OUT/v15/bin/python src/cad/image_light.py                 # about 4 minutes; after a change to the pinhole holder, wall cut, electrical panel or film frame
 $OUT/v15/bin/python src/cad/light_check.py                 # about 2 minutes; run it by hand after a change to the panel, drum, fans or wall openings
 ```

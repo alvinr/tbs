@@ -59,7 +59,11 @@ def model():
     m.scene("Distribution", ["Context", "Context Loads", "Power Core", "Battery", "Circuit Runs", "Clips"], eye, at)
     m.scene("External Panel", ["Context", "Solar Array", "External Panel"], near(outside, (0.72, -0.7, 0.5), 1600), outside)
     m.scene("Labeled", TAGS, eye, at)
+    labels(m)
+    return m.done()
+
+
+def labels(m, tag="Labels"):
     for row in ELEC_POINT_LABELS:
         name, text, *lead = row if isinstance(row[0], str) else (None, *row[3:])
-        m.label(m.middle_of(called(m, name)) if name else row[:3], text, lead, "Labels")
-    return m.done()
+        m.label(m.middle_of(called(m, name)) if name else row[:3], text, lead, tag)

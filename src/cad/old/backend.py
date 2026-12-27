@@ -12,7 +12,7 @@ import re
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(_HERE, "..", "models"), os.path.join(_HERE, "..", "generators")]
+sys.path[:0] = [os.path.join(_HERE, "..", "..", "models"), os.path.join(_HERE, "..", "..", "generators"), os.path.join(_HERE, "..")]
 
 from build123d import Axis, Color, Compound, Edge, Face, Plane, Solid, Vector, Wire   # noqa: E402
 import tbs_draw as d                                                        # noqa: E402

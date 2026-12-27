@@ -444,6 +444,13 @@ def lip_and_strips(add):
                 draw_latch(add, f"{where}-{k}{i}", x, s, y, jt, up)
 
 
+def surround_seal():
+    """The second gasket, round the drum's housing in the door plane, as the report's seal path 5 and the 3D models show it. No sheet draws it."""
+    x, w, y0, y1, z0, z1 = -t.HP_EPDM_GAP, t.HP_EPDM_W, t.DRUM_CY - t.HP_APERTURE_R, t.DRUM_CY + t.HP_APERTURE_R, t.PANEL_FLOOR_GAP, t.DRUM_H_LT
+    return [Part(f"se-house-{k}", f"Housing surround seal {k}", K.box(x, y, z, t.HP_EPDM_GAP, dy, dz), None, "panel-epdm-gasket", SEAL, make="bought")
+            for k, y, z, dy, dz in (("bottom", y0, z0, y1 - y0, w), ("top", y0, z1 - w, y1 - y0, w), ("left", y0, z0, w, z1 - z0), ("right", y1 - w, z0, w, z1 - z0))]
+
+
 def pivot_leaf(add):
     """The pivot corner's swinging half, below the leaf between the pull-out strip and the pivot line: a plate on the lip cleat, the
     backing that laps the strip's end from the door side, and the seal that wipes the fixed base."""

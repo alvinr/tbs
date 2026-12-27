@@ -861,8 +861,10 @@ _SANCTIONED_BOLT = [
      "#14 × 3/4in (90190A313) through the shelf's 1×1×3/16in angle into 18mm ply — ply is not in the structural-member list; tip 3.75mm inside (EP_CLIP_BITE)"),
     ("Inverter foot screw #6", None, "FLOATING",
      "#6 × 5/8in (91070A252) through the Inverter foot into the 18mm ply EP backboard — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)"),
-    ("MPPT foot screw #6", None, "FLOATING",
-     "#6 × 5/8in (91070A252) through the MPPT foot into the 18mm ply cross-member — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)"),
+    ("Converter screw #6", None, "FLOATING",
+     "#6 × 5/8in (91070A252) through the fan converter's ear into its 18mm ply cross-member — ply is not in the structural-member list; tip inside the ply (asserted at FAN_XM_Z0)"),
+    ("MPPT foot screw #14", None, "FLOATING",
+     "#14 × 3/4in (90190A313) through the MPPT foot and its aluminum sheet into the 18mm ply cross-member — ply is not in the structural-member list; tip inside the ply (MPPT_SCREW_BITE)"),
     ("screw #10 x 1in", None, "EDGE",
      "the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint"),
     ("Contactor screw M6", "Battery Contactor", "EDGE",
@@ -1386,19 +1388,21 @@ _RUN_NOT_A_PART = re.compile(r"\(ghost\)|turn arrow|handle swing \(|clearance ho
 _RUN_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|dowel)s?\b", re.I)
 _RUN_FITTING = re.compile(r"^(BV|SV|CV|3W|X1 one-way)\b|bulkhead", re.I)
 _RUN_END_MM = 25.0
-_IP65_CABLES = (r"^(Circuit [ABDF] (return|riser drop|feed|\()|Circuit [DF] fuse -> relay|Bonding wire|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line \(MPPT - |Contactor coil ground|Shore charger - lead"
+_IP65_CABLES = (r"^(Circuit [ABDF] (return|riser drop|feed|supply \(5026|\()|Circuit [DF] fuse -> relay|Bonding wire|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line \(MPPT - |Contactor coil ground|Shore charger - lead"
                 r"|5026 neg stud|\(\+\) busbar ->|Battery − cable|Main feed|Relay coil ground)")
 _IP65_GLANDS = {     # gland (generate_electrical_model.EP_GLANDS) -> the one cable that may pass through it
     "main feed": r"^Main feed", "battery -": r"^Battery − cable", "bond": r"^Bonding wire", "inverter +": r"^Cct E \+ feed \(8 AWG, \(\+\)", "inverter -": r"^Cct E - ",
     "C1": r"^Cct C1 feed", "C2": r"^Cct C2 feed", "pump feed in": r"^Cct C feed", "pump feed out": r"^Cct C feed", "shore -": r"^Shore charger -",
     "coil ground": r"^Contactor coil ground", "charge -": r"^Charge line \(MPPT - ", "relay ground": r"^Relay coil ground",
-    "A +": r"^Circuit A (\(|\+|riser)", "B +": r"^Circuit B (\(|\+)", **{f"{c} -": rf"^Circuit {c} return" for c in "ABDF"}, **{f"{c} relay": rf"^Circuit {c} fuse" for c in "DF"}}
+    "A +": r"^Circuit A supply \(5026", "B +": r"^Circuit B supply \(5026", **{f"{c} -": rf"^Circuit {c} return" for c in "ABDF"}, **{f"{c} relay": rf"^Circuit {c} fuse" for c in "DF"}}
 _STUD_CABLES = (     # (cable, the stud it ends on)
     (r"^Battery \+ ", r"^Battery contactor stud"), (r"^Battery \+ link", r"^Main fuse holder stud"), (r"^(Battery \+ cable|Main feed)", r"^Main Disconnect .* stud"),
     (r"^(Cct C feed|Cct C[12] )", r"^Master pump switch .* stud"), (r"^Cct E \+ ", r"^Inverter disconnect .* stud"), (r"^PV feed", r"^PV Array Disconnect .* stud"),
     (r"^(Bonding wire|Charge line|Battery − cable|Cct E - |5026 neg stud)", r"^Busbar \(-\) stud"), (r"^(Main feed|Charge line|Cct E \+ |\(\+\) busbar)", r"^Busbar \(\+\) stud"))
 _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     *((cable, rf"^IP65 cable gland \S+ (nut )?\({re.escape(own)}\)", "thru", "through its own gland in the fuse box") for own, cable in _IP65_GLANDS.items()),
+    (r"^Solar charger ground wire", r"^MPPT Controller", "end", "ends on the ground screw at the charger's left foot (the charger is drawn as a plain block)"),
+    (r"^(Charge line \(MPPT|PV-? feed)", r"^MPPT terminal cover", "thru", "through the terminal cover's own cable entries"),
     (_IP65_CABLES, r"^IP65 enclosure", "end", "enters through its own gland and lands on the 5026 or a busbar inside"),
     (r"", r"^5026 (ring|output) terminal", "end", "crimped into its ring terminal, on its own screw"),
     (r"", r"^Lug: ", "end", "crimped into its lug"),
@@ -1602,7 +1606,7 @@ _PART_CONTACTS = [   # (part, part, reason): meant to touch or pass through
     (r"^Axle Pin", r"^Wheel ", "the axle in its wheel"),
     (r"^Zip Tie", r"^(Arm Tube|Feed Hose|Zip Tie)", "pulled tight round the hose and tube; the ties each side of the pole joint touch"),
     (r"^Pole Handle", r"^(Feed Hose|Telescoping Pole)", "the pole ends in the handle, and the feed hose starts there"),
-    (r"^MPPT cross-member", r"^Plywood side lip", "seated in its rebate"),
+    (r"^(MPPT|Fan converter) cross-member", r"^Plywood side lip", "seated in its rebate"),
     (r"^(Lash ring|End-wall D-ring|IBC .* cage top rail)", r"^IBC tote strap", "the strap through its ring or over the cage"),
     (r"^Cable Trunking", r"^IBC tote strap", "drawing only: the flat webbing's corner stands 18mm above the cage it lies on"),
     (r"^Guide bracket", r"^Guide pin", "the pin in its bore"),
@@ -1978,10 +1982,12 @@ _PLY_NOT_OBSTACLE = ("container", "end wall", "side wall", "pinhole wall", "door
                      "exclusion", "(movement ", "flex jumper",
                      "cargo door leaf")   # the ghosted ISO door leaves are swung open by a DC (closed at its local pose)
 _PLY_SANCTIONED = [   # (solid pattern, ply pattern, reason) — triaged, by design
-    (re.compile(r"^MPPT cross-member"), re.compile(r"^Plywood side lip"),
-     "the MPPT cross-member is housed 9mm into a rebate in each side lip; the rebate is not modeled"),
-    (re.compile(r"^Plywood side lip"), re.compile(r"^MPPT cross-member"),
-     "the MPPT cross-member is housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^(MPPT|Fan converter) cross-member"), re.compile(r"^Plywood side lip"),
+     "each cross-member is housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Plywood side lip"), re.compile(r"^(MPPT|Fan converter) cross-member"),
+     "each cross-member is housed 9mm into a rebate in each side lip; the rebate is not modeled"),
+    (re.compile(r"^Fan [AB] switch body"), re.compile(r"^EP access panel"),
+     "the switch body sits in the fascia's fan switch window, behind its steel plate"),
     (re.compile(r"^Interior E-stop contact body"), re.compile(r"^EP access panel"),
      "the contact body sits in the fascia's routed E-stop window, behind its steel mounting plate"),
     (re.compile(r"^(Master pump switch|Main Disconnect|Inverter disconnect|PV Array Disconnect).* body"), re.compile(r"^EP access panel"),

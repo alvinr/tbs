@@ -29,7 +29,7 @@ from tbs_title_block import title_block
 from tbs_drawing import mirror_view, draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet)
-from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, SAFE_XS, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
+from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, SAFE_XS, FAN_DRAW_W, FAN_SUPPLY_V, FAN_FRAME_W, FAN_FRAME_H
 from tbs_constants import AC_BOX, AC_BOX_SCREW_PITCH, PH_FNO, PP_BLANK_HOLE, PP_INLET_BODY, PP_INLET_COVER, PP_INLET_HOLE, PP_INLET_SCREWS  # noqa: E402
 from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L  # noqa: E402
 WL_TRAY_N, WL_CORR_N = len(WHITE_LED_TRAY_X), len(WHITE_LED_CORR_YD)
@@ -307,10 +307,10 @@ def draw_sheet1():
     # ── CIRCUITS — right column ───────────────────────────────────────────────
     circuits = [
         # letter, name, fuse, wire, load, note, color
-        ("A", f"VENTILATION FAN\nEXHAUST  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
-         f"Sealed end wall (X={fmt_mm(C_LEN)})  |  above X1, in corridor  |  Yd={fmt_mm(FAN_A_YD)}", C_ALUM),
-        ("B", f"VENTILATION FAN\nINTAKE  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
-         f"Cargo door panel (X=0)  |  low position  |  Yd={fmt_mm(FAN_B_YD)}", C_ALUM),
+        ("A", f"VENTILATION FAN\nEXHAUST  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",  "10A",  "12 AWG", f"{FAN_DRAW_W:g}W",
+         f"Sealed end wall (X={fmt_mm(C_LEN)})  |  Yd={fmt_mm(FAN_A_YD)}  |  its own {FAN_SUPPLY_V}V converter, 10A output fuse and switch", C_ALUM),
+        ("B", f"VENTILATION FAN\nINTAKE  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",   "10A",  "12 AWG", f"{FAN_DRAW_W:g}W",
+         f"Cargo door panel (X=0)  |  Yd={fmt_mm(FAN_B_YD)}  |  its own {FAN_SUPPLY_V}V converter, 10A output fuse and switch", C_ALUM),
         ("C1", "WATER PUMPS\n(corridor)",       "15A", "14 AWG", f"{PUMP_DRAW_W}W",
          f"P-01/02/03/05, corridor panel (Yd={CORRIDOR_YD_NEAR}–{fmt_mm(CORRIDOR_YD_FAR)})  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),
         ("C2", "TRAY-DRAIN PUMP\n(P-04)",       "10A", "14 AWG", f"{PUMP_DRAW_W}W",
@@ -946,9 +946,9 @@ def draw_sheet2():
         ("BAT",   C_BATT,    "BATTERY BANK (BAT)",
          f"1×100Ah LiFePO4 12V (std; busbar wired for a 2nd pack)  |  Pinhole wall face, X={fmt_mm(BA_X)}"),
         ("A",     C_ALUM,    "EXHAUST FAN — Cct A",
-         f"Orion OD172SAP axial  |  5A / 12 AWG / {FAN_DRAW_W:g}W  |  Sealed end wall (X={fmt_mm(C_LEN)}), above X1  |  Yd={fmt_mm(FAN_A_YD)}"),
+         f"Orion OD172SAP axial  |  10A / 12 AWG / {FAN_DRAW_W:g}W  |  Sealed end wall (X={fmt_mm(C_LEN)}), above X1  |  Yd={fmt_mm(FAN_A_YD)}"),
         ("B",     C_ALUM,    "INTAKE FAN — Cct B",
-         f"Orion OD172SAP axial  |  5A / 12 AWG / {FAN_DRAW_W:g}W  |  Cargo door panel (X=0), low  |  Yd={fmt_mm(FAN_B_YD)}"),
+         f"Orion OD172SAP axial  |  10A / 12 AWG / {FAN_DRAW_W:g}W  |  Cargo door panel (X=0), low  |  Yd={fmt_mm(FAN_B_YD)}"),
         ("C1/C2", C_PUMP,    "PUMPS — Cct C1 + C2",
          f"P-01/02/03/05 corridor (C1, 15A/14 AWG) + P-04 tray drain (C2, 10A/14 AWG)  |  12V DC  |  2-pole master switch"),
         ("D",     "#FFD700", "SAFELIGHT — Cct D",
@@ -1114,7 +1114,7 @@ def draw_sheet3():
     from tbs_constants import (
         C_LEN as TBS_C_LEN, C_HGT as TBS_C_HGT,
         PH_X as TBS_PH_X, PH_H, PH_D,
-        EP_X, EP_W, EP_H_LO, EP_H_HI,
+        EP_X, EP_W, EP_H_LO, EP_LIP_TOP_R,
         BA_X, BA_W, BA_H_LO, BA_H_HI, BA_STACK_TOP,
         EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z,
         CORRIDOR_YD_NEAR, CORRIDOR_W,
@@ -1275,7 +1275,7 @@ def draw_sheet3():
             fontsize=5.5, color="white", fontweight="bold", zorder=7)
     _ac = em.wire_points("120V")
     ax.plot([wx(q[0]) for q in _ac], [q[2] for q in _ac], color="#E8884A", lw=1.8, zorder=7)
-    ax.text(wx(_ac[-1][0]) - 25, PWR_PANEL_Z - 20, "120V AC cable\n→ cooler outlet", ha="right", va="top", fontsize=5.5, color="#E8884A", zorder=7)
+    ax.text(wx(_ac[-1][0]) + 25, PWR_PANEL_Z - 20, "120V AC cable\n→ cooler outlet", ha="left", va="top", fontsize=5.5, color="#E8884A", zorder=7)
 
     # ── Where circuits leave the trunk to cross the ceiling (into the page): A → Fan A, C1 → the corridor block ──
     for x_off, txt, col in ((em.LOADS["A"][0], "Cct A ⊗ across the ceiling\nto Fan A (end wall)", em.CCT["A"][0]),
@@ -1329,7 +1329,7 @@ def draw_sheet3():
            fs=6.5, color=C_EVAP)
 
     # ── Electrical panel (wall-mounted) ───────────────────────────────────────
-    wall_equip(EP_X, EP_H_LO, EP_H_HI, EP_W,
+    wall_equip(EP_X, EP_H_LO, EP_LIP_TOP_R, EP_W,
                "ELECTRICAL\nPANEL (EP)", "MPPT + fuse block", C_ELEC)
 
     # ── Battery bank (wall-mounted) ───────────────────────────────────────────
@@ -1475,8 +1475,8 @@ def draw_sheet3():
     ep_dim_x = wx(EP_X + EP_W) - 60  # chained just left of the EP (mirrored), clear of the battery below it
     draw_dim_v(ax, ep_dim_x, OY, (EP_H_LO),
                f"{fmt_mm(EP_H_LO)}", fs=6.5)
-    draw_dim_v(ax, ep_dim_x, (EP_H_LO), (EP_H_HI),
-               f"{fmt_mm(EP_H_HI - EP_H_LO)}", fs=6.5)
+    draw_dim_v(ax, ep_dim_x, (EP_H_LO), (EP_LIP_TOP_R),
+               f"{fmt_mm(EP_LIP_TOP_R - EP_H_LO)}", fs=6.5)
 
     # Battery height dimensions — dim line to the left of BAT (mirrored)
     ba_x_l = wx(BA_X)  # right edge in drawing (mirrored)
@@ -1519,7 +1519,7 @@ def draw_sheet3():
 
     key_items = [
         (C_PIPE,    "CABLE TRUNKING",    f"40×25mm PVC  |  On the near top side rail  |  Z={fmt_mm(CEIL_TRUNK_Z0)}–{fmt_mm(CEIL_TRUNK_Z1)}  |  Detail A"),
-        (C_ELEC,    "ELECTRICAL PANEL",  f"EP  |  X={EP_X}–{EP_X+EP_W}  |  Z={EP_H_LO}–{fmt_mm(EP_H_HI)}"),
+        (C_ELEC,    "ELECTRICAL PANEL",  f"EP  |  X={EP_X}–{EP_X+EP_W}  |  Z={EP_H_LO}–{fmt_mm(EP_LIP_TOP_R)}"),
         (C_BATT,    "BATTERY BANK",      f"BAT  |  X={BA_X}–{BA_X+BA_W}  |  Z={BA_H_LO}–{fmt_mm(BA_STACK_TOP)} (2 stacked)"),
         ("#F5C8A0", "WATER PUMPS",   f"Cct C1/C2  |  P-01/02/03/05 corridor (C1, Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_NEAR + CORRIDOR_W}) + P-04 tray drain (C2, filter skid)"),
         (C_EVAP,    "DUCT PENETRATION",  f"Cct E  |  {fmt_dia(EVAP_DUCT_D)}mm at X={EVAP_DUCT_X}, Z={fmt_mm(EVAP_DUCT_Z)}  |  Evap cooler external"),
@@ -1763,16 +1763,18 @@ def draw_sheet5():
     in world X, then mirrored (_mirror_panel) so it reads as the operator sees it from inside. Component sizes/positions read from tbs_constants (same as the 3D).
     """
     from tbs_constants import (EP_STUDS, EP_LIP_SCREW_Z, EP_CLIP_L, EP_XM_CLIP_Z, BA_SHELF_SIDE, BA_SHELF_BACK, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD)
-    from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS
+    from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS, MPPT_Z, MPPT_XC, MPPT_PLATE, MPPT_COVER, SMS14_HEAD_D
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
+    from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, FAN_CONV_H, FAN_CONV_TAPE_D, FAN_CONV_LED, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_L, FAN_HOLD_W,
+                               FAN_SUPPLY_V, FAN_SW_AT, FAN_SW_DX, FAN_SW_PLATE_H, FAN_SW_PLATE_W, FAN_XM_CLIP_Z, FAN_XM_CUT_X, FAN_XM_H, FAN_XM_Z0, TOGGLE_BUSH_D)
     import calculate_energy_budget as _eb
-    from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H, FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT, BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, INVERTER_X, INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, CONTACTOR_W, CONTACTOR_H, CONTACTOR_BLOCK, BA_SHELF_FUSE_SLOT, IP65_SCREWS, IP65_WASHER_N, M6006_HOLE_D, M6006_SCREW_P, MRBF_POST_IN, MRBF_STUD_IN, EP_FASCIA_SCREW_Z, EQPANEL_T, SKID_BLOCK_SCREW_L, WS8_HEAD_D, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER
+    from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_HI, EP_COL_W, EP_X, MPPT_W, MPPT_H, FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT, BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, INVERTER_X, INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, CONTACTOR_W, CONTACTOR_H, CONTACTOR_BLOCK, BA_SHELF_FUSE_SLOT, IP65_SCREWS, IP65_WASHER_N, M6006_HOLE_D, M6006_SCREW_P, MRBF_POST_IN, MRBF_STUD_IN, EP_FASCIA_SCREW_Z, EQPANEL_T, SKID_BLOCK_SCREW_L, WS8_HEAD_D, BUSBAR_SCREW_L_POS, BUSBAR_POS_SPACER
     import generate_electrical_model as em
     R = mpatches.Rectangle
     # letter, circuit name, fuse, wire, load, color (= 3D model CCT color)
     CIRCUITS5 = [
-        ("A", "Vent fan — exhaust",  "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#C0392B"),
-        ("B", "Vent fan — intake",   "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#E67E22"),
+        ("A", "Vent fan — exhaust",  "10A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#C0392B"),
+        ("B", "Vent fan — intake",   "10A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#E67E22"),
         ("C1", "Corridor pumps",     "15A", "14 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C1),
         ("C2", "Tray-drain P-04",    "10A", "14 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C2),
         ("D", "Safelight",           "5A",  "12 AWG", f"{SAFELIGHT_W} W",   "#8E44AD"),
@@ -1791,14 +1793,30 @@ def draw_sheet5():
     ax.axis("off")
     LCX = -60                     # right edge of the left callout column (leaders tip here; text extends left)
 
-    eh0, eh1 = EP_H_LO, EP_H_HI                          # 1150, 1560 (reach re-lay)
+    eh1, top5 = EP_H_HI, EP_LIP_TOP_R                    # top of the solar charger · top of the panel
     # ── Panel outline — plywood backboard, dimensioned ──
     ax.add_patch(FancyBboxPatch((0, BA_H_LO - 12), EP_COL_W, (eh1 + 12) - (BA_H_LO - 12), boxstyle="round,pad=2",
                                 fc="#F4F6F8", ec=C_OUT, lw=1.8, zorder=2))
-    ax.text(EP_COL_W / 2, eh1 + 95, "EP PANEL — FRONT ELEVATION\n(reach-optimized · plywood backboard)",
+    ax.text(EP_COL_W / 2, top5 + 95, "EP PANEL — FRONT ELEVATION\n(reach-optimized · plywood backboard)",
             ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=TITLE_COL)
-    draw_dim_v(ax, -48, BA_H_LO, eh1, f"{fmt_mm(eh1 - BA_H_LO)}", right=False)   # left of the panel: the callouts sit right of it
+    draw_dim_v(ax, -48, BA_H_LO - 12, top5, f"{fmt_mm(top5 - BA_H_LO + 12)}", right=False)   # left of the panel: the callouts sit right of it
     draw_dim_h(ax, 0, EP_COL_W, BA_H_LO - 45, f"{fmt_mm(EP_COL_W)}", above=False)
+
+    # ── Above the backboard: both side lips run on, with the fans' converters on their own cross-member between them ──
+    ax.add_patch(R((em.EP_PLY_X0 - EP_X, eh1 + 12), EQPANEL_T, EP_LIP_TOP_L - eh1 - 12, fc="#D9B77E", ec=C_OUT, lw=0.8, zorder=2))
+    ax.add_patch(R((em.EP_PLY_X1 - EQPANEL_T - EP_X, eh1 + 12), EQPANEL_T, top5 - eh1 - 12, fc="#D9B77E", ec=C_OUT, lw=0.8, zorder=2))
+    _x0, _x1, _xc = em.EP_PLY_X0 + EQPANEL_T / 2 - EP_X, em.EP_PLY_X1 - EQPANEL_T / 2 - EP_X, FAN_XM_CUT_X - EP_X
+    ax.add_patch(mpatches.Polygon([(_x0, FAN_XM_Z0), (_x1, FAN_XM_Z0), (_x1, FAN_XM_Z0 + FAN_XM_H), (_xc, FAN_XM_Z0 + FAN_XM_H), (_xc, EP_LIP_TOP_L), (_x0, EP_LIP_TOP_L)], fc="#EFE0C2", ec=C_OUT, lw=0.9, zorder=3.9))
+    for c in "AB":
+        _cx = FAN_CONV_X[c] - EP_X
+        ax.add_patch(R((_cx, FAN_CONV_Z), FAN_CONV_W, FAN_CONV_H, fc="#2E6DB4", ec=C_OUT, lw=0.9, zorder=7.2))
+        ax.text(_cx + FAN_CONV_W / 2, FAN_CONV_Z + FAN_CONV_H * 0.62, f"FAN {c}\n12→{FAN_SUPPLY_V:g}V", ha="center", va="center", fontsize=4.4, color="white", fontweight="bold", zorder=7.4)
+        ax.add_patch(mpatches.Circle((_cx + FAN_CONV_LED[0], FAN_CONV_Z + FAN_CONV_LED[1]), FAN_CONV_TAPE_D / 2, fc="#202020", ec="none", zorder=7.4))
+        ax.add_patch(R((FAN_HOLD_AT[c][0] - EP_X - FAN_HOLD_W / 2, FAN_HOLD_AT[c][2]), FAN_HOLD_W, FAN_HOLD_L, fc="#222222", ec=C_OUT, lw=0.6, zorder=7.5))
+        ax.add_patch(mpatches.Circle((FAN_SW_AT[0] - EP_X + (FAN_SW_DX if c == "A" else -FAN_SW_DX), FAN_SW_AT[1]), TOGGLE_BUSH_D / 2, fc="#C0202A", ec=C_OUT, lw=0.5, zorder=6.2))
+    ax.add_patch(R((FAN_SW_AT[0] - EP_X - FAN_SW_PLATE_W / 2, FAN_SW_AT[1] - FAN_SW_PLATE_H / 2), FAN_SW_PLATE_W, FAN_SW_PLATE_H, fc="#B0B0B8", ec=C_OUT, lw=0.8, zorder=5))
+    leader(ax, FAN_CONV_X["B"] - EP_X + FAN_CONV_LED[0], FAN_CONV_Z + FAN_CONV_LED[1], LCX, FAN_CONV_Z + 70, f"Fan converters A and B (Orion-Tr 12/12-9, set to {FAN_SUPPLY_V:g}V)\nand a 10A output fuse each, on their own cross-member;\nblack tape over their green lights", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, FAN_SW_AT[0] - EP_X - FAN_SW_PLATE_W / 2 + 4, FAN_SW_AT[1] - 5, LCX, FAN_SW_AT[1] - 95, "Switches FAN A and FAN B", fs=5.6, color=C_DIM, ha="right")
 
     # ── Battery stack (bottom-left, set-and-forget): pack 1 on the pad, optional pack 2 on a ply shelf ──
     _bx = BA_X - EP_X
@@ -1918,13 +1936,20 @@ def draw_sheet5():
         wire(c + " -", color="#202020", lw=0.6, ls=(0, (3, 1)))
     for c in "DF":
         wire(c + " feed", color=ccol[c], lw=1.0)
+    for c in "AB":                                        # converter → output fuse → riser
+        for k in (" fuse +", " out"):
+            wire(c + k, color=ccol[c], lw=1.0)
+        for k in (" in -", " link", " out -"):
+            wire(c + k, color="#202020", lw=0.8)
+    wire("fan switches", lw=0.8, zorder=4.8)
+    wire("fan B switch", lw=0.8, zorder=4.8)
     for c in ("shore +", "shore -", "5026 -", "5026 +", "charge +", "charge link", "fuse feed", "control", "coil ground", "charge -", "bond", "relay ground"):
         wire(c)
     ax.add_patch(R((em.INV_FUSE_X0 + ox, em.INV_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # Cct E: 5005 below the fascia, 6006 on it
     _m6006(em.INV_DISC_CX + ox, em.INV_DISC_CZ)
     for c in ("inverter +", "inverter link", "inverter out", "inverter -"):
         wire(c, color="#202020" if c.endswith("-") else ccol["E"], lw=1.1, zorder=4.8)
-    leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, 900, "Cct E: 6006 disconnect (3rd in the row)\n+ 40A 5005 ANL below the fascia → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, em.INV_DISC_CZ - 125, "Cct E: 6006 disconnect (3rd in the row)\n+ 40A 5005 ANL below the fascia → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
     ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS\nD·F", ha="center", va="center", fontsize=4.0,
             color="white", fontweight="bold", zorder=7.7)
@@ -1954,19 +1979,20 @@ def draw_sheet5():
     leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + 10, LCX, 500, "60A charge fuse, Blue Sea 5005 (MPPT →\nbattery side of the contactor)", fs=5.6, color=C_DIM, ha="right")
 
     # ── MPPT (top of the reachable stack — was ~1970) ──
-    mz = eh1 - MPPT_H                                     # 1460
+    mz = MPPT_Z
+    ax.add_patch(R((MPPT_PLATE[0] + ox, MPPT_PLATE[1]), *MPPT_PLATE[2:], fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=3.9))
     ax.add_patch(R((15, mz), MPPT_W, MPPT_H, fc="#3A5BA0", ec=C_OUT, lw=1.1, zorder=4))
+    ax.add_patch(R((MPPT_XC - MPPT_COVER[0] / 2 + ox, mz - MPPT_COVER[1]), MPPT_COVER[0], MPPT_COVER[1], fc="#2A2A2E", ec=C_OUT, lw=0.8, zorder=4))
     ax.text(15 + MPPT_W / 2 + 50, mz + MPPT_H / 2, "MPPT\n100/50\n(display)",   # off the C1 riser that crosses its face
             ha="center", va="center", fontsize=5.4, fontweight="bold", color="white", zorder=5)
-    varrow(ax, 60, eh1 + 30, mz + MPPT_H, col=C_GND)
-    ax.text(60, eh1 + 36, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
+    ax.text(next(q[0] for q in em.wire_points("PV + in")[::-1] if q[2] > top5) + ox, top5 + 8, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
 
     # ── ceiling-circuit wall riser: out the IP65 box-top glands, back across the box top, up a 40×25 PVC trunk
     # ── Cable riser: on the wall (behind the MPPT, hidden) to the ceiling trunk ──
     _rx0, _rz0 = EP_RISER_X - EP_X - EP_RISER_W / 2, EP_RISER_JOG_Z + 10
-    ax.add_patch(R((_rx0, _rz0), EP_RISER_W, eh1 + 60 - _rz0, fc="#E8E8E8", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=2.5))
-    varrow(ax, _rx0 + EP_RISER_W / 2, eh1 + 40, eh1 + 85, col=C_OUT, lw=1.0)
-    ax.text(_rx0 + EP_RISER_W + 8, eh1 + 78, "40×25 PVC riser trunk\n→ Cct A, B, C, D, F", ha="left", va="center",
+    ax.add_patch(R((_rx0, _rz0), EP_RISER_W, top5 + 20 - _rz0, fc="#E8E8E8", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=2.5))
+    varrow(ax, _rx0 + EP_RISER_W / 2, top5 + 22, top5 + 60, col=C_OUT, lw=1.0)
+    ax.text(_rx0 + EP_RISER_W + 8, top5 + 62, "40×25 PVC riser trunk\n→ Cct A, B, C, D, F", ha="left", va="center",
             fontsize=4.4, color=C_DIM, zorder=6, bbox=dict(fc="white", ec="none", pad=0.5))
 
     # ── backboard → wall: weld-stud positions (behind the gear) ──
@@ -1980,8 +2006,8 @@ def draw_sheet5():
         ax.add_patch(R((_bx - 2, zc - BA_STRAP_W / 2), BA_PACK_W + 4, BA_STRAP_W, fc="#2F5D8A", ec=C_OUT, lw=0.6, zorder=5.5))
         ax.add_patch(R((_bx + BA_PACK_W / 2 - 22, zc - BA_STRAP_W / 2 - 3), 44, BA_STRAP_W + 6, fc="#B0B0B8", ec=C_OUT, lw=0.6, zorder=5.6))
     leader(ax, _bx + 5, BA_STRAP_Z[1], LCX, 590, "1in cam-buckle strap round each pack", fs=5.6, color="#2F5D8A", ha="right")
-    for sx_, sz_ in INV_SCREWS + MPPT_SCREWS:
-        ax.add_patch(Circle((sx_ + ox, sz_), M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=9))
+    for sx_, sz_, r_ in [(*q, M5_WASHER_OD / 2) for q in INV_SCREWS] + [(*q, SMS14_HEAD_D / 2) for q in MPPT_SCREWS]:
+        ax.add_patch(Circle((sx_ + ox, sz_), r_, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=9))
 
     # ── feed one-line ──
     for c, lw in (("battery +", 2.2), ("contactor out", 2.2), ("main feed", 2.2)):   # battery + post fuse → contactor → main disconnect → (+) busbar
@@ -1990,14 +2016,14 @@ def draw_sheet5():
     for c in ("C1", "C2", "C2 out", "pump feed"):          # fuses C1/C2 → master switch → up through the box to the riser
         wire(c, color=C_CCT_C2 if c.startswith("C2") else C_CCT_C1, lw=1.2, zorder=4.9)
     for c in ("120V", "shore AC", "estop trip", "estop link", "PV + in", "PV + out", "PV -"):
-        q = [(x + ox, z) for x, _, z in em.wire_points(c) if z < eh1 + 60]
+        q = [(x + ox, z) for x, _, z in em.wire_points(c) if z < top5 + 20]
         ax.plot(*zip(*q), color=em.EP_WIRES[c][4], lw=0.9, zorder=3.6, ls=(0, (6, 2)))
-    ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, eh1 + 62, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
+    ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, top5 + 46, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
 
     # ── Fuse schedule table (right, same mm coordinate space) ──
     tx = EP_COL_W + 640                                  # right of the callout column
-    th = eh1 - 50                                        # header Z
-    ax.text(tx, eh1 + 80, "FUSE SCHEDULE", ha="left",
+    th = top5 - 50                                        # header Z
+    ax.text(tx, top5 + 80, "FUSE SCHEDULE", ha="left",
             va="bottom", fontsize=8.5, fontweight="bold", color=TITLE_COL)
     cols = [(tx + 55, "POS", "center"), (tx + 100, "CIRCUIT", "left"),
             (tx + 400, "FUSE", "center"), (tx + 540, "WIRE", "center"), (tx + 700, "LOAD", "center")]
@@ -2019,6 +2045,7 @@ def draw_sheet5():
     draw_notes(ax, [
         "NOTES",
         "· Feed: Battery (+) post fuse, 200A MRBF → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
+        f"· Circuits A/B: each fan runs from its own converter, set to {FAN_SUPPLY_V:g}V, with a 10A fuse before and after it; switches FAN A and FAN B sit in the fascia below switch 4.",
         "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
         "· 120V: the shore charger plugs into its own outlet box on the side lip; the inverter's whole 2ft cord plugs up into an inlet box on the other lip, open at the bottom. Four one-gang PVC boxes, 14/2 UF-B between them, ground on every device; the inlet's steel plate is piece 9 of Sheet 9.",
         "· Charge: the MPPT and the shore charger join the battery on the contactor's battery stud, each through its own fuse there, so switch 1 and the E-stops do not stop them. 6 AWG link and feed in a sleeve.",
@@ -2026,17 +2053,17 @@ def draw_sheet5():
         f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
         f"· Backboard on the wall's inner flats: {len(EP_STUDS)}× M6 × 30 CD weld studs (X{EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[0][0])}; X{EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[-1][0])}), {fmt_dia(WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
         f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
-        f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}, in the corners behind it at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
+        f"· Cross-members: 4 clips behind the MPPT's, at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}, and 3 behind the fan converters' (Z{FAN_XM_CLIP_Z['right'][0]} both sides, Z{FAN_XM_CLIP_Z['right'][1]} far side), 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
         f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. The switches sit in Ø{M6006_HOLE_D} holes, 4 #10 × 1in screws each on {M6006_SCREW_P}mm centers; pilot the holes.",
         f"· +X side lip: front edge cut back {fmt_mm(EQPANEL_T)} where the fascia laps it; Ø3mm pilots for its 4 screws. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
         f"· Battery shelf on two angles of the same stock: {fmt_mm(BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all.",
         f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(BA_STRAP_SLOTS[0][0])}–{fmt_num(BA_STRAP_SLOTS[0][1])} and X{fmt_num(BA_STRAP_SLOTS[1][0])}–{fmt_num(BA_STRAP_SLOTS[1][1])}, {fmt_mm(BA_STRAP_SLOT_H)} tall); {fmt_mm(BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
-        "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",
+        "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: 4 #14 × 3/4in through its slots and its 1/8in aluminum sheet into the cross-member; mark the holes from the unit.",
     ], tx, botline - 40, spacing=26, fs=6, wrap=66, width=760)
 
     _mirror_panel(ax, -20, EP_COL_W + 20)                 # operator's view: from inside, facing the board
     ax.set_xlim(-130, tx + 830)
-    ax.set_ylim(-60, 1720)   # headroom below the panel (bottom at BA_H_LO-12=148) for the title block
+    ax.set_ylim(-60, top5 + 170)   # headroom below the panel (bottom at BA_H_LO-12=148) for the title block
 
     title_block(ax, "SHEET 5 OF 9",
                 drawing_title="MAIN PANEL — LAYOUT",
@@ -2656,8 +2683,8 @@ def draw_sheet7():
     txt(BUS_X0 + 6, BUS_Y + 20, "BLUE SEA 5026 FUSE BLOCK  (+ bus)", fs=6.4, ha="left", w="bold")
     txt(BUS_X1, NEG_Y - 20, "NEGATIVE BUS  (− return)", fs=6.4, ha="right")
     circuits = [
-        ("A", "5A", "12", "EXHAUST\nFAN", "M"),
-        ("B", "5A", "12", "INTAKE\nFAN", "M"),
+        ("A", "10A", "12", "EXHAUST\nFAN", "FAN"),
+        ("B", "10A", "12", "INTAKE\nFAN", "FAN"),
         ("C1", "15A", "14", "CORRIDOR\nPUMPS\n(S-03/05 on\ndrain pumps)", "M"),
         ("C2", "10A", "14", "TRAY\nDRAIN\nP-04", "M"),
         ("D", "5A", "12", "SAFELIGHT", "L"),
@@ -2672,10 +2699,16 @@ def draw_sheet7():
         if kind == "L":                                     # lighting: relay-switched — the pull switch drives the relay coil
             wire([(x, 1038), (x, 892)]); contactor(x, 870, label=f"K{c}"); wire([(x, 848), (x, 640)])
             txt(x + 8, 826, "relay —\npull sw\n→ coil", fs=4.6, ha="left", va="top", c="#666")
+        elif kind == "FAN":                                 # its own converter, switched on its on/off terminals, then its output fuse
+            wire([(x, 1038), (x, 930)]); wire([(x, 890), (x, 860)]); fuse(x, 834, "10A"); wire([(x, 808), (x, 640)])
+            box(x, 910, 84, 40, "DC-DC", f"{FAN_SUPPLY_V}V", fc="#EBF5FB", fs=5.6)
+            wire([(x + 6, 930), (x + 6, 962)], lw=0.9); wire([(x + 30, 930), (x + 30, 962)], lw=0.9)      # the on/off terminals' own switch
+            dot(x + 6, 962); dot(x + 30, 962); wire([(x + 6, 962), (x + 24, 978)], lw=1.4)
+            txt(x + 38, 970, "switch", fs=4.6, ha="left", c="#666")
         else:
             wire([(x, 1038), (x, 640)])
-        txt(x + 16, 950, f"{awg} AWG", fs=5.2, ha="left", c="#666")
-        if kind == "M":
+        txt(x + 16, 1006, f"{awg} AWG", fs=5.2, ha="left", c="#666")
+        if kind in ("M", "FAN"):
             motor(x, 640); nb = 613
         elif kind == "L":
             lamp(x, 640); nb = 613

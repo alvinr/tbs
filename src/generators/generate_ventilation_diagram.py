@@ -33,7 +33,7 @@ from tbs_constants import (
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, LBL_BG, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
 from tbs_constants import C_WID, FAN_B_H, FAN_B_YD, FAN_A_MARGIN, SWING_LOCK_DEG, cone_left
-from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
+from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_CFM, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -195,7 +195,7 @@ def draw_sheet1():
             style="italic", zorder=3)
 
     # ── EXHAUST FAN A (left end wall — far / IBC end, compact axial panel fan, high position) ──
-    # Both fans are identical: Orion OD172SAP-12HB, 172 × 150 × 51mm.
+    # Both fans are identical: Orion OD172SAP-12HHB, 172 × 150 × 51mm.
     # Same part, same mounting flange, same baffle duct — simplified procurement.
     PF_T  = 4      # fan body thickness, sheet mm (51mm real, schematic)
     R_PF  = 9.5    # fan impeller radius (Ø144.5 venturi real, schematic)
@@ -242,7 +242,7 @@ def draw_sheet1():
                 xytext=(pf_a_x0 + PF_T + 16.25, FA_Y),
                 arrowprops=dict(arrowstyle="-|>", color="#D32F2F", lw=1.2, alpha=0.6), zorder=6)
 
-    _leader(ax, FA_X, FA_Y - R_PF, FA_X + 35, FA_Y - 55, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 12 AWG / {FAN_DRAW_W:g}W / 230 CFM", fs=7.5)
+    _leader(ax, FA_X, FA_Y - R_PF, FA_X + 35, FA_Y - 55, f"Cct A  |  Orion OD172SAP-12HHB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 10A / 12 AWG / {FAN_DRAW_W:g}W / {FAN_CFM} CFM", fs=7.5)
     _leader(ax, FA_X, FA_Y - R_PF, FA_X + 30, FA_Y - 25, f"HIGH POSITION\n{fmt_mm(FAN_A_H)} AFF", fs=7.5)
 
     # ── INTAKE FAN B (right end wall — cargo door panel, identical compact axial panel fan, low position)
@@ -289,7 +289,7 @@ def draw_sheet1():
                 xytext=(pf_x0 - 1.25, FB_Y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=1.2, alpha=0.6), zorder=6)
 
-    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 50, FB_Y + 55, f"Cct B  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 12 AWG (16 AWG swing flex) / {FAN_DRAW_W:g}W / 230 CFM\n{fmt_mm(round(cone_left(FAN_B_YD) - DUCT_DEPTH - FAN_BODY_D))} clear of the cone at Yd {fmt_mm(FAN_B_YD)}", fs=7.5)
+    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 50, FB_Y + 55, f"Cct B  |  Orion OD172SAP-12HHB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 10A / 12 AWG (16 AWG swing flex) / {FAN_DRAW_W:g}W / {FAN_CFM} CFM\n{fmt_mm(round(cone_left(FAN_B_YD) - DUCT_DEPTH - FAN_BODY_D))} clear of the cone at Yd {fmt_mm(FAN_B_YD)}", fs=7.5)
     _leader(ax, FB_X, FB_Y + R_PF, FB_X - 30, FB_Y + 25, f"LOW POSITION\n{fmt_mm(FAN_B_H)} AFF", fs=7.5)
 
     # ── EVAP COOLER (ground-placed outside, pinhole wall at X=EVAP_DUCT_X=1000mm) ──
@@ -646,7 +646,7 @@ def draw_sheet2():
             ha="left", va="center", fontsize=7.5, color=C_PIPE, zorder=10)
 
     ax.text(FB + PF_BD + 25, FCZ + FAN_FRAME_W / 2 + 10,
-            f"AXIAL FAN — Orion OD172SAP-12HB, {FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · Cct A/B · {FAN_DRAW_W:g}W · 230 CFM\n"
+            f"AXIAL FAN — Orion OD172SAP-12HHB, {FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · Cct A/B · {FAN_DRAW_W:g}W · {FAN_CFM} CFM\n"
             f"· Fan A (exhaust, this sheet): L-bracket wraps the hole edge + Tek screws\n· Fan B: plywood panel via tee-nuts (SHEET 3)",
             ha="left", va="bottom", fontsize=8.0, fontweight="bold", color=C_OUT, zorder=10)
 
@@ -706,7 +706,7 @@ def draw_sheet2():
     # ── Notes ─────────────────────────────────────────────────────────────────
     draw_notes(ax, [
         "NOTES",
-        f"1. FAN A — Orion OD172SAP-12HB AXIAL FAN ({FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)})  ·  wall-mounted (this sheet)",
+        f"1. FAN A — Orion OD172SAP-12HHB AXIAL FAN ({FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)})  ·  wall-mounted (this sheet)",
         "Fan A (exhaust, far end wall) fixes to the steel wall with an L-bracket wrapping the hole edge + Tek self-drilling screws.",
         "2. Fan B (intake, cargo-door panel) uses the SAME fan body, a shorter baffle duct and a DIFFERENT fixing — see SHEET 3.",
         f"3. Total depth from wall:  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}; Fan B's duct is {fmt_mm(FAN_B_DUCT_DEPTH)} (SHEET 3)",
@@ -871,7 +871,7 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 130, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
+    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 130, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HHB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
 
     # ── Airflow (intake): outside → louvre → band opening → baffle S-path → fan → into container ──
     pc = C_CL

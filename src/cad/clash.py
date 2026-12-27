@@ -73,6 +73,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^BV-05 -> BV-06 .*stripe$", r"^BV-05 -> BV-06 \(up the pinhole wall\)$", "the brown marking on the blue pipe"),
     (r"^BV-05 -> BV-06", r"^Spray-bar supply hose", "the hose starts in the outlet of the riser's top elbow"),
     (r"^Circuit [AB] ", r"^Cable (riser )?[Tt]runking", "carried inside the trunking, which is drawn solid"),
+    (r"^(Charge line \(MPPT|PV-? feed)", r"^MPPT terminal cover", "through the terminal cover's own cable entries"),
     (r"^Cct C return, pump feed cable breakout", r"^Cct C feed", "the return is a core of the feed's own cable and leaves it here"),
 ]
 MERGE = "fixed on tidy-up, comes with the merge"

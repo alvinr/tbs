@@ -1551,3 +1551,17 @@ lt_cage_bot_mm:
   constant: LT_CAGE_BOT
   unit: mm
   owner: build-checkpoints.md
+
+# INJECTION-ONLY — the fans' switches and converters on the electrical panel, heights above the walkway deck.
+fan_switch_reach_mm:
+  constant: FAN_SW_REACH
+  unit: mm
+  owner: electrical-report.md
+fan_converter_reach_m:
+  constant: FAN_CONV_REACH
+  unit: m
+  owner: electrical-report.md
+mppt_foot_t_mm:
+  constant: MPPT_FOOT_T
+  unit: mm
+  owner: electrical-report.md

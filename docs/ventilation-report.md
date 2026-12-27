@@ -51,12 +51,14 @@ Longitudinal section showing the cross-flow ventilation path: Fan B intake at th
 
 | Parameter | Specification |
 |-----------|---------|
-| Fan | Orion OD172SAP-12HB, 12V DC, 172×150×51mm (6in frame) — [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) |
-| Airflow per fan |  230 CFM free air |
-| Power draw (each) |  23.0W (1.90A at 12V), no speed control |
-| Max static pressure | 0.77in H₂O |
-| Circuit fuse | 5A |
-| Cost  | ~<!-- BEGIN costing:vent-fans -->$234<!-- END costing:vent-fans --> |
+| Fan | Orion OD172SAP-12HHB, 12V DC (rated 10–13.2V), 172×150×51mm (6in frame) — [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) |
+| Airflow per fan | 290 CFM free air; both fans working through their ducts: 150–169 CFM, estimated (§7) |
+| Power draw (each) | 50.4W (4.20A at 12V), no speed control; <!-- BEGIN energy:fan-w -->57.9<!-- END energy:fan-w -->W on the 12V bus through its converter |
+| Max static pressure | 0.95in H₂O |
+| Noise (each) | 56 dBA |
+| Supply | One Victron Orion-Tr 12/12-9 converter per fan, set to 12.8V (§8) |
+| Fuses | 10A at the fuse block, 10A after the converter |
+| Cost  | ~<!-- BEGIN costing:vent-fans -->$186<!-- END costing:vent-fans --> |
 
 ### 4.1 Fan Positions
 
@@ -65,7 +67,7 @@ Longitudinal section showing the cross-flow ventilation path: Fan B intake at th
 | Fan B (intake) | Hinged panel, near corner zone by the pinhole wall | Baffle duct + fan on the interior face of the panel's 18mm plywood band (§4.3) | Fresh air intake — draws cooler air near floor level |
 | Fan A (exhaust) | Sealed end wall, in the plumbing corridor above the X-port recess box | Baffle duct + fan on the interior face of the wall penetration (§4.2) | Exhaust warm, humid air during processing and drying |
 
-Both fans are 12V DC **Orion OD172SAP-12HB axial fans** (172×150×51mm). Each sits at the inner mouth of its baffle duct, <!-- BEGIN fact:fan_a_duct_mm -->300<!-- END fact:fan_a_duct_mm -->mm deep for Fan A and <!-- BEGIN fact:fan_b_duct_mm -->225<!-- END fact:fan_b_duct_mm -->mm for Fan B, so duct and fan project into the container (Sheet 2); only the louvre is outside. Cross-flow ventilation runs diagonally: **low intake at the cargo door end → high exhaust at the sealed end** — fresh air enters near the floor, sweeps the working volume, and warm air discharges high.
+Both fans are 12V DC **Orion OD172SAP-12HHB axial fans** (172×150×51mm). Each sits at the inner mouth of its baffle duct, <!-- BEGIN fact:fan_a_duct_mm -->300<!-- END fact:fan_a_duct_mm -->mm deep for Fan A and <!-- BEGIN fact:fan_b_duct_mm -->225<!-- END fact:fan_b_duct_mm -->mm for Fan B, so duct and fan project into the container (Sheet 2); only the louvre is outside. Cross-flow ventilation runs diagonally: **low intake at the cargo door end → high exhaust at the sealed end** — fresh air enters near the floor, sweeps the working volume, and warm air discharges high.
 
 > **Why this layout:** The intake sits on the cargo door panel (low) and the exhaust on the sealed end wall (high). With the v1,000L direct-stack the totes reach Z=<!-- BEGIN fact:ibc_stack_height_mm -->2,333<!-- END fact:ibc_stack_height_mm -->mm against the end wall in both flanking columns, leaving only the **<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor** clear full-height. Fan A is therefore placed in that corridor — the only channel where its <!-- BEGIN fact:fan_a_duct_mm -->300<!-- END fact:fan_a_duct_mm -->mm baffle duct projects into clear space rather than into a tote — while preserving the diagonal low-in / high-out flow.
 
@@ -172,7 +174,7 @@ The shade canopy is the most effective single mitigation — it eliminates direc
 
 ## 7. Operating Modes
 
-The table sets the fan, cooler and shade duty for each phase of a session. The fans have no speed control, so they are either on or off. A cooling month is one whose average high is above 22°C (see [Daily Consumption §7](daily-consumption-report.md)); the switching steps are in [Operating Manual §1.6 and §5.1](operating-manual.md).
+The table sets the fan, cooler and shade duty for each phase of a session. The fans have no speed control, so they are either on or off. A cooling month is one whose average high is above 22°C (see [Daily Consumption §7](daily-consumption-report.md)); the switching steps are in [Operating Manual §1.6, §2.6, §4.1 and §5.2](operating-manual.md).
 
 | Mode | Intake (Fan B) | Exhaust (Fan A) | Evap cooler | Shade |
 |------|---------------|----------------|-------------|-------|
@@ -182,7 +184,7 @@ The table sets the fan, cooler and shade duty for each phase of a session. The f
 | Development / washing | ON | ON | ON in a cooling month | Erected |
 | Post-session ventilation | ON | ON | OFF | — |
 
-**Forced ventilation for darkroom chemistry:** Cyanotype chemistry uses ferric ammonium oxalate and potassium ferricyanide, which give off low-level fumes during mixing and application, so the fans run whenever chemistry is handled. Fan B (intake) and Fan A (exhaust) work in series, so the fresh-air exchange is their operating point on the [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) fan curve against both paths' losses (the baffle gaps, the 8in louvers and the fan bores). The **estimate is 128–144 CFM**, or **8.7–9.8 air changes per hour** in the container's ~25 m³ free-air volume: the low end takes each duct's two baffles as one Z-shaped bend, the high end as two separate openings ([ASHRAE fitting loss tables](https://xp20.ashrae.org/SupplementalFiles/PHVAC9/Fitting_Loss_Coefficients.pdf), fittings 3-10, 3-11 and 6-8). The louver and its mesh filter have no published loss, so theirs is assumed. The recommended rate for darkroom dilution ventilation is **≥10 air changes per hour**, 147 CFM here ([Kodak / darkroom-safety guidance](https://nontoxic-print.com/safety-of-darkroom-photography/), which also gives an equivalent **170 CFM** per processor), so the estimate falls just short of it, and the airflow is measured with both fans running before the first exposure ([Build Checkpoints §7](build-checkpoints.md#7-checkpoint-6-before-the-first-exposure)). The evaporative cooler brings in more outside air, but only in the months it runs (average high above 22°C), so it does not count toward this figure.
+**Forced ventilation for darkroom chemistry:** Cyanotype chemistry uses ferric ammonium oxalate and potassium ferricyanide, which give off low-level fumes during mixing and application, so the fans run whenever chemistry is handled. Fan B (intake) and Fan A (exhaust) work in series, so the fresh-air exchange is their operating point on the [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) fan curve against both paths' losses (the baffle gaps, the 8in louvers and the fan bores). The **estimate is 150–169 CFM**, or **10.2–11.5 air changes per hour** in the container's ~25 m³ free-air volume: the low end takes each duct's two baffles as one Z-shaped bend, the high end as two separate openings ([ASHRAE fitting loss tables](https://xp20.ashrae.org/SupplementalFiles/PHVAC9/Fitting_Loss_Coefficients.pdf), fittings 3-10, 3-11 and 6-8). The louver and its mesh filter have no published loss, so theirs is assumed. The recommended rate for darkroom dilution ventilation is **≥10 air changes per hour**, 147 CFM here ([Kodak / darkroom-safety guidance](https://nontoxic-print.com/safety-of-darkroom-photography/), which also gives an equivalent **170 CFM** per processor), so the estimate meets it with little to spare, and the airflow is measured with both fans running before the first exposure ([Build Checkpoints §7](build-checkpoints.md#7-checkpoint-6-before-the-first-exposure)). The evaporative cooler brings in more outside air, but only in the months it runs (average high above 22°C), so it does not count toward this figure.
 
 **Gases from the wash water:** the wash tray and the tote breathers can release hydrogen cyanide and ammonia into the container air. Both are expected at very low levels: Ware judges the hydrogen cyanide from oxalate cyanotype insignificant, and at the Brown buffer pH under 2% of the ammonium is free ammonia. The totes vent as they fill, during development, when the fans are already running. Neither gas has been measured in the container ([Chemistry and Toxicology §3.1, §3.4, §9](chemistry-toxicology-report.md)).
 
@@ -192,9 +194,11 @@ The table sets the fan, cooler and shade duty for each phase of a session. The f
 
 | Circuit | Device | Fuse | Wire gauge | Run length |
 |---------|--------|------|-----------|-----------|
-| A | Ventilation fan — exhaust (6", sealed end wall, corridor above X1) | 5A | 16 AWG | ~2.5m |
-| B | Ventilation fan — intake (6", panel-mounted, low) | 5A | 16 AWG | ~8m + flex connector |
+| A | Ventilation fan — exhaust (6", sealed end wall, corridor above X1) | 10A, and 10A after the converter | 12 AWG | ~2.5m |
+| B | Ventilation fan — intake (6", panel-mounted, low) | 10A, and 10A after the converter | 12 AWG, then 16 AWG coiled cord | ~8m + flex connector |
 | E | Evaporative cooler (inverter DC feed) | 40A | 8 AWG | ~1m |
+
+**Fan supply.** The fans are rated 10–13.2V ([datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf)), but the battery is charged at up to 14.6V. Each fan therefore runs from its own isolated converter, a Victron Orion-Tr 12/12-9, set to 12.8V before a fan is connected ([datasheet](https://www.victronenergy.com/upload/documents/Datasheet-Orion-Tr-DC-DC-converters-isolated-100-250-400W-EN.pdf)). One converter failing stops one fan, not both. A small switch on the converter's on/off terminals turns the fan on and off, and a 10A fuse on the output protects the thinner coiled cord: a shorted converter gives up to 32A. The wiring is in [Electrical Report §7.3](electrical-report.md#73-wiring-construction).
 
 All circuits originate from the Blue Sea 5026 fuse block in the main electrical enclosure. See [Electrical Report](electrical-report.md) §10 for full wiring specification.
 
@@ -224,7 +228,7 @@ Session checks are in [Operating Manual §1.6](operating-manual.md), transport p
 
 ## 11. Source References
 
-1. [Orion Fans OD172SAP-12HB datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) — 172×150×51mm 12V DC axial fan: airflow, static pressure, fan curve, current draw and mounting-hole pattern.
+1. [Orion Fans OD172SAP-12HHB datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) — 172×150×51mm 12V DC axial fan: airflow, static pressure, fan curve, current draw and mounting-hole pattern.
 2. [Hessaire MC18M](https://hessaire.com/mobile-cooling/1300-cfm-mobile-cooler) — 120V AC evaporative cooler (<!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM, <!-- BEGIN fact:evap_cooler_w_ac -->82<!-- END fact:evap_cooler_w_ac -->W) specifications. Driven by a [Victron Phoenix 12/375 GFCI inverter](https://www.victronenergy.com/inverters/phoenix-inverter-vedirect-250va-800va).
 3. [OSHA Heat Illness Prevention](https://www.osha.gov/heat-exposure) — Workplace heat exposure guidelines and permissible limits.
 4. [Electrical Report](electrical-report.md) — Circuit assignments (A, B, E), wiring specification, and fuse block layout.

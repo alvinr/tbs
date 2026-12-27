@@ -75,7 +75,7 @@ def sheet2():
     v.lead(b1, yc + 40, x + 146, y + 184, f"Baffle 1 —\n{fmt_mm(D.GAP)} gap\nnear side", ha="left")
     v.lead(b2, yc - 40, x + 60, y + 50, f"Baffle 2 —\n{fmt_mm(D.GAP)} gap\nfar side", ha="right")
     v.lead(X(q.u1) + 0.5, yc + 126, x + 30, top + 14, "Duct walls TURN OUT 90° into the mouth\nflange; the adapter plate butts it (Detail B)", ha="left")
-    v.lead(X(q.u2) - 30, yc + 82, L, y + 196, "AXIAL FAN\nOrion OD172SAP-12HB\n" + f"{t.FAN_FRAME_W}×{t.FAN_FRAME_H}×{fmt_mm(t.FAN_BODY_D)}\nCct A · {t.FAN_DRAW_W:g}W · 230 CFM", ha="right")
+    v.lead(X(q.u2) - 30, yc + 82, L, y + 196, "AXIAL FAN\nOrion OD172SAP-12HHB\n" + f"{t.FAN_FRAME_W}×{t.FAN_FRAME_H}×{fmt_mm(t.FAN_BODY_D)}\nCct A · {t.FAN_DRAW_W:g}W · {t.FAN_CFM} CFM", ha="right")
     v.lead(X(q.u3) + 6, yc - 40, L, y + 84, "12 AWG wiring → Cct A\n→ electrical panel\n(all inside container)", ha="right", color="#666666")
     v.lead(X(-10), yc + 215, x + 150, top + 14, "CONTAINER END WALL\ncorrugated steel, cut", ha="left")
     v.lead(X(2.5), yc + 128, R, y + 214, "WALL BRACKET (L-angle) + #12 drilling screws\n(Detail A)")
@@ -112,7 +112,7 @@ def sheet2():
     b.lead(X(q.u1) + 5, yc + D.CORNER, x + 96, y + 90, "4× M5×16 flat head\n(csk in the plate) + nyloc\nthrough both · same both fans", fs=6.2)
     b.lead(X(q.u1) + 0.4, yc + 107, x + 96, y + 62, "mouth flange, turned out\nof the 22 ga duct wall", fs=6.2)
     b.lead(X(q.u2 + 5), yc + 81, x - 8, y + 30, f"Fan → adapter plate:\n4× M4×8 pan head (zinc)\nthrough the fan's {fmt_mm(t.FAN_FLANGE_T)}\nfront flange, Ø4.3 holes on\nØ162, into M4 taps in the\nplate (tip flush)", ha="right", fs=6.2)
-    s.notes(["NOTES", f"1. FAN A — Orion OD172SAP-12HB AXIAL FAN ({t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)}), exhaust, wall-mounted at the far end wall (this sheet). It fixes to the steel wall with a bracket wrapping the hole edge + self-drilling screws.",
+    s.notes(["NOTES", f"1. FAN A — Orion OD172SAP-12HHB AXIAL FAN ({t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)}), exhaust, wall-mounted at the far end wall (this sheet). It fixes to the steel wall with a bracket wrapping the hole edge + self-drilling screws.",
              "2. Fan B (intake, cargo-door panel) uses the SAME fan body, a shorter baffle duct and a DIFFERENT fixing: plywood panel via tee-nuts — see SHEET 3; the airflow is reversed there.",
              f"3. Total depth in front of the wall: {fmt_mm(t.DUCT_DEPTH)} baffle duct + {fmt_mm(t.FAN_BODY_D)} fan = {fmt_mm(t.DUCT_DEPTH + t.FAN_BODY_D)}, plus the {fmt_in(D.LEG_T)} leg and the {fmt_in(t.FAN_ADAPTER_T)} plate. Fan B's duct is {fmt_mm(t.FAN_B_DUCT_DEPTH)} deep (Sheet 3).",
              f"4. Shadow margins: Fan A → +{fmt_mm(t.FAN_A_MARGIN)} clear of the image-plane right edge · Fan B → +{fmt_mm(t.FAN_B_MARGIN)} clear of the cone left edge at its Yd.",
@@ -150,7 +150,7 @@ def sheet3():
     v.text((b1 + b2) / 2, yc - 30, "BAFFLE DUCT\nFLAT BLACK\n(light-tight\nS-path)", color="#707070", fs=6.4, bg=True, style="italic")
     v.lead(ply / 2, yc + 178, x + 40, y + 186, f"{fmt_mm(ply)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)")
     v.lead(-12, yc + 90, L, y + 178, "McMaster 5708N17 louver\n" + f"({fmt_num(t.LOUVRE_W)}mm × {fmt_stock(t.LOUVRE_H)}, mesh\nfilter behind the hoods) bolted on the\nbench to the adapter plate", ha="right")
-    v.lead(X(q.u2) + 25, yc + 82, R, y + 176, f"{t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)} AXIAL FAN\n(Orion OD172SAP-12HB) — Fan B\n(intake), INSIDE, on the adapter plate\nat the duct mouth (4× M4 into taps)\nSAME joint as Fan A · Cct B · {t.FAN_DRAW_W:g}W")
+    v.lead(X(q.u2) + 25, yc + 82, R, y + 176, f"{t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)} AXIAL FAN\n(Orion OD172SAP-12HHB) — Fan B\n(intake), INSIDE, on the adapter plate\nat the duct mouth (4× M4 into taps)\nSAME joint as Fan A · Cct B · {t.FAN_DRAW_W:g}W")
     v.lead(X(2.5), yc - 122, x + 58, y + 20, "duct MOUNTING FLANGE\n(on the ply interior face)")
     v.lead(-t.FAN_B_ADAPT_T - 3, yc - t.FAN_B_ADAPT_SCR_Y, L, y + 34, f"4× #14 × {fmt_in(t.FAN_B_ADAPT_SCR_L)} zinc rounded-head\nsheet-metal screw, plate corners\n({fmt_dia(t.SMS14_CLR_D)}) → ply — louver\nremovable from outside", ha="right")
     s.text(x - 60, y + 6, "EXTERIOR", fs=8, color=C_DIM, bold=True)
@@ -390,8 +390,8 @@ def sheet1():
     spec = f"{t.FAN_FRAME_W}×{t.FAN_FRAME_H}×{fmt_mm(t.FAN_BODY_D)}"
     clear = t.FAN_B_MARGIN
     X = lambda q: x + (q - x0) * k
-    v.lead(b.x(b.u3), bz + 60, X(1450), y + 30, f"FAN B — LOW POSITION, {fmt_mm(t.FAN_B_H)} AFF\nCct B  |  Orion OD172SAP-12HB axial fan\n{spec} · 5A / 12 AWG (16 AWG swing flex) / {t.FAN_DRAW_W:g}W / 230 CFM\n{fmt_mm(clear)} clear of the cone at Yd {fmt_mm(t.FAN_B_YD)}")
-    v.lead(a.x(a.u3) + 25, az - 78, X(4250), y + 104, f"FAN A — HIGH POSITION, {fmt_mm(t.FAN_A_H)} AFF\nCct A  |  Orion OD172SAP-12HB axial fan\n{spec} · 5A / 12 AWG / {t.FAN_DRAW_W:g}W / 230 CFM")
+    v.lead(b.x(b.u3), bz + 60, X(1450), y + 30, f"FAN B — LOW POSITION, {fmt_mm(t.FAN_B_H)} AFF\nCct B  |  Orion OD172SAP-12HHB axial fan\n{spec} · 10A / 12 AWG (16 AWG swing flex) / {t.FAN_DRAW_W:g}W / {t.FAN_CFM} CFM\n{fmt_mm(clear)} clear of the cone at Yd {fmt_mm(t.FAN_B_YD)}")
+    v.lead(a.x(a.u3) + 25, az - 78, X(4250), y + 104, f"FAN A — HIGH POSITION, {fmt_mm(t.FAN_A_H)} AFF\nCct A  |  Orion OD172SAP-12HHB axial fan\n{spec} · 10A / 12 AWG / {t.FAN_DRAW_W:g}W / {t.FAN_CFM} CFM")
     v.lead(b.x(D.U0 + b.depth / 2), bz - 100, X(420), y - 10, "BAFFLE DUCT, louver outside (Sheet 3)")
     v.lead(a.x(D.U0 + 150), az + 100, X(4500), y + 168, "BAFFLE DUCT, louver box outside (Sheet 2)")
     v.lead(cx + 110, D.IN_Z - 60, X(2180), y + 132, f"Light-safe baffled intake\n({fmt_dia(t.EVAP_DUCT_D)}, HIGH — Z={fmt_mm(t.EVAP_DUCT_Z)}; Sheet 5)")

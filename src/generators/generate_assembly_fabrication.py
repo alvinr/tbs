@@ -32,7 +32,7 @@ import os
 
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl_h, draw_cl_v, hatch_rect, fmt_mm, fmt_dia, fmt_stock
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, HP_CORNER_X0, HP_CORNER_ENV_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_LIP_TOP_R, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, HP_CORNER_X0, HP_CORNER_ENV_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
@@ -190,8 +190,8 @@ def sheet1():
 
     # ── PINHOLE WALL EQUIPMENT (flush on near long wall) ──────────────────────
     # Electrical panel
-    equip_blk(ax, EP_X, EP_H_LO, EP_W, EP_H_HI-EP_H_LO, C_ELEC, lw=0.8, zorder=4)
-    ax.text(EP_X+EP_W/2, (EP_H_LO+EP_H_HI)/2, "ELEC\nPANEL",
+    equip_blk(ax, EP_X, EP_H_LO, EP_W, EP_LIP_TOP_R-EP_H_LO, C_ELEC, lw=0.8, zorder=4)
+    ax.text(EP_X+EP_W/2, (EP_H_LO+EP_LIP_TOP_R)/2, "ELEC\nPANEL",
             ha="center", va="center", fontsize=FS_SM-2, color=C_OUT, zorder=5)
     # Battery bank
     equip_blk(ax, BA_X, BA_H_LO, BA_W, BA_H_HI-BA_H_LO, C_BATT, zorder=4)
@@ -270,7 +270,7 @@ def sheet1():
         (RAIL_X_L,                C_HGT-RAIL_OFF-200,    "2"),  # Rails (left)
         (RAIL_X_R,                RAIL_OFF+200,           "3"),  # Film plane mechanism
         (EVAP_DUCT_X - duct_r - CALL_R * 1.5, EVAP_DUCT_Z, "4"),  # Duct penetration
-        (EP_X - CALL_R * 1.5,     (EP_H_LO+EP_H_HI)/2,   "5"),  # Electrical
+        (EP_X - CALL_R * 1.5,     (EP_H_LO+EP_LIP_TOP_R)/2,   "5"),  # Electrical
         (DRUM_CX,                 DRUM_Z0+DRUM_H_ELV/2,  "6"),  # Drum + panel
         (IBC_COL_X+IBC_W/2,      IBC_H_STK_1000/2,            "7"),  # IBCs (4× 2×2 stack)
         (PUMP_X - CALL_R * 1.5,   (PUMP_H_LO+PUMP_H_HI)/2, "8"),  # Pump

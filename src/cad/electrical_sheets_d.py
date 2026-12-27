@@ -37,34 +37,38 @@ def fascia(s, x, y):
     v.dh(x0 + w, x0, y - 13, mm(w), ref=z0, above=False)
     cx, cz = D.ESTOP
     a, b = cx + t.ESTOP_WINDOW_W / 2, cx - t.ESTOP_WINDOW_W / 2
-    chain(v, [x0 + w, a, b], y - 5, z0, above=False)
+    f0, f1, g0, g1 = em.fan_switch_window()
+    chain(v, [x0 + w, a, b, f1, f0, x0], y - 5, z0, above=False)
     hz = em.EP_FASCIA_HOLES[0][1]
     v.dv(x - 8, z0, hz, mm(hz - z0), ref=x0 + w)
     v.dv(x - 18, z0, z0 + h, mm(h), ref=x0 + w)
     right = x + (w + 12) * k + 6
     v.dv(right, z0, cz - t.ESTOP_WINDOW_H / 2, mm(cz - t.ESTOP_WINDOW_H / 2 - z0), ref=(x0, b), right=True)
     v.dv(right, cz - t.ESTOP_WINDOW_H / 2, cz + t.ESTOP_WINDOW_H / 2, mm(t.ESTOP_WINDOW_H), ref=b, right=True)
-    WS.column(v, right + 14, [
+    for p, q in ((z0, g0), (g0, g1)):
+        v.dv(right + 11, p, q, mm(q - p), ref=(x0, f0), right=True, fs=5.8)
+    WS.column(v, right + 24, [
         (holes[-1] - 24, hz + 24, f"4× {fmt_dia(t.M6006_HOLE_D)} THRU, each with 4 pilot\nholes on {fmt_mm(t.M6006_SCREW_P)} centers\n(#10 × 1in screws)", C_OUT),
         (x0 + 20, t.EP_FASCIA_SCREW_Z[1], f"Ø3mm pilots in this edge, mid-ply,\n{' and '.join(fmt_mm(q - z0) for q in t.EP_FASCIA_SCREW_Z)} up; countersunk\n{fmt_dia(t.WS8_D + 0.3)} holes at the same heights,\n{fmt_mm(D.T18 / 2)} from the other edge", GREY)], fs=6)
 
 
 def lip(s, x, y):
-    k, z0 = 1 / 5, D.Z0
-    v = s.view(x, y, 150 * k, (em.EP_LIP_H + 10) * k, k, t.EP_FACE_YD - 10, z0 - 5, None, look="left")
-    s.title(x + 13, y + em.EP_LIP_H * k + 13, "FAR SIDE LIP (1:5)")
+    k, z0, tall = 1 / 6, D.Z0, t.EP_LIP_TOP_R - D.Z0
+    v = s.view(x, y, 150 * k, (tall + 10) * k, k, t.EP_FACE_YD - 10, z0 - 5, None, look="left")
+    s.title(x + 13, y + tall * k + 13, "FAR SIDE LIP (1:6)")
     v.see(["lip-r"], fasteners=False, mono=True)
     fr = t.EP_FACE_YD + em.EP_LIP_D
     f0, f1 = em.EP_FASCIA_Z0 - t.EP_FASCIA_CLR, em.EP_FASCIA_Z0 + em.EP_FASCIA_H + t.EP_FASCIA_CLR
     v.dh(t.EP_FACE_YD, fr, y - 6, mm(em.EP_LIP_D), ref=z0, above=False)
     n0, n1 = t.BV05_Z - em.EP_LIP_VALVE_NOTCH_HALF, t.BV05_Z + em.EP_LIP_VALVE_NOTCH_HALF
-    stops = [z0, n0, n1, f0, f1, D.XM_Z0, D.XM_Z0 + D.XM_H, z0 + em.EP_LIP_H]
+    stops = [z0, n0, n1, f0, f1, D.XM_Z0, D.XM_Z0 + D.XM_H, t.FAN_XM_Z0, t.EP_LIP_TOP_R]
     for a, b in zip(stops, stops[1:]):
         v.dv(x + 36, a, b, mm(b - a), ref=fr, right=True, fs=5.6)
-    v.dv(x - 6, z0, z0 + em.EP_LIP_H, mm(em.EP_LIP_H), ref=t.EP_FACE_YD)
+    v.dv(x - 6, z0, t.EP_LIP_TOP_R, mm(tall), ref=t.EP_FACE_YD)
     WS.column(v, x + 54, [
         (D.FACE - D.T18 - 4, f0 + 60, f"cut back {fmt_mm(D.T18)}\nwhere the\nfascia laps\nthis lip", PLYC),
         (fr - 10, n0 + (n1 - n0) / 5, f"{fmt_mm(em.EP_LIP_VALVE_NOTCH_D)} deep\nrelief (BV-05\nhandle)", PLYC),
+        (fr - 8, t.FAN_XM_Z0 + 20, "rebate for the\nfan converters'\ncross-member,\nsame depth\n(Sheet 11)", PLYC),
         (fr - 8, D.XM_Z0 + D.XM_H / 6, f"rebate {fmt_mm(D.REBATE)} deep,\nMPPT cross-\nmember", PLYC)], fs=6)
 
 

@@ -116,9 +116,9 @@ plumbing, the film-plane support, and the walkway.
 |---|------|-----------|:------:|
 | 4.1 | Mount the **external power panel box** (the flanged wall-penetration box — its **E-stop** device + **PV disconnect** are fitted in 4.2) | Phase 3 | ☐ |
 | 4.2 | Install the **interior electrical panel** (EP core + external links) + **E-stop** + **PV disconnect** + cabling + **batteries** | 4.1 | ☐ |
-| 4.3 | **Connect the Cct-C corridor wiring to the EP** (the corridor run was pre-installed to the pinhole wall in 1.4 — this closes the EP drop) and take **Fan A's Cct-A cable** (coiled above the riser in 1.5) down the riser to its fuse | 4.2 | ☐ |
+| 4.3 | **Connect the Cct-C corridor wiring to the EP** (the corridor run was pre-installed to the pinhole wall in 1.4 — this closes the EP drop) and take **Fan A's Cct-A cable** (coiled above the riser in 1.5) down the riser to its output fuse, at the top of the EP. **Before connecting the fan,** set its converter to 12.8V on a meter | 4.2 | ☐ |
 | 4.4 | **Hang the lights** | Phase 3 | ☐ |
-| 4.5 | Install **Fan B** + its **Cct-B wiring** + the **chem-prep shelf**; terminate the remaining circuit runs (Fan A + Cct-A were 1.5, pump Cct-C 1.4 + 4.3, lights 4.4) | 4.2, 4.3, 4.4 | ☐ |
+| 4.5 | Install **Fan B** + its **Cct-B wiring** (to its own output fuse at the top of the EP; set its converter to 12.8V on a meter first) + the **chem-prep shelf**; terminate the remaining circuit runs (Fan A + Cct-A were 1.5, pump Cct-C 1.4 + 4.3, lights 4.4) | 4.2, 4.3, 4.4 | ☐ |
 
 **Exit gate:** every circuit terminated, continuity + insulation tested, E-stops verified.
 

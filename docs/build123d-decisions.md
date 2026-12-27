@@ -87,7 +87,7 @@ Each has a before/after picture; the path is under *Details*.
 | 103 | Pump cable: drawn as one 4-core cable through sealed glands, but the parts list has only loose single wires | Buy one 4-core 14 AWG boat cable, and split it where the two pump circuits part | Y |
 | 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | Leave in to TODO to revisit - it may be there already |
 | 105 | Film rails, left side: the near thumb screw's knob sits 8mm from the wall bolt, no room for a gloved hand | Move the screw 25mm further from the wall, and make its side plate a plain rectangle | Y (2026-12-26) |
-| 106 | Both fans: rated 10 to 13.2V, but the battery is charged at up to 14.6V; the airflow estimate is also just under 10 air changes per hour | A 12V converter in each fan's circuit, and the faster 12HHB fan | |
+| 106 | Both fans: rated 10 to 13.2V, but the battery is charged at up to 14.6V; the airflow estimate is also just under 10 air changes per hour | A 12V converter in each fan's circuit, and the faster 12HHB fan | 106 can proceed (2026-12-26). On the place: "yes, put the converters and switched on the same panel, make 200mm taller. Think about switch location as access by out regular human (1.8m tall) withou a stool. If that means relocating the switches lower, then do that." (2026-12-26). On the panel with the solar charger raised: "Third. View looks Good." (2026-12-26) |
 
 ### Adopting build123d
 
@@ -1538,7 +1538,16 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 
   There is no solenoid valve and no water level sensor in the parts list.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/106-fan-supply.png`
-- **Now:** nothing changed, except that the ventilation report gives the airflow as an estimate.
+- **Your answers:** (a), the 12HHB fans at 12.8V. The separate wall board is dropped: the converters go on the electrical panel, made 248mm taller, and the switches go where a 1.8m person reaches them from the deck. This replaces **Space**, **Switches** and **Fan wires** above.
+- **Now:** built, in both 3D models, on the drawings (Electrical Sheets 1, 2, 3, 5, 7 and 10, and a new Sheet 11 for this part) and in the reports, the manual, the costs and the energy table.
+    - Converters: side by side on their own plywood cross-member at the top of the panel, 110mm above the solar charger. Terminals and voltage screws 1.57m above the deck: set once with a meter, from a step if you need one.
+    - Switches: FAN A and FAN B on a small steel plate in the fascia below switch 4, 0.845m above the deck and 71mm to the side of the E-stop's plate.
+    - Solar charger, 40mm higher. Checking the room above it, I read [Victron's manual](https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/en/installation.html): 100mm of free air above and below (it had about 70mm below), a surface that can't burn (it was on plywood), and guarded terminals (they were bare). Now it has 100mm below and 110mm above, a 1/8in aluminum sheet behind it from a left-over, Victron's own terminal cover, and a green wire to the container.
+    - Its terminals were drawn wrong, the solar wires going in through its back. They are now in one row underneath, as on the real unit, with the wires rerouted.
+    - Fuses: 10A before and after each converter. The second ones sit between the converters.
+    - Black tape goes over each converter's green light. The maker doesn't say whether it goes out with the switch.
+- **What I measured:** the film touches nothing in 341 positions. The nearest it comes to the new top part is 157mm, to the raised solar charger with its cover 128mm, and to the fan switches 175mm, all with the film flat and fully forward. The swinging panel passes 976mm away. The plywood still fits on 5 sheets. The panel gains about 3.2kg.
+- **Not proven, now on the build checkpoints:** whether Victron accepts its charger above a sealed lithium battery, and where it measures the 100mm from (its cover hangs 37mm into that space); whether the #14 screws fit the charger's slots; the fans' starting current; that the small switches make good contact at the converter's tiny signal current; the converter's hole spacing, which I scaled from a photo.
 
 ## Errors found in today's drawings and models
 
@@ -1653,9 +1662,11 @@ The fixes belong on `tidy-up`.
 | E102 | `generate_walkway_model.py`; `walkway_def.py` | **Fixed with 97.** The grating's 32 hold-down clips were in the parts list and on the 2D sheets, but not in the 3D model of the whole container. The clash check could not see that 97's cover sat on four of them. The 28 that stay are drawn |
 | E103 | `generate_pinhole_water_panel.py`; `water_clips_def.py` | **One clip on the ACC-02 to BV-05 pipe hung in the air.** It was drawn at X2500 as a clip on the filter board, but the board starts at X2780. Moved to the same pipe's way down beside BV-05, at height 920mm, on a flat of the container wall with a welded stud. Fixed with 98 |
 | E104 | film Sheets E7 and F9; both 3D models | **Fixed with 105.** The near thumb screw's knob had no room for a hand beside the wall bolt |
-| E105 | Operating manual 1.6.1, 1.6.2 and 5.2.4; electrical report | **The fans have no switch.** The manual switches them on and off, but neither the parts list nor the drawings has a switch in circuit A or B. Goes with decision 106 |
+| E105 | Operating manual 1.6.1, 1.6.2 and 5.2.4; electrical report | **Fixed with 106.** The manual switched the fans on and off, but neither the parts list nor the drawings had a switch in circuit A or B |
 | E106 | Parts list; old 3D model; Electrical Sheets 1 and 7 | **Fixed with 99.** The 6 AWG cable for the charge line was not on the parts list. The contactor's own wires were drawn leaving at its top; they leave at the bottom. The 40A fuse block had no screws. Sheet 1's shore charger arrow pointed away from the battery; Sheet 7 gave the pumps 12 AWG (14) and the solar switch 50A (300A) |
 | E107 | Parts list `tee-half`; Water System Sheet 1; plumbing report §4.1 | **Fixed.** Ten ½in tees listed, five in the design: the old count of six plus the four 1in tees moved over when the 1in pipe went. Sheet 1 drew SV-02 on a branch (it sits in the line), left two tees unmarked, and still gave 1in pipe and 1 gal accumulators |
+| E108 | Operating manual | **Fixed with 106.** The ventilation report and the energy table have the fans off for the exposure, but the manual never switched them off before it or on again after |
+| E109 | Main panel, 3D models and Electrical Sheets 5 and 10 | **Fixed with 106.** The solar charger's solar wires were drawn going in through its back and its screw holes were guessed. The real terminals are in one row underneath, and the slots are 176 × 71.5mm apart |
 
 ## What is done
 

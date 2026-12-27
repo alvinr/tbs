@@ -257,7 +257,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 
 - [ ] 1.5.1 — Set the **solar panels** on south-facing ground or a roof rack, at 30° from horizontal.
 - [ ] 1.5.2 — Plug each **panel's MC4 leads** into its pair of MC4 bulkheads on the exterior power panel, with the cables on the pinhole side of the **cooler**: longest pair to the panel farthest from the power panel.
-- [ ] 1.5.3 — Check **fuses** A (exhaust fan) and B (intake fan) are seated.
+- [ ] 1.5.3 — Check **fuses** A (exhaust fan) and B (intake fan) are seated, 10A each, and each fan's second 10A fuse, between the two **fan converters** at the top of the electrical panel.
 - [ ] 1.5.4 — Check **fuses** C1 (corridor pumps) and C2 (tray-drain pump P-04) are seated.
 - [ ] 1.5.5 — Check **fuses** D (red safelight) and F (white light) are seated.
 - [ ] 1.5.6 — Check the **Circuit-E 40A ANL fuse** (below the EP fascia) is seated.
@@ -286,8 +286,8 @@ The container arrives in transport mode: panel swung in and held by the two wall
 > **Shore power:** plug the **GFCI on its short cord** into the site's outlet, press its TEST button (it must trip) and RESET, then run the outdoor extension cord from it to the shore inlet on the power panel (Victron IP65 charger). Never run an extension cord or generator into the wet interior. Leave it connected whenever available.
 
 ### 1.6 Ventilation and Cooling
-- [ ] 1.6.1 — Switch ON the **exhaust fan** (circuit A).
-- [ ] 1.6.2 — Switch ON the **intake fan** (circuit B).
+- [ ] 1.6.1 — Switch ON the **exhaust fan** at the **FAN A switch** (EP fascia, small plate below switch 4).
+- [ ] 1.6.2 — Switch ON the **intake fan** at the **FAN B switch** (same plate).
 - [ ] 1.6.3 — Hold a tissue at each duct stub: it should deflect.
 - [ ] 1.6.4 — Hot weather: switch ON the **evaporative cooler** (circuit E).
 - [ ] 1.6.5 — Run it at least **30 minutes before entry** when it is above 30°C outside.
@@ -311,9 +311,10 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.3 — Switch OFF the **white light** (circuit F).
 - [ ] 1.8.4 — Switch OFF the **safelight** (circuit D).
 - [ ] 1.8.5 — Stand still **5 minutes** for dark adaptation.
-- [ ] 1.8.6 — Inspect all seams, door perimeters and duct penetrations for light.
-- [ ] 1.8.7 — Seal any leaks with black silicone or gaffer tape.
-- [ ] 1.8.8 — Repeat the inspection.
+- [ ] 1.8.6 — Look at both **fan converters** (top of the electrical panel) with the fans running: no green light may show past the black tape. If it does, renew the tape.
+- [ ] 1.8.7 — Inspect all seams, door perimeters and duct penetrations for light.
+- [ ] 1.8.8 — Seal any leaks with black silicone or gaffer tape.
+- [ ] 1.8.9 — Repeat the inspection.
 
 **GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.31).
 
@@ -428,6 +429,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 - [ ] 2.6.1 — Check **fans A and B** are running (circuits A and B).
 - [ ] 2.6.2 — Wait **15–20 minutes** until the coat turns from glossy to matte.
 - [ ] 2.6.3 — Touch a corner with a gloved fingertip: nothing transfers.
+- [ ] 2.6.4 — Switch OFF **fans A and B** at their switches: they stay off for the exposure.
 
 > **Do not proceed with a wet coat.**
 
@@ -487,11 +489,12 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 ### 4.1 Entering and Removing the Muslin
 - [ ] 4.1.1 — Enter through the **drum**.
 - [ ] 4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
-- [ ] 4.1.3 — Put on gloves (the unwashed print carries sensitizer).
-- [ ] 4.1.4 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
-- [ ] 4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
-- [ ] 4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
-- [ ] 4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
+- [ ] 4.1.3 — Switch ON **fans A and B** at their switches.
+- [ ] 4.1.4 — Put on gloves (the unwashed print carries sensitizer).
+- [ ] 4.1.5 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
+- [ ] 4.1.6 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
+- [ ] 4.1.7 — Feed the muslin face-up through the **far muslin-drop slot**.
+- [ ] 4.1.8 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
 
 ### 4.2 Development in Water
 - [ ] 4.2.1 — Attach the **telescoping pole** to the arm tube.
@@ -632,7 +635,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.2.1 — Seal Part A and Part B in their dark bottles (they keep 6–8 weeks).
 - [ ] 5.2.2 — Switch OFF the **evaporative cooler** (circuit E).
 - [ ] 5.2.3 — Switch OFF the **master pump switch** (switch 4, circuit C).
-- [ ] 5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
+- [ ] 5.2.4 — Switch OFF **fans A and B** at their switches.
 - [ ] 5.2.5 — Switch OFF the **safelight** (circuit D).
 - [ ] 5.2.6 — Switch OFF the **white light** (circuit F).
 - [ ] 5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.

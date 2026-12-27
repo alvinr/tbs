@@ -3,9 +3,9 @@
   "1.5.14": "Push the contactor's knob in until it latches.",
   "1.5.2": "Plug each panel's MC4 leads into its pair of MC4 bulkheads on the exterior power panel, with the cables on the pinhole side of the cooler: longest pair to the panel farthest from the power panel.",
   "1.5.7": "Check both E-stops are released (turn the button to release it): the interior one below the fascia switch row, the exterior one on the power panel.",
-  "1.6.1": "Switch ON the exhaust fan (circuit A).",
-  "1.6.2": "Switch ON the intake fan (circuit B).",
-  "5.2.4": "Switch OFF the ventilation fans (circuits A and B)."
+  "1.6.1": "Switch ON the exhaust fan at the FAN A switch (EP fascia, small plate below switch 4).",
+  "1.6.2": "Switch ON the intake fan at the FAN B switch (same plate).",
+  "5.2.4": "Switch OFF fans A and B at their switches."
  },
  "docs/electrical-report.md": {
   "1.2.3": "Correct up to 50mm with timber sleepers under the corner castings.",

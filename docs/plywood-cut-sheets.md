@@ -43,7 +43,7 @@ continue its stock sheet's cutting order.
 | Sheets | Thickness | Grade | Parts |
 |---|---|---|---|
 | A–D | 18mm (23/32") | RTD Southern Yellow Pine exterior sheathing ([Home Depot 303564747](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747)) | corridor plumbing panel (rear board, spine, four pump-run side boards — each one sheet with its valve windows routed out), pump-mount shirt, pipe-clip standoff blocks, pinhole-wall backing, pull-out corner apron (fixed base, corner strips, lip battens), Fan-B mount band |
-| E | 18mm | UV-coated white hardwood, Swaner ([Home Depot 302874373](https://www.homedepot.com/p/302874373)) | chem-prep shelf board, the EP set (backboard, side lips — the shelf-side one a splash wall — fascia, MPPT cross-member, battery shelf), cooler stowage base |
+| E | 18mm | UV-coated white hardwood, Swaner ([Home Depot 302874373](https://www.homedepot.com/p/302874373)) | chem-prep shelf board, the EP set (backboard, side lips — the shelf-side one a splash wall — fascia, the MPPT and fan-converter cross-members, battery shelf), cooler stowage base |
 | | | **Total** | **5 sheets** |
 
 Sheets A–D are one SKU, so their parts nest together across subsystems. The pinhole-wall backing is

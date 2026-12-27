@@ -21,8 +21,8 @@ from tbs_constants import (  # noqa: E402
 # ── Circuit power ratings (watts) ─────────────────────────────────────────────
 # From electrical-report.md §3 Power Budget table
 
-FAN_EXHAUST_W   = FAN_DRAW_W   # Circuit A — exhaust fan, sealed end wall high (Orion OD172SAP-12HB); source: tbs_constants
-FAN_INTAKE_W    = FAN_DRAW_W   # Circuit B — intake fan, cargo door panel low (Orion OD172SAP-12HB)
+FAN_EXHAUST_W   = FAN_DRAW_W   # Circuit A — exhaust fan, sealed end wall high (Orion OD172SAP-12HHB, through its converter); source: tbs_constants
+FAN_INTAKE_W    = FAN_DRAW_W   # Circuit B — intake fan, cargo door panel low (Orion OD172SAP-12HHB, through its converter)
 PUMP_W          = PUMP_DRAW_W    # Circuit C — Shurflo 2088 datasheet peak current × 12V (one pump at a time); source: tbs_constants
 COOLER_W        = EVAP_COOLER_W_BUS   # Circuit E — Hessaire MC18MT AC draw ÷ the inverter efficiency, on the 12V bus
 

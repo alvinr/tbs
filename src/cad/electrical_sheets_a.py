@@ -116,7 +116,7 @@ def board():
     return [*parts, *D.fitted(em.power_core, em.battery, em.inverter, em.pv_disconnect, em.circuit_runs, em.conduit_clips)], J
 
 
-FUSES = (("A", "Vent fan, exhaust", "5A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "5A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "14 AWG", t.PUMP_DRAW_W),
+FUSES = (("A", "Vent fan, exhaust", "10A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "10A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "14 AWG", t.PUMP_DRAW_W),
          ("C2", "Tray-drain P-04", "10A", "14 AWG", t.PUMP_DRAW_W), ("D", "Safelight", "5A", "12 AWG", t.SAFELIGHT_W), ("E", "Evap cooler (inv.)", "40A", "8 AWG", t.EVAP_COOLER_W_BUS),
          ("F", "White LED strip ×4", "15A", "12 AWG", t.WHITE_LIGHT_W))
 BATTERY_FUSES = (("5005", "MPPT charge line", "60A", "6 AWG"), ("5045", "Shore charger", "20A", "factory"), ("5045", "Contactor supply", "10A", "its own"), ("5045", "E-stops", "2A", "14 AWG"))
@@ -129,33 +129,35 @@ def labels(v, big):
         for n, dx, what in ((1, t.EP_MAIN_DX, "MAIN DISC."), (2, t.PV_DISC_DX, "PV DISC."), (3, em.INV_DISC_CX - X, "CCT E"), (4, em.MSW_X - X, "PUMPS")):
             v.text(X + dx, t.EP_DISC_Z + 47, str(n), fs=8.4, bold=True, bg=True)
             v.text(X + dx, t.EP_DISC_Z - 45, what, fs=6.4, bold=True, color=RED, bg=True)
-    v.text(X + 15 + t.MPPT_W / 2, t.EP_H_HI - 40, "MPPT 100/50\n(display)", bold=True, bg=True, fs=6.4)
+    v.text(t.MPPT_XC, t.MPPT_Z + t.MPPT_H / 2, "MPPT 100/50\n(display)", bold=True, bg=True, fs=6.4)
     if not big:
+        v.text(t.FAN_SW_AT[0], t.FAN_SW_AT[1] - 45, "FAN A · FAN B", bold=True, bg=True, fs=5)
         for x, z, q in ((t.BA_X + t.BA_PACK_W / 2, t.BA_H_LO + 170, "BAT 1"), (t.BA_X + t.BA_PACK_W / 2, t.BA_STACK_Z2 + 165, "BAT 2\n(opt.)"),
                         (t.INVERTER_X + t.INVERTER_W / 2, t.INVERTER_Z + 110, "INVERTER\n12→120V\n(terminals up)"), (t.CONTACTOR_X + t.CONTACTOR_W / 2, t.EP_POST_Z + 66, "CONT."),
                         (t.SHORE_CHG_X + 48, t.SHORE_CHG_Z + 140, "SHORE\nCHARGER"),
                         (t.EP_X + 24, t.AC_CHARGER_AT[1], "120V\nOUT"), (t.EP_X + t.EP_COL_W - 41, t.AC_INVERTER_AT[1] + 38, "120V\nIN")):
             v.text(x, z, q, fs=6, bold=True, bg=True)
-        for x, z in t.INV_SCREWS + t.MPPT_SCREWS:
-            v.circle(x, z, t.M5_WASHER_OD / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=20)
+        for x, z, r in [(*q, t.M5_WASHER_OD / 2) for q in t.INV_SCREWS] + [(*q, t.SMS14_HEAD_D / 2) for q in t.MPPT_SCREWS]:
+            v.circle(x, z, r, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=20)
 
 
 def sheet5():
     parts, J = board()
-    s = Sheet(5, "MAIN PANEL — LAYOUT, FEED AND FUSE SCHEDULE", "ELEVATION + SECTION 1:5 · ENLARGED 1:2.2 · DETAILS 1:1", parts, J)
-    y, k = 66, 0.2
-    x = 58
+    s = Sheet(5, "MAIN PANEL — LAYOUT, FEED AND FUSE SCHEDULE", "ELEVATION + SECTION 1:6 · ENLARGED 1:2.2 · DETAILS 1:1", parts, J)
+    y, k, top = 66, 1 / 6, t.EP_LIP_TOP_R + 14
+    x, tall = 62, (top - D.Z0 + 14) / 6
     left = D.X1 + 12
-    v = s.view(x, y, 448 * k, 1450 * k, k, left, D.Z0 - 14, None, look="near")
-    s.title(x + 45, y + 312, "EP PANEL — FRONT ELEVATION (1:5)")
-    s.text(x + 45, y + 309, "from inside, facing the pinhole wall", fs=6.2, color=C_DIM, ha="center")
+    v = s.view(x, y, 448 * k, tall, k, left, D.Z0 - 14, None, look="near")
+    s.title(x + 37, y + 312, "EP PANEL — FRONT ELEVATION (1:6)")
+    s.text(x + 37, y + 309, "from inside, facing the pinhole wall", fs=6.2, color=C_DIM, ha="center")
     v.see()
     v.hidden("box", color="#4A6A86")
     v.hidden("Battery 2", color="#5A48B0")
     labels(v, False)
     L = x - 5
     WS.column(v, L, [
-        (t.EP_RISER_X, 1580, "40×25 PVC riser trunk,\nbehind the MPPT, then up\nthe wall → ceiling: Cct\nA, B, C, D, F", GREY),
+        (t.EP_RISER_X, top - 6, "40×25 PVC riser trunk,\nbehind the MPPT, then up\nthe wall → ceiling: Cct\nA, B, C, D, F", GREY),
+        (t.FAN_CONV_X["A"] + 70, t.FAN_CONV_Z + 20, "fan converters A and B and\ntheir 10A output fuses, on\ntheir own cross-member\n(Sheet 11)", GREY),
         (D.X1 - 5, 1300, "18mm side lip", PLYC),
         (D.ESTOP[0], D.ESTOP[1], "interior E-stop\non its steel plate", RED),
         (em.FUSE4_X0 + 90, em.FUSE4_Z0 + 25, "Blue Sea 5045: shore\n20A, contactor 10A,\nE-stops 2A", GREY),
@@ -165,20 +167,22 @@ def sheet5():
         (D.X1 - D.T18 / 2, t.EP_FASCIA_SCREW_Z[0], "fascia screws, #8 × 2in:\n2 here, 2 through the\nsplash wall", GREY),
         (2200, 668, "Cct E − return,\n8 AWG", "#127A66"),
         (*t.INV_SCREWS[3], "#6 × 5/8in screw +\nM5 washer, each foot", GREY)], ha="right", fs=6)
-    v.dv(x - 42, t.BA_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.BA_H_LO), ref=D.X1)
+    v.dv(x - 45, D.Z0, t.EP_LIP_TOP_R, fmt_mm(t.EP_LIP_TOP_R - D.Z0), ref=D.X1)
     v.dh(D.X0, D.X1, y - 13, f"{fmt_mm(D.X1 - D.X0)} BACKBOARD", ref=D.Z0, above=False)
     v.dh(t.EP_X, t.EP_X + t.EP_COL_W, y - 6, f"{fmt_mm(t.EP_COL_W)}", ref=D.Z0, above=False)
 
-    xs, cx = 166, D.ESTOP[0]
-    w = s.view(xs, y, 56, 1450 * k, k, -34, D.Z0 - 14, None, look="left")
-    s.title(xs + 28, y + 312, "SECTION (1:5)")
-    s.text(xs + 28, y + 309, f"X{fmt_num(cx)}, looking toward\nthe cargo doors", fs=6.2, color=C_DIM, ha="center", linespacing=1.1)
+    xs, cx = 156, D.ESTOP[0]
+    w = s.view(xs, y, 280 * k, tall, k, -34, D.Z0 - 14, None, look="left")
+    s.title(xs + 24, y + 312, "SECTION (1:6)")
+    s.text(xs + 24, y + 309, f"X{fmt_num(cx)}, looking toward\nthe cargo doors", fs=6.2, color=C_DIM, ha="center", linespacing=1.1)
     w.see(past=cx, depth=240, fasteners=False, faint=True)
     w.cut(cx, fasteners=False)
     w.dh(0, D.FACE, y - 6, fmt_mm(D.FACE), ref=D.Z0, above=False)
     w.dh(0, em.EP_SPLASH_D, y - 13, f"{fmt_mm(em.EP_SPLASH_D)} splash lip", ref=D.Z0, above=False)
-    r = xs + 52
+    r = xs + 46
     WS.column(w, r, [
+        (D.FACE + 20, t.FAN_CONV_Z + 60, "fan converter\nB beyond", GREY),
+        (D.FACE - 6, t.FAN_XM_Z0 + 20, "fan converter\ncross-member", PLYC),
         (D.FACE - 6, 1420, "MPPT cross-\nmember", PLYC),
         (t.IP65_ENCL_YD + t.IP65_ENCL_D, 1260, "IP65 box", GREY),
         (D.FACE - 6, 980, "fascia", PLYC),
@@ -208,7 +212,7 @@ def sheet5():
         (em.BUS_AT["+"][0], 1225, "+ / − busbars (2301 /\n2303), upright (Detail 1)", RED),
         (D.X1 - 30, 1130, "fascia, 18mm", PLYC)], ha="right", fs=6)
     WS.column(d, x2 + 206, [
-        (1860, 1520, "MPPT on the\ncross-member", GREY),
+        (1860, 1520, "MPPT on its\ncross-member; the\nWireBox-M covers\nits terminals", GREY),
         (em.EP_GLANDS["B +"][2], t.IP65_ENCL_Z0 + t.IP65_ENCL_H + 10, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top, one\nper cable (Sheet 10)", C_OUT),
         (em._FBLK_X0 + 4, 1240, f"Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots ({len(t.FUSEBLK_SLOT)} used) ·\n2× + stud", GREY),
         (em.FUSE_POS["C1"][0], 1166, f"C1·C2; {sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in\nthe floor (Sheet 10)", CC),
@@ -234,6 +238,7 @@ def sheet5():
     q.lead(108 + t.EP_FACE_YD, rz + 1, 425, 93, "#6 × 5/8in screw,\nM5 washer", fs=6)
     s.notes(["NOTES",
              "· Feed: 200A MRBF main fuse on the battery + post → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
+             f"· Circuits A/B: each fan runs from its own converter, set to {t.FAN_SUPPLY_V}V, with a 10A fuse before and after it; switches FAN A and FAN B sit in the fascia below switch 4 (Sheet 11).",
              "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
              "· Charge: the MPPT and the shore charger join the battery on the contactor's battery stud, each through its own fuse there (60A 5005, 20A in the 5045), so switch 1 and the E-stops do not stop them. The 6 AWG link from the stud to the 5005 and the feed on to the 5045 run in a sleeve.",
              "· E-stops: two push-to-make contacts side by side (Sheet 7), 14 AWG marine duplex. Label beside each button: battery fire: switch 2 off and shore cord out.",
@@ -241,12 +246,12 @@ def sheet5():
              "· 120V: the shore charger plugs into its own outlet box on the near side lip; the inverter's whole 2ft cord plugs up into an inlet box on the other lip, open at the bottom. 14/2 UF-B between the boxes, ground on every device.",
              f"· Backboard on the wall's inner flats: {len(t.EP_STUDS)}× M6 × 30 CD weld studs (X{t.EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[0][0])}; X{t.EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[-1][0])}), {fmt_dia(t.WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
              f"· Side lips: {len(t.EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(t.EP_LIP_SCREW_Z[0])} up at {fmt_mm(t.EP_LIP_SCREW_Z[1] - t.EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
-             f"· MPPT cross-member: 4 clips, 1 × 1 × 3/16in angle × {fmt_mm(t.EP_CLIP_L)}, in the corners behind it at Z{t.EP_XM_CLIP_Z[0]} and {t.EP_XM_CLIP_Z[1]}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
+             f"· Cross-members: {len(em.ep_clips())} clips behind the MPPT's, at Z{t.EP_XM_CLIP_Z[0]} and {t.EP_XM_CLIP_Z[1]}, and {len(em.fan_xm_clips())} behind the fan converters' (Z{t.FAN_XM_CLIP_Z['right'][0]} both sides, Z{t.FAN_XM_CLIP_Z['right'][1]} far side), 1 × 1 × 3/16in angle × {fmt_mm(t.EP_CLIP_L)}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
              f"· Battery shelf on two angles of the same stock: {fmt_mm(t.BA_SHELF_SIDE[1])} on the side lip, {fmt_mm(t.BA_SHELF_BACK[1])} on the backboard; #14 × 3/4in, 10 in all. The backboard is notched over the walkway cantilever's wall plate."],
             ["MOUNTING",
-             "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: the same screws into the cross-member; mark the holes from the unit.",
+             "· Inverter: 4 #6 × 5/8in + M5 washers into the backboard, 166 × 166mm centers. MPPT: 4 #14 × 3/4in through its slots and its aluminum sheet into the cross-member (Sheet 11); mark the holes from the unit.",
              f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads (Detail 1) through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
-             f"· The MPPT cross-member seats {fmt_mm(D.REBATE)} into each side lip; the fascia laps the far lip and butts against the splash wall on 4 #8 × 2in screws (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
+             f"· Both cross-members seat {fmt_mm(D.REBATE)} into each side lip; the fascia laps the far lip and butts against the splash wall on 4 #8 × 2in screws (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
              f"· 5005 fuse blocks: 2 #10 × 1in each, {fmt_mm(t.ANL_HOLE_P)} apart. 5045: 2 #8 × 1in, {fmt_mm(t.FUSE4_HOLES[1] - t.FUSE4_HOLES[0])} apart. Tie the 60A line's drop to the Cct E feed with cable ties.",
              f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",

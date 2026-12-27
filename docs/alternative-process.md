@@ -523,6 +523,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 - [ ] A2.6.1 — Check **fans A and B** are running (circuits A and B).
 - [ ] A2.6.2 — Wait **15–20 minutes** until the coat turns from glossy to matte.
 - [ ] A2.6.3 — Touch a corner with a gloved fingertip: nothing transfers.
+- [ ] A2.6.4 — Switch OFF **fans A and B** at their switches: they stay off for the exposure.
 
 > **Do not proceed with a wet coat.**
 <!-- END altproc:phase2 -->
@@ -540,11 +541,12 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 #### A4.1 Entering and Removing the Muslin
 - [ ] A4.1.1 — Enter through the **drum**.
 - [ ] A4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
-- [ ] A4.1.3 — Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆
-- [ ] A4.1.4 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
-- [ ] A4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
-- [ ] A4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
-- [ ] A4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
+- [ ] A4.1.3 — Switch ON **fans A and B** at their switches.
+- [ ] A4.1.4 — Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆
+- [ ] A4.1.5 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
+- [ ] A4.1.6 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
+- [ ] A4.1.7 — Feed the muslin face-up through the **far muslin-drop slot**.
+- [ ] A4.1.8 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
 
 #### A4.2 Development in Water
 - [ ] A4.2.1 — Attach the **telescoping pole** to the arm tube.
@@ -698,7 +700,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.1 — Seal Part A and Part B in their dark bottles, away from combustibles (§6.5). ◆
 - [ ] A5.2.2 — Switch OFF the **evaporative cooler** (circuit E).
 - [ ] A5.2.3 — Switch OFF the **master pump switch** (switch 4, circuit C).
-- [ ] A5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
+- [ ] A5.2.4 — Switch OFF **fans A and B** at their switches.
 - [ ] A5.2.5 — Switch OFF the **safelight** (circuit D).
 - [ ] A5.2.6 — Switch OFF the **white light** (circuit F).
 - [ ] A5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.

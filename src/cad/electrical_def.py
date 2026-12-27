@@ -25,9 +25,12 @@ Z1 = Z0 + em.EP_LIP_H
 FACE = t.EP_CTRL_FACE_YD                                     # front of the fascia and the cross-member
 XL, XR = X0 + T18 - REBATE, X1 - T18 + REBATE
 FAS_Z0, FAS_H = em.EP_FASCIA_Z0, em.EP_FASCIA_H
-XM_Z0, XM_H = t.EP_H_HI - em.EP_MPPT_XM_H, em.EP_MPPT_XM_H
+FXM_Z0, FXM_H = t.FAN_XM_Z0, t.FAN_XM_H                      # the fans' cross-member
+RHO.setdefault("5052", 2680)
+XM_Z0, XM_H = t.MPPT_XM_Z0, t.MPPT_XM_H
 ENC_X, ENC_T = t.EP_X + t.IP65_ENCL_X, em.IP65_SHEET_T
 ESTOP = (t.EP_X + t.EP_ESTOP_DX, t.EP_ESTOP_Z)
+TOGGLE_HOLE = 12.7                                           # 1/2in, the fans' toggles through their plate
 ESTOP_SCREW_IN, ESTOP_SCREW_HOLE = 5, 4                      # E-stop plate screws from its edges · their holes
 GLAND_WALL = 1                                               # gland hole, drawn this much inside its body all round: no size is published
 PLATE_HOLE = 5.5                                             # busbar screw holes in the enclosure's back plate
@@ -70,24 +73,32 @@ def panel():
     ply = "ep-backing-panel"
     fascia = K.box(em.EP_FASCIA_X0, FACE - T18, FAS_Z0, em.EP_FASCIA_W, T18, FAS_H)
     cross = K.box(XL, FACE - T18, XM_Z0, XR - XL, T18, XM_H)
+    fans = K.cut(K.box(XL, FACE - T18, FXM_Z0, XR - XL, T18, FXM_H), K.box(XL - 1, FACE - T18 - 1, t.EP_LIP_TOP_L, t.FAN_XM_CUT_X - XL + 1, T18 + 2, FXM_H))
     add("back", "EP plywood backing panel (18mm)", K.cut(K.box(X0, 0, Z0, X1 - X0, T18, Z1 - Z0),
         *(K.box(a, -1, Z0 - 1, b - a, T18 + 2, h - Z0 + 1) for a, b, _, h in em.ep_backing_notches()),
         *(K.box(a, -1, lo, b - a, T18 + 2, hi - lo) for a, b, lo, hi in em.ep_strap_slots()),
         *(K.box(t.BA_STRAP_SLOTS[0][0], -1, z - t.BA_STRAP_SLOT_H / 2, t.BA_STRAP_SLOTS[1][1] - t.BA_STRAP_SLOTS[0][0], t.BA_STRAP_GROOVE + 1, t.BA_STRAP_SLOT_H) for z in t.BA_STRAP_Z),
         *(K.rod((x, T18 - t.CONTACTOR_TIP_RELIEF, z), (0, 1, 0), 4, 2 * t.CONTACTOR_TIP_RELIEF) for x, z in t.CONTACTOR_HOLES)), ply)
-    for key, name, x, depth in (("lip-l", "Plywood side lip (left, 18mm, shelf splash wall)", X0, em.EP_SPLASH_D), ("lip-r", "Plywood side lip (right, 18mm)", X1 - T18, em.EP_LIP_D)):
-        over, board = [], K.box(x, T18, Z0, T18, depth, Z1 - Z0)
+    for key, name, x, depth, top in (("lip-l", "Plywood side lip (left, 18mm, shelf splash wall)", X0, em.EP_SPLASH_D, t.EP_LIP_TOP_L), ("lip-r", "Plywood side lip (right, 18mm)", X1 - T18, em.EP_LIP_D, t.EP_LIP_TOP_R)):
+        over, board = [], K.box(x, T18, Z0, T18, depth, top - Z0)
         if key == "lip-r":
             half, d = em.EP_LIP_VALVE_NOTCH_HALF, em.EP_LIP_VALVE_NOTCH_D
             over.append(K.box(x - 1, T18 + depth - d, t.BV05_Z - half, T18 + 2, d + 1, 2 * half))
             over.append(K.box(x - 1, FACE - T18, FAS_Z0 - t.EP_FASCIA_CLR, T18 + 2, T18 + 1, FAS_H + 2 * t.EP_FASCIA_CLR))
         else:
+            over += [K.box(x - 1, y0, Z1, T18 + 2, y1 - y0, top) for y0, y1 in ((T18 - 1, t.EP_TONGUE_YD), (FACE, T18 + depth + 1))]
             over += [K.box(x + T18 - t.BA_STRAP_GROOVE, T18 - 1, z - t.BA_STRAP_SLOT_H / 2, t.BA_STRAP_GROOVE + 1, depth + 2, t.BA_STRAP_SLOT_H) for z in t.BA_STRAP_Z]
-        add(key, name, K.cut(board, cross, *over), ply)
+        add(key, name, K.cut(board, cross, fans, *over), ply)
     cx, cz = ESTOP
+    sw0, sw1, sz0, sz1 = em.fan_switch_window()
     add("fascia", "EP access panel (18mm ply, between the EP sides)", K.cut(fascia, *yholes(FACE - T18, FACE, em.EP_FASCIA_HOLES),
-        K.box(cx - t.ESTOP_WINDOW_W / 2, FACE - T18 - 1, cz - t.ESTOP_WINDOW_H / 2, t.ESTOP_WINDOW_W, T18 + 2, t.ESTOP_WINDOW_H)), ply)
+        K.box(cx - t.ESTOP_WINDOW_W / 2, FACE - T18 - 1, cz - t.ESTOP_WINDOW_H / 2, t.ESTOP_WINDOW_W, T18 + 2, t.ESTOP_WINDOW_H),
+        K.box(sw0, FACE - T18 - 1, sz0, sw1 - sw0, T18 + 2, sz1 - sz0)), ply)
     add("cross", "MPPT cross-member (18mm ply, spans EP sides, rebated)", K.cut(cross, *yholes(FACE - T18, FACE, em.MPPT_XM_HOLES)), ply)
+    px, pz, pw, ph = t.MPPT_PLATE
+    add("mppt-plate", "MPPT aluminum sheet (1/8in)", K.cut(K.box(px, FACE, pz, pw, t.MPPT_PLATE_T, ph), *yholes(FACE, FACE + t.MPPT_PLATE_T, [(x, z, t.SMS14_CLR_D / 2) for x, z in t.MPPT_SCREWS])),
+        "fan-b-louvre-adapter", "#C8D8E8", "5052", alpha=1.0)
+    add("fan-cross", "Fan converter cross-member (18mm ply, spans EP sides, rebated)", fans, ply)
     sx0, sx1, sy0, sy1 = t.BA_SHELF_FUSE_SLOT
     add("shelf", "Battery shelf (18mm ply, carries pack 2)", K.cut(K.box(t.BA_X, T18, t.BA_STACK_Z2 - t.BA_SHELF_T, t.BA_PACK_W, t.BA_D, t.BA_SHELF_T),
         K.box(sx0, sy0, t.BA_STACK_Z2 - t.BA_SHELF_T - 1, sx1 - sx0, sy1 - sy0, t.BA_SHELF_T + 2)), ply, alpha=1.0)
@@ -138,6 +149,14 @@ def panel():
             J.append(Joint("E-stop plate screw", S6, "panel-apron-latch-screws", (cx + sx * (pw / 2 - ESTOP_SCREW_IN), FACE + pt, cz + sz * (ph / 2 - ESTOP_SCREW_IN)), (0, -1, 0),
                            ["estop"], pt, "fascia", CATALOG[S6]["L"] - pt, hole=ESTOP_SCREW_HOLE))
 
+    (fx, fz), fw, fh, ft = t.FAN_SW_AT, t.FAN_SW_PLATE_W, t.FAN_SW_PLATE_H, t.FAN_SW_PLATE_T
+    add("fan-plate", "Fan switch plate (3mm steel)", K.cut(K.box(fx - fw / 2, FACE, fz - fh / 2, fw, ft, fh), *yholes(FACE, FACE + ft, [(fx + s * t.FAN_SW_DX, fz, TOGGLE_HOLE / 2) for s in (-1, 1)])),
+        "power-panel-box", STEEL, "steel", alpha=1.0)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            J.append(Joint("Fan switch plate screw", S6, "panel-apron-latch-screws", (fx + sx * (fw / 2 - ESTOP_SCREW_IN), FACE + ft, fz + sz * (fh / 2 - ESTOP_SCREW_IN)), (0, -1, 0),
+                           ["fan-plate"], ft, "fascia", CATALOG[S6]["L"] - ft, hole=ESTOP_SCREW_HOLE))
+
     zs = em.RM_TOP + t.RELAY_TAB_L - t.RELAY_TAB_HOLE_IN
     for c, dx in zip(("F", "D"), t.RELAY_CX):
         x = em.RM_X0 + dx
@@ -147,9 +166,13 @@ def panel():
                 "spray-cheek-hardware-m5-washer", STEEL, "stainless", make="bought", alpha=1.0)
         stack = t.RELAY_PACKER_N * t.M5_WASHER_T + t.RELAY_TAB_T
         J.append(Joint("Relay tab screw", S6, "panel-apron-latch-screws", (x, FACE + stack, zs), (0, -1, 0), [], stack, "cross", t.RELAY_SCREW_BITE, under=("93475A240",)))
-    for name, holes, face, foot, into in (("Inverter", t.INV_SCREWS, T18, t.INV_FOOT_T, "back"), ("MPPT", t.MPPT_SCREWS, FACE, t.MPPT_FOOT_T, "cross")):
-        for x, z in holes:
-            J.append(Joint(f"{name} foot screw", S6, "panel-apron-latch-screws", (x, face + foot, z), (0, -1, 0), [], foot, into, t.WS6_L - foot - t.M5_WASHER_T, under=("93475A240",)))
+    for x, z in t.INV_SCREWS:
+        J.append(Joint("Inverter foot screw", S6, "panel-apron-latch-screws", (x, T18 + t.INV_FOOT_T, z), (0, -1, 0), [], t.INV_FOOT_T, "back", t.WS6_L - t.INV_FOOT_T - t.M5_WASHER_T, under=("93475A240",)))
+    for x, z in t.MPPT_SCREWS:
+        J.append(Joint("MPPT foot screw", S14, "pclip-screws", (x, FACE + t.MPPT_FOOT_T + t.MPPT_PLATE_T, z), (0, -1, 0), [], t.MPPT_FOOT_T + t.MPPT_PLATE_T, "cross", t.MPPT_SCREW_BITE))
+    for c in "AB":
+        for x, z in em.fan_conv_holes(c):
+            J.append(Joint("Converter screw", S6, "panel-apron-latch-screws", (x, FACE + t.FAN_CONV_FOOT_T, z), (0, -1, 0), [], t.FAN_CONV_FOOT_T, "fan-cross", t.WS6_L - t.FAN_CONV_FOOT_T))
     for x, z in em.anl_block_holes():
         J.append(Joint("Fuse block screw #10", S10, "switch-screw-10x1", (x, T18 + t.ANL_BASE_T, z), (0, -1, 0), [], t.ANL_BASE_T, "back", t.WS10_L - t.ANL_BASE_T))
     for x, z in em.fuse4_holes():
@@ -182,10 +205,10 @@ def fixings(out, J):
     for lip, x in (("lip-l", X0 + T18 / 2), ("lip-r", X1 - T18 / 2)):
         for z in t.EP_LIP_SCREW_Z:
             J.append(Joint("Lip screw", S8, "wood-screw-8x2", (x, 0, z), (0, 1, 0), ["back"], T18, lip, t.SKID_BLOCK_SCREW_L - T18, hole=t.WS8_D + 0.3))
-    for i, (x, d, z) in enumerate(em.ep_clips()):
-        key, lip = f"clip-{i + 1}", "lip-l" if d > 0 else "lip-r"
+    for i, (x, d, z) in enumerate(em.ep_clips() + em.fan_xm_clips()):
+        key, lip, member = f"clip-{i + 1}", "lip-l" if d > 0 else "lip-r", "cross" if z < FXM_Z0 else "fan-cross"
         clip(key, "Cross-member clip (1×1×3/16in angle)", angle((x, back, z - t.EP_CLIP_L / 2), (d, 0, 0), (0, -1, 0), (0, 0, t.EP_CLIP_L)))
-        screw("Clip screw, cross-member", key, "cross", (x + d * m, back, z), (0, 1, 0))
+        screw("Clip screw, cross-member", key, member, (x + d * m, back, z), (0, 1, 0))
         for s in (-1, 1):
             screw("Clip screw, lip", key, lip, (x, back - m, z + s * t.EP_CLIP_LIP_DZ), (-d, 0, 0))
     for z in t.EP_FASCIA_SCREW_Z:
@@ -287,7 +310,7 @@ def blank():
     return P.build(out, [])
 
 
-COVERED = (r"Contactor block|Fuse block screw|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
+COVERED = (r"Contactor block|Fuse block screw|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|(MPPT|Fan converter) cross-member|Fan switch plate|MPPT aluminum sheet|Converter screw|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5|spacer)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod |Solar busbar \(.\) (mounting screw|sealing|M5) "
 
@@ -314,6 +337,6 @@ def build():
 
 
 SWAP = {"old": COVERED, "anchor": ("EP plywood backing panel", "back"),
-        "like": {"Fascia": "Fascia screw", "lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "Cross-member clip", "block": "Contactor block", "box-washer": "IP65 box washers", "bus-spacer": "Busbar (+) spacer", "Contactor": "Contactor screw", "IP65": "IP65 box screw", "Switch": "Main Disconnect (m-Series) screw", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
+        "like": {"Fascia": "Fascia screw", "lip-l": "Plywood side lip (left", "lip-r": "Plywood side lip (right", "fascia": "EP access panel", "cross": "MPPT cross-member", "fan-cross": "Fan converter cross-member", "fan-plate": "Fan switch plate", "mppt-plate": "MPPT aluminum sheet", "Fan switch": "Fan switch plate", "Converter": "Converter screw", "shelf-side": "Battery shelf angle (side)", "shelf-back": "Battery shelf angle (back)", "shelf": "Battery shelf", "clip": "Cross-member clip", "block": "Contactor block", "box-washer": "IP65 box washers", "bus-spacer": "Busbar (+) spacer", "Contactor": "Contactor screw", "IP65": "IP65 box screw", "Switch": "Main Disconnect (m-Series) screw", "wall-stud": "EP backboard wall stud", "Lip screw": "EP lip screw", "Clip screw": "EP clip screw", "Shelf angle": "Battery shelf screw", "box": "IP65 enclosure",
                  "door": "IP65 enclosure", "plate": "IP65 back plate", "estop": "Interior E-stop mounting plate", "packer-F": "Relay F tab packer", "packer-D": "Relay D tab packer",
                  "Busbar": "Busbar (+) mounting screw", "E-stop": "Interior E-stop mounting plate", "Relay": "Relay F tab screw", "Inverter": "Inverter foot screw", "MPPT": "MPPT foot screw"}}

@@ -1631,7 +1631,7 @@ CEIL_TRUNK_SCREW_Z = TOP_RAIL_Z0 + CONTAINER_TOP_RAIL / 2   # 2358 — screw lin
 assert TOP_RAIL_Z0 <= CEIL_TRUNK_Z0 and CEIL_TRUNK_Z0 <= CEIL_TRUNK_SCREW_Z <= CEIL_TRUNK_Z1 <= C_HGT
 assert CEIL_TRUNK_Z0 - (FP_RAIL_ZC_TOP + FP_RAIL_WEB / 2) >= 5    # clear of the TR top depth rail it crosses
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
-MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
+MPPT_W, MPPT_D, MPPT_H          = 186, 71, 132   # Victron SmartSolar 100/50 MPPT, over its flange: the dimension drawing in the Victron manual §9.2.2
 CABLE_8AWG_R = 0.22 * 25.4 / 2   # 2.79 — 8 AWG battery wire radius: McMaster 6948K891 / 6948K892, 0.22in OD (Cct-E inverter feed)
 CABLE_2_0_BEND = 78              # tightest bend allowed in it, centerline (mm): 5 × its outside diameter
 CABLE_2_0_R = 0.61 * 25.4 / 2    # 7.75 — 2/0 battery wire radius: McMaster 6948K851 / 6948K831, 0.61in OD (eng-specs)
@@ -1756,8 +1756,14 @@ PUMP_W       = PUMP_D               # = 100 — pump zone width in X for elevati
 DC_BUS_V            = 12                                     # 12V DC house bus (pumps, lighting, cooler, battery)
 PUMP_DRAW_A         = 5.2                                    # Shurflo 2088-554-144 peak current (A), at 30 PSI — datasheet "Typical Performance" (4.2A open … 5.2A peak)
 PUMP_DRAW_W         = round(PUMP_DRAW_A * DC_BUS_V)          # = 62W — demand-pump draw, Circuit C, one pump at a time
-FAN_DRAW_A          = 1.90                                   # Orion OD172SAP-12HB 12V DC fan (Fan A exhaust, Fan B intake): rated current — datasheet eng-specs/OD172SAP.pdf
-FAN_DRAW_W          = 23.0                                   # datasheet input power (W) each — 2-lead fan, no speed control: on = full speed
+FAN_RATED_A         = 4.20                                   # Orion OD172SAP-12HHB 12V DC fan (Fan A exhaust, Fan B intake): rated current — datasheet eng-specs/OD172SAP.pdf
+FAN_RATED_W         = 50.4                                   # datasheet input power (W) each — 2-lead fan, no speed control: on = full speed
+FAN_CFM             = 290                                    # datasheet free-air flow
+FAN_DBA             = 56                                     # datasheet noise, one fan
+FAN_SUPPLY_V        = 12.8                                   # each fan's converter is set to this, inside the fan's own range; the battery charges at up to 14.6V
+FAN_V_MAX           = 13.2                                   # datasheet: the fan runs on 10–13.2V
+FAN_CONV_EFF        = 0.87                                   # Victron Orion-Tr 12/12-9 datasheet efficiency
+FAN_DRAW_W          = round(FAN_RATED_W / FAN_CONV_EFF, 1)   # = 57.9 — each fan's draw on the 12V bus, through its converter
 SAFELIGHT_W_PER_FT  = 2.4                                    # SBL Even-Glow COB 12V red (STN-B-BRED-O12A-08F5M-12V) — cut sheet COB2-IP20-Color-5m: 2.4 W/ft, 201 mA/ft
 SAFELIGHT_STRIP_M   = 5.0                                    # Circuit D: one 5m reel, all of it cut into the 3 ceiling runs
 SAFELIGHT_W         = round(SAFELIGHT_W_PER_FT * SAFELIGHT_STRIP_M / 0.3048)   # = 39W (3.3A) — Circuit D safelight draw
@@ -2572,7 +2578,17 @@ BA_SHELF_BACK = (BA_X + 30, 100)                  # battery shelf's back angle: 
 WS6_L = 5 / 8 * 25.4                              # 15.9 — #6 × 5/8in rounded head (91070A252)
 INV_FOOT_T, MPPT_FOOT_T = 2, 3                    # ASSUMED foot thicknesses
 INV_SCREWS = tuple((INVERTER_X + INVERTER_W / 2 + sx * 83, INVERTER_Z + INVERTER_H / 2 + sz * 83) for sx in (-1, 1) for sz in (-1, 1))   # 5mm slots, 166 × 166mm centers (Victron drawing)
-MPPT_SCREWS = tuple((x, z) for x in (EP_X + 23, EP_X + 193) for z in (EP_H_HI - 120, EP_H_HI - 10))   # ASSUMED: the datasheet doesn't show the holes; mark them from the unit
+# The solar charger, terminals down, on a sheet of aluminum over its cross-member: it wants a surface that can't burn, and 100mm of free air above and below.
+MPPT_AIR = 100
+MPPT_X, MPPT_Z = EP_X + 15, IP65_ENCL_Z0 + IP65_ENCL_H + MPPT_AIR
+MPPT_XC = MPPT_X + MPPT_W / 2
+MPPT_XM_Z0, MPPT_XM_H = 1400, 200                 # its cross-member: bottom edge · height
+MPPT_PLATE = (MPPT_XC - 99, 1456, 198, 144)       # x, z, width, height — off the Fan-B louvre plate's 1/8in 5052 sheet
+MPPT_PLATE_T = 3.175
+MPPT_SCREWS = tuple((MPPT_XC + sx * 88, MPPT_Z + MPPT_H - z) for sx in (-1, 1) for z in (30.4, 101.9))   # its R4 slots (drawing)
+MPPT_TERM_DX = {"BAT+": 15.6, "BAT-": 5.2, "PV-": -5.2, "PV+": -15.6}   # its terminals on the underside, from its middle: battery on the left as you face it (scaled off the drawing)
+MPPT_TERM_YD = 41.6                               # ... and off its back (scaled)
+MPPT_COVER = (162, 37, 47, 26)                    # WireBox-M terminal cover (SCC950200000): width · drop below the charger · depth · its back off the plate; scaled off Victron's guide
 # The contactor stands on an 18mm ply block: 4 #8 × 1-1/4in from the backboard's back, then 4 M6 × 25 into tee-nuts in the block's back.
 CONTACTOR_BLOCK = (1977, 516, 102, 148)           # x, z, width, height
 CONTACTOR_YD = EP_FACE_YD + EQPANEL_T             # 36 — the contactor's back
@@ -2581,9 +2597,38 @@ CONTACTOR_HOLES = tuple((CONTACTOR_X + CONTACTOR_W / 2 + sx * 38.1, EP_POST_Z + 
 CONTACTOR_BLOCK_SCREWS = tuple((x, z) for x in (1990, 2063) for z in (565, 614))
 CONTACTOR_TIP_RELIEF = 5                          # the tee-nut holes run on this far into the backboard's face: a thinner foot lets the M6 tips through the block
 assert CONTACTOR_YD + CONTACTOR_FOOT_T + 1.4 - 25 > EP_FACE_YD - CONTACTOR_TIP_RELIEF + 1, "contactor screws bottom in the backboard"
+# The fans' converters stand above the solar charger, on a second cross-member between the two side lips, which run on up past the backboard for it: the
+# far lip whole, the shelf-side one as a tongue in front of the E-stop cable that stops under the shore charger's 120V line; the member's corner is cut away there.
+FAN_XM_Z0, FAN_XM_H = 1632, 188                   # its bottom edge, over the pull-switch cable · height
+EP_LIP_TOP_R, EP_LIP_TOP_L = FAN_XM_Z0 + FAN_XM_H, 1688    # tops of the far and the shelf-side lip (Z)
+EP_TONGUE_YD = 58                                 # the shelf-side lip's back edge above the backboard
+FAN_XM_CUT_X = 1856                               # the member's cut-away corner: up to this X, above EP_LIP_TOP_L
+FAN_XM_CLIP_Z = {"left": (1660,), "right": (1660, 1795)}    # its angle clips, as the charger's cross-member has
+FAN_CONV_W, FAN_CONV_H, FAN_CONV_D = 113, 100, 47         # Victron Orion-Tr 12/12-9 (ORI121210110), datasheet (width × height × depth)
+FAN_CONV_X, FAN_CONV_Z = {"A": 2100, "B": 1868}, 1712     # each converter's −X edge · their bottom, terminals down
+FAN_CONV_HOLE_W, FAN_CONV_HOLE_H = 98.3, 83.9             # mounting-hole spacing, SCALED off the maker's photo — drill to the unit
+FAN_CONV_FOOT_T = 3                                       # its mounting ears, scaled
+FAN_CONV_TERM = {"OUT+": 20.3, "OUT-": 30, "IN-": 40, "IN+": 49.6, "REM-": 59.5, "REM+": 69.7}   # terminals from the −X edge, scaled off the photo
+FAN_CONV_TERM_YD = 22                                     # ... and off the board's face, scaled
+FAN_CONV_LED = (12.6, 23.9)                               # its green on/off light: from the −X edge · above the bottom (scaled); taped over
+FAN_CONV_TAPE_D = 12                                      # the tape dot, drawn
+FAN_HOLD_L, FAN_HOLD_W, FAN_HOLD_BASE = 50, 17.2, 12      # Littelfuse FHAC0002ZXJ in-line ATO fuse holder: length, width, base (datasheet)
+FAN_HOLD_COVER_L, FAN_HOLD_COVER_H = 21.2, 20             # its cover, closed over the fuse (datasheet)
+FAN_HOLD_YD = 124.5                                       # the holders' and output wires' line in front of the member
+FAN_HOLD_AT = {"A": (2068, FAN_HOLD_YD, 1735), "B": (2044, FAN_HOLD_YD, 1735)}   # lower end of each holder, upright between the converters, fuse toward the room
+assert FAN_CONV_Z - MPPT_Z - MPPT_H >= MPPT_AIR
+assert all(FAN_CONV_X[c] + FAN_CONV_W < FAN_CONV_X[d] for c, d in (("B", "A"),)) and FAN_CONV_Z + FAN_CONV_H < EP_LIP_TOP_R
+assert WS6_L - FAN_CONV_FOOT_T < EQPANEL_T
+# The two fans' switches: 8002K71 toggles through a 3mm steel plate over a window in the fascia, under the pump switch and well clear of the E-stop.
+FAN_SW_AT, FAN_SW_DX = (1915, 985), 20                    # middle of the plate (X, Z) · each toggle's center this far either side: A at the left as you face it
+FAN_SW_PLATE_W, FAN_SW_PLATE_H, FAN_SW_PLATE_T = 84, 60, 3
+FAN_SW_WINDOW_W, FAN_SW_WINDOW_H = 64, 36                 # the opening behind it
+assert FAN_SW_PLATE_T <= 3.3 and 2 * FAN_SW_DX + TOGGLE_BODY_W + 4 <= FAN_SW_WINDOW_W and TOGGLE_BODY_H + 4 <= FAN_SW_WINDOW_H and 2 * FAN_SW_DX > TOGGLE_BODY_W + 4
 # The main fuse (5191) bolts to pack 1's + post; the battery shelf has a slot over it, so the nut, cable end and fuse lift off from above.
 BA_SHELF_FUSE_SLOT = (1862, 1912, 49, 149)        # x0, x1, Yd0, Yd1
-assert EP_FACE_YD + min(INV_FOOT_T, MPPT_FOOT_T) + M5_WASHER_T - WS6_L > 1.5, "EP gear screws: tip inside the 18mm ply"
+assert EP_FACE_YD + INV_FOOT_T + M5_WASHER_T - WS6_L > 1.5, "EP gear screws: tip inside the 18mm ply"
+MPPT_SCREW_BITE = round(SMS14_L - MPPT_FOOT_T - MPPT_PLATE_T, 2)   # 12.88 — #14 thread in the cross-member, through the foot and the sheet
+assert 10 <= MPPT_SCREW_BITE <= EQPANEL_T - 3 and SMS14_D < 8 < SMS14_HEAD_D, "solar charger screws: thread in the ply, head over its 8mm slots"
 # One 1in cam-buckle strap round each pack at mid-height, through 2 slots in the backboard; 2mm grooves in the lip and the board's back take its thickness.
 BA_STRAP_W, BA_STRAP_T, BA_STRAP_GROOVE = 25.4, 1.5, 2     # strap thickness ASSUMED
 BA_STRAP_Z = tuple(z + (BA_H_HI - BA_H_LO) / 2 for z in (BA_H_LO, BA_STACK_Z2))     # 266.5, 547.5
@@ -2897,6 +2942,9 @@ WALKWAY_H       = 140    # deck height above floor (mm) = grate-underside Z115 +
 #       spray-bar top (Z67.1 at the near rim, Z78.1 at the far rim) by ≥11.5mm. The tray, bath
 #       and spray bar do NOT rise. Panel swing sweeps the bare Z115 brackets (walkway lifted out for
 #       transport) → PANEL_FLOOR_GAP is NOT tied to this. Costs ~60mm film-plane bottom (was 130/15mm).
+FAN_SW_REACH = FAN_SW_AT[1] - WALKWAY_H                    # 845 — the switches above the walkway deck
+FAN_CONV_REACH = round((FAN_CONV_Z - WALKWAY_H) / 1000, 2) # 1.53m — the converters' terminals and voltage screws above it
+assert 800 <= FAN_SW_REACH <= 1400
 WALKWAY_GRATE_T = 25     # grating thickness (mm) — 1" McNichols MS-S-100 molded FRP (real product min; 15mm molded FRP doesn't exist, 2.60 lb/sf). Sits on the SAME Z115 arm → deck top 140.
 WALKWAY_H_PREV  = 100    # original deck height (pre-lowering) — reserved (history; kept for reference)
 WALKWAY_NEAR_LIFTOUT_X_R = WALKWAY_BRACKET_XS[1]   # 1052 — the NEAR deck's door-end piece (X580 to the left transition bracket)

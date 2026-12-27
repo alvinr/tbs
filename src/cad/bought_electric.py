@@ -46,6 +46,28 @@ def drain_switch(title, pump, glands):
             *((f"{title} cable gland ({cable}, {pump})", K.rod((x, y, -t.DSW_GLAND_L), Z, t.DSW_GLAND_OD / 2, t.DSW_GLAND_L), "#2C2C2C") for cable, (x, y) in glands.items())]
 
 
+def fan_switches(dx):
+    """The two fans' 8002K71 toggles through their plate. Origin: the middle of the plate's front; fan A's toggle is `dx` toward +x, fan B's toward −x."""
+    out, w, h, d, back = [], t.TOGGLE_BODY_W, t.TOGGLE_BODY_H, t.TOGGLE_BODY_D, t.FAN_SW_PLATE_T
+    for c, x in (("A", dx), ("B", -dx)):
+        out += [(f"Fan {c} switch body", K.box(x - w / 2, -back - d, -h / 2, w, d, h), "#3A3A3A"), (f"Fan {c} switch bushing", K.rod((x, 0, 0), Y, t.TOGGLE_BUSH_D / 2, t.TOGGLE_BUSH_L), "#B8BCC0"),
+                (f"Fan {c} switch toggle", K.rod((x, t.TOGGLE_BUSH_L, 0), Y, t.TOGGLE_D / 2, t.TOGGLE_L), "#C0202A")]
+    return out
+
+
+def converter():
+    """Victron Orion-Tr 12/12-9, terminals down, with the tape dot over its light. Origin: lower left corner of its back."""
+    x, z = t.FAN_CONV_LED
+    return [("converter (Victron Orion-Tr 12/12-9)", K.box(0, 0, 0, t.FAN_CONV_W, t.FAN_CONV_D, t.FAN_CONV_H), "#2E6DB4"),
+            ("converter light, taped over", K.rod((x, t.FAN_CONV_D, z), Y, t.FAN_CONV_TAPE_D / 2, 0.5), BLACK)]
+
+
+def inline_holder():
+    """Littelfuse FHAC in-line ATO fuse holder with its cover on, upright. Origin: the lower end of its lead's line; y the way the fuse pulls out."""
+    ln, w, b, c = t.FAN_HOLD_L, t.FAN_HOLD_W, t.FAN_HOLD_BASE, t.FAN_HOLD_COVER_L
+    return [("", K.box(-w / 2, -b / 2, 0, w, b, ln), "#222222"), (" cover", K.box(-w / 2, b / 2, (ln - c) / 2, w, t.FAN_HOLD_COVER_H, c), "#222222")]
+
+
 def fuse_block(fuses):
     """Blue Sea 5026, cover off: 12 fuse slots in 6 pairs, an output screw per slot, the negative bus at the left, two + studs at the right.
     Origin: lower left corner of its back. `fuses` = {slot: (name, color)}."""
@@ -216,5 +238,5 @@ bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "dc-lu
                  "battery-disconnect": switch, "fuse-block-5026": fuse_block, "mppt-charge-fuse": anl_block, "battery-fuse-block": fuse_block_4, "inverter-dc-protection": anl_block, "dc-busbar-pos": lambda studs: busbar(studs, "#C0392B"), "dc-busbar-neg": busbar,
                  "ml-rbs-contactor": contactor, "mrbf-200a": post_fuse, "relay-12v-iso": relay, "estop-internal": estop, "estop-external": estop, "cable-grommets": gland, "pv-busbar-2314": solar_busbar,
                  "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
-                 "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch,
-                 "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")}
+                 "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch, "fan-switches": fan_switches, "fan-converter": converter, "fan-fuse-holder": inline_holder,
+                 "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "mppt-wirebox": block(t.MPPT_COVER[0], t.MPPT_COVER[2], t.MPPT_COVER[1], "#2A2A2E"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")}

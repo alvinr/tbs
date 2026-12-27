@@ -221,10 +221,10 @@ AC isolation/GFCI/equipotential-bonding: [Electrical §7.6](electrical-report.md
 |-----------|-------|----------|
 | Electrical panel left edge X | <!-- BEGIN cdm:EP_X -->1,829<!-- END cdm:EP_X -->mm | `EP_X` |
 | Panel width | <!-- BEGIN cdm:EP_W -->400<!-- END cdm:EP_W -->mm | `EP_W` |
-| Panel height range | 900–1,500mm | `EP_H_LO`, `EP_H_HI` |
+| Panel height range (fuse box bottom to panel top) | <!-- BEGIN cdm:EP_H_LO -->1,150<!-- END cdm:EP_H_LO -->–<!-- BEGIN cdm:EP_LIP_TOP_R -->1,820<!-- END cdm:EP_LIP_TOP_R -->mm | `EP_H_LO`, `EP_LIP_TOP_R` |
 | Battery bank left edge X | <!-- BEGIN cdm:BA_X -->1,835<!-- END cdm:BA_X -->mm | `BA_X` |
 | Battery bank width | <!-- BEGIN cdm:BA_W -->138<!-- END cdm:BA_W -->mm | `BA_W` |
-| Battery bank height range | 100–600mm | `BA_H_LO`, `BA_H_HI` |
+| Battery pack 1 height range | <!-- BEGIN cdm:BA_H_LO -->160<!-- END cdm:BA_H_LO -->–<!-- BEGIN cdm:BA_H_HI -->373<!-- END cdm:BA_H_HI -->mm | `BA_H_LO`, `BA_H_HI` |
 
 *Components: 3× 200W monocrystalline solar panels (roof-mounted), Victron SmartSolar MPPT 100/50,
 1× 100Ah LiFePO4 battery (<!-- BEGIN fact:battery_usable_wh -->1,200<!-- END fact:battery_usable_wh -->Wh standard; 2nd pack ghosted = plug-in → 200Ah / 2,400Wh),

@@ -135,8 +135,8 @@ def sheet2():
         v.text(xx, yd, q, fs=7, bold=True, bg=True)
     rows = [("EP", C_ELEC, "ELECTRICAL PANEL (EP)", f"MPPT + fuse block | pinhole-wall face,\nX={fmt_mm(t.EP_X)}"),
             ("BAT", C_BATT, "BATTERY BANK (BAT)", f"1×100Ah LiFePO4 12V (std; busbar wired for a\n2nd pack) | pinhole-wall face, X={fmt_mm(t.BA_X)}"),
-            ("A", "#D8E2EA", "EXHAUST FAN — Cct A", f"Orion OD172SAP axial | 5A / 12 AWG / {FANS} |\nsealed end wall, above X1 | Yd={fmt_mm(t.FAN_A_YD)}"),
-            ("B", "#D8E2EA", "INTAKE FAN — Cct B", f"Orion OD172SAP axial | 5A / 12 AWG / {FANS} |\ncargo-door panel (X=0), low | Yd={fmt_mm(t.FAN_B_YD)}"),
+            ("A", "#D8E2EA", "EXHAUST FAN — Cct A", f"Orion OD172SAP axial | 10A / 12 AWG / {FANS} |\nsealed end wall, above X1 | Yd={fmt_mm(t.FAN_A_YD)}"),
+            ("B", "#D8E2EA", "INTAKE FAN — Cct B", f"Orion OD172SAP axial | 10A / 12 AWG / {FANS} |\ncargo-door panel (X=0), low | Yd={fmt_mm(t.FAN_B_YD)}"),
             ("C1/C2", "#F0A070", "PUMPS — Cct C1 + C2", "P-01/02/03/05 corridor (C1, 15A/14 AWG) + P-04\ntray drain (C2, 10A/14 AWG) | 2-pole master switch"),
             ("D", "#FFD700", "SAFELIGHT — Cct D", f"3× red LED strips | 5A / 12 AWG / {t.SAFELIGHT_W}W |\nacross the ceiling at X≈500, 2250, 4150mm"),
             ("E", C_EVAP, "EVAP COOLER — Cct E", f"120V AC {t.EVAP_COOLER_W_AC}W via inverter ({t.EVAP_COOLER_W_BUS}W on 12V bus) |\n40A / 8 AWG DC + GFCI | duct at X={fmt_mm(t.EVAP_DUCT_X)}"),
@@ -277,7 +277,7 @@ def sheet3():
     v.lead(4400, t.CEIL_TRUNK_Z0 + 8, px(4560), py(2040), "40×25mm PVC CABLE TRUNK, screwed to\nthe top side rail's inner face", ha="right", color=GREY)
     v.lead(t.WHITE_LED_TRAY_X[1] + 20, t.C_HGT - 8, px(2960), py(2190), "LED STRIPS (F): 4× COB 4000K,\n2 tray + 2 corridor", color=LED, bbox=S.td.LBL_BG)
     v.lead(500, t.C_HGT - 8, px(440), py(2200), "SAFELIGHT (D): 3× red\nLED strips across the\nceiling, X≈500, 2250,\n4150mm", color=SAFE, bbox=S.td.LBL_BG)
-    v.lead(t.PH_X, t.PH_H, px(2960), py(1470), f"PINHOLE Ø{t.PH_D}\nX={fmt_mm(t.PH_X)}, Z={fmt_mm(t.PH_H)}", color="#A04000", bbox=S.td.LBL_BG)
+    v.lead(t.PH_X, t.PH_H, px(3060), py(1470), f"PINHOLE Ø{t.PH_D}\nX={fmt_mm(t.PH_X)}, Z={fmt_mm(t.PH_H)}", color="#A04000", bbox=S.td.LBL_BG)
     v.lead(1130, 1520, px(760), py(1470), f"DUCT PENETRATION {fmt_dia(t.EVAP_DUCT_D)}\n(Cct E) behind its baffle box;\nevap cooler external", color=TEAL, bbox=S.td.LBL_BG)
     v.lead(SWITCH_X[0], t.PULL_CORD_BOTTOM_Z + 4, px(760), py(1190), f"PULL-CORD SWITCHES: D = safelight\n(red), F = white light; cords end\n~{fmt_mm(t.PULL_CORD_BOTTOM_Z)} AFF, above the deployed shelf", color="#50508A", bbox=S.td.LBL_BG)
     v.lead(em._FANB_BOX_X, t.FAN_B_H - 45, px(760), py(500), "FAN B WALL BOX (Cct B →\ncoiled cord to the fan)", color=em.CCT["B"][0], bbox=S.td.LBL_BG)
@@ -295,14 +295,14 @@ def sheet3():
     v.dv(px(2760), 0, t.BA_H_LO, fmt_mm(t.BA_H_LO), ref=t.BA_X + t.BA_PACK_W, lbl_bg=True)
     v.dv(px(5480), t.TOP_RAIL_Z0, t.C_HGT, f"rail {fmt_mm(t.CONTAINER_TOP_RAIL)}", ref=t.C_LEN, lbl_bg=True)
     v.dv(px(2660), 0, t.EP_H_LO, fmt_mm(t.EP_H_LO), ref=2241, lbl_bg=True)
-    v.dv(px(2660), t.EP_H_LO, t.EP_H_HI, fmt_mm(t.EP_H_HI - t.EP_H_LO), ref=2241, lbl_bg=True)
+    v.dv(px(2660), t.EP_H_LO, t.EP_LIP_TOP_R, fmt_mm(t.EP_LIP_TOP_R - t.EP_H_LO), ref=2241, lbl_bg=True)
     v.dv(px(190), 0, t.EVAP_DUCT_Z, f"duct Z={fmt_mm(t.EVAP_DUCT_Z)}", ref=t.EVAP_DUCT_X - 100)
     v.dv(px(1080), t.PULL_CORD_BOTTOM_Z, t.C_HGT - t.MSW_BOX_D, f"cord {fmt_mm(t.C_HGT - t.MSW_BOX_D - t.PULL_CORD_BOTTOM_Z)}", ref=SWITCH_X[0], lbl_bg=True)
 
     corner(s, 46, 88, 0.5)
     clip(s, 296, 72, 2)
     rows = [("", "#8A9098", "CABLE TRUNKING", f"40×25mm PVC on the near top side rail | Z={fmt_num(t.CEIL_TRUNK_Z0)}–{fmt_mm(t.CEIL_TRUNK_Z1)} | Detail A"),
-            ("EP", C_ELEC, "ELECTRICAL PANEL", f"{SPAN(t.EP_X, t.EP_X + t.EP_W)} | gear Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_H_HI)}"),
+            ("EP", C_ELEC, "ELECTRICAL PANEL", f"{SPAN(t.EP_X, t.EP_X + t.EP_W)} | gear Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_LIP_TOP_R)}"),
             ("BAT", C_BATT, "BATTERY BANK", f"{SPAN(t.BA_X, t.BA_X + t.BA_PACK_W)} | Z={fmt_num(t.BA_H_LO)}–{fmt_mm(STACK_TOP)} (2 stacked)"),
             ("C", "#F5C8A0", "WATER PUMPS", f"Cct C1/C2 | P-01/02/03/05 corridor (C1, Yd={fmt_num(t.CORRIDOR_YD_NEAR)}–{fmt_mm(t.CORRIDOR_YD_NEAR + t.CORRIDOR_W)})\n+ P-04 tray drain (C2, filter skid)"),
             ("E", C_EVAP, "DUCT PENETRATION", f"Cct E | {fmt_dia(t.EVAP_DUCT_D)} at X={fmt_mm(t.EVAP_DUCT_X)}, Z={fmt_mm(t.EVAP_DUCT_Z)} | evap cooler external"),
@@ -382,8 +382,8 @@ def wall_elevation():
     v.dh(0, t.C_LEN, y - 9.5, fmt_mm(t.C_LEN), ref=0, above=False)
     r = px(0) + 6
     v.dv(r, 0, t.WALKWAY_H, fmt_mm(t.WALKWAY_H), ref=580, right=True)
-    v.dv(r, t.EP_H_LO, t.EP_H_HI, f"{fmt_mm(t.EP_H_HI - t.EP_H_LO)} EP gear", ref=1817, right=True)
-    v.dv(r, t.EP_H_HI, t.C_HGT, f"{fmt_mm(t.C_HGT - t.EP_H_HI)} EP to ceiling", ref=(1817, 0), right=True)
+    v.dv(r, t.EP_H_LO, t.EP_LIP_TOP_R, f"{fmt_mm(t.EP_LIP_TOP_R - t.EP_H_LO)} EP gear", ref=1817, right=True)
+    v.dv(r, t.EP_LIP_TOP_R, t.C_HGT, f"{fmt_mm(t.C_HGT - t.EP_LIP_TOP_R)} EP to ceiling", ref=(1817, 0), right=True)
     v.dv(r + 9, 0, t.C_HGT, fmt_mm(t.C_HGT), ref=0, right=True)
     v.dv(px(t.C_LEN) - 6, 0, t.PH_H, f"{fmt_mm(t.PH_H)} container floor to pinhole", ref=t.PH_X)
 
@@ -406,7 +406,7 @@ def wall_elevation():
     w.text(900, 260, f"NEAR WALKWAY\n({fmt_mm(t.WALKWAY_W)})", fs=6, color=C_DIM, bg=True)
     w.lead(4550, t.PROC_TRAY_YD_NEAR, px(4760), qy(200), f"tray near rim (Yd={fmt_mm(t.PROC_TRAY_YD_NEAR)})", ha="right", color="#3A6A8A", bbox=S.td.LBL_BG)
     w.text(1480, 160, f"CHEMISTRY SHELF\nZ={fmt_mm(t.SHELF_H)}", fs=6, bold=True, bg=True)
-    w.lead(1905, 225, px(2190), qy(370), f"BATTERY BANK Z={fmt_num(t.BA_H_LO)}–{fmt_mm(STACK_TOP)};\nELECTRICAL PANEL gear Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_H_HI)}", color=PURPLE)
+    w.lead(1905, 225, px(2190), qy(370), f"BATTERY BANK Z={fmt_num(t.BA_H_LO)}–{fmt_mm(STACK_TOP)};\nELECTRICAL PANEL gear Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_LIP_TOP_R)}", color=PURPLE)
     w.lead(1470, 252, px(1010), qy(430), "evap cooler, transport position only", ha="left", color=TEAL)
     for q, a, b, xx in (("battery", 0, t.BA_FRONT_YD, 2340), ("shelf", 0, reach(parts, "shelf:lip-front", "shelf:lip"), 1130), ("filters", 0, reach(parts, "water:F"), 3010)):
         w.dv(px(xx), a, b, fmt_mm(b), ref=None, lbl_bg=True)
@@ -419,7 +419,7 @@ def wall_elevation():
              f"5. Chemistry shelf is wall-hinged and hung on two chain stays; deployed it projects {fmt_mm(reach(parts, 'shelf:lip'))} into the near walkway zone.",
              f"6. Cable trunk screwed to the near top side rail's inner face (rail underside Z={fmt_mm(t.TOP_RAIL_Z0)}, assumed: measure); every wall/roof clip sits on a CD-welded stud, no hole through the sheet.",
              f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(t.BA_D)} deep. Its edge (X={fmt_mm(t.BA_X + t.BA_PACK_W)}) clears the pinhole cone's edge (X={fmt_mm(round(t.cone_left(t.BA_FRONT_YD)))} at the pack face, Yd={fmt_mm(t.BA_FRONT_YD)}) by {fmt_mm(round(t.cone_left(t.BA_FRONT_YD)) - t.BA_X - t.BA_PACK_W)}.",
-             f"8. EP gear mounted high (Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_H_HI)}) to clear the {fmt_mm(t.WALKWAY_NEAR_WIDE_W)} widened walkway below.",
+             f"8. EP gear mounted high (Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_LIP_TOP_R)}) to clear the {fmt_mm(t.WALKWAY_NEAR_WIDE_W)} widened walkway below.",
              f"9. Processing tray sump at the center pickup (X={fmt_mm(sump)}), floor sloped to the center drain."])
     return s
 

@@ -31,7 +31,7 @@ import os
 
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock, fmt_num
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_LIP_TOP_R, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
@@ -170,8 +170,8 @@ leader(ax, EVAP_DUCT_X + duct_r, EVAP_DUCT_Z + duct_r, 1300, 2500,
 # ── PINHOLE WALL EQUIPMENT — flush-mount on near long wall (Yd=0 face) ────────
 
 # Electrical panel: X=1829-2129 (stacked above the battery), Z=1500-2100
-equip_rect(ax, EP_X, EP_H_LO, EP_W, EP_H_HI - EP_H_LO, C_ELEC, ec=C_OUT, lw=1.0, zorder=4)
-ax.text(EP_X + EP_W/2, (EP_H_LO + EP_H_HI)/2,
+equip_rect(ax, EP_X, EP_H_LO, EP_W, EP_LIP_TOP_R - EP_H_LO, C_ELEC, ec=C_OUT, lw=1.0, zorder=4)
+ax.text(EP_X + EP_W/2, (EP_H_LO + EP_LIP_TOP_R)/2,
         "Elec\npanel", ha="center", va="center",
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
@@ -191,7 +191,7 @@ ax.text(EQ_ZONE_X + EQ_ZONE_W/2, (CPANEL_Z0 + CPANEL_Z1)/2,
         f"Equip panel\n[Yd={fmt_num(CPANEL_YD)}]", ha="center", va="center",
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
-leader(ax, EP_X + EP_W, (EP_H_LO + EP_H_HI)/2, EP_X + 500, 2000,
+leader(ax, EP_X + EP_W, (EP_H_LO + EP_LIP_TOP_R)/2, EP_X + 500, 2000,
        f"Electrical panel\n(wall-mount, Yd=0 face)\nX={EP_X}–{fmt_mm(EP_X+EP_W)}",
        ha="left", fs=FS_SM)
 leader(ax, BA_X + BA_W, BA_H_HI, BA_X + (BA_W*2), 800,
@@ -212,7 +212,7 @@ leader(ax, FLT_X0 + FLT_W / 2, PWP_FILTER_BOT_Z, FLT_X0 + FLT_W / 2, PWP_FILTER_
        ha="left", va="top", fs=FS_SM)
 
 # External power panel — penetration box on exterior of pinhole wall (ghost from this view)
-PP_CTR_H = (EP_H_LO + EP_H_HI) / 2
+PP_CTR_H = (EP_H_LO + EP_LIP_TOP_R) / 2
 PP_H_BOT = PP_CTR_H - PWR_PANEL_H / 2
 ax.add_patch(mpatches.FancyBboxPatch(
     (PWR_PANEL_X, PP_H_BOT), PWR_PANEL_W, PWR_PANEL_H, boxstyle="square,pad=0",
@@ -607,10 +607,10 @@ ldr2(IBC_COL_X + IBC_W/2 + 400, IBC_H_STK_1000, C_LEN - 50, 2800,
 
 # ── Pinhole-wall equipment — ghost (they face Yd=0, far from this viewpoint) ─
 for xw, yw, ww, hw, col, lbl in [
-    (EP_X,   EP_H_LO,   EP_W,  EP_H_HI  - EP_H_LO,  C_ELEC, "Elec panel\n[Yd=0 wall]"),
+    (EP_X,   EP_H_LO,   EP_W,  EP_LIP_TOP_R  - EP_H_LO,  C_ELEC, "Elec panel\n[Yd=0 wall]"),
     (BA_X,   BA_H_LO,   BA_W,  BA_H_HI  - BA_H_LO,  C_BATT, "Battery\n[Yd=0]"),
     (EQ_ZONE_X, CPANEL_Z0, EQ_ZONE_W, CPANEL_Z1 - CPANEL_Z0, C_PUMP, f"Equip panel\n[Yd={fmt_num(CPANEL_YD)}]"),
-    (PWR_PANEL_X, (EP_H_LO + EP_H_HI) / 2 - PWR_PANEL_H / 2,
+    (PWR_PANEL_X, (EP_H_LO + EP_LIP_TOP_R) / 2 - PWR_PANEL_H / 2,
      PWR_PANEL_W, PWR_PANEL_H, C_ALUM, "Ext pwr panel\n[exterior]"),
 ]:
     ax2.add_patch(mpatches.FancyBboxPatch(

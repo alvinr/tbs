@@ -48,6 +48,10 @@ from tbs_constants import ANL_BASE_T, ANL_HOLE_P, ANL_WIRE_YD, ESTOP_BODY_UP, FU
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
 from tbs_constants import (BA_SHELF_BACK, BA_SHELF_SIDE, EP_CLIP_L, EP_CLIP_LIP_DZ, EP_CLIP_SCREW_IN, EP_FACE_YD, EP_LIP_SCREW_Z, EP_STUDS, EP_XM_CLIP_Z,
                            SKID_BLOCK_SCREW_L, SMS14_L, STEEL_ANGLE_LEG, STEEL_ANGLE_T, WS8_D)
+from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, FAN_CONV_D, FAN_CONV_FOOT_T, FAN_CONV_H, FAN_CONV_HOLE_H, FAN_CONV_HOLE_W, FAN_CONV_LED, FAN_CONV_TAPE_D,
+                           FAN_CONV_TERM, FAN_CONV_TERM_YD, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_BASE, FAN_HOLD_COVER_H, FAN_HOLD_COVER_L, FAN_HOLD_L,
+                           FAN_HOLD_W, FAN_SW_AT, FAN_SW_DX, FAN_SW_PLATE_H, FAN_SW_PLATE_T, FAN_SW_PLATE_W, FAN_SW_WINDOW_H, FAN_SW_WINDOW_W, FAN_XM_CLIP_Z, FAN_XM_CUT_X,
+                           FAN_XM_H, FAN_XM_Z0, TOGGLE_BODY_D, TOGGLE_BODY_H, TOGGLE_BODY_W, TOGGLE_BUSH_D, TOGGLE_BUSH_L, TOGGLE_D, TOGGLE_L)
 from tbs_constants import BV05_Z, EP_PLY_MARGIN, SWITCH_LOOP_CABLE_OD, EQPANEL_T, SAFE_XS
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import CABLE_2_0_BEND, CONTAINER_CORR_PITCH, CONTAINER_FLAT_X, IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z, EP_RISER_Z1
@@ -130,6 +134,7 @@ from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourc
 # Fan A on the sealed end wall; Fan B terminates at a fixed WALL BOX (the fan itself is
 # on the swing panel, reached by a flex connector — not part of the rigid conduit).
 from tbs_constants import PANEL_FAN_PLY_T as FAN_B_BAND_T   # bare Fan-B ply band; exterior face X=0
+from tbs_constants import MPPT_X, MPPT_Z, MPPT_XC, MPPT_XM_Z0, MPPT_XM_H, MPPT_PLATE, MPPT_PLATE_T, MPPT_TERM_DX, MPPT_TERM_YD, MPPT_COVER
 from tbs_constants import INV_SCREWS, INV_FOOT_T, MPPT_SCREWS, MPPT_FOOT_T
 from tbs_constants import BA_STRAP_W, BA_STRAP_T, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_FRONT_YD
 from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D, FAN_B_ADAPT_SCR_L
@@ -157,7 +162,7 @@ LOADS = {
 # (12 #8-32 screws + a stud), 12 ATO slots in 6 pairs, two + studs at +X. Odd slots land their circuit on a screw on
 # the TOP edge, even slots on the BOTTOM edge — the ceiling circuits (A B D F) leave up, C1 C2 E leave down. ──
 FUSE_ORDER = ["A", "B", "C1", "C2", "D", "E", "F"]
-CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A", "SC": "20A"}
+CCT_FUSE = {"A": "10A", "B": "10A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A", "SC": "20A"}
 _FBLK_X0 = EP_X + IP65_ENCL_X + 4           # fuse-block negative end (X), at the box's −X end
 _FBLK_YD = IP65_PLATE_YD                   # block back Yd: on the enclosure's back plate
 _FBLK_Z0 = IP65_ENCL_Z0 + 36               # block bottom Z: over the floor glands' nuts
@@ -190,7 +195,7 @@ EP_LIP_H, EP_LIP_D = (EP_H_HI + 12) - (BA_H_LO - 12), 100
 # The +X lip's front edge is relieved where the BV-05 selector handle swings past it (pinhole wall, Z ≈ BV05_Z).
 EP_LIP_VALVE_NOTCH_D, EP_LIP_VALVE_NOTCH_HALF = 24, 60  # 5mm behind the lever: notch depth back from the lip front (Yd) · half-height about BV05_Z
 EP_XM_W = (EP_PLY_X1 - EP_PLY_X0) - 2 * 18 + 2 * 9
-EP_MPPT_XM_H = MPPT_H + 30
+EP_MPPT_XM_H = MPPT_XM_H
 EP_FASCIA_X0, EP_FASCIA_W = EP_PLY_X0 + EQPANEL_T, (EP_PLY_X1 - EP_PLY_X0) - EQPANEL_T   # from the splash wall to the far lip's outside face
 
 
@@ -219,6 +224,7 @@ LOOP_X, LOOP_YD = EP_X + EP_COL_W - 69, SWITCH_LOOP_CABLE_OD / 2 + 4            
 LOOP_RUN_Z = EP_RISER_Z1 + 7                         # ... along the wall at this Z, over the riser top and behind the riser cables
 LOOP_STEP_X = EP_RISER_X - EP_RISER_W / 2 - 25       # ... forward under the rail into the trunk here, −X of the riser (never crosses its cables)
 LOOP_TRUNK_YD = 34                                   # its lane in the trunk, under the circuit lanes (Z = the D box cord grip)
+GND_R = 2.1                                # 10 AWG solar charger ground
 RET_R = 1.7                                # 12 AWG return conductor
 WIRE_12AWG_R = 2.0                         # a single 12 AWG hook-up wire with its insulation
 CHG_LINE_R = 4.0                           # 6 AWG charge line
@@ -229,7 +235,7 @@ RET_BEND = 3 * RET_R                       # swept right-angle bend radius (an R
 # cross-member to the wall riser.
 RM_X0 = EP_X + EP_COL_W - 6 - RELAY_MOD_W - 1    # relay block −X end, 1mm inside the EP right lip
 RM_Y0 = EP_CTRL_FACE_YD                    # on the MPPT cross-member's front face
-RM_Z0 = EP_H_HI - MPPT_H + 10              # level with the MPPT body
+RM_Z0 = MPPT_XM_Z0 + 40
 RM_TOP = RM_Z0 + RELAY_MOD_H
 RM_FACE = RM_Y0 + RELAY_MOD_D
 RELAY_IN = {"F": RM_X0 + 10, "D": RM_X0 + 48}      # relay 30 terminals (x), wired up into the block's underside
@@ -255,12 +261,13 @@ TRUNK_Z = ov.C_HGT - 13        # the ceiling trunk's top row, at roof-clip heigh
 # Each ceiling circuit has its OWN Yd lane up the riser on the board, in the ribbon order (A … F, then the Cct C pump feed — C1 — in front), so no
 # jog to the riser crosses another, and its own on the wall, spread so the pull-switch loop passes behind them.
 CCT_RISER_YD = {"A": 9.3, "D": 14.6, "B": 20, "F": 25.5, "C1": 33.3}
-CCT_WALL_LANE_YD = {"A": 12, "D": 14.9, "B": 20.2, "F": 25.5, "C1": 33.3}
+CCT_WALL_LANE_YD = {"A": 12, "D": 14.1, "B": 20.2, "F": 25.5, "C1": 33.3}
 CCT_WALL_DX = {"A": 7}           # A lies beside D: behind it there is no room for A and the pull-switch loop
 # The riser trunk is in two pieces: on the backboard up to the board's top edge, then on the wall. Between them each cable steps
 # EP_FACE_YD back to its wall lane at its own Z, the rearmost lowest, so no step crosses another cable.
 EP_TOP_Z = EP_PLY_Z0 + EP_LIP_H                 # 1572 — backboard top edge
-CCT_BOARD_STEP_Z = {"A": EP_TOP_Z + 9, "D": EP_TOP_Z + 16, "B": EP_TOP_Z + 23, "F": EP_TOP_Z + 30, "C1": EP_TOP_Z + 39}
+CCT_BOARD_STEP_Z = {"A": EP_TOP_Z + 9, "D": EP_TOP_Z + 16, "B": EP_TOP_Z + 19, "F": EP_TOP_Z + 30, "C1": EP_TOP_Z + 39}
+FAN_OUT_Z = EP_TOP_Z + 42       # A and B come back to the riser from their converters at this height, over the bonding wire, under the riser's wall piece
 EP_RISER_WALL_Z0 = EP_TOP_Z + 50                # 1622 — bottom of the riser's wall piece
 # In the ceiling trunk (inside Yd31.5–53.5, Z2344.5–2381.5) the cables lie in three rows, so a branch to a light passes over or under the rest:
 # C1 and F at the top, D under them, A (to the +X end) and B (to the −X end) at the bottom. (yd, z) of each.
@@ -320,12 +327,12 @@ def sw_studs(cx):
 INV_DISC_TERM_X, MAIN_TERM_X, PV_TERM_X = sw_studs(INV_DISC_CX), sw_studs(_DISC_X), sw_studs(_PVX)   # main: LOAD (→ busbar), LINE (contactor)
 PV_MPPT_X = EP_X + 200                    # the MPPT's PV inputs sit about here (the PV leads' MPPT end, fixed)
 _PVD_RZ = PV_DISC_Z + 35                  # PV-disconnect REAR terminal Z = box mid-height (rear-wired)
-_MPPT_PV_Z = (EP_H_HI - MPPT_H + 40, EP_H_HI - MPPT_H + 70)   # PV+ / PV− entry Z into the MPPT back
+_MPPT_PV_Z = (MPPT_Z - 56, MPPT_Z - 43)   # PV+ / PV− come through the cross-member below the terminal cover
 # Cut-outs (x, z, r) in the EP fascia: the m-Series front-panel mounting hole of each of the four switches. The MPPT cross-member has the
 # solar cables' drilled holes, each on its cable's crossing.
 EP_FASCIA_HOLES = [(x, EP_DISC_Z, M6006_HOLE_D / 2) for x in (_DISC_X, _PVX, INV_DISC_CX, MSW_X)]
 PV_DROP_X = EP_X + EP_COL_W - 19          # PV+ drop: down the right edge, inside the EP side lip, clear of the main disconnect
-MPPT_XM_HOLES = [(PV_MPPT_X - 4, _MPPT_PV_Z[0], PV_CABLE_HOLE / 2), (PV_MPPT_X - 20, _MPPT_PV_Z[1], PV_CABLE_HOLE / 2)]   # PV+ / PV− into the MPPT
+MPPT_XM_HOLES = [(MPPT_XC + MPPT_TERM_DX[k], z, PV_CABLE_HOLE / 2) for k, z in zip(("PV+", "PV-"), _MPPT_PV_Z)]   # PV+ / PV− into the MPPT
 
 # Cable glands of the IP65 box, one per cable: side ("floor" / "top"), size, x, Yd. The kit (cable-grommets) publishes no outside sizes:
 # body radius, nut radius over its corners and height outside are from Heyco's catalog and the PG-7 grip (measure before drilling).
@@ -385,7 +392,8 @@ BAR_LANDS = (("main feed", "+", 0, False, 3.2, 0), ("inverter +", "+", 0, True, 
              ("5026 -", "-", 3, False, 3.2, LUG_UP))
 DUPLEX_JOIN_DX = 4.5                          # a ceiling circuit's − wire joins its + in the 2-core cable at the riser's foot, this far −X of it
 RELAY_FEED_YD = RM_Y0 + 16                 # relay 30 legs, behind the 87 legs
-MPPT_POS, MPPT_NEG = ((EP_X + dx, EP_FACE_YD + 118, EP_H_HI - MPPT_H) for dx in (37, 23))   # its battery terminals, on the underside (ASSUMED)
+MPPT_TERM = {k: (MPPT_XC + dx, EP_CTRL_FACE_YD + MPPT_PLATE_T + MPPT_TERM_YD, MPPT_Z) for k, dx in MPPT_TERM_DX.items()}
+MPPT_GND = (MPPT_XC + 85, EP_CTRL_FACE_YD + MPPT_PLATE_T + 15, MPPT_Z + 12)          # its ground screw (scaled); the aluminum sheet is under the same feet
 BOND_LUG = (CONTAINER_FLAT_X - CONTAINER_CORR_PITCH - 24, 0, EP_TOP_Z + 32)   # the bonding wire's lug: bare steel of the wall just above the board, beside the pull-switch cable
 BOND_FOOT = (BOND_LUG[0] - 26, 6, BOND_LUG[2])                            # ... where the wire enters its barrel
 C_BLACK, C_RED = "#202020", "#8B1A1A"
@@ -406,15 +414,38 @@ def _on_leg(key, z):
     return next(a[:2] for a, b in zip(VIA[key], VIA[key][1:]) if a[:2] == b[:2] and min(a[2], b[2]) < z < max(a[2], b[2]))
 
 
+def conv_term(cct, term, fwd=0.0):
+    """(x, yd, z) where a wire enters terminal `term` of circuit `cct`'s converter, from below."""
+    return FAN_CONV_X[cct] + FAN_CONV_TERM[term], EP_CTRL_FACE_YD + FAN_CONV_TERM_YD + fwd, FAN_CONV_Z
+
+
+def _fan_supply_wires():
+    """Each fan's stretch between its fuse in the box and its riser: up to the converter, through its output fuse and back; and the switches' cable."""
+    red, out = CCT_WIRE_R, {}
+    for c in "AB":
+        color, run, side = CCT[c][0], f"Circuit {c} supply", 1 if c == "A" else -1
+        plus, (hx, hy, hz) = conv_term(c, "IN+"), FAN_HOLD_AT[c]
+        out |= {
+            c: (f"{run} (5026 -> converter)", FUSE_POS[c], plus, red, color),
+            f"{c} in -": (f"{run}, black core (cable -> converter)", (plus[0] - CCT_WIRE_R - RET_R, plus[1], FAN_CONV_Z - 24), conv_term(c, "IN-"), RET_R, C_BLACK),
+            f"{c} link": (f"{run}, link (converter IN- -> OUT-)", conv_term(c, "IN-", 3.6), conv_term(c, "OUT-", 3.6), RET_R, C_BLACK),
+            f"{c} fuse +": (f"{run}, output (converter -> 10A holder)", conv_term(c, "OUT+"), (hx, hy, hz + FAN_HOLD_L), WIRE_12AWG_R, color),
+            f"{c} out -": (f"{run}, black core (converter -> fan cable)", conv_term(c, "OUT-"), (hx + side * (CCT_WIRE_R + RET_R), hy, FAN_CONV_Z - 21), RET_R, C_BLACK),
+            f"{c} out": (f"{run} (10A holder -> riser)", (hx, hy, hz), (EP_RISER_X + CCT_WALL_DX.get(c, 0), CCT_WALL_LANE_YD[c], FAN_OUT_Z), red, color)}
+    ax, bx = ((conv_term(c, "REM-")[0] + conv_term(c, "REM+")[0]) / 2 for c in "AB")
+    yd, (_, lane, lz) = conv_term("A", "REM-")[1], VIA["fan switches"][-2]
+    out["fan switches"] = ("Fan switch cable (fascia -> converters)", (FAN_SW_AT[0], EP_CTRL_FACE_YD - TOGGLE_BODY_D + 6, FAN_SW_AT[1]), (ax, yd, FAN_CONV_Z), SWITCH_LOOP_CABLE_OD / 2, "#6B7280")
+    out["fan B switch"] = ("Fan switch cable, fan B cores (cable -> converter)", (bx, lane + SWITCH_LOOP_CABLE_OD / 2 + RET_R + 2.4, lz), (bx, yd, FAN_CONV_Z), RET_R, "#6B7280")
+    return out
+
+
 def _ep_wires():
     sw = lambda x, z=EP_DISC_Z: (x, SW_TERM_YD, z)  # noqa: E731
     lug = lambda n, d: (CHG_FUSE_X0, EP_FACE_YD + ANL_WIRE_YD, CHG_FUSE_STUD_Z[n] + d * CHG_WIRE_DZ)  # noqa: E731
     inv = lambda n: (INV_FUSE_XC, INV_STUD_YD, INV_FUSE_STUD_Z[n])  # noqa: E731
     w, e, green, gray = CCT_WIRE_R, CABLE_8AWG_R, "#2D7A2D", "#9AA0A6"
     chg_x, chg_y, chg_z = SHORE_CHG_X + SHORE_CHG_W / 2, EP_FACE_YD + SHORE_CHG_D / 2, SHORE_CHG_Z + SHORE_CHG_H
-    out = {
-        "A": ("Circuit A + (fuse -> riser)", FUSE_POS["A"], riser_foot("A"), w, CCT["A"][0]),
-        "B": ("Circuit B + (fuse -> riser)", FUSE_POS["B"], riser_foot("B"), w, CCT["B"][0])}
+    out = _fan_supply_wires()
     for c in "DF":
         out[f"{c} feed"] = (f"Circuit {c} fuse -> relay", FUSE_POS[c], (RELAY_IN[c], RELAY_FEED_YD, RM_Z0), w, CCT[c][0])
         out[c] = (f"Circuit {c} + (relay -> riser)", (RELAY_OUT[c], RELAY_OUT_YD, RM_Z0), riser_foot(c), w, CCT[c][0])
@@ -431,10 +462,11 @@ def _ep_wires():
         "relay ground": ("Relay coil ground (relay block -> 5026 neg bus)", (RM_X0 + 6, RM_Y0 + 32, RM_Z0), neg_screw(*RELAY_GND_SCREW), RET_R, C_BLACK),
         "5026 -": ("5026 neg stud -> (-) busbar link (6 AWG)", NEG_STUD, _on_bar("-", 3, 3.5, LUG_UP), 3.5, C_BLACK),
         "5026 +": ("(+) busbar -> 5026 + stud jumper (4 AWG)", _on_bar("+", 1, 5), POS_STUDS[0], 5, "#C0392B"),
-        "charge +": ("Charge line (MPPT -> charge fuse)", MPPT_POS, lug(1, 1), CHG_LINE_R, C_RED),
+        "charge +": ("Charge line (MPPT -> charge fuse)", MPPT_TERM["BAT+"], lug(1, 1), CHG_LINE_R, C_RED),
         "charge link": ("Charge line (charge fuse -> contactor battery stud)", lug(0, -1), CHG_LINK_LUG, CHG_LINE_R, C_RED),
         "fuse feed": ("Charge line (charge fuse stud -> 5045 fuse block)", lug(0, 1), FUSE4_FEED, CHG_LINE_R, C_RED),
-        "charge -": ("Charge line (MPPT - -> (-) busbar)", MPPT_NEG, _on_bar("-", 2, CHG_LINE_R), CHG_LINE_R, C_BLACK),
+        "charge -": ("Charge line (MPPT - -> (-) busbar)", MPPT_TERM["BAT-"], _on_bar("-", 2, CHG_LINE_R), CHG_LINE_R, C_BLACK),
+        "mppt ground": ("Solar charger ground wire (charger -> container bonding point)", MPPT_GND, (BOND_LUG[0], 8, BOND_LUG[2] - 8), GND_R, "#2D7A2D"),
         "bond": ("Bonding wire (4 AWG, (-) busbar -> container wall)", _on_bar("-", 3, 5), BOND_FOOT, 5, "#4C8C2B"),
         "inverter +": ("Cct E + feed (8 AWG, (+) busbar -> 5005 40A)", _on_bar("+", 0, e, LUG_UP), inv(1), e, CCT["E"][0]),
         "inverter link": ("Cct E + link (8 AWG, 5005 -> 6006)", inv(0), sw(INV_DISC_TERM_X[0]), e, CCT["E"][0]),
@@ -447,8 +479,8 @@ def _ep_wires():
         "estop link": ("E-stop parallel link (interior -> exterior E-stop)", (EP_X + EP_ESTOP_DX + 16, EP_CTRL_FACE_YD - ESTOP_BODY_D, EP_ESTOP_Z),
                        (PWR_PANEL_X + PP_ESTOP_XY[0], PP_IN_Y, PWR_PANEL_Z + PP_ESTOP_XY[1]), ESTOP_LINE_R, "#586070"),
         "PV + in": ("PV feed (+ solar busbar -> array disconnect, top)", pv_bus_end(0, 0), sw(PV_TERM_X[1]), PV_LINE_R, green),
-        "PV + out": ("PV feed (array disconnect -> MPPT, top)", sw(PV_TERM_X[0]), (PV_MPPT_X - 4, EP_CTRL_FACE_YD, _MPPT_PV_Z[0]), PV_LINE_R, green),
-        "PV -": ("PV- feed (- solar busbar -> MPPT -)", pv_bus_end(1, 0), (PV_MPPT_X - 20, EP_CTRL_FACE_YD, _MPPT_PV_Z[1]), PV_LINE_R, gray),
+        "PV + out": ("PV feed (array disconnect -> MPPT)", sw(PV_TERM_X[0]), MPPT_TERM["PV+"], PV_LINE_R, green),
+        "PV -": ("PV- feed (- solar busbar -> MPPT -)", pv_bus_end(1, 0), MPPT_TERM["PV-"], PV_LINE_R, gray),
         "120V": ("Cct E AC line (inlet box -> cooler outlet box)", ac.cable_end("inverter inlet"), ac.cable_end("cooler outlet"), AC_CABLE[0] / 2, "#E8884A"),
         "shore AC": ("Shore charger AC line (shore inlet box -> outlet box)", ac.cable_end("shore inlet"), ac.cable_end("charger outlet"), AC_CABLE[0] / 2, "#E8B04A"),
         "AC cord": ("Cct E AC cord (inverter -> inlet box)", *ac.cord_ends(), 4, "#303030"),
@@ -471,7 +503,9 @@ def wire_points(key):
 
 # P-clips on the board's cables: (cable, center, axis the cable runs along there). Each stands on the surface behind it, the solar cable
 # to the charger on the shelf-side lip (the 120V line runs behind it).
-EP_CLIPS = (("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212, z), "z") for z in (1540, 1200, 910)), ("120V", (2092, 29, 790), "z"), ("120V", (1975, 29, 962), "x"), ("120V", (1857, 29, 1200), "z"), ("120V", (1857, 29, 1520), "z"), ("120V", (1857, 11, 1690), "z"),
+EP_CLIPS = (("A out", (2068, 124.5, 1675), "z"), ("B out", (2044, 124.5, 1675), "z"), ("A fuse +", (2088, 124.5, 1715), "z"), ("B fuse +", (1995, 124.5, 1715), "z"),
+            ("fan switches", (1875, 124.6, 1643), "x"), ("fan switches", (2147, 124.6, 1643), "x"), *(("fan switches", (1840.5, 64, z), "z") for z in (1100, 1350, 1480)),
+            ("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212, z), "z") for z in (1540, 1200, 910)), ("120V", (2092, 29, 790), "z"), ("120V", (1975, 29, 962), "x"), ("120V", (1857, 29, 1200), "z"), ("120V", (1857, 29, 1520), "z"), ("120V", (1857, 11, 1690), "z"),
             ("estop trip", (2020.3, 29.5, 830), "z"), ("shore +", (1955, 48, 921), "x"), ("coil ground", (2036, 39.5, 860), "z"), ("coil ground", (1990, 39.5, 1124), "x"), ("charge +", (1924, 90, 1122.5), "x"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
             ("PV + in", (1735, 32, 1864), "x"), ("PV + in", (1900, 32, 1864), "x"), ("PV + in", (2150, 56, 1908), "x"), ("PV + in", (2210, 56, 1520), "z"), ("PV + in", (2160, 40, 1133), "x"),
             ("PV + out", (1955, 47, 1010), "x"), ("PV + out", (1857, 47, 1290), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 24, 1045), "z"),
@@ -480,7 +514,7 @@ EP_CLIPS = (("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212
 
 def on_lip(key, c, axis):
     """Whether this clip stands on the shelf-side lip's inner face."""
-    return axis == "z" and (key == "PV + out" or key == "shore AC" and c[2] < EP_TOP_Z)
+    return axis == "z" and (key in ("PV + out", "fan switches") or key == "shore AC" and c[2] < EP_TOP_Z)
 
 
 def ac_parts(rows):
@@ -516,6 +550,8 @@ def ep_run(key, **kw):
 ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center; or (x, y, z, text, leader) on a computed run end
     ("Solar Panel 2 (200W)", "SOLAR ARRAY\n3x 200W (30deg tilt)", -200, -700, 700),
     ("MPPT Controller (100/50)", "MPPT 100/50", -228, 150, 175),
+    ("Fan A converter (Victron Orion-Tr 12/12-9)", "FAN CONVERTERS A / B\n12.8V, each with its own 10A fuse", 330, 150, 130),
+    ("Fan B switch toggle", "FAN SWITCHES A / B", -160, 150, -40),
     ("Fuse Block base (Blue Sea 5026)", "FUSE BLOCK (Blue Sea 5026)\n" + " ".join(f"{c} {CCT_FUSE[c]}" for c in sorted(FUSEBLK_SLOT, key=FUSEBLK_SLOT.get)), -230, 150, 80),
     ("Busbar (+)", "+/- BUSBARS", -202, 150, 103),
     ("Main Disconnect (m-Series)", "MAIN DISCONNECT", 157, 150, 83),
@@ -568,7 +604,7 @@ PV_CLIP_SHIM_W = 2 * (EP_PLY_X1 - EQPANEL_T - PV_DROP_X)   # PV-feed clip shims:
 def wall_backing(c):
     """The backing behind a cable P-clip on the EP wall: the external panel's face-plate inner surface inside the
     hood, the IP65 back plate inside the enclosure, the EP plywood's face over the board, else the wall's inner flats (Yd 0)."""
-    x, _, z = c
+    x, y, z = c
     if PWR_PANEL_X <= x <= PWR_PANEL_X + PWR_PANEL_W and PWR_PANEL_Z <= z <= PWR_PANEL_Z + PWR_PANEL_H:
         return 1, PP_IN_Y
     ix0, iz0 = EP_X + IP65_ENCL_X, IP65_ENCL_Z0
@@ -576,6 +612,8 @@ def wall_backing(c):
         return 1, IP65_PLATE_YD
     if EP_PLY_X0 <= x <= EP_PLY_X1 and z <= EP_TOP_Z:
         return 1, EP_FACE_YD
+    if y > EP_CTRL_FACE_YD and z >= FAN_XM_Z0:
+        return 1, EP_CTRL_FACE_YD
     return 1, 0.0
 
 
@@ -600,8 +638,8 @@ def _run_points(cct, load):
 
 
 def up_head(cct):
-    """A ceiling circuit from its fuse (A, B) or its relay (D, F) into the riser and up it to the ceiling trunk."""
-    pts = wire_points(cct)
+    """A ceiling circuit from its converter's output fuse (A, B) or its relay (D, F) into the riser and up it to the ceiling trunk."""
+    pts = wire_points(f"{cct} out" if f"{cct} out" in EP_WIRES else cct)
     return _dedup([*pts, *riser_top(cct, pts[-1][2])])
 
 
@@ -807,11 +845,12 @@ def run_phases(cct, load):
 def _run(cct, load, part="all"):
     """part (build-order model) = one of run_phases."""
     pts = _run_points(cct, load) if part == "all" else run_phases(cct, load)[part]
+    on_board = ep_cable_clips(f"{cct} out")
     if part == "riser":
-        return draw.ruby_pipe_run(f"Circuit {cct} riser drop ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
+        return draw.ruby_pipe_run(f"Circuit {cct} riser drop ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND) + "\n" + on_board
     run = draw.ruby_pipe_run(f"Circuit {cct} ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
     clips = draw.ruby_clip_run(f"Circuit {cct}", off_trunk(pts, load), r=CCT_WIRE_R)
-    return run + ("\n" + clips if clips else "")
+    return "\n".join(q for q in (run, clips, on_board if part == "all" else "") if q)
 
 
 def off_trunk(pts, load):
@@ -894,6 +933,50 @@ def ep_interior(external_links=True):
     return '\n'.join([power_core(external_links=external_links), battery(), inverter(), cct_e_feed()])
 
 
+def fan_conv_holes(cct):
+    """(x, z) of one converter's four screws."""
+    cx, cz = FAN_CONV_X[cct] + FAN_CONV_W / 2, FAN_CONV_Z + FAN_CONV_H / 2
+    return [(cx + sx * FAN_CONV_HOLE_W / 2, cz + sz * FAN_CONV_HOLE_H / 2) for sx in (-1, 1) for sz in (-1, 1)]
+
+
+FAN_SUP_WIRES = [f"{c}{k}" for c in "AB" for k in ("", " in -", " link", " fuse +", " out -")] + ["fan switches", "fan B switch"]
+
+
+def fan_supply(xl, xr):
+    """Above the solar charger, on their own cross-member from xl to xr: for each fan a converter that holds its voltage inside the fan's range and a fuse on the
+    converter's output, with the wires from the fuse box and between them. The output cables are the first stretch of circuits A and B (_run)."""
+    steel, face = draw.C_STEEL, EP_CTRL_FACE_YD
+    p = [draw.ruby_box("Fan converter cross-member (18mm ply, spans EP sides, rebated)", x0, face - EQPANEL_T, z0, xr - x0, EQPANEL_T, z1 - z0, color=draw.C_PLY, alpha=0.3)
+         for x0, z0, z1 in ((xl, FAN_XM_Z0, EP_LIP_TOP_L), (FAN_XM_CUT_X, EP_LIP_TOP_L, FAN_XM_Z0 + FAN_XM_H))]
+    for c in "AB":
+        x, (lx, lz), (hx, hy, hz) = FAN_CONV_X[c], FAN_CONV_LED, FAN_HOLD_AT[c]
+        p.append(draw.ruby_box(f"Fan {c} converter (Victron Orion-Tr 12/12-9)", x, face, FAN_CONV_Z, FAN_CONV_W, FAN_CONV_D, FAN_CONV_H, color="#2E6DB4"))
+        p.append(draw.ruby_cylinder(f"Fan {c} converter light, taped over", x + lx, face + FAN_CONV_D, FAN_CONV_Z + lz, FAN_CONV_TAPE_D / 2, 0.5, color="#202020", axis="y"))
+        p.append(draw.ruby_box(f"Fan {c} output fuse holder (10A)", hx - FAN_HOLD_W / 2, hy - FAN_HOLD_BASE / 2, hz, FAN_HOLD_W, FAN_HOLD_BASE, FAN_HOLD_L, color="#222222"))
+        p.append(draw.ruby_box(f"Fan {c} output fuse holder (10A) cover", hx - FAN_HOLD_W / 2, hy + FAN_HOLD_BASE / 2, hz + (FAN_HOLD_L - FAN_HOLD_COVER_L) / 2, FAN_HOLD_W, FAN_HOLD_COVER_H, FAN_HOLD_COVER_L, color="#222222"))
+        p += [draw.ruby_bolt("Converter screw #6 × 5/8in", hx, face, hz, FAN_CONV_FOOT_T, axis="y", color=steel, head="far", nut=None, spec="91070A252") for hx, hz in fan_conv_holes(c)]
+    p += [ep_run(k, elbow_r=2 * EP_WIRES[k][3]) for k in FAN_SUP_WIRES]
+    return [*p, ep_cable_clips("A fuse +", "B fuse +", "fan switches")]
+
+
+def fan_switch_window():
+    """(x0, x1, z0, z1) of the opening in the fascia behind the fans' switch plate."""
+    (x, z), w, h = FAN_SW_AT, FAN_SW_WINDOW_W / 2, FAN_SW_WINDOW_H / 2
+    return x - w, x + w, z - h, z + h
+
+
+def fan_switches():
+    """The two fans' toggle switches on their steel plate over that window."""
+    (x, z), y, w, h = FAN_SW_AT, EP_CTRL_FACE_YD, FAN_SW_PLATE_W, FAN_SW_PLATE_H
+    lid = y + FAN_SW_PLATE_T
+    p = [draw.ruby_box("Fan switch plate (3mm steel)", x - w / 2, y, z - h / 2, w, FAN_SW_PLATE_T, h, color=draw.C_STEEL)]
+    for c, dx in (("A", FAN_SW_DX), ("B", -FAN_SW_DX)):
+        p.append(draw.ruby_box(f"Fan {c} switch body", x + dx - TOGGLE_BODY_W / 2, y - TOGGLE_BODY_D, z - TOGGLE_BODY_H / 2, TOGGLE_BODY_W, TOGGLE_BODY_D, TOGGLE_BODY_H, color="#3A3A3A"))
+        p.append(draw.ruby_cylinder(f"Fan {c} switch bushing", x + dx, lid, z, TOGGLE_BUSH_D / 2, TOGGLE_BUSH_L, color="#B8BCC0", axis="y"))
+        p.append(draw.ruby_cylinder(f"Fan {c} switch toggle", x + dx, lid + TOGGLE_BUSH_L, z, TOGGLE_D / 2, TOGGLE_L, color="#C0202A", axis="y"))
+    return p
+
+
 def power_core(external_links=True, links_only=False):
     """EP internals on a PLYWOOD BACKING PANEL, with the DC gear inside a ghosted IP65 enclosure
     (its back IS the plywood): MPPT, fuse block,
@@ -927,11 +1010,14 @@ def power_core(external_links=True, links_only=False):
         z_lo, z_hi = BA_H_LO - 12, BA_H_LO - 12 + _ply_h
         if side == "right":                                # one board, its front edge relieved where the BV-05 handle swings
             nz0, nz1 = BV05_Z - EP_LIP_VALVE_NOTCH_HALF, BV05_Z + EP_LIP_VALVE_NOTCH_HALF   # ... and cut back where the fascia laps it
+            z_hi = EP_LIP_TOP_R
             spans = [(z_lo, nz0, ld), (nz0, nz1, ld - EP_LIP_VALVE_NOTCH_D), (nz1, _ACCESS_Z0 - EP_FASCIA_CLR, ld), (_ACCESS_Z0 - EP_FASCIA_CLR, _ACCESS_Z1 + EP_FASCIA_CLR, ld - EQPANEL_T), (_ACCESS_Z1 + EP_FASCIA_CLR, z_hi, ld)]
         else:
             spans = [(z_lo, z_hi, ld)]
         for z0_, z1_, d_ in spans:
             p.append(draw.ruby_box(nm, lx, EP_FACE_YD, z0_, 18, d_, z1_ - z0_, color=draw.C_PLY, alpha=0.3))
+        if side == "left":                                 # the same board's tongue, up to the fans' cross-member
+            p.append(draw.ruby_box(nm, lx, EP_TONGUE_YD, z_hi, 18, _ACCESS_YF - EP_TONGUE_YD, EP_LIP_TOP_L - z_hi, color=draw.C_PLY, alpha=0.3))
     # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars (the DC
     # distribution terminals that need sealing), mounted ON the plywood (its back IS the plywood). The
     # MPPT, main disconnect, battery and inverter mount on the plywood outside it.
@@ -941,12 +1027,17 @@ def power_core(external_links=True, links_only=False):
     # MPPT mounts on a plywood CROSS MEMBER that SPANS the two EP side lips (housed in a 9mm rebate in
     # each), exactly like the access panel below — NOT its own little sub-panel. Transparent, so the gear
     # behind reads through; the MPPT body surface-mounts on its front face (Yd = EP_CTRL_FACE_YD).
-    _sp_z0, _sp_h = EP_H_HI - EP_MPPT_XM_H, EP_MPPT_XM_H
+    _sp_z0, _sp_h = MPPT_XM_Z0, MPPT_XM_H
     p.append(draw.ruby_box("MPPT cross-member (18mm ply, spans EP sides, rebated)",
                          _xm_l, _ACCESS_YB, _sp_z0, _xm_r - _xm_l, 18, _sp_h, color=draw.C_PLY, alpha=0.3,
                          holes=MPPT_XM_HOLES, hole_axis="y"))
-    p.append(draw.ruby_box("MPPT Controller (100/50)", EP_X + 15, EP_CTRL_FACE_YD,
-                         EP_H_HI - MPPT_H, MPPT_W, MPPT_D, MPPT_H, color="#3A5BA0"))
+    p += fan_supply(_xm_l, _xm_r)
+    _px, _pz, _pw, _ph = MPPT_PLATE
+    p.append(draw.ruby_box("MPPT aluminum sheet (1/8in)", _px, EP_CTRL_FACE_YD, _pz, _pw, MPPT_PLATE_T, _ph, color=draw.C_ALUM))
+    p.append(draw.ruby_box("MPPT Controller (100/50)", MPPT_X, EP_CTRL_FACE_YD + MPPT_PLATE_T, MPPT_Z, MPPT_W, MPPT_D, MPPT_H, color="#3A5BA0"))
+    _cw, _ch, _cd, _cb = MPPT_COVER
+    p.append(draw.ruby_box("MPPT terminal cover (WireBox-M)", MPPT_XC - _cw / 2, EP_CTRL_FACE_YD + MPPT_PLATE_T + _cb, MPPT_Z - _ch, _cw, _cd, _ch, color="#2A2A2E"))
+    p.append(ep_run("mppt ground", elbow_r=3 * GND_R))
     # The solar feeds + the E-stop link run OUT to the external panel; ext_links lets the overview draw them on a SEPARATE tag.
     ext_links = [ep_run("PV + in"), ep_run("PV + out"), ep_run("PV -")]
     ext_links.append(ep_cable_clips("PV + in", "PV + out", "PV -"))
@@ -997,7 +1088,8 @@ def power_core(external_links=True, links_only=False):
                          _ACCESS_YF - _ACCESS_YB, _ACCESS_Z1 - _ACCESS_Z0, color=draw.C_PLY, alpha=0.3,
                          holes=EP_FASCIA_HOLES, hole_axis="y",
                          cutouts=[(ies_cx - ESTOP_WINDOW_W / 2, ies_cx + ESTOP_WINDOW_W / 2,
-                                   ies_cz - ESTOP_WINDOW_H / 2, ies_cz + ESTOP_WINDOW_H / 2)]))
+                                   ies_cz - ESTOP_WINDOW_H / 2, ies_cz + ESTOP_WINDOW_H / 2), fan_switch_window()]))
+    p += fan_switches()
     p.append(draw.ruby_box("Interior E-stop mounting plate (3mm steel)", ies_cx - ESTOP_PLATE_W / 2, _ACCESS_YF,
                            ies_cz - ESTOP_PLATE_H / 2, ESTOP_PLATE_W, ESTOP_PLATE_T, ESTOP_PLATE_H, color=draw.C_STEEL,
                            holes=[(ies_cx, ies_cz, ESTOP_HOLE_D / 2)], hole_axis="y"))
@@ -1040,6 +1132,11 @@ def ep_clips(zs=EP_XM_CLIP_Z):
     return [(x, d, z) for x, d in ((EP_PLY_X0 + EQPANEL_T, 1), (EP_PLY_X1 - EQPANEL_T, -1)) for z in zs]
 
 
+def fan_xm_clips():
+    """The same for the fans' cross-member."""
+    return [(x, d, z) for x, d, side in ((EP_PLY_X0 + EQPANEL_T, 1, "left"), (EP_PLY_X1 - EQPANEL_T, -1, "right")) for z in FAN_XM_CLIP_Z[side]]
+
+
 def ep_fixings():
     """What holds the EP's ply together and to the wall: 8 weld studs, the lips' back screws, the cross-member's clips, the fascia's screws, the battery shelf's angles."""
     p, m, back = [], EP_CLIP_SCREW_IN, EP_CTRL_FACE_YD - EQPANEL_T
@@ -1047,7 +1144,7 @@ def ep_fixings():
         p += draw.wall_stud_m6("EP backboard", x, z, EP_FACE_YD)
     for x in (EP_PLY_X0 + EQPANEL_T / 2, EP_PLY_X1 - EQPANEL_T / 2):
         p += [draw.ruby_flat_head("EP lip screw #8 × 2in", x, 0, z, WS8_D / 2, SKID_BLOCK_SCREW_L, axis="y", head_end=-1, color=draw.C_STEEL, spec="90031A205") for z in EP_LIP_SCREW_Z]
-    for x, d, z in ep_clips():
+    for x, d, z in ep_clips() + fan_xm_clips():
         p += ep_angle("Cross-member clip (1×1×3/16in angle)", x, back, z - EP_CLIP_L / 2, ((d, 0, 0), (0, -1, 0)), EP_CLIP_L, "z")
         p.append(ep_clip_screw("EP clip screw #14 (cross-member)", x + d * m, back, z, (0, 1, 0)))
         p += [ep_clip_screw("EP clip screw #14 (lip)", x, back - m, z + s * EP_CLIP_LIP_DZ, (-d, 0, 0)) for s in (-1, 1)]
@@ -1079,9 +1176,10 @@ def ep_gear_fixings():
             p.append(draw.ruby_cylinder(f"{nm} tee-nut M6 flange", x, tn, z, TEENUT_M6_FLANGE_D / 2, TEENUT_M6_FLANGE_T, color=steel, axis="y"))
             p.append(draw.ruby_cylinder(f"{nm} tee-nut M6 barrel", x, tn + TEENUT_M6_FLANGE_T, z, TEENUT_M6_BARREL_D / 2, TEENUT_M6_L - TEENUT_M6_FLANGE_T, color=steel, axis="y"))
     p += [draw.ruby_cylinder(f"IP65 box washers behind the corner ({IP65_WASHER_N} × Ø18)", x, EP_FACE_YD, z, IP65_WASHER_OD / 2, IP65_WASHER_N * IP65_WASHER_T, color=steel, axis="y") for x, z in IP65_SCREWS]
-    for name, holes, face, foot in (("Inverter", INV_SCREWS, EP_FACE_YD, INV_FOOT_T), ("MPPT", MPPT_SCREWS, EP_CTRL_FACE_YD, MPPT_FOOT_T)):
-        p += [draw.ruby_bolt(f"{name} foot screw #6 × 5/8in", x, face, z, foot, axis="y", color=steel, head="far", nut=None,
-                             spec="91070A252", washer_spec="93475A240", washers=(1, 0)) for x, z in holes]
+    p += [draw.ruby_bolt("Inverter foot screw #6 × 5/8in", x, EP_FACE_YD, z, INV_FOOT_T, axis="y", color=steel, head="far", nut=None,
+                         spec="91070A252", washer_spec="93475A240", washers=(1, 0)) for x, z in INV_SCREWS]
+    p += [draw.ruby_bolt("MPPT foot screw #14 × 3/4in", x, EP_CTRL_FACE_YD + MPPT_FOOT_T + MPPT_PLATE_T - SMS14_L, z, SMS14_L, radius=SMS14_D / 2, axis="y", color=steel, head="far", nut=None,
+                         spec="90190A313") for x, z in MPPT_SCREWS]
     for x, z in anl_block_holes():
         p.append(draw.ruby_cylinder("Fuse block screw #10 × 1in", x, EP_FACE_YD + ANL_BASE_T - WS10_L, z, WS10_D / 2, WS10_L, color=steel, axis="y"))
         p.append(draw.ruby_cylinder("Fuse block screw #10 × 1in head", x, EP_FACE_YD + ANL_BASE_T, z, WS10_HEAD_D / 2, WS10_HEAD_H, color=steel, axis="y"))

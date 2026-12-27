@@ -30,7 +30,7 @@ Modeled dimensions are the `tbs_constants.py` value(s) the generators draw. mm.
 | 2 | LiFePO4 battery, 100Ah 12V (Renogy Mini, self-heating) | 138×229×213 — eng-specs/12V_20100Ah_20Self-Heating_20Mini_20Battery_20UM.pdf | `BA_PACK_W/BA_D/BA_H_HI` | ✅ FIXED |
 | 3 | Shurflo 2088-554-144 pump (×5 — P-01 Blue supply / P-02 Brown recycle-spray / P-03 waste evac / P-04 tray drain / P-05 Brown drain) | 216×127×114 — eng-specs/Shurflow-2088-554-144.pdf | `PUMP_D×PUMP_YD_SPAN×Z` | ✅ FIXED (minor) — protrusion PUMP_D 100→114 |
 | 4 | Big Blue filter housing 4.5"×20" (separate) | Ø184×594 — listing: Pentek product page — 7 × 7 × 21in, no spec sheet published (owner, 2026-12-21); the model keeps 594mm overall (23-3/8in): 21in is short for a 20in cartridge + head, measure one on arrival | `BB_OD/BB_H` | 3-separate design of record (2026-07): combo → 3 separate housings + frame per plumbing-report §3.1/§7.2. Prices indicative — firm at the Aug-2026 re-price. |
-| 5 | Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm | 150×150×50 — eng-specs/OD172SAP.pdf | `FAN_DIAM/FAN_BODY_D` | ✅ FIXED |
+| 5 | Orion Fans OD172SAP-12HHB 12V DC axial fan, 172×150×51mm | 150×150×50 — eng-specs/OD172SAP.pdf | `FAN_DIAM/FAN_BODY_D` | ✅ FIXED |
 | 6 | Evaporative cooler | 508×254×711 — listing: Home Depot MC18MT specifications — H28 × W10 × D20in, 16 lb, 82 W, 0.7 A, 115 V, 5 gal, 1,300 CFM (owner, 2026-12-21); no manufacturer sheet on file | `EVAP_W/EVAP_D/EVAP_H` | ✅ RESOLVED |
 | 7 | SeaFlo accumulator (0.75 L) | 200×127×125 — eng-specs/1-220Z5092110458.pdf | `ACC_D/ACC_BODY_H/ACC_CAP_H` | ✅ FIXED — cylinder 150→200 |
 | 8 | 304 SS square tube 1½×1½×0.062in, single 17ft4in * | 38×38×1.6 | `SPRAY_BAR_BEAM_W/SPRAY_BAR_BEAM_H` |  |
@@ -99,7 +99,7 @@ listed for completeness; confirm the drawn size equals the catalog dimension:
 | Rod-end bearing | GIR25-DO / McMaster 60645K73 | 25 mm bore | confirm |
 | Drum bearing | SKF 6215-2RS1 | 75×130×25 | confirm |
 | Solar panel | Renogy 200 W | ~1,491×699×35 (external) | no clash |
-| MPPT | Victron 100/50 | ~100×113×40 (in enclosure) | no clash |
+| MPPT | Victron 100/50 | 186×132×71 (on the EP) | no clash |
 
 ---
 

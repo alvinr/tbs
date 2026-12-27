@@ -59,7 +59,8 @@ def board():
     P.append(Part(post, post, K.rod((x, y, t.BA_H_HI), UP, 4, z - t.CABLE_2_0_R - t.BA_H_HI), None, "lifepo4-100ah", "#8A8A8A", make="bought", plain=True))
     for reg, name, at in (("shore-charger", "Shore charger (Victron Blue Smart IP65 12/15)", (t.SHORE_CHG_X, BOARD, t.SHORE_CHG_Z)), ("cooler-inverter", "Cct E Inverter (12->120V AC)", (t.INVERTER_X, BOARD, t.INVERTER_Z)),
                           ("inverter-dc-protection", "Inverter fuse (Blue Sea 5005, 40A ANL)", (em.INV_FUSE_X0, BOARD, em.INV_FUSE_Z0)), ("mppt-charge-fuse", "Charge-line Fuse (60A, MPPT to battery)", (em.CHG_FUSE_X0, BOARD, em.CHG_FUSE_Z0)),
-                          ("battery-fuse-block", "Battery-side fuse block (Blue Sea 5045)", (em.FUSE4_X0, BOARD, em.FUSE4_Z0)), ("mppt-100-50", "MPPT Controller (100/50)", (t.EP_X + 15, FACE, t.EP_H_HI - t.MPPT_H)),
+                          ("battery-fuse-block", "Battery-side fuse block (Blue Sea 5045)", (em.FUSE4_X0, BOARD, em.FUSE4_Z0)), ("mppt-100-50", "MPPT Controller (100/50)", (t.MPPT_X, FACE + t.MPPT_PLATE_T, t.MPPT_Z)),
+                          ("mppt-wirebox", "MPPT terminal cover (WireBox-M)", (t.MPPT_XC - t.MPPT_COVER[0] / 2, FACE + t.MPPT_PLATE_T + t.MPPT_COVER[3], t.MPPT_Z - t.MPPT_COVER[1])),
                           ("relay-12v-iso", "", (em.RM_X0, em.RM_Y0, em.RM_Z0))):
         P += bought.put(reg, None, name, at)
     return P + bought.put("estop-internal", None, "Interior E-stop", (t.EP_X + t.EP_ESTOP_DX, FACE + t.ESTOP_PLATE_T, t.EP_ESTOP_Z), plate=t.ESTOP_PLATE_T)
@@ -130,6 +131,16 @@ def drain_switches():
     return P
 
 
+def fan_supply():
+    """Each fan's converter and output fuse on their cross-member over the solar charger, and both switches in the fascia."""
+    P = []
+    for c in "AB":
+        P += bought.put("fan-converter", None, f"Fan {c} ", (t.FAN_CONV_X[c], FACE, t.FAN_CONV_Z))
+        P += bought.put("fan-fuse-holder", None, f"Fan {c} output fuse holder (10A)", t.FAN_HOLD_AT[c])
+    x, z = t.FAN_SW_AT
+    return P + bought.put("fan-switches", None, "", (x, FACE + t.FAN_SW_PLATE_T, z), dx=t.FAN_SW_DX)
+
+
 def cooler():
     return bought.put("evap-cooler-mc18m", None, "Evap Cooler (Hessaire MC18M, external)", (t.EVAP_DUCT_X + t.EVAP_W / 2, -t.WALL_T - t.EVAP_D - 100, 0), x=OUT, y=(-1, 0, 0))
 
@@ -153,7 +164,7 @@ def solar_array():
 
 
 def build():
-    return solar_array() + switches() + enclosure() + board() + mains() + outside() + lights() + drain_switches() + cooler(), []
+    return solar_array() + switches() + enclosure() + board() + mains() + outside() + lights() + drain_switches() + fan_supply() + cooler(), []
 
 
 def swap(parts):

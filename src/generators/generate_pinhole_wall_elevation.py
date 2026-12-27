@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 from tbs_constants import EP_FACE_YD, BA_FRONT_YD
-from tbs_constants import PULL_SW_X, C_LEN, C_HGT, PH_X, PH_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_STOW_X, EVAP_H, EVAP_STOW_Z, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_D, PUMP_PIPE_OD, PUMP_PIPE_WALL, TAP_X, TAP_Z, SHELF_X_L, SHELF_X_R, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_YD_NEAR, SHELF_DEPTH, PULL_CORD_BOTTOM_Z, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_W, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, CONTAINER_FLAT_X, CONTAINER_CORR_PITCH, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, SPRAY_BAR_FEED_Z, BV05_X, BV05_Z, BV06_Z, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_EVAP, C_ELEC, C_BATT, C_PINHOLE_EQ, ZONE_R_START, BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_FILTER_CAP_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, DIAGRAMS_DIR
+from tbs_constants import PULL_SW_X, C_LEN, C_HGT, PH_X, PH_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_STOW_X, EVAP_H, EVAP_STOW_Z, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, EP_X, EP_W, EP_H_LO, EP_LIP_TOP_R, BA_X, BA_W, BA_H_LO, BA_D, PUMP_PIPE_OD, PUMP_PIPE_WALL, TAP_X, TAP_Z, SHELF_X_L, SHELF_X_R, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_YD_NEAR, SHELF_DEPTH, PULL_CORD_BOTTOM_Z, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_W, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, CONTAINER_FLAT_X, CONTAINER_CORR_PITCH, WALKWAY_BRACKET_XS, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, SPRAY_BAR_FEED_Z, BV05_X, BV05_Z, BV06_Z, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_EVAP, C_ELEC, C_BATT, C_PINHOLE_EQ, ZONE_R_START, BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_FILTER_CAP_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, DIAGRAMS_DIR
 from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, draw_mixed_pipe, fmt_mm, fmt_dia,
                          draw_pipe_path as _tbs_pipe_path)
 from tbs_title_block import title_block
@@ -178,7 +178,7 @@ CONDUIT_OD = 10              # conduit outer diameter (mm)
 conduit_drops = [
     # (X center mm, Z top of device mm)
     (EVAP_DUCT_X,          EVAP_DUCT_Z + EVAP_DUCT_D / 2),  # evap duct — circuit E
-    (EP_X + EP_W / 2,      EP_H_HI),                 # electrical panel
+    (EP_X + EP_W / 2,      EP_LIP_TOP_R),                 # electrical panel
     (BA_X + BA_W / 2,      BA_STACK_TOP),            # battery bank
     (PWR_PANEL_X + PWR_PANEL_W / 2, PWR_PANEL_Z + PWR_PANEL_H),  # ext power panel
     (PS_X_D,               PS_Z + 15),                # pull-cord switch D
@@ -330,7 +330,7 @@ ax.text(sx(PWR_PANEL_X + PWR_PANEL_W / 2), sz(PWR_PANEL_Z + PWR_PANEL_H * 0.3), 
         "EXT. POWER\nPANEL\n(FLUSH)", ha="center", va="center", fontsize=4.5, color=C_OUT, zorder=6, **FONT)
 
 # ── Electrical panel (EP) ──────────────────────────────────────────────────
-equip_block(EP_X, EP_H_LO, EP_W, EP_H_HI - EP_H_LO,
+equip_block(EP_X, EP_H_LO, EP_W, EP_LIP_TOP_R - EP_H_LO,
             "ELECTRICAL\nPANEL (EP)", C_ELEC, label_fs=5)
 
 # ── Battery bank (BAT) ────────────────────────────────────────────────────
@@ -585,8 +585,8 @@ draw_dim_v(ax, rx1, sz(0), sz(WALKWAY_H),
            f"{fmt_mm(WALKWAY_H)}", fs=5, right=False)
 
 # Electrical panel Z range
-draw_dim_v(ax, rx1, sz(EP_H_LO), sz(EP_H_HI),
-           f"{fmt_mm(EP_H_HI - EP_H_LO)}\nEP Height", fs=5, right=False)
+draw_dim_v(ax, rx1, sz(EP_H_LO), sz(EP_LIP_TOP_R),
+           f"{fmt_mm(EP_LIP_TOP_R - EP_H_LO)}\nEP Height", fs=5, right=False)
 
 # Left-side vertical dims (IBC end = X=C_LEN, left in display)
 # With inverted axis, higher X = further left in display
@@ -616,8 +616,8 @@ draw_dim_h(ax, sx(0), sx(C_LEN), row2_z,
 
 # ── EP top → ceiling clearance — DIMENSIONED at rx1, continuing the EP chain
 #    (1500→2100→2388). A ≥30mm clearance is a dimension, not a leader callout (skill P7). ──
-draw_dim_v(ax, rx1, sz(EP_H_HI), sz(C_HGT),
-           f"{fmt_mm(C_HGT - EP_H_HI)}\nEP to Ceiling", fs=5, right=False)
+draw_dim_v(ax, rx1, sz(EP_LIP_TOP_R), sz(C_HGT),
+           f"{fmt_mm(C_HGT - EP_LIP_TOP_R)}\nEP to Ceiling", fs=5, right=False)
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 6. X-POSITION ANNOTATIONS (absolute positions along top)
@@ -654,7 +654,7 @@ notes = [
     f"6. Cable trunk screwed to the near top side rail's inner face (rail underside Z{TOP_RAIL_Z0}, assumed — measure); every wall/roof clip sits on a CD-welded stud, no hole through the sheet.",
     f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
     f" left boundary (X={round(cone_left(BA_FRONT_YD))} at the pack face, Yd={BA_FRONT_YD}) by {fmt_mm(round(cone_left(BA_FRONT_YD)) - (BA_X + BA_W))}.",
-    f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {fmt_mm(WALKWAY_NEAR_WIDE_W)} widened walkway below.",
+    f"8. EP gear mounted high (Z={EP_H_LO}–{EP_LIP_TOP_R}) to clear the {fmt_mm(WALKWAY_NEAR_WIDE_W)} widened walkway below.",
     f"9. Processing tray sump at the center pickup (X={PROC_TRAY_DRAIN_X}), floor sloped to the center drain.",
 ]
 draw_notes(ax, notes, C_LEN - 70, -210, spacing=45,
@@ -725,7 +725,7 @@ ax2.text(50, plan_sy(WALKWAY_W) - 18,
 _EP_LBL_X = (BA_X + BA_W + EP_X + EP_W) / 2
 plan_comps = [
     ("ELECTRICAL\nPANEL", EP_X, EP_X + EP_W,
-     0, EP_DEPTH_YD, C_ELEC, f"Z = {EP_H_LO}–{EP_H_HI}", (_EP_LBL_X, EP_DEPTH_YD * 0.55, EP_DEPTH_YD * 0.2)),
+     0, EP_DEPTH_YD, C_ELEC, f"Z = {EP_H_LO}–{EP_LIP_TOP_R}", (_EP_LBL_X, EP_DEPTH_YD * 0.55, EP_DEPTH_YD * 0.2)),
     ("BATTERY\nBANK", BA_X, BA_X + BA_W,
      EP_FACE_YD, BA_DEPTH_YD, C_BATT, f"Z = {BA_H_LO}–{BA_STACK_TOP}", (BA_X + BA_W / 2, (EP_DEPTH_YD + BA_DEPTH_YD) / 2, BA_DEPTH_YD * 1.2)),
     ("CHEMISTRY\nSHELF", SHELF_X_L, SHELF_X_R,

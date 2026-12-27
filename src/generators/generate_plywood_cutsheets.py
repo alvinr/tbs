@@ -35,6 +35,7 @@ from tbs_constants import BA_PACK_W, BA_D  # noqa: E402
 from tbs_constants import APRON_LIP_DROP, HP_JAMB_YD_L, HP_STILE_YD0, HP_FIXED_BOX_YD1  # noqa: E402
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 from tbs_constants import BA_SHELF_FUSE_SLOT, CONTACTOR_BLOCK, EP_FASCIA_CLR, M6006_HOLE_D
+from tbs_constants import EQPANEL_T, EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, FAN_XM_H, FAN_XM_CUT_X, FAN_SW_WINDOW_W, FAN_SW_WINDOW_H
 from tbs_constants import BV05_Z, WALKWAY_NEAR_WIDE_W  # noqa: E402
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
 from tbs_drawing import draw_notes, draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_num, fmt_dia   # noqa: E402
@@ -116,6 +117,7 @@ CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, mi
 #    gear-column geometry + a 12mm ply margin each side, matching generate_electrical_model.py).
 EP_BACK_W = _r5up(EP_COL_W + 24)                         # 425  — overlay blank: EP column + 12mm margin each side (424), rounded up
 EP_BACK_H = _r5up((EP_H_HI - BA_H_LO) + 24)              # 1425 — overlay blank: gear span + 12mm top/bottom (1424), rounded up
+EP_LIP_L, EP_LIP_R = EP_LIP_TOP_L - em.EP_PLY_Z0, EP_LIP_TOP_R - em.EP_PLY_Z0   # the side lips run on past the backboard, for the fan converters' cross-member
 
 STOCK_8x4 = (1219, 2438)     # nominal 4'×8' sheet
 STOCK_HD = (1220, 2440)      # Home-Depot-stated 4'×8' for the SANDEPLY / UV-white lines
@@ -170,11 +172,12 @@ GROUPS = [
         ]),
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
             ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet); drill the wall-stud and lip-screw holes from Electrical Sheet 5" + _cuts_note(CUTOUTS["EP electrical backboard"][:len(em.ep_backing_notches())]).replace("valve cutout", "cantilever-plate notch") + "; 4 battery-strap slots, 2 grooves in the back (Electrical Sheet 5)"),
-            ("EP side lip, shelf side (splash wall)", em.EP_SPLASH_D, em.EP_LIP_H, 1, "−X side lip beside the chem shelf, as deep as the shelf — splash wall between the shelf chemistry and the DC gear; UV-white face toward the shelf, edges sealed; 9mm rebate for the MPPT cross-member"),
-            ("EP side lip, far side", em.EP_LIP_D, em.EP_LIP_H, 1, f"+X side lip; front edge cut back 18mm where the fascia laps it (Z{fmt_num(em.EP_FASCIA_Z0 - EP_FASCIA_CLR)}–{fmt_num(em.EP_FASCIA_Z0 + em.EP_FASCIA_H + EP_FASCIA_CLR)}); 9mm rebate for the MPPT cross-member; {em.EP_LIP_VALVE_NOTCH_D}mm-deep relief on the front edge, Z{BV05_Z - em.EP_LIP_VALVE_NOTCH_HALF}–{BV05_Z + em.EP_LIP_VALVE_NOTCH_HALF} (BV-05 handle)"),
-            ("EP fascia (switch panel)", em.EP_FASCIA_W, em.EP_FASCIA_H, 1, f"laps the far lip and butts against the splash wall, 2× #8 × 2in to each; carries the switch row (main · PV · Cct-E · pumps) in {len(em.EP_FASCIA_HOLES)}× Ø{M6006_HOLE_D} holes + the interior E-stop window; pilot the switch screws, only 3mm of ply is left beside each hole"),
+            ("EP side lip, shelf side (splash wall)", em.EP_SPLASH_D, EP_LIP_L, 1, f"−X side lip beside the chem shelf, as deep as the shelf — splash wall between the shelf chemistry and the DC gear; UV-white face toward the shelf, edges sealed; 9mm rebates for the two cross-members; above Z{fmt_num(em.EP_TOP_Z)} only a {EP_TONGUE_YD - EQPANEL_T}–{em.EP_LIP_D}mm tongue is left, measured from the back edge (Electrical Sheet 10)"),
+            ("EP side lip, far side", em.EP_LIP_D, EP_LIP_R, 1, f"+X side lip; front edge cut back 18mm where the fascia laps it (Z{fmt_num(em.EP_FASCIA_Z0 - EP_FASCIA_CLR)}–{fmt_num(em.EP_FASCIA_Z0 + em.EP_FASCIA_H + EP_FASCIA_CLR)}); 9mm rebates for the two cross-members; {em.EP_LIP_VALVE_NOTCH_D}mm-deep relief on the front edge, Z{BV05_Z - em.EP_LIP_VALVE_NOTCH_HALF}–{BV05_Z + em.EP_LIP_VALVE_NOTCH_HALF} (BV-05 handle)"),
+            ("EP fascia (switch panel)", em.EP_FASCIA_W, em.EP_FASCIA_H, 1, f"laps the far lip and butts against the splash wall, 2× #8 × 2in to each; carries the switch row (main · PV · Cct-E · pumps) in {len(em.EP_FASCIA_HOLES)}× Ø{M6006_HOLE_D} holes + the interior E-stop window and the fan switches' {FAN_SW_WINDOW_W} × {FAN_SW_WINDOW_H}mm window; pilot the switch screws, only 3mm of ply is left beside each hole"),
             ("EP contactor block", CONTACTOR_BLOCK[2], CONTACTOR_BLOCK[3], 1, "under the battery contactor: 4 M6 tee-nuts from its back, 4× #8 × 1-1/4in from the backboard's back"),
             ("EP MPPT cross-member", em.EP_XM_W, em.EP_MPPT_XM_H, 1, f"MPPT 100/50 + the D/F relay block surface-mount on it; seated 9mm into both lips; {len(em.MPPT_XM_HOLES)} drilled PV-lead holes"),
+            ("EP fan converter cross-member", em.EP_XM_W, FAN_XM_H, 1, f"the two fan converters and their output fuses; seated 9mm into both lips; upper shelf-side corner cut away {FAN_XM_CUT_X - em.EP_PLY_X0 - 9} × {fmt_mm(EP_LIP_TOP_R - EP_LIP_TOP_L)} for the shore charger's AC line (Electrical Sheet 10)"),
             ("EP battery shelf", BA_PACK_W, BA_D, 1, f"carries the optional 2nd battery pack over pack 1; {BA_SHELF_FUSE_SLOT[1] - BA_SHELF_FUSE_SLOT[0]} × {BA_SHELF_FUSE_SLOT[3] - BA_SHELF_FUSE_SLOT[2]}mm slot over the main fuse"),
         ]),
     ]),
@@ -182,7 +185,7 @@ GROUPS = [
 
 # dims that DERIVE from a tbs_constants value (shown with a ᴰ marker in the schedule)
 _DERIVED = {APR_LIP_FAR_W, APR_B2_FAR_W, *APR_PIV_LEAF, *APR_PIV_FIXED, PINHOLE_W, PINHOLE_L, PINHOLE_R, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
-            SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H, em.EP_SPLASH_D, em.EP_LIP_H, em.EP_LIP_D, em.EP_XM_W, em.EP_FASCIA_W, em.EP_FASCIA_H, *CONTACTOR_BLOCK[2:], em.EP_MPPT_XM_H,
+            SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H, em.EP_SPLASH_D, EP_LIP_L, EP_LIP_R, FAN_XM_H, em.EP_LIP_D, em.EP_XM_W, em.EP_FASCIA_W, em.EP_FASCIA_H, *CONTACTOR_BLOCK[2:], em.EP_MPPT_XM_H,
             BA_PACK_W, BA_D,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,
             cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H,

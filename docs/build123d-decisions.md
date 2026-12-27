@@ -1617,7 +1617,7 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - The rivet nut stays clear of the beam: its flange stands 9.6mm inside the side wall's inner face.
     - The screw drops through the middle of the grating's opening, about 12mm from the bar on each side. The clip still bears on the same two bars.
     - The next clip, 35mm away, belongs to the center section and has not moved.
-- **Still 1.8mm:** that next clip (X4549, Yd 1276) is just as close to the slide. The answer covers one clip, so it stays as it is until you say otherwise.
+- **That next clip** has since moved the same 6mm (112).
 
 ### 108. How much of the picture the pinhole lights
 
@@ -1703,8 +1703,9 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **A. Move it 6mm inward on its beam,** as in 107. It then clears by about 7.8mm.
     - **B. Leave it,** and check the gap when the clips are fitted. The checkpoint list asks for that now.
 - **Recommended:** A. Same screw, same beam, one hole moved.
-- **Now:** nothing moved.
-- **OK to move this clip as well?**
+- **Your answer:** yes.
+- **Now:** built, at X4542.6, Yd 1276. In 205 poses, flat, tilted and with the right side swung forward, the film clears every grating clip by 7.8mm or more.
+    - Its screw still drops through the middle of the grating's opening, and the clip bears on the same two bars.
 
 ### 113. The gasket ring round the light trap's opening
 

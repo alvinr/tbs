@@ -221,8 +221,8 @@ the cover's screws out), cover 4.6 in the middle and 3.0 at its free edge, again
 [Plumbing Report §7.1](plumbing-report.md#71-corridor-pinhole-wall-ribbon-under-the-right-walkway).
 
 The film plane passes over the cover: 7.9mm above its grip tape, and 3.7mm above the bare strip along the corridor edge. So measure the
-plate on arrival and return one thicker than <!-- BEGIN fact:rwk_cover_t_max_mm -->7.2<!-- END fact:rwk_cover_t_max_mm -->mm. Along the same edge the carriage passes 1.8mm beside the outer clips
-at the center joint: set those clips with their long side along the deck and nothing standing further out than 12mm from their screws.
+plate on arrival and return one thicker than <!-- BEGIN fact:rwk_cover_t_max_mm -->7.2<!-- END fact:rwk_cover_t_max_mm -->mm. Along the same edge the carriage passes 7.8mm beside two clips, the
+center section's (Yd 1276) and the far section's: set both with their long side along the deck and nothing standing further out than 18mm from their screws.
 
 **Cranked inner beam at the muslin-rod slot.** The muslin-drop notch on the right walkway
 sits at the tray-facing edge, directly over the **inner** long beam — and the
@@ -436,8 +436,8 @@ grate piece — no intermediate clips and none shared across a butt joint — so
 right 3) take <!-- BEGIN fact:walkway_grate_clip_n -->28<!-- END fact:walkway_grate_clip_n -->: the pipe cover's four screws hold the other four corners (WF5).
 
 **Right walkway** uses the same clips and M6 fixings on the 2×1 long beams of the cantilever rectangle (§4.1).
-One clip, beside the film's bottom right tilt slide (far section, at the joint, corridor side), stands
-<!-- BEGIN fact:walkway_film_clip_in_mm -->6<!-- END fact:walkway_film_clip_in_mm -->mm further in on its beam, which leaves the slide 7.8mm (Sheet 10).
+Two clips, beside the film's bottom right tilt slide (either side of the far joint, corridor side), stand
+<!-- BEGIN fact:walkway_film_clip_in_mm -->6<!-- END fact:walkway_film_clip_in_mm -->mm further in on their beam, which leaves the slide 7.8mm (Sheet 10).
 
 **Left walkway** uses gravity retention only (§5.1), so it can be removed quickly
 before the hinged panel swings for transport.

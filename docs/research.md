@@ -112,6 +112,23 @@ Each rule was also given a part made wrong on purpose, and reported it.
 | `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
 | `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
 | `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
+| `docs/assets/`: the 149 sheets that have a new version still hold the old scripts' drawings | Every sheet on the site and in the brochure | The 151 new sheets, drawn by `sheets.py` from the merged tree. See the steps below |
+
+**Putting the new sheets in place.** Nothing in `docs/assets/` is new yet. In one commit, on the merged tree:
+
+1. Draw all 14 systems: `python src/cad/sheets.py <system> --out docs/assets` for `container disc drum electrical film ibc mini panel shelf spray vent walkway water
+   waterpanel`. Every sheet must report 0 label faults. 149 files replace the old ones under the same names, so pages and links stay as they are.
+2. Two sheets have no old version: `electrical-sheet10.png` (the main panel's boards, fuse box holes and fixings) and `electrical-sheet11.png` (its fan converters and switches). Add both to
+   `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after Sheet 9, and
+   `docs/electrical-report.md` where it describes them.
+3. `src/generators/dependencies.yml`: name `src/cad/<system>_sheets.py` as the script of each sheet it draws. `lint.py --cascade` and the missing-cascade
+   check then have to follow imports into `src/cad`. `generate_water_system.py` has no entry
+   there today, so the checks do not know its four sheets; add them.
+4. Seven sheets keep an old script, as they hold no part geometry or show a rejected idea: Electrical Sheets 1 and 7, film plane E4 and F1, IBC frame Sheet 7,
+   Plywood Cut Sheets 1 and Water System Sheet 1. Cut the other sheets out of `generate_electrical_diagram.py`,
+   `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`, `generate_plywood_cutsheets.py` and `generate_water_system.py`, and archive
+   the scripts whose sheets are all replaced, once nothing imports them. If they stayed, the next run would write the old drawing over the new one.
+5. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.
 
 ### After the merge
 

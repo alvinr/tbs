@@ -48,7 +48,7 @@ def sheet9():
     v.lead((D.X_END + lift) / 2 - 60, G + w * 0.8, X(560), Z(470), f"DOOR-END LIFT-OUT BAND\nX{D.X_END}–{lift} (out for transport)", color="#A06010", relpos=(0.4, 0), **b)
     v.lead(slit + 15, G + ww - 60, X(2560), Z(780), f"SPRAY-BAR POLE SLIT ({fmt_mm(t.SPRAY_BAR_SLIT_W)})\nat X{fmt_num(slit)}, deck inner edge to the tray lip", color=RED, relpos=(0.1, 0), **b)
     v.lead(wxr, ww - 20, X(3240), Z(780), f"WIDENED (×{len(D.WIDE)})\n{fmt_mm(t.WALKWAY_ARM_REACH_WIDE)} arm, 4× M12", color=WIDE_INK, relpos=(0.2, 0), **b)
-    v.lead(D.STATIONS[6], w - 20, X(3300), Z(420), f"STANDARD\n{fmt_mm(t.WALKWAY_ARM_REACH)} arm, 3× M12", color=STD_INK, relpos=(0.8, 0), **b)
+    v.lead(D.STATIONS[0], w - 20, X(800), Z(395), f"STANDARD\n{fmt_mm(t.WALKWAY_ARM_REACH)} arm, 3× M12", color=STD_INK, relpos=(0.1, 0), **b)
     hx, hy, hr = t.NEAR_GRATE_HOLES[1]
     rows = "\n".join(f"{fmt_dia(2 * r)} at X{a} Yd{c} — {tag}" for (a, c, r), tag in zip(t.NEAR_GRATE_HOLES, RISERS))
     v.lead(hx, hy - hr, X(560), py - 12, f"RISER CLEARANCE HOLES (vertical risers through the deck):\n{rows}", color=RED, relpos=(0.7, 1), va="top", **b)
@@ -220,7 +220,7 @@ def sheet10():
         v.ax.plot([q], [G - 26], marker="^", ms=6, color=ink, zorder=16, clip_on=False)
     v.text((wl + s0) / 2, G + 400, f"BUMP-OUT to {fmt_mm(WW)} (EP/battery)", fs=7, bold=True)
     v.text((x0 + wl) / 2, G + W / 2, "LIFT-OUT\nBAND", fs=6)
-    v.lead(wr + ear / 2, G + 430, X(wr + 230), y + 50, f"EAR {fmt_mm(ear)} × {fmt_mm(WW - W)} past each joint, TYP. 2\n(covers the transition arm; notched round the standard piece)", relpos=(0, 0.5), **b)
+    v.lead(wr + ear, G + 430, X(wr + 230), y + 50, f"EAR {fmt_mm(ear)} × {fmt_mm(WW - W)} past each joint, TYP. 2\n(covers the transition arm; notched round the standard piece)", relpos=(0, 0.5), **b)
     holes = "\n".join(f"{fmt_dia(2 * r)} · {fmt_mm(c - G)} (Yd{c}) · X{a}" for a, c, r in t.NEAR_GRATE_HOLES)
     v.lead(t.NEAR_GRATE_HOLES[1][0] - 6, t.NEAR_GRATE_HOLES[1][1] + 14, px + 2, y + 45, f"RISER HOLES (from wall edge):\n{holes}", relpos=(0.6, 0), **b)
     v.dv(px - 6, G, G + W, fmt_mm(W), right=False, fs=5.8)

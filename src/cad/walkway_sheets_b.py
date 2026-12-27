@@ -215,7 +215,7 @@ def sheet6():
     v.dv(X(std + 12), t.spray_beam_top_z(0, yd), az, "", ref=std - 5, color=GREEN)
     v.text(std + 20, az + 5, f"SPRAY-BAR CLEARANCE {fmt_mm(N.SOFFIT_BEAM_LEG)} ABOVE\nTHE BAR (Yd{yd}, worst bracket)", fs=6.2, color=GREEN, bold=True, ha="left")
     v.lead(fx0 + t.LEFT_WK_CANT_FOOT_BOLT_DX[0], -t.FLOOR_RELIEF_DEPTH + 1, X(4), y0 - 6, f"WF4b M12×{t.FLOOR_BOLT_L} into the plate's tapped hole;\n{fmt_dia(t.FLOOR_RELIEF_D)} × {fmt_mm(t.FLOOR_RELIEF_DEPTH)} RELIEF in the ply under each", relpos=(0.6, 1), va="top", **c)
-    v.lead(210, -36, X(210), y0 - 6, "WF4a SELF-TAPPING SCREWS,\nsub-plate → sill + cross-members", relpos=(0.2, 1), va="top", **c)
+    v.lead(197, -32, X(210), y0 - 6, "WF4a SELF-TAPPING SCREWS,\nsub-plate → sill + cross-members", relpos=(0.2, 1), va="top", **c)
     v.text(4, D.SUB_T + 7, "← CARGO-DOOR SILL", fs=5.8, ha="left", color=t.C_DIM)
     v.lead(t.PROC_TRAY_X_L, 4, X(330), y0 - 6, "SUB-PLATE BUTTS THE TRAY", relpos=(0, 0.8), va="top", **c)
     v.dv(X(66), 0, gz, fmt_mm(gz), right=False, ref=(8, legx - 25))

@@ -136,7 +136,8 @@ def sheet1():
             v.text(cx + d * 0, lo[2] - 17, tag, fs=5.4, bg=True, bold=True)
         for a0, a1, c0, c1 in b["cutouts"]:
             covered = side == "near" and c0 <= z0
-            v.text((a0 + a1) / 2, (c0 + 14 if covered or c0 <= z0 + 1 else c0 - 12) if c1 - c0 < 300 else c0 + 40, f"{fmt_num(a1 - a0)}×{fmt_num(c1 - c0)}" + ("mm" if c1 - c0 < 300 else "\nmm"), fs=5, color=PLY_INK, bg=True)
+            beside = {"near-upper": 57, "near": -37}.get(side, 0) if a1 - a0 < c1 - c0 < 200 else 0      # a riser runs on below these
+            v.text((a0 + a1) / 2 + beside, (c0 + 14 if covered or c0 <= z0 + 1 else c0 - 12) if c1 - c0 < 300 else c0 + 40, f"{fmt_num(a1 - a0)}×{fmt_num(c1 - c0)}" + ("mm" if c1 - c0 < 300 else "\nmm"), fs=5, color=C_OUT, bg=True)
         right = x + (x1 - x0) * k
         v.dv(x - 24 if side in ("far-upper", "near-upper") else x - 14, z0, z1, fmt_mm(z1 - z0), ref=x0 if d > 0 else x1, right=False)
         ref = x1 if d > 0 else x0

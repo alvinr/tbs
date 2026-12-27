@@ -94,8 +94,7 @@ def ribbon_section(n, yd, letter, where, subtitle, notes):
         lanes(v, [(lx - 6, cp.RIBBON_Z + 6) for lx, *_ in LANES], X(4372), [Z(q) for q in (232, 214, 196, 178)])
     zt, zd = t.WALKWAY_H, D.GZ
     v.lead(4548, zt, X(4600), Z(182), "RIGHT WALKWAY GRATE DECK", relpos=(0, 0.3), **BOX)
-    v.lead(cp.RIBBON_LANE_X[0] + 3, zd - 1, X(4606), Z(104), f"pipe crown FLUSH\nwith deck underside\n(Z{fmt_num(zd)})", relpos=(0, 0.6), color=C_DIM, fs=6.2, **BOX)
-    v.lead(4452, SOFFIT + 5, X(4400), Z(16), f"4-lane ribbon\n({fmt_mm(N.RIBBON_PITCH)} pitch, crown Z{fmt_num(zd)} — flush)", relpos=(0.5, 1), fs=6.2, **BOX)
+    v.lead(cp.RIBBON_LANE_X[0] + 3, zd - 1, X(4606), Z(104), f"four lanes, {fmt_mm(N.RIBBON_PITCH)} pitch:\npipe crown FLUSH with\ndeck underside (Z{fmt_num(zd)})", relpos=(0, 0.6), color=C_DIM, fs=6.2, **BOX)
     sb = cp.RIBBON_SUP_BAR
     v.lead(4508, SOFFIT - sb[1], X(4500), Z(40), f"ribbon support cross-brace\n(welded {sb[0]}×{fmt_mm(sb[1])} flat bar — carries the ribbon)", relpos=(0.5, 1), va="top", color=C_DIM, fs=6.2, **BOX)
     v.lead(N.BEAM_XS[0] + 20, N.ARM_ZB + 2, X(4210), Z(74), f"{N.BEAM_TUBE} long beam\n(runs in Yd, cut) top Z{fmt_num(zd)}", relpos=(1, 0.6), color=C_DIM, fs=6.2, **BOX)
@@ -210,6 +209,6 @@ def common(v, X, Z, k_, yd):
     left = X(4230) - 4
     b = dict(fs=6.2, ha="right", **BOX)
     v.lead(4335, t.WALKWAY_H - 6, left, Z(172), f"right walkway grate deck\n(Z{fmt_num(D.GZ)}–{fmt_num(t.WALKWAY_H)})", relpos=(1, 0.4), **b)
-    v.lead(4350, N.ARM_ZB + 8, left, Z(108), f"walkway support:\n{'near' if near else 'far'} cantilever arm\n+ long bearers (cut),\ntops Z{fmt_num(N.ARM_ZT)}, {fmt_in(t.RWK_AH)} deep\n[arm bolts to the deep-\nbox upright X{fmt_num(N.UP_X0)}]", relpos=(1, 0.5), color="#3A3A40", **b)
+    v.lead(4333, N.ARM_ZB + 10, X(4322), Z(106), f"walkway support:\n{'near' if near else 'far'} cantilever arm\n+ long bearers (cut),\ntops Z{fmt_num(N.ARM_ZT)}, {fmt_in(t.RWK_AH)} deep\n[arm bolts to the deep-\nbox upright X{fmt_num(N.UP_X0)}]", relpos=(1, 0.5), color="#3A3A40", **b)
     v.dv(X(4875), rz, bz, f"{fmt_mm(bz - rz)}\n(rail→rail)", right=False)
-    v.dv(X(4268), 0, N.ARM_ZT, f"{fmt_mm(N.ARM_ZT)}\nto arm top", ref=4329)
+    v.dv(X(4249), 0, N.ARM_ZT, f"{fmt_mm(N.ARM_ZT)}\nto arm top", ref=4329)

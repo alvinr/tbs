@@ -152,8 +152,12 @@ container payload.
 
 The skins are black-pigmented 1/8" HDPE: light-tight, moisture- and chemical-proof in the
 wet darkroom, and weld-sealed with the same material and process as the drum and housing.
-Each corner skin floats in its U-channel to absorb HDPE's higher thermal expansion, and one
-vertical 1"×1"×⅛" aluminum rib on its centerline keeps it flat (Sheet 20). The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
+Each corner skin is held by the aluminum U-channels bonded to the frame round its four edges, and floats in
+them to absorb HDPE's higher thermal expansion: no fastener joins the skin to the frame. One
+vertical 1"×1"×⅛" aluminum rib on its centerline keeps it flat. The rib stands on the bottom beam (in the near
+corner on the Fan B band and its cleat) and carries the skin's weight through the one round-hole rivet near mid-height; its other
+rivets run in slots (Sheet 20). Light reaching the room round the skins' edges is under
+0.01% of the image's own brightness, by a ray trace of the channel section in full sun. The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
 up to 1,225mm) for rigid fan/duct mounting and screw retention. The band is bare exterior ply
 set into the near corner bay, its exterior face flush with the frame's, on six flat tabs welded
 to the stile and jamb. Its openings, pockets and pilot holes are on Sheet 11 and its tabs on

@@ -237,8 +237,8 @@ def sheet17():
         b.dv(px, 0, zz, f"≈{whole(zz)} CL", ref=Y + 26, right=False)
         b.lead(D.YS1 + 40, zz, G, y1 + (zz + 20) * k + 1, f"near bay {name} beam", color=C_DIM)
     b.lead(Y, t.LT_STAY_Z[1] - 8, G, y1 + 118, "stay eye ×2, edge-on\n(Sheet 18 Detail B)")
-    b.dh(Y, D.YS0, y1 + 80, f"≈{whole(Y - D.YS0)} eye CL", ref=t.LT_STAY_Z[0], lbl_bg=True)
-    s.text(G, y1 + 84, f"from the free-edge stile face\n(Yd{r1(D.YS0)[:-2]}) — same on both beams", fs=6.2, color=C_DIM)
+    b.dh(Y, D.YS0, y1 + 80, "", ref=t.LT_STAY_Z[0])
+    s.text(G, y1 + 84, f"eye CL ≈{whole(Y - D.YS0)} from the free-edge stile face\n(Yd{r1(D.YS0)[:-2]}) — same on both beams", fs=6.2, color=C_DIM)
     b.lead(600, 6, 140, y1 - 4, "FLOOR (Z0)", ha="right", color=C_DIM)
     x2 = 330
     s.title(x2 + 75, y1 + 165, "DETAIL C — NEAR-WALL ANCHOR LOCATIONS")
@@ -253,8 +253,8 @@ def sheet17():
     c.line([0, 0], [0, H], lw=2.2)
     s.text(x2 + 153, y1 + 80, "door-end\nframe X0", color=C_DIM, fs=6)
     ax_, hw = t.LT_STAY_ANCHOR_X, t.LT_STAY_PLATE_HW
-    c.dv(x2 + 58, 0, t.LT_STAY_ANCHOR_Z[1], fmt_mm(t.LT_STAY_ANCHOR_Z[1]), ref=ax_ - hw, right=True)
-    c.dv(x2 + 70, 0, t.LT_STAY_ANCHOR_Z[0], fmt_mm(t.LT_STAY_ANCHOR_Z[0]), ref=ax_ - hw, right=True)
+    c.dv(x2 + 58, 0, t.LT_STAY_ANCHOR_Z[1], fmt_mm(t.LT_STAY_ANCHOR_Z[1]), ref=ax_ - hw, right=True, lbl_bg=True)
+    c.dv(x2 + 70, 0, t.LT_STAY_ANCHOR_Z[0], fmt_mm(t.LT_STAY_ANCHOR_Z[0]), ref=ax_ - hw, right=True, lbl_bg=True)
     c.dh(ax_, 0, y1 - 5, f"X{ax_} plate CL", ref=t.LT_STAY_ANCHOR_Z[0], above=False)
     c.dh(ep0, ax_ + hw, y1 + 100, f"{fmt_mm(t.LT_STAY_EP_CLR)} clear", ref=t.LT_STAY_ANCHOR_Z[1], lbl_bg=True)
     s.notes(N.sheet17())
@@ -475,7 +475,8 @@ def sheet19():
     v.dh(Y0, ss[0], y0 - 2, whole(ss[0] - Y0), ref=0, above=False)
     v.dh(ss[0], ss[-1], y0 - 2, f"{len(ss) - 1}× {whole(t.DOOR_SILL_SCREW_P)} = {whole(ss[-1] - ss[0])} SILL SCREWS", ref=0, above=False)
     v.dh(t.DOOR_REVEAL, W - t.DOOR_REVEAL, y0 - 12, f"{fmt_mm(t.DOOR_OPENING_W)} DOORWAY (assumed — measure)", ref=0, above=False)
-    v.dh(Y0, Y0 + FW, y0 + 19, f"{fmt_stock(FW)} FACE", ref=(170, 170), above=False, lbl_bg=True)
+    v.dh(Y0, Y0 + FW, y0 + 19, "", ref=(170, 170))
+    v.text(Y0 + FW + 45, v.Z(y0 + 19), f"{fmt_stock(FW)} FACE", fs=6.4, color=C_DIM, ha="left")
     v.dv(84, 0, OH, f"{fmt_mm(OH)} DOORWAY (assumed — measure)", ref=0, right=False)
     G = x + 206
     v.dv(G, FW, P0, f"{r1(t.DOOR_FRAME_STILE_L)} STILE (cut)", ref=Y1, right=True)
@@ -587,12 +588,12 @@ def sheet20():
         v.dv(x - 6, z0, z1, f"{round(z1 - z0)}mm RIB", ref=yc, right=False)
         mid = (a + b) / 2
         if nm == "NEAR":
-            v.dh(mid, a, y0 + (zb - 90 - ZS + 14) * k, f"{fmt_mm(round(mid - a))} to rib CL", ref=(z0, zb), above=False, lbl_bg=True)
-            v.text(t.FAN_B_BAND_YC, 560, "18mm PLY\nFAN-B BAND\n(Sheet 11)", ha="center", fs=6.4, bg=True)
+            v.dh(mid, a, y0 + (zb - 235 - ZS + 14) * k, f"{fmt_mm(round(mid - a))}\nto rib CL", ref=(z0, zb), above=False, lbl_bg=True)
+            v.text(t.FAN_B_BAND_YC, 515, "18mm PLY\nFAN-B BAND\n(Sheet 11)", ha="center", fs=6.4, bg=True)
         else:
             v.dh(b, mid, y0 - 5, f"{r1(b - mid)} to rib CL", ref=(ZS, z0), above=False)
             v.lead(hi[1] - 1, 1500, 160, y0 + 150, "skin edge\n(blue)", color="#2E86C1", ha="right")
-            v.lead(yc + 14, 700, 160, y0 + 60, "Al rib behind\n(white dashed);\nround hole at\nthe datum rivet,\nslots elsewhere", ha="right")
+            v.lead(yc + 14, 700, 160, y0 + 60, "Al rib behind\n(white dashed),\nstanding on the\nbottom beam;\nround hole at\nthe datum rivet,\nslots elsewhere", ha="right")
     _, by0, by1, z0, z1 = t.HP_CORNER_BAYS[1]
     keys = ["lf-jamb-far", "sk-far", "uc-far", "rib-far"]
     z = D.rib_datum(z0, z1)
@@ -602,7 +603,7 @@ def sheet20():
     c = s.view(X, y, 220, 48, k, t.HP_JAMB_YD_R - 6, 64, look="aside")
     c.cut(z, keys)
     c.lead(t.HP_JAMB_YD_R + 25, 25, 294, y + 60, "2×2×0.120in RHS\nframe (stile /\njamb / rail)", ha="right")
-    c.lead(1850, -4, X + 90, y + 62, "1/8in HDPE skin (both faces) — FLOATS in the slot")
+    c.lead(1850, -4, X + 90, y + 62, "1/8in HDPE skin (both faces) — held by the channels, loose in the slot")
     c.lead(1981, 40, X + 214, y - 12, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", ha="right")
     c.lead(YR - 4, 58, X + 6, y - 12, "9001K936 Al U-channel ½in × ⅜in, 3/16in slot —\ninner leg BONDED to the frame face (DP8010)")
     X, y, k = 356, 196, 2.5
@@ -617,6 +618,6 @@ def sheet20():
     d.lead(YR - 10, -9, X - 6, y + 58, "9001K936 channel", ha="right")
     d.lead(YR - 6, 0, X - 6, y + 34, "DP8010 bond line, inner leg\non the primed frame face", ha="right", color="#8A6A00")
     d.lead(YR - 14, 2, X - 6, y + 10, "2×2 RHS wall", ha="right")
-    d.lead(YR + 16, -5, X + 110, y + 56, "1/8in HDPE skin")
+    d.lead(YR + 16, -5, X + 110, y + 56, "1/8in HDPE skin —\nno fastener\nat its edges")
     s.notes(N.sheet20())
     return s

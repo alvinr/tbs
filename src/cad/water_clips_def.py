@@ -12,7 +12,7 @@ import bought
 import kernel as K
 import tbs_constants as t
 import water_routes
-from part import PLY as WOOD, ST, Part
+from part import PLY as WOOD, ST, Part, move, pilot
 from route import clamp
 
 PLY = t.EQPANEL_T
@@ -54,7 +54,7 @@ def fixed(out, at, n, strip=None):
     b.blank = b.solid
     if how == "stud":
         return out + on_stud(b, *at)
-    b.solid, b.held = K.cut(b.solid, K.rod(tuple(p - q for p, q in zip(at, n)), n, t.WS8_D * 0.4, how[1] - PLY + 1.5)), (at, n, *how)
+    b.solid, b.held = K.cut(b.solid, pilot(how[0], move(at, n, -PLY), n, PLY)), (at, n, *how)
     return out
 
 

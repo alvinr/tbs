@@ -343,12 +343,12 @@ def joints():
 def screw_solid(at):
     """The self-drilling screw with its rounded Phillips head and drill point."""
     x, y, z = at
-    d, L, hd, hh = t.SPRAY_JOINT_SCREW_D, t.SPRAY_JOINT_SCREW_L, t.SPRAY_JOINT_SCREW_HEAD_D, t.SPRAY_JOINT_SCREW_HEAD_H
+    hd, hh = t.SPRAY_JOINT_SCREW_HEAD_D, t.SPRAY_JOINT_SCREW_HEAD_H
     R = (hd * hd / 4 + hh * hh) / (2 * hh)
     cap = [(0, 0), (hd / 2, 0)] + [(math.sqrt(R * R - (q + R - hh) ** 2), q) for q in (hh * k / 6 for k in range(1, 6))] + [(0, hh)]
     head = K.shift(K.turned(cap), at)
     head = K.cut(head, K.box(x - hd * 0.28, y - hd * 0.06, z + hh - 1.2, hd * 0.56, hd * 0.12, 3), K.box(x - hd * 0.06, y - hd * 0.28, z + hh - 1.2, hd * 0.12, hd * 0.56, 3))
-    return K.join(head, K.rod(at, (0, 0, -1), d / 2, L - d), K.cone((x, y, z - L + d), (0, 0, -1), d / 2, 0.3, d))
+    return K.join(head, P.turned_along(at, (0, 0, -1), P.shank("90415A129")))
 
 
 def build():

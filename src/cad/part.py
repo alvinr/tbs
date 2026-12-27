@@ -54,7 +54,17 @@ CATALOG |= {
 PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0}
 TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
 CLEAR = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.35, 8: 9.0, 10: 11.0, 12: 13.0, 16: 17.0}
+THREAD = {                    # screws whose thread is not a metric one, or stops short of the head: (threads per inch, inches of thread), None where the data sheet gives none
+    "90031A199": (None, 0.667), "90031A201": (None, 1.0), "90031A205": (None, 1.333), "90190A313": (10, None), "91070A252": (18, None),
+    "90822A580": (14, None), "12-14x1-1/4": (14, None), "90822A536": (14, None), "90415A129": (16, None), "92485A705": (20, None),
+}
 SELF_DRILL = ("flange_hex", "wood")                       # kinds that cut their own hole in the last part
+POINT = {                     # screws with a point, inside their length: inches from its start to the tip · for a drill point its diameter and the cone on its end · for a blunt one the end's
+    "90031A199": (0.14,), "90031A201": (0.14,), "90031A205": (0.14,), "91070A252": (0.125,), "90190A313": (0.18,),
+    "#10x1in": (0.152,),                                  # as 90294A245, the #10 wood screw on file: this one is any brand's
+    "90822A580": (0.281, 0.122, 0.043), "12-14x1-1/4": (0.281, 0.122, 0.043), "90822A536": (0.313, 0.151, 0.052), "90415A129": (0.3, 0.108, 0.038),
+    "92485A705": (0.176, 0.176),
+}
 
 
 @dataclass
@@ -152,6 +162,29 @@ def move(p, d, s):
     return tuple(a + b * s for a, b in zip(p, d))
 
 
+def shank(spec):
+    """Outline of a screw under its head: [(mm from the seat, radius)], its point included."""
+    c, p = CATALOG[spec], [q * IN for q in POINT.get(spec, ())]
+    L, r = c["L"], c["d"] / 2
+    if not p:
+        return [(0, r), (L, r)]
+    body = [(0, r), (L - p[0], r)]
+    if len(p) == 3:
+        return [*body, (L - p[0], p[1] / 2), (L - p[2], p[1] / 2), (L, 0)]
+    return [*body, (L, p[1] / 2 if len(p) == 2 else 0)]
+
+
+def turned_along(p, d, rows):
+    """The solid of an outline [(distance, radius)] turned about the line from p along d."""
+    return K.join(*(K.rod(move(p, d, a), d, r, b - a) if abs(r - s) < 1e-6 else K.cone(move(p, d, a), d, r, s, b - a) for (a, r), (b, s) in zip(rows, rows[1:]) if b - a > 1e-6))
+
+
+def pilot(spec, at, d, grip):
+    """The hole a pointed wood screw leaves in the part it bites into: its own shape at the thread's root."""
+    rows = [(u, 0.8 * r) for u, r in shank(spec)[1:]]
+    return turned_along(at, d, [(grip - 0.5, rows[0][1]), *rows])
+
+
 def drill(j):
     """[(part key, cutting tool)] for one joint."""
     c, out = j.cat, []
@@ -174,6 +207,8 @@ def drill(j):
         out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, n["drill"] / 2, n["flange_t"] + n["grip"][1] + 1)))
     elif c["kind"] == "set" and j.into:
         out.append((j.into, K.rod(move(j.at, j.d, j.grip - 1), j.d, TAP_DRILL[c["d"]] / 2, c["L"] - j.grip + 1)))
+    elif j.into and len(POINT.get(j.spec, ())) == 1:
+        out.append((j.into, pilot(j.spec, j.at, j.d, j.grip)))
     elif j.into:
         core = TAP_DRILL.get(c["d"], c["d"] * 0.8)
         out.append((j.into, K.rod(move(j.at, j.d, j.grip - 0.5), j.d, core / 2, (j.tap + 2 if j.tap else 40) + 0.5)))
@@ -207,7 +242,7 @@ def hardware(j):
         p = move(p, j.d, thick(q))
     if c["kind"] == "flat":
         n = c["head_d"] / 2 - r
-        return K.join(K.rod(j.at, j.d, r, c["L"]), K.cone(j.at, j.d, c["head_d"] / 2, r, n), *rows)
+        return K.join(turned_along(j.at, j.d, shank(j.spec)), K.cone(j.at, j.d, c["head_d"] / 2, r, n), *rows)
     if c["kind"] == "set":
         return K.rod(j.at, j.d, r, c["L"])
     if c["kind"] == "rivet":
@@ -227,7 +262,7 @@ def hardware(j):
                       K.place(torus, list(zip(u, back, w)), (0, 0, 0), move(j.at, back, c["head_h"] - c["head_d"] / 2)))
         return K.join(body, *_teenut(j)) if j.nut else body
     head = K.hexagon(seat, back, c["head_af"], c["head_h"]) if "head_af" in c else K.rod(seat, back, c["head_d"] / 2, c["head_h"])
-    body = K.join(K.rod(seat, j.d, r, c["L"]), head, *([K.rod(seat, back, c["flange_d"] / 2, c["head_h"] / 4)] if "flange_d" in c else []), *rows)
+    body = K.join(turned_along(seat, j.d, shank(j.spec)), head, *([K.rod(seat, back, c["flange_d"] / 2, c["head_h"] / 4)] if "flange_d" in c else []), *rows)
     if j.nut and CATALOG[j.nut]["kind"] == "teenut":
         return K.join(body, *_teenut(j))
     if j.nut:

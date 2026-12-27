@@ -128,7 +128,10 @@ Each rule was also given a part made wrong on purpose, and reported it.
    Plywood Cut Sheets 1 and Water System Sheet 1. Cut the other sheets out of `generate_electrical_diagram.py`,
    `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`, `generate_plywood_cutsheets.py` and `generate_water_system.py`, and archive
    the scripts whose sheets are all replaced, once nothing imports them. If they stayed, the next run would write the old drawing over the new one.
-5. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.
+5. **Second rivet row on the drum's two end brush holders** (decision 116, option A), once `tidy-up`'s layout, the end brushes 16.5mm in from the edge, is in the tree: a row through the inner flange,
+   97525A425 with a washer inside, half a pitch from the first; 32 more rivets and 32 more washers. In the same commit: `drum_def.py`, Light Trap Sheets 4 and 7, 3D, `parts.py`, the light-trap
+   report, and `light_check.py --region door` dark at all 8 drum positions.
+6. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.
 
 ### After the merge
 
@@ -141,6 +144,8 @@ Each rule was also given a part made wrong on purpose, and reported it.
   `skill_label_placement.md`, principle 1, needs this added: "On a sheet drawn from `src/cad`, `sheets.py` enforces this. A leader over 40mm of paper is a
   label fault when a clear spot stands at half its length or nearer, and over 80mm, when one saves 20mm; the label is moved there when the sheet is drawn.
   One that has to stay is listed in the Sheet class's `LEAD_KEEP` with its reason."
+  Its principle 9 and checklist item 6 ask for an opaque white box on hatching or fill, which now is a fault: "On a part, no white box: it reads as a slot.
+  Break the hatching round the label in the part's own color; white text on dark parts, dark text on light ones. `src/cad` sheets do this when drawn."
 - Also `README.md` (*The 3D SketchUp models*), `.gitignore`, and `component-dependency-map.md`.
 
 ### Licenses of the replacements

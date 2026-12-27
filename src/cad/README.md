@@ -29,7 +29,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `container_parts.py` | every part in the container by the component it belongs to, for the models that show several systems |
 | `clash.py` | which parts share space, on the solids themselves; uses the lists in `contact_rules.py`, and its own for welds, sleeves and the container |
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
-| `joint_check.py` | every bolt, screw and rivet on the solids: holds something, 1.5 diameters from an edge, long enough for its nut, not standing far out (about 10 s) |
+| `joint_check.py` | every bolt, screw and rivet on the solids: holds something, 1.5 diameters from an edge, long enough for its nut, not standing far out; a pointed screw with enough full thread in the wood, its tip 1mm or more inside it (about 40 s) |
 | `line_check.py` | every pipe, duct and cable: room for its real elbows and bends, tees on their ports, one-way valves in a straight, clips on a pipe, no more than 500mm between supports (about 20 s) |
 | `contact_rules.py`, `swing_rules.py` | which contacts are meant, and which parts move, stay or come out for the swing; the old checks in `src/models` read them from here |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
@@ -78,8 +78,21 @@ Systems: container disc drum electrical film ibc mini panel shelf spray vent wal
 - `lead(x, z, px, py, text)`, `dh(x0, x1, py, text, ref=z)`, `dv(px, z0, z1, text, ref=x)`: the feature is in part mm, the label in paper mm.
 - Leaders are as short as they can be while the label stays clear of the drawing. `sheets.py` checks it: over 40mm of paper, a leader is a label fault
   when a clear spot stands at half its length or nearer, and over 80mm, when one saves 20mm. A clear spot is off the drawing and off every other label,
-  and its line crosses no more than the present one does. A leader with no such spot is long because the drawing round its feature is full, and passes.
+  its line crosses no more than the present one does (each drawn line it crosses counts as 6mm), and labels side by side keep 6mm between them. A leader with no such spot is long because the drawing round its feature is full, and passes.
   Drawing a sheet moves the flagged labels to their clear spots and leaves all others where the sheet's code puts them; the check then runs on the result.
   `--as-placed` moves nothing, to show what the check finds. An exception goes in the Sheet class's `LEAD_KEEP`, as (sheet, start of the label): reason.
+- No white box behind a label on a part: it reads as a slot cut in it. Drawing a sheet takes such boxes off; the part keeps its color under the label, and
+  only its lines and hatching stop there. The label turns white on a dark part and black on a light one where its own color would be faint. `sheets.py` counts
+  a white box on a part, a label on a part's lines and a faint label as faults. Labels on the page, a page tint or in an opening keep their boxes, and so do numbered balloons and outlined tags.
+  Text never matches what is right behind it: a tag or balloon is measured against its own fill, any other label against the part or the page.
+- Wood, sheet-metal and self-drilling screws carry their real point (`POINT` in `part.py`, lengths read off the data sheets' drawings), inside the nominal length, in 3D and in section. Machine screws end flat.
+- Threads follow the usual conventions: [ISO 6410-1](https://www.iso.org/standard/12750.html) ([preview with clauses 3.1 to 3.3](https://cdn.standards.iteh.ai/samples/12750/07f99becf07a454ab9fece84a0dce861/ISO-6410-1-1993.pdf))
+  and the simplified and schematic forms of ASME Y14.6 as shown in the US Navy's [Blueprint Reading and Sketching](https://archive.org/download/MManuals/UsNavyBlueprintReadingSketching1994.pdf), page 4-3
+  ([Y14.6](https://webstore.ansi.org/standards/asme/asmey142001r2025) itself is only sold, and was not read). `symbol()` in `sheet.py` draws them:
+  - 5mm or wider on paper (`SCHEMATIC`): long thin lines at the crests, shorter thick ones at the roots, at the real pitch but 1.6mm apart at least (`THREAD_GAP`); where that leaves turns out, the notes say the threads are
+    symbolic. Narrower: the outline and thin root lines, 0.7mm in on paper at least as ISO 6410-1 asks (`ROOT_GAP`); under 2.5mm, the outline alone. The size in each view decides, so two scales on a sheet can show two forms. Both limits are ours, not a standard's.
+  - Only the threaded length, a full line where it ends (`THREAD` in `part.py`, `thread_min` in the catalog). Rivets have none; hex nuts are drawn whole.
+  - The screw covers the hole's thread. Past its tip the hole shows its own: right through a tapped plate, bar, tube wall or flange; to its depth in a blind hole. A section without fasteners shows the tapped holes' threads.
+  - A tapped plate is tapped through (`tap=0`). Blind on purpose, as a part or a bearing face stands behind: the film plane's J1 spacers, rack-back stops and X carriages. Blind in solid parts: shaft and axle ends, the stile plugs.
 - Every section shows its fasteners; face views of single parts show bare holes. Every length carries `mm`. American spelling.
 - Finish at 0 label faults, then look at every sheet: views that collide, labels far from their part, empty areas, unreadable text.

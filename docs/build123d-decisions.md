@@ -18,8 +18,8 @@ a sign-off is never out of date without showing it.
 
 | System | Sheets | Status | Signed off | What was asked for | Commit | Changed since sign-off |
 |---|---|---|---|---|---|---|
-| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | `156df9c8e` | Decision 113 (gasket ring removed): no sheet drew the ring, so none changes. It is gone from the 3D models, report and costs. |
-| Hinged panel (`panel`) | 20: `hingepanel-sheet1` to `hingepanel-sheet20` | Reviewed 2026-12-27, changes under way. Not signed off yet | | 1. Sheet 2: show how the frame is secured to the post. 2. Sheet 3: the person centered in the drum. 3. Sheet 4: the hinge frame's connection to the pivot post. 4. and 5. Sheets 6 and 11: white boxes behind text look like cut slots. 6. and 7. Sheet 13 Detail C and Sheet 16: screws need their points. 8. Sheet 20: how is the HDPE secured in the U-channel? | Being built | |
+| Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | `156df9c8e` | Decision 113 (gasket ring removed): no sheet drew the ring, so none changes. It is gone from the 3D models, report and costs. Hinged panel review commit, drawing only, no part or size changed: threads are drawn on every bolt and screw and in every tapped hole, right through a tapped plate, as asked for all sheets on 2026-12-27; no white box stands behind a label on a part; screws have their points; Sheet 4's rim angle leader no longer crosses a dimension, Sheet 5's mount-plate labels stand apart and clear of the weld |
+| Hinged panel (`panel`) | 20: `hingepanel-sheet1` to `hingepanel-sheet20` | Ready for the owner's second review (2026-12-27): all eight points and the threads are in. Not signed off yet | | 1. Sheet 2: show how the frame is secured to the post. 2. Sheet 3: the person centered in the drum. 3. Sheet 4: the hinge frame's connection to the pivot post. 4. and 5. Sheets 6 and 11: white boxes behind text look like cut slots. 6. and 7. Sheet 13 Detail C and Sheet 16: screws need their points. 8. Sheet 20: how is the HDPE secured in the U-channel? "let me review after the changes" (2026-12-27) | The commit "Hinged panel sheets: eight review points, threads in section" | |
 | Film plane (`film`) | 20 | Not reviewed yet | | | | |
 | Walkway (`walkway`) | 23 | Not reviewed yet | | | | |
 | Water system (`water`) | 3 | Not reviewed yet | | | | |
@@ -32,6 +32,13 @@ a sign-off is never out of date without showing it.
 | Shelf (`shelf`) | 5 | Not reviewed yet | | | | |
 | Container (`container`) | 8 | Not reviewed yet | | | | |
 | Mini TBS (`mini`) | 1 | Not reviewed yet | | | | |
+
+Asked for on every sheet:
+
+- **Threads** (2026-12-27): "can the cross sections of bolts show the threads? following std conventions." On the sample: "yes - draw thread per the sample", and "for taps into metal plate, show the
+  tap all the way through". The rules are in `src/cad/README.md`. A thread is drawn in full where it is 5mm or wider on paper, so one sheet can show both forms of the same bolt at two scales; hex nuts stay whole.
+- **Leader lines** (2026-12-27): as short as possible while clear of the drawing.
+- **White boxes behind text** (2026-12-27): none on a part, as they look like cut slots.
 
 ### 3D models
 
@@ -137,7 +144,9 @@ Each has a before/after picture; the path is under *Details*.
 | 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | If we leave it out, do we allow light through? "no light gets in without it - remove the strip" (2026-12-27) |
 | 114 | The exposure: the safelight is never switched off, the cooler is on in one place and off in another, and three lights on the electrical panel are not covered | Safelight off; cooler off at its own control, outside; tape over the lights of the solar charger, inverter and shore charger | Y - but we need a better solution than "tape over the lights" |
 | 115 | Five units on the electrical panel have lights the film can see, and tape is not good enough. None can be turned off in its settings | Five small black hoods, fixed for good, open at the top: the film sees none of the lights and nothing has to be done before an exposure. About $25 to $45 | option A (2026-12-27) |
-| 116 | The two brush holders at the drum's opening edges can't take a second rivet row: their outer flange hangs over the opening, with no shell behind it | Move them 16.5mm in from the edge, as already drawn on the other branch, and rivet both flanges there. The two middle holders already have both rows | |
+| 116 | The two brush holders at the drum's opening edges can't take a second rivet row: their outer flange hangs over the opening, with no shell behind it | Move them 16.5mm in from the edge, as already drawn on the other branch, and rivet both flanges there. The two middle holders already have both rows |"yes - 116, option for the extra rivets": option A (2026-12-27) |
+| 117 | With real points on the screws, 11 of them stop less than 1mm from the far side of the wood: 2 on the cable riser (0.45mm) and 9 in the pipe-clip blocks on the filter skid (0.85mm) | A shorter screw we already buy for the 2 on the riser. Leave the 9 in the blocks as they are | |
+| 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | |
 
 ### Adopting build123d
 
@@ -1865,8 +1874,45 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Recommended:** A. Every flange is then riveted, and it costs nothing extra: 32 more rivets and washers come out of packs already on the list.
 - **Light:** the other branch's spacing is 91.7° on the drum and 85° across the opening, under the 100° a housing panel covers, so a brush always stands in each panel. I will test it on the built model.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/116-end-holders.png`
-- **Now:** the end holders keep their one row. Sheets 4 and 7 say so.
+- **Now:** the end holders keep their one row; Sheets 4 and 7 say so. It is built when the other branch's layout comes across: step 5 under "At the merge" in [research.md](research.md).
 - **OK to add the second row (A) when that layout comes across?**
+
+### 117. Eleven screws whose points stop just short of the far face
+
+- **Problem:** the screws were drawn with flat ends. With their real points drawn, every tip still stays inside its part, but two groups come within 1mm of the far face. A board a little thin, or a head driven a little deep, and the tip shows.
+  - The 2 screws that hold the cable riser to the electrical panel's 18mm backboard (90190A313, #14): 0.45mm left.
+  - The 9 screws from the back of the filter skid into the pipe-clip blocks (90031A201, #8 × 1¼in): 0.85mm left.
+- **Real or drawing?** Real, but small. Every other wood and sheet-metal screw has 1mm or more, and the smallest safe pull after taking the point off is 69N, on the relay tabs.
+- **Options:**
+  - **A.** Riser: use 91070A252 (#6 × ⅝in), which is already on the list for the same board. Its tip stops 3.6mm inside and it still holds 136N per screw. Blocks: leave them. If a tip ever does show on a block's front, file it flush.
+  - **B.** The same for the riser, and 1in screws (90031A199) in the blocks. These lose 6mm of hold in the part that carries the pipes.
+  - **C.** Leave both.
+- **Recommended:** A. It costs nothing extra.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/117-screw-tips.png`
+- **Now:** drawn as they are; the check lists both under this number.
+- **OK to change the 2 riser screws and leave the blocks (A)?**
+
+### 118. How the corner skins are held, and three small fixes
+
+- **How it works:** each of the four corner skins sits loose in an aluminum U-channel that is glued to the frame on all four sides. The channels hold it. It is loose on purpose: the plastic grows about ten times as much as the steel. The rivets do not go into the frame, only into the skin's own aluminum rib.
+- **What carries the weight:** the rib stands on the bottom beam (in the near corner on the plywood band and its cleat), and the skin hangs on it by the one round-hole rivet near mid-height. The far skin weighs 3.0kg and its rib 0.8kg, a light load for that rivet. If it ever let go, the skin would drop about 2mm onto the other rivets.
+- **Is it dark?** Yes. I traced sunlight round both skins' edges and through the notches at the latch and the hinges. In bare aluminum channels, with the outer skin in full sun, it comes to 0.006% of the image's own brightness at worst. The trace is a flat section of the channel, so read it as a size, not an exact figure.
+- **What is weak:**
+  1. **It can't be put together as drawn.** With all four channels glued, the opening is up to 15mm smaller than the skin. No sheet or report gives an order.
+  2. **It rattles.** The skin is 1/8in in a 3/16in slot, so it can move 1.6mm, and nothing holds the rib sideways.
+  3. **The tall far skins are short of room.** The design allows for 30K of warming or cooling. At the end rivets the 8mm slots run out 1mm early. At 30K colder the skin's top and bottom edges are only 0.1mm inside the channel. The rib touches both beams, with no room for the 0.6mm it grows.
+- **Options:**
+  - **A.** All three:
+    - Order of fitting, on the bench before the drum bay's skins go on: glue three channels; stand the rib in the bay; slide the skin in sideways; glue the last channel over its edge; then the rivets, round hole first. The interior skins slide in from the drum side, so their notches run onto the latch bar and hinge brackets. The exterior ones slide in from the outer edge, because the drum bay stands in the way.
+    - A thin black felt strip, sticky on one side, on the channel's outer leg: about 15m.
+    - Far skins 2mm taller, all the slots 11mm instead of 8mm, all four ribs cut 2mm short with the gap at the top.
+  - **B.** The order and the extra room, but no felt: it costs nothing and the skins rattle when the panel swings and on the road.
+  - **C.** Only the order.
+- **Recommended:** A. About $20 for the felt, which is my estimate; no part is picked yet.
+- **Not checked:** how much the felt drags when the skin slides in; a short offcut will show it.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/118-corner-skins.png`
+- **Now:** Sheet 20 and the report say how the skins are held and what carries them. The three fixes are not built.
+- **OK to build all three (A)?**
 
 ## Errors found in today's drawings and models
 

@@ -300,12 +300,12 @@ def sheet5(parts, js):
     j = next(j for j in js if j.name == "Bearing ring → mount plate" and abs(j.az - 90) < 1)
     symbol(m, j, (0, j.at[2]), (0, 1))
     m.lead(-6, j.at[2] + 1, 330, 92, f"M{t.LT_SEAT_BOLT_D}×{t.LT_TOPRING_BOLT_L} flat head — flush in the\nring underside (driven from below)")
-    m.lead(4, B1 - 6, 330, 122, f"M{t.LT_SEAT_BOLT_D} TAPPED into the {fmt_dia(t.LT_BRG_PLATE_OD)} ×\n{fmt_stock(t.LT_BRG_PLATE_T)} SOLID steel plate\n— {fmt_mm(t.LT_TOPRING_BOLT_ENGAGE)} of thread, tip inside")
+    m.lead(4, B1 - 6, 525, 114, f"M{t.LT_SEAT_BOLT_D} TAPPED into the {fmt_dia(t.LT_BRG_PLATE_OD)} ×\n{fmt_stock(t.LT_BRG_PLATE_T)} SOLID steel plate\n— {fmt_mm(t.LT_TOPRING_BOLT_ENGAGE)} of thread, tip inside")
     m.lead(-27, B1 + 1, 330, 145, "PLATE fillet-WELDED to the beam\n(steel↔steel — cage weldment)", color=C_DIM)
     s.text(468, 55, "ring → tapped plate → welded beam", fs=6.4, color=C_DIM, ha="center")
     s.scale_bar(330, 70, 50, .75, "50 mm  (SECTIONS 3:4)")
     s.move(35, -60)
-    s.text(425, 200, f"MACHINED COMPONENTS (Al top ring · steel floor collar · stub-shaft + flange) —\nfully dimensioned single-part blueprints incl. bolt patterns on SHEET 6.\nEnd cap ({fmt_dia(t.LT_CAP_OD)} 6061-T6 Al, {N.FL_BOLTS} hub flange) — SHEET 6.", fs=6.8, color=TITLE, bold=True, ha="center")
+    s.text(425, 172, f"MACHINED COMPONENTS (Al top ring · steel floor collar · stub-shaft + flange) —\nfully dimensioned single-part blueprints incl. bolt patterns on SHEET 6.\nEnd cap ({fmt_dia(t.LT_CAP_OD)} 6061-T6 Al, {N.FL_BOLTS} hub flange) — SHEET 6.", fs=6.8, color=TITLE, bold=True, ha="center")
     s.notes(N.sheet5())
     return s
 

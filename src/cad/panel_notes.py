@@ -83,12 +83,13 @@ def sheet20():
     return [
         "CORNER-ZONE SKINS — FABRICATION",
         f"1. Skins: 1/8in black HDPE (panel-pp-skins), both faces of each corner — 4 pieces. {rows[0]}. {rows[1]}.",
-        f"2. Edges: an Al U-channel (McMaster 9001K936, panel-u-channel; {fmt_in(t.HP_UCH_SLOT)} slot) runs round every skin "
+        f"2. HOW THE SKIN IS HELD: by the channels round its four edges, not by rivets into the frame. An Al U-channel (McMaster 9001K936, panel-u-channel; {fmt_in(t.HP_UCH_SLOT)} slot) runs round every skin "
         "edge, its inner leg BONDED flat on the frame face with DP8010 along its full length, open end flush with the "
         "frame's bay edge — no rivets (a rivet head would sit in the slot the skin slides in). Bond to clean, primed "
         f"steel. The skin sits centered in the slot, {fmt_stock(t.HP_SKIN_STANDOFF)} off the frame face, cut short "
         f"(note 1) so it floats — it moves ~10× steel ({t.HP_SKIN_CTE * 1e6:.0f}e-6/K over a {t.HP_SKIN_DT}K swing).",
-        f"3. Ribs: one 1×1×1/8in Al angle per skin on the corner CL, ends butted to the frame (no end fixing). Rivet the skin "
+        f"3. Ribs: one 1×1×1/8in Al angle per skin on the corner CL, ends butted to the frame (no end fixing). The rib STANDS on the "
+        "bottom beam (NEAR: on the band's ply and cleat) and carries the skin's weight by the round-hole rivet. Rivet the skin "
         f"to it at {t.HP_SKIN_RIVET_P}mm: ROUND Ø3.3 hole at the middle rivet (the datum), Ø3.3 × {t.HP_SKIN_SLOT_L}mm VERTICAL "
         "slots at the rest, so the skin grows both ways from mid-height.",
         "4. No horizontal ribs: the bays are more than 3:1 tall, so a horizontal rib would cut the mid-bay deflection by "

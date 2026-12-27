@@ -83,7 +83,8 @@ def frame_ga(n, look, subtitle, scale, head):
     a, b = (t.DRUM_CAGE_YD_L, t.DRUM_CAGE_YD_R)
     v.dh(*((a, b) if inside else (b, a)), y - 9, f"{whole(b - a)} drum cage", ref=t.LT_CAGE_TOP)
     v.dh(*((CUT, FAR) if inside else (FAR, CUT)), 80, f"{fmt_mm(FAR - CUT)} SWINGING FRAME (Yd{CUT}–{FAR})", ref=ZS, above=False)
-    v.dh(*((D.YS0, D.YS1) if inside else (D.YS1, D.YS0)), y0 + (1330 + 50) * k, "2in SHS TYP", lbl_bg=True)
+    v.dh(*((D.YS0, D.YS1) if inside else (D.YS1, D.YS0)), y0 + (1330 + 50) * k, "")
+    v.text(D.YS1 + 48, 1330, "2in SHS TYP", ha="left" if inside else "right", color=C_DIM)
     e = 412 if inside else 146
     s2 = 1 if inside else -1
     for px, runs in ((e + s2 * 38, ((0, t.LT_CAGE_BOT, fmt_mm(t.LT_CAGE_BOT)), (t.LT_CAGE_BOT, t.LT_CAGE_TOP, f"{fmt_mm(t.LT_CAGE_TOP - t.LT_CAGE_BOT)} cage"), (t.LT_CAGE_TOP, H, fmt_mm(H - t.LT_CAGE_TOP)))),
@@ -91,7 +92,8 @@ def frame_ga(n, look, subtitle, scale, head):
         for a, b, q in runs:
             v.dv(px, a, b, q, right=inside, ref=W if a else None)
     pxy = lambda yd: v.x + v.sx * (yd - v.x0) * k
-    v.dv(pxy(YJ - 60), 0, ZC, f"{fmt_mm(ZC)}\ncenter gap", right=inside, ref=YJ, lbl_bg=True)
+    v.dv(pxy(YJ - 60), 0, ZC, "", ref=YJ)
+    v.text(YJ - 100, ZC / 2 + 24, f"{fmt_mm(ZC)}\ncenter gap", fs=6.4, color=C_DIM, rotation=90)
     v.dv(pxy(YJ - 26), ZC, ZS, f"{fmt_mm(ZS - ZC)}\nstep", right=not inside, ref=YJ)
     gap = t.HP_TOP_RAIL_Z0 - t.LT_CAGE_TOP
     v.dv(pxy(D.YS1 + 160), t.LT_CAGE_TOP, t.HP_TOP_RAIL_Z0, "")

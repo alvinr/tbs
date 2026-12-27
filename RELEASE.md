@@ -39,6 +39,10 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Threads drawn on every section**: bolts, screws and tapped holes show their threads by the usual conventions, right through a tapped plate; small ones keep the simple form. Light trap and hinged panel first.
+- **Hinged panel sheets reviewed**: Sheet 2 shows how the frame is held to the pivot post (offset cut, plus a larger detail), Sheet 3 has the person centered in the drum, Sheet 4 shows the hinge bracket on the post in the closed and the swung position, and Sheet 20 says what holds the corner skins and what carries their weight.
+- **No white boxes behind labels on a part**: they read as slots. The part keeps its color under the label and the lettering turns white where the part is dark. `sheets.py` counts a white box, a label on a part's lines and a faint label as faults on every sheet.
+- **Screws have their real points**: every wood, sheet-metal and self-drilling screw, in 3D and in section. The joint check now also tests how much thread is left in the wood and how near the tip comes to the far face. Eleven screws stop within 1mm of it (question 117).
 - **No gasket ring round the light trap's housing (decision 113)**: it pressed on nothing, and the door end is dark without it at all 8 drum positions. One foam roll fewer (−$59). The report's seal path 5 now says what does close that joint.
 - **Brush holders riveted through both flanges**: the two middle holders on the light trap's drum get a second row of rivets, half a pitch from the first: 100 rivets in all, one more washer pack. The two end holders can't take one yet (question 116). Light Trap Sheets 3, 4 and 7, 3D, report, costs (+$3).
 - **The drum lock shown in cross section**: Light Trap Sheet 8 Detail L cuts body, thread, spring, pin and knob in both positions, at 3:2. The maker's drawing gives the outline only, so the inside is marked typical. The 3D lock now has the maker's outline.

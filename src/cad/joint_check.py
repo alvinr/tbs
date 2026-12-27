@@ -10,6 +10,9 @@
     SHORT    its tip does not come out of its nut
     LOOSE    a fastener drawn as a part of its own touches nothing but other fasteners
     PROUD    its tip stands more than 25mm past everything it holds
+    BITE     too little of a pointed screw's full thread, its point left out, is in what it bites into: less than 50N of safe pull in wood or plastic (NDS 2018 eq. 12.2-2,
+             taken for plywood of the lowest grade), short of the far face in metal. A joint that carries more than its own part's weight needs its own sum
+    BREAKS   the tip of a wood screw comes nearer than 1mm to the far face of the wood or plastic it bites into
 """
 import argparse
 import importlib
@@ -17,13 +20,15 @@ import math
 import multiprocessing as mp
 import re
 import sys
+from dataclasses import replace
 
 import container_all
 import kernel as K
 import vent_def
 from contact_rules import _PART_HARDWARE as HARDWARE
-from part import CATALOG, move, thick
+from part import CATALOG, POINT, move, shank, thick
 
+PULL = 2850 * 0.42 ** 2 * 4.448 / 25.4 ** 2                  # N of safe pull per mm of diameter and mm of full thread
 EDGE, PROUD, GRACE = 1.5, 25.0, 1.0                          # diameters · mm · mm off the edge rule, for a hole exactly on it
 DEFS = ("disc_def", "drum_def", "electrical_def", "electrical_pan_def", "electrical_trunk_def", "film_def", "ibc_def", "panel_def", "shelf_def", "spray_def", "spray_tray_def",
         "vent_def", "vent_fan_a_def", "vent_fan_b_def", "walkway_def", "waterpanel_def", "waterpanel_skid_def")
@@ -48,6 +53,9 @@ KNOWN = [       # (kind, fastener, part, reason)
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
     ("SHORT", r"^.. clevis screw", "", "decision 111: M6×20 ends level with the top of its nut"),
+    ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
+    ("BREAKS", r"^Riser trunk screw", r"^EP plywood", "decision 117: its tip stops 0.45mm inside the board's back face"),
+    ("BREAKS", r"^Clip block screw", r"^Skid", "decision 117: its tip stops 0.85mm inside the block's front face"),
 ]
 
 
@@ -96,11 +104,22 @@ def edge(body, p, d, cache, key):
     return best
 
 
+def bite(name, who, j, target, first, past):
+    """Faults of a pointed screw in `target`, which its line enters `first` and leaves `past` from the first part's face."""
+    lost = sum(thick(q) for q in (*j.under, *j.back))
+    full, tip, d = shank(j.spec)[1][0] - lost, j.cat["L"] - lost, j.cat["d"]
+    if len(POINT[j.spec]) > 1:
+        return [("BITE", name, who, target, full - past, 0)] if full < past - 0.05 else []
+    n = 50 / PULL / d
+    out = [("BITE", name, who, target, min(full, past) - first, n)] if min(full, past) - first < n else []
+    return out + ([("BREAKS", name, who, target, past - tip, 1)] if past - tip < 1 else [])
+
+
 def check(name):
-    """→ [(kind, definition, fastener, part, value, limit)] and the number of fasteners."""
+    """→ [(kind, definition, fastener, part, value, limit)], the number of fasteners, and the pointed screws whose last part another definition draws."""
     D = importlib.import_module(name)
     P, J = D.build(with_drum=True) if name == "panel_def" else D.build()
-    by, out, cache = {p.key: p for p in P}, [], {}
+    by, out, cache, far = {p.key: p for p in P}, [], {}, []
     for key, of in NEIGHBORS.items():
         if any(key in (*j.through, j.into) for j in J):
             by[key] = of()
@@ -117,12 +136,16 @@ def check(name):
                 continue
             if key == j.into:
                 got = got[:1]
+                if j.spec in POINT:
+                    out += bite(name, who, j, p.name, max(got[0][0], j.grip), got[0][1])
             last = max(last, got[-1][1])
             if p.make == "bought":                           # its maker's own holes
                 continue
             near = min(edge(body, move(j.at, j.d, (a + b) / 2), j.d, cache, key) for a, b in got)
             if near < EDGE * d - GRACE:
                 out.append(("EDGE", name, who, p.name, near, EDGE * d))
+        if j.spec in POINT and not j.into:
+            far.append((name, who, replace(j, solid=None)))
         past = c["L"] - last - sum(thick(q) for q in (*j.under, *j.back))
         if past > PROUD:
             out.append(("PROUD", name, who, "", past, PROUD))
@@ -133,13 +156,25 @@ def check(name):
             free = c["L"] - sum(thick(q) for q in (*j.under, *j.back)) - j.grip
             if free < -0.05:
                 out.append(("SHORT", name, who, nuts[-1], free, 0))
-    return out, len(J)
+    return out, len(J), far
 
 
-def loose():
-    """Fasteners drawn as parts: each must stand in, or against, something that is not a fastener."""
+def whole(far):
+    """Fasteners drawn as parts: each must stand in, or against, something that is not a fastener. And the bite of the pointed screws in `far`."""
     P = [(p, K.bounds(p.solid)) for p in container_all.contents()]
+    shell = [(p, K.bounds(p.solid)) for p in (*container_all.container()[0], vent_def.end_wall())]
     out, n = [], 0
+    for name, who, j in far:
+        end = move(j.at, j.d, j.grip + 1)
+        for p, (lo, hi) in P + shell:
+            if HARDWARE.search(p.name) or ": " in p.name or any(end[i] < lo[i] - 0.5 or end[i] > hi[i] + 0.5 for i in range(3)):
+                continue
+            got = [q for q in spans(p.solid, j, j.grip + 3, j.grip + 60) if q[1] > j.grip + 0.5]
+            if got and got[0][0] > j.grip - 1:
+                out += bite(name, who, j, p.name, max(got[0][0], j.grip), got[0][1])
+                break
+        else:
+            out.append(("MISSES", name, who, "anything behind it", 0, 0))
     for p, (lo, hi) in P:
         if not LOOSE.search(p.name) or ": " in p.name:
             continue
@@ -165,9 +200,9 @@ def main():
     with mp.get_context("spawn").Pool(a.jobs) as pool:
         got = pool.map(check, a.only, chunksize=1)
     if a.only == DEFS:
-        got.append(loose())
+        got.append((*whole([q for g in got for q in g[2]]), []))
     rows = {}
-    for out, _ in got:
+    for out, *_ in got:
         for r in out:
             q = rows.setdefault(r[:4], [0, r])
             q[0] += 1
@@ -181,7 +216,7 @@ def main():
         if a.all or state != "explained":
             size = "" if r[0] in ("MISSES", "LOOSE") else f" {r[4]:.1f}mm" + (f" of {r[5]:.1f}mm" if r[5] else "")
             print(f"  {state:9s} {r[0]:6s} {n:3d}× {r[2]:.60s}{f', {r[3]:.50s}' if r[3] else ''}{size}  [{r[1]}]{' — ' + (wait or known) if wait or known else ''}")
-    print(f"{sum(n for _, n in got):,} fasteners in {len(a.only)} definitions: {count['NEW']} new fault(s), {count['waiting']} waiting for a decision, {count['explained']} explained")
+    print(f"{sum(g[1] for g in got):,} fasteners in {len(a.only)} definitions: {count['NEW']} new fault(s), {count['waiting']} waiting for a decision, {count['explained']} explained")
     sys.exit(bool(count["NEW"]))
 
 

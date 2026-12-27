@@ -12,6 +12,7 @@ from panel_draw import (C_CL, C_DIM, C_OUT, EXT, INT, RED, WARN, Sheet, arrow, f
 
 R, W, ZT, ZC, ZS = D.R, t.C_WID, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE
 YL, YR = D.CENTER
+PX = t.PIVOT_X
 CUT, FAR = t.PANEL_CUT_YD, round(t.PIVOT_YD)
 CY, CX = t.DRUM_CY, t.DRUM_CX
 EPDM = f"{fmt_in(t.HP_EPDM_W)[:-2]} × {fmt_in(t.HP_EPDM_T)} ({round(t.HP_EPDM_W, 1)} × {round(t.HP_EPDM_T, 1)}mm)"
@@ -20,6 +21,8 @@ SKIN = "1/8″ HDPE"
 THICK = fmt_stock(R + 2 * (t.HP_SKIN_STANDOFF + t.PANEL_SKIN_T))
 PAST = t.DOOR_FRAME_X0 - (CX - t.LT_HOUSING_R)
 AA = 1000                                                                    # the plan section's height
+TOP_BRKT = t.HP_HINGE_BRKT_ZS[2]
+AH = TOP_BRKT + t.HP_HINGE_BRKT_H / 2                                       # its height at the pivot corner: through the top hinge bracket and the top bushing
 VIOLET, STEELY = "#5A5AA0", "#4A5A70"
 
 
@@ -55,10 +58,10 @@ def sheet1():
     # zones
     v.text((YR + FAR) / 2, 2030, f"CORNER ZONE — swinging\n{THICK}", fs=6, color="#B04010", bg=True)
     v.text((D.YS1 + YL) / 2, 2030, f"CORNER ZONE — swinging\n{THICK} + fixed\nbox {fmt_mm(t.PANEL_CORNER_T)}", fs=6, color="#B04010", bg=True)
-    v.text(CY, 2270, f"{fmt_mm(t.PANEL_CENTER_T)} CENTER ZONE (DRUM HOUSING)", fs=6, color="#B04010", bg=True)
+    v.text(CY, 2284, f"{fmt_mm(t.PANEL_CENTER_T)} CENTER ZONE (DRUM HOUSING)", fs=6, bg=True)
     v.text((D.YS1 + YL) / 2, 1420, f"{SKIN}\nPLASTIC SKIN\n(U-channel set\nflat-black interior)", fs=6, bg=True)
     v.text((D.YS1 + YL) / 2, 1130, f"{fmt_mm(t.PANEL_FAN_PLY_T)} PLY\nFAN-MOUNT BAND", fs=6, color="#6B4A10", bg=True)
-    v.text(CY, 640, f"SWINGING PANEL  (Yd{CUT} → {FAR}, pivots {t.SWING_LOCK_DEG}°)", fs=6.4, color="#1763C8", bold=True, bg=True)
+    v.text(CY, 1190, f"SWINGING PANEL  (Yd{CUT} → {FAR}, pivots {t.SWING_LOCK_DEG}°)", fs=6.4, color="#1763C8", bold=True, bg=True)
     v.text(CY, 1290, "DRUM\nROTATES", fs=6.6, color=C_DIM, bg=True)
     # section arrows
     for x, sg in ((W + 40, 1), (-40, -1)):
@@ -109,14 +112,17 @@ def ends(s):
 
 
 def sheet2():
-    s = Sheet(2, f"PLAN CROSS-SECTION (SECTION A-A AT H={AA}mm) — HOUSED REVOLVING DOOR (HOUSING + C-SHELL DRUM, NO FINS)", "PLAN 1:7 · DETAILS 1:1", drum=True)
+    s = Sheet(2, f"PLAN CROSS-SECTION (SECTION A-A AT H={AA}mm) — HOUSED REVOLVING DOOR (HOUSING + C-SHELL DRUM, NO FINS)", "PLAN 1:7 · HINGE DETAILS 1:2 · RIVET DETAILS 3:4", drum=True)
     k, x0 = 1 / 7, 2455
     v = s.view(106, 172, 356, 205, k, x0, -985, look="deck")
     v.bands((x0, -40, 0, 450, "#EEF6EE"), (x0, -40, -985, 0, "#EEF1F8"))
     v.text(1181, 390, "INTERIOR", fs=9, color=INT, bold=True)
     v.text(330, -820, "EXTERIOR", fs=9, color=EXT, bold=True)
     v.text(1900, -820, "PUNCH-OUT BAY →", fs=8, bold=True)
-    v.cut(AA, skip=("ty-", "bn-back", "bn-sleeve", "ctx-header", "ctx-roof", "ctx-rail", "hb-brk"), pull=25)
+    v.cut(AA, skip=("ty-", "bn-back", "bn-sleeve", "ctx-header", "ctx-roof", "ctx-rail", "hb-", "pv-"), pull=25)
+    v.cut(AH, ["pv-post", "hb-"], fasteners=False)
+    step = (D.PY + 76, D.PY - 76, t.HP_STILE_X0 + t.HP_STILE_W + 4, t.PIVOT_X + 76)
+    v.line([step[0], step[0], step[1], step[1], step[0]], [step[2], step[3], step[3], step[2], step[2]], color=VIOLET, lw=0.9, ls=(0, (8, 3, 2, 3)), zorder=9)
     v.ghost("cg-beam-top", color="#777777")
     v.ghost("cg-rail-", color="#999999", at=t.LT_CAGE_TOP - 20)
     v.cl(CY, -960, CY, 200)
@@ -139,6 +145,7 @@ def sheet2():
     L, G = 100, 470
     v.lead(t.HP_FAR_BOX_YD0 - 3, 14, L, 344, "FAR CUT — EPDM CUT SEAL\n(bulb on the fixed far box\nswing face, Sheet 3 Detail D)", ha="right", color=D.SEAL)
     v.lead(FAR + 30, t.PIVOT_X + 32, L, 402, f"PIVOT POST Ø{round(t.PIVOT_POST_OD)} CHS\n(vertical swing axis)", ha="right", color=VIOLET)
+    v.lead(step[1], t.PIVOT_X + 50, 262, 350, f"THE CUT STEPS UP TO Z{fmt_num(AH)} IN THIS BOX,\nthrough the top hinge bracket: frame stile →\nbracket → hub tube → bushing → post.\nDetails below, Sheets 14 and 10", color=VIOLET)
     v.lead(2060, R + 5, L, 366, "FAR BAY — ⅛in HDPE skins floating in\n9001K936 channels on both faces of the 2×2\nframe + an Al angle rib each,\n2½in (63.5mm) skin to skin (Sheet 20)", ha="right")
     v.lead(2180, -5, L, 325, "OUTER SKIN — ⅛in HDPE", ha="right")
     v.lead(t.DOOR_FRAME_YD1 - 25, -28, L, 303, f"{fmt_tube(t.DOOR_FRAME_FACE, t.DOOR_FRAME_DEPTH, t.DOOR_FRAME_T)}\nRHS DOOR-FRAME STILE\n(X{t.DOOR_FRAME_X0}..{fmt_num(t.DOOR_STILE_X - 0) if t.DOOR_STILE_X < -30 else -15}; threshold beyond)\n{EPDM} EPDM, closed\nto {GAP} between it + the panel", ha="right")
@@ -156,19 +163,36 @@ def sheet2():
     v.lead(1000, -865, G, 222, "CAGE TOP PERIMETER RAILS\n(2×2in SHS ring, above the\nH=1000 cut — shown hidden)", color=C_DIM)
     v.lead(t.DRUM_CAGE_YD_L - 3, t.BAY_FRONT_X + 4, G, 198, "EDGE L-ANGLE (1 × 1 × 1/8in 6061, 2×) — outside trim,\neach skin's MOUTH edge (detail below)")
     # details at a mouth post
-    y0 = 58
-    for x, z, title, n in ((150, t.LT_CAGE_BOT + 30, "DETAIL — HDPE SIDE SKIN → CAGE POST (1:1)", 0), (330, t.LT_CAGE_BOT + 60 + 13 * t.LT_RIVET_PITCH, "MOUTH EDGE — L-ANGLE → POST FRONT FACE (1:1)", 1)):
-        w = s.view(x, y0, 82, 82, 1, 757, -899, look="deck")
-        s.title(x + 41, y0 + 89, title)
+    y0, b, only = 58, 124, ["pv-post", "hb-", "lf-pivot"]
+    p = s.view(14, y0, b, 62, 0.5, 246, 2351, look="turned")
+    s.title(14 + b / 2, 150, "FRAME → PIVOT POST, PLAN (1:2)")
+    p.cut(AH, only, fasteners=False)
+    s.text(14 + b / 2, 148.5, f"cut at Z{fmt_num(AH)}, top bracket", fs=5.8, ha="center", color=C_DIM)
+    p.lead(PX, D.PY + t.PIVOT_POST_OD / 2 - 3, 20, 130, "FIXED POST\n3½in (Ø88.9)", color=VIOLET)
+    p.lead(PX - 30, D.PY - 36, 44, 141, "BUSHING JFM-9095-100", color="#7A6A00")
+    p.lead(PX - 38, D.PY - 36, 62, 132, f"HUB TUBE Ø{t.PIVOT_HUB_OD}\n(swings)")
+    p.lead(100, D.YP0, 88, 132, "HINGE BRACKET,\nsolid steel")
+    p.lead(25, D.YP0, 116, 132, "LEAF PIVOT-EDGE\nSTILE, 2×2 RHS")
+    q = s.view(150, y0, b, 62, 0.5, 246, TOP_BRKT - 27, look="near")
+    s.title(150 + b / 2, 150, "FRAME → PIVOT POST, UPRIGHT SECTION (1:2)")
+    q.cut(D.PY - 8, only + ["w-brk-", "w-hub-"], fasteners=False)
+    s.text(150 + b / 2, 148.5, "8mm on the near-wall side of the pivot line, from the near wall", fs=5.8, ha="center", color=C_DIM)
+    q.lead(t.HP_STILE_X0 + t.HP_STILE_W + 2, TOP_BRKT + t.HP_HINGE_BRKT_H + 2, 214, 136, "W6 FILLET WELD, bracket → stile\nand bracket → hub, along the\ntop and bottom edges", color="#B03010")
+    q.lead(PX + 46, 2030, 152, 132, "BUSHING, one at\neach end of the hub", color="#7A6A00")
+    q.dv(277, TOP_BRKT, TOP_BRKT + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=t.HP_STILE_X0 + t.HP_STILE_W, right=True)
+    s.text(150, y0 - 2, "3 brackets, undersides at Z" + ", Z".join(fmt_num(z) for z in t.HP_HINGE_BRKT_ZS) + f". Bushings at Z{fmt_num(t.PIVOT_BUSH_Z[0])} and Z{fmt_num(t.PIVOT_BUSH_Z[1])}.\nBracket and welds: Sheet 14. Post, bushings, thrust bearing: Sheet 10.", fs=6.2, color=C_DIM)
+    for x, z, title, n in ((296, t.LT_CAGE_BOT + 30, "HDPE SIDE SKIN → CAGE POST (3:4)", 0), (420, t.LT_CAGE_BOT + 60 + 13 * t.LT_RIVET_PITCH, "MOUTH EDGE — L-ANGLE → POST (3:4)", 1)):
+        w = s.view(x, y0, 62, 62, 0.75, 757, -899, look="deck")
+        s.title(x + 41, 130, title, fs=8)
         w.cut(z, ["cg-post", "by-near", "by-angle-near"])
-        s.text(x + 41, y0 + 82 + 1.5, ("skin flat on the post's outside face — riveted straight through", "each angle leg has its own rivet; the skin's tail sets in a Ø8 clearance")[n], fs=5.8, ha="center", va="bottom", color=C_DIM)
-        w.lead(t.DRUM_CAGE_YD_L + 25, -841, x - 6, y0 + 64, "cage post RHS", ha="right")
-        w.lead(t.DRUM_CAGE_YD_L - 1.5, -822, x + 88, y0 + 74, "1/8″ HDPE skin\nflat on the post\noutside face", color=STEELY)
+        s.text(x + 41, y0 + 64.5, ("skin flat on the post's outside face — riveted straight through", "each angle leg has its own rivet; the skin's tail sets in a Ø8 clearance")[n], fs=5.8, ha="center", va="bottom", color=C_DIM)
+        w.text(t.DRUM_CAGE_YD_L + 25, -865, "cage post\nRHS")
+        w.lead(t.DRUM_CAGE_YD_L - 1.5, -822, x + 67, y0 + 56, "1/8″ HDPE skin\nflat on the post\noutside face", color=STEELY)
         if n == 0:
-            w.lead(t.DRUM_CAGE_YD_L - 3.2, t.BAY_FRONT_X + 40, x + 88, y0 + 40, "blind rivet — straight\nthrough the skin into\nthe post outer wall")
+            w.lead(t.DRUM_CAGE_YD_L - 3.2, t.BAY_FRONT_X + 40, x + 67, y0 + 30, "blind rivet — straight\nthrough the skin into\nthe post outer wall")
         else:
-            w.lead(t.DRUM_CAGE_YD_L - 5, t.BAY_FRONT_X + 20, x + 88, y0 + 50, "upstand laps the HDPE, riveted to it\nONLY · ½in (12.7mm) from the mouth,\nØ8 tail clearance in the post wall")
-            w.lead(t.DRUM_CAGE_YD_L + 9.5, t.BAY_FRONT_X - 5, x + 88, y0 + 22, "post leg riveted to the post's FRONT face\n— Sheet 6; the back edge stops at the panel\nplane against the jamb (DP8010 bead)")
+            w.lead(t.DRUM_CAGE_YD_L - 5, t.BAY_FRONT_X + 20, x + 67, y0 + 38, "upstand laps the HDPE, riveted to it\nONLY · ½in (12.7mm) from the mouth,\nØ8 tail clearance in the post wall")
+            w.lead(t.DRUM_CAGE_YD_L + 9.5, t.BAY_FRONT_X - 5, x + 67, y0 + 16, "post leg riveted to the post's FRONT face\n— Sheet 6; the back edge stops at the panel\nplane against the jamb (DP8010 bead)")
     s.notes(["MATERIALS", f"{SKIN} skin + B2 bay (blue) · {fmt_mm(t.PANEL_FAN_PLY_T)} ply — Fan B mount band (tan) · Al corner stiffener rib · steel RHS frame (grey, hatched) · {EPDM} EPDM seal (brown)",
              f"FRONT-face HDPE riveted to the front cage frame: see Sheet 6 for the six skin pieces. Fasteners up to 25mm off the cut are turned into it."])
     return s
@@ -186,11 +210,13 @@ def sheet3():
     v.line([x0, 700], [0, 0], lw=1.4)
     v.cl(CX, -120, CX, 2480)
     bot, up = ends(s)
-    px, r = CX + 250, 110
-    v.line([px, px], [bot, bot + t.LT_OPERATOR_H - 2 * r], color="#2060A0", lw=3, zorder=12)
-    v.circle(px, bot + t.LT_OPERATOR_H - r, r, fill=True, fc="#70A8D8", ec="#1A4D80", lw=1, zorder=12)
-    v.dv(v.x + (px - 170 - x0) * k, bot + t.LT_OPERATOR_H, up, f"{fmt_mm(round(t.LT_OPERATOR_HEADROOM))}\nHEADROOM", color="#208020", right=False, lbl_bg=True)
-    v.text(px - 150, 1130, f"{fmt_mm(t.LT_OPERATOR_H)}\noperator\n(shoes)", color="#1A4D80", bg=True)
+    px, r = CX, 110
+    top = bot + t.LT_OPERATOR_H
+    body = [(-70, top - 2 * r - 20), (-125, top - 320), (-140, top - 620), (-115, top - 900), (-105, bot + 60), (-105, bot), (150, bot), (120, bot + 70), (60, bot + 80), (90, top - 900), (130, top - 620), (125, top - 320), (70, top - 2 * r - 20)]
+    v.poly([(px + a, z) for a, z in body], fc="#A9CBE8", ec="#1A4D80", zorder=12)                 # from the side, walking in
+    v.circle(px, top - r, r, fill=True, fc="#A9CBE8", ec="#1A4D80", lw=0.8, zorder=12)
+    v.dv(v.x + (px - 200 - x0) * k, bot + t.LT_OPERATOR_H, up, f"{fmt_mm(round(t.LT_OPERATOR_HEADROOM))}\nHEADROOM", color="#208020", right=False, lbl_bg=True)
+    v.text(px + 215, 1150, f"{fmt_mm(t.LT_OPERATOR_H)}\noperator\n(shoes)", color="#1A4D80")
     for a, z, q, c in ((-1140, 2330, "EXTERIOR", EXT), (565, 1720, "INTERIOR\n(DARKROOM)", INT)):
         v.text(a, z, q, fs=8.5, color=c, bold=True)
     v.text(-1130, -80, "FLOOR LEVEL", color=C_DIM)
@@ -198,9 +224,9 @@ def sheet3():
     v.text(-1310, 1640, "ENTER\n(from exterior)", color="#C06010", ha="left")
     arrow(v, (110, 1500), (560, 1500), color="#20A060")
     v.text(120, 1660, "EXIT\n(to interior /\ndarkroom)", color="#20A060", ha="left")
-    v.text(CX - 150, 1780, f"Single-opening C-shell\n~Ø{t.LT_DRUM_BORE} clear bore\nFlat black interior", color=C_DIM, bg=True)
-    v.text(CX - 150, 700, "DRUM REVOLVES ABOUT\nTHE VERTICAL AXIS —\nPUSH WALL TO ENTER/EXIT", color=C_DIM, bg=True)
-    v.text(CX - 60, 1400, "CL\nDRUM AXIS\n(VERTICAL)", color=C_CL, bg=True, ha="right")
+    v.lead(CX - t.LT_DRUM_OR, 1950, v.x + 3, v.y + (2100 - z0) * k, f"Single-opening C-shell\n~Ø{t.LT_DRUM_BORE} clear bore\nFlat black interior", color=C_DIM)
+    v.text(-1310, 760, "DRUM REVOLVES ABOUT\nTHE VERTICAL AXIS —\nPUSH WALL TO\nENTER/EXIT", color=C_DIM, ha="left")
+    v.text(CX + 25, -100, "CL DRUM AXIS (VERTICAL)", color=C_CL, ha="left")
     v.dv(v.x + (420 - x0) * k, bot, up, f"{fmt_mm(round(t.LT_DRUM_CLEAR_H))} CLEAR WALKING HEIGHT\n(cap to cap)", ref=(-50, -50), lbl_bg=True)
     lo, hi = D.K.bounds(s.by["dr-handle"].solid)
     zh = round((lo[2] + hi[2]) / 2)
@@ -272,7 +298,7 @@ def sheet3():
 
 
 def sheet4():
-    s = Sheet(4, "ROTATING TRANSPORT + SWING CLEARANCE vs FILM-PLANE LEFT MECHANISM (PLAN)", "PLAN VIEW 1:9 · CUT AT Z1000", drum=True)
+    s = Sheet(4, "ROTATING TRANSPORT + SWING CLEARANCE vs FILM-PLANE LEFT MECHANISM (PLAN)", f"PLAN VIEW 1:9 · CUT AT Z{AA}, AT THE PIVOT Z{fmt_num(AH)}", drum=True)
     k, x0, y0 = 1 / 9, -1000, -110
     v = s.view(96, 70, 340, 300, k, x0, y0, "SWING CLEARANCE vs FILM-PLANE LEFT MECHANISM  (plan, looking down)", look="top")
     v.bands((0, 1880, 0, W, "#EEF6EE"))
@@ -285,12 +311,13 @@ def sheet4():
     leafs = [q for q in s.parts if q.moves and not q.key.startswith(("ctx-", "ty-", "w-", "ph-", "se-side"))]
     for q in leafs:
         lo, hi = D.K.bounds(q.solid)
-        if lo[2] < AA < hi[2]:
-            for loops in D.K.slice(q.solid, 2, AA, 0, 1):
+        z = AH if q.key.startswith("hb-") else AA
+        if lo[2] < z < hi[2]:
+            for loops in D.K.slice(q.solid, 2, z, 0, 1):
                 v.face(q, loops, hatch=False, lw=0.6, zorder=4)
                 for loop in loops[:1]:
                     v.poly([swung(*a, t.SWING_LOCK_DEG) for a in loop], fc="#9DB8E0", ec="#1763C8", lw=0.7, alpha=0.75, zorder=6)
-    v.cut(AA, ["pv-post"], fasteners=False, zorder=10)
+    v.cut(AH, ["pv-post"], fasteners=False, zorder=10)
     arc = [swung(0, D.YS0, a) for a in range(t.SWING_LOCK_DEG + 1)]
     v.line(*zip(*arc), color="#1763C8", lw=1.2, ls=(0, (4, 2)), zorder=11)
     c = swung(CX, CY, t.SWING_LOCK_DEG)
@@ -305,6 +332,7 @@ def sheet4():
     v.text(1500, t.FP_Y_MIN + 50, "brace-cage beam →", color=C_DIM)
     v.lead(t.RAIL_X_L - 10, 720, 90, 140, f"left rails X={t.RAIL_X_L}\nREMOVABLE\n(struck for transport —\ndrop-in saddles)", ha="right", color="#8A5A10")
     v.lead(t.PIVOT_X + 30, FAR + 30, 260, 366, "PIVOT POST Ø89 (= film far-left post)", color=VIOLET)
+    v.lead(PX - 90, D.PY - 25, 90, 356, f"HINGE BRACKET, 3 up the post, shown\ndeployed and swung: welded to the\nleaf's pivot-edge stile and to the\nhub tube that turns on the post.\nCut here at Z{fmt_num(AH)}, through the top\none (Sheets 2 and 14)", ha="right")
     low = min(swung(x, y, t.SWING_LOCK_DEG)[0] for x in (t.BAY_FRONT_X,) for y in (t.DRUM_CAGE_YD_L, t.DRUM_CAGE_YD_R))
     v.dh(t.CARGO_DOOR_INNER_X, low, 364, f"door clears {fmt_mm(t.SWUNG_DOOR_CLEARANCE_MM)}", ref=(300, swung(t.BAY_FRONT_X, t.DRUM_CAGE_YD_R, t.SWING_LOCK_DEG)[1]))
     v.lead(t.CARGO_DOOR_INNER_X, 330, 90, 96, "inner face of the\nclosed cargo doors", ha="right", color=C_DIM)
@@ -328,7 +356,7 @@ def sheet5():
     v = s.view(118, 66, 116, 332, k, -14, z0, "VIEW A — SECTION ALONG THE JAMB")
     v.cut(Y, ["lf-jamb-near", "cs-int", "ph-"])
     v.lead(R - 6, zs[0], 100, 374, "M6 RIVNUT (0.7–4.2mm grip)\n(set in the RHS wall from outside,\nbefore the skin goes on)", ha="right")
-    v.lead(R + 2, Z + 40, 100, 280, f"⅛in ({round(t.PANEL_SKIN_T, 1)}mm) HDPE interior skin", ha="right", color=STEELY)
+    v.lead(face - 1, Z + 40, 178, 284, f"⅛in ({round(t.PANEL_SKIN_T, 1)}mm)\nHDPE interior\nskin", color=STEELY)
     v.lead(22, Z - 160, 100, 120, f"near center-zone JAMB\n{fmt_tube(R, R, t.LT_FRAME_T)}\nsteel RHS (hollow)", ha="right")
     v.lead(face + FT + 4, zs[1], 262, 384, f"M6 × {fmt_mm(t.HP_PULL_HANDLE_SCREW_L)} hex, 18-8\n2 per tab = 4 per handle")
     v.lead(face + FT, Z + L / 2 - 50, 262, 322, f"flat end tab {FT / 25.4:.2f}in ({round(FT, 1)}mm) thick")
@@ -341,8 +369,8 @@ def sheet5():
     w.hidden("lf-jamb-near", color=C_OUT)
     w.dv(386, Z - t.HP_PULL_HANDLE_HOLE_SPAN / 2, Z + t.HP_PULL_HANDLE_HOLE_SPAN / 2, f"{fmt_stock(t.HP_PULL_HANDLE_HOLE_SPAN)} outer holes", ref=Y, right=False)
     w.dv(374, Z - L / 2, Z + L / 2, f"{fmt_stock(L)} overall (scaled)", ref=Y - FW / 2, right=False)
-    w.dh(y0, y1, 62, f"{fmt_stock(R)} jamb", ref=Z - 200, above=False)
-    w.dh(y0, Y, 74, r1(Y - y0), ref=Z - 170, lbl_bg=True)
+    w.dh(y0, Y, 66, r1(Y - y0), ref=Z - 200, above=False)
+    w.dh(y0, y1, 59, f"{fmt_stock(R)} jamb", ref=Z - 200, above=False)
     w.dh(Y - FW / 2, Y + FW / 2, 391, f"{fmt_mm(FW)} tab (scaled)", ref=Z + L / 2, lbl_bg=True)
     w.lead(Y + 3, zs[1], 494, 350, "4× screw heads on\nthe two flat tabs —\nboth tabs land on the\njamb, 8.4mm from its CL")
     d = s.view(262, 96, 84, 130, 2, 34, zs[1] - 20, "ONE TAB, 2:1")

@@ -17,6 +17,9 @@ NEAR = 9                                                 # a fastener this close
 
 class Sheet(S.Sheet):
     SHEETS, TITLE, DOC = 13, "REVOLVING LIGHT-TRAP", "TBS-001 · Revolving Light-Trap"
+    TIP_KEEP = {(8, "TOP AXLE BEAM"): "inside the hollow beam", (8, "BOTTOM AXLE BEAM"): "inside the hollow beam", (8, "SPRING"): "between two coils",
+                (10, "A"): "inside the detail circle", (10, "B"): "inside the detail circle", (10, "SKF 6215"): "the white ball",
+                (10, "RUNNING GAP"): "it names the gap"}
 
     def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True):
         return View(self, x, y, w, h, scale, x0, z0, title, hatch)

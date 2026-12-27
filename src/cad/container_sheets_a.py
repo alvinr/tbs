@@ -121,7 +121,7 @@ def film_side():
     v.lead(5925, t.FAN_A_H, 14, y + 172, "FAN\nOUT", color="#205C38")
     v.text(3650, 900, f"Optical cone — f={fmt_num(t.PH_F)}mm,  f/{t.PH_FNO}", color=CONE, fs=7, **WHITE)
     v.add(FancyArrowPatch((400, t.FAN_B_H + 60), (5500, t.FAN_A_H), connectionstyle="arc3,rad=-0.18", arrowstyle="-|>,head_length=9,head_width=5", color="#2E8B57", lw=2, alpha=0.75, zorder=11, mutation_scale=1.4))
-    v.text(4100, 2010, "Cross-ventilation diagonal\nlow IN → high OUT", color="#205C38", fs=6.6, **WHITE)
+    v.text(5094, 1489, "Cross-ventilation diagonal\nlow IN → high OUT", color="#205C38", fs=6.6, **WHITE)
     v.text(3250, 2350, "Overhead safelight strip (Circuit D)", fs=6, color=LAMP, bbox=dict(fc="#FFF6CC", ec="none", pad=1))
     yy = M.legend(s, 14, 96, [("#CCE4FF", "Optical cone (shadow-free projection)"), ("#C8D8E8", "Film plane rail (floor & ceiling)"), ("#E04818", "Film plane carriages, at the rear stop"),
                               (BLUE, "Blue IBC stack ×2 (1,000L totes, 1,800L total)"), (BROWN, "Brown IBC ×1 (1000L), hidden behind the waste tote"), ("#4A6C8A", "Hinged panel, and the revolving light-trap drum in its bay"),
@@ -194,13 +194,13 @@ def door_end():
             arc = [(t.PIVOT_YD + r * math.sin(q) * -1, t.PIVOT_X + r * math.cos(q)) for q in (math.radians(e) for e in range(95, 95 - t.SWING_LOCK_DEG, -2))]
             v.line([q[0] for q in arc], [q[1] for q in arc], color="#1763C8", lw=1.6, ls=(0, (5, 3)), zorder=14)
             v.ax.annotate("", arc[-1], arc[-2], arrowprops=dict(arrowstyle="-|>", color="#1763C8", lw=1.6), zorder=14)
-            v.text(arc[8][0] - 20, arc[8][1] - 130, f"SWING {t.SWING_LOCK_DEG}°", color="#1763C8", bold=True, fs=8, **WHITE)
+            v.text(arc[8][0] + 634, arc[8][1] + 698, f"SWING {t.SWING_LOCK_DEG}°", color="#1763C8", bold=True, fs=8, **WHITE)
         else:
             c = (t.DRUM_CY, t.DRUM_CX)
             v.dv(px(2060), t.DRUM_CX - t.DRUM_R, 0, f"Drum extends {fmt_mm(t.DRUM_R - t.DRUM_CX)}\npast exterior face", ref=t.DRUM_CY, color=RED)
             v.dv(px(1800), t.BAY_FRONT_X, 0, f"Bay {fmt_mm(-t.BAY_FRONT_X)}", ref=t.DRUM_CAGE_YD_R, color=C_DIM, right=True)
             v.lead(-60, 1040, px(200), py(1560), "DOORS OPEN\nfolded back along\nthe side walls", ha="center", color=C_DIM, **WHITE)
-            v.lead(330, -18, px(560), py(-330), "Fixed door\nframe (X=0)", **WHITE)
+            v.lead(200, -18, px(330), py(-330), "Fixed door\nframe (X=0)", **WHITE)
             v.lead(1900, -7, px(2300), py(-240), "EPDM seal", color="#5A3020")
             v.lead(470, 30, px(620), py(760), f"Corner zone {fmt_mm(t.HP_CORNER_ENV_T)}\nskin to skin", **WHITE)
             v.lead(t.HP_LATCH_YD, t.HP_LATCH_FACE_X, px(560), py(1120), f"Cam latches ×{len(t.HP_LATCH_ZS)} (McMaster 1619A74,\ninterior face, Z{' + Z'.join(str(z) for z in t.HP_LATCH_ZS)})", color=RED, **WHITE)

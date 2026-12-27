@@ -81,6 +81,7 @@ Systems: container disc drum electrical film ibc mini panel shelf spray vent wal
   its line crosses no more than the present one does (each drawn line it crosses counts as 6mm), and labels side by side keep 6mm between them. A leader with no such spot is long because the drawing round its feature is full, and passes.
   Drawing a sheet moves the flagged labels to their clear spots and leaves all others where the sheet's code puts them; the check then runs on the result.
   `--as-placed` moves nothing, to show what the check finds. An exception goes in the Sheet class's `LEAD_KEEP`, as (sheet, start of the label): reason.
+- A leader's tip touches what it names. A tip with nothing drawn within 1.2mm of paper (`TIP_REACH`), or off the sheet, is a label fault. An exception goes in `TIP_KEEP`: a label that names a gap, a bore or a hollow.
 - No white box behind a label on a part: it reads as a slot cut in it. Drawing a sheet takes such boxes off; the part keeps its color under the label, and
   only its lines and hatching stop there. The label turns white on a dark part and black on a light one where its own color would be faint. `sheets.py` counts
   a white box on a part, a label on a part's lines and a faint label as faults. Labels on the page, a page tint or in an opening keep their boxes, and so do numbered balloons and outlined tags.

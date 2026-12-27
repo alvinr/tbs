@@ -61,6 +61,7 @@ def path_of(loops):
 
 
 LEAD_OK, LEAD_CUT, LEAD_MAX, LEAD_SAVE = 40, 0.5, 80, 20    # leaders, sheet mm: see Sheet.needless
+TIP_REACH = 1.2                                       # sheet mm round a leader's tip in which something must be drawn
 BOX_SHARE = 0.01                                      # share of a white box that may stand on parts
 LINE_W, PART_SHARE, READS, FAINT = 1.6, 0.08, 4, 3.3          # a label on a part: mm, the widest thing that counts as a line · share of its box on parts · contrast it is set for · contrast that is a fault
 LINE_COST, LABEL_GAP = 6, 6                                 # mm of leader that crossing one drawn line is worth · mm between labels side by side
@@ -103,6 +104,7 @@ def _contrast(a, b):
 class Sheet:
     SHEETS, TITLE, DOC = 1, "", ""                      # a system's own Sheet class sets these three
     LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
+    TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
 
     def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
@@ -418,11 +420,16 @@ class Sheet:
             elif (c := self._worst(q.get_color(), p)) < FAINT:
                 ink.append(f"faint on the part it stands on (contrast {c:.1f}): {name(q)}")
         blocks = [q for q in self.ax.get_children() if type(q).__name__ == "_NotesBlock"]
+        tips = [(name(q), q._get_position_xy(R)) for q in self._leaders()]
         for q in texts + blocks:
             q.set_visible(False)
         self.fig.canvas.draw()
         g = np.asarray(self.fig.canvas.buffer_rgba())[:, :, :3].min(axis=2)
-        n = g.shape[0]
+        n, near = g.shape[0], max(1, int(TIP_REACH * MM * self.fig.dpi))
+        for who, (x, y) in tips:
+            c = g[max(0, int(n - y) - near):max(0, int(n - y) + near + 1), max(0, int(x) - near):max(0, int(x) + near + 1)]
+            if (not c.size or c.min() > 250) and not any(k == self.n and who.startswith(w) for k, w in self.TIP_KEEP):
+                ink.append(f"leader points at nothing: {who}")
         for q in blocks:
             q.set_visible(True)
         for q, b in zip(texts, box):
@@ -540,7 +547,7 @@ class View:
         best = {}
         for j in self.s.js:
             off = abs(j.at[n] - at)
-            if off <= pull and abs(j.d[n]) < 0.05 and ((set(j.through) | {j.into}) & got if fasteners else j.into in got and _tapped(j)):
+            if off <= pull and abs(j.d[n]) < 0.05 and ((set(j.through) | {j.into}) & got if fasteners else set(_tapped(j)) & got):
                 row = (j.name, round(j.at[h]), round(j.at[v]), round(j.d[h]), round(j.d[v]))
                 if off < best.get(row, (1e9,))[0]:
                     best[row] = (off, j)
@@ -639,9 +646,20 @@ class View:
         self.ax.text(x, z, s, fontsize=fs, color=color, fontweight="bold" if bold else "normal", zorder=31,
                      **({"bbox": td.LBL_BG} if bg else {}), **{"ha": "center", "va": "center"} | FONT | k)
 
+    def tag(self, x, z, s, fs=6.4):
+        """A letter on the drawing, in an outlined tag of its own."""
+        self.text(x, z, s, fs=fs, bold=True, bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=C_OUT, lw=0.6))
+
     def cross(self, x, z, r):
         self.line([x - r, x + r], [z, z], color=C_CL, lw=0.5, zorder=9)
         self.line([x, x], [z - r, z + r], color=C_CL, lw=0.5, zorder=9)
+
+    def thread(self, p, q, d, hole=False, zorder=12):
+        """The thread symbol from p to q on a part that is no catalog fastener: a stud's own thread, or with `hole` the one it goes into."""
+        n = math.dist(p, q)
+        c, s = (q[0] - p[0]) / n, (q[1] - p[1]) / n
+        pitch = P.PITCH[d]
+        _threads(self, lambda u, w: (p[0] + u * c - w * s, p[1] + u * s + w * c), (d / 2, d / 2 - 0.6134 * pitch), pitch, 0, n, zorder, hole=hole)
 
     def thread_end(self, x, z, d):
         """Tapped hole seen end-on: tap-drill circle (cut in the solid) and three quarters of the major diameter."""
@@ -752,8 +770,30 @@ def _wall(blank, j):
 
 
 def _tapped(j):
-    """A machine thread cut in the part itself: no nut, no rivet nut, no screw that makes its own hole."""
-    return bool(j.into) and not j.nut and j.cat["kind"] not in ("rivet", "set") and j.spec not in P.POINT
+    """The parts a machine thread is cut in: no nut, no rivet nut, no screw that makes its own hole."""
+    if j.cat["kind"] == "set" or 0 < j.hole < j.cat["d"]:           # it runs in the thread of the wall it passes through
+        return j.through
+    return [j.into] if j.into and not j.nut and j.cat["kind"] != "rivet" and j.spec not in P.POINT else []
+
+
+def _threads(v, T, radii, pitch, a, b, zo, at=lambda u: 1, hole=False):
+    """The schematic form from a to b along T's axis: long thin lines at the crests, shorter thick ones at the roots."""
+    r, minor = radii
+    gap = max(pitch, THREAD_GAP / v.k)
+    v.s.symbolic |= gap > pitch
+    n = max(1, round((b - a) / gap))
+    gap = (b - a) / n
+    if hole:
+        v.poly([T(a, -r), T(b, -r), T(b, r), T(a, r)], fc="white", lw=0.8, zorder=zo)
+
+    def line(u, w, lw):
+        (x0, y0), (x1, y1) = T(u, -w * at(u)), T(u, w * at(u))
+        v.line([x0, x1], [y0, y1], color=C_OUT, lw=lw, ls="-", zorder=zo + 0.3)
+
+    for i in range(n):
+        if i:
+            line(a + i * gap, r, 0.35)
+        line(a + (i + 0.5) * gap, minor, 0.9)
 
 
 def symbol(v, j, at, d, z=8, bare=False):
@@ -799,19 +839,7 @@ def symbol(v, j, at, d, z=8, bare=False):
     big, under = SCHEMATIC <= c["d"] * v.k, sum(P.thick(q) for q in j.under)
 
     def threads(a, b, zo, at=lambda u: 1, hole=False):
-        """The schematic form from a to b: long thin lines at the crests, shorter thick ones at the roots."""
-        gap = max(pitch, THREAD_GAP / v.k)
-        v.s.symbolic |= gap > pitch
-        n = max(1, round((b - a) / gap))
-        gap = (b - a) / n
-        if hole:
-            block(a, b, r, "white", zo=zo)
-        for i in range(n):
-            if i:
-                u = a + i * gap
-                line(u, -r * at(u), u, r * at(u), lw=0.35, zo=zo + 0.3)
-            u = a + (i + 0.5) * gap
-            line(u, -minor * at(u), u, minor * at(u), lw=0.9, zo=zo + 0.3)
+        _threads(v, T, (r, minor), pitch, a, b, zo, at, hole)
 
     if j.into and not j.nut and len(P.POINT.get(j.spec, ())) != 1:     # the hole's own thread: past the screw's tip, right through a plate
         end = j.grip + (j.tap or _wall(v.s.by[j.into].blank, j))
@@ -820,6 +848,12 @@ def symbol(v, j, at, d, z=8, bare=False):
                 line(j.grip, q * r, end, q * r, lw=0.4, zo=z - 1)
         elif bare or end > tip - under + 0.2:
             threads(j.grip if bare else max(tip - under, j.grip), end, z - 0.5, hole=True)
+    elif not j.into and _tapped(j) and (bare or j.grip > tip + 0.2):
+        if big:
+            threads(0 if bare else tip, j.grip, z - 0.5, hole=True)
+        else:
+            for q in (-1, 1):
+                line(0, q * r, j.grip, q * r, lw=0.4, zo=z - 1)
     if bare:
         return
     if j.nut and P.CATALOG[j.nut]["kind"] == "teenut":

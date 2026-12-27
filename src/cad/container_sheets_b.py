@@ -65,13 +65,13 @@ def long_section():
     gx = swung(t.DRUM_CX, t.DRUM_CY)[0]
     v.rect(gx - t.DRUM_R, t.LT_DRUM_Z_BOT, t.DRUM_D, t.LT_DRUM_HEIGHT, **GHOST)
     v.text(gx - 210, 560, f"DRUM\n(SWUNG {t.SWING_LOCK_DEG}°,\nTRANSPORT)", fs=6, color=C_DIM, **WHITE)
-    v.text((t.PROC_TRAY_X_L + t.PROC_TRAY_X_R) / 2, 30, f"PROCESSING TRAY (304 SS)  —  {fmt_mm(t.PROC_TRAY_RIM)} rim  —  {t.PROC_TRAY_PANEL_N} panels, lapped seams", fs=6, **WHITE)
+    v.lead(3000, 30, px(3000), y - 4, f"PROCESSING TRAY (304 SS)  —  {fmt_mm(t.PROC_TRAY_RIM)} rim  —  {t.PROC_TRAY_PANEL_N} panels, lapped seams", fs=6, ha="center")
     zlo, zhi = rails_z(parts)
     for n, tip, at in ((1, (t.PH_X + 60, t.PH_H + 80), (2620, 1560)), (2, (t.RAIL_X_L, zhi - 60), (330, 2030)), (3, (t.RAIL_X_R - 60, zlo + 30), (4470, 560)), (4, (t.EVAP_DUCT_X, t.EVAP_DUCT_Z), (1290, 1640)),
                        (5, (t.EP_X + 250, 1250), (1560, 1330)), (5, (t.BA_X + 60, 300), (1560, 330)), (6, (-330, 2060), (-680, 2160)), (7, (cx + 250, 1140), (cx + 420, 1640)), (8, (5000, 1130), (cx - 380, 880)),
                        (9, (240, t.FAN_B_H), (-170, 880)), (10, (5950, t.FAN_A_H), (6080, 1850)), (11, (3500, 70), (3640, 230)), (12, (t.PWR_PANEL_X + 200, t.PWR_PANEL_Z + 180), (1620, 2190))):
         balloon(v, tip, at, n)
-    for q, name in (((1560, 1450), "ELEC PANEL"), ((1560, 210), "BATT"), ((cx - 380, 760), "PUMP")):
+    for q, name in (((1560, 1450), "ELEC PANEL"), ((1440, 210), "BATT"), ((cx - 380, 760), "PUMP")):
         v.text(*q, name, fs=6, bold=True, **WHITE)
     v.dh(0, L, y + 199, f"Container interior  {fmt_mm(L)}", ref=H)
     v.dh(t.ZONE_L_END, t.ZONE_R_START, y + 206, f"Optical zone (film plane rail span)  {fmt_mm(t.RAIL_SPAN)}", color=t.C_CL)
@@ -82,7 +82,7 @@ def long_section():
     v.dv(px(-960), 0, t.PH_H, f"PH H={fmt_num(t.PH_H)}mm", ref=(0, t.PH_X))
     v.dv(px(6190), 0, zlo, f"Rail offset\n{fmt_num(zlo)}mm", ref=t.RAIL_X_R, right=True)
     v.dv(px(6190), zhi, H, f"Rail offset\n{fmt_num(H - zhi)}mm", ref=t.RAIL_X_R, right=True)
-    v.lead(t.PH_X + 95, t.PH_H - 20, px(2700), y + 82, f"Pinhole {PH}\nX={fmt_mm(t.PH_X)}\nH={fmt_num(t.PH_H)}mm", color=RED, **WHITE)
+    v.lead(t.PH_X + 95, t.PH_H - 20, px(2905), y + 133, f"Pinhole {PH}\nX={fmt_mm(t.PH_X)}\nH={fmt_num(t.PH_H)}mm", color=RED, **WHITE)
     v.lead(t.EVAP_DUCT_X - 80, t.EVAP_DUCT_Z - 60, px(520), y + 110, f"DUCT\n{fmt_dia(t.EVAP_DUCT_D)}", **WHITE)
     s.text(14, 150, "DRAWING REFERENCE", bold=True, fs=8)
     for half in (0, 1):
@@ -166,7 +166,7 @@ def floor_plan():
     v.poly(leaf, **GHOST)
     c = swung(t.DRUM_CX, t.DRUM_CY)
     v.circle(*c, t.DRUM_R, **{q: w for q, w in GHOST.items() if q != "fc"})
-    v.text(c[0] + 60, c[1] + 40, f"PANEL + DRUM\n(SWUNG {t.SWING_LOCK_DEG}°, TRANSPORT)", fs=6, color="#44444E", **WHITE)
+    v.text(c[0] + 400, c[1] - 150, f"PANEL + DRUM\n(SWUNG {t.SWING_LOCK_DEG}°, TRANSPORT)", fs=6, color="#44444E", **WHITE)
     r = t.PIVOT_YD - t.DRUM_CY
     arc = [(t.PIVOT_X + r * math.cos(q), t.PIVOT_YD + r * math.sin(q)) for q in (math.radians(e) for e in range(-100, -99 + t.SWING_LOCK_DEG, 2))]
     v.line([q[0] for q in arc], [q[1] for q in arc], color="#1763C8", lw=1.3, ls=(0, (5, 3)), zorder=14)
@@ -176,7 +176,7 @@ def floor_plan():
     v.text(6020, 1181, "SEALED END", fs=6.6, bold=True, rotation=-90)
     dn, up = y - 5, y + 219
     row = y - 30
-    v.lead(995, -130, 128, row + 14, f"EVAP DUCT {fmt_dia(t.EVAP_DUCT_D)}\n(EXT. COOLER)")
+    v.lead(1245, -110, 128, row + 14, f"EVAP DUCT {fmt_dia(t.EVAP_DUCT_D)}\n(EXT. COOLER)")
     v.lead(1420, 30, 172, row + 14, "EXT PWR\nPANEL")
     v.lead(1330, 200, 196, row + 14, "CHEM SHELF")
     v.lead(1900, 60, 226, row + 14, "ELEC PANEL,\nBATT. below it")

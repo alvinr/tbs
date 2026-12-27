@@ -3736,6 +3736,7 @@ WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L = 6, 40
 WALKWAY_CLIP_IN = 20                                     # clip screw, in from the end of its grate piece
 WALKWAY_SEAM_CLIP_X = 15                                 # clip screw to the far deck's seam: the rivet nut clears the side walls of the 2in arm.
 #   Also at both ends of the right deck's center section: 10mm in from the ends of the outer beam's two runs
+WALKWAY_FILM_CLIP_IN = 6                                 # the right deck's clip beside the film's BR tilt way (walkway_film_clip) stands this much further in on its beam
 WALKWAY_JOINT_CLIP_X = 17.1                              # clip screw to the panel joint, on a transition plate
 WALKWAY_JOINT_CLIP_YDS_WIDE = (120, WALKWAY_NEAR_WIDE_W - 80)    # the widened panel's pair (the outer one on its ear)
 WALKWAY_JOINT_CLIP_YDS_STD = (170, WALKWAY_W - 40)               # the standard panel's pair
@@ -3744,6 +3745,11 @@ assert WALKWAY_TRANSITION_PLATE_W / 2 + WALKWAY_TRANSITION_PLATE_T <= WALKWAY_BR
 
 
 assert WALKWAY_BRACKET_ARM_W / 2 - WALKWAY_SEAM_CLIP_X - WALKWAY_BRACKET_ARM_T > 6.5, "far seam: a clip's rivet nut meets the side wall of the arm"
+
+
+def walkway_film_clip():
+    """(x, yd) of the one clip moved in: the right deck's far section, joint end, corridor side."""
+    return RWK_BEARER_XS[1] + RWK_BEARER_W / 2 - WALKWAY_FILM_CLIP_IN, RWK_UP_YDS[1] + RWK_ARM_W / 2 + WALKWAY_CLIP_IN
 
 
 def walkway_corner_points():
@@ -3762,7 +3768,8 @@ def walkway_corner_points():
     out = [(piece, x, y) for piece, x, ys in ends for y in ys]
     out += [("near-widened", x + s * e * j, y) for x, s in ((tl, 1), (tr, -1)) for e, y in zip((1, -1), wide)]
     out += [("right-" + piece, x, y) for piece, y0, y1 in zip(("near", "center", "far"), cuts, cuts[1:]) for x in beams for y in (y0 + (m if piece != "center" else WALKWAY_SEAM_CLIP_X), y1 - (m if piece != "center" else WALKWAY_SEAM_CLIP_X))]
-    return out
+    beside_film = ("right-far", beams[1], cuts[2] + m)
+    return [(c[0], *walkway_film_clip()) if c == beside_film else c for c in out]
 
 
 def rwk_cover_screws():
@@ -3778,6 +3785,8 @@ def walkway_clip_points():
     return [p for p in walkway_corner_points() if p[1:] not in cover]
 
 
+assert sum(q[1:] == walkway_film_clip() for q in walkway_clip_points()) == 1
+assert RWK_BEARER_W / 2 - WALKWAY_FILM_CLIP_IN - WALKWAY_BRACKET_ARM_T > 6.5, "clip beside the film: its rivet nut meets the side wall of the beam"
 assert len(walkway_clip_points()) == WALKWAY_GRATE_CLIP_N and len(rwk_cover_screws()) == RWK_COVER_SCREW_N
 WALKWAY_CLIP_CROWN_T = 3        # saddle-clip crown thickness over the grate (est. — confirm on the clip at order)
 WALKWAY_CLIP_RIVNUT_DRILL, WALKWAY_CLIP_RIVNUT_FLANGE_D, WALKWAY_CLIP_RIVNUT_FLANGE_T = 10, 12.7, 0.8

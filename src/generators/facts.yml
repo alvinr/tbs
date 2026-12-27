@@ -1565,3 +1565,7 @@ mppt_foot_t_mm:
   constant: MPPT_FOOT_T
   unit: mm
   owner: electrical-report.md
+walkway_film_clip_in_mm:
+  constant: WALKWAY_FILM_CLIP_IN
+  unit: mm
+  owner: walkway-report.md

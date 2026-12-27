@@ -88,6 +88,7 @@ Each has a before/after picture; the path is under *Details*.
 | 104 | Solar panels: the frame is a stand-in, the parts list's "ground base" has no size, and nothing holds the panels down in wind | The kit already chosen, on two 8ft aluminum angles, with six 50lb sandbags | Leave in to TODO to revisit - it may be there already |
 | 105 | Film rails, left side: the near thumb screw's knob sits 8mm from the wall bolt, no room for a gloved hand | Move the screw 25mm further from the wall, and make its side plate a plain rectangle | Y (2026-12-26) |
 | 106 | Both fans: rated 10 to 13.2V, but the battery is charged at up to 14.6V; the airflow estimate is also just under 10 air changes per hour | A 12V converter in each fan's circuit, and the faster 12HHB fan | 106 can proceed (2026-12-26). On the place: "yes, put the converters and switched on the same panel, make 200mm taller. Think about switch location as access by out regular human (1.8m tall) withou a stool. If that means relocating the switches lower, then do that." (2026-12-26). On the panel with the solar charger raised: "Third. View looks Good." (2026-12-26) |
+| 107 | Right walkway: one grating clip stands 1.8mm from the film's bottom right tilt slide | Move that one clip 6mm inward on its beam | yes (2026-12-26) |
 
 ### Adopting build123d
 
@@ -1548,6 +1549,17 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - Black tape goes over each converter's green light. The maker doesn't say whether it goes out with the switch.
 - **What I measured:** the film touches nothing in 341 positions. The nearest it comes to the new top part is 157mm, to the raised solar charger with its cover 128mm, and to the fan switches 175mm, all with the film flat and fully forward. The swinging panel passes 976mm away. The plywood still fits on 5 sheets. The panel gains about 3.2kg.
 - **Not proven, now on the build checkpoints:** whether Victron accepts its charger above a sealed lithium battery, and where it measures the 100mm from (its cover hangs 37mm into that space); whether the #14 screws fit the charger's slots; the fans' starting current; that the small switches make good contact at the converter's tiny signal current; the converter's hole spacing, which I scaled from a photo.
+
+### 107. The grating clip beside the film
+
+- **Problem:** the film's bottom right tilt slide passes 1.8mm beside the clip at X4549, Yd 1311 on the right walkway. The clip's maker gives no sizes, so that is too little.
+- **Real or drawing:** Real.
+- **Your answer:** move that clip 6mm inward.
+- **Now:** built, at X4542.6. The slide passes it at 7.8mm (471 film positions).
+    - The rivet nut stays clear of the beam: its flange stands 9.6mm inside the side wall's inner face.
+    - The screw drops through the middle of the grating's opening, about 12mm from the bar on each side. The clip still bears on the same two bars.
+    - The next clip, 35mm away, belongs to the center section and has not moved.
+- **Still 1.8mm:** that next clip (X4549, Yd 1276) is just as close to the slide. The answer covers one clip, so it stays as it is until you say otherwise.
 
 ## Errors found in today's drawings and models
 

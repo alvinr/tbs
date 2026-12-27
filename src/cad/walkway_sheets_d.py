@@ -183,6 +183,8 @@ def sheet10():
     outline(v, "deck-right")
     head(y + RW * k + 6, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs split at the arm centers · {marks(v, 'deck-right')} clips (WF5) · from above: tray edge DOWN, far wall LEFT")
     edge = rx + RW
+    fx, fv = t.walkway_film_clip()
+    v.lead(fv, fx, X(fv) - 6, y + RW * k + 3, f"this clip {fmt_mm(fx - rx)} from the tray edge, {fmt_mm(t.WALKWAY_FILM_CLIP_IN)} further in: film clearance", fs=5.6, ha="right")
     v.line([joints[1]] * 2, [rx - 20, edge + 20], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
     v.line([joints[0]] * 2, [rx - 20, t.RWK_OPEN_X[0]], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)
     v.line([t.RWK_OPEN_EXIT_YD[0]] * 2, [t.RWK_OPEN_X[1], edge + 20], clip=False, lw=1.8, ls=(0, (5, 3)), zorder=15)

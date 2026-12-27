@@ -436,6 +436,8 @@ grate piece — no intermediate clips and none shared across a butt joint — so
 right 3) take <!-- BEGIN fact:walkway_grate_clip_n -->28<!-- END fact:walkway_grate_clip_n -->: the pipe cover's four screws hold the other four corners (WF5).
 
 **Right walkway** uses the same clips and M6 fixings on the 2×1 long beams of the cantilever rectangle (§4.1).
+One clip, beside the film's bottom right tilt slide (far section, at the joint, corridor side), stands
+<!-- BEGIN fact:walkway_film_clip_in_mm -->6<!-- END fact:walkway_film_clip_in_mm -->mm further in on its beam, which leaves the slide 7.8mm (Sheet 10).
 
 **Left walkway** uses gravity retention only (§5.1), so it can be removed quickly
 before the hinged panel swings for transport.

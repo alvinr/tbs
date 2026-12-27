@@ -11,8 +11,11 @@ Panel A — Plan view (top-down): the optical cone from the pinhole (PH_X, Yd=PH
   near the pinhole wall is clear where it sits outside the cone's narrow end (e.g. the
   chemistry prep shelf, checked by the same cone test as everything else).
 
+  The purple line is the limit of the light the pinhole's holder passes (traced by src/cad/image_light.py), for a film
+  rolled forward of the cone's base.
+
 Panel B — Side elevation: the cone in the HEIGHT direction (pinhole at PH_H, spreading to
-  the full image height at FP_Y).
+  the full image height at FP_Y). Equipment is drawn behind the cone, dashed: it stands to one side of the axis.
 
 Container coordinate system:
   X  = 0–5893mm   (long axis; X=0 cargo door end, X=5893 far end)
@@ -33,13 +36,14 @@ from tbs_drawing import leader, draw_dim_h, draw_dim_v, draw_rect, LBL_BG
 from tbs_constants import EP_FACE_YD
 from tbs_constants import BA_D, BA_STACK_TOP, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, SHELF_X_L, SHELF_W, SHELF_YD_NEAR, SHELF_DEPTH, SHELF_H, SHELF_T, C_WOOD, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EP_X, EP_W, EP_H_LO, EP_LIP_TOP_R, BA_X, BA_W, BA_H_LO, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PUMP_D, CORRIDOR_YD_NEAR, IBC_COL_X, IBC_W, IBC_D, IBC_H_STK_1000, IBC_H_1000, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, DIAGRAMS_DIR, cone_left, cone_right, C_OUT, C_CL, C_DIM, C_LT_DRUM, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_BLUE_IBC, C_BROWN_IBC, C_WALL
 from tbs_constants import PH_INBOARD  # noqa: E402
-from tbs_constants import DIAGRAM_DPI, BG
+from tbs_constants import DIAGRAM_DPI, BG, FP_FLAT_MIN, FP_IMAGE_W, FP_IMAGE_X_L, FP_IMAGE_X_R
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 C_CONE      = "#FFE0A0"    # optical cone fill (amber)
 C_CONE_EDGE = "#C07000"    # optical cone edge
+C_LIMIT     = "#8040A0"    # edge of the light the holder passes
 C_CLEAR     = "#20A020"    # clearance OK
 C_BLOCK     = "#CC2020"    # potential obstruction
 C_ZONE_L    = "#FFF0E0"    # left end zone tint (orange)
@@ -223,6 +227,16 @@ ax.fill(cone_xs, cone_ys, color=C_CONE, alpha=0.50, zorder=2)
 ax.plot(xl_vals, yd_vals, color=C_CONE_EDGE, lw=1.4, ls="--", zorder=3)
 ax.plot(xr_vals, yd_vals, color=C_CONE_EDGE, lw=1.4, ls="--", zorder=3)
 
+# Limit of the light the holder passes, for a film nearer than the cone's base
+_kept = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "image_coverage.npz"))
+_spread = (np.tan(np.radians(_kept["limit"])) * np.cos(np.radians(_kept["phi"]))).max()
+for _edge in (FP_IMAGE_X_L, FP_IMAGE_X_R):
+    ax.plot([PH_X, _edge, _edge], [PH_INBOARD, PH_INBOARD + FP_IMAGE_W / 2 / _spread, FP_Y], color=C_LIMIT, lw=1.6, ls="-.", zorder=5)
+leader(ax, PH_X + 1000, PH_INBOARD + 1000 / _spread, PH_X + 1250, 330, f"Limit of the pinhole's light,\n{np.degrees(np.arctan(_spread)):.1f}° off the axis", fs=FS_SM, color=C_LIMIT, ha="left", va="center", lw=0.8)
+_fwd = (FP_FLAT_MIN - PH_INBOARD) * _spread
+ax.plot([PH_X - _fwd, PH_X + _fwd], [FP_FLAT_MIN] * 2, color=C_CL, lw=1.6, ls="--", zorder=5)
+ax.text(PH_X + 60, FP_FLAT_MIN + 40, f"Film fully forward\nYd={FP_FLAT_MIN}mm", ha="left", va="bottom", fontsize=FS_SM - 1, color=C_CL, zorder=10)
+
 # Film plane line
 ax.plot([FP_X_L, FP_X_R], [FP_Y, FP_Y], color=C_CL, lw=2.0, zorder=4)
 ax.text((FP_X_L + FP_X_R) / 2, FP_Y + 115,
@@ -353,15 +367,20 @@ for eq in EQUIPMENT:
     yd_near = eq["yd"]
     yd_far  = min(eq["yd"] + eq["d"], C_WID)
 
-    draw_rect(ax, yd_near, eq["h_bot"], yd_far - yd_near, eq["h_top"] - eq["h_bot"],
-              color=edge_color, fc=eq["color"], lw=edge_lw, alpha=0.65, zorder=4)
+    ax.add_patch(plt.Rectangle((yd_near, eq["h_bot"]), yd_far - yd_near, eq["h_top"] - eq["h_bot"], ec=edge_color, fc=eq["color"], lw=edge_lw,
+                               ls="-" if in_cone_h else (0, (4, 2)), alpha=0.65, zorder=4 if in_cone_h else 1.5))
 
     mid_yd = (yd_near + yd_far) / 2
     mid_h  = eq.get("elev_label_h", (eq["h_bot"] + eq["h_top"]) / 2)
     label  = eq["name"].split(" (")[0]
+    if eq["zone"] == "wall":
+        label += f"\nover {(PH_X - eq['x'] - eq['w']) // 100 * 100:.0f}mm to the side"
     h_span = eq["h_top"] - eq["h_bot"]
     yd_span = yd_far - yd_near
-    if h_span >= 200 and yd_span >= 150:
+    if eq["zone"] == "wall":
+        up = -60 if "shelf" in label else 60
+        leader(ax, yd_far, mid_h + up, 700, mid_h + up, label, fs=FS_SM - 1, color=C_OUT, ha="left", va="center", arrow_style="->", lw=0.7, font=dict(fontweight="bold"), bbox=LBL_BG)
+    elif h_span >= 200 and yd_span >= 150:
         ax.text(mid_yd, mid_h, label,
                 ha="center", va="center",
                 fontsize=max(FS_SM - 2, 4.5), color=eq.get("label_color", "white"), zorder=10,
@@ -377,14 +396,14 @@ for eq in EQUIPMENT:
                arrow_style="->", lw=0.7, font=dict(fontweight="bold"))
 
 # ── Elevation labels ──────────────────────────────────────────────────────────
-ax.text(C_WID / 2, -120, "SIDE ELEVATION — along long axis (X)",
+ax.text(C_WID / 2, -120, "SIDE ELEVATION — along long axis (X); dashed equipment stands beside the cone, not in it",
         ha="center", va="top", fontsize=FS_MD, color=C_OUT, fontweight="bold", zorder=10)
 ax.text(C_WID / 2, -320,
         f"Cone spread in HEIGHT — Pinhole at H={PH_H}mm",
         ha="center", va="top", fontsize=FS_SM, color=C_DIM, zorder=10)
 
 draw_dim_h(ax, 0, C_WID, -270, f"{C_WID}mm (optical depth)", fs=FS_SM, color=C_DIM, lw=0.8)
-draw_dim_v(ax, -280, 0, C_HGT, f"{C_HGT}mm", fs=FS_SM, color=C_DIM, lw=0.8)
+draw_dim_v(ax, -400, 0, C_HGT, f"{C_HGT}mm", fs=FS_SM, color=C_DIM, lw=0.8)
 
 
 # ── Title block (full-figure overlay) ──────────────���──────────────────────────

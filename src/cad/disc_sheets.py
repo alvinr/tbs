@@ -98,7 +98,7 @@ def sheet2():
     e.cut(0, ["carrier", "shim"], fasteners=False)
     e.cl(D.CAR0 - 6, 0, D.CAR1 + 6, 0)
     e.dh(D.CAR0, D.CAR1, y - 1, fmt_mm(t.PDH_DISC_T), ref=-t.PDH_DISC_OD / 2, above=False)
-    e.lead(D.CAR0 + 0.6, t.PDH_CARRIER_CSK_D / 2 - 0.6, 362, y + h + 34, f"{fmt_dia(t.PDH_CARRIER_BORE)} BORE · {t.PDH_CARRIER_CSK}° CSK TO {fmt_dia(t.PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)")
+    e.lead(D.CAR0 + 0.6, t.PDH_CARRIER_CSK_D / 2 - 0.6, 362, y + h + 34, f"{fmt_dia(t.PDH_CARRIER_BORE)} BORE · {t.PDH_CARRIER_CSK}° CSK TO {fmt_dia(t.PDH_CARRIER_CSK_D)}\n(scene face; shim bonds\non the camera face)")
     s.text(362, y + 2 * h - 4, "SECTION — scene left, camera right")
     s.text(362, y + 40, f"Interchangeable: Ø{t.PDH_PINHOLE_D} (std) · Ø{t.PH_D_ALTS[0]} (sharper) · Ø{t.PH_D_ALTS[1]} (brighter)\nor a Copal/Compur lens board (Sheet 5)")
     s.notes([*TOL, f"Waterjet profiles: OD + bores ±0.15 · {fmt_dia(t.PDH_DISC_SEAT_D)} seat +0.2/0 (the {fmt_dia(t.PDH_DISC_OD)} carrier has a 1mm radial gap) · {fmt_dia(t.PDH_APERTURE)} bore +0.2/0 · {fmt_dia(t.PDH_RING_ID)} ring bore ±0.15",

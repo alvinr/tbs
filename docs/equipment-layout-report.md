@@ -82,9 +82,15 @@ back uprights. The restraint frame, tote roles, stacking, and water balance are 
 **Optical line-of-sight**
 ![TBS-001 Optical Line-of-Sight Clearance](assets/line-of-sight.png)
 
-The line-of-sight analysis confirms zero equipment intersects the optical cone in either the
-plan (top-down) or elevation (side) view. The shadow-free claim is geometry-limited — an
-exact cone fit at the film-plane edges.
+No equipment stands in the optical cone. In the side elevation the electrical panel, chemistry prep shelf and
+battery bank overlap the cone only because they are seen through it: they stand 200mm or more to the side of the
+axis, where the plan shows them clear. The shadow-free claim is geometry-limited — an exact cone fit at the
+film-plane edges.
+
+A film rolled forward takes light from a wider angle, out to the limit of what the pinhole holder passes (the purple
+line on the plan). No equipment shades a lit part of the picture at any film position traced, except the
+recycled-water pipe below the pinhole, which takes 0.1% of the picture with the film fully forward. What the holder
+itself lights at each film position is in the [Pinhole Disc Holder Report §4](pinhole-disc-holder-report.md#image-coverage).
 
 ---
 

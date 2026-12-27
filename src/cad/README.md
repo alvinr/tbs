@@ -35,7 +35,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `contact_rules.py`, `swing_rules.py` | which contacts are meant, and which parts move, stay or come out for the swing; the old checks in `src/models` read them from here |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |
 | `film_reach.py` | the film plane at each end of its travel and at its tilt and swing limits, against everything around it; passing closer than 1mm is a fault too |
-| `image_light.py` | how much of the picture the pinhole lights at 13 film positions, traced through the real holder, panel and film frame; fails if any lights less than recorded (decision 108) |
+| `image_light.py` | how much of the picture the pinhole lights at 13 film positions, traced through the real holder, panel and film frame; fails if any lights less than recorded; `--keep` stores the maps `generate_image_coverage.py` draws (decision 108) |
 | `plate_bending.py` | the walkway's exterior plates in bending between two folds of the wall; `--between 246` for a wall that measures differently |
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
 | `old/` | the old SketchUp scripts run in plain Ruby, for `same_model.py` and `clash.py --both` only; goes when those scripts do. `TBS_SWAPS=` (empty) leaves their parts as they draw them |
@@ -50,7 +50,7 @@ Run with the trial's own environment, never the project `.venv`:
     python src/cad/turn.py --out DIR                          # the drum's full turn, half a minute
     python src/cad/fit_check.py                              # gaps of every round fit and the flat slides, about a minute
     python src/cad/film_reach.py                             # the film plane's limits, about 3 minutes; --way adds every step on the way to them
-    python src/cad/image_light.py                            # the light on the picture, about 4 minutes; `--csk 120` tries another countersink
+    python src/cad/image_light.py                            # the light on the picture, about 4 minutes; `--csk 100` tries another countersink
     python src/cad/viewer.py lighttrap --out DIR --bundle three-bundle.js [--site]   # one 3D model; --site also refreshes docs/models3d
 
 Systems: container disc drum electrical film ibc mini panel shelf spray vent walkway waterpanel.

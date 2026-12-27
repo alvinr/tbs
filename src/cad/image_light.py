@@ -5,10 +5,11 @@ countersink, shim, ring and star knobs, then every fixed part of the camera and 
 
     python image_light.py                       # every pose; fails if any lights less of the picture than LIT records
     python image_light.py --csk 120 --no-knobs  # with another countersink angle, or no star knobs in the way
-    python image_light.py --out maps.npz        # keep the maps for a picture
+    python image_light.py --keep                # after a design change: also store what generate_image_coverage.py draws
 """
 import argparse
 import math
+import os
 import re
 from concurrent.futures import ProcessPoolExecutor
 
@@ -27,9 +28,12 @@ POSES = {"square, racked back": (0, 0, t.FP_Y), "square, Yd 1850": (0, 0, 1850),
          "tilt -40°": (-t.MAX_TILT_DEG, 0, MID), "tilt 40°, swing 17°": (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT, MID)}
 EYE = np.array([t.PH_X, t.PH_INBOARD, t.PH_H])
 FRONT = -F.LT - t.DIBOND_T - t.MAG_TAPE_T - t.MUSLIN_T       # the muslin's face, from the frame's back
-LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 18.5), "square, mid-rail": (10.2, 33.3), "square, fully forward": (90.4, 94.1),
-       "swing 12°": (17.2, 26.2), "swing -12°": (17.2, 26.2), "swing 28°": (24.7, 28.5), "swing -28°": (24.7, 28.5), "tilt 20°": (13.2, 33.1), "tilt 40°": (18.4, 32.1), "tilt -40°": (18.4, 32.1),
-       "tilt 40°, swing 17°": (19.9, 32.2)}              # % of the picture with no light, and with less than full, as designed: decision 108
+LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 0), "square, mid-rail": (0.2, 7.8), "square, fully forward": (87.0, 90.6),
+       "swing 12°": (14.3, 17.5), "swing -12°": (14.3, 17.5), "swing 28°": (23.4, 25.5), "swing -28°": (23.4, 25.5), "tilt 20°": (8.4, 12.6), "tilt 40°": (15.0, 18.0), "tilt -40°": (15.0, 18.0),
+       "tilt 40°, swing 17°": (15.7, 19.2)}              # % of the picture with no light, and with less than full, as designed
+KEPT = os.path.join(os.path.dirname(t.__file__), "image_coverage.npz")
+ROLLED = [(10, 0), (20, 0), (30, 0), (t.MAX_TILT_DEG, 0), (0, 5), (0, 12), (0, 20), (0, t.MAX_SWING_DEG), (10, 10), (20, 10), (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT)]
+STOP_SHORT = 50                                                             # mm short of its rack-back stop the first skate halts (operating manual, 1.9)
 SLACK = 0.5
 NX, NZ = 133, 63
 THETA, PHI = np.arange(0, 74.1, 0.5), np.arange(0, 90.1, 5)
@@ -114,6 +118,24 @@ def picture(tilt, swing, yd):
     return np.stack([u, 0 * u + FRONT, w], -1) @ M.T + np.array([cx + p, yd, cz + q]), M @ np.array([0, 1, 0])
 
 
+def lit(share, bare, tilt, swing, yd):
+    """→ (% of the picture with no light, % with less than full), the holder alone."""
+    d = picture(tilt, swing, yd)[0] - EYE
+    r = seen(share, d) / np.maximum(seen(bare, d), 1e-9)
+    return 100 * (r < 0.005).mean(), 100 * (r < 0.99).mean()
+
+
+def depths(share, bare):
+    """→ (nearest square Yd with full light all over, nearest with no black corner), [(tilt, swing, center Yd rolled back, % no light, % dimmed)]."""
+    near = [next(y for y in range(int(MID) - 300, t.FP_Y, 5) if lit(share, bare, 0, 0, y)[k] <= 0.01) for k in (1, 0)]
+    out = []
+    for tilt, swing in ROLLED:
+        back = t.FP_Y - STOP_SHORT - max(d[1] for d in F.pose(tilt, swing)[3].values())
+        black, less = lit(share, bare, tilt, swing, back)
+        out.append((tilt, swing, back, black, less - black))
+    return near, out
+
+
 def shaded(pts, bodies):
     """Points whose line to the pinhole a body crosses, stopping 3mm short of the picture → (mask, {name: share of the picture})."""
     d = pts.reshape(-1, 3) - EYE
@@ -173,10 +195,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csk", type=float)
     ap.add_argument("--no-knobs", action="store_true", help="as if the star knobs stood clear of the light")
-    ap.add_argument("--out")
+    ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
     share, by = holder_map(a.csk, not a.no_knobs)
-    carrier = by["ICP-02 Pinhole carrier"]
     bare = 1 - by["Pinhole shim"]                                       # what the shim's own hole passes: the part no carrier can better
     rel = share / np.maximum(bare, 1e-9)
     edge = lambda g, x: THETA[np.argmax(g[:, 9] < x)] if (g[:, 9] < x).any() else THETA[-1]
@@ -198,8 +219,20 @@ def main():
             if black > LIT[name][0] + SLACK or less > LIT[name][1] + SLACK or lost > SLACK:
                 worse.append(name)
             print(f"{name:24s} {black:6.1f}%  {less:6.1f}%   {e[r >= .005].min():8.3f}   {lost:5.1f}%  " + ", ".join(f"{k} {100 * v:.1f}%" for k, v in sorted(who.items(), key=lambda q: -q[1])[:5]))
-    if a.out:
-        np.savez(a.out, share=share, theta=THETA, carrier=carrier, **maps)
+    near, rolled = depths(share, bare)
+    print(f"square: full light all over from Yd {near[0]}, no black corner from Yd {near[1]}")
+    for tilt, swing, back, black, dim in rolled:
+        print(f"tilt {tilt:g}°, swing {swing:g}°, rolled back to Yd {back:.0f}: {black:.1f}% no light, {dim:.1f}% dimmed")
+    if not a.csk and not a.no_knobs:
+        if near[0] > t.FP_LIT_FULL_YD or near[1] > t.FP_LIT_CORNER_YD:
+            worse.append("the depths in tbs_constants (FP_LIT_FULL_YD, FP_LIT_CORNER_YD)")
+        now = {k: np.round(100 * np.where(m[1] > 0, 0, m[0])).clip(0, 100).astype(np.uint8) for k, m in maps.items()}
+        if a.keep:
+            np.savez_compressed(KEPT, rolled=np.array(rolled), corner=np.array([m[2].min() for m in maps.values()]), limit=np.array([THETA[np.nonzero(share[:, j] > .005)[0].max()] for j in range(len(PHI))]), phi=PHI, **now)
+        else:
+            old = np.load(KEPT)
+            if any(k not in old or np.abs(old[k].astype(int) - now[k]).mean() > SLACK for k in now):
+                worse.append("the stored maps are out of date: run with --keep, then generate_image_coverage.py")
     if worse:
         raise SystemExit("less of the picture lit than recorded: " + "; ".join(worse))
     print("no pose lights less of the picture than recorded")

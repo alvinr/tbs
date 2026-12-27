@@ -21,7 +21,7 @@ The pinhole wall is corrugated ISO container steel. A **Ø150 aperture** is cut 
 Corrugated steel cannot seat a machined plate, so a flat **Ø240 × 1/4in A36 steel adapter** is welded to the interior crests of the corrugation, concentric with the aperture. Its machined face is the optical datum. It carries:
 
 - **4× M6 tapped holes on a Ø150 circle** for the Ø7in front plate (the disc holder's mount pattern),
-- a **Ø120 aperture**, clearing the pinhole's widest ray, and
+- a **Ø120 aperture**, wider than the light the holder passes, and
 - the flat face the front plate's neoprene gasket seals against.
 
 The adapter is drawn with the through-wall section on Disc Holder Sheet 3:

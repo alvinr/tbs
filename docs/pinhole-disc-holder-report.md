@@ -23,7 +23,7 @@ The holder is a compact front board mounted to the wall-frame adapter with a sma
 - **Light-seal washer** — Ø82 OD × Ø72 ID × 1/16in neoprene. The carrier presses against it, sealing the aperture under the clamp.
 - **Interchangeable carrier (ICP-02)** — **Ø80 × 5mm** 6061 disc: either a pinhole carrier or a **large-format lens board** drilled for a Copal/Compur 0, 1 or 3 shutter (see §3). Every carrier shares this one envelope, so the retaining ring seats them all identically.
 - **Circular retaining ring (ICP-03)** — Ø120 OD × Ø70 bore × **1/4in** 6061-T6, cut from the same plate as the seat plate. The Ø70 bore is smaller than the carrier so the ring clamps its rim; it clears the light path.
-- **Four star knobs** — Ø32 on an M6 × 16mm stainless stud ([McMaster 2907T56](https://www.mcmaster.com/2907T56/), the film plane's rail-brake knob), on the Ø100 circle, into the seat plate's taps (each stud's tail runs 3mm into the aperture plate's clearance hole). They stand inside the camera, outside the light cone: the widest ray the carrier's 100° countersink passes clears their inner edge.
+- **Four star knobs** — Ø32 on an M6 × 16mm stainless stud ([McMaster 2907T56](https://www.mcmaster.com/2907T56/), the film plane's rail-brake knob), on the Ø100 circle, into the seat plate's taps (each stud's tail runs 3mm into the aperture plate's clearance hole). They stand inside the camera, outside the light to the racked-back film: its corners stand 46° off the axis, the knobs' inner edges 52°. They shade the diagonals of a film rolled well forward (§4).
 
 **Quick-change:** the carrier is retained only by the ring and four hand-turned star knobs, so a carrier swap takes about 30 seconds with no tools (§7).
 
@@ -54,7 +54,7 @@ Every carrier is a **Ø80 × 5mm** disc, clamped by the retaining ring, so the c
 | **Sharper pinhole** | Ø1.5mm | Finer detail, ~2× dimmer (longer exposure) |
 | **Brighter pinhole** | Ø3.0mm | ~2× brighter (shorter exposure), softer image |
 
-The pinhole is **Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm**, within 2% of the Rayleigh optimum d = 1.9·√(f·λ) = Ø<!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm, giving f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->. The focal length runs from the pinhole, in the shim on the carrier's camera face 24.5mm inboard of the wall, to the film racked fully back to the far rail limit. The carrier bore behind the shim is a 100° countersink opening to Ø14.9 on the scene face, so it does not clip the light reaching the film-plane corners (about 47° off-axis).
+The pinhole is **Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm**, within 2% of the Rayleigh optimum d = 1.9·√(f·λ) = Ø<!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm, giving f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->. The focal length runs from the pinhole, in the shim on the carrier's camera face 24.5mm inboard of the wall, to the film racked fully back to the far rail limit. The carrier bore behind the shim is a 120° countersink opening to Ø20 on the scene face. The corners of the racked-back film stand 46° off the axis, well inside it; §4 gives what is lit when the film comes forward.
 
 ### Large-format lens boards
 
@@ -84,17 +84,31 @@ Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-
 
 The image is a central projection through the pinhole point. Tilt and swing are provided by the **film-plane (rear standard) mechanism** — see the [Film Plane Mechanism Report](film-plane-mechanism-report.md); the resulting distortions are rendered in [Distortion Renders](distortion-renders.md).
 
+### Image coverage
+
+The holder passes full light to about 54° off the axis on the diagonals through the star knobs and 58° or more elsewhere. The racked-back film lies well inside that, but a film rolled forward, or tilted or swung at mid-rail, reaches past it. Depths are from the pinhole wall:
+
+- **Flat:** the whole picture gets full light with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back. Nearer, the edges darken; nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1200<!-- END fact:fp_lit_corner_mm -->mm the corners go black.
+- **Tilted or swung at mid-rail:** the edge toward the pinhole goes black (8% of the picture at 20° tilt, 14% at 12° swing).
+- **Tilted or swung, then rolled fully back:** the whole picture is lit up to 30° tilt or 12° swing alone. At 40° tilt 1% goes black, at 20° swing 9%.
+
+The star knobs and the cut in the container wall set the limit, so a wider countersink would gain nothing. Light also falls off naturally toward the edges, as it does from any pinhole.
+
+![Image Coverage — light on the picture by film position](assets/image-coverage.png)
+
+The maps are traced through the parts as built by `src/cad/image_light.py`.
+
 ---
 
 ## 5. Light Sealing
 
-The neoprene washer, seated on the floor of the Ø82 seat (the aperture plate's face), seals the carrier-to-plate joint. Without it, light through the aperture could leak around the carrier's perimeter — the Ø80 carrier sits in the Ø82 seat with a ~1mm radial gap all round — into the camera. Every carrier is a **Ø80 × 5mm** disc (§3), so it fills the 6.35mm seat and stands ~0.25mm proud on the 1/16in washer; tightening the star knobs draws the retaining ring flat, pressing the carrier rim and compressing the washer against the seat floor to block the perimeter path. It is a single static compression seal. The straight Ø72 bore of the aperture plate forms the light path behind the carrier; the pinhole's widest ray (the carrier's 50° countersink cone) passes it, the gasket bore, the adapter's Ø120 aperture and the Ø150 wall cut with margin, so no taper is needed. The carrier is the only opening. The plate-to-adapter joint is sealed by the full-face 3/32in neoprene gasket, which also blocks light along the bolt holes (Sheet 5).
+The neoprene washer, seated on the floor of the Ø82 seat (the aperture plate's face), seals the carrier-to-plate joint. Without it, light through the aperture could leak around the carrier's perimeter — the Ø80 carrier sits in the Ø82 seat with a ~1mm radial gap all round — into the camera. Every carrier is a **Ø80 × 5mm** disc (§3), so it fills the 6.35mm seat and stands ~0.25mm proud on the 1/16in washer; tightening the star knobs draws the retaining ring flat, pressing the carrier rim and compressing the washer against the seat floor to block the perimeter path. It is a single static compression seal. The straight Ø72 bore of the aperture plate forms the light path behind the carrier; light up to 50° off the axis, past the racked-back film's corners at 46°, passes it, the gasket bore, the adapter's Ø120 aperture and the Ø150 wall cut with margin, so no taper is needed. The carrier is the only opening. The plate-to-adapter joint is sealed by the full-face 3/32in neoprene gasket, which also blocks light along the bolt holes (Sheet 5).
 
 ---
 
 ## 6. Wall Mounting
 
-The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (clearing the pinhole's widest ray), and sits over a **Ø150 aperture** cut through the corrugation. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in [Appendix A](#appendix-a-fabrication-drawings).
+The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø150 aperture** cut through the corrugation. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 

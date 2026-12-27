@@ -199,6 +199,7 @@ DIAG_IMAGE_FILES = [
     "assembly-fab-sheet1.png",
     "assembly-fab-sheet2.png",
     "line-of-sight.png",
+    "image-coverage.png",
     "walkway-sheet1.png",
     "grp-cutplan.png",
     "walkway-sheet2.png",

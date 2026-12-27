@@ -199,7 +199,7 @@ def draw_sheet2():
     draw_dim_v(axd, dx + s3(PDH_DISC_OD / 2) + 14, dy - s3(PDH_DISC_OD / 2), dy + s3(PDH_DISC_OD / 2),
                f'{fmt_dia(PDH_DISC_OD)}', right=True, fs=5)
     leader(axd, dx, dy, dx + s3(PDH_DISC_OD * 0.4), dy - 120, f'Ø{PDH_PINHOLE_D} PINHOLE\n(SS-302 shim, camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
-    leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.42), dy + 96, f'{fmt_dia(PDH_CARRIER_BORE)} BORE · {PDH_CARRIER_CSK}° CSK TO {fmt_dia(PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
+    leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.88), dy + 96, f'{fmt_dia(PDH_CARRIER_BORE)} BORE · {PDH_CARRIER_CSK}° CSK TO {fmt_dia(PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     axd.text(dx, dy - s3(PDH_DISC_OD / 2) - 70,
              f'PANEL D — ICP-02 CARRIER (2:1) · 6061-T6 {fmt_dia(PDH_DISC_OD)} × {fmt_mm(PDH_DISC_T)}\nInterchangeable: Ø{PDH_PINHOLE_D} (std) · Ø{PH_D_ALTS[0]} (sharper) · Ø{PH_D_ALTS[1]} (brighter) · or a Copal/Compur lens board (Sheet 5)',
              ha='center', fontsize=5, style='italic', color='#333')

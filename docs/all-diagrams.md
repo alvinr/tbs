@@ -112,6 +112,8 @@
 
 ![TBS-001 Pinhole Disc Holder — Sheet 5: Fabrication (wall-frame adapter · lens board)](assets/pinhole-disc-holder-sheet5.png)
 
+![TBS-001 Image Coverage — light on the picture by film position](assets/image-coverage.png)
+
 ---
 
 ## 8. Processing (Water) System

@@ -660,20 +660,22 @@ PDH_TS_B_CLR      = 7     # Ø clearance holes in plate B under each star-knob t
 PDH_TS_STUD_IN_B  = round(PDH_TS_L - PDH_RING_T - PDH_DISC_PROUD - PDH_PLATE_A_T, 2)   # 3.06 — stud tail into plate B's clearance hole
 assert 0 < PDH_TS_STUD_IN_B < PDH_PLATE_B_T and PDH_PLATE_A_T >= 0.8 * PDH_TS_D, "star-knob stud: full thread in plate A, tail inside plate B"
 # Pinhole carrier light bore: the SS-302 shim bonds over the bore on the carrier's CAMERA face; the bore is
-# a countersink opening toward the scene, so the converging cone from the film-plane corners is never
-# clipped by the 5mm carrier (a straight Ø6 bore cut off everything beyond ~21° off-axis).
+# a countersink opening toward the scene, so the 5mm carrier does not clip the cone of light (a straight Ø6 bore cut off
+# everything beyond ~21° off-axis). What the whole holder passes is traced by src/cad/image_light.py.
 PDH_CARRIER_BORE  = 3     # Ø bore at the shim (camera) face — > the pinhole, inside the shim footprint
-PDH_CARRIER_CSK   = 100   # countersink included angle (°) — 50° half-angle > the ~47° film-corner ray at nominal depth
-PDH_CARRIER_CSK_D = round(PDH_CARRIER_BORE + 2 * PDH_DISC_T * math.tan(math.radians(PDH_CARRIER_CSK / 2)))  # = 15 at the scene face (14.9 exact; the csk is called up to a whole Ø)
-# The knobs stand inboard of the ring: the pinhole's widest ray (the carrier countersink) must pass their inner edge.
-PDH_KNOB_RAY_DEG  = math.degrees(math.atan((PDH_TS_PCD / 2 - PDH_TS_KNOB_D / 2) / (PDH_RING_T + PDH_TS_KNOB_H + 0.5)))   # 52.1° at the knob top
-assert PDH_KNOB_RAY_DEG > PDH_CARRIER_CSK / 2, "star knobs shadow the light cone"
+PDH_CARRIER_CSK   = 120   # countersink included angle (°), a stock cutter — wider than the holder's other parts pass, so it lights the most of a film rolled forward
+PDH_CLEAR_CONE    = 100   # cone (°) that the knobs, bores and wall cut must leave clear all round: 50° from the axis, past the 45.6° corners of the racked-back film
+PDH_CARRIER_CSK_D = round(PDH_CARRIER_BORE + 2 * PDH_DISC_T * math.tan(math.radians(PDH_CARRIER_CSK / 2)))  # = 20 at the scene face (20.3 exact; the csk is called up to a whole Ø)
+# The knobs stand inboard of the ring: the clear cone must pass their inner edge.
+PDH_KNOB_RAY_DEG  = math.degrees(math.atan((PDH_TS_PCD / 2 - PDH_TS_KNOB_D / 2) / (PDH_RING_T + PDH_TS_KNOB_H + 0.5)))   # 51.7° at the knob top
+assert PDH_CARRIER_CSK >= PDH_CLEAR_CONE, "the carrier clips the clear cone"
+assert PDH_KNOB_RAY_DEG > PDH_CLEAR_CONE / 2, "star knobs shadow the clear cone"
 assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_TS_PCD - PDH_TS_KNOB_D) / 2 >= 2, "star knobs foul the mount-screw heads"
 # Wall-frame adapter — the flat steel plate welded to the interior crests of the corrugated pinhole wall (a long side wall); the Ø180 front plate
 # bolts to it (4× M6 @ PDH_MOUNT_BC). It presents the machined flat datum; every alignment starts here.
 PDH_ADAPT_OD      = 240   # adapter plate Ø (A36 steel, welded to the wall crests)
 PDH_ADAPT_T       = 0.25 * 25.4   # 6.35 — 1/4in A36 hot-rolled plate (imperial stock)
-PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the widest ray (pdh_ray_r)
+PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the clear cone (pdh_ray_r)
 PDH_WALL_APT      = 150   # aperture cut through the corrugated container wall (> the adapter aperture)
 # Mount-bolt grip: thread in the tapped adapter = length − washer − plates − gasket. It must reach ≥0.8·D (4.8mm for
 # M6) with the gasket free, and must not pass the adapter's wall-side face, where the Ø150 wall cut runs along the
@@ -769,19 +771,23 @@ CONTAINER_CORRUGATION_DEPTH = 30   # mm — side-wall corrugation, conservative 
 WALL_T            = CONTAINER_CORRUGATION_DEPTH   # container wall depth (mm) drawn as a solid block in the 3D models = the side-wall corrugation the wall bolts grip
 
 
+# Film flat: how far back it must stand for the pinhole to light the picture (Yd, mm; traced and checked by src/cad/image_light.py).
+FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1370, 1200             # full light all over · no black corner
+
+
 def pdh_ray_r(d):
-    """Radius of the pinhole's widest ray (the carrier countersink's half-angle) `d` mm scene-ward of the pinhole."""
-    return PDH_CARRIER_BORE / 2 + d * math.tan(math.radians(PDH_CARRIER_CSK / 2))
+    """Radius of the clear cone `d` mm scene-ward of the pinhole."""
+    return PDH_CARRIER_BORE / 2 + d * math.tan(math.radians(PDH_CLEAR_CONE / 2))
 
 
-# The straight bores of the waterjet holder pass the widest ray: plate B's Ø72 bore (its scene face), the gasket
+# The straight bores of the waterjet holder pass the clear cone: plate B's Ø72 bore (its scene face), the gasket
 # bore, the adapter aperture and the wall cut through the corrugation, each at its far (scene) end.
 _PDH_D_B = PDH_DISC_T + PDH_WASHER_T + PDH_PLATE_B_T
 for _d, _bore, _what in ((_PDH_D_B, PDH_APERTURE, "plate B bore"),
                          (_PDH_D_B + PDH_GASKET_T, PDH_GASKET_ID, "gasket bore"),
                          (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T, PDH_ADAPT_APT, "adapter aperture"),
                          (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T + CONTAINER_CORRUGATION_DEPTH, PDH_WALL_APT, "wall cut")):
-    assert pdh_ray_r(_d) < _bore / 2, f"the pinhole's widest ray clips the {_what}"
+    assert pdh_ray_r(_d) < _bore / 2, f"the clear cone clips the {_what}"
 CONTAINER_WALL_SHEET_T = 1.6      # mm — side-wall Corten sheet; ONE sheet, folded into the corrugation
 # Container top side rail + roof sheet — ASSUMED, MEASURE ON THE CONTAINER (docs/TODO.md): a 60 × 60 × 3 RHS along the top of
 # each side wall, its outer face flush with the wall crests, the roof sheet lying on its top face (so the rail top is at

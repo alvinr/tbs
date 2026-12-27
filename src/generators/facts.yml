@@ -1425,6 +1425,14 @@ fp_flat_min_mm:
   constant: FP_FLAT_MIN
   unit: mm
   owner: film-plane-mechanism-report.md
+fp_lit_full_mm:
+  constant: FP_LIT_FULL_YD
+  unit: mm
+  owner: pinhole-disc-holder-report.md
+fp_lit_corner_mm:
+  constant: FP_LIT_CORNER_YD
+  unit: mm
+  owner: pinhole-disc-holder-report.md
 rwk_hub_free_mm:
   constant: RWK_HUB_FREE
   unit: mm

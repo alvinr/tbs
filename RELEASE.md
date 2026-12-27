@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **The pinhole lights more of a film rolled forward (decision 108)**: the carrier's countersink goes from 100° to 120°. A new Image Coverage sheet shows how much of the picture is lit at each film position; the manual gives the depths for a whole picture (1,370mm back when flat). The line-of-sight sheet draws equipment beside the cone as beside it, and shows the limit of the pinhole's light.
 - **Longer screws in the film's corner clevises (decision 111)**: M6×25 in place of M6×20, which ended level with its locknut; $9 more. The build checkpoints say to watch the 1.1mm to the rod-end boot at full swing.
 - **Moving fits are checked**: `fit_check.py` measures every round part in its hole and the flat slides, and fails on a pair that should move and has no room. It found three: the panel's hub on its post, the film skate's rollers on their axles, and the film's X slides (decision 119, open). `film_reach.py` now fails on a gap under 1mm as well; it found the bottom right carriage plate rubbing on its rail's far seat (decision 120, open).
 - **Corner skins of the hinged panel can be fitted, don't rattle and have room to grow (decision 118)**: an order of fitting on Hinged Panel Sheet 20 and in the construction sequence; black felt tape in the channels (+$16); far skins 2mm taller, rivet slots 11mm, ribs 2mm short at the top. The corner is now 62mm skin to skin. Checked for 30K either way. The felt is tried on an offcut first (build checkpoint 3).

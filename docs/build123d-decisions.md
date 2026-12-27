@@ -1649,8 +1649,13 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **B. A 120° countersink, and say it.** The carrier's hole widens from Ø15 to Ø20 at its outer face; the shim, its Ø3 hole and every other part stay. 120° is a stock countersink angle. One line in the parts' safety test needs rewriting, as it now demands that the knobs stand outside the whole cone.
     - **C. As B, with the star knobs moved out or replaced by lower ones.** It gains 1 to 2% of the picture and needs a new ring, seat plate and knobs.
 - **Recommended:** B. It costs one different cutter and lights nearly the whole picture at mid-rail.
-- **Now:** nothing built. `image_light.py` traces the light and fails if any position lights less than today's.
 - **OK to widen the countersink to 120° and put the film depths in the reports and the manual?**
+- **Now:** built as B. The countersink is 120° (Ø20 at the outer face) in the definition, the sheets, the parts list and the reports; no cost change.
+    - The coverage picture is a registered sheet, `docs/assets/image-coverage.png`: nine film positions, the depths for a whole picture and a table for tilts and swings rolled back. It is in the pinhole disc holder report §4, cited from the film plane report, and in the gallery. The depths are in the manual beside the tilt and swing limits.
+    - Depths, rounded to the safe side: full light everywhere from Yd 1370 back, no black corners from Yd 1200. Rolled back, tilt up to 30° or swing up to 12° is lit all over.
+    - **Does the electrical panel shade the film? No,** at none of the 13 positions traced. Its nearest part, the main switch's knob, stands 63° off the axis, about 1° outside the light in that direction. The 0.1% lost with the film fully forward is the recycled-water pipe below the pinhole.
+    - `line-of-sight.png` looked as if it did, because its side view showed the panel over the cone. The panel is now drawn dashed behind the cone with its distance to the side (201mm), and the plan shows the limit of the pinhole's light for a film rolled forward.
+    - `image_light.py` now fails if any position lights less than this, or if the stored maps behind the sheet are out of date.
 
 ### 109. Real elbows are longer than the short steps in the pipes
 

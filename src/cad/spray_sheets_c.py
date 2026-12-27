@@ -118,7 +118,7 @@ def sheet2():
     w.cut(T.WX, ["panel", "pool", "ground"], fasteners=False)
     w.line([T.YG, T.YN + 380], [level(T.WX, T.YG), level(T.WX, T.YN + 380)], ls="--", color=FLOOR, lw=1.1, zorder=12)
     gz, e = T.gutter(T.WX, 0), T.floor(T.WX, T.YG)
-    w.dv(x + 132, gz, e, "7mm", ref=T.YG, right=True)
+    w.dv(x + 92, gz, e, "7mm", ref=T.YG)
     w.dv(x + 10, T.TS, gz, "6.4mm", ref=T.YN + 4)
     w.dh(T.YN, T.YG, y + 50, "100mm GUTTER", ref=(40, e))
     w.dv(x + 330, 0, T.floor(T.WX, T.YN + 310), f"Z{T.floor(T.WX, T.YN + 310):.1f}", right=True)

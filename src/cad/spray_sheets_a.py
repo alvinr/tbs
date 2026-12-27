@@ -95,8 +95,8 @@ def sheet2():
     L, R = x - 18, x + 300 + 40
     a.lead(f + 4, FL + 4, R, y + 25, f"{fmt_mm(t.SPRAY_CARRIAGE_BOTTOM_CLR)} CARRIAGE CLR (saddle to floor)")
     a.lead(n - 12, FL + 4, L, y + 22, f"Ø{t.SPRAY_BAR_WHEEL_DIA}\nACETAL WHEEL", ha="right", color=GRAY)
-    a.lead(n - 9, zw - 6, L, y + 46, "SS AXLE SADDLE\n(M6×20 UP, NYLOC ON TOP)", ha="right", color=GRAY)
-    a.lead(n + 1, zw + 2, L, y + 70, f"{fmt_dia(t.SPRAY_CARRIAGE_AXLE_D)} SS\nAXLE PIN", ha="right", color=GRAY)
+    a.lead(n - 9, zw - 6, L, y + 74, "SS AXLE SADDLE\n(M6×20 UP, NYLOC ON TOP)", ha="right", color=GRAY)
+    a.lead(n + 1, zw + 2, L, y + 86, f"{fmt_dia(t.SPRAY_CARRIAGE_AXLE_D)} SS\nAXLE PIN", ha="right", color=GRAY)
     a.lead(n + 38, FL + 24, L, y + 96, f"CARRIAGE WING ×2\n({WING}, WHEEL SLOT)", ha="right")
     a.lead(GY + 24, cl, R, y + 104, "M5×55 THROUGH-BOLT + NYLOC\n(304 CRUSH TUBE INSIDE)")
     a.lead(GY + D.B / 2 + 1.5, bz + 28, R, y + 86, "304 ANGLE CHEEK 1in×1in×⅛in\n(EACH SIDE, SHEET 12)")
@@ -485,7 +485,7 @@ def sheet6():
     w.lead(xc + 6, FL + 28, x + 84, y + 82, "WHEEL")
     w.lead(sad[0] + 5, FL + 8, x + 46, y + 1, "SADDLE")
     w.lead(wing - 3, FL + 24, x + 124, y + 74, "WING")
-    w.lead(end + 5, zw - 6, x + 6, y + 14, "COTTER")
+    w.lead(end + 4, zw - 1.2, x + 6, y + 14, "COTTER")
     w.lead(wing + 0.6, zw - 6.8, x + 126, y + 16, "PIN HEAD\n(SHEET 13)")
     s.notes(["DETAIL D — AXLE RETENTION:", "1. The Ø10 axle bears on the wing underside; each saddle cradles it with 1mm clearance and keeps the wheel centered in its slot.",
              "2. Saddle bolts M6×20 304 up through Ø6.6 holes, head under the saddle foot, nyloc on the wing top (Sheet 5), 4 N·m.",

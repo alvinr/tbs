@@ -47,7 +47,7 @@ def sheet8():
     v.dv(x - 6, 0, gz, f"Z{gz:.1f}", ref=bx - 55)
     arrow(v, bx - 48, 25.4, bx + 40, 24.4, color=WATER, lw=1.8)
     v.text(bx - 4, 27, "GUTTER WATER → toward the center pickup (1:400) — steps DOWN off the lap edge (no dam)", color=WATER)
-    v.lead(bx - 48, gz + 2.4, x + 20, y + 92, "END PANEL (outer)\nlaps OVER — shingle")
+    v.lead(bx - 48, gz + 1.4, x + 20, y + 92, "END PANEL (outer)\nlaps OVER — shingle")
     v.lead(bx + 36, mz - 0.4, x + 350, y + 90, "MIDDLE PANEL\n(laid first)")
     v.lead(s1 + 1.4, gz + 1.2, x + 350, y + 108, "SILICONE BED (lap)\n+ top bead (step)", color="#A04A38")
     v.lead(bx - 5, top(bx) + 2, x + 140, y + 116, "M6×16 316 SS, head UP + 316\nwasher + nyloc under — 12 per seam", ha="right")
@@ -65,7 +65,7 @@ def sheet8():
     w.lead(YN + 1, 50, x + 14, y + 74, "MIDDLE PANEL'S RIM runs through;\nthe end panel's is notched at the lap", ha="left")
     w.lead(YG - 1, 14, x + 214, y + 62, f"{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} OFFSET, both panels; the END panel's step\nis one sheet + the bed nearer the rim, so they nest")
     w.lead(YN + 200, T.floor(bx, YN + 200) + 2, x + 290, y + 74, "1:200 floor →")
-    w.lead(YN + 224, T.floor(bx, YN + 224) - 4, x + 290, y + 16, "no shim on the seam line:\nthe slope shims stand clear of it", color=GRAY)
+    w.lead(YN + 224, T.floor(bx, YN + 224) - 1.2, x + 290, y + 16, "no shim on the seam line:\nthe slope shims stand clear of it", color=GRAY)
     (a0, a1), (b0, b1) = T.SEAMS
     s.notes(["TRAY SEAM NOTES:",
              f"1. The pan is 3 × 16 ga (0.060in) 316 or 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of {fmt_mm(t.PROC_TRAY_SEAM_LAP)}: SEAM 1 at container X{fmt_num(a0)}–{fmt_num(a1)}, SEAM 2 at X{fmt_num(b0)}–{fmt_num(b1)}.",
@@ -97,7 +97,7 @@ def sheet9():
     v.dh(D.JETS[8], D.JETS[9], y + 50, f"{fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)}  (NOZZLE PITCH — TYP, {t.SPRAY_BAR_N_NOZZLES} NOZZLES)", ref=GY + 50)
     v.dh(ties[6], CX, y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", ref=GY - 20, above=False)
     v.lead(CX - 14, GY - 12, x + 396, y - 14, "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange ·\n4× #10 SS self-drill, 26mm square", ha="right")
-    v.lead(CX - 16, GY + 70, x + 400, y + 68, "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", ha="right", color=HOSE)
+    v.lead(CX - 4, GY + 72, x + 400, y + 68, "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", ha="right", color=HOSE)
 
     x, y, k = 90, 62, 0.5
     w = s.view(x, y, 176, 136, k, a0 - 12, GY - 136, None, look="top")
@@ -193,8 +193,8 @@ def sheet10():
         if at == xc:
             c.dv(xx + 232, z0, z0 + th, f"0.190in\n({fmt_mm(th)})", ref=A, right=True)
         else:
-            c.lead(GY - 38, z0 + 0.8, xx + 150, yy - 10, "Ø10.4 × 90° CSK, underside:\nflat head flush (Sheet 12)", ha="right")
-            c.lead(yw + dy, z0 + 2, xx + 60, yy - 10, "Ø6.6", ha="right")
+            c.lead(GY - 38.9, z0 + 1.6, xx + 150, yy - 10, "Ø10.4 × 90° CSK, underside:\nflat head flush (Sheet 12)", ha="right")
+            c.lead(yw + dy - 3.4, z0 + 0.5, xx + 60, yy - 10, "Ø6.6", ha="right")
         s.text(xx + 4, yy - 3, "OUTBOARD", fs=6, color=GRAY)
         s.text(xx + 208, yy - 3, "BEAM →", fs=6, color=GRAY)
     s.notes(["DATUMS & TOLERANCES:", "1. DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end and the cheek angle, Sheet 12). The wing's inner edge sits on the beam face, flush with the cheek's beam-side face.",
@@ -313,7 +313,7 @@ def sheet11():
     b.lead(T.YN + 60, fo + 1.4, x + 20, y + 56, "WHEEL BRIDGE (loose, ×2) — 16 ga 316/304 formed, 60mm\nwide (X) on the wheel track; ONE leg against the near rim:\n7mm clear under the top (= the offset), 8.5mm overall;\nfeather the floor-side lead edge")
     s.text(x + 144, y + 70, "Ø32 WHEEL climbs\nonly the 1.5mm sheet", ha="center", fs=6)
     b.lead(T.YN + 25, 6, x + 10, y - 20, "TAPERED HDPE GUTTER SHIM (1:400 in X)")
-    b.lead(T.YN + 85, go + 3, x + 84, y - 26, "gutter water flows UNDER the bridge\n(into the page → pickup)", color=WATER)
+    b.lead(T.YN + 85, go, x + 84, y - 26, "gutter water flows UNDER the bridge\n(into the page → pickup)", color=WATER)
 
     x, y = 72, 92
     c = s.view(x, y, 310, 44, k, xl - T.RIM - 45, z(-3), None, look="far")
@@ -325,7 +325,7 @@ def sheet11():
     c.line([xl - 60, xr + 60], [0, 0], lw=1.6)
     c.dv(x + 1, 0, z(T.gutter(xl, 0)), f"Z{T.gutter(xl, 0):.1f}", ref=xl)
     c.dv(x + 309, 0, z(T.gutter(xr, 0)), f"Z{T.gutter(xr, 0):.1f}", ref=xr, right=True)
-    c.lead(T.WX, z(4), x + 128, y + 42, "WELL, 6.4mm below the\ngutter floor, bottom on Z0")
+    c.lead(T.WX, z(1.6), x + 128, y + 42, "WELL, 6.4mm below the\ngutter floor, bottom on Z0")
     arrow(c, xl + 420, z(24), xl + 1250, z(22), color=WATER)
     arrow(c, xr - 420, z(24), xr - 1250, z(22), color=WATER)
     c.lead(T.WHEELS[0], z(21), x + 20, y + 52, "BRIDGE (top, cut)")
@@ -544,8 +544,7 @@ def sheet14():
     s.title(x + 69, y + 112, "C  ARM ADAPTER ×1 — SECTION (3:1; turned 6061-T6, anodized)")
     d.cut(0, ["lone-adapter"], fasteners=False)
     d.cl(3, 0, -44, 0)
-    for q in (-5, 5):
-        d.line([0, -tap], [q, q], lw=0.6, zorder=8)
+    d.thread((0, 0), (-tap, 0), 10, hole=True, zorder=8)
     d.dh(0, -bl, y + 92, f"{fmt_mm(bl)} BODY", ref=r)
     d.dh(-bl, -bl - spl, y + 92, f"{fmt_mm(spl)} SPIGOT", ref=(r, 11))
     d.dh(0, -bl - spl, y + 101, f"{fmt_mm(bl + spl)} OVERALL", ref=(r, 11))
@@ -560,8 +559,9 @@ def sheet14():
     s.title(x + 78, y + 118, "D  ASSEMBLY ON THE BALL STUD (2:1)")
     g.cut(0, ["arm", "joint"], fasteners=False)
     g.cl(10, 0, -68, 0)
-    for q in (-5, 5):
-        g.line([-D.S_ADP + (t.SPRAY_ARM_JAMNUT_H), -D.S_ADP - tap], [q, q], lw=0.5, zorder=12)
+    tip = t.SPRAY_ARM_STUD_TIP
+    g.thread((-tip, 0), (-D.S_ADP - tap, 0), 10, hole=True)
+    g.thread((16 - tip, 0), (-tip, 0), 10)
     cw = t.SPRAY_ARM_COLLAR_W
     g.dh(-D.S_SH, -D.S_COL, y + 101, fmt_mm(D.S_COL - D.S_SH + 0.01), ref=(r, 22))
     g.dh(-D.S_COL, -D.S_COL - cw, y + 109, "½in (12.7mm) COLLAR", ref=22)

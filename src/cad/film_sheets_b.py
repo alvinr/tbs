@@ -80,8 +80,8 @@ def section_bb(s, c, k):
     s.show(P, J)
     y = 87
     v = s.view(350, y, 72, 146, k, q.gi - 8, q.zb - 60)
-    s.title(330, 242, "SECTION B-B — TOP carriage (TR knob brake; TL none)", ha="left")
-    s.text(330, 241, "as A-A, cut on the brake stud; the carriage plate grows DOWN", fs=6)
+    s.title(330, 238, "SECTION B-B — TOP carriage (TR knob brake; TL none)", ha="left")
+    s.text(330, 237, "as A-A, cut on the brake stud; the carriage plate grows DOWN", fs=6)
     v.cut(q.brake_y, group("TR", "sk") + ["TR-rl-"], beyond=70, pull=1.5)
     guides(v, q)
     v.line([q.gi - 8, q.wo + 20], [t.C_HGT] * 2, clip=False, lw=1.6)
@@ -207,7 +207,7 @@ def rod(s):
     v.text(y0 + 34, t.C_HGT - 12, "TO PINHOLE", fs=6, ha="left")
     end, fz = c.jy + t.FP_ROD_END_CTR_LEN, t.FP_FRAME_Z1
     v.dh(c.jy, end, zz(c.jz - 62), f"{fmt_mm(t.FP_ROD_END_CTR_LEN)} ball → shank end", ref=c.jz)
-    v.dh(c.ty, end, zz(c.jz - 82), f"{end - c.ty:.0f}mm behind the frame", ref=(c.jz - 70, c.jz))
+    v.dh(c.ty, end, zz(c.jz - 82), f"{end - c.ty:.0f}mm behind the frame", ref=(c.jz - 70, c.jz), shift=14)
     x = xx(end) + 5
     v.dv(x, fz, c.pz[0], f"{c.pz[0] - fz:g}mm", ref=(c.ty + 20, c.xy1))
     v.dv(x, c.jz, fz, f"{abs(c.jx - c.fcx):.0f}mm", ref=(end, c.ty + 20))

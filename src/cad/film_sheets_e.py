@@ -196,7 +196,7 @@ def e3():
     f = lambda a: frame_at(a, 0)["TL"]
     v.text(f(40)[1] - 30, f(40)[2] - 40, "Tilt 40°", color=RED, ha="right", fs=7.4, bg=True)
     v.text(f(20)[1] - 30, f(20)[2] - 130, "Tilt 20°", color=GREEN, ha="right", fs=7.4, bg=True)
-    v.text(mid + 40, Z1 - 200, "Flat  0°", color=FLAT, ha="left", fs=7.4, bg=True)
+    v.text(mid + 40, Z1 - 480, "Flat  0°", color=FLAT, ha="left", fs=7.4, bg=True)
     yy = lambda q: v.y + (q - v.z0) * k
     pinhole(v, 0, t.PH_H)
     v.text(70, t.PH_H, f"PINHOLE\nØ{t.PH_D}mm", color="#CC6600", ha="left", fs=7)

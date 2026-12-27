@@ -106,9 +106,9 @@ def sheet4():
     for u in (v, w):
         for name, slot in (("P-01", "P-01"), ("P-02", "P-04"), ("P-05", "P-05"), ("P-03", "P-03")):
             u.text(cp.PXC, cp.PSTACK[slot] + cp.PVB_H * 0.4, name, fs=6, bold=True, bg=True)
-        u.text(cp.PXC, cp.ACC_Z0 + 100, "ACC-01", fs=6, bold=True, bg=True)
+        u.text(cp.PXC, cp.ACC_Z0 + 145, "ACC-01", fs=6, bold=True, bg=True)
         u.text(N.UP_X0 + cp.S / 2, 2330, "front\nupright", fs=5.6, color="#606468", bg=True)
-        u.text(cp.BACK_X + 60, 2060, "back upright +\nrear panel", fs=5.6, color="#606468", bg=True)
+        u.text(cp.BACK_X - 32, 2310, "back upright +\nrear panel", fs=5.6, color="#606468", bg=True)
     for i, ((x, z), (_, _, color)) in enumerate(zip(anchors(), LIST), 1):
         v.ax.text(x, z, str(i), fontsize=5.4, fontweight="bold", color="white", ha="center", va="center", zorder=40, bbox=dict(boxstyle="circle,pad=0.2", fc=color, ec="white", lw=0.7))
     x, y = 352, 396
@@ -202,7 +202,7 @@ def sheet6():
     st = D.STATIONS[3]
     v.dv(X(st + 120), top * EXAG, soffit * EXAG, "", ref=st)
     v.text(st + 145, (top + soffit) / 2 * EXAG + 20, f"{fmt_mm(soffit - top)} under the arms\n({fmt_mm(N.SOFFIT_BEAM_MIN)} at the rim)", fs=6.2, ha="left", bg=True)
-    v.lead(2100, (top - 12) * EXAG, X(1900), Z(24), f"Ø{t.SPRAY_BAR_WHEEL_DIA} wheels + {fmt_shape(t.SPRAY_BAR_BEAM_W, t.SPRAY_BAR_BEAM_H)} SS beam (runs along X)", relpos=(0.3, 1), **c)
+    v.lead(2100, (top - 12) * EXAG, X(1900) - 23, Z(24), f"Ø{t.SPRAY_BAR_WHEEL_DIA} wheels + {fmt_shape(t.SPRAY_BAR_BEAM_W, t.SPRAY_BAR_BEAM_H)} SS beam (runs along X)", relpos=(0.3, 1), **c)
     xl = t.PROC_TRAY_X_L
     v.lead(xl + 1, (tray_rim_top_z(xl, far) - 14) * EXAG, X(520), Z(50), f"pan/rim highest at the far-left corner\n(floor Z{fmt_num(tray_floor_z(xl, far))}, rim top Z{fmt_num(tray_rim_top_z(xl, far))})", color=TRAY_INK, relpos=(0, 0.5), **c)
     return s

@@ -61,8 +61,8 @@ def sheet1():
     v.text(CY, 2284, f"{fmt_mm(t.PANEL_CENTER_T)} CENTER ZONE (DRUM HOUSING)", fs=6, bg=True)
     v.text((D.YS1 + YL) / 2, 1420, f"{SKIN}\nPLASTIC SKIN\n(U-channel set\nflat-black interior)", fs=6, bg=True)
     v.text((D.YS1 + YL) / 2, 1130, f"{fmt_mm(t.PANEL_FAN_PLY_T)} PLY\nFAN-MOUNT BAND", fs=6, color="#6B4A10", bg=True)
-    v.text(CY, 1190, f"SWINGING PANEL  (Yd{CUT} → {FAR}, pivots {t.SWING_LOCK_DEG}°)", fs=6.4, color="#1763C8", bold=True, bg=True)
-    v.text(CY, 1290, "DRUM\nROTATES", fs=6.6, color=C_DIM, bg=True)
+    v.text(CY + 130, 1180, f"SWINGING PANEL\n(Yd{CUT} → {FAR},\npivots {t.SWING_LOCK_DEG}°)", fs=6.4, color="#1763C8", bold=True, bg=True)
+    v.text(CY + 130, 1290, "DRUM\nROTATES", fs=6.6, color=C_DIM, bg=True)
     # section arrows
     for x, sg in ((W + 40, 1), (-40, -1)):
         v.line([x, x + sg * 30], [AA, AA], color=C_CL, lw=1.4, clip=False)
@@ -70,12 +70,12 @@ def sheet1():
     for y, ha in ((W + 72, "right"), (-72, "left")):
         for q in (42, -42):
             v.text(y, AA + q, "A", fs=9, color=C_CL, bold=True, ha=ha)
-    v.text(CY, AA + 32, "SECTION A-A  (Plan cross-section — Sheet 2)", fs=6.2, color=C_CL, bg=True)
+    v.text(CY + 130, AA + 46, "SECTION A-A\n(plan cross-\nsection, Sheet 2)", fs=6.2, color=C_CL, bg=True)
     # dimensions
     v.dh(W, 0, 398, f"{fmt_mm(W)}  (CONTAINER INTERIOR WIDTH)", fs=7, ref=top)
     v.dh(YR, YL, 60, f"{fmt_mm(YR - YL)} CENTER ZONE ({fmt_dia(t.DRUM_D)} DRUM HOUSING + ITS CAGE)", ref=ZC, above=False)
     v.dh(CY, 0, 70, f"{fmt_mm(CY)}  (PANEL CL — CENTERED)", ref=0)
-    v.dh(CY + t.LT_HOUSING_R, CY - t.LT_HOUSING_R, v.y + (1870 + 110) / 8, f"{fmt_dia(t.DRUM_D)}mm DRUM", lbl_bg=True)
+    v.dh(CY + t.LT_HOUSING_R, CY - t.LT_HOUSING_R, v.y + (1870 + 110) / 8, f"{fmt_dia(t.DRUM_D)}mm DRUM", lbl_bg=True, shift=-16)
     v.dv(127, 0, ZC, f"{fmt_mm(ZC)}\ngap", ref=YR, right=False)
     v.dv(127, ZC, ZT, f"{fmt_mm(ZT - ZC)} center", ref=(YR, W), right=False)
     v.dv(127, ZT, top, f"{fmt_mm(top - ZT)}\ngap", ref=W, right=False)

@@ -65,7 +65,7 @@ def far_side():
     v.lead(-890 + 60, 700, 14, dn, "Bay skins and mouth of\nthe light trap", ha="left")
     v.lead(200, t.FAN_B_H, 66, dn, "FAN IN\n(Fan B, on the panel)", ha="left", color="#205C38")
     v.lead(t.BA_X + 60, 260, 172, dn, f"Battery bank\nX={t.BA_X}–{fmt_mm(t.BA_X + t.BA_W)}")
-    v.lead(t.PH_X - 60, t.PH_H - 60, px(1130), y + 66, f"Pinhole  {PH}  f/{t.PH_FNO}\n(X={t.PH_X}, H={fmt_num(t.PH_H)}mm)\nOptical axis (into page)\nFocal length {fmt_num(t.PH_F)}mm", color=RED, **WHITE)
+    v.lead(t.PH_X + 60, t.PH_H - 60, px(2620), y + 72, f"Pinhole  {PH}  f/{t.PH_FNO}\n(X={t.PH_X}, H={fmt_num(t.PH_H)}mm)\nOptical axis (into page)\nFocal length {fmt_num(t.PH_F)}mm", color=RED, **WHITE)
     v.lead(2820, 700, 304, dn, f"Film plane, racked back  Yd={fmt_mm(t.FP_Y)}\n(frame Z{fmt_num(t.FP_FRAME_Z0)}–{fmt_mm(t.FP_FRAME_Z1)})", color="#205080")
     v.lead(4990, 1150, 392, dn, f"Corridor plumbing panel  (pumps + ACC-01),\nbehind the near totes: Yd={fmt_num(t.CPANEL_YD)}–{fmt_mm(t.CPANEL_YD_FAR)}\nX={t.PUMP_X:.0f}–{fmt_mm(t.CPANEL_X + 18)}")
     v.lead(5925, t.FAN_A_H, 520, y + 154, "FAN\nOUT", ha="left", color="#205C38")

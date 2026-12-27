@@ -25,7 +25,7 @@ def sheet1():
     v.poly([(t.PIVOT_X, t.PIVOT_YD)] + arc, fc="#FF0000", ec="none", alpha=0.07, zorder=1.5)
     v.line(*zip(*arc), color="#CC0000", lw=1.2, ls=(0, (4, 3)), zorder=16)
     v.circle(t.PIVOT_X, t.PIVOT_YD, t.PIVOT_POST_OD / 2, fill=True, fc="#CC0000", zorder=16)
-    v.text(t.PIVOT_X + 62, t.PIVOT_YD, fmt_in(t.PIVOT_POST_OD) + " PIVOT", fs=5.8, color="#CC0000", ha="left", bg=True)
+    v.text(t.WALKWAY_LEFT_X + 10, t.PIVOT_YD, fmt_in(t.PIVOT_POST_OD) + " PIVOT", fs=5.8, color="#CC0000", ha="left", bg=True)
     v.see(["cn", "cf", "lc", "sub-left", "rb-", "rc-", "arm-", "cj-", "BR-"], skip=[q for p in P if p.make == "weld" for q in [p.key]])
     for i, x in enumerate(D.STATIONS, 1):                      # wall plates colored by type
         for near in (True, False):
@@ -52,7 +52,7 @@ def sheet1():
     ghost = dict(fc="none", ec="#707070", lw=0.9, ls="--", zorder=14)
     v.rect(t.EP_X, 0, t.EP_W, 120, **ghost)
     v.rect(t.BA_X, t.EP_FACE_YD, t.BA_W, t.BA_D, **ghost)
-    v.text(t.EP_X + t.EP_W - 30, 95, "EP", fs=5.2, color="#606060", bg=True)
+    v.text(2075, 95, "EP", fs=5.2, color="#606060", bg=True)
     v.text(t.BA_X + 60, 190, "BATT", fs=5.2, color="#606060", bg=True)
     ex, ey = t.EVAP_STOW_X, t.EVAP_STOW_YD
     v.rect(ex, ey, t.EVAP_STOW_L, t.EVAP_STOW_W, fc="#3DAA96", ec="#1A1A1A", lw=1.2, alpha=0.45, zorder=14)
@@ -66,12 +66,12 @@ def sheet1():
     # names
     run = t.WALKWAY_RIGHT_X - D.X_END
     b = dict(fs=6.2, bold=True, bg=True)
-    v.text(2620, 2200, f"FAR WALKWAY\n{run}×{fmt_mm(t.WALKWAY_W)}", **b)
-    v.text(3170, 372, f"NEAR WALKWAY {run}×{fmt_mm(t.WALKWAY_W)}\n(WIDENED TO {fmt_mm(t.WALKWAY_NEAR_WIDE_W)} AT EP/BATT ZONE)", ha="left", **b)
-    v.text(430, 1180, f"LEFT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_W)}\nREMOVABLE LIFT-OUT", rotation=90, **b)
+    v.text(2575, 2200, f"FAR WALKWAY\n{run}×{fmt_mm(t.WALKWAY_W)}", **b)
+    v.text(3345, 372, f"NEAR WALKWAY {run}×{fmt_mm(t.WALKWAY_W)}\n(WIDENED TO {fmt_mm(t.WALKWAY_NEAR_WIDE_W)} AT EP/BATT ZONE)", ha="left", **b)
+    v.text(430, 540, f"LEFT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_W)}\nREMOVABLE LIFT-OUT", rotation=90, **b)
     v.text(4455, 640, f"RIGHT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_RIGHT_W)}\nCANTILEVER", rotation=90, **b)
     v.text(D.X_END + 150, 1370, f"DRUM-EXIT\nPUNCH-OUT\n{fmt_mm(t.WALKWAY_LEFT_WIDE_W)} DEEP", fs=5.6, bold=True, bg=True, color="#204820")
-    v.text(2050, 420, f"WIDENED TO {fmt_mm(t.WALKWAY_NEAR_WIDE_W)}\n(EP + BATTERY ZONE)", **b)
+    v.text(1886, 420, f"WIDENED TO {fmt_mm(t.WALKWAY_NEAR_WIDE_W)}\n(EP + BATTERY ZONE)", **b)
     v.text(2450, 1360, f"PROCESSING TRAY\n{t.PROC_TRAY_W}×{fmt_mm(t.PROC_TRAY_D)}", fs=8, color="#9AA0A8")
     v.text(2450, 1080, f"OPEN PROCESSING AREA\n{t.PROC_OPEN_X_R - t.PROC_OPEN_X_L}×{fmt_mm(t.PROC_OPEN_YD_F - t.PROC_OPEN_YD_N)} = {t.PROC_OPEN_AREA:.1f} m²", fs=7, color=GREEN)
     v.text(1700, 890, f"PANEL SWING SWEEP {fmt_num(t.SWING_LOCK_DEG)}°\n(keep clear — left walkway lifts out)", fs=6.4, bold=True, color="#CC0000", bg=True)
@@ -95,7 +95,7 @@ def sheet1():
     v.lead(ex + t.EVAP_STOW_L + 60, ey + t.EVAP_STOW_W - 100, X(1300), Z(690), "RATCHET STRAPS (×2)\nTO BRACKET ARMS", color="#CC6600", fs=6, relpos=(0.6, 0), bbox=dict(fc="white", ec="none", pad=1))
     # dimensions
     q = y0 - 5
-    v.dv(X(110), y1, y1 + t.WALKWAY_W, fmt_mm(t.WALKWAY_W), ref=t.WALKWAY_LEFT_X, right=False, lbl_bg=True)
+    v.dv(X(110), y1, y1 + t.WALKWAY_W, fmt_mm(t.WALKWAY_W), ref=t.WALKWAY_LEFT_X, right=False, lbl_bg=True, shift=-2.5)
     v.dv(X(t.WALKWAY_NEAR_WIDE_X_L - 110), y1, t.WALKWAY_ARM_REACH_WIDE, fmt_mm(t.WALKWAY_NEAR_WIDE_W), right=False, lbl_bg=True)
     v.dh(*D.TRANS, Z(560), f"{fmt_mm(D.TRANS[1] - D.TRANS[0])} BUMP-OUT", ref=t.WALKWAY_ARM_REACH_WIDE, lbl_bg=True)
     v.dh(D.STATIONS[2], D.STATIONS[3], q, f"{fmt_mm(D.STATIONS[3] - D.STATIONS[2])} (2 WALL PITCHES, TYP.)", ref=0, above=False)

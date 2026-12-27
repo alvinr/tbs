@@ -55,7 +55,7 @@ def sheet15():
         v.dv(px, 0, z, f"{fmt_mm(z)} {s_}", ref=0, right=False, perpendicular=False)
     v.dv(486, 0, t.WALKWAY_WIDE_BRACKET_H, f"{fmt_mm(t.WALKWAY_WIDE_BRACKET_H)} leg", ref=W, right=True)
     v.dv(497, 0, ZS, f"{fmt_mm(ZS)} side", ref=W, right=True)
-    v.dv(x0 + (YJ - 40) * k, ZC, ZS, f"{fmt_mm(ZS - ZC)} step", right=False, lbl_bg=True)
+    v.dv(x0 + (YJ - 40) * k, ZC, ZS, f"{fmt_mm(ZS - ZC)} step", right=False, lbl_bg=True, shift=-7)
     v.dv(x0 + (t.DRUM_CAGE_YD_R + 160) * k, arm, t.LT_CAGE_BOT, fmt_mm(t.LT_CAGE_BOT - arm), ref=t.DRUM_CAGE_YD_R, right=True, lbl_bg=True, perpendicular=False)
     v.dh(0, YJ, y0 - 4, f"{r1(YJ)} near corner — STEP UP", ref=ZS, above=False)
     v.dh(YJ, YR, y0 - 4, f"{r1(YR - YJ)} center (Z{fmt_num(ZC)})", ref=ZC, above=False)
@@ -410,7 +410,7 @@ def sheet18():
     m.see(["pv-post", "pv-cap", "pv-ear", "ctx-rail", "w-ear"], fasteners=False)
     zb, wr = t.PIVOT_ROOF_BOLT_Z, t.PIVOT_ROOF_W / 2
     m.cl(PX, 2222, PX, 2384)
-    m.text(PX - 82, 2350, "rail", color=C_DIM, fs=6)
+    m.text(PX - 74, 2350, "rail", color=C_DIM, fs=6)
     xs = [-wr, *t.PIVOT_ROOF_BOLT_DXS, wr]
     for a, b_ in zip(xs, xs[1:]):
         m.dh(PX + a, PX + b_, y + 40, whole(b_ - a), ref=(zb if abs(a) < wr else c1, zb if abs(b_) < wr else c1), above=False, lbl_bg=True)

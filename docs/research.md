@@ -146,7 +146,8 @@ Each rule was also given a part made wrong on purpose, and reported it.
   One that has to stay is listed in the Sheet class's `LEAD_KEEP` with its reason. A tip with nothing drawn within 1.2mm of paper is a fault too;
   a label that names a gap, a bore or a hollow is listed in `TIP_KEEP`."
   Its principle 9 and checklist item 6 ask for an opaque white box on hatching or fill, which now is a fault: "On a part, no white box: it reads as a slot.
-  Break the hatching round the label in the part's own color; white text on dark parts, dark text on light ones. `src/cad` sheets do this when drawn."
+  Break the hatching round the label in the part's own color; white text on dark parts, dark text on light ones. `src/cad` sheets do this when drawn. A label stands wholly on a part or wholly off it: one that runs
+  across a part's edge, or that something covers, is a fault."
 - Also `README.md` (*The 3D SketchUp models*), `.gitignore`, and `component-dependency-map.md`.
 
 ### Licenses of the replacements

@@ -378,7 +378,7 @@ def sheet4():
     top = GY + 72
     v.cl(jet, GY + 10, jet, top + 6)
     for i, (a, b, q) in enumerate(((end, apex, f"{fmt_mm(t.SPRAY_MANIFOLD_END_IN_TUBE)} BEAM END → APEX"), (wing, apex, f"{fmt_mm(t.SPRAY_MANIFOLD_END_CLR)} CLR"), (apex, jet, f"{fmt_mm(t.SPRAY_NOZZLE_END_INSET)} END JET"))):
-        v.dh(a, b, y + 258 - i * 12 if i else y + 252 + 9, q, ref=(GY + 125, GY + 40) if i == 0 else GY + 45)
+        v.dh(a, b, y + 258 - i * 12 if i else y + 252 + 9, q, ref=(GY + 125, GY + 40) if i == 0 else GY + 45, shift=1.5 if i == 1 else 0)
     v.lead(wing - 8, GY + 60, x - 8, y + 250, "CARRIAGE WING\n(SHEET 10)", ha="right")
     v.lead(end + 6, GY + 32, x - 8, y + 176, "CHEEK\n(SHEET 12)", ha="right")
     v.lead(end + 30, GY, x - 8, y + 130, BEAM.replace("304-SS", "\n304-SS"), ha="right")
@@ -390,7 +390,7 @@ def sheet4():
     w.dh(apex, clamp, y + 124, f"{fmt_mm(t.SPRAY_MANIFOLD_FOLD_L)} CLAMP", ref=GY + 45)
     w.lead(apex + 1, GY + D.PY + 13, x - 4, y + 112, "180° FOLD-BACK — LEVEL,\nTAIL AWAY FROM THE BEAM", ha="right")
     w.lead(clamp + 3, GY + 73, x + 122, y + 124, "FIGURE-8 END CLAMP\n(DRIPDEPOT 1533)")
-    w.lead(jet, GY + D.PY + D.OD / 2 + 7, x + 196, y + 88, "JET", color=GREEN)
+    w.lead(jet + 5, GY + D.PY + D.OD / 2 + 10, x + 178, y + 96, "JET", color=GREEN)
     w.text(apex + 84, GY + D.PY, "WATER", bg=True)
     x, y = 322, 84
     c = s.view(x, y, 206, 96, 2, GY - 23, PZ + UP - 24, None, look="left")
@@ -425,7 +425,7 @@ def sheet5():
         v.cl(end - 5, GY + q, wing + 5, GY + q)
     v.dv(x - 12, GY - 100, GY + 100, f"{fmt_mm(t.SPRAY_BAR_WHEEL_SP)} WHEEL SPACING", ref=end)
     v.dh(end, t.SPRAY_MANIFOLD_X_L, y + 272, f"{fmt_mm(t.SPRAY_MANIFOLD_END_IN_TUBE)} MANIFOLD END", ref=(GY + 125, GY + 30))
-    v.dh(wing, t.SPRAY_MANIFOLD_X_L, y + 258, f"{fmt_mm(t.SPRAY_MANIFOLD_END_CLR)} CLR", ref=(GY + 125, GY + 30))
+    v.dh(wing, t.SPRAY_MANIFOLD_X_L, y + 258, f"{fmt_mm(t.SPRAY_MANIFOLD_END_CLR)} CLR", ref=(GY + 125, GY + 30), shift=4)
     v.dh(end, wing, y + 3, f"{fmt_mm(t.SPRAY_CARRIAGE_WING_W)}", ref=GY - 125, above=False)
     v.text(xc, v.Z(y - 9), "WHEEL CL = WING CL")
     v.lead(end, GY - 12, x - 26, y + 92, "BEAM END (open,\nflush)", ha="right")

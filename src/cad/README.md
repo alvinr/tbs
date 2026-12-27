@@ -86,6 +86,8 @@ Systems: container disc drum electrical film ibc mini panel shelf spray vent wal
   only its lines and hatching stop there. The label turns white on a dark part and black on a light one where its own color would be faint. `sheets.py` counts
   a white box on a part, a label on a part's lines and a faint label as faults. Labels on the page, a page tint or in an opening keep their boxes, and so do numbered balloons and outlined tags.
   Text never matches what is right behind it: a tag or balloon is measured against its own fill, any other label against the part or the page.
+- A label stands wholly on a part or wholly off it. One that runs across a part's edge, or that something drawn later partly covers, is a label fault. In a narrow dimension,
+  `shift=` on `dh`/`dv` moves the text along its line, in mm of paper.
 - Wood, sheet-metal and self-drilling screws carry their real point (`POINT` in `part.py`, lengths read off the data sheets' drawings), inside the nominal length, in 3D and in section. Machine screws end flat.
 - Threads follow the usual conventions: [ISO 6410-1](https://www.iso.org/standard/12750.html) ([preview with clauses 3.1 to 3.3](https://cdn.standards.iteh.ai/samples/12750/07f99becf07a454ab9fece84a0dce861/ISO-6410-1-1993.pdf))
   and the simplified and schematic forms of ASME Y14.6 as shown in the US Navy's [Blueprint Reading and Sketching](https://archive.org/download/MManuals/UsNavyBlueprintReadingSketching1994.pdf), page 4-3

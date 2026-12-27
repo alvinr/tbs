@@ -282,7 +282,7 @@ def sheet5():
         v.text(a - 4 if n == "outer" else b + 4, 159, f"{q} notch\narm {fmt_mm(N.ARM_KEEP[n])} / beam {fmt_mm(N.BEAM_KEEP[n])}", fs=6.6, color=C_DIM, ha="right" if n == "outer" else "left")
     v.dv(20, z0, z1, f"{fmt_stock(t.RWK_AH)} bar", ref=x0)
     v.dv(v.x + (laps[0][1] + 8 - 4318) * k, t.RWK_HL_TIP, z1, f"{fmt_mm(N.BEAM_KEEP['inner'])} slot", right=True, lbl_bg=True)
-    v.dv(v.x + (laps[1][0] - 8 - 4318) * k, t.RWK_HL_POST, z1, f"{fmt_mm(N.BEAM_KEEP['outer'])} slot", lbl_bg=True)
+    v.dv(v.x + (laps[1][0] - 8 - 4318) * k, t.RWK_HL_POST, z1, f"{fmt_mm(N.BEAM_KEEP['outer'])} slot", lbl_bg=True, shift=9.5)
     v.lead(laps[0][0] + 2, z1 - 4, 28, 352, "inner long beam\n(at the arm tip)")
     v.lead(laps[1][0] + 40, z1 - 1, 236, 352, "outer long beam\n(post end)")
     v.lead(laps[0][0] + t.RWK_BEARER_W / 2, z1, 62, 372, f"M5×{t.RWK_HL_SCREW_L} flat-head hold-down, from the TOP\n(×4 — 1 per lap; see detail), M5 tap in the arm")

@@ -160,7 +160,7 @@ def sheet10():
     v.dv(143, 0, H, f"{fmt_mm(H)} floor→ceiling", right=False)
     v.dv(136, t.FLOOR_PLATE_T, t.PIVOT_ROOF_CAP_Z0, f"{r1(t.PIVOT_ROOF_CAP_Z0 - t.FLOOR_PLATE_T)} post", ref=PX + 45, right=False)
     v.dh(PX + t.PIVOT_POST_OD / 2, PX - t.PIVOT_POST_OD / 2, 394, f"3½in OD ({fmt_dia(t.PIVOT_POST_OD)}) post", ref=t.PIVOT_ROOF_CAP_Z0)
-    v.dh(PX + t.PIVOT_HUB_OD / 2, PX - t.PIVOT_HUB_OD / 2, y0 + 110, f"{fmt_dia(t.PIVOT_HUB_OD)} hub tube", lbl_bg=True)
+    v.dh(PX + t.PIVOT_HUB_OD / 2, PX - t.PIVOT_HUB_OD / 2, y0 + 110, fmt_dia(t.PIVOT_HUB_OD), lbl_bg=True)
     h0, h1 = t.PIVOT_HUB_Z
     b0, b1 = (z + t.PIVOT_BUSH_L / 2 for z in t.PIVOT_BUSH_Z)
     v.dv(212, b0, b1, f"{fmt_mm(round(b1 - b0))} bushing ctrs", ref=PX, right=True)
@@ -364,7 +364,7 @@ def sheet14():
     for px, z in zip((184, 194, 204), t.HP_HINGE_BRKT_ZS):
         v.dv(px, 0, z, fmt_mm(z), ref=(0, 40), right=True)
     v.dv(114, t.HP_HINGE_BRKT_ZS[2], t.HP_HINGE_BRKT_ZS[2] + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=140, right=False)
-    v.dh(PX, t.HP_STILE_X0 + t.HP_STILE_W, y0 + 20, "125mm axis → stile", ref=(280, 290), lbl_bg=True)
+    v.dh(PX, t.HP_STILE_X0 + t.HP_STILE_W, y0 + 20, "125mm axis → stile", ref=(280, 290), lbl_bg=True, shift=14)
     v.text(345, -30, "FLOOR (Z0)", color=C_DIM, ha="right")
     v.lead(PX + 55, 1500, 104, 290, "MOVING HUB TUBE (Ø112)\nrides the fixed 3½in (Ø88.9) post\n(Sheet 10)", ha="right")
     v.lead(115, t.HP_HINGE_BRKT_ZS[0] + 20, 104, 150, "3× HINGE BRACKET\nwelded to hub + stile", ha="right")

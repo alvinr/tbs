@@ -286,7 +286,7 @@ def sheet5():
     v.dh(yb, by, y + h + 2, fmt_mm(t.EVAP_BAFFLE_YD), ref=z1)
     slot = d - t.EVAP_BAFFLE_YD - 2 * t.EVAP_BOX_T
     v.dh(by + t.EVAP_BOX_T, yb + d - t.EVAP_BOX_T, y + h + 10, f"{fmt_mm(slot)} SLOT", ref=z1)
-    v.dh(D.STUB_Y0, D.STUB_Y1, y + (zi - z0 + 90 + 150) * k, f"STUB {fmt_mm(t.EVAP_STUB_L)}", ref=zi + D.STUB_R, lbl_bg=True)
+    v.dh(D.STUB_Y0, D.STUB_Y1, y + (zi - z0 + 90 + 150) * k, f"STUB {fmt_mm(t.EVAP_STUB_L)}", ref=zi + D.STUB_R, lbl_bg=True, shift=12)
     v.dv(R + 2, z0, z1, fmt_mm(D.BH), ref=yb + d, right=True)
     v.dv(x + 92, z0, z0 + t.EVAP_BAFFLE_GAP, fmt_mm(t.EVAP_BAFFLE_GAP), ref=by, right=True)
     v.dv(x - 62, z0, zi, fmt_mm(zi - z0), ref=yb)

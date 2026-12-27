@@ -51,7 +51,7 @@ def sheet4():
     pumps = (("P-01", "P-01", "Blue supply"), ("P-02", "P-02", "Brown recycle"), ("P-05", "P-05", "Brown drain"), ("P-03", "P-03", "Waste drain"))
     zs = {n: cp.PSTACK[WS.SHOWN[n]] + cp.PVB_H / 2 for n, _, _ in pumps}
     for n, _, _ in pumps:
-        v.text(cp.CTR_Y, zs[n], n, fs=7.4, bold=True, bg=True)
+        v.text(cp.CTR_Y + (13 if n in ("P-03", "P-05") else 0), zs[n], n, fs=7.4, bold=True, bg=True)
     v.text(cp.CTR_Y, cp.ACC_Z0 + 60, "ACC-01", fs=6.4, bold=True, bg=True)
     names = {n: q for n, _, q in pumps}
     WS.column(v, x - 6, [

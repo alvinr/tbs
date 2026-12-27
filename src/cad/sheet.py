@@ -17,8 +17,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                             # noqa: E402
 import numpy as np                                                          # noqa: E402
+from matplotlib.artist import Artist                                          # noqa: E402
+from matplotlib.axes import Axes                                              # noqa: E402
 from matplotlib.collections import LineCollection                           # noqa: E402
 from matplotlib.colors import to_rgb                                        # noqa: E402
+from matplotlib.figure import Figure                                          # noqa: E402
 from matplotlib.patches import Circle, PathPatch, Polygon, Rectangle        # noqa: E402
 from matplotlib.path import Path                                            # noqa: E402
 from matplotlib.transforms import Bbox                                      # noqa: E402
@@ -62,6 +65,7 @@ def path_of(loops):
 
 LEAD_OK, LEAD_CUT, LEAD_MAX, LEAD_SAVE = 40, 0.5, 80, 20    # leaders, sheet mm: see Sheet.needless
 TIP_REACH = 1.2                                       # sheet mm round a leader's tip in which something must be drawn
+EDGE, EDGE_SHARE, COVERED = 40, 0.015, 0.03             # a label across a part's edge: how far two colors must differ (of 255), the share of the label on the second · the share of a label something may cover
 BOX_SHARE = 0.01                                      # share of a white box that may stand on parts
 LINE_W, PART_SHARE, READS, FAINT = 1.6, 0.08, 4, 3.3          # a label on a part: mm, the widest thing that counts as a line · share of its box on parts · contrast it is set for · contrast that is a fault
 LINE_COST, LABEL_GAP = 6, 6                                 # mm of leader that crossing one drawn line is worth · mm between labels side by side
@@ -110,7 +114,7 @@ class Sheet:
     def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
         self.n, self.parts, self.js, (self.w, self.h) = n, parts, js, size
         self.by = {p.key: p for p in parts}
-        self.d, self.said, self.moved = (0, 0), [], []
+        self.d, self.said, self.moved, self.breaks = (0, 0), [], [], []
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
@@ -307,6 +311,7 @@ class Sheet:
                 im.set_clip_on(False)
                 ax.add_artist(im)
                 im.set_clip_on(False)
+                self.breaks.append(im)
                 q.set_zorder(z + 0.5)
                 q.set_bbox(None)
             if self._worst(q.get_color(), p) < READS:
@@ -317,6 +322,47 @@ class Sheet:
                     lines[0].set_color("white")
                     for a in lines[1:]:                                          # tbs_drawing's arrows take their color from here when they are drawn
                         a._kw["color"] = "white"
+
+    def _crossing(self, texts, box):
+        """[(label, share)] of every label that runs across a part's edge, and of every label something is drawn over."""
+        from scipy.ndimage import grey_closing
+        fig = self.fig
+        shot = lambda: (fig.canvas.draw(), np.asarray(fig.canvas.buffer_rgba())[::-1, :, :3].astype(int))[1]
+        full, seen, own = shot(), [q for q in fig.findobj(Artist) if q.get_visible()], {}
+        for q in seen:
+            if q in texts or type(q).__name__ == "_NotesBlock" or q in self.breaks:
+                q.set_visible(False)
+        bare = shot()
+        for q in seen:
+            q.set_visible(isinstance(q, (Text, Axes, Figure)))
+        for q in texts:
+            own[q] = [p for p in (q.get_bbox_patch(), getattr(q, "arrow_patch", None)) if p is not None and p.get_visible()]
+            for p in own[q]:
+                p.set_visible(False)
+        ground = fig.patch.get_facecolor()
+        fig.patch.set(visible=True, facecolor="#FF00FF")
+        alone = shot()
+        fig.patch.set_facecolor(ground)
+        for q in [*seen, *(p for v in own.values() for p in v)]:
+            q.set_visible(True)
+        s, (n, m), cross, cover = int(LINE_W * MM * fig.dpi), full.shape[:2], [], []
+        for q, b in zip(texts, box):
+            x0, x1, y0, y1 = max(0, int(b.x0)), min(m, int(b.x1) + 1), max(0, int(b.y0)), min(n, int(b.y1) + 1)
+            if x1 - x0 < 2 or y1 - y0 < 2 or q.axes is self.block:
+                continue
+            tone = 255 * np.array(to_rgb(q.get_color()))
+            ink = np.abs(alone[y0:y1, x0:x1] - tone).max(axis=2) < 12
+            if ink.any() and (gone := (np.abs(full[y0:y1, x0:x1] - tone).max(axis=2)[ink] > 90).mean()) > COVERED:
+                cover.append((q, gone))
+            if q.get_bbox_patch() is not None and not _boxed(q):
+                continue
+            a, e = max(0, x0 - 3 * s), max(0, y0 - 3 * s)
+            p = grey_closing(bare[e:y1 + 3 * s, a:x1 + 3 * s], size=(s, s, 1))[y0 - e:y1 - e, x0 - a:x1 - a]
+            _, k, c = np.unique((p // 24).reshape(-1, 3), axis=0, return_inverse=True, return_counts=True)
+            most = np.median(p.reshape(-1, 3)[k.ravel() == c.argmax()], axis=0)
+            if (off := (np.abs(p - most).max(axis=2) > EDGE).mean()) > EDGE_SHARE:
+                cross.append((q, off))
+        return cross, cover
 
     def _on_dark(self, a):
         """True when nearly all of a line, arrow or dimension runs on something dark."""
@@ -419,6 +465,9 @@ class Sheet:
                 ink.append(f"on the drawing's lines ({lines:.0%}): {name(q)}")
             elif (c := self._worst(q.get_color(), p)) < FAINT:
                 ink.append(f"faint on the part it stands on (contrast {c:.1f}): {name(q)}")
+        cross, cover = self._crossing(texts, box)
+        ink += [f"across a part's edge ({a:.0%} on the other side): {name(q)}" for q, a in cross]
+        ink += [f"partly covered ({a:.0%}): {name(q)}" for q, a in cover]
         blocks = [q for q in self.ax.get_children() if type(q).__name__ == "_NotesBlock"]
         tips = [(name(q), q._get_position_xy(R)) for q in self._leaders()]
         for q in texts + blocks:
@@ -618,17 +667,19 @@ class View:
         td.leader(self.ax, x, z, self.X(px), self.Z(py), s, **{"fs": fs, "color": color, "ha": ha, "arrow_style": "->", "font": FONT, "zorder": 30} | k)
         self.ax.texts[-1].set_annotation_clip(False)
 
-    def dh(self, x0, x1, py, s, fs=6.4, **k):
-        """Horizontal dimension on the paper line py, with witness lines when they are asked for (from=z)."""
+    def dh(self, x0, x1, py, s, fs=6.4, shift=0, **k):
+        """Horizontal dimension on the paper line py, with witness lines when they are asked for (from=z); `shift` moves the label sideways, mm of paper."""
         self._witness([x0, x1], k.pop("ref", None), self.Z(py), False)
         td.draw_dim_h(self.ax, x0, x1, self.Z(py), s, **{"fs": fs, "font": FONT, "zorder": 30} | k)
         self._unclip()
+        self.ax.texts[-1].set_x((x0 + x1) / 2 + self.sx * shift / self.k)
         self.ax.texts[-1].mates = [self.ax.lines[-1], self.ax.artists[-1]]
 
-    def dv(self, px, z0, z1, s, fs=6.4, **k):
+    def dv(self, px, z0, z1, s, fs=6.4, shift=0, **k):
         self._witness([z0, z1], k.pop("ref", None), self.X(px), True)
         td.draw_dim_v(self.ax, self.X(px), z0, z1, s, **{"fs": fs, "font": FONT, "zorder": 30} | k)
         self._unclip()
+        self.ax.texts[-1].set_y((z0 + z1) / 2 + self.sz * shift / self.k)
         self.ax.texts[-1].mates = [self.ax.lines[-1], self.ax.artists[-1]]
 
     def _witness(self, ends, ref, at, vert):

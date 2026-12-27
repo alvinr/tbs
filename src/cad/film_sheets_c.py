@@ -37,7 +37,7 @@ def f2():
         for e, q in ends:
             for m, d in enumerate((a, b)):
                 v.cl(e + q * d, c.zb - 9, e + q * d, c.zb + 16)
-                v.dh(*sorted((e, e + q * d)), y - 10 - 7 * m, fmt_mm(d), ref=c.zb, above=False, fs=5.8)
+                v.dh(*sorted((e, e + q * d)), y - 9 - 6 * m, fmt_mm(d), ref=c.zb, above=False, fs=5.8)
         if both:
             v.lead(lo[1] + b, c.zb, x + 60, y - 15, f"4× M8: Ø9, 90° csk Ø18 — {csk}")
         elif key == "removable":

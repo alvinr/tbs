@@ -179,8 +179,8 @@ def sheet5():
     v.dv(X(0) + 9, legx, std, f"{fmt_mm(std - legx)} std (post CL)", ref=0)
     v.dv(X(0) + 20, legx, wide, f"{fmt_mm(wide - legx)} wide (post CL)", ref=0)
     v.dh(tyl, tyr, Z(wide + 32), f"{fmt_mm(tyr - tyl)} punch-out tab", ref=wide)
-    for a, b in ((tyl, wyl), (wyr, tyr)):
-        v.dh(a, b, Z(wide - 26), fmt_stock(t.WALKWAY_LEFT_TAB_EAR), above=False, lbl_bg=True)
+    for a, b, q in ((tyl, wyl, -5.5), (wyr, tyr, 5.5)):
+        v.dh(a, b, Z(wide - 26), fmt_stock(t.WALKWAY_LEFT_TAB_EAR), above=False, lbl_bg=True, shift=q)
     s.notes(N.w5())
     return s
 
@@ -210,7 +210,7 @@ def sheet6():
     arrow(v, std - 20, top + 4, std - 20, top + 34, color=GREEN, lw=2.4)
     v.text(std - 14, top + 20, "LIFTS OUT", fs=6.4, color=GREEN, ha="left")
     rim = t.tray_rim_top_z(0, yd)
-    v.lead(t.PROC_TRAY_X_L + 1, rim - 4, X(302), Z(54), f"PROCESSING TRAY RIM — top Z{fmt_num(rim)} on the raised pan,\n{fmt_mm(N.SOFFIT_RIM_LEG)} under the arm soffit", relpos=(0, 0.8), **c)
+    v.lead(t.PROC_TRAY_X_L + 1, rim - 4, X(362), Z(54), f"PROCESSING TRAY RIM — top Z{fmt_num(rim)} on the raised pan,\n{fmt_mm(N.SOFFIT_RIM_LEG)} under the arm soffit", relpos=(0, 0.8), **c)
     v.lead(XW - 6, t.spray_beam_top_z(0, yd) - 1, X(XW - 40), Z(140), f"SPRAY BAR ({fmt_in(t.SPRAY_BAR_BEAM_W)} SQ SS)\n(rides the sloped floor;\nruns along X)", relpos=(0.6, 0), **c)
     v.dv(X(std + 12), t.spray_beam_top_z(0, yd), az, "", ref=std - 5, color=GREEN)
     v.text(std + 20, az + 5, f"SPRAY-BAR CLEARANCE {fmt_mm(N.SOFFIT_BEAM_LEG)} ABOVE\nTHE BAR (Yd{yd}, worst bracket)", fs=6.2, color=GREEN, bold=True, ha="left")

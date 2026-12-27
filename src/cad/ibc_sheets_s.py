@@ -101,7 +101,7 @@ def sheet1():
     z = t.IBC_Z0_TOP + 130
     y = v.y + (z + 75) * k
     for a, b, q in ((NEAR_Y, 0, f"{NEAR_Y}mm"), (YN, NEAR_Y, f"{t.IBC_D}mm IBC DEPTH"), (YF, YN, f"{N.CORRIDOR_W}mm")):
-        v.dh(a, b, y, q, lbl_bg=True)
+        v.dh(a, b, y, q, lbl_bg=True, fs=5.4 if a == NEAR_Y else 6.4)
     v.dv(104, t.IBC_Z0_BOT, t.IBC_Z0_BOT + t.IBC_H_1000, f"{t.IBC_H_1000}mm IBC HEIGHT", ref=t.C_WID + 25)
     v.dv(92, 0, t.IBC_H_STK_1000, f"{fmt_mm(t.IBC_H_STK_1000)} 2x STACK + 2 MATS", ref=t.C_WID + 25)
     v.dv(92, t.IBC_H_STK_1000, t.C_HGT, f"{fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} CLEARANCE", ref=t.C_WID + 25)

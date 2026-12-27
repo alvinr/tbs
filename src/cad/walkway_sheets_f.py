@@ -157,7 +157,7 @@ def sheet3():
     v.text(4604, (t.WALKWAY_H + top) / 2, f"{fmt_mm(round(top - t.WALKWAY_H, 1))} over the deck", fs=6, ha="left", color=C_DIM)
     profile(s, 52, 292)
     v.lead(xr - 1, rim - 14, X(4230), Z(14), f"processing tray right-end rim\n(raised pan, floor\nZ{fmt_num(round(TR.floor(xr, 1066), 1))})", color=TRAY_INK, fs=6, ha="right", relpos=(1, 0.5), **BOX)
-    v.dh(xr, N.UP_X0, Z(52), f"{fmt_mm(N.UP_X0 - xr)} gap\n(rim→upright)", ref=(rim, 60), fs=6, lbl_bg=True)
+    v.dh(xr, N.UP_X0, Z(52), f"{fmt_mm(N.UP_X0 - xr)} gap\nrim →\nupright", ref=(rim, 60), fs=6, lbl_bg=True)
     return s
 
 

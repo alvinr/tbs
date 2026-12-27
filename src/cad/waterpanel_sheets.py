@@ -72,10 +72,10 @@ def key(s, x, y):
         s.text(x + 8, y - i * 4.6, q, fs=6.2, va="center")
 
 
-def pump_names(v, x):
+def pump_names(v, x, skip=(), over={}):
     for name, z in [(q, cp.PSTACK[slot] + cp.PVB_H / 2) for q, slot in SHOWN.items()] + [("ACC-01", cp.ACC_Z0 + cp.ACC_BODY_H * 0.3)]:
-        if v.z0 < z < v.z1:
-            v.text(x, z, name, fs=7.4, bold=True, bg=True)
+        if v.z0 < z < v.z1 and name not in skip:
+            v.text(x + over.get(name, 0), z, name, fs=7.4, bold=True, bg=True)
 
 
 def sheet1():
@@ -193,7 +193,7 @@ def spine(n, side):
     (a, b), (c, d) = cp.LOW_SPINE_X, cp.LOW_SPINE_Z
     if near:
         v.rect(a, c, b - a, d - c, fc="#C8A060", ec=PLYC, lw=1.0, alpha=0.35, zorder=8)
-    pump_names(v, cp.PXC)
+    pump_names(v, cp.PXC, **{} if near else dict(skip=("P-01", "ACC-01"), over={"P-05": 14, "P-03": 14}))   # View B: a riser covers the middle of these
     L, R = (x - 6, x + wide * k + 8)
     away, inner = (L, R) if near else (R, L)                 # page side of the walkway, and of the end wall
     ha = {L: "right", R: "left"}
@@ -218,6 +218,7 @@ def spine(n, side):
         rows_w = [P("BV-12 (IBC-1 draw)", "BV-12 (IBC-1 draw)", BLUE), P("BV-13 (IBC-2 draw)", "BV-13 (IBC-2 draw)", BLUE), P("BV-16 (IBC-1 fill)", "BV-16 (IBC-1 fill)", BLUE), P("BV-17 (IBC-2 fill)", "BV-17 (IBC-2 fill)", BLUE),
                   P("X1 fill tee run", "X1 fill tee", BLUE), P("Blue draw tee run", "BLUE DRAW TEE → P-01 suction", BLUE), P("3W-DV-01 body", "3W-DV-01, at the corridor mouth", GOLD),
                   (cp.DV01_RECYCLE_X, 760, "DV-01 RECYCLE → IBC-3 top cap (Brown buffer),\n−Yd in under the cage rail, flex jumper", BROWN), (4900, 560, "P-02 discharge → ACC-02 (skid),\nunder-walkway ribbon", BROWN), (5003, 660, "P-01 → ACC-01 IN", BLUE),
+                  (cp.PXC - 38, cp.PSTACK["P-01"] + 130, "P-01", GREY), (cp.PXC - 45, cp.ACC_Z0 + 60, "ACC-01", GREY),
                   (4800, 2210, "far side boards, taken off\n(dashed)", PLYC), (4640, cp.RIBBON_Z, "UNDER-WALKWAY RIBBON", BROWN)]
         rows_e = [(5500, 1502, "P-05 → X3 (Brown), along the spine's far face", BROWN), (5500, 1662, "P-03 → X4 (Waste), along the spine's far face", WASTE), (5600, 1822, "X1 FILL, from the end wall to the valve station", BLUE),
                   (5670, 1840, "X1 one-way valve CV-1, in the\nspine's top notch", PURPLE), (5400, 1600, f"DRAIN-RISER UPPER SPINE\n18mm ply, X={fmt_num(cp.SPINE_X0)}–{fmt_num(cp.SPINE_X_END)}, Z={fmt_num(cp.SPINE_Z0)}–{fmt_num(cp.SPINE_Z1)}, tab by the panel to Z{fmt_num(cp.X1_TAB_Z1)}", PLYC),
@@ -296,7 +297,7 @@ def sheet2():
     nut = CATALOG["98965A320"]
     q.lead(30, c + 2, dx + 34, dy + 112, f"M6 × {fmt_mm(t.FILTER_SCREW_L)} pan head + {fmt_dia(18)} washer into a back-face\nM6 tee-nut", fs=6, bbox=dict(fc="white", ec="none", pad=0.6))
     q.lead(1, c - nut["flange_d"] / 2 + 1, dx - 4, dy + 38, f"flange counterbored\n{fmt_dia(t.TEENUT_M6_CBORE_D)} × {fmt_mm(t.TEENUT_M6_CBORE_DEPTH)}, flush;\nscrew tip {fmt_mm(t.FILTER_SCREW_TIP_IN)}\ninside the ply", ha="right", fs=6)
-    q.lead(27, c - 25, dx + 34, dy + 22, f"{fmt_mm(t.FILTER_STANDOFF_T)} ply standoff", fs=6, color=PLYC, bbox=dict(fc="white", ec="none", pad=0.6))
+    q.lead(27, c - 25, dx + 22, dy + 22, f"{fmt_mm(t.FILTER_STANDOFF_T)} ply\nstandoff", fs=6, color=PLYC, bbox=dict(fc="white", ec="none", pad=0.6))
     q.lead(41, c - 16, dx + 44, dy + 32, "FM25W-KIT bracket ear", fs=6, bbox=dict(fc="white", ec="none", pad=0.6))
     q.dh(D.E, D.E + t.FILTER_WRENCH_GAP, dy - 5, f"{fmt_mm(t.FILTER_WRENCH_GAP)} wrench gap", ref=2212, above=False)
     key(s, 446, 232)

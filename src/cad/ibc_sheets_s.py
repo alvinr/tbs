@@ -161,7 +161,7 @@ def sheet2():
     lx = t.C_LEN + 60
     e.dv(474, 0, rz, f"{rz}mm", ref=lx, right=True)
     e.dv(481, 0, rc, f"{rc}mm", ref=lx, right=True)
-    e.lead(COL + 700, t.C_HGT - 25, x, 420, f"{fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} headroom over the\nstrap's top run", color=C_DIM, va="top")
+    e.lead(COL + 700, t.C_HGT - 1, x, 420, f"{fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} headroom over the\nstrap's top run", color=C_DIM, va="top")
     m = [(a + b) / 2 for a, b in zip(out[-3], out[-2])]
     e.lead(m[0], m[2], x, 396, f"OUTER STRAP — down the tote\nside in the {fmt_mm(N.SIDE_GAP)} wall gap\n(pulls {t.ibc_strap_pull_deg(out):.0f}° above the ring's axis)", color=STRAP, va="top")
     e.lead(t.C_LEN + 30, 60, x, 200, "SEALED END WALL", color=C_DIM)
@@ -330,7 +330,7 @@ def sheet4():
     c.cut(D.LASH_Z, only=("wall-e", "skin"), fasteners=False)
     valve_tags(c, {"BV-12": (300, 268, "center"), "BV-16": (318, 268, "center"), "BV-17": (336, 268, "center"), "BV-13": (356, 268, "center"), "CV-1": (498, 268, "center"),
                    "BV-14": (312, 188, "center"), "BV-15": (340, 188, "center"), "CV-2": (456, 188, "center")})
-    c.lead(A.SHIRT_X + 40, 1110, 366, 188, "CORRIDOR PLUMBING PANEL\n"
+    c.lead(A.SHIRT_X + 9, 1110, 366, 188, "CORRIDOR PLUMBING PANEL\n"
            f"Rear panel + pump shirt ({A.EQT}mm exterior ply)\nP-01/P-02/P-03/P-05 pumps (Shurflo 2088)\nACC-01 accumulator (125 PSI)\n(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)", color="#7A6A38", va="top")
     c.lead(FX + 15, YN + 6, 290, 172, f"DEEP 4-LEG BOX FRAME\n{N.RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{FX}\n+ back X{BX}, {A.DEPTH}mm deep)", va="top")
     pipe_legend(s, 372, 392, "BLUE — X1 fill into IBC-1/IBC-2 caps; their dip-tube draws →\nBV-12/BV-13 → P-01", "BROWN — DV-01 recycle into IBC-3's cap; IBC-3 draw → BV-14 →\nP-02 / P-05 → X3",
@@ -382,8 +382,8 @@ def sheet5():
     c.see(["up-", "rail-"], fasteners=False, faint=True, zorder=1)
     c.see(["X-port", *[p.key for p in ports]], fasteners=False, lw=0.6, zorder=2.5)
     c.hidden(*[p.key for p in pumps if p.name.endswith("body")], color="#8A6A3A", lw=0.8, zorder=5)
-    for pump, z in (("P-02", 1040), ("P-05", 1365), ("P-03", 1880)):
-        c.text(1168, z, pump, fs=6.2, color="#8A6A3A", bold=True, bg=True)
+    for pump, yd, z in (("P-02", 1202, 1040), ("P-05", 1188, 1420), ("P-03", 1202, 1880)):
+        c.text(yd, z, pump, fs=6.2, color="#8A6A3A", bold=True, bg=True)
     draw_lines(c, lines, [], 0.6)
     c.cl(1181, z0, 1181, TOP + 20)
     c.dh(YF, YN, 90, f"{N.CORRIDOR_W}mm CORRIDOR", ref=z0, above=False)

@@ -277,7 +277,7 @@ def sheet3():
     v.dv(470, m - dz, m + dz, fmt_mm(2 * dz), ref=(a + b) / 2, right=True)
     v.dv(470, c, c + e0, fmt_mm(e0), ref=a, right=True)
     v.dh(b, a, 63, fmt_in(b - a), ref=c, above=False)
-    v.lead((a + b) / 2, m + 12, 408, 234, f"3028T31 clip, W4 ({fmt_in(t.LT_STAY_RING_BASE_L)} side along the plate)")
+    v.lead((a + b) / 2, m + t.LT_STAY_RING_BASE_L / 2, 408, 234, f"3028T31 clip, W4 ({fmt_in(t.LT_STAY_RING_BASE_L)} side along the plate)")
     s.text(443, 54, "INSIDE PLATE —\n2 holes on the CL", fs=6.4, ha="center", color=C_DIM)
     v, (a, b, c, d) = face(s, "dr-back-1", 486, 70, "right")
     holes(v, 9, "End-wall D-ring bolt 1")

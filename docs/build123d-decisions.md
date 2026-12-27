@@ -96,6 +96,7 @@ Each has a before/after picture; the path is under *Details*.
 | 112 | Right walkway: the next grating clip (Yd 1276) stands 1.8mm from the same tilt slide as 107's | Move it 6mm inward on its beam too | Y |
 | 113 | Light trap: the gasket ring round the housing's opening in the panel presses on nothing | Leave it out: 5.47m of strip, one roll fewer | If we leave it out, do we allow light through? |
 | 114 | The exposure: the safelight is never switched off, the cooler is on in one place and off in another, and three lights on the electrical panel are not covered | Safelight off; cooler off at its own control, outside; tape over the lights of the solar charger, inverter and shore charger | Y - but we need a better solution than "tape over the lights" |
+| 115 | Five units on the electrical panel have lights the film can see, and tape is not good enough. None can be turned off in its settings | Five small black hoods, fixed for good, open at the top: the film sees none of the lights and nothing has to be done before an exposure. About $25 to $45 | |
 
 ### Adopting build123d
 
@@ -1664,6 +1665,11 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **A. Leave it out.** 5.47m less strip. Four rolls (30.5m) then do for the remaining 27m or so, one roll fewer: $58.33.
     - **B. Keep it,** and give it something to press on. That needs a new flange round the opening.
 - **Recommended:** A. After the change the light test runs again at all 8 drum positions.
+- **Your question: does light get in without it?** No. I ran the light test of the whole door end with the ring taken out, at all 8 drum positions (0°, 40°, 90°, 140°, 180°, 220°, 270° and 320°). All 8 stay dark.
+- **What stops the light at that joint once the ring is gone:** solid parts, not a seal. The housing is riveted to the panel over a sealant bead, its roof cap closed with a silicone bead, so there is no gap at the opening for a ring to close. The gap that does need a seal is further out, between the panel and the door frame. That is the job of the panel's own strips, the cut seals and the header plate (seal paths 1, 2 and 4), and they stay. The way through the drum is closed by its side, end and beam seals, which stay too.
+- **Is the ring a second line of defense?** No. I pulled the panel's outer strips 5mm back from the frame, as if the panel were badly latched, with the drum at 0° and 90°. Light then comes in over the top of the panel (Z2272), and it does so just the same with the ring in place. The ring presses on nothing, so it can't back the strips up.
+- **Can the test see a missing seal?** Yes. With the drum's side seals taken out as well, it finds the light at once.
+- **What it can't tell:** it takes every bead and joint of 3mm or less as sealed. The dark check inside the container (manual, 1.8) settles that on the real thing, with or without the ring.
 - **Now:** nothing removed.
 - **OK to leave the ring out?**
 
@@ -1749,8 +1755,8 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 | Lit part | Its lights | Powered during the exposure? | Can the film see it? | What to do |
 |---|---|---|---|---|
 | Solar charger | Blue, green and yellow | Always: it is wired ahead of every switch, and the sun is out | Yes, nearly all of the film | Tape |
-| Cooler inverter | Green power, red alarm | Yes, with part 2 as recommended | Yes, about two thirds of the film | Tape |
-| Shore charger | A row of status lights | Only with shore power plugged in | Partly: up to a third of the film, past the edges of the panel's cover board | Tape |
+| Cooler inverter | Green power, red alarm, both on its upper end | Yes, with part 2 as recommended | Partly: up to a third of the film | Tape |
+| Shore charger | A row of status lights | Only with shore power plugged in | Partly: up to 57% of the film, past the edges of the panel's cover board | Tape |
 | Fan converters, two | Green, one each | Their switches are off; the maker doesn't say if the light goes out | Yes, all of it | Taped already (106) |
 | Safelight and white light | Red, white | No, with part 1 | Yes | Off |
 
@@ -1763,9 +1769,49 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - 1.8.6: "Look at the **electrical panel**: no light may show past the black tape on the two **fan converters**, the **solar charger**, the **inverter** and the **shore charger**. Have the fans running, the inverter on and shore power plugged in if you use it. If a light shows, renew the tape."
 - **New text, `build-checkpoints.md`,** a row after line 136: "Other lights on the electrical panel | Solar charger charging, inverter on, shore charger plugged in, room dark: a flap of black gaffer tape over the lights on each | No light shows | | A second layer of tape".
 - **OK to tape these three as well?**
+- **Answered on 2026-12-27:** parts 1 and 2 yes; for part 3 something better than tape. That is decision 115.
 
 - **Now:** nothing changed in the manual or the reports. If you agree, the Alternative Process steps follow, since they are made from the manual.
 - **Also found:** the two light dimmers on the parts list (`led-dimmer`) are not in any 3D model or drawing. They sit after the light relays, so they are dead when the lights are off, but they need a place.
+
+### 115. Hiding the lights on the electrical panel
+
+- **Problem:** five units on the electrical panel have lights the film can see. You asked for something better than tape over them.
+- **Real or drawing:** Real.
+- **Can they be switched off instead?** From the makers' documents:
+
+| Unit | Its lights | A setting to turn them off? | Another way | Film that sees them |
+|---|---|---|---|---|
+| Solar charger | Blue, yellow, green, low on the front | None in the [settings](https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/en/configuration-and-settings.html). It blinks blue even with no sun | None: it is wired ahead of every switch | 80 to 97% |
+| Cooler inverter | Green and red, on the end that faces up | None. ECO mode makes the green one blink | Dark when switched off, also through its [remote on/off terminals](https://www.victronenergy.com/media/pg/Inverter_VE.Direct_120V_-_HW15/en/installation.html) | 10 to 34% |
+| Shore charger | A row across its face | None found | Pull the shore plug | Up to 57% |
+| Fan converters, two | One green light each | None found | Their switches are off, but the maker doesn't say the light goes out | 93 to 100% |
+
+- **Options:**
+    - **A. Five small black hoods, fixed for good.** The solar charger and the two converters each get the same little pocket, 24mm wide, 38mm tall and 22mm deep, closed at the front, sides and bottom and open at the top. The inverter gets a 23mm collar, 32 × 18mm, round its lights. The shore charger gets a flat screen, 132 × 180mm, screwed behind the lower edge of the panel's cover board, with one side bent back.
+        - The operator can look down into the three pockets. The film can't: in straight lines from every light it sees none of them, square (racked back and fully forward), tilted 40° either way or swung 28° either way.
+        - What light leaves goes up to the ceiling, which is painted matte black.
+        - Nothing to do before an exposure, and nothing to forget.
+    - **B. One lift-off cover** over the solar charger and both converters, 386 × 408 × 107mm, notched round the shore cable, open at the top and bottom for air. It goes on before each exposure and comes off afterwards. The inverter and the shore charger are too far down for it and still need their hood and screen. It hides the alarm lights too, and shuts in the charger's heat while the sun is out.
+    - **C. Switch off what can be switched off.** A small switch on the outside power panel, wired to the inverter's remote terminals, turns the inverter and the cooler off from outside. The shore plug is pulled for each exposure. The solar charger and converters still need their three hoods. It needs a new hole and a sealed switch in the power panel.
+- **Moving a unit** doesn't help: the film spans the whole length opposite, so anywhere on this wall it sees them.
+
+| | A | B | C |
+|---|---|---|---|
+| Steps for each exposure | None | Two | Two, outside |
+| Film passes the solar charger at | 108mm or more (128mm now) | 94mm or more | 108mm or more |
+| Maker's 100mm of cooling air | Kept: nothing goes above or below a unit | Open top and bottom, but boxed in | Kept |
+| Fuses and switches | All clear | The converters' fuses and voltage screws are behind it | All clear |
+| Cost, my estimate, no part picked yet | About $25 to $45 | About $60 to $100 | About $50 to $85 |
+
+- **Recommended:** A. It is the only one that works without the operator. C can be added later if the cooler turns out to have no switch of its own (114, part 2).
+- **How they fix on:** folded from thin aluminum, painted matte black. The pockets and the collar stick to the units' cases with permanent double-sided mounting tape, so no maker's case is drilled. They cover about a tenth of a converter's face.
+- **To check on the real units:** where each light really sits. I took the places from the makers' pictures, so the hoods are cut after the units arrive. The shore charger's manual asks for good ventilation and gives no figure, so feel it after an hour's charging with the screen on.
+- **If you say yes,** the hoods replace the converters' tape, and the check in the manual (1.8.6) becomes: no light may show from where the film hangs.
+- **Found on the way:** the inverter's battery terminals are drawn on the wrong side (E113). The real ones are on the side towards the cargo doors, so its lights sit clear of the cables. The collar was tested with the lights where Victron shows them.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/115-panel-lights.png`
+- **Now:** nothing built. The two converters keep their tape for the time being.
+- **OK to build the five hoods (A)?**
 
 ## Errors found in today's drawings and models
 
@@ -1888,6 +1934,7 @@ The fixes belong on `tidy-up`.
 | E110 | `plumbing_panel_mass.py`; weight report; tote frame report | **Fixed.** The pump panel's weight counted 5.8m of pump cable as pipe full of water, and each one-way valve three times. It weighs 52kg, not 55kg |
 | E111 | `walkway_def.py`, right walkway's pipe cover | **Fixed.** The cover's fourth screw was listed through the center grating piece; the near piece is under it, and now has its hole |
 | E112 | Water System Sheets 3 and 4 | **Fixed on the new sheets.** Today's put the pickup at Yd80 (104), the walkway 100mm up (140), the suction pipe along the deck through the tray's middle (it runs in the wall lane, 230mm up), and call it 1in in one view (½in) |
+| E113 | `electrical_at.py` (`INV_POS_X`, `INV_NEG_X`); Electrical Sheets | **Not fixed yet.** The inverter's battery terminals are drawn on its left, facing the panel. Victron's drawing puts them on the right when they point up: − about 43mm and + about 55mm from its right edge. The two cables need new paths, past the charge-line fuse |
 
 ## What is done
 

@@ -148,6 +148,7 @@ Each has a before/after picture; the path is under *Details*.
 | 117 | With real points on the screws, 11 of them stop less than 1mm from the far side of the wood: 2 on the cable riser (0.45mm) and 9 in the pipe-clip blocks on the filter skid (0.85mm) | A shorter screw we already buy for the 2 on the riser. Leave the 9 in the blocks as they are | Shorter screws are ok |
 | 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | Make all three fixes |
 | 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4⅜ × ⅜in tube for the hub, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $80 to $380 more, an estimate | |
+| 120 | The film's bottom right carriage plate has no room past the rail's far seat. It rubs whenever the film is racked fully back, and at four of the tilt and swing limits | Make the seat 8mm narrower on that side: a 7.8mm gap. No travel lost, no cost | |
 
 ### Adopting build123d
 
@@ -1970,6 +1971,35 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Now:** nothing changed in the design.
 - **OK to use hub A with the sleeves?**
 - **OK to bore the film rollers Ø10.5 and mill the X slots to their measured pads?**
+
+### 120. The bottom right carriage plate rubs on the far rail seat
+
+- **Problem:** two parts of the film plane have no room to pass:
+  - the **carriage plate** at the bottom right corner, which moves with the film;
+  - the **BR rail seat** at the far wall, the ½in steel block under the end of the bottom right rail.
+- **Where it happens** (39 end poses measured):
+
+| Film position | Gap |
+|---|---|
+| Flat, racked fully back | none: drawn 0.2mm into each other, along 38mm |
+| Tilt 10° with 26° swing, 15° with 24°, 20° with 22°, 25° with 20°, left side forward | none: the same 0.2mm, along 6 to 18mm |
+| Tilt 40° with 17° swing, left side forward | 0.7mm |
+| Tilt 5° with 28°, tilt 30° with 18°, left side forward | 6.6 and 6.3mm |
+
+- **Real or drawing?** Real. The seat is 60mm wide under a 38mm rail, and its edge lands exactly on the plate's face. The other three corners have 5.8mm or more at their seats.
+- **Would a normal building error jam it?** Yes. There is nothing to spare as drawn, and the parts between the plate and the seat can easily add up to 1mm either way (my estimate). About half the time the plate would hit the seat's front edge and stop 38mm short of fully back. The rest of the time it would clear by less than 1mm.
+- **Why the clash check passed it:** it ignores anything under 1mm deep, so that touching parts don't count.
+- **Options:**
+  - **A. Seat 52mm wide instead of 60mm,** the 8mm off the carriage's side. **No travel lost.** Gap 7.8mm. Both screws stay where they are, and the seat still reaches 3mm past the rail's edge. Its weld to the corner plate is 8mm shorter. No cost. Make the near seat the same, so the two can't be mixed up.
+  - **B. The same, 6mm off.** No travel lost. Gap 5.8mm, like the other corners.
+  - **C. Cut a notch in the carriage plate.** No travel lost. It would run through one of the three screws that hold the cross-slides to the plate, so those would have to move. More work, a weaker plate.
+  - **D. A stop that ends the travel 38mm sooner. This cuts the film's travel:** the longest focal length drops from 2,237.5 to 2,199.5mm, and the four tilt and swing limits above get smaller. It buys no gap at the side.
+- **Recommended:** A.
+- **Checked:** the narrower seat against every moving part of the film plane in all 39 poses. The closest is then the load roller, 5.1mm above the seat with the rail's flange between them, as at every corner.
+- **Changes if yes:** Film Plane Sheet F11, the walkway sheets that draw the same corner plate, the report.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/120-carriage-seat.png`
+- **Now:** nothing changed.
+- **OK to make the seat 52mm wide (A)?**
 
 ## Errors found in today's drawings and models
 

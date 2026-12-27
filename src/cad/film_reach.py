@@ -3,7 +3,7 @@
 # © 2026 Alvin Richards
 """film_reach.py — the film plane at its limits against everything in the container, on the solids themselves.
 
-    python film_reach.py [--jobs 6] [--near 10]          # exit 1 when a moving part runs into something
+    python film_reach.py [--jobs 6] [--near 10]          # exit 1 when a moving part runs into something, or passes it closer than 1mm
 
 The plane is set flat at both ends of its travel, at mid-rail and over the pipes by the corridor, then to full tilt and to every limit in the film plane
 report's table (FP_RIGHT_FWD_SWING, FP_LEFT_FWD_SWING).
@@ -35,6 +35,9 @@ WAY = [(f"on the way: tilt {k * a}°", k * a, 0, MID) for k in (1, -1) for a in 
 WAY += [(f"on the way: tilt {tilt}°, swing {math.copysign(b, swing):.0f}°", tilt, math.copysign(b, swing), MID) for _, tilt, swing, _ in POSES[4:] for b in range(2, abs(swing), 2)]
 LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89")]
+TIGHT = 1                                                     # mm: closer than this is a fault, as no build is that exact
+CLOSE = [(r"^(Carriage plate|BR J1 screw)", r"^BR rail seat \(far\)", "decision 120")]
+ROLLS = [(r"^Load roller", r"seat screw", "the roller runs over the flush head")]
 REST = []
 
 
@@ -94,9 +97,13 @@ def main():
                 why = {h: clash.I._pair_reason(WAITING, h[0], h[1]) for h in hits}
                 new = [h for h in hits if not why[h]]
                 bad += len(new)
+                rub = {(m, f): (d, clash.I._pair_reason(CLOSE, m, f)) for d, m, f in reversed(gaps) if d < TIGHT and not clash.I._pair_reason(ROLLS, m, f)}
+                bad += sum(not w for _, w in rub.values())
                 print(f"{label}: {n} moving parts, {len(new)} into something, {len(hits) - len(new)} waiting" + ("" if hits or not gaps else f"; closest {gaps[0][0]}mm, {gaps[0][1]} to {gaps[0][2]}"))
                 for h in new + [h for h in hits if why[h]]:
                     print(f"  {h[0]:.50s}  ×  {h[1]:.60s}  {h[2]}mm at {h[3]} — {why[h] or 'NEW'}")
+                for (m, f), (d, w) in rub.items():
+                    print(f"  {m:.50s}  passes  {f:.60s}  at {d}mm — {w or 'NEW'}")
                 for g in gaps[:4]:
                     print(f"    {g[0]:5.1f}mm  {g[1]:.50s}  |  {g[2]:.60s}")
     finally:

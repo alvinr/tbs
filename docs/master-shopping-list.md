@@ -13,8 +13,8 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,614 | $5,327 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,088 | $11,628 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,620 | $5,333 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,091 | $11,631 |
 | 6. Electrical — power, circuits, wiring | $4,942 | $5,529 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,124** | **~$48,443** |
+| **TOTAL (base build + 50-print run)** | **~$39,133** | **~$48,452** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 182 | $7,262–$8,104 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,779–$12,493 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 107 | $6,133–$6,920 |
-| far-walkway | the film-plane wall, up to the far walkway | 83 | $4,915–$5,628 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 107 | $6,136–$6,923 |
+| far-walkway | the film-plane wall, up to the far walkway | 83 | $4,921–$5,634 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **641** | **$39,888–$47,796** |
+| **Total** | | **641** | **$39,897–$47,805** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -390,7 +390,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M4×0.7 × 8 flat-head (90° countersunk) hex-drive screw, 18-8 SS — ACM → frame, rack-back stops, brake seats](https://www.mcmaster.com/92125A188/) (92125A188) | 42 ea | McMaster-Carr | film | far-walkway | $9 |
 | [M4×0.7 threaded rod, 18-8 SS, 300mm (McMaster 90024A221) — lengthened rail-brake spindles (2 × 40mm)](https://www.mcmaster.com/90024A221/) (90024A221) | 1 300mm rod | McMaster-Carr | film | far-walkway | $6 |
 | [McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)](https://www.mcmaster.com/5128A63/) (5128A63) | 2 ea | McMaster-Carr | film | far-walkway | $26 |
-| [M6×1 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A240) — SP1 side boards + film clevis bases](https://www.mcmaster.com/92125A240/) (92125A240) | 24 ea | McMaster-Carr | film, water | right, far-walkway | $8 |
+| [M6×1 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A240) — SP1 side boards, 25-pack](https://www.mcmaster.com/92125A240/) (92125A240) | 24 ea | McMaster-Carr | film, water | right, far-walkway | $17 |
 | [304 stainless rod Ø12mm, 1 ft (McMaster 1272T43) — guide-roller pins (8 × 20.5mm)](https://www.mcmaster.com/1272T43/) (1272T43) | 1 1 ft rod | McMaster-Carr | film | far-walkway | $32 |
 | [M5×0.8 × 25 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A216) — guide bracket → plate → J1 spacer, 50-pack](https://www.mcmaster.com/92125A216/) (92125A216) | 8 ea | McMaster-Carr | film | far-walkway | $8 |
 | [18-8 stainless shim washer 12mm ID × 18mm OD × 0.5mm, 25-pack — under each guide's inner ring](https://www.mcmaster.com/98089A344/) (98089A344) | 1 pk | McMaster-Carr | film | far-walkway | $9 |
@@ -492,7 +492,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 99 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,300–$4,549** |
+| **fasteners-hardware subtotal** | | | | | **$4,309–$4,557** |
 
 ### optics
 
@@ -777,7 +777,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 101 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,215–$9,294 |
-| McMaster-Carr | 292 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,379–$7,497 |
+| McMaster-Carr | 292 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,387–$7,506 |
 | Online Metals | 17 | aluminum, stainless-sheet, steel-structural | $4,871–$5,291 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |

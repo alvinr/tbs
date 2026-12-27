@@ -169,8 +169,8 @@ def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
              # legs cut to FP_CLEVIS_LEG_H with an R end about the bolt hole — clears the X-carriage hanger over the whole envelope
              (f"Rod end clevis U leg (R{FP_CLEVIS_END_R} end)", ("prism", jx - FP_CLEVIS_W / 2, None, None, [(y0 + h, jz + w) for h, w in clevis_leg_profile()], FP_CLEVIS_T, None, C_STEEL, "x")),
              (f"Rod end clevis U leg (R{FP_CLEVIS_END_R} end)", ("prism", jx + gap, None, None, [(y0 + h, jz + w) for h, w in clevis_leg_profile()], FP_CLEVIS_T, None, C_STEEL, "x"))]
-    for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):  # base → gusset: M6×20 flat-head from the image side, nyloc inside the U
-        frame.append(("Rod end clevis screw M6 flat-head (flush)", cyl(jx + dx, ty - FP_ANGLE_T, jz, 3, 20, C_STEEL, "y-@92125A240")))
+    for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):  # base → gusset: M6×25 flat-head from the image side, nyloc inside the U
+        frame.append(("Rod end clevis screw M6 flat-head (flush)", cyl(jx + dx, ty - FP_ANGLE_T, jz, 3, 25, C_STEEL, "y-@92125A242")))
         frame.append(("Rod end clevis nut M6 nyloc", ("hex", jx + dx, y0 + FP_CLEVIS_T, jz, 10, 6, None, "#6A6A72", "y")))
     boot = ("Rod end boot 2435N203 (neoprene)", ("sphere", jx, yc, jz, FP_ROD_END_BOOT_W / 2, None, None, C_BOOT, None))
     return joint, frame, boot

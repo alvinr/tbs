@@ -4544,6 +4544,7 @@ FASTENERS = {
     "92125A284": dict(kind="flat", d=8, L=20, head_d=16, head_h=4.4, key=5),           # M8 × 20, 18-8
     "92125A234": dict(kind="flat", d=6, L=10, head_d=12, head_h=3.3, key=4),           # M6 × 10, 18-8
     "92125A240": dict(kind="flat", d=6, L=20, head_d=12, head_h=3.3, key=4),           # M6 × 20, 18-8
+    "92125A242": dict(kind="flat", d=6, L=25, head_d=12, head_h=3.3, key=4),           # M6 × 25, 18-8
     "93395A354": dict(kind="flat", d=6, L=12, head_d=12, head_h=3.3, key=4),           # M6 × 12, 316
     # nuts
     "90591A181": dict(kind="hex_nut", d=12, af=19, h=10),                              # M12 hex nut, zinc

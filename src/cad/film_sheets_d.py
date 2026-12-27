@@ -193,7 +193,7 @@ def f7():
     a.dv(366, z0, z0 + e, fmt_mm(e), ref=(x1, x0 + b2), right=True)
     a.dh(c.jx - q, c.jx + q, 214, f"{fmt_mm(2 * q)} (±{fmt_mm(q)})", ref=c.jz)
     a.lead(x0 + b2 + 3, z0 + e + 2, 372, 200, f"J5: 2× M6 → 6061 frame\n(per member, ×2 members) · {t.CORNER_PLATE_HOLE_SP}mm pitch\nØ6.5 THRU")
-    a.lead(c.jx + q + 3, c.jz + 2, 372, 262, f"2× Ø6.6 at ±{fmt_mm(q)} —\nclevis-U base screws\n(M6×20 flat-head from the\nimage side, through the\nframe leg; F12)")
+    a.lead(c.jx + q + 3, c.jz + 2, 372, 262, f"2× Ø6.6 at ±{fmt_mm(q)} —\nclevis-U base screws\n(M6×25 flat-head from the\nimage side, through the\nframe leg; F12)")
     b = s.view(480, 128, 40, 250, k, c.ty - 10, z0 - 11, look="left")
     s.title(500, 397, "B — EDGE")
     b.see([G], fasteners=False, mono=True)

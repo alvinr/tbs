@@ -41,7 +41,8 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 hex | M6×20 18-8 91287A137 (38 of 50) | spray saddles 16, shelf hinge both leaves 8, power panel 4, pull handles 8, right beam locks 2 |
 | M6 hex | M6×40 Gr.8.8 zinc 91280A342 (38 of 50) | grating clips 36, left beam locks 2 |
 | M6 pan | M6×25 zinc 92005A430 (16 of 50) | ply-mount joints 12, pinhole-plate mount 4 |
-| M6 FH | M6×20 18-8 92125A240 (24 of 25) | SP1 side boards 16, film clevis bases 8 |
+| M6 FH | M6×20 18-8 92125A240 (16 of 25) | SP1 side boards 16 |
+| M6 FH | M6×25 18-8 92125A242 (8 of 25) | film clevis bases 8 |
 | M6 FH | M6×12 316 93395A354 (32 of 50) | skate axles 16, Z bars 12, lift-out L brackets (tapped) 4 |
 | M6 set | M6×8 flat-tip 18-8 92605A127 (24 of 25) | film way stops 12, X-carriage gibs 8, light-trap stile-plug locks 4 |
 | M6 knob | star knob M6×16 2907T56 | pinhole retaining ring 4, film TR rail brake 1 |

@@ -1694,8 +1694,8 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
     - **B. M6×25 as bought.** No cutting; 1.1mm to a soft boot.
     - **C. Leave it.**
 - **Recommended:** A.
-- **Now:** nothing changed.
-- **OK to use the M6×25 cut to 22mm?**
+- **Your answer:** B, for now: M6×25 as bought.
+- **Now:** built. 92125A242, 8 of a 25-pack at $8.56, stands 4.9mm out of the nut and 1.1mm from the boot at 28° of swing. The [build checkpoints](build-checkpoints.md) say to watch that gap at the first full swing. The side boards keep the M6×20 pack to themselves. $9 more in all.
 
 ### 112. The second grating clip beside the film's tilt slide
 

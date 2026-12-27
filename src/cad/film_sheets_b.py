@@ -128,7 +128,7 @@ def pivot(s):
     v.lead(c.jx + 20, c.hy0 + 4, 254, 188, "hanger (X carriage)")
     v.lead(c.jx + w / 2 + 6, c.jy + 1, 254, 176, "BOLT = TILT axis\n(turns freely)", color=GREEN)
     v.lead(c.jx + w / 2 - 2, y0 + 12, 254, 156, "clevis U: 36mm ring of\n2×2×0.180in 304 tube, one wall\ncut off (89825K87) — Sheet F12;\non the corner gusset → turns\nWITH the frame")
-    v.lead(c.jx + t.FP_CLEVIS_SCREW_X, c.ty - 3, 254, 114, "2× M6×20 flat-head from the\nimage side (flush) + nyloc", color=GOLD)
+    v.lead(c.jx + t.FP_CLEVIS_SCREW_X, c.ty - 3, 254, 114, "2× M6×25 flat-head from the\nimage side (flush) + nyloc", color=GOLD)
     a = t.MAX_SWING_DEG
     plan_of(s, "BL", 300, 92, 46, 50, 1 / 2.4, swing=a)
     s.text(323, 150, f"SWING {a:g}°: ball tips in its\nhousing (cone ±{t.FP_ROD_END_SWIVEL / 2:g}°)", fs=6.2, color=PURPLE, ha="center")
@@ -217,7 +217,7 @@ def rod(s):
     v.lead(c.hy1 - 2, fz + 45, 506, 326, "304 hanger plate — rod end →\nX carriage", **a)
     v.lead(end - 8, c.jz - 2, 506, 284, "½-20 shank through a Ø13 hole\nin the hanger; a jam nut each\nside (Loctite 243)", **a)
     v.lead(c.jy + 6, c.jz - 16, 506, 264, f"ROD END 6960T25 (+ boot) — the\n½in bolt (along X, into the page)\nis the TILT axis; the ball tips\n±{t.FP_ROD_END_SWIVEL / 2:g}° for swing", **a)
-    v.lead(c.ty + D.T + 5, c.jz - 14, 506, 242, "CLEVIS U (2×2 304 tube ring, F12)\non the bracket; 2× M6×20 flat-head\nfrom the image side + nyloc", color=GOLD, **a)
+    v.lead(c.ty + D.T + 5, c.jz - 14, 506, 242, "CLEVIS U (2×2 304 tube ring, F12)\non the bracket; 2× M6×25 flat-head\nfrom the image side + nyloc", color=GOLD, **a)
     v.lead(c.ty + 3, c.jz - 120, 506, 188, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", **a)
     v.lead(c.ty - 1, D.j5(c)[3][1], 506, 212, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame\nmember); tip in a blind relief in\nthe ACM (Sheet F8 D)", color=GOLD, **a)
     return v

@@ -335,7 +335,7 @@ def f12():
         f"1. Cut four {L}mm rings from the 1 ft tube; saw one wall off each (the WELD-SEAM wall) → a U: base {fmt_mm(t)}, inside {fmt_mm(gap)}; cut the legs down to {fmt_mm(LH)} from the base underside.",
         f"2. Drill {fmt_dia(hole)} through both legs in one pass, {fmt_mm(hb)} above the base underside, centered on the {L}mm length. Then radius each leg end R{ER} about the hole "
         f"(pin in the hole, sand round it) and blend the sides tangent — the leg tips clear the X-carriage hanger over the whole tilt × swing range. Drill 2× Ø6.6 in the base at ±{FP_CLEVIS_SCREW_X}mm on its centerline.",
-        "3. Assembly: base on the corner gusset's back (Sheet F7), 2× M6×20 flat-head from the image side through the frame leg + gusset + base, M6 nyloc inside the U. "
+        "3. Assembly: base on the corner gusset's back (Sheet F7), 2× M6×25 flat-head from the image side through the frame leg + gusset + base, M6 nyloc inside the U. "
         "Rod end 6960T25 + boot 2435N203 between the legs on a ½-13 × 2½in bolt (the TILT axis) with a 3/16in (4.8mm) spacer each side of the ball (cut from a ½in-long 0.508in-ID spacer), THIN nylon-insert locknut outside (clearance).",
         f"4. The inside gap ({fmt_mm(gap)}) clears the boot ({fmt_mm(FP_ROD_END_BOOT_W)}); the legs turn with the frame, the rod end rides the X carriage (Sheet E6).",
     ]

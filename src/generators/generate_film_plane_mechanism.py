@@ -1566,7 +1566,7 @@ def _stub_carrier(ax):
     draw_dim_v(ax, -W / 2 - 15, yc, yc + FP_ROD_END_CTR_LEN, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=4.4, font=FONT)
     leader(ax, gap + t / 2, W - 10, 30, 64, f"clevis U: {FP_CLEVIS_LEN}mm ring of\n{fmt_tube(FP_CLEVIS_W, FP_CLEVIS_W, FP_CLEVIS_T, mm=False)} 304 tube, one wall\ncut off (89825K87) — Sheet F12", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, 8, hy0 + FP_HANGER_T + 4, 16, 108, "shank ½-20 through a Ø13 hole;\na jam nut each side", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, -FP_CLEVIS_SCREW_X, -6, -48, -26, "2× M6×20 flat-head from the\nimage side (flush) + nyloc", fs=4.6, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, -FP_CLEVIS_SCREW_X, -6, -48, -26, "2× M6×25 flat-head from the\nimage side (flush) + nyloc", fs=4.6, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.text(-50, 118, "ROD END → CLEVIS + HANGER (plan)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
 
@@ -2021,7 +2021,7 @@ def _corner_side_section(ax):
     leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, lr, fz + 122, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 70, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 15, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member);\ntip in a blind relief in the ACM (Sheet F8 D)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, ty + CORNER_PLATE_T + 4, jz + 14, y0 + 2, jz + 35, "CLEVIS U (2×2 304 tube ring, F12) on the bracket;\n2× M6×20 flat-head from the image side + nyloc", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, ty + CORNER_PLATE_T + 4, jz + 14, y0 + 2, jz + 35, "CLEVIS U (2×2 304 tube ring, F12) on the bracket;\n2× M6×25 flat-head from the image side + nyloc", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.annotate("", xy=(y0 + 4, fz + 125), xytext=(y0 + 34, fz + 125), arrowprops=dict(arrowstyle="-|>", color=DIM, lw=1.2))
     ax.text(y0 + 38, fz + 125, "TO PINHOLE", fontsize=5.2, color=DIM, va="center", **FONT)
     ax.set_title(f"B — SECTION through the TOP-LEFT rod end, {FP_UJ_INSET}mm inside the frame corner (Yd × Z, to scale)\nZ way + carriage ghosted — they sit outboard of this cut", fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
@@ -2461,7 +2461,7 @@ def sheet_f1():
         ("M5 flat-head", "hanger → X carriage notch", "2", "304", "Sheet F6"),
         ("M6 clamping lever", "X / Z slide lock (BL, BR)", "1–2", f"stud cut {fmt_mm(FP_LOCK_STUD_L)}", "Sheet F5"),
         ("½-13 bolt + nyloc", "rod end → clevis (tilt axis)", "1", "Gr 5 / 18-8", "Sheet F12"),
-        ("M6×20 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
+        ("M6×25 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
         ("M6×8 set screw, flat tip", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
         (f"M6×{FP_GIB_SCREW_L} set screw, flat tip", "X-carriage gib adjusters", f"{FP_GIB_SCREW_N}", "18-8", "Sheet F5"),
         ("M12×75, sleeve, 2 shims", "right wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
@@ -3365,7 +3365,7 @@ def sheet_f7():
         axA.plot([hx, hx], [hy, band[hx]], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
         axA.plot([hx, band[hy]], [hy, hy], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
     leader(axA, b2, edge, L - 15, -10, f"J5: 2× M6 → 6061 frame\n(per member, ×2 members) · {sp}mm pitch", ha="left", fs=5.5, color=C_FRAME, font=FONT, bbox=LBL_BG)
-    leader(axA, ux + FP_CLEVIS_SCREW_X + 3, uz + 3, 45, 62, f"2× Ø6.6 at ±{FP_CLEVIS_SCREW_X}mm —\nclevis-U base screws\n(M6×20 flat-head from the\nimage side, through the\nframe leg; F12)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
+    leader(axA, ux + FP_CLEVIS_SCREW_X + 3, uz + 3, 45, 62, f"2× Ø6.6 at ±{FP_CLEVIS_SCREW_X}mm —\nclevis-U base screws\n(M6×25 flat-head from the\nimage side, through the\nframe leg; F12)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
     axA.text(-68, L + 40, "A — FLAT L-GUSSET  (laser/waterjet cut, ¼in 304 plate; datum = frame corner, dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
@@ -3985,14 +3985,14 @@ def sheet_f12():
         draw_dim_v(ax, -10, 0, L / 2, fmt_mm(L / 2), fs=5.0, font=FONT)
         draw_dim_v(ax, W + 10, 0, L, fmt_mm(L), fs=5.4, font=FONT, right=True)
         draw_dim_h(ax, 0, W, -26, fmt_stock(W), fs=5.4, font=FONT, above=False)
-        leader(ax, W / 2 + FP_CLEVIS_SCREW_X , L / 2 + 3, W * 0.3, L + 10, "2× Ø6.6 — M6×20 flat-head from the image\nside (csk in the frame leg), nyloc inside the U", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, W / 2 + FP_CLEVIS_SCREW_X , L / 2 + 3, W * 0.3, L + 10, "2× Ø6.6 — M6×25 flat-head from the image\nside (csk in the frame leg), nyloc inside the U", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     notes = [
         f"CORNER CLEVIS U — 4 OFF (one per corner) · 304/304L square tube {fmt_tube(FP_CLEVIS_W, FP_CLEVIS_W, FP_CLEVIS_T)} (McMaster 89825K87):",
         f"1. Cut four {L}mm rings from the 1 ft tube; saw one wall off each (the WELD-SEAM wall) → a U: base {fmt_mm(t)}, inside {fmt_mm(gap)}; cut the legs down to {fmt_mm(LH)} from the base underside.",
         f"2. Drill {fmt_dia(hole)} through both legs in one pass, {fmt_mm(hb)} above the base underside, centred on the {L}mm length. Then radius each leg end R{ER} about the hole "
         f"(pin in the hole, sand round it) and blend the sides tangent — the leg tips clear the X-carriage hanger over the whole tilt × swing range. Drill 2× Ø6.6 in the base at ±{FP_CLEVIS_SCREW_X}mm on its centreline.",
-        "3. Assembly: base on the corner gusset's back (Sheet F7), 2× M6×20 flat-head from the image side through the frame leg + gusset + base, M6 nyloc inside the U. "
+        "3. Assembly: base on the corner gusset's back (Sheet F7), 2× M6×25 flat-head from the image side through the frame leg + gusset + base, M6 nyloc inside the U. "
         "Rod end 6960T25 + boot 2435N203 between the legs on a ½-13 × 2½in bolt (the TILT axis) with a 3/16in (4.8mm) spacer each side of the ball (cut from a ½in-long 0.508in-ID spacer), THIN nylon-insert locknut outside (clearance).",
         f"4. The inside gap ({fmt_mm(gap)}) clears the boot ({fmt_mm(FP_ROD_END_BOOT_W)}); the legs turn with the frame, the rod end rides the X carriage (Sheet E6).",
     ]

@@ -53,7 +53,6 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("PROUD", r"^Clip block screw", "", "from the back of the board into a pipe clip's ply block, which water_clips_def draws"),
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
-    ("SHORT", r"^.. clevis screw", "", "decision 111: M6×20 ends level with the top of its nut"),
     ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
 ]
 

@@ -483,7 +483,7 @@ def rod_end(c, P, J):
     add(fg + "gusset", f"Corner gusset ({c.tag})", across("y", [(c.fcx + s * a, c.fz + c.sz * b) for a, b in leg], c.ty, T), "stainless", "corner-l-plate", SS)
     level, side = members(c)
     for q in (-1, 1):
-        J.append(Joint(f"{c.tag} clevis screw", "92125A240", "fp-clevis-screw", (x + q * t.FP_CLEVIS_SCREW_X, c.ty - LT, z), (0, 1, 0), [level if q * s > 0 else side, fg + "gusset", fg + "clevis"],
+        J.append(Joint(f"{c.tag} clevis screw", "92125A242", "fp-clevis-screw", (x + q * t.FP_CLEVIS_SCREW_X, c.ty - LT, z), (0, 1, 0), [level if q * s > 0 else side, fg + "gusset", fg + "clevis"],
                        LT + T + t.FP_CLEVIS_T, back=("93625A250",), hole=6.6))
     for n, (a, b, _) in enumerate(j5(c)):
         add(fg + f"press-nut-{n}", "Press-fit nut M6", cyl("y", a, c.ty - LT, b, PRESS_D / 2, LT), "stainless", "fp-j5-nut", DARK, make="bought")

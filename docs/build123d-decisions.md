@@ -147,7 +147,7 @@ Each has a before/after picture; the path is under *Details*.
 | 116 | The two brush holders at the drum's opening edges can't take a second rivet row: their outer flange hangs over the opening, with no shell behind it | Move them 16.5mm in from the edge, as already drawn on the other branch, and rivet both flanges there. The two middle holders already have both rows |"yes - 116, option for the extra rivets": option A (2026-12-27) |
 | 117 | With real points on the screws, 11 of them stop less than 1mm from the far side of the wood: 2 on the cable riser (0.45mm) and 9 in the pipe-clip blocks on the filter skid (0.85mm) | A shorter screw we already buy for the 2 on the riser. Leave the 9 in the blocks as they are | Shorter screws are ok |
 | 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | Make all three fixes |
-| 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4⅜ × ⅜in tube for the hub, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $80 to $380 more, an estimate | will be dependant if we can source a suitable component; give me the spec of what you need, and the current spec and supplier |
+| 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4½ × ¼in tube for the hub with a ring welded in each end, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $100 to $330 more, an estimate | will be dependant if we can source a suitable component; give me the spec of what you need, and the current spec and supplier |
 | 120 | The film's bottom right carriage plate has no room past the rail's far seat. It rubs whenever the film is racked fully back, and at four of the tilt and swing limits | Make the seat 8mm narrower on that side: a 7.8mm gap. No travel lost, no cost | |
 | 121 | Corridor pipes: four side steps of 34 to 50mm are too short for two real elbows, and there is no room to move the pipes apart | One 45° and one 90° elbow in three of them; the recycled water's riser goes straight up from its valve, with no step | |
 | 122 | Filter board: four short straights of 23 to 57mm have no room for two real elbows | A 45° and a 90° elbow behind SV-01; two steps go away, because the long pipe before or after them runs slightly out of square; SV-01 slides 10mm along the board, toward the totes | |
@@ -1948,10 +1948,11 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 | | Tube | Gap to the post, all round | Wall in the middle / at the bushings | Weight | Stress at 3.0kN·m, middle / ends | Material, 74in | Work |
 |---|---|---|---|---|---|---|---|
 | Today | 4½ × ½in, turned to Ø112 | none | 11.6 / 8.5mm | 52kg | 36 / 45MPa | about $480 | turn the outside, bore the ends |
-| **A** | **4⅜ × ⅜in, outside as bought (Ø111.1)** | **1.3 to 1.6mm, if both tubes are straight** | **9.5 / 8.1mm** | **44kg** | **42 / 48MPa** | **$450 to $555** | **bore the ends only** |
+| A | 4⅜ × ⅜in, outside as bought (Ø111.1) | 1.3 to 1.6mm, if both tubes are straight | 9.5 / 8.1mm | 45kg | 42 / 48MPa | $450 to $555 | bore the ends only |
 | B | today's tube, bored to Ø92 right through | 1.55mm | 10 / 8.5mm | 46kg | 40 / 45MPa | about $480 | the same, and 1,670mm of deep boring: $300 to $600 more, my guess |
-| C | 4½ × ¼in with a ring welded in each end, bored after | 6.4mm | 6.4 / 9.7mm | 33kg | 54 / 39MPa | about $285, and the rings | make, weld and bore two rings: $150 to $250, my guess |
+| **C** | **4½ × ¼in with a ring welded in each end, bored after** | **6.1 to 6.4mm** | **6.4 / 9.6mm** | **33kg** | **54 / 39MPa** | **$260 to $285, and $69 for the rings** | **make, weld and bore two rings: $150 to $250, my guess** |
 
+- C's figures are worked out below, under "Option C in full".
 - Prices: Speedy Metals sells a 60in cut of [4½ × ½in for $391.55, 4½ × ⅜in for $341.82 and 4½ × ¼in for $228.27](https://www.speedymetals.com/p-3573-4-12-od-x-375-wall-dom-steel-tube.aspx); the table scales them to 74in. For the 4⅜ × ⅜in tube I found one price, [$89.66 for 12in](https://rivercityspecialtytubeco.com/products/4-375-od-x-375-wall-x-3-625-id-dom-steel-tube-astm-a513-type-5); [Team Tube](https://teamtubellc.com/en/products/dom-tubing) lists the size too. A full-length price needs a quote. Today's estimate of $250 to $420 is too low even for today's tube.
 - **Strength:** every option is far below the tube's yield, about 480MPa. The three hinge brackets keep their 6mm welds, which carry only about 2MPa. The wall under them is thick enough in A and B. In C it is about as thick as the weld, so it would pull out of round more.
 - A 4½ × ⅜in tube does not work: its bore (95.25mm) is already larger than the bushing's seat.
@@ -1974,7 +1975,38 @@ What to look for: DOM steel tube, ASTM A513 type 5, 4⅜in outside × ⅜in wall
 - **4½ × 7/16in** works: the same 3.625in bore, 9.6mm of wall at the bushings, 53kg. One search found nobody who stocks it.
 - **Turning a 4½in tube down** to Ø112 is fine, but it only gains 1.2mm of room. The three hinge brackets are cut to the tube that arrives: 68mm long at 4½in, 69mm today.
 - **Don't take** 4½ × ½in or 4¼ × ⅜in (3.5in bore), unless bored to about 93mm right through, or 4½ × ⅜in, unless rings are welded in its ends.
-- **If no straight tube can be had:** option C. Its gap of 6mm a side takes any tube within the standard.
+- **Without a straight tube:** option C. Its gap of 6mm a side takes a tube at the standard's limit.
+
+**Option C in full (recommended)**
+
+- **Tube:** Speedy Metals 3572, [4½in outside × 4.000in inside, ¼in wall DOM](https://www.speedymetals.com/pc-3572-8242-4-12-od-x-250-wall-dom-steel-tube.aspx), cut 74in. The page says it "generally conforms to ASTM A513 Type 5", so it comes without a certificate.
+- **Rings:** two, 110mm long, from one 12in piece of [4in × ¼in wall DOM, $69.17](https://www.speedymetals.com/p-3583-4-od-x-250-wall-dom-steel-tube.aspx). The stock is 4.000 to 4.011in outside and the hub's bore 3.987 to 4.000in, so the rings don't go in as bought. Turn each to 0.1mm under the bore it goes in, about Ø101.2mm.
+- **Ring welds:** the outer end sits flush with the tube's end, in a 5mm bevel, with a groove weld all round that is then faced flat. The inner end is 110mm down the tube, where no torch reaches. It gets four plug welds from outside, through Ø12 holes 98mm from the tube's end and at 45° to the brackets.
+- **Wall at the bushings after boring to Ø95:** 9.6mm: 6.35mm of tube and 3.1mm of ring. The ring's own bore starts at 88.6 to 88.9mm, so it cleans up all round with 3mm a side.
+- **Order of work:** rings in; brackets on; measure the bow and press it straight if needed; bore both seats and face both ends in one set-up, with a bar right through the tube; press the bushings in and try the hub on the post; weld the brackets to the leaf last, with the post through the hub.
+- **How far the bracket welds pull:** all six are on one side, so they bow the tube toward the leaf. My estimate is about 3mm with 6mm fillets and 1.4mm with 4mm. **So make them 4mm.** They then carry about 3MPa. 3mm is the usual least for plate this thick (from memory of AWS D1.1, not looked up). The upper bracket sits over a ring. The middle and lower ones sit on bare tube, which may go a few tenths out of round there. That does no harm with 6mm of gap.
+
+| Gap in the middle, a side | C, mm | A, mm |
+|---|---|---|
+| Tube at the small end and post at the large end of their tolerances | 6.1 | 1.3 |
+| Less room to run and bending under load | 0.3 | 0.3 |
+| Less hub and post both bowed to the standard's limit, read in proportion to length | 3.0 | 3.0 |
+| **Left for the pull of the welds** | **2.8** | **−2.0** |
+| Left if both are bowed twice that, my worst reading | 0.0 | −4.7 |
+
+- **So C also needs one measurement,** but an easy one: hub no more than 2.5mm out after welding, post no more than 3mm. At my worst reading of the standard the bows alone would use the whole gap.
+- **Room outside, through the whole swing (0 to 56°):** 7.6mm to the left rail's wall bolts, 7.7mm to its stub seat and 8.7mm to the stub, with the tube at the top of its tolerance. The hub is round, so turning doesn't change it. Nothing new touches in the clash check or in the film's 39 end positions.
+
+| | A: 4⅜ × ⅜in | C: 4½ × ¼in with rings |
+|---|---|---|
+| Weight | 45kg | 33kg |
+| Stress at 3.0kN·m: middle / bushings | 42 / 48MPa | 54 / 39MPa; about 63MPa if a plug hole sat on the bending side |
+| Tube | $450 to $555, scaled from one 12in price | $260 to $285, scaled from the 60in price |
+| Rings | none | $69 for the stock; $150 to $250 to make and weld in (a guess) |
+| Getting it straight | $50 to $200 (a guess), or pay for a straight tube | likely none |
+| Total | $500 to $755 | $480 to $605 |
+
+- **C or A?** C. It weighs less, costs about the same or less, and its size is listed for sale. The welds alone could pull A further than its whole gap. A's one advantage, nothing welded inside, doesn't make up for that. C's weak point is the ring work, which needs a shop that can bore both ends of a 1.9m tube in line. A needs the same shop.
 
 **Post options**
 
@@ -1996,12 +2028,12 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Fine:** the drum's stub shafts in their ball bearings, the guide rollers' bearings, the tilt bolts in the rod ends, the cam latches, the piano hinge, the brake stack, the lift-out dowels, the spray wheels, the film's Z slides, guide and keeper rollers under the rail's flange, and the leaf's free edge past the fixed box.
 - **Now a check:** `fit_check.py` fails on any round pair with no gap unless its reason is listed, and on any moving pair outside its limits. These three faults are listed as waiting for this answer.
 
-- **Recommended:** hub A if a straight tube can be had, otherwise C; sleeves on the post, the hub 2.5mm higher, the rollers bored Ø10.5 +0.1/0, and the X slots milled to their pads. Cost over today's list: about $30 to $305 for the tube, $50 to $78 for the strip; no turning of the outside. All estimates until quoted.
+- **Recommended:** hub C with 4mm bracket welds, sleeves on the post, the hub 2.5mm higher, the rollers bored Ø10.5 +0.1/0, and the X slots milled to their pads. Cost over today's list: about $50 to $250 for the hub, $50 to $78 for the strip; no turning of the outside. All estimates until quoted.
 - **Changes if yes:** Hinged Panel Sheets 10 and 14, the film skate and slide sheets, the report, the parts list and costs, the weight table.
-- **Not checked:** the straightness of the post's tube as bought, the full-length tube price, and how much the hub pulls out of round when the brackets are welded. Bore the ends after that welding.
+- **Not checked:** the straightness of the post's tube as bought, the full-length tube price, and how much the hub pulls out of round when the brackets are welded. The pull of the welds and the ring labor are my estimates.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/119-pivot-hub.png`
 - **Now:** waiting for a tube that can be bought (answered 2026-12-27). Nothing changed in the design.
-- **OK to use hub A with the sleeves?** Depends on the tube.
+- **OK to use hub C with the sleeves?**
 - **OK to bore the film rollers Ø10.5 and mill the X slots to their measured pads?**
 
 ### 120. The bottom right carriage plate rubs on the far rail seat

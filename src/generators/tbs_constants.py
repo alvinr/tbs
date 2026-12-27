@@ -1417,14 +1417,17 @@ EVAP_STOW_Z    = 160     # sits on raised grating surface (WALKWAY_H 140 + 20mm 
 # above the battery bank — short DC run to the battery, GFCI AC out to the
 # external power panel.  See electrical-report.md §AC isolation & safety.
 # Victron Phoenix 12/375 120V VE.Direct GFCI (PIN123750510; eng-specs/Inverter-VE.Direct-12V-24V-48V-375VA-120V-GFCI.pdf):
-# 181.3mm over the mounting feet (166 body) × 259.9mm long incl. the DC terminals × 84.4mm deep. Stands beside the battery
+# 181.3mm over the mounting feet (166 body) × 259.9mm long × 84.4mm deep; the DC terminals stand past that. Stands beside the battery
 # stack, against the EP column's right lip, terminals UP (the processing tray is below).
-INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever plate + M12 bolt (top Z200); top (terminals) Z465
+INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever plate + M12 bolt (top Z200); top Z465, the terminals above it
 INVERTER_W   = 181.3   # width along X (mm), over the feet
-INVERTER_H   = 259.9   # height (mm), incl. the DC terminals at the top
+INVERTER_H   = 259.9   # height (mm), without the DC terminals on top
 INVERTER_D   = 84.4    # protrusion from the backboard (Yd, mm)
 EP_FACE_YD   = 18      # EP backboard front face: the 18mm board sits on the wall's inner flats (Yd 0); every board-mounted depth counts from here
 INVERTER_X   = math.floor(1829 + 400 - 6 - INVERTER_W)   # 2041 — left edge X (mm): against the EP column's right lip (EP_X + EP_COL_W − 6 − W), down to whole mm (EP_X/EP_COL_W defined below; asserted there)
+# Its two battery terminals, terminals up and seen from the room: near the right-hand (low-X) edge, − outside, + inside. Scaled off Victron's drawing.
+INV_TERM_DX = {"-": 43.4, "+": 55.5}   # center from the INVERTER_X edge
+INV_TERM_W, INV_TERM_YD, INV_TERM_UP = 12.1, (9, 50), 11.7   # each one's width · near and far face off the backboard · height past the case
 
 # Circuit E power — the Hessaire MC18MT draws 82W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift
@@ -1567,7 +1570,6 @@ CONTACTOR_X  = EP_X + 150                  # contactor left edge X
 SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H = 105, 60, 190   # Victron Blue Smart IP65 12/15 (eng-specs/Folder-A5-Blue-Smart-IP65-Charger-120V…pdf): 60 × 105 × 190mm
 SHORE_CHG_X, SHORE_CHG_Z = EP_X + 6, BA_STACK_TOP + 14 + BA_POST_CLR   # over the stack, 50mm above pack 2's posts
 assert EP_X + 6 <= BA_X and BA_X + BA_W < INVERTER_X and INVERTER_X + INVERTER_W <= EP_X + EP_COL_W - 6, "stack + inverter must sit between the EP side lips"
-EP_NEG_LANE_X = EP_X + EP_COL_W - 29       # the inverter − lead's drop, at the column's right edge
 EP_DISC_Z    = 1080                        # fascia switch row Z — main · PV · Cct-E · pumps in start-up order, chest height
 PV_DISC_Z    = EP_DISC_Z - 35               # PV array-disconnect mount Z (its body is centred at PV_DISC_Z + 35 = the row)
 EP_CTRL_FACE_YD = EP_FACE_YD + 100         # 118 — EP access-panel (fascia) front face Yd: the E-stop + switches mount here (wired from behind)

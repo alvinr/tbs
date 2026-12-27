@@ -128,6 +128,12 @@ def block(w, d, h, color):
     return lambda: [("", K.box(0, 0, 0, w, d, h), color)]
 
 
+def inverter():
+    """The cooler's inverter, terminals up. Origin: lower left corner of its back."""
+    return block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")() + [
+        (f" battery terminal ({p})", K.box(dx - t.INV_TERM_W / 2, t.INV_TERM_YD[0], t.INVERTER_H, t.INV_TERM_W, t.INV_TERM_YD[1] - t.INV_TERM_YD[0], t.INV_TERM_UP), "#2A2A2A") for p, dx in t.INV_TERM_DX.items()]
+
+
 def relay():
     """Two relays in their sockets, side by side: the block, and the mounting tab of each that rises past its top. Origin: lower left corner of
     the back; the tabs stand off it on their packers."""
@@ -239,4 +245,4 @@ bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "dc-lu
                  "ml-rbs-contactor": contactor, "mrbf-200a": post_fuse, "relay-12v-iso": relay, "estop-internal": estop, "estop-external": estop, "cable-grommets": gland, "pv-busbar-2314": solar_busbar,
                  "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
                  "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch, "fan-switches": fan_switches, "fan-converter": converter, "fan-fuse-holder": inline_holder,
-                 "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "mppt-wirebox": block(t.MPPT_COVER[0], t.MPPT_COVER[2], t.MPPT_COVER[1], "#2A2A2E"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")}
+                 "mppt-100-50": block(t.MPPT_W, t.MPPT_D, t.MPPT_H, "#3A5BA0"), "mppt-wirebox": block(t.MPPT_COVER[0], t.MPPT_COVER[2], t.MPPT_COVER[1], "#2A2A2E"), "shore-charger": block(t.SHORE_CHG_W, t.SHORE_CHG_D, t.SHORE_CHG_H, "#2E7D5A"), "cooler-inverter": inverter}

@@ -1983,7 +1983,7 @@ def draw_sheet5():
     ax.add_patch(R((MPPT_PLATE[0] + ox, MPPT_PLATE[1]), *MPPT_PLATE[2:], fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=3.9))
     ax.add_patch(R((15, mz), MPPT_W, MPPT_H, fc="#3A5BA0", ec=C_OUT, lw=1.1, zorder=4))
     ax.add_patch(R((MPPT_XC - MPPT_COVER[0] / 2 + ox, mz - MPPT_COVER[1]), MPPT_COVER[0], MPPT_COVER[1], fc="#2A2A2E", ec=C_OUT, lw=0.8, zorder=4))
-    ax.text(15 + MPPT_W / 2 + 50, mz + MPPT_H / 2, "MPPT\n100/50\n(display)",   # off the C1 riser that crosses its face
+    ax.text(15 + MPPT_W / 2 + 50, mz + MPPT_H / 2, "MPPT\n100/50",   # off the C1 riser that crosses its face
             ha="center", va="center", fontsize=5.4, fontweight="bold", color="white", zorder=5)
     ax.text(next(q[0] for q in em.wire_points("PV + in")[::-1] if q[2] > top5) + ox, top5 + 8, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
 

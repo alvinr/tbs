@@ -131,12 +131,11 @@ def labels(v, big):
         for n, dx, what in ((1, t.EP_MAIN_DX, "MAIN DISC."), (2, t.PV_DISC_DX, "PV DISC."), (3, em.INV_DISC_CX - X, "CCT E"), (4, em.MSW_X - X, "PUMPS")):
             v.text(X + dx, t.EP_DISC_Z + 47, str(n), fs=8.4, bold=True, bg=True)
             v.text(X + dx, t.EP_DISC_Z - 45, what, fs=6.4, bold=True, color=RED, bg=True)
-    v.text(t.MPPT_XC, t.MPPT_Z + t.MPPT_H / 2, "MPPT 100/50\n(display)", bold=True, bg=True, fs=6.4)
+    v.text(t.MPPT_XC, t.MPPT_Z + t.MPPT_H / 2, "MPPT 100/50", bold=True, bg=True, fs=6.4)
     if not big:
         v.text(t.FAN_SW_AT[0], t.FAN_SW_AT[1] - 45, "FAN A · FAN B", bold=True, bg=True, fs=5)
         for x, z, q in ((t.BA_X + t.BA_PACK_W / 2, t.BA_H_LO + 170, "BAT 1"), (t.BA_X + t.BA_PACK_W / 2, t.BA_STACK_Z2 + 165, "BAT 2\n(opt.)"),
                         (t.INVERTER_X + t.INVERTER_W / 2, t.INVERTER_Z + 110, "INVERTER\n12→120V\n(terminals up)"), (t.CONTACTOR_X + t.CONTACTOR_W / 2, t.EP_POST_Z + 66, "CONT."),
-                        (t.SHORE_CHG_X + 48, t.SHORE_CHG_Z + 140, "SHORE\nCHARGER"),
                         (t.EP_X + 24, t.AC_CHARGER_AT[1], "120V\nOUT"), (t.EP_X + t.EP_COL_W - 41, t.AC_INVERTER_AT[1] + 38, "120V\nIN")):
             v.text(x, z, q, fs=6, bold=True, bg=True)
         for x, z, r in [(*q, t.M5_WASHER_OD / 2) for q in t.INV_SCREWS] + [(*q, t.SMS14_HEAD_D / 2) for q in t.MPPT_SCREWS]:
@@ -169,6 +168,7 @@ def sheet5():
         (D.X1 - D.T18 / 2, t.EP_FASCIA_SCREW_Z[0], "fascia screws, #8 × 2in:\n2 here, 2 through the\nsplash wall", GREY),
         (2200, 668, "Cct E − return,\n8 AWG", "#127A66"),
         (*t.INV_SCREWS[3], "#6 × 5/8in screw +\nM5 washer, each foot", GREY)], ha="right", fs=6)
+    v.lead(t.SHORE_CHG_X + 30, 838, x + 80, y + (838 - D.Z0 + 14) * k, "shore\ncharger", color=GREY, fs=6)
     v.dv(x - 45, D.Z0, t.EP_LIP_TOP_R, fmt_mm(t.EP_LIP_TOP_R - D.Z0), ref=D.X1)
     v.dh(D.X0, D.X1, y - 13, f"{fmt_mm(D.X1 - D.X0)} BACKBOARD", ref=D.Z0, above=False)
     v.dh(t.EP_X, t.EP_X + t.EP_COL_W, y - 6, f"{fmt_mm(t.EP_COL_W)}", ref=D.Z0, above=False)
@@ -181,7 +181,7 @@ def sheet5():
     w.cut(cx, fasteners=False)
     w.dh(0, D.FACE, y - 6, fmt_mm(D.FACE), ref=D.Z0, above=False)
     w.dh(0, em.EP_SPLASH_D, y - 13, f"{fmt_mm(em.EP_SPLASH_D)} splash lip", ref=D.Z0, above=False)
-    r = xs + 46
+    r = xs + 49
     WS.column(w, r, [
         (D.FACE + 20, t.FAN_CONV_Z + 60, "fan converter\nB beyond", GREY),
         (D.FACE - 6, t.FAN_XM_Z0 + 20, "fan converter\ncross-member", PLYC),

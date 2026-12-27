@@ -11,13 +11,13 @@ from tbs_constants import (WALKWAY_BRACKET_H, WALKWAY_BRACKET_PLATE_W, WALKWAY_B
                            BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_Z, BA_TERM_INSET, BA_X, BUSBAR_DZ, BUSBAR_L, BUSBAR_NEG_DX, BUSBAR_NEG_STUDS, BUSBAR_POS_DX, BUSBAR_POS_SPACER,
                            BUSBAR_POS_STUD_INSET, BUSBAR_W, CABLE_2_0_R, CABLE_8AWG_R, CCTE_DISC_DX, CEIL_TRUNK_SCREW_SP, CEIL_TRUNK_YD0, CONTACTOR_W, CONTACTOR_X, CONTACTOR_YD,
                            CONTAINER_CORR_PITCH, CONTAINER_FLAT_X, CORD_GRIP_D, CORD_GRIP_L, CPANEL_SHIRT_Z1, CPANEL_W, CPANEL_X, CPANEL_YD, C_CCT_C1, C_CCT_C2, C_HGT, C_LEN,
-                           DUCT_DEPTH, EP_COL_W, EP_CTRL_FACE_YD, EP_DISC_Z, EP_ESTOP_DX, EP_ESTOP_Z, EP_FACE_YD, EP_H_HI, EP_H_LO, EP_MAIN_DX, EP_NEG_LANE_X, EP_PLY_MARGIN,
+                           DUCT_DEPTH, EP_COL_W, EP_CTRL_FACE_YD, EP_DISC_Z, EP_ESTOP_DX, EP_ESTOP_Z, EP_FACE_YD, EP_H_HI, EP_H_LO, EP_MAIN_DX, EP_PLY_MARGIN,
                            EP_POST_Z, EP_RISER_JOG_Z, EP_RISER_W, EP_RISER_X, EP_RISER_Z1, EP_X, EP_XM_CLIP_Z, EQPANEL_T, ESTOP_BODY_D, EVAP_D, EVAP_DUCT_X, EVAP_H, EVAP_W,
                            FAN_ADAPTER_T, FAN_A_H, FAN_A_YD, FAN_BODY_D, FAN_B_DUCT_DEPTH, FAN_B_H, FAN_B_YD, FAN_CONV_H, FAN_CONV_HOLE_H, FAN_CONV_HOLE_W, FAN_CONV_TERM,
                            FAN_CONV_TERM_YD, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_FRAME_H, FAN_FRAME_W, FAN_HOLD_AT, FAN_HOLD_L, FAN_SW_AT, FAN_SW_WINDOW_H, FAN_SW_WINDOW_W,
                            FAN_WALL_LEG_T, FAN_XM_CLIP_Z, FAN_XM_Z0, FUSE4_HOLES, FUSE4_HOLE_IN, FUSE4_L, FUSE4_SCREW_IN, FUSE4_SCREW_X, FUSE4_SCREW_YD, FUSE4_STUD, FUSE4_STUD_YD,
                            FUSEBLK_D, FUSEBLK_H, FUSEBLK_NEG_STUD, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SCREW_IN, FUSEBLK_SLOT,
-                           FUSEBLK_SLOT_X, FUSEBLK_W, IBC_COL_X, INVERTER_D, INVERTER_H, INVERTER_W, INVERTER_X, INVERTER_Z, IP65_ENCL_H, IP65_ENCL_W, IP65_ENCL_X, IP65_ENCL_Z0,
+                           FUSEBLK_SLOT_X, FUSEBLK_W, IBC_COL_X, INVERTER_D, INVERTER_H, INV_TERM_DX, INV_TERM_UP, INV_TERM_YD, INVERTER_W, INVERTER_X, INVERTER_Z, IP65_ENCL_H, IP65_ENCL_W, IP65_ENCL_X, IP65_ENCL_Z0,
                            IP65_PLATE_YD, LED_CH_H, M6006_HOLE_D, M6006_STUD_DX, M6006_STUD_YD, MPPT_PLATE_T, MPPT_TERM_DX, MPPT_TERM_YD, MPPT_XC, MPPT_XM_Z0, MPPT_Z, MRBF_L,
                            MRBF_POST_IN, MRBF_STUD_IN, MSW_BOX_D, MSW_BOX_H, MSW_BOX_W, MSW_BOX_ZC, MSW_DX, OUTLET_FACE, OUTLET_GASKET, OUTLET_STRAP_T, PANEL_FAN_PLY_T as
                            FAN_B_BAND_T, PP_DUPLEX, PP_ESTOP_XY, PP_MC4_VF, PP_MC4_XS, PP_MC4_ZS, PP_PV_BUS, PULL_SW_X, PULL_SW_YD, PUMP_CABLE_OD, PV_BUS_PITCH, PV_BUS_TERM,
@@ -256,7 +256,7 @@ INV_FUSE_X0 = INV_FUSE_XC - ANL_BLK_W / 2
 INV_FUSE_Z0 = EP_FASCIA_Z0 - 16 - ANL_BLK_L           # 16mm under the fascia
 INV_FUSE_STUD_Z = [INV_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (-1, 1)]   # bottom (to the 6006), top (busbar in)
 INV_STUD_YD = EP_FACE_YD + ANL_BLK_H + 8                           # just proud of the 5005 studs
-INV_POS_X, INV_NEG_X = INVERTER_X + 120.3, EP_NEG_LANE_X   # inverter + terminal X · the − lead's drop
+INV_TERM_AT = {p: (INVERTER_X + dx, EP_FACE_YD + sum(INV_TERM_YD) / 2, INVERTER_Z + INVERTER_H + INV_TERM_UP - 10) for p, dx in INV_TERM_DX.items()}   # each lead's ferrule ends 10mm down in its clamp
 _DISC_X = EP_X + EP_MAIN_DX                # main disconnect center X (1st in the switch row)
 _PVX = PV_DISC_X                          # PV-disconnect box center X
 
@@ -393,8 +393,8 @@ def _ep_wires():
         "bond": ("Bonding wire (4 AWG, (-) busbar -> container wall)", _on_bar("-", 3, 5), BOND_FOOT, 5, "#4C8C2B"),
         "inverter +": ("Cct E + feed (8 AWG, (+) busbar -> 5005 40A)", _on_bar("+", 0, e, LUG_UP), inv(1), e, CCT["E"][0]),
         "inverter link": ("Cct E + link (8 AWG, 5005 -> 6006)", inv(0), sw(INV_DISC_TERM_X[0]), e, CCT["E"][0]),
-        "inverter out": ("Cct E + feed (8 AWG, 6006 -> inverter +)", sw(INV_DISC_TERM_X[1]), (INV_POS_X, EP_FACE_YD + 60, INVERTER_Z + INVERTER_H), e, CCT["E"][0]),
-        "inverter -": ("Cct E - return (8 AWG, (-) busbar -> inverter -)", _on_bar("-", 1, e), (INV_NEG_X, EP_FACE_YD + 48, INVERTER_Z + INVERTER_H), e, C_BLACK),
+        "inverter out": ("Cct E + feed (8 AWG, 6006 -> inverter +)", sw(INV_DISC_TERM_X[1]), INV_TERM_AT["+"], e, CCT["E"][0]),
+        "inverter -": ("Cct E - return (8 AWG, (-) busbar -> inverter -)", _on_bar("-", 1, e), INV_TERM_AT["-"], e, C_BLACK),
         "control": ("Contactor control wires (contactor -> 5045)", CONTACTOR_TAIL, fuse4_screw("contactor"), ESTOP_LINE_R, "#6B7280"),
         "coil ground": ("Contactor coil ground (control wires -> 5026 neg bus)", VIA["control"][-1], neg_screw(*COIL_GND_SCREW), WIRE_12AWG_R, C_BLACK),
         "estop trip": ("E-stop trip line (5045 2A fuse + contactor -> interior E-stop)", fuse4_screw("estop"),
@@ -432,7 +432,7 @@ EP_CLIPS = (("A out", (2068, 124.5, 1675), "z"), ("B out", (2044, 124.5, 1675), 
             ("estop trip", (2020.3, 29.5, 830), "z"), ("shore +", (1955, 48, 921), "x"), ("coil ground", (2036, 39.5, 860), "z"), ("coil ground", (1990, 39.5, 1124), "x"), ("charge +", (1924, 90, 1122.5), "x"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
             ("PV + in", (1735, 32, 1864), "x"), ("PV + in", (1900, 32, 1864), "x"), ("PV + in", (2150, 56, 1908), "x"), ("PV + in", (2210, 56, 1520), "z"), ("PV + in", (2160, 40, 1133), "x"),
             ("PV + out", (1955, 47, 1010), "x"), ("PV + out", (1857, 47, 1290), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 24, 1045), "z"),
-            ("inverter -", (2200, 24, 660), "z"), ("inverter out", (2148.7, 27.5, 850), "z"))
+            ("inverter -", (2200, 24, 660), "z"), ("inverter out", (2148.7, 27.5, 850), "z"), ("inverter out", (2148.7, 27.5, 672), "z"))
 
 
 def on_lip(key, c, axis):

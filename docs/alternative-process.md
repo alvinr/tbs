@@ -701,7 +701,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
 - [ ] A5.2.5 — Switch OFF the **safelight** (circuit D).
 - [ ] A5.2.6 — Switch OFF the **white light** (circuit F).
-- [ ] A5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed for the safelight standby and shore charging.
+- [ ] A5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
 
 #### A5.3 Securing the Container Overnight

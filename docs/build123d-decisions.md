@@ -1282,7 +1282,7 @@ Two questions, 99a and 99b. Found while working out how to make the panel dead (
     - A broken wire or blown fuse goes unnoticed until the button is needed.
     - Opening the contactor takes 9 to 16V. If a fault pulls the battery below 9V, the button may not open it, and only the main fuse protects then.
 - **Recommendation:** (a). It keeps the contactor already chosen and draws nothing at rest. The main fuse sits on the battery post, so a short that pulls the voltage down is its job.
-  The operating manual gets a test press of each button at every setup (step 1.5.7), which finds a broken wire.
+  The operating manual gets a test press of each button at every setup (steps 1.5.7 to 1.5.14), which finds a broken wire.
 - **A button that stays pressed in:** the contactor opens at once (20ms). After 5 seconds of a held signal it ignores the buttons for about 10 seconds. So in the test, press, see it open, release, and wait 10 seconds before the next button.
 - **Reset:** find the cause, release both buttons, then push the contactor's knob in until it latches. The knob works by hand even without power; the maker does not say whether it would close the contactor while a button is still pressed in, so treat that as not known.
 
@@ -1297,8 +1297,15 @@ Two questions, 99a and 99b. Found while working out how to make the panel dead (
 - **Recommendation:** (b), plus the label from (a) at both buttons: "battery fire: switch 2 off and shore cord out". **Not checked yet:** where the solar charger's 60A fuse and the shore charger's 20A fuse then go, and the new cable routes. I work that out, with a picture, if you say Y.
 - **To buy:** the two small fuses and holders for 99a; for 99b perhaps one more fuse holder, and two labels.
 - **If you say Y:** check on McMaster's page for 6741K41 that it has a normally-open contact.
-- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-estop-wiring.png`
-- **Now:** nothing changed.
+- **Picture before:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-estop-wiring.png`
+- **Built:** both parts, with nothing else moved. The buttons are McMaster 8382K265 (1 push-to-make + 1 push-to-break contact, 2.5A at 24V DC); 6741K41 is off the list.
+    - **Where the fuses go:** the 60A block moves out of the fuse box onto the backboard, beside the contactor. A new 4-fuse block (Blue Sea 5045) above the contactor holds the shore charger's 20A, the contactor's 10A and the buttons' 2A.
+    - **How they are fed:** one 6 AWG wire, 0.2m, from the contactor's battery stud to the 60A block, and another 0.2m from there to the 4-fuse block, both in a sleeve. The stud carries two lugs, with about 5mm of thread left over the nut.
+    - **Button wire:** 14 AWG two-core marine cable, already on the list for the pumps. The 2A fuse protects it.
+    - **Room:** the button's body clears the fascia's window by 2mm, the exterior head clears the outlet's cover by 7.8mm and stops 2.5mm inside the wall's outer face.
+    - **Test press:** manual steps 1.5.7 to 1.5.14.
+    - **Standby draw:** the solar charger now stays on the battery at all times, about 0.7Ah a day; the electrical report says to make the panel dead before long storage.
+    - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/99-fuses-built.png`
 
 ### 100. The two 120V lines: shore inlet to charger, inverter to cooler outlet
 
@@ -1628,8 +1635,8 @@ The fixes belong on `tidy-up`.
 | E91 | Pump wires C1 and C2, fuse box to the pump switch | **Fixed with decision 94.** Drawn 12mm thick; they are single 12 AWG wires, about 4mm |
 | E92 | Copper bar, battery contactor to main fuse | **Fixed with decision 96.** Drawn from the contactor's top. **Its data sheet has both studs at the bottom, so the bar cannot reach the fuse above it.** The reports also put this fuse on the battery post, not up there: decision 96 |
 | E93 | Solar charger, battery − wire | **Fixed with decision 94.** In the parts list as 6 AWG, but not drawn in the 3D model. Its place is kept in 94 |
-| E94 | Electrical Sheet 7, E-stop loop | **Two push-to-break buttons in series "hold" the contactor in. This contactor latches, so they would never open it.** Decision 99a |
-| E95 | Electrical Sheet 7, solar charge line | Drawn to the battery + post; the 3D model, Sheet 5 and the report take it to the (+) busbar. Which is right depends on decision 99b |
+| E94 | Electrical Sheet 7, E-stop loop | **Fixed with 99.** Two push-to-break buttons in series "held" the contactor in. This contactor latches, so they would never have opened it |
+| E95 | Electrical Sheet 7, solar charge line | **Fixed with 99.** It was drawn to the battery + post while the 3D model, Sheet 5 and the report took it to the (+) busbar. It now goes to the battery side of the contactor everywhere |
 | E96 | Shore power, inlet to charger | The 120V cable from the outside inlet to the shore charger is not drawn in any model and has no line of its own in the parts list. The charger's own plug has to go somewhere too. **Fixed with decision 100.** |
 | E97 | Solar array labels, electrical Sheets 1, 6 and 7 | **Fixed.** Said 12V and 30A. The panels are 24V-class and give 20.6A together. Now both come from one place |
 | E98 | Electrical report, cooler's 120V line | **Fixed.** Said it ran along the ceiling, and that the outside cord had a plug on both ends. Now the route as drawn, and the cooler's own cord |
@@ -1640,6 +1647,7 @@ The fixes belong on `tidy-up`.
 | E103 | `generate_pinhole_water_panel.py`; `water_clips_def.py` | **One clip on the ACC-02 to BV-05 pipe hung in the air.** It was drawn at X2500 as a clip on the filter board, but the board starts at X2780. Moved to the same pipe's way down beside BV-05, at height 920mm, on a flat of the container wall with a welded stud. Fixed with 98 |
 | E104 | film Sheets E7 and F9; both 3D models | **Fixed with 105.** The near thumb screw's knob had no room for a hand beside the wall bolt |
 | E105 | Operating manual 1.6.1, 1.6.2 and 5.2.4; electrical report | **The fans have no switch.** The manual switches them on and off, but neither the parts list nor the drawings has a switch in circuit A or B. Goes with decision 106 |
+| E106 | Parts list; old 3D model; Electrical Sheets 1 and 7 | **Fixed with 99.** The 6 AWG cable for the charge line was not on the parts list. The contactor's own wires were drawn leaving at its top; they leave at the bottom. The 40A fuse block had no screws. Sheet 1's shore charger arrow pointed away from the battery; Sheet 7 gave the pumps 12 AWG (14) and the solar switch 50A (300A) |
 
 ## What is done
 

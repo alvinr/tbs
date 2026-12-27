@@ -1430,9 +1430,9 @@ PWR_PANEL_Z = 1830   # face plate bottom Z (mm) — exterior; kept here (no beam
 PWR_PANEL_D = 3      # face plate thickness (mm) — fabricated steel plate carrying the devices
 # The panel is a RECESSED steel pan so nothing projects past the ISO shipping envelope: the face plate sits just
 # inside the room, four pan walls run from its edge out through the wall to the skin, and a flange laps the skin.
-PWR_PANEL_PROUD    = 42    # room for the devices proud of the face plate in transport: the E-stop is the deepest (the cooler outlet's cover comes off)
-PWR_PANEL_SKIN_CLR = 5     # that room ends this far inside the wall's outer skin
-PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 17 — face plate EXTERIOR surface (Y; +Y = into the room)
+PWR_PANEL_PROUD    = 44.5  # room for the devices proud of the face plate in transport: the E-stop is the deepest (the cooler outlet's cover comes off)
+PWR_PANEL_SKIN_CLR = 2.5   # that room ends this far inside the wall's outer skin
+PWR_PANEL_FACE_Y   = round(-WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR)   # 17 — face plate EXTERIOR surface (Y; +Y = into the room)
 PWR_PANEL_SHROUD_T = 3     # pan wall thickness (mm), welded round the face plate's edge
 PWR_PANEL_BOX_D    = PWR_PANEL_FACE_Y + WALL_T     # 47 — pan wall depth: face plate → wall skin
 PWR_PANEL_FLANGE   = 30    # exterior flange round the pan mouth, lapping the corrugation crests
@@ -1460,14 +1460,15 @@ PP_MC4_PITCH = 34                   # row pitch of the 3 string pairs, the middl
 PP_MC4_ZS   = tuple(PWR_PANEL_H // 2 + k * PP_MC4_PITCH for k in (-1, 0, 1))   # (86, 120, 154) — string-pair row heights
 PP_MC4_VF   = tuple(z / PWR_PANEL_H for z in PP_MC4_ZS)                         # … as a fraction of PWR_PANEL_H (3D + lint)
 PP_ESTOP_XY = (150, 100)            # E-stop center (22mm mount)
-# McMaster 6741K41 22mm panel-mount E-stop, both E-stops (eng-specs/6741K41...PDF): Ø1-1/4in button 1-9/16in proud of the
-# panel, body 1-3/16 × 1-13/16in and 1-13/16in deep behind it. Button length and neck Ø scaled from the drawing.
-ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD = 31.75, 25.7, 25.4, 39.7
-ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D = 30.2, 46.0, 46.0
+# McMaster 8382K265 22mm panel-mount E-stop, both E-stops (eng-specs/8382K265 drawing): Ø1-9/16in head 1-3/4in proud of the panel, body
+# 1-3/16 × 1-11/16in and 1-13/16in deep behind it. Head length, collar Ø and the body's rise over the hole's center scaled from the drawing.
+ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD = 39.7, 28.6, 29.5, 44.5
+ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_BODY_UP = 30.2, 42.9, 46.0, 23.2   # its collar's locking lever is the highest point
 ESTOP_HOLE_D = 22.3                 # standard 22mm operator cutout
 ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T = 44, 70, 3   # interior E-stop's steel plate over a window in the 18mm EP fascia
                                     # (a 22mm operator clamps ≤6mm; the exterior one mounts in the 3mm face plate)
-ESTOP_WINDOW_W, ESTOP_WINDOW_H = ESTOP_BODY_W + 4, ESTOP_BODY_H + 4   # fascia window the body passes through
+ESTOP_WINDOW_W, ESTOP_WINDOW_H = ESTOP_BODY_W + 4, 50   # fascia window the body passes through
+assert ESTOP_WINDOW_H >= 2 * ESTOP_BODY_UP + 3
 # Shore inlet, lying on its side: Leviton 5278-CWP, NEMA 5-15P (eng-specs/leviton-5278-cwp-drawing.jpg; opening and screws: its instructions).
 PP_INLET = (256, 201)               # its CENTER on the face plate: x, y
 PP_INLET_HOLE = 58                  # round opening, 2.3in
@@ -1605,9 +1606,9 @@ IP65_WASHER_OD = 18
 IP65_WASHER_T = 1.6              # filter-washer, nominal (1.4–1.8mm)
 IP65_ENCL_YD = EP_FACE_YD + IP65_WASHER_N * IP65_WASHER_T   # 22.8 — back face, on the washers
 IP65_SCREWS = tuple((EP_X + IP65_ENCL_X + x, IP65_ENCL_Z0 + z) for x in (20, IP65_ENCL_W - 20) for z in (20, IP65_ENCL_H - 20))   # the box's 4 M6 × 25 into tee-nuts in the backboard (hole pattern ASSUMED: drilled to suit)
-# The box's removable internal back plate carries the fuse block, both busbars and the charge fuse; nothing is screwed
+# The box's removable internal back plate carries the fuse block and both busbars; nothing is screwed
 # through the box wall. Plate size, thickness and standoff are ASSUMED (measure on arrival).
-IP65_PLATE_YD = IP65_ENCL_YD + 13   # 35.8 — plate front face (Yd): the 5026, the 5005 and the (−) busbar seat on it
+IP65_PLATE_YD = IP65_ENCL_YD + 13   # 35.8 — plate front face (Yd): the 5026 and the (−) busbar seat on it
 IP65_PLATE_T = 2                 # plate thickness
 IP65_PLATE_INSET = 5             # plate edge inset from the box's outer faces (X and Z)
 # Ceiling-circuit wall riser: the circuits leave the 5026 as a ribbon behind the battery − cable, out through glands in
@@ -1636,6 +1637,17 @@ CABLE_2_0_BEND = 78              # tightest bend allowed in it, centerline (mm):
 CABLE_2_0_R = 0.61 * 25.4 / 2    # 7.75 — 2/0 battery wire radius: McMaster 6948K851 / 6948K831, 0.61in OD (eng-specs)
 ANL_BLK_L, ANL_BLK_W, ANL_BLK_H = 114.3, 38.1, 41.87   # Blue Sea 5005 ANL fuse block + cover: 4.500 × 1.500 × 1.649in (eng-specs/5005.jpg)
 ANL_STUD_PITCH = 61.72          # 5005 stud centers, 5/16in-18 (M8) studs (eng-specs/5005.jpg)
+ANL_HOLE_P, ANL_BASE_T = 98.43, 10.5   # its two #10 mounting holes · its base at them (scaled off the same picture)
+ANL_WIRE_YD = 23                # its cables leave through the openings in its long sides, this far over its back (scaled from the side view)
+# Battery-side fuse block, Blue Sea 5045 (maker's dimensioned drawing): 3.64 × 1.73 × 1.28in, 4 blade fuses. As drawn there the #10-32 feed
+# stud is at the upper left and the 4 output screws along the lower edge; it stands on the board turned half round.
+FUSE4_L, FUSE4_W, FUSE4_H = 92.5, 43.8, 32.5
+FUSE4_BODY = (24.8, 81.4)       # the fuses' part of its length · below: scaled from the drawing
+FUSE4_STUD_BOX = (2.5, 27.2)    # the feed stud's compartment, across the block from its upper edge
+FUSE4_EAR_H, FUSE4_EAR_W = 12.4, 14   # its two mounting ears
+FUSE4_HOLES, FUSE4_HOLE_IN = (20.6, 85.7), 27.5   # #8 mounting holes, 65.1mm apart
+FUSE4_STUD, FUSE4_SCREW_X, FUSE4_SCREW_IN = (8.5, 10.7), (33, 46.2, 59.7, 73), 35.7   # feed stud · output screws, both from the upper left corner
+FUSE4_STUD_YD, FUSE4_SCREW_YD = 10.6, 11.5        # cable centers over its back (bus 8.6mm, terminals 9.5mm)
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]
 # 5026 terminal layout, scaled from its dimensional drawing (eng-specs/5026.jpg), mounted long axis along X with the
 # NEGATIVE-bus end at −X: offsets along the length are from that end, across the width from the TOP edge (mm).
@@ -1645,7 +1657,7 @@ FUSEBLK_NEG_X = (36.0, 45.0, 54.6)                         # negative-bus #8-32 
 FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two groups of 6)
 FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
-FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8, "SC": 10}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch; SC = the shore-charger INPUT, its 20A fuse protecting the factory lead. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
+FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_NEG_DX, BUSBAR_POS_DX = 283, 319            # both bars stand upright at the box's main-switch end: center X from EP_X; the (+) bar lines up with the main switch's load stud
 BUSBAR_DZ = 63                                     # their bottom end above EP_H_LO (Z1213): clear of the floor glands' nuts
@@ -2538,6 +2550,8 @@ assert SHELF_CLEAT_BOLT_TAIL_MAX <= 0 and SHELF_CLEAT_BOLT_ENGAGE >= 0.8 * 8, "s
 SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3
 SMS14_CLR_D, SMS14_PILOT_D = 6.8, 4.4                    # clearance hole (= the P-clip tab's 0.266in) · 11/64in pilot in ply
 WS8_D, WS8_L, WS8_HEAD_D = 4.17, 31.75, 8.43
+WS8_L_SHORT = 25.4   # #8 × 1in, same family (90031A199)
+assert EQPANEL_T - (WS10_L - ANL_BASE_T) >= 3 and EQPANEL_T - (WS8_L_SHORT - FUSE4_EAR_H) >= 3   # the fuse blocks' screws stop inside the backboard
 assert STEEL_ANGLE_LEG / 2 >= 2 * SMS14_D and SMS14_L - STEEL_ANGLE_T < EQPANEL_T - 2, "RP1: edge distance in the 1in leg / tip inside the rear panel"
 # Electrical backboard: same studs on the two inner flats behind it (X · Z rows, clear of the gear and cables); #8 × 2in from its back into
 # each side lip, glued; 1×1×3/16in angle clips with #14 × 3/4in screws, every screw through the steel into the ply.
@@ -4430,6 +4444,7 @@ FASTENERS = {
     # flat-head (90° countersunk) hex-drive
     "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
     "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
+    "90031A199": dict(kind="flat", d=4.17, L=25.4, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1in, same family
     "90031A201": dict(kind="flat", d=4.17, L=31.75, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1-1/4in, same family
     "90031A205": dict(kind="flat", d=4.17, L=50.8, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 2in Phillips FH wood screw, zinc (drawing: 0.164 / 2 / 0.332 / 0.1in)
     "92125A216": dict(kind="flat", d=5, L=25, head_d=10, head_h=2.8, key=3),           # M5 × 25, 18-8

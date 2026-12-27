@@ -9,7 +9,7 @@ import sheet as S
 import tbs_constants as t
 from matplotlib.patches import FancyBboxPatch
 from tbs_constants import C_DIM, C_OUT
-from tbs_drawing import fmt_dia, fmt_mm, fmt_num, fmt_stock
+from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 
 GREEN, AMBER, ORANGE, RED, PURPLE = "#1F7A1F", "#8A6206", "#B4561A", "#C42B1C", "#5A38A0"
 FAR_Y = D.IN_Y + D.HOOD_D
@@ -54,7 +54,7 @@ def schematic(s, x, y):
     rows = (("SOLAR PANELS", t.SOLAR_ARRAY_TXT, "#DDF0DD", "MC4 bulkhead ×3", "MPPT CONTROLLER", "Victron 100/50", "#FBF2CC", GREEN, "MC4", "10 AWG PV", 1),
             ("SHORE POWER", "120V AC grid", "#FBEFC8", "NEMA 5-15P inlet", "SHORE CHARGER", "Victron IP65 12/15", "#F3ECCB", AMBER, "GFCI, AC cord", "14/2 UF-B", 1),
             ("EVAP COOLER", "120V AC · 82W", "#FBDDC2", "120V AC WR outlet", "INVERTER + FUSE", "12→120V · Cct E 40A DC", "#FBF2CC", ORANGE, "AC cord", "14/2 UF-B", -1),
-            ("EMERGENCY E-STOP", "McMaster 6741K41", "#F3D3D0", "E-stop button", "BATTERY CONTACTOR", "ML-RBS, in battery + feed", "#F3D3D0", PURPLE, "", "control 2×12 AWG", 1))
+            ("EMERGENCY E-STOP", "McMaster 8382K265", "#F3D3D0", "E-stop button", "BATTERY CONTACTOR", "ML-RBS, in battery + feed", "#F3D3D0", PURPLE, "", "14/2 marine, 2A", 1))
     got = []
     for i, (a, a2, fc, mid, b, b2, fb, c, t1, t2, way) in enumerate(rows):
         yy = y + 54 - i * 17
@@ -97,7 +97,7 @@ def sheet6():
     v.text(ex, ez - 24, "STOP", color=RED, bold=True, bg=True)
     L, R, T = x - 6, x + 232, y + 174
     v.lead(px + t.PP_MC4_XS[0], pz + t.PP_MC4_ZS[-1] + 6, x + 20, T - 4, "SOLAR PV INPUTS (×3 PAIRS): 3×200W array (parallel) → MPPT, IP67 MC4 bulkheads", color=GREEN, bbox=S.td.LBL_BG)
-    v.lead(ex + 12, ez - 8, R, y + 34, "EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount ·\n1¼in button · TRIPS BATTERY CONTACTOR", color=RED)
+    v.lead(ex + 12, ez - 8, R, y + 34, f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 8382K265 · 22mm mount ·\n{fmt_in(t.ESTOP_BTN_D)} button · OPENS BATTERY CONTACTOR", color=RED)
     v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD RODS (×4):\ncap nut on a sealing washer", color=C_DIM)
     ix, iy = t.PP_INLET
     v.lead(px + ix + t.PP_INLET_COVER[0] / 2, pz + iy, R, y + 128, "NEMA 5-15P INLET, on its side\n(Leviton 5278-CWP), 120V AC SHORE\nPOWER, under its flip cover", color=AMBER)
@@ -124,7 +124,7 @@ def sheet6():
     w.lead(-18, D.RIM[2] + 1.5, l, y - 4, f"VALLEY CLOSURES {fmt_mm(D.CLOSURE)} steel,\nwelded in at the flange edge;\nSikaflex-1a at the weld toes\n(water- + light-tight)", ha="right")
     w.lead(D.FACE_Y + 1.5, mz - 12, r, y + 158, f"FACE PLATE {fmt_mm(D.FT)}, {fmt_mm(D.FACE_Y)} inside\nthe wall (devices surface-\nmounted + gasketed)")
     w.lead(FAR_Y - 0.7, mz - 60, r, y + 122, f"COVER HOOD {fmt_mm(D.HT)}, {fmt_mm(D.HOOD_D)} deep\n(back + top + sides;\nopen bottom)")
-    w.lead(D.FACE_Y - 20, pz + iy + 20, l, y + 128, "shore inlet + cover:\nthe deepest device\nin transport", ha="right", color=AMBER)
+    w.lead(D.FACE_Y - 20, pz + iy + 20, l, y + 128, "shore inlet +\nits flip cover", ha="right", color=AMBER)
     w.lead(D.FACE_Y - t.PP_DUPLEX_COVER_D + 2, pz + t.PP_DUPLEX[1], l, y + 74, f"cooler outlet +\nin-use cover,\n{fmt_mm(round(t.PP_DUPLEX_COVER_D - t.PWR_PANEL_BOX_D))} past the wall", ha="right", color=AMBER)
     w.lead(D.IN_Y + 14, pz + 140, r, y + 108, "PV− busbar → MPPT", color=GREEN)
     w.lead(em.PV_FEED_YD + 3, em.MC4_FEED_Z, r, y + 44, "PV+ busbar → solar\nswitch → MPPT", color=GREEN)
@@ -138,7 +138,7 @@ def sheet6():
     w.lead(em.wire_points("120V")[-1][1] + 3, em.wire_points("120V")[-1][2] - 10, r, y + 26, "14/2 UF-B up from the\ninverter's inlet box", color=ORANGE)
     schematic(s, 60, 44)
     s.notes(["NOTES",
-             f"1. In transport the deepest device (shore-inlet cover, {fmt_mm(t.PWR_PANEL_PROUD)}) ends {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the skin: within the ISO envelope. The cooler outlet's cover comes off first; the travel plate (Sheet 9) goes on in its place.",
+             f"1. In transport the deepest device (the E-stop's head, {fmt_mm(t.PWR_PANEL_PROUD)}) ends {fmt_mm(t.PWR_PANEL_SKIN_CLR)} inside the skin: within the ISO envelope. The cooler outlet's cover comes off first; the travel plate (Sheet 9) goes on in its place.",
              "2. Every device is surface-mounted and gasketed to the face plate and wired from the interior side. Face plate cut-outs: Sheet 8; pan, flange and hood pieces: Sheet 9.",
              "3. The wall's corrugation is drawn with an inner flat on the pinhole; its phase and pitch are to be measured before the closures are cut."])
     return s

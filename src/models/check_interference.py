@@ -867,6 +867,12 @@ _SANCTIONED_BOLT = [
      "the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint"),
     ("Contactor screw M6", "Battery Contactor", "EDGE",
      "the contactor's own foot holes, 76.2 × 114.3mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint"),
+    ("Fuse block screw #10", None, "FLOATING",
+     "#10 × 1in through a 5005 fuse block's own base hole into the 18mm EP backboard — ply is not in the structural-member list; tip 3mm inside"),
+    ("Fuse block screw #8", "Battery-side fuse block", "EDGE",
+     "the 5045 fuse block's own ear holes, 65.1mm centers (maker's drawing) — the maker's hole, not a drilled joint"),
+    ("Fuse block screw #8", None, "FLOATING",
+     "#8 × 1in (90031A199) through the 5045 fuse block's ear into the 18mm EP backboard — ply is not in the structural-member list; tip 5mm inside"),
     ("Contactor block screw #8", None, "FLOATING",
      "#8 × 1-1/4in (90031A201) from the EP backboard's back into the 18mm ply contactor block — ply is not in the structural-member list; 13.75mm bite, tip inside the block"),
     ("tee-nut M6 barrel", None, "FLOATING",
@@ -1375,17 +1381,17 @@ def span_pass():
 # This pass tests every straight pipe and cable against the TRUE shape of every part that is not a run itself. Nothing is
 # left out by a word in its name except _RUN_NOT_A_PART (things with no material). Each intended contact is one line of
 # _RUN_CONTACTS with its reason: "end" = allowed only where that straight begins or stops at the part, "thru" = anywhere.
-_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV(?! Array Disconnect)|Bonding wire|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Pull-switch loop|Shore charger [+-]|Conduit to Fan)", re.I)
+_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV(?! Array Disconnect)|Bonding wire|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Contactor (coil|control)|Pull-switch loop|Shore charger [+-]|Conduit to Fan)", re.I)
 _RUN_NOT_A_PART = re.compile(r"\(ghost\)|turn arrow|handle swing \(|clearance hole|label|\(context\)|scale person|depth ref|\(Movement|^Type |^Chemistry Bath$", re.I)
 _RUN_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|dowel)s?\b", re.I)
 _RUN_FITTING = re.compile(r"^(BV|SV|CV|3W|X1 one-way)\b|bulkhead", re.I)
 _RUN_END_MM = 25.0
-_IP65_CABLES = (r"^(Circuit [ABDF] (return|riser drop|feed|\()|Circuit [DF] fuse -> relay|Bonding wire|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line|Shore charger [+-] lead"
+_IP65_CABLES = (r"^(Circuit [ABDF] (return|riser drop|feed|\()|Circuit [DF] fuse -> relay|Bonding wire|Cct C return|Cct C[12] feed|Cct E [-+] |Charge line \(MPPT - |Contactor coil ground|Shore charger - lead"
                 r"|5026 neg stud|\(\+\) busbar ->|Battery − cable|Main feed|Relay coil ground)")
 _IP65_GLANDS = {     # gland (generate_electrical_model.EP_GLANDS) -> the one cable that may pass through it
     "main feed": r"^Main feed", "battery -": r"^Battery − cable", "bond": r"^Bonding wire", "inverter +": r"^Cct E \+ feed \(8 AWG, \(\+\)", "inverter -": r"^Cct E - ",
-    "C1": r"^Cct C1 feed", "C2": r"^Cct C2 feed", "pump feed in": r"^Cct C feed", "pump feed out": r"^Cct C feed", "shore +": r"^Shore charger \+", "shore -": r"^Shore charger -",
-    "charge +": r"^Charge line \(MPPT -> charge", "charge -": r"^Charge line \(MPPT - ", "relay ground": r"^Relay coil ground",
+    "C1": r"^Cct C1 feed", "C2": r"^Cct C2 feed", "pump feed in": r"^Cct C feed", "pump feed out": r"^Cct C feed", "shore -": r"^Shore charger -",
+    "coil ground": r"^Contactor coil ground", "charge -": r"^Charge line \(MPPT - ", "relay ground": r"^Relay coil ground",
     "A +": r"^Circuit A (\(|\+|riser)", "B +": r"^Circuit B (\(|\+)", **{f"{c} -": rf"^Circuit {c} return" for c in "ABDF"}, **{f"{c} relay": rf"^Circuit {c} fuse" for c in "DF"}}
 _STUD_CABLES = (     # (cable, the stud it ends on)
     (r"^Battery \+ ", r"^Battery contactor stud"), (r"^Battery \+ link", r"^Main fuse holder stud"), (r"^(Battery \+ cable|Main feed)", r"^Main Disconnect .* stud"),
@@ -1393,7 +1399,7 @@ _STUD_CABLES = (     # (cable, the stud it ends on)
     (r"^(Bonding wire|Charge line|Battery − cable|Cct E - |5026 neg stud)", r"^Busbar \(-\) stud"), (r"^(Main feed|Charge line|Cct E \+ |\(\+\) busbar)", r"^Busbar \(\+\) stud"))
 _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     *((cable, rf"^IP65 cable gland \S+ (nut )?\({re.escape(own)}\)", "thru", "through its own gland in the fuse box") for own, cable in _IP65_GLANDS.items()),
-    (_IP65_CABLES, r"^IP65 enclosure", "end", "enters through its own gland and lands on the 5026, a busbar or the charge fuse inside"),
+    (_IP65_CABLES, r"^IP65 enclosure", "end", "enters through its own gland and lands on the 5026 or a busbar inside"),
     (r"", r"^5026 (ring|output) terminal", "end", "crimped into its ring terminal, on its own screw"),
     (r"", r"^Lug: ", "end", "crimped into its lug"),
     *((cable, stud, "end", "lands on the stud in its lug") for cable, stud in _STUD_CABLES),
@@ -1402,6 +1408,10 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     (r"^Cct E AC line", r"^Cct E Inverter", "end", "leaves the inverter's AC terminals"),
     (r"^Battery \+ link", r"^Battery Contactor", "end", "lands on the contactor's input stud"),
     (r"^E-stop parallel link", r"E-stop contact body", "end", "lands on the E-stop's contact block"),
+    (r"^Charge line", r"^Charge-line Fuse", "end", "lands on a stud of the charge fuse's block"),
+    (r"^(Contactor (control|coil)|Charge line|Shore charger \+|E-stop trip)", r"^Battery-side fuse block", "end", "lands on its stud or one of its screws"),
+    (r"^Contactor control", r"^Battery Contactor", "end", "the contactor's own wires"),
+    (r"^Charge line \(charge fuse -> contactor", r"^Battery contactor stud", "end", "lands on the stud in its lug, under the 2/0 one"),
     (r"^Cct E cooler cord", r"^(Evap Cooler|WR duplex)", "end", "plugged into the outlet under its cover, wired into the cooler"),
     (r"^Cct C ", r"^Pump P-0\d .*body", "end", "wired into the pump"),
     (r"^Cct C branch P-0[12]", r"^12V distribution block", "end", "lands on the distribution block"),
@@ -1551,7 +1561,7 @@ def runs_pass():
 _PART_BITE_MM = 1.0
 _PART_HARDWARE = re.compile(r"\b(bolt|screw|nut|washer|rivet|stud|nyloc|hook)s?\b|\bM\d+\b", re.I)
 _PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on the pattern belongs to it
-    (r"^(5026|Lug: 5026|Lug: .* on the \([-+]\) busbar|Fuse |Busbar|Charge-line Fuse|IP65 (?!cable gland))", "the fuse box: the enclosure is drawn solid, its contents sit inside"),
+    (r"^(5026|Lug: 5026|Lug: .* on the \([-+]\) busbar|Fuse |Busbar|IP65 (?!cable gland))", "the fuse box: the enclosure is drawn solid, its contents sit inside"),
     (r"^Rod end ", "the rod-end joint: ball, race, body, clevis and pin"),
     (r"^IBC Blue #1 ", "one tote: bottle, cage, pallet and outlet"),
     (r"^IBC Blue #2 ", "one tote: bottle, cage, pallet and outlet"),

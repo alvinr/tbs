@@ -68,6 +68,13 @@ def anl_block():
     return [("", K.box(0, 0, 0, t.ANL_BLK_W, t.ANL_BLK_H, t.ANL_BLK_L), "#222222")]
 
 
+def fuse_block_4():
+    """Blue Sea 5045 four-fuse block, turned half round: its screws along the top edge, its feed stud at the lower right. Origin: lower left corner of its back."""
+    ln, (b0, b1), (s0, s1), ear, low = t.FUSE4_L, t.FUSE4_BODY, t.FUSE4_STUD_BOX, t.FUSE4_EAR_W, t.FUSE4_HOLE_IN - t.FUSE4_EAR_W / 2
+    return [("", K.box(ln - b1, 0, 0, b1 - b0, t.FUSE4_H, t.FUSE4_W), "#222222"), (" feed stud cover", K.box(ln - b0, 0, s0, b0, t.FUSE4_H, s1 - s0), "#222222"),
+            (" ear", K.box(0, 0, low, ln - b1, t.FUSE4_EAR_H, ear), "#222222"), (" ear", K.box(ln - b0, 0, low, ear, t.FUSE4_EAR_H, ear), "#222222")]
+
+
 def busbar(studs, color="#2A2A2A"):
     """Upright busbar with 1/4in studs at the heights given. Origin: center of its width on its back, at the lower end."""
     w, f, e, r = t.BUSBAR_H, t.BUSBAR_FLANGE_T, t.BUSBAR_BODY_INSET, color
@@ -110,10 +117,10 @@ def relay():
 
 
 def estop(plate):
-    """McMaster 6741K41 emergency stop through a plate this thick. Origin: center of the hole on the plate's outer face; y toward the button."""
+    """McMaster 8382K265 emergency stop through a plate this thick. Origin: center of the hole on the plate's outer face; y toward the button."""
     neck = t.ESTOP_PROUD - t.ESTOP_BTN_L
-    return [(" neck + bezel", K.rod((0, 0, 0), Y, t.ESTOP_NECK_D / 2, neck), "#3A3A3A"), (" button (red, 6741K41)", K.rod((0, neck, 0), Y, t.ESTOP_BTN_D / 2, t.ESTOP_BTN_L), "#C42B1C"),
-            (" contact body", K.box(-t.ESTOP_BODY_W / 2, -plate - t.ESTOP_BODY_D, -t.ESTOP_BODY_H / 2, t.ESTOP_BODY_W, t.ESTOP_BODY_D, t.ESTOP_BODY_H), "#2E2E2E")]
+    return [(" neck + bezel", K.rod((0, 0, 0), Y, t.ESTOP_NECK_D / 2, neck), "#3A3A3A"), (" button (red, 8382K265)", K.rod((0, neck, 0), Y, t.ESTOP_BTN_D / 2, t.ESTOP_BTN_L), "#C42B1C"),
+            (" contact body", K.box(-t.ESTOP_BODY_W / 2, -plate - t.ESTOP_BODY_D, t.ESTOP_BODY_UP - t.ESTOP_BODY_H, t.ESTOP_BODY_W, t.ESTOP_BODY_D, t.ESTOP_BODY_H), "#2E2E2E")]
 
 
 def gland(size, wall, cable):
@@ -205,8 +212,8 @@ def cord_grip(axis):
 
 crimped = lambda shape: shape                                        # noqa: E731  (a lug is shaped by the wire and the stud it joins)
 
-bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "bonding-lug"), crimped), "pump-dist-block": lambda w, d, h: block(w, d, h, "#3A3A42")(),
-                 "battery-disconnect": switch, "fuse-block-5026": fuse_block, "mppt-charge-fuse": anl_block, "inverter-dc-protection": anl_block, "dc-busbar-pos": lambda studs: busbar(studs, "#C0392B"), "dc-busbar-neg": busbar,
+bought.ITEMS |= {**dict.fromkeys(("ring-term-8-12awg", "dc-lug-2-0-5-16", "dc-lug-6awg-3-8", "bonding-lug"), crimped), "pump-dist-block": lambda w, d, h: block(w, d, h, "#3A3A42")(),
+                 "battery-disconnect": switch, "fuse-block-5026": fuse_block, "mppt-charge-fuse": anl_block, "battery-fuse-block": fuse_block_4, "inverter-dc-protection": anl_block, "dc-busbar-pos": lambda studs: busbar(studs, "#C0392B"), "dc-busbar-neg": busbar,
                  "ml-rbs-contactor": contactor, "mrbf-200a": post_fuse, "relay-12v-iso": relay, "estop-internal": estop, "estop-external": estop, "cable-grommets": gland, "pv-busbar-2314": solar_busbar,
                  "mc4-bulkhead": bulkhead_half, "mc4-connectors": plug, "cooler-ac-outlet": outlet, "cooler-ac-cover": outlet_cover, "led-strip": light_strip, "safelight-strip": lambda length: light_strip(length, "#CC2222"),
                  "pullcord-switch": pull_switch, "pullswitch-glands": cord_grip, "pv-array-disconnect": switch, "inverter-dc-disconnect": switch, "pump-switches": switch, "pump-switch-enclosure": drain_switch,

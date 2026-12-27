@@ -90,12 +90,12 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 | Battery voltage | 12V auto-detect |
 | Communication | Bluetooth (Victron Connect app) |
 | Mounting | Interior short wall, adjacent main panel |
-| **Charge-line protection** | **60 A ANL/MIDI fuse on the MPPT→battery lead, close to the battery; charge conductor sized 6 AWG** |
+| **Charge-line protection** | **60A ANL fuse at the battery end of the MPPT→battery lead, beside the contactor; 6 AWG conductor** |
 | Approximate cost | <!-- BEGIN parts:cost:mppt-100-50 -->$194<!-- END parts:cost:mppt-100-50 --> + <!-- BEGIN parts:cost:mppt-charge-fuse -->$7<!-- END parts:cost:mppt-charge-fuse --> (charge fuse) + its ANL fuse block (<!-- BEGIN parts:cost:anl-fuse-block -->$73<!-- END parts:cost:anl-fuse-block --> for the two blocks, shared with the inverter feed) |
 
 The SmartSolar has a built-in load output (30A) for direct low-power 12V loads. The main high-current loads connect via the Blue Sea fuse block (see Section 7).
 
-The MPPT delivers up to 50A to the battery, so its battery lead carries far more than the array side — a **dedicated 60A fuse close to the battery** protects that conductor (the 200A main fuse is far too large to protect a charge-controller lead), and the conductor is upsized to 6 AWG to match.
+The MPPT delivers up to 50A to the battery, so its battery lead carries far more than the array side — a **dedicated 60A fuse at its battery end** protects that conductor (the 200A main fuse is far too large to protect a charge-controller lead), and the conductor is upsized to 6 AWG to match. The lead joins the battery on the contactor's battery stud, so neither an E-stop nor switch 1 stops charging. The controller draws about 30mA from the battery at all times, 0.7Ah a day: before storing the camera for months without sun or shore power, make the panel dead ([§7.7](#panel-dead)).
 
 ### 5.2 Battery Bank
 | Parameter | Specification |
@@ -128,7 +128,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Output | 12V DC, 15A (180W) |
 | Full charge time from flat | ~7 hours standard (100Ah ÷ 15A); ~14h with the 2nd pack |
 | Inlet | NEMA 5-15P weatherproof flanged inlet (male) in external power panel (pinhole wall exterior) |
-| **Output protection** | **20 A ATO fuse in the Blue Sea 5026's slot 10** — the charger's red lead lands on that slot's output screw (a blade fuse protects in both directions), the black lead on a 5026 negative-bus screw; factory leads cut to length, #8 ring terminals, no in-line holder |
+| **Output protection** | **20A ATO fuse in the battery-side fuse block** (Blue Sea 5045, §7.5) — the charger's red lead lands on that fuse's output screw, so the fuse sits at the end the battery feeds; the black lead on a 5026 negative-bus screw; factory leads cut to length, #8 ring terminals, no in-line holder |
 | Cost | Charger and its 20A fuse are priced in [§8 Parts List](#8-parts-list) |
 
 The charger is a top-up input: wherever shore power is available at a deployment site (campground hookup, venue power, generator) it recharges the battery bank overnight ([Operating Manual §1.5](operating-manual.md)).
@@ -143,13 +143,13 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 | Shore power | 1 × NEMA 5-15P inlet (male), [Leviton 5278-CWP](https://leviton.com/products/5278-cwp), on its side under its flip cover, with a one-gang box behind it (§7.6) |
 | Solar joining | Inside the hood, 2 × [Blue Sea 2314](https://www.bluesea.com/products/2314/Common_100A_Mini_BusBar_-_5_Gang_with_Cover) covered busbars, 100A / 48V DC: three pigtails and one 10 AWG feed on each, + to the PV disconnect and − to the MPPT. The panels in parallel give 20.6A at 41V at most (−10°C) |
 | Cooler output | 1 × NEMA 5-15R weatherproof duplex on its side + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6), with a one-gang box behind it. The cover comes off for transport and a foam-faced travel plate goes on |
-| Emergency stop | 1 × exterior red E-stop push button, McMaster 6741K41 (kills the battery contactor from outside, §7.5) |
+| Emergency stop | 1 × exterior red E-stop push button, [McMaster 8382K265](https://www.mcmaster.com/8382K265/) (opens the battery contactor from outside, §7.5), with a label beside it: "battery fire: switch 2 off and shore cord out" |
 | Wall seal | Flange welded to the crests; a 3mm steel closure, cut to the valley profile, welded into each valley the flange bridges at its outer edge; a [Sikaflex-1a](https://www.mcmaster.com/6937T93/) bead along every weld toe — all steel, **water-tight AND light-tight** |
 | PV disconnect | **On the EP fascia** (Blue Sea 6006, switch 2 in the switch row) — *not* on this box |
 | Location | Pinhole wall, X ≈ 1,528–1,868mm (between the cooler's light-trap box and the EP) |
 | Approximate cost | <!-- BEGIN parts:cost:power-panel-box+power-panel-flashing -->$70–130<!-- END parts:cost:power-panel-box+power-panel-flashing --> (fab pan + hood <!-- BEGIN parts:cost:power-panel-box -->$70–120<!-- END parts:cost:power-panel-box --> + closures and sealant bead <!-- BEGIN parts:cost:power-panel-flashing -->$0–10<!-- END parts:cost:power-panel-flashing -->) |
 
-All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. In transport the deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The cooler outlet's cover is 78mm deep and stands about 31mm past the skin, so it is fitted only on site; the travel plate takes its place on the same two screws. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests, with a steel closure welded into each valley it bridges and a polyurethane bead at the weld toes**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the solar busbars → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
+All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. In transport the deepest device (the E-stop's head, 44.5mm) stops 2.5mm inside the wall skin. The cooler outlet's cover is 78mm deep and stands about 31mm past the skin, so it is fitted only on site; the travel plate takes its place on the same two screws. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests, with a steel closure welded into each valley it bridges and a polyurethane bead at the weld toes**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the solar busbars → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
 
 ![External Power Panel — Sheet 6: arrangement, wall section, wiring](assets/electrical-sheet6.png)
 
@@ -197,21 +197,20 @@ The switches are positioned near the electrical panel, accessible from the near 
 ## 7. Wiring Specification
 
 ### 7.1 Main Panel (Plywood Backboard + IP65 Enclosure)
-An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet E), not bought separately. Its bottom edge (and the right side lip) is notched over the Near 4 walkway cantilever's wall plate, so the plate bolts flat to the wall. The DC-distribution terminals (fuse block + busbars + charge-line fuse) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
+An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet E), not bought separately. Its bottom edge (and the right side lip) is notched over the Near 4 walkway cantilever's wall plate, so the plate bolts flat to the wall. The DC-distribution terminals (fuse block + busbars) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
 
 - Victron MPPT controller — on its own forward sub-panel, clear of the fuse-stack risers
 - **PV array disconnect** — DC load-break isolator in the PV path (array → MPPT), wired in-line on the panel (NEC 690.13)
-- Blue Sea 5026 12-circuit fuse block with busbars (7 used: A, B, C1, C2, D, F + the shore-charger input on slot 10 — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
+- Blue Sea 5026 12-circuit fuse block with busbars (6 used: A, B, C1, C2, D, F — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
 - Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (bolted straight onto the battery + post, turned toward the room, under a slot in the battery shelf so the fuse lifts out), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
-- **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
-- **IP65 enclosure** — 4× M6×25 screws into tee-nuts in the backboard, with three Ø18 washers behind each corner; seal the four holes. One cable gland per cable: 11 in the floor, 11 in the top. Fit all 22 on the bench, in the empty box: a deep socket turns each body from outside while long-nose pliers hold its nut across two open flats inside. Then hang the box and, with the fascia and the MPPT cross-member still off, pull the cables in and tighten each cap with slim long-nose pliers (jaws under 5mm thick), the back row first. The two busbars stand upright, the (+) one on 20mm spacers so the 2/0 main feed runs straight up into it
+- **Battery-side fuses** — on the backboard beside and above the contactor, on two #8 or #10 × 1in screws each: the MPPT's **60A charge-line fuse** in its own block, and a 4-fuse block ([Blue Sea 5045](https://d2pyqm2yd3fw2i.cloudfront.net/files/resources/dimensioned_drawing/5045.pdf)) with the shore charger's 20A, the contactor's 10A and the E-stops' 2A fuse. Both hang on the contactor's battery stud, upstream of what the E-stops cut (§7.5)
+- **IP65 enclosure** — 4× M6×25 screws into tee-nuts in the backboard, with three Ø18 washers behind each corner; seal the four holes. One cable gland per cable: 10 in the floor, 11 in the top. Fit all 21 on the bench, in the empty box: a deep socket turns each body from outside while long-nose pliers hold its nut across two open flats inside. Then hang the box and, with the fascia and the MPPT cross-member still off, pull the cables in and tighten each cap with slim long-nose pliers (jaws under 5mm thick), the back row first. The two busbars stand upright, the (+) one on 20mm spacers so the 2/0 main feed runs straight up into it
 - **2/0 battery cables** — no bend tighter than 78mm (5 × the cable's 15.5mm diameter; the maker of the [6948K851](https://www.mcmaster.com/6948K851/) wire publishes no limit). Crimp the main feed's second lug after its gland is on
 - **Fascia switches** — each Blue Sea m-Series switch sits in a Ø67 hole in the fascia on four #10 × 1in screws; drill pilot holes, only 3mm of plywood is left beside the hole. The fascia laps the edge of the far side lip and butts against the splash wall beside the chemistry shelf, on four #8 × 2in wood screws: two from the room into the lip, two through the splash wall from under the shelf (Ø3mm pilots). Wire the switches first, then fit the fascia. To reach behind it, make the panel dead first and follow the steps in [§7.7](#panel-dead)
 - **Battery contactor** — on an 18mm plywood block, 4× M6×25 into tee-nuts; the block takes 4× #8 × 1-1/4in screws from the back of the board
-- **Fixings inside the IP65 enclosure** — the fuse block, charge-line fuse and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. The busbars ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) take two zinc-plated M5 pan head screws each (ISO 7045; ×35 through the (+) bar's spacers, ×16 on the (−) bar) through the #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery −, inverter − and charger − each have a stud of the (−) bar; the 5026 negative link and the bonding wire share its top stud
+- **Fixings inside the IP65 enclosure** — the fuse block and both busbars mount on the box's removable back plate; nothing is screwed through the box wall. The busbars ([Blue Sea 2301](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (+), [2303](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (−)) take two zinc-plated M5 pan head screws each (ISO 7045; ×35 through the (+) bar's spacers, ×16 on the (−) bar) through the #10 mounting holes, 133.35mm apart, and the plate (drilled Ø5.5), with an M5 washer and nylon-insert locknut behind. Battery −, inverter − and charger − each have a stud of the (−) bar; the 5026 negative link and the bonding wire share its top stud
 - **Battery straps and gear screws** — a 1in cam-buckle strap holds each battery pack to the backboard for transport; the inverter and the MPPT screw to the plywood through their feet (Sheet 5: positions, sizes and slots)
-- **Interior E-stop** — the same McMaster 6741K41 button on a 3mm steel plate over a window in the EP fascia, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
-- Shore charger input — 20A fuse in the 5026's slot 10 (§5.3)
+- **Interior E-stop** — the same button on a 3mm steel plate over a window in the EP fascia, wired side by side with the exterior one, so the contactor can also be tripped from inside the container (§7.5). The same label goes beside it
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
 
 **Sheet 5 — Main Panel Layout**
@@ -233,12 +232,14 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 | F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m lit, <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A) |
 | — | Main battery fuse | 200A | 2/0 AWG | ~1.4m (battery → contactor → main disconnect → busbar) |
 | — | PV array disconnect (load-break isolator) | — | 10 AWG | array → MPPT (at power panel) |
-| — | MPPT charge-line fuse | 60A | 6 AWG | MPPT → battery (~0.5m) |
-| — | E-stop control loop (exterior **+** interior, parallel) | — | 2× 12 AWG | both → ML-RBS trip |
+| — | MPPT charge-line fuse, at the contactor | 60A | 6 AWG | MPPT → fuse ~1.2m; fuse → contactor's battery stud ~0.25m, sleeved |
+| — | Shore charger's fuse, in the battery-side block | 20A | Factory lead | charger → block ~0.35m |
+| — | Contactor's own supply, in the battery-side block | 10A | Contactor's own wire | ~0.4m |
+| — | E-stops, side by side, in the battery-side block | 2A | 14 AWG marine duplex | block → both buttons → contactor's OPEN wire, ~3m |
 
 ### 7.3 Wiring Construction
 
-**Single distribution gauge — 12 AWG.** Every load circuit except the pumps (A, B, D, F) and the E-stop control loop are wired in **one hook-up gauge, 12 AWG**, deliberately over-rated for the low-current circuits (fans, safelight) so the installer never has to decide which gauge goes where — one spool covers everything dry. The gauge is set by the 15 A circuit F, and the others simply carry it. The only exceptions are *specialized cables* (not gauge choices): Circuit **E**'s 40 A inverter DC feed is **8 AWG** (Victron's 6 mm² for ≤1.5 m); the battery main is **2/0** and the MPPT charge lead **6 AWG**; the pump feed (C1 and C2 together) is one **14 AWG 4-core round boat cable**, so a round gland can seal on it, and the wet-zone pump branches use **14 AWG tinned marine duplex**, the Fan-B swing jumper is a **16 AWG silicone-flex** coiled lead (for the repeated swing), and the exterior cooler cord is **SJOOW** — each a distinct cable type for its job.
+**Single distribution gauge — 12 AWG.** Every load circuit except the pumps (A, B, D, F) is wired in **one hook-up gauge, 12 AWG**, deliberately over-rated for the low-current circuits (fans, safelight) so the installer never has to decide which gauge goes where — one spool covers everything dry. The gauge is set by the 15 A circuit F, and the others simply carry it. The only exceptions are *specialized cables* (not gauge choices): Circuit **E**'s 40 A inverter DC feed is **8 AWG** (Victron's 6 mm² for ≤1.5 m); the battery main is **2/0** and the MPPT charge lead **6 AWG**; the pump feed (C1 and C2 together) is one **14 AWG 4-core round boat cable**, so a round gland can seal on it, the wet-zone pump branches and the E-stop loop use **14 AWG tinned marine duplex**, the Fan-B swing jumper is a **16 AWG silicone-flex** coiled lead (for the repeated swing), and the exterior cooler cord is **SJOOW** — each a distinct cable type for its job.
 
 **Conduit:** All DC wiring in gray corrugated conduit (Panduit or equivalent). Route in flat-profile cable trunking on the inner face of the container's near (pinhole-wall) top side rail (40 × 25mm PVC trunking, UV-stabilized). The flat profile is the compelling choice here because its 40mm base fits the rail's 60mm face and lets **every ceiling circuit lie in a single duct** along it — a round conduit sized for the same bundle would protrude much further into the already-tight interior — and the open channel with a snap-on cover lets the cables lay in (and be added or re-routed) without fishing. At the Blue Sea 5026 each circuit lands on its own #8-32 output screw: the ceiling circuits (A, B, D, F) on the top-edge slots, C1, C2 and E on the bottom-edge slots, and every circuit's return on its own negative-bus screw. The block's negative stud links to the (−) busbar and a 4 AWG jumper from the (+) busbar feeds its + stud; the main feed and the Cct C pump feed rise in front of the block, never behind or through it (Sheet 5). From the EP, the ceiling circuits (A, B, C, D, F) leave the IP65 enclosure through cable glands in its top, cross the enclosure top back to the wall, and climb a vertical run of the same 40 × 25mm trunking fixed to the wall behind the MPPT; it stops just under the top side rail, and each circuit steps forward under the rail at its own height into the ceiling trunk (Sheet 3 Detail A). In the trunk they lie in three rows, so a branch to a light passes over or under the others: C1 and F on top, D under them, A and B at the bottom; no conductor spans free air. The PV feed from the MC4 inlet stays outside the enclosure: it crosses in front of that riser trunk and drops on the wall to the right of the enclosure to reach the PV disconnect (Sheet 5).
 
@@ -270,7 +271,7 @@ Scale engineering elevation of the corridor-pump (C1) distribution on the plumbi
 
 **Grounding:** the protective ground is **equipotential bonding, not a site earth electrode**. The container steel shell, the inverter and cooler chassis, the AC equipment-ground, and the DC negative are all **permanently bonded to one point** at the main panel (4 AWG green/yellow from the battery-negative busbar to a lug on bare steel of the pinhole wall, just above the backboard). This bonding is what clears a fault — any positive-to-metal or AC-line-to-metal fault becomes a low-impedance short back to that point that opens the fuse or trips the GFCI — and it works **on any surface**, so the system does not depend on a ground driven into the earth (the same way an RV, boat, or portable generator is grounded; see §7.6).
 
-An **8-foot copper earth stake is optional, not a requirement** — its one practical benefit is **static dissipation**: a sun-baked steel box in a dry desert can build a static charge, and bleeding it to earth cuts nuisance zaps and settles less dust on drying prints. It is **not** lightning protection, and it is **not** part of the electrical-safety design (that's the bonding above). It is therefore a **soil-site option**: driven beside the power panel and clamped to the main-panel earth terminal; **on a hard surface (concrete, asphalt), or any deployment where static isn't a concern, it is omitted** — the bonding provides the full fault protection regardless. A convenient existing earth (building ground, grounded metal water pipe) serves in its place ([Operating Manual §1.5.17](operating-manual.md)). When the container is set **directly on bare soil** its own steel corner castings are in contact with earth and bleed static on their own — so even on soil the stake is only worth driving if the container is leveled up on **timber sleepers** ([Operating Manual §1.2.3](operating-manual.md)), which insulate the castings from the ground. Either way the inverter chassis, AC equipment-ground, and cooler ground tie to the same single point.
+An **8-foot copper earth stake is optional, not a requirement** — its one practical benefit is **static dissipation**: a sun-baked steel box in a dry desert can build a static charge, and bleeding it to earth cuts nuisance zaps and settles less dust on drying prints. It is **not** lightning protection, and it is **not** part of the electrical-safety design (that's the bonding above). It is therefore a **soil-site option**: driven beside the power panel and clamped to the main-panel earth terminal; **on a hard surface (concrete, asphalt), or any deployment where static isn't a concern, it is omitted** — the bonding provides the full fault protection regardless. A convenient existing earth (building ground, grounded metal water pipe) serves in its place ([Operating Manual §1.5.25](operating-manual.md)). When the container is set **directly on bare soil** its own steel corner castings are in contact with earth and bleed static on their own — so even on soil the stake is only worth driving if the container is leveled up on **timber sleepers** ([Operating Manual §1.2.3](operating-manual.md)), which insulate the castings from the ground. Either way the inverter chassis, AC equipment-ground, and cooler ground tie to the same single point.
 
 **Labelling:** Brady M210 wire labels at every terminal and every connector. Labels follow the circuit letter scheme (A–F; the pump circuit is dual-fused **C1**/**C2**) plus device description, and are part of the as-built record — they change with the wiring.
 
@@ -296,24 +297,33 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
 
 - **Emergency cut-off — two E-stops (inside + outside)** — a magnetic-latch battery
   contactor (Blue Sea ML-RBS, 500 A) sits in the battery (+) feed, downstream of the MRBF
-  fuse and upstream of the internal disconnect. It is tripped by **either of two E-stop
-  push-buttons wired in parallel**: a **red McMaster 6741K41 button on the external
-  power-panel face** (kills the DC system from outside, without entry) **and the same
-  button on the EP face inside** (so an operator already in the container kills it without
-  going out to the panel). Pressing either opens the contactor and cuts the battery
-  off. Solar and shore charging still feed the busbar until fascia switch 2 is off and the shore
-  cord is out (§7.7). The magnetic latch holds the contactor open at **zero standby current**; to
-  reset, find the cause, release both buttons, then push the contactor's knob in until it latches. A low-current 2 × 12 AWG control loop (both buttons in
-  parallel) runs to the contactor, the exterior leg penetrating the pinhole wall through a
-  sealed gland.
+  fuse and upstream of the internal disconnect. A red push button on the external power panel and the same one on
+  the EP face inside (both [McMaster 8382K265](https://www.mcmaster.com/8382K265/)) each open it.
+    - **What a press cuts:** the (+) busbar and every circuit, the inverter included, whatever is charging.
+    - **What stays live:** the battery side of the contactor and both charge wires. Solar and shore power go on
+      charging the battery. In a battery fire, turn switch 2 off and pull the shore cord too; a label at each button says so.
+    - **Wiring:** the contactor stays where it is and opens only when 12V is put on its orange wire
+      ([maker's instructions](https://images.boatid.com/blue-sea-systems/items/pdf/7700-installation-instructions.pdf)).
+      So the two buttons' push-to-make contacts stand side by side, and either press opens it. Their push-to-break contacts are not used.
+      A 10A fuse feeds the contactor's red wire and a 2A fuse the buttons, both from the battery side. The black wire goes to
+      the 5026's negative bus; insulate the brown and yellow wires.
+    - **Wire:** 14 AWG marine duplex. The contactor asks for 16 AWG or thicker, the buttons switch under 0.1A, and the
+      2A fuse is below the contacts' 2.5A rating at 24V DC.
+    - **A broken wire does not show,** so both buttons get a test press at every setup ([Operating Manual §1.5](operating-manual.md)).
+      The contactor needs 9 to 16V to open: if a fault pulls the battery lower than that, the main fuse is what protects.
+    - **Reset:** find the cause, turn the button to release it, then push the contactor's knob in until it latches.
 - **Battery main disconnect switch** (Blue Sea m-Series 300A) between the contactor and
   the distribution busbar — a manual isolator for the battery feed, one step of making the
   panel dead (§7.7) (the 200A fuse is overcurrent protection, not a switch).
 - **PV array disconnect** — a Blue Sea 6006 DC battery switch (300 A / 48 V DC) on the array→MPPT
-  line, on the EP fascia, isolates the *charge* side (which the battery-side E-stops do not
-  reach) for service or fault; MC4 connectors are not load-break rated (NEC 690.13).
-- **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead (6 AWG) close to
-  the battery protects the charge conductor, which the 200 A main fuse is too large to cover.
+  line, on the EP fascia, cuts the solar feed, which an E-stop leaves charging the battery; MC4 connectors are not
+  load-break rated (NEC 690.13).
+- **Charge-line fuses at the battery end** — both charge wires join the battery on the contactor's battery stud, each through
+  its own fuse there: 60A for the MPPT's 6 AWG wire, 20A for the shore charger's lead. The 200 A main fuse is too large to cover either.
+  The stud carries two lugs: the 2/0 battery cable's and, under it, one 6 AWG lug to the 60A fuse's lower stud. From that stud a second 6 AWG
+  wire feeds the 4-fuse block. Both short wires run in a sleeve, because an unfused wire may be no longer than 7in from the
+  battery without one, or 40in with one ([Blue Sea Systems, on the ABYC rule](https://www.bluesea.com/support/articles/Circuit_Protection/99/DC_Main_Overcurrent_Protection_Requirements)).
+  Torque the contactor's stud nuts to 15.8 N·m at most (its instructions).
 - **Main fuse at the battery terminal** — a terminal-mount MRBF fuse on the battery + post
   (≤180 mm, per ABYC E-11) protects the main cable along its whole length. It bolts straight onto the post, so no
   battery + cable runs without a fuse.
@@ -359,8 +369,8 @@ line follows them.
 4. **DC-side protection + positive isolation.** The inverter's 12V feed is fused off the
    (+) busbar on the backboard (40A ANL, 8 AWG, ~1 m) with a **dedicated DC disconnect**, so the entire AC
    subsystem is hard-isolated whenever the cooler is not running — which is most of the time.
-   **An E-stop does not replace this disconnect.** It opens only the battery's contactor (§7.5); the
-   inverter hangs on the (+) busbar, so on solar or shore power it can keep running.
+   An E-stop cuts this feed too, because the inverter hangs on the (+) busbar. It does not replace the
+   disconnect: the contactor closes again by hand with everything else on the busbar.
 5. **Galvanic isolation vs. bonding — by design.** A transformer pure-sine inverter already
    isolates the AC live/neutral conductors from the 12V battery side; rules 1–3 deliberately
    bond only the **safety grounds** to one point. Isolation (of the current-carrying
@@ -395,15 +405,17 @@ including this AC branch.
 
 ### 7.7 Making the Main Panel Dead {#panel-dead}
 
-Do this before opening the fuse box, taking the fascia off or tightening any terminal. Switch 1 or an E-stop
-alone does not make the panel dead: the battery, the solar charger and the shore charger each feed the (+) busbar.
+Do this before opening the fuse box, taking the fascia off or tightening any terminal. Switch 1 or an E-stop kills the
+(+) busbar and every circuit, but not the panel: the battery, the solar charger and the shore charger all feed the battery side of
+the contactor, which stands open on the backboard.
 
 | Live part | Fed by | Dead once |
 |---|---|---|
-| (+) busbar, fuse block, and the stud of switch 1 joined to the busbar | Battery through switch 1; solar through the 60A fuse; shore charger through the 20A fuse | Switches 1 and 2 are off and the shore cord is out |
-| Switch 1's other stud and its cable from the contactor | Battery, through the contactor | The contactor is locked off |
+| (+) busbar, fuse block, every circuit, and the stud of switch 1 joined to the busbar | The contactor, through switch 1 | Switch 1 is off, or the contactor is open |
+| Battery side of the contactor: its stud, the 60A fuse, the battery-side fuse block and both charge wires | Battery; solar, through switch 2; shore charger | The main fuse is off, switch 2 is off and the shore cord is out |
+| Switch 1's other stud and its cable from the contactor | The contactor | The contactor is locked off |
 | Switch 2's panel-side stud and the joined solar cables in the power panel: up to 41V in daylight | Solar panels | The panels are unplugged outside |
-| The wires to both E-stops | Battery side of the contactor | The main fuse is off |
+| The wires to both E-stops and the contactor's own wires | Battery side of the contactor, through the 2A and 10A fuses | The same three |
 | Shore charger's 120V side | Shore cord | The cord is out |
 | Inverter and solar charger inputs | Their own stored charge | The meter reads 0V |
 | Battery posts | Battery | **Never: keep them covered** |
@@ -416,12 +428,12 @@ alone does not make the panel dead: the battery, the solar charger and the shore
 5. With an insulated tool, undo the nut on the **main fuse**, lift the cable end and the fuse off, and cover the post and the
    cable end. Do the same at the second battery pack's fuse, if fitted.
 6. Try the **meter** on the battery posts: it must read the battery's voltage.
-7. Open the fuse box. **Check with the meter** from the (+) busbar to the (−) busbar, and to bare wall steel: 0V on both. If not, stop and find the source.
+7. Open the fuse box. **Check with the meter** from the (+) busbar to the (−) busbar, and to bare wall steel: 0V on both. Then from the 60A fuse's two studs and the battery-side fuse block's stud to the (−) busbar: 0V. If not, stop and find the source.
 8. To take the fascia off: raise the chemistry shelf, hold the fascia, and take out its 4 screws (2 on its front, 2 through the splash wall, under the shelf). Unbolt the main feed at the (+) busbar, then bring the fascia about 90mm forward on its other cables.
 9. Before touching anything behind it, **check with the meter** both studs of all four switches and the E-stop's terminals, each against the (−) busbar: 0V.
    Then try the meter on the battery posts once more.
 
-To put it back: main feed tight, fascia and fuse box closed, main fuse and its cable on, both E-stops released, cable tie off, the contactor's knob back to REMOTE and pushed in until it latches,
+To put it back: main feed tight, fascia and fuse box closed, main fuse and its cable on, cable tie off, the contactor's knob back to REMOTE,
 solar leads in, then [Operating Manual §1.5](operating-manual.md) from step 1.5.7. Plug the shore cord in last.
 
 ## 8. Parts List
@@ -437,14 +449,14 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,901<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$5,011<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,379<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,489<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
-electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries <!-- BEGIN parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block -->$889<!-- END parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block --> of
+electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries <!-- BEGIN parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block -->$899<!-- END parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+mrbf-holder+pv-array-disconnect+mppt-charge-fuse+anl-fuse-block+shore-output-fuse+inverter-dc-protection+inverter-dc-disconnect+wet-zone-connectors+wet-zone-plug+wet-zone-wedge-p+wet-zone-wedge-s+wet-zone-pins+wet-zone-sockets+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block --> of
 circuit-protection / wet-zone-sealing hardware per the [Electrical Safety Report](electrical-safety-report.md)
 §5 (interior **+** exterior emergency cut-offs, battery contactor, disconnect switch, terminal-mount fuse,
 PV array disconnect, MPPT charge-line + shore-charger fuses, **inverter DC fuse + disconnect**, sealed

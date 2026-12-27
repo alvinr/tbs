@@ -37,7 +37,6 @@ def enclosure():
     """What stands in the enclosure, and its cable glands."""
     fuses = {n: (f"Fuse {c} ({em.CCT_FUSE[c]} — {em.CCT[c][1]})", em.CCT[c][0]) for c, n in t.FUSEBLK_SLOT.items()}
     P = bought.put("fuse-block-5026", None, "", (em._FBLK_X0, em._FBLK_YD, em._FBLK_Z0), fuses=fuses)
-    P += bought.put("mppt-charge-fuse", None, "Charge-line Fuse (60A, MPPT -> battery)", (em.CHG_FUSE_X0, em._FBLK_YD, em.CHG_FUSE_Z0))
     for sign, reg in (("+", "dc-busbar-pos"), ("-", "dc-busbar-neg")):
         P += bought.put(reg, None, f"Busbar ({sign})", (*em.BUS_AT[sign], em.BUS_Z0), studs=[z - em.BUS_Z0 for z in em.BUS_STUD_Z[sign]])
     for cable, (side, size, x, y) in em.EP_GLANDS.items():
@@ -59,7 +58,8 @@ def board():
     post = "Battery - post stud"
     P.append(Part(post, post, K.rod((x, y, t.BA_H_HI), UP, 4, z - t.CABLE_2_0_R - t.BA_H_HI), None, "lifepo4-100ah", "#8A8A8A", make="bought", plain=True))
     for reg, name, at in (("shore-charger", "Shore charger (Victron Blue Smart IP65 12/15)", (t.SHORE_CHG_X, BOARD, t.SHORE_CHG_Z)), ("cooler-inverter", "Cct E Inverter (12->120V AC)", (t.INVERTER_X, BOARD, t.INVERTER_Z)),
-                          ("inverter-dc-protection", "Inverter fuse (Blue Sea 5005, 40A ANL)", (em.INV_FUSE_X0, BOARD, em.INV_FUSE_Z0)), ("mppt-100-50", "MPPT Controller (100/50)", (t.EP_X + 15, FACE, t.EP_H_HI - t.MPPT_H)),
+                          ("inverter-dc-protection", "Inverter fuse (Blue Sea 5005, 40A ANL)", (em.INV_FUSE_X0, BOARD, em.INV_FUSE_Z0)), ("mppt-charge-fuse", "Charge-line Fuse (60A, MPPT to battery)", (em.CHG_FUSE_X0, BOARD, em.CHG_FUSE_Z0)),
+                          ("battery-fuse-block", "Battery-side fuse block (Blue Sea 5045)", (em.FUSE4_X0, BOARD, em.FUSE4_Z0)), ("mppt-100-50", "MPPT Controller (100/50)", (t.EP_X + 15, FACE, t.EP_H_HI - t.MPPT_H)),
                           ("relay-12v-iso", "", (em.RM_X0, em.RM_Y0, em.RM_Z0))):
         P += bought.put(reg, None, name, at)
     return P + bought.put("estop-internal", None, "Interior E-stop", (t.EP_X + t.EP_ESTOP_DX, FACE + t.ESTOP_PLATE_T, t.EP_ESTOP_Z), plate=t.ESTOP_PLATE_T)

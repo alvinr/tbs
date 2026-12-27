@@ -1,6 +1,6 @@
-routing-sources-sha: 4a4eccde34e8
+routing-sources-sha: febf43076360
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=3386 solids=2559  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3472 solids=2559  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -31,10 +31,10 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=1952 and their 1111 bends, against 11614 parts
+pipes and cables tested=2004 and their 1147 bends, against 11658 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
-parts tested against each other=2801
+parts tested against each other=2809
 parts through another part=0
 part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 1 allowlisted
@@ -42,7 +42,7 @@ unsupported spans (>500mm)=0 new, 1 allowlisted
 parts inside a container top side rail=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 90  (0 OPEN, 90 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 91  (0 OPEN, 91 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 1               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 2               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 3.5mm < 9mm  in M6 mount hole 3               [OK] the pinhole-holder M6 sits in its own Ø7 clearance-hole marker (drawn through both plates) — the hole, not a member edge
@@ -55,6 +55,7 @@ grip-bolt orientation/grip flags: 90  (0 OPEN, 90 sanctioned)  (EDGE = hole < 1.
   EDGE      Solar busbar (-) mounting screw M5x35    axis Yd D5  edge 4.0mm < 8mm  in Solar busbar (-) M5 nyloc     [OK] the screw threads through its own nyloc nut — the nut is not a member plate
   EDGE      Cheek Wing Bolt M5 L                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 L         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
   EDGE      Cheek Wing Bolt M5 R                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 R         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
+  EDGE      Fuse block screw #8 × 1in                axis Yd D4  edge 4.2mm < 6mm  in Battery-side fuse block (Blu  [OK] the 5045 fuse block's own ear holes, 65.1mm centers (maker's drawing) — the maker's hole, not a drilled joint
   EDGE      Master pump switch (Cct C, on EP) screw  axis Yd D5  edge 5.4mm < 7mm  in Master pump switch (Cct C, o  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
   EDGE      Main Disconnect (m-Series) screw #10 x 1 axis Yd D5  edge 5.4mm < 7mm  in Main Disconnect (m-Series) b  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint
   EDGE      Inverter disconnect (Blue Sea 6006) scre axis Yd D5  edge 5.4mm < 7mm  in Inverter disconnect (Blue Se  [OK] the battery switch's own corner holes, 55.25mm centers (eng-specs data sheet) — the maker's hole, not a drilled joint

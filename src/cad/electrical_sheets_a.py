@@ -118,7 +118,8 @@ def board():
 
 FUSES = (("A", "Vent fan, exhaust", "5A", "12 AWG", t.FAN_DRAW_W), ("B", "Vent fan, intake", "5A", "12 AWG", t.FAN_DRAW_W), ("C1", "Corridor pumps", "15A", "14 AWG", t.PUMP_DRAW_W),
          ("C2", "Tray-drain P-04", "10A", "14 AWG", t.PUMP_DRAW_W), ("D", "Safelight", "5A", "12 AWG", t.SAFELIGHT_W), ("E", "Evap cooler (inv.)", "40A", "8 AWG", t.EVAP_COOLER_W_BUS),
-         ("F", "White LED strip ×4", "15A", "12 AWG", t.WHITE_LIGHT_W), ("SC", "Shore charger IN", "20A", "factory", 180))
+         ("F", "White LED strip ×4", "15A", "12 AWG", t.WHITE_LIGHT_W))
+BATTERY_FUSES = (("5005", "MPPT charge line", "60A", "6 AWG"), ("5045", "Shore charger", "20A", "factory"), ("5045", "Contactor supply", "10A", "its own"), ("5045", "E-stops", "2A", "14 AWG"))
 
 
 def labels(v, big):
@@ -157,6 +158,8 @@ def sheet5():
         (t.EP_RISER_X, 1580, "40×25 PVC riser trunk,\nbehind the MPPT, then up\nthe wall → ceiling: Cct\nA, B, C, D, F", GREY),
         (D.X1 - 5, 1300, "18mm side lip", PLYC),
         (D.ESTOP[0], D.ESTOP[1], "interior E-stop\non its steel plate", RED),
+        (em.FUSE4_X0 + 90, em.FUSE4_Z0 + 25, "Blue Sea 5045: shore\n20A, contactor 10A,\nE-stops 2A", GREY),
+        (em.CHG_FUSE_XC, em.CHG_FUSE_Z0 + 30, "60A 5005,\nMPPT charge line", GREY),
         (em.wire_points("battery -")[-2][0], 850, "battery − 2/0", C_OUT),
         (em.INV_FUSE_X0 + 20, 780, "40A ANL 5005,\nCct E", "#127A66"),
         (D.X1 - D.T18 / 2, t.EP_FASCIA_SCREW_Z[0], "fascia screws, #8 × 2in:\n2 here, 2 through the\nsplash wall", GREY),
@@ -202,38 +205,38 @@ def sheet5():
         (D.X1 - 5, 1400, "side lip, 18mm", PLYC),
         (2090, 1355, f"IP65 enclosure (DC\nterminals) {t.IP65_ENCL_W}×{fmt_num(t.IP65_ENCL_H)}×{fmt_mm(t.IP65_ENCL_D)}\nstainless", GREY),
         (em.PV_DROP_X, 1220, "PV+ in, 10 AWG", LUG),
-        (2081, 1235, "60A charge fuse,\nBlue Sea 5005\n(MPPT → batt)", GREY),
         (em.BUS_AT["+"][0], 1225, "+ / − busbars (2301 /\n2303), upright (Detail 1)", RED),
         (D.X1 - 30, 1130, "fascia, 18mm", PLYC)], ha="right", fs=6)
     WS.column(d, x2 + 206, [
         (1860, 1520, "MPPT on the\ncross-member", GREY),
         (em.EP_GLANDS["B +"][2], t.IP65_ENCL_Z0 + t.IP65_ENCL_H + 10, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top, one\nper cable (Sheet 10)", C_OUT),
-        (em._FBLK_X0 + 4, 1240, "Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots (7 used) ·\n2× + stud", GREY),
+        (em._FBLK_X0 + 4, 1240, f"Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots ({len(t.FUSEBLK_SLOT)} used) ·\n2× + stud", GREY),
         (em.FUSE_POS["C1"][0], 1166, f"C1·C2; {sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in\nthe floor (Sheet 10)", CC),
         (em.MSW_X + 20, 1112, "fascia switch row in\nstart-up order: 1 main ·\n2 PV · 3 Cct-E · 4 pumps\n(shut down 4→1)", RED)], fs=6)
 
-    s.table(x2 - 40, 107, [0, 14, 60, 80, 102], ["POS", "CIRCUIT", "FUSE", "WIRE", "LOAD"], [[a, b, c, e, f"{q:g} W"] for a, b, c, e, q in FUSES], pitch=4.8, fs=6.2, w=120)
-    s.text(x2 - 40, 110.5, "FUSE SCHEDULE — BLUE SEA 5026", fs=7.4, bold=True, va="bottom")
+    s.table(x2 - 40, 107, [0, 14, 60, 80, 102], ["POS", "CIRCUIT", "FUSE", "WIRE", "LOAD"], [[a, b, c, e, f"{q:g} W"] for a, b, c, e, q in FUSES] + [[*q, ""] for q in BATTERY_FUSES], pitch=4.8, fs=6.2, w=120)
+    s.text(x2 - 40, 110.5, "FUSE SCHEDULE", fs=7.4, bold=True, va="bottom")
     px, pz = em.BUS_AT["+"][0], em.BUS_Z0 + t.BUSBAR_HOLE_INSET
-    q = s.view(434, 69, 36, 32, 1, 6 + t.EP_FACE_YD, pz - 16, None, look="left")
-    s.text(452, 106, "DETAIL 1 — BUSBAR SCREW (1:1)", fs=6.6, bold=True, ha="center")
+    q = s.view(456, 69, 36, 32, 1, 6 + t.EP_FACE_YD, pz - 16, None, look="left")
+    s.text(474, 106, "DETAIL 1 — BUSBAR SCREW (1:1)", fs=6.6, bold=True, ha="center")
     q.cut(px, [p.key for p in parts if p.key.startswith(("plate", "bus-spacer", "Busbar (+)"))], fasteners=False)
     VS.pins(q, "Busbar (+) screw")
-    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + 4, pz + 10, 476, 97, "busbar base", fs=6)
-    q.lead(t.IP65_PLATE_YD + 10, pz + 5, 476, 91, f"spacer {fmt_mm(t.BUSBAR_POS_SPACER)}", fs=6)
-    q.lead(t.IP65_PLATE_YD - 1, pz - 12, 476, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
-    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + t.BUSBAR_FLANGE_T + 2, pz, 476, 82, f"M5×{t.BUSBAR_SCREW_L_POS} zinc pan\nhead ((−) bar:\n×{t.BUSBAR_SCREW_L}, no spacer)", fs=6)
+    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + 4, pz + 10, 498, 97, "busbar base", fs=6)
+    q.lead(t.IP65_PLATE_YD + 10, pz + 5, 498, 91, f"spacer {fmt_mm(t.BUSBAR_POS_SPACER)}", fs=6)
+    q.lead(t.IP65_PLATE_YD - 1, pz - 12, 498, 73, f"removable back\nplate {fmt_mm(t.IP65_PLATE_T)}", fs=6)
+    q.lead(t.IP65_PLATE_YD + t.BUSBAR_POS_SPACER + t.BUSBAR_FLANGE_T + 2, pz, 498, 82, f"M5×{t.BUSBAR_SCREW_L_POS} zinc pan\nhead ((−) bar:\n×{t.BUSBAR_SCREW_L}, no spacer)", fs=6)
     rx, rz = em.RM_X0 + t.RELAY_CX[0], em.RM_TOP + t.RELAY_TAB_L - t.RELAY_TAB_HOLE_IN
-    q = s.view(434, 28, 36, 30, 1, 80 + t.EP_FACE_YD, rz - 19, None, look="left")
-    s.text(452, 62, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")
+    q = s.view(384, 70, 36, 30, 1, 80 + t.EP_FACE_YD, rz - 19, None, look="left")
+    s.text(402, 106, "DETAIL 2 — RELAY TAB (1:1)", fs=6.6, bold=True, ha="center")
     q.cut(rx, [p.key for p in parts if p.key.startswith(("cross", "Relay F mounting", "Relay block", "packer-F"))], fasteners=False)
     VS.pins(q, "Relay tab screw")
-    q.lead(103 + t.EP_FACE_YD, rz - 4.5, 476, 36, f"{t.RELAY_PACKER_N} M5 washers\npack it out", fs=6)
-    q.lead(108 + t.EP_FACE_YD, rz + 1, 476, 50, "#6 × 5/8in screw,\nM5 washer", fs=6)
+    q.lead(103 + t.EP_FACE_YD, rz - 4.5, 425, 79, f"{t.RELAY_PACKER_N} M5 washers\npack it out", fs=6)
+    q.lead(108 + t.EP_FACE_YD, rz + 1, 425, 93, "#6 × 5/8in screw,\nM5 washer", fs=6)
     s.notes(["NOTES",
              "· Feed: 200A MRBF main fuse on the battery + post → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
              "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
-             "· Charge: PV array → MPPT 100/50 → busbars. Ratings per Sheet 1. Reach-optimized, on a plywood backboard cut from the chem-shelf sheet.",
+             "· Charge: the MPPT and the shore charger join the battery on the contactor's battery stud, each through its own fuse there (60A 5005, 20A in the 5045), so switch 1 and the E-stops do not stop them. The 6 AWG link from the stud to the 5005 and the feed on to the 5045 run in a sleeve.",
+             "· E-stops: two push-to-make contacts side by side (Sheet 7), 14 AWG marine duplex. Label beside each button: battery fire: switch 2 off and shore cord out.",
              "· Cct E: 6006 disconnect (3rd in the row) + 40A 5005 ANL below the fascia → inverter, 8 AWG.",
              "· 120V: the shore charger plugs into its own outlet box on the near side lip; the inverter's whole 2ft cord plugs up into an inlet box on the other lip, open at the bottom. 14/2 UF-B between the boxes, ground on every device.",
              f"· Backboard on the wall's inner flats: {len(t.EP_STUDS)}× M6 × 30 CD weld studs (X{t.EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[0][0])}; X{t.EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in t.EP_STUDS if x == t.EP_STUDS[-1][0])}), {fmt_dia(t.WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
@@ -245,6 +248,7 @@ def sheet5():
              f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads (Detail 1) through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
              f"· The MPPT cross-member seats {fmt_mm(D.REBATE)} into each side lip; the fascia laps the far lip and butts against the splash wall on 4 #8 × 2in screws (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
+             f"· 5005 fuse blocks: 2 #10 × 1in each, {fmt_mm(t.ANL_HOLE_P)} apart. 5045: 2 #8 × 1in, {fmt_mm(t.FUSE4_HOLES[1] - t.FUSE4_HOLES[0])} apart. Tie the 60A line's drop to the Cct E feed with cable ties.",
              f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",
              "· Board positions are the 3D model's; the wall is left out of the section."])
     return s

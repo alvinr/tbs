@@ -142,7 +142,7 @@ def draw_sheet1():
     # 2b. MPPT charge-line fuse — protects the MPPT→battery conductor (6 AWG)
     rbox(ax, LX + 30, 254, LW - 60, 10.5,
          "60A CHARGE-LINE FUSE  (MPPT → battery)",
-         "Close to the battery  |  6 AWG charge conductor",
+         "At the contactor's battery stud  |  6 AWG charge conductor",
          fc=C_WARN, ts=8.3, ss=6.4)
     varrow(ax, CX, 271.5, 264.5, col=C_CL)
     wlabel(ax, CX + 4.5, 268, "6 AWG  |  Charge +", size=6.8)
@@ -166,7 +166,7 @@ def draw_sheet1():
     # 4b. Remote battery switch (contactor) — tripped by the external E-stop  y=7.24–7.71
     rbox(ax, bx, 185.75, bw, 11.75,
          "REMOTE BATTERY SWITCH  (contactor)",
-         "Blue Sea ML-RBS 500A magnetic-latch  |  trips OFF on either E-stop (in/out)",
+         "Blue Sea ML-RBS 500A magnetic-latch  |  either E-stop (in/out) opens it",
          fc=C_WARN, ts=9.0, ss=6.8)
     varrow(ax, CX, 204.5, 197.5, col=C_OUT)
 
@@ -209,9 +209,9 @@ def draw_sheet1():
 
     # Horizontal arrow: battery right → shore charger left
     mid_y = SC_Y + 13.75
-    ax.annotate("", xy=(SC_X, mid_y), xytext=(LX + LW, mid_y),
+    ax.annotate("", xy=(LX + LW, mid_y), xytext=(SC_X, mid_y),
                 arrowprops=dict(arrowstyle="-|>", color="#A07820", lw=2.0), zorder=5)
-    wlabel(ax, LX + LW + 3.75, mid_y + 5, "Factory leads  |  20A, 5026 slot 10")
+    wlabel(ax, (LX + LW + SC_X) / 2, mid_y + 8, "Factory leads\n20A fuse", ha="center", size=6.4)
 
     # NEMA 5-15P inlet below shore charger
     rbox(ax, SC_X, SC_Y - 33.75, SC_W, 20,
@@ -226,21 +226,21 @@ def draw_sheet1():
     es_y, es_h = 158, 15
     rbox(ax, SC_X, es_y, SC_W, es_h,
          "EMERGENCY CUT-OFF  (E-STOP) — external panel",
-         "Red 6741K41 E-stop on power-panel face  →  trips contactor OFF (1 of 2)",
+         "8382K265, push to make, on the power panel  →  opens the contactor (1 of 2)",
          fc=C_WARN, ts=9.0, ss=7.0)
     # low-current control loop: contactor (left chain) → external E-stop
     ax.annotate("", xy=(SC_X, es_y + es_h / 2), xytext=(bx + bw, 193),
                 arrowprops=dict(arrowstyle="-|>", color="#6A3DA8",
                                 lw=1.6, linestyle=(0, (4, 2))), zorder=7)
     wlabel(ax, (bx + bw + SC_X) / 2 - 2.5, 197.25,
-           "Control 2× 12 AWG\npinhole-wall gland\nparallel: either E-stop trips it", ha="center", size=6.8)
-    # interior E-stop on the EP face — paralleled with the exterior one (kill from inside too).
+           "14/2 marine cable, 2A fuse\n(contactor's supply: 10A)\nside by side: either opens it", ha="center", size=6.8)
+    # interior E-stop on the EP face — side by side with the exterior one (cut off from inside too).
     # Sits BELOW the distribution bus (y≈5.98) — the external E-stop is above it — so the bus runs
     # cleanly in the gap between the two E-stop boxes instead of straight through this one.
     ies_y = 129.5
     rbox(ax, SC_X, ies_y, SC_W, es_h,
          "EMERGENCY CUT-OFF  (E-STOP) — interior EP",
-         "Red IP65 mushroom on the EP face  →  also trips contactor OFF (2 of 2)",
+         "8382K265, push to make, on the EP face  →  opens the contactor (2 of 2)",
          fc=C_WARN, ts=9.0, ss=7.0)
     ax.annotate("", xy=(SC_X, ies_y + es_h / 2), xytext=(bx + bw, 187.5),
                 arrowprops=dict(arrowstyle="-|>", color="#6A3DA8",
@@ -1778,7 +1778,12 @@ def draw_sheet5():
         ("D", "Safelight",           "5A",  "12 AWG", f"{SAFELIGHT_W} W",   "#8E44AD"),
         ("E", "Evap cooler (inv.)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS} W",   "#16A085"),
         ("F", "White LED strip ×4",  "15A", "12 AWG", f"{_eb.WHITE_LIGHT_W} W",  "#F1C40F"),
-        ("SC", "Shore charger IN",   "20A", "factory", "180 W", "#2E7D5A"),
+    ]
+    BATTERY_FUSES = [
+        ("5005", "MPPT charge line",  "60A", "6 AWG",   "", "#2060A0"),
+        ("5045", "Shore charger",     "20A", "factory", "180 W", "#2E7D5A"),
+        ("5045", "Contactor supply",  "10A", "its own", "", "#C42B1C"),
+        ("5045", "E-stops",           "2A",  "14 AWG",  "", "#6A3DA8"),
     ]
 
     fig, ax = plt.subplots(figsize=(16.5, 10.0))
@@ -1844,7 +1849,7 @@ def draw_sheet5():
     for _z in EP_FASCIA_SCREW_Z:
         ax.add_patch(mpatches.Circle((_fx, _z), WS8_HEAD_D / 2, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=6.5))
         ax.plot([em.EP_PLY_X0 - EP_X, em.EP_PLY_X0 + SKID_BLOCK_SCREW_L - EP_X], [_z, _z], color=C_OUT, lw=1.0, ls=(0, (3, 1.5)), zorder=6.5)
-    leader(ax, em.EP_PLY_X0 + 30 - EP_X, EP_FASCIA_SCREW_Z[0], LCX, 812, "Fascia: 4 #8 × 2in, Z{} and {}: 2 from the room into the far lip,\n2 through the splash wall, from under the chem shelf".format(*EP_FASCIA_SCREW_Z), fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.EP_PLY_X0 + 30 - EP_X, EP_FASCIA_SCREW_Z[0], LCX, 835, "Fascia: 4 #8 × 2in, Z{} and {}:\n2 from the room into the far lip,\n2 through the splash wall, from under the chem shelf".format(*EP_FASCIA_SCREW_Z), fs=5.6, color=C_DIM, ha="right")
 
     def _m6006(cx, cz):
         ax.add_patch(R((cx - _h6, cz - _h6), DISCONNECT_D, DISCONNECT_D, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
@@ -1869,14 +1874,14 @@ def draw_sheet5():
         ax.text(sx, dz + 48, str(n), ha="center", va="bottom", fontsize=6, fontweight="bold", color=C_OUT, zorder=6)
     leader(ax, MSW_DX - 25, dz + 20, LCX, 1020, "Fascia switch row in start-up order\n1 main · 2 PV · 3 Cct-E · 4 pumps (shut down 4→1)", fs=5.6, color=C_DIM, ha="right")
 
-    # ── IP65 enclosure (fuse block 5026 + busbars + charge fuse) at chest height ──
+    # ── IP65 enclosure (fuse block 5026 + busbars) at chest height ──
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
     leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H, LCX, 1410, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless,\n4× M6×25 into tee-nuts, {IP65_WASHER_N} washers behind each corner", fs=5.6, color=C_DIM, ha="right")
     for _x, _z in IP65_SCREWS:
         ax.add_patch(mpatches.Circle((_x - EP_X, _z), 6, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=7))
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
-    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
+    from tbs_constants import FUSE4_L, FUSE4_W, FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
     from tbs_constants import RELAY_CX, RELAY_TAB_W, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_PACKER_N, M5_WASHER_OD, M5_PAN_HEAD_D, BUSBAR_HOLE_INSET, BUSBAR_HOLE_PITCH, BUSBAR_SCREW_L
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
@@ -1913,7 +1918,7 @@ def draw_sheet5():
         wire(c + " -", color="#202020", lw=0.6, ls=(0, (3, 1)))
     for c in "DF":
         wire(c + " feed", color=ccol[c], lw=1.0)
-    for c in ("shore +", "shore -", "5026 -", "5026 +", "charge +", "charge bus", "charge -", "bond", "relay ground"):
+    for c in ("shore +", "shore -", "5026 -", "5026 +", "charge +", "charge link", "fuse feed", "control", "coil ground", "charge -", "bond", "relay ground"):
         wire(c)
     ax.add_patch(R((em.INV_FUSE_X0 + ox, em.INV_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # Cct E: 5005 below the fascia, 6006 on it
     _m6006(em.INV_DISC_CX + ox, em.INV_DISC_CZ)
@@ -1932,7 +1937,7 @@ def draw_sheet5():
            fs=5.6, color=C_DIM, ha="right")
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.EP_GLANDS["B +"][2] + ox, top + 9, LCX, 1500, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top: A·B + and all − returns, relay feeds,\npump cable, relay ground, bonding wire", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, em.EP_GLANDS["shore -"][2] + ox, IP65_ENCL_Z0 - 9, LCX, 1135, f"{sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in the floor: main feed, battery −, inverter ±,\ncharger ±, shore ±, C1 · C2 and the pump cable", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.EP_GLANDS["shore -"][2] + ox, IP65_ENCL_Z0 - 9, LCX, 1135, f"{sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in the floor: main feed, battery −, inverter ±,\ncharger −, shore −, contactor ground,\nC1 · C2 and the pump cable", fs=5.6, color=C_DIM, ha="right")
     for tag, col in (("+", "#C0392B"), ("-", "#2C2C2C")):  # the busbars stand upright
         bx = em.BUS_AT[tag][0] + ox
         ax.add_patch(R((bx - BUSBAR_H / 2, em.BUS_Z0), BUSBAR_H, BUSBAR_L, fc=col, ec=C_OUT, lw=0.7, zorder=4))
@@ -1943,8 +1948,10 @@ def draw_sheet5():
             ax.add_patch(Circle((bx, z_), 3.2, fc="#B0B0B0", ec=C_OUT, lw=0.4, zorder=5))
     leader(ax, em.BUS_AT["-"][0] + ox, em.BUS_Z0 + BUSBAR_L - BUSBAR_HOLE_INSET, LCX, 1320,
            f"+ / − busbars (2301 / 2303), upright, 2 screws each:\nM5×{BUSBAR_SCREW_L_POS} on {fmt_mm(BUSBAR_POS_SPACER)} spacers (+), M5×{BUSBAR_SCREW_L} (−)", fs=5.6, color=C_DIM, ha="right")
-    ax.add_patch(R((em.CHG_FUSE_X0 - EP_X, em.CHG_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # 5005 on the box back plate
-    leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + 10, LCX, 1185, "60A charge fuse, Blue Sea 5005 (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
+    ax.add_patch(R((em.CHG_FUSE_X0 - EP_X, em.CHG_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))
+    ax.add_patch(R((em.FUSE4_X0 - EP_X, em.FUSE4_Z0), FUSE4_L, FUSE4_W, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))
+    leader(ax, em.FUSE4_X0 - EP_X + FUSE4_L - 8, em.FUSE4_Z0 + 8, LCX, 745, "Blue Sea 5045, battery side of the contactor:\nshore 20A · contactor 10A · E-stops 2A", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + 10, LCX, 500, "60A charge fuse, Blue Sea 5005 (MPPT →\nbattery side of the contactor)", fs=5.6, color=C_DIM, ha="right")
 
     # ── MPPT (top of the reachable stack — was ~1970) ──
     mz = eh1 - MPPT_H                                     # 1460
@@ -1990,30 +1997,32 @@ def draw_sheet5():
     # ── Fuse schedule table (right, same mm coordinate space) ──
     tx = EP_COL_W + 640                                  # right of the callout column
     th = eh1 - 50                                        # header Z
-    ax.text(tx, eh1 + 80, "FUSE SCHEDULE — BLUE SEA 5026  (Cct A–G)", ha="left",
+    ax.text(tx, eh1 + 80, "FUSE SCHEDULE", ha="left",
             va="bottom", fontsize=8.5, fontweight="bold", color=TITLE_COL)
     cols = [(tx + 55, "POS", "center"), (tx + 100, "CIRCUIT", "left"),
             (tx + 400, "FUSE", "center"), (tx + 540, "WIRE", "center"), (tx + 700, "LOAD", "center")]
     for cxt, label, hh in cols:
         ax.text(cxt, th, label, ha=hh, va="center", fontsize=7.0, fontweight="bold", color=C_OUT)
     ax.plot([tx - 20, tx + 790], [th - 28, th - 28], color=C_OUT, lw=1.0)
-    row_h = 72
-    for i, (lt, nm, fz, wr, ld, col) in enumerate(CIRCUITS5):
+    rows5 = CIRCUITS5 + BATTERY_FUSES
+    row_h = 576 / len(rows5)
+    for i, (lt, nm, fz, wr, ld, col) in enumerate(rows5):
         ry = th - 60 - i * row_h
         ax.add_patch(R((tx - 5, ry - 16), 34, 32, fc=col, ec=C_OUT, lw=0.7))
-        ax.text(tx + 55, ry, lt, ha="center", va="center", fontsize=7.0, fontweight="bold")
+        ax.text(tx + 62, ry, lt, ha="center", va="center", fontsize=7.0 if len(lt) < 3 else 5.8, fontweight="bold")
         ax.text(tx + 100, ry, nm, ha="left", va="center", fontsize=6.6)
         ax.text(tx + 400, ry, fz, ha="center", va="center", fontsize=6.8, fontweight="bold")
         ax.text(tx + 540, ry, wr, ha="center", va="center", fontsize=6.4)
         ax.text(tx + 700, ry, ld, ha="center", va="center", fontsize=6.4)
-    botline = th - 60 - len(CIRCUITS5) * row_h + 36
+    botline = th - 60 - (len(rows5) - 1) * row_h - 26
     ax.plot([tx - 20, tx + 790], [botline, botline], color=C_OUT, lw=0.8)
     draw_notes(ax, [
         "NOTES",
         "· Feed: Battery (+) post fuse, 200A MRBF → contactor → main disconnect (Blue Sea m-Series) → (+) busbar → fuse block.",
         "· Circuits C1/C2 are switched at the on-panel 2-POLE MASTER PUMP SWITCH (one throw kills both) before they leave for the pumps (Sheet 4).",
         "· 120V: the shore charger plugs into its own outlet box on the side lip; the inverter's whole 2ft cord plugs up into an inlet box on the other lip, open at the bottom. Four one-gang PVC boxes, 14/2 UF-B between them, ground on every device; the inlet's steel plate is piece 9 of Sheet 9.",
-        "· Charge: PV array → MPPT 100/50 → busbars.  Layout mirrors the 3D model; ratings per Sheet 1.",
+        "· Charge: the MPPT and the shore charger join the battery on the contactor's battery stud, each through its own fuse there, so switch 1 and the E-stops do not stop them. 6 AWG link and feed in a sleeve.",
+        "· E-stops: two push-to-make contacts side by side (Sheet 7). Label beside each button: battery fire: switch 2 off and shore cord out.",
         f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
         f"· Backboard on the wall's inner flats: {len(EP_STUDS)}× M6 × 30 CD weld studs (X{EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[0][0])}; X{EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[-1][0])}), {fmt_dia(WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
         f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
@@ -2081,7 +2090,7 @@ def draw_sheet6():
 
     # Emergency cut-off (E-stop) — external battery kill; trips the battery contactor
     ESTOP_X, ESTOP_Y = PP_ESTOP_XY   # E-stop center
-    ESTOP_R      = ESTOP_BTN_D / 2   # 6741K41 button
+    ESTOP_R      = ESTOP_BTN_D / 2   # 8382K265 button
     ESTOP_DEPTH  = ESTOP_BODY_D      # contact body behind the plate (mm)
     C_ESTOP      = "#C42B1C"  # emergency red
 
@@ -2144,7 +2153,7 @@ def draw_sheet6():
             draw_circle(ax_a, bx, bz + s_ * PV_BUS_MOUNT / 2, PWR_HOOD_SEAL_OD / 2, lw=0.8, color=C_DIM, zorder=5)
             draw_circle(ax_a, bx, bz + s_ * PV_BUS_MOUNT / 2, M5_PAN_HEAD_D / 2, lw=0.8, color=C_DIM, zorder=5)
 
-    # Emergency cut-off (E-stop) — McMaster 6741K41, 22mm mount
+    # Emergency cut-off (E-stop) — McMaster 8382K265, 22mm mount
     ax_a.add_patch(mpatches.Circle((ESTOP_X, ESTOP_Y), ESTOP_R, fc=C_ESTOP, ec="#7A1810", lw=1.4, zorder=6))
     ax_a.text(ESTOP_X, ESTOP_Y - ESTOP_R - 4, "STOP", ha="center", va="top", fontsize=6.5, fontweight="bold",
               color=C_ESTOP, zorder=7, **FONT)
@@ -2186,7 +2195,7 @@ def draw_sheet6():
 
     leader(ax_a, (ESTOP_X), (ESTOP_Y + ESTOP_R + 3),
            ESTOP_X + 40, FLANGE_MID_Z,
-           f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount · {fmt_in(ESTOP_BTN_D)} button · TRIPS BATTERY CONTACTOR",
+           f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 8382K265 · 22mm mount · {fmt_in(ESTOP_BTN_D)} button · OPENS BATTERY CONTACTOR",
            fs=6.5, color=C_ESTOP, ha="center", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (PLATE_W - MOUNT_INSET + MOUNT_HOLE_D),
@@ -2333,7 +2342,7 @@ def draw_sheet6():
            f"VALLEY CLOSURES {fmt_mm(PWR_PANEL_CLOSURE_T)} steel,\nwelded in at the flange edge;\nSikaflex-1a at the weld toes\n(water- + light-tight)",
            fs=6, color=C_OUT, ha="left", va="top", arrow_style="-|>", font=FONT)
     draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{fmt_mm(PLATE_H)} PLATE", fs=6, right=True, font=FONT)
-    ax_b.text(-ext_pad + 12, -60, f"In transport the deepest device (shore-inlet cover, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope;\nthe outlet's cover ({fmt_mm(round(PP_DUPLEX_COVER_D))} deep) comes off and the travel plate goes on. Depth axis not to scale.",
+    ax_b.text(-ext_pad + 12, -60, f"In transport the deepest device (the E-stop's head, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope;\nthe outlet's cover ({fmt_mm(round(PP_DUPLEX_COVER_D))} deep) comes off and the travel plate goes on. Depth axis not to scale.",
               fontsize=5.6, color=C_DIM, ha="left", va="top", **FONT)
 
     # ═════════════════════════════════════════════════════════════════════════
@@ -2445,12 +2454,12 @@ def draw_sheet6():
                                     linestyle=(0, (4, 2))), zorder=3)
 
     sbox(ax_c, 5, row_es, 28, 9,
-         "EMERGENCY E-STOP", "McMaster 6741K41", fc="#F6D6D2", tc=C_ESTOP)
+         "EMERGENCY E-STOP", "McMaster 8382K265", fc="#F6D6D2", tc=C_ESTOP)
     carrow(ax_c, 33, row_es + 4.5, 45)
     sbox(ax_c, 45, row_es, 30, 9,
          "PENETRATION BOX", "E-stop button", fc=C_ALUM)
     carrow(ax_c, 75, row_es + 4.5, 100)
-    ax_c.text(87.5, row_es + 6.5, "control 2×12 AWG", fontsize=6, color=C_CTRL,
+    ax_c.text(87.5, row_es + 6.5, "14/2 marine, 2A", fontsize=6, color=C_CTRL,
               ha="center", **FONT)
     sbox(ax_c, 100, row_es, 34, 9,
          "BATTERY CONTACTOR", "ML-RBS · in battery + feed", fc="#F6D6D2", tc=C_ESTOP)
@@ -2502,10 +2511,10 @@ def draw_sheet7():
     """SHEET 7 — Symbol-based system schematic (traditional EE wiring diagram).
 
     Complements the Sheet-1 block one-line with a standard-symbol schematic of the
-    whole 12V DC system: PV → disconnect → MPPT → 60A fuse → battery → 200A MRBF →
-    contactor → main disconnect → fuse block → the six load circuits (A–F, each a
-    fuse + load symbol) → negative bus → battery. The contactor coil (K1) is held in
-    by the two E-stops (NC) in series; a shore charger feeds the battery; the negative
+    whole 12V DC system: PV → disconnect → MPPT → 60A fuse → contactor's battery stud;
+    battery → 200A MRBF → contactor → main disconnect → fuse block → the six load circuits (A–F, each a
+    fuse + load symbol) → negative bus → battery. The contactor (K1) latches; either
+    E-stop (two push-to-make contacts side by side, 2A fuse) opens it; a shore charger joins on the battery side; the negative
     bus is bonded to chassis earth. Not to scale — a connection schematic.
     """
     from tbs_constants import DIAGRAMS_DIR
@@ -2566,16 +2575,13 @@ def draw_sheet7():
             ax.plot([x - w / 2, x + w / 2], [yy, yy], color=LN, lw=lw, zorder=5); yy -= 19
         wire([(x, y + 34), (x, y + 60)]); wire([(x, y - 40), (x, y - 62)])
         txt(x + 34, y + 50, "+", fs=11, w="bold"); txt(x + 34, y - 52, "−", fs=11, w="bold")
-        txt(x + 14, y - 96, "BATTERY", fs=7, ha="left", w="bold"); txt(x + 14, y - 114, "100Ah 12V LiFePO₄", fs=5.6, ha="left", c="#444")   # right of the − lead
-    def estop(x, y):                                      # NC pushbutton (horizontal contact)
+        txt(x + 14, y - 96, "BATTERY", fs=7, ha="left", w="bold"); txt(x + 14, y - 114, "100Ah LiFePO₄", fs=5.6, ha="left", c="#444")   # right of the − lead
+    def estop(x, y):                                      # push-to-make button (horizontal contact)
         dot(x - 22, y); dot(x + 22, y)
-        ax.plot([x - 22, x + 14], [y, y + 12], color=LN, lw=2.0, zorder=5)   # NC blade (opens on push)
-        ax.plot([x, x], [y + 8, y + 30], color=RED, lw=1.7, zorder=5)        # actuator stem
+        ax.plot([x - 24, x + 24], [y + 14, y + 14], color=LN, lw=2.0, zorder=5)   # bridge, held clear of both dots until pressed
+        ax.plot([x, x], [y + 14, y + 30], color=RED, lw=1.7, zorder=5)        # actuator stem
         ax.add_patch(mpatches.FancyBboxPatch((x - 17, y + 30), 34, 11, boxstyle="round,pad=0,rounding_size=5",
                      fc=RED, ec=LN, lw=1.0, zorder=6))
-    def coil(x, y, label="K1"):
-        ax.add_patch(R((x - 17, y - 22), 34, 44, fc="white", ec=LN, lw=1.6, zorder=5))
-        txt(x, y, label, fs=7, w="bold")
     def motor(x, y, letter="M", fc="white"):
         ax.add_patch(mpatches.Circle((x, y), 27, fc=fc, ec=LN, lw=1.6, zorder=5)); txt(x, y, letter, fs=9.5, w="bold")
     def lamp(x, y):
@@ -2595,16 +2601,12 @@ def draw_sheet7():
     GX = 210
     box(GX, 1150, 150, 74, "PV ARRAY", f"{SOLAR_N}×200W · {SOLAR_ARRAY_ISC_TXT}", fc="#DFF0D8")
     wire([(GX, 1113), (GX, 1076)]); disconnect(GX, 1054, "PV\nDISC")
-    txt(GX + 26, 1054, "50A", fs=6, ha="left", c=RED)
+    txt(GX + 26, 1054, "300A", fs=6, ha="left", c=RED)
     wire([(GX, 1032), (GX, 992)]); box(GX, 950, 150, 66, "MPPT", "Victron 100/50", fc="#FCF3CF")
-    wire([(GX, 917), (GX, 852)]); fuse(GX, 826, "60A")
-    wire([(GX, 800), (GX, 726)]); txt(GX - 90, 763, "6 AWG", fs=5.6, ha="right", c="#666")
 
     # ═══ BATTERY + PROTECTION (center) ═══
     BX, BY = 470, 640
     battery(BX, BY)
-    # charge line: 60A fuse → battery +
-    wire([(GX, 726), (GX, 700), (BX, 700)]); dot(BX, 700); wire([(BX, 700), (BX, BY + 60)])
     # discharge / protection chain along the top of the battery + (horizontal)
     PY = 700
     wire([(BX, PY), (610, PY)]); fuse(636, PY, "200A", vert=False)
@@ -2618,21 +2620,33 @@ def draw_sheet7():
     ground(BX + 130, 250); wire([(BX, 250), (BX + 130, 250)]); dot(BX + 130, 250)
     txt(BX + 150, 232, "CHASSIS BOND (4 AWG)\n+ optional 8ft stake", fs=5.6, ha="left", va="top")
 
-    # ═══ E-STOP CONTROL LOOP (holds K1 coil in) ═══
-    CLY = 470
-    wire([(746, PY), (746, CLY)])                          # tap control + from K1's source (left) terminal
-    dot(746, PY)                                           # junction on the + feed at the contactor's source terminal
-    estop(720, CLY); estop(632, CLY)
-    wire([(746, CLY), (742, CLY)]); wire([(698, CLY), (654, CLY)]); wire([(610, CLY), (556, CLY)])
-    coil(556, CLY, "K1"); wire([(556, CLY - 22), (556, 250), (BX, 250)])
-    txt(600, 402, "E-STOP LOOP — 2× NC in series; either press\ndrops the K1 coil → opens the K1 power contact\n(same contactor, in the + chain above)",
-        fs=5.6, c=RED, w="bold", ha="left", va="top")
-
-    # ═══ SHORE CHARGER (optional AC backup) ═══
+    # ═══ BATTERY SIDE OF K1: both charge lines, the contactor's own supply and the E-stops, each on its fuse ═══
+    SX, F4_Y, FY = 704, 640, 600                            # K1's battery stud · the 5045's feed bar · its fuses
+    dot(SX, PY)
+    wire([(GX, 917), (GX, 830), (SX, 830), (SX, 808)]); fuse(SX, 782, "60A"); wire([(SX, 756), (SX, PY)])
+    txt(450, 844, "6 AWG", fs=5.6, c="#666")
+    SHORE_X, STOP_X, OPEN_X, SUPPLY_X = 620, 740, 900, 980
+    wire([(SX, PY), (SX, F4_Y)]); wire([(SHORE_X, F4_Y), (SUPPLY_X, F4_Y)], lw=2.4); dot(SX, F4_Y)
+    txt(SUPPLY_X + 8, F4_Y + 16, "BLUE SEA 5045", fs=6.2, ha="right", w="bold")
+    txt(SX + 10, 672, "6 AWG, sleeved", fs=5.2, ha="left", c="#666")
+    for x_, amps in ((SHORE_X, "20A"), (STOP_X, "2A"), (SUPPLY_X, "10A")):
+        wire([(x_, F4_Y), (x_, FY + 26)]); fuse(x_, FY, amps)
     box(230, 470, 190, 66, "SHORE CHARGER", "Victron IP65 12/15", fc="#F5E9C8")
-    txt(127, 470, "AC~", fs=8, ha="right", w="bold"); wire([(135, 470), (135, 470)]); dot(135, 470); wire([(135, 470), (135, 470)])
-    ax.plot([128, 142], [470, 470], color=LN, lw=1.6, zorder=3)
-    wire([(325, 470), (360, 470), (360, 700)]); dot(360, 700)   # DC out → charge node
+    txt(120, 470, "AC~", fs=8, ha="right", w="bold"); dot(135, 470)
+    wire([(SHORE_X, FY - 26), (SHORE_X, 470), (325, 470)])
+    KY, STOP_YS = 365, (520, 440)
+    wire([(STOP_X, FY - 26), (STOP_X, STOP_YS[1])]); wire([(OPEN_X, STOP_YS[0]), (OPEN_X, KY + 30)]); dot(STOP_X, STOP_YS[0]); dot(OPEN_X, STOP_YS[1])
+    SM = (STOP_X + OPEN_X) / 2
+    for y_, where in zip(STOP_YS, ("EXTERIOR E-STOP", "INTERIOR E-STOP")):
+        wire([(STOP_X, y_), (SM - 22, y_)]); wire([(SM + 22, y_), (OPEN_X, y_)]); estop(SM, y_)
+        txt(SM, y_ - 17, where, fs=5.4, w="bold", c=RED)
+    wire([(SUPPLY_X, FY - 26), (SUPPLY_X, KY + 30)])
+    box((OPEN_X + SUPPLY_X) / 2, KY, 190, 60, "K1 CONTROL", "ML-RBS, latching", fs=7)
+    txt(OPEN_X + 8, KY + 42, "orange", fs=5.2, ha="left", c="#666"); txt(SUPPLY_X + 8, KY + 42, "red", fs=5.2, ha="left", c="#666")
+    wire([((OPEN_X + SUPPLY_X) / 2, KY - 30), ((OPEN_X + SUPPLY_X) / 2, 250)]); dot((OPEN_X + SUPPLY_X) / 2, 250)
+    txt((OPEN_X + SUPPLY_X) / 2 + 8, 300, "black", fs=5.2, ha="left", c="#666")
+    txt(490, 412, "E-STOPS: TWO PUSH-TO-MAKE CONTACTS\nSIDE BY SIDE. A press puts 12V on K1's\nopen wire; K1 opens and stays open.\nPush-to-break contacts, brown and\nyellow wires: not used.\nSTILL LIVE AFTER A PRESS: K1's battery\nside and both charge lines.\nRESET: release the button, then push\nK1's knob in.",
+        fs=5.6, c=RED, w="bold", ha="left", va="top")
 
     # ═══ POSITIVE BUS + FUSE BLOCK + 7 LOAD CIRCUITS (right) ═══
     BUS_Y, NEG_Y = 1150, 250
@@ -2644,8 +2658,8 @@ def draw_sheet7():
     circuits = [
         ("A", "5A", "12", "EXHAUST\nFAN", "M"),
         ("B", "5A", "12", "INTAKE\nFAN", "M"),
-        ("C1", "15A", "12", "CORRIDOR\nPUMPS\n(S-03/05 on\ndrain pumps)", "M"),
-        ("C2", "10A", "12", "TRAY\nDRAIN\nP-04", "M"),
+        ("C1", "15A", "14", "CORRIDOR\nPUMPS\n(S-03/05 on\ndrain pumps)", "M"),
+        ("C2", "10A", "14", "TRAY\nDRAIN\nP-04", "M"),
         ("D", "5A", "12", "SAFELIGHT", "L"),
         ("E", "40A", "8", "EVAP\nCOOLER", "INV"),
         ("F", "15A", "12", "WHITE\nLED", "L"),
@@ -2686,7 +2700,7 @@ def draw_sheet7():
     ax_tb = fig.add_axes([0.05, -0.02, 0.9, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 7 OF 9", drawing_title="SYSTEM SCHEMATIC (SYMBOL DIAGRAM)",
-                subtitle="Full-system EE schematic · protection · E-stop loop · 7 load circuits",
+                subtitle="Full-system EE schematic · protection · E-stops · 7 load circuits",
                 scale_note="Not to scale", height=0.85)
     fig.savefig(f"{DIAGRAMS_DIR}/electrical-sheet7.png", dpi=DIAGRAM_DPI, bbox_inches="tight",
                 pad_inches=0.12, facecolor="white")

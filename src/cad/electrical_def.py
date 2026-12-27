@@ -45,7 +45,7 @@ CUT = (PX - WT, PX + PW + WT, PZ - WT, PZ + PH + WT)         # the opening in th
 RIM = (CUT[0] - FL, CUT[1] + FL, CUT[2] - FL, CUT[3] + FL)   # the flange's outside
 
 CATALOG.setdefault("92005A326", dict(kind="pan", d=5, L=t.BUSBAR_SCREW_L, head_d=t.M5_PAN_HEAD_D, head_h=t.M5_PAN_HEAD_H))
-S6, S14, S8, S8S, M6 = "91070A252", "90190A313", "90031A205", "90031A201", "92005A430"
+S6, S14, S8, S8S, S8X, M6 = "91070A252", "90190A313", "90031A205", "90031A201", "90031A199", "92005A430"
 M5L, S10 = "M5x35", "#10x1in"                                # supplier numbers still to come
 CATALOG.setdefault(M5L, dict(kind="pan", d=5, L=t.BUSBAR_SCREW_L_POS, head_d=t.M5_PAN_HEAD_D, head_h=t.M5_PAN_HEAD_H))
 CATALOG.setdefault("hood-seal-washer-m6", dict(kind="washer", d=6, od=t.PWR_HOOD_SEAL_OD, id=6.4, t=(t.PWR_HOOD_SEAL_T,) * 2, color="#3A3A3A"))
@@ -150,6 +150,10 @@ def panel():
     for name, holes, face, foot, into in (("Inverter", t.INV_SCREWS, T18, t.INV_FOOT_T, "back"), ("MPPT", t.MPPT_SCREWS, FACE, t.MPPT_FOOT_T, "cross")):
         for x, z in holes:
             J.append(Joint(f"{name} foot screw", S6, "panel-apron-latch-screws", (x, face + foot, z), (0, -1, 0), [], foot, into, t.WS6_L - foot - t.M5_WASHER_T, under=("93475A240",)))
+    for x, z in em.anl_block_holes():
+        J.append(Joint("Fuse block screw #10", S10, "switch-screw-10x1", (x, T18 + t.ANL_BASE_T, z), (0, -1, 0), [], t.ANL_BASE_T, "back", t.WS10_L - t.ANL_BASE_T))
+    for x, z in em.fuse4_holes():
+        J.append(Joint("Fuse block screw #8", S8X, "wood-screw-8x1", (x, T18 + t.FUSE4_EAR_H, z), (0, -1, 0), [], t.FUSE4_EAR_H, "back", t.WS8_L_SHORT - t.FUSE4_EAR_H))
     fixings(out, J)
     return P.build(out, J)
 
@@ -283,7 +287,7 @@ def blank():
     return P.build(out, [])
 
 
-COVERED = (r"Contactor block|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
+COVERED = (r"Contactor block|Fuse block screw|(Contactor|IP65 box) (screw|tee-nut|washers)|Fascia screw|.*(Switch|Disconnect|switch|disconnect).* screw #10|EP plywood backing panel|Plywood side lip|MPPT cross-member|Cross-member clip|(Inverter|MPPT) foot screw|EP access panel|Interior E-stop mounting plate|IP65 back plate|IP65 enclosure|Battery shelf|EP backboard wall stud|EP lip screw|EP clip screw|"
            r"Busbar \(.\) (mounting screw|M5|spacer)|Relay [DF] (tab (packer|screw)|M5 washer)")
 PAN_COVERED = r"EP box front face|EP pan |Power-panel cover hood|Hood rod |Solar busbar \(.\) (mounting screw|sealing|M5) "
 

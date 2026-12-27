@@ -26,6 +26,7 @@ import check_interference as I
 
 BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
 CONTACTS = [                                                  # (part, part, why it is meant)
+    (r"^Contactor coil ground", r"^Contactor control", "the black wire of the contactor's own bundle, joined on where it leaves it"),
     (r"^Cct C branch P-04", r"^Cct C feed", "one 4-core cable: C2's two cores leave its jacket in the ceiling trunk"),
     (r"^Cct C feed \(EP", r"^Cct C return, pump cable breakout", "one 4-core cable: the return leaves its jacket in the fuse box"),
     (r"^Cct E \+ feed", r"^Main feed", "both land on the (+) busbar's lowest stud"),

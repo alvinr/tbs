@@ -1389,6 +1389,10 @@ ip65_plate_inset_mm:
   constant: IP65_PLATE_INSET
   unit: mm
   owner: build-checkpoints.md
+estop_body_up_mm:
+  constant: ESTOP_BODY_UP
+  unit: mm
+  owner: build-checkpoints.md
 busbar_flange_t_mm:
   constant: BUSBAR_FLANGE_T
   unit: mm

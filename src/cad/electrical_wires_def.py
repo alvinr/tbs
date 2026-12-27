@@ -24,9 +24,11 @@ GRAY, GREEN = "#9AA0A6", "#2D7A2D"
 STOCK = {**dict.fromkeys(("main feed", "battery +", "contactor out"), "battery-cable-2-0-red"), "battery -": "battery-cable-2-0-black", "bond": "ground-wire-4awg",
          **dict.fromkeys(("inverter +", "inverter link", "inverter out"), "inverter-feed-8awg-red"), "inverter -": "inverter-feed-8awg-black",
          **dict.fromkeys(("PV + in", "PV + out", "PV -"), "pv-wire-10awg"), **dict.fromkeys(("shore +", "shore -"), "shore-charger"), "120V": "ufb-cable-14-2", "shore AC": "ufb-cable-14-2", "AC cord": "inverter-cord",
+         **dict.fromkeys(("charge +", "charge link", "fuse feed"), "charge-cable-6awg-red"), **dict.fromkeys(("charge -", "5026 -"), "charge-cable-6awg-black"),
+         **dict.fromkeys(("estop trip", "estop link"), "estop-cable-14-2"), "control": "ml-rbs-contactor", "coil ground": "wire-12awg-blk",
          **dict.fromkeys(("A -", "B -", "D -", "F -", "C -", "relay ground"), "wire-12awg-blk")}
 BEND = {**dict.fromkeys(("shore +", "shore -"), 3 * em.SHORE_LEAD_R), **dict.fromkeys(("D feed", "F feed"), em.CCT_BEND), **dict.fromkeys(("A -", "B -", "D -", "F -", "relay ground"), em.RET_BEND),
-        **dict.fromkeys(("charge +", "charge bus", "charge -"), 2.5 * em.CHG_LINE_R), "bond": 12, **dict.fromkeys(("battery +", "contactor out", "battery -"), 300)}
+        **dict.fromkeys(("charge +", "charge link", "fuse feed", "charge -"), 2.5 * em.CHG_LINE_R), "bond": 12, **dict.fromkeys(("battery +", "contactor out", "battery -"), 300)}
 IN_CIRCUIT = ("A", "B", "D", "F", "pump feed")                                    # drawn as the first stretch of a circuit
 
 
@@ -77,9 +79,12 @@ def board_lugs():
         x, y, z = em.bus_stud(tag, k)
         name, ring = f"Lug: {key} on the ({tag}) busbar", max(post + 3, r + 1)
         P += crimp(name, standing_lug(r, ring, max(9, 2.2 * r)), (x, y + up, z), (1, 0, 0), OUT) if way[1] else crimp(name, lug(r, ring, off=r, start=post + 3), (x, y + up, z), way, OUT)
+    c = em.CHG_LINE_R
+    P += crimp("Lug: charge line on the contactor", lug(c, 7, 1.8, off=em.CONTACTOR_STUDS[0][2] - em.CHG_LUG_Z, start=em.CHG_LUG_TONGUE, barrel=em.CHG_LUG_BARREL), (*em.CONTACTOR_STUDS[0][:2], em.CHG_LUG_Z), (*em.CHG_LUG_WAY, 0), reg="dc-lug-6awg-3-8")
     r = em.CABLE_2_0_R
     for tag, (x, y, z), (dx, dy) in em.BATTERY_LUGS:
-        P += crimp(f"Lug: {tag}", lug(r, 11, 2.4, off=r, start=12, barrel=26), (x, y, z - r), (dx, dy, 0), reg="dc-lug-2-0-5-16")
+        up = tag.startswith("contactor")
+        P += crimp(f"Lug: {tag}", lug(r, 11, 2.4, off=-r + 2.4 if up else r, start=12, barrel=26), (x, y, z + r - 2.4 if up else z - r), (dx, dy, 0), reg="dc-lug-2-0-5-16")
     x, y, z = em.BOND_LUG
     P += crimp("Lug: bond on the container wall", lug(5, 6.1, off=em.BOND_FOOT[1], start=6, barrel=x - 6 - em.BOND_FOOT[0]), (x, y, z), (-1, 0, 0), OUT, "bonding-lug")
     return P

@@ -110,9 +110,9 @@ This report maps each gap to its control; it does not re-specify the hardware.
 
 | Gap (Hazard #) | Control | Specified in |
 |---|---|---|
-| **#1** — DC short / arc | **Two E-stops (interior + exterior)** → magnetic-latch battery contactor; manual main disconnect; terminal-mount main fuse at the battery post; **PV array disconnect** (isolates the charge side the E-stops don't reach); **MPPT charge-line fuse**; **per-parallel-pack MRBF fuse**; chafe protection; equipotential bonding | elec §7.5, §5.1–5.2 |
+| **#1** — DC short / arc | **Two E-stops (interior + exterior)** → magnetic-latch battery contactor; manual main disconnect; terminal-mount main fuse at the battery post; **PV array disconnect** (cuts the solar feed, which an E-stop leaves charging the battery); **a fuse at the battery end of each charge line**; **per-parallel-pack MRBF fuse**; chafe protection; equipotential bonding | elec §7.5, §5.1–5.2 |
 | **#2** — wet-zone corrosion | Sealed IP-rated wet-zone connectors + tinned marine wire + dielectric grease; wet wiring elevated above the spill line with drip loops | elec §7.5 |
-| **#3** — busbar arc-flash | Battery terminal covers + insulated-tool rule (the bus is dead only with the battery, solar and shore feeds all off) | elec §7.5, §7.7 |
+| **#3** — busbar arc-flash | Battery terminal covers + insulated-tool rule (switch 1 or an E-stop kills the bus; the battery side of the contactor is dead only with the battery, solar and shore feeds all off) | elec §7.5, §7.7 |
 | **#4** — battery thermal | Battery **sited low + shaded + in the cooled-air path** so it stays in the ≤55 °C charge window (the BMS blocks charging above 55 °C); commissioning temperature check | elec §5.2 |
 | **#5** — shore AC | Shore AC ends at the charger on the board; site RCD/GFCI rule (§6) | §6 |
 | **#6** — Circuit-E AC | Single-point neutral-ground bond + mandatory GFCI + equipotential bond + DC fuse/disconnect + transformer galvanic isolation | elec §7.6 |
@@ -154,7 +154,7 @@ operating tasks and live in the [Operating Manual — Maintenance](operating-man
 | When | Check |
 |---|---|
 | At commissioning | Main fuse ≤180 mm from battery +; disconnect operates; shell-to-battery-negative bond < 0.1 Ω; all metalwork bonded; terminal covers fitted |
-| At commissioning | **Both E-stops** (interior + exterior) each trip the contactor; PV array disconnect operates; MPPT charge-line fuse present (60 A); each parallel pack has its own MRBF fuse |
+| At commissioning | **Both E-stops** (interior + exterior) each open the contactor, with the shore charger on as well: the meter reads 0V on the (+) busbar; the label is beside each button; PV array disconnect operates; fuses at the battery end of both charge lines (60A solar, 20A shore), on the contactor's supply (10A) and on the buttons' (2A); each parallel pack has its own MRBF fuse |
 | At commissioning | **Battery bay < 55 °C** under peak-sun load (thermal siting, §5.2); insulation check: positive-bus-to-shell resistance high with loads off |
 | At commissioning | Circuit E: neutral-ground bonded at the inverter only; cooler-outlet GFCI trips on test; inverter chassis/cooler/shell bonded; DC disconnect operates |
 

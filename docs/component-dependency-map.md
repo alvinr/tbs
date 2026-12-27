@@ -231,7 +231,7 @@ AC isolation/GFCI/equipotential-bonding: [Electrical §7.6](electrical-report.md
 Victron Blue Smart IP65 shore charger, NEMA 5-15P weatherproof inlet, Blue Sea 5026 12-circuit
 fuse block, IP65 enclosure (290×190×140mm). Battery protection chain: 200A MRBF terminal fuse →
 ML-RBS remote contactor → m-Series main disconnect; external emergency E-stop on the power-panel
-face trips the contactor (kills all DC from outside). 4 AWG ground wire + 8ft copper stake.*
+face opens the contactor (cuts every circuit from outside; both charge lines stay on the battery). 4 AWG ground wire + 8ft copper stake.*
 
 *Circuits: A — safelight strip (overhead red LED); B — film plane mechanism motors;
 C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in the IBC corridor); D — safelight (interior + drum); E — evaporative cooler; F — ventilation fans.*

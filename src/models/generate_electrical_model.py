@@ -44,6 +44,7 @@ from tbs_constants import (BA_SHELF_FUSE_SLOT, BUSBAR_SCREW_L_POS, BUSBAR_DZ, BU
                            CONTACTOR_YD, EP_FASCIA_CLR, EP_FASCIA_SCREW_Z, IP65_SCREWS, IP65_WASHER_N, IP65_WASHER_T, M6006_FLANGE_T, M6006_HOLE_D, M6006_REAR_D,
                            M6006_SCREW_P, M6006_STUD_DX, M6006_STUD_YD, MRBF_POST_IN, MRBF_STUD_IN, MRBF_TURN_DEG, TEENUT_M6_BARREL_D, TEENUT_M6_CBORE_DEPTH, TEENUT_M6_FLANGE_D,
                            TEENUT_M6_FLANGE_T, TEENUT_M6_L, BUSBAR_STUD_PROUD, BUSBAR_POS_SPACER_D, M6006_STUD_L, IP65_WASHER_OD, WS10_D, WS10_HEAD_D, WS10_HEAD_H, WS10_L, WS8_L)
+from tbs_constants import ANL_BASE_T, ANL_HOLE_P, ANL_WIRE_YD, ESTOP_BODY_UP, FUSE4_BODY, FUSE4_EAR_H, FUSE4_EAR_W, FUSE4_H, FUSE4_HOLE_IN, FUSE4_HOLES, FUSE4_L, FUSE4_SCREW_IN, FUSE4_SCREW_X, FUSE4_SCREW_YD, FUSE4_STUD, FUSE4_STUD_BOX, FUSE4_STUD_YD, FUSE4_W, WS8_L_SHORT
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
 from tbs_constants import (BA_SHELF_BACK, BA_SHELF_SIDE, EP_CLIP_L, EP_CLIP_LIP_DZ, EP_CLIP_SCREW_IN, EP_FACE_YD, EP_LIP_SCREW_Z, EP_STUDS, EP_XM_CLIP_Z,
                            SKID_BLOCK_SCREW_L, SMS14_L, STEEL_ANGLE_LEG, STEEL_ANGLE_T, WS8_D)
@@ -212,6 +213,7 @@ POS_STUDS = [(_FBLK_X0 + FUSEBLK_POS_STUD_X, _TERM_YD, _FBLK_Z1 - dz) for dz in 
 RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   # each − return's (column, row) on the negative bus
 RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
 SHORE_NEG_SCREW = (0, 3)                   # the shore charger's black lead
+COIL_GND_SCREW = (1, 3)                    # the contactor's black control wire
 SHORE_LEAD_R = 2.5                         # the charger's factory leads (gauge unpublished; 12-10 AWG assumed)
 LOOP_X, LOOP_YD = EP_X + EP_COL_W - 69, SWITCH_LOOP_CABLE_OD / 2 + 4            # pull-switch loop cable: up the wall here, then −X under the rail behind the riser
 LOOP_RUN_Z = EP_RISER_Z1 + 7                         # ... along the wall at this Z, over the riser top and behind the riser cables
@@ -233,11 +235,22 @@ RM_FACE = RM_Y0 + RELAY_MOD_D
 RELAY_IN = {"F": RM_X0 + 10, "D": RM_X0 + 48}      # relay 30 terminals (x), wired up into the block's underside
 RELAY_OUT = {"F": RM_X0 + 28, "D": RM_X0 + 66}     # relay 87 terminals (x), wired out of the underside
 RELAY_OUT_YD = RM_Y0 + 28                          # 87 legs leave the underside in front of the feed legs
-# 60A MPPT charge fuse (Blue Sea 5005) stands on the IP65 back plate between the fuse block and the busbars.
-CHG_FUSE_X0, CHG_FUSE_Z0 = EP_X + 225, IP65_ENCL_Z0 + 30
+# The battery side of the contactor, all on the backboard beside and above it: the 60A charge fuse (Blue Sea 5005), its lower stud 6 AWG to
+# the contactor's battery stud, and the 5045 with the shore charger's 20A fuse and the contactor's own 10A and 2A.
+CHG_FUSE_X0, CHG_FUSE_Z0 = EP_X + 276, EP_POST_Z - 40
 CHG_FUSE_XC = CHG_FUSE_X0 + ANL_BLK_W / 2
-CHG_FUSE_STUD_Z = [CHG_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (-1, 1)]   # bottom (MPPT in), top (out)
-CHG_FUSE_STUD_YD = _FBLK_YD + ANL_BLK_H
+CHG_FUSE_STUD_Z = [CHG_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (-1, 1)]   # bottom (battery), top (MPPT)
+CHG_WIRE_DZ = 8.9                         # its lugs lie 25° up or down, side by side in the block's opening
+FUSE4_X0, FUSE4_Z0 = EP_X + 145, EP_POST_Z + 156
+FUSE4_OUT = {"contactor": 0, "estop": 1, "spare": 2, "SC": 3}   # its output screws from the +X end
+
+
+def fuse4_screw(use):
+    """(x, yd, z) of the wire on the 5045's output screw for `use`."""
+    return FUSE4_X0 + FUSE4_L - FUSE4_SCREW_X[FUSE4_OUT[use]], EP_FACE_YD + FUSE4_SCREW_YD, FUSE4_Z0 + FUSE4_SCREW_IN
+
+
+FUSE4_FEED = (FUSE4_X0 + FUSE4_L - FUSE4_STUD[0], EP_FACE_YD + FUSE4_STUD_YD, FUSE4_Z0 + FUSE4_STUD[1])
 TRUNK_Z = ov.C_HGT - 13        # the ceiling trunk's top row, at roof-clip height: the cables that cross the ceiling leave through the lid here
 # Each ceiling circuit has its OWN Yd lane up the riser on the board, in the ribbon order (A … F, then the Cct C pump feed — C1 — in front), so no
 # jog to the riser crosses another, and its own on the wall, spread so the pull-switch loop passes behind them.
@@ -322,8 +335,8 @@ EP_GLANDS = {
     "main feed": ("floor", "3/4", 2148, 84.5), "battery -": ("floor", "3/4", 2112, 63.6),
     "inverter +": ("floor", "1/4", 2075, 81), "inverter -": ("floor", "1/4", 2075, 54),
     "C1": ("floor", "1/4", 1978, _TERM_YD), "C2": ("floor", "1/4", FUSE_POS["C2"][0], _TERM_YD), "pump feed in": ("floor", "3/8", 1959, 96),
-    "shore +": ("floor", "1/4", 2024, _TERM_YD), "shore -": ("floor", "1/4", 1905, 50),
-    "charge +": ("floor", "3/8", 1936, 80), "charge -": ("floor", "3/8", 1936, 52), "bond": ("top", "3/8", 2084, 60.8),
+    "coil ground": ("floor", "1/4", 1936, 80), "shore -": ("floor", "1/4", 1905, 50),
+    "charge -": ("floor", "3/8", 1936, 52), "bond": ("top", "3/8", 2084, 60.8),
     "A +": ("top", "1/4", 2046, 48), "A -": ("top", "1/4", 2046, 71), "B +": ("top", "1/4", 2018, 48), "B -": ("top", "1/4", 2018, 71),
     "D -": ("top", "1/4", 1995, 48), "F -": ("top", "1/4", 1995, 71), "pump feed out": ("top", "3/8", 1964, 53),
     "D relay": ("top", "1/4", 2060, 136), "F relay": ("top", "1/4", 2084, 136), "relay ground": ("top", "1/4", 2108, 136)}
@@ -352,7 +365,12 @@ def glands():
 PUMP_FEED_R, ESTOP_LINE_R = PUMP_CABLE_OD / 2, 4
 PUMP_FEED_BEND = 7                        # its bends as drawn: the tight ones on the board are where the four cores run without their jacket
 CONTACTOR_BODY_UP, CONTACTOR_FOOT_UP = 22, 6   # its studs' length below the body · its feet's lower edge over the stud tips (scaled off the 7700 drawing)
-CONTACTOR_STUDS = [(CONTACTOR_X + CONTACTOR_W / 2 + d * 24.13, CONTACTOR_YD + 26.16, EP_POST_Z + 13.5) for d in (-1, 1)]   # both at the bottom, 48.26mm apart
+CONTACTOR_STUDS = [(CONTACTOR_X + CONTACTOR_W / 2 + d * 24.13, CONTACTOR_YD + 26.16, EP_POST_Z + 13.5) for d in (-1, 1)]   # both at the bottom, 48.26mm apart: battery side, load side
+CONTACTOR_TAIL = (CONTACTOR_X + CONTACTOR_W / 2, CONTACTOR_YD + 13.3, EP_POST_Z - 6)     # its control wires leave between them (scaled off the maker's instructions)
+CHG_LUG_WAY = (-math.sin(math.radians(45)), math.cos(math.radians(45)))      # the charge line's lug under the 2/0 one, turned this way past its barrel
+CHG_LUG_TONGUE, CHG_LUG_BARREL = 19, 14                                                          # stud center to its barrel (6926K-series 6 AWG lug)
+CHG_LINK_LUG = (*(CONTACTOR_STUDS[0][k] + CHG_LUG_TONGUE * CHG_LUG_WAY[k] for k in (0, 1)), CONTACTOR_STUDS[0][2])
+CHG_LUG_Z = CONTACTOR_STUDS[0][2] + CABLE_2_0_R - 2.4 - 1.8                  # its underside
 BATTERY_POS = (BA_X + BA_TERM_INSET[1], EP_FACE_YD + BA_TERM_INSET[0])      # pack 1's posts (manual p6): + at the wall end on its −X long edge
 BATTERY_NEG = (BA_X + BA_PACK_W - BA_TERM_INSET[1], EP_FACE_YD + BA_D - BA_TERM_INSET[0], BA_H_HI + 12)   # − diagonally opposite, at the room end
 _MRBF_ARM = (MRBF_L - MRBF_POST_IN - MRBF_STUD_IN) * math.sqrt(0.5)         # post to fuse stud, along X and Yd (turned 45°)
@@ -362,7 +380,7 @@ LUG_UP = 2.4                               # a second ring terminal on a busbar 
 C2_LOAD = (MSW_X + 20, SW_TERM_YD, MSW_BOX_ZC - 18)    # the pump switch's C2 LOAD stud
 C2_JOIN = (VIA["pump feed"][0][0] + PUMP_FEED_R + WIRE_12AWG_R, SW_TERM_YD, C2_LOAD[2])   # ... its wire joins the pump cable beside the C1 LOAD stud
 # The ring terminals on the busbars: (cable, bar, stud from the bottom, the cable's start?, stud hole radius, height over the bar).
-BAR_LANDS = (("main feed", "+", 0, False, 3.2, 0), ("inverter +", "+", 0, True, 3.2, LUG_UP), ("charge bus", "+", 1, False, 3.2, 0), ("5026 +", "+", 1, True, 3.2, LUG_UP),
+BAR_LANDS = (("main feed", "+", 0, False, 3.2, 0), ("inverter +", "+", 0, True, 3.2, LUG_UP), ("5026 +", "+", 1, True, 3.2, 0),
              ("battery -", "-", 0, False, 3.2, 0), ("inverter -", "-", 1, True, 3.2, 0), ("charge -", "-", 2, False, 3.2, 0), ("bond", "-", 3, True, 3.2, 0),
              ("5026 -", "-", 3, False, 3.2, LUG_UP))
 DUPLEX_JOIN_DX = 4.5                          # a ceiling circuit's − wire joins its + in the 2-core cable at the riser's foot, this far −X of it
@@ -390,7 +408,7 @@ def _on_leg(key, z):
 
 def _ep_wires():
     sw = lambda x, z=EP_DISC_Z: (x, SW_TERM_YD, z)  # noqa: E731
-    lug = lambda n: (CHG_FUSE_XC, CHG_FUSE_STUD_YD + CHG_LINE_R, CHG_FUSE_STUD_Z[n])  # noqa: E731
+    lug = lambda n, d: (CHG_FUSE_X0, EP_FACE_YD + ANL_WIRE_YD, CHG_FUSE_STUD_Z[n] + d * CHG_WIRE_DZ)  # noqa: E731
     inv = lambda n: (INV_FUSE_XC, INV_STUD_YD, INV_FUSE_STUD_Z[n])  # noqa: E731
     w, e, green, gray = CCT_WIRE_R, CABLE_8AWG_R, "#2D7A2D", "#9AA0A6"
     chg_x, chg_y, chg_z = SHORE_CHG_X + SHORE_CHG_W / 2, EP_FACE_YD + SHORE_CHG_D / 2, SHORE_CHG_Z + SHORE_CHG_H
@@ -408,20 +426,23 @@ def _ep_wires():
         "pump feed": ("Cct C feed", MASTER_SW_POS, riser_foot("C1"), PUMP_FEED_R, "#F9A825"),
         "C -": ("Cct C return, pump cable breakout to the 5026 neg bus", (*_on_leg("pump feed", neg_screw(*RET_SCREW["C"])[2]), neg_screw(*RET_SCREW["C"])[2]), neg_screw(*RET_SCREW["C"]), RET_R, C_BLACK),
         "C2 out": ("Cct C2 switched wire (master switch -> pump cable)", C2_LOAD, C2_JOIN, WIRE_12AWG_R, CCT["C2"][0]),
-        "shore +": ("Shore charger + lead (red, -> 5026 slot 10)", (chg_x + 8, chg_y, chg_z), FUSE_POS["SC"], SHORE_LEAD_R, "#C0392B"),
+        "shore +": ("Shore charger + lead (red, -> 5045 20A fuse)", (chg_x + 8, chg_y, chg_z), fuse4_screw("SC"), SHORE_LEAD_R, "#C0392B"),
         "shore -": ("Shore charger - lead (black, -> 5026 neg bus)", (chg_x - 12, chg_y, chg_z), neg_screw(*SHORE_NEG_SCREW), SHORE_LEAD_R, C_BLACK),
         "relay ground": ("Relay coil ground (relay block -> 5026 neg bus)", (RM_X0 + 6, RM_Y0 + 32, RM_Z0), neg_screw(*RELAY_GND_SCREW), RET_R, C_BLACK),
         "5026 -": ("5026 neg stud -> (-) busbar link (6 AWG)", NEG_STUD, _on_bar("-", 3, 3.5, LUG_UP), 3.5, C_BLACK),
-        "5026 +": ("(+) busbar -> 5026 + stud jumper (4 AWG)", _on_bar("+", 1, 5, LUG_UP), POS_STUDS[0], 5, "#C0392B"),
-        "charge +": ("Charge line (MPPT -> charge fuse)", MPPT_POS, lug(0), CHG_LINE_R, C_RED),
-        "charge bus": ("Charge line (charge fuse -> busbar +)", lug(1), _on_bar("+", 1, CHG_LINE_R), CHG_LINE_R, C_RED),
+        "5026 +": ("(+) busbar -> 5026 + stud jumper (4 AWG)", _on_bar("+", 1, 5), POS_STUDS[0], 5, "#C0392B"),
+        "charge +": ("Charge line (MPPT -> charge fuse)", MPPT_POS, lug(1, 1), CHG_LINE_R, C_RED),
+        "charge link": ("Charge line (charge fuse -> contactor battery stud)", lug(0, -1), CHG_LINK_LUG, CHG_LINE_R, C_RED),
+        "fuse feed": ("Charge line (charge fuse stud -> 5045 fuse block)", lug(0, 1), FUSE4_FEED, CHG_LINE_R, C_RED),
         "charge -": ("Charge line (MPPT - -> (-) busbar)", MPPT_NEG, _on_bar("-", 2, CHG_LINE_R), CHG_LINE_R, C_BLACK),
         "bond": ("Bonding wire (4 AWG, (-) busbar -> container wall)", _on_bar("-", 3, 5), BOND_FOOT, 5, "#4C8C2B"),
         "inverter +": ("Cct E + feed (8 AWG, (+) busbar -> 5005 40A)", _on_bar("+", 0, e, LUG_UP), inv(1), e, CCT["E"][0]),
         "inverter link": ("Cct E + link (8 AWG, 5005 -> 6006)", inv(0), sw(INV_DISC_TERM_X[0]), e, CCT["E"][0]),
         "inverter out": ("Cct E + feed (8 AWG, 6006 -> inverter +)", sw(INV_DISC_TERM_X[1]), (INV_POS_X, EP_FACE_YD + 60, INVERTER_Z + INVERTER_H), e, CCT["E"][0]),
         "inverter -": ("Cct E - return (8 AWG, (-) busbar -> inverter -)", _on_bar("-", 1, e), (INV_NEG_X, EP_FACE_YD + 48, INVERTER_Z + INVERTER_H), e, C_BLACK),
-        "estop trip": ("E-stop trip line (contactor coil -> interior E-stop)", (CONTACTOR_X + CONTACTOR_W / 2, CONTACTOR_YD + 16, EP_POST_Z + CONTACTOR_H),
+        "control": ("Contactor control wires (contactor -> 5045)", CONTACTOR_TAIL, fuse4_screw("contactor"), ESTOP_LINE_R, "#6B7280"),
+        "coil ground": ("Contactor coil ground (control wires -> 5026 neg bus)", VIA["control"][-1], neg_screw(*COIL_GND_SCREW), WIRE_12AWG_R, C_BLACK),
+        "estop trip": ("E-stop trip line (5045 2A fuse + contactor -> interior E-stop)", fuse4_screw("estop"),
                        (EP_X + EP_ESTOP_DX, EP_CTRL_FACE_YD - ESTOP_BODY_D, EP_ESTOP_Z), ESTOP_LINE_R, "#586070"),
         "estop link": ("E-stop parallel link (interior -> exterior E-stop)", (EP_X + EP_ESTOP_DX + 16, EP_CTRL_FACE_YD - ESTOP_BODY_D, EP_ESTOP_Z),
                        (PWR_PANEL_X + PP_ESTOP_XY[0], PP_IN_Y, PWR_PANEL_Z + PP_ESTOP_XY[1]), ESTOP_LINE_R, "#586070"),
@@ -451,7 +472,7 @@ def wire_points(key):
 # P-clips on the board's cables: (cable, center, axis the cable runs along there). Each stands on the surface behind it, the solar cable
 # to the charger on the shelf-side lip (the 120V line runs behind it).
 EP_CLIPS = (("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212, z), "z") for z in (1540, 1200, 910)), ("120V", (2092, 29, 790), "z"), ("120V", (1975, 29, 962), "x"), ("120V", (1857, 29, 1200), "z"), ("120V", (1857, 29, 1520), "z"), ("120V", (1857, 11, 1690), "z"),
-            ("estop trip", (2026.6, 52, 760), "z"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
+            ("estop trip", (2020.3, 29.5, 830), "z"), ("shore +", (1955, 48, 921), "x"), ("coil ground", (2036, 39.5, 860), "z"), ("coil ground", (1990, 39.5, 1124), "x"), ("charge +", (1924, 90, 1122.5), "x"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
             ("PV + in", (1735, 32, 1864), "x"), ("PV + in", (1900, 32, 1864), "x"), ("PV + in", (2150, 56, 1908), "x"), ("PV + in", (2210, 56, 1520), "z"), ("PV + in", (2160, 40, 1133), "x"),
             ("PV + out", (1955, 47, 1010), "x"), ("PV + out", (1857, 47, 1290), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 24, 1045), "z"),
             ("inverter -", (2200, 24, 660), "z"), ("inverter out", (2148.7, 27.5, 850), "z"))
@@ -501,8 +522,8 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("Master pump switch (Cct C, on EP)", "MASTER PUMP SWITCH\nBlue Sea 6010 dual circuit, C1 + C2", -155, 150, 50),
     ("Battery Contactor (ML-RBS)", "BATTERY CONTACTOR", 389, 150, -24),
     ("MRBF Main Fuse (200A)", "MAIN FUSE 200A MRBF\n(5191 on the battery + post)", 434, 150, 85),
-    ("Shore charger (Victron Blue Smart IP65 12/15)", "SHORE CHARGER\n(Blue Smart IP65 12/15 -> slot 10)", -146, 150, 78),
-    ("IP65 enclosure (ghosted, fuse block + busbars)", "IP65 ENCLOSURE\n(fuse block, busbars, charge fuse)", -300, 150, 125),
+    ("Shore charger (Victron Blue Smart IP65 12/15)", "SHORE CHARGER\n(Blue Smart IP65 12/15 -> 20A fuse)", -146, 150, 78),
+    ("IP65 enclosure (ghosted, fuse block + busbars)", "IP65 ENCLOSURE\n(fuse block, busbars)", -300, 150, 125),
     ("Inverter disconnect (Blue Sea 6006)", "CCT-E DISCONNECT\n(Blue Sea 6006)", -293, 150, 183),
     ("Inverter fuse (Blue Sea 5005, 40A ANL)", "CCT-E 40A FUSE\n(Blue Sea 5005 ANL)", 227, 150, 114),
     ("Cable riser trunking (40x25 PVC, on the wall)", "CABLE RISER\n40x25 PVC -> ceiling", 380, 600, 300),
@@ -514,8 +535,9 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("S-05 drain-pump switch box (P-05)", "S-05 DRAIN SWITCH (P-05)", -350, -500, 200),
     ("S-03 drain-pump switch box (P-03)", "S-03 DRAIN SWITCH (P-03)", -350, -500, 450),
     ("PV Array Disconnect (Blue Sea 6006)", "PV DISCONNECT\n(load-break, array->MPPT)", 316, 150, 200),
-    ("Charge-line Fuse (60A, MPPT -> battery)", "60A CHARGE FUSE\n(MPPT -> battery)", 298, 150, 63),
-    ("Interior E-stop button (red, 6741K41)", "INTERIOR E-STOP\n(parallel)", 349, 150, 150),
+    ("Charge-line Fuse (60A, MPPT to battery)", "60A CHARGE FUSE\n(MPPT to battery)", 298, 150, 63),
+    ("Battery-side fuse block (Blue Sea 5045)", "BATTERY-SIDE FUSES (Blue Sea 5045)\nshore charger 20A, contactor 10A, E-stops 2A", 330, 150, 40),
+    ("Interior E-stop button (red, 8382K265)", "INTERIOR E-STOP\n(parallel)", 349, 150, 150),
     ("Relay block (Cct D + F, 2x 9672K112 in 8228K14 sockets)", "RELAYS D / F\n(2x 9672K112, coils on the pull switches)", 128, 150, 109),
     ("Pull Switch (ceiling)", "PULL SWITCHES D / F (6969N11\nin 6515N11 boxes) -> relays", 300, 560, -500),
     ("White LED Strip (Cct F)", "WHITE LED STRIP (Cct F)", 300, 520, -350),
@@ -584,17 +606,28 @@ def up_head(cct):
 
 
 def shore_charger_leads():
-    return '\n'.join(ep_run(k, elbow_r=3 * SHORE_LEAD_R) for k in ("shore +", "shore -"))
+    return '\n'.join([*(ep_run(k, elbow_r=3 * SHORE_LEAD_R) for k in ("shore +", "shore -")), ep_cable_clips("shore +")])
+
+
+def battery_side_fuses():
+    """The 60A charge fuse in its Blue Sea 5005 block, and the 5045 with its feed stud's compartment and mounting ears."""
+    x0, y0, z0, end = FUSE4_X0, EP_FACE_YD, FUSE4_Z0, FUSE4_X0 + FUSE4_L
+    nm = "Battery-side fuse block (Blue Sea 5045)"
+    return [draw.ruby_box("Charge-line Fuse (60A, MPPT to battery)", CHG_FUSE_X0, y0, CHG_FUSE_Z0, ANL_BLK_W, ANL_BLK_H, ANL_BLK_L, color="#222222"),
+            draw.ruby_box(nm, end - FUSE4_BODY[1], y0, z0, FUSE4_BODY[1] - FUSE4_BODY[0], FUSE4_H, FUSE4_W, color="#222222"),
+            draw.ruby_box(f"{nm} feed stud cover", end - FUSE4_BODY[0], y0, z0 + FUSE4_STUD_BOX[0], FUSE4_BODY[0], FUSE4_H, FUSE4_STUD_BOX[1] - FUSE4_STUD_BOX[0], color="#222222"),
+            draw.ruby_box(f"{nm} ear", x0, y0, z0 + FUSE4_HOLE_IN - FUSE4_EAR_W / 2, FUSE4_L - FUSE4_BODY[1], FUSE4_EAR_H, FUSE4_EAR_W, color="#222222"),
+            draw.ruby_box(f"{nm} ear", end - FUSE4_BODY[0], y0, z0 + FUSE4_HOLE_IN - FUSE4_EAR_W / 2, FUSE4_EAR_W, FUSE4_EAR_H, FUSE4_EAR_W, color="#222222")]
 
 
 def terminal_lands():
     """Every wire that lands on the 5026: [(tag, (x, yd, z), the way its barrel points (axis, sign), wire radius, stud radius)]."""
-    lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else (SHORE_LEAD_R if c == "SC" else WIRE_12AWG_R), 2.4)
+    lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else WIRE_12AWG_R, 2.4)
              for c in FUSEBLK_SLOT]
     lands += [(f"{c} -", neg_screw(*RET_SCREW[c]), ("y", 1), RET_R, 2.4) for c in RET_SCREW]
     return lands + [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2),
                     ("relay coil gnd", neg_screw(*RELAY_GND_SCREW), ("y", 1), RET_R, 2.4),
-                    ("shore charger -", neg_screw(*SHORE_NEG_SCREW), ("y", 1), SHORE_LEAD_R, 2.4)]
+                    ("contactor coil gnd", neg_screw(*COIL_GND_SCREW), ("y", 1), RET_R, 2.4), ("shore charger -", neg_screw(*SHORE_NEG_SCREW), ("y", 1), SHORE_LEAD_R, 2.4)]
 
 
 def terminal_lugs():
@@ -899,7 +932,7 @@ def power_core(external_links=True, links_only=False):
             spans = [(z_lo, z_hi, ld)]
         for z0_, z1_, d_ in spans:
             p.append(draw.ruby_box(nm, lx, EP_FACE_YD, z0_, 18, d_, z1_ - z0_, color=draw.C_PLY, alpha=0.3))
-    # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars + charge fuse (the DC
+    # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars (the DC
     # distribution terminals that need sealing), mounted ON the plywood (its back IS the plywood). The
     # MPPT, main disconnect, battery and inverter mount on the plywood outside it.
     p.append(draw.ruby_box("IP65 enclosure (ghosted, fuse block + busbars)", EP_X + IP65_ENCL_X, IP65_ENCL_YD, IP65_ENCL_Z0,
@@ -950,12 +983,10 @@ def power_core(external_links=True, links_only=False):
     p.append(busbar_fixings())
     p.append(m6006("Main Disconnect (m-Series)", _DISC_X, EP_DISC_Z, _ACCESS_YF))
     p.append(ep_run("main feed"))
-    # MPPT charge-line fuse — 60A Blue Sea 5005 on the MPPT battery-output lead, standing on the IP65 back plate
-    # (D2; protects the 6 AWG charge conductor the 200A main fuse is too large to cover).
-    p.append(draw.ruby_box("Charge-line Fuse (60A, MPPT -> battery)",
-                         CHG_FUSE_X0, _FBLK_YD, CHG_FUSE_Z0, ANL_BLK_W, ANL_BLK_H, ANL_BLK_L, color="#222222"))
-    p += [ep_run(k, elbow_r=2.5 * CHG_LINE_R) for k in ("charge +", "charge bus", "charge -")] + [ep_run("bond", elbow_r=12), bond_lug()]
-    # Interior E-stop — 6741K41 on a steel plate over a fascia window, paralleled with the exterior one (D5). Relocated to
+    p += battery_side_fuses()
+    p += [ep_run(k, elbow_r=2.5 * CHG_LINE_R) for k in ("charge +", "charge link", "fuse feed", "charge -")] + [ep_run("bond", elbow_r=12), bond_lug()]
+    p += [ep_run("control"), ep_run("coil ground"), ep_cable_clips("charge +", "coil ground")]
+    # Interior E-stop — 8382K265 on a steel plate over a fascia window, paralleled with the exterior one (D5). Relocated to
     # a CLEAR spot (left-center, in the gap between the contactor top ~Z714 and the inverter ~Z1180,
     # left of the wiring risers) so it isn't buried under the cables.
     ies_cx, ies_cz = EP_X + EP_ESTOP_DX, EP_ESTOP_Z
@@ -970,9 +1001,9 @@ def power_core(external_links=True, links_only=False):
     p.append(draw.ruby_box("Interior E-stop mounting plate (3mm steel)", ies_cx - ESTOP_PLATE_W / 2, _ACCESS_YF,
                            ies_cz - ESTOP_PLATE_H / 2, ESTOP_PLATE_W, ESTOP_PLATE_T, ESTOP_PLATE_H, color=draw.C_STEEL,
                            holes=[(ies_cx, ies_cz, ESTOP_HOLE_D / 2)], hole_axis="y"))
-    p.append(estop_6741k41("Interior E-stop", ies_cx, _ACCESS_YF + ESTOP_PLATE_T, ies_cz, ESTOP_PLATE_T, 1))
-    # E-stop trip wiring (D5): both E-stops sit in the battery-contactor coil loop. A control pair runs from the contactor coil up to the
-    # interior E-stop, and a link from its second terminal to the exterior one, so pressing EITHER drops the contactor.
+    p.append(estop_8382k265("Interior E-stop", ies_cx, _ACCESS_YF + ESTOP_PLATE_T, ies_cz, ESTOP_PLATE_T, 1))
+    # E-stop trip wiring: two push-to-make contacts side by side. One core brings 12V from the 5045's 2A fuse to the interior button, the other
+    # takes it back to the contactor's OPEN wire when the button is pressed; the link puts the exterior button across the same two terminals.
     ext_links += [ep_run("estop trip"), ep_run("estop link"), ep_cable_clips("estop trip", "estop link")]
     # ext_links = the two circuits OUT to the external panel (green PV + grey E-stop). links_only returns
     # JUST them (the overview's separate "EP Ext Wiring" component); external_links=False omits them
@@ -1051,6 +1082,10 @@ def ep_gear_fixings():
     for name, holes, face, foot in (("Inverter", INV_SCREWS, EP_FACE_YD, INV_FOOT_T), ("MPPT", MPPT_SCREWS, EP_CTRL_FACE_YD, MPPT_FOOT_T)):
         p += [draw.ruby_bolt(f"{name} foot screw #6 × 5/8in", x, face, z, foot, axis="y", color=steel, head="far", nut=None,
                              spec="91070A252", washer_spec="93475A240", washers=(1, 0)) for x, z in holes]
+    for x, z in anl_block_holes():
+        p.append(draw.ruby_cylinder("Fuse block screw #10 × 1in", x, EP_FACE_YD + ANL_BASE_T - WS10_L, z, WS10_D / 2, WS10_L, color=steel, axis="y"))
+        p.append(draw.ruby_cylinder("Fuse block screw #10 × 1in head", x, EP_FACE_YD + ANL_BASE_T, z, WS10_HEAD_D / 2, WS10_HEAD_H, color=steel, axis="y"))
+    p += [draw.ruby_flat_head("Fuse block screw #8 × 1in", x, EP_FACE_YD + FUSE4_EAR_H - WS8_L_SHORT, z, WS8_D / 2, WS8_L_SHORT, axis="y", color=steel, spec="90031A199") for x, z in fuse4_holes()]
     x0, x1, g, s = BA_X, BA_X + BA_PACK_W, BA_STRAP_T, BA_STRAP_W
     for n, zc in enumerate(BA_STRAP_Z, 1):
         nm, zb, a = f"Battery {n} strap 1in", zc - s / 2, 1.0 if n == 1 else 0.28
@@ -1058,6 +1093,16 @@ def ep_gear_fixings():
             ((x0 - g, 0), (g, BA_FRONT_YD + g)), ((x1, 0), (g, BA_FRONT_YD + g)), ((x0, 0), (BA_PACK_W, g)), ((x0, BA_FRONT_YD), (BA_PACK_W, g)))]
         p.append(draw.ruby_box(f"{nm} cam buckle", (x0 + x1) / 2 - 22, BA_FRONT_YD + g, zb - 3, 44, 14, s + 6, color=steel, alpha=a))
     return p
+
+
+def anl_block_holes():
+    """(x, z) of the four #10 screws that hold the two 5005 blocks to the backboard."""
+    return [(x0 + ANL_BLK_W / 2, z0 + ANL_BLK_L / 2 + s * ANL_HOLE_P / 2) for x0, z0 in ((CHG_FUSE_X0, CHG_FUSE_Z0), (INV_FUSE_X0, INV_FUSE_Z0)) for s in (-1, 1)]
+
+
+def fuse4_holes():
+    """(x, z) of the 5045's two #8 screws."""
+    return [(FUSE4_X0 + FUSE4_L - x, FUSE4_Z0 + FUSE4_HOLE_IN) for x in FUSE4_HOLES]
 
 
 def ep_strap_slots():
@@ -1098,9 +1143,12 @@ def battery():
     neg_x, neg_y, lug_z = BATTERY_NEG
     p += [ep_run(k, elbow_r=300) for k in ("battery +", "contactor out", "battery -")]   # one smooth curve each: every bend takes all the length its points leave it
     for tag, (x, y, z), d in BATTERY_LUGS:
-        p.append(draw.ruby_cylinder(f"Lug: {tag} ring", x, y, z - CABLE_2_0_R, 11, 2.4, color="#C9A227"))
+        p.append(draw.ruby_cylinder(f"Lug: {tag} ring", x, y, z + CABLE_2_0_R - 2.4 if tag.startswith("contactor") else z - CABLE_2_0_R, 11, 2.4, color="#C9A227"))
         b = (x + 12 * d[0], y + 12 * d[1], z)
         p.append(draw.ruby_cylinder(f"Lug: {tag} barrel", *b, CABLE_2_0_R + 0.7, 26, color="#C9A227", axis="x" if d[0] else "y"))
+    x, y, _ = CONTACTOR_STUDS[0]
+    p.append(draw.ruby_cylinder("Lug: charge line on the contactor ring", x, y, CHG_LUG_Z, 7, 1.8, color="#C9A227"))
+    p.append(draw.ruby_pipe("Lug: charge line on the contactor barrel", CHG_LINK_LUG, tuple(a + CHG_LUG_BARREL * b for a, b in zip(CHG_LINK_LUG, (*CHG_LUG_WAY, 0))), CHG_LINE_R + 0.7, color="#C9A227"))
     p.append(draw.ruby_cylinder("Battery - post stud", neg_x, neg_y, BA_H_HI, 4, lug_z - CABLE_2_0_R - BA_H_HI, color="#8A8A8A"))
     return '\n'.join(p)
 
@@ -1120,8 +1168,8 @@ def main_fuse():
                       draw.ruby_cylinder("Main fuse holder post bolt M8", px, py, BA_H_HI + 2.5, 6.5, 5.3, color=draw.C_STEEL, n=6)])
 
 
-def estop_6741k41(name, cx, y_face, cz, panel_t, out):
-    """McMaster 6741K41 22mm E-stop: neck + Ø1-1/4in button standing ESTOP_PROUD off the panel face at y_face
+def estop_8382k265(name, cx, y_face, cz, panel_t, out):
+    """McMaster 8382K265 22mm E-stop: collar + Ø1-9/16in button standing ESTOP_PROUD off the panel face at y_face
     (`out` = +1/-1, the side the button faces), contact body behind the panel_t-thick panel."""
     n0, n1 = y_face, y_face + out * (ESTOP_PROUD - ESTOP_BTN_L)
     b1 = y_face + out * ESTOP_PROUD
@@ -1129,17 +1177,17 @@ def estop_6741k41(name, cx, y_face, cz, panel_t, out):
     return '\n'.join([
         draw.ruby_cylinder(f"{name} neck + bezel", cx, min(n0, n1), cz, ESTOP_NECK_D / 2, abs(n1 - n0),
                            color="#3A3A3A", axis="y"),
-        draw.ruby_cylinder(f"{name} button (red, 6741K41)", cx, min(n1, b1), cz, ESTOP_BTN_D / 2, ESTOP_BTN_L,
+        draw.ruby_cylinder(f"{name} button (red, 8382K265)", cx, min(n1, b1), cz, ESTOP_BTN_D / 2, ESTOP_BTN_L,
                            color="#C42B1C", axis="y"),
-        draw.ruby_box(f"{name} contact body", cx - ESTOP_BODY_W / 2, min(k0, k1), cz - ESTOP_BODY_H / 2,
+        draw.ruby_box(f"{name} contact body", cx - ESTOP_BODY_W / 2, min(k0, k1), cz + ESTOP_BODY_UP - ESTOP_BODY_H,
                       ESTOP_BODY_W, ESTOP_BODY_D, ESTOP_BODY_H, color="#2E2E2E"),
     ])
 
 
 def external_estop():
-    """The exterior E-stop (McMaster 6741K41) in the recessed pan's face plate. Broken out so the construction
+    """The exterior E-stop (McMaster 8382K265) in the recessed pan's face plate. Broken out so the construction
     sequence can reveal it WITH the interior EP rather than with the empty panel shell."""
-    return estop_6741k41("E-stop", PWR_PANEL_X + PP_ESTOP_XY[0], PWR_PANEL_FACE_Y, PWR_PANEL_Z + PP_ESTOP_XY[1],
+    return estop_8382k265("E-stop", PWR_PANEL_X + PP_ESTOP_XY[0], PWR_PANEL_FACE_Y, PWR_PANEL_Z + PP_ESTOP_XY[1],
                          PWR_PANEL_D, -1)
 
 

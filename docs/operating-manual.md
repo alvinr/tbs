@@ -261,17 +261,27 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.5.4 — Check **fuses** C1 (corridor pumps) and C2 (tray-drain pump P-04) are seated.
 - [ ] 1.5.5 — Check **fuses** D (red safelight) and F (white light) are seated.
 - [ ] 1.5.6 — Check the **Circuit-E 40A ANL fuse** (below the EP fascia) is seated.
-- [ ] 1.5.7 — Check both **E-stops** are released: the interior one below the fascia switch row, the exterior one on the power panel.
-- [ ] 1.5.8 — Close switch 1, the **main disconnect** (left end of the fascia switch row).
-- [ ] 1.5.9 — Close switch 2, the **PV disconnect**.
-- [ ] 1.5.10 — Read the battery voltage on the MPPT display: 12.6–13.2V.
-- [ ] 1.5.11 — Below 12.0V: charge before proceeding.
-- [ ] 1.5.12 — Close switch 3, the **Circuit-E disconnect** (cooler inverter).
-- [ ] 1.5.13 — Leave switch 4, the **master pump switch**, OFF (it goes ON at 4.2.6).
-- [ ] 1.5.14 — Check drain-pump switches **S-05** and **S-03** are OFF.
-- [ ] 1.5.15 — Check the **main-panel bond lug** is tight.
-- [ ] 1.5.16 — On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).
-- [ ] 1.5.17 — Clamp the **stake** to the main-panel earth terminal (or bond to a building ground or grounded water pipe instead).
+- [ ] 1.5.7 — Check both **E-stops** are released (turn the button to release it): the interior one below the fascia switch row, the exterior one on the power panel.
+- [ ] 1.5.8 — Push the **contactor's knob** in until it latches. The contactor is above the inverter.
+- [ ] 1.5.9 — Press the **interior E-stop**: the contactor's knob must pop up. If it does not, stop and find the fault.
+- [ ] 1.5.10 — Turn the button to release it and wait 10 seconds.
+- [ ] 1.5.11 — Push the **contactor's knob** in until it latches.
+- [ ] 1.5.12 — Press the **exterior E-stop**: the contactor's knob must pop up. If it does not, stop and find the fault.
+- [ ] 1.5.13 — Turn the button to release it and wait 10 seconds.
+- [ ] 1.5.14 — Push the **contactor's knob** in until it latches.
+- [ ] 1.5.15 — Check the label is beside each E-stop: "battery fire: switch 2 off and shore cord out".
+- [ ] 1.5.16 — Close switch 1, the **main disconnect** (left end of the fascia switch row).
+- [ ] 1.5.17 — Close switch 2, the **PV disconnect**.
+- [ ] 1.5.18 — Read the battery voltage on the MPPT display: 12.6–13.2V.
+- [ ] 1.5.19 — Below 12.0V: charge before proceeding.
+- [ ] 1.5.20 — Close switch 3, the **Circuit-E disconnect** (cooler inverter).
+- [ ] 1.5.21 — Leave switch 4, the **master pump switch**, OFF (it goes ON at 4.2.6).
+- [ ] 1.5.22 — Check drain-pump switches **S-05** and **S-03** are OFF.
+- [ ] 1.5.23 — Check the **main-panel bond lug** is tight.
+- [ ] 1.5.24 — On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).
+- [ ] 1.5.25 — Clamp the **stake** to the main-panel earth terminal (or bond to a building ground or grounded water pipe instead).
+
+> **E-stops:** either button cuts the battery off from every circuit. Solar and shore power go on charging the battery: in a battery fire, also turn switch 2 off and pull the shore cord. To reset, find the cause, turn the button to release it, then push the contactor's knob in until it latches.
 
 > **Shore power:** plug the **GFCI on its short cord** into the site's outlet, press its TEST button (it must trip) and RESET, then run the outdoor extension cord from it to the shore inlet on the power panel (Victron IP65 charger). Never run an extension cord or generator into the wet interior. Leave it connected whenever available.
 
@@ -625,7 +635,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
 - [ ] 5.2.5 — Switch OFF the **safelight** (circuit D).
 - [ ] 5.2.6 — Switch OFF the **white light** (circuit F).
-- [ ] 5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed for the safelight standby and shore charging.
+- [ ] 5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.
 - [ ] 5.2.8 — Leave the **shore charger** connected overnight if available.
 
 ### 5.3 Securing the Container Overnight
@@ -869,10 +879,10 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Every 6 months | Clean solar panel surfaces; check MC4 connector seals |
 | Every 6 months | Inspect EPDM gasket on external power panel for compression set |
 | Annually | Test battery BMS function (charge/discharge cycle under monitoring) |
-| Annually | Inspect the ground-stake connection and measure earth resistance *(only if the optional earth stake is deployed — §1.5.16)* |
+| Annually | Inspect the ground-stake connection and measure earth resistance *(only if the optional earth stake is deployed — §1.5.24)* |
 | Annually | Check pull-cord switch mechanisms for wear |
 
-Before opening the fuse box, taking the fascia off or changing the main fuse, make the main panel dead ([Electrical Report §7.7](electrical-report.md#panel-dead)): switch 1 or an E-stop alone leaves solar and shore power on the busbar. Use insulated tools.
+Before opening the fuse box, taking the fascia off or changing the main fuse, make the main panel dead ([Electrical Report §7.7](electrical-report.md#panel-dead)): switch 1 or an E-stop alone leaves the battery side of the contactor live. Use insulated tools.
 
 ### Walkway ([Walkway Report §12](walkway-report.md))
 

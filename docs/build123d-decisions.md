@@ -1514,7 +1514,14 @@ wiring. The electrical code does not allow that, so fixed cable in boxes is now 
 - **Fuses and wire:** the 5A fuses on circuits A and B go up to 10A; the 12 AWG wire is thick enough. The second fuse is needed because a shorted converter gives up to 32A, too much for fan B's 16 AWG coiled cord.
 - **Starting:** Orion gives no starting current. The converter allows 12.5A for 10 seconds (6.3A for the 24V one), about three times what one fan runs at.
 - **Electrical noise:** the converter meets the household emission standard, and its output ripple is 2mV. Nothing on this bus is sensitive to it.
-- **Space:** a free piece of wall above the panel takes both, one over the other, on one ply board. Nothing has to move. I have measured the space, not drawn the cables.
+- **Space:** one 408 × 200mm ply board on the bare wall to the left of the solar + cable as you face the panel, its bottom edge 1,640mm above the floor. Nothing has to move.
+    - My first picture had the board further right, over the pull-switch cable and one of its clips. That spot does not work: the clip would be out of reach, and the two converters would have no room for air.
+    - The board's right edge now ends 6mm short of the pull-switch cable's clip. The solar + cable passes in front of the board, 35mm off its face. Both cables and their clips stay in reach.
+- **Air round the converters:** this converter's guide asks only for a cool, dry and ventilated place ([Victron](https://www.victronenergy.com/upload/documents/Manual-Orion-Tr-isolated-DC-DC-converters-EN-FR-NL-ES-IT-DE.pdf)). The guide for Victron's
+  similar charger asks for 100mm above and below, upright, terminals down ([Victron](https://www.victronenergy.com/media/pg/Orion-Tr_Smart_DC-DC_Charger_-_Isolated/en/installation.html)); I used that. The two stand side by side, with 128mm free below and open wall above.
+- **Switches:** both in a small box at the left end of the same board, 1.7m above the floor, 1.6m above the near walkway's deck, with nothing in front of them.
+- **Fan wires:** they run from the riser to the board between the two cables: in front of the pull-switch cable, behind the solar one. I checked that space is free, but the wires are not drawn in the 3D model yet.
+- **Fuse places:** both fans stay on the main fuse block, which an E-stop cuts. The free place in the new battery-side block is not for them: it stays live.
 - **Recommendation:** (a), set to 12.8V, with a small switch per fan on the converter's own on/off terminal. If you would rather hear the airflow result first, (c) uses the same converters, and only the fans change later.
 - **To buy for (a):** 2 fans OD172SAP-12HHB ([$92.85, Onlinecomponents](https://www.onlinecomponents.com/en/productdetail/orion-fans/od172sap12hhb-49233505.html)) in place of the 2 at $116.88; 2 converters ORI121210110 ([$63.75, US Solar Supplier](https://ussolarsupplier.com/products/victron-energy-orion-tr-12-12-9a-110w-isolated-dc-dc-converter-ori121210110)); 2 fuse holders with 10A fuses; 2 small switches.
 - **Everything else on the 12V bus, against 14.6V:**

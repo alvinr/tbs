@@ -44,7 +44,7 @@ from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH
     HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, HP_FIXED_BOX_T, HP_FIXED_PLY_T,
     HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_HOLE_IN, HP_PULL_HANDLE_HOLE_PITCH, HP_PULL_HANDLE_Z,
     LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, LT_FRAME_RHS, LT_AXLE_BEAM_W, LT_BRG_OD,
-    LT_TOPRING_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_TAIL_CLR, LT_SIDE_SEAL_T, LT_DRUM_BORE, LT_DRUM_T, PANEL_CORNER_T, PANEL_FAN_PLY_T,
+    LT_TOPRING_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_BAY_EDGE_RIVET_IN, LT_SIDE_SEAL_T, LT_DRUM_BORE, LT_DRUM_T, PANEL_CORNER_T, PANEL_FAN_PLY_T,
     PIVOT_POST_T, PIVOT_X, PANEL_Z_TOP, LT_CAGE_BOT, LT_BBEAM_Z1, LT_TBEAM_Z0, SWING_LOCK_DEG,
     PIVOT_PLATE_BOLT_D, PIVOT_PLATE_HOLE_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H,
     APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W,
@@ -752,7 +752,7 @@ def sheet2():
     _edge_l(_CGL - BWALL - LT_A, cage_yb, _CGL - BWALL - LT_A, cage_yb - LT_A)           # near-front
     _edge_l(_CGR + BWALL, cage_yb, _CGR + BWALL + LT_A - LEG_A, cage_yb - LT_A)          # far-front
     _leader(ax, _CGL - BWALL - LT_A, cage_yb + LEG_A / 2, 100, Y_LO + 285,
-           f"EDGE L-ANGLE (1 × 1 × 1/8in 6061, 2×) — outside trim, each skin's MOUTH edge\nupstand laps the HDPE, riveted to it ONLY · post leg riveted to the post's FRONT face\n({fmt_stock(LT_BAY_EDGE_RIVET_IN)} from the mouth, {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} tail clearance in the post wall) — Sheet 6;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
+           f"EDGE L-ANGLE (1 × 1 × 1/8in 6061, 2×) — outside trim, each skin's MOUTH edge\nupstand laps the HDPE, one rivet through both and the post wall · post leg riveted to the post's FRONT face\n({fmt_stock(LT_BAY_EDGE_RIVET_IN)} from the mouth) — Sheet 6;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
     _leader(ax, _CGR - 25, cage_yb + 25, D_XR + 400, cage_yb + 40,
            "DRUM SUPPORT CAGE (4-wall 50×50 steel box) — WELDED\nto the frame: the center-zone jambs weld to the back\ncorner posts' outboard faces (cage + frame = one weldment)", color=C_STEEL, fs=6)
     _leader(ax, _CGL + (_CGR - _CGL) * 0.32, cage_yb + RAIL / 2, D_XL + 50, cage_yb - 120,
@@ -1669,7 +1669,7 @@ def sheet6():
         piece_title(x0, yA, BAY_D, yA + H_BAY / 2, f"BAY {side}\nYd WALL", "1/8\" HDPE · punch-out bay")
         rivet_edge(x0, yA, BAY_D, H_BAY, "L", holes=False, inset=LT_BAY_EDGE_RIVET_IN)
         draw_dim_h(ax, x0, x0 + LT_BAY_EDGE_RIVET_IN, yA + H_BAY + 60, f"{fmt_stock(LT_BAY_EDGE_RIVET_IN)}", fs=6.0, font=FONT)
-        ax.text(x0 + LT_BAY_EDGE_RIVET_IN + 30, yA + H_BAY - 120, "MOUTH EDGE — rivet\nto the edge-angle\nupstand only", ha="left", va="top",
+        ax.text(x0 + LT_BAY_EDGE_RIVET_IN + 30, yA + H_BAY - 120, "MOUTH EDGE — rivet\nthrough the edge angle\nand the post", ha="left", va="top",
                 fontsize=5.8, color="#A8763A", **FONT, zorder=8)
         draw_dim_h(ax, x0, x0 + BAY_D, yA - 70, f"{fmt_mm(BAY_D)} (bay depth)", fs=6.5, font=FONT)
         draw_dim_v(ax, x0 - 60, yA, yA + H_BAY, f"{fmt_mm(H_BAY)}", fs=6.5, font=FONT)
@@ -1724,7 +1724,7 @@ def sheet6():
         "2. 9 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps · 3 slot-strip pieces (from offcuts).",
         "3. Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
         f"4. Side walls + caps stop at the panel plane ({fmt_mm(BAY_D)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
-        f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, {fmt_stock(LT_BAY_EDGE_RIVET_IN)} in (HDPE + angle = 0.250in, 97525A425): drill {fmt_dia(LT_BAY_EDGE_TAIL_CLR)} through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
+        f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets through the 1 × 1 × 1/8in edge-angle upstand and the cage post's side wall, {fmt_stock(LT_BAY_EDGE_RIVET_IN)} in (angle + HDPE + wall = {LT_BAY_EDGE_L_T + BAY_WALL_T + LT_FRAME_T:.1f}mm, the longer 97525A435); the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
         f"6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene. At the two open front corner posts the first rivet of each row stands {fmt_mm(40 + BAY_CAP_RIVET_SHIFT)} from the corner, on the rail, not over the post.",
         "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
         f"8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels. {HP_FACE_SKIN_INT_RIVETS} rivets as note 5: {HP_FACE_SKIN_INT_RIVET_N} down each jamb @ {fmt_mm(HP_FACE_SKIN_INT_RIVET_P)}, {HP_FACE_SKIN_TOP_RIVET_N} into the cage's back top rail @ {fmt_mm(HP_FACE_SKIN_TOP_RIVET_P)} (Z{fmt_num(HP_FACE_SKIN_TOP_RIVET_Z)}; the leaf top rail stands behind). One unbroken DP8010 bead up both jambs and across the back posts and rail. Press the skin to the rail while they set. Fit it before the pull handle.",

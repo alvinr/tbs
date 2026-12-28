@@ -186,13 +186,13 @@ def sheet2():
         w = s.view(x, y0, 62, 62, 0.75, 757, -899, look="deck")
         s.title(x + 41, 130, title, fs=8)
         w.cut(z, ["cg-post", "by-near", "by-angle-near"])
-        s.text(x + 41, y0 + 64.5, ("skin flat on the post's outside face — riveted straight through", "each angle leg has its own rivet; the skin's tail sets in a Ø8 clearance")[n], fs=5.8, ha="center", va="bottom", color=C_DIM)
+        s.text(x + 41, y0 + 64.5, ("skin flat on the post's outside face — riveted straight through", "each angle leg has its own rivet; the skin's goes on through the post wall")[n], fs=5.8, ha="center", va="bottom", color=C_DIM)
         w.text(t.DRUM_CAGE_YD_L + 25, -865, "cage post\nRHS")
         w.lead(t.DRUM_CAGE_YD_L - 1.5, -822, x + 67, y0 + 56, "1/8″ HDPE skin\nflat on the post\noutside face", color=STEELY)
         if n == 0:
             w.lead(t.DRUM_CAGE_YD_L - 3.2, t.BAY_FRONT_X + 40, x + 67, y0 + 30, "blind rivet — straight\nthrough the skin into\nthe post outer wall")
         else:
-            w.lead(t.DRUM_CAGE_YD_L - 5, t.BAY_FRONT_X + 20, x + 67, y0 + 38, "upstand laps the HDPE, riveted to it\nONLY · ½in (12.7mm) from the mouth,\nØ8 tail clearance in the post wall")
+            w.lead(t.DRUM_CAGE_YD_L - 5, t.BAY_FRONT_X + 20, x + 67, y0 + 38, "upstand laps the HDPE: one rivet through\nboth and the post wall (97525A435),\n½in (12.7mm) from the mouth")
             w.lead(t.DRUM_CAGE_YD_L + 9.5, t.BAY_FRONT_X - 5, x + 67, y0 + 16, "post leg riveted to the post's FRONT face\n— Sheet 6; the back edge stops at the panel\nplane against the jamb (DP8010 bead)")
     s.notes(["MATERIALS", f"{SKIN} skin + B2 bay (blue) · {fmt_mm(t.PANEL_FAN_PLY_T)} ply — Fan B mount band (tan) · Al corner stiffener rib · steel RHS frame (grey, hatched) · {EPDM} EPDM seal (brown)",
              f"FRONT-face HDPE riveted to the front cage frame: see Sheet 6 for the six skin pieces. Fasteners up to 25mm off the cut are turned into it."])
@@ -458,7 +458,7 @@ def sheet6():
         v.text(t.BAY_FRONT_X / 2, 1260, q, fs=8, bold=True, bg=True)
         v.text(t.BAY_FRONT_X / 2, 1090, '1/8" HDPE · punch-out bay', color=C_DIM, bg=True)
         v.dh(t.BAY_FRONT_X, t.BAY_FRONT_X + t.LT_BAY_EDGE_RIVET_IN, y + (c1 - c0 + 100) * k, fmt_stock(t.LT_BAY_EDGE_RIVET_IN), ref=c1)
-        v.lead(t.BAY_FRONT_X + t.LT_BAY_EDGE_RIVET_IN, 1820, x + 22, y + 148, "MOUTH EDGE — rivet\nto the edge-angle\nupstand only", bbox=dict(fc="white", ec="none", pad=1))
+        v.lead(t.BAY_FRONT_X + t.LT_BAY_EDGE_RIVET_IN, 1820, x + 22, y + 148, "MOUTH EDGE — rivet\nthrough the edge angle\nand the post", bbox=dict(fc="white", ec="none", pad=1))
         v.dv(x - 6, c0, c1, fmt_mm(c1 - c0), ref=t.BAY_FRONT_X, right=False)
         v.dh(t.BAY_FRONT_X, t.BAY_BACK_X, y - 11, f"{fmt_mm(dep)} (bay depth)", ref=c0, above=False)
         at = [j.at for j in s.js if key in j.through]
@@ -520,13 +520,13 @@ def sheet6():
         s.text(mid, 127, f"{len(sta)} a row @ {fmt_mm(round(sta[1] - sta[0], 1))}, {1 if q == 'center' else 2} row{'' if q == 'center' else 's'}", fs=5.8, ha="center", color="#7A5A20")
         x += (p1 - p0 + 24) * k + 20
     s.scale_bar(330, 88, 500, k, "0        250       500 mm")
-    s.text(320, 150, f"Holes: Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)} — caps and walls into the cage rails and posts,\nmouth edge into the angle's upstand.", fs=6.6)
+    s.text(320, 150, f"Holes: Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)} — caps and walls into the cage rails and posts,\nmouth edge through the angle's upstand and the post.", fs=6.6)
     s.notes(["HDPE SURROUND — FABRICATION NOTES",
              "1. Material: ⅛in black UV-HDPE sheet — US Plastics 46684; interior face flat-black.",
              "2. 9 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps · 3 slot-strip pieces (from offcuts).",
              "3. Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
              f"4. Side walls + caps stop at the panel plane ({fmt_mm(dep)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
-             f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(t.LT_RIVET_PITCH)} (drill Ø{t.LT_RIVET_HOLE}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets to the 1 × 1 × 1/8in edge-angle upstand only, ½in (12.7mm) in (HDPE + angle = 0.250in, 97525A425): drill Ø8 through the cage post's side wall behind each rivet so the tail sets in it; the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
+             f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(t.LT_RIVET_PITCH)} (drill Ø{t.LT_RIVET_HOLE}). Cage/rivet lap detail → SHEET 7. Each bay wall's MOUTH edge rivets through the 1 × 1 × 1/8in edge-angle upstand and the cage post's side wall, ½in (12.7mm) in (angle + HDPE + wall = {r1(t.LT_BAY_EDGE_L_T + t.BAY_WALL_T + t.LT_FRAME_T)}mm, the longer 97525A435); the angle's post leg rivets to the post's front face on the same stations (Sheet 2).",
              f"6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene. At the two open front corner posts the first rivet of each row stands {fmt_mm(40 + t.BAY_CAP_RIVET_SHIFT)} from the corner, on the rail, not over the post.",
              "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
              f"8. Exterior face skin: between the bay walls and under the roof cap, 1mm clear all round, flat on the cage's back posts; both top corners notched for the cage's side rails. Interior face skin: flat on the frame, 1mm clear of the corner-skin channels. {t.HP_FACE_SKIN_INT_RIVETS} rivets as note 5: {t.HP_FACE_SKIN_INT_RIVET_N} down each jamb @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)}, {t.HP_FACE_SKIN_TOP_RIVET_N} into the cage's back top rail @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} (Z{fmt_num(t.HP_FACE_SKIN_TOP_RIVET_Z)}; the leaf top rail stands behind). One unbroken DP8010 bead up both jambs and across the back posts and rail. Press the skin to the rail while they set. Fit it before the pull handle.",

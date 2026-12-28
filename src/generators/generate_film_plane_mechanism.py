@@ -36,7 +36,7 @@ from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_
 from tbs_constants import FP_GUIDE_SCREW_CSK, FP_SADDLE_W, FP_SADDLE_LEDGE, FP_RACK_STOP_SCREW_CLR_D, FP_RACK_STOP_SCREW_TAP_D, FP_SIDE_WELD_GAP, FP_RACK_PACKER_T  # noqa: E402
 from tbs_constants import FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D  # noqa: E402
 from tbs_constants import FP_J5_TIP, FP_J5_SUNK, FP_J5_SCREW_L, FP_J5_RELIEF_D, FP_J5_RELIEF_DEPTH, FP_ACM_SCREW_L, FP_ACM_SCREW_TAIL, FP_ACM_SCREW_N, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_CLAMP_HOLE_DX, FP_CLAMP_BASE_W, FP_CLAMP_BASE_L, FP_CLAMP_SCREW_L, FP_GIB_SCREW_N, FP_GIB_SCREW_X, FP_GIB_SCREW_L  # noqa: E402
-from tbs_constants import FP_BR_SEAT_FILLET, XSLIDE_X_CARR_FILM, FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_RAIL_LINE_X_R, FP_BR_SEAT_DX, FP_BR_SEAT_W
+from tbs_constants import FP_BR_SEAT_FILLET, FP_BR_SEAT_WELD_GAP, XSLIDE_X_CARR_FILM, FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_RAIL_LINE_X_R, FP_BR_SEAT_DX, FP_BR_SEAT_W
 from tbs_constants import RWK_UPSTAND_T, RWK_LOCK_SIDE_L, RWK_LOCK_CLR_D, RWK_LOCK_YD_PLATE, RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH  # noqa: E402
 from tbs_constants import CONTAINER_CORRUGATION_DEPTH, FASTENERS, FP_LIFT_THUMB_ROOM
 from tbs_constants import M12_WASHER_T, M12_SPLIT_T, M12_HEAD_H, M12_HEAD_AF
@@ -3933,7 +3933,7 @@ def sheet_f11():
     notes = [
         "BR COMBINED CORNER PLATE — 2 OFF (near + far wall, X = RAIL_X_R) · A36 · shared by the BR film rail and the walkway right beam:",
         f"1. PLATE {fmt_num(W)}×{fmt_num(H)}mm × {fmt_in(WALKWAY_WIDE_BRACKET_T)} + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
-        f"2. Welded to the plate's inboard face ({FP_BR_SEAT_FILLET}mm fillet under each seat and up its open ends, the full height of the upstand; none on top — WW9): walkway beam SEAT + UPSTAND as ONE L cleat {cleat_d}mm deep — seat {fmt_num(cw)}mm × {fmt_in(seat_t)}, "
+        f"2. Welded to the plate's inboard face ({FP_BR_SEAT_FILLET}mm fillet under each seat and up its open ends, the full height of the upstand; none on top; under the walkway beam's seat it stops for {FP_BR_SEAT_WELD_GAP}mm above the lower bolt's washer — WW9): walkway beam SEAT + UPSTAND as ONE L cleat {cleat_d}mm deep — seat {fmt_num(cw)}mm × {fmt_in(seat_t)}, "
         f"upstand {fmt_in(RWK_UPSTAND_T)} × {fmt_mm(FP_BR_CLEAT_UP_H)} standing on the seat, bottoms aligned; weld it with the seat top one beam depth — {fmt_stock(RWK_AH)} — under the walkway arm top "
         f"(the beam sits on the seat; 1× M6×{RWK_LOCK_SIDE_L} hex from outboard, through {fmt_dia(RWK_LOCK_CLR_D)} in the upstand into an M6 rivet nut in its side wall, locks it — hole on the beam's mid-depth, {fmt_dia(RWK_LOCK_SPOT_D)} × {fmt_mm(RWK_LOCK_SPOT_DEPTH)} spot-face on the beam side for the nut's flange), BR RAIL SEAT {rseat[2]}×{rseat[4]}×{rseat[3]}mm, 2× M8 tapped through on the rail's centerline, {FP_BR_SEAT_DX[0]}mm from the seat's inboard edge (View B); the carriage plate passes that edge, so don't set the seat further in.",
         "3. The BR rail has NO end flange: its end butts the plate face and 2× M8×12 A4 flat-head screw it DOWN through the bottom flange (countersunk flush, Sheet F2) into the seat.",

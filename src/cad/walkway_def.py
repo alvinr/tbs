@@ -116,6 +116,9 @@ def wall_bevel(y, s, z, x, length):
     return F.across("x", [(y - s, z - 1), (y + s * (b + 1), z - 1), (y - s, z + b + 1)], x, length)
 
 
+LOCK_POCKETS = {f"deck-right-{end}": (t.RWK_CLEAT_CX, y) for end, y in (("near", t.RWK_LOCK_YD_CLEAT), ("far", t.C_WID - t.RWK_LOCK_YD_CLEAT))}
+
+
 def decks(add):
     for key, (name, pts, holes, slots, color) in DECKS.items():
         body = K.cut(K.prism(pts, GZ, GT), *(K.rod((x, y, GZ - 1), (0, 0, 1), r, GT + 2) for x, y, r in holes), *(K.box(a, b, GZ - 1, c - a, d - b, GT + 2) for a, b, c, d in slots))
@@ -124,6 +127,8 @@ def decks(add):
             body = K.cut(body, wall_bevel(GAP if near else t.C_WID - GAP, 1 if near else -1, GZ, min(xs) - 1, max(xs) - min(xs) + 2))
         if key == "deck-right-center":
             body = K.cut(body, *(K.box(a, b, GZ - 1, c - a, d - b, t.RWK_ELBOW_POCKET_DEPTH + 1) for a, b, c, d in t.RWK_ELBOW_POCKETS))
+        if key in LOCK_POCKETS:
+            body = K.cut(body, K.rod((*LOCK_POCKETS[key], GZ - 1), (0, 0, 1), t.RWK_LOCK_POCKET_D / 2, t.RWK_LOCK_POCKET_DEPTH + 1))
         add(key, name, body, "GRP", "walkway-grp-panel", color)
 
 

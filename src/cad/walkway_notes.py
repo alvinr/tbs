@@ -16,7 +16,7 @@ from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_C
                            LEFT_WK_CANT_WIDE_REACH, M12_CLR_D, NEAR_GRATE_HOLES, PANEL_FLOOR_GAP, PROC_OPEN_AREA, PROC_OPEN_X_L, PROC_OPEN_X_R,
                            PROC_TRAY_GUTTER_W, PROC_TRAY_SLOPE, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_FAR, PROC_TRAY_YD_NEAR, RAIL_OFF_BOT,
                            RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_BEARER_W, RWK_BEARER_XS, RWK_CLEAT_WALL_BOLTS, RWK_GRATE_Z,
-                           RWK_LOCK_TAIL, RWK_LOCK_YD_CLEAT, RWK_SHELF_T, RWK_X_L, RWK_X_R, RWK_X_UP, SOLAR_N, SOLAR_PANEL_L, SOLAR_STOW_X0, SP2_CLEAR_D, SP2_PILOT_D,
+                           RWK_LOCK_POCKET_D, RWK_LOCK_POCKET_DEPTH, RWK_LOCK_TAIL, RWK_LOCK_YD_CLEAT, RWK_SHELF_T, RWK_X_L, RWK_X_R, RWK_X_UP, SOLAR_N, SOLAR_PANEL_L, SOLAR_STOW_X0, SP2_CLEAR_D, SP2_PILOT_D,
                            SPRAY_BAR_SLIT_W, SPRAY_BAR_SLIT_X, SIDE_ANGLE_LEG, STEEL_ANGLE_T, SWING_LOCK_DEG, WALKWAY_ARM_REACH,
                            WALKWAY_ARM_REACH_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE,
                            WALKWAY_BRACKET_ARM_Z0, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO,
@@ -233,7 +233,7 @@ def w9():
         f"6. SPRAY-BAR SLIT: deck inner edge to the tray lip only ({fmt_mm(WALKWAY_ARM_REACH_WIDE - PROC_TRAY_YD_NEAR)} near, {fmt_mm(PROC_TRAY_YD_FAR - WALKWAY_FAR_INNER_YD)} far; plan view, Yd up). The grate on"
         f" EACH side of the slit bears on the flanking wall bracket (▲, X{fmt_num(max(x for x in D.STATIONS if x < SPRAY_BAR_SLIT_X))} / X{fmt_num(min(x for x in D.STATIONS if x > SPRAY_BAR_SLIT_X))}) — both sides supported.",
         f"7. BEVEL the underside of the near + far decks' wall edges {fmt_mm(WALKWAY_DECK_BEVEL)} × 45°: it clears the weld on top of the bracket arms. Field-seal all cut edges and the bevel (epoxy kit); cut features: spray-bar slits, drum-exit punch-out (left),"
-        f" near bump-out + its 2 ears, muslin notches (left+right), {len(NEAR_GRATE_HOLES)} riser holes (near), the ribbon pipe slot and the pipe opening with its 2 pockets (right)."
+        f" near bump-out + its 2 ears, muslin notches (left+right), {len(NEAR_GRATE_HOLES)} riser holes (near), the ribbon pipe slot, the pipe opening with its 2 pockets and 2 pockets {fmt_dia(RWK_LOCK_POCKET_D)} × {fmt_mm(RWK_LOCK_POCKET_DEPTH)} deep in the underside for the inner beam's lock screws (right)."
         " All dims from tbs_constants — see report §8 + §10.4.",
         f"8. PIPE COVER: 304 stainless on {fmt_in(RWK_COVER_RUBBER_T)} rubber strips laid on the deck round the opening, {RWK_COVER_SCREW_N}× M6 × {RWK_COVER_SCREW_L} flat heads into the rivet nuts below; {fmt_mm(RWK_COVER_TAPE_T)} grip tape, stopping {fmt_mm(RWK_COVER_X[1] - RWK_COVER_TAPE[2])} short of the corridor edge. MEASURE THE PLATE ON ARRIVAL: over {fmt_mm(RWK_COVER_T_MAX)} thick, return it (the film's carriage passes over that edge).",
     ]
@@ -288,7 +288,7 @@ def w10c():
         "WALL CLEAT NOTES:",
         f"1. {fmt_in(D.CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
         f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-        f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw {fmt_mm(RWK_LOCK_YD_CLEAT)} from the wall (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf). Where a grating bar meets the screw's head, notch the bar over it.",
+        f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw {fmt_mm(RWK_LOCK_YD_CLEAT)} from the wall (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf). The screw's head stands in a pocket in the grating's underside, {fmt_dia(RWK_LOCK_POCKET_D)} × {fmt_mm(RWK_LOCK_POCKET_DEPTH)} deep (Sheet 9).",
         "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
     ]
 

@@ -1767,7 +1767,7 @@ def draw_sheet5():
     internal feed one-line and a fuse schedule. BOTH axes are real mm: panel-relative X (0 = EP_X), Z = real height; drawn
     in world X, then mirrored (_mirror_panel) so it reads as the operator sees it from inside. Component sizes/positions read from tbs_constants (same as the 3D).
     """
-    from tbs_constants import (EP_STUDS, EP_LIP_SCREW_Z, EP_CLIP_L, EP_XM_CLIP_Z, BA_SHELF_SIDE, BA_SHELF_BACK, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD)
+    from tbs_constants import (EP_STUDS, EP_LIP_SCREW_LOW, EP_LIP_SCREW_Z, EP_LIP_SCREW_Z_R, EP_CLIP_L, EP_XM_CLIP_Z, BA_SHELF_SIDE, BA_SHELF_BACK, WALL_STUD_HOLE_D, WALL_STUD_WASHER_OD)
     from tbs_constants import BA_STRAP_W, BA_STRAP_Z, BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_GROOVE, INV_SCREWS, MPPT_SCREWS, MPPT_Z, MPPT_XC, MPPT_PLATE, MPPT_COVER, SMS14_HEAD_D
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, FAN_CONV_H, HOOD_LIP, HOOD_POCKET, FAN_CONV_LED, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_L, FAN_HOLD_W,
@@ -2057,7 +2057,7 @@ def draw_sheet5():
         "· E-stops: two push-to-make contacts side by side (Sheet 7). Label beside each button: battery fire: switch 2 off and shore cord out.",
         f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads through its #10 holes ({fmt_in(BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
         f"· Backboard on the wall's inner flats: {len(EP_STUDS)}× M6 × 30 CD weld studs (X{EP_STUDS[0][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[0][0])}; X{EP_STUDS[-1][0]}: Z{', '.join(str(z) for x, z in EP_STUDS if x == EP_STUDS[-1][0])}), {fmt_dia(WALL_STUD_HOLE_D)} board holes, Ø18 washer + nyloc each.",
-        f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}; drive them before the board is hung.",
+        f"· Side lips: {len(EP_LIP_SCREW_Z)}× #8 × 2in each, from the board's back into the lip's edge, Z{fmt_num(EP_LIP_SCREW_Z[0])} up at {fmt_mm(EP_LIP_SCREW_Z[1] - EP_LIP_SCREW_Z[0])}, but the far lip's third at Z{fmt_num(EP_LIP_SCREW_Z_R[EP_LIP_SCREW_LOW[0]])}; drive them before the board is hung.",
         f"· Cross-members: 4 clips behind the MPPT's, at Z{EP_XM_CLIP_Z[0]} and {EP_XM_CLIP_Z[1]}, and 3 behind the fan converters' (Z{FAN_XM_CLIP_Z['right'][0]} both sides, Z{FAN_XM_CLIP_Z['right'][1]} far side), 1 × 1 × 3/16in angle × {fmt_mm(EP_CLIP_L)}; #14 × 3/4in through the steel into the ply, 2 to the lip + 1 to the cross-member.",
         f"· 2/0 cables: no bend under {fmt_mm(em.CABLE_2_0_BEND)}. The switches sit in Ø{M6006_HOLE_D} holes, 4 #10 × 1in screws each on {M6006_SCREW_P}mm centers; pilot the holes.",
         f"· +X side lip: front edge cut back {fmt_mm(EQPANEL_T)} where the fascia laps it; Ø3mm pilots for its 4 screws. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}.",

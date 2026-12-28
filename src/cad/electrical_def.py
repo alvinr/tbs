@@ -213,8 +213,8 @@ def fixings(out, J):
         J.append(Joint(name, S14, "pclip-screws", tuple(p - e * q for p, q in zip(at, d)), d, [key], e, into, t.EP_CLIP_BITE, hole=t.SMS14_CLR_D))
     for i, (x, z) in enumerate(t.EP_STUDS):
         P.wall_stud(out, f"wall-stud-{i}", "EP backboard", x, z, T18, "back")
-    for lip, x in (("lip-l", X0 + T18 / 2), ("lip-r", X1 - T18 / 2)):
-        for z in t.EP_LIP_SCREW_Z:
+    for lip, x, zs in (("lip-l", X0 + T18 / 2, t.EP_LIP_SCREW_Z), ("lip-r", X1 - T18 / 2, t.EP_LIP_SCREW_Z_R)):
+        for z in zs:
             J.append(Joint("Lip screw", S8, "wood-screw-8x2", (x, 0, z), (0, 1, 0), ["back"], T18, lip, t.SKID_BLOCK_SCREW_L - T18, hole=t.WS8_D + 0.3))
     for i, (x, d, z) in enumerate(em.ep_clips() + em.fan_xm_clips()):
         key, lip, member = f"clip-{i + 1}", "lip-l" if d > 0 else "lip-r", "cross" if z < FXM_Z0 else "fan-cross"

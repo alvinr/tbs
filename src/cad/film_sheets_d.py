@@ -470,8 +470,10 @@ def f11():
     a.dv(222, *hz, fmt_mm(hz[1] - hz[0]), ref=hx[1], right=True)
     a.dv(210, z0, rs, fmt_mm(rs - z0), ref=(x1, s1), right=True)
     a.dh(s0, s1, 380, fmt_mm(s1 - s0), ref=(c.zb, c.zb))
+    wg = [hx[0] + q * t.FP_BR_SEAT_WELD_GAP / 2 for q in (-1, 1)]
+    a.lead(hx[0], sz - 1, 110, 170, f"no weld for {fmt_mm(t.FP_BR_SEAT_WELD_GAP)} at the washer,\nfrom {fmt_mm(wg[0] - x0)} in from the plate's edge", ha="left")
     a.dv(120, t.RWK_ARM_BOT, t.RWK_ARM_BOT + t.FP_BR_CLEAT_UP_H, fmt_mm(t.FP_BR_CLEAT_UP_H), ref=up + t.RWK_UPSTAND_T, right=True)
-    a.lead(up + t.RWK_UPSTAND_T, sz + 20, 232, 196, "walkway beam SEAT + UPSTAND —\none L cleat (½in seat, 5/16in × 25mm\nupstand, 55mm deep); the beam\n(dashed) sits on the seat, locked by\none M6 screw through the upstand")
+    a.lead(up + t.RWK_UPSTAND_T, sz + 7, 134, 192, "walkway beam SEAT + UPSTAND —\none L cleat (½in seat, 5/16in × 25mm\nupstand, 55mm deep); the beam\n(dashed) sits on the seat, locked by\none M6 screw through the upstand")
     a.lead(s1 - 4, rs + 4, 232, 250, "BR RAIL SEAT")
     a.lead(s0 + 40, c.zb, 232, 290, "BR rail sits on the seat, end\nbutting the plate; 2× M8 flat-head\ndown into the seat (Sheet F2)")
     a.lead(hx[1] + 5, hz[1] + 5, 232, 356, "4× Ø13.5 (M12)")

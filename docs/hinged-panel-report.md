@@ -197,9 +197,8 @@ weldment), riveting to the cage ties the surround to the panel structure — it 
 floating skin. At each bay wall's **mouth edge** a 1 × 1 × 1/8in aluminum angle is an outside edge trim: the HDPE
 lies flat on the front cage post's side face, the angle's upstand laps the skin's outer face, and its
 post leg wraps round the post's front face, capping the skin's front edge. The post leg rivets to the
-post's front face; the upstand rivets to the HDPE **only**, 12.7mm in from the mouth, through a Ø8
-clearance drilled in the post wall behind each rivet so the tail sets clear of the steel (both stacks
-0.245–0.250in, inside the rivet's grip; Sheets 2 and 6).
+post's front face (6.2mm, McMaster [97525A425](https://www.mcmaster.com/97525A425/)); the upstand rivets through the HDPE and the
+post's side wall, 12.7mm in from the mouth, with the longer [97525A435](https://www.mcmaster.com/97525A435/) (9.4mm; Sheets 2 and 6).
 The same rivet family is used on the light-trap shell.
 
 The exterior face skin lies on the cage's back posts, between the bay walls and under the roof cap, 1mm clear all round, with
@@ -654,11 +653,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,728<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,747<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,715<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,733<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,593<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,250<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,214<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,808<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$990<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,295<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,525<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,100<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,512<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,086<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

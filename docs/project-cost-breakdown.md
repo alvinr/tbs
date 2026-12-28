@@ -23,12 +23,12 @@
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,593 | $4,921 | $5,250 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $3,193 | $3,729 | $4,280 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,204 | $3,652 | $4,103 |
-| **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,728 | $2,738 | $2,747 |
+| **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,715 | $2,724 | $2,733 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $285 | $294 | $301 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$38,978** | **$43,951** | **$57,329** |
+| **TOTAL (excl. own transport, lens)** | **$38,965** | **$43,937** | **$57,315** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -216,7 +216,7 @@ Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** 
 | Bearing retaining rings + upper end-retainer plate — 3× external Ø75 + 1× internal Ø130 + Ø90×4 plate | $19 | $19 | $19 | upper hub hang on a bolted end plate (not a lone circlip); outer race located (shoulder + DIN 472), lower floats; firm |
 | 1045 Ø5in × 6in round bar — both drum stubs (McMaster 8924K526) | $137 | $137 | $137 | 2026-12-17: one length turns both stubs; price pending |
 | SS blind rivets — shell→cap + channel-support strips + H-mullion L-clips (McMaster 97525A425, 100-pack) | $14 | $14 | $14 | $13.83/100 firm; 78 used |
-| SS blind rivets — housing skin → rivet ring (McMaster 97525A435, 100-pack) | $15 | $15 | $15 | $14.59/100; 24 used |
+| SS blind rivets — housing skin → rivet ring + bay mouth edges (McMaster 97525A435, 100-pack) | $15 | $15 | $15 | $14.59/100; 90 used |
 | SS blind rivets, grip 0.376–0.500in (97525A440, 3× 50-pack) — rim angle → cap, drum opening channels, H-mullions | $42 | $42 | $42 | 2026-12-19: firm 3 × $13.90 (+10/+2/−6) |
 | 3M Scotch-Weld DP8010 structural adhesive (green, 45 mL) ×3 | $192 | $192 | $192 | $76.29 firm, McMaster 7467A36; LSE bond + light-seal for the HDPE laps |
 | Drum lock — sanitary retractable spring plunger M16×1.5, Ø8 pin (McMaster 97158A120, bottom cap) | $136 | $136 | $136 | 2026-12-20: firm $135.90 (owner-sourced; was est. 45/68/90) |
@@ -522,12 +522,12 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,593 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,193 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,204 |
-| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,728 |
+| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,715 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $285 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$38,618** |
+| **Scenario A total** | **~$38,605** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -545,13 +545,13 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,921 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,729 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,652 |
-| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,738 |
+| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,724 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $294 |
 | Cyanotype chemistry + substrate (50 prints) | $1,480 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$44,751** |
+| **Scenario B total (excl. CDL)** | **~$44,737** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -559,11 +559,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $43,851 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $43,837 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$135,421–$165,421** |
+| **Scenario C total** | **~$135,407–$165,407** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

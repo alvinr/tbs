@@ -103,11 +103,13 @@ def box_back(s, x, y):
     for hx, hz in t.IP65_SCREWS:
         v.circle(hx, hz, t.IP65_WASHER_OD / 2, fc="none", ec="#888888", lw=0.5, ls=(0, (3, 1.5)))
         v.circle(hx, hz, 3.3, fc="white", ec=C_OUT, lw=0.8)
-    xs, zs = sorted({q[0] for q in t.IP65_SCREWS}, reverse=True), sorted({q[1] for q in t.IP65_SCREWS})
+    xs = sorted({q[0] for q in t.IP65_SCREWS}, reverse=True)
     chain(v, [bx + w, *xs, bx], y - 5, bz, above=False)
-    for a, b in zip([bz, *zs], [*zs, bz + h]):
-        v.dv(x - 5, a, b, mm(b - a), ref=bx + w)
-    v.lead(xs[-1], zs[1], x + 108, y + 52, "4× Ø6.6 THRU into the\nbackboard's tee-nuts;\nseal round each", fs=6)
+    for sx, wx, edge, right in ((xs[0], x - 5, bx + w, False), (xs[1], x + (w + 12) * k + 3, bx, True)):
+        zs = sorted(q[1] for q in t.IP65_SCREWS if q[0] == sx)
+        for a, b in zip([bz, *zs], [*zs, bz + h]):
+            v.dv(wx, a, b, mm(b - a), ref=edge, right=right)
+    v.lead(xs[1], zs[1], x + 108, y + 52, "4× Ø6.6 THRU into the\nbackboard's tee-nuts;\nseal round each", fs=6)
 
 
 def pieces(s, x, y):

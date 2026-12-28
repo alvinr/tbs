@@ -441,7 +441,7 @@ FASTENERS = [
      f"([95105A183](https://www.mcmaster.com/95105A183/), Ø{k.WALKWAY_CLIP_RIVNUT_DRILL} drill) in the tube top wall; tapped M{k.WALKWAY_CLIP_SCREW_D} in a solid flat-bar arm",
      "316 SS clip; zinc 8.8 screw + zinc steel rivet nut", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece but the {k.RWK_COVER_SCREW_N} under the pipe cover", "snug (~5 N·m)", "—", "—"),
     ("WF7", "Right-walkway beam locks — inner beam → wall-cleat shelf · outer beam → corner-plate upstand",
-     f"M6×{k.RWK_LOCK_TOP_L} hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf, {k.RWK_LOCK_YD_CLEAT}mm from the wall; a grating bar that meets its head is notched over it · M6×{k.RWK_LOCK_SIDE_L} hex "
+     f"M6×{k.RWK_LOCK_TOP_L} hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf, {k.RWK_LOCK_YD_CLEAT}mm from the wall; its head stands in a pocket in the grating's underside, Ø{k.RWK_LOCK_POCKET_D} × {k.RWK_LOCK_POCKET_DEPTH}mm deep · M6×{k.RWK_LOCK_SIDE_L} hex "
      f"([91287A137](https://www.mcmaster.com/91287A137/)) from outboard into an M6 rivet nut in the beam wall",
      "zinc 8.8 · 18-8", "1/cleat × 2 + 1/plate × 2 = 4", "snug (~5 N·m)", "—", "Loctite 243"),
 ]
@@ -475,10 +475,10 @@ def _moment_weld(m_nm, depth_mm, weld_len_mm, leg):
 
 
 def _beam_seat_weld():
-    """WW9: the walkway-beam cleat on the corner plate as a line weld — its underside plus the outboard end, seat to
-    upstand top. Corner reaction at mid-seat, elastic. Returns (reaction N, demand N/mm, SF)."""
+    """WW9: the walkway-beam cleat on the corner plate as a line weld — its underside, less the gap at the washer,
+    plus the outboard end, seat to upstand top. Corner reaction at mid-seat, elastic. Returns (reaction N, demand N/mm, SF)."""
     r = _corner_reaction()
-    b = k.RWK_X_R + k.RWK_UPSTAND_T - (k.RAIL_X_R + k.FP_CORNER_SEAT_PLATE_W / 2 - k.FP_BR_PLATE_W)
+    b = k.RWK_X_R + k.RWK_UPSTAND_T - (k.RAIL_X_R + k.FP_CORNER_SEAT_PLATE_W / 2 - k.FP_BR_PLATE_W) - k.FP_BR_SEAT_WELD_GAP
     v = k.FP_BR_BEAM_SEAT_T + k.FP_BR_CLEAT_UP_H
     zc = v * v / 2 / (b + v)
     i = b * zc**2 + v**3 / 12 + v * (v / 2 - zc)**2
@@ -513,7 +513,7 @@ def weld_rows():
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
         ("WW8", "Wall cleat — back-plate + shelf", "5mm", "along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7)"),
         ("WW9", "Combined corner plate — walkway beam seat + upstand, and the BR film-rail seat", f"{k.FP_BR_SEAT_FILLET}mm",
-         f"under each seat and up its open ends, the full height of the upstand; none on top, where the beam and the rail lie. Beam seat: {ww9[0]:.0f} N at mid-seat → {ww9[1]:.0f} N/mm, SF {ww9[2]:.1f}. Film-plane Sheet F11"),
+         f"under each seat and up its open ends, the full height of the upstand; none on top, where the beam and the rail lie. Under the beam seat it stops for {k.FP_BR_SEAT_WELD_GAP}mm at the bolt's washer. Beam seat: {ww9[0]:.0f} N at mid-seat → {ww9[1]:.0f} N/mm, SF {ww9[2]:.1f}. Film-plane Sheet F11"),
         ("WW10", f"Cranked inner long beam — {k.RWK_CRANK_MITER_DEG:g}° miter butt joints at the 4 bends (right walkway)",
          "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),
         ("WW11", "Deck end seat → end floor-leg arm tip / inner long beam side; deck seat → near cantilever arm, beside the pipe opening", "5mm", "all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9)"),

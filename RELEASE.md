@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Six fasteners no longer meet a part outside their joint (decision 133).** The light trap bay's 66 mouth-edge rivets go through the cage post's wall with the longer 97525A435; the right walkway's grating has two pockets, Ø14 × 5mm, over the beam's lock screws; the bottom right corner plate's weld stops for 20mm at a washer (safety factor 10.7); on the main electrical panel one wall stud, one fuse box screw and one lip screw stand 12 to 14mm lower. One pack of rivets less, −$14.
 - **Cable riser's two wall studs.** The riser stands over a hollow of the wall, so its studs are now M5 × 40, welded to the bottom of the hollow, each with a 28mm acetal sleeve under the trunk (+$8 to 16, estimate).
 - **Chemistry shelf's transport latch.** An L-handle cam latch (4955N11) on a steel angle welded under the chain-anchor bar replaces the first cam latch, which was never drawn (−$12 to −$8); new section on shelf Sheet 3, the angle on Sheet 5, manual steps 1.7.3 and 5.5.7 reworded, three build checkpoints.
 - **Chemistry shelf: one welded bar holds both chains.** The two 80mm chain plates stood over hollows in the wall, so their welds touched nothing. A 620 × 80mm × 5/16in bar, tapped M8 under both eye bolts, is welded on the two wall flats the hinge plate already uses. Shelf Sheets 1, 2, 3 and 5, the load table, the assembly steps and `build-checkpoints.md` follow. Cost unchanged.

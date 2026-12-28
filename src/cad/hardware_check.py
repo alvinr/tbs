@@ -62,12 +62,6 @@ WAITING = [     # real clashes, not yet decided: printed on every run
     (r"^Louver box screw", r"^Container sealed-end header", "decision 35: the ridge the box sits on is found when the container is measured"),
     (r"^Cap rivet", r"^Channel-support strip", clash.MERGE),
     (r"^(Channel|Brush holder) → shell", r"^(Opening-edge channel|Brush holder|Strip brush)", clash.MERGE),
-    (r"^Mouth-edge rivet", r"^Cage post", "decision 133, 2"),
-    (r"^Beam lock screw", r"^Right deck", "decision 133, 3"),
-    (r"^BR wall bolt", r"^Combined plate welds", "decision 133, 4"),
-    (r"^EP backboard wall stud", r"^Battery shelf angle", "decision 133, 5"),
-    (r"^IP65 box screw", r"^Busbar .* screw", "decision 133, 6"),
-    (r"^Inverter inlet box screw", r"^Lip screw", "decision 133, 7"),
 ]
 FRAME = {"drum_def": (t.DRUM_CX, t.DRUM_CY, 0), "disc_def": (t.PH_X, -disc_def.AD0, t.PH_H)}                       # definitions drawn about their own axis: where they stand
 SAME = 0.1                                                   # mm: one part, found again in the whole container by its name and box

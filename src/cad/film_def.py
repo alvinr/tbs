@@ -263,7 +263,9 @@ def combined(P, J):
                                                                   cyl("x", up - 1, ly, lz, t.RWK_LOCK_SPOT_D / 2, 1 + t.RWK_LOCK_SPOT_DEPTH)), "steel", "wall-seat-saddle-10mm", ST)
         add("seat", f"BR rail seat ({end})", bx(c.cx - t.FP_BR_SEAT_DX[0], c.cx + t.FP_BR_SEAT_DX[1], face, face + s * BR_SEAT_D, c.zb - t.FP_BR_RAIL_SEAT_T, c.zb), "steel", "wall-seat-saddle-10mm", ST)
         f, seats = t.FP_BR_SEAT_FILLET, ((x0, up + t.RWK_UPSTAND_T, sz0, t.RWK_ARM_BOT + t.FP_BR_CLEAT_UP_H), (c.cx - t.FP_BR_SEAT_DX[0], c.cx + t.FP_BR_SEAT_DX[1], c.zb - t.FP_BR_RAIL_SEAT_T, c.zb))
-        welds = [fillet("x", (face, lo), s * f, -f, a, b - a) for a, b, lo, _ in seats]
+        gap = [x0 + 20 + q * t.FP_BR_SEAT_WELD_GAP / 2 for q in (-1, 1)]
+        runs = ((x0, gap[0], sz0), (gap[1], up + t.RWK_UPSTAND_T, sz0), seats[1][:3])
+        welds = [fillet("x", (face, lo), s * f, -f, a, b - a) for a, b, lo in runs]
         welds += [K.bar([(e, face, lo), (e + q * f, face, lo), (e, face + s * f, lo)], (0, 0, hi - lo)) for a, b, lo, hi in seats for e, q in ((a, -1), (b, 1)) if e != x0]
         add("weld", f"Combined plate welds ({end})", K.join(*welds), "steel", "", "#CC4422", make="weld")
         ends = [(x, out - s * pt, z) for x in (x0 + 20, x1 - 20) for z in (t.RWK_ARM_TOP - t.FP_BR_PLATE_BOLT_DROP, c.zt - 15)]

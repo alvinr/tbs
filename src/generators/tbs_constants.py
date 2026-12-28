@@ -1635,7 +1635,8 @@ IP65_WASHER_N = 3                # M6 × Ø18 washers behind each corner of the 
 IP65_WASHER_OD = 18
 IP65_WASHER_T = 1.6              # filter-washer, nominal (1.4–1.8mm)
 IP65_ENCL_YD = EP_FACE_YD + IP65_WASHER_N * IP65_WASHER_T   # 22.8 — back face, on the washers
-IP65_SCREWS = tuple((EP_X + IP65_ENCL_X + x, IP65_ENCL_Z0 + z) for x in (20, IP65_ENCL_W - 20) for z in (20, IP65_ENCL_H - 20))   # the box's 4 M6 × 25 into tee-nuts in the backboard (hole pattern ASSUMED: drilled to suit)
+IP65_SCREW_DROP = 14             # the upper screw behind the (+) busbar sits this much lower: clear of the tip of the busbar's upper screw
+IP65_SCREWS = tuple((EP_X + IP65_ENCL_X + x, IP65_ENCL_Z0 + z) for x in (20, IP65_ENCL_W - 20) for z in (20, IP65_ENCL_H - 20 - (IP65_SCREW_DROP if x > 20 else 0)))   # the box's 4 M6 × 25 into tee-nuts in the backboard (hole pattern ASSUMED: drilled to suit)
 # The box's removable internal back plate carries the fuse block and both busbars; nothing is screwed
 # through the box wall. Plate size, thickness and standoff are ASSUMED (measure on arrival).
 IP65_PLATE_YD = IP65_ENCL_YD + 13   # 35.8 — plate front face (Yd): the 5026 and the (−) busbar seat on it
@@ -2504,6 +2505,7 @@ FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height abo
 FP_BR_RAIL_SEAT_T = 1/2 * 25.4   # ½in plate · BR film-rail seat block; its TOP is the rail datum (rail box bottom), so the plate grows downward
 FP_BR_BEAM_SEAT_T = 1/2 * 25.4   # ½in plate · walkway-beam seat (the L cleat's shelf); its top is RWK_ARM_BOT
 FP_BR_SEAT_D = 55   # both seats' projection off the corner plate (mm)
+FP_BR_SEAT_WELD_GAP = 20   # the beam seat's underside weld is left out for this length at the wall bolt's washer below it (mm)
 FP_BR_SEAT_FILLET = 6   # fillet leg (mm) of both seats on the corner plate (WW9) — under each and up its open ends, incl. the full upstand; nothing on top, where the beam and the rail lie
 
 # Equipment-panel support frame — the wet-end panel is pushed back to butt the
@@ -2627,8 +2629,10 @@ assert EQPANEL_T - (WS10_L - ANL_BASE_T) >= 3 and EQPANEL_T - (WS8_L_SHORT - FUS
 assert STEEL_ANGLE_LEG / 2 >= 2 * SMS14_D and SMS14_L - STEEL_ANGLE_T < EQPANEL_T - 2, "RP1: edge distance in the 1in leg / tip inside the rear panel"
 # Electrical backboard: same studs on the two inner flats behind it (X · Z rows, clear of the gear and cables); #8 × 2in from its back into
 # each side lip, glued; 1×1×3/16in angle clips with #14 × 3/4in screws, every screw through the steel into the ply.
-EP_STUDS = tuple((x, z) for x, zs in ((CONTAINER_FLAT_X - 2 * CONTAINER_CORR_PITCH, (398, 690, 1000, 1385)), (CONTAINER_FLAT_X - CONTAINER_CORR_PITCH, (500, 690, 1000, 1385))) for z in zs)
+EP_STUDS = tuple((x, z) for x, zs in ((CONTAINER_FLAT_X - 2 * CONTAINER_CORR_PITCH, (386, 690, 1000, 1385)), (CONTAINER_FLAT_X - CONTAINER_CORR_PITCH, (500, 690, 1000, 1385))) for z in zs)
 EP_LIP_SCREW_Z = tuple(230 + 186 * i for i in range(8))
+EP_LIP_SCREW_LOW = (2, 12)                        # the inlet box's lip: its third screw, this much lower, clear of the inlet box's own screw (mm)
+EP_LIP_SCREW_Z_R = tuple(z - EP_LIP_SCREW_LOW[1] * (i == EP_LIP_SCREW_LOW[0]) for i, z in enumerate(EP_LIP_SCREW_Z))
 EP_CLIP_L = 50                                    # cross-member clip length (Z, mm)
 EP_XM_CLIP_Z = (1430, 1530)                       # cross-member clip centers
 # Fascia: laps the far lip, whose front edge is cut back by the ply's thickness there, and butts against the shelf-side splash wall, which runs on
@@ -3649,10 +3653,10 @@ LT_BAY_EDGE_POST_LAP = LT_BAY_EDGE_L_LEG - BAY_WALL_T - LT_BAY_EDGE_L_T   # 19.0
 LT_BAY_EDGE_POST_RIVET_IN = LT_BAY_EDGE_POST_LAP / 2   # 9.5 — post-leg rivet row from the post's outboard face (mid-lap)
 assert LT_BAY_EDGE_POST_RIVET_IN >= 2 * LT_RIVET_D                                  # ≥2D to the leg's end
 assert LT_BAY_EDGE_POST_RIVET_IN - LT_RIVET_D / 2 >= 2 * LT_FRAME_T                 # hole clear of the RHS corner radius (~2t)
-LT_BAY_EDGE_TAIL_CLR = 8       # Ø clearance drilled through the cage post's side wall behind each HDPE → upstand rivet, so the set tail forms in it and the rivet grips the HDPE + angle only
 assert min(LT_BAY_EDGE_RIVET_IN, LT_BAY_EDGE_L_LEG - LT_BAY_EDGE_RIVET_IN) >= 2 * LT_RIVET_D
 LT_RIVET_GRIP_425 = (0.188 * 25.4, 0.250 * 25.4)   # 97525A425 material-thickness range (datasheet), mm
-assert LT_RIVET_GRIP_425[0] <= BAY_WALL_T + LT_BAY_EDGE_L_T <= LT_RIVET_GRIP_425[1] + 0.01    # HDPE → upstand: 1/8 + 1/8in = 0.250in, the top of the range (as the shell → cap lap; BAY_WALL_T is 1/8in rounded)
+LT_RIVET_GRIP_435 = (0.313 * 25.4, 0.375 * 25.4)   # 97525A435 material-thickness range (datasheet), mm
+assert LT_RIVET_GRIP_435[0] <= LT_BAY_EDGE_L_T + BAY_WALL_T + LT_FRAME_T <= LT_RIVET_GRIP_435[1]   # upstand → HDPE → post side wall: 9.4
 assert LT_RIVET_GRIP_425[0] <= LT_BAY_EDGE_L_T + LT_FRAME_T <= LT_RIVET_GRIP_425[1]          # post leg → post front wall: 6.22
 LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis
 LT_SIDE_SEAL_Z0     = LT_CAGE_BOT + 50          # its bottom, on the cage rail (top: as far below LT_CAGE_TOP)
@@ -3946,6 +3950,7 @@ RWK_LOCK_TOP_L, RWK_LOCK_SIDE_L = WALKWAY_CLIP_SCREW_L, 20                 # 912
 RWK_LOCK_CLR_D = 6.6                                     # M6 clearance (ISO 273 medium)
 RWK_LOCK_YD_CLEAT, RWK_LOCK_YD_PLATE = 45, 38            # screw stations off the wall's inner face (mm); the cleat's stands clear of the corner grating clip's rivet nut
 RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH = 14, 1             # upstand spot-face for the rivet-nut flange (mm)
+RWK_LOCK_POCKET_D, RWK_LOCK_POCKET_DEPTH = 14, 5         # pocket in the grating's underside over the cleat screw's head (mm)
 RWK_LOCK_TAIL = round(RWK_LOCK_TOP_L - RWK_AH - RWK_SHELF_T, 1)            # 5.1 — left screw's tip below the shelf (mm)
 assert 2 <= RWK_LOCK_TAIL <= 6, "left beam lock: full thread in the shelf, short tail below it"
 assert RWK_LOCK_SIDE_L - (RWK_UPSTAND_T - RWK_LOCK_SPOT_DEPTH) >= WALKWAY_CLIP_RIVNUT_L, "right beam lock doesn't reach through the rivet nut"

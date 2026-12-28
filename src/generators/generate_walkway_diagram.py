@@ -39,7 +39,7 @@ from tbs_constants import RWK_CRANK_DX, SWING_LOCK_DEG, LEFT_WK_CANT_LEG_X, LEFT
 from tbs_constants import RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y1, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS
 from tbs_constants import FP_BR_SEAT_DX, FP_BR_SEAT_W, FP_RAIL_LINE_X_R, FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
 from tbs_constants import tray_floor_z, SPRAY_BAR_BEAM_BOT_RISE
-from tbs_constants import RWK_SHELF_T, RWK_LOCK_TOP_L, RWK_LOCK_YD_CLEAT, RWK_LOCK_TAIL
+from tbs_constants import RWK_SHELF_T, RWK_LOCK_TOP_L, RWK_LOCK_YD_CLEAT, RWK_LOCK_TAIL, RWK_LOCK_POCKET_D, RWK_LOCK_POCKET_DEPTH
 from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_CLIP_CROWN_T, WALKWAY_CLIP_RIVNUT_FLANGE_D,
                            WALKWAY_CLIP_RIVNUT_FLANGE_T, WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L, WALKWAY_CLIP_RIVNUT_DRILL,
                            CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH,
@@ -3001,7 +3001,7 @@ def sheet10():
     draw_notes(axC, ["WALL CLEAT NOTES:",
                      f"1. {fmt_in(RWK_CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
                      f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-                     f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw {fmt_mm(RWK_LOCK_YD_CLEAT)} from the wall (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf). Where a grating bar meets the screw's head, notch the bar over it.",
+                     f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw {fmt_mm(RWK_LOCK_YD_CLEAT)} from the wall (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf). The screw's head stands in a pocket in the grating's underside, {fmt_dia(RWK_LOCK_POCKET_D)} × {fmt_mm(RWK_LOCK_POCKET_DEPTH)} deep (Sheet 9).",
                      "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
                      ], a2 + 5, -30, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
                wrap=70, width=b2 - a2 - 10)

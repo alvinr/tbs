@@ -208,7 +208,13 @@ def sheet9():
     v.lead(t.RWK_OPEN_YD[0] + 20, t.RWK_OPEN_X[1], X(980) + 6, y + RW * k + 3.4, "PIPE OPENING: DETAIL H", relpos=(0, 0.5), **b)
     detail_h(s)
     for tag, key, name in (("A", "right-far", "Right — far"), ("B", "right-center", "Right — center"), ("C", "right-near", "Right — near")):
-        table += [[name], *HT.drilled(s, v, f"deck-{key}", tag, mark=9, place=TAGS)]
+        rows = HT.drilled(s, v, f"deck-{key}", tag, mark=9, place=TAGS)
+        for r in rows:
+            r[1] += f", {fmt_num(t.RWK_LOCK_POCKET_DEPTH)} deep" * (r[1] == fmt_dia(t.RWK_LOCK_POCKET_D))
+        table += [[name], *rows]
+        if f"deck-{key}" in D.LOCK_POCKETS:
+            a_, c_ = D.LOCK_POCKETS[f"deck-{key}"]
+            v.circle(c_, a_, t.RWK_LOCK_POCKET_D / 2, fc="none", ec=ink, lw=0.7, ls=(0, (2, 1)), zorder=16)
 
     # near: X left to right, tray up
     y = 178

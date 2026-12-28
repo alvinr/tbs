@@ -623,7 +623,7 @@ def joints():
         add("Cleat screw", "90031A201", "wood-screw-8x1-25", (0, y, t.PANEL_FAN_BAND_Z - t.HP_BAND_CLEAT_H / 2), X, ["fb-ply"], T, "fb-cleat", tap=16)
     # bay skins → cage, face skin → cage post
     rv, p, H, g = dict(spec="97525A425", reg="panel-surround-rivets"), t.LT_RIVET_PITCH, t.BAY_WALL_T, t.BAY_WALL_T + RT
-    rivet = lambda name, at, d, through, grip: J.append(Joint(name, rv["spec"], rv["reg"], at, d, through, grip))
+    rivet = lambda name, at, d, through, grip, **q: J.append(Joint(name, (rv | q)["spec"], (rv | q)["reg"], at, d, through, grip))
     for z, s, k in ((C1 + H, -1, "by-roof"), (C0 - H, 1, "by-floor")):
         for x, y in t.bay_cap_rivets():
             rivet("Cap rivet", (x, y, z), (0, 0, s), [k, member(x, y, z + s * (H + 1))], g)
@@ -633,7 +633,7 @@ def joints():
             for z in (C0 + 30, C1 - 30):
                 rivet("Side-wall rivet", (x, y - s * H, z), (0, s, 0), [f"by-{k}", member(x, y + s, z)], g)
         for z in spaced(C0, C1, 60, p):
-            rivet("Mouth-edge rivet", (XF + A, y - s * (H + a), z), (0, s, 0), [f"by-angle-{k}", f"by-{k}"], H + a)
+            rivet("Mouth-edge rivet", (XF + A, y - s * (H + a), z), (0, s, 0), [f"by-angle-{k}", f"by-{k}", member(XF + A, y + s, z)], H + a + RT, spec="97525A435", reg="ll-rivets-housing")
             yp = y + s * t.LT_BAY_EDGE_POST_RIVET_IN
             rivet("Post-leg rivet", (XF - a, yp, z), X, [f"by-angle-{k}", member(XF + 1, yp, z)], a + RT)
         for z in spaced(t.PANEL_FLOOR_GAP, t.HP_FACE_SKIN_EXT_Z1 - t.HP_FACE_SKIN_NOTCH, 60, p):
@@ -718,7 +718,7 @@ def build(with_drum=False):
     """→ (parts, joints) with the panel shut: every joint's holes cut in the parts it holds."""
     P, J = _drilled(parts(with_drum), joints())
     by = {q.key: q for q in P}
-    # rib rivets run in slots but for the datum, and the mouth-edge rivets' tails set inside the post wall
+    # rib rivets run in slots but for the datum
     s = t.HP_SKIN_SLOT_L / 2 - t.LT_RIVET_HOLE / 2
     for bay_, y0, y1, z0, z1 in t.HP_CORNER_BAYS:
         for face in ("ext", "int"):
@@ -726,9 +726,6 @@ def build(with_drum=False):
             y = (y0 + y1) / 2 + RIB_RIVET
             q.solid = K.cut(q.solid, *(K.join(K.box(-20, y - t.LT_RIVET_HOLE / 2, z - s, 99, t.LT_RIVET_HOLE, 2 * s), K.rod((-20, y, z - s), (1, 0, 0), t.LT_RIVET_HOLE / 2, 99), K.rod((-20, y, z + s), (1, 0, 0), t.LT_RIVET_HOLE / 2, 99))
                                        for z in rib_zs(z0, z1) if z != rib_datum(z0, z1)))
-    for y, d in ((CL, 1), (CR, -1)):
-        q = by[member(XF + 1, y + d, (C0 + C1) / 2)]
-        q.solid = K.cut(q.solid, *(K.rod((XF + t.LT_BAY_EDGE_RIVET_IN, y - d, z), (0, d, 0), t.LT_BAY_EDGE_TAIL_CLR / 2, 8) for z in spaced(C0, C1, 60, t.LT_RIVET_PITCH)))
     return P, J
 
 

@@ -47,7 +47,7 @@ from tbs_constants import (BA_SHELF_FUSE_SLOT, BUSBAR_SCREW_L_POS, BUSBAR_POS_SP
                            TEENUT_M6_L, BUSBAR_STUD_PROUD, BUSBAR_POS_SPACER_D, M6006_STUD_L, IP65_WASHER_OD, WS10_D, WS10_HEAD_D, WS10_HEAD_H, WS10_L, WS8_L)
 from tbs_constants import ANL_BASE_T, ESTOP_BODY_UP, FUSE4_BODY, FUSE4_EAR_H, FUSE4_EAR_W, FUSE4_H, FUSE4_HOLE_IN, FUSE4_L, FUSE4_STUD_BOX, FUSE4_W, WS8_L_SHORT
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H
-from tbs_constants import (BA_SHELF_BACK, BA_SHELF_SIDE, EP_CLIP_L, EP_CLIP_LIP_DZ, EP_CLIP_SCREW_IN, EP_FACE_YD, EP_LIP_SCREW_Z, EP_STUDS, SKID_BLOCK_SCREW_L, SMS14_L,
+from tbs_constants import (BA_SHELF_BACK, BA_SHELF_SIDE, EP_CLIP_L, EP_CLIP_LIP_DZ, EP_CLIP_SCREW_IN, EP_FACE_YD, EP_LIP_SCREW_Z, EP_LIP_SCREW_Z_R, EP_STUDS, SKID_BLOCK_SCREW_L, SMS14_L,
                            STEEL_ANGLE_LEG, STEEL_ANGLE_T, WS8_D)
 from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, FAN_CONV_D, FAN_CONV_FOOT_T, FAN_CONV_H, FAN_CONV_W, FAN_CONV_X,
                            FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_BASE, FAN_HOLD_COVER_H, FAN_HOLD_COVER_L, FAN_HOLD_L, FAN_HOLD_W, FAN_SW_AT, FAN_SW_DX, FAN_SW_PLATE_H,
@@ -596,8 +596,8 @@ def ep_fixings():
     p, m, back = [], EP_CLIP_SCREW_IN, EP_CTRL_FACE_YD - EQPANEL_T
     for x, z in EP_STUDS:
         p += draw.wall_stud_m6("EP backboard", x, z, EP_FACE_YD)
-    for x in (EP_PLY_X0 + EQPANEL_T / 2, EP_PLY_X1 - EQPANEL_T / 2):
-        p += [draw.ruby_flat_head("EP lip screw #8 × 2in", x, 0, z, WS8_D / 2, SKID_BLOCK_SCREW_L, axis="y", head_end=-1, color=draw.C_STEEL, spec="90031A205") for z in EP_LIP_SCREW_Z]
+    for x, zs in ((EP_PLY_X0 + EQPANEL_T / 2, EP_LIP_SCREW_Z), (EP_PLY_X1 - EQPANEL_T / 2, EP_LIP_SCREW_Z_R)):
+        p += [draw.ruby_flat_head("EP lip screw #8 × 2in", x, 0, z, WS8_D / 2, SKID_BLOCK_SCREW_L, axis="y", head_end=-1, color=draw.C_STEEL, spec="90031A205") for z in zs]
     for x, d, z in ep_clips() + fan_xm_clips():
         p += ep_angle("Cross-member clip (1×1×3/16in angle)", x, back, z - EP_CLIP_L / 2, ((d, 0, 0), (0, -1, 0)), EP_CLIP_L, "z")
         p.append(ep_clip_screw("EP clip screw #14 (cross-member)", x + d * m, back, z, (0, 1, 0)))

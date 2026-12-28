@@ -49,7 +49,7 @@ LABEL = {"deck-near-lift": "Near — door-end removable band", "deck-near-widene
 
 
 def grating():
-    """[[(label, points on the panel, holes, slots)]] per panel: each piece as defined, turned (never mirrored) to where the nest puts it."""
+    """[[(label, points on the panel, holes, slots, pockets)]] per panel: each piece as defined, turned (never mirrored) to where the nest puts it."""
     items = []
     for key, (_, pts, holes, slots, _c) in D.DECKS.items():
         wide = max(p[0] for p in pts) - min(p[0] for p in pts) >= max(p[1] for p in pts) - min(p[1] for p in pts)
@@ -69,7 +69,8 @@ def grating():
                     break
             else:
                 raise ValueError(f"{label}: the nest changed its outline")
-            rows.append((label, put(pts), [(*put([(x, y)])[0], r) for x, y, r in holes], [put([(a, b), (c, b), (c, d), (a, d)]) for a, b, c, d in slots]))
+            rows.append((label, put(pts), [(*put([(x, y)])[0], r) for x, y, r in holes], [put([(a, b), (c, b), (c, d), (a, d)]) for a, b, c, d in slots],
+                         [put([q])[0] for key, q in D.LOCK_POCKETS.items() if LABEL[key] == label]))
         out.append(rows)
     return out
 
@@ -88,7 +89,7 @@ def cutplan():
         for c in range(int((G.PANEL_L - BAR / 2) // MESH) + 1):
             v.line([BAR / 2 + c * MESH] * 2, [0, G.PANEL_W], color="#B4B4B4", lw=0.4, zorder=2)
         s.text(420, y0 + G.PANEL_W * k + 2, "PIECES", fs=7.4, bold=True)
-        for m, (label, pts, holes, slots) in enumerate(rows):
+        for m, (label, pts, holes, slots, pockets) in enumerate(rows):
             xs, ys = [p[0] for p in pts], [p[1] for p in pts]
             clip = v.add(Polygon(pts, closed=True, fc="white", ec=C_OUT, lw=1.3, zorder=3))
             for base, lo, hi, up in ((BAR / 2, min(xs), max(xs), True), (BAR / 2, min(ys), max(ys), False)):
@@ -100,6 +101,8 @@ def cutplan():
             v.add(Polygon(pts, closed=True, fc="none", ec=C_OUT, lw=1.3, zorder=4))
             for a, b, r in holes:
                 v.circle(a, b, r, fc="white", ec=C_OUT, lw=0.9, ls=(0, (3, 1.5)), zorder=4.5)
+            for q in pockets:
+                v.circle(*q, t.RWK_LOCK_POCKET_D / 2, fc="none", ec=C_OUT, lw=0.8, ls=(0, (2, 1)), zorder=4.5)
             for q in slots:
                 v.add(Polygon(q, closed=True, fc="white", ec=C_OUT, lw=0.9, ls=(0, (3, 1.5)), zorder=4.5))
             w, h = max(xs) - min(xs), max(ys) - min(ys)
@@ -122,6 +125,7 @@ def cutplan():
             for q in slots:
                 a, b = max(p[0] for p in q) - min(p[0] for p in q), max(p[1] for p in q) - min(p[1] for p in q)
                 cuts.append(f"slot {fmt_num(round(min(a, b)))} × {fmt_mm(round(max(a, b)))}" if "Right" in label else f"pole slit {fmt_mm(round(min(a, b)))} wide")
+            cuts += [f"pocket {fmt_dia(t.RWK_LOCK_POCKET_D)} × {fmt_mm(t.RWK_LOCK_POCKET_DEPTH)}, underside"] * len(pockets)
             s.text(420, y, f"{n}  {label}", fs=7)
             s.text(424, y - 3.8, f"{fmt_num(round(w, 1))} × {fmt_num(round(h, 1))} mm ({w / MM:.1f}{INCH} × {h / MM:.1f}{INCH})" + "".join("\n+ " + "; ".join(cuts[z:z + 2]) for z in range(0, len(cuts), 2)), fs=6.2, color=C_DIM)
             n += 1
@@ -133,7 +137,7 @@ def cutplan():
              f" falls at least {fmt_num(t.GRP_EDGE_CLR)}mm outside a bar face: each {fmt_num(t.WALKWAY_NEAR_WIDE_EAR)}mm ear then holds two whole bars. If the delivered bars differ, slide the piece to keep that rule before marking out."],
             ["ALL PIECES DRAWN GRIT FACE UP (the walking face, seen from above)",
              "Mark out and cut with the grit face up; a flipped piece is a mirror-image part. Piece outlines come from the defined walkway decks. White = cut piece (tabs, ears + notches integral) · hatched = offcut · heavy dashed"
-             " line = seam, on a wall bracket within the 10 ft panel length · light dashed = riser holes, ribbon slots + pole slits, field-cut at fit-up."], fs=6.2)
+             " line = seam, on a wall bracket within the 10 ft panel length · light dashed = riser holes, screw-head pockets in the underside, ribbon slots + pole slits, field-cut at fit-up."], fs=6.2)
     return s
 
 

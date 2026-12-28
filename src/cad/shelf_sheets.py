@@ -134,7 +134,7 @@ def sheet3():
     s.title(x + 73, y + 222, f"DETAIL — HINGE (2:1), cut at the screws (X{D.XS[0]:.0f})")
     w.cut(D.XS[0], skip=("stay",))
     w.cl(5, D.PIN_Z, 66, D.PIN_Z)
-    w.dv(x + 152, D.M6_Z, D.PIN_Z, fmt_mm(D.GAUGE), ref=(30, 58), right=True)
+    w.dv(x + 152, D.M6_Z, D.PIN_Z, fmt_mm(D.GAUGE_WALL), ref=(30, 58), right=True)
     w.dh(D.PIN_Y, D.PIN_Y + D.GAUGE, y + 192, fmt_mm(D.GAUGE), ref=(D.PIN_Z, 1082))
     for a, b, q in ((0, D.BT, fmt_stock(D.BT)), (D.BT, D.BT + D.CT, fmt_stock(D.CT))):
         w.dh(a, b, y - 4 - (0 if a else 8), q, ref=D.HB_Z if not a else D.CLEAT_Z, above=False)
@@ -255,7 +255,7 @@ def sheet5():
     for q in D.XS:
         c.thread_end(q, D.M6_Z, 6)
     chain(c, y, D.CLEAT_Z, D.M8_Z, fmt_mm(t.SHELF_W))
-    c.dv(x - 4, D.M6_Z, D.PIN_Z, fmt_mm(D.GAUGE), ref=(D.XS[-1], D.X1))
+    c.dv(x - 4, D.M6_Z, D.PIN_Z, fmt_mm(D.GAUGE_WALL), ref=(D.XS[-1], D.X1))
     c.dv(x - 16, D.CLEAT_Z, D.M8_Z, fmt_mm(D.CLEAT_M8_Z), ref=(D.X1, D.XS[-1]))
     c.dv(x - 28, D.CLEAT_Z, D.PIN_Z, fmt_mm(D.CLEAT_H), ref=D.X1)
     c.lead(D.XS[0], D.M6_Z, R, y + 32, f"hinge-screw holes — {D.HINGE_N}× TAPPED M6 (Ø5 tap drill)\nat {fmt_mm(D.PITCH)} (wall leaf → cleat)")
@@ -289,14 +289,14 @@ def sheet5():
     q = strip(y, D.PIN_Z - 44, 88, "PIANO HINGE DRILLING — blank 14835A33 extra-clearance, opened flat (drill BOTH leaves)")
     q.see(["leaf-wall"], solids=D.folded(parts, [], ("leaf-shelf",)), fasteners=False)
     q.cl(D.X1 + 8, D.PIN_Z, D.X0 - 8, D.PIN_Z)
-    chain(q, y, D.PIN_Z - D.LEAF, D.PIN_Z - D.GAUGE, f"{fmt_mm(t.SHELF_W)} (3ft stock, cut)")
+    chain(q, y, D.PIN_Z - D.LEAF, D.M6_Z, f"{fmt_mm(t.SHELF_W)} (3ft stock, cut)")
     q.dv(x - 4, D.PIN_Z, D.PIN_Z + D.GAUGE, fmt_mm(D.GAUGE), ref=(D.X1, D.XS[-1]))
-    q.dv(x - 4, D.PIN_Z - D.GAUGE, D.PIN_Z, fmt_mm(D.GAUGE), ref=(D.XS[-1], D.X1))
+    q.dv(x - 4, D.M6_Z, D.PIN_Z, fmt_mm(D.GAUGE_WALL), ref=(D.XS[-1], D.X1))
     q.dv(x - 18, D.PIN_Z - D.LEAF, D.PIN_Z + D.LEAF, f"{fmt_stock(D.OPEN)} open", ref=D.X1)
     q.lead(D.XS[0], D.PIN_Z + D.GAUGE, R, y + 42, "SHELF LEAF → board tee-nut row (Sheet 4)")
-    q.lead(D.XS[0], D.PIN_Z - D.GAUGE, R, y + 6, "WALL LEAF → the cleat holes (above)")
+    q.lead(D.XS[0], D.M6_Z, R, y + 6, "WALL LEAF → the cleat holes (above)")
     q.lead(D.XS[0] - 2, D.PIN_Z + D.GAUGE - 2, R, y + 30, f"{fmt_dia(D.LEAF_HOLE)} clear (M6), both leaves")
-    s.notes([f"HINGE DRILLING — drill BOTH leaves {D.HINGE_N}× at {fmt_mm(D.PITCH)} pitch, {fmt_mm(D.HINGE_IN)} margin, gauge {fmt_mm(D.GAUGE)} off the pin line (mid-leaf). Shelf leaf → board tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
+    s.notes([f"HINGE DRILLING — drill BOTH leaves {D.HINGE_N}× at {fmt_mm(D.PITCH)} pitch, {fmt_mm(D.HINGE_IN)} margin. Off the pin line: {fmt_mm(D.GAUGE)} on the shelf leaf, {fmt_mm(D.GAUGE_WALL)} on the wall leaf, so its screw heads clear the board. Shelf leaf → board tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
              f"M6 × {fmt_mm(t.SHELF_HINGE_SCREW_L)} 18-8 hex screws on both leaves; on the wall leaf no washer — the tip ends {fmt_mm(-t.SHELF_HINGE_TAIL)} inside the {fmt_dia(D.RELIEF)} relief hole in the backing plate (welded to the wall crests), so nothing stands behind it.",
              f"Open {fmt_in(D.OPEN)} / leaf {fmt_in(D.LEAF)} / barrel {D.BARREL / 25.4:.3f}in (extra-clearance). Deburr; keep the knuckle clear.",
              "The plates are seen from inside the container, facing the wall."], TOL)

@@ -14,9 +14,10 @@ import tbs_constants as t
 from part import AL, RHO, SS, ST, Joint, Part                               # noqa: F401  (the viewer reads RHO here)
 
 # sizes that only today's shelf generator holds
-CLEAT_H, CLEAT_M8_Z, CLEAT_M8_D = 60, 14, 9               # cleat height · its M8 row above the bottom edge · clearance hole
+CLEAT_H, CLEAT_M8_Z, CLEAT_M8_D = 60, t.SHELF_CLEAT_M8_UP, 9               # cleat height · its M8 row above the bottom edge · clearance hole
 HB_H, ANCHOR = 60, 80                                     # hinge-backing plate height · chain-anchor plate, square
-HINGE_N, HINGE_IN, GAUGE = 4, 75, 25                      # hinge screws along the edge · first one in from the side · off the pin line
+HINGE_N, HINGE_IN = 4, 75                                 # hinge screws along the edge · first one in from the side
+GAUGE, GAUGE_WALL = t.SHELF_HINGE_GAUGE, t.SHELF_HINGE_GAUGE_WALL      # off the pin line: shelf leaf · wall leaf
 EYE_IN = (30, 20)                                         # corner eye bolt from the board's side and front edge
 BARREL, OPEN, KNUCKLE = t.SHELF_HINGE_BARREL, 3 * P.IN, 1 * P.IN  # 14835A33: barrel, open width, knuckle length
 LEAF_HOLE, RELIEF = 6.6, 7                                # M6 clearance in the leaves · hole behind each wall-leaf screw
@@ -30,7 +31,7 @@ LEAF = t.SHELF_HINGE_LEAF
 PIN_Y, PIN_Z = t.SHELF_YD_NEAR, TOP + BARREL / 2
 FRONT = PIN_Y + D                                         # the board's front edge, deployed
 CLEAT_Z = PIN_Z - CLEAT_H
-M8_Z, M6_Z = CLEAT_Z + CLEAT_M8_Z, PIN_Z - GAUGE
+M8_Z, M6_Z = CLEAT_Z + CLEAT_M8_Z, PIN_Z - GAUGE_WALL
 HB_Z = M8_Z - HB_H / 2
 PITCH = (W - 2 * HINGE_IN) / (HINGE_N - 1)
 XS = [X0 + HINGE_IN + k * PITCH for k in range(HINGE_N)]
@@ -39,6 +40,8 @@ EYE_UP = P.CATALOG["4843T13"]["head_h"] - P.CATALOG["4843T13"]["head_d"] / 2    
 P.CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 PLY, HDPE, STEEL, WELD = "#E9DFC4", "#D9DDE2", "#9AA0A8", "#C04040"
 SX = P.CATALOG["91070A252"]["d"]
+assert M6_Z + P.CATALOG["91287A136"]["head_af"] / math.sqrt(3) <= BOT - 1, "wall-leaf screw heads: 1mm clear of the board's back edge"
+assert M8_Z + P.CATALOG["91166A270"]["od"] / 2 <= PIN_Z - LEAF - 1, "cleat bolt washers: 1mm clear of the wall leaf"
 
 
 def pinhole_wall(x0, x1, z0, z1, crest=t.CONTAINER_FLAT_X, holes=()):

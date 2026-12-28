@@ -44,6 +44,7 @@ def layout():
     box, js = A.container()
     coil = "Spray-bar supply hose"                                # drawn in short lengths, which contents() leaves out as small parts
     gear = [p for p in M.contents() if p.key.startswith(WET + ("Processing Tray/", "IBC Rack/")) and coil not in p.name] + [p for p in M.contents(0) if coil in p.name]
+    gear = [p for p in gear if not p.name.startswith(("Ratchet strap", "Lash ring", "End-wall D-ring", "Clip weld"))]
     s = sheet(2, "WATER SYSTEM EQUIPMENT LAYOUT", "Plan view (inside the container), roof and walkways taken away", "PLAN 1:15", [*box, *gear], js)
     k, x, y = 1 / 15, 74, 120
     v = s.view(x, y, 6120 * k, 2560 * k, k, -110, -100, look="top")
@@ -84,7 +85,7 @@ def layout():
     v.dv(side + 14, t.CORRIDOR_YD_NEAR, t.CORRIDOR_YD_FAR, fmt_mm(t.CORRIDOR_W), ref=t.IBC_COL_X + t.IBC_W, right=True)
     s.text(px(1600), y - 3, "PINHOLE WALL (Yd=0)", ha="center", va="center", bold=True)
     s.notes(["EQUIPMENT", "1. Every pipe, pump, valve and filter is drawn where it is fitted. Each run is named on the pipe schematic, Sheet 1; the boards are dimensioned on the plumbing panel sheets."],
-            ["LEFT OFF", "2. The walkways, the film plane, the wiring and the electrical panel. They are on the container floor plan."])
+            ["LEFT OFF", "2. The walkways, the film plane, the wiring and the electrical panel. They are on the container floor plan.", "3. The tote tie-downs: straps, lash rings and end-wall rings. They are on IBC stacking Sheet 2."])
     return s
 
 

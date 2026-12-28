@@ -88,13 +88,13 @@ sheet) on the board's edge faces, underside flush, each fixed sideways into the 
 tee-nuts; the wall leaf hangs DOWN from the knuckle and takes the same screws into a ¼in steel cleat tapped M6 (cleat top edge on the pin line), their tips ending inside Ø7 relief holes in the backing plate, so nothing stands behind it. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch, so hinge, tee-nuts and cleat align, 8 screws in all: the shelf leaf
 25 mm off the pin line, the wall leaf 30 mm, so that its screw heads clear the board's back edge. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
-corrugated, so the cleat (M8×16 bolts over two washers, tips inside the plate's wall face) and both chain anchors (M8 eye bolts) screw into **flat 5/16in steel backing plates
-welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall. The welds are 3 mm fillets on the plates' top and bottom edges: 40 mm long on each wall flat the hinge plate crosses (at least two), 50 mm long on each chain plate. Each chain plate stands on a flat (measured after delivery: [Build Checkpoints §3.1](build-checkpoints.md#31-side-walls)).
+corrugated, so the cleat (M8×16 bolts over two washers, tips inside the plate's wall face) and both chain anchors (M8 eye bolts) screw into **two flat 5/16in steel pieces
+welded to the wall crests and tapped M8**: a plate behind the hinge and one 620 × 80 mm bar across both eye bolts, which stand over hollows, giving flat anchors with nothing loose behind the wall. The welds are 3 mm fillets on the top and bottom edges, 40 mm long on each of the two wall flats both pieces cross (measured after delivery: [Build Checkpoints §3.1](build-checkpoints.md#31-side-walls)).
 The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
 **Stays:** two **304 SS chains** run from M8 eye bolts 280 mm above the hinge, clear of the folded board, to an **M8 eye
 bolt** (4843T13, into an M8 tee-nut) in each front corner. The bolt comes with 32 mm of thread: the front pair is cut to 18 mm, flush with the
-board's underside, and the wall pair to 7 mm, so its tip stays inside the backing plate. Deployed, they carry the front edge in tension; quick-links at the ends
+board's underside, and the wall pair to 7 mm, so its tip stays inside the anchor bar. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level. Each stay takes about 230 mm of chain, so one 3 ft length makes both.
 
 **Transport latch:** a **cam latch** at the top holds the folded board against the wall.
@@ -115,6 +115,8 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Chain stay tension (per chain, 51° from horizontal) | 83 N | 5,338 N (WLL) | **64** |
 | Front-corner eyebolt (M8 collar 4843T13, 39° off its axis, 30% of in-line rating) | 83 N | 1,201 N | **14** |
 | Wall eyebolt (the same, 51° off its axis, 10% of in-line rating assumed) | 83 N | 400 N | **4.8** |
+| Chain-anchor bar, bending between the outer eye and the nearer wall flat (142mm) | 9 MPa | 250 MPa (yield) | **28** |
+| Wall flat behind the bar's top weld, one chain pulling | 40 MPa | 250 MPa (yield, grade assumed) | **6** |
 | Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
@@ -161,10 +163,10 @@ acceptable because the shelf is down only while mixing.
 
 1. Cut the 18 mm ply board to 600 × 225; seal the cut edges with G/flex epoxy (about 1 fl oz, the surplus of the hinged panel's kit); screw the 3/16in HDPE edge strips to the front and both end edges (#6 × 5/8in, sideways into the ply), then the ½in back lip onto the top against the hinge leaf (#8 × 1-1/4in up through the ply, on a Sikaflex-1a bead).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
-3. Weld the 5/16in backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor) with 3 mm fillets, top and bottom only: 40 mm on each flat behind the hinge plate, 50 mm on each chain plate (Sheet 5). Don't weld all round, which can burn through or warp the wall sheet; tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
+3. Weld the 5/16in hinge-backing plate and the chain-anchor bar to the same two pinhole-wall crests with 3 mm fillets, top and bottom only, 40 mm on each crest (Sheet 5). Don't weld all round, which can burn through or warp the wall sheet; tap them M8 and drill the hinge plate's four Ø7 relief holes; bolt the ¼in hinge cleat on (M8×16 + two washers into the tapped plate).
 4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 16 hex screws on both).
 5. Cut the thread of two M8 eye bolts (4843T13) to 18 mm and of the other two to 7 mm; touch up the cut ends with zinc paint. Thread an 18 mm one into each front-corner M8 tee-nut, flush with the ply underside.
-6. Fit a 7 mm eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
+6. Screw an eye bolt, its thread cut to 7 mm, into each end of the anchor bar, 280 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
 8. Fit the cam latch (1619A74) + keeper; verify the board folds up flat and latches clear of the wall equipment.
 9. Verify: deployed level + rigid under load; folded-up clear of the evap stow and walkway.
@@ -206,8 +208,8 @@ Shop drawings for the fabricated shelf parts: cut sizes, hole positions, tapping
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | 4 | Shelf board | 18 mm UV-coated ply cut, hinge-row and front-corner tee-nut positions, HDPE spill lip, tolerances and datums |
-| 5 | Wall plates, hinge cleat, piano hinge | 5/16in hinge-backing and chain-anchor plates (tapped M8), ¼in hinge cleat, and the drilling of both leaves of the blank 14835A33 hinge |
+| 5 | Wall plates, hinge cleat, piano hinge | 5/16in hinge-backing plate and chain-anchor bar (tapped M8), ¼in hinge cleat, and the drilling of both leaves of the blank 14835A33 hinge |
 
 ![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
 
-![Chemistry Prep Shelf — Sheet 5: Wall plates + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)
+![Chemistry Prep Shelf — Sheet 5: Wall plate + anchor bar + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""shelf_def.py — the fold-down chemistry shelf, defined once: board, spill lip, piano hinge, wall cleat, backing plates and the two
-chain stays, plus the corrugated pinhole wall that the other pinhole-wall systems also stand on.
+"""shelf_def.py — the fold-down chemistry shelf, defined once: board, spill lip, piano hinge, wall cleat, backing plate, anchor bar and
+the two chain stays, plus the corrugated pinhole wall that the other pinhole-wall systems also stand on.
 
 Container coordinates, shelf deployed. The hinge hangs off the wall on its backing plate and cleat, so the board's back edge is on
 the pin line at Yd = PIN_Y and not on the wall.
@@ -15,10 +15,10 @@ from part import AL, RHO, SS, ST, Joint, Part                               # no
 
 # sizes that only today's shelf generator holds
 CLEAT_H, CLEAT_M8_Z, CLEAT_M8_D = 60, t.SHELF_CLEAT_M8_UP, 9               # cleat height · its M8 row above the bottom edge · clearance hole
-HB_H, ANCHOR = 60, 80                                     # hinge-backing plate height · chain-anchor plate, square
+HB_H, ANCHOR = 60, t.SHELF_ANCHOR_H                       # hinge-backing plate height · anchor bar height
 HINGE_N, HINGE_IN = 4, 75                                 # hinge screws along the edge · first one in from the side
 GAUGE, GAUGE_WALL = t.SHELF_HINGE_GAUGE, t.SHELF_HINGE_GAUGE_WALL      # off the pin line: shelf leaf · wall leaf
-EYE_IN = (30, 20)                                         # corner eye bolt from the board's side and front edge
+EYE_IN = t.SHELF_EYE_IN                                   # corner eye bolt from the board's side and front edge
 BARREL, OPEN, KNUCKLE = t.SHELF_HINGE_BARREL, 3 * P.IN, 1 * P.IN  # 14835A33: barrel, open width, knuckle length
 LEAF_HOLE, RELIEF = 6.6, 7                                # M6 clearance in the leaves · hole behind each wall-leaf screw
 LINK, WIRE, LINK_W = 12 * P.IN / 13, 0.2 * P.IN, 0.95 * P.IN   # 3392T51: link pitch, wire, link width
@@ -36,6 +36,7 @@ HB_Z = M8_Z - HB_H / 2
 PITCH = (W - 2 * HINGE_IN) / (HINGE_N - 1)
 XS = [X0 + HINGE_IN + k * PITCH for k in range(HINGE_N)]
 EYE_X, EYE_Y, STAY_Z = (X0 + EYE_IN[0], X1 - EYE_IN[0]), FRONT - EYE_IN[1], TOP + t.SHELF_STAY_RISE
+BAR_X0 = (X0 + X1 - t.SHELF_ANCHOR_L) / 2
 EYE_UP = P.CATALOG["4843T13"]["head_h"] - P.CATALOG["4843T13"]["head_d"] / 2     # seat → center of the eye
 P.CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 PLY, HDPE, STEEL, WELD = "#E9DFC4", "#D9DDE2", "#9AA0A8", "#C04040"
@@ -46,7 +47,8 @@ assert M8_Z + P.CATALOG["91166A270"]["od"] / 2 <= PIN_Z - LEAF - 1, "cleat bolt 
 STOWED = PIN_Z + D + t.SHELF_LIP_T                         # top of the folded board, its front lip on it
 _EYE = P.CATALOG["4843T13"]["head_d"] / 2
 assert STAY_Z - _EYE >= STOWED + 20, "folded board: 20mm under the wall eye bolts"
-assert STAY_Z - ANCHOR / 2 - t.SHELF_WELD_LEG >= PIN_Z + EYE_Y - PIN_Y + _EYE + 5, "folded board: its corner eye bolts 5mm under the anchor plates' welds"
+assert STAY_Z - ANCHOR / 2 - t.SHELF_WELD_LEG >= PIN_Z + EYE_Y - PIN_Y + _EYE + 5, "folded board: its corner eye bolts 5mm under the anchor bar's welds"
+assert BAR_X0 + 1.25 * P.CATALOG["4843T13"]["d"] <= EYE_X[0], "anchor bar: 1.25d of steel beside its end taps"
 
 
 def pinhole_wall(x0, x1, z0, z1, crest=t.CONTAINER_FLAT_X, holes=()):
@@ -129,9 +131,9 @@ def shelf(on_wall=True):
     add("backing", "Hinge-backing plate", K.box(X0, 0, HB_Z, W, BT, HB_H), "steel", "shelf-wall-backing", STEEL)
     for k, x in enumerate(t.SHELF_FLATS_X):
         add(f"weld-hinge-{k + 1}", "Hinge-backing plate weld", _plate_welds(x, HB_Z, HB_Z + HB_H, t.SHELF_WELD_HINGE_L), "steel", "", WELD, make="weld")
+        add(f"weld-anchor-{k + 1}", "Chain-anchor bar weld", _plate_welds(x, STAY_Z - ANCHOR / 2, STAY_Z + ANCHOR / 2, t.SHELF_WELD_HINGE_L), "steel", "", WELD, make="weld")
+    add("anchor", "Chain-anchor bar", K.box(BAR_X0, 0, STAY_Z - ANCHOR / 2, t.SHELF_ANCHOR_L, BT, ANCHOR), "steel", "shelf-wall-backing", STEEL)
     for k, x in enumerate(EYE_X):
-        add(f"weld-anchor-{k + 1}", "Chain-anchor plate weld", _plate_welds(x, STAY_Z - ANCHOR / 2, STAY_Z + ANCHOR / 2, t.SHELF_WELD_CHAIN_L), "steel", "", WELD, make="weld")
-        add(f"anchor-{k + 1}", "Chain-anchor plate", K.box(x - ANCHOR / 2, 0, STAY_Z - ANCHOR / 2, ANCHOR, BT, ANCHOR), "steel", "shelf-wall-backing", STEEL)
         add(f"stay-{k + 1}", "Chain stay with quick links", _stay(x), None, "shelf-chain", "#A9AEB6", make="bought")
     if on_wall:
         add("wall", "Container wall", pinhole_wall(t.WALKWAY_NEAR_WIDE_X_L - 420, 2560, 0, t.C_HGT), "steel", "", "#C9C9C9", make="context")
@@ -146,9 +148,7 @@ def joints():
     row([(x, BT + CT + LT, M6_Z) for x in XS], "Wall-leaf screw", "91287A136", "bolt-m6x16-ss", (0, -1, 0), ["leaf-wall"], LT, "cleat", tap=CT, hole=LEAF_HOLE, moves=False)
     row([(x, BT + CT, M8_Z) for x in XS], "Cleat bolt", "91280A526", "bolt-m8x16-zinc", (0, -1, 0), ["cleat"], CT, "backing", wall=BT, hole=CLEAT_M8_D,
         under=("91166A270",) * t.SHELF_CLEAT_WASHER_N, moves=False)
-    row([(x, BT, STAY_Z) for x in EYE_X], "Wall eye bolt", "4843T13 cut 7mm", "shelf-wall-eye-bolt", (0, -1, 0), [], 0, None, moves=False)
-    for j, k in zip(J[-2:], (1, 2)):
-        j.into, j.wall = f"anchor-{k}", BT
+    row([(x, BT, STAY_Z) for x in EYE_X], "Wall eye bolt", "4843T13 cut 7mm", "shelf-wall-eye-bolt", (0, -1, 0), [], 0, "anchor", wall=BT, moves=False)
     row([(x, EYE_Y, TOP) for x in EYE_X], "Corner eye bolt", "4843T13 cut 18mm", "shelf-eye-bolt", (0, 0, -1), [], 0, "board", nut="98965A106", wall=t.SHELF_T)
     lt, mid = t.SHELF_LIP_T, BOT + t.SHELF_T / 2
     lip = lambda ends, d, key: row(ends, "Edge-lip screw", "91070A252", "panel-apron-latch-screws", d, [key], lt, "board", hole=4, tap=t.SHELF_EDGE_LIP_BITE)

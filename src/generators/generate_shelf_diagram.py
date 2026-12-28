@@ -28,7 +28,7 @@ from tbs_constants import EP_FACE_YD
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
 from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_n
-from tbs_constants import SHELF_HINGE_GAUGE, SHELF_HINGE_GAUGE_WALL, SHELF_CLEAT_M8_UP, SHELF_WELD_LEG, SHELF_WELD_HINGE_L, SHELF_WELD_CHAIN_L, SHELF_FLATS_X, SHELF_EYE_CUT_BOARD, SHELF_EYE_CUT_WALL, SHELF_FOLD_YD, SHELF_HINGE_BARREL, WALKWAY_GRATE_WALL_GAP, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
+from tbs_constants import SHELF_HINGE_GAUGE, SHELF_HINGE_GAUGE_WALL, SHELF_CLEAT_M8_UP, SHELF_WELD_LEG, SHELF_WELD_HINGE_L, SHELF_ANCHOR_L, SHELF_ANCHOR_H, SHELF_FLATS_X, SHELF_EYE_CUT_BOARD, SHELF_EYE_CUT_WALL, SHELF_FOLD_YD, SHELF_HINGE_BARREL, WALKWAY_GRATE_WALL_GAP, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
 from chem_shelf_load import STAY_RISE
 
 C_SHELF   = "#C8B06A"    # shelf ply (UV-coated) — warm tan fill
@@ -223,7 +223,7 @@ def sheet3():
     ax.add_patch(Rectangle((0, hb_z), BACKING_T, HB_H, fc="white", ec=C_OUT, lw=1.0, hatch="///", zorder=3))
     ax.add_patch(Rectangle((0, STAY_Z - 14), BACKING_T, 28, fc="white", ec=C_OUT, lw=1.0, hatch="///", zorder=3))
     leader(ax, 0, hb_z + HB_H - 6, -60, SHELF_H + 60,
-           f"{fmt_in(BACKING_T)} BACKING PLATES (welded to wall, Sheet 5)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)",
+           f"{fmt_in(BACKING_T)} ANCHOR BAR across both chains, and the\nhinge's BACKING PLATE: welded to the wall's\nflats, TAPPED M8 (Sheet 5)",
            color=C_OUT, fs=6, ha="right", font=FONT)
     ax.add_patch(Rectangle((cl_x, cl_z), CLEAT_T, CLEAT_H, fc="#D0D0D6", ec=C_OUT, lw=1.0, zorder=4))
     m8_z = cl_z + CLEAT_M8_Z
@@ -298,7 +298,7 @@ LIP_W         = SHELF_LIP_T                        # front + end lips: strips on
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
 EYE_THREAD_L  = 32                                 # M8 eye bolt 4843T13 thread length as bought (datasheet)
-BACKING_T     = SHELF_BACKING_T                    # welded wall backing plates (hinge + chain anchors), tapped M8
+BACKING_T     = SHELF_BACKING_T                    # welded hinge-backing plate and chain-anchor bar, tapped M8
 CLEAT_T       = SHELF_CLEAT_T                      # hinge wall cleat
 CLEAT_L       = SHELF_W                            # cleat + hinge-backing plate run the full hinge length
 CLEAT_M8_CLR_D = 9                                 # M8 clearance in the cleat (ISO 273 medium)
@@ -440,7 +440,7 @@ def sheet4():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 5 — WALL PLATES + HINGE CLEAT + PIANO HINGE DRILLING
+# SHEET 5 — WALL PLATE + ANCHOR BAR + HINGE CLEAT + PIANO HINGE DRILLING
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet5():
     fig, ax = plt.subplots(figsize=(14, 7.5))
@@ -497,22 +497,26 @@ def sheet5():
     ax.text(hbx, hby + HB_H + 36, f"HINGE-BACKING PLATE — {fmt_in(BACKING_T)}; {TNUT_HINGE_N}× TAPPED M8, {TNUT_HINGE_N}× {fmt_dia(HINGE_RELIEF_D)} thru",
             fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
-    # chain-anchor backing plate (small, ×2)
-    abx, aby, AB = 720, 470, 80
-    ax.add_patch(Rectangle((abx, aby), AB, AB, fc="white", ec=C_OUT, lw=1.2, hatch="///", zorder=3))
-    ax.add_patch(Circle((abx + AB / 2, aby + AB / 2), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
-    draw_dim_h(ax, abx, abx + AB, aby - 40, f"{fmt_mm(AB)}", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, abx + AB + 22, aby, aby + AB, f"{fmt_mm(AB)}", fs=5.5, font=FONT)
-    for wy in (aby - SHELF_WELD_LEG, aby + AB):
-        ax.add_patch(Rectangle((abx + (AB - SHELF_WELD_CHAIN_L) / 2, wy), SHELF_WELD_CHAIN_L, SHELF_WELD_LEG, fc=C_WELD, ec=C_WELD, lw=0.8, zorder=6))
-    leader(ax, abx + (AB + SHELF_WELD_CHAIN_L) / 2 - 5, aby - 2, abx + AB + 60, aby - 22,
-           f"WELD {fmt_mm(SHELF_WELD_LEG)} fillet × {fmt_mm(SHELF_WELD_CHAIN_L)},\ntop and bottom, on a wall flat", color=C_WELD, fs=5.6, font=FONT, ha="left")
-    # centered hole
-    draw_dim_h(ax, abx, abx + AB / 2, aby - 18, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT, above=False)
-    draw_dim_v(ax, abx - 16, aby, aby + AB / 2, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT)
-    leader(ax, abx + AB / 2, aby + AB / 2, abx + AB + 30, aby + AB + 20,
-           f"TAPPED M8 —\nchain wall-anchor eye bolt, thread cut to {fmt_mm(SHELF_EYE_CUT_WALL)}", fs=5.6, font=FONT, ha="left")
-    ax.text(abx, aby + AB + 44, f"CHAIN-ANCHOR PLATE ×{SHELF_STAY_N} — {fmt_in(BACKING_T)} steel", fontsize=6.2, color=C_OUT, ha="left", **FONT)
+    # chain-anchor bar, welded on the hinge plate's two wall flats
+    abx, aby = hbx + HB_W + 110, hby
+    ends = [0] + [(SHELF_ANCHOR_L - SHELF_W) / 2 + x for x in EYE_XS] + [SHELF_ANCHOR_L]
+    ax.add_patch(Rectangle((abx, aby), SHELF_ANCHOR_L, SHELF_ANCHOR_H, fc="white", ec=C_OUT, lw=1.2, hatch="///", zorder=3))
+    for x in ends[1:-1]:
+        ax.add_patch(Circle((abx + x, aby + SHELF_ANCHOR_H / 2), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
+    for a, b in zip(ends, ends[1:]):
+        draw_dim_h(ax, abx + a, abx + b, aby - 18, fmt_mm(b - a), fs=5.0, font=FONT, above=False)
+    draw_dim_h(ax, abx, abx + SHELF_ANCHOR_L, aby - 40, fmt_mm(SHELF_ANCHOR_L), fs=6, font=FONT, above=False)
+    draw_dim_v(ax, abx - 16, aby, aby + SHELF_ANCHOR_H / 2, fmt_mm(SHELF_ANCHOR_H / 2), fs=5.0, font=FONT)
+    draw_dim_v(ax, abx - 40, aby, aby + SHELF_ANCHOR_H, fmt_mm(SHELF_ANCHOR_H), fs=5.5, font=FONT)
+    welds = [abx + (SHELF_ANCHOR_L - SHELF_W) / 2 + SHELF_X_R - fx for fx in SHELF_FLATS_X]
+    for x in welds:
+        for wy in (aby - SHELF_WELD_LEG, aby + SHELF_ANCHOR_H):
+            ax.add_patch(Rectangle((x - SHELF_WELD_HINGE_L / 2, wy), SHELF_WELD_HINGE_L, SHELF_WELD_LEG, fc=C_WELD, ec=C_WELD, lw=0.8, zorder=6))
+    leader(ax, max(welds), aby + SHELF_ANCHOR_H + 2, max(welds) + 60, aby + SHELF_ANCHOR_H + 18,
+           f"WELD {fmt_mm(SHELF_WELD_LEG)} fillet × {fmt_mm(SHELF_WELD_HINGE_L)}, top and bottom,\non each wall flat ({len(SHELF_FLATS_X)})", color=C_WELD, fs=5.6, font=FONT, ha="left")
+    leader(ax, abx + ends[-2], aby + SHELF_ANCHOR_H / 2, abx + SHELF_ANCHOR_L + 30, aby + SHELF_ANCHOR_H / 4,
+           f"TAPPED M8 — chain eye bolt,\nthread cut to {fmt_mm(SHELF_EYE_CUT_WALL)}", fs=5.6, font=FONT, ha="left")
+    ax.text(abx, aby + SHELF_ANCHOR_H + 44, f"CHAIN-ANCHOR BAR ×1 — {fmt_in(BACKING_T)} steel; {SHELF_STAY_N}× TAPPED M8", fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
     # ── piano hinge drilling (blank 14835A33 extra-clearance, opened flat — bottom zone) ──
     HX0, HY0 = 60, 285                               # strip left x (aligned with the cleat + backing plate), pin-line y
@@ -546,10 +550,10 @@ def sheet5():
         "Deburr; keep the knuckle clear.",
     ], 20, HY0 - HINGE_LEAF - 90, spacing=17, fs=6, width=1000, wrap=120, font=FONT)
 
-    _tol_block(ax, 1230, 600, width=550)
+    _tol_block(ax, 1085, 345, width=550)
 
     title_block(ax, "SHEET 5 OF 5", drawing_title="CHEMISTRY PREP SHELF",
-                subtitle="WALL PLATES + HINGE CLEAT + PIANO HINGE DRILLING",
+                subtitle="WALL PLATE + ANCHOR BAR + HINGE CLEAT + PIANO HINGE DRILLING",
                 scale_note="Axes in mm · 1:1", height=0.07)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "shelf-sheet5.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)

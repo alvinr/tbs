@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Chemistry shelf: one welded bar holds both chains.** The two 80mm chain plates stood over hollows in the wall, so their welds touched nothing. A 620 × 80mm × 5/16in bar, tapped M8 under both eye bolts, is welded on the two wall flats the hinge plate already uses. Shelf Sheets 1, 2, 3 and 5, the load table, the assembly steps and `build-checkpoints.md` follow. Cost unchanged.
 - **`build-checkpoints.md`:** a test screw in a plywood offcut for the #14 sheet-metal screws' Ø4.4mm pilot holes, before the boards are drilled.
 - **The inverter's case ground wire is drawn:** green 10 AWG from the lug on its upper end, up the right-hand edge of the main panel's board to the bonding cable's screw on the container, on Electrical Sheets 2, 3, 5, 11, 12 and the pinhole wall elevation. `mppt-ground-wire` is now 7ft with two rings (+$3/+$2/+$1), and `build-checkpoints.md` has a row for the lug and its meter reading.
 - **#10 wood screw pilots are Ø3.2mm** on Electrical Sheets 13 and 14 (battery switches, main fuse blocks), from two published charts linked in the electrical report.

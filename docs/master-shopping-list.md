@@ -666,7 +666,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Reinforcing plate (exterior) | 12 ea | Steel service center | walkway | whole-container | $396–$492 |
 | Right walkway cantilever frame (long + end beams) | 1 lot | Metals Depot | walkway | right | $125–$153 |
 | Right walkway center cantilever arms (solid bar) | 2 ea | Steel service center | ibc-frame | right | $91 |
-| Shelf mount backing plates, 5/16in steel (welded, ×3) | 3 ea | Local fab | shelf | pinhole-wall | $18–$30 |
+| Shelf hinge-backing plate and chain-anchor bar, 5/16in steel (welded) | 2 ea | Local fab | shelf | pinhole-wall | $18–$30 |
 | Skate carriage plate (×4) — fab (cut, rip, drill) | 4 ea | Local fab | film | far-walkway | $96–$196 |
 | [Steel angle 1-1/4×1-1/4×3/16in, 3 ft — side-board L-brackets (16 × 50mm)](https://www.onlinemetals.com/en/buy/carbon-steel/1-25-x-1-25-x-0-1875-carbon-steel-angle-a36-hot-rolled/pid/9909) (9909) | 1 ea | Online Metals | water | right | $13 |
 | Steel angle 1×1×3/16in, 60in — rear-panel bracket + skid standoff stock | 1 ea | Steel service center | water | right | $40 |

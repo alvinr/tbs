@@ -1819,11 +1819,12 @@ PUMP_YD      = CORRIDOR_YD_NEAR  # pump zone near edge Yd (mm) — near side of 
 SHELF_X_L      = 1180    # shelf left edge X (mm) — widened walkway, left of the batteries
 SHELF_X_R      = 1780    # shelf right edge X (mm)
 SHELF_W        = 600     # shelf width along X (mm)
-SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — welded wall backing plates (hinge + chain anchors), tapped M8
+SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — the hinge's welded backing plate and the chains' anchor bar, tapped M8
 SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
 SHELF_WELD_LEG = 3        # plate-to-wall fillets, top and bottom edges only (mm); the wall sheet is CONTAINER_WALL_SHEET_T thick
-SHELF_WELD_HINGE_L = 40   # hinge-backing plate: length on each wall flat it crosses (mm)
-SHELF_WELD_CHAIN_L = 50   # chain-anchor plates: length each edge (mm)
+SHELF_WELD_HINGE_L = 40   # backing plate and anchor bar: length on each wall flat they cross (mm)
+SHELF_ANCHOR_L, SHELF_ANCHOR_H = 620, 80   # the chains' anchor bar: one bar across both eyes, which stand over hollows, welded on the flats between them (mm)
+SHELF_EYE_IN = (30, 20)   # corner eye bolts from the board's side and front edges; the wall eyes stand above them (mm)
 SHELF_FLATS_X = tuple(x for x in (CONTAINER_FLAT_X + n * CONTAINER_CORR_PITCH for n in range(-6, 7))
                       if SHELF_X_L <= x - SHELF_WELD_HINGE_L / 2 and x + SHELF_WELD_HINGE_L / 2 <= SHELF_X_R)   # 1330, 1608
 assert len(SHELF_FLATS_X) >= 2 and SHELF_WELD_HINGE_L <= CONTAINER_CORR_CREST

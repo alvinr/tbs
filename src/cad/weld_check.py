@@ -28,7 +28,6 @@ MADE = re.compile(r"stud|ring|plate|block|bar\b", re.I)            # named after
 STUD = re.compile(r"\b(weld|wall) stud M\d+$", re.I)          # studs welded to the container by discharge: their end has to lie on it
 KNOWN = []                                                   # (weld, why it lies on one part only)
 WAITING = [
-    (r"^Chain-anchor plate weld", "decision 134: one bar on two flats"),
     (r"^Weld WW6$", "decision 135: a 4in arm on a 2in post"),
     (r"^Riser trunk \d CD weld stud", "decision 136: the trunk stands over a hollow"),
     (r"^Fillet weld, mount plate → axle beam", "drawing only: the bead is drawn on across the plate's bore; LT_BRG_PLATE_WELD_L leaves the bore out"),

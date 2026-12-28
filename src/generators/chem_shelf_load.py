@@ -17,7 +17,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from tbs_constants import SHELF_W, SHELF_DEPTH, SHELF_T, SHELF_STAY_RISE  # noqa: E402
+from tbs_constants import (SHELF_W, SHELF_DEPTH, SHELF_T, SHELF_STAY_RISE, SHELF_X_L, SHELF_EYE_IN, SHELF_FLATS_X,  # noqa: E402
+                           SHELF_ANCHOR_H, SHELF_BACKING_T, SHELF_WELD_HINGE_L, CONTAINER_CORR_CREST, CONTAINER_WALL_SHEET_T)
 
 # ── Design basis ─────────────────────────────────────────────────────────────
 G            = 9.81
@@ -39,6 +40,8 @@ EYEBOLT_CAP_N = 900 * LBF_N        # M8 eyebolt 4843T13: 900 lb vertical capacit
 EYEBOLT_ANGLE_FACTOR = 0.30
 EYEBOLT_WALL_FACTOR = 0.10
 # 4-prong tee-nut pull-out in 18mm plywood (M6 hinge row; M8 front corners) — conservative published/testable floor.
+FY_MILD = 250.0                      # A36 yield (MPa); also taken for the wall sheet, whose grade is not yet known
+EYE_OFF_WALL = 45.0                  # the chain pulls no further than this from the wall sheet (mm)
 TNUT_PULLOUT_N = 1300.0            # N (a 4-prong tee-nut in 18mm ply pulls out well above 1kN)
 
 
@@ -94,6 +97,16 @@ def compute():
     # 3. Front-corner tee-nut pull-out — the pull-out (board-normal) component is the vertical r_corner.
     sf_tnut  = TNUT_PULLOUT_N / r_corner
 
+    # Chain-anchor bar: both wall eyes stand outboard of the two flats it is welded on. Worst case one chain carries its corner alone.
+    out, down = t_chain * math.cos(math.radians(ang)), t_chain * sin_a
+    lo, hi = min(SHELF_FLATS_X), max(SHELF_FLATS_X)
+    arm = max(lo - (SHELF_X_L + SHELF_EYE_IN[0]), SHELF_X_L + SHELF_W - SHELF_EYE_IN[0] - hi)
+    s_bar = out * arm / (SHELF_ANCHOR_H * SHELF_BACKING_T**2 / 6.0)
+    lever = 1 + arm / (hi - lo)
+    top_weld = lever * (out / 2 + down * EYE_OFF_WALL / SHELF_ANCHOR_H)
+    # the flat behind the top weld: a strip held at both folds, one flat wide by spread, the weld's length loaded
+    s_flat = 6 * top_weld / CONTAINER_CORR_CREST * CONTAINER_CORR_CREST / 8 * (2 - SHELF_WELD_HINGE_L / CONTAINER_CORR_CREST) / CONTAINER_WALL_SHEET_T**2
+
     # 4. Piano hinge back-edge — reaction spread over 600mm; per-tee-nut screw share is tiny.
     #    (checked as a distributed reaction, not a governing element)
 
@@ -104,6 +117,7 @@ def compute():
         "chain": (t_chain, CHAIN_WLL_N, sf_chain),
         "eye": (t_chain, eye_cap, sf_eye),
         "eye_wall": (t_chain, wall_cap, wall_cap / t_chain),
+        "bar": (s_bar, FY_MILD, FY_MILD / s_bar), "flat": (s_flat, FY_MILD, FY_MILD / s_flat), "bar_arm": arm,
         "tnut": (r_corner, TNUT_PULLOUT_N, sf_tnut),
     }
 
@@ -127,6 +141,8 @@ def _fmt(r):
     row("chain stay tension (per chain)", *r["chain"], "N")
     row("front-corner eyebolt (45 deg derated)", *r["eye"], "N")
     row("wall eyebolt (at a tenth)", *r["eye_wall"], "N")
+    row("chain-anchor bar bending", *r["bar"], "MPa")
+    row("wall flat behind the bar's top weld", *r["flat"], "MPa")
     row("front-corner tee-nut pull-out", *r["tnut"], "N")
     lines.append("  Every element clears with large margin — the 18mm ply + 2 chain stays carry the 25kg")
     lines.append("  mixing load comfortably; the steel perimeter frame is not structurally required.")
@@ -149,6 +165,8 @@ def table_md():
         f"| Chain stay tension (per chain, {r['chain_ang']:.0f}° from horizontal) | {t_dem:.0f} N | {t_cap:,.0f} N (WLL) | **{t_sf:.0f}** |",
         f"| Front-corner eyebolt (M8 collar 4843T13, {90 - r['chain_ang']:.0f}° off its axis, 30% of in-line rating) | {e_dem:.0f} N | {e_cap:,.0f} N | **{e_sf:.0f}** |",
         f"| Wall eyebolt (the same, {r['chain_ang']:.0f}° off its axis, 10% of in-line rating assumed) | {w_dem:.0f} N | {w_cap:,.0f} N | **{w_sf:.1f}** |",
+        f"| Chain-anchor bar, bending between the outer eye and the nearer wall flat ({r['bar_arm']:.0f}mm) | {r['bar'][0]:.0f} MPa | {r['bar'][1]:.0f} MPa (yield) | **{r['bar'][2]:.0f}** |",
+        f"| Wall flat behind the bar's top weld, one chain pulling | {r['flat'][0]:.0f} MPa | {r['flat'][1]:.0f} MPa (yield, grade assumed) | **{r['flat'][2]:.0f}** |",
         f"| Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | {n_dem:.0f} N | {n_cap:,.0f} N (assumed) | **{n_sf:.0f}** |",
     ]
     return "\n".join(rows)

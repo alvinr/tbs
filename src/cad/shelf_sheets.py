@@ -60,7 +60,7 @@ def sheet1():
              f"2. Left of the battery bank (X{t.BA_X}); ~{int(t.cone_left(D.FRONT + t.SHELF_LIP_T) - D.X1)}mm clear of the optical cone at the board's front corner.",
              "3. Deployed only while mixing (full walkway clear when folded up).",
              "4. TAP-01 is LEFT of the shelf (battery bank is to the right).",
-             "5. The corrugation is drawn with its inner flats (crests) behind the chain-anchor plates; its place along the wall is to be measured on the container."])
+             "5. The corrugation is drawn with its inner flats (crests) behind the hinge plate and the chains' anchor bar; its place along the wall is to be measured on the container."])
     return s
 
 
@@ -120,7 +120,7 @@ def sheet3():
     v.see(["stay-1"], fasteners=False, zorder=7)
     L, R = x - 6, x + 212
     v.lead(-0.8, 1380, L, y + 296, "PINHOLE WALL", ha="right", color=C_DIM)
-    v.lead(4, D.STAY_Z - 34, L, y + 216, f"{fmt_in(D.BT)} BACKING PLATES (welded to wall, Sheet 5)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)", ha="right")
+    v.lead(4, D.STAY_Z - 34, L, y + 216, f"{fmt_in(D.BT)} ANCHOR BAR across both chains, and the\nhinge's BACKING PLATE: welded to the wall's\nflats, TAPPED M8 (Sheet 5)", ha="right")
     v.lead(D.BT - t.SHELF_EYE_CUT_WALL + 0.5, D.STAY_Z, L, y + 250, f"4843T13 thread cut from {fmt_mm(EYE['L'])}\nto {fmt_mm(t.SHELF_EYE_CUT_WALL)}: tip inside the plate", ha="right")
     v.lead(44, D.STAY_Z + 18, x + 92, y + 296, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=STEEL)
     v.lead(41, 1200, x + 78, y + 100, "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color=GHOST)
@@ -234,7 +234,7 @@ def sheet4():
 
 def sheet5():
     parts, J = D.build()
-    s = Sheet(5, "WALL PLATES + HINGE CLEAT + PIANO HINGE DRILLING", "ALL VIEWS 1:2", parts, J)
+    s = Sheet(5, "WALL PLATE + ANCHOR BAR + HINGE CLEAT + PIANO HINGE DRILLING", "ALL VIEWS 1:2", parts, J, size=(S.W, S.H + 14))
     s.MONO = True
     k, x = 1 / 2, 70
     X = [D.X1, *reversed(D.XS), D.X0]                      # left to right on the page
@@ -249,7 +249,7 @@ def sheet5():
             v.dh(a, b, y - 5, fmt_mm(abs(b - a)), ref=(z if a == D.X1 else refs, z if b == D.X0 else refs), above=False)
         v.dh(D.X1, D.X0, y - 15, total, ref=z, above=False)
     R = x + 312
-    y = 348
+    y = 394
     c = strip(y, D.CLEAT_Z - 4, 68, f"HINGE CLEAT — {fmt_in(D.CT)} steel, {fmt_mm(t.SHELF_W)} long (the {fmt_in(D.LEAF)} wall leaf bolts to it)")
     c.see(["cleat"], fasteners=False, mono=True)
     for q in D.XS:
@@ -260,31 +260,32 @@ def sheet5():
     c.dv(x - 28, D.CLEAT_Z, D.PIN_Z, fmt_mm(D.CLEAT_H), ref=D.X1)
     c.lead(D.XS[0], D.M6_Z, R, y + 32, f"hinge-screw holes — {D.HINGE_N}× TAPPED M6 (Ø5 tap drill)\nat {fmt_mm(D.PITCH)} (wall leaf → cleat)")
     c.lead(D.XS[0], D.M8_Z, R, y + 10, f"{D.HINGE_N}× {fmt_dia(D.CLEAT_M8_D)} clear → TAPPED M8 backing plate")
-    y = 266
+    y = 326
     b = strip(y, D.HB_Z - 4, 68, f"HINGE-BACKING PLATE — {fmt_in(D.BT)}; {D.HINGE_N}× TAPPED M8, {D.HINGE_N}× {fmt_dia(D.RELIEF)} thru")
     b.see(["backing"], fasteners=False, mono=True)
     b.see(["weld-hinge-1", "weld-hinge-2"], fasteners=False)
-    b.lead(t.SHELF_FLATS_X[0], D.HB_Z + D.HB_H + 1, x + 190, y + 50, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom, on each wall flat (2)", color=S.WELD)
+    b.lead(t.SHELF_FLATS_X[0] - 12, D.HB_Z + D.HB_H + 1, R, y + 40, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom, on each wall flat (2)", color=S.WELD)
     for q in D.XS:
         b.thread_end(q, D.M8_Z, 8)
     chain(b, y, D.HB_Z, D.M8_Z, fmt_mm(t.SHELF_W))
     b.dv(x - 4, D.HB_Z, D.M8_Z, fmt_mm(D.HB_H / 2), ref=(D.X1, D.XS[-1]))
     b.dv(x - 16, D.HB_Z, D.HB_Z + D.HB_H, fmt_mm(D.HB_H), ref=D.X1)
     b.dv(x + 308, D.M6_Z, D.HB_Z + D.HB_H, fmt_mm(D.HB_Z + D.HB_H - D.M6_Z), ref=(D.XS[0], D.X0), right=True)
-    ax, ay = 420, 266
-    e = D.EYE_X[0]
-    a = s.view(ax, ay, 44, 44, k, e + 44, D.STAY_Z - 44, None, look="near")
-    s.title(ax, ay + 48, f"CHAIN-ANCHOR PLATE ×{t.SHELF_STAY_N} — {fmt_in(D.BT)} steel", ha="left")
-    a.see(["anchor-1"], fasteners=False, mono=True)
-    a.see(["weld-anchor-1"], fasteners=False)
-    a.lead(e - 20, D.STAY_Z - D.ANCHOR / 2 - 1, ax + 60, ay + 6, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_CHAIN_L)},\ntop and bottom, on a wall flat", color=S.WELD)
-    a.thread_end(e, D.STAY_Z, 8)
-    h = D.ANCHOR / 2
-    a.dh(e + h, e, ay - 5, fmt_mm(h), ref=(D.STAY_Z - h, D.STAY_Z), above=False)
-    a.dh(e + h, e - h, ay - 15, fmt_mm(D.ANCHOR), ref=D.STAY_Z - h, above=False)
-    a.dv(ax - 4, D.STAY_Z - h, D.STAY_Z, fmt_mm(h), ref=(e + h, e))
-    a.dv(ax + 50, D.STAY_Z - h, D.STAY_Z + h, fmt_mm(D.ANCHOR), ref=e - h, right=True)
-    a.lead(e, D.STAY_Z, ax + 60, ay + 34, f"TAPPED M8 —\nchain wall-anchor eye bolt, thread cut to {fmt_mm(t.SHELF_EYE_CUT_WALL)}")
+    y, z0, z1 = 250, D.STAY_Z - D.ANCHOR / 2, D.STAY_Z + D.ANCHOR / 2
+    bx0, bx1 = D.BAR_X0, D.BAR_X0 + t.SHELF_ANCHOR_L
+    a = s.view(x - 5, y, 314, 44, k, bx1 + 4, z0 - 4, None, look="near")
+    s.title(x, y + 48, f"CHAIN-ANCHOR BAR ×1 — {fmt_in(D.BT)} steel; {t.SHELF_STAY_N}× TAPPED M8", ha="left")
+    a.see(["anchor"], fasteners=False, mono=True)
+    a.see(["weld-anchor"], fasteners=False)
+    for q in D.EYE_X:
+        a.thread_end(q, D.STAY_Z, 8)
+    for p0, p1, za, zb in ((bx1, D.EYE_X[1], z0, D.STAY_Z), (D.EYE_X[1], D.EYE_X[0], D.STAY_Z, D.STAY_Z), (D.EYE_X[0], bx0, D.STAY_Z, z0)):
+        a.dh(p0, p1, y - 5, fmt_mm(p0 - p1), ref=(za, zb), above=False)
+    a.dh(bx1, bx0, y - 15, fmt_mm(bx1 - bx0), ref=z0, above=False)
+    a.dv(x - 9, z0, D.STAY_Z, fmt_mm(D.ANCHOR / 2), ref=(bx1, D.EYE_X[1]))
+    a.dv(x - 21, z0, z1, fmt_mm(D.ANCHOR), ref=bx1)
+    a.lead(D.EYE_X[0], D.STAY_Z, R, y + 30, f"TAPPED M8 — chain eye bolt,\nthread cut to {fmt_mm(t.SHELF_EYE_CUT_WALL)}")
+    a.lead(t.SHELF_FLATS_X[0] - 12, z0 - 1, R, y + 4, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom,\non each wall flat (2)", color=S.WELD)
     y = 176
     q = strip(y, D.PIN_Z - 44, 88, "PIANO HINGE DRILLING — blank 14835A33 extra-clearance, opened flat (drill BOTH leaves)")
     q.see(["leaf-wall"], solids=D.folded(parts, [], ("leaf-shelf",)), fasteners=False)
@@ -299,7 +300,7 @@ def sheet5():
     s.notes([f"HINGE DRILLING — drill BOTH leaves {D.HINGE_N}× at {fmt_mm(D.PITCH)} pitch, {fmt_mm(D.HINGE_IN)} margin. Off the pin line: {fmt_mm(D.GAUGE)} on the shelf leaf, {fmt_mm(D.GAUGE_WALL)} on the wall leaf, so its screw heads clear the board. Shelf leaf → board tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
              f"M6 × {fmt_mm(t.SHELF_HINGE_SCREW_L)} 18-8 hex screws on both leaves; on the wall leaf no washer — the tip ends {fmt_mm(-t.SHELF_HINGE_TAIL)} inside the {fmt_dia(D.RELIEF)} relief hole in the backing plate (welded to the wall crests), so nothing stands behind it.",
              f"Open {fmt_in(D.OPEN)} / leaf {fmt_in(D.LEAF)} / barrel {D.BARREL / 25.4:.3f}in (extra-clearance). Deburr; keep the knuckle clear.",
-             "The plates are seen from inside the container, facing the wall."], TOL)
+             f"The plates are seen from inside the container, facing the wall. Both are welded on the same {len(t.SHELF_FLATS_X)} wall flats, drawn at X{' and X'.join(str(q) for q in t.SHELF_FLATS_X)}: find them on the container first."], TOL)
     return s
 
 

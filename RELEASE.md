@@ -31,6 +31,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
+- **Funding Proposal corrected:** "largest portable" replaces "largest operative", with the earlier room-scale cameras named and linked; print size reads 13'7" × 6'4" throughout (one copy had a broken marker and said 14'5"); film corners described with their rod ends, not the retired U-joint (cost tables too); duplicate exposure paragraph removed; license wording matches AGPLv3.
 - **Parallel-branch working set-up.** Each git worktree is pinned to one branch (`tbs.branch`), and the
   commit hook refuses a commit on any other branch. `publish.sh` deploys and `release.sh` releases only
   from a clean `main`. A model `--send` refuses a SketchUp doc opened from another worktree's `models/`,

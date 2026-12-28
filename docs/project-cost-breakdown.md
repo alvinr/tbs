@@ -16,7 +16,7 @@
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $107 | $124 | $142 |
-| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,613 | $4,965 | $5,326 |
+| **4. Film plane mechanism (4-corner U-channel + acetal skate + rod end, incl. wall-seat saddles)** | $4,613 | $4,965 | $5,326 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $9,731 | $10,458 | $11,225 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,327 | $4,508 | $4,690 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,193 | $1,253 | $1,343 |
@@ -121,7 +121,7 @@ Used process lenses that cover the plane run ~<!-- BEGIN costing:pcb-lens-range 
 
 **Source document:** [Film Plane Mechanism](film-plane-mechanism-report.md)
 
-A view-camera-style movable film plane: a **fixed-size rigid** plane with four independently set corners (TL, TR, BL, BR). Each corner rides an acetal skate in a U-channel depth rail, coupled to a 2-axis cross-slide through one universal joint. That gives tilt (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°), swing (±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°) and limited compound movements.
+A view-camera-style movable film plane: a **fixed-size rigid** plane with four independently set corners (TL, TR, BL, BR). Each corner rides an acetal skate in a U-channel depth rail, coupled to a 2-axis cross-slide through one ball-joint rod end. That gives tilt (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°), swing (±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°) and limited compound movements.
 
 The full itemized parts list is the [Film Plane Mechanism report Parts List](film-plane-mechanism-report.md), held in the parts registry. The cost roll-up is the [Section total](#section-total) below.
 
@@ -157,7 +157,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (3 ft → 24 sleeves) | $39 | $39 | $39 |
 | Exterior wall-bolt sealant — film-plane share (24 of 121 bolts: 16 saddle + 8 far-left bracket, 2 polyurethane cartridges + primer) | $17 | $17 | $17 |
 | Wall-seat saddles + far-left brackets — powder coat, flat black (share of the one batch with the walkway + IBC frame) | $10 | $20 | $30 |
-| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,613** | **$4,965** | **$5,326** |
+| **Section total — film plane mechanism (U-channel + rod end, incl. saddles)** | **$4,613** | **$4,965** | **$5,326** |
 <!-- END costing:film -->
 
 
@@ -512,7 +512,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $205 |
 | Pinhole plate | $107 |
-| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,613 |
+| Film plane mechanism (4-corner U-channel + rod end, incl. wall-seat saddles) | $4,613 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $9,731 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,327 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,193 |
@@ -535,7 +535,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $235 |
 | Pinhole plate | $124 |
-| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,965 |
+| Film plane mechanism (4-corner U-channel + rod end + wall-seat saddles) | $4,965 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,458 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,508 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,253 |

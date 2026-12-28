@@ -13,7 +13,7 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,613 | $5,326 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + rod end, incl. wall-seat saddles) | $4,613 | $5,326 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $9,731 | $11,225 |
 | 6. Electrical — power, circuits, wiring | $4,327 | $4,690 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,594 | $5,251 |

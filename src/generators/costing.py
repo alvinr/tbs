@@ -350,13 +350,13 @@ OPTICS = [
 ]
 
 
-# §4 Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + Belden U-joint).
-# Line items own the truth; the section total sums them. The U-joint ($276×4), input-stub spin bearings,
+# §4 Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + rod end).
+# Line items own the truth; the section total sums them. The rod-end corner joints
 # and 6061 Al U-channel rails are firm-priced; the Low/High spread comes from the muslin spring clips
 # ($3/$5.50/$8 ea) + the estimated skate / cross-slide / rail-brake fab lines + the wall-seat saddle
 # plate. Source: project-cost-breakdown.md §5 / film-plane-mechanism-report.md.
 FILM = [
-    # 4.1 Structural & rails (6061 Al U-channel + acetal skate + 304 cross-slides + Belden U-joint)
+    # 4.1 Structural & rails (6061 Al U-channel + acetal skate + 304 cross-slides + rod ends)
     LineItem("6061 Al U-channel depth rails 3×1½\" (×4 wall-to-wall)", 327, 328, 327, "SS audit 2026-07-29: 304 @ McMaster $362/6ft×6 = $2,172 → 6061-T6 Al same 76×38 section. Grainger 795M51 8ft stick spans the 2,362mm rail uncut (no splice); 4× $81.99 = $328 firm (−~$1,845 + ~34 kg). 6061-T6 yield > annealed 304; ~1mm sag optically irrelevant at f/1088, flatness via ACM"),
     LineItem("Corner joints — 6960T25 super-swivel rod ends (×4) + 2435N203 boots + install tool + 2×2 304 tube clevises + ½in bolts, jam nuts, spacers, M6 base screws", 306, 306, 306, "2026-12-21: Loctite 243 threadlocker 91458A115 $18.42 firm (was est. $8–14) (+10/+7/+4). 2026-12-21: screws consolidation — M6×20 flat-head pack shared with the SP1 side boards (-5/-5/-5). 2026-12-13: +Loctite 243, 2nd jam nut per corner (same pack). 2026-12-13: M6 nylocs → 18-8 93625A250. 2026-12-13: hardware SKUs firm (91247A723, 97135A250, 92053A130, 93441A473, 92125A240). 2026-12-12: rod end replaces the Belden SSNBUJ750x3/8KB U-joint ($1,010 with keys) + spin bushing + collar + 17-4PH stubs. SKUs pending: bolts, jam nuts, spacers, M6×20 flat-heads."),
     LineItem("X-carriage hanger plates (×4, 3/8in 304, tapped ½-20 for the rod end) + 2× M5 flat-head each + slide-lock levers (×3, C2)", 91, 91, 91, "2026-12-20: fastener consolidation — M5×16 FH pack shared with the spray wing + fan adapter plates (−6.57) (-7/-7/-7). 2026-12-13: M5 flat-heads 92125A212. 2026-12-12: spin bushing, collar + 17-4PH stub rod retired (rod-end corner). 2026-12-12: spin bushing firm — 2705T55 acetal. 2026-12-12: firm SKUs — 6267T43 levers, 9755N13 17-4PH H1025 rod, 8983K222 hanger plate. 2026-12-12: −$52–66 — locks C2: 3 M6 clamping levers (BL X, BL/BR Z) replace 8 thumb screws + 4 twist locks. 2026-12-12: +$95–141 — 17-4PH stubs replace the 316 keyed rod (stub-bending SF at 2× dynamic ≈ 1.0 → 3.6, E10) + X/Z/twist lock thumb screws. 2026-12-12: +$8–12 — hanger → X-carriage M5 flat-head 25-pack. 2026-12-12: the 4040N12 clamps (−$232) become a spin bearing so each corner is a full 3-axis pivot — bushings $8–24 (SKU pending) + collars $12–32 (est) + hanger plate material $12–20. $58 ea support + $51.58 pre-keyed rod (Grainger 822UN5, 2026-10-02; continuous factory keyway replaces per-stub keyseat milling, +$39 vs the plain 89535K87 rod)"),
@@ -438,7 +438,7 @@ def emit_funding_level1() -> str:
         ("20ft container (Cargo Worthy grade) + delivery", _sec("1").mid),
         ("Interior conversion (light-seal, paint, ventilation, door)", _sec("2").mid),
         ("Pinhole plate (precision laser-drilled, SS-302, interchangeable frame)", _sec("3").mid),
-        ("Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint)", _sec("4").mid),
+        ("Film plane mechanism (4-corner U-channel + acetal skate + ball-joint rod end)", _sec("4").mid),
         ("Pinhole disc holder (front board)", FRONT_BOARD_MID),
         ("Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication)", _sec("6").mid),
         ("Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame)", _sec("5").mid),
@@ -466,7 +466,7 @@ def emit_master_summary() -> str:
         ("1. Container & delivery", _sec("1")),
         ("2. Interior conversion (light-seal, paint, ventilation)", _sec("2")),
         ("3. Pinhole optics plate", _sec("3")),
-        ("4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles)", _sec("4")),
+        ("4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + rod end, incl. wall-seat saddles)", _sec("4")),
         ("5. Print washing — water system (incl. IBC stacking frame)", _sec("5")),
         ("6. Electrical — power, circuits, wiring", _sec("5a")),
         ("7. Housed revolving-door light lock (plastic-skin custom fabrication)", _sec("6")),
@@ -527,7 +527,7 @@ def _scenario_a_rows() -> list:
         ("Container (WWT) + delivery", SCEN_A["container"]),
         ("Interior conversion (minimal)", _sec("2").low),
         ("Pinhole plate", _sec("3").low),
-        ("Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles)", _sec("4").low),
+        ("Film plane mechanism (4-corner U-channel + rod end, incl. wall-seat saddles)", _sec("4").low),
         ("Water system (incl. processing tray, spray bar, IBC stacking frame)", _sec("5").low),
         ("Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch)", _sec("5a").low),
         ("Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy)", _sec("5b").low),
@@ -547,7 +547,7 @@ def _scenario_b_rows() -> list:
         ("Container (CW) + delivery", SCEN_B["container"]),
         ("Interior conversion (full)", _sec("2").mid),
         ("Pinhole plate", _sec("3").mid),
-        ("Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles)", _sec("4").mid),
+        ("Film plane mechanism (4-corner U-channel + rod end + wall-seat saddles)", _sec("4").mid),
         ("Water system (incl. processing tray, spray bar, IBC stacking frame)", _sec("5").mid),
         ("Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch)", _sec("5a").mid),
         ("Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy)", _sec("5b").mid),
@@ -849,7 +849,7 @@ SECTIONS = [
     Section("1", "Container purchase & delivery", *total(CONTAINER)),
     Section("2", "Interior conversion", *total(INTERIOR)),
     Section("3", "Optics — pinhole wall interface", *total(OPTICS)),
-    Section("4", "Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)", *total(FILM)),
+    Section("4", "Film plane mechanism (4-corner U-channel + acetal skate + rod end, incl. wall-seat saddles)", *total(FILM)),
     Section("5", "Processing water system (incl. tray, spray bar, IBC stacking frame)", *total(WATER)),
     Section("5a", "Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)", 4327, 4508, 4690), # KEEP IN SYNC WITH EXPECTED["power"] / total(POWER) — grand_total() sums this Section, not the POWER line items
     Section("5b", "Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)",

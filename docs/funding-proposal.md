@@ -9,13 +9,15 @@
 ---
 
 ## 1. The Hook
-A standard shipping container sits in a field. Inside, a <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> square feet cyanotype image is forming. The image will be approximately 14 feet wide and 7 feet tall. The people who made it will wade into the image to develop it.
+A standard shipping container sits in a field. Inside, an <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft -->-square-foot cyanotype image is forming. The image will be <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide and <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> tall. The people who made it will wade into the image to develop it.
 
 The container is a camera.
 
-Not a reference to a camera. Not a metaphor. A working, optically precise, transportable pinhole camera. The largest operative example documented. Built to produce full-contact-scale cyanotype photographs of whatever landscape, cityscape, or architectural space it is placed in front of.
+Not a reference to a camera. Not a metaphor. A working, optically precise, transportable pinhole camera. The largest portable example we have found, measured by the picture it makes. Built to produce full-contact-scale cyanotype photographs of whatever landscape, cityscape, or architectural space it is placed in front of.
 
 **The Big Shoebox Project** is the design, fabrication, and operation of that camera.
+
+It follows other room-scale cameras. [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture) (2006) turned an aircraft hangar into a camera that could not move. The [Liminal Camera](https://massmoca.org/event/liminal-camera/) works inside a 20-foot container carried on a truck, and Shaun Irving's [Cameratruck](https://coolhunting.com/tech/cameratruck/) inside a delivery van. The Big Shoebox keeps their mobility, makes a larger picture than the published print sizes we found for either, and adds a film plane that tilts and swings.
 
 ## 2. Project Overview
 
@@ -40,10 +42,10 @@ The interchangeable pinhole disc is clamped against a neoprene light-seal washer
 
 **Why the board is fixed:** a pinhole is a point aperture. The image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane — it is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image. All perspective and geometric control is provided by the film plane.
 
-### Film Plane: 4-Corner Independent Actuation (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing)
-Four independently-set corners allow the fixed-size rigid image plane to be tilted and swung — including limited combined tilt-and-swing — about its center. Each corner rides an skate inside an aluminum U-channel depth rail (slid by hand and clamped to set focus); a 2-axis cross-slide plus a single universal joint at each corner absorb the rigid-rotation arc travel and supply the angular change, so the plane rotates without stretching or twisting.
+### Film Plane: Rigid Plane on Four Corners (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing)
+Four corners, each on its own depth rail, allow the fixed-size rigid image plane to be tilted and swung — including limited combined tilt-and-swing — about its center. Each corner rides a skate inside an aluminum U-channel depth rail (slid by hand and clamped to set focus); a 2-axis cross-slide plus a ball-joint rod end at each corner absorb the rigid-rotation arc travel and supply the angular change, so the plane rotates without stretching or twisting.
 
-**Effect:** Scheimpflug-equivalent movements at pinhole focal lengths — not to adjust focus (pinholes have infinite depth of field) but to control perspective, convergence, and geometric projection. Because the front board contributes nothing optically, the film plane alone produces the full range of projections, from an undistorted reference frame to compound twisted-plane geometries where no lines remain parallel.
+**Effect:** Scheimpflug-equivalent movements at pinhole focal lengths — not to adjust focus (pinholes have infinite depth of field) but to control perspective, convergence, and geometric projection. Because the front board contributes nothing optically, the film plane alone produces the full range of projections, from an undistorted reference frame to combined tilt-and-swing projections where no lines remain parallel.
 
 ![Film-plane distortion renders — all configurations](assets/film-plane-distortion-summary.png)
 
@@ -57,13 +59,11 @@ The pinhole camera's defining property is infinite depth of field: near and far 
 
 The film-plane movements add a second layer. They allow the photographer to place the image precisely on the print surface, to compress or expand perspective, to make the geometry of the scene converge or diverge. But unlike a view camera's Scheimpflug movements, which are used to adjust focus, these movements have no focus to adjust. They are purely compositional.
 
-**The result:** a camera with infinite depth of field and view-camera-level geometric control, operating at a scale where the print becomes an environment. Viewers do not stand in front of the image. They enter it. A nearly 15-foot-wide cyanotype print on fabric can be stretched across a gallery wall, suspended from a ceiling, or laid on the ground. The scale changes the relationship between image and the viewer.
+**The result:** a camera with infinite depth of field and view-camera-level geometric control, operating at a scale where the print becomes an environment. Viewers do not stand in front of the image. They enter it. A cyanotype print <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide on fabric can be stretched across a gallery wall, suspended from a ceiling, or laid on the ground. The scale changes the relationship between image and the viewer.
 
 The cyanotype process connects the work to the deepest history of photography. Anna Atkins made the first photographic book in 1843 using the cyanotype process — iron salts exposed to UV, developed in plain water. The blue-white palette of cyanotype — Prussian blue base, white highlights — is one of the most immediately recognizable photographic aesthetics. Working at this scale in this process is a deliberate claim about what photography was before the silver-gelatin era standardized it.
 
 The camera is deployable. It comes to the subject. A landscape that could never be brought to a studio is instead surrounded by the camera. The field, the parking structure, the salt flat, the housing development — each becomes not just the subject but the site of the printing, developed there in plain water and hung to dry in the same air that made the exposure.
-
-The final aspect of creative control, is a function of the design choice and processes chosen. The expousre time will be between 35-40 minyates in full daylight. In a landscape scene, the clouds will move, leaves will flutter. That will give a glassy or mily appearance to those scene. In a downtown setting, moving vehicles or peoples will simply not register and will disappear. Ghost fragments will exist across the image.
 
 The last layer of control is the exposure itself. At f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> a
 frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leaves flutter across the exposure, so moving water and sky go glassy and milky, smeared smooth. A city is stranger still: traffic and pedestrians move too fast to register and simply vanish, leaving the street deserted — only what holds still records sharply, and where someone paused, a faint ghost remains. It is the same effect that placed the first human being in a photograph: the man who stood long enough to have his boots shined on Daguerre's otherwise-empty Boulevard du Temple in 1838.
@@ -95,7 +95,7 @@ Everything required to operate the camera for a first deployment. Figures are th
 | 20ft container (Cargo Worthy grade) + delivery | $3,300 |
 | Interior conversion (light-seal, paint, ventilation, door) | $235 |
 | Pinhole plate (precision laser-drilled, SS-302, interchangeable frame) | $124 |
-| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $4,965 |
+| Film plane mechanism (4-corner U-channel + acetal skate + ball-joint rod end) | $4,965 |
 | Pinhole disc holder (front board) | $379 |
 | Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $4,922 |
 | Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $10,458 |
@@ -152,13 +152,12 @@ A 12-month build and deployment program:
 Each deployment is a public event. The container is placed on-site; visitors can observe or participate in the coating, exposure, and development process. Invitations extended to local schools, photography programs, and community organizations at each site.
 
 ### Archival Print Edition
-50 cyanotype prints on cotton muslin, each approximately <!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END
-fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->. Numbered, signed, with full exposure metadata. Available for acquisition by institutions and private collectors.
+50 cyanotype prints on cotton muslin, each approximately <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->. Numbered, signed, with full exposure metadata. Available for acquisition by institutions and private collectors.
 
 ### Open Documentation Site
-All design files, optical derivations, engineering drawings, and Python simulation source code are published openly at [thebigshoebox.org](https://thebigshoebox.org/) under a permissive license. Any institution or practitioner who wants to build a similar camera has everything required to do so — without starting from scratch.
+All design files, optical derivations, engineering drawings, and Python simulation source code are published openly at [thebigshoebox.org](https://thebigshoebox.org/) under the GNU AGPLv3 open-source license. Any institution or practitioner who wants to build a similar camera has everything required to do so — without starting from scratch.
 
-This is intentional. The project is as much a contribution to the field as it is a body of work. The permissive license encourages others to tweak and modify this design, contributing back to improve the body of knowledge for all.
+This is intentional. The project is as much a contribution to the field as it is a body of work. The license lets others modify this design and requires them to share their changes, contributing back to improve the body of knowledge for all.
 
 ### Educational Programming
 - Workshops at each deployment site: optics, cyanotype chemistry, large-format process
@@ -191,7 +190,7 @@ My practice since has moved between classical portraiture and abstract color in 
 | Optimal pinhole | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (Rayleigh formula, λ=550nm) |
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
 | Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
-| Film plane movement | ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing, 4-corner independent (Option A rigid plane) |
+| Film plane movement | ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing, rigid plane on four corner rails |
 | Front board | Fixed quick-change disc holder — interchangeable Ø80 carrier (pinhole board or Copal/Compur lens board) |
 | Process | Cyanotype (Ware formula) on cotton muslin |
 | Water system | Self-contained, ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints per resupply, off-grid capable |

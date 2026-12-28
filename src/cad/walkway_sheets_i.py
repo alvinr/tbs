@@ -226,6 +226,9 @@ def draw_block_details(s, P):
         front = next(K.bounds(p.solid)[1][1] for p in P if p.key == f"{key}-block")
         for q in range(int(face) + 18, int(front), 18):
             v.line([x - 20, x + 29.6], [q, q], **lay)
+        top = K.bounds(next(p for p in P if p.key == f"{key}-block").solid)[1][1] + 33
+        v.dh(x - 20, x, Y(top), fmt_mm(20), ref=front)
+        v.dh(x, x + CLAMP["HOLE_C"], Y(top), fmt_mm(CLAMP["HOLE_C"]), ref=front)
         v.dv(X(x + 44), face, front, fmt_mm(round(front - face, 1)), ref=x + 30)
         if key == "ply":
             v.text(x - 36, 9, "18mm ply", fs=6.2, color="#5C4A28", bg=True)
@@ -304,6 +307,8 @@ def sheet2():
     s.title(26, 200, "FABRICATION SCHEDULE", ha="left")
     s.table(26, 194, (0, 78, 96), ("ITEM", "QTY", "SIZE / MATERIAL"), rows, pitch=7.2, fs=6.8, w=240)
     draw_block_details(s, Q2)
+    for key in BLOCK_X:                                    # Details C and D: the holes stand on the block's mid-height
+        s.given[f"{key}-block", 2] = {BLOCK_Z}
     s.notes(N.b2(), fs=6.4)
     return s
 
@@ -311,6 +316,7 @@ def sheet2():
 def sheet3():
     P, J, _ = corridor()
     s = Sheet(3, "P-clip setting-out (" + " / ".join(N.BOARD[q]["name"] for q in ORDER) + ")", "1:4.4 · ALL BOARDS ONE SCALE", P, J)
+    s.MONO = True
     head(s, "PUMP-RUN SUPPORT BOARDS — P-CLIP SETTING-OUT", f"Face-on, seen from the corridor, as Sheet 1 · {N.CLIPS} P-clip screw holes on {len(ORDER)} boards · ordinates from each board's bottom corner at the front (−X) posts")
     k, y = 1 / 4.4, 146
     for side, x in zip(ORDER, (42, 172, 298, 430)):
@@ -333,6 +339,10 @@ def sheet3():
             v.circle(hx, hz, CLAMP["HOLE"] / 2, fc="white", lw=0.9, zorder=8)
             v.line([hx - 6, hx + 6], [hz, hz], lw=0.4, zorder=9)
             v.line([hx, hx], [hz - 6, hz + 6], lw=0.4, zorder=9)
+        solid = s.by[f"board-{side}"].solid
+        holes += [(c[0], c[2]) for c, _ in K.holes(solid, 1) if not any(abs(c[0] - a) + abs(c[2] - z) < 0.2 for a, z in holes)]
+        for axis in (0, 2):
+            s.given[f"board-{side}", axis] = {round(q[axis // 2], 1) for q in holes}
         for u0, u1, w0, w1 in (c["kw"]["block"] for c in clips(b) if c["kw"].get("block")):
             v.rect(u0, w0, u1 - u0, w1 - w0, fc="none", ec=C_DIM, lw=0.7, ls=(0, (4, 2)), zorder=5)
         for at in filter(None, map(cp.sb_block_screw, clips(b))):
@@ -358,6 +368,6 @@ def sheet3():
         v.dh(x0, x1, y - 29, fmt_mm(x1 - x0), above=False, ref=z0)
         tall = px - d * 21
         v.dv(tall, z0, z1, fmt_mm(z1 - z0), ref=x0, right=d < 0)
-        caption(s, x + (x1 - x0) * k / 2, 106, b, f"{len(holes)} P-clip screw holes · plain circles = the {len(b['brackets'])} bracket screw holes")
+        caption(s, x + (x1 - x0) * k / 2, 106, b, f"{len(clips(b))} P-clip screw holes · plain circles = the {len(b['brackets'])} bracket screw holes")
     s.notes(N.b3(), fs=6)
     return s

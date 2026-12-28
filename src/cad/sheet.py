@@ -123,6 +123,7 @@ class Sheet:
         self.by = {p.key: p for p in parts}
         self.d, self.said, self.moved, self.breaks = (0, 0), [], [], []
         self.dims, self.bare, self.hatched = [], set(), {}
+        self.given = {}                                 # {(part, axis): hole positions a table or an ordinate on the sheet states}
         self.tinted = set()                             # views of a black and white sheet that keep their colors: whole assemblies
         self.gratings = []                              # (outline, axes) of every deck drawn with its bars: a label there cuts a slot in them
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
@@ -511,7 +512,9 @@ class Sheet:
         return out
 
     def _pale(self, texts, box, name):
-        """White boxes on a part so pale that _under() takes it for paper."""
+        """White boxes on a part so pale that _under() takes it for paper; a black and white sheet has none."""
+        if self.MONO and not self.tinted:
+            return []
         boxed = [(q, b) for q, b in zip(texts, box) if _boxed(q)]
         for q, _ in boxed:
             q.set_visible(False)

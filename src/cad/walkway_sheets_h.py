@@ -21,14 +21,17 @@ from tbs_drawing import fmt_dia, fmt_mm, fmt_num, fmt_stock
 from walkway_base import BAR, MESH
 
 INCH, MM = "\"", 25.4
-CUT, STOCK, WOOD, BLANK, FIXED = W.C_CUT, W.C_STOCK, "#DDBF8F", "#EBD9B8", "#C2B08A"
+WASTE = dict(fc="white", ec="#9A9A9A", hatch="///", lw=0)
+BLANK = dict(fc="white", ec="#9A9A9A", hatch="....", lw=0)
 
 
 class CutPlan(S.Sheet):
+    MONO = True
     SHEETS, TITLE, DOC = 1, "GRP WALKWAY GRATING CUT PLAN", "TBS-001 · Walkway"
 
 
 class Ply(S.Sheet):
+    MONO = True
     SHEETS, TITLE, DOC = 3, "PLYWOOD CUT SHEETS", "TBS-001 · Plywood Cut Sheets"
 
 
@@ -81,7 +84,7 @@ def cutplan():
         y0 = 272 - i * 158
         v = s.view(x0, y0, G.PANEL_L * k, G.PANEL_W * k, k, 0, 0, look="top")
         s.title(x0, y0 + G.PANEL_W * k + 12, f"PANEL {chr(65 + i)} — {size} ({fmt_num(G.PANEL_W)} × {fmt_num(G.PANEL_L)} mm)", ha="left")
-        v.rect(0, 0, G.PANEL_L, G.PANEL_W, fc="white", ec="#9A9A9A", hatch="///", lw=0, zorder=1)
+        v.rect(0, 0, G.PANEL_L, G.PANEL_W, zorder=1, **WASTE)
         for c in range(int((G.PANEL_L - BAR / 2) // MESH) + 1):
             v.line([BAR / 2 + c * MESH] * 2, [0, G.PANEL_W], color="#B4B4B4", lw=0.4, zorder=2)
         s.text(420, y0 + G.PANEL_W * k + 2, "PIECES", fs=7.4, bold=True)
@@ -168,7 +171,7 @@ def face(ax, label, x, y, w, h, rot, seat, k=1.0):
     faces = boards().get(label)
     if faces is None:
         for u0, u1, v0, v1 in W.CUTOUTS.get(label, ()):
-            ax.add_patch(Rectangle((x + u0, y + v0), u1 - u0, v1 - v0, fc=STOCK, ec=C_OUT, lw=0.7, ls=(0, (3, 1.5)), zorder=4))
+            ax.add_patch(Rectangle((x + u0, y + v0), u1 - u0, v1 - v0, fc="white", ec=C_OUT, lw=0.7, ls=(0, (3, 1.5)), zorder=4))
         return []
     loops = faces[seat % len(faces)]
     if rot:
@@ -178,7 +181,7 @@ def face(ax, label, x, y, w, h, rot, seat, k=1.0):
     path = S.path_of(loops)
     box = Rectangle((x, y), w, h, fc="none", ec="none")
     ax.add_patch(box)
-    patch = S.PathPatch(path, fc=FIXED if W._is_fixed(label) else WOOD, ec=C_OUT, lw=0.7, zorder=3.5)
+    patch = S.PathPatch(path, fc="white", ec=C_OUT, lw=0.7, zorder=3.5)
     ax.add_patch(patch)
     patch.set_clip_path(box)
     area = lambda q: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, q[1:] + q[:1]))) / 2
@@ -187,8 +190,8 @@ def face(ax, label, x, y, w, h, rot, seat, k=1.0):
 
 
 def badge(ax, x, y, n, r=W.BADGE_R, fs=5.6):
-    ax.add_patch(Circle((x, y), r, fc="white", ec=CUT, lw=0.8, zorder=9, clip_on=False))
-    ax.text(x, y, str(n), ha="center", va="center", fontsize=fs, fontweight="bold", color=CUT, zorder=10)
+    ax.add_patch(Circle((x, y), r, fc="white", ec=C_OUT, lw=0.8, zorder=9, clip_on=False))
+    ax.text(x, y, str(n), ha="center", va="center", fontsize=fs, fontweight="bold", color=C_OUT, zorder=10)
 
 
 def cuts(ax, segs, skip, w0, h0):
@@ -197,7 +200,7 @@ def cuts(ax, segs, skip, w0, h0):
     for n, (x0, y0, x1, y1) in enumerate(segs, 1):
         if n in skip:
             continue
-        ax.add_line(Line2D([x0, x1], [y0, y1], color=CUT, lw=0.9, ls=(0, (5, 2)), zorder=8))
+        ax.add_line(Line2D([x0, x1], [y0, y1], color=C_OUT, lw=1.3, ls=(0, (5, 2)), zorder=8))
         up = abs(x1 - x0) < 1
         lo, hi = sorted((y0, y1) if up else (x0, x1))
         at = lambda c, d=0: (x0 + d, c) if up else (c, y0 + d)
@@ -234,8 +237,8 @@ def ply2():
     s = Ply(2, f"Guillotine nesting — {len(stock)} sheets · {total} cuts", "1:13 · PIECES TO SCALE ON 4×8 STOCK", [], [])
     k, y0, pitch, x = 1 / 13, 188, 104.5, 20
     s.title(279, 410, "PLYWOOD NESTING — OPTIMIZED CUT LAYOUT", fs=10.5)
-    s.text(279, 407, f"guillotine nest (every cut is a 90° edge-to-edge panel-saw cut) · {len(stock)} stock sheets · {total} cuts total · ↻ = rotated · dashed red = saw cut, circled number = cutting order · gray-brown = FIXED piece\n"
-                     "each blank carries its finished board: outline, windows and drilled holes from the defined part; pale = blank size only (no defined board)", fs=6.6, ha="center", color=C_DIM)
+    s.text(279, 407, f"guillotine nest (every cut is a 90° edge-to-edge panel-saw cut) · {len(stock)} stock sheets · {total} cuts total · ↻ = rotated · dashed = saw cut, circled number = cutting order · hatched = waste\n"
+                     "each blank carries its finished board: outline, windows and drilled holes from the defined part; dotted = cut away from the blank, or a blank with no defined board", fs=6.6, ha="center", color=C_DIM)
     seats = {}
     for i, (letter, g, shown, pl, skip) in enumerate(stock):
         w0, h0 = g["stock"]
@@ -245,13 +248,15 @@ def ply2():
         s.title(px + w0 * k / 2, y0 + h0 * k + 12, f"SHEET {letter}")
         s.text(px + w0 * k / 2, y0 + h0 * k + 10.5, f"{g['thick']}mm · {w0}×{fmt_mm(h0)} · {100 * sum(p[2] * p[3] for p in shown) / (w0 * h0):.0f}% used · {n} cuts", fs=6, ha="center", color=C_DIM)
         ax = v.ax
-        ax.add_patch(Rectangle((0, 0), w0, h0, fc=STOCK, ec=C_OUT, lw=1.6, zorder=2, clip_on=False))
+        ax.add_patch(Rectangle((0, 0), w0, h0, zorder=2, **WASTE))
+        ax.add_patch(Rectangle((0, 0), w0, h0, fc="none", ec=C_OUT, lw=1.6, zorder=8.2, clip_on=False))
         spots = cuts(ax, segs, skip, w0, h0)
         s.text(px, y0 - 5, f"SHEET {letter} — PIECES (blank, mm)", fs=6.6, bold=True)
         for m, (a, b, w, h, label, rot) in enumerate(sorted(shown, key=lambda p: -p[2] * p[3]), 1):
             band = label.startswith("Band")
             seats[label] = seats.get(label, -1) + 1
-            ax.add_patch(Rectangle((a, b), w, h, fc=BLANK if not band else "#E2A9A2", ec=C_OUT, lw=0.9, zorder=3))
+            ax.add_patch(Rectangle((a, b), w, h, zorder=3, **(BLANK | (dict(hatch="") if band else {}))))
+            ax.add_patch(Rectangle((a, b), w, h, fc="none", ec=C_OUT, lw=0.9, zorder=3.6))
             open_ = [] if band else face(ax, label, a, b, w, h, rot, seats[label])
             tag = f"{letter}{m}"
             name = ("↻ " if rot else "") + label
@@ -308,10 +313,11 @@ def band_view(s, spec, lx, ly, bx, by, kb):
     v = s.view(lx, ly, w0 * k, h0 * k, k, 0, 0, look="top")
     s.title(lx + w0 * k / 2, ly + h0 * k + 7, f"SHEET {letter} — LOCATOR")
     s.text(lx + w0 * k / 2, ly + h0 * k + 5.5, f"{g['thick']}mm · {w0}×{fmt_mm(h0)}", fs=6.2, ha="center", color=C_DIM)
-    v.ax.add_patch(Rectangle((0, 0), w0, h0, fc=STOCK, ec=C_OUT, lw=1.6, zorder=2))
+    v.ax.add_patch(Rectangle((0, 0), w0, h0, zorder=2, **WASTE))
+    v.ax.add_patch(Rectangle((0, 0), w0, h0, fc="none", ec=C_OUT, lw=1.6, zorder=5))
     for a, b, w, h, label, rot in pl:
-        v.ax.add_patch(Rectangle((a, b), w, h, fc=FIXED if W._is_fixed(label) else WOOD, ec=C_OUT, lw=0.8, zorder=3))
-    v.ax.add_patch(Rectangle((x0, y0), wide, long_, fc="none", ec=CUT, lw=2, zorder=6))
+        v.ax.add_patch(Rectangle((a, b), w, h, fc="white", ec=C_OUT, lw=0.8, zorder=3))
+    v.ax.add_patch(Rectangle((x0, y0), wide, long_, fc="none", ec=C_OUT, lw=2.6, zorder=6))
     run = max(b + h for _, b, _, h, *_ in pcs) - y0
     broken = run * 1.25 < long_
     drawn = run * 1.25 if broken else long_
@@ -319,7 +325,7 @@ def band_view(s, spec, lx, ly, bx, by, kb):
     nums = [q for q, _ in band]
     s.title(bx + drawn * kb / 2, by + wide * kb + 19, f"BAND {name} — SHEET {letter}, cuts {min(nums)}–{max(nums)} of {n} · {fmt_num(wide)}×{fmt_mm(long_)} offcut (shown turned 90°)")
     ax = u.ax
-    ax.add_patch(Rectangle((0, 0), drawn, wide, fc=STOCK, ec="none", zorder=2))
+    ax.add_patch(Rectangle((0, 0), drawn, wide, zorder=2, **WASTE))
     u.line([drawn, 0, 0, drawn], [0, 0, wide, wide], lw=1.8, zorder=2.5, clip=False)
     zz = wide / 5 if broken else 0
     u.line([drawn, drawn, drawn + zz / 2, drawn - zz / 2, drawn, drawn], [0, wide / 2 - zz, wide / 2 - zz / 3, wide / 2 + zz / 3, wide / 2 + zz, wide], lw=1 if broken else 1.8, zorder=5, clip=False)
@@ -327,7 +333,7 @@ def band_view(s, spec, lx, ly, bx, by, kb):
     spans = set()
     for a, b, w, h, label, rot in sorted(pcs, key=lambda p: p[1]):
         q = b - y0
-        ax.add_patch(Rectangle((q, x1 - a - w), h, w, fc=WOOD, ec=C_OUT, lw=1.3, zorder=3, hatch=None))
+        ax.add_patch(Rectangle((q, x1 - a - w), h, w, fc="white", ec=C_OUT, lw=1.3, zorder=3))
         u.text(q + h / 2, x1 - a - w + w * 0.64, label, fs=fs)
         u.text(q + h / 2, x1 - a - w + w * 0.28, f"{short(h, w)}mm", fs=fs - 0.6, color=C_DIM)
         if (q, h) not in spans:                            # pieces side by side share one dimension
@@ -342,26 +348,26 @@ def band_view(s, spec, lx, ly, bx, by, kb):
         pa, pb = (p1 - y0, x1 - p0), (p3 - y0, x1 - p2)
         if q not in across:                                # a cut along the band may run into the waste
             pb = (min(pb[0], drawn), pb[1])
-        u.line([pa[0], pb[0]], [pa[1], pb[1]], color=CUT, lw=1.6, ls=(0, (6, 2)), zorder=6, clip=False)
+        u.line([pa[0], pb[0]], [pa[1], pb[1]], color=C_OUT, lw=2, ls=(0, (6, 2)), zorder=6, clip=False)
         if q in across:
             top = p1 not in starts
             end = (pa[0], wide + 1.6 * r if top else -1.6 * r)
-            u.line([pa[0], pa[0]], [wide if top else 0, end[1]], color=CUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
+            u.line([pa[0], pa[0]], [wide if top else 0, end[1]], color=C_OUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
         else:
             left = i % 2 == 0 and len(across) == 1
             end = (-1.8 * r if left else drawn + 1.8 * r, pa[1])
-            u.line([0 if left else drawn, end[0]], [pa[1], pa[1]], color=CUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
-        ax.add_patch(Circle(end, r, fc="white", ec=CUT, lw=1.1, zorder=9, clip_on=False))
-        ax.text(*end, str(q), ha="center", va="center", fontsize=7, fontweight="bold", color=CUT, zorder=10)
+            u.line([0 if left else drawn, end[0]], [pa[1], pa[1]], color=C_OUT, lw=0.8, ls=(0, (2, 2)), zorder=6, clip=False)
+        ax.add_patch(Circle(end, r, fc="white", ec=C_OUT, lw=1.1, zorder=9, clip_on=False))
+        ax.text(*end, str(q), ha="center", va="center", fontsize=7, fontweight="bold", color=C_OUT, zorder=10)
     for z in (y0, y1):                                      # from the locator to the enlarged band
-        s.ax.add_line(Line2D([lx + x1 * k, bx], [ly + z * k, by + (wide * kb if z == y1 else 0)], color=CUT, lw=0.9, ls=(0, (4, 3)), zorder=1.5))
+        s.ax.add_line(Line2D([lx + x1 * k, bx], [ly + z * k, by + (wide * kb if z == y1 else 0)], color=C_OUT, lw=0.9, ls=(0, (4, 3)), zorder=1.5))
 
 
 def ply3():
     names = ", ".join(b[6] for b in W.BANDS)
     s = Ply(3, f"Enlarged bands — {names}", "BANDS 1:1.7 · LOCATORS 1:20 · PIECES TO SCALE", [], [])
     s.title(279, 402, "PLYWOOD NESTING — ENLARGED BANDS", fs=10.5)
-    s.text(279, 399, f"thin strips of small pieces shown on Sheet 2 as one offcut each ({names}) · dashed red = saw cut, circled number = cutting order · gray-brown = FIXED piece", fs=6.6, ha="center", color=C_DIM)
+    s.text(279, 399, f"thin strips of small pieces shown on Sheet 2 as one offcut each ({names}) · heavy dashed = saw cut, circled number = cutting order · hatched = waste", fs=6.6, ha="center", color=C_DIM)
     for spec, ly, by in zip(W.BANDS, (244, 92), (270, 160), strict=True):
         band_view(s, spec, 26, ly, 128, by, 1 / 1.7)
     s.notes(N.p3())

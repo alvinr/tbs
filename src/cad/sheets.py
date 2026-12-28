@@ -44,6 +44,9 @@ def draw(job):
     sheet.Sheet.SHORTEN = shorten
     s = importlib.import_module(name + "_sheets").SHEETS[png]()
     bad = s.save(os.path.join(out, png))
+    import hole_check
+    if not s.MONO and png not in hole_check.SECTIONS and any(w in png for w in hole_check.FAB.get(name, ())):
+        bad.append("a fabricator's sheet in color")
     return png, time.time() - t0, bad, words(s.fig), s.led, s.moved
 
 

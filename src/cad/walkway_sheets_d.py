@@ -3,12 +3,14 @@
 """walkway_sheets_d.py — Sheets 8 and 9: the near bump-out in plan, and the ten grate pieces for the fabricator."""
 from matplotlib.patches import Rectangle
 
+import hole_table as HT
 import tbs_constants as t
 import walkway_def as D
 import walkway_notes as N
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 from walkway_base import RED, Part, Sheet, grate, subset
 
+TAGS = {"A2": (0, -2.4), "C1": (-3.6, 0), "E4": (0, -2.4), "E5": (0, 3.2)}
 BOX = dict(bbox=dict(fc="none", ec="none", pad=1))
 WIDE_INK, STD_INK = "#B5502C", "#4A5260"
 RISERS = ("sump → P-04 suction", "TAP-01 fresh-water branch", "BV-05 fresh-supply trunk")
@@ -142,6 +144,8 @@ def sheet9():
     P, J = subset("deck-", P=(q := D.build())[0], J=q[1])
     J = [j for j in J if j.name.startswith("Grate clip")]
     s = Sheet(9, f"Grate cut-plan — 4 GRP sections, 9 pieces · {t.WALKWAY_GRATE_CLIP_N} corner clips", "1:9.5", P, J)
+    s.MONO = True
+    table = []
     k, px = 1 / 9.5, 68
     G, W, WW, RW, wid = D.GAP, t.WALKWAY_W, t.WALKWAY_NEAR_WIDE_W, t.WALKWAY_RIGHT_W, t.C_WID
     s.title(279, 414, "GRATE CUT-PLAN — 4 molded-FRP sections, 9 pieces (fabricator drawing)", fs=10)
@@ -203,6 +207,8 @@ def sheet9():
     v.lead(a0 + 10, rx + sx1 - 6, X(near) + 24, y + 22, f"RIBBON PIPE SLOT (Sheet 3), {fmt_num(sx0)}–{fmt_mm(sx1)} from\nthe tray edge, {fmt_mm(a0 - G)}–{fmt_mm(a1 - G)} from the near wall edge", relpos=(0, 0.8), **b)
     v.lead(t.RWK_OPEN_YD[0] + 20, t.RWK_OPEN_X[1], X(980) + 6, y + RW * k + 3.4, "PIPE OPENING: DETAIL H", relpos=(0, 0.5), **b)
     detail_h(s)
+    for tag, key, name in (("A", "right-far", "Right — far"), ("B", "right-center", "Right — center"), ("C", "right-near", "Right — near")):
+        table += [[name], *HT.drilled(s, v, f"deck-{key}", tag, mark=9, place=TAGS)]
 
     # near: X left to right, tray up
     y = 178
@@ -222,13 +228,16 @@ def sheet9():
     v.text((x0 + wl) / 2, G + W / 2, "LIFT-OUT\nBAND", fs=6)
     v.lead(wr + ear, G + 430, X(wr + 230), y + 50, f"EAR {fmt_mm(ear)} × {fmt_mm(WW - W)} past each joint, TYP. 2\n(covers the transition arm; notched round the standard piece)", relpos=(0, 0.5), **b)
     holes = "\n".join(f"{fmt_dia(2 * r)} · {fmt_mm(c - G)} (Yd{c}) · X{a}" for a, c, r in t.NEAR_GRATE_HOLES)
-    v.lead(t.NEAR_GRATE_HOLES[1][0] - 6, t.NEAR_GRATE_HOLES[1][1] + 14, px + 2, y + 45, f"RISER HOLES (from wall edge):\n{holes}", relpos=(0.6, 0), **b)
+    v.lead(t.NEAR_GRATE_HOLES[1][0] + 4, t.NEAR_GRATE_HOLES[1][1] + 18, X(1135), y + 27, f"RISER HOLES (from wall edge):\n{holes}", relpos=(0.05, 0), **b)
     v.dv(px - 6, G, G + W, fmt_mm(W), right=False, fs=5.8)
     v.dv(X(wr + ear) + 5, G, G + WW, fmt_mm(WW), fs=5.8, lbl_bg=True)
     v.dh(wl - ear, wr + ear, y + WW * k + 5, f"{fmt_mm(round(wr - wl + 2 * ear, 1))} (joint to joint {fmt_mm(wr - wl)} + 2 ears)", fs=5.8, ref=G + WW)
     v.dv(X(s0) - 3, t.PROC_TRAY_YD_NEAR, G + WW, f"{fmt_mm(G + WW - t.PROC_TRAY_YD_NEAR)} SLIT", right=False, fs=5.6, lbl_bg=True)
     chain(v, (x0, wl, s0, s1, wr, x1), y - 6, G)
     chain(v, (wl, *(q[0] for q in t.NEAR_GRATE_HOLES)), y - 13, G)
+
+    for tag, key, name in (("D", "near-lift", "Near — lift-out band"), ("E", "near-widened", "Near — widened (left end: its ear)"), ("F", "near-right", "Near — right")):
+        table += [[name], *HT.drilled(s, v, f"deck-{key}", tag, mark=9, place=TAGS)]
 
     # far: tray down
     y = 118
@@ -243,7 +252,11 @@ def sheet9():
     v.dv(X(s0) - 3, fy, t.PROC_TRAY_YD_FAR, f"{fmt_mm(t.PROC_TRAY_YD_FAR - fy)} SLIT", right=False, fs=5.6, lbl_bg=True)
     chain(v, (x0, s0, s1, D.FAR_SEAM, x1), y - 6, fy)
     s.ax.add_patch(Rectangle((px, y - 17), 2, 2, fc=ink, ec="none", zorder=20))
-    s.text(px + 4, y - 16, "= FRP hold-down clip (WF5)      ▲ = wall bracket flanking the slit      ○ = screw of the pipe cover (DETAIL H)", fs=6.6, va="center")
+    s.text(px + 4, y - 16, "= FRP hold-down clip (WF5) over its hole, numbered as in the table      ▲ = wall bracket flanking the slit      ○ = screw of the pipe cover (DETAIL H)", fs=6.6, va="center")
+    for tag, key, name in (("G", "far-1", "Far — left of the seam"), ("H", "far-2", "Far — right of the seam")):
+        table += [[name], *HT.drilled(s, v, f"deck-{key}", tag, mark=9, place=TAGS)]
+    s.text(478, 262, "HOLE POSITIONS, from each piece's own\nleft end and lower edge as drawn", fs=6.6, bold=True, va="bottom")
+    s.table(478, 256, (0, 12, 34, 56), ("HOLE", "Ø", "FROM LEFT", "FROM BELOW"), table, pitch=3.35, fs=5.6, w=74)
     s.notes(N.w9())
     return s
 

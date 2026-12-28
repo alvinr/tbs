@@ -362,7 +362,7 @@ def b2():
         "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a plain #14 × 3/4in rounded-head sheet-metal screw that fills the 0.266in clamp hole.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",
-        "5. A clip's block is 18mm ply offcuts glued to depth (wood glue, wood-glue). ON A BOARD (Detail C, here and on the filter board): glued, plus one #8 flat-head from the board's back behind the pipe, countersunk flush, before the board is hung: 2in long, or 1-1/4in for a block under 33mm deep. "
+        "5. A clip's block is 18mm ply offcuts glued to depth (wood glue, wood-glue). ON A BOARD (Detail C, here and on the filter board): glued, plus one #8 flat-head from the board's back behind the pipe, countersunk flush, before the board is hung: 2in long, or 1-1/4in for a block under 33mm deep. All of a block's holes stand on its mid-height. "
         "ON THE CONTAINER WALL (Detail D): the first layer goes on an M5 weld stud on an inner flat, its nut sunk; the other layers are glued on over the nut. The wall folds away behind the TAP-01 and BV-05 risers: their first layer is a long strip reaching a flat, on two studs (schedule).",
     ]
 

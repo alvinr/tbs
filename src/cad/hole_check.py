@@ -7,7 +7,7 @@
 Every round hole of every part that a fab sheet shows in outline or cuts through the hole's axis, inside the view, whichever way the hole
 runs; and every circle drawn on a flat pattern, a view that shows no part of the 3D model. Each of its center's two coordinates has to be
 the end of a dimension in some view of that part on that sheet, or lie on a center line drawn there, or be one of a row: whole steps of a
-dimension that runs from hole to hole. A chain counts only when it starts from something that is not a hole (an edge, a center line). Holes
+dimension that runs from hole to hole, or be stated in the sheet's hole table or ordinates. A chain counts only when it starts from something that is not a hole (an edge, a center line). Holes
 that a note or another view locates are in ELSEWHERE with the reason. A sheet that sends the reader to another one is in POINT: its holes
 pass only when it names that sheet and that sheet locates a hole on the same line, or its mirror image across the container. A hole
 seen only in section also passes when another sheet of the set locates it, and one on a flat pattern when it is of an even bolt circle whose
@@ -33,6 +33,9 @@ FAB = {
     "spray": ["bar-sheet10.", "bar-sheet11.", "bar-sheet12.", "bar-sheet13.", "bar-sheet14."], "ibc": ["frame-sheet4.", "frame-sheet5.", "frame-sheet8.", "plate-schedule"],
     "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12."], "vent": ["sheet3.", "sheet4.", "sheet5."],
 }
+SECTIONS = {                                              # fab sheets that keep their colors: cross sections and assembly elevations
+    "hingepanel-sheet12.png", "support-detail-sheet1.png", "support-detail-sheet2.png",
+}
 ELSEWHERE = [                                             # (start of the PNG name, part key, diameter or None): holes a note or another view locates
     ("film-plane-f2", r"-rl-rail$|-rl-stub$", 3.4),       # match-drilled from the stop; the text under Detail S gives where they come
     ("film-plane-f2", r"-rl-(rail|stub)$", 9.0), ("film-plane-f2", r"-rl-stub$", 6.6),          # "on its centerline"
@@ -45,11 +48,18 @@ ELSEWHERE = [                                             # (start of the PNG na
     ("hingepanel-sheet19", r"^bn-out$", None),            # the box's outer wall takes the frame's box and tie bolts: the elevation, where the box is dashed
     ("hingepanel-sheet20", r"^rib-far-int$", None),       # the exterior rib over again, seen in the fitting steps
     ("hingepanel-sheet20", r"^(lf|hb)-", None),           # the frame the skins hang on, shown for place
+    ("walkway-sheet9", r"^flat 1$", 8.6),                 # Detail H's screws: the same grate holes as in the table
+    ("walkway-sheet10", r"^rc-n-shelf$", 5.0),            # dashed on the plate's face, in line with its bolt holes
+    ("support-detail-sheet2", r"^(ply-board|board-near)$", None),   # the boards' holes are set out on Sheet 3
+    ("support-detail-sheet2", r"^brk-near-1$", 6.6),      # the bracket of Plate Schedule Sheet 2
+    ("lighttrap-sheet11", r"^cap-top$", 11.0),            # the cap's own plan, Sheet 6: R356.8mm on the stile's axis
+    ("ibc-frame-sheet8", r"^rpb-", 6.8),                  # the same bracket as Plate Schedule Sheet 2's
     ("spray-bar-sheet13", r"^cl-saddle-", 6.6),           # across the strap on the blank, View B; 32mm apart on View A
 ]
 POINT = {                                                 # {sheet: {the sheet it points to: the words that say so}}; itself when a view stands for its mirror image
     "ibc-frame-sheet4.png": {"ibc-frame-sheet4.png": "mirror"},
     "ibc-frame-sheet8.png": {"ibc-frame-sheet4.png": "on Sheet 4", "ibc-plate-schedule-sheet1.png": "Plate Schedule Sheet 1", "ibc-plate-schedule-sheet2.png": "Plate Schedule Sheet 2"},
+    "support-detail-sheet1.png": {"support-detail-sheet3.png": "set out on Sheet 3"},
     "hingepanel-sheet20.png": {"hingepanel-sheet11.png": "(Sheet 11)"},
     "ibc-plate-schedule-sheet1.png": {"ibc-plate-schedule-sheet3.png": "PLATE 7 (Sheet 3)"},
 }
@@ -60,7 +70,7 @@ NEAR = 0.25                                               # mm of paper
 def check(job):
     system, png = job
     seen, sliced, lines, views, cuts, rounds = [], [], [], [], {}, []
-    see, cut, cl, circle, line = S.View.see, S.View.cut, S.View.cl, S.View.circle, S.View.line
+    see, cut, cl, circle, drawn = S.View.see, S.View.cut, S.View.cl, S.View.circle, S.View.line
     strokes = {}
 
     def noted(v, only=None, skip=(), *a, **k):
@@ -89,7 +99,7 @@ def check(job):
             strokes[at] = strokes.get(at, 0) + 1
             if strokes[at] == 2:                           # an x marks a hole
                 rounds.append(at)
-        return line(v, xs, zs, *a, **k)
+        return drawn(v, xs, zs, *a, **k)
     S.View.see, S.View.cut, S.View.cl, S.View.circle, S.View.line = noted, opened, ruled, ringed, stroked
     S.Sheet.SHORTEN = False
     sheets_ = importlib.import_module(system + "_sheets").SHEETS
@@ -112,7 +122,7 @@ def check(job):
     def anchored(key, axis):
         """Along one axis of a part: what its dimensions fix, starting from anything that is not a hole, and the dimensions from hole to hole."""
         if (key, axis) not in known:
-            spans, fixed = [], set()
+            spans, fixed = [], {(q, 0.06) for q in s.given.get((key, axis), ())}
             frames = [(key, *axis)] if isinstance(key, S.View) else [(v, w, n) for v, keys in views for w, i, n in (("h", 0, 0), ("v", 2, 1)) if key in keys and v.look[i] == axis]
             for v, w, n in frames:
                 o, sg, z = (v.x, v.sx, v.x0) if w == "h" else (v.y, v.sz, v.z0)
@@ -167,6 +177,7 @@ def check(job):
                     held.add(line)
                 else:
                     out.add((line, p.key, p.name + ("" if p.key in outlined else ONLY), round(2 * r, 2), tuple(round(q, 1) if k != n else "XYZ"[n] for k, q in enumerate(c)), " and ".join("XYZ"[k] for k in lost)))
+    s.finish()                                             # sets the notes
     said = " ".join(sheets.words(s.fig)).replace("\n", " ")
 
     def on_circle(x, z, like):
@@ -189,7 +200,7 @@ def check(job):
             if on_circle(x, z, [q[:2] for q in got if q[2] == r]):
                 continue
             lost = [w for w, n, q in (("h", 0, x), ("v", 1, z)) if not located(v, (w, n), q)]
-            if lost:
+            if lost and not any(png.startswith(w) and re.search(q, f"flat {i}") and abs(2 * r - d) < 0.05 for w, q, d in ELSEWHERE if d):
                 out.add(((png, i, x, z), f"flat {i}", "hole mark on a flat pattern", round(2 * r, 2), (x, z), " and ".join({"h": "across", "v": "up"}[w] for w in lost)))
     return png, sorted(out, key=str), held, said
 

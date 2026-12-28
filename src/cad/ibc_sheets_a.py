@@ -268,13 +268,13 @@ def sheet4():
 def sheet5():
     P, J = parts()
     s = Sheet(5, "WALKWAY CANTILEVER ARM — FABRICATION (×2, off the IBC front uprights)", "VIEW A, PLAN, END-PLATE 1:1.25 · HALF-LAP 2:1", P, J)
-    s.MONO = True
+    s.HATCHED = True
     k = 1 / 1.25
     x0, xe, xu = t.RWK_X_L, t.RWK_X_UP - D.EP, t.RWK_X_UP
     z0, z1 = t.RWK_ARM_BOT, t.RWK_ARM_TOP
     laps = [(b, b + t.RWK_BEARER_W) for b in t.RWK_BEARER_XS]
     c = YN + SQ / 2
-    v = s.view(30, 250, 372, 160, k, 4318, 30, "VIEW A — SECTION ON THE ARM'S CL (looking along Yd): SOLID bar; half-laps BOTH long beams (notch rebalanced to the moment), then bolts to the upright", look="far")
+    v = s.view(30, 250, 372, 160, k, 4318, 30, "VIEW A — SECTION ON THE ARM'S CL (looking along Yd): SOLID bar; half-laps BOTH long beams (notch rebalanced to the moment), then bolts to the upright", look="far", shop="view A")
     v.cut(c, only=("arm-n", "beam", "cj-", "up-nf", "w8-n"))
     v.text((laps[0][1] + laps[1][0]) / 2, z0 + 12, f"{fmt_in(t.RWK_ARM_W)[:-2]}×{fmt_in(t.RWK_AH)} SOLID STEEL BAR", fs=8, bg=True)
     v.text(xu + SQ / 2, 226, "IBC FRONT UPRIGHT", fs=6.6, va="bottom", bg=True)
@@ -298,7 +298,7 @@ def sheet5():
     v.lead(laps[0][0] + t.RWK_BEARER_W / 2, z1, 62, 372, f"M5×{t.RWK_HL_SCREW_L} flat-head hold-down, from the TOP\n(×4 — 1 per lap; see detail), M5 tap in the arm")
     v.lead(xe - 2, 205, 286, 392, "CJ (bearing-type)\n2 bolts ABOVE arm →\nEND-PLATE detail", ha="right")
     # plan
-    p = s.view(30, 150, 372, 72, k, 4318, YN - 20, f"PLAN VIEW (top-down, cut at the lower CJ bolt): each notch is a FULL-WIDTH half-lap (beam width {fmt_stock(t.RWK_BEARER_W)})", look="top")
+    p = s.view(30, 150, 372, 72, k, 4318, YN - 20, f"PLAN VIEW (top-down, cut at the lower CJ bolt): each notch is a FULL-WIDTH half-lap (beam width {fmt_stock(t.RWK_BEARER_W)})", look="top", shop="plan")
     p.see(["arm-n", "cj-end-n", "w8-n"], past=t.RWK_J6_BOLT_ZS[0], lw=0.8, fasteners=False)
     p.cut(t.RWK_J6_BOLT_ZS[0], only=("cj-", "up-nf"))
     for (a, b), q in zip(laps, ("inner long beam\n(arm tip)", "outer long beam")):
@@ -314,7 +314,7 @@ def sheet5():
     p.lead(xu + SQ / 2, c - 6, 322, 143, f"2× M12×{t.IBC_CJ_BOLT_L} Gr.8.8 (both project here): flat washer\neach end, crush sleeve in the post, split + nut —\nZ's on the END-PLATE", va="top")
     p.dv(270, YN, YN + t.RWK_ARM_W, fmt_stock(t.RWK_ARM_W), lbl_bg=True)
     # end-plate, seen from the walkway
-    e = s.view(436, 256, 72, 162, k, c + 45, D.EP_Z0 - 8, "END-PLATE + REAR BACKING PLATE (×2)\n2× M12 ABOVE the arm", look="right")
+    e = s.view(436, 256, 72, 162, k, c + 45, D.EP_Z0 - 8, "END-PLATE + REAR BACKING PLATE (×2)\n2× M12 ABOVE the arm", look="right", shop="end plate")
     e.see(["cj-end-n"], fasteners=False)
     e.hidden("up-nf", "rail-bot-x-n", "cj-back-n")
     e.rect(c - t.RWK_ARM_W / 2, z0, t.RWK_ARM_W, z1 - z0, ec=C_OUT, lw=1.6, zorder=5)

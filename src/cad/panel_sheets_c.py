@@ -267,13 +267,13 @@ def sheet17():
 
 def sheet18():
     s = Sheet(18, "PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · ROOF BRACKET · PANEL EYE · NEAR-WALL ANCHOR · STAY EYE", "DETAILS A, B, C, F 1:2 · D, E 1:1.25")
-    s.MONO = True
+    s.HATCHED = True
     k, y = 1 / 2, 318
     # A, the floor mount plate
     s.title(112, 416, "DETAIL A — PIVOT FLOOR MOUNT PLATE (plan)")
     s.text(112, 414, f"{t.PIVOT_PLATE_W}×{fmt_num(t.PIVOT_PLATE_D)}mm × {fmt_stock(t.PIVOT_PLATE_T)} A36 · 1 REQ · bolts DOWN onto the left floor-anchor sub-plate", fs=6.2, ha="center", color=C_DIM)
     dx, dy, w2, d2 = t.PIVOT_PLATE_BOLT_DX, t.PIVOT_PLATE_BOLT_DY, t.PIVOT_PLATE_W / 2, t.PIVOT_PLATE_D / 2
-    v = s.view(62, y, 100, 82, k, PX - 100, PY - 80, hatch=False, look="top")
+    v = s.view(62, y, 100, 82, k, PX - 100, PY - 80, hatch=False, look="top", shop="detail A")
     v.cut(t.FLOOR_PLATE_T + t.PIVOT_PLATE_T / 2, ["pv-floor", "pv-post"], fasteners=False)
     v.rect(PX - 100, W, 200, 6, fc="white", hatch="xxx", lw=0.8)
     v.cl(PX - w2 - 8, PY, PX + w2 + 8, PY)
@@ -294,7 +294,7 @@ def sheet18():
     s.title(X + 38, 416, "DETAIL B — TRANSPORT-STAY EYE ON THE PANEL")
     s.text(X + 38, 414, "2 REQ · the Detail D eye · exterior face, near bay top + bottom beams", fs=6.2, ha="center", color=C_DIM)
     ye, ze = t.LT_STAY_PANEL_YD, t.LT_STAY_Z[0]
-    f = s.view(X, 370, 76, 27, k, ye + 76, ZS - 1.6, look="right")
+    f = s.view(X, 370, 76, 27, k, ye + 76, ZS - 1.6, look="right", shop="detail B face")
     s.text(X + 38, 407, "FACE VIEW (exterior, eye edge-on)", fs=6.4, ha="center", bold=True)
     f.see(["lf-beam-near-bot", "pe-bot", "w-pe-bot"], fasteners=False)
     f.cl(ye, ZS - 1, ye, ZS + R + 1)
@@ -302,7 +302,7 @@ def sheet18():
     f.dv(X - 4, ZS, ZS + R, fmt_stock(R), ref=ye + 70, right=False)
     lip = min((j.at for j in s.js if j.name == "Lip screw"), key=lambda q: q[1])
     f.dv(X + 80, ZS, ze, "1in (25.4mm)", ref=ye - 26, right=True)
-    b = s.view(X, 298, 76, 62, k, ye + 76, -104, look="deck")
+    b = s.view(X, 298, 76, 62, k, ye + 76, -104, look="deck", shop="detail B plan")
     s.text(X + 24, 363, "PLAN (transport, jaw pinned)", fs=6.4, ha="center", bold=True)
     b.cut(ze, ["lf-beam-near-bot", "pe-bot", "w-pe-bot"], fasteners=False)
     deg = -t.SWING_LOCK_DEG
@@ -327,7 +327,7 @@ def sheet18():
     s.title(X + 50, 416, "DETAIL C — NEAR-WALL ANCHOR PLATE")
     s.text(X + 50, 414, "150×150×½in (12.7mm) A36 · 4 REQ (inside + outside pair per stay)", fs=6.2, ha="center", color=C_DIM)
     ax_, za, hp, bo = t.LT_STAY_ANCHOR_X, t.LT_STAY_ANCHOR_Z[0], t.LT_STAY_PLATE_HW, t.LT_STAY_BOLT_OFF
-    c = s.view(X + 8, y, 82, 78, k, ax_ + 82, za - 78, hatch=False, look="near")
+    c = s.view(X + 8, y, 82, 78, k, ax_ + 82, za - 78, hatch=False, look="near", shop="detail C")
     c.cut(t.LT_STAY_PLATE_T / 2, ["st-in-bot"], fasteners=False)
     c.hidden("st-eye-bot")
     c.cl(ax_ + hp + 5, za, ax_ - hp - 5, za)
@@ -342,7 +342,7 @@ def sheet18():
     c.text(ax_ - 2, za - 16, f"4× {fmt_dia(t.LT_STAY_BOLT_HOLE_D)} THRU (M16)", fs=6, ha="center", bg=True)
     c.line([ax_ + 26, ax_ + 38], [za - 26, za - 38], color="#555555", lw=0.6)
     c.text(ax_, za + 32, "stay EYE weld (inside\nplate only, Detail D)", fs=6, ha="center", bg=True)
-    g = s.view(X + 112, y, 8, 78, k, -2, za - 78, look="left")
+    g = s.view(X + 112, y, 8, 78, k, -2, za - 78, look="left", shop="detail C edge")
     g.see(["st-in-bot"], fasteners=False)
     s.text(X + 116, y + 83, "EDGE", fs=6, ha="center", color=C_DIM)
     s.text(X + 116, y - 3, "½in (12.7mm)\nTHK", fs=6, ha="center")
@@ -351,7 +351,7 @@ def sheet18():
     s.title(140, y + 78, "DETAIL D — STAY EYE")
     s.text(140, y + 76, f"72×52mm × ⅜in (9.5mm) A36 plate · 4 REQ: 2 on the wall anchors (shown), 2 on the panel (Detail B)", fs=6.2, ha="center", color=C_DIM)
     T, L, pin, r = t.LT_STAY_PLATE_T, t.LT_STAY_EYE_L, t.LT_STAY_EYE_PIN, t.LT_STAY_EYE_W / 2
-    d = s.view(64, y, 74, 64, k, -3, ax_ + 40, look="aside")
+    d = s.view(64, y, 74, 64, k, -3, ax_ + 40, look="aside", shop="detail D")
     s.text(100, y + 69, "PLAN (on the eye)", fs=6.4, ha="center", bold=True)
     d.cut(za, ["st-in-bot", "st-eye-bot"], fasteners=False)
     for sg in (-1, 1):
@@ -368,7 +368,7 @@ def sheet18():
     d.lead(0, ax_ + 20, 56, y + 14, "inside plate\n(Detail C)", ha="right", color=C_DIM)
     d.lead(T + pin + 6, ax_ - 6, 160, y + 62, f"{fmt_dia(t.LT_STAY_EYE_HOLE)} THRU (5/8in jaw pin)")
     d.lead(T + L - 7, ax_ + 19, 160, y + 8, f"R{fmt_num(r)} tip")
-    e = s.view(208, y + 8, 74, 48, k, -3, za - 30, look="left")
+    e = s.view(208, y + 8, 74, 48, k, -3, za - 30, look="left", shop="detail D side")
     s.text(245, y + 69, "SIDE VIEW (pin vertical)", fs=6.4, ha="center", bold=True)
     e.cut(ax_ - 16, ["st-in-bot", "st-eye-bot", "w-st-bot"], fasteners=False)
     for q in (-1, 1):
@@ -411,12 +411,13 @@ def sheet18():
     q.lead(PY - 43, 2235, L, y + 12, f"POST, top at Z{c0}", ha="right")
     q.lead(2392, 2368, G, y + 86, "CONTAINER TOP SIDE RAIL\n(assumed 60 × 60 × 3mm RHS)", color=C_DIM)
     q.lead(e1 + 30, t.PIVOT_ROOF_BOLT_Z - 4, G, y + 68, "3× M10×50 Gr.8.8 + washer\ninto M10 RIVET NUT 95105A199,\nset in the rail's inner face")
+    s.LEAD_KEEP = {(18, "SHIM: M10"): "it stands beside the rail it packs, clear of the bracket"}
     q.lead(e1 + 2.5, t.PIVOT_ROOF_BOLT_Z - 9, G, y + 50, "SHIM: M10 flat washers over the\nnut flange, 2 nominal, to the\nmeasured gap")
     q.lead(e1 + 4, c1 + 2, G, y + 32, "5mm fillet both sides, full width", color=WELD)
     q.lead(2391, 2250, G, y + 18, "FAR WALL sheet (crest beyond)", color=C_DIM)
     q.dh(PY, W - 30, y + 8, "45mm", ref=2262, above=False, lbl_bg=True)
     s.text(100 + (PY - 2202) * k, y - 1, "swing axis", fs=6, color=C_CL, ha="center")
-    m = s.view(296, y, 84, 88, k, PX - 84, 2220, look="far")
+    m = s.view(296, y, 84, 88, k, PX - 84, 2220, look="far", shop="detail F elevation")
     s.text(338, y + 95, "ELEVATION facing the far wall (door end left)", fs=6.4, ha="center", bold=True)
     m.see(["pv-post", "pv-cap", "pv-ear", "ctx-rail", "w-ear"], fasteners=False)
     zb, wr = t.PIVOT_ROOF_BOLT_Z, t.PIVOT_ROOF_W / 2
@@ -431,7 +432,7 @@ def sheet18():
     m.dv(394, c1, t.PIVOT_ROOF_EAR_Z1, fmt_mm(t.PIVOT_ROOF_EAR_H), ref=PX + wr, right=True)
     m.lead(PX - 45, zb - 3, 290, y + 50, f"3× {fmt_dia(t.PIVOT_ROOF_BOLT_HOLE_D)}\n(M10)", ha="right")
     y0, y1 = t.PIVOT_ROOF_CAP_YD
-    n = s.view(430, y + 26, 72, 54, k, PX - 72, y0 - 6, hatch=False, look="top")
+    n = s.view(430, y + 26, 72, 54, k, PX - 72, y0 - 6, hatch=False, look="top", shop="detail F cap")
     s.text(466, y + 95, "PLAN OF THE CAP (far wall at top)", fs=6.4, ha="center", bold=True)
     n.cut((c0 + c1) / 2, ["pv-cap"], fasteners=False)
     n.hidden("pv-ear", "pv-post")
@@ -452,12 +453,12 @@ def sheet18():
 
 def sheet19():
     s = Sheet(19, "FIXED DOOR FRAME — CUT LIST + DRILLING", "ELEVATION 1:12 · PLAN SECTION 1:2 · SECTIONS 1:1.4")
-    s.MONO = True
+    s.HATCHED = True
     k, x, y0 = 1 / 12, 104, 176
     Y0, Y1, P0, P1, zb = t.DOOR_FRAME_YD0, t.DOOR_FRAME_YD1, t.HEADER_PLATE_Z0, t.HEADER_PLATE_Z1, t.HEADER_PLATE_BOLT_Z
     FW, OH = t.DOOR_FRAME_FACE, t.DOOR_OPENING_H
     s.title(x + 98, y0 + 240, "FIXED DOOR FRAME — INTERIOR ELEVATION (near wall Yd0 at LEFT)", fs=9.5)
-    v = s.view(x, y0, 200, 204, k, -20, -50, look="left")
+    v = s.view(x, y0, 200, 204, k, -20, -50, look="left", shop="elevation")
     v.see(["ctx-header", "ctx-post-near", "ctx-post-far", "ctx-cast"], fasteners=False, faint=True)
     v.see(["df-"], fasteners=False, zorder=3)
     for yb in t.HEADER_PLATE_BOLT_YDS:
@@ -528,7 +529,7 @@ def sheet19():
     G = X + 82
     p.text(tx + 34, t.HP_LATCH_YD + 8, "cam-latch pull,\n1 kN (assumed)", color="#C02020", fs=6.2)
     p.lead(tx + 6, 120, G, y + 107, "FIXED LEFT BOX + its 12mm ply,\nnotched 14 × 114mm over the tab")
-    p.lead(tx + 149, t.DOOR_TAB_T, G + 22, y + 92, "WALL TAB ¼ × 4in A36, 4mm fillet\non the room side, ends returned")
+    p.lead(tx + 149, t.DOOR_TAB_T, 500.63, 326.15, "WALL TAB ¼ × 4in A36, 4mm fillet\non the room side, ends returned", ha="right")
     bx = t.DOOR_TAB_BOLT_X
     p.lead(bx + 16 - 1.8 / k, -18, G + 32, y + 6, "CRUSH SLEEVE, cut to\nthe corrugation hollow")
     p.lead(bx + 50, -t.WALL_T - 4, G - 34, y - 3, "2× M12×70 countersunk per tab (91263A945),\n60mm apart (Z), heads flush outside, in\nsealant; plate 100 × 100 × 8mm")
@@ -540,7 +541,7 @@ def sheet19():
     X, y, k = 12, 312, 1 / 4
     s.title(X + 24, y + 62, "TOP CORNER (1:4)")
     s.text(X + 24, y + 60, "near side, from the room; the far one mirrors it", fs=6, ha="center", color=C_DIM)
-    c = s.view(X, y, 50, 30, k, -8, 2240, look="left")
+    c = s.view(X, y, 50, 30, k, -8, 2240, look="left", shop="top corner")
     c.see(["ctx-cast-near", "ctx-wall", "df-plate", "bn-", "se-cast-near"], skip=("ctx-wall-far", "bn-tie", "bn-tab", "bn-back"), fasteners=False)
     c.rect(t.HP_CAST_YD, zc, yn - t.HP_CAST_YD, 100, fc=C_OUT, ec="none", zorder=8)
     c.circle(ys[0], zb, t.LT_FRAME_ANCHOR_HEAD_S / 2, fill=True, fc="#3A3A42", lw=0.6, zorder=9)
@@ -550,7 +551,7 @@ def sheet19():
     c.lead(ys[0], zb, X + 53, y + 24, f"end bolt,\n{whole(ys[0] - Y0)} from\nplate's end", fs=6)
     c.lead(4, (zc + zf) / 2, 10, y - 18, f"3/8in closed-cell FOAM {t.HP_CAST_FOAM[0]} × {fmt_mm(t.HP_CAST_FOAM[1])},\nstuck under the casting from X{t.HP_CAST_FOAM_X0} (over\nthe plate's edge), pressed to {fmt_mm(zf - zc)}", color=D.SEAL, fs=6, relpos=(0.1, 1))
     c.lead(168, 2262, X + 53, y + 4, f"box + ply\ntop Z{fmt_num(zc)},\nas the far\npivot stile", fs=6)
-    s.text(10, y - 29, "CONFIRM AFTER MEASURING (checkpoint 2),\nthen cut", fs=6.4, color="#C02020", bold=True)
+    s.text(10, y - 29, "CONFIRM AFTER MEASURING (checkpoint 2),\nthen cut", fs=6.4, bold=True)
     X, y, k, hw = 14, 206, 1 / 3, t.side_wall_fold(t.HP_FOLD_FOAM_X + t.HP_FOLD_FOAM_T)
     s.title(X + 30, y + 42, "SIDE-WALL FOLD beside the box (1:3)")
     s.text(X + 30, y + 40, "plan; floor to the corner casting, both sides", fs=6, ha="center", color=C_DIM)
@@ -587,14 +588,14 @@ def sheet19():
 
 def sheet20():
     s = Sheet(20, "CORNER-ZONE SKINS — HDPE BOTH FACES · FLOATING EDGES IN BONDED U-CHANNEL · VERTICAL Al RIB", "ELEVATIONS 1:11 · SECTION 1:1.6 · DETAIL 2.5:1 · FITTING 1:22")
-    s.MONO = True
+    s.HATCHED = True
     k, y0 = 1 / 11, 170
     corners = (("NEAR", t.PANEL_CUT_YD, YJ + R, t.PANEL_FAN_BAND_Z, 66), ("FAR", t.HP_JAMB_YD_R, PY, ZS, 186))
     for (nm, a, b, zb, x), (_, by0, by1, z0, z1) in zip(corners, t.HP_CORNER_BAYS):
         w = (b - a) * k
         n = nm.lower()
         s.title(x + w / 2, y0 + 210, f"{nm} CORNER (Yd{fmt_num(a)}–{fmt_num(round(b))})\nEXTERIOR FACE", fs=8)
-        v = s.view(x, y0, w, 186, k, b, ZS - 14, look="right")
+        v = s.view(x, y0, w, 186, k, b, ZS - 14, look="right", shop=f"{nm} corner")
         v.see(["lf-", f"sk-{n}-ext", f"uc-{n}-ext", "fb-ply", "Rib rivet"], fasteners=False)
         yc = (by0 + by1) / 2
         lo, hi = K.bounds(s.by[f"rib-{n}-ext"].solid)
@@ -658,7 +659,7 @@ def sheet20():
         w = (PY - t.HP_JAMB_YD_R) * k
         over = slide * k if off else 0
         s.title(X + (w + over) / 2, y + 100, head, fs=8)
-        q = s.view(X, y, w + over, 96, k, t.HP_JAMB_YD_R - over / k, ZS - 14, look="left")
+        q = s.view(X, y, w + over, 96, k, t.HP_JAMB_YD_R - over / k, ZS - 14, look="left", shop="fitting 1 to 3" if off else "fitting 4 and 5")
         q.see(["lf-jamb-far", "lf-pivot", "lf-beam-far", "lf-top", "hb-", "uc-far-int-top", "uc-far-int-bot", "uc-far-int-far", "rib-far-int", *([] if off else ["uc-far-int-near", "Rib rivet"])],
               fasteners=False, solids=[(K.shift(s.by["sk-far-int"].solid, (0, -off, 0)), "#4A6C8A")])
         yc, zm = (by0 + by1) / 2, (z0 + z1) / 2

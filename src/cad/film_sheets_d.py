@@ -208,9 +208,10 @@ def f8():
     P, J = D.build((), rails=False, muslin=False)
     P2, J2 = D.build(("BL",), rails=False, muslin=False)
     s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief", "A 1:12 · B 1:1.4 · C + D 2:1 (mm)", P, J)
+    s.MONO, s.HATCHED = False, True
     x0, x1, z0, z1, F = t.FP_FRAME_X_L, t.FP_FRAME_X_R, t.FP_FRAME_Z0, t.FP_FRAME_Z1, ["frame-fr-bottom", "frame-fr-top", "frame-fr-left", "frame-fr-right"]
     k = 1 / 12
-    a = about(s, 60, 214, 380, 180, k, (x0 + x1) / 2, (z0 + z1) / 2, "A — FRAME FRONT ELEVATION, from the pinhole side  (1:12; fixed-size rigid rectangle)")
+    a = about(s, 60, 214, 380, 180, k, (x0 + x1) / 2, (z0 + z1) / 2, "A — FRAME FRONT ELEVATION, from the pinhole side  (1:12; fixed-size rigid rectangle)", shop="frame")
     a.see(F, fasteners=False)
     for j in J:
         a.cross(j.at[0], j.at[2], 14)
@@ -227,7 +228,7 @@ def f8():
     a.text((x0 + x1) / 2, (z0 + z1) / 2, f"Splice-free cut plan from 3× 16 ft lengths: 2 → horizontal edges\n({fmt_mm(t.FP_FRAME_W)} each) · 1 → both verticals ×2 ({fmt_mm(t.FP_FRAME_H)} each).\nNo mid-span splices — only the 4 corners join", ha="center", fs=7)
     m = t.FP_ANGLE_LEG
     s.show(P2, J2)
-    b = s.view(74, 92, 116, 104, 0.7, x0 - 15, z0 - 8)
+    b = s.view(74, 92, 116, 104, 0.7, x0 - 15, z0 - 8, shop="corner")
     s.title(206, 197, "B — WELDED CORNER (1:1.4, from the pinhole side)")
     b.see(["frame-fr-bottom", "frame-fr-left"], fasteners=False)
     b.line([x0, x0 + m], [z0, z0 + m], lw=2.4, zorder=9)
@@ -251,7 +252,7 @@ def f8():
     r.lead(D.PARK - t.FP_ANGLE_T - t.DIBOND_T, q[1] - 11, 506, 96, f"image side stays whole\n({t.DIBOND_T - t.FP_J5_RELIEF_DEPTH}mm left), under the\nmagnet strip")
     r.lead(D.PARK + 5, q[1], 506, 118, "J5 M6×10: gusset +\nframe leg (Sheet F7)")
     s.show(P, J)
-    g = s.view(300, 84, 150, 116, 2, D.PARK - 62, z1 - m - 4, look="left")
+    g = s.view(300, 84, 150, 116, 2, D.PARK - 62, z1 - m - 4, look="left", shop="member section")
     s.title(375, 208, "C — MEMBER SECTION + M4 TAP ROW (2:1, top member)")
     g.cut(x0 + xs[3], ["frame-fr-top"], fasteners=False)
     ty = D.PARK

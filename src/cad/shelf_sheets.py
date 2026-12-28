@@ -197,10 +197,10 @@ def datum(v, x, z, letter, dx, dz):
 def sheet4():
     parts, J = D.build()
     s = Sheet(4, f"BOARD FABRICATION — {fmt_mm(t.SHELF_T)} UV-PLY (cut + tee-nut drill)", "TOP VIEW 1:2 · SECTIONS 1:1", parts, J)
-    s.MONO = True
+    s.HATCHED = True
     k, x, y = 1 / 2, 70, 212
     x0, y0 = D.X0 - 10, D.PIN_Y - 6
-    v = s.view(x, y, 310, 125, k, x0, y0, "BOARD WITH ITS LIPS — TOP VIEW (1:2), bare holes", look="top")
+    v = s.view(x, y, 310, 125, k, x0, y0, "BOARD WITH ITS LIPS — TOP VIEW (1:2), bare holes", look="top", shop="top view")
     v.see(["board", "lip"], fasteners=False, mono=True)
     v.see(["lip"], fasteners=False)
     for j in J:

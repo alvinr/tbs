@@ -273,12 +273,12 @@ def sheet4():
 def sheet5():
     parts, J = D.assembly("cooler")
     s = Sheet(5, "COOLER-INLET LIGHT-TRAP BAFFLE BOX", "SECTION + FRONT VIEW 1:2.5 · DETAIL 1.5:1", parts, J)
-    s.MONO = True
+    s.HATCHED = True
     k, x, y = 1 / 2.5, 116, 74
     z0, z1, zi, xi = D.BZ0, D.BZ1, D.IN_Z, D.IN_X
     yb, d = t.EVAP_BOX_YD0, t.EVAP_BOX_D
     h = (D.BH + 180) * k
-    v = s.view(x, y, 116, h, k, -85, z0 - 90, None, look="left")
+    v = s.view(x, y, 116, h, k, -85, z0 - 90, None, look="left", shop="section A-A")
     s.title(x + 58, y + h + 20, "SECTION A–A — AT THE INLET CENTER (1:2.5)")
     v.cut(xi, skip=("coupling",), fasteners=False)
     pins(v, "Cooler box bolt")
@@ -307,7 +307,7 @@ def sheet5():
     v.line([0, 0], [z0 - 70, z1 + 70], color="#777777", lw=0.8, ls=(0, (6, 3)))
     v.lead(0, z0 + 20, L, y + 40, "inner flats, where the bars are welded", ha="right", color="#666666")
     x = 330
-    w = s.view(x, y, 146, h, k, D.BOX_X + 182.5, z0 - 90, None, look="near")
+    w = s.view(x, y, 146, h, k, D.BOX_X + 182.5, z0 - 90, None, look="near", shop="front")
     s.title(x + 73, y + h + 20, "FRONT VIEW — FROM THE ROOM (1:2.5)")
     w.see(skip=("c-wall", "c-bead", "coupling"))
     w.circle(xi, zi, D.STUB_R, ls=(0, (6, 3)), lw=0.9)

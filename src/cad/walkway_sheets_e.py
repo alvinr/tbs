@@ -27,7 +27,7 @@ def plate_face(s, x0, y0, k, n, wide, title, labels):
     hi, rw, crest, half = t.WALKWAY_BRACKET_UPPER_BOLT_Z, t.WALKWAY_REINF_W, t.CONTAINER_CORR_CREST, t.CONTAINER_CORR_PITCH / 2
     rz0, rz1 = t.WALKWAY_REINF_Z0, t.WALKWAY_REINF_Z0 + t.WALKWAY_REINF_H
     w = 360 * k
-    v = s.view(x0, y0, w, (rz1 + 6) * k, k, xb + 180, -3, look="near")
+    v = s.view(x0, y0, w, (rz1 + 6) * k, k, xb + 180, -3, look="near", shop="wide plate" if wide else "standard plate")
     X, Z = (lambda q: x0 + w / 2 + q * k), (lambda q: y0 + (q + 3) * k)               # q = mm to the right of the center line
     s.title(X(0), Z(rz1) + 24, title)
     for e in (-1, 1):
@@ -87,7 +87,7 @@ def sheet10():
     J = [j for j in J if not j.name.startswith(("Cleat", "Beam lock"))] + L
     s = Sheet(10, "Bracket + foot plates — wall-bracket plates, foot plates, top plates, gusset blanks, right-walkway wall cleat",
               "1:2.5 · ONE SCALE · PLATE FACES (−Yd) + FOOT PLATE PLAN", P, J)
-    s.MONO = True
+    s.HATCHED = True
     k, up, low = 1 / 2.5, 300, 158
     plate_face(s, 34, up, k, 7, False, "STANDARD BRACKET PLATE — FACE (−Yd)", ("", "", "\nON GUSSET CL"))
     plate_face(s, 232, up, k, wide_n, True, "WIDENED BRACKET PLATE — FACE (−Yd)", ("", "", "", ""))
@@ -101,7 +101,7 @@ def sheet10():
         pw, fw = t.left_wk_leg(leg)
         h = fw * k + 2
         qty = sum(t.left_wk_leg(q) == (pw, fw) for q in t.LEFT_WK_CANT_LEG_YDS)
-        v = about(s, 430, y, 78, h, k, D.FX0 + fl / 2, leg, None, "top")
+        v = about(s, 430, y, 78, h, k, D.FX0 + fl / 2, leg, None, "top", shop="foot plates")
         s.title(469, y + h + 9, f"FOOT PLATE, {name} (×{qty}) — PLAN")
         v.see([f"lc{n}-foot"], fasteners=False)
         v.rect(rx, leg - pw / 2, D.LP, pw, fc="none", ec="#555555", lw=0.9, ls=(0, (4, 3)), zorder=8)
@@ -122,7 +122,7 @@ def sheet10():
         leg = t.LEFT_WK_CANT_LEG_YDS[n - 1]
         a, b = K.bounds(next(p for p in P if p.key == f"lc{n}-cap").solid)
         qty = sum(t.left_wk_leg(q) == t.left_wk_leg(leg) for q in t.LEFT_WK_CANT_LEG_YDS)
-        g = s.view(x, low + 84, (b[1] - a[1]) * k, (b[0] - a[0]) * k, k, b[1], a[0], look="top-turned")
+        g = s.view(x, low + 84, (b[1] - a[1]) * k, (b[0] - a[0]) * k, k, b[1], a[0], look="top-turned", shop="top plates")
         g.see([f"lc{n}-cap"], fasteners=False)
         g.rect(a[1], a[0], b[1] - a[1], b[0] - a[0], fc="none", ec="#1A1A1A", lw=1.1, zorder=9)
         g.dh(a[1], b[1], low + 84 + (b[0] - a[0]) * k + 4, fmt_mm(round(b[1] - a[1], 1)), fs=6)
@@ -135,14 +135,14 @@ def sheet10():
     for i, (name, n, qty, sheet) in enumerate(blanks):
         key, gx = f"cn{n}-gusset", 30 + i * 50
         a, b = K.bounds(next(p for p in P if p.key == key).solid)
-        g = s.view(gx, low + 18, 26, 38, k, a[1] - 1, -2, look="left")
+        g = s.view(gx, low + 18, 26, 38, k, a[1] - 1, -2, look="left", shop="gusset blanks")
         g.see([key], fasteners=False)
         g.dv(gx - 4, a[2], b[2], fmt_mm(b[2] - a[2]), right=False, fs=6)
         g.dh(a[1], b[1], low + 18 + (b[2] + 2) * k + 4, fmt_mm(round(b[1] - a[1], 1)), fs=6)
         s.text(gx, low + 13, f"{name}\n{fmt_mm(b[0] - a[0])} plate · qty {qty}\nWW3 · {WW['WW3']}\n(both legs) — Sheet {sheet}", fs=6)
     # the floor legs' rib, as it stands: post at its right
     gx = 178
-    g = s.view(gx, low + 18, 50, 38, k, rx - D.RIB_L - 1, D.FOOT_TOP - 2, look="far")
+    g = s.view(gx, low + 18, 50, 38, k, rx - D.RIB_L - 1, D.FOOT_TOP - 2, look="far", shop="rib blank")
     g.see(["lc1-rib"], fasteners=False)
     g.dv(gx + 50, D.FOOT_TOP, D.FOOT_TOP + D.RIB_H, fmt_mm(D.RIB_H), ref=rx, fs=6)
     g.dv(gx - 4, D.FOOT_TOP, D.FOOT_TOP + D.RIB_TIP, fmt_mm(D.RIB_TIP), right=False, ref=rx - D.RIB_L, fs=6)
@@ -170,7 +170,7 @@ def sheet10():
     v.lead(33, t.RWK_ARM_TOP + t.WALKWAY_GRATE_T + 6, X(75), Z(188), "WF5 · grating clip screw (Sheet 9)", relpos=(0, 0.5), **c)
     v.dh(-D.WALL - T, -D.WALL, Z(zhi) + 4, fmt_in(T), fs=6)
     # wall cleat plate, from the room
-    v = about(s, 432, Z(zlo) - 2, 60, (zhi - zlo) * k + 4, k, D.CLEAT_X, (zlo + zhi) / 2, None, "near")
+    v = about(s, 432, Z(zlo) - 2, 60, (zhi - zlo) * k + 4, k, D.CLEAT_X, (zlo + zhi) / 2, None, "near", shop="cleat plate")
     s.title(462, low + 98, "WALL CLEAT PLATE — FACE (−Yd)")
     v.see(["rc-n-plate"], fasteners=False)
     v.hidden("rc-n-shelf")

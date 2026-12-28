@@ -20,6 +20,7 @@ GUIDE = "#1A1A1A"
 def f2():
     P, J = D.build(muslin=False)
     s = Sheet("F2", "Depth rail (3×1½in 6061-T6 U-channel) — cut list: 6 pieces + dowel, tapped + countersunk screw holes", "A 1:5 · N/F/K 1:1.5 · S 1.2:1 · L 1:1.05 (mm)", P, J)
+    s.MONO, s.HATCHED = False, True
     k, x = 1 / 5, 70
     s.title(x, 402, "A — CUT LIST  (1:5, near end at the left; right rails show the web face, left rails the open side; section = 795M51 catalog profile, no fab)", ha="left")
     csk = "BOTTOM flange, on its centerline, countersunk from INSIDE the channel (flush)"
@@ -28,7 +29,7 @@ def f2():
     for n, (tag, key, name, count, both) in enumerate((("BR", "rail", "BR — bottom-right rail", 1, 1), ("TR", "rail", "TR — top-right rail", 1, 1), ("TL", "removable", "BL/TL — left REMOVABLE", 2, 0), ("TL", "stub", "BL/TL — left STUB", 2, 0))):
         c, g, y = D.Corner(tag), f"{tag}-rl-{key}", 372 - 36 * n
         lo, hi = K.bounds(next(p.solid for p in P if p.key == g))
-        v = s.view(x, y, (hi[1] - lo[1]) * k + 4, 18, k, lo[1] - 10, c.zb - 5, look="left")
+        v = s.view(x, y, (hi[1] - lo[1]) * k + 4, 18, k, lo[1] - 10, c.zb - 5, look="left", shop=f"{tag} {key}")
         v.see([g], fasteners=False)
         s.text(12, y + 14, f"{name}\n{count} OFF", bold=True, fs=6.4)
         v.dh(lo[1], hi[1], y - 15 if both or key == "stub" else y - 3, f"CUT {fmt_mm(hi[1] - lo[1])}", ref=c.zb, above=False)
@@ -54,7 +55,7 @@ def f2():
     lo, hi = K.bounds(next(p.solid for p in P if p.key == "TL-rl-removable"))
     n0, cut, zb, zt = lo[1], hi[1], tl.zb, tl.zt
     # N: near end
-    v = s.view(40, y, 74, 66, k, n0 - 8, zb - 12, look="left")
+    v = s.view(40, y, 74, 66, k, n0 - 8, zb - 12, look="left", shop="detail N")
     s.title(77, y + 72, "DETAIL N — REMOVABLE near end")
     v.see(["TL-rl-removable"], fasteners=False)
     pins = [t.FP_CORNER_SEAT_PLATE_T + q for q in t.FP_LIFT_NEAR_PIN_YD]
@@ -70,7 +71,7 @@ def f2():
     v.lead(ty + 2.5, tz + 1, 122, y + 52, "M6×1 tapped THRU the web\n(thumb screw, as Detail F)")
     v.lead(pins[1] + r, zb + 2, 122, y + 22, f"Ø{2 * r:g}\nTHRU the BOTTOM flange, {fmt_mm(t.FP_LIFT_PIN_DX)}\ninboard of its centerline\n(near end only)")
     # F: cut end
-    v = s.view(200, y, 66, 66, k, cut - 85, zb - 12, look="left")
+    v = s.view(200, y, 66, 66, k, cut - 85, zb - 12, look="left", shop="detail F")
     s.title(233, y + 72, "DETAIL F — REMOVABLE cut end")
     v.see(["TL-rl-removable"], fasteners=False)
     fy = cut + t.FP_LIFT_THUMB_YD
@@ -79,7 +80,7 @@ def f2():
     v.dh(fy, cut, y - 1, fmt_mm(cut - fy), ref=zb, above=False)
     v.lead(fy + 2.5, zb + 2, 270, y + 44, f"M6×1 tapped THRU the BOTTOM\nflange (Ø5 drill), on its centerline —\nthe thumb screw comes up through the L\n(F10); no far dowel")
     # K: cope
-    v = s.view(372, y, 66, 66, k, n0 - 8, zb - 12, look="left")
+    v = s.view(372, y, 66, 66, k, n0 - 8, zb - 12, look="left", shop="detail K")
     s.title(420, y + 72, "DETAIL K — END COPE, top rails only")
     v.see(["TL-rl-removable"], fasteners=False)
     cope = t.FP_RAIL_COPE_YD - n0
@@ -93,7 +94,7 @@ def f2():
     g, by, bz = "TL-rl-stop", t.FP_RACK_STOP_YD, tl.zc + t.FP_RACK_STOP_ZC
     x0, x1 = tl.wi, tl.wi + t.FP_RACK_STOP_L
     s.title(12, y + 48, "DETAIL S — RACK-BACK STOP ×4", ha="left")
-    v = s.view(34, y + 22, 76, 22, k, x0 - 4, bz - 9)
+    v = s.view(34, y + 22, 76, 22, k, x0 - 4, bz - 9, shop="stop face")
     v.see([g], ["TL-rl-stop-face"], fasteners=False)
     for q in (-1, 1):
         tap(v, x0, bz + q * t.FP_RACK_STOP_SCREW_DZ, 3, t.FP_RACK_STOP_SCREW_TAP_D, t.FP_RACK_STOP_SCREW_DEPTH, dirx=1)
@@ -101,7 +102,7 @@ def f2():
     v.dv(110, bz - t.FP_RACK_STOP_H / 2, bz + t.FP_RACK_STOP_H / 2, fmt_mm(t.FP_RACK_STOP_H), ref=x1, right=True)
     v.dv(28, bz - t.FP_RACK_STOP_SCREW_DZ, bz + t.FP_RACK_STOP_SCREW_DZ, fmt_mm(2 * t.FP_RACK_STOP_SCREW_DZ), ref=x0)
     v.dv(20, bz - t.FP_RACK_STOP_H / 2, bz - t.FP_RACK_STOP_SCREW_DZ, fmt_mm(t.FP_RACK_STOP_H / 2 - t.FP_RACK_STOP_SCREW_DZ), ref=x0)
-    v = s.view(34, y - 8, 76, 28, k, x0 - 4, by - 3, look="top")
+    v = s.view(34, y - 8, 76, 28, k, x0 - 4, by - 3, look="top", shop="stop plan")
     v.see([g], fasteners=False)
     v.dv(110, by, by + t.XSLIDE_UHMW_T, fmt_mm(t.XSLIDE_UHMW_T), ref=x1, right=True)
     v.dv(122, by + t.XSLIDE_UHMW_T, by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T, fmt_in(t.FP_RACK_STOP_T), ref=x1, right=True)
@@ -133,11 +134,12 @@ def f2():
 def f3():
     P, J = D.build(("BL", "BR", "TR"), rails=False, muslin=False)
     s = Sheet("F3", "Acetal skate (4-wheel) — tapped Ø10 axles, carriage-plate hole coordinates, rail-brake seats + TR springs", "A 2:1 · B 1:1 · C 1.2:1 · G 1.2:1 (mm)", P, J)
+    s.MONO, s.HATCHED = False, True
     c, r = D.Corner("BR"), t.SKATE_AXLE_OD / 2
     s.title(20, 402, "A — SKATE AXLES  (Ø10 304 bar, turned; 2:1) AND ROLLERS", ha="left")
     for n, (key, name, z, L) in enumerate((("BR-sk-load0-axle", "LOAD", c.zc + t.SKATE_LOAD_Z, t.SKATE_AXLE_LEN), ("BR-sk-keep0-axle", "KEEPER", c.zc + t.SKATE_KEEPER_Z, t.SKATE_KEEPER_AXLE_LEN))):
         y = 356 - 48 * n
-        v = s.view(50, y, 110, 28, 2, c.pin - 5, z - 7)
+        v = s.view(50, y, 110, 28, 2, c.pin - 5, z - 7, shop=f"{name} axle")
         v.see([key], fasteners=False, mono=True)
         g0 = c.pin + L - t.SKATE_AXLE_END - 1.1
         s.text(12, y + 17, f"{name} axle ×8", bold=True, fs=6.4)
@@ -154,7 +156,7 @@ def f3():
             v.lead(c.pin + 6, z + 2.5, 40, y + 37, f"M6×1 tapped {t.SKATE_AXLE_TAP_DEPTH}mm deep (plate end)")
     for y, key, name, od, wide, up in ((356, "load0", "LOAD", t.SKATE_ROLLER_OD, t.SKATE_ROLLER_W, t.SKATE_LOAD_Z), (306, "keep0", "KEEPER", t.SKATE_KEEPER_OD, t.SKATE_KEEPER_W, t.SKATE_KEEPER_Z)):
         z = c.zc + up
-        v = s.view(212, y - 4, 28, 36, 1, c.cx - 14, z - 18)
+        v = s.view(212, y - 4, 28, 36, 1, c.cx - 14, z - 18, shop=f"{name} roller")
         s.text(226, y + 40, f"{name} roller ×8 (1:1)", bold=True, fs=6.4, ha="center")
         v.cut(c.py - t.SKATE_ROLLER_SP / 2, [f"BR-sk-{key}-roller"], fasteners=False)
         v.cl(c.cx - wide / 2 - 3, z, c.cx + wide / 2 + 3, z)
@@ -166,7 +168,7 @@ def f3():
     k, y, base = 1.2, 226, q.zt
     bx, by, low = q.brake_x, q.brake_y, q.zt - t.FP_BRAKE_SEAT_DROP
     stop = base + t.FP_TR_BRAKE_STACK_H + t.FP_TR_BRAKE_STUD
-    v = s.view(40, y, 66, 44, k, q.pin - 8, low - 3)
+    v = s.view(40, y, 66, 44, k, q.pin - 8, low - 3, shop="C1")
     s.title(12, y + 56, "C1 — TR SEAT + CUP  (section on the stud)", ha="left")
     v.cut(by, ["TR-sk-brake-seat", "TR-sk-brake-cup"], fasteners=False)
     v.line([q.pin - 8, q.pin + 46], [base] * 2, clip=False, zorder=8, **HID)
@@ -183,7 +185,7 @@ def f3():
     v.lead(bx + 2.5, stop - 2, 112, y + 46, "M6×1\ntapped thru")
     v.lead(bx + t.FP_TR_BRAKE_CUP_OD / 2 - 1, base + 3, 84, y - 22, f"cup bore Ø{t.FP_TR_BRAKE_CUP_BORE} +0.1/0 thru,\nfillet-welded under the ledge")
     w = t.FP_TR_BRAKE_SEAT_W / 2
-    v = s.view(136, y, 48, 44, k, by - 20, low - 3, look="left")
+    v = s.view(136, y, 48, 44, k, by - 20, low - 3, look="left", shop="C2")
     s.title(160, y + 56, "C2 — TR leg face")
     v.see(["TR-sk-brake-seat"], fasteners=False, mono=True)
     e, up = t.FP_BRAKE_SEAT_SCREW_END, t.FP_BRAKE_SEAT_SCREW_UP
@@ -195,7 +197,7 @@ def f3():
     # C3
     low, led = c.zt - t.FP_BRAKE_SEAT_DROP, c.zt + t.FP_RAIL_BRAKE_LEDGE_H
     lo, hi = K.bounds(next(p.solid for p in P if p.key == "BR-sk-brake-seat"))
-    v = s.view(196, y, 58, 44, k, c.pin - 5, low - 3)
+    v = s.view(196, y, 58, 44, k, c.pin - 5, low - 3, shop="C3 end")
     s.title(196, y + 56, "C3 — BL/BR TOGGLE SEAT", ha="left")
     v.see(["BR-sk-brake-seat"], fasteners=False, mono=True)
     for m in (-1, 1):
@@ -206,7 +208,7 @@ def f3():
     v.dh(c.pin, h0, y + 34, fmt_mm(h0 - c.pin), ref=led)
     v.dh(h0, h1, y + 34, fmt_mm(h1 - h0), ref=led)
     v.dv(194, low, led, fmt_mm(led - low), ref=c.pin)
-    v2 = s.view(196, y - 44, 58, 28, k, lo[1] - 5, low - 3, look="left")
+    v2 = s.view(196, y - 44, 58, 28, k, lo[1] - 5, low - 3, look="left", shop="C3 face")
     v2.see(["BR-sk-brake-seat"], fasteners=False, mono=True)
     v2.dv(192, low, low + up, fmt_mm(up), ref=(lo[1], lo[1] + e))
     v2.dh(lo[1], hi[1], y - 11, fmt_mm(hi[1] - lo[1]), ref=led)
@@ -219,7 +221,7 @@ def f3():
     chart(s, 40, 104, 140, 48)
     # B: carriage plate
     b, k, y = D.Corner("BL"), 1, 214
-    v = s.view(296, y, 100, 182, k, b.py - 50, b.ptop - t.CARRIAGE_PLATE_H - 6, look="left")
+    v = s.view(296, y, 100, 182, k, b.py - 50, b.ptop - t.CARRIAGE_PLATE_H - 6, look="left", shop="carriage plate")
     s.title(346, 412, "B — CARRIAGE PLATE  (¼in 6061-T6; datum = bottom-left, all dims to hole centers)")
     v.see(["BL-sk-plate"], fasteners=False, mono=True)
     x0, x1, z0, z1 = b.py - t.CARRIAGE_PLATE_W / 2, b.py + t.CARRIAGE_PLATE_W / 2, b.ptop - t.CARRIAGE_PLATE_H, b.ptop

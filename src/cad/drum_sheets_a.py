@@ -149,9 +149,9 @@ def sheet2(parts, js):
 
 def sheet3(parts, js):
     s = Sheet(3, "ROTATING DRUM SHELL — CUT SHEET (FLAT PATTERN)", "FLAT PATTERN 1:8 · DETAIL 4:1 · ALL DIMS IN mm", parts, js)
-    s.MONO = True
+    s.HATCHED = True
     w, gold = N.W_SHELL, "#B08020"
-    v = s.view(62, 118, 236, 244, 1 / 8, -944, ZB - 30, hatch=False)
+    v = s.view(62, 118, 236, 244, 1 / 8, -944, ZB - 30, hatch=False, shop="flat pattern")
     x0, x1, z0, z1 = flat(v, s.by["shell"].solid, D.OR, 0, "#EADFCB")
     for e in (x0, x1):
         v.line([e, e], [z0, z1], color=gold, lw=2.6)
@@ -358,13 +358,13 @@ def holes(v, key, js):
 
 def sheet6(parts, js):
     s = Sheet(6, "MACHINED COMPONENTS — END CAP + BEARING SEATS + STUB-SHAFT", "RINGS 1:2 · STUBS 3:4 · CAPS 1:7 · CIRCLIP 5:2 · ALL DIMS IN mm", parts, js)
-    s.MONO = True
+    s.HATCHED = True
     Q = t.LT_RING_BOLT_PCD
     for x, key, title, zc, n, L, fc in ((22, "ring-seat", "UPPER BEARING RING  (1:2)", t.LT_TOPRING_Z0 + 0.3, t.LT_FRAME_MOUNT_BOLT_TOP, t.LT_TOPRING_BOLT_L, D.AL),
                                        (168, "collar", "LOWER BEARING COLLAR  (1:2)", t.LT_COLLAR_Z0 + t.LT_COLLAR_H - 0.3, t.LT_FRAME_MOUNT_BOLT_BOT, t.LT_COLLAR_BOLT_L, D.ST)):
         p = s.by[key]
         od, thk = 240, K.bounds(p.solid)[1][2] - K.bounds(p.solid)[0][2]
-        v = s.view(x, 290, 122, 122, .5, -122, -122, hatch=False)
+        v = s.view(x, 290, 122, 122, .5, -122, -122, hatch=False, shop=key)
         s.title(x + 61, 421, title)
         v.level((K.bounds(p.solid)[0][2] + K.bounds(p.solid)[1][2]) / 2, only=(key,), fasteners=False)
         if key == "ring-seat":
@@ -378,12 +378,12 @@ def sheet6(parts, js):
         s.text(x + 61, 287, f"{n}× M{t.LT_SEAT_BOLT_D}×{L} FLAT HEAD on {fmt_dia(Q)} PCD\n{N.SEAT_CSK} in the drum-side face", ha="center", fs=6.4)
         lo = K.bounds(p.solid)[0][2]
         if key == "ring-seat":
-            q = s.view(x, 240, 122, 29, .5, -122, lo - 3)
+            q = s.view(x, 240, 122, 29, .5, -122, lo - 3, shop=f"{key} section")
             q.cut(90, only=(key, "plate-top"))
             q.lead(-t.LT_BRG_OD / 2 - 1, t.LT_BRG_STANDOFF + H + t.LT_BRG_W + 2, x + 38, 235, "LOCATED seat: shoulder (drum end)\n+ ring groove (beam end) — spec in notes", fs=6)
             txt = (f"6061-T6 Al · {fmt_dia(t.LT_BRG_OD)} H7 seat + {fmt_dia(t.LT_TOPRING_SHOULDER_D)} shoulder + DIN 472\ngroove — LOCATED · HARD-ANODIZED (Type III) · {r1(thk)} tall")
         else:
-            q = s.view(x, 240, 122, 26, .5, -122, B0 - 2)
+            q = s.view(x, 240, 122, 26, .5, -122, B0 - 2, shop=f"{key} section")
             q.cut(90, only=("collar", "plate-bot"))
             q.dv(x + 142, B0, B0 + t.LT_BRG_PLATE_T, fmt_stock(t.LT_BRG_PLATE_T), right=True, ref=120, perpendicular=True, fs=6)
             q.dh(-120, 120, 236, f"{fmt_dia(t.LT_BRG_PLATE_OD)} MOUNT PLATE", above=False, ref=B0)
@@ -393,7 +393,7 @@ def sheet6(parts, js):
         q.dh(-t.LT_BRG_OD / 2, t.LT_BRG_OD / 2, 254, f"{fmt_dia(t.LT_BRG_OD)} BORE", lbl_bg=True)
         s.text(x + 61, 225, f"{txt}\nM{t.LT_SEAT_BOLT_D}×{L} → tapped M{t.LT_SEAT_BOLT_D} in the {fmt_stock(t.LT_BRG_PLATE_T)} mount plate:\n{fmt_mm(round(L - thk, 2))} of thread, tip stays inside the plate", ha="center", fs=6.2)
     for x, key, title, z in ((318, "cap-top", "END CAP — TOP  (1:7, outer face)", H - TT + 1), (440, "cap-bot", "END CAP — BOTTOM  (1:7, drum face)", ZB + 1)):
-        v = s.view(x - 4, 292, 114, 114, 1 / 7, -399, -399, hatch=False)
+        v = s.view(x - 4, 292, 114, 114, 1 / 7, -399, -399, hatch=False, shop=key)
         s.title(x + 52, 421, title, fs=8)
         v.level(z, only=(key,), fasteners=False)
         holes(v, key, js)
@@ -414,7 +414,7 @@ def sheet6(parts, js):
            f"(→ stub end face) + M16×1.5 lock hole, 90° off the opening centerline · BOTH: Ø11 CSK (outer face) for the stile screw\nat R{r1(D.IR - t.LT_HANDLE_STILE_W / 2)} · {fmt_stock(TT)} 6061-T6 Al · "
            f"{D.RIM_RIVETS}× {fmt_dia(t.LT_RIVET_HOLE)} rim-rivet holes at R{r1(D.CR - t.LT_RIM_LEG / 2)}, {D.RIM_RIVETS // 2} per\nrim-angle segment @ {r1(D.RIM_SEG_L / (D.RIM_RIVETS / 2))} on the heel (none at the stile)", ha="center", fs=6.4)
     # stubs: section above, end view below
-    u = s.view(345, 190, 92, 57, .75, -61, H - TT - 4.4)
+    u = s.view(345, 190, 92, 57, .75, -61, H - TT - 4.4, shop="stub-top section")
     s.title(391, 252, "UPPER STUB-SHAFT + FLANGE  (3:4)", fs=8)
     u.cut(90, only=("stub-top", "cap-top", "retainer"))
     u.cl(0, H - 8, 0, H + 52)
@@ -424,7 +424,7 @@ def sheet6(parts, js):
     u.dh(-58, 58, 186, f"{fmt_dia(t.LT_STUB_FLANGE_OD)} FLANGE", above=False, ref=H)
     u.lead(-B - .4, H + FT + .4, 318, 205, f"R{fmt_num(t.LT_STUB_FILLET_R)} FILLET\n(< bearing\nr1,2 {fmt_num(t.LT_BRG_CHAMFER_R)})", fs=6)
     u.lead(4, H + 34, 447, 243, f"M10 × {fmt_mm(t.LT_RETAINER_TAP_D)} FULL THREAD, Ø{fmt_num(t.LT_RETAINER_TAP_DRILL)} drill\n(beam end, UPPER shaft) — M10×{t.LT_RETAINER_SCREW_L}\nretainer screw reaches {fmt_mm(t.LT_RETAINER_SCREW_REACH)}", fs=6.2)
-    w = s.view(467, 187, 62, 42, .75, -41, K.bounds(s.by["stub-bot"].solid)[0][2] - 3)
+    w = s.view(467, 187, 62, 42, .75, -41, K.bounds(s.by["stub-bot"].solid)[0][2] - 3, shop="stub-bot section")
     w.cut(90, only=("stub-bot", "cap-bot"))
     lb = K.bounds(s.by["stub-bot"].solid)
     w.cl(0, lb[0][2] - 6, 0, lb[1][2] + 6)
@@ -432,7 +432,7 @@ def sheet6(parts, js):
     w.dh(-15, 15, 229, f"{fmt_dia(t.LT_LSTUB_SPIGOT_D)} × {fmt_mm(t.LT_LSTUB_SPIGOT_L)}", fs=6)
     s.text(498, 183, f"LOWER STUB  (3:4) — plain {fmt_dia(2 * B)} h6\n{N.LSTUB_BOLTS} tapped, {fmt_dia(t.LT_LSTUB_PCD)} PCD", ha="center", fs=6.4)
     s.move(dy=-6)
-    v = s.view(355, 118, 62, 62, .5, -62, -62, hatch=False)
+    v = s.view(355, 118, 62, 62, .5, -62, -62, hatch=False, shop="stub-top face")
     v.level(H + 7, only=("stub-top",), fasteners=False)
     v.circle(0, 0, B, fill=True, fc="#9BA0A8")
     holes(v, "stub-top", [j for j in js if j.name.startswith("Cap →")])
@@ -449,7 +449,7 @@ def sheet6(parts, js):
     c.line([B, B], [b0 - 20, b0 + 14], color=C_CL, lw=0.7, ls="--", zorder=9)
     g = t.LT_CIRCLIP_GROOVE_W
     c.dv(465, b0 - g, b0, f"{g}mm\n(DIN 471)", ref=36, fs=6)
-    c.lead(41, b0 - 1.2, 448, 62, "DIN 471 EXTERNAL CIRCLIP (McMaster 90154A895) —\nseated in the Ø72 × 2.65 shaft groove, projecting past the\nØ75 OD to retain the bearing inner race", fs=6)
+    c.lead(41, b0 - 1.2, 536.77, 106.11, "DIN 471 EXTERNAL CIRCLIP (McMaster 90154A895) —\nseated in the Ø72 × 2.65 shaft groove, projecting past the\nØ75 OD to retain the bearing inner race", fs=6)
     c.lead(B + 6, b0 + 5, 533, 128, "BEARING INNER\nRACE (end face\nbutts the circlip)", fs=6, color=C_DIM)
     c.lead(27, b0 - 12, 440, 90, f"SHAFT {fmt_dia(2 * B)} h6\n(groove Ø72)", fs=6, color=C_DIM)
     s.move()

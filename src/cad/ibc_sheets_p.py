@@ -54,7 +54,7 @@ def face(s, key, x, y, look, scale=1, pad=6, also=(), **k):
     fig.remove()
     w, h = (b - a) * scale, (d - c) * scale
     x0 = a - pad / scale if v.sx > 0 else b + pad / scale
-    v = s.view(x - pad, y - pad, w + 2 * pad, h + 2 * pad, scale, x0, c - pad / scale, look=look)
+    v = s.view(x - pad, y - pad, w + 2 * pad, h + 2 * pad, scale, x0, c - pad / scale, look=look, shop=None if s.MONO else f"{key} {look}")
     v.see([key, *also], fasteners=False, mono=True, lw=1.3)
     return v, (a, b, c, d)
 
@@ -129,6 +129,7 @@ def sheet1():
 def sheet2():
     P, J = parts()
     s = Sheet(2, "PLATE FABRICATION SCHEDULE — ANGLE BRACKETS", "1:1 — verify vs the 100 mm scale bar; dims in mm", P, J)
+    s.MONO, s.HATCHED = False, True
     top = 392
     fpL = cl.CLEAT_FP_LEN_C
     plate(s, 30, top, 4, "BAR-END L-CLEAT (BC-C)", f"A36 {fmt_in(D.LT)} plate L · leg {fmt_mm(t.IBC_BC_CLEAT_LEN)} + front plate {fmt_mm(fpL)} · ×{count('bc-leg')}")
@@ -166,7 +167,7 @@ def sheet2():
     plate(s, 340, top, 5, "REAR-PANEL TAB", f"{ANGLE} · {fmt_mm(cl.REAR_BRK_H)} long · ×{count('rpb')}")
     s.text(340, 378, f"1× {fmt_dia(t.SMS14_CLR_D)} (#14) — RP1 screw into the rear panel; {fmt_mm(D.RP1_DOWN)} from the\ntab top, centered on the leg; {ANGLE} stock", fs=6.8)
     x, y = BX + A.EQT, YN + SQ
-    e = s.view(362, 296, 42, 42, 1, x - 8, y - 8, "END SECTION", look="top")
+    e = s.view(362, 296, 42, 42, 1, x - 8, y - 8, "END SECTION", look="top", shop="plate 5 end")
     e.cut(zc + 15, only=("rpb-n-2",), fasteners=False)
     e.dh(x, x + LEG, 294, fmt_in(LEG), ref=y, above=False)
     e.dv(358, y, y + LEG, fmt_in(LEG), ref=x)
@@ -183,7 +184,7 @@ def sheet2():
            f"screw leg: 2× ¼in flat-head thread-cutting (SP2, drilled in place)", fs=6.8)
     x, y, z = D.SP_X, YN - t.STEEL_ANGLE_T, D.SP_Z
     h = cl.SIDE_BRK_H
-    e = s.view(262, 132, 42, 42, 1, x - 8, y - 8, "END SECTION", look="top")
+    e = s.view(262, 132, 42, 42, 1, x - 8, y - 8, "END SECTION", look="top", shop="plate 6 end")
     e.cut(z + h / 2 - 3, only=("sp-angle",), fasteners=False)
     e.dh(x, x + SIDE_LEG, 130, fmt_in(SIDE_LEG), ref=y, above=False)
     e.dv(258, y, y + SIDE_LEG, fmt_in(SIDE_LEG), ref=x)
@@ -211,12 +212,13 @@ def sheet2():
 def sheet3():
     P, J = parts()
     s = Sheet(3, "PLATE FABRICATION SCHEDULE — WALL L-CLEAT, SUB-PLATE, RIBBON BEAM, END-WALL D-RING PLATES", "1:1 — verify vs the 100 mm scale bar (sub-plate 1:2, anchor section 1.5:1); dims in mm", P, J)
+    s.MONO, s.HATCHED = False, True
     top = 398
     z3 = D.bar_z(3)
     plate(s, 30, top, 7, "WALL-END L-CLEAT (BC-W)", f"A36 {fmt_in(D.LT)} plate L · {fmt_mm(cl.CLEAT_LEN_W)} long · ×{count('wh-fp')}")
     s.text(30, 384, f"{t.IBC_BC_SCREW_N}× Ø{cl.SCREW_CLR:g} (BC-W) — #12-14 self-drillers through the front plate into\nthe bar's front wall only; the L starts at the {fmt_in(cl.HANGER_T)} inside plate's face,\nfillet-welded to it (W5, PLATE 3)", fs=6.8)
     y = t.C_WID - D.HT
-    e = s.view(44, 278, 50, 76, 1, D.BAR_X - D.LT - 8, z3 - D.LT - 8, "END SECTION")
+    e = s.view(44, 278, 50, 76, 1, D.BAR_X - D.LT - 8, z3 - D.LT - 8, "END SECTION", shop="plate 7 end")
     e.cut(y - cl.CLEAT_LEN_W + 5, only=("wh-leg-f-3", "wh-fp-f-3"), fasteners=False)
     e.dh(D.BAR_X - D.LT, D.BAR_X + D.BAR_D, 280, fmt_mm(D.LT + D.BAR_D), ref=z3 - D.LT, above=False)
     e.dv(42, z3 - D.LT, z3 + D.BAR_H, fmt_mm(UP), ref=D.BAR_X - D.LT)

@@ -131,6 +131,7 @@ class Sheet:
     TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
     NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension stands inside a shorter one}
     MONO = False                                        # True: a shop drawing, white parts and black lines
+    HATCHED = False                                     # True: cut parts in color keep the black and white hatching, each unlike its neighbor's, for a black and white print
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
 
     def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
@@ -697,6 +698,8 @@ class View:
         mono = self.mono
         if mono and hatched:
             h = "xxxxxxxx" if weld else self._own_hatch(p)
+        elif hatched and not weld and self.s.HATCHED:
+            h = self._own_hatch(p)
         self.add(PathPatch(path_of(loops), fc="white" if mono else color or p.color, ec=WELD if weld and not mono else C_OUT, lw=lw, hatch=h, zorder=zorder))
         if breaks:
             self.breaks(loops, zorder)

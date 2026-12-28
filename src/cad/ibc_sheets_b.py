@@ -74,10 +74,10 @@ def sheet6():
 def sheet8():
     P, J = parts(boards=True)
     s = Sheet(8, "FABRICATION DETAILS — LASH RINGS + PANEL BRACKETS", "A 1.3:1, bar face 1:4 · B 1.3:1 · C 1.25:1 · D 1.6:1", P, J)
-    s.MONO = True
+    s.HATCHED = True
     y1, y2 = t.IBC_LASH_RING_YDS[:2]
     n_ring, L = len(t.IBC_LASH_RING_YDS), t.STEEL_ANGLE_LEG
-    a = s.view(72, 238, 84, 160, 1.3, 4632, 1440, f"DETAIL A — LASH RINGS\n(2/bar, top tier, ×{n_ring}, W4) — END SECTION", look="far")
+    a = s.view(72, 238, 84, 160, 1.3, 4632, 1440, f"DETAIL A — LASH RINGS\n(2/bar, top tier, ×{n_ring}, W4) — END SECTION", look="far", shop="detail A")
     a.cut(y1 + 0.01, only=("bar-n-3", "lash-clip-1", "w4-1"), beyond=False)
     a.see(["lash-ring-1"], zorder=5)
     a.text(D.BAR_X + D.BAR_D + 1, Z3 + D.BAR_H + 7, "+X (tote) →", fs=6.2, color=C_DIM, ha="right")
@@ -85,14 +85,14 @@ def sheet8():
     a.lead(D.BAR_X - 1.5, D.LASH_Z + t.LT_STAY_RING_BASE_W / 2 + 1, 16, 372, f"base FILLET {t.IBC_WELD_LEG['W4']}mm\nALL-AROUND to the\nbar FRONT face\n(W4)", va="top")
     a.dh(D.BAR_X - t.LT_STAY_RING_BASE_H, D.BAR_X, 384, fmt_stock(t.LT_STAY_RING_BASE_H), ref=D.LASH_Z + 12)
     a.lead(D.LEG_X, 1462, 16, 262, "ring hangs down\nuntil a strap\npulls it up")
-    f = s.view(20, 128, 285, 50, 1 / 4, 1128, 1420, "NEAR BAR — FRONT FACE (1:4; on the top tier's LOWER bar only, far bar = mirror)", look="right")
+    f = s.view(20, 128, 285, 50, 1 / 4, 1128, 1420, "NEAR BAR — FRONT FACE (1:4; on the top tier's LOWER bar only, far bar = mirror)", look="right", shop="near bar")
     f.see(["bar-n-3", "lash-ring-1", "lash-ring-2", "lash-clip-1", "lash-clip-2", "bc-fp-n-3", "bc-pk-n-3", "bc-leg-n-3", "up-nf", "wh-plate-n-3", "wh-fp-n-3", "wh-leg-n-3"])
     for p, q in ((D.HT, y1), (y1, y2), (y2, YN)):
         f.dh(q, p, 122, fmt_mm(q - p), ref=1500, above=False)
     s.text(20, 113, "Screw + bolt holes: bar ends, cleats and upright on Sheet 4; hanger plate on Plate Schedule Sheet 1,\nside-panel bracket on Plate Schedule Sheet 2.", fs=6.4, color=C_DIM)
     f.text(D.HT + 4, 1566, "inside plate", fs=6.2, color=C_DIM, ha="right", va="bottom")
     f.text(YN - 3, 1566, "upright face", fs=6.2, color=C_DIM, ha="left", va="bottom")
-    b = s.view(182, 238, 160, 160, 1.3, y1 + 61.5, 1440, "DETAIL B — LASHING RING, W4 (1.3:1)", look="right")
+    b = s.view(182, 238, 160, 160, 1.3, y1 + 61.5, 1440, "DETAIL B — LASHING RING, W4 (1.3:1)", look="right", shop="detail B")
     b.see(["bar-n-3", "lash-ring-1", "lash-clip-1", "w4-1"])
     b.text(y1 + 40, Z3 + 44, N.BAR_STOCK, fs=6.2, ha="left", va="center")
     b.dv(176, Z3, Z3 + D.BAR_H, fmt_stock(D.BAR_H), ref=y1 + 61)
@@ -110,9 +110,9 @@ def sheet8():
     c.text(BX + 16, y - 9, "BACK\nUPRIGHT", fs=6.2)
     c.text(5122, 1175, "corridor ← −X  ·  +X → sealed end", fs=6.2, color=C_DIM)
     c.dh(A.SHIRT_X + e, BX, 288, f"{fmt_mm(BX - A.SHIRT_X - e)}\n(2 PLY)", ref=y, above=False)
-    c.lead(BX + e + t.STEEL_ANGLE_T + 4, y + L / 2, 494, 378, f"RP1: #14 × ¾in\nrounded head, from\nthe sealed-end side:\nupstand ({fmt_dia(t.SMS14_CLR_D)}) →\nrear panel", va="top")
+    c.lead(BX + e + t.STEEL_ANGLE_T + 4, y + L / 2, 501.65, 330.25, f"RP1: #14 × ¾in\nrounded head, from\nthe sealed-end side:\nupstand ({fmt_dia(t.SMS14_CLR_D)}) →\nrear panel", va="top")
     c.lead(BX + e + L - 2, y + 1, 490, 250, f"ONE 1×1×3/16in\nANGLE: leg on the\nupright face toward\nthe sealed end,\nfillet both\nedges (RP2/W7);\nply edge {fmt_mm(t.W7_PLY_CHAMFER)} × 45°", va="bottom")
-    c.lead(A.SHIRT_X + 1, y + A.SHIRT_SCREW_YD, 372, 272, f"RP3 (×{A.SHIRT_SCREW_N}): #8 × 1-1/4in,\nabove + below this cut: shirt →\nblock and rear panel → block", va="top")
+    c.lead(A.SHIRT_X + 1, y + A.SHIRT_SCREW_YD, 388.62, 334.29, f"RP3 (×{A.SHIRT_SCREW_N}): #8 × 1-1/4in,\nabove + below this cut: shirt →\nblock and rear panel → block", ha="right", va="top")
     d = s.view(352, 118, 180, 100, 1.6, 4668, 1035, f"DETAIL D — SIDE-PANEL PIPE-RUN L-BRACKET (SP1/SP2, ×{cl.geometry()['n_side_brk']}) — PLAN\nside-wall boards carry PIPE runs, NOT pumps", look="top")
     d.cut(D.SP_Z + 0.01, only=("up-nf", "sp-"), pull=cl.SIDE_BRK_H / 4 + 1)
     d.text(FX + 25, YN + 28, "SIDE\nPOST", fs=6.6)

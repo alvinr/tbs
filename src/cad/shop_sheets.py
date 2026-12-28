@@ -1,23 +1,46 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""shop_sheets.py — which 2D sheets are black and white. A sheet a shop makes a part or a weldment from is; a sheet that shows how parts fit together
-(section, arrangement, elevation) is in color; a mixed sheet goes view by view. Every sheet stands in one of the three groups, or `sheets.py` faults it.
+"""shop_sheets.py — which 2D sheets are black and white. The test, view by view: a view or a section of one part or one weldment to be made, with its
+dimensions, is black and white; a section that cuts through two or more parts to show how they fit (bolts, screws, sleeves, seals, mating parts) is in
+color, hatched, so it still reads in a black and white print. A sheet of shop views only is in SHOP, one with none in COLOR, one with both in MIXED with
+its black and white views named. A section that does both, with a part's own cutting dimensions on it, stays black and white. Every sheet stands in one
+of the three groups, or `sheets.py` faults it.
 """
 
 SHOP = """
-pinhole-disc-holder-sheet1 pinhole-disc-holder-sheet2 pinhole-disc-holder-sheet3 pinhole-disc-holder-sheet4 pinhole-disc-holder-sheet5
-film-plane-f2 film-plane-f3 film-plane-f4 film-plane-f5 film-plane-f6 film-plane-f7 film-plane-f8 film-plane-f9 film-plane-f10 film-plane-f11 film-plane-f12
-shelf-sheet4 shelf-sheet5
-lighttrap-sheet2 lighttrap-sheet3 lighttrap-sheet6
-hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9 hingepanel-sheet11 hingepanel-sheet18 hingepanel-sheet19 hingepanel-sheet20
-walkway-sheet9 walkway-sheet10 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
-spray-bar-sheet10 spray-bar-sheet11 spray-bar-sheet12 spray-bar-sheet13 spray-bar-sheet14
-ibc-frame-sheet5 ibc-frame-sheet6 ibc-frame-sheet8 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-plate-schedule-sheet2 ibc-plate-schedule-sheet3
+pinhole-disc-holder-sheet2 pinhole-disc-holder-sheet5
+film-plane-f4 film-plane-f5 film-plane-f6 film-plane-f7 film-plane-f9 film-plane-f10 film-plane-f11 film-plane-f12
+shelf-sheet5
+lighttrap-sheet2
+hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9
+walkway-sheet9 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
+spray-bar-sheet10 spray-bar-sheet12 spray-bar-sheet13
+ibc-frame-sheet6 ibc-frame-sheet9 ibc-plate-schedule-sheet1
 electrical-sheet13 electrical-sheet14
-ventilation-sheet4 ventilation-sheet5 ventilation-sheet6
+ventilation-sheet4 ventilation-sheet6
 """.split()
 
 MIXED = {                                                   # sheet: its black and white views, by the name in s.view(shop=…)
+    "film-plane-f2": {"BR rail", "TR rail", "TL removable", "TL stub", "detail N", "detail F", "detail K", "stop face", "stop plan"},
+    "film-plane-f3": {"LOAD axle", "KEEPER axle", "LOAD roller", "KEEPER roller", "C1", "C2", "C3 end", "C3 face", "carriage plate"},
+    "film-plane-f8": {"frame", "corner", "member section"},
+    "shelf-sheet4": {"top view"},
+    "lighttrap-sheet3": {"flat pattern"},
+    "lighttrap-sheet6": {"ring-seat", "ring-seat section", "collar", "collar section", "cap-top", "cap-bot", "stub-top section", "stub-top face",
+                         "stub-bot section"},
+    "hingepanel-sheet11": {"board", "nut pocket"},
+    "hingepanel-sheet18": {"detail A", "detail B face", "detail B plan", "detail C", "detail C edge", "detail D", "detail D side", "detail F elevation",
+                           "detail F cap"},
+    "hingepanel-sheet19": {"elevation", "top corner"},
+    "hingepanel-sheet20": {"NEAR corner", "FAR corner", "fitting 1 to 3", "fitting 4 and 5"},
+    "walkway-sheet10": {"standard plate", "wide plate", "foot plates", "top plates", "gusset blanks", "rib blank", "cleat plate"},
+    "spray-bar-sheet11": {"plan", "section A-A"},
+    "spray-bar-sheet14": {"arm tube", "arm tube end", "slit", "adapter"},
+    "ibc-frame-sheet5": {"view A", "plan", "end plate"},
+    "ibc-frame-sheet8": {"detail A", "near bar", "detail B"},
+    "ibc-plate-schedule-sheet2": {"bc-fp-n-3 right", "plate 5 end", "rpb-n-2 left", "plate 6 end", "sp-angle far", "sp-angle left"},
+    "ibc-plate-schedule-sheet3": {"plate 7 end", "wh-fp-f-3 right", "ribbon top", "ribbon far", "sub top", "dr-plate-1 right", "dr-back-1 right"},
+    "ventilation-sheet5": {"section A-A", "front"},
     "lighttrap-sheet4": {"developed rim"},
     "lighttrap-sheet8": {"elevation", "plan", "frame member", "mount plate"},
     "hingepanel-sheet14": {"elevation", "bracket and welds", "end plate"},
@@ -30,6 +53,7 @@ MIXED = {                                                   # sheet: its black a
 
 COLOR = """
 image-coverage
+pinhole-disc-holder-sheet1 pinhole-disc-holder-sheet3 pinhole-disc-holder-sheet4
 film-plane-e1 film-plane-e2 film-plane-e3 film-plane-e5 film-plane-e6 film-plane-e7 film-plane-e8 film-plane-e9 film-plane-muslin-magnet-layout
 shelf-sheet1 shelf-sheet2 shelf-sheet3
 lighttrap-sheet1 lighttrap-sheet5 lighttrap-sheet7 lighttrap-sheet9 lighttrap-sheet10 lighttrap-sheet11 lighttrap-sheet12 lighttrap-sheet13

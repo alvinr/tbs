@@ -214,9 +214,10 @@ def sheet11():
     f, k = 15, 1 / 15
     gut = [j for j in js if abs(j.at[1] - T.YDS[0]) < 1]
     s = Fab(11, "PROCESSING-TRAY PAN", "FABRICATION — 16 ga 316/304 SS, 3-PANEL (2 BOLTED LAPS)", "PLAN = FLAT PATTERN 1:15 · SECTIONS 1:15, HEIGHTS FULL SIZE (×15) · DETAIL B 1:1", [*blanks], bj)
+    s.MONO, s.HATCHED = False, True
     base, xl, xr = T.YN - T.RIM, T.XL, T.XR
     x, y = 72, 228
-    v = s.view(x, y, 310, 156, k, xl - T.RIM - 45, base - 20, None, look="top")
+    v = s.view(x, y, 310, 156, k, xl - T.RIM - 45, base - 20, None, look="top", shop="plan")
     s.title(x + 155, y + 192, "PLAN — FLAT PATTERN, PANELS LAID UP (looking down · X across · Yd up · near rim at the bottom · 1:15)")
     v.see(["panel"], fasteners=False)
     for q in bj:
@@ -286,7 +287,7 @@ def sheet11():
     gz, ez = T.gutter(T.WX, 0), T.floor(T.WX, T.YG)
     sec = tall([p for p in pan if p.key.startswith(("panel", "shim"))], z=f)
     x, y = 392, 306
-    a = s.view(x, y, 150, 86, k, T.YN - 25, z(-4), None, look="left")
+    a = s.view(x, y, 150, 86, k, T.YN - 25, z(-4), None, look="left", shop="section A-A")
     s.title(x + 72, y + 106, "SECTION A-A — Yd × Z AT THE PICKUP\n(container X2386 · Yd 1:15, Z ×15)")
     a.s = Only(s, sec)
     a.see(["shim-slope-2"], fasteners=False, faint=True)
@@ -517,11 +518,12 @@ def sheet14():
     parts = D.arm_head(o, u, (0.0, 0.0, 1.0))
     lone = [P.Part("lone-tube", "", D.arm_tube(o, u, (0.0, 0.0, 1.0)), "6061", "", P.AL), P.Part("lone-adapter", "", D.adapter(o, u), "6061", "", "#C9D2DE")]
     s = Fab(14, "SPRAY ARM", "FABRICATION — ARM TUBE (CUT + SLIT) · TURNED ARM ADAPTER", "A 1:1 · B, C, D 2:1 — ALL DIMS IN mm", [*parts, *lone], [])
+    s.MONO, s.HATCHED = False, True
     r, L, sl, sw = t.SPRAY_ARM_TUBE_OD / 2, t.SPRAY_ARM_TUBE_L, t.SPRAY_ARM_SLIT_L, t.SPRAY_ARM_SLIT_W
     x, y = 40, 296
-    a = s.view(x, y, 200, 34, 1, 6, -17, None, look="right")
+    a = s.view(x, y, 200, 34, 1, 6, -17, None, look="right", shop="arm tube")
     a.see(["lone-tube"], fasteners=False)
-    b = s.view(x + 214, y, 110, 34, 1, -(L - 104), -17, None, look="right")
+    b = s.view(x + 214, y, 110, 34, 1, -(L - 104), -17, None, look="right", shop="arm tube end")
     b.see(["lone-tube"], fasteners=False)
     s.title(x + 162, y + 52, "A  ARM TUBE ×1 — ELEVATION (1:1, broken; slit end left)")
     broken(a, -194, -r - 3, r + 3)
@@ -537,7 +539,7 @@ def sheet14():
     s.text(x + 162, y - 20, "6061-T6 1in OD × 0.065in wall (spray-arm-tube, 4 ft stick, 9056K756) · bore Ø22.1 nominal — measure it, the adapter spigot is turned to it", fs=6.4, ha="center")
 
     x, y, k = 430, 288, 2
-    c = s.view(x, y, 60, 60, k, -15, -15, "B  TUBE SECTION AT THE SLIT (2:1)", look="far")
+    c = s.view(x, y, 60, 60, k, -15, -15, "B  TUBE SECTION AT THE SLIT (2:1)", look="far", shop="slit")
     c.cut(-10, ["lone-tube"], fasteners=False)
     c.cl(-17, 0, 17, 0)
     c.cl(0, -17, 0, 17)
@@ -548,7 +550,7 @@ def sheet14():
     x, y = 70, 130
     bl, spl, tap = t.SPRAY_ARM_ADAPTER_BODY_L, t.SPRAY_ARM_ADAPTER_SPIGOT_L, t.SPRAY_ARM_TAP_L
     k = 3
-    d = s.view(x, y, 46 * k, 30 * k, k, 3, -15, None, look="right")
+    d = s.view(x, y, 46 * k, 30 * k, k, 3, -15, None, look="right", shop="adapter")
     s.title(x + 69, y + 112, "C  ARM ADAPTER ×1 — SECTION (3:1; turned 6061-T6, anodized)")
     d.cut(0, ["lone-adapter"], fasteners=False)
     d.cl(3, 0, -44, 0)
@@ -576,7 +578,7 @@ def sheet14():
     g.dh(-D.S_ADP, -t.SPRAY_ARM_STUD_TIP, y + 90, f"{fmt_mm(t.SPRAY_ARM_STUD_ENGAGE)} STUD IN", ref=(12, 3))
     g.lead(-D.S_NUT - 2.5, -7, x + 40, y + 10, "M10 JAM NUT (5mm)", ha="right")
     g.lead(-8, 3, x + 12, y + 84, "igus M10 BALL STUD\n(16mm thread)", ha="right")
-    g.lead(-D.S_SH - 0.6, -12, x + 134, y - 5, "ARM TUBE butts the shoulder;\nslit over the spigot")
+    g.lead(-D.S_SH - 0.6, -12, 420.37, 139.2, "ARM TUBE butts the shoulder;\nslit over the spigot", ha="right")
     s.notes(["SPRAY ARM — FABRICATION NOTES:", "1. TUBE: cut 640mm from the 4 ft stick (the rest is a spare arm), square and deburr both ends; saw the 30mm slit on the axis at the bottom end.",
              "2. ADAPTER: turn the spigot 0.05–0.15mm under the measured bore (slip fit); tap M10×1.5 14mm full thread; anodize (Type II clear).",
              "3. ASSEMBLE: jam nut on the stud, adapter on (11mm of thread), lock the nut; tube over the spigot to the shoulder; clamp collar (spray-arm-collar) over the slit, centered on the spigot."])

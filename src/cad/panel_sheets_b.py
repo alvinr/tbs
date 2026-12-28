@@ -193,13 +193,13 @@ def sheet10():
 
 def sheet11():
     s = Sheet(11, "FAN-B SWINGING MOUNT PANEL — FABRICATION · louvre opening, pockets, tee-nuts + frame-tab holes", "DRAWN TO SCALE 1:3 · SECTIONS 1:1")
-    s.MONO = True
+    s.HATCHED = True
     s.title(279, 418, "FAN-B SWINGING MOUNT PANEL — FABRICATION", fs=10.5)
     s.text(279, 415, "18mm exterior ply, bare · set into the near corner bay · swings with the leaf · stock + cut nesting → Plywood Cut Sheets", fs=7, ha="center", color=C_DIM)
     k, bw, bh = 1 / 3, t.FAN_B_BAND_W_CUT, t.FAN_B_BAND_H_CUT
     a, c, y0, zt = t.FAN_B_BAND_YC - bw / 2, t.FAN_B_BAND_YC + bw / 2, 78, t.PANEL_FAN_BAND_Z
     z0, yc, zc = zt - bh, t.FAN_B_YD, t.FAN_B_H
-    v = s.view(140, y0, (bw + 20) * k, (bh + 20) * k, k, c + 10, z0 - 10, look="right")
+    v = s.view(140, y0, (bw + 20) * k, (bh + 20) * k, k, c + 10, z0 - 10, look="right", shop="board")
     v.see(["fb-ply", "fb-tee"], fasteners=False)
     v.hidden("fb-cleat")
     v.rect(yc - t.FAN_B_ADAPT_W / 2, zc - t.FAN_B_ADAPT_H / 2, t.FAN_B_ADAPT_W, t.FAN_B_ADAPT_H, fc="none", ec=C_DIM, ls=(0, (6, 3)), zorder=9)
@@ -244,7 +244,7 @@ def sheet11():
     # sections through one of each hole
     for x, z, u, title, tips in ((420, zc, yc - t.LOUVRE_STUD_PX / 2, "NUT POCKET (1:1)", ((4, 7, "Ø14 pocket"), (15, 3.6, "Ø7.2 thru"))), (420, q[1], t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, "TEE-NUT HOLE (1:1)", ((0.6, 9, "tee-nut flange, exterior"), (12, 4, "M8 barrel in the Ø10 hole")))):
         y = 250 if z == zc else 170
-        w = s.view(x, y, 44, 50, 1, -12, u - 25, title, look="top")
+        w = s.view(x, y, 44, 50, 1, -12, u - 25, title, look="top", shop="nut pocket" if title.startswith("NUT") else None)
         w.cut(z, ["fb-ply", "fb-tee"], fasteners=False)
         w.dh(0, t.PANEL_FAN_PLY_T, y - 2, fmt_mm(t.PANEL_FAN_PLY_T), ref=u - 24, above=False)
         for i, (px, dy, q_) in enumerate(tips):

@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- - **Assembly sections in color on the shop sheets:** 18 sheets, 26 views. A section that shows how parts fit is in color with its hatching; views of one part or one weldment stay black and white. `src/cad/shop_sheets.py` holds the test and names every black and white view.
 - **Two pipe unions with no job left are off the parts list** with their four adapters (decision 139), −$13: every pump and the filters come off at a hose.
 - **Tray strainer comes out without a screw** (decision 140): a snap clip, Spears CLIC-005, in place of the screwed clip beside the suction pipe's top elbow, open side up on a plywood ledge. Water system Sheet 4 Detail D, report §2.3, manual, a build checkpoint, +$4.
 - **Solar positive wires are drawn red** in the 3D definitions and on every electrical sheet; they were green, the color of the ground wires. The cable itself is black, marked at each end with red heat-shrink, as the parts list already says.

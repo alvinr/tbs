@@ -443,7 +443,10 @@ def sheet6():
             gz = [c[2] for c in grip]
             for p, q in zip([ZC, *gz], gz):
                 v.dv(v.x + (gz and grip[0][1] - a) * k + 14, p, q, r1(q - p), ref=grip[0][1], right=False, perpendicular=q - p < 100, fs=5.8)
-            v.dh(l, grip[0][1], v.y + (sum(gz) / 4 - ZC + 20) * k, "", ref=(gz[1], gz[2]))
+            v.dh(l, grip[0][1], v.y + (sum(gz) / 4 - ZC + 20) * k, r1(grip[0][1] - l), ref=(gz[1], gz[2]), shift=7)
+            for c, r in K.holes(s.by[key].solid, 0):
+                if r > 5:                                  # Ø13 at 1:12: the hidden-line view loses it
+                    v.circle(c[1], c[2], r, fc="white", ec=C_OUT, lw=0.8, zorder=9)
             v.lead(grip[0][1], gz[2], x - 10, y + 128, f"4× {fmt_dia(round(2 * K.holes(s.by[key].solid, 0)[[c for c, _ in K.holes(s.by[key].solid, 0)].index(grip[0])][1], 1))}, pull-handle\nbolts, {r1(grip[0][1] - l)} in", fs=6, ha="right")
             s.text(x + 47, y - 13, f"2× {len(zs)} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)} into the jambs · {t.HP_FACE_SKIN_TOP_RIVET_N} @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} into the cage's back rail", fs=6, ha="center", color="#7A5A20")
     c0, c1 = t.LT_CAGE_BOT, t.LT_CAGE_TOP
@@ -512,7 +515,7 @@ def sheet6():
         if q == "near":
             a, b, up = t.HP_SLOT_STRIP_NOTCH
             v.dh(a, p0, 111, fmt_mm(round(a - p0, 1)), ref=zb, above=False)
-            v.lead(b, zb + up / 2, x + (p1 - b) * k - 12, 93, f"notch {fmt_mm(b - a)} × {fmt_mm(up)}\n(transport eye)", fs=5.8, ha="right", va="top")
+            v.lead(b - 10, zb + up, x + (p1 - b + 22) * k, 93, f"notch {fmt_mm(b - a)} × {fmt_mm(up)}\n(transport eye)", fs=5.8, ha="center", va="top", relpos=(0.5, 1))
         s.text(mid, 131, f"SLOT STRIP, {q.upper()}", fs=7, bold=True, ha="center")
         s.text(mid, 127, f"{len(sta)} a row @ {fmt_mm(round(sta[1] - sta[0], 1))}, {1 if q == 'center' else 2} row{'' if q == 'center' else 's'}", fs=5.8, ha="center", color="#7A5A20")
         x += (p1 - p0 + 24) * k + 20

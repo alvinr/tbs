@@ -4,14 +4,18 @@
 
     python hole_check.py [system ...] [--jobs 6]          # exit 1 when a hole's center has no dimension across or up
 
-Every round hole of every part that a fab sheet shows in outline, inside the view, whichever way the hole runs. Each of its center's two coordinates has to be
+Every round hole of every part that a fab sheet shows in outline or cuts through the hole's axis, inside the view, whichever way the hole
+runs; and every circle drawn on a flat pattern, a view that shows no part of the 3D model. Each of its center's two coordinates has to be
 the end of a dimension in some view of that part on that sheet, or lie on a center line drawn there, or be one of a row: whole steps of a
 dimension that runs from hole to hole. A chain counts only when it starts from something that is not a hole (an edge, a center line). Holes
 that a note or another view locates are in ELSEWHERE with the reason. A sheet that sends the reader to another one is in POINT: its holes
-pass only when it names that sheet and that sheet locates a hole on the same line, or its mirror image across the container.
+pass only when it names that sheet and that sheet locates a hole on the same line, or its mirror image across the container. A hole
+seen only in section also passes when another sheet of the set locates it, and one on a flat pattern when it is of an even bolt circle whose
+diameter the sheet writes.
 """
 import argparse
 import importlib
+import math
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -20,7 +24,7 @@ import container_all  # noqa: F401 — first: it sets the path to the constants
 import kernel as K
 import sheet as S
 import sheets
-from tbs_constants import C_WID
+from tbs_constants import C_OUT, C_WID
 
 FAB = {
     "disc": ["holder-sheet2.", "holder-sheet5."], "film": ["plane-f"], "shelf": ["sheet4.", "sheet5."],
@@ -49,13 +53,15 @@ POINT = {                                                 # {sheet: {the sheet i
     "hingepanel-sheet20.png": {"hingepanel-sheet11.png": "(Sheet 11)"},
     "ibc-plate-schedule-sheet1.png": {"ibc-plate-schedule-sheet3.png": "PLATE 7 (Sheet 3)"},
 }
+ONLY = ", in section only"
 NEAR = 0.25                                               # mm of paper
 
 
 def check(job):
     system, png = job
-    seen, lines, views, cuts = [], [], [], {}
-    see, cut, cl = S.View.see, S.View.cut, S.View.cl
+    seen, sliced, lines, views, cuts, rounds = [], [], [], [], {}, []
+    see, cut, cl, circle, line = S.View.see, S.View.cut, S.View.cl, S.View.circle, S.View.line
+    strokes = {}
 
     def noted(v, only=None, skip=(), *a, **k):
         seen.extend(v._picked(only, skip))
@@ -65,14 +71,40 @@ def check(job):
     def opened(v, at, only=None, skip=(), *a, **k):
         views.append((v, {p.key for p in v._picked(only, skip)}))
         cuts[id(views[-1][1])] = at
+        sliced.extend(v._picked(only, skip))
         return cut(v, at, only, skip, *a, **k)
 
     def ruled(v, *a):
         lines.append((v, a))
         return cl(v, *a)
-    S.View.see, S.View.cut, S.View.cl = noted, opened, ruled
+
+    def ringed(v, x, z, r, **k):
+        if not k.get("ls") and k.get("fc", "white") in ("white", "none", C_OUT):       # dashed: a circle for reference; colored: a part
+            rounds.append((v, round(x, 2), round(z, 2), r))
+        return circle(v, x, z, r, **k)
+
+    def stroked(v, xs, zs, *a, **k):
+        if len(xs) == 2 and 0 < abs(xs[1] - xs[0]) < 20 and abs(abs(xs[1] - xs[0]) - abs(zs[1] - zs[0])) < 0.01:
+            at = (v, round(sum(xs) / 2, 2), round(sum(zs) / 2, 2), abs(xs[1] - xs[0]) / 2)
+            strokes[at] = strokes.get(at, 0) + 1
+            if strokes[at] == 2:                           # an x marks a hole
+                rounds.append(at)
+        return line(v, xs, zs, *a, **k)
+    S.View.see, S.View.cut, S.View.cl, S.View.circle, S.View.line = noted, opened, ruled, ringed, stroked
     S.Sheet.SHORTEN = False
-    s = importlib.import_module(system + "_sheets").SHEETS[png]()
+    sheets_ = importlib.import_module(system + "_sheets").SHEETS
+    if system == "drum":                                   # its own section, by the angle round the drum; at 0 it is the X-Z plane
+        import drum_draw
+        turned = drum_draw.View.cut
+
+        def swung(v, az, only=None, skip=(), *a, **k):
+            if az % 180 == 0:
+                views.append((v, {p.key for p in v._picked(only, skip)}))
+                cuts[id(views[-1][1])] = 0
+                sliced.extend(v._picked(only, skip))
+            return turned(v, az, only, skip, *a, **k)
+        drum_draw.View.cut = swung
+    s = sheets_[png]()
 
     at_holes = {}                                                # (part key, axis): the centers of its holes there
     known = {}
@@ -81,17 +113,15 @@ def check(job):
         """Along one axis of a part: what its dimensions fix, starting from anything that is not a hole, and the dimensions from hole to hole."""
         if (key, axis) not in known:
             spans, fixed = [], set()
-            for v, keys in views:
-                for w, i, n in (("h", 0, 0), ("v", 2, 1)):
-                    if key not in keys or v.look[i] != axis:
-                        continue
-                    o, sg, z = (v.x, v.sx, v.x0) if w == "h" else (v.y, v.sz, v.z0)
-                    for d in s.dims:
-                        if d[0][:2] == (id(v), w):
-                            a, b = (z + (e - o) / v.k / sg for e in d[1:3])
-                            m = int(q[1]) if (q := re.match(r"(\d+)× [\d.]+mm", d[4])) else 1          # "4× 150mm = 600mm": one step of the row
-                            spans += [(a, a + (b - a) / m, NEAR / v.k), (a, b, NEAR / v.k)]
-                    fixed |= {(a[n], NEAR / v.k) for u, a in lines if u is v and abs(a[n] - a[n + 2]) < 0.01}
+            frames = [(key, *axis)] if isinstance(key, S.View) else [(v, w, n) for v, keys in views for w, i, n in (("h", 0, 0), ("v", 2, 1)) if key in keys and v.look[i] == axis]
+            for v, w, n in frames:
+                o, sg, z = (v.x, v.sx, v.x0) if w == "h" else (v.y, v.sz, v.z0)
+                for d in s.dims:
+                    if d[0][:2] == (id(v), w):
+                        a, b = (z + (e - o) / v.k / sg for e in d[1:3])
+                        m = int(q[1]) if (q := re.match(r"(\d+)× [\d.]+mm", d[4])) else 1          # "4× 150mm = 600mm": one step of the row
+                        spans += [(a, a + (b - a) / m, NEAR / v.k), (a, b, NEAR / v.k)]
+                fixed |= {(a[n], NEAR / v.k) for u, a in lines if u is v and abs(a[n] - a[n + 2]) < 0.01}
             hole = lambda q, tol: any(abs(q - c) < tol for c in at_holes[key, axis])
             fixed |= {(e, tol) for a, b, tol in spans for e in (a, b) if not hole(e, tol)}
             hops = [(a, b, tol) for a, b, tol in spans if hole(a, tol) and hole(b, tol)]
@@ -115,23 +145,53 @@ def check(job):
                     return True
         return False
 
+    def on_its_axis(p, n, c):
+        """The bore of a sleeve or a turned part."""
+        lo, hi = K.bounds(p.solid)
+        a, b = (k for k in range(3) if k != n)
+        return abs(hi[a] - lo[a] - hi[b] + lo[b]) < 0.3 and all(abs(c[k] - (lo[k] + hi[k]) / 2) < 0.1 for k in (a, b)) and p.key not in outlined
     out, held = set(), set()
-    for p in seen:
+    outlined = {p.key for p in seen}
+    for p in [*sliced, *seen]:
         if p.make not in ("bought", "context"):
             got = [(n, c) for n in range(3) for c, _ in K.holes(p.solid, n)]
             at_holes.update({(p.key, k): {round(c[k], 2) for n, c in got if k != n} for k in range(3)})
-    for p in {p.key: p for p in seen if p.make not in ("bought", "context")}.values():
+    for p in {p.key: p for p in [*sliced, *seen] if p.make not in ("bought", "context")}.values():
         for n in range(3):
             for c, r in K.holes(p.solid, n):
-                if not in_a_window(p.key, n, c):
+                if not in_a_window(p.key, n, c) or on_its_axis(p, n, c):
                     continue
                 line = (n, *(round(q, 1) for k, q in enumerate(c) if k != n))
                 lost = [k for k in range(3) if k != n and not located(p.key, k, c[k])]
                 if not lost or any(png.startswith(w) and re.search(q, p.key) and (d is None or abs(2 * r - d) < 0.05) for w, q, d in ELSEWHERE):
                     held.add(line)
                 else:
-                    out.add((line, p.key, p.name, round(2 * r, 2), tuple(round(q, 1) if k != n else "XYZ"[n] for k, q in enumerate(c)), " and ".join("XYZ"[k] for k in lost)))
-    return png, sorted(out, key=str), held, " ".join(sheets.words(s.fig)).replace("\n", " ")
+                    out.add((line, p.key, p.name + ("" if p.key in outlined else ONLY), round(2 * r, 2), tuple(round(q, 1) if k != n else "XYZ"[n] for k, q in enumerate(c)), " and ".join("XYZ"[k] for k in lost)))
+    said = " ".join(sheets.words(s.fig)).replace("\n", " ")
+
+    def on_circle(x, z, like):
+        """One of a set evenly spaced on a bolt circle about the view's origin, or alone at a radius, that the sheet writes; one stands on an axis."""
+        d = math.hypot(x, z)
+        if d < 1:
+            return False
+        ring = sorted(math.degrees(math.atan2(b, a)) % 360 for a, b in like if abs(math.hypot(a, b) - d) < 0.05)
+        steps = [round((b - a) % 360, 1) for a, b in zip(ring, ring[1:] + ring[:1])]
+        words = [f"R{q}mm" for q in (f"{d:.1f}", f"{d:.0f}")] if len(ring) == 1 else [f"Ø{q} PCD" for q in (f"{2 * d:.1f}", f"{2 * d:.0f}")]
+        return max(steps) - min(steps) < 0.2 and any(min(a % 90, 90 - a % 90) < 0.1 for a in ring) and any(q in said for q in words)
+    shown = {id(v) for v, _ in views}
+    flat = {}
+    for v, x, z, r in rounds:
+        if id(v) not in shown:
+            flat.setdefault(id(v), (v, []))[1].append((x, z, r))
+    for i, (v, got) in enumerate(flat.values(), 1):
+        at_holes.update({(v, ("h", 0)): {q[0] for q in got}, (v, ("v", 1)): {q[1] for q in got}})
+        for x, z, r in got:
+            if on_circle(x, z, [q[:2] for q in got if q[2] == r]):
+                continue
+            lost = [w for w, n, q in (("h", 0, x), ("v", 1, z)) if not located(v, (w, n), q)]
+            if lost:
+                out.add(((png, i, x, z), f"flat {i}", "hole mark on a flat pattern", round(2 * r, 2), (x, z), " and ".join({"h": "across", "v": "up"}[w] for w in lost)))
+    return png, sorted(out, key=str), held, said
 
 
 def main():
@@ -140,14 +200,16 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
     jobs = [(q, p) for q in a.systems or FAB for p in importlib.import_module(q + "_sheets").SHEETS if any(w in p for w in FAB[q])]
-    bad = 0
+    bad, system_of = 0, {p: q for q, p in jobs}
     flip = lambda y: round(C_WID - y, 1)
     across = lambda q: (0, flip(q[1]), q[2]) if q[0] == 0 else (2, q[1], flip(q[2])) if q[0] == 2 else q
     with ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as pool:
         got = {png: q for png, *q in pool.map(check, jobs)}
         for png, (lost, _, said) in got.items():
             there = {q for to, words in POINT.get(png, {}).items() if to in got and words in said for q in got[to][1]}
-            lost = [q[1:] for q in lost if not {q[0], across(q[0])} & there]
+            lost = [q for q in lost if not {q[0], across(q[0])} & there]
+            made = {h for other in got if system_of[other] == system_of[png] for h in got[other][1]}
+            lost = [q[1:] for q in lost if not (q[2].endswith(ONLY) and {q[0], across(q[0])} & made)]        # cut on a detail: another sheet of the set makes the part
             bad += len(lost)
             print(f"{png}: {len(lost)} holes not located" if lost else f"{png}: ok")
             by = {}

@@ -681,7 +681,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Wall-frame adapter plate stock — A36 plate 1/4 × 10 × 10in](https://www.metalsupermarkets.com/) (a36-plate-0.25x10x10) | 1 ea | Steel service center | optics | pinhole-wall | $72 |
 | Wall-frame adapter — cut Ø240, tap 4× M6, weld to the wall crests | 1 lot | Local fab | optics | pinhole-wall | $20–$40 |
 | Wall-hanger exterior backing plates — A36 flat bar 5/16 × 2-1/2in, 6 ft (8 × 205mm) | 1 6 ft bar | Steel service center | ibc-frame | right | $30–$50 |
-| Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
+| Wall-hanger inside plate — 3/16in steel plate, 60 × 205.8mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
 | **steel-structural subtotal** | | | | | **$7,685–$9,327** |

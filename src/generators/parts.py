@@ -41,6 +41,7 @@ import os
 import re
 from dataclasses import dataclass
 
+import ibc_frame_cutlist as _cut  # the wall hanger's plate sizes
 import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still owns
 from tbs_constants import PROC_TRAY_LAP_DROP, PROC_TRAY_LAP_DIP, PROC_TRAY_LAP_CLIMB, PROC_TRAY_SHIM_THICK_L, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_SEAMS_X, PROC_TRAY_X_L
 from tbs_constants import SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, SPRAY_JET_HOLE_D
@@ -82,6 +83,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 
 # ── The part record ──────────────────────────────────────────────────────────
+_WH_LONG = f"{_cut.geometry()['wh_plate_h']:.1f}mm"
+_WH_BACK = f"{_cut.k.IBC_WH_BACKING_T / 25.4 * 16:g}/16 × {_cut.k.IBC_WH_BACKING_W / 25.4:g}in ({_cut.k.IBC_WH_BACKING_W:g}mm) flat bar × {_WH_LONG}"
+
+
 @dataclass(frozen=True)
 class Part:
     key: str # stable identity — the SAME physical part shares one key across systems,
@@ -677,8 +682,8 @@ PARTS: list[Part] = [
          "ibc-frame", 2, "20 ft stick", 178.80, 178.80, "Online Metals", "Metal Supermarkets", part_no="10125", url="https://www.onlinemetals.com/en/buy/carbon-steel/1-x-2-x-0-12-carbon-steel-rectangle-tube-a500-a513-hot-rolled/pid/10125", note="2026-12-22: Metal Supermarkets → Online Metals #10125, $178.80 per 240in, LA pickup (was $283.29) (−209). 2026-12-22: 2 × ¾ → 2 × 1 × 0.120in, the size Metal Supermarkets and Grainger stock: mounted 1/4in proud of the uprights on packers (ibcf-bar-packer) so its back face stays 0.95mm off the tote; same 2 sticks. 2026-12-22: 24 ft → 20 ft (240in) sticks, Metal Supermarkets' longest; still 2 (5 + 3 bars). 2026-12-21: re-priced at the door frame's 2 × 1 retail $/ft pending the bulk tube quote (was est. $30–45 per stick)", dims="ORDER: A500 rect. tube 2 × 1 × 0.120in, 2 × 240in sticks. CUT: 8 × 41in (1041mm) (5 on one stick, 3 on the other)", spec="The 8 front retaining bars (2 per tote face, 1,041mm each; cut list §3.9: 8.33 m → 2 × 20 ft sticks, 5 + 3 bars), US stock 2 × 1 × 0.120in (50.8 × 25.4 × 3.05mm) A500 RHS. The 1in depth is deeper than the 20mm slot in front of the totes, so the bar stands 1/4in (6.35mm) proud of the front uprights' front face — its back face 0.95mm off the tote — with a 1/4in packer (ibcf-bar-packer) between each corridor-end cleat front plate and the upright (ibc-frame Sheet 4 Det B). Bar SF 2.15 bar-alone in the loaded-transport case (ibc_frame_load.py; the ¾in bar was 1.42, marginal). Online Metals #10125 2 × 1 × 0.120in A500/A513, $178.80 per 240in stick (checked 2026-12-22; LA will-call pickup; Metal Supermarkets $283.29). Split out of ibcf-rhs 2026-12-18."),
     Part("ibcf-feet", "Foot plates — 1/2 × 4in A36 flat bar, 3 ft (4 × 6in)", "steel-structural",
          "ibc-frame", 1, "3 ft bar", 25, 40, "Metal Supermarkets", dims="ORDER: A36 HR flat bar 1/2 × 4in × 3 ft. CUT: 4 × 6in (152.4mm)", note="2026-12-22: imperial stock — 6 × 4in feet from 1/2 × 4in flat bar (was 150 × 100mm cut plate, est. $5–10 ea)", spec="Deep-box upright floor feet (one per leg), 6 × 4in (152.4 × 101.6mm) cut from a 3 ft length of 1/2 × 4in A36 flat bar (4 × 6in + kerfs is just over 2 ft): the upright welds flush with the plate's tote-side edge and a corridor-side tab carries the 2 foot bolts (25mm in from its edge) — nothing reaches under a bottom-tote pallet; front feet shift +X clear of the tray"),
-    Part("ibcf-hangers", "Wall-hanger inside plate — 3/16in steel plate, 60 × 205mm (the wall-end L-cleat welds to it, W5)", "steel-structural",
-         "ibc-frame", 8, "ea", 7.5, 12.5, "Local fab", spec="Wall hangers — a 3/16in (4.76mm) A36 inside plate with a 5/16in L-cleat welded to it (W5) — 8 IDENTICAL 2-bolt hangers, one per front retaining bar (the pair uses identical hangers for fab simplicity — 2026-08-14). Each through-bolted (2× M12×70) to its own exterior 60 × 205mm × 5/16in backing plate on the outside of the container side wall; 16 wall penetrations in all (8 hangers × 2). The wall-end L-cleat (ibcf-bar-cleat) is fillet-welded to the inside plate (W5)."),
+    Part("ibcf-hangers", f"Wall-hanger inside plate — 3/16in steel plate, {_cut.WH_PLATE_W} × {_WH_LONG} (the wall-end L-cleat welds to it, W5)", "steel-structural",
+         "ibc-frame", 8, "ea", 7.5, 12.5, "Local fab", spec=f"Wall hangers — a 3/16in (4.76mm) A36 inside plate with a 5/16in L-cleat welded to it (W5) — 8 IDENTICAL 2-bolt hangers, one per front retaining bar (the pair uses identical hangers for fab simplicity — 2026-08-14). Each through-bolted (2× M12×{_cut.k.IBC_WH_BOLT_L}, bolt-m12x75) to its own exterior backing plate, {_WH_BACK} (ibcf-wall-backing), on the outside of the container side wall; 16 wall penetrations in all (8 hangers × 2). The wall-end L-cleat (ibcf-bar-cleat) is fillet-welded to the inside plate (W5)."),
     Part("ibcf-dring", "Weld-on D-ring, 3/8in rod (McMaster 3028T31)", "fasteners-hardware",
          "ibc-frame", 8, "ea", 4.95, 4.95, "McMaster-Carr", part_no="3028T31",
          url="https://www.mcmaster.com/3028t31/",
@@ -730,7 +735,7 @@ PARTS: list[Part] = [
     Part("bolt-m12x75", "M12×75 hex through-bolt, class 8.8 zinc, partial-thread (McMaster 91280A734)", "fasteners-hardware",
          "ibc-frame", 16, "ea", 8 * 17.93 / 80, 8 * 17.93 / 80, "McMaster-Carr", part_no="91280A734", modeled_const='FASTENERS["91280A734"]',
          url="https://www.mcmaster.com/91280A734/",
-         spec="IBC wall-hanger through-bolts (2 each × 8 hangers = 16) — through the corrugated side wall to the exterior 60 × 205mm × 5/16in backing plate (hex heads outside, 2 shim washers under each head). Grip = 5/16in plate + ~30mm corrugation (crush sleeve) + 3/16in hanger plate ≈ 43mm. M12×75 (McMaster 91280A734), the ONE wall-bolt length (2026-12-20 consolidation; the M12×70 91280A732 and the fully-threaded M12×75 91280A010 retired): every M12 wall through-bolt clear of the folded cargo doors is M12×1.75 × 75, class 8.8 zinc, ISO 4014 partial thread (30mm thread, so the thread starts 45mm under the head), 19mm hex × 7.5mm. The two shim washers budgeted per bolt sit UNDER THE HEAD (the exterior side, where the heads are) so the interior stick-out of nut + tail is exactly the M12×70's — nothing moves inside the container. $17.93/10 → 8 packs for the 80 (shared ibc-frame 16 / film 20 / walkway 52), 2 spare.",
+         spec=f"IBC wall-hanger through-bolts (2 each × 8 hangers = 16) — through the corrugated side wall to the exterior backing plate, {_WH_BACK} (hex heads outside, 2 shim washers under each head). Grip = 5/16in plate + ~30mm corrugation (crush sleeve) + 3/16in hanger plate ≈ 43mm. M12×75 (McMaster 91280A734), the ONE wall-bolt length (2026-12-20 consolidation; the M12×70 91280A732 and the fully-threaded M12×75 91280A010 retired): every M12 wall through-bolt clear of the folded cargo doors is M12×1.75 × 75, class 8.8 zinc, ISO 4014 partial thread (30mm thread, so the thread starts 45mm under the head), 19mm hex × 7.5mm. The two shim washers budgeted per bolt sit UNDER THE HEAD (the exterior side, where the heads are) so the interior stick-out of nut + tail is exactly the M12×70's — nothing moves inside the container. $17.93/10 → 8 packs for the 80 (shared ibc-frame 16 / film 20 / walkway 52), 2 spare.",
          datasheet="eng-specs/91280A734_Medium-Strength Class 8.8 Steel Hex Head Screw.pdf"),
     Part("ibc-wall-sleeve", "Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube", "fasteners-hardware",
          "ibc-frame", 4, "ft", 103.50 / 8, 103.50 / 8, "McMaster-Carr", part_no="7767T236",

@@ -9,7 +9,7 @@ import walkway_notes as N
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 from walkway_base import RED, Part, Sheet, grate, subset
 
-BOX = dict(bbox=dict(fc="white", ec="none", pad=1))
+BOX = dict(bbox=dict(fc="none", ec="none", pad=1))
 WIDE_INK, STD_INK = "#B5502C", "#4A5260"
 RISERS = ("sump → P-04 suction", "TAP-01 fresh-water branch", "BV-05 fresh-supply trunk")
 
@@ -41,10 +41,10 @@ def sheet9():
         v.circle(hx, hy, hr, ec=RED, lw=1.4, zorder=15)
     eq0, eq1 = min(t.EP_X, t.BA_X), max(t.EP_X + t.EP_W, t.BA_X + t.BA_W)
     v.rect(eq0, 0, eq1 - eq0, t.BA_FRONT_YD, fc="none", ec="#40607A", lw=1.2, ls="--", zorder=15)
-    v.text((eq0 + eq1) / 2, t.BA_D - 30, "EP PANEL + BATTERY\n(wall-mounted, stacked)", fs=6, color="#2F4A60", bg=True)
     b = dict(fs=6.4, **BOX)
     v.text(x0 + 30, 690, "PROCESSING TRAY (runs on under the deck to Yd80)", fs=6.6, color="#4A7898", ha="left", style="italic")
-    v.text((D.STATIONS[2] + D.STATIONS[3]) / 2, G + (w + ww) / 2, f"NEAR-WALKWAY BUMP-OUT\n{fmt_mm(ww)}-deep standing band", fs=7.6, color="#1D5A1D", bold=True, bg=True)
+    v.lead(1700, G + ww - 15, X(1420), Z(G + ww + 48), f"NEAR-WALKWAY BUMP-OUT, {fmt_mm(ww)}-deep standing band", color="#1D5A1D", relpos=(0.5, 0), **b)
+    v.lead(eq1 - 30, 0, X(eq1 + 150), py - 8, "EP PANEL + BATTERY\n(wall-mounted, stacked)", color="#2F4A60", relpos=(0, 0.7), **b)
     v.lead((D.X_END + lift) / 2 - 60, G + w * 0.8, X(560), Z(470), f"DOOR-END LIFT-OUT BAND\nX{D.X_END}–{lift} (out for transport)", color="#A06010", relpos=(0.4, 0), **b)
     v.lead(slit + 15, G + ww - 60, X(2560), Z(780), f"SPRAY-BAR POLE SLIT ({fmt_mm(t.SPRAY_BAR_SLIT_W)})\nat X{fmt_num(slit)}, deck inner edge to the tray lip", color=RED, relpos=(0.1, 0), **b)
     v.lead(wxr, ww - 20, X(3240), Z(780), f"WIDENED (×{len(D.WIDE)})\n{fmt_mm(t.WALKWAY_ARM_REACH_WIDE)} arm, 4× M12", color=WIDE_INK, relpos=(0.2, 0), **b)
@@ -53,8 +53,8 @@ def sheet9():
     rows = "\n".join(f"{fmt_dia(2 * r)} at X{a} Yd{c} — {tag}" for (a, c, r), tag in zip(t.NEAR_GRATE_HOLES, RISERS))
     v.lead(hx, hy - hr, X(560), py - 12, f"RISER CLEARANCE HOLES (vertical risers through the deck):\n{rows}", color=RED, relpos=(0.7, 1), va="top", **b)
     v.text(x0 + 12, -62, "PINHOLE WALL", fs=6.6, bold=True, ha="left")
-    v.dv(X(D.X_END + 90), G, G + w, fmt_mm(w), right=False, lbl_bg=True)
-    v.dv(X(wxl - ear - 40), G, G + ww, fmt_mm(ww), right=False, lbl_bg=True)
+    v.dv(px - 6, G, G + w, fmt_mm(w), right=False, ref=D.X_END)
+    v.dv(X(x1) + 6, G, G + ww, fmt_mm(ww), ref=wxr + ear)
     v.dh(wxl, wxr, Z(G + ww + 95), f"{fmt_mm(round(wxr - wxl))} BUMP-OUT (JOINT TO JOINT)", ref=G + w)
     v.dh(wxl - ear, wxl, Z(G + ww + 32), "")
     v.dh(wxr, wxr + ear, Z(G + ww + 32), "")

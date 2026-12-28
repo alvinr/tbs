@@ -105,6 +105,7 @@ def grate(v, key, alpha=0.55, lw=0.45, pairs=False, color=None, zorder=11, ec="#
     lo, hi = K.bounds(body)
     path = S.path_of([q for loops in K.slice(body, n, (lo[n] + hi[n]) / 2, h, v.look[2]) for q in loops])
     a, b, c, d = lo[h], hi[h], lo[v.look[2]], hi[v.look[2]]
+    v.s.gratings.append((path, v.ax))
     clip = v.add(PathPatch(path, fc=color or (p.color if p else D.GRP), ec="none", alpha=alpha, zorder=zorder))
     x0, y0 = origin or (a, c)
     offs = (-BAR / 2, BAR / 2) if pairs else (0,)

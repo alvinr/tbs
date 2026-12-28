@@ -10,7 +10,7 @@ from walkway_base import GREEN, RED, WELD_C, WW, Sheet, about, arrow, container_
 from walkway_load import crank_pieces
 
 FRAME, PLATE = "#4A5058", "#4F6072"
-BOX = dict(bbox=dict(fc="white", ec="none", pad=1))
+BOX = dict(bbox=dict(fc="none", ec="none", pad=1))
 
 
 def sheet3():
@@ -73,8 +73,8 @@ def sheet3():
     for a, b in zip(ys, ys[1:]):
         v.dv(X(xl - 35), a, b, fmt_mm(b - a), right=False, ref=xl, lbl_bg=True)
     for a, b in D.OUTER:
-        v.dv(X(xl + 1000), a, b, f"{fmt_mm(b - a)} OUTER RUN", right=False, ref=xr, lbl_bg=True)
-    v.dv(X(xl + 1060), 0, t.C_WID, fmt_mm(t.C_WID), right=False, lbl_bg=True)
+        v.dv(X(xl + 1000), a, b, f"{fmt_mm(b - a)} OUTER RUN", right=False, ref=xr)
+    v.dv(X(xl + 1060), 0, t.C_WID, fmt_mm(t.C_WID), right=False)
     # DETAIL G
     kg, gx, gy = 1 / 3, 340, 150
     cy = (t.RWK_CRANK_N0 + t.RWK_CRANK_N1) / 2
@@ -165,9 +165,9 @@ def sheet5():
     for yd in (0, t.C_WID):
         v.line([yd, yd], [-5, 980], lw=2.4, zorder=15)
     v.text(2010, (std + wide) / 2 + 40, "SPRAY BAR travels here\n(under the grate, on the sloped floor)", fs=7, color="#3A7AB0", style="italic")
-    v.text(530, (lwx + std) / 2, f"LEFT WALKWAY GRATE\n({fmt_mm(t.WALKWAY_W)}, removable lift-out)", fs=7.4, color="#206020", bold=True, bg=True)
-    v.text(990, (std + wide) / 2 + 10, f"DRUM-EXIT\nPUNCH-OUT\n{t.WALKWAY_LEFT_WIDE_W}×{fmt_mm(tyr - tyl)}\n(lift-out landing at\nthe light-lock exit)", fs=6.8, color="#206020", bold=True, bg=True)
     c = dict(fs=6.6, **BOX)
+    v.lead(480, std - 25, X(520), Z(std + 70), f"LEFT WALKWAY GRATE\n({fmt_mm(t.WALKWAY_W)}, removable lift-out)", color="#206020", relpos=(0.3, 0), **c)
+    v.lead(tyl + 20, wide - 70, X(tyl - 60), Z(wide - 60), f"DRUM-EXIT PUNCH-OUT {t.WALKWAY_LEFT_WIDE_W}×{fmt_mm(tyr - tyl)}\n(lift-out landing at the light-lock exit)", color="#206020", relpos=(0, 0.5), **c)
     v.lead(LEG_YD[0] - 25, legx + 8, X(175), Z(150), f"FLOOR-LEG CANTILEVER\nBRACKET (x5) — 2×2 post\non bare floor + 2×1 arm\nto X{fmt_num(std)}", color="#A06010", relpos=(0, 0.8), **c)
     v.lead(1180 - t.LEFT_WK_CANT_ARM_W_WIDE / 2, 330, X(1080), Z(190), f"{fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]} arm (punch-out)\nSF {N.ARM_SF['leg_wide']:.2f}", color="#A06010", relpos=(0, 0.8), **c)
     v.lead(1985, lwx, X(2020), Z(190), f"TRAY RIM (X{fmt_num(lwx)})\ntray + spray bar STAY\nat floor level", color="#4F6652", relpos=(0, 0.8), **c)
@@ -178,9 +178,9 @@ def sheet5():
     s.text(X(1181), y0 - 16, f"BRACKET Yd SPACING (3 land on the punch-out: {wyl} / {LEG_YD[2]} / {wyr})", ha="center", fs=6.6)
     v.dv(X(0) + 9, legx, std, f"{fmt_mm(std - legx)} std (post CL)", ref=0)
     v.dv(X(0) + 20, legx, wide, f"{fmt_mm(wide - legx)} wide (post CL)", ref=0)
-    v.dh(tyl, tyr, Z(wide + 32), f"{fmt_mm(tyr - tyl)} punch-out tab", ref=wide)
+    v.dh(tyl, tyr, Z(wide + 62), f"{fmt_mm(tyr - tyl)} punch-out tab", ref=wide)
     for a, b, q in ((tyl, wyl, -5.5), (wyr, tyr, 5.5)):
-        v.dh(a, b, Z(wide - 26), fmt_stock(t.WALKWAY_LEFT_TAB_EAR), above=False, lbl_bg=True, shift=q)
+        v.dh(a, b, Z(wide + 18), fmt_stock(t.WALKWAY_LEFT_TAB_EAR), shift=q, ref=wide)
     s.notes(N.w5())
     return s
 
@@ -210,7 +210,7 @@ def sheet6():
     arrow(v, std - 20, top + 4, std - 20, top + 34, color=GREEN, lw=2.4)
     v.text(std - 14, top + 20, "LIFTS OUT", fs=6.4, color=GREEN, ha="left")
     rim = t.tray_rim_top_z(0, yd)
-    v.lead(t.PROC_TRAY_X_L + 1, rim - 4, X(362), Z(54), f"PROCESSING TRAY RIM — top Z{fmt_num(rim)} on the raised pan,\n{fmt_mm(N.SOFFIT_RIM_LEG)} under the arm soffit", relpos=(0, 0.8), **c)
+    v.lead(t.PROC_TRAY_X_L + 1, rim - 4, X(292), Z(101), f"PROCESSING TRAY RIM — top Z{fmt_num(rim)} on the raised pan,\n{fmt_mm(N.SOFFIT_RIM_LEG)} under the arm soffit", relpos=(0, 0.8), **c)
     v.lead(XW - 6, t.spray_beam_top_z(0, yd) - 1, X(XW - 40), Z(140), f"SPRAY BAR ({fmt_in(t.SPRAY_BAR_BEAM_W)} SQ SS)\n(rides the sloped floor;\nruns along X)", relpos=(0.6, 0), **c)
     v.dv(X(std + 12), t.spray_beam_top_z(0, yd), az, "", ref=std - 5, color=GREEN)
     v.text(std + 20, az + 5, f"SPRAY-BAR CLEARANCE {fmt_mm(N.SOFFIT_BEAM_LEG)} ABOVE\nTHE BAR (Yd{yd}, worst bracket)", fs=6.2, color=GREEN, bold=True, ha="left")

@@ -25,7 +25,6 @@ def sheet1():
     v.poly([(t.PIVOT_X, t.PIVOT_YD)] + arc, fc="#FF0000", ec="none", alpha=0.07, zorder=1.5)
     v.line(*zip(*arc), color="#CC0000", lw=1.2, ls=(0, (4, 3)), zorder=16)
     v.circle(t.PIVOT_X, t.PIVOT_YD, t.PIVOT_POST_OD / 2, fill=True, fc="#CC0000", zorder=16)
-    v.text(t.WALKWAY_LEFT_X + 10, t.PIVOT_YD, fmt_in(t.PIVOT_POST_OD) + " PIVOT", fs=5.8, color="#CC0000", ha="left", bg=True)
     v.see(["cn", "cf", "lc", "sub-left", "rb-", "rc-", "arm-", "cj-", "BR-"], skip=[q for p in P if p.make == "weld" for q in [p.key]])
     for i, x in enumerate(D.STATIONS, 1):                      # wall plates colored by type
         for near in (True, False):
@@ -52,26 +51,19 @@ def sheet1():
     ghost = dict(fc="none", ec="#707070", lw=0.9, ls="--", zorder=14)
     v.rect(t.EP_X, 0, t.EP_W, 120, **ghost)
     v.rect(t.BA_X, t.EP_FACE_YD, t.BA_W, t.BA_D, **ghost)
-    v.text(2075, 95, "EP", fs=5.2, color="#606060", bg=True)
-    v.text(t.BA_X + 60, 190, "BATT", fs=5.2, color="#606060", bg=True)
     ex, ey = t.EVAP_STOW_X, t.EVAP_STOW_YD
     v.rect(ex, ey, t.EVAP_STOW_L, t.EVAP_STOW_W, fc="#3DAA96", ec="#1A1A1A", lw=1.2, alpha=0.45, zorder=14)
     for q in (ey + 100, ey + t.EVAP_STOW_W - 100):
         v.line(D.STATIONS[1:3], [q, q], color="#CC6600", lw=1.8, ls=(0, (3, 2)), zorder=18)
-    v.text(ex + t.EVAP_STOW_L / 2, ey + t.EVAP_STOW_W / 2, f"EVAP COOLER\nTRANSPORT\nSTOW\n{t.EVAP_STOW_L}×{fmt_mm(t.EVAP_STOW_W)}", fs=5.4, bold=True, bg=True)
     sy, sd = t.SOLAR_REST_FACE_YD, t.SOLAR_N * t.SOLAR_PANEL_T + (t.SOLAR_N - 1) * t.SOLAR_STOW_FOAM
     for n in range(t.SOLAR_N):
         v.rect(t.SOLAR_STOW_X0, sy + n * (t.SOLAR_PANEL_T + t.SOLAR_STOW_FOAM), t.SOLAR_PANEL_L, t.SOLAR_PANEL_T, fc="#3A4A6A", lw=0.8, alpha=0.75, zorder=14)
     v.rect(t.SOLAR_REST_LOW_X0, sy - t.SOLAR_REST_RAIL_T, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L + t.SOLAR_REST_RAIL_OVER - t.SOLAR_REST_LOW_X0, t.SOLAR_REST_RAIL_T, fc="#E8D9B5", lw=0.7, zorder=14)
     # names
     run = t.WALKWAY_RIGHT_X - D.X_END
-    b = dict(fs=6.2, bold=True, bg=True)
-    v.text(2575, 2200, f"FAR WALKWAY\n{run}×{fmt_mm(t.WALKWAY_W)}", **b)
+    b = dict(fs=6.2, bold=True)
+    v.text(2575, 1995, f"↑ FAR WALKWAY {run}×{fmt_mm(t.WALKWAY_W)}", **b)
     v.text(3345, 372, f"NEAR WALKWAY {run}×{fmt_mm(t.WALKWAY_W)}\n(WIDENED TO {fmt_mm(t.WALKWAY_NEAR_WIDE_W)} AT EP/BATT ZONE)", ha="left", **b)
-    v.text(430, 540, f"LEFT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_W)}\nREMOVABLE LIFT-OUT", rotation=90, **b)
-    v.text(4455, 640, f"RIGHT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_RIGHT_W)}\nCANTILEVER", rotation=90, **b)
-    v.text(D.X_END + 150, 1370, f"DRUM-EXIT\nPUNCH-OUT\n{fmt_mm(t.WALKWAY_LEFT_WIDE_W)} DEEP", fs=5.6, bold=True, bg=True, color="#204820")
-    v.text(1886, 420, f"WIDENED TO {fmt_mm(t.WALKWAY_NEAR_WIDE_W)}\n(EP + BATTERY ZONE)", **b)
     v.text(2450, 1360, f"PROCESSING TRAY\n{t.PROC_TRAY_W}×{fmt_mm(t.PROC_TRAY_D)}", fs=8, color="#9AA0A8")
     v.text(2450, 1080, f"OPEN PROCESSING AREA\n{t.PROC_OPEN_X_R - t.PROC_OPEN_X_L}×{fmt_mm(t.PROC_OPEN_YD_F - t.PROC_OPEN_YD_N)} = {t.PROC_OPEN_AREA:.1f} m²", fs=7, color=GREEN)
     v.text(1700, 890, f"PANEL SWING SWEEP {fmt_num(t.SWING_LOCK_DEG)}°\n(keep clear — left walkway lifts out)", fs=6.4, bold=True, color="#CC0000", bg=True)
@@ -79,25 +71,29 @@ def sheet1():
     v.text(5300, t.C_WID + 36, "FAR WALL", fs=6.4, color=t.C_DIM)
     v.text(-30, 1000, "CARGO DOOR END", fs=6.4, color=t.C_DIM, rotation=90)
     v.text(t.C_LEN + 34, 1181, "FAR END", fs=6.4, color=t.C_DIM, rotation=90)
-    v.text(120, 700, "FLOOR-ANCHOR SUB-PLATE", fs=5.6, rotation=90, bg=True)
+    v.text(120, 525, "FLOOR-ANCHOR SUB-PLATE", fs=5.6, rotation=90)
     # callouts
     X, Z = (lambda q: x0 + (q + 50) * k), (lambda q: y0 + (q + 55) * k)
     c = dict(ha="center", **EDGE | {"relpos": (1, 0.5)})
-    v.lead(t.WALKWAY_LEFT_X, 1420, 24, Z(1750), f"LEFT WALKWAY\nLIFT-OUT SECTION\nREMOVE FOR TRANSPORT\n(panel + drum swing\n{t.SWING_LOCK_DEG}° about the pivot)", color=ORANGE, fs=6, **c)
+    v.lead(t.WALKWAY_LEFT_X, 1420, 24, Z(1750), f"LEFT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_W)}\nLIFT-OUT SECTION\nREMOVE FOR TRANSPORT\n(panel + drum swing\n{t.SWING_LOCK_DEG}° about the pivot)", color=ORANGE, fs=6, **c)
     v.lead(t.LEFT_WK_CANT_LEG_X - 25, t.LEFT_WK_CANT_LEG_YDS[0], 24, Z(560), f"FLOOR-LEG CANTILEVER\nBRACKETS (x{len(t.LEFT_WK_CANT_LEG_YDS)}) on\nBARE FLOOR (X{t.LEFT_WK_CANT_LEG_X});\narms reach to X{t.LEFT_WK_CANT_STD_REACH}\n({len(D.TAB_LEGS)} extend to X{t.LEFT_WK_CANT_WIDE_REACH})", color=SUPPORT, fs=6, **c)
-    v.lead(D.X_END, 60, 50, y0 - 13, f"BUTT JOINT AT X={D.X_END}\n(LEFT WALKWAY + NEAR DOOR-END\nBAND LIFT OUT FOR THE\nPANEL TRANSPORT SWING)", fs=6, ha="center", relpos=(1, 0.8), bbox=dict(fc="white", ec="none", pad=1))
-    v.lead(t.LEFT_WK_CANT_WIDE_REACH, 1450, X(1330), Z(1640), f"INTEGRAL TAB OF THE LEFT GRATE,\non the 3 extended floor-leg\narms to X{t.LEFT_WK_CANT_WIDE_REACH} (Sheet 5)", color="#408040", fs=6, **EDGE)
+    v.lead(D.X_END, 60, 50, y0 - 13, f"BUTT JOINT AT X={D.X_END}\n(LEFT WALKWAY + NEAR DOOR-END\nBAND LIFT OUT FOR THE\nPANEL TRANSPORT SWING)", fs=6, ha="center", relpos=(1, 0.8), bbox=dict(fc="none", ec="none", pad=1))
+    v.lead(t.LEFT_WK_CANT_WIDE_REACH, 1450, X(1330), Z(1640), f"DRUM-EXIT PUNCH-OUT, {fmt_mm(t.WALKWAY_LEFT_WIDE_W)} DEEP\nintegral tab of the left grate,\non the 3 extended floor-leg\narms to X{t.LEFT_WK_CANT_WIDE_REACH} (Sheet 5)", color="#408040", fs=6, **EDGE)
     v.lead(t.WALKWAY_MUSLIN_NOTCH_R_X1, t.WALKWAY_MUSLIN_NOTCH_YD0 + 60, X(4830), Z(1830), f"MUSLIN-DROP NOTCH ({t.WALKWAY_MUSLIN_NOTCH_DX}×{fmt_mm(t.WALKWAY_MUSLIN_NOTCH_DY)})\ntray-facing edge, L + R walkways —\nslide muslin from image plane into tray", color=RED, fs=6, **EDGE)
     v.lead(D.FAR_SEAM, t.WALKWAY_FAR_INNER_YD, X(3640), Z(1680), f"FAR-DECK GRP SEAM AT X={D.FAR_SEAM}\n(one {fmt_mm(run)} run > the 3'×10'\nsheet; seam lands on a bracket)", color=RED, fs=6, **EDGE)
     v.lead(t.RWK_X_UP - 20, t.RWK_UP_YDS[1] + 25, X(4900), Z(1290), "CANTILEVER RECTANGLE\n(2 arms off the IBC uprights +\ncombined corner plates — see Sheet 3)", color="#505058", fs=6, **EDGE)
     v.lead(D.SLIT[1], 470, X(2620), Z(730), f"{fmt_mm(t.SPRAY_BAR_SLIT_W)} SLIT (NEAR + FAR)\nSPRAY BAR POLE PASSAGE\n(SEE SPRAY BAR ASSEMBLY)", color="#CC0000", fs=6, **EDGE)
-    v.lead(t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L * 0.88, sy + sd, X(3740), Z(800), f"SOLAR PANELS TRANSPORT STOW\n{t.SOLAR_N}× on edge {t.SOLAR_PANEL_L}×{fmt_mm(t.SOLAR_PANEL_W)},\nfoam between, against 2\nrest rails on the filter-skid ply", fs=6, relpos=(0.55, 0), bbox=dict(fc="white", ec="none", pad=1))
-    v.lead(ex + t.EVAP_STOW_L + 60, ey + t.EVAP_STOW_W - 100, X(1300), Z(690), "RATCHET STRAPS (×2)\nTO BRACKET ARMS", color="#CC6600", fs=6, relpos=(0.6, 0), bbox=dict(fc="white", ec="none", pad=1))
+    v.lead(t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L * 0.88, sy + sd, X(3740), Z(800), f"SOLAR PANELS TRANSPORT STOW\n{t.SOLAR_N}× on edge {t.SOLAR_PANEL_L}×{fmt_mm(t.SOLAR_PANEL_W)},\nfoam between, against 2\nrest rails on the filter-skid ply", fs=6, relpos=(0.55, 0), bbox=dict(fc="none", ec="none", pad=1))
+    v.lead(ex + t.EVAP_STOW_L + 60, ey + t.EVAP_STOW_W - 100, X(1640), Z(690), "RATCHET STRAPS (×2)\nTO BRACKET ARMS", color="#CC6600", fs=6, relpos=(0, 0.3), bbox=dict(fc="none", ec="none", pad=1))
+    v.lead(t.PIVOT_X - t.PIVOT_POST_OD / 2, t.PIVOT_YD, 34, Z(t.PIVOT_YD + 30), fmt_in(t.PIVOT_POST_OD) + " PIVOT", color="#CC0000", fs=6, **c)
+    v.lead(t.WALKWAY_RIGHT_X + t.WALKWAY_RIGHT_W - 20, 640, X(4900), Z(640), f"RIGHT WALKWAY\n{t.WALKWAY_LR_GRATE_L}×{fmt_mm(t.WALKWAY_RIGHT_W)}, CANTILEVER", fs=6, **EDGE)
+    v.lead(ex + t.EVAP_STOW_L / 2, ey, X(1330), y0 - 9, f"EVAP COOLER, TRANSPORT STOW\n{t.EVAP_STOW_L}×{fmt_mm(t.EVAP_STOW_W)}", fs=6, ha="center", relpos=(0.5, 1), bbox=dict(fc="none", ec="none", pad=1))
+    v.lead(t.EP_X + t.EP_W - 25, 0, X(2430), y0 - 9, "EP PANEL + BATTERY\n(dashed)", color="#606060", fs=6, relpos=(0, 0.7), bbox=dict(fc="none", ec="none", pad=1))
     # dimensions
     q = y0 - 5
     v.dv(X(110), y1, y1 + t.WALKWAY_W, fmt_mm(t.WALKWAY_W), ref=t.WALKWAY_LEFT_X, right=False, lbl_bg=True, shift=-2.5)
-    v.dv(X(t.WALKWAY_NEAR_WIDE_X_L - 110), y1, t.WALKWAY_ARM_REACH_WIDE, fmt_mm(t.WALKWAY_NEAR_WIDE_W), right=False, lbl_bg=True)
-    v.dh(*D.TRANS, Z(560), f"{fmt_mm(D.TRANS[1] - D.TRANS[0])} BUMP-OUT", ref=t.WALKWAY_ARM_REACH_WIDE, lbl_bg=True)
+    v.dv(X(t.WALKWAY_NEAR_WIDE_X_L - 110), y1, t.WALKWAY_ARM_REACH_WIDE, fmt_mm(t.WALKWAY_NEAR_WIDE_W), right=False, shift=12.5)
+    v.dh(*D.TRANS, Z(560), f"{fmt_mm(D.TRANS[1] - D.TRANS[0])} BUMP-OUT", ref=t.WALKWAY_ARM_REACH_WIDE)
     v.dh(D.STATIONS[2], D.STATIONS[3], q, f"{fmt_mm(D.STATIONS[3] - D.STATIONS[2])} (2 WALL PITCHES, TYP.)", ref=0, above=False)
     # legend + datums, clear of the plan
     legend(s, 215, 190, [(D.GRP, "box", f"Walkway (grated deck) — deck top Z={fmt_mm(t.WALKWAY_H)}"), (ORANGE, (0, (4, 2)), "Transport lift-out — left + near door-end band (dashed)"),
@@ -136,14 +132,14 @@ def sheet2():
     v.lead(-corr - rt, 112, 92, 282, f"REINFORCING PLATE\n{fmt_mm(t.WALKWAY_REINF_W)}\n× {fmt_in(t.WALKWAY_REINF_H)} × {fmt_in(rt)}\n(EXTERIOR)\nWW4 {WW['WW4'].split(',')[0]}", **c | {"color": "#A06010"})
     v.lead(-corr - rt - 14, lo, 92, 232, f"WF1 · 2× M12×{N.M12_BOLT_L}\nGr 8.8 + 3 WASHERS\nAT Z={lo}\n(STRADDLE GUSSET\nIN X — SHEET 11;\nTURNED INTO THE CUT)", **c)
     # over the deck
-    e = dict(fs=6.4, bbox=dict(fc="white", ec="none", pad=1))
+    e = dict(fs=6.4, bbox=dict(fc="none", ec="none", pad=1))
     v.lead(gap + 62, z - 8, 258, 347, f"MOLDED GRP (FIBERGLASS) GRATING\n{fmt_mm(D.GT)} · VINYL-ESTER · GRIT TOP", ha="left", relpos=(0.1, 0), **e)
     v.lead(gap + w - D.CLIP_IN + 5, z + 4, 430, 347, f"WF5 · 316 SS SADDLE CLIP\n8.8 ZINC M{t.WALKWAY_CLIP_SCREW_D}×{t.WALKWAY_CLIP_SCREW_L} INTO M{t.WALKWAY_CLIP_SCREW_D} RIVET NUT\nIN THE ARM TOP WALL", ha="left", relpos=(0.4, 0), **e)
     v.text(gap + w / 2, z + 21, "OPERATOR STANDING — US 9 SHOE PAIR (270mm LONG × 100mm WIDE)", fs=5.8)
     v.dh(gap, gap + w, 368, f"{fmt_mm(w)} GRATE ({fmt_mm(gap)} OFF WALL)", ref=z)
     v.dh(0, reach, 382, f"{fmt_mm(reach)} ARM REACH ({fmt_mm(reach - plate)} TUBE)", ref=(hi + 22, arm))
     # bracket and tray
-    b = dict(fs=6.2, bbox=dict(fc="white", ec="none", pad=1))
+    b = dict(fs=6.2, bbox=dict(fc="none", ec="none", pad=1))
     v.lead(plate, bot + 7, 196, 270, f"WW1 · {WW['WW1']}", color=WELD_C, relpos=(0, 0.5), **b)
     v.lead(60, bot - 1.5, 251, 246, f"WW3 · {WW['WW3']}", color=WELD_C, relpos=(0, 0.6), **b)
     v.lead(230, bot + 0.5, 404, 249, f"CANTILEVER BRACKET\n{fmt_in(plate)} PLATE (vert leg + gusset)\n+ {ARM_TUBE} TUBE ARM\n(welded on, top Z{arm})", relpos=(0, 0.6), **b)

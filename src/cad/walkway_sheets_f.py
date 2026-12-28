@@ -18,7 +18,7 @@ from tbs_constants import C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, IBC
 from tbs_drawing import fmt_in, fmt_mm, fmt_num
 from walkway_base import WATER, Section, floor_line, grate_cut, tray
 
-BOX = dict(bbox=dict(fc="white", ec="none", pad=1))
+BOX = dict(bbox=dict(fc="none", ec="none", pad=1))
 TRAY_INK, FRAME_INK, FREE = "#3C5A6E", "#B03030", "#3C7A40"
 OD, SOFFIT = 21, cp.RIBBON_SUP_TOP_Z
 # lane, what it carries, name on the drawing, its pipe in the 3D model
@@ -100,9 +100,9 @@ def ribbon_section(n, yd, letter, where, subtitle, notes):
     v.lead(N.BEAM_XS[0] + 20, N.ARM_ZB + 2, X(4210), Z(74), f"{N.BEAM_TUBE} long beam\n(runs in Yd, cut) top Z{fmt_num(zd)}", relpos=(1, 0.6), color=C_DIM, fs=6.2, **BOX)
     rim = t.tray_rim_top_z(t.PROC_TRAY_X_R, yd if inside else t.PROC_TRAY_YD_NEAR)
     if inside:
-        v.text(4330, 36 if inside else 46, "processing tray (raised pan CUT here, wash water)", fs=6, color=TRAY_INK, bg=True)
+        v.text(4330, 36 if inside else 46, "processing tray (raised pan CUT here, wash water)", fs=6, color=TRAY_INK)
     else:
-        v.text(4330, 46, f"processing tray — raised pan (behind the plane, Yd{t.PROC_TRAY_YD_NEAR}+)", fs=6, color=TRAY_INK, bg=True)
+        v.text(4330, 46, f"processing tray — raised pan (behind the plane, Yd{t.PROC_TRAY_YD_NEAR}+)", fs=6, color=TRAY_INK)
     v.dv(X(4606), rim, N.ARM_ZB, f"≈{fmt_mm(math.floor(N.ARM_ZB - rim))}", ref=(t.PROC_TRAY_X_R, N.CHAN_X1 + N.BEAM_W))
     v.dv(X(4672), 0, zt, fmt_mm(zt), ref=N.CHAN_X1 + N.BEAM_W)
     v.dh(t.PROC_TRAY_X_R, IBC_COL_X, Z(16), fmt_mm(IBC_COL_X - t.PROC_TRAY_X_R), above=False, ref=30, lbl_bg=True)

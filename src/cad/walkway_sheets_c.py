@@ -9,7 +9,7 @@ from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 from walkway_base import ARM_WIDE, BAR, EDGE, GREEN, MESH, WELD_C, WW, Part, Sheet, bracket, bracket_section, drilled, grate, tray, typical
 
 TRAY_INK = "#4F6652"
-BOX = dict(bbox=dict(fc="white", ec="none", pad=1))
+BOX = dict(bbox=dict(fc="none", ec="none", pad=1))
 
 
 def sheet7():
@@ -77,8 +77,9 @@ def sheet8():
     k, x0, y0, half = 1 / 1.6, 60, 120, 205
     v = s.view(x0, y0, 600 * k, 2 * half * k, k, -62, xb + half, look="top-side")
     X, Z = (lambda q: x0 + (q + 62) * k), (lambda q: y0 + (xb + half - q) * k)
-    s.title(X(240), y0 + 2 * half * k + 9, "PLAN VIEW — WIDTH TRANSITION AT BRACKET")
-    s.text(X(240), y0 + 2 * half * k + 7, f"LOOKING DOWN · WALL AT LEFT · Yd → RIGHT · X ↓ — X{fmt_mm(D.TRANS[0])} BRACKET (X{fmt_mm(D.TRANS[1])} IS ITS MIRROR)", fs=6.4, ha="center", color="#404040")
+    over = y0 + 2 * half * k
+    s.title(X(240), over + 32, "PLAN VIEW — WIDTH TRANSITION AT BRACKET")
+    s.text(X(240), over + 30, f"LOOKING DOWN · WALL AT LEFT · Yd → RIGHT · X ↓ — X{fmt_mm(D.TRANS[0])} BRACKET (X{fmt_mm(D.TRANS[1])} IS ITS MIRROR)", fs=6.4, ha="center", color="#404040")
     gap, std, wide, reach, ear = D.GAP, t.WALKWAY_W, t.WALKWAY_NEAR_WIDE_W, t.WALKWAY_ARM_REACH_WIDE, t.WALKWAY_NEAR_WIDE_EAR
     aw, tw, lip = t.WALKWAY_BRACKET_ARM_W_WIDE, t.WALKWAY_TRANSITION_PLATE_W, t.PROC_TRAY_YD_NEAR
     v.see([key, "cn1-reinf", "wall"])
@@ -95,25 +96,24 @@ def sheet8():
         a, b = (long, short) if y > gap + std else (short, long)
         v.rect(y - a / 2, x - b / 2, a, b, fc="#7C8696", lw=0.9, alpha=0.85, zorder=17)
         v.poly([(y + 5.8 * c_, x + 5.8 * s_) for c_, s_ in ((1, 0), (0.5, 0.866), (-0.5, 0.866), (-1, 0), (-0.5, -0.866), (0.5, -0.866))], fc="#3A3F48", lw=0.7, zorder=18)
-    v.lead(-26.5, xb + 180.5, 34, Z(xb + 178), "WALL\n(Yd=0)", fs=6.4, relpos=(1, 0.5), **BOX)
-    v.lead(-39.5, xb + 60, 28, Z(xb + 60), "EXTERIOR\nPLATE", fs=6.4, relpos=(1, 0.5), **BOX)
-    v.text(gap + 160, xb - 150, f"STANDARD GRATING\n({fmt_mm(std)})", fs=7.4, bold=True, bg=True)
-    v.text(gap + 180, xb + 120, f"WIDENED GRATING\n({fmt_mm(wide)})", fs=7.4, bold=True, bg=True)
-    v.text(gap + std + 100, xb + 120, f"EXTENDED\n{fmt_mm(wide - std)}", fs=6.4, color="#7A5A2C", bg=True)
-    v.text(lip + 6, xb - 178, f"PROC. TRAY LIP (Yd={fmt_mm(lip)})", fs=6, color="#3A7A3A", ha="left", bg=True)
-    v.text(gap + std + 6, xb - 185, "STD INNER\nEDGE", fs=6, ha="left")
-    v.text(gap + wide + 4, xb + 175, "WIDE\nINNER\nEDGE", fs=6, ha="left")
     c = dict(fs=6.4, **BOX)
-    v.lead(D.JOINT_YDS["widened"][0], xb + D.JOINT_X + 6, X(92), Z(xb + 78), f"WF5 · 316 SS SADDLE CLIP — 8.8 ZINC M{t.WALKWAY_CLIP_SCREW_D}×{t.WALKWAY_CLIP_SCREW_L},\nTAPPED M{t.WALKWAY_CLIP_SCREW_D} THROUGH PLATE + ARM WALL (TYP. BOTH SIDES)", relpos=(0, 0.8), **c)
-    v.lead(gap + std + 40, xb - ear + 9, X(345), Z(xb - 140), f"EAR: WIDENED PANEL RUNS {fmt_mm(ear)} PAST THE JOINT —\nOVER THE ARM AND {fmt_mm(ear - aw / 2)} BEYOND, SO IT HOLDS TWO\nWHOLE GRATING BARS (NOTCH {fmt_mm(ear)} × {fmt_mm(std)})", relpos=(0.3, 0), **c)
+    s.text(X(0), over + 22, "OUTSIDE ←│→ INSIDE ", fs=7.4, bold=True, ha="center", va="center")
+    v.lead(-0.6, xb - 35, X(-22), Z(xb - 125), "INNER FLAT\n(Yd=0)", relpos=(0.6, 0), **c)
+    v.lead(-29.5, xb + 112, X(-25), Z(xb + 150), "WALL: one\nfolded sheet,\nits hollows\ngo outward", relpos=(0.1, 1), **c)
+    v.lead(-39.5, xb + 60, 28, Z(xb + 60), "EXTERIOR\nPLATE", relpos=(1, 0.5), **c)
+    v.lead(-34, xb + 135, 14, Z(xb + 135), f"WW4 · {WW['WW4'].split(',')[0]}\n(plate → wall)", color=WELD_C, relpos=(1, 0.5), **c)
+    v.lead(gap + std - 14, xb - 170, X(gap + std) + 10, Z(xb - 172), f"STANDARD GRATING, {fmt_mm(std)}", relpos=(0, 0.5), **c)
+    v.lead(gap + wide - 14, xb + 150, X(gap + wide) + 10, Z(xb + 148), f"WIDENED GRATING, {fmt_mm(wide)}", relpos=(0, 0.5), **c)
+    v.lead(D.JOINT_YDS["widened"][-1] + 4, xb - D.JOINT_X - 5, X(430), Z(xb - 150), f"WF5 · 316 SS SADDLE CLIP — 8.8 ZINC M{t.WALKWAY_CLIP_SCREW_D}×{t.WALKWAY_CLIP_SCREW_L},\nTAPPED M{t.WALKWAY_CLIP_SCREW_D} THROUGH PLATE + ARM WALL (TYP. BOTH SIDES)", relpos=(0, 0.8), **c)
+    v.lead(gap + std + 40, xb - ear + 9, X(322), Z(xb - 106), f"EAR: WIDENED PANEL RUNS {fmt_mm(ear)} PAST THE JOINT —\nOVER THE ARM AND {fmt_mm(ear - aw / 2)} BEYOND, SO IT HOLDS TWO\nWHOLE GRATING BARS (NOTCH {fmt_mm(ear)} × {fmt_mm(std)})", relpos=(0.3, 0), **c)
     v.lead(reach - 2, xb - 10, X(545), Z(xb - 100), f"BEARING PLATE\n{fmt_mm(tw)} × {fmt_mm(reach - th)} × {fmt_in(D.TPT)}\n(WELDED TO ARM)", relpos=(0, 0.3), **c)
     v.lead(reach - 12, xb + aw / 2 - 3, X(545), Z(xb + 90), f"BRACKET ARM\n{ARM_WIDE} TUBE\n× {fmt_mm(reach - th)}\n({fmt_mm(reach)} REACH)", relpos=(0, 0.7), **c)
-    v.lead(60, xb - 3, X(118), Z(xb - 80), f"GUSSET UNDER THE ARM\n(hidden), {fmt_mm(t.WALKWAY_GUSSET_REACH)} from the wall", relpos=(0, 0.3), **c)
-    top, low = y0 + 2 * half * k - 6, y0 - 5
-    v.dh(gap, gap + std, top - 3, fmt_mm(std), lbl_bg=True)
-    v.dh(0, lip, top - 26, fmt_mm(lip), color="#3A7A3A", lbl_bg=True)
+    v.lead(th + 2, xb, 8, Z(xb), f"GUSSET UNDER\nTHE ARM\n(hidden), {fmt_mm(t.WALKWAY_GUSSET_REACH)}\nfrom the wall", relpos=(1, 0.5), **c)
+    low = y0 - 5
+    v.dh(gap, gap + std, over + 14, fmt_mm(std), ref=xb - half)
+    v.dh(0, lip, over + 6, f"{fmt_mm(lip)} TO THE TRAY LIP", color="#3A7A3A", ref=xb - 60)
     v.dh(gap, gap + wide, low, fmt_mm(wide), ref=xb + half, above=False)
-    v.dh(gap + std, gap + wide, Z(xb - ear - 14), fmt_mm(wide - std), lbl_bg=True)
+    v.dh(gap + std, gap + wide, Z(xb - ear - 14), f"{fmt_mm(wide - std)} EXTENDED", lbl_bg=True)
     v.dv(X(560), xb - tw / 2, xb + tw / 2, fmt_mm(tw), ref=reach, lbl_bg=True)
     v.dv(X(600), xb - aw / 2, xb + aw / 2, f"{fmt_stock(aw)} ARM", ref=reach, lbl_bg=True)
     v.dv(X(640), xb - ear, xb, f"{fmt_mm(ear)} EAR", ref=gap + wide, lbl_bg=True)

@@ -70,7 +70,7 @@ def path_of(loops):
 LEAD_OK, LEAD_CUT, LEAD_MAX, LEAD_SAVE = 40, 0.5, 80, 20    # leaders, sheet mm: see Sheet.needless
 TIP_REACH = 1.2                                       # sheet mm round a leader's tip in which something must be drawn
 EDGE, EDGE_SHARE, COVERED = 40, 0.015, 0.03             # a label across a part's edge: how far two colors must differ (of 255), the share of the label on the second · the share of a label something may cover
-BOX_SHARE = 0.01                                      # share of a white box that may stand on parts
+PAPER, BOX_SHARE = 248, 0.01                                      # share of a white box that may stand on parts
 LINE_W, PART_SHARE, READS, FAINT = 1.6, 0.08, 4, 3.3          # a label on a part: mm, the widest thing that counts as a line · share of its box on parts · contrast it is set for · contrast that is a fault
 LINE_COST, LABEL_GAP = 6, 6                                 # mm of leader that crossing one drawn line is worth · mm between labels side by side
 
@@ -122,6 +122,7 @@ class Sheet:
         self.by = {p.key: p for p in parts}
         self.d, self.said, self.moved, self.breaks = (0, 0), [], [], []
         self.dims, self.bare, self.hatched = [], set(), {}
+        self.gratings = []                              # (outline, axes) of every deck drawn with its bars: a label there cuts a slot in them
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
@@ -475,6 +476,31 @@ class Sheet:
                         out.append((a[4].replace("\n", " "), b[4].replace("\n", " ")))
         return out
 
+    def _on_gratings(self, texts, box, name):
+        """Labels that stand on a grating: with or without a box, they stop its bars, which reads as a hole."""
+        from matplotlib.transforms import Bbox as Box
+        out = []
+        for q, b in zip(texts, box):
+            for g, ax in self.gratings:
+                if (c := Box.intersection(b, ax.bbox)) and min(c.width, c.height) > 2 and g.intersects_bbox(Box(ax.transData.inverted().transform(c.get_points())), filled=True):
+                    out.append(f"on a grating: {name(q)}")
+                    break
+        return out
+
+    def _pale(self, texts, box, name):
+        """White boxes on a part so pale that _under() takes it for paper."""
+        boxed = [(q, b) for q, b in zip(texts, box) if _boxed(q)]
+        for q, _ in boxed:
+            q.set_visible(False)
+        self.fig.canvas.draw()
+        pic, out = np.asarray(self.fig.canvas.buffer_rgba())[::-1, :, :3].min(axis=2), []
+        for q, b in boxed:
+            q.set_visible(True)
+            c = pic[max(0, int(b.y0)):int(b.y1) + 1, max(0, int(b.x0)):int(b.x1) + 1]
+            if c.size and ((c >= 230) & (c < PAPER)).mean() > 0.1:
+                out.append(f"white box on a pale part: {name(q)}")
+        return out
+
     def faults(self):
         """Labels that overlap each other, sit on the drawing without a white backing, leave the page or stand needlessly far from their feature."""
         self.fig.canvas.draw()
@@ -508,6 +534,7 @@ class Sheet:
                 ink.append(f"on the drawing's lines ({lines:.0%}): {name(q)}")
             elif (c := self._worst(q.get_color(), p)) < FAINT:
                 ink.append(f"faint on the part it stands on (contrast {c:.1f}): {name(q)}")
+        ink += self._on_gratings(texts, box, name) + self._pale(texts, box, name)
         cross, cover = self._crossing(texts, box)
         ink += [f"across a part's edge ({a:.0%} on the other side): {name(q)}" for q, a in cross]
         ink += [f"partly covered ({a:.0%}): {name(q)}" for q, a in cover]

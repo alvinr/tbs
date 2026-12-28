@@ -4,6 +4,7 @@
 import film_def as D
 import fp_corner_load as fl
 from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG
+from tbs_constants import FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_SCREW_CLR_D, FP_RACK_STOP_SCREW_CSK, FP_SADDLE_LEDGE, FP_SADDLE_W, FP_SIDE_WELD_GAP
 from tbs_constants import (FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_BR_SEAT_DX, FP_BR_SEAT_FILLET, FP_BR_SEAT_W, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CORNER_PLATE_CUT, CORNER_PLATE_HOLE_EDGE,
                            CORNER_PLATE_HOLE_P0, CORNER_PLATE_HOLE_SP, CORNER_PLATE_LEG, CORNER_PLATE_T, C_WID, FP_BRAKE_SEAT_SCREW_L,
                            FP_BRAKE_SEAT_SCREW_UP, FP_BRIDGE_SCREW_L, FP_BRIDGE_SCREW_TAIL, FP_BR_BEAM_SEAT_T, FP_BR_CLEAT_UP_H, FP_BR_PLATE_ARM_DROP,
@@ -162,8 +163,10 @@ def f2():
         "3. The left skate parks on the STUB and rolls across the cut when focusing closer — the L bracket (F10) carries the removable's end "
         "level with the stub and its upright stands against both webs, holding the two pieces in line; nothing stands proud inside the channel at the joint (thumb-screw tip under the roller track).",
         f"4. RACK-BACK STOP (Detail S, every rail's far end): ¼ × 1in 6061 bar cut {fmt_mm(FP_RACK_STOP_L)}, trimmed to {fmt_mm(FP_RACK_STOP_H)} tall, {fmt_mm(XSLIDE_UHMW_T)} UHMW bonded on the pinhole face. "
-        f"Rack the skate to FP_Y, butt the block's UHMW face on the carriage plate's far edge (block center {fmt_mm(FP_RACK_STOP_ZC)} above the web centerline — the load rollers pass beneath, the keepers above; end on the web), "
-        f"match-drill 2× Ø4.5 through the web at ±{FP_RACK_STOP_SCREW_DZ}mm about the block center, countersink the web's outer face, M4×{FP_RACK_STOP_SCREW_L} flat-heads flush. FP_Y is then the focus datum.",
+        f"Rack the skate to FP_Y, butt the block's UHMW face on the carriage plate's far edge (block center {fmt_mm(FP_RACK_STOP_ZC)} above the web centerline: the load rollers pass beneath, the keepers above, each {fmt_mm(FP_RACK_STOP_ROLLER_CLR)} clear; end on the web), "
+        f"match-drill 2× {fmt_dia(FP_RACK_STOP_SCREW_CLR_D)} through the web at ±{FP_RACK_STOP_SCREW_DZ}mm about the block center, countersink {fmt_dia(FP_RACK_STOP_SCREW_CSK)} in the web's outer face, M3×{FP_RACK_STOP_SCREW_L} flat-heads flush, Loctite 222. FP_Y is then the focus datum. "
+        "PACK IT OUT to the steel at the wall, which takes the push: BL, TL and BR a second ¼in piece the block's size + a 1/16in packer; TR the packer alone, against the seat's upstand. With the rail screwed down and the face on the plate at FP_Y, measure the space behind the block at both ends and "
+        "file the packer until the stack just slides in; the stop's face must stay at FP_Y. Then bond the stack to the block's back (DP8010).",
         f"5. END COPE (Detail K) — TR both ends, TL removable near end, TL stub far end; the BL pieces and BR are NOT coped (dashed on the left pieces). Cut the top flange and the upper {fmt_mm(FP_RAIL_COPE_D)} of web back to {fmt_mm(FP_RAIL_COPE_YD)} from the wall: "
         f"the rail end passes under the container's top side rail. MEASURE that rail first (Sheet E8).",
     ]
@@ -191,7 +194,7 @@ def f3():
         f"bottoms on the ledge with the stack at {fmt_mm(FP_TR_BRAKE_SPRING_H)} = {FP_TR_BRAKE_FORCE} N (C4); check at the bench with a scale, shim the pad to set. "
         f"Seat legs: 2× M4×{FP_BRAKE_SEAT_SCREW_L} flat-head each, head flush; match-drill + tap M4 into the carriage plate {fmt_mm(FP_BRAKE_SEAT_SCREW_UP)} above the leg bottom.",
         f"7. GUIDE ROLLERS (Detail G): 2× 6001-2RS (440C, McMaster 4648K202) on Ø12 h9 304 pins bonded into the 6061 C bracket's arms (Loctite 638), inner rings bonded on the pins (Loctite 641), "
-        f"a {FP_GUIDE_SHIM_T:g}mm shim under each. Fit the bracket into the channel through the opening (2× M5×{FP_GUIDE_SCREW_L} flat-head → J1 spacer), then match-drill the lips (F2 Detail L).",
+        f"a {FP_GUIDE_SHIM_T:g}mm shim under each. Fit the bracket into the channel through the opening (2× M4×{FP_GUIDE_SCREW_L} flat-head → J1 spacer, Loctite 243), then match-drill the lips (F2 Detail L).",
     ]
 
 
@@ -278,13 +281,13 @@ def f7():
 
 def f9():
     pw, pt, proj, st, gh = FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H
-    sw, ush, bph, exh = D.SADDLE_W, FP_JOINT_TOP_H, gh + st + FP_JOINT_TOP_H, FP_SADDLE_EXT_H
+    sw, ush, bph, exh = FP_SADDLE_W, FP_JOINT_TOP_H, gh + st + FP_JOINT_TOP_H, FP_SADDLE_EXT_H
     return [
         "WALL-SEAT SADDLE (ICP-11) — 4 OFF (TR-near + TR-far right seats, View B holes; BL-near + TL-near left drop-in seats, View D):",
         "GENERAL TOL: linear ±1.0mm; hole position ±0.5mm; welds per AWS D1.1, 5mm fillet all round UNO.",
         f"1. A36 MILD STEEL, cut: back-plate {fmt_num(pw)}×{fmt_num(bph)}mm × {fmt_in(pt)} · exterior plate {fmt_num(pw)}×{fmt_num(exh)}mm × {fmt_in(pt)} · seat {sw}×{proj}mm × {fmt_in(st)} · "
-        f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats + side plate {FP_LIFT_NEAR_LEG_L}×{fmt_mm(ush)} × {fmt_in(FP_LIFT_NEAR_LEG_T)}.",
-        "2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side plate along its bottom to the seat (outer side only — the inner face stays flush for the rail web) and up its vertical edge to the upstand. Drill the 4× Ø13.5 through the back-plate and the exterior plate "
+        f"upstand {sw}×{ush}mm × {fmt_in(pt)} · gusset {proj}×{gh}mm × {fmt_in(pt)} (right triangle) · LEFT seats: seat and upstand {fmt_num(sw + FP_SADDLE_LEDGE)}mm wide, the extra {fmt_mm(FP_SADDLE_LEDGE)} on the cargo-door side, + side plate {FP_LIFT_NEAR_LEG_L}×{fmt_mm(ush)} × {fmt_in(FP_LIFT_NEAR_LEG_T)}.",
+        f"2. Weld seat, upstand and gusset to the back-plate (owner); LEFT seats: weld the side plate to the seat's ledge and up to the upstand, on its outer side only (the inner face stays flush for the rail web), leaving out {FP_SIDE_WELD_GAP}mm under the thumb screw's knob (View D). Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
         f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×75 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7), plate tops level. The two LEFT saddles sit behind the folded cargo door: 4× M12×70 countersunk (91263A945) each, Ø24 × 90° countersinks in the exterior plate, heads flush. The plates and bolts stop {fmt_mm(FP_JOINT_TOP_H)} above the seat, so the three TOP saddles pass under the container's top side rail (Sheet E8 — measure it first). "
         "RIGHT seats: the rail sits on the seat, end against the upstand, and 2× M8×12 A4 flat-head screw it DOWN into the seat's tapped holes. "

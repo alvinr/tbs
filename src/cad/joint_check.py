@@ -41,7 +41,7 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("EDGE", r"^Switch screw", r"^EP access panel", "the battery switch's own corner holes round the opening for its body"),
     ("EDGE", r"^Clip screw, lip", r"^Cross-member clip|^Plywood side lip", "#14 beside the clip's other leg; the 18mm ply behind has the rest of the lip"),
     ("EDGE", r"^.. lip screw", r"^Depth rail|^Rail lip", "M3 on the center of a 1/4in bar, the widest the rollers leave room for; one every 300mm, they locate the lip"),
-    ("EDGE", r"^.. stop screw", r"^Rack-back stop|^Depth rail", "two M4 in a 13mm block between the load roller and the keeper; the block is pushed along the screws' heads, not off them"),
+    ("EDGE", r"^.. stop screw", r"^Rack-back stop|^Depth rail", "two M3 in a 15mm block between the load roller and the keeper; they only hold it, the packing behind it takes the push"),
     ("EDGE", r"^.. tilt bolt", r"^Clevis U", "the leg ends are cut round the bolt so that they clear the hanger over the whole tilt and swing (FP_CLEVIS_END_R)"),
     ("EDGE", r"^Roof cap bolt", r"^Post-end plug", "the plug is a disc welded into the post's end: its rim is held all round"),
     ("EDGE", r"^Stay anchor bolt", r"^Container near wall", "the 1.6mm corrugated sheet is clamped between two 1/2in plates; the crush sleeve carries the bolt"),
@@ -58,7 +58,6 @@ KNOWN = [       # (kind, fastener, part, reason)
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
     ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
-    ("CROWD", r"^.. (guide|stop|bridge) screw", "", "decision 126"),
 ]
 
 

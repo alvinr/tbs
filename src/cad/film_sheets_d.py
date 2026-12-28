@@ -262,7 +262,7 @@ def f9():
     k, g, h = 1 / 1.3, "TR-rl-saddle-near-", "TL-rl-saddle-near-"
     pw, pt, st = t.FP_CORNER_SEAT_PLATE_W, t.FP_CORNER_SEAT_PLATE_T, t.FP_CORNER_SEAT_T
     x0, x1, top = c.cx - pw / 2, c.cx + pw / 2, c.zb + t.FP_JOINT_TOP_H
-    bot, seat, w = c.zb - st - t.FP_CORNER_SEAT_GUSSET_H, c.zb, D.SADDLE_W / 2
+    bot, seat, w = c.zb - st - t.FP_CORNER_SEAT_GUSSET_H, c.zb, t.FP_SADDLE_W / 2
     hx = [c.cx + q * t.FP_SADDLE_BOLT_DX for q in (-1, 1)]
     hz = [top - t.FP_JOINT_BOLT_EDGE - q for q in (t.FP_SADDLE_BOLT_DZ, 0)]
     a = about(s, 34, 216, 130, 160, k, c.cx, (bot + top) / 2, look="near")
@@ -310,22 +310,24 @@ def f9():
     lx, z = l.cx, l.zb
     s.title(280, 199, "D — LEFT SEAT (BL/TL near): seat PLAN, and the side plate from the cargo-door side (1:1.3)")
     p = s.view(130, 88, 70, 98, k, lx - 45, -4, look="top")
-    p.see([h + q for q in ("back", "seat", "upstand", "side", "dowel")], fasteners=False)
+    p.see([h + q for q in ("back", "seat", "upstand", "side", "dowel", "side-weld")], fasteners=False)
     end, sx = f + proj, l.wo - t.FP_LIFT_NEAR_LEG_T
     p.cl(lx, 2, lx, end + 6)
     dx, (d0, d1) = lx + t.FP_LIFT_PIN_DX, (f + y for y in t.FP_LIFT_NEAR_PIN_YD)
     p.dv(214, f, end, fmt_mm(proj), ref=lx + w, right=True)
     p.dv(202, f, d0, fmt_mm(d0 - f), ref=dx, right=True)
     p.dv(202, d0, d1, fmt_mm(d1 - d0), ref=dx, right=True)
-    p.dv(122, f, f + pt, fmt_in(pt), ref=lx - w)
-    p.dh(lx - w, lx + w, 187, fmt_mm(2 * w), ref=end)
-    p.dh(lx, dx, 176, fmt_mm(dx - lx), ref=(end, d1))
+    lo = lx - w - t.FP_SADDLE_LEDGE
+    p.dv(122, f, f + pt, fmt_in(pt), ref=lo)
+    p.dh(lo, lx + w, 191, fmt_mm(lx + w - lo), ref=end)
+    p.dh(lo, lx, 183, fmt_mm(lx - lo), ref=end)
+    p.dh(lx, dx, 183, fmt_mm(dx - lx), ref=(end, d1))
     p.dh(l.wo, lx, 82, fmt_mm(lx - l.wo), ref=(f + pt, f), above=False)
     p.dh(sx, l.wo, 82, fmt_in(l.wo - sx), ref=f + pt, above=False)
-    p.lead(dx - 3, d1 + 3, 118, 178, f"2× Ø{t.FP_LIFT_PIN_D} H7 THRU\n(dowels Ø{t.FP_LIFT_PIN_D}×{t.FP_LIFT_NEAR_PIN_L}, pressed)", ha="right")
-    p.lead(sx + 1, end - 18, 118, 152, "side plate on the cargo-door\nedge, inner face flush with\nthe rail web", ha="right")
+    p.lead(dx - 3, d1 + 3, 118, 140, f"2× Ø{t.FP_LIFT_PIN_D} H7 THRU\n(dowels Ø{t.FP_LIFT_PIN_D}×{t.FP_LIFT_NEAR_PIN_L}, pressed)", ha="right")
+    p.lead(sx + 1, end - 18, 118, 172, "side plate on the cargo-door\nedge, inner face flush with\nthe rail web", ha="right")
     u = s.view(270, 100, 110, 72, k, end + 10, l.zb - st - 14, look="right")
-    u.see([h + q for q in ("back", "seat", "upstand", "side")], fasteners=False)
+    u.see([h + q for q in ("back", "seat", "upstand", "side", "side-weld")], fasteners=False)
     g0, lz = f + pt, l.zb
     ty, tz = f + t.FP_LIFT_NEAR_THUMB_YD, lz + t.FP_LIFT_THUMB_Z
     u.dh(ty, g0, 96, fmt_mm(ty - g0), ref=(tz, lz), above=False)
@@ -334,8 +336,10 @@ def f9():
     u.dv(374, lz, tz, fmt_mm(tz - lz), ref=(f, ty), right=True)
     u.dv(268, lz - st, lz, fmt_in(st), ref=end)
     u.lead(g0 + 30, lz + 42, 398, 178, f"SIDE PLATE — A36, ¼in, {t.FP_LIFT_NEAR_LEG_L} × {fmt_mm(t.FP_JOINT_TOP_H)},\ntop level with the upstand; at the cargo-door edge;\ninner face flush with the rail web (plan)")
-    u.lead(ty - 3, tz - 2, 398, 134, "Ø6.6 = M6 thumb screw; keep the weld\nflat where its knob turns")
-    u.lead(g0 + 30, lz, 398, 106, "weld: bottom (outer side only)\n+ the upstand edge")
+    u.lead(ty - 3, tz - 2, 398, 142, "Ø6.6 = M6 thumb screw")
+    half = t.FP_SIDE_WELD_GAP / 2
+    u.lead(g0 + 20, lz + 2, 398, 120, f"weld {fmt_mm(t.FP_SADDLE_WELD)} fillet, outer side only: along the\nseat {fmt_mm(ty - half - g0)} + {fmt_mm(g0 + t.FP_LIFT_NEAR_LEG_L - ty - half)}, up the upstand {fmt_mm(t.FP_JOINT_TOP_H)}")
+    u.lead(ty + 6, lz + 1, 398, 98, f"no weld for {fmt_mm(2 * half)} under the thumb\nscrew's knob, centered on the hole")
     s.notes(N.f9())
     return s
 

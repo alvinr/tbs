@@ -20,15 +20,15 @@ a sign-off is never out of date without showing it.
 |---|---|---|---|---|---|---|
 | Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | `156df9c8e` | Decision 113 (gasket ring removed): no sheet drew the ring, so none changes. It is gone from the 3D models, report and costs. `6ffeecf49`, drawing only, no part or size changed: threads are drawn on every bolt and screw and in every tapped hole, right through a tapped plate, as asked for all sheets on 2026-12-27; no white box stands behind a label on a part; screws have their points; Sheet 4's rim angle leader no longer crosses a dimension, Sheet 5's mount-plate labels stand apart and clear of the weld. 2026-12-27, two labels moved and nothing else, agreed beforehand: Sheet 4 "11.1mm GRIP" now stands above the cap, and Sheet 11 "52.3mm STANDOFF" to the left of the stile, so neither lies across a part |
 | Hinged panel (`panel`) | 20: `hingepanel-sheet1` to `hingepanel-sheet20` | Signed off by the owner, after a second review with all eight points and the threads in | 2026-12-27 | 1. Sheet 2: show how the frame is secured to the post. 2. Sheet 3: the person centered in the drum. 3. Sheet 4: the hinge frame's connection to the pivot post. 4. and 5. Sheets 6 and 11: white boxes behind text look like cut slots. 6. and 7. Sheet 13 Detail C and Sheet 16: screws need their points. 8. Sheet 20: how is the HDPE secured in the U-channel? "let me review after the changes" (2026-12-27) | `7de020322` | Nothing yet. Before the sign-off, labels that ran across a part's edge moved on Sheets 1, 10, 14, 15 and 18; no part or size changed. Still to come: decision 119 (the hub), if built, changes Sheets 10 and 14, and those two then go back to the owner |
-| Film plane (`film`) | 20 | Reviewed 2026-12-27, seven points, **not signed off** | | "1. sheet e5, we are missing the view of the rail break (beam hides it), we perhaps need another diagram from the film brake side 2. sheet e6 - the tie rob end doe snot have its thread 3. sheet f2/3/4/8/9 - we hve been doing fab sheets in black & white, why doe sthis have color? 4. sheet f3 - details G, the CSK bolts look too close together 5. sheet f6 - detail a, the distance from the top holes doe snot have a dim v 6. sheet f7 - the dim v's are nost nested by hight like the orginal 7. sheet f9 - detail d, the left vertical is not aligned with the seat edge" | Points 1, 2, 3, 5 and 6 are drawn (2026-12-27): E5 has a View D of the rail brake from the web side; the rod end and the other bought parts show their threads; every F sheet is black and white, parts told apart by hatching; F6 has the 25.4mm; dimensions nest shortest inside on every film sheet. Points 4 and 7 are design faults and come back as questions | |
+| Film plane (`film`) | 20 | Reviewed 2026-12-27, seven points, **not signed off** | | "1. sheet e5, we are missing the view of the rail break (beam hides it), we perhaps need another diagram from the film brake side 2. sheet e6 - the tie rob end doe snot have its thread 3. sheet f2/3/4/8/9 - we hve been doing fab sheets in black & white, why doe sthis have color? 4. sheet f3 - details G, the CSK bolts look too close together 5. sheet f6 - detail a, the distance from the top holes doe snot have a dim v 6. sheet f7 - the dim v's are nost nested by hight like the orginal 7. sheet f9 - detail d, the left vertical is not aligned with the seat edge" | Points 1, 2, 3, 5 and 6 are drawn (2026-12-27): E5 has a View D of the rail brake from the web side; the rod end and the other bought parts show their threads; every F sheet is black and white, parts told apart by hatching; F6 has the 25.4mm; dimensions nest shortest inside on every film sheet. Points 4 and 7 were design faults, approved as 126 and 127 and built 2026-12-27: E7, F2, F3, F4, F9 and F10 changed. Ready for a second look | |
 | Walkway (`walkway`) | 23 | Not reviewed yet | | | | |
 | Water system (`water`) | 3 | Not reviewed yet | | | | |
 | Water panel (`waterpanel`) | 4 | Not reviewed yet | | | | |
-| Spray bar and tray (`spray`) | 18 | Not reviewed yet | | | | |
+| Spray bar and tray (`spray`) | 18 | Reviewed 2026-12-27, six points, **not signed off** | | "1. sheet 3- show the walkway with a lower alpha so the whole varriage can be seen 2. sheet 7 - nozzel connection, show as a barbed connection 3. sheet4 - show nozzel as a barded connection 4. sheet 5 - show an extra cable tie between the last barb and the pipe terminator 5. sheet 10 - whould be black and whie 6. tray=slope sheet 3/4 - not clear how the water rides over the join". On point 6: "water flowing over, the lapped plates shoudl form a cascade, like a wier, nit a dam" | To do | |
 | Tote frame (`ibc`) | 16 | Not reviewed yet | | | | |
 | Electrical (`electrical`) | 12 | Not reviewed yet | | | | |
 | Ventilation (`vent`) | 5 | Not reviewed yet | | | | |
-| Pinhole disc holder (`disc`) | 5 | Not reviewed yet | | | | |
+| Pinhole disc holder (`disc`) | 5 | Reviewed 2026-12-27, one point, **not signed off** | | "1. need to have dim enstions for all the hole centers re-do and I will review again" | To do | |
 | Shelf (`shelf`) | 5 | Not reviewed yet | | | | |
 | Container (`container`) | 8 | Not reviewed yet | | | | |
 | Mini TBS (`mini`) | 1 | Not reviewed yet | | | | |
@@ -156,9 +156,9 @@ Each has a before/after picture; the path is under *Details*.
 | 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | **To be redone with every connector drawn.** Was: Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | **To be redone with every connector drawn.** Was: Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 125 | On all four totes the dip tube can't be fitted as drawn: a Ø21.3mm pipe through a ½in threaded hole of about Ø18.4mm. Nothing else is shown holding it | Tap the bushing's hole from below as well, and screw the dip tube up into it with a ½in adapter | approved for the bottom totes, why can't the top topes be the same? "125, why can't the top totes be the same? approved for the pipes inside the tote, bottom and top approved if they both run under the ibc frame" (2026-12-27) |
-| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart |yes to all three: "1-4 yes" (2026-12-27) |
-| 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob |yes: "1-4 yes" (2026-12-27) |
-| 128 | Pipe lines with every connector drawn: of 25 lines only 2 can be made as drawn, and no listed part joins a hose to a pump | Approve one sample line first, P-03 to the X4 port: a swivel elbow and a hose at the pump, then one straight pipe. The other lines follow the same way | |
+| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | yes to all three: "1-4 yes" (2026-12-27), and "126 - approved" |
+| 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob | yes: "1-4 yes" (2026-12-27) |
+| 128 | Pipe lines with every connector drawn: of 25 lines only 2 can be made as drawn, and no listed part joins a hose to a pump | Approve one sample line first, P-03 to the X4 port: a swivel elbow and a hose at the pump, then one straight pipe. The other lines follow the same way | "128 - proposal approved" (2026-12-27). Built once the elbow's sizes are confirmed; the other lines are drawn first and come back for approval |
 
 ### Adopting build123d
 
@@ -2242,7 +2242,12 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Cost, estimated:** one pack of M4×20 in place of the M5×25 pack (`fp-guide-screw`), so little or no change. The packing needs a second 1ft length of the stop's bar (`fp-rack-stop`, $5.19) and a strip of 1/16in aluminum, a few dollars.
 - **Changes if yes:** Sheets F3, F4, E5 and the rail sheets, the 3D, the parts list and costs, the film plane report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/126-countersinks.png`
-- **Now:** nothing changed.
+- **Now:** built, 2026-12-27, all three.
+    - Measured on the parts with the plane fully back at FP_Y: 1.7mm from the taller block to the nearest roller. The block's height above the rail's center was worked out again for this. The wall bolts' washers stay 3.8mm clear of the packing.
+    - The left stub doesn't come out for transport, so its packing never moves. Nothing is in the way of the part that lifts out.
+    - The second piece and the packer are glued to the back of the block with the tray's acrylic adhesive, once the packer is filed. The proposal didn't say how they are held.
+    - The M4×20 screw is on the parts list as Zoro G9787477, 50 for $3.15, "SKU TO VERIFY": the number and price come from a search result, and no data sheet is on file. The packer strip is an estimate, $3 to $8.
+    - Cost: film plane +$3 to +$8, tote frame +$9, because the M5×25 pack is no longer shared.
 - **OK to use two M4 on the guide brackets (A)?**
 - **OK to pack the stops out to the steel at the wall, with two M3 and the 15mm block (A)?**
 - **OK to move the left stub's screw 1mm?**
@@ -2268,7 +2273,7 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Cost:** none expected. The two seats are cut from the same plate, whose layout has to be checked.
 - **Changes if yes:** Sheet F9, the 3D, the plate's cut list, the film plane report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/127-seat-side-plate.png`
-- **Now:** nothing changed.
+- **Now:** built, 2026-12-27. The two lengths of weld are 38mm and 36mm. The seat's upstand is 8mm wider as well: the side plate's end weld stands on it, and it had the same missing ledge. The upstand stays 11mm clear of the wall bolt's washer.
 - **OK to make the two left seats 8mm wider (A)?**
 
 ### 128. The pipe lines with every connector drawn
@@ -2340,7 +2345,12 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 
 - **Measured, from makers' sheets on file:** adapters, tote barbs, 2in bushing, elbows, hose, pump and bulkhead.
 - **Estimated or without a sheet:** pump barbs, both kinds of clamp, the tee's length (taken as an elbow's), the reducer at filter F1 (8mm), and 40mm of free hose in each jumper, which is my own least length. A valve is taken as 66mm and a check valve as 64mm, as drawn.
-- **Now:** nothing changed. 121 to 124 wait for this.
+- **Now:** approved, 2026-12-27; nothing built until the elbow's sizes are confirmed.
+- **Rules for the other lines:**
+    - The same few connectors on every pump and every tote cap, so the parts list gets shorter.
+    - A suction hose must not collapse or kink: its data sheet gives the vacuum it stands and its least bend.
+    - Every pump and filter comes off without cutting a pipe.
+    - 121 to 124, and the upper totes' lines under the cage rail (125), are answered in these drawings.
 - **OK to build P-03 to X4 this way, once the elbow's sizes are confirmed, and to work out the other lines the same way?**
 
 ## Errors found in today's drawings and models

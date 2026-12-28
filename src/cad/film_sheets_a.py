@@ -79,8 +79,8 @@ def e7():
     bands(v, 105, 325)
     v.see(["BR-rl-"], fasteners=True)
     v.lead(-15, c.zc + 12, 80, 146, "wall plate + seat → wall — EXTERIOR plate + 4× M12 (hex heads OUTSIDE);\nBR = combined corner plate (F11) · TR = wall-seat saddle (F9)")
-    v.hidden("BR-rl-stop", "BR-rl-stop-face")
-    v.lead(t.FP_Y, c.zc + 6, 350, 146, "RACK-BACK STOP at FP_Y (2262mm) — UHMW-faced block on the web (dashed,\ninside), every rail's far end; the carriage plate bears on it (F2 Detail S)")
+    v.hidden("BR-rl-stop", "BR-rl-stop-face", "BR-rl-stop-pack", "BR-rl-stop-packer")
+    v.lead(t.FP_RACK_STOP_YD + 2, c.zc - 4, 350, 146, "RACK-BACK STOP at FP_Y (2262mm) — UHMW-faced block on the web (dashed,\ninside), packed out to the wall's steel, every rail's far end;\nthe carriage plate bears on it (F2 Detail S)")
     v.lead(t.C_WID - 25, c.zb - 8, 350, 80, "BR: no end flange — the rail end butts the plate and\n2× M8 flat-head screw it DOWN to the seat (F11)")
     s.notes(N.e7())
     return s

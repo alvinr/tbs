@@ -96,15 +96,19 @@ def f2():
     v = s.view(34, y + 22, 76, 22, k, x0 - 4, bz - 9)
     v.see([g], ["TL-rl-stop-face"], fasteners=False)
     for q in (-1, 1):
-        tap(v, x0, bz + q * t.FP_RACK_STOP_SCREW_DZ, 4, 3.3, t.FP_RACK_STOP_SCREW_DEPTH, dirx=1)
+        tap(v, x0, bz + q * t.FP_RACK_STOP_SCREW_DZ, 3, t.FP_RACK_STOP_SCREW_TAP_D, t.FP_RACK_STOP_SCREW_DEPTH, dirx=1)
     v.dh(x0, x1, y + 43, fmt_mm(x1 - x0), ref=bz)
     v.dv(110, bz - t.FP_RACK_STOP_H / 2, bz + t.FP_RACK_STOP_H / 2, fmt_mm(t.FP_RACK_STOP_H), ref=x1, right=True)
     v.dv(32, bz - t.FP_RACK_STOP_SCREW_DZ, bz + t.FP_RACK_STOP_SCREW_DZ, fmt_mm(2 * t.FP_RACK_STOP_SCREW_DZ), ref=x0)
-    v = s.view(34, y - 2, 76, 20, k, x0 - 4, by - 3, look="top")
+    v = s.view(34, y - 8, 76, 28, k, x0 - 4, by - 3, look="top")
     v.see([g], fasteners=False)
     v.dv(110, by, by + t.XSLIDE_UHMW_T, fmt_mm(t.XSLIDE_UHMW_T), ref=x1, right=True)
     v.dv(122, by + t.XSLIDE_UHMW_T, by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T, fmt_in(t.FP_RACK_STOP_T), ref=x1, right=True)
-    s.text(12, y - 8, f"S2 plan: the thin layer, UHMW, faces the pinhole; 2× M4 tapped {t.FP_RACK_STOP_SCREW_DEPTH}mm deep", fs=6.2)
+    p0 = by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T
+    v.dv(110, p0, p0 + t.FP_RACK_STOP_T, fmt_in(t.FP_RACK_STOP_T), ref=x1, right=True)
+    v.lead(x0 + 24, p0 + t.FP_RACK_STOP_T + t.FP_RACK_PACKER_T / 2, 60, y + 21, "packer, 1/16in, filed to fit")
+    s.text(12, y - 11, f"S2 plan, pinhole at the bottom: UHMW, block (2× M3 tapped {t.FP_RACK_STOP_SCREW_DEPTH}mm deep),\n"
+           f"second ¼in piece, packer. TR: packer only, {fmt_mm(tl.cx + t.FP_SADDLE_W / 2 - x0)} long, no second piece", fs=6.2)
     # L: lips
     v = s.view(222, y - 30, 72, 84, 0.95, tl.wo - 8, zb - 6)
     s.title(210, y + 58, "DETAIL L — RAIL LIPS ×12 (2 per rail): section on a lip screw", ha="left")
@@ -223,7 +227,7 @@ def f3():
     v.dv(402, load, gz[0], fmt_mm(gz[0] - load), ref=(ax[1], b.py), right=True)
     v.dv(402, *gz, fmt_mm(gz[1] - gz[0]), ref=b.py, right=True)
     v.lead(ax[1] + 6, keep + 1, 432, 382, "4× Ø6.6, 90° csk Ø12.4 on the OUTER face\n(M6 flat-head → axle; 2 load + 2 keeper)")
-    v.lead(b.py + 2.8, gz[1] - 1, 432, 316, "2× Ø5.5 thru on the plate center — guide bracket\n(M5×25 flat-head → J1 spacer, Detail G)")
+    v.lead(b.py + 2.8, gz[1] - 1, 432, 316, f"2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)} thru on the plate center — guide bracket\n(M4×{t.FP_GUIDE_SCREW_L} flat-head → J1 spacer, Detail G)")
     v.lead(b.bc + 4.5, j1[1], 432, 258, "J1: 3× Ø9 in one column, 90° csk Ø18 on the RAIL-side\nface (M8×20 flat-head → J1 spacer, Sheet F4)")
     v.lead(*[(j.at[1] + 1.7, j.at[2]) for j in J if j.name == "BL brake seat screw"][1], 432, 398, "2× M4 match-drilled for the rail-brake seat (BL, BR, TR)")
     # G: guide bracket
@@ -243,8 +247,8 @@ def f3():
     v.dv(372, c.zc + t.FP_GUIDE_SCREW_Z[0], c.zc + t.FP_GUIDE_SCREW_Z[1], fmt_mm(t.FP_GUIDE_SCREW_Z[1] - t.FP_GUIDE_SCREW_Z[0]), ref=c.pin + 8, right=True)
     s.text(406, y + 82, f"6061-T6 C bracket ×4, a {t.FP_GUIDE_ARM_W}mm slice of 2 × 2in bar;\narm ends R8 about the pin bore.\nPin bores Ø12.00 +0.02/+0.05 thru the arms; Ø12 h9 304\n"
            f"pins {fmt_mm(t.FP_GUIDE_PIN_L)} long, bonded in (Loctite 638), flush with\nthe arm's far face.\nGuides 6001-2RS (12 × 28 × 8, 440C), inner ring bonded on\n"
-           f"the pin (Loctite 641) over a {t.FP_GUIDE_SHIM_T:g}mm 12 × 18 shim\n(98089A344; drill the ID to Ø12.2 if tight).\nSpine: 2× Ø5.5, 90° csk Ø10.4 on the channel face;\n"
-           f"M5×{t.FP_GUIDE_SCREW_L} flat-heads through the plate into the J1 spacer,\ntapped M5 {t.FP_GUIDE_SCREW_TAP}mm deep (F4 View F).\n"
+           f"the pin (Loctite 641) over a {t.FP_GUIDE_SHIM_T:g}mm 12 × 18 shim\n(98089A344; drill the ID to Ø12.2 if tight).\nSpine: 2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)}, 90° csk {fmt_dia(t.FP_GUIDE_SCREW_CSK)} on the channel face;\n"
+           f"M4×{t.FP_GUIDE_SCREW_L} flat-heads through the plate into the J1 spacer,\ntapped M4 {t.FP_GUIDE_SCREW_TAP}mm deep, bottoming tap (F4 View F).\n"
            f"Bottom guide {t.FP_GUIDE_BOT_GAP:g}mm over the bottom flange, top guide\n{t.FP_GUIDE_TOP_GAP:g}mm under the top flange (E5 A-A).", fs=6.2)
     s.notes(N.f3())
     return s
@@ -330,17 +334,17 @@ def f4():
     v.see(["BL-sk-spacer"], fasteners=False)
     w = t.FP_J1_SPACER_W / 2
     v.cl(c.bc, z0 - 4, c.bc, z0 + t.FP_J1_SPACER_L + 4)
-    m8, m6, m5 = [z0 + q for q in t.FP_J1_SCREW_Z], [c.g0 + q for q in t.FP_ZBAR_SCREW_Z], [c.zc + q for q in t.FP_GUIDE_SCREW_Z]
+    m8, m6, m4 = [z0 + q for q in t.FP_J1_SCREW_Z], [c.g0 + q for q in t.FP_ZBAR_SCREW_Z], [c.zc + q for q in t.FP_GUIDE_SCREW_Z]
     for z in m8:
         v.circle(c.bc, z, 4, zorder=8, **HID)
-    for z in m5:
-        v.circle(c.py, z, 2.5, zorder=8, **HID | {"ec": GUIDE, "color": GUIDE})
+    for z in m4:
+        v.circle(c.py, z, t.FP_GUIDE_SCREW_D / 2, zorder=8, **HID | {"ec": GUIDE, "color": GUIDE})
     v.dv(462, z0, z0 + t.FP_J1_SPACER_L, fmt_mm(t.FP_J1_SPACER_L), ref=c.bc - w)
     v.dh(c.bc - w, c.bc + w, y - 1, fmt_stock(2 * w), ref=z0, above=False)
-    for px, run, note, name, color in ((510, m8, "", "M8 (J1)", "#404040"), (524, m6, " (ref)", "M6 (ref)", "#404040"), (538, m5, "", "M5 (G)", GUIDE)):
+    for px, run, note, name, color in ((510, m8, "", "M8 (J1)", "#404040"), (524, m6, " (ref)", "M6 (ref)", "#404040"), (538, m4, "", "M4 (G)", GUIDE)):
         for a, b in zip([z0, *run], run):
             v.dv(px, a, b, fmt_mm(b - a) + note, ref=(c.bc + w if a == z0 else c.bc, c.bc), right=True, fs=5.8)
         s.text(px, y - 2, name, fs=5.4, ha="center", color=color)
-    s.text(456, 404, f"3× M8 tapped {t.FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed);\n2× M5 tapped {t.FP_GUIDE_SCREW_TAP}mm deep from the BACK (guide bracket,\nF3 G); 3× M6 transfer-tapped from the bar face (solid)", fs=5.8)
+    s.text(456, 404, f"3× M8 tapped {t.FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed);\n2× M4 tapped {t.FP_GUIDE_SCREW_TAP}mm deep from the BACK (guide bracket,\nF3 G); 3× M6 transfer-tapped from the bar face (solid)", fs=5.8)
     s.notes(N.f4())
     return s

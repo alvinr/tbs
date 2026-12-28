@@ -35,7 +35,6 @@ CATALOG = t.FASTENERS | {
 }
 CATALOG |= {
     "91287A113": dict(kind="hex", d=4, L=12, head_af=7, head_h=2.8),
-    "92125A130": dict(kind="flat", d=3, L=10, head_d=6, head_h=1.7, key=2),
     "96016A501": dict(kind="knob", d=6, L=10, head_d=38, head_h=12.2, hub_d=16, hub_h=1, color="#2A2A2A"),
     "91247A722": dict(kind="hex", d=12.7, L=63.5, head_af=19.05, head_h=7.95),
     "90101A252": dict(kind="nyloc", d=12.7, af=19.05, h=7.94),

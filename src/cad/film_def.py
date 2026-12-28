@@ -133,8 +133,15 @@ def rail(c, P, J, ghost):
     add("stop-face", "Rack-back stop — UHMW face", bx(c.wi, end, stop_y, stop_y + t.XSLIDE_UHMW_T, sz0, sz0 + t.FP_RACK_STOP_H), "UHMW", "fp-pad-stock", POLY)
     sy = stop_y + t.XSLIDE_UHMW_T
     add("stop", "Rack-back stop block", bx(c.wi, end, sy, sy + t.FP_RACK_STOP_T, sz0, sz0 + t.FP_RACK_STOP_H), "6061", "fp-rack-stop", CAR)
-    bolt_row(J, [(c.wo, sy + t.FP_RACK_STOP_T / 2, c.zc + t.FP_RACK_STOP_ZC + q * t.FP_RACK_STOP_SCREW_DZ) for q in (-1, 1)], f"{tag} stop screw", "92125A188", "fp-brake-seat-screw",
+    bolt_row(J, [(c.wo, sy + t.FP_RACK_STOP_T / 2, c.zc + t.FP_RACK_STOP_ZC + q * t.FP_RACK_STOP_SCREW_DZ) for q in (-1, 1)], f"{tag} stop screw", "92125A130", "fp-rail-lip-screw",
              (c.cin, 0, 0), [g + rails[-1]], t.FP_RAIL_WEB_T, g + "stop", tap=t.FP_RACK_STOP_SCREW_DEPTH, moves=False)
+    y = sy + t.FP_RACK_STOP_T                                    # packed out to the steel at the wall, which takes the push
+    if c.left or c.low:
+        add("stop-pack", "Rack-back stop packing", bx(c.wi, end, y, y + t.FP_RACK_STOP_T, sz0, sz0 + t.FP_RACK_STOP_H), "6061", "fp-rack-stop", CAR)
+        y += t.FP_RACK_STOP_T
+    else:
+        end = c.cx + c.cin * t.FP_SADDLE_W / 2                   # TR: as far as the seat's upstand reaches
+    add("stop-packer", "Rack-back stop packer", bx(c.wi, end, y, y + t.FP_RACK_PACKER_T, sz0, sz0 + t.FP_RACK_STOP_H), "6061", "fp-rack-packer", CAR)
     if c.left:
         far_flange(c, P, J)
         lift_out(c, P, J)
@@ -164,16 +171,17 @@ def saddle(c, wall, P, J, on, liftout=False):
     near, s = wall == 0, 1 if wall == 0 else -1
     g, end = f"{c.tag}-rl-saddle-{'near' if near else 'far'}-", "near" if near else "far"
     add = lambda key, *a, **k: P.append(Part(g + key, *a, **k))
-    pw, pt, proj, st, gh, sw = t.FP_CORNER_SEAT_PLATE_W, t.FP_CORNER_SEAT_PLATE_T, t.FP_CORNER_SEAT_PROJ, t.FP_CORNER_SEAT_T, t.FP_CORNER_SEAT_GUSSET_H, SADDLE_W
+    pw, pt, proj, st, gh, sw = t.FP_CORNER_SEAT_PLATE_W, t.FP_CORNER_SEAT_PLATE_T, t.FP_CORNER_SEAT_PROJ, t.FP_CORNER_SEAT_T, t.FP_CORNER_SEAT_GUSSET_H, t.FP_SADDLE_W
     x, face, top = c.cx, wall + s * pt, c.zb
+    x0 = x - sw / 2 - (t.FP_SADDLE_LEDGE if liftout else 0)
     jt, bot, wt = top + t.FP_JOINT_TOP_H, top - st - gh, s * t.WALL_T
     add("back", f"Saddle back-plate ({c.tag} {end})", bx(x - pw / 2, x + pw / 2, wall, face, bot, jt), "steel", "wall-seat-saddle-8mm", ST)
     add("ext", f"Saddle exterior plate ({c.tag} {end})", bx(x - pw / 2, x + pw / 2, wall - wt, wall - wt - s * pt, jt - t.FP_SADDLE_EXT_H, jt), "steel", "wall-seat-saddle-8mm", ST)
-    add("seat", f"Saddle seat ({c.tag} {end})", bx(x - sw / 2, x + sw / 2, face, face + s * proj, top - st, top), "steel", "wall-seat-saddle-10mm", ST)
-    add("upstand", f"Saddle upstand ({c.tag} {end})", bx(x - sw / 2, x + sw / 2, face, face + s * pt, top, jt), "steel", "wall-seat-saddle-8mm", ST)
+    add("seat", f"Saddle seat ({c.tag} {end})", bx(x0, x + sw / 2, face, face + s * proj, top - st, top), "steel", "wall-seat-saddle-10mm", ST)
+    add("upstand", f"Saddle upstand ({c.tag} {end})", bx(x0, x + sw / 2, face, face + s * pt, top, jt), "steel", "wall-seat-saddle-8mm", ST)
     add("gusset", f"Saddle gusset ({c.tag} {end})", triangle(x, pt, face, face + s * proj, top - st, gh), "steel", "wall-seat-saddle-8mm", ST)
     f = WELD_LEG
-    welds = [fillet("x", (face, top - st), s * f, -f, a, b) for a, b in ((x - sw / 2, sw / 2 - pt / 2), (x + pt / 2, sw / 2 - pt / 2))]
+    welds = [fillet("x", (face, top - st), s * f, -f, a, b) for a, b in ((x0, x - pt / 2 - x0), (x + pt / 2, sw / 2 - pt / 2))]
     welds += [K.bar([(x + q * pt / 2, face, bot + f), (x + q * (pt / 2 + f), face, bot + f), (x + q * pt / 2, face + s * f, bot + f)], (0, 0, gh - 2 * f)) for q in (-1, 1)]
     add("weld", f"Saddle welds ({c.tag} {end})", K.join(*welds), "steel", "", "#CC4422", make="weld")
     ends = [(x + a, wall - wt - s * pt, jt - t.FP_JOINT_BOLT_EDGE - b) for a in (-t.FP_SADDLE_BOLT_DX, t.FP_SADDLE_BOLT_DX) for b in (t.FP_SADDLE_BOLT_DZ, 0)]
@@ -196,10 +204,13 @@ def saddle(c, wall, P, J, on, liftout=False):
     lt, ln, y0 = t.FP_LIFT_NEAR_LEG_T, t.FP_LIFT_NEAR_LEG_L, face + pt
     prof = [(y0, top), (y0 + ln, top), (y0 + ln, jt), (y0, jt)]
     add("side", f"Saddle side plate ({c.tag} near)", across("x", prof, c.wo - lt, lt), "steel", "fp-liftout-bracket-fab", ST)
+    knob, u, half = face + t.FP_LIFT_NEAR_THUMB_YD, c.wo - lt, t.FP_SIDE_WELD_GAP / 2
+    foot = [fillet("y", (u, top), -f, f, a, b - a) for a, b in ((y0, knob - half), (knob + half, y0 + ln))]
+    add("side-weld", f"Saddle side plate weld ({c.tag} near)", K.join(*foot, K.bar([(u, y0, top), (u - f, y0, top), (u, y0 + f, top)], (0, 0, jt - top))), "steel", "", "#CC4422", make="weld")
     J.append(Joint(f"{c.tag} near thumb screw", "96016A501", "fp-liftout-thumb-screw", (c.wo - lt, face + t.FP_LIFT_NEAR_THUMB_YD, top + t.FP_LIFT_THUMB_Z), (1, 0, 0), [g + "side"], lt, rail_key, hole=6.6, moves=False))
 
 
-SADDLE_W, WELD_LEG = 48, 5
+WELD_LEG = t.FP_SADDLE_WELD
 
 
 def far_flange(c, P, J):
@@ -311,7 +322,7 @@ def skate(c, P, J):
         add(f"guide-{name}", f"Guide roller 6001-2RS ({name})", ring, "stainless", "fp-guide-bearing", SS, make="bought")
         add(f"shim-{name}", "Guide shim", cyl("z", gx, c.py, z + q * half, 9, q * sh, t.FP_GUIDE_ID / 2), "stainless", "fp-guide-shim", SS, make="bought")
         add(f"pin-{name}", f"Guide pin Ø12 ({name})", cyl("z", gx, c.py, min(away, end), t.FP_GUIDE_ID / 2, abs(end - away)), "stainless", "fp-guide-pin-rod", ST, plain=True)
-    bolt_row(J, [(sp, c.py, c.zc + z) for z in t.FP_GUIDE_SCREW_Z], f"{c.tag} guide screw", "92125A216", "fp-guide-screw", (s, 0, 0), [g + "bracket", g + "plate"], t.FP_GUIDE_SPINE_T + t.CARRIAGE_PLATE_T, g + "spacer", tap=t.FP_GUIDE_SCREW_TAP)
+    bolt_row(J, [(sp, c.py, c.zc + z) for z in t.FP_GUIDE_SCREW_Z], f"{c.tag} guide screw", "M4x20-flat", "fp-guide-screw", (s, 0, 0), [g + "bracket", g + "plate"], t.FP_GUIDE_SPINE_T + t.CARRIAGE_PLATE_T, g + "spacer", tap=t.FP_GUIDE_SCREW_TAP)
     # J1 spacer and the green way
     add("spacer", f"J1 spacer ({c.tag})", bx(c.pout, c.go, c.bc - t.FP_J1_SPACER_W / 2, c.bc + t.FP_J1_SPACER_W / 2, c.spz, c.spz + t.FP_J1_SPACER_L), "6061", "fp-j1-spacer", CAR)
     bolt_row(J, [(c.pin, c.bc, c.spz + z) for z in t.FP_J1_SCREW_Z], f"{c.tag} J1 screw", "92125A284", "fp-j1-screw", (s, 0, 0), [g + "plate"], t.CARRIAGE_PLATE_T, g + "spacer", tap=t.FP_J1_TAP_DEPTH)

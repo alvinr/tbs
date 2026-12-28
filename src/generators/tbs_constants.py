@@ -401,11 +401,13 @@ FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): throu
 # focus datum. Sits on the web centreline, between the wall bolts at the rail end, and inside the channel opening.
 FP_SKATE_YC         = 29       # skate (roller-pair + guide) centre past the corner's backing-side Y `ty` (mm) — with the 88mm plate it keeps the plate's far edge, so the rack-stop datum, at FP_Y
 FP_RACK_STOP_T      = 6.35     # block thickness along Yd = ¼ × 1in 6061 flat bar (mm)
-FP_RACK_STOP_H      = 13       # block height (Z), trimmed from the 1in bar; placed by FP_RACK_STOP_ZC between the load rollers' and keepers' reach at FP_Y
+FP_RACK_STOP_H      = 15       # block height (Z), trimmed from the 1in bar; placed by FP_RACK_STOP_ZC between the load rollers' and keepers' reach at FP_Y
 FP_RACK_STOP_OVER   = 2        # block end past the carriage plate's inboard face (mm)
-FP_RACK_STOP_SCREW_DZ = 3.5    # 2× M4 flat-heads through the web into the block end, at ± this about the block centre (mm)
-FP_RACK_STOP_SCREW_DEPTH = 10  # M4 tapped depth in the block end (mm)
-FP_RACK_STOP_SCREW_L = 8       # rack-stop M4 flat-head length (92125A188): 4.7mm thread past the 3.3mm web, 5.3mm short of the tapped depth (mm)
+FP_RACK_STOP_SCREW_DZ = 4.2    # 2× M3 flat-heads through the web into the block end, at ± this about the block centre (mm): 1.9mm between their countersinks. They only hold the block: the push goes into the packing
+FP_RACK_STOP_SCREW_DEPTH = 10  # M3 tapped depth in the block end (mm)
+FP_RACK_STOP_SCREW_L = 10      # rack-stop M3 flat-head length (92125A130): 6.7mm of thread past the 3.3mm web (mm)
+FP_RACK_STOP_SCREW_CSK, FP_RACK_STOP_SCREW_CLR_D, FP_RACK_STOP_SCREW_TAP_D = 6.5, 3.4, 2.5   # countersink in the web · hole · tap drill (mm)
+FP_RACK_PACKER_STOCK = 1/16 * 25.4   # 6061 strip behind the block, filed so the stack just fills the space to the steel at the wall (mm)
 FP_RACK_STOP_YD = FP_Y + FP_SKATE_YC + CARRIAGE_PLATE_W / 2                    # 2335 — UHMW stop face Yd (= carriage-plate far edge at FP_Y)
 FP_RACK_STOP_L  = FP_RAIL_FLANGE / 2 - FP_RAIL_WEB_T + FP_CARRIAGE_INSET + CARRIAGE_PLATE_T / 2 + FP_RACK_STOP_OVER   # 53.9 — block length along X (mm)
 # RAIL LIPS + GUIDE ROLLERS (2026-12-20) — the skate's roll couple (the corner load acts ~121mm inboard of the rail) is
@@ -432,10 +434,10 @@ FP_GUIDE_ARM_W    = 16     # bracket width along Yd = the slice of 2 × 2in bar 
 FP_GUIDE_SPINE_T  = 6.35   # bracket spine thickness (X), on the carriage plate's rail-side face (mm)
 FP_GUIDE_PIN_D    = FP_GUIDE_ID
 FP_GUIDE_PIN_L    = FP_GUIDE_ARM_T + FP_GUIDE_SHIM_T + FP_GUIDE_W   # 20.5 — Ø12 h9 304 pin (1272T43), bonded into the arm (Loctite 638), inner ring bonded on it (641) (mm)
-FP_GUIDE_SCREW_L  = 25     # 2× M5 flat-head, spine → through the plate → J1 spacer tapped M5 (mm)
-FP_GUIDE_SCREW_TAP = 15    # M5 tapped depth in the J1 spacer (mm)
-FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D = 5, 5.5, 4.2   # M5 screw · plate clearance hole · tap drill (mm)
-FP_GUIDE_SCREW_Z  = (-5.0, 4.0)   # spine screws, Z from the web centre — between the arms, ≥8mm off the Z-bar M6 taps in the J1 spacer (mm)
+FP_GUIDE_SCREW_L  = 20     # 2× M4 flat-head, spine → through the plate → J1 spacer tapped M4 (mm)
+FP_GUIDE_SCREW_TAP = 8     # M4 tapped depth in the J1 spacer (mm): 1mm short of the M6 holes from its other side
+FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D, FP_GUIDE_SCREW_CSK = 4, 4.5, 3.3, 8.4   # M4 screw · clearance hole · tap drill · countersink (mm)
+FP_GUIDE_SCREW_Z  = (-5.0, 6.0)   # spine screws, Z from the web centre: between the arms, 2.6mm between the countersinks (mm)
 FP_GUIDE_PLAY_SET = (0.1, 0.2)    # guide play set at assembly by match-drilling the lips with the guides in place (mm)
 FP_GUIDE_GAP      = FP_LIP_X_IN - (-FP_RAIL_FLANGE / 2 + FP_RAIL_WEB_T)   # 28.35 — web inner face → lip inner face (mm)
 FP_GUIDE_PLAY_NOM = FP_GUIDE_GAP - FP_GUIDE_OD                            # 0.35 — nominal play before match-drilling (mm)
@@ -490,7 +492,7 @@ assert FP_BRAKE_SEAT_TAP_EDGE >= 2 * 4, "toggle seat ledge: the clamp's M4 taps 
 FP_RAIL_BRAKE_LEDGE_H = 13  # BL/BR toggle brake: seat-ledge top (= clamp base underside) above the top-flange top (mm) — the
                             # spindle's neoprene tip lifts ~6mm under the ledge on release; the ledge stands proud of the carriage-plate top
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
-FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # left-rail lift-out L bracket → the STUB's bottom flange: 2× M6 flat-head, Yd from the cut
+FP_BRIDGE_SCREW_YD_BOT = (10, 25)     # left-rail lift-out L bracket → the STUB's bottom flange: 2× M6 flat-head, Yd from the cut
 FP_BRIDGE_SCREW_L      = 12           # their length (93395A354) (mm): down through the 5.08 flange into M6 taps in the ¼in L leg
 FP_BRIDGE_SCREW_TAIL   = round(FP_BRIDGE_SCREW_L - FP_RAIL_WALL_T - FP_LIFT_L_T, 2)   # 0.57 — tip below the L leg: the leg is threaded full depth (mm)
 assert 0 <= FP_BRIDGE_SCREW_TAIL < 2 and FP_LIFT_L_T >= 6, "lift-out L screws: full-depth thread ≥1d in the L leg"
@@ -2406,20 +2408,20 @@ FP_FAR_BOLT_TORQUE       = 60    # N·m — below the 90 of the nutted wall bolt
 # Rack-back stop block (¼in thick, FP_RACK_STOP_H tall): at FP_Y the far load roller and far keeper both reach past the stop
 # face (it is the plate's far edge), so the block sits in the band between them — the load roller passes beneath, the keeper
 # above — centred so both keep the same clearance. The wall bolts at the rail ends stand beside the block, not above it (FP_JOINT_BLOCK_CLR).
-def _reach(z, zc, r):
-    """Yd reach of a roller (axis X, centre height zc, radius r) at height z, past its station."""
-    return math.sqrt(max(0.0, r * r - (z - zc) ** 2))
+def _roller_gap(z, zc, r):
+    """Roller (axis X, centre height zc, radius r) at FP_Y ↔ the block's corner at height z (mm)."""
+    return math.hypot(_RS_ROOM, z - zc) - r
 
 
 _RS_ROOM = FP_RACK_STOP_YD - (FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2)   # 14 — far roller station → stop face (mm)
 _rz = [z / 100 for z in range(int(SKATE_LOAD_Z * 100), int(SKATE_KEEPER_Z * 100))]
-FP_RACK_STOP_ZC = max(((z, min(_RS_ROOM - _reach(z - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2),
-                               _RS_ROOM - _reach(z + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2))) for z in _rz),
+FP_RACK_STOP_ZC = max(((z, min(_roller_gap(z - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2),
+                               _roller_gap(z + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2))) for z in _rz),
                       key=lambda t: t[1])[0]                                       # ≈1 — block centre above the web centre (mm)
-FP_RACK_STOP_ROLLER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2)   # far load roller ↔ block (mm)
-FP_RACK_STOP_KEEPER_CLR = _RS_ROOM - _reach(FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2)  # far keeper ↔ block (mm)
-assert min(FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_KEEPER_CLR) >= 2.5, "rack-back stop: block too close to a roller"
-assert FP_RACK_STOP_H / 2 - FP_RACK_STOP_SCREW_DZ - 3.3 / 2 >= 1.2, "rack-back stop: M4 taps too near the block edge"
+FP_RACK_STOP_ROLLER_CLR = _roller_gap(FP_RACK_STOP_ZC - FP_RACK_STOP_H / 2, SKATE_LOAD_Z, SKATE_ROLLER_OD / 2)   # far load roller ↔ block (mm)
+FP_RACK_STOP_KEEPER_CLR = _roller_gap(FP_RACK_STOP_ZC + FP_RACK_STOP_H / 2, SKATE_KEEPER_Z, SKATE_KEEPER_OD / 2)  # far keeper ↔ block (mm)
+assert min(FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_KEEPER_CLR) >= 1.5, "rack-back stop: block too close to a roller"
+assert FP_RACK_STOP_H / 2 - FP_RACK_STOP_SCREW_DZ - FP_RACK_STOP_SCREW_TAP_D / 2 >= 1.2, "rack-back stop: M3 taps too near the block edge"
 FP_CORNER_SEAT_PLATE_W   = 150   # back-plate width along X (mm)
 FP_CORNER_SEAT_PLATE_T   = 5/16 * 25.4   # 5/16in A36 plate · back-plate / gusset web / exterior plate / upstand thickness (mm)
 FP_CORNER_SEAT_PROJ = 110   # horizontal seat projection into container (mm)
@@ -2435,6 +2437,15 @@ FP_JOINT_TOP_H     = 50    # top of every rail-end plate + upstand, above the ra
 FP_RAIL_COPE_D     = FP_RAIL_WEB - FP_JOINT_TOP_H    # 26 — top flange + web cut away at the TL / TR rail ends (mm)
 FP_RAIL_COPE_YD    = 36    # the cope's reach from the wall's inner face (mm): short of the container rail, but past the far keeper's contact at FP_Y so the top flange still backs it
 FP_SADDLE_RAIL_END = 2 * FP_CORNER_SEAT_PLATE_T      # 15.875 — wall's inner face → saddle upstand's inboard face, where the rail end butts (mm)
+FP_SADDLE_W        = 48    # seat + upstand width along X, centred on the rail (mm)
+FP_SADDLE_LEDGE    = 8     # the two left seats + upstands: this much wider on the cargo-door side, the ledge the side plate's weld stands on (mm)
+FP_SADDLE_WELD     = 5     # saddle fillet leg (mm)
+FP_SIDE_WELD_GAP   = 26    # the side plate's weld is left out this long under the thumb screw's knob (mm)
+assert FP_SADDLE_W / 2 + FP_SADDLE_LEDGE - FP_RAIL_FLANGE / 2 - FP_LIFT_NEAR_LEG_T >= FP_SADDLE_WELD + 1, "left seat: no ledge for the side plate's weld"
+# the rack-back stop is packed out to the steel at the wall: a second ¼in piece + a packer at the left rails and BR, the packer
+# alone at TR, whose upstand stands closer
+FP_RACK_PACKER_T = round(C_WID - FP_RAIL_END_FLANGE_T - (FP_RACK_STOP_YD + XSLIDE_UHMW_T + 2 * FP_RACK_STOP_T), 3)   # 1.575 — packer as filed (mm)
+assert abs(C_WID - FP_SADDLE_RAIL_END - (FP_RACK_STOP_YD + XSLIDE_UHMW_T + FP_RACK_STOP_T) - FP_RACK_PACKER_T) < 0.01 and 0 < FP_RACK_PACKER_T <= FP_RACK_PACKER_STOCK, "rack-back stop: the packer doesn't fill the space to the steel at the wall"
 FP_JOINT_BOLT_EDGE = 19    # plate top edge → upper M12 row (mm)
 FP_SADDLE_BOLT_DX, FP_SADDLE_BOLT_DZ = 55, 100       # saddle M12s: ± about the rail centreline; row pitch (mm)
 FP_SADDLE_EXT_H    = 140   # saddle exterior plate height (mm), top edge level with the back-plate's
@@ -2455,7 +2466,7 @@ assert min(FP_JOINT_RAIL_CLR, FP_COPE_RAIL_CLR) >= FP_JOINT_RAIL_MIN, "rail-end 
 assert FP_JOINT_RAIL_CLR - (FP_LIFT_NEAR_PIN_L - FP_CORNER_SEAT_T) >= FP_JOINT_RAIL_MIN, "TL removable: can't lift off its dowels under the container top side rail"
 assert C_WID - FP_RAIL_COPE_YD >= FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2 + 4, "rail cope: the top flange no longer backs the far keeper at FP_Y"
 assert C_WID - FP_RAIL_COPE_YD >= FP_LIP_YD1 and FP_RAIL_COPE_YD <= FP_LIP_YD0, "rail cope reaches the lip bars"
-assert FP_JOINT_TOP_H - (FP_RAIL_WEB / 2 + FP_RACK_STOP_ZC + FP_RACK_STOP_SCREW_DZ) - 4.5 >= 2.5, "rail cope reaches the rack-stop screw countersinks"
+assert FP_JOINT_TOP_H - (FP_RAIL_WEB / 2 + FP_RACK_STOP_ZC + FP_RACK_STOP_SCREW_DZ) - FP_RACK_STOP_SCREW_CSK / 2 >= 2.5, "rail cope reaches the rack-stop screw countersinks"
 FP_FAR_THREAD_ENG  = FP_FARLEFT_BOLT_L - M12_WASHER_T - M12_SPLIT_T - FP_RAIL_END_FLANGE_T - CONTAINER_CORRUGATION_DEPTH   # 10.5 — M12 thread in the tapped exterior plate (mm)
 assert 0.8 * M12_D <= FP_FAR_THREAD_ENG <= FP_FAR_EXT_T - 1.5, "far-left bolt: thread in the exterior plate under 0.8D, or its tip under 1.5mm inside the plate"
 assert FP_JOINT_BLOCK_CLR >= 2.5, "wall-bolt washers too near the rack-back stop block"
@@ -4575,6 +4586,8 @@ FASTENERS = {
     "92005A218": dict(kind="pan", d=4, L=8, head_d=8, head_h=3.1),                     # M4 × 8, ISO 7045
     # flat-head (90° countersunk) hex-drive
     "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
+    "92125A130": dict(kind="flat", d=3, L=10, head_d=6, head_h=1.7, key=2),             # M3 × 10, 18-8
+    "M4x20-flat": dict(kind="flat", d=4, L=20, head_d=8, head_h=2.3, key=2.5),          # M4 × 20, DIN 7991, A2: SKU to verify
     "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
     "90031A199": dict(kind="flat", d=4.17, L=25.4, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1in, same family
     "90031A201": dict(kind="flat", d=4.17, L=31.75, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1-1/4in, same family

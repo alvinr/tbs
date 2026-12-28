@@ -228,7 +228,7 @@ E_6061, NU_6061, SY_6061 = 69_000.0, 0.33, 276.0
 E_STAR = 1.0 / ((1 - NU_STEEL ** 2) / E_STEEL + (1 - NU_6061 ** 2) / E_6061)   # 57.3 GPa — Johnson line contact, steel on 6061
 P_YIELD_LINE = 1.67 * SY_6061   # MPa — line-contact onset of yield in the 6061 (Tresca, max shear 0.30·p0 at depth)
 GUIDE_C0_440C = 0.8 * c.FP_GUIDE_C0   # N — 440C stainless 6001-2RS static rating
-M5_PROOF_N = 14.2 * 450.0             # N — M5 A2-70 proof load (stress area × proof stress)
+M4_PROOF_N = 8.78 * 450.0             # N — M4 A2-70 proof load (stress area × proof stress)
 SKATE_BRAKE_N = c.FP_TR_BRAKE_FORCE   # N — the rail-brake pinch the load rollers react when locked
 GUIDE_C0_AXIAL = 0.5 * GUIDE_C0_440C  # N — deep-groove ball bearing static axial capacity ≈ 0.5·C0
 UPLIFT_G_NET = 1.0                    # uplift case: a 2 g downward transport shock nets −1 g, lifting the bottom corner's full W/2
@@ -271,7 +271,7 @@ def skate_guide_check(P_N=None):
     r = dict(M_Nm=M / 1000, off=off, F=F, p_web=p_web, p_lip=p_lip, p_rev=p_rev, sf_web=P_YIELD_LINE / p_web,
              sf_lip=P_YIELD_LINE / p_lip, sf_rev=P_YIELD_LINE / p_rev, sf_c0=GUIDE_C0_440C / F, sig_pin=sig_pin,
              sf_pin=SY_304 / sig_pin, sig_arm=sig_arm, sf_arm=SY_6061 / sig_arm, tilt_deg=math.degrees(tilt), lift=lift,
-             approach=d_web, screw_t=screw_t, sf_screw=M5_PROOF_N / screw_t, sig_axle=sig_axle, sf_axle=SY_304 / sig_axle,
+             approach=d_web, screw_t=screw_t, sf_screw=M4_PROOF_N / screw_t, sig_axle=sig_axle, sf_axle=SY_304 / sig_axle,
              uplift=uplift, sf_uplift=GUIDE_C0_AXIAL / uplift)
     assert r["sf_web"] >= 1.2 and r["sf_lip"] >= 1.2, f"guide contact on 6061 over the yield-onset margin: {r}"
     assert r["sf_c0"] >= 2.5 and r["sf_pin"] >= 3 and r["sf_arm"] >= 3 and r["sf_screw"] >= 2, f"guide parts margin: {r}"
@@ -377,7 +377,7 @@ def main():
     print(f"  Johnson line contact on 6061 (E* {E_STAR / 1000:.1f} GPa, onset {P_YIELD_LINE:.0f} MPa): web {g['p_web']:.0f} MPa (SF {g['sf_web']:.2f}), "
           f"top lip {g['p_lip']:.0f} (SF {g['sf_lip']:.2f}), bottom lip if the couple reverses {g['p_rev']:.0f} (SF {g['sf_rev']:.2f})")
     print(f"  6001-2RS 440C C0 SF {g['sf_c0']:.1f}; pin σ {g['sig_pin']:.0f} MPa (SF {g['sf_pin']:.0f}); arm σ {g['sig_arm']:.0f} MPa; "
-          f"tilt {g['tilt_deg']:.3f}° → edge lift {g['lift']:.4f} < approach {g['approach']:.4f} mm; M5 tension {g['screw_t']:.0f} N (SF {g['sf_screw']:.1f}); "
+          f"tilt {g['tilt_deg']:.3f}° → edge lift {g['lift']:.4f} < approach {g['approach']:.4f} mm; M4 tension {g['screw_t']:.0f} N (SF {g['sf_screw']:.1f}); "
           f"load axle σ {g['sig_axle']:.0f} MPa with the brake locked (SF {g['sf_axle']:.1f})")
     print(f"  UPLIFT: the top guide ({c.FP_GUIDE_TOP_GAP:g}mm under the top flange, keepers {c.SKATE_KEEPER_CLR:.1f}mm) is the first stop — "
           f"{g['uplift']:.0f} N (2 g shock) on its outer ring vs ≈{GUIDE_C0_AXIAL:.0f} N static axial capacity (SF {g['sf_uplift']:.1f})")

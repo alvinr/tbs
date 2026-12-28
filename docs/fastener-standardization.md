@@ -47,10 +47,12 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 set | M6×8 flat-tip 18-8 92605A127 (24 of 25) | film way stops 12, X-carriage gibs 8, light-trap stile-plug locks 4 |
 | M6 knob | star knob M6×16 2907T56 | pinhole retaining ring 4, film TR rail brake 1 |
 | M6 tee-nut | 98965A320, one 50-pack (38 used) | SP1 16, filters 6, SV-02/DV-02 4, ACC-01/02 4, EP enclosure 4, shelf 4 |
-| M4 FH | M4×8 18-8 92125A188 (42 of 100) | ACM → tapped frame leg 28, rack-back stops 8, brake seats 6 |
+| M4 FH | M4×8 18-8 92125A188 (34 of 100) | ACM → tapped frame leg 28, brake seats 6 |
+| M4 FH | M4×20 18-8, SKU to verify (8 of 50) | film guide brackets 8 |
+| M3 FH | M3×10 18-8 92125A130 (84 of 100) | film rail lips 76, rack-back stops 8 |
 | M6 nyloc / washer | 93625A250 / 93475A250 (18-8) | spray, electrical, film |
 | M6 nyloc / washer, 316 | 94205A250 nyloc (24 of 50) / 95211A160 Ø18 oversized washer (24 of 25) | tray seam (with the 316 M6×16 bolt: the wet joint all 316) |
-| M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; film guides + walkway half-laps |
+| M5 FH | M5×16 18-8 92125A212; M5×25 92125A216 | film hanger, spray wing (csk), fan adapter plates; walkway half-laps |
 | #8 wood FH | #8×1-1/4 90031A201 (67 of 100) | pump feet 20, shirt spacer blocks 24, apron battens + Fan-B cleat 13, solar rest rails 10 |
 | #14 rounded | #14×3/4 zinc sheet-metal 90190A313 (212 of 300) | pipe P-clips 125, rear-panel brackets 6, Fan-B louvre plate 4, cable clips, cross-members and battery shelf on ply 77 |
 | #6 rounded | #6×5/8 91070A252 (83 of 100) | apron latches + brush holder 34, switch boxes and plates, relays, inverter, fan converters, 120V boxes and cable riser 40, chem-shelf lips 9 |

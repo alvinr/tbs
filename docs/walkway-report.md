@@ -98,7 +98,7 @@ the nut, with 6–8mm protruding (§9). A steel **crush sleeve** (1in OD × 0.18
 WF6) on each bolt fills the corrugation hollow between the sheet and the plate, so the 90 N·m
 preload clamps plate, sleeve, sheet and leg instead of collapsing the corrugation. Each sleeve
 is cut to the hollow measured on the purchased container (~28.4mm at the assumed 30mm depth). The two lower bolts straddle the gusset at ±22mm X, the widest that keeps each sleeve whole on the 70mm flat; the
-upper bolt sits just above the arm on the gusset centerline. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+upper bolt sits just above the arm on the gusset centerline. The drilled plate is on Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Stations:** Each bracket stands on an inner flat of the wall, so its crush sleeves bear on flat sheet: X774 · 1,052 · 1,608 · 2,164 · 2,720 · 3,276 · 3,832 · 4,110 on both walls. The longest grate span is 556mm (§9). Neither ISO 668 nor a US standard fixes the corrugation, so the position of its flats is a placeholder: **measure the purchased container** and set it before drilling the wall or cutting the exterior plates. The stations, the deck joints and the plates all follow that one number.
 
@@ -116,14 +116,14 @@ from the first widened bracket to the fifth, so each width change lands on a bra
 unsupported overhang at the step. The zone runs past the slit so a 510mm-arm bracket supports the
 grating on both sides of it.
 
-**Sheet 9 — Detail F: Near-Walkway Bump-Out (pinhole wall, plan).** The 500mm-deep standing
+**Sheet 8 — Detail F: Near-Walkway Bump-Out (pinhole wall, plan).** The 500mm-deep standing
 band over X<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,052<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,276<!-- END fact:walkway_near_wide_x_r_mm -->, its 5 widened wall-cantilever brackets (the two end ones are the
 transition brackets), and the spray-bar pole slit beside the pinhole (X2,454) — the
 pinhole-side counterpart to the left drum-exit punch-out (Sheet 5).
 
-![TBS-001 Walkway — Sheet 9: Near-Walkway Bump-Out (Pinhole Wall)](assets/walkway-sheet9.png)
+![TBS-001 Walkway — Sheet 8: Near-Walkway Bump-Out (Pinhole Wall)](assets/walkway-sheet8.png)
 
-![TBS-001 Walkway — Sheet 7: Widened-Bracket Cross-Section](assets/walkway-sheet7.png)
+![TBS-001 Walkway — Sheet 6: Widened-Bracket Cross-Section](assets/walkway-sheet6.png)
 
 | Parameter | Standard bracket | Widened bracket |
 |-----------|-----------------|-----------------|
@@ -143,7 +143,7 @@ engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
 pattern — two lower bolts straddling the 10mm gusset at ±22mm X, two upper 35mm above
-the deck — through a thicker reinforcing plate, 350mm of 1/2 × 8in bar. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+the deck — through a thicker reinforcing plate, 350mm of 1/2 × 8in bar. The drilled plate is on Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Width transition:** The near deck is three grate panels — the door-end lift-out band (§5.4), the widened panel and a standard panel — that
 butt at the two transition brackets (the end widened brackets), where the grating changes from
@@ -155,7 +155,7 @@ ear that covers the rest of the arm and runs on past it, so it holds two whole b
 independently on either side of the transition, the wide panel's outer pair on the arm under its ears. Their screws are
 tapped through the bearing plate and the arm wall 17.1mm either side of the joint, 9.9mm in from the plate's edges.
 
-![TBS-001 Walkway — Sheet 8: Width Transition Detail](assets/walkway-sheet8.png)
+![TBS-001 Walkway — Sheet 7: Width Transition Detail](assets/walkway-sheet7.png)
 
 ### 3.3 Spray Bar Slit
 
@@ -217,7 +217,7 @@ joint that runs out to the corridor edge beside the arm. An 87mm **deck seat** o
 the arm (WW11), holds the center section's corridor corner. A **1/4in 304 stainless plate**, 229 × 212mm, covers the opening on 1/8in rubber strips.
 Its four M6×45 flat-head screws take the place of four grating clips, so it also holds the grating down there. Two pockets 3mm deep in the
 grating's underside clear the pipes' last elbows. Load check, 300 lb on a 2 × 2in foot: grating beside the opening 3.4 (3.3 with
-the cover's screws out), cover 4.6 in the middle and 3.0 at its free edge, against a target of 2.0. Cut sizes: Sheet 10, Detail H. How the elbows are fitted:
+the cover's screws out), cover 4.6 in the middle and 3.0 at its free edge, against a target of 2.0. Cut sizes: Sheet 9, Detail H. How the elbows are fitted:
 [Plumbing Report §7.1](plumbing-report.md#71-corridor-pinhole-wall-ribbon-under-the-right-walkway).
 
 The film plane passes over the cover: 7.9mm above its grip tape, and 3.7mm above the bare strip along the corridor edge. So measure the
@@ -287,7 +287,7 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 
 ### 5.1 Support System
 
-![TBS-001 Walkway — Sheet 6: Floor-Leg Cantilever Bracket Detail](assets/walkway-sheet6.png)
+![TBS-001 Walkway — Sheet 4: Floor-Leg Bracket, Butt Joint and Panel Clearance](assets/walkway-sheet4.png)
 
 | Component | Specification |
 |-----------|--------------|
@@ -298,7 +298,7 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
 | Positions | Yd 250 / 800 / 1,180 / 1,560 / 2,110 |
 
-The foot plate's hole pattern is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+The foot plate's hole pattern is on Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 The grate rests on the arms, located laterally by butting the near/far grate edges, and lifts
 straight out — no fasteners, no kerb — with **zero tray contact**: the posts stand on the floor plate
@@ -361,7 +361,7 @@ The punch-out is shown on **Sheet 5 (Detail C)** with the rest of the left-walkw
 | Drum-cage underside | Z=140mm (level with the grate top) |
 | Panel bottom edge | Z=217mm (panel floor gap) |
 
-![TBS-001 Walkway — Sheet 4: Lift-Out at Butt Joint](assets/walkway-sheet4.png)
+The joint and the swing are drawn on **Sheet 4 (Detail B)**, in [§5.1](#51-support-system).
 
 The left walkway grate — together with the door-end near-deck lift-out
 section — must be lifted out before the panel can swing — the 5 floor-leg posts stay
@@ -370,7 +370,7 @@ the butt joint into the vacated zone, its **cage underside passing over the
 door-end floor-leg posts** — so no floor-leg post is struck.
 The relevant standing clearance is vertical: the drum-cage underside sits at Z140 —
 25mm over the Z115 posts and at least 59mm over the tray rim (the panel bottom rides higher
-still, at the 217mm floor gap). See hinged-panel Sheet 16.
+still, at the 217mm floor gap). See hinged-panel Sheet 15.
 
 ---
 
@@ -421,7 +421,7 @@ All four walkway sections use the same grating:
 | Surface finish | Grit top (slip-resistant) |
 
 The four sections' overall sizes, cut features, GRP panel seams, and
-hold-down-clip positions are dimensioned on the Sheet 10 grate cut-plan
+hold-down-clip positions are dimensioned on the Sheet 9 grate cut-plan
 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 8.1 Grating Retention by Walkway Section
@@ -436,14 +436,14 @@ hold-down-clip positions are dimensioned on the Sheet 10 grate cut-plan
 **Near and far walkways** use 316 SS Type M saddle clips that clamp the GRP panel down onto the bracket
 arm: the clip's crown bears on two grate bars and one zinc class 8.8 M6×40 hex screw drops between them into an M6 rivet
 nut in the closed 2×1 tube's top wall. The tube has no flange to hook and no access for a nut, and the
-rivet-nut thread survives repeated removal (tapped M6 at the right-walkway flat-bar arms and the Sheet 8
+rivet-nut thread survives repeated removal (tapped M6 at the right-walkway flat-bar arms and the Sheet 7
 bearing plates). There is one clip at each corner of every clipped
 grate piece — no intermediate clips and none shared across a butt joint — so the 8 clipped pieces (near 3, far 2,
 right 3) take <!-- BEGIN fact:walkway_grate_clip_n -->28<!-- END fact:walkway_grate_clip_n -->: the pipe cover's four screws hold the other four corners (WF5).
 
 **Right walkway** uses the same clips and M6 fixings on the 2×1 long beams of the cantilever rectangle (§4.1).
 Two clips, beside the film's bottom right tilt slide (either side of the far joint, corridor side), stand
-<!-- BEGIN fact:walkway_film_clip_in_mm -->6<!-- END fact:walkway_film_clip_in_mm -->mm further in on their beam, which leaves the slide 7.8mm (Sheet 10).
+<!-- BEGIN fact:walkway_film_clip_in_mm -->6<!-- END fact:walkway_film_clip_in_mm -->mm further in on their beam, which leaves the slide 7.8mm (Sheet 9).
 
 **Left walkway** uses gravity retention only (§5.1), so it can be removed quickly
 before the hinged panel swings for transport.
@@ -571,10 +571,10 @@ practical fillets for the plate thickness.
 <!-- END load:welds -->
 
 **Weld-location map** — each mark is ticked at its joint on the detail sheets: **WW1/WW3** on Sheet 2
-(standard bracket), **WW2/WW3** on Sheet 7 (widened), **WW6/WW7** on Sheet 6 (floor-leg), and
+(standard bracket), **WW2/WW3** on Sheet 6 (widened), **WW6/WW7/WW12** on Sheet 4 (floor-leg), and
 **WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle), **WW10** on Sheet 3 Detail G (cranked-beam miters). **WF1–WF5** land on the same sheets, with the
-WF1/WF2/WF4b hole patterns on the Sheet 11 plates; **WF5**
-(grating clips) is dimensioned on the Sheet 10 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
+WF1/WF2/WF4b hole patterns on the Sheet 10 plates; **WF5**
+(grating clips) is dimensioned on the Sheet 9 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
 
 All M12 Gr.8.8 wall bolts torque to **~90 N·m** with a
 flat washer each end, a plain nut, and a split-lock washer; each exterior hole and bolt head is bedded in
@@ -674,7 +674,7 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 | Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | same holes as the reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
 | Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
 | Wall cleat (back + ext + shelf) | 70.8 (back, shelf) / 90 (ext)×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
-| Transition bearing plate | 54×500 | 5 | 4× M6 tapped through plate + arm wall | ±17.1 X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step | 2 |
+| Transition bearing plate | 54×500 | 5 | 4× M6 tapped through plate + arm wall | ±17.1 X from the joint; Yd as Sheet 7; welded to the arm top at each 300↔500 width step | 2 |
 | *CJ arm end + backing plates (×4)* | 65×190 end · 50.8×155.6 back | 8 | 2× Ø13.5 (M12) | *IBC-frame plate schedule* | — |
 <!-- END load:plates -->
 
@@ -725,16 +725,16 @@ The walkway is a bolted steel structure with GRP grating, so its upkeep is faste
 
 ## Appendix A. Fabrication Drawings
 
-Shop drawings for the GRP grating (section outlines, cut features, panel joints and clip positions) and for the drilled bracket and foot plates. The steel brackets, plates and members are scheduled in §10; the bracket sections are Sheets 2, 6 and 7 in the body.
+Shop drawings for the GRP grating (section outlines, cut features, panel joints and clip positions) and for the drilled bracket and foot plates. The steel brackets, plates and members are scheduled in §10; the bracket sections are Sheets 2, 4 and 6 in the body.
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, the WF5 hold-down-clip positions, and Detail H: the pipe opening and its cover plate |
+| 9 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, the WF5 hold-down-clip positions, and Detail H: the pipe opening and its cover plate |
 | Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
-| 11 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×80mm floor-leg foot plate (4 holes) and its rib, each hole located from the plate edges |
+| 10 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×80mm floor-leg foot plate (4 holes) and its rib, each hole located from the plate edges |
 
-![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
+![TBS-001 Walkway — Sheet 9: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet9.png)
 
 ![GRP grating cut plan — 2× 36×120 panels](assets/grp-cutplan.png)
 
-![TBS-001 Walkway — Sheet 11: Bracket + Foot Plates](assets/walkway-sheet11.png)
+![TBS-001 Walkway — Sheet 10: Bracket + Foot Plates](assets/walkway-sheet10.png)

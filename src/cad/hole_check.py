@@ -21,7 +21,7 @@ import sheet as S
 FAB = {
     "disc": ["holder-sheet2.", "holder-sheet5."], "film": ["plane-f"], "shelf": ["sheet4.", "sheet5."],
     "drum": ["sheet2.", "sheet3.", "sheet6.", "sheet11."], "panel": ["sheet6.", "sheet11.", "sheet12.", "sheet18.", "sheet19.", "sheet20."],
-    "walkway": ["cutsheets", "support-detail", "walkway-sheet10.", "walkway-sheet11.", "grp-cutplan"],
+    "walkway": ["cutsheets", "support-detail", "walkway-sheet9.", "walkway-sheet10.", "grp-cutplan"],
     "spray": ["bar-sheet10.", "bar-sheet11.", "bar-sheet12.", "bar-sheet13.", "bar-sheet14."], "ibc": ["frame-sheet4.", "frame-sheet5.", "frame-sheet8.", "plate-schedule"],
     "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12."], "vent": ["sheet3.", "sheet4.", "sheet5."],
 }

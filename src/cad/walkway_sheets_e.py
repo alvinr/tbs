@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""walkway_sheets_e.py — Sheet 11: the plates to cut and drill."""
+"""walkway_sheets_e.py — Sheet 10: the plates to cut and drill."""
 import kernel as K
 import tbs_constants as t
 import walkway_def as D
@@ -72,7 +72,7 @@ def plate_face(s, x0, y0, k, n, wide, title, labels):
     v.dh(xb + rw / 2, xb - rw / 2, y0 - 21, f"{fmt_mm(rw)} EXTERIOR REINFORCING PLATE (behind the wall)", above=False, ref=0)
 
 
-def sheet11():
+def sheet10():
     P, J = D.build()
     wide_n = D.STATIONS.index(sorted(set(D.WIDE) - set(D.TRANS))[1]) + 1
     trans_n = D.STATIONS.index(D.TRANS[0]) + 1
@@ -85,7 +85,7 @@ def sheet11():
     Q, L = drilled(Q, L)
     P = [p for p in P if not p.key.startswith(("rc-n", "rb-in-1"))] + Q
     J = [j for j in J if not j.name.startswith(("Cleat", "Beam lock"))] + L
-    s = Sheet(11, "Bracket + foot plates — wall-bracket plates, foot plate, gusset blanks, right-walkway wall cleat",
+    s = Sheet(10, "Bracket + foot plates — wall-bracket plates, foot plate, gusset blanks, right-walkway wall cleat",
               "1:2.5 · ONE SCALE · PLATE FACES (−Yd) + FOOT PLATE PLAN", P, J)
     s.MONO = True
     k, up, low = 1 / 2.5, 300, 158
@@ -150,7 +150,7 @@ def sheet11():
     v.dv(X(-82), 0, zlo, fmt_mm(zlo), right=False)
     v.dh(0, D.SHELF_D, Z(20) - 3, fmt_mm(D.SHELF_D), above=False, ref=shelf - st)
     v.dh(0, t.RWK_LOCK_YD_CLEAT, Z(20) + 3.5, fmt_mm(t.RWK_LOCK_YD_CLEAT), above=False, ref=shelf - st - t.RWK_LOCK_TAIL)
-    v.lead(33, t.RWK_ARM_TOP + t.WALKWAY_GRATE_T + 6, X(75), Z(188), "WF5 · grating clip screw (Sheet 10)", relpos=(0, 0.5), **c)
+    v.lead(33, t.RWK_ARM_TOP + t.WALKWAY_GRATE_T + 6, X(75), Z(188), "WF5 · grating clip screw (Sheet 9)", relpos=(0, 0.5), **c)
     v.dh(-D.WALL - T, -D.WALL, Z(zhi) + 4, fmt_in(T), fs=6)
     # wall cleat plate, from the room
     v = about(s, 432, Z(zlo) - 2, 60, (zhi - zlo) * k + 4, k, D.CLEAT_X, (zlo + zhi) / 2, None, "near")
@@ -170,5 +170,5 @@ def sheet11():
     for a, b in ((D.CLEAT_X1, D.CLEAT_X), (D.CLEAT_X, D.CLEAT_X0)):
         v.dh(a, b, Z(zlo) - 5, fmt_mm(round(a - b, 1)), above=False, ref=zlo)
     v.dh(D.CLEAT_X1, D.CLEAT_X0, Z(zlo) - 12, f"{fmt_mm(D.CLEAT_W)} PLATE", above=False, ref=zlo)
-    s.notes(N.w11s(), N.w11w(), N.w11a() + N.w11b(), N.w11c() + N.w11d(), fs=5.8)
+    s.notes(N.w10s(), N.w10w(), N.w10a() + N.w10b(), N.w10c() + N.w10d(), fs=5.8)
     return s

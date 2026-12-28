@@ -218,21 +218,19 @@
 
 ![TBS-001 Walkway — Sheet 3: Cantilever Support](assets/walkway-sheet3.png)
 
-![TBS-001 Walkway — Sheet 4: Lift-Out at Butt Joint](assets/walkway-sheet4.png)
+![TBS-001 Walkway — Sheet 4: Floor-Leg Bracket, Butt Joint and Panel Clearance](assets/walkway-sheet4.png)
 
 ![TBS-001 Walkway — Sheet 5: Left Walkway Support + Drum-Exit Punch-Out](assets/walkway-sheet5.png)
 
-![TBS-001 Walkway — Sheet 6: Bearer Beam Connection](assets/walkway-sheet6.png)
+![TBS-001 Walkway — Sheet 6: Widened Bracket Cross-Section + Bolt Pattern](assets/walkway-sheet6.png)
 
-![TBS-001 Walkway — Sheet 7: Widened Bracket Cross-Section + Bolt Pattern](assets/walkway-sheet7.png)
+![TBS-001 Walkway — Sheet 7: Width Transition Detail](assets/walkway-sheet7.png)
 
-![TBS-001 Walkway — Sheet 8: Width Transition Detail](assets/walkway-sheet8.png)
+![TBS-001 Walkway — Sheet 8: Near-Walkway Bump-Out (Pinhole Wall)](assets/walkway-sheet8.png)
 
-![TBS-001 Walkway — Sheet 9: Near-Walkway Bump-Out (Pinhole Wall)](assets/walkway-sheet9.png)
+![TBS-001 Walkway — Sheet 9: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet9.png)
 
-![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
-
-![TBS-001 Walkway — Sheet 11: Bracket + Foot Plates (fabrication)](assets/walkway-sheet11.png)
+![TBS-001 Walkway — Sheet 10: Bracket + Foot Plates (fabrication)](assets/walkway-sheet10.png)
 
 ---
 

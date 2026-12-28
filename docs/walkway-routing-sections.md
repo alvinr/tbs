@@ -118,7 +118,7 @@ Drawn 1:1 against `water.skp`, the sections show the clearances the plan views d
    the full tray width and length, so the ribbon must clear it everywhere it is over the
    tray. The welded cross‑braces keep the lanes off the tray.
 2. **The step over the near arm** — the pipes pass 3.3mm over the arm top, and the elbows' hubs lie on it. The cover above them
-   stands 10.5mm over the deck, and the film plane passes over it (D‑D; walkway Sheet 10, Detail H).
+   stands 10.5mm over the deck, and the film plane passes over it (D‑D; walkway Sheet 9, Detail H).
 3. **Open‑bay corridor entry** — a flush pipe cannot pass *under* the outer long beam (carriage
    crown to the beam soffit leaves only 14 mm, less than the 21 mm pipe), so rather than notch a
    primary bending member the **outer beam is run in two simply‑supported segments** (wall combined

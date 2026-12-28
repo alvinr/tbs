@@ -655,7 +655,7 @@ def plate_schedule_md():
         ("Wall cleat (back + ext + shelf)", f"{fmt_num(k.RWK_CLEAT_X[1] - k.RWK_CLEAT_X[0])} (back, shelf) / {k.RWK_CLEAT_EXT_W} (ext)×(bolt span)", "8", f"2× {fmt_dia(k.M12_CLR_D)} horizontal",
          "below-shelf + above-beam, clear of the beam edge", "2"),
         ("Transition bearing plate", f"{k.WALKWAY_TRANSITION_PLATE_W}×{k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T:.0f}", "5", f"4× M{k.WALKWAY_CLIP_SCREW_D} tapped through plate + arm wall",
-         f"±{k.WALKWAY_JOINT_CLIP_X} X from the joint; Yd as Sheet 8; welded to the arm top at each 300↔500 width step", "2"),
+         f"±{k.WALKWAY_JOINT_CLIP_X} X from the joint; Yd as Sheet 7; welded to the arm top at each 300↔500 width step", "2"),
     ]
     lines = ["| Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |",
              "|-------|-----------|----------|-------|-----------------|-----|"]

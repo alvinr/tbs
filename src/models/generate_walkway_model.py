@@ -231,7 +231,7 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False, share
     plate_w = k.WALKWAY_BRACKET_PLATE_W_WIDE if wide else k.WALKWAY_BRACKET_PLATE_W   # interior mounting plate
     gusset_reach = k.WALKWAY_GUSSET_REACH
     # Bolt patterns (X offset, Z): standard 3 (triangular, ±WALKWAY_BRACKET_BOLT_DX — Sheet 2 View B);
-    # widened 4 (rectangular, ±WALKWAY_BRACKET_BOLT_DX — Sheet 7 View B).
+    # widened 4 (rectangular, ±WALKWAY_BRACKET_BOLT_DX — Sheet 6 View B).
     _ubz = k.WALKWAY_BRACKET_UPPER_BOLT_Z   # 175 — upper bolt nut clears the grate deck by 25mm (SHARED std + widened)
     _dx  = k.WALKWAY_BRACKET_BOLT_DX
     bolt_pat_std  = [(0, _ubz), (-_dx, k.WALKWAY_BRACKET_BOLT_Z_LO), (_dx, k.WALKWAY_BRACKET_BOLT_Z_LO)]
@@ -300,7 +300,7 @@ def cantilevers(which="both"):
     full through-wall detail through the ghosted side walls. STANDARD brackets are
     8mm plate / 200mm leg (WALKWAY_BRACKET_H) / 310mm arm (WALKWAY_ARM_REACH) with 3× M12 (triangular); the five WIDENED
     brackets in the near EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R) are 10mm plate / 200mm leg /
-    510mm arm (WALKWAY_ARM_REACH_WIDE) with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
+    510mm arm (WALKWAY_ARM_REACH_WIDE) with 4× M12 (rectangular, matching walkway Sheet 6). `which` = "both"
     (default) / "near" / "far" — this is the SINGLE bracket builder (the overview's
     `walkway_brackets()` delegates here so the two can't diverge)."""
     stations = k.WALKWAY_BRACKET_XS
@@ -927,7 +927,7 @@ def walkway_brackets(which="both"):
     on. STANDARD brackets are 8mm plate / 200mm leg (WALKWAY_BRACKET_H) / 310mm arm with 3× M12
     (triangular: 2 lower + 1 upper); the five WIDENED brackets in the near
     EP/battery zone (X WALKWAY_NEAR_WIDE_X_L–X_R) are 10mm plate / 200mm leg / 510mm arm with
-    4× M12 (2×2 rectangular), per walkway Sheet 7. The RIGHT walkway is a
+    4× M12 (2×2 rectangular), per walkway Sheet 6. The RIGHT walkway is a
     cantilever-rectangle and the LEFT walkway is a removable lift-out, so neither is
     wall-cantilevered — they get no brackets here.
 

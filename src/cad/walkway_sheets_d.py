@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""walkway_sheets_d.py — Sheets 9 and 10: the near bump-out in plan, and the ten grate pieces for the fabricator."""
+"""walkway_sheets_d.py — Sheets 8 and 9: the near bump-out in plan, and the ten grate pieces for the fabricator."""
 from matplotlib.patches import Rectangle
 
 import tbs_constants as t
@@ -14,7 +14,7 @@ WIDE_INK, STD_INK = "#B5502C", "#4A5260"
 RISERS = ("sump → P-04 suction", "TAP-01 fresh-water branch", "BV-05 fresh-supply trunk")
 
 
-def sheet9():
+def sheet8():
     P, J = subset("deck-near", "cn", P=(q := D.build())[0], J=q[1])
     for p in P:
         if p.name.startswith("Widened wall bracket") and not p.key.endswith("reinf"):
@@ -22,7 +22,7 @@ def sheet9():
     x1, x0 = 3600, D.X_END - 60
     P += [Part("wall", "Pinhole wall", D.K.join(*(D.corrugated(x, True, 200, max(x0, x - 139), min(x1, x + 139)) for x in range(D.STATIONS[0] - t.CONTAINER_CORR_PITCH, x1 + 139, t.CONTAINER_CORR_PITCH))),
                  "steel", "", "#B9BCC2", make="context")]
-    s = Sheet(9, "Detail F — near-walkway bump-out (pinhole wall, plan)", "1:6.2 · PLAN VIEW (X right, Yd up from pinhole wall)", P, J)
+    s = Sheet(8, "Detail F — near-walkway bump-out (pinhole wall, plan)", "1:6.2 · PLAN VIEW (X right, Yd up from pinhole wall)", P, J)
     k, px, py = 1 / 6.2, 34, 150
     v = s.view(px, py, (x1 - x0) * k, 780 * k, k, x0, -75, look="top")
     X, Z = (lambda q: px + (q - x0) * k), (lambda q: py + (q + 75) * k)
@@ -63,7 +63,7 @@ def sheet9():
     v.dh(D.STATIONS[2], D.STATIONS[3], py - 8, f"{fmt_mm(D.STATIONS[3] - D.STATIONS[2])} (2 wall pitches)", above=False, ref=-60)
     s.ax.annotate("", xy=(X(3560), py - 14), xytext=(X(3240), py - 14), arrowprops=dict(arrowstyle="-|>", color="#1A1A1A", lw=1.4))
     s.text(X(3400), py - 17, "toward IBC", fs=6.4, ha="center", style="italic")
-    s.notes(N.w9())
+    s.notes(N.w8())
     return s
 
 
@@ -138,10 +138,10 @@ def detail_h(s):
     s.text(px - 10, y0 - 21, f"4× {fmt_dia(t.RWK_LOCK_CLR_D)}, 90° countersunk flush for\nM6 × {t.RWK_COVER_SCREW_L} flat heads. Bevel {fmt_mm(bv)} × 45°,\n{fmt_mm(be)} on the corridor edge (top).", fs=6)
 
 
-def sheet10():
+def sheet9():
     P, J = subset("deck-", P=(q := D.build())[0], J=q[1])
     J = [j for j in J if j.name.startswith("Grate clip")]
-    s = Sheet(10, f"Grate cut-plan — 4 GRP sections, 9 pieces · {t.WALKWAY_GRATE_CLIP_N} corner clips", "1:9.5", P, J)
+    s = Sheet(9, f"Grate cut-plan — 4 GRP sections, 9 pieces · {t.WALKWAY_GRATE_CLIP_N} corner clips", "1:9.5", P, J)
     k, px = 1 / 9.5, 68
     G, W, WW, RW, wid = D.GAP, t.WALKWAY_W, t.WALKWAY_NEAR_WIDE_W, t.WALKWAY_RIGHT_W, t.C_WID
     s.title(279, 414, "GRATE CUT-PLAN — 4 molded-FRP sections, 9 pieces (fabricator drawing)", fs=10)
@@ -244,6 +244,6 @@ def sheet10():
     chain(v, (x0, s0, s1, D.FAR_SEAM, x1), y - 6, fy)
     s.ax.add_patch(Rectangle((px, y - 17), 2, 2, fc=ink, ec="none", zorder=20))
     s.text(px + 4, y - 16, "= FRP hold-down clip (WF5)      ▲ = wall bracket flanking the slit      ○ = screw of the pipe cover (DETAIL H)", fs=6.6, va="center")
-    s.notes(N.w10())
+    s.notes(N.w9())
     return s
 

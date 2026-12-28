@@ -32,7 +32,7 @@ from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_C
 from tbs_drawing import (fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, fmt_tube)
 from walkway_load import arm_sfs, foot_check
 
-SEC4 = (PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W + WALKWAY_ARM_REACH) / 2          # Sheet 4's section, midway from the gutter to the deck edge
+SEC4 = (PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W + WALKWAY_ARM_REACH) / 2          # Sheet 4's butt-joint section, midway from the gutter to the deck edge
 BRACKETS = 2 * len(D.STATIONS)
 SOFFIT_BEAM_MIN = WALKWAY_BRACKET_ARM_Z0 - spray_beam_top_z(0, PROC_TRAY_YD_FAR)
 SOFFIT_RIM_MIN = WALKWAY_BRACKET_ARM_Z0 - tray_rim_top_z(0, PROC_TRAY_YD_FAR)
@@ -77,19 +77,19 @@ def w1():
     return [
         "CONSTRUCTION NOTES:",
         f"1. 4 sections, {fmt_mm(WALKWAY_W)} standard, butt-jointed at the corners. Left: ONE piece (punch-out + notch integral). Near: 3 panels —"
-        f" door-end lift-out band (X{D.X_END}–{WALKWAY_NEAR_LIFTOUT_X_R}), widened, standard. Far: one run, one GRP seam. Right: 3 sections. Sheet 10.",
+        f" door-end lift-out band (X{D.X_END}–{WALKWAY_NEAR_LIFTOUT_X_R}), widened, standard. Far: one run, one GRP seam. Right: 3 sections. Sheet 9.",
         f"2. Near walkway WIDENED to {fmt_mm(WALKWAY_NEAR_WIDE_W)} at X={WALKWAY_NEAR_WIDE_X_L}–{WALKWAY_NEAR_WIDE_X_R} (EP + battery bank): its own panel on {len(D.WIDE)} widened brackets.",
         f"3. Near/far: wall-cantilevered brackets ({fmt_in(WALKWAY_BRACKET_T)} plate) at X{' · '.join(map(str, WALKWAY_BRACKET_XS))}, each on a wall flat (confirm on the container);"
         f" the near door-end band lifts out with the left walkway for the panel swing.",
         f"4. Right: CANTILEVER RECTANGLE — closed {RWK_TUBE} tube frame on 2 arms off the IBC uprights + combined corner plates.",
         f"5. Left: LIFT-OUT GRATE on 5 FIXED FLOOR-LEG CANTILEVER brackets bolted to the floor (X{LEFT_WK_CANT_LEG_X}, outside tray),"
-        f" arms reach the grate inner edge (X={D.X_END}); 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the drum-exit punch-out. See sheets 5/6.",
+        f" arms reach the grate inner edge (X={D.X_END}); 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the drum-exit punch-out. See sheets 4/5.",
         f"6. ZERO tray contact — all supports outside or above tray. Open area: {PROC_OPEN_AREA:.1f} m².",
         f"7. {BRACKETS} wall brackets (near + far): {BRACKETS - len(D.WIDE)} standard + {len(D.WIDE)} widened.",
         f"8. SPRAY BAR SLIT: {fmt_mm(SPRAY_BAR_SLIT_W)} slot at X={fmt_num((PROC_OPEN_X_L + PROC_OPEN_X_R) // 2)} in near + far grating, inner edge to the tray lip.",
         f"9. TRANSPORT STOW: evap cooler on the near walkway (X={EVAP_STOW_X}–{fmt_mm(EVAP_STOW_X + EVAP_STOW_L)}, ~{EVAP_WEIGHT_KG} kg) on a ply base plate,"
         f" 2× ratchet straps to the bracket arms; {SOLAR_N}× solar panels on edge at X={SOLAR_STOW_X0}–{fmt_mm(SOLAR_STOW_X0 + SOLAR_PANEL_L)} against the rest rails.",
-        f"10. WIDENED BRACKETS ({len(D.WIDE)}): {fmt_in(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_WIDE_BRACKET_H)} leg, 4× M12, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm. Sheet 7; plates Sheet 11.",
+        f"10. WIDENED BRACKETS ({len(D.WIDE)}): {fmt_in(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_WIDE_BRACKET_H)} leg, 4× M12, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm. Sheet 6; plates Sheet 10.",
         f"11. DECK: top Z={fmt_mm(WALKWAY_H)}; {fmt_mm(WALKWAY_GRATE_T)} grate on the Z={WALKWAY_H - WALKWAY_GRATE_T} arm tops; arm soffit Z{fmt_num(WALKWAY_BRACKET_ARM_Z0)} clears the tray rim by"
         f" >={fmt_mm(SOFFIT_RIM_MIN)} and the spray beam by >={fmt_mm(SOFFIT_BEAM_MIN)}; the film-plane bottom edge clears the deck by {fmt_mm(RAIL_OFF_BOT - WALKWAY_H)}.",
         f"12. TRANSPORT: lift out the left walkway + near door-end band before the panel + drum swing ~{SWING_LOCK_DEG}° (Sheet 4). The floor-leg"
@@ -113,8 +113,8 @@ def w2():
         "6. NO legs, NO beam — entire tray floor clear for film loading. Zero tray contact.",
         f"7. {CLIP_NOTE}",
         "8. Right walkway: CANTILEVER RECTANGLE off the IBC frame + combined corner plates. See Sheet 3.",
-        "9. Left walkway: LIFT-OUT GRATE on 5 fixed floor-leg cantilever brackets. See Sheets 5/6.",
-        "10. Drilled plate face + bolt pattern: Sheet 11.",
+        "9. Left walkway: LIFT-OUT GRATE on 5 fixed floor-leg cantilever brackets. See Sheets 4/5.",
+        "10. Drilled plate face + bolt pattern: Sheet 10.",
         "11. Finish: powder coat, flat black, after welding + drilling (one batch with the IBC frame; mask threads + rivet-nut holes). Exterior plates + floor sub-plates: Clean Metal Primer + flat-black enamel.",
         "12. Seal every exterior wall-bolt hole + head with polyurethane sealant.",
     ]
@@ -133,18 +133,26 @@ def w3():
     ]
 
 
-def w4():
-    SWEEP_OVER = 1000 - D.X_END                                  # the cage sweeps to X1000
-    SEC_YD = SEC4
+def w4d():
     return [
-        "LEFT WALKWAY — LIFT-OUT GRATE:",
-        "1. NO wall brackets — panel occupies end wall.",
-        f"2. Inner edge (X={D.X_END}): carried by FLOOR-LEG CANTILEVER arms (5 brackets; 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the punch-out). See sheets 5/6.",
-        f"3. Brackets bolted to the floor plate outboard of the tray (X<{WALKWAY_LEFT_X}) — zero tray/wall contact.",
-        f"4. The arm soffit (Z{fmt_num(LEFT_WK_CANT_ARM_Z0)}) clears the spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)} over the sloped tray.",
-        f"5. Panel + drum swing {SWING_LOCK_DEG}° about the pivot; the cage sweeps ~{fmt_mm(SWEEP_OVER)} past the X={D.X_END} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
-        "6. The grate lifts out before the swing; the floor brackets stay bolted (permanent). No kerb.",
-        f"7. Section at Yd{fmt_num(SEC_YD)} (inboard of the near-rim gutter). Near-deck hold-down clips (WF5): Sheet 2 note 7.",
+        f"FLOOR-LEG CANTILEVER BRACKET (Detail D; x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
+        f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
+        f"2. 2×2×0.120in steel SHS post, {fmt_mm(D.GZ - D.FOOT_TOP)} (foot top Z{fmt_num(D.FOOT_TOP)} to grate bottom Z{D.GZ}) + {LEFT_WK_CANT_FOOT_BOLT_N}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid. A {fmt_num(D.RIB_L)} × {fmt_mm(D.RIB_H)} rib braces the foot to the post (WW12). Foot plate and rib: Sheet 10.",
+        f"3. Arm top Z{fmt_num(D.GZ)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}): Sheet 5.",
+        f"4. The arm soffit (Z{fmt_num(D.AZ)}) clears the traveling spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)}"
+        f" — worst at the Yd{LEG_WORST_YD} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
+        "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
+        f"6. The plate is held by one floor cross-member, ASSUMED at X{FLOOR_PLATE_MEMBER_X} (WF4a; §5.2). Find the real one first, then set the plate and drill it: a member further than X{math.floor(foot_check()['far'])} from the door end no longer holds.",
+    ]
+
+
+def w4b():
+    return [
+        "BUTT JOINT AND PANEL CLEARANCE (Detail B):",
+        "1. NO wall brackets — panel occupies end wall. No kerb.",
+        f"2. Panel + drum swing {SWING_LOCK_DEG}° about the pivot; the cage sweeps ~{fmt_mm(1000 - D.X_END)} past the X={D.X_END} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
+        "3. The grate lifts out before the swing; the floor brackets stay bolted (permanent).",
+        f"4. Section at Yd{fmt_num(SEC4)} (inboard of the near-rim gutter). Near-deck hold-down clips (WF5): Sheet 2 note 7.",
     ]
 
 
@@ -158,7 +166,7 @@ def w5():
         f"5. DRUM-EXIT PUNCH-OUT: deck deepened to {fmt_mm(WALKWAY_LEFT_WIDE_W)} over Yd{fmt_num(WALKWAY_LEFT_TAB_YD_L)}–{fmt_num(WALKWAY_LEFT_TAB_YD_R)} — landing at the"
         f" light-lock exit, on the 3 extended (X{fmt_num(LEFT_WK_CANT_WIDE_REACH)}) brackets; the tab runs {fmt_stock(WALKWAY_LEFT_TAB_EAR)} past the end arms' centerlines (Yd{WALKWAY_LEFT_WIDE_YD_L} / {WALKWAY_LEFT_WIDE_YD_R}), covering them.",
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted."
-        " No kerb. Bracket section on Sheet 6.",
+        " No kerb. Bracket section on Sheet 4.",
         f"7. FLOOR PLATE SCREWS (WF4a): {len(LEFT_SUBPLATE_SCREW_YDS)} × {fmt_dia(LEFT_SUBPLATE_SCREW_HOLE_D)} on one line at X{FLOOR_PLATE_MEMBER_X}, at Yd " + ", ".join(str(y) for y in LEFT_SUBPLATE_SCREW_YDS)
         + ". The line follows an ASSUMED cross-member: drill it after the real one is found.",
     ]
@@ -166,33 +174,20 @@ def w5():
 
 def w6():
     return [
-        f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
-        f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
-        f"2. 2×2×0.120in steel SHS post, {fmt_mm(D.GZ - D.FOOT_TOP)} (foot top Z{fmt_num(D.FOOT_TOP)} to grate bottom Z{D.GZ}) + {LEFT_WK_CANT_FOOT_BOLT_N}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid. A {fmt_num(D.RIB_L)} × {fmt_mm(D.RIB_H)} rib braces the foot to the post (WW12). Foot plate and rib: Sheet 11.",
-        f"3. Arm top Z{fmt_num(D.GZ)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
-        f"4. The arm soffit (Z{fmt_num(D.AZ)}) clears the traveling spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)}"
-        f" — worst at the Yd{LEG_WORST_YD} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
-        "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
-        f"6. The plate is held by one floor cross-member, ASSUMED at X{FLOOR_PLATE_MEMBER_X} (WF4a; §5.2). Find the real one first, then set the plate and drill it: a member further than X{math.floor(foot_check()['far'])} from the door end no longer holds.",
-    ]
-
-
-def w7():
-    return [
         "WIDENED BRACKET NOTES:",
         f"1. {fmt_in(WALKWAY_WIDE_BRACKET_T)} plate (vs {fmt_in(WALKWAY_BRACKET_T)} standard).",
         f"2. {fmt_mm(WALKWAY_WIDE_BRACKET_H)} vertical leg (standard: {fmt_mm(WALKWAY_BRACKET_H)}).",
         f"3. {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm reach to the grate inner edge.",
         f"4. Gusset same {fmt_mm(WALKWAY_GUSSET_REACH)} reach (tray rim limit).",
         f"5. 4× M12×{M12_BOLT_L} rectangular pattern (2+2) vs 3× triangular on standard bracket; same stack as Sheet 2, but only the flat washer under the head: the thicker plate takes up the shims.",
-        f"6. {fmt_mm(WALKWAY_REINF_W)} × {fmt_in(WALKWAY_REINF_H)} × {fmt_in(WALKWAY_REINF_T_WIDE)} reinforcing plate, stitch-welded to 2 outer crests (WW4) — Sheet 2 note 4. X{WALKWAY_NEAR_WIDE_X_L}'s is {fmt_in(WALKWAY_REINF_T)}, {fmt_in(WALKWAY_REINF_H_TALL)} high, shared with X{WALKWAY_BRACKET_XS[0]} (Sheet 11).",
-        f"7. {len(D.WIDE)} brackets across the widened section, each on a wall flat; the 2 end ones carry the transition plate (Sheet 8).",
-        "8. All other near/far brackets are standard (Sheet 2). Plate face: Sheet 11.",
+        f"6. {fmt_mm(WALKWAY_REINF_W)} × {fmt_in(WALKWAY_REINF_H)} × {fmt_in(WALKWAY_REINF_T_WIDE)} reinforcing plate, stitch-welded to 2 outer crests (WW4) — Sheet 2 note 4. X{WALKWAY_NEAR_WIDE_X_L}'s is {fmt_in(WALKWAY_REINF_T)}, {fmt_in(WALKWAY_REINF_H_TALL)} high, shared with X{WALKWAY_BRACKET_XS[0]} (Sheet 10).",
+        f"7. {len(D.WIDE)} brackets across the widened section, each on a wall flat; the 2 end ones carry the transition plate (Sheet 7).",
+        "8. All other near/far brackets are standard (Sheet 2). Plate face: Sheet 10.",
         "9. Hold-down clips (WF5) into rivet nuts in the arm top wall — Sheet 2 note 7.",
     ]
 
 
-def w8():
+def w7():
     return [
         "NOTES:",
         f"1. TRANSITION BRACKET: WIDENED BRACKET, 3×1 TUBE ARM, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} REACH, ARM SET DOWN {fmt_in(D.TPT)}",
@@ -206,26 +201,26 @@ def w8():
     ]
 
 
-def w9():
+def w8():
     return [
         "NEAR-WALKWAY BUMP-OUT (PINHOLE WALL):",
         f"1. Widens {fmt_mm(WALKWAY_W)} -> {fmt_mm(WALKWAY_NEAR_WIDE_W)} over X{WALKWAY_NEAR_WIDE_X_L}-{WALKWAY_NEAR_WIDE_X_R} ({fmt_mm(round(WALKWAY_NEAR_WIDE_X_R - WALKWAY_NEAR_WIDE_X_L))}) — standing room at the"
         " wall-mounted EP panel + battery bank and full room for spray-bar work.",
         f"2. Carried by {len(D.WIDE)} WIDENED wall-cantilever brackets ({fmt_in(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm,"
         f" 4× M12) {fmt_mm(WALKWAY_BRACKET_SPAN)} apart, on the wall flats; the end two are the TRANSITION brackets"
-        f" (Sheet 8): the widened panel butts the standard panels on a {fmt_mm(WALKWAY_TRANSITION_PLATE_W)} bearing plate,"
+        f" (Sheet 7): the widened panel butts the standard panels on a {fmt_mm(WALKWAY_TRANSITION_PLATE_W)} bearing plate,"
         f" its outer band running {fmt_mm(WALKWAY_NEAR_WIDE_EAR)} past each joint (an ear) to cover the transition arm.",
         f"3. Runs on toward the IBC so the operator has a full bay PAST the"
         f" spray-bar pole slit (X{SPRAY_BAR_SLIT_X}).",
-        f"4. Standard {fmt_mm(WALKWAY_ARM_REACH)}-arm brackets flank it. Widened-bracket section on Sheet 7;"
+        f"4. Standard {fmt_mm(WALKWAY_ARM_REACH)}-arm brackets flank it. Widened-bracket section on Sheet 6;"
         " the left drum-exit punch-out counterpart is on Sheet 5.",
         f"5. Grate wall edge {fmt_mm(D.GAP)} off the wall (clears the bracket plates); full-depth panels shifted inboard.",
         f"6. Near deck = the door-end LIFT-OUT band (X{D.X_END}–{WALKWAY_NEAR_LIFTOUT_X_R}, lifts out with the left walkway for the panel swing)"
-        f" + two fixed panels: widened X{WALKWAY_NEAR_WIDE_X_L}–{WALKWAY_NEAR_WIDE_X_R} (ears to X{fmt_num(WALKWAY_NEAR_WIDE_X_L - WALKWAY_NEAR_WIDE_EAR)}–{fmt_num(WALKWAY_NEAR_WIDE_X_R + WALKWAY_NEAR_WIDE_EAR)}), standard X{WALKWAY_NEAR_WIDE_X_R}–{WALKWAY_RIGHT_X} (Sheet 10).",
+        f" + two fixed panels: widened X{WALKWAY_NEAR_WIDE_X_L}–{WALKWAY_NEAR_WIDE_X_R} (ears to X{fmt_num(WALKWAY_NEAR_WIDE_X_L - WALKWAY_NEAR_WIDE_EAR)}–{fmt_num(WALKWAY_NEAR_WIDE_X_R + WALKWAY_NEAR_WIDE_EAR)}), standard X{WALKWAY_NEAR_WIDE_X_R}–{WALKWAY_RIGHT_X} (Sheet 9).",
     ]
 
 
-def w10():
+def w9():
     return [
         "GRATE CUT-PLAN NOTES:",
         f"1. Material: {fmt_stock(WALKWAY_GRATE_T)} molded GRP, vinyl-ester, grit top (McNichols MS-S-100); ships 3'×10' (914×3048mm).",
@@ -244,7 +239,7 @@ def w10():
     ]
 
 
-def w11s():
+def w10s():
     return [
         "STANDARD PLATE NOTES:",
         "1. Triangular pattern: 2 lower + 1 upper.",
@@ -257,7 +252,7 @@ def w11s():
     ]
 
 
-def w11w():
+def w10w():
     return [
         "WIDENED PLATE NOTES:",
         "1. Rectangular pattern: 2 lower + 2 upper.",
@@ -266,21 +261,21 @@ def w11w():
         f"4. All holes {fmt_mm(M12_CLR_D)} clearance for M12 (WF2).",
         f"5. Exterior reinforcing plate (dash-dot) {fmt_mm(WALKWAY_REINF_W)} of {fmt_in(WALKWAY_REINF_T_WIDE)} × {fmt_in(WALKWAY_REINF_H)} flat bar, the same holes on its CL: head outside, nut on the bracket face."
         f" Each deck-end pair of stations shares one {fmt_mm(WALKWAY_REINF_PAIR_W)} plate of {fmt_in(WALKWAY_REINF_T)} bar, {fmt_in(WALKWAY_REINF_H)} high, or {fmt_in(WALKWAY_REINF_H_TALL)} behind the folded near door (X{WALKWAY_NEAR_WIDE_X_L}'s). WW4 stitches each crest, {WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)} (Sheet 2 note 4).",
-        f"6. Qty {len(D.WIDE)}. Section: Sheet 7.",
+        f"6. Qty {len(D.WIDE)}. Section: Sheet 6.",
     ]
 
 
-def w11a():
+def w10a():
     return [
         "FOOT PLATE NOTES:",
         f"1. {D.FOOT_L}×{D.FOOT_W}×{fmt_mm(D.FOOT_T)} steel plate; post (dashed) on its tray-side end, welded 5mm on 3 sides + a 3mm bevel weld, ground flush, on the tray side (WW7).",
         f"2. {LEFT_WK_CANT_FOOT_BOLT_N}× {fmt_dia(M12_CLR_D)} holes, both columns on the door side of the post: M12×{FLOOR_BOLT_L} into the floor-anchor sub-plate's tapped holes (WF4b), over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply.",
         f"3. Hole rows ±{fmt_mm(LEFT_WK_CANT_FOOT_BOLT_DY)} about the bracket CL. Rib on the CL, from the post to {fmt_mm(D.FOOT_L - round(D.LP) - D.RIB_L)} short of the foot's end (WW12); bolts go in with a socket beside it.",
-        f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 6.",
+        f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 4.",
     ]
 
 
-def w11b():
+def w10b():
     return [
         "GUSSET NOTES:",
         "1. Vertical leg welds to the plate face, horizontal leg to the arm soffit; the hypotenuse is free.",
@@ -288,7 +283,7 @@ def w11b():
     ]
 
 
-def w11c():
+def w10c():
     return [
         "WALL CLEAT NOTES:",
         f"1. {fmt_in(D.CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
@@ -298,7 +293,7 @@ def w11c():
     ]
 
 
-def w11d():
+def w10d():
     return [
         "CLEAT PLATE NOTES:",
         f"1. Back-plate {fmt_num(D.CLEAT_W)}×{fmt_num(D.CLEAT_Z[1] - D.CLEAT_Z[0])}×{fmt_in(D.CLEAT_T)} steel, cut at the beam's face to clear the end beam; exterior plate {D.CLEAT_EXT_W}mm wide, centered on the holes. The far cleat is the mirror image.",
@@ -332,7 +327,7 @@ def s3():
     return [
         "SECTION D-D NOTES  (frame = water.skp deep-box cp.frame())",
         f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X{fmt_num(UP_X0)}, front foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} (Z{fmt_num(SUB_ZT)}–{fmt_num(FRAME_Z0)}) on the {fmt_in(SUB_ZT)} floor-anchor sub-plate, its left edge {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray; the upright and bottom ring rail stand on the foot at Z{fmt_num(FRAME_Z0)}.",
-        f"2. The four lanes STEP OVER the arm here, inside the deck's depth. Each step is a 45° street elbow glued straight into a 45° elbow (both Spears): from Z{fmt_num(RWK_PIPE_Z0)} at Yd{fmt_num(round(RWK_PIPE_FOOT_YDS[0]))} to Z{fmt_num(round(RWK_PIPE_Z1, 1))} at Yd{RWK_PIPE_CREST_YDS[0]}. Over the arm (top Z{fmt_num(ARM_ZT)}) the pipe tops end {fmt_mm(round(WALKWAY_H - RWK_PIPE_Z1 - PUMP_PIPE_OD / 2, 1))} under the deck top and the elbows {fmt_mm(round(RWK_PIPE_Z1 + PVC45_SOCKET['M'] / 2 - WALKWAY_H, 1))} above it, under the cover (walkway Sheet 10, DETAIL H).",
+        f"2. The four lanes STEP OVER the arm here, inside the deck's depth. Each step is a 45° street elbow glued straight into a 45° elbow (both Spears): from Z{fmt_num(RWK_PIPE_Z0)} at Yd{fmt_num(round(RWK_PIPE_FOOT_YDS[0]))} to Z{fmt_num(round(RWK_PIPE_Z1, 1))} at Yd{RWK_PIPE_CREST_YDS[0]}. Over the arm (top Z{fmt_num(ARM_ZT)}) the pipe tops end {fmt_mm(round(WALKWAY_H - RWK_PIPE_Z1 - PUMP_PIPE_OD / 2, 1))} under the deck top and the elbows {fmt_mm(round(RWK_PIPE_Z1 + PVC45_SOCKET['M'] / 2 - WALKWAY_H, 1))} above it, under the cover (walkway Sheet 9, DETAIL H).",
         f"3. SV-01 and DV-02's waste pipe step down again past the arm (Yd{RWK_PIPE_CREST_YDS[1]}–{fmt_num(round(RWK_PIPE_FOOT_YDS[1]))}); P-02 and the blue trunk stay level into the corridor. No pipe threads the tray-rim↔upright gap at this plane.",
         f"4. Past the arm the lanes turn into the corridor at Yd{', '.join(fmt_num(round(q)) for q in RWK_RIBBON_TURN_YDS)} (from the corridor side inward), through the OPEN bay (Yd~1097–1266): the outer beam is omitted between the two cantilever arms, so there is no beam to cross — in-plane in E-E. The first two rest on rubber on the deck seat.",
         f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the pipes pass {fmt_mm(round(RWK_PIPE_Z1 - PUMP_PIPE_OD / 2 - ARM_ZT, 1))} over the arm top; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",

@@ -94,6 +94,9 @@ def draw_grid(ax, x0, x1):
         ax.plot([mx, mx], [0, k.C_WID], color=C_MEMBER, lw=0.6, ls=(0, (2, 3)), zorder=1)
 
 
+C_M12 = "#33363C"                                            # a bolt that ends in the plate
+
+
 def draw_foot(ax, f, holes_on=True, hole_r=9):
     cx, cy, w, h, holes = f[0], f[1], f[2], f[3], f[4]
     rnd = len(f) > 5 and f[5]
@@ -103,8 +106,7 @@ def draw_foot(ax, f, holes_on=True, hole_r=9):
     if not holes_on:
         return
     for hx, hy in holes:
-        on = any(abs(hx - mx) <= BAND/2 for mx in MEMBERS)
-        ax.add_patch(Circle((hx, hy), hole_r, facecolor=("#1A7D32" if on else "#C21D1D"),
+        ax.add_patch(Circle((hx, hy), hole_r, facecolor=C_M12,
                             edgecolor="white", lw=0.6, zorder=6))
 
 
@@ -151,9 +153,9 @@ def _legend(fig, y):
     leg.text(0.16, 0.4, "assumed, walkway plate", fontsize=7, va="center", transform=leg.transAxes, **FONT)
     leg.text(0.03, 0.4, "nominal cross-member band", fontsize=7, va="center", transform=leg.transAxes, **FONT)
     leg.add_patch(Circle((0.255, 0.42), 0.007, facecolor="#1A7D32", transform=leg.transAxes))
-    leg.text(0.267, 0.4, "anchor ON a member", fontsize=7, va="center", transform=leg.transAxes, **FONT)
-    leg.add_patch(Circle((0.40, 0.42), 0.007, facecolor="#C21D1D", transform=leg.transAxes))
-    leg.text(0.412, 0.4, "anchor in a GAP (vs nominal grid)", fontsize=7, va="center", transform=leg.transAxes, **FONT)
+    leg.text(0.267, 0.4, "plate screw, ON a member", fontsize=7, va="center", transform=leg.transAxes, **FONT)
+    leg.add_patch(Circle((0.40, 0.42), 0.007, facecolor=C_M12, transform=leg.transAxes))
+    leg.text(0.412, 0.4, "M12 bolt, held by the plate", fontsize=7, va="center", transform=leg.transAxes, **FONT)
     leg.add_patch(Rectangle((0.595, 0.33), 0.018, 0.2, facecolor=C_PLATE, alpha=0.4, edgecolor=C_OUT, ls=(0, (4, 2)), transform=leg.transAxes))
     leg.text(0.617, 0.4, "sub-plate footprint", fontsize=7, va="center", transform=leg.transAxes, **FONT)
     for i, (c, t) in enumerate([(C_IBC, "IBC feet"), (C_WK, "walkway legs"), (C_PIV, "pivot")]):

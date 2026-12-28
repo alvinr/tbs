@@ -27,7 +27,7 @@ Nine pieces. Each outline comes from the walkway 3D model, with the integral fea
 - Edge treatment: **Fibergrate Sealing & Bonding Kit** (~$50) — molded FRP cut edges are field-sealed with epoxy, not snap-trimmed.
 - Hold-down: 28× SS grating clips (`walkway-holddown-clips`, separate).
 - Drum-exit punch-out: integral to the left lift-out piece, nested on Panel A.
-- **Pipe-clearance cutouts (field-cut + edge-sealed):** the right-walkway deck carries **1 ribbon slot** (128 × 32 mm, at the pinhole end) and **1 pipe opening** (190 × 136 mm, running out to the corridor edge) with 2 pockets 3 mm deep in the underside beside it; the near-walkway deck carries **3 round riser holes** (Ø32–Ø36 — tray-sump→P-04, TAP-01 fresh-water branch, BV-05 fresh-supply trunk) — see walkway Sheet 3, Sheet 9 and Sheet 10 Detail H for locations. These are small clearance cuts within already-nested pieces (no effect on the sheet count); seal their cut edges with the same kit.
+- **Pipe-clearance cutouts (field-cut + edge-sealed):** the right-walkway deck carries **1 ribbon slot** (128 × 32 mm, at the pinhole end) and **1 pipe opening** (190 × 136 mm, running out to the corridor edge) with 2 pockets 3 mm deep in the underside beside it; the near-walkway deck carries **3 round riser holes** (Ø32–Ø36 — tray-sump→P-04, TAP-01 fresh-water branch, BV-05 fresh-supply trunk) — see walkway Sheet 3, Sheet 8 and Sheet 9 Detail H for locations. These are small clearance cuts within already-nested pieces (no effect on the sheet count); seal their cut edges with the same kit.
 
 ## Vendors
 - **McNichols** — 877.891.7418 (quote-only, no public pricing)

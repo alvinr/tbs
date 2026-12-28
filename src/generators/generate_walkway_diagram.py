@@ -8,14 +8,13 @@ Sheet 1 — Plan view of walkway layout: all 4 walkway sections, bracket positio
   transport lift-outs (left walkway + near door-end band) and the panel swing sweep.
 Sheet 2 — Standard near/far wall-cantilever bracket, cross-section.
 Sheet 3 — Detail A: right walkway cantilever rectangle off the IBC frame (plan).
-Sheet 4 — Detail B: left walkway lift-out at the butt joint + panel clearance.
+Sheet 4 — Detail D: left walkway floor-leg cantilever bracket, section; Detail B: the butt joint + panel clearance.
 Sheet 5 — Detail C: left walkway floor-leg support + drum-exit punch-out (plan).
-Sheet 6 — Detail D: left walkway floor-leg cantilever bracket, section.
-Sheet 7 — Widened (EP/battery zone) wall-cantilever bracket, cross-section.
-Sheet 8 — Width transition detail (plan).
-Sheet 9 — Detail F: near-walkway bump-out (plan).
-Sheet 10 — Grate cut-plan: the 4 GRP sections, 9 pieces, clips.
-Sheet 11 — Bracket + foot plates: standard + widened wall-bracket plates, floor-leg foot plate.
+Sheet 6 — Widened (EP/battery zone) wall-cantilever bracket, cross-section.
+Sheet 7 — Width transition detail (plan).
+Sheet 8 — Detail F: near-walkway bump-out (plan).
+Sheet 9 — Grate cut-plan: the 4 GRP sections, 9 pieces, clips.
+Sheet 10 — Bracket + foot plates: standard + widened wall-bracket plates, floor-leg foot plate.
 """
 
 import numpy as np
@@ -586,19 +585,19 @@ def sheet1():
     notes = [
         "CONSTRUCTION NOTES:",
         f"1. 4 sections, {fmt_mm(WALKWAY_W)} standard, butt-jointed at the corners. Left: ONE piece (punch-out + notch integral). Near: 3 panels \u2014"
-        f" door-end lift-out band (X{LXR}\u2013{lift_x}), widened, standard. Far: one run, one GRP seam. Right: 3 sections. Sheet 10.",
+        f" door-end lift-out band (X{LXR}\u2013{lift_x}), widened, standard. Far: one run, one GRP seam. Right: 3 sections. Sheet 9.",
         f"2. Near walkway WIDENED to {fmt_mm(WALKWAY_NEAR_WIDE_W)} at X={WXL}\u2013{WXR} (EP + battery bank): its own panel on {len(_wide_brkt)} widened brackets.",
         f"3. Near/far: wall-cantilevered brackets ({fmt_in(WALKWAY_BRACKET_T)} plate) at X{' · '.join(map(str, WALKWAY_BRACKET_XS))}, each on a wall flat (confirm on the container);"
         f" the near door-end band lifts out with the left walkway for the panel swing.",
         f"4. Right: CANTILEVER RECTANGLE \u2014 closed {RWK_TUBE} tube frame on 2 arms off the IBC uprights + combined corner plates.",
         f"5. Left: LIFT-OUT GRATE on 5 FIXED FLOOR-LEG CANTILEVER brackets bolted to the floor (X{LEFT_WK_CANT_LEG_X}, outside tray),"
-        f" arms reach the grate inner edge (X={LXR}); 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the drum-exit punch-out. See sheets 5/6.",
+        f" arms reach the grate inner edge (X={LXR}); 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the drum-exit punch-out. See sheets 4/5.",
         f"6. ZERO tray contact \u2014 all supports outside or above tray. Open area: {PROC_OPEN_AREA:.1f} m\u00b2.",
         f"7. {n_brackets_total} wall brackets (near + far): {n_brackets_total - len(_wide_brkt)} standard + {len(_wide_brkt)} widened.",
         f"8. SPRAY BAR SLIT: {fmt_mm(SPRAY_BAR_SLIT_W)} slot at X={fmt_num((PROC_OPEN_X_L + PROC_OPEN_X_R) // 2)} in near + far grating, inner edge to the tray lip.",
         f"9. TRANSPORT STOW: evap cooler on the near walkway (X={EVAP_STOW_X}\u2013{fmt_mm(EVAP_STOW_X + EVAP_STOW_L)}, ~{EVAP_WEIGHT_KG} kg) on a ply base plate,"
         f" 2\u00d7 ratchet straps to the bracket arms; {SOLAR_N}\u00d7 solar panels on edge at X={SOLAR_STOW_X0}\u2013{fmt_mm(SOLAR_STOW_X0 + SOLAR_PANEL_L)} against the rest rails.",
-        f"10. WIDENED BRACKETS ({len(_wide_brkt)}): {fmt_in(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_WIDE_BRACKET_H)} leg, 4\u00d7 M12, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm. Sheet 7; plates Sheet 11.",
+        f"10. WIDENED BRACKETS ({len(_wide_brkt)}): {fmt_in(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_WIDE_BRACKET_H)} leg, 4\u00d7 M12, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm. Sheet 6; plates Sheet 10.",
         f"11. DECK: top Z={fmt_mm(WALKWAY_H)}; {fmt_mm(WALKWAY_GRATE_T)} grate on the Z={WALKWAY_H - WALKWAY_GRATE_T} arm tops; arm soffit Z{fmt_num(WALKWAY_BRACKET_ARM_Z0)} clears the tray rim by"
         f" >={fmt_mm(_SOFFIT_RIM_MIN)} and the spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)}; the film-plane bottom edge clears the deck by {fmt_mm(RAIL_OFF_BOT - WALKWAY_H)}.",
         f"12. TRANSPORT: lift out the left walkway + near door-end band before the panel + drum swing ~{SWING_LOCK_DEG}\u00b0 (Sheet 4). The floor-leg"
@@ -625,7 +624,7 @@ def sheet1():
             bbox=dict(boxstyle="round,pad=0.6", fc="#F4F4F0", ec=C_OUT, lw=1.0))
 
     # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 1 OF 11",
+    title_block(ax, "SHEET 1 OF 10",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="PLAN VIEW \u2014 BRACKET LAYOUT + LEFT WALKWAY SUPPORT",
                 scale_note=f"Axes in mm \u00b7 {len(WALKWAY_BRACKET_XS)} BRACKETS PER WALL, ON THE WALL FLATS",
@@ -641,7 +640,7 @@ def sheet1():
 #   Standard bracket cross-section (310mm arm, WALKWAY_BRACKET_T plate).
 #     Horizontal = Yd (0 = pinhole wall, positive toward far wall)
 #     Vertical   = Z  (0 = floor, positive up)
-#   The drilled plate face is on Sheet 11.
+#   The drilled plate face is on Sheet 10.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet2():
 
@@ -822,12 +821,12 @@ def sheet2():
     # Bolt labels
     leader(ax, (reinf_yd - BOLT_HEAD - 2), (bolt_z_lo),
            (reinf_yd - BOLT_HEAD - 8), (bolt_z_lo + 32),
-           f"WF1 \u00b7 2\u00d7 M12\u00d7{M12_BOLT_L}\nGr 8.8 + 3 WASHERS\nAT Z={bolt_z_lo}\n(STRADDLE GUSSET\nIN X \u2014 SHEET 11)",
+           f"WF1 \u00b7 2\u00d7 M12\u00d7{M12_BOLT_L}\nGr 8.8 + 3 WASHERS\nAT Z={bolt_z_lo}\n(STRADDLE GUSSET\nIN X \u2014 SHEET 10)",
            color=C_DIM, fs=5.5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
     leader(ax, (reinf_yd - BOLT_HEAD - 2), (bolt_z_hi),
            (reinf_yd - BOLT_HEAD - 8), (bolt_z_hi - 26),
-           f"1\u00d7 M12\u00d7{M12_BOLT_L}\nAT Z={bolt_z_hi}\n(ON GUSSET CL\nIN X \u2014 SHEET 11);\nNUT SIDE: FLAT +\nSPLIT LOCK + NUT",
+           f"1\u00d7 M12\u00d7{M12_BOLT_L}\nAT Z={bolt_z_hi}\n(ON GUSSET CL\nIN X \u2014 SHEET 10);\nNUT SIDE: FLAT +\nSPLIT LOCK + NUT",
            color=C_DIM, fs=5.5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
 
@@ -973,17 +972,17 @@ def sheet2():
         "6. NO legs, NO beam — entire tray floor clear for film loading. Zero tray contact.",
         f"7. {_CLIP_NOTE}",
         "8. Right walkway: CANTILEVER RECTANGLE off the IBC frame + combined corner plates. See Sheet 3.",
-        "9. Left walkway: LIFT-OUT GRATE on 5 fixed floor-leg cantilever brackets. See Sheets 5/6.",
-        f"10. Drilled plate face + bolt pattern: Sheet 11.",
+        "9. Left walkway: LIFT-OUT GRATE on 5 fixed floor-leg cantilever brackets. See Sheets 4/5.",
+        f"10. Drilled plate face + bolt pattern: Sheet 10.",
         "11. Finish: powder coat, flat black, after welding + drilling (one batch with the IBC frame; mask threads + rivet-nut holes). Exterior plates + floor sub-plates: Clean Metal Primer + flat-black enamel.",
         "12. Seal every exterior wall-bolt hole + head with polyurethane sealant.",
     ]
     draw_notes(ax, notes, notes_x, notes_top, spacing=(5), fs=6, width=(130), font=FONT)
 
     # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 2 OF 11",
+    title_block(ax, "SHEET 2 OF 10",
                 drawing_title="PERIMETER WALKWAY",
-                subtitle="CROSS-SECTION — STANDARD NEAR/FAR WALKWAY BRACKET (PLATE FACE: SHEET 11)",
+                subtitle="CROSS-SECTION — STANDARD NEAR/FAR WALKWAY BRACKET (PLATE FACE: SHEET 10)",
                 scale_note="AXES IN mm · SECTION ALONG X",
                 height=0.07)
 
@@ -1127,7 +1126,7 @@ def sheet3():
     (cx0, cx1), (cy0, cy1) = RWK_COVER_X, RWK_COVER_YD
     ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fc="none", ec="#2060A0", lw=1.0, zorder=10))
     leader(ax, cx1, RWK_UP_YDS[0], (WK_R_X + 330), cy0 - 130,
-           f"PIPE OPENING under a\n{fmt_num(cx1 - cx0)} × {fmt_mm(cy1 - cy0)} stainless cover:\nthe 4 lanes step over the arm\n(Sheet 10, DETAIL H)",
+           f"PIPE OPENING under a\n{fmt_num(cx1 - cx0)} × {fmt_mm(cy1 - cy0)} stainless cover:\nthe 4 lanes step over the arm\n(Sheet 9, DETAIL H)",
            color="#C03028", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
     _end = RWK_GRATE_SLOT_YDS[0]
     leader(ax, (sx0 + sx1) / 2, (_end[0] + _end[1]) / 2, (WK_R_X + 330), _end[1] + 380,
@@ -1214,7 +1213,7 @@ def sheet3():
                                 fc=C_PLATE, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))
     leader(ax, RWK_CLEAT_X[0], (RWK_SHELF_D / 2),
            (GUT_X - 150), (C_WID * 0.24),
-           f"WALL CLEAT (left corners;\ndetail on Sheet 11)\nback-plate + ext. plate +\nshelf, {RWK_CLEAT_WALL_BOLTS}× M12 through-bolts\nWF3 bolts · WW8 welds · {_WW['WW8']}",
+           f"WALL CLEAT (left corners;\ndetail on Sheet 10)\nback-plate + ext. plate +\nshelf, {RWK_CLEAT_WALL_BOLTS}× M12 through-bolts\nWF3 bolts · WW8 welds · {_WW['WW8']}",
            color=C_PLATE, fs=5.5, ha="left", va="center", arrow_style="-|>", font=FONT)
 
     # Right corners on combined corner plates — shared with BR film rail
@@ -1274,7 +1273,7 @@ def sheet3():
                spacing=(52), fs=6.5, width=(IBC_W - 60), font=FONT)
 
     # ── Title block ─────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 3 OF 11",
+    title_block(ax, "SHEET 3 OF 10",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="DETAIL A — RIGHT WALKWAY CANTILEVER SUPPORT (IBC END)",
                 scale_note="Axes in mm · PLAN VIEW LOOKING DOWN",
@@ -1294,7 +1293,8 @@ def sheet3():
 # No brackets on the left walkway itself — it's a removable lift-out section.
 # Scale ≈ 2:1 for clarity.
 # ═══════════════════════════════════════════════════════════════════════════════
-def sheet4():
+def _butt_joint(ax):
+    """Detail B: the left walkway's joint with the near walkway, and the panel's sweep over it."""
 
     # ── Key geometry ─────────────────────────────────────────────────────────
     BRKT_ARM_Z = WALKWAY_H - WALKWAY_GRATE_T  # 65mm (bracket arm top = grate bottom)
@@ -1320,11 +1320,9 @@ def sheet4():
     # Z = vertical axis (0 = floor)
     X_LO = -50
     X_HI = LEFT_WK_R + NEAR_WK_SHOW + 350  # room for near walkway + notes
-    Z_LO = -190   # extra room at the bottom so the title block sits clear below the floor
+    Z_LO = -60
     Z_HI = WALKWAY_H + 110
 
-    fig, ax = plt.subplots(figsize=(18, 13))
-    fig.patch.set_facecolor(BG)
     ax.set_facecolor(BG)
     ax.set_xlim((X_LO), (X_HI))
     ax.set_ylim((Z_LO), (Z_HI))
@@ -1381,7 +1379,7 @@ def sheet4():
     ax.add_patch(Rectangle(((arm_x0), (arm_z0)), (LEFT_WK_R - arm_x0),
                             (grate_bot - arm_z0), fc=C_SUPPORT, ec=C_OUT, lw=1.0, zorder=6))
     leader(ax, (legx - post / 2), (grate_bot * 0.5), (legx - 110), (grate_bot * 0.5),
-           f"FLOOR-LEG CANTILEVER\nBRACKET (x5) - 2×2 post\non the sub-plate +\narm to X{LEFT_WK_CANT_STD_REACH} (SEE SHEET 6)",
+           f"FLOOR-LEG CANTILEVER\nBRACKET (x5) - 2×2 post\non the sub-plate +\narm to X{LEFT_WK_CANT_STD_REACH} (Detail D)",
            color=C_SUPPORT, fs=5, ha="center", va="center", arrow_style="-|>", font=FONT)
     # Spray beam passes under the arm tip (1½in square, rides the sloped tray floor — here at SEC_YD)
     ax.add_patch(Rectangle(((LEFT_WK_R), (spray_beam_bot_z(LEFT_WK_R, SEC_YD))), (SPRAY_BAR_BEAM_W),
@@ -1495,32 +1493,150 @@ def sheet4():
     draw_dim_v(ax, (LEFT_WK_L - 200), (0), (PANEL_FLOOR_GAP),
                f"{fmt_mm(PANEL_FLOOR_GAP)} PANEL BOTTOM", fs=5.5, right=False,
                color="#CC4422", font=FONT)
+    return SEC_YD, SWEEP_OVER
 
-    # ── Notes ────────────────────────────────────────────────────────────────
-    notes_x = (20)
-    notes_top = (-50)
+
+def _leg_bracket(axA):
+    """Detail D: the left walkway's floor-leg cantilever bracket, section looking along Yd."""
+    C_BOLT = "#505058"
+    C_SB = "#C8D8E8"                          # spray bar (aluminum)
+    legx = LEFT_WK_CANT_LEG_X                # 140
+    post = LEFT_WK_CANT_POST                 # 50
+    fl, fw, ft = LEFT_WK_CANT_FOOT
+    fx0 = LEFT_WK_CANT_FOOT_X0               # 38
+    arm_z0 = LEFT_WK_CANT_ARM_Z0             # 75
+    grate_bot = WALKWAY_H - WALKWAY_GRATE_T  # 115
+    grate_top = WALKWAY_H                    # 130
+    std_reach = LEFT_WK_CANT_STD_REACH       # 470
+    arm_x0 = legx + post / 2                 # 165
+    nb = LEFT_WK_CANT_FOOT_BOLT_N            # 4
+    yd_s = _LEG_WORST_YD                     # section at the highest-floor bracket (worst clearance)
+    floor_at = lambda x: tray_floor_z(x, yd_s)
+    sb0 = floor_at(std_reach) + SPRAY_BAR_BEAM_BOT_RISE   # the spray beam rides the sloped pan floor
+    sb1 = spray_beam_top_z(std_reach, yd_s)
+    post_z0 = FLOOR_PLATE_T + ft             # the post stands on the foot plate, on the sub-plate (as the 3D)
+
+    axA.set_facecolor(BG)
+    axA.set_aspect("equal"); axA.axis("off")
+
+    TX = PROC_TRAY_X_L                 # real tray LEFT edge (280) — the floor-leg post/arm sit outboard/over it
+    XW = int(std_reach + 120)          # view width — reach to the arm tip (grate inner edge) + margin
+    axA.set_xlim(0, XW)
+    axA.set_ylim(-75, 205)
+    axA.text(XW / 2, 196, f"DETAIL D — FLOOR-LEG CANTILEVER BRACKET (section at the Yd{yd_s} bracket, looking along Yd)",
+             ha="center", va="bottom", fontsize=8, color=C_OUT, fontweight="bold", **FONT)
+    # Container floor ply (hatched)
+    ply = CONTAINER_FLOOR_PLY_T
+    axA.add_patch(Rectangle((0, -ply), XW, ply, fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="///", zorder=2))
+    # Processing tray — the RAISED pan (floor rises 1:200 toward the far rim), near-left rim wall at X=TX
+    tray_fz, rim_top = _tray_pan(axA, TX, XW, floor_at, 4, 2)
+    axA.add_patch(Rectangle((TX + 4, tray_fz), XW - (TX + 4), PROC_TRAY_RIM - 8, fc="#BFE0F0", ec="none", alpha=0.45, zorder=2))
+    leader(axA, TX + 2, rim_top, TX + 70, rim_top - 22,
+           f"PROCESSING TRAY RIM — top Z{fmt_num(rim_top)} on the raised pan,\n{fmt_mm(_SOFFIT_RIM_LEG)} under the arm soffit",
+           color=C_OUT, fs=5.5, ha="left", va="center", arrow_style="-|>", font=FONT, lbl_bg=True)
+    # Foot plate (on the floor plate, outboard of the tray)
+    pt = FLOOR_PLATE_T
+    # The sub-plate runs from the CARGO-DOOR SILL (X0, guaranteed bottom-end-rail steel) and BUTTS the
+    # processing-tray near edge (X=TX) — it cannot pass under the tray. It carries the foot bolts (X130/170).
+    sp_x0, sp_x1 = 0, TX
+    axA.add_patch(Rectangle((sp_x0, 0), sp_x1 - sp_x0, pt, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))  # floor-anchor SUB-PLATE (WF4a): door sill → tray edge
+    axA.text(sp_x0 + 4, pt + 5, "← CARGO-DOOR SILL", fontsize=4.6, color=C_DIM, ha="left", va="bottom", **FONT)
+    axA.text(sp_x1 + 10, pt + 5, "← BUTTS TRAY", fontsize=4.6, color=C_DIM, ha="left", va="bottom", zorder=6, bbox=LBL_BG, **FONT)
+    axA.add_patch(Rectangle((fx0, pt), fl, ft, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))              # foot plate ON the sub-plate
+    # Post 50x50 (sub-plate top to grate bottom) — cut shorter by the plate thickness
+    axA.add_patch(Rectangle((legx - post / 2, post_z0), post, grate_bot - post_z0, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))
+    leader(axA, legx - post / 2, grate_bot * 0.55, legx - 70, grate_bot * 1.25,
+           f"2×2×0.120in STEEL\nSHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {_WW['WW7'].replace(', ', ',\n')}",
+           color=C_OUT, fs=5.5, ha="center", va="center", arrow_style="-|>", font=FONT)
+    rib_l, rib_h, _ = LEFT_WK_CANT_RIB
+    rx, rz, sn = legx - post / 2, pt + ft, LEFT_WK_CANT_RIB_SNIPE
+    axA.add_patch(Polygon([(rx - sn, rz), (rx - rib_l, rz), (rx - rib_l, rz + LEFT_WK_CANT_RIB_TIP_H), (rx, rz + rib_h), (rx, rz + sn)],
+                          fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))        # rib, foot to post (WW12)
+    # Cantilever arm (Z75-115) reaching to the grate inner edge (X470)
+    axA.add_patch(Rectangle((arm_x0, arm_z0), std_reach - arm_x0, grate_bot - arm_z0,
+                            fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=7))
+    leader(axA, 245, arm_z0 + 20, 230, arm_z0 + 75,
+           f"CANTILEVER ARM {LEG_TUBE}\n(top Z{fmt_num(grate_bot)}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {_WW['WW6']}",
+           color=C_OUT, fs=5.5, ha="center", va="bottom", arrow_style="-|>", font=FONT)
+    # Grate (sits on the arm/post tops)
+    axA.add_patch(Rectangle((TX, grate_bot), std_reach - TX, grate_top - grate_bot,
+                            fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="xx", alpha=0.85, zorder=8))
+    leader(axA, 430, grate_top, 445, grate_top + 30, f"{fmt_mm(WALKWAY_GRATE_T)} GRATE (lift-out)",
+           color=C_OUT, fs=5.5, ha="center", va="bottom", arrow_style="-|>", font=FONT)
+    # Spray bar (passes UNDER the arm tip — 40×25 SS RHS, rides the sloped tray floor)
+    axA.add_patch(Rectangle((std_reach, sb0), SPRAY_BAR_BEAM_W, sb1 - sb0, fc=C_SB, ec=C_OUT, lw=1.2, zorder=5))
+    leader(axA, std_reach + SPRAY_BAR_BEAM_W - 4, sb1, std_reach + 60, sb1 + 30,
+           f"SPRAY BAR ({fmt_in(SPRAY_BAR_BEAM_W)} SQ SS)\n(rides the sloped floor)",
+           color=C_OUT, fs=5.5, ha="left", va="bottom", arrow_style="-|>", font=FONT)
+    # The key clearance: arm underside over the spray-bar top (computed from the constants)
+    draw_dim_v(axA, std_reach + 5, sb1, arm_z0, "", fs=6, right=True, font=FONT)
+    axA.text(std_reach + SPRAY_BAR_BEAM_W + 6, (sb0 + sb1) / 2, f"SPRAY-BAR\nCLEARANCE\n{fmt_mm(_SOFFIT_BEAM_LEG)} ABOVE\nTHE BAR (Yd{yd_s},\nworst bracket)", ha="left", va="center",
+             fontsize=5, color="#208020", fontweight="bold", **FONT)
+    # WF4a — self-drillers hold the sub-plate to the cross-member assumed under its door side (drive from above).
+    _teks = [FLOOR_PLATE_MEMBER_X]
+    for xx in _teks:
+        axA.plot([xx, xx], [pt, -ply - 4], color=C_BOLT, lw=1.5, zorder=4)          # TEK shaft through the floor ply
+        axA.plot(xx, -ply - 4, 'v', color=C_BOLT, ms=4, mew=0, zorder=4)            # drill point (WF4a; see note 2)
+    # WF4b — foot → the sub-plate's tapped holes (M12×30, drive from above, 2 of 4 visible; outboard, clear of the post).
+    # The bolt runs on through the plate into a relief drilled in the floor ply before the plate is laid.
+    for dx in LEFT_WK_CANT_FOOT_BOLT_DX:
+        ax_ = fx0 + dx
+        axA.add_patch(Rectangle((ax_ - FLOOR_RELIEF_D / 2, -FLOOR_RELIEF_DEPTH), FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH,
+                                fc=BG, ec=C_OUT, lw=0.8, zorder=3))                                   # relief in the ply
+        axA.add_patch(Rectangle((ax_ - M12_HEX_AF / 2, pt + ft), M12_HEX_AF, M12_HEAD_K, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=9))  # hex head on the foot
+        axA.add_patch(Rectangle((ax_ - M12_D / 2, pt + ft - FLOOR_BOLT_L), M12_D, FLOOR_BOLT_L, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=8))  # M12×30 shank
+    leader(axA, fx0 + LEFT_WK_CANT_FOOT_BOLT_DX[0] - FLOOR_RELIEF_D / 2, -FLOOR_RELIEF_DEPTH / 2, 8, -58,
+           f"WF4b M12×{FLOOR_BOLT_L} into the plate's tapped hole;\n{fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} RELIEF in the ply under each · WF4a screw at X{FLOOR_PLATE_MEMBER_X}",
+           color=C_OUT, fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
+    # Load arrow at the arm tip
+    axA.annotate("", xy=(std_reach - 6, grate_top + 4), xytext=(std_reach - 6, grate_top + 30),
+                 arrowprops=dict(arrowstyle="-|>", color="#208020", lw=2.0))
+    # Key vertical dims
+    draw_dim_v(axA, 55, 0, grate_bot, f"{fmt_mm(grate_bot)}", fs=6, right=False, font=FONT)
+    draw_dim_h(axA, legx, std_reach, arm_z0 - 16, f"{fmt_mm(std_reach - legx)} reach (post CL)", fs=6, above=True, font=FONT)
+    # Foot plate length + the post's cut length (foot top → grate bottom) — fab dims
+    draw_dim_v(axA, legx - 14, post_z0, grate_bot, f"{fmt_mm(grate_bot - post_z0)} POST", fs=5.5,
+               right=False, lbl_bg=True, font=FONT)
+    draw_dim_h(axA, fx0, fx0 + fl, -ply - 12, f"{fmt_mm(fl)} FOOT", fs=5.5, above=False, font=FONT)
+
+    # ── Notes ──
     notes = [
-        "LEFT WALKWAY \u2014 LIFT-OUT GRATE:",
-        f"1. NO wall brackets \u2014 panel occupies end wall.",
-        f"2. Inner edge (X={LEFT_WK_R}): carried by FLOOR-LEG CANTILEVER arms (5 brackets; 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the punch-out). See sheets 5/6.",
-        f"3. Brackets bolted to the floor plate outboard of the tray (X<{LEFT_WK_L}) \u2014 zero tray/wall contact.",
-        f"4. The arm soffit (Z{fmt_num(LEFT_WK_CANT_ARM_Z0)}) clears the spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)} over the sloped tray.",
-        f"5. Panel + drum swing {SWING_LOCK_DEG}\u00b0 about the pivot; the cage sweeps ~{fmt_mm(SWEEP_OVER)} past the X={LEFT_WK_R} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
-        f"6. The grate lifts out before the swing; the floor brackets stay bolted (permanent). No kerb.",
-        f"7. Section at Yd{fmt_num(SEC_YD)} (inboard of the near-rim gutter). Near-deck hold-down clips (WF5): Sheet 2 note 7.",
+        f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
+        f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
+        f"2. 2×2×0.120in steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate is screwed to a cross-member assumed at X{FLOOR_PLATE_MEMBER_X} (WF4a; §5.2); a {fmt_num(LEFT_WK_CANT_RIB[0])} × {fmt_mm(LEFT_WK_CANT_RIB[1])} rib braces the foot (WW12). Foot plate: Sheet 10.",
+        f"3. Arm top Z{fmt_num(grate_bot)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
+        f"4. The arm soffit (Z{fmt_num(arm_z0)}) clears the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}"
+        f" — worst at the Yd{yd_s} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
+        "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
     ]
-    draw_notes(ax, notes, notes_x, notes_top, spacing=8, fs=7, width=700, font=FONT)
+    return notes
 
-    # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 4 OF 11",
+
+def sheet4():
+    """Sheet 4 — Detail D, the floor-leg bracket at its tightest leg, over Detail B, the butt joint and the panel's sweep."""
+    fig, (axA, ax) = plt.subplots(2, 1, figsize=(18, 19), gridspec_kw=dict(height_ratios=[0.42, 0.56], hspace=0.02))
+    fig.patch.set_facecolor(BG)
+    notes = _leg_bracket(axA)
+    sec, over = _butt_joint(ax)
+    ax.text(500, 262, "DETAIL B — BUTT JOINT AND PANEL CLEARANCE", ha="center", va="bottom", fontsize=9, color=C_OUT, fontweight="bold", **FONT)
+    notes += [
+        "BUTT JOINT AND PANEL CLEARANCE (Detail B):",
+        "1. NO wall brackets — panel occupies end wall. No kerb.",
+        f"2. Panel + drum swing {SWING_LOCK_DEG}° about the pivot; the cage sweeps ~{fmt_mm(over)} past the X={WALKWAY_LEFT_X + WALKWAY_W} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
+        "3. The grate lifts out before the swing; the floor brackets stay bolted (permanent).",
+        f"4. Section at Yd{fmt_num(sec)} (inboard of the near-rim gutter). Near-deck hold-down clips (WF5): Sheet 2 note 7.",
+    ]
+    ax.set_ylim(-300, 285)
+    draw_notes(ax, notes, -45, -62, spacing=12, fs=7, width=960, font=FONT)
+    title_block(ax, "SHEET 4 OF 10",
                 drawing_title="PERIMETER WALKWAY",
-                subtitle="DETAIL B \u2014 LEFT WALKWAY BUTT JOINT AND PANEL CLEARANCE",
-                scale_note=f"Axes in mm \u00b7 SECTION AT Yd{fmt_num(SEC_YD)}, VIEW ALONG Yd (NEAR \u2192 FAR)",
-                height=0.10)
-
+                subtitle="DETAIL D — LEFT FLOOR-LEG CANTILEVER BRACKET (PLATES: SHEET 10) · DETAIL B — BUTT JOINT AND PANEL CLEARANCE",
+                scale_note="Axes in mm · SECTIONS LOOKING ALONG Yd",
+                height=0.07)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet4.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print("  docs/assets/walkway-sheet4.png saved")
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 5 — Detail C: Left Walkway Support System
@@ -1623,11 +1739,11 @@ def sheet5():
         f"5. DRUM-EXIT PUNCH-OUT: deck deepened to {fmt_mm(WALKWAY_LEFT_WIDE_W)} over Yd{fmt_num(WALKWAY_LEFT_TAB_YD_L)}–{fmt_num(WALKWAY_LEFT_TAB_YD_R)} — landing at the"
         f" light-lock exit, on the 3 extended (X{fmt_num(wide)}) brackets; the tab runs {fmt_stock(WALKWAY_LEFT_TAB_EAR)} past the end arms' centerlines (Yd{wyl} / {wyr}), covering them.",
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted."
-        " No kerb. Bracket section on Sheet 6.",
+        " No kerb. Bracket section on Sheet 4.",
     ]
     draw_notes(ax, notes, C_WID - 10, -25, spacing=24, fs=6, ha="left", width=950, font=FONT)
 
-    title_block(ax, "SHEET 5 OF 11",
+    title_block(ax, "SHEET 5 OF 10",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="DETAIL C - LEFT WALKWAY FLOOR-LEG SUPPORT + DRUM-EXIT PUNCH-OUT",
                 scale_note="Axes in mm . PLAN (looking down)",
@@ -1639,148 +1755,14 @@ def sheet5():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 6 — Detail D: Left Walkway Floor-Leg Cantilever Bracket (section)
-#
-# Section through one floor-leg bracket (X-Z, looking along Yd): foot plate on the
-# floor-anchor sub-plate outside the tray + 2×2 post + arm reaching IN over the
-# floor-level spray bar to the grate inner edge. The foot plate is drawn on Sheet 11.
-# ===============================================================================
-def sheet6():
-    """Sheet 6 — Detail D: Left walkway FLOOR-LEG CANTILEVER bracket, section looking along Yd."""
-    C_BOLT = "#505058"
-    C_SB = "#C8D8E8"                          # spray bar (aluminum)
-    legx = LEFT_WK_CANT_LEG_X                # 140
-    post = LEFT_WK_CANT_POST                 # 50
-    fl, fw, ft = LEFT_WK_CANT_FOOT
-    fx0 = LEFT_WK_CANT_FOOT_X0               # 38
-    arm_z0 = LEFT_WK_CANT_ARM_Z0             # 75
-    grate_bot = WALKWAY_H - WALKWAY_GRATE_T  # 115
-    grate_top = WALKWAY_H                    # 130
-    std_reach = LEFT_WK_CANT_STD_REACH       # 470
-    arm_x0 = legx + post / 2                 # 165
-    nb = LEFT_WK_CANT_FOOT_BOLT_N            # 4
-    yd_s = _LEG_WORST_YD                     # section at the highest-floor bracket (worst clearance)
-    floor_at = lambda x: tray_floor_z(x, yd_s)
-    sb0 = floor_at(std_reach) + SPRAY_BAR_BEAM_BOT_RISE   # the spray beam rides the sloped pan floor
-    sb1 = spray_beam_top_z(std_reach, yd_s)
-    post_z0 = FLOOR_PLATE_T + ft             # the post stands on the foot plate, on the sub-plate (as the 3D)
-
-    fig, axA = plt.subplots(figsize=(13, 9))
-    fig.patch.set_facecolor(BG); axA.set_facecolor(BG)
-    axA.set_aspect("equal"); axA.axis("off")
-
-    TX = PROC_TRAY_X_L                 # real tray LEFT edge (280) — the floor-leg post/arm sit outboard/over it
-    XW = int(std_reach + 120)          # view width — reach to the arm tip (grate inner edge) + margin
-    axA.set_xlim(0, XW)
-    axA.set_ylim(-175, 205)
-    axA.text(XW / 2, 196, f"FLOOR-LEG CANTILEVER BRACKET (section at the Yd{yd_s} bracket, looking along Yd)",
-             ha="center", va="bottom", fontsize=8, color=C_OUT, fontweight="bold", **FONT)
-    # Container floor ply (hatched)
-    ply = CONTAINER_FLOOR_PLY_T
-    axA.add_patch(Rectangle((0, -ply), XW, ply, fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="///", zorder=2))
-    # Processing tray — the RAISED pan (floor rises 1:200 toward the far rim), near-left rim wall at X=TX
-    tray_fz, rim_top = _tray_pan(axA, TX, XW, floor_at, 4, 2)
-    axA.add_patch(Rectangle((TX + 4, tray_fz), XW - (TX + 4), PROC_TRAY_RIM - 8, fc="#BFE0F0", ec="none", alpha=0.45, zorder=2))
-    leader(axA, TX + 2, rim_top, TX + 70, rim_top - 22,
-           f"PROCESSING TRAY RIM — top Z{fmt_num(rim_top)} on the raised pan,\n{fmt_mm(_SOFFIT_RIM_LEG)} under the arm soffit",
-           color=C_OUT, fs=5.5, ha="left", va="center", arrow_style="-|>", font=FONT, lbl_bg=True)
-    # Foot plate (on the floor plate, outboard of the tray)
-    pt = FLOOR_PLATE_T
-    # The sub-plate runs from the CARGO-DOOR SILL (X0, guaranteed bottom-end-rail steel) and BUTTS the
-    # processing-tray near edge (X=TX) — it cannot pass under the tray. It carries the foot bolts (X130/170).
-    sp_x0, sp_x1 = 0, TX
-    axA.add_patch(Rectangle((sp_x0, 0), sp_x1 - sp_x0, pt, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))  # floor-anchor SUB-PLATE (WF4a): door sill → tray edge
-    axA.text(sp_x0 + 4, pt + 5, "← CARGO-DOOR SILL", fontsize=4.6, color=C_DIM, ha="left", va="bottom", **FONT)
-    axA.text(sp_x1 + 10, pt + 5, "← BUTTS TRAY", fontsize=4.6, color=C_DIM, ha="left", va="bottom", zorder=6, bbox=LBL_BG, **FONT)
-    axA.add_patch(Rectangle((fx0, pt), fl, ft, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))              # foot plate ON the sub-plate
-    # Post 50x50 (sub-plate top to grate bottom) — cut shorter by the plate thickness
-    axA.add_patch(Rectangle((legx - post / 2, post_z0), post, grate_bot - post_z0, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))
-    leader(axA, legx - post / 2, grate_bot * 0.55, legx - 70, grate_bot * 1.25,
-           f"2×2×0.120in STEEL\nSHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {_WW['WW7'].replace(', ', ',\n')}",
-           color=C_OUT, fs=5.5, ha="center", va="center", arrow_style="-|>", font=FONT)
-    rib_l, rib_h, _ = LEFT_WK_CANT_RIB
-    rx, rz, sn = legx - post / 2, pt + ft, LEFT_WK_CANT_RIB_SNIPE
-    axA.add_patch(Polygon([(rx - sn, rz), (rx - rib_l, rz), (rx - rib_l, rz + LEFT_WK_CANT_RIB_TIP_H), (rx, rz + rib_h), (rx, rz + sn)],
-                          fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))        # rib, foot to post (WW12)
-    # Cantilever arm (Z75-115) reaching to the grate inner edge (X470)
-    axA.add_patch(Rectangle((arm_x0, arm_z0), std_reach - arm_x0, grate_bot - arm_z0,
-                            fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=7))
-    leader(axA, 245, arm_z0 + 20, 230, arm_z0 + 75,
-           f"CANTILEVER ARM {LEG_TUBE}\n(top Z{fmt_num(grate_bot)}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {_WW['WW6']}",
-           color=C_OUT, fs=5.5, ha="center", va="bottom", arrow_style="-|>", font=FONT)
-    # Grate (sits on the arm/post tops)
-    axA.add_patch(Rectangle((TX, grate_bot), std_reach - TX, grate_top - grate_bot,
-                            fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="xx", alpha=0.85, zorder=8))
-    leader(axA, 430, grate_top, 445, grate_top + 30, f"{fmt_mm(WALKWAY_GRATE_T)} GRATE (lift-out)",
-           color=C_OUT, fs=5.5, ha="center", va="bottom", arrow_style="-|>", font=FONT)
-    # Spray bar (passes UNDER the arm tip — 40×25 SS RHS, rides the sloped tray floor)
-    axA.add_patch(Rectangle((std_reach, sb0), SPRAY_BAR_BEAM_W, sb1 - sb0, fc=C_SB, ec=C_OUT, lw=1.2, zorder=5))
-    leader(axA, std_reach + SPRAY_BAR_BEAM_W - 4, sb1, std_reach + 60, sb1 + 30,
-           f"SPRAY BAR ({fmt_in(SPRAY_BAR_BEAM_W)} SQ SS)\n(rides the sloped floor)",
-           color=C_OUT, fs=5.5, ha="left", va="bottom", arrow_style="-|>", font=FONT)
-    # The key clearance: arm underside over the spray-bar top (computed from the constants)
-    draw_dim_v(axA, std_reach + 5, sb1, arm_z0, "", fs=6, right=True, font=FONT)
-    axA.text(std_reach + SPRAY_BAR_BEAM_W + 6, (sb0 + sb1) / 2, f"SPRAY-BAR\nCLEARANCE\n{fmt_mm(_SOFFIT_BEAM_LEG)} ABOVE\nTHE BAR (Yd{yd_s},\nworst bracket)", ha="left", va="center",
-             fontsize=5, color="#208020", fontweight="bold", **FONT)
-    # WF4a — self-drillers hold the sub-plate to the cross-member assumed under its door side (drive from above).
-    _teks = [FLOOR_PLATE_MEMBER_X]
-    for xx in _teks:
-        axA.plot([xx, xx], [pt, -ply - 4], color=C_BOLT, lw=1.5, zorder=4)          # TEK shaft through the floor ply
-        axA.plot(xx, -ply - 4, 'v', color=C_BOLT, ms=4, mew=0, zorder=4)            # drill point (WF4a; see note 2)
-    # WF4b — foot → the sub-plate's tapped holes (M12×30, drive from above, 2 of 4 visible; outboard, clear of the post).
-    # The bolt runs on through the plate into a relief drilled in the floor ply before the plate is laid.
-    for dx in LEFT_WK_CANT_FOOT_BOLT_DX:
-        ax_ = fx0 + dx
-        axA.add_patch(Rectangle((ax_ - FLOOR_RELIEF_D / 2, -FLOOR_RELIEF_DEPTH), FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH,
-                                fc=BG, ec=C_OUT, lw=0.8, zorder=3))                                   # relief in the ply
-        axA.add_patch(Rectangle((ax_ - M12_HEX_AF / 2, pt + ft), M12_HEX_AF, M12_HEAD_K, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=9))  # hex head on the foot
-        axA.add_patch(Rectangle((ax_ - M12_D / 2, pt + ft - FLOOR_BOLT_L), M12_D, FLOOR_BOLT_L, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=8))  # M12×30 shank
-    leader(axA, fx0 + LEFT_WK_CANT_FOOT_BOLT_DX[0] - FLOOR_RELIEF_D / 2, -FLOOR_RELIEF_DEPTH / 2, 8, -58,
-           f"WF4b M12×{FLOOR_BOLT_L} into the plate's tapped hole;\n{fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} RELIEF in the ply under each · WF4a screw at X{FLOOR_PLATE_MEMBER_X}",
-           color=C_OUT, fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
-    # Load arrow at the arm tip
-    axA.annotate("", xy=(std_reach - 6, grate_top + 4), xytext=(std_reach - 6, grate_top + 30),
-                 arrowprops=dict(arrowstyle="-|>", color="#208020", lw=2.0))
-    # Key vertical dims
-    draw_dim_v(axA, 55, 0, grate_bot, f"{fmt_mm(grate_bot)}", fs=6, right=False, font=FONT)
-    draw_dim_h(axA, legx, std_reach, arm_z0 - 16, f"{fmt_mm(std_reach - legx)} reach (post CL)", fs=6, above=True, font=FONT)
-    # Foot plate length + the post's cut length (foot top → grate bottom) — fab dims
-    draw_dim_v(axA, legx - 14, post_z0, grate_bot, f"{fmt_mm(grate_bot - post_z0)} POST", fs=5.5,
-               right=False, lbl_bg=True, font=FONT)
-    draw_dim_h(axA, fx0, fx0 + fl, -ply - 12, f"{fmt_mm(fl)} FOOT", fs=5.5, above=False, font=FONT)
-
-    # ── Notes ──
-    notes = [
-        f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
-        f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
-        f"2. 2×2×0.120in steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate is screwed to a cross-member assumed at X{FLOOR_PLATE_MEMBER_X} (WF4a; §5.2); a {fmt_num(LEFT_WK_CANT_RIB[0])} × {fmt_mm(LEFT_WK_CANT_RIB[1])} rib braces the foot (WW12). Foot plate: Sheet 11.",
-        f"3. Arm top Z{fmt_num(grate_bot)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
-        f"4. The arm soffit (Z{fmt_num(arm_z0)}) clears the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}"
-        f" — worst at the Yd{yd_s} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
-        "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
-    ]
-    draw_notes(axA, notes, 4, -ply - 52, spacing=9, fs=6.5, ha="left", wrap=110, width=XW - 8, font=FONT)
-
-    title_block(axA, "SHEET 6 OF 11",
-                drawing_title="PERIMETER WALKWAY",
-                subtitle="DETAIL D — LEFT FLOOR-LEG CANTILEVER BRACKET (FOOT PLATE: SHEET 11)",
-                scale_note="Axes in mm · SECTION LOOKING ALONG Yd",
-                height=0.07)
-
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet6.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
-    plt.close(fig)
-    print("  docs/assets/walkway-sheet6.png saved")
-
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 7 — Widened Bracket Cross-Section (EP/Battery Zone)
+# SHEET 6 — Widened Bracket Cross-Section (EP/Battery Zone)
 #
 # Single-panel cross-section of the 510mm cantilever bracket at every rib of
 # the near-walkway widened section (EP/battery zone). WALKWAY_WIDE_BRACKET_T plate, 200mm vertical
-# leg, 4× M12 rectangular bolt pattern (plate face on Sheet 11). Same view
+# leg, 4× M12 rectangular bolt pattern (plate face on Sheet 10). Same view
 # orientation as Sheet 2 (looking along X axis), wider viewport for the 510mm arm.
 # ═══════════════════════════════════════════════════════════════════════════════
-def sheet7():
+def sheet6():
 
     # ── Structural dimensions ────────────────────────────────────────────────
     TRAY_WALL  = 3
@@ -1938,12 +1920,12 @@ def sheet7():
     # Bolt labels
     leader(ax, (reinf_yd - BOLT_HEAD), (bolt_z_lo),
            (reinf_yd - BOLT_HEAD - 8), (bolt_z_lo + 32),
-           f"WF2 · 2× M12×{M12_BOLT_L}\n+ WASHER\nAT Z={bolt_z_lo},\nSTRADDLE GUSSET\n(SHEET 11)",
+           f"WF2 · 2× M12×{M12_BOLT_L}\n+ WASHER\nAT Z={bolt_z_lo},\nSTRADDLE GUSSET\n(SHEET 10)",
            color=C_DIM, fs=5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
     leader(ax, (reinf_yd - BOLT_HEAD), (bolt_z_hi),
            (reinf_yd - BOLT_HEAD - 8), (bolt_z_hi - 30),
-           f"2× M12×{M12_BOLT_L}\nAT Z={bolt_z_hi}\nABOVE DECK\n(SHEET 11)",
+           f"2× M12×{M12_BOLT_L}\nAT Z={bolt_z_hi}\nABOVE DECK\n(SHEET 10)",
            color=C_DIM, fs=5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
 
@@ -2051,28 +2033,28 @@ def sheet7():
         f"3. {fmt_mm(W_ARM_W)} arm reach to the grate inner edge.",
         f"4. Gusset same {fmt_mm(W_GUSSET)} reach (tray rim limit).",
         f"5. 4× M12×{M12_BOLT_L} rectangular pattern (2+2) vs 3× triangular on standard bracket; same stack as Sheet 2, but only the flat washer under the head: the thicker plate takes up the shims.",
-        f"6. {fmt_mm(WALKWAY_REINF_W)} × {fmt_in(WALKWAY_REINF_H)} × {fmt_in(WALKWAY_REINF_T_WIDE)} reinforcing plate, stitch-welded to 2 outer crests (WW4) — Sheet 2 note 4. X{WALKWAY_NEAR_WIDE_X_L}'s is {fmt_in(WALKWAY_REINF_T)}, {fmt_in(WALKWAY_REINF_H_TALL)} high, shared with X{WALKWAY_BRACKET_XS[0]} (Sheet 11).",
-        f"7. {n_wide} brackets across the widened section, each on a wall flat; the 2 end ones carry the transition plate (Sheet 8).",
-        "8. All other near/far brackets are standard (Sheet 2). Plate face: Sheet 11.",
+        f"6. {fmt_mm(WALKWAY_REINF_W)} × {fmt_in(WALKWAY_REINF_H)} × {fmt_in(WALKWAY_REINF_T_WIDE)} reinforcing plate, stitch-welded to 2 outer crests (WW4) — Sheet 2 note 4. X{WALKWAY_NEAR_WIDE_X_L}'s is {fmt_in(WALKWAY_REINF_T)}, {fmt_in(WALKWAY_REINF_H_TALL)} high, shared with X{WALKWAY_BRACKET_XS[0]} (Sheet 10).",
+        f"7. {n_wide} brackets across the widened section, each on a wall flat; the 2 end ones carry the transition plate (Sheet 7).",
+        "8. All other near/far brackets are standard (Sheet 2). Plate face: Sheet 10.",
         "9. Hold-down clips (WF5) into rivet nuts in the arm top wall — Sheet 2 note 7.",
     ]
     draw_notes(ax, notes, notes_x, notes_top,
                spacing=(7.5), fs=7, width=(190), font=FONT)
 
     # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 7 OF 11",
+    title_block(ax, "SHEET 6 OF 10",
                 drawing_title="PERIMETER WALKWAY",
-                subtitle=f"CROSS-SECTION — WIDENED BRACKET (EP/BATTERY ZONE, {fmt_mm(W_ARM_W)} ARM; PLATE FACE: SHEET 11)",
+                subtitle=f"CROSS-SECTION — WIDENED BRACKET (EP/BATTERY ZONE, {fmt_mm(W_ARM_W)} ARM; PLATE FACE: SHEET 10)",
                 scale_note="AXES IN mm · SECTION ALONG X",
                 height=0.07)
 
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet7.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet6.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print("  docs/assets/walkway-sheet7.png saved")
+    print("  docs/assets/walkway-sheet6.png saved")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 8 — Width Transition Detail (Plan View)
+# SHEET 7 — Width Transition Detail (Plan View)
 #
 # Plan view looking down at a transition bracket where the grating changes
 # from 500mm (widened) to 300mm (standard).  Shows bearing plate on bracket
@@ -2081,7 +2063,7 @@ def sheet7():
 # Vertical   = X about the bracket, increasing DOWN the page: the WALKWAY_NEAR_WIDE_X_L bracket seen
 #              from above (wide side, +X, at the bottom); the X3093 bracket is its mirror
 # ═══════════════════════════════════════════════════════════════════════════════
-def sheet8():
+def sheet7():
     SC = 2.0  # 1:2 scale
 
 
@@ -2312,19 +2294,19 @@ def sheet8():
                width=(225))
 
     # ── Title block ──────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 8 OF 11",
+    title_block(ax, "SHEET 7 OF 10",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="WIDTH TRANSITION DETAIL — PLAN VIEW AT BRACKET",
                 scale_note="SCALE 1:2 · LOOKING DOWN · Yd → RIGHT / X ↓",
                 height=0.06)
 
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet8.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet7.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print("  docs/assets/walkway-sheet8.png saved")
+    print("  docs/assets/walkway-sheet7.png saved")
 
 
-def sheet9():
-    """Sheet 9 — Detail F: Near-walkway BUMP-OUT on the pinhole wall (plan, looking down).
+def sheet8():
+    """Sheet 8 — Detail F: Near-walkway BUMP-OUT on the pinhole wall (plan, looking down).
 
     The pinhole-wall counterpart to the left drum-exit punch-out (now folded into Sheet 5).
     The near walkway widens from WALKWAY_W to WALKWAY_NEAR_WIDE_W over
@@ -2407,7 +2389,7 @@ def sheet9():
            color="#C03028", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
 
     # Bracket callouts — widened (up-right, clear of the notes box) + a small standard tag.
-    # Full bracket specs live in the notes + Sheet 7, so keep these short.
+    # Full bracket specs live in the notes + Sheet 6, so keep these short.
     wcx = wide_st[-1]
     leader(ax, wcx, WW - 30, wcx + 150, WW + 175,
            f"WIDENED (×{len(wide_st)})\n{fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm, 4× M12",
@@ -2442,31 +2424,31 @@ def sheet9():
         " wall-mounted EP panel + battery bank and full room for spray-bar work.",
         f"2. Carried by {len(wide_st)} WIDENED wall-cantilever brackets ({fmt_in(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm,"
         f" 4× M12) {fmt_mm(WALKWAY_BRACKET_SPAN)} apart, on the wall flats; the end two are the TRANSITION brackets"
-        f" (Sheet 8): the widened panel butts the standard panels on a {fmt_mm(WALKWAY_TRANSITION_PLATE_W)} bearing plate,"
+        f" (Sheet 7): the widened panel butts the standard panels on a {fmt_mm(WALKWAY_TRANSITION_PLATE_W)} bearing plate,"
         f" its outer band running {fmt_mm(E)} past each joint (an ear) to cover the transition arm.",
         f"3. Runs on toward the IBC so the operator has a full bay PAST the"
         f" spray-bar pole slit (X{slit_cx}).",
-        f"4. Standard {fmt_mm(WALKWAY_ARM_REACH)}-arm brackets flank it. Widened-bracket section on Sheet 7;"
+        f"4. Standard {fmt_mm(WALKWAY_ARM_REACH)}-arm brackets flank it. Widened-bracket section on Sheet 6;"
         " the left drum-exit punch-out counterpart is on Sheet 5.",
         f"5. Grate wall edge {fmt_mm(G)} off the wall (clears the bracket plates); full-depth panels shifted inboard.",
         f"6. Near deck = the door-end LIFT-OUT band (X{nxl}–{WXL}, lifts out with the left walkway for the panel swing)"
-        f" + two fixed panels: widened X{WXL}–{WXR} (ears to X{fmt_num(WXL - E)}–{fmt_num(WXR + E)}), standard X{WXR}–{nxr} (Sheet 10).",
+        f" + two fixed panels: widened X{WXL}–{WXR} (ears to X{fmt_num(WXL - E)}–{fmt_num(WXR + E)}), standard X{WXR}–{nxr} (Sheet 9).",
     ]
     draw_notes(ax, notes, 700, 1085, spacing=32, fs=6.5, ha="left", width=1750, font=FONT)
 
-    title_block(ax, "SHEET 9 OF 11",
+    title_block(ax, "SHEET 8 OF 10",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="DETAIL F — NEAR-WALKWAY BUMP-OUT (PINHOLE WALL, PLAN)",
                 scale_note="Axes in mm · PLAN VIEW (X right, Yd up from pinhole wall)",
                 height=0.07)
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet9.png"), dpi=DIAGRAM_DPI,
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet8.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print("  docs/assets/walkway-sheet9.png saved")
+    print("  docs/assets/walkway-sheet8.png saved")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 10 — Grate cut-plan (GRP nesting)
+# SHEET 9 — Grate cut-plan (GRP nesting)
 # ═══════════════════════════════════════════════════════════════════════════════
 def _detail_h(ax, px, py):
     """DETAIL H (enlarged): the pipe opening at the near joint and its cover plate, from above with the tray edge down and the far wall left."""
@@ -2529,8 +2511,8 @@ def _detail_h(ax, px, py):
     ax.text(ox - 60, py - 190, f"4× {fmt_dia(RWK_LOCK_CLR_D)}, 90° countersunk flush for M6 × {RWK_COVER_SCREW_L}\nflat heads. Bevel {fmt_mm(bv)} × 45°, {fmt_mm(be)} on the\ncorridor edge (top).", ha="left", va="top", fontsize=5, color=C_OUT, **FONT)
 
 
-def sheet10():
-    """Sheet 10 — GRATE CUT-PLAN: the 4 molded-FRP grate sections (9 pieces) laid out for the fabricator,
+def sheet9():
+    """Sheet 9 — GRATE CUT-PLAN: the 4 molded-FRP grate sections (9 pieces) laid out for the fabricator,
     each dimensioned with its cut features (spray-bar slits, drum-exit punch-out, near bump-out,
     muslin notches), its panel joints and FRP hold-down-clip positions (WF5, one at each piece corner).
     Molded GRP ships in 3'×10' (914×3048mm) panels: the near deck is 4 shorter panels, the far deck one
@@ -2729,15 +2711,15 @@ def sheet10():
     ax.text(-350, 460, "= FRP hold-down clip (WF5)", ha="left", va="center", fontsize=6.5, color=C_CLIP, **FONT)
     draw_notes(ax, notes, -450, 320, spacing=58, fs=7, width=4600, font=FONT)
 
-    title_block(ax, "SHEET 10 OF 11", drawing_title="PERIMETER WALKWAY",
+    title_block(ax, "SHEET 9 OF 10", drawing_title="PERIMETER WALKWAY",
                 subtitle=f"GRATE CUT-PLAN — 4 GRP SECTIONS, 9 PIECES · {WALKWAY_GRATE_CLIP_N} CORNER CLIPS")
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet10.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet9.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print("  docs/assets/walkway-sheet10.png saved")
+    print("  docs/assets/walkway-sheet9.png saved")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 11 — Bracket + Foot Plates (fabrication)
+# SHEET 10 — Bracket + Foot Plates (fabrication)
 #
 # The three drilled plates of the walkway brackets, each a single-part blueprint at
 # one common scale (every panel shares the same Z span, widths in proportion):
@@ -2745,7 +2727,7 @@ def sheet10():
 #   PANEL 2 — widened wall-bracket plate face (−Yd), 4× M12 rectangular pattern
 #   PANEL 3 — left floor-leg foot plate (plan, looking down), 4-hole pattern
 # ═══════════════════════════════════════════════════════════════════════════════
-def sheet11():
+def sheet10():
     C_BOLT = "#505058"
     C_GHOST = "#808080"
     HOLE_D = M12_CLR_D
@@ -2870,7 +2852,7 @@ def sheet11():
                 "6. Qty 11. Section: Sheet 2.",
                 ])
 
-    # ── PANEL 2 — widened bracket plate (Sheet 7) ───────────────────────────
+    # ── PANEL 2 — widened bracket plate (Sheet 6) ───────────────────────────
     W_BRKT_T, W_BRKT_VERT, W_PLATE_W = WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_BRACKET_PLATE_W_WIDE
     BOLT_X_OFF_W = WALKWAY_BRACKET_BOLT_DX
     bolt_z_lo_w = WALKWAY_BRACKET_BOLT_Z_LO_WIDE
@@ -2895,10 +2877,10 @@ def sheet11():
                 f"4. All holes {fmt_mm(HOLE_D)} clearance for M12 (WF2).",
                 f"5. Exterior reinforcing plate (dash-dot) {fmt_mm(WALKWAY_REINF_W)} of {fmt_in(WALKWAY_REINF_T_WIDE)} × {fmt_in(WALKWAY_REINF_H)} flat bar, the same holes on its CL: head outside, nut on the bracket face."
                 f" Each deck-end pair of stations shares one {fmt_mm(WALKWAY_REINF_PAIR_W)} plate of {fmt_in(WALKWAY_REINF_T)} bar, {fmt_in(WALKWAY_REINF_H)} high, or {fmt_in(WALKWAY_REINF_H_TALL)} behind the folded near door (X{WALKWAY_NEAR_WIDE_X_L}'s). WW4 stitches each crest, {WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)} (Sheet 2 note 4).",
-                f"6. Qty {n_wide}. Section: Sheet 7.",
+                f"6. Qty {n_wide}. Section: Sheet 6.",
                 ])
 
-    # ── PANEL 3 — floor-leg foot plate (Sheet 6), plan ──────────────────────
+    # ── PANEL 3 — floor-leg foot plate (Sheet 4), plan ──────────────────────
     axB = axs[2]
     legx = LEFT_WK_CANT_LEG_X
     post = LEFT_WK_CANT_POST
@@ -2939,7 +2921,7 @@ def sheet11():
         f"1. {fl}×{fw}×{fmt_mm(ft)} steel plate; post (dashed) on its tray-side end, welded 5mm on 3 sides + a 3mm bevel weld, ground flush, on the tray side (WW7).",
         f"2. {nb}× {fmt_dia(HOLE_D)} holes, both columns on the door side of the post: M12×{FLOOR_BOLT_L} into the floor-anchor sub-plate's tapped holes (WF4b), over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply.",
         f"3. Hole rows ±{fmt_mm(LEFT_WK_CANT_FOOT_BOLT_DY)} about the bracket CL. Rib {fmt_num(LEFT_WK_CANT_RIB[0])} × {fmt_mm(LEFT_WK_CANT_RIB[1])} × {fmt_in(LEFT_WK_CANT_RIB[2])} on it (WW12).",
-        f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 6.",
+        f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 4.",
     ], a + 5, -50, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
        wrap=60, width=b - a - 10)
 
@@ -2951,8 +2933,8 @@ def sheet11():
     near_wide = [x for x in stations if WALKWAY_NEAR_WIDE_X_L <= x <= WALKWAY_NEAR_WIDE_X_R]
     n_trans = sum(x in (WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R) for x in near_wide)
     blanks = [("STANDARD", BRKT_T, arm_bot, 2 * len(stations) - len(near_wide), "Sheet 2"),
-              ("WIDENED", W_BRKT_T, arm_bot, len(near_wide) - n_trans, "Sheet 7"),
-              ("TRANSITION", W_BRKT_T, arm_bot - WALKWAY_TRANSITION_PLATE_T, n_trans, "Sheet 8")]
+              ("WIDENED", W_BRKT_T, arm_bot, len(near_wide) - n_trans, "Sheet 6"),
+              ("TRANSITION", W_BRKT_T, arm_bot - WALKWAY_TRANSITION_PLATE_T, n_trans, "Sheet 7")]
     axG.text(50, Z_HI - 5, "GUSSET BLANKS — FLAT (cut from plate)", ha="center", va="top", fontsize=8,
              color=C_OUT, fontweight="bold", **FONT, zorder=15)
     g_rows = [Z_HI - 140, Z_HI - 258, Z_HI - 376]
@@ -3062,15 +3044,15 @@ def sheet11():
 
     axT = fig.add_axes([0.02, 0.003, 0.96, 0.07]); axT.axis("off")
     axT.set_xlim(0, 1); axT.set_ylim(0, 1)
-    title_block(axT, "SHEET 11 OF 11",
+    title_block(axT, "SHEET 10 OF 10",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="BRACKET + FOOT PLATES — WALL-BRACKET PLATES, FOOT PLATE, GUSSET BLANKS, RIGHT-WALKWAY WALL CLEAT",
                 scale_note="Axes in mm · ONE SCALE · PLATE FACES (−Yd) + FOOT PLATE PLAN",
                 height=0.55)
 
-    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet11.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet10.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print("  docs/assets/walkway-sheet11.png saved")
+    print("  docs/assets/walkway-sheet10.png saved")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -3082,12 +3064,11 @@ if __name__ == "__main__":
     sheet1()  # plan view → sheet1.png
     sheet2()  # cross-section → sheet2.png
     sheet3()  # cantilever support → sheet3.png
-    sheet4()  # butt joint → sheet4.png
+    sheet4()  # floor-leg bracket + butt joint → sheet4.png
     sheet5()  # left support (floor-leg plan) → sheet5.png
-    sheet6()  # floor-leg bracket detail → sheet6.png
-    sheet7()  # widened bracket → sheet7.png
-    sheet8()  # width transition → sheet8.png
-    sheet9()  # drum-exit punch-out support → sheet9.png
-    sheet10()  # grate cut-plan (GRP nesting) → sheet10.png
-    sheet11()  # bracket + foot plates (fabrication) → sheet11.png
+    sheet6()  # widened bracket → sheet6.png
+    sheet7()  # width transition → sheet7.png
+    sheet8()  # drum-exit punch-out support → sheet8.png
+    sheet9()  # grate cut-plan (GRP nesting) → sheet9.png
+    sheet10()  # bracket + foot plates (fabrication) → sheet10.png
     print("Done.")

@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Walkway Sheets 4 and 6 are one sheet**, the floor-leg bracket above the butt joint and the panel's sweep. The set is 10 sheets; old Sheets 7 to 11 are now 6 to 10.
+- **Floor-anchor map:** the M12 bolts, which end in the plate, are drawn neutral. Green and red now mark the plate's own screws only, on a member or in a gap.
 - **Left walkway floor plate, held to steel.** Its 20 screws now go into a floor cross-member drawn under the plate's door side, assumed at X95 until the container is bought. The nominal spacing had no steel there at all. Checkpoint 2 says how far in a member still holds and what to do without one.
 - **A rib on each of the five walkway feet.** The bare foot plate would have bent at more than twice its steel's yield under a full load on a long arm. A 110 × 80mm rib, an 80mm wide foot and wider bolt spacing bring it to 32 MPa. Foot, rib, post wall and floor screws are now in the strength table.
 - **Spray bar, new jets.** Forty half-circle jets (DripWorks MSBL180-10) replace the DIG 110B, which throws a flat quarter circle and would have left a third of the print dry on every pass. They screw into the same 40 places with the slot down, and their fans overlap along the bar. A bench test on a pipe offcut comes before the pipe is made.

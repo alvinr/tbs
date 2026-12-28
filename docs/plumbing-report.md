@@ -634,7 +634,7 @@ grating, and passes just below the top of the deck. P-02's line and the Blue tru
 corridor; SV-01's line and DV-02's waste step down again. All four turn into the corridor through the **open bay**:
 the outer long beam is omitted between the two cantilever arms, so there is no beam to cross. A stainless
 **cover plate** closes the opening in the grating over the crossing
-([Walkway Report §4.1](walkway-report.md#41-the-cantilever-rectangle), walkway Sheet 10, Detail H).
+([Walkway Report §4.1](walkway-report.md#41-the-cantilever-rectangle), walkway Sheet 9, Detail H).
 
 **Fitting the step.** Each step is a 45° street elbow (Spears 427-005) glued straight into a 45° elbow (Spears
 417-005). Both must be Spears: Charlotte's 45° elbow is longer and stands too high for the cover. The elbows lie on the

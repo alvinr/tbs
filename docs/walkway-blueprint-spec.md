@@ -83,7 +83,7 @@ ALVIN saves + uploads. Re-send order **focus-model-first** (walkway before overv
   bracket and the walkway right-beam bracket read as two separate brackets — make the geometry read as
   **one** (the `fp_combined_corner_plate` already shares the seat). Cross-ref the film-plane blueprint.
   (2026-08-17.)
-- [x] **F3 — Relocate floor-leg foot anchors.** On `walkway-sheet6` View B the post is drawn welded
+- [x] **F3 — Relocate floor-leg foot anchors.** On `walkway-sheet4` View B the post is drawn welded
   **over** the 4 foot-plate anchor holes, so the screws can't be driven. Move the 4 anchors into the
   foot's outboard **outrigger** (X≈147–225, clear of the 50.8 post at X225–275 after the 2026-08-16
   foot-X0 derive fix), or otherwise clear the post footprint. Add a foot-anchor PCD constant.
@@ -108,7 +108,7 @@ confirms "saved + uploaded" for every re-sent model. Only then start Phase 1.
   - **Promoted** (were duplicated in the model + diagram): reinforcing plates (`WALKWAY_REINF_*`,
     `walkway_reinf_size()`), gusset reach (`WALKWAY_GUSSET_REACH` 70), wall-bolt edge
     distances. **Standard** bracket = `WALKWAY_BRACKET_BOLT_DX` **27** (Sheet 2 View B; 23mm edge on the
-    100mm plate); **widened** bracket = `WALKWAY_BRACKET_BOLT_DX_WIDE` **32** (Sheet 7 View B; 120mm plate).
+    100mm plate); **widened** bracket = `WALKWAY_BRACKET_BOLT_DX_WIDE` **32** (Sheet 6 View B; 120mm plate).
     `_BOLT_Z_LO` 42 / `_LO_WIDE` 35. The 3D model had drifted to ±32 for BOTH — corrected in Phase 1.3 to
     ±27 standard (matches the drawings), re-sending walkway/overview/construction.
   - **Already done** (Phase 0): foot-anchor PCD (`LEFT_WK_CANT_FOOT_BOLT_DX/DY`).
@@ -172,8 +172,8 @@ they can't drift.
 
 ## Phase D — Fab-detail sheets (extend `generate_walkway_diagram.py`)
 
-- [x] **J/W callouts** onto the existing detail sheets (bracket cross-section Sheet 2/7, floor-leg
-  Sheet 6, transition Sheet 8, right cantilever Sheet 3).
+- [x] **J/W callouts** onto the existing detail sheets (bracket cross-section Sheet 2/6, floor-leg
+  Sheet 4, transition Sheet 7, right cantilever Sheet 3).
 - [x] **Member cut list** — computed from the constants (near/far bracket plates, right-rectangle long
   + end + cranked beams, floor-leg posts/arms, feet, reinforcing plates, cleats, corner plates,
   transition plates + a stock linear-feet summary). The two IBC-post arms are in the **IBC-frame** cut

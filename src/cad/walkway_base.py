@@ -29,8 +29,8 @@ LEG_WIDE = fmt_tube(t.LEFT_WK_CANT_ARM_W_WIDE, t.WALKWAY_BRACKET_ARM_H, t.WALKWA
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE, DOC = 11, "PERIMETER WALKWAY", "TBS-001 · Walkway"
-    NEST_KEEP = {(10, "1387mm", "1162mm"): "two chains, the joints' and the riser holes', each on a line of its own"}
+    SHEETS, TITLE, DOC = 10, "PERIMETER WALKWAY", "TBS-001 · Walkway"
+    NEST_KEEP = {(9, "1387mm", "1162mm"): "two chains, the joints' and the riser holes', each on a line of its own"}
 
 
 class Section(S.Sheet):

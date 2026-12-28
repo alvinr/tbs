@@ -17,7 +17,7 @@ from tbs_constants import C_DIM
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
 BLUE, ORANGE, GREEN = "#1F6FB2", "#C8541E", "#2E8B4A"                        # the three systems standing on the plates
-PLATE, BAND, ASSUMED, ON, GAP = "#A4AEB8", "#8496A4", "#C9A227", "#1A7D32", "#C21D1D"
+PLATE, BAND, ASSUMED, ON, GAP, BOLT = "#A4AEB8", "#8496A4", "#C9A227", "#1A7D32", "#C21D1D", "#33363C"
 
 
 def floor_parts():
@@ -45,11 +45,6 @@ def floor_parts():
     return keep, js + screws + own
 
 
-def feet(js):
-    """(x, yd, on a nominal member) of every foot bolt."""
-    return [(j.at[0], j.at[1], any(abs(j.at[0] - m) <= C.MEMBER_W / 2 for m in C.MEMBERS)) for j in js if not j.name.startswith("Sub-plate")]
-
-
 def bands(v, x0=0, x1=L):
     for m in C.MEMBERS:
         if x0 - 30 < m < x1 + 30:
@@ -58,12 +53,10 @@ def bands(v, x0=0, x1=L):
             v.line([m, m], [0, W], color=BAND, lw=0.6, ls=(0, (2, 3)), zorder=3.4)
 
 
-def door_member(v, r=0):
-    """The cross-member assumed under the walkway plate, with the plate's screws in it."""
+def door_member(v):
+    """The cross-member assumed under the walkway plate."""
     x, w = t.FLOOR_PLATE_MEMBER_X, C.MEMBER_W
     v.rect(x - w / 2, 0, w, W, fc=ASSUMED, ec="none", alpha=0.5, zorder=3)
-    for yd in t.LEFT_SUBPLATE_SCREW_YDS if r else ():
-        v.circle(x, yd, r, fill=True, fc=ON, ec="white", lw=0.5, zorder=12)
 
 
 def footprints(v):
@@ -74,9 +67,15 @@ def footprints(v):
 FLAT = ["ply", "sub", "foot-", "lc1-foot", "lc2-foot", "lc3-foot", "lc4-foot", "lc5-foot", "pv-floor"]
 
 
-def dots(v, js, r):
-    for x, y, on in feet(js):
-        v.circle(x, y, r, fill=True, fc=ON if on else GAP, ec="white", lw=0.6, zorder=12)
+def dots(v, js, r, screw):
+    """The feet's and the pivot plate's bolts, which end in the plate, at radius r; the plate's own screws, which need steel under them, at `screw`."""
+    steel = [*C.MEMBERS, t.FLOOR_PLATE_MEMBER_X]
+    for j in js:
+        x, y = j.at[:2]
+        if j.name.startswith("Sub-plate"):
+            v.circle(x, y, screw, fill=True, fc=ON if any(abs(x - m) <= C.MEMBER_W / 2 for m in steel) else GAP, ec="white", lw=0.5, zorder=12)
+        else:
+            v.circle(x, y, r, fill=True, fc=BOLT, ec="white", lw=0.6, zorder=12)
 
 
 def anchor_map():
@@ -102,13 +101,13 @@ def anchor_map():
     v.see(only=FLAT, lw=0.6, fasteners=False)
     bands(v, 4580, 5430)
     footprints(v)
-    dots(v, js, 9)
+    dots(v, js, 9, 6)
     s.title(x, y + 69, "SEALED-END CLUSTER — IBC: ONE plate under 4 feet (1:6)", fs=7.4, ha="left")
     v.dh(I.SUB_X0, I.SUB_X1, y - 4, f"{fmt_num(I.SUB_X1 - I.SUB_X0)}mm", ref=I.YN)
     v.dv(x + 850 * k + 5, I.YN, I.YF, f"{fmt_num(I.YF - I.YN)}mm", ref=I.SUB_X1, right=True)
     # legend
     gx, gy = 194, 262
-    row = [(BAND, "nominal cross-member band"), (ASSUMED, "member assumed under the walkway plate"), ("dot" + ON, "anchor ON a member"), ("dot" + GAP, "anchor in a GAP (vs nominal grid)"), (PLATE, "sub-plate footprint (dashed edge)"), (BLUE, "IBC feet"), (ORANGE, "walkway legs"), (GREEN, "pivot")]
+    row = [(BAND, "nominal cross-member band"), (ASSUMED, "member assumed under the walkway plate"), ("dot" + BOLT, "M12 bolt, held by the plate"), ("dot" + ON, "plate screw ON a member"), ("dot" + GAP, "plate screw in a GAP"), (PLATE, "sub-plate footprint (dashed edge)"), (BLUE, "IBC feet"), (ORANGE, "walkway legs"), (GREEN, "pivot")]
     for i, (c, name) in enumerate(row):
         yy = gy - i * 6.6
         if c.startswith("dot"):
@@ -122,9 +121,9 @@ def anchor_map():
     v.see(only=FLAT, lw=0.6, fasteners=False)
     v.rect(0, 0, 590, W, fc="none", lw=1.2, zorder=6)
     bands(v, 0, 590)
-    door_member(v, 8)
+    door_member(v)
     footprints(v)
-    dots(v, js, 11)
+    dots(v, js, 11, 8)
     v.lead(t.FLOOR_PLATE_MEMBER_X, 1420, 440, y + (1420 + 40) * k, f"CROSS-MEMBER, ASSUMED at X{t.FLOOR_PLATE_MEMBER_X}:\n{len(t.LEFT_SUBPLATE_SCREW_YDS)} plate screws (WF4a)")
     s.title(x - 14, y + 207, "DOOR-END CLUSTER — walkway plate (sill → tray edge) under 5 legs + pivot (1:12)", fs=7.4, ha="left")
     ly = lambda q: y + (q + 40) * k

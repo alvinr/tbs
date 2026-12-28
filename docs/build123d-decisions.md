@@ -171,6 +171,7 @@ Each has a before/after picture; the path is under *Details*.
 | 134 | Chemistry shelf: the two plates that hold the chains stand over hollows in the wall, so their welds touch nothing. Measuring the container can't settle it | One bar across both chains, welded on the two flats the hinge plate already uses | |
 | 135 | Left walkway: the three long arms are 4in wide and their post is 2in, so half of the arm's weld has nothing behind it. The strength table counts the whole weld | A 1 × 1 × 2in steel block on each side of those three posts | |
 | 136 | Electrical riser trunk, above the panel: its two welded studs stand over a hollow, 28mm from the wall | A longer stud on the bottom of the hollow, with a 28mm sleeve | |
+| 137 | Chemistry shelf: the latch that holds it folded for transport is on the parts list but drawn nowhere, and the cam latch listed does not suit it | A small draw latch under the board, hooked to a block on the new bar of 134. We already have a spare | |
 
 ### Adopting build123d
 
@@ -2512,14 +2513,15 @@ out of your shelf review: the hinge's wall screws in the edge of the board, appr
 | | Where | What meets | Recommendation |
 |---|---|---|---|
 | 1 | Shelf, folded up, both sides | The eye bolt in the wall stands where the folded board ends: 8.5mm into the board, 4.8mm into its front lip. The eye bolt at the board's corner runs into the wall's anchor plate, which covers the hollow it should drop into. **The shelf could not fold flat** | **Approved and built 2026-12-27.** Chain anchors 50mm higher, 280mm above the hinge. The plate's lower edge stands 9mm above the corner eye (its weld 6mm), and the wall eye 24mm above the folded front lip; both are now asserted, and the folded shelf has no exception left in the check. Each stay is 312mm from eye to eye, 227mm of it chain, so both come out of the 3ft length. Pull 83N per chain, was 91N |
-| 2 | Light trap bay, both side walls, 66 rivets | The blind end of the rivets along the bay's mouth stands 2.3mm into the cage post behind the skin | Drill on through the post's wall and use the longer rivet, as the side-wall rivets beside them do |
-| 3 | Right walkway, both ends of the inner beam | The head of the beam's lock screw stands 4mm into the grating above it | A round pocket in the underside of the grating, Ø16 × 5mm |
-| 4 | Bottom right corner plate, both sides | One washer sits 1.1mm on a weld | Stop that weld 5mm short of the washer |
-| 5 | Main panel, behind the battery shelf | The nut and washer of one wall stud sit under the shelf's back angle (3.4mm) | That stud 12mm lower |
-| 6 | Main panel, behind the fuse box | The tip of the (+) busbar's upper screw stands 3mm into the head of a fuse box screw | That box screw 12mm to the side |
-| 7 | Main panel, right-hand lip | A screw of the inverter's inlet box crosses a screw of the plywood lip (2.6mm) | That lip screw 12mm lower |
+| 2 | Light trap bay, both side walls, 66 rivets | The blind end of the rivets along the bay's mouth stands 2.3mm into the cage post behind the skin | Drill on through the post's wall and use the next longer rivet, `ll-rivets-housing` (97525A435, grip 7.9 to 9.5mm; it would hold 9.4mm). 24 of its pack of 100 are used, so the 66 cost nothing |
+| 3 | Right walkway, both ends of the inner beam | The head of the beam's lock screw stands 4mm into the grating above it | A round pocket in the underside of the grating, Ø14 × 5mm: 1mm over the head, 2mm around it. At the Ø16 first written here it came within 0.7mm of the grating clip; at Ø14, 1.7mm |
+| 4 | Bottom right corner plate, both sides | One washer sits 1.1mm on a weld | Leave that weld out for 20mm at the washer. It runs past both sides, so stopping its end short, as first written here, does not help. Safety factor 11.3 → 10.7 |
+| 5 | Main panel, behind the battery shelf | The nut and washer of one wall stud sit under the shelf's back angle (3.4mm) | That stud 12mm lower: 2.6mm to the angle, 4.0mm to the battery in front |
+| 6 | Main panel, behind the fuse box | The tip of the (+) busbar's upper screw stands 3mm into the head of a fuse box screw | That box screw 14mm lower: 8.0mm between them. Not 12mm to the side, as first written here: one way its head leaves the box, the other way only 1.7mm is left |
+| 7 | Main panel, right-hand lip | A screw of the inverter's inlet box crosses a screw of the plywood lip (2.6mm) | That lip screw 12mm lower: 9.4mm between them, 6.9mm to the inlet box |
 | 8 | Left walkway's floor plate | No clash: the four holes for the pivot post's floor bolts are in the hinged panel's drawing of the plate, and missing from the walkway's own | Add the four holes to the walkway's plate; drawing only |
 
+- **Pictures of 2 to 7,** now and proposed, cut through the real parts: `proposals/133-fasteners.png`. Each moved part was tried against everything around it.
 - **Number 1, more:** the folded corner eyes clear the corrugation by only 1.9mm, on the wall shape we assume. [Checkpoint 2](build-checkpoints.md) now has a line to measure the hollow behind both corner eyes before the anchor plates are welded.
 - **Known before, still waiting:** the tray's seam bolts in the shim and the floor (decision 5), Fan A's louver box screws (35), and the light trap's end brushes and channel strips, which come with the merge.
 - **Not faults:** 160 kinds of contact are explained in the check itself, most of them a fastener in a hole its part is drawn without. The one to know about: the rivet heads at the drum's ends press about half a millimeter into the foam seal.
@@ -2541,7 +2543,14 @@ each side has nothing to weld to. The weld table (WW6) counts 4in of weld and gi
 under our target of 2. The two short arms are 2in on a 2in post and are right.
 
 **Recommended:** a steel block, 1 × 1 × 2in, on each side of the three posts, level with the arm. The arm is then welded along its whole width. Six small blocks. Nearest
-parts: the lift-out deck 4.6mm, the tray's rim 13mm. Picture: `proposals/135-leg-arm-weld.png`. Not built, and the table still says 3.3.
+parts: the lift-out deck 4.6mm, the tray's rim 13mm. Picture: `proposals/135-leg-arm-weld.png`. Not built, and the table still says 3.3; it is settled in the commit that
+settles this.
+
+- **The blocks' own welds:** each block carries a quarter of the arm's pull, 7.9kN, along its top edge and the same back along its bottom edge, 12.7mm out from the post.
+  With only those two welds counted: 156N/mm along and 234N/mm across, 282N/mm together. The 5mm fillet underneath takes 1,018 (safety factor 3.6). The top edge is flush
+  with the post, so it can't take a fillet: it needs a 1/4in bevel, filled and ground flush, which takes 914 (3.2). The two upright edges add to that.
+- **Why not a 4 × 2in post:** it is wider than the 80mm foot plate, and the foot's rib would pull on the middle of a 4in wall instead of a 2in one: 2.1 → 1.6.
+- **The wall brackets are right:** their 2in and 3in arms (WW1, WW2) stand on 100mm and 120mm wide plates, so the whole width is backed: 3.2 and 2.9.
 
 ### 136. The riser trunk's studs
 
@@ -2550,6 +2559,23 @@ Its two 16mm studs, at Z1652 and Z2268, are drawn 28mm in front of the wall.
 
 **Recommended:** a longer M5 stud welded to the bottom of the hollow, with a 28mm sleeve for the trunk to stand on. The trunk doesn't move. Stud and sleeve lengths come from
 the measured hollow. Picture: `proposals/136-riser-trunk-studs.png`. Not built.
+
+- **Stud to source, 2 needed:** M5 × 0.8, 40mm long, capacitor-discharge weld stud, ISO 13918 type PT, copper-plated mild steel, flange about Ø6.5, the same kind as
+  `cd-weld-stud-m5` (16mm). Through the 28.4mm hollow, the trunk's 1.5mm base and the 5mm nut, 5mm is left over.
+- **Sleeve, 2 needed:** 28mm long, hole 7mm or more to pass the stud's flange, outside 12 to 16mm. The acetal tube on the list (`fp-axle-spacer`, 5/8 × 3/8in, 2ft) should have
+  enough left after its 16 spacers; nothing to buy.
+
+### 137. The shelf's transport latch
+
+The parts list, the report and the manual have a cam latch (`shelf-transport-latch`, 1619A74, $30.57), but no drawing shows where it goes. Tried on the folded shelf with the
+bar of 134 in place:
+
+- **The cam latch does not suit.** It would hook behind the bar, but it holds there by only a few millimeters. It needs a Ø42 hole in the board, and with the shelf down its stud and cam
+  stand 20mm and more out of the work surface.
+- **Recommended:** one draw latch, 1590A13, as on the light trap's apron strips. The pack of 10 has two spare. The latch sits on the board's underside near the front edge, 13mm
+  deep; its screws stop 4mm short of the work surface. The keeper sits on a plywood block, 90 × 30 × 34.5mm, held by two M6 screws in the new bar, at X1410 over a hollow. With the shelf folded
+  the block clears its front lip by 8mm. No other part in the container is nearer than the wall behind it. It saves the $30.57 latch.
+- Picture: `proposals/137-shelf-latch.png`. Not built. It needs 134.
 
 ### Wall fixings that miss a flat
 

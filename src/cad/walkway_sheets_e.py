@@ -113,7 +113,7 @@ def sheet10():
     v.dh(D.FX0, xs[0], s_y + 16, fmt_mm(round(xs[0] - D.FX0)), ref=leg + dy)
     # gusset blanks, as they weld in: long leg on the plate, short leg on the arm
     std = 2 * len(D.STATIONS) - len(D.WIDE)
-    blanks = (("STANDARD", 7, std, 2), ("WIDENED", wide_n, len(D.WIDE) - len(D.TRANS), 7), ("TRANSITION", trans_n, len(D.TRANS), 8))
+    blanks = (("STANDARD", 7, std, 2), ("WIDENED", wide_n, len(D.WIDE) - len(D.TRANS), 6), ("TRANSITION", trans_n, len(D.TRANS), 7))
     s.title(100, low + 72, "GUSSET + RIB BLANKS — FLAT (cut from plate)")
     for i, (name, n, qty, sheet) in enumerate(blanks):
         key, gx = f"cn{n}-gusset", 30 + i * 50

@@ -3984,11 +3984,12 @@ PVC45_PLUG_CUT = 4
 PVC40_SOCKET_HALF = (0.848 * 25.4, 0.836 * 25.4)         # 1/2in socket Ø at the mouth and at the bottom (ASTM D2466)
 PVC40_BORE_HALF = 15.8                                   # 1/2in Sch 40 pipe bore Ø
 RWK_PIPE_RISE = (PVC45_SOCKET["J"] + PVC45_STREET["H"] - PVC45_PLUG_CUT) * math.sqrt(0.5)      # 26.4 — one step, up and along
-RWK_PIPE_Z0 = 102.55                                     # pipe center each side of the arm: 1.8mm under the deck-flush lanes
+RWK_PIPE_Z0 = 102.55                                     # pipe center each side of the arm
+RWK_PIPE_Z_WALL = round(RWK_PIPE_Z0 - 1.8, 2)            # 100.75 — the lanes fall to here toward the pinhole wall, so their elbows' hubs pass under the grating
 RWK_PIPE_Z1 = RWK_PIPE_Z0 + RWK_PIPE_RISE                # 128.9 — over the arm: the pipe tops end 0.4mm under the deck
 RWK_PIPE_CREST_YDS = (1038, 1105)                        # the socket elbows' centers, either side of the arm
 RWK_PIPE_FOOT_YDS = (RWK_PIPE_CREST_YDS[0] - RWK_PIPE_RISE, RWK_PIPE_CREST_YDS[1] + RWK_PIPE_RISE)      # the street elbows' centers
-RWK_PIPE_LEAN_YDS = (700, 950)                           # the lanes lean from the deck-flush height down to RWK_PIPE_Z0 between these two support bars
+RWK_PIPE_LEAN_YDS = (700, 950)                           # the lanes fall from RWK_PIPE_Z0 to RWK_PIPE_Z_WALL between these two support bars
 RWK_PIPE_LEVEL = (0, 1)                                  # lanes that stay at the crest into the corridor (P-02, Blue trunk); the others step down again
 assert RWK_PIPE_Z1 + PUMP_PIPE_OD / 2 < WALKWAY_H and RWK_PIPE_Z1 - PVC45_SOCKET["M"] / 2 >= RWK_ARM_TOP - 0.05, "pipes over the arm: out of the deck, or on the arm"
 # The outer beam is OMITTED over the IBC-corridor bay between the two cantilever arms, so the lanes turn into the corridor in
@@ -4041,8 +4042,8 @@ def rwk_deck_outlines():
 
 # ── Walkway grate pipe-clearance cutouts ──────────────────────────────────────────────────────────────
 # RIGHT walkway: one slot across the four lanes at their drop beside the pinhole wall. NEAR walkway: the riser holes below.
-RWK_GRATE_SLOT_X   = (4388, 4516)                        # X0..X1 — all 4 lanes + ~12mm clearance each side
-RWK_GRATE_SLOT_YDS = [(52, 84)]
+RWK_GRATE_SLOT_X   = (4385, 4518)                        # X0..X1 — all 4 lanes' elbow hubs, 1.1mm clear each side
+RWK_GRATE_SLOT_YDS = [(49, 86)]
 # NEAR walkway: round holes for the 3 vertical risers that cross the deck near the pinhole wall — the
 # tray-sump→P-04 suction, the TAP-01 fresh-water branch, and the BV-05 fresh-supply trunk.  (cx, cy, r);
 # r = pipe OD/2 + ~6mm clearance.  X positions: tray-drain, TAP_X and the BV-05 riser (BV05_X) are constants.
@@ -4161,7 +4162,7 @@ SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 73.4
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' fans span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
-SPRAY_BAR_FEED_Z     = WALKWAY_H - WALKWAY_GRATE_T - PUMP_PIPE_OD / 2 - PVC40_EL90_PAIR   # = 40.35mm — the blue trunk along the pinhole wall, one elbow pair below its lane under the right walkway
+SPRAY_BAR_FEED_Z     = RWK_PIPE_Z_WALL - PVC40_EL90_PAIR   # = 36.75mm — the blue trunk along the pinhole wall, one elbow pair below its lane under the right walkway
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
 # (eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf): flange h 38 square (= the 1.5in beam top), A1 6.5 thick, holes N Ø5.3 on an

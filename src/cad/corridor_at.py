@@ -11,7 +11,7 @@ from tbs_constants import (ACC_BODY_H, ACC_CRADLE_W, ACC_D, ACC_SLOT_H, BROWN_IB
                            IBC_H_STK_1000, IBC_PALLET_H, IBC_STACK_CAP_CLEAR, IBC_W, IBC_Z0_BOT, IBC_Z0_TOP, LC_3225T251, LC_3225T27, LC_3225T34, LG_R441008, MA_4880K61,
                            PICKUP_STRAINER_GAP, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_PICKUP_YD, PROC_TRAY_SHEET_T, PROC_TRAY_SUMP_Z, PROC_TRAY_X_R, PUMP_BODY_H,
                            PUMP_CAP_H, PUMP_PIPE_OD, PUMP_YD_SPAN, PVC40_EL90_G, PVC40_EL90_H, PVC40_EL90_PAIR, PVC45_SOCKET, PVC45_STREET, PVC90_SOCKET, RWK_BEARER_W, RWK_PIPE_CREST_YDS,
-                           RWK_PIPE_FOOT_YDS, RWK_PIPE_LEAN_YDS, RWK_PIPE_LEVEL, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS, RWK_X_L, RWK_X_R, SB_CLIP_SCREW_EDGE_MIN,
+                           RWK_PIPE_FOOT_YDS, RWK_PIPE_LEAN_YDS, RWK_PIPE_LEVEL, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_PIPE_Z_WALL, RWK_RIBBON_TURN_YDS, RWK_X_L, RWK_X_R, SB_CLIP_SCREW_EDGE_MIN,
                            SKID_BLOCK_SCREW_L, SMS14_L, SP1_HOLE_IN, STEEL_ANGLE_T, TAP_CLIP_ZS, TAP_X, TEE40_HALF, TEENUT_M6_FLANGE_D, W7_PLY_CHAMFER, WALKWAY_GRATE_T, WALKWAY_H,
                            WASHER_90295A218, WS8_D, WS8_HEAD_D, WS8_L, XPORT_ADAPTER_L, XPORT_BOX_CLR, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_CAP_D, XPORT_CAP_L,
                            XPORT_NPT_ENGAGE, on_inner_flat, wall_clip_strip)
@@ -48,9 +48,7 @@ FRAME_BASE_Z  = FLOOR_PLATE_T + IBC_FOOT_PLATE_T          # 20 — upright/rail 
 # The four corridor↔pinhole-wall lines run side by side as a flat ribbon under the right-walkway grate, between its two
 # long beams. At the near cantilever arm they step up over the steel on real 45° elbows, inside the depth of the grating
 # and under a cover plate (tbs_constants RWK_PIPE_*, RWK_OPEN_*, RWK_COVER_*). ribbon_run() returns the traverse.
-RIBBON_Z       = WALKWAY_H - WALKWAY_GRATE_T - PUMP_PIPE_OD / 2   # 104.35 — FLUSH: pipe crown at the
-
-#   deck underside (Z115); the whole over-tray run clears the spray-carriage crown (Z66) by ~28mm.
+RIBBON_Z       = RWK_PIPE_Z_WALL         # 100.75 — pipe crown 3.6mm under the grating, so the elbows' hubs clear it
 # 4 flat ribbon lanes, DERIVED to sit evenly in the clear channel BETWEEN the walkway long beams (inner
 # outboard face .. outer inboard face), clear of both beams.
 _LANE_R, _LANE_CLR = 10.5, 10                                   # OD21 ribbon radius / min gap from each beam face
@@ -62,16 +60,16 @@ RIBBON_SUP_BAR = (25, 3)                        # cross-beam flat bar: width (Yd
 RIBBON_SUP_L   = 143                            # whole-mm cut, centered in the 143.4 gap between the long beams' inner faces
 _rib_c         = (RWK_X_L + RWK_X_R) / 2   # (0.2mm each side, taken up by the W6 fillet)
 RIBBON_SUP_X   = (_rib_c - RIBBON_SUP_L / 2, _rib_c + RIBBON_SUP_L / 2)
-RIBBON_SUP_TOP_Z = round(RIBBON_Z - PUMP_PIPE_OD / 2, 2)  # bar top = the flush ribbon lines' soffit: the pipes rest on it
-RIBBON_SUP_TOPS = [RIBBON_SUP_TOP_Z] * 3 + [round(RWK_PIPE_Z0 - PUMP_PIPE_OD / 2, 2)]     # the last bar sits 1.8mm lower
+RIBBON_SUP_TOP_Z = round(RIBBON_Z - PUMP_PIPE_OD / 2, 2)  # bar top = the ribbon lines' soffit: the pipes rest on it
+RIBBON_SUP_TOPS = [RIBBON_SUP_TOP_Z] * 3 + [round(RWK_PIPE_Z0 - PUMP_PIPE_OD / 2, 2)]     # the last bar sits 1.8mm higher
 BLUE_TRUNK_HANDOFF_X = PROC_TRAY_X_R + 62     # 4691 — in the tray-edge↔upright gap, clear of the X4 pickup (X4637); PAST the tray
-BLUE_TRUNK_HANDOFF_Z = RIBBON_Z + 50            # the corridor trunk hands off here; the ribbon run carries the elbow
+BLUE_TRUNK_HANDOFF_Z = WALKWAY_H - WALKWAY_GRATE_T - PUMP_PIPE_OD / 2 + 50            # the corridor trunk hands off here; the ribbon run carries the elbow
 
 
 def ribbon_run(i, corridor_pt, near_pt):
     """Waypoints for ribbon lane i (0..3), from the CORRIDOR connection (X in the corridor, past the tray edge) to the
     pinhole-wall (near-rim) connection: straight −X into the lane at the turn Yd, over the near cantilever arm on 45° elbows,
-    then under the grating to the near rim, leaning up to the deck-flush height between the last two support bars. A lane of
+    then under the grating to the near rim, falling to RWK_PIPE_Z_WALL between the last two support bars. A lane of
     RWK_PIPE_LEVEL enters at the crest height; the others come in low and step up."""
     lx, cy, ny = RIBBON_LANE_X[i], corridor_pt[1], near_pt[1]
     (b1, b2), (a1, a2), (hi, lo) = RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_LEAN_YDS

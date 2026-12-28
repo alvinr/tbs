@@ -36,6 +36,7 @@ SPAN, GAP, SLACK = 500.0, 10.0, 0.98                          # mm · mm · a le
 RIGID = re.compile(r"^pvc")
 CLIPS = re.compile(r"^(pipe|conduit)-support-clips")
 KNOWN = [       # (kind, line or clip, reason)
+    ("HUB", r"^Blue trunk: .*, End beam, near$", "0.7mm sanded off that hub at assembly: note 5 of Walkway Sections Sheet 1"),
     ("HUB", r" flex jumper$| jumper, ", "the hose starts at the hub's face, 3 to 5mm further along than drawn"),
     ("BEND", r"^Circuit A \(exhaust fan\)|^Circuit [AD] return|^Circuit F feed", "a side step of 7 to 10mm drawn with square corners; the cable takes it as a slant"),
     ("BEND", r"^Evap Flex Duct", "0.9 of its diameter, in the 178mm between the cooler's stub and the wall; no least radius published for it"),
@@ -52,7 +53,7 @@ WAITING = [     # real faults, not yet decided: printed on every run
     ("ELBOW", r"^Filter F3 out port \(1/2in\), straight 1$|^P-01 -> ACC-01 \(in\), straight 3$|^Blue supply trunk -> spray bar / TAP-01 \(off-panel\), straight 1$"
               r"|^DV-01 recycle -> IBC-3 top cap, straight 9$|^Waste merge -> IBC-4 top cap, straight 6$|^IBC-3 dip tube -> .*, straight 1$|^IBC-4 dip tube -> .*, straight 11$", "decision 123"),
     ("HUB", r", (Filter F3 (cap|out port)|ACC-01 (in|out) port|3W-DV-01 (waste|recycle) male adapter .*|.*bushing \(2in MNPT x 1/2in FNPT\))$", "decision 123"),
-    ("HUB", r", (Right deck, near|End beam, near|BV-12 \(IBC-1 draw\)|Riser P-clip \(near-upper\)|Horizontal P-clip \(near-upper\)|Blue trunk rear-panel P-clip)$", "decision 124"),
+    ("HUB", r", (BV-12 \(IBC-1 draw\)|Riser P-clip \(near-upper\)|Horizontal P-clip \(near-upper\)|Blue trunk rear-panel P-clip)$", "decision 124"),
 ]
 
 

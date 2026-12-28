@@ -35,7 +35,7 @@ from the pinhole wall across to the plumbing corridor. (Sections
 ![TBS-001 — Walkway Routing Section B-B: near-end ribbon under the right walkway](assets/walkway-sections-sheet1.png)
 
 Cut near the **pinhole‑wall end of the ribbon (Yd ≈ 62)**. The four lanes run side‑by‑side on
-a 34mm pitch at **Z104.5 — flush**, their crowns at the grate underside, in the clear
+a 34mm pitch, their crowns 3.6mm below the grate underside so that the elbows' hubs clear it, in the clear
 channel between the two 2×1×0.120in (50.8 × 25.4mm) long beams, sitting **above the tray rim**.
 A welded 25 × 3mm flat-bar cross‑brace between the beams carries the ribbon at each support station.
 Off‑section each lane turns up the pinhole wall to its skid connection — the brown P‑02 line to
@@ -112,14 +112,14 @@ under the left grate.
 
 Drawn 1:1 against `water.skp`, the sections show the clearances the plan views do not:
 
-1. **Ribbon flush under the grate, clear of the carriage** — the four lanes ride **flush**
-   (pipe crown at the grate underside) and 54 mm above the tray rim. Flush is what keeps
-   the whole over‑tray run **above the spray‑carriage crown by ≈ 28 mm** — the carriage sweeps
+1. **Ribbon close under the grate, clear of the spray beam** — the lanes' crowns are 3.6mm below
+   the grate underside, and their soffits 15 to 20mm above the tray rim. Riding that high keeps the whole over‑tray run
+   **above the spray beam by at least 12 mm** (10 mm at the cross-braces) — the beam sweeps
    the full tray width and length, so the ribbon must clear it everywhere it is over the
    tray. The welded cross‑braces keep the lanes off the tray.
 2. **The step over the near arm** — the pipes pass 3.3mm over the arm top, and the elbows' hubs lie on it. The cover above them
    stands 10.5mm over the deck, and the film plane passes over it (D‑D; walkway Sheet 9, Detail H).
-3. **Open‑bay corridor entry** — a flush pipe cannot pass *under* the outer long beam (carriage
+3. **Open‑bay corridor entry** — a pipe at this height cannot pass *under* the outer long beam (carriage
    crown to the beam soffit leaves only 14 mm, less than the 21 mm pipe), so rather than notch a
    primary bending member the **outer beam is run in two simply‑supported segments** (wall combined
    plate → cantilever arm) and omitted over the ~170 mm open bay between the two cantilever

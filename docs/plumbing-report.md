@@ -624,7 +624,7 @@ P-02 → ACC-02 (recycle spray), the DV-02 waste → IBC-4, the filtered return
 (SV-01 → DV-01), and the Blue supply trunk → TAP-01/spray bar — run together as a flat
 **ribbon** in the otherwise-dead space **under the right-walkway grate**, in the
 clear channel between the two walkway long beams (hugged to the outer/IBC edge,
-clear of the print zone). The lanes ride **flush against the grate underside** so
+clear of the print zone). The lanes ride **3.6mm below the grate underside**, just clear of it at the elbows' hubs, so
 the whole over-tray run clears the spray-bar carriage beneath it, and the two
 middle lanes alternate (Blue trunk / Brown sump) so the blue and brown lines never
 cross, and the ribbon stays out of the congested tray↔IBC gap.
@@ -649,7 +649,8 @@ arm with the cover just above them, and the maker allows the hubs ±1/16in and t
    lower pipe lies on its support bar while the upper elbow lies on the arm. Leave at least 17mm of plug.
 4. Lay the cover on its rubber strips. A 0.3mm feeler gauge must pass over every elbow. Only then glue.
 
-The ribbon lies on four welded steel cross-braces between the walkway bearers; the one nearest the arm is 1.8mm lower. P-04's
+The ribbon lies on four welded steel cross-braces between the walkway bearers; the one nearest the arm is 1.8mm higher, so the lines fall a little toward the pinhole wall. Sand 0.7mm off the side of
+the blue trunk's elbow where it turns down at the pinhole wall: it touches the walkway's end beam there. P-04's
 sump pickup rises straight out of the sump well and turns flat into its lane. The full set of cross-sections — routing
 envelope, clearances, and the open-bay corridor entry — is in
 [Walkway Pipe Routing](walkway-routing-sections.md); routing is verified

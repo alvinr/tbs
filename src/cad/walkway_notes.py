@@ -311,10 +311,10 @@ def s1():
     return [
         "SECTION B-B NOTES",
         "1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈62), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
-        f"2. The four lanes ({fmt_mm(RIBBON_PITCH)} pitch, FLUSH — pipe crown at the deck underside Z{fmt_num(DECK_ZB)}) sit in the clear channel BETWEEN the two {BEAM_TUBE} long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR))} at the near rim — the pan is raised), tucked under the grate.",
-        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station; the bar at Yd{cp.RIBBON_SUP_YD[-1]} is {fmt_mm(round(cp.RIBBON_SUP_TOP_Z - cp.RIBBON_SUP_TOPS[-1], 1))} lower (top Z{fmt_num(cp.RIBBON_SUP_TOPS[-1])}).",
+        f"2. The four lanes ({fmt_mm(RIBBON_PITCH)} pitch, pipe crown {fmt_mm(round(DECK_ZB - cp.RIBBON_Z - PUMP_PIPE_OD / 2, 1))} under the deck underside Z{fmt_num(DECK_ZB)}, so the elbows' hubs clear the grating) sit in the clear channel BETWEEN the two {BEAM_TUBE} long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR))} at the near rim — the pan is raised), tucked under the grate.",
+        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station; the bar at Yd{cp.RIBBON_SUP_YD[-1]} is {fmt_mm(round(cp.RIBBON_SUP_TOPS[-1] - cp.RIBBON_SUP_TOP_Z, 1))} higher (top Z{fmt_num(cp.RIBBON_SUP_TOPS[-1])}).",
         "4. Lane order (outer → inner): brown P-02 → ACC-02, blue trunk → TAP-01, gray DV-02 waste → IBC-4, brown SV-01 → DV-01 filtered return.",
-        "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01.",
+        "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01. Sand 0.7mm off the side of the blue trunk's elbow, where it touches the end beam.",
     ]
 
 
@@ -323,7 +323,7 @@ def s2():
         "SECTION C-C NOTES",
         "1. SAME cut as B-B (X–Z, looking +Yd), moved to mid-depth (Yd≈450), halfway between the pinhole wall and the plumbing corridor, at a ribbon support station.",
         "2. Here the plane is INSIDE the processing tray — the basin + wash water are cut; the walkway deck spans over the tray.",
-        f"3. The four ribbon lanes (flush, crown Z{fmt_num(DECK_ZB)}, {fmt_mm(RIBBON_PITCH)} pitch) run IN-PLANE here, in channel BETWEEN the long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}) — a SANCTIONED pass ABOVE the tray rim, under the grate, clear of the print/water.",
+        f"3. The four ribbon lanes (crown Z{fmt_num(round(cp.RIBBON_Z + PUMP_PIPE_OD / 2, 1))}, {fmt_mm(RIBBON_PITCH)} pitch) run IN-PLANE here, in channel BETWEEN the long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}) — a SANCTIONED pass ABOVE the tray rim, under the grate, clear of the print/water.",
         f"4. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) carries the ribbon at this station — the lanes rest on it.  The lanes read as RUNS the length of B-B → C-C → D-D.",
     ]
 
@@ -335,7 +335,7 @@ def s3():
         f"2. The four lanes STEP OVER the arm here, inside the deck's depth. Each step is a 45° street elbow glued straight into a 45° elbow (both Spears): from Z{fmt_num(RWK_PIPE_Z0)} at Yd{fmt_num(round(RWK_PIPE_FOOT_YDS[0]))} to Z{fmt_num(round(RWK_PIPE_Z1, 1))} at Yd{RWK_PIPE_CREST_YDS[0]}. Over the arm (top Z{fmt_num(ARM_ZT)}) the pipe tops end {fmt_mm(round(WALKWAY_H - RWK_PIPE_Z1 - PUMP_PIPE_OD / 2, 1))} under the deck top and the elbows {fmt_mm(round(RWK_PIPE_Z1 + PVC45_SOCKET['M'] / 2 - WALKWAY_H, 1))} above it, under the cover (walkway Sheet 9, DETAIL H).",
         f"3. SV-01 and DV-02's waste pipe step down again past the arm (Yd{RWK_PIPE_CREST_YDS[1]}–{fmt_num(round(RWK_PIPE_FOOT_YDS[1]))}); P-02 and the blue trunk stay level into the corridor. No pipe threads the tray-rim↔upright gap at this plane.",
         f"4. Past the arm the lanes turn into the corridor at Yd{', '.join(fmt_num(round(q)) for q in RWK_RIBBON_TURN_YDS)} (from the corridor side inward), through the OPEN bay (Yd~1097–1266): the outer beam is omitted between the two cantilever arms, so there is no beam to cross — in-plane in E-E. The first two rest on rubber on the deck seat.",
-        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the pipes pass {fmt_mm(round(RWK_PIPE_Z1 - PUMP_PIPE_OD / 2 - ARM_ZT, 1))} over the arm top; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
+        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the pipes pass {fmt_mm(round(RWK_PIPE_Z1 - PUMP_PIPE_OD / 2 - ARM_ZT, 1))} over the arm top; (d) the ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
         f"6. FIT: the maker allows the hubs ±1/16in and the lengths ±1/32in. Pick the smallest hubs; one over {fmt_dia(RWK_HUB_FREE)} is sanded flat on top, at most {fmt_mm(round(RWK_HUB_SAND, 1))} ({fmt_mm(round(RWK_HUB_WALL, 1))} of wall stays), until the cover lies free of it. Trim each street elbow's plug until the lower pipe lies on its support bar.",
     ]
 

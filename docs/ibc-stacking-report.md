@@ -335,7 +335,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Front bottom rail — Yd (narrowed) | ¾ × 1½in (19 × 38.1mm) bar | A36 | 168 mm | 1 | on edge, ¾in wide × 1½in tall (¾in × 1½in flat bar), flush with the front uprights' +X face — runs between the front foot bolts |
 | Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
 | Front retaining bar | 2 × 1 × 0.120in (50.8 × 25.4 × 3mm) RHS | A500 Gr.B | 1,041 mm | 8 | 2 per tote face; inside wall plate → upright (near + far columns identical length) |
-| Foot plate | ½in plate | A36 | 152.39999999999998×101.6 mm × ½in | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
+| Foot plate | ½in plate | A36 | 152.4×101.6 mm × ½in | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
 | Floor-anchor sub-plate | 5/16in plate | A36 | 620.4×270 mm × 5/16in | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
 | Exterior wall backing plate | 5/16in × 2½in flat bar | A36 | 205.8 mm long | 8 | one per wall hanger, outside the side wall; spreads the M12×75 (WH) load into the corrugated wall (Plate 2) |
 | Wall-hanger inside plate | 3/16in plate | A36 | 60×205.8 mm × 3/16in | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
@@ -344,7 +344,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Bar-end L-cleat — wall (BC-W) | 5/16in (7.9 mm) plate L (33.3×58.7) | A36 | 65 mm long | 8 | starts at the inside plate's face; bar drops into the L; 2× Ø5.95 (15/64in drill) for #12-14 × ¾in self-drillers at 12.5 / 52.5 mm from the plate end; welded to the inside plate (W5) (Plate 7) |
 | Rear-panel bracket (RP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 60 mm long | 6 | leg welded to the back upright (RP2 / W7), upstand drilled Ø6.8 for the RP1 screw (Plate 5) |
 | Side-panel L-bracket (SP) | 1-1/4×1-1/4×3/16 angle (31.8×31.8×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6) |
-| Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9); the one at Yd950 sits 1.8mm lower |
+| Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9); the one at Yd950 sits 1.8mm higher |
 | Weld-on lashing ring | forged ring + base | — | purchased | 4 | not a cut member — on the top tier's lower front bar (the strap front ends), W4 |
 | End-wall D-ring (3028T31) | forged ring + clip | — | purchased | 4 | not a cut member — beside each stack's back corner on the sealed END WALL, clip vertical (side gaps Z1976, corridor pair Z1280), each welded (W4) to its inside plate; the tote strap's wall end (ibc-stacking Sheet 2) |
 | End-wall D-ring inside plate | 1½in × 1in flat bar | A36 | 154 mm long | 4 | on the end wall beside each stack's back corner; the D-ring clip welded (W4) at mid-length; 2× Ø14 on the CL, 114 mm apart, 20 mm from each end |

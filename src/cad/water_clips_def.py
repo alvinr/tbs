@@ -135,7 +135,7 @@ def bare_wall():
     lane, P = water_routes.WALL_YD, on_wall("Wall-standoff pipe P-clip", t.CONTAINER_FLAT_X, t.SUMP_SUCTION_WALL_RUN_Z, 0, WALL, False)
     P += on_wall("Wall-standoff riser P-clip", pw.BV05_DROP_X, pw.ACC2_DROP_CLIP_Z, 0, LANE, True)
     for x in pw.TRUNK_CLIP_XS:
-        P += on_wall("Wall-standoff pipe P-clip", x, int(water_routes.TRUNK_Z), 0, lane, False)
+        P += on_wall("Wall-standoff pipe P-clip", x, round(water_routes.TRUNK_Z), 0, lane, False)
     for z in (*t.BV05_CLIP_ZS, t.BV06_Z - cp.VALVE_CLIP_OFF_H):
         P += on_wall("Wall-standoff riser P-clip", t.BV05_X, z, 0, lane, True, strip=t.wall_clip_strip(t.BV05_X, z))
     for z in t.TAP_CLIP_ZS:

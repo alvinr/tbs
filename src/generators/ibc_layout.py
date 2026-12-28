@@ -5,7 +5,7 @@ definition (src/cad/ibc_def.py), its sheets and its cut list (ibc_frame_cutlist.
 import math
 
 from tbs_constants import (C_LEN, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, CPANEL_CHASE_PLIES, CPANEL_FRAME_X, CPANEL_SHIRT_X, CPANEL_X, END_WALL_T, EQPANEL_T,
-                           FLOOR_PLATE_T, IBC_BOX_DEPTH, IBC_FOOT_PLATE_T, IBC_FRAME_RHS, IBC_FRAME_TOP_Z, IBC_FRONT_RAIL_W, PUMP_PIPE_OD, RWK_PIPE_Z0, WALKWAY_GRATE_T, WALKWAY_H,
+                           FLOOR_PLATE_T, IBC_BOX_DEPTH, IBC_FOOT_PLATE_T, IBC_FRAME_RHS, IBC_FRAME_TOP_Z, IBC_FRONT_RAIL_W, PUMP_PIPE_OD, RWK_PIPE_Z0, RWK_PIPE_Z_WALL, WALKWAY_GRATE_T, WALKWAY_H,
                            XPORT_ADAPTER_L, XPORT_BOX_CLR, XPORT_BULK_FLANGE_T, XPORT_CAP_D, XPORT_NPT_ENGAGE)
 
 S, EQT = IBC_FRAME_RHS, EQPANEL_T
@@ -32,7 +32,7 @@ SB_SIDES = ("far", "near", "near-upper", "far-upper")                  # pump-ru
 SB_X0, SB_NEAR_Z = FRONT_X + S, (270, 1080)                               # front posts' inner face; the near board's bottom and top
 
 RIBBON_SUP_YD, RIBBON_SUP_BAR, RIBBON_SUP_L = [200, 450, 700, 950], (25, 3), 143     # cross-beams under the right deck: stations, flat bar, whole-mm cut
-RIBBON_SUP_TOPS = [round(q - PUMP_PIPE_OD / 2, 2) for q in [WALKWAY_H - WALKWAY_GRATE_T - PUMP_PIPE_OD / 2] * 3 + [RWK_PIPE_Z0]]                       # their tops: the pipes' soffits
+RIBBON_SUP_TOPS = [round(q - PUMP_PIPE_OD / 2, 2) for q in [RWK_PIPE_Z_WALL] * 3 + [RWK_PIPE_Z0]]                       # their tops: the pipes' soffits
 
 # Port box in the sealed end wall: X1, X3 and X4 stand on its back plate, one above the other
 COL_R = 1241                                                              # the ports' line, Yd

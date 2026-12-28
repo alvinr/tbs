@@ -344,7 +344,7 @@ def draw_sheet1():
     P01_X, ACC1_X = 80, 104
     pipe(ax1, 60, P01_Y, P01_X - PR, P01_Y, C_BLUE)
     pump(ax1, P01_X, P01_Y, color=C_PUMP)
-    ax1.text(P01_X, P01_Y - 4, "P-01\n12VDC\n3.5 GPM", ha="center", va="top", fontsize=6, color=C_PUMP)
+    ax1.text(P01_X, P01_Y - 4, "P-01\n12VDC\n3.5 GPM open", ha="center", va="top", fontsize=6, color=C_PUMP)
     pipe(ax1, P01_X + PR, P01_Y, ACC1_X, P01_Y, C_BLUE)
     pipe(ax1, ACC1_X, P01_Y, ACC1_X, 138 + 5.25, C_BLUE)
     box(ax1, ACC1_X, 138, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(ACC1_X, 138, "ACC-01\n0.75L", ha="center", va="center", fontsize=6, color=C_BLUE)
@@ -403,7 +403,7 @@ def draw_sheet1():
     pipe(ax1, 160, 157.5 - VR, 160, 143.75 + PR, C_BROWN)
     arrow_pipe(ax1, 160, 151.25, 160, 148, color=C_BROWN)
     pump(ax1, 160, 143.75, color=C_PUMP)
-    ax1.text(165, 140, "P-02\n12VDC\n3.5 GPM", ha="left", fontsize=6, color=C_PUMP)
+    ax1.text(165, 140, "P-02\n12VDC\n3.5 GPM open", ha="left", fontsize=6, color=C_PUMP)
     pipe(ax1, 160, 143.75 - PR, 160, 117.5 + 5.25, C_BROWN)
     box(ax1, 160, 118.5, 20, 10.5, fc="#EFEBE9", ec=C_BROWN, lw=1.5, zorder=3)
     ax1.text(160, 118.5, "ACC-02\n0.75L", ha="center", va="center", fontsize=6, color=C_BROWN)

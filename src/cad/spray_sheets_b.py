@@ -96,7 +96,7 @@ def sheet9():
     v.dh(a0, CX, y + 96, f"{fmt_mm(t.SPRAY_BEAM_TUBE_L)}  (FULL BEAM CUT LENGTH — BROKEN AT CL)", ref=(e, GY))
     v.dh(a0, CX, y + 84, f"{fmt_mm(t.SPRAY_BEAM_TUBE_L / 2)}  (BALL-JOINT @ CL)", ref=(e, GY))
     ties = t.spray_manifold_tie_xs()
-    v.dh(ties[2], ties[3], y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {t.SPRAY_MANIFOLD_TIES} TIES, MID-GAP BETWEEN NOZZLES)", ref=GY - 20, above=False)
+    v.dh(ties[2], ties[3], y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {t.SPRAY_MANIFOLD_TIES - 2} TIES, MID-GAP BETWEEN NOZZLES; + 2 END TIES)", ref=GY - 20, above=False)
     v.dh(D.JETS[8], D.JETS[9], y + 50, f"{fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)}  (NOZZLE PITCH — TYP, {t.SPRAY_BAR_N_NOZZLES} NOZZLES)", ref=GY + 50)
     v.dh(ties[7], CX, y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", ref=GY - 20, above=False)
     v.lead(CX - 14, GY - 12, x + 396, y - 14, "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange ·\n4× #10 SS self-drill, 26mm square", ha="right")
@@ -140,8 +140,8 @@ def sheet9():
     s.text(x + 115, y - 14, f"rise = camber × (1 − (2x/L − 1)²) · cold-set in the jig, top face UP\nBENCH ACCEPTANCE: beam on its 2 carriage stations, dry, manifold fitted — mid-span rise to a\nstring line {t.SPRAY_BEAM_BENCH_RISE}mm ±{t.SPRAY_BEAM_CAMBER_TOL}mm (sag: dry {t.SPRAY_BEAM_SAG_DRY}mm, wet {t.SPRAY_BEAM_SAG_WET}mm over {t.SPRAY_BEAM_SPAN}mm)", ha="center", fs=6.4)
     s.notes(["DATUMS & TOLERANCES:", "1. A = left beam end (X0)   ·   datum axis = beam centerline", "2. general linear .......... ±1.0mm", "3. nozzle-station pitch .... ±0.5mm (non-cumulative)", "4. cut length (overall) .... ±1.5mm",
              "5. beam: 304 SS 1½×1½×0.062in sq. tube — both ends OPEN, flush with the carriages"],
-            ["MANIFOLD + CAMBER:", f"6. manifold: 3/4\" LDPE (Ø{t.SPRAY_BAR_POLY_OD}/Ø{t.SPRAY_BAR_POLY_ID}), cut {fmt_mm(t.SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps", f"7. manifold held to the beam by {t.SPRAY_MANIFOLD_TIES} nylon ties (11in), head on the outboard face",
-             "8. NO beam-wall drilling — the jets side-tap the EXTERNAL manifold; jet holes: punch with the 1/4in barb hole punch (spray-hole-punch)",
+            ["MANIFOLD + CAMBER:", f"6. manifold: 3/4\" LDPE (Ø{t.SPRAY_BAR_POLY_OD}/Ø{t.SPRAY_BAR_POLY_ID}), cut {fmt_mm(t.SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps", f"7. manifold held to the beam by {t.SPRAY_MANIFOLD_TIES} nylon ties (11in; {t.SPRAY_MANIFOLD_TIES - 2} at pitch, 1 at each end), head on the outboard face",
+             f"8. NO beam-wall drilling — the jets screw into the EXTERNAL manifold (10-32); jet holes: start at {fmt_dia(t.SPRAY_JET_HOLE_D)}, the bench test settles the size",
              f"9. pre-camber: cold-set {t.SPRAY_BEAM_CAMBER}mm UP at mid-span · BENCH ACCEPT {t.SPRAY_BEAM_BENCH_RISE}mm ±{t.SPRAY_BEAM_CAMBER_TOL}mm rise — PRE-CAMBER detail"])
     return s
 

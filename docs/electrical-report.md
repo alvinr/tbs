@@ -58,7 +58,7 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 
 *Consumption — the per-session itemization, the daily model, and the disconnected-endurance analysis — is covered in full by the **[Daily Consumption Report](daily-consumption-report.md)**. This report sizes the hardware; the headline figures only:*
 
-- **Per session:** ~<!-- BEGIN energy:wh-session -->628<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Consumption §7](daily-consumption-report.md)).
+- **Per session:** ~<!-- BEGIN energy:wh-session -->615<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Consumption §7](daily-consumption-report.md)).
 - **Battery:** 1 × 100 Ah LiFePO4 = <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh usable (standard build); busbar provisioned for a 2nd parallel pack (→ 200 Ah, no rewiring).
 - **Solar:** 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->2,965<!-- END energy:solar-wh-day --> Wh/day on an average Palm Springs day, ~<!-- BEGIN energy:solar-wh-day-min -->2,258<!-- END energy:solar-wh-day-min --> Wh/day in December (NLR [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14)) — **solar-positive in every month**, even at 4 prints a day.
 

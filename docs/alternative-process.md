@@ -561,14 +561,14 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.2.6 — Put the spray-mist control in place (P.2). ◆
 - [ ] A4.2.7 — Switch ON the **master pump switch** (P-02 and P-04 run).
 - [ ] A4.2.8 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
-- [ ] A4.2.9 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **5 minutes**.
+- [ ] A4.2.9 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **6 minutes**.
 - [ ] A4.2.10 — Switch to **white light** (Circuit F).
 - [ ] A4.2.11 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] A4.2.12 — **Pass 2:** set **BV-05** to Blue.
 - [ ] A4.2.13 — Switch to **P-01** (P-02 off).
 - [ ] A4.2.14 — Set **3W-DV-02** back to Brown for passes 2 and 3. ◆
-- [ ] A4.2.15 — Traverse for ~5 minutes.
-- [ ] A4.2.16 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
+- [ ] A4.2.15 — Traverse for ~6 minutes.
+- [ ] A4.2.16 — **Pass 3:** keep **BV-05** on Blue and traverse ~6 more minutes.
 - [ ] A4.2.17 — Close **BV-06**.
 - [ ] A4.2.18 — Let **P-04** run ~30 seconds to clear the sump.
 - [ ] A4.2.19 — Switch OFF the **master pump switch**.

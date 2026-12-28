@@ -30,7 +30,8 @@ WY = (0.0, U[2], -U[1])                                   # across the arm, in t
 
 # Drawn sizes no datasheet or constant gives
 BALL_D, STUD_HOLE = 16, 24                                # ball of the igus joint; mouth of its housing
-JET_BORE, TEE_BORE, FEED_BORE = 3, 15, 9                  # passages of the jet, the tee's run and the 1/2in barbs
+JET_BORE, TEE_BORE, FEED_BORE = 2, 15, 9                  # passages of the jet, the tee's run and the 1/2in barbs
+JET_POINT, JET_SLIT = 3, 1                                                  # length of the jet tail's point, width of the opening the water leaves by
 TIE_HEAD = (8, 5, 8)                                      # X × Yd × Z
 POLE_D, HANDLE_D, HANDLE_L = 22, 18, 180
 BLACK, TIE, NOZZLE, FITTING, DELRIN, JOINT = "#4B4F54", "#1E1E1E", "#3B7A3B", "#9A9AA2", "#4A4B52", "#3A3A40"
@@ -72,7 +73,7 @@ def manifold():
     pipe = K.cut(K.join(*run(OD / 2)), *run(ID / 2))
     gap = t.SPRAY_FEED_TEE_L / 2 - t.SPRAY_FEED_BARB_IN                       # the tee is spliced in at mid-beam
     pipe = K.cut(pipe, K.box(CX - gap, y - OD, PZ - OD, 2 * gap, 2 * OD, 2 * OD),
-                 *(K.rod((x, y + bow(x) + ID / 2 - 2, PZ), (0, 1, 0), t.SPRAY_JET_SHANK_D / 2, 8) for x in JETS))
+                 *(K.rod((x, y + bow(x) + ID / 2 - 2, PZ), (0, 1, 0), t.SPRAY_JET_THREAD_D / 2, 8) for x in JETS))
     return pipe, K.cut(run(ID / 2)[0], K.box(CX - gap - t.SPRAY_FEED_BARB_IN, y - OD, PZ - OD, 2 * (gap + t.SPRAY_FEED_BARB_IN), 2 * OD, 2 * OD))
 
 
@@ -88,15 +89,14 @@ def figure8(x):
 
 
 def jet(x):
-    """Side-tap down-jet: shank through the pipe wall at 3 o'clock, barb ridges behind the wall, neck and body outside, orifice straight down."""
-    y = GY + PY + OD / 2
-    d, n = t.SPRAY_NOZZLE_TIP_D, t.SPRAY_JET_NECK_D
-    s, r, q = t.SPRAY_JET_SHANK_D / 2, t.SPRAY_JET_BARB_D / 2, t.SPRAY_JET_BARB_L
-    deep = OD / 2 - math.sqrt((ID / 2) ** 2 - r * r)                                                    # outside of the pipe → where the first ridge meets the bore
-    body = K.join(K.rod((x, y - deep, PZ), (0, 1, 0), s, deep + 1), *(K.cone((x, y - deep - i * q, PZ), (0, -1, 0), r, s, q) for i in range(t.SPRAY_JET_BARBS)),
-                  K.rod((x, y, PZ), (0, 1, 0), n / 2, t.SPRAY_JET_NECK_L), K.box(x - d / 2, y + t.SPRAY_JET_NECK_L, PZ - t.SPRAY_JET_DROP, d, t.SPRAY_JET_BODY_W, t.SPRAY_JET_DROP + n / 2))
-    ym = y + t.SPRAY_JET_NECK_L + t.SPRAY_JET_BODY_W / 2
-    return K.cut(body, K.rod((x, y - deep - 9, PZ), (0, 1, 0), JET_BORE / 2, ym - y + deep + 9), K.rod((x, ym, PZ), (0, 0, -1), JET_BORE / 2, 20))
+    """Half-circle jet, one piece: its 10-32 tail through the pipe wall at 3 o'clock, collar on the wall, and the slot between collar and cap open downward."""
+    y, h, c = GY + PY + OD / 2, t.SPRAY_JET_THREAD_D / 2, t.SPRAY_JET_CORE_D / 2
+    tail, r = t.SPRAY_JET_TAIL_L, t.SPRAY_JET_HEAD_D / 2
+    lo, hi = t.SPRAY_JET_SLOT_Y - t.SPRAY_JET_SLOT_W / 2, t.SPRAY_JET_SLOT_Y + t.SPRAY_JET_SLOT_W / 2
+    along = lambda y0, y1, q: K.rod((x, y + y0, PZ), (0, 1, 0), q, y1 - y0)
+    body = K.join(along(JET_POINT - tail, 0, h), K.cone((x, y + JET_POINT - tail, PZ), (0, -1, 0), h, JET_BORE / 2 + 0.3, JET_POINT), along(0, lo, r), along(lo, hi, c), along(hi, t.SPRAY_JET_L, r))
+    return K.cut(body, along(-tail - 1, t.SPRAY_JET_SLOT_Y + JET_SLIT / 2, JET_BORE / 2),
+                 K.box(x - r, y + t.SPRAY_JET_SLOT_Y - JET_SLIT / 2, PZ - r, 2 * r, JET_SLIT, r))
 
 
 def tie(x):
@@ -320,7 +320,7 @@ def bar():
         add(f"clamp-{q}", "Figure-8 end clamp", figure8(x), None, "spray-retainer-clips", FITTING, make="bought")
     shape = jet(JETS[0])
     for k, x in enumerate(JETS):
-        add(f"jet-{k + 1:02d}", "90° down-jet", K.shift(shape, (x - JETS[0], bow(x), 0)), None, "spray-nozzles", NOZZLE, make="bought")
+        add(f"jet-{k + 1:02d}", "Half-circle jet", K.shift(shape, (x - JETS[0], bow(x), 0)), None, "spray-nozzles", NOZZLE, make="bought")
     xs = t.spray_manifold_tie_xs()
     shape = tie(xs[1])
     for k, x in enumerate(xs):
@@ -369,9 +369,9 @@ def at(parts, js, yd=GY, floor=FLOOR):
 
 
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
-SWAP = {"old": r"Spray Beam |Side Poly Manifold|Water in Manifold|Manifold (Fold-Back|Figure-8|Tie)|Nozzle (Barb Neck|Body)|Carriage Wing [LR]|Wheel [LR]$|Axle (Pin 10mm|Pin head|Saddle)|Cheek |Crush Tube|"
+SWAP = {"old": r"Spray Beam |Side Poly Manifold|Water in Manifold|Manifold (Fold-Back|Figure-8|Tie)|Nozzle (Tail|Body)|Carriage Wing [LR]|Wheel [LR]$|Axle (Pin 10mm|Pin head|Saddle)|Cheek |Crush Tube|"
                r"Pole Mount Flange|Flange S|Ball-Joint (Housing|Stud)|Arm (M10|Adapter|Tube|Clamp)|Telescoping Pole|Pole Handle|Feed Hose|Center Feed|Zip Tie",
         "anchor": ("Spray Beam ", "beam"),
         "like": {"cl-": "Carriage Wing L", "L ": "Carriage Wing L", "cr-": "Carriage Wing R", "R ": "Carriage Wing R", "joint-": "Pole Mount Flange", "Ball-joint": "Pole Mount Flange",
                  "arm-": "Arm Tube", "feed-tee": "Center Feed Barbed Tee", "feed-elbow": "Center Feed 90deg", "feed-": "Feed Hose", "manifold": "Side Poly", "water": "Water in Manifold",
-                 "clamp-": "Manifold Figure-8", "jet-": "Nozzle Body", "tie-": "Manifold Tie"}}
+                 "clamp-": "Manifold Figure-8", "jet-": "Nozzle Body Collar", "tie-": "Manifold Tie"}}

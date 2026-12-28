@@ -4052,7 +4052,7 @@ PROC_OPEN_AREA = (PROC_OPEN_X_R - PROC_OPEN_X_L) * (PROC_OPEN_YD_F - PROC_OPEN_Y
 # floor beneath the walkway grating.  Section is 1½×1½×0.062in 304-SS SQUARE tube
 # — the depth needed so the full-width span sags only ~11mm (L/395, flattened by
 # ~12mm pre-camber), where the old 40×25 sagged 25mm.  The poly manifold is
-# side-mounted on the beam's inboard face with the barbed 90° down-jets tapping it.
+# side-mounted on the beam's inboard face with the half-circle jets screwed into it, slot down.
 # Ø32 acetal wheels keep the carriage low.  Beam-top-vs-walkway-arm clearance is
 # resolved by the Yd-only tray slope (see spray-tray-redesign-plan.md / Commit B).
 SPRAY_BAR_SPAN       = SPRAY_BEAM_SPAN  # beam span (4,288mm); the manifold + jets stop short of each carriage (SPRAY_MANIFOLD_X_L..X_R)
@@ -4062,7 +4062,7 @@ SPRAY_BAR_BEAM       = SPRAY_BAR_BEAM_W   # legacy alias → the square section 
 SPRAY_BAR_BEAM_T     = 1.575       # wall thickness (mm) — 0.062in; single 17ft4in Metals Depot stick (no butt weld); wall barely affects sag (self-weight-dominated)
 SPRAY_BAR_POLY_OD    = 23.9        # 3/4" LDPE irrigation poly pipe OD (mm) — DripDepot 3552, 0.940in; SIDE-mounted on the beam's inboard face
 SPRAY_BAR_POLY_ID    = 20.8        # poly pipe ID (mm) — DripDepot 3552, 0.820in
-SPRAY_BAR_POLY_WALL  = round((SPRAY_BAR_POLY_OD - SPRAY_BAR_POLY_ID) / 2, 2)   # = 1.55mm — the wall the jet barbs grip
+SPRAY_BAR_POLY_WALL  = round((SPRAY_BAR_POLY_OD - SPRAY_BAR_POLY_ID) / 2, 2)   # = 1.55mm — the wall the jets screw into
 SPRAY_BAR_POLY_BORE_MM2 = round(math.pi / 4 * SPRAY_BAR_POLY_ID ** 2, 1)    # = 339.8mm² — manifold bore area (flow)
 # Beam self-weight sag, δ = 5wL⁴/384EI over the station span (processing-tray §3.7). w from the sections: 304 tube
 # (7,930 kg/m³), LDPE manifold (920 kg/m³), and the water in its bore — spread over the full span (conservative).
@@ -4107,7 +4107,7 @@ SPRAY_BAR_AXLE_Z     = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_AXLE_RISE      # = 36mm
 SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 35.35mm beam bottom @ low corner
 SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 73.45mm beam top @ low corner
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
-SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' pitch footprints span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
+SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' fans span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
 SPRAY_BAR_FEED_Z     = WALKWAY_H - WALKWAY_GRATE_T - PUMP_PIPE_OD / 2 - PVC40_EL90_PAIR   # = 40.35mm — the blue trunk along the pinhole wall, one elbow pair below its lane under the right walkway
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
@@ -4222,28 +4222,35 @@ SPRAY_MANIFOLD_CLIP_T  = 6                                           # figure-8 
 SPRAY_MANIFOLD_CLIP_WALL = 3                                        # figure-8 wall round each leg (est., same); it bears on the beam face
 SPRAY_MANIFOLD_TAIL    = SPRAY_MANIFOLD_FOLD_L + SPRAY_MANIFOLD_CLIP_T + 4   # = 35mm — fold apex → tail end (4mm through the clamp)
 SPRAY_MANIFOLD_CUT_L   = SPRAY_MANIFOLD_L + 2 * SPRAY_MANIFOLD_TAIL  # = 4246mm — LDPE cut length: apex to apex + both fold-back tails
-SPRAY_NOZZLE_TIP_D     = 13                                          # jet tip Ø (DIG 110B, est. — no drawing on file)
-# Jet geometry (DIG 110B, sizes est. — no drawing on file; shape confirmed 2026-12-16): the barb pierces the manifold at
-# 3 o'clock (its outboard side, level with its CL), a neck projects sideways, and the jet body drops to a downward orifice.
-SPRAY_JET_NECK_L       = 4                                           # barb neck outside the manifold wall, Yd (mm)
-SPRAY_JET_NECK_D       = 8                                           # neck Ø (mm)
-SPRAY_JET_SHANK_D      = 5                                           # barb shank through the pipe wall, and the punched hole it fills Ø (mm)
-SPRAY_JET_BARB_D, SPRAY_JET_BARB_L, SPRAY_JET_BARBS = 7, 3, 2        # ridges behind the wall: Ø, length each (mm), count
-SPRAY_JET_BODY_W       = 6                                           # jet body width along Yd (mm)
-SPRAY_JET_DROP         = 10                                          # manifold CL → orifice (body bottom) (mm)
-SPRAY_JET_Y_OFF        = SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_NECK_L + SPRAY_JET_BODY_W / 2   # = 18.95mm — manifold CL → orifice, Yd
-SPRAY_JET_TIP_RISE     = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H / 2 - SPRAY_JET_DROP  # = 24.4mm — orifice above the tray floor top
-SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_TIP_D / 2)  # = 42mm — fold apex → first jet CL: the side-tap jet body clear of the outboard fold-back tail
+# Jet (DripWorks MSBL180-10, one piece; no drawing on file, sizes measured off the seller's photo, so check on arrival): its 10-32 tail
+# screws into the manifold's wall at 3 o'clock, level with the pipe's CL, and the slot in its waist points straight down. The half-circle
+# fan is a thin sheet of water along the beam.
+SPRAY_JET_HEAD_D       = 9.4                                         # collar at the wall and cap at the end Ø (mm)
+SPRAY_JET_THREAD_D     = 4.8                                         # 10-32 thread, major Ø (mm)
+SPRAY_JET_TAIL_L       = 10.7                                        # threaded, pointed tail behind the pipe's outer face (mm)
+SPRAY_JET_HOLE_D       = 4.0                                         # start size of the hole in the wall (the 10-32 tap drill); the bench test settles punch or drill
+SPRAY_JET_SLOT_Y       = 8                                           # pipe's outer face → middle of the slot (mm)
+SPRAY_JET_SLOT_W       = 2.4                                         # width of the slot between collar and cap (mm)
+SPRAY_JET_CORE_D       = 4.6                                         # core inside the slot Ø (mm)
+SPRAY_JET_L            = 12                                          # pipe's outer face → end of the cap (mm)
+SPRAY_JET_Y_OFF        = SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_SLOT_Y    # = 19.95mm — manifold CL → fan, Yd
+SPRAY_JET_TIP_RISE     = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H / 2   # = 34.4mm — slot (level with the manifold's CL) above the tray floor top
+# Flow with BV-06 open: where 40 jets (4.8 GPH each at 15 PSI, flow ∝ √pressure) and 3 PSI of hose and fitting loss (est.) meet the pump's curve
+# (Shurflo 2088-554-144 sheet: 3.50 GPM open, 2.54 at 10 PSI, 2.11 at 20 PSI)
+SPRAY_FLOW_GPM         = 2.46                                        # the whole bar
+SPRAY_JET_PSI          = 9                                           # at the jets
+PUMP_FLOW_10PSI_GPM    = 2.54                                        # what the pump moves against 10 PSI: used for the tote pump-out times
+SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_TAIL + SPRAY_JET_HEAD_D / 2)  # = 40mm — fold apex → first jet CL: the jet clear of the outboard fold-back tail
 _spray_n_fit           = int((SPRAY_MANIFOLD_L - 2 * SPRAY_NOZZLE_END_MIN) // SPRAY_BAR_NOZZLE_PITCH) + 1
 SPRAY_BAR_N_NOZZLES    = _spray_n_fit - _spray_n_fit % 2   # = 40 — even, so no jet lands on the center feed tee at the CL
 SPRAY_NOZZLE_X_L       = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH // 2  # = 426mm
 SPRAY_NOZZLE_X_R       = SPRAY_NOZZLE_X_L + (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH                                    # = 4482mm
 SPRAY_NOZZLE_END_INSET = SPRAY_NOZZLE_X_L - SPRAY_MANIFOLD_X_L       # = 60mm — fold apex → end jet
-SPRAY_NOZZLE_EDGE_L    = FP_IMAGE_X_L - (SPRAY_NOZZLE_X_L - SPRAY_BAR_NOZZLE_PITCH // 2)   # = 1mm — left end-jet footprint past the muslin edge
-SPRAY_NOZZLE_EDGE_R    = (SPRAY_NOZZLE_X_R + SPRAY_BAR_NOZZLE_PITCH // 2) - FP_IMAGE_X_R   # = 25mm — right end-jet footprint past the muslin edge
+SPRAY_NOZZLE_IN_L      = SPRAY_NOZZLE_X_L - FP_IMAGE_X_L   # = 51mm — left end jet inside the muslin's edge
+SPRAY_NOZZLE_IN_R      = FP_IMAGE_X_R - SPRAY_NOZZLE_X_R   # = 27mm — right end jet inside the muslin's edge
 assert SPRAY_BAR_N_NOZZLES % 2 == 0, "odd jet count puts a jet on the center feed tee"
 assert SPRAY_NOZZLE_END_INSET >= SPRAY_NOZZLE_END_MIN
-assert SPRAY_NOZZLE_EDGE_L >= 0 and SPRAY_NOZZLE_EDGE_R >= 0, "end jets no longer cover the muslin edges"
+assert max(SPRAY_NOZZLE_IN_L, SPRAY_NOZZLE_IN_R) <= SPRAY_BAR_NOZZLE_PITCH / 2, "end jets no longer cover the muslin edges"
 # Manifold ties (Sheets 2, 4, 9): UV-black nylon cable ties round the beam + manifold, each at a mid-gap between two jets.
 # The first pair sits one jet pitch either side of the CL (clear of the feed tee + ball-joint flange), then every
 # SPRAY_MANIFOLD_TIE_PITCH out to the end jets, and one more at each end, between the fold-back tail and the end jet. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
@@ -4251,7 +4258,7 @@ SPRAY_MANIFOLD_TIE_PITCH = 3 * SPRAY_BAR_NOZZLE_PITCH        # = 312mm — every
 SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — first tie off the beam CL
 SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_X0 - SPRAY_NOZZLE_X_L)
                                // SPRAY_MANIFOLD_TIE_PITCH) + 1     # = 7 per side
-SPRAY_MANIFOLD_TIE_END   = round((SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_END_INSET - SPRAY_NOZZLE_TIP_D / 2) / 2)   # = 44mm — fold apex → end tie
+SPRAY_MANIFOLD_TIE_END   = round((SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_END_INSET - SPRAY_JET_HEAD_D / 2) / 2)   # = 45mm — fold apex → end tie
 SPRAY_MANIFOLD_TIES      = 2 * (SPRAY_MANIFOLD_TIES_SIDE + 1)        # = 16
 SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T = 4.8, 1.3                # band width × thickness (est. — tie SKU pending)
 SPRAY_MANIFOLD_TIE_L     = 280                                       # 11in tie: the loop round beam + manifold is SPRAY_MANIFOLD_TIE_LOOP
@@ -4292,7 +4299,7 @@ def _around(loop):
 
 SPRAY_MANIFOLD_TIE_LOOP = _around(spray_tie_loop(0, 0))              # = 179mm
 SPRAY_MANIFOLD_TIE_LOOP_END = _around(spray_tie_loop(0, 0, bow=spray_manifold_bow(SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_TIE_END)))   # = 184mm — the two end ties
-assert SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 - SPRAY_MANIFOLD_TAIL >= 5 and SPRAY_NOZZLE_END_INSET - SPRAY_NOZZLE_TIP_D / 2 - SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 >= 5, "end tie: 5mm to the tail and to the jet"
+assert SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 - SPRAY_MANIFOLD_TAIL >= 5 and SPRAY_NOZZLE_END_INSET - SPRAY_JET_HEAD_D / 2 - SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 >= 5, "end tie: 5mm to the tail and to the jet"
 # Center feed (Sheet 7): the manifold is cut at the beam CL and the 3/4×3/4×1/2in reducing barbed tee (spray-brass-barb)
 # spliced in, its 1/2in branch pointing +Yd, level with the manifold. A short stub of the 1/2in braided supply hose
 # joins it to a 1/2in × 1/2in 90° barbed elbow (spray-feed-elbow) that turns the supply hose coming DOWN into the

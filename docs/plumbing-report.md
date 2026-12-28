@@ -98,8 +98,8 @@ the Pinhole Wall filter skid, §2.1). The accumulator ACC-01 sits at the column 
 | P-03 | Black | Waste evacuation (IBC-4 → external drain X4) |
 | P-05 | Brown | Brown drain-out (IBC-3 → external drain X3) |
 
-All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
-self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
+All pumps are identical Shurflo 2088-554-144 units: 12VDC, self-priming diaphragm,
+3.5 GPM with an open outlet, less against pressure (2.5 GPM at 10 PSI, 2.1 GPM at 20 PSI), shutting off at 45 PSI. Vertical mount, ports at the head, 127mm body width ×
 216mm body height × ~114mm protrusion. Each screws to the pump shirt through the
 four Ø5 holes in its built-in rubber feet. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
 P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share IBC-3's dip-tube draw (near
@@ -380,7 +380,7 @@ service the deciding factors are **buildability and cost**, not the toughness wh
 - **Joining — decisive for a hand-built system.** PVC solvent-welds with primer + cement and
   hand tools; HDPE *cannot be glued* — it needs heat-fusion equipment or bulkier, costlier
   mechanical/barbed fittings. Solvent-weld is what makes the §4.1 slip convention practical.
-- **Pressure.** At the 45 PSI Shurflo 2088 service, Sch-40 (½" ≈ 600 PSI @ 73 °F) carries a
+- **Pressure.** At the 45 PSI where the Shurflo 2088 shuts off, Sch-40 (½" ≈ 600 PSI @ 73 °F) carries a
   ~13× margin — a non-issue for either material.
 - **Chemistry.** Both are fully compatible with the dilute cyanotype wash (potassium
   ferricyanide, ferric ammonium oxalate, citric acid) — no advantage either way.
@@ -680,7 +680,7 @@ inspection schedule and service procedures are in the
 
 ## 10. Source References
 
-1. [Shurflo 2088-554-144 datasheet](https://www.shurflo.com/products/2088-series) — 12VDC diaphragm pump, 3.5 GPM, 45 PSI,
+1. [Shurflo 2088-554-144 datasheet](https://www.shurflo.com/products/2088-series) — 12VDC diaphragm pump, 3.5 GPM open flow, 45 PSI shut-off,
    self-priming. 127mm × 216mm × 114mm body dimensions, 1/2"-14 NPSM ports.
 2. [Pentek Big Blue 4.5"×20" housing specifications](https://www.pentair.com/en-us/water-treatment-components/filter-housings/big_blue_heavy_duty_series.html) — 1" NPT inlet/outlet,
    184mm OD, ~594mm total height, polypropylene head.

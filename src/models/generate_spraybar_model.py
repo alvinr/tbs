@@ -25,7 +25,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import SPRAY_CARRIAGE_AXLE_HEAD_D, SPRAY_CARRIAGE_AXLE_HEAD_T, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W
 
-from tbs_constants import SPRAY_JET_NECK_L, SPRAY_JET_NECK_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP, SPRAY_NOZZLE_TIP_D
+from tbs_constants import (SPRAY_JET_HEAD_D, SPRAY_JET_THREAD_D, SPRAY_JET_TAIL_L, SPRAY_JET_SLOT_Y, SPRAY_JET_SLOT_W,
+                           SPRAY_JET_CORE_D, SPRAY_JET_L)
 from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE
 from tbs_constants import SPRAY_JOINT_SCREW_HEAD_D, SPRAY_JOINT_SCREW_HEAD_H, SPRAY_JOINT_SCREW_D, SPRAY_JOINT_SCREW_L
 from tbs_constants import SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_STUD_D, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z
@@ -130,16 +131,14 @@ def build_beam():
                                   color=draw.C_PIPE_FRESH, axis="x", alpha=0.55))
     parts += _fold_back(MXL, 1, poly_cy, poly_cz)
     parts += _fold_back(MXR, -1, poly_cy, poly_cz)
-    # 90° down-jet nozzles — side-tapped (saddle-tee) into the poly manifold, spray straight down
+    # half-circle jets: 10-32 tail through the manifold's wall at 3 o'clock, slot between collar and cap facing down
+    wall_y = poly_cy + SPRAY_BAR_POLY_OD / 2
+    slot0, slot1 = SPRAY_JET_SLOT_Y - SPRAY_JET_SLOT_W / 2, SPRAY_JET_SLOT_Y + SPRAY_JET_SLOT_W / 2
     for i in range(SPRAY_BAR_N_NOZZLES):
         nx = SPRAY_NOZZLE_X_L + i * SPRAY_BAR_NOZZLE_PITCH
-        neck_y = poly_cy + SPRAY_BAR_POLY_OD / 2 - SPRAY_JET_NECK_D / 2       # barb neck from inside the wall, at 3 o'clock
-        parts.append(draw.ruby_cylinder("Nozzle Barb Neck", nx, neck_y, poly_cz, SPRAY_JET_NECK_D / 2,
-                                      SPRAY_JET_NECK_L + SPRAY_JET_NECK_D / 2, color=C_NOZZLE, axis="y"))
-        body_y = poly_cy + SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_NECK_L
-        parts.append(draw.ruby_box("Nozzle Body", nx - SPRAY_NOZZLE_TIP_D / 2, body_y, poly_cz - SPRAY_JET_DROP,
-                                   SPRAY_NOZZLE_TIP_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP + SPRAY_JET_NECK_D / 2,
-                                   color=C_NOZZLE))
+        for part, y0, y1, d in (("Tail", -SPRAY_JET_TAIL_L, 0, SPRAY_JET_THREAD_D), ("Body Collar", 0, slot0, SPRAY_JET_HEAD_D),
+                                ("Body Core", slot0, slot1, SPRAY_JET_CORE_D), ("Body Cap", slot1, SPRAY_JET_L, SPRAY_JET_HEAD_D)):
+            parts.append(draw.ruby_cylinder(f"Nozzle {part}", nx, wall_y + y0, poly_cz, d / 2, y1 - y0, color=C_NOZZLE, axis="y"))
     for tx in spray_manifold_tie_xs():
         parts += _manifold_tie(tx, GY, ZB)
     return '\n'.join(parts)
@@ -300,7 +299,7 @@ SPRAYBAR_POINT_LABELS = [   # (x,y,z,text,Δx,Δy,Δz), or (part name,text,Δx,�
     (1400, 1180,  ZT, "SPRAY BEAM\n(38 sq RHS, open ends + side 3/4-in LDPE manifold)", 0, -900,  650),
     (  XL, 1180,  60, "WHEEL CARRIAGE\n(saddle clamp + 2 wheels)", -750, -350, 600),
     (  XR, 1180,  60, "WHEEL CARRIAGE",                          700, -350,  600),  # 2nd (right) carriage
-    ( 950, 1180,  18, f"SPRAY NOZZLES\n({SPRAY_BAR_N_NOZZLES} 90-deg down-jets @ {SPRAY_BAR_NOZZLE_PITCH}mm)", 250, -950,  380),
+    ( 950, 1180,  18, f"SPRAY NOZZLES\n({SPRAY_BAR_N_NOZZLES} half-circle jets @ {SPRAY_BAR_NOZZLE_PITCH}mm)", 250, -950,  380),
     ("Ball-Joint Housing (igus GFSM-10)", "FEED POLE + BALL JOINT\n(igus GFSM-10, M10)",     700, -250,  800),
     ("Center Feed 90deg Barb Elbow", "CENTER FEED\n(barbed tee + 90-deg barbed elbow)", -600, -700,  650),
     ("Manifold Tie", f"MANIFOLD TIES\n({SPRAY_MANIFOLD_TIES} nylon @ {SPRAY_MANIFOLD_TIE_PITCH}mm)", -300, -600, 500),

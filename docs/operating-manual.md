@@ -511,14 +511,14 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.2.5 — Open **BV-06**.
 - [ ] 4.2.6 — Switch ON the **master pump switch** (P-02 and P-04 run).
 - [ ] 4.2.7 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
-- [ ] 4.2.8 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **5 minutes**.
+- [ ] 4.2.8 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **6 minutes**.
 - [ ] 4.2.9 — Switch to **white light** (Circuit F).
 - [ ] 4.2.10 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] 4.2.11 — **Pass 2:** set **BV-05** to Blue.
 - [ ] 4.2.12 — Switch to **P-01** (P-02 off).
 - [ ] 4.2.13 — If **3W-DV-02** is on Waste and the drain water now runs clear to pale yellow, set it back to Brown.
-- [ ] 4.2.14 — Traverse for ~5 minutes.
-- [ ] 4.2.15 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
+- [ ] 4.2.14 — Traverse for ~6 minutes.
+- [ ] 4.2.15 — **Pass 3:** keep **BV-05** on Blue and traverse ~6 more minutes.
 - [ ] 4.2.16 — Close **BV-06**.
 - [ ] 4.2.17 — Let **P-04** run ~30 seconds to clear the sump.
 - [ ] 4.2.18 — Switch OFF the **master pump switch**.
@@ -790,7 +790,7 @@ for disposal.
 |------|-----------|-----------|
 | Tray wipe-down | After each session | Remove LDPE liner, wipe tray with damp cloth, inspect sump for debris |
 | Sump pickup clean | Monthly | Pull the pickup strainer out of its coupling, rinse the grille, push it back fully home |
-| Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Remove and soak nozzles in vinegar to clear mineral deposits |
+| Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Unscrew the nozzles and soak them in vinegar to clear mineral deposits. Screw them back in by hand until the collar meets the pipe, slot straight down |
 | Spray-bar cheek bolts | Monthly | Check the spray-bar cheek through-bolts and cheek-to-wing bolts are tight (2 + 4 per carriage) |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |
 | Hose inspection | Quarterly | Check for kinks and abrasion; check the hose is pushed fully onto the 90° feed elbow and the tee branch |

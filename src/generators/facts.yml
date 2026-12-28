@@ -310,7 +310,7 @@ spray_beam_tube_mm:
   owner: processing-tray-and-spray-bar.md
   display: comma
 
-# Spray-bar nozzle count — side-tapped 90° down-jets at SPRAY_BAR_NOZZLE_PITCH over the full beam width
+# Spray-bar nozzle count — half-circle jets at SPRAY_BAR_NOZZLE_PITCH over the full beam width
 # (= SPRAY_BAR_N_NOZZLES). INJECTION-ONLY (no aliases): a bare 2-digit count would false-positive
 # against unrelated numbers; filled only where a placeholder marks the nozzle count.
 spray_bar_nozzle_count:
@@ -363,13 +363,13 @@ spray_nozzle_x_r_mm:
   owner: processing-tray-and-spray-bar.md
   display: comma
 
-spray_nozzle_edge_l_mm:
-  constant: SPRAY_NOZZLE_EDGE_L
+spray_nozzle_in_l_mm:
+  constant: SPRAY_NOZZLE_IN_L
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
-spray_nozzle_edge_r_mm:
-  constant: SPRAY_NOZZLE_EDGE_R
+spray_nozzle_in_r_mm:
+  constant: SPRAY_NOZZLE_IN_R
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
@@ -536,6 +536,21 @@ spray_beam_clr_mm:
 spray_carriage_bottom_clr_mm:
   constant: SPRAY_CARRIAGE_BOTTOM_CLR
   unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_jet_hole_d_mm:
+  constant: SPRAY_JET_HOLE_D
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_flow_gpm:
+  constant: SPRAY_FLOW_GPM
+  unit: GPM
+  owner: processing-tray-and-spray-bar.md
+
+spray_jet_psi:
+  constant: SPRAY_JET_PSI
+  unit: PSI
   owner: processing-tray-and-spray-bar.md
 
 spray_jet_tip_rise_mm:

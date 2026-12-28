@@ -52,7 +52,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Shell → rim angle", r"^Rim angle", "the last rivet's washer face on the lip's rolled end; it holds that lip"),
     (r"^Strip brush", r"^(H-mullion|Header band|Sill band|Housing arc|Cage (post|rail)|Center-zone jamb|Jamb foot cap|Apron)", "bristles bent by what they brush on"),
     (r"^Toggle clamp", r"^Toggle clamp", "one bought clamp"),
-    (r"^90° down-jet", r"^Water in", "the water in the jet"),
+    (r"^Half-circle jet", r"^Water in", "the water in the jet"),
     (r"cable tie", r"^(Feed hose|Side manifold)", "the tie round its own pipe"),
     (r"^Pole T-handle", r"^Telescoping pool pole", "the handle clamped on its own pole"),
     (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),

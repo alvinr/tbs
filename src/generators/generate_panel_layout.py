@@ -516,7 +516,7 @@ def draw_corridor_panel():
     leader(ax,
            sx(PUMP_COL_C + PUMP_W / 2), sz(P04_Z + PUMP_BODY_H / 2),
            sx(EXIT_R), sz(P05_Z - 120),
-           f"Shurflo 2088-554-144\n12V · 3.5 GPM · 45 PSI\n1/2\"-14 NPSM ports,\n"
+           f"Shurflo 2088-554-144\n12V · 3.5 GPM open\noff at 45 PSI\n1/2\"-14 NPSM ports,\n"
            f"{fmt_mm(cwp.PUMP_YD_SPAN)} across the tips",
            fs=5.5, color=C_PUMP_EC, ha="left", va="center", font=FONT)
     leader(ax,
@@ -928,7 +928,7 @@ def draw_pinhole_panel():
 
     # ── LEADERS ─────────────────────────────────────────────────────
     leader(ax_p, pwx(PWP_FILTER_X1), pwz(PWP_SROW_Z0 + 20), pwx(3420), pwz(700),
-           "P-04 Shurflo 2088\n12V · 3.5 GPM · 45 PSI\n(tray-drain pump)",
+           "P-04 Shurflo 2088\n12V · 3.5 GPM open\noff at 45 PSI\n(tray-drain pump)",
            fs=6, color=C_PUMP_EC, ha="right", va="center", font=FONT)
     leader(ax_p, pwx(F2_CX), pwz(SUMP_ZB + 40), pwx(3500), pwz(1650),
            f"Big Blue 4.5\"×20\" housing\n({fmt_dia(BB_OD)} sump to Z{PWP_FILTER_BOT_Z}, head Z{PWP_FILTER_HEAD_Z}–{PWP_FILTER_TOP_Z};\n"

@@ -39,6 +39,9 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Spray bar, new jets.** Forty half-circle jets (DripWorks MSBL180-10) replace the DIG 110B, which throws a flat quarter circle and would have left a third of the print dry on every pass. They screw into the same 40 places with the slot down, and their fans overlap along the bar. A bench test on a pipe offcut comes before the pipe is made.
+- **Pump figures corrected.** The Shurflo 2088 gives 3.5 GPM only with an open outlet and shuts off at 45 PSI. The spray bar passes 2.46 GPM, so each wash pass is 6 minutes instead of 5 for the same water, and emptying a tote takes longer. The energy budget now works its pump times out from the flow.
+- **A tenth cartridge of tray adhesive**, in reserve.
 - **Electrical Sheet 6 shows what is behind the two covers**, after the owner's review: the cooler's duplex outlet and the male shore inlet, each under a see-through cover. The covers at the main panel are drawn the same way.
 - **Processing tray, the joins as weirs.** The end panels, floor and gutter, now lie 3mm higher than the middle panel, and the gutter is 4mm deep on all three. In the gutter the water runs over each join and drops 2.5mm off its edge; it used to climb 2.5mm, and 2.35mm stayed behind each join after every wash. Wheels, beam and pickup stay where they were. New checkpoint: pour 1 L at each end of the gutter before the shims are bonded. +$12, mixing nozzles.
 - **Walkway sheets after the owner's first review**: Sheet 8 marks the wall's outside and inside, names it as one folded sheet with its hollows going outward, and labels the exterior plate's weld. Sheet 11 is black and white, its hole dimensions below the plates. Labels no longer stand on the gratings or in white boxes on Sheets 1, 3, 5, 6, 8, 9 and 11 and Routing Sections 1 to 3, 5 and 6. The sheet check now finds both faults, on pale parts too.

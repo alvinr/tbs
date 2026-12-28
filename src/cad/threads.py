@@ -13,6 +13,7 @@ METRIC = {4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75}
 
 ROWS = [                                                      # (name, diameter mm, pitch mm, cut in a hole, diameter of the round face)
     (r"^Rod end 6960T25", 12.7, IN / 20, False, 12.7),
+    (r"^Half-circle jet", 4.83, IN / 32, False, 4.8),
     (r"^Toggle clamp spindle M4", 4, METRIC[4], False, 4),
     (r"^Ball stud M10", 10, METRIC[10], False, 10),
     (r"^Encased ceramic magnet", 6, METRIC[6], False, 6),

@@ -89,7 +89,7 @@ skid — no penetration of the tray or container floor.
 | Pickup | [Lifegard R441008](https://lifegardaquatics.com/) ½" low-profile strainer, face-down 3mm off the well floor, its spigot pushed into a ½" slip coupling on the suction pipe end, so P-04 draws the well down to ~3mm. P-04 self-primes, so there is no foot valve. Size to measure at receipt (no drawing published). |
 | Pickup height | Screen end 3mm above the sump floor |
 | Suction line | ½" PVC Sch-40 — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → a braided ½" flex jumper → P-04 on the filter skid |
-| Pump | P-04 (Shurflo 2088, 12V DC, 3.5 GPM, 45 PSI, self-priming) |
+| Pump | P-04 (Shurflo 2088, 12V DC, self-priming; 3.5 GPM with an open outlet, shuts off at 45 PSI) |
 | Discharge | P-04 → SV-02 → 3W-DV-02 → filter train → IBC-3 (Brown buffer), or straight to IBC-4 (Waste) ([Water System Report §4.2](water-system-report.md)) |
 
 **Why sump pickup instead of a through-floor drain:**
@@ -141,7 +141,7 @@ envelopes, so no removal is required for mode conversion.
 
 The drainage geometry is set by one requirement chain:
 
-1. **The spray nozzles cover the full print width.** They are 90° down-jets firing *down* onto the
+1. **The spray nozzles cover the full print width.** They are half-circle jets firing *down* onto the
    print, and the walkway grate sits *above* the beam — so there is no reason to stop the jets at
    the open zone. The beam therefore spans the full tray width (X=292.5–4,615.5), and the jets run the
    manifold between its two carriages, reaching past both muslin edges (§3.3).
@@ -185,10 +185,10 @@ first wash, clean Blue for the rest. The operator slides the bar along the tray,
 The beam spans <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm between the inner edges of the left and right walkways, extending under the walkway grating at each end. At each end, a
 two-wheel carriage rolls on the processing tray floor beneath the grating. A 3/4" LDPE irrigation poly pipe tied to the beam's inboard side face serves as the
 spray manifold; it stops short of each carriage. The supply hose feeds it at its center, by the ball
-joint, through a 90° barbed elbow into a single barbed tee. The 3/4" bore is far larger than the 3.5 GPM flow demands, so pressure holds
+joint, through a 90° barbed elbow into a single barbed tee. The 3/4" bore is far larger than the flow demands, so pressure holds
 uniform end-to-end (~0.1 PSI drop across the full span) from that one feed — no multi-point
-distribution is needed. Water exits through <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> barbed 90° down-jets that side-tap the
-manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch between the carriages.
+distribution is needed. Water exits through <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> half-circle jets screwed into the side of the
+manifold with their slots down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch between the carriages.
 
 ![Sheet 2 — Cross Section: Beam Assembly](assets/spray-bar-sheet2.png)
 
@@ -207,8 +207,8 @@ manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -
 |-----------|--------------|-----|---------|
 | Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm long (single 17ft4in length, no weld), open at both ends; <!-- BEGIN fact:spray_beam_camber_mm -->10<!-- END fact:spray_beam_camber_mm -->mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
 | Side spray manifold | 3/4" LDPE irrigation poly pipe, DripDepot 3552 (OD <!-- BEGIN fact:spray_manifold_od_mm -->23.9<!-- END fact:spray_manifold_od_mm -->mm, ID <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm), cut <!-- BEGIN fact:spray_manifold_cut_mm -->4,246<!-- END fact:spray_manifold_cut_mm -->mm | 1 | Water distribution; tied to the beam's inboard side face, ending <!-- BEGIN fact:spray_manifold_end_in_mm -->73.5<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end |
-| 90° down-jets | DIG 110B barbed jet: barb into the manifold's outboard side at 3 o'clock, body projecting sideways, orifice pointing straight down (90° cone) | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (<!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch) |
-| Jet hole punch | DIG Deluxe Hole Punch 16-035R (Home Depot) — for 1/4in barbed drip fittings | 1 | Sets the jet holes in the manifold — no nozzle drawing exists, so the hole is the tool's (Sheets 7, 9) |
+| Half-circle jets | [DripWorks MSBL180-10](https://www.dripworks.com/mini-jet-black-10-pack) "Mini-Jet, Black, 180°", one piece: 10-32 thread into the manifold's outboard side at 3 o'clock, slot straight down | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> | Screwed into the manifold by hand until the collar meets the pipe (<!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch) |
+| Jet hole punch | DIG Deluxe Hole Punch 16-035R (Home Depot) — for 1/4in barbed drip fittings | 1 | Tried first for the jet holes. If its hole doesn't hold the 10-32 thread, drill Ø<!-- BEGIN fact:spray_jet_hole_d_mm -->4<!-- END fact:spray_jet_hole_d_mm -->. The bench test settles which ([Build Checkpoints §4](build-checkpoints.md#4-checkpoint-3-as-parts-arrive)) |
 | Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), spliced into the manifold at the beam center, branch level | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
 | Feed elbow | 1/2 × 1/2" barbed 90° elbow + a 40mm stub of the 1/2" supply hose | 1 | Turns the supply hose, coming down from the arm, into the tee branch |
 | Figure-8 end clamps | DripDepot 1533, for the 3/4" LDPE fold-back closure | 2 | Hold the fold-back shut at each manifold end |
@@ -258,27 +258,28 @@ carriages' outboard edges, 10.5mm and 11.5mm off the tray rims.
 
 | Property | Value |
 |----------|-------|
-| Nozzle type | 90° down-jet, barbed inlet (DIG 110B) |
+| Nozzle type | Half-circle jet, 10-32 threaded inlet ([DripWorks MSBL180-10](https://www.dripworks.com/mini-jet-black-10-pack)): 4.8 GPH at 15 PSI, works from 5 to 30 PSI |
 | Number of nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> |
 | Nozzle spacing | <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm center-to-center, symmetric about the beam center; the end jets <!-- BEGIN fact:spray_nozzle_end_inset_mm -->60<!-- END fact:spray_nozzle_end_inset_mm -->mm in from each manifold end (X=<!-- BEGIN fact:spray_nozzle_x_l_mm -->426<!-- END fact:spray_nozzle_x_l_mm --> and X=<!-- BEGIN fact:spray_nozzle_x_r_mm -->4,482<!-- END fact:spray_nozzle_x_r_mm -->), clear of the fold-back tails |
-| Spray pattern | 90° cone, directed straight down |
+| Spray pattern | A flat half circle, slot straight down: a thin line of water along the bar |
 | Manifold OD / ID | <!-- BEGIN fact:spray_manifold_od_mm -->23.9<!-- END fact:spray_manifold_od_mm -->mm / <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm, wall <!-- BEGIN fact:spray_manifold_wall_mm -->1.55<!-- END fact:spray_manifold_wall_mm -->mm (3/4" LDPE, DripDepot 3552) |
-| Manifold mounting | <!-- BEGIN fact:spray_manifold_ties -->16<!-- END fact:spray_manifold_ties --> nylon cable ties round the beam and the manifold, every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm, each midway between two jets, and one at each end between the end jet and the clamp |
+| Manifold mounting | <!-- BEGIN fact:spray_manifold_ties -->16<!-- END fact:spray_manifold_ties --> nylon cable ties round the beam and the manifold: 14 at <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm, each midway between two jets, and 2 end ties, one between each end jet and its clamp |
 
-The <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> barbed jets plus the single center feed tee tap directly into the side
-manifold and grip it by their barb ridges. Each jet enters the manifold's outboard side at 3 o'clock, projects sideways and sprays straight down from an orifice <!-- BEGIN fact:spray_jet_tip_rise_mm -->24.4<!-- END fact:spray_jet_tip_rise_mm -->mm above the tray floor (Sheet 7); each jet hole is made with the 1/4in barb hole punch (no nozzle drawing exists,
-so the hole is set by the tool). Because the manifold is external, no beam-wall
+The <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> jets and the single center feed tee go directly into the side
+manifold. Each jet's threaded tail goes in at 3 o'clock until its collar meets the pipe. Its slot then sits <!-- BEGIN fact:spray_jet_tip_rise_mm -->34.4<!-- END fact:spray_jet_tip_rise_mm -->mm above the tray floor and faces straight down (Sheet 7).
+The maker publishes no drawing: the jet's sizes are taken from its photo, and the hole starts at Ø<!-- BEGIN fact:spray_jet_hole_d_mm -->4<!-- END fact:spray_jet_hole_d_mm -->, the usual drill for a 10-32 thread, until the bench test settles it. Because the manifold is external, no beam-wall
 drilling is needed. Nylon cable ties hold it to the beam: one pair <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm (one jet pitch) either side of the beam center,
 clear of the feed tee and the ball-joint flange, then every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm out to
-the end jets (Sheet 9). One more tie at each end, <!-- BEGIN fact:spray_manifold_tie_end_mm -->44<!-- END fact:spray_manifold_tie_end_mm -->mm in from the fold, holds the pipe between the end jet and the clamp. Each tie wraps the beam and the manifold together, a <!-- BEGIN fact:spray_manifold_tie_loop_mm -->179<!-- END fact:spray_manifold_tie_loop_mm -->mm loop (<!-- BEGIN fact:spray_manifold_tie_loop_end_mm -->184<!-- END fact:spray_manifold_tie_loop_end_mm -->mm at the two end ties, where the pipe stands off the beam), so an 11in tie;
+the end jets (Sheet 9). One more tie at each end, <!-- BEGIN fact:spray_manifold_tie_end_mm -->45<!-- END fact:spray_manifold_tie_end_mm -->mm in from the fold, holds the pipe between the end jet and the clamp. Each tie wraps the beam and the manifold together, a <!-- BEGIN fact:spray_manifold_tie_loop_mm -->179<!-- END fact:spray_manifold_tie_loop_mm -->mm loop (<!-- BEGIN fact:spray_manifold_tie_loop_end_mm -->184<!-- END fact:spray_manifold_tie_loop_end_mm -->mm at the two end ties, where the pipe stands off the beam), so an 11in tie;
 the head sits on the beam's outboard face, clear of the jets below and the walkway above. Under a tie the
 beam bottom clears the floor by 14.05mm instead of <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm.
 
-**Coverage at the muslin edges.** The jets sit at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch, an even count so none lands on the center
-feed tee, and each jet is counted as wetting one pitch-wide footprint. The left end jet (X=<!-- BEGIN fact:spray_nozzle_x_l_mm -->426<!-- END fact:spray_nozzle_x_l_mm -->) wets to
-<!-- BEGIN fact:spray_nozzle_edge_l_mm -->1<!-- END fact:spray_nozzle_edge_l_mm -->mm past the muslin's left edge (X=375); the right end jet (X=<!-- BEGIN fact:spray_nozzle_x_r_mm -->4,482<!-- END fact:spray_nozzle_x_r_mm -->) wets to
-<!-- BEGIN fact:spray_nozzle_edge_r_mm -->25<!-- END fact:spray_nozzle_edge_r_mm -->mm past its right edge (X=4,509). Both edges get the same single-jet
-coverage as the print between jets.
+**Coverage.** Each jet throws a half circle along the bar, so its water lands past the jets on either side and no strip between them stays dry. If a jet spreads its water evenly round the half circle, the floor gets between 0.8 and 1.3 of the average
+(worked out for all <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> jets at the slot's height). An even count puts no jet on the center feed tee.
+The traverse sweeps the other axis.
+
+**At the muslin's edges** there are jets on one side only. The end jets stand <!-- BEGIN fact:spray_nozzle_in_l_mm -->51<!-- END fact:spray_nozzle_in_l_mm -->mm inside the left edge (X=375) and <!-- BEGIN fact:spray_nozzle_in_r_mm -->27<!-- END fact:spray_nozzle_in_r_mm -->mm inside the right one (X=4,509). The left edge itself gets about 0.4 of the average, and the full
+range is reached some 26mm in; the right edge gets about 0.7. The end jets can't go further out: the pipe's fold-back tail is beside them. It stops their flattest spray, which would land outside the muslin.
 
 **Beam and manifold ends:**
 
@@ -345,7 +346,7 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 |-----------|-----|-------|
 | Beam bottom → tray floor | <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm | Pre-camber offsets the self-weight sag so the beam runs flat under load (§3.3) |
 | Carriage underside (axle-saddle hump) → tray floor | <!-- BEGIN fact:spray_carriage_bottom_clr_mm -->6.82<!-- END fact:spray_carriage_bottom_clr_mm -->mm | Nothing of the carriage sits under the beam |
-| Jet orifice → tray floor | <!-- BEGIN fact:spray_jet_tip_rise_mm -->24.4<!-- END fact:spray_jet_tip_rise_mm -->mm | At the tray's ends, on the wheel track; <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm more over the middle panel. Side-tap jets, orifice down (Sheet 7) |
+| Jet slot → tray floor | <!-- BEGIN fact:spray_jet_tip_rise_mm -->34.4<!-- END fact:spray_jet_tip_rise_mm -->mm | At the tray's ends, on the wheel track; <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm more over the middle panel. Slot straight down (Sheet 7) |
 | Beam + manifold top → walkway arms / right long beams, in service (full manifold, mid-span <!-- BEGIN sweep:wet_rise_mm -->+1.0<!-- END sweep:wet_rise_mm -->mm at the bench limit) | <!-- BEGIN sweep:wet_min_mm -->3.8<!-- END sweep:wet_min_mm -->mm minimum | At the far end of travel, where the floor is highest: the <!-- BEGIN sweep:wet_min_what -->manifold tie under the cantilever far 7 arm<!-- END sweep:wet_min_what -->. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
 | The same, empty, parked at the near (pinhole) end (mid-span <!-- BEGIN sweep:dry_park_rise_mm -->+2.5<!-- END sweep:dry_park_rise_mm -->mm) | <!-- BEGIN sweep:dry_park_min_mm -->7.4<!-- END sweep:dry_park_min_mm -->mm minimum | The <!-- BEGIN sweep:dry_park_min_what -->spray beam under the cantilever near 6 (transition) arm<!-- END sweep:dry_park_min_what -->; run empty to the far end it would still clear by <!-- BEGIN sweep:dry_full_min_mm -->2.9<!-- END sweep:dry_full_min_mm -->mm |
 | Carriage → near / far rim at the end of travel | <!-- BEGIN sweep:rim_mm -->0.9<!-- END sweep:rim_mm -->mm | The rims are the travel stops: <!-- BEGIN sweep:travel_mm -->1,944<!-- END sweep:travel_mm -->mm of stroke |
@@ -530,19 +531,21 @@ The supply feed to the bar, and the pole and arm the operator drives it with fro
 
 | Parameter | Value |
 |-----------|-------|
-| Supply pump | P-01 (Blue) or P-02 (Brown) — Shurflo 2088, 3.5 GPM at 45 PSI |
+| Supply pump | P-01 (Blue) or P-02 (Brown) — Shurflo 2088: 3.5 GPM with an open outlet, 2.54 at 10 PSI, 2.11 at 20 PSI, off at 45 PSI ([pump data sheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) |
 | Pipe bore (LDPE) | <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm ID = <!-- BEGIN fact:spray_manifold_bore_mm2 -->339.8<!-- END fact:spray_manifold_bore_mm2 -->mm² |
 | Feed point (manifold) | 1 (beam center) — single center feed into the over-bored manifold |
-| Spray nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> × 90° down-jets (DIG 110B) |
-| Flow per nozzle | 0.08 GPM (0.31 L/min) |
+| Spray nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> half-circle jets (MSBL180-10) |
+| Flow with all jets open | <!-- BEGIN fact:spray_flow_gpm -->2.46<!-- END fact:spray_flow_gpm --> GPM (9.3 L/min) at about <!-- BEGIN fact:spray_jet_psi -->9<!-- END fact:spray_jet_psi --> PSI at the jets |
+| Flow per nozzle | 0.06 GPM (0.23 L/min) |
+| Time for one wash | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal takes about 6 minutes |
 
 Feeding the over-bored 3/4" manifold at a single center point from the ball joint keeps the
 supply pressure uniform along the pipe: the manifold bore is over-sized relative to the jet
-barbs, so it acts as a low-loss plenum and each of the <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> nozzles sees nearly the same
+slots, so it acts as a low-loss plenum and each of the <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> nozzles sees nearly the same
 flow regardless of its distance from the inlet, with no multi-point feeding needed. The
-<!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm bore provides adequate flow capacity at 3.5 GPM. Each jet delivers a **90° cone directed
-straight down** — chosen over a flat-fan/180° pattern so the wash lands on the print rather
-than spraying sideways (180°) or up and away (360°), which wastes water and wets the container.
+<!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm bore provides adequate flow capacity. The flow is where the jets' demand meets the pump's curve, with 3 PSI allowed for the hose and fittings (an estimate). Nine PSI is
+inside the jet's 5 to 30 PSI range. Each jet lies on its side with its **half circle facing down**, so the flat ends of its fan run along the bar, inside the tray.
+Standing upright, the same jet would spray over the rims and wet the container.
 The jets sit at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch
 (<!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> between the carriages) for edge-to-edge coverage across the print, the end jets reaching past both muslin edges (§3.3); the traverse sweeps the other axis.
 
@@ -611,9 +614,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$2,841<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,677<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$598<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$623<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,439<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,300<!-- END costing:tray-spray-total-high -->** |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,905<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,741<!-- END costing:tray-high --> |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$592<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$617<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,497<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,358<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

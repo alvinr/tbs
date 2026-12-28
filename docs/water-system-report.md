@@ -81,9 +81,9 @@ One wash floods the processing tray to <!-- BEGIN fact:tray_flood_depth_mm -->6<
 
 | Wash cycle | Water source | Volume | Drains to |
 |-----------|-------------|--------|---------|
-| Wash 1 — 5 min | Brown (recycled) | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal | Brown |
-| Wash 2 — 5 min | Blue (clean) | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal | Brown |
-| Wash 3 — 5 min | Blue (clean) | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal | Brown → Black after 3 recycles |
+| Wash 1 — <!-- BEGIN energy:wash-min -->6<!-- END energy:wash-min --> min | Brown (recycled) | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal | Brown |
+| Wash 2 — <!-- BEGIN energy:wash-min -->6<!-- END energy:wash-min --> min | Blue (clean) | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal | Brown |
+| Wash 3 — <!-- BEGIN energy:wash-min -->6<!-- END energy:wash-min --> min | Blue (clean) | <!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal | Brown → Black after 3 recycles |
 | **Total per print** | | **~<!-- BEGIN fact:blue_per_print_gal -->30<!-- END fact:blue_per_print_gal --> gal net Blue consumed** | |
 
 ### Storage capacity vs. print count
@@ -143,7 +143,7 @@ X1 → CV-1 → Fill tee ──┬──→ BV-16 → IBC-1 top cap
 - **Top-cap plumbing:** the Blue totes sit on the top tier, where a bottom-outlet line would have to cross the film plane's travel envelope on the walkway face. So both Blue totes fill and draw through their 6" top caps, and their bottom outlets are capped (2" NPS cap, Snyder GEM). Both 2" NPT cap ports carry a line, each through a 2" × 1/2" bushing and a short 1/2" flex jumper. The lines rise over the cage rail and run to a **Blue valve station** at the corridor front. There the four valves sit at hand height, side by side, handles turned toward the operator
 - **Draw:** a dip tube in each cap reaches to just above the bottle floor. It runs through its draw valve (**BV-12** IBC-1, **BV-13** IBC-2) into the draw tee. **BV-01** isolates the P-01 suction. With both draw valves open, P-01 draws from both totes at once. The fuller tote has more head, so it supplies more, and the two levels converge as the totes empty
 - **Draw lift:** the dip tubes crest the cage rail about 1.0m above their own feet (the lowest level the pump can draw). That is within the Shurflo 2088's 9 ft (2.7m) self-priming lift ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf))
-- **P-01:** Shurflo 2088 12VDC diaphragm pump — 3.5 GPM, 45 PSI, self-priming
+- **P-01:** Shurflo 2088 12VDC diaphragm pump, self-priming: 3.5 GPM with an open outlet, 2.5 GPM against 10 PSI, shuts off at 45 PSI
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
 - **Fill:** one external bulkhead (X1) takes a pressurized supply hose through CV-1 to the fill tee. The fill valves (**BV-16** IBC-1, **BV-17** IBC-2) send it into one cap at a time: fill IBC-1, then IBC-2
@@ -237,8 +237,8 @@ All five pumps are Shurflo 2088s drawing <!-- BEGIN fact:pump_current_a -->5.2<!
 [Daily Consumption Report](daily-consumption-report.md).
 
 **Continuous flow-through wash.** The supply pump (P-01 Blue or P-02 Brown) and the tray-drain pump P-04
-run **concurrently** at the same 3.5 GPM, so the drain keeps pace with the spray bar and the tray holds a
-**shallow, stable flowing film** rather than a standing bath. The two pumps are on separate fuses
+run **concurrently**. The spray bar passes <!-- BEGIN fact:spray_flow_gpm -->2.46<!-- END fact:spray_flow_gpm --> GPM, and P-04 moves that much as long as its line to the filters pushes back with less than
+about 12 PSI ([pump data sheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)). The tray then holds a **shallow, stable flowing film** rather than a standing bath. If clogged filters slow P-04, the film rises: the level in the tray shows it. The two pumps are on separate fuses
 (Circuit C1/C2) under one 2-pole master switch. Water per print is set by the flood volume (§3).
 
 ---

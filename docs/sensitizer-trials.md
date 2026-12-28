@@ -61,8 +61,8 @@ measure the same two things on a coated test strip, read the same way.
 2. Lay the [step tablet](#appendix-a-test-materials) on the strip, emulsion side down, with an
    uncovered area of at least 25 × 25mm beside it, and hold both flat under clear glass.
 3. Expose in full sun. Every strip in a comparison gets the same exposure, in the same session.
-4. Wash in three baths of clean water, 5 minutes each with gentle agitation. That matches the three
-   5-minute passes of production development ([Operating Manual §4.2](operating-manual.md)).
+4. Wash in three baths of clean water, 6 minutes each with gentle agitation. That matches the three
+   6-minute passes of production development ([Operating Manual §4.2](operating-manual.md)).
 5. Dry in room light or shade, as production prints dry ([Operating Manual §4.3](operating-manual.md)),
    and read the strip no sooner than 30 minutes after it is touch-dry, once the final color has developed.
 6. Label each strip on the back with tier, coat count and exposure time.
@@ -180,7 +180,7 @@ compare directly against the limits.
    and let it dry. Use the T2 tier in use.
 2. Expose the piece to full sun for the baseline exposure time, uncovered. A full exposure is the
    realistic case: it converts sensitizer to image.
-3. Wash in **three separate baths** of ~<!-- BEGIN fact:wash_l_per_m2 -->7.1<!-- END fact:wash_l_per_m2 --> L each, 5 minutes each, with
+3. Wash in **three separate baths** of ~<!-- BEGIN fact:wash_l_per_m2 -->7.1<!-- END fact:wash_l_per_m2 --> L each, 6 minutes each, with
    gentle agitation, in clean polyethylene tubs. Keep each bath's water separate.
 4. Record the bath volumes and the sensitizer mass applied (weighed, as in T1).
 

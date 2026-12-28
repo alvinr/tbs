@@ -83,9 +83,13 @@ CLEANUP_MIN         = 30    # Phase 5: ventilation flush + pack-down
 # is additive (the model sums these regardless of overlap); the concurrency shows up only
 # in the §3 peak (C1 + C2, peak_w()), not the per-pump Wh.
 
-P01_BLUE_MIN    = 15    # 3× wash fills at 3.5 GPM
-P02_BROWN_MIN   = 10    # recycled wash (if Brown stock available)
-P04_DRAIN_MIN   = 25    # continuous drain across the wash (concurrent with P-01 15 + P-02 10)
+from tbs_constants import (BLUE_SUPPLY_L, BLUE_PER_PRINT_L, RECOVERED_L, COLLECTION_FILL_L, IBC_CAPACITY_L, TRAY_FLOOD_GAL,  # noqa: E402
+                           BLUE_WASHES_PER_PRINT, WASHES_PER_PRINT, SPRAY_FLOW_GPM, PUMP_FLOW_10PSI_GPM, L_PER_GAL)
+
+WASH_MIN        = TRAY_FLOOD_GAL / SPRAY_FLOW_GPM                       # one wash: its volume at the flow of the spray bar
+P01_BLUE_MIN    = BLUE_WASHES_PER_PRINT * WASH_MIN
+P02_BROWN_MIN   = (WASHES_PER_PRINT - BLUE_WASHES_PER_PRINT) * WASH_MIN
+P04_DRAIN_MIN   = WASHES_PER_PRINT * WASH_MIN + 0.5                     # runs with the wash, and 30 s more to clear the sump
 
 # ── Daily operating model ─────────────────────────────────────────────────────
 # A pinhole exposure uses one film plane at a time, so prints are sequential
@@ -98,7 +102,7 @@ PRINTS_PER_DAY    = 3       # representative daylight field day (2 short / 4 pus
 # Per-resupply Brown + Waste pump-out (P-05 Brown→X3, P-03 Waste→X4). X3/X4 sit above the
 # bottom-tier totes, so each tote is pumped out entirely — no gravity drain. The pump-out energy
 # depends on the run's collected total (RECOVERED_L), not the IBC-3/IBC-4 split.
-PUMP_LPM          = 13.2    # 3.5 GPM Shurflo 2088
+PUMP_LPM          = PUMP_FLOW_10PSI_GPM * L_PER_GAL   # against about 10 PSI of lift, hose and fittings
 DRAIN_LIGHT_MIN   = 10      # white light while the operator sets the valves inside
 
 # ── Water supply (clean-water autonomy) ───────────────────────────────────────
@@ -106,9 +110,6 @@ DRAIN_LIGHT_MIN   = 10      # white light while the operator sets the valves ins
 # usually the FRESH water supply, not power. SINGLE SOURCE: import the Blue supply and
 # per-print consumption from tbs_constants (computed there from tray geometry + the report's
 # wash model) rather than re-declaring the literals — see water-system-report.md §3-4.
-import os as _os, sys as _sys
-_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from tbs_constants import BLUE_SUPPLY_L, BLUE_PER_PRINT_L, RECOVERED_L, COLLECTION_FILL_L, IBC_CAPACITY_L  # noqa: E402
 WASTE_CAP_L = 600   # 1× Black (waste) tote — parallel out-flow constraint
 
 # ── Phase-by-phase load matrix ────────────────────────────────────────────────
@@ -443,6 +444,12 @@ def _energy_values() -> dict:
         "worst-month-2":      worst_month(2)["month"],
         "worst-net-2":        c(worst_month(2)["net"][2]),
         **{f"phase{i}-wh": c(_phase_wh(ph)) for i, ph in enumerate(phases)},
+        "wash-min":           c(WASH_MIN),
+        "p01-min":            c(P01_BLUE_MIN),
+        "p02-min":            c(P02_BROWN_MIN),
+        "p04-min":            c(P04_DRAIN_MIN),
+        "supply-min":         c(P01_BLUE_MIN + P02_BROWN_MIN),
+        "pump-out-gpm":       f1(PUMP_FLOW_10PSI_GPM),
         "pump-p01-wh":        f1(pwh(P01_BLUE_MIN)),
         "pump-p02-wh":        f1(pwh(P02_BROWN_MIN)),
         "pump-p04-wh":        f1(pwh(P04_DRAIN_MIN)),

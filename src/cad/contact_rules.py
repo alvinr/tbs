@@ -351,7 +351,7 @@ _PART_ONE_UNIT = [   # pieces of one bought unit or one weldment: every name on 
     (r"^RWk Long beam inner", "one welded beam, mitered at the crank"),
     (r"^EPDM ", "seal strips butt at the corners"),
     (r"^(Arm Tube|Arm Adapter|Arm Clamp Collar)", "the spray arm: tube, adapter and clamp collar"),
-    (r"^(Center Feed|Side Poly Manifold|Water in Manifold|Feed Hose|Nozzle Barb|Manifold )", "the spray manifold: barbs are pushed into the hose, the clamp grips the fold-back"),
+    (r"^(Center Feed|Side Poly Manifold|Water in Manifold|Feed Hose|Nozzle Tail|Manifold )", "the spray manifold: barbs are pushed into the hose, the jets screw into its wall, the clamp grips the fold-back"),
     (r"^(Hub |Pivot |Drum lower bearing|LT Drum bottom stub)", "the pivot post, its bushings, bearings and socketed floor plate"),
     (r"^LT (Housing|Channel support strip|Handle stile|Rim-angle)", "the light-trap housing and drum: skins slotted and riveted to their strips"),
     (r"^IBC tote strap \d run", "one strap, drawn in straight lengths"),

@@ -24,7 +24,7 @@ exposure; the evaporative cooler runs alongside them only in a month that needs 
 (§7). Both follow the duty table in [Ventilation Report §7](ventilation-report.md).
 
 > **The film plane is positioned manually** (hand-slid corners — no powered actuation load).
-> Per-**session** energy (one print cycle incl. the morning pre-cooling) is ~**<!-- BEGIN energy:wh-session -->628<!-- END energy:wh-session --> Wh** in a
+> Per-**session** energy (one print cycle incl. the morning pre-cooling) is ~**<!-- BEGIN energy:wh-session -->615<!-- END energy:wh-session --> Wh** in a
 > cooling month. The fans are 12V DC (Orion OD172SAP-12HHB, <!-- BEGIN energy:fan-w -->57.9<!-- END energy:fan-w --> W each on the 12 V bus, through their converters, no speed control); the cooler
 > runs through the AC inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W on the 12 V bus).
 
@@ -41,11 +41,11 @@ Shown for a cooling month; in a month with no cooling the cooler rows drop out (
 | **Exposure** (fans and cooler off) | <!-- BEGIN energy:phase3-w -->0<!-- END energy:phase3-w --> | 37.5 | <!-- BEGIN energy:phase3-wh -->0<!-- END energy:phase3-wh --> |
 | Development & **wash** (fans + cooler + white light) | <!-- BEGIN energy:phase4-w -->300<!-- END energy:phase4-w --> | 20 | <!-- BEGIN energy:phase4-wh -->100<!-- END energy:phase4-wh --> |
 | Cleanup / post-session flush (fans + white light) | <!-- BEGIN energy:phase5-w -->207<!-- END energy:phase5-w --> | 30 | <!-- BEGIN energy:phase5-wh -->103<!-- END energy:phase5-wh --> |
-| Wash pump P-01 (Blue, 3× fills) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | 15 | <!-- BEGIN energy:pump-p01-wh -->15.5<!-- END energy:pump-p01-wh --> |
-| Wash pump P-02 (Brown recycled) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | 10 | <!-- BEGIN energy:pump-p02-wh -->10.3<!-- END energy:pump-p02-wh --> |
-| Tray-drain pump P-04 (continuous drain across the wash) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | 25 | <!-- BEGIN energy:pump-p04-wh -->25.8<!-- END energy:pump-p04-wh --> |
-| **Per print, cooling month** | | | **~<!-- BEGIN energy:per-print-wh -->523<!-- END energy:per-print-wh -->** *(excl. the morning pre-cooling)* |
-| **Per print, no cooling** | | | **~<!-- BEGIN energy:per-print-wh-cool -->392<!-- END energy:per-print-wh-cool -->** |
+| Wash pump P-01 (Blue, 2 washes) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | <!-- BEGIN energy:p01-min -->12<!-- END energy:p01-min --> | <!-- BEGIN energy:pump-p01-wh -->12.6<!-- END energy:pump-p01-wh --> |
+| Wash pump P-02 (Brown recycled) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | <!-- BEGIN energy:p02-min -->6<!-- END energy:p02-min --> | <!-- BEGIN energy:pump-p02-wh -->6.3<!-- END energy:pump-p02-wh --> |
+| Tray-drain pump P-04 (continuous drain across the wash) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | <!-- BEGIN energy:p04-min -->19<!-- END energy:p04-min --> | <!-- BEGIN energy:pump-p04-wh -->19.4<!-- END energy:pump-p04-wh --> |
+| **Per print, cooling month** | | | **~<!-- BEGIN energy:per-print-wh -->510<!-- END energy:per-print-wh -->** *(excl. the morning pre-cooling)* |
+| **Per print, no cooling** | | | **~<!-- BEGIN energy:per-print-wh-cool -->378<!-- END energy:per-print-wh-cool -->** |
 
 **Climate control** — the fans + evaporative cooler, <!-- BEGIN energy:climate-w -->209<!-- END energy:climate-w --> W together — is the largest
 load whenever it runs; the cooler alone is ~<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W of it, so a month without cooling
@@ -58,25 +58,25 @@ drops the per-print energy by about a quarter.
 | Item | Wh |
 |---|--:|
 | Morning pre-cooling (once: fans + cooler, 30 min) | <!-- BEGIN energy:warmup-wh -->104<!-- END energy:warmup-wh --> |
-| 3 prints × <!-- BEGIN energy:per-print-wh -->523<!-- END energy:per-print-wh --> Wh (cycle + wash/drain pumps) | <!-- BEGIN energy:prints-wh-3 -->1,570<!-- END energy:prints-wh-3 --> |
-| **Daily total (3 prints)** | **~<!-- BEGIN energy:daily-wh-3 -->1,675<!-- END energy:daily-wh-3 --> Wh** |
+| 3 prints × <!-- BEGIN energy:per-print-wh -->510<!-- END energy:per-print-wh --> Wh (cycle + wash/drain pumps) | <!-- BEGIN energy:prints-wh-3 -->1,530<!-- END energy:prints-wh-3 --> |
+| **Daily total (3 prints)** | **~<!-- BEGIN energy:daily-wh-3 -->1,635<!-- END energy:daily-wh-3 --> Wh** |
 
 | Day | Prints | Daily Wh |
 |---|--:|--:|
-| Short / poor light | 2 | ~<!-- BEGIN energy:daily-wh-2 -->1,151<!-- END energy:daily-wh-2 --> |
-| **Representative** | **3** | **~<!-- BEGIN energy:daily-wh-3 -->1,675<!-- END energy:daily-wh-3 -->** |
-| Pushed | 4 | ~<!-- BEGIN energy:daily-wh-4 -->2,198<!-- END energy:daily-wh-4 --> |
+| Short / poor light | 2 | ~<!-- BEGIN energy:daily-wh-2 -->1,125<!-- END energy:daily-wh-2 --> |
+| **Representative** | **3** | **~<!-- BEGIN energy:daily-wh-3 -->1,635<!-- END energy:daily-wh-3 -->** |
+| Pushed | 4 | ~<!-- BEGIN energy:daily-wh-4 -->2,145<!-- END energy:daily-wh-4 --> |
 
-In a month with no cooling a 3-print day is ~<!-- BEGIN energy:daily-wh-3-cool -->1,233<!-- END energy:daily-wh-3-cool --> Wh.
+In a month with no cooling a 3-print day is ~<!-- BEGIN energy:daily-wh-3-cool -->1,193<!-- END energy:daily-wh-3-cool --> Wh.
 
 ---
 
 ## 5. Print-Washing Load (called out)
 
-Each print is washed by **P-01 (Blue fresh, 15 min)** + **P-02 (Brown recycled, 10 min)**
-— 25 min of pumping at <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> W = **<!-- BEGIN energy:wash-wh-print -->25.8<!-- END energy:wash-wh-print --> Wh of wash pumping per print** (P-04 adds <!-- BEGIN energy:pump-p04-wh -->25.8<!-- END energy:pump-p04-wh --> Wh of
-tray-sump drain, running across the wash). Over a 3-print day that is **~<!-- BEGIN energy:wash-wh-3 -->78<!-- END energy:wash-wh-3 --> Wh of wash pumping** plus the white
-light during the wash/develop phase. All pumping together is a **small fraction (~<!-- BEGIN energy:pump-pct-day -->9<!-- END energy:pump-pct-day -->%)** of the daily
+Each print is washed by **P-01 (Blue fresh, <!-- BEGIN energy:p01-min -->12<!-- END energy:p01-min --> min)** + **P-02 (Brown recycled, <!-- BEGIN energy:p02-min -->6<!-- END energy:p02-min --> min)**:
+<!-- BEGIN fact:tray_flood_gal -->15<!-- END fact:tray_flood_gal --> gal a wash at the <!-- BEGIN fact:spray_flow_gpm -->2.46<!-- END fact:spray_flow_gpm --> GPM the spray bar passes ([Processing Tray & Spray Bar §4.1](processing-tray-and-spray-bar.md#41-flow-analysis)). That is <!-- BEGIN energy:supply-min -->18<!-- END energy:supply-min --> min of pumping at <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> W = **<!-- BEGIN energy:wash-wh-print -->18.9<!-- END energy:wash-wh-print --> Wh of wash pumping per print** (P-04 adds <!-- BEGIN energy:pump-p04-wh -->19.4<!-- END energy:pump-p04-wh --> Wh of
+tray-sump drain, running across the wash). Over a 3-print day that is **~<!-- BEGIN energy:wash-wh-3 -->57<!-- END energy:wash-wh-3 --> Wh of wash pumping** plus the white
+light during the wash/develop phase. All pumping together is a **small fraction (~<!-- BEGIN energy:pump-pct-day -->7<!-- END energy:pump-pct-day -->%)** of the daily
 energy — climate control is the real consumer.
 
 ---
@@ -94,16 +94,18 @@ site for several days between dump runs.
 X3 and X4 sit above the bottom-tier totes, so each tote is **pumped out entirely** — nothing
 drains by gravity, by design ([Water System Report §7](water-system-report.md)). Over a resupply run each collection tote holds ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L:
 
-| Pump | Tank | Volume pumped | Min @ 3.5 GPM | Wh @ <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> W |
+| Pump | Tank | Volume pumped | Min @ <!-- BEGIN energy:pump-out-gpm -->2.5<!-- END energy:pump-out-gpm --> GPM | Wh @ <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> W |
 |---|---|--:|--:|--:|
-| P-05 | Brown IBC-3 → X3 | ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L | ~<!-- BEGIN energy:drain-min-tote -->47<!-- END energy:drain-min-tote --> | ~<!-- BEGIN energy:drain-pump-wh-tote -->49<!-- END energy:drain-pump-wh-tote --> |
-| P-03 | Waste IBC-4 → X4 | ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L | ~<!-- BEGIN energy:drain-min-tote -->47<!-- END energy:drain-min-tote --> | ~<!-- BEGIN energy:drain-pump-wh-tote -->49<!-- END energy:drain-pump-wh-tote --> |
+| P-05 | Brown IBC-3 → X3 | ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L | ~<!-- BEGIN energy:drain-min-tote -->65<!-- END energy:drain-min-tote --> | ~<!-- BEGIN energy:drain-pump-wh-tote -->67<!-- END energy:drain-pump-wh-tote --> |
+| P-03 | Waste IBC-4 → X4 | ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L | ~<!-- BEGIN energy:drain-min-tote -->65<!-- END energy:drain-min-tote --> | ~<!-- BEGIN energy:drain-pump-wh-tote -->67<!-- END energy:drain-pump-wh-tote --> |
 | | + white light while setting the valves inside (~10 min) | | | ~<!-- BEGIN energy:drain-light-wh -->15<!-- END energy:drain-light-wh --> |
-| **Per-dump-run drain total** | | | | **~<!-- BEGIN energy:drain-wh -->113<!-- END energy:drain-wh --> Wh** |
+| **Per-dump-run drain total** | | | | **~<!-- BEGIN energy:drain-wh -->149<!-- END energy:drain-wh --> Wh** |
 
-The pump-out energy is **small — ~<!-- BEGIN energy:drain-wh -->113<!-- END energy:drain-wh --> Wh per dump run**, about <!-- BEGIN energy:drain-pct-day -->7<!-- END energy:drain-pct-day -->% of a single
-operating day's ~<!-- BEGIN energy:daily-wh-3 -->1,675<!-- END energy:daily-wh-3 --> Wh, and incurred once per resupply, not daily. The ceiling is two
-full <!-- BEGIN energy:drain-full-l -->1,000<!-- END energy:drain-full-l --> L totes: ~<!-- BEGIN energy:drain-full-min -->76<!-- END energy:drain-full-min --> min each, ~<!-- BEGIN energy:drain-full-wh -->157<!-- END energy:drain-full-wh --> Wh for both. Brown is normally
+The rate is what the pump moves against 10 PSI ([data sheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), an allowance for the lift, the hose and the fittings.
+
+The pump-out energy is **small — ~<!-- BEGIN energy:drain-wh -->149<!-- END energy:drain-wh --> Wh per dump run**, about <!-- BEGIN energy:drain-pct-day -->9<!-- END energy:drain-pct-day -->% of a single
+operating day's ~<!-- BEGIN energy:daily-wh-3 -->1,635<!-- END energy:daily-wh-3 --> Wh, and incurred once per resupply, not daily. The ceiling is two
+full <!-- BEGIN energy:drain-full-l -->1,000<!-- END energy:drain-full-l --> L totes: ~<!-- BEGIN energy:drain-full-min -->104<!-- END energy:drain-full-min --> min each, ~<!-- BEGIN energy:drain-full-wh -->215<!-- END energy:drain-full-wh --> Wh for both. Brown is normally
 *recycled* through the filter for the first wash; this line covers draining it off.
 
 ---
@@ -118,18 +120,18 @@ canopy the container sits a few degrees above ambient, and work needs it below 3
 <!-- BEGIN energy-table:monthly -->
 | Month | Avg high | Cooler | Solar (Wh/day) | Draw 2 / 3 / 4 prints | Net 2 / 3 / 4 prints |
 |---|--:|:-:|--:|--:|--:|
-| Jan | 21.7°C | off | 2,419 | 841 / 1,233 / 1,625 | +1,577 / +1,186 / +794 |
-| Feb | 23.3°C | on | 2,592 | 1,151 / 1,675 / 2,198 | +1,441 / +918 / +394 |
-| Mar | 26.7°C | on | 3,062 | 1,151 / 1,675 / 2,198 | +1,911 / +1,387 / +864 |
-| Apr | 31.1°C | on | 3,284 | 1,151 / 1,675 / 2,198 | +2,132 / +1,609 / +1,085 |
-| May | 35.6°C | on | 3,383 | 1,151 / 1,675 / 2,198 | +2,231 / +1,708 / +1,184 |
-| Jun | 40.0°C | on | 3,392 | 1,151 / 1,675 / 2,198 | +2,241 / +1,718 / +1,194 |
-| Jul | 42.2°C | on | 3,170 | 1,151 / 1,675 / 2,198 | +2,019 / +1,495 / +972 |
-| Aug | 41.7°C | on | 3,237 | 1,151 / 1,675 / 2,198 | +2,086 / +1,562 / +1,039 |
-| Sep | 38.9°C | on | 3,183 | 1,151 / 1,675 / 2,198 | +2,032 / +1,509 / +985 |
-| Oct | 32.8°C | on | 3,111 | 1,151 / 1,675 / 2,198 | +1,959 / +1,436 / +912 |
-| Nov | 25.6°C | on | 2,491 | 1,151 / 1,675 / 2,198 | +1,340 / +816 / +293 |
-| Dec | 20.6°C | off | 2,258 | 841 / 1,233 / 1,625 | +1,417 / +1,025 / +634 |
+| Jan | 21.7°C | off | 2,419 | 815 / 1,193 / 1,571 | +1,604 / +1,226 / +847 |
+| Feb | 23.3°C | on | 2,592 | 1,125 / 1,635 / 2,145 | +1,468 / +958 / +447 |
+| Mar | 26.7°C | on | 3,062 | 1,125 / 1,635 / 2,145 | +1,937 / +1,427 / +917 |
+| Apr | 31.1°C | on | 3,284 | 1,125 / 1,635 / 2,145 | +2,159 / +1,649 / +1,139 |
+| May | 35.6°C | on | 3,383 | 1,125 / 1,635 / 2,145 | +2,258 / +1,748 / +1,238 |
+| Jun | 40.0°C | on | 3,392 | 1,125 / 1,635 / 2,145 | +2,268 / +1,758 / +1,248 |
+| Jul | 42.2°C | on | 3,170 | 1,125 / 1,635 / 2,145 | +2,045 / +1,535 / +1,025 |
+| Aug | 41.7°C | on | 3,237 | 1,125 / 1,635 / 2,145 | +2,112 / +1,602 / +1,092 |
+| Sep | 38.9°C | on | 3,183 | 1,125 / 1,635 / 2,145 | +2,059 / +1,549 / +1,039 |
+| Oct | 32.8°C | on | 3,111 | 1,125 / 1,635 / 2,145 | +1,986 / +1,476 / +966 |
+| Nov | 25.6°C | on | 2,491 | 1,125 / 1,635 / 2,145 | +1,367 / +856 / +346 |
+| Dec | 20.6°C | off | 2,258 | 815 / 1,193 / 1,571 | +1,444 / +1,065 / +687 |
 <!-- END energy-table:monthly -->
 
 Average highs are the Palm Springs 1991–2020 normals. Solar is NLR PVWatts for this array —
@@ -138,12 +140,12 @@ weather — spread across the months by the sun on the panels.
 
 **Conclusions:**
 - **Every month is solar-positive, even at 4 prints a day.** The tightest month is <!-- BEGIN energy:worst-month-3 -->Nov<!-- END energy:worst-month-3 -->: cooling
-  still runs while the days shorten, leaving +<!-- BEGIN energy:worst-net-3 -->816<!-- END energy:worst-net-3 --> Wh/day at 3 prints and +<!-- BEGIN energy:worst-net-4 -->293<!-- END energy:worst-net-4 --> Wh/day at 4.
+  still runs while the days shorten, leaving +<!-- BEGIN energy:worst-net-3 -->856<!-- END energy:worst-net-3 --> Wh/day at 3 prints and +<!-- BEGIN energy:worst-net-4 -->346<!-- END energy:worst-net-4 --> Wh/day at 4.
   December and January are cooler-off months, so their lower sun is more than offset by the lighter load.
-- **Battery alone:** the standard 1 pack (<!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh) carries ~<!-- BEGIN energy:sessions-1pack -->1.9<!-- END energy:sessions-1pack --> sessions on a fully
+- **Battery alone:** the standard 1 pack (<!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh) carries ~<!-- BEGIN energy:sessions-1pack -->2.0<!-- END energy:sessions-1pack --> sessions on a fully
   overcast day; 2 packs (<!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh) carry a full 3- or 4-print day (§8).
 - **Climate control is the biggest lever** on daily energy: a cooling month's 3-print day is
-  ~<!-- BEGIN energy:daily-wh-3 -->1,675<!-- END energy:daily-wh-3 --> Wh against ~<!-- BEGIN energy:daily-wh-3-cool -->1,233<!-- END energy:daily-wh-3-cool --> Wh without the cooler.
+  ~<!-- BEGIN energy:daily-wh-3 -->1,635<!-- END energy:daily-wh-3 --> Wh against ~<!-- BEGIN energy:daily-wh-3-cool -->1,193<!-- END energy:daily-wh-3-cool --> Wh without the cooler.
 
 ---
 
@@ -155,13 +157,13 @@ pack** extend it? Two limits compete: **power** and **clean water**.
 
 ### 8.1 Power is not the limit (with sun)
 
-Every month makes more than a 3-print day draws — at least +<!-- BEGIN energy:worst-net-3 -->816<!-- END energy:worst-net-3 --> Wh/day (§7) — so with sun the battery does
+Every month makes more than a 3-print day draws — at least +<!-- BEGIN energy:worst-net-3 -->856<!-- END energy:worst-net-3 --> Wh/day (§7) — so with sun the battery does
 not run down over a deployment. The battery runs out *cloudy* days, and the pack count sets that reserve:
 
-| Battery | Usable | No-sun reserve (at ~<!-- BEGIN energy:daily-wh-3 -->1,675<!-- END energy:daily-wh-3 --> Wh/day) | With sun, 3 prints/day |
+| Battery | Usable | No-sun reserve (at ~<!-- BEGIN energy:daily-wh-3 -->1,635<!-- END energy:daily-wh-3 --> Wh/day) | With sun, 3 prints/day |
 |---|--:|--:|---|
 | **1 pack** (1×100 Ah) | <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh | ~<!-- BEGIN energy:reserve-1pack-day -->0.7<!-- END energy:reserve-1pack-day --> day | Indefinite (solar-positive) |
-| **2 packs** (2×100 Ah) | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh | ~<!-- BEGIN energy:reserve-2pack-day -->1.4<!-- END energy:reserve-2pack-day --> days | Indefinite (solar-positive) |
+| **2 packs** (2×100 Ah) | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh | ~<!-- BEGIN energy:reserve-2pack-day -->1.5<!-- END energy:reserve-2pack-day --> days | Indefinite (solar-positive) |
 
 So the **second pack does not lengthen the deployment** — it buys a **cloudy-day buffer**: about
 a day and a half without sun instead of two thirds of a day. On solar, one pack sustains even a 4-print day.
@@ -175,8 +177,8 @@ recycling ([Water System Report §3–4](water-system-report.md)), so:
 | Constraint | Capacity | Per print | Endurance |
 |---|--:|--:|---|
 | **Clean water (Blue, in)** | <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L (<!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal) | <!-- BEGIN fact:blue_per_print_l -->114<!-- END fact:blue_per_print_l --> L (<!-- BEGIN fact:blue_per_print_gal -->30<!-- END fact:blue_per_print_gal --> gal) | **~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints ≈ 5 days** @ 3/day |
-| Power, 2 packs + sun | — | ~<!-- BEGIN energy:per-print-wh -->523<!-- END energy:per-print-wh --> Wh | Indefinite |
-| Power, 2 packs, no sun | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh | ~<!-- BEGIN energy:per-print-wh -->523<!-- END energy:per-print-wh --> Wh | ~<!-- BEGIN energy:reserve-2pack-day -->1.4<!-- END energy:reserve-2pack-day --> days at 3/day |
+| Power, 2 packs + sun | — | ~<!-- BEGIN energy:per-print-wh -->510<!-- END energy:per-print-wh --> Wh | Indefinite |
+| Power, 2 packs, no sun | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh | ~<!-- BEGIN energy:per-print-wh -->510<!-- END energy:per-print-wh --> Wh | ~<!-- BEGIN energy:reserve-2pack-day -->1.5<!-- END energy:reserve-2pack-day --> days at 3/day |
 
 A disconnected deployment therefore runs **~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints (≈ 5 days at 3/day)** before it needs
 a **resupply run** — which is fundamentally a *water* event (refill Blue), not a charging
@@ -194,7 +196,7 @@ all, that — not power or fresh water — becomes the hard stop.
 
 - **The deployment length is set by clean water (~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints / ≈ 5 days), not power.**
 - **One vs two battery packs does not change that** — both run indefinitely on sun, every month. The
-  second pack doubles the cloudy-weather reserve (~<!-- BEGIN energy:reserve-2pack-day -->1.4<!-- END energy:reserve-2pack-day --> days vs ~<!-- BEGIN energy:reserve-1pack-day -->0.7<!-- END energy:reserve-1pack-day -->): a resilience
+  second pack doubles the cloudy-weather reserve (~<!-- BEGIN energy:reserve-2pack-day -->1.5<!-- END energy:reserve-2pack-day --> days vs ~<!-- BEGIN energy:reserve-1pack-day -->0.7<!-- END energy:reserve-1pack-day -->): a resilience
   upgrade, not an endurance one.
 
 ---

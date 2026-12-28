@@ -72,6 +72,7 @@ LEAD_OK, LEAD_CUT, LEAD_MAX, LEAD_SAVE = 40, 0.5, 80, 20    # leaders, sheet mm:
 TIP_REACH = 1.2                                       # sheet mm round a leader's tip in which something must be drawn
 EDGE, EDGE_SHARE, COVERED = 40, 0.015, 0.03             # a label across a part's edge: how far two colors must differ (of 255), the share of the label on the second · the share of a label something may cover
 PAPER, BOX_SHARE = 248, 0.01                                      # share of a white box that may stand on parts
+DPI = 150
 LINE_W, PART_SHARE, READS, FAINT = 1.6, 0.08, 4, 3.3          # a label on a part: mm, the widest thing that counts as a line · share of its box on parts · contrast it is set for · contrast that is a fault
 LEAD_CLEAR = 0.6                                      # sheet mm a leader keeps from other labels
 LINE_COST, LABEL_GAP = 6, 6                                 # mm of leader that crossing one drawn line is worth · mm between labels side by side
@@ -140,6 +141,7 @@ class Sheet:
         self.given = {}                                 # {(part, axis): hole positions a table or an ordinate on the sheet states}
         self.views = []
         self.gratings = []                              # (outline, axes) of every deck drawn with its bars: a label there cuts a slot in them
+        self.wiped = []                                 # colored marks that black and white turned into white patches
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
@@ -387,7 +389,8 @@ class Sheet:
             p = grey_closing(bare[e:y1 + 3 * s, a:x1 + 3 * s], size=(s, s, 1))[y0 - e:y1 - e, x0 - a:x1 - a]
             _, k, c = np.unique((p // 24).reshape(-1, 3), axis=0, return_inverse=True, return_counts=True)
             most = np.median(p.reshape(-1, 3)[k.ravel() == c.argmax()], axis=0)
-            if (off := (np.abs(p - most).max(axis=2) > EDGE).mean()) > EDGE_SHARE:
+            other, letters = np.abs(p - most).max(axis=2) > EDGE, len("".join(q.get_text().split()))
+            if (off := other.mean()) > EDGE_SHARE or (ink & other).sum() > ink.sum() / letters / 3:
                 cross.append((q, off))
         return cross, cover
 
@@ -408,11 +411,16 @@ class Sheet:
         c = to_rgb(color)
         return min(_contrast(c, g[k]), _contrast(c, g[-1 - k]))
 
+    def pale_mark(self, fc, ec, lw, zorder):
+        """Remembers a colored mark that has turned white with no outline: over a part it only wipes out the lines behind it."""
+        if zorder > 2 and np.ptp(to_rgb(fc)) > 0.05 and (not lw or to_rgba(ec)[3] == 0):
+            self.wiped.append(str(fc))
+
     def _black_and_white(self):
         """A shop drawing's own marks: colored outlines, lines and words in black, colored faces white; center lines and titles stay blue."""
         colored = lambda c: (q := to_rgba(c))[3] > 0 and max(q[:3]) - min(q[:3]) > 0.05 and not any(np.allclose(q[:3], to_rgb(b), atol=0.01) for b in (C_CL, TITLE))
         center = lambda c: np.allclose(to_rgb(c), to_rgb(C_CL), atol=0.01)
-        for ax in [self.ax] * self.MONO + [v.ax for v in self.views if v.mono]:
+        for ax in [self.ax] * self.MONO + [v.ax for v in self.views if v.mono and v.ax.figure]:
             for q in ax.findobj(lambda q: isinstance(q, (Text, Line2D, Patch))):
                 if not isinstance(q, Patch):
                     if colored(q.get_color()) or isinstance(q, Text) and center(q.get_color()):
@@ -423,6 +431,7 @@ class Sheet:
                 if colored(q.get_edgecolor()):
                     q.set_edgecolor(C_OUT)
                 if colored(q.get_facecolor()):
+                    self.pale_mark(q.get_facecolor(), q.get_edgecolor(), q.get_linewidth(), q.get_zorder())
                     q.set_facecolor("white")
 
     def finish(self):
@@ -555,6 +564,7 @@ class Sheet:
 
     def faults(self):
         """Labels that overlap each other, sit on the drawing without a white backing, leave the page or stand needlessly far from their feature."""
+        self.fig.set_dpi(DPI)                            # at the saved size: letters are a little wider there than on the screen
         self.fig.canvas.draw()
         R, ink = self.fig.canvas.get_renderer(), []
         page = self.fig.bbox
@@ -570,6 +580,7 @@ class Sheet:
                     ink.append(f"overlap: {name(texts[i])} | {name(texts[k])}")
         ink += self._crossed(R, texts, box, name)
         ink += [f"a longer dimension stands inside a shorter one: {a} inside {b}" for a, b in self.nested()]
+        ink += [f"a mark in {c} is a white patch without an outline here" for c in sorted(set(self.wiped))]
         ink += [f"bought part without its thread (threads.py): {q}" for q in sorted(self.bare)]
         ink += [f"long leader ({mm:.0f}mm, a clear spot stands {spot:.0f}mm away): {name}" for name, mm, spot in self.needless()]
         on = self._under()
@@ -612,7 +623,7 @@ class Sheet:
         bad = self.faults() if check else []
         if self.top - self.foot > self.h + 0.5:
             bad.append(f"sheet is {self.top - self.foot - self.h:.0f}mm taller than ANSI C")
-        self.fig.savefig(path, dpi=150, facecolor="white", bbox_inches=Bbox([[0, self.foot * MM], [self.w * MM, self.top * MM]]))
+        self.fig.savefig(path, dpi=DPI, facecolor="white", bbox_inches=Bbox([[0, self.foot * MM], [self.w * MM, self.top * MM]]))
         plt.close(self.fig)
         return bad
 
@@ -651,15 +662,24 @@ class View:
         return patch
 
     def poly(self, pts, fc="white", ec=C_OUT, lw=0.8, zorder=4, **k):
-        fc = fc if not self.mono or fc in ("none", C_OUT) else C_OUT if fc == WELD else "white"
+        fc = self._plain(fc, {"ec": ec, "lw": lw, "zorder": zorder})
         return self.add(Polygon(pts, closed=True, fc=fc, ec=ec, lw=lw, zorder=zorder, **k))
+
+    def _plain(self, fc, k):
+        """A mark's fill as this view draws it: in black and white a weld is solid black and any other color white."""
+        if not self.mono or fc in ("none", C_OUT):
+            return fc
+        if fc == WELD:
+            return C_OUT
+        self.s.pale_mark(fc, k["ec"], k["lw"], k["zorder"])
+        return "white"
 
     def rect(self, x, z, w, h, **k):
         return self.poly([(x, z), (x + w, z), (x + w, z + h), (x, z + h)], **k)
 
     def circle(self, x, z, r, **k):
         k = {"fill": False, "ec": C_OUT, "lw": 0.8, "zorder": 6} | k
-        return self.add(Circle((x, z), r, **k | ({"fc": "white"} if self.mono and k["fill"] and k.get("fc") != C_OUT else {})))
+        return self.add(Circle((x, z), r, **k | ({"fc": self._plain(k.get("fc"), k)} if k["fill"] else {})))
 
     def line(self, xs, zs, clip=True, **k):
         q, = self.ax.plot(xs, zs, **{"color": C_OUT, "lw": 0.7, "zorder": 7} | k)
@@ -972,7 +992,7 @@ def _hidden_line(items, look, win, k, past, depth):
                 sub[hit] = D[hit]
                 img[b0:b1 + 1, a0:a1 + 1][hit] = [*(rgb * (0.8 + 0.2 * abs(nm[t, n]))), 1]
     # a pixel's own depth, or its neighbors': an edge lies on the border between two faces
-    pad = np.pad(dist, 1, constant_values=np.inf)
+    pad = np.pad(dist, 1, mode="edge")
     far = np.max([pad[1 + i:nz + 1 + i, 1 + j:nx + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
     segs = []
     for body, _ in items:

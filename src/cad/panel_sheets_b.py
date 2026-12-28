@@ -276,7 +276,7 @@ def sheet12():
     v.lead(xf - 3, 222, G, 374, "STAND-OFF BAR + 6mm BRIDGE TAB\n(steel, welded to the stile; swings with the leaf)")
     v.lead(xf + 58, Y + 6, G, 300, "LIFT-AND-TURN HANDLE\n(interior face — egress)")
     v.lead(32, Y - 8.6, G, 180, "18 × 52mm VERTICAL SLOT (ply + flange +\ndoubler): released, the cam turns UP into\nit and the leaf swings clear")
-    v.lead(20, 176.6, L, 312, "EPDM cut seal, 12mm bulb\nclosed to the 6mm gap", ha="right", color=D.SEAL)
+    v.lead(20, 176.6, L, 312, "EPDM cut seal,\n12mm bulb closed\nto the 6mm gap", ha="right", color=D.SEAL)
     e = s.view(272, 90, 64, 66, 0.5, 78, z - 56, "FROM THE INTERIOR (1:2)", look="left")
     e.see(["bn-ply", "bn-in", "lf-stile", "la-"], fasteners=False)
     e.hidden("la-cam", "bn-strike")

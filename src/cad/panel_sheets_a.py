@@ -91,7 +91,7 @@ def sheet1():
     v.lead(t.HP_FAR_BOX_YD0 + 30, 1115, L, 218, f"FIXED FAR BOX (Yd{fmt_num(t.HP_FAR_BOX_YD0)}–{W})\nbolted to the door frame —\ndoes NOT swing", ha="right", color="#7A4A10")
     v.lead(FAR - 6, 740, L, 172, "OPENS INWARD ONLY\n(swings into the container;\na frame stop takes the\noutward direction — Sheet 12)", ha="right", color="#1B3A80")
     v.lead(CY + 140, t.LT_CAGE_TOP - 20, L, 368, "SKF 6215  UPPER BEARING\n(on the cage's top beam)", ha="right")
-    v.lead(CY + 330, t.LT_CAGE_BOT + 20, L, 100, "SKF 6215  LOWER BEARING\n(on the cage's bottom beam)", ha="right")
+    v.lead(CY + 400, t.LT_CAGE_BOT + 20, L, 100, "SKF 6215  LOWER BEARING\n(on the cage's bottom beam)", ha="right")
     v.lead(*v.at("dr-handle", 0.5, 0.2), L, 136, "DRUM PULL HANDLE (McMaster 1871A65)\n(interior face — hidden; bolted to\nthe cap-to-cap stile, Light-Trap Sheet 11)", ha="right")
     # right column
     G = 452

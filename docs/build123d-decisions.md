@@ -162,7 +162,7 @@ Each has a before/after picture; the path is under *Details*.
 | 125 | On all four totes the dip tube can't be fitted as drawn: a Ø21.3mm pipe through a ½in threaded hole of about Ø18.4mm. Nothing else is shown holding it | Tap the bushing's hole from below as well, and screw the dip tube up into it with a ½in adapter | approved for the bottom totes, why can't the top topes be the same? "125, why can't the top totes be the same? approved for the pipes inside the tote, bottom and top approved if they both run under the ibc frame" (2026-12-27) |
 | 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | yes to all three: "1-4 yes" (2026-12-27), and "126 - approved" |
 | 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob | yes: "1-4 yes" (2026-12-27) |
-| 128 | Pipe lines with every connector drawn: of 25 lines only 2 can be made as drawn, and no listed part joins a hose to a pump | Approve one sample line first, P-03 to the X4 port: a swivel elbow and a hose at the pump, then one straight pipe. The other lines follow the same way | "128 - proposal approved" (2026-12-27). Built once the elbow's sizes are confirmed. **All 25 lines are now routed on paper (2026-12-28): questions 128a, 128b, 128c** |
+| 128 | Pipe lines with every connector drawn: of 25 lines only 2 can be made as drawn, and no listed part joins a hose to a pump | Approve one sample line first, P-03 to the X4 port: a swivel elbow and a hose at the pump, then one straight pipe. The other lines follow the same way | "128 - proposal approved" (2026-12-27). Built once the elbow's sizes are confirmed. **All 25 lines are now routed on paper (2026-12-28): questions 128a and 128c; 128b withdrawn** |
 | 129 | The end panels of the tray climb 2.5mm onto the lap, so 2.35mm of water stays behind each join after every wash | The joins as weirs: the end panels' gutter 3mm higher and the middle panel's floor 3mm lower. The beam and the pickup stay where they are | "go with both recoemndations". **Built 2026-12-27** |
 | 130 | The spray jets: the jet on the parts list is not the jet drawn. Turned down it leaves 35mm dry between jets, and 40 of them get about 2.5 PSI where the maker asks for 15 | Same 40 places, another jet: the half-circle black Mini-Jet, DripWorks MSBL180. Wet all along the bar, about 9 PSI | Go with the recommendation |
 | 131 | Right walkway, inner beam, both ends: the screw that locks the beam to its wall cleat and the screw of a grating clip stand 3mm apart, so their holes cut into each other | Move the lock screw from 27mm to 45mm from the wall | "approved" (2026-12-27). Built |
@@ -2369,22 +2369,24 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 #### All the lines, routed with every connector (2026-12-28, on paper)
 
 - **Result:** all 25 lines can be put together. Every leg has room for its connectors. Nothing is built.
+- **Corrected 2026-12-28:** the first version of these routes was checked against the container, but not against each other. Four new lines touched one another. All four are rerouted, and the routes, counts, cost and pictures here are the second version.
 - **The idea:** a hose at every pump, tank and tote cap, straight pipe for the long runs. The hose takes up the side steps that were too short for two elbows.
 - **The same few parts everywhere:**
 
 | Part | Used for | Number | Price each | Sheet |
 |---|---|---|---|---|
-| Hose, ⅝in bore, steel wire inside, [Trident 163](https://tridentmarine.com/wp-content/uploads/2014/04/163-Specifications-Sheet.pdf) | all 25 hoses | 36ft | [$2.64 a foot](https://www.fisheriessupply.com/trident-marine-series-163-clear-wire-reinforced-pvc-hose-fda-approved) | opened: 22.6mm outside, least bend 33mm, vacuum 12.8 PSI, 77 PSI, drinking water |
-| Swivel elbow, [Shurflo 244-3366](https://www.pentair.com/en-us/commercial-filtration/products/replacement-parts-and-accessories/elbow-fittings.244-3366.html) | pump ports, tank ACC-01, tote caps, valve 3W-DV-01 | 21 | $5.35 (from a search) | **no sizes found** |
+| Hose, ⅝in bore, steel wire inside, [Trident 163](https://tridentmarine.com/wp-content/uploads/2014/04/163-Specifications-Sheet.pdf) | all 25 hoses | 54ft | [$2.64 a foot](https://www.fisheriessupply.com/trident-marine-series-163-clear-wire-reinforced-pvc-hose-fda-approved) | opened: 22.6mm outside, least bend 33mm, vacuum 12.8 PSI, 77 PSI, drinking water |
+| Swivel elbow, [Shurflo 244-3366](https://www.pentair.com/en-us/commercial-filtration/products/replacement-parts-and-accessories/elbow-fittings.244-3366.html) | pump ports, tank ACC-01, valve 3W-DV-01 | 13 | [$5.35](https://www.fisheriessupply.com/shurflo-pump-fittings-adapters/244-3366) | **no sizes found**, see below |
+| Threaded elbow, [Spears 412-005](https://maxx-supply.com/elbow-90-degree-street-mpt-x-fpt-pvc-schedule-40-1-2-412-005/) | tote caps | 8 | $0.87 | [sizes opened](https://www.spearsmfg.com/super_sourcebook/SSB-1%20Part%202%20Technical%20Information%20Catalog/003%20PVC%20White%20Schedule%2040%20Fittings,%20Unions,%20Saddles.pdf) |
 | `ibc-flex-barb-m`, on the list | valves, and pipe ends with a female adapter | 34 | $1.63 | on file |
 | `ibc-flex-barb-f`, on the list | the elbows, taps and ACC-02 | 16 | $4.83 | on file |
 | `pump-flex-clamp`, on the list | every hose end | 50 | $17.98 for 10 | none |
 
-- **This changes the approved sample:** ⅝in hose in place of ½in. The listed barbs are made for it, and ½in barbs narrow the pipe to 8 to 9.5mm. The pump's elbow is the threaded one (244-3366), so the same elbow also serves the caps. The Banjo barb is not needed.
+- **This changes the approved sample:** ⅝in hose in place of ½in. The listed barbs are made for it, and ½in barbs narrow the pipe to 8 to 9.5mm. The pump's elbow is the threaded one (244-3366). The Banjo barb is not needed.
 - **Parts list:**
-    - `elbow-half`: 139 → 69. `pvc-adapter-half`: 51 → 34. `pvc-female-adapter-half`: 4 → 20.
+    - `elbow-half`: 139 → 61. `pvc-adapter-half`: 51 → 33. `pvc-female-adapter-half`: 4 → 19.
     - Off the list: `braided-hose`, `pump-flex-barb`, `ibc-flex-clamp`.
-- **Cost:** about $522 in place of $315, so **+$207**. The $315 list could not build the lines. The gauge below adds about $40.
+- **Cost:** about $526 in place of $315, so **+$211**, before shipping. The $315 list could not build the lines. The gauge below adds about $40.
 - **Pumps and filters come off without cutting:** checked for all five pumps and tank ACC-01: each elbow's nut backs off 15mm and touches nothing. The three filters come off as one piece, after two hose clamps.
 
 **What happens to 121 to 125**
@@ -2394,21 +2396,45 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 | 121 A, B, C | gone: a hose takes the step at P-03 and at X1; the riser at 3W-DV-01 goes straight up |
 | 121 D | as proposed then: one 45° and one 90° elbow. Check valve CV-3 moves into the level pipe before it |
 | 122 A to D | gone: hoses at filter F1, F3 and tap SV-01, and one in DV-02's waste line |
-| 123 | gone at the caps, 3W-DV-01, ACC-01 and F3: the swivel elbow or a barb screws straight in |
+| 123 | gone at the caps, 3W-DV-01, ACC-01 and F3: an elbow or a barb screws straight in |
 | 124 A | not touched by this: the four pipes at the right walkway still need the change proposed there |
 | 124 B, C | B gone: the pipes below BV-12 and BV-13 meet 41mm lower. C: clips are placed when it is built |
 | 125, upper totes | **yes, they can run under the cage rail**, see below |
 
 **The upper totes under the cage rail**
 
-- **Fits, but tightly:** there is 28mm between the cage rail and the top of our frame. The pipe has 2.7mm above it and 4.0mm below. The elbows over the frame have 0.9mm.
-- **Risk:** a full tote presses its rubber mat down, and cages vary by a few mm. The rail can then rest on the pipe.
-- **Recommended:** make our frame's top rails 5mm lower, and the pipes 2mm lower. Then the pipe has about 4.7mm above it and the elbows about 4mm below. It changes signed-off sheets of the IBC frame. I have not checked it against those sheets yet.
-- **Or:** keep the frame, and measure the gap when the totes arrive.
+- **One hose per line**, from the cap to a barb in the corridor. No glued pipe or elbow sits over a tote.
+- **Fits:** there is 28mm between the cage rail and the top of our frame. The hose is 22.6mm, so it has 2.4mm above and 2.7mm below.
+- **Risk:** a full tote presses its rubber pads down, and cages vary by a few mm. The rail can then touch the hose. The hose gives a little where a pipe and its elbows would not, but it could rub there on the road. Measure the gap when the totes arrive, and look at the hose after the first move.
+
+**How the tote lines go in and come out**
+
+| | Upper totes (IBC-1, IBC-2) | Lower totes (IBC-3, IBC-4) |
+|---|---|---|
+| On the ground | Cap, dip tube, elbows and both hoses go on. Thread the hose ends under the cage rail, fold them back over it and tie them on top of the cage | the same |
+| In the container | Lift the tote in, then cut the ties and drop the hose ends into the corridor | the same, before the upper tote goes on |
+| In the corridor | Push each hose on its barb and tighten the clamp. The barbs are about 2m up, 35 to 250mm in from the corridor mouth | IBC-3: the same, about 1m up. IBC-4: its barbs are behind the rear panel, so reach them from on top of the tote, before the upper tote goes on |
+| To take it out | Undo two clamps, tie the ends up again, and the tote comes out with its hoses. **Nothing is cut** | The upper tote comes off first, as today. Then undo two clamps, IBC-4's from above |
+
+- **Headroom:** the ceiling is 55mm above the cage, and the folded hose takes 23mm. So the tote can be lifted at most about 30mm while it slides in, against 55mm today. The straps along the ceiling take some of that too.
+- **Cost of this:** about $40, already in the total: longer hose, and barbs in the corridor in place of glued elbows.
+- **Text that changes when it is built:**
+    - Construction report, steps 1.2, 1.3, 1.6 and 1.7: "plumb its top cap out to the corridor face" becomes the ground work above. Step 1.4: it joins the hoses to the barbs. The order of the steps stays.
+    - IBC Stacking report §3.8: Phase 4 gets the tied hose ends; "Swapping a tote later" gets the clamps in place of "unplumb it".
+    - Operating manual, the line "To swap a tote": the same clamps.
+    - Plumbing report: the tote caps, IBC-3 and IBC-4 draws and the Blue valve station.
+
+**128b, our frame's top rails 5mm lower: withdrawn**
+
+- **Why:** it was meant for a glued pipe and its elbows. The hose fits without it.
+- **What it would move:** four uprights 5mm shorter, the four top rails and their welds 5mm lower. The boards, brackets, plates, bolts, retaining bars and screws stay. The rails tie the uprights together and carry none of the totes' weight, so strength is not the problem.
+- **Clearance afterwards:** 33mm between the rails, about 5mm above and below the hose. X1's hose would have 33mm in place of 38mm over the rear panel. The clash check and the joint check find nothing new.
+- **Sheets it would change, 13:** IBC stacking 1, 2, 3 and 5; panel layout and panel spine views A and B; container fabrication sheet 1 and both overview sheets (`assembly-overview`, `assembly-overview-fp`); water system 2; walkway sections 4; electrical 4. It also changes the cut list. I did not redraw the hinged panel, drum, disc, spray bar and mini sets.
+- **Keep it in reserve** if the totes' cages turn out lower than drawn.
 
 **What else moves**
 
-- Valves: BV-01 52mm toward the film and 36mm up; BV-02 46mm down; BV-07 14mm up; BV-03 back against its board. Their pockets in the boards move with them.
+- Valves: BV-01 52mm toward the film and 36mm up; BV-02 46mm down; BV-07 14mm up; BV-03 back against its board; BV-14 15mm down; BV-13 4mm toward the film. Their pockets in the boards move with them.
 - Holes and notches: a notch in the pumps' board for P-03's hose (as in the sample, about 3mm larger), and X3's hole in the rear panel from Ø27 to Ø36.
 - No pipe or hose comes nearer the film than one does today. The nearest is an existing pipe, 5.7mm.
 
@@ -2417,11 +2443,14 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 - A 2in gauge, 0 to 60 PSI, on the pipe up to F-01, 1.65m above the floor, facing the walkway. For example [this one, $38.69](https://www.zoro.com/i/G408572885/) (from a search).
 - It clears the light cone, the film and everything else. The manual gets the two lines proposed under P-04 below: change the sediment filter at 12 PSI, and close BV-06 if water stands past the near walkway.
 
-**Checked:** every new connector and hose as a solid against the whole container, and against the film in its 39 end positions. Bends are 64mm or more; the hose allows 33mm.
+**Checked:** every new connector and hose as a solid against the whole container, against every other new line, and against the film in its 39 end positions. The tightest bend is 38mm, on IBC-3's draw; the hose allows 33mm. The smallest gap is 0.4mm, between P-04's outlet barb and the pump's body.
 
 **Not proven**
 
-- The swivel elbow's sizes. I took a nut Ø32 × 16mm and 13mm from port to center. If it has wings, they may be wider.
+- The swivel elbow's sizes. Five sellers' pages and the maker's give none.
+    - The routes are drawn with a nut Ø32 × 16mm, and 13mm from port to center. They still fit with a nut up to Ø38mm. At Ø44mm it touches a pipe at P-03 and at P-05.
+    - **Alternative with a sheet:** [Spears 408-005](https://maxx-supply.com/408-005-1-2-fpt-x-fpt-90-degree-elbow-pvc-sch-40/), $0.72, female thread at both ends. It fits every pump and ACC-01 in the same space. But it has a taper thread and the pump's is straight, so it seals on tape alone, not on a washer. It must be screwed on with the pump off its board. Use it only if one passes a water test. 3W-DV-01's two elbows have not been tried with another make.
+    - The simplest answer is to buy one 244-3366 and measure it.
 - The barb's thread and hex lengths where the maker's sheet leaves them out.
 - Hose clips, and the lines not in the table: TAP-01, the spray riser, and ACC-02 to BV-05.
 
@@ -2436,8 +2465,8 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 
 **Questions**
 
-- **128a:** OK to build all the lines this way, once the elbow's sizes are known?
-- **128b:** OK to lower our frame's top rails by 5mm for the upper totes' pipes, if it passes the frame's checks?
+- **128a:** OK to build all the lines this way, once one swivel elbow has been measured?
+- **128b:** withdrawn, nothing to answer.
 - **128c:** OK to add the gauge before F-01 and the two lines in the manual?
 
 #### P-04 against the new jets (worked out 2026-12-27, not measured)

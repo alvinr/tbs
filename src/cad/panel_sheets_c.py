@@ -9,7 +9,7 @@ import panel_notes as N
 import spray_tray_def as TRAY
 import tbs_constants as t
 import walkway_def as WK
-from panel_draw import (C_CL, C_DIM, C_OUT, WELD, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, r1, swung)
+from panel_draw import (C_CL, C_DIM, C_OUT, WELD, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, r1, row, swung)
 from part import beside
 
 R, W, H, ZT, ZC, ZS = D.R, t.C_WID, t.C_HGT, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE
@@ -218,6 +218,11 @@ def sheet17():
     for key in ("lf-beam-near-top", "lf-stile", "lf-jamb-near", "pe-top"):
         v.turned_part(key, deg, t.LT_STAY_Z[1], zorder=4)
     v.line([wall[1] - 40, eye[1] + 40], [wall[0], eye[0]], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=12)
+    for a, b in ((wall[::-1], eye[::-1]), (eye[::-1], wall[::-1])):
+        n = math.dist(a, b)
+        u = ((b[0] - a[0]) / n, (b[1] - a[1]) / n)
+        along = lambda d: (a[0] + u[0] * d, a[1] + u[1] * d)
+        v.thread(along((n - t.LT_STAY_TURN_L) / 2 - 0.5), along(D.STAY_JAW + 0.5), D.STAY_ROD)
     at = lambda px, yd: swung(px, yd, deg)[::-1]
     v.lead(*at(R - 1.5, t.LT_STAY_PANEL_YD + 90), 98, y0 + 100, "near bay beam\n(2×2 RHS, top + bottom)", ha="right")
     v.lead(eye[1] - 6, eye[0] + 8, 98, y0 + 66, "panel EYE, jaw pinned to it\n(Sheet 18 Detail B)", ha="right")
@@ -252,8 +257,8 @@ def sheet17():
     c.line([0, 0], [0, H], lw=2.2)
     s.text(x2 + 153, y1 + 80, "door-end\nframe X0", color=C_DIM, fs=6)
     ax_, hw = t.LT_STAY_ANCHOR_X, t.LT_STAY_PLATE_HW
-    c.dv(x2 + 58, 0, t.LT_STAY_ANCHOR_Z[1], fmt_mm(t.LT_STAY_ANCHOR_Z[1]), ref=ax_ - hw, right=True, lbl_bg=True)
-    c.dv(x2 + 70, 0, t.LT_STAY_ANCHOR_Z[0], fmt_mm(t.LT_STAY_ANCHOR_Z[0]), ref=ax_ - hw, right=True, lbl_bg=True)
+    c.dv(x2 + 71, 0, t.LT_STAY_ANCHOR_Z[1], fmt_mm(t.LT_STAY_ANCHOR_Z[1]), ref=ax_ - hw, right=True, lbl_bg=True)
+    c.dv(x2 + 58, 0, t.LT_STAY_ANCHOR_Z[0], fmt_mm(t.LT_STAY_ANCHOR_Z[0]), ref=ax_ - hw, right=True, lbl_bg=True)
     c.dh(ax_, 0, y1 - 5, f"X{ax_} plate CL", ref=t.LT_STAY_ANCHOR_Z[0], above=False)
     c.dh(ep0, ax_ + hw, y1 + 100, f"{fmt_mm(t.LT_STAY_EP_CLR)} clear", ref=t.LT_STAY_ANCHOR_Z[1], lbl_bg=True)
     s.notes(N.sheet17())
@@ -262,6 +267,7 @@ def sheet17():
 
 def sheet18():
     s = Sheet(18, "PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · ROOF BRACKET · PANEL EYE · NEAR-WALL ANCHOR · STAY EYE", "DETAILS A, B, C, F 1:2 · D, E 1:1.25")
+    s.MONO = True
     k, y = 1 / 2, 318
     # A, the floor mount plate
     s.title(112, 416, "DETAIL A — PIVOT FLOOR MOUNT PLATE (plan)")
@@ -432,8 +438,8 @@ def sheet18():
     n.dv(507, PY + a0, PY, whole(-a0), ref=PX, right=True)
     n.dv(507, PY, PY + a1, whole(a1), ref=PX + 19, right=True, perpendicular=False)
     n.dv(519, y0, y1, whole(y1 - y0), ref=PX + wr, right=True)
-    n.dv(425, PY, y1, whole(y1 - PY), ref=PX - wr, right=False)
-    n.dv(416, PY, t.PIVOT_ROOF_EAR_YD0, f"{whole(t.PIVOT_ROOF_EAR_YD0 - PY)} nom", ref=PX - wr, right=False)
+    n.dv(416, PY, y1, whole(y1 - PY), ref=PX - wr, right=False)
+    n.dv(425, PY, t.PIVOT_ROOF_EAR_YD0, f"{whole(t.PIVOT_ROOF_EAR_YD0 - PY)} nom", ref=PX - wr, right=False)
     n.lead(PX + 5, PY + a0 - 5, 484, y + 6, f"3× {fmt_dia(t.PIVOT_PLATE_HOLE_D)} THRU (M12)")
     s.notes(N.sheet18(), fs=6)
     return s
@@ -441,6 +447,7 @@ def sheet18():
 
 def sheet19():
     s = Sheet(19, "FIXED DOOR FRAME — CUT LIST + DRILLING", "ELEVATION 1:12 · PLAN SECTION 1:2 · SECTIONS 1:1.4")
+    s.MONO = True
     k, x, y0 = 1 / 12, 104, 176
     Y0, Y1, P0, P1, zb = t.DOOR_FRAME_YD0, t.DOOR_FRAME_YD1, t.HEADER_PLATE_Z0, t.HEADER_PLATE_Z1, t.HEADER_PLATE_BOLT_Z
     FW, OH = t.DOOR_FRAME_FACE, t.DOOR_OPENING_H
@@ -450,18 +457,18 @@ def sheet19():
     v.see(["df-"], fasteners=False, zorder=3)
     for yb in t.HEADER_PLATE_BOLT_YDS:
         v.circle(yb, zb, 20, fill=True, fc="white", lw=1.0, zorder=7)
-    v.circle(t.DOOR_TIE_YD, t.DOOR_TIE_Z, 14, fill=True, fc=C_CL, lw=0.9, zorder=7)
+    v.circle(t.DOOR_TIE_YD, t.DOOR_TIE_Z, 14, fill=True, fc=C_OUT, lw=0.9, zorder=7)
     lo, hi = K.bounds(s.by["bn-out"].solid)
     v.rect(lo[1], lo[2], D.FY - lo[1], hi[2] - lo[2], fc="none", ec=C_DIM, lw=0.8, ls=(0, (5, 3)), zorder=8)
     for i in range(2):
         a, b = K.bounds(s.by[f"bn-tab-{i}"].solid)
-        v.rect(a[1], a[2], 2 * (b[1] - a[1]), b[2] - a[2], fc=C_CL, lw=0.7, zorder=8)
+        v.rect(a[1], a[2], 2 * (b[1] - a[1]), b[2] - a[2], fc=C_OUT, lw=0.7, zorder=8)
     for yb in t.DOOR_SILL_SCREW_YDS:
         v.line([yb, yb], [FW, FW - t.DOOR_SILL_SCREW_L], color=C_OUT, lw=1.8, zorder=7)
-        v.rect(yb - 14, FW, 28, 14, fc="#3A3A42", lw=0.5, zorder=8)
+        v.rect(yb - 14, FW, 28, 14, fc=C_OUT, lw=0.5, zorder=8)
     for zc in t.HP_BOX_BOLT_ZS:
         for by in (t.HP_BOX_BOLT_YD, W - t.HP_BOX_BOLT_YD):
-            v.rect(by - 15, zc - 15, 30, 30, fc="#D9C27A", lw=0.8, zorder=7)
+            v.rect(by - 15, zc - 15, 30, 30, fc=C_OUT, lw=0.8, zorder=7)
         v.line([-30, t.HP_BOX_BOLT_YD - 15], [zc, zc], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), clip=False)
         s.text(x - 3, y0 + (zc + 50) * k + 1.2, f"Z{zc}", fs=6, color=C_DIM, ha="right")
     ys = t.HEADER_PLATE_BOLT_YDS
@@ -478,18 +485,24 @@ def sheet19():
     v.text(Y0 + FW + 45, v.Z(y0 + 19), f"{fmt_stock(FW)} FACE", fs=6.4, color=C_DIM, ha="left")
     v.dv(84, 0, OH, f"{fmt_mm(OH)} DOORWAY (assumed — measure)", ref=0, right=False)
     G = x + 206
-    v.dv(G, FW, P0, f"{r1(t.DOOR_FRAME_STILE_L)} STILE (cut)", ref=Y1, right=True)
-    v.dv(G + 9, 0, P1, f"{fmt_mm(P1)} OVERALL", ref=Y1, right=True)
+    v.dv(G + 9, FW, P0, f"{r1(t.DOOR_FRAME_STILE_L)} STILE (cut)", ref=Y1, right=True)
+    v.dv(G + 18, 0, P1, f"{fmt_mm(P1)} OVERALL", ref=Y1, right=True)
     z0, z1 = t.DOOR_TAB_ZS
-    v.dv(G + 18, 0, z0, fmt_mm(z0), ref=20, right=True)
-    v.dv(G + 18, z0, z1, f"{fmt_mm(z1 - z0)} TABS", ref=20, right=True)
+    v.dv(G, P0, zb, whole(zb - P0), ref=ys[-1], right=True)
+    bz, by = t.HP_BOX_BOLT_ZS, W - t.HP_BOX_BOLT_YD
+    for p, q_, txt in ((0, bz[0], fmt_mm(bz[0])), (bz[0], bz[3], row(bz[:4])), (bz[3], bz[4], fmt_mm(bz[4] - bz[3]))):
+        v.dv(x + (2200 + 20) * k, p, q_, txt, ref=by, right=False)
+    v.dh(by, Y1, y0 + (bz[0] - 110 + 50) * k, fmt_in(Y1 - by), ref=bz[0], above=False, shift=7)
+    v.dh(Y0, t.DOOR_TIE_YD, y0 + (2190 + 50) * k, fmt_mm(t.DOOR_TIE_YD - Y0), ref=t.DOOR_TIE_Z, above=False, shift=3)
+    v.dv(G, 0, z0, fmt_mm(z0), ref=20, right=True)
+    v.dv(G, z0, z1, f"{fmt_mm(z1 - z0)} TABS", ref=20, right=True)
     q = lambda yd, z, px, z1_, txt, **c: v.lead(yd, z, x + px, y0 + (z1_ + 50) * k, txt, **c)
     q(ys[3], zb - 20, 70, 2110, f"HEADER PLATE ¼ × 4in flat bar, Z{r1(P0)[:-2]}–{fmt_num(P1)}\n8× {fmt_dia(t.LT_FRAME_ANCHOR_D + 1)} THRU at Z{zb} — M10×50 into the\ncontainer's door header (Sheet 12 Detail B)")
     q(t.DOOR_TIE_YD + 10, t.DOOR_TIE_Z - 8, 24, 1920 + 60, f"1× Ø11 THRU the plate at Yd{t.DOOR_TIE_YD}, Z{t.DOOR_TIE_Z}:\nTIE BOLT into the box")
     q(12, z1 - 10, 24, 1760, "2× ¼in WALL TABS at the cam latches, on the fixed left box\n(edge-on; section at right)")
     q(t.HP_BOX_BOLT_YD + 15, t.HP_BOX_BOLT_ZS[2], 24, 1480, "10× Ø9 THRU — M8 BOX BOLTS, 5 per stile\n(left → fixed left box, right → fixed far box; Sheet 8)")
     v.lead(W - 30, 2370, G + 2, y0 + 236, "container DOOR HEADER,\nCORNER POSTS + CASTINGS\n(assumed)", color=C_DIM)
-    s.text(x + 98, y0 - 22, "○ Ø11 header bolt   ■ Ø9 box bolt   ▬ #14 sill screw   ● tie bolt + tabs (blue)", fs=6.4, color=C_DIM, ha="center")
+    s.text(x + 98, y0 - 22, "○ Ø11 header bolt   ■ Ø9 box bolt   ▬ #14 sill screw   ● tie bolt   ▮ wall tabs", fs=6.4, color=C_DIM, ha="center")
     # the wall tab
     X, y, k = 380, 268, 1 / 2
     s.title(X + 70, y + 148, "PLAN SECTION AT A WALL TAB (near side, at a cam latch)")
@@ -518,7 +531,7 @@ def sheet19():
     s.text(X + 24, y + 60, "near side, from the room; the far one mirrors it", fs=6, ha="center", color=C_DIM)
     c = s.view(X, y, 50, 30, k, -8, 2240, look="left")
     c.see(["ctx-cast-near", "ctx-wall", "df-plate", "bn-", "se-cast-near"], skip=("ctx-wall-far", "bn-tie", "bn-tab", "bn-back"), fasteners=False)
-    c.rect(t.HP_CAST_YD, zc, yn - t.HP_CAST_YD, 100, fc="#151515", ec="none", zorder=8)
+    c.rect(t.HP_CAST_YD, zc, yn - t.HP_CAST_YD, 100, fc=C_OUT, ec="none", zorder=8)
     c.circle(ys[0], zb, t.LT_FRAME_ANCHOR_HEAD_S / 2, fill=True, fc="#3A3A42", lw=0.6, zorder=9)
     c.dh(Y0, yn, y - 5, f"{fmt_mm(t.HEADER_PLATE_NOTCH)} NOTCH", ref=zc, above=False)
     c.lead(50, 2330, 10, y + 48, f"container CORNER CASTING (nominal: Z{zf},\n{fmt_mm(t.HP_CAST_YD)} in from the wall): MEASURE", color="#C02020", fs=6)
@@ -563,6 +576,7 @@ def sheet19():
 
 def sheet20():
     s = Sheet(20, "CORNER-ZONE SKINS — HDPE BOTH FACES · FLOATING EDGES IN BONDED U-CHANNEL · VERTICAL Al RIB", "ELEVATIONS 1:11 · SECTION 1:1.6 · DETAIL 2.5:1 · FITTING 1:22")
+    s.MONO = True
     k, y0 = 1 / 11, 170
     corners = (("NEAR", t.PANEL_CUT_YD, YJ + R, t.PANEL_FAN_BAND_Z, 66), ("FAR", t.HP_JAMB_YD_R, PY, ZS, 186))
     for (nm, a, b, zb, x), (_, by0, by1, z0, z1) in zip(corners, t.HP_CORNER_BAYS):
@@ -573,9 +587,9 @@ def sheet20():
         v.see(["lf-", f"sk-{n}-ext", f"uc-{n}-ext", "fb-ply", "Rib rivet"], fasteners=False)
         yc = (by0 + by1) / 2
         lo, hi = K.bounds(s.by[f"rib-{n}-ext"].solid)
-        v.rect(lo[1], lo[2], hi[1] - lo[1], hi[2] - lo[2], fc="none", ec="white", lw=1.0, ls=(0, (4, 2)), zorder=8)
+        v.rect(lo[1], lo[2], hi[1] - lo[1], hi[2] - lo[2], fc="none", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=8)
         lo, hi = K.bounds(s.by[f"sk-{n}-ext"].solid)
-        v.rect(lo[1], lo[2], hi[1] - lo[1], hi[2] - lo[2], fc="none", ec="#2E86C1", lw=1.2, ls=(0, (5, 2)), zorder=8)
+        v.rect(lo[1], lo[2], hi[1] - lo[1], hi[2] - lo[2], fc="none", ec=C_OUT, lw=0.9, ls=(0, (10, 3)), zorder=8)
         yr = yc + D.RIB_RIVET
         for z in D.rib_zs(z0, z1):
             if z == D.rib_datum(z0, z1):
@@ -583,17 +597,22 @@ def sheet20():
             else:
                 v.rect(yr - 5, z - 14, 10, 28, fc="white", lw=0.8, zorder=9)
         v.dh(b, a, y0 + 196, f"{fmt_mm(round(b - a))} (frame)", ref=ZT)
-        v.dv(x + w + 7, zb, ZT, f"{fmt_mm(ZT - zb)} (frame)", ref=a, right=True)
+        v.dv(x + w + 14, zb, ZT, f"{fmt_mm(ZT - zb)} (frame)", ref=a, right=True)
+        zs, datum = D.rib_zs(z0, z1), D.rib_datum(z0, z1)
+        v.dv(x + w + 5, lo[2], datum, f"{r1(datum - lo[2])} (skin to datum)", ref=yr, right=True)
+        for p, q, txt in ((z0, zs[0], r1(zs[0] - z0)), (zs[0], zs[-1], row(zs))):
+            v.dv(x - 5, p, q, txt, ref=yr, right=False)
+        v.dh(hi[1], yr, y0 + 189, r1(hi[1] - yr), ref=(hi[2], zs[-1]))
         rib = z1 - t.HP_RIB_TOP_GAP
-        v.dv(x - 6, z0, rib, f"{round(rib - z0)}mm RIB", ref=yc, right=False)
+        v.dv(x - 14, z0, rib, f"{round(rib - z0)}mm RIB", ref=yc, right=False)
         mid = (a + b) / 2
         if nm == "NEAR":
             v.dh(mid, a, y0 + (zb - 235 - ZS + 14) * k, f"{fmt_mm(round(mid - a))}\nto rib CL", ref=(z0, zb), above=False, lbl_bg=True)
             v.text(t.FAN_B_BAND_YC, 515, "18mm PLY\nFAN-B BAND\n(Sheet 11)", ha="center", fs=6.4, bg=True)
         else:
             v.dh(b, mid, y0 - 5, f"{r1(b - mid)} to rib CL", ref=(ZS, z0), above=False)
-            v.lead(hi[1] - 1, 1500, 160, y0 + 150, "skin edge\n(blue)", color="#2E86C1", ha="right")
-            v.lead(yc + 14, 700, 160, y0 + 60, "Al rib behind\n(white dashed),\nstanding on the\nbottom beam;\nround hole at\nthe datum rivet,\nslots elsewhere", ha="right")
+            v.lead(hi[1] - 1, 1500, 160, y0 + 150, "skin edge\n(long dashes)", ha="right")
+            v.lead(yc + 14, 700, 160, y0 + 60, "Al rib behind\n(short dashes),\nstanding on the\nbottom beam;\nround hole at\nthe datum rivet,\nslots elsewhere", ha="right")
     _, by0, by1, z0, z1 = t.HP_CORNER_BAYS[1]
     keys = ["lf-jamb-far", "sk-far", "uc-far", "ft-far", "rib-far"]
     z = D.rib_datum(z0, z1)
@@ -602,6 +621,8 @@ def sheet20():
     s.text(X + 110, y + 76, "far corner, from the center-zone jamb to the rib · exterior at the top", fs=6.4, ha="center", color=C_DIM)
     c = s.view(X, y, 220, 48, k, t.HP_JAMB_YD_R - 6, 64, look="aside")
     c.cut(z, keys)
+    e0 = K.bounds(s.by["rib-far-ext"].solid)[0][1]
+    c.dh(e0, (by0 + by1) / 2 + D.RIB_RIVET, y + 52, r1((by0 + by1) / 2 + D.RIB_RIVET - e0), ref=-2)
     c.lead(t.HP_JAMB_YD_R + 14, 1.5, 294, y + 60, "2×2×0.120in RHS\nframe (stile /\njamb / rail)", ha="right")
     c.lead(1850, -4, X + 90, y + 62, "1/8in HDPE skin (both faces) — held by the channels, felt on their outer legs")
     c.lead((by0 + by1) / 2, 42, X + 214, y - 12, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", ha="right")
@@ -633,9 +654,9 @@ def sheet20():
         if off:
             for n, a, b in (("1", yc + 130, z1 - 60), ("1", yc + 130, z0 + 60), ("1", by1 - 50, zm + 330), ("2", yc, zm + 330), ("3", by0 - 300, zm + 330)):
                 q.tag(a, b, n)
-            arrow(q, (by0 - 420, zm - 330), (by0 - 90, zm - 330), color="white", lw=2.0)
+            arrow(q, (by0 - 420, zm - 330), (by0 - 90, zm - 330), color=C_OUT, lw=2.0)
         else:
-            q.rect(yc - t.HP_RIB_W / 2, z0, t.HP_RIB_W, rib - z0, fc="none", ec="white", lw=0.8, ls=(0, (3, 2)), zorder=8)
+            q.rect(yc - t.HP_RIB_W / 2, z0, t.HP_RIB_W, rib - z0, fc="none", ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=8)
             for a, b, n in ((by0 + 60, zm + 330, "4"), (yc + 110, D.rib_datum(z0, z1), "5")):
                 q.tag(a, b, n)
     s.text(496, y - 3, "far interior skin, seen from the room;\nthe numbers are the steps below", fs=6.4, ha="center", color=C_DIM)

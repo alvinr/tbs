@@ -22,6 +22,11 @@ RHS2 = fmt_tube(t.BRACE_RHS, t.BRACE_RHS, t.LT_FRAME_T)
 r1 = lambda v: fmt_mm(round(v, 1))
 
 
+def row(q):
+    """The label of a row of equal steps, from its first hole to its last."""
+    return f"{len(q) - 1}× {r1((q[-1] - q[0]) / (len(q) - 1))} = {r1(q[-1] - q[0])}"
+
+
 @functools.lru_cache(2)
 def built(drum=False):
     return D.build(with_drum=drum)
@@ -29,10 +34,6 @@ def built(drum=False):
 
 class Sheet(S.Sheet):
     SHEETS, TITLE, DOC = 20, "HINGED LIGHT-TRAP PANEL", "TBS-001 · Hinged Light-Trap Panel"
-    NEST_KEEP = dict.fromkeys([(1, "1181mm  (PANEL CL — CENTERED)", "1056mm CENTER ZONE (Ø800 DRUM HOUSING + ITS CAGE)"),
-                               *((10, a, b) for a in ("1770mm bushing ctrs", "1870mm hub tube") for b in ("300mm", "1180mm")),
-                               (17, "2210mm", "310mm"), (18, "47mm", "27mm nom"),
-                               (19, "2210.2mm STILE (cut)", "1400mm TABS"), (19, "2362.6mm OVERALL", "1400mm TABS")], "signed off this way: on the owner's list")
 
     def __init__(self, n, subtitle, scale_note, drum=False, extra=((), ()), **k):
         P, J = built(drum)

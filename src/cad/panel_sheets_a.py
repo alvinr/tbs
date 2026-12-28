@@ -2,13 +2,14 @@
 # © 2026 Alvin Richards
 """panel_sheets_a.py — hinged-panel Sheets 1 to 7. Outlines are cut and projected from the solids; only label positions are authored here."""
 
+import kernel as K
 import panel_def as D
 import tbs_constants as t
 import vent_def as V
 from part import beside
 from sheet import symbol
 from panel_draw import (C_CL, C_DIM, C_OUT, EXT, INT, RED, WARN, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock,
-                        fmt_tube, r1, swung)
+                        fmt_tube, r1, row, swung)
 
 R, W, ZT, ZC, ZS = D.R, t.C_WID, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE
 YL, YR = D.CENTER
@@ -73,8 +74,8 @@ def sheet1():
     v.text(CY + 130, AA + 46, "SECTION A-A\n(plan cross-\nsection, Sheet 2)", fs=6.2, color=C_CL, bg=True)
     # dimensions
     v.dh(W, 0, 398, f"{fmt_mm(W)}  (CONTAINER INTERIOR WIDTH)", fs=7, ref=top)
-    v.dh(YR, YL, 60, f"{fmt_mm(YR - YL)} CENTER ZONE ({fmt_dia(t.DRUM_D)} DRUM HOUSING + ITS CAGE)", ref=ZC, above=False)
-    v.dh(CY, 0, 70, f"{fmt_mm(CY)}  (PANEL CL — CENTERED)", ref=0)
+    v.dh(YR, YL, 70, f"{fmt_mm(YR - YL)} CENTER ZONE ({fmt_dia(t.DRUM_D)} DRUM HOUSING + ITS CAGE)", ref=ZC, above=False)
+    v.dh(CY, 0, 60, f"{fmt_mm(CY)}  (PANEL CL — CENTERED)", ref=0)
     v.dh(CY + t.LT_HOUSING_R, CY - t.LT_HOUSING_R, v.y + (1870 + 110) / 8, f"{fmt_dia(t.DRUM_D)}mm DRUM", lbl_bg=True, shift=-16)
     v.dv(127, 0, ZC, f"{fmt_mm(ZC)}\ngap", ref=YR, right=False)
     v.dv(127, ZC, ZT, f"{fmt_mm(ZT - ZC)} center", ref=(YR, W), right=False)
@@ -389,12 +390,13 @@ def stations(v, key):
     h, up = v.look[0], v.look[2]
     for j in v.s.js:
         if key in j.through and j.cat["kind"] == "rivet":
-            v.circle(j.at[h], j.at[up], 7, fill=True, fc="#E8A040", ec="#7A4A10", lw=0.4)
+            v.circle(j.at[h], j.at[up], 7, fill=True, fc=C_OUT, ec="none")
 
 
 def sheet6():
     k = 1 / 12
     s = Sheet(6, "HDPE SURROUND — FLAT-PATTERN CUT SHEETS (9 PIECES)", "DRAWN TO SCALE 1:12 (isotropic) · SCALE OFF THE 500mm BAR")
+    s.MONO = True
     s.title(279, 416, "HDPE SURROUND — FLAT-PATTERN CUT SHEETS  (developed flat; not the assembled bay)", fs=10.5)
     y, H2, half = 208, ZT - ZC, D.OPEN_W / 2
     for x, key, look, q in ((30, "cs-ext", "right", "EXTERIOR FACE SKIN"), (170, "cs-int", "left", "INTERIOR FACE SKIN")):
@@ -412,20 +414,37 @@ def sheet6():
         v.text(CY, hi + 200, f"≥ drum 80° passage (~{fmt_mm(t.LT_PASSAGE_W)}, §3.1)\n— operator fits", fs=6, bg=True, color=C_DIM)
         v.dv(v.x + abs(m - a) * k - 14, lo, hi, f"{fmt_mm(hi - lo)} opening ht", right=True, lbl_bg=True)
         v.dv(v.x + abs(m - a) * k - 26, ZC, lo, f"{D.OPEN_MARGIN}mm btm margin", right=True, lbl_bg=True)
-        v.dh(l, CY - sg * half, v.y + 26, f"{fmt_mm(abs(l - CY) - half)}", lbl_bg=True)
+        v.dh(l, CY - sg * half, v.y + 26, f"{fmt_mm(abs(l - CY) - half)}", lbl_bg=True, shift=-2 if key == "cs-int" else 0)
         v.dv(x - 6, ZC, top, fmt_mm(top - ZC), ref=l, right=False)
-        v.dh(l, m, y - 4, fmt_mm(round(e1 - e0, 1)), ref=ZC, above=False)
+        v.dh(l, m, y - (11 if key == "cs-ext" else 4), fmt_mm(round(e1 - e0, 1)), ref=ZC, above=False)
         stations(v, key)
         if key == "cs-ext":
             n = t.HP_FACE_SKIN_NOTCH
             v.dh(l, l + sg * n, y + (top - ZC + 60) * k, fmt_mm(n), ref=top)
             v.dv(v.x + abs(m - a) * k + 5, top - n, top, f"{fmt_mm(n)}\nnotch", ref=m - sg * n, right=True)
-            s.text(x + 47, y - 13, f"2× {len([j for j in s.js if 'cs-ext' in j.through]) // 2} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}, into the cage's back posts", fs=6, ha="center", color="#7A5A20")
+            s.text(x + 47, y - 18, f"2× {len([j for j in s.js if 'cs-ext' in j.through]) // 2} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}, into the cage's back posts", fs=6, ha="center", color="#7A5A20")
+            zs = sorted({j.at[2] for j in s.js if key in j.through})
+            v.dv(v.x + abs(m - a) * k + 5, ZC, zs[0], r1(zs[0] - ZC), ref=m, right=True)
+            v.dv(v.x + abs(m - a) * k + 5, zs[0], zs[-1], row(zs), ref=m, right=True)
+            ys = sorted({round(j.at[1], 2) for j in s.js if key in j.through}, key=lambda q: abs(q - l))
+            for p, q in ((l, ys[0]), (ys[1], m)):
+                v.dh(p, q, y - 3, r1(abs(p - q)), ref=ZC, above=False)
         else:
             ys, zs, zr = t.HP_FACE_SKIN_INT_RIVET_YDS, t.HP_FACE_SKIN_INT_RIVET_ZS, t.HP_FACE_SKIN_TOP_RIVET_Z
             v.dv(v.x + abs(m - a) * k + 5, ZC, zs[0], fmt_mm(zs[0] - ZC), ref=m, right=True)
             v.dv(v.x + abs(m - a) * k + 5, zr, ZT, fmt_mm(round(ZT - zr, 1)), ref=m, right=True)
             v.dh(ys[0] if sg > 0 else ys[1], l, y + (H2 + 60) * k, fmt_mm(round(ys[0] - e0, 1)), ref=ZT)
+            v.dh(ys[0], ys[1], y + (H2 + 60) * k, r1(ys[1] - ys[0]), ref=ZT)
+            v.dv(v.x + abs(m - a) * k + 5, zs[0], zs[-1], row(zs), ref=m, right=True)
+            top_row = sorted(j.at[1] for j in s.js if key in j.through and abs(j.at[2] - zr) < 0.1)
+            for p, q, txt in ((l, top_row[0], r1(top_row[0] - l)), (top_row[0], top_row[-1], row(top_row))):
+                v.dh(p, q, v.y + (zr - 70 - ZC + 20) * k, txt, ref=zr, shift=1 if p == l else 0)
+            grip = sorted((c for c, r in K.holes(s.by[key].solid, 0) if r > 5), key=lambda c: c[2])
+            gz = [c[2] for c in grip]
+            for p, q in zip([ZC, *gz], gz):
+                v.dv(v.x + (gz and grip[0][1] - a) * k + 14, p, q, r1(q - p), ref=grip[0][1], right=False, perpendicular=q - p < 100, fs=5.8)
+            v.dh(l, grip[0][1], v.y + (sum(gz) / 4 - ZC + 20) * k, "", ref=(gz[1], gz[2]))
+            v.lead(grip[0][1], gz[2], x - 10, y + 128, f"4× {fmt_dia(round(2 * K.holes(s.by[key].solid, 0)[[c for c, _ in K.holes(s.by[key].solid, 0)].index(grip[0])][1], 1))}, pull-handle\nbolts, {r1(grip[0][1] - l)} in", fs=6, ha="right")
             s.text(x + 47, y - 13, f"2× {len(zs)} rivets Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.HP_FACE_SKIN_INT_RIVET_P)} into the jambs · {t.HP_FACE_SKIN_TOP_RIVET_N} @ {fmt_mm(t.HP_FACE_SKIN_TOP_RIVET_P)} into the cage's back rail", fs=6, ha="center", color="#7A5A20")
     c0, c1 = t.LT_CAGE_BOT, t.LT_CAGE_TOP
     dep = -t.BAY_FRONT_X
@@ -438,8 +457,19 @@ def sheet6():
         v.dh(t.BAY_FRONT_X, t.BAY_FRONT_X + t.LT_BAY_EDGE_RIVET_IN, y + (c1 - c0 + 100) * k, fmt_stock(t.LT_BAY_EDGE_RIVET_IN), ref=c1)
         v.lead(t.BAY_FRONT_X + t.LT_BAY_EDGE_RIVET_IN, 1820, x + 22, y + 148, "MOUTH EDGE — rivet\nto the edge-angle\nupstand only", bbox=dict(fc="white", ec="none", pad=1))
         v.dv(x - 6, c0, c1, fmt_mm(c1 - c0), ref=t.BAY_FRONT_X, right=False)
-        v.dh(t.BAY_FRONT_X, t.BAY_BACK_X, y - 4, f"{fmt_mm(dep)} (bay depth)", ref=c0, above=False)
-    y = 86
+        v.dh(t.BAY_FRONT_X, t.BAY_BACK_X, y - 11, f"{fmt_mm(dep)} (bay depth)", ref=c0, above=False)
+        at = [j.at for j in s.js if key in j.through]
+        zs = sorted({q[2] for q in at if abs(q[0] - t.BAY_FRONT_X - t.LT_BAY_EDGE_RIVET_IN) < 0.1})
+        lo, hi = min(q[2] for q in at), max(q[2] for q in at)
+        xs = sorted(q[0] for q in at if q[2] == lo)
+        for p, q, txt in ((t.BAY_FRONT_X, xs[0], r1(xs[0] - t.BAY_FRONT_X)), (xs[0], xs[-1], row(xs))):
+            v.dh(p, q, y - 3, txt, ref=c0, above=False)
+        side = x + (dep + 30) * k
+        for p, q in ((c0, lo), (hi, c1)):
+            v.dv(side + 4, p, q, r1(q - p), ref=xs[-1], right=True)
+        for p, q, txt in ((c0, zs[0], r1(zs[0] - c0)), (zs[0], zs[-1], row(zs))):
+            v.dv(side + 13, p, q, txt, ref=t.BAY_BACK_X, right=True)
+    y = 93
     cw = (t.DRUM_CAGE_YD_L - D.SK, t.DRUM_CAGE_YD_R + D.SK)
     for x, key, q, at in ((30, "by-roof", "UPPER (ROOF) CAP", "top"), (170, "by-floor", "LOWER (FLOOR) CAP", "bottom")):
         v = s.view(x, y, (cw[1] - cw[0] + 80) * k, (dep + 40) * k, k, cw[1] + 40, t.BAY_FRONT_X - 20, look="deck")
@@ -451,14 +481,33 @@ def sheet6():
         v.circle(CY, CX, t.LT_HOUSING_R, ls=(0, (2, 3)), color="#333333")
         v.text(CY, CX, "NO CUT-OUT\nhousing skin butts\nthe cap underside\n(caulk seal)", color=C_DIM, bg=True)
         v.dv(x - 6, t.BAY_FRONT_X, 0, fmt_mm(dep), ref=cw[1], right=False)
-        v.dh(cw[1], cw[0], y - 4, r1(cw[1] - cw[0]), ref=t.BAY_FRONT_X, above=False)
+        v.dh(cw[1], cw[0], y - 11, r1(cw[1] - cw[0]), ref=t.BAY_FRONT_X, above=False)
+        at = [j.at for j in s.js if key in j.through]
+        front, side = min(q[0] for q in at), (min(q[1] for q in at), max(q[1] for q in at))
+        ys = sorted((q[1] for q in at if q[0] == front), reverse=True)
+        xs = sorted(q[0] for q in at if q[1] == side[0])
+        for p, q, txt in ((cw[1], ys[0], r1(cw[1] - ys[0])), (ys[0], ys[-2], row(ys[:-1])), (ys[-2], ys[-1], r1(ys[-2] - ys[-1])), (ys[-1], cw[0], r1(ys[-1] - cw[0]))):
+            v.dh(p, q, y - 3, txt.replace("-", ""), ref=t.BAY_FRONT_X, above=False, shift=3 if q == cw[0] else 0)
+        px = x + (cw[1] - cw[0] + 40) * k
+        v.dv(px + 4, t.BAY_FRONT_X, front, r1(front - t.BAY_FRONT_X), ref=ys[-1], right=True)
+        for p, q, txt in ((t.BAY_FRONT_X, xs[0], r1(xs[0] - t.BAY_FRONT_X)), (xs[0], xs[1], r1(xs[1] - xs[0])), (xs[1], xs[-1], row(xs[1:]))):
+            v.dv(px + 12, p, q, txt, ref=cw[0], right=True, shift=-2 if q == xs[0] else 0)
+        for p, q in ((cw[1], side[1]), (side[0], cw[0])):
+            v.dh(p, q, y + (dep + 20) * k + 3, r1(p - q), ref=0)
     x = 326
     for q, (p0, p1) in zip(("far", "center", "near"), reversed(t.HP_SLOT_STRIP_YDS)):
         zb, sta = t.HP_SLOT_STRIP_CAP_Z if q == "center" else t.HP_SLOT_STRIP_Z[0], t.hp_slot_strip_rivets(p0, p1)
         v = s.view(x, 116, (p1 - p0 + 24) * k, 8, k, p1 + 12, zb - 12, look="right")
         v.see([f"ss-{q}"], fasteners=False)
         mid = x + (p1 - p0 + 24) * k / 2
-        v.dh(p1, p0, 103 if q == "near" else 111, fmt_mm(round(p1 - p0, 1)), ref=zb, above=False)
+        v.dh(p1, p0, 103, fmt_mm(round(p1 - p0, 1)), ref=zb, above=False)
+        zs = [z for z in t.HP_SLOT_STRIP_RIVET_ZS if z > zb]
+        for u, w in zip([t.HP_SLOT_STRIP_Z[1], *reversed(zs)], reversed(zs)):
+            v.dv(x + (p1 - p0 + 12) * k + 4, w, u, r1(u - w), ref=p0, right=True, shift=0 if u in zs else 6)
+        for u, w, txt in ((p1, sta[-1], r1(p1 - sta[-1])), *([] if q == "near" else [(sta[-1], sta[0], row(sta))])):
+            v.dh(u, w, 111, txt, ref=zb, above=False)
+        mid_hole = sta[len(sta) // 2]
+        v.cl(mid_hole, zb - 8, mid_hole, t.HP_SLOT_STRIP_Z[1] + 8)
         v.dv(x - 4, zb, t.HP_SLOT_STRIP_Z[1], fmt_mm(round(t.HP_SLOT_STRIP_Z[1] - zb, 1)), ref=p1, right=False)
         if q == "near":
             a, b, up = t.HP_SLOT_STRIP_NOTCH

@@ -5,7 +5,7 @@ import kernel as K
 import panel_def as D
 import tbs_constants as t
 from sheet import symbol
-from panel_draw import (C_CL, C_DIM, C_OUT, INT, EXT, RHS2, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, r1)
+from panel_draw import (C_CL, C_DIM, C_OUT, INT, EXT, RHS2, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, r1, row)
 
 R, W, ZT, ZC, ZS, H = D.R, t.C_WID, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE, t.C_HGT
 CUT, FAR = t.PANEL_CUT_YD, round(t.PIVOT_YD)
@@ -163,9 +163,9 @@ def sheet10():
     v.dh(PX + t.PIVOT_HUB_OD / 2, PX - t.PIVOT_HUB_OD / 2, y0 + 110, fmt_dia(t.PIVOT_HUB_OD), lbl_bg=True)
     h0, h1 = t.PIVOT_HUB_Z
     b0, b1 = (z + t.PIVOT_BUSH_L / 2 for z in t.PIVOT_BUSH_Z)
-    v.dv(212, b0, b1, f"{fmt_mm(round(b1 - b0))} bushing ctrs", ref=PX, right=True)
-    v.dv(222, h0, h1, f"{fmt_mm(h1 - h0)} hub tube", ref=PX - 56, right=True)
-    for px, z in zip((232, 241, 250), t.HP_HINGE_BRKT_ZS):
+    v.dv(230, b0, b1, f"{fmt_mm(round(b1 - b0))} bushing ctrs", ref=PX, right=True)
+    v.dv(239, h0, h1, f"{fmt_mm(h1 - h0)} hub tube", ref=PX - 56, right=True)
+    for px, z in zip((212, 221, 250), t.HP_HINGE_BRKT_ZS):
         v.dv(px, 0, z, fmt_mm(z), ref=(0, 40), right=True)
     v.text(-90, -14, "FLOOR (Z0)", color=C_DIM, ha="left")
     v.lead(80, t.HP_HINGE_BRKT_ZS[2] + 60, 212, 352, "3× HINGE BRACKET 70mm tall\n(hub → stile) — Sheet 14")
@@ -190,6 +190,7 @@ def sheet10():
 
 def sheet11():
     s = Sheet(11, "FAN-B SWINGING MOUNT PANEL — FABRICATION · louvre opening, pockets, tee-nuts + frame-tab holes", "DRAWN TO SCALE 1:3 · SECTIONS 1:1")
+    s.MONO = True
     s.title(279, 418, "FAN-B SWINGING MOUNT PANEL — FABRICATION", fs=10.5)
     s.text(279, 415, "18mm exterior ply, bare · set into the near corner bay · swings with the leaf · stock + cut nesting → Plywood Cut Sheets", fs=7, ha="center", color=C_DIM)
     k, bw, bh = 1 / 3, t.FAN_B_BAND_W_CUT, t.FAN_B_BAND_H_CUT
@@ -207,7 +208,7 @@ def sheet11():
     v.text(yc - 20, zt - 54, "top cleat (interior face, hidden) — Sheet 13 C", fs=6, color=C_DIM, bg=True)
     v.text(yc, zc - t.FAN_B_ADAPT_H / 2 - 16, f"adapter plate {t.FAN_B_ADAPT_W} × {fmt_mm(t.FAN_B_ADAPT_H)} (ref.)", fs=6, color=C_DIM, bg=True)
     pu = lambda z: y0 + (z - z0 + 10) * k
-    v.dh(c, a, pu(zt) + 10, fmt_mm(bw), ref=zt)
+    v.dh(c, a, pu(zt) + 11, fmt_mm(bw), ref=zt)
     lw, lh = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2
     v.dh(yc + lw, yc - lw, pu(zc + lh - 22), fmt_mm(2 * lw), above=False, lbl_bg=True)
     v.dh(yc + t.LOUVRE_STUD_PX / 2, yc - t.LOUVRE_STUD_PX / 2, pu(zc + 172), f"{fmt_stock(t.LOUVRE_STUD_PX)} (pockets)", ref=zc + t.LOUVRE_STUD_PZ / 2, lbl_bg=True)
@@ -223,6 +224,14 @@ def sheet11():
     for z1, z2 in zip([z0, *q], q):
         v.dv(118, z1, z2, whole(z2 - z1), ref=t.FAN_B_BAND_Y0 + t.FAN_B_BAND_W - t.HP_BAND_TAB_BOLT, right=False)
     v.dv(106, z0, zt, fmt_mm(bh), ref=c, right=False)
+    tabs = sorted(j.at[1] for j in s.js if j.name == "Cleat screw")
+    zs = next(j.at[2] for j in s.js if j.name == "Cleat screw")
+    for p, w, txt in ((c, tabs[-1], r1(c - tabs[-1])), (tabs[-1], tabs[0], row(tabs))):
+        v.dh(p, w, pu(zt) + 3, txt, ref=zs)
+    v.dv(284, zs, zt, r1(zt - zs), ref=tabs[0], right=True)
+    n = t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT
+    for p, w, d in ((c, t.FAN_B_BAND_Y0 + t.FAN_B_BAND_W - t.HP_BAND_TAB_BOLT, 2), (n, a, -2)):
+        v.dh(p, w, pu(q[0] - 30), r1(p - w), ref=q[0], above=False, shift=d)
     G, tan = 324, "#8A5A1F"
     e = t.HP_BAND_TAB_BOLT - (a - t.FAN_B_BAND_Y0)
     v.lead(t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, q[2], G, 352, f"6× Ø10mm THRU, M8 tee-nut set\nfrom the exterior face (frame tabs,\n{r1(e)} in from each edge) — Sheet 13", color=tan)
@@ -245,6 +254,7 @@ def sheet11():
 
 def sheet12():
     s = Sheet(12, "DOOR-FRAME HARDWARE — CAM LATCH · HEADER PLATE", "ENLARGED DETAILS 1.2:1 AND 1:1 · VIEW 1:2")
+    s.MONO = True
     y, k, z = 128, 1.2, t.HP_LATCH_ZS[0]
     s.title(164, 402, "DETAIL A — LIFT-AND-TURN CAM LATCH (McMaster 1619A74) ON A BRIDGE TAB")
     s.text(164, 400, "plan section at a latch (looking down) · 1.2:1 · exterior/door LEFT → interior RIGHT", fs=6.6, ha="center", color=C_DIM)
@@ -273,6 +283,9 @@ def sheet12():
     e.poly([(Y - 9, z - 9), (Y + 9, z - 9), (Y + 9, z + 43), (Y - 9, z + 43)], fc="none", ls=(0, (3, 2)), zorder=9)
     e.lead(Y - 8, z + 38, 266, 140, "slot 18 × 52mm, behind the handle\nand the bridge tab", ha="right")
     e.lead(112, z - 5, 266, 118, "cam and strike doubler (dashed),\nlatched", ha="right", color="#5A3A8A")
+    lo, hi = K.bounds(s.by["la-tab-0"].solid)
+    for p, q in ((lo[2], z), (z, hi[2])):
+        e.dv(341, p, q, r1(q - p), ref=lo[1], right=True)
     X, y = 366, 128
     s.title(X + 71, 402, "DETAIL B — HEADER PLATE + TOP SEAL")
     s.text(X + 71, 400, "section at the doorway top, at a header bolt · 1:1 · exterior LEFT → interior RIGHT", fs=6.6, ha="center", color=C_DIM)
@@ -289,8 +302,8 @@ def sheet12():
     b.dh(-t.HP_EPDM_GAP, 0, y + 90, "15mm EPDM", ref=ZT - t.HP_EPDM_W, above=False)
     b.text(-55, 2350, "container DOOR\nHEADER (assumed)", fs=6.2)
     b.lead(-17, 2357, G, 372, f"HEADER PLATE ¼ × 4in A36 flat bar\n× {fmt_mm(t.DOOR_FRAME_W)}, welded to the stile tops")
-    b.lead(-7, bz, G, 336, f"8× M10×50 (91280A642) + washer into\nM10 rivet nuts 95105A207, @{t.HEADER_PLATE_BOLT_P}mm\n({t.HEADER_PLATE_BOLT_P - t.HEADER_PLATE_BOLT_IN}mm at the ends); heads 17mm above the leaf top")
-    b.lead(-6, 2285, G, 300, "1½ × ¾in (38.1 × 19.1mm) EPDM\non the leaf top rail, compressed\nto 15mm on the plate, full width", color=D.SEAL)
+    b.lead(-7, bz, 451, 291, f"8× M10×50 (91280A642) + washer into\nM10 rivet nuts 95105A207, @{t.HEADER_PLATE_BOLT_P}mm\n({t.HEADER_PLATE_BOLT_P - t.HEADER_PLATE_BOLT_IN}mm at the ends); heads 17mm above the leaf top")
+    b.lead(-6, 2294, 441, 279, "1½ × ¾in (38.1 × 19.1mm) EPDM\non the leaf top rail, compressed\nto 15mm on the plate, full width", color=D.SEAL)
     b.lead(24, 2272, G, 262, f"leaf top rail (2×1 RHS on edge)\npanel top Z{ZT}")
     b.lead(-22, 2220, G, 222, "stile beyond, top end capped", color=C_DIM)
     b.lead(16, 2232.5, G, 196, "near bay top beam", color=C_DIM)

@@ -37,11 +37,16 @@ ELSEWHERE = [                                             # (start of the PNG na
     ("film-plane-f3", r"-axle$", None),                   # on the axle's own axis
     ("film-plane-f8", r"^frame-fr-(left|right)$", 3.3),   # View C's "25mm (all 28)"
     ("film-plane-f9", r"^TL-rl-saddle-near-back$", None), # the same plate as View A's
+    ("hingepanel-sheet19", r"^bn-(spacer|sleeve)", None),   # the bore of a sleeve cut from tube, on its own axis
+    ("hingepanel-sheet19", r"^bn-out$", None),            # the box's outer wall takes the frame's box and tie bolts: the elevation, where the box is dashed
+    ("hingepanel-sheet20", r"^rib-far-int$", None),       # the exterior rib over again, seen in the fitting steps
+    ("hingepanel-sheet20", r"^(lf|hb)-", None),           # the frame the skins hang on, shown for place
     ("spray-bar-sheet13", r"^cl-saddle-", 6.6),           # across the strap on the blank, View B; 32mm apart on View A
 ]
 POINT = {                                                 # {sheet: {the sheet it points to: the words that say so}}; itself when a view stands for its mirror image
     "ibc-frame-sheet4.png": {"ibc-frame-sheet4.png": "mirror"},
     "ibc-frame-sheet8.png": {"ibc-frame-sheet4.png": "on Sheet 4", "ibc-plate-schedule-sheet1.png": "Plate Schedule Sheet 1", "ibc-plate-schedule-sheet2.png": "Plate Schedule Sheet 2"},
+    "hingepanel-sheet20.png": {"hingepanel-sheet11.png": "(Sheet 11)"},
     "ibc-plate-schedule-sheet1.png": {"ibc-plate-schedule-sheet3.png": "PLATE 7 (Sheet 3)"},
 }
 NEAR = 0.25                                               # mm of paper

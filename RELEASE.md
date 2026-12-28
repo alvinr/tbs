@@ -39,7 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
-- **Every hole located, IBC frame, plate schedule, shelf and ventilation shop drawings**, which are now black and white too. The hole check is stricter: a chain of dimensions has to start at an edge or a center line, and a sheet that points to another one passes only when that sheet locates the hole.
+- **Every hole located, IBC frame, plate schedule, shelf and ventilation shop drawings**, which are now black and white too, and so are the light trap's and the hinged panel's, with the turnbuckle's thread drawn and the shorter dimension always nearer the part. The hole check is stricter: a chain of dimensions has to start at an edge or a center line, and a sheet that points to another one passes only when that sheet locates the hole.
 - **Walkway Sheets 4 and 6 are one sheet**, the floor-leg bracket above the butt joint and the panel's sweep. The set is 10 sheets; old Sheets 7 to 11 are now 6 to 10.
 - **Floor-anchor map:** the M12 bolts, which end in the plate, are drawn neutral. Green and red now mark the plate's own screws only, on a member or in a gap.
 - **Left walkway floor plate, held to steel.** Its 20 screws now go into a floor cross-member drawn under the plate's door side, assumed at X95 until the container is bought. The nominal spacing had no steel there at all. Checkpoint 2 says how far in a member still holds and what to do without one.

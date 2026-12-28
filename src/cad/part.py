@@ -50,7 +50,7 @@ CATALOG |= {
     "4843T13": _EYE, f"4843T13 cut {t.SHELF_EYE_CUT_BOARD}mm": _EYE | dict(L=t.SHELF_EYE_CUT_BOARD), f"4843T13 cut {t.SHELF_EYE_CUT_WALL}mm": _EYE | dict(L=t.SHELF_EYE_CUT_WALL),
     "91070A252": dict(kind="pan", d=0.138 * IN, L=0.625 * IN, head_d=0.270 * IN, head_h=0.090 * IN),
 }
-PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0}
+PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0, 19: 2.54}
 TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
 CLEAR = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.35, 8: 9.0, 10: 11.0, 12: 13.0, 16: 17.0}
 THREAD = {                    # screws whose thread is not a metric one, or stops short of the head: (threads per inch, inches of thread), None where the data sheet gives none

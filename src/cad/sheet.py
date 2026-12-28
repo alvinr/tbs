@@ -394,15 +394,16 @@ class Sheet:
     def _black_and_white(self):
         """A shop drawing's own marks: colored outlines, lines and words in black, colored faces white; center lines and titles stay blue."""
         colored = lambda c: (q := to_rgba(c))[3] > 0 and max(q[:3]) - min(q[:3]) > 0.05 and not any(np.allclose(q[:3], to_rgb(b), atol=0.01) for b in (C_CL, TITLE))
+        center = lambda c: np.allclose(to_rgb(c), to_rgb(C_CL), atol=0.01)
         for ax in self.fig.axes:
             if ax in self.tinted or ax is self.block:
                 continue
             for q in ax.findobj(lambda q: isinstance(q, (Text, Line2D, Patch))):
                 if not isinstance(q, Patch):
-                    if colored(q.get_color()):
+                    if colored(q.get_color()) or isinstance(q, Text) and center(q.get_color()):
                         q.set_color(C_OUT)
-                    if getattr(q, "arrow_patch", None) is not None and colored(q.arrow_patch.get_edgecolor()):
-                        q.arrow_patch.set_color(C_OUT)
+                    if (a := getattr(q, "arrow_patch", None)) is not None and (colored(a.get_edgecolor()) or center(a.get_edgecolor())):
+                        a.set_color(C_OUT)
                     continue
                 if colored(q.get_edgecolor()):
                     q.set_edgecolor(C_OUT)
@@ -630,7 +631,7 @@ class View:
 
     def circle(self, x, z, r, **k):
         k = {"fill": False, "ec": C_OUT, "lw": 0.8, "zorder": 6} | k
-        return self.add(Circle((x, z), r, **k | ({"fc": "white"} if self.s.MONO and k["fill"] else {})))
+        return self.add(Circle((x, z), r, **k | ({"fc": "white"} if self.s.MONO and k["fill"] and k.get("fc") != C_OUT else {})))
 
     def line(self, xs, zs, clip=True, **k):
         q, = self.ax.plot(xs, zs, **{"color": C_OUT, "lw": 0.7, "zorder": 7} | k)
@@ -643,9 +644,10 @@ class View:
 
     def face(self, p, loops, hatch=None, color=None, zorder=4, lw=1.0, breaks=True):
         weld = p.make == "weld"
-        h = HATCH.get(p.mat) if (self.hatch if hatch is None else hatch) and not weld and not p.plain else None
+        hatched = (self.hatch if hatch is None else hatch) and not p.plain
+        h = HATCH.get(p.mat) if hatched and not weld else None
         mono = self.s.MONO
-        if mono and not p.plain:
+        if mono and hatched:
             h = "xxxxxxxx" if weld else self._own_hatch(p)
         self.add(PathPatch(path_of(loops), fc="white" if mono else color or p.color, ec=WELD if weld and not mono else C_OUT, lw=lw, hatch=h, zorder=zorder))
         if breaks:

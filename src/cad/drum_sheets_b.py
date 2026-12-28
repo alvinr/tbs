@@ -335,6 +335,7 @@ def sheet10(parts, js):
 
 def sheet11(parts, js):
     s = Sheet(11, "PULL-HANDLE MOUNT — STILE → CAP PLUG JOINT + HANDLE ARRANGEMENT", "VIEW A 2:1 · VIEW B 1:2 · VIEW C 3:2 · ALL DIMS IN mm", parts, js)
+    s.MONO = True
     S, w, PH = t.LT_HANDLE_STILE_W, t.LT_HANDLE_STILE_T, t.LT_HANDLE_STILE_PLUG_H
     c = D.IR - S / 2
     a = s.view(90, 220, 112, 166, 2, c - 32, H - 75, title="VIEW A — STILE → CAP PLUG JOINT  (section · 2:1)")

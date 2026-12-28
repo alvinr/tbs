@@ -31,7 +31,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
-- **Proposal brochure (new PDF edition):** a 55-page summary for funding applications, built with `generate_brochure.py --edition proposal` from `docs/proposal-brochure.md` (vision, optics, each system with a 3D view, chemistry, building, budget, drawings). The build stops above 75 pages. It is not part of the site. Its 3D pictures are drawn by `generate_proposal_images.py` from the exported 3D models.
+- **Proposal brochure (new PDF edition):** a 52-page summary for funding applications, built with `generate_brochure.py --edition proposal` from `docs/proposal-brochure.md` (vision, optics, each system with a 3D view, chemistry, building, budget, drawings). The build stops above 75 pages. It is not part of the site. Its 3D pictures are drawn by `generate_proposal_images.py` from the exported 3D models.
 - **Funding Proposal budget:** Level 2 now pays for all three public deployments the plan promises (it paid for one), which raises the first-year total to about $50,900–59,000. Waste-water collection is listed as TBC and is not in the total.
 - **PDF builder fixes, all editions:** some tables lost their first row; the classroom booklet printed "Source file not found" in place of its two chapters; a table header could be left alone at the foot of a page.
 - **Funding Proposal and Home page:** recycling adds about 50% to the water supply (both said 40%); one battery, second optional; the film panel is described as rigid; Home's repeated off-grid paragraph removed.

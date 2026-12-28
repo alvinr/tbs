@@ -200,8 +200,6 @@ That makes the front of the camera interchangeable. A smaller hole gives finer d
 | Bright | 3.0mm | Softer, about half the exposure |
 | Lens board | Copal or Compur 0, 1 or 3 | Takes a large-format lens |
 
-![The front board: general arrangement.](pinhole-disc-holder-sheet1.png "full")
-
 The board is fixed, because turning a pinhole changes nothing in the picture. Every metal part is cut flat from aluminum plate, with no lathe or milling work, so that any local shop can make it.
 
 Full report: [Pinhole Disc Holder](pinhole-disc-holder-report.md).
@@ -233,8 +231,6 @@ There are no motors. The corners are moved by hand, set to a measured depth and 
 ### Holding fourteen feet of cloth flat
 
 The muslin has to stay taut for the whole exposure at any angle, and it is mounted under dim red light, largely by feel. Magnetic strips are bonded to the panel under each edge. <!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets, each with a knob to grip, press the cloth onto them: <!-- BEGIN fact:magnet_count_long -->28<!-- END fact:magnet_count_long --> along the top and bottom, <!-- BEGIN fact:magnet_count_side -->11<!-- END fact:magnet_count_side --> down each side. The top goes on first, from the center outward, then the sides, then the bottom. To take the exposed cloth down, the magnets are pulled off in the opposite order.
-
-![The magnets around the muslin, numbered in the order they are placed.](film-plane-muslin-magnet-layout.png "full")
 
 Full reports: [Film Plane Mechanism](film-plane-mechanism-report.md) and [Muslin Magnetic Mount](film-clamp-mechanism-report.md).
 
@@ -493,7 +489,7 @@ The largest cost is the instrument itself, which stays useful long after the fun
 
 # Engineering Drawings
 
-The design is recorded in more than 150 drawing sheets, enough for a shop to make each part. The ten that follow show how the main systems fit together. All are on the site, in [All Diagrams](all-diagrams.md).
+The design is recorded in more than 150 drawing sheets, enough for a shop to make each part. The nine that follow show how the main systems fit together. All are on the site, in [All Diagrams](all-diagrams.md).
 
 | Drawing | What it shows |
 |---|---|
@@ -505,7 +501,6 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 | Light trap, section | The drum, its housing and its bearings |
 | Water system | Every tank, pump, valve and filter |
 | Washing tray | The three-piece stainless-steel tray and its slope |
-| Power system | From solar array to the six circuits |
 | Walkway bracket | How the deck is carried by the container's walls |
 
 ![Floor plan. The light cone runs from the pinhole wall to the film; everything else stands outside it.](container-floorplan.png "full")
@@ -523,8 +518,6 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 ![Water system: every tank, pump, valve and filter, in its circuit color.](water-system-sheet1.png "full")
 
 ![Washing tray: the three stainless-steel panels, their slope and the gutter.](spray-bar-sheet11.png "full")
-
-![Power system: from the solar array to the six circuits.](electrical-sheet1.png "full")
 
 ![Walkway: section through one wall bracket.](walkway-sheet2.png "full")
 

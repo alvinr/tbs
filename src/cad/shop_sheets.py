@@ -14,7 +14,7 @@ walkway-sheet9 walkway-sheet10 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3
 spray-bar-sheet10 spray-bar-sheet11 spray-bar-sheet12 spray-bar-sheet13 spray-bar-sheet14
 ibc-frame-sheet5 ibc-frame-sheet6 ibc-frame-sheet8 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-plate-schedule-sheet2 ibc-plate-schedule-sheet3
 electrical-sheet13 electrical-sheet14
-ventilation-sheet4 ventilation-sheet5
+ventilation-sheet4 ventilation-sheet5 ventilation-sheet6
 """.split()
 
 MIXED = {                                                   # sheet: its black and white views, by the name in s.view(shop=…)

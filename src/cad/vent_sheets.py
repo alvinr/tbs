@@ -17,7 +17,7 @@ BARE = ("louver", "mesh")
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE = 5, "VENTILATION SYSTEM"
+    SHEETS, TITLE = 6, "VENTILATION SYSTEM"
     DOC = "TBS-LT · Light Trap & Ventilation"
 
 
@@ -419,4 +419,60 @@ def sheet1():
     return s
 
 
-SHEETS = {f"ventilation-sheet{n}.png": f for n, f in enumerate((sheet1, sheet2, sheet3, sheet4, sheet5), 1)}
+def sheet6():
+    parts, J = D.assembly("b")
+    s = Sheet(6, "FAN AND LOUVER ADAPTER PLATES", "FRONT VIEWS 1:2", parts, J)
+    s.MONO = True
+    z, yc, k, y = t.FAN_B_H, t.FAN_B_YD, 1 / 2, 140
+    half, c = D.FLANGE / 2, D.CORNER
+    x, w = 76, D.FLANGE * k
+    v = s.view(x, y, w, w, k, yc - half, z - half, None, look="left")
+    s.title(x + w / 2, y + w + 34, "FAN ADAPTER PLATE — 2 OFF, ONE FOR EACH FAN")
+    s.text(x + w / 2, y + w + 27, f"Fan B's, seen from the fan's side · {fmt_stock(t.FAN_ADAPTER_T)} 6061 aluminum", fs=6.6, ha="center")
+    v.see(["b-plate"], skip=("b-plate-",), fasteners=False, lw=1.1)
+    taps = [h for h, r in K.holes(s.by["b-plate"].solid, 0) if r < 2]
+    for h in taps:
+        v.circle(h[1], h[2], next(r for c, r in K.holes(s.by["b-plate"].solid, 0) if c == h), lw=1.1)
+    side = max(h[1] for h in taps) - yc
+    low = min((h for h in taps if h[2] < z - 1), key=lambda h: h[1])
+    v.cl(yc - half - 6, z, yc + half + 6, z)
+    v.cl(yc, z - half - 6, yc, z + half + 6)
+    v.dh(yc - half, yc + half, y + w + 14, fmt_mm(2 * half), ref=z + half)
+    v.dh(yc - c, yc + c, y + w + 4, fmt_mm(2 * c), ref=z + c)
+    v.dv(x - 26, z - half, z + half, fmt_mm(2 * half), ref=yc - half)
+    v.dv(x - 14, z - c, z + c, fmt_mm(2 * c), ref=yc - c)
+    v.dh(yc - side, yc + side, y - 14, f"{fmt_mm(2 * side)}, on the center line", ref=z, above=False)
+    v.dh(low[1], yc, y - 4, fmt_mm(round(yc - low[1], 1)), ref=(low[2], z - half), above=False)
+    for a, b in ((low[2], z), (z, 2 * z - low[2])):
+        v.dv(x + w + 8, a, b, fmt_mm(round(b - a, 1)), ref=low[1], right=True)
+    v.lead(yc + c + 2, z + c, x + w + 22, y + w - 6, f"4× {fmt_dia(round(2 * next(r for _, r in K.holes(s.by["b-plate"].solid, 0) if 2 < r < 5), 1))} THROUGH, countersunk\non this side for the M5\nflat-head bolts")
+    v.lead(yc + side + 1.5, z, x + w + 22, y + w / 2 + 8, "4× M4 tapped right through,\nØ3.3 drill, on a\n" + f"{fmt_dia(2 * side)} circle")
+    v.lead(yc + D.BORE * 0.7071, z - D.BORE * 0.7071, x + w + 22, y + 30, f"{fmt_dia(2 * D.BORE)} THROUGH")
+    a, b = t.FAN_B_ADAPT_W / 2, t.FAN_B_ADAPT_H / 2
+    cw, ch, sy, sz = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2, t.FAN_B_ADAPT_SCR_Y, t.FAN_B_ADAPT_SCR_Z
+    px, pz = t.LOUVRE_STUD_PX / 2, t.LOUVRE_STUD_PZ / 2
+    x, w, h, y = 334, 2 * a * k, 2 * b * k, 132
+    v = s.view(x, y, w, h, k, yc + a, z - b, None, look="right")
+    s.title(x + w / 2, y + h + 34, "LOUVER ADAPTER PLATE — 1 OFF, FAN B")
+    s.text(x + w / 2, y + h + 27, f"seen from outside · {fmt_stock(t.FAN_B_ADAPT_T)} 5052 aluminum", fs=6.6, ha="center")
+    v.see(["b-adapter"], skip=("b-adapter-",), fasteners=False, lw=1.1)
+    v.cl(yc - a - 6, z, yc + a + 6, z)
+    v.cl(yc, z - b - 6, yc, z + b + 6)
+    v.dh(yc - a, yc + a, y + h + 14, fmt_mm(2 * a), ref=z + b)
+    v.dh(yc - sy, yc + sy, y + h + 4, fmt_mm(2 * sy), ref=z + sz)
+    v.dh(yc - cw, yc + cw, y - 4, f"{fmt_mm(2 * cw)} opening", ref=z - ch, above=False)
+    v.dh(yc - px, yc + px, y - 14, fmt_stock(2 * px), ref=z - pz, above=False)
+    v.dv(x - 26, z - b, z + b, fmt_mm(2 * b), ref=yc + a)
+    v.dv(x - 14, z - sz, z + sz, fmt_mm(2 * sz), ref=yc + sy)
+    v.dv(x + w + 8, z - ch, z + ch, f"{fmt_mm(2 * ch)} opening", ref=yc - cw, right=True)
+    v.dv(x + w + 20, z - pz, z + pz, fmt_mm(2 * pz), ref=yc - px, right=True)
+    v.lead(yc - sy - 2, z + sz, x + w + 28, y + h - 2, f"4× {fmt_dia(t.SMS14_CLR_D)}\nTHROUGH")
+    v.lead(yc - px - 2, z - pz, x + w + 28, y + 12, "6× Ø7\nTHROUGH")
+    s.notes(["NOTES", "1. Everything is centered on the plate's two center lines except the fan plate's four taps: two are on the level line, two are to one side of the upright one.",
+             "2. Fan plate: the bore is the fan's own. Its four corner holes take the M5 bolts of the duct's mouth (Sheets 2 and 3). Both plates are alike: Fan A's goes on turned half round, countersinks to the fan.",
+             "3. Louver plate: the six Ø7 holes take the louver's 1/4in studs, the four corner holes the #14 screws into the plywood band (Sheet 3).",
+             "4. Deburr all edges."])
+    return s
+
+
+SHEETS = {f"ventilation-sheet{n}.png": f for n, f in enumerate((sheet1, sheet2, sheet3, sheet4, sheet5, sheet6), 1)}

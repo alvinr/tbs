@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- - **Light trap Sheet 14, a shop sheet:** the drum-lock receiver block, handle stile with a hole table, stile end plugs and the upper bearing's end-retainer plate.
 - - **IBC stacking Sheet 7, a shop sheet:** the X-port recess box: back plate with its three 3in holes, walls, the four flange strips and the welded box in section.
 - - **Chemistry shelf, front lip screws (decision 141):** the outer two moved from 25mm to 55mm in from the lip's ends, 20mm beside the corner eye bolts. Shelf Sheet 4 cuts each kind of fastener on its own, so nothing looks as if it touches.
 - - **Shop sheet for the fan ducts:** ventilation Sheet 7, flat patterns of both ducts, the baffles, Fan A's bracket and Fan B's flange. The text's "10mm" mouth flange is corrected to the 30mm that is drawn.

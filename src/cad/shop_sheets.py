@@ -11,7 +11,7 @@ SHOP = """
 pinhole-disc-holder-sheet2 pinhole-disc-holder-sheet5
 film-plane-f4 film-plane-f5 film-plane-f6 film-plane-f7 film-plane-f9 film-plane-f10 film-plane-f11 film-plane-f12
 shelf-sheet5
-lighttrap-sheet2
+lighttrap-sheet2 lighttrap-sheet14
 hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9
 walkway-sheet9 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
 spray-bar-sheet10 spray-bar-sheet12 spray-bar-sheet13

@@ -9,6 +9,7 @@ import drum_def as D
 import drum_notes as N
 import kernel as K
 import tbs_constants as t
+from shop_views import chain, face, mm, small
 from drum_draw import FONT, GLUE, TITLE, WELD, Sheet
 from tbs_constants import C_CL, C_DIM, C_OUT
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_shape, fmt_stock, fmt_tube
@@ -439,4 +440,62 @@ def sheet13(parts, js):
     return s
 
 
-SHEETS = {7: sheet7, 8: sheet8, 9: sheet9, 10: sheet10, 11: sheet11, 12: sheet12, 13: sheet13}
+def sheet14(parts, js):
+    s = Sheet(14, "SMALL PARTS — RECEIVER BLOCK · HANDLE STILE · END PLUGS · END-RETAINER PLATE", "1:1 · STILE 1:7", parts, js)
+    s.MONO = True
+    S, w, PH, y = t.LT_HANDLE_STILE_W, t.LT_HANDLE_STILE_T, t.LT_HANDLE_STILE_PLUG_H, 110
+    # stile
+    k, x = 1 / 7, 60
+    lo, hi = K.bounds(s.by["stile"].solid)
+    v = face(s, x, y, k, "stile", "right", None, side=9)
+    s.title(x + 34, y + (hi[2] - lo[2]) * k + 9, "HANDLE STILE — 1 OFF  (1:7)", fs=7.6)
+    s.text(x + 34, y + (hi[2] - lo[2]) * k + 5, f"{fmt_tube(S, S, w)} steel tube · the drilled face", fs=5.8, ha="center", va="bottom")
+    at = sorted({(round(c[2], 1), r) for c, r in K.holes(s.by["stile"].solid, 0)})
+    rows = []
+    for n, (z, r) in enumerate(at, 1):
+        v.circle(0, z, r, fc="white", ec=C_OUT, lw=0.8, zorder=9)
+        v.lead(-r, z, x + 16, y + (z - lo[2]) * k + (-2.4 if n % 2 else 2.4), str(n), fs=6)
+        rows.append([str(n), "M6 tapped" if r < 4 else fmt_dia(t.HP_RIVNUT_DRILL_D), mm(z - lo[2]), mm(hi[2] - z), "plug set screw" if r < 4 else "handle rivet-nut"])
+    s.given["stile", 1] = {0}
+    s.given["stile", 2] = {z for z, _ in at}
+    s.table(98, 330, [0, 12, 34, 60, 86], ["HOLE", "DRILL", "FROM LOWER END", "FROM UPPER END", "FOR"], rows, pitch=6, fs=5.8, w=118)
+    s.text(98, 272, f"All eight on the face's center line, {mm(S / 2)} from each side, through this\nwall only. Deburr inside: the plugs slide in.", fs=5.8, va="top")
+    # plug
+    lo, hi = K.bounds(s.by["plug-bot"].solid)
+    a, x = S - 2 * w, 262
+    small(s, x, y, 1, "plug-bot", "right", "END PLUG — 2 OFF", "steel · side with the spots", sizes=False)
+    v = s.view(x + 62, y - 1, a + 2, PH + 2, 1, lo[0] - 1, lo[2] - 1, None)
+    v.cut(0, only=("plug-bot",), fasteners=False)
+    c = (lo[0] + hi[0]) / 2
+    v.thread((c, lo[2]), (c, lo[2] + t.LT_STILE_TAP_DEPTH), 10, hole=True)
+    v.dv(x + 62 + a + 8, lo[2], hi[2], mm(PH), ref=hi[0], right=True)
+    v.dv(x + 58, lo[2], lo[2] + t.LT_STILE_TAP_DEPTH, f"M10 × {fmt_mm(t.LT_STILE_TAP_DEPTH)}", ref=lo[0])
+    v.dh(lo[0], lo[0] + 5, y - 6, "5mm", ref=lo[2], above=False)
+    s.title(x + 63 + a / 2, y + PH + 7, "SECTION", fs=7)
+    s.text(x + 63 + a / 2, y + PH + 3, "spots 5mm deep", fs=5.8, ha="center", va="bottom")
+    e = small(s, x, y + 100, 1, "plug-bot", "bottom", "PLUG — TAPPED END", f"M10, {fmt_dia(t.LT_RETAINER_TAP_DRILL)} drill, blind")
+    e.thread_end(c, 0, 10)
+    # receiver block
+    lo, hi = K.bounds(s.by["block-90"].solid)
+    x = 410
+    small(s, x, y + 100, 1, "block-90", "top", "RECEIVER BLOCK — 2 OFF, from above", f"{fmt_dia(t.LT_TLOCK_HOLE_D)} × {fmt_mm(t.LT_TLOCK_HOLE_DEPTH)} deep")
+    v = s.view(x - 1, y - 1, hi[1] - lo[1] + 2, hi[2] - lo[2] + 2, 1, lo[1] - 1, lo[2] - 1, None)
+    v.cut(90, only=("block-90",), fasteners=False)
+    v.dv(x - 7, lo[2], hi[2], mm(hi[2] - lo[2]), ref=lo[1])
+    v.dv(x + hi[1] - lo[1] + 7, hi[2] - t.LT_TLOCK_HOLE_DEPTH, hi[2], fmt_mm(t.LT_TLOCK_HOLE_DEPTH), ref=hi[1], right=True)
+    v.dh(lo[1], hi[1], y - 6, mm(hi[1] - lo[1]), ref=lo[2], above=False)
+    s.title(x + 13, y + hi[2] - lo[2] + 7, "SECTION", fs=7)
+    s.text(x + 13, y + hi[2] - lo[2] + 3, "1 × 1-1/2in 1018 bar", fs=5.8, ha="center", va="bottom")
+    # retainer
+    small(s, 262, y + 190, 1, "retainer", "top", "END-RETAINER PLATE — 1 OFF", f"{fmt_dia(t.LT_RETAINER_OD)} × {fmt_mm(t.LT_RETAINER_T)} steel · one hole Ø11")
+    s.notes(["NOTES", "1. Stile: cut both ends square; it fits between the two caps. Holes 1, 2, 7 and 8 are for the plugs' set screws, 3 to 6 for the handle.",
+             f"2. End plugs: both the same. The spots are {fmt_dia(5)}, 16mm and 30mm from the tapped end, on the face toward the drum's middle. The M10 thread is blind: leave the floor solid, it keeps light out.",
+             "3. Handle, set screws and cap screws: Sheet 11."],
+            ["RECEIVER BLOCK",
+             "4. Drill the hole after the block is welded to the bottom axle beam, down through the cap's lock hole with the drum in the lock pose. The sizes here are where it should fall.",
+             f"5. {fmt_mm(t.LT_TLOCK_WELD)} fillet all round. Place on the beam: Sheet 8 Detail L.",
+             "END-RETAINER PLATE", "6. Flat and free of burrs on the bearing side: it clamps the upper bearing's inner race (Sheet 5)."])
+    return s
+
+
+SHEETS = {7: sheet7, 8: sheet8, 9: sheet9, 10: sheet10, 11: sheet11, 12: sheet12, 13: sheet13, 14: sheet14}

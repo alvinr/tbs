@@ -6,7 +6,7 @@ import sheet as S
 from tbs_constants import C_OUT
 from tbs_drawing import fmt_mm
 
-mm = lambda q: fmt_mm(round(q, 1))
+mm = lambda q: fmt_mm(round(q + 1e-6, 1))
 COLS, HEADS = [0, 9, 47, 64, 82], ["HOLE", "DRILL", "FROM LEFT", "FROM BELOW", "FOR"]
 
 
@@ -39,7 +39,7 @@ def small(s, x, y, k, key, look, name, sub="", up=True, sizes=True):
     v = face(s, x, y, k, key, look, None, under=13, side=14, sizes=sizes)
     lo, hi = K.bounds(s.by[key].solid)
     h, u, n = v.look[0], v.look[2], v.look[4]
-    at = {(round(c[h], 1), round(c[u], 1)): r for c, r in sorted(K.holes(s.by[key].solid, n), key=lambda q: -q[1])}
+    at = {(round(c[h], 2), round(c[u], 2)): r for c, r in sorted(K.holes(s.by[key].solid, n), key=lambda q: -q[1])}
     for (a, b), r in at.items():
         v.circle(a, b, r, fc="white", ec=C_OUT, lw=0.8, zorder=9)
         s.given.setdefault((key, h), set()).add(a)

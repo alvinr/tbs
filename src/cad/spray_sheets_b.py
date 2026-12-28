@@ -86,7 +86,7 @@ def sheet9():
     keep = ["beam", "manifold", "jet", "tie", "clamp", "cl-", "feed-tee", "feed-elbow", "joint-body"]
     a0, k = t.SPRAY_BEAM_TUBE_X_L, 0.2
     x, y = 54, 292
-    v = s.view(x, y, 452, 56, k, a0 - 10, GY - 140, None, look="top")
+    v = s.view(x, y, 452, 56, k, a0 - 10, GY - 140, None, look="top", shop="stations")
     v.see(keep)
     X = lambda q: a0 + q
     broken(v, a0 + 2245, GY - 60, GY + 60)
@@ -103,7 +103,7 @@ def sheet9():
     v.lead(CX - 4, GY + 72, x + 400, y + 68, "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", ha="right", color=HOSE)
 
     x, y, k = 90, 62, 0.5
-    w = s.view(x, y, 176, 136, k, a0 - 12, GY - 136, None, look="top")
+    w = s.view(x, y, 176, 136, k, a0 - 12, GY - 136, None, look="top", shop="left end")
     s.title(x + 88, y + 178, "THE LEFT END, ENLARGED (1:2)")
     w.see(keep)
     broken(w, a0 + 338, GY - 24, GY + 46)

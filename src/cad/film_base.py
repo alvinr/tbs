@@ -11,7 +11,7 @@ class Sheet(S.Sheet):
     TITLE, DOC = "MOVEABLE FILM PLANE", "TBS-FM01 · Film Plane Mechanism"
 
     def __init__(self, n, *a, pack=False, **k):
-        self.SHEETS = "F12" if n[0] == "F" else "E10"
+        self.SHEETS, self.MONO = ("F12", True) if n[0] == "F" else ("E10", False)
         if pack:
             self.TITLE += " — FABRICATION PACK"
         super().__init__(n, *a, **k)

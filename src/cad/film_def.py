@@ -560,7 +560,9 @@ def magnets():
 def magnet():
     """At the origin, its face on +Yd: the case, and the two-arm knob screwed on its stud."""
     d, h, kw, kl = t.MAG_D, t.MAG_H, t.MAG_KNOB_W, t.MAG_KNOB_L
-    return cyl("y", 0, 0, 0, d / 2, -h), K.join(cyl("y", 0, -h, 0, 7, -kl), across("y", [(-kw / 2, -4), (kw / 2, -4), (kw / 2, 4), (-kw / 2, 4)], -h - kl * 0.45, -kl * 0.55))
+    r, stud = t.MAG_STUD[0] / 2, t.MAG_STUD[1]
+    knob = K.join(cyl("y", 0, -h, 0, 7, -kl), across("y", [(-kw / 2, -4), (kw / 2, -4), (kw / 2, 4), (-kw / 2, 4)], -h - kl * 0.45, -kl * 0.55))
+    return K.join(cyl("y", 0, 0, 0, d / 2, -h), cyl("y", 0, -h, 0, r, -stud)), K.cut(knob, cyl("y", 0, -h, 0, r, -t.MAG_KNOB_DEEP))
 
 
 # ── poses ──

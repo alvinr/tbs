@@ -183,7 +183,7 @@ def f3():
         "sleeve (Ø14 × Ø10) → roller → DIN 433 M10 washer → DIN 471 Ø10 circlip.",
         f"4. CARRIAGE PLATE — {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}mm cut from {fmt_stock(CARRIAGE_PLATE_T)} 6061-T6 bar. Axle "
         f"holes in 2 rows (load / keeper) at {SKATE_ROLLER_SP}mm pitch, {CARRIAGE_AXLE_ROW_SP}mm row gap; the J1 3×M8 column "
-        "(on the green-bar centerline) hangs it on the Z (tilt) slide — Sheet F4.",
+        "(on the Z-bar centerline) hangs it on the Z (tilt) slide — Sheet F4.",
         "5. The rail brakes (Sheet E5, Sections A-A/B-B) lock the skate to the rail once the plane is set — toggle clamps at BL + BR, a spring-limited star knob at TR (none at TL).",
         f"6. RAIL-BRAKE SEATS (View C, 304): TR seat = {lg}mm leg + {lt_}mm ledge, {W2}mm wide, welded; cup = {fmt_dia(FP_TR_BRAKE_CUP_OD)} 304 bar bored "
         f"{fmt_dia(FP_TR_BRAKE_CUP_BORE)}, fillet-welded under the ledge on the stud axis, then tap the M6 through. In the cup, bottom up: UHMW pad {fmt_dia(FP_TR_BRAKE_SPRING_OD)} × "
@@ -224,17 +224,17 @@ def f5():
         f"1. X carriage: {fmt_num(L)} × {fmt_num(d)} × {fmt_mm(H)} block with a {fmt_num(FP_HANGER_W)} × {fmt_mm(d - nf)} deep NOTCH across its back face, full height. "
         f"The hanger plate (F6, {fmt_in(FP_HANGER_T)}) seats in the notch, {fmt_mm(d - nf - FP_HANGER_T)} under the cheeks; the cheeks bear on its edges so a side load at the rod end cannot "
         f"rotate it, and 2× M5 flat-head screws at ±{fmt_mm(FP_HANGER_BOLT_X)} on the centerline clamp it to the notch floor (taps drawn hidden — their axis lies in Views A/B).",
-        f"2. Through-slot {fmt_num(slot_w)} × {fmt_mm(slot_h)} (height +0.1/0) for the purple X way ({fmt_in(bt)} × {fmt_in(bw)} 304 flat) + a UHMW pad on each face + the gib on its "
+        f"2. Through-slot {fmt_num(slot_w)} × {fmt_mm(slot_h)} (height +0.1/0) for the X way ({fmt_in(bt)} × {fmt_in(bw)} 304 flat) + a UHMW pad on each face + the gib on its "
         f"film-side edge: {fmt_mm(sy0)} from the front face; in Z the wall under the gib is {fmt_mm(film_wall)}, tapped {FP_GIB_SCREW_N}× M6 THRU at ±{fmt_mm(FP_GIB_SCREW_X)} on the slot's centerline for the gib set screws (M6×{FP_GIB_SCREW_L} flat tip, F4). Set the drag, then Loctite 243. "
         f"WIDTH: the pads come {fmt_mm(XSLIDE_UHMW_T)} ±0.3mm thick, so {fmt_mm(slot_w)} is only the nominal. Measure this carriage's bar and both its pads, mill the slot to their sum plus {XSLIDE_X_SLOT_PLAY[0]:.2f} to {XSLIDE_X_SLOT_PLAY[1]:.2f}mm, and keep the pads with it.",
-        f"3. Z carriage: {fmt_num(zw + FP_ZKEEP_CLR + FP_ZKEEP_LIP_T)} × {fmt_num(zd)} × {fmt_mm(zh)}, a C (T-slot) wrapping the edge-on green Z way: "
+        f"3. Z carriage: {fmt_num(zw + FP_ZKEEP_CLR + FP_ZKEEP_LIP_T)} × {fmt_num(zd)} × {fmt_mm(zh)}, a C (T-slot) wrapping the edge-on Z way: "
         f"{fmt_mm(FP_ZKEEP_LIP_T)} lips reach {fmt_mm(FP_ZKEEP_LIP_W)} behind its edges with {fmt_mm(FP_ZKEEP_CLR)} running clearance off its back — the pad carries the "
         f"load, the lips only catch the bar if the carriage tries to lift off, so they never drag (the lock lever pulls the bar onto them). The plain J1 spacer ({fmt_in(FP_J1_SPACER_W)} bar, F4 View F) runs between the lips. The lock stud sits {FP_ZLOCK_OFFSET}mm off the bar centerline, clear of the bar screws. Slide it on from the bar's free end.",
-        f"4. J2 — the purple X way is WELDED to the Z carriage: the bar end butts the carriage's inboard face square, {J2_FILLET}mm TIG fillet all round "
-        "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
+        f"4. J2 — the X way is WELDED to the Z carriage: the bar end butts the carriage's inboard face square, {J2_FILLET}mm TIG fillet all round "
+        "(308L filler). Weld first, then finish the Z-way slot and check the bar square to it (±0.2mm over its length). "
         f"No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress {XBAR_SF[3]:.0f} MPa at the full-length lever (safety factor {XBAR_SF[4]:.1f}, {XBAR_SF[5]:.1f} at 2× dynamic).",
-        f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
-        f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Cut each lever's 16mm stud to {fmt_mm(FP_LOCK_STUD_L)}: it passes the {fmt_dia(FP_LOCK_PAD_HOLE_D)} hole in the pad (F4) and grips the bar with the hub still {fmt_mm(FP_LOCK_STUD_L - FP_ZLOCK_REACH)} (Z) or {fmt_mm(FP_LOCK_STUD_L - FP_XLOCK_REACH)} (X) off the carriage. Set the pose, then lock; the gibs only drag.",
+        f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the X way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
+        f"onto the Z way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Cut each lever's 16mm stud to {fmt_mm(FP_LOCK_STUD_L)}: it passes the {fmt_dia(FP_LOCK_PAD_HOLE_D)} hole in the pad (F4) and grips the bar with the hub still {fmt_mm(FP_LOCK_STUD_L - FP_ZLOCK_REACH)} (Z) or {fmt_mm(FP_LOCK_STUD_L - FP_XLOCK_REACH)} (X) off the carriage. Set the pose, then lock; the gibs only drag.",
         "6. Break all edges 0.5mm. General tolerance ±0.2mm on machined features; the outside faces are the bar as rolled (304 bar tolerance), not toleranced here; the Z carriage's slot width +0.1/−0mm. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
 
@@ -351,7 +351,7 @@ def lips():
         rows.append(f" {name}: {fmt_mm(y0 - start)} · {fmt_mm(y1 - y0)} · {len(ys)}× @ {fmt_mm((ys[-1] - ys[0]) / (len(ys) - 1))}")
     return "\n".join([
         f"{fmt_in(FP_LIP_BAR)} sq 6061-T6 bar, outer face on the toe; one lip on the bottom flange, one under the top flange",
-        "(brown = the guide rollers). Each rail: 2 identical lips — start from the rail's near end · length ·",
+        "(dashed: the guide rollers). Each rail: 2 identical lips — start from the rail's near end · length ·",
         f"M3 screws ({FP_LIP_SCREW_END}mm in from each end, ≤{FP_LIP_SCREW_PITCH}mm apart):", *rows,
         "Flange: Ø3.4 thru, 90° csk Ø6.5 on its OUTER face (bottom: underside, top: top face) — heads flush.",
         f"Bar: tap M3×0.5 thru; M3×{FP_LIP_SCREW_L} 18-8 flat-heads, Loctite 222. Left rails: each piece stops {FP_LIP_JOINT_GAP}mm short of the cut.",

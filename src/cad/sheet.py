@@ -30,6 +30,7 @@ from matplotlib.text import Annotation, Text                                # no
 import part as P                                                            # noqa: E402
 import kernel as K                                                          # noqa: E402
 import tbs_drawing as td                                                    # noqa: E402
+import threads as TH                                                        # noqa: E402
 from tbs_constants import C_CL, C_DIM, C_OUT                                # noqa: E402
 from tbs_title_block import title_block                                     # noqa: E402
 
@@ -39,6 +40,8 @@ SCHEMATIC, THREAD_GAP = 5.0, 1.6                      # paper mm: a thread this 
 ROOT_GAP = 0.7                                        # paper mm between crest and root line, the least ISO 6410-1 allows
 SCREW, RIVNUT = "#8A8F98", "#A8763A"
 HATCH = {"steel": "////", "stainless": "////", "6061": "\\\\\\\\", "6063": "\\\\\\\\", "plywood": "----"}
+PLAIN = ["////", "\\\\\\\\", "//////", "\\\\\\\\\\\\", "///", "\\\\\\"]          # black and white sheets: a part takes the first its neighbors in the section leave
+SOFT = ["xxxx", "xxxxxx", "xx"]                         # the same for plastics and rubber
 W, H = 558.8, 431.8                                      # ANSI C, landscape (mm)
 MM = 1 / 25.4
 PX = 7                                                   # hidden-line pixels per paper mm
@@ -109,12 +112,15 @@ class Sheet:
     SHEETS, TITLE, DOC = 1, "", ""                      # a system's own Sheet class sets these three
     LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
     TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
+    NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension may stand inside a shorter one}
+    MONO = False                                        # True: a shop drawing, white parts and black lines
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
 
     def __init__(self, n, subtitle, scale_note, parts, js, size=(W, H)):
         self.n, self.parts, self.js, (self.w, self.h) = n, parts, js, size
         self.by = {p.key: p for p in parts}
         self.d, self.said, self.moved, self.breaks = (0, 0), [], [], []
+        self.dims, self.bare, self.hatched = [], set(), {}
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1], zorder=5)
@@ -434,6 +440,40 @@ class Sheet:
             self.ax.plot([x, x + w], [y - pitch / 2] * 2, color="#DDDDDD", lw=0.4)
         return y
 
+    def _on_a_part(self, x, y):
+        """A pixel of the page on a part's face: a white one shows no ink."""
+        for ax in self.fig.axes:
+            if any(q.contains_point((x, y)) for q in ax.patches):
+                return True
+            u, w = ax.transData.inverted().transform((x, y))
+            for q in ax.images:
+                (x0, x1, z0, z1), g = q.get_extent(), q.get_array()
+                i, j = int((w - z0) / (z1 - z0) * g.shape[0]), int((u - x0) / (x1 - x0) * g.shape[1])
+                if 0 <= i < g.shape[0] and 0 <= j < g.shape[1] and g[i, j, 3] > 0:
+                    return True
+        return False
+
+    def nested(self):
+        """Dimensions on one side of a view, shortest inside: [(longer label, shorter label that stands outside it)]."""
+        out = []
+        for g in {q[0] for q in self.dims}:
+            rows = sorted((q for q in self.dims if q[0] == g), key=lambda q: q[3] if g[2] else -q[3])
+            lines = []
+            for q in rows:
+                if lines and abs(lines[-1][-1][3] - q[3]) < 1.5:
+                    lines[-1].append(q)
+                else:
+                    lines.append([q])
+            for i, inner in enumerate(lines):
+                for outer in lines[i + 1:]:
+                    hit = [(a, b) for a in inner for b in outer if min(a[2], b[2]) - max(a[1], b[1]) > 0.5]
+                    if not hit:
+                        continue
+                    a, b = max((p[0] for p in hit), key=lambda q: q[2] - q[1]), max((p[1] for p in hit), key=lambda q: q[2] - q[1])
+                    if a[2] - a[1] > 1.05 * (b[2] - b[1]) + 0.3 and (self.n, a[4], b[4]) not in self.NEST_KEEP:
+                        out.append((a[4].replace("\n", " "), b[4].replace("\n", " ")))
+        return out
+
     def faults(self):
         """Labels that overlap each other, sit on the drawing without a white backing, leave the page or stand needlessly far from their feature."""
         self.fig.canvas.draw()
@@ -456,6 +496,8 @@ class Sheet:
                 for m, b in zip(texts, box):
                     if m is not q and ((p[:, 0] > b.x0 + 2) & (p[:, 0] < b.x1 - 2) & (p[:, 1] > b.y0 + 2) & (p[:, 1] < b.y1 - 2)).any():
                         ink.append(f"leader of '{name(q)}' crosses: {name(m)}")
+        ink += [f"a longer dimension stands inside a shorter one: {a} inside {b}" for a, b in self.nested()]
+        ink += [f"bought part without its thread (threads.py): {q}" for q in sorted(self.bare)]
         ink += [f"long leader ({mm:.0f}mm, a clear spot stands {spot:.0f}mm away): {name}" for name, mm, spot in self.needless()]
         on = self._under()
         for q, _, p, lines in on:
@@ -477,7 +519,7 @@ class Sheet:
         n, near = g.shape[0], max(1, int(TIP_REACH * MM * self.fig.dpi))
         for who, (x, y) in tips:
             c = g[max(0, int(n - y) - near):max(0, int(n - y) + near + 1), max(0, int(x) - near):max(0, int(x) + near + 1)]
-            if (not c.size or c.min() > 250) and not any(k == self.n and who.startswith(w) for k, w in self.TIP_KEEP):
+            if (not c.size or c.min() > 250) and not (self.MONO and self._on_a_part(x, y)) and not any(k == self.n and who.startswith(w) for k, w in self.TIP_KEEP):
                 ink.append(f"leader points at nothing: {who}")
         for q in blocks:
             q.set_visible(True)
@@ -530,13 +572,15 @@ class View:
         return patch
 
     def poly(self, pts, fc="white", ec=C_OUT, lw=0.8, zorder=4, **k):
+        fc = "white" if self.s.MONO and fc != "none" else fc
         return self.add(Polygon(pts, closed=True, fc=fc, ec=ec, lw=lw, zorder=zorder, **k))
 
     def rect(self, x, z, w, h, **k):
         return self.poly([(x, z), (x + w, z), (x + w, z + h), (x, z + h)], **k)
 
     def circle(self, x, z, r, **k):
-        return self.add(Circle((x, z), r, **{"fill": False, "ec": C_OUT, "lw": 0.8, "zorder": 6} | k))
+        k = {"fill": False, "ec": C_OUT, "lw": 0.8, "zorder": 6} | k
+        return self.add(Circle((x, z), r, **k | ({"fc": "white"} if self.s.MONO and k["fill"] else {})))
 
     def line(self, xs, zs, clip=True, **k):
         q, = self.ax.plot(xs, zs, **{"color": C_OUT, "lw": 0.7, "zorder": 7} | k)
@@ -550,9 +594,41 @@ class View:
     def face(self, p, loops, hatch=None, color=None, zorder=4, lw=1.0, breaks=True):
         weld = p.make == "weld"
         h = HATCH.get(p.mat) if (self.hatch if hatch is None else hatch) and not weld and not p.plain else None
-        self.add(PathPatch(path_of(loops), fc=color or p.color, ec=WELD if weld else C_OUT, lw=lw, hatch=h, zorder=zorder))
+        mono = self.s.MONO
+        if mono and not p.plain:
+            h = "xxxxxxxx" if weld else self._own_hatch(p)
+        self.add(PathPatch(path_of(loops), fc="white" if mono else color or p.color, ec=WELD if weld and not mono else C_OUT, lw=lw, hatch=h, zorder=zorder))
         if breaks:
             self.breaks(loops, zorder)
+
+    def _own_hatch(self, p):
+        """A hatch no part touching this one has on the sheet."""
+        done = self.s.hatched
+        if p.key not in done:
+            a, b = K.bounds(p.solid)
+            near = {h for q, h in done.items() if q in self.s.by and all(lo - 0.5 < d and hi + 0.5 > c for lo, hi, c, d in zip(a, b, *K.bounds(self.s.by[q].solid)))}
+            pool = ["----"] if p.mat == "plywood" else PLAIN if p.mat in HATCH or p.mat == "brass" else SOFT
+            done[p.key] = next((h for h in pool if h not in near), pool[0])
+        return done[p.key]
+
+    def _bought_threads(self, p, at):
+        """The thread a bought part carries, where the section runs through its middle."""
+        rows = TH.of(p.name)
+        if rows is None:
+            self.s.bare.add(p.name)
+        h, _, v, _, n, _ = self.look
+        for d, pitch, hole, face in rows or ():
+            for inner, r, a, c, length in K.rounds(p.solid):
+                if inner == hole and abs(r - face / 2) < 0.06 and abs(c[n]) < 0.05 and abs(a[n] - at) < 0.6 and length > pitch:
+                    T = lambda u, w, a=a, c=c: (a[h] + u * c[h] - w * c[v], a[v] + u * c[v] + w * c[h])
+                    minor = d / 2 - 0.6134 * pitch
+                    if d * self.k >= SCHEMATIC:
+                        _threads(self, T, (d / 2, minor), pitch, 0, length, 4.2 if hole else 4.4)
+                    else:
+                        root = min(minor, max(d / 2 - ROOT_GAP / self.k, d / 4))
+                        for w in (-root, root):
+                            (x0, y0), (x1, y1) = T(0, w), T(length, w)
+                            self.line([x0, x1], [y0, y1], color=C_OUT, lw=0.4, ls="-", zorder=4.7)
 
     def breaks(self, loops, zorder):
         """Break line wherever cut material runs out of the window."""
@@ -587,6 +663,7 @@ class View:
                 for loops in K.slice(p.solid, n, at, h, v):
                     got.add(p.key)
                     self.face(p, loops, **k)
+                self._bought_threads(p, at)
         self.pins(at, got, pull, fasteners)
         return got
 
@@ -628,8 +705,12 @@ class View:
         if not keep:
             return
         img, segs = _hidden_line(keep, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)
-        if mono:
+        if mono or self.s.MONO:
+            weld = (np.abs(img[..., :3] / np.maximum(img[..., :3].max(axis=2, keepdims=True), 1e-9) - np.array(to_rgb(WELD)) / max(to_rgb(WELD))) < 0.02).all(axis=2) & (img[..., 3] > 0)
             img[..., :3] = 1
+            if self.s.MONO:                              # a weld: close black strokes
+                r, q = np.indices(weld.shape)
+                img[weld & ((r + q) % 9 < 2), :3] = 0.1
         elif faint:
             img[..., :3] = 1 - (1 - img[..., :3]) * 0.45
         q = self.ax.imshow(img, extent=(x0, x1, z0, z1), origin="lower", interpolation="nearest", zorder=zorder, aspect="equal")
@@ -669,6 +750,7 @@ class View:
 
     def dh(self, x0, x1, py, s, fs=6.4, shift=0, **k):
         """Horizontal dimension on the paper line py, with witness lines when they are asked for (from=z); `shift` moves the label sideways, mm of paper."""
+        self._measured("h", x0, x1, py, k.get("ref"), s)
         self._witness([x0, x1], k.pop("ref", None), self.Z(py), False)
         td.draw_dim_h(self.ax, x0, x1, self.Z(py), s, **{"fs": fs, "font": FONT, "zorder": 30} | k)
         self._unclip()
@@ -676,11 +758,19 @@ class View:
         self.ax.texts[-1].mates = [self.ax.lines[-1], self.ax.artists[-1]]
 
     def dv(self, px, z0, z1, s, fs=6.4, shift=0, **k):
+        self._measured("v", z0, z1, px, k.get("ref"), s)
         self._witness([z0, z1], k.pop("ref", None), self.X(px), True)
         td.draw_dim_v(self.ax, self.X(px), z0, z1, s, **{"fs": fs, "font": FONT, "zorder": 30} | k)
         self._unclip()
         self.ax.texts[-1].set_y((z0 + z1) / 2 + self.sz * shift / self.k)
         self.ax.texts[-1].mates = [self.ax.lines[-1], self.ax.artists[-1]]
+
+    def _measured(self, way, a, b, line, ref, label):
+        """Keeps a dimension's span and line, in paper mm, and the side of the part it stands on, for nested()."""
+        px, pz = (lambda q: self.x + self.sx * (q - self.x0) * self.k), (lambda q: self.y + self.sz * (q - self.z0) * self.k)
+        along, over = (px, pz) if way == "h" else (pz, px)
+        part = (self.y + self.h / 2 if way == "h" else self.x + self.w / 2) if ref is None else sum(over(q) for q in (ref if isinstance(ref, tuple) else (ref,))) / (len(ref) if isinstance(ref, tuple) else 1)
+        self.s.dims.append(((id(self), way, line > part), *sorted((along(a), along(b))), line, label))
 
     def _witness(self, ends, ref, at, vert):
         if ref is None:
@@ -946,7 +1036,7 @@ def symbol(v, j, at, d, z=8, bare=False):
         h, cone = c["head_d"] / 2, c["head_d"] / 2 - r
         body(cone)
         poly([(0, -h), (cone, -r), (cone, r), (0, h)], SCREW, zo=z + 1)
-        line(cone, -r, cone, r, lw=1.2, color=SCREW, zo=z + 1.1)
+        line(cone, -r, cone, r, lw=1.2, color="white" if v.s.MONO else SCREW, zo=z + 1.1)
         socket, start = 0.55 * c["head_h"], cone
     elif c["kind"] == "hex":
         block(0, tip, r, SCREW, zo=z + 1)

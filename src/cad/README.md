@@ -23,6 +23,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `clip_rule.py` | how far apart pipe and cable clips may stand |
 | `ply_cut.py`, `grp_cut.py` | the plywood and grating cut plans: pieces, nesting and saw cuts |
 | `sheet.py` | `Sheet`, `View`: true-scale sections and hidden-line elevations cut from the solids, dimensions, leaders, notes |
+| `threads.py` | the threads on bought parts that are no catalog fastener: rod ends, clamp spindles, magnet studs, weld studs, press-fit nuts |
 | `sheets.py` | runs a system's sheets, checks the labels and their leaders, compares the text with today's sheets, builds the side-by-side page |
 | `viewer.py`, `assembly.py` | the web viewer, and the node tree its motions turn |
 | `webmodel.py`, `<name>_web.py` | a 3D model put together from definitions alone, with its tags, scenes and labels; listed in `viewer.WEB`, all 11 of them |
@@ -98,6 +99,9 @@ Systems: container disc drum electrical film ibc mini panel shelf spray vent wal
     symbolic. Narrower: the outline and thin root lines, 0.7mm in on paper at least as ISO 6410-1 asks (`ROOT_GAP`); under 2.5mm, the outline alone. The size in each view decides, so two scales on a sheet can show two forms. Both limits are ours, not a standard's.
   - Only the threaded length, a full line where it ends (`THREAD` in `part.py`, `thread_min` in the catalog). Rivets have none; hex nuts are drawn whole.
   - The screw covers the hole's thread. Past its tip the hole shows its own: right through a tapped plate, bar, tube wall or flange; to its depth in a blind hole. A section without fasteners shows the tapped holes' threads.
+  - A bought part with a thread has a row in `threads.py`. One whose name sounds threaded and has none is a fault on every sheet that cuts it.
   - A tapped plate is tapped through (`tap=0`). Blind on purpose, as a part or a bearing face stands behind: the film plane's J1 spacers, rack-back stops and X carriages. Blind in solid parts: shaft and axle ends, the stile plugs.
 - Every section shows its fasteners; face views of single parts show bare holes. Every length carries `mm`. American spelling.
+- Dimensions nest: on each side of a view the shortest stands inside and the longest outside. `sheets.py` checks it line by line; an exception goes in `NEST_KEEP` with its reason.
+- Fabrication sheets are black and white (`MONO` on the sheet): white parts, black lines, blue only for center lines and titles. Parts that touch in a section get different hatching, plastics are cross-hatched, and welds have close strokes.
 - Finish at 0 label faults, then look at every sheet: views that collide, labels far from their part, empty areas, unreadable text.

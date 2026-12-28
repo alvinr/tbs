@@ -2724,6 +2724,8 @@ MAG_H        = 9        # magnet case thickness (mm) — standing proud of the m
 MAG_STUD_L   = 10       # M6 × 1 stud length (mm) — the handling knob screws on
 MAG_STUD_D   = 6        # stud thread (mm), M6
 MAG_KNOB_W   = 29       # two-arm knob span (mm) — McMaster 65035K26, M6 × 1 blind thread 12mm deep
+MAG_STUD     = (6, 10)  # the magnet's stud: M6 x 1, 10mm long (5819K127 drawing)
+MAG_KNOB_DEEP = 12      # the knob's blind thread (65035K26 drawing)
 MAG_KNOB_L   = 19       # knob length (mm) — seats on the magnet; magnet + knob = MAG_H + MAG_KNOB_L proud
 MAG_INSET    = 19       # magnet center inboard of the muslin edge (mm) — centered on the strip (MAG_TAPE_W/2 − MAG_TAPE_OUT = 50/2 − 6)
 MAG_TAPE_W   = 50       # receptive strip width (mm) — cut across the 24-3/8in sheet (the 42mm face sits on it)

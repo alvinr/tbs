@@ -14,7 +14,7 @@ from film_sheets_d import tap
 from sheet import FONT
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 
-GUIDE = "#B05A00"
+GUIDE = "#1A1A1A"
 
 
 def f2():
@@ -31,22 +31,22 @@ def f2():
         v = s.view(x, y, (hi[1] - lo[1]) * k + 4, 18, k, lo[1] - 10, c.zb - 5, look="left")
         v.see([g], fasteners=False)
         s.text(12, y + 14, f"{name}\n{count} OFF", bold=True, fs=6.4)
-        v.dh(lo[1], hi[1], y - 3, f"CUT {fmt_mm(hi[1] - lo[1])}", ref=c.zb, above=False)
+        v.dh(lo[1], hi[1], y - 15 if both or key == "stub" else y - 3, f"CUT {fmt_mm(hi[1] - lo[1])}", ref=c.zb, above=False)
         v.dv(x - 5, c.zb, c.zt, fmt_stock(t.FP_RAIL_WEB), ref=lo[1])
         ends = [(lo[1], 1), (hi[1], -1)] if both else [(hi[1], -1)] if key == "stub" else []
         for e, q in ends:
             for m, d in enumerate((a, b)):
                 v.cl(e + q * d, c.zb - 9, e + q * d, c.zb + 16)
-                v.dh(*sorted((e, e + q * d)), y - 9 - 6 * m, fmt_mm(d), ref=c.zb, above=False, fs=5.8)
+                v.dh(*sorted((e, e + q * d)), y - 3 - 6 * m, fmt_mm(d), ref=c.zb, above=False, fs=5.8)
         if both:
-            v.lead(lo[1] + b, c.zb, x + 60, y - 15, f"4× M8: Ø9, 90° csk Ø18 — {csk}")
+            v.lead(lo[1] + b, c.zb, x + 60, y - 6, f"4× M8: Ø9, 90° csk Ø18 — {csk}")
         elif key == "removable":
             v.text((lo[1] + hi[1]) / 2, (c.zb + c.zt) / 2, "holes: see DETAIL N (near end) + DETAIL F (cut end) below", bg=True)
             v.cl(hi[1] + t.FP_LIFT_THUMB_YD, c.zb - 9, hi[1] + t.FP_LIFT_THUMB_YD, c.zb + 16)
         else:
             for m, d in enumerate((c0, c1)):
                 v.cl(lo[1] + d, c.zb - 9, lo[1] + d, c.zb + 16)
-                v.dh(lo[1], lo[1] + d, y - 10 - 7 * m, fmt_mm(d), ref=c.zb, above=False, fs=5.8)
+                v.dh(lo[1], lo[1] + d, y - 3 - 6 * m, fmt_mm(d), ref=c.zb, above=False, fs=5.8)
             v.lead(hi[1] - b, c.zb, x + 60, y + 14, f"2× M8: Ø9, 90° csk Ø18 — {csk}")
             v.lead(lo[1] + c1, c.zb, x + 60, y + 4, f"2× M6: Ø6.6, 90° csk Ø12.4 — {csk}")
     k, y = 1 / 1.5, 156
@@ -104,7 +104,7 @@ def f2():
     v.see([g], fasteners=False)
     v.dv(110, by, by + t.XSLIDE_UHMW_T, fmt_mm(t.XSLIDE_UHMW_T), ref=x1, right=True)
     v.dv(122, by + t.XSLIDE_UHMW_T, by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T, fmt_in(t.FP_RACK_STOP_T), ref=x1, right=True)
-    s.text(12, y - 8, f"S2 plan: UHMW (white) faces the pinhole; 2× M4 tapped {t.FP_RACK_STOP_SCREW_DEPTH}mm deep", fs=6.2)
+    s.text(12, y - 8, f"S2 plan: the thin layer, UHMW, faces the pinhole; 2× M4 tapped {t.FP_RACK_STOP_SCREW_DEPTH}mm deep", fs=6.2)
     # L: lips
     v = s.view(222, y - 30, 72, 84, 0.95, tl.wo - 8, zb - 6)
     s.title(210, y + 58, "DETAIL L — RAIL LIPS ×12 (2 per rail): section on a lip screw", ha="left")
@@ -150,7 +150,7 @@ def f3():
         v.cl(c.cx - wide / 2 - 3, z, c.cx + wide / 2 + 3, z)
         v.dh(c.cx - wide / 2, c.cx + wide / 2, y - 6, fmt_mm(wide), ref=z - od / 2, above=False)
         v.dv(210, z - od / 2, z + od / 2, fmt_dia(od), ref=c.cx - wide / 2)
-        v.dv(244, z - t.SKATE_ROLLER_BORE_D / 2, z + t.SKATE_ROLLER_BORE_D / 2, f"{fmt_dia(t.SKATE_ROLLER_BORE_D)} +{t.SKATE_ROLLER_BORE_TOL:g}/0", ref=c.cx + wide / 2, right=True)
+        v.lead(c.cx + wide / 2, z + t.SKATE_ROLLER_BORE_D / 2, 246, y + 24, f"bore {fmt_dia(t.SKATE_ROLLER_BORE_D)}\n+{t.SKATE_ROLLER_BORE_TOL:g}/0")
     # C: brake seats
     q = D.Corner("TR")
     k, y, base = 1.2, 226, q.zt
@@ -218,10 +218,10 @@ def f3():
     v.dv(280, z0, z1, fmt_mm(z1 - z0), ref=x0)
     for p, u in zip([z0, *j1], j1):
         v.dv(290, p, u, fmt_mm(u - p), ref=(x0 if p == z0 else b.bc, b.bc))
-    v.dv(402, z0, load, fmt_mm(load - z0), ref=(x1, ax[1]), right=True)
-    v.dv(402, load, keep, fmt_mm(keep - load), ref=ax[1], right=True)
-    v.dv(414, load, gz[0], fmt_mm(gz[0] - load), ref=(ax[1], b.py), right=True)
-    v.dv(414, *gz, fmt_mm(gz[1] - gz[0]), ref=b.py, right=True)
+    v.dv(414, z0, load, fmt_mm(load - z0), ref=(x1, ax[1]), right=True)
+    v.dv(414, load, keep, fmt_mm(keep - load), ref=ax[1], right=True)
+    v.dv(402, load, gz[0], fmt_mm(gz[0] - load), ref=(ax[1], b.py), right=True)
+    v.dv(402, *gz, fmt_mm(gz[1] - gz[0]), ref=b.py, right=True)
     v.lead(ax[1] + 6, keep + 1, 432, 382, "4× Ø6.6, 90° csk Ø12.4 on the OUTER face\n(M6 flat-head → axle; 2 load + 2 keeper)")
     v.lead(b.py + 2.8, gz[1] - 1, 432, 316, "2× Ø5.5 thru on the plate center — guide bracket\n(M5×25 flat-head → J1 spacer, Detail G)")
     v.lead(b.bc + 4.5, j1[1], 432, 258, "J1: 3× Ø9 in one column, 90° csk Ø18 on the RAIL-side\nface (M8×20 flat-head → J1 spacer, Sheet F4)")

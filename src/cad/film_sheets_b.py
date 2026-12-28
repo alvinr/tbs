@@ -21,7 +21,7 @@ def group(tag, *names):
 
 def e5():
     c, P, J = corner("BL", rails=True)
-    s = Sheet("E5", "Corner carriage detail — acetal skate on 3×1.5 6061 Al U-channel + cross-slides + how the corner pivots on its rod end", "A 1:2 · B 1:1.25 (swung 1:2.4) · SECTIONS 1:1.3 · C 1.25:1 (mm)", P, J)
+    s = Sheet("E5", "Corner carriage detail — acetal skate on 3×1.5 6061 Al U-channel + cross-slides + how the corner pivots on its rod end", "A 1:2 · B 1:1.25 (swung 1:2.4) · SECTIONS 1:1.3 · C 1.25:1 · D 1.2:1 (mm)", P, J)
     # A: side elevation from the film side, the cross-slides outside the cut taken away
     k, y = 1 / 2, 222
     y0, z0 = c.py - 230, c.zc - 135
@@ -38,7 +38,7 @@ def e5():
     for z in (c.zb - 38, c.zt + 38):
         v.text(a, z, "A", bold=True, fs=8, bg=True)
     v.lead(y0 + 60, c.zc - 4, 14, 236, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", **WHITE)
-    v.lead(c.brake_y - 40, c.zt + 30, 14, 372, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along\nthe rail: base on a 304 seat angle, M4 spindle lengthened to\nthe top flange, handle toward the pinhole (Section A-A)")
+    v.lead(c.brake_y - 40, c.zt + 30, 14, 372, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along\nthe rail: base on a 304 seat angle, M4 spindle lengthened to\nthe top flange, handle toward the pinhole (View D, Section A-A)")
     v.lead(c.ty - 50.8, c.zt + 70, 14, 350, "2x2 6061 Al frame angle + ACM/muslin (dashed) —\nrises UP (the rigid plane)")
     v.lead(c.py + 34, c.zt + 4, 196, 372, "CARRIAGE PLATE 6061-T6 (red) — the skate axles + J1\nhang off it (hole pattern + dimensions: Sheet F3)", color=RED)
     v.lead(b + 8, c.zc + 9, 214, 346, "4-wheel acetal skate (dashed) — Ø1¼in (31.8mm) LOAD\nrollers on the bottom flange + Ø1⅛in (28.6mm) KEEPER\nrollers under the top flange (captive) + 2 GUIDE\nrollers between them (F3 Detail G)", **WHITE)
@@ -66,7 +66,30 @@ def e5():
     v.lead(c.cx - 12, c.zb + 12, 318, 274, "GUIDE ROLLERS 6001-2RS ×2\n(dashed: at the skate center,\nbetween the roller pairs) —\nbottom on the web, top on the\ntop lip: they carry the roll\ncouple (F3 Detail G)", ha="right", color=GUIDE)
     v.ax.annotate("", xy=(c.cx, c.zb + 7), xytext=(c.cx, c.zc + 1), arrowprops=dict(arrowstyle="-|>", color="#C0202A", lw=1.4), zorder=40)
     v.text(c.cx, c.zc + 3, "WEIGHT", bg=True, fs=5.4)
+    brake_side(s, c)
     return section_bb(s, c, k)
+
+
+def brake_side(s, c):
+    """D: the rail brake whole, from the rail's web side; View A has the Z way in front of it."""
+    k, y, base = 1.2, 330, c.zt + t.FP_RAIL_BRAKE_LEDGE_H
+    g = "BL-sk-brake-"
+    s.title(412, 402, "D — RAIL BRAKE  (from the rail's web side; pinhole to the right)", ha="left")
+    v = about(s, 440, y, 104, 56, k, c.brake_y - 28, c.zt + 14, look="right")
+    v.see([g, "BL-sk-plate", "BL-rl-stub", "BL-rl-removable"], fasteners=True)
+    v.hidden(g + "seat")
+    for a, b in ((c.zt + 4, base + 10.5), (base + 18, base + 0.87 * 25.4)):
+        v.thread((c.brake_y, a), (c.brake_y, b), 4)
+    lo, hi = K.bounds(s.by[g + "seat"].solid)
+    end = K.bounds(s.by[g + "handle"].solid)[0][1]
+    v.lead(end + 8, base + 23, 520, 396, "handle")
+    v.lead(c.brake_y - 6, base + 14, 414, 394, "hold-down arm")
+    v.lead(c.brake_y, base + 5, 412, 372, "M4 spindle,\nlengthened;\n2 nuts")
+    v.lead(c.brake_y + 4, c.zt + 2, 412, 350, "neoprene tip\non the top\nflange")
+    v.lead((lo[1] + hi[1]) / 2 + 6, base + 9, 462, 396, "clamp 5128A63: base + bracket")
+    v.lead(lo[1] + 4, base - 1, 500, 322, "304 seat angle: ledge over the rail,\nleg behind it (dashed)")
+    v.lead(lo[1] + t.FP_BRAKE_SEAT_SCREW_END, base - t.FP_BRAKE_SEAT_DROP, 412, 322, "2× M4 flat-head: seat leg →\ncarriage plate (hidden)")
+    v.lead(lo[1] + 6, base + 3, 508, 368, "2× M4: base → ledge")
 
 
 def guides(v, c):

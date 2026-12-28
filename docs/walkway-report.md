@@ -291,9 +291,10 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 
 | Component | Specification |
 |-----------|--------------|
-| Post (×5) | 2×2×0.120in steel SHS, 99mm tall, standing on its 5/16in foot plate on the 5/16in floor-anchor sub-plate (outside the tray; trimmed by both plates so deck level and clearances hold) |
-| Foot plate | 165×80mm × 5/16in steel plate, bolted with **4× M12×30** into the sub-plate's tapped holes (§5.2) |
-| Rib (×5) | 110×80mm × 5/16in steel plate between the post and the foot, down the middle of the bolts. Without it the foot bends at 583 MPa under a punch-out arm; with it, 32 MPa |
+| Post (×5) | 2×2×1/4in steel SHS under the two standard arms, 4×2×1/4in tube under the three punch-out arms, so each is as wide as its arm; 99mm tall, standing on its 5/16in foot plate on the 5/16in floor-anchor sub-plate (outside the tray; trimmed by both plates so deck level and clearances hold) |
+| Top plate (×5) | 1/4in steel plate let into the post's open top, 5mm bevel weld all round, ground flush (WW13). The arm meets the post level with its top, where only the ends of its two side walls would hold the arm's pull |
+| Foot plate | 165×80mm × 5/16in steel plate, 165×127mm under a punch-out arm, bolted with **4× M12×30** into the sub-plate's tapped holes (§5.2) |
+| Rib (×5) | 110×80mm × 5/16in steel plate between the post and the foot, down the middle of the bolts. Without it the foot bends at 367 MPa under a punch-out arm; with it, 30 MPa |
 | Arm — standard (×2) | 2×1×0.120in steel tube reaching X=580mm, the grate inner edge (SF 2.06) |
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
 | Positions | Yd 250 / 800 / 1,180 / 1,560 / 2,110 |
@@ -310,8 +311,10 @@ through-wall hardware is needed.
 
 **Load path.** Operator load travels grate → arm → post → foot plate → sub-plate → floor
 cross-member. The longest cantilever is the punch-out arm (605mm); under the US IBC/OSHA 300 lbf
-tip load it needs the 4×1 tube, while the standard 305mm arms stay 2×1 and the post carries SF 2.68
-(§9, `walkway_load.py`). The load tries to lift the plate's door side with 4.3 kN under each punch-out arm. Four
+tip load it needs the 4×1 tube, while the standard 305mm arms stay 2×1.
+The arm meets the post level with its top. An open tube end holds little there: with 0.120in walls and no plate the joint fails at a quarter of the load on the punch-out legs.
+The 1/4in walls and the top plate bring it to SF 2.3 on the punch-out legs and 2.5 on the standard ones, where the arm gives way first ([CIDECT Design Guide 3](https://res.cloudinary.com/engineering-com/image/upload/v1691093793/tips/CIDECT-Design_Guide_03_Ed02_mhxoam.pdf),
+eqs 5.3 and 5.5; a finite-element sum of the joint gives 2.4 and 2.6) (§9, `walkway_load.py`). The load tries to lift the plate's door side with 4.3 kN under each punch-out arm. Four
 self-drilling screws opposite the leg hold it down to a floor cross-member, 1.1 kN each (§5.2).
 
 ### 5.2 Floor Anchoring — Sub-Plate (Strongback)
@@ -481,11 +484,13 @@ so they cannot drift from the geometry.
 | Wall-bolt length (M12×75; 2 head shims std, none widened) | needs 74 mm | 75 mm | — | grip 47 mm std / 52 mm widened = 9.5/12.7 plate + 30 corrugation (one 1.6 mm sheet) + 7.9/9.5 leg; protrudes 4.2–4.5 mm past the nut |
 | Floor-leg STD arm | 406 N·m | 838 N·m | 2.06 | 2×1×0.120, 305 mm cant. |
 | Floor-leg punch-out arm | 807 N·m | 1605 N·m | 1.99 | 4×1×0.120, 605 mm cant. |
-| Floor-leg post | 807 N·m | 2158 N·m | 2.68 | 2×2×0.120 SHS |
-| Floor-leg foot plate + rib | 32 MPa | 250 MPa | 7.9 | 80 mm foot with the 110×80 mm × 5/16in rib as one section; the foot alone would see 583 MPa |
-| Floor-leg post wall at the rib | 7.8 kN | 16.3 kN | 2.09 | the rib's top pulls on the 0.120in tube wall: yield line at 250 MPa. The post's base weld is given no share |
+| Floor-leg post | 807 N·m | 6892 N·m | 8.5 | 4 × 2 × 1/4in on the punch-out legs, 2 × 2 × 1/4in on the standard ones; the punch-out one governs |
+| Floor-leg punch-out arm on the post's top | 807 N·m | 1872 N·m | 2.3 | at the limit load, 250 MPa: CIDECT Design Guide 3, eqs 5.3 and 5.5, where the arm gives way before the post's walls (2592 N·m). A finite-element sum of the joint gives 2.4. Both count on the post's 1/4in top plate |
+| Floor-leg STD arm on the post's top | 406 N·m | 1007 N·m | 2.5 | at the limit load, 250 MPa: CIDECT Design Guide 3, eqs 5.3 and 5.5, where the arm gives way before the post's walls (2592 N·m). A finite-element sum of the joint gives 2.6. Both count on the post's 1/4in top plate |
+| Floor-leg foot plate + rib | 30 MPa | 250 MPa | 8.4 | 127 mm foot with the 110×80 mm × 5/16in rib as one section; the foot alone would see 367 MPa |
+| Floor-leg post wall at the rib | 8.0 kN | 56.4 kN | 7.10 | the rib's top pulls on the 1/4in tube wall: yield line at 250 MPa. The post's base weld is given no share |
 | Floor-leg bolts (WF4b) | 1.8 kN/bolt | 40.5 kN | 22 | M12 Gr.8.8 in tension, the door-side pair |
-| Floor sub-plate, at the leg bolts | 58 MPa | 250 MPa | 4.3 | 5/16in plate bent between the screw line and the foot, over the width the screws reach at 30° |
+| Floor sub-plate, at the leg bolts | 65 MPa | 250 MPa | 3.8 | 5/16in plate bent between the screw line and the foot, over the width the screws reach at 30° |
 | Floor sub-plate screws (WF4a) | 1082 N/screw | 6479 N | 6.0 | #14 in the assumed cross-member at X95, 185 mm from the plate's tray edge; 4 screws to a long arm. Pull-out in 4 mm steel, 0.85·t·d·Fu |
 | Combined corner plate | 1612 N | 161856 N | 100 | ⅜in plate, 4× M12; shared with the BR film rail |
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
@@ -560,13 +565,14 @@ practical fillets for the plate thickness.
 | WW3 | Gusset → leg + gusset → arm | 5mm | braces the arm root; AWS D1.1 min for 5/16 / ⅜in plate |
 | WW4 | Reinforcing plate → outer corrugation crests | 5mm stitched, 2 × 50mm on each of 2 crests | carries the wall-bolt tension into the wall (§9) |
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
-| WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
-| WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm on 3 sides, 3mm bevel flush on the tray side | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
+| WW6 | Floor-leg arm → post, each as wide as the other (GOVERNING) | 5mm fillet underneath; on top + both sides a bevel through the wall, ground flush | 4×1 arm: root M 807 N·m → 36 kN on the top weld vs 89 kN, SF 2.5. The post behind it: §9 |
+| WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm on 3 sides, 5mm bevel flush on the tray side | base M 807 N·m → SF 6.5; also carries the 1334 N vertical in shear |
 | WW8 | Wall cleat — back-plate + shelf | 5mm | along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7) |
 | WW9 | Combined corner plate — walkway beam seat + upstand, and the BR film-rail seat | 6mm | under each seat and up its open ends, the full height of the upstand; none on top, where the beam and the rail lie. Under the beam seat it stops for 20mm at the bolt's washer. Beam seat: 1612 N at mid-seat → 114 N/mm, SF 10.7. Film-plane Sheet F11 |
 | WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
 | WW11 | Deck end seat → end floor-leg arm tip / inner long beam side; deck seat → near cantilever arm, beside the pipe opening | 5mm | all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9) |
-| WW12 | Floor-leg rib → foot plate + post | 5mm both sides | along the foot and up the post; the corner clipped 10mm over WW7. The rib pulls 7.8 kN on the post → SF 18 |
+| WW12 | Floor-leg rib → foot plate + post | 5mm both sides | along the foot and up the post; the corner clipped 10mm over WW7. The rib pulls 8.0 kN on the post → SF 18 |
+| WW13 | Floor-leg top plate → post, inside its open top | 5mm bevel all round, ground flush | 18 kN along each of the two sides beside the arm vs 55 kN, SF 3.0 |
 | CJ/W (IBC-owned) | Half-lap seat + arm end-plate welds | 5mm | IBC-frame schedule — cross-ref, not scheduled here |
 <!-- END load:welds -->
 
@@ -645,14 +651,16 @@ are in the **IBC-frame** cut list, not here.
 | Right-rectangle outer long beam — near run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle outer long beam — far run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle end beam | 2×1×0.120in tube | 143 | 2 |
-| Floor-leg post | 2×2×0.120in SHS | 99 | 5 |
+| Floor-leg post — standard | 2×2×1/4in SHS | 99 | 2 |
+| Floor-leg post — drum-exit punch-out | 4×2×1/4in tube | 99 | 3 |
 | Floor-leg arm — standard | 2×1×0.120in tube | 305 | 2 |
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |
 | **Stock summary (net, add kerf/waste)** | | | |
 | 2×1×0.120in tube | — | 9503 = 31.2 ft | — |
 | 3×1×0.120in tube | — | 2502 = 8.2 ft | — |
 | 4×1×0.120in tube | — | 1815 = 6.0 ft | — |
-| 2×2×0.120in SHS | — | 495 = 1.6 ft | — |
+| 2×2×1/4in SHS | — | 198 = 0.6 ft | — |
+| 4×2×1/4in tube | — | 297 = 1.0 ft | — |
 | *IBC-post center arms (×2, solid 2×1 bar)* | | | *IBC-frame cut list* |
 <!-- END load:cutlist -->
 
@@ -664,7 +672,10 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 <!-- BEGIN load:plates -->
 | Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |
 |-------|-----------|----------|-------|-----------------|-----|
-| Foot plate | 165×80 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±22 | 5 |
+| Foot plate — standard leg | 165×80 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±22 about the middle | 2 |
+| Foot plate — punch-out leg | 165×127 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±22 about the middle | 3 |
+| Top plate — standard leg | 38.1×38.1, all four top edges beveled 5 × 45°; corners to suit the tube | 6.3 | none | — | 2 |
+| Top plate — punch-out leg | 38.1×88.9, all four top edges beveled 5 × 45°; corners to suit the tube | 6.3 | none | — | 3 |
 | Floor-leg rib | 110×80, tapering to 12; 10mm clipped off the inside corner | 8 | none | — | 5 |
 | Reinforcing plate — standard bracket | 350×203.2 (8in bar), bottom edge at Z10 | 9.5 | Ø13.5 (M12), the bracket's own | ±22 X @ Z42; 0 @ Z175 (triangular) | 4 |
 | Reinforcing plate — widened bracket | 350×203.2 (8in bar), bottom edge at Z10 | 12.7 | Ø13.5 (M12), the bracket's own | ±22 X @ Z35 & Z175 (rectangular) | 4 |
@@ -731,7 +742,7 @@ Shop drawings for the GRP grating (section outlines, cut features, panel joints 
 |-------|------|------------------------|
 | 9 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, the WF5 hold-down-clip positions, and Detail H: the pipe opening and its cover plate |
 | Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
-| 10 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×80mm floor-leg foot plate (4 holes) and its rib, each hole located from the plate edges |
+| 10 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the two floor-leg foot plates (165×80mm and 165×127mm, 4 holes), the posts' top plates and the rib, each hole located from the plate edges |
 
 ![TBS-001 Walkway — Sheet 9: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet9.png)
 

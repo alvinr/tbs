@@ -20,7 +20,7 @@ docs/assets/weight-analysis-sheet5.png  — Loaded Transport (full Blue IBCs)
 from tbs_constants import EP_FACE_YD, BA_FRONT_YD, RWK_CLEAT_X
 from tbs_constants import WALKWAY_LEFT_TAB_YD_L, WALKWAY_LEFT_TAB_YD_R
 from tbs_constants import LT_HANDLE_STILE_W, LT_HANDLE_STILE_T
-from tbs_constants import walkway_reinf_plates
+from tbs_constants import walkway_reinf_plates, left_wk_leg, LEFT_WK_CANT_CAP_T
 from tbs_constants import PROC_TRAY_PAN_KG, PROC_TRAY_PAN_AREA_M2, PROC_TRAY_PANEL_N, PROC_TRAY_SHEET_T, SS304_RHO_KG_M3
 import os
 import math
@@ -266,11 +266,11 @@ def _walkway_left_weight():
     # 5 steel floor-leg cantilever brackets.
     n_brk = len(LEFT_WK_CANT_LEG_YDS)
     P, PT = LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T
-    post_area = (4 * P * PT - 4 * PT * PT) * 1e-6          # 2×2×0.120in steel section, m²
-    post_h = (WALKWAY_H - WALKWAY_GRATE_T) / 1000.0        # 0.115 m — floor to grate bottom
-    post_kg = n_brk * post_area * post_h * RHO_STEEL
-    fl, fw, ft = LEFT_WK_CANT_FOOT                          # 165×80×8 plate
-    foot_kg = n_brk * (fl / 1000 * fw / 1000 * ft / 1000) * RHO_STEEL
+    fl, _, ft = LEFT_WK_CANT_FOOT
+    post_h = WALKWAY_H - WALKWAY_GRATE_T                   # floor to grate bottom, mm
+    legs = [left_wk_leg(y) for y in LEFT_WK_CANT_LEG_YDS]  # (post, foot) widths
+    post_kg = sum((2 * (P + w) * PT - 4 * PT * PT) * post_h + (P - 2 * PT) * (w - 2 * PT) * LEFT_WK_CANT_CAP_T for w, _ in legs) * 1e-9 * RHO_STEEL
+    foot_kg = sum(fl * fw * ft for _, fw in legs) * 1e-9 * RHO_STEEL
     rl, rh, rt = LEFT_WK_CANT_RIB
     foot_kg += n_brk * rl * (rh + LEFT_WK_CANT_RIB_TIP_H) / 2 * rt * 1e-9 * RHO_STEEL
     # Arms: 2 standard (reach to X580) + 3 punch-out (extended to X880).

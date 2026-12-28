@@ -21,14 +21,14 @@
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,984 | $5,284 | $5,584 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,175 | $1,235 | $1,325 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,593 | $4,921 | $5,250 |
-| **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $3,193 | $3,729 | $4,280 |
+| **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $3,238 | $3,779 | $4,340 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,204 | $3,652 | $4,103 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $2,715 | $2,724 | $2,733 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $285 | $294 | $301 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$38,965** | **$43,937** | **$57,315** |
+| **TOTAL (excl. own transport, lens)** | **$39,010** | **$43,987** | **$57,375** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -284,11 +284,11 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 | Right-walkway beam locks (WF7) — 2× M6×40 (clip pack) + 2× M6×20 (91287A137, shared) into M6 rivet nuts | $1 | $1 | $0 | 2026-12-21: screws consolidation — #12 × 2in pack retired — M6×40 from the clip pack, M6×20 from the spray pack + rivet nuts (-10/-10/-11) |
 | Walkway finish — powder-coat batch share (room-side steel) + flat-black quart for the exterior plates + sub-plate + touch-up aerosol | $76 | $126 | $176 | 2026-12-21: powder coat (0.5 of the one $100–300 batch with the IBC frame + film saddles) for the room-side walkway steel; exterior plates + sub-plate painted with the panel's Clean Metal Primer + 7776502 flat black (+1 qt), 7776830 touch-up can; the 7769830 rusty-metal primer line retires (+46/+86/+126) |
 | Exterior wall-bolt sealant — walkway share (65 of 121 bolts, 2 polyurethane cartridges + primer) | $42 | $43 | $45 | 2026-12-18: new — weather-seal on every exterior M12 wall penetration; SKU pending, est. |
-| Left floor-leg cantilever brackets (×5) | $75 | $90 | $115 | 2×2×0.120in posts + 2×1×0.120in arms + foot plates + ribs |
+| Left floor-leg cantilever brackets (×5) | $120 | $140 | $175 | 1/4in-wall posts (2×2in, or 4×2in under the 3 punch-out arms) with a top plate + arms + foot plates + ribs |
 | Floor-anchor sub-plate (strongback) + self-drilling TEKs + leg bolts | $133 | $179 | $224 | One continuous self-tapped sub-plate under the 5-leg line (the legs sit at ~one X; cross-member pitch not standardized). ~1,900×350×8 steel (material est) + #14×3½″ TEKs (×20) + 20× M12×30 leg bolts into tapped bosses; finalized on the acquired container |
 | Deck end seats, 2×1×0.120in tube × 160mm (×4) | $24 | $36 | $48 | 2026-12-25: NEW — a support under each end of the near and far decks |
 | Fabrication (brackets, cantilever frame, install) | $345 | $488 | $625 | 11 std + 5 widened brackets, right cantilever frame, 5 left floor-leg brackets, install |
-| **Perimeter walkway total** | **$3,193** | **$3,729** | **$4,280** | |
+| **Perimeter walkway total** | **$3,238** | **$3,779** | **$4,340** | |
 <!-- END costing:walkway -->
 
 ---
@@ -520,14 +520,14 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,984 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,175 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,593 |
-| Perimeter walkway (4 sections, removable, GRP grating) | $3,193 |
+| Perimeter walkway (4 sections, removable, GRP grating) | $3,238 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,204 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,715 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $285 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$38,605** |
+| **Scenario A total** | **~$38,650** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -543,7 +543,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $5,284 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,235 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,921 |
-| Perimeter walkway (4 sections, removable, GRP grating) | $3,729 |
+| Perimeter walkway (4 sections, removable, GRP grating) | $3,779 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,652 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,724 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $294 |
@@ -551,7 +551,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$44,737** |
+| **Scenario B total (excl. CDL)** | **~$44,787** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -559,11 +559,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $43,837 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $43,887 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$135,407–$165,407** |
+| **Scenario C total** | **~$135,457–$165,457** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

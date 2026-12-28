@@ -38,7 +38,7 @@ FAR_SEAM = max(x for x in STATIONS if x - X_END <= t.WALKWAY_GRP_PANEL_L)
 SLIT = (t.SPRAY_BAR_SLIT_X - t.SPRAY_BAR_SLIT_W / 2, t.SPRAY_BAR_SLIT_X + t.SPRAY_BAR_SLIT_W / 2)
 CLIP_IN = t.WALKWAY_CLIP_IN
 
-LX, LP = t.LEFT_WK_CANT_LEG_X, t.LEFT_WK_CANT_POST
+LX, LP, CAP_T = t.LEFT_WK_CANT_LEG_X, t.LEFT_WK_CANT_POST, t.LEFT_WK_CANT_CAP_T
 FOOT_L, FOOT_W, FOOT_T = t.LEFT_WK_CANT_FOOT
 FX0, SUB_T = t.LEFT_WK_CANT_FOOT_X0, t.FLOOR_PLATE_T
 FOOT_TOP = SUB_T + FOOT_T
@@ -262,22 +262,33 @@ def rib_outline():
     return [(SNIPE, 0), (RIB_L, 0), (RIB_L, RIB_TIP), (0, RIB_H), (0, SNIPE)]
 
 
+def cap_weld(x, y, lx, ly):
+    """The bevel weld round a post's top plate: four three-sided bars along the opening's edges, flush with the top."""
+    q, z = t.LEFT_WK_CANT_CAP_WELD, GZ
+    runs = [(a, y, d, 0, (0, ly, 0)) for a, d in ((x, 1), (x + lx, -1))] + [(x, b, 0, d, (lx, 0, 0)) for b, d in ((y, 1), (y + ly, -1))]
+    return [K.bar([(a, b, z), (a + q * u, b + q * v, z), (a, b, z - q)], run) for a, b, u, v, run in runs]
+
+
 def left_support(add, J, legs=True):
     y0, y1 = t.LEFT_SUBPLATE_YD0, t.LEFT_SUBPLATE_YD1
     add("sub-left", "Left-walkway floor-anchor sub-plate", K.cut(K.box(0, y0, 0, t.PROC_TRAY_X_L, y1 - y0, SUB_T), *(K.rod((t.PIVOT_X + a * t.PIVOT_PLATE_BOLT_DX, t.PIVOT_YD + b * t.PIVOT_PLATE_BOLT_DY, -1), (0, 0, 1), t.PIVOT_SUBPLATE_HOLE_D / 2, 20) for a in (-1, 1) for b in (-1, 1))), "steel", "walkway-floor-plate", ST)
     for i, y in enumerate(t.LEFT_WK_CANT_LEG_YDS if legs else (), 1):
         wide = y in TAB_LEGS
         aw, reach = (t.LEFT_WK_CANT_ARM_W_WIDE, t.LEFT_WK_CANT_WIDE_REACH) if wide else (t.LEFT_WK_CANT_ARM_W, t.LEFT_WK_CANT_STD_REACH)
-        px, py = LX - LP / 2, y - LP / 2
-        add(f"lc{i}-foot", "Floor-leg foot plate", K.box(FX0, y - FOOT_W / 2, SUB_T, FOOT_L, FOOT_W, FOOT_T), "steel", "walkway-floor-legs", ST)
-        add(f"lc{i}-post", "Floor-leg post", tube(px, py, FOOT_TOP, GZ - FOOT_TOP, LP, LP, AT, "z"), "steel", "walkway-floor-legs", DARK)
+        pw, fw = t.left_wk_leg(y)
+        px, py, pt = LX - LP / 2, y - pw / 2, t.LEFT_WK_CANT_POST_T
+        add(f"lc{i}-foot", "Floor-leg foot plate", K.box(FX0, y - fw / 2, SUB_T, FOOT_L, fw, FOOT_T), "steel", "walkway-floor-legs", ST)
+        add(f"lc{i}-post", "Floor-leg post", tube(px, py, FOOT_TOP, GZ - FOOT_TOP, LP, pw, pt, "z"), "steel", "walkway-floor-legs", DARK)
+        bead = K.join(*cap_weld(px + pt, py + pt, LP - 2 * pt, pw - 2 * pt))
+        add(f"lc{i}-cap", "Floor-leg top plate", K.cut(K.box(px + pt, py + pt, GZ - CAP_T, LP - 2 * pt, pw - 2 * pt, CAP_T), bead), "steel", "walkway-floor-legs", ST)
+        add(f"lc{i}-w-cap", "Weld WW13", bead, "steel", "", WELD, make="weld")
         add(f"lc{i}-arm", "Floor-leg arm", tube(px + LP, y - aw / 2, AZ, reach - px - LP, aw, AH, AT, "x"), "steel", "walkway-floor-legs", DARK)
         add(f"lc{i}-rib", "Floor-leg rib", K.bar([(px - a, y - RIB_T / 2, FOOT_TOP + b) for a, b in rib_outline()], (0, RIB_T, 0)), "steel", "walkway-floor-legs", ST)
         q = LEG["WW6"]
-        add(f"lc{i}-w-arm", "Weld WW6", I.end_weld(0, px + LP, 1, (y - min(aw, LP) / 2, y + min(aw, LP) / 2, AZ, GZ), (py, py + LP, FOOT_TOP, GZ), q), "steel", "", WELD, make="weld")
+        add(f"lc{i}-w-arm", "Weld WW6", I.end_weld(0, px + LP, 1, (y - aw / 2, y + aw / 2, AZ, GZ), (py, py + pw, FOOT_TOP, GZ), q), "steel", "", WELD, make="weld")
         q = LEG["WW7"]
-        runs = [I.fillet((px, py, FOOT_TOP), (-1, 0, 0), (0, 0, 1), (0, LP, 0), q), K.box(px + LP - AT, py, FOOT_TOP, AT + 0.3, LP, AT)]
-        runs += [I.fillet((px, a, FOOT_TOP), (0, d, 0), (0, 0, 1), (LP, 0, 0), q) for a, d in ((py, -1), (py + LP, 1))]
+        runs = [I.fillet((px, py, FOOT_TOP), (-1, 0, 0), (0, 0, 1), (0, pw, 0), q), K.box(px + LP - q, py, FOOT_TOP, q + 0.3, pw, q)]
+        runs += [I.fillet((px, a, FOOT_TOP), (0, d, 0), (0, 0, 1), (LP, 0, 0), q) for a, d in ((py, -1), (py + pw, 1))]
         add(f"lc{i}-w-foot", "Weld WW7", K.join(*runs), "steel", "", WELD, make="weld")
         q = LEG["WW12"]
         runs = [I.fillet((px - RIB_L, y + d * RIB_T / 2, FOOT_TOP), (0, d, 0), (0, 0, 1), (RIB_L - SNIPE, 0, 0), q) for d in (-1, 1)]

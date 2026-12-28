@@ -137,8 +137,9 @@ def leg_bracket(s):
     grate_cut(v, t.WALKWAY_LEFT_X, std, color=D.LIFT)
     foot, fx0, fl = D.FOOT_TOP, D.FX0, D.FOOT_L
     c = dict(fs=6.6, **BOX)
-    v.lead(legx - 26, 70, X(18), Z(158), f"2×2×0.120in STEEL SHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {WW['WW7'].replace(', ', ',\n')}", relpos=(0.8, 0), **c)
-    v.lead(300, az + 24, X(150), Z(165), f"CANTILEVER ARM {N.LEG_TUBE}\n(top Z{fmt_num(gz)}, {fmt_in(t.WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(t.LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {WW['WW6']}", relpos=(0.7, 0), **c)
+    v.lead(legx - 26, 70, X(18), Z(158), f"{N.POST} STEEL SHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {WW['WW7'].replace(', ', ',\n')}", relpos=(0.8, 0), **c)
+    v.lead(278, az + 24, X(222), Z(166), f"CANTILEVER ARM {N.LEG_TUBE}\n(top Z{fmt_num(gz)}, {fmt_in(t.WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(t.LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {WW['WW6'].replace(', ', ',\n').replace('; ', ';\n')}", relpos=(0.7, 0), **c)
+    v.lead(legx - 12, gz - 2, X(196), Z(132), f"{N.CAP} TOP PLATE, let in flush\nWW13 · {WW['WW13'].replace(', ', ',\n')}", ha="right", relpos=(1, 0), **c)
     v.lead(420, top, X(395), Z(168), f"{fmt_mm(D.GT)} GRATE (lift-out)", relpos=(0.4, 0), **c)
     arrow(v, std - 20, top + 4, std - 20, top + 34, color=GREEN, lw=2.4)
     v.text(std - 14, top + 20, "LIFTS OUT", fs=6.4, color=GREEN, ha="left")
@@ -221,12 +222,12 @@ def sheet5():
     v.lead(480, std - 25, X(520), Z(std + 70), f"LEFT WALKWAY GRATE\n({fmt_mm(t.WALKWAY_W)}, removable lift-out)", color="#206020", relpos=(0.3, 0), **c)
     v.lead(tyl + 20, wide - 70, X(tyl - 60), Z(wide - 60), f"DRUM-EXIT PUNCH-OUT {t.WALKWAY_LEFT_WIDE_W}×{fmt_mm(tyr - tyl)}\n(lift-out landing at the light-lock exit)", color="#206020", relpos=(0, 0.5), **c)
     v.lead(LEG_YD[0] - 25, legx + 8, X(175), Z(150), f"FLOOR-LEG CANTILEVER\nBRACKET (x5): 2×2 post,\n2×1 arm to X{fmt_num(std)}", color="#A06010", relpos=(0, 0.8), **c)
-    v.lead(1180 - t.LEFT_WK_CANT_ARM_W_WIDE / 2, 330, X(1080), Z(190), f"{fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]} arm (punch-out)\nSF {N.ARM_SF['leg_wide']:.2f}", color="#A06010", relpos=(0, 0.8), **c)
+    v.lead(1180 - t.LEFT_WK_CANT_ARM_W_WIDE / 2, 330, X(1080), Z(190), f"{fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]} arm + post (punch-out)\nSF {N.ARM_SF['leg_wide']:.2f}", color="#A06010", relpos=(0, 0.8), **c)
     v.lead(1985, lwx, X(2020), Z(190), f"TRAY RIM (X{fmt_num(lwx)})\ntray + spray bar STAY\nat floor level", color="#4F6652", relpos=(0, 0.8), **c)
     mx, mw = t.FLOOR_PLATE_MEMBER_X, t.CONTAINER_MEMBER_W
     for q in (mx - mw / 2, mx + mw / 2):
         v.line([0, t.C_WID], [q, q], color="#5A6A76", lw=0.8, ls=(0, (6, 3)), zorder=9)
-    v.lead(1760, 130, X(1760), Z(160), "FLOOR-ANCHOR SUB-PLATE", **c)
+    v.lead(1790, 130, X(1800), Z(160), "FLOOR-ANCHOR SUB-PLATE", **c)
     v.lead(1960, mx - mw / 2, X(1990), Z(30), "FLOOR CROSS-MEMBER, ASSUMED (dashed, under the ply)", color="#5A6A76", relpos=(0, 0.5), **c)
     stops = [0, *LEG_YD, t.C_WID]
     for a, b in zip(stops, stops[1:]):

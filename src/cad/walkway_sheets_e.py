@@ -76,7 +76,7 @@ def sheet10():
     P, J = D.build()
     wide_n = D.STATIONS.index(sorted(set(D.WIDE) - set(D.TRANS))[1]) + 1
     trans_n = D.STATIONS.index(D.TRANS[0]) + 1
-    P, J = subset("cn7-", f"cn{wide_n}-", f"cn{trans_n}-gusset", "lc1-", "rc-n", "rb-in-1", P=P, J=J)
+    P, J = subset("cn7-", f"cn{wide_n}-", f"cn{trans_n}-gusset", "lc1-", "lc2-", "rc-n", "rb-in-1", P=P, J=J)
     Q, L = [], []
     D.cleat(lambda *a, **k: Q.append(Part(*a, **k)), L, "n", True, wall="wall")
     beam = next(p for p in P if p.key == "rb-in-1")
@@ -85,32 +85,49 @@ def sheet10():
     Q, L = drilled(Q, L)
     P = [p for p in P if not p.key.startswith(("rc-n", "rb-in-1"))] + Q
     J = [j for j in J if not j.name.startswith(("Cleat", "Beam lock"))] + L
-    s = Sheet(10, "Bracket + foot plates — wall-bracket plates, foot plate, gusset blanks, right-walkway wall cleat",
+    s = Sheet(10, "Bracket + foot plates — wall-bracket plates, foot plates, top plates, gusset blanks, right-walkway wall cleat",
               "1:2.5 · ONE SCALE · PLATE FACES (−Yd) + FOOT PLATE PLAN", P, J)
     s.MONO = True
     k, up, low = 1 / 2.5, 300, 158
     plate_face(s, 34, up, k, 7, False, "STANDARD BRACKET PLATE — FACE (−Yd)", ("", "", "\nON GUSSET CL"))
     plate_face(s, 232, up, k, wide_n, True, "WIDENED BRACKET PLATE — FACE (−Yd)", ("", "", "", ""))
     c = dict(fs=6, **BOX)
-    # foot plate from above, tray side right
-    leg, fl, fw = t.LEFT_WK_CANT_LEG_YDS[0], D.FOOT_L, D.FOOT_W
-    v = about(s, 430, up + 28, 78, 34, k, D.FX0 + fl / 2, leg, "FLOOR-LEG FOOT PLATE — PLAN (looking down)", "top")
-    s_y = up + 28 + 17
-    v.see(["lc1-foot"], fasteners=False)
-    v.rect(D.LX - D.LP / 2, leg - D.LP / 2, D.LP, D.LP, fc="none", ec="#555555", lw=0.9, ls=(0, (4, 3)), zorder=8)
-    v.text(D.LX, leg, "POST", fs=6, color="#555555")
+    # the two foot plates from above, tray side right
+    fl, dy = D.FOOT_L, t.LEFT_WK_CANT_FOOT_BOLT_DY
     xs = [D.FX0 + q for q in t.LEFT_WK_CANT_FOOT_BOLT_DX]
-    dy = t.LEFT_WK_CANT_FOOT_BOLT_DY
-    cross_holes(v, [(a, leg + e * dy) for a in xs for e in (-1, 1)], D.HOLE / 2)
     rx = D.LX - D.LP / 2
-    v.rect(rx - D.RIB_L, leg - D.RIB_T / 2, D.RIB_L, D.RIB_T, fc="none", ec="#555555", lw=0.9, ls=(0, (4, 3)), zorder=8)
-    v.text(rx - 27, leg, "RIB", fs=5.4, color="#555555")
-    v.lead(xs[0] - 4, leg - dy - 5, 436, up + 10, f"WF4b · {t.LEFT_WK_CANT_FOOT_BOLT_N}× M12 TO SUB-PLATE", relpos=(0.2, 1), va="top", **c)
-    v.dh(D.FX0, D.FX0 + fl, s_y - 17, fmt_mm(fl), above=False, ref=leg - fw / 2)
-    v.dv(434 + 74, leg - fw / 2, leg + fw / 2, fmt_mm(fw), ref=D.FX0 + fl)
-    v.dv(430, leg - dy, leg + dy, fmt_mm(2 * dy), right=False, ref=xs[0])
-    v.dh(xs[0], xs[1], s_y + 16, fmt_mm(round(xs[1] - xs[0])), ref=leg + dy)
-    v.dh(D.FX0, xs[0], s_y + 16, fmt_mm(round(xs[0] - D.FX0)), ref=leg + dy)
+    for n, y, name in ((1, up + 71, "STANDARD LEG"), (2, up - 8, "PUNCH-OUT LEG")):
+        leg = t.LEFT_WK_CANT_LEG_YDS[n - 1]
+        pw, fw = t.left_wk_leg(leg)
+        h = fw * k + 2
+        qty = sum(t.left_wk_leg(q) == (pw, fw) for q in t.LEFT_WK_CANT_LEG_YDS)
+        v = about(s, 430, y, 78, h, k, D.FX0 + fl / 2, leg, f"FOOT PLATE, {name} (×{qty}) — PLAN", "top")
+        s_y = y + h / 2
+        v.see([f"lc{n}-foot"], fasteners=False)
+        v.rect(rx, leg - pw / 2, D.LP, pw, fc="none", ec="#555555", lw=0.9, ls=(0, (4, 3)), zorder=8)
+        v.text(D.LX, leg, "POST", fs=6, color="#555555")
+        cross_holes(v, [(a, leg + e * dy) for a in xs for e in (-1, 1)], D.HOLE / 2)
+        v.rect(rx - D.RIB_L, leg - D.RIB_T / 2, D.RIB_L, D.RIB_T, fc="none", ec="#555555", lw=0.9, ls=(0, (4, 3)), zorder=8)
+        v.text(rx - 27, leg, "RIB", fs=5.4, color="#555555")
+        v.dh(D.FX0, D.FX0 + fl, y, fmt_mm(fl), above=False, ref=leg - fw / 2)
+        v.dv(508, leg - fw / 2, leg + fw / 2, fmt_mm(fw), ref=D.FX0 + fl)
+        v.dv(430, leg - dy, leg + dy, fmt_mm(2 * dy), right=False, ref=xs[0])
+        v.dv(422, leg - fw / 2, leg - dy, fmt_mm(fw / 2 - dy), right=False, ref=(D.FX0, xs[0]))
+        v.dh(xs[0], xs[1], y + h - 1, fmt_mm(round(xs[1] - xs[0])), ref=leg + dy)
+        v.dh(D.FX0, xs[0], y + h - 1, fmt_mm(round(xs[0] - D.FX0)), ref=leg + dy)
+    v.lead(xs[0] - 4, leg - dy - 5, 436, up - 20, f"WF4b · {t.LEFT_WK_CANT_FOOT_BOLT_N}× M12 TO SUB-PLATE, both plates", relpos=(0.2, 1), va="top", **c)
+    # the posts' top plates, beveled for WW13
+    s.title(100, low + 107, f"FLOOR-LEG TOP PLATES — FLAT (cut from {N.CAP} plate)")
+    for n, x, name in ((1, 34, "STANDARD LEG"), (2, 104, "PUNCH-OUT LEG")):
+        leg = t.LEFT_WK_CANT_LEG_YDS[n - 1]
+        a, b = K.bounds(next(p for p in P if p.key == f"lc{n}-cap").solid)
+        qty = sum(t.left_wk_leg(q) == t.left_wk_leg(leg) for q in t.LEFT_WK_CANT_LEG_YDS)
+        g = s.view(x, low + 84, (b[1] - a[1]) * k, (b[0] - a[0]) * k, k, b[1], a[0], look="top-turned")
+        g.see([f"lc{n}-cap"], fasteners=False)
+        g.rect(a[1], a[0], b[1] - a[1], b[0] - a[0], fc="none", ec="#1A1A1A", lw=1.1, zorder=9)
+        g.dh(a[1], b[1], low + 84 + (b[0] - a[0]) * k + 4, fmt_mm(round(b[1] - a[1], 1)), fs=6)
+        g.dv(x - 4, a[0], b[0], fmt_mm(round(b[0] - a[0], 1)), right=False, fs=6)
+        s.text(x + (b[1] - a[1]) * k + 4, low + 98, f"{name} · qty {qty}\nWW13 · {t.LEFT_WK_CANT_CAP_WELD} × 45° bevel\non all four top edges", fs=6)
     # gusset blanks, as they weld in: long leg on the plate, short leg on the arm
     std = 2 * len(D.STATIONS) - len(D.WIDE)
     blanks = (("STANDARD", 7, std, 2), ("WIDENED", wide_n, len(D.WIDE) - len(D.TRANS), 6), ("TRANSITION", trans_n, len(D.TRANS), 7))

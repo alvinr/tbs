@@ -3185,11 +3185,14 @@ WALKWAY_LEFT_WIDE_YD_R = 1560   # punch-out Yd end
 LEFT_WK_CANT_LEG_X    = WALKWAY_LEFT_X - 30           # leg centreline (bare floor, just outboard of the tray L edge = WALKWAY_LEFT_X)
 LEFT_WK_CANT_LEG_YDS  = (250, 800, 1180, 1560, 2110)  # 5 brackets; 3 land on the punch-out (800/1180/1560)
 LEFT_WK_CANT_POST     = 50.8  # post section (mm) — 2×2×0.120in steel SHS (#26 — 50mm nominal isn't stock, 2in is)
-LEFT_WK_CANT_POST_T   = 3     # post wall thickness (mm) ≈ 0.120in
+LEFT_WK_CANT_POST_T   = 1/4 * 25.4  # post wall thickness (mm): at the open top the arm pulls on the two side walls' ends
 LEFT_WK_CANT_FOOT     = (165, 80, 5/16 * 25.4)  # foot plate L(X)×W(Yd)×T (mm), 5/16in plate — the post sits on its tray-side end; the 4 anchors stand door-side of it, clear of the post (X110–224.6)
 # Foot LEFT edge DERIVED so the foot always sits under the post (inboard edge = post inboard edge; foot then runs outboard).
 # Was hardcoded 38 (correct only while LEG_X=140); it got stranded when FP_X_L moved 150→260 (2026-08-11) cascaded LEG_X→250. (2026-08-16)
 LEFT_WK_CANT_FOOT_X0  = round(LEFT_WK_CANT_LEG_X + LEFT_WK_CANT_POST / 2 - LEFT_WK_CANT_FOOT[0])   # ≈110; foot right edge ≈ post right edge, ~5mm clear of the tray L
+LEFT_WK_CANT_FOOT_W_WIDE = 127  # the punch-out legs' foot, along Yd: 5in flat bar under their 4in post
+LEFT_WK_CANT_CAP_T    = 1/4 * 25.4  # plate let into each post's open top, flush with it: it holds the two side walls apart against the arm's pull
+LEFT_WK_CANT_CAP_WELD = 5     # its bevel weld all round, ground flush (WW13)
 LEFT_WK_CANT_FOOT_BOLT_N = 4  # M12 bolts per foot, down into the floor-anchor sub-plate's tapped bosses (WF4b)
 LEFT_WK_CANT_FOOT_BOLT_DX = (20, 60)  # anchor X offsets from the foot LEFT edge → X FOOT_X0+20/+60 (=130/170), OUTBOARD in the clear land: ~55mm clear of the post (X224.6) for driver access AND best-placed to react the cantilever's uplift (2026-08-18) [F3]
 LEFT_WK_CANT_FOOT_BOLT_DY = 22        # anchor ±Yd from the bracket centerline: an M12 socket (Ø25) passes beside the rib and its weld; 18mm to the foot's edge
@@ -3203,6 +3206,7 @@ LEFT_WK_CANT_STD_REACH  = WALKWAY_LEFT_X + WALKWAY_W            # = 580 — stan
 LEFT_WK_CANT_WIDE_REACH = WALKWAY_LEFT_X + WALKWAY_LEFT_WIDE_W  # = 880 — widened arm tip (punch-out inner edge)
 # The punch-out TAB of the lift-out grate runs half an arm width past the end extended arms (Yd 800 / 1560 are
 # their centerlines), so the grate covers those arms fully. WALKWAY_LEFT_WIDE_YD_L/R still locate the brackets.
+LEFT_WK_CANT_POST_WIDE = LEFT_WK_CANT_ARM_W_WIDE  # the punch-out legs' post, along Yd: 4 × 2in tube, as wide as its arm, so the whole weld is backed
 WALKWAY_LEFT_TAB_EAR  = LEFT_WK_CANT_ARM_W_WIDE / 2                 # 50.8
 WALKWAY_LEFT_TAB_YD_L = WALKWAY_LEFT_WIDE_YD_L - WALKWAY_LEFT_TAB_EAR  # 749.2 — grate tab Yd start
 WALKWAY_LEFT_TAB_YD_R = WALKWAY_LEFT_WIDE_YD_R + WALKWAY_LEFT_TAB_EAR  # 1610.8 — grate tab Yd end
@@ -3745,6 +3749,12 @@ WALKWAY_END_SEAT_W    = WALKWAY_BRACKET_ARM_W     # 50.8 — seat size along X, 
 WALKWAY_END_SEAT_L    = 160                       # seat length along Yd (mm)
 WALKWAY_END_SEAT_YD_L = 140                       # near-left seat start: covers the floor-leg arm at Yd 250
 WALKWAY_END_SEAT_YD_R = 62                        # near-right seat start: past the wall cleat's shelf
+
+
+def left_wk_leg(yd):
+    """(post, foot) widths along Yd of the left walkway's floor leg at yd: a punch-out leg's post is as wide as its arm."""
+    wide = WALKWAY_LEFT_WIDE_YD_L <= yd <= WALKWAY_LEFT_WIDE_YD_R
+    return (LEFT_WK_CANT_POST_WIDE, LEFT_WK_CANT_FOOT_W_WIDE) if wide else (LEFT_WK_CANT_POST, LEFT_WK_CANT_FOOT[1])
 
 
 def walkway_end_seats():

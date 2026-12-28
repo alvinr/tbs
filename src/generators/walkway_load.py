@@ -243,12 +243,14 @@ TEK_SF = 3.0        # ICC-ES ESR-1976 Table 2's own factor on screw pull-out
 FU_MEMBER = 310.0   # 45 ksi, the table's base steel: the container's members are at least that
 
 
-def foot_check():
-    """300 lbf on the end of a punch-out arm. The foot tips on its tray edge, the sub-plate on its own; the 4 bolts share the first in
+def foot_check(wide=True):
+    """300 lbf on the end of a punch-out arm, or of a standard one. The foot tips on its tray edge, the sub-plate on its own; the 4 bolts share the first in
     proportion to their distance from that edge, the screws opposite the leg take the second."""
-    fl, fw, ft = k.LEFT_WK_CANT_FOOT
+    fl, _, ft = k.LEFT_WK_CANT_FOOT
+    leg = next(y for y in k.LEFT_WK_CANT_LEG_YDS if wide == (k.WALKWAY_LEFT_WIDE_YD_L <= y <= k.WALKWAY_LEFT_WIDE_YD_R))
+    b, fw = k.left_wk_leg(leg)
     rl, rh, rt = k.LEFT_WK_CANT_RIB
-    x0, toe, tip = k.LEFT_WK_CANT_FOOT_X0, k.LEFT_WK_CANT_FOOT_X0 + fl, k.LEFT_WK_CANT_WIDE_REACH
+    x0, toe, tip = k.LEFT_WK_CANT_FOOT_X0, k.LEFT_WK_CANT_FOOT_X0 + fl, k.LEFT_WK_CANT_WIDE_REACH if wide else k.LEFT_WK_CANT_STD_REACH
     post, bolts = k.LEFT_WK_CANT_LEG_X - k.LEFT_WK_CANT_POST / 2, [x0 + d for d in k.LEFT_WK_CANT_FOOT_BOLT_DX]
     lever = [toe - b for b in bolts]
     T = [P_CONC * (tip - toe) * q / (2 * sum(p * p for p in lever)) for q in lever]            # N per bolt, two in each row
@@ -265,10 +267,9 @@ def foot_check():
         stress.append(m * (ft + h - y) / i)
     top = ft + rh - y
     pull = stress[-1] / 2 * top * rt                                                            # the rib's tension at the post
-    b, tw = k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST_T
+    tw = k.LEFT_WK_CANT_POST_T
     wall = FY * tw**2 / (1 - rt / b) * (2 * top / b + 4 * math.sqrt(1 - rt / b))
     xs, edge = k.FLOOR_PLATE_MEMBER_X, k.PROC_TRAY_X_L
-    leg = next(y for y in k.LEFT_WK_CANT_LEG_YDS if k.WALKWAY_LEFT_WIDE_YD_L <= y <= k.WALKWAY_LEFT_WIDE_YD_R)
     mine = [y for y in k.LEFT_SUBPLATE_SCREW_YDS if abs(y - leg) <= 120]
     up = P_CONC * (tip - edge) / (edge - xs)
     bent = []
@@ -276,8 +277,24 @@ def foot_check():
         span = max(mine) - min(mine) + 2 * (x - xs) * math.tan(math.radians(30))
         bent.append((up * (x - xs) - sum(2 * q * max(x - b, 0) for q, b in zip(T, bolts))) / _z_solid(span, k.FLOOR_PLATE_T))
     hold = 0.85 * k.CONTAINER_MEMBER_T * k.FASTENERS["90822A536"]["d"] * FU_MEMBER
-    return dict(foot=max(stress), bare=m / _z_solid(fw, ft), bolt=T[0], pull=pull, wall=wall, up=up, n=len(mine), screw=up / len(mine), hold=hold,
+    return dict(fw=fw, foot=max(stress), bare=m / _z_solid(fw, ft), bolt=T[0], pull=pull, wall=wall, up=up, n=len(mine), screw=up / len(mine), hold=hold,
                 plate=max(bent), far=edge - P_CONC * (tip - edge) / (len(mine) * hold / TEK_SF))
+
+
+TUBE_T = 0.120 * 25.4
+# The arm on the post's top end, limit load over 300 lbf at the arm's end: a finite-element sum of the joint in 1/16in cubes of
+# perfectly plastic 250 MPa steel, for exactly these sizes (post wall and top plate 1/4in).
+TOP_JOINT_MODEL = {True: 2.4, False: 2.6}
+
+
+def top_joint_check(wide):
+    """The same joint by CIDECT Design Guide 3, eqs 5.3 and 5.5 (equal-width tubes in bending): the post's side walls, or the arm
+    itself. Its full value holds at the post's end because a plate closes it. Returns (demand, post walls, arm) in N·m."""
+    b = k.LEFT_WK_CANT_ARM_W_WIDE if wide else k.LEFT_WK_CANT_ARM_W
+    h, t0, t1 = k.WALKWAY_BRACKET_ARM_H, k.LEFT_WK_CANT_POST_T, TUBE_T
+    assert (b, round(t0, 2), round(k.LEFT_WK_CANT_CAP_T, 2)) == (k.LEFT_WK_CANT_POST_WIDE if wide else k.LEFT_WK_CANT_POST, 6.35, 6.35), "redo TOP_JOINT_MODEL"
+    reach = (k.LEFT_WK_CANT_WIDE_REACH if wide else k.LEFT_WK_CANT_STD_REACH) - k.LEFT_WK_CANT_LEG_X - k.LEFT_WK_CANT_POST / 2
+    return P_CONC * reach / 1e3, 0.5 * FY * t0 * (h + 5 * t0)**2 / 1e3, FY * (b * h * h - (b - 2 * t1) * (h - 2 * t1)**2) / 4e3
 
 
 # ── 6-9. Left-walkway FLOOR-LEG cantilever (arm + post + foot anchors) ────────
@@ -289,22 +306,32 @@ def floor_leg_check():
                                     k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_T, "std")
     mw, mcw, sfw, dw, _ = _cant_arm(l_wide, k.LEFT_WK_CANT_ARM_W_WIDE,
                                     k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_T, "wide")
-    # Post 2x2x0.120 — moment at its base = the worst (widened) tip load × reach
-    zp = z_rhs(k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST_T)
-    m_post = mw
-    sf_post = zp * FY / 1e3 / m_post
+    # Post — the moment at its base is the arm's; the short legs' post is half as wide and sees half the load
+    posts = [(m, z_rhs(k.LEFT_WK_CANT_POST, w, k.LEFT_WK_CANT_POST_T) * FY / 1e3) for m, w in ((mw, k.LEFT_WK_CANT_POST_WIDE), (ms, k.LEFT_WK_CANT_POST))]
+    m_post, cap_post = min(posts, key=lambda q: q[1] / q[0])
+    sf_post = cap_post / m_post
     _row("Floor-leg STD arm", f"{ms:.0f} N·m", f"{mcs:.0f} N·m", f"{sfs:.2f}",
          f"2×1×0.120, {l_std:.0f} mm cant.")
     _row("Floor-leg punch-out arm", f"{mw:.0f} N·m", f"{mcw:.0f} N·m", f"{sfw:.2f}",
          f"4×1×0.120, {l_wide:.0f} mm cant.")
-    _row("Floor-leg post", f"{m_post:.0f} N·m", f"{zp * FY / 1e3:.0f} N·m", f"{sf_post:.2f}",
-         "2×2×0.120 SHS")
-    f = foot_check()
+    _row("Floor-leg post", f"{m_post:.0f} N·m", f"{cap_post:.0f} N·m", f"{sf_post:.1f}",
+         f"4 × 2 × 1/4in on the punch-out legs, 2 × 2 × 1/4in on the standard ones; the {'standard' if m_post == ms else 'punch-out'} one governs")
+    for name, wide in (("punch-out", True), ("STD", False)):
+        m, walls, arm = top_joint_check(wide)
+        _row(f"Floor-leg {name} arm on the post's top", f"{m:.0f} N·m", f"{min(walls, arm):.0f} N·m", f"{min(walls, arm) / m:.1f}",
+             f"at the limit load, 250 MPa: CIDECT Design Guide 3, eqs 5.3 and 5.5, where the arm gives way before the post's walls ({walls:.0f} N·m). "
+             f"A finite-element sum of the joint gives {TOP_JOINT_MODEL[wide]}. Both count on the post's 1/4in top plate")
+    f, fs = foot_check(), foot_check(False)
+    if fs["foot"] > f["foot"]:
+        f = {**f, **{q: fs[q] for q in ("fw", "foot", "bare")}}
     _row("Floor-leg foot plate + rib", f"{f['foot']:.0f} MPa", f"{FY:.0f} MPa", f"{FY / f['foot']:.1f}",
-         f"{fmt_num(k.LEFT_WK_CANT_FOOT[1])} mm foot with the {fmt_num(k.LEFT_WK_CANT_RIB[0])}×{fmt_num(k.LEFT_WK_CANT_RIB[1])} mm × {fmt_in(k.LEFT_WK_CANT_RIB[2])} rib as one section; the foot alone would see {f['bare']:.0f} MPa")
+         f"{fmt_num(f['fw'])} mm foot with the {fmt_num(k.LEFT_WK_CANT_RIB[0])}×{fmt_num(k.LEFT_WK_CANT_RIB[1])} mm × {fmt_in(k.LEFT_WK_CANT_RIB[2])} rib as one section; the foot alone would see {f['bare']:.0f} MPa")
+    if fs["wall"] / fs["pull"] < f["wall"] / f["pull"]:
+        f = {**f, "wall": fs["wall"], "pull": fs["pull"]}
     _row("Floor-leg post wall at the rib", f"{f['pull'] / 1e3:.1f} kN", f"{f['wall'] / 1e3:.1f} kN", f"{f['wall'] / f['pull']:.2f}",
-         "the rib's top pulls on the 0.120in tube wall: yield line at 250 MPa. The post's base weld is given no share")
+         "the rib's top pulls on the 1/4in tube wall: yield line at 250 MPa. The post's base weld is given no share")
     _row("Floor-leg bolts (WF4b)", f"{f['bolt'] / 1e3:.1f} kN/bolt", f"{0.6 * FUB_88 * AS_M12 / 1e3:.1f} kN", f"{0.6 * FUB_88 * AS_M12 / f['bolt']:.0f}", "M12 Gr.8.8 in tension, the door-side pair")
+    f = {**f, "plate": max(f["plate"], fs["plate"])}
     _row("Floor sub-plate, at the leg bolts", f"{f['plate']:.0f} MPa", f"{FY:.0f} MPa", f"{FY / f['plate']:.1f}",
          f"{fmt_in(k.FLOOR_PLATE_T)} plate bent between the screw line and the foot, over the width the screws reach at 30°")
     _row("Floor sub-plate screws (WF4a)", f"{f['screw']:.0f} N/screw", f"{f['hold']:.0f} N", f"{f['hold'] / f['screw']:.1f}",
@@ -312,7 +339,7 @@ def floor_leg_check():
     return ("\n## 6-9. LEFT-WALKWAY FLOOR-LEG CANTILEVER (arm + post + foot anchors) ##\n"
             f"  STD arm 2×1 {l_std:.0f} mm: M {ms:.0f} N·m cap {mcs:.0f} SF {sfs:.2f}\n"
             f"  PUNCH-OUT arm 4×1 {l_wide:.0f} mm: M {mw:.0f} N·m cap {mcw:.0f} SF {sfw:.2f}\n"
-            f"  post 2×2×0.120: M_base {m_post:.0f} N·m cap {zp * FY / 1e3:.0f} SF {sf_post:.2f}\n"
+            f"  post, 1/4in wall: M_base {m_post:.0f} N·m cap {cap_post:.0f} SF {sf_post:.1f}\n"
             f"  foot + rib {f['foot']:.0f} MPa (bare foot {f['bare']:.0f}); post wall at the rib {f['pull']:.0f} vs {f['wall']:.0f} N, SF {f['wall'] / f['pull']:.2f}; sub-plate {f['plate']:.0f} MPa\n"
             f"  hold-down {f['up']:.0f} N per long leg over {f['n']} screws = {f['screw']:.0f} N each vs {f['hold']:.0f} N pull-out, SF {f['hold'] / f['screw']:.1f}\n"
             f"  furthest cross-member that holds at SF {TEK_SF:.0f}: X{f['far']:.0f}")
@@ -492,12 +519,15 @@ def weld_rows():
     d1, c1, sf1 = _moment_weld(P_CONC * k.WALKWAY_ARM_REACH / 1e3, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_W, 5)
     # WW2 widened ARM(3×1)→leg: 667 N·m, top weld 76.2 long.
     d2, c2, sf2 = _moment_weld(P_CONC * k.WALKWAY_ARM_REACH_WIDE / 1e3, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_W_WIDE, 5)
-    # WW6 floor-leg punch-out ARM(4×1)→post: 807 N·m, top weld 101.6 long.
+    # WW6 floor-leg punch-out ARM(4×1)→post: the arm's top wall pulls on a full-depth bevel weld as wide as the arm.
     arm_x0 = k.LEFT_WK_CANT_LEG_X + k.LEFT_WK_CANT_POST / 2
     m_fl = P_CONC * (k.LEFT_WK_CANT_WIDE_REACH - arm_x0) / 1e3
-    d6, c6, sf6 = _moment_weld(m_fl, k.WALKWAY_BRACKET_ARM_H, k.LEFT_WK_CANT_ARM_W_WIDE, 5)
-    # WW7 floor-leg post→foot: same base moment over the 50.8 post depth, top weld 50.8 long.
-    d7, c7, sf7 = _moment_weld(m_fl, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST, 5)
+    pull = m_fl * 1e3 / (k.WALKWAY_BRACKET_ARM_H - k.WALKWAY_BRACKET_ARM_T)
+    hold = 0.6 * FU_WELD * k.WALKWAY_BRACKET_ARM_T * k.LEFT_WK_CANT_ARM_W_WIDE
+    # WW7 floor-leg post→foot: same base moment over the 50.8 post depth, door-side weld as long as the post is wide.
+    d7, c7, sf7 = _moment_weld(m_fl, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST_WIDE, 5)
+    # WW13 top plate→post: half the arm's pull down each of the two side walls the arm bends.
+    side = 0.6 * FU_WELD * k.LEFT_WK_CANT_CAP_WELD * (k.LEFT_WK_CANT_POST - 2 * k.LEFT_WK_CANT_POST_T)
     ww9 = _beam_seat_weld()
     return [
         ("WW1", f"Std bracket 2×1 arm → {fmt_in(k.WALKWAY_BRACKET_T)} leg (GOVERNING)", "5mm all-round",
@@ -507,9 +537,9 @@ def weld_rows():
         ("WW3", "Gusset → leg + gusset → arm", "5mm", f"braces the arm root; AWS D1.1 min for {fmt_in(k.WALKWAY_BRACKET_T)[:-2]} / {fmt_in(k.WALKWAY_WIDE_BRACKET_T)} plate"),
         ("WW4", "Reinforcing plate → outer corrugation crests", f"5mm stitched, {k.WALKWAY_WW4_STITCHES} × {k.WALKWAY_WW4_STITCH_L}mm on each of {k.WALKWAY_WW4_CRESTS} crests", "carries the wall-bolt tension into the wall (§9)"),
         ("WW5", "Rectangle long ↔ end-beam corners (right walkway)", "5mm", "closed-frame corners; AWS D1.1 min (tube ≤6mm)"),
-        ("WW6", "Floor-leg 4×1 arm → 2×2 post (GOVERNING)", "5mm all-round",
-         f"root M {m_fl:.0f} N·m → {d6:.0f} N/mm vs {c6:.0f} N/mm, SF {sf6:.1f}"),
-        ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm on 3 sides, 3mm bevel flush on the tray side",
+        ("WW6", "Floor-leg arm → post, each as wide as the other (GOVERNING)", "5mm fillet underneath; on top + both sides a bevel through the wall, ground flush",
+         f"4×1 arm: root M {m_fl:.0f} N·m → {pull / 1e3:.0f} kN on the top weld vs {hold / 1e3:.0f} kN, SF {hold / pull:.1f}. The post behind it: §9"),
+        ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm on 3 sides, 5mm bevel flush on the tray side",
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
         ("WW8", "Wall cleat — back-plate + shelf", "5mm", "along the underside, and on top beside the long beam. The long beam bears on the shelf, locked by an M6 screw (WF7)"),
         ("WW9", "Combined corner plate — walkway beam seat + upstand, and the BR film-rail seat", f"{k.FP_BR_SEAT_FILLET}mm",
@@ -518,6 +548,7 @@ def weld_rows():
          "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),
         ("WW11", "Deck end seat → end floor-leg arm tip / inner long beam side; deck seat → near cantilever arm, beside the pipe opening", "5mm", "all-round at the arm tip; flare-bevel along the top (ground flush) + bottom edges at the beam (§9)"),
         ("WW12", "Floor-leg rib → foot plate + post", "5mm both sides", f"along the foot and up the post; the corner clipped {k.LEFT_WK_CANT_RIB_SNIPE}mm over WW7. The rib pulls {foot_check()['pull'] / 1e3:.1f} kN on the post → SF {2 * (k.LEFT_WK_CANT_RIB[1] - k.LEFT_WK_CANT_RIB_SNIPE) * _fillet_cap_permm(5) / foot_check()['pull']:.0f}"),
+        ("WW13", "Floor-leg top plate → post, inside its open top", f"{k.LEFT_WK_CANT_CAP_WELD}mm bevel all round, ground flush", f"{pull / 2e3:.0f} kN along each of the two sides beside the arm vs {side / 1e3:.0f} kN, SF {2 * side / pull:.1f}"),
         ("CJ/W (IBC-owned)", "Half-lap seat + arm end-plate welds", "5mm", "IBC-frame schedule — cross-ref, not scheduled here"),
     ]
 
@@ -603,7 +634,8 @@ def cut_list_md():
         ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
         ("Right-rectangle outer long beam — far run", "2×1×0.120in tube", outer_far, 1),
         ("Right-rectangle end beam", "2×1×0.120in tube", end_beam, 2),
-        ("Floor-leg post", "2×2×0.120in SHS", post_h, 5),
+        ("Floor-leg post — standard", "2×2×1/4in SHS", post_h, 2),
+        ("Floor-leg post — drum-exit punch-out", "4×2×1/4in tube", post_h, 3),
         ("Floor-leg arm — standard", "2×1×0.120in tube", fl_std, 2),
         ("Floor-leg arm — drum-exit punch-out", "4×1×0.120in tube", fl_wide, 3),
     ]
@@ -614,13 +646,14 @@ def cut_list_md():
     tube_2x1 = N_STD_BRK * arm_std + 4 * k.WALKWAY_END_SEAT_L + 2 * fl_std + sum(lp for _, lp, _ in inner) + outer_near + outer_far + 2 * end_beam
     tube_3x1 = 5 * arm_wide
     tube_4x1 = 3 * fl_wide
-    shs_2x2 = 5 * post_h
+    shs_2x2, tube_4x2 = 2 * post_h, 3 * post_h
     lines += [
         "| **Stock summary (net, add kerf/waste)** | | | |",
         f"| 2×1×0.120in tube | — | {tube_2x1:.0f} = {_mm_ft(tube_2x1)} | — |",
         f"| 3×1×0.120in tube | — | {tube_3x1:.0f} = {_mm_ft(tube_3x1)} | — |",
         f"| 4×1×0.120in tube | — | {tube_4x1:.0f} = {_mm_ft(tube_4x1)} | — |",
-        f"| 2×2×0.120in SHS | — | {shs_2x2:.0f} = {_mm_ft(shs_2x2)} | — |",
+        f"| 2×2×1/4in SHS | — | {shs_2x2:.0f} = {_mm_ft(shs_2x2)} | — |",
+        f"| 4×2×1/4in tube | — | {tube_4x2:.0f} = {_mm_ft(tube_4x2)} | — |",
     ]
     lines.append("| *IBC-post center arms (×2, solid 2×1 bar)* | | | *IBC-frame cut list* |")
     return "\n".join(lines)
@@ -643,8 +676,10 @@ def plate_schedule_md():
     fdy = k.LEFT_WK_CANT_FOOT_BOLT_DY
     fl, fw, ft = k.LEFT_WK_CANT_FOOT
     rows = [
-        ("Foot plate", f"{fl:.0f}×{fw:.0f}", f"{ft:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
-         f"X +{fdx[0]}/+{fdx[1]} from left edge × Yd ±{fdy}", "5"),
+        *((f"Foot plate — {name}", f"{fl:.0f}×{w:.0f}", f"{ft:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
+           f"X +{fdx[0]}/+{fdx[1]} from left edge × Yd ±{fdy} about the middle", n) for name, w, n in (("standard leg", fw, "2"), ("punch-out leg", k.LEFT_WK_CANT_FOOT_W_WIDE, "3"))),
+        *((f"Top plate — {name}", f"{fmt_num(k.LEFT_WK_CANT_POST - 2 * k.LEFT_WK_CANT_POST_T)}×{fmt_num(w - 2 * k.LEFT_WK_CANT_POST_T)}, all four top edges beveled {k.LEFT_WK_CANT_CAP_WELD} × 45°; corners to suit the tube", fmt_num(round(k.LEFT_WK_CANT_CAP_T, 1)), "none", "—", n)
+          for name, w, n in (("standard leg", k.LEFT_WK_CANT_POST, "2"), ("punch-out leg", k.LEFT_WK_CANT_POST_WIDE, "3"))),
         ("Floor-leg rib", f"{fmt_num(k.LEFT_WK_CANT_RIB[0])}×{fmt_num(k.LEFT_WK_CANT_RIB[1])}, tapering to {k.LEFT_WK_CANT_RIB_TIP_H}; {k.LEFT_WK_CANT_RIB_SNIPE}mm clipped off the inside corner", f"{k.LEFT_WK_CANT_RIB[2]:.0f}", "none", "—", "5"),
         *((f"Reinforcing plate — {name}", f"{w}×{fmt_num(h)} ({h / 25.4:.0f}in bar), bottom edge at Z{k.WALKWAY_REINF_Z0}", fmt_num(t), holes, where, str(ext.count((w, t, h, f))))
           for name, w, t, h, f, holes, where in kinds),

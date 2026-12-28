@@ -64,13 +64,13 @@ def ibc_subplate():
 
 
 def wk_feet():
-    fx0, fl, fw = k.LEFT_WK_CANT_FOOT_X0, k.LEFT_WK_CANT_FOOT[0], k.LEFT_WK_CANT_FOOT[1]
+    fx0, fl = k.LEFT_WK_CANT_FOOT_X0, k.LEFT_WK_CANT_FOOT[0]
     out = []
     for yd in k.LEFT_WK_CANT_LEG_YDS:
         cx, cy = fx0 + fl / 2, yd
         holes = [(fx0 + dx, yd + sy) for dx in k.LEFT_WK_CANT_FOOT_BOLT_DX
                  for sy in (-k.LEFT_WK_CANT_FOOT_BOLT_DY, k.LEFT_WK_CANT_FOOT_BOLT_DY)]
-        out.append((cx, cy, fl, fw, holes))
+        out.append((cx, cy, fl, k.left_wk_leg(yd)[1], holes))
     return out
 
 

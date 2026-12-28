@@ -18,14 +18,14 @@ All prices USD.
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
-| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,193 | $4,280 |
+| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,238 | $4,340 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,715 | $2,733 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $285 | $301 |
 | 8. Cooling & ventilation | $1,175 | $1,325 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,253** | **~$48,593** |
+| **TOTAL (base build + 50-print run)** | **~$39,298** | **~$48,653** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,292–$8,151 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,775–$12,490 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,820–$12,550 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,156–$6,943 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **647** | **$40,016–$47,946** |
+| **Total** | | **647** | **$40,061–$48,006** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -653,7 +653,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Far-left exterior plate, 1/2in A36, tapped 4× M12 (2 off) | 1 lot | Steel service center | film | far-walkway | $24 |
 | Floor-anchor sub-plate (strongback) — 5/16in A36 HR plate, 25 × 11in blank (cut 619 × 270mm), 8× M12 tapped | 1 ea | Steel service center | ibc-frame | right | $25–$50 |
 | Floor-anchor sub-plate (strongback) — 5/16in A36 steel plate ~2,170×280mm | 1 ea | Steel service center | walkway | left | $90–$180 |
-| Floor-leg cantilever bracket (left walkway, ×5) | 5 ea | Metals Depot | walkway | left | $75–$115 |
+| Floor-leg cantilever bracket (left walkway, ×5) | 5 ea | Metals Depot | walkway | left | $120–$175 |
 | Foot plates — 1/2 × 4in A36 flat bar, 3 ft (4 × 6in) | 1 3 ft bar | Steel service center | ibc-frame | right | $25–$40 |
 | Front-bar cleat packers — A36 flat bar 1/4 × 2in, 2 ft (8 × 58.7mm) | 1 2 ft bar | Steel service center | ibc-frame | right | $10–$20 |
 | Front-bar L-cleat front plates — A36 HR plate 5/16 × 12 × 24in (BC-C/BC-W) | 1 ea | Steel service center | ibc-frame | right | $25–$50 |
@@ -686,7 +686,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 3/16in steel plate, 60 × 205.8mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,687–$9,333** |
+| **steel-structural subtotal** | | | | | **$7,732–$9,393** |
 
 ### substrate-fabric
 
@@ -796,9 +796,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
 | Powerwerx | 9 | electrical-distribution, electrical-power | $648 |
 | SoCal reconditioner | 1 | water-equipment | $600 |
+| Metals Depot | 3 | steel-structural | $428–$511 |
 | Local machine shop | 1 | fabrication-labor | $250–$500 |
 | Grainger | 10 | aluminum, fasteners-hardware, seals-gaskets | $497 |
-| Metals Depot | 3 | steel-structural | $383–$451 |
 | Zoro | 7 | adhesives-finishes, electrical-distribution, fasteners-hardware, steel-structural, tools-safety | $428–$446 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |

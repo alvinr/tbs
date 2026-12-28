@@ -6,6 +6,7 @@ import math
 
 import walkway_def as D
 import corridor_at as cp
+from tbs_constants import LEFT_WK_CANT_CAP_T, LEFT_WK_CANT_CAP_WELD, LEFT_WK_CANT_FOOT_W_WIDE, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_POST_WIDE
 from tbs_constants import FLOOR_PLATE_MEMBER_X, LEFT_SUBPLATE_SCREW_HOLE_D, LEFT_SUBPLATE_SCREW_YDS, LEFT_WK_CANT_RIB_SNIPE, LEFT_WK_CANT_RIB_TIP_H
 from tbs_constants import DSW_BOX_D, DSW_BOX_H, WALKWAY_DECK_BEVEL, WALKWAY_REINF_H_TALL, WALKWAY_REINF_T_WIDE, WALKWAY_REINF_Z0, behind_folded_door
 from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_COVER_SCREW_L, RWK_COVER_SCREW_N, RWK_COVER_T_MAX, RWK_COVER_TAPE, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_HUB_FREE, RWK_HUB_SAND, RWK_HUB_WALL, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS,
@@ -50,6 +51,9 @@ SOFFIT_BEAM_LEG = LEFT_WK_CANT_ARM_Z0 - spray_beam_top_z(0, LEG_WORST_YD)
 SOFFIT_RIM_LEG = LEFT_WK_CANT_ARM_Z0 - tray_rim_top_z(0, LEG_WORST_YD)
 LEG_TUBE_WIDE = fmt_tube(LEFT_WK_CANT_ARM_W_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)
 ARM_SF = arm_sfs()
+POST_T = fmt_in(LEFT_WK_CANT_POST_T)
+POST, POST_WIDE = (f"{fmt_in(w)[:-2]}×{fmt_in(LEFT_WK_CANT_POST)[:-2]}×{POST_T}" for w in (LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_WIDE))
+CAP = fmt_in(LEFT_WK_CANT_CAP_T)
 LEG_TUBE = fmt_tube(LEFT_WK_CANT_ARM_W, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)
 RIBBON_PITCH = round((cp.RIBBON_LANE_X[0] - cp.RIBBON_LANE_X[-1]) / (len(cp.RIBBON_LANE_X) - 1))
 DECK_ZB = WALKWAY_H - WALKWAY_GRATE_T
@@ -137,7 +141,7 @@ def w4d():
     return [
         f"FLOOR-LEG CANTILEVER BRACKET (Detail D; x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
         f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
-        f"2. 2×2×0.120in steel SHS post, {fmt_mm(D.GZ - D.FOOT_TOP)} (foot top Z{fmt_num(D.FOOT_TOP)} to grate bottom Z{D.GZ}) + {LEFT_WK_CANT_FOOT_BOLT_N}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid. A {fmt_num(D.RIB_L)} × {fmt_mm(D.RIB_H)} rib braces the foot to the post (WW12). Foot plate and rib: Sheet 10.",
+        f"2. {POST} steel SHS post ({POST_WIDE} under the 3 punch-out arms, as wide as the arm), {fmt_mm(D.GZ - D.FOOT_TOP)} (foot top Z{fmt_num(D.FOOT_TOP)} to grate bottom Z{D.GZ}) + {LEFT_WK_CANT_FOOT_BOLT_N}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid. A {CAP} plate is let into the post's open top (WW13), a {fmt_num(D.RIB_L)} × {fmt_mm(D.RIB_H)} rib braces the foot to the post (WW12). Foot plates, top plates and rib: Sheet 10.",
         f"3. Arm top Z{fmt_num(D.GZ)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}): Sheet 5.",
         f"4. The arm soffit (Z{fmt_num(D.AZ)}) clears the traveling spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)}"
         f" — worst at the Yd{LEG_WORST_YD} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
@@ -160,8 +164,8 @@ def w5():
     return [
         "FLOOR-LEG CANTILEVER SUPPORT:",
         f"1. {len(LEFT_WK_CANT_LEG_YDS)} brackets bolted to the floor plate (leg X{LEFT_WK_CANT_LEG_X}) - zero tray/wall contact.",
-        f"2. foot plate + 2×2×0.120in post + 2×1×0.120in arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(LEFT_WK_CANT_STD_REACH)}.",
-        f"3. 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on {LEG_TUBE_WIDE} arms (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
+        f"2. foot plate + {POST} post, its top closed with a {CAP} plate, + 2×1×0.120in arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(LEFT_WK_CANT_STD_REACH)}.",
+        f"3. 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on {LEG_TUBE_WIDE} arms and {POST_WIDE} posts (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. arms clear the traveling spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)}; zero tray contact.",
         f"5. DRUM-EXIT PUNCH-OUT: deck deepened to {fmt_mm(WALKWAY_LEFT_WIDE_W)} over Yd{fmt_num(WALKWAY_LEFT_TAB_YD_L)}–{fmt_num(WALKWAY_LEFT_TAB_YD_R)} — landing at the"
         f" light-lock exit, on the 3 extended (X{fmt_num(LEFT_WK_CANT_WIDE_REACH)}) brackets; the tab runs {fmt_stock(WALKWAY_LEFT_TAB_EAR)} past the end arms' centerlines (Yd{WALKWAY_LEFT_WIDE_YD_L} / {WALKWAY_LEFT_WIDE_YD_R}), covering them.",
@@ -268,10 +272,11 @@ def w10w():
 def w10a():
     return [
         "FOOT PLATE NOTES:",
-        f"1. {D.FOOT_L}×{D.FOOT_W}×{fmt_mm(D.FOOT_T)} steel plate; post (dashed) on its tray-side end, welded 5mm on 3 sides + a 3mm bevel weld, ground flush, on the tray side (WW7).",
+        f"1. {D.FOOT_L}×{D.FOOT_W}×{fmt_mm(D.FOOT_T)} steel plate, or {D.FOOT_L}×{LEFT_WK_CANT_FOOT_W_WIDE}×{fmt_mm(D.FOOT_T)} under a punch-out leg; post (dashed) on its tray-side end, welded 5mm on 3 sides + a 5mm bevel weld, ground flush, on the tray side (WW7).",
         f"2. {LEFT_WK_CANT_FOOT_BOLT_N}× {fmt_dia(M12_CLR_D)} holes, both columns on the door side of the post: M12×{FLOOR_BOLT_L} into the floor-anchor sub-plate's tapped holes (WF4b), over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply.",
         f"3. Hole rows ±{fmt_mm(LEFT_WK_CANT_FOOT_BOLT_DY)} about the bracket CL. Rib on the CL, from the post to {fmt_mm(D.FOOT_L - round(D.LP) - D.RIB_L)} short of the foot's end (WW12); bolts go in with a socket beside it.",
-        f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 4.",
+        f"4. Qty {len(LEFT_WK_CANT_LEG_YDS) - len(D.TAB_LEGS)} + {len(D.TAB_LEGS)}. Section: Sheet 4.",
+        f"5. Top plates: {CAP}, let into the post flush with its top, {LEFT_WK_CANT_CAP_WELD}mm bevel weld all round, ground flush (WW13). Round the corners to suit the tube.",
     ]
 
 

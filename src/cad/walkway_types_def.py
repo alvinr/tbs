@@ -24,8 +24,8 @@ def build():
         for j in joints:
             if set(j.through) & at or j.name.startswith(also or "\0") and j.at[1] < t.C_WID / 2:
                 J.append(D.Joint(j.name, j.spec, j.reg, move(j.at, d, 1), j.d, [], j.grip, solid=K.shift(j.solid, d)))
-    fl, fw, _ = t.LEFT_WK_CANT_FOOT
     for tag, x, i in (("short", X["short"], 1), ("long", X["long"], 2)):
+        fl, (_, fw) = t.LEFT_WK_CANT_FOOT[0], t.left_wk_leg(t.LEFT_WK_CANT_LEG_YDS[i - 1])
         take(tag, (f"lc{i}-",), (x - t.LEFT_WK_CANT_LEG_X, fw / 2 - t.LEFT_WK_CANT_LEG_YDS[i - 1], 0))
         x0 = x - t.LEFT_WK_CANT_LEG_X + t.LEFT_WK_CANT_FOOT_X0
         P.append(D.Part(f"{tag}-sub", "Left-walkway floor-anchor sub-plate, a piece", K.box(x0 - 10, -20, 0, fl + 20, fw + 40, D.SUB_T), "steel", "walkway-floor-plate", ST, make="context"))

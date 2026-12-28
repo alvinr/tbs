@@ -792,7 +792,7 @@ for disposal.
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
 | Tray wipe-down | After each session | Remove LDPE liner, wipe tray with damp cloth, inspect sump for debris |
-| Sump pickup clean | Monthly | Pull the pickup strainer out of its coupling, rinse the grille, push it back fully home |
+| Sump pickup clean | Monthly | Undo the P-clip beside the suction pipe's top elbow (one screw, above the near walkway), lift the pipe about 20mm, pull the strainer down out of its coupling, rinse the grille, push it back fully home, screw the clip down |
 | Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Unscrew the nozzles and soak them in vinegar to clear mineral deposits. Screw them back in by hand until the collar meets the pipe, slot straight down |
 | Spray-bar cheek bolts | Monthly | Check the spray-bar cheek through-bolts and cheek-to-wing bolts are tight (2 + 4 per carriage) |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |

@@ -7,6 +7,7 @@ import re
 from dataclasses import replace
 
 import corridor_at as cp
+import hose_def as H
 import ibc_def as D
 import ibc_frame_cutlist as cl
 import ibc_layout as A
@@ -224,10 +225,14 @@ def pipe_legend(s, x, y, blue, brown, waste, valves=""):
                        ("IBC Blue #1 top cap", "top", 0.045, "TOP CAP — Cary 26WA34 (2× 2in NPT, each a 2in × 1/2in bushing)", None)])
 
 
-def valve_tags(v, places):
+def valve_tags(v, places, corner=None):
     for tag, (px, py, ha) in places.items():
         key = "X1 one-way valve" if tag == "CV-1" else next(p.key for p in v.s.parts if p.key.startswith(tag) and p.key.endswith(("body block", "merge)")))
-        v.lead(*v.at(key), px, py, tag, ha=ha, fs=6.6)
+        at = v.at(key)
+        if corner and key.endswith("body block"):               # a hose hangs over the middle of the valve
+            lo, hi = K.bounds(next(p.solid for p in v.s.parts if p.key == key))
+            at = (lo[0] + 4, hi[1] - 4) if at[1] > corner else (lo[0] + 4, lo[1] + 4)
+        v.lead(*at, px, py, tag, ha=ha, fs=6.6)
 
 
 def sheet3():
@@ -311,7 +316,7 @@ def sheet4():
     v.text(x0 + 130, 14, "NEAR WALL (PINHOLE, Yd=0)", fs=6.4, color=C_DIM)
     v.text(x0 + 130, t.C_WID + 22, f"FAR WALL (Yd={t.C_WID})", fs=6.4, color=C_DIM)
     v.text(t.C_LEN + 18, 1600, f"SEALED END WALL (X={t.C_LEN}mm)", fs=5.8, color=C_DIM, rotation=90)
-    v.text(4560, t.IBC_LASH_RING_YDS[0] - 90, f"LASH RING\n(TYP. {len(t.IBC_LASH_RING_YDS)}x)", fs=6, color=STRAP)
+    v.lead(*v.at("lash-ring-1", 0), 66, v.y + (t.IBC_LASH_RING_YDS[0] - 90 - v.z0) * k, f"LASH RING\n(TYP. {len(t.IBC_LASH_RING_YDS)}x)", fs=6, color=STRAP)
     for a, b in ((0, NEAR_Y), (NEAR_Y, YN), (YN, YF), (YF, YF + t.IBC_D)):
         v.dv(33, a, b, fmt_mm(b - a), ref=COL)
     v.dv(24, 0, t.C_WID, f"{t.C_WID}mm (WALL TO WALL)", ref=x0)
@@ -331,7 +336,7 @@ def sheet4():
     draw_lines(c, lines, ports, 0.6)
     c.cut(D.LASH_Z, only=("wall-e", "skin"), fasteners=False)
     valve_tags(c, {"BV-12": (300, 268, "center"), "BV-16": (318, 268, "center"), "BV-17": (336, 268, "center"), "BV-13": (356, 268, "center"), "CV-1": (498, 268, "center"),
-                   "BV-14": (312, 188, "center"), "BV-15": (340, 188, "center"), "CV-2": (456, 188, "center")})
+                   "BV-14": (312, 188, "center"), "BV-15": (340, 188, "center"), "CV-2": (456, 188, "center")}, corner=t.C_WID / 2)
     c.lead(A.SHIRT_X + 9, 1110, 366, 188, "CORRIDOR PLUMBING PANEL\n"
            f"Rear panel + pump shirt ({A.EQT}mm exterior ply)\nP-01/P-02/P-03/P-05 pumps (Shurflo 2088)\nACC-01 accumulator (125 PSI)\n(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)", color="#7A6A38", va="top")
     c.lead(FX + 15, YN + 6, 290, 172, f"DEEP 4-LEG BOX FRAME\n{N.RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{FX}\n+ back X{BX}, {A.DEPTH}mm deep)", va="top")
@@ -407,24 +412,34 @@ def sheet6():
     bush = next(p for p in lines if p.name.startswith("IBC-3 cap draw bushing"))
     i, pipe = next((i, p) for i, p in enumerate(lines) if p.name == tube)
     lines[i] = replace(pipe, solid=K.cut(pipe.solid, K.rod((cx, draw, 0), (0, 0, 1), t.PVC40_BORE_HALF / 2, 2 * top)))
+    ends = []                                                    # each port's elbow, barb and hose, turned so that the cut runs along them
+    for name, y, way in (("draw", draw, -1), ("recycle", cy + t.IBC_CAP_PORT_OFF, 1)):
+        end = H.on_cap(f"IBC-3 {name} hose cap", (cx, y, top + own["HEAD_T"]), (0, way, 0))
+        far = H.End([], H.go(end.root, end.way, 160), H.back(end.way))
+        ends += [replace(p, key=f"turned-{name}-{i}", color=FLEX if p.reg == "water-hose" else p.color) for i, p in enumerate(H.hose(f"IBC-3 {name} hose", end, far))]
     blank = Part("tapped", bush.name, bush.solid, "6061", "ibc-npt-bushing", "#FFFFFF", make="bought")
-    s = Sheet(6, "TOTE CAP — BUSHINGS AND DIP TUBE", "SECTION A 1:1 · B 1:8 · C 1.5:1", P + lines + [blank], J)
+    s = Sheet(6, "TOTE CAP — BUSHINGS AND DIP TUBE", "SECTION A 1:1 · B 1:8 · C 1.5:1", P + lines + ends + [blank], J)
     # A: the cap
-    a = s.view(66, 236, 192, 150, 1, cy + 96, top - 104, "A — TOP CAP CUT THROUGH BOTH PORTS (1:1; IBC-3 shown, all four alike)", look="right")
+    a = s.view(60, 226, 250, 160, 1, cy + 125, top - 104, "A — TOP CAP CUT THROUGH BOTH PORTS (1:1; IBC-3 shown, all four alike; hoses turned into the cut)", look="right")
     inside = [p.key for p in lines if p.name.startswith(tube)]
-    a.cut(cx, only=("IBC Brown",), fasteners=False, lw=0.6)
-    a.cut(cx, only=[p.key for p in lines if p.name.startswith(("IBC-3 cap", "IBC-3 draw hose cap", "IBC-3 recycle hose cap"))] + inside, fasteners=False)
+    a.cut(cx, only=("IBC Brown",), skip=("IBC Brown (developer) breather",), fasteners=False, lw=0.6)
+    a.cut(cx, only=[p.key for p in lines if p.name.startswith("IBC-3 cap")] + ["turned-"] + inside, fasteners=False)
     for y in (draw, cy + t.IBC_CAP_PORT_OFF):
         a.cl(y, top - 98, y, top + 14)
     under, z = top - t.BUSH_BODY_L, top - t.BUSH_BODY_L - t.DIP_ADAPTER_HANG
     a.rect(draw - t.PVC40_BORE_HALF / 2, under, t.PVC40_BORE_HALF, t.BUSH_TAP_L, fc="white", ec="none", zorder=4.3)
-    a.lead(cy + t.IBC_CAP_PORT_OFF + 24, top + 6, 20, 372, "INFLOW PORT\nbushing as bought; the hose's\nthreaded elbow in it", va="top")
-    a.lead(cy + 72, top - 24, 20, 330, "TOP CAP, Cary 26WA34\n(drawn solid: the maker\ngives no inside sizes)", va="top")
-    a.lead(cy + 84, top - 80, 20, 268, "bottle and\nits water", va="top")
-    a.lead(draw - 25, top + 6, 272, 372, "DRAW PORT: 2in × 1/2in bushing\n(McMaster 4596K437), tapped from\nbelow too (C); the hose's threaded\nelbow in it from the top", va="top")
-    a.lead(draw - 11, under - 6, 272, 332, "1/2in male adapter (Charlotte PVC021090600HD),\nthread tape, screwed up into the bushing", va="top")
-    a.lead(draw - 11, z - 20, 272, 296, "DIP TUBE, 1/2in Sch 40 PVC,\nglued into the adapter", va="top")
-    a.dv(262, under, top, fmt_mm(t.BUSH_BODY_L), ref=cy - 76)
+    a.lead(cy + t.IBC_CAP_PORT_OFF + 28, top - 2, 64, 310, "INFLOW PORT:\nbushing as bought", va="top")
+    a.lead(cy + 72, top - 40, 20, 288, "TOP CAP, Cary 26WA34\n(drawn solid: the maker\ngives no inside sizes)", va="top")
+    a.lead(cy + 100, top - 85, 20, 252, "bottle and\nits water", va="top")
+    x0, z0 = draw - t.EL90_STREET_NPT["H1"], top + own["HEAD_T"] + t.EL90_STREET_UP
+    a.lead(x0 + 14, z0 + 12, 238, 383, "THREADED ELBOW,\nSpears 412-005", ha="right", va="center")
+    a.lead(x0 - t.BARB_K91["HEX_T"] / 2, z0 + 10, 243, 383, "HOSE BARB, McMaster\n48315K91 (bore not drawn)", va="center")
+    a.lead(x0 - t.BARB_K91["HEX_T"] - 22, z0 + 13, 284, 383, "CLAMP", va="center")
+    a.lead(cy - 116, z0, 318, 358, "HOSE, 5/8in (Trident 163-0586),\npushed on to the barb's root", va="top")
+    a.lead(draw - 28, top - 2, 318, 338, "DRAW PORT: 2in × 1/2in bushing\n(McMaster 4596K437), tapped from\nbelow too (C)", va="top")
+    a.lead(draw - 11, under - 6, 318, 312, "1/2in male adapter (Charlotte\nPVC021090600HD), thread tape,\nscrewed up into the bushing", va="top")
+    a.lead(draw - 11, z - 20, 318, 284, "DIP TUBE, 1/2in Sch 40 PVC,\nglued into the adapter", va="top")
+    a.dv(272, under, top, fmt_mm(t.BUSH_BODY_L), ref=cy - 76)
     # B: the tube in its tote
     k = 1 / 8
     b = s.view(396, 212, 134, 158, k, NEAR_Y + t.IBC_D + 40, -20, "B — THE TUBE IN ITS TOTE (1:8)", look="right")

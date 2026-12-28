@@ -227,7 +227,13 @@ DIP_ORDER = [
     ("3", f"Cut the tube {fmt_mm(cp.DIP_TUBE_L)} long, end square. Glue it {fmt_mm(t.MA_4880K61['SOCK_DEPTH'])} deep into the adapter."),
     ("4", "Tape the adapter's thread. Screw it up into the bushing."),
     ("5", "Tape the bushing. Lower the tube through the port and screw the bushing in."),
-    ("6", "Upper totes: do steps 1 to 5 before the tote is lifted into place."),
+    ("6", "Tape the threaded elbow (Spears 412-005). Screw it into the bushing's top, its outlet toward the corridor (Sheet 4)."),
+    ("7", "Tape the barb (McMaster 48315K91). Screw it into the elbow."),
+    ("8", "Push the hose on to the barb's root. Tighten its clamp. The inflow port: the same elbow, barb, hose and clamp."),
+    ("9", "Thread each hose's free end out under the cage rail, fold it back, tie it on top of the cage."),
+    ("10", "All four totes: do steps 1 to 9 on the ground, before the tote is lifted."),
+    ("11", "Lower totes: check both clamps before an upper tote goes on; its pallet covers this cap."),
+    ("12", "Tote in place: push the free ends on their barbs in the corridor and clamp them. IBC-4's before IBC-2 goes up."),
 ]
 
 DIP = [

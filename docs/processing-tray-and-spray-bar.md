@@ -98,7 +98,7 @@ skid — no penetration of the tray or container floor.
 2. **No under-tray clearance needed** — tray sits flat on shim strips
 3. **Simpler fabrication** — a pressed well is cheaper and more reliable than a welded bulkhead union
 4. **Easier to protect** — no exposed plumbing beneath the tray during transport
-5. **Field-serviceable** — pickup tube lifts out for cleaning; no tools required
+5. **Field-serviceable** — the strainer comes out for cleaning: undo the one P-clip beside the suction pipe's top elbow, lift the pipe about 20mm and pull the strainer down out of its coupling. The pipe itself is glued and stays
 
 ### 2.4 Containment Liner
 
@@ -622,8 +622,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 ## 6. Maintenance
 
-The assembly is built for tool-free cleaning: the liner is replaced each session (§2.4), the sump
-pickup tube lifts out of its well (§2.3), and the beam extracts through the right walkway grate:
+The assembly is built for easy cleaning: the liner is replaced each session (§2.4), the sump
+strainer comes out with one clip undone (§2.3), and the beam extracts through the right walkway grate:
 the grate lifts out and the beam comes up through that opening, so the gantry needs no in-tray
 lift-out or quick-release. The spray setup, wash passes and Brown recycling passes are in the
 [Operating Manual — Phase 4](operating-manual.md#42-development-in-water); the cleaning and inspection

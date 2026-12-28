@@ -104,8 +104,9 @@ is slightly lower than the whole-panel figure carried in the
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
 |  | Corner Al stiffener ribs | 1×1×1/8in 6061 angle, 4 vertical, 5.61m | 2.3 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
+|  | Pivot-stile end plates (2) | 44.7mm square, 1/4in steel | 0.2 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE + the slot strip, personnel opening deducted | 8.8 |
-| | **A subtotal** | | **78.2** |
+| | **A subtotal** | | **78.4** |
 | **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
 | | **B subtotal** | | **18.5** |
@@ -140,6 +141,17 @@ is slightly lower than the whole-panel figure carried in the
 <!-- END movable:table -->
 
 **Free-edge stile joints.** The bottom beam and the top rail join the free-edge stile at its open ends. Braking on the road at 0.8 g with one stay carrying governs both: SF 4.4 at the bottom beam and 2.4 at the top rail, by [CIDECT Design Guide 3](https://res.cloudinary.com/engineering-com/image/upload/v1691093793/tips/CIDECT-Design_Guide_03_Ed02_mhxoam.pdf) (Table 5.1 and eq. 5.15, halved for an open end, 250 MPa). A finite-element limit-load sum of each joint gives at least 9. Swinging the panel and pulling the latches load them less.
+
+**Pivot-edge stile joints.** The far bay's bottom beam joins this stile at its foot and carries most of the leaf there; the top rail joins it at its top. A 1/4in plate is let into each end, 3mm bevel weld all round, ground flush (W8, Sheet 14), so neither joint sits at an open end. Safety factors, by the same rule and by a finite-element limit-load sum that includes the hinge bracket at the foot (250 MPa; the sum is this project's own and nobody has checked it):
+
+| Joint | Load | Rule | Finite-element sum |
+|---|---|---|---|
+| Bottom beam | Braking on the road, 0.8 g, one stay carrying alone | **1.77** | 3.25 |
+| Bottom beam | The same, both stays carrying | 2.12 | not run |
+| Bottom beam | Swinging the panel by hand | 2.79 | 4.25 |
+| Top rail | Braking on the road, 0.8 g, one stay carrying alone | 2.68 | not run |
+
+The rule gives **1.77 at the foot with one stay carrying alone, below the 2 wanted**; every other case is above 2.
 
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
 
@@ -658,8 +670,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,714<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,733<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,593<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,250<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,214<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,808<!-- END costing:hp-swing-high --> |
-| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$990<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,295<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,511<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,086<!-- END costing:hp-total-high -->** |
+| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$995<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,300<!-- END costing:hp-doorframe-high --> |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,516<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$12,091<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -725,7 +737,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 11 | Fan-B mount band | 18mm ply band: louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
 | 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: header plate bolted to the container's door header, with the top seal |
 | 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
-| 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
+| 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile; the plate welded into each end of that stile |
 | 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay eye on a near bay beam; Detail C: near-wall anchor plate; Detail D: the stay eye; Detail E: floor-plate bolt section; Detail F: pivot roof bracket — outlines, hole patterns, thicknesses and welds |
 | Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
 | Light-Trap 3 | Drum shell | C-shell flat pattern (single 80° opening) — cutting and rolling template — with the rivet line for the jamb-edge Al U-channels |

@@ -11,7 +11,7 @@ import math
 
 import drum_def as DR
 import kernel as K
-from part import (AL, CATALOG, IN, PLY, RHO, SS, ST, Joint, Part, build as _drilled, move, tube, t)      # noqa: F401  (RHO: the viewer's masses)
+from part import (AL, CATALOG, IN, PLY, RHO, SS, ST, Joint, Part, build as _drilled, cap_weld, move, tube, t)      # noqa: F401  (RHO: the viewer's masses)
 
 CATALOG |= {
     "91280A550": dict(kind="hex", d=8, L=t.HP_BOX_BOLT_L, head_af=13, head_h=5.4),
@@ -222,6 +222,11 @@ def leaf(add):
     M = lambda k, n, body, q=reg: add(k, n, body, "steel", q, ST)
     M("lf-stile", "Leaf free-edge stile", tube(0, YS0, ZB, ZT - ZB, R, R, RT, "z"))
     M("lf-pivot", "Leaf pivot-edge stile", tube(t.HP_STILE_X0, YP0, ZB, ZC - ZB, t.HP_STILE_W, t.HP_STILE_W, RT, "z"))
+    x, y, a, T = t.HP_STILE_X0 + RT, YP0 + RT, t.HP_STILE_W - 2 * RT, t.HP_STILE_CAP_T
+    for k, z, z0, up in (("foot", ZB, ZB, -1), ("top", ZC, ZC - T, 1)):
+        bead = K.join(*cap_weld(x, y, a, a, z, t.HP_FRAME_WELD, up))
+        M(f"lf-pivot-cap-{k}", f"Leaf pivot-edge stile end plate, {k}", K.cut(K.box(x, y, z0, a, a, T), bead), "ibcf-bar-packer")
+        add(f"w-pivot-cap-{k}", "Bevel weld W8, end plate → pivot-edge stile", bead, "steel", "sp-door-fab", WELD, make="weld")
     M("lf-jamb-near", "Center-zone jamb, near", tube(0, YJ, t.HP_JAMB_Z0, t.HP_FRAME_JAMB_L, R, R, RT, "z"))
     M("lf-jamb-far", "Center-zone jamb, far", tube(0, YJ2, t.HP_JAMB_Z0, t.HP_FRAME_JAMB_L, R, R, RT, "z"))
     for k, y in (("near", YJ), ("far", YJ2)):

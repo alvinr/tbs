@@ -69,6 +69,7 @@ def frame_ga(n, look, subtitle, scale, head):
         tag(y, ZT - 12, "W1")
         tag(y, D.ZH - 45, "W3")
         tag(y, ZS + R + 45, "W2")
+    tag(D.YP0 + R / 2, ZS - 40, "W8")
     for y, o in ((YJ + R / 2, 80), (YJ2 + R / 2, -80)):
         tag(y, D.ZH - 30, "W4")
         tag(y + o, 860, "W5")
@@ -113,9 +114,10 @@ def sheet8():
              "W1  Top rail (2×1 on edge) → stile + pivot vertical: all round, both ends (×2)", "W2  Corner bottom rails → stile / pivot vertical + jambs: all round (×4 ends)",
              "W3  Corner top beams → stile / pivot vertical + jambs: all round (×4 ends)", "W4  Center jambs → top-rail underside: all round (×2)",
              f"W5  Jambs → drum-cage back posts' outboard faces: {fmt_mm(t.HP_JAMB_STITCH_L)} @ {fmt_mm(t.HP_JAMB_STITCH_P)} stitch, both edges (×2); seal the gaps between stitches with paintable seam sealer before the finish",
-             "W6  Hinge brackets → hub tube + pivot vertical: Sheet 14", "W7  Latch stand-off bar + bridge tab → stile: Sheet 12 Detail A"],
+             "W6  Hinge brackets → hub tube + pivot vertical: Sheet 14", "W7  Latch stand-off bar + bridge tab → stile: Sheet 12 Detail A",
+             f"W8  End plates let into both ends of the pivot vertical: {fmt_mm(t.HP_FRAME_WELD)} bevel all round, ground flush: Sheet 14"],
             ["MEMBER SCHEDULE", f"({SHS.replace(' SHS', '')} A500 SHS)", f"Stile Yd{CUT}: 1 × {fmt_mm(round(L('lf-stile')))} · Pivot vert Yd{FAR}: 1 × {fmt_mm(round(L('lf-pivot')))}", f"Center jambs: 2 × {whole(L('lf-jamb-near'))}",
-             f"Corner btm rails: {rows}", f"Corner top beams: {rows}", f"Total 2×2 ≈ {total / 1000:.1f} m", f"Top rail 2×1 edge: 1 × {whole(B('lf-top'))} (header + sill = cage rails)",  f"Foot caps: {sum(p.key.startswith(('lf-jamb-cap', 'cg-foot')) for p in s.parts)} × 2 × 2in, 11 ga (1/8in), welded all round over the jamb and back-post feet, Z{t.HP_JAMB_Z0} (light)", "Pivot vert + fixed box tops: CONFIRM AFTER MEASURING the corner castings", "Cut lengths ±0.5mm, square ends"],
+             f"Corner btm rails: {rows}", f"Corner top beams: {rows}", f"Total 2×2 ≈ {total / 1000:.1f} m", f"Top rail 2×1 edge: 1 × {whole(B('lf-top'))} (header + sill = cage rails)",  f"Foot caps: {sum(p.key.startswith(('lf-jamb-cap', 'cg-foot')) for p in s.parts)} × 2 × 2in, 11 ga (1/8in), welded all round over the jamb and back-post feet, Z{t.HP_JAMB_Z0} (light)", f"End plates, pivot vert: 2 × {fmt_mm(round(R - 2 * t.LT_FRAME_T, 1))} square, {fmt_stock(t.HP_STILE_CAP_T)}: Sheet 14", "Pivot vert + fixed box tops: CONFIRM AFTER MEASURING the corner castings", "Cut lengths ±0.5mm, square ends"],
             ["SEQUENCE", "Sequence: cut all members square, jig flat, tack every joint, check diagonals equal within 2mm, then weld alternate sides joint by joint to limit pull. Grind welds flush on the faces the HDPE skins and U-channels bond to. Matte black finish after welding."])
     return s
 
@@ -400,5 +402,18 @@ def sheet14():
     e.see(["hb-", "lf-pivot", "w-"], skip=("w-st", "w-tab", "w-beam", "w-jamb", "w-top", "w-la", "w-pe", "w-ear", "w-post", "w-df"), fasteners=False)
     e.dv(x + 196, t.HP_HINGE_BRKT_ZS[1], t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=100, right=True)
     e.lead(54, t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H + 2, x + 206, 158, "W6 fillet welds along the\nbracket's top and bottom edges", color="#B03010")
-    s.notes(["NOTES", "Each bracket is a solid steel block the stile's width, on the near-wall side of the pivot line; its hub end is saddle-cut to the tube and FILLET-WELDED to it, its other end to the leaf's PIVOT-EDGE STILE — so the hub + leaf frame + drum cage swing as ONE weldment about the fixed post. No bolts pass through the closed stile; all-welded steel."])
+    # the plate in each end of the stile
+    T, q, a, x, y = t.HP_STILE_CAP_T, t.HP_FRAME_WELD, t.HP_STILE_W - 2 * t.LT_FRAME_T, 236, 112
+    s.title(x + 28, 172, "STILE END PLATE (1:1)", fs=8)
+    p = s.view(x, y, t.HP_STILE_W, 42, 1, t.HP_STILE_X0 + t.HP_STILE_W, D.ZC - 40, look="near", shop="end plate")
+    p.cut(D.YP0 + 20, ["lf-pivot", "w-pivot-cap"], fasteners=False)
+    p.dv(x + t.HP_STILE_W + 4, D.ZC - T, D.ZC, fmt_stock(T), ref=t.HP_STILE_X0, right=True, shift=13)
+    p.lead(t.HP_STILE_X0 + t.HP_STILE_W - t.LT_FRAME_T - 1, D.ZC - 1, x - 14, y + 54, f"W8 · {fmt_mm(q)} × 45° bevel,\nall round, ground flush", color="#B03010")
+    p.text(t.HP_STILE_X0 + t.HP_STILE_W / 2, D.ZC - 24, f"top end shown,\nfoot the same", fs=6)
+    b = s.view(x + 14, 84, a / 2, a / 2, 0.5, t.HP_STILE_X0 + t.LT_FRAME_T + a, D.YP0 + t.LT_FRAME_T + a, look="turned")
+    b.rect(t.HP_STILE_X0 + t.LT_FRAME_T, D.YP0 + t.LT_FRAME_T, a, a, fc="none", ec=C_OUT, lw=1.1)
+    b.dh(t.HP_STILE_X0 + t.LT_FRAME_T, t.HP_STILE_X0 + t.LT_FRAME_T + a, 81, fmt_mm(round(R - 2 * t.LT_FRAME_T, 1)), above=False)
+    b.dv(x + 10, D.YP0 + t.LT_FRAME_T, D.YP0 + t.LT_FRAME_T + a, fmt_mm(round(R - 2 * t.LT_FRAME_T, 1)), right=False)
+    s.text(x + 40, 96, f"PLATE BLANK (1:2)\n{fmt_stock(T)}, qty 2", fs=6)
+    s.notes(["NOTES", f"End plates: {fmt_stock(T)} steel, one let into each end of the pivot-edge stile, flush with it (W8). Round the corners to suit the tube. Drill one of the stile's rivet holes before closing the second end, to let the hot air out.", "Each bracket is a solid steel block the stile's width, on the near-wall side of the pivot line; its hub end is saddle-cut to the tube and FILLET-WELDED to it, its other end to the leaf's PIVOT-EDGE STILE — so the hub + leaf frame + drum cage swing as ONE weldment about the fixed post. No bolts pass through the closed stile; all-welded steel."])
     return s

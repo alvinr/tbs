@@ -20,7 +20,7 @@ ventilation-sheet4 ventilation-sheet5 ventilation-sheet6
 MIXED = {                                                   # sheet: its black and white views, by the name in s.view(shop=…)
     "lighttrap-sheet4": {"developed rim"},
     "lighttrap-sheet8": {"elevation", "plan", "frame member", "mount plate"},
-    "hingepanel-sheet14": {"elevation", "bracket and welds"},
+    "hingepanel-sheet14": {"elevation", "bracket and welds", "end plate"},
     "spray-bar-sheet9": {"stations", "left end"},
     "walkway-sheet3": {"cranked beam"},
     "electrical-sheet10": {"fascia", "far lip", "box floor", "box top", "contactor block", "battery shelf", "box back"},

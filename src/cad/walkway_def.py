@@ -15,7 +15,7 @@ import film_def as F
 import ibc_def as I
 import kernel as K
 import tbs_constants as t
-from part import CATALOG, RHO as _RHO, ST, TAP_DRILL, Joint, Part, build as _drilled, tube     # noqa: F401  (sheets read CATALOG here)
+from part import CATALOG, RHO as _RHO, ST, TAP_DRILL, Joint, Part, build as _drilled, cap_weld, tube     # noqa: F401  (sheets read CATALOG here)
 from walkway_load import weld_rows
 
 RHO = _RHO | {"GRP": 12.7 / t.WALKWAY_GRATE_T * 1000}      # MS-S-100: 2.60 lb/sf over its thickness
@@ -262,13 +262,6 @@ def rib_outline():
     return [(SNIPE, 0), (RIB_L, 0), (RIB_L, RIB_TIP), (0, RIB_H), (0, SNIPE)]
 
 
-def cap_weld(x, y, lx, ly):
-    """The bevel weld round a post's top plate: four three-sided bars along the opening's edges, flush with the top."""
-    q, z = t.LEFT_WK_CANT_CAP_WELD, GZ
-    runs = [(a, y, d, 0, (0, ly, 0)) for a, d in ((x, 1), (x + lx, -1))] + [(x, b, 0, d, (lx, 0, 0)) for b, d in ((y, 1), (y + ly, -1))]
-    return [K.bar([(a, b, z), (a + q * u, b + q * v, z), (a, b, z - q)], run) for a, b, u, v, run in runs]
-
-
 def left_support(add, J, legs=True):
     y0, y1 = t.LEFT_SUBPLATE_YD0, t.LEFT_SUBPLATE_YD1
     add("sub-left", "Left-walkway floor-anchor sub-plate", K.cut(K.box(0, y0, 0, t.PROC_TRAY_X_L, y1 - y0, SUB_T), *(K.rod((t.PIVOT_X + a * t.PIVOT_PLATE_BOLT_DX, t.PIVOT_YD + b * t.PIVOT_PLATE_BOLT_DY, -1), (0, 0, 1), t.PIVOT_SUBPLATE_HOLE_D / 2, 20) for a in (-1, 1) for b in (-1, 1))), "steel", "walkway-floor-plate", ST)
@@ -279,7 +272,7 @@ def left_support(add, J, legs=True):
         px, py, pt = LX - LP / 2, y - pw / 2, t.LEFT_WK_CANT_POST_T
         add(f"lc{i}-foot", "Floor-leg foot plate", K.box(FX0, y - fw / 2, SUB_T, FOOT_L, fw, FOOT_T), "steel", "walkway-floor-legs", ST)
         add(f"lc{i}-post", "Floor-leg post", tube(px, py, FOOT_TOP, GZ - FOOT_TOP, LP, pw, pt, "z"), "steel", "walkway-floor-legs", DARK)
-        bead = K.join(*cap_weld(px + pt, py + pt, LP - 2 * pt, pw - 2 * pt))
+        bead = K.join(*cap_weld(px + pt, py + pt, LP - 2 * pt, pw - 2 * pt, GZ, t.LEFT_WK_CANT_CAP_WELD))
         add(f"lc{i}-cap", "Floor-leg top plate", K.cut(K.box(px + pt, py + pt, GZ - CAP_T, LP - 2 * pt, pw - 2 * pt, CAP_T), bead), "steel", "walkway-floor-legs", ST)
         add(f"lc{i}-w-cap", "Weld WW13", bead, "steel", "", WELD, make="weld")
         add(f"lc{i}-arm", "Floor-leg arm", tube(px + LP, y - aw / 2, AZ, reach - px - LP, aw, AH, AT, "x"), "steel", "walkway-floor-legs", DARK)

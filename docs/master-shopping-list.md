@@ -17,7 +17,7 @@ All prices USD.
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,321 | $11,861 |
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
-| 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
+| 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,209 | $4,108 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,238 | $4,340 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,714 | $2,733 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $285 | $301 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,437** | **~$48,793** |
+| **TOTAL (base build + 50-print run)** | **~$39,442** | **~$48,798** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,288–$8,148 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,820–$12,549 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,825–$12,554 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,295–$7,082 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **649** | **$40,196–$48,142** |
+| **Total** | | **649** | **$40,201–$48,147** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -317,10 +317,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | Skate guide brackets — mill 4 C profiles, bore the pin holes, bond pins + guides (Sheet F3 Detail G) | 4 ea | Local fab | film | far-walkway | $100–$200 |
 | TR rail-brake seat + spring cup + 2 discs — 304 fab (Sheet F3 View C) | 1 ea | Local fab | film | far-walkway | $20–$45 |
 | Waterjet cutting — seat plate + aperture plate + retaining ring (service) | 1 job | Local waterjet shop | front-board | pinhole-wall | $60–$120 |
-| Welding / fabrication | 1 lot | Local fab | door | left | $250–$420 |
+| Welding / fabrication | 1 lot | Local fab | door | left | $255–$425 |
 | Welding / fabrication (frame assembly) | 1 lot | Local fab | ibc-frame | right | $688–$1,018 |
 | X + Z cross-slide carriages — slot, notch, tap 8 + J2 weld (Sheet F5) | 8 ea | Local fab | film | far-walkway | $240–$520 |
-| **fabrication-labor subtotal** | | | | | **$3,581–$6,443** |
+| **fabrication-labor subtotal** | | | | | **$3,586–$6,448** |
 
 ### fasteners-hardware
 
@@ -784,7 +784,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 98 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,085–$9,164 |
+| Local fab | 98 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,090–$9,169 |
 | McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,436–$7,552 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |

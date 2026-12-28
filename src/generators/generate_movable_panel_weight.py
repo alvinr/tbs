@@ -84,6 +84,8 @@ def _rows():
     frame_len = 2 * (w_ctr + H) + 4 * w_ctr
     add("A Skins + frame", "Center RHS frame", f"2×2×0.120in SHS, {frame_len:.1f}m total",
         frame_len * RHS_KG_PER_M, (0.0, float(k.DRUM_CY)))
+    a = (k.BRACE_RHS - 2 * k.LT_FRAME_T) / 1000.0
+    add("A Skins + frame", "Pivot-stile end plates (2)", f"{a * 1000:.1f}mm square, 1/4in steel", 2 * a * a * k.HP_STILE_CAP_T / 1000.0 * RHO_STEEL, (0.0, float(k.PIVOT_YD)))
     ext, inn = k.HP_FACE_SKIN_EXT_YD, k.HP_FACE_SKIN_INT_YD
     skins = ((ext[1] - ext[0]) * (k.HP_FACE_SKIN_EXT_Z1 - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_SKIN_NOTCH ** 2
              + (inn[1] - inn[0]) * (k.PANEL_Z_TOP - k.PANEL_FLOOR_GAP) - 2 * k.HP_FACE_OPEN_W * (k.HP_FACE_OPEN_Z[1] - k.HP_FACE_OPEN_Z[0])

@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Hinged panel: a 1/4in plate welded into each end of the pivot-edge stile (decision 138).** The bottom beam and the top rail no longer join that stile at an open end. By the published rule the foot goes from 0.89 to 1.77 with one stay carrying alone, and above 2 in every other case. $5, an estimate; the plates come from an offcut.
 - **Water system: a pressure gauge before filter F-01 (decision 128 c).** A 2in, 0 to 60 PSI gauge ($12.00) in a 1/2in tee ($1.40) on the riser, 1.65m above the floor, facing the walkway. The operating manual changes the sediment filter at 12 PSI, and closes BV-06 when water stands past the near walkway. Water System Sheet 1 names the hoses 5/8in.
 - **Water system: a hose at every pump, tank, filter and tote cap (decision 128 a).** All 25 lines are drawn with
   every connector and can be put together; before, 23 could not. 25 hoses (⅝in, wire-reinforced) with barbs and

@@ -158,6 +158,12 @@ def tube(x, y, z, L, w, h, wall, axis):
     return K.cut(K.box(x, y, z, L, w, h), K.box(x - 1, y + wall, z + wall, L + 2, w - 2 * wall, h - 2 * wall))
 
 
+def cap_weld(x, y, lx, ly, z, q, up=1):
+    """The bevel weld round a plate let into a tube's open end at height z, flush with it: four three-sided bars of leg q along the opening's edges."""
+    runs = [(a, y, d, 0, (0, ly, 0)) for a, d in ((x, 1), (x + lx, -1))] + [(x, b, 0, d, (lx, 0, 0)) for b, d in ((y, 1), (y + ly, -1))]
+    return [K.bar([(a, b, z), (a + q * u, b + q * v, z), (a, b, z - up * q)], run) for a, b, u, v, run in runs]
+
+
 def move(p, d, s):
     return tuple(a + b * s for a, b in zip(p, d))
 

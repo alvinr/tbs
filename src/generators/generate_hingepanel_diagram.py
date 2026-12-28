@@ -52,7 +52,7 @@ from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH
     APRON_LATCH_IN_BAY, PIVOT_HUB_Z, FLOOR_PLATE_T)
 from tbs_constants import (HP_SLOT_STRIP_Z, HP_SLOT_STRIP_RIVET_ZS, LT_RIVET_D, HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER_Z0, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_FOOT_W,
     HP_EPDM_W, HP_EPDM_T, HP_EPDM_GAP, HP_STILE_W, PANEL_FLOOR_GAP_SIDE, PANEL_BOTTOM_STEP, LT_FRAME_T,
-    HP_CORNER_Z_TOP, HP_JAMB_Z0, HP_TUBE_CAP_T, HP_CAST_Z0, HP_CAST_YD, HP_CAST_FOAM, HP_CAST_FOAM_X0, HEADER_PLATE_NOTCH, HEADER_PLATE_BOLT_IN, APRON_BRUSH_YD, HP_FRAME_PIVOT_L,
+    HP_CORNER_Z_TOP, HP_JAMB_Z0, HP_STILE_CAP_T, HP_TUBE_CAP_T, HP_CAST_Z0, HP_CAST_YD, HP_CAST_FOAM, HP_CAST_FOAM_X0, HEADER_PLATE_NOTCH, HEADER_PLATE_BOLT_IN, APRON_BRUSH_YD, HP_FRAME_PIVOT_L,
     HP_FOLD_FOAM_X, HP_FOLD_FOAM_T, HP_FOLD_FOAM_L, APRON_PACK_T, APRON_PACK_W, HP_NOTCH_CLR_Z, side_wall_fold,
     HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL, DOOR_FRAME_X0,
     HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS,
@@ -2141,6 +2141,7 @@ def _frame_ga(mirror=False):
             f" W5  Jambs → drum-cage back posts' outboard faces: {fmt_mm(HP_JAMB_STITCH_L)} @ {fmt_mm(HP_JAMB_STITCH_P)} stitch, both edges (×2); seal the gaps between stitches with paintable seam sealer before the finish",
             " W6  Hinge brackets → hub tube + pivot vertical: Sheet 14",
             " W7  Latch stand-off bar + bridge tab → stile: Sheet 12 Detail A",
+            f" W8  {fmt_stock(HP_STILE_CAP_T)} plates let into both ends of the pivot vertical: {fmt_mm(HP_FRAME_WELD)} bevel all round, ground flush",
             "Sequence: cut all members square, jig flat, tack every joint, check",
             "diagonals equal within 2mm, then weld alternate sides joint by joint to",
             "limit pull. Grind welds flush on the faces the HDPE skins and U-channels",

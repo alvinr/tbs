@@ -13,6 +13,7 @@
     BITE     too little of a pointed screw's full thread, its point left out, is in what it bites into: less than 50N of safe pull in wood or plastic (NDS 2018 eq. 12.2-2,
              taken for plywood of the lowest grade), short of the far face in metal. A joint that carries more than its own part's weight needs its own sum
     BREAKS   the tip of a wood screw comes nearer than 1mm to the far face of the wood or plastic it bites into
+    CROWD    less than 2mm of metal between a countersink and the next countersink, screw head or hole
 """
 import argparse
 import importlib
@@ -30,6 +31,7 @@ from part import CATALOG, POINT, move, shank, thick
 
 PULL = 2850 * 0.42 ** 2 * 4.448 / 25.4 ** 2                  # N of safe pull per mm of diameter and mm of full thread
 EDGE, PROUD, GRACE = 1.5, 25.0, 1.0                          # diameters · mm · mm off the edge rule, for a hole exactly on it
+CROWD, SINK = 2.0, 0.4                                       # mm of metal beside a countersink · how much wider it is than its screw's head
 DEFS = ("disc_def", "drum_def", "electrical_def", "electrical_pan_def", "electrical_trunk_def", "film_def", "ibc_def", "panel_def", "shelf_def", "spray_def", "spray_tray_def",
         "vent_def", "vent_fan_a_def", "vent_fan_b_def", "walkway_def", "waterpanel_def", "waterpanel_skid_def")
 NEIGHBORS = {"band": vent_def.band, "endwall": vent_def.end_wall}           # what the fans screw to, drawn by other definitions
@@ -56,6 +58,7 @@ KNOWN = [       # (kind, fastener, part, reason)
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
     ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
+    ("CROWD", r"^.. (guide|stop|bridge) screw", "", "decision 126"),
 ]
 
 
@@ -115,11 +118,35 @@ def bite(name, who, j, target, first, past):
     return out + ([("BREAKS", name, who, target, past - tip, 1)] if past - tip < 1 else [])
 
 
+def crowd(name, J):
+    """Pairs of fasteners in line with each other, one of them countersunk, with too little metal between."""
+    out = []
+    head = lambda j: j.cat.get("head_d", j.cat.get("head_af", 0)) + SINK * (j.cat["kind"] == "flat")
+    for n, a in enumerate(J):
+        for b in J[n + 1:]:
+            flat = [j.cat["kind"] == "flat" for j in (a, b)]
+            turn = sum(p * q for p, q in zip(a.d, b.d))
+            if not any(flat) or abs(abs(turn) - 1) > 1e-3:
+                continue
+            v = [q - p for p, q in zip(a.at, b.at)]
+            along = sum(p * q for p, q in zip(v, a.d))
+            apart = math.sqrt(max(0, sum(q * q for q in v) - along ** 2))
+            if apart < 0.5 or apart > 60:                    # the same hole from both sides · far apart
+                continue
+            if turn > 0 and abs(along) < 1.5:
+                left = [apart - head(a) / 2 - head(b) / 2]
+            else:
+                left = [apart - head(p) / 2 - own(q) for p, q, f in ((a, b, flat[0]), (b, a, flat[1])) if f and set(p.through[:1]) & {*q.through, q.into}]
+            if left and min(left) < CROWD - 0.05:
+                out.append(("CROWD", name, f"{a.name}: {a.spec}", f"{b.name}: {b.spec}", min(left), CROWD))
+    return out
+
+
 def check(name):
     """→ [(kind, definition, fastener, part, value, limit)], the number of fasteners, and the pointed screws whose last part another definition draws."""
     D = importlib.import_module(name)
     P, J = D.build(with_drum=True) if name == "panel_def" else D.build()
-    by, out, cache, far = {p.key: p for p in P}, [], {}, []
+    by, out, cache, far = {p.key: p for p in P}, crowd(name, J), {}, []
     for key, of in NEIGHBORS.items():
         if any(key in (*j.through, j.into) for j in J):
             by[key] = of()

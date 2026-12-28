@@ -151,11 +151,13 @@ Each has a before/after picture; the path is under *Details*.
 | 118 | The hinged panel's corner skins are held by the glued channels round their edges. That works and is dark, but they can't be put in once all four channels are glued, they rattle, and the tall ones have too little room for heat and cold | An order of fitting, a felt strip in the channels, and 1 to 3mm of extra room in three places. About $20, an estimate | Make all three fixes |
 | 119 | The hinged panel's hub can't go on its post: the tube's bore is the same size as the post, 88.9mm, for 1,670mm between the two bushings. The bushings themselves are 1.2mm loose. The film skate's rollers have no room on their axles either, and its X slides may not go on | A 4½ × ¼in tube for the hub with a ring welded in each end, a thin stainless sleeve on the post at each bushing, the rollers bored Ø10.5, and the X slots milled to their pads. About $100 to $330 more, an estimate | will be dependant if we can source a suitable component; give me the spec of what you need, and the current spec and supplier. "119, film plane part: OK to bore the film rollers - yes" (2026-12-27) |
 | 120 | The film's bottom right carriage plate has no room past the rail's far seat. It rubs whenever the film is racked fully back, and at four of the tilt and swing limits | Make the seat 8mm narrower on that side: a 7.8mm gap. No travel lost, no cost | approved |
-| 121 | Corridor pipes: four side steps of 34 to 50mm are too short for two real elbows, and there is no room to move the pipes apart | One 45° and one 90° elbow in three of them; the recycled water's riser goes straight up from its valve, with no step | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
-| 122 | Filter board: four short straights of 23 to 57mm have no room for two real elbows | A 45° and a 90° elbow behind SV-01; two steps go away, because the long pipe before or after them runs slightly out of square; SV-01 slides 10mm along the board, toward the totes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
-| 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
-| 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
+| 121 | Corridor pipes: four side steps of 34 to 50mm are too short for two real elbows, and there is no room to move the pipes apart | **To be redone with every connector drawn.** Was: One 45° and one 90° elbow in three of them; the recycled water's riser goes straight up from its valve, with no step | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
+| 122 | Filter board: four short straights of 23 to 57mm have no room for two real elbows | **To be redone with every connector drawn.** Was: A 45° and a 90° elbow behind SV-01; two steps go away, because the long pipe before or after them runs slightly out of square; SV-01 slides 10mm along the board, toward the totes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
+| 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | **To be redone with every connector drawn.** Was: Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
+| 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | **To be redone with every connector drawn.** Was: Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 125 | On all four totes the dip tube can't be fitted as drawn: a Ø21.3mm pipe through a ½in threaded hole of about Ø18.4mm. Nothing else is shown holding it | Tap the bushing's hole from below as well, and screw the dip tube up into it with a ½in adapter | approved for the bottom totes, why can't the top topes be the same? "125, why can't the top totes be the same? approved for the pipes inside the tote, bottom and top approved if they both run under the ibc frame" (2026-12-27) |
+| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | |
+| 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob | |
 
 ### Adopting build123d
 
@@ -2196,6 +2198,60 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/125-dip-tube.png`
 - **Now:** nothing changed.
 - **OK to tap the four bushings from below (A)?**
+
+### 126. Countersunk screws set too close together
+
+- **Problem:** a countersunk head needs metal all round it. In two places on every film corner the heads run into each other:
+
+| Where | Today | Metal between the heads |
+|---|---|---|
+| Guide bracket on the carriage plate (Sheet F3, Detail G), 4 brackets | two M5, 9mm apart | none, they overlap by 1.4mm |
+| Rack-back stop on the rail, 4 stops | two M4, 7mm apart | none, they overlap by 1.4mm |
+| Left stub on its L bracket, 2 places | two M6, 14mm apart | 1.6mm |
+
+- **Real or drawing?** Real. The original drawings have the same distances.
+- **Everything else is fine.** I checked every countersunk screw in all systems against its neighbors. These are the only ones with less than 2mm. The check now runs with the others.
+- **Guide bracket, what limits it:** there is 22.3mm between the bracket's arms. Two M5 heads with 2mm between them don't fit there. The Z bar's M6 screws come from the other side of the same spacer.
+- **Guide bracket, options:**
+
+| | Screws | Metal between the heads | Metal to the arms | Pull on the screw, share of what it can hold |
+|---|---|---|---|---|
+| Today | two M5×25 | none | 0.2mm and 2.7mm | 1,150N, 1/5.6 |
+| **A** | two M4×20, 11mm apart | 2.6mm | 1.2mm and 1.7mm | 1,070N, 1/3.7 |
+| **B** | one M5×25 and a Ø5 steel pin | 2.8mm to the pin | 2.7mm | 1,150N, 1/5.6 |
+
+- **Recommended:** A. Two screws hold the bracket if one works loose, and it needs no reamed hole through three parts. The holes in the spacer are tapped 8mm deep, so they end 1mm short of the M6 holes from the other side.
+- **Rack-back stop:** two M3, 8.4mm apart, leaves 2mm between the heads. The block grows from 13mm to 15mm tall. The rollers then pass it with 1.5mm instead of 2.1mm. It is weaker: one stop takes a push of about 295N (30kg) at the carriage plate before its screws stretch, against about 515N today. Keeping M4 needs a 17mm block, and the roller gap falls to under 1mm.
+- **Left stub:** move one M6 by 1mm, to 15mm apart. That gives 2.6mm.
+- **Not checked:** how hard the film frame hits the stops when someone pushes it back fast. The M4×20 countersunk screw has no part number yet and needs a source. The M3×10 is on the list already (`fp-rail-lip-screw`).
+- **Cost, estimated:** one pack of M4×20 in place of the M5×25 pack (`fp-guide-screw`), so little or no change.
+- **Changes if yes:** Sheets F3, F4, E5 and the rail sheets, the 3D, the parts list and costs, the film plane report.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/126-countersinks.png`
+- **Now:** nothing changed.
+- **OK to use two M4 on the guide brackets (A)?**
+- **OK to use two M3 and the 15mm block on the stops?**
+- **OK to move the left stub's screw 1mm?**
+
+### 127. The left seats' side plate
+
+- **Problem:** on the two left wall seats a ¼in side plate stands beside the rail. The thumb screw that locks the lift-out rail goes through it. Its outer face is 25.4mm from the rail's center, but the seat ends at 24mm. So the plate hangs 1.4mm over the edge, and the 5mm weld along its bottom has no ledge.
+- **Real or drawing?** Real, and the original has it too.
+- **Options:**
+    - **A. Seat 8mm wider on that side,** 56mm instead of 48mm. That leaves a 6.6mm ledge for the 5mm weld. The thumb screw's knob is Ø38 and passes 2mm over the ledge, so the weld is left out for 26mm under it: two lengths of about 38mm each. The plate is also welded to the wall plate at its end.
+    - **B. Seat 1.4mm wider, edges flush.** Both edges are beveled 3mm, welded over the full 100mm and ground flat, so the knob can turn. More work, and the grinding takes away part of the weld.
+- **Recommended:** A. It is a plain weld and needs no grinding.
+- **Fits, checked on the parts:**
+    - Swinging panel: nothing on it comes within 25mm of the wider seat, at any angle.
+    - Film carriage, all 39 positions: at least 14.9mm.
+    - Lift-out rail: it drops in from above, on the other side of the side plate, so its path doesn't change.
+    - Wall bolts: 26mm to the nearest head.
+- **Far left seats (Sheet F10):** they don't have this fault. They have no side plate, and the seat sits on the middle of a much wider plate.
+- **Not checked:** the strength of the shorter weld by calculation. The seat carries the rail's weight; the side plate only holds the rail in place sideways.
+- **Cost:** none expected. The two seats are cut from the same plate, whose layout has to be checked.
+- **Changes if yes:** Sheet F9, the 3D, the plate's cut list, the film plane report.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/127-seat-side-plate.png`
+- **Now:** nothing changed.
+- **OK to make the two left seats 8mm wider (A)?**
 
 ## Errors found in today's drawings and models
 

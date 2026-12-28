@@ -32,7 +32,7 @@ the shelf on the same M6 tee-nut family used everywhere else.
 | **Spill lip** | **HDPE, 15 mm proud, all 4 sides** (closed tray). Front + ends: **3/16in × 33 mm strips on the ply edge faces**, underside flush, #6 × 5/8in rounded-head screws sideways into the ply edge. Back lip (butts the hinge leaf): **½in × 15 mm HDPE on the top**, #8 × 1-1/4in flat heads up through the ply on a Sikaflex-1a bead. HDPE is inert in the splash zone but takes no glue — the screws hold it. Offcuts only (no new SKU). |
 | **Ply attachment** | **Pronged tee-nuts in the ply underside** (M6, `tnut-m6` standard). No M5 CSK. Wet-zone → M6 hardware in **SS** (a documented splash-zone exception, like the M8 film-plane SS exception). |
 | **Piano hinge** | 600 mm **bolt-on** SS piano hinge, supplied **blank** (drill leaves to the tee-nut pitch) — **shelf leaf** machine-screwed (M6 into the ply tee-nut row); **wall leaf** to the ¼in cleat, its row 30 mm below the pin line (the shelf leaf's is 25 mm off it) so that the screw heads clear the board. *(Was weld-on; bolt-on because the ply attaches by tee-nut, not weld.)* |
-| **Stays** | **2 × 304 SS chain** — an **M8 eye bolt** (4843T13) threaded into an M8 ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall backing plate (tapped M8) ~230 mm above the hinge. Its 18 mm thread finishes flush with the ply underside (the tee-nut carries the thread), so nothing stands proud of the work surface. Length-adjustable by link + quick-link. Tension-only. |
+| **Stays** | **2 × 304 SS chain** — an **M8 eye bolt** (4843T13) threaded into an M8 ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall backing plate (tapped M8) 280 mm above the hinge. Its 18 mm thread finishes flush with the ply underside (the tee-nut carries the thread), so nothing stands proud of the work surface. Length-adjustable by link + quick-link. Tension-only. |
 | **Wall side** | Piano-hinge cleat + 2 chain-anchor points bolt to **flat 5/16in steel backing plates welded to the corrugated-wall crests** (M8×16 over two washers into the plates, tapped M8, the tips ending inside the plates' wall face even with the longest bolt and thinnest washers). |
 | **Transport latch** | Over-center / barrel latch at the top secures the folded-up board. |
 | **M5×16 CSK** | **ELIMINATED** — the M5 family retires with this round (`fastener-standardization.md`). |
@@ -45,8 +45,8 @@ back edge to the **piano hinge** → front corners to the **2 chains** (tension)
 crest welds. Elements to check (each demand → capacity → SF), in a driftproof `chem_shelf_load.py`:
 
 - **Board bending / deflection** — 18 mm ply, 600 × 225, 25 kg UDL over the ~225 mm hinge-to-front span (SF 44).
-- **Chain + shelf-corner tee-nut** — chain angle ≈ 46° (front corner → anchor 230 mm up over 225 mm) →
-  tension **~91 N/chain** (chem_shelf_load.py, chain SF 59; eyebolt SF 13; tee-nut pull-out SF 20).
+- **Chain + shelf-corner tee-nut** — chain angle ≈ 51° (front corner → anchor 280 mm up over 225 mm) →
+  tension **~83 N/chain** (chem_shelf_load.py, chain SF 64; corner eyebolt SF 14; wall eyebolt SF 4.8; tee-nut pull-out SF 20).
 - **Piano-hinge back-edge reaction** — ~12.5 kg spread over 600 mm; per-tee-nut screw shear/pull-out.
 - **Wall backing-plate group** — M8×16 into the tapped plates + crest-weld throat vs the hinge + chain reactions.
 
@@ -84,7 +84,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 1. **Bolt-on piano hinge, 600 mm** — McMaster **14835A33** (304 SS extra-clearance, 3 ft cut to 600 mm), supplied BLANK (drill leaves to the tee-nut pitch).
 2. **M8 eye bolt ×2** — McMaster **4843T13** ($7.80 ea) — front-corner chain anchors, into M8 ply tee-nuts (the same SKU as the wall anchors).
 3. **M8 eye bolt ×2** — McMaster **4843T13** ($7.80 ea) — chain wall anchors into the backing plates (tapped M8).
-4. **304 SS chain** — McMaster **3392T51** ($23.79/3 ft) — ~1 m used.
+4. **304 SS chain** — McMaster **3392T51** ($23.79/3 ft) — about 0.5 m used.
 5. **304 SS quick-links ×4** — McMaster **8947T25** ($2.90 ea).
 6. **Transport latch ×1** — reuse the hinged-panel **cam latch 1619A74** (standard-part reuse — retires the est zinc toggle).
 

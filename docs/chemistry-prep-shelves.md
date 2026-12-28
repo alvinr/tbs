@@ -92,10 +92,10 @@ corrugated, so the cleat (M8×16 bolts over two washers, tips inside the plate's
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall. The welds are 3 mm fillets on the plates' top and bottom edges: 40 mm long on each wall flat the hinge plate crosses (at least two), 50 mm long on each chain plate. Each chain plate stands on a flat (measured after delivery: [Build Checkpoints §3.1](build-checkpoints.md#31-side-walls)).
 The board swings between horizontal (deployed) and vertical (stowed), the hinge opening flat as it folds up; the chains slacken. Sheet 3 details the stack-up.
 
-**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M8 eye
+**Stays:** two **304 SS chains** run from M8 eye bolts 280 mm above the hinge, clear of the folded board, to an **M8 eye
 bolt** (4843T13, into an M8 tee-nut) in each front corner. The bolt comes with 32 mm of thread: the front pair is cut to 18 mm, flush with the
 board's underside, and the wall pair to 7 mm, so its tip stays inside the backing plate. Deployed, they carry the front edge in tension; quick-links at the ends
-set the length, and with it the level.
+set the length, and with it the level. Each stay takes about 230 mm of chain, so one 3 ft length makes both.
 
 **Transport latch:** a **cam latch** at the top holds the folded board against the wall.
 
@@ -112,13 +112,14 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 |---|---|---|---|
 | Board bending (18mm ply, 600 wide, 225mm span, 25kg UDL) | 7.3 N·m | 324 N·m (assumed 10 MPa) | **44** |
 | Board midspan deflection | 0.02 mm (L/11930) | — | — |
-| Chain stay tension (per chain, 46° from horizontal) | 91 N | 5,338 N (WLL) | **59** |
-| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | 91 N | 1201 N | **13** |
+| Chain stay tension (per chain, 51° from horizontal) | 83 N | 5,338 N (WLL) | **64** |
+| Front-corner eyebolt (M8 collar 4843T13, 39° off its axis, 30% of in-line rating) | 83 N | 1,201 N | **14** |
+| Wall eyebolt (the same, 51° off its axis, 10% of in-line rating assumed) | 83 N | 400 N | **4.8** |
 | Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
-Every element clears with a large margin; the front-corner eyebolts are the governing element.
-The chain and eyebolt capacities are McMaster ratings. The plywood bending allowance (10 MPa) and the
+Every element clears with a large margin; the wall eyebolts are the governing element, on a deliberately low assumption.
+The chain and eyebolt capacities are McMaster ratings; the wall pair is pulled further off its axis than 45°, where we have no rating, so it is taken at a tenth. The plywood bending allowance (10 MPa) and the
 tee-nut pull-out (1,300 N) are conservative assumptions: the shelf carries only a mixing load, and at
 margins of 44 and 20 a capacity several times lower would still clear.
 
@@ -137,7 +138,7 @@ The shelf folds UP against the pinhole wall and latches. The front-corner eye bo
 |-------|--------|
 | Walkway clearance | Folded up, the board stands <!-- BEGIN fact:shelf_fold_yd_mm -->42.5<!-- END fact:shelf_fold_yd_mm --> mm off the wall (outer face) — walkway clear ✓ |
 | Film-plane clearance | Folded flat — never in the swing envelope ✓ |
-| Overhead clearance | Stowed top at Z1,300 — well below the ceiling-corner cable trunking ✓ |
+| Overhead clearance | Stowed top at Z1,310 (the front lip) — well below the ceiling-corner cable trunking ✓ |
 | Evap stow | Evap tucks below the folded board ✓ |
 | Vibration | Board latched flat against the wall; no loose span ✓ |
 

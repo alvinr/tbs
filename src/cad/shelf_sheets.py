@@ -67,7 +67,7 @@ def sheet1():
 def sheet2():
     parts, J = scene()
     s = Sheet(2, "SECTION — FOLD-DOWN MECHANISM (DEPLOYED + EVAP CLEARANCE)", "SECTIONS 1:4.5, looking along X toward the cargo doors", parts, J)
-    k, y, h = 1 / 4.5, 60, 305
+    k, y, h = 1 / 4.5, 60, 322
     x = 100
     cut = D.EYE_X[0]
     views = []
@@ -87,7 +87,7 @@ def sheet2():
     lx = x + 135 + 6
     v.lead(D.PIN_Y, D.PIN_Z, x - 8, y + 272, "PIANO\nHINGE", color=STEEL, ha="right")
     v.lead(-0.8, 700, x - 22, y + 170, "PINHOLE\nWALL", color=C_DIM, ha="right")
-    v.lead(150, 1185, lx, y + 296, f"STAY (×{t.SHELF_STAY_N})\ncarries the load,\nfolds flat when stowed", color=STEEL)
+    v.lead(150, 1205, lx, y + 306, f"STAY (×{t.SHELF_STAY_N})\ncarries the load,\nfolds flat when stowed", color=STEEL)
     v.lead(168, t.TAP_Z + 60, lx, y + 268, "TAP-01 spout", color=BLUE)
     v.lead(200, D.BOT + 6, lx, y + 246, "SHELF (deployed)", color="#5a4a18")
     under, top = D.BOT, t.EVAP_STOW_Z + t.EVAP_H
@@ -103,7 +103,7 @@ def sheet2():
     w.lead(-15, D.PIN_Z + t.SHELF_DEPTH - 20, x + 250 - 8, y + 298, f"corner eye bolt stands {fmt_mm(r)}\noff the board: it needs a\ncorrugation valley here", color="#B00020", ha="right")
     s.notes(["FOLD-DOWN MECHANISM (SECTION):", f"1. Piano hinge (back edge, Z{t.SHELF_H}) on the pinhole wall.",
              f"2. In use: folds DOWN to horizontal, held level by {t.SHELF_STAY_N} SS chain stays from the wall above.",
-             f"3. Transport: folds UP flat against the wall (board top Z{round(fold)}, nominal Z{t.SHELF_STOW_TOP_Z}).",
+             f"3. Transport: folds UP flat against the wall, under the chain anchors (board top Z{round(fold)}, front lip Z{round(D.STOWED)}).",
              f"4. Evap cooler (top Z{top}) slides under the deployed shelf (underside Z{under}) — {under - top}mm clearance.",
              f"5. Cut through the left stay (X{cut}); the hinge fasteners of the next station (X{D.XS[0]:.0f}) are turned into the section."])
     return s
@@ -114,17 +114,17 @@ def sheet3():
     s = Sheet(3, "DETAIL — PIANO HINGE (WALL LEAF DOWN) + STAY", "SECTION 1:1.5 · HINGE DETAIL 2:1", parts, J)
     k, x, y = 1 / 1.5, 92, 70
     z0 = 985
-    v = s.view(x, y, 205, 272, k, -45, z0, "SECTION THROUGH THE LEFT STAY (1:1.5)\nhinge fasteners turned into the cut", look="left")
+    v = s.view(x, y, 205, 308, k, -45, z0, "SECTION THROUGH THE LEFT STAY (1:1.5)\nhinge fasteners turned into the cut", look="left")
     v.see(only=["none"], solids=D.folded(parts, J, ("board",))[:1], fasteners=False, faint=True, zorder=1)
     v.cut(D.EYE_X[0], skip=("stay",), pull=46)
     v.see(["stay-1"], fasteners=False, zorder=7)
     L, R = x - 6, x + 212
-    v.lead(-0.8, 1330, L, y + 262, "PINHOLE WALL", ha="right", color=C_DIM)
-    v.lead(4, D.STAY_Z - 34, L, y + 232, f"{fmt_in(D.BT)} BACKING PLATES (welded to wall, Sheet 5)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)", ha="right")
-    v.lead(D.BT - t.SHELF_EYE_CUT_WALL + 0.5, D.STAY_Z, L, y + 190, f"4843T13 thread cut from {fmt_mm(EYE['L'])}\nto {fmt_mm(t.SHELF_EYE_CUT_WALL)}: tip inside the plate", ha="right")
-    v.lead(44, D.STAY_Z + 18, x + 92, y + 262, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=STEEL)
+    v.lead(-0.8, 1380, L, y + 296, "PINHOLE WALL", ha="right", color=C_DIM)
+    v.lead(4, D.STAY_Z - 34, L, y + 216, f"{fmt_in(D.BT)} BACKING PLATES (welded to wall, Sheet 5)\n(behind the hinge cleat + each chain\nwall anchor; TAPPED M8 — Sheet 5)", ha="right")
+    v.lead(D.BT - t.SHELF_EYE_CUT_WALL + 0.5, D.STAY_Z, L, y + 250, f"4843T13 thread cut from {fmt_mm(EYE['L'])}\nto {fmt_mm(t.SHELF_EYE_CUT_WALL)}: tip inside the plate", ha="right")
+    v.lead(44, D.STAY_Z + 18, x + 92, y + 296, "CHAIN WALL ANCHOR\n(M8 eye bolt, above the hinge)", color=STEEL)
     v.lead(41, 1200, x + 78, y + 100, "SHELF folded UP\n(transport — ghost;\nhinge opens flat)", color=GHOST)
-    v.lead(150, 1187, x + 158, y + 178, "SS CHAIN STAY (tension)\ncarries the deployed load;\nslackens when shelf folds up", color=STEEL)
+    v.lead(150, 1208, x + 158, y + 196, "SS CHAIN STAY (tension)\ncarries the deployed load;\nslackens when shelf folds up", color=STEEL)
     v.lead(95, D.BOT + 5, R, y + 34, f"SHELF BOARD\n{fmt_mm(t.SHELF_T)} ply, no frame\n(tee-nut attach)", color="#5a4a18")
     v.lead(D.EYE_Y, D.TOP - 21, R, y + 14, f"M8 eye bolt 4843T13 in an M8 tee-nut,\nthread cut to {fmt_mm(t.SHELF_EYE_CUT_BOARD)}, flush below", color=STEEL)
     v.dv(R + 6, t.SHELF_H, D.STAY_Z, f"{fmt_mm(STAY_RISE)} — chain anchor above the hinge line", ref=(D.FRONT, 60))

@@ -43,6 +43,11 @@ SX = P.CATALOG["91070A252"]["d"]
 assert M6_Z + P.CATALOG["91287A136"]["head_af"] / math.sqrt(3) <= BOT - 1, "wall-leaf screw heads: 1mm clear of the board's back edge"
 assert M8_Z + P.CATALOG["91166A270"]["od"] / 2 <= PIN_Z - LEAF - 1, "cleat bolt washers: 1mm clear of the wall leaf"
 
+STOWED = PIN_Z + D + t.SHELF_LIP_T                         # top of the folded board, its front lip on it
+_EYE = P.CATALOG["4843T13"]["head_d"] / 2
+assert STAY_Z - _EYE >= STOWED + 20, "folded board: 20mm under the wall eye bolts"
+assert STAY_Z - ANCHOR / 2 - t.SHELF_WELD_LEG >= PIN_Z + EYE_Y - PIN_Y + _EYE + 5, "folded board: its corner eye bolts 5mm under the anchor plates' welds"
+
 
 def pinhole_wall(x0, x1, z0, z1, crest=t.CONTAINER_FLAT_X, holes=()):
     """The container's corrugated pinhole-side wall between x0 and x1; its inner flats lie on Yd = 0, one of them centered on `crest`.

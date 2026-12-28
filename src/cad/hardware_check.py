@@ -62,7 +62,6 @@ WAITING = [     # real clashes, not yet decided: printed on every run
     (r"^Louver box screw", r"^Container sealed-end header", "decision 35: the ridge the box sits on is found when the container is measured"),
     (r"^Cap rivet", r"^Channel-support strip", clash.MERGE),
     (r"^(Channel|Brush holder) → shell", r"^(Opening-edge channel|Brush holder|Strip brush)", clash.MERGE),
-    (r"^(Corner|Wall) eye bolt", r"^(Chain|Corner eye|Shelf board|Spill lip)", "decision 133, 1"),
     (r"^Mouth-edge rivet", r"^Cage post", "decision 133, 2"),
     (r"^Beam lock screw", r"^Right deck", "decision 133, 3"),
     (r"^BR wall bolt", r"^Combined plate welds", "decision 133, 4"),

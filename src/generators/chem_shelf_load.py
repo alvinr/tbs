@@ -34,8 +34,10 @@ PLY_E        = 7000.0              # plywood modulus of elasticity (MPa) — con
 LBF_N        = 4.44822
 CHAIN_WLL_N  = 1200 * LBF_N        # McMaster 3392T51, 3/16in (5mm) trade size: 1,200 lb WLL
 EYEBOLT_CAP_N = 900 * LBF_N        # M8 eyebolt 4843T13: 900 lb vertical capacity (McMaster product page)
-# The stay pulls ~45° off the eyebolt axis; a collar eyebolt keeps 30% of its in-line rating at 45°.
+# Pull off the eyebolt's axis: a collar eyebolt keeps 30% of its in-line rating at 45°, and the corner pair is pulled less than that. The wall
+# pair is pulled further, where no rating is quoted: taken at a tenth.
 EYEBOLT_ANGLE_FACTOR = 0.30
+EYEBOLT_WALL_FACTOR = 0.10
 # 4-prong tee-nut pull-out in 18mm plywood (M6 hinge row; M8 front corners) — conservative published/testable floor.
 TNUT_PULLOUT_N = 1300.0            # N (a 4-prong tee-nut in 18mm ply pulls out well above 1kN)
 
@@ -87,6 +89,7 @@ def compute():
     sf_chain = CHAIN_WLL_N / t_chain
     eye_cap  = EYEBOLT_CAP_N * EYEBOLT_ANGLE_FACTOR
     sf_eye   = eye_cap / t_chain
+    wall_cap = EYEBOLT_CAP_N * EYEBOLT_WALL_FACTOR
 
     # 3. Front-corner tee-nut pull-out — the pull-out (board-normal) component is the vertical r_corner.
     sf_tnut  = TNUT_PULLOUT_N / r_corner
@@ -100,6 +103,7 @@ def compute():
         "bend": (m_dem, m_cap, sf_bend, defl),
         "chain": (t_chain, CHAIN_WLL_N, sf_chain),
         "eye": (t_chain, eye_cap, sf_eye),
+        "eye_wall": (t_chain, wall_cap, wall_cap / t_chain),
         "tnut": (r_corner, TNUT_PULLOUT_N, sf_tnut),
     }
 
@@ -122,6 +126,7 @@ def _fmt(r):
     lines.append(f"  {'board midspan deflection':<40}{defl:>7.2f}mm   (L/{SHELF_DEPTH/defl:.0f})")
     row("chain stay tension (per chain)", *r["chain"], "N")
     row("front-corner eyebolt (45 deg derated)", *r["eye"], "N")
+    row("wall eyebolt (at a tenth)", *r["eye_wall"], "N")
     row("front-corner tee-nut pull-out", *r["tnut"], "N")
     lines.append("  Every element clears with large margin — the 18mm ply + 2 chain stays carry the 25kg")
     lines.append("  mixing load comfortably; the steel perimeter frame is not structurally required.")
@@ -134,6 +139,7 @@ def table_md():
     md, mc, sfb, defl = r["bend"]
     t_dem, t_cap, t_sf = r["chain"]
     e_dem, e_cap, e_sf = r["eye"]
+    w_dem, w_cap, w_sf = r["eye_wall"]
     n_dem, n_cap, n_sf = r["tnut"]
     rows = [
         "| Element | Demand | Capacity | SF |",
@@ -141,7 +147,8 @@ def table_md():
         f"| Board bending (18mm ply, 600 wide, {SHELF_DEPTH:.0f}mm span, 25kg UDL) | {md:.1f} N·m | {mc:.0f} N·m (assumed {PLY_FB:.0f} MPa) | **{sfb:.0f}** |",
         f"| Board midspan deflection | {defl:.2f} mm (L/{SHELF_DEPTH/defl:.0f}) | — | — |",
         f"| Chain stay tension (per chain, {r['chain_ang']:.0f}° from horizontal) | {t_dem:.0f} N | {t_cap:,.0f} N (WLL) | **{t_sf:.0f}** |",
-        f"| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | {e_dem:.0f} N | {e_cap:.0f} N | **{e_sf:.0f}** |",
+        f"| Front-corner eyebolt (M8 collar 4843T13, {90 - r['chain_ang']:.0f}° off its axis, 30% of in-line rating) | {e_dem:.0f} N | {e_cap:,.0f} N | **{e_sf:.0f}** |",
+        f"| Wall eyebolt (the same, {r['chain_ang']:.0f}° off its axis, 10% of in-line rating assumed) | {w_dem:.0f} N | {w_cap:,.0f} N | **{w_sf:.1f}** |",
         f"| Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | {n_dem:.0f} N | {n_cap:,.0f} N (assumed) | **{n_sf:.0f}** |",
     ]
     return "\n".join(rows)

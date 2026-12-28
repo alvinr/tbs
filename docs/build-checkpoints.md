@@ -95,6 +95,7 @@ Measure both walls. Their folds may not line up with each other.
 | ☐ | Diagonals | Both floor diagonals, and both at the door end | Square | | **No action set yet.** |
 | ☐ | Floor level and flatness | Water or laser level on a 500mm grid; closer under the tray and the tote frame | Level and flat | | Under the frame: shim the feet ([IBC §3.7](ibc-stacking-report.md#37-datum-tolerance-scheme)). Under the tray: checkpoint 4 sets the shims |
 | ☐ | Floor cross-members, sill, forklift pockets | Underneath, or from the floor-screw lines: each member’s position and width | Nominal spacing | | Set `CONTAINER_MEMBER_PITCH`, `CONTAINER_MEMBER_W`, `CONTAINER_MEMBER_H`, `CONTAINER_MEMBER_T`. Size each floor plate and count its screws from the real steel ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)) |
+| ☐ | Factory floor screws | At the door sill and the first two cross-members, wall to wall: each screw there, and tight. Stand on the sheet’s door edge and look for movement | All present and tight; the sheet does not lift | | Missing or loose: fit a #14 × 3½in self-drilling screw (90822A536) from above beside each one, head sunk in the ply, before the floor plate and the tray go in |
 
 ---
 

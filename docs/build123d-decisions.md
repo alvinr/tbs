@@ -164,7 +164,7 @@ Each has a before/after picture; the path is under *Details*.
 | 129 | The end panels of the tray climb 2.5mm onto the lap, so 2.35mm of water stays behind each join after every wash | The joins as weirs: the end panels' gutter 3mm higher and the middle panel's floor 3mm lower. The beam and the pickup stay where they are |  |
 | 130 | The spray jets: the jet on the parts list is not the jet drawn. Turned down it leaves 35mm dry between jets, and 40 of them get about 2.5 PSI where the maker asks for 15 | Same 40 places, another jet: the half-circle black Mini-Jet, DripWorks MSBL180. Wet all along the bar, about 9 PSI |  |
 | 131 | Right walkway, inner beam, both ends: the screw that locks the beam to its wall cleat and the screw of a grating clip stand 3mm apart, so their holes cut into each other | Move the lock screw from 27mm to 45mm from the wall | "approved" (2026-12-27). Built |
-| 132 | The left walkway's floor plate has no steel under it on the nominal sizes, so its screws hold nothing. The legs' foot plates are also too weak | Screw the same plate into the floor ply, 48 screws, all from above. Add a rib to each foot |  |
+| 132 | The left walkway's floor plate has no steel under it on the nominal sizes, so its screws hold nothing. The legs' foot plates are also too weak | Run the plate 14.5mm further, onto the door sill, and screw it into the sill's steel from above. Add a rib to each foot |  |
 
 ### Adopting build123d
 
@@ -2432,33 +2432,37 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 
 ### 132. The left walkway's floor plate
 
+*Recommendation changed later on 2026-12-27: (e) replaces (d), for the reason under "Where the load goes next".*
+
 - **Your question:** yes, the anchors go into the plywood. They should have gone on into steel, and there is none: the plate covers X0 to X280, the door sill ends at X0 and the first cross-member starts at X282.5. The strength table counts on steel that isn't there.
-- **What it must hold:** 300 lb on the end of a long arm lifts the door side of the plate with 3.6 kN per leg. On the road the hinged panel's pivot post adds 2.6 kN sideways and 0.48 kN·m.
+- **What it must hold:** 300 lb on the end of a long arm lifts the door side of the plate, with about 3 kN per leg. On the road the hinged panel's pivot post adds 2.6 kN sideways and 0.48 kN·m.
 - **Getting underneath:** not on level ground. The members stand 27mm above it.
 
-| | (a) Run the plate on to X330 | (b) Bolt through to plates underneath | (c) Steel under the ply, sill to member | **(d) Screw the plate into the ply** |
-|---|---|---|---|---|
-| Hold-down per leg | screws only 25mm from the tipping edge: 29 kN | 1.7 kN on each outer bolt, 1.3 on each inner | same bolts, into steel | **3.6 kN over 8 screws, 0.45 kN each** |
-| Result | fails | holds | holds | **holds, 5 times over** |
-| Members elsewhere | fails either way | a member may stand where a plate goes | cut again to suit | **no effect** |
-| Fitted from | above, tray out | below, box lifted or blocked up | below, box lifted or blocked up | **above** |
-| Under the tray | plate and screw heads need 14mm; there is 11.5mm at the gutter, 18 to 29mm elsewhere | nothing | nothing | **nothing** |
-| Cost (my estimates) | +$40 to $80 | +$30 to $60 | +$60 to $120 | **about $0: new screws replace the 20 listed** |
+| | (a) Plate on to X330, first member | (b) Bolts to plates underneath | (c) Steel under the ply, sill to member | (d) Screws into the ply | **(e) Plate on to the sill** |
+|---|---|---|---|---|---|
+| Hold-down per leg | 29 kN: the screws stand 25mm from the tipping edge | 1.7 kN on each outer bolt | same bolts, into steel | 3.6 kN over 8 screws, 5 times over | **2.8 kN over 3 screws, 0.85 kN each, 6 times over** |
+| The floor sheet | lifted | lifted | left alone | lifted | **only pushed down** |
+| Members elsewhere | fails either way | may stand where a plate goes | cut again | the arm drops more | **fine to about 500mm apart** |
+| Fitted from | above, tray out | below, box lifted | below, box lifted | above | **above** |
+| Cost (my estimates) | +$40 to $80 | +$30 to $60 | +$60 to $120 | about $0 | **+$5 to $10** |
 
-- **(a) only works** if the plate reaches a second member, 355mm under the tray, and then only at that spacing.
-- **Recommended, (d):** same plate, same place. 48 hex-head #14 × 1¼in sheet-metal screws in drilled holes: a row of 40 at X55, just inside the apron, and 8 along the tray edge. They stop 4mm short of the ply's underside, so a member below never matters.
-- **Why ply is enough:** the American plywood association pulled #14 screws out of plywood at 525 lb (2.3 kN) with ¾in of thread, and advises using a fifth of that
-  ([APA E830](https://files.engineering.com/files/3225d882-23a3-409b-a309-bd00274857cf/E830.pdf), Table 3, opened). Ours carry 0.45 kN with 0.9in in the ply. On the road the pivot end needs 0.27 kN per screw.
-- **The screws listed today won't do for this:** they are self-drillers, whose tip bores the ply out for a steel thread.
-- **What it leans on:** the floor sheet itself, which must run on in one piece past the first member. It bends at about 16 MPa under that load. I found no published strength for container floor ply. New lines for checkpoint 2: the sheet's joints, its condition at the doors, and a pull test on one screw.
-- **If the floor is rotten or jointed there:** (c), while the box is still on the crane or blocks.
+- **Where the load goes next.** (b) and (d) hold the plate to the ply, but then the ply wants to lift off the container. Worked out for a strip of floor 370mm wide:
+  - Sheet held at the sill: its factory screws there take 2.5 kN per long leg. The arm's end drops 0.5mm.
+  - Sheet free at the sill: the first member's factory screws take 1.8 kN (1.2 by a simpler sum). The ply bends at 16 MPa, and the arm's end drops 11 to 18mm. The spray bar passes only 6mm under it.
+  - So (b) and (d) depend on factory screws nobody has seen.
+- **Recommended, (e):** the same plate, 294.5mm wide instead of 280. It uses the free 15mm of sill between the floor and the door frame. The 20 self-drilling screws already on the list go through it into the 4.5mm sill, 112mm apart. The same screw already holds the door frame there. Eight short #14 × ¾in screws from the pipe-clip packs keep the tray edge flat.
+- **Any container:** every one has a door sill, so the hold-down no longer depends on the members. They only carry the push: nothing measurable at 305mm, the arm's end 2mm lower at 400mm, 6mm at 500mm. Wider than that needs a bearer under the tray edge.
+- **It is a tight fit:** the screw's flange clears the door frame by 0.4mm and its thread clears the sill's inner wall by about the same. The plate goes in before the frame. Both sizes are assumed, so the holes are drilled after measuring.
+- **Checkpoint 2, new lines:** the sill's top at the floor's level, its thickness (the screw drills 5.3mm; if thicker, drill and tap M6), and the free strip beside the frame. Factory floor screws present and tight at the sill and the first two members. The first member's position.
+- **If factory screws are missing:** (e) doesn't pull on them. Fit the same self-driller from above, heads sunk in the ply, two per leg into each of the first two members, before the tray goes in.
+- **Not proven:** the 5.3 kN pull-out per screw is the project's own figure for 4mm steel, with no source on file.
 
 **Also found: the foot plates are too weak.** With 300 lb on a long arm the 5/16in foot bends up between its bolts and the post at 666 MPa, and the steel yields at 250. The short legs reach 336. The strength table never checked it. This holds for every option above.
 - **Fix:** a 5/16in rib, 110 × 60mm, welded between post and foot, down the middle of the bolts. The foot becomes 80mm wide, was 70, and the bolts stand 44mm apart, was 36, to make room. Stress drops to 53 MPa.
 - **Changes if yes:** constants, 3D, Walkway Sheets 4, 6, 9 and the support details, the floor map, report §5.2 and §9, parts and costs, checkpoint 2, construction step 1.8, Hinged Panel report §5.5 (the plate its post stands on).
-- **Not known:** the real sill and members; a part number for the screw.
+- **Not known:** the real sill and members.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/132-floor-plate-options.png`
-- **OK to screw the plate into the ply, (d)?**
+- **OK to run the plate onto the sill and screw it there, (e)?**
 - **OK to add the rib to the five feet?**
 
 ## Errors found in today's drawings and models

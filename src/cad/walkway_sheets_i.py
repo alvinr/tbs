@@ -143,7 +143,7 @@ def sheet1():
         v.dv(x - 24 if side in ("far-upper", "near-upper") else x - 14, z0, z1, fmt_mm(z1 - z0), ref=x0 if d > 0 else x1, right=False)
         ref = x1 if d > 0 else x0
         zs = [q["z"] for q in clips(b) if q["vertical"]]
-        v.dv(right + 9, min(zs), max(zs), fmt_mm(max(zs) - min(zs)) + " · clip rows", ref=ref)
+        v.dv(right + (17 if side == "near-upper" else 9), min(zs), max(zs), fmt_mm(max(zs) - min(zs)) + " · clip rows", ref=ref)
         low = y - 8
         if side == "near-upper":
             for i, pump in enumerate(("P-05", "P-03")):
@@ -153,7 +153,7 @@ def sheet1():
                     v.lead(cp.DSW_X + cp.DSW_W * 0.6, zb + t.DSW_BOX_H, X(x1 - 58), Z(zb + t.DSW_BOX_H + 100), f"{sw}\n({pump} drain switch)", ha="center", relpos=(1, 0.5), **c)
                 else:
                     v.lead(cp.DSW_X, zb + t.DSW_BOX_H * 0.75, right + 14, Z(zb + t.DSW_BOX_H) + 12, f"{sw}\n({pump} drain\nswitch)", relpos=(0, 0.3), **c)
-                v.dv(right + 16 + 8 * i, z0, zb, fmt_mm(zb - z0), ref=cp.DSW_X, fs=6)
+                v.dv(right + 9 + 16 * i, z0, zb, fmt_mm(zb - z0), ref=cp.DSW_X, fs=6)
             v.dh(x0, cp.DSW_X, low, fmt_mm(cp.DSW_X - x0), above=False, ref=z0, fs=6)
             v.dh(cp.DSW_X, cp.DSW_X + cp.DSW_W, low, fmt_mm(cp.DSW_W), above=False, ref=cp.DSW_Z0["P-05"], fs=6)
             low -= 8

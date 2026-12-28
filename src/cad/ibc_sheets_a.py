@@ -67,11 +67,11 @@ def sheet1():
     v.dv(105, 0, STACK, f"{fmt_mm(STACK)} 2x STACK\n(incl. 2 mats)", ref=t.C_WID + 25)
     v.dv(116, STACK, t.C_HGT, f"{fmt_mm(t.IBC_CEILING_CLEARANCE_MM)}\nCLEARANCE", ref=t.C_WID + 25)
     z0 = t.IBC_Z0_BOT
-    v.dv(444, z0, z0 + t.IBC_PALLET_H, f"{t.IBC_PALLET_H}mm PALLET", ref=t.BLUE_IBC_Y, right=True)
-    v.dv(444, z0 + t.IBC_PALLET_H, z0 + t.IBC_BOTTLE_TOP_Z, f"{t.IBC_BOTTLE_TOP_Z - t.IBC_PALLET_H}mm BOTTLE", ref=t.BLUE_IBC_Y, right=True)
+    v.dv(456, z0, z0 + t.IBC_PALLET_H, f"{t.IBC_PALLET_H}mm PALLET", ref=t.BLUE_IBC_Y, right=True)
+    v.dv(456, z0 + t.IBC_PALLET_H, z0 + t.IBC_BOTTLE_TOP_Z, f"{t.IBC_BOTTLE_TOP_Z - t.IBC_PALLET_H}mm BOTTLE", ref=t.BLUE_IBC_Y, right=True)
     v.dv(444, z0 + t.IBC_H_1000 - t.IBC_CAGE_RAIL_W, z0 + t.IBC_H_1000, "", ref=t.BLUE_IBC_Y)
     s.text(448, v.y + (z0 + t.IBC_H_1000 - 12 + 90) / 8, f"{t.IBC_CAGE_RAIL_W}mm RAIL", fs=6.4, color=C_DIM, va="center")
-    v.dv(456, z0, z0 + t.IBC_VALVE_Z, f"{t.IBC_VALVE_Z}mm VALVE CL", ref=t.BLUE_IBC_Y + 60, right=True)
+    v.dv(444, z0, z0 + t.IBC_VALVE_Z, f"{t.IBC_VALVE_Z}mm VALVE CL", ref=t.BLUE_IBC_Y + 60, right=True)
     # right column: the near side, top tier
     x = 462
     v.lead(500, Z4 + 30, x, 392, f"FRONT RETAINING BARS (×{N.N_BAR}, 2/tier)\n{N.BAR_STOCK}\nRHS at IBC front ({fmt_mm(TOTE_X - FX)} gap),\nZ{Z1}/{Z2} + Z{Z3}/{Z4} — slide-stop\n+ weld-on ring lash points (top tier)", va="top")
@@ -131,8 +131,8 @@ def sheet2():
     b = next(j for j in J if j.name == "Foot bolt nf")
     for q in (-1, 1):                                        # the foot bolts stand beyond the cut, in the corridor-side tab
         S.symbol(d, b, (D.FEET["nf"][0] + q * t.IBC_FOOT_BOLT_PCD / 2, BASE), (0, -1), z=3)
-    d.dh(D.FEET["nf"][0] - 50, D.FEET["nf"][0] + 50, 174, f"{t.IBC_FOOT_BOLT_PCD}mm", ref=0, above=False)
-    d.dh(FX + SQ / 2, D.FEET["nf"][0], 164, f"+{fmt_mm(t.IBC_FRONT_FOOT_DX)} (front feet)", ref=0, above=False)
+    d.dh(D.FEET["nf"][0] - 50, D.FEET["nf"][0] + 50, 164, f"{t.IBC_FOOT_BOLT_PCD}mm", ref=0, above=False)
+    d.dh(FX + SQ / 2, D.FEET["nf"][0], 174, f"+{fmt_mm(t.IBC_FRONT_FOOT_DX)} (front feet)", ref=0, above=False)
     d.lead(FX + SQ - t.IBC_FRONT_RAIL_W / 2, BASE + t.IBC_FRONT_RAIL_H, 498, 246, f"FRONT BOTTOM RAIL\n{fmt_in(t.IBC_FRONT_RAIL_W)[:-2]} × {fmt_in(t.IBC_FRONT_RAIL_H)} BAR\n(end-on, hidden) —\nbetween the front\nfoot's 2 FA2 bolts\n(W9)", va="top", fs=6.2)
     d.lead(FX + SQ / 2, 175, 512, 272, f"crush sleeve,\n{fmt_mm(t.IBC_CJ_SLEEVE_L)} inside\nthe post", fs=6.2)
     d.lead(FX - D.EP - 3, t.RWK_ARM_TOP + 3, 432, 252, "W8", fs=6.2)
@@ -178,8 +178,8 @@ def sheet3():
     # a bar's corridor end, cut at its screws
     e = s.view(352, 100, 62, 88, 1 / 2, 4640, 932, f"BAR END AT THE UPRIGHT\n(SECTION AT Z{fmt_num(D.LASH_Z)}, 1:2)", look="top")
     e.cut(D.LASH_Z, only=("bar-n-3", "bc-fp-n-3", "bc-pk-n-3", "up-nf"))
-    e.dh(D.BAR_X, D.BAR_X + D.BAR_D, 94, f"{fmt_stock(D.BAR_D)} BAR", ref=940, above=False)
-    e.dh(D.BAR_X, FX, 84, f"{fmt_stock(t.IBC_FRONT_BAR_PROUD)} PROUD (PACKER)", ref=940, above=False)
+    e.dh(D.BAR_X, D.BAR_X + D.BAR_D, 84, f"{fmt_stock(D.BAR_D)} BAR", ref=940, above=False)
+    e.dh(D.BAR_X, FX, 94, f"{fmt_stock(t.IBC_FRONT_BAR_PROUD)} PROUD (PACKER)", ref=940, above=False)
     e.lead(FX + 1.5, 1070, 442, 172, "upright (cut)")
     e.lead(D.BAR_X + 3, 1060, 442, 163, f"{fmt_in(D.PK)} packer")
     e.lead(D.BAR_X - D.LT / 2, 1000, 442, 146, f"L-cleat front plate, screwed to\nthe upright ({t.IBC_BU_N}×, BC-U) and\nto the bar ({t.IBC_BC_SCREW_N}×, BC-C)")
@@ -311,11 +311,11 @@ def sheet5():
     for z in t.RWK_J6_BOLT_ZS:
         e.cross(c, z, 12)
     w = D.EPW / 2
-    e.dh(c + w, c - w, 250, fmt_mm(D.EPW), ref=D.EP_Z0, above=False)
+    e.dh(c + w, c - w, 242, fmt_mm(D.EPW), ref=D.EP_Z0, above=False)
     e.dh(c + w, c, 356, fmt_mm(D.EPW / 2), ref=t.RWK_J6_BOLT_ZS[0], lbl_bg=True)
-    e.dh(c + D.BPW / 2, c - D.BPW / 2, 242, f"{fmt_stock(D.BPW)} backing plate", ref=D.BASE + SQ, above=False)
-    e.dv(438, D.EP_Z0, D.EP_Z1, fmt_mm(t.RWK_J6_EP_H), ref=c + w)
-    e.dv(428, D.BASE + SQ, D.EP_Z1, fmt_mm(D.EP_Z1 - D.BASE - SQ), ref=c + w)
+    e.dh(c + D.BPW / 2, c - D.BPW / 2, 250, f"{fmt_stock(D.BPW)} backing plate", ref=D.BASE + SQ, above=False)
+    e.dv(428, D.EP_Z0, D.EP_Z1, fmt_mm(t.RWK_J6_EP_H), ref=c + w)
+    e.dv(438, D.BASE + SQ, D.EP_Z1, fmt_mm(D.EP_Z1 - D.BASE - SQ), ref=c + w)
     e.dv(504, z1, t.RWK_J6_BOLT_ZS[0], fmt_mm(t.RWK_J6_BOLT_ZS[0] - z1), ref=c - w, right=True)
     e.dv(513, z1, t.RWK_J6_BOLT_ZS[1], fmt_mm(t.RWK_J6_BOLT_ZS[1] - z1), ref=c - w, right=True)
     e.dv(522, z1, D.EP_Z1, fmt_mm(D.EP_Z1 - z1), ref=c - w, right=True)

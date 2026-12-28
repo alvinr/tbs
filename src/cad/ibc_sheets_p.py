@@ -98,8 +98,8 @@ def sheet1():
     plate(s, 244, top, 2, "WALL-HANGER BACKING", f"A36 · {fmt_stock(D.BP)} · ×{count('wh-back')} (exterior)")
     v, (a, b, c, d) = face(s, "wh-back-f-3", 268, 130, "far")
     holes(v, 11, "Wall-hanger bolt f-3")
-    v.dh(a, b, 122, fmt_mm(b - a), ref=c, above=False)
-    v.dh(a, D.WX, 112, fmt_mm(D.WX - a), ref=c + 18, above=False)
+    v.dh(a, b, 112, fmt_mm(b - a), ref=c, above=False)
+    v.dh(a, D.WX, 122, fmt_mm(D.WX - a), ref=c + 18, above=False)
     lo, hi = D.wh_z(3)[:2]
     v.dv(340, c, d, fmt_mm(d - c), ref=b, right=True)
     v.dv(260, lo, hi, fmt_mm(hi - lo), ref=D.WX)
@@ -151,8 +151,8 @@ def sheet2():
     y2 = YN - cl.SCREW_YD_C[1]
     v.dh(b, y1, 262, fmt_mm(b - y1), ref=z3 + SCREW_Z, above=False)
     v.dh(y1, y2, 262, fmt_mm(y1 - y2), ref=z3 + SCREW_Z, above=False)
-    v.dv(292, c, d, fmt_mm(d - c), ref=a, right=True)
-    v.dv(306, z3, z3 + SCREW_Z, fmt_mm(SCREW_Z), ref=(a, y2), right=True)
+    v.dv(306, c, d, fmt_mm(d - c), ref=a, right=True)
+    v.dv(292, z3, z3 + SCREW_Z, fmt_mm(SCREW_Z), ref=(a, y2), right=True)
     s.text(212, 252, "front plate — face; left of the dashed line it laps the upright", fs=6.4, ha="center", color=C_DIM)
     q = s.view(52, 96, 56, 152, 1, D.BAR_X - 20, y2 - 28, None, look="top")
     q.cut(z3 + SCREW_Z + 0.01, only=("bc-fp-n-3", "bar-n-3", "up-nf", "bc-pk-n-3"))

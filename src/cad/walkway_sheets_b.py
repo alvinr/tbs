@@ -139,8 +139,8 @@ def sheet4():
     v.lead(t.WALKWAY_BRACKET_XS[0] - t.WALKWAY_BRACKET_ARM_W / 2 + 1, gz - 14, X(640), y0 + 142 * k, "WALL BRACKET ARM (Sheet 2)", relpos=(1, 0.3), **b)
     v.lead(700, 20, X(690), y0 - 12, f"RAISED PAN on tapered support strips — floor Z{fmt_num(round(t.tray_floor_z(0, yd), 1))} here\n(Z{fmt_num(t.PROC_TRAY_FLOOR_Z_LOW)} at the near rim, 1:200 up to the far rim)", relpos=(0.1, 1), va="top", **b)
     v.lead(20, 8, X(-20), y0 - 12, "FLOOR-ANCHOR SUB-PLATE: from the door SILL (left)\nto BUTT the TRAY (right); self-tapping screws WF4a", relpos=(0.1, 1), va="top", **b)
-    v.dv(X(1020), 0, gz, f"{fmt_mm(gz)} LEDGE", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)
-    v.dv(X(1044), 0, top, f"{fmt_mm(top)} DECK", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)
+    v.dv(X(1044), 0, gz, f"{fmt_mm(gz)} LEDGE", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)
+    v.dv(X(1020), 0, top, f"{fmt_mm(top)} DECK", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)
     s.notes(N.w4())
     return s
 

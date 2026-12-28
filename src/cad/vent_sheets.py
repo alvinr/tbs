@@ -170,8 +170,8 @@ def sheet3():
     pins(w, "b adapter bolt")
     w.cl(-16, z, X(q.u3) + 12, z)
     w.lead(X(D.LEG_T) + 6, z + D.CORNER, x + 60, y + 128, "2× M8×20 + washer from the interior →\ncaptive TEE-NUT in the ply, flange let in flush")
-    w.dv(x - 8, z - D.CORNER, z + D.CORNER, f"{fmt_mm(2 * D.CORNER)}\nM8 pair", ref=0)
-    w.dv(x - 26, z - t.LOUVRE_CUT_H / 2, z + t.LOUVRE_CUT_H / 2, f"{fmt_mm(t.LOUVRE_CUT_H)}\nopening", ref=0)
+    w.dv(x - 26, z - D.CORNER, z + D.CORNER, f"{fmt_mm(2 * D.CORNER)}\nM8 pair", ref=0)
+    w.dv(x - 8, z - t.LOUVRE_CUT_H / 2, z + t.LOUVRE_CUT_H / 2, f"{fmt_mm(t.LOUVRE_CUT_H)}\nopening", ref=0)
     w.text(X(D.U0 + 60), z + 45, "baffles, full height:\nwelded top + bottom", fs=6.2, color=C_DIM, bg=True)
     # detail
     k, x, y = 1.5, 416, 160
@@ -230,9 +230,9 @@ def sheet4():
         v.dh(yc + a, yc + b, y + 262 + py, txt, ref=z + (fl if a == -fl else fc))
     for a, py, txt, ref in ((cw, 4, f"{fmt_mm(2 * cw)} OPENING", z - ch), (px, 16, f"{fmt_stock(2 * px)} STUDS", z - pz), (tek, 28, f"{fmt_mm(2 * tek)} TEK", z - tek)):
         v.dh(yc - a, yc + a, y - py, txt, ref=ref, above=False)
-    v.dv(x - 2, z - ch, z + ch, fmt_mm(2 * ch), ref=yc - cw)
-    v.dv(x - 16, z - pz, z + pz, fmt_mm(2 * pz), ref=yc - px)
-    v.dv(x - 30, z, z + pz, fmt_mm(pz), ref=yc - px)
+    v.dv(x - 16, z - ch, z + ch, fmt_mm(2 * ch), ref=yc - cw)
+    v.dv(x - 30, z - pz, z + pz, fmt_mm(2 * pz), ref=yc - px)
+    v.dv(x - 2, z, z + pz, fmt_mm(pz), ref=yc - px)
     v.lead(yc + px + 2.8, z + pz + 2, x + 270, y + 236, "6× Ø7 THROUGH — louver 1/4in studs\n(nuts inside the box)")
     v.lead(yc + tek, z - tek, x + 270, y + 22, "4× Ø5.5 — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)")
     ax = yc + cw - 30

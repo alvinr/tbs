@@ -95,8 +95,8 @@ def screen(s, x, y):
     v.hidden("Shore charger (Victron", color=GREY)
     v.line([sx + sw + 10, sx - 10], [D.FAS_Z0, D.FAS_Z0], color=PLYC, lw=0.8, ls=(0, (6, 3)), zorder=12)
     v.dh(sx + sw, sx, y - 4, mm(sw), ref=z0, above=False)
-    v.dv(x - 4, z0, z1, mm(z1 - z0), ref=sx + sw)
-    v.dv(x - 13, D.FAS_Z0, z1, mm(z1 - D.FAS_Z0), ref=sx + sw, fs=5.8)
+    v.dv(x - 13, z0, z1, mm(z1 - z0), ref=sx + sw)
+    v.dv(x - 4, D.FAS_Z0, z1, mm(z1 - D.FAS_Z0), ref=sx + sw, fs=5.8)
     a = x + 66
     w = s.view(a, y, 32, 78, k, 42, z0 - 14, None, look="left")
     s.text(a + 16, y + 82, "SECTION", fs=6.8, bold=True, ha="center")

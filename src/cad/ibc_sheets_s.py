@@ -159,8 +159,8 @@ def sheet2():
     x = 488
     rz, rc = t.IBC_ENDWALL_DRING_Z, t.IBC_ENDWALL_DRING_Z_CORR
     lx = t.C_LEN + 60
-    e.dv(474, 0, rz, f"{rz}mm", ref=lx, right=True)
-    e.dv(481, 0, rc, f"{rc}mm", ref=lx, right=True)
+    e.dv(481, 0, rz, f"{rz}mm", ref=lx, right=True)
+    e.dv(474, 0, rc, f"{rc}mm", ref=lx, right=True)
     e.lead(COL + 700, t.C_HGT - 1, x, 420, f"{fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} headroom over the\nstrap's top run", color=C_DIM, va="top")
     m = [(a + b) / 2 for a, b in zip(out[-3], out[-2])]
     e.lead(m[0], m[2], x, 396, f"OUTER STRAP — down the tote\nside in the {fmt_mm(N.SIDE_GAP)} wall gap\n(pulls {t.ibc_strap_pull_deg(out):.0f}° above the ring's axis)", color=STRAP, va="top")
@@ -185,8 +185,8 @@ def sheet2():
     w = sum(t.FASTENERS[D.WASHER]["t"]) / 2 * (1 + t.WALL_BOLT_HEAD_SHIMS)
     a.text(xa + 60, -14, "SIDE WALL", fs=6.4, color=C_DIM)
     a.text(xa + 160, 118, "TOTE (cage)", bg=True, fs=6.4, color=C_DIM)
-    a.dv(60, 0, NEAR_Y, fmt_mm(N.SIDE_GAP), ref=xa)
-    a.dv(48, 0, yd, fmt_mm(yd), ref=xa)
+    a.dv(48, 0, NEAR_Y, fmt_mm(N.SIDE_GAP), ref=xa)
+    a.dv(60, 0, yd, fmt_mm(yd), ref=xa)
     a.dh(t.C_LEN, t.C_LEN + t.END_WALL_T, 70, fmt_mm(t.END_WALL_T), ref=-20, above=False)
     xb = t.C_LEN + t.END_WALL_T + t.IBC_ENDWALL_BACKING_T
     xm = t.ibc_endwall_ring_x(yd)

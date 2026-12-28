@@ -52,8 +52,8 @@ def far_side():
     v.dh(t.FP_IMAGE_X_L, t.FP_IMAGE_X_R, y - 5, f"Film plane  {fmt_mm(t.FP_IMAGE_W)} image on a {fmt_mm(t.FP_FRAME_W)} frame", ref=t.FP_IMAGE_Z_LO, color=t.C_CL)
     v.dh(0, t.ZONE_L_END, y - 12, f"L zone\n{fmt_mm(t.ZONE_L_END)}", ref=-30, color=LEFT, above=False)
     v.dh(t.ZONE_R_START, L, y - 12, f"R zone  {fmt_mm(L - t.ZONE_R_START)}", ref=-30, color=RIGHT)
-    v.dv(px(6040), 0, H, f"H={fmt_mm(H)}", ref=L, right=True)
-    v.dv(px(6120), 0, t.PH_H, f"PH H={fmt_num(t.PH_H)}mm", ref=t.PH_X, right=True)
+    v.dv(px(6120), 0, H, f"H={fmt_mm(H)}", ref=L, right=True)
+    v.dv(px(6040), 0, t.PH_H, f"PH H={fmt_num(t.PH_H)}mm", ref=t.PH_X, right=True)
 
     up, dn = y + 219, y - 26
     v.lead(t.DRUM_CX, 2100, 40, up, f"Hinged panel +\nRevolving drum  VERTICAL AXIS\n{fmt_dia(t.DRUM_D)} × {fmt_num(t.LT_DRUM_HEIGHT)}mm H,\ninside the panel's bay")
@@ -197,8 +197,8 @@ def door_end():
             v.text(arc[8][0] + 634, arc[8][1] + 698, f"SWING {t.SWING_LOCK_DEG}°", color="#1763C8", bold=True, fs=8, **WHITE)
         else:
             c = (t.DRUM_CY, t.DRUM_CX)
-            v.dv(px(2060), t.DRUM_CX - t.DRUM_R, 0, f"Drum extends {fmt_mm(t.DRUM_R - t.DRUM_CX)}\npast exterior face", ref=t.DRUM_CY, color=RED)
-            v.dv(px(1800), t.BAY_FRONT_X, 0, f"Bay {fmt_mm(-t.BAY_FRONT_X)}", ref=t.DRUM_CAGE_YD_R, color=C_DIM, right=True)
+            v.dv(px(1800), t.DRUM_CX - t.DRUM_R, 0, f"Drum extends {fmt_mm(t.DRUM_R - t.DRUM_CX)}\npast exterior face", ref=t.DRUM_CY, color=RED)
+            v.dv(px(2060), t.BAY_FRONT_X, 0, f"Bay {fmt_mm(-t.BAY_FRONT_X)}", ref=t.DRUM_CAGE_YD_R, color=C_DIM, right=True)
             v.lead(-60, 1040, px(200), py(1560), "DOORS OPEN\nfolded back along\nthe side walls", ha="center", color=C_DIM, **WHITE)
             v.lead(200, -18, px(330), py(-330), "Fixed door\nframe (X=0)", **WHITE)
             v.lead(1900, -7, px(2300), py(-240), "EPDM seal", color="#5A3020")

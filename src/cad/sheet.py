@@ -36,6 +36,7 @@ from tbs_title_block import title_block                                     # no
 
 FONT = {"fontfamily": "monospace"}
 TITLE, WELD, GLUE = "#0F2D5E", "#CC4422", "#8A5A2B"
+STACK = 24.0                                          # paper mm: dimension lines further apart than this are no stack
 SCHEMATIC, THREAD_GAP = 5.0, 1.6                      # paper mm: a thread this wide or wider gets a line at every crest and root, these far apart at least
 ROOT_GAP = 0.7                                        # paper mm between crest and root line, the least ISO 6410-1 allows
 SCREW, RIVNUT = "#8A8F98", "#A8763A"
@@ -112,7 +113,7 @@ class Sheet:
     SHEETS, TITLE, DOC = 1, "", ""                      # a system's own Sheet class sets these three
     LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
     TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
-    NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension may stand inside a shorter one}
+    NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension stands inside a shorter one}
     MONO = False                                        # True: a shop drawing, white parts and black lines
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
 
@@ -470,7 +471,7 @@ class Sheet:
                     if not hit:
                         continue
                     a, b = max((p[0] for p in hit), key=lambda q: q[2] - q[1]), max((p[1] for p in hit), key=lambda q: q[2] - q[1])
-                    if a[2] - a[1] > 1.05 * (b[2] - b[1]) + 0.3 and (self.n, a[4], b[4]) not in self.NEST_KEEP:
+                    if abs(a[3] - b[3]) < STACK and a[2] - a[1] > 1.05 * (b[2] - b[1]) + 0.3 and (self.n, a[4], b[4]) not in self.NEST_KEEP:
                         out.append((a[4].replace("\n", " "), b[4].replace("\n", " ")))
         return out
 

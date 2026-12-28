@@ -58,8 +58,8 @@ def sheet8():
     w = s.view(x, y, 235 * k, 72 * k, k, YN - 6, -4, "SECTION ALONG SEAM 1, ON THE BOLT ROW (1.5:1) — near rim, gutter offset, first two bolts", look="left")
     w.cut(bx, ["panel-l", "panel-m", "bed-1", "shim-gutter-2", "ground"])
     a, b = T.YDS[0], T.YDS[1]
-    w.dh(YN, a, y + 96, f"{fmt_mm(a - YN)}", ref=(60, 20))
-    w.dh(YN, b, y + 86, f"{fmt_mm(b - YN)}", ref=(60, 30))
+    w.dh(YN, a, y + 86, f"{fmt_mm(a - YN)}", ref=(60, 20))
+    w.dh(YN, b, y + 96, f"{fmt_mm(b - YN)}", ref=(60, 30))
     w.dh(YN, YG, y - 11, f"{fmt_mm(t.PROC_TRAY_GUTTER_W)} GUTTER, MIDDLE PANEL", ref=8, above=False)
     w.dh(YN, T.YE, y - 4, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} END PANEL", ref=8, above=False)
     w.lead(YN + 1, 50, x + 14, y + 74, "MIDDLE PANEL'S RIM runs through;\nthe end panel's is notched at the lap", ha="left")
@@ -174,7 +174,7 @@ def sheet10():
     v.text(xc, v.Z(v.s.d[1] + y + (yw - A + L + 4) * k - 14), fmt_mm(sw), bg=True)
     for i, (q, ref) in enumerate(((t.SPRAY_CHEEK_WING_Y - t.SPRAY_CARRIAGE_WING_Y0, bolts[0]), (A - yw - sl / 2, xc - sw / 2), (A - yw - dy, sad[0]), (A - yw + dy, sad[0]), (L, x0))):
         v.dv(left - 14 - i * 12, A - q, A, fmt_mm(q), ref=(ref, x0))
-    v.dv(right + 6, yw - sl / 2, yw + sl / 2, fmt_mm(sl), ref=xc + sw / 2, right=True)
+    v.dv(right + 18, yw - sl / 2, yw + sl / 2, fmt_mm(sl), ref=xc + sw / 2, right=True)
     R = right + 34
     v.lead(x0 + W - 1, A, R, top + 14, "DATUM A (beam side, top edge) ·\nDATUM B (outboard, left edge)")
     v.lead(bolts[1] + 2, A - 14, R, top - 14, "2× Ø5.5 THRU (M5 CLR), 90° CSK Ø10.4 FROM BELOW\nCHEEK BOLTS (match-drill with the cheek)")
@@ -182,7 +182,7 @@ def sheet10():
     v.lead(xc + sw / 2, yw + 13, right + 24, top - 112, "WHEEL SLOT\nØ32 × 20mm wheel\n+ 2mm all round")
     v.lead(xc, A - 40, R, top - 44, "WING CL = WHEEL CL (centered)")
     nw, nd = t.SPRAY_WING_NOTCH_W, t.SPRAY_WING_NOTCH_D
-    v.dv(right + 18, yw - nw / 2, yw + nw / 2, fmt_mm(nw), ref=x0 + W, right=True)
+    v.dv(right + 6, yw - nw / 2, yw + nw / 2, fmt_mm(nw), ref=x0 + W, right=True)
     v.lead(x0 + W - nd, yw - nw / 2 + 1, right + 24, top - 206, f"AXLE-HEAD NOTCH, {fmt_mm(nd)} DEEP,\non the wheel CL (inboard edge only)")
     z0, th = D.PLATE_Z, D.PLATE_T
     for yy, at, name in ((206, xc, "SECTION ON THE SLOT CL (2:1, true thickness)  ·  6061-T6 SHEET"), (140, bolts[0], "SECTION ON A CHEEK-BOLT + SADDLE-BOLT LINE (2:1)")):
@@ -243,8 +243,8 @@ def sheet11():
     v.dv(R + 3, T.YF, top, "50mm RIM", ref=xr + T.RIM, right=True)
     v.dv(R + 3, T.YN, T.YE, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} GUTTER\n(END PANEL)", ref=xr, right=True)
     v.dh(xl, s0, y - 6, f"SEAM 1 LAP {fmt_mm(s0 - xl)} (container X{fmt_num(s0)}–{fmt_num(s1)})", ref=bot, above=False)
-    v.dh(xl, r0, y - 14, f"SEAM 2 LAP {fmt_mm(r0 - xl)} (container X{fmt_num(r0)}–{fmt_num(r1)})", ref=bot, above=False)
-    v.dh(xl, T.WX, y - 22, f"WELL CL {fmt_mm(T.WX - xl)} (container X{T.WX})", ref=T.YN, above=False)
+    v.dh(xl, r0, y - 22, f"SEAM 2 LAP {fmt_mm(r0 - xl)} (container X{fmt_num(r0)}–{fmt_num(r1)})", ref=bot, above=False)
+    v.dh(xl, T.WX, y - 14, f"WELL CL {fmt_mm(T.WX - xl)} (container X{T.WX})", ref=T.YN, above=False)
     v.dh(T.W0, T.W1, y + 19, fmt_mm(T.W1 - T.W0), ref=T.YG)
     Y = T.YDS
     sx = T.SEAM_X[1]

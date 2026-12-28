@@ -129,10 +129,10 @@ def sheet1():
         (1080, 1240, "P-05 suction, along the\nnear-upper board", BROWN),
         (cp.YD_NEAR + 9, 1560, "NEAR SIDE SUPPORT\nBOARD (edge-on)", PLYC),
         (1181, 1620, f"PUMP SHIRT — {fmt_mm(D.E)} exterior ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(t.CPANEL_SHIRT_H)}, face X={fmt_num(cp.SHIRT_X)}\n(pumps + ACC-01 mount to it)", PLYC)])
-    lo.dv(24, t.CPANEL_Z0, 1240, f"{fmt_mm(cp.PH_CUT)} REAR PANEL →", ref=(1262, 1262))
-    lo.dv(16, cp.SHIRT_Z0, 1240, f"{fmt_mm(t.CPANEL_SHIRT_H)} SHIRT →", ref=(1262, 1262))
-    up.dv(296, 1200, t.CPANEL_Z1, f"→ Z{fmt_num(t.CPANEL_Z1)}", ref=(1262, 1262))
-    up.dv(288, 1200, t.CPANEL_SHIRT_Z1, f"→ Z{fmt_num(t.CPANEL_SHIRT_Z1)}", ref=(1262, 1262))
+    lo.dv(16, t.CPANEL_Z0, 1240, f"{fmt_mm(cp.PH_CUT)} REAR PANEL →", ref=(1262, 1262))
+    lo.dv(24, cp.SHIRT_Z0, 1240, f"{fmt_mm(t.CPANEL_SHIRT_H)} SHIRT →", ref=(1262, 1262))
+    up.dv(288, 1200, t.CPANEL_Z1, f"→ Z{fmt_num(t.CPANEL_Z1)}", ref=(1262, 1262))
+    up.dv(296, 1200, t.CPANEL_SHIRT_Z1, f"→ Z{fmt_num(t.CPANEL_SHIRT_Z1)}", ref=(1262, 1262))
     up.dv(536, cp.PSTACK["P-05"], cp.PSTACK["P-05"] + cp.PVB_H, fmt_mm(cp.PVB_H), ref=(1130, 1130), right=True)
     lo.dh(cp.YD_NEAR, cp.YD_FAR, y - 13, f"{fmt_num(t.CORRIDOR_W)}mm CORRIDOR", ref=0, above=False)
     lo.dh(D.YN, D.YB, y - 6, f"{fmt_mm(cp.YW_CUT)} BOARDS", ref=t.CPANEL_Z0, above=False)

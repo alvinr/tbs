@@ -18,12 +18,19 @@ ROWS = [                                                      # (name, diameter 
     (r"^Encased ceramic magnet", 6, METRIC[6], False, 6),
     (r"^Two-arm knob M6", 6, METRIC[6], True, 6),
     (r"^Press-fit nut M6", 6, METRIC[6], True, 5),
+    (r"male adapter thread$|^(Pump|ACC-).* port$", 21.34, IN / 14, False, 21.3),
+    (r"terminal post \(1/4in\)", *UNC["1/4in"], False, 6.4),
+    (r"^Battery [+-] post stud", 8, METRIC[8], False, 8),
 ]
 NONE = [                                                      # sounds threaded, and is not: why
     (r"washer|cap \(neoprene\)|handle|boot|seal", "no thread of its own"),
     (r"\bnuts?\b(?<!Press-fit nut)", "hex nuts stay whole; tee-nuts are drawn with their screw"),
     (r"screw: |tapped M12", "a catalog fastener, or the hole one goes in: drawn with the joint"),
     (r"->", "a cable or pipe run named after its ends"),
+    (r"cable gland|bulkhead body|cap (draw|fill) bushing|adapter ([+-]X |hex )?socket|post bolt M8", "drawn as its outer block; the thread inside it can't be seen"),
+    (r"^Filter F\d (in|out) port", "the housing's port has its thread inside; drawn as a plain stub"),
+    (r"X-port box|bulkhead flange|stud cover|charge fuse|\) elbow$", "named after what it serves"),
+    (r"^Jaw end|^Turnbuckle body", "the stay's sheet is signed off without it: on the owner's list"),
 ]
 SOUNDS = re.compile(r"\bM\d|\bstud|shank|spindle|thread|NPT|\bport\b|\bjaw\b|turnbuckle|male adapter|bulkhead|gland|\bposts?\b.*(1/4|3/8|5/16)|hood rod", re.I)
 

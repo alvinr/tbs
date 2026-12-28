@@ -8,6 +8,7 @@
   "2.2.1": "Switch ON the safelight (circuit D pull chain, at the ceiling above the near walkway). Red only.",
   "2.6.4": "Switch OFF fans A and B at their switches: they stay off for the exposure.",
   "4.1.2": "Switch ON the safelight (circuit D). Red only.",
+  "4.2.17": "Let P-04 run ~30 seconds to clear the sump.",
   "5.2.4": "Switch OFF fans A and B at their switches."
  },
  "docs/electrical-report.md": {

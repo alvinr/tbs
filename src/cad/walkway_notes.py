@@ -6,6 +6,7 @@ import math
 
 import walkway_def as D
 import corridor_at as cp
+from tbs_constants import FLOOR_PLATE_MEMBER_X, LEFT_SUBPLATE_SCREW_HOLE_D, LEFT_SUBPLATE_SCREW_YDS, LEFT_WK_CANT_RIB_SNIPE, LEFT_WK_CANT_RIB_TIP_H
 from tbs_constants import DSW_BOX_D, DSW_BOX_H, WALKWAY_DECK_BEVEL, WALKWAY_REINF_H_TALL, WALKWAY_REINF_T_WIDE, WALKWAY_REINF_Z0, behind_folded_door
 from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_COVER_SCREW_L, RWK_COVER_SCREW_N, RWK_COVER_T_MAX, RWK_COVER_TAPE, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_HUB_FREE, RWK_HUB_SAND, RWK_HUB_WALL, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS,
                            CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, CONTAINER_CORR_VALLEY, CONTAINER_WALL_SHEET_T, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, C_WID, EVAP_STOW_X,
@@ -29,7 +30,7 @@ from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_C
                            WALKWAY_WW4_STITCH_L, WALL_BOLT_HEAD_SHIMS, WALL_SLEEVE_ID, WALL_SLEEVE_L, WALL_SLEEVE_OD, spray_beam_top_z,
                            tray_rim_top_z)
 from tbs_drawing import (fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, fmt_tube)
-from walkway_load import arm_sfs
+from walkway_load import arm_sfs, foot_check
 
 SEC4 = (PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W + WALKWAY_ARM_REACH) / 2          # Sheet 4's section, midway from the gutter to the deck edge
 BRACKETS = 2 * len(D.STATIONS)
@@ -139,7 +140,7 @@ def w4():
         "LEFT WALKWAY — LIFT-OUT GRATE:",
         "1. NO wall brackets — panel occupies end wall.",
         f"2. Inner edge (X={D.X_END}): carried by FLOOR-LEG CANTILEVER arms (5 brackets; 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the punch-out). See sheets 5/6.",
-        f"3. Brackets bolted to BARE FLOOR outboard of the tray (X<{WALKWAY_LEFT_X}) — zero tray/wall contact.",
+        f"3. Brackets bolted to the floor plate outboard of the tray (X<{WALKWAY_LEFT_X}) — zero tray/wall contact.",
         f"4. The arm soffit (Z{fmt_num(LEFT_WK_CANT_ARM_Z0)}) clears the spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)} over the sloped tray.",
         f"5. Panel + drum swing {SWING_LOCK_DEG}° about the pivot; the cage sweeps ~{fmt_mm(SWEEP_OVER)} past the X={D.X_END} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
         "6. The grate lifts out before the swing; the floor brackets stay bolted (permanent). No kerb.",
@@ -150,7 +151,7 @@ def w4():
 def w5():
     return [
         "FLOOR-LEG CANTILEVER SUPPORT:",
-        f"1. {len(LEFT_WK_CANT_LEG_YDS)} brackets bolted to BARE FLOOR (leg X{LEFT_WK_CANT_LEG_X}) - zero tray/wall contact.",
+        f"1. {len(LEFT_WK_CANT_LEG_YDS)} brackets bolted to the floor plate (leg X{LEFT_WK_CANT_LEG_X}) - zero tray/wall contact.",
         f"2. foot plate + 2×2×0.120in post + 2×1×0.120in arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(LEFT_WK_CANT_STD_REACH)}.",
         f"3. 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on {LEG_TUBE_WIDE} arms (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. arms clear the traveling spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)}; zero tray contact.",
@@ -158,6 +159,8 @@ def w5():
         f" light-lock exit, on the 3 extended (X{fmt_num(LEFT_WK_CANT_WIDE_REACH)}) brackets; the tab runs {fmt_stock(WALKWAY_LEFT_TAB_EAR)} past the end arms' centerlines (Yd{WALKWAY_LEFT_WIDE_YD_L} / {WALKWAY_LEFT_WIDE_YD_R}), covering them.",
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted."
         " No kerb. Bracket section on Sheet 6.",
+        f"7. FLOOR PLATE SCREWS (WF4a): {len(LEFT_SUBPLATE_SCREW_YDS)} × {fmt_dia(LEFT_SUBPLATE_SCREW_HOLE_D)} on one line at X{FLOOR_PLATE_MEMBER_X}, at Yd " + ", ".join(str(y) for y in LEFT_SUBPLATE_SCREW_YDS)
+        + ". The line follows an ASSUMED cross-member: drill it after the real one is found.",
     ]
 
 
@@ -165,11 +168,12 @@ def w6():
     return [
         f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
         f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
-        f"2. 2×2×0.120in steel SHS post, {fmt_mm(D.GZ - D.FOOT_TOP)} (foot top Z{fmt_num(D.FOOT_TOP)} to grate bottom Z{D.GZ}) + {LEFT_WK_CANT_FOOT_BOLT_N}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
+        f"2. 2×2×0.120in steel SHS post, {fmt_mm(D.GZ - D.FOOT_TOP)} (foot top Z{fmt_num(D.FOOT_TOP)} to grate bottom Z{D.GZ}) + {LEFT_WK_CANT_FOOT_BOLT_N}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid. A {fmt_num(D.RIB_L)} × {fmt_mm(D.RIB_H)} rib braces the foot to the post (WW12). Foot plate and rib: Sheet 11.",
         f"3. Arm top Z{fmt_num(D.GZ)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. The arm soffit (Z{fmt_num(D.AZ)}) clears the traveling spray beam by >={fmt_mm(SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(SOFFIT_RIM_LEG)}"
         f" — worst at the Yd{LEG_WORST_YD} bracket, where the 1:{round(1 / PROC_TRAY_SLOPE)} pan floor is highest (drawn).",
         "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
+        f"6. The plate is held by one floor cross-member, ASSUMED at X{FLOOR_PLATE_MEMBER_X} (WF4a; §5.2). Find the real one first, then set the plate and drill it: a member further than X{math.floor(foot_check()['far'])} from the door end no longer holds.",
     ]
 
 
@@ -271,7 +275,7 @@ def w11a():
         "FOOT PLATE NOTES:",
         f"1. {D.FOOT_L}×{D.FOOT_W}×{fmt_mm(D.FOOT_T)} steel plate; post (dashed) on its tray-side end, welded 5mm on 3 sides + a 3mm bevel weld, ground flush, on the tray side (WW7).",
         f"2. {LEFT_WK_CANT_FOOT_BOLT_N}× {fmt_dia(M12_CLR_D)} holes, both columns on the door side of the post: M12×{FLOOR_BOLT_L} into the floor-anchor sub-plate's tapped holes (WF4b), over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply.",
-        f"3. Hole rows ±{fmt_mm(LEFT_WK_CANT_FOOT_BOLT_DY)} about the bracket CL.",
+        f"3. Hole rows ±{fmt_mm(LEFT_WK_CANT_FOOT_BOLT_DY)} about the bracket CL. Rib on the CL, from the post to {fmt_mm(D.FOOT_L - round(D.LP) - D.RIB_L)} short of the foot's end (WW12); bolts go in with a socket beside it.",
         f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 6.",
     ]
 

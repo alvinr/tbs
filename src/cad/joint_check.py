@@ -52,6 +52,7 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("EDGE", r"^[LR] saddle bolt", r"^Axle saddle|^Carriage wing", "M6 on the center of a 1/2in saddle; the axle is held between the two bolts"),
     ("EDGE", r"^Ball-joint screw", r"^Spray beam", "the igus housing's own 26mm hole pattern on the 1-1/2in beam"),
     ("PROUD", r"^Header plate bolt|^Roof ear bolt", "", "into a rivet nut in the container's hollow rail: the rest of the bolt ends in its hollow"),
+    ("PROUD", r"^Sub-plate screw \(WF4a", "", "on through the floor ply into the cross-member container_def draws under the plate; its place is assumed"),
     ("PROUD", r"^Sill screw", "", "into the container's door sill, drawn as a plate; its section is not known yet"),
     ("BITE", r"^Light screen screw", "", "cuts its own thread in 1mm sheet, about 700N to pull out (0.65 × thickness × screw diameter × 228MPa); the screen weighs 80g"),
     ("BREAKS", r"^Light screen screw", "", "goes right through the 1mm sheet; its point ends 14mm short of the shore charger"),

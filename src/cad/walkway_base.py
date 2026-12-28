@@ -161,17 +161,18 @@ def spray_beam(yd):
 def container_floor(x0, x1, y, holes=(), w=80):
     """The ply floor under a section on Yd = y, with the reliefs drilled under the anchor plate's bolts: [(x, yd)]."""
     ply = t.CONTAINER_FLOOR_PLY_T
-    body = K.cut(K.box(x0, y - w, -ply, x1 - x0, 2 * w, ply), *(K.rod((a, b, -t.FLOOR_RELIEF_DEPTH), (0, 0, 1), t.FLOOR_RELIEF_D / 2, t.FLOOR_RELIEF_DEPTH + 1) for a, b in holes))
+    body = K.cut(K.box(x0, y - w, -ply, x1 - x0, 2 * w, ply), *(K.rod((a, b, -t.FLOOR_RELIEF_DEPTH), (0, 0, 1), t.FLOOR_RELIEF_D / 2, t.FLOOR_RELIEF_DEPTH + 1) for a, b in holes),
+                 *(K.rod((t.FLOOR_PLATE_MEMBER_X, q, -ply - 1), (0, 0, 1), t.LEFT_SUBPLATE_SCREW_HOLE_D / 2, ply + 2) for q in t.LEFT_SUBPLATE_SCREW_YDS))
     return Part("floor", "Container floor", body, "plywood", "", "#EDE3CC", make="context")
 
 
-def teks(v, x0, x1, n=5):
-    """The anchor plate's self-drilling screws into the door sill and the cross-members (WF4a)."""
-    for x in [15] + [x0 + (i + 0.5) * (x1 - x0) / n for i in range(1, n)]:
-        lo = -t.CONTAINER_FLOOR_PLY_T - 6
-        v.rect(x - 2.4, lo, 4.8, D.SUB_T - lo, fc="#707680", lw=0.5, zorder=4.3)
-        v.poly([(x - 2.4, lo), (x + 2.4, lo), (x, lo - 6)], fc="#707680", lw=0.5, zorder=4.3)
-        v.rect(x - 5, D.SUB_T, 10, 4, fc="#707680", lw=0.5, zorder=3.8)
+def floor_beam(y, w=80):
+    """The cross-member assumed under the anchor plate's door side, a piece of it about Yd = y, bored for the plate's screws."""
+    x, W, H, T = t.FLOOR_PLATE_MEMBER_X, t.CONTAINER_MEMBER_W, t.CONTAINER_MEMBER_H, t.CONTAINER_MEMBER_T
+    a, z = x - W / 2, -t.CONTAINER_FLOOR_PLY_T
+    body = K.join(K.box(a, y - w, z - T, W, 2 * w, T), K.box(a, y - w, z - H, T, 2 * w, H), K.box(a, y - w, z - H, W, 2 * w, T))
+    body = K.cut(body, *(K.rod((x, q, z - T - 1), (0, 0, 1), t.FASTENERS[D.TEK]["d"] / 2, T + 2) for q in t.LEFT_SUBPLATE_SCREW_YDS))
+    return Part("beam", "Container floor cross-member (assumed)", body, "steel", "", "#B9C0C4", make="context")
 
 
 def arrow(v, x0, z0, x1, z1, color="#1A1A1A", lw=1.4):

@@ -138,9 +138,17 @@ def _draw_plates(ax):
                            facecolor=C_PLATE, alpha=0.30, edgecolor=C_WK, lw=1.8, ls=(0, (6, 3)), zorder=3))
 
 
+    x, w = k.FLOOR_PLATE_MEMBER_X, k.CONTAINER_MEMBER_W
+    ax.add_patch(Rectangle((x - w / 2, 0), w, k.C_WID, facecolor="#C9A227", alpha=0.5, lw=0, zorder=2))      # the cross-member assumed under it
+    for yd in k.LEFT_SUBPLATE_SCREW_YDS:
+        ax.add_patch(Circle((x, yd), 8, facecolor="#1A7D32", edgecolor="white", lw=0.4, zorder=6))
+
+
 def _legend(fig, y):
     leg = fig.add_axes([0.04, y, 0.92, 0.03]); leg.axis("off")
     leg.add_patch(Rectangle((0.005, 0.1), 0.02, 0.6, facecolor=C_MEMBER, alpha=0.5, transform=leg.transAxes))
+    leg.add_patch(Rectangle((0.145, 0.1), 0.012, 0.6, facecolor="#C9A227", alpha=0.5, transform=leg.transAxes))
+    leg.text(0.16, 0.4, "assumed, walkway plate", fontsize=7, va="center", transform=leg.transAxes, **FONT)
     leg.text(0.03, 0.4, "nominal cross-member band", fontsize=7, va="center", transform=leg.transAxes, **FONT)
     leg.add_patch(Circle((0.255, 0.42), 0.007, facecolor="#1A7D32", transform=leg.transAxes))
     leg.text(0.267, 0.4, "anchor ON a member", fontsize=7, va="center", transform=leg.transAxes, **FONT)
@@ -269,7 +277,7 @@ def sheet(fig):
         "  1. plate length/width (span 3+ members; a",
         "     ≥1,000mm plate always crosses ≥1 member)",
         "  2. TEK clearance-hole positions (drill to the",
-        "     surveyed member flanges + the door sill)",
+        "     surveyed member flanges)",
         "  3. TEK count (2-3 per member crossed)",
         "",
         "The feet/legs + tapped-boss pattern do NOT",

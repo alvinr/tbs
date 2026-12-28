@@ -75,6 +75,11 @@ def relief_holes():
                   for y in t.LEFT_WK_CANT_LEG_YDS for dx in t.LEFT_WK_CANT_FOOT_BOLT_DX for b in (-1, 1)]
 
 
+def door_screws():
+    """(x, yd) of the walkway plate's self-drilling screws, which go into the assumed cross-member at FLOOR_PLATE_MEMBER_X."""
+    return [(t.FLOOR_PLATE_MEMBER_X, y) for y in t.LEFT_SUBPLATE_SCREW_YDS]
+
+
 def member(x):
     """C-section open toward the sealed end, its top flange centered on x."""
     a, z = x - MEMBER_W / 2, -PLY
@@ -84,9 +89,12 @@ def member(x):
 def floor(add):
     kind = dict(mat="steel", reg="", color=FRAME, make="bought")
     holes = [K.rod((x, y, -deep), (0, 0, 1), d / 2, deep + 1) for x, y, d, deep in relief_holes()]
+    holes += [K.rod((x, y, -PLY - 1), (0, 0, 1), t.LEFT_SUBPLATE_SCREW_HOLE_D / 2, PLY + 2) for x, y in door_screws()]
     add("ply", "Container floor, 28mm plywood", K.cut(K.box(0, 0, -PLY, L, W, PLY), *holes), "plywood", "", WOOD, make="bought")
     for k, x in enumerate(MEMBERS[1:-1], 1):
         add(f"member-{k}", "Container floor cross-member (nominal station)", member(x), **kind)
+    pilots = [K.rod((x, y, -PLY - MEMBER_T - 1), (0, 0, 1), t.FASTENERS["90822A536"]["d"] / 2, MEMBER_T + 2) for x, y in door_screws()]
+    add("member-door", "Container floor cross-member under the walkway plate (assumed)", K.cut(member(t.FLOOR_PLATE_MEMBER_X), *pilots), **kind)
     for k, y in (("near", EY0), ("far", W)):
         add(f"rail-low-{k}", "Container bottom side rail (assumed)", tube(EX0 + CAST_L, y, -PLY - RAIL_H + 28, EXT_L - 2 * CAST_L, -EY0, RAIL_H, t.CONTAINER_LOW_RAIL_T, "x"), **kind)
 
@@ -136,7 +144,7 @@ def doors(add, stand="closed"):
 
 def anchors():
     """The self-drilling screws of the IBC sub-plate on the sample cross-members it crosses, two in each. The walkway plate crosses
-    no steel on the nominal grid: the door sill ends at X0, where it starts, and the first member starts 2.5mm past its other edge.
+    no steel on the nominal grid; its member is drawn where the plate needs one (member-door), and walkway_def owns its screws.
     The stations are set on the container that is bought."""
     top, grip = t.FLOOR_PLATE_T, t.FLOOR_PLATE_T + PLY
     mid = (ibc_def.YN + ibc_def.YF) / 2

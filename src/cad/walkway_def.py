@@ -42,6 +42,9 @@ LX, LP = t.LEFT_WK_CANT_LEG_X, t.LEFT_WK_CANT_POST
 FOOT_L, FOOT_W, FOOT_T = t.LEFT_WK_CANT_FOOT
 FX0, SUB_T = t.LEFT_WK_CANT_FOOT_X0, t.FLOOR_PLATE_T
 FOOT_TOP = SUB_T + FOOT_T
+RIB_L, RIB_H, RIB_T = t.LEFT_WK_CANT_RIB
+RIB_TIP, SNIPE = t.LEFT_WK_CANT_RIB_TIP_H, t.LEFT_WK_CANT_RIB_SNIPE
+TEK = "90822A536"
 TAB_LEGS = [y for y in t.LEFT_WK_CANT_LEG_YDS if t.WALKWAY_LEFT_WIDE_YD_L <= y <= t.WALKWAY_LEFT_WIDE_YD_R]
 
 IX, OX = t.RWK_BEARER_XS                                  # inner and outer long beams, lower X face
@@ -249,6 +252,11 @@ def corrugated(x, near, z1, x0, x1, z0=0):
 
 
 # ── left floor legs ──
+def rib_outline():
+    """The rib as cut: (away from the post, up from the foot)."""
+    return [(SNIPE, 0), (RIB_L, 0), (RIB_L, RIB_TIP), (0, RIB_H), (0, SNIPE)]
+
+
 def left_support(add, J, legs=True):
     y0, y1 = t.LEFT_SUBPLATE_YD0, t.LEFT_SUBPLATE_YD1
     add("sub-left", "Left-walkway floor-anchor sub-plate", K.box(0, y0, 0, t.PROC_TRAY_X_L, y1 - y0, SUB_T), "steel", "walkway-floor-plate", ST)
@@ -259,15 +267,22 @@ def left_support(add, J, legs=True):
         add(f"lc{i}-foot", "Floor-leg foot plate", K.box(FX0, y - FOOT_W / 2, SUB_T, FOOT_L, FOOT_W, FOOT_T), "steel", "walkway-floor-legs", ST)
         add(f"lc{i}-post", "Floor-leg post", tube(px, py, FOOT_TOP, GZ - FOOT_TOP, LP, LP, AT, "z"), "steel", "walkway-floor-legs", DARK)
         add(f"lc{i}-arm", "Floor-leg arm", tube(px + LP, y - aw / 2, AZ, reach - px - LP, aw, AH, AT, "x"), "steel", "walkway-floor-legs", DARK)
+        add(f"lc{i}-rib", "Floor-leg rib", K.bar([(px - a, y - RIB_T / 2, FOOT_TOP + b) for a, b in rib_outline()], (0, RIB_T, 0)), "steel", "walkway-floor-legs", ST)
         q = LEG["WW6"]
         add(f"lc{i}-w-arm", "Weld WW6", I.end_weld(0, px + LP, 1, (y - min(aw, LP) / 2, y + min(aw, LP) / 2, AZ, GZ), (py, py + LP, FOOT_TOP, GZ), q), "steel", "", WELD, make="weld")
         q = LEG["WW7"]
         runs = [I.fillet((px, py, FOOT_TOP), (-1, 0, 0), (0, 0, 1), (0, LP, 0), q), K.box(px + LP - AT, py, FOOT_TOP, AT + 0.3, LP, AT)]
         runs += [I.fillet((px, a, FOOT_TOP), (0, d, 0), (0, 0, 1), (LP, 0, 0), q) for a, d in ((py, -1), (py + LP, 1))]
         add(f"lc{i}-w-foot", "Weld WW7", K.join(*runs), "steel", "", WELD, make="weld")
+        q = LEG["WW12"]
+        runs = [I.fillet((px - RIB_L, y + d * RIB_T / 2, FOOT_TOP), (0, d, 0), (0, 0, 1), (RIB_L - SNIPE, 0, 0), q) for d in (-1, 1)]
+        runs += [I.fillet((px, y + d * RIB_T / 2, FOOT_TOP + SNIPE), (0, d, 0), (-1, 0, 0), (0, 0, RIB_H - SNIPE), q) for d in (-1, 1)]
+        add(f"lc{i}-w-rib", "Weld WW12", K.join(*runs), "steel", "", WELD, make="weld")
         for dx in t.LEFT_WK_CANT_FOOT_BOLT_DX:
             for dy in (-1, 1):
                 J.append(Joint("Foot bolt (WF4b)", "91280A716", "walkway-leg-bolt", (FX0 + dx, y + dy * t.LEFT_WK_CANT_FOOT_BOLT_DY, FOOT_TOP), (0, 0, -1), [f"lc{i}-foot"], FOOT_T, "sub-left", hole=HOLE, under=(SPLIT,), wall=SUB_T))
+    # the plate's own screws, through the floor ply into the assumed cross-member, which container_def draws
+    J += [Joint("Sub-plate screw (WF4a)", TEK, "walkway-floor-tek", (t.FLOOR_PLATE_MEMBER_X, y, SUB_T), (0, 0, -1), ["sub-left"], SUB_T, hole=t.LEFT_SUBPLATE_SCREW_HOLE_D) for y in t.LEFT_SUBPLATE_SCREW_YDS]
 
 
 def end_seats(add):
@@ -414,6 +429,6 @@ SWAP = {"paint": {"#C08040": "#B0B0B8"},     # orange tells the outside plates a
         "in": {"ibc-stack": {"anchor": ("RWk CJ backing plate Yd1046", "cj-back-n"), "keys": (r"rb-|rc-|arm-|cj-|w8-|es-\w+-right", "Beam lock screw, cleat")}},     # the right walkway's supports alone
         "skip_in": {"water": ("deck-far", "BR-rl-plate", "BR ", "Beam lock screw, corner")},     # the water model leaves these out to show its pipes
         "like": {"es-": "Deck end seat", "cover": "Pipe cover", "rest-": "Pipe rest", "Pipe cover": "Pipe cover", "Grate clip": "Grate clip", "deck-near-lift": "Walkway Near (door-end", "deck-near": "Walkway Near (fixed)", "deck-far": "Walkway Far", "deck-left": "Walkway Left", "deck-right": "Right walkway grate",
-                 "cn": "Cantilever Near", "cf": "Cantilever Far", "Bracket wall": "Cantilever ", "sub-left": "Left floor-anchor", "lc": "Left cantilever", "Foot bolt": "Left cantilever",
+                 "cn": "Cantilever Near", "cf": "Cantilever Far", "Bracket wall": "Cantilever ", "sub-left": "Left floor-anchor", "lc": "Left cantilever", "Foot bolt": "Left cantilever", "Sub-plate screw": "Left floor-anchor",
                  "rb-": "RWk Long beam", "rc-": "RWk wall cleat", "arm-": "RWk center", "cj-": "RWk CJ", "w8-": "RWk CJ", "CJ bolt": "RWk CJ", "Half-lap": "RWk half-lap", "Cleat": "RWk wall cleat",
                  "Beam lock screw, cleat": "RWk beam lock", "BR": "FP combined", "Beam lock screw, corner": "FP combined"}}

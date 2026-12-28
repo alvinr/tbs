@@ -594,6 +594,7 @@ def is_grip_bolt(name):
 _SANCTIONED_BOLT = [
     ("Grate clip screw M6", None, "FLOATING", "into a rivet nut in a deck end seat's or bracket arm's tube top wall, or a tapped transition plate (small walkway steel, not in the structural solid set); walkway_def.landing() proves the support under every clip"),
     ("Grate clip screw M6", None, "PROJECT", "the 28mm is the clip's crown and the 1in grating above the beam: the clamped stack, not in the structural solid set"),
+    ("Left floor-anchor sub-plate screw", None, "PROJECT", "on through the 28mm floor ply into the container's cross-member, assumed at FLOOR_PLATE_MEMBER_X (neither is in the structural solid set); grip checked by joint_check.py"),
     ("Cct E inlet box screw", None, "FLOATING", "#6-32 x 1/2in: through the steel inlet plate into the plastic box's own molded screw boss (not modeled)"),
     ("Inverter inlet box screw", None, "FLOATING", "#6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)"),
     ("Shore charger outlet box screw", None, "FLOATING", "#6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)"),

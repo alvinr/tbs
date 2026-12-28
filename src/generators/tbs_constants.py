@@ -3164,13 +3164,16 @@ LEFT_WK_CANT_LEG_X    = WALKWAY_LEFT_X - 30           # leg centreline (bare flo
 LEFT_WK_CANT_LEG_YDS  = (250, 800, 1180, 1560, 2110)  # 5 brackets; 3 land on the punch-out (800/1180/1560)
 LEFT_WK_CANT_POST     = 50.8  # post section (mm) — 2×2×0.120in steel SHS (#26 — 50mm nominal isn't stock, 2in is)
 LEFT_WK_CANT_POST_T   = 3     # post wall thickness (mm) ≈ 0.120in
-LEFT_WK_CANT_FOOT     = (165, 70, 5/16 * 25.4)  # foot plate L(X)×W(Yd)×T (mm), 5/16in plate — the post sits on its OUTBOARD end; foot extends INBOARD as an outrigger. Lengthened 128→165 (F3, 2026-08-18) so the 4 floor anchors clear the post footprint (post X224.6–275.4 → clear inboard land X110–224.6).
+LEFT_WK_CANT_FOOT     = (165, 80, 5/16 * 25.4)  # foot plate L(X)×W(Yd)×T (mm), 5/16in plate — the post sits on its tray-side end; the 4 anchors stand door-side of it, clear of the post (X110–224.6)
 # Foot LEFT edge DERIVED so the foot always sits under the post (inboard edge = post inboard edge; foot then runs outboard).
 # Was hardcoded 38 (correct only while LEG_X=140); it got stranded when FP_X_L moved 150→260 (2026-08-11) cascaded LEG_X→250. (2026-08-16)
 LEFT_WK_CANT_FOOT_X0  = round(LEFT_WK_CANT_LEG_X + LEFT_WK_CANT_POST / 2 - LEFT_WK_CANT_FOOT[0])   # ≈110; foot right edge ≈ post right edge, ~5mm clear of the tray L
 LEFT_WK_CANT_FOOT_BOLT_N = 4  # M12 bolts per foot, down into the floor-anchor sub-plate's tapped bosses (WF4b)
 LEFT_WK_CANT_FOOT_BOLT_DX = (20, 60)  # anchor X offsets from the foot LEFT edge → X FOOT_X0+20/+60 (=130/170), OUTBOARD in the clear land: ~55mm clear of the post (X224.6) for driver access AND best-placed to react the cantilever's uplift (2026-08-18) [F3]
-LEFT_WK_CANT_FOOT_BOLT_DY = 18        # anchor ±Yd from the bracket centreline (within the 70mm foot width) [F3, 2026-08-18]
+LEFT_WK_CANT_FOOT_BOLT_DY = 22        # anchor ±Yd from the bracket centerline: an M12 socket (Ø25) passes beside the rib and its weld; 18mm to the foot's edge
+LEFT_WK_CANT_RIB      = (110, 80, 5/16 * 25.4)  # rib between foot and post, down the bracket's centerline: length (X) × height at the post × thickness (mm)
+LEFT_WK_CANT_RIB_TIP_H = 12           # its height at the free end (mm)
+LEFT_WK_CANT_RIB_SNIPE = 10           # its corner clipped over the post's own weld (mm)
 LEFT_WK_CANT_ARM_Z0   = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H  # 89.6 — arm underside Z (mm), derived: grate bottom Z115 − the 1in (25.4) tube depth; dimension the arm from its TOP (Z115). 11.5mm above the full-width 1½ spray-bar top (Z78.1 at the far-left); 25.4mm deep (2×1in × 0.120 steel). #26: 2×⅞ is non-stock — MetalsDepot/Metal Supermarkets carry only 2×1; Option B keeps the deck at 140, so the extra 3.4mm depth costs 3.4mm spray clearance (15→11.6mm). Deeper section ⇒ stronger arm (SF≈2.5 vs 2.1). Also single-sources the RIGHT frame arm (RWK_ARM_BOT).
 LEFT_WK_CANT_ARM_W    = 50.8  # standard arm width in Yd (mm) — 2in of the 2×1in section (1in is the Z-depth)
 LEFT_WK_CANT_ARM_W_WIDE = 101.6  # widened (drum-exit punch-out) arm — 4×1×0.120in tube (4in face in Yd × 25.4 Z). REDESIGNED to US IBC/OSHA: the 605mm punch-out cantilever at 2×1 was only SF 1.04 under the 300 lbf tip load; 4×1 → SF 1.99 (walkway_load.py). Depth spray-bar-capped, so wider not deeper (2026-08-19).
@@ -3184,8 +3187,19 @@ WALKWAY_LEFT_TAB_YD_R = WALKWAY_LEFT_WIDE_YD_R + WALKWAY_LEFT_TAB_EAR  # 1610.8 
 # Left floor-anchor sub-plate (strongback): X0 → the tray near edge, Yd from just short of the first
 # leg foot to just short of the far wall, so the pivot post bolts into the same plate as the 5 legs.
 FLOOR_SUBPLATE_WALL_GAP = 5
-LEFT_SUBPLATE_YD0 = min(LEFT_WK_CANT_LEG_YDS) - LEFT_WK_CANT_FOOT[1] // 2 - 25      # 190
+LEFT_SUBPLATE_YD0 = min(LEFT_WK_CANT_LEG_YDS) - LEFT_WK_CANT_FOOT[1] // 2 - 20      # 190
 LEFT_SUBPLATE_YD1 = C_WID - FLOOR_SUBPLATE_WALL_GAP                                  # 2357
+# The steel the left sub-plate is screwed to: one floor cross-member under its door side. ASSUMED, the ideal place. It can't be nearer
+# the doors than X91: the corner castings fill the first 68mm at both side walls. Its screws pass between the apron base (to X40) and
+# the legs' feet (from X110), 185mm from the edge the plate tips on. Set it, and drill the plate, once the real members are found
+# (docs/build-checkpoints.md, checkpoint 2). It is not one of the CONTAINER_MEMBER_PITCH stations.
+FLOOR_PLATE_MEMBER_X = 95
+assert FLOOR_PLATE_MEMBER_X - CONTAINER_MEMBER_W / 2 > CONTAINER_DOOR_END_X + CONTAINER_CAST_L
+LEFT_SUBPLATE_SCREW_HOLE_D = 7        # clearance for the #14 self-driller (mm)
+LEFT_SUBPLATE_SCREW_YDS = tuple(sorted(
+    [y + q for y in LEFT_WK_CANT_LEG_YDS for q in ((-105, -35, 35, 105) if WALKWAY_LEFT_WIDE_YD_L <= y <= WALKWAY_LEFT_WIDE_YD_R else (-35, 35))]
+    + [490, 1870]                     # one in each long gap, to keep the plate flat
+    + [2175, 2205]))                  # beside the pivot post's floor plate
 # Pivot-post floor mount plate: rectangular, since the post axis is only 75mm off the far wall
 # (a round plate would run into it) and the floor plate must stay off the tray (X ≤ PROC_TRAY_X_L).
 PIVOT_PLATE_W  = 170    # X (mm) — 2026-11-24: 200→170 so the tray-side edge sits 20mm off the tray (was 5mm)

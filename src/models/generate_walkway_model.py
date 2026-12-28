@@ -79,6 +79,7 @@ C_BOLT = "#505058"
 # Left lift-out support — FLOOR-LEG CANTILEVER brackets (replaces the edge beam + wall seats).
 LC_LEGX, LC_POST = k.LEFT_WK_CANT_LEG_X, k.LEFT_WK_CANT_POST
 LC_FOOT, LC_FX0 = k.LEFT_WK_CANT_FOOT, k.LEFT_WK_CANT_FOOT_X0
+LC_RIB, LC_RIB_TIP, LC_RIB_SNIPE = k.LEFT_WK_CANT_RIB, k.LEFT_WK_CANT_RIB_TIP_H, k.LEFT_WK_CANT_RIB_SNIPE
 LC_FOOT_BOLT_DX, LC_FOOT_BOLT_DY = k.LEFT_WK_CANT_FOOT_BOLT_DX, k.LEFT_WK_CANT_FOOT_BOLT_DY
 LC_ARM_Z0, LC_ARM_W, LC_ARM_WW = k.LEFT_WK_CANT_ARM_Z0, k.LEFT_WK_CANT_ARM_W, k.LEFT_WK_CANT_ARM_W_WIDE
 LC_STD, LC_WIDE, LC_YDS = k.LEFT_WK_CANT_STD_REACH, k.LEFT_WK_CANT_WIDE_REACH, k.LEFT_WK_CANT_LEG_YDS
@@ -363,6 +364,13 @@ def _rwk_arm_type_parts(x0):
     return parts
 
 
+def _floor_leg_rib(name, post_x, yd, z):
+    """The rib between a floor leg's foot (top at z) and its post (door-side face at post_x), centered on yd."""
+    L, h, t = LC_RIB
+    pts = [(post_x - LC_RIB_SNIPE, z), (post_x - L, z), (post_x - L, z + LC_RIB_TIP), (post_x, z + h), (post_x, z + LC_RIB_SNIPE)]
+    return ruby_prism(name, pts, yd - t / 2, t, color=C_STEEL, axis="y")
+
+
 def _floor_cant_type_parts(x0, reach, suffix, target_x, arm_w):
     """ONE LEFT-walkway FLOOR-LEG CANTILEVER bracket for the type-catalog — foot plate +
     50x50 post to the grate bottom + arm at Z89.6-115 reaching `reach` mm in — isolated at
@@ -379,6 +387,7 @@ def _floor_cant_type_parts(x0, reach, suffix, target_x, arm_w):
                  foot_l, foot_w, foot_t, color=C_STEEL),
         ruby_box(f"Type FloorCant {suffix} post (2x2x0.120 SHS)", x0 - LC_POST / 2, -LC_POST / 2, pt + foot_t,
                  LC_POST, LC_POST, az1 - (pt + foot_t), color=C_STEEL),      # on the foot, on the sub-plate — post cut shorter by pt
+        _floor_leg_rib(f"Type FloorCant {suffix} rib", x0 - LC_POST / 2, 0, pt + foot_t),
         ruby_box(f"Type FloorCant {suffix} arm (to X{target_x})", x0 + LC_POST / 2, -arm_w / 2, az0,
                  reach, arm_w, az1 - az0, color=C_STEEL),
     ]
@@ -413,7 +422,7 @@ def cantilever_type_labels():
     tag so they show only in the 'Cantilevers' scene."""
     labels = [  # left→right: floor-leg short, floor-leg long, standard, widened
         (CT_SEAT_X, 0, GRATE_Z,
-         f"FLOOR-LEG CANTILEVER — standard reach\n2x2 post on bare floor + 2x1 arm to the\ngrate inner edge (X={int(LC_STD)})",
+         f"FLOOR-LEG CANTILEVER — standard reach\n2x2 post on the floor plate + 2x1 arm to the\ngrate inner edge (X={int(LC_STD)})",
          -200, -300, 800),
         (CT_SEAT_LONG_X, 0, GRATE_Z,
          f"FLOOR-LEG CANTILEVER — extended reach\n3 of the 5 brackets reach to X={int(LC_WIDE)} on a\n4x1 arm (drum-exit punch-out; IBC/OSHA SF 1.99)",
@@ -460,7 +469,7 @@ def end_seats(side):
 
 def left_floor_cantilevers(part="all"):
     """The left walkway's removable lift-out support: a row of FLOOR-LEG CANTILEVER
-    brackets bolted to bare floor OUTSIDE the tray (X<170). Each = foot plate + 50x50
+    brackets bolted to the floor plate OUTSIDE the tray (X<170). Each = foot plate + 50x50
     post (to the grate bottom) + an arm (Z75-115, 40mm deep, ABOVE the floor-level
     spray bar) reaching IN to carry the grate inner edge (X=580). Brackets on the
     drum-exit punch-out (Yd 800-1560) get EXTENDED arms (to X=880) so the widened
@@ -480,10 +489,13 @@ def left_floor_cantilevers(part="all"):
         # ONE continuous floor-anchor SUB-PLATE under all 5 legs, on the floor (Z0→pt): it runs from the
         # cargo-door sill (X0, guaranteed bottom-end-rail steel) and BUTTS the processing-tray near edge
         # (X=PROC_TRAY_X_L) — it cannot pass under the tray. The legs bolt into it (WF4b); it self-taps into
-        # the sill + cross-members (WF4a — container-dependent winged TEKs, drawn on the floor-anchor 2D sheet).
+        # a floor cross-member assumed under its door side (WF4a, FLOOR_PLATE_MEMBER_X).
         # ... and runs on to the far wall so the pivot post's floor plate bolts into it too.
         _y0, _y1 = k.LEFT_SUBPLATE_YD0, k.LEFT_SUBPLATE_YD1
         parts.append(ruby_box("Left floor-anchor sub-plate", 0, _y0, 0, k.PROC_TRAY_X_L, _y1 - _y0, pt, color=C_STEEL))
+        ply = k.CONTAINER_FLOOR_PLY_T
+        parts += [ruby_bolt("Left floor-anchor sub-plate screw", k.FLOOR_PLATE_MEMBER_X, y, -ply, ply + pt, radius=3, axis="z", color=C_BOLT,
+                            head="far", nut=None, spec="90822A536") for y in k.LEFT_SUBPLATE_SCREW_YDS]
     if part == "plate":
         return parts
     for i, y in enumerate(LC_YDS, 1):
@@ -495,6 +507,7 @@ def left_floor_cantilevers(part="all"):
         parts.append(ruby_box(f"Left cantilever {i} post (2x2x0.120 SHS)",
                               LC_LEGX - LC_POST / 2, y - LC_POST / 2, pt + foot_t,   # on the foot, on the sub-plate — post cut shorter by pt
                               LC_POST, LC_POST, az1 - (pt + foot_t), color=C_STEEL))
+        parts.append(_floor_leg_rib(f"Left cantilever {i} rib", LC_LEGX - LC_POST / 2, y, pt + foot_t))
         parts.append(ruby_box(f"Left cantilever {i} arm (to X{int(reach)})", arm_x0,
                               y - aw / 2, az0, reach - arm_x0, aw, az1 - az0, color=C_STEEL))
         # WF4b — foot → sub-plate tapped-boss bolts (M12), in the INBOARD outrigger clear of the post.
@@ -510,7 +523,7 @@ def left_floor_cantilevers(part="all"):
 
 def left_support():
     """The LEFT walkway is a removable lift-out, carried by a row of FLOOR-LEG
-    CANTILEVER brackets (see left_floor_cantilevers) — bolted to bare floor outside the
+    CANTILEVER brackets (see left_floor_cantilevers) — bolted to the floor plate outside the
     tray, arms reaching in over the floor-level spray bar to the grate inner edge (and
     extended to X=880 on the drum-exit punch-out). Replaces the former edge-beam-on-
     wall-seats: the +50 walkway raise lifted the grate clear of the spray bar, so a

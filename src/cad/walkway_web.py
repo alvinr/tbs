@@ -81,7 +81,7 @@ def type_labels(m):
     X, seat = TY.X, D.GZ
     say = lambda x, z, text, lead: m.label((X[x], 0, z), text, lead, "Cantilever Types")                # noqa: E731
     std, wide = int(t.LEFT_WK_CANT_STD_REACH), int(t.LEFT_WK_CANT_WIDE_REACH)
-    say("short", seat, f"FLOOR-LEG CANTILEVER — standard reach\n2x2 post on bare floor + 2x1 arm to the\ngrate inner edge (X={std})", (-200, -300, 800))
+    say("short", seat, f"FLOOR-LEG CANTILEVER — standard reach\n2x2 post on the floor plate + 2x1 arm to the\ngrate inner edge (X={std})", (-200, -300, 800))
     say("long", seat, f"FLOOR-LEG CANTILEVER — extended reach\n{len(D.TAB_LEGS)} of the {len(t.LEFT_WK_CANT_LEG_YDS)} brackets reach to X={wide} on a\n4x1 arm (drum-exit punch-out; IBC/OSHA SF 1.99)", (-200, -300, 800))
     say("std", t.WALKWAY_BRACKET_H, "STANDARD CANTILEVER\n8mm plate / 200 leg / 2x1 tube arm\n3x M12 (triangular)", (0, -300, 720))
     say("wide", t.WALKWAY_WIDE_BRACKET_H, "WIDENED CANTILEVER (EP / battery zone)\n10mm plate / 200 leg / 3x1 tube arm\n4x M12 (rectangular)", (200, -300, 850))

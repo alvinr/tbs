@@ -2,6 +2,8 @@
 # © 2026 Alvin Richards
 """container_sheets_c.py — the floor-anchor standard: where the two sub-plates and their feet stand over the container's cross-members,
 and the three fastenings of the anchor stack in section."""
+import math
+
 import container_def as C
 import container_draw as M
 import ibc_def as I
@@ -9,12 +11,13 @@ import panel_def as PD
 import part as P
 import tbs_constants as t
 import walkway_left_def as WL
+from walkway_load import foot_check
 from container_draw import L, W, WHITE
 from tbs_constants import C_DIM
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
 BLUE, ORANGE, GREEN = "#1F6FB2", "#C8541E", "#2E8B4A"                        # the three systems standing on the plates
-PLATE, BAND, ON, GAP = "#A4AEB8", "#8496A4", "#1A7D32", "#C21D1D"
+PLATE, BAND, ASSUMED, ON, GAP = "#A4AEB8", "#8496A4", "#C9A227", "#1A7D32", "#C21D1D"
 
 
 def floor_parts():
@@ -37,9 +40,9 @@ def floor_parts():
         elif p.key in ("sub", "sub-left", "ctx-plate"):
             p.color = PLATE
     js = [j for j in ji + jl + jp if j.name.startswith(("Foot bolt", "Pivot floor bolt"))]
-    screws = C.anchors()
+    screws, own = C.anchors(), [j for j in jl if j.name.startswith("Sub-plate")]
     P.build([p for p in keep if p.key in ("sub", "ply") or p.key.startswith("member")], screws)
-    return keep, js + screws
+    return keep, js + screws + own
 
 
 def feet(js):
@@ -53,6 +56,14 @@ def bands(v, x0=0, x1=L):
             a, b = max(m - C.MEMBER_W / 2, 0), min(m + C.MEMBER_W / 2, L)
             v.rect(a, 0, b - a, W, fc=BAND, ec="none", alpha=0.42, zorder=3)
             v.line([m, m], [0, W], color=BAND, lw=0.6, ls=(0, (2, 3)), zorder=3.4)
+
+
+def door_member(v, r=0):
+    """The cross-member assumed under the walkway plate, with the plate's screws in it."""
+    x, w = t.FLOOR_PLATE_MEMBER_X, C.MEMBER_W
+    v.rect(x - w / 2, 0, w, W, fc=ASSUMED, ec="none", alpha=0.5, zorder=3)
+    for yd in t.LEFT_SUBPLATE_SCREW_YDS if r else ():
+        v.circle(x, yd, r, fill=True, fc=ON, ec="white", lw=0.5, zorder=12)
 
 
 def footprints(v):
@@ -78,6 +89,7 @@ def anchor_map():
     v.see(only=FLAT, lw=0.5, fasteners=False)
     v.rect(0, 0, L, W, fc="none", lw=1.4, zorder=6)
     bands(v)
+    door_member(v)
     footprints(v)
     v.text(2700, 1100, "(no floor anchors in the central ~4.3 m)", fs=7.4, color="#555555", **WHITE)
     v.text(0, W + 70, "DOOR-END SILL", fs=6.2, color=C_DIM, ha="left")
@@ -96,7 +108,7 @@ def anchor_map():
     v.dv(x + 850 * k + 5, I.YN, I.YF, f"{fmt_num(I.YF - I.YN)}mm", ref=I.SUB_X1, right=True)
     # legend
     gx, gy = 194, 262
-    row = [(BAND, "nominal cross-member band"), ("dot" + ON, "anchor ON a member"), ("dot" + GAP, "anchor in a GAP (vs nominal grid)"), (PLATE, "sub-plate footprint (dashed edge)"), (BLUE, "IBC feet"), (ORANGE, "walkway legs"), (GREEN, "pivot")]
+    row = [(BAND, "nominal cross-member band"), (ASSUMED, "member assumed under the walkway plate"), ("dot" + ON, "anchor ON a member"), ("dot" + GAP, "anchor in a GAP (vs nominal grid)"), (PLATE, "sub-plate footprint (dashed edge)"), (BLUE, "IBC feet"), (ORANGE, "walkway legs"), (GREEN, "pivot")]
     for i, (c, name) in enumerate(row):
         yy = gy - i * 6.6
         if c.startswith("dot"):
@@ -110,8 +122,10 @@ def anchor_map():
     v.see(only=FLAT, lw=0.6, fasteners=False)
     v.rect(0, 0, 590, W, fc="none", lw=1.2, zorder=6)
     bands(v, 0, 590)
+    door_member(v, 8)
     footprints(v)
     dots(v, js, 11)
+    v.lead(t.FLOOR_PLATE_MEMBER_X, 1420, 440, y + (1420 + 40) * k, f"CROSS-MEMBER, ASSUMED at X{t.FLOOR_PLATE_MEMBER_X}:\n{len(t.LEFT_SUBPLATE_SCREW_YDS)} plate screws (WF4a)")
     s.title(x - 14, y + 207, "DOOR-END CLUSTER — walkway plate (sill → tray edge) under 5 legs + pivot (1:12)", fs=7.4, ha="left")
     ly = lambda q: y + (q + 40) * k
     v.lead(t.PIVOT_X + 70, t.PIVOT_YD, 440, ly(2290), f"Pivot floor plate {fmt_num(t.PIVOT_PLATE_W)} × {fmt_num(t.PIVOT_PLATE_D)}mm")
@@ -156,6 +170,7 @@ def anchor_map():
              "The feet/legs + tapped-boss pattern do NOT change — only the plate adapts to the box."],
             ["ON THE ACQUIRED CONTAINER, finalize:",
              "  1. plate length/width (span 3+ members; a ≥1,000mm plate always crosses ≥1 member)",
-             "  2. TEK clearance-hole positions (drill to the surveyed member flanges + the door sill)",
-             "  3. TEK count (2-3 per member crossed)"])
+             "  2. TEK clearance-hole positions (drill to the surveyed member flanges)",
+             "  3. TEK count (2-3 per member crossed)",
+             f"  4. the walkway plate: a member must lie under its door side, no further than X{math.floor(foot_check()['far'])} from the door end; if none does, hold it to the door sill (Walkway report §5.2)"])
     return s

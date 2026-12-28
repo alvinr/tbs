@@ -14,4 +14,4 @@ def build():
     return _drilled(P, J)
 
 
-SWAP = {"old": r"Left (cantilever \d|floor-anchor sub-plate)", "anchor": ("Left floor-anchor sub-plate", "sub-left"), "like": {"lc": "Left cantilever", "Foot bolt": "Left cantilever"}}
+SWAP = {"old": r"Left (cantilever \d|floor-anchor sub-plate)", "anchor": ("Left floor-anchor sub-plate", "sub-left"), "like": {"lc": "Left cantilever", "Foot bolt": "Left cantilever", "Sub-plate screw": "Left floor-anchor"}}

@@ -6,7 +6,7 @@ import tbs_constants as t
 import walkway_def as D
 import walkway_notes as N
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
-from walkway_base import GREEN, RED, WELD_C, WW, Sheet, about, arrow, container_floor, grate, grate_cut, spray_beam, subset, teks, tray
+from walkway_base import GREEN, RED, WELD_C, WW, Sheet, about, arrow, container_floor, floor_beam, grate, grate_cut, spray_beam, subset, tray
 from walkway_load import crank_pieces
 
 FRAME, PLATE = "#4A5058", "#4F6072"
@@ -106,7 +106,7 @@ LEG_YD = t.LEFT_WK_CANT_LEG_YDS
 def sheet4():
     yd = N.SEC4
     P, J = subset("deck-left", "deck-near-lift", "lc1", "sub-left", "cn1", P=(q := D.build())[0], J=q[1])
-    P += tray() + spray_beam(yd) + [container_floor(-60, 1070, yd, [j.at[:2] for j in J if j.name.startswith("Foot")])]
+    P += tray() + spray_beam(yd) + [container_floor(-60, 1070, yd, [j.at[:2] for j in J if j.name.startswith("Foot")]), floor_beam(yd)]
     s = Sheet(4, "Detail B — left walkway butt joint and panel clearance", f"1:2.25 · SECTION AT Yd{fmt_num(yd)}, VIEW ALONG Yd (NEAR → FAR)", P, J)
     k, x0, y0 = 1 / 2.25, 38, 190
     v = s.view(x0, y0, 1045 * k, 330 * k, k, -40, -42, look="far")
@@ -119,7 +119,6 @@ def sheet4():
     v.cut(yd, skip=["deck", "cl-"], pull=40)
     grate_cut(v, t.WALKWAY_LEFT_X, tip, color=D.LIFT)
     grate_cut(v, tip, t.WALKWAY_NEAR_LIFTOUT_X_R, base=tip, color=D.LIFT)
-    teks(v, 0, t.PROC_TRAY_X_L)
     v.line([tip, tip], [-22, top + 30], lw=2, ls=(0, (5, 3)), zorder=14)
     v.line([tip - 60, tip], [gz, gz], color=WELD_C, lw=3, zorder=14)
     v.line([reach, reach], [0, gap], color=SWEEP, lw=0.7, ls=":", zorder=3)
@@ -138,7 +137,7 @@ def sheet4():
     v.lead(860, spray_mid(yd), X(880), y0 + 142 * k, "SPRAY BAR BEAM, parked under\nthe section (it runs along X)", relpos=(0, 0.3), **b)
     v.lead(t.WALKWAY_BRACKET_XS[0] - t.WALKWAY_BRACKET_ARM_W / 2 + 1, gz - 14, X(640), y0 + 142 * k, "WALL BRACKET ARM (Sheet 2)", relpos=(1, 0.3), **b)
     v.lead(700, 20, X(690), y0 - 12, f"RAISED PAN on tapered support strips — floor Z{fmt_num(round(t.tray_floor_z(0, yd), 1))} here\n(Z{fmt_num(t.PROC_TRAY_FLOOR_Z_LOW)} at the near rim, 1:200 up to the far rim)", relpos=(0.1, 1), va="top", **b)
-    v.lead(20, 8, X(-20), y0 - 12, "FLOOR-ANCHOR SUB-PLATE: from the door SILL (left)\nto BUTT the TRAY (right); self-tapping screws WF4a", relpos=(0.1, 1), va="top", **b)
+    v.lead(20, 8, X(-20), y0 - 12, "FLOOR-ANCHOR SUB-PLATE, door SILL (left) to TRAY (right),\nscrewed to an ASSUMED cross-member (WF4a, Sheet 6)", relpos=(0.1, 1), va="top", **b)
     v.dv(X(1044), 0, gz, f"{fmt_mm(gz)} LEDGE", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)
     v.dv(X(1020), 0, top, f"{fmt_mm(top)} DECK", ref=t.WALKWAY_NEAR_LIFTOUT_X_R)
     s.notes(N.w4())
@@ -168,10 +167,14 @@ def sheet5():
     c = dict(fs=6.6, **BOX)
     v.lead(480, std - 25, X(520), Z(std + 70), f"LEFT WALKWAY GRATE\n({fmt_mm(t.WALKWAY_W)}, removable lift-out)", color="#206020", relpos=(0.3, 0), **c)
     v.lead(tyl + 20, wide - 70, X(tyl - 60), Z(wide - 60), f"DRUM-EXIT PUNCH-OUT {t.WALKWAY_LEFT_WIDE_W}×{fmt_mm(tyr - tyl)}\n(lift-out landing at the light-lock exit)", color="#206020", relpos=(0, 0.5), **c)
-    v.lead(LEG_YD[0] - 25, legx + 8, X(175), Z(150), f"FLOOR-LEG CANTILEVER\nBRACKET (x5) — 2×2 post\non bare floor + 2×1 arm\nto X{fmt_num(std)}", color="#A06010", relpos=(0, 0.8), **c)
+    v.lead(LEG_YD[0] - 25, legx + 8, X(175), Z(150), f"FLOOR-LEG CANTILEVER\nBRACKET (x5): 2×2 post,\n2×1 arm to X{fmt_num(std)}", color="#A06010", relpos=(0, 0.8), **c)
     v.lead(1180 - t.LEFT_WK_CANT_ARM_W_WIDE / 2, 330, X(1080), Z(190), f"{fmt_in(t.LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(t.WALKWAY_BRACKET_ARM_H)[:-2]} arm (punch-out)\nSF {N.ARM_SF['leg_wide']:.2f}", color="#A06010", relpos=(0, 0.8), **c)
     v.lead(1985, lwx, X(2020), Z(190), f"TRAY RIM (X{fmt_num(lwx)})\ntray + spray bar STAY\nat floor level", color="#4F6652", relpos=(0, 0.8), **c)
-    v.lead(1760, 60, X(1760), Z(60) + 6, "FLOOR-ANCHOR SUB-PLATE", **c)
+    mx, mw = t.FLOOR_PLATE_MEMBER_X, t.CONTAINER_MEMBER_W
+    for q in (mx - mw / 2, mx + mw / 2):
+        v.line([0, t.C_WID], [q, q], color="#5A6A76", lw=0.8, ls=(0, (6, 3)), zorder=9)
+    v.lead(1760, 130, X(1760), Z(160), "FLOOR-ANCHOR SUB-PLATE", **c)
+    v.lead(1960, mx - mw / 2, X(1990), Z(30), "FLOOR CROSS-MEMBER, ASSUMED (dashed, under the ply)", color="#5A6A76", relpos=(0, 0.5), **c)
     stops = [0, *LEG_YD, t.C_WID]
     for a, b in zip(stops, stops[1:]):
         v.dh(a, b, y0 - 7, fmt_mm(round(b - a)), above=False, ref=0)
@@ -190,7 +193,7 @@ def sheet6():
     P, J = subset("deck-left", "lc5", "sub-left", P=(q := D.build())[0], J=q[1])
     std, legx, gz, top, az = t.LEFT_WK_CANT_STD_REACH, t.LEFT_WK_CANT_LEG_X, D.GZ, D.TOP, D.AZ
     XW = std + 110
-    P += tray() + spray_beam(yd) + [container_floor(0, XW, yd, [j.at[:2] for j in J if j.name.startswith("Foot")])]
+    P += tray() + spray_beam(yd) + [container_floor(0, XW, yd, [j.at[:2] for j in J if j.name.startswith("Foot")]), floor_beam(yd)]
     s = Sheet(6, "Detail D — left floor-leg cantilever bracket (foot plate: Sheet 11)", "1:1.4 · SECTION LOOKING ALONG Yd", P, J)
     k, x0, y0 = 1 / 1.4, 32, 165
     v = s.view(x0, y0, XW * k, 235 * k, k, 0, -46, look="far")
@@ -201,7 +204,6 @@ def sheet6():
     v.see(["cl-"], fasteners=False, faint=True)
     v.cut(yd, skip=["deck", "cl-"], pull=40)
     grate_cut(v, t.WALKWAY_LEFT_X, std, color=D.LIFT)
-    teks(v, 0, t.PROC_TRAY_X_L)
     foot, fx0, fl = D.FOOT_TOP, D.FX0, D.FOOT_L
     c = dict(fs=6.6, **BOX)
     v.lead(legx - 26, 70, X(18), Z(158), f"2×2×0.120in STEEL SHS POST\n(on the foot plate, outside tray)\nWW7 post→foot · {WW['WW7'].replace(', ', ',\n')}", relpos=(0.8, 0), **c)
@@ -215,11 +217,14 @@ def sheet6():
     v.dv(X(std + 12), t.spray_beam_top_z(0, yd), az, "", ref=std - 5, color=GREEN)
     v.text(std + 20, az + 5, f"SPRAY-BAR CLEARANCE {fmt_mm(N.SOFFIT_BEAM_LEG)} ABOVE\nTHE BAR (Yd{yd}, worst bracket)", fs=6.2, color=GREEN, bold=True, ha="left")
     v.lead(fx0 + t.LEFT_WK_CANT_FOOT_BOLT_DX[0], -t.FLOOR_RELIEF_DEPTH + 1, X(4), y0 - 6, f"WF4b M12×{t.FLOOR_BOLT_L} into the plate's tapped hole;\n{fmt_dia(t.FLOOR_RELIEF_D)} × {fmt_mm(t.FLOOR_RELIEF_DEPTH)} RELIEF in the ply under each", relpos=(0.6, 1), va="top", **c)
-    v.lead(197, -32, X(210), y0 - 6, "WF4a SELF-TAPPING SCREWS,\nsub-plate → sill + cross-members", relpos=(0.2, 1), va="top", **c)
+    beam = t.FLOOR_PLATE_MEMBER_X
+    v.lead(beam + 1, -46, X(104), y0 - 6, f"WF4a · #14×3½in SELF-DRILLING SCREWS (×{len(t.LEFT_SUBPLATE_SCREW_YDS)}, Sheet 5) into a floor\nCROSS-MEMBER, ASSUMED at X{beam}: its real place is set, and\nthe plate drilled, after the container is bought", relpos=(0, 0.8), va="top", **c)
+    v.dh(0, beam, y0 - 1, fmt_mm(beam), above=False, ref=0)
+    v.lead(D.LX - D.LP / 2 - 40, foot + 44, X(62), Z(100), f"RIB {fmt_in(D.RIB_T)}, {fmt_num(D.RIB_L)} × {fmt_mm(D.RIB_H)}\nWW12 · {WW['WW12']}", ha="right", relpos=(1, 0.5), **c)
     v.text(4, D.SUB_T + 7, "← CARGO-DOOR SILL", fs=5.8, ha="left", color=t.C_DIM)
     v.lead(t.PROC_TRAY_X_L, 4, X(330), y0 - 6, "SUB-PLATE BUTTS THE TRAY", relpos=(0, 0.8), va="top", **c)
-    v.dv(X(66), 0, gz, fmt_mm(gz), right=False, ref=(8, legx - 25))
-    v.dv(X(200), foot, gz, f"{fmt_mm(gz - foot)} POST", right=False, lbl_bg=True, ref=legx - 25)
+    v.dv(X(40), 0, gz, fmt_mm(gz), right=False, ref=(8, legx - 25))
+    v.dv(X(legx), foot, gz, f"{fmt_mm(gz - foot)} POST", right=False)
     v.dh(legx, std, Z(az - 14), f"{fmt_mm(std - legx)} reach (post CL)", ref=az)
     v.dh(fx0, fx0 + fl, y0 - 1, f"{fmt_mm(fl)} FOOT", above=False, ref=0, lbl_bg=True)
     s.notes(N.w6())

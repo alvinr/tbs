@@ -102,6 +102,9 @@ def sheet11():
     xs = [D.FX0 + q for q in t.LEFT_WK_CANT_FOOT_BOLT_DX]
     dy = t.LEFT_WK_CANT_FOOT_BOLT_DY
     cross_holes(v, [(a, leg + e * dy) for a in xs for e in (-1, 1)], D.HOLE / 2)
+    rx = D.LX - D.LP / 2
+    v.rect(rx - D.RIB_L, leg - D.RIB_T / 2, D.RIB_L, D.RIB_T, fc="none", ec="#555555", lw=0.9, ls=(0, (4, 3)), zorder=8)
+    v.text(rx - 27, leg, "RIB", fs=5.4, color="#555555")
     v.lead(xs[0] - 4, leg - dy - 5, 436, up + 10, f"WF4b · {t.LEFT_WK_CANT_FOOT_BOLT_N}× M12 TO SUB-PLATE", relpos=(0.2, 1), va="top", **c)
     v.dh(D.FX0, D.FX0 + fl, s_y - 17, fmt_mm(fl), above=False, ref=leg - fw / 2)
     v.dv(434 + 74, leg - fw / 2, leg + fw / 2, fmt_mm(fw), ref=D.FX0 + fl)
@@ -111,7 +114,7 @@ def sheet11():
     # gusset blanks, as they weld in: long leg on the plate, short leg on the arm
     std = 2 * len(D.STATIONS) - len(D.WIDE)
     blanks = (("STANDARD", 7, std, 2), ("WIDENED", wide_n, len(D.WIDE) - len(D.TRANS), 7), ("TRANSITION", trans_n, len(D.TRANS), 8))
-    s.title(100, low + 72, "GUSSET BLANKS — FLAT (cut from plate)")
+    s.title(100, low + 72, "GUSSET + RIB BLANKS — FLAT (cut from plate)")
     for i, (name, n, qty, sheet) in enumerate(blanks):
         key, gx = f"cn{n}-gusset", 30 + i * 50
         a, b = K.bounds(next(p for p in P if p.key == key).solid)
@@ -120,6 +123,14 @@ def sheet11():
         g.dv(gx - 4, a[2], b[2], fmt_mm(b[2] - a[2]), right=False, fs=6)
         g.dh(a[1], b[1], low + 18 + (b[2] + 2) * k + 4, fmt_mm(round(b[1] - a[1], 1)), fs=6)
         s.text(gx, low + 13, f"{name}\n{fmt_mm(b[0] - a[0])} plate · qty {qty}\nWW3 · {WW['WW3']}\n(both legs) — Sheet {sheet}", fs=6)
+    # the floor legs' rib, as it stands: post at its right
+    gx = 178
+    g = s.view(gx, low + 18, 50, 38, k, rx - D.RIB_L - 1, D.FOOT_TOP - 2, look="far")
+    g.see(["lc1-rib"], fasteners=False)
+    g.dv(gx + 50, D.FOOT_TOP, D.FOOT_TOP + D.RIB_H, fmt_mm(D.RIB_H), ref=rx, fs=6)
+    g.dv(gx - 4, D.FOOT_TOP, D.FOOT_TOP + D.RIB_TIP, fmt_mm(D.RIB_TIP), right=False, ref=rx - D.RIB_L, fs=6)
+    g.dh(rx - D.RIB_L, rx, low + 18 + (D.RIB_H + 2) * k + 4, fmt_mm(D.RIB_L), fs=6)
+    s.text(gx, low + 13, f"FLOOR-LEG RIB\n{fmt_mm(round(D.RIB_T, 1))} plate · qty {len(t.LEFT_WK_CANT_LEG_YDS)}\nWW12 · {WW['WW12']}\ncorner clipped {D.SNIPE} × {fmt_mm(D.SNIPE)}", fs=6)
     # wall cleat, in section
     zlo, zhi = D.CLEAT_Z
     T, shelf, bolt = D.CLEAT_T, t.RWK_ARM_BOT, t.WALKWAY_BRACKET_UPPER_BOLT_Z

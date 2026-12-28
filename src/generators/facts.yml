@@ -1197,6 +1197,11 @@ hp_pull_handle_yd_mm:
   owner: hinged-panel-report.md
   display: comma
 
+floor_plate_member_x_mm:
+  constant: FLOOR_PLATE_MEMBER_X
+  unit: mm
+  owner: build-checkpoints.md
+
 floor_relief_d_mm:
   constant: FLOOR_RELIEF_D
   unit: mm

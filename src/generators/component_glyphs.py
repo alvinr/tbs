@@ -11,9 +11,8 @@ diagram generator. All dimensions are drawing units (the caller sets the scale).
 
 import numpy as np
 import matplotlib.patches as mpatches
-from tbs_constants import C_OUT
+from tbs_constants import C_OUT, C_PV_POS
 
-C_MC4   = "#2D7A2D"
 C_AC    = "#A07820"
 C_NEMA  = "#FFF0CC"
 C_ESTOP = "#C42B1C"
@@ -22,8 +21,8 @@ C_RING  = "#F2C200"
 
 def draw_mc4_bulkhead(ax, cx, cy, r=8, positive=True, z=6):
     """Powerwerx MC4 panel-mount bulkhead — hex panel nut + round MC4 face + polarity."""
-    col  = C_MC4 if positive else "#606060"
-    face = "#C0E8C0" if positive else "#E4E4E4"
+    col  = C_PV_POS if positive else "#606060"
+    face = "#F0CFCF" if positive else "#E4E4E4"
     ang  = np.linspace(0, 2 * np.pi, 7) + np.pi / 6      # hex panel nut
     ax.add_patch(mpatches.Polygon(list(zip(cx + r * 1.35 * np.cos(ang),
                                             cy + r * 1.35 * np.sin(ang))),

@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Solar positive wires are drawn red** in the 3D definitions and on every electrical sheet; they were green, the color of the ground wires. The cable itself is black, marked at each end with red heat-shrink, as the parts list already says.
 - **Water system Sheets 1 to 4 and IBC stacking Sheets 4 and 6 corrected after review.** The schematic shows every hose, the true print size and an LDPE spray bar; the tote cap section shows elbow, barb and hose; the order of work covers the hoses. Taking out the tray's pickup strainer needs one clip undone: sheet, report and manual say so.
 - **Hinged panel: a 1/4in plate welded into each end of the pivot-edge stile (decision 138).** The bottom beam and the top rail no longer join that stile at an open end. By the published rule the foot goes from 0.89 to 1.77 with one stay carrying alone, and above 2 in every other case. $5, an estimate; the plates come from an offcut.
 - **Water system: a pressure gauge before filter F-01 (decision 128 c).** A 2in, 0 to 60 PSI gauge ($12.00) in a 1/2in tee ($1.40) on the riser, 1.65m above the floor, facing the walkway. The operating manual changes the sediment filter at 12 PSI, and closes BV-06 when water stands past the near walkway. Water System Sheet 1 names the hoses 5/8in.

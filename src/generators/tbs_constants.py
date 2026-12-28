@@ -4666,6 +4666,7 @@ C_PIPE_WASTE   = "#2B2B2B"   # Black circuit — waste water
 C_PIPE_FITTING = "#9AA0A8"   # neutral PVC fitting / port-stub grey
 C_CCT_C1 = "#D81B7A"   # Circuit C1 (corridor pumps) cable — magenta: no water color is pink, so pump power never reads as a pipe
 C_CCT_C2 = "#F06EAA"   # Circuit C2 (tray-drain P-04) — the light tint of C1
+C_PV_POS = "#8B1A1A"        # solar + wires and connectors: the same red as the battery + cables
 C_CCT_C_DK = "#9C1257" # darker magenta edge for Circuit C in 2D
 
 # ── Convenience summary (printed on import in debug mode) ────────────────────

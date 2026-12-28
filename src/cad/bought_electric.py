@@ -195,8 +195,8 @@ def solar_busbar():
 
 
 def bulkhead_half(length, sign="+"):
-    """One side of an MC4 bulkhead connector, green for + and gray for −. Origin: its center on the plate; y out from the plate."""
-    return [("", K.rod((0, 0, 0), Y, 8, length), "#2D7A2D" if sign == "+" else "#9AA0A6")]
+    """One side of an MC4 bulkhead connector, red for + and gray for −. Origin: its center on the plate; y out from the plate."""
+    return [("", K.rod((0, 0, 0), Y, 8, length), t.C_PV_POS if sign == "+" else "#9AA0A6")]
 
 
 def plug():

@@ -26,7 +26,7 @@ def classify(name):
     # A routed run (ruby_pipe_run names it 'src -> dst', space-flanked arrow) is ALWAYS a pipe — even when
     # its DESTINATION name mentions a panel/ply/wall (e.g. '... -> panel GFCI', '... -> pinhole wall').
     # This must come BEFORE the solid-skip keywords below, or those swallow the conductor (the bug that
-    # let the orange AC line cross the green PV feed unflagged).
+    # let the orange AC line cross the PV feed unflagged).
     if (" ->" in name or " →" in name) and _HARDWARE_WORD.search(n) \
             and not n.startswith(("circuit ", "cct ")) and "awg" not in n:
         return ("other", None)                # a fastener named for what it joins ('plate → spacer'), not a routed run

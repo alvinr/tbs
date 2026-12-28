@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
-from tbs_constants import MSW_DX, MSW_BOX_ZC, SOLAR_ARRAY_ISC_TXT, SOLAR_ARRAY_TXT, SOLAR_N
+from tbs_constants import C_PV_POS, MSW_DX, MSW_BOX_ZC, SOLAR_ARRAY_ISC_TXT, SOLAR_ARRAY_TXT, SOLAR_N
 from tbs_constants import (CONTAINER_CORRUGATION_DEPTH, PV_HOOD_HOLE, PV_HOOD_HOLE_UP, PV_HOOD_HOLE_YD, M5_PAN_HEAD_D, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_SCREW_TAP, OUTLET_STRAP_L, OUTLET_STRAP_W, OUTLET_W, PP_BLANK_FOAM_W, PP_BLANK_GAP, PP_BLANK_HOLE, PP_BLANK_T, PP_DUPLEX_COVER, PP_DUPLEX_COVER_D, PP_PV_BUS, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_MOUNT)
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_CAP_IN, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_NUT_H, PWR_HOOD_WASHER_T)
@@ -131,7 +131,7 @@ def draw_sheet1():
          "PV ARRAY DISCONNECT  (load-break)",
          "Blue Sea 6006  300A / 48V DC  |  array → MPPT, on the EP fascia (NEC 690.13)",
          fc=C_WARN, ts=8.3, ss=6.4)
-    varrow(ax, CX, 319.5, 312.5, col=C_SOLAR)
+    varrow(ax, CX, 319.5, 312.5, col=C_PV_POS)
     wlabel(ax, CX + 4.5, 316, "10 AWG PV  |  via power panel", size=6.8)
 
     # 3. Battery bank  y=8.4–9.5
@@ -916,11 +916,11 @@ def draw_sheet2():
             color=C_OUT, zorder=4)
     ax.annotate("", xy=(PP_DX + PP_DW / 2, PP_DY + PP_DH),
                 xytext=(SP_X2, SP_Y2+SP_H2),
-                arrowprops=dict(arrowstyle="-|>", color="#2D7A2D", lw=1.8,
+                arrowprops=dict(arrowstyle="-|>", color=C_PV_POS, lw=1.8,
                                 connectionstyle="arc3,rad=-0.15"), zorder=4)
     ax.text(SP_X2 - 100, (SP_Y2+SP_H2 + PP_DY)/2,
             "PV cable  10 AWG / MC4\nvia ext. power panel",
-            fontsize=7.0, color="#2D7A2D", ha="right", va="center")
+            fontsize=7.0, color=C_PV_POS, ha="right", va="center")
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     DIM_Y = OY - 300
@@ -1990,7 +1990,7 @@ def draw_sheet5():
     ax.add_patch(R((MPPT_XC - MPPT_COVER[0] / 2 + ox, mz - MPPT_COVER[1]), MPPT_COVER[0], MPPT_COVER[1], fc="#2A2A2E", ec=C_OUT, lw=0.8, zorder=4))
     ax.text(15 + MPPT_W / 2 + 50, mz + MPPT_H / 2, "MPPT\n100/50",   # off the C1 riser that crosses its face
             ha="center", va="center", fontsize=5.4, fontweight="bold", color="white", zorder=5)
-    ax.text(next(q[0] for q in em.wire_points("PV + in")[::-1] if q[2] > top5) + ox, top5 + 8, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
+    ax.text(next(q[0] for q in em.wire_points("PV + in")[::-1] if q[2] > top5) + ox, top5 + 8, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_PV_POS, fontweight="bold")
 
     # ── ceiling-circuit wall riser: out the IP65 box-top glands, back across the box top, up a 40×25 PVC trunk
     # ── Cable riser: on the wall (behind the MPPT, hidden) to the ceiling trunk ──
@@ -2090,7 +2090,6 @@ def draw_sheet6():
     panel-specific fills below are local."""
     C_BOX   = "#E8E0C8"      # panel face plate fill
     C_NEMA  = "#FFF0CC"       # NEMA inlet fill
-    C_MC4   = "#2D7A2D"       # MC4 connector color (solar green)
     C_AC    = "#A07820"       # AC shore power color
     C_INT   = "#F0FFF0"       # interior zone
 
@@ -2171,7 +2170,7 @@ def draw_sheet6():
         draw_mc4_bulkhead(ax_a, MC4_X + MC4_GAP / 2, cy, r=MC4_R, positive=False)
         ax_a.text((MC4_X + MC4_GAP / 2 + MC4_R + 8), (cy),
                   f"PV{i + 1}", ha="left", va="center",
-                  fontsize=7, color=C_MC4, fontweight="bold", **FONT, zorder=6)
+                  fontsize=7, color=C_PV_POS, fontweight="bold", **FONT, zorder=6)
 
     # NEMA 5-15 weatherproof inlet (male) — right side, shore-power feed in
     draw_nema_inlet(ax_a, NEMA_X, NEMA_Y, PP_INLET_COVER, PP_INLET_BODY[0], PP_INLET_SCREWS)
@@ -2213,7 +2212,7 @@ def draw_sheet6():
     leader(ax_a, (MC4_X), (PP_MC4_ZS[-1] + MC4_R + 5),
            -PAN_T - PAN_FL + 4, FLANGE_MID_Z,
            "SOLAR PV INPUTS (×3 PAIRS)\n3×200W array (parallel) → MPPT\nIP67 MC4 bulkheads",
-           fs=6.5, color=C_MC4, ha="left", arrow_style="-|>", font=FONT)
+           fs=6.5, color=C_PV_POS, ha="left", arrow_style="-|>", font=FONT)
 
     leader(ax_a, NEMA_X + PP_INLET_COVER[0] / 2, NEMA_Y,
            (PLATE_W + 40), (NEMA_Y + 10),
@@ -2335,15 +2334,15 @@ def draw_sheet6():
     mc4_dz = 11 * mm_v
     for k in (-1, 0, 1):
         scy = mc4_cy + k * mc4_dz
-        draw_rect(ax_b, face_x0 - conn_out * 0.5, scy - 3 * mm_v, conn_out * 0.5, 6 * mm_v, fc="#C0E8C0", color=C_MC4, lw=0.9, zorder=5)
-        draw_rect(ax_b, face_x1, scy - 2.5 * mm_v, conn_in, 5 * mm_v, fc="#C0E8C0", color=C_MC4, lw=0.7, zorder=4.5)
+        draw_rect(ax_b, face_x0 - conn_out * 0.5, scy - 3 * mm_v, conn_out * 0.5, 6 * mm_v, fc="#F0CFCF", color=C_PV_POS, lw=0.9, zorder=5)
+        draw_rect(ax_b, face_x1, scy - 2.5 * mm_v, conn_in, 5 * mm_v, fc="#F0CFCF", color=C_PV_POS, lw=0.7, zorder=4.5)
     bus_x = face_x1 + conn_in + 14                  # solar busbars: the 3 pairs land on them, one feed each out
     for k in (-1, 0, 1):
-        ax_b.plot([face_x1 + conn_in, bus_x], [mc4_cy + k * mc4_dz] * 2, color=C_MC4, lw=1.3, zorder=5)
+        ax_b.plot([face_x1 + conn_in, bus_x], [mc4_cy + k * mc4_dz] * 2, color=C_PV_POS, lw=1.3, zorder=5)
     draw_rect(ax_b, bus_x, mc4_cy - PV_BUS_BODY_L * mm_v / 4, 8, PV_BUS_BODY_L * mm_v / 2, fc="#F2F2EE", color=C_OUT, lw=0.9, zorder=6)
-    leader(ax_b, bus_x + 8, mc4_cy + 4, face_x1 + hood_d + 40, mc4_cy + 10, "SOLAR BUSBARS: Blue Sea 2314, one + and one −,\non the plate's inner face (drawn away from it)", fs=5.5, color=C_MC4, ha="left", font=FONT)
-    ax_b.plot([bus_x, bus_x, lab_x - 4], [mc4_cy, -36, -36], color=C_MC4, lw=1.8, zorder=5)
-    ax_b.text(lab_x, -36, "→ MPPT", color=C_MC4, fontsize=7, fontweight="bold", va="center", ha="left", **FONT, zorder=7)
+    leader(ax_b, bus_x + 8, mc4_cy + 4, face_x1 + hood_d + 40, mc4_cy + 10, "SOLAR BUSBARS: Blue Sea 2314, one + and one −,\non the plate's inner face (drawn away from it)", fs=5.5, color=C_PV_POS, ha="left", font=FONT)
+    ax_b.plot([bus_x, bus_x, lab_x - 4], [mc4_cy, -36, -36], color=C_PV_POS, lw=1.8, zorder=5)
+    ax_b.text(lab_x, -36, "→ MPPT", color=C_PV_POS, fontsize=7, fontweight="bold", va="center", ha="left", **FONT, zorder=7)
     C_SHORE, C_SHORE_BODY   = C_AC, "#EBD494"
     C_OUTLET, C_OUTLET_BODY = "#E8884A", "#F6C79E"
     inlet_cy, outlet_cy = q * 3.1, q * 2.1
@@ -2410,17 +2409,17 @@ def draw_sheet6():
 
     # Solar path (top row)
     sbox(ax_c, 5, row_top, 28, 9,
-         "SOLAR PANELS", SOLAR_ARRAY_TXT, fc="#E8F5E8", tc=C_MC4)
-    sarrow(ax_c, 33, row_top + 4.5, 45, col=C_MC4)
-    ax_c.text(39, row_top + 6.5, "MC4", fontsize=6, color=C_MC4,
+         "SOLAR PANELS", SOLAR_ARRAY_TXT, fc="#E8F5E8", tc=C_PV_POS)
+    sarrow(ax_c, 33, row_top + 4.5, 45, col=C_PV_POS)
+    ax_c.text(39, row_top + 6.5, "MC4", fontsize=6, color=C_PV_POS,
               ha="center", **FONT)
     ax_c.text(39, row_top + 9.6, "15A fuse / string · 3 strings to the wall", fontsize=4.6,
-              color=C_MC4, ha="center", va="bottom", **FONT)
+              color=C_PV_POS, ha="center", va="bottom", **FONT)
 
     sbox(ax_c, 45, row_top, 30, 9,
          "PENETRATION BOX", "MC4 bulkhead ×3", fc=C_ALUM)
-    sarrow(ax_c, 75, row_top + 4.5, 100, col=C_MC4)
-    ax_c.text(87.5, row_top + 6.5, "10 AWG PV", fontsize=6, color=C_MC4,
+    sarrow(ax_c, 75, row_top + 4.5, 100, col=C_PV_POS)
+    ax_c.text(87.5, row_top + 6.5, "10 AWG PV", fontsize=6, color=C_PV_POS,
               ha="center", **FONT)
 
     sbox(ax_c, 100, row_top, 32, 9,

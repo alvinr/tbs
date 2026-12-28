@@ -5,7 +5,7 @@ import math
 
 import electrical_ac as ac
 from electrical_routes import (VIA)
-from tbs_constants import (WALKWAY_BRACKET_H, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE, WALKWAY_BRACKET_T, WALKWAY_BRACKET_XS, WALKWAY_NEAR_WIDE_X_L,
+from tbs_constants import (C_PV_POS, WALKWAY_BRACKET_H, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE, WALKWAY_BRACKET_T, WALKWAY_BRACKET_XS, WALKWAY_NEAR_WIDE_X_L,
                            WALKWAY_NEAR_WIDE_X_R, WALKWAY_WIDE_BRACKET_H, WALKWAY_WIDE_BRACKET_T,
                            AC_CABLE, ANL_BLK_H, ANL_BLK_L, ANL_BLK_W, ANL_HOLE_P, ANL_STUD_PITCH, ANL_WIRE_YD, BA_D, BA_H_HI, BA_H_LO, BA_PACK_W, BA_SHELF_BACK, BA_SHELF_SIDE,
                            BA_STRAP_SLOTS, BA_STRAP_SLOT_H, BA_STRAP_Z, BA_TERM_INSET, BA_X, BUSBAR_DZ, BUSBAR_L, BUSBAR_NEG_DX, BUSBAR_NEG_STUDS, BUSBAR_POS_DX, BUSBAR_POS_SPACER,
@@ -367,7 +367,7 @@ def _ep_wires():
     sw = lambda x, z=EP_DISC_Z: (x, SW_TERM_YD, z)  # noqa: E731
     lug = lambda n, d: (CHG_FUSE_X0, EP_FACE_YD + ANL_WIRE_YD, CHG_FUSE_STUD_Z[n] + d * CHG_WIRE_DZ)  # noqa: E731
     inv = lambda n: (INV_FUSE_XC, INV_STUD_YD, INV_FUSE_STUD_Z[n])  # noqa: E731
-    w, e, green, gray = CCT_WIRE_R, CABLE_8AWG_R, "#2D7A2D", "#9AA0A6"
+    w, e, gray = CCT_WIRE_R, CABLE_8AWG_R, "#9AA0A6"
     chg_x, chg_y, chg_z = SHORE_CHG_X + SHORE_CHG_W / 2, EP_FACE_YD + SHORE_CHG_D / 2, SHORE_CHG_Z + SHORE_CHG_H
     out = _fan_supply_wires()
     for c in "DF":
@@ -403,8 +403,8 @@ def _ep_wires():
                        (EP_X + EP_ESTOP_DX, EP_CTRL_FACE_YD - ESTOP_BODY_D, EP_ESTOP_Z), ESTOP_LINE_R, "#586070"),
         "estop link": ("E-stop parallel link (interior -> exterior E-stop)", (EP_X + EP_ESTOP_DX + 16, EP_CTRL_FACE_YD - ESTOP_BODY_D, EP_ESTOP_Z),
                        (PWR_PANEL_X + PP_ESTOP_XY[0], PP_IN_Y, PWR_PANEL_Z + PP_ESTOP_XY[1]), ESTOP_LINE_R, "#586070"),
-        "PV + in": ("PV feed (+ solar busbar -> array disconnect, top)", pv_bus_end(0, 0), sw(PV_TERM_X[1]), PV_LINE_R, green),
-        "PV + out": ("PV feed (array disconnect -> MPPT)", sw(PV_TERM_X[0]), MPPT_TERM["PV+"], PV_LINE_R, green),
+        "PV + in": ("PV feed (+ solar busbar -> array disconnect, top)", pv_bus_end(0, 0), sw(PV_TERM_X[1]), PV_LINE_R, C_PV_POS),
+        "PV + out": ("PV feed (array disconnect -> MPPT)", sw(PV_TERM_X[0]), MPPT_TERM["PV+"], PV_LINE_R, C_PV_POS),
         "PV -": ("PV- feed (- solar busbar -> MPPT -)", pv_bus_end(1, 0), MPPT_TERM["PV-"], PV_LINE_R, gray),
         "120V": ("Cct E AC line (inlet box -> cooler outlet box)", ac.cable_end("inverter inlet"), ac.cable_end("cooler outlet"), AC_CABLE[0] / 2, "#E8884A"),
         "shore AC": ("Shore charger AC line (shore inlet box -> outlet box)", ac.cable_end("shore inlet"), ac.cable_end("charger outlet"), AC_CABLE[0] / 2, "#E8B04A"),

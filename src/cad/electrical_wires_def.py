@@ -17,7 +17,7 @@ from part import PLY, Part
 from route import Route, coil
 
 CLIP, OUT = "#55575e", (0, 1, 0)
-GRAY, GREEN = "#9AA0A6", "#2D7A2D"
+GRAY = "#9AA0A6"
 
 # What each of the board's cables is cut from (parts.py keys), and the bend it is laid with where that is not one outside diameter
 STOCK = {**dict.fromkeys(("main feed", "battery +", "contactor out"), "battery-cable-2-0-red"), "battery -": "battery-cable-2-0-black", "bond": "ground-wire-4awg",
@@ -94,13 +94,13 @@ def board_lugs():
 def solar():
     """The six cables from the array, the pigtails behind the power panel, and the lugs on the two solar busbars."""
     P, turn, ring = [], t.PV_CABLE_OD, t.RING8_D / 2
-    for pole, (sym, bx, color) in enumerate((("+", em._MC4P_X, GREEN), ("-", em._MC4M_X, GRAY))):
+    for pole, (sym, bx, color) in enumerate((("+", em._MC4P_X, t.C_PV_POS), ("-", em._MC4M_X, GRAY))):
         for i, vf in enumerate(em.MC4_PAIR_VF):
             z, screw = t.PWR_PANEL_Z + vf * t.PWR_PANEL_H, t.PV_PIGTAIL_SCREW[pole][i]
             out, (ex, ey, ez) = em.PP_IN_Y + em.MC4_STUB + t.PV_PLUG_L, em.pv_bus_end(pole, screw)
             deep, lane = out + turn, ex + turn
             P += cable(f"PV{sym} pigtail {i + 1} (MC4 -> {sym} busbar)", [(bx, out, z), (bx, deep, z), (lane, deep, ez), (lane, ey, ez), (ex, ey, ez)], em.PV_LINE_R, "pv-wire-10awg", color)
-            P += cable(f"PV cable {i + 1} ({sym}) (panel -> power panel)", em.solar_cable_points(i, sym), turn / 2, "pv-cable-10awg", GREEN if sym == "+" else "#1A1A1A", 4 * turn)
+            P += cable(f"PV cable {i + 1} ({sym}) (panel -> power panel)", em.solar_cable_points(i, sym), turn / 2, "pv-cable-10awg", t.C_PV_POS if sym == "+" else "#1A1A1A", 4 * turn)
         for tag, i in [(f"PV{k + 1}", n) for k, n in enumerate(t.PV_PIGTAIL_SCREW[pole])] + [("feed", 0)]:
             P += crimp(f"Lug: solar {sym} {tag}", lug(em.PV_LINE_R, ring, off=em.PV_LINE_R, start=ring, barrel=em.PV_LUG_REACH - ring, wall=0.2), em.pv_bus_screw(pole, i), (1, 0, 0), OUT)
     return P

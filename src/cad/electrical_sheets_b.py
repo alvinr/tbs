@@ -14,7 +14,7 @@ from matplotlib.patches import FancyBboxPatch
 from tbs_constants import C_DIM, C_OUT
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 
-GREEN, AMBER, ORANGE, RED, PURPLE = "#1F7A1F", "#8A6206", "#B4561A", "#C42B1C", "#5A38A0"
+AMBER, ORANGE, RED, PURPLE = "#8A6206", "#B4561A", "#C42B1C", "#5A38A0"
 FAR_Y = D.IN_Y + D.HOOD_D
 
 
@@ -54,7 +54,7 @@ def schematic(s, x, y):
     s.text(col[0] + 24, y + 74, "EXTERIOR", fs=7, color=C_DIM, bold=True, ha="center")
     s.text(col[2] + 100, y + 74, "CONTAINER INTERIOR", fs=7, color=C_DIM, bold=True, ha="center")
     blue = "#CBD8E6"
-    rows = (("SOLAR PANELS", t.SOLAR_ARRAY_TXT, "#DDF0DD", "MC4 bulkhead ×3", "MPPT CONTROLLER", "Victron 100/50", "#FBF2CC", GREEN, "MC4", "10 AWG PV", 1),
+    rows = (("SOLAR PANELS", t.SOLAR_ARRAY_TXT, "#DDF0DD", "MC4 bulkhead ×3", "MPPT CONTROLLER", "Victron 100/50", "#FBF2CC", t.C_PV_POS, "MC4", "10 AWG PV", 1),
             ("SHORE POWER", "120V AC grid", "#FBEFC8", "NEMA 5-15P inlet", "SHORE CHARGER", "Victron IP65 12/15", "#F3ECCB", AMBER, "GFCI, AC cord", "14/2 UF-B", 1),
             ("EVAP COOLER", "120V AC · 82W", "#FBDDC2", "120V AC WR outlet", "INVERTER + FUSE", "12→120V · Cct E 40A DC", "#FBF2CC", ORANGE, "AC cord", "14/2 UF-B", -1),
             ("EMERGENCY E-STOP", "McMaster 8382K265", "#F3D3D0", "E-stop button", "BATTERY CONTACTOR", "ML-RBS, in battery + feed", "#F3D3D0", PURPLE, "", "14/2 marine, 2A", 1))
@@ -69,7 +69,7 @@ def schematic(s, x, y):
         s.text((left[1] + wall[0]) / 2, yy + 9.4, t1, fs=5.6, color=c, ha="center")
         s.text((wall[1] + right[0]) / 2, yy + 9.4, t2, fs=5.6, color=c, ha="center")
         got.append(right)
-    s.text(col[0] + 71, y + 70, "15A fuse per string · 3 strings to the wall", fs=5.6, color=GREEN, ha="center")
+    s.text(col[0] + 71, y + 70, "15A fuse per string · 3 strings to the wall", fs=5.6, color=t.C_PV_POS, ha="center")
     bat = box(s, col[3], y + 51, 58, 16, "BATTERY 1×100Ah", "standard · 2nd pack: plug-in", "#E0E4F5")
     foot = y + 51
     wire(s, (got[0][1], got[0][2]), (bat[0], got[0][2]), color="#2060A0")
@@ -140,11 +140,11 @@ def sheet6():
             v.line([px + q - 3, px + q + 3], [pz + zf] * 2, color=c, lw=1.6, zorder=30)
         v.line([px + t.PP_MC4_XS[0]] * 2, [pz + zf - 3, pz + zf + 3], color="white", lw=1.6, zorder=30)
     for i, zf in enumerate(t.PP_MC4_ZS, 1):
-        v.text(px + t.PP_MC4_XS[1] + 24, pz + zf, f"PV{i}", color=GREEN, bold=True, bg=True)
+        v.text(px + t.PP_MC4_XS[1] + 24, pz + zf, f"PV{i}", color=t.C_PV_POS, bold=True, bg=True)
     ex, ez = px + t.PP_ESTOP_XY[0], pz + t.PP_ESTOP_XY[1]
     v.text(ex, ez - 24, "STOP", color=RED, bold=True, bg=True)
     L, R, T = x - 6, x + 232, y + 174
-    v.lead(px + t.PP_MC4_XS[0], pz + t.PP_MC4_ZS[-1] + 6, x + 20, T - 4, "SOLAR PV INPUTS (×3 PAIRS): 3×200W array (parallel) → MPPT, IP67 MC4 bulkheads", color=GREEN, bbox=S.td.LBL_BG)
+    v.lead(px + t.PP_MC4_XS[0], pz + t.PP_MC4_ZS[-1] + 6, x + 20, T - 4, "SOLAR PV INPUTS (×3 PAIRS): 3×200W array (parallel) → MPPT, IP67 MC4 bulkheads", color=t.C_PV_POS, bbox=S.td.LBL_BG)
     v.lead(ex + 12, ez - 8, R, y + 34, f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 8382K265 · 22mm mount ·\n{fmt_in(t.ESTOP_BTN_D)} button · OPENS BATTERY CONTACTOR", color=RED)
     v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD RODS (×4):\ncap nut on a sealing washer", color=C_DIM)
     ix, iy = t.PP_INLET
@@ -177,8 +177,8 @@ def sheet6():
     w.lead(FAR_Y - 0.7, mz - 60, r, y + 122, f"COVER HOOD {fmt_mm(D.HT)}, {fmt_mm(D.HOOD_D)} deep\n(back + top + sides;\nopen bottom)")
     w.lead(D.FACE_Y - 20, pz + iy + 20, l, y + 128, "shore inlet +\nits flip cover", ha="right", color=AMBER)
     w.lead(D.FACE_Y - t.PP_DUPLEX_COVER_D + 2, pz + t.PP_DUPLEX[1], l, y + 74, f"cooler outlet +\nin-use cover,\n{fmt_mm(round(t.PP_DUPLEX_COVER_D - t.PWR_PANEL_BOX_D))} past the wall", ha="right", color=AMBER)
-    w.lead(D.IN_Y + 14, pz + 140, r, y + 108, "PV− busbar → MPPT", color=GREEN)
-    w.lead(em.PV_FEED_YD + 3, em.MC4_FEED_Z, r, y + 44, "PV+ busbar → solar\nswitch → MPPT", color=GREEN)
+    w.lead(D.IN_Y + 14, pz + 140, r, y + 108, "PV− busbar → MPPT", color=C_DIM)
+    w.lead(em.PV_FEED_YD + 3, em.MC4_FEED_Z, r, y + 44, "PV+ busbar → solar\nswitch → MPPT", color=t.C_PV_POS)
     w.lead(D.IN_Y + 30, pz + t.PP_DUPLEX[1] + t.AC_BOX[1] / 2 + 4, r, y + 92, "E-stop contact body\n(beyond)", color=RED)
     w.lead(D.IN_Y + 72, mz - D.STUD_IN, r, y + 138, "M6 hood rod, bolted through\nthe plate and the hood's back,\nwasher + nyloc nut at each", color=C_DIM)
     w.lead(D.IN_Y + 50, pz + t.PP_DUPLEX[1], r, y + 72, "one-gang box behind each\n120V device; the plate\ncloses it", color=C_DIM)

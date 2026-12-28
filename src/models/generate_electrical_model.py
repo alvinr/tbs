@@ -53,7 +53,7 @@ from tbs_constants import (EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, FAN_CONV_D,
                            FAN_CONV_Z, FAN_HOLD_AT, FAN_HOLD_BASE, FAN_HOLD_COVER_H, FAN_HOLD_COVER_L, FAN_HOLD_L, FAN_HOLD_W, FAN_SW_AT, FAN_SW_DX, FAN_SW_PLATE_H,
                            FAN_SW_PLATE_T, FAN_SW_PLATE_W, FAN_XM_CUT_X, FAN_XM_H, FAN_XM_Z0, TOGGLE_BODY_D, TOGGLE_BODY_H, TOGGLE_BODY_W, TOGGLE_BUSH_D, TOGGLE_BUSH_L,
                            TOGGLE_D, TOGGLE_L)
-from tbs_constants import BV05_Z, SWITCH_LOOP_CABLE_OD, EQPANEL_T, SAFE_XS
+from tbs_constants import C_PV_POS, BV05_Z, SWITCH_LOOP_CABLE_OD, EQPANEL_T, SAFE_XS
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import CABLE_2_0_BEND, IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D
 from tbs_constants import CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1, CEIL_TRUNK_SCREW_Z, TOP_RAIL_Z0, TOP_RAIL_NEAR_YD0, CONTAINER_TOP_RAIL
@@ -561,7 +561,7 @@ def power_core(external_links=True, links_only=False):
     # E-stop trip wiring: two push-to-make contacts side by side. One core brings 12V from the 5045's 2A fuse to the interior button, the other
     # takes it back to the contactor's OPEN wire when the button is pressed; the link puts the exterior button across the same two terminals.
     ext_links += [ep_run("estop trip"), ep_run("estop link"), ep_cable_clips("estop trip", "estop link")]
-    # ext_links = the two circuits OUT to the external panel (green PV + grey E-stop). links_only returns
+    # ext_links = the two circuits OUT to the external panel (red PV + grey E-stop). links_only returns
     # JUST them (the overview's separate "EP Ext Wiring" component); external_links=False omits them
     # entirely (the water model); external_links=True folds them back inline (legacy default).
     if links_only:
@@ -751,7 +751,7 @@ def pv_inner_terminals():
     (the electrical Power Core scene), not only with the exterior panel."""
     p = []
     white, plug, turn = "#F2F2EE", "#2A2A2A", PV_CABLE_OD
-    for pole, (sym, bx, col) in enumerate((("+", _MC4P_X, "#2D7A2D"), ("-", _MC4M_X, "#9AA0A6"))):
+    for pole, (sym, bx, col) in enumerate((("+", _MC4P_X, C_PV_POS), ("-", _MC4M_X, "#9AA0A6"))):
         cx, cz = PV_BUS_C[pole]
         x0, lip = cx - PV_BUS_W / 2, PV_BUS_TERM - 3
         mounts = [(cx, cz + d * PV_BUS_MOUNT / 2, PV_BUS_BOLT_HOLE / 2) for d in (-1, 1)]
@@ -830,11 +830,11 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     def px(uf): return PWR_PANEL_X + uf * PWR_PANEL_W
     def pz(vf): return PWR_PANEL_Z + vf * PWR_PANEL_H
 
-    # MC4 PV bulkheads — 3 pairs (+ green, − gray), bare (no cover): the EXTERIOR stubs mate the array;
+    # MC4 PV bulkheads — 3 pairs (+ red, − gray), bare (no cover): the EXTERIOR stubs mate the array;
     # the interior stubs + pigtails + collector buses are pv_inner_terminals().
     for i, vf in enumerate(MC4_PAIR_VF):
         p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+)", _MC4P_X, face_y - MC4_STUB_OUT, pz(vf),
-                                  8, MC4_STUB_OUT, color="#2D7A2D", axis="y"))
+                                  8, MC4_STUB_OUT, color=C_PV_POS, axis="y"))
         p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-)", _MC4M_X, face_y - MC4_STUB_OUT, pz(vf),
                                   8, MC4_STUB_OUT, color="#9AA0A6", axis="y"))
     if include_inner:
@@ -1062,7 +1062,7 @@ def solar_array():
     for x in (SOLAR_ARRAY_X, SOLAR_ARRAY_X + span - 40):
         p.append(draw.ruby_box("Tilt Frame back leg", x, SOLAR_ARRAY_YD - 20, SOLAR_ARRAY_Z,
                           40, 40, top_z - SOLAR_ARRAY_Z, color=draw.C_STEEL))
-    for sym, col in (("+", "#2D7A2D"), ("-", "#1A1A1A")):
+    for sym, col in (("+", C_PV_POS), ("-", "#1A1A1A")):
         for i in range(SOLAR_N):
             pts = solar_cable_points(i, sym)
             p.append(draw.ruby_pipe_run(f"PV cable {i + 1} ({sym}) (panel -> power panel)", pts, PV_CABLE_OD / 2, color=col, min_bend=4 * PV_CABLE_OD, elbow_r=4 * PV_CABLE_OD))

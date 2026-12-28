@@ -211,7 +211,7 @@ def sheet5():
         (D.X1 - 5, 1400, "side lip, 18mm", PLYC),
         (2090, 1355, f"IP65 enclosure (DC\nterminals) {t.IP65_ENCL_W}×{fmt_num(t.IP65_ENCL_H)}×{fmt_mm(t.IP65_ENCL_D)}\nstainless", GREY),
         (em.wire_points("inverter ground")[-2][0], 1290, "inverter ground,\n10 AWG green", LUG),
-        (em.PV_DROP_X, 1220, "PV+ in, 10 AWG", LUG),
+        (em.PV_DROP_X, 1220, "PV+ in, 10 AWG", em.C_PV_POS),
         (em.BUS_AT["+"][0], 1225, "+ / − busbars (2301 /\n2303), upright (Detail 1)", RED),
         (D.X1 - 30, 1130, "fascia, 18mm", PLYC)], ha="right", fs=6)
     WS.column(d, x2 + 206, [

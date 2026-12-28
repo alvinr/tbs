@@ -439,7 +439,7 @@ def electrical():
 
 
 def ep_external_wiring():
-    """The two EP circuits that run OUT to the external panel — green PV feed (-> array/MPPT) and
+    """The two EP circuits that run OUT to the external panel — red PV feed (-> array/MPPT) and
     grey E-stop link (interior -> exterior). A SEPARATE component on the 'EP Ext Wiring' tag so the
     Ventilation scene can hide them and show only the evap-cooler (Cct E) circuit at the panel."""
     import generate_electrical_model as em

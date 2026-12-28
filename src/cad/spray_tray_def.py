@@ -69,11 +69,11 @@ def panel(k):
     """One formed panel: 0 left end, 1 middle, 2 right end. An end panel climbs onto the middle one at its lap."""
     a, b = t.PROC_TRAY_PANEL_X0[k], t.PROC_TRAY_PANEL_X0[k] + t.PROC_TRAY_PANEL_WS[k]
     g, ys = (YG, [YG, YB]) if k == 1 else (YE, [YE, YG, YB])
-    up, (s0, s1) = TS + BED, SEAMS[0] if k == 0 else SEAMS[1]
-    lift = {0: lambda x: up * min(1, max(0, (x - s0 + CLIMB) / CLIMB)), 1: lambda x: 0, 2: lambda x: up * min(1, max(0, (s1 + CLIMB - x) / CLIMB))}[k]
+    s0, s1 = SEAMS[0] if k == 0 else SEAMS[1]
+    rise = (lambda x: 0) if k == 1 else lambda x: lift(k // 2, x)
     xs = breaks(a, b, *(() if k == 1 else (s0 - CLIMB, s0) if k == 0 else (s1, s1 + CLIMB)))
     far = lambda x, y: rim_z(x, y) + 20
-    top = lambda f, dz=0: lambda x, y: f(x, y) + lift(x) + dz
+    top = lambda f, dz=0: lambda x, y: f(x, y) + rise(x) + dz
     outer = K.join(between(xs, [*ys, YF], top(floor, -TS), rim_z), between(xs, [YN, g], top(gutter, -TS), rim_z))
     inside = [a + TS if k == 0 else a, *xs[1:-1], b - TS if k == 2 else b]
     tools = [between(inside, [g - TS, *ys, YF - TS], top(floor), far), between(inside, [YN + TS, g - TS], top(gutter), far)]
@@ -84,6 +84,37 @@ def panel(k):
         tools += [K.box(s0, y, -5, s1 - s0, TS + 0.3, 120) for y in (YN - 0.01, YF - TS - 0.29)]
     body = K.cut(outer, *tools)
     return K.join(body, *(ear(a if k == 0 else b, 1 if k == 0 else -1, y, s) for y, s in ((YN, -1), (YF, 1)))) if k != 1 else body
+
+
+def lift(k, x):
+    """How far seam k's end panel stands above its own flat run at x: it climbs onto the lap."""
+    s0, s1 = SEAMS[k]
+    q = (x - s0 if k == 0 else s1 - x) + CLIMB
+    return (TS + BED) * min(1, max(0, q / CLIMB)) if q <= CLIMB + s1 - s0 else 0.0
+
+
+def water_path(k, back, on):
+    """The metal the gutter's water runs over at seam k → [(x, z)] from `back` mm before the lap to `on` mm past its edge, in the
+    direction of flow, with the bead's slope; and the level the water stands at there once the flow stops."""
+    (s0, s1), d = SEAMS[k], 1 if k == 0 else -1
+    lap, edge = (s0, s1) if k == 0 else (s1, s0)
+    n = int(2 * (back + s1 - s0))
+    xs = [lap - d * back + d * i * (back + s1 - s0) / n for i in range(n + 1)]
+    run = [(x, gutter(x, 0) + lift(k, x)) for x in xs] + [(edge + d * q, gutter(edge + d * q, 0) + (0.1 if q == BEAD else 0)) for q in (BEAD, BEAD + 0.5, on)]
+    level, top = [], -1e9
+    for x, z in reversed(run):
+        top = max(top, z)
+        level.append((x, top))
+    return run, level[::-1]
+
+
+def held(k):
+    """→ (depth mm, length mm, liters) of the water that stays behind seam k's lap."""
+    run, level = water_path(k, 1300, 60)
+    deep = [w - z for (_, z), (_, w) in zip(run, level)]
+    wet = [x for (x, _), q in zip(run, deep) if q > 0.01]
+    area = sum((a + b) / 2 * abs(p[0] - q[0]) for a, b, p, q in zip(deep, deep[1:], run, run[1:]))
+    return max(deep), (max(wet) - min(wet) if wet else 0), area * (t.PROC_TRAY_GUTTER_W_END - 2 * TS) / 1e6
 
 
 def ear(x, sx, y, sy):

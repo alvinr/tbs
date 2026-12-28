@@ -1464,7 +1464,7 @@ def draw_sheet5():
     ax_w.text(clx - 2, y_dim, "BEAM END (open,\nflush)", ha="right", va="center", fontsize=5, color=C_DIM, **FONT,
               zorder=20)
     y_m = wing_out + 14
-    tie1 = bx0 + spray_manifold_tie_xs()[0] - SPRAY_BEAM_X_L
+    tie1 = bx0 + spray_manifold_tie_xs()[1] - SPRAY_BEAM_X_L
     leader(ax_w, tie1, -BEAM_W / 2 - SPRAY_MANIFOLD_TIE_T, tie1 + 20, -BEAM_W / 2 - 34,
            f"NYLON TIE ×{SPRAY_MANIFOLD_TIES}\n@ {fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)} (SHEET 9)", fs=5, color=C_TIE,
            font=FONT, zorder=20)
@@ -2065,14 +2065,14 @@ def draw_sheet8():
     ax.add_patch(Rectangle((bx - sn["af"] / 2, z_r - T - TRAY_SEAM_WASHER_T - sn["h"]), sn["af"], sn["h"],
                  fc="#707078", ec=C_FRAME, lw=0.8, zorder=8))  # M6 nyloc
 
-    # Gutter water: runs toward the center pickup and steps DOWN off the lap edge
+    # Gutter water: runs toward the center pickup, over the lap and down off its edge
     zw = z_l + T + 18
     ax.plot([seam - 60, seam + LAP + 3], [zw, zw], color=C_BLUE, lw=1.6, zorder=9)
     ax.annotate("", xy=(seam + LAP + EXT / 2 - 5, z_r + 4), xytext=(seam + LAP + 3, zw),
                 arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.6, shrinkA=0), zorder=9)
     ax.text(seam - 60, zw + 3,
             f"GUTTER WATER → toward the center pickup (1:{round(1 / PROC_TRAY_GUTTER_SLOPE)}) — "
-            "steps DOWN off the lap edge (no dam)",
+            "over the lap, then down off its edge",
             ha="left", va="bottom", fontsize=6.5, color=C_BLUE, **FONT)
 
     # Labels
@@ -2152,7 +2152,7 @@ def draw_sheet9():
     PITCH = SPRAY_BAR_NOZZLE_PITCH          # 100 — nozzle pitch
     FIRST = SPRAY_NOZZLE_X_L - SPRAY_BEAM_TUBE_X_L   # first-nozzle offset from each tube end
     APEX  = SPRAY_MANIFOLD_END_IN_TUBE      # manifold fold apex from each tube end
-    TIES  = [t - SPRAY_BEAM_TUBE_X_L for t in spray_manifold_tie_xs()[:SPRAY_MANIFOLD_TIES_SIDE]]   # left-half tie stations
+    TIES  = [t - SPRAY_BEAM_TUBE_X_L for t in spray_manifold_tie_xs()[1:SPRAY_MANIFOLD_TIES_SIDE + 1]]   # left-half tie stations
     HALF  = SPAN / 2                        # centerline
     BW, BH, BT = SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T
     POLY  = SPRAY_BAR_POLY_OD               # 25 — manifold OD
@@ -2259,7 +2259,7 @@ def draw_sheet9():
     ax.plot([sx(FIRST + 2 * PITCH), sx(FIRST + 2 * PITCH)], pitch_wit, **WIT)
     draw_dim_h(ax, sx(FIRST + PITCH), sx(FIRST + 2 * PITCH), sz(bz_bot - 380),
                f"{fmt_mm(PITCH)}  (NOZZLE PITCH — TYP, {N} NOZZLES)", fs=6.3, font=FONT, above=False)
-    draw_dim_h(ax, sx(0), sx(TIES[0]), sz(bz_bot - 540), f"{fmt_mm(TIES[0])}  (1ST TIE)", fs=6.3, font=FONT, above=False)
+    draw_dim_h(ax, sx(0), sx(TIES[0]), sz(bz_bot - 540), f"{fmt_mm(TIES[0])}  (1ST PITCH TIE)", fs=6.3, font=FONT, above=False)
     ax.plot([sx(TIES[1]), sx(TIES[1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 660)], **WIT)
     draw_dim_h(ax, sx(TIES[0]), sx(TIES[1]), sz(bz_bot - 640),
                f"{fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {SPRAY_MANIFOLD_TIES} TIES, MID-GAP BETWEEN NOZZLES)", fs=6.3, font=FONT, above=False)
@@ -2791,7 +2791,7 @@ def draw_sheet11():
            f"GUTTER FLOOR falls 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} from each end to the well "
            f"(Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)} at the pickup)", fs=5.2, color=C_BLUE, font=FONT)
     leader(axc, (s1a + s1b) / 2, zc(gz(s1a) + T), s1a - 0.03 * W, zc(-5),
-           "SEAM 1 lap + gutter bolt — water steps DOWN off the end panel", ha="right", fs=5.2, color=C_FRAME, font=FONT)
+           "SEAM 1 lap + gutter bolt", ha="right", fs=5.2, color=C_FRAME, font=FONT)
     leader(axc, (s2a + s2b) / 2, zc(gz(s2a) + T), s2b + 0.03 * W, zc(-5),
            "SEAM 2 lap + gutter bolt", ha="left", fs=5.2, color=C_FRAME, font=FONT)
     leader(axc, 0.75 * W, zc(gz(0.75 * W) - T) / 2, 0.62 * W, zc(25),

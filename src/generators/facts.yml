@@ -389,6 +389,16 @@ spray_manifold_tie_loop_mm:
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
+spray_manifold_tie_loop_end_mm:
+  constant: SPRAY_MANIFOLD_TIE_LOOP_END
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_tie_end_mm:
+  constant: SPRAY_MANIFOLD_TIE_END
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
 spray_manifold_od_mm:
   constant: SPRAY_BAR_POLY_OD
   unit: mm

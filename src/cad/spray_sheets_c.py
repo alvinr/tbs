@@ -30,6 +30,23 @@ def pool():
     return block("pool", "Water in the well", K.box(T.W0, T.YN + T.TS, T.TS, T.W1 - T.W0, T.YG - T.YN - 2 * T.TS, gz - T.TS), POOL)
 
 
+def join(s, x, y, k, seam, title):
+    """The lap in the gutter at true scale, with the water that stands behind it and the way it runs."""
+    (s0, s1), d = T.SEAMS[seam], 1 if seam == 0 else -1
+    x0 = (s0 - 118 if seam == 0 else s0 - 50)
+    v = s.view(x, y, 210 * k, 25 * k, k, x0, -3, title, look="far")
+    v.cut(WY, ["ground", "shim-gutter", "panel", "bed"], breaks=k < 2)
+    run, level = T.water_path(seam, 118, 50)
+    deep, long, vol = T.held(seam)
+    v.poly(run + level[::-1], fc=POOL, ec="none", zorder=6)
+    v.line([q[0] for q in level], [q[1] for q in level], color=WATER, lw=1, zorder=7)
+    lap, edge = (s0, s1) if seam == 0 else (s1, s0)
+    z = lambda q: T.gutter(q, 0)
+    for a, b, za, zb in ((lap - d * 112, lap - d * 72, 4, 4), (lap - d * 52, lap - d * 8, 5.4, 6.2), (edge + d * 3, edge + d * 14, 5, 1.6), (edge + d * 18, edge + d * 46, 2.4, 2.4)):
+        arrow(v, a, z(a) + za, b, z(b) + zb, color=WATER, lw=1.6)
+    return v, lap, edge, d, deep, long, vol
+
+
 def level(x, y):
     return t.tray_floor_z(x, y)
 
@@ -148,10 +165,10 @@ def sheet3():
     pan, js = T.build()
     parts, bj = bar(skip=("arm", "joint", "feed"), floor=T.floor(T.WHEELS[0], T.YG) + T.TS, yd=PARK)
     above = arms()
-    s = Sheet(3, "SECTION B-B — GUTTER TO CENTER PICKUP + BEAM CLEARANCE", "X 1:10, VERTICAL SCALE EXAGGERATED ×10 (HEIGHTS FULL SIZE) · ENDS TRUE SCALE 1:2", [*pan, *parts, *above, pool(), ground(0, 5000)], js + bj)
+    s = Sheet(3, "SECTION B-B — GUTTER TO CENTER PICKUP + BEAM CLEARANCE", "X 1:10, VERTICAL SCALE EXAGGERATED ×10 (HEIGHTS FULL SIZE) · JOINS 1:1 · ENDS 1:2", [*pan, *parts, *above, pool(), ground(0, 5000)], js + bj)
     f, k = 10, 0.1
     z = lambda q: q * f
-    x, y = 54, 236
+    x, y = 54, 270
     v = s.view(x, y, 455, 126, k, 180, z(-4), None, look="far")
     s.title(x + 226, y + 142, "SECTION B-B — gutter falls 1:400 to the pickup well; the level beam clears the walkway arms\n(along the gutter's middle, Yd130, looking toward the far rim; X 1:10; heights exaggerated ×10 = full size on this sheet)")
     rest = tall([p for p in s.parts if p.key.startswith(("panel", "bed", "bridge", "shim-gutter", "pool", "ground", "beam", "cl-w", "cr-w", "arm-"))], z=f)
@@ -175,13 +192,20 @@ def sheet3():
     v.lead(T.WHEELS[0], z(T.floor(T.WHEELS[0], T.YG) + 1), x + 48, y + 33, "gutter wheel bridge")
     v.lead(T.WHEELS[1], z(T.floor(T.WHEELS[1], T.YG) + 1), x + 400, y + 33, "gutter wheel bridge", ha="right")
     v.lead(1700, z(level(T.WX, T.YG)), x + 160, y + 33, "level floor at the gutter edge (dashed) — wheel track", color=FLOOR)
-    v.lead(3650, z(T.floor(3650, T.YG)), x + 300, y - 10, "floor edge — dips toward the pickup", color=FLOOR)
+    v.lead(3650, z(T.floor(3650, T.YG)), x + 346, y - 10, "floor edge — dips toward the pickup", color=FLOOR)
     v.lead(1100, z(T.gutter(1100, 0)), x + 40, y - 10, "gutter floor — falls 1:400 → center (5.6mm)", color=WATER)
     v.lead(T.WX, z(4), x + 176, y - 19, "pickup WELL — 6.4mm below the gutter, bottom on Z0", color=WATER)
     s.text(x + 440, y - 16, "X (mm):  left end → center pickup → right end", ha="right", color=GRAY)
 
+    for a, b in T.SEAMS:
+        v.lead((a + b) / 2, z(T.gutter((a + b) / 2, 0) - 2), x + ((a + b) / 2 - 180) * k, y - 10, "SEAM LAP: the join,\ntrue scale, below")
+    for i, x in enumerate((60, 296)):
+        w, lap, edge, d, deep, *_ = join(s, x, 188, 1, i, f"THE JOIN AT SEAM {i + 1}, TRUE SCALE (1:1): the gutter's water")
+        w.lead(lap - d * 64, T.gutter(lap - d * 64, 0) + 1, x + (30 if i == 0 else 118), 180, f"{deep:.2f}mm of water stands\nbehind the lap (Sheet 4)", color=WATER)
+        w.lead(edge + d * 10, T.gutter(edge + d * 10, 0) + 3.4, x + (150 if i == 0 else 20), 180, "steps down off\nthe lap's edge", color=WATER)
+
     for i, (x, x0, name) in enumerate(((60, 262, "L"), (322, 4647 - 344, "R"))):
-        y = 92
+        y = 70
         w = s.view(x, y, 172, 74, 0.5, x0, -10, f"{'LEFT' if i == 0 else 'RIGHT'} END, TRUE SCALE (1:2)", look="far")
         w.see([f"arm-{name.lower()}"], past=WY, fasteners=False, zorder=1)
         w.see(["beam", "manifold", "jet", "cl-" if i == 0 else "cr-", "clamp"], past=WY - 60, zorder=2)
@@ -199,11 +223,11 @@ def sheet3():
 
 def sheet4():
     pan, js = T.build()
-    s = Sheet(4, "DETAILS — PICKUP WELL + GUTTER INWARD FALL", "UPPER: VERTICAL SCALE EXAGGERATED, HEIGHTS 4:1 · LOWER: TRUE SCALE 1:1", [*pan, pool(), ground(0, 5000)], js)
+    s = Sheet(4, "DETAILS — PICKUP WELL + GUTTER INWARD FALL", "UPPER: VERTICAL SCALE EXAGGERATED, HEIGHTS 4:1 · LOWER: TRUE SCALE 1:1 · JOIN 2:1", [*pan, pool(), ground(0, 5000)], js)
     gz, e = T.gutter(T.WX, 0), T.floor(T.WX, T.YG)
     k, f = 0.4, 10
     z = lambda q: q * f
-    x, y = 66, 228
+    x, y = 66, 282
     v = s.view(x, y, 176, 122, k, T.YN - 30, z(-3), None, look="left")
     s.title(x + 88, y + 134, "Pickup section (X2386) — well, gutter offset, floor height\n(Yd 1:2.5; heights 4:1)")
     v.s = Only(s, tall([p for p in s.parts if p.key.startswith(("panel", "pool", "ground", "shim-slope"))], z=f))
@@ -240,7 +264,7 @@ def sheet4():
     g.lead(4250, z(T.gutter(4250, 0)), x + 160, y - 7, "gutter falls 1:400 → center (5.6mm)", color=WATER)
     g.lead(T.WX - 30, z(3), x + 6, y - 7, "pickup WELL 6.4mm below the gutter", color=WATER)
 
-    x, y = 66, 96
+    x, y = 66, 150
     a = s.view(x, y, 176, 84, 1, T.YN - 14, -8, None, look="left")
     s.title(x + 88, y + 90, "PICKUP SECTION, TRUE SCALE (1:1)")
     a.see(["shim-gutter-2", "shim-slope-2"], fasteners=False, faint=True)
@@ -259,8 +283,17 @@ def sheet4():
     b.lead(T.WX - 60, 4, x + 20, y + 34, "WELL, 6.4mm deep below the gutter floor", color=WATER)
     b.dv(x + 176, gz, e, "7mm", right=True)
     b.lead(T.WX + 60, T.floor(T.WX + 60, T.YG), x + 170, y + 34, "floor edge, beyond", color=FLOOR)
-    s.notes(["DETAILS", "1. Upper views: heights are drawn four times full size and lengths reduced, so the 1:400 and 1:200 falls can be read. Lower views: the same cuts at true scale."],
-            ["FLOOR HEIGHT", "2. The floor stands 20mm above the container floor at the near rim. The gutter offset (7mm), its fall (5.6mm), the pressed well (6.4mm) and the 1.5mm sheet all fit inside it."])
+    x, y = 90, 66
+    v, lap, edge, d, deep, long, vol = join(s, x, y, 2, 0, "HOW THE GUTTER'S WATER CROSSES THE JOIN, TRUE SCALE (2:1): seam 1, along the gutter's middle; seam 2 mirrors it")
+    g = lambda q: T.gutter(q, 0)
+    v.lead(lap - d * 100, g(lap - 100) - 0.7, x + 20, y + 44, "END PANEL, on top, falls 1:400")
+    v.lead(lap - d * 30, g(lap - 30) + T.lift(0, lap - 30) - 0.7, x + 150, y + 44, f"it climbs {fmt_mm(T.TS + T.BED)} onto the lap\nover its last {T.CLIMB}mm")
+    v.lead(edge + d * 40, g(edge + 40) - 0.7, x + 372, y + 44, "MIDDLE PANEL, underneath,\nfalls on to the well")
+    v.lead(lap - d * 62, g(lap - 62) + 0.8, x + 60, y - 12, f"WATER LEFT BEHIND THE LAP once the flow stops: up to {deep:.2f}mm deep,\n{long / 1000:.1f}m back along the gutter, about {vol:.2f} L at each seam", color=WATER, ha="left")
+    v.lead(edge + d * 9, g(edge + 9) + 3.6, x + 330, y - 12, "over the lap, then down its edge onto the middle panel", color=WATER, ha="left")
+    s.notes(["DETAILS", "1. Upper views: heights are drawn four times full size and lengths reduced, so the 1:400 and 1:200 falls can be read. Lower views: the same cuts at true scale.",
+             "2. On the floor the water runs along the seams to the gutter, so the lap holds none there. In the gutter it does, until the lap is changed so that the metal never rises on the water's way (decision 129)."],
+            ["FLOOR HEIGHT", "3. The floor stands 20mm above the container floor at the near rim. The gutter offset (7mm), its fall (5.6mm), the pressed well (6.4mm) and the 1.5mm sheet all fit inside it."])
     return s
 
 

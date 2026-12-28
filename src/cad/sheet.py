@@ -687,9 +687,9 @@ class View:
                 if off > 0.6 and fasteners:
                     self.turned.add(j.name)
 
-    def see(self, only=None, skip=(), past=None, depth=None, fasteners=True, faint=False, mono=False, solids=(), lw=0.7, zorder=2):
+    def see(self, only=None, skip=(), past=None, depth=None, fasteners=True, faint=False, mono=False, solids=(), lw=0.7, zorder=2, alpha=1):
         """Elevation with hidden lines removed: the parts' own colors (or white, mono) and the edges a viewer would see.
-        `past`: only what lies beyond this coordinate, `depth` mm of it. `solids`: extra (solid, color) pairs."""
+        `past`: only what lies beyond this coordinate, `depth` mm of it. `solids`: extra (solid, color) pairs. `alpha`: under 1 = see-through."""
         h, sh, v, sv, n, sg = self.look
         items = [(p.solid, p.color) for p in self._picked(only, skip) if p.alpha > 0.3]
         if fasteners:
@@ -716,6 +716,7 @@ class View:
                 img[weld & ((r + q) % 9 < 2), :3] = 0.1
         elif faint:
             img[..., :3] = 1 - (1 - img[..., :3]) * 0.45
+        img[..., 3] *= alpha
         q = self.ax.imshow(img, extent=(x0, x1, z0, z1), origin="lower", interpolation="nearest", zorder=zorder, aspect="equal")
         q.set_clip_path(self.ax.patch)
         self.ax.set_xlim(self.x0, self.x1)

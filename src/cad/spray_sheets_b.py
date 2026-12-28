@@ -20,7 +20,7 @@ YN, YG, YB, YF, WX = T.YN, T.YG, T.YB, T.YF, T.WX
 
 class Fab(Sheet):
     def __init__(self, n, title, *a, **k):
-        self.TITLE = title
+        self.TITLE, self.MONO = title, n > 9
         super().__init__(n, *a, **k)
 
 
@@ -46,7 +46,10 @@ def sheet8():
     v.dv(x + 425, mz - T.TS, mz, fmt_mm(T.TS), ref=bx + 46, right=True)
     v.dv(x - 6, 0, gz, f"Z{gz:.1f}", ref=bx - 55)
     arrow(v, bx - 48, 25.4, bx + 40, 24.4, color=WATER, lw=1.8)
-    v.text(bx - 4, 27, "GUTTER WATER → toward the center pickup (1:400) — steps DOWN off the lap edge (no dam)", color=WATER)
+    run, level = T.water_path(0, 58, 60)
+    v.poly(run + level[::-1], fc="#7FA8DB", ec="none", zorder=6)
+    deep, long, vol = T.held(0)
+    v.text(bx - 4, 27, f"GUTTER WATER → toward the center pickup (1:400), over the lap and down off its edge; {deep:.2f}mm stays behind it (decision 129)", color=WATER)
     v.lead(bx - 48, gz + 1.4, x + 20, y + 92, "END PANEL (outer)\nlaps OVER — shingle")
     v.lead(bx + 36, mz - 0.4, x + 350, y + 90, "MIDDLE PANEL\n(laid first)")
     v.lead(s1 + 1.4, gz + 1.2, x + 350, y + 108, "SILICONE BED (lap)\n+ top bead (step)", color="#A04A38")
@@ -69,7 +72,7 @@ def sheet8():
     (a0, a1), (b0, b1) = T.SEAMS
     s.notes(["TRAY SEAM NOTES:",
              f"1. The pan is 3 × 16 ga (0.060in) 316 or 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of {fmt_mm(t.PROC_TRAY_SEAM_LAP)}: SEAM 1 at container X{fmt_num(a0)}–{fmt_num(a1)}, SEAM 2 at X{fmt_num(b0)}–{fmt_num(b1)}.",
-             "2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs toward the center pickup and steps down off each lap edge. SEAM 2 mirrors SEAM 1 (right end panel over, water running right → left).",
+             f"2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs toward the center pickup and steps down off each lap edge, but the end panel first climbs {fmt_mm(T.TS + T.BED)} onto the lap, so {deep:.2f}mm of water stays behind it (Tray Slope Sheet 4). SEAM 2 mirrors SEAM 1 (right end panel over, water running right → left).",
              "3. On the main floor the 1:200 fall runs ALONG the seams (Yd, toward the near rim), so the lap edge is not a dam."],
             ["SEAL + BOLTS:", "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the over-panel's rim notch at each seam end is silicone-filled.",
              f"5. 12× M6×16 316 SS per seam (24 total), head UP, 316 washer + nyloc underneath; Ø6.6 holes in a row {fmt_mm(t.PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd 50 (gutter floor), 140, 335 … 2090mm from the near rim (195mm pitch). Grip ≈ {fmt_mm(T.GRIP)} (2 × 1.5mm sheet + bed).",
@@ -93,9 +96,9 @@ def sheet9():
     v.dh(a0, CX, y + 96, f"{fmt_mm(t.SPRAY_BEAM_TUBE_L)}  (FULL BEAM CUT LENGTH — BROKEN AT CL)", ref=(e, GY))
     v.dh(a0, CX, y + 84, f"{fmt_mm(t.SPRAY_BEAM_TUBE_L / 2)}  (BALL-JOINT @ CL)", ref=(e, GY))
     ties = t.spray_manifold_tie_xs()
-    v.dh(ties[1], ties[2], y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {t.SPRAY_MANIFOLD_TIES} TIES, MID-GAP BETWEEN NOZZLES)", ref=GY - 20, above=False)
+    v.dh(ties[2], ties[3], y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {t.SPRAY_MANIFOLD_TIES} TIES, MID-GAP BETWEEN NOZZLES)", ref=GY - 20, above=False)
     v.dh(D.JETS[8], D.JETS[9], y + 50, f"{fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)}  (NOZZLE PITCH — TYP, {t.SPRAY_BAR_N_NOZZLES} NOZZLES)", ref=GY + 50)
-    v.dh(ties[6], CX, y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", ref=GY - 20, above=False)
+    v.dh(ties[7], CX, y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", ref=GY - 20, above=False)
     v.lead(CX - 14, GY - 12, x + 396, y - 14, "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange ·\n4× #10 SS self-drill, 26mm square", ha="right")
     v.lead(CX - 4, GY + 72, x + 400, y + 68, "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", ha="right", color=HOSE)
 
@@ -104,8 +107,8 @@ def sheet9():
     s.title(x + 88, y + 178, "THE LEFT END, ENLARGED (1:2)")
     w.see(keep)
     broken(w, a0 + 338, GY - 24, GY + 46)
-    for i, (q, name) in enumerate(((t.SPRAY_MANIFOLD_END_IN_TUBE, "(MANIFOLD END — FOLD APEX)"), (D.JETS[0] - a0, "(1ST NOZZLE)"), (ties[0] - a0, "(1ST TIE)"))):
-        w.dh(a0, a0 + q, y + 142 + i * 10, f"{fmt_mm(q)}  {name}", ref=(e, GY + 50 if i < 2 else GY - 20))
+    for i, (q, name) in enumerate(((t.SPRAY_MANIFOLD_END_IN_TUBE, "(MANIFOLD END — FOLD APEX)"), (ties[0] - a0, "(END TIE)"), (D.JETS[0] - a0, "(1ST NOZZLE)"), (ties[1] - a0, "(1ST PITCH TIE)"))):
+        w.dh(a0, a0 + q, y + 142 + i * 10, f"{fmt_mm(q)}  {name}", ref=(e, GY + 50 if i in (0, 2) else GY - 20))
     w.dh(D.JETS[0], D.JETS[1], y + 116, f"{fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)}", ref=GY + 54)
     w.dh(a0, a0 + t.SPRAY_CARRIAGE_WING_W, y - 3, "2½in CHEEK + WING,\nFLUSH WITH THE TUBE END", ref=GY - 125, above=False)
     b = D.stations(t.SPRAY_BEAM_X_L, 1)[2]
@@ -175,14 +178,16 @@ def sheet10():
     for i, (q, ref) in enumerate(((t.SPRAY_CHEEK_WING_Y - t.SPRAY_CARRIAGE_WING_Y0, bolts[0]), (A - yw - sl / 2, xc - sw / 2), (A - yw - dy, sad[0]), (A - yw + dy, sad[0]), (L, x0))):
         v.dv(left - 14 - i * 12, A - q, A, fmt_mm(q), ref=(ref, x0))
     v.dv(right + 18, yw - sl / 2, yw + sl / 2, fmt_mm(sl), ref=xc + sw / 2, right=True)
-    R = right + 34
-    v.lead(x0 + W - 1, A, R, top + 14, "DATUM A (beam side, top edge) ·\nDATUM B (outboard, left edge)")
+    R = right + 46
+    v.lead(x0 + W - 6, A, R, top + 14, "DATUM A (beam side, top edge)")
+    v.lead(x0, A - 22, left - 8, top + 14, "DATUM B\n(outboard, left edge)", ha="right")
     v.lead(bolts[1] + 2, A - 14, R, top - 14, "2× Ø5.5 THRU (M5 CLR), 90° CSK Ø10.4 FROM BELOW\nCHEEK BOLTS (match-drill with the cheek)")
-    v.lead(sad[1] + 3, yw + dy, right + 24, top - 88, "4× Ø6.6 THRU (M6 CLR) — AXLE-SADDLE BOLTS")
-    v.lead(xc + sw / 2, yw + 13, right + 24, top - 112, "WHEEL SLOT\nØ32 × 20mm wheel\n+ 2mm all round")
+    v.lead(sad[1] + 3, yw + dy, R, top - 72, "4× Ø6.6 THRU (M6 CLR) — AXLE-SADDLE BOLTS")
+    v.lead(xc + sw / 2, yw + 13, R, top - 124, "WHEEL SLOT\nØ32 × 20mm wheel\n+ 2mm all round")
     v.lead(xc, A - 40, R, top - 44, "WING CL = WHEEL CL (centered)")
     nw, nd = t.SPRAY_WING_NOTCH_W, t.SPRAY_WING_NOTCH_D
     v.dv(right + 6, yw - nw / 2, yw + nw / 2, fmt_mm(nw), ref=x0 + W, right=True)
+    v.dv(right + 30, yw + nw / 2, A, fmt_mm(A - yw - nw / 2), ref=x0 + W, right=True)
     v.lead(x0 + W - nd, yw - nw / 2 + 1, right + 24, top - 206, f"AXLE-HEAD NOTCH, {fmt_mm(nd)} DEEP,\non the wheel CL (inboard edge only)")
     z0, th = D.PLATE_Z, D.PLATE_T
     for yy, at, name in ((206, xc, "SECTION ON THE SLOT CL (2:1, true thickness)  ·  6061-T6 SHEET"), (140, bolts[0], "SECTION ON A CHEEK-BOLT + SADDLE-BOLT LINE (2:1)")):
@@ -243,8 +248,10 @@ def sheet11():
     v.dv(R + 3, T.YF, top, "50mm RIM", ref=xr + T.RIM, right=True)
     v.dv(R + 3, T.YN, T.YE, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} GUTTER\n(END PANEL)", ref=xr, right=True)
     v.dh(xl, s0, y - 6, f"SEAM 1 LAP {fmt_mm(s0 - xl)} (container X{fmt_num(s0)}–{fmt_num(s1)})", ref=bot, above=False)
-    v.dh(xl, r0, y - 22, f"SEAM 2 LAP {fmt_mm(r0 - xl)} (container X{fmt_num(r0)}–{fmt_num(r1)})", ref=bot, above=False)
-    v.dh(xl, T.WX, y - 14, f"WELL CL {fmt_mm(T.WX - xl)} (container X{T.WX})", ref=T.YN, above=False)
+    v.dh(xl, T.SEAM_X[0], y - 14, f"SEAM 1 BOLT ROW {fmt_mm(T.SEAM_X[0] - xl)}", ref=T.YDS[0], above=False)
+    v.dh(xl, T.SEAM_X[1], y - 38, f"SEAM 2 BOLT ROW {fmt_mm(T.SEAM_X[1] - xl)}", ref=T.YDS[0], above=False)
+    v.dh(xl, r0, y - 30, f"SEAM 2 LAP {fmt_mm(r0 - xl)} (container X{fmt_num(r0)}–{fmt_num(r1)})", ref=bot, above=False)
+    v.dh(xl, T.WX, y - 22, f"WELL CL {fmt_mm(T.WX - xl)} (container X{T.WX})", ref=T.YN, above=False)
     v.dh(T.W0, T.W1, y + 19, fmt_mm(T.W1 - T.W0), ref=T.YG)
     Y = T.YDS
     sx = T.SEAM_X[1]
@@ -331,7 +338,7 @@ def sheet11():
     c.lead(T.WHEELS[0], z(21), x + 20, y + 52, "BRIDGE (top, cut)")
     c.lead(xl + 800, z(T.gutter(xl + 800, 0)), x + 72, y + 50, "GUTTER FLOOR falls 1:400 from each\nend to the well (Z7.9 at the pickup)")
     c.lead(xr - 700, z(7), x + 214, y + 50, "TAPERED HDPE GUTTER SHIM\n(each side of the well)")
-    c.lead(T.SEAM_X[0], z(12), x + 60, y - 5, "SEAM 1 lap + gutter bolt — water steps DOWN off the end panel")
+    c.lead(T.SEAM_X[0], z(12), x + 60, y - 5, "SEAM 1 lap + gutter bolt")
     c.lead(T.SEAM_X[1], z(12), x + 206, y - 5, "SEAM 2 lap + gutter bolt")
     s.notes(["DATUMS, TOLERANCES & FABRICATION:", "1. Datum: near-rim LEFT corner = the near + left rim bend lines (container X280 / Yd80); X along the near rim, Yd toward the far rim.",
              "2. Material: 16 ga (0.060in) 316 or 304 SS 2B (whichever quotes cheaper), 1.5mm — 3 blanks, each from one 60 × 120in sheet (the 120in in Yd): all 1511 × 2300mm (2 END + 1 MIDDLE), squared off the 1524mm sheet width.",
@@ -453,6 +460,7 @@ def sheet13():
     for i, q in enumerate(ls):
         b.dh(0, q, y - 8 - 6.5 * i, fmt_mm(q), ref=0, above=False)
     b.dv(x + 184, 0, w, "½in (12.7mm)", ref=dev, right=True)
+    b.dv(x - 5, 0, w / 2, "¼in (6.4mm)", ref=(0, flat["hole"]))
     b.lead(dev - flat["hole"] + 2, w / 2 - 2.6, x + 170, y - 18, "2× Ø6.6\n(drill after forming)")
     s.text(x + 90, y - 37, "bend-zone tangent lines from the left end · K = 0.4 · ⅛in (3.2mm) × ½in 304 flat bar", fs=6.2, ha="center")
 

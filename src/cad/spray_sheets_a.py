@@ -111,7 +111,7 @@ def sheet2():
     b.cut(CX, ["joint", "arm"], pull=14)
     jet = "jet-21"
     b.cut(D.JETS[20], ["beam", "manifold", "water", jet], fasteners=False)
-    b.see(["tie-08"], fasteners=False)
+    b.see(["tie-09"], fasteners=False)
     b.cut(CX, ["panel-m", "ground"], fasteners=False)
     b.cut(t.PROC_TRAY_SHIM_XS[2] + 5, ["shim-slope-3"], fasteners=False)
     for j in s.js:
@@ -254,7 +254,7 @@ def sheet3():
     v.rect(0, 0, t.C_LEN, t.C_WID, fc="none", lw=2, zorder=20)
     v.see(["panel"], fasteners=False, zorder=1)
     v.see(["beam", "manifold", "jet", "cl-", "cr-", "arm", "joint", "feed"], fasteners=False, zorder=3)
-    v.see(["wk-deck"], fasteners=False, zorder=4)
+    v.see(["wk-deck"], fasteners=False, zorder=4, alpha=0.3)
     w = t.SPRAY_BAR_SLIT_W
     for a, b in SLITS:
         v.rect(CX - w / 2, a, w, b - a, fc="#FF6666", ec=WARN, lw=1.2, alpha=0.55, zorder=12)
@@ -266,10 +266,12 @@ def sheet3():
     v.text(3500, GY - 420, "PROCESSING TRAY", bg=True)
     v.text(3500, 160, "NEAR WALKWAY", bg=True)
     v.text(3500, t.WALKWAY_FAR_YD + 150, "FAR WALKWAY", bg=True)
-    v.text(430, GY, "LEFT\nWALKWAY", bg=True)
+    v.text(430, GY + 500, "LEFT\nWALKWAY", bg=True)
     v.text(4452, GY + 500, "RIGHT\nWALKWAY", bg=True)
     v.text(1500, -70, "PINHOLE WALL (Yd=0)")
     v.lead(3300, GY + 6, x + 290, y + 122, "BEAM (EXAMPLE POSITION)")
+    for px, qx, ha in ((D.stations(t.SPRAY_BEAM_X_L, 1)[0], x + 96, "left"), (D.stations(t.SPRAY_BEAM_X_R, -1)[0], x + 350, "right")):
+        v.lead(px, GY - 128, qx, y + 74, "WHEEL CARRIAGE, under the walkway\n(walkways drawn see-through)", ha=ha)
     v.lead(CX + 50, 1000, x + 214, y + 66, "ARM + POLE, to the\noperator on the near\nwalkway")
     (n0, n1), (f0, f1) = SLITS
     v.lead(CX - w / 2, 300, x + 186, y + 58, f"{w}mm SLIT @ BEAM CENTER\n(WALKWAY EDGE TO TRAY LIP —\nNEAR {fmt_mm(n1 - n0)}, FAR {fmt_mm(f1 - f0)})", ha="right", color=WARN)
@@ -310,7 +312,7 @@ def sheet7():
     x, y, k = 60, 196, 1.5
     v = s.view(x, y, 184 * k, 128 * k, k, GY - 60, 21, "CENTER FEED CONNECTION (×1) — SECTION AT THE BEAM CL, LOOKING ALONG X (1.5:1; fitting sizes est.)", look="left")
     v.see(["feed-hose"], past=CX + 60, fasteners=False, faint=True)
-    v.see(["tie-07"], fasteners=False, faint=True)
+    v.see(["tie-08"], fasteners=False, faint=True)
     v.see(["arm-tube", "arm-collar", "arm-jamnut", "arm-adapter", "joint"], zorder=2.6)
     v.cut(CX, ["beam", "feed-tee", "feed-stub", "feed-elbow", "feed-hose"], fasteners=False)
     v.line([GY - 60, GY + 124], [FL, FL], lw=1.2)
@@ -330,7 +332,7 @@ def sheet7():
     v.text(GY + 110, FL + 3, "TRAY FLOOR", color=GRAY)
 
     x, y, k = 112, 44, 2
-    n = s.view(x, y, 88 * k, 62 * k, k, GY - 24, FL - 5, "NOZZLE CONNECTION — SECTION AT A JET, LOOKING ALONG X (2:1; TYP. ×40; JET SIZES EST.)", look="left")
+    n = s.view(x, y, 88 * k, 62 * k, k, GY - 24, FL - 5, "NOZZLE CONNECTION — SECTION AT A JET, LOOKING ALONG X (2:1; TYP. ×40; JET SHAPE + SIZES ESTIMATED)", look="left")
     n.cut(D.JETS[20], ["beam", "manifold", "water", "jet-21"], fasteners=False)
     n.cut(D.JETS[20], ["panel-m"], fasteners=False)
     jy, jz = my + t.SPRAY_JET_Y_OFF, cz - t.SPRAY_JET_DROP
@@ -343,8 +345,9 @@ def sheet7():
     n.lead(GY - 10, bt - 1, x - 8, y + 108, BEAM.replace("304-SS", "\n304-SS"), ha="right")
     R = x + 88 * k + 22
     n.lead(my + 5, cz + 11, R, y + 118, "3/4\" LDPE POLY\nMANIFOLD")
-    n.lead(jy + 3, cz + 1, R, y + 92, "90° DOWN-JET (DIG 110B)\nBARB AT 3 O'CLOCK,\nORIFICE DOWN", color=GREEN)
-    n.lead(my + D.OD / 2 - 0.8, cz - 4, x + 92, y + 34, f"JET HOLE IN THE {fmt_mm(t.SPRAY_BAR_POLY_WALL)} WALL:\nPUNCH WITH THE 1/4in BARB\nHOLE PUNCH (spray-hole-punch)", color=WARN, ha="right")
+    n.lead(jy + 3, cz + 1, R, y + 92, "90° DOWN-JET (DIG 110B)\nAT 3 O'CLOCK, ORIFICE DOWN", color=GREEN)
+    n.lead(my + D.OD / 2 - 4, cz - t.SPRAY_JET_BARB_D / 2 + 0.4, x + 97, y + 29, f"BARB: {t.SPRAY_JET_BARBS} RIDGES {fmt_dia(t.SPRAY_JET_BARB_D)} GRIP BEHIND\nTHE WALL, SHANK {fmt_dia(t.SPRAY_JET_SHANK_D)} FILLS THE HOLE", ha="right", color=GREEN)
+    n.lead(my + D.OD / 2 - 0.8, cz + 3, R, y + 106, f"JET HOLE IN THE {fmt_mm(t.SPRAY_BAR_POLY_WALL)} WALL:\nPUNCH WITH THE 1/4in BARB\nHOLE PUNCH (spray-hole-punch)", color=WARN)
     n.lead(GY - 12, FL, x - 8, y + 6, "TRAY FLOOR (TOP)", ha="right", color=GRAY)
 
     x, y, k = 440, 44, 0.25
@@ -382,7 +385,8 @@ def sheet4():
     v.lead(wing - 8, GY + 60, x - 8, y + 250, "CARRIAGE WING\n(SHEET 10)", ha="right")
     v.lead(end + 6, GY + 32, x - 8, y + 176, "CHEEK\n(SHEET 12)", ha="right")
     v.lead(end + 30, GY, x - 8, y + 130, BEAM.replace("304-SS", "\n304-SS"), ha="right")
-    v.lead(jet + 4, GY + D.PY + 20, x + 150, y + 206, "END JET\n(SIDE TAP, OUTBOARD)", color=GREEN)
+    v.lead(jet + 4, GY + D.PY + 20, x + 150, y + 206, "END JET\n(BARBED SIDE TAP, OUTBOARD)", color=GREEN)
+    v.lead(t.spray_manifold_tie_xs()[0], GY - 16, x + 130, y + 72, "END TIE: ONE MORE NYLON TIE\nBETWEEN CLAMP AND END JET")
     v.lead(jet + 34, GY + D.PY, x + 130, y + 96, "3/4\" LDPE MANIFOLD")
     x, y = 300, 226
     w = s.view(x, y, 236, 132, 2, apex - 14, GY + 14, "THE FOLD, CUT ON THE PIPE'S CENTER LINE (2:1)", look="top")
@@ -390,8 +394,12 @@ def sheet4():
     w.dh(apex, clamp, y + 124, f"{fmt_mm(t.SPRAY_MANIFOLD_FOLD_L)} CLAMP", ref=GY + 45)
     w.lead(apex + 1, GY + D.PY + 13, x - 4, y + 112, "180° FOLD-BACK — LEVEL,\nTAIL AWAY FROM THE BEAM", ha="right")
     w.lead(clamp + 3, GY + 73, x + 122, y + 124, "FIGURE-8 END CLAMP\n(DRIPDEPOT 1533)")
+    tie = t.spray_manifold_tie_xs()[0]
+    w.dh(apex, tie, y - 6, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_END)} END TIE", ref=(GY + D.PY, GY + D.PY - D.OD / 2), above=False)
+    w.lead(tie, GY + D.PY + D.OD / 2 + 4, x + 124, y + 92, "END TIE")
+    w.lead(jet + 2.6, GY + D.PY + D.OD / 2 - 4, x + 178, y + 30, f"JET BARB: {t.SPRAY_JET_BARBS} ridges {fmt_dia(t.SPRAY_JET_BARB_D)} behind\nthe pipe wall (shape + sizes estimated)", color=GREEN)
     w.lead(jet + 5, GY + D.PY + D.OD / 2 + 10, x + 178, y + 96, "JET", color=GREEN)
-    w.text(apex + 84, GY + D.PY, "WATER", bg=True)
+    w.text(apex + 36, GY + D.PY - 3, "WATER", bg=True)
     x, y = 322, 84
     c = s.view(x, y, 206, 96, 2, GY - 23, PZ + UP - 24, None, look="left")
     s.title(x + 103, y + 108, "SECTION AT THE CLAMP\n(LOOKING ALONG X, 2:1)")
@@ -404,7 +412,7 @@ def sheet4():
     c.lead(GY + D.PY + D.OD + 10, PZ + UP + 12.4, x + 172, y + 94, "FIGURE-8 CLAMP")
     s.notes(["DETAIL A — MANIFOLD END:", f"1. The manifold ends {fmt_mm(t.SPRAY_MANIFOLD_END_IN_TUBE)} in from each beam end — {fmt_mm(t.SPRAY_MANIFOLD_END_CLR)} clear of the carriage wing — so it never passes the carriage.",
              "2. Fold the pipe 180° back on itself, LEVEL and away from the beam (a downward fold would hit the tray floor, an upward one the walkway arms); slide the figure-8 clamp over both legs, its wall bearing on the beam face."],
-            ["END JET + CLAMP:", f"3. The end jet sits {fmt_mm(t.SPRAY_NOZZLE_END_INSET)} in from the apex, inboard of the clamp; the jets then run every {fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)} (Sheet 9).",
+            ["END JET + CLAMP:", f"3. The end jet sits {fmt_mm(t.SPRAY_NOZZLE_END_INSET)} in from the apex, inboard of the clamp, with one cable tie between them ({fmt_mm(t.SPRAY_MANIFOLD_TIE_END)} in); the jets then run every {fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)} (Sheet 9).",
              "4. Figure-8 clamp size is not published (DripDepot 1533) — the fold + clamp are drawn to estimate; check the fold fits inside the end-jet station at fit-up."])
     return s
 
@@ -434,8 +442,10 @@ def sheet5():
     v.lead(wing - 4, GY + 62, R, y + 214, f"CARRIAGE WING ×2\n({WING})")
     v.lead(end + 6, GY + 36, x - 16, y + 196, "304 CHEEK ×2 —\n2× M5 THROUGH-BOLTS\n+ 4× M5 WING BOLTS", ha="right")
     v.lead(end + 226, GY + D.PY + 6, x + 196, y + 206, f"{BEAM}\n+ SIDE 3/4\" LDPE MANIFOLD")
-    tie = t.spray_manifold_tie_xs()[0]
+    first, tie = t.spray_manifold_tie_xs()[:2]
     v.lead(tie, GY - 16, x + 196, y + 86, f"NYLON TIE ×{t.SPRAY_MANIFOLD_TIES}\n@ {fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)} (SHEET 9)")
+    v.lead(first, GY - 22, x + 128, y + 66, "END TIE, between the pipe's\nclamp and the end jet")
+    v.dh(t.SPRAY_MANIFOLD_X_L, first, y + 258, fmt_mm(t.SPRAY_MANIFOLD_TIE_END), ref=(GY + 30, GY + D.PY + 14))
     v.lead(end + 51, GY - 17, x + 112, y + 86, "BEAM RUNS BETWEEN\nTHE TWO WINGS")
     v.lead(xc + t.SPRAY_CARRIAGE_SADDLE_DX + 3, GY - 100 + 16, R, y + 48, "AXLE-SADDLE M6 NYLOC NUTS\n(M6×20 UP FROM UNDER THE FOOT)\n2 each side of the wheel —\naxle + saddles are under the wing")
     k, x, y = 0.5, 410, 60

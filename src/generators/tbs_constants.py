@@ -2840,7 +2840,7 @@ def tray_sheet_z(x, yd):
 # is rarely stocked. All three BLANKS are the same width: an end panel's blank also carries its folded side rim, so the
 # end panels are a rim narrower on the floor than the middle one. 2 laps keep both seams clear of the pickup well. In the
 # gutter the water runs toward the well, so each END panel laps OVER the middle one (the middle panel goes down first).
-# On the floor the fall runs ALONG the seams, so the lap edge is no dam.
+# On the floor the fall runs ALONG the seams, so the lap holds no water there. In the gutter it does.
 PROC_TRAY_PANEL_N       = 3
 PROC_TRAY_SEAM_LAP_MIN  = 40
 PROC_TRAY_SHEET_STOCK   = (60 * 25.4, 120 * 25.4)   # 304 sheet as purchased, W × L (mm)
@@ -4214,10 +4214,12 @@ SPRAY_NOZZLE_TIP_D     = 13                                          # jet tip �
 # 3 o'clock (its outboard side, level with its CL), a neck projects sideways, and the jet body drops to a downward orifice.
 SPRAY_JET_NECK_L       = 4                                           # barb neck outside the manifold wall, Yd (mm)
 SPRAY_JET_NECK_D       = 8                                           # neck Ø (mm)
+SPRAY_JET_SHANK_D      = 5                                           # barb shank through the pipe wall, and the punched hole it fills Ø (mm)
+SPRAY_JET_BARB_D, SPRAY_JET_BARB_L, SPRAY_JET_BARBS = 7, 3, 2        # ridges behind the wall: Ø, length each (mm), count
 SPRAY_JET_BODY_W       = 6                                           # jet body width along Yd (mm)
 SPRAY_JET_DROP         = 10                                          # manifold CL → orifice (body bottom) (mm)
 SPRAY_JET_Y_OFF        = SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_NECK_L + SPRAY_JET_BODY_W / 2   # = 18.95mm — manifold CL → orifice, Yd
-SPRAY_JET_TIP_RISE     = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H / 2 - SPRAY_JET_DROP  # = 18.05mm — orifice above the tray floor top
+SPRAY_JET_TIP_RISE     = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H / 2 - SPRAY_JET_DROP  # = 24.4mm — orifice above the tray floor top
 SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_TIP_D / 2)  # = 42mm — fold apex → first jet CL: the side-tap jet body clear of the outboard fold-back tail
 _spray_n_fit           = int((SPRAY_MANIFOLD_L - 2 * SPRAY_NOZZLE_END_MIN) // SPRAY_BAR_NOZZLE_PITCH) + 1
 SPRAY_BAR_N_NOZZLES    = _spray_n_fit - _spray_n_fit % 2   # = 40 — even, so no jet lands on the center feed tee at the CL
@@ -4231,12 +4233,13 @@ assert SPRAY_NOZZLE_END_INSET >= SPRAY_NOZZLE_END_MIN
 assert SPRAY_NOZZLE_EDGE_L >= 0 and SPRAY_NOZZLE_EDGE_R >= 0, "end jets no longer cover the muslin edges"
 # Manifold ties (Sheets 2, 4, 9): UV-black nylon cable ties round the beam + manifold, each at a mid-gap between two jets.
 # The first pair sits one jet pitch either side of the CL (clear of the feed tee + ball-joint flange), then every
-# SPRAY_MANIFOLD_TIE_PITCH out to the end jets. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
+# SPRAY_MANIFOLD_TIE_PITCH out to the end jets, and one more at each end, between the fold-back tail and the end jet. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
 SPRAY_MANIFOLD_TIE_PITCH = 3 * SPRAY_BAR_NOZZLE_PITCH        # = 312mm — every third mid-gap
 SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — first tie off the beam CL
 SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_X0 - SPRAY_NOZZLE_X_L)
                                // SPRAY_MANIFOLD_TIE_PITCH) + 1     # = 7 per side
-SPRAY_MANIFOLD_TIES      = 2 * SPRAY_MANIFOLD_TIES_SIDE              # = 14
+SPRAY_MANIFOLD_TIE_END   = round((SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_END_INSET - SPRAY_NOZZLE_TIP_D / 2) / 2)   # = 44mm — fold apex → end tie
+SPRAY_MANIFOLD_TIES      = 2 * (SPRAY_MANIFOLD_TIES_SIDE + 1)        # = 16
 SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T = 4.8, 1.3                # band width × thickness (est. — tie SKU pending)
 SPRAY_MANIFOLD_TIE_L     = 280                                       # 11in tie: the loop round beam + manifold is SPRAY_MANIFOLD_TIE_LOOP
 assert SPRAY_MANIFOLD_TIE_PITCH % SPRAY_BAR_NOZZLE_PITCH == 0, "ties must land mid-gap between jets"
@@ -4246,22 +4249,37 @@ def spray_manifold_tie_xs():
     """X of every manifold tie, left to right (symmetric about the beam CL)."""
     cl = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2
     side = [SPRAY_MANIFOLD_TIE_X0 + k * SPRAY_MANIFOLD_TIE_PITCH for k in range(SPRAY_MANIFOLD_TIES_SIDE)]
-    return sorted([cl - d for d in side] + [cl + d for d in side])
+    return sorted([cl - d for d in side] + [cl + d for d in side] + [SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_TIE_END, SPRAY_MANIFOLD_X_R - SPRAY_MANIFOLD_TIE_END])
 
 
-def spray_tie_loop(cy_beam, z_beam_bot, t=0.0):
+SPRAY_MANIFOLD_BOW = (37, 104)                                       # fold apex → where the pipe starts back to the beam, and where it lies on its face (mm, est.)
+
+
+def spray_manifold_bow(x):
+    """How far the manifold stands off the beam's face at x: at each end the clamp's wall is between them."""
+    q, (a, b) = min(x - SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R - x), SPRAY_MANIFOLD_BOW
+    return SPRAY_MANIFOLD_CLIP_WALL * min(1, max(0, (b - q) / (b - a)))
+
+
+def spray_tie_loop(cy_beam, z_beam_bot, t=0.0, bow=0.0):
     """Section (Yd, Z) path of one manifold tie, a closed hull round the square beam (CL at Yd cy_beam, bottom at
-    z_beam_bot) and the manifold on its +Yd face, offset outward by t. Shared by the 3D model and the 2D sections."""
+    z_beam_bot) and the manifold on its +Yd face, or `bow` off it, offset outward by t. Shared by the 3D model and the 2D sections."""
     h, r = SPRAY_BAR_BEAM_H, SPRAY_BAR_POLY_OD / 2 + t
     y0, y1, z0, z1 = cy_beam - SPRAY_BAR_BEAM_W / 2 - t, cy_beam + SPRAY_BAR_BEAM_W / 2, z_beam_bot - t, z_beam_bot + h + t
-    pcy, pcz = cy_beam + SPRAY_BAR_BEAM_W / 2 + SPRAY_BAR_POLY_OD / 2, z_beam_bot + h / 2
+    pcy, pcz = cy_beam + SPRAY_BAR_BEAM_W / 2 + bow + SPRAY_BAR_POLY_OD / 2, z_beam_bot + h / 2
     d = math.hypot(pcy - y1, z1 - pcz)
     a_t = math.atan2(z1 - pcz, y1 - pcy) - math.acos(r / d)          # upper tangent point angle on the manifold
     arc = [(pcy + r * math.cos(a_t - (2 * a_t) * i / 12), pcz + r * math.sin(a_t - (2 * a_t) * i / 12)) for i in range(13)]
     return [(y0, z0), (y0, z1), (y1, z1)] + arc + [(y1, z0)]
 
 
-SPRAY_MANIFOLD_TIE_LOOP = round(sum(math.dist(a, b) for a, b in zip(spray_tie_loop(0, 0), spray_tie_loop(0, 0)[1:] + spray_tie_loop(0, 0)[:1])))   # = 179mm
+def _around(loop):
+    return round(sum(math.dist(a, b) for a, b in zip(loop, loop[1:] + loop[:1])))
+
+
+SPRAY_MANIFOLD_TIE_LOOP = _around(spray_tie_loop(0, 0))              # = 179mm
+SPRAY_MANIFOLD_TIE_LOOP_END = _around(spray_tie_loop(0, 0, bow=spray_manifold_bow(SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_TIE_END)))   # = 184mm — the two end ties
+assert SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 - SPRAY_MANIFOLD_TAIL >= 5 and SPRAY_NOZZLE_END_INSET - SPRAY_NOZZLE_TIP_D / 2 - SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 >= 5, "end tie: 5mm to the tail and to the jet"
 # Center feed (Sheet 7): the manifold is cut at the beam CL and the 3/4×3/4×1/2in reducing barbed tee (spray-brass-barb)
 # spliced in, its 1/2in branch pointing +Yd, level with the manifold. A short stub of the 1/2in braided supply hose
 # joins it to a 1/2in × 1/2in 90° barbed elbow (spray-feed-elbow) that turns the supply hose coming DOWN into the

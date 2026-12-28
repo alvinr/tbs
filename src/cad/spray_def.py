@@ -33,7 +33,6 @@ BALL_D, STUD_HOLE = 16, 24                                # ball of the igus joi
 JET_BORE, TEE_BORE, FEED_BORE = 3, 15, 9                  # passages of the jet, the tee's run and the 1/2in barbs
 TIE_HEAD = (8, 5, 8)                                      # X × Yd × Z
 POLE_D, HANDLE_D, HANDLE_L = 22, 18, 180
-BOW = (13, 80)                                            # from the fold: pipe held off the beam by the clamp's wall, back on its face
 BLACK, TIE, NOZZLE, FITTING, DELRIN, JOINT = "#4B4F54", "#1E1E1E", "#3B7A3B", "#9A9AA2", "#4A4B52", "#3A3A40"
 
 P.CATALOG.setdefault("90415A129", dict(kind="flange_hex", d=t.SPRAY_JOINT_SCREW_D, L=t.SPRAY_JOINT_SCREW_L, head_d=t.SPRAY_JOINT_SCREW_HEAD_D, head_h=t.SPRAY_JOINT_SCREW_HEAD_H))
@@ -59,12 +58,12 @@ def barb(p, d, length, r=t.SPRAY_FEED_HOSE_ID / 2):
 def manifold():
     """3/4in poly pipe with both ends folded back level, away from the beam; → (pipe, water in the straight run)."""
     x0, x1, y = t.SPRAY_MANIFOLD_X_L + OD, t.SPRAY_MANIFOLD_X_R - OD, GY + PY
-    off = t.SPRAY_MANIFOLD_CLIP_WALL
+    off, (b0, b1) = t.SPRAY_MANIFOLD_CLIP_WALL, (q - OD for q in t.SPRAY_MANIFOLD_BOW)
     tail = t.SPRAY_MANIFOLD_TAIL - OD
     c = lambda r: [(OD / 2 + 0.05 + r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(0, 360, 10)]
 
     def run(r):
-        path = [(x0, y + off), (x0 + BOW[0], y + off), (x0 + BOW[1], y), (x1 - BOW[1], y), (x1 - BOW[0], y + off), (x1, y + off)]
+        path = [(x0, y + off), (x0 + b0, y + off), (x0 + b1, y), (x1 - b1, y), (x1 - b0, y + off), (x1, y + off)]
         out = [K.hose([(a, b, PZ) for a, b in path], r, 60)]
         for x, a, s in ((x0, 90, 1), (x1, -90, -1)):
             out.append(K.shift(K.turned(c(r), a, a + 180), (x, y + off + OD / 2, PZ)))
@@ -73,14 +72,11 @@ def manifold():
     pipe = K.cut(K.join(*run(OD / 2)), *run(ID / 2))
     gap = t.SPRAY_FEED_TEE_L / 2 - t.SPRAY_FEED_BARB_IN                       # the tee is spliced in at mid-beam
     pipe = K.cut(pipe, K.box(CX - gap, y - OD, PZ - OD, 2 * gap, 2 * OD, 2 * OD),
-                 *(K.rod((x, y + bow(x) + ID / 2 - 2, PZ), (0, 1, 0), t.SPRAY_JET_NECK_D / 2, 8) for x in JETS))
+                 *(K.rod((x, y + bow(x) + ID / 2 - 2, PZ), (0, 1, 0), t.SPRAY_JET_SHANK_D / 2, 8) for x in JETS))
     return pipe, K.cut(run(ID / 2)[0], K.box(CX - gap - t.SPRAY_FEED_BARB_IN, y - OD, PZ - OD, 2 * (gap + t.SPRAY_FEED_BARB_IN), 2 * OD, 2 * OD))
 
 
-def bow(x):
-    """How far the pipe stands off the beam at x: at each end the clamp's wall is between them."""
-    q = min(x - t.SPRAY_MANIFOLD_X_L, t.SPRAY_MANIFOLD_X_R - x) - OD
-    return t.SPRAY_MANIFOLD_CLIP_WALL * min(1, max(0, (BOW[1] - q) / (BOW[1] - BOW[0])))
+bow = t.spray_manifold_bow
 
 
 def figure8(x):
@@ -92,18 +88,21 @@ def figure8(x):
 
 
 def jet(x):
-    """Side-tap down-jet: barb neck through the pipe wall at 3 o'clock, body outside, orifice straight down."""
+    """Side-tap down-jet: shank through the pipe wall at 3 o'clock, barb ridges behind the wall, neck and body outside, orifice straight down."""
     y = GY + PY + OD / 2
     d, n = t.SPRAY_NOZZLE_TIP_D, t.SPRAY_JET_NECK_D
-    body = K.join(K.rod((x, y - n / 2, PZ), (0, 1, 0), n / 2, t.SPRAY_JET_NECK_L + n / 2), K.box(x - d / 2, y + t.SPRAY_JET_NECK_L, PZ - t.SPRAY_JET_DROP, d, t.SPRAY_JET_BODY_W, t.SPRAY_JET_DROP + n / 2))
+    s, r, q = t.SPRAY_JET_SHANK_D / 2, t.SPRAY_JET_BARB_D / 2, t.SPRAY_JET_BARB_L
+    deep = OD / 2 - math.sqrt((ID / 2) ** 2 - r * r)                                                    # outside of the pipe → where the first ridge meets the bore
+    body = K.join(K.rod((x, y - deep, PZ), (0, 1, 0), s, deep + 1), *(K.cone((x, y - deep - i * q, PZ), (0, -1, 0), r, s, q) for i in range(t.SPRAY_JET_BARBS)),
+                  K.rod((x, y, PZ), (0, 1, 0), n / 2, t.SPRAY_JET_NECK_L), K.box(x - d / 2, y + t.SPRAY_JET_NECK_L, PZ - t.SPRAY_JET_DROP, d, t.SPRAY_JET_BODY_W, t.SPRAY_JET_DROP + n / 2))
     ym = y + t.SPRAY_JET_NECK_L + t.SPRAY_JET_BODY_W / 2
-    return K.cut(body, K.rod((x, y - n, PZ), (0, 1, 0), JET_BORE / 2, ym - y + n), K.rod((x, ym, PZ), (0, 0, -1), JET_BORE / 2, 20))
+    return K.cut(body, K.rod((x, y - deep - 9, PZ), (0, 1, 0), JET_BORE / 2, ym - y + deep + 9), K.rod((x, ym, PZ), (0, 0, -1), JET_BORE / 2, 20))
 
 
 def tie(x):
     w, th = t.SPRAY_MANIFOLD_TIE_W, t.SPRAY_MANIFOLD_TIE_T
     a, b, c = TIE_HEAD
-    band = ring_bar(t.spray_tie_loop(GY, ZB, th), t.spray_tie_loop(GY, ZB), x - w / 2, w)
+    band = ring_bar(t.spray_tie_loop(GY, ZB, th, bow(x)), t.spray_tie_loop(GY, ZB, bow=bow(x)), x - w / 2, w)
     return K.join(band, K.box(x - a / 2, GY - B / 2 - th - b, PZ - c / 2, a, b + 0.5, c))
 
 
@@ -323,9 +322,9 @@ def bar():
     for k, x in enumerate(JETS):
         add(f"jet-{k + 1:02d}", "90° down-jet", K.shift(shape, (x - JETS[0], bow(x), 0)), None, "spray-nozzles", NOZZLE, make="bought")
     xs = t.spray_manifold_tie_xs()
-    shape = tie(xs[0])
+    shape = tie(xs[1])
     for k, x in enumerate(xs):
-        add(f"tie-{k + 1:02d}", "Manifold cable tie", K.shift(shape, (x - xs[0], 0, 0)), None, "spray-manifold-ties", TIE, make="bought")
+        add(f"tie-{k + 1:02d}", "Manifold cable tie", K.shift(shape, (x - xs[1], 0, 0)) if 0 < k < len(xs) - 1 else tie(x), None, "spray-manifold-ties", TIE, make="bought")
     for e in ENDS:
         out += carriage(*e)
     return out + arm() + feed()

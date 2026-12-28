@@ -28,7 +28,7 @@ from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_
 from tbs_constants import EP_FACE_YD
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_STOW_L, EVAP_STOW_W, EVAP_STOW_YD, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_CL, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
-from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_n
+from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_FRONT_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_xs
 from tbs_constants import SHELF_LATCH_X, SHELF_LATCH_Z, SHELF_LATCH_ANGLE, SHELF_LATCH_ANGLE_Z0, SHELF_LATCH_HOLE_CLR, SHELF_LATCH_PAD, SHELF_LATCH_PAD_IN, SHELF_LIP_T, CAM_LATCH
 from tbs_constants import SHELF_HINGE_GAUGE, SHELF_HINGE_GAUGE_WALL, SHELF_CLEAT_M8_UP, SHELF_WELD_LEG, SHELF_WELD_HINGE_L, SHELF_ANCHOR_L, SHELF_ANCHOR_H, SHELF_FLATS_X, SHELF_EYE_CUT_BOARD, SHELF_EYE_CUT_WALL, SHELF_FOLD_YD, SHELF_HINGE_BARREL, WALKWAY_GRATE_WALL_GAP, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
 from chem_shelf_load import STAY_RISE
@@ -367,15 +367,12 @@ def sheet4():
         ax.add_patch(Rectangle((ex, LIP_BACK), LIP_W, SHELF_END_LIP_L, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=3))
     ax.add_patch(Rectangle((0, LIP_BACK), SHELF_W, SHELF_BACK_LIP_T, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=3))
 
-    def _lip_screws(a, b):                                  # screw stations along a lip from a to b (SHELF_LIP_SCREW_END in)
-        n = lip_screw_n(b - a)
-        return [a + SHELF_LIP_SCREW_END + i * (b - a - 2 * SHELF_LIP_SCREW_END) / (n - 1) for i in range(n)]
-    for x in _lip_screws(-LIP_W, SHELF_W + LIP_W):          # front strip: sideways into the front ply edge
+    for x in lip_screw_xs(-LIP_W, SHELF_W + LIP_W, SHELF_FRONT_LIP_SCREW_END):          # front strip: sideways into the front ply edge
         ax.plot([x, x], [SHELF_DEPTH - SHELF_EDGE_LIP_BITE, SHELF_DEPTH + LIP_W], color=C_OUT, lw=1.0, zorder=6)
-    for y in _lip_screws(LIP_BACK, SHELF_DEPTH):            # end strips: sideways into the side ply edges
+    for y in lip_screw_xs(LIP_BACK, SHELF_DEPTH):            # end strips: sideways into the side ply edges
         ax.plot([-LIP_W, SHELF_EDGE_LIP_BITE], [y, y], color=C_OUT, lw=1.0, zorder=6)
         ax.plot([SHELF_W - SHELF_EDGE_LIP_BITE, SHELF_W + LIP_W], [y, y], color=C_OUT, lw=1.0, zorder=6)
-    back_xs = _lip_screws(0, SHELF_W)                       # back lip: up through the ply (hidden — from below)
+    back_xs = lip_screw_xs(0, SHELF_W)                       # back lip: up through the ply (hidden — from below)
     for x in back_xs:
         ax.add_patch(Circle((x, LIP_BACK + SHELF_BACK_LIP_T / 2), 2.1, fc="none", ec=C_OUT, lw=0.7, ls=(0, (2, 1.5)), zorder=6))
 
@@ -426,7 +423,7 @@ def sheet4():
         f"{SHELF_EDGE_LIP_SCREW_N}× #6 × 5/8in rounded-head (91070A252) sideways, {fmt_in(SHELF_EDGE_LIP_BITE)} into the ply edge. Back lip = "
         f"{fmt_in(SHELF_BACK_LIP_T)} × {fmt_mm(SHELF_LIP_H)} HDPE (tray-gutter-shim offcut) on the top, butting the {fmt_in(HINGE_LEAF)} hinge leaf; "
         f"{SHELF_BACK_LIP_SCREW_N}× #8 × 1-1/4in flat-head (90031A201) up through the ply, {fmt_mm(SHELF_BACK_LIP_BITE)} into the lip, on a "
-        f"Sikaflex-1a bead. Lip screws ≤ {fmt_mm(SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(SHELF_LIP_SCREW_END)} in from each lip end. Front corners: {len(EYE_XS)}× "
+        f"Sikaflex-1a bead. Lip screws ≤ {fmt_mm(SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(SHELF_LIP_SCREW_END)} in from each lip end (front lip {fmt_mm(SHELF_FRONT_LIP_SCREW_END)}). Front corners: {len(EYE_XS)}× "
         f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts "
         f"(4843T13; cut the {fmt_mm(EYE_THREAD_L)} thread to {fmt_mm(SHELF_EYE_CUT_BOARD)}, flush with the ply underside).",
     ], 0, SHELF_DEPTH + 300, spacing=18, fs=6, width=750, wrap=100, font=FONT)

@@ -1853,20 +1853,22 @@ SHELF_HINGE_LEAF = 38.1  # piano-hinge leaf, pin line to edge (McMaster 14835A33
 SHELF_LIP_EDGE_H    = SHELF_T + SHELF_LIP_H   # 33 — edge-lip strip height (mm)
 SHELF_BACK_LIP_T    = 1 / 2 * 25.4            # 12.7 — back lip (offcut of the ½in tray-gutter-shim HDPE sheet)
 SHELF_LIP_SCREW_PITCH = 150                   # lip screws, max pitch (mm)
-SHELF_LIP_SCREW_END = 25                      # first/last lip screw in from each lip end (mm)
+SHELF_LIP_SCREW_END = 25                      # first/last lip screw in from each lip end, end lips and back lip (mm)
+SHELF_FRONT_LIP_SCREW_END = 55                # the same on the front lip: ~20mm to the side of the corner eye bolts' tee-nuts
 SHELF_EDGE_LIP_SCREW_L = 5 / 8 * 25.4         # 15.9 — #6 × 5/8in rounded head (91070A252), sideways through the strip into the ply edge
 SHELF_EDGE_LIP_BITE = round(SHELF_EDGE_LIP_SCREW_L - SHELF_LIP_T, 1)   # 11.1 — thread in the ply edge (mm)
 SHELF_BACK_LIP_SCREW_L = 1.25 * 25.4          # 31.75 — #8 × 1-1/4in flat head (90031A201), up through the ply into the back lip
 SHELF_BACK_LIP_BITE = round(SHELF_BACK_LIP_SCREW_L - SHELF_T, 2)       # 13.75 — thread in the back lip (mm)
 assert SHELF_EDGE_LIP_BITE >= 3 * 0.138 * 25.4, "edge-lip screws: ≥3d of #6 thread in the ply edge"
 assert 10 <= SHELF_BACK_LIP_BITE <= SHELF_LIP_H - 1, "back-lip screws: ≥10mm in the lip, tip ≥1mm below its top"
-def lip_screw_n(length):
-    """Lip screws along a lip of `length` mm: SHELF_LIP_SCREW_END in from each end, no wider than SHELF_LIP_SCREW_PITCH."""
-    return math.ceil((length - 2 * SHELF_LIP_SCREW_END) / SHELF_LIP_SCREW_PITCH) + 1
+def lip_screw_xs(a, b, end=SHELF_LIP_SCREW_END):
+    """Lip screw stations along a lip from a to b: `end` in from each end, evenly, no wider than SHELF_LIP_SCREW_PITCH."""
+    n = math.ceil((b - a - 2 * end) / SHELF_LIP_SCREW_PITCH) + 1
+    return [a + end + k * (b - a - 2 * end) / (n - 1) for k in range(n)]
 SHELF_FRONT_LIP_L = SHELF_W + 2 * SHELF_LIP_T              # 609.5 — front strip laps the end strips' ends (mm)
 SHELF_END_LIP_L   = SHELF_DEPTH - SHELF_HINGE_LEAF         # 186.9 — end strips run from the back lip to the front edge (mm)
-SHELF_EDGE_LIP_SCREW_N = lip_screw_n(SHELF_FRONT_LIP_L) + 2 * lip_screw_n(SHELF_END_LIP_L)   # 9
-SHELF_BACK_LIP_SCREW_N = lip_screw_n(SHELF_W)              # 5
+SHELF_EDGE_LIP_SCREW_N = len(lip_screw_xs(0, SHELF_FRONT_LIP_L, SHELF_FRONT_LIP_SCREW_END)) + 2 * len(lip_screw_xs(0, SHELF_END_LIP_L))   # 9
+SHELF_BACK_LIP_SCREW_N = len(lip_screw_xs(0, SHELF_W))              # 5
 SHELF_EYE_CUT_BOARD = SHELF_T    # 18 — corner eye bolts (4843T13, 32mm thread as bought): cut flush with the board's underside
 SHELF_EYE_CUT_WALL = 7           # wall eye bolts: cut so the tip stays inside the tapped backing plate
 assert 0.8 * 8 <= SHELF_EYE_CUT_WALL < SHELF_BACKING_T, "wall eye bolts: ≥0.8d of thread, tip inside the plate"

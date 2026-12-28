@@ -217,11 +217,12 @@ def sheet4():
     v.dv(x - 5, Y, Y + D.GAUGE, fmt_mm(D.GAUGE), ref=(D.X0, D.XS[0]))
     v.dv(x - 17, Y, D.EYE_Y, fmt_mm(t.SHELF_DEPTH - D.EYE_IN[1]), ref=(D.X0, D.EYE_X[0]))
     v.dv(x - 29, Y, D.FRONT, fmt_mm(t.SHELF_DEPTH), ref=D.X0)
-    L0, L1, ys = D.X0 - t.SHELF_LIP_T, D.X1 + t.SHELF_LIP_T, D.lip_xs(Y + D.LEAF, D.FRONT)
-    e, bx = t.SHELF_LIP_SCREW_END, D.lip_xs(D.X0, D.X1)
+    L0, L1, ys = D.X0 - t.SHELF_LIP_T, D.X1 + t.SHELF_LIP_T, t.lip_screw_xs(Y + D.LEAF, D.FRONT)
+    e, bx = t.SHELF_LIP_SCREW_END, t.lip_screw_xs(D.X0, D.X1)
     step = lambda q: f"{len(q) - 1}× {fmt_mm(round(q[1] - q[0], 1))} = {fmt_mm(round(q[-1] - q[0], 1))}"
-    fx, back = D.lip_xs(L0, L1), Y + D.LEAF + t.SHELF_BACK_LIP_T / 2
-    v.dh(L0, fx[0], y + 134, fmt_mm(e), ref=D.FRONT + t.SHELF_LIP_T)
+    fe = t.SHELF_FRONT_LIP_SCREW_END
+    fx, back = t.lip_screw_xs(L0, L1, fe), Y + D.LEAF + t.SHELF_BACK_LIP_T / 2
+    v.dh(L0, fx[0], y + 134, fmt_mm(fe), ref=D.FRONT + t.SHELF_LIP_T)
     v.dh(fx[0], fx[-1], y + 134, f"{step(fx)} (front lip screws)", ref=D.FRONT + t.SHELF_LIP_T, shift=-85)
     v.dh(D.X0, bx[0], y + 45, fmt_mm(e), ref=back, lbl_bg=True)
     v.dh(bx[0], bx[-1], y + 45, f"{step(bx)} (back lip screws)", ref=back, lbl_bg=True)
@@ -246,21 +247,27 @@ def sheet4():
     datum(v, D.X0, D.FRONT - 55, "B", -20, 0)
     # sections at true size
     y = 82
-    a = D.XS[0]
-    p = s.view(60, y, 262, 88, 1, D.PIN_Y - 12, D.BOT - 16, f"SECTION THROUGH THE BOARD (1:1) — lip screws and eye bolt turned into the cut", look="left")
-    p.cut(a, ["board", "lip"], pull=60)
-    p.dv(332, D.BOT, D.BOT + t.SHELF_T / 2, fmt_mm(t.SHELF_T / 2), ref=D.FRONT + t.SHELF_LIP_T, right=True)
-    p.dv(342, D.BOT, D.TOP, fmt_mm(t.SHELF_T), ref=D.FRONT, right=True)
-    p.dv(352, D.BOT, D.TOP + t.SHELF_LIP_H, fmt_mm(t.SHELF_LIP_EDGE_H), ref=D.FRONT + t.SHELF_LIP_T, right=True)
+    front, gap = D.FRONT + t.SHELF_LIP_T, lambda a, b: f"{abs(a - b):.0f}mm"
+    s.title(60, y + 102, "SECTIONS THROUGH THE BOARD (1:1), each fastener in its own cut", ha="left")
+    cuts = []
+    for x, w, y0, at, name in ((60, 84, D.PIN_Y - 12, D.XS[0], "AT A HINGE TEE-NUT"), (172, 84, D.PIN_Y - 12, bx[0], f"AT A BACK LIP SCREW,\n{gap(bx[0], D.XS[0])} beside the hinge tee-nut"),
+                               (284, 70, front - 62, D.EYE_X[0], "AT A FRONT CORNER\nEYE BOLT"), (382, 70, front - 62, fx[0], f"AT A FRONT LIP SCREW,\n{gap(fx[0], D.EYE_X[0])} beside the eye bolt")):
+        cuts.append(s.view(x, y, w, 88, 1, y0, D.BOT - 16, None, look="left"))
+        cuts[-1].cut(at, ["board", "lip"])
+        s.text(x + w / 2, y + 90, name, fs=6.6, ha="center", va="bottom", bold=True)
+    p, u, _, f = cuts
+    f.dv(460, D.BOT, D.BOT + t.SHELF_T / 2, fmt_mm(t.SHELF_T / 2), ref=front, right=True)
+    f.dv(470, D.BOT, D.TOP, fmt_mm(t.SHELF_T), ref=D.FRONT, right=True)
+    f.dv(480, D.BOT, D.TOP + t.SHELF_LIP_H, fmt_mm(t.SHELF_LIP_EDGE_H), ref=front, right=True)
     p.dh(D.PIN_Y, D.PIN_Y + D.LEAF, y - 2, f"{fmt_stock(D.LEAF)} hinge leaf", ref=D.BOT, above=False)
     p.dh(D.PIN_Y + D.LEAF, D.PIN_Y + D.LEAF + t.SHELF_BACK_LIP_T, y + 62, fmt_stock(t.SHELF_BACK_LIP_T), ref=D.TOP + 15)
-    p.lead(D.PIN_Y + D.LEAF + 6.4, D.BOT + 6, 150, y + 2, f"#8 × 1-1/4in flat-head (90031A201), up through\nthe ply, {fmt_mm(t.SHELF_BACK_LIP_BITE)} into the lip")
-    p.lead(D.FRONT - 6, D.BOT + 9, 272, y - 4, "#6 × 5/8in rounded-head (91070A252)", ha="left")
+    u.lead(D.PIN_Y + D.LEAF + 6.4, D.BOT + 6, 206, y + 4, f"#8 × 1-1/4in flat-head (90031A201), up through\nthe ply, {fmt_mm(t.SHELF_BACK_LIP_BITE)} into the lip")
+    f.lead(D.FRONT - 6, D.BOT + 9, 384, y + 4, "#6 × 5/8in rounded-head (91070A252)", ha="left")
     s.notes([f"BOARD FAB — {fmt_mm(t.SHELF_T)} UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges with G/flex 650 epoxy (panel kit surplus).",
              f"HINGE ROW (back/bottom edge): {fmt_num(D.HINGE_N)}× {fmt_dia(8)} M6 pronged tee-nut (98965A320) at {fmt_mm(D.PITCH)} pitch, {fmt_mm(D.HINGE_IN)} side margin — seat from the BACK face.",
              f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(D.OPEN)} open / {fmt_in(D.LEAF)} leaf. Hinge row sits {fmt_mm(D.GAUGE)} off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill both leaves to this pitch. M6 × {fmt_mm(t.SHELF_HINGE_SCREW_L)} 18-8 hex screws into the tee-nuts.",
              f"SPILL LIP (closed tray; HDPE is inert in the splash zone and takes no glue — screws hold it): front + ends = {fmt_in(t.SHELF_LIP_T)} × {fmt_mm(t.SHELF_LIP_EDGE_H)} strips (light-trap housing sheet offcut) on the ply EDGE faces, underside flush, {fmt_mm(t.SHELF_LIP_H)} proud; {t.SHELF_EDGE_LIP_SCREW_N}× #6 × 5/8in rounded-head (91070A252) sideways, {fmt_in(t.SHELF_EDGE_LIP_BITE)} into the ply edge. "
-             f"Back lip = {fmt_in(t.SHELF_BACK_LIP_T)} × {fmt_mm(t.SHELF_LIP_H)} HDPE (tray-gutter-shim offcut) on the top, butting the {fmt_in(D.LEAF)} hinge leaf; {t.SHELF_BACK_LIP_SCREW_N}× #8 × 1-1/4in flat-head (90031A201) up through the ply, {fmt_mm(t.SHELF_BACK_LIP_BITE)} into the lip, on a Sikaflex-1a bead. Lip screws ≤ {fmt_mm(t.SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(t.SHELF_LIP_SCREW_END)} in from each lip end. "
+             f"Back lip = {fmt_in(t.SHELF_BACK_LIP_T)} × {fmt_mm(t.SHELF_LIP_H)} HDPE (tray-gutter-shim offcut) on the top, butting the {fmt_in(D.LEAF)} hinge leaf; {t.SHELF_BACK_LIP_SCREW_N}× #8 × 1-1/4in flat-head (90031A201) up through the ply, {fmt_mm(t.SHELF_BACK_LIP_BITE)} into the lip, on a Sikaflex-1a bead. Lip screws ≤ {fmt_mm(t.SHELF_LIP_SCREW_PITCH)} pitch, {fmt_mm(t.SHELF_LIP_SCREW_END)} in from each lip end, the front lip's {fmt_mm(t.SHELF_FRONT_LIP_SCREW_END)}. "
              f"Front corners: {len(D.EYE_X)}× {fmt_dia(9.5)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts (4843T13; cut the {fmt_mm(EYE['L'])} thread to {fmt_mm(t.SHELF_EYE_CUT_BOARD)}, flush with the ply underside)."], TOL)
     return s
 

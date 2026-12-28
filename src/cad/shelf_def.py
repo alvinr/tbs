@@ -74,12 +74,6 @@ def pinhole_wall(x0, x1, z0, z1, crest=t.CONTAINER_FLAT_X, holes=()):
                  *(K.rod((x, -100, z), (0, 1, 0), r, 200) for x, z, r in holes))
 
 
-def lip_xs(a, b):
-    """Lip screw stations along a lip from a to b."""
-    n, e = t.lip_screw_n(b - a), t.SHELF_LIP_SCREW_END
-    return [a + e + k * (b - a - 2 * e) / (n - 1) for k in range(n)]
-
-
 def _hinge():
     """→ (wall leaf, shelf leaf, pin) of the piano hinge, its knuckles alternating along the pin."""
     n = round(W / KNUCKLE)
@@ -178,11 +172,11 @@ def joints():
     row([(x, EYE_Y, TOP) for x in EYE_X], "Corner eye bolt", "4843T13 cut 18mm", "shelf-eye-bolt", (0, 0, -1), [], 0, "board", nut="98965A106", wall=t.SHELF_T)
     lt, mid = t.SHELF_LIP_T, BOT + t.SHELF_T / 2
     lip = lambda ends, d, key: row(ends, "Edge-lip screw", "91070A252", "panel-apron-latch-screws", d, [key], lt, "board", hole=4, tap=t.SHELF_EDGE_LIP_BITE)
-    lip([(x, FRONT + lt, mid) for x in lip_xs(X0 - lt, X1 + lt)], (0, -1, 0), "lip-front")
-    ys = lip_xs(PIN_Y + LEAF, FRONT)
+    lip([(x, FRONT + lt, mid) for x in t.lip_screw_xs(X0 - lt, X1 + lt, t.SHELF_FRONT_LIP_SCREW_END)], (0, -1, 0), "lip-front")
+    ys = t.lip_screw_xs(PIN_Y + LEAF, FRONT)
     lip([(X0 - lt, y, mid) for y in ys], (1, 0, 0), "lip-left")
     lip([(X1 + lt, y, mid) for y in ys], (-1, 0, 0), "lip-right")
-    row([(x, PIN_Y + LEAF + t.SHELF_BACK_LIP_T / 2, BOT) for x in lip_xs(X0, X1)], "Back-lip screw", "90031A201", "wood-screw-8x1-25", (0, 0, 1), ["board"], t.SHELF_T,
+    row([(x, PIN_Y + LEAF + t.SHELF_BACK_LIP_T / 2, BOT) for x in t.lip_screw_xs(X0, X1)], "Back-lip screw", "90031A201", "wood-screw-8x1-25", (0, 0, 1), ["board"], t.SHELF_T,
         "lip-back", tap=t.SHELF_BACK_LIP_BITE)
     return J
 

@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- - **Chemistry shelf, front lip screws (decision 141):** the outer two moved from 25mm to 55mm in from the lip's ends, 20mm beside the corner eye bolts. Shelf Sheet 4 cuts each kind of fastener on its own, so nothing looks as if it touches.
 - - **Shop sheet for the fan ducts:** ventilation Sheet 7, flat patterns of both ducts, the baffles, Fan A's bracket and Fan B's flange. The text's "10mm" mouth flange is corrected to the 30mm that is drawn.
 - - **Pointer lines cleared on the signed-off sheets:** 19 sheets redrawn, labels and pointers only; two container pictures follow with their redraw.
 - - **Assembly sections in color on the shop sheets:** 18 sheets, 26 views. A section that shows how parts fit is in color with its hatching; views of one part or one weldment stay black and white. `src/cad/shop_sheets.py` holds the test and names every black and white view.

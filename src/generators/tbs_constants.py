@@ -1824,6 +1824,12 @@ SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
 SHELF_WELD_LEG = 3        # plate-to-wall fillets, top and bottom edges only (mm); the wall sheet is CONTAINER_WALL_SHEET_T thick
 SHELF_WELD_HINGE_L = 40   # backing plate and anchor bar: length on each wall flat they cross (mm)
 SHELF_ANCHOR_L, SHELF_ANCHOR_H = 620, 80   # the chains' anchor bar: one bar across both eyes, which stand over hollows, welded on the flats between them (mm)
+SHELF_LATCH_X = 1410        # transport latch (1590A13): over a hollow, between the anchor bar's two welds (mm)
+SHELF_LATCH_BLOCK = (90, 30)   # keeper's plywood block, along the wall × tall: two 18mm layers, planed until the keeper stands level with the folded board's underside (mm)
+SHELF_LATCH_BLOCK_Z = 1318   # its lower edge (mm)
+SHELF_LATCH_SCREW_IN = 15      # its M6 screws, in from the block's ends
+SHELF_LATCH_BORE = (16, 3)   # counterbore under each M6 × 40 head: Ø × deep, room for a 10mm socket (mm)
+SHELF_LATCH_KEEPER_UP = 9.3  # keeper's screws above the block's lower edge (mm)
 SHELF_EYE_IN = (30, 20)   # corner eye bolts from the board's side and front edges; the wall eyes stand above them (mm)
 SHELF_FLATS_X = tuple(x for x in (CONTAINER_FLAT_X + n * CONTAINER_CORR_PITCH for n in range(-6, 7))
                       if SHELF_X_L <= x - SHELF_WELD_HINGE_L / 2 and x + SHELF_WELD_HINGE_L / 2 <= SHELF_X_R)   # 1330, 1608
@@ -3704,6 +3710,11 @@ APRON_PIVOT_LEAF_Z0 = APRON_BASE_TOP + APRON_PIVOT_SEAL_T                       
 APRON_PIVOT_LEAF_BLANK  = (APRON_PIVOT_LEAF[1] - APRON_PIVOT_LEAF[0], APRON_STRIP_TOP - APRON_PIVOT_LEAF_Z0)      # (125, 146) — swings with the leaf
 APRON_PIVOT_FIXED_BLANK = (APRON_PIVOT_FIXED[1] - APRON_PIVOT_FIXED[0], APRON_STRIP_TOP - APRON_BASE_TOP)         # (69, 152) — fixed, past the pivot line
 APRON_PIVOT_CLEAT_BLANK = (APRON_PIVOT_FIXED_BLANK[0], APRON_PIVOT_CLEAT_Z[1] - APRON_PIVOT_CLEAT_Z[0])           # (69, 152) — its cleat
+# 1590A13 draw latch, off eng-specs/1590A13_Draw Latch.pdf, from the keeper's end along the latch (mm). Heights off the mounting face. The figures the drawing
+# doesn't state are scaled from it.
+DRAW_LATCH = dict(L=58.2, H=12.7, keep_w=22.1, keep_l=8.6, keep_t=1.57, keep_hole=4.3, keep_x=6.74, hook_w=13.4, hook_l=14.3, hook_h=7.8,
+                  bail_w=23.4, bail_d=3.1, bail_z=2.4, bail_0=8.7, bail_1=43.0, base_w=15.2, base_0=33.0, base_1=57.6, base_t=2.03, base_holes=(41.6, 52.7),
+                  body_w=10.7, body_0=21.3, body_1=45.4, body_h=11.9, hole=3.7)
 APRON_LATCH_W       = 22     # 1590A13 draw latch width (0.87in)
 APRON_LATCH_PRJ     = 13     # 1590A13 projection off the mounting face (0.50in)
 APRON_LATCH_BODY_H  = 46     # 1590A13 lever body length (Z)

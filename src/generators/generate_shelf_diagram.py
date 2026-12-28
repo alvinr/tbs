@@ -29,6 +29,7 @@ from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WAL
 from tbs_constants import DIAGRAM_DPI, FONT, BG
 from tbs_constants import SHELF_LIP_EDGE_H, SHELF_BACK_LIP_T, SHELF_LIP_SCREW_PITCH, SHELF_LIP_SCREW_END, SHELF_EDGE_LIP_BITE, SHELF_BACK_LIP_BITE, SHELF_EDGE_LIP_SCREW_N, SHELF_BACK_LIP_SCREW_N, SHELF_FRONT_LIP_L, SHELF_END_LIP_L, lip_screw_n
 from tbs_constants import SHELF_HINGE_GAUGE, SHELF_HINGE_GAUGE_WALL, SHELF_CLEAT_M8_UP, SHELF_WELD_LEG, SHELF_WELD_HINGE_L, SHELF_ANCHOR_L, SHELF_ANCHOR_H, SHELF_FLATS_X, SHELF_EYE_CUT_BOARD, SHELF_EYE_CUT_WALL, SHELF_FOLD_YD, SHELF_HINGE_BARREL, WALKWAY_GRATE_WALL_GAP, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T, SHELF_HINGE_LEAF_T, SHELF_HINGE_SCREW_L, SHELF_HINGE_TAIL, SHELF_CLEAT_BOLT_L, SHELF_CLEAT_BOLT_TAIL, SHELF_CLEAT_WASHER_N
+from tbs_constants import SHELF_LATCH_X, SHELF_LATCH_BLOCK, SHELF_LATCH_BLOCK_Z, SHELF_LATCH_BORE, SHELF_LATCH_SCREW_IN, FASTENERS, SHELF_LATCH_KEEPER_UP, DRAW_LATCH
 from chem_shelf_load import STAY_RISE
 
 C_SHELF   = "#C8B06A"    # shelf ply (UV-coated) — warm tan fill
@@ -185,7 +186,7 @@ def sheet2():
         "FOLD-DOWN MECHANISM (SECTION):",
         f"1. Piano hinge (back edge, Z{SHELF_H}) on the pinhole wall.",
         f"2. In use: folds DOWN to horizontal, held level by {SHELF_STAY_N} SS chain stays from the wall above.",
-        f"3. Transport: folds UP against the wall (top Z{SHELF_STOW_TOP_Z}, outer face {fmt_mm(SHELF_FOLD_YD)} off the wall).",
+        f"3. Transport: folds UP against the wall (top Z{SHELF_STOW_TOP_Z}, outer face {fmt_mm(SHELF_FOLD_YD)} off the wall); a 1590A13 draw latch at X{SHELF_LATCH_X} holds it to the anchor bar.",
         f"4. Evap cooler (top Z{EVAP_STOW_Z + EVAP_H}) slides under the deployed shelf "
         f"(underside Z{SHELF_H - SHELF_T}) — {(SHELF_H - SHELF_T) - (EVAP_STOW_Z + EVAP_H)}mm clearance.",
     ]
@@ -383,6 +384,15 @@ def sheet4():
     for x in EYE_XS:
         ax.add_patch(Circle((x, TNUT_EYE_YD), EYE_TNUT_HOLE_D / 2, fc="white", ec=C_OUT, lw=1.2, zorder=5))
 
+    keeper_z = SHELF_LATCH_BLOCK_Z + SHELF_LATCH_KEEPER_UP
+    pilots = [keeper_z + DRAW_LATCH["keep_hole"] - q - SHELF_H - SHELF_HINGE_BARREL / 2 for q in DRAW_LATCH["base_holes"]]   # the folded board's height is its depth
+    for y in pilots:                                        # transport latch: two pilots from below
+        ax.add_patch(Circle((SHELF_LATCH_X - SHELF_X_L, y), FASTENERS["91070A252"]["d"] / 2, fc="none", ec=C_OUT, lw=0.7, ls=(0, (2, 1.5)), zorder=6))
+        draw_dim_v(ax, 46 + 54 * (y == pilots[1]), 0, y, fmt_mm(round(y, 1)), fs=5, font=FONT)
+    draw_dim_h(ax, 0, SHELF_LATCH_X - SHELF_X_L, SHELF_DEPTH / 3, fmt_mm(SHELF_LATCH_X - SHELF_X_L), fs=5.2, font=FONT)
+    leader(ax, SHELF_LATCH_X - SHELF_X_L, pilots[0], SHELF_LATCH_X - SHELF_X_L + 24, pilots[0] - 24,
+           "2× pilot from BELOW, 14mm deep:\ntransport latch, #6 × 5/8in", fs=5.6, font=FONT, ha="left")
+
     # dimensions — overall + per-hole (chained X for the hinge row, X-from-each-side for eyes; row Y)
     draw_dim_h(ax, 0, SHELF_W, -106, f"{fmt_mm(SHELF_W)}", fs=6, font=FONT, above=False)
     draw_dim_v(ax, -96, 0, SHELF_DEPTH, f"{fmt_mm(SHELF_DEPTH)}", fs=6, font=FONT)
@@ -499,10 +509,17 @@ def sheet5():
 
     # chain-anchor bar, welded on the hinge plate's two wall flats
     abx, aby = hbx + HB_W + 110, hby
-    ends = [0] + [(SHELF_ANCHOR_L - SHELF_W) / 2 + x for x in EYE_XS] + [SHELF_ANCHOR_L]
+    eyes = [(SHELF_ANCHOR_L - SHELF_W) / 2 + x for x in EYE_XS]
+    lb_w, lb_h = SHELF_LATCH_BLOCK
+    taps = [(SHELF_ANCHOR_L - SHELF_W) / 2 + SHELF_X_R - SHELF_LATCH_X + q * (lb_w / 2 - SHELF_LATCH_SCREW_IN) for q in (-1, 1)]
+    tap_y = SHELF_LATCH_BLOCK_Z + lb_h / 2 - (STAY_Z - SHELF_ANCHOR_H / 2)
+    ends = sorted([0, *eyes, *taps, SHELF_ANCHOR_L])
     ax.add_patch(Rectangle((abx, aby), SHELF_ANCHOR_L, SHELF_ANCHOR_H, fc="white", ec=C_OUT, lw=1.2, hatch="///", zorder=3))
-    for x in ends[1:-1]:
+    for x in eyes:
         ax.add_patch(Circle((abx + x, aby + SHELF_ANCHOR_H / 2), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
+    for x in taps:
+        ax.add_patch(Circle((abx + x, aby + tap_y), 3, fc="white", ec=C_OUT, lw=1.0, zorder=5))
+    draw_dim_v(ax, abx + SHELF_ANCHOR_L + 14, aby, aby + tap_y, fmt_mm(tap_y), fs=5.0, font=FONT, right=True)
     for a, b in zip(ends, ends[1:]):
         draw_dim_h(ax, abx + a, abx + b, aby - 18, fmt_mm(b - a), fs=5.0, font=FONT, above=False)
     draw_dim_h(ax, abx, abx + SHELF_ANCHOR_L, aby - 40, fmt_mm(SHELF_ANCHOR_L), fs=6, font=FONT, above=False)
@@ -514,9 +531,27 @@ def sheet5():
             ax.add_patch(Rectangle((x - SHELF_WELD_HINGE_L / 2, wy), SHELF_WELD_HINGE_L, SHELF_WELD_LEG, fc=C_WELD, ec=C_WELD, lw=0.8, zorder=6))
     leader(ax, max(welds), aby + SHELF_ANCHOR_H + 2, max(welds) + 60, aby + SHELF_ANCHOR_H + 18,
            f"WELD {fmt_mm(SHELF_WELD_LEG)} fillet × {fmt_mm(SHELF_WELD_HINGE_L)}, top and bottom,\non each wall flat ({len(SHELF_FLATS_X)})", color=C_WELD, fs=5.6, font=FONT, ha="left")
-    leader(ax, abx + ends[-2], aby + SHELF_ANCHOR_H / 2, abx + SHELF_ANCHOR_L + 30, aby + SHELF_ANCHOR_H / 4,
+    leader(ax, abx + eyes[-1], aby + SHELF_ANCHOR_H / 2, abx + SHELF_ANCHOR_L + 40, aby + SHELF_ANCHOR_H * 5 / 8,
            f"TAPPED M8 — chain eye bolt,\nthread cut to {fmt_mm(SHELF_EYE_CUT_WALL)}", fs=5.6, font=FONT, ha="left")
-    ax.text(abx, aby + SHELF_ANCHOR_H + 44, f"CHAIN-ANCHOR BAR ×1 — {fmt_in(BACKING_T)} steel; {SHELF_STAY_N}× TAPPED M8", fontsize=6.2, color=C_OUT, ha="left", **FONT)
+    ax.text(abx, aby + SHELF_ANCHOR_H + 44, f"CHAIN-ANCHOR BAR ×1 — {fmt_in(BACKING_T)} steel; {SHELF_STAY_N}× TAPPED M8, {len(taps)}× TAPPED M6 (latch block)", fontsize=6.2, color=C_OUT, ha="left", **FONT)
+
+    # transport latch's keeper block
+    lx, ly = abx + 200, 690
+    bore, deep = SHELF_LATCH_BORE
+    ax.add_patch(Rectangle((lx, ly), lb_w, lb_h, fc="white", ec=C_OUT, lw=1.2, zorder=3))
+    kx = [lb_w / 2 + q * DRAW_LATCH["keep_x"] for q in (-1, 1)]
+    for x in (SHELF_LATCH_SCREW_IN, lb_w - SHELF_LATCH_SCREW_IN):
+        ax.add_patch(Circle((lx + x, ly + lb_h / 2), bore / 2, fc="white", ec=C_OUT, lw=0.8, zorder=5))
+        ax.add_patch(Circle((lx + x, ly + lb_h / 2), HINGE_DRILL_D / 2, fc="white", ec=C_OUT, lw=0.9, zorder=6))
+    for x in kx:
+        ax.add_patch(Circle((lx + x, ly + SHELF_LATCH_KEEPER_UP), FASTENERS["91070A252"]["d"] / 2, fc="white", ec=C_OUT, lw=0.8, zorder=5))
+    draw_dim_h(ax, lx, lx + lb_w, ly - 18, fmt_mm(lb_w), fs=5.0, font=FONT, above=False)
+    draw_dim_v(ax, lx - 14, ly, ly + lb_h, fmt_mm(lb_h), fs=5.0, font=FONT)
+    leader(ax, lx + lb_w - SHELF_LATCH_SCREW_IN, ly + lb_h / 2, lx + lb_w + 30, ly + lb_h - 4,
+           f"2× Ø6.6 thru, {fmt_mm(SHELF_LATCH_SCREW_IN)} from each end, mid height,\n{fmt_dia(bore)} × {fmt_mm(deep)} DEEP round each", fs=5.6, font=FONT, ha="left")
+    leader(ax, lx + kx[1], ly + SHELF_LATCH_KEEPER_UP, lx + lb_w + 30, ly - 14,
+           f"2× pilot, 14mm deep, {fmt_mm(round(kx[1] - kx[0], 1))} apart about the middle,\n{fmt_mm(SHELF_LATCH_KEEPER_UP)} up: the latch's keeper, #6 × 5/8in", fs=5.6, font=FONT, ha="left")
+    ax.text(lx, ly + lb_h + 30, f"LATCH BLOCK ×1 — two {fmt_mm(SHELF_T)} plywood layers glued, planed to {fmt_mm(round(SHELF_FOLD_YD - SHELF_BACKING_T - 0.01, 1))}", fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
     # ── piano hinge drilling (blank 14835A33 extra-clearance, opened flat — bottom zone) ──
     HX0, HY0 = 60, 285                               # strip left x (aligned with the cleat + backing plate), pin-line y

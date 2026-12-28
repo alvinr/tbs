@@ -19,13 +19,13 @@ All prices USD.
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,193 | $4,280 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,728 | $2,747 |
-| 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $297 | $309 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,727 | $2,746 |
+| 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $269 | $281 |
 | 8. Cooling & ventilation | $1,175 | $1,325 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,270** | **~$48,599** |
+| **TOTAL (base build + 50-print run)** | **~$39,241** | **~$48,570** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 184 | $7,296–$8,143 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,789–$12,503 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,268–$8,116 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,787–$12,502 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,156–$6,943 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
-| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **645** | **$40,033–$47,952** |
+| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,684–$9,675 |
+| **Total** | | **647** | **$40,004–$47,922** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -336,7 +336,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M12×70 countersunk socket screw, class 10.9 alloy steel, zinc (McMaster 91263A945)](https://www.mcmaster.com/91263A945/) (91263A945) | 25 ea | McMaster-Carr | door, film, walkway | left, far-walkway, whole-container | $53 |
 | [M12×75 hex through-bolt, class 8.8 zinc, partial-thread (McMaster 91280A734)](https://www.mcmaster.com/91280A734/) (91280A734) | 80 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $143 |
 | [M12×90 hex through-bolt, Grade 8.8 zinc, partially threaded (McMaster 91280A737, 10-pack)](https://www.mcmaster.com/91280A737/) (91280A737) | 1 pack-10 | McMaster-Carr | ibc-frame | right | $21 |
-| [M6 flat washer, SS](https://www.mcmaster.com/93475A250/) (93475A250) | 12 ea | McMaster-Carr | electrical | pinhole-wall | $5 |
+| [M6 flat washer, SS](https://www.mcmaster.com/93475A250/) (93475A250) | 14 ea | McMaster-Carr | electrical, shelf | pinhole-wall | $5 |
 | [M6 oversized washer, 316 SS, Ø6.4 × Ø18 — tray seam laps](https://www.mcmaster.com/95211A160/) (95211A160) | 1 pack-25 | McMaster-Carr | tray | center | $7 |
 | [M12 flat washer, zinc](https://www.mcmaster.com/91166a290/) (91166A290) | 373 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $39 |
 | [M12 split lock washer, zinc](https://www.mcmaster.com/91202A246/) (91202A246) | 156 ea | McMaster-Carr | film, ibc-frame, swing, walkway | left, right, far-walkway, whole-container | $24 |
@@ -435,8 +435,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Misc. conversion hardware (contingency buffer) | 1 lot | Local fab | interior | whole-container | $80–$130 |
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 86 ea | McMaster-Carr | clamp | far-walkway | $155 |
-| [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | left | $10 |
-| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop and fan switch plates, relay tabs, inverter + fan converter feet, 120V boxes](https://www.mcmaster.com/91070A252/) (91070A252) | 83 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
+| [Draw latch — apron pull-out strips (McMaster 1590A13)](https://www.mcmaster.com/1590A13/) (1590A13) | 9 ea | McMaster-Carr | panel, shelf | pinhole-wall, left | $10 |
+| [#6 × 5/8in rounded-head screw for plywood (McMaster 91070A252) — drain-pump switch enclosures, E-stop and fan switch plates, relay tabs, inverter + fan converter feet, 120V boxes](https://www.mcmaster.com/91070A252/) (91070A252) | 87 ea | McMaster-Carr | electrical, panel, shelf | pinhole-wall, left | $14 |
 | [Cam-buckle stow strap, 1in × 4ft, S-hook + loop (2-pack) — pull-out strips](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2?q=WBB3143311) (WBB3143311) | 1 2-pack | Global Industrial | panel | left | $20 |
 | [M6 × 45 flat-head machine screws (ISO 10642, 90°), zinc — apron lip cleats B1](https://www.mcmaster.com/91420A444/) (91420A444) | 1 pack-50 | McMaster-Carr | panel | left | $10 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | left | $61 |
@@ -456,7 +456,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Extra-clearance continuous (piano) hinge, 600 mm, SS](https://www.mcmaster.com/14835A33/) (14835A33) | 1 ea | McMaster-Carr | shelf | pinhole-wall | $56 |
 | [304 SS quick-links](https://www.mcmaster.com/8947T25/) (8947T25) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $12 |
 | [M6 pronged tee-nut, zinc (chem-shelf ply attach)](https://www.mcmaster.com/98965A320/) (98965A320) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $0 |
-| [Transport latch — cam latch (reuse 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 1 ea | McMaster-Carr | shelf | pinhole-wall | $31 |
 | [M8 galvanized steel eye bolt — chain wall anchor](https://www.mcmaster.com/4843T13/) (4843T13) | 2 ea | McMaster-Carr | shelf | pinhole-wall | $16 |
 | [M12×1.75 × 45 hex head, class 8.8 zinc (McMaster 91280A722, 10-pack) — pivot floor plate + roof-bracket cap](https://www.mcmaster.com/91280A722/) (91280A722) | 1 pack-10 | McMaster-Carr | swing | left | $9 |
 | [M10×1.5 twist-resistant rivet nut, zinc yellow-chromate steel, 0.7–3.8mm grip (McMaster 95105A199, 10-pack) — pivot roof bracket → container top side rail](https://www.mcmaster.com/95105A199/) (95105A199) | 1 pack-10 | McMaster-Carr | swing | left | $8 |
@@ -487,7 +486,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Tube clamp, zinc-plated steel, for a 1in tube crossing a cage rail at 45° — cut cage corners | 4 ea | McMaster-Carr | ibc-frame | right | $20–$40 |
 | [Half-lap hold-down screws (M5×25 flat-head, 18-8 SS, McMaster 92125A216, 50-pack)](https://www.mcmaster.com/92125A216/) (92125A216) | 4 ea | McMaster-Carr | ibc-frame | right | $13 |
 | [M6 twist-resistant rivet nut, 0.7–4.2mm grip (McMaster 95105A183, 25-pack) — grating clip anchors + right beam locks](https://www.mcmaster.com/95105A183/) (95105A183) | 2 pack-25 | McMaster-Carr | walkway | whole-container | $20 |
-| [M6 × 40 hex head screw, class 8.8 zinc (McMaster 91280A342, 50-pack) — grating clip fixings (WF5) + left beam locks (WF7)](https://www.mcmaster.com/91280A342/) (91280A342) | 1 pack-50 | McMaster-Carr | walkway | whole-container | $11 |
+| [M6 × 40 hex head screw, class 8.8 zinc (McMaster 91280A342) — shelf latch block](https://www.mcmaster.com/91280A342/) (91280A342) | 32 ea | McMaster-Carr | shelf, walkway | pinhole-wall, whole-container | $11 |
 | [Self-drilling screw, #14×3½″ 410 SS (McMaster 90822A536) (sub-plate → sill/cross-members)](https://www.mcmaster.com/90822A536/) (90822A536) | 20 ea | McMaster-Carr | walkway | left | $32 |
 | [Grating clips](https://www.zoro.com/search?q=Grate+clips) (710200/25) | 2 25-pack | Zoro | walkway | whole-container | $326 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped hole)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
@@ -495,7 +494,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 99 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,312–$4,560** |
+| **fasteners-hardware subtotal** | | | | | **$4,282–$4,531** |
 
 ### optics
 
@@ -781,7 +780,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 100 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,196–$9,276 |
-| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,407–$7,524 |
+| McMaster-Carr | 293 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,378–$7,494 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |

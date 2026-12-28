@@ -100,7 +100,7 @@ def shelf_up(P):
     """The whole with the shelf folded: → (parts, indexes of the ones that turn)."""
     import shelf_def as D
     parts, J = D.build()
-    held = {p.key for p in parts if p.key.startswith(("board", "lip", "leaf-shelf"))}
+    held = {p.key for p in parts if p.key.startswith(D.MOVING)}
     turns = [(p.name, K.bounds(p.solid)) for p in parts if p.key in held]
     turns += [(f"{j.name}: {j.spec}", K.bounds(j.solid)) for j in J if held & {*j.through, j.into} and j.name != "Wall-leaf screw"]
     find = finder(P)

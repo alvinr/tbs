@@ -97,7 +97,8 @@ bolt** (4843T13, into an M8 tee-nut) in each front corner. The bolt comes with 3
 board's underside, and the wall pair to 7 mm, so its tip stays inside the anchor bar. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level. Each stay takes about 230 mm of chain, so one 3 ft length makes both.
 
-**Transport latch:** a **cam latch** at the top holds the folded board against the wall.
+**Transport latch:** a **draw latch** ([1590A13](https://www.mcmaster.com/1590A13/)) on the board's underside near the front edge hooks a keeper on the wall and
+holds the folded board. The keeper sits on a 90 × 30 × 34.5 mm plywood block, screwed to the anchor bar with two M6 × 40 screws. With the shelf in use, the latch's loose wire loop hangs 37 mm below the board.
 
 ![Chemistry Prep Shelf — Sheet 3: Hinge + stay detail](assets/shelf-sheet3.png)
 
@@ -168,7 +169,7 @@ acceptable because the shelf is down only while mixing.
 5. Cut the thread of two M8 eye bolts (4843T13) to 18 mm and of the other two to 7 mm; touch up the cut ends with zinc paint. Thread an 18 mm one into each front-corner M8 tee-nut, flush with the ply underside.
 6. Screw an eye bolt, its thread cut to 7 mm, into each end of the anchor bar, 280 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
-8. Fit the cam latch (1619A74) + keeper; verify the board folds up flat and latches clear of the wall equipment.
+8. Screw the latch block to the anchor bar (2 × M6 × 40, a washer under each) and the keeper to the block; open the keeper's two holes to Ø3.7 first, for the #6 × 5/8in screws. Fold the board up, check that the closed latch lines up with the lever's two pilots (Sheet 4), then screw the lever on. Verify the board folds up flat and latches clear of the wall equipment.
 9. Verify: deployed level + rigid under load; folded-up clear of the evap stow and walkway.
 
 ---
@@ -193,7 +194,7 @@ the [Operating Manual](operating-manual.md).
 ## 9. Source References
 
 1. [McMaster-Carr 14835A33](https://www.mcmaster.com/14835A33/) — 304 SS extra-clearance continuous hinge, 3in open, 1½in leaf.
-2. [McMaster-Carr 1619A74](https://www.mcmaster.com/1619A74/) — lift-and-turn cam latch (transport latch).
+2. [McMaster-Carr 1590A13](https://www.mcmaster.com/1590A13/) — draw latch (transport latch).
 3. [Home Depot BPI6WUV2I](https://www.homedepot.com/p/302874373) — 18 mm UV-coated white plywood (work surface).
 4. [Walkway System Report](walkway-report.md) — walkway deck height and the widened near-walkway section.
 5. [Equipment Layout Report](equipment-layout-report.md) — optical cone clearance and pinhole-wall zones.

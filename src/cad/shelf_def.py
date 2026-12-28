@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""shelf_def.py — the fold-down chemistry shelf, defined once: board, spill lip, piano hinge, wall cleat, backing plate, anchor bar and
-the two chain stays, plus the corrugated pinhole wall that the other pinhole-wall systems also stand on.
+"""shelf_def.py — the fold-down chemistry shelf, defined once: board, spill lip, piano hinge, wall cleat, backing plate, anchor bar,
+the two chain stays and the transport latch, plus the corrugated pinhole wall that the other pinhole-wall systems also stand on.
 
 Container coordinates, shelf deployed. The hinge hangs off the wall on its backing plate and cleat, so the board's back edge is on
 the pin line at Yd = PIN_Y and not on the wall.
 """
 import math
+from dataclasses import replace
 
+import bought
 import kernel as K
 import part as P
 import tbs_constants as t
@@ -43,6 +45,16 @@ PLY, HDPE, STEEL, WELD = "#E9DFC4", "#D9DDE2", "#9AA0A8", "#C04040"
 SX = P.CATALOG["91070A252"]["d"]
 assert M6_Z + P.CATALOG["91287A136"]["head_af"] / math.sqrt(3) <= BOT - 1, "wall-leaf screw heads: 1mm clear of the board's back edge"
 assert M8_Z + P.CATALOG["91166A270"]["od"] / 2 <= PIN_Z - LEAF - 1, "cleat bolt washers: 1mm clear of the wall leaf"
+
+# transport latch, folded: the keeper on its block, the lever on the board's underside
+LX, KB = t.SHELF_LATCH_X, t.DRAW_LATCH
+UNDER = PIN_Y + PIN_Z - BOT                                # the folded board's underside, off the wall
+LB_W, LB_H, LB_Z = *t.SHELF_LATCH_BLOCK, t.SHELF_LATCH_BLOCK_Z
+KEEP_Z = LB_Z + t.SHELF_LATCH_KEEPER_UP                    # the keeper's screws
+LATCH_Z0 = KEEP_Z + KB["keep_hole"]                        # the latch's upper end
+LATCH_Y0 = PIN_Y + LATCH_Z0 - PIN_Z                        # the same, with the board down
+LM_X, LM_Z = (LX - LB_W / 2 + t.SHELF_LATCH_SCREW_IN, LX + LB_W / 2 - t.SHELF_LATCH_SCREW_IN), LB_Z + LB_H / 2      # the block's two M6 screws
+MOVING = ("board", "lip", "leaf-shelf", "latch-lever", "latch-bail")
 
 STOWED = PIN_Z + D + t.SHELF_LIP_T                         # top of the folded board, its front lip on it
 _EYE = P.CATALOG["4843T13"]["head_d"] / 2
@@ -114,6 +126,10 @@ def _plate_welds(x, z0, z1, length):
     return K.join(*(K.bar([(x - length / 2, 0, z), (x - length / 2, g, z), (x - length / 2, 0, z + s * g)], (length, 0, 0)) for z, s in ((z0, -1), (z1, 1))))
 
 
+def latch(what, at, along, off, **k):
+    return bought.put("panel-apron-draw-latch", f"latch-{what}", f"Shelf transport latch, {what}", at, y=along, z=off, what=what, **k)
+
+
 def shelf(on_wall=True):
     out = []
     add = lambda *a, **k: out.append(Part(*a, **k))
@@ -135,6 +151,14 @@ def shelf(on_wall=True):
     add("anchor", "Chain-anchor bar", K.box(BAR_X0, 0, STAY_Z - ANCHOR / 2, t.SHELF_ANCHOR_L, BT, ANCHOR), "steel", "shelf-wall-backing", STEEL)
     for k, x in enumerate(EYE_X):
         add(f"stay-{k + 1}", "Chain stay with quick links", _stay(x), None, "shelf-chain", "#A9AEB6", make="bought")
+    block = K.box(LX - LB_W / 2, BT, LB_Z, LB_W, UNDER - BT, LB_H)
+    bore, deep = t.SHELF_LATCH_BORE
+    block = K.cut(block, *(K.rod((x, UNDER - deep, LM_Z), (0, 1, 0), bore / 2, deep + 1) for x in LM_X))
+    add("latch-block", "Latch keeper block", block, "plywood", "shelf-phenolic-ply", PLY)
+    out += latch("keeper", (LX, UNDER, LATCH_Z0), (0, 0, -1), (0, 1, 0))
+    for q in latch("lever", (LX, LATCH_Y0, BOT), (0, -1, 0), (0, 0, -1)) + latch("bail", (LX, LATCH_Y0, BOT), (0, -1, 0), (0, 0, -1), hang=True):
+        q.moves = True
+        out.append(q)
     if on_wall:
         add("wall", "Container wall", pinhole_wall(t.WALKWAY_NEAR_WIDE_X_L - 420, 2560, 0, t.C_HGT), "steel", "", "#C9C9C9", make="context")
     return out
@@ -150,6 +174,12 @@ def joints():
         under=("91166A270",) * t.SHELF_CLEAT_WASHER_N, moves=False)
     row([(x, BT, STAY_Z) for x in EYE_X], "Wall eye bolt", "4843T13 cut 7mm", "shelf-wall-eye-bolt", (0, -1, 0), [], 0, "anchor", wall=BT, moves=False)
     row([(x, EYE_Y, TOP) for x in EYE_X], "Corner eye bolt", "4843T13 cut 18mm", "shelf-eye-bolt", (0, 0, -1), [], 0, "board", nut="98965A106", wall=t.SHELF_T)
+    row([(x, UNDER - t.SHELF_LATCH_BORE[1], LM_Z) for x in LM_X], "Latch block screw", "91280A342", "walkway-clip-screw", (0, -1, 0), ["latch-block"], UNDER - BT - t.SHELF_LATCH_BORE[1],
+        "anchor", wall=BT, under=("93475A250",), moves=False)
+    six = lambda ends, d, key, th: row(ends, "Latch screw", "91070A252", "panel-apron-latch-screws", d, [key], th, "board" if key == "latch-lever" else "latch-block", hole=KB["hole"],
+                                       tap=t.WS6_L - th, moves=key == "latch-lever")
+    six([(LX + q * KB["keep_x"], UNDER + KB["keep_t"], KEEP_Z) for q in (-1, 1)], (0, -1, 0), "latch-keeper", KB["keep_t"])
+    six([(LX, LATCH_Y0 - q, BOT - KB["base_t"]) for q in KB["base_holes"]], (0, 0, 1), "latch-lever", KB["base_t"])
     lt, mid = t.SHELF_LIP_T, BOT + t.SHELF_T / 2
     lip = lambda ends, d, key: row(ends, "Edge-lip screw", "91070A252", "panel-apron-latch-screws", d, [key], lt, "board", hole=4, tap=t.SHELF_EDGE_LIP_BITE)
     lip([(x, FRONT + lt, mid) for x in lip_xs(X0 - lt, X1 + lt)], (0, -1, 0), "lip-front")
@@ -163,7 +193,6 @@ def joints():
 
 def neighbors():
     """What stands around the shelf: the deck, TAP-01's pipe, the battery bank, the electrical panel, and the cooler's transport place."""
-    import bought
     import electrical_def as E
     import walkway_def as W
     import water_clips_def
@@ -202,13 +231,22 @@ def build(on_wall=False, datum=False):
     return P.build(parts, J)
 
 
-def folded(parts, J, keys=("board", "lip", "leaf-shelf")):
-    """The moving half turned up about the hinge pin, for the stowed views: [(solid, color)]."""
+def stowed(parts, J, keys=MOVING):
+    """→ (parts, joints) of the shelf folded up about the hinge pin and latched."""
     m = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
     pin = (X0, PIN_Y, PIN_Z)
+    turn = lambda q: (q[0], PIN_Y - (q[2] - PIN_Z), PIN_Z + q[1] - PIN_Y)
+    shut = latch("bail", (LX, LATCH_Y0, BOT), (0, -1, 0), (0, 0, -1))[0].solid
     held = {p.key for p in parts if p.key.startswith(keys)}
-    moving = [(p.solid, p.color) for p in parts if p.key in held] + [(j.solid, "#B9BDC4") for j in J if held & {*j.through, j.into} and j.name != "Wall-leaf screw"]
-    return [(K.place(s, m, pin, pin), c) for s, c in moving]
+    ups = lambda j: held & {*j.through, j.into} and j.name != "Wall-leaf screw"
+    return ([replace(p, solid=K.place(shut if p.key == "latch-bail" else p.solid, m, pin, pin)) if p.key in held else p for p in parts],
+            [replace(j, solid=K.place(j.solid, m, pin, pin), at=turn(j.at), d=(j.d[0], -j.d[2], j.d[1])) if ups(j) else j for j in J])
+
+
+def folded(parts, J, keys=MOVING):
+    """The moving half of stowed(), for the views that show it by itself: [(solid, color)]."""
+    P1, J1 = stowed(parts, J, keys)
+    return [(q.solid, q.color) for p, q in zip(parts, P1) if p is not q] + [(q.solid, "#B9BDC4") for j, q in zip(J, J1) if j is not q]
 
 
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).

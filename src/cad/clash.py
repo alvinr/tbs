@@ -68,6 +68,7 @@ CONTACTS = [                                                  # (part, part, why
                            ("P-05 discharge", "P-05 -> X3 end-wall port"), (r"IBC-1 draw \(cap\)", "IBC-1 dip tube -> draw tee"), (r"IBC-2 draw \(cap\)", "IBC-2 dip tube -> draw tee"),
                            (r"IBC-3 draw \(cap\)", "IBC-3 dip tube -> BV-14 -> P-02/P-05 tee"), (r"IBC-4 draw \(cap\)", "IBC-4 dip tube -> BV-15 -> P-03"), (r"X1 fill \(IBC-1 cap\)", "X1 fill -> IBC-1 top cap"),
                            (r"X1 fill \(IBC-2 cap\)", "Fill tee -> IBC-2 top cap"))),
+    (r"^Shelf transport latch", r"^Shelf transport latch", "the latch's own pieces: its wire loop turns in the lever"),
     (r"^X\d .*camlock adapter", r"^X\d .*dust cap", "the dust cap closes over the camlock adapter"),
     (r"^Casting foam pad", r"^(Leaf top rail|EPDM strip, leaf top)", "the pad's edge, past the casting, squeezed against the end of the rail and its seal"),
     (r"^BV-05 -> BV-06 .*stripe$", r"^BV-05 -> BV-06 \(up the pinhole wall\)$", "the brown marking on the blue pipe"),

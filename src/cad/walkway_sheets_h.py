@@ -325,10 +325,11 @@ def band_view(s, spec, lx, ly, bx, by, kb):
     nums = [q for q, _ in band]
     s.title(bx + drawn * kb / 2, by + wide * kb + 19, f"BAND {name} — SHEET {letter}, cuts {min(nums)}–{max(nums)} of {n} · {fmt_num(wide)}×{fmt_mm(long_)} offcut (shown turned 90°)")
     ax = u.ax
-    ax.add_patch(Rectangle((0, 0), drawn, wide, zorder=2, **WASTE))
-    u.line([drawn, 0, 0, drawn], [0, 0, wide, wide], lw=1.8, zorder=2.5, clip=False)
     zz = wide / 5 if broken else 0
-    u.line([drawn, drawn, drawn + zz / 2, drawn - zz / 2, drawn, drawn], [0, wide / 2 - zz, wide / 2 - zz / 3, wide / 2 + zz / 3, wide / 2 + zz, wide], lw=1 if broken else 1.8, zorder=5, clip=False)
+    end = [(drawn - zz / 2, 0), (drawn - zz / 2, wide / 2 - zz), (drawn, wide / 2 - zz / 3), (drawn - zz, wide / 2 + zz / 3), (drawn - zz / 2, wide / 2 + zz), (drawn - zz / 2, wide)]
+    ax.add_patch(Polygon([(0, 0), *end, (0, wide)], closed=True, zorder=2, **WASTE))
+    u.line([end[0][0], 0, 0, end[-1][0]], [0, 0, wide, wide], lw=1.8, zorder=2.5, clip=False)
+    u.line(*zip(*end), lw=1 if broken else 1.8, zorder=5, clip=False)
     fs = 7.4 if wide * kb > 60 else 5.8
     spans = set()
     for a, b, w, h, label, rot in sorted(pcs, key=lambda p: p[1]):

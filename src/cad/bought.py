@@ -259,10 +259,35 @@ def coupling():
     return [("", K.rod((0, 0, 0), Z, t.COUPLING_HALF["D"] / 2, t.COUPLING_HALF["L"]), FITTING)]
 
 
+def draw_latch(what, hang=False):
+    """1590A13 draw latch, one of its three pieces: `keeper`, `lever` (with its base) or `bail`, the wire loop, which hangs off the lever's pivot when let go.
+    Origin: middle of the keeper's outer edge, on the mounting face; y along the latch toward the lever, z away from the face."""
+    d = t.DRAW_LATCH
+    flat = lambda w, y0, y1, z0, z1: K.box(-w / 2, y0, z0, w, y1 - y0, z1 - z0)
+    if what == "keeper":
+        lip = 1.6
+        return [("", K.join(flat(d["keep_w"], 0, d["keep_l"], 0, d["keep_t"]), flat(d["hook_w"], 0, d["hook_l"], 0, d["keep_t"]), flat(d["hook_w"], d["hook_l"] - lip, d["hook_l"], 0, d["hook_h"]),
+                            flat(d["hook_w"], d["hook_l"] - 4, d["hook_l"], d["hook_h"] - lip, d["hook_h"])), "#A8ACB4")]
+    if what == "lever":
+        w, th = d["body_w"], 1.6
+        body = K.cut(flat(w, d["body_0"], d["body_1"], d["base_t"], d["body_h"]), flat(w - 2 * th, d["body_0"] + 6, d["body_1"] + 1, d["base_t"] - 1, d["body_h"] - th),
+                     flat(w + 2, d["body_0"] - 1, d["body_0"] + 6, 0, 6))
+        ears = [K.box(q * (d["base_w"] / 2 - th) - (th if q < 0 else 0), d["base_0"], 0, th, d["body_1"] - d["base_0"], 6) for q in (-1, 1)]
+        return [("", K.join(flat(d["base_w"], d["base_0"], d["base_1"], 0, d["base_t"]), body, *ears, flat(w, d["body_1"] - 1, d["L"], d["H"] - 3.2, d["H"])), "#8A8F98")]
+    w, a, y0, y1, z0 = d["bail_w"] / 2, d["bail_d"], d["bail_0"], d["bail_1"], d["bail_z"]
+    side = [K.box(q * w - (a if q > 0 else 0), y0, z0, a, y1 - y0, a) for q in (-1, 1)]
+    pivots = [K.box(w - 4.5 if q > 0 else -w, y1 - a, z0, 4.5, a, a) for q in (-1, 1)]
+    loop = K.join(flat(d["bail_w"], y0, y0 + a, z0, z0 + a), *side, *pivots)
+    if hang:
+        c = (0, y1 - a / 2, z0 + a / 2)
+        loop = K.place(loop, [[1, 0, 0], [0, 0, 1], [0, -1, 0]], c, c)
+    return [("", loop, "#6A7078")]
+
+
 ITEMS = {"valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-sv01": sample_valve, "sample-tap-sv02": sample_valve, "sv-spout": spout,
          "check-valve-half": check_valve, "tee-half": tee, "pvc-female-adapter-half": female_adapter, "pvc-adapter-half": male_adapter, "ibc-npt-bushing": cap_bushing,
          "bulkhead-2in": bulkhead, "camlock-2in-male": camlock, "camlock-dust-cap-2in": dust_cap, "ibc-cap-vent-stopper": dosing_plug, "tray-pickup-strainer": strainer,
-         "coupling-half": coupling,
+         "coupling-half": coupling, "panel-apron-draw-latch": draw_latch,
          "shurflo-2088": pump, "seaflo-accumulator": accumulator, "acc-band-clamp": band_clamp, "bigblue-housing": filter_housing, "valve-v050fp-supply": ball_valve, "valve-v050fp-wall": ball_valve, "valve-v050fp-corridor": ball_valve, "pipe-support-clips": loop_clamp,
          "ibc-tote-1000l": tote, "tote-corner-tube": tote_corner_tube, "ibcf-antislip-mat": friction_pad, "ibc-top-cap": tote_cap, "ibc-breather": breather, "lifepo4-100ah": battery, "solar-stow-straps": battery_strap, "evap-cooler-mc18m": cooler}
 SIZED = {"pipe-support-clips": lambda od: "pipe-support-clips" if od < 24 else "pipe-support-clips-3q"}

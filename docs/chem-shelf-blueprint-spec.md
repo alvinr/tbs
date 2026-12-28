@@ -34,7 +34,7 @@ the shelf on the same M6 tee-nut family used everywhere else.
 | **Piano hinge** | 600 mm **bolt-on** SS piano hinge, supplied **blank** (drill leaves to the tee-nut pitch) — **shelf leaf** machine-screwed (M6 into the ply tee-nut row); **wall leaf** to the ¼in cleat, its row 30 mm below the pin line (the shelf leaf's is 25 mm off it) so that the screw heads clear the board. *(Was weld-on; bolt-on because the ply attaches by tee-nut, not weld.)* |
 | **Stays** | **2 × 304 SS chain** — an **M8 eye bolt** (4843T13) threaded into an M8 ply tee-nut at each front corner ↔ an **M8 eye bolt** in the wall's anchor bar (tapped M8) 280 mm above the hinge. Its 18 mm thread finishes flush with the ply underside (the tee-nut carries the thread), so nothing stands proud of the work surface. Length-adjustable by link + quick-link. Tension-only. |
 | **Wall side** | Piano-hinge cleat + 2 chain-anchor points bolt to **two flat 5/16in steel pieces welded to the same two wall crests**, a backing plate for the hinge and one 620 × 80 mm bar across both eyes, which stand over hollows (M8×16 over two washers into the plates, tapped M8, the tips ending inside the plates' wall face even with the longest bolt and thinnest washers). |
-| **Transport latch** | Over-center / barrel latch at the top secures the folded-up board. |
+| **Transport latch** | Draw latch 1590A13: the lever on the board's underside near the front edge, the keeper on a plywood block screwed to the anchor bar. |
 | **M5×16 CSK** | **ELIMINATED** — the M5 family retires with this round (`fastener-standardization.md`). |
 
 ## Load basis
@@ -86,7 +86,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 3. **M8 eye bolt ×2** — McMaster **4843T13** ($7.80 ea) — chain wall anchors into the anchor bar (tapped M8).
 4. **304 SS chain** — McMaster **3392T51** ($23.79/3 ft) — about 0.5 m used.
 5. **304 SS quick-links ×4** — McMaster **8947T25** ($2.90 ea).
-6. **Transport latch ×1** — reuse the hinged-panel **cam latch 1619A74** (standard-part reuse — retires the est zinc toggle).
+6. **Transport latch ×1** — **draw latch 1590A13**, from the light-trap apron's 10-pack.
 
 *Resolved:* the hinge-leaf screw is `bolt-m6x16-ss` on both leaves (8 off).
 
@@ -94,7 +94,7 @@ tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely
 - **Lip material** → **HDPE on all 4 edges** (closed tray; inert in the splash zone — plywood would violate the dry/backing-only rule). Offcut of the light-trap HDPE stock, no new SKU.
 - **Board face** → **UV-coated white ply** (`BPI6WUV2I`, already sourced, nests with the EP backboard) — adequate for pH 3–4 citric + cyanotype, and white for chemistry visibility. (Retires the stale "phenolic" prose.)
 - **Tee-nut count** → **6** (4 hinge row + 2 front-corner eye bolts).
-- **Transport latch** → **cam latch 1619A74** (standard-part reuse of the hinged-panel latch; the toggle is retired).
+- **Transport latch** → **draw latch 1590A13** (standard-part reuse of the apron strips' latch).
 
 ## Not in scope
 The wall backing plates + tapped M8 group + the pinhole-wall crest welding are the existing wall interface

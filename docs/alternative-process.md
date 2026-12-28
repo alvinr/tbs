@@ -740,7 +740,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.4 — Set all four corners to matching depth, throw the three rail brakes (BL, BR, TR) and tighten the three slide levers.
 - [ ] A5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] A5.5.6 — Knock down the **demountable brace cage**.
-- [ ] A5.5.7 — Fold up the **chemistry prep shelf** and close its **1590A13 draw latch** onto the block above it.
+- [ ] A5.5.7 — Fold up the **chemistry prep shelf** and turn its **latch handle** a quarter turn, until the handle and the cam behind it point down.
 - [ ] A5.5.8 — Turn the **drum** until its opening faces the walkway.
 - [ ] A5.5.9 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
 - [ ] A5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.

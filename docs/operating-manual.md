@@ -299,7 +299,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ### 1.7 Walkway and Tray (if not done in Phase 0)
 - [ ] 1.7.1 — Fit the **walkway gratings** (§0.5.5).
 - [ ] 1.7.2 — Lay the **LDPE liner** (§0.5.8).
-- [ ] 1.7.3 — Hold the folded **chemistry prep shelf** and release its **1590A13 draw latch** (top edge, room side).
+- [ ] 1.7.3 — Hold the folded **chemistry prep shelf** and turn its **latch handle** a quarter turn, from down to level.
 - [ ] 1.7.4 — Lower the **board** onto its two chain stays.
 - [ ] 1.7.5 — Check both chains are taut and their quick-links closed.
 - [ ] 1.7.6 — Check the **board** is level.
@@ -684,7 +684,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.4 — Set all four corners to matching depth, throw the three rail brakes (BL, BR, TR) and tighten the three slide levers.
 - [ ] 5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] 5.5.6 — Knock down the **demountable brace cage**.
-- [ ] 5.5.7 — Fold up the **chemistry prep shelf** and close its **1590A13 draw latch** onto the block above it.
+- [ ] 5.5.7 — Fold up the **chemistry prep shelf** and turn its **latch handle** a quarter turn, until the handle and the cam behind it point down.
 - [ ] 5.5.8 — Turn the **drum** until its opening faces the walkway.
 - [ ] 5.5.9 — Twist the **drum-lock knob** (on the drum floor) out of its rest notch.
 - [ ] 5.5.10 — Nudge the **drum** until the pin clicks into its receiver block.
@@ -821,7 +821,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 
 | Interval | Task |
 |----------|------|
-| Monthly | Inspect the hinge, chain stays, quick-links, the four M8 eye bolts (two at the wall anchors, two in the board's front-corner tee-nuts), the wall-plate bolts and the draw latch with its block's two screws for corrosion and tightness |
+| Monthly | Inspect the hinge, chain stays, quick-links, the four M8 eye bolts (two at the wall anchors, two in the board's front-corner tee-nuts), the wall-plate bolts and the cam latch for corrosion and tightness |
 
 Deployment and stowing are in §1.7.3 and §5.5.7.
 

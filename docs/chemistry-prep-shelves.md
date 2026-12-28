@@ -97,8 +97,9 @@ bolt** (4843T13, into an M8 tee-nut) in each front corner. The bolt comes with 3
 board's underside, and the wall pair to 7 mm, so its tip stays inside the anchor bar. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level. Each stay takes about 230 mm of chain, so one 3 ft length makes both.
 
-**Transport latch:** a **draw latch** ([1590A13](https://www.mcmaster.com/1590A13/)) on the board's underside near the front edge hooks a keeper on the wall and
-holds the folded board. The keeper sits on a 90 × 30 × 34.5 mm plywood block, screwed to the anchor bar with two M6 × 40 screws. With the shelf in use, the latch's loose wire loop hangs 37 mm below the board.
+**Transport latch:** a small [L-handle cam latch](https://www.mcmaster.com/4955N11/) (4955N11) holds the folded board against the wall. It sits in the lower leg of a
+60 mm piece of 2-1/2in steel angle welded under the chain-anchor bar, at X1,410 mm, its handle toward the room. Handle down, its cam lies 12 mm over the
+board's edge, on a strip of 1.5 mm felt under the board; a quarter turn puts the cam level and the board folds past it with 3 mm to spare (Sheets 3 and 5).
 
 ![Chemistry Prep Shelf — Sheet 3: Hinge + stay detail](assets/shelf-sheet3.png)
 
@@ -118,6 +119,8 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Wall eyebolt (the same, 51° off its axis, 10% of in-line rating assumed) | 83 N | 400 N | **4.8** |
 | Chain-anchor bar, bending between the outer eye and the nearer wall flat (142mm) | 9 MPa | 250 MPa (yield) | **28** |
 | Wall flat behind the bar's top weld, one chain pulling | 40 MPa | 250 MPa (yield, grade assumed) | **6** |
+| Transport latch's angle, 300 N pulled at the folded board (assumed) | 97 MPa | 250 MPa (yield) | **2.6** |
+| Weld of that angle to the bar, 3 mm fillet above and below | 56 N/mm | 611 N/mm | **11** |
 | Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
@@ -169,7 +172,7 @@ acceptable because the shelf is down only while mixing.
 5. Cut the thread of two M8 eye bolts (4843T13) to 18 mm and of the other two to 7 mm; touch up the cut ends with zinc paint. Thread an 18 mm one into each front-corner M8 tee-nut, flush with the ply underside.
 6. Screw an eye bolt, its thread cut to 7 mm, into each end of the anchor bar, 280 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
-8. Screw the latch block to the anchor bar (2 × M6 × 40, a washer under each) and the keeper to the block; open the keeper's two holes to Ø3.7 first, for the #6 × 5/8in screws. Fold the board up, check that the closed latch lines up with the lever's two pilots (Sheet 4), then screw the lever on. Verify the board folds up flat and latches clear of the wall equipment.
+8. Fit the cam latch (4955N11) in the steel angle: file the hole to the latch's own shape, fit the longest of its three cams on the square, pointing the same way as the handle. Fold the shelf up, close the latch, hold the angle against the anchor bar with the cam on the board's edge and tack it. Fold the shelf down and up past the open latch, take the latch out, weld the angle (Sheet 5) and refit it. Stick 30 mm of the panel's felt tape under the board where the cam lands (Sheet 4).
 9. Verify: deployed level + rigid under load; folded-up clear of the evap stow and walkway.
 
 ---
@@ -194,7 +197,7 @@ the [Operating Manual](operating-manual.md).
 ## 9. Source References
 
 1. [McMaster-Carr 14835A33](https://www.mcmaster.com/14835A33/) — 304 SS extra-clearance continuous hinge, 3in open, 1½in leaf.
-2. [McMaster-Carr 1590A13](https://www.mcmaster.com/1590A13/) — draw latch (transport latch).
+2. [McMaster-Carr 4955N11](https://www.mcmaster.com/4955N11/) — miniature L-handle cam latch (transport latch).
 3. [Home Depot BPI6WUV2I](https://www.homedepot.com/p/302874373) — 18 mm UV-coated white plywood (work surface).
 4. [Walkway System Report](walkway-report.md) — walkway deck height and the widened near-walkway section.
 5. [Equipment Layout Report](equipment-layout-report.md) — optical cone clearance and pinhole-wall zones.

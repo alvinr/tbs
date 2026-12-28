@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from tbs_constants import (SHELF_W, SHELF_DEPTH, SHELF_T, SHELF_STAY_RISE, SHELF_X_L, SHELF_EYE_IN, SHELF_FLATS_X,  # noqa: E402
-                           SHELF_ANCHOR_H, SHELF_BACKING_T, SHELF_WELD_HINGE_L, CONTAINER_CORR_CREST, CONTAINER_WALL_SHEET_T)
+                           SHELF_ANCHOR_H, SHELF_BACKING_T, SHELF_LATCH_ANGLE, SHELF_LATCH_ANGLE_Z0, SHELF_LATCH_Z, SHELF_LATCH_PULL, SHELF_WELD_LEG, CAM_LATCH, SHELF_WELD_HINGE_L, CONTAINER_CORR_CREST, CONTAINER_WALL_SHEET_T)
 
 # ── Design basis ─────────────────────────────────────────────────────────────
 G            = 9.81
@@ -40,6 +40,7 @@ EYEBOLT_CAP_N = 900 * LBF_N        # M8 eyebolt 4843T13: 900 lb vertical capacit
 EYEBOLT_ANGLE_FACTOR = 0.30
 EYEBOLT_WALL_FACTOR = 0.10
 # 4-prong tee-nut pull-out in 18mm plywood (M6 hinge row; M8 front corners) — conservative published/testable floor.
+WELD_ALLOW = 0.6 * 480.0             # E70 weld metal, shear on the throat (MPa)
 FY_MILD = 250.0                      # A36 yield (MPa); also taken for the wall sheet, whose grade is not yet known
 EYE_OFF_WALL = 45.0                  # the chain pulls no further than this from the wall sheet (mm)
 TNUT_PULLOUT_N = 1300.0            # N (a 4-prong tee-nut in 18mm ply pulls out well above 1kN)
@@ -107,6 +108,13 @@ def compute():
     # the flat behind the top weld: a strip held at both folds, one flat wide by spread, the weld's length loaded
     s_flat = 6 * top_weld / CONTAINER_CORR_CREST * CONTAINER_CORR_CREST / 8 * (2 - SHELF_WELD_HINGE_L / CONTAINER_CORR_CREST) / CONTAINER_WALL_SHEET_T**2
 
+    # Transport latch's angle: a pull on the folded board at the cam's tip bends its level leg at the bar and turns the weld's two lines against each other.
+    leg, th, long = SHELF_LATCH_ANGLE
+    m_latch = SHELF_LATCH_PULL * (SHELF_LATCH_ANGLE_Z0 + leg - th / 2 - SHELF_LATCH_Z + CAM_LATCH["cam_l"])
+    s_angle = m_latch / (long * th**2 / 6.0)
+    weld = (m_latch / (th + 2 * SHELF_WELD_LEG / 3) + SHELF_LATCH_PULL / 2) / long
+    weld_cap = 0.707 * SHELF_WELD_LEG * WELD_ALLOW
+
     # 4. Piano hinge back-edge — reaction spread over 600mm; per-tee-nut screw share is tiny.
     #    (checked as a distributed reaction, not a governing element)
 
@@ -118,6 +126,7 @@ def compute():
         "eye": (t_chain, eye_cap, sf_eye),
         "eye_wall": (t_chain, wall_cap, wall_cap / t_chain),
         "bar": (s_bar, FY_MILD, FY_MILD / s_bar), "flat": (s_flat, FY_MILD, FY_MILD / s_flat), "bar_arm": arm,
+        "angle": (s_angle, FY_MILD, FY_MILD / s_angle), "latch_weld": (weld, weld_cap, weld_cap / weld),
         "tnut": (r_corner, TNUT_PULLOUT_N, sf_tnut),
     }
 
@@ -143,6 +152,8 @@ def _fmt(r):
     row("wall eyebolt (at a tenth)", *r["eye_wall"], "N")
     row("chain-anchor bar bending", *r["bar"], "MPa")
     row("wall flat behind the bar's top weld", *r["flat"], "MPa")
+    row("latch angle bending", *r["angle"], "MPa")
+    row("latch angle weld", *r["latch_weld"], "N/mm")
     row("front-corner tee-nut pull-out", *r["tnut"], "N")
     lines.append("  Every element clears with large margin — the 18mm ply + 2 chain stays carry the 25kg")
     lines.append("  mixing load comfortably; the steel perimeter frame is not structurally required.")
@@ -167,6 +178,8 @@ def table_md():
         f"| Wall eyebolt (the same, {r['chain_ang']:.0f}° off its axis, 10% of in-line rating assumed) | {w_dem:.0f} N | {w_cap:,.0f} N | **{w_sf:.1f}** |",
         f"| Chain-anchor bar, bending between the outer eye and the nearer wall flat ({r['bar_arm']:.0f}mm) | {r['bar'][0]:.0f} MPa | {r['bar'][1]:.0f} MPa (yield) | **{r['bar'][2]:.0f}** |",
         f"| Wall flat behind the bar's top weld, one chain pulling | {r['flat'][0]:.0f} MPa | {r['flat'][1]:.0f} MPa (yield, grade assumed) | **{r['flat'][2]:.0f}** |",
+        f"| Transport latch's angle, {SHELF_LATCH_PULL} N pulled at the folded board (assumed) | {r['angle'][0]:.0f} MPa | {r['angle'][1]:.0f} MPa (yield) | **{r['angle'][2]:.1f}** |",
+        f"| Weld of that angle to the bar, {SHELF_WELD_LEG} mm fillet above and below | {r['latch_weld'][0]:.0f} N/mm | {r['latch_weld'][1]:.0f} N/mm | **{r['latch_weld'][2]:.0f}** |",
         f"| Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | {n_dem:.0f} N | {n_cap:,.0f} N (assumed) | **{n_sf:.0f}** |",
     ]
     return "\n".join(rows)

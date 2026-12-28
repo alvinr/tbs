@@ -96,24 +96,26 @@ def sheet2():
     v.dv(x + 76, top, under, f"{fmt_mm(under - top)}\nclearance", right=True, ref=(t.EVAP_STOW_W - 5, 230))
     v.dh(D.PIN_Y, D.FRONT, y + 224, f"{fmt_mm(t.SHELF_DEPTH)} deep", ref=D.BOT, above=False)
     v.see(["latch"], fasteners=False, zorder=2)
-    w.see(["latch-block", "latch-keeper"], solids=D.folded(parts, J), fasteners=False, zorder=5)
+    s.parts = D.stowed(parts, J)[0]
+    w.see(["latch"], solids=D.folded(parts, J), fasteners=False, zorder=5)
+    s.parts = parts
     fold = D.PIN_Z + t.SHELF_DEPTH
     w.dv(x + 250 + 142, 0, fold, f"folded top {fmt_mm(round(fold))} AFF", ref=(420, 45), right=True)
-    w.lead(38, 1190, x + 250 + 44, y + 262, "SHELF folded UP\nagainst the wall;\nchains slack, draw latch holds it", color=GHOST)
-    w.lead(D.UNDER + 9, D.KEEP_Z - 30, x + 250 + 44, y + 294, f"DRAW LATCH 1590A13\nat X{D.LX} (Sheet 3)", color=STEEL)
+    w.lead(38, 1190, x + 250 + 44, y + 262, "SHELF folded UP\nagainst the wall;\nchains slack, cam latch holds it", color=GHOST)
+    w.lead(D.LY + 10, D.LZ, x + 250 + 44, y + 294, f"CAM LATCH 4955N11\nat X{D.LX} (Sheet 3)", color=STEEL)
     r = EYE["head_h"]
     w.lead(-15, D.PIN_Z + t.SHELF_DEPTH - 20, x + 250 - 8, y + 298, f"corner eye bolt stands {fmt_mm(r)}\noff the board: it needs a\ncorrugation valley here", color="#B00020", ha="right")
     s.notes(["FOLD-DOWN MECHANISM (SECTION):", f"1. Piano hinge (back edge, Z{t.SHELF_H}) on the pinhole wall.",
              f"2. In use: folds DOWN to horizontal, held level by {t.SHELF_STAY_N} SS chain stays from the wall above.",
-             f"3. Transport: folds UP flat against the wall, under the chain anchors (board top Z{round(fold)}, front lip Z{round(D.STOWED)}); the draw latch holds it.",
-             f"4. Evap cooler (top Z{top}) slides under the deployed shelf (underside Z{under}) — {under - top}mm clearance, {round(K.bounds(next(p.solid for p in parts if p.key == 'latch-bail'))[0][2]) - top}mm under the latch's loose wire loop.",
+             f"3. Transport: folds UP flat against the wall, under the chain anchors (board top Z{round(fold)}, front lip Z{round(D.STOWED)}); the cam latch holds it.",
+             f"4. Evap cooler (top Z{top}) slides under the deployed shelf (underside Z{under}) — {under - top}mm clearance.",
              f"5. Cut through the left stay (X{cut}); the hinge fasteners of the next station (X{D.XS[0]:.0f}) are turned into the section."])
     return s
 
 
 def sheet3():
     parts, J = D.build(on_wall=True)
-    s = Sheet(3, "DETAIL — PIANO HINGE (WALL LEAF DOWN) + STAY + TRANSPORT LATCH", "SECTION 1:1.5 · HINGE DETAIL 2:1 · LATCH 1:1", parts, J, size=(S.W + 180, S.H))
+    s = Sheet(3, "DETAIL — PIANO HINGE (WALL LEAF DOWN) + STAY + TRANSPORT LATCH", "SECTION 1:1.5 · HINGE DETAIL 2:1 · LATCH 1:1", parts, J, size=(S.W + 330, S.H))
     k, x, y = 1 / 1.5, 92, 70
     z0 = 985
     v = s.view(x, y, 205, 308, k, -45, z0, "SECTION THROUGH THE LEFT STAY (1:1.5)\nhinge fasteners turned into the cut", look="left")
@@ -145,23 +147,33 @@ def sheet3():
     w.lead(D.BT + D.CT + 6, D.M8_Z, x + 88, y + 44, f"{fmt_in(D.CT)} HINGE CLEAT, tapped M6 for the wall leaf;\n{D.HINGE_N}× M8 × {fmt_mm(t.SHELF_CLEAT_BOLT_L)} + {t.SHELF_CLEAT_WASHER_N} washers through it into the\nplate, tip {fmt_mm(-t.SHELF_CLEAT_BOLT_TAIL)} inside its wall face")
     w.lead(D.PIN_Y + 28, D.BOT + 5, x + 118, y + 106, "M6 tee-nut 98965A320")
     w.lead(D.PIN_Y + 45, D.TOP + 11, x + 100, y + 206, f"{fmt_in(t.SHELF_BACK_LIP_T)} HDPE back lip,\nbutts the hinge leaf")
-    x, y, k, z0 = 590, 170, 1, 1240
-    q = s.view(x, y, 100, 158, k, -36, z0, f"TRANSPORT LATCH (1:1), board folded up\nand latched, cut at X{D.LX}", look="left")
+    x, y, k, z0 = 592, 170, 1, 1240
+    q = s.view(x, y, 122, 166, k, -36, z0, f"TRANSPORT LATCH (1:1), board folded up\nand latched, cut at X{D.LX}", look="left")
     s.parts, s.js = D.stowed(parts, J)
     q.see(["latch"], fasteners=False, past=D.LX)
-    q.cut(D.LX, ["wall", "anchor", "latch", "board", "lip"], pull=32)
-    s.parts, s.js = parts, J
-    q.lead(3, D.STAY_Z + 24, x + 60, y + 140, "ANCHOR BAR, tapped M6")
-    q.lead(30, D.LM_Z + 6, x + 104, y + 122, f"KEEPER BLOCK {fmt_num(D.LB_W)} × {fmt_num(D.LB_H)} × {fmt_mm(round(D.UNDER - D.BT, 1))},\n2× M6 × {fmt_mm(P.CATALOG['91280A342']['L'])} into the bar (Sheet 5)")
-    q.lead(D.UNDER + 6, D.LATCH_Z0 - 13.5, x + 104, y + 96, "DRAW LATCH 1590A13: keeper,\nwire loop, lever")
-    q.lead(D.UNDER - 5, D.KEEP_Z - 37.3, x + 104, y + 64, f"#6 × 5/8in: tip {fmt_mm(round(t.SHELF_T - t.WS6_L + D.KB['base_t'], 1))} short of\nthe work surface")
+    q.cut(D.LX, ["wall", "anchor", "latch", "weld-latch", "board", "lip"], pull=32)
+    R = x + 126
+    q.lead(3, D.STAY_Z + 24, x + 60, y + 152, "ANCHOR BAR")
+    q.lead(D.LY - 12, D.LA_TOP - 1, R, y + 142, f"STEEL ANGLE 2-1/2 × 2-1/2 × {fmt_in(D.LA_T)},\n{fmt_mm(D.LA_L)} long, welded to the bar (Sheet 5)")
+    q.lead(D.LY + D.KL["out"], D.LZ + 2, R, y + 100, "CAM LATCH 4955N11,\nits longest cam fitted")
+    q.lead(D.UNDER + 0.8, 1292, R, y + 24, f"FELT PAD {fmt_mm(D.PAD_T)}, under\nthe board (Sheet 4)")
     q.lead(20, D.STOWED - 2, x - 6, y + 40, "FRONT LIP", ha="right")
     q.lead(26, 1256, x - 6, y + 14, "WORK SURFACE\nfaces the wall", ha="right")
-    q.dv(x + 97, D.STOWED, D.LB_Z, fmt_mm(round(D.LB_Z - D.STOWED, 1)), ref=(D.UNDER, D.UNDER), right=True)
-    q.dh(D.BT, D.UNDER, y + 116, fmt_mm(round(D.UNDER - D.BT, 1)), ref=D.LB_Z + D.LB_H)
+    tip = D.LZ - D.KL["cam_l"]
+    q.dv(x + 124, tip, D.STOWED, fmt_mm(round(D.STOWED - tip, 1)), ref=(D.LY - D.KL["cam_far"], D.UNDER), right=True)
+    q.dh(0, D.LY, y - 6, f"{fmt_mm(round(D.LY, 1))} to the angle's room face", ref=(z0, D.LA_Z0), above=False)
+    x = 792
+    q = s.view(x, y, 84, 166, k, D.LX + 42, z0, "THE SAME, from the room (1:1)\nclosed; dashed: open", look="near")
+    q.see(["anchor", "latch", "board", "lip-front"], skip=["latch-pad"], fasteners=False)
+    for p in D.latch(False):
+        if p.key != "latch-body":
+            lo, hi = K.bounds(p.solid)
+            q.rect(lo[0], lo[2], hi[0] - lo[0], hi[2] - lo[2], fc="none", ec=C_OUT, lw=0.9, ls=(0, (4, 2)), zorder=20)
+    s.parts, s.js = parts, J
     s.notes(["NOTES", f"The board's back edge is on the hinge pin line, {fmt_mm(round(D.PIN_Y, 1))} off the wall (plate + cleat + half the barrel), so its front edge is at Yd {fmt_mm(round(D.FRONT, 1))}.",
              "Chain 3392T51 with an 8947T25 quick link at each end; the link each quick link takes sets the level.",
-             "The latch pulls the folded board up toward the bar. To let it go: hold the board, lift the lever, turn the wire loop off the keeper."])
+             "Latch: a quarter turn of the handle. Down: the cam lies over the folded board's edge. Level: the board folds past it. The cam goes on its square pointing the same way as the handle.",
+             "The latch's drawing gives no size for its flange, nut, clamp screw and the far face of the cam's tip (0.92in from the mounting face): they are scaled from it."])
     return s
 
 
@@ -224,13 +236,10 @@ def sheet4():
     v.lead(D.X1 + 2, D.PIN_Y + 140, R, y + 82, f"{fmt_in(t.SHELF_LIP_T)} HDPE edge lips, {fmt_mm(t.SHELF_LIP_EDGE_H)} tall\n(front + ends, on the ply edge)")
     v.lead(D.X1 - 13, D.PIN_Y + D.LEAF + 6, R, y + 52, f"{fmt_in(t.SHELF_BACK_LIP_T)} HDPE back lip on the top,\nbutts the hinge leaf")
     v.lead(D.XS[-1], Y + D.GAUGE, R, y + 26, f"{fmt_num(D.HINGE_N)}× {fmt_dia(8)} M6 tee-nut, hinge row")
-    under = [D.LATCH_Y0 - q for q in D.KB["base_holes"]]
-    for q in under:
-        v.circle(D.LX, q, D.SX / 2, ls=(0, (2, 1.5)), lw=0.7)
-    v.dh(D.X0, D.LX, y + 72, fmt_mm(D.LX - D.X0), ref=(D.FRONT, under[1]))
-    v.dv(x + 31, Y, under[1], fmt_mm(round(under[1] - Y, 1)), ref=(D.XS[0], D.LX), lbl_bg=True)
-    v.dv(x + 21, Y, under[0], fmt_mm(round(under[0] - Y, 1)), ref=(D.XS[0], D.LX), lbl_bg=True)
-    v.lead(D.LX, under[0], x + 150, y + 90, "2× pilot from BELOW for the transport latch,\n#6 × 5/8in, 14mm deep", ha="right")
+    py = D.FRONT + t.SHELF_LIP_T - t.SHELF_LATCH_PAD_IN - D.PAD_W
+    v.rect(D.LX - D.PAD_L / 2, py, D.PAD_L, D.PAD_W, fc="none", ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=7)
+    v.dh(D.X0, D.LX - D.PAD_L / 2, y + 72, fmt_mm(D.LX - D.PAD_L / 2 - D.X0), ref=(D.FRONT, py))
+    v.lead(D.LX, py, x + 150, y + 90, f"FELT PAD on the UNDERSIDE, {fmt_num(D.PAD_L)} × {fmt_mm(D.PAD_W)}, {fmt_mm(t.SHELF_LATCH_PAD_IN)} in from\nthe front lip's face: the latch's cam lands here", ha="right")
     v.poly([(D.X1 - 25, Y), (D.X1 - 15, Y), (D.X1 - 20, Y - 7)], fc=C_OUT, zorder=9).set_clip_on(False)
     v.line([D.X1 - 20, D.X1 + 30], [Y - 7, Y - 7], clip=False)
     v.text(D.X1 + 30, Y - 7, "A", fs=9, bold=True, bbox=dict(fc="white", ec=C_OUT, lw=1, pad=2.5))
@@ -258,7 +267,7 @@ def sheet4():
 
 def sheet5():
     parts, J = D.build()
-    s = Sheet(5, "WALL PLATE + ANCHOR BAR + HINGE CLEAT + PIANO HINGE DRILLING", "PLATES + HINGE 1:2 · LATCH BLOCK 1:1", parts, J, size=(S.W + 60, S.H + 14))
+    s = Sheet(5, "WALL PLATE + ANCHOR BAR + HINGE CLEAT + LATCH ANGLE + PIANO HINGE DRILLING", "PLATES + HINGE 1:2 · LATCH ANGLE 1:1", parts, J, size=(S.W + 60, S.H + 14))
     s.MONO = True
     k, x = 1 / 2, 70
     X = [D.X1, *reversed(D.XS), D.X0]                      # left to right on the page
@@ -298,50 +307,40 @@ def sheet5():
     y, z0, z1 = 250, D.STAY_Z - D.ANCHOR / 2, D.STAY_Z + D.ANCHOR / 2
     bx0, bx1 = D.BAR_X0, D.BAR_X0 + t.SHELF_ANCHOR_L
     a = s.view(x - 5, y, 314, 44, k, bx1 + 4, z0 - 4, None, look="near")
-    s.title(x, y + 48, f"CHAIN-ANCHOR BAR ×1 — {fmt_in(D.BT)} steel; {t.SHELF_STAY_N}× TAPPED M8, {len(D.LM_X)}× TAPPED M6", ha="left")
+    s.title(x, y + 48, f"CHAIN-ANCHOR BAR ×1 — {fmt_in(D.BT)} steel; {t.SHELF_STAY_N}× TAPPED M8", ha="left")
     a.see(["anchor"], fasteners=False, mono=True)
     a.see(["weld-anchor"], fasteners=False)
     for q in D.EYE_X:
         a.thread_end(q, D.STAY_Z, 8)
-    for q in D.LM_X:
-        a.thread_end(q, D.LM_Z, 6)
-    run = [(bx1, z0), (D.EYE_X[1], D.STAY_Z), (D.LM_X[1], D.LM_Z), (D.LM_X[0], D.LM_Z), (D.EYE_X[0], D.STAY_Z), (bx0, z0)]
+    a.rect(D.LX - D.LA_L / 2, D.LA_TOP - D.LA_T, D.LA_L, D.LA_T, fc="none", ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=8)
+    a.see(["weld-latch"], fasteners=False)
+    e1, e0 = D.LX + D.LA_L / 2, D.LX - D.LA_L / 2
+    run = [(bx1, z0), (D.EYE_X[1], D.STAY_Z), (e1, D.LA_TOP), (e0, D.LA_TOP), (D.EYE_X[0], D.STAY_Z), (bx0, z0)]
     for (p0, za), (p1, zb) in zip(run, run[1:]):
         a.dh(p0, p1, y - 5, fmt_mm(p0 - p1), ref=(za, zb), above=False)
     a.dh(bx1, bx0, y - 15, fmt_mm(bx1 - bx0), ref=z0, above=False)
     a.dv(x - 9, z0, D.STAY_Z, fmt_mm(D.ANCHOR / 2), ref=(bx1, D.EYE_X[1]))
-    a.dv(x - 21, z0, z1, fmt_mm(D.ANCHOR), ref=bx1)
-    a.dv(x + 311, z0, D.LM_Z, fmt_mm(D.LM_Z - z0), ref=(D.LM_X[0], bx0), right=True)
-    a.lead(D.LM_X[1], D.LM_Z, x + 175, y + 34, f"{len(D.LM_X)}× TAPPED M6 —\nlatch block's screws", ha="right")
+    a.dv(x - 33, z0, z1, fmt_mm(D.ANCHOR), ref=bx1)
+    a.dv(x - 21, z0, D.LA_TOP, fmt_mm(D.LA_TOP - z0), ref=(bx1, e1))
+    a.lead(e1, D.LA_TOP + 1, x + 158, y + 30, f"LATCH ANGLE (dashed), WELD {fmt_mm(t.SHELF_WELD_LEG)}\nfillet × {fmt_mm(D.LA_L)}, above and below its leg", ha="right", color=S.WELD)
     a.lead(D.EYE_X[0], D.STAY_Z, R, y + 30, f"TAPPED M8 — chain eye bolt,\nthread cut to {fmt_mm(t.SHELF_EYE_CUT_WALL)}")
     a.lead(t.SHELF_FLATS_X[0] - 12, z0 - 1, R, y + 4, f"WELD {fmt_mm(t.SHELF_WELD_LEG)} fillet × {fmt_mm(t.SHELF_WELD_HINGE_L)}, top and bottom,\non each wall flat (2)", color=S.WELD)
-    bx, by, bz = 440, 250, 1
-    f = s.view(bx, by, D.LB_W + 8, D.LB_H + 8, bz, D.LX + D.LB_W / 2 + 4, D.LB_Z - 4, None, look="near")
-    s.title(bx, by + D.LB_H + 22, "LATCH BLOCK ×1 (1:1) — plywood", ha="left")
-    f.see(["latch-block"], fasteners=False, mono=True)
-    kx = [D.LX + q * D.KB["keep_x"] for q in (1, -1)]
-    e1, e0 = D.LX + D.LB_W / 2, D.LX - D.LB_W / 2
-    run = [(e1, D.LB_Z), (D.LM_X[1], D.LM_Z), (kx[0], D.KEEP_Z), (kx[1], D.KEEP_Z), (D.LM_X[0], D.LM_Z), (e0, D.LB_Z)]
-    for (p0, za), (p1, zb) in zip(run, run[1:]):
-        f.dh(p0, p1, by - 5, fmt_mm(round(p0 - p1, 1)), ref=(za, zb), above=False)
-    f.dh(e1, e0, by - 15, fmt_mm(D.LB_W), ref=D.LB_Z, above=False)
-    f.dv(bx - 4, D.LB_Z, D.LM_Z, fmt_mm(D.LB_H / 2), ref=(e1, D.LM_X[1]))
-    f.dv(bx - 16, D.LB_Z, D.LB_Z + D.LB_H, fmt_mm(D.LB_H), ref=e1)
-    f.dv(bx + D.LB_W + 13, D.LB_Z, D.KEEP_Z, fmt_mm(t.SHELF_LATCH_KEEPER_UP), ref=(kx[1], e0), right=True)
-    bore, deep = t.SHELF_LATCH_BORE
-    f.lead(D.LM_X[0], D.LM_Z, bx + D.LB_W + 22, by + D.LB_H + 12, f"{len(D.LM_X)}× {fmt_dia(6.6)} thru, {fmt_dia(bore)} × {fmt_mm(deep)} DEEP\nround each, front face")
-    f.lead(kx[0], D.KEEP_Z, bx + 30, by + D.LB_H + 7, "2× pilot, 14mm deep, for the keeper's #6 × 5/8in")
-    gy = by - 74
-    g = s.view(bx, gy, D.LB_W + 8, D.UNDER - D.BT + 8, bz, D.LX + D.LB_W / 2 + 4, D.UNDER + 4, None, look="over")
-    g.see(["latch-block"], fasteners=False, mono=True)
-    for q in D.LM_X:
-        for r, a, b in ((3.3, D.BT, D.UNDER - deep), (bore / 2, D.UNDER - deep, D.UNDER)):
-            for w in (-r, r):
-                g.line([q + w, q + w], [a, b], lw=0.6, ls=(0, (3, 2)))
-        g.line([q - bore / 2, q + bore / 2], [D.UNDER - deep] * 2, lw=0.6, ls=(0, (3, 2)))
-    g.dv(bx + D.LB_W + 13, D.BT, D.UNDER, fmt_mm(round(D.UNDER - D.BT, 1)), ref=e0, right=True)
-    g.lead(D.LX - 30, D.BT + 8, bx + D.LB_W + 22, gy + 34, f"two {fmt_mm(t.SHELF_T)} layers from the board's\noffcut, glued, planed to size")
-    s.text(bx + 4, gy - 3, "from above; the room side is at the bottom", fs=6.2, color=C_DIM)
+    bx, by = 444, 238
+    f = s.view(bx, by, D.LA_L + 8, D.LA_LEG + 8, 1, e1 + 4, D.LA_Z0 - 4, None, look="near")
+    s.title(bx, by + D.LA_LEG + 12, "LATCH ANGLE ×1 (1:1), from the room", ha="left")
+    f.see(["latch-angle"], fasteners=False, mono=True)
+    f.dh(e1, D.LX, by - 5, fmt_mm(D.LA_L / 2), ref=(D.LA_Z0, D.LZ), above=False)
+    f.dh(e1, e0, by - 15, fmt_mm(D.LA_L), ref=D.LA_Z0, above=False)
+    f.dv(bx - 4, D.LA_Z0, D.LZ, fmt_mm(D.LZ - D.LA_Z0), ref=(e1, D.LX))
+    f.dv(bx - 16, D.LA_Z0, D.LA_TOP, fmt_stock(D.LA_LEG), ref=e1)
+    f.lead(D.LX - 6, D.LZ + 5, bx + D.LA_L + 14, by + 52, f"{fmt_dia(round(D.KL['body_d'] + t.SHELF_LATCH_HOLE_CLR, 1))} hole with four flats,\n{fmt_mm(round(D.KL['body_af'] + t.SHELF_LATCH_HOLE_CLR, 1))} across: take its\nshape off the real latch")
+    gx, gy = bx + 86, by - 96
+    g = s.view(gx - 82, gy, D.LY + 8, D.LA_LEG + 8, 1, -4, D.LA_Z0 - 4, None, look="left")
+    s.title(gx - 82, gy + D.LA_LEG + 10, "ITS END (1:1), wall at the left", ha="left")
+    g.see(["latch-angle"], fasteners=False, mono=True)
+    g.dh(D.BT, D.LY, gy - 5, f"{fmt_mm(round(D.LY - D.BT, 1))}, trimmed", ref=(D.LA_TOP - D.LA_T, D.LA_Z0), above=False)
+    g.dv(gx + 2, D.LA_TOP - D.LA_T, D.LA_TOP, fmt_stock(D.LA_T), ref=D.LY, right=True)
+    s.text(gx + 14, gy + 30, f"2-1/2 × 2-1/2 × {fmt_in(D.LA_T)} steel\nangle, one leg trimmed.\nTack it with the real shelf\nfolded up, then weld", fs=6.2)
     y = 176
     q = strip(y, D.PIN_Z - 44, 88, "PIANO HINGE DRILLING — blank 14835A33 extra-clearance, opened flat (drill BOTH leaves)")
     q.see(["leaf-wall"], solids=D.folded(parts, [], ("leaf-shelf",)), fasteners=False)
@@ -356,8 +355,7 @@ def sheet5():
     s.notes([f"HINGE DRILLING — drill BOTH leaves {D.HINGE_N}× at {fmt_mm(D.PITCH)} pitch, {fmt_mm(D.HINGE_IN)} margin. Off the pin line: {fmt_mm(D.GAUGE)} on the shelf leaf, {fmt_mm(D.GAUGE_WALL)} on the wall leaf, so its screw heads clear the board. Shelf leaf → board tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
              f"M6 × {fmt_mm(t.SHELF_HINGE_SCREW_L)} 18-8 hex screws on both leaves; on the wall leaf no washer — the tip ends {fmt_mm(-t.SHELF_HINGE_TAIL)} inside the {fmt_dia(D.RELIEF)} relief hole in the backing plate (welded to the wall crests), so nothing stands behind it.",
              f"Open {fmt_in(D.OPEN)} / leaf {fmt_in(D.LEAF)} / barrel {D.BARREL / 25.4:.3f}in (extra-clearance). Deburr; keep the knuckle clear.",
-             f"The plates are seen from inside the container, facing the wall. Both are welded on the same {len(t.SHELF_FLATS_X)} wall flats, drawn at X{' and X'.join(str(q) for q in t.SHELF_FLATS_X)}: find them on the container first.",
-             "Latch keeper (1590A13): open its 2 holes from 0.130in to Ø3.7 for the #6 screws."], TOL)
+             f"The plates are seen from inside the container, facing the wall. Both are welded on the same {len(t.SHELF_FLATS_X)} wall flats, drawn at X{' and X'.join(str(q) for q in t.SHELF_FLATS_X)}: find them on the container first."], TOL)
     return s
 
 

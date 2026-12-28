@@ -1,15 +1,21 @@
 {
+ "docs/build-checkpoints.md": {
+  "1.7.3": "Hold the folded chemistry prep shelf and turn its latch handle a quarter turn, from down to level.",
+  "5.5.7": "Fold up the chemistry prep shelf and turn its latch handle a quarter turn, until the handle and the cam behind it point down."
+ },
  "docs/build123d-decisions.md": {
   "1.5.14": "Push the contactor's knob in until it latches.",
   "1.5.2": "Plug each panel's MC4 leads into its pair of MC4 bulkheads on the exterior power panel, with the cables on the pinhole side of the cooler: longest pair to the panel farthest from the power panel.",
   "1.5.7": "Check both E-stops are released (turn the button to release it): the interior one below the fascia switch row, the exterior one on the power panel.",
   "1.6.1": "Switch ON the exhaust fan at the FAN A switch (EP fascia, small plate below switch 4).",
   "1.6.2": "Switch ON the intake fan at the FAN B switch (same plate).",
+  "1.7.3": "Hold the folded chemistry prep shelf and turn its latch handle a quarter turn, from down to level.",
   "2.2.1": "Switch ON the safelight (circuit D pull chain, at the ceiling above the near walkway). Red only.",
   "2.6.4": "Switch OFF fans A and B at their switches: they stay off for the exposure.",
   "4.1.2": "Switch ON the safelight (circuit D). Red only.",
   "4.2.17": "Let P-04 run ~30 seconds to clear the sump.",
-  "5.2.4": "Switch OFF fans A and B at their switches."
+  "5.2.4": "Switch OFF fans A and B at their switches.",
+  "5.5.7": "Fold up the chemistry prep shelf and turn its latch handle a quarter turn, until the handle and the cam behind it point down."
  },
  "docs/electrical-report.md": {
   "1.2.3": "Correct up to 50mm with timber sleepers under the corner castings.",
@@ -27,13 +33,13 @@
   "1.4.5": "Step into the drum and turn it through to the interior.",
   "1.4.7": "Check no light is visible at any drum position.",
   "1.5.24": "On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).",
-  "1.7.3": "Hold the folded chemistry prep shelf and release its 1590A13 draw latch (top edge, room side).",
+  "1.7.3": "Hold the folded chemistry prep shelf and turn its latch handle a quarter turn, from down to level.",
   "4.2.6": "Switch ON the master pump switch (P-02 and P-04 run).",
   "5.1.5": "Rinse the roller trays, rollers and brushes in the tray right away.",
   "5.2.7": "Open switch 2, the PV disconnect. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.",
   "5.4.11": "Book a liquid-waste hauler or a wastewater plant that accepts the water.",
   "5.5.43": "Take down the shade canopy and carry it in.",
-  "5.5.7": "Fold up the chemistry prep shelf and close its 1590A13 draw latch onto the block above it.",
+  "5.5.7": "Fold up the chemistry prep shelf and turn its latch handle a quarter turn, until the handle and the cam behind it point down.",
   "5.5.8": "Turn the drum until its opening faces the walkway.",
   "TU.1": "Remove the X1 dust cap.",
   "TU.11": "Book the hauler .",

@@ -1442,6 +1442,7 @@ INVERTER_X   = math.floor(1829 + 400 - 6 - INVERTER_W)   # 2041 — left edge X 
 # Its two battery terminals, terminals up and seen from the room: near the right-hand (low-X) edge, − outside, + inside. Scaled off Victron's drawing.
 INV_TERM_DX = {"-": 43.4, "+": 55.5}   # center from the INVERTER_X edge
 INV_TERM_W, INV_TERM_YD, INV_TERM_UP = 12.1, (9, 50), 11.7   # each one's width · near and far face off the backboard · height past the case
+INV_GND_DX, INV_GND_W, INV_GND_YD, INV_GND_UP = 138.6, 14, (5, 18), 11.7   # its case ground lug on the same end (screw clamp): center from the INVERTER_X edge · width · faces off the backboard · height. Scaled off Victron's drawing
 INV_LED_DX, INV_LED_YD = (118, 129), 65.4   # its green and red lights on the same end: from the INVERTER_X edge · off the backboard. Scaled off Victron's drawing of the plain 12/375, whose end is the same
 
 # Circuit E power — the Hessaire MC18MT draws 82W AC; on the 12V battery bus through the

@@ -276,6 +276,7 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     *((cable, stud, "end", "lands on the stud in its lug") for cable, stud in _STUD_CABLES),
     (r"^(Battery − cable|5026 neg stud|Cct E - )", r"^Busbar \(-\)", "end", "lands on a stud of the (−) busbar"),
     (r"^(Charge line|\(\+\) busbar|Main feed|Cct E \+ )", r"^Busbar \(\+\)", "end", "lands on a stud of the (+) busbar"),
+    (r"^Inverter ground wire", r"^Cct E Inverter .* ground lug", "end", "its bare end sits in the lug's screw clamp"),
     (r"^Cct E (\+ feed|- return)", r"^Cct E Inverter .* battery terminal", "end", "its ferrule sits in the inverter's screw clamp"),
     (r"^Cct E AC line", r"^Cct E Inverter", "end", "leaves the inverter's AC terminals"),
     (r"^Battery \+ link", r"^Battery Contactor", "end", "lands on the contactor's input stud"),

@@ -15,7 +15,7 @@ All prices USD.
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,623 | $5,341 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,181 | $11,721 |
-| 6. Electrical — power, circuits, wiring | $4,973 | $5,567 |
+| 6. Electrical — power, circuits, wiring | $4,976 | $5,568 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,193 | $4,280 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,267** | **~$48,598** |
+| **TOTAL (base build + 50-print run)** | **~$39,270** | **~$48,599** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 184 | $7,293–$8,142 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 184 | $7,296–$8,143 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,789–$12,503 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,156–$6,943 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **645** | **$40,030–$47,951** |
+| **Total** | | **645** | **$40,033–$47,952** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -244,6 +244,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Drain-pump switches S-05 / S-03 — McMaster 8002K71 wet-location toggle, SPST On-Off maintained, IP68](https://www.mcmaster.com/8002K71-8002K43/) (8002K71) | 2 ea | McMaster-Carr | electrical | right | $36 |
 | [External emergency cut-off — red E-stop push button](https://www.mcmaster.com/8382K265/) (8382K265) | 1 ea | McMaster-Carr | electrical | pinhole-wall | $53 |
 | [Fan switches FAN A / FAN B — McMaster 8002K71 toggle, SPST On-Off maintained, IP68](https://www.mcmaster.com/8002K71-8002K43/) (8002K71) | 2 ea | McMaster-Carr | electrical | pinhole-wall | $36 |
+| Ground wires of the solar charger and the inverter: 10 AWG green stranded copper wire, 7ft, + two 12–10 AWG ring terminals for a 1/4in screw | 1 lot | McMaster-Carr | electrical | pinhole-wall | $8–$16 |
 | [HitLights 12V COB LED strip 4000K, 16.4ft reel (Circuit F, ×2)](https://hitlights.com/products/premium-12v-cob-led-strip-light-single-color-ul-listed-16-4ft-ip-20-white-pcb) (L2712V-40D3-1630-U) | 2 reel | HitLights | electrical | whole-container | $75–$85 |
 | [In-line ATO fuse holder, 12 AWG leads, 30A — Littelfuse FHAC0002ZXJ, one per fan](https://waytekwire.com/product/littelfuse-ato-atc-in-line-fuse-holder-orange) (46292) | 2 ea | Waytek Wire | electrical | pinhole-wall | $6 |
 | In-line GFCI on a 2 ft cord, 15A 120V, outdoor rated — site end of the shore line | 1 ea | Local fab | electrical | pinhole-wall | $25–$60 |
@@ -271,9 +272,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | [SBL COB 12V red LED safelight strip, 5m reel (Circuit D)](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc) (STN-B-BRED-O12A-08F5M-12V) | 1 reel | Super Bright LEDs | electrical | whole-container | $90 |
 | [Shore-charger output fuse — 20A ATO blade in the battery-side fuse block](https://www.waytekwire.com/item/47020/) (47020) | 1 ea | Waytek Wire | electrical | pinhole-wall | $0 |
 | [Single MRBF terminal fuse block, 3/8in stud — Blue Sea 5191](https://powerwerx.com/mrbf-terminal-fuse-block-300a) (5191-BSS) | 1 ea | Powerwerx | electrical | pinhole-wall | $42 |
-| Solar charger ground: 10 AWG green stranded copper wire, 3ft, + one 12–10 AWG ring terminal for a 1/4in screw | 1 lot | McMaster-Carr | electrical | pinhole-wall | $5–$15 |
 | [Solderless clamp-on LED strip → pigtail connector, 8mm single-color, 22 AWG](https://www.superbrightleds.com/) | 8 ea | Super Bright LEDs | electrical | whole-container | $12 |
-| **electrical-distribution subtotal** | | | | | **$3,132–$3,356** |
+| **electrical-distribution subtotal** | | | | | **$3,135–$3,357** |
 
 ### electrical-power
 
@@ -781,7 +781,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 100 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,196–$9,276 |
-| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,404–$7,523 |
+| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,407–$7,524 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |

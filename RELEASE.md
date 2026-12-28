@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **The inverter's case ground wire is drawn:** green 10 AWG from the lug on its upper end, up the right-hand edge of the main panel's board to the bonding cable's screw on the container, on Electrical Sheets 2, 3, 5, 11, 12 and the pinhole wall elevation. `mppt-ground-wire` is now 7ft with two rings (+$3/+$2/+$1), and `build-checkpoints.md` has a row for the lug and its meter reading.
 - **#10 wood screw pilots are Ø3.2mm** on Electrical Sheets 13 and 14 (battery switches, main fuse blocks), from two published charts linked in the electrical report.
 - **Ventilation Sheet 6 (new)** gives the fan adapter plate and the louver adapter plate a shop drawing, in black and white, with every hole and the louver opening dimensioned. Drawing only.
 - **Electrical Sheets 13 and 14 (new)** set out every hole and cut-out of the main panel's boards, lips, fascia, cross-members, plates and clips, in black and white, with the long hole lists as tables. Sheets 8 and 9 gain their missing hole dimensions; the bare boards and flat blanks on Sheets 10 to 12 are black and white. Drawing only.

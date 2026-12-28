@@ -5,6 +5,7 @@
 The parts are the overview model's (overview_web.py), standing in the container of container_def. Assembling takes most of a minute, so the
 solids are kept in the temporary folder until a source changes.
 """
+import contextlib
 import glob
 import hashlib
 import os
@@ -45,8 +46,9 @@ def _assemble(path):
     os.replace(own + ".names", path + ".names")
     os.replace(own, path)
     for old in glob.glob(os.path.join(tempfile.gettempdir(), "tbs-contents-*")):
-        if os.path.getmtime(old) < time.time() - 86400:
-            os.remove(old)
+        with contextlib.suppress(FileNotFoundError):         # another check, run at the same time, took it first
+            if os.path.getmtime(old) < time.time() - 86400:
+                os.remove(old)
 
 
 def stored(today=False):

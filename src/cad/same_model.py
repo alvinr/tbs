@@ -74,6 +74,7 @@ WATER = [("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff (pipe|ris
 STOP = ("only new", r"Rack-back stop pack|Saddle side plate weld", "decisions 126 and 127: the stop's packing and the side plate's weld")
 DIP = ("only (old|new)|comp", r"dip tube|bushing \(2in MNPT|top cap \(Cary|3W-DV-01 \w+ male adapter", "decision 125: the dip tube hangs from an adapter; bushings, caps and adapters are drawn with their bores")
 LIGHTS = ("comp|name", r"converter light|Panel light|\) light \(", "decision 115: each light is a part of its own unit")
+GROUND = ("only new", r"Inverter ground wire|ground lug at", "the inverter's case ground, which the old script left out")
 HANDLE = ("only new", r"Pull handle \(1871A65\)", "the drum's handle, which the old script left out")
 POINTS = ("label", r"stands", "it points at the middle or the top of the defined part")
 ACCEPTED |= {
@@ -93,6 +94,9 @@ ACCEPTED |= {
         ("label", r"only new: .*(TILT|SWING|ROD END|LOWER rails|DOOR FRAME|HINGE PANEL)", "in the old scene it hung on a part that is gone, so it no longer showed")]}
 
 ACCEPTED["water"] += [DIP, LIGHTS]
+ACCEPTED["electrical"][:0] = [LIGHTS, ("moved", r"Panel light", LIGHTS[2]), GROUND]
+for _whole in ("overview", "construction"):
+    ACCEPTED[_whole].insert(0, GROUND)
 ACCEPTED["film-plane-mechanism"].append(STOP)
 
 

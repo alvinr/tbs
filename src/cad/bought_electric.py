@@ -140,6 +140,7 @@ def inverter():
     """The cooler's inverter, terminals and lights up. Origin: lower left corner of its back."""
     return block(t.INVERTER_W, t.INVERTER_D, t.INVERTER_H, "#404848")() + [
         (f" battery terminal ({p})", K.box(dx - t.INV_TERM_W / 2, t.INV_TERM_YD[0], t.INVERTER_H, t.INV_TERM_W, t.INV_TERM_YD[1] - t.INV_TERM_YD[0], t.INV_TERM_UP), "#2A2A2A") for p, dx in t.INV_TERM_DX.items()] + [
+        (" ground lug", K.box(t.INV_GND_DX - t.INV_GND_W / 2, t.INV_GND_YD[0], t.INVERTER_H, t.INV_GND_W, t.INV_GND_YD[1] - t.INV_GND_YD[0], t.INV_GND_UP), "#B8B8B8")] + [
         (f" light ({c})", K.rod((dx, t.INV_LED_YD, t.INVERTER_H), Z, LIGHT_R, 0.5), q) for dx, c, q in zip(t.INV_LED_DX, ("alarm", "power"), (RED, GREEN))]
 
 

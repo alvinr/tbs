@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- New check, `src/cad/cutout_check.py`: lists every window, slot and notch in the flat made parts with the sheets that give its size and its place, and the made parts that no black and white sheet dimensions. A list to read by eye; it changes no sheet.
 - **Ventilation Sheets 1 to 3, shelf Sheet 1 and water system Sheet 4** (not signed off yet): ventilation Sheet 3 is back in color because it shows how the fan fits together; leaders no longer cross each other or a label. Drawing only.
 - **Walkway Sheet 3**: the cranked beam's detail is black and white. The walkway's own drawing of the left floor plate has the pivot post's four bolt holes, which only the hinged panel's drawing had. Drawing only.
 - **Spray bar Sheet 9**: the station layout and the enlarged left end are black and white, the section keeps its color. Drawing only.

@@ -36,6 +36,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `weld_check.py` | every weld touches both parts it joins, all along, and every welded stud touches the container (about 1 minute) |
 | `shop_sheets.py` | which sheets, or which views of a sheet, are black and white because a shop makes a part from them; `sheets.py` faults a sheet that is in no group or drawn the other way |
 | `hole_check.py` | every hole of every part on the fab sheets: its center has a dimension, or a center line, across and up (film plane 1 min, all systems 3 min) |
+| `cutout_check.py` | a list to judge by eye: every window, slot and notch of the flat made parts, with the sheets that give its size and its place; the made parts with no overall size on a black and white sheet; the drilled parts on none of `hole_check.py`'s sheets (8 min for all systems, 2 min or less for one, which then counts only that system's sheets) |
 | `line_check.py` | every pipe, duct and cable: room for its real elbows and bends, tees on their ports, one-way valves in a straight, clips on a pipe, no more than 500mm between supports (about 20 s) |
 | `contact_rules.py`, `swing_rules.py` | which contacts are meant, and which parts move, stay or come out for the swing; the old checks in `src/models` read them from here |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |

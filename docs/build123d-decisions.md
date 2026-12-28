@@ -168,6 +168,9 @@ Each has a before/after picture; the path is under *Details*.
 | 131 | Right walkway, inner beam, both ends: the screw that locks the beam to its wall cleat and the screw of a grating clip stand 3mm apart, so their holes cut into each other | Move the lock screw from 27mm to 45mm from the wall | "approved" (2026-12-27). Built |
 | 132 | The left walkway's floor plate has no steel under it on the nominal sizes, so its screws hold nothing. The legs' foot plates are also too weak | Run the plate 14.5mm further, onto the door sill, and screw it into the sill's steel from above. Add a rib to each foot | "132 - the plate will need to be secured into the beam, but the exact position will need to be determined when the containe ris pirchased. So the attachement can eb "ideal" assuming the beams are underneath to secure through" and "Rib on the five walkway feet: add it? yes" (2026-12-27). Built: one beam assumed under the plate's door side, 20 screws into it, a rib on each foot. The sill stays the fallback |
 | 133 | Eight places where a fastener runs into a part outside its own joint, found by the new check | One small change each, listed in the section; number 1, the folded shelf, is the only one that stops something working | Number 1: "Raise chem shelf as described". Numbers 2 to 7 still open |
+| 134 | Chemistry shelf: the two plates that hold the chains stand over hollows in the wall, so their welds touch nothing. Measuring the container can't settle it | One bar across both chains, welded on the two flats the hinge plate already uses | |
+| 135 | Left walkway: the three long arms are 4in wide and their post is 2in, so half of the arm's weld has nothing behind it. The strength table counts the whole weld | A 1 × 1 × 2in steel block on each side of those three posts | |
+| 136 | Electrical riser trunk, above the panel: its two welded studs stand over a hollow, 28mm from the wall | A longer stud on the bottom of the hollow, with a 28mm sleeve | |
 
 ### Adopting build123d
 
@@ -2521,6 +2524,50 @@ out of your shelf review: the hinge's wall screws in the edge of the board, appr
 - **Known before, still waiting:** the tray's seam bolts in the shim and the floor (decision 5), Fan A's louver box screws (35), and the light trap's end brushes and channel strips, which come with the merge.
 - **Not faults:** 160 kinds of contact are explained in the check itself, most of them a fastener in a hole its part is drawn without. The one to know about: the rivet heads at the drum's ends press about half a millimeter into the foam seal.
 - **How it is measured:** the camera as when printing, and the shelf also folded up. The film plane at its limits, the panel's swing and the drum's turn have their own checks, which already include the fasteners.
+
+### 134. The shelf's chain plates
+
+Found 2026-12-27; older than the change to the chains' height. The report wants a flat behind each chain plate and a hollow behind each corner eye bolt when the
+shelf is folded, and both are at the same place along the wall (X1210 and X1750). On the drawn wall the plates stand 17 to 23mm off it and their welds 23 to 28mm.
+
+**Recommended:** one steel bar, 620 × 80mm × 5/16in, at the same height, X1170 to 1790, tapped M8 at both eyes. It is welded 40mm at the top and bottom on the flats at
+X1330 and X1608, the two the hinge plate stands on. It touches nothing but the wall; the nearest part is the electrical panel's board, 27mm away. With the shelf
+folded, the front lip clears it by 5.4mm and the corner eyes by 9.4mm. Picture: `proposals/134-shelf-anchor-bar.png`. Not built.
+
+### 135. The long arms' weld on the left walkway
+
+Found 2026-12-27 by `weld_check.py`, a new check that every weld touches both parts it joins. At Yd 800, 1180 and 1560 the 4in arm meets a 2in post: 1in of the arm on
+each side has nothing to weld to. The weld table (WW6) counts 4in of weld and gives a safety factor of 3.3. Along the 2in that is there, the same sum gives **1.6**,
+under our target of 2. The two short arms are 2in on a 2in post and are right.
+
+**Recommended:** a steel block, 1 × 1 × 2in, on each side of the three posts, level with the arm. The arm is then welded along its whole width. Six small blocks. Nearest
+parts: the lift-out deck 4.6mm, the tray's rim 13mm. Picture: `proposals/135-leg-arm-weld.png`. Not built, and the table still says 3.3.
+
+### 136. The riser trunk's studs
+
+Found by the same check. The trunk runs up the wall midway between the two flats that carry the panel, so it is always over a hollow, wherever the folds turn out to be.
+Its two 16mm studs, at Z1652 and Z2268, are drawn 28mm in front of the wall.
+
+**Recommended:** a longer M5 stud welded to the bottom of the hollow, with a 28mm sleeve for the trunk to stand on. The trunk doesn't move. Stud and sleeve lengths come from
+the measured hollow. Picture: `proposals/136-riser-trunk-studs.png`. Not built.
+
+### Wall fixings that miss a flat
+
+All 216 welds and 53 welded studs were checked, and everything fixed to the two side walls was measured against the drawn folds. Besides 134 and 136:
+
+| Where | Distance to the wall behind it | Can measuring settle it? |
+|---|---|---|
+| Hinged panel's two wall tabs, four bolts at X90 | 28mm at the bolts, with 28mm sleeves; the plate touches no flat | Yes: sleeves cut to the hollow |
+| Transport stay's two inside plates | Bolts at X1757: 28mm. Bolts at X1667: 3 to 16mm, on the slope of a fold | Yes: about 40mm nearer the door, both rows find a level seat |
+| Film rail seats, all corners, outer bolts (X314 and X4569) | 20 to 28mm, where the slope meets the hollow | Partly: the seats can't move, so those sleeves may need an end cut to the slope |
+| Right walkway's corner plates | Bolts at X4543: 28mm. Bolts at X4704: 0 to 6mm, on the edge of a flat | Yes: sleeve cut to the hollow; the edge ones partly, like the film rail seats |
+| Right walkway's wall cleats, X4354 | 0 to 4mm, on the edge of a flat | Partly, the same |
+| Cooler box, bolts at X1290 and X1370 | 0 to 5mm, on the edges of a flat | Yes |
+| Ground wire's lug, X2124 | 0 to 6mm, on the edge of a flat | Yes: move the screw 10mm |
+
+The rest is meant to stand off the wall (the boards, the fixed boxes beside the panel with their foam strips, the pinhole adapter) or sits on a flat. Two finds are drawing only:
+the drum's mount-plate welds are drawn on across the plate's round hole, which the strength sum already leaves out, and the last few millimeters of one deck-seat weld (WW11)
+stand 1mm off a bend.
 
 ## Errors found in today's drawings and models
 

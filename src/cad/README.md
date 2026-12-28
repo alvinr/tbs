@@ -33,6 +33,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
 | `joint_check.py` | every bolt, screw and rivet on the solids: holds something, 1.5 diameters from an edge, long enough for its nut, not standing far out; a pointed screw with enough full thread in the wood, its tip 1mm or more inside it; 2mm of metal between a countersink and the next head or hole (about 40 s) |
 | `hardware_check.py` | every bolt, screw and rivet, with washers and nut, against every part outside its own joint, the shelf also folded up; what is left between `clash.py` and `joint_check.py` (about 1 minute) |
+| `weld_check.py` | every weld touches both parts it joins, all along, and every welded stud touches the container (about 1 minute) |
 | `shop_sheets.py` | which sheets, or which views of a sheet, are black and white because a shop makes a part from them; `sheets.py` faults a sheet that is in no group or drawn the other way |
 | `hole_check.py` | every hole of every part on the fab sheets: its center has a dimension, or a center line, across and up (film plane 1 min, all systems 3 min) |
 | `line_check.py` | every pipe, duct and cable: room for its real elbows and bends, tees on their ports, one-way valves in a straight, clips on a pipe, no more than 500mm between supports (about 20 s) |

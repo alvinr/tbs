@@ -156,6 +156,17 @@ def common(a, b):
     return sum(s.volume for s in got), tuple(min(b[0][k] for b in box) for k in range(3)), tuple(max(b[1][k] for b in box) for k in range(3))
 
 
+def pieces(body):
+    """The separate solids of a body."""
+    return list(body.solids()) if body is not None else []
+
+
+def common_body(a, b):
+    """What two solids share, as a solid, or None."""
+    c = a & b
+    return c if c is not None and c.solids() else None
+
+
 def shared(a, b):
     """The boxes of the separate places where two solids meet: [(low corner, high corner)]."""
     got = a.intersect(b)

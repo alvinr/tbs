@@ -39,6 +39,7 @@ ELSEWHERE = [                                             # (start of the PNG na
     ("film-plane-f2", r"-rl-(rail|stub)$", 9.0), ("film-plane-f2", r"-rl-stub$", 6.6),          # "on its centerline"
     ("film-plane-f2", r"-rl-removable$", 5.0),            # the thumb screw's tap: "on its centerline"
     ("film-plane-f2", r"-rl-removable$", 8.2),            # "9mm inboard of its centerline"
+    ("film-plane-f2", r"-rl-lip-(bottom|top)-", 2.5),     # Detail L: "on the bar's centerline"
     ("film-plane-f3", r"-axle$", None),                   # on the axle's own axis
     ("film-plane-f8", r"^frame-fr-(left|right)$", 3.3),   # View C's "25mm (all 28)"
     ("film-plane-f9", r"^TL-rl-saddle-near-back$", None), # the same plate as View A's

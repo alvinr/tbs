@@ -357,6 +357,6 @@ def lips():
         "(dashed: the guide rollers). Each rail: 2 identical lips — start from the rail's near end · length ·",
         f"M3 screws ({FP_LIP_SCREW_END}mm in from each end, ≤{FP_LIP_SCREW_PITCH}mm apart):", *rows,
         "Flange: Ø3.4 thru, 90° csk Ø6.5 on its OUTER face (bottom: underside, top: top face) — heads flush.",
-        f"Bar: tap M3×0.5 thru; M3×{FP_LIP_SCREW_L} 18-8 flat-heads, Loctite 222. Left rails: each piece stops {FP_LIP_JOINT_GAP}mm short of the cut.",
+        f"Bar: tap M3×0.5 thru, on the bar's centerline; M3×{FP_LIP_SCREW_L} 18-8 flat-heads, Loctite 222. Left rails: each piece stops {FP_LIP_JOINT_GAP}mm short of the cut.",
         f"MATCH-DRILL AT ASSEMBLY: skate on the rail, guides fitted; clamp each lip against its guide over a {sum(FP_GUIDE_PLAY_SET) / 2:g}mm feeler,",
         f"drill Ø2.5 through flange + bar, open + csk the flange → guide play {FP_GUIDE_PLAY_SET[0]:g}–{FP_GUIDE_PLAY_SET[1]:g}mm. Repeat along the travel (move the skate)."])

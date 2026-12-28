@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Film plane Sheets F2 and F12**: the lip bar's M3 taps are said to be on its centerline, and the clevis base's first hole is 12.4mm from the edge, so every hole on the film plane's shop sheets is located. Drawing only.
 - **Hinged panel Sheets 8, 9, 12 and 14 and the sheet check**: member outlines run through at the welded corners, welds are solid black on the black-and-white sheets, no stray specks at a view's edge, and Sheet 12's seal label stands clear of the bridge tab. The check now measures at the size the sheets are saved at, and refuses text that runs over a part's edge, a leader across another leader, and a white patch over lines. Drawing only.
 - **Leader check:** it now finds a leader that clips the corner of a label or crosses another leader, on every sheet. Hinged panel Sheet 1 is cleared of its five.
 - **Color by purpose:** a sheet or view a shop makes a part from is black and white; one that shows how parts fit together is in color. Hinged panel 8, 9 and part of 14 are black and white, 12 is back in color, and the three lip-screw holes are located on 18 and 19.

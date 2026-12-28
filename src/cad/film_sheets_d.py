@@ -554,6 +554,7 @@ def f12():
     d.cl(c.jx - W / 2 - 4, c.jz, c.jx + W / 2 + 4, c.jz)
     d.dh(c.jx - q, c.jx + q, 316, f"{fmt_mm(2 * q)} (±{fmt_mm(q)} on CL)", ref=c.jz)
     d.dh(c.jx - W / 2, c.jx + W / 2, 226, fmt_stock(W), ref=c.jz - L / 2, above=False)
+    d.dh(c.jx - W / 2, c.jx - q, 316, fmt_mm(W / 2 - q), ref=(c.jz + L / 2, c.jz))
     d.dv(424, c.jz - L / 2, c.jz + L / 2, fmt_mm(L), ref=c.jx - W / 2)
     d.dv(536, c.jz - L / 2, c.jz, fmt_mm(L / 2), ref=(c.jx + W / 2, c.jx + q), right=True)
     d.lead(c.jx + q, c.jz - 3.3, 400, 196, f"2× Ø6.6 — M6×{s.joint("BL clevis screw").cat["L"]} flat-head from the image\nside (csk in the frame leg), nyloc inside the U")

@@ -116,7 +116,7 @@ def sheet1():
     v.dv(382, hi, d, fmt_mm(d - hi), ref=a)
     v.dh(a, D.WX, 340, fmt_mm(D.WX - a), ref=hi)
     s.text(420, 351, "INSIDE-PLATE FACE", fs=7, ha="center", bold=True)
-    s.text(420, 111, f"2× {fmt_dia(cl.HOLE_CLR)} (WH) — same stock as Plate 2;\nL-cleat dashed", fs=6.4, ha="center", color=C_DIM)
+    s.text(420, 114, f"2× {fmt_dia(cl.HOLE_CLR)} (WH), in line with Plate 2's\nthrough the wall · cut from {fmt_in(D.HT)}\nplate, {fmt_mm(b - a)} wide · L-cleat dashed", fs=6.4, ha="center", color=C_DIM)
     v, (a, b, c, d) = face(s, "wh-fp-f-3", 478, 204, "right")
     holes(v, 5, "BC-W screw f-3")
     s.text(510, 273, "L-CLEAT FRONT-PLATE FACE", fs=7, ha="center", bold=True)

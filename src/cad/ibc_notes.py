@@ -131,7 +131,7 @@ FAB = [
 PLATES_1 = [
     "NOTES:",
     f"1. Holes {fmt_dia(cl.HOLE_CLR)} = M12 clearance (Plates 1–3); the L-cleat's Ø{cl.SCREW_CLR:g} = #12 clearance (Plate 7). Deburr both faces. A36 mild-steel plate.",
-    f"2. Datums: hole centers ±1 mm, foot bolt pitch ±0.5 mm (§3.7). Backing (2) + inside plate (3) share the {fmt_mm(t.IBC_WH_BACKING_W)} stock; their WH holes align through the wall.",
+    f"2. Datums: hole centers ±1 mm, foot bolt pitch ±0.5 mm (§3.7). The backing plate (2) is cut from {fmt_in(t.IBC_WH_BACKING_T)} × {fmt_in(t.IBC_WH_BACKING_W)} ({fmt_mm(t.IBC_WH_BACKING_W)}) flat bar, the inside plate (3) from {fmt_in(cl.HANGER_T)} plate, {fmt_mm(cl.WH_PLATE_W)} wide; their WH holes line up through the wall.",
 ]
 
 PLATES_2 = [

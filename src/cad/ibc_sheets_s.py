@@ -139,8 +139,8 @@ def sheet2():
     x = 264
     yds = t.IBC_LASH_RING_YDS
     v.lead(yds[0], 2200, x, 404, f'2× 2" ratchet strap / stack: top-tier\nfront ring → up the face → over the top\n→ down the side to an end-wall D-ring\n({t.STRAP_ASSY_WLL_KG:,} kg WLL each)', color=STRAP, va="top")
-    v.lead(yds[0], D.LASH_Z + 40, x, 370, f"{len(yds)} lash rings (top tier — the\nstrap front ends)", color=STRAP, va="top")
-    v.lead(t.IBC_ENDWALL_DRING_YDS[0], t.IBC_ENDWALL_DRING_Z - 40, x, 346, f"4 END-WALL D-RINGS (3028T31),\nbeside each back corner: side\ngaps Z{t.IBC_ENDWALL_DRING_Z}, corridor pair Z{t.IBC_ENDWALL_DRING_Z_CORR}\n(under the X-port box) — Side\nelevation + Detail A", color=STRAP, va="top")
+    v.lead(yds[0], D.LASH_Z + 40, x, 350, f"{len(yds)} lash rings (top tier — the\nstrap front ends)", color=STRAP, va="top")
+    v.lead(t.IBC_ENDWALL_DRING_YDS[0], t.IBC_ENDWALL_DRING_Z - 40, x, 376, f"4 END-WALL D-RINGS (3028T31),\nbeside each back corner: side\ngaps Z{t.IBC_ENDWALL_DRING_Z}, corridor pair Z{t.IBC_ENDWALL_DRING_Z_CORR}\n(under the X-port box) — Side\nelevation + Detail A", color=STRAP, va="top")
     v.lead(60, Z2 + 25, x, 262, f"8 front retaining bars\n(2/tote face, Z{Z1}/{Z2} + Z{Z3}/{Z4})\nconstruction → Frame Sheet 4", color=GREY)
     v.lead(2, 330, x, 226, f"SIDE WALL ({fmt_mm(N.SIDE_GAP)} gap —\nlateral trap)", color=C_DIM)
     x0 = 4560
@@ -248,20 +248,21 @@ def sheet3():
     v.see(["X-port", *[p.key for p in ports]], fasteners=False, lw=0.6, zorder=6)
     f = t.FAN_A_EXT_FRAME / 2
     v.rect(t.FAN_A_YD - f, t.FAN_A_H - f, 2 * f, 2 * f, fc="none", ec=C_DIM, lw=0.8, ls=(0, (2, 2)), zorder=5)
-    v.text(t.FAN_A_YD - f - 130, t.FAN_A_H + 60, "Fan A louvre\n(ventilation)", fs=6, color=C_DIM, bg=True)
+    v.text(t.FAN_A_YD - f - 130, t.FAN_A_H + 60, "Fan A louvre\n(ventilation)", fs=6, color=C_DIM)
     for y, z0, q, c in ((NEAR_Y, t.IBC_Z0_BOT, "IBC-3\nBROWN", RECYCLE), (NEAR_Y, t.IBC_Z0_TOP, "IBC-1\nBLUE", BLUE), (FAR_Y, t.IBC_Z0_BOT, "IBC-4\nWASTE", "#666666"), (FAR_Y, t.IBC_Z0_TOP, "IBC-2\nBLUE", BLUE)):
-        v.text(y + t.IBC_D / 2, z0 + 560, q, fs=7, color=c, bold=True, bg=True)
+        v.text(y + t.IBC_D / 2, z0 + 560, q, fs=7, color=c, bold=True)
     s.title(210, 398, "SEALED END WALL — EXTERIOR VIEW")
     s.text(210, 392.5, "dashed = GHOST OUTLINE — IBCs & STACKING FRAME (BEHIND WALL)", fs=6.4, color=GREY, ha="center")
     s.text(72, 392, "NEAR WALL (PINHOLE)", fs=6.6, color=C_DIM, bold=True)
     s.text(348, 392, "FAR WALL", fs=6.6, color=C_DIM, bold=True, ha="right")
     mid = t.C_WID / 2
     v.cl(mid, -40, mid, t.C_HGT + 10)
-    v.text(mid, 250, f"CENTERLINE\nYd={fmt_mm(mid)}", fs=6.4, color=C_CL, bold=True, bg=True)
-    v.text(mid, -30, "GROUND / CONTAINER FLOOR", fs=6.4, color=C_DIM, bg=True)
+    v.text(mid + 8, 250, "CL", fs=6.4, color=C_CL, bold=True, ha="left")
+    v.text(mid, -75, f"CL = CENTERLINE, Yd={fmt_mm(mid)}", fs=6.4, color=C_CL)
+    v.text(mid, -30, "GROUND / CONTAINER FLOOR", fs=6.4, color=C_DIM)
     v.dh(0, t.C_WID, 84, f"{t.C_WID}mm  CONTAINER WIDTH", ref=0, above=False)
     v.dv(56, 0, t.C_HGT, f"{t.C_HGT}mm\nCONTAINER HEIGHT", ref=0)
-    v.lead(t.IBC_ENDWALL_DRING_YDS[1], t.IBC_ENDWALL_DRING_Z_CORR - 60, 98, 186, f"4 D-RING BACKING PLATES {fmt_in(t.IBC_ENDWALL_BACKING_T)} ×\n{fmt_in(t.IBC_ENDWALL_BACKING_W)} BAR × {fmt_mm(t.IBC_ENDWALL_PLATE_H)},\n2× M12×{t.IBC_ENDWALL_BOLT_L} heads each\n(Sheet 2 Detail A)", bbox=S.td.LBL_BG)
+    v.lead(t.IBC_ENDWALL_DRING_YDS[1], t.IBC_ENDWALL_DRING_Z_CORR - 60, 98, 186, f"4 D-RING BACKING PLATES {fmt_in(t.IBC_ENDWALL_BACKING_T)} ×\n{fmt_in(t.IBC_ENDWALL_BACKING_W)} BAR × {fmt_mm(t.IBC_ENDWALL_PLATE_H)},\n2× M12×{t.IBC_ENDWALL_BOLT_L} heads each\n(Sheet 2 Detail A)")
     # the port box
     y0, y1, z0, z1, g = A.XPORT_BOX_Y0, A.XPORT_BOX_Y1, t.XPORT_BOX_Z0, t.XPORT_BOX_Z1, t.XPORT_BOX_T + t.XPORT_BOX_FLANGE
     py, q = A.COL_R, 1 / 4
@@ -348,8 +349,8 @@ def sheet4():
     d.dh(xe - t.IBC_CUT_RAIL, xe, 71, f"{t.IBC_CUT_RAIL:.0f}mm", ref=y0 + t.IBC_CAGE_INSET, above=False)
     d.lead(t.IBC_CUT_CAST_X + 20, t.HP_CAST_YD - 20, 345, 88, f"container's corner casting\n(nominal): underside Z{t.HP_CAST_Z0:g},\nbelow the cage top Z{t.IBC_H_STK_1000:.0f}", va="top")
     x, y = (sum(q) / 4 for q in zip(*t.ibc_cut_tube(False, COL, y0)))
-    d.lead(x + 40, y + 40, 484, 134, f"{fmt_in(t.IBC_CUT_TUBE)} square tube, {t.IBC_CUT_TUBE_L:.0f}mm, under\nthe rail ends, {fmt_mm(t.IBC_CUT_GAP)} behind the\ncasting; clamped to each rail", va="top")
-    d.lead(xe - t.IBC_CAGE_INSET, y0 + t.IBC_CUT_RAIL, 484, 108, f"both top rails end {t.IBC_CUT_RAIL:.0f}mm short of\nthe pallet's corner; corner post cut\n{t.IBC_CUT_POST_Z:.0f}mm above the pallet's underside", va="top")
+    d.lead(x + 40, y + 40, 484, 108, f"{fmt_in(t.IBC_CUT_TUBE)} square tube, {t.IBC_CUT_TUBE_L:.0f}mm, under\nthe rail ends, {fmt_mm(t.IBC_CUT_GAP)} behind the\ncasting; clamped to each rail", va="top")
+    d.lead(xe - t.IBC_CAGE_INSET, y0 + t.IBC_CUT_RAIL, 484, 134, f"both top rails end {t.IBC_CUT_RAIL:.0f}mm short of\nthe pallet's corner; corner post cut\n{t.IBC_CUT_POST_Z:.0f}mm above the pallet's underside", va="top")
     s.notes(N.PIPES_PLAN)
     return s
 

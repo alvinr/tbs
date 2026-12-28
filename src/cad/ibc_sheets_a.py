@@ -196,7 +196,6 @@ def bead(v, y, z, sy, sz, leg=3):
 def sheet4():
     P, J = parts()
     s = Sheet(4, "FABRICATION DETAILS — WALL HANGER + BAR CLEAT", "A 1:1.25 · B 1.5:1 · FRONT VIEW 1:1", P, J)
-    s.MONO = True
     # A: the far hanger, so that the outside is at the left as you look toward the sealed end
     k, i = 1 / 1.25, 3
     lo, hi, p0, p1 = D.wh_z(i)

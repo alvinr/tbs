@@ -26,6 +26,7 @@ def mark(v, *keys, lw=2.0):
 def sheet6():
     P, J = parts()
     s = Sheet(6, "WELD MAP — W1–W9 LOCATIONS + SCHEDULE", "1:9 — weld runs drawn heavy", P, J)
+    s.MONO = True
     k, z0, h = 1 / 9, -40, 268
     v = s.view(36, 118, 270, h, k, 2395, z0, "FRONT PAIR + RETAINING BARS (looking toward the sealed end)", look="right")
     front = ["up-nf", "up-ff", "rail-bot-y-f", "rail-top-y-f", "sub", "foot-nf", "foot-ff", "bar", "bc-", "wh-plate", "wh-leg", "wh-fp", "lash"]
@@ -125,6 +126,7 @@ def sheet8():
 def sheet9():
     P, J = parts()
     s = Sheet(9, "DATUMS, TOLERANCES, CORNER JOINT + FAB NOTES", "DETAIL A 1.5:1 · DATUM VIEWS 1:10", P, J)
+    s.MONO = True
     w1, k = t.IBC_WELD_LEG["W1"], 1.5
     z = BASE + SQ + w1 + 1
     a = s.view(330, 268, 200, 122, k, FX - 14, YN - 14, "DETAIL A — CORNER JOINT, W1 (1.5:1)\nplan: upright cut just above the bottom rail", look="top")

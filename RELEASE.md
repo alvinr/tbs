@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **IBC sheets**: Frame Sheet 4 is back in color (it shows how the parts fit together); Frame Sheets 6 and 9 are black and white. Plate Schedule Sheet 1 says what the wall hanger's two plates are cut from. On the stacking sheets no white box stands behind a label and no leader crosses another. Drawing only.
 - **Film plane Sheets F2 and F12**: the lip bar's M3 taps are said to be on its centerline, and the clevis base's first hole is 12.4mm from the edge, so every hole on the film plane's shop sheets is located. Drawing only.
 - **Hinged panel Sheets 8, 9, 12 and 14 and the sheet check**: member outlines run through at the welded corners, welds are solid black on the black-and-white sheets, no stray specks at a view's edge, and Sheet 12's seal label stands clear of the bridge tab. The check now measures at the size the sheets are saved at, and refuses text that runs over a part's edge, a leader across another leader, and a white patch over lines. Drawing only.
 - **Leader check:** it now finds a leader that clips the corner of a label or crosses another leader, on every sheet. Hinged panel Sheet 1 is cleared of its five.

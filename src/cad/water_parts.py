@@ -14,16 +14,16 @@ import waterpanel_skid_def as SKID
 from part import Part, numbered
 
 # which component (and tag) a part of the water system belongs to, by its name: the first that fits
-WHERE = (("Skid plumbing", "Kit", r"ACC-02 ->|DV-02 (feed|waste)|P-04 ->|SV-02 (->|sample valve female)|Tray sump|CV-3|P-02 (->|discharge)|Skid (pipe|riser)"),
+WHERE = (("Skid plumbing", "Kit", r"ACC-02 (->|inlet hose)|DV-02 (feed|waste)|P-04 (suction|discharge)|SV-02 (->|inlet)|Tray sump|Sump line|CV-3|P-02 (->|discharge|riser|line)|F1 inlet|Filter F1 inlet|Skid (pipe|riser)"),
          ("Skid row (P-04 · SV-02 · DV-02)", "Kit", r"Pump P-04|ACC-02|3W-DV-02|SV-02|P-04 |Skid block"),
          ("Wall backing (ply)", "Backing", r"Wall backing|Filter board"),
          ("Solar-panel rest rails (filter skid)", "Backing", r"Solar rest rail|Rest-rail"),
-         ("Wet-end kit (raked)", "Kit", r"3W-DV-01|CV-2|DV-01|Filter |SV-01|F\d (out|->)"),
+         ("Wet-end kit (raked)", "Kit", r"3W-DV-01|CV-2|DV-01|Filter |Filtered line|SV-01|F\d (out|->)|IBC-3 recycle hose"),
          ("TAP-01 + spray-bar supply", "Supply", r"3W-BV-05|BV-0[456]|Blue Supply Trunk|Blue trunk: |Spray-bar supply|TAP-01|Wall-standoff"),
          ("Ribbon support cross-beams", "Ribbon Supports", r"Ribbon support"),
          ("IBC-3 dosing plug (9277K33)", "IBC Top Caps", r"IBC-3 citric"),
-         ("Corridor plumbing", "Corridor Plumbing", r"BV-(01|12|13)|Blue draw tee|Blue supply trunk|Blue trunk rear|IBC-[12] (cap draw|dip|draw)|IBC-4 waste merge|Waste merge|Draw tee|P-01 "),
-         ("Corridor drains + X-ports", "Corridor Drains", r"BV-|IBC-\d (cap|draw|dip|tee)|X\d|X-port|Brown tap|Fill tee|P-0[235] "),
+         ("Corridor plumbing", "Corridor Plumbing", r"BV-(01|12|13)|Blue draw tee|Blue supply trunk|IBC-[12] (cap draw|dip|draw)|IBC-4 (waste merge|fill hose)|Waste (merge|riser)|Draw tee|P-01 |ACC-01 (in|out)let"),
+         ("Corridor drains + X-ports", "Corridor Drains", r"BV-|IBC-\d (cap|draw|dip|fill|tee)|X\d|X-port|Brown tap|Fill tee|P-0[235] "),
          ("Corridor rear panel", "Corridor Panel", r"Spine (far-side|riser|cleat)|Rear panel|Pump-mount|Shirt|Drain-riser|RP3"),
          ("Corridor equipment", "Corridor Equipment", r""))
 
@@ -54,20 +54,14 @@ BESIDE = ("Ribbon support cross-beams", "IBC-3 dosing plug (9277K33)")
 
 def lines(*comps, less=()):
     """The pumps, filters, valves, pipes and clips of these components, one of each, numbered by name; without the arrows on the valves."""
-    got, seen, hoses = [], set(), {}
+    got, seen = [], set()
     for M in (LINES, KIT, CLIPS):
         for p in M.build():
             at = (p.name, *(round(v) for q in K.bounds(p.solid) for v in q))
             comp = component(p)
             if at not in seen and "arrow" not in p.name and comp not in less and (not comps or comp in comps):
                 seen.add(at)
-                hoses.setdefault(p.name, []).append(p) if p.name.endswith("flex jumper") else got.append(p)
-    for name, ribs in hoses.items():                         # ribs flush with the pipe they cover: a drawing shows the hose as one round body
-        ends = [K.bounds(q.solid) for q in ribs]
-        lo, hi = [min(e[0][k] for e in ends) for k in range(3)], [max(e[1][k] for e in ends) for k in range(3)]
-        n = max(range(3), key=lambda k: hi[k] - lo[k])
-        at = [lo[k] if k == n else (lo[k] + hi[k]) / 2 for k in range(3)]
-        got.append(Part(name, name, K.rod(at, tuple(float(k == n) for k in range(3)), PANEL.HOSE_D / 2, hi[n] - lo[n]), None, "", ribs[0].color, make="bought"))
+                got.append(p)
     return numbered(got)
 
 

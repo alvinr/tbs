@@ -14,18 +14,18 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,623 | $5,341 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,181 | $11,721 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,307 | $11,847 |
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,238 | $4,340 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,715 | $2,733 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,714 | $2,733 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $285 | $301 |
 | 8. Cooling & ventilation | $1,175 | $1,325 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,298** | **~$48,653** |
+| **TOTAL (base build + 50-print run)** | **~$39,423** | **~$48,779** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,292–$8,151 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,820–$12,550 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,156–$6,943 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,288–$8,148 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,820–$12,549 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,282–$7,069 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **647** | **$40,061–$48,006** |
+| **Total** | | **647** | **$40,183–$48,129** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -373,7 +373,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Worm-drive clamp with smooth band, 127–165mm (5 to 6-1/2in) ID, 1/2in band (McMaster 45945K37) — accumulator body → cradle / pump shirt](https://www.mcmaster.com/45945K37/) (45945K37) | 2 ea | McMaster-Carr | water | right | $27 |
 | [32× 1/4in × 3/4in flat-head thread-cutting screws, 410 SS (side-board bracket → post, SP2) — 2× 25-pack (McMaster 92485A705)](https://www.mcmaster.com/92485A705/) (92485A705) | 32 ea | McMaster-Carr | water | right | $18 |
 | [Unthreaded spacer for M5, 20mm long, about 10mm OD, zinc-plated steel or aluminum — under the (+) busbar](https://www.mcmaster.com/products/spacers/unthreaded-spacers~/) | 2 ea | McMaster-Carr | electrical | pinhole-wall | $2–$8 |
-| [Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack](https://www.mcmaster.com/90295A218/) (90295A218) | 3 25-pack | McMaster-Carr | water | right | $18 |
+| [Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack](https://www.mcmaster.com/90295A218/) (90295A218) | 2 25-pack | McMaster-Carr | water | right | $12 |
 | Cushioned (EPDM) loop clamp, zinc-plated steel, 1/2in ID, 17/64in hole — cable P-clips (25-pack) | 3 25-pack | McMaster-Carr | electrical | whole-container | $26–$52 |
 | 6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights) | 6 ea | (cut from bracket-angle-stock) | water | right | $0 |
 | [#8 18-8 stainless finishing (countersunk) washers (McMaster 90333A009, 100-pack) — under the pump-foot screw heads (20)](https://www.mcmaster.com/90333A009/) (90333A009) | 1 pack-100 | McMaster-Carr | water | right | $7 |
@@ -415,7 +415,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Star knob DIN 6336, Ø32, M6×1 × 16mm 18-8 stud — TR rail brake + pinhole retaining ring](https://www.mcmaster.com/2907T56/) (2907T56) | 5 ea | McMaster-Carr | film, front-board | pinhole-wall, far-walkway | $17 |
 | [Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 (Belleville Springs S1892045) — TR brake force limit](https://www.bellevillesprings.com/products/s1892045/) (S1892045) | 1 pk | Belleville Springs | film | far-walkway | $6–$12 |
 | [M6×1 × 8 set screw, flat tip, 18-8 SS, 3mm hex — cross-slide end stops + X-carriage gib screws](https://www.mcmaster.com/92605A127/) (92605A127) | 24 ea | McMaster-Carr | film, lightlock | left, far-walkway | $5 |
-| [Stainless hose clamp, 3/4in–1-3/4in (#20)](https://www.homedepot.com/p/202309386) (100592) | 16 ea | Local fab | water | right | $40 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 4 ft | McMaster-Carr | ibc-frame | right | $52 |
 | #12-14 × 1-1/4in flanged hex-head drilling screw, #3 point — front-bar cleats → uprights | 1 50-pack | McMaster-Carr | ibc-frame | right | $15–$25 |
 | [#12 × 3/4in 410 SS flanged hex-head drilling screw, #3 point (McMaster 90822A580, 50-pack) — front-bar cleats](https://www.mcmaster.com/90822A580/) (90822A580) | 52 ea | McMaster-Carr | electrical, ibc-frame | pinhole-wall, right | $25 |
@@ -445,11 +444,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + M6 screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | left | $6 |
 | [M6 × 25 pan-head machine screws (ISO 7045 / ISO 7380 button), zinc — ply-mount joints](https://www.mcmaster.com/92005A430/) (92005A430) | 12 ea | McMaster-Carr | front-board, water | pinhole-wall | $10 |
 | [1/8" 18-8 SS blind rivets, grip 0.188–0.250in — HDPE surround + corner-skin ribs (100-pack ×4)](https://www.mcmaster.com/97525A425/) (97525A425) | 4 pack | McMaster-Carr | panel | left | $55 |
-| [#14 × 3/4in Phillips rounded-head sheet-metal screw, zinc (McMaster 90190A313) — pipe + cable clips on ply, rear-panel brackets (RP1), Fan-B louvre plate](https://www.mcmaster.com/90190A313/) (90190A313) | 213 ea | McMaster-Carr | electrical, panel, water | pinhole-wall, left, right | $42 |
+| [#14 × 3/4in Phillips rounded-head sheet-metal screw, zinc (McMaster 90190A313) — pipe + cable clips on ply, rear-panel brackets (RP1), Fan-B louvre plate](https://www.mcmaster.com/90190A313/) (90190A313) | 183 ea | McMaster-Carr | electrical, panel, water | pinhole-wall, left, right | $28 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/93475A250/) (93475A250) | 4 ea | McMaster-Carr | front-board | pinhole-wall | $1 |
-| [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 5 25-pack | McMaster-Carr | water | right | $78 |
+| [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 4 25-pack | McMaster-Carr | water | right | $62 |
 | [Cushioned loop clamp, 1-1/8in ID (3/4in pipe), 304 SS / EPDM — 5-pack](https://www.mcmaster.com/3225T251/) (3225T251) | 1 5-pack | McMaster-Carr | water | right | $10 |
-| [1/2"–1 1/4" SS hose clamp (pump flex jumpers)](https://www.homedepot.com/p/Everbilt-1-2-1-1-4-in-Stainless-Steel-Hose-Clamp-10-Pack-671255E/202262870) (202262870) | 2 10-pack | Local fab | water | right | $36 |
+| [1/2"–1 1/4" SS hose clamp (water hoses)](https://www.homedepot.com/p/Everbilt-1-2-1-1-4-in-Stainless-Steel-Hose-Clamp-10-Pack-671255E/202262870) (202262870) | 5 10-pack | Local fab | water | right | $90 |
 | 16× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps | 1 lot | (cut from side-bracket-angle) | water | right | $0 |
 | [Ratchet straps, 25mm](https://www.homedepot.com/p/312994495) (FH0829) | 1 4-pack | Local fab | ventilation | pinhole-wall | $10 |
 | [304 SS chain — 2 tension stays](https://www.mcmaster.com/3392T51-3392T512/) (3392T51) | 1 3ft | McMaster-Carr | shelf | pinhole-wall | $24 |
@@ -494,9 +493,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped hole)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
-| [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 99 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
+| [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 97 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,292–$4,548** |
+| **fasteners-hardware subtotal** | | | | | **$4,271–$4,527** |
 
 ### optics
 
@@ -528,22 +527,22 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-----|----------|---------|-------|-----------|
 | [1" PVC Sch-40 pressure pipe](https://www.homedepot.com/p/319692953) (22405) | 1 stick | Local fab | water | right | $9 |
 | [1" PVC slip×MNPT male adapter](https://www.homedepot.com/p/203811640) (PVC021091000HD) | 4 ea | Local fab | water | right | $5 |
-| [1/2" barbed coupling (pump flex jumpers)](https://www.homedepot.com/p/Rain-Bird-1-2-in-Barbed-Couplings-for-Drip-Tubing-Brown-20-Pack-BC50-20/318470443) (318470443) | 1 20-pack | Local fab | water | right | $12 |
-| [1/2" FNPT × 1/2" hose barb (McMaster 48315K98)](https://www.mcmaster.com/48315K98/) (48315K98) | 8 ea | McMaster-Carr | water | right | $39 |
-| [1/2" ID reinforced braided PVC hose](https://www.usplastic.com/catalog/item.aspx?itemid=60703) (60703) | 5 length | US Plastic Corp | water | right | $30 |
+| [1/2" FNPT × 1/2" hose barb (McMaster 48315K98)](https://www.mcmaster.com/48315K98/) (48315K98) | 16 ea | McMaster-Carr | water | right | $77 |
 | 1/2" ID × 3/4" OD reinforced braided PVC hose, 20 ft coil | 1 20ft coil | Local fab | spray | center | $20–$28 |
-| [1/2" MNPT × 1/2" hose barb (McMaster 48315K91)](https://www.mcmaster.com/48315K91/) (48315K91) | 8 ea | McMaster-Carr | water | right | $13 |
+| [1/2" MNPT × 1/2" hose barb (McMaster 48315K91)](https://www.mcmaster.com/48315K91/) (48315K91) | 34 ea | McMaster-Carr | water | right | $55 |
 | [1/2" NPT poppet check valve (SMC Series 685) — CV-1 (X1 fill) + CV-2 / CV-3 (waste legs into the IBC-4 merge)](https://www.usplastic.com/catalog/item.aspx?itemid=36847) (22210) | 3 ea | US Plastic Corp | water | right | $33 |
-| [1/2" PVC Sch-40 45° elbow, socket × socket (Spears 417-005)](https://www.pvcfittingsonline.com/products/417-005-1-2-schedule-40-pvc-45-ell) (417-005) | 14 ea | PVC Fittings Online | water | right | $9 |
+| [1/2" PVC Sch-40 45° elbow, socket × socket (Spears 417-005)](https://www.pvcfittingsonline.com/products/417-005-1-2-schedule-40-pvc-45-ell) (417-005) | 11 ea | PVC Fittings Online | water | right | $7 |
 | [1/2" PVC Sch-40 45° street elbow, plug × socket (Spears 427-005)](https://www.pvcfittingsonline.com/products/1-2-sch-40-pvc-45-street-elbow-spig-x-soc-427-005) (427-005) | 8 ea | PVC Fittings Online | water | right | $5 |
-| [1/2" PVC Sch-40 pipe](https://www.homedepot.com/p/319692959) (30-05010HD) | 24 stick | Local fab | water | right | $115 |
-| [1/2" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812033) (PVC023000600HD) | 139 ea | Local fab | water | right | $103 |
+| [1/2" PVC Sch-40 pipe](https://www.homedepot.com/p/319692959) (30-05010HD) | 14 stick | Local fab | water | right | $67 |
+| [1/2" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812033) (PVC023000600HD) | 61 ea | Local fab | water | right | $45 |
 | [1/2" PVC Sch-40 slip coupling](https://www.homedepot.com/p/203811331) (PVC021000600HD) | 5 ea | Local fab | water | right | $4 |
 | [1/2" PVC Sch-40 slip tee](https://www.homedepot.com/p/203812195) (PVC024000600HD) | 6 ea | Local fab | water | right | $5 |
-| [1/2" PVC slip×MNPT male adapter](https://www.homedepot.com/p/203811636) (PVC021090600HD) | 51 ea | Local fab | water | right | $40 |
-| [1/2" PVC socket×FNPT female adapter](https://www.mcmaster.com/4880K81/) (4880K81) | 4 ea | McMaster-Carr | water | right | $3 |
-| [1/2" PVC socket×MNPT male adapter (3W-DV-01)](https://www.mcmaster.com/4880K61/) (4880K61) | 3 ea | McMaster-Carr | water | right | $2 |
+| [1/2" PVC Sch-40 threaded street elbow, MNPT × FNPT (Spears 412-005)](https://maxx-supply.com/elbow-90-degree-street-mpt-x-fpt-pvc-schedule-40-1-2-412-005/) (412-005) | 8 ea | Maxx Supply | water | right | $7 |
+| [1/2" PVC slip×MNPT male adapter](https://www.homedepot.com/p/203811636) (PVC021090600HD) | 42 ea | Local fab | water | right | $33 |
+| [1/2" PVC socket×FNPT female adapter](https://www.mcmaster.com/4880K81/) (4880K81) | 21 ea | McMaster-Carr | water | right | $15 |
+| [1/2" PVC socket×MNPT male adapter (3W-DV-01)](https://www.mcmaster.com/4880K61/) (4880K61) | 1 ea | McMaster-Carr | water | right | $1 |
 | [1/2" PVC union (serviceable break)](https://www.homedepot.com/p/317901071) (PVCU12F) | 2 ea | Local fab | water | right | $10 |
+| [1/2" swivel elbow, FNPT nut × MNPT (Shurflo 244-3366)](https://www.fisheriessupply.com/shurflo-pump-fittings-adapters/244-3366) (244-3366) | 13 ea | Fisheries Supply | water | right | $70 |
 | [1/2"×1" NPT bushing reducer](https://www.homedepot.com/p/204836713) (PVC021121800HD) | 2 ea | Local fab | water | right | $6 |
 | 1/2in × 1/2in barbed 90° elbow (supply hose → center-feed tee branch) | 1 ea | DripDepot | spray | center | $1–$3 |
 | [1/4" MNPT sample spout (SV-01 / SV-02 sampling outlet)](https://www.mcmaster.com/9173K31/) (9173K31) | 2 ea | McMaster-Carr | water | right | $7 |
@@ -558,6 +557,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [3/4 × 3/4 × 1/2in reducing barbed tee (flex hose → manifold center feed)](https://www.dripdepot.com/pvc-barbed-reducing-tee-left-three-quarter-inch-right-three-quarter-inch-center-half-inch) (14683) | 1 ea | DripDepot | spray | center | $2 |
 | [3/4" LDPE irrigation poly pipe, 100 ft](https://www.dripdepot.com/polyethylene-tubing-size-three-quarter-inch-0-820-inch-inside-diameter-by-0-940-inch-od-length-100-feet) (3552) | 1 100ft roll | DripDepot | spray | center | $31 |
 | [3/4" PVC Sch-40 pipe](https://www.homedepot.com/p/100348472) (PVC-04007-0600) | 1 stick | Local fab | water | right | $6 |
+| [5/8" ID wire-reinforced clear PVC hose, FDA (Trident 163)](https://www.fisheriessupply.com/trident-marine-series-163-clear-wire-reinforced-pvc-hose-fda-approved) (163-0586) | 50 ft | Fisheries Supply | water | right | $132 |
 | [6in top fill cap with two 2in NPT ports, HDPE (Cary 26WA34)](https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes) (26WA34) | 4 ea | The Cary Company | water | right | $66 |
 | [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 9 ea | US Plastic Corp | water | right | $185 |
 | [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 1 ea | US Plastic Corp | water | right | $21 |
@@ -570,7 +570,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,678–$1,718** |
+| **plumbing-fittings subtotal** | | | | | **$1,822–$1,862** |
 
 ### seals-gaskets
 
@@ -782,12 +782,12 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 100 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,196–$9,276 |
-| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,380–$7,496 |
+| Local fab | 98 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,085–$9,164 |
+| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,436–$7,552 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
-| US Plastic Corp | 16 | plastics-sheet, plumbing-fittings | $2,313 |
+| US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,284 |
 | Amazon | 41 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,099–$2,114 |
 | Renogy | 6 | electrical-distribution, electrical-power | $1,179–$1,330 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,176 |
@@ -806,6 +806,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 2 | bearings-motion | $288 |
 | Waytek Wire | 19 | electrical-distribution, electrical-power | $232–$233 |
+| Fisheries Supply | 2 | plumbing-fittings | $202 |
 | Bearings Direct | 2 | bearings-motion | $201 |
 | Onlinecomponents | 1 | ducting-ventilation | $186 |
 | US Solar Supplier | 2 | electrical-distribution, electrical-power | $154–$172 |
@@ -845,10 +846,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | Global Industrial | 1 | fasteners-hardware | $20 |
 | Newegg | 1 | electrical-distribution | $9–$16 |
 | FindTape | 1 | seals-gaskets | $16 |
-| PVC Fittings Online | 2 | plumbing-fittings | $14 |
 | Speedy Metals | 2 | aluminum, steel-structural | $9–$13 |
+| PVC Fittings Online | 2 | plumbing-fittings | $12 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
 | DripWorks | 1 | plumbing-fittings | $11 |
+| Maxx Supply | 1 | plumbing-fittings | $7 |
 | Platt | 1 | electrical-distribution | $4–$6 |
 | SaltwaterAquarium.com | 1 | plumbing-fittings | $5 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |

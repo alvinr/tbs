@@ -226,7 +226,7 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 
 The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side. RP3 screws the rear panel to the glued 2-ply spacer blocks on the bench (above and below each bracket), then the shirt to the blocks from the corridor, so the shirt comes off alone. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **two 1/4in flat-head thread-cutting screws** ([McMaster 92485A705](https://www.mcmaster.com/92485A705/), countersunk flush in the leg) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
-The wall hangers are weldments (the 5/16in L-cleat welded to the 3/16in inside plate, W5); the exterior backing plates are loose (bolted, not welded). The corridor-panel brackets are single pieces of 1×1×3/16 angle, welded (W7); the rear panel's two back edges are chamfered 6mm × 45° so it lies flat over those fillets. The side-board brackets are single pieces of 1-1/4×1-1/4×3/16 angle, screwed (SP2): the SP1 hole is 20mm from the post face, so the tee-nut's flange sits wholly on the board, and the leg holds SF <!-- BEGIN ibcload:side_brk_sf -->8.3<!-- END ibcload:side_brk_sf --> with the whole corridor panel's weight on one board at 3 g. The corridor-panel + side-panel pipe-run brackets and the ribbon cross-beams are the **plumbing-corridor metal** that shares this frame; the walkway cantilever arms **bolt** to the front uprights (CJ, an end-plate welded to the arm + a rear backing plate, 4× M12 through-bolts — not a frame weld) and are fabricated per Sheet 5.
+The wall hangers are weldments (the 5/16in L-cleat welded to the 3/16in inside plate, W5); the exterior backing plates are loose (bolted, not welded). The corridor-panel brackets are single pieces of 1×1×3/16 angle, welded (W7); the rear panel's two back edges are chamfered 6mm × 45° so it lies flat over those fillets. The side-board brackets are single pieces of 1-1/4×1-1/4×3/16 angle, screwed (SP2): the SP1 hole is 20mm from the post face, so the tee-nut's flange sits wholly on the board, and the leg holds SF <!-- BEGIN ibcload:side_brk_sf -->8.8<!-- END ibcload:side_brk_sf --> with the whole corridor panel's weight on one board at 3 g. The corridor-panel + side-panel pipe-run brackets and the ribbon cross-beams are the **plumbing-corridor metal** that shares this frame; the walkway cantilever arms **bolt** to the front uprights (CJ, an end-plate welded to the arm + a rear backing plate, 4× M12 through-bolts — not a frame weld) and are fabricated per Sheet 5.
 
 The joint details (Sheet 4), the walkway cantilever arm (Sheet 5) and the weld map (Sheet 6) are in [Appendix A](#appendix-a-fabrication-drawings).
 
@@ -309,7 +309,9 @@ plate, shim to datum A, and bolt the four feet into the plate's tapped bosses (F
 hangers and the bar-end cleats off: a tote needs the full width to pass.
 
 **Phase 4 — Load the totes + secure.** Lay three friction pads under each pallet runner's line on the floor, set
-the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4) — before each top tote goes in, hook and mouse its two straps' wall ends on the end-wall D-rings and lay the straps along the ceiling. Cut the corner of the two upper cages first (§2.1), and lift each upper tote
+the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4) — before each top tote goes in, hook and mouse its two straps' wall ends on the end-wall D-rings and lay the straps along the ceiling. Cut the corner of the two upper cages first (§2.1). Every tote goes in with its cap, dip tube and two hoses already on, the hose
+ends threaded under the cage rail, folded back and tied on top of the cage; once it stands, cut the ties and drop the ends into the corridor.
+The bottom totes' hoses are clamped on before the top totes go on. Lift each upper tote
 in empty: clear of the lower cage and its pads, then back to the end wall, then down. With all four totes in,
 through-bolt each wall hanger to the side wall via its exterior backing plate (WH; the plate spreads the load into the thin
 corrugated wall), and screw each corridor-end cleat, with its packer behind it, to the upright (BC-U, 6 screws). Drop the
@@ -317,7 +319,8 @@ front retaining bars into their L-cleats and drive 2 self-drilling screws throug
 bar — the corridor end at its upright cleat (BC-C), the wall end at its hanger cleat (BC-W). Then lash down per §4. Transport
 removes nothing from the frame; only the tote straps are released at the destination.
 
-**Swapping a tote later.** Drain and unplumb it, release its straps, then take off that column's front bars, corridor-end cleats and
+**Swapping a tote later.** Drain it, undo the clamps of its two hoses in the corridor, pull the hoses off their barbs and tie their ends up on top of the
+cage; nothing is cut. IBC-4's two clamps are behind the rear panel and are reached from above, once the upper tote is off. Release its straps, then take off that column's front bars, corridor-end cleats and
 wall hangers. An upper tote also needs the film plane's top right rail and its wall seat off. Refit in the order of Phase 4, and start
 each self-drilling screw by hand in its old thread before driving it.
 
@@ -454,7 +457,7 @@ in [§7](#7-internal-plumbing).)
 
 All internal supply and return lines route through the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor
 between the near and far IBC columns, reaching each tote through its top cap (the inflow and the dip-tube draw),
-each with a short flex jumper. The pipe specification, the per-circuit routing
+each by a hose from the cap to a barb in the corridor. The pipe specification, the per-circuit routing
 (X1 Blue pressurized fill into both Blue top caps, X3 Brown and X4 Waste pumped drains,
 and the recycle returns), and the valve schedule are specified in the
 [Water System Report](water-system-report.md) §4 and §7. The corridor pumps on the

@@ -121,7 +121,7 @@ own pipe runs appear on its own sheet, projected from the 3D model.
 P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
 through BV-15, up the lower spine), the
 DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
-along the upper spine and rising to IBC-2's top cap, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
+along the upper spine to its riser, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
 far face beside the X3 / X4 lines, with CV-1 sitting in a notch in its top edge.
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
 
@@ -207,7 +207,7 @@ isolates the TAP-01 chemistry tap. These five, BV-06 and BV-12 to BV-17 are 1/2"
 (SMC PVC250-8F8F-B, [SMC 250 Series](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
 sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
 and a 67mm lever. The SMC valve's lugged body is wider than the riser
-standoff on the support boards, so each board-backed valve (BV-02, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
+standoff on the support boards, so each board-backed valve (BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
 clip lands on a valve body: the clips either side hold each valve, so none needs its own bracket. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
@@ -217,23 +217,24 @@ where there is no room for a fitting run. Every tote draws by dip tube through i
 closed by a 2" NPS cap (Snyder GEM 34700795, EPDM gasket, tethered). IBC-3's and IBC-4's are maintenance clean-outs,
 opened to drain the residue and sediment below the dip tube's foot.
 
-**IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its line leaves the cap
-toward the walkway at X5192 — clear of the cap rim, the rear frame upright and the waste inflow, so the two cap lines
-never cross — drops to Z1107.5 and runs over the bottle top (flex jumper on that run) into the corridor and rises up the lower spine's far face to the
-pump-gap wrap. It runs back toward the walkway at Z1690
+**IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its hose leaves the cap
+toward the corridor beside the waste inflow, without crossing it, runs over the bottle top at Z1109 and turns up onto a pipe
+end behind the rear panel at Z1235. The pipe rises up the lower spine's far face to the
+pump-gap wrap. It runs back toward the walkway at Z1640
 through **BV-15** (X4900, at the corridor mouth beside BV-07), then up through BV-07 to P-03. P-03 pumps it out through X4. The dip tube leaves about 36 L in the tote at each pump-out.
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
 ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3 (whose second port carries its dip-tube draw), and the merged
-DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2" MNPT × 1/2" FNPT reducing bushing ([McMaster 4596K437](https://www.mcmaster.com/4596K437/))
-and a 1/2" MNPT hose barb ([McMaster 48315K91](https://www.mcmaster.com/48315K91/)); the flex jumper is 1/2" braided PVC hose
-([Kuriyama K3155-08](https://www.usplastic.com/catalog/item.aspx?itemid=23949), OD 0.750", 200 psi) onto a 1/2" FNPT hose barb
-([McMaster 48315K98](https://www.mcmaster.com/48315K98/)) on the run side. The X1, X3 and X4 bulkheads (Banjo TF200, 2" FNPT through)
+DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2" MNPT × 1/2" FNPT reducing bushing ([McMaster 4596K437](https://www.mcmaster.com/4596K437/)),
+a threaded street elbow ([Spears 412-005](https://maxx-supply.com/elbow-90-degree-street-mpt-x-fpt-pvc-schedule-40-1-2-412-005/))
+that turns the line level, and a hose barb. From there one hose per line runs to a barb in the corridor (§4.4): no glued pipe or elbow
+sits over a tote, and a tote comes out with its hoses once two clamps are undone. The X1, X3 and X4 bulkheads (Banjo TF200, 2" FNPT through)
 take the same 4596K437 bushing on the inside.
-On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so each inflow passes in through the
-cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
-(50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
-run over the bottle top.
+On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so the hoses run over the bottle top and pass out through the
+cage mesh under its top rail at Z1109. On the top tier they pass between the cage rail and the corridor frame's top rail: 28mm of
+room for a hose of 22.6mm, 2.4mm free above and 2.7mm below on paper. The gap is measured when the totes arrive, and the hose is looked
+at for rubbing after the first move ([Build Checkpoints](build-checkpoints.md)).
+
 **Dip tubes.** All four draw ports are made the same way inside the tote. The bushing is tapped ½" NPT from below as
 well as from above. A ½" male adapter, sealed with thread tape, screws up into it, and the tube (½" Sch 40 PVC) is glued
 into the adapter. The tube's foot stands 30mm above the bottle floor. The threads must be airtight: a leak above the water
@@ -247,21 +248,20 @@ long, so it goes in while there is room above the cap: on the upper totes, befor
 face, held by a 2" straight-thread (NPSL) locknut drawn up inside through the cap opening. It lets air out as the tote
 fills and in as a pump draws it down, and stays shut in transport, so no vent is opened or closed by hand.
 
-**IBC-3 draw.** A dip tube in IBC-3's outer cap port reaches to just above the bottle floor. Its line turns
-horizontal above the bushing (flex jumper on that run), runs under the upper pallet, drops to the cage-mesh lane
-beside the DV-01 recycle and enters the corridor above the near support board. It comes down the near board through
-**BV-14** (Z995, a P-clip below and above, handle turned toward the walkway), jogs −X clear of BV-03, and joins a
+**IBC-3 draw.** A dip tube in IBC-3's outer cap port reaches to just above the bottle floor. Its hose runs under the upper pallet and out through the cage mesh
+beside the DV-01 recycle hose, and turns down onto a barb in the top of **BV-14**, at the top of the near-lower board
+(Z980, two P-clips on the pipe below it, handle turned toward the walkway). The pipe goes down the board, jogs −X clear of BV-03, and joins a
 tee at the foot of the P-02 riser: the branch rises through BV-03 to P-02, the run continues +X to the P-05 riser.
 Citric acid for pH correction goes in through a ½in hole in the bottle top at the walkway edge, closed by a rubber
 stopper (McMaster 9277K33).
 
 **Blue caps and valve station (IBC-1, IBC-2).** Both Blue cap ports carry a line: one takes the fill, the
-other a dip tube that reaches to just above the bottle floor. Each line turns horizontal right above its
-bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to the **Blue valve station** on the
-upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
-to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
-tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
-All five station risers share one plane, as close to the far-upper board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel, steps out just far enough to pass the draw IBC-2 riser and runs along the far-upper board's corridor face, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
+other a dip tube that reaches to just above the bottle floor. A hose from each port runs level over the cage rail to a barb on top of
+its pipe in the **Blue valve station**, on the
+upper-far support board at the corridor front. The barbs stand about 2m up, 35 to 250mm in from the corridor mouth. X1 rises behind the panel; from the top of its riser a hose crosses over the rear panel and drops
+to the station, where a pipe goes down to the fill tee; pipes go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2). The dip
+tubes' hoses come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
+All five station risers share one plane, as close to the far-upper board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. The four valves sit side by side at hand height, each held by P-clips on the pipe beside it, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
 have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
@@ -290,7 +290,7 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" panel-mount SMC Series 639 3-way ball valve
 ([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
 It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
-OFF. Each diverter is fed through its bottom port and sends the flow out one side or the other (3W-DV-01: recycle or waste; 3W-DV-02: F-01 or waste). Each port takes a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)). The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
+OFF. Each diverter is fed through its bottom port and sends the flow out one side or the other (3W-DV-01: recycle or waste; 3W-DV-02: F-01 or waste). The ports of 3W-DV-02 and 3W-DV-01's bottom port take a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)); 3W-DV-01's two side ports take a threaded swivel elbow (§4.4), because its pipes turn straight away. The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
@@ -389,9 +389,8 @@ service the deciding factors are **buildability and cost**, not the toughness wh
 
 **The trade accepted:** HDPE's edge is toughness — impact, vibration, and freeze resistance
 for a transported system. Both risks are mitigated operationally: the system is **drained for
-transport** (no freeze-crack, less vibration mass) and every pump is de-coupled from the rigid
-run on **both ports** — a **braided ½" flex jumper on the suction *and* discharge of all five
-pumps**, barb-coupled and SS-clamped, so pump vibration
+transport** (no freeze-crack, less vibration mass), and every pump, accumulator, tote cap and the filter bank is joined to the rigid
+pipe by a **hose** (§4.4), so pump vibration and a shifting tote
 can't fatigue-crack a solvent-weld joint; rigid runs are clipped at
 close intervals. Runs stay off the sunniest wall face — PVC softens near 60 °C, though it
 retains > 200 PSI hot, far above service.
@@ -406,33 +405,26 @@ between the IBC-frame front and rear side-posts, carried on **steel L-brackets**
 board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
 
 - **Corridor side walls** — two boards per wall, a lower and an upper. Each lower board is tall enough
-  to carry a **third clamp row** on its risers. The far-lower (film-plane) board backs the DV-01
-  recycle, P-02 discharge, and P-01→ACC-01 risers (3 clamp rows); the near-lower board carries the
-  P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)**. Both valves stand 69mm off the
-  board (two 1/2" elbows back to back) so they sit clear of the pipes on the board for hand access:
-  the P-01 suction steps off below BV-01 and stays off up to the draw tee, with two clamps on deep
-  blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
-  bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
+  to carry up to three clamp rows on its risers. The far-lower (film-plane) board backs the DV-01
+  recycle and P-02 discharge pipes; the near-lower board carries the
+  P-02 suction (BV-03) **and the P-01 suction (BV-01)**. BV-01 stands about 69mm off the
+  board so it sits clear of the pipes on the board for hand access: the pipe from the draw tee steps off above it and
+  the valve's body bears on a ply riser block. BV-03 sits back in a notch in the board. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction) and the S-05 / S-03 pump switches. The far-upper board backs the Blue valve-station
-  risers (§3.1), each clipped to it on a standoff block, and the X1 fill run rides over its top edge. Each riser is pulled flush onto its board plane, and the DV-01 recycle
+  risers (§3.1), each clipped to it on a standoff block; the X1 hose passes over its top edge. Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far-lower board between DV-01 and IBC-3. The near-lower board reaches down past the
   IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
   below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far-lower
-  board reaches down level with the pump-mount shirt's bottom; the P-01 → ACC-01 drop, which stands one full
-  elbow off ACC-01's inlet port so the turn into it is a real elbow, passes through a closed slit at the pump
-  column, so a strip of board below it ties the two halves together. Two P-clips hold the drop with the loop
-  in the slit and the tab screwed to a ply block on the board face beside it; the slit is the loop's width
-  plus 3mm.
+  board reaches down level with the pump-mount shirt's bottom; the P-01 → ACC-01 hose stands in a closed slit at the pump
+  column, so a strip of board below it ties the two halves together. The hose hangs between its two elbows and takes no clip.
 - **Mouth spine** — an 18mm ply board on edge along the corridor floor at the mouth. The DV-01 waste
   crossing and the ACC-01 Blue outlet crossing share one lane 35mm apart and clamp to its face.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02
   waste run passes straight along its other face at the ribbon height, clipped to it, and out
   through the rear panel; P-02 → ACC-02 crosses over it through a drilled hole in the spine.
 - **X1 fill riser** — where the X1 run climbs over the rear frame, it clamps flush to the far face of a tab
-  the upper drain-riser spine carries up beside it at the rear-panel end. It then crosses over the rear
-  panel, whose top stops just under it (no hole), on a P-clip to the tab's far face, then runs along the
-  far-upper board's corridor face on two flush P-clips (tabs down onto the board, the run just over its top
-  edge) to the valve station drop.
+  the upper drain-riser spine carries up beside it at the rear-panel end. From its top a hose crosses over the rear
+  panel, whose top stops just under it (no hole), to the valve station.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
   corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
@@ -446,7 +438,7 @@ board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board ele
   panel; both risers clamp flush to its far face. The waste riser stands where it turns straight into IBC-4 at the
   crossing height, so it has no run along the spine. The **upper spine**,
   cut just under the X3 line, carries the P-05→X3 and P-03→X4 lines on its far face toward the end wall and
-  the X1 run beside them (CV-1 in a notch in its top edge), and is cleated to the rear panel at three heights. Every spine cleat,
+  the X1 pipe beside them (CV-1 in a notch in its top edge), and is cleated to the rear panel at three heights. Every spine cleat,
   the mouth spine's included, takes two #8 × 2in screws through the rear panel and two #8 × 1-1/4in through the spine board, staggered in height so they pass each other.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
@@ -456,6 +448,27 @@ below the clamp row above them, square to their risers: BV-01 / BV-03 / BV-14 ha
 corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: four side boards cut from the corridor ply sheet,
 with their angle L-brackets, TEK screws and cushioned 1/2" P-clips counted in the Support Sheet 2
 fabrication schedule (§8).
+
+### 4.4 Hoses
+
+Straight pipe is glued for the long runs. Every pump port, both accumulators, the filter bank's inlet and outlet, the sample tap SV-01
+and all eight tote-cap lines are joined to it by a hose, 25 in all, made of the same few parts:
+
+| Part | Where |
+|---|---|
+| Hose, ⅝in bore with steel wire inside ([Trident 163](https://tridentmarine.com/wp-content/uploads/2014/04/163-Specifications-Sheet.pdf): 22.6mm outside, least bend radius 33mm, 12.8 PSI vacuum, 77 PSI, drinking water) | all 25. The wire keeps a pump's suction from flattening it |
+| Barb with a male thread ([McMaster 48315K91](https://www.mcmaster.com/48315K91/)) | into a valve, a tote-cap elbow, a filter's reducer, or a female adapter glued on a pipe end |
+| Barb with a female thread ([McMaster 48315K98](https://www.mcmaster.com/48315K98/)) | onto a pump's swivel elbow, a sample tap or an accumulator |
+| Swivel elbow ([Shurflo 244-3366](https://www.pentair.com/en-us/commercial-filtration/products/replacement-parts-and-accessories/elbow-fittings.244-3366.html)) | the pumps' ports, ACC-01 and 3W-DV-01's two side ports. Its nut goes on by hand |
+| Hose clamp | one on every hose end |
+
+- **The barbs are made for a ⅝in bore** (barb Ø16.5mm, "for ½ pipe size" on their drawings); ½in hose would have to stretch by 30%.
+- **The tightest hose bends at 37.8mm** (IBC-3's draw), against the 33mm allowed.
+- **A pump comes off without cutting:** back off its two swivel nuts and undo its four screws. The three filters come off as one piece after
+  two hose clamps.
+- **The swivel elbow's sizes are assumed.** Neither the maker nor the shops give any. The lines are drawn with a nut Ø32mm × 16mm and 13mm from port
+  to center; a nut up to Ø38mm fits, and one of Ø44mm would touch at P-03 and P-05. One elbow is bought and measured before
+  assembly ([Build Checkpoints](build-checkpoints.md)).
 
 ---
 
@@ -640,7 +653,7 @@ the outer long beam is omitted between the two cantilever arms, so there is no b
 417-005). Both must be Spears: Charlotte's 45° elbow is longer and stands too high for the cover. The elbows lie on the
 arm with the cover just above them, and the maker allows the hubs ±1/16in and the lengths ±1/32in, so fit them to the parts in hand:
 
-1. Measure the hubs of all fourteen 417-005 elbows and of ten 90° elbows from the box. Use the six smallest 45° elbows for the steps, and
+1. Measure the hubs of all eleven 417-005 elbows and of ten 90° elbows from the box. Use the six smallest 45° elbows for the steps, and
    the two smallest 90° elbows for the last turns of P-02's line and the Blue trunk, which lie under the same cover.
 2. A hub up to <!-- BEGIN fact:rwk_hub_free_mm -->27.9<!-- END fact:rwk_hub_free_mm -->mm needs no work. Sand a larger one flat on top, never more than
    <!-- BEGIN fact:rwk_hub_sand_mm -->1.5<!-- END fact:rwk_hub_sand_mm -->mm. That leaves <!-- BEGIN fact:rwk_hub_wall_mm -->2.4<!-- END fact:rwk_hub_wall_mm -->mm of wall, good for over

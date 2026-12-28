@@ -192,13 +192,13 @@ PIPES_PLAN = [
     "each bottom outlet is capped (clean-out only).",
     "3. Each tote breathes through a CPP HMVMN20MM027 vent in the "
     "bottle top beside the cap (passive, no vent valve).",
-    "4. Tote lines are 1/2in Sch-40 PVC; a 1/2in braided-hose flex "
-    "jumper on each cap line takes up tote movement.",
+    "4. A 5/8in hose joins each of a cap's two ports to the corridor's 1/2in Sch-40 PVC and takes up the tote's movement: "
+    "a threaded elbow and a barb on the cap, a barb on the pipe, a clamp on each.",
     "5. Ball valves SMC PVC250 1/2in at the corridor valve station "
     "(BV-12/13 draws, BV-16/17 fills) and down the near board "
     "(BV-14 IBC-3 draw, BV-15 IBC-4 draw).",
-    f"6. Runs cross under the upper pallet to the {t.CORRIDOR_W}mm corridor; "
-    "the bottom tier's runs are fitted before its Blue tote stacks on.",
+    f"6. Hoses cross under the upper pallet to the {t.CORRIDOR_W}mm corridor; "
+    "the bottom tier's hoses go on before its Blue tote stacks on.",
     f"7. Corridor plumbing panel: {PLY_T}mm exterior-ply rear panel at X={fmt_num(t.CPANEL_X)} + pump shirt at X={fmt_num(t.CPANEL_SHIRT_X)}: pumps "
     "P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
     f"8. Deep 4-leg box frame: 4 uprights (front X{int(A.FRONT_X)} + back X{int(A.BACK_X)}) "
@@ -212,8 +212,8 @@ PIPES_FRONT = [
     "2. Every tote connects through its TOP CAP only — Cary 26WA34, two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing (McMaster 4596K437): "
     "a dip-tube draw + one inflow per tote. No tote-wall penetrations; each bottom outlet is capped (clean-out only).",
     "3. Each tote breathes through a CPP HMVMN20MM027 pressure/vacuum vent in the bottle top beside the cap — no vent valves.",
-    "4. Tote lines are 1/2in Sch-40 PVC, each with a 1/2in braided-hose flex jumper at the cap.",
-    "5. The bottom tier's cap lines run under the upper pallet's open underside to the corridor face; fit them before the Blue tote stacks on.",
+    "4. A 5/8in hose joins each of a cap's two ports to the corridor's 1/2in Sch-40 PVC.",
+    "5. The bottom tier's hoses run under the upper pallet's open underside to the corridor; fit them before the Blue tote stacks on. The top tier's run between the cage rail and the frame's top rail.",
     "6. Blue: X1 → CV-1 → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → caps. Draws: IBC-1 / IBC-2 → BV-12 / BV-13 → draw tee → BV-01 → P-01.",
     "7. Brown: DV-01 pH-pass recycle → IBC-3 cap. IBC-3 draw → BV-14 → tee → P-02 (recycled spray) and P-05 (drain → X3).",
     "8. Waste: DV-01 pH-fail + DV-02 heavy-contam legs → merge tee, each one-way (CV-2 / CV-3) → IBC-4 cap. IBC-4 draw → BV-15 → P-03 → X4.",

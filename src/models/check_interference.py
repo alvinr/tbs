@@ -69,6 +69,26 @@ from contact_rules import (_CABLE_RUN, _PART_AWAITING, _PART_BITE_MM, _PART_CONT
 # bundled in the 40x25 PVC trunk share the channel by design, so they're a bundle, not a collision.
 TRUNK_BAND_Z = CEIL_TRUNK_Z0 - 3   # 2340 mm (just below the trunk, well above the EP riser heads ~1900)
 
+# The pipe lines as the SketchUp models still draw them (corridor_at_old, skid_at_old), without the hoses of the defined parts.
+_RUN_CONTACTS = [*_RUN_CONTACTS,
+    (r"^DV-01 -> IBC-4 merge", r"^CV-2 ", "thru", "CV-2 sits in this line"),
+    (r"^DV-02 waste -> IBC-4", r"^CV-3 ", "thru", "CV-3 sits in this line"),
+    (r"^Brown tap -> P-05", r"^BV-02 ", "thru", "BV-02 sits in this line"),
+    (r"^Draw tee -> P-01", r"^BV-01 ", "thru", "BV-01 sits in this line"),
+    (r"^IBC-3 tee -> P-02", r"^BV-03 ", "thru", "BV-03 sits in this line"),
+    (r"^IBC-4 dip tube -> BV-15", r"^BV-(07|15) ", "thru", "BV-15 and BV-07 sit in this line"),
+    (r"^IBC-1 dip tube ->", r"^BV-12 ", "thru", "BV-12 sits in this line"),
+    (r"^IBC-2 dip tube ->", r"^BV-13 ", "thru", "BV-13 sits in this line"),
+    (r"^IBC-3 dip tube ->", r"^BV-14 ", "thru", "BV-14 sits in this line"),
+    (r"^X1 fill ->", r"^(BV-16 |X1 one-way valve)", "thru", "BV-16 and the one-way valve sit in this line"),
+    (r"^Fill tee -> IBC-2", r"^BV-17 ", "thru", "BV-17 sits in this line"),
+    (r"^(IBC-[12] dip tube|Draw tee|Blue draw tee)", r"^Blue draw tee", "end", "made up into the Blue draw tee"),
+    (r"^(IBC-3 |Brown tap)", r"^IBC-3 draw tee", "end", "made up into the IBC-3 draw tee"),
+    (r"^P-0\d -> ", r"^P-0\d discharge jumper", "thru", "clamped into the pump's flex jumper"),
+    (r"^IBC-\d dip tube \(tote side\)", r"^IBC-\d (draw|cap)", "thru", "made up into its bushing, with the flex jumper in it"),
+    (r"^IBC-\d dip tube \(tote side\)", r"^IBC .*(bottle|top cap)", "thru", "the SketchUp models run it on down into the tote"),
+]
+
 RUBY = r'''
 require 'json'
 m = Sketchup.active_model

@@ -56,6 +56,7 @@ KNOWN = [       # (fastener, part, why it is meant, thickness it goes through: m
     (r"CD weld stud|stud flange nut", r"mounting ear|stud (nut|washer|flange nut)|flange nut|^Cable riser trunking", "its own nut, washer and foot"),
     (r"^Ball stud", r"^Arm adapter|^Ball joint housing", "a stud in its own ball joint"),
     (r"bulkhead nut$", r"bulkhead body", "the nut on its own fitting"),
+    (r"swivel elbow nut$", r"swivel elbow$|male adapter thread$", "the loose nut on its own elbow, and the thread it takes"),
 ]
 WAITING = [     # real clashes, not yet decided: printed on every run
     (r"^Seam \d bolt", r"^Container floor|^Gutter shim", "decision 5: trial stack-up at checkpoint 3"),

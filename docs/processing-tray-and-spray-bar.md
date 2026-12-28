@@ -88,7 +88,7 @@ skid — no penetration of the tray or container floor.
 | Forming | Pressed into the middle panel during fabrication |
 | Pickup | [Lifegard R441008](https://lifegardaquatics.com/) ½" low-profile strainer, face-down 3mm off the well floor, its spigot pushed into a ½" slip coupling on the suction pipe end, so P-04 draws the well down to ~3mm. P-04 self-primes, so there is no foot valve. Size to measure at receipt (no drawing published). |
 | Pickup height | Screen end 3mm above the sump floor |
-| Suction line | ½" PVC Sch-40 — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → a braided ½" flex jumper → P-04 on the filter skid |
+| Suction line | ½" PVC Sch-40 — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → a hose → P-04 on the filter skid |
 | Pump | P-04 (Shurflo 2088, 12V DC, self-priming; 3.5 GPM with an open outlet, shuts off at 45 PSI) |
 | Discharge | P-04 → SV-02 → 3W-DV-02 → filter train → IBC-3 (Brown buffer), or straight to IBC-4 (Waste) ([Water System Report §4.2](water-system-report.md)) |
 

@@ -39,6 +39,11 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Water system: a hose at every pump, tank, filter and tote cap (decision 128 a).** All 25 lines are drawn with
+  every connector and can be put together; before, 23 could not. 25 hoses (⅝in, wire-reinforced) with barbs and
+  clamps take the short side steps, straight glued pipe the long runs. A pump comes off by hand, and a tote comes out
+  with its hoses after two clamps: nothing is cut. Valves BV-01, 02, 03, 07, 13 and 14 moved a little, the plywood pieces
+  with them. The pumps' swivel elbow is drawn at an assumed size: a build checkpoint measures one first. +$126.
 - Four pipes at the right walkway fall 1.8mm toward the wall, and their opening in the grating is 133 × 37mm, so the real elbow hubs clear the grating by 0.35mm (they stood 3.2mm into it). The blue trunk on the wall and the spray bar feed sit 3.6mm lower (decision 124 A)
 - **Hinged panel, free-edge stile.** The report has the strength of the joints at its open ends: 4.4 at the bottom beam, 2.4 at the top rail. The pivot-edge stile falls short by the same rule and is a new question, decision 138.
 - **Left walkway posts (decision 135).** All five have 1/4in walls and a 1/4in plate welded into the open top, where the arm pulls on them; the three under the drum-exit punch-out are 4 × 2in, as wide as their arms, on 165 × 127mm feet. The strength table has new lines for the joint at the post's top (2.3 and 2.5) and for the plate's weld (WW13), and a corrected one for the arm's weld (WW6). +$45/+50/+60.

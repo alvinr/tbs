@@ -16,8 +16,8 @@ CORRIDOR = "Corridor Plumbing", "Corridor Drains + X-ports"
 
 
 def at_tote(n):
-    """A tote's own side of its pipes: they go in with the tote, as far as the corridor's face."""
-    names = rf"IBC-{n} (dip tube \((tote|in)|draw \(cap|cap )|X1 fill \(IBC-{n} cap|.*(\(tote side\) -> IBC-{n}|-> IBC-{n} top cap (\(tote|cap inflow))"
+    """A tote's dip tube, the fittings on its cap and its two hoses: they go in with the tote, the hoses pushed on their barbs in the corridor."""
+    names = rf"IBC-{n} (dip tube|cap |draw hose|fill hose|recycle hose)"
     return [(comp, names) for comp in (*CORRIDOR, "Pinhole-Wall Kit")]
 
 
@@ -26,17 +26,17 @@ def at_tote(n):
 STEPS = (
     ("1.1", "P1 IBC Frame", "IBC frame (shop-welded, both rings) + plumbing-panel backing",
      ("Corridor Frame (deep box)", ("Corridor Rear Panel", r"(?!Spine (far-side|riser)|.*[@/]mouth)"))),
-    ("1.2", "P1 IBC-3", "IBC-3 (Brown, near column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + bushing, recycle cap inflow, flex jumpers, citric-acid dosing plug",
+    ("1.2", "P1 IBC-3", "IBC-3 (Brown, near column bottom) + what goes on its cap — dip tube, bushings, two threaded elbows, the citric-acid dosing plug — and its two hoses",
      (("IBC Stack", "IBC Brown"), ("IBC Top Caps", "IBC Brown|IBC-3 citric"), *at_tote(3))),
-    ("1.3", "P1 Blue IBC-1", "Blue IBC-1 stacked on IBC-3 + its top-cap plumbing out to the corridor face — draw dip tube + X1 fill inflow, bushings, flex jumpers",
+    ("1.3", "P1 Blue IBC-1", "Blue IBC-1 stacked on IBC-3 + what goes on its cap — dip tube, bushings, two threaded elbows — and its two hoses",
      (("IBC Stack", "IBC Blue #1"), ("IBC Top Caps", "IBC Blue #1"), *at_tote(1))),
     ("1.4", "P1 IBC Plumbing", "Corridor plumbing + equipment + NEAR support boards + drains + filter recycle/waste returns + Cct-C corridor wiring",
-     (*CORRIDOR, "Corridor Equipment", "Corridor Rear Panel", ("Pinhole-Wall Kit", r"DV-01 (recycle|-> IBC-4)|CV-2"), ("Skid plumbing", r"DV-02 waste.*merge stub|CV-3"), "Corridor Pump Wiring (Cct C)")),
+     (*CORRIDOR, "Corridor Equipment", "Corridor Rear Panel", ("Pinhole-Wall Kit", r"DV-01 |CV-2"), ("Skid plumbing", r"DV-02 waste.*merge stub|DV-02 waste -> IBC-4 male|CV-3"), "Corridor Pump Wiring (Cct C)")),
     ("1.5", "P1 Fan A", "Fan A (exhaust) + its Cct-A cable to the ceiling trunk above the riser, left coiled there + far pump-run support boards",
      (("Fans A & B", r".*[@/]a-"), ("Fan Wiring", r"Circuit A (\(|P-clip)"), ("Corridor Equipment", r"Riser P-clip \(far\)|Station riser|.*(\(far|[@/](brk|board)-far)"))),
-    ("1.6", "P1 IBC-4", "IBC-4 (Waste, far column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + waste-merge cap inflow, bushings, flex jumpers",
+    ("1.6", "P1 IBC-4", "IBC-4 (Waste, far column bottom) + what goes on its cap — dip tube, bushings, two threaded elbows — and its two hoses",
      (("IBC Stack", "IBC Waste"), ("IBC Top Caps", "IBC Waste"), *at_tote(4))),
-    ("1.7", "P1 Blue IBC-2", "Blue IBC-2 stacked on IBC-4 + its top-cap plumbing out to the corridor face (draw dip tube + X1 fill inflow), then the restraint bars",
+    ("1.7", "P1 Blue IBC-2", "Blue IBC-2 stacked on IBC-4 + what goes on its cap (dip tube, bushings, two threaded elbows) and its two hoses, then the restraint bars",
      (("IBC Stack", "IBC Blue #2"), ("IBC Top Caps", "IBC Blue #2"), *at_tote(2), "IBC Tote Restraint")),
     ("1.8", "P1 Floor Sub-Plate", "Left-walkway floor-anchor sub-plate (strongback) — survey the cross-members, then lay + self-tap it before the pivot and framing bolt to it",
      (("Walkways", ".*@sub-left"),)),

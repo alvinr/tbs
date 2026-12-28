@@ -10,7 +10,7 @@
     SLANT    a rigid pipe runs neither along an axis nor at 45°
     HUB      the hub of a 90° elbow, 31.8mm long and wider than its pipe, stands in something the pipe itself clears
     TEE      a line meets a tee off its three ports, or with its elbow inside the socket
-    VALVE    a one-way valve is not on a straight pipe, or runs into the elbow or tee beside it
+    OPEN     a pipe ends in nothing, or a valve or an end-wall port has no connector in its thread
     CLIP     a pipe or cable clip has no line through its middle
     SPAN     a straight runs more than 500mm with nothing within 10mm of it
 
@@ -24,6 +24,7 @@ import sys
 import part  # noqa: F401 — first: it sets the path to the constants
 import container_parts as C
 import corridor_at as cp
+import skid_at as pw
 import kernel as K
 import tbs_constants as t
 import water_kit_def
@@ -37,7 +38,8 @@ RIGID = re.compile(r"^pvc")
 CLIPS = re.compile(r"^(pipe|conduit)-support-clips")
 KNOWN = [       # (kind, line or clip, reason)
     ("HUB", r"^Blue trunk: .*, End beam, near$", "0.7mm sanded off that hub at assembly: note 5 of Walkway Sections Sheet 1"),
-    ("HUB", r" flex jumper$| jumper, ", "the hose starts at the hub's face, 3 to 5mm further along than drawn"),
+    ("OPEN", r"^IBC-\d dip tube", "the foot of the tube in the tote"),
+    ("OPEN", r"^ACC-02 -> BV-05|^BV-05 -> BV-06|^Blue Supply Trunk", "the spray line and the trunk's far end: their own adapters are not drawn"),
     ("BEND", r"^Circuit A \(exhaust fan\)|^Circuit [AD] return|^Circuit F feed", "a side step of 7 to 10mm drawn with square corners; the cable takes it as a slant"),
     ("BEND", r"^Evap Flex Duct", "0.9 of its diameter, in the 178mm between the cooler's stub and the wall; no least radius published for it"),
     ("SPAN", r"-> IBC-. top cap|-> draw tee|-> BV-1[45] ->", "a pipe over a tote, from its cap to the first clip: left as it is on 2026-12-11"),
@@ -45,26 +47,8 @@ KNOWN = [       # (kind, line or clip, reason)
     ("SPAN", r"^PV cable", "the solar panels' loose cables, on the ground and up the outside wall to their plugs; unplugged for travel"),
     ("SPAN", r"^Evap Flex Duct", "the cooler's loose duct outside; taken off for travel"),
 ]
-WAITING = [     # real faults, not yet decided: printed on every run
-    ("ELBOW", r"^P-03 -> X4 end-wall port, straight 3$|^X1 fill -> IBC-1 top cap, straight 2$|^DV-01 recycle -> IBC-3 top cap, straight 2$|^DV-02 waste -> IBC-4, straight 2$", "decision 121"),
-    ("HUB", r"^P-03 -> X4 end-wall port, Rear panel", "decision 121"),
-    ("ELBOW", r"^SV-01 -> DV-01 \(single filtered line\), straight 5$|^DV-02 waste -> IBC-4, straight 4$|^DV-02 feed -> F1 \(recycle\), straight 3$|^F3 -> SV-01 \(wall-mounted drop\), straight 2$", "decision 122"),
-    ("HUB", r"^DV-02 waste -> IBC-4, SV-01 -> DV-01|^SV-01 -> DV-01 .*, Skid pipe P-clip", "decision 122"),
-    ("ELBOW", r"^Filter F3 out port \(1/2in\), straight 1$|^P-01 -> ACC-01 \(in\), straight 3$|^Blue supply trunk -> spray bar / TAP-01 \(off-panel\), straight 1$"
-              r"|^DV-01 recycle -> IBC-3 top cap, straight 9$|^Waste merge -> IBC-4 top cap, straight 6$|^IBC-3 dip tube -> .*, straight 1$|^IBC-4 dip tube -> .*, straight 11$", "decision 123"),
-    ("HUB", r", (Filter F3 (cap|out port)|ACC-01 (in|out) port|3W-DV-01 (waste|recycle) male adapter .*|.*bushing \(2in MNPT x 1/2in FNPT\))$", "decision 123"),
-    ("HUB", r", (BV-12 \(IBC-1 draw\)|Riser P-clip \(near-upper\)|Horizontal P-clip \(near-upper\)|Blue trunk rear-panel P-clip)$", "decision 124"),
-]
-
-
-def beyond(end, prev):
-    """How far the hub of the real elbow whose socket holds this end of a pipe reaches along the pipe; 0 where no such elbow stands there."""
-    for c, kind in cp.REAL_FITTINGS.items():
-        size, d = cp.FITTING[kind][0], math.dist(c, end)
-        j, h = ((size["J1"], size["H1"]) if kind == "street" else (size["J"], size["H"]))
-        if abs(d - j) < 0.1 and dot(unit(sub(prev, end)), unit(sub(end, c))) > 0.999:
-            return h - j
-    return 0
+WAITING = []    # real faults, not yet decided: (kind, line or clip, decision), printed on every run
+CONNECTORS = re.compile(r"^(pvc-female-adapter-half|pvc-adapter-half|elbow|street-elbow|cap-street|tee-|coupling|ibc-npt-bushing|ibc-flex-barb|pump-swivel|bushing-reducer|valve|check-valve|sample-tap|bigblue)")
 
 
 def corners(line):
@@ -83,8 +67,7 @@ def corners(line):
     v = keep + v[-1:]
     a = [0, *(turn(*v[i - 1:i + 2]) for i in range(1, len(v) - 1)), 0]
     hub = t.PVC40_EL90_H["1/2"] if line.fitting == "elbow-half" else 0
-    a_end = [beyond(v[0], v[1]), beyond(v[-1], v[-2])] if hub else [0, 0]
-    return v, [a_end[0] if i == 0 else a_end[1] if i == len(a) - 1 else hub if hub and q > PIPE_LEAN else (line.bend or line.od) * math.tan(q / 2) for i, q in enumerate(a)], a
+    return v, [line.hub[0] if i == 0 else line.hub[1] if i == len(a) - 1 else hub if hub and q > PIPE_LEAN else (line.bend or line.od) * math.tan(q / 2) for i, q in enumerate(a)], a
 
 
 def bends(line, more):
@@ -156,24 +139,37 @@ def at_tees(line, tees):
             yield "TEE", line.name, name, f"elbow {room:.0f}mm from its center, needs {port + take[prev]:.0f}mm"
 
 
-def at_valves(lines, tees, valves):
-    for name, at, flow in valves:
-        spots = []
-        for line in lines:
-            v, take, _ = corners(line)
-            for i in range(1, len(v)):
-                u = unit(sub(v[i], v[i - 1]))
-                s = dot(sub(at, v[i - 1]), u)
-                if abs(dot(u, flow)) > 0.999 and 0 <= s <= math.dist(v[i], v[i - 1]) and math.dist(go(v[i - 1], u, s), at) < 0.5:
-                    spots.append((line, v, take, i))
-        if not spots:
-            yield "VALVE", name, "", "not on a straight pipe that runs its way"
-        for line, v, take, i in spots[:1]:
-            for k in (i - 1, i):
-                tee = tee_at(v[k], tees) if k in (0, len(v) - 1) else None
-                need = t.CV_SMC685["L"] / 2 + take[k] + (t.TEE40_HALF["HALF"] if tee else 0)
-                if math.dist(at, v[k]) < SLACK * need:
-                    yield "VALVE", name, tee[0] if tee else "elbow", f"{math.dist(at, v[k]):.0f}mm from it, needs {need:.0f}mm"
+def valve_ports():
+    """[(valve or port, the middle of its face, the way out)] of every thread on the panels that a pipe or a hose joins."""
+    E, W, dv = (1, 0, 0), (0, 0, -1), t.DV_SMC639
+    two = [(f"{tag} ({line})", at, along, t.BV_SMC250["L"] / 2) for tag, line, at, _, along, _ in water_kit_def.SHUTOFFS] + [(name, at, flow, t.CV_SMC685["L"] / 2) for name, at, flow in water_kit_def.CHECK_VALVES]
+    out = [(name, go(at, along, s * half), go((0, 0, 0), along, s)) for name, at, along, half in two for s in (1, -1)]
+    for name, at, run, branch in (("3W-DV-01", (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ), E, W), ("3W-DV-02", (t.PWP_FILTER_X3, pw.SROW_YD, pw.PWP_SV02_Z), (0, 0, 1), (-1, 0, 0))):
+        out += [(name, go(at, d, n), d) for d, n in ((run, dv["RUN_L"] / 2), (go((0, 0, 0), run, -1), dv["RUN_L"] / 2), (branch, dv["BR_L"]))]
+    return out + [(f"{port} port", (cp.XPORT_BUSH_X, cp.COL_R, z), (-1, 0, 0)) for port, z in (("X1", t.EXT_FILL_1_H), ("X3", t.EXT_DRAIN_3_H), ("X4", t.EXT_DRAIN_4_H))]
+
+
+def open_ends(lines, parts):
+    """Every end of a 1/2in pipe outside a connector's socket, and every thread with nothing screwed in."""
+    solids = [(p, K.bounds(p.solid)) for p in parts if CONNECTORS.search(p.reg)]
+
+    def meets(probe, skip=""):
+        lo, hi = K.bounds(probe)
+        return any(p.name != skip and all(a[i] < hi[i] and b[i] > lo[i] for i in range(3)) and K.shared(probe, p.solid) for p, (a, b) in solids)
+    for line in lines:
+        if line.reg != "pvc-half":
+            continue
+        v = corners(line)[0]
+        for end, near in ((0, 1), (-1, -2)):
+            if any(q is not line and q.reg == line.reg and math.dist(v[end], w) < 0.1 for q in lines for w in (q.pts[0], q.pts[-1])):
+                continue                                      # one pipe under two names
+            if not meets(K.rod(go(v[end], d := unit(sub(v[near], v[end])), 1), d, line.od / 2 + 1.5, 3)):
+                yield "OPEN", line.name, "", "its end at ({:.0f}, {:.0f}, {:.0f}) is in no connector".format(*v[end])
+    for name, face, out in valve_ports():
+        body = [p for p in parts if p.name.startswith(name)]
+        into = K.rod(face, go((0, 0, 0), out, -1), t.MA_4880K61["D_THR"] / 2 - 1.5, 4)
+        if not any(p not in body and K.shared(into, p.solid) for p, (a, b) in solids if all(a[i] - 1 < face[i] < b[i] + 1 for i in range(3))):
+            yield "OPEN", name, "", "nothing in its port at ({:.0f}, {:.0f}, {:.0f})".format(*face)
 
 
 def straights(lines):
@@ -235,12 +231,12 @@ def everything():
     return parts, lines
 
 
-def faults(parts, lines, tees, valves):
+def faults(parts, lines, tees):
     legs, more = straights(lines), on_through(lines)
     out = [q for line in lines for q in (*bends(line, more), *at_tees(line, tees))]
-    out += at_valves(lines, tees, valves)
+    out += open_ends(lines, parts)
     out += [("CLIP", p.name, "", "no line through its middle, at ({:.0f}, {:.0f}, {:.0f})".format(*((a + b) / 2 for a, b in zip(*K.bounds(p.solid))))) for p in parts if CLIPS.search(p.reg) and not held(p, legs)]
-    solids = [(p.solid, K.bounds(p.solid)) for p in parts if not p.line and not NO_MATERIAL.search(p.name) and "stripe" not in p.name and "jumper" not in p.name]
+    solids = [(p.solid, K.bounds(p.solid)) for p in parts if not p.line and not NO_MATERIAL.search(p.name) and "stripe" not in p.name]
     whole = [(p, K.bounds(p.solid)) for p in parts if not NO_MATERIAL.search(p.name) and "stripe" not in p.name]
     return out + list(spans(legs, solids)) + list(hubs(lines, whole, more))
 
@@ -255,7 +251,7 @@ def main():
     a = ap.parse_args()
     parts, lines = everything()
     count = {"NEW": 0, "waiting": 0, "explained": 0}
-    for r in sorted(set(faults(parts, lines, [*water_kit_def.TEES, water_routes.TEE], water_kit_def.CHECK_VALVES))):
+    for r in sorted(set(faults(parts, lines, [*water_kit_def.TEES, water_routes.TEE]))):
         wait, known = why(r, WAITING), why(r, KNOWN)
         state = "waiting" if wait else "explained" if known else "NEW"
         count[state] += 1

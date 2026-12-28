@@ -18,7 +18,7 @@ import tbs_constants as t
 from part import PLY, Part
 from clip_rule import PIPE_LEAN
 
-FLEX = "#FFD500"                                              # bright yellow, so a jumper stands out from its line
+FLEX = "#FFD500"                                              # bright yellow, so a hose stands out from its line
 
 sub = lambda a, b: tuple(p - q for p, q in zip(a, b))                             # noqa: E731
 go = lambda p, d, s: tuple(a + b * s for a, b in zip(p, d))                       # noqa: E731
@@ -38,6 +38,7 @@ class Route:
     bend: float = 0               # 0 = one outside diameter
     fitting: str = ""             # parts.py key of the elbow at each corner; without one the line itself bends
     tag: str = ""
+    hub: tuple = (0, 0)           # how far the fitting at each end, whose socket holds it, reaches along the line
     _pieces: list = field(default=None, repr=False)
 
     def pieces(self):
@@ -125,13 +126,6 @@ def clamp(key, name, od, at, back, side, foot=40.0, block=True):
             out.append(Part(f"{key}-washer-{k + 1}" if key else washer, washer, K.rod(go(go(back, side, c["HOLE_C"]), away, k * gap / n), away, w["OD"] / 2, gap / n), None,
                             "clip-spacer-washer", "#EDE8DA", make="bought", plain=True))
     return out + bought.put("pipe-support-clips", key, name, at, x=side, y=away, od=od)
-
-
-
-def jumper(name, a, b, od, tag=""):
-    """The braided hose that takes up movement in a pipe, from a to b, drawn ribbed so it reads as a hose. A part's key is its name."""
-    n, d, u = max(8, int(math.dist(a, b) / (od * 0.35))), math.dist(a, b), unit(sub(b, a))
-    return [Part(f"{name}-{i + 1}", name, K.rod(go(a, u, d * i / n), u, od / 2 * (0.8 if i % 2 else 1), d / n), None, "braided-hose", FLEX, make="bought", plain=True, tag=tag) for i in range(n)]
 
 
 def coil(name, pts, r, reg, color, stripe=None):

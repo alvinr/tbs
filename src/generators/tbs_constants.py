@@ -2173,6 +2173,24 @@ DIP_ADAPTER_HANG = MA_4880K61["L"] - MA_4880K61["THR_ENG"]    # the adapter belo
 # each side. Labeled: 1.534in long, OD 1.094in, NPT end 0.750in deep; the socket takes the rest (SOCK_DEPTH = L - THR_L).
 # THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1).
 FA_4880K81 = {"L": 39.0, "D": 27.8, "THR_L": 19.05, "SOCK_DEPTH": 19.9, "THR_ENG": 13.6}
+# The hoses at every pump, tank, filter and tote cap (decision 128). Trident 163, 5/8in bore, clear PVC with a steel wire inside: outside Ø,
+# least bend at the centerline and vacuum from its data sheet (tridentmarine.com 163-Specifications-Sheet.pdf).
+HOSE_163 = {"ID": 15.9, "OD": 22.6, "BEND": 33.0}
+# McMaster 48315K91 (1/2in NPT male) and 48315K98 (1/2in NPT female) × 5/8in hose barb (eng-specs/48315K91…, 48315K98…pdf). Labeled: 2.406in
+# long, barb OD 0.65in, the female one's nut Ø1.188in. Scaled: hex and barb lengths.
+BARB_K91 = {"L": 61.1, "HEX_T": 6.3, "D_HEX": 27.0, "BARB_L": 42.0, "D_BARB": 16.5}
+BARB_K98 = {"L": 60.4, "D_NUT": 30.2, "THR_ENG": 13.6, "BARB_L": 42.0, "D_BARB": 16.5}
+HOSE_ON_BARB_D = 24.8                                         # the hose where a barb stretches it
+HOSE_CLAMP = {"D": 27.0, "W": 13.0, "IN": 12.0}               # worm-drive clamp closed on it, IN from the barb's root — no sheet; scaled
+# Shurflo 244-3366, 1/2in swivel elbow: nut on a pump's straight thread, 1/2in male thread on the other leg. ASSUMED, all of it: neither the maker nor
+# five sellers publish a size. Measure one before assembly (docs/build-checkpoints.md). The lines still clear with a nut up to Ø38.
+SWIVEL_ASSUMED = {"D_NUT": 32.0, "NUT_L": 16.0, "C": 13.0, "LEG": 18.0, "D": 21.0}
+# Spears 412-005, 1/2in threaded street elbow, male × female (Spears Sch 40 fittings, p. 73): H center → end of the male thread, G center → its first
+# thread, H1 center → female end, M1 Ø of that end. It stands on a tote cap's bushing.
+EL90_STREET_NPT = {"H": 35.7, "G": 18.3, "H1": 27.0, "M1": 28.6, "THR_ENG": 13.6, "THR_L": 18.3}
+EL90_STREET_UP = EL90_STREET_NPT["H"] - EL90_STREET_NPT["THR_ENG"]       # 22.1 — its center above the bushing
+# Charlotte PVC021121800HD, 1in × 1/2in NPT bushing in the filters' first and last port (bushing-reducer). HEAD, its height outside the port, is estimated.
+REDUCER_1_HALF = {"HEAD": 8.0, "D_HEAD": 38.0, "THR": 17.0, "D_THR": 33.4}
 # McMaster 9173K31 — 1/4in Sch80 dark-gray PVC pipe adapter, NPT male x plain end, 2in long (eng-specs/9173K31...pdf).
 # Sample spout in each 3525N13 sampling outlet. Labeled: OD 0.540in, 0.40in thread engagement.
 NIP_9173K31 = {"L": 50.8, "D": 13.7, "THR_ENG": 10.2}

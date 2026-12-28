@@ -25,17 +25,16 @@ from walkway_base import FLOOR, WATER, Section, grate_cut, tray
 BOX, TRAY_INK, FREE = F.BOX, F.TRAY_INK, F.FREE
 EXAG = 6
 X_LO, X_HI = 4580, 5480
-# run as the 3D model names it → its name on the drawing; the list's order is the number
+# run as the 3D model names it, or several with | between → its name on the drawing; the list's order is the number
 RUNS = (
-    (C_PIPE_FRESH, (("Draw tee -> P-01 suction", "Draw tee → P-01 suction"), ("IBC-1 dip tube -> draw tee", "IBC-1 dip tube → draw tee"), ("IBC-2 dip tube -> draw tee", "IBC-2 dip tube → draw tee"),
-                    ("P-01 -> ACC-01 (in)", "P-01 → ACC-01 IN"), ("Blue supply trunk -> spray bar / TAP-01 (off-panel)", "Blue supply trunk → spray bar / TAP-01"),
-                    ("Fill tee -> IBC-2 top cap", "Fill tee → IBC-2 top cap"), ("Blue trunk: corridor -> ribbon -> outside-rim strip", "Blue trunk: corridor → ribbon → outside-rim strip"))),
-    (C_PIPE_RECYCLE, (("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", "IBC-3 dip tube → BV-14 → P-02/P-05 tee"), ("IBC-3 tee -> P-02 suction", "IBC-3 tee → P-02 suction"), ("Brown tap -> P-05 inlet", "Brown tap → P-05 inlet"),
-                      ("P-05 -> X3 end-wall port", "P-05 → X3 end-wall port"), ("SV-01 -> DV-01 (single filtered line)", "SV-01 → DV-01 (filtered)"), ("DV-01 recycle -> IBC-3 top cap", "DV-01 recycle → IBC-3 top cap"),
-                      ("P-02 -> ACC-02 (recycle spray)", "P-02 → ACC-02 (recycle spray)"))),
-    (C_PIPE_WASTE, (("Waste merge -> IBC-4 top cap", "Waste merge → IBC-4 top cap"), ("IBC-4 dip tube -> BV-15 -> P-03", "IBC-4 dip tube → BV-15 → P-03"), ("P-03 -> X4 end-wall port", "P-03 → X4 end-wall port"),
-                    ("DV-01 -> IBC-4 merge", "DV-01 → IBC-4 merge"), ("DV-02 waste -> IBC-4", "DV-02 waste → IBC-4"))),
-    (C_PIPE_FRESH, (("X1 fill -> IBC-1 top cap", "X1 fill → IBC-1 top cap"),)))
+    (C_PIPE_FRESH, (("X1 drop -> fill tee", "X1 drop → fill tee"), ("Fill tee -> BV-16", "Fill tee → BV-16"), ("Fill tee -> BV-17", "Fill tee → BV-17"),
+                    ("BV-12 -> draw tee", "BV-12 → draw tee"), ("BV-13 -> draw tee", "BV-13 → draw tee"), ("Draw tee -> BV-01", "Draw tee → BV-01"),
+                    ("Blue supply trunk -> spray bar / TAP-01 (off-panel)", "Blue supply trunk → spray bar / TAP-01"), ("Blue trunk: corridor -> ribbon -> outside-rim strip", "Blue trunk: corridor → ribbon → outside-rim strip"))),
+    (C_PIPE_RECYCLE, (("IBC-3 draw: BV-14 -> tee|IBC-3 tee -> BV-03", "IBC-3 draw: BV-14 → tee → BV-03"), ("Brown tap -> BV-02", "Brown tap → BV-02"), ("P-05 -> X3 end-wall port", "P-05 → X3 end-wall port"),
+                    ("SV-01 -> DV-01 (single filtered line)", "SV-01 → DV-01 (filtered)"), ("DV-01 recycle -> IBC-3 hose", "DV-01 recycle → IBC-3 hose"), ("P-02 -> ACC-02 (recycle spray)", "P-02 → ACC-02 (recycle spray)"))),
+    (C_PIPE_WASTE, (("Waste merge -> IBC-4 fill hose", "Waste merge → IBC-4 fill hose"), ("IBC-4 draw hose -> BV-15|BV-15 -> BV-07", "IBC-4 draw hose → BV-15 → BV-07"), ("P-03 -> X4 end-wall port", "P-03 → X4 end-wall port"),
+                    ("DV-01 -> IBC-4 merge|CV-2 -> IBC-4 merge", "DV-01 → CV-2 → IBC-4 merge"), ("DV-02 waste -> IBC-4|CV-3 -> IBC-4 merge", "DV-02 waste → CV-3 → IBC-4 merge"))),
+    (C_PIPE_FRESH, (("X1 fill -> CV-1|X1 fill: CV-1 -> riser", "X1 fill → CV-1 → riser"),)))
 LIST = [(key, name, color) for color, rows in RUNS for key, name in rows]
 HOW = """HOW TO READ THIS SHEET
 • Left: X–Z projection looking +Yd. A run going INTO the page (a pure-Yd
@@ -44,7 +43,8 @@ HOW = """HOW TO READ THIS SHEET
 • Left, crossings read as over/unders (rear pipe breaks at the front wall);
   blue in front, then brown, then black waste — a drawing convention,
   NOT a depth statement.
-• Right: the same pipes with their valves, clips and flex jumpers at their
+• Yellow: the hoses at the pumps, ACC-01, the end-wall pipes and the totes.
+• Right: the same pipes with their valves, clips and hoses at their
   true depth, as they are seen from the near tote (the two near support
   boards are taken off).
 • Both views are drawn from the solids of the 3D model — this elevation
@@ -61,7 +61,7 @@ def lines():
 
 
 def run_parts(key):
-    return [p for p in lines() if re.fullmatch(re.escape(key) + r"( elbow)?( #\d+)?", p.key) and K.bounds(p.solid)[1][0] > X_LO]
+    return [p for p in lines() if re.fullmatch("(" + "|".join(map(re.escape, key.split("|"))) + r")( \d+°( street)? elbow)?( #\d+)?", p.key) and K.bounds(p.solid)[1][0] > X_LO]
 
 
 def anchors():
@@ -99,7 +99,8 @@ def sheet4():
     order = sorted(range(len(LIST)), key=lambda i: (C_PIPE_WASTE, C_PIPE_RECYCLE, C_PIPE_FRESH).index(LIST[i][2]))
     for color, z in ((C_PIPE_WASTE, 10), (C_PIPE_RECYCLE, 12), (C_PIPE_FRESH, 14)):
         v.see(solids=[(p.solid, color) for i in order if LIST[i][2] == color for p in run_parts(LIST[i][0])], only=["none"], fasteners=False, zorder=z)
-    pumps = [(p.solid, p.color) for p in lines() if p.key.startswith(("Pump P-", "ACC-01"))]
+    v.see(only=["none"], solids=[(p.solid, p.color) for p in lines() if p.reg == "water-hose" and K.bounds(p.solid)[1][0] > X_LO], fasteners=False, zorder=9)
+    pumps = [(p.solid, p.color) for p in lines() if re.match(r"Pump P-|ACC-01(?! (in|out)let)", p.key)]
     v.see(only=["none"], solids=pumps, fasteners=False, zorder=16)
     w = corridor_view(s, 192, y0, k, "AS BUILT, SEEN FROM THE NEAR TOTE")
     w.see([p.key for p in lines() + boards], fasteners=False, zorder=10)
@@ -108,7 +109,7 @@ def sheet4():
             u.text(cp.PXC, cp.PSTACK[slot] + cp.PVB_H * 0.4, name, fs=6, bold=True, bg=True)
         u.text(cp.PXC, cp.ACC_Z0 + 145, "ACC-01", fs=6, bold=True, bg=True)
         u.text(N.UP_X0 + cp.S / 2, 2330, "front\nupright", fs=5.6, color="#606468", bg=True)
-        u.text(cp.BACK_X - 32, 2310, "back upright +\nrear panel", fs=5.6, color="#606468", bg=True)
+        u.text(cp.BACK_X + 65, 55, "back upright + rear panel", fs=5.6, color="#606468", ha="left")
     for i, ((x, z), (_, _, color)) in enumerate(zip(anchors(), LIST), 1):
         v.ax.text(x, z, str(i), fontsize=5.4, fontweight="bold", color="white", ha="center", va="center", zorder=40, bbox=dict(boxstyle="circle,pad=0.2", fc=color, ec="white", lw=0.7))
     x, y = 352, 396
@@ -196,13 +197,13 @@ def sheet6():
     v.text(430, 146 * EXAG, f"LEFT WALKWAY GRATE (LEVEL Z{fmt_num(D.GZ)})", fs=6.4, color=C_DIM)
     v.text(2450, 146 * EXAG, "FAR WALKWAY GRATE, ON ITS WALL BRACKETS' ARMS (cut)", fs=6.4, color=C_DIM)
     v.text(4452, 146 * EXAG, "RIGHT WALKWAY GRATE", fs=6.4, color=C_DIM)
-    q = 860
+    q = 1110
     v.dv(X(q), top * EXAG, D.GZ * EXAG, "", ref=None)
     v.text(q + 25, (top + 21) * EXAG, f"{fmt_mm(D.GZ - top)} CLEAR to the grate\n({fmt_mm(D.GZ - t.spray_beam_top_z(0, far))} at the rim)", fs=6.2, ha="left", bg=True)
     st = D.STATIONS[3]
     v.dv(X(st + 120), top * EXAG, soffit * EXAG, "", ref=st)
     v.text(st + 145, (top + soffit) / 2 * EXAG + 20, f"{fmt_mm(soffit - top)} under the arms\n({fmt_mm(N.SOFFIT_BEAM_MIN)} at the rim)", fs=6.2, ha="left", bg=True)
-    v.lead(2100, (top - 12) * EXAG, X(1900) - 23, Z(24), f"Ø{t.SPRAY_BAR_WHEEL_DIA} wheels + {fmt_shape(t.SPRAY_BAR_BEAM_W, t.SPRAY_BAR_BEAM_H)} SS beam (runs along X)", relpos=(0.3, 1), **c)
+    v.lead(t.PROC_TRAY_X_R - 48, (top - 24) * EXAG, X(4400), Z(66), f"Ø{t.SPRAY_BAR_WHEEL_DIA} wheels + {fmt_shape(t.SPRAY_BAR_BEAM_W, t.SPRAY_BAR_BEAM_H)} SS beam (runs along X)", ha="right", relpos=(1, 0.5), **c)
     xl = t.PROC_TRAY_X_L
-    v.lead(xl + 1, (tray_rim_top_z(xl, far) - 14) * EXAG, X(520), Z(50), f"pan/rim highest at the far-left corner\n(floor Z{fmt_num(tray_floor_z(xl, far))}, rim top Z{fmt_num(tray_rim_top_z(xl, far))})", color=TRAY_INK, relpos=(0, 0.5), **c)
+    v.lead(xl + 1, (tray_rim_top_z(xl, far) - 14) * EXAG, X(400), Z(66), f"pan/rim highest at the far-left corner\n(floor Z{fmt_num(tray_floor_z(xl, far))}, rim top Z{fmt_num(tray_rim_top_z(xl, far))})", color=TRAY_INK, relpos=(0, 0.5), **c)
     return s

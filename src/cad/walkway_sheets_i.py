@@ -112,10 +112,6 @@ def sheet1():
             row = lines.setdefault((q["line"], q["vertical"]), [])
             row.append(q)
         ups = sorted(((X(r[0]["x"]), name, r) for (name, vert), r in lines.items() if vert), key=lambda q: q[0])
-        if side == "near-upper":
-            low_riser = next(q for q in ups if q[1].startswith("BV-02"))
-            ups.remove(low_riser)
-            v.lead(low_riser[2][0]["x"] + 10, z0 + 38, X(low_riser[2][0]["x"] + 45), Z(z0 + 38), low_riser[1].replace(" (", "\n("), color=FLUID["brown"], ha="right", va="center", relpos=(1, 0.5), **c)
         for i, ((px, name, r), tx) in enumerate(zip(ups, spread([q[0] for q in ups], 15.5))):
             top = max(r, key=lambda q: q["z"])
             word = name.replace(" riser (", "\nriser\n(")
@@ -123,10 +119,7 @@ def sheet1():
         edge = x - 4
         for (name, vert), r in lines.items():
             if not vert:
-                if side == "far-upper":
-                    v.lead(x1 - 20, r[0]["z"] + 8, X(x1) + 2, Z(z1) + 16, name, color=FLUID[r[0]["fluid"]], ha="center", va="bottom", relpos=(0.5, 0), **c)
-                    continue
-                v.lead(max(q["x"] for q in r) + 6, r[0]["z"], edge - 4, Z(r[0]["z"]) + 3, name.replace(" ", "\n"), color=FLUID[r[0]["fluid"]], ha="right", va="center", relpos=(1, 0.5), **c)
+                v.lead(max(q["x"] for q in r) + 6, r[0]["z"], edge - 4, Z(r[0]["z"]) + (9 if side == "near-upper" and r[0]["fluid"] == "waste" else 3), name.replace(" ", "\n"), color=FLUID[r[0]["fluid"]], ha="right", va="center", relpos=(1, 0.5), **c)
         for tag in VALVES[side]:
             body = next((p for p in fitted(b) if p.key.startswith(tag) and "body block" in p.key), None)
             if body is None:
@@ -136,14 +129,14 @@ def sheet1():
             v.text(cx, lo[2] - (9 if tag == "BV-15" else 17), tag, fs=5.4, bg=True, bold=True)
         for a0, a1, c0, c1 in b["cutouts"]:
             covered = side == "near" and c0 <= z0
-            beside = {"near-upper": 57, "near": -37}.get(side, 0) if a1 - a0 < c1 - c0 < 200 else 0      # a riser runs on below these
+            beside = {"near-upper": 57, "near": -37}.get(side, 0) if a1 - a0 < c1 - c0 < 200 else 30 if c1 - c0 > 300 else 0      # a riser runs on below these
             v.text((a0 + a1) / 2 + beside, (c0 + 14 if covered or c0 <= z0 + 1 else c0 - 12) if c1 - c0 < 300 else (c0 + c1) / 2, f"{fmt_num(a1 - a0)}×{fmt_mm(c1 - c0)}", fs=5, color=C_OUT, bg=True,
                    rotation=0 if c1 - c0 < 300 else 90)
         right = x + (x1 - x0) * k
         v.dv(x - 24 if side in ("far-upper", "near-upper") else x - 14, z0, z1, fmt_mm(z1 - z0), ref=x0 if d > 0 else x1, right=False)
         ref = x1 if d > 0 else x0
-        zs = [q["z"] for q in clips(b) if q["vertical"]]
-        v.dv(right + (17 if side == "near-upper" else 9), min(zs), max(zs), fmt_mm(max(zs) - min(zs)) + " · clip rows", ref=ref)
+        zs = [q["z"] for q in clips(b) if q["vertical"]] or [q["z"] for q in clips(b)]
+        v.dv(right + (9 if side in ("far", "near") else 17), min(zs), max(zs), fmt_mm(max(zs) - min(zs)) + " · clip rows", ref=ref)
         low = y - 8
         if side == "near-upper":
             for i, pump in enumerate(("P-05", "P-03")):
@@ -159,7 +152,7 @@ def sheet1():
             low -= 8
         v.dh(x0, x1, low, fmt_mm(x1 - x0), above=False, ref=z0)
         ends = ("−X (walkway) →", "← +X (end wall)") if d < 0 else ("← −X (walkway)", "+X (end wall) →")
-        s.text(x - 6 if d > 0 else right + 6, y - 4.5, ends[0], fs=5.6, ha="left" if d > 0 else "right", color=C_DIM, style="italic") if side != "near-upper" else None
+        s.text(x - 6 if d > 0 else right + 6, y - 4.5, ends[0], fs=5.6, ha="left" if d > 0 else "right", color=C_DIM, style="italic") if side in ("far", "near") else None
         wall = "film-plane wall" if b["ddir"] < 0 else "walkway wall"
         caption(s, x + (x1 - x0) * k / 2, 106, b, f"{wall} · {len(b['brackets'])} L-brackets · {len(clips(b))} P-clips")
     s.notes(N.b1(), fs=6)
@@ -247,7 +240,7 @@ def sheet2():
     P = [p for p in P if p.key in ("board-near", "brk-near-1", "brk-near-2")]
     J = [j for j in J if any(q.startswith(("brk-near-1", "brk-near-2")) for q in j.through)]
     post = next(p for p in I.build(with_arms=False)[0] if p.key == "up-nf")
-    c = next(q for q in b["clips"] if q["line"] == "P-02 suction")
+    c = next(q for q in clips(b) if q["line"] == "P-02 suction")
     extra, screw, gap = clip_parts(b, c)
     board = P[[p.key for p in P].index("board-near")]
     Q, L = drilled([Part(board.key, board.name, board.solid, board.mat, "", board.color), *extra], [screw])

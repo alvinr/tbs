@@ -9,7 +9,7 @@ import corridor_at as cp
 from tbs_constants import LEFT_WK_CANT_CAP_T, LEFT_WK_CANT_CAP_WELD, LEFT_WK_CANT_FOOT_W_WIDE, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_POST_WIDE
 from tbs_constants import FLOOR_PLATE_MEMBER_X, LEFT_SUBPLATE_SCREW_HOLE_D, LEFT_SUBPLATE_SCREW_YDS, LEFT_WK_CANT_RIB_SNIPE, LEFT_WK_CANT_RIB_TIP_H
 from tbs_constants import DSW_BOX_D, DSW_BOX_H, WALKWAY_DECK_BEVEL, WALKWAY_REINF_H_TALL, WALKWAY_REINF_T_WIDE, WALKWAY_REINF_Z0, behind_folded_door
-from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_COVER_SCREW_L, RWK_COVER_SCREW_N, RWK_COVER_T_MAX, RWK_COVER_TAPE, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_HUB_FREE, RWK_HUB_SAND, RWK_HUB_WALL, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS,
+from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_COVER_SCREW_L, RWK_COVER_SCREW_N, RWK_COVER_T_MAX, RWK_COVER_TAPE, RWK_COVER_TAPE_T, RWK_COVER_X, RWK_HUB_FREE, RWK_HUB_SAND, RWK_HUB_WALL, RWK_PIPE_CREST_YDS, RWK_PIPE_FOOT_YDS, RWK_PIPE_LEAN_YDS, RWK_PIPE_Z0, RWK_PIPE_Z1, RWK_RIBBON_TURN_YDS,
                            CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, CONTAINER_CORR_VALLEY, CONTAINER_WALL_SHEET_T, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, C_WID, EVAP_STOW_X,
                            EVAP_W, EVAP_WEIGHT_KG, FLOOR_BOLT_L, FLOOR_PLATE_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, IBC_FOOT_PLATE, IBC_FOOT_TRAY_GAP,
                            IBC_FRONT_FOOT_DX, IBC_WH_BOLT_L, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_ARM_Z0,
@@ -57,6 +57,15 @@ CAP = fmt_in(LEFT_WK_CANT_CAP_T)
 LEG_TUBE = fmt_tube(LEFT_WK_CANT_ARM_W, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)
 RIBBON_PITCH = round((cp.RIBBON_LANE_X[0] - cp.RIBBON_LANE_X[-1]) / (len(cp.RIBBON_LANE_X) - 1))
 DECK_ZB = WALKWAY_H - WALKWAY_GRATE_T
+
+
+def crown(yd):
+    """Top of the four pipes on the pinhole-wall side of the near arm, at a cut `yd`: level, but for the fall between two support bars."""
+    lo, hi = RWK_PIPE_LEAN_YDS
+    part = min(1, max(0, (yd - lo) / (hi - lo)))
+    return cp.RIBBON_Z + part * (RWK_PIPE_Z0 - cp.RIBBON_Z) + PUMP_PIPE_OD / 2
+
+
 BEAM_TUBE = fmt_tube(RWK_BEARER_W, RWK_AH, WALKWAY_BRACKET_ARM_T, mm=False)
 BEAM_XS = list(RWK_BEARER_XS)
 BEAM_W = RWK_BEARER_W
@@ -307,23 +316,23 @@ def w10d():
     ]
 
 
-def s1():
+def s1(yd):
     return [
         "SECTION B-B NOTES",
-        "1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈62), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
-        f"2. The four lanes ({fmt_mm(RIBBON_PITCH)} pitch, pipe crown {fmt_mm(round(DECK_ZB - cp.RIBBON_Z - PUMP_PIPE_OD / 2, 1))} under the deck underside Z{fmt_num(DECK_ZB)}, so the elbows' hubs clear the grating) sit in the clear channel BETWEEN the two {BEAM_TUBE} long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR))} at the near rim — the pan is raised), tucked under the grate.",
+        f"1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈{yd}), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
+        f"2. The four lanes ({fmt_mm(RIBBON_PITCH)} pitch, pipe crown {fmt_mm(round(DECK_ZB - crown(yd), 1))} under the deck underside Z{fmt_num(DECK_ZB)}, so the elbows' hubs clear the grating) sit in the clear channel BETWEEN the two {BEAM_TUBE} long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR))} at the near rim — the pan is raised), tucked under the grate.",
         f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station; the bar at Yd{cp.RIBBON_SUP_YD[-1]} is {fmt_mm(round(cp.RIBBON_SUP_TOPS[-1] - cp.RIBBON_SUP_TOP_Z, 1))} higher (top Z{fmt_num(cp.RIBBON_SUP_TOPS[-1])}).",
         "4. Lane order (outer → inner): brown P-02 → ACC-02, blue trunk → TAP-01, gray DV-02 waste → IBC-4, brown SV-01 → DV-01 filtered return.",
         "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01. Sand 0.7mm off the side of the blue trunk's elbow, where it touches the end beam.",
     ]
 
 
-def s2():
+def s2(yd):
     return [
         "SECTION C-C NOTES",
-        "1. SAME cut as B-B (X–Z, looking +Yd), moved to mid-depth (Yd≈450), halfway between the pinhole wall and the plumbing corridor, at a ribbon support station.",
+        f"1. SAME cut as B-B (X–Z, looking +Yd), moved to mid-depth (Yd≈{yd}), halfway between the pinhole wall and the plumbing corridor, at a ribbon support station.",
         "2. Here the plane is INSIDE the processing tray — the basin + wash water are cut; the walkway deck spans over the tray.",
-        f"3. The four ribbon lanes (crown Z{fmt_num(round(cp.RIBBON_Z + PUMP_PIPE_OD / 2, 1))}, {fmt_mm(RIBBON_PITCH)} pitch) run IN-PLANE here, in channel BETWEEN the long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}) — a SANCTIONED pass ABOVE the tray rim, under the grate, clear of the print/water.",
+        f"3. The four ribbon lanes (crown Z{fmt_num(round(crown(yd), 1))}, {fmt_mm(RIBBON_PITCH)} pitch) run IN-PLANE here, in channel BETWEEN the long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}) — a SANCTIONED pass ABOVE the tray rim, under the grate, clear of the print/water.",
         f"4. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) carries the ribbon at this station — the lanes rest on it.  The lanes read as RUNS the length of B-B → C-C → D-D.",
     ]
 
@@ -355,7 +364,7 @@ def b1():
         f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(BOARDS[0]["w"])} long to fit between the bracket screw legs in the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
         f"2. {sum(len(b["brackets"]) for b in BOARDS)} steel L-brackets in all — one-piece 1-1/4×1-1/4×3/16in angle, {fmt_mm(LH)} long, screwed (SP2) to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
         f"3. {CLIPS} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions — screw holes set out on Sheet 3; pipes, valves and switches are drawn as they run past each board.",
-        f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), on standoff blocks (two side by side share one block); the X1 fill run rides just over its top edge on {len(BOARD["far-upper"]['run_clips'])} flush P-clips.",
+        f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), on standoff blocks (two side by side share one block); hoses go on from the pipes' top ends to the tote caps and to the X1 riser.",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(DSW_BOX_H)}×{fmt_mm(DSW_BOX_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
     ]
 

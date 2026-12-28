@@ -37,7 +37,7 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y,
                            IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D, IBC_CUT_RAIL, IBC_CUT_POST_Z, IBC_CUT_TUBE, IBC_CUT_TUBE_Z, ibc_cut_tube, IBC_Z0_BOT,
                            IBC_Z0_TOP, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS)
 sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
-from corridor_at import (cap_ports)  # noqa: E402, F401
+from corridor_at_old import (cap_ports)  # noqa: E402, F401
 
 TOTES = [
     ("IBC Brown (developer)", BROWN_IBC_Y, IBC_Z0_BOT, draw.C_IBC_BROWN),

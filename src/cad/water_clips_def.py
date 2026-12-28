@@ -22,10 +22,9 @@ CLIP_R = (t.PUMP_PIPE_OD + t.LC_3225T27["H"] - t.LC_3225T27["ID"]) / 2          
 WALL, LANE, ROW = pw.SKID_CLIP_YD, t.PWP_FILTER_YD, pw.SROW_YD
 CLIMB = cp.pump_in(t.PWP_FILTER_X1, ROW, t.PWP_SROW_Z0, "x", face=1)[0] - 40                                    # the sump line's way up to P-04
 OUT2 = t.PWP_ACC2_X - cp.ACC_R - 30                                                                             # ACC-02's outlet
-SKID_RISERS = [(2830, 1520, LANE), (2830, 1820, LANE), (2830, 2120, LANE), (CLIMB, 340, WALL), (CLIMB, 600, WALL), (CLIMB, 1080, WALL),
-               (t.PWP_SV01_X - pw.SV01_DROP_DX, 1780, WALL), (t.PWP_SV01_X - pw.SV01_DROP_DX, 2160, WALL), *((t.PWP_FILTER_X3, z, ROW) for z in pw.skid_block_clips())]
+SKID_RISERS = [(2830, 1520, ROW), (2830, 1820, ROW), (2830, 2120, ROW), (CLIMB, 340, WALL), (CLIMB, 600, WALL), (CLIMB, 940, WALL), *((t.PWP_FILTER_X3, z, ROW) for z in pw.skid_block_clips())]
 SKID_RUNS = [*((x, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z, LANE) for x in (OUT2 - 95, 2800, 3100, 3370)), *((x, 1450, ROW) for x in (3050, 3350, 3650, 3900)),
-             (3000, t.PWP_FILTER_TOP_Z - 39, LANE), (3560, t.PWP_SROW_Z0 + 162, ROW), (3820, t.PWP_SROW_Z0 + 162, ROW), *((x, t.SUMP_SUCTION_WALL_RUN_Z, WALL) for x in (2830, 2980))]
+             (2905, t.PWP_FILTER_TOP_Z - 39, ROW), (3820, t.PWP_SROW_Z0 + 162, ROW), *((x, t.SUMP_SUCTION_WALL_RUN_Z, WALL) for x in (2830, 2980))]
 
 
 def on_stud(layer, x, y, z):
@@ -88,12 +87,12 @@ def spines():
     """The clips on the boards behind the rear panel, on the board in the corridor's mouth, and on the rear panel itself."""
     P, far, low = [], cp.SPINE_FACE_NEAR + PLY, cp.LOW_SPINE_YD0 + PLY
     for z in (t.EXT_DRAIN_3_H, t.EXT_DRAIN_4_H):
-        for x in (5250, 5450, 5650, 5730):
+        for x in (5275, 5450, 5625, 5698):
             P += on_wall("Spine far-side P-clip", x, z, far, cp.COL_R, False)
-    for x, a, b in ((cp.IBC4_DRAW_X, cp.STACK_IN_Z, cp.LOW_SPINE_Z[1]), (cp.MERGE4[0], cp.LOW_SPINE_Z[0], cp.WASTE_ENTRY_Z)):
+    for x, a, b in ((cp.IBC4_DRAW_X, cp.IBC4_HOSE_Z, cp.LOW_SPINE_Z[1]), (cp.MERGE4[0], cp.LOW_SPINE_Z[0], cp.WASTE_TOP_Z)):
         for f in (0.25, 0.75):
             P += on_wall("Spine riser P-clip", x, int(a + (b - a) * f), low, cp.IBC4_DRAW_YD, True)
-    for x, z in (*((x, cp.X1_TEE_Z) for x in cp.X1_SPINE_CLIP_XS), (cp.X1_TAB_CLIP_X, cp.X1_CROSS_Z)):
+    for x, z in ((x, cp.X1_TEE_Z) for x in cp.X1_SPINE_CLIP_XS):
         P += on_wall("X1 spine P-clip", x, z, far, cp.X1_TEE_Y, False, -1)
     for z in cp.X1_RISE_CLIP_ZS:
         P += on_wall("X1 riser spine P-clip", cp.X1_RISE_X, z, far, cp.X1_TEE_Y, True)
@@ -101,9 +100,7 @@ def spines():
         P += on_wall("Mouth spine P-clip", x, z, cp.MOUTH_SPINE_YD0, cp.GAP_CORR_Y, False, tab)
     for x in cp.MOUTH_WASTE_CLIP_XS:
         P += on_wall("Mouth spine P-clip (DV-02 waste)", x, cp.WASTE_PANEL_Z, cp.MOUTH_SPINE_YD0 + PLY, t.RWK_RIBBON_TURN_YDS[2], False)
-    yd = cp.YD_NEAR + cp.S + 21
-    return P + fixed(clamp(None, "Blue trunk rear-panel P-clip", t.PUMP_PIPE_OD, (cp.PXC, yd, cp.MOUTH_BLUE_Z), (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (0, 0, 1)),
-                     (cp.FACE_X, yd, cp.MOUTH_BLUE_Z), (1 if cp.PXC > cp.FACE_X else -1, 0, 0))
+    return P
 
 
 def skid():
@@ -120,12 +117,12 @@ def drops():
     """The clips on the corridor's own lines where they come down the filter board, two of them side by side on shared blocks, and on their runs above."""
     lane0, _, waste, filtered = cp.RIBBON_LANE_X
     P, name, yd, out = [], "Skid riser P-clip", pw.DROP_YD, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z
-    for z in (300, 550, 800):
+    for z in (300, 550):
         P += on_wall(name, filtered, z, PLY, yd, True, -1, cp.pair_block(filtered, waste, z, z)) + on_wall(name, waste, z, PLY, yd, True, 1, False)
+    P += on_wall(name, filtered, 800, PLY, yd, True, -1)
+    for z in (300, 550, 800):
         P += on_wall(name, lane0, z, PLY, yd, True, -1, foot=pw.EDGE_CLIP_FOOT)
-    for z in (1200, 1420):
-        P += on_wall(name, filtered, z, PLY, yd, True)
-    for x, z, line in ((t.PWP_ACC2_X + t.ACC_D / 2 + bought.ACC_PORT_L + 95, out, LANE), (4150, out, LANE), (4300, out, LANE), (4150, 1050, WALL), (4350, 1050, WALL), (4370, t.PWP_SV01_Z, pw.SV01_Y)):
+    for x, z, line in ((4150, out, LANE), (4300, out, LANE), (4150, 1050, WALL), (4350, 1050, WALL)):
         P += on_wall("Skid pipe P-clip", x, z, PLY, line, False)
     return P
 
@@ -145,8 +142,3 @@ def bare_wall():
 
 def build():
     return boards() + spines() + skid() + drops() + bare_wall()
-
-
-def swap(parts):
-    out, n = bought.stand_in(parts, build(), "water_clips_def", some=True)
-    return out, n, n

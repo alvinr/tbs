@@ -41,9 +41,9 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.PXC, cp.CTR_Y, cp.ACC_Z0 + ACC_BODY_H / 2, "ACC-01\n(accumulator)", -700, 0, 250),   # + acc_h/2 (body 174)
     (DIST_BLOCK_X, cp.CTR_Y, DIST_BLOCK_Z, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
     # ── ball valves (in-panel pump-suction isolation; BV-01/02 on the BACK-of-panel risers) ──
-    (cp.FRONT_X + 221, cp.VALVE_STANDOFF_YD, cp.BV01_Z, "BV-01", -600, 0, 250),   # tip = BV-01 valve center, on its stand-off lane
+    (cp.STN_DRAW_TEE_X, cp.VALVE_STANDOFF_YD, cp.BV01_Z, "BV-01", -600, 0, 250),   # tip = BV-01 valve center, on its stand-off lane
     (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z, "BV-02", -350, 0, 200),   # tip = BV-02 valve center (walkway-edge loop); text on the −X operator side
-    (cp.IBC3_TEE[0], cp.VALVE_STANDOFF_YD, cp.BV03_Z, "BV-03", -600, 0, 250),   # tip = BV-03 valve center, on its stand-off jog
+    (cp.IBC3_TEE[0], cp.BV02_YD, cp.BV03_Z, "BV-03", -600, 0, 250),   # tip = BV-03 valve center
     (cp.BV_FWD_X, cp.BV02_YD, cp.BV07_Z, "BV-07", -350, 0, 150),    # tip = BV-07 valve center (walkway-edge loop); text on the −X operator side
     (cp.IBC3_DRAW_X, cp.IBC3_TEE[1], cp.BV14_Z, "BV-14\n(IBC-3 draw)", -450, 0, -350),
     (cp.BV15_X, cp.BV02_YD, cp.X4_WRAP_Z, "BV-15\n(IBC-4 draw)", -500, 0, 250),
@@ -55,7 +55,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.DSW_X + DSW_W / 2, cp.YD_NEAR + cp.EQT + DSW_D, cp.DSW_Z0["P-05"] + DSW_H / 2, "S-05\n(P-05 drain sw)", -450, 0, -150),
     (cp.DSW_X + DSW_W / 2, cp.YD_NEAR + cp.EQT + DSW_D, cp.DSW_Z0["P-03"] + DSW_H / 2, "S-03\n(P-03 drain sw)", -450, 0, 150),
     # ── per-tank anti-siphon check valves ──
-    (C_LEN - 200, cp.X1_TEE_Y, cp.X1_TEE_Z, "CV-1\n(X1 fill)", -600, 300, 0),   # only CV-1 — pumps' integral checks cover the returns
+    (cp.X1_CV_X, cp.X1_TEE_Y, cp.X1_TEE_Z, "CV-1\n(X1 fill)", -600, 300, 0),   # only CV-1 — pumps' integral checks cover the returns
     # ── end-wall bulkhead ports (tip at the port-body center, 30mm in from the wall) ──
     (cp.XPORT_CAP_X, cp.X1_TEE_Y, cp.X1_TEE_Z, "X1\n(fresh fill)", -550, 250, 0),
     (cp.XPORT_CAP_X, cp.COL_R, EXT_DRAIN_3_H, "X3\n(brown drain out)", -550, 0, -250),   # tip = the X3 end-wall port, stacked under X4

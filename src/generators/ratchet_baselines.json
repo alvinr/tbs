@@ -30,7 +30,7 @@
   "src/generators/generate_plywood_cutsheets.py": 2,
   "src/generators/generate_portrait_viz.py": 5,
   "src/generators/generate_shelf_diagram.py": 19,
-  "src/generators/generate_spray_bar_diagram.py": 83,
+  "src/generators/generate_spray_bar_diagram.py": 82,
   "src/generators/generate_support_detail.py": 9,
   "src/generators/generate_tray_research.py": 13,
   "src/generators/generate_tray_slope_diagram.py": 4,
@@ -51,5 +51,5 @@
   "src/models/generate_walkway_model.py": 5,
   "src/models/tbs_draw.py": 3
  },
- "purchased-part-gaps": 2
+ "purchased-part-gaps": 4
 }

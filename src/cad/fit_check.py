@@ -60,6 +60,9 @@ TIGHT = [                                                     # (inner, outer, w
     (r"stud M\d|^Hood rod|^Louver|spindle|^Rod end|^Ball stud|^Encased ceramic magnet", r"nut|washer|^Louver box frame|hold-down arm|^Two-arm knob", "a thread, or a nut's or washer's own part"),
     (r"^Press-fit nut", r"^Film frame angle", "pressed in"),
     (r"bushing \(2in MNPT|^IBC-\d dip tube", r"top cap \(Cary|cap draw bushing", "a pipe thread in its port"),
+    (r"hose barb$", r" (port|reducer|valve)$", "a pipe thread in its port"),
+    (r" (port|reducer|valve)$", r"hose barb$", "a pipe thread in its port"),
+    (r"^Sub-plate screw", r"^Container floor cross-member", "a self-drilling screw in the thread it cuts"),
     (r"^Tie bolt", r"^Fixed left box", "threaded into its rivet nut"),
 ]
 WAITING = [

@@ -28,7 +28,7 @@ TOTE = {"IBC-1": "IBC Blue #1", "IBC-2": "IBC Blue #2", "IBC-3": "IBC Brown (dev
 FAR_TOTES, NEAR_TOTES = ("IBC Blue #2", "IBC Waste"), ("IBC Blue #1", "IBC Brown")
 NEAR_Y, FAR_Y, COL = t.BLUE_IBC_Y, t.IBC_FAR_Y, t.IBC_COL_X
 SHELL = ("wall-", "floor", "roof")
-RUN = re.compile(r"(IBC-[1-4]|BV-1[2-7]|3W-DV-01|CV-[1-3]|X1 one-way|Fill tee|X1 fill|Blue draw tee|DV-01 (recycle|->)|Waste merge|P-05 -> X3|P-03 -> X4)")
+RUN = re.compile(r"(IBC-[1-4]|BV-1[2-7]|3W-DV-01|CV-[1-3]|X1 (one-way|fill|riser|drop|port bushing)|X[34] (pipe|port bushing)|Fill tee|(Blue d|D)raw tee|DV-01 |Waste (merge|riser)|P-05 (->|discharge)|P-03 (->|discharge))")
 NOT_RUN = re.compile(r"ghost|swing|P-clip|washer|bulkhead|camlock|dust cap|block \(18mm")
 CAPS = (("IBC-1", NEAR_Y, 1, "X1 FILL in (BV-16)", "DRAW → BV-12 → P-01"), ("IBC-2", FAR_Y, 1, "X1 FILL in (BV-17)", "DRAW → BV-13 → P-01"),
         ("IBC-3", NEAR_Y, 0, "DV-01 RECYCLE in", "DRAW → BV-14 → P-02 / P-05"), ("IBC-4", FAR_Y, 0, "WASTE MERGE in\n(CV-2 / CV-3)", "DRAW → BV-15 → P-03"))
@@ -57,11 +57,11 @@ def parts():
 
 @functools.cache
 def plumbing():
-    """(tote lines with their valves and flex jumpers, the ports in the end wall, the corridor panel's boards, its pumps)"""
+    """(tote lines with their valves and hoses, the ports in the end wall, the corridor panel's boards, its pumps)"""
     everything = WP.lines(less=WP.BESIDE)
     lines = [p for p in everything if RUN.match(p.name) and not NOT_RUN.search(p.name)]
     for p in lines:
-        if "flex jumper" in p.name:
+        if p.reg == "water-hose":
             p.color = FLEX
     ports = [p for p in everything if re.match(r"X[134] ", p.name) and re.search(r"bulkhead|camlock|dust cap", p.name)]
     boards = [p for p in W.corridor()[0] if p.name.startswith(("Rear panel", "Pump-mount"))]
@@ -71,7 +71,7 @@ def plumbing():
 
 def draw_lines(v, lines, ports, lw=0.5):
     v.see([*[p.key for p in lines], *[p.key for p in ports]], fasteners=False, lw=lw, zorder=4)
-    v.see([p.key for p in lines if "flex jumper" in p.name], fasteners=False, lw=lw, zorder=4.5)
+    v.see([p.key for p in lines if p.reg == "water-hose"], fasteners=False, lw=lw, zorder=4.5)
 
 
 def tote_labels(v, fs=7, dy=0, dy_low=0, up=0.6):
@@ -218,7 +218,7 @@ def swatches(s, x, y, rows):
 
 def pipe_legend(s, x, y, blue, brown, waste, valves=""):
     swatches(s, x, y, [(None, None, 0, blue, BLUE), (None, None, 0, brown, RECYCLE), (None, None, 0, waste, WASTE),
-                       (None, None, 0, "FLEX JUMPER — 1/2in braided PVC hose + barbs, at every cap line", FLEX),
+                       (None, None, 0, "HOSE — 5/8in clear PVC, steel wire inside, clamped on barbs:\nboth lines of every cap, and every pump", FLEX),
                        ("BV-14", "near", 0.07, f"BALL VALVE — SMC PVC250 1/2in, quarter-turn{valves}", None),
                        ("X1 one-way valve", "near", 0.12, "CHECK VALVE — CV-1 X1 fill, CV-2 / CV-3 waste merge", None),
                        ("IBC Blue #1 top cap", "top", 0.045, "TOP CAP — Cary 26WA34 (2× 2in NPT, each a 2in × 1/2in bushing)", None)])
@@ -413,15 +413,15 @@ def sheet6():
     a = s.view(66, 236, 192, 150, 1, cy + 96, top - 104, "A — TOP CAP CUT THROUGH BOTH PORTS (1:1; IBC-3 shown, all four alike)", look="right")
     inside = [p.key for p in lines if p.name.startswith(tube)]
     a.cut(cx, only=("IBC Brown",), fasteners=False, lw=0.6)
-    a.cut(cx, only=[p.key for p in lines if p.name.startswith(("IBC-3 cap draw bushing", "DV-01 recycle -> IBC-3 top cap cap inflow"))] + inside, fasteners=False)
+    a.cut(cx, only=[p.key for p in lines if p.name.startswith(("IBC-3 cap", "IBC-3 draw hose cap", "IBC-3 recycle hose cap"))] + inside, fasteners=False)
     for y in (draw, cy + t.IBC_CAP_PORT_OFF):
         a.cl(y, top - 98, y, top + 14)
     under, z = top - t.BUSH_BODY_L, top - t.BUSH_BODY_L - t.DIP_ADAPTER_HANG
     a.rect(draw - t.PVC40_BORE_HALF / 2, under, t.PVC40_BORE_HALF, t.BUSH_TAP_L, fc="white", ec="none", zorder=4.3)
-    a.lead(cy + t.IBC_CAP_PORT_OFF + 24, top + 6, 20, 372, "INFLOW PORT\nbushing as bought", va="top")
+    a.lead(cy + t.IBC_CAP_PORT_OFF + 24, top + 6, 20, 372, "INFLOW PORT\nbushing as bought; the hose's\nthreaded elbow in it", va="top")
     a.lead(cy + 72, top - 24, 20, 330, "TOP CAP, Cary 26WA34\n(drawn solid: the maker\ngives no inside sizes)", va="top")
     a.lead(cy + 84, top - 80, 20, 268, "bottle and\nits water", va="top")
-    a.lead(draw - 25, top + 6, 272, 372, "DRAW PORT: 2in × 1/2in bushing (McMaster 4596K437),\ntapped from below too (C). The line above\nscrews in from the top (Sheets 4 and 5)", va="top")
+    a.lead(draw - 25, top + 6, 272, 372, "DRAW PORT: 2in × 1/2in bushing\n(McMaster 4596K437), tapped from\nbelow too (C); the hose's threaded\nelbow in it from the top", va="top")
     a.lead(draw - 11, under - 6, 272, 332, "1/2in male adapter (Charlotte PVC021090600HD),\nthread tape, screwed up into the bushing", va="top")
     a.lead(draw - 11, z - 20, 272, 296, "DIP TUBE, 1/2in Sch 40 PVC,\nglued into the adapter", va="top")
     a.dv(262, under, top, fmt_mm(t.BUSH_BODY_L), ref=cy - 76)

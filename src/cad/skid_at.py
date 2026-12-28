@@ -57,7 +57,12 @@ SW_CLIP_Z = 1780   # the clip on S-05's line cable, behind the rear panel
 
 ACC2_X  = PWP_ACC2_X                          # 3857 — panel center + 180 toward the IBCs (clears SV-02)
 ACC2_Z0 = PWP_ACC2_Z0                         # ACC-02 base (Z970 — clear of the stowed solar panels)
-SV01_DROP_DX = 95                                  # F3 wall drop −X of SV-01: clear of the −X reducing adapter's socket (−65)
+# Where the filter board's pipes end and a hose begins
+P04_HOSE_Z = 1025                                  # the sump line, under P-04
+ACC2_HOSE_X = 4085                                 # P-02's line, before ACC-02
+F1_HOSE_X = 2985                                   # DV-02's feed, before filter F1
+SV01_HOSE_Z = 955                                  # the filtered line, under SV-01
+WASTE_HOSE_ZS = (934, 725)                         # DV-02's waste: off the board's own lane, onto the drop's
 SV01_X  = PWP_SV01_X                            # 4250 — SV-01: 300mm left toward F-3, then 300mm back toward the IBC totes
 SV01_CZ = PWP_SV01_Z                            # 1610 — valve center = filtered-line in-line height (single-sourced)
 
@@ -142,7 +147,7 @@ def feed_parts():
 # Facing the pinhole wall, right→left = P-04 (low X, beside F1) → SV-02 → DV-02 (high X).
 # The sump pickup feeds P-04 directly here.  SROW_YD/SROW_Z0 single-sourced above (near LABEL_POINTS).
 def p04_suction_pts():
-    """Tray sump → P-04 IN route (1/2in Sch40) — the run and the clip keep-outs both use THIS."""
+    """Tray sump → the hose under P-04 (1/2in Sch40) — the run and the clip keep-outs both use THIS."""
     fv_top = cp.sump_pipe_end()
     p04_in = cp.pump_in(PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)
     wall_run_z = SUMP_SUCTION_WALL_RUN_Z              # along-wall run ABOVE the near-walkway cantilever wall-plates
@@ -150,9 +155,7 @@ def p04_suction_pts():
             (PROC_TRAY_DRAIN_X, SROW_YD, wall_run_z),  # straight up out of the sump to the wall-run height
             (PROC_TRAY_DRAIN_X, SKID_CLIP_YD, wall_run_z),  # −Yd onto the wall lane
             (p04_in[0] - 40, SKID_CLIP_YD, wall_run_z),
-            (p04_in[0] - 40, SKID_CLIP_YD, p04_in[2]),
-            (p04_in[0] - 40, SROW_YD, p04_in[2]),
-            p04_in]
+            (p04_in[0] - 40, SKID_CLIP_YD, P04_HOSE_Z)]
 
 
 def skid_blocks():
@@ -179,4 +182,5 @@ assert all(SKID_BLOCK_SCREW_BITE < d for *_, d, _h in skid_blocks()), "a skid bl
 def skid_block_clips():
     """DV-02's own pipes clipped beside it (the vertical waste run below, the feed riser above): (cz) stations."""
     dvz = SROW_Z0 + 162
-    return (dvz - cp.DVB / 2 - 21 - 30, dvz + cp.DVB / 2 + 21 + 30)
+    off = DV_SMC639["RUN_L"] / 2 + 36                      # past the adapter in the port
+    return dvz - off, dvz + off

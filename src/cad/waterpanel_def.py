@@ -22,7 +22,6 @@ BLOCK, OFFCUT = "#E2C79A", "#D8B682"
 SP1_HOLE = 6.6                                               # M6 clearance in the bracket's landing leg (IBC frame Plate 6)
 EAR_SCREW_X = 60                                             # filter bracket screws ± from the housing center: the bracket publishes no drawing
 RAIL_SCREWS, RAIL_END = 5, 25                                # rest-rail screws per rail, first one from the rail's end
-HOSE_D = 2 * cp.RP + 3                                       # braided jumper over its ½in barbs: nominal
 
 CATALOG.setdefault("90031A201", dict(kind="flat", d=t.WS8_D, L=t.WS8_L, head_d=t.WS8_HEAD_D, head_h=2.5, key=3))
 CATALOG.setdefault("92485A705", dict(kind="flat", d=t.SP2_SCREW_D, L=t.SP2_SCREW_L, head_d=t.SP2_SCREW_HEAD_D, head_h=t.SP2_SCREW_HEAD_H, key=4))
@@ -87,7 +86,7 @@ def corridor():
         P.bolt_row(J, board, "Spine cleat screw, spine", "90031A201", "wood-screw-8x1-25", (0, dy, 0), [on], E, cleat, hole=t.WS8_D + 0.3, tap=t.WS8_L - E)
     for s in cp.support_board_specs():
         side_board(add, J, s)
-    block_screws(out, J, "Station riser", "Riser P-clip", "Blue trunk")
+    block_screws(out, J, "Station riser", "Riser P-clip")
     return P.build(out, J)
 
 

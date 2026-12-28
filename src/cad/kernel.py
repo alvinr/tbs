@@ -86,6 +86,13 @@ def hose(pts, r, bend):
     return Solid.sweep(ring, Wire(edges))
 
 
+def tube(curves, r):
+    """Round bar of radius r along cubic curves, each [start, handle, handle, end] and going on from the one before."""
+    a, b = (Vector(*p) for p in curves[0][:2])
+    ring = Face(Wire([Edge.make_circle(r, Plane(origin=a, z_dir=(b - a).normalized()))]))
+    return Solid.sweep(ring, Wire([Edge.make_bezier(*(Vector(*p) for p in c)) for c in curves]))
+
+
 def bend(a, center, normal, r, deg):
     """Round bar of radius r starting at point a and turning `deg` about the axis through `center` along the unit vector `normal`."""
     ring = Face(Wire([Edge.make_circle(r, Plane(origin=a, z_dir=Vector(*normal).cross(Vector(*a) - Vector(*center))))]))

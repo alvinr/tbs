@@ -31,6 +31,7 @@ from tbs_constants import CD_NUT_M5_FLANGE_D, CD_NUT_M5_H, CD_STUD_M5_D, CD_STUD
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock, _data_per_pt
 from tbs_title_block import title_block
 import generate_corridor_water_panel as cp
+import corridor_at      # the defined parts' boards: what parts.py buys for
 
 TOTAL_SHEETS = 3
 C_BG = "white"
@@ -64,9 +65,9 @@ def board_clips(b):
     return b["clips"] + b["extra_clips"] + b["run_clips"] + b["valve_clips"]
 
 
-def board_totals():
+def board_totals(boards=BOARDS):
     """(boards, L-brackets, P-clips) implied by support_board_specs()."""
-    return len(BOARDS), sum(len(b["brackets"]) for b in BOARDS), sum(len(board_clips(b)) for b in BOARDS)
+    return len(boards), sum(len(b["brackets"]) for b in boards), sum(len(board_clips(b)) for b in boards)
 
 
 def _washered(b):
@@ -76,14 +77,15 @@ def _washered(b):
 
 
 def check_support_boards():
-    """Problems where parts.py disagrees with support_board_specs(): board count (corridor-panel-ply-18 spec),
+    """Problems where parts.py disagrees with the defined parts' support_board_specs(): board count (corridor-panel-ply-18 spec),
     L-bracket count (pump-support-brackets desc + spec), TEK screws (bracket-tek-screws qty = 2 per bracket),
     the 3225T27 clip packs covering the board clips (pipe-support-clips), and the nylon spacer-washer split
     (clip-spacer-washer spec).  Empty list = in step."""
     import parts
     pk = {p.key: p for p in parts.PARTS}
-    n_boards, n_brk, n_clips = board_totals()
-    by = {b["side"]: b for b in BOARDS}
+    boards = corridor_at.support_board_specs()
+    n_boards, n_brk, n_clips = board_totals(boards)
+    by = {b["side"]: b for b in boards}
     probs = []
 
     def num(key, field, pat):
@@ -112,7 +114,7 @@ def check_support_boards():
     clip_pack = num("pipe-support-clips", "desc", r"(\d+)-pack")
     if clip_pack and pk["pipe-support-clips"].qty * clip_pack < n_clips:
         probs.append(f"pipe-support-clips: {pk['pipe-support-clips'].qty:g} × {clip_pack} < the {n_clips} clips on the support boards alone")
-    v = num("clip-spacer-washer", "spec", r"far side board \((\d+) clips\)")
+    v = num("clip-spacer-washer", "spec", r"far side board \((\d+) clips?\)")
     if v is not None and v != _washered(by["far"]):
         probs.append(f"clip-spacer-washer spec: far side board {v} clips on washers, model has {_washered(by['far'])}")
     v = num("clip-spacer-washer", "spec", r"near / near-upper side boards \((\d+)\)")

@@ -754,7 +754,8 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 | Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out with the hauled wash water (§5.4). |
 | Drain the IBC-4 clean-out | After a hauler pump-out, when sediment builds, or before long storage | Drain the residue below the dip tube's foot through the IBC-4 clean-out (the capped bottom outlet) into a container; it goes out with the hauled wash water (§5.4). |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect BV-14 (IBC-3 draw), BV-15 (IBC-4 draw), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the four outlet caps and every flex jumper | Before every transport | Check for leaks. |
+| Inspect BV-14 (IBC-3 draw), BV-15 (IBC-4 draw), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the four outlet caps, and every hose and its clamps | Before every transport | Check for leaks. |
+| Look at the upper totes' four hoses where they pass under the cage rail | After the first move | Look for rubbing. Marked: replace the hose, and lower the corridor frame's top rails ([Build Checkpoints](build-checkpoints.md)). |
 | Tote top caps and breathers | Monthly | Check each cap and breather is tight, and each breather is clean and not stuck shut. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the
@@ -811,7 +812,9 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Annually | Touch up the frame's powder coat where chipped or rusted (7776830 flat-black aerosol) |
 | Every 6 months | Inspect the friction pads (3 under each tote pallet runner) for tears, or pads crept out from under the runner |
 | Annually | Check the self-drilling screws in the front-bar cleats are seated and tight: 2 into each bar end, 6 into the upright at each corridor end |
-| As needed | To swap a tote, take its front bars, cleats and wall hangers off first ([IBC Stacking Report §3.8](ibc-stacking-report.md#38-assembly-weld-sequence)) |
+| As needed | To swap a tote, drain it, undo the clamps of its two hoses in the corridor and pull the hoses off |
+| As needed | Tie the hose ends on top of the tote's cage. IBC-4's clamps are behind the rear panel: reach them from above, with IBC-2 off |
+| As needed | Then take the tote's front bars, cleats and wall hangers off ([IBC Stacking Report §3.8](ibc-stacking-report.md#38-assembly-weld-sequence)) |
 | Annually | Inspect the wall-hanger bolts and the upright floor-anchor bolts for loosening; re-torque to the [IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication) schedule |
 | Annually | Flush all internal pipes with clean water; inspect for biofilm |
 | As needed | Replace camlock gaskets if leaking |

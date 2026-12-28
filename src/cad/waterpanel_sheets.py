@@ -64,7 +64,7 @@ def column(v, px, rows, ha="left", fs=6.2, top=None, low=None, gap=2.4):
 def key(s, x, y):
     """What the colors and bodies of the borrowed parts mean."""
     s.text(x, y, "KEY", fs=7.4, bold=True)
-    rows = ((t.C_PIPE_FRESH, "Blue circuit: fresh water"), (t.C_PIPE_RECYCLE, "Brown circuit: used, filtered and recycled"), (t.C_PIPE_WASTE, "Waste"), ("#FFD500", "braided flex jumper"),
+    rows = ((t.C_PIPE_FRESH, "Blue circuit: fresh water"), (t.C_PIPE_RECYCLE, "Brown circuit: used, filtered and recycled"), (t.C_PIPE_WASTE, "Waste"), ("#FFD500", "hose, 5/8in, clamped on barbs"),
             ("#9AA0A6", "fitting, port, adapter"), ("#80808A", "BALL VALVE, red lever"), ("#B8B840", "3-WAY DIVERTER or sample valve"), ("#8A2BE2", "CHECK VALVE (CV)"), ("#55575E", "P-clip on its ply block or washers"),
             ("#D81B7A", "Circuit C cable"))
     for i, (c, q) in enumerate(rows, 1):
@@ -72,10 +72,10 @@ def key(s, x, y):
         s.text(x + 8, y - i * 4.6, q, fs=6.2, va="center")
 
 
-def pump_names(v, x, skip=(), over={}):
+def pump_names(v, x, skip=(), over={}, upright=()):
     for name, z in [(q, cp.PSTACK[slot] + cp.PVB_H / 2) for q, slot in SHOWN.items()] + [("ACC-01", cp.ACC_Z0 + cp.ACC_BODY_H * 0.3)]:
         if v.z0 < z < v.z1 and name not in skip:
-            v.text(x + over.get(name, 0), z, name, fs=7.4, bold=True, bg=True)
+            v.text(x + over.get(name, 0), z, name, fs=7.4, bold=True, bg=True, rotation=90 if name in upright else 0)
 
 
 def sheet1():
@@ -92,20 +92,19 @@ def sheet1():
         pump_names(v, cp.CTR_Y)
         halves.append(v)
     lo, up = halves
-    lane_in, lane_out = cp.PORT_TURN_YD_IN, cp.PORT_TURN_YD_OUT
     pz = lambda q: cp._piz(q)
     column(lo, 94, [
         (cp.YD_FAR - 9, 640, "FAR SIDE SUPPORT\nBOARD (edge-on, on\nscrewed L-brackets)", PLYC),
-        (lane_out, 1010, "P-02 OUT: TO ACC-02 (skid),\ndown the far board to the\nunder-walkway ribbon", BROWN),
-        (1296, 500, "P-01 OUT, down to ACC-01 IN\nthrough the slit in the far board", BLUE),
+        (1283, 860, "P-02 OUT: TO ACC-02 (skid),\ndown the far board to the\nunder-walkway ribbon", BROWN),
+        (1296, 500, "P-01 OUT: hose down to ACC-01 IN\nthrough the slit in the far board", BLUE),
         (cp.DV01_CX and 1241, 236, "3W-DV-01, at the\ncorridor mouth", GOLD),
         (cp.CTR_Y + 40, 1010, "PUMP ×4, Shurflo 2088-554-144\n12V · 3.5 GPM open, off at 45 PSI\n½in-14 NPSM ports, 127mm across the tips", GREY),
         (1290, 1160, "DEEP-BOX FRAME: rear\nupright, 2in SHS", GREY),
         (1240, 45, "bottom frame rail; the rear\npanel stands on it", GREY)], ha="right")
     column(lo, 176, [
-        (1075, 965, "BV-14 (IBC-3 draw)", BROWN),
-        (1149, 960, "BV-01 (P-01 IN)\nFROM IBC-1 / IBC-2 (BLUE)", BLUE),
-        (1149, 600, "BV-03 (P-02 IN)\nFROM IBC-3 (BROWN)", BROWN),
+        (1075, cp.BV14_Z, "BV-14 (IBC-3 draw)", BROWN),
+        (1149, cp.BV01_Z, "BV-01 (P-01 IN)\nFROM IBC-1 / IBC-2 (BLUE)", BLUE),
+        (1080, cp.BV03_Z, "BV-03 (P-02 IN)\nFROM IBC-3 (BROWN)", BROWN),
         (cp.YD_NEAR + 9, 780, "NEAR SIDE SUPPORT\nBOARD (edge-on)", PLYC),
         (cp.CTR_Y - 60, 470, f"ACC-01: 0.75L ACCUM.\n{fmt_dia(127)} × {fmt_mm(t.ACC_BODY_H + 26)}, held by a\nband clamp through two\n{fmt_num(cp.ACC_SHIRT_SLOTS[0][1] - cp.ACC_SHIRT_SLOTS[0][0])} × {fmt_mm(t.ACC_SLOT_H)} slots in the shirt", BLUE),
         (1152, 235, "DV-01 WASTE to the\nIBC-4 merge", WASTE),
@@ -118,13 +117,13 @@ def sheet1():
         (1270, 1902, "P-03 OUT: TO X4 PORT,\n+X behind the panel", WASTE),
         (1190, 2050, "12V DISTRIBUTION BLOCK (Cct C1)\non the rear panel's face,\ncables down the chase", CCT),
         (1225, 2150, f"REAR PANEL — {fmt_mm(D.E)} exterior ply\n{fmt_mm(cp.YW_CUT)} × {fmt_mm(cp.PH_CUT)}, face X={fmt_num(cp.BACK_X)}", PLYC),
-        (1250, 2210, "X1 FILL crossing, over\nthe rear panel", BLUE),
+        (1250, 2210, "X1 FILL: hose over\nthe rear panel", BLUE),
         (1290, 2255, f"DEEP-BOX FRAME, top\nZ={fmt_mm(t.IBC_FRAME_TOP_Z)}", GREY)], ha="right")
     column(up, 450, [
         (1110, 1425, "S-05 SWITCH BOX (P-05)", GREY),
         (1110, 1810, "S-03 SWITCH BOX (P-03)", GREY),
-        (1085, 1380, "BV-02 (P-05 IN)\nFROM IBC-3 (BROWN)", BROWN),
-        (1085, 1718, "BV-07 (P-03 IN)\nFROM IBC-4 (WASTE)", WASTE),
+        (1085, cp.BV02_Z, "BV-02 (P-05 IN)\nFROM IBC-3 (BROWN)", BROWN),
+        (1085, cp.BV07_Z, "BV-07 (P-03 IN)\nFROM IBC-4 (WASTE)", WASTE),
         (1085, 1640, "BV-15 (IBC-4 draw)", WASTE),
         (1080, 1240, "P-05 suction, along the\nnear-upper board", BROWN),
         (cp.YD_NEAR + 9, 1560, "NEAR SIDE SUPPORT\nBOARD (edge-on)", PLYC),
@@ -138,7 +137,7 @@ def sheet1():
     lo.dh(D.YN, D.YB, y - 6, f"{fmt_mm(cp.YW_CUT)} BOARDS", ref=t.CPANEL_Z0, above=False)
     tips = (cp.CTR_Y - cp.PUMP_YD_SPAN / 2, cp.CTR_Y + cp.PUMP_YD_SPAN / 2)
     up.dh(*tips, y - 6, f"{fmt_mm(cp.PUMP_YD_SPAN)} PORT TIPS", ref=pz("P-05"), above=False)
-    up.dh(lane_in, tips[0], y - 13, f"≈{round(tips[0] - lane_in)}mm", ref=pz("P-05"), above=False)
+    up.dh(cp.SB_RISER_YD_NEAR, tips[0], y - 13, f"≈{round(tips[0] - cp.SB_RISER_YD_NEAR)}mm", ref=pz("P-05"), above=False)
     k, y = 1 / 6, 92
     for x, wide, z, names in ((60, 160, 700, [(5003, cp.CTR_Y, "P-01", 7)]), (300, 190, 1590, [])):
         v = s.view(x, y, wide, 53, k, 4650, 1022, f"PLAN SECTION AT Z{z} (1:6), LOOKING DOWN", look="top")
@@ -163,12 +162,12 @@ def sheet1():
              f"3. Equipment hangs toward the walkway (−X): pump axis X={fmt_num(cp.PXC)}, body front X={fmt_num(cp.PXC - cp.PVB_R)} ({fmt_mm(cp.SHIRT_X - cp.PXC + cp.PVB_R)} proud of the shirt). The Cct C1 12V distribution block sits on the rear panel face above the shirt; its bus and pump taps run down the chase.",
              "4. SINGLE vertical pump column, 4 transfer pumps upright and in line (bottom→top): ACC-01, P-01 (Blue supply), P-02 (Brown recycle), P-05 (Brown drain), P-03 (Waste drain).",
              "5. ACC-01: 0.75L bladder accumulator on the Blue supply, a dead-leg below P-01.",
-             f"6. Each IN port (−Yd) takes a ½in FNPT×slip adapter + elbow onto the near-board riser lane (Yd{fmt_num(lane_in)}); each OUT (+Yd) onto the far-board lane (Yd{fmt_num(lane_out)}). The suction risers share the near lane at different X depths, so full routes are on Spine Views A/B."],
+             "6. Each pump port and each ACC-01 port takes a swivel elbow with a hose barb, and a 5/8in hose to its pipe or valve: the INs (−Yd) on the near side, the OUTs (+Yd) on the far side. The suction risers share the near lane at different X depths, so full routes are on Spine Views A/B."],
             ["7. BV-01 (P-01 suction), BV-02 (P-05 suction), BV-03 (P-02 suction), BV-07 (P-03 suction) — manual ball valves.",
              "8. P-02 pulls IBC-3 (Brown buffer) and discharges to ACC-02 (recycle-spray damper on the pinhole-wall skid) → BV-05 → spray bar.",
              "9. The tray-drain skid (P-04 · SV-02 · DV-02) is on the PINHOLE WALL panel, not here.",
              "10. Side support boards (edge-on here) carry the suction/discharge risers and the S-05 / S-03 drain-pump switch boxes; each stands on four 1-1/4×1-1/4×3/16in L-brackets, M6 × 20 flat heads into tee-nuts seated from the corridor face, two ¼in thread-cutting screws into the post.",
-             "11. PIPE: 1/2in PVC Sch-40 pump runs (solvent-weld) + threaded transitions at components; a braided flex jumper (yellow) on the first straight leg after each port turn. Pumps screw to the shirt through their built-in rubber feet (4 × Ø5).",
+             "11. PIPE: 1/2in PVC Sch-40 pump runs (solvent-weld) + threaded adapters at the valves; a 5/8in clear PVC hose with a steel wire inside (yellow) at every pump, ACC-01, end-wall pipe and tote cap, a clamp on each barb, no bend tighter than 33mm. Pumps screw to the shirt through their built-in rubber feet (4 × Ø5).",
              f"12. Pump-base Z (AFF): ACC-01 {cp.ACC_Z0} · P-01 {cp.PSTACK['P-01']} · P-02 {cp.PSTACK['P-04']} · P-05 {cp.PSTACK['P-05']} · P-03 {cp.PSTACK['P-03']}.",
              "13. Seen from the walkway the pinhole wall is on the right: IN ports right, OUT ports left."])
     return s
@@ -193,7 +192,7 @@ def spine(n, side):
     (a, b), (c, d) = cp.LOW_SPINE_X, cp.LOW_SPINE_Z
     if near:
         v.rect(a, c, b - a, d - c, fc="#C8A060", ec=PLYC, lw=1.0, alpha=0.35, zorder=8)
-    pump_names(v, cp.PXC, **{} if near else dict(skip=("P-01", "ACC-01"), over={"P-05": 14, "P-03": 14}))   # View B: a riser covers the middle of these
+    pump_names(v, cp.PXC, **{} if near else dict(skip=("P-01", "ACC-01"), over={"P-05": 14, "P-03": 32, "P-02": 32}, upright=("P-03", "P-02")))   # View B: a riser or a hose covers the middle of these
     L, R = (x - 6, x + wide * k + 8)
     away, inner = (L, R) if near else (R, L)                 # page side of the walkway, and of the end wall
     ha = {L: "right", R: "left"}
@@ -211,17 +210,17 @@ def spine(n, side):
                   (4900, 1950, "near side boards, taken off\n(dashed)", PLYC)]
         rows_e = [(cp.X1_CV_X, 1822, "X1 one-way valve CV-1", PURPLE), (5400, 1600, f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear panel\nX={fmt_num(cp.SPINE_X0)}–{fmt_num(cp.SPINE_X_END)}, Z={fmt_num(cp.SPINE_Z0)}–{fmt_num(cp.SPINE_Z1)}, tab by the panel to Z{fmt_num(cp.X1_TAB_Z1)};\nX1 / X3 / X4 P-clip to its far face", PLYC),
                   (b - 40, 1000, f"DRAIN-RISER LOWER SPINE (see-through here)\n18mm ply on the near side of the risers, cleated\nto the rear panel — X={fmt_num(a)}–{fmt_num(b)}, Z={fmt_num(c)}–{fmt_num(d)}", PLYC),
-                  (mx, 700, "waste riser: merge → IBC-4 top cap, in\nunder the cage rail, flex jumper", WASTE), (cp.IBC4_DRAW_X, 1300, "IBC-4 draw riser, from the cap's\ndip tube → BV-15 → BV-07 → P-03", WASTE),
+                  (mx, 700, "waste riser: merge → IBC-4 top cap,\nhose in under the cage rail", WASTE), (cp.IBC4_DRAW_X, 1300, "IBC-4 draw riser, from the hose off\nthe cap → BV-15 → BV-07 → P-03", WASTE),
                   (mx, mz, "IBC-4 MERGE TEE (DV-01 + DV-02 waste,\none-way legs: CV-2 / CV-3)", WASTE), P("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", "CV-2", PURPLE), P("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", "CV-3", PURPLE),
                   (5293, 420, "dip tubes stand in the totes\nbeyond (totes left out)", GREY), (5840, 1900, "RECESS BOX in the end wall for\nthe X1, X3 and X4 ports", GREY)]
     else:
         rows_w = [P("BV-12 (IBC-1 draw)", "BV-12 (IBC-1 draw)", BLUE), P("BV-13 (IBC-2 draw)", "BV-13 (IBC-2 draw)", BLUE), P("BV-16 (IBC-1 fill)", "BV-16 (IBC-1 fill)", BLUE), P("BV-17 (IBC-2 fill)", "BV-17 (IBC-2 fill)", BLUE),
                   P("X1 fill tee run", "X1 fill tee", BLUE), P("Blue draw tee run", "BLUE DRAW TEE → P-01 suction", BLUE), P("3W-DV-01 body", "3W-DV-01, at the corridor mouth", GOLD),
-                  (cp.DV01_RECYCLE_X, 760, "DV-01 RECYCLE → IBC-3 top cap (Brown buffer),\n−Yd in under the cage rail, flex jumper", BROWN), (4900, 560, "P-02 discharge → ACC-02 (skid),\nunder-walkway ribbon", BROWN), (5003, 660, "P-01 → ACC-01 IN", BLUE),
+                  (cp.DV01_RECYCLE_X, 760, "DV-01 RECYCLE → IBC-3 top cap (Brown buffer),\nhose in under the cage rail", BROWN), (4900, 560, "P-02 discharge → ACC-02 (skid),\nunder-walkway ribbon", BROWN), (5003, 660, "P-01 → ACC-01 IN", BLUE),
                   (cp.PXC - 38, cp.PSTACK["P-01"] + 130, "P-01", GREY), (cp.PXC - 45, cp.ACC_Z0 + 60, "ACC-01", GREY),
                   (4800, 2210, "far side boards, taken off\n(dashed)", PLYC), (4640, cp.RIBBON_Z, "UNDER-WALKWAY RIBBON", BROWN)]
-        rows_e = [(5500, 1502, "P-05 → X3 (Brown), along the spine's far face", BROWN), (5500, 1662, "P-03 → X4 (Waste), along the spine's far face", WASTE), (5600, 1822, "X1 FILL, from the end wall to the valve station", BLUE),
-                  (5670, 1840, "X1 one-way valve CV-1, in the\nspine's top notch", PURPLE), (5400, 1600, f"DRAIN-RISER UPPER SPINE\n18mm ply, X={fmt_num(cp.SPINE_X0)}–{fmt_num(cp.SPINE_X_END)}, Z={fmt_num(cp.SPINE_Z0)}–{fmt_num(cp.SPINE_Z1)}, tab by the panel to Z{fmt_num(cp.X1_TAB_Z1)}", PLYC),
+        rows_e = [(5500, 1502, "P-05 → X3 (Brown), along the spine's far face", BROWN), (5500, 1662, "P-03 → X4 (Waste), along\nthe spine's far face", WASTE), (5600, 1822, "X1 FILL, from the end wall to the valve station", BLUE),
+                  (cp.X1_CV_X, 1840, "X1 one-way valve CV-1, in the\nspine's top notch", PURPLE), (5400, 1600, f"DRAIN-RISER UPPER SPINE\n18mm ply, X={fmt_num(cp.SPINE_X0)}–{fmt_num(cp.SPINE_X_END)}, Z={fmt_num(cp.SPINE_Z0)}–{fmt_num(cp.SPINE_Z1)}, tab by the panel to Z{fmt_num(cp.X1_TAB_Z1)}", PLYC),
                   (b - 60, 900, f"DRAIN-RISER LOWER SPINE\nX={fmt_num(a)}–{fmt_num(b)}, Z={fmt_num(c)}–{fmt_num(d)}; the IBC-4 draw\nand waste risers P-clip flush to this face", PLYC), (mx, mz, "IBC-4 MERGE TEE", WASTE),
                   (5293, 195, "dip tubes stand in the totes\nbeyond (totes left out)", GREY), (5860, 1420, "RECESS BOX in the end wall", GREY)]
     rows_e += [(cp.BACK_X + 9, 2000, f"18mm REAR PANEL (edge-on), X={fmt_num(cp.BACK_X)}–{fmt_num(cp.BACK_X + D.E)}\nZ={fmt_num(t.CPANEL_Z0)}–{fmt_num(t.CPANEL_Z1)}", PLYC),
@@ -248,8 +247,8 @@ def spine(n, side):
              f"6. IBC-4 merge tee, low at the foot of the spine (Z{fmt_num(mz)}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg cannot back-feed the other; ONE riser climbs from it to IBC-4.",
              "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the distribution block on the rear panel's front face (above the pump shirt); they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) has its own fuse on Cct C2, pole 2 of the switch.",
              f"8. Spine riser X-lanes: IBC-4 draw {fmt_num(cp.IBC4_DRAW_X)}, waste merge + riser {fmt_num(mx)}, X1 station drop {fmt_num(cp.STN_X['X1 drop'])}. End-wall ports: X1 fill Z{zs['X1']}, X3 Z{zs['X3']}, X4 Z{zs['X4']}.",
-             "9. X1 fill runs 2in DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the open pallet underside, down into the cap.",
-             "10. PIPE: 1/2in PVC Sch-40, threaded at components, yellow flex jumpers at pumps and caps. The IBC-4 draw riser and the waste riser P-clip flush (tabs on nylon washers) to the lower spine; the X3 / X4 lines to the upper spine's far face.",
+             "9. X1 fill runs 2in DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. Every cap takes two hoses on threaded elbows: the lower totes' run in between bottle top and cage rail, the upper totes' between their cage rail and the frame's top rail.",
+             "10. PIPE: 1/2in PVC Sch-40, threaded at the valves; yellow hoses at pumps, ACC-01, ports and caps. The IBC-4 draw riser and the waste riser P-clip flush (tabs on nylon washers) to the lower spine; the X3 / X4 lines to the upper spine's far face.",
              "11. The side boards nearest the viewer and the frame's uprights are drawn dashed. The totes are left out: the dip tubes and cap runs beyond the corridor are seen in their places."])
     return s
 
@@ -272,7 +271,7 @@ def sheet2():
     v.line([t.PWP_JOINT_X] * 2, [t.PWP_PANEL_Z0, 1720], color=PLYC, lw=0.7, ls=(0, (6, 3)), zorder=3)
     L, R = x - 5, x + w + 6
     column(v, L, [
-        (4153, 1900, "F-03 OUT → SV-01, down\nthe wall", BROWN), (4250, t.PWP_SV01_Z, "SV-01 — pH sample tap\n(filtered line, before DV-01)", GOLD), (4387, 700, "→ DV-01 (corridor mouth,\nunder-walkway ribbon)", BROWN),
+        (4104, 1900, "F-03 OUT → SV-01, hose\ndown the wall", BROWN), (4250, t.PWP_SV01_Z, "SV-01 — pH sample tap\n(filtered line, before DV-01)", GOLD), (4387, 700, "→ DV-01 (corridor mouth,\nunder-walkway ribbon)", BROWN),
         (4250, 1048, "DV-02 waste → IBC-4\n(ribbon, CV-3 at the merge)", WASTE), (4500, 400, "FROM P-02 (corridor,\nunder-walkway ribbon)", BROWN), (4500, cp.RIBBON_Z, "UNDER-WALKWAY RIBBON", BROWN), (4620, 2374, "Circuit C1 feed to the corridor", CCT)], ha="right", fs=6)
     column(v, R, [
         (f[1] - 60, 2281, f"HEAD Z={fmt_mm(t.PWP_FILTER_CAP_Z)} AFF (port line)", GREY), (f[1] - 60, 1760, f"Big Blue 4.5in×20in housing: {fmt_dia(t.BB_OD)}\nsump to Z{t.PWP_FILTER_BOT_Z}, head Z{t.PWP_FILTER_HEAD_Z}–{t.PWP_FILTER_TOP_Z}", GREY),
@@ -311,7 +310,7 @@ def sheet2():
              f"7. ACC-02 (recycle-spray pulsation damper, center-bottom) is fed from P-02 in the corridor and feeds BV-05 → the spray bar. It sits in a cradle block, held by a band clamp through a {fmt_num(t.ACC_CRADLE_SLOT_D)} × {fmt_mm(t.ACC_SLOT_H)} slot cut across the block {fmt_mm(t.ACC_CRADLE_SLOT_IN)} behind its face.",
              "8. Flow: sump → P-04 → SV-02 → DV-02 → F-01 → F-02 → F-03 → SV-01 → DV-01.",
              f"9. Filters at {fmt_mm(t.PWP_FILTER_PITCH)} centers (X{f[1]}/{f[2]}/{f[3]}); heads Z≈{round(t.PWP_FILTER_CAP_Z)}, sump bottoms Z≈{t.PWP_FILTER_BOT_Z} AFF (4.5×20).",
-             f"10. PIPE: 1in PVC Sch-40 between the filters, ½in elsewhere; housings in FM25W-KIT brackets, machine-screwed to the ply (detail). Every pipe clips to the ply on an {fmt_mm(cp.CLIP_SHIM)} offcut block, incl. the Z{t.SUMP_SUCTION_WALL_RUN_Z} tray-suction run and the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board. Each block is glued and held by one #8 flat-head from the ply's back, driven before the board is hung (Support Detail Sheet 2, Detail C)."])
+             f"10. PIPE: 1in PVC Sch-40 between the filters, ½in elsewhere, 5/8in hose (yellow) at P-04, F-01, F-03, SV-01 and ACC-02; housings in FM25W-KIT brackets, machine-screwed to the ply (detail). Every pipe clips to the ply on an {fmt_mm(cp.CLIP_SHIM)} offcut block, incl. the Z{t.SUMP_SUCTION_WALL_RUN_Z} tray-suction run and the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board. Each block is glued and held by one #8 flat-head from the ply's back, driven before the board is hung (Support Detail Sheet 2, Detail C)."])
     return s
 
 

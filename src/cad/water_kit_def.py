@@ -16,7 +16,7 @@ import water_routes
 from part import PLY, ST, Part
 from webmodel import turn_arrow
 
-E, FAR, NEAR, UP = (1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)
+E, FAR, NEAR, UP, BACK = (1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (-1, 0, 0)
 COLUMN = (t.CPANEL_PUMP_CX, (t.CORRIDOR_YD_NEAR + t.CORRIDOR_YD_FAR) / 2)            # the corridor's pump column, X and Yd
 SHIRT_BACK = t.CPANEL_SHIRT_X + t.EQPANEL_T - t.CPANEL_PUMP_CX                             # column center to the back of the pump shirt
 CRADLE = t.ACC_D / 2 + t.ACC_CRADLE_SLOT_IN + (t.ACC_CRADLE_SLOT_D - t.HOSE_CLAMP_BAND_T) / 2      # ACC-02's center to mid slot
@@ -51,19 +51,21 @@ def _arrow(name, at, up, start, toward, d, both=False):
     return [turn_arrow(name + " handle turn arrow (ghost)", name, at, up, start, toward, d["H_TOP"] + 2, cp.TURN_ARROW_R, both)]
 
 
+SHUTOFFS = [            # (tag, its line, center, toward the lever, along the pipe, the way the lever closes)
+    ("BV-01", "P-01 suction", (cp.STN_DRAW_TEE_X, cp.VALVE_STANDOFF_YD, cp.BV01_Z), BACK, UP, FAR),
+    ("BV-02", "P-05 suction", (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z), FAR, UP, BACK),
+    ("BV-03", "P-02 suction", (cp.IBC3_TEE[0], cp.BV02_YD, cp.BV03_Z), BACK, UP, FAR),
+    ("BV-07", "P-03 suction", (cp.BV_FWD_X, cp.BV02_YD, cp.BV07_Z), FAR, UP, BACK),
+    *((tag, f"{lane[5:]} {lane[:4]}", (cp.STN_X[lane], cp.STN_YD[lane], cp.STN_VALVE_ZS[lane]), NEAR, UP, BACK)
+      for tag, lane in (("BV-12", "draw IBC-1"), ("BV-13", "draw IBC-2"), ("BV-16", "fill IBC-1"), ("BV-17", "fill IBC-2"))),
+    ("BV-14", "IBC-3 draw", (cp.IBC3_DRAW_X, cp.IBC3_TEE[1], cp.BV14_Z), BACK, UP, FAR),
+    ("BV-15", "IBC-4 draw", (cp.BV15_X, cp.BV02_YD, cp.X4_WRAP_Z), UP, E, FAR)]
+
+
 def valves():
-    """Every shut-off, three-way and sampling valve on the panels; a shut-off's lever closes toward `closes`."""
-    P, BACK, W = [], (-1, 0, 0), (0, 0, -1)
-    near = cp.VALVE_STANDOFF_YD
-    for tag, line, at, up, along, closes in (
-            ("BV-01", "P-01 suction", (cp.STN_DRAW_TEE_X, near, cp.BV01_Z), BACK, UP, FAR),
-            ("BV-02", "P-05 suction", (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z), FAR, UP, BACK),
-            ("BV-03", "P-02 suction", (cp.IBC3_TEE[0], near, cp.BV03_Z), BACK, UP, FAR),
-            ("BV-07", "P-03 suction", (cp.BV_FWD_X, cp.BV02_YD, cp.BV07_Z), FAR, UP, BACK),
-            *((tag, f"{lane[5:]} {lane[:4]}", (cp.STN_X[lane], cp.STN_YD[lane], cp.STN_VALVE_ZS[lane]), NEAR, UP, BACK)
-              for tag, lane in (("BV-12", "draw IBC-1"), ("BV-13", "draw IBC-2"), ("BV-16", "fill IBC-1"), ("BV-17", "fill IBC-2"))),
-            ("BV-14", "IBC-3 draw", (cp.IBC3_DRAW_X, cp.IBC3_TEE[1], cp.BV14_Z), BACK, UP, FAR),
-            ("BV-15", "IBC-4 draw", (cp.BV15_X, cp.BV02_YD, cp.X4_WRAP_Z), UP, E, FAR)):
+    """Every shut-off, three-way and sampling valve on the panels; a shut-off's lever closes the way SHUTOFFS says."""
+    P, W = [], (0, 0, -1)
+    for tag, line, at, up, along, closes in SHUTOFFS:
         name = f"{tag} ({line})"
         P += bought.put("valve-v050fp-corridor", None, name, at, y=up, z=along) + _arrow(name, at, up, along, closes, t.BV_SMC250)
     for name, key, at, inlet, up, lever in (("3W-DV-01", "valve-3way-1in", (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ), W, NEAR, E),
@@ -75,14 +77,12 @@ def valves():
     for tag, key, at in (("SV-01", "sample-tap-sv01", (t.PWP_SV01_X, pw.SV01_Y, t.PWP_SV01_Z)), ("SV-02", "sample-tap-sv02", (t.PWP_FILTER_X2, pw.SROW_YD, pw.PWP_SV02_Z))):
         name, d = f"{tag} sample valve", t.SV_3525N13
         P += bought.put(key, None, name, at, y=FAR, z=UP) + bought.put("sv-spout", None, name, (*at[:2], at[2] - d["OUT_FACE"]), y=FAR, z=W) + _arrow(name, at, FAR, W, E, d, True)
-        for side, s in (("-X", BACK), ("+X", E)):
-            P += bought.put("pvc-female-adapter-half", None, f"{name} female adapter {side}", (at[0] + s[0] * d["L"] / 2, *at[1:]), z=s, x=UP)
     return P
 
 
 CHECK_VALVES = [        # (name, center, the way the water flows)
     ("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", (cp.MERGE4[0] - cp.MERGE_CV_DX, *cp.MERGE4[1:]), E),
-    ("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", (*cp.MERGE4[:2], cp.MERGE_CV3_Z), UP),
+    ("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", (cp.MERGE_CV3_X, t.RWK_RIBBON_TURN_YDS[2], cp.WASTE_PANEL_Z), E),
     ("X1 one-way valve", (cp.X1_CV_X, cp.X1_TEE_Y, cp.X1_TEE_Z), E)]
 TEES = [                # (name, where its bores cross, toward the branch, along the run)
     ("IBC-4 waste merge tee", cp.MERGE4, (-1, 0, 0), UP),
@@ -92,23 +92,22 @@ TEES = [                # (name, where its bores cross, toward the branch, along
 
 
 def fittings():
-    """One-way valves, tees, the three-way valve's adapters, the bushings in the tote caps, the sump strainer and the dosing plug."""
+    """One-way valves, tees, the bushings in the tote caps and the end-wall ports, the sump strainer and the dosing plug."""
     P, W = [], (0, 0, -1)
-    d1, run = (pw.DV01_CX, pw.DV01_CY, pw.DV01_CZ), t.DV_SMC639["RUN_L"] / 2
     for name, at, flow in CHECK_VALVES:
         P += bought.put("check-valve-half", None, name, at, z=flow, y=FAR)
     for name, at, branch, along in TEES:
         P += bought.put("tee-half", None, name, at, x=branch, z=along)
-    for port, at, out in (("inlet", (*d1[:2], d1[2] - t.DV_SMC639["BR_L"]), W), ("recycle", (d1[0] + run, *d1[1:]), E), ("waste", (d1[0] - run, *d1[1:]), (-1, 0, 0))):
-        P += bought.put("pvc-adapter-half", None, f"3W-DV-01 {port} male adapter", at, z=out, y=FAR)
     size, low, high = "(2in MNPT x 1/2in FNPT)", t.IBC_Z0_BOT, t.IBC_Z0_TOP
     for name, yd, z, outer in (("IBC-1 cap fill", t.BLUE_IBC_Y, high, 0), ("IBC-1 cap draw", t.BLUE_IBC_Y, high, 1), ("IBC-2 cap draw", t.IBC_FAR_Y, high, 0), ("IBC-2 cap fill", t.IBC_FAR_Y, high, 1),
-                               ("DV-01 recycle -> IBC-3 top cap cap inflow", t.BROWN_IBC_Y, low, 0), ("IBC-3 cap draw", t.BROWN_IBC_Y, low, 1),
-                               ("Waste merge -> IBC-4 top cap cap inflow", t.WASTE_IBC_Y, low, 0), ("IBC-4 cap draw", t.WASTE_IBC_Y, low, 1)):
+                               ("IBC-3 cap recycle", t.BROWN_IBC_Y, low, 0), ("IBC-3 cap draw", t.BROWN_IBC_Y, low, 1),
+                               ("IBC-4 cap fill", t.WASTE_IBC_Y, low, 0), ("IBC-4 cap draw", t.WASTE_IBC_Y, low, 1)):
         draw, at = name.endswith("draw"), cp.cap_ports(yd, z)[outer]
         P += bought.put("ibc-npt-bushing", None, f"{name} bushing {size}", at, tapped=draw)
         if draw:
             P += bought.put("pvc-adapter-half", None, f"{name[:5]} dip tube (in the tote) male adapter", (*at[:2], at[2] - t.BUSH_BODY_L), z=W, y=FAR)
+    for port, z in (("X1", t.EXT_FILL_1_H), ("X3", t.EXT_DRAIN_3_H), ("X4", t.EXT_DRAIN_4_H)):
+        P += bought.put("ibc-npt-bushing", None, f"{port} port bushing {size}", (cp.XPORT_BUSH_X + t.BUSH_4596K437["HEAD_T"], cp.COL_R, z), z=(-1, 0, 0), x=UP)
     well = (t.PROC_TRAY_DRAIN_X, t.PROC_TRAY_PICKUP_YD, cp.SUMP_STRAINER_Z0)
     P += bought.put("tray-pickup-strainer", None, "Tray sump strainer grille (Lifegard R441008)", well)
     P += bought.put("coupling-half", None, "Tray sump strainer coupling (1/2in slip)", (*well[:2], well[2] + t.LG_R441008["DISC_T"]))
@@ -134,19 +133,10 @@ def ports():
 
 
 def risers():
-    """The ply blocks that back the two valves standing off the near board."""
-    P, d, y0 = [], t.BV_SMC250, t.CORRIDOR_YD_NEAR + t.EQPANEL_T
-    for tag, x, z in (("BV-01", cp.STN_DRAW_TEE_X, cp.BV01_Z), ("BV-03", cp.IBC3_TEE[0], cp.BV03_Z)):
-        name = f"{tag} ply riser block (18mm ply offcuts)"
-        P.append(Part(name, name, K.box(x - d["BLK_UP"], y0, z - d["L"] / 2, d["BLK_UP"] + d["BLK_DN"], cp.VALVE_STANDOFF_YD - d["BLK_W"] / 2 - y0, d["L"]), "plywood", "plywood", PLY))
-    return P
+    """The ply block that backs BV-01, which stands off the near board."""
+    d, y0, z, name = t.BV_SMC250, t.CORRIDOR_YD_NEAR + t.EQPANEL_T, cp.BV01_Z, "BV-01 ply riser block (18mm ply offcuts)"
+    return [Part(name, name, K.box(cp.STN_DRAW_TEE_X - d["BLK_UP"], y0, z - d["L"] / 2, d["BLK_UP"] + d["BLK_DN"], cp.VALVE_STANDOFF_YD - d["BLK_W"] / 2 - y0, d["L"]), "plywood", "plywood", PLY)]
 
 
 def build():
     return pumps() + accumulators() + filters() + valves() + fittings() + ports() + risers()
-
-
-def swap(parts):
-    """The bushings and male adapters stay as the old scripts draw them, without thread or bore (decision 125)."""
-    out, n = bought.stand_in(parts, [p for p in build() if p.reg not in ("ibc-npt-bushing", "pvc-adapter-half")], "water_kit_def")
-    return out, n, n

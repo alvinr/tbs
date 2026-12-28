@@ -19,6 +19,7 @@ DARK, HEAD, FITTING, PUMP, ACC, FILTER = "#33343A", "#1A1A1A", "#9AA0A6", "#E888
 PUMP_R, PORT_DROP = 50, 18                                    # pump body as modeled; its port centers below the body's top
 ACC_PORT_Z, ACC_PORT_L = 28, 30                               # accumulator ports as modeled: height above the base, length
 TEE_CUFF, BRASS = 12, "#B8B840"                              # tee socket cuffs as modeled
+BARB = "#F2F2EC"                                              # white nylon and polypropylene
 BB_CAP_H = 78                                                 # filter housing's head as modeled
 PALLET = "#3A3A3A"
 OUTLET_FACE = 6                                               # the outlet valve stands this far inside the pallet's front
@@ -202,7 +203,53 @@ def tee():
 def female_adapter():
     """1/2in slip x female adapter on a threaded end. Origin: that end; z out along the line."""
     d = t.FA_4880K81
-    return [(" socket", K.rod((0, 0, -d["THR_ENG"]), Z, d["D"] / 2, d["L"]), FITTING)]
+    end, (mouth, seat) = d["L"] - d["THR_ENG"], (q / 2 for q in t.PVC40_SOCKET_HALF)
+    return [(" socket", K.cut(K.rod((0, 0, -d["THR_ENG"]), Z, d["D"] / 2, d["L"]), K.rod((0, 0, -d["THR_ENG"] - 1), Z, t.SV_3525N13["D_THR"] / 2, d["THR_L"] + 1),
+                              K.rod((0, 0, 0), Z, t.PVC40_BORE_HALF / 2, end), K.cone((0, 0, end - d["SOCK_DEPTH"]), Z, seat, mouth, d["SOCK_DEPTH"] + 0.01)), FITTING)]
+
+
+def barb_male():
+    """1/2in NPT male x 5/8in hose barb, 48315K91. Origin: the face of the port it is screwed into; z out along the hose."""
+    d = t.BARB_K91
+    thread = d["L"] - d["HEX_T"] - d["BARB_L"]
+    return [("", K.join(K.rod((0, 0, -thread), Z, t.MA_4880K61["D_THR"] / 2, thread), K.rod((0, 0, 0), Z, d["D_HEX"] / 2, d["HEX_T"]),
+                        K.rod((0, 0, d["HEX_T"]), Z, d["D_BARB"] / 2, d["BARB_L"])), BARB)]
+
+
+def barb_female():
+    """1/2in NPT female x 5/8in hose barb, 48315K98. Origin: the end of the thread it is screwed onto; z out along the hose."""
+    d = t.BARB_K98
+    e = d["THR_ENG"]
+    nut = d["L"] - d["BARB_L"]
+    return [("", K.cut(K.join(K.rod((0, 0, -e), Z, d["D_NUT"] / 2, nut), K.rod((0, 0, nut - e), Z, d["D_BARB"] / 2, d["BARB_L"])), K.rod((0, 0, -e - 1), Z, t.MA_4880K61["D_THR"] / 2, e + 1)), BARB)]
+
+
+def swivel_elbow():
+    """Shurflo 244-3366, a loose nut on one leg and a 1/2in male thread on the other; every size is assumed. Origin: where the legs cross; z toward the nut, x along the thread."""
+    d, x, thread = t.SWIVEL_ASSUMED, (1, 0, 0), t.BARB_K98["THR_ENG"]
+    r, mouth = d["D"] / 2, d["C"] * 2
+    return [(" nut", K.cut(K.rod((0, 0, mouth - d["NUT_L"]), Z, d["D_NUT"] / 2, d["NUT_L"]), K.rod((0, 0, d["C"]), Z, t.MA_4880K61["D_THR"] / 2, d["C"] + 1), K.rod((0, 0, 0), Z, r, d["C"] + 1)), BARB),
+            ("", K.join(K.ball((0, 0, 0), r), K.rod((0, 0, 0), Z, r, d["C"]), K.rod((0, 0, 0), x, r, d["LEG"] + thread)), BARB)]
+
+
+def street_elbow():
+    """1/2in threaded street elbow, Spears 412-005, on a tote cap's bushing. Origin: the bushing's top; z up, x toward its female end."""
+    d, x, up = t.EL90_STREET_NPT, (1, 0, 0), t.EL90_STREET_UP
+    c, r, bore = (0, 0, up), t.MA_4880K61["D_THR"] / 2, t.PVC40_BORE_HALF / 2
+    return [("", K.cut(K.join(K.rod((0, 0, -d["THR_ENG"]), Z, r, d["H"]), K.rod((0, 0, up - d["G"]), Z, d["M1"] / 2, d["G"]), K.ball(c, d["M1"] / 2), K.rod(c, x, d["M1"] / 2, d["H1"])),
+                       K.rod((d["H1"] - d["THR_L"], 0, up), x, r, d["THR_L"] + 1), K.rod((0, 0, -d["THR_ENG"] - 1), Z, bore, d["H"] + 1), K.ball(c, bore), K.rod(c, x, bore, d["H1"])), FITTING)]
+
+
+def hose_clamp():
+    """Worm-drive clamp closed on a hose where its barb is. Origin: the barb's root; z along the hose."""
+    d = t.HOSE_CLAMP
+    return [("", K.cut(K.rod((0, 0, d["IN"]), Z, d["D"] / 2, d["W"]), K.rod((0, 0, 0), Z, t.HOSE_ON_BARB_D / 2, 2 * d["IN"] + d["W"])), ST)]
+
+
+def reducer():
+    """1 x 1/2in threaded bushing in a filter's port. Origin: the port's face; z out along the line. Its head is estimated."""
+    d = t.REDUCER_1_HALF
+    return [("", K.cut(K.join(K.rod((0, 0, -d["THR"]), Z, d["D_THR"] / 2, d["THR"]), K.rod((0, 0, 0), Z, d["D_HEAD"] / 2, d["HEAD"])), K.rod((0, 0, -d["THR"] - 1), Z, t.MA_4880K61["D_THR"] / 2, d["THR"] + d["HEAD"] + 2)), FITTING)]
 
 
 def male_adapter():
@@ -284,7 +331,8 @@ def coupling():
     return [("", K.rod((0, 0, 0), Z, t.COUPLING_HALF["D"] / 2, t.COUPLING_HALF["L"]), FITTING)]
 
 
-ITEMS = {"valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-sv01": sample_valve, "sample-tap-sv02": sample_valve, "sv-spout": spout,
+ITEMS = {"pump-swivel-elbow": swivel_elbow, "cap-street-elbow": street_elbow, "ibc-flex-barb-m": barb_male, "ibc-flex-barb-f": barb_female, "pump-flex-clamp": hose_clamp,
+         "bushing-reducer": reducer, "valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-sv01": sample_valve, "sample-tap-sv02": sample_valve, "sv-spout": spout,
          "check-valve-half": check_valve, "tee-half": tee, "pvc-female-adapter-half": female_adapter, "pvc-adapter-half": male_adapter, "ibc-npt-bushing": cap_bushing,
          "bulkhead-2in": bulkhead, "camlock-2in-male": camlock, "camlock-dust-cap-2in": dust_cap, "ibc-cap-vent-stopper": dosing_plug, "tray-pickup-strainer": strainer,
          "coupling-half": coupling, "shelf-transport-latch": cam_latch,

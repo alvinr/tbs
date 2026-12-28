@@ -87,14 +87,14 @@ def ribbon_section(n, yd, letter, where, subtitle, notes):
         grate_cut(v, xa, t.WALKWAY_RIGHT_X - 0.5)
         v.lead(xa + 60, t.WALKWAY_H, X(xa + 20), Z(172), "NEAR WALKWAY DECK\n(butts the right deck)", relpos=(0.4, 0), **BOX)
     if slot:
-        tips = [(lx - 9, z) for (lx, *_), z in zip(LANES, (216, 74, 192, 176))]
-        lanes(v, tips, X(4372), [Z(q) for q in (238, 158, 214, 190)])
+        for (lx, color, name, _), dx, z, at, top, ha in zip(LANES, (-9, -9, 9, -9), (216, 74, 226, 176), (4488, 4372, 4453, 4372), (208, 158, 240, 190), ("right", "right", "left", "right")):
+            v.lead(lx + dx, z, X(at), Z(top), name.replace("→ IBC", "→\nIBC"), color=color, ha=ha, relpos=(ha == "right", 0.5), fs=6.2, **BOX)
         v.text(4600, 160, f"slot in the deck: three lanes turn\nup the wall here; the blue one drops\nto the trunk outside the tray rim", fs=6.2, ha="left")
     else:
         lanes(v, [(lx - 6, cp.RIBBON_Z + 6) for lx, *_ in LANES], X(4372), [Z(q) for q in (232, 214, 196, 178)])
     zt, zd = t.WALKWAY_H, D.GZ
     v.lead(4548, zt, X(4600), Z(182), "RIGHT WALKWAY GRATE DECK", relpos=(0, 0.3), **BOX)
-    v.lead(cp.RIBBON_LANE_X[0] + 3, zd - 1, X(4606), Z(104), f"four lanes, {fmt_mm(N.RIBBON_PITCH)} pitch:\npipe crown {fmt_mm(round(zd - cp.RIBBON_Z - t.PUMP_PIPE_OD / 2, 1))} under\ndeck underside (Z{fmt_num(zd)})", relpos=(0, 0.6), color=C_DIM, fs=6.2, **BOX)
+    v.lead(cp.RIBBON_LANE_X[0] + 3, zd - 1, X(4606), Z(104), f"four lanes, {fmt_mm(N.RIBBON_PITCH)} pitch:\npipe crown {fmt_mm(round(zd - N.crown(yd), 1))} under\ndeck underside (Z{fmt_num(zd)})", relpos=(0, 0.6), color=C_DIM, fs=6.2, **BOX)
     sb = cp.RIBBON_SUP_BAR
     v.lead(4508, SOFFIT - sb[1], X(4500), Z(40), f"ribbon support cross-brace\n(welded {sb[0]}×{fmt_mm(sb[1])} flat bar — carries the ribbon)", relpos=(0.5, 1), va="top", color=C_DIM, fs=6.2, **BOX)
     v.lead(N.BEAM_XS[0] + 20, N.ARM_ZB + 2, X(4210), Z(74), f"{N.BEAM_TUBE} long beam\n(runs in Yd, cut) top Z{fmt_num(zd)}", relpos=(1, 0.6), color=C_DIM, fs=6.2, **BOX)
@@ -112,11 +112,11 @@ def ribbon_section(n, yd, letter, where, subtitle, notes):
 
 
 def sheet1():
-    return ribbon_section(1, 62, "B-B", "NEAR-END RIBBON UNDER THE RIGHT WALKWAY", "Walkway routing sections — B-B near-end ribbon", N.s1())
+    return ribbon_section(1, 62, "B-B", "NEAR-END RIBBON UNDER THE RIGHT WALKWAY", "Walkway routing sections — B-B near-end ribbon", N.s1(62))
 
 
 def sheet2():
-    return ribbon_section(2, 450, "C-C", "MIDWAY (PINHOLE WALL ↔ CORRIDOR)", "Walkway routing sections — C-C midway", N.s2())
+    return ribbon_section(2, 450, "C-C", "MIDWAY (PINHOLE WALL ↔ CORRIDOR)", "Walkway routing sections — C-C midway", N.s2(450))
 
 
 def frame_section(n, k_, yd, letter, title, subtitle, notes):
@@ -151,7 +151,8 @@ def sheet3():
     v.text(4805, 380, f"AVAILABLE ROUTING\nSPACE (corridor,\nX{fmt_num(N.UP_X1)}→{fmt_num(cp.BACK_X)} between\nthe frame uprights)", fs=6.6, bold=True, color=FREE)
     v.text(4800, 285, "(past the arm the lanes turn\ninto the corridor through the\nOPEN bay, no outer beam\nbetween the arms — in-plane\nin E-E)", fs=5.8, color=C_DIM)
     over, top = t.RWK_PIPE_Z1, t.RWK_COVER_Z[1] + t.RWK_COVER_TAPE_T
-    lanes(v, [(lx - 5, over + 7) for lx, *_ in LANES], X(4390), [Z(q) for q in (280, 256, 232, 208)])
+    for (lx, color, name, _), z in zip(LANES, (212, 198, 184, 170)):
+        v.lead(lx - 2, over + 9, X(lx - 8), Z(z), name, color=color, ha="right", relpos=(1, 0), fs=6.2, **BOX)
     v.lead(t.RWK_COVER_X[1] - 30, t.RWK_COVER_Z[1], X(4545), Z(215), f"PIPE COVER, {fmt_in(t.RWK_COVER_T)} 304 stainless\non {fmt_in(t.RWK_COVER_RUBBER_T)} rubber, grip tape on top", relpos=(0.3, 0), fs=6.2, **BOX)
     v.dv(X(4598), t.WALKWAY_H, top, "", ref=(4575, t.RWK_COVER_X[1]))
     v.text(4604, (t.WALKWAY_H + top) / 2, f"{fmt_mm(round(top - t.WALKWAY_H, 1))} over the deck", fs=6, ha="left", color=C_DIM)

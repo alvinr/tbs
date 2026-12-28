@@ -13,7 +13,7 @@ on the rear panel facing the operator (added next).  Reuses generate_sketchup_mo
 """
 import sys, os, argparse, math
 sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
-from corridor_at import (MOUTH_CLEAT, SHIRT_CLEAT_N,
+from corridor_at_old import (MOUTH_CLEAT, SHIRT_CLEAT_N,
                          ACC_BAND_HALF, ACC_PZ, ACC_R, ACC_SHIRT_REACH, ACC_SHIRT_SLOTS, ACC_Z0, BACK_X, BLUE_TRUNK_HANDOFF_X, BLUE_TRUNK_HANDOFF_Z, BV01_LOOP_Z, BV01_TURN_Z, BV01_Z,  # noqa: E402, F401
                          BV02_YD, BV02_Z, BV03_JOG_Z, BV03_Z, BV07_Z, BV14_Z, BV15_X, BV_FWD_X, BW_CUT, CAP_BUSH_H, CAP_HI_Z, CLIP_FOOT, CLIP_SHIM, COL_R, CTR_Y,
                          DIP_FOOT_DZ, DIP_FOOT_Z, DSW_CABLE_YD, DSW_X, DSW_Z0, DV01_WASTE_YD, DVB, DV_REACH, EL_H, EQT, FACE_X, FITTING, FRAME_BASE_Z, FRONT_X, GAP_CORR_Y,

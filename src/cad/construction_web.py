@@ -17,7 +17,7 @@ CORRIDOR = "Corridor Plumbing", "Corridor Drains + X-ports"
 
 def at_tote(n):
     """A tote's own side of its pipes: they go in with the tote, as far as the corridor's face."""
-    names = rf"IBC-{n} (dip tube \(tote|draw \(cap|cap )|X1 fill \(IBC-{n} cap|.*(\(tote side\) -> IBC-{n}|-> IBC-{n} top cap (\(tote|cap inflow))"
+    names = rf"IBC-{n} (dip tube \((tote|in)|draw \(cap|cap )|X1 fill \(IBC-{n} cap|.*(\(tote side\) -> IBC-{n}|-> IBC-{n} top cap (\(tote|cap inflow))"
     return [(comp, names) for comp in (*CORRIDOR, "Pinhole-Wall Kit")]
 
 

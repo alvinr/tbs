@@ -2136,6 +2136,15 @@ COUPLING_HALF = {"L": 42.0, "D": 27.4, "SOCK_DEPTH": 19.6}   # ½in Sch40 S×S c
 # ports. Labeled: 1.573in long, socket OD 1.08in, socket depth 0.77in, hex 1.111in. Scaled: socket body 0.655in, hex 0.26in.
 MA_4880K61 = {"L": 40.0, "SOCK_L": 16.6, "D_SOCK": 27.4, "HEX_T": 6.6, "D_HEX": 28.2, "D_THR": 21.3, "SOCK_DEPTH": 19.6,
               "THR_ENG": 13.6}
+# The dip tubes (decision 125): the draw cap's bushing is tapped 1/2in NPT from below too, and the tube hangs from a 1/2in male adapter
+# screwed up into it. Under each bushing's head 26.2mm of 2in thread; the two 1/2in threads leave 8.4mm between them.
+CAP_NPT_D = 60.3                                              # 2in NPT, major Ø (ASME B1.20.1)
+BUSH_BODY_L = BUSH_4596K437["L"] - BUSH_4596K437["HEAD_T"]
+BUSH_TAP_L = MA_4880K61["THR_ENG"]
+BUSH_TAP_DRILL = 23 / 32 * 25.4                               # 1/2in NPT tap drill, Ø18.3
+BUSH_BETWEEN = BUSH_4596K437["L"] - 2 * BUSH_TAP_L
+assert BUSH_BETWEEN > 5, "the two threads of a draw cap's bushing nearly meet"
+DIP_ADAPTER_HANG = MA_4880K61["L"] - MA_4880K61["THR_ENG"]    # the adapter below the bushing's underside
 # McMaster 4880K81 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT female (eng-specs/4880K81...pdf). SV-02
 # each side. Labeled: 1.534in long, OD 1.094in, NPT end 0.750in deep; the socket takes the rest (SOCK_DEPTH = L - THR_L).
 # THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1).

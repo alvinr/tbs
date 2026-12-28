@@ -234,6 +234,14 @@ On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so e
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
 run over the bottle top.
+**Dip tubes.** All four draw ports are made the same way inside the tote. The bushing is tapped ½" NPT from below as
+well as from above. A ½" male adapter, sealed with thread tape, screws up into it, and the tube (½" Sch 40 PVC) is glued
+into the adapter. The tube's foot stands 30mm above the bottle floor. The threads must be airtight: a leak above the water
+lets the pump draw air. The bushing's underside is not shown on McMaster's drawing, so it is looked at before it is tapped
+([Build Checkpoints §4](build-checkpoints.md#4-checkpoint-3-as-parts-arrive)). If it is hollow, a ½" tank fitting
+([Banjo TF050](https://www.zoro.com/i/G2270107/)) in a cap without that 2" port takes its place. The tube is about 0.9m
+long, so it goes in while there is room above the cap: on the upper totes, before the tote is lifted into place.
+
 **Breathers.** Every tote breathes through a CPP HMVMN20MM027 2" straight-thread pressure/vacuum vent (opens at ~1.6 psi, ~0.02 psi vacuum; [CPP drawing + specification](https://us.cpp.parts/products/2-nps-bsp-male-ibc-vent-anti-vacuum-pressure?variant=49587242434908)) in its bottle top,
 140mm from the cap center toward the outer wall. It sits in a 2-1/2in hole-saw cut, its gasket sealing on the outside
 face, held by a 2" straight-thread (NPSL) locknut drawn up inside through the cap opening. It lets air out as the tote

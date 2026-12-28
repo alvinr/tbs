@@ -2196,8 +2196,10 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Cost, estimated:** four adapters, about $3; a ½in pipe tap, $15 to $25.
 - **Changes if yes:** the water and IBC sheets that show a cap, the dip tubes in 3D, the plumbing report, the parts list, and the clash check's rule.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/125-dip-tube.png`
-- **Now:** nothing changed.
-- **OK to tap the four bushings from below (A)?**
+- **Now (2026-12-27):** the part inside the tote is built on all four: 3D, a new Sheet 6 of the stacking set, the plumbing report, parts and costs (+$12), construction steps 1.2, 1.3, 1.6 and 1.7, and the checks when parts arrive. Each tube is 918mm long and its foot stands 30mm above the bottle's floor.
+- **Found while building it:** the tube can't be fitted or drawn out once a tote is in place. An upper tote has 55mm above it, a lower cap has 50mm. So the upper totes get their cap and tube on the ground, before they are lifted. The construction steps now say so.
+- **Also found:** the data sheet on file for the cap names straight-thread plugs (2in NPS); the parts list says tapered (NPT), as our bushing is. It is now checked when the cap arrives.
+- **Still open:** the lines above the caps, and whether the upper ones can run under the frame like the lower ones. They come with every connector drawn.
 
 ### 126. Countersunk screws set too close together
 

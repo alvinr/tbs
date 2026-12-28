@@ -317,7 +317,9 @@ _RUN_CONTACTS = [   # (run, part, "end" | "thru", reason)
     (r"SV-01", r"^SV-01 sample valve", "end", "made up into SV-01's adapter"),
     (r"SV-02", r"^SV-02 sample valve", "end", "made up into SV-02's adapter"),
     (r"^P-0\d -> ", r"^P-0\d discharge jumper", "thru", "clamped into the pump's flex jumper"),
-    (r"^IBC-\d dip tube \(tote side\)", r"^IBC(-\d (draw|cap)| .*(bottle|top cap))", "thru", "the dip tube hangs in its tote through the cap"),
+    (r"^IBC-\d dip tube \(tote side\)", r"^IBC-\d (draw|cap)", "thru", "made up into its bushing, with the flex jumper in it"),
+    (r"^IBC-\d dip tube \(tote side\)", r"^IBC .*(bottle|top cap)", "thru", "the SketchUp models run it on down into the tote"),
+    (r"^IBC-\d dip tube \(in the tote\)", r"^IBC(-\d dip tube| .* bottle)", "thru", "the dip tube hangs in its tote from its adapter"),
     (r"^Tray sump -> P-04", r"^Tray sump strainer", "end", "made up into the sump strainer"),
     (r"^Spray-bar supply hose", r"^Pole Handle", "end", "the hose starts at the spray bar's pole handle"),
 ]

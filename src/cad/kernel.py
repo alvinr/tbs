@@ -264,6 +264,12 @@ def rounds(body):
     return sorted(out)
 
 
+def coaxial(one, two, near=0.05):
+    """Do two axes, each (a point on it, its direction), lie on one line?"""
+    (p, d), (q, e) = ((Vector(*a), Vector(*b)) for a, b in (one, two))
+    return d.cross(e).length < 1e-4 and (q - p).cross(d).length < near
+
+
 def unrolled(body, r, mid=0):
     """Flat pattern of a cylindrical shell about the Z axis, read off its face of radius r: [(developed length from angle mid, z)] loops."""
     out = []

@@ -105,7 +105,10 @@ def fittings():
     for name, yd, z, outer in (("IBC-1 cap fill", t.BLUE_IBC_Y, high, 0), ("IBC-1 cap draw", t.BLUE_IBC_Y, high, 1), ("IBC-2 cap draw", t.IBC_FAR_Y, high, 0), ("IBC-2 cap fill", t.IBC_FAR_Y, high, 1),
                                ("DV-01 recycle -> IBC-3 top cap cap inflow", t.BROWN_IBC_Y, low, 0), ("IBC-3 cap draw", t.BROWN_IBC_Y, low, 1),
                                ("Waste merge -> IBC-4 top cap cap inflow", t.WASTE_IBC_Y, low, 0), ("IBC-4 cap draw", t.WASTE_IBC_Y, low, 1)):
-        P += bought.put("ibc-npt-bushing", None, f"{name} bushing {size}", cp.cap_ports(yd, z)[outer])
+        draw, at = name.endswith("draw"), cp.cap_ports(yd, z)[outer]
+        P += bought.put("ibc-npt-bushing", None, f"{name} bushing {size}", at, tapped=draw)
+        if draw:
+            P += bought.put("pvc-adapter-half", None, f"{name[:5]} dip tube (in the tote) male adapter", (*at[:2], at[2] - t.BUSH_BODY_L), z=W, y=FAR)
     well = (t.PROC_TRAY_DRAIN_X, t.PROC_TRAY_PICKUP_YD, cp.SUMP_STRAINER_Z0)
     P += bought.put("tray-pickup-strainer", None, "Tray sump strainer grille (Lifegard R441008)", well)
     P += bought.put("coupling-half", None, "Tray sump strainer coupling (1/2in slip)", (*well[:2], well[2] + t.LG_R441008["DISC_T"]))
@@ -144,5 +147,6 @@ def build():
 
 
 def swap(parts):
-    out, n = bought.stand_in(parts, build(), "water_kit_def")
+    """The bushings and male adapters stay as the old scripts draw them, without thread or bore (decision 125)."""
+    out, n = bought.stand_in(parts, [p for p in build() if p.reg not in ("ibc-npt-bushing", "pvc-adapter-half")], "water_kit_def")
     return out, n, n

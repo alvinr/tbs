@@ -4,6 +4,7 @@
 import functools
 import math
 import re
+from dataclasses import replace
 
 import corridor_at as cp
 import ibc_def as D
@@ -35,7 +36,7 @@ BLUE, RECYCLE, WASTE = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE, DOC = 5, "IBC STACKING & SECURING", "TBS-001"
+    SHEETS, TITLE, DOC = 6, "IBC STACKING & SECURING", "TBS-001"
 
 
 def pale(parts, f):
@@ -394,4 +395,58 @@ def sheet5():
     pipe_legend(s, 450, 205, "BLUE — X1 → CV-1 → BV-16 / BV-17 →\nIBC-1 / IBC-2 caps; cap draws →\nBV-12 / BV-13 → draw tee → P-01", "BROWN — DV-01 recycle → IBC-3 cap;\nIBC-3 draw → BV-14 → tee → P-02\n(spray) / P-05 (drain → X3)",
                 "WASTE — DV-01 fail + DV-02 waste →\nmerge (CV-2 / CV-3) → IBC-4 cap;\nIBC-4 draw → BV-15 → P-03 → X4")
     s.notes(N.PIPES_FRONT)
+    return s
+
+
+def sheet6():
+    P, J = parts()
+    lines = list(plumbing()[0])
+    cx, cy, top = COL + t.IBC_W / 2, NEAR_Y + t.IBC_D / 2, t.IBC_Z0_BOT + t.IBC_CAP_TOP_Z
+    draw, tube, own = cy - t.IBC_CAP_PORT_OFF, "IBC-3 dip tube (in the tote)", t.BUSH_4596K437
+    bush = next(p for p in lines if p.name.startswith("IBC-3 cap draw bushing"))
+    i, pipe = next((i, p) for i, p in enumerate(lines) if p.name == tube)
+    lines[i] = replace(pipe, solid=K.cut(pipe.solid, K.rod((cx, draw, 0), (0, 0, 1), t.PVC40_BORE_HALF / 2, 2 * top)))
+    blank = Part("tapped", bush.name, bush.solid, "6061", "ibc-npt-bushing", "#FFFFFF", make="bought")
+    s = Sheet(6, "TOTE CAP — BUSHINGS AND DIP TUBE", "SECTION A 1:1 · B 1:8 · C 1.5:1", P + lines + [blank], J)
+    # A: the cap
+    a = s.view(66, 236, 192, 150, 1, cy + 96, top - 104, "A — TOP CAP CUT THROUGH BOTH PORTS (1:1; IBC-3 shown, all four alike)", look="right")
+    inside = [p.key for p in lines if p.name.startswith(tube)]
+    a.cut(cx, only=("IBC Brown",), fasteners=False, lw=0.6)
+    a.cut(cx, only=[p.key for p in lines if p.name.startswith(("IBC-3 cap draw bushing", "DV-01 recycle -> IBC-3 top cap cap inflow"))] + inside, fasteners=False)
+    for y in (draw, cy + t.IBC_CAP_PORT_OFF):
+        a.cl(y, top - 98, y, top + 14)
+    under, z = top - t.BUSH_BODY_L, top - t.BUSH_BODY_L - t.DIP_ADAPTER_HANG
+    a.rect(draw - t.PVC40_BORE_HALF / 2, under, t.PVC40_BORE_HALF, t.BUSH_TAP_L, fc="white", ec="none", zorder=4.3)
+    a.lead(cy + t.IBC_CAP_PORT_OFF + 24, top + 6, 20, 372, "INFLOW PORT\nbushing as bought", va="top")
+    a.lead(cy + 72, top - 24, 20, 330, "TOP CAP, Cary 26WA34\n(drawn solid: the maker\ngives no inside sizes)", va="top")
+    a.lead(cy + 84, top - 80, 20, 268, "bottle and\nits water", va="top")
+    a.lead(draw - 25, top + 6, 272, 372, "DRAW PORT: 2in × 1/2in bushing (McMaster 4596K437),\ntapped from below too (C). The line above\nscrews in from the top (Sheets 4 and 5)", va="top")
+    a.lead(draw - 11, under - 6, 272, 332, "1/2in male adapter (Charlotte PVC021090600HD),\nthread tape, screwed up into the bushing", va="top")
+    a.lead(draw - 11, z - 20, 272, 296, "DIP TUBE, 1/2in Sch 40 PVC,\nglued into the adapter", va="top")
+    a.dv(262, under, top, fmt_mm(t.BUSH_BODY_L), ref=cy - 76)
+    # B: the tube in its tote
+    k = 1 / 8
+    b = s.view(396, 212, 134, 158, k, NEAR_Y + t.IBC_D + 40, -20, "B — THE TUBE IN ITS TOTE (1:8)", look="right")
+    b.see(["IBC Brown"], fasteners=False, faint=True, zorder=1)
+    b.cut(cx, only=("IBC Brown (developer) bottle", "IBC Brown (developer) top cap"), fasteners=False, lw=0.6)
+    b.see([bush.key, *inside], fasteners=False, lw=0.5, zorder=5)
+    foot, end = t.IBC_Z0_BOT + cp.DIP_FOOT_DZ, t.IBC_Z0_BOT + cp.DIP_TOP_DZ
+    b.dv(536, foot, end, f"TUBE {fmt_mm(cp.DIP_TUBE_L)}, CUT", ref=draw)
+    b.dv(388, t.IBC_Z0_BOT + t.IBC_PALLET_H, foot, f"{fmt_mm(cp.DIP_FOOT_DZ - t.IBC_PALLET_H)}", ref=draw, shift=10)
+    # C: the one cut part
+    q = 1.5
+    c = s.view(70, 104, 100, 62, q, draw + 34, under - 3, "C — DRAW PORT'S BUSHING, 4 OFF: TAP THE UNDERSIDE (1.5:1)", look="right")
+    c.cut(cx, only=("tapped",), fasteners=False)
+    c.cl(draw, under - 3, draw, top + own["HEAD_T"] + 2)
+    c.dv(54, under, under + t.BUSH_TAP_L, fmt_mm(t.BUSH_TAP_L), ref=draw + t.CAP_NPT_D / 2)
+    c.dv(42, under, top + own["HEAD_T"], fmt_mm(own["L"]), ref=draw + own["AF"] / 2)
+    c.lead(draw - 11, under + 7, 180, 122, "TAP 1/2-14 NPT FROM BELOW,\n" + f"{fmt_mm(t.BUSH_TAP_L)} deep, hole {fmt_dia(t.BUSH_TAP_DRILL)}", va="top")
+    c.lead(draw - 11, top + own["HEAD_T"] - 6, 180, 160, "1/2-14 NPT as bought", va="top")
+    c.lead(draw - t.CAP_NPT_D / 2, top - 6, 180, 152, "2in NPT as bought", va="top")
+    c.lead(draw - 9.5, under + t.BUSH_TAP_L + t.BUSH_BETWEEN / 2, 180, 144, f"at least 5mm left between\nthe two threads ({fmt_mm(t.BUSH_BETWEEN)} drawn)", va="top")
+    c.lead(draw - 24, under + 1, 180, 104, "LOOK HERE FIRST: tap it only if it is\nsolid round the hole", color="#A03020", va="top")
+    # the order
+    s.title(410, 180, "ORDER OF WORK, EACH DRAW PORT")
+    s.table(296, 172, (0, 8), ("", ""), N.DIP_ORDER, w=232)
+    s.notes(N.DIP)
     return s

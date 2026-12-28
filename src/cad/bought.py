@@ -111,8 +111,9 @@ def tote_corner_tube(far):
 
 
 def tote_cap():
-    """6in fill cap with two 2in ports. Origin: its center on the bottle's top."""
-    return [("", K.rod((0, 0, 0), Z, t.IBC_CAP_D / 2, t.IBC_CAP_H), "#2F6FB5")]
+    """6in fill cap with two 2in ports, along y. Origin: its center on the bottle's top."""
+    ports = [K.rod((0, y, -1), Z, t.CAP_NPT_D / 2, t.IBC_CAP_H + 2) for y in (-t.IBC_CAP_PORT_OFF, t.IBC_CAP_PORT_OFF)]
+    return [("", K.cut(K.rod((0, 0, 0), Z, t.IBC_CAP_D / 2, t.IBC_CAP_H), *ports), "#2F6FB5")]
 
 
 def breather():
@@ -209,14 +210,18 @@ def male_adapter():
     d = t.MA_4880K61
     a = d["L"] - d["SOCK_L"] - d["HEX_T"] - d["THR_ENG"]
     b = a + d["HEX_T"]
-    return [(" thread", K.rod((0, 0, -d["THR_ENG"]), Z, d["D_THR"] / 2, a + d["THR_ENG"]), FITTING), (" hex socket", K.rod((0, 0, a), Z, d["D_HEX"] / 2, b - a), FITTING),
-            (" socket", K.rod((0, 0, b), Z, d["D_SOCK"] / 2, d["SOCK_L"]), FITTING)]
+    end, (mouth, seat) = b + d["SOCK_L"], (q / 2 for q in t.PVC40_SOCKET_HALF)
+    bore = K.join(K.rod((0, 0, -d["THR_ENG"] - 1), Z, t.PVC40_BORE_HALF / 2, d["L"] + 1), K.cone((0, 0, end - d["SOCK_DEPTH"]), Z, seat, mouth, d["SOCK_DEPTH"] + 0.01))
+    return [(end, K.cut(body, bore), FITTING) for end, body in ((" thread", K.rod((0, 0, -d["THR_ENG"]), Z, d["D_THR"] / 2, a + d["THR_ENG"])),
+                                                                (" hex socket", K.rod((0, 0, a), Z, d["D_HEX"] / 2, b - a)), (" socket", K.rod((0, 0, b), Z, d["D_SOCK"] / 2, d["SOCK_L"])))]
 
 
-def cap_bushing():
-    """2 x 1/2in reducing bushing in a tote cap's port, the part above the cap. Origin: center of the port on the cap's top."""
-    d = t.BUSH_4596K437
-    return [("", K.rod((0, 0, 0), Z, d["AF"] / 2, d["HEAD_T"]), FITTING)]
+def cap_bushing(tapped=False):
+    """2 x 1/2in reducing bushing in a tote cap's port; `tapped` = 1/2in thread from below too, for the dip tube. Origin: center of the port on the cap's top."""
+    d, low, r = t.BUSH_4596K437, -t.BUSH_BODY_L, t.MA_4880K61["D_THR"] / 2
+    holes = [K.rod((0, 0, low - 1), Z, t.BUSH_TAP_DRILL / 2, d["L"] + 2), K.rod((0, 0, d["HEAD_T"] - t.BUSH_TAP_L), Z, r, t.BUSH_TAP_L + 1)]
+    holes += [K.rod((0, 0, low - 1), Z, r, t.BUSH_TAP_L + 1)] * tapped
+    return [("", K.cut(K.join(K.rod((0, 0, 0), Z, d["AF"] / 2, d["HEAD_T"]), K.rod((0, 0, low), Z, t.CAP_NPT_D / 2, -low + 0.01)), *holes), FITTING)]
 
 
 def bulkhead(plate):

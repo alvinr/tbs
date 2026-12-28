@@ -59,6 +59,7 @@ TIGHT = [                                                     # (inner, outer, w
     (r"^Water in|down-jet|barbed tee|^Feed hose", r"^Side manifold|^Feed hose", "a pipe, its barb, its stripe or the water in it"),
     (r"stud M\d|^Hood rod|^Louver|spindle|^Rod end|^Ball stud|^Encased ceramic magnet", r"nut|washer|^Louver box frame|hold-down arm|^Two-arm knob", "a thread, or a nut's or washer's own part"),
     (r"^Press-fit nut", r"^Film frame angle", "pressed in"),
+    (r"bushing \(2in MNPT|^IBC-\d dip tube", r"top cap \(Cary|cap draw bushing", "a pipe thread in its port"),
     (r"^Tie bolt", r"^Fixed left box", "threaded into its rivet nut"),
 ]
 WAITING = [

@@ -3,10 +3,10 @@
 """corridor_at.py — where the corridor pumps, valves, lines, boards and tote caps stand, in container coordinates; no drawing."""
 import math
 
-from tbs_constants import (ACC_BODY_H, ACC_CRADLE_W, ACC_D, ACC_SLOT_H, BROWN_IBC_Y, BUSH_4596K437, BV05_CLIP_ZS, BV05_X, BV_367G78, BV_SMC250, CLIP_STUD_HOLE_D,
+from tbs_constants import (ACC_BODY_H, ACC_CRADLE_W, ACC_D, ACC_SLOT_H, BROWN_IBC_Y, BUSH_4596K437, BUSH_BODY_L, BV05_CLIP_ZS, BV05_X, BV_367G78, BV_SMC250, CLIP_STUD_HOLE_D,
                            CLIP_STUD_POCKET_D, CORRIDOR_YD_FAR, CORRIDOR_YD_NEAR, COUPLING_HALF, CPANEL_ACC_Z0, CPANEL_CHASE_PLIES, CPANEL_FRAME_X, CPANEL_H, CPANEL_PUMP_BASE_Z,
                            CPANEL_PUMP_CX, CPANEL_SHIRT_X, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_W, CPANEL_X, CPANEL_X1_BOARD_TOP_Z, CV_SMC685, C_LEN, DSW_BOX_W as DSW_W,
-                           DSW_GLAND_INSET, DV_SMC639, END_WALL_T, EQPANEL_T, EXT_DRAIN_3_H, EXT_DRAIN_4_H, EXT_FILL_1_H, FLOOR_PLATE_T, HOSE_CLAMP_BAND_T, IBC_BOTTLE_TOP_Z,
+                           DIP_ADAPTER_HANG, DSW_GLAND_INSET, DV_SMC639, END_WALL_T, EQPANEL_T, EXT_DRAIN_3_H, EXT_DRAIN_4_H, EXT_FILL_1_H, FLOOR_PLATE_T, HOSE_CLAMP_BAND_T, IBC_BOTTLE_TOP_Z,
                            IBC_CAGE_RAIL_W, IBC_CAP_PORT_OFF, IBC_CAP_TOP_Z, IBC_COL_X, IBC_D, IBC_FAR_Y, IBC_FOOT_PLATE_T, IBC_FRAME_RHS, IBC_FRAME_TOP_Z, IBC_H_1000,
                            IBC_H_STK_1000, IBC_PALLET_H, IBC_STACK_CAP_CLEAR, IBC_W, IBC_Z0_BOT, IBC_Z0_TOP, LC_3225T251, LC_3225T27, LC_3225T34, LG_R441008, MA_4880K61,
                            PICKUP_STRAINER_GAP, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_PICKUP_YD, PROC_TRAY_SHEET_T, PROC_TRAY_SUMP_Z, PROC_TRAY_X_R, PUMP_BODY_H,
@@ -292,6 +292,8 @@ STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01
 STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a full fitting gap below the fill tee (branch up)
 DIP_FOOT_DZ = IBC_PALLET_H + 30               # dip-tube foot above its tote's base: 30mm above the bottle floor — design choice
 DIP_FOOT_Z = IBC_Z0_TOP + DIP_FOOT_DZ            # top-tier (Blue) dip-tube foot
+DIP_TOP_DZ = IBC_CAP_TOP_Z - BUSH_BODY_L - DIP_ADAPTER_HANG + MA_4880K61["SOCK_DEPTH"]     # the tube's top above its tote's base: at the bottom of its adapter's socket
+DIP_TUBE_L = DIP_TOP_DZ - DIP_FOOT_DZ
 SB_NEAR_UP_Z = (1240, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN behind the Z1250 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
 X1_CROSS_Z = CPANEL_X1_BOARD_TOP_Z + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then along the
 

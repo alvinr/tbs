@@ -40,7 +40,8 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Weld W2$", r"^Weld W9$", "the beads meet in the corner; each is drawn full length"),
     (r"^(End-wall D-ring|Lash ring) 3028T31$", r"^(End-wall D-ring|Lash ring) clip 3028T31$|^Ratchet strap", "the ring in its own clip, the strap through its ring"),
     (r"^Ratchet strap", r"^Container top side rail|^Cable Trunking|^Circuit A", "drawing only: the flat webbing's corner; taut, the strap runs clear"),
-    (r"^IBC-\d dip tube", r"^IBC .* (bottle|top cap)", "the dip tube goes down through its cap"),
+    (r"^IBC-\d dip tube \(in the tote\)", r"^IBC .* bottle", "the dip tube hangs in its tote"),
+    (r"^IBC-\d cap (draw|cap inflow|fill) bushing|top cap cap inflow bushing", r"^IBC .* top cap", "a bushing screwed into its cap"),
     (r"^(Bearing (ring|collar) → mount plate|End retainer|Cap → (stile plug|stub flange)|Bottom cap → stub)", r"^(Bearing mount plate|Upper stub|Lower stub|Stile end plug)", "a screw in its tapped hole"),
     (r"^Grate clip", r"^(Transition bearing plate|Widened wall bracket, arm)", "a screw in its tapped hole"),
     (r"^Stile plug lock", r"^(Handle stile|Stile end plug)", "a screw in its tapped hole"),
@@ -61,7 +62,6 @@ CONTACTS = [                                                  # (part, part, why
       for tee, lines in (("IBC-4 waste merge tee", "DV-01 -> IBC-4 merge|DV-02 waste -> IBC-4|Waste merge -> IBC-4"), ("Blue draw tee", "Draw tee -> P-01|IBC-[12] dip tube"),
                          ("X1 fill tee", "X1 fill -> IBC-1|Fill tee -> IBC-2"), (r"IBC-3 draw tee \(P-02 / P-05\)", "IBC-3 dip tube|IBC-3 tee -> P-02|Brown tap"),
                          ("BV-05 trunk tee", "Blue Supply Trunk|BV-05 fresh supply"))),
-    (r"^IBC-\d cap draw bushing", r"^IBC-\d dip tube", "the dip tube goes down through its bushing"),
     *((rf"^{jumper}.* flex jumper$", rf"^{line}( elbow)?$", "the jumper spliced into its own line")
       for jumper, line in (("P-01 suction", "Draw tee -> P-01 suction"), ("P-01 discharge", r"P-01 -> ACC-01 \(in\)"), ("P-02 suction", "IBC-3 tee -> P-02 suction"), ("P-03 suction", "IBC-4 dip tube -> BV-15 -> P-03"),
                            ("P-03 discharge", "P-03 -> X4 end-wall port"), ("P-04 suction", "Tray sump -> P-04 suction"), ("P-04 discharge", "P-04 -> SV-02"), ("P-05 suction", "Brown tap -> P-05 inlet"),

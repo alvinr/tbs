@@ -37,6 +37,6 @@ def caps():
 
 
 def swap(parts):
-    """The totes a model shows, each part exchanged for its definition where it stands."""
-    out, n = B.stand_in(parts, totes() + caps(), "tote_def")
+    """The totes a model shows, each part exchanged for its definition where it stands; the top caps stay as the old scripts draw them, without ports (decision 125)."""
+    out, n = B.stand_in(parts, [p for p in totes() + caps() if p.reg != "ibc-top-cap"], "tote_def")
     return out, n, n

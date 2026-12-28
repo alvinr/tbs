@@ -71,11 +71,13 @@ CUT = ("comp", r"(shim block|back layer|inlet plate|riser block|cross-beam|X-por
 KEYED = ("comp|name", r"Drum side|Cage |axle beam|Flex Duct|Cargo door leaf", "it carries its part key and the name its sheets use")
 WATER = [("comp|moved", r"End wall|Riser P-clip \(near\)|Wall-standoff (pipe|riser) (P-clip|block)", "with the others of its kind"),
          ("moved", r"Clip block screw|Spine cleat screw", "with the clip or the board it holds")]
+DIP = ("only (old|new)|comp", r"dip tube|bushing \(2in MNPT|top cap \(Cary|3W-DV-01 \w+ male adapter", "decision 125: the dip tube hangs from an adapter; bushings, caps and adapters are drawn with their bores")
+LIGHTS = ("comp|name", r"converter light|Panel light|\) light \(", "decision 115: each light is a part of its own unit")
 HANDLE = ("only new", r"Pull handle \(1871A65\)", "the drum's handle, which the old script left out")
 POINTS = ("label", r"stands", "it points at the middle or the top of the defined part")
 ACCEPTED |= {
-    "ibc-stack": [SHADE, CUT, *WATER, POINTS, ("label", r"RIGHT-WALKWAY SUPPORT", "without the number of the revision that brought it")],
-    "construction": [SHADE, CUT, KEYED, *WATER, HANDLE],
+    "ibc-stack": [DIP, SHADE, CUT, *WATER, POINTS, ("label", r"RIGHT-WALKWAY SUPPORT", "without the number of the revision that brought it")],
+    "construction": [DIP, LIGHTS, SHADE, CUT, KEYED, *WATER, HANDLE],
     "lighttrap": [
         KEYED, HANDLE, ("look", r"", "the panel's screws, seals and latches in their own colors; the old set-in gave them the color of the plywood"),
         ("only (old|new)|name|comp", r"\((partial|cargo end|door-end, removable)\)|Left walkway|Left deck, lift-out|Deck end seat|Left-walkway floor-leg|Walkways|Lift-out Walkways", "the tray and the walkways are the defined ones, cut off at the same place, with their clips, shims and end seats"),
@@ -84,10 +86,12 @@ ACCEPTED |= {
         ("moved", r"Apron base packer bar", "it is screwed to the base and stays on it when the strips come off"),
         ("moved|scene", r"Cargo door leaf|^(Overview|Labeled|Steel .*): (on|focus)", "the doors have a tag of their own"), POINTS],
     "overview": [
-        SHADE, CUT, KEYED, *WATER, HANDLE, ("only (old|new)", r"Evap Cooler & Duct", "the flexible duct is one hose, not fourteen rings, and its coupling has the defined name"), POINTS,
+        DIP, LIGHTS, SHADE, CUT, KEYED, *WATER, HANDLE, ("only (old|new)", r"Evap Cooler & Duct", "the flexible duct is one hose, not fourteen rings, and its coupling has the defined name"), POINTS,
         ("label", r"Labels Water Systems|TAP-01|BV-04|PINHOLE\\n\(optical", "each valve, pump and tank is named once; the old scene printed the water and the tote model's labels over each other"),
         ("label", r"PINHOLE \(far wall|Film plane \d+ x|TRANSITION PLATE", "its words were wrong: pinhole on the far wall, frame 1985mm tall, sizes not rounded"),
         ("label", r"only new: .*(TILT|SWING|ROD END|LOWER rails|DOOR FRAME|HINGE PANEL)", "in the old scene it hung on a part that is gone, so it no longer showed")]}
+
+ACCEPTED["water"] += [DIP, LIGHTS]
 
 
 def facts(p, nodes):

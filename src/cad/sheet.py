@@ -619,11 +619,13 @@ class View:
             self.s.bare.add(p.name)
         h, _, v, _, n, _ = self.look
         for d, pitch, hole, face in rows or ():
-            for inner, r, a, c, length in K.rounds(p.solid):
+            turned = K.rounds(p.solid)
+            for inner, r, a, c, length in turned:
                 if inner == hole and abs(r - face / 2) < 0.06 and abs(c[n]) < 0.05 and abs(a[n] - at) < 0.6 and length > pitch:
                     T = lambda u, w, a=a, c=c: (a[h] + u * c[h] - w * c[v], a[v] + u * c[v] + w * c[h])
                     minor = d / 2 - 0.6134 * pitch
-                    if d * self.k >= SCHEMATIC:
+                    bored = not hole and any(q[0] and q[1] < r and K.coaxial((q[2], q[3]), (a, c)) for q in turned)
+                    if d * self.k >= SCHEMATIC and not bored:    # a line right across would cross the bore
                         _threads(self, T, (d / 2, minor), pitch, 0, length, 4.2 if hole else 4.4)
                     else:
                         root = min(minor, max(d / 2 - ROOT_GAP / self.k, d / 4))

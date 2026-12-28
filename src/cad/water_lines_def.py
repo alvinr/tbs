@@ -101,6 +101,11 @@ def into_cap(name, yd, pts, color):
     return out + on(name, a, b, CAP_START, 90, "whole") + on(name + " (tote side)", a, b, CAP_START, 90, "half")
 
 
+def dip_tube(tote, cap, z0, color):
+    """The tube that hangs in a tote from the adapter under its draw cap."""
+    return line(f"{tote} dip tube (in the tote)", [(*cap[:2], z0 + cp.DIP_TOP_DZ), (*cap[:2], z0 + cp.DIP_FOOT_DZ)], color)
+
+
 def fill():
     """X1 through its one-way valve and over the spine to the valve station, then over the rails into both upper totes."""
     y, xt = cp.STN_FILL_YD, cp.STN_X["fill IBC-2"]
@@ -120,8 +125,9 @@ def supply():
     """Both upper totes' draws to the tee, P-01, ACC-01 and the blue trunk to where it drops under the deck."""
     x, y, z, out = cp.STN_DRAW_TEE_X, cp.STN_DRAW_YD, cp.STN_DRAW_TEE_Z, []
     for tote, cap, face in (("IBC-1", cp.cap_ports(t.BLUE_IBC_Y, HIGH)[1], cp.YD_NEAR), ("IBC-2", cp.cap_ports(t.IBC_FAR_Y, HIGH)[0], t.IBC_FAR_Y)):
-        rx, (cx, cy, _) = cp.STN_X[f"draw {tote}"], cap
-        out += line(f"{tote} dip tube -> draw tee", [(cx, cy, cp.DIP_FOOT_Z), (cx, cy, OVER), (rx, cy, OVER), (rx, y, OVER), (rx, y, z), (x, y, z)], BLUE,
+        rx, (cx, cy, top) = cp.STN_X[f"draw {tote}"], cap
+        out += dip_tube(tote, cap, HIGH, BLUE)
+        out += line(f"{tote} dip tube -> draw tee", [(cx, cy, top + cp.CAP_BUSH_H), (cx, cy, OVER), (rx, cy, OVER), (rx, y, OVER), (rx, y, z), (x, y, z)], BLUE,
                     at=(rx, face, OVER), tote=(f"{tote} dip tube (tote side) -> corridor face", True))
         out += on(f"{tote} draw (cap)", (cx, cy, OVER), (rx, cy, OVER), CAP_START, 90)
     p, near, off, loop = port("P-01", 0), cp.SB_RISER_YD_NEAR, cp.VALVE_STANDOFF_YD, cp.BV01_LOOP_Z
@@ -137,12 +143,12 @@ def supply():
 
 def brown():
     """IBC-3's draw to P-02 and P-05, and P-05 to its port in the end wall."""
-    _, (cx, cy, _) = cp.cap_ports(t.BROWN_IBC_Y, LOW)
+    _, (cx, cy, top) = cp.cap_ports(t.BROWN_IBC_Y, LOW)
     (tx, ty, tz), dx, lx, ex, dy = cp.IBC3_TEE, cp.IBC3_DRAW_X, cp.IBC3_LOW_X, cp.IBC3_CAP_EXIT_X, cp.IBC3_DIP_YD
-    out = line("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [(cx, cy, LOW + cp.DIP_FOOT_DZ), (cx, cy, cp.CAP_HI_Z), (ex, cy, cp.CAP_HI_Z), (ex, cy, UNDER), (ex, dy, UNDER), (dx, dy, UNDER), (dx, ty, UNDER),
+    out = line("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [(cx, cy, top + cp.CAP_BUSH_H), (cx, cy, cp.CAP_HI_Z), (ex, cy, cp.CAP_HI_Z), (ex, cy, UNDER), (ex, dy, UNDER), (dx, dy, UNDER), (dx, ty, UNDER),
                                                             *cp.IBC3_STEP, (lx, ty, tz), (tx, ty, tz)], BROWN,
                at=(dx, cp.YD_NEAR, UNDER), tote=("IBC-3 dip tube (tote side) -> corridor face", True))
-    out += on("IBC-3 draw (cap)", (ex, dy, UNDER), (dx, dy, UNDER), CAP_START, 90)
+    out += dip_tube("IBC-3", (cx, cy), LOW, BROWN) + on("IBC-3 draw (cap)", (ex, dy, UNDER), (dx, dy, UNDER), CAP_START, 90)
     p2, (lo, hi), off = port("P-04", 0), cp.BV03_JOG_Z, cp.VALVE_STANDOFF_YD
     s2 = [p2, (PX, ty, p2[2]), (tx, ty, p2[2]), (tx, ty, hi), (tx, off, hi), (tx, off, lo), (tx, ty, lo), (tx, ty, tz)]
     out += line("IBC-3 tee -> P-02 suction", s2, BROWN) + at_port("P-02 suction jumper", s2)
@@ -158,9 +164,10 @@ def waste():
     """The merge into IBC-4, its draw to P-03, and P-03 to its port in the end wall."""
     m = cp.MERGE4
     out = into_cap("Waste merge -> IBC-4 top cap", t.WASTE_IBC_Y, [m, (*m[:2], cp.WASTE_ENTRY_Z)], WASTE)
-    _, (cx, cy, _) = cp.cap_ports(t.WASTE_IBC_Y, LOW)
+    _, (cx, cy, top) = cp.cap_ports(t.WASTE_IBC_Y, LOW)
     p, x, y, z, vx, vy, jx = port("P-03", 0), cp.IBC4_DRAW_X, cp.IBC4_DRAW_YD, cp.X4_WRAP_Z, cp.BV_FWD_X, cp.BV02_YD, cp.SHIRT_X - 31.5
-    draw = [p, (PX, vy, p[2]), (vx, vy, p[2]), (vx, vy, z), (jx, vy, z), (jx, y, z), (x, y, z), (x, y, UNDER), (x, cy, UNDER), (x, cy, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, LOW + cp.DIP_FOOT_DZ)]
+    draw = [p, (PX, vy, p[2]), (vx, vy, p[2]), (vx, vy, z), (jx, vy, z), (jx, y, z), (x, y, z), (x, y, UNDER), (x, cy, UNDER), (x, cy, cp.CAP_HI_Z), (cx, cy, cp.CAP_HI_Z), (cx, cy, top + cp.CAP_BUSH_H)]
+    out += dip_tube("IBC-4", (cx, cy), LOW, WASTE)
     out += line("IBC-4 dip tube -> BV-15 -> P-03", draw, WASTE, at=(x, t.IBC_FAR_Y, UNDER), tote=("IBC-4 dip tube (tote side) -> corridor face", False))
     out += on("IBC-4 draw (cap)", (x, cy, UNDER), (x, cp.YD_FAR, UNDER), CAP_START, 90) + at_port("P-03 suction jumper", draw[:4])
     q, back = port("P-03", 1), cp.BACK_X - 14
@@ -227,11 +234,13 @@ def build(halves=False):
 
 
 def swap(parts):
-    """The model draws a real elbow as two plain hubs, under one name and with "(second hub)": the first gives its place to the elbow, the second goes."""
+    """The model draws a real elbow as two plain hubs, under one name and with "(second hub)": the first gives its place to the elbow, the second goes.
+    The lines the old scripts run on down into the totes stay as they draw them (decision 125)."""
     names = tuple(what for _, what in cp.FITTING.values())
     real, new = [], []
     for p in build(halves=True):
-        (real if p.name.endswith(names) else new).append(p)
+        if p.name.endswith(names) or "dip tube" not in p.name:
+            (real if p.name.endswith(names) else new).append(p)
     out, gone = [], 0
     for p in parts:
         if p["name"].endswith(tuple(f"{q} (second hub)" for q in names)):

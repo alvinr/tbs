@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """ibc_notes.py — the notes on the tote frame's sheets, every number read from the constants, the cut list or the load check."""
+import corridor_at as cp
 import ibc_frame_cutlist as cl
 import ibc_frame_load as fl
 import ibc_layout as A
@@ -218,4 +219,23 @@ PIPES_FRONT = [
     "8. Waste: DV-01 pH-fail + DV-02 heavy-contam legs → merge tee, each one-way (CV-2 / CV-3) → IBC-4 cap. IBC-4 draw → BV-15 → P-03 → X4.",
     f"9. Drains are PUMPED: P-05 → X3 (Z={t.EXT_DRAIN_3_H}mm), P-03 → X4 (Z={t.EXT_DRAIN_4_H}mm). The Shurflo 2088 pumps carry integral checks.",
     "10. Ball valves SMC PVC250 1/2in, quarter-turn, hand-operated. CV-1 (1/2in) on the X1 fill.",
+]
+
+DIP_ORDER = [
+    ("1", "Look at the bushing's underside. Hollow round the hole: stop, see note 3."),
+    ("2", f"Tap it from below, {fmt_mm(t.BUSH_TAP_L)} deep (C). Rinse out the chips."),
+    ("3", f"Cut the tube {fmt_mm(cp.DIP_TUBE_L)} long, end square. Glue it {fmt_mm(t.MA_4880K61['SOCK_DEPTH'])} deep into the adapter."),
+    ("4", "Tape the adapter's thread. Screw it up into the bushing."),
+    ("5", "Tape the bushing. Lower the tube through the port and screw the bushing in."),
+    ("6", "Upper totes: do steps 1 to 5 before the tote is lifted into place."),
+]
+
+DIP = [
+    "TOTE CAP NOTES:",
+    f"1. All four totes are the same inside. The tube hangs from its adapter; its foot stands {fmt_mm(cp.DIP_FOOT_DZ - t.IBC_PALLET_H)} above the bottle's floor.",
+    f"2. Fit the tube before the space above the cap is closed: it is {fmt_mm(cp.DIP_TUBE_L)} long, and there is {fmt_mm(t.IBC_CEILING_CLEARANCE_MM)} between an upper tote and the ceiling "
+    f"and {fmt_mm(t.IBC_STACK_CAP_CLEAR)} between a lower cap and the pallet above it. It can't be drawn out with the totes in place.",
+    "3. McMaster's sheet does not show the bushing's underside. If it is hollow, do not tap it: use a 1/2in tank fitting (Banjo TF050) in a cap without the 2in port instead.",
+    "4. Seal every thread with tape: a leak above the water lets the pump draw air. Thread depths are hand-tight plus wrench make-up (ASME B1.20.1).",
+    "5. The cap's sizes are not published. Measure the cap, its ports and their thread on arrival (docs/build-checkpoints.md).",
 ]

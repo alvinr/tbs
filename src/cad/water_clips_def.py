@@ -5,6 +5,8 @@ are read from the one list their sheets also use (support_board_specs); the rest
 
 Container coordinates: X along the container toward the sealed end, Yd from the pinhole wall, Z up.
 """
+import re
+
 import corridor_at as cp
 import skid_at as pw
 
@@ -12,7 +14,8 @@ import bought
 import kernel as K
 import tbs_constants as t
 import water_routes
-from part import PLY as WOOD, ST, Part, move, pilot
+from part import PLY as WOOD, ST, Joint, Part, move, pilot
+from part import build as build_joints
 from route import clamp
 
 PLY = t.EQPANEL_T
@@ -31,7 +34,7 @@ def on_stud(layer, x, y, z):
     """The welded stud and nut that hold a block's first layer to the container wall at (x, z); cuts the layer's hole and pocket."""
     rod = lambda y0, d, length: K.rod((x, y + y0, z), (0, 1, 0), d / 2, length)
     layer.solid = K.cut(layer.solid, rod(-1, t.CLIP_STUD_HOLE_D, t.CLIP_STUD_SEAT + 2), rod(t.CLIP_STUD_SEAT, t.CLIP_STUD_POCKET_D, PLY - t.CLIP_STUD_SEAT))
-    line = layer.name.split(" P-clip")[0]
+    line = re.split(" P-clip| snap clip", layer.name)[0]
     bought_part = lambda what, solid, reg: Part(f"{line} {what}", f"{line} {what}", solid, "steel", reg, ST, make="bought", plain=True)
     return [bought_part("block CD weld stud M5", rod(0, t.CD_STUD_M5_D, t.CD_STUD_M5_L), "cd-weld-stud-m5"),
             bought_part("block flange nut M5", rod(t.CLIP_STUD_SEAT, t.CD_NUT_M5_FLANGE_D, t.CD_NUT_M5_H), "cd-stud-nut-m5")]
@@ -127,9 +130,22 @@ def drops():
     return P
 
 
+def snap_on_ledge(name, x, z, yd):
+    """The snap clip on the wall, open side up: a back layer on the wall's stud, a ledge glued and screwed to it from behind, the clip's foot on top."""
+    c, w = t.SNAP_CLIP, t.SNAP_LEDGE_W
+    top, back, ledge = z - c["B"], name + " back layer (18mm ply)", name + " ledge (18mm ply)"
+    P = [Part(back, back, K.box(x - w / 2, 0, top - PLY, w, PLY, z + w / 2 - top + PLY), "plywood", "", WOOD),
+         Part(ledge, ledge, K.box(x - w / 2, PLY, top - PLY, w, t.SNAP_LEDGE_YD - PLY, PLY), "plywood", "", WOOD),
+         *bought.put("snap-clip-half", None, name, (x, yd, z), x=(0, 1, 0), y=(0, 0, 1), z=(1, 0, 0))]
+    J = [Joint(f"{name} ledge screw", "90031A205", "wood-screw-8x2", (x + s * t.SNAP_LEDGE_SCREW, 0, top - PLY / 2), (0, 1, 0), [back], PLY, ledge, hole=t.WS8_D + 0.3) for s in (-1, 1)]
+    J.append(Joint(f"{name} screw", "90190A313", "pclip-screws", (x, yd, top + c["F"]), (0, 0, -1), [], c["F"], ledge))
+    P, J = build_joints(P, J)
+    return P + on_stud(P[0], x, 0, z) + [Part(f"{j.name} {i}", j.name, j.solid, "steel", j.reg, ST, make="bought", plain=True) for i, j in enumerate(J, 1)]
+
+
 def bare_wall():
     """The clips on the container's own wall: the sump line beside the filter board, the Blue trunk, TAP-01 and the spray riser."""
-    lane, P = water_routes.WALL_YD, on_wall("Wall-standoff pipe P-clip", t.CONTAINER_FLAT_X, t.SUMP_SUCTION_WALL_RUN_Z, 0, WALL, False)
+    lane, P = water_routes.WALL_YD, snap_on_ledge("Wall-standoff pipe snap clip", t.CONTAINER_FLAT_X, t.SUMP_SUCTION_WALL_RUN_Z, WALL)
     P += on_wall("Wall-standoff riser P-clip", pw.BV05_DROP_X, pw.ACC2_DROP_CLIP_Z, 0, LANE, True)
     for x in pw.TRUNK_CLIP_XS:
         P += on_wall("Wall-standoff pipe P-clip", x, round(water_routes.TRUNK_Z), 0, lane, False)

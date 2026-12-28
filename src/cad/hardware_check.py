@@ -49,6 +49,7 @@ KNOWN = [       # (fastener, part, why it is meant, thickness it goes through: m
     (r"^Grate clip", r"^Widened wall bracket, arm", "a screw in its tapped hole"),
     (r"^(Shell → rim angle|Mullion → housing panel)", r"^Drum-end foam seal", "soft foam, pressed about half a millimeter further by a rivet's head"),
     # fasteners drawn as parts of their own
+    (r"snap clip (ledge )?screw$", r"snap clip ledge \(", "their thread in the ledge"),
     (r"\bstud\b(?!.*(nut|washer))", WIRE, "the wire's lug on its stud, or a wire beside it in the trunking"),
     (r"^IP65 cable gland", WIRE, "through its own gland"),
     (r"^Main fuse holder stud|^Battery-side fuse block", r"^MRBF Main Fuse|^Battery-side fuse block|^Charge line", UNIT),

@@ -4,6 +4,7 @@
 
 Sheet 1, the schematic, has no geometry and stays as authored (generate_water_system.py).
 """
+import re
 from dataclasses import replace
 
 import container_all as A
@@ -11,6 +12,7 @@ import container_draw as M
 import kernel as K
 import spray_tray_def as T
 import tbs_constants as t
+import water_clips_def
 from container_draw import BLUE, L, W, WHITE
 from spray_sheets_a import GRAY, WARN, WATER, arrow
 from tbs_drawing import fmt_mm, fmt_num
@@ -136,17 +138,41 @@ def drainage():
     return s
 
 
+def snap_detail(s, x, y):
+    c, lane, pipe, X = t.SNAP_CLIP, water_clips_def.WALL, t.SUMP_SUCTION_WALL_RUN_Z, t.CONTAINER_FLAT_X
+    top, a, R = pipe - c["B"], t.SNAP_LEDGE_YD, x + 98
+    z0 = top - t.EQPANEL_T - 14
+    v = s.view(x, y, 92, 100, 1.0, -8, z0, look="left")
+    s.title(x + 50, y + 106, f"DETAIL D — THE SNAP CLIP (cut at X={fmt_mm(X)}, looking toward the doors)")
+    v.cut(X, ["clip-", "c-near", "Plumbing Panel/Tray sump", "Spray Bar/Wall-standoff pipe"], fasteners=False)
+    v.hidden(next(p.key for p in s.parts if p.name.endswith("snap clip ledge screw")))
+    Z = lambda q: y + q - z0        # noqa: E731
+    v.lead(lane + 5, pipe + c["C"] - c["B"] - 2, R, Z(pipe + 27), "CATCH: open it with a screwdriver,\nthe pipe lifts straight up", color=GRAY)
+    v.lead(lane + 9, pipe + 2, R, Z(pipe + 10), "SUCTION, 1/2in Sch 40 PVC", color=SUCTION)
+    v.lead(lane + 13, pipe - 14, R, Z(pipe - 3), "SNAP CLIP, Spears CLIC2-005", color=GRAY)
+    v.lead(lane + 5, top + c["F"] + 3, R, Z(pipe - 15), "#14 × 3/4in rounded-head screw", color=GRAY)
+    v.lead(a - 3, top - 5, R, Z(top - 6), "LEDGE, 18mm plywood, glued on", color="#5C4A28")
+    v.lead(a - 16, top - 9, R, Z(top - 22), f"2 × #8 × 2in screws from behind,\n{fmt_mm(t.SNAP_LEDGE_SCREW)} each side of the middle", color=GRAY)
+    v.lead(14, pipe, x + 14, Z(pipe + 37), "M5 × 16 weld stud\nand flange nut", color=GRAY, ha="left")
+    v.dv(x - 6, top, pipe, fmt_mm(round(c["B"], 1)), ref=lane, right=False)
+    v.dv(x - 6, top - t.EQPANEL_T, top, fmt_mm(t.EQPANEL_T), ref=0, right=False)
+    v.dv(x - 14, top - t.EQPANEL_T, pipe + t.SNAP_LEDGE_W / 2, f"{fmt_mm(round(c['B'] + t.EQPANEL_T + t.SNAP_LEDGE_W / 2, 1))} BACK LAYER", ref=0, right=False)
+    v.dh(0, t.EQPANEL_T, y + 3, fmt_mm(t.EQPANEL_T), ref=top - t.EQPANEL_T, above=False)
+    v.dh(0, lane, y - 5, fmt_mm(round(lane, 1)), ref=top, above=False)
+    v.dh(0, a, y - 13, f"{fmt_mm(a)}, ledge and layer {fmt_num(t.SNAP_LEDGE_W)}mm wide", ref=top - t.EQPANEL_T, above=False)
+
+
 def pickup():
     box, bj = A.container()
     pan, js = T.build()
-    near = [p for p in M.contents(5) if p.key.startswith(("Plumbing Panel/", "Walkways/", "Spray Bar/Blue", "Spray Bar/Wall-standoff pipe P-clip"))]
+    near = [p for p in M.contents(5) if p.key.startswith(("Plumbing Panel/", "Walkways/", "Spray Bar/Blue", "Spray Bar/Wall-standoff pipe"))]
     pipes = [K.bounds(p.solid) for p in near if p.name == "Tray sump -> P-04 suction"]
     along, up = (max(pipes, key=lambda b: b[1][i] - b[0][i]) for i in (0, 2))
     holds = lambda q, b: all(q[0][i] - 1 < b[1][i] and b[0][i] < q[1][i] + 1 for i in range(3))      # noqa: E731
-    own = lambda p: "P-clip" in p.name and any(holds(K.bounds(p.solid), b) for b in (along, up))        # noqa: E731 — a clip or its block on this pipe
+    own = lambda p: re.search("P-clip|snap clip", p.name) and any(holds(K.bounds(p.solid), b) for b in (along, up))        # noqa: E731 — a clip or its block on this pipe
     near = [replace(p, key=f"clip-{i}") if own(p) else p for i, p in enumerate(near)]
     clips = sum(p.key.startswith("clip-") and p.name.endswith("P-clip") for p in near)
-    s = sheet(4, "PROCESSING TRAY DRAIN — PICKUP AND SUCTION TO P-04", f"Section at X={fmt_mm(T.WX)} through the well · elevation and plan of the suction pipe", "DETAIL A 1:1.5 · ELEVATION B 1:10 · PLAN C 1:5", [*pan, *near, *box], js)
+    s = sheet(4, "PROCESSING TRAY DRAIN — PICKUP AND SUCTION TO P-04", f"Section at X={fmt_mm(T.WX)} through the well · elevation and plan of the suction pipe", "DETAIL A 1:1.5 · ELEVATION B 1:10 · PLAN C 1:5 · DETAIL D 1:1", [*pan, *near, *box], js)
     k, x, y = 1 / 1.5, 70, 196
     v = s.view(x, y, 300, 186, k, -34, -12, look="left")
     s.title(x + 150, y + 196, f"DETAIL A — THE WELL AND THE PICKUP (cut at X={fmt_mm(T.WX)}, looking toward the doors)")
@@ -185,8 +211,8 @@ def pickup():
     b.lead(2850, 1000, q, y + 104, "FILTER BOARD,\n18mm plywood", color=GRAY)
     b.lead(up[0][0], 700, q, y + 74, "SUCTION up the board\n(1/2in PVC)", color=SUCTION)
     b.lead(2700, t.SUMP_SUCTION_WALL_RUN_Z + HALF, q, y + 44, "along the wall, over\nthe walkway's brackets", color=SUCTION)
-    b.lead(up[0][0] - 8, 600, q, y + 56, f"{clips} P-CLIPS hold it, each on\na plywood block", color=GRAY)
-    b.lead(2440, t.SUMP_SUCTION_WALL_RUN_Z + 27, q, y + 36, "undo this clip to\ntake the strainer out", color=GRAY)
+    b.lead(up[0][0] - 8, 600, q, y + 56, f"{clips} P-CLIPS and a snap clip\nhold it, on plywood blocks", color=GRAY)
+    b.lead(2440, t.SUMP_SUCTION_WALL_RUN_Z + 14, q, y + 36, "SNAP CLIP: open it to take\nthe strainer out (Detail D)", color=GRAY)
     b.lead(2262, 128, q, y + 22, "WALKWAY", color="#6D4C41")
     b.lead(2376, 40, q, y + 8, "PICKUP in the well", color=GRAY)
     b.dv(x - 8, 0, t.SUMP_SUCTION_WALL_RUN_Z, fmt_mm(t.SUMP_SUCTION_WALL_RUN_Z), ref=3400)
@@ -202,7 +228,8 @@ def pickup():
     c.lead(2800, along[1][1], x + 96, y + 32, "SUCTION in the wall lane, outside the tray's rim", color=SUCTION, lbl_bg=True)
     c.lead(t.PWP_FILTER_X1 + 30, 150, x + 206, y + 52, "P-04", color=SKID)
     s.text(x + 125, y - 4, "PINHOLE WALL (Yd=0)", ha="center", bold=True)
-    s.notes(["PICKUP", f"1. The well's bottom sits on the container floor (Z0), {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter. To take the strainer out: undo the clip beside the top elbow (one screw), lift the pipe about {fmt_mm(LIFT)}, pull the strainer down out of its coupling. The pipe stays: it is glued from the coupling to the barb of the hose at P-04. A tapered strip under the gutter sets the gutter's fall.",
+    snap_detail(s, 408, 236)
+    s.notes(["PICKUP", f"1. The well's bottom sits on the container floor (Z0), {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter. To take the strainer out: open the snap clip beside the top elbow (Detail D), lift the pipe about {fmt_mm(LIFT)}, pull the strainer down out of its coupling. To close: press the pipe down until the clip clicks. The pipe stays: it is glued from the coupling to the barb of the hose at P-04. A tapered strip under the gutter sets the gutter's fall.",
              "2. P-04 is a Shurflo 2088, 12V DC, self-priming, on the filter board."],
             ["FLOW", "3. Tray → well → P-04 → SV-02 sample tap → DV-02. From DV-02 to the filters F1, F2, F3 → SV-01 → DV-01, or to waste.",
              "4. DV-01 sends the filtered water to IBC-3 (recycle) or to IBC-4 (waste)."])

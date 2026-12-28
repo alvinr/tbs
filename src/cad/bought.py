@@ -19,6 +19,7 @@ DARK, HEAD, FITTING, PUMP, ACC, FILTER = "#33343A", "#1A1A1A", "#9AA0A6", "#E888
 PUMP_R, PORT_DROP = 50, 18                                    # pump body as modeled; its port centers below the body's top
 ACC_PORT_Z, ACC_PORT_L = 28, 30                               # accumulator ports as modeled: height above the base, length
 TEE_CUFF, BRASS = 12, "#B8B840"                              # tee socket cuffs as modeled
+SNAP = "#C9CCCF"                                              # light gray copolymer
 BARB = "#F2F2EC"                                              # white nylon and polypropylene
 BB_CAP_H = 78                                                 # filter housing's head as modeled
 PALLET = "#3A3A3A"
@@ -58,6 +59,17 @@ def loop_clamp(od):
     end = c["L"] - c["H"] / 2
     ring = [(ro * math.cos(a), ro * math.sin(a)) for a in (a0 + (1.5 * math.pi - a0) * k / n for k in range(n + 1))]
     return [("", K.prism([(end, -ro), (end, top), *ring], -c["W"] / 2, c["W"]), CLAMP)]
+
+
+def snap_clip():
+    """1/2in snap clip, shut on its pipe. Origin: center of the pipe; z along it, y away from the foot."""
+    c, r = t.SNAP_CLIP, t.PUMP_PIPE_OD / 2
+    a, foot, wall = c["A"] / 2, -c["B"], c["C"] - c["B"] - r
+    low, pivot = foot + c["F"], (r + wall) * math.sin(math.radians(-20))
+    ring = K.cut(K.rod((0, 0, -c["E"] / 2), Z, r + wall, c["E"]), K.rod((0, 0, -c["E"] / 2 - 1), Z, r, c["E"] + 2), K.prism([(0, 0), (-r, -2 * r), (r, -2 * r)], -c["E"], 2 * c["E"]))
+    sides = [K.prism([(s * a, foot), (s * a, pivot), (s * (r + 0.6), pivot), (s * (a - 2.6), low), (s * (a - 2.6), foot)], -c["D"] / 2, c["D"]) for s in (-1, 1)]
+    floor = K.cut(K.box(-a, foot, -c["D"] / 2, c["A"], c["F"], c["D"]), K.rod((0, foot - 1, 0), (0, 1, 0), c["ROD"] / 2, c["F"] + 2))
+    return [("", K.cut(K.join(floor, *sides, ring), K.rod((0, 0, -c["D"]), Z, r, 2 * c["D"])), SNAP)]
 
 
 def battery():
@@ -352,7 +364,7 @@ ITEMS = {"pump-swivel-elbow": swivel_elbow, "cap-street-elbow": street_elbow, "i
          "bushing-reducer": reducer, "valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-sv01": sample_valve, "sample-tap-sv02": sample_valve, "sv-spout": spout,
          "check-valve-half": check_valve, "tee-half": tee, "tee-gauge": gauge_tee, "pressure-gauge": gauge, "pvc-female-adapter-half": female_adapter, "pvc-adapter-half": male_adapter, "ibc-npt-bushing": cap_bushing,
          "bulkhead-2in": bulkhead, "camlock-2in-male": camlock, "camlock-dust-cap-2in": dust_cap, "ibc-cap-vent-stopper": dosing_plug, "tray-pickup-strainer": strainer,
-         "coupling-half": coupling, "shelf-transport-latch": cam_latch,
+         "coupling-half": coupling, "snap-clip-half": snap_clip, "shelf-transport-latch": cam_latch,
          "shurflo-2088": pump, "seaflo-accumulator": accumulator, "acc-band-clamp": band_clamp, "bigblue-housing": filter_housing, "valve-v050fp-supply": ball_valve, "valve-v050fp-wall": ball_valve, "valve-v050fp-corridor": ball_valve, "pipe-support-clips": loop_clamp,
          "ibc-tote-1000l": tote, "tote-corner-tube": tote_corner_tube, "ibcf-antislip-mat": friction_pad, "ibc-top-cap": tote_cap, "ibc-breather": breather, "lifepo4-100ah": battery, "solar-stow-straps": battery_strap, "evap-cooler-mc18m": cooler}
 SIZED = {"pipe-support-clips": lambda od: "pipe-support-clips" if od < 24 else "pipe-support-clips-3q"}

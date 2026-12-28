@@ -128,8 +128,8 @@ def e2():
     v.text(CX + 500, 700, "CORNER JOINT (typ. 4): 45° miter, TIG fillet both legs\n— fabrication detail on Sheet F8 (frame weldment)", fs=6.8, color=FLAT, **f)
     c = {q: D.Corner(q) for q in TAGS}
     w = dict(bbox=dict(fc="white", ec="none", pad=1))
-    v.lead(c["TL"].jx, c["TL"].jz, 120, 350, "ROD END — McMaster 6960T25 (behind the frame)\n(bolt = tilt, ball ±32.5° = swing)", color=GREEN, **w)
-    v.lead(c["TL"].cx + 10, c["TL"].zb + 10, 120, 336, "DEPTH RAIL — 3×1.5 6061 Al U-channel\nwall-to-wall (runs into page)\nacetal skate + rail brake", color=RAIL, **w)
+    v.lead(c["TL"].jx, c["TL"].jz, 120, 330, "ROD END — McMaster 6960T25 (behind the frame)\n(bolt = tilt, ball ±32.5° = swing)", color=GREEN, relpos=(0, 0.5), **w)
+    v.lead(c["TL"].cx + 10, c["TL"].zb + 10, 120, 346, "DEPTH RAIL — 3×1.5 6061 Al U-channel\nwall-to-wall (runs into page)\nacetal skate + rail brake", color=RAIL, **w)
     v.lead(c["BL"].cx, c["BL"].zb - 5, 130, 232, "RAIL END SEATS — RIGHT rails fixed wall-to-wall;\nLEFT rails = transport drop-in (Sheet E7)", **w)
     for tag, y, name, brake in (("TL", 384, "CEIL RAIL — LEFT", None), ("BL", 186, "FLOOR RAIL — LEFT", "TOGGLE BRAKE C"), ("TR", 384, "CEIL RAIL — RIGHT", "KNOB BRAKE B"), ("BR", 186, "FLOOR RAIL — RIGHT", "TOGGLE BRAKE D")):
         q, left = c[tag], tag[1] == "L"
@@ -137,8 +137,8 @@ def e2():
         v.text(q.wo - q.cin * (170 if tag == "BR" else 130), q.zc, tag, fs=9, bold=True, color=GREEN)
         if brake:
             v.lead(q.brake_x, q.zt + 22, 58 if left else 420, 262 if left else yy(q.zt + (0 if tag == "TR" else 330)), brake, ha="right" if left else "left")
-    v.lead(c["TR"].wi - 5, c["TR"].zb + 3, 420, 340, "3×1.5 6061 Al U-CHANNEL RAIL\n(into page)", color=RAIL)
-    v.lead(c["TR"].cx, c["TR"].zc - 10, 420, 322, "acetal SKATE\n(4-wheel, depth,\nper corner)", color=GREEN)
+    v.lead(c["TR"].wi - 5, c["TR"].zb + 3, 420, 322, "3×1.5 6061 Al U-CHANNEL RAIL\n(into page)", color=RAIL, relpos=(0, 0.5))
+    v.lead(c["TR"].cx, c["TR"].zc - 10, 420, 342, "acetal SKATE\n(4-wheel, depth,\nper corner)", color=GREEN)
     v.lead(X1 - 2, 1250, 420, 296, '2"×2"×1/8"\n6061 Al ANGLE\n(welded frame)', color=FLAT)
     v.dh(0, L, 162, f"INTERIOR LENGTH  {L:.0f}mm", ref=-30, above=False)
     v.dh(0, c["BL"].cx, 174, fmt_mm(c["BL"].cx), ref=-30, above=False)

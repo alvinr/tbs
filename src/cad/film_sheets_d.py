@@ -80,8 +80,8 @@ def f5():
     b.dv(490, z0, xz, f"{fmt_mm(xz - z0)} (X lock)", ref=y0, right=True)
     b.lead(gy + 2.5, z0 + 1.6, 474, 272, "2× M6 THRU,\ngib screws")
     b.lead(y0 + 2, xz + 2.5, 340, 350, "M6 tapped THRU\n(5mm wall)", ha="right")
-    b.lead(c.hy0 - 8, mid + 2.1, 474, 362, "M5 × 10mm thread, Ø4.2mm drill\n× 12mm (118° tip)")
-    b.lead(c.hy0, z1 - 8, 474, 344, "notch (dashed) runs\nthe full height")
+    b.lead(c.hy0 - 8, mid + 2.1, 474, 342, "M5 × 10mm thread, Ø4.2mm drill\n× 12mm (118° tip)")
+    b.lead(c.hy0, z1 - 8, 474, 362, "notch (dashed) runs\nthe full height")
     # Z carriage
     Z, back = "TL-zc-carriage", c.go - c.cin * (t.FP_ZKEEP_CLR + t.FP_ZKEEP_LIP_T)
     y0, y1, floor, heel = c.zy0, c.zy0 + t.XSLIDE_Z_CARR_D, c.go + c.cin * t.XSLIDE_Z_SLOT_W, back + c.cin * t.FP_ZKEEP_LIP_T
@@ -512,7 +512,7 @@ def f11():
     d.dv(426, z0, hz[0], fmt_mm(hz[0] - z0), ref=(x0, hx[0]))
     d.dv(426, *hz, fmt_mm(hz[1] - hz[0]), ref=hx[0])
     d.dv(540, z0, z1, fmt_mm(z1 - z0), ref=x1, right=True)
-    d.lead(hx[1] - 4, hz[0] - 5, 448, 178, "4× Ø13.5 (M12) — drilled with\nthe plate (View A)")
+    d.lead(hx[0] + 2, hz[0] - 6, 448, 178, "4× Ø13.5 (M12) — drilled with\nthe plate (View A)")
     s.notes(N.f11())
     return s
 

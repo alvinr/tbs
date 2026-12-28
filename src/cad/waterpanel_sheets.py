@@ -230,7 +230,7 @@ def spine(n, side):
     for name, q in (("X1", "X1 fill"), ("X3", "X3 Brown drain"), ("X4", "X4 Waste drain")):
         v.text(5872, mid(f"{q} dust cap")[2] + 58, name, bg=True, fs=7, bold=True, color={"X1": BLUE, "X3": BROWN, "X4": WASTE}[name])
     v.text(5913, 2170, f"SEALED END WALL (X={fmt_num(t.C_LEN)})", rotation=90, fs=6.2, bg=True, color=C_DIM)
-    v.text(5450, -18, "CONTAINER FLOOR", fs=6.2, bg=True, color=C_DIM)
+    v.text(5380, -18, "CONTAINER FLOOR", fs=6.2, bg=True, color=C_DIM)
     v.text(5650, t.C_HGT + 16, f"CEILING (Z={fmt_num(t.C_HGT)})", fs=6.2, color=C_DIM)
     v.dh(cp.BACK_X, cp.SPINE_X_END, y - 7, f"{fmt_num(cp.SPINE_X_END - cp.BACK_X)}mm spine depth", ref=(0, cp.SPINE_Z0), above=False)
     v.dh(cp.SHIRT_X + D.E, cp.BACK_X, y - 7, f"{fmt_mm(cp.BACK_X - cp.SHIRT_X - D.E)} chase", ref=cp.SHIRT_Z0, above=False)

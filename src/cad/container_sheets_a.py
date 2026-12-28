@@ -69,7 +69,7 @@ def far_side():
     v.lead(2820, 700, 304, dn, f"Film plane, racked back  Yd={fmt_mm(t.FP_Y)}\n(frame Z{fmt_num(t.FP_FRAME_Z0)}–{fmt_mm(t.FP_FRAME_Z1)})", color="#205080")
     v.lead(4990, 1150, 392, dn, f"Corridor plumbing panel  (pumps + ACC-01),\nbehind the near totes: Yd={fmt_num(t.CPANEL_YD)}–{fmt_mm(t.CPANEL_YD_FAR)}\nX={t.PUMP_X:.0f}–{fmt_mm(t.CPANEL_X + 18)}")
     v.lead(5925, t.FAN_A_H, 520, y + 154, "FAN\nOUT", ha="left", color="#205C38")
-    v.text(3300, 2300, "Overhead safelight strip (Circuit D)", fs=6, color=LAMP, bbox=dict(fc="#FFF6CC", ec="none", pad=1))
+    v.text(3140, 2300, "Overhead safelight strip (Circuit D)", fs=6, color=LAMP, bbox=dict(fc="#FFF6CC", ec="none", pad=1))
     yy = M.legend(s, 14, 96, [(BLUE, "Blue IBC ×2 (top tier)"), (BROWN, "Brown IBC ×1 (bottom near)"), (WASTE, "Waste IBC ×1 (bottom far)"),
                               ("#8090A0", "Evap duct penetration (ext unit)"), ("#9C7C4C", "Plumbing panels (corridor pumps + pinhole-wall filters)"), ("#C82820", "Electrical panel"),
                               ("#6A5ACD", "Battery bank"), (M.LOOKS["Muslin"], "Film plane"), (RED, f"Pinhole {PH}"),

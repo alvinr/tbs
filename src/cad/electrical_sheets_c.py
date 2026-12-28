@@ -232,7 +232,7 @@ def corner(s, x, y, k):
         (t.TOP_RAIL_NEAR_YD0 + w + 40, t.C_HGT - 2, f"NEAR TOP SIDE RAIL {fmt_num(t.CONTAINER_TOP_RAIL)}×{fmt_num(t.CONTAINER_TOP_RAIL)}×{fmt_mm(w)} RHS\n(assumed: measure)", C_OUT),
         (130, t.C_HGT - 25, f"PULL-SWITCH BOX (X{t.PULL_SW_X[0]}–{fmt_mm(t.PULL_SW_X[1] + t.MSW_BOX_H)}, beyond)\non 2 CD-welded M4 studs on a roof flat, washer +\nnut under each ear", C_OUT),
         (t.CEIL_TRUNK_YD1, t.CEIL_TRUNK_Z0 + 5, f"40×25 PVC TRUNK, base on the rail face: #12 410 SS\ndrilling screw through the base into the rail, about\n{fmt_mm(t.CEIL_TRUNK_SCREW_SP)} apart; no saddle straps", C_OUT),
-        (front, t.PWP_FILTER_TOP_Z - 8, f"FILTER HEADS (X3300–3976mm): top Z{fmt_mm(t.PWP_FILTER_TOP_Z)},\n{fmt_mm(t.PWP_FILTER_RAIL_CLR)} under the rail", C_OUT),
+        (front, t.PWP_FILTER_TOP_Z - 30, f"FILTER HEADS (X3300–3976mm): top Z{fmt_mm(t.PWP_FILTER_TOP_Z)},\n{fmt_mm(t.PWP_FILTER_RAIL_CLR)} under the rail", C_OUT),
         (back + 8, fix - sleeve + 1.5, f"M5 × {fmt_mm(t.CD_STUD_M5_LONG_L)} CD weld stud on the bottom of the hollow,\n{fmt_mm(round(t.WALL_SLEEVE_L))} acetal sleeve under the riser's base (cut to the\nmeasured hollow), M5 flange nut inside", C_OUT),
         (t.EP_RISER_D, t.EP_RISER_Z1 - 12, f"WALL RISER stops {fmt_mm(t.TOP_RAIL_Z0 - t.EP_RISER_Z1)} under the rail; each circuit\nsteps forward under the rail at its own Z into the trunk", C_OUT)], fs=6)
 
@@ -383,8 +383,8 @@ def wall_elevation():
     v.lead(3638, t.PWP_SV02_Z - 50, px(3780), py(860), "SV-02 pH sample", color=RED, **bg)
     v.lead(3338, 1150, px(3465), py(860), "P-04 tray drain", color="#3A5A7A", **bg)
     v.lead(t.PWP_ACC2_X, t.PWP_ACC2_Z0, px(4020), py(720), "ACC-02 recycle-spray damper", color="#3A5A7A", **bg)
-    v.lead(sump, 30, px(2950), py(-60), "SUMP PICKUP TUBE: up through\nthe walkway to P-04", color=BROWN, **bg)
-    v.lead(sump + 60, 8, px(3200), py(130), f"SUMP WELL (X={fmt_mm(sump)})", color="#0D47A1", **bg)
+    v.lead(sump + 10, 110, px(3200), py(130), "SUMP PICKUP TUBE: up through\nthe walkway to P-04", color=BROWN, **bg)
+    v.lead(sump + 60, 8, px(2950), py(-60), f"SUMP WELL (X={fmt_mm(sump)})", color="#0D47A1", **bg)
     v.lead(t.PH_X, t.PH_H, px(2760), py(1620), f"PINHOLE Ø{t.PH_D}", color="#A04000", **bg)
     v.lead(t.BV05_X + 14, t.BV06_Z, px(2765), py(1090), "BV-06 spray\non/off", color=BLUE, **bg)
     v.lead(t.BV05_X + 14, t.BV05_Z, px(2755), py(600), "3W-BV-05\nspray selector", color=BROWN, **bg)
@@ -395,8 +395,8 @@ def wall_elevation():
     v.lead(t.EVAP_DUCT_X - 98, t.EVAP_DUCT_Z - 20, px(700), py(1640), f"EVAP COOLER DUCT {fmt_dia(t.EVAP_DUCT_D)} (dashed)\nbehind its baffle box; the\ncooler stands outside", color=TEAL, **bg)
     v.lead(t.EVAP_STOW_X + 40, 700, px(1080), py(760), "EVAP COOLER\n(transport\nposition only)", color=TEAL, **bg)
     v.lead(em._FANB_BOX_X, t.FAN_B_H - 45, px(800), py(500), "Fan B wall box", color=em.CCT["B"][0], **bg)
-    v.lead(1240, t.WALKWAY_H, px(1080), py(330), f"NEAR WALKWAY DECK (Z={fmt_mm(t.WALKWAY_H)})", color="#505050", **bg)
-    v.lead(420, t.PROC_TRAY_RIM, px(1080), py(215), f"PROCESSING TRAY (304 SS, {fmt_mm(t.PROC_TRAY_RIM)} RIM)", color="#3A6A8A", **bg)
+    v.lead(1240, t.WALKWAY_H, px(1005), py(215), f"NEAR WALKWAY DECK (Z={fmt_mm(t.WALKWAY_H)})", color="#505050", **bg)
+    v.lead(420, t.PROC_TRAY_RIM, px(735), py(330), f"PROCESSING TRAY (304 SS, {fmt_mm(t.PROC_TRAY_RIM)} RIM)", color="#3A6A8A", **bg)
     top = py(t.C_HGT)
     for xx, q in ((t.PH_X, "PH"), (t.EP_X, "EP / BAT"), (t.TAP_X, "TAP"), (t.EVAP_DUCT_X, "DUCT")):
         v.line([xx, xx], [t.C_HGT, t.C_HGT + 40], color="#8A8A8A", lw=0.6, clip=False)
@@ -428,7 +428,7 @@ def wall_elevation():
     w.text(3900, 430, f"walkway outer edge, Yd={fmt_mm(std)} ({fmt_mm(t.WALKWAY_W)} deck + {fmt_mm(t.WALKWAY_GRATE_WALL_GAP)} wall gap)", fs=6)
     w.text(2442, 470, "optical cone", fs=6, color="#80600A")
     w.text(900, 260, f"NEAR WALKWAY\n({fmt_mm(t.WALKWAY_W)})", fs=6, color=C_DIM, bg=True)
-    w.lead(4550, t.PROC_TRAY_YD_NEAR, px(4760), qy(200), f"tray near rim (Yd={fmt_mm(t.PROC_TRAY_YD_NEAR)})", ha="right", color="#3A6A8A", bbox=S.td.LBL_BG)
+    w.lead(4550, t.PROC_TRAY_YD_NEAR, px(4760), qy(200), f"tray near rim\n(Yd={fmt_mm(t.PROC_TRAY_YD_NEAR)})", ha="right", color="#3A6A8A", bbox=S.td.LBL_BG)
     w.text(1480, 160, f"CHEMISTRY SHELF\nZ={fmt_mm(t.SHELF_H)}", fs=6, bold=True, bg=True)
     w.lead(1905, 225, px(2190), qy(370), f"BATTERY BANK Z={fmt_num(t.BA_H_LO)}–{fmt_mm(STACK_TOP)};\nELECTRICAL PANEL gear Z={fmt_num(t.EP_H_LO)}–{fmt_mm(t.EP_LIP_TOP_R)}", color=PURPLE)
     w.lead(1470, 252, px(1175), qy(430), "evap cooler, transport position only", ha="left", color=TEAL)

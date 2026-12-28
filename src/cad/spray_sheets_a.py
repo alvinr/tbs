@@ -153,7 +153,7 @@ def sheet2():
     b.lead(GY + 10, bt - 1, R, y + 116, BEAM)
     b.lead(GY + D.PY + 6, D.PZ + UP + 10, R, y + 92, "3/4\" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)")
     b.lead(jy + 3, jz + 2, R, y + 70, f"HALF-CIRCLE JET ×{t.SPRAY_BAR_N_NOZZLES}\n(SCREWED INTO THE PIPE)", color=GREEN)
-    b.lead(jy + 1, FM + 9, R + 6, y + 34, "SPRAY FAN\n(ON EDGE)", color=WATER)
+    b.lead(jy + 1, FM + 30, R + 6, y + 46, "SPRAY FAN\n(ON EDGE)", color=WATER)
     e = P.move((CX, GY, ball), D.U, 62)
     arrow(b, GY - 42, ball + 40, GY + 12, ball + 60, color=WARN, style="<->", rad=-0.35)
     b.text(GY + 34, ball + 62, "MULTI-AXIS\nARTICULATION", color=WARN, bg=True)

@@ -63,9 +63,9 @@ def e5():
     v.lead(c.toe - 3, c.zb + 9, 412, 280, "LIPS — ¼in sq 6061 bar at each flange toe (F2 Detail L);\nthe guides run between them and the web", color=GREEN)
     v.lead(c.pout - 1, c.zc + t.SKATE_LOAD_Z, 412, 312, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)")
     v.lead(c.cx - 7, c.zc + t.SKATE_LOAD_Z - 11, 318, 292, f"Ø1¼in (31.8mm) LOAD roller\non Ø10 axle — wide face,\n{fmt_mm(t.SKATE_WEB_CLR)} to web, {fmt_mm(t.SKATE_LIP_CLR)} to lip", ha="right")
-    v.lead(c.cx - 12, c.zb + 12, 318, 274, "GUIDE ROLLERS 6001-2RS ×2\n(dashed: at the skate center,\nbetween the roller pairs) —\nbottom on the web, top on the\ntop lip: they carry the roll\ncouple (F3 Detail G)", ha="right", color=GUIDE)
+    v.lead(c.cx - 12, c.zb + 9, 318, 274, "GUIDE ROLLERS 6001-2RS ×2\n(dashed: at the skate center,\nbetween the roller pairs) —\nbottom on the web, top on the\ntop lip: they carry the roll\ncouple (F3 Detail G)", ha="right", color=GUIDE)
     v.ax.annotate("", xy=(c.cx, c.zb + 7), xytext=(c.cx, c.zc + 1), arrowprops=dict(arrowstyle="-|>", color="#C0202A", lw=1.4), zorder=40)
-    v.text(c.cx, c.zc + 3, "WEIGHT", bg=True, fs=5.4)
+    v.lead(c.cx, c.zc - 2, 318, 322, "WEIGHT", ha="right", color="#C0202A")
     brake_side(s, c)
     return section_bb(s, c, k)
 
@@ -150,7 +150,7 @@ def pivot(s):
     v.lead(c.jx + 5, c.hy1 + 10, 254, 204, "shank ½-20 through a Ø13 hole;\na jam nut each side")
     v.lead(c.jx + 20, c.hy0 + 4, 254, 188, "hanger (X carriage)")
     v.lead(c.jx + w / 2 + 6, c.jy + 1, 254, 176, "BOLT = TILT axis\n(turns freely)", color=GREEN)
-    v.lead(c.jx + w / 2 - 2, y0 + 12, 254, 156, "clevis U: 36mm ring of\n2×2×0.180in 304 tube, one wall\ncut off (89825K87) — Sheet F12;\non the corner gusset → turns\nWITH the frame")
+    v.lead(c.jx + w / 2 - 2, y0 + 12, 264, 156, "clevis U: 36mm ring of\n2×2×0.180in 304 tube, one wall\ncut off (89825K87) — Sheet F12;\non the corner gusset → turns\nWITH the frame")
     v.lead(c.jx + t.FP_CLEVIS_SCREW_X, c.ty - 3, 254, 114, "2× M6×25 flat-head from the\nimage side (flush) + nyloc", color=GOLD)
     a = t.MAX_SWING_DEG
     plan_of(s, "BL", 300, 92, 46, 50, 1 / 2.4, swing=a)
@@ -199,14 +199,18 @@ def e6():
         v.dv(x + 176, *c.pz, fmt_stock(t.XSLIDE_BAR_W), ref=c.pend, right=True)
         if not top:
             v.dv(x + 188, t.WALKWAY_H, fz, f"{fz - t.WALKWAY_H}mm", ref=c.fcx + 370, right=True)
-        rows = [(f"purple X (swing) way {t.XSLIDE_X_BAR_LEN}mm — outside the film edge", PURPLE, (c.fcx + (190 if top else 300), sum(c.pz) / 2)),
+        rows = [(f"purple X (swing) way {t.XSLIDE_X_BAR_LEN}mm — outside the film edge", PURPLE, (c.fcx + (260 if top else 300), sum(c.pz) / 2)),
                 (f"CORNER BRACKET — 304 ¼in L-plate (F7), J5 4× M6;\nthe clevis U sits {abs(c.jx - c.fcx):.0f}mm in from the corner", "#1A1A1A", (c.fcx + 120, fz + c.sz * 90)),
                 ("X carriage + 304 hanger → rod end (Section B)", "#1A1A1A", (c.jx + 12, sum(c.pz) / 2)),
                 ("Z carriage —\nrides the green way", RED, (c.zin - 5, sum(c.zcz) / 2 + c.sz * 12)),
                 ("carriage plate (on the skate)", RED, (c.pout - 2, fz + c.sz * 55)),
                 (f"green Z (tilt) way {t.XSLIDE_Z_BAR_LEN}mm — edge-on, outboard of the frame", GREEN, (c.go, fz + c.sz * 330)),
                 ("film frame (2x2 6061) + ACM — turns with the plane", "#1A1A1A", (c.fcx + 25, fz + c.sz * 432))]
+        if top:
+            v.lead(c.pout - 2, fz + c.sz * 55, xx(c.pout) - 5, zz(fz + c.sz * 55), "carriage plate\n(on the skate)", color=RED, ha="right")
         for i, (txt, col, (px, pz)) in enumerate(rows):
+            if top and txt.startswith("carriage plate"):
+                continue
             v.lead(px, pz, xx(c.fcx + 150), zz(fz + c.sz * (180 + 42 * i)), txt, color=col, relpos=(0, 0.5), bbox=dict(fc="none", ec="none", pad=1))
     rod(s)
     s.notes(*N.e6())
@@ -241,6 +245,6 @@ def rod(s):
     v.lead(end - 8, c.jz - 2, 506, 284, "½-20 shank through a Ø13 hole\nin the hanger; a jam nut each\nside (Loctite 243)", **a)
     v.lead(c.jy + 6, c.jz - 16, 506, 264, f"ROD END 6960T25 (+ boot) — the\n½in bolt (along X, into the page)\nis the TILT axis; the ball tips\n±{t.FP_ROD_END_SWIVEL / 2:g}° for swing", **a)
     v.lead(c.ty + D.T + 5, c.jz - 14, 506, 242, "CLEVIS U (2×2 304 tube ring, F12)\non the bracket; 2× M6×25 flat-head\nfrom the image side + nyloc", color=GOLD, **a)
-    v.lead(c.ty + 3, c.jz - 120, 506, 188, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", **a)
-    v.lead(c.ty - 1, D.j5(c)[3][1], 506, 212, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame\nmember); tip in a blind relief in\nthe ACM (Sheet F8 D)", color=GOLD, **a)
+    v.lead(c.ty + 3, c.jz - 120, 395, 78, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", fs=6.2)
+    v.lead(c.ty - 1, D.j5(c)[3][1], 433, 89, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame\nmember); tip in a blind relief in\nthe ACM (Sheet F8 D)", color=GOLD, **a)
     return v

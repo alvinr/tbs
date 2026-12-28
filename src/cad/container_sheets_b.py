@@ -175,7 +175,7 @@ def floor_plan():
     v.ax.annotate("", arc[-1], arc[-3], arrowprops=dict(arrowstyle="-|>", color="#1763C8", lw=1.4), zorder=14)
     M.chip(v, t.DRUM_CX, t.DRUM_CY, f"HINGED PANEL\n+ REVOLVING\nDRUM INLET\nfootprint {fmt_dia(t.DRUM_D)}", "#5A5A66", fs=6.4)
     v.text(t.DRUM_CX, 1750, "CARGO DOOR END", fs=6.6, bold=True)
-    v.text(6020, 1181, "SEALED END", fs=6.6, bold=True, rotation=-90)
+    v.text(6020, 1750, "SEALED END", fs=6.6, bold=True, rotation=-90)
     dn, up = y - 5, y + 219
     row = y - 30
     v.lead(1245, -110, 128, row + 14, f"EVAP DUCT {fmt_dia(t.EVAP_DUCT_D)}\n(EXT. COOLER)")
@@ -193,7 +193,7 @@ def floor_plan():
     v.lead(t.PIVOT_X, t.PIVOT_YD, 14, up - 26, f"PIVOT Ø{t.PIVOT_POST_OD:.0f}\nSWING {t.SWING_LOCK_DEG}°")
     v.lead(430, 1960, 176, up, f"LEFT WALKWAY — LIFT-OUT GRATE\nX={t.PROC_TRAY_X_L}–{fmt_mm(t.PROC_TRAY_X_L + t.WALKWAY_W)}\nLift the grate for transport (panel+drum swing {t.SWING_LOCK_DEG}°);\nthe floor-leg brackets stay")
     v.lead(2900, 2233, 276, up, f"IMAGE PLANE / FILM FABRIC  ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)} frame;\nmuslin cut {fmt_num(t.FP_IMAGE_W)}×{fmt_num(t.FP_IMAGE_H)})  Y={fmt_mm(t.FP_Y)}", color="#205080")
-    v.lead(t.RAIL_X_R, 1900, 404, up, f"FILM PLANE RAILS (X={t.RAIL_X_L}–{fmt_mm(t.RAIL_X_R)})", color=RAILC)
+    v.lead(t.RAIL_X_R, 1900, 384, up, f"FILM PLANE RAILS (X={t.RAIL_X_L}–{fmt_mm(t.RAIL_X_R)})", color=RAILC)
     v.dh(t.RAIL_X_L, t.RAIL_X_R, y - 26, f"{fmt_mm(t.RAIL_SPAN)}  FILM PLANE RAIL SPAN = OPTICAL ZONE", ref=20, color=t.C_CL)
     v.dh(0, t.ZONE_L_END, y - 26, f"{fmt_mm(t.ZONE_L_END)}\nLEFT ZONE", ref=0, color=LEFT, above=False)
     v.dh(t.ZONE_R_START, L, y - 26, f"{fmt_mm(L - t.ZONE_R_START)} RIGHT ZONE", ref=20, color=RIGHT)

@@ -568,10 +568,10 @@ def sheet7():
         if j.name == "Surround rivet" and abs(j.at[2] - z) < 1 and j.at[1] < CY:
             symbol(b, j, (j.at[1], j.at[0]), (j.d[1], j.d[0]))
     b.lead(yl + 40, -2, X - 8, y + 150, "HDPE surround lap\n⅛in skin/wall", ha="right", color=STEELY)
-    b.lead(yl + 8, -5, 500, y + 146, f"1/8\" 18-8 SS blind rivet\nMcMaster 97525A425\ndrill Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}")
+    b.lead(yl + 8, -5, 500, y + 172, f"1/8\" 18-8 SS blind rivet\nMcMaster 97525A425\ndrill Ø{t.LT_RIVET_HOLE} @ {fmt_mm(t.LT_RIVET_PITCH)}")
     b.lead(yl + R - 1.5, 24, X - 8, y + 196, "drum-CAGE post 2×2×0.120in SHS\n(welded into the panel frame)", ha="right")
     b.lead(yl - 1.5, 25, 500, y + 214, "center-zone jamb, welded to the\ncage post (Sheet 8 W5)")
-    b.lead(yl - 1.6, -8, 500, y + 172, "bay side wall stops at the panel\nplane against the jamb", color=STEELY)
+    b.lead(yl - 1.6, -8, 500, y + 144, "bay side wall stops at the panel\nplane against the jamb", color=STEELY)
     w = s.view(X, y + 8, 122, 104, k, yl + 52, x0 - 4, look="deck")
     z = t.LT_CAGE_BOT + 30
     w.cut(z, ["cg-post", "by-near", "by-angle-near"], pull=1)

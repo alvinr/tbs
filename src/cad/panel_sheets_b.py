@@ -156,7 +156,7 @@ def sheet10():
     lead(PX + 47, t.PIVOT_BUSH_Z[1] + 50, 326, "iglide J flange bushing (×2, one at\neach hub end)\nJFM-9095-100 — Ø95 OD × 100mm,\npressed into the hub;\nradial + overturning couple")
     lead(PX + 42, 1560, 276, "FIXED Ø89 POST — 3½in OD ×\n0.250in WALL TUBE —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)")
     lead(PX + 55, 800, 200, "MOVING HUB TUBE (Ø112, machined)\nswings with the frame")
-    lead(PX + 58, t.PIVOT_HUB_Z[0] - 11, 131, "51118 THRUST BEARING (Ø90×120×22mm)\ncarries ~330 kg vertical\n— single-direction")
+    lead(PX + 58, t.PIVOT_HUB_Z[0] - 11, 131, "51118 THRUST BEARING (Ø90×120×22mm)\ncarries ~330 kg vertical\n— single-direction", relpos=(1, 0.5))
     lead(PX + 74, t.PIVOT_COLLAR_Z0 + 10, 115, f"THRUST COLLAR Ø150 × 25mm steel,\nØ3½in (88.9mm) bore — fixed on the post\nat Z{t.PIVOT_COLLAR_Z0}; the 51118 rests on it")
     lead(PX + 84, t.FLOOR_PLATE_T + 10, 98, "FLOOR MOUNT PLATE 170×140mm × ¾in (19.1mm)\n— 4× M12×45 Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)")
     lead(t.PROC_TRAY_X_L - 4, 4, 80, f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_stock(t.FLOOR_PLATE_T)})\nshared with the walkway legs —\nself-tapped to the cross-members")
@@ -219,7 +219,7 @@ def sheet11():
     v.dh(yc, a, pu(z0 + 40), f"{r1(yc - a)} (fan CL)", lbl_bg=True)
     pl = lambda yd: 140 + (c + 10 - yd) * k
     v.dv(pl(yc + lw - 24), zc - lh, zc + lh, fmt_mm(2 * lh), right=True, lbl_bg=True)
-    v.dv(290, zc - t.LOUVRE_STUD_PZ / 2, zc + t.LOUVRE_STUD_PZ / 2, f"{fmt_mm(t.LOUVRE_STUD_PZ)} (pockets, mid pair on CL)", ref=yc - t.LOUVRE_STUD_PX / 2, right=True)
+    v.dv(290, zc - t.LOUVRE_STUD_PZ / 2, zc + t.LOUVRE_STUD_PZ / 2, f"{fmt_mm(t.LOUVRE_STUD_PZ)} (pockets, mid pair on CL)", ref=yc - t.LOUVRE_STUD_PX / 2, right=True, shift=-7)
     v.dv(300, zc - t.FAN_B_ADAPT_SCR_Z, zc + t.FAN_B_ADAPT_SCR_Z, f"{2 * t.FAN_B_ADAPT_SCR_Z}mm (pilots)", ref=yc - t.FAN_B_ADAPT_SCR_Y, right=True)
     v.dv(310, z0, zc, f"{fmt_mm(zc - z0)} to fan CL", ref=a, right=True)
     v.dv(132, zc - D.DUCT_TEE / 2, zc + D.DUCT_TEE / 2, f"{fmt_mm(D.DUCT_TEE)} (tee-nuts,\non CL)", ref=yc, right=False)
@@ -273,8 +273,8 @@ def sheet12():
     L, G = 66, 264
     v.lead(3, 212, L, 348, "LEAF FREE-EDGE STILE\n(2×2×0.120in RHS)", ha="right")
     v.lead(xf - t.HP_LATCH_CAM_D - 4, 125, L, 262, f"CAM ({fmt_mm(t.HP_LATCH_CAM_REACH)} reach) —\ndraws the leaf\nOUTWARD onto its stop", ha="right", color="#5A3A8A")
-    v.lead(2, 100, L, 200, "FIXED LEFT BOX\n(4mm welded plate)", ha="right")
-    v.lead(21.5, 112, L, 172, "STRIKE DOUBLER 4mm under the\ninterior flange — the cam\nbears on it", ha="right")
+    v.lead(2, 100, L, 172, "FIXED LEFT BOX\n(4mm welded plate)", ha="right")
+    v.lead(21.5, 112, L, 200, "STRIKE DOUBLER 4mm under the\ninterior flange — the cam\nbears on it", ha="right")
     v.lead(xf - 3, 222, G, 374, "STAND-OFF BAR + 6mm BRIDGE TAB\n(steel, welded to the stile; swings with the leaf)")
     v.lead(xf + 58, Y + 6, G, 300, "LIFT-AND-TURN HANDLE\n(interior face — egress)")
     v.lead(32, Y - 8.6, G, 180, "18 × 52mm VERTICAL SLOT (ply + flange +\ndoubler): released, the cam turns UP into\nit and the leaf swings clear")

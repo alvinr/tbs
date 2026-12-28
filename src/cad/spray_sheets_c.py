@@ -296,7 +296,7 @@ def sheet4():
     b.dh(T.W0, T.W1, y + 44, "180mm WELL", ref=gz)
     b.lead(T.WX - 60, 4, x + 20, y + 34, "WELL, 6.4mm deep below the gutter floor", color=WATER)
     b.dv(x + 176, gz, e, f"{fmt_mm(OFF)}", right=True, shift=9)
-    b.lead(T.WX + 60, T.floor(T.WX + 60, T.YG), x + 170, y + 34, "floor edge, beyond", color=FLOOR)
+    b.lead(T.WX + 95, T.floor(T.WX + 95, T.YG), x + 196, y + 34, "floor edge, beyond", color=FLOOR)
     x, y = 90, 66
     v, lap, edge, d = join(s, x, y, 2, 0, "HOW THE GUTTER'S WATER CROSSES THE JOIN, TRUE SCALE (2:1): seam 1, along the gutter's middle; seam 2 mirrors it")
     g = lambda q: T.gutter(q, 0)

@@ -229,8 +229,8 @@ def draw_block_details(s, P):
             v.lead(x - 16, 30, X(x - 34), Y(40), "block, 18mm layers\nglued to depth\nand to the board", ha="right", relpos=(1, 0.5), color=PLY_INK, **e)
         else:
             v.dv(X(x - 26), 0, t.CLIP_STUD_SEAT, fmt_mm(t.CLIP_STUD_SEAT), ref=x - 8, right=False)
-            v.lead(x + 5, t.CLIP_STUD_SEAT + 3, X(x - 34), Y(32), f"M5 flange nut in a\nØ{t.CLIP_STUD_POCKET_D} pocket", ha="right", relpos=(1, 0.5), **e)
-            v.lead(x - 1, 2, X(x - 34), Y(-13), f"M5 × {t.CD_STUD_M5_L} weld stud\non an inner flat", ha="right", relpos=(1, 0.5), **e)
+            v.lead(x + 5, t.CLIP_STUD_SEAT + 3, X(x + 12), Y(-12), f"M5 flange nut in a\nØ{t.CLIP_STUD_POCKET_D} pocket", relpos=(0, 0.5), **e)
+            v.lead(x - 1, 2, X(x - 34), Y(-18), f"M5 × {t.CD_STUD_M5_L} weld stud\non an inner flat", ha="right", relpos=(1, 0.5), **e)
             v.lead(x - 14, 44, X(x - 34), Y(56), "upper layers glued\non over the nut", ha="right", relpos=(1, 0.5), color=PLY_INK, **e)
 
 

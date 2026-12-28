@@ -253,7 +253,7 @@ def sheet3():
     seat = D.BASE + thick(D.SPLIT)
     tip = seat - t.FLOOR_BOLT_L
     v.dv(434, tip, seat, fmt_mm(t.FLOOR_BOLT_L), ref=bx - 6)
-    v.dv(502, -t.FLOOR_RELIEF_DEPTH, 0, fmt_mm(t.FLOOR_RELIEF_DEPTH), ref=bx + 7, right=True, lbl_bg=True)
+    v.dv(474, -t.FLOOR_RELIEF_DEPTH, 0, fmt_mm(t.FLOOR_RELIEF_DEPTH), ref=bx - 7, right=False, shift=-4, lbl_bg=True)
     v.dh(bx - t.FLOOR_RELIEF_D / 2, bx + t.FLOOR_RELIEF_D / 2, 258, fmt_dia(t.FLOOR_RELIEF_D), ref=-t.FLOOR_RELIEF_DEPTH, above=False)
     v.lead(bx + 9, D.BASE + 1.5, 520, 362, "split washer")
     v.lead(bx + 22, D.PT + 8, 532, 340, f"FOOT PLATE\n{fmt_stock(D.FT)}\n(PLATE 1)")

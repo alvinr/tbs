@@ -320,7 +320,7 @@ def sheet11():
     b.lead(T.YN + 1, 60, x + 20, y + 72, "NEAR RIM, top Z70 · 16 ga (0.060in) 316/304 SS, 1.5mm")
     b.lead(T.YN + 60, fo + 1.4, x + 20, y + 56, f"WHEEL BRIDGE (loose, ×2) — 16 ga 316/304 formed, 60mm\nwide (X) on the wheel track; ONE leg against the near rim:\n{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} clear under the top (= the offset), {fmt_mm(t.PROC_TRAY_GUTTER_OFFSET + T.TS)} overall;\nfeather the floor-side lead edge")
     s.text(x + 144, y + 70, "Ø32 WHEEL climbs\nonly the 1.5mm sheet", ha="center", fs=6)
-    b.lead(T.YN + 25, 6, x + 10, y - 20, "TAPERED HDPE GUTTER SHIM (1:400 in X), ½in on ⅛in here")
+    b.lead(T.YN + 12, 6, x + 10, y - 20, "TAPERED HDPE GUTTER SHIM (1:400 in X), ½in on ⅛in here")
     b.lead(T.YN + 85, go, x + 84, y - 26, "gutter water flows UNDER the bridge\n(into the page → pickup)", color=WATER)
 
     x, y = 72, 92

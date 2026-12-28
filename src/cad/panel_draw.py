@@ -39,9 +39,6 @@ class Sheet(S.Sheet):
         P, J = built(drum)
         super().__init__(n, subtitle, f"{scale_note} · ALL DIMS IN mm", [*P, *extra[0]], [*J, *extra[1]], **k)
 
-    def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True, look="far"):
-        return View(self, x, y, w, h, scale, x0, z0, title, hatch, look)
-
 
 class View(S.View):
     def face(self, p, loops, **k):
@@ -92,6 +89,9 @@ class View(S.View):
                     for q in loops:
                         q = [swung(*a, turn) for a in q] if turn else q
                         self.poly(q, fc="none", ec=color, lw=lw, ls=ls, zorder=zorder)
+
+
+Sheet.VIEW = View
 
 
 def swung(x, y, deg):

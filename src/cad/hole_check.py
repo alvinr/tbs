@@ -33,10 +33,8 @@ FAB = {
     "spray": ["bar-sheet10.", "bar-sheet11.", "bar-sheet12.", "bar-sheet13.", "bar-sheet14."], "ibc": ["frame-sheet4.", "frame-sheet5.", "frame-sheet8.", "plate-schedule"],
     "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12."], "vent": ["sheet3.", "sheet4.", "sheet5."],
 }
-SECTIONS = {                                              # fab sheets that keep their colors: cross sections and assembly elevations
-    "hingepanel-sheet12.png", "support-detail-sheet1.png", "support-detail-sheet2.png",
-}
 ELSEWHERE = [                                             # (start of the PNG name, part key, diameter or None): holes a note or another view locates
+    ("lighttrap-sheet2", r"^flat [12]$", 18),              # "both panels are drilled alike": the ring rivets on one, the mullion rivets on the other
     ("film-plane-f2", r"-rl-rail$|-rl-stub$", 3.4),       # match-drilled from the stop; the text under Detail S gives where they come
     ("film-plane-f2", r"-rl-(rail|stub)$", 9.0), ("film-plane-f2", r"-rl-stub$", 6.6),          # "on its centerline"
     ("film-plane-f2", r"-rl-removable$", 5.0),            # the thumb screw's tap: "on its centerline"

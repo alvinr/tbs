@@ -21,9 +21,6 @@ class Sheet(S.Sheet):
                 (10, "A"): "inside the detail circle", (10, "B"): "inside the detail circle", (10, "SKF 6215"): "the white ball",
                 (10, "RUNNING GAP"): "it names the gap"}
 
-    def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True):
-        return View(self, x, y, w, h, scale, x0, z0, title, hatch)
-
 
 class View(S.View):
     def brush(self, p, loops, u):
@@ -121,3 +118,6 @@ class View(S.View):
             self.circle(g * (r0 + r1) / 2, m, 8, fill=True, fc="white", zorder=7)
             for z in (z0 + 1.2, z1 - 1.2):
                 self.line([g * (r0 + w), g * (r1 - w)], [z, z], color="#1A1A1A", lw=1.6, zorder=6)
+
+
+Sheet.VIEW = View

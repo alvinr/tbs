@@ -142,7 +142,7 @@ def lock_cut(v, x, z, pin):
 
 def sheet8(parts, js):
     s = Sheet(8, "SUPPORT FRAME — GENERAL ARRANGEMENT (INTEGRATED STEEL CAGE)", "ELEVATION + PLAN 1:6 · DETAIL L 3:2 · CUT SECTIONS 1:1 + 1:3 · ALL DIMS IN mm", parts, js, size=(863.6, 558.8))
-    v = s.view(118, 150, 174, 376, 1 / 6, -522, Z0 - 70, hatch=False)
+    v = s.view(118, 150, 174, 376, 1 / 6, -522, Z0 - 70, hatch=False, shop="elevation")
     s.title(205, 546, "ELEVATION — SECTION ON THE AXLE-BEAM LINE (drum axis)")
     for p in parts:                                                              # the posts stand behind the cut
         if p.key.startswith("post") and K.bounds(p.solid)[0][0] < 0:
@@ -164,7 +164,7 @@ def sheet8(parts, js):
     yd = [t.LT_TLOCK_YD[0], t.LT_TLOCK_YD[1]]
     v.lead(t.LT_TLOCK_R, ZB + D.TB + t.LT_TLOCK_KNOB_TOP, 312, 250, f"DRUM LOCK — plunger in the bottom cap at\nR{fmt_mm(t.LT_TLOCK_R)} + receiver block each side on the\nbottom beam (Yd {yd[0]} / {yd[1]}) — DETAIL L", color=RED)
     # plan: cut through the top rails, everything below ghosted where it matters
-    p = s.view(440, 350, 172, 172, 1 / 6, -516, -516, hatch=False)
+    p = s.view(440, 350, 172, 172, 1 / 6, -516, -516, hatch=False, shop="plan")
     s.title(526, 341, "PLAN — LOOKING DOWN (cut through the top rails)")
     zc = Z1 - 10
     p.level(zc, skip=("strip", "shell", "chan", "holder", "brush"), fasteners=False)
@@ -198,13 +198,13 @@ def sheet8(parts, js):
     p.lead(t.LT_AXLE_BEAM_W / 2, 150, 535, 468, f"AXLE BEAM\n{fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T).replace(' (', chr(10) + '(')}\nSHS, carries central\nSKF 6215 at midspan", lbl_bg=True)
     # cut sections of the stock, off the solids
     s.title(760, 502, "FRAME MEMBER (RHS) + BEARING MOUNT PLATE — cut sections:", fs=7.6)
-    q = s.view(712, 430, 54, 54, 1, XA - 1.6, YA - 1.6)
+    q = s.view(712, 430, 54, 54, 1, XA - 1.6, YA - 1.6, shop="frame member")
     q.level(1200, only=("post",), fasteners=False)
     q.dh(XA, XA + RHS, 427, fmt_stock(RHS), above=False)
     q.dv(709, YA, YA + RHS, fmt_stock(RHS))
     s.text(739, 495, f"{fmt_tube(RHS, RHS, t.LT_FRAME_T)} RHS\nposts · rails · axle beams", ha="center", fs=6.4)
     s.text(739, 459, f"wall {t.LT_FRAME_T / 25.4:.3f}in\n({fmt_mm(t.LT_FRAME_T)})", ha="center", fs=6.2, color=C_DIM)
-    q = s.view(774, 430, 82, 6, 1 / 3, -123, B1 - t.LT_BRG_PLATE_T - 1)
+    q = s.view(774, 430, 82, 6, 1 / 3, -123, B1 - t.LT_BRG_PLATE_T - 1, shop="mount plate")
     q.cut(45, only=("plate-top",), fasteners=False)
     q.dh(-t.LT_BRG_PLATE_OD / 2, t.LT_BRG_PLATE_OD / 2, 426, fmt_dia(t.LT_BRG_PLATE_OD), above=False)
     s.text(815, 455, f"{fmt_dia(t.LT_BRG_PLATE_OD)} × {fmt_stock(t.LT_BRG_PLATE_T)} STEEL\nbearing mount plate (×2) (1:3)\nwelded across the beam ·\nring/collar bolt to it", ha="center", fs=6.4)
@@ -335,7 +335,6 @@ def sheet10(parts, js):
 
 def sheet11(parts, js):
     s = Sheet(11, "PULL-HANDLE MOUNT — STILE → CAP PLUG JOINT + HANDLE ARRANGEMENT", "VIEW A 2:1 · VIEW B 1:2 · VIEW C 3:2 · ALL DIMS IN mm", parts, js)
-    s.MONO = True
     S, w, PH = t.LT_HANDLE_STILE_W, t.LT_HANDLE_STILE_T, t.LT_HANDLE_STILE_PLUG_H
     c = D.IR - S / 2
     a = s.view(90, 220, 112, 166, 2, c - 32, H - 75, title="VIEW A — STILE → CAP PLUG JOINT  (section · 2:1)")
@@ -348,7 +347,12 @@ def sheet11(parts, js):
     a.lead(c + 5, H - 1, 222, 376, f"M10×{t.LT_STILE_SCREW_L} COUNTERSUNK SCREW — driven from the cap's\nOUTSIDE face (wrench-accessible), THROUGH the cap into\nthe plug, BLIND-tapped {t.LT_STILE_TAP_DEPTH}mm (solid floor); sealed (DP8010)")
     a.lead(c + 10, H - TT - 40, 222, 300, f"SOLID STEEL PLUG (TAPPED, ~{fmt_num(round(S - 2 * w, 1))}×{fmt_num(round(S - 2 * w, 1))}×{PH}mm) fills the\nopen {fmt_tube(S, S, w)} RHS\nend + carries the cap-bolt thread. Load path:\nhandle → tube → set screws → plug → cap bolt → cap")
     a.lead(D.OR - .5, H - 70, 222, 262, "DRUM SHELL (HDPE) — no fastener pierces it here", color=C_DIM)
-    a.lead(c - S / 2, H - TT - 16, 78, 345, "2× M6 FLAT-TIP\nSET SCREWS thru\nwall → Ø5 spot in\nplug (anti-rotation)", ha="right")
+    a.lead(c - S / 2, H - TT - 16, 72, 345, "2× M6 FLAT-TIP\nSET SCREWS thru\nwall on its CL →\nØ5 spot in plug\n(anti-rotation)", ha="right")
+    top = H - TT
+    for q in sorted({round(j.at[2], 2) for j in js if "stile" in j.through and "plug-top" in (*j.through, j.into) and abs(j.d[2]) < 0.1}, reverse=True):
+        a.dv(86, q, top, r1(top - q), ref=c - S / 2)
+        top = q
+    s.given["stile", 1] = s.given["plug-top", 1] = {0}
     a.lead(c - S / 2, H - 70, 78, 250, f"STILE — 1½ × 1½ ×\n0.120in ({fmt_num(S)} × {fmt_num(S)}\n× {fmt_mm(w)}) steel RHS\n(spans cap → cap,\n{t.LT_HANDLE_STILE_L}mm)", ha="right")
     zc, HL = t.LT_DRUM_HANDLE_Z, t.HP_PULL_HANDLE_L
     lo, hi = K.bounds(s.by["handle"].solid)
@@ -357,6 +361,12 @@ def sheet11(parts, js):
     b.dv(372, lo[2], hi[2], f"{fmt_stock(HL)} HANDLE", ref=hi[0])
     b.dh(lo[0], hi[0], 186, f"{fmt_stock(t.HP_PULL_HANDLE_STANDOFF)} STANDOFF", above=False, ref=(zc - 90, lo[2]), shift=-8)
     b.lead(lo[0] + 6, zc + 60, 462, 330, f"McMaster 1871A65 — Ø{fmt_in(t.HP_PULL_HANDLE_BAR_D)} bent\nrod, flat end tabs; 4× M6 × {fmt_mm(t.HP_PULL_HANDLE_SCREW_L)}\nscrews (2 per tab) into RIVET-NUTS\nin the 0.120in RHS wall")
+    nuts = sorted({round(p[2], 2) for p, r in K.holes(s.by["stile"].solid, 0) if r > 4})
+    for p, q in zip(nuts, nuts[1:]):
+        b.dv(456, p, q, r1(q - p), right=True, ref=c + S / 2)
+    foot = K.bounds(s.by["stile"].solid)[0][2]
+    s.text(460, 190, f"lowest rivet-nut {r1(nuts[0] - foot)}\nfrom the stile's lower end;\nall 4 on its centerline", fs=6.2)
+    s.given["stile", 2] = set(nuts)
     zt = zc + HL / 2 - t.HP_PULL_HANDLE_FOOT_H / 2
     d = s.view(462, 210, 78, 84, 1.5, c - S / 2 - 22, zt - 28, title="VIEW C — TAB + RIVET-NUTS  (3:2)")
     d.cut(0, only=("stile", "handle"))

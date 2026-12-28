@@ -124,7 +124,7 @@ class Sheet:
         self.d, self.said, self.moved, self.breaks = (0, 0), [], [], []
         self.dims, self.bare, self.hatched = [], set(), {}
         self.given = {}                                 # {(part, axis): hole positions a table or an ordinate on the sheet states}
-        self.tinted = set()                             # views of a black and white sheet that keep their colors: whole assemblies
+        self.views = []
         self.gratings = []                              # (outline, axes) of every deck drawn with its bars: a label there cuts a slot in them
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
@@ -145,9 +145,11 @@ class Sheet:
     def joint(self, name):
         return next(j for j in self.js if j.name == name)
 
-    def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True, look="far"):
-        """Window with its lower-left corner at paper (x, y), showing part coordinates from (x0, z0) at that corner."""
-        return View(self, x, y, w, h, scale, x0, z0, title, hatch, look)
+    def view(self, x, y, w, h, scale, x0, z0, title=None, hatch=True, look="far", shop=None):
+        """Window with its lower-left corner at paper (x, y), showing part coordinates from (x0, z0) at that corner. `shop`: the name of a view that is
+        black and white on a colored sheet, because a shop makes the part from it."""
+        self.views.append(self.VIEW(self, x, y, w, h, scale, x0, z0, title, hatch, look, shop))
+        return self.views[-1]
 
     def text(self, x, y, s, fs=7, color=C_OUT, ha="left", va="top", bold=False, **k):
         return self.ax.text(x + self.d[0], y + self.d[1], s, fontsize=fs, color=color, ha=ha, va=va, fontweight="bold" if bold else "normal", zorder=20, **FONT, **k)
@@ -396,9 +398,7 @@ class Sheet:
         """A shop drawing's own marks: colored outlines, lines and words in black, colored faces white; center lines and titles stay blue."""
         colored = lambda c: (q := to_rgba(c))[3] > 0 and max(q[:3]) - min(q[:3]) > 0.05 and not any(np.allclose(q[:3], to_rgb(b), atol=0.01) for b in (C_CL, TITLE))
         center = lambda c: np.allclose(to_rgb(c), to_rgb(C_CL), atol=0.01)
-        for ax in self.fig.axes:
-            if ax in self.tinted or ax is self.block:
-                continue
+        for ax in [self.ax] * self.MONO + [v.ax for v in self.views if v.mono]:
             for q in ax.findobj(lambda q: isinstance(q, (Text, Line2D, Patch))):
                 if not isinstance(q, Patch):
                     if colored(q.get_color()) or isinstance(q, Text) and center(q.get_color()):
@@ -414,8 +414,7 @@ class Sheet:
     def finish(self):
         """Notes under the lowest view, title block under the notes, page closed up to its content; the scales stay true."""
         self.block.set_visible(False)
-        if self.MONO:
-            self._black_and_white()
+        self._black_and_white()
         if self.SHORTEN:
             self.moved = self.needless(fix=True)
             self.unbox()
@@ -513,7 +512,7 @@ class Sheet:
 
     def _pale(self, texts, box, name):
         """White boxes on a part so pale that _under() takes it for paper; a black and white sheet has none."""
-        if self.MONO and not self.tinted:
+        if self.MONO:
             return []
         boxed = [(q, b) for q, b in zip(texts, box) if _boxed(q)]
         for q, _ in boxed:
@@ -573,7 +572,7 @@ class Sheet:
         n, near = g.shape[0], max(1, int(TIP_REACH * MM * self.fig.dpi))
         for who, (x, y) in tips:
             c = g[max(0, int(n - y) - near):max(0, int(n - y) + near + 1), max(0, int(x) - near):max(0, int(x) + near + 1)]
-            if (not c.size or c.min() > 250) and not (self.MONO and self._on_a_part(x, y)) and not any(k == self.n and who.startswith(w) for k, w in self.TIP_KEEP):
+            if (not c.size or c.min() > 250) and not (any(v.mono for v in self.views) and self._on_a_part(x, y)) and not any(k == self.n and who.startswith(w) for k, w in self.TIP_KEEP):
                 ink.append(f"leader points at nothing: {who}")
         for q in blocks:
             q.set_visible(True)
@@ -598,7 +597,8 @@ class Sheet:
 
 
 class View:
-    def __init__(self, s, x, y, w, h, scale, x0, z0, title, hatch, look="far"):
+    def __init__(self, s, x, y, w, h, scale, x0, z0, title, hatch, look="far", shop=None):
+        self.shop = shop
         self.s, self.x, self.y, self.w, self.h, self.k, self.x0, self.z0, self.hatch = s, x, y, w, h, scale, x0, z0, hatch
         self.look = LOOK[look]
         self.sx, self.sz = self.look[1], self.look[3]                    # +1, or -1 where the axis runs right to left or downward
@@ -613,6 +613,10 @@ class View:
         if title:
             s.title(x + w / 2, y + h + 3, title)
 
+    @property
+    def mono(self):
+        return bool(self.s.MONO or self.shop)
+
     # paper mm → this view's part coordinates
     def X(self, px):
         return self.x0 + self.sx * (px - self.x) / self.k
@@ -626,7 +630,7 @@ class View:
         return patch
 
     def poly(self, pts, fc="white", ec=C_OUT, lw=0.8, zorder=4, **k):
-        fc = "white" if self.s.MONO and fc not in ("none", C_OUT) else fc
+        fc = fc if not self.mono or fc in ("none", C_OUT) else C_OUT if fc == WELD else "white"
         return self.add(Polygon(pts, closed=True, fc=fc, ec=ec, lw=lw, zorder=zorder, **k))
 
     def rect(self, x, z, w, h, **k):
@@ -634,7 +638,7 @@ class View:
 
     def circle(self, x, z, r, **k):
         k = {"fill": False, "ec": C_OUT, "lw": 0.8, "zorder": 6} | k
-        return self.add(Circle((x, z), r, **k | ({"fc": "white"} if self.s.MONO and k["fill"] and k.get("fc") != C_OUT else {})))
+        return self.add(Circle((x, z), r, **k | ({"fc": "white"} if self.mono and k["fill"] and k.get("fc") != C_OUT else {})))
 
     def line(self, xs, zs, clip=True, **k):
         q, = self.ax.plot(xs, zs, **{"color": C_OUT, "lw": 0.7, "zorder": 7} | k)
@@ -649,7 +653,7 @@ class View:
         weld = p.make == "weld"
         hatched = (self.hatch if hatch is None else hatch) and not p.plain
         h = HATCH.get(p.mat) if hatched and not weld else None
-        mono = self.s.MONO
+        mono = self.mono
         if mono and hatched:
             h = "xxxxxxxx" if weld else self._own_hatch(p)
         self.add(PathPatch(path_of(loops), fc="white" if mono else color or p.color, ec=WELD if weld and not mono else C_OUT, lw=lw, hatch=h, zorder=zorder))
@@ -769,10 +773,10 @@ class View:
         if len(through) < len(keep) and through:
             inner, more = shot(through)
             img, segs = np.where(inner[..., 3:] > 0, 0.72 * inner + 0.28 * img, img), [*segs, *more]
-        if mono or self.s.MONO:
+        if mono or self.mono:
             weld = (np.abs(img[..., :3] / np.maximum(img[..., :3].max(axis=2, keepdims=True), 1e-9) - np.array(to_rgb(WELD)) / max(to_rgb(WELD))) < 0.02).all(axis=2) & (img[..., 3] > 0)
             img[..., :3] = 1
-            if self.s.MONO:                              # a weld: close black strokes
+            if self.mono:                                # a weld: close black strokes
                 r, q = np.indices(weld.shape)
                 img[weld & ((r + q) % 9 < 2), :3] = 0.1
         elif faint:
@@ -876,6 +880,9 @@ class View:
 # ── hidden-line removal ──
 _MESH = {}
 FINENESS = [0.05, 0.09]                                    # mesh deviation in mm and radians; a sheet of thousands of small parts sets it coarser
+
+
+Sheet.VIEW = View
 
 
 def _tri(body):
@@ -1101,7 +1108,7 @@ def symbol(v, j, at, d, z=8, bare=False):
         h, cone = c["head_d"] / 2, c["head_d"] / 2 - r
         body(cone)
         poly([(0, -h), (cone, -r), (cone, r), (0, h)], SCREW, zo=z + 1)
-        line(cone, -r, cone, r, lw=1.2, color="white" if v.s.MONO else SCREW, zo=z + 1.1)
+        line(cone, -r, cone, r, lw=1.2, color="white" if v.mono else SCREW, zo=z + 1.1)
         socket, start = 0.55 * c["head_h"], cone
     elif c["kind"] == "hex":
         block(0, tip, r, SCREW, zo=z + 1)

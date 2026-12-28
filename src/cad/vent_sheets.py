@@ -23,7 +23,7 @@ class Sheet(S.Sheet):
 
 def air(v, *pts, color=AIR, lw=1.8, **k):
     """An airflow path through points in part mm, with a head on its last leg."""
-    color = C_OUT if v.s.MONO else color
+    color = C_OUT if v.mono else color
     if len(pts) > 2:
         v.line([p[0] for p in pts[:-1]], [p[1] for p in pts[:-1]], color=color, lw=lw, zorder=25, clip=False)
     v.ax.annotate("", xy=pts[-1], xytext=pts[-2], zorder=25, annotation_clip=False,

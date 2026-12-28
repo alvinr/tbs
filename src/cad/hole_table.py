@@ -2,6 +2,7 @@
 # © 2026 Alvin Richards
 """hole_table.py — number a part's holes on a view and list where each one is, for boards with too many to dimension one by one."""
 import kernel as K
+from tbs_constants import C_DIM
 from tbs_drawing import fmt_mm
 
 
@@ -18,6 +19,30 @@ def spot(s, v, taken, x, z, r, wide, edge):
             if best is None or score > best[0]:
                 best = (score, q)
     return best[1]
+
+
+def spread(vals, gap):
+    """The values pushed apart to at least `gap`, each group staying centered on its own."""
+    groups = []
+    for q in vals:
+        groups.append([q])
+        while len(groups) > 1:
+            a, b = groups[-2], groups[-1]
+            if sum(b) / len(b) - sum(a) / len(a) >= gap * (len(a) + len(b)) / 2:
+                break
+            groups[-2:] = [a + b]
+    return [sum(g) / len(g) + gap * (i - (len(g) - 1) / 2) for g in groups for i in range(len(g))]
+
+
+def along(s, v, key, xs, datum, base, foot, fs=5.8, gap=3.1):
+    """Distances from `datum` to each x, in one line under the view at page height `base`; `foot(x)` is the lowest point the witness line starts from."""
+    page = lambda q: v.x + (q - v.x0) * v.sx * v.k
+    xs = sorted(xs, key=page)
+    for q, at in zip(xs, spread([page(q) for q in xs], gap)):
+        v.line([q, q], [foot(q), v.Z(base)], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4, clip=False)
+        v.line([q, v.X(at)], [v.Z(base), v.Z(base - 3)], color=C_DIM, lw=0.5, zorder=7, clip=False)
+        s.text(at, base - 3.6, fmt_mm(round(abs(q - datum), 1)), fs=fs, rotation=90, ha="center", va="top", color=C_DIM)
+    s.given.setdefault(key, set()).update(xs)
 
 
 def drilled(s, v, key, tag, first=1, use=None, fs=5, mark=0, place=None):

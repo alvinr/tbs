@@ -1928,6 +1928,9 @@ MSW_BOX_ZC = EP_DISC_Z                               # master pump switch center
 CD_STUD_M5_D, CD_STUD_M5_L = 5, 16                   # P-clip stud: clip tab (~1mm) + M5 serrated flange nut (5mm) + 4mm proud
 CD_NUT_M5_FLANGE_D, CD_NUT_M5_H = 11.8, 5            # M5 serrated flange nut (ISO 4161): flange Ø × height
 assert CD_STUD_M5_L >= 1.5 + CD_NUT_M5_H + 4         # through the trunk base (1.5mm PVC) or a clip tab, nut on, 4mm to spare
+CD_STUD_M5_LONG_L = 40                               # the wall riser's two studs, on the bottom of a hollow of the wall
+RISER_SLEEVE_OD, RISER_SLEEVE_ID = 15.9, 9.5         # the riser's sleeve over each of them, WALL_SLEEVE_L long: 5/8 × 3/8in acetal tube
+assert CD_STUD_M5_LONG_L >= WALL_SLEEVE_L + 1.5 + CD_NUT_M5_H + 4 and RISER_SLEEVE_ID >= 7    # 4mm to spare past the nut · room for the stud's Ø6.5 flange
 # A pipe clip's plywood block on the container's own wall: its first 18mm layer sits on one M5 stud, the nut sunk into it; the
 # other layers are glued on over the nut.
 CLIP_STUD_SEAT, CLIP_STUD_POCKET_D = 10, 16          # ply left under the nut · pocket Ø, for an 8mm socket

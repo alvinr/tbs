@@ -1026,7 +1026,8 @@ def _ceiling_fixing_details(ax, x0, ztop, width, zbot):
                                CONTAINER_WALL_SHEET_T, CEIL_TRUNK_YD0, CEIL_TRUNK_YD1, CEIL_TRUNK_Z0, CEIL_TRUNK_Z1,
                                CEIL_TRUNK_SCREW_Z, CEIL_TRUNK_SCREW_SP, IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H,
                                EP_RISER_D, EP_RISER_Z1, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T,
-                               CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M5_D, CD_STUD_M5_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H,
+                               CD_STUD_M4_D, CD_STUD_M4_L, CD_STUD_M5_D, CD_STUD_M5_L, CD_STUD_M5_LONG_L, CD_NUT_M5_FLANGE_D, CD_NUT_M5_H,
+                               CONTAINER_CORRUGATION_DEPTH, RISER_SLEEVE_OD, WALL_SLEEVE_L,
                                PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_FILTER_RAIL_CLR, BB_OD, PULL_SW_X, C_HGT)
     fs, steel, pvc, ghost = 5.4, "#C8C8CE", "#9AA3AD", (0, (3, 2))
     roof = C_HGT
@@ -1038,8 +1039,8 @@ def _ceiling_fixing_details(ax, x0, ztop, width, zbot):
     zlo, zhi = EP_RISER_Z1 - 40, roof + 30
     axa.set_xlim(ylo, yhi); axa.set_ylim(zlo, zhi)
     rt, wt_, st = CONTAINER_TOP_RAIL_T, CONTAINER_WALL_SHEET_T, CONTAINER_ROOF_SHEET_T
-    axa.add_patch(mpatches.Rectangle((-wt_, zlo), wt_, TOP_RAIL_Z0 - zlo, fc=steel, ec=C_OUT, lw=0.8))           # wall inner flat
-    axa.plot([TOP_RAIL_NEAR_YD0, TOP_RAIL_NEAR_YD0], [zlo, TOP_RAIL_Z0], color=C_DIM, lw=0.6, ls=ghost)          # crest line beyond
+    axa.add_patch(mpatches.Rectangle((-CONTAINER_CORRUGATION_DEPTH, zlo), wt_, TOP_RAIL_Z0 - zlo, fc=steel, ec=C_OUT, lw=0.8))   # the riser stands over a hollow
+    axa.plot([0, 0], [zlo, TOP_RAIL_Z0], color=C_DIM, lw=0.6, ls=ghost)                                          # inner flat, beyond
     axa.add_patch(mpatches.Rectangle((TOP_RAIL_NEAR_YD0, TOP_RAIL_Z0), TOP_RAIL_NEAR_YD1 - TOP_RAIL_NEAR_YD0, roof - TOP_RAIL_Z0,
                                      fc=steel, ec=C_OUT, lw=1.0, hatch="////"))
     axa.add_patch(mpatches.Rectangle((TOP_RAIL_NEAR_YD0 + rt, TOP_RAIL_Z0 + rt), TOP_RAIL_NEAR_YD1 - TOP_RAIL_NEAR_YD0 - 2 * rt,
@@ -1052,6 +1053,10 @@ def _ceiling_fixing_details(ax, x0, ztop, width, zbot):
     axa.add_patch(mpatches.Rectangle((sh, CEIL_TRUNK_SCREW_Z - IBC_BC_SCREW_HEAD_D / 2), IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_HEAD_D,
                                      fc=C_OUT, ec=C_OUT))
     axa.add_patch(mpatches.Rectangle((0, zlo), EP_RISER_D, EP_RISER_Z1 - zlo, fc="#E4E8EC", ec=C_OUT, lw=1.0))   # wall riser top
+    fix = em.riser_fix_zs()[-1]
+    axa.add_patch(mpatches.Rectangle((-WALL_SLEEVE_L, fix - RISER_SLEEVE_OD / 2), WALL_SLEEVE_L, RISER_SLEEVE_OD, fc="#F4F2E8", ec=C_OUT, lw=0.7))
+    axa.add_patch(mpatches.Rectangle((-WALL_SLEEVE_L, fix - CD_STUD_M5_D / 2), CD_STUD_M5_LONG_L, CD_STUD_M5_D, fc=steel, ec=C_OUT, lw=0.8))
+    axa.add_patch(mpatches.Rectangle((1.5, fix - CD_NUT_M5_FLANGE_D / 2), CD_NUT_M5_H, CD_NUT_M5_FLANGE_D, fc=C_OUT, ec=C_OUT))
     for c in ("C1", "F", "B", "D", "A"):
         q = em.riser_top(c, zlo)
         axa.plot([p[1] for p in q], [p[2] for p in q], color=em.CCT[c][0], lw=1.4, solid_joinstyle="round", zorder=4)
@@ -1077,7 +1082,7 @@ def _ceiling_fixing_details(ax, x0, ztop, width, zbot):
                           ((CEIL_TRUNK_YD1, CEIL_TRUNK_Z1 - 6), lz[1],
                            f"40×25 PVC TRUNK, base on the rail face — #12 410 SS drilling screw\nthrough the base into the rail, ~{CEIL_TRUNK_SCREW_SP}mm apart; no saddle straps"),
                           ((EP_RISER_D, EP_RISER_Z1 - 10), lz[4],
-                           f"WALL RISER stops {fmt_mm(TOP_RAIL_Z0 - EP_RISER_Z1)} under the rail; each circuit\nsteps forward under the rail at its own Z into the trunk"),
+                           f"WALL RISER stops {fmt_mm(TOP_RAIL_Z0 - EP_RISER_Z1)} under the rail; each circuit\nsteps forward under the rail at its own Z into the trunk;\nfixed by M5 × {fmt_mm(CD_STUD_M5_LONG_L)} CD studs on the bottom of the hollow,\nthrough {fmt_mm(round(WALL_SLEEVE_L))} acetal sleeves"),
                           ((cy + MSW_BOX_H / 2, roof - MSW_BOX_D / 2), lz[2],
                            f"PULL-SWITCH BOX (X{PULL_SW_X[0]}–{PULL_SW_X[1] + MSW_BOX_H}, beyond) on 2 CD-welded\nM4 studs on a roof flat, washer + nut under each ear"),
                           ((yhi - 4, PWP_FILTER_TOP_Z), lz[3],

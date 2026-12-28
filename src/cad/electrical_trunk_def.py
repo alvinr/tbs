@@ -27,8 +27,11 @@ def build():
         if z <= em.EP_TOP_Z:
             J.append(Joint("Riser trunk screw (EP backboard)", "91070A252", "panel-apron-latch-screws", (em.EP_RISER_X, t.EP_FACE_YD + BASE, z), INTO_WALL, [], BASE, hole=4))
             continue
-        fix = lambda name, y, r, length, reg: out.append(Part(f"riser-{i} {name}", f"Riser trunk {i} {name}", K.rod((em.EP_RISER_X, y, z), (0, 1, 0), r, length), None, reg, ST, make="bought", plain=True))     # noqa: E731, B023
-        fix("CD weld stud M5", 0, t.CD_STUD_M5_D / 2, t.CD_STUD_M5_L, "cd-weld-stud-m5")
+        rod = lambda y, r, length: K.rod((em.EP_RISER_X, y, z), (0, 1, 0), r, length)      # noqa: E731, B023
+        fix = lambda name, y, r, length, reg: out.append(Part(f"riser-{i} {name}", f"Riser trunk {i} {name}", rod(y, r, length), None, reg, ST, make="bought", plain=True))     # noqa: E731, B023
+        fix("CD weld stud M5", -t.WALL_SLEEVE_L, t.CD_STUD_M5_D / 2, t.CD_STUD_M5_LONG_L, "cd-weld-stud-m5-long")
+        out.append(Part(f"riser-{i} sleeve", f"Riser trunk {i} stud sleeve", K.cut(rod(-t.WALL_SLEEVE_L, t.RISER_SLEEVE_OD / 2, t.WALL_SLEEVE_L), rod(-t.WALL_SLEEVE_L - 1, t.RISER_SLEEVE_ID / 2, t.WALL_SLEEVE_L + 2)),
+                        "acetal", "fp-axle-spacer", "#E8E8E0", make="bought", plain=True))
         fix("stud flange nut M5", BASE, t.CD_NUT_M5_FLANGE_D / 2, t.CD_NUT_M5_H, "cd-stud-nut-m5")
     x, y, z = em.BOND_LUG
     J.append(Joint("Bonding lug screw", "90822A580", "ibcf-bc-screws", (x, y + LUG_T, z), INTO_WALL, [], LUG_T))

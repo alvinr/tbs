@@ -202,10 +202,17 @@ def corner(s, x, y, k):
     w = t.CONTAINER_TOP_RAIL_T
     v.rect(t.TOP_RAIL_NEAR_YD0 + w, t.TOP_RAIL_Z0 + w, t.CONTAINER_TOP_RAIL - 2 * w, t.CONTAINER_TOP_RAIL - 2 * w, fc="white", ec=C_OUT, lw=0.7, zorder=6)
     v.rect(t.TOP_RAIL_NEAR_YD0, t.C_HGT, 400, t.CONTAINER_ROOF_SHEET_T, fc="#C8C8CE", ec=C_OUT, lw=0.8, zorder=5)
-    v.rect(-t.CONTAINER_WALL_SHEET_T, z0 - 10, t.CONTAINER_WALL_SHEET_T, t.TOP_RAIL_Z0 - z0 + 10, fc="#C8C8CE", ec=C_OUT, lw=0.8, zorder=5)
-    v.line([-t.CONTAINER_CORRUGATION_DEPTH] * 2, [z0, t.TOP_RAIL_Z0], color=C_DIM, lw=0.6, ls=(0, (3, 2)))
+    v.rect(-t.CONTAINER_CORRUGATION_DEPTH, z0 - 10, t.CONTAINER_WALL_SHEET_T, t.TOP_RAIL_Z0 - z0 + 10, fc="#C8C8CE", ec=C_OUT, lw=0.8, zorder=5)
+    v.line([0] * 2, [z0, t.TOP_RAIL_Z0], color=C_DIM, lw=0.6, ls=(0, (3, 2)))
     for a, b, c, d in ((t.CEIL_TRUNK_YD0, t.CEIL_TRUNK_Z0, t.CEIL_TRUNK_YD1, t.CEIL_TRUNK_Z1), (0, z0 - 10, t.EP_RISER_D, t.EP_RISER_Z1)):
         v.rect(a, b, c - a, d - b, fc="#E4E8EC", ec=C_OUT, lw=0.9, zorder=5)
+    fix, back, sleeve = em.riser_fix_zs()[-1], -t.WALL_SLEEVE_L, t.RISER_SLEEVE_OD / 2
+    for side in (-1, 1):
+        a, b = sorted((side * sleeve, side * t.RISER_SLEEVE_ID / 2))
+        v.rect(back, fix + a, t.WALL_SLEEVE_L, b - a, fc="#F4F2E8", ec=C_OUT, lw=0.7, hatch="////", zorder=6)
+    v.rect(back, fix - t.CD_STUD_M5_D / 2, t.CD_STUD_M5_LONG_L, t.CD_STUD_M5_D, fc="#D7DADF", ec=C_OUT, lw=0.8, zorder=7)
+    v.rect(0, z0 - 10, 1.5, t.EP_RISER_Z1 - z0 + 10, fc="#E4E8EC", ec=C_OUT, lw=0.6, zorder=6)
+    v.rect(1.5, fix - t.CD_NUT_M5_FLANGE_D / 2, t.CD_NUT_M5_H, t.CD_NUT_M5_FLANGE_D, fc="#B8BCC4", ec=C_OUT, lw=0.7, zorder=8)
     head = t.CEIL_TRUNK_YD0 + 1.5
     v.line([head - t.IBC_BC_SCREW_L, head], [t.CEIL_TRUNK_SCREW_Z] * 2, lw=1.8, zorder=7)
     v.rect(head, t.CEIL_TRUNK_SCREW_Z - t.IBC_BC_SCREW_HEAD_D / 2, t.IBC_BC_SCREW_HEAD_H, t.IBC_BC_SCREW_HEAD_D, fc=C_OUT, zorder=7)
@@ -226,6 +233,7 @@ def corner(s, x, y, k):
         (130, t.C_HGT - 25, f"PULL-SWITCH BOX (X{t.PULL_SW_X[0]}–{fmt_mm(t.PULL_SW_X[1] + t.MSW_BOX_H)}, beyond)\non 2 CD-welded M4 studs on a roof flat, washer +\nnut under each ear", C_OUT),
         (t.CEIL_TRUNK_YD1, t.CEIL_TRUNK_Z0 + 5, f"40×25 PVC TRUNK, base on the rail face: #12 410 SS\ndrilling screw through the base into the rail, about\n{fmt_mm(t.CEIL_TRUNK_SCREW_SP)} apart; no saddle straps", C_OUT),
         (front, t.PWP_FILTER_TOP_Z - 8, f"FILTER HEADS (X3300–3976mm): top Z{fmt_mm(t.PWP_FILTER_TOP_Z)},\n{fmt_mm(t.PWP_FILTER_RAIL_CLR)} under the rail", C_OUT),
+        (back + 8, fix - sleeve + 1.5, f"M5 × {fmt_mm(t.CD_STUD_M5_LONG_L)} CD weld stud on the bottom of the hollow,\n{fmt_mm(round(t.WALL_SLEEVE_L))} acetal sleeve under the riser's base (cut to the\nmeasured hollow), M5 flange nut inside", C_OUT),
         (t.EP_RISER_D, t.EP_RISER_Z1 - 12, f"WALL RISER stops {fmt_mm(t.TOP_RAIL_Z0 - t.EP_RISER_Z1)} under the rail; each circuit\nsteps forward under the rail at its own Z into the trunk", C_OUT)], fs=6)
 
 

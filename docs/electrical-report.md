@@ -254,7 +254,7 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 **Fixings — no hole through the wall or roof.** Every hole drilled through the pinhole wall or the roof is a light leak and a water leak, so nothing electrical is screwed through the sheet:
 
 - **Ceiling trunk:** its base screwed to the top side rail's inner face with #12 410 stainless drilling screws at ~500mm centers, through the PVC into the rail's 3mm wall at mid-face; the tip ends in the closed tube's hollow, so no saddle straps are needed. The rail section is assumed (60 × 60 × 3mm) and is measured on arrival.
-- **Cable clips on the wall or roof sheet:** a cushioned (EPDM-lined) zinc P-clip over an M5 × 16 capacitor-discharge (CD) weld stud on an inner flat of the wall corrugation or a roof flat, held by a serrated flange nut (Sheet 3 Detail B). Horizontal wall runs are clipped at every inner flat, 278mm apart, inside the 18in (450mm) conductor support spacing of [ABYC E-11](https://abycinc.org/). The wall riser is fixed through its base the same way above the EP backboard.
+- **Cable clips on the wall or roof sheet:** a cushioned (EPDM-lined) zinc P-clip over an M5 × 16 capacitor-discharge (CD) weld stud on an inner flat of the wall corrugation or a roof flat, held by a serrated flange nut (Sheet 3 Detail B). Horizontal wall runs are clipped at every inner flat, 278mm apart, inside the 18in (450mm) conductor support spacing of [ABYC E-11](https://abycinc.org/). The wall riser above the EP backboard stands over a hollow of the wall, so its two studs are M5 × 40, welded to the bottom of the hollow, each through a 28mm acetal sleeve that carries the trunk's base (Sheet 3 Detail A).
 - **Clips on plywood** (EP backboard, filter-skid ply, corridor panel): the same P-clip on a #14 sheet-metal screw.
 - **EP backboard:** its back lies on the wall's inner flats, held by 8 M6 × 30 CD weld studs with Ø18 washers and nyloc nuts (positions on Sheet 5). The side lips are screwed from the board's back (8 × #8 × 2in each) before it is hung. The MPPT cross-member sits on four 50mm angle clips, the fan converters' cross-member above it on three, and the battery shelf on two angles, all with #14 screws through the steel into the ply. The gear on the board stands 18mm further into the room than the wall face.
 - **Pull-switch boxes:** two CD-welded M4 studs per box, one through each ear, with a washer and nut. The cords are tugged, so the fixing is permanent.
@@ -459,10 +459,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$5,272<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$5,284<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,750<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$5,762<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

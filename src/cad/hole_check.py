@@ -31,7 +31,7 @@ FAB = {
     "drum": ["sheet2.", "sheet3.", "sheet6.", "sheet11."], "panel": ["sheet6.", "sheet11.", "sheet12.", "sheet18.", "sheet19.", "sheet20."],
     "walkway": ["cutsheets", "support-detail", "walkway-sheet9.", "walkway-sheet10.", "grp-cutplan"],
     "spray": ["bar-sheet10.", "bar-sheet11.", "bar-sheet12.", "bar-sheet13.", "bar-sheet14."], "ibc": ["frame-sheet4.", "frame-sheet5.", "frame-sheet8.", "plate-schedule"],
-    "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12.", "sheet13.", "sheet14."], "vent": ["sheet3.", "sheet4.", "sheet5.", "sheet6."],
+    "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12.", "sheet13.", "sheet14."], "vent": ["sheet3.", "sheet4.", "sheet5.", "sheet6.", "sheet7."],
 }
 ELSEWHERE = [                                             # (start of the PNG name, part key, diameter or None): holes a note or another view locates
     ("lighttrap-sheet2", r"^flat [12]$", 18),              # "both panels are drilled alike": the ring rivets on one, the mullion rivets on the other

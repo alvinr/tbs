@@ -187,7 +187,7 @@ def fan_a():
     add("louver", "Louver 5708N17", louver, None, "fan-louvre-grille", GREY, make="bought")
     add("mesh", "Louver mesh filter", mesh, None, "fan-louvre-grille", "#C8CCD0", make="bought", alpha=0.6, plain=True)
     out += nuts(tag, s, lo - D + T)
-    P.bolt_row(J, [s.at(LEG_T, y, z) for y, z in corners(CORNER)], "Bracket screw", "90822A580", "ibcf-bc-screws", s.d(-1), ["a-bracket"], LEG_T, "endwall", wall=t.CONTAINER_END_WALL_SHEET_T, tap=t.CONTAINER_END_WALL_SHEET_T)
+    P.bolt_row(J, [s.at(LEG_T, y, z) for y, z in corners(CORNER)], "Bracket screw", "90822A580", "ibcf-bc-screws", s.d(-1), ["a-bracket"], LEG_T, "endwall", hole=TEK_D, wall=t.CONTAINER_END_WALL_SHEET_T, tap=t.CONTAINER_END_WALL_SHEET_T)
     P.bolt_row(J, [s.at(lo - T, y, z) for y, z in corners(t.FAN_A_BOX_TEK)], "Louver box screw", "90822A580", "ibcf-bc-screws", s.d(1), ["a-box"], T, hole=TEK_D)
     return out, J
 

@@ -39,7 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
-- - **Pointer lines cleared on the signed-off sheets:** 20 sheets redrawn, labels and pointers only; two container pictures follow with their redraw.
+- - **Shop sheet for the fan ducts:** ventilation Sheet 7, flat patterns of both ducts, the baffles, Fan A's bracket and Fan B's flange. The text's "10mm" mouth flange is corrected to the 30mm that is drawn.
+- - **Pointer lines cleared on the signed-off sheets:** 19 sheets redrawn, labels and pointers only; two container pictures follow with their redraw.
 - - **Assembly sections in color on the shop sheets:** 18 sheets, 26 views. A section that shows how parts fit is in color with its hatching; views of one part or one weldment stay black and white. `src/cad/shop_sheets.py` holds the test and names every black and white view.
 - **Two pipe unions with no job left are off the parts list** with their four adapters (decision 139), −$13: every pump and the filters come off at a hose.
 - **Tray strainer comes out without a screw** (decision 140): a snap clip, Spears CLIC-005, in place of the screwed clip beside the suction pipe's top elbow, open side up on a plywood ledge. Water system Sheet 4 Detail D, report §2.3, manual, a build checkpoint, +$4.

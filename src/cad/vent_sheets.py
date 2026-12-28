@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""vent_sheets.py — the ventilation's five sheets, from vent_def.py."""
+"""vent_sheets.py — the ventilation's seven sheets, from vent_def.py."""
+import math
+
 import electrical_trunk_def as TRUNK
 import kernel as K
 import part as P
 import sheet as S
 import tbs_constants as t
 import vent_def as D
+from shop_views import mm
 from tbs_constants import C_CL, C_DIM, C_OUT
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 
@@ -17,7 +20,7 @@ BARE = ("louver", "mesh")
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE = 6, "VENTILATION SYSTEM"
+    SHEETS, TITLE = 7, "VENTILATION SYSTEM"
     DOC = "TBS-LT · Light Trap & Ventilation"
 
 
@@ -475,4 +478,116 @@ def sheet6():
     return s
 
 
-SHEETS = {f"ventilation-sheet{n}.png": f for n, f in enumerate((sheet1, sheet2, sheet3, sheet4, sheet5, sheet6), 1)}
+def panel(s, x, y, k, depth, side, notch, name, sub):
+    """One wall of a duct as a flat pattern: the lip for the wall plate at the left, the mouth flange at the right, across the duct up the page."""
+    lip, fl, half = D.SHEET + t.DUCT_LIP_W, D.OVER, D.DW / 2 + D.SHEET * side
+    a, b, end, ear, h, n = lip, lip + depth, lip + depth + fl, D.FLANGE / 2 if side else half, t.DUCT_LIP_HALF, t.DUCT_LIP_NOTCH
+    v = s.view(x, y, end * k, D.FLANGE * k, k, 0, -D.FLANGE / 2, None)
+    left = [(a, -half), (a, -h), (0, -h), *([(0, -n), (a, -n), (a, n), (0, n)] if notch else []), (0, h), (a, h), (a, half)]
+    v.poly(left + [(b, half), (b, ear), (end, ear), (end, -ear), (b, -ear), (b, -half)], lw=1.1)
+    for q, r in ((a, h), (b, half)):
+        v.line([q, q], [-r, r], color="#555555", lw=0.7, ls=(0, (5, 2.5)))
+    v.cl(-8, 0, end + 8, 0)
+    edge, p = t.DUCT_LIP_HALF, t.DUCT_LIP_SCR_P
+    tip = D.DW / 2 + lip - t.DUCT_LIP_SCR_R
+    for z in (-p, p):
+        v.circle(tip, z, 2.25, lw=0.9)
+    v.dh(0, tip, y - 4, mm(tip), ref=(-edge, -p), above=False, shift=-3, fs=5.6)
+    v.dh(0, a, y + D.FLANGE * k + 3, mm(lip), ref=h, shift=-3, fs=5.6)
+    v.dh(a, b, y + D.FLANGE * k + 3, mm(depth), ref=half, fs=5.6)
+    v.dh(b, end, y + D.FLANGE * k + 3, mm(fl), ref=(half, ear), shift=2, fs=5.6)
+    v.dv(x - 5, -p, p, mm(2 * p), ref=tip, fs=5.6)
+    v.dv(x - 12, -h, h, mm(2 * h), ref=0, fs=5.6)
+    if side:
+        for z in (-D.CORNER, D.CORNER):
+            v.circle(end - fl / 2, z, 2.75, lw=0.9)
+        v.dh(end - fl / 2, end, y - 4, mm(fl / 2), ref=(-D.CORNER, -ear), above=False, shift=3, fs=5.6)
+        v.dv(x + end * k + 5, -D.CORNER, D.CORNER, mm(2 * D.CORNER), ref=end - fl / 2, right=True, fs=5.6)
+        v.dv(x + end * k + 12, -ear, ear, mm(2 * ear), ref=end, right=True, fs=5.6)
+        v.dv(x + (a + b) / 2 * k, -half, half, mm(2 * half), right=True, fs=5.6, shift=12)
+    else:
+        v.dv(x + end * k + 5, -half, half, mm(2 * half), ref=end, right=True, fs=5.6)
+        for i, z0 in ((1, -half), (2, half - D.BAFFLE_W)):
+            u = a + i * depth / 3
+            v.line([u, u], [z0, z0 + D.BAFFLE_W], lw=1.0, ls=(0, (2, 1.5)))
+            v.text(u + 3, z0 + D.BAFFLE_W / 2, f"BAFFLE {i}", fs=5.6, rotation=90, ha="left")
+        v.dh(a, a + depth / 3, y + (D.FLANGE / 2 + half) * k - 5 - 50 * k, mm(depth / 3), fs=5.6)
+        v.dh(a, a + 2 * depth / 3, y + (D.FLANGE / 2 - half) * k + 9 * k, mm(2 * depth / 3), fs=5.6, shift=-9)
+        if notch:
+            v.dv(x + (a + 7) * k, -n, n, mm(2 * n), right=True, fs=5.6, shift=9)
+    s.title(x + end * k / 2, y + D.FLANGE * k + 13, name, fs=7.4)
+    s.text(x + end * k / 2, y + D.FLANGE * k + 9, sub, fs=5.8, ha="center", va="bottom")
+    return v
+
+
+def wall_plate(s, x, y, k, key, look, yc, z, name, sub):
+    """The 260mm square plate behind a duct, with its taps."""
+    half, off, p, c = D.FLANGE / 2, t.DUCT_LIP_SCR_R, t.DUCT_LIP_SCR_P, D.CORNER
+    m = 1 if S.LOOK[look][1] > 0 else -1
+    w = D.FLANGE * k
+    v = s.view(x, y, w, w, k, yc - m * half, z - half, None, look=look)
+    v.see([key], fasteners=False, lw=1.1)
+    for (_, a, b), r in K.holes(s.by[key].solid, 0):
+        v.circle(a, b, r, lw=0.9)
+    v.cl(yc - half - 8, z, yc + half + 8, z)
+    v.cl(yc, z - half - 8, yc, z + half + 8)
+    for q, line in ((p, 3), (off, 9.5)):
+        v.dh(yc - m * q, yc + m * q, y + w + line, mm(2 * q), ref=z + (off if q == p else p), fs=5.6)
+        v.dv(x + w + line + 1, z - q, z + q, mm(2 * q), ref=yc + m * (off if q == p else p), right=True, fs=5.6)
+    v.dh(yc - m * half, yc + m * half, y - 10.5, mm(2 * half), ref=z - half, above=False, fs=5.6)
+    v.dv(x - 11.5, z - half, z + half, mm(2 * half), ref=yc - m * half, fs=5.6)
+    v.dv(x - 5, z - c, z + c, mm(2 * c), ref=yc - m * c if key == "a-bracket" else yc, fs=5.6)
+    if key == "a-bracket":
+        v.dh(yc - m * c, yc + m * c, y - 4, mm(2 * c), ref=z - c, above=False, fs=5.6)
+    s.title(x + w / 2, y + w + 20, name, fs=7.4)
+    s.text(x + w / 2, y + w + 16, sub, fs=5.8, ha="center", va="bottom")
+    return v
+
+
+def sheet7():
+    (pa, ja), (pb, jb) = D.assembly("a"), D.assembly("b")
+    s = Sheet(7, "FAN DUCTS, THEIR BAFFLES AND WALL PLATES", "1:3", pa + pb, ja + jb)
+    s.MONO = True
+    k, lip = 1 / 3, t.END_WALL_T + D.LEG_T
+    G = f"22 ga ({D.SHEET:g}mm) galvanized"
+    for y, q, who, edge, notch in ((300, D.FAN_A, "FAN A", "far", False), (170, D.FAN_B, "FAN B", "near", True)):
+        v = panel(s, 58, y, k, q.depth, 1, False, f"{who} DUCT — SIDE WALL, 2 OFF", G)
+        v = panel(s, 224, y, k, q.depth, 0, notch, f"{who} DUCT — TOP AND BOTTOM WALL, 2 OFF", f"{G} · lower edge here = the {edge} side")
+    x = 412
+    v = wall_plate(s, x, 296, k, "a-bracket", "right", t.FAN_A_YD, t.FAN_A_H, "FAN A WALL BRACKET — 1 OFF", f"from the container · {fmt_stock(D.LEG_T)} 6061 aluminum")
+    yc, z, r = t.FAN_A_YD, t.FAN_A_H, D.BORE + D.LEG_T
+    v.circle(yc, z, r, ls=(0, (4, 2.5)), lw=0.7)
+    X = lambda q: x + 130 * k + (q - yc) * v.sx * k
+    v.lead(yc + v.sx * 107, z + 60, x + 116, 368, "8× M4 tapped right\nthrough, Ø3.3 drill", fs=6)
+    v.lead(yc + v.sx * D.CORNER, z - D.CORNER, x + 116, 306, f"4× {fmt_dia(D.TEK_D)} THROUGH", fs=6)
+    v.lead(yc + v.sx * r * 0.94, z - r * 0.34, x + 116, 328, f"{fmt_dia(round(2 * r, 1))} THROUGH for the\nlip; {fmt_dia(t.FAN_DIAM)} inside it", fs=6)
+    v = wall_plate(s, x, 166, k, "b-flange", "left", t.FAN_B_YD, t.FAN_B_H, "FAN B MOUNTING FLANGE — 1 OFF", f"from the container · {fmt_stock(D.LEG_T)} 6061 aluminum")
+    yc, z = t.FAN_B_YD, t.FAN_B_H
+    v.lead(yc + v.sx * 107, z + 60, x + 116, 238, "8× M4 tapped right\nthrough, Ø3.3 drill", fs=6)
+    v.lead(yc + v.sx * 4.5, z - D.CORNER, x + 116, 176, "2× Ø9 THROUGH", fs=6)
+    v.lead(yc + v.sx * D.BORE * 0.94, z - D.BORE * 0.34, x + 116, 198, f"{fmt_dia(t.FAN_DIAM)} THROUGH", fs=6)
+    x, y = 58, 78
+    v = s.view(x, y, D.BAFFLE_W * k, D.DW * k, k, 0, 0, None)
+    v.rect(0, 0, D.BAFFLE_W, D.DW, lw=1.1)
+    v.dh(0, D.BAFFLE_W, y - 4, mm(D.BAFFLE_W), ref=0, above=False, fs=5.6)
+    v.dv(x - 5, 0, D.DW, mm(D.DW), ref=0, fs=5.6)
+    s.title(x + D.BAFFLE_W * k / 2, y + D.DW * k + 7, "BAFFLE — 4 OFF", fs=7.4)
+    s.text(x + D.BAFFLE_W * k / 2, y + D.DW * k + 3, G, fs=5.8, ha="center", va="bottom")
+    x, y, long = 150, 104, math.pi / 2 * (t.FAN_DIAM + D.LEG_T)
+    v = s.view(x, y, long * k, lip * k, k, 0, 0, None)
+    v.rect(0, 0, long, lip, lw=1.1)
+    v.dh(0, long, y - 4, f"{mm(long)}, before rolling", ref=0, above=False, fs=5.6)
+    v.dv(x - 5, 0, lip, mm(lip), ref=0, fs=5.6)
+    s.title(x + long * k / 2, y + lip * k + 8, "FAN A BRACKET LIP — 2 HALF-RINGS", fs=7.4)
+    s.text(x + long * k / 2, y + lip * k + 4, f"{fmt_stock(D.LEG_T)} 6061 aluminum", fs=5.8, ha="center", va="bottom")
+    s.notes(["NOTES", "1. Dashed lines are folds. Both folds of a wall turn outward, away from the air, 90°. Sizes are those of the folded wall, outside to outside: take your own bend allowance off at each fold.",
+             "2. Every hole is placed from the free edge beside it and from the center line, so the bend allowance does not move it. Lip: Ø4.5 for the M4 screws. Mouth flange: Ø5.5 for the M5 bolts.",
+             "3. The side walls carry the mouth flange's corners. The top and bottom walls stand between them. Weld the four long corners and the flange's corner seams light-tight."],
+            ["ASSEMBLY",
+             "4. Baffles: weld each to the top and the bottom wall on its dotted line, and to the side wall it stands against, light-tight. Baffle 1 is the one by the wall lip.",
+             "5. Fan A's bracket: roll the two half-rings to Ø150 inside and weld them into the plate, flush with its container side. They go through the wall hole.",
+             "6. Inside faces flat black (Sheet 2). Deburr all edges."])
+    return s
+
+
+SHEETS = {f"ventilation-sheet{n}.png": f for n, f in enumerate((sheet1, sheet2, sheet3, sheet4, sheet5, sheet6, sheet7), 1)}

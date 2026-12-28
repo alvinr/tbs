@@ -2149,10 +2149,10 @@ SB_CLIP_SCREW_EDGE_MIN = 19   # pump-run support board: P-clip screw hole center
 # McMaster 90295A218 nylon flat washer for 1/4in screw: ID 0.281in, OD 0.375in, 0.051-0.080in thick (25-pack).
 # Spaces a loop-clamp tab off its backing where the gap is too thin for a ply block (1 or 2 per clip).
 WASHER_90295A218 = {"ID": 7.14, "OD": 9.53, "T_MIN": 1.30, "T_MAX": 2.03}
-# Spears CLIC2-005 pipe clip for 1/2in IPS pipe, copolymer: one piece, snaps shut round the pipe, opened at its catch with a screwdriver. The maker's
+# Spears CLIC-005 (CLIC TOP) pipe clip for 1/2in IPS pipe, PA12 nylon: one piece, snaps shut round the pipe, opened at its catch with a screwdriver. The maker's
 # table (Pipe & Hangers Technical, page 6): foot A × D, foot to pipe center B, height C, ring width E, floor under the screw's head F, and the working
-# load N (44.9 lbf at 73°F, their safety factor of about 3 in it). Its own fittings pass a 1/4in rod through the foot; the slot has no size given.
-SNAP_CLIP = {"A": 25.4, "B": 25.4, "C": 39.7, "D": 19.8, "E": 16.7, "F": 7.9, "ROD": 6.35, "LOAD_N": 200}
+# load N (56.2 lbf at 73°F, their safety factor of about 3 in it). Its own fittings pass a 1/4in rod through the foot; the slot has no size given.
+SNAP_CLIP = {"A": 25.4, "B": 25.4, "C": 39.7, "D": 19.8, "E": 16.7, "F": 7.9, "ROD": 6.35, "LOAD_N": 250}
 LC_3225T251 = {"ID": 28.6, "H": 36.2, "L": 53.0, "W": 15.9, "T": 1.3, "HOLE": 10.3, "HOLE_C": 28.6}
 LC_3225T34 = {"ID": 31.75, "H": 38.9, "L": 54.4, "W": 12.7, "T": 1.0, "HOLE": 6.7, "HOLE_C": 28.6}
 # Lifegard R441008 ½in FIT low-profile strainer (tray-pickup-strainer): its spigot pushes into a ½in slip socket. Lifegard

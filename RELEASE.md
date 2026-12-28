@@ -40,7 +40,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 ### Research
 
 - **Two pipe unions with no job left are off the parts list** with their four adapters (decision 139), −$13: every pump and the filters come off at a hose.
-- **Tray strainer comes out without a screw** (decision 140): a snap clip, Spears CLIC2-005, in place of the screwed clip beside the suction pipe's top elbow, open side up on a plywood ledge. Water system Sheet 4 Detail D, report §2.3, manual, a build checkpoint, +$2.
+- **Tray strainer comes out without a screw** (decision 140): a snap clip, Spears CLIC-005, in place of the screwed clip beside the suction pipe's top elbow, open side up on a plywood ledge. Water system Sheet 4 Detail D, report §2.3, manual, a build checkpoint, +$4.
 - **Solar positive wires are drawn red** in the 3D definitions and on every electrical sheet; they were green, the color of the ground wires. The cable itself is black, marked at each end with red heat-shrink, as the parts list already says.
 - **Water system Sheets 1 to 4 and IBC stacking Sheets 4 and 6 corrected after review.** The schematic shows every hose, the true print size and an LDPE spray bar; the tote cap section shows elbow, barb and hose; the order of work covers the hoses. Taking out the tray's pickup strainer needs one clip undone: sheet, report and manual say so.
 - **Hinged panel: a 1/4in plate welded into each end of the pivot-edge stile (decision 138).** The bottom beam and the top rail no longer join that stile at an open end. By the published rule the foot goes from 0.89 to 1.77 with one stay carrying alone, and above 2 in every other case. $5, an estimate; the plates come from an offcut.

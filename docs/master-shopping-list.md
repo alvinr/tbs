@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,623 | $5,341 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,310 | $11,850 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,312 | $11,852 |
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,209 | $4,108 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,431** | **~$48,787** |
+| **TOTAL (base build + 50-print run)** | **~$39,433** | **~$48,789** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,288–$8,148 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,825–$12,554 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,284–$7,071 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,286–$7,073 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **649** | **$40,190–$48,136** |
+| **Total** | | **649** | **$40,192–$48,138** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -458,7 +458,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6 pronged tee-nut, zinc (chem-shelf ply attach)](https://www.mcmaster.com/98965A320/) (98965A320) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $0 |
 | [Transport latch — miniature L-handle cam latch (McMaster 4955N11)](https://www.mcmaster.com/4955N11/) (4955N11) | 1 ea | McMaster-Carr | shelf | pinhole-wall | $17 |
 | [M8 galvanized steel eye bolt — chain wall anchor](https://www.mcmaster.com/4843T13/) (4843T13) | 2 ea | McMaster-Carr | shelf | pinhole-wall | $16 |
-| [1/2" IPS snap-shut pipe clip, one piece, gray copolymer (Spears CLIC2-005) — tray-sump suction](https://www.pvcfittingsonline.com/products/1-2-ips-clic-light-gray-pipe-clamp-clic2-005) (CLIC2-005) | 1 ea | PVC Fittings Online | water | right | $2 |
+| [1/2" IPS snap-shut pipe clip, one piece, gray PA12 nylon (Spears CLIC-005) — tray-sump suction](https://midwestsupplyus.com/products/spears-clic-005) (CLIC-005) | 1 ea | Midwest Supply | water | right | $4 |
 | [M12×1.75 × 45 hex head, class 8.8 zinc (McMaster 91280A722, 10-pack) — pivot floor plate + roof-bracket cap](https://www.mcmaster.com/91280A722/) (91280A722) | 1 pack-10 | McMaster-Carr | swing | left | $9 |
 | [M10×1.5 twist-resistant rivet nut, zinc yellow-chromate steel, 0.7–3.8mm grip (McMaster 95105A199, 10-pack) — pivot roof bracket → container top side rail](https://www.mcmaster.com/95105A199/) (95105A199) | 1 pack-10 | McMaster-Carr | swing | left | $8 |
 | [M12×1.75 hex weld nut, steel (McMaster 93337A700, 25-pack) — pivot floor plate](https://www.mcmaster.com/93337A700/) (93337A700) | 1 pack-25 | McMaster-Carr | swing | left | $15 |
@@ -496,7 +496,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 97 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,273–$4,529** |
+| **fasteners-hardware subtotal** | | | | | **$4,275–$4,531** |
 
 ### optics
 
@@ -847,14 +847,15 @@ Where each part lives in the container — the pinhole wall between the left and
 | Stouffer | 1 | tools-safety | $24 |
 | Global Industrial | 1 | fasteners-hardware | $20 |
 | Newegg | 1 | electrical-distribution | $9–$16 |
-| PVC Fittings Online | 4 | fasteners-hardware, plumbing-fittings | $16 |
 | FindTape | 1 | seals-gaskets | $16 |
+| PVC Fittings Online | 3 | plumbing-fittings | $14 |
 | Speedy Metals | 2 | aluminum, steel-structural | $9–$13 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
 | DripWorks | 1 | plumbing-fittings | $11 |
 | Maxx Supply | 1 | plumbing-fittings | $7 |
 | Platt | 1 | electrical-distribution | $4–$6 |
 | SaltwaterAquarium.com | 1 | plumbing-fittings | $5 |
+| Midwest Supply | 1 | fasteners-hardware | $4 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from bracket-angle-stock) | 1 | fasteners-hardware | $0 |

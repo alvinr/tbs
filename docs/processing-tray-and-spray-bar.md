@@ -98,7 +98,7 @@ skid — no penetration of the tray or container floor.
 2. **No under-tray clearance needed** — tray sits flat on shim strips
 3. **Simpler fabrication** — a pressed well is cheaper and more reliable than a welded bulkhead union
 4. **Easier to protect** — no exposed plumbing beneath the tray during transport
-5. **Field-serviceable** — the strainer comes out for cleaning: open the snap clip beside the suction pipe's top elbow at its catch, lift the pipe about 20mm and pull the strainer down out of its coupling. The clip is a [Spears CLIC2-005](https://parts.spearsmfg.com/sourcebook/PIPETECH_PIPE_TID_T.pdf) standing open side up on a plywood ledge, so the pipe lifts straight out; shut, its working load is 200 N by the maker's table, against the 14 to 55 N that bending the pipe up takes (calculated). The pipe itself is glued and stays
+5. **Field-serviceable** — the strainer comes out for cleaning: open the snap clip beside the suction pipe's top elbow at its catch, lift the pipe about 20mm and pull the strainer down out of its coupling. The clip is a [Spears CLIC-005](https://parts.spearsmfg.com/sourcebook/PIPETECH_PIPE_TID_T.pdf) standing open side up on a plywood ledge, so the pipe lifts straight out; shut, its working load is 250 N at 73°F by the maker's table, against the 14 to 55 N that bending the pipe up takes (calculated). The nylon is good for -40 to 230°F. The pipe itself is glued and stays
 
 ### 2.4 Containment Liner
 

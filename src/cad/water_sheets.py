@@ -13,7 +13,9 @@ import kernel as K
 import spray_tray_def as T
 import tbs_constants as t
 import water_clips_def
+import water_routes
 from container_draw import BLUE, L, W, WHITE
+from sheet import C_OUT
 from spray_sheets_a import GRAY, WARN, WATER, arrow
 from tbs_drawing import fmt_mm, fmt_num
 
@@ -138,6 +140,11 @@ def drainage():
     return s
 
 
+def bore(v, yd, z):
+    """The bore of a 1/2in pipe cut across, which the model draws solid."""
+    v.circle(yd, z, t.PVC40_BORE_HALF / 2, fill=True, fc="white", ec=C_OUT, lw=0.8, zorder=9)
+
+
 def snap_detail(s, x, y):
     c, lane, pipe, X = t.SNAP_CLIP, water_clips_def.WALL, t.SUMP_SUCTION_WALL_RUN_Z, t.CONTAINER_FLAT_X
     top, a, R = pipe - c["B"], t.SNAP_LEDGE_YD, x + 98
@@ -145,11 +152,12 @@ def snap_detail(s, x, y):
     v = s.view(x, y, 92, 100, 1.0, -8, z0, look="left")
     s.title(x + 50, y + 106, f"DETAIL D — THE SNAP CLIP (cut at X={fmt_mm(X)}, looking toward the doors)")
     v.cut(X, ["clip-", "c-near", "Plumbing Panel/Tray sump", "Spray Bar/Wall-standoff pipe"], fasteners=False)
+    bore(v, lane, pipe)
     v.hidden(next(p.key for p in s.parts if p.name.endswith("snap clip ledge screw")))
     Z = lambda q: y + q - z0        # noqa: E731
     v.lead(lane + 5, pipe + c["C"] - c["B"] - 2, R, Z(pipe + 27), "CATCH: open it with a screwdriver,\nthe pipe lifts straight up", color=GRAY)
     v.lead(lane + 9, pipe + 2, R, Z(pipe + 10), "SUCTION, 1/2in Sch 40 PVC", color=SUCTION)
-    v.lead(lane + 13, pipe - 14, R, Z(pipe - 3), "SNAP CLIP, Spears CLIC2-005", color=GRAY)
+    v.lead(lane + 13, pipe - 14, R, Z(pipe - 3), "SNAP CLIP, Spears CLIC-005", color=GRAY)
     v.lead(lane + 5, top + c["F"] + 3, R, Z(pipe - 15), "#14 × 3/4in rounded-head screw", color=GRAY)
     v.lead(a - 3, top - 5, R, Z(top - 6), "LEDGE, 18mm plywood, glued on", color="#5C4A28")
     v.lead(a - 16, top - 9, R, Z(top - 22), f"2 × #8 × 2in screws from behind,\n{fmt_mm(t.SNAP_LEDGE_SCREW)} each side of the middle", color=GRAY)
@@ -182,6 +190,7 @@ def pickup():
     v.poly([(T.YG, e), (420, T.floor(T.WX, 420)), (420, T.floor(T.WX, 420) + FLOOD), (T.YG, e + FLOOD)], fc="#BBDDF5", ec="none", alpha=0.8, zorder=1)
     v.see(["Plumbing Panel/Tray sump"], past=T.WX + 30, fasteners=False, zorder=3)
     v.cut(T.WX, ["panel", "c-near", "c-ply", "Walkways/", "Spray Bar/"], fasteners=False)
+    bore(v, t.TRUNK_WALL_YD, water_routes.TRUNK_Z)
     deck = t.WALKWAY_H
     v.dv(x + 30, 0, T.rim_z(T.WX, T.YN), f"{fmt_num(round(T.rim_z(T.WX, T.YN), 1))}mm RIM", ref=T.YN)
     v.dv(x + 286, 0, deck, f"{fmt_mm(deck)} DECK", right=True)

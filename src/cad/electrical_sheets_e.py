@@ -46,7 +46,7 @@ def top(s, x, y):
 def member(s, x, y):
     k, z0 = 1 / 2.5, t.FAN_XM_Z0
     w, h = D.XR - D.XL, t.FAN_XM_H
-    v = s.view(x, y, (w + 10) * k, (h + 10) * k, k, D.XR + 5, z0 - 5, None, look="near")
+    v = s.view(x, y, (w + 10) * k, (h + 10) * k, k, D.XR + 5, z0 - 5, None, look="near", shop="cross-member")
     s.title(x + w * k / 2, y + h * k + 20, "CROSS-MEMBER, BARE — FRONT (1:2.5)")
     v.see(["fan-cross"], fasteners=False, mono=True)
     holes = {c: em.fan_conv_holes(c) for c in "AB"}
@@ -96,7 +96,7 @@ def tongue(s, x, y):
     for i, (key, name, up) in enumerate((("lip-l", "SHELF-SIDE LIP, TOP", t.EP_LIP_TOP_L), ("lip-r", "FAR LIP, TOP", t.EP_LIP_TOP_R))):
         a = x + i * 74
         h = t.EP_LIP_TOP_R - z0 + 12
-        v = s.view(a, y, 130 * k, h * k, k, 8, z0, None, look="left")
+        v = s.view(a, y, 130 * k, h * k, k, 8, z0, None, look="left", shop="far lip" if i else "shelf-side lip")
         s.title(a + 14, y + h * k + 3, name, fs=6.8)
         v.see([key], fasteners=False, mono=True)
         for lo, hi in ((D.Z1, t.FAN_XM_Z0), (t.FAN_XM_Z0, up)):
@@ -198,7 +198,8 @@ def sheet11():
              "6. Cross-member and lips: 18mm plywood, cut with the panel's other boards (Plywood Cut Sheets). The lips' lower parts are on Sheet 10.",
              "7. The cross-member is held as the charger's is: three 1 × 1 × 3/16in angle clips behind it, #14 × 3/4in screws, 2 to the lip and 1 to the member.",
              f"8. Switch plate: 3mm steel off the E-stop plate's piece, 2 × {fmt_dia(D.TOGGLE_HOLE)} THRU for the toggles, 4 × {fmt_dia(D.ESTOP_SCREW_HOLE)} THRU, {fmt_mm(D.ESTOP_SCREW_IN)} in from each edge.",
-             "9. Flip each switch ten times with its converter live before the panel is closed: the converter's on/off current is far below what this switch is rated for."])
+             "9. Flip each switch ten times with its converter live before the panel is closed: the converter's on/off current is far below what this switch is rated for.",
+             "Every hole in the boards, plates and clips: Sheets 13 and 14."])
     return s
 
 

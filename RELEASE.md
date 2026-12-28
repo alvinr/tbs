@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Electrical Sheets 13 and 14 (new)** set out every hole and cut-out of the main panel's boards, lips, fascia, cross-members, plates and clips, in black and white, with the long hole lists as tables. Sheets 8 and 9 gain their missing hole dimensions; the bare boards and flat blanks on Sheets 10 to 12 are black and white. Drawing only.
 - New check, `src/cad/cutout_check.py`: lists every window, slot and notch in the flat made parts with the sheets that give its size and its place, and the made parts that no black and white sheet dimensions. A list to read by eye; it changes no sheet.
 - **Ventilation Sheets 1 to 3, shelf Sheet 1 and water system Sheet 4** (not signed off yet): ventilation Sheet 3 is back in color because it shows how the fan fits together; leaders no longer cross each other or a label. Drawing only.
 - **Walkway Sheet 3**: the cranked beam's detail is black and white. The walkway's own drawing of the left floor plate has the pivot post's four bolt holes, which only the hinged panel's drawing had. Drawing only.

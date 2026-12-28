@@ -13,6 +13,7 @@ hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9 hingepanel-sheet11 hingepa
 walkway-sheet9 walkway-sheet10 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
 spray-bar-sheet10 spray-bar-sheet11 spray-bar-sheet12 spray-bar-sheet13 spray-bar-sheet14
 ibc-frame-sheet5 ibc-frame-sheet6 ibc-frame-sheet8 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-plate-schedule-sheet2 ibc-plate-schedule-sheet3
+electrical-sheet13 electrical-sheet14
 ventilation-sheet4 ventilation-sheet5
 """.split()
 
@@ -22,6 +23,9 @@ MIXED = {                                                   # sheet: its black a
     "hingepanel-sheet14": {"elevation", "bracket and welds"},
     "spray-bar-sheet9": {"stations", "left end"},
     "walkway-sheet3": {"cranked beam"},
+    "electrical-sheet10": {"fascia", "far lip", "box floor", "box top", "contactor block", "battery shelf", "box back"},
+    "electrical-sheet11": {"cross-member", "shelf-side lip", "far lip"},
+    "electrical-sheet12": {"pocket blank", "collar blank", "screen blank"},
 }
 
 COLOR = """

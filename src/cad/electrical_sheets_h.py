@@ -10,7 +10,7 @@ from electrical_sheets_b import Sheet
 from tbs_constants import C_DIM, C_OUT
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
-PLYC, GREY, RED, TAPE, IN, OUT = "#7A5A20", "#5A6066", "#C42B1C", "#6A3FA0", "#2060A0", "#C42B1C"
+PLYC, GREY, RED, TAPE, IN = "#7A5A20", "#5A6066", "#C42B1C", "#6A3FA0", "#2060A0"
 mm = lambda q: fmt_mm(round(q, 1))
 CHG = "solar charger"
 
@@ -109,11 +109,11 @@ def screen(s, x, y):
 def blank(s, x, y, k, got, name, dims):
     outline, folds = got
     us, vs = [q[0] for q in outline], [q[1] for q in outline]
-    v = s.view(x, y, (max(us) - min(us) + 2) * k, (max(vs) - min(vs) + 2) * k, k, min(us) - 1, min(vs) - 1, None, look="far")
+    v = s.view(x, y, (max(us) - min(us) + 2) * k, (max(vs) - min(vs) + 2) * k, k, min(us) - 1, min(vs) - 1, None, look="far", shop=name.split(" (")[0].split(",")[0].lower() + " blank")
     s.text(x + (max(us) + 2) * k / 2, y + (max(vs) - min(vs)) * k + 16, name, fs=6.8, bold=True, ha="center")
-    v.poly(outline, fc="#E4EAF0", lw=1.0)
+    v.poly(outline, fc="white", lw=1.0)
     for (a, b), way in folds:
-        v.line([a[0], b[0]], [a[1], b[1]], color=IN if way > 0 else OUT, lw=0.9, ls=(0, (5, 2)) if way > 0 else (0, (6, 2, 1, 2)), zorder=9)
+        v.line([a[0], b[0]], [a[1], b[1]], color=C_OUT, lw=0.9, ls=(0, (5, 2)) if way > 0 else (0, (6, 2, 1, 2)), zorder=9)
     dims(v, outline, folds)
     return v
 
@@ -160,7 +160,7 @@ def blanks(s, x, y):
         v.lead(xs[1], up, a + (w + 2) / 3 + 14, y + 40, f"2 × {fmt_dia(t.HOOD_SCREW_PILOT)} THRU", fs=6)
     blank(s, x + 232, y, 1 / 3, ways(H.screen_blank(), 1), "SCREEN (1:3)", of_screen)
     s.title(x + 150, y + 90, "FLAT BLANKS")
-    s.text(x + 150, y + 87, "all seen from the unit's side · blue dashes: fold toward you · red chain: fold away", fs=6.2, color=C_DIM, ha="center")
+    s.text(x + 150, y + 87, "all seen from the unit's side · dashed: fold toward you · dash and dot: fold away", fs=6.2, color=C_DIM, ha="center")
 
 
 def sheet12():
@@ -176,7 +176,8 @@ def sheet12():
              "2. Cut the hoods after the units arrive: the lights' places are scaled off the makers' pictures. Mark each light on the real unit, and move or resize its hood to keep the lights in the middle.",
              "3. The solar charger's face steps down about 2mm under the pocket's lip and rounds off on the other side. Leave both walls 5mm deep and trim them to the case.",
              "4. The collar stands between the inverter's on/off switch and the edge of its case. Its lip covers a few of the air slots.",
-             "5. To take the fascia off, undo the screen's 2 screws first. The screen stays behind the outlet box; lift it out afterwards."],
+             "5. To take the fascia off, undo the screen's 2 screws first. The screen stays behind the outlet box; lift it out afterwards.",
+             "The panel's own boards and plates are set out on Sheets 13 and 14."],
             ["MAKING",
              f"6. All five from one 12 × 12in sheet of 0.040in 5052-H32 aluminum. Folds 90°, inside radius {fmt_mm(t.HOOD_BEND_R)}. Finished sizes are over the outside; the blanks allow {fmt_mm(t.HOOD_BEND_OFF)} a fold.",
              "7. Scuff and spray flat black both sides, with the strips that take tape masked.",

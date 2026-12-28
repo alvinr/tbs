@@ -112,13 +112,13 @@ Each rule was also given a part made wrong on purpose, and reported it.
 | `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
 | `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
 | `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
-| `docs/assets/`: the 149 sheets that have a new version still hold the old scripts' drawings | Every sheet on the site and in the brochure | The 151 new sheets, drawn by `sheets.py` from the merged tree. See the steps below |
+| `docs/assets/`: the 148 sheets that have a new version still hold the old scripts' drawings | Every sheet on the site and in the brochure | The 154 new sheets, drawn by `sheets.py` from the merged tree. See the steps below |
 
 **Putting the new sheets in place.** Nothing in `docs/assets/` is new yet. In one commit, on the merged tree:
 
 1. Draw all 14 systems: `python src/cad/sheets.py <system> --out docs/assets` for `container disc drum electrical film ibc mini panel shelf spray vent walkway water
-   waterpanel`. Every sheet must report 0 label faults. 149 files replace the old ones under the same names, so pages and links stay as they are.
-2. Two sheets have no old version: `electrical-sheet10.png` (the main panel's boards, fuse box holes and fixings) and `electrical-sheet11.png` (its fan converters and switches). Add both to
+   waterpanel`. Every sheet must report 0 label faults. 148 files replace the old ones under the same names, so pages and links stay as they are.
+2. Six sheets have no old version: `ibc-stacking-sheet6.png` (goes after IBC stacking Sheet 5, in the IBC stacking report) and, for the main panel, `electrical-sheet10.png` (the main panel's boards, fuse box holes and fixings), `electrical-sheet11.png` (its fan converters and switches), `electrical-sheet12.png` (the hoods over its units' lights), `electrical-sheet13.png` (its backboard and side lips, holes and cut-outs) and `electrical-sheet14.png` (its fascia, cross-members and small parts, holes). Add all six to
    `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after Sheet 9, and
    `docs/electrical-report.md` where it describes them.
 3. `src/generators/dependencies.yml`: name `src/cad/<system>_sheets.py` as the script of each sheet it draws. `lint.py --cascade` and the missing-cascade
@@ -128,6 +128,7 @@ Each rule was also given a part made wrong on purpose, and reported it.
    Plywood Cut Sheets 1 and Water System Sheet 1. Cut the other sheets out of `generate_electrical_diagram.py`,
    `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`, `generate_plywood_cutsheets.py` and `generate_water_system.py`, and archive
    the scripts whose sheets are all replaced, once nothing imports them. If they stayed, the next run would write the old drawing over the new one.
+   Electrical Sheets 1 and 7 say "of 9" in their title blocks: make it "of 14".
 5. **Second rivet row on the drum's two end brush holders** (decision 116, option A), once `tidy-up`'s layout, the end brushes 16.5mm in from the edge, is in the tree: a row through the inner flange,
    97525A425 with a washer inside, half a pitch from the first; 32 more rivets and 32 more washers. In the same commit: `drum_def.py`, Light Trap Sheets 4 and 7, 3D, `parts.py`, the light-trap
    report, and `light_check.py --region door` dark at all 8 drum positions.

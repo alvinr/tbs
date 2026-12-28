@@ -8,7 +8,7 @@ white sheet. Round holes are hole_check.py's. Also the made parts whose overall 
 A list to judge by eye: a size counts when a dimension runs from edge to edge of the cut-out, or its two numbers stand in the sheet's words as
 "W×H"; a corner when a dimension or a table reaches one of its edges. A sheet that draws a part flat, away from its place in the container, is
 matched by the words only. Only a run of all systems (8 minutes) judges a part
-against every sheet that shows it; with a system named, against that system's sheets alone (2 minutes or less).
+against every sheet that shows it; with a system named, against that system's sheets alone (up to 2.5 minutes).
 """
 import argparse
 import importlib
@@ -75,7 +75,7 @@ def read(job):
     shows, see, cut = {}, S.View.see, S.View.cut
     dims = []
     for v in s.views:
-        mono = n in shop_sheets.SHOP or bool(v.shop) or n in ("electrical-sheet10", "electrical-sheet11", "electrical-sheet12")
+        mono = n in shop_sheets.SHOP or bool(v.shop)
         for d in s.dims:
             if d[0][0] == id(v):
                 w = d[0][1]

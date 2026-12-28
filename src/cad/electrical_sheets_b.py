@@ -19,7 +19,7 @@ FAR_Y = D.IN_Y + D.HOOD_D
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE = 12, "ELECTRICAL & SYSTEMS"
+    SHEETS, TITLE = 14, "ELECTRICAL & SYSTEMS"
     DOC = "TBS-ELEC · Electrical & Systems"
 
 
@@ -233,6 +233,8 @@ def sheet8():
         v.dh(px + ax, px + ax + aw, v.y + (ay - 10 + 8) * k, fmt_mm(aw), above=False, lbl_bg=True)
         v.dv(v.x + (ax - 12) * k, pz + ay, pz + ay + ah, fmt_mm(ah), lbl_bg=True)
     v.dh(px + nx - sw / 2, px + nx + sw / 2, v.y + (ny - sh / 2 - 4) * k, fmt_mm(sw), above=False, lbl_bg=True)
+    box_ = t.AC_BOX_SCREW_PITCH / 2
+    v.dh(px + nx - box_, px + nx + box_, v.y + (ny - sh / 2 - 13) * k, fmt_mm(2 * box_), above=False, lbl_bg=True)
     v.dv(v.x + (nx - sw / 2 - 4) * k, pz + ny - sh / 2, pz + ny + sh / 2, fmt_mm(sh), lbl_bg=True)
     v.dh(a, b, y + 207, f"{fmt_mm(b - a)} WALL CUTOUT · {fmt_mm(d - c)} tall", ref=d)
     R = right + 36
@@ -252,7 +254,7 @@ def sheet8():
     return s
 
 
-def piece(s, x, y, k, key, look, name):
+def piece(s, x, y, k, key, look, name, up=8):
     """One flat piece in true shape with its two overall sizes; x, y is its lower-left corner on the page."""
     p = s.by[key]
     lo, hi = S.K.bounds(p.solid)
@@ -262,7 +264,7 @@ def piece(s, x, y, k, key, look, name):
     v.see([key], fasteners=False, mono=True, lw=1.2)
     v.dh(lo[h], hi[h], y - 7, fmt_mm(round(w, 1)), ref=lo[u], above=False)
     v.dv(x - 6, lo[u], hi[u], fmt_mm(round(tall, 1)), ref=lo[h] if sh > 0 else hi[h])
-    s.text(x, y + tall * k + 8, name, fs=6.8, bold=True)
+    s.text(x, y + tall * k + up, name, fs=6.8, bold=True)
     return v
 
 
@@ -284,30 +286,48 @@ def sheet9():
     v.dh(D.CUT[2], D.CUT[3], oy - 122, fmt_mm(D.CUT[3] - D.CUT[2]), ref=D.SKIN, above=False)
     v.dv(ox + 110, D.SKIN, D.FACE_Y, fmt_mm(t.PWR_PANEL_BOX_D), ref=D.CUT[2])
     s.text(ox + 116, oy - 97, f"4) PAN SIDE (×2), {fmt_mm(D.WT)}", fs=6.8, bold=True)
-    hb = piece(s, ox, oy - 194, k, "hood-back", "far", f"5) HOOD BACK, {fmt_mm(D.HT)}")
+    hb = piece(s, ox, oy - 194, k, "hood-back", "far", f"5) HOOD BACK, {fmt_mm(D.HT)}", up=12)
     hb.lead(D.PX + D.STUD_IN + 3, D.PZ + D.PH - D.STUD_IN, ox + 34, oy - 162, f"4× {fmt_dia(D.STUD_D)}, {fmt_mm(D.STUD_IN)} inset", color=C_DIM)
     for q, r, d in D.openings()[0]:
         if d < D.MC4_HOLE:
             a.circle(D.PX + q, D.PZ + r, d / 2, lw=0.9)
         if d == D.STUD_D:
             hb.circle(D.PX + q, D.PZ + r, d / 2, lw=0.9)
+    a0, a1, b0, b1, i = D.PX, D.PX + W, D.PZ, D.PZ + H, D.STUD_IN
+    for p, q in ((a0, a0 + i), (a0 + i, a1 - i)):
+        hb.dh(p, q, oy - 194 + H * k + 4, fmt_mm(q - p), ref=b1, fs=5.4)
+    for p, q in ((b0, b0 + i), (b0 + i, b1 - i)):
+        hb.dv(ox + W * k + 5, p, q, fmt_mm(q - p), ref=a1, right=True, fs=5.4)
     piece(s, ox, oy - 240, k, "hood-top", "top", f"6) HOOD TOP, {fmt_mm(D.HT)}")
     piece(s, ox + 116, oy - 200, k, "hood-left", "left", f"7) HOOD SIDE (×2), {fmt_mm(D.HT)}")
     slots = piece(s, ox + 162, oy - 200, k, "hood-right", "left", "   the +X one")
     slots.lead(em.PV_FEED_YD, em.MC4_FEED_Z, ox + 190, oy - 176, f"{fmt_dia(t.PV_HOOD_HOLE)} for PV+,\nrubber grommet", color=C_DIM)
+    lo, hi = S.K.bounds(s.by["hood-right"].solid)
+    slots.dh(lo[1], em.PV_FEED_YD, oy - 200 - 2.5, fmt_mm(round(em.PV_FEED_YD - lo[1], 1)), ref=(lo[2], em.MC4_FEED_Z), above=False, fs=5.4)
+    slots.dv(ox + 162 + 27, lo[2], em.MC4_FEED_Z, fmt_mm(round(em.MC4_FEED_Z - lo[2], 1)), ref=em.PV_FEED_YD, right=True, fs=5.4)
     s.text(ox + 116, oy - 220, f"Pan = face plate + 4 walls ({fmt_mm(D.WT)}, {fmt_mm(t.PWR_PANEL_BOX_D)} deep)\nwelded round its EDGE, out to the wall skin; flange\nwelded to the pan mouth. Hood hangs on 4 M6 rods\nthrough the plate; bottom left OPEN.",
            fs=6.4, color=C_DIM)
 
-    q = piece(s, ox + 206, oy - 126, k, plate.key, "top", f"9) CCT E INLET PLATE, {fmt_mm(t.PWR_PANEL_D)}")
+    q = piece(s, ox + 206, oy - 126, k, plate.key, "top", f"9) CCT E INLET PLATE, {fmt_mm(t.PWR_PANEL_D)}", up=10)
     (cx, _, _), cy = em.ac.FRONT["inverter inlet"][0], t.AC_INVERTER_AT[0]
     for i in (-1, 1):
         q.circle(cx, cy + i * t.AC_BOX_SCREW_PITCH / 2, t.PP_BLANK_HOLE / 2, lw=0.9)
         for j in (-1, 1):
             q.circle(cx + j * t.PP_INLET_SCREWS[1] / 2, cy + i * t.PP_INLET_SCREWS[0] / 2, t.OUTLET_SCREW_TAP / 2, lw=0.9)
+    (la, lb, _), (ha, hb_, _) = S.K.bounds(plate.solid)
+    q.cl(la, cy, ha, cy)
+    q.cl(cx, lb, cx, hb_)
+    q.dh(cx - t.PP_INLET_SCREWS[1] / 2, cx + t.PP_INLET_SCREWS[1] / 2, oy - 126 + (hb_ - lb) * k + 4, fmt_mm(t.PP_INLET_SCREWS[1]), ref=cy + t.PP_INLET_SCREWS[0] / 2, fs=5.4)
+    for line, p in ((5, t.PP_INLET_SCREWS[0]), (12, t.AC_BOX_SCREW_PITCH)):
+        q.dv(ox + 206 + (ha - la) * k + line, cy - p / 2, cy + p / 2, fmt_mm(p), ref=cx, right=True, fs=5.4)
     s.text(ox + 192, oy - 140, f"{fmt_dia(t.PP_INLET_HOLE)} hole; 4× {fmt_dia(t.OUTLET_SCREW_TAP)}, tap\n#6-32, {fmt_mm(t.PP_INLET_SCREWS[0])} × {fmt_mm(t.PP_INLET_SCREWS[1])};\n2× {fmt_dia(t.PP_BLANK_HOLE)}, {fmt_mm(t.AC_BOX_SCREW_PITCH)} apart;\nall centered", fs=6.2, color=C_DIM)
     p = piece(s, ox + 200, oy - 242, k, "blank", "far", f"8) TRAVEL PLATE, {fmt_mm(t.PP_BLANK_T)}")
     for q in (-1, 1):
         p.circle(em.OUTLET_X + q * t.OUTLET_SCREW_PITCH / 2, em.OUTLET_Z, t.PP_BLANK_HOLE / 2, lw=0.9)
+    (la, _, lb), (ha, _, hb_) = S.K.bounds(s.by["blank"].solid)
+    p.cl(la, em.OUTLET_Z, ha, em.OUTLET_Z)
+    p.cl(em.OUTLET_X, lb, em.OUTLET_X, hb_)
+    p.dh(em.OUTLET_X - t.OUTLET_SCREW_PITCH / 2, em.OUTLET_X + t.OUTLET_SCREW_PITCH / 2, oy - 242 + 12, fmt_mm(t.OUTLET_SCREW_PITCH), above=False, fs=5.4, shift=5.5)
     p.lead(em.OUTLET_X - t.OUTLET_SCREW_PITCH / 2, em.OUTLET_Z - 3, ox + 184, oy - 254, f"2× {fmt_dia(t.PP_BLANK_HOLE)}, {fmt_mm(t.OUTLET_SCREW_PITCH)} apart", color=C_DIM, ha="right")
     x, y, kb, zs = 280, 262, 0.6, D.PZ + D.STUD_IN
     v = s.view(x, y, 268, 122, kb, D.RIM[0] - 20, D.SKIN - 20, None, look="top")

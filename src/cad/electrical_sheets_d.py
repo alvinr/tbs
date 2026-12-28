@@ -22,7 +22,7 @@ def chain(v, stops, py, ref, above=True):
 
 def fascia(s, x, y):
     k, x0, z0, w, h = 1 / 2.5, em.EP_FASCIA_X0, em.EP_FASCIA_Z0, em.EP_FASCIA_W, em.EP_FASCIA_H
-    v = s.view(x, y, (w + 12) * k, (h + 12) * k, k, x0 + w + 6, z0 - 6, None, look="near")
+    v = s.view(x, y, (w + 12) * k, (h + 12) * k, k, x0 + w + 6, z0 - 6, None, look="near", shop="fascia")
     s.title(x + w * k / 2, y + h * k + 27, "FASCIA, BARE — FRONT (1:2.5)")
     v.see(["fascia"], fasteners=False, mono=True)
     for sz in t.EP_FASCIA_SCREW_Z:                           # pilots in the edge that meets the splash wall
@@ -54,7 +54,7 @@ def fascia(s, x, y):
 
 def lip(s, x, y):
     k, z0, tall = 1 / 6, D.Z0, t.EP_LIP_TOP_R - D.Z0
-    v = s.view(x, y, 150 * k, (tall + 10) * k, k, t.EP_FACE_YD - 10, z0 - 5, None, look="left")
+    v = s.view(x, y, 150 * k, (tall + 10) * k, k, t.EP_FACE_YD - 10, z0 - 5, None, look="left", shop="far lip")
     s.title(x + 13, y + tall * k + 13, "FAR SIDE LIP (1:6)")
     v.see(["lip-r"], fasteners=False, mono=True)
     fr = t.EP_FACE_YD + em.EP_LIP_D
@@ -75,9 +75,9 @@ def lip(s, x, y):
 def box_face(s, x, y, side):
     """The box's floor or top seen from above, wall at the bottom of the view; → rows for the position table."""
     k, bx, by, w, d = 1 / 1.8, D.ENC_X, t.IP65_ENCL_YD, t.IP65_ENCL_W, t.IP65_ENCL_D
-    v = s.view(x, y, (w + 8) * k, (d + 8) * k, k, bx - 4, by - 4, None, look="top")
+    v = s.view(x, y, (w + 8) * k, (d + 8) * k, k, bx - 4, by - 4, None, look="top", shop=f"box {side}")
     s.title(x + w * k / 2, y + (d + 8) * k + 9, f"FUSE BOX {'FLOOR' if side == 'floor' else 'TOP'} — FROM ABOVE (1:1.8)")
-    v.rect(bx, by, w, d, fc="#EEF1F4", ec=C_OUT, lw=1.0)
+    v.rect(bx, by, w, d, fc="white", ec=C_OUT, lw=1.0)
     v.line([bx, bx + w], [t.IP65_PLATE_YD] * 2, lw=0.6, ls=(0, (4, 2)))
     got = sorted(((n, *g[1:]) for n, g in em.EP_GLANDS.items() if g[0] == side), key=lambda g: (g[2], g[3]))
     rows = []
@@ -87,6 +87,8 @@ def box_face(s, x, y, side):
         v.circle(gx, gy, nut, fc="none", ec="#888888", lw=0.5, ls=(0, (3, 1.5)))
         v.circle(gx, gy, body, fc="white", ec=C_OUT, lw=0.8)
         v.text(gx, gy, tag, fs=6, bold=True, ha="center", va="center")
+        s.given.setdefault((v, ("h", 0)), set()).add(gx)
+        s.given.setdefault((v, ("v", 1)), set()).add(gy)
         rows.append([tag, name.replace("-", "−"), f"{size}in", mm(gx - bx), mm(gy - by)])
     v.dh(bx, bx + w, y - 5, mm(w), ref=by, above=False)
     v.dv(x - 5, by, by + d, mm(d), ref=bx)
@@ -95,9 +97,9 @@ def box_face(s, x, y, side):
 
 def box_back(s, x, y):
     k, bx, bz, w, h = 1 / 3, D.ENC_X, t.IP65_ENCL_Z0, t.IP65_ENCL_W, t.IP65_ENCL_H
-    v = s.view(x, y, (w + 12) * k, (h + 12) * k, k, bx + w + 6, bz - 6, None, look="near")
+    v = s.view(x, y, (w + 12) * k, (h + 12) * k, k, bx + w + 6, bz - 6, None, look="near", shop="box back")
     s.title(x + w * k / 2, y + h * k + 10, "FUSE BOX BACK (1:3)")
-    v.rect(bx, bz, w, h, fc="#EEF1F4", ec=C_OUT, lw=1.0)
+    v.rect(bx, bz, w, h, fc="white", ec=C_OUT, lw=1.0)
     for hx, hz in t.IP65_SCREWS:
         v.circle(hx, hz, t.IP65_WASHER_OD / 2, fc="none", ec="#888888", lw=0.5, ls=(0, (3, 1.5)))
         v.circle(hx, hz, 3.3, fc="white", ec=C_OUT, lw=0.8)
@@ -111,7 +113,7 @@ def box_back(s, x, y):
 def pieces(s, x, y):
     k = 1 / 2.5
     bx, bz, w, h = t.CONTACTOR_BLOCK
-    v = s.view(x, y, (w + 8) * k, (h + 8) * k, k, bx + w + 4, bz - 4, None, look="near")
+    v = s.view(x, y, (w + 8) * k, (h + 8) * k, k, bx + w + 4, bz - 4, None, look="near", shop="contactor block")
     s.title(x + w * k / 2, y + h * k + 17, "CONTACTOR BLOCK (1:2.5)")
     v.see(["block"], fasteners=False, mono=True)
     xs, zs = sorted({q[0] for q in t.CONTACTOR_HOLES}, reverse=True), sorted({q[1] for q in t.CONTACTOR_HOLES})
@@ -127,7 +129,7 @@ def pieces(s, x, y):
 
     x += 78
     sx0, sx1, sy0, sy1 = t.BA_SHELF_FUSE_SLOT
-    v = s.view(x, y - 20, (t.BA_PACK_W + 8) * k, (t.BA_D + 8) * k, k, t.BA_X - 4, t.EP_FACE_YD - 4, None, look="top")
+    v = s.view(x, y - 20, (t.BA_PACK_W + 8) * k, (t.BA_D + 8) * k, k, t.BA_X - 4, t.EP_FACE_YD - 4, None, look="top", shop="battery shelf")
     s.title(x + t.BA_PACK_W * k / 2, y - 20 + t.BA_D * k + 17, "BATTERY SHELF — TOP (1:2.5)")
     v.see(["shelf"], fasteners=False, mono=True)
     chain(v, [t.BA_X, sx0, sx1, t.BA_X + t.BA_PACK_W], y - 20 + (t.BA_D + 8) * k + 4, t.EP_FACE_YD + t.BA_D)
@@ -180,7 +182,8 @@ def sheet10():
     s.notes(["NOTES",
              f"1. All 18mm plywood from the chem-shelf sheet (Plywood Cut Sheets). The fascia goes on last, its switches wired: 2 #8 × 2in from the room into the far lip, 2 through the splash wall from under the chem shelf.",
              "2. FASCIA OFF OR FUSE BOX OPEN: MAKE THE PANEL DEAD FIRST and check with a meter, Electrical Report §7.7. Switch 1 or an E-stop alone leaves the battery side of the contactor live.",
-             f"3. Only 3mm of plywood is left between a switch screw and its {fmt_dia(t.M6006_HOLE_D)} hole: drill a pilot for each."],
+             f"3. Only 3mm of plywood is left between a switch screw and its {fmt_dia(t.M6006_HOLE_D)} hole: drill a pilot for each.",
+             "Every hole in the boards and lips: Sheets 13 and 14."],
             ["BEFORE DRILLING",
              "4. Measure the glands (body and nut), the switch flange, the contactor's foot and the box's back plate: these sizes are not published (Build Checkpoints §4).",
              "5. Gland positions run from the box's edge nearer the cargo doors and from its back; the solid circle is the gland's body, the dashed one its nut inside.",

@@ -31,7 +31,7 @@ FAB = {
     "drum": ["sheet2.", "sheet3.", "sheet6.", "sheet11."], "panel": ["sheet6.", "sheet11.", "sheet12.", "sheet18.", "sheet19.", "sheet20."],
     "walkway": ["cutsheets", "support-detail", "walkway-sheet9.", "walkway-sheet10.", "grp-cutplan"],
     "spray": ["bar-sheet10.", "bar-sheet11.", "bar-sheet12.", "bar-sheet13.", "bar-sheet14."], "ibc": ["frame-sheet4.", "frame-sheet5.", "frame-sheet8.", "plate-schedule"],
-    "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12."], "vent": ["sheet3.", "sheet4.", "sheet5."],
+    "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12.", "sheet13.", "sheet14."], "vent": ["sheet3.", "sheet4.", "sheet5."],
 }
 ELSEWHERE = [                                             # (start of the PNG name, part key, diameter or None): holes a note or another view locates
     ("lighttrap-sheet2", r"^flat [12]$", 18),              # "both panels are drilled alike": the ring rivets on one, the mullion rivets on the other
@@ -53,6 +53,9 @@ ELSEWHERE = [                                             # (start of the PNG na
     ("support-detail-sheet2", r"^brk-near-1$", 6.6),      # the bracket of Plate Schedule Sheet 2
     ("lighttrap-sheet11", r"^cap-top$", 11.0),            # the cap's own plan, Sheet 6: R356.8mm on the stile's axis
     ("ibc-frame-sheet8", r"^rpb-", 6.8),                  # the same bracket as Plate Schedule Sheet 2's
+    ("electrical-sheet1", r"^clip-[2-7]$", 6.8),         # seven clips alike: the first is drawn, Sheet 14
+    ("electrical-sheet1", r"^Cct E inlet plate", None),   # the inverter outlet's plate, Sheet 9
+    ("electrical-sheet1", r"^hood-shore charger$", None), # the screen's own blank, Sheet 12
     ("spray-bar-sheet13", r"^cl-saddle-", 6.6),           # across the strap on the blank, View B; 32mm apart on View A
 ]
 POINT = {                                                 # {sheet: {the sheet it points to: the words that say so}}; itself when a view stands for its mirror image
@@ -60,6 +63,8 @@ POINT = {                                                 # {sheet: {the sheet i
     "ibc-frame-sheet8.png": {"ibc-frame-sheet4.png": "on Sheet 4", "ibc-plate-schedule-sheet1.png": "Plate Schedule Sheet 1", "ibc-plate-schedule-sheet2.png": "Plate Schedule Sheet 2"},
     "support-detail-sheet1.png": {"support-detail-sheet3.png": "set out on Sheet 3"},
     "hingepanel-sheet20.png": {"hingepanel-sheet11.png": "(Sheet 11)"},
+    "electrical-sheet9.png": {"electrical-sheet8.png": "cutouts: Sheet 8"},
+    **{f"electrical-sheet{n}.png": {f"electrical-sheet{m}.png": "Sheets 13 and 14" for m in (13, 14)} for n in (10, 11, 12)},
     "ibc-plate-schedule-sheet1.png": {"ibc-plate-schedule-sheet3.png": "PLATE 7 (Sheet 3)"},
 }
 ONLY = ", in section only"

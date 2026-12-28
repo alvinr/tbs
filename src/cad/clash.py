@@ -62,6 +62,8 @@ CONTACTS = [                                                  # (part, part, why
       for tee, lines in (("IBC-4 waste merge tee", "CV-[23] -> IBC-4 merge|Waste merge -> IBC-4"), ("Blue draw tee", "BV-1[23] -> draw tee|Draw tee -> BV-01"),
                          ("X1 fill tee", "X1 drop -> fill tee|Fill tee -> BV-1[67]"), (r"IBC-3 draw tee \(P-02 / P-05\)", "IBC-3 draw: BV-14 -> tee|IBC-3 tee -> BV-03|Brown tap -> BV-02"),
                          ("BV-05 trunk tee", "Blue Supply Trunk|BV-05 fresh supply"))),
+    (r"^DV-02 feed", r"^Pressure gauge tee$", "one bought tee and the lines glued into it"),
+    (r"^Pressure gauge 0-60 PSI$", r"^Pressure gauge tee$", "a pipe thread in its port"),
     (r"hose barb$|male adapter thread$| swivel elbow$| (inlet|outlet) reducer$| port bushing", r"^(BV-\d+ \(|3W-DV-0[12] |CV-[123] |X1 one-way valve|Filter F[13] |X\d .* bulkhead body)", "a pipe thread in its port"),
     (r"^Shelf transport latch", r"^Shelf transport latch", "the latch's own pieces, turning in each other"),
     (r"^X\d .*camlock adapter", r"^X\d .*dust cap", "the dust cap closes over the camlock adapter"),

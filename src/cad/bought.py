@@ -200,6 +200,23 @@ def tee():
             *((" socket cuff", K.rod(p, q, sock, cuff), FITTING) for p, q in (((0, 0, -h), Z), ((0, 0, h - cuff), Z), ((b - cuff, 0, 0), x)))]
 
 
+def gauge_tee():
+    """1/2in slip tee with a 1/4in threaded branch. Origin: where its bores cross; z along the run, x toward the branch."""
+    d, x, (mouth, seat) = t.GAUGE_TEE, (1, 0, 0), (q / 2 for q in t.PVC40_SOCKET_HALF)
+    h, s = d["HALF"], d["SOCK_DEPTH"]
+    body = K.join(K.rod((0, 0, -h), Z, d["D_BODY"] / 2, 2 * h), K.rod((0, 0, 0), x, d["D_BRANCH"] / 2, d["H"]))
+    return [("", K.cut(body, K.rod((0, 0, -h - 1), Z, t.PVC40_BORE_HALF / 2, 2 * h + 2), K.cone((0, 0, h - s), Z, seat, mouth, s + 0.01), K.cone((0, 0, s - h), (0, 0, -1), seat, mouth, s + 0.01),
+                       K.rod((d["H"] - t.GAUGE_G20["THR_ENG"], 0, 0), x, t.GAUGE_G20["D_THR"] / 2, t.GAUGE_G20["THR_ENG"] + 1), K.rod((0, 0, 0), x, 4, d["H"])), FITTING)]
+
+
+def gauge():
+    """2in pressure gauge, its thread at the back. Origin: the face of the port it is screwed into; z out toward the dial."""
+    d = t.GAUGE_G20
+    back, front = d["L"] - d["THR_ENG"] - d["CASE"], d["L"] - d["THR_ENG"]
+    return [("", K.join(K.rod((0, 0, -d["THR_ENG"]), Z, d["D_THR"] / 2, d["THR_ENG"]), K.rod((0, 0, 0), Z, d["FLATS"] / 2, back), K.rod((0, 0, back), Z, d["D"] / 2, d["CASE"])), "#2B2B2B"),
+            (" dial", K.rod((0, 0, front), Z, d["D"] / 2 - 3, 0.3), "#FFFFFF")]
+
+
 def female_adapter():
     """1/2in slip x female adapter on a threaded end. Origin: that end; z out along the line."""
     d = t.FA_4880K81
@@ -333,7 +350,7 @@ def coupling():
 
 ITEMS = {"pump-swivel-elbow": swivel_elbow, "cap-street-elbow": street_elbow, "ibc-flex-barb-m": barb_male, "ibc-flex-barb-f": barb_female, "pump-flex-clamp": hose_clamp,
          "bushing-reducer": reducer, "valve-3way-1in": three_way, "valve-3way-half": three_way, "sample-tap-sv01": sample_valve, "sample-tap-sv02": sample_valve, "sv-spout": spout,
-         "check-valve-half": check_valve, "tee-half": tee, "pvc-female-adapter-half": female_adapter, "pvc-adapter-half": male_adapter, "ibc-npt-bushing": cap_bushing,
+         "check-valve-half": check_valve, "tee-half": tee, "tee-gauge": gauge_tee, "pressure-gauge": gauge, "pvc-female-adapter-half": female_adapter, "pvc-adapter-half": male_adapter, "ibc-npt-bushing": cap_bushing,
          "bulkhead-2in": bulkhead, "camlock-2in-male": camlock, "camlock-dust-cap-2in": dust_cap, "ibc-cap-vent-stopper": dosing_plug, "tray-pickup-strainer": strainer,
          "coupling-half": coupling, "shelf-transport-latch": cam_latch,
          "shurflo-2088": pump, "seaflo-accumulator": accumulator, "acc-band-clamp": band_clamp, "bigblue-housing": filter_housing, "valve-v050fp-supply": ball_valve, "valve-v050fp-wall": ball_valve, "valve-v050fp-corridor": ball_valve, "pipe-support-clips": loop_clamp,

@@ -523,6 +523,8 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.2.17 — Let **P-04** run ~30 seconds to clear the sump.
 - [ ] 4.2.18 — Switch OFF the **master pump switch**.
 
+> **Water past the near walkway:** if water stands on the tray beyond the near walkway, close **BV-06** until it clears, with P-04 running.
+
 > **Visual check after pass 2:** blue shadows against white highlights. A faint image is underexposed — finish washing and drying first (pale prints darken as they dry); if still flat, re-expose at 1.5×.
 
 #### Valve matrix
@@ -772,7 +774,7 @@ fine Prussian blue particles irritate skin and eyes.
 | Monthly | Check the four foot screws on each pump for tightness |
 | Monthly | Inspect filter housing clamp bands and mounting machine screws (tee-nut joints) |
 | Every ~40 prints | Replace F-03 (CTO carbon block) cartridge |
-| Every ~50 prints | Replace F-01 (5μm sediment) cartridge |
+| When the pressure gauge before F-01 reads 12 PSI with P-04 running, or every ~50 prints | Replace F-01 (5μm sediment) cartridge |
 | Every ~60 prints | Replace F-02 (KDF-55) cartridge |
 | Quarterly | Check accumulator pre-charge pressure (should hold 30 PSI) |
 | Quarterly | Inspect check valves CV-1 (X1 fill line) and CV-2 / CV-3 (the two waste legs, at the foot of the drain-riser spine) for proper seating |

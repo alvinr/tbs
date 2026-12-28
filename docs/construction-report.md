@@ -97,7 +97,7 @@ plumbing, the film-plane support, and the walkway.
 | 3.1 | Install the **pinhole-wall ply backing** (mounts the filter skid) | Phase 2 | ☐ |
 | 3.2 | Install **cantilevers on the far + right walls**, the right end with its two **combined corner plates** (right walkway ↔ film-plane beams) — *prime + seal the wall bolts (§3)* | Phase 2 | ☐ |
 | 3.3 | Install **cantilevers on the near wall** — *prime + seal the wall bolts (§3)* | 3.2 | ☐ |
-| 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste out to its 1.4 in-frame end, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.4) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
+| 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste out to its 1.4 in-frame end, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + the pressure gauge + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.4) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
 | 3.5 | **Extend plumbing** to the pinhole-wall panel | 3.4 | ☐ |
 | 3.6 | Install the **processing tray** | 3.2 | ☐ |
 | 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.8 sub-plate) | 1.8, 3.4 | ☐ |

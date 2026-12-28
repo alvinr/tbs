@@ -160,6 +160,8 @@ Processing tray sump (P-04 suction pickup)
         │
    3W-DV-02 ────────────────────────────→ IBC-4 waste (heavy contamination)
         │
+     PRESSURE GAUGE (change F-1 at 12 PSI)
+        │
        F-1 (5-micron MPP sediment)
         │
        F-2 (KDF-55 heavy-metal)

@@ -573,6 +573,8 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.2.18 — Let **P-04** run ~30 seconds to clear the sump.
 - [ ] A4.2.19 — Switch OFF the **master pump switch**.
 
+> **Water past the near walkway:** if water stands on the tray beyond the near walkway, close **BV-06** until it clears, with P-04 running.
+
 > **Visual check after pass 2:** blue shadows against white highlights. A faint image is underexposed — finish washing and drying first (pale prints darken as they dry); if still flat, re-expose at 1.5×.
 
 **Valve matrix**

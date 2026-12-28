@@ -28,6 +28,7 @@ import skid_at as pw
 import kernel as K
 import tbs_constants as t
 import water_kit_def
+import water_lines_def
 import water_routes
 from clip_rule import PIPE_LEAN
 from contact_rules import _RUN_NOT_A_PART as NO_MATERIAL
@@ -48,7 +49,7 @@ KNOWN = [       # (kind, line or clip, reason)
     ("SPAN", r"^Evap Flex Duct", "the cooler's loose duct outside; taken off for travel"),
 ]
 WAITING = []    # real faults, not yet decided: (kind, line or clip, decision), printed on every run
-CONNECTORS = re.compile(r"^(pvc-female-adapter-half|pvc-adapter-half|elbow|street-elbow|cap-street|tee-|coupling|ibc-npt-bushing|ibc-flex-barb|pump-swivel|bushing-reducer|valve|check-valve|sample-tap|bigblue)")
+CONNECTORS = re.compile(r"^(pvc-female-adapter-half|pvc-adapter-half|elbow|street-elbow|cap-street|tee-|pressure-gauge|coupling|ibc-npt-bushing|ibc-flex-barb|pump-swivel|bushing-reducer|valve|check-valve|sample-tap|bigblue)")
 
 
 def corners(line):
@@ -251,7 +252,7 @@ def main():
     a = ap.parse_args()
     parts, lines = everything()
     count = {"NEW": 0, "waiting": 0, "explained": 0}
-    for r in sorted(set(faults(parts, lines, [*water_kit_def.TEES, water_routes.TEE]))):
+    for r in sorted(set(faults(parts, lines, [*water_kit_def.TEES, water_routes.TEE, water_lines_def.GAUGE_TEE]))):
         wait, known = why(r, WAITING), why(r, KNOWN)
         state = "waiting" if wait else "explained" if known else "NEW"
         count[state] += 1

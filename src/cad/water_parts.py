@@ -14,7 +14,7 @@ import waterpanel_skid_def as SKID
 from part import Part, numbered
 
 # which component (and tag) a part of the water system belongs to, by its name: the first that fits
-WHERE = (("Skid plumbing", "Kit", r"ACC-02 (->|inlet hose)|DV-02 (feed|waste)|P-04 (suction|discharge)|SV-02 (->|inlet)|Tray sump|Sump line|CV-3|P-02 (->|discharge|riser|line)|F1 inlet|Filter F1 inlet|Skid (pipe|riser)"),
+WHERE = (("Skid plumbing", "Kit", r"ACC-02 (->|inlet hose)|DV-02 (feed|waste)|Pressure gauge|P-04 (suction|discharge)|SV-02 (->|inlet)|Tray sump|Sump line|CV-3|P-02 (->|discharge|riser|line)|F1 inlet|Filter F1 inlet|Skid (pipe|riser)"),
          ("Skid row (P-04 · SV-02 · DV-02)", "Kit", r"Pump P-04|ACC-02|3W-DV-02|SV-02|P-04 |Skid block"),
          ("Wall backing (ply)", "Backing", r"Wall backing|Filter board"),
          ("Solar-panel rest rails (filter skid)", "Backing", r"Solar rest rail|Rest-rail"),

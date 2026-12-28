@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Water system: a pressure gauge before filter F-01 (decision 128 c).** A 2in, 0 to 60 PSI gauge ($12.00) in a 1/2in tee ($1.40) on the riser, 1.65m above the floor, facing the walkway. The operating manual changes the sediment filter at 12 PSI, and closes BV-06 when water stands past the near walkway. Water System Sheet 1 names the hoses 5/8in.
 - **Water system: a hose at every pump, tank, filter and tote cap (decision 128 a).** All 25 lines are drawn with
   every connector and can be put together; before, 23 could not. 25 hoses (⅝in, wire-reinforced) with barbs and
   clamps take the short side steps, straight glued pipe the long runs. A pump comes off by hand, and a tote comes out

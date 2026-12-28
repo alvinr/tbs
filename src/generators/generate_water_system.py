@@ -435,6 +435,12 @@ def draw_sheet1():
 
     # feed into F1 bottom, serpentine F1→F2→F3, out F3 top → SV-01 → DV-01
     pipe(ax1, 150, L_FEED, 150, 86, C_BROWN); arrow_pipe(ax1, 150, 76.25, 150, 81.25, color=C_BROWN)   # feed rises into F1
+    gauge_x, gauge_y, r = 150, L_FEED + 8, 2.5      # on the riser to F1, its dial to the left
+    dial = gauge_x - 6 - r
+    ax1.plot([gauge_x, dial + r], [gauge_y] * 2, color=C_BROWN, lw=2.0, zorder=4)
+    ax1.add_patch(plt.Circle((dial, gauge_y), r, fc="white", ec=C_FRAME, lw=1.5, zorder=5))
+    ax1.plot([dial, dial + 1.5], [gauge_y, gauge_y + 1.5], color=C_FRAME, lw=1.2, zorder=6)
+    ax1.text(gauge_x + 3, gauge_y, "PRESSURE GAUGE\nF1 change at 12 PSI", ha="left", va="center", fontsize=5.4, color="#E65100")
     pipe(ax1, 150, 94, 150, 98.75, C_BROWN); pipe(ax1, 150, 98.75, 177.5, 98.75, C_BROWN); arrow_pipe(ax1, 160, 98.75, 170, 98.75, color=C_BROWN)
     pipe(ax1, 177.5, 98.75, 177.5, 94, C_BROWN); pipe(ax1, 177.5, 86, 177.5, 81.25, C_BROWN)
     pipe(ax1, 177.5, 81.25, 205, 81.25, C_BROWN); arrow_pipe(ax1, 187.5, 81.25, 197.5, 81.25, color=C_BROWN)
@@ -598,7 +604,7 @@ def draw_sheet1():
         (lambda x, y: valve(ax1, x, y, color=C_FRAME, size=1.4, zorder=8),            "BV-xx  Manual ball valve"),
         (lambda x, y: diverter(ax1, x, y, color="#757575", size=1.4, zorder=8),       "3W-DV / 3W-BV-05  3-way diverter / selector"),
         (lambda x, y: check_valve(ax1, x, y, 1, 0, color=C_BLACK, size=1.8, zorder=8), "CV-x  Check valve (arrow = permitted flow)"),
-        (lambda x, y: flex_conn(ax1, x, y, color=C_BLUE, horiz=True, amp=1.2, length=8, zorder=8), "Flex connector (½\" jumper)"),
+        (lambda x, y: flex_conn(ax1, x, y, color=C_BLUE, horiz=True, amp=1.2, length=8, zorder=8), "Hose (5/8in ID, on barbs)"),
         (lambda x, y: filter_sym(ax1, x, y - 0.4, label="F", zorder=8),               "F1–F3  Filter housing"),
         (lambda x, y: ext_port(ax1, x, y, color=C_FRAME, label="X", size=2.6, zorder=8), "X1/X3/X4  End-wall bulkhead port"),
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),

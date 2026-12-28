@@ -56,6 +56,7 @@ TIGHT = [                                                     # (inner, outer, w
     (r"", r"[Ff]illet weld", "welded"),
     (r"foam seal|EPDM|^Neoprene|boot \(neoprene\)", r"", "rubber or foam, pressed on"),
     (r"", r"foam seal|EPDM|^Neoprene|boot \(neoprene\)", "rubber or foam, pressed on"),
+    (r"^Pressure gauge 0-60 PSI", r"^Pressure gauge tee", "a taper pipe thread, sealed with tape"),
     (r"^Water in|^Half-circle jet|barbed tee|^Feed hose", r"^Side manifold|^Feed hose", "a pipe, its barb, its stripe or the water in it"),
     (r"stud M\d|^Hood rod|^Louver|spindle|^Rod end|^Ball stud|^Encased ceramic magnet", r"nut|washer|^Louver box frame|hold-down arm|^Two-arm knob", "a thread, or a nut's or washer's own part"),
     (r"^Press-fit nut", r"^Film frame angle", "pressed in"),

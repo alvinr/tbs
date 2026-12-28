@@ -29,6 +29,9 @@ HIGH, LOW = t.IBC_Z0_TOP, t.IBC_Z0_BOT
 V, CV = t.BV_SMC250["L"] / 2, t.CV_SMC685["L"] / 2                             # a shut-off's and a one-way valve's center to its face
 RIGHT, LEFT, FAR, NEAR, DOWN = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, -1)
 
+GAUGE_TEE = ("Pressure gauge tee", (2830, pw.SROW_YD, t.PWP_GAUGE_Z), FAR, UP)      # name, where its bores cross, toward the branch, along the run
+
+
 def real_elbow(line_name, n, kind, c, back, on, plug, color, tag):
     """One elbow at the maker's size: a hub and a tapered socket on each arm; a street elbow's plug is cut shorter, as fitted."""
     size, what = cp.FITTING[kind]
@@ -52,7 +55,7 @@ def real_elbow(line_name, n, kind, c, back, on, plug, color, tag):
 
 def line(name, pts, color, a="", b="", od=HALF, reg="pvc-half", at=None, stub=None):
     """One line of pipe, whole. Its ends `a` and `b`: "male" = the adapter in a port whose face the line starts or stops at, "fem" = an adapter whose
-    end stands there, for a hose barb or on a valve's thread, "tee" = the middle of a tee. With `at` = a point of it, also its two parts, which
+    end stands there, for a hose barb or on a valve's thread, "tee" = the middle of a tee, "gauge" = of the gauge's tee. With `at` = a point of it, also its two parts, which
     are built in different phases; `stub` = the name of the second."""
     pts, hub, out = [tuple(map(float, p)) for p in pts], [0, 0], []
     for k, (end, near) in enumerate(((0, 1), (-1, -2))):
@@ -60,6 +63,8 @@ def line(name, pts, color, a="", b="", od=HALF, reg="pvc-half", at=None, stub=No
         d = unit(sub(pts[near], q))
         if kind == "tee":
             hub[k] = t.TEE40_HALF["HALF"]
+        elif kind == "gauge":
+            hub[k] = t.GAUGE_TEE["HALF"]
         elif kind:
             size, reg_, word = (t.MA_4880K61, "pvc-adapter-half", "male") if kind == "male" else (t.FA_4880K81, "pvc-female-adapter-half", "female")
             q = q if kind == "male" else go(q, d, size["THR_ENG"])
@@ -200,7 +205,10 @@ def filtering():
     out += hose("P-04 discharge hose (pump -> SV-02)", on_thread("P-04 discharge hose", q, RIGHT), on_thread("SV-02 inlet", (x2 - tap, row, lz), LEFT))
     out += line("SV-02 -> DV-02", [(x2 + tap - t.FA_4880K81["THR_ENG"], row, lz), (x3 - t.DV_SMC639["BR_L"], row, lz)], BROWN, "fem", "male")
     feed = (pw.F1_HOSE_X, row, fz)
-    out += line("DV-02 feed -> F1 (recycle)", [(x3, row, lz + port), (x3, row, 1450), (2830, row, 1450), (2830, row, fz), feed], BROWN, "male", "fem")
+    out += line("DV-02 feed -> F1 (recycle)", [(x3, row, lz + port), (x3, row, 1450), (2830, row, 1450), GAUGE_TEE[1]], BROWN, "male", "gauge")
+    out += line("DV-02 feed, gauge -> F1 hose", [GAUGE_TEE[1], (2830, row, fz), feed], BROWN, "gauge", "fem")
+    out += bought.put("tee-gauge", None, *GAUGE_TEE[:2], x=GAUGE_TEE[2], z=GAUGE_TEE[3])
+    out += bought.put("pressure-gauge", None, "Pressure gauge 0-60 PSI", go(GAUGE_TEE[1], FAR, t.GAUGE_TEE["H"]), z=FAR, x=RIGHT)
     out += hose("F1 inlet hose (DV-02 feed -> filter)", threaded("DV-02 feed", feed, RIGHT), threaded("F1 inlet hose", (x1 - f - head, fy, fz), LEFT))
     for a, b, xa, xb in (("F1", "F2", x1, x2), ("F2", "F3", x2, x3)):
         out += line(f"{a} out -> {b} in", [(xa + f, fy, fz), (xb - f, fy, fz)], BROWN, od=ONE, reg="pvc-1in")

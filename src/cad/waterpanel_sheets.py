@@ -275,7 +275,7 @@ def sheet2():
         (4250, 1048, "DV-02 waste → IBC-4\n(ribbon, CV-3 at the merge)", WASTE), (4500, 400, "FROM P-02 (corridor,\nunder-walkway ribbon)", BROWN), (4500, cp.RIBBON_Z, "UNDER-WALKWAY RIBBON", BROWN), (4620, 2374, "Circuit C1 feed to the corridor", CCT)], ha="right", fs=6)
     column(v, R, [
         (f[1] - 60, 2281, f"HEAD Z={fmt_mm(t.PWP_FILTER_CAP_Z)} AFF (port line)", GREY), (f[1] - 60, 1760, f"Big Blue 4.5in×20in housing: {fmt_dia(t.BB_OD)}\nsump to Z{t.PWP_FILTER_BOT_Z}, head Z{t.PWP_FILTER_HEAD_Z}–{t.PWP_FILTER_TOP_Z}", GREY),
-        (2830, 1600, "DV-02 feed → F-01 (recycle)", BROWN), (3196, 560, "Tray sump → P-04 suction", BROWN), (f[1] - 30, 1200, "P-04 Shurflo 2088, 12V · 3.5 GPM\nopen, off at 45 PSI (tray-drain pump)", GREY),
+        (2830, 1530, "DV-02 feed → F-01 (recycle)", BROWN), (2850, t.PWP_GAUGE_Z, "PRESSURE GAUGE 0–60 PSI:\nchange F-01 at 12 PSI", GREY), (3196, 560, "Tray sump → P-04 suction", BROWN), (f[1] - 30, 1200, "P-04 Shurflo 2088, 12V · 3.5 GPM\nopen, off at 45 PSI (tray-drain pump)", GREY),
         (3240, t.SOLAR_REST_RAIL_Z[1], "SOLAR REST RAILS (2×4), for\nthe stowed panels", PLYC), (2790, 240, "ply left edge X2780, bottom Z200", PLYC), (2790, t.SUMP_SUCTION_WALL_RUN_Z, f"FROM TRAY SUMP\n(along the wall at Z{t.SUMP_SUCTION_WALL_RUN_Z})", BROWN),
         (2860, 998, "ACC-02 → BV-05 spray selector", BROWN), (2799, 1850, "Circuit C2 cable to P-04", CCT), (3000, 55, "BLUE TRUNK, on wall clips,\nto BV-05 and TAP-01", BLUE)], fs=6)
     v.lead(f[2], t.PWP_SV02_Z, x + 140, y + 200, "SV-02 (pH sample)", color=GOLD, bbox=dict(fc="white", ec="none", pad=0.6))

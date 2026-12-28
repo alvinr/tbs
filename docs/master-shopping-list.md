@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,623 | $5,341 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,307 | $11,847 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,321 | $11,861 |
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,423** | **~$48,779** |
+| **TOTAL (base build + 50-print run)** | **~$39,437** | **~$48,793** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,288–$8,148 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,820–$12,549 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,282–$7,069 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,295–$7,082 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,185–$5,046 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **647** | **$40,183–$48,129** |
+| **Total** | | **649** | **$40,196–$48,142** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -537,6 +537,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [1/2" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812033) (PVC023000600HD) | 61 ea | Local fab | water | right | $45 |
 | [1/2" PVC Sch-40 slip coupling](https://www.homedepot.com/p/203811331) (PVC021000600HD) | 5 ea | Local fab | water | right | $4 |
 | [1/2" PVC Sch-40 slip tee](https://www.homedepot.com/p/203812195) (PVC024000600HD) | 6 ea | Local fab | water | right | $5 |
+| [1/2" PVC Sch-40 tee with a 1/4" FNPT branch (Spears 402-072)](https://www.pvcfittingsonline.com/products/1-2-x-1-4-sch-40-pvc-reducing-tee-socket-x-fipt-402-072) (402-072) | 1 ea | PVC Fittings Online | water | right | $1 |
 | [1/2" PVC Sch-40 threaded street elbow, MNPT × FNPT (Spears 412-005)](https://maxx-supply.com/elbow-90-degree-street-mpt-x-fpt-pvc-schedule-40-1-2-412-005/) (412-005) | 8 ea | Maxx Supply | water | right | $7 |
 | [1/2" PVC slip×MNPT male adapter](https://www.homedepot.com/p/203811636) (PVC021090600HD) | 42 ea | Local fab | water | right | $33 |
 | [1/2" PVC socket×FNPT female adapter](https://www.mcmaster.com/4880K81/) (4880K81) | 21 ea | McMaster-Carr | water | right | $15 |
@@ -568,9 +569,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Lifegard R441008 ½" FIT low-profile strainer — tray-sump pickup](https://www.saltwateraquarium.com/low-profile-suction-strainer-1-2-slip-lifegard/) (R441008) | 1 ea | SaltwaterAquarium.com | tray | center | $5 |
 | [pH sample valve (SV-01) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
+| [Pressure gauge, 2" dial, 0-60 PSI, 1/4" MNPT back mount (ProSense G20-BD60-4CB)](https://cdn.automationdirect.com/static/specs/cutsheet/G20-BD60-4CB_cutsheet.pdf) (G20-BD60-4CB) | 1 ea | AutomationDirect | water | right | $12 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,822–$1,862** |
+| **plumbing-fittings subtotal** | | | | | **$1,835–$1,875** |
 
 ### seals-gaskets
 
@@ -827,9 +829,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | — | 5 | adhesives-finishes, fasteners-hardware, seals-gaskets | $35–$73 |
 | Nassau National Cable | 1 | electrical-distribution | $70 |
 | The Cary Company | 1 | plumbing-fittings | $66 |
+| AutomationDirect | 2 | electrical-distribution, plumbing-fittings | $64 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
 | B&H | 1 | tools-safety | $58 |
-| AutomationDirect | 1 | electrical-distribution | $52 |
 | DK Hardware | 1 | electrical-distribution | $22–$50 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $34–$50 |
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
@@ -846,8 +848,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Global Industrial | 1 | fasteners-hardware | $20 |
 | Newegg | 1 | electrical-distribution | $9–$16 |
 | FindTape | 1 | seals-gaskets | $16 |
+| PVC Fittings Online | 3 | plumbing-fittings | $14 |
 | Speedy Metals | 2 | aluminum, steel-structural | $9–$13 |
-| PVC Fittings Online | 2 | plumbing-fittings | $12 |
 | Belleville Springs | 1 | fasteners-hardware | $6–$12 |
 | DripWorks | 1 | plumbing-fittings | $11 |
 | Maxx Supply | 1 | plumbing-fittings | $7 |

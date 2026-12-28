@@ -2191,6 +2191,11 @@ EL90_STREET_NPT = {"H": 35.7, "G": 18.3, "H1": 27.0, "M1": 28.6, "THR_ENG": 13.6
 EL90_STREET_UP = EL90_STREET_NPT["H"] - EL90_STREET_NPT["THR_ENG"]       # 22.1 — its center above the bushing
 # Charlotte PVC021121800HD, 1in × 1/2in NPT bushing in the filters' first and last port (bushing-reducer). HEAD, its height outside the port, is estimated.
 REDUCER_1_HALF = {"HEAD": 8.0, "D_HEAD": 38.0, "THR": 17.0, "D_THR": 33.4}
+# Spears 402-072, 1/2in slip tee with a 1/4in FNPT branch (Spears Sch 40 dimension sheet: G 3/8, H 1-1/8, L 2-1/4, M 1-1/16, M1 13/16in; H1 1-1/8).
+GAUGE_TEE = {"HALF": 28.6, "H": 28.6, "SOCK_DEPTH": 19.1, "D_BODY": 27.0, "D_BRANCH": 20.6}
+# ProSense G20-BD60-4CB, 0-60 PSI gauge, 1/4in male NPT at the center of its back (maker's drawing): dial Ø54.8, case 28.1 deep, 46.9 over all, 14 flats.
+GAUGE_G20 = {"D": 54.8, "CASE": 28.1, "L": 46.9, "FLATS": 14.0, "D_THR": 13.7, "THR_ENG": 10.2}
+PWP_GAUGE_Z = 1650                                            # the gauge on the riser to filter F1, at eye height from the walkway
 # McMaster 9173K31 — 1/4in Sch80 dark-gray PVC pipe adapter, NPT male x plain end, 2in long (eng-specs/9173K31...pdf).
 # Sample spout in each 3525N13 sampling outlet. Labeled: OD 0.540in, 0.40in thread engagement.
 NIP_9173K31 = {"L": 50.8, "D": 13.7, "THR_ENG": 10.2}

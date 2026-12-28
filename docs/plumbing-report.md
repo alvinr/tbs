@@ -56,7 +56,7 @@ Three 4.5"×20" Big Blue filter housings in a horizontal bank mounted on
 the pinhole wall — the heads pinned just under the
 container's top side rail (8mm clear of its underside), the sump bowls hanging below — so the walkway stays clear and the
 operator reaches up to service them. The **tray drain** feeds the filters: tray sump
-→ P-04 → SV-02 sample tap → 3W-DV-02 → F-01 (5μm sediment) → F-02 (KDF-55) →
+→ P-04 → SV-02 sample tap → 3W-DV-02 → pressure gauge → F-01 (5μm sediment) → F-02 (KDF-55) →
 F-03 (carbon) → SV-01 sample tap → 3W-DV-01. The tray-drain skid row (P-04·SV-02·DV-02)
 sits directly under the filters; ACC-02 (the recycle-spray damper for P-02) is at the
 panel's center-bottom.
@@ -78,11 +78,15 @@ bodies. Each bracket machine-screws through 25mm plywood-offcut standoff blocks 
 tee-nuts in the 18mm ply backing, giving sump-bowl clearance — no fabricated bracket (see the
 **DETAIL — HOUSING MOUNT (section)** inset on the panel elevation above).
 
+**Pressure gauge:** a 2" gauge, 0–60 PSI ([ProSense G20-BD60-4CB](https://cdn.automationdirect.com/static/specs/cutsheet/G20-BD60-4CB_cutsheet.pdf)), stands on the riser to F-01, 1.65m above the
+floor and facing the walkway, in a 1/2" tee with a 1/4" threaded branch ([Spears 402-072](https://www.pvcfittingsonline.com/products/1-2-x-1-4-sch-40-pvc-reducing-tee-socket-x-fipt-402-072)). It shows how clogged the filters
+are: change the sediment cartridge when it reads 12 PSI with P-04 running. Past that P-04 no longer keeps up with the spray, and water stands in the tray.
+
 **Head clearance:** the 20" sumps hang at roughly shoulder height for the 1.75m scale operator. 10" cartridges would clear the head, but at half the change interval.
 
 | Stage | Cartridge | Removes | Replace every |
 |-------|-----------|---------|--------------|
-| F-01 | 5μm MPP sediment | Gross sediment, fiber lint, Prussian blue particles | ~50 prints |
+| F-01 | 5μm MPP sediment | Gross sediment, fiber lint, Prussian blue particles | 12 PSI on the gauge, or ~50 prints |
 | F-02 | KDF-55 | Dissolved iron from ferricyanide wash water | ~60 prints |
 | F-03 | CTO carbon block | Residual organics, color | ~40 prints |
 
@@ -507,6 +511,8 @@ Tray sump
   SV-02  (pH sample)
     │
  3W-DV-02 ──────────────→ IBC-4 waste (heavy contamination)
+    │
+  Pressure gauge  (0–60 PSI)
     │
  1/2"→1" bushing
     │

@@ -510,6 +510,7 @@ FUNDING_L2_ITEMS = (      # (row label, low, high) for ONE deployment
     ("Location permit (public land, non-commercial art use)", 0, 300),
     ("Water resupply (one fill of the clean-water tanks)", 25, 50),
 )
+WASTE_COLLECTION = "Waste-water collection (licensed hauler, one pickup)"   # unpriced: no quote yet, shown as TBC
 FUNDING_L2 = tuple(FUNDING_DEPLOYMENTS * sum(r[i] for r in FUNDING_L2_ITEMS) for i in (1, 2))   # all deployments
 FUNDING_L3 = (2000, 5000) # videography ($1,000–2,500) + photography ($500–1,000) + publication ($500–1,500)
 
@@ -519,8 +520,9 @@ def emit_funding_level2() -> str:
     n = FUNDING_DEPLOYMENTS
     out = [f"| Item | One deployment | {n} deployments |", "|------|------|------|"]
     out += [f"| {label} | ${lo:,}–{hi:,} | ${n * lo:,}–{n * hi:,} |" for label, lo, hi in FUNDING_L2_ITEMS]
+    out.append(f"| {WASTE_COLLECTION} | TBC | TBC |")
     one = tuple(sum(r[i] for r in FUNDING_L2_ITEMS) for i in (1, 2))
-    out.append(f"| **Level 2 total** | **~${one[0]:,}–{one[1]:,}** | **~${FUNDING_L2[0]:,}–{FUNDING_L2[1]:,}** |")
+    out.append(f"| **Level 2 total, before waste collection** | **~${one[0]:,}–{one[1]:,}** | **~${FUNDING_L2[0]:,}–{FUNDING_L2[1]:,}** |")
     return "\n".join(out)
 
 
@@ -835,7 +837,8 @@ def emit_running_per_deployment() -> str:
             ("Location permit (§12.3)", (PERMIT_LOCATION[0], PERMIT_LOCATION[-1]))]
     out = ["| Item | Cost |", "|------|------|"]
     out += [f"| {lbl} | {_rng(t)} |" for lbl, t in rows]
-    out.append(f"| **Per-deployment overhead** | **~{_rng((sum(t[0] for _, t in rows), sum(t[1] for _, t in rows)))}** |")
+    out.append(f"| {WASTE_COLLECTION} | TBC |")
+    out.append(f"| **Per-deployment overhead, before waste collection** | **~{_rng((sum(t[0] for _, t in rows), sum(t[1] for _, t in rows)))}** |")
     return "\n".join(out)
 
 

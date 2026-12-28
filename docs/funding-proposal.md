@@ -119,7 +119,8 @@ Transport, permits, and water for the three public deployments. One fill of the 
 | Commercial transport (short haul, 30–100 miles, round trip) | $1,000–2,400 | $3,000–7,200 |
 | Location permit (public land, non-commercial art use) | $0–300 | $0–900 |
 | Water resupply (one fill of the clean-water tanks) | $25–50 | $75–150 |
-| **Level 2 total** | **~$1,025–2,750** | **~$3,075–8,250** |
+| Waste-water collection (licensed hauler, one pickup) | TBC | TBC |
+| **Level 2 total, before waste collection** | **~$1,025–2,750** | **~$3,075–8,250** |
 <!-- END costing:funding-level2 -->
 
 ### Level 3 — Documentation (+$2,000–5,000)
@@ -132,7 +133,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,851–59,026<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,851–59,026<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
 
 ## 7. Timeline
 A 12-month build and deployment program:

@@ -282,8 +282,37 @@ def pick_tags(tags, ghost=("Shell", "Shell Far"), wall=False, extra=lambda p, v:
     return f
 
 
-def no_drum(p, v):
-    return tag_of(p) != "Light Trap" or v[:, 0].min() > -120
+def phase_of(p, v):
+    """The building phase (docs/proposal-brochure.md, The order of building) that puts this part in."""
+    tag = tag_of(p)
+    if tag == "Light Trap" and v[:, 0].min() <= -120:
+        return 5
+    if p[0].startswith(("Depth rail", "Rail lip")):
+        return 3
+    return next((n for n, tags in PHASES.items() if tag in tags), None)
+
+
+def pick_phase(now):
+    """The container after phase `now`: that phase's parts in color, what was there already in gray."""
+    def f(p, v):
+        tag = tag_of(p)
+        if tag == "Shell Far":
+            return None
+        if tag == "Shell":
+            return (150, 156, 162), .12, ()
+        if tag == "Shell Floor":
+            return (222, 222, 218), 1.0, ()
+        phase, style = phase_of(p, v), shown(p)
+        if phase is None or phase > now or style is None:
+            return None
+        col, al, planes = style
+        if p[0].startswith("ACM backing"):
+            return (70, 122, 182), .16, planes
+        if phase < now:
+            gray = sum(col) / 3
+            col = tuple(round(.12 * c + .28 * gray + .60 * 214) for c in col)
+        return col, al, planes
+    return f
 
 
 # View keys: cam = (position, look-at, up, view angle); marks = (text, model point or (x, z) on the film, Top/Bottom row);
@@ -294,11 +323,13 @@ PIN_CUT = (cut_x(PH_X, -1),)
 SECTION = dict(pick=pick_through_pinhole, film=PIN_CUT, light=PIN_CUT, size=(1640, 1900), fs=1.6, top=12, bot=12,
                cam=((-2100, 700, 1950), (3000, 1180, 1190), UP, 37))
 VIEW = dict(size=(2000, 1250), fs=1.0)
-BUILD = dict(VIEW, cam=((-2700, -8000, 5600), (2550, 1000, 850), UP, 32))
+BUILD = dict(VIEW, cam=((7800, 10360, 5600), (2550, 1360, 850), UP, 32),
+             lights=[((8100, 9400, 9000), .55), ((-3900, 6400, 6000), .32), ((3000, 1200, 12000), .2)])
 SYSTEM = dict(size=(1500, 940), cam=((-3100, -8300, 6100), (2020, -150, 760), UP, 30))
-FIRST = {"IBC Rack", "IBC Stack", "Light Trap", "Pivot Axle", "Light Seal"}
-FRAMED = FIRST | {"Walkways", "Combined Plate", "Processing Tray", "Plumbing Panel", "Water Plumbing", "Water Hookups"}
-WIRED = FRAMED | {"Electrical", "Lighting", "Fans", "Fan Wiring", "EP Ext Wiring", "Shelf", "Evap Cooler"}
+PHASES = {1: {"IBC Rack", "IBC Stack", "Light Trap", "Pivot Axle", "Light Seal"},
+          3: {"Walkways", "Combined Plate", "Processing Tray", "Plumbing Panel", "Water Plumbing", "Water Hookups"},
+          4: {"Electrical", "Lighting", "Fans", "Fan Wiring", "EP Ext Wiring", "Shelf", "Evap Cooler"},
+          5: {"Film Plane", "Pinhole", "Spray Bar"}}
 
 VIEWS = {
     "whole": dict(
@@ -312,7 +343,7 @@ VIEWS = {
     "lengthwise": dict(
         title="2  Cut lengthwise, looking at the pinhole wall", pick=pick_lengthwise, lights=INDOOR,
         people=[(820, 420, 140, 180)], cam=((2560, 9200, 2700), (2560, 600, 1130), UP, 32.6), fs=1.85, top=215, bot=205,
-        marks=[("Water tanks\nand pump corridor", (5300, 546, 1900), "T"),
+        marks=[("Processing tanks\nand pump corridor", (5300, 546, 1900), "T"),
                ("Three-stage\nwater recycling", (3638, 200, 2100), "T"),
                ("Solar charging, battery\nand controls", (2030, 180, 1500), "T"),
                ("Cooled air inlet", (1330, 180, 1900), "T"), ("Revolving light-trap\ndoor", (-420, 1170, 2050), "T"),
@@ -328,7 +359,7 @@ VIEWS = {
     "swing": dict(
         SECTION, pose=("Swing", -20 / MAX_SWING_DEG), ghost=[((4529, 2180, 2420), (4600, 1500, 2470), (4400, 880, 2420))],
         marks=[(f"Film swings up to {MAX_SWING_DEG:.0f}°\neach way", (4550, 1700, 2446), "T"),
-               ("Water tanks", (4693, 500, 2150), "T"), ("Walkway", (2700, 2130, 140), "B"),
+               ("Processing tanks", (4693, 500, 2150), "T"), ("Walkway", (2700, 2130, 140), "B"),
                ("Developing tray", (2700, 1100, 40), "B"), ("Spray bar, parked", (2442, 322, 62), "B")]),
     "combo": dict(
         SECTION, pose=("Combo", -.7),
@@ -368,11 +399,7 @@ VIEWS = {
                ("Evaporative cooler", (1330, -384, 500), "B"), ("600W solar array", (1174, -1439, 423), "B")]),
     "view-walk": dict(VIEW, pick=pick_tags({"Walkways", "Combined Plate"}),
                       cam=((-1300, -4300, 3900), (2450, 1180, 0), UP, 33)),
-    "build-1": dict(BUILD, pick=pick_tags(FIRST, extra=no_drum)),
-    "build-3": dict(BUILD, pick=pick_tags(FRAMED, extra=no_drum)),
-    "build-4": dict(BUILD, pick=pick_tags(WIRED, extra=no_drum)),
-    "build-5": dict(BUILD, film=(), pick=pick_tags(WIRED | {"Film Plane", "Pinhole", "Spray Bar"}),
-                    people=[(2700, 170, 140, 180)]),
+    **{f"build-{n}": dict(BUILD, pick=pick_phase(n)) for n in PHASES},
     "system-camera": dict(SYSTEM, title="Camera and light trap", film=(), light=(), pick=pick_system(
         {"Pinhole", "Film Plane", "Combined Plate", "Light Trap", "Pivot Axle", "Light Seal"})),
     "system-water": dict(SYSTEM, title="Water", pick=pick_system(

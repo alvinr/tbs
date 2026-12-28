@@ -114,15 +114,19 @@ In a view camera the photographer tilts the lens board and the film to control p
 
 The muslin is held on a flat, rigid panel that can be tilted (top toward the pinhole, bottom away, or the reverse) up to <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°, or swung (one side toward the pinhole, the other away) up to <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Where the film sits nearer the hole, the picture is compressed. Where it sits farther away, the picture is stretched. Tilt makes verticals converge or spread; swing makes one side of the picture loom over the other.
 
-![Swing, tilt, and both together. Below each pose is the picture it would record of the same scene.](proposal-3-swing-and-tilt.jpg "full")
-
 This is a compositional tool. The photographer decides the shape of the world in the picture before the exposure begins, by sliding four corners along four rails and locking them. Nothing is corrected or altered afterward.
 
 Tilt and swing can also be combined, within the length of the rails: at the full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt there is room for <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° of swing, and at the full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing there is room for <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->° of tilt.
 
 ## Seven positions of the film
 
-Each picture below was calculated by tracing light from the scene through the pinhole to the film. On the left is a flat checkered wall eight meters away. On the right is a street with two figures standing in it. The pictures are upside down, as the film records them.
+The next page shows the film moving inside the camera: swung, tilted, and both together. The pages after it show what the film records in seven positions, from flat to the limit of the rails.
+
+![Swing, tilt, and both together. Below each pose is the picture it would record of the same scene.](proposal-3-swing-and-tilt.jpg "full")
+
+<!-- brochure:pagebreak -->
+
+Each picture was calculated by tracing light from the scene through the pinhole to the film. On the left is a flat checkered wall eight meters away. On the right is a street with two figures standing in it. The pictures are upside down, as the film records them.
 
 ![Film flat against the back wall. Nothing is distorted; this is the reference.](film-plane-distortion-r0.png)
 
@@ -137,8 +141,6 @@ Each picture below was calculated by tracing light from the scene through the pi
 ![Full swing. One side is compressed and the other stretched, so the two figures no longer match in size.](film-plane-distortion-r5.png)
 
 ![Tilt and swing together, at the limit of the rails. No two lines of the grid stay parallel.](film-plane-distortion-r6.png)
-
-<!-- brochure:pagebreak -->
 
 ## How large things appear
 
@@ -424,13 +426,15 @@ The camera is assembled inside the container, so the order matters. The heavy, i
 | 4. Electrical | Panel, battery, lights and wiring | Every circuit and emergency stop is tested |
 | 5. Camera | Pinhole, film plane, drum and spray bar | The film moves through its full range in total darkness |
 
+The views below look in through the back wall, toward the pinhole. In each one the parts added in that phase are in color, and everything already in place is gray.
+
 ![Phase 1: the tanks, their frame and the hinged panel.](proposal-build-1.jpg)
 
-![Phase 3: tray, walkway, plumbing and filters.](proposal-build-3.jpg)
+![Phase 3: tray, walkway, film rails, plumbing and filters.](proposal-build-3.jpg)
 
 ![Phase 4: power, lights, fans and cooler.](proposal-build-4.jpg)
 
-![Phase 5: pinhole, film plane, drum and spray bar.](proposal-build-5.jpg)
+![Phase 5: pinhole, film plane, drum and spray bar. The film panel is drawn see-through.](proposal-build-5.jpg)
 
 Phase 2 is the safeguard in the plan. No two used containers are quite alike. Parts that depend on the interior are not ordered until the container has been measured, which protects the budget from expensive mistakes.
 

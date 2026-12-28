@@ -497,7 +497,8 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Transport (short haul, commercial hire — §2 delivery line) | $300–$800 |
 | Water resupply (tanker) | $25–$50 |
 | Location permit (§12.3) | $0–$500 |
-| **Per-deployment overhead** | **~$325–$1,350** |
+| Waste-water collection (licensed hauler, one pickup) | TBC |
+| **Per-deployment overhead, before waste collection** | **~$325–$1,350** |
 <!-- END costing:running-per-deployment -->
 
 ---

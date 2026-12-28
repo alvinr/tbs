@@ -3894,7 +3894,7 @@ assert WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L < -(WALKWAY
 RWK_SHELF_T, RWK_UPSTAND_T = 3/8 * 25.4, 5/16 * 25.4   # wall-cleat shelf · corner-plate upstand (mm) — 3/8 · 5/16in plate
 RWK_LOCK_TOP_L, RWK_LOCK_SIDE_L = WALKWAY_CLIP_SCREW_L, 20                 # 91280A342 · 91287A137 (mm)
 RWK_LOCK_CLR_D = 6.6                                     # M6 clearance (ISO 273 medium)
-RWK_LOCK_YD_CLEAT, RWK_LOCK_YD_PLATE = 27, 38            # screw stations off the wall's inner face (mm)
+RWK_LOCK_YD_CLEAT, RWK_LOCK_YD_PLATE = 45, 38            # screw stations off the wall's inner face (mm); the cleat's stands clear of the corner grating clip's rivet nut
 RWK_LOCK_SPOT_D, RWK_LOCK_SPOT_DEPTH = 14, 1             # upstand spot-face for the rivet-nut flange (mm)
 RWK_LOCK_TAIL = round(RWK_LOCK_TOP_L - RWK_AH - RWK_SHELF_T, 1)            # 5.1 — left screw's tip below the shelf (mm)
 assert 2 <= RWK_LOCK_TAIL <= 6, "left beam lock: full thread in the shelf, short tail below it"

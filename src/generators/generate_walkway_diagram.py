@@ -3013,7 +3013,7 @@ def sheet11():
     draw_notes(axC, ["WALL CLEAT NOTES:",
                      f"1. {fmt_in(RWK_CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
                      f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-                     f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
+                     f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw {fmt_mm(RWK_LOCK_YD_CLEAT)} from the wall (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf). Where a grating bar meets the screw's head, notch the bar over it.",
                      "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
                      ], a2 + 5, -30, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,
                wrap=70, width=b2 - a2 - 10)

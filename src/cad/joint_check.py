@@ -59,7 +59,6 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("PROUD", r"^Clip block screw", "", "from the back of the board into a pipe clip's ply block, which water_clips_def draws"),
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
-    ("THIN", r"^Beam lock screw, cleat", r"^Grate clip", "decision 131: the lock screw and the grate clip stand 3mm apart in the top of the right walkway's inner beam"),
     ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
 ]
 

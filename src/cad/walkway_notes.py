@@ -15,7 +15,7 @@ from tbs_constants import (PUMP_PIPE_OD, PVC45_SOCKET, RWK_COVER_RUBBER_T, RWK_C
                            LEFT_WK_CANT_WIDE_REACH, M12_CLR_D, NEAR_GRATE_HOLES, PANEL_FLOOR_GAP, PROC_OPEN_AREA, PROC_OPEN_X_L, PROC_OPEN_X_R,
                            PROC_TRAY_GUTTER_W, PROC_TRAY_SLOPE, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_FAR, PROC_TRAY_YD_NEAR, RAIL_OFF_BOT,
                            RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_BEARER_W, RWK_BEARER_XS, RWK_CLEAT_WALL_BOLTS, RWK_GRATE_Z,
-                           RWK_LOCK_TAIL, RWK_SHELF_T, RWK_X_L, RWK_X_R, RWK_X_UP, SOLAR_N, SOLAR_PANEL_L, SOLAR_STOW_X0, SP2_CLEAR_D, SP2_PILOT_D,
+                           RWK_LOCK_TAIL, RWK_LOCK_YD_CLEAT, RWK_SHELF_T, RWK_X_L, RWK_X_R, RWK_X_UP, SOLAR_N, SOLAR_PANEL_L, SOLAR_STOW_X0, SP2_CLEAR_D, SP2_PILOT_D,
                            SPRAY_BAR_SLIT_W, SPRAY_BAR_SLIT_X, SIDE_ANGLE_LEG, STEEL_ANGLE_T, SWING_LOCK_DEG, WALKWAY_ARM_REACH,
                            WALKWAY_ARM_REACH_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE,
                            WALKWAY_BRACKET_ARM_Z0, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_Z_LO,
@@ -289,7 +289,7 @@ def w11c():
         "WALL CLEAT NOTES:",
         f"1. {fmt_in(D.CLEAT_T)} steel back-plate (inside) + exterior plate sandwich the wall on {RWK_CLEAT_WALL_BOLTS}× M12"
         f" (WF3), one below the shelf and one above the beam, both clear of it. Qty 2 (near + far, left corners).",
-        f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf).",
+        f"2. The shelf is welded to the back-plate (WW8), underneath along its whole length and on top beside the beam. The inner long beam bears on it, locked by one M6 screw {fmt_mm(RWK_LOCK_YD_CLEAT)} from the wall (WF7; tail {fmt_mm(RWK_LOCK_TAIL)} below the shelf). Where a grating bar meets the screw's head, notch the bar over it.",
         "3. Crush sleeve cut to the measured corrugation hollow; seal the exterior holes.",
     ]
 

@@ -393,7 +393,7 @@ FASTENERS = [
      f"([95105A183](https://www.mcmaster.com/95105A183/), Ø{k.WALKWAY_CLIP_RIVNUT_DRILL} drill) in the tube top wall; tapped M{k.WALKWAY_CLIP_SCREW_D} in a solid flat-bar arm",
      "316 SS clip; zinc 8.8 screw + zinc steel rivet nut", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece but the {k.RWK_COVER_SCREW_N} under the pipe cover", "snug (~5 N·m)", "—", "—"),
     ("WF7", "Right-walkway beam locks — inner beam → wall-cleat shelf · outer beam → corner-plate upstand",
-     f"M6×{k.RWK_LOCK_TOP_L} hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf · M6×{k.RWK_LOCK_SIDE_L} hex "
+     f"M6×{k.RWK_LOCK_TOP_L} hex ([91280A342](https://www.mcmaster.com/91280A342/)) down into an M6 tap in the shelf, {k.RWK_LOCK_YD_CLEAT}mm from the wall; a grating bar that meets its head is notched over it · M6×{k.RWK_LOCK_SIDE_L} hex "
      f"([91287A137](https://www.mcmaster.com/91287A137/)) from outboard into an M6 rivet nut in the beam wall",
      "zinc 8.8 · 18-8", "1/cleat × 2 + 1/plate × 2 = 4", "snug (~5 N·m)", "—", "Loctite 243"),
 ]

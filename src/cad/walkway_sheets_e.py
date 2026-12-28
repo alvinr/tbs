@@ -137,7 +137,9 @@ def sheet11():
     v.lead(T + 2, shelf - st - 2, X(75), Z(44), f"WW8 · {WW['WW8']}\n(shelf → back-plate)", color=WELD_C, relpos=(0, 0.5), **c)
     v.dv(X(-82), zlo, zhi, fmt_mm(zhi - zlo), right=False, ref=-D.WALL - T)
     v.dv(X(-82), 0, zlo, fmt_mm(zlo), right=False)
-    v.dh(0, D.SHELF_D, Z(20), fmt_mm(D.SHELF_D), above=False, ref=shelf - st)
+    v.dh(0, D.SHELF_D, Z(20) - 3, fmt_mm(D.SHELF_D), above=False, ref=shelf - st)
+    v.dh(0, t.RWK_LOCK_YD_CLEAT, Z(20) + 3.5, fmt_mm(t.RWK_LOCK_YD_CLEAT), above=False, ref=shelf - st - t.RWK_LOCK_TAIL)
+    v.lead(33, t.RWK_ARM_TOP + t.WALKWAY_GRATE_T + 6, X(75), Z(188), "WF5 · grating clip screw (Sheet 10)", relpos=(0, 0.5), **c)
     v.dh(-D.WALL - T, -D.WALL, Z(zhi) + 4, fmt_in(T), fs=6)
     # wall cleat plate, from the room
     v = about(s, 432, Z(zlo) - 2, 60, (zhi - zlo) * k + 4, k, D.CLEAT_X, (zlo + zhi) / 2, None, "near")

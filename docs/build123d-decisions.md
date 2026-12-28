@@ -21,10 +21,10 @@ a sign-off is never out of date without showing it.
 | Light trap (`drum`) | 13: `lighttrap-sheet1` to `lighttrap-sheet13` | Signed off by the owner, with three changes | 2026-12-27 | 1. Sheet 4: rivets through both flanges of each brush holder. 2. Sheet 5: leader lines as short as possible while clear of the drawing, and the same as a general check on every sheet. 3. Sheet 8: the drum lock itself shown in cross section | `156df9c8e` | Decision 113 (gasket ring removed): no sheet drew the ring, so none changes. It is gone from the 3D models, report and costs. `6ffeecf49`, drawing only, no part or size changed: threads are drawn on every bolt and screw and in every tapped hole, right through a tapped plate, as asked for all sheets on 2026-12-27; no white box stands behind a label on a part; screws have their points; Sheet 4's rim angle leader no longer crosses a dimension, Sheet 5's mount-plate labels stand apart and clear of the weld. 2026-12-27, two labels moved and nothing else, agreed beforehand: Sheet 4 "11.1mm GRIP" now stands above the cap, and Sheet 11 "52.3mm STANDOFF" to the left of the stile, so neither lies across a part |
 | Hinged panel (`panel`) | 20: `hingepanel-sheet1` to `hingepanel-sheet20` | Signed off by the owner, after a second review with all eight points and the threads in | 2026-12-27 | 1. Sheet 2: show how the frame is secured to the post. 2. Sheet 3: the person centered in the drum. 3. Sheet 4: the hinge frame's connection to the pivot post. 4. and 5. Sheets 6 and 11: white boxes behind text look like cut slots. 6. and 7. Sheet 13 Detail C and Sheet 16: screws need their points. 8. Sheet 20: how is the HDPE secured in the U-channel? "let me review after the changes" (2026-12-27) | `7de020322` | Nothing yet. Before the sign-off, labels that ran across a part's edge moved on Sheets 1, 10, 14, 15 and 18; no part or size changed. Still to come: decision 119 (the hub), if built, changes Sheets 10 and 14, and those two then go back to the owner |
 | Film plane (`film`) | 20 | Signed off by the owner, after a second review with all seven points in | 2026-12-27 | "1. sheet e5, we are missing the view of the rail break (beam hides it), we perhaps need another diagram from the film brake side 2. sheet e6 - the tie rob end doe snot have its thread 3. sheet f2/3/4/8/9 - we hve been doing fab sheets in black & white, why doe sthis have color? 4. sheet f3 - details G, the CSK bolts look too close together 5. sheet f6 - detail a, the distance from the top holes doe snot have a dim v 6. sheet f7 - the dim v's are nost nested by hight like the orginal 7. sheet f9 - detail d, the left vertical is not aligned with the seat edge". Second review: "film plane: signed off" | Points 1, 2, 3, 5 and 6 are drawn (2026-12-27): E5 has a View D of the rail brake from the web side; the rod end and the other bought parts show their threads; every F sheet is black and white, parts told apart by hatching; F6 has the 25.4mm; dimensions nest shortest inside on every film sheet. Points 4 and 7 were design faults, approved as 126 and 127 and built 2026-12-27: E7, F2, F3, F4, F9 and F10 changed. The centers of all holes on the F sheets are now dimensioned or stated (F2, F3, F4, F5, F8, F9 and F11 changed) | `c06d79c85`, drawing only, announced to the owner before the sign-off: F11 View B gives the M6 lock screw hole its 12.7mm height above the seat; F3 View B's guide bracket pointer no longer crosses the top right countersunk hole |
-| Walkway (`walkway`) | 23 | Not reviewed yet | | | | |
+| Walkway (`walkway`) | 23 | First review 2026-12-27, three points, **not signed off** | | "1. sheet 4 - fllor amchors go into the plywood, is that right? 2. sheet 6 and sheet 4 - they almost show the same thing, do we need both? If so, explain why 3. sheet 8 - implies the corrupgations are on the inside of the conatiner, is that correct?" | 1: a real gap, question 132. 2: with the owner. 3: the wall is right, its labels are not; to be fixed | |
 | Water system (`water`) | 3 | Not reviewed yet | | | | |
 | Water panel (`waterpanel`) | 4 | Not reviewed yet | | | | |
-| Spray bar and tray (`spray`) | 18 | Reviewed 2026-12-27, six points, **not signed off** | | "1. sheet 3- show the walkway with a lower alpha so the whole varriage can be seen 2. sheet 7 - nozzel connection, show as a barbed connection 3. sheet4 - show nozzel as a barded connection 4. sheet 5 - show an extra cable tie between the last barb and the pipe terminator 5. sheet 10 - whould be black and whie 6. tray=slope sheet 3/4 - not clear how the water rides over the join". On point 6: "water flowing over, the lapped plates shoudl form a cascade, like a wier, nit a dam" | Points 1 to 5 done, and the join drawn at true scale on Tray Slope 3 and 4; ready for a second look. The cascade is decision 129, the jet itself is 130 | |
+| Spray bar and tray (`spray`) | 18 | Points 1 to 5 accepted, point 6 open, **not signed off** | | "1. sheet 3- show the walkway with a lower alpha so the whole varriage can be seen 2. sheet 7 - nozzel connection, show as a barbed connection 3. sheet4 - show nozzel as a barded connection 4. sheet 5 - show an extra cable tie between the last barb and the pipe terminator 5. sheet 10 - whould be black and whie 6. tray=slope sheet 3/4 - not clear how the water rides over the join". On point 6: "water flowing over, the lapped plates shoudl form a cascade, like a wier, nit a dam" | Points 1 to 5 accepted by the owner 2026-12-27: "sptray bar 1-5 look good, approved" (`5e1366aeb`). Point 6 is open: the join is drawn at true scale on Tray Slope 3 and 4, the cascade is decision 129. The jet itself, 130, may change Sheets 4, 5, 7 and 9 again. Every sheet that changes after `5e1366aeb` is listed for the owner once both are built | |
 | IBC frame (`ibc`) | 8: `ibc-frame-sheet1` to `6`, `8` and `9` | Signed off by the owner, no changes asked for | 2026-12-27 | "ibc frame feedback - approved" | | None yet. To come, both approved by the owner: Sheets 4, 5 and 8 in black and white, as every fab sheet, and their missing hole dimensions ("yes, add the missing hole dimensions, keep both signed off"). Any other change to these sheets goes to the owner first |
 | IBC plate schedule (`ibc`) | 3: `ibc-plate-schedule-sheet1` to `3` | Signed off by the owner | 2026-12-27 | "Plate schedule: yes apporved" | | None yet. To come: the missing hole dimensions, as the owner approved: "yes, add the missing hole dimensions, keep both signed off" |
 | IBC stacking (`ibc`) | 6: `ibc-stacking-sheet1` to `6` | Not reviewed yet | | | | |
@@ -161,6 +161,8 @@ Each has a before/after picture; the path is under *Details*.
 | 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | yes to all three: "1-4 yes" (2026-12-27), and "126 - approved" |
 | 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob | yes: "1-4 yes" (2026-12-27) |
 | 128 | Pipe lines with every connector drawn: of 25 lines only 2 can be made as drawn, and no listed part joins a hose to a pump | Approve one sample line first, P-03 to the X4 port: a swivel elbow and a hose at the pump, then one straight pipe. The other lines follow the same way | "128 - proposal approved" (2026-12-27). Built once the elbow's sizes are confirmed; the other lines are drawn first and come back for approval |
+| 129 | The end panels of the tray climb 2.5mm onto the lap, so 2.35mm of water stays behind each join after every wash | The joins as weirs: the end panels' gutter 3mm higher and the middle panel's floor 3mm lower. The beam and the pickup stay where they are |  |
+| 130 | The spray jets: the jet on the parts list is not the jet drawn. Turned down it leaves 35mm dry between jets, and 40 of them get about 2.5 PSI where the maker asks for 15 | Same 40 places, another jet: the half-circle black Mini-Jet, DripWorks MSBL180. Wet all along the bar, about 9 PSI |  |
 | 131 | Right walkway, inner beam, both ends: the screw that locks the beam to its wall cleat and the screw of a grating clip stand 3mm apart, so their holes cut into each other | Move the lock screw from 27mm to 45mm from the wall | "approved" (2026-12-27). Built |
 
 ### Adopting build123d
@@ -2355,6 +2357,65 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
     - Every pump and filter comes off without cutting a pipe.
     - 121 to 124, and the upper totes' lines under the cage rail (125), are answered in these drawings.
 - **OK to build P-03 to X4 this way, once the elbow's sizes are confirmed, and to work out the other lines the same way?**
+
+### 129. The tray's joins as weirs
+
+- **Now:** each end panel lies on the middle panel at its join, and climbs 2.5mm to do it: one sheet (1.5mm) and the silicone (1.0mm). In the gutter that is a dam. 2.35mm of water stays behind each join, 1.0m back
+  along the gutter, 0.11 L at each. On the floor none stays, as the floor falls along the joins.
+- **Your rule:** "water flowing over, the lapped plates shoudl form a cascade, like a wier, nit a dam". So along the water's way the metal may never rise: the upper sheet falls right to its edge, and the water drops onto the lower one.
+
+| | 1. End panels 2.5mm higher, whole | 2. Middle panel 2.5mm lower, whole | 3. Only the end panels' gutter 2.5mm higher | **Recommended: end gutters 3mm higher, middle floor 3mm lower** |
+|---|---|---|---|---|
+| Water left behind the join | none | none | none | **none** |
+| Any rise on the floor | none | none | still climbs 2.5mm | **none** |
+| Gutter depth | 7mm | 7mm | 4.5mm, growing to 7mm in the last 60mm: can't be folded | **4mm, the same on all three panels** |
+| Beam to walkway arms, least gap | 1.0mm, was 3.5mm; run empty it touches (2.2mm today) | 3.5mm | 3.5mm | **3.5mm, no change** |
+| Pickup well | 6.4mm | 3.9mm: the strainer stands 3mm off its floor, so the pump sucks air 0.9mm below the gutter | 6.4mm | **6.4mm, no change** |
+| Build error at the lap that still leaves a fall | 0.2mm | 0.2mm | 0.2mm | **0.7mm** |
+
+- **Recommended:** split the step between the two. The end panels' gutter goes up 3mm on thicker shims; the middle panel's floor comes down 3mm on thinner ones. The gutter is then 4mm deep everywhere, was 7mm. The drop over the
+  edge is 2.5mm; the other 0.5mm is there so that a small building error can't turn the fall into a climb. Checked point by point on the gutter and over the whole floor: no rise anywhere, also where the floor dips toward the pickup beside the join.
+- **What stays:** the wheels, the wheel path and the beam (they stand on the end panels' floor); the middle gutter, the pickup well and strainer; the bolts, blanks, rim folds and corner folds. The two steps still nest: both 4mm.
+- **What changes:** the gutter fold, 4mm on all three panels. The two wheel bridges, 5.5mm tall instead of 8.5mm. The middle panel's rim top, 3mm lower than its neighbors'. The jets stand 3mm further from the middle floor.
+- **Shims:** the end gutter shims are up to 15.0mm thick at the tray's ends, more than the ½in sheet they are cut from. Bond a strip of ⅛in black HDPE under the outer 920mm of each: offcut of `panel-pp-skins`, to be confirmed. Their last 60mm before the join is planed down 0.5mm.
+- **Tolerance:** step between the end shim and the middle shim 3.0mm ±0.3mm; silicone 1.0mm ±0.3mm, set with 1mm spacers. Both at their worst still leave a fall.
+- **The silicone bead** runs down from the edge of the upper sheet and is tooled flush, never above it.
+- **Bolt heads:** one M6 head, 10mm wide and 4mm high, stands in a 97mm wide gutter. The water passes on both sides and nothing stays behind it, as the sheet falls there. A low head saves under 1mm and is not worth a second part.
+- **New checkpoint:** before the shims are bonded, pour 1 L at each end of the gutter. After five minutes no water may stand behind either join.
+- **The price of it:** a 4mm gutter carries less. At the 2.5 GPM of the jets in question 130 the water runs about 4mm deep at the joins and 5.5mm at the well, so while the jets run it covers a strip of floor beside the gutter, up to about 100mm wide near the pickup. The cloth starts 50mm
+  from the gutter. It drains when the jets stop. Today's 7mm gutter holds that flow.
+- **Not checked:** how flat the container floor is; the shims are set to it at checkpoint 4. The flow depths are sums for a plain channel, not a test.
+- **Cost:** none expected; one more ¾in sheet, $178, if the offcut is not there.
+- **Changes if yes:** the tray in 3D; Spray Bar Sheets 2, 6, 7, 8, 9 and 11 where they show the tray, Tray Slope 1 to 4; report §2; the shims' and bridges' parts lines; build checkpoints; the clearance run again.
+- **Pictures:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/129-tray-join-versions.png`, `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/129-tray-join-recommended.png`
+- **OK to build the joins this way?**
+
+### 130. The spray jets
+
+- **Now:** 40 DIG 110B jets, one every 104mm. We draw an elbow with a round 90° cone pointing down, and the report counts 104mm wet per jet at 4.8 GPH.
+- **What the maker shows** ([DIG, spray jets](https://www.digcorp.com/homeowner-drip-irrigation-products/spray-jets/), page and photos opened): a straight jet in two pieces, a cap on a blue base with a threaded barb. The water leaves the side of the cap in a flat fan, a quarter circle wide. It is made to
+  stand upright in a flower bed. 15 to 30 PSI, 10.5 GPH at 15 PSI. No drawing.
+- **What it would do on our bar:** screwed into the side of the pipe with its slot down, the fan is a thin line along the bar, 69mm wide on the floor. 35mm stays dry between jets, a third of the print on every pass, always in the same places.
+- **Pressure:** 40 of them at 15 PSI need 7 GPM. Our pump gives 3.5 GPM only with an open outlet: 2.54 at 10 PSI, 2.11 at 20 PSI (its data sheet, on file). So they would run at about 2.5 PSI, far under the maker's 15.
+
+| | DIG 110B, as listed | DIG 110B at 69mm, 60 jets | **Recommended: half-circle jet** | Holes drilled in the pipe |
+|---|---|---|---|---|
+| Wet along the bar | 69 of 104mm | all, no overlap | **all; between 0.8 and 1.3 of the average** | thin streams, 26mm apart |
+| Flow and pressure at the jets | 2.9 GPM, 2.5 PSI | 3.1 GPM, 1 PSI | **2.5 GPM, 9 PSI** | 3 GPM, 0.4 PSI |
+| Maker's range | 15 to 30 PSI | 15 to 30 PSI | **5 to 30 PSI** | none |
+| Risk | dry strips | pressure far too low | **mist where the flat ends of the fans meet** | streaks in the wash; burrs clog the holes |
+
+- **Recommended:** [DripWorks MSBL180-10, "Mini-Jet, Black", 180°](https://www.dripworks.com/mini-jet-black-10-pack) (page and photos opened): one piece, 10-32 thread, "gentle, flat spray", 4.8 GPH at 15 PSI, works from 5 PSI. Same 40 places, same 104mm, slot straight down. The next jets' fans overlap, so no strip stays dry.
+- **About your "barbed connection":** both real jets have a 10-32 thread and a smooth, pointed tail, no ridges. They are screwed into a hole in the pipe wall. Sheets 4, 5 and 7 would show that thread in place of the ridges.
+- **Why 180° was ruled out before:** the report says it sprays sideways. That is so for a jet standing upright. Lying on its side, the half circle points down and its ends run along the bar, inside the tray.
+- **The hole:** our punch is for ¼in barbs. Whether it suits a 10-32 thread in a 1.55mm wall is not known. Test it on a pipe offcut; else drill.
+- **Bench test before the pipe is made:** one pack in a 1m offcut, on the real pump, 34mm above a sheet of paper. Look for dry strips, leaks and mist.
+- **The report is wrong on the pump:** it says 3.5 GPM at 45 PSI. That pump shuts off at 45 PSI. Pumping times in the daily consumption report use 3.5 GPM: at 2.5 GPM a wash takes 1.4 times as long. Energy per wash to be worked out again if yes.
+- **Not known:** the jet's sizes (taken from the photo: 8mm from pipe wall to slot, 12mm to its end), its plastic, and how much the fan leans away from the bar. The hose and fitting loss is my estimate, 3 PSI at 2.5 GPM.
+- **Cost:** 5 packs at $2.25 = $11, was $17. Second supplier not found yet.
+- **Changes if yes:** constants, 3D, Spray Bar Sheets 2, 4, 5, 7 and 9, report §3.3 and §4.1, plumbing and consumption reports, parts and costs, a checkpoint for the bench test.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/130-spray-jets.png`
+- **OK to change to the half-circle jet?**
 
 ### 131. Right walkway: a lock screw and a grating clip in one place
 

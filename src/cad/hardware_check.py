@@ -68,7 +68,6 @@ WAITING = [     # real clashes, not yet decided: printed on every run
     (r"^EP backboard wall stud", r"^Battery shelf angle", "decision 133, 5"),
     (r"^IP65 box screw", r"^Busbar .* screw", "decision 133, 6"),
     (r"^Inverter inlet box screw", r"^Lip screw", "decision 133, 7"),
-    (r"^Pivot floor bolt", r"^Left-walkway floor-anchor", "decision 133, 8"),
 ]
 FRAME = {"drum_def": (t.DRUM_CX, t.DRUM_CY, 0), "disc_def": (t.PH_X, -disc_def.AD0, t.PH_H)}                       # definitions drawn about their own axis: where they stand
 SAME = 0.1                                                   # mm: one part, found again in the whole container by its name and box

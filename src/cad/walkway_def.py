@@ -259,7 +259,7 @@ def rib_outline():
 
 def left_support(add, J, legs=True):
     y0, y1 = t.LEFT_SUBPLATE_YD0, t.LEFT_SUBPLATE_YD1
-    add("sub-left", "Left-walkway floor-anchor sub-plate", K.box(0, y0, 0, t.PROC_TRAY_X_L, y1 - y0, SUB_T), "steel", "walkway-floor-plate", ST)
+    add("sub-left", "Left-walkway floor-anchor sub-plate", K.cut(K.box(0, y0, 0, t.PROC_TRAY_X_L, y1 - y0, SUB_T), *(K.rod((t.PIVOT_X + a * t.PIVOT_PLATE_BOLT_DX, t.PIVOT_YD + b * t.PIVOT_PLATE_BOLT_DY, -1), (0, 0, 1), t.PIVOT_SUBPLATE_HOLE_D / 2, 20) for a in (-1, 1) for b in (-1, 1))), "steel", "walkway-floor-plate", ST)
     for i, y in enumerate(t.LEFT_WK_CANT_LEG_YDS if legs else (), 1):
         wide = y in TAB_LEGS
         aw, reach = (t.LEFT_WK_CANT_ARM_W_WIDE, t.LEFT_WK_CANT_WIDE_REACH) if wide else (t.LEFT_WK_CANT_ARM_W, t.LEFT_WK_CANT_STD_REACH)

@@ -79,7 +79,7 @@ def sheet3():
     # DETAIL G
     kg, gx, gy = 1 / 3, 340, 150
     cy = (t.RWK_CRANK_N0 + t.RWK_CRANK_N1) / 2
-    g = about(s, gx, gy, 150, 205, kg, xl + 90, cy, "DETAIL G — CRANKED INNER BEAM, MITERED + WELDED", "top")
+    g = about(s, gx, gy, 150, 205, kg, xl + 90, cy, "DETAIL G — CRANKED INNER BEAM, MITERED + WELDED", "top", shop="cranked beam")
     g.see(["rb-in", "rb-w10"], fasteners=False)
     g.rect(xl, t.RWK_CRANK_N0, t.RWK_CRANK_DX, t.RWK_CRANK_N1 - t.RWK_CRANK_N0, **red)
     g.text(xl + t.RWK_CRANK_DX / 2, cy, "ROD\nSLOT", fs=6.6, color=RED)

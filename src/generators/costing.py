@@ -504,8 +504,24 @@ def funding_level1_total() -> int:
 
 # Funding-proposal Level 2/3 ranges (deployment + documentation — funding-doc-specific, not in the
 # 13 build sections). The combined first-year band is computed from them + Level 1.
-FUNDING_L2 = (1025, 2750) # transport ($1,000–2,400) + permits ($0–300) + water resupply ($25–50), one deployment
+FUNDING_DEPLOYMENTS = 3   # public deployments in the funded year (Timeline §7, Dissemination §8)
+FUNDING_L2_ITEMS = (      # (row label, low, high) for ONE deployment
+    ("Commercial transport (short haul, 30–100 miles, round trip)", 1000, 2400),
+    ("Location permit (public land, non-commercial art use)", 0, 300),
+    ("Water resupply (one fill of the clean-water tanks)", 25, 50),
+)
+FUNDING_L2 = tuple(FUNDING_DEPLOYMENTS * sum(r[i] for r in FUNDING_L2_ITEMS) for i in (1, 2))   # all deployments
 FUNDING_L3 = (2000, 5000) # videography ($1,000–2,500) + photography ($500–1,000) + publication ($500–1,500)
+
+
+def emit_funding_level2() -> str:
+    """funding-proposal.md Level 2 — the per-deployment items and the total for every funded deployment."""
+    n = FUNDING_DEPLOYMENTS
+    out = [f"| Item | One deployment | {n} deployments |", "|------|------|------|"]
+    out += [f"| {label} | ${lo:,}–{hi:,} | ${n * lo:,}–{n * hi:,} |" for label, lo, hi in FUNDING_L2_ITEMS]
+    one = tuple(sum(r[i] for r in FUNDING_L2_ITEMS) for i in (1, 2))
+    out.append(f"| **Level 2 total** | **~${one[0]:,}–{one[1]:,}** | **~${FUNDING_L2[0]:,}–{FUNDING_L2[1]:,}** |")
+    return "\n".join(out)
 
 
 def funding_combined() -> tuple[int, int]:
@@ -929,6 +945,7 @@ def _whole_blocks() -> dict:
             "scenario-c": (_F, emit_scenario_c),
             "ca-buckets": (_CA, emit_ca_buckets), "ca-ranking": (_CA, emit_ca_ranking),
             "funding-level1": ("funding-proposal.md", emit_funding_level1),
+            "funding-level2": ("funding-proposal.md", emit_funding_level2),
             "master-summary": ("master-shopping-list.md", emit_master_summary),
             "optional-additions": (_F, emit_optional_additions), "cdl": (_F, emit_cdl_table),
             "licenses-permits": (_F, emit_licenses_permits),
@@ -974,6 +991,7 @@ def _inline_blocks() -> dict:
         "fund-perprint-range": (_FUND, lambda: f"${_r(by_key('lean')['per_print'], 1)}–{_r(by_key('rich')['per_print'], 1)}"),
         "fund-50run": (_FUND, lambda: f"${_r(by_key('standard')['section_total'], 10):,}"),
         "fund-combined": (_FUND, lambda: f"${cl:,}–{ch:,}"),
+        "fund-l2-total": (_FUND, lambda: f"${FUNDING_L2[0]:,}–{FUNDING_L2[1]:,}"),
         # project-summary.md (the home page) spec table — was a stale $38 / $1,900 pair.
         "summary-perprint": ("project-summary.md", lambda: f"${_r(by_key('standard')['per_print'], 1):,}"),
         "summary-50run": ("project-summary.md", lambda: f"${_r(by_key('standard')['section_total'], 10):,}"),

@@ -8,7 +8,11 @@
 
 ## A camera the size of a shipping container
 
-The Big Shoebox is a working pinhole camera built inside a standard 20-foot shipping container. Light enters through a hole <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm across in one long wall, crosses the width of the container, and forms an image on cotton muslin stretched along the opposite wall. The image is <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide and <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> tall: about <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> square feet of fabric, exposed in one piece.
+A standard shipping container sits in a field. Inside, an <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft -->-square-foot cyanotype image is forming. The people who made it will wade into the image to develop it.
+
+The container is a camera.
+
+The Big Shoebox is a pinhole camera built inside a standard 20-foot shipping container. Light enters through a hole <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm across in one long wall, crosses the width of the container, and forms an image on cotton muslin stretched along the opposite wall. The image is <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide and <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> tall: about <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> square feet of fabric, exposed in one piece.
 
 The picture is a cyanotype. The muslin is coated with iron salts, exposed for 30 to 45 minutes in full sun, and developed in water inside the camera. The container is camera, darkroom and transport case in one. It carries its own water and makes its own power, so it can work where there is neither.
 
@@ -110,7 +114,7 @@ In a view camera the photographer tilts the lens board and the film to control p
 
 The muslin is held on a flat, rigid panel that can be tilted (top toward the pinhole, bottom away, or the reverse) up to <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°, or swung (one side toward the pinhole, the other away) up to <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Where the film sits nearer the hole, the picture is compressed. Where it sits farther away, the picture is stretched. Tilt makes verticals converge or spread; swing makes one side of the picture loom over the other.
 
-![Swing on the left, tilt on the right. Below each pose is the picture it would record of the same scene.](proposal-3-swing-and-tilt.jpg "full")
+![Swing, tilt, and both together. Below each pose is the picture it would record of the same scene.](proposal-3-swing-and-tilt.jpg "full")
 
 This is a compositional tool. The photographer decides the shape of the world in the picture before the exposure begins, by sliding four corners along four rails and locking them. Nothing is corrected or altered afterward.
 

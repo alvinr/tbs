@@ -110,15 +110,17 @@ Everything required to operate the camera for a first deployment. Figures are th
 | **Level 1 total** | **~$45,776** |
 <!-- END costing:funding-level1 -->
 
-### Level 2 — First Deployment (+$1,025–2,750)
-Transport, permits, and water resupply for a single public deployment:
+### Level 2 — Three Public Deployments (+<!-- BEGIN costing:fund-l2-total -->$3,075–8,250<!-- END costing:fund-l2-total -->)
+Transport, permits, and water for the three public deployments. One fill of the clean-water tanks (~<!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal / <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l -->L) covers about <!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints.
 
-| Item | Cost |
-|------|------|
-| Commercial transport (short haul, 30–100 miles, round trip) | $1,000–2,400 |
-| Location permit (public land, non-commercial art use) | $0–300 |
-| Water resupply (~<!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal / <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l -->L Blue tank ≈ <!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints) | $25–50 |
-| **Level 2 total** | **~$1,025–2,750** |
+<!-- BEGIN costing:funding-level2 -->
+| Item | One deployment | 3 deployments |
+|------|------|------|
+| Commercial transport (short haul, 30–100 miles, round trip) | $1,000–2,400 | $3,000–7,200 |
+| Location permit (public land, non-commercial art use) | $0–300 | $0–900 |
+| Water resupply (one fill of the clean-water tanks) | $25–50 | $75–150 |
+| **Level 2 total** | **~$1,025–2,750** | **~$3,075–8,250** |
+<!-- END costing:funding-level2 -->
 
 ### Level 3 — Documentation (+$2,000–5,000)
 Video documentation, process photography, and initial publication:
@@ -130,7 +132,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$48,801–53,526<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,851–59,026<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
 
 ## 7. Timeline
 A 12-month build and deployment program:

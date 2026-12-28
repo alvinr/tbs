@@ -337,10 +337,15 @@ def sheet5():
     gx, gy = bx + 86, by - 96
     g = s.view(gx - 82, gy, D.LY + 8, D.LA_LEG + 8, 1, -4, D.LA_Z0 - 4, None, look="left")
     s.title(gx - 82, gy + D.LA_LEG + 10, "ITS END (1:1), wall at the left", ha="left")
-    g.see(["latch-angle"], fasteners=False, mono=True)
+    r = (D.KL["body_d"] + t.SHELF_LATCH_HOLE_CLR) / 2
+    g.poly([(D.BT, D.LA_TOP), (D.LY, D.LA_TOP), (D.LY, D.LA_Z0), (D.LY - D.LA_T, D.LA_Z0), (D.LY - D.LA_T, D.LA_TOP - D.LA_T), (D.BT, D.LA_TOP - D.LA_T)], fc="white", ec=C_OUT, lw=0.9)
+    for z in (D.LZ - r, D.LZ + r):
+        g.ax.plot([D.LY - D.LA_T, D.LY], [z, z], color=C_OUT, lw=0.7, ls=(0, (3, 2)), zorder=5)
+    g.cl(D.LY - D.LA_T - 5, D.LZ, D.LY + 5, D.LZ)
     g.dh(D.BT, D.LY, gy - 5, f"{fmt_mm(round(D.LY - D.BT, 1))}, trimmed", ref=(D.LA_TOP - D.LA_T, D.LA_Z0), above=False)
-    g.dv(gx + 2, D.LA_TOP - D.LA_T, D.LA_TOP, fmt_stock(D.LA_T), ref=D.LY, right=True)
-    s.text(gx + 14, gy + 30, f"2-1/2 × 2-1/2 × {fmt_in(D.LA_T)} steel\nangle, one leg trimmed.\nTack it with the real shelf\nfolded up, then weld", fs=6.2)
+    g.lead(D.LY, D.LA_TOP - D.LA_T / 2, gx + 14, gy + 58, f"{fmt_stock(D.LA_T)} thick")
+    g.lead(D.LY, D.LZ + r - 1, gx + 14, gy + 14, "the latch's hole")
+    s.text(gx + 14, gy + 46, f"2-1/2 × 2-1/2 × {fmt_in(D.LA_T)} steel\nangle, one leg trimmed.\nTack it with the real shelf\nfolded up, then weld", fs=6.2)
     y = 176
     q = strip(y, D.PIN_Z - 44, 88, "PIANO HINGE DRILLING — blank 14835A33 extra-clearance, opened flat (drill BOTH leaves)")
     q.see(["leaf-wall"], solids=D.folded(parts, [], ("leaf-shelf",)), fasteners=False)

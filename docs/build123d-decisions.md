@@ -169,7 +169,7 @@ Each has a before/after picture; the path is under *Details*.
 | 132 | The left walkway's floor plate has no steel under it on the nominal sizes, so its screws hold nothing. The legs' foot plates are also too weak | Run the plate 14.5mm further, onto the door sill, and screw it into the sill's steel from above. Add a rib to each foot | "132 - the plate will need to be secured into the beam, but the exact position will need to be determined when the containe ris pirchased. So the attachement can eb "ideal" assuming the beams are underneath to secure through" and "Rib on the five walkway feet: add it? yes" (2026-12-27). Built: one beam assumed under the plate's door side, 20 screws into it, a rib on each foot. The sill stays the fallback |
 | 133 | Eight places where a fastener runs into a part outside its own joint, found by the new check | One small change each, listed in the section; number 1, the folded shelf, is the only one that stops something working | Number 1: "Raise chem shelf as described". Numbers 2 to 7 still open; number 8, drawing only, is done |
 | 134 | Chemistry shelf: the two plates that hold the chains stand over hollows in the wall, so their welds touch nothing. Measuring the container can't settle it | One bar across both chains, welded on the two flats the hinge plate already uses | "Y" (2026-12-28). Built |
-| 135 | Left walkway: the three long arms are 4in wide and their post is 2in, so half of the arm's weld has nothing behind it. The strength table counts the whole weld | A 1 × 1 × 2in steel block on each side of those three posts | Why not make the post 4" wide? |
+| 135 | Left walkway: the three long arms are 4in wide and their post is 2in, so half of the arm's weld has nothing behind it. The strength table counts the whole weld | A 1 × 1 × 2in steel block on each side of those three posts | "why not make the post wider?" Then, asked "Should I change the three long-arm posts on the left walkway to 4 × 2in tube on 5in wide feet, if the clash check is clear?": "yes" (2026-12-28). **Not built: the clash check is clear, but every post is too weak at its open top. New question: 1/4in walls and a 1/4in plate in the top of all five posts?** |
 | 136 | Electrical riser trunk, above the panel: its two welded studs stand over a hollow, 28mm from the wall | A longer stud on the bottom of the hollow, with a 28mm sleeve | "Y" (2026-12-28). Built |
 | 137 | Chemistry shelf: the latch that holds it folded for transport is on the parts list but drawn nowhere, and the cam latch listed does not suit it | A small draw latch under the board, hooked to a block on the new bar of 134. We already have a spare | "Y" (2026-12-28) for the draw latch. Then, the same day: "137 - i would prefer to stay with a cam latch rather than go to a draw catch, can you adjust? I can source an alertantive part", and "yes, proceed with the new latch design". **Built 2026-12-28:** cam latch 4955N11 on a steel angle welded under the bar |
 
@@ -2645,19 +2645,48 @@ flats before anything is welded. The cost doesn't change.
 
 ### 135. The long arms' weld on the left walkway
 
-Found 2026-12-27 by `weld_check.py`, a new check that every weld touches both parts it joins. At Yd 800, 1180 and 1560 the 4in arm meets a 2in post: 1in of the arm on
-each side has nothing to weld to. The weld table (WW6) counts 4in of weld and gives a safety factor of 3.3. Along the 2in that is there, the same sum gives **1.6**,
-under our target of 2. The two short arms are 2in on a 2in post and are right.
+Found 2026-12-27 by `weld_check.py`: at Yd 800, 1180 and 1560 the 4in arm meets a 2in post, so half of its weld has nothing behind it. You approved a wider post on
+2026-12-28, 4 × 2in with a 3/16in wall on 127mm wide feet, if nothing touches. **Nothing does touch** (nearest part 4.3mm away), but it is **not built**, because the
+check of its strength found something else. It is not only the weld: the arm meets every post at its open top end, level with the top. The arm pulls the top of the post
+toward the walkway, with 36kN on the long arms, and at an open end only the edges of two thin side walls hold it. Our strength table has no line for that. **The two short-arm posts have the same fault.**
 
-**Recommended:** a steel block, 1 × 1 × 2in, on each side of the three posts, level with the arm. The arm is then welded along its whole width. Six small blocks. Nearest
-parts: the lift-out deck 4.6mm, the tray's rim 13mm. Picture: `proposals/135-leg-arm-weld.png`. Not built, and the table still says 3.3; it is settled in the commit that
-settles this.
+**Recommended, for all five posts:** the same outside sizes with a 1/4in wall (4 × 2in for the long arms, 2 × 2in for the short), and a 1/4in plate let into the open top,
+welded all round and ground flush. Nothing gets bigger outside, so the clash check still holds. Picture, today, approved and proposed: `proposals/135c-post-top-plate.png`.
 
-- **The blocks' own welds:** each block carries a quarter of the arm's pull, 7.9kN, along its top edge and the same back along its bottom edge, 12.7mm out from the post.
-  With only those two welds counted: 156N/mm along and 234N/mm across, 282N/mm together. The 5mm fillet underneath takes 1,018 (safety factor 3.6). The top edge is flush
-  with the post, so it can't take a fillet: it needs a 1/4in bevel, filled and ground flush, which takes 914 (3.2). The two upright edges add to that.
-- **Why not a 4 × 2in post:** it is wider than the 80mm foot plate, and the foot's rib would pull on the middle of a 4in wall instead of a 2in one: 2.1 → 1.6.
-- **The wall brackets are right:** their 2in and 3in arms (WW1, WW2) stand on 100mm and 120mm wide plates, so the whole width is backed: 3.2 and 2.9.
+How many times the design load each version carries (a person of 300 lbf at the arm's end; our rule asks for 2):
+
+| Post and top | Long arm: model | Long arm: published rule | Short arm: model | Short arm: published rule | What gives way first |
+|---|---|---|---|---|---|
+| Today: 2 × 2in, wall 0.120in, open | **0.25** | no rule for a half-backed weld | **1.0** | 0.8 | The post's side walls |
+| Approved: 4 × 2in, wall 3/16in, open | **1.0** | 0.9 | | | The post's side walls |
+| The same + 3/16in plate | 1.75 | 1.75 | 1.9 (wall 0.120in) | 1.55 | The post's side walls |
+| The same + 1/4in plate | 1.9 | 1.75 | 2.0 (wall 0.120in) | 1.55 | The post's side walls |
+| The same + 3/8in plate | 2.0 | 1.75 | 2.0 (wall 0.120in) | 1.55 | Post and arm together |
+| Arm laid across the post, end capped | 1.5 | not worked out | 2.4 (wall 0.120in) | not worked out | The arm's own sides, over the post |
+| **Wall 1/4in + 1/4in plate** | **2.4** | **2.3** | **2.6** | **2.5** | **The arm** |
+| The arm alone, held rigidly | 2.4 | | 2.75 | | |
+
+- **All at 250 MPa,** the figure every table here uses. These are loads at which the steel gives way for good. Our table's 1.99 for the long arm is where it first starts to yield.
+- **At 46 ksi** (317 MPa, A500 grade B tube) every figure is 1.27 times higher, and the 3/16in post with a 3/16in plate would reach 2.2. The parts list doesn't ask for that grade, so
+  the recommendation doesn't rely on it.
+- **The arm is then the limit.** No better post gets the long arm past about 2.4. More than that needs a thicker arm.
+- **Arm across the post:** enough for the short arms, not for the long ones. A hand sum of the shear in the arm's two sides over the post gives 1.3, or 1.6 with the help of its top and bottom.
+- **The model** is one I wrote: steel cubes of 1/16in, half the joint, loaded in steps of an eighth until it no longer balances. The table gives the last load that held.
+- **The published rule** is a different method: equal-width tubes in bending, equations 5.3 and 5.5 of
+  [CIDECT Design Guide 3](https://res.cloudinary.com/engineering-com/image/upload/v1691093793/tips/CIDECT-Design_Guide_03_Ed02_mhxoam.pdf), which is for joints away from the end of a tube. For an open end the
+  [Steel Tube Institute](https://steeltubeinstitute.org/wp-content/uploads/2020/09/HSS_Article_RectangularHSS_CloseToChord_0517_060120.pdf) quotes half of that, and all of it with a plate welded over the end; its tests were pulls, not bending.
+- **How far apart they are:** with a plate, 0 to 6% where the wall is 3/16 or 1/4in; on the 0.120in posts the model is up to a quarter higher. At an open end the model is 14 to 30% higher.
+- **Welds:** the plate's own needs a 5mm deep bevel; each long side then carries 18kN of 59kN. On top, the arm's weld has to be a bevel ground flush, because a fillet would stand under the deck: 2.4. Underneath, the 5mm fillet as today.
+- **Cost:** 4 × 2 × 1/4in tube is [$37.17 for 12in](https://www.speedymetals.com/showproduct.aspx?productid=4714), enough for the three posts, less than the 3/16in at $40.33. The short posts and the plates are small pieces, about $10 to $20 together (an estimate).
+- **Why the steel blocks were dropped:** a wider post backs the whole weld with one piece in place of seven. The blocks would also have left the open top as it is.
+
+**Other tubes that end at a joint,** looked at for the same fault. Nothing changed:
+
+- **Wall brackets (WW1, WW2):** on flat plate. Not affected.
+- **Right walkway:** its two cantilever arms are solid bar on flat plates. The end beams meet the long beams near their ends (WW5), where the load hangs between two supports and bends the joint little: about 3 or more by a rough sum.
+- **Deck end seats (WW11):** they carry weight straight down with almost no bending. Not affected.
+- **Tote frame:** the top rails meet uprights with open tops. The force is 7.6kN against about 50kN, half of the full figure for an open end.
+- **Hinged panel:** the top rail and the bottom beams meet the free-edge stile at its open ends. No table gives the bending there. My rough sum, with the skins giving no help, is 2 or more. **Worth a proper sum before the frame is welded.**
 
 ### 136. The riser trunk's studs
 

@@ -172,6 +172,7 @@ Each has a before/after picture; the path is under *Details*.
 | 135 | Left walkway: the three long arms are 4in wide and their post is 2in, so half of the arm's weld has nothing behind it. The strength table counts the whole weld | A 1 × 1 × 2in steel block on each side of those three posts | "why not make the post wider?" Then, asked "Should I change the three long-arm posts on the left walkway to 4 × 2in tube on 5in wide feet, if the clash check is clear?": "yes" (2026-12-28). Then, asked "Should I build all five left walkway posts with 1/4in walls and a 1/4in plate welded into the top: 4 × 2in for the three long arms, 2 × 2in for the two short ones?": "yes" (2026-12-28). **Built** |
 | 136 | Electrical riser trunk, above the panel: its two welded studs stand over a hollow, 28mm from the wall | A longer stud on the bottom of the hollow, with a 28mm sleeve | "Y" (2026-12-28). Built |
 | 137 | Chemistry shelf: the latch that holds it folded for transport is on the parts list but drawn nowhere, and the cam latch listed does not suit it | A small draw latch under the board, hooked to a block on the new bar of 134. We already have a spare | "Y" (2026-12-28) for the draw latch. Then, the same day: "137 - i would prefer to stay with a cam latch rather than go to a draw catch, can you adjust? I can source an alertantive part", and "yes, proceed with the new latch design". **Built 2026-12-28:** cam latch 4955N11 on a steel angle welded under the bar |
+| 138 | Hinged panel: the pivot-edge stile is open at both ends, and the bottom beam and the top rail pull on its walls right beside those ends. By the published rule the foot has no reserve on the road | A 1/4in plate welded into each end of that stile, ground flush | |
 
 ### Adopting build123d
 
@@ -2738,6 +2739,31 @@ All 216 welds and 53 welded studs were checked, and everything fixed to the two 
 The rest is meant to stand off the wall (the boards, the fixed boxes beside the panel with their foam strips, the pinhole adapter) or sits on a flat. Two finds are drawing only:
 the drum's mount-plate welds are drawn on across the plate's round hole, which the strength sum already leaves out, and the last few millimeters of one deck-seat weld (WW11)
 stand 1mm off a bend.
+
+### 138. The pivot-edge stile's open ends
+
+- **Problem:** you had the left walkway posts closed at the top because an open tube end is weak. The hinged panel's stiles are open too. The stile at the free edge is strong enough. **The one at the pivot is not, by the published rule:** the far bay's bottom beam joins it at its open foot, and carries most of the leaf there.
+- **Real or drawing?** Real.
+- **Safety factors, 2 wanted:**
+
+| Joint | Load that governs | Published rule, today | Computer model, today | Rule, with a plate | Model, with a plate |
+|---|---|---|---|---|---|
+| Free-edge stile, bottom beam | braking on the road, 0.8 g, top stay alone | 4.4 | 9 | | |
+| Free-edge stile, top rail | the same | 2.4 | 9 | | |
+| **Pivot-edge stile, bottom beam** | braking on the road, 0.8 g, bottom stay alone | **0.89** | 2.25 | 1.77 | 3.25 |
+| Pivot-edge stile, bottom beam | the same, both stays carrying | 1.06 | | 2.12 | |
+| Pivot-edge stile, bottom beam | swinging the panel by hand | 1.40 | 2.75 | 2.79 | 4.25 |
+| **Pivot-edge stile, top rail** | braking on the road, 0.8 g, top stay alone | **1.34** | 3 | 2.68 | not run |
+
+- **Why the two differ:** the rule ([CIDECT Design Guide 3](https://res.cloudinary.com/engineering-com/image/upload/v1691093793/tips/CIDECT-Design_Guide_03_Ed02_mhxoam.pdf), Table 5.1 and eq. 5.15) halves the strength of a joint at an open end. It also knows nothing of the hinge bracket welded to the stile at the same height. The model has the bracket and the true shapes, but it is my own and nobody has checked it.
+- **Recommended:** a 1/4in plate let into both ends of the pivot-edge stile, welded all round and ground flush, as on the walkway posts. Nothing gets bigger outside. The 1.77 that is left is by the rule, for one stay carrying alone. With both stays carrying it is 2.12.
+- **If you want 2 by the rule in every case:** the plates, and that stile in 3/16in wall instead of 0.120in. That gives 2.9. It needs one more length of tube and makes the panel heavier; I have not priced it.
+- **Cost:** two small plates from 1/4in offcuts, about $5 (an estimate).
+- **Sheets it would change:** hinged panel sheets that show the stile, its weld table and cut list. They are signed off.
+- **Assumed:** steel at 250 MPa, as the parts list says A500/A513 and names no grade; where the weight sits in the leaf; the skins give no help; 1 kN of pull at each latch.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/138-pivot-stile.png`
+- **Now:** nothing changed.
+- **OK to weld a plate into both ends of the pivot-edge stile?**
 
 ## Errors found in today's drawings and models
 

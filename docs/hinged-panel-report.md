@@ -139,6 +139,8 @@ is slightly lower than the whole-panel figure carried in the
 **Road loads.** Swung and stayed, the panel is checked with the [CTU Code](https://www.imo.org/en/OurWork/Safety/Pages/CTU-Code.aspx) road accelerations, 0.8 g along the container and 0.5 g across it, one at a time with gravity; the stays push or pull as each load needs. The post pulls the roof bracket with up to **2.4 kN** (1.7 kN away from the far wall, 1.7 kN along it), so each of its 3 M10 carries 0.6 kN of tension and 0.6 kN of shear (M10 Gr.8.8 proof load 34.8 kN). The assumed 3mm rail wall is the weak link: it starts to bend at about 9.8 kN (yield line, 4π·Fy·t²/4 with Fy 345 MPa), SF 5.8 with the whole pull on one nut. The floor plate sees up to 2.6 kN of shear and 0.48 kN·m; the moment loads each M12 to 2.7 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
 
+**Free-edge stile joints.** The bottom beam and the top rail join the free-edge stile at its open ends. Braking on the road at 0.8 g with one stay carrying governs both: SF 4.4 at the bottom beam and 2.4 at the top rail, by [CIDECT Design Guide 3](https://res.cloudinary.com/engineering-com/image/upload/v1691093793/tips/CIDECT-Design_Guide_03_Ed02_mhxoam.pdf) (Table 5.1 and eq. 5.15, halved for an open end, 250 MPa). A finite-element limit-load sum of each joint gives at least 9. Swinging the panel and pulling the latches load them less.
+
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
 
 **Findings.** The two steel frames dominate: the **drum support cage** (group E) and the

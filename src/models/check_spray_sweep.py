@@ -46,11 +46,9 @@ def sheet_top(x, y):
     for wx in (k.SPRAY_WHEEL_X_L, k.SPRAY_WHEEL_X_R):
         if abs(x - wx) <= k.PROC_TRAY_BRIDGE_W / 2 and y <= YN + 2 + k.PROC_TRAY_BRIDGE_L:
             return k.tray_floor_z(wx, YG) + T
-    z = k.tray_sheet_z(x, y)
-    for a, b in k.PROC_TRAY_SEAMS_X:
-        if a <= x <= b:
-            z += T + k.PROC_TRAY_SEAM_BED + SEAM_HEAD_H
-    return z
+    if any(a <= x <= b for a, b in k.PROC_TRAY_SEAMS_X):
+        return k.tray_sheet_z(x, y, True) + T + k.PROC_TRAY_SEAM_BED + SEAM_HEAD_H
+    return k.tray_sheet_z(x, y)
 
 
 def _slices(items):
@@ -95,7 +93,9 @@ class Sweep:
                         and it["mx"][0] > XL - 40 and it["mn"][0] < XR + 40 and it["mx"][1] > YN - 40 and it["mn"][1] < YF + 120
                         and not re.search(r"hose|label|Bath", it["n"], re.I)]
         self.statics += [it for it in g if it["p"] == "Processing Tray" and it["n"].startswith("Tray Rim")]
-        self.rims = [it for it in self.statics if it["n"] in ("Tray Rim Near", "Tray Rim Far")]
+        self.rims = [it for it in self.statics if it["n"].startswith(("Tray Rim Near", "Tray Rim Far"))]
+        if not self.rims:
+            sys.exit("no near or far tray rim in the overview model: the travel has no stops")
 
     def pose(self, cl):
         dy = cl - self.cl0

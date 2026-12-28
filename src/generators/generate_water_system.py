@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.gridspec import GridSpec
-from tbs_constants import C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_W, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_WS, PROC_TRAY_PANEL_X0, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_sheet_z, tray_gutter_floor_z, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
+from tbs_constants import PROC_TRAY_LAP_DROP, C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_W, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_WS, PROC_TRAY_PANEL_X0, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_sheet_z, tray_gutter_floor_z, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
 import os
 from tbs_title_block import title_block
 import sys as _sys
@@ -895,7 +895,7 @@ def draw_sheet3():
     # Yd-only fall (far → near rim), LEVEL across X; the near-rim gutter falls inward in X to the
     # single center pickup.
     yd_fall = PROC_TRAY_FLOOR_Z_HIGH - tray_floor_z(PROC_TRAY_DRAIN_X, PROC_TRAY_YD_NEAR)
-    gutter_fall = PROC_TRAY_GUTTER_Z_END - PROC_TRAY_GUTTER_Z_CENTER
+    gutter_fall = PROC_TRAY_GUTTER_Z_END - PROC_TRAY_LAP_DROP - PROC_TRAY_GUTTER_Z_CENTER
     gutter_run = max(PROC_TRAY_DRAIN_X - PROC_TRAY_X_L, PROC_TRAY_X_R - PROC_TRAY_DRAIN_X)
     yd_ratio, gut_ratio = round(1 / PROC_TRAY_SLOPE), round(1 / PROC_TRAY_GUTTER_SLOPE)
 
@@ -908,7 +908,7 @@ def draw_sheet3():
 
     # Near-rim gutter X-slope annotation
     ax3.text((PROC_TRAY_W * 0.27), (PROC_TRAY_D * 0.10),
-             f"NEAR-RIM GUTTER ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} OFFSET) 1:{gut_ratio} → center pickup\n({fmt_mm(gutter_fall)} fall over the longer {fmt_mm(gutter_run)} side)",
+             f"NEAR-RIM GUTTER ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} OFFSET) 1:{gut_ratio} → center pickup\n({fmt_mm(gutter_fall)} fall over the longer {fmt_mm(gutter_run)} side, plus {fmt_mm(PROC_TRAY_LAP_DROP)} at the seam)",
              ha="center", va="center", fontsize=6.5, color="#0D47A1",
              bbox=dict(fc="white", ec="#0D47A1", lw=0.8, pad=2, alpha=0.9),
              zorder=8)
@@ -978,7 +978,7 @@ def draw_sheet3():
     notes = [
         "NOTES:",
         f"1. Yd-only pitch 1:{yd_ratio} (far → near rim, LEVEL across X); the near-rim gutter ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} press-brake offset) falls 1:{gut_ratio} in X to the center pickup at X={PROC_TRAY_DRAIN_X}, Yd={PROC_TRAY_DRAIN_YD}.",
-        f"2. Maximum fall: {fmt_mm(yd_fall)} (Yd axis, far → near rim) + {fmt_mm(gutter_fall)} (near-rim gutter, X end → center pickup).",
+        f"2. Maximum fall: {fmt_mm(yd_fall)} (Yd axis, far → near rim) + {fmt_mm(gutter_fall)} (near-rim gutter, X end → center pickup) + {fmt_mm(PROC_TRAY_LAP_DROP)} (the step at the seam).",
         f"3. Pickup well ({PROC_TRAY_SUMP_W}x{fmt_mm(PROC_TRAY_SUMP_D)}) pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter low point, bottom on the container floor — the P-04 suction pops UP through the walkway to P-04 on the filter skid.",
         f"4. Tray: 304 SS, {fmt_mm(PROC_TRAY_RIM)} rim, {PROC_TRAY_PANEL_N} panels bolted at {PROC_TRAY_PANEL_N - 1} shingle seam laps (end panel over middle), on tapered HDPE shim strips. No tray floor penetration.",
         f"5. Loose {fmt_mm(PROC_TRAY_BRIDGE_W)} wide 16 ga 304 bridges carry the spray-carriage wheels across the gutter at each wheel track.",

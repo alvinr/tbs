@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrow, Circle
 
-from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_gutter_floor_z, tray_sheet_z, tray_rim_top_z, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_TOP_RISE, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, LEFT_WK_CANT_ARM_Z0, WALKWAY_LEFT_SPAN, C_WID, SPRAY_BAR_BEAM_W, PROC_TRAY_SUMP_D, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, DIAGRAMS_DIR, DIAGRAM_DPI, C_STEEL
+from tbs_constants import PROC_TRAY_LAP_DROP, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_gutter_floor_z, tray_sheet_z, tray_rim_top_z, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_TOP_RISE, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, LEFT_WK_CANT_ARM_Z0, WALKWAY_LEFT_SPAN, C_WID, SPRAY_BAR_BEAM_W, PROC_TRAY_SUMP_D, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, DIAGRAMS_DIR, DIAGRAM_DPI, C_STEEL
 from tbs_constants import PROC_TRAY_SHIM_N, PROC_TRAY_SHIM_PITCH, PROC_TRAY_SHIM_W, PROC_TRAY_SHIM_XS
 from tbs_title_block import title_block
 from tbs_drawing import leader, draw_dim_h, draw_dim_v, fmt_mm, fmt_num, LBL_BG
@@ -36,7 +36,7 @@ GRATE_B = WALKWAY_H - WALKWAY_GRATE_T        # grate bottom
 C_SURF = "#8a6d3b"; C_WATER = "#0B3D66"; C_GUT = "#7EA8D8"
 C_BEAM = "#8892A0"; C_WK = "#C8D8E8"; C_SEAM = "#6F7F90"; C_BRIDGE = "#B0B0B8"
 GUT_RATIO = round(1 / PROC_TRAY_GUTTER_SLOPE)
-GUT_FALL = PROC_TRAY_GUTTER_Z_END - PROC_TRAY_GUTTER_Z_CENTER
+GUT_FALL = PROC_TRAY_GUTTER_Z_END - PROC_TRAY_LAP_DROP - PROC_TRAY_GUTTER_Z_CENTER   # the 1:400 fall alone, without the step at the seam
 EDGE_Z_C = tray_sheet_z(XC, YG + _EPS)       # floor edge beside the well (dipped)
 
 
@@ -159,7 +159,7 @@ def sheet2():
            fs=8.5, color=C_SURF, ha="left", va="center", arrow_style="->", relpos=(1, 0.5))
     yd_dip = YG + PROC_TRAY_DIP_BLEND / 2
     leader(ax, yd_dip, tray_sheet_z(XC, yd_dip), 760, 6,
-           f"floor edge dips with the gutter ({fmt_mm(tray_floor_z(XC, YG) - EDGE_Z_C)} at the pickup),\n"
+           f"floor edge dips with the gutter ({fmt_mm(tray_floor_z(XC, YG) - PROC_TRAY_LAP_DROP - EDGE_Z_C)} at the pickup),\n"
            f"blends back to the Yd slope over {fmt_mm(PROC_TRAY_DIP_BLEND)}",
            fs=8, color=C_SURF, ha="left", va="center", arrow_style="->")
     leader(ax, PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_D / 2, PROC_TRAY_SHEET_T + PROC_TRAY_WELL_DEPTH / 2, 280, 52,
@@ -168,7 +168,7 @@ def sheet2():
     leader(ax, PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W * 0.8, gz, 280, 36,
            f"gutter floor beside the well ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} offset below the floor edge)",
            fs=8, color=C_WATER, ha="left", va="center", arrow_style="->", relpos=(0, 0.5))
-    ax.text(PROC_TRAY_YD_FAR - 40, 24, "level Yd slope (dashed) — the floor at the tray ends", ha="right", va="bottom",
+    ax.text(PROC_TRAY_YD_FAR - 40, 24, f"the end panels' floor (dashed), {fmt_mm(PROC_TRAY_LAP_DROP)} higher — wheel track", ha="right", va="bottom",
             fontsize=7.5, color=C_SURF)
     ax.set_xlim(0, PROC_TRAY_YD_FAR + 60); ax.set_ylim(0, 80)
     ax.set_xlabel("Yd (mm):  near rim (L) → far rim (R)"); ax.set_ylabel("Z (mm), exaggerated")
@@ -203,9 +203,9 @@ def sheet3():
     xe = (XC + XR) / 2
     leader(ax, xe, _edge_z(xe), 3750, 4.5, "floor edge — dips toward the pickup",
            fs=7.5, color=C_SURF, ha="left", va="center", arrow_style="->", relpos=(0, 0.5))
-    ax.text(XC, tray_floor_z(XC, YG) + 0.8, "level floor at the gutter edge (dashed) — wheel track", ha="center", va="bottom",
+    ax.text(XC, tray_floor_z(XC, YG) + 0.8, "end panels' floor at the gutter edge (dashed) — wheel track", ha="center", va="bottom",
             fontsize=7.5, color=C_SURF)
-    ax.text((XL + XC) / 2, 4.5, f"gutter floor — falls 1:{GUT_RATIO} → center ({fmt_mm(GUT_FALL)})", ha="center", va="center",
+    ax.text((XL + XC) / 2, 4.5, f"gutter floor — falls 1:{GUT_RATIO} → center ({fmt_mm(GUT_FALL)}), {fmt_mm(PROC_TRAY_LAP_DROP)} at the seam", ha="center", va="center",
             fontsize=8, color=C_WATER)
     ax.add_patch(Rectangle((SPRAY_BEAM_TUBE_X_L, PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE),
                  SPRAY_BEAM_TUBE_L, SPRAY_BAR_BEAM_H, facecolor=C_BEAM, edgecolor="#111"))
@@ -249,7 +249,7 @@ def sheet4():
                right=False, font=dict(fontweight="bold"))
     leader(ax, YG + PROC_TRAY_GUTTER_W * 0.1, EDGE_Z_C, 230, 25.5, f"floor edge Z{fmt_num(EDGE_Z_C)} — dips with the gutter",
            fs=8, color=C_SURF, ha="left", va="center", arrow_style="->", relpos=(0, 0.5))
-    ax.text(510, 23.0, f"level Yd slope (tray ends) — blends back over {fmt_mm(PROC_TRAY_DIP_BLEND)}", ha="right", va="bottom", fontsize=7.5, color=C_SURF)
+    ax.text(510, 23.0, f"end panels' floor, {fmt_mm(PROC_TRAY_LAP_DROP)} higher; the dip blends back over {fmt_mm(PROC_TRAY_DIP_BLEND)}", ha="right", va="bottom", fontsize=7.5, color=C_SURF)
     ax.text(YN + PROC_TRAY_SUMP_D / 2, -1.8, "pickup well — bottom on the container floor (Z0)", ha="left", va="center", fontsize=7.5, color=C_WATER)
     ax.set_xlim(0, 520); ax.set_ylim(-3.5, 28); ax.set_xlabel("Yd (mm): near rim → inboard"); ax.set_ylabel("Z (mm), exag.")
     ax.set_title(f"Pickup section (X{fmt_num(XC)}) — well, gutter offset, floor height", fontsize=9.5); ax.grid(True, ls=":", lw=0.4, alpha=0.4)
@@ -268,7 +268,7 @@ def sheet4():
     for a, b in PROC_TRAY_SEAMS_X:
         ax2.add_patch(Rectangle((a, tray_gutter_floor_z(a) - PROC_TRAY_SHEET_T), b - a, _edge_z(a) - tray_gutter_floor_z(a) + PROC_TRAY_SHEET_T,
                                 facecolor=C_SEAM, edgecolor="#3A4654", lw=0.6, hatch="////", alpha=0.75, zorder=4))
-        ax2.text((a + b) / 2, max(_edge_z(a), _edge_z(b)) + 0.8, "SEAM LAP\n(end over middle)", ha="center", va="bottom", fontsize=6.5, color="#3A4654")
+        ax2.text((a + b) / 2, max(_edge_z(a), _edge_z(b)) + 0.8, f"SEAM LAP: {fmt_mm(PROC_TRAY_LAP_DROP)} step\n(end over middle)", ha="center", va="bottom", fontsize=6.5, color="#3A4654")
     for wx in (SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R):
         ax2.add_patch(Rectangle((wx - PROC_TRAY_BRIDGE_W / 2, tray_floor_z(wx, YG)), PROC_TRAY_BRIDGE_W, PROC_TRAY_SHEET_T,
                                 facecolor=C_BRIDGE, edgecolor="#111", lw=0.8, zorder=6))
@@ -279,7 +279,7 @@ def sheet4():
     xe = (XL + PROC_TRAY_SEAMS_X[0][0]) / 2
     leader(ax2, xe, _edge_z(xe), 1300, 26.2, f"floor edge — follows the {fmt_mm(PROC_TRAY_GUTTER_OFFSET)} offset,\ndips toward the pickup",
            fs=7.5, color=C_SURF, ha="left", va="center", arrow_style="->", relpos=(0, 0.5))
-    ax2.text(XC + 400, tray_floor_z(XC, YG) + 0.4, f"level floor at the gutter edge Z{fmt_num(tray_floor_z(XC, YG))} (wheel track)",
+    ax2.text(XC + 400, tray_floor_z(XC, YG) + 0.4, f"end panels' floor at the gutter edge Z{fmt_num(tray_floor_z(XC, YG))} (wheel track)",
              ha="center", va="bottom", fontsize=7.5, color=C_SURF)
     ax2.text(3600, 5.0, f"gutter falls 1:{GUT_RATIO} → center ({fmt_mm(GUT_FALL)})", ha="center", va="center",
              fontsize=7.5, color=C_WATER, fontweight="bold")

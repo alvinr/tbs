@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,623 | $5,341 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,111 | $11,651 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,123 | $11,663 |
 | 6. Electrical — power, circuits, wiring | $4,973 | $5,567 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,204 | $4,103 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,187** | **~$48,518** |
+| **TOTAL (base build + 50-print run)** | **~$39,199** | **~$48,530** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -56,9 +56,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,779–$12,493 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 108 | $6,156–$6,943 |
 | far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
-| center | the processing tray + spray bar, print tools + process consumables | 68 | $4,114–$4,975 |
+| center | the processing tray + spray bar, print tools + process consumables | 68 | $4,126–$4,987 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **645** | **$39,950–$47,871** |
+| **Total** | | **645** | **$39,962–$47,883** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -753,13 +753,13 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Reflection gray scale, Kodak/Tiffen Q-13](https://www.bhphotovideo.com/c/product/26662-REG/Kodak_1527654_Color_Separation_Guide_and.html) (041771527655) | 1 ea | B&H | print-tools | center | $58 |
 | [Spirit level, 24in](https://www.homedepot.com/b/Tools-Measuring-Tools-Levels/N-5yc1vZc254) (00146) | 1 ea | Local fab | print-tools | center | $15 |
 | [Spray bottle, 1 liter](https://www.amazon.com/dp/B07VKBVDLP) (B07VKBVDLP) | 2 ea | Amazon | print-tools | center | $15 |
-| [Static mixing nozzles for 3M 45/50 mL 10:1 Duo-Pak cartridges (McMaster 7467A13, sold each)](https://www.mcmaster.com/7467A13/) (7467A13) | 22 ea | McMaster-Carr | tray | center | $52 |
+| [Static mixing nozzles for 3M 45/50 mL 10:1 Duo-Pak cartridges (McMaster 7467A13, sold each)](https://www.mcmaster.com/7467A13/) (7467A13) | 27 ea | McMaster-Carr | tray | center | $64 |
 | [Step tablet, 21-step transmission, calibrated (Stouffer T2115C)](https://www.stouffer.net/Productlist.htm) (T2115C) | 1 ea | Stouffer | print-tools | center | $24 |
 | [Sunscreen SPF 50+, pump bottle](https://www.amazon.com/dp/B004CDV7EY) (B004CDV7EY) | 2 ea | Amazon | safety | whole-container | $20 |
 | [UV-blocking safety glasses](https://www.amazon.com/dp/B08B78Z4SQ) (B08B78Z4SQ) | 2 pair | Amazon | print-tools | center | $20 |
 | [Wrench-drive rivet nut installation tool, M10×1.5 (McMaster 96349A866)](https://www.mcmaster.com/96349A866/) (96349A866) | 1 ea | McMaster-Carr | door | left | $37 |
 | [Wrench-drive rivet nut installation tool, M6×1.0 (McMaster 96349A764)](https://www.mcmaster.com/96349A764/) (96349A764) | 1 ea | McMaster-Carr | walkway | whole-container | $37 |
-| **tools-safety subtotal** | | | | | **$1,286–$1,361** |
+| **tools-safety subtotal** | | | | | **$1,298–$1,373** |
 
 ### water-equipment
 
@@ -781,7 +781,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 101 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,214–$9,293 |
-| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,392–$7,511 |
+| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,404–$7,523 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |

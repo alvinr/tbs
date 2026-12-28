@@ -45,7 +45,7 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 | Rim height | 50mm (all four sides) | Contains 6mm flood depth with margin; constrained to ≤75mm by film plane carriage clearance |
 | Floor-to-rim height | 50mm | Tray sits on tapered HDPE shim strips on the container floor |
 | Fall | 1:200 **Yd-only** (10mm over 2,200mm, far rim → near rim); level across X | Level-across-X keeps the full-width spray beam level so it clears the walkway arms; lateral drainage is off the surface via the near-rim gutter |
-| Near-rim gutter + center pickup | <!-- BEGIN fact:proc_tray_gutter_w_mm -->100<!-- END fact:proc_tray_gutter_w_mm -->mm gutter along the near rim (<!-- BEGIN fact:proc_tray_gutter_w_end_mm -->97.5<!-- END fact:proc_tray_gutter_w_end_mm -->mm on the two end panels, whose step nests outside the middle panel's at the laps): a <!-- BEGIN fact:tray_gutter_offset_mm -->7<!-- END fact:tray_gutter_offset_mm -->mm press-brake offset in each panel, falling 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> on a tapered HDPE gutter shim from each tray end (Z<!-- BEGIN fact:tray_gutter_z_end_mm -->13.5<!-- END fact:tray_gutter_z_end_mm -->) to the pickup (Z<!-- BEGIN fact:tray_gutter_z_center_mm -->7.89<!-- END fact:tray_gutter_z_center_mm -->, X=2,386), where a 180 × 100mm well is pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm deeper | Self-draining to one pickup; well bottom rests on the container floor (Z0). The sheet follows the gutter, so the floor edge beside it dips toward the pickup and blends back to the Yd slope within 500mm |
+| Near-rim gutter + center pickup | <!-- BEGIN fact:proc_tray_gutter_w_mm -->100<!-- END fact:proc_tray_gutter_w_mm -->mm gutter along the near rim (<!-- BEGIN fact:proc_tray_gutter_w_end_mm -->97.5<!-- END fact:proc_tray_gutter_w_end_mm -->mm on the two end panels, whose step nests outside the middle panel's at the laps): a <!-- BEGIN fact:tray_gutter_offset_mm -->4<!-- END fact:tray_gutter_offset_mm -->mm press-brake offset in each panel, falling 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> on a tapered HDPE gutter shim from each tray end (Z<!-- BEGIN fact:tray_gutter_z_end_mm -->16.5<!-- END fact:tray_gutter_z_end_mm -->) to the pickup (Z<!-- BEGIN fact:tray_gutter_z_center_mm -->7.89<!-- END fact:tray_gutter_z_center_mm -->, X=2,386), with a <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm step down at each seam, where a 180 × 100mm well is pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm deeper | Self-draining to one pickup; well bottom rests on the container floor (Z0). The sheet follows the gutter, so the floor edge beside it dips toward the pickup and blends back to the Yd slope within 500mm |
 | Weight (empty) | ~<!-- BEGIN fact:tray_pan_kg -->124<!-- END fact:tray_pan_kg --> kg (3 panels) | Stainless, 1.5mm × <!-- BEGIN fact:tray_pan_area_m2 -->10.43<!-- END fact:tray_pan_area_m2 --> m² of flat blank (two end panels + the middle, rims included) × 7.93 kg/m² per mm; shims, gutter bridges and seam bolts excluded |
 | Weight (operating, 6mm flood) | ~<!-- BEGIN fact:tray_operating_kg -->181<!-- END fact:tray_operating_kg --> kg | Tray + ~<!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> kg water (6mm over the 4,349 × 2,200mm tray ≈ <!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> L) |
 
@@ -65,11 +65,11 @@ the single center pickup.
 | Material | HDPE flat bar, 50mm wide |
 | Quantity | 5 strips running full tray depth |
 | Spacing | Evenly spread, <!-- BEGIN fact:proc_tray_shim_pitch_mm -->1074.75<!-- END fact:proc_tray_shim_pitch_mm -->mm apart across the tray (X), the outer two flush with the tray's side bend lines; all clear of the two seams (Tray Slope Sheet 1) |
-| Profile | Tapered: ~20mm at near rim (drain end — the floor's near edge sits 20mm above the container floor so the gutter and its pressed well fit below it) → ~30mm at far rim; the near ends of the strips are cut down to follow the floor edge's dip beside the gutter |
+| Profile | Tapered: ~20mm at near rim (drain end — the floor's near edge sits 20mm above the container floor so the gutter and its pressed well fit below it) → ~30mm at far rim; the near ends of the strips are cut down to follow the floor edge's dip beside the gutter. The strip under the middle panel is <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm thinner all along (§2.6) |
 | Construction | 3/4" + 1/2" HDPE strips laminated with 3M DP8010 structural acrylic (an HDPE-rated adhesive — construction adhesive does not bond HDPE to HDPE), then taper-cut |
 | Attachment | Bonded to the container floor with the same 3M DP8010 (abraded HDPE + cleaned floor, weighted flat to cure) — one adhesive for the lamination and the floor bond |
 | Function | Creates the Yd-axis slope; the surface is **level across X** (no crown) — lateral drainage is via the near-rim gutter to the center pickup |
-| Gutter shims | Four 100mm strips of ½in HDPE under the gutter, planed from 12mm at the tray ends to the pickup so the gutter falls 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio -->; bonded with the same DP8010 |
+| Gutter shims | 100mm strips of ½in HDPE under the gutter, planed from 15mm at the tray ends to 6.4mm at the pickup, with a <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm step at each seam (±0.3mm); the outer 920mm at each end stands on a bonded ⅛in strip. The gutter falls 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio -->; bonded with the same DP8010 |
 
 ### 2.3 Sump Well and Pickup
 
@@ -121,11 +121,13 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 
 The processing tray is permanently installed. The three panels are positioned between the film plane
 rails, the middle panel first, and each end panel laps **<!-- BEGIN fact:tray_seam_lap_mm -->42<!-- END fact:tray_seam_lap_mm -->mm** over it (bolt row 20mm in from the over-panel edge) —
-in the gutter the water runs toward the pickup well, over each lap and down off its edge; on the floor the fall runs along
-the seams. The end panels have no joggle: the 1.5mm sheet flexes up onto the middle panel over about <!-- BEGIN fact:proc_tray_lap_climb_mm -->60<!-- END fact:proc_tray_lap_climb_mm -->mm. In the gutter
-the end panel's step is bent one sheet and the silicone bed nearer the rim, so the two steps nest. That climb is 2.5mm (one sheet and the bed), and the gutter falls only 0.15mm in the same length, so up to
-2.35mm of water, about 0.11 L at each seam, stays behind the lap when the flow stops (Tray Slope Sheet 4). Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + a washer and nyloc on the underside, all 316 — one
-bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge. The over-panel's rim is
+on the floor the fall runs along the seams. In the gutter each lap is a weir: the end panels, floor and gutter, lie <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm
+higher than the middle one, so the water runs over the lap and drops 2.5mm off its edge, and the metal never rises on the water's way (Tray Slope Sheet 4).
+The other 0.5mm is there for building errors: the end panel, which has no joggle, bends down by it onto the lap over its last <!-- BEGIN fact:proc_tray_lap_climb_mm -->60<!-- END fact:proc_tray_lap_climb_mm -->mm, where the shim is planed as much.
+The silicone bed is 1.0mm ±0.3mm, set with 1mm spacers. The end panel's gutter step is bent one sheet and the bed nearer the rim, so the two steps nest.
+While the spray jets run, the water stands about 4mm deep at the laps and 5.5mm at the well (a plain-channel sum, not a test), so it covers a strip of floor beside the gutter, up to about 100mm wide near the pickup; it drains when they stop. Before the
+shims are bonded, 1 L poured at each end of the gutter has to leave nothing behind either lap ([Build Checkpoints](build-checkpoints.md)). Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + a washer and nyloc on the underside, all 316 — one
+bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge, tooled to slope down from the edge and never stand above it. The over-panel's rim is
 notched over each lap so the under-panel's rim runs through; the corners are folded dog-ears, so the pan has no weld.
 A loose 16 ga stainless **gutter wheel bridge** (pan-sheet offcut) sits over the gutter at each tray end, on the carriage wheel track: its top
 laps onto the floor past the gutter offset and its one leg stands in the gutter against the near rim, so the spray-bar
@@ -343,9 +345,9 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 |-----------|-----|-------|
 | Beam bottom → tray floor | <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm | Pre-camber offsets the self-weight sag so the beam runs flat under load (§3.3) |
 | Carriage underside (axle-saddle hump) → tray floor | <!-- BEGIN fact:spray_carriage_bottom_clr_mm -->6.82<!-- END fact:spray_carriage_bottom_clr_mm -->mm | Nothing of the carriage sits under the beam |
-| Jet orifice → tray floor | <!-- BEGIN fact:spray_jet_tip_rise_mm -->24.4<!-- END fact:spray_jet_tip_rise_mm -->mm | Side-tap jets, orifice down (Sheet 7) |
-| Beam + manifold top → walkway arms / right long beams, in service (full manifold, mid-span <!-- BEGIN sweep:wet_rise_mm -->+1.0<!-- END sweep:wet_rise_mm -->mm at the bench limit) | <!-- BEGIN sweep:wet_min_mm -->3.5<!-- END sweep:wet_min_mm -->mm minimum | At the far end of travel, where the floor is highest: the <!-- BEGIN sweep:wet_min_what -->manifold tie under the cantilever far 3 arm<!-- END sweep:wet_min_what -->. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
-| The same, empty, parked at the near (pinhole) end (mid-span <!-- BEGIN sweep:dry_park_rise_mm -->+2.5<!-- END sweep:dry_park_rise_mm -->mm) | <!-- BEGIN sweep:dry_park_min_mm -->7.0<!-- END sweep:dry_park_min_mm -->mm minimum | The <!-- BEGIN sweep:dry_park_min_what -->spray beam under the cantilever near 6 (transition) arm<!-- END sweep:dry_park_min_what -->; run empty to the far end it would still clear by <!-- BEGIN sweep:dry_full_min_mm -->2.2<!-- END sweep:dry_full_min_mm -->mm |
+| Jet orifice → tray floor | <!-- BEGIN fact:spray_jet_tip_rise_mm -->24.4<!-- END fact:spray_jet_tip_rise_mm -->mm | At the tray's ends, on the wheel track; <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm more over the middle panel. Side-tap jets, orifice down (Sheet 7) |
+| Beam + manifold top → walkway arms / right long beams, in service (full manifold, mid-span <!-- BEGIN sweep:wet_rise_mm -->+1.0<!-- END sweep:wet_rise_mm -->mm at the bench limit) | <!-- BEGIN sweep:wet_min_mm -->3.8<!-- END sweep:wet_min_mm -->mm minimum | At the far end of travel, where the floor is highest: the <!-- BEGIN sweep:wet_min_what -->manifold tie under the cantilever far 7 arm<!-- END sweep:wet_min_what -->. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
+| The same, empty, parked at the near (pinhole) end (mid-span <!-- BEGIN sweep:dry_park_rise_mm -->+2.5<!-- END sweep:dry_park_rise_mm -->mm) | <!-- BEGIN sweep:dry_park_min_mm -->7.4<!-- END sweep:dry_park_min_mm -->mm minimum | The <!-- BEGIN sweep:dry_park_min_what -->spray beam under the cantilever near 6 (transition) arm<!-- END sweep:dry_park_min_what -->; run empty to the far end it would still clear by <!-- BEGIN sweep:dry_full_min_mm -->2.9<!-- END sweep:dry_full_min_mm -->mm |
 | Carriage → near / far rim at the end of travel | <!-- BEGIN sweep:rim_mm -->0.9<!-- END sweep:rim_mm -->mm | The rims are the travel stops: <!-- BEGIN sweep:travel_mm -->1,944<!-- END sweep:travel_mm -->mm of stroke |
 
 The walkway clearances come from `src/models/check_spray_sweep.py`, which rolls the spray bar on its wheels through the
@@ -609,9 +611,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$2,829<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,665<!-- END costing:tray-high --> |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,841<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,677<!-- END costing:tray-high --> |
 | Spray bar assembly | <!-- BEGIN costing:spray-low -->$598<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$623<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,427<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,288<!-- END costing:tray-spray-total-high -->** |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,439<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,300<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

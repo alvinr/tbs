@@ -1246,12 +1246,13 @@ def runs_pass():
 
 
 def _part_overlap(a, b):
-    """Smallest side and center of the box the two share, when a grid of points in it is inside both true shapes."""
+    """Smallest side and center of the box the two share, when a grid of points in it is inside both true shapes.
+    The grid is a hair off-center: on center, two parts that meet on a face running corner to corner share its points."""
     lo = [max(a["mn"][i], b["mn"][i]) for i in range(3)]
     hi = [min(a["mx"][i], b["mx"][i]) for i in range(3)]
     A, B = _inside_test(a), _inside_test(b)
     for i, j, k in itertools.product(range(1, 12, 2), repeat=3):
-        q = tuple(lo[n] + (hi[n] - lo[n]) * f / 12 for n, f in enumerate((i, j, k)))
+        q = tuple(lo[n] + (hi[n] - lo[n]) * (f / 12 + 0.001 * n) for n, f in enumerate((i, j, k)))
         if A(q) and B(q):
             return min(h - l for l, h in zip(lo, hi)), tuple(round((l + h) / 2) for l, h in zip(lo, hi))
     return None

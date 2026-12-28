@@ -16,6 +16,7 @@ from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num
 GRAY, WATER, WARN, GREEN, HOSE = "#707078", "#2979B8", "#CC2020", "#2E7D32", "#2979B8"
 GY, CX, PZ = D.GY, D.CX, D.PZ
 FL = t.tray_floor_z(CX, GY)                               # the floor under the bar at mid-tray
+FM = FL - t.PROC_TRAY_LAP_DROP                             # the middle panel's, under mid-beam
 UP = FL - D.FLOOR                                         # the bar as drawn, lifted onto it
 BEAM = f"{fmt_in(D.B)[:-2]}×{fmt_in(D.B)[:-2]}×0.062in 304-SS square"
 TUBE0, TUBE1 = t.SPRAY_BEAM_TUBE_X_L, t.SPRAY_BEAM_TUBE_X_R
@@ -118,12 +119,12 @@ def sheet2():
         if j.name == "Ball-joint screw" and j.at[0] > CX:
             S.symbol(b, j, (j.at[1], j.at[2]), (0, -1), z=9)
     jy, jz = GY + D.PY + D.OD / 2 + t.SPRAY_JET_NECK_L + 3, D.PZ + UP - t.SPRAY_JET_DROP
-    fan(b, jy, jz, FL, half=(jz - FL) * 0.45)
+    fan(b, jy, jz, FM, half=(jz - FM) * 0.45)
     ball = D.BALL_Z + UP
     tip = P.move((CX, GY, ball), D.U, t.SPRAY_ARM_STUD_TIP)
     b.dv(x + 28, bt, bt + t.SPRAY_JOINT_H, f"{fmt_mm(t.SPRAY_JOINT_H)}\nJOINT", ref=GY - 10)
     clr = t.WALKWAY_H - t.WALKWAY_GRATE_T - (D.ZT)
-    b.dv(x + 96, FL, jz, f"{fmt_mm(t.SPRAY_JET_TIP_RISE)}\nJET TIP", ref=jy, right=True)
+    b.dv(x + 96, FM, jz, f"{fmt_mm(t.SPRAY_JET_TIP_RISE + FL - FM)}\nJET TIP", ref=jy, right=True)
     L, R = x - 24, x + 124 + 8
     b.lead(GY - 38, 170, L, y + 166, "1in OD AL TUBE\n(0.065in WALL)", ha="right")
     b.lead(GY - 42, 146, L, y + 150, "½in WIDE CLAMP COLLAR, 1in BORE\n(pinches slit tube\nonto the spigot)", ha="right", color=GRAY)
@@ -134,7 +135,7 @@ def sheet2():
     b.lead(GY + 10, bt - 1, R, y + 116, BEAM)
     b.lead(GY + D.PY + 6, D.PZ + UP + 10, R, y + 92, "3/4\" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)")
     b.lead(jy + 3, jz + 8, R, y + 70, f"90° DOWN-JET ×{t.SPRAY_BAR_N_NOZZLES}\n(SIDE-TAP BARB)", color=GREEN)
-    b.lead(jy + 4, FL + 9, R + 6, y + 34, "45° SPRAY\nFAN", color=WATER)
+    b.lead(jy + 4, FM + 9, R + 6, y + 34, "45° SPRAY\nFAN", color=WATER)
     e = P.move((CX, GY, ball), D.U, 62)
     arrow(b, GY - 42, ball + 40, GY + 12, ball + 60, color=WARN, style="<->", rad=-0.35)
     b.text(GY + 34, ball + 62, "MULTI-AXIS\nARTICULATION", color=WARN, bg=True)
@@ -218,7 +219,7 @@ def sheet1():
     c.see(["beam", "manifold", "jet", "tie", "joint", "arm", "feed"])
     c.see(["wk-deck-near"], fasteners=False, faint=True, zorder=1)
     for q in D.JETS[18:22]:
-        fan(c, q, D.PZ + UP - t.SPRAY_JET_DROP, FL)
+        fan(c, q, D.PZ + UP - t.SPRAY_JET_DROP, FM)
     c.lead(CX + 14, z - 10, dx - 6, dy + 72, f"{t.SPRAY_BAR_SLIT_W}mm SLIT (NEAR WALKWAY\nAT POLE POSITION)", ha="right")
     c.lead(CX - 10, D.PZ + UP, dx + 128, dy + 22, "SINGLE CENTER\nFEED (TEE +\n1/2in ELBOW)", color=GREEN)
     s.notes(["GANTRY ELEVATION — SECTION THROUGH NEAR WALKWAY:", f"1. {BEAM} beam, {fmt_mm(t.SPRAY_BEAM_TUBE_L)} long, open ends flush with the carriages. 3/4\" LDPE poly SIDE-mounted.",
@@ -315,11 +316,11 @@ def sheet7():
     v.see(["tie-08"], fasteners=False, faint=True)
     v.see(["arm-tube", "arm-collar", "arm-jamnut", "arm-adapter", "joint"], zorder=2.6)
     v.cut(CX, ["beam", "feed-tee", "feed-stub", "feed-elbow", "feed-hose"], fasteners=False)
-    v.line([GY - 60, GY + 124], [FL, FL], lw=1.2)
+    v.line([GY - 60, GY + 124], [FM, FM], lw=1.2)
     ey = my + t.SPRAY_FEED_ELBOW_Y
     for a in (((ey, cz + 46), (ey, cz + 8)), ((ey - 4, cz), (my + 4, cz))):
         arrow(v, *a[0], *a[1], color="#7FC4F0", lw=1.6)
-    v.dh(my, ey, y + 4, f"{fmt_mm(t.SPRAY_FEED_ELBOW_Y)}", ref=cz, above=False)
+    v.dh(my, ey, y - 3, f"{fmt_mm(t.SPRAY_FEED_ELBOW_Y)}", ref=cz, above=False)
     L, R = x - 6, x + 184 * k + 4
     v.lead(GY - 32, 146, L, y + 184, "ARM (SHEET 14)", ha="right")
     v.lead(GY - 21, cz + 8, L, y + 84, "NYLON TIE BEYOND\n(±104mm OFF CL)", ha="right")
@@ -329,26 +330,26 @@ def sheet7():
     v.lead(ey + 7, cz + 4, R, y + 84, "1/2 × 1/2in 90°\nBARBED ELBOW")
     v.lead(my + 50, cz + 9, x + 186, y + 104, "1/2in HOSE STUB, 40mm\n(CUT FROM THE\nSUPPLY HOSE)", color=HOSE)
     v.lead(my + 8, cz - 13, x + 186, y + 26, "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH +Yd")
-    v.text(GY + 110, FL + 3, "TRAY FLOOR", color=GRAY)
+    v.text(GY + 110, FM + 3, "TRAY FLOOR", color=GRAY)
 
     x, y, k = 112, 44, 2
     n = s.view(x, y, 88 * k, 62 * k, k, GY - 24, FL - 5, "NOZZLE CONNECTION — SECTION AT A JET, LOOKING ALONG X (2:1; TYP. ×40; JET SHAPE + SIZES ESTIMATED)", look="left")
     n.cut(D.JETS[20], ["beam", "manifold", "water", "jet-21"], fasteners=False)
     n.cut(D.JETS[20], ["panel-m"], fasteners=False)
     jy, jz = my + t.SPRAY_JET_Y_OFF, cz - t.SPRAY_JET_DROP
-    fan(n, jy, jz, FL, half=11)
+    fan(n, jy, jz, FM, half=11)
     arrow(n, my + 2, cz, jy - 1, cz, color="#BFE4FA", lw=1.6)
     n.dh(my, jy, y + 112, fmt_mm(t.SPRAY_JET_Y_OFF), ref=(cz, cz))
     n.dv(x + 88 * k + 4, jz, cz, fmt_mm(t.SPRAY_JET_DROP), ref=(jy, my), right=True)
-    n.dv(x + 88 * k + 4, FL, jz, f"{fmt_mm(t.SPRAY_JET_TIP_RISE)}\nJET TIP", ref=jy, right=True)
-    n.dv(x - 5, FL, bz, f"{fmt_mm(t.SPRAY_BAR_BEAM_BOT_RISE)}\nBEAM CLR", ref=GY - 19)
+    n.dv(x + 88 * k + 4, FM, jz, f"{fmt_mm(t.SPRAY_JET_TIP_RISE + FL - FM)}\nJET TIP", ref=jy, right=True)
+    n.dv(x - 5, FM, bz, f"{fmt_mm(t.SPRAY_BAR_BEAM_BOT_RISE + FL - FM)}\nBEAM CLR", ref=GY - 19)
     n.lead(GY - 10, bt - 1, x - 8, y + 108, BEAM.replace("304-SS", "\n304-SS"), ha="right")
     R = x + 88 * k + 22
     n.lead(my + 5, cz + 11, R, y + 118, "3/4\" LDPE POLY\nMANIFOLD")
     n.lead(jy + 3, cz + 1, R, y + 92, "90° DOWN-JET (DIG 110B)\nAT 3 O'CLOCK, ORIFICE DOWN", color=GREEN)
     n.lead(my + D.OD / 2 - 4, cz - t.SPRAY_JET_BARB_D / 2 + 0.4, x + 97, y + 29, f"BARB: {t.SPRAY_JET_BARBS} RIDGES {fmt_dia(t.SPRAY_JET_BARB_D)} GRIP BEHIND\nTHE WALL, SHANK {fmt_dia(t.SPRAY_JET_SHANK_D)} FILLS THE HOLE", ha="right", color=GREEN)
     n.lead(my + D.OD / 2 - 0.8, cz + 3, R, y + 106, f"JET HOLE IN THE {fmt_mm(t.SPRAY_BAR_POLY_WALL)} WALL:\nPUNCH WITH THE 1/4in BARB\nHOLE PUNCH (spray-hole-punch)", color=WARN)
-    n.lead(GY - 12, FL, x - 8, y + 6, "TRAY FLOOR (TOP)", ha="right", color=GRAY)
+    n.lead(GY - 14, FM - 0.3, x - 8, y + 4, f"MIDDLE PANEL'S FLOOR;\nEND PANELS' {fmt_mm(FL - FM)} HIGHER", ha="right", color=GRAY)
 
     x, y, k = 440, 44, 0.25
     a = s.view(x, y, 75, 344, k, CX - 105, -60, None, look="far")

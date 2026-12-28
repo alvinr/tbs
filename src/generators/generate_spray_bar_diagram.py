@@ -69,7 +69,7 @@ from tbs_constants import (PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W_END, PROC_TRAY_P
                            PROC_TRAY_BLANK_D, PROC_TRAY_BLANK_W, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_N,
                            PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_SLOPE,
                            PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_SHEET_T, PROC_TRAY_WELL_DEPTH,
-                           PROC_TRAY_DIP_BLEND, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W, PROC_TRAY_GUTTER_W_END, PROC_TRAY_LAP_CLIMB, PROC_TRAY_SEAM_BED, PROC_TRAY_SHIM_PITCH, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_BRIDGE_LAP,
+                           PROC_TRAY_DIP_BLEND, SPRAY_WING_NOTCH_D, SPRAY_WING_NOTCH_W, PROC_TRAY_GUTTER_W_END, PROC_TRAY_LAP_CLIMB, PROC_TRAY_LAP_DROP, PROC_TRAY_LAP_DIP, PROC_TRAY_SEAM_BED, PROC_TRAY_SHIM_PITCH, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_BRIDGE_LAP,
                            PROC_TRAY_SLOPE, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, SPRAY_BEAM_SAG_DRY, SPRAY_BEAM_SAG_WET,
                            SPRAY_BEAM_BENCH_RISE, tray_gutter_floor_z, tray_sheet_z, tray_rim_top_z)
 
@@ -2104,7 +2104,8 @@ def draw_sheet8():
         f"1. The pan is 3 × 16 ga (0.060in) 316 or 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of "
         f"{fmt_mm(LAP)}: SEAM 1 at container X{fmt_num(s1a)}–{fmt_num(s1b)}, SEAM 2 at X{fmt_num(s2a)}–{fmt_num(s2b)}.",
         "2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs "
-        "toward the center pickup and steps down off each lap edge. SEAM 2 mirrors SEAM 1 (right end panel over, water "
+        "toward the center pickup and "
+        f"drops off each lap edge: the end panels lie {fmt_mm(PROC_TRAY_LAP_DROP)} higher than the middle one, so the metal never rises on its way. SEAM 2 mirrors SEAM 1 (right end panel over, water "
         "running right → left).",
         f"3. On the main floor the 1:{round(1 / PROC_TRAY_SLOPE)} fall runs ALONG the seams (Yd, toward the "
         "near rim), so the lap edge is not a dam.",
@@ -2116,7 +2117,7 @@ def draw_sheet8():
         f"({fmt_mm(pitch)} pitch). Grip ≈ 4mm (2 × {fmt_mm(TRAY_FLOOR_Z)} sheet + bed).",
         f"6. The end panel's gutter step is bent {fmt_mm(PROC_TRAY_GUTTER_W_END)} from the near edge, the middle panel's {fmt_mm(PROC_TRAY_GUTTER_W)}: one "
         f"sheet + the {fmt_mm(PROC_TRAY_SEAM_BED)} bed apart, so the two steps nest in the lap with silicone between them.",
-        f"7. No joggle: the end panel is folded flat and its sheet flexes up onto the lap over about {fmt_mm(PROC_TRAY_LAP_CLIMB)}.",
+        f"7. No joggle: the end panel is folded flat and its sheet bends down {fmt_mm(PROC_TRAY_LAP_DIP)} onto the lap over its last {fmt_mm(PROC_TRAY_LAP_CLIMB)}.",
     ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=92, pad_x=1.5, pad_y=4)
 
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
@@ -2760,10 +2761,11 @@ def draw_sheet11():
     axc.set_facecolor(C_BG); axc.axis("off"); axc.set_aspect("equal")
     axc.set_xlim(-0.05 * W, 1.08 * W); axc.set_ylim(zc(-7), zc(31))
     ztop = edge(W) + PROC_TRAY_GUTTER_OFFSET / 2        # break height of the side rims on this view
-    gtop = [(0, gz(0)), (w0, gz(w0)), (w0, T), (w1, T), (w1, gz(w1)), (W, gz(W))]
+    mz = lambda x: tray_gutter_floor_z(x + XL, True)                            # the middle panel, under the laps
+    gtop = [(0, gz(0)), (s1a, gz(s1a)), (s1a, mz(s1a)), (w0, gz(w0)), (w0, T), (w1, T), (w1, gz(w1)), (s2b, mz(s2b)), (s2b, gz(s2b)), (W, gz(W))]
     axc.plot([-0.02 * W, 1.02 * W], [0, 0], color=C_FRAME, lw=1.4, zorder=4)
-    for pts in ([(0, 0), (w0 - T, 0), (w0 - T, zc(gz(w0 - T) - T)), (0, zc(gz(0) - T))],
-                [(w1 + T, 0), (W, 0), (W, zc(gz(W) - T)), (w1 + T, zc(gz(w1 + T) - T))]):
+    for pts in ([(0, 0), (w0 - T, 0), (w0 - T, zc(gz(w0 - T) - T)), (s1a, zc(mz(s1a) - T)), (s1a, zc(gz(s1a) - T)), (0, zc(gz(0) - T))],
+                [(w1 + T, 0), (W, 0), (W, zc(gz(W) - T)), (s2b, zc(gz(s2b) - T)), (s2b, zc(mz(s2b) - T)), (w1 + T, zc(gz(w1 + T) - T))]):
         axc.add_patch(Polygon(pts, closed=True, fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
     axc.add_patch(Polygon([(x, zc(z)) for x, z in gtop] + [(x, zc(z - T)) for x, z in reversed(gtop)], closed=True,
                           fc=C_SS, ec=C_FRAME, lw=0.9, zorder=6))
@@ -2815,7 +2817,7 @@ def draw_sheet11():
         f"seam holes; notch the END panels' rims {fmt_num(LAP)} × {fmt_mm(R)} at the seam ends; brake the "
         f"{fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset in from the near edge, {fmt_mm(GE)} on the END panels and {fmt_mm(GW)} on the MIDDLE one (SHEET 8); then the {fmt_mm(R)} rims "
         f"with dog-ear (pinch) corners — no cut, no weld.",
-        f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it, flexing up onto the lap over about {fmt_mm(PROC_TRAY_LAP_CLIMB)}; silicone bed + top bead, "
+        f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it and lie {fmt_mm(PROC_TRAY_LAP_DROP)} higher, bending down {fmt_mm(PROC_TRAY_LAP_DIP)} onto the lap over the last {fmt_mm(PROC_TRAY_LAP_CLIMB)}; silicone bed + top bead, "
         f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
         f"6. Set on tapered HDPE shims: {PROC_TRAY_SHIM_N} slope shims at {fmt_mm(PROC_TRAY_SHIM_PITCH)} spacing give the 1:{round(1 / PROC_TRAY_SLOPE)} Yd floor fall; the gutter "
         f"shim gives the 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} gutter fall (Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} → "

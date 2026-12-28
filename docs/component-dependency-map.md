@@ -379,7 +379,8 @@ plates.*
 | Sump Yd | <!-- BEGIN cdm:PROC_TRAY_DRAIN_YD -->80<!-- END cdm:PROC_TRAY_DRAIN_YD -->mm | `PROC_TRAY_DRAIN_YD` |
 | Pickup well (X × Yd) | <!-- BEGIN cdm:PROC_TRAY_SUMP_W -->180<!-- END cdm:PROC_TRAY_SUMP_W --> × <!-- BEGIN cdm:PROC_TRAY_SUMP_D -->100<!-- END cdm:PROC_TRAY_SUMP_D -->mm | `PROC_TRAY_SUMP_W/D` |
 | Pressed well depth below the gutter | <!-- BEGIN cdm:PROC_TRAY_WELL_DEPTH -->6.4<!-- END cdm:PROC_TRAY_WELL_DEPTH -->mm | `PROC_TRAY_WELL_DEPTH` |
-| Gutter offset (brake) | <!-- BEGIN cdm:PROC_TRAY_GUTTER_OFFSET -->7<!-- END cdm:PROC_TRAY_GUTTER_OFFSET -->mm | `PROC_TRAY_GUTTER_OFFSET` |
+| Gutter offset (brake) | <!-- BEGIN cdm:PROC_TRAY_GUTTER_OFFSET -->4<!-- END cdm:PROC_TRAY_GUTTER_OFFSET -->mm | `PROC_TRAY_GUTTER_OFFSET` |
+| Middle panel below the end panels | <!-- BEGIN cdm:PROC_TRAY_LAP_DROP -->3<!-- END cdm:PROC_TRAY_LAP_DROP -->mm | `PROC_TRAY_LAP_DROP` |
 | Gutter fall | 1:<!-- BEGIN cdm:PROC_TRAY_GUTTER_FALL -->400<!-- END cdm:PROC_TRAY_GUTTER_FALL --> | `PROC_TRAY_GUTTER_FALL` |
 | Pan panels | <!-- BEGIN cdm:PROC_TRAY_PANEL_N -->3<!-- END cdm:PROC_TRAY_PANEL_N --> × <!-- BEGIN cdm:PROC_TRAY_BLANK_W -->1,511<!-- END cdm:PROC_TRAY_BLANK_W -->mm blanks, <!-- BEGIN cdm:PROC_TRAY_SEAM_LAP -->42<!-- END cdm:PROC_TRAY_SEAM_LAP -->mm laps | `PROC_TRAY_PANEL_N`, `PROC_TRAY_BLANK_W`, `PROC_TRAY_SEAM_LAP` |
 

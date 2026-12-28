@@ -4,7 +4,7 @@
 seam laps, the slope and gutter shims under them, and the loose wheel bridges over the gutter.
 
 The floor surface is tray_sheet_z() in tbs_constants: a 1:200 fall in Yd, a near-rim gutter falling 1:400 both ways to the
-pressed well, and the floor's edge dipping with it. Every solid is the space between two such surfaces.
+pressed well, the floor's edge dipping with it, and the middle panel lower than the ends, so that each lap is a weir. Every solid is the space between two such surfaces.
 """
 import kernel as K
 import part as P
@@ -19,7 +19,7 @@ W0, W1 = WX - t.PROC_TRAY_SUMP_W / 2, WX + t.PROC_TRAY_SUMP_W / 2
 SEAMS, YDS = t.PROC_TRAY_SEAMS_X, [YN + q for q in t.PROC_TRAY_SEAM_BOLT_YDS]
 SEAM_X = (SEAMS[0][1] - t.PROC_TRAY_SEAM_BOLT_EDGE, SEAMS[1][0] + t.PROC_TRAY_SEAM_BOLT_EDGE)     # bolt row, in from each end panel's cut edge
 WHEELS = (t.SPRAY_WHEEL_X_L, t.SPRAY_WHEEL_X_R)
-BED, CLIMB = t.PROC_TRAY_SEAM_BED, t.PROC_TRAY_LAP_CLIMB
+BED, CLIMB, DIP = t.PROC_TRAY_SEAM_BED, t.PROC_TRAY_LAP_CLIMB, t.PROC_TRAY_LAP_DIP
 YE = YN + t.PROC_TRAY_GUTTER_W_END                        # an end panel's step, nested outside the middle panel's
 
 # Drawn sizes that no constant gives
@@ -28,17 +28,22 @@ FEATHER = 6                                               # thinned lead edge of
 SILICONE, HDPE = "#C88070", "#D8CFBC"
 
 
-def rim_z(x, y):
-    return t.tray_rim_top_z(x, y)
+def rim_z(x, y, mid=None):
+    return t.tray_floor_z(x, y) + RIM - (t.PROC_TRAY_LAP_DROP if (t.tray_on_middle(x) if mid is None else mid) else 0)
 
 
-def floor(x, y):
-    """Top of the sheet inboard of the gutter; carried level to the gutter's step."""
-    return t.tray_sheet_z(x, max(y, YG + 1e-6))
+def floor(x, y, mid=None):
+    """Top of the sheet inboard of the gutter; carried level to the gutter's step. `mid`: the middle panel's, or an end's; by default the one on top."""
+    return t.tray_sheet_z(x, max(y, YG + 1e-6), mid)
 
 
-def gutter(x, y):
-    return t.tray_gutter_floor_z(x)
+def gutter(x, y, mid=None):
+    return t.tray_gutter_floor_z(x, mid)
+
+
+def on(f, mid):
+    """One panel's own surface."""
+    return lambda x, y: f(x, y, mid)
 
 
 def between(xs, ys, lo, hi):
@@ -66,15 +71,16 @@ def breaks(a, b, *extra):
 
 
 def panel(k):
-    """One formed panel: 0 left end, 1 middle, 2 right end. An end panel climbs onto the middle one at its lap."""
+    """One formed panel: 0 left end, 1 middle, 2 right end. An end panel bends down a little onto the middle one at its lap."""
     a, b = t.PROC_TRAY_PANEL_X0[k], t.PROC_TRAY_PANEL_X0[k] + t.PROC_TRAY_PANEL_WS[k]
     g, ys = (YG, [YG, YB]) if k == 1 else (YE, [YE, YG, YB])
     s0, s1 = SEAMS[0] if k == 0 else SEAMS[1]
     rise = (lambda x: 0) if k == 1 else lambda x: lift(k // 2, x)
     xs = breaks(a, b, *(() if k == 1 else (s0 - CLIMB, s0) if k == 0 else (s1, s1 + CLIMB)))
-    far = lambda x, y: rim_z(x, y) + 20
-    top = lambda f, dz=0: lambda x, y: f(x, y) + rise(x) + dz
-    outer = K.join(between(xs, [*ys, YF], top(floor, -TS), rim_z), between(xs, [YN, g], top(gutter, -TS), rim_z))
+    far = lambda x, y: rim_z(x, y, k == 1) + 20
+    top = lambda f, dz=0: lambda x, y: f(x, y, k == 1) + rise(x) + dz
+    rim = on(rim_z, k == 1)
+    outer = K.join(between(xs, [*ys, YF], top(floor, -TS), rim), between(xs, [YN, g], top(gutter, -TS), rim))
     inside = [a + TS if k == 0 else a, *xs[1:-1], b - TS if k == 2 else b]
     tools = [between(inside, [g - TS, *ys, YF - TS], top(floor), far), between(inside, [YN + TS, g - TS], top(gutter), far)]
     if k == 1:
@@ -87,39 +93,36 @@ def panel(k):
 
 
 def lift(k, x):
-    """How far seam k's end panel stands above its own flat run at x: it climbs onto the lap."""
+    """How far seam k's end panel stands off its own flat run at x: it bends down by DIP onto the lap."""
     s0, s1 = SEAMS[k]
     q = (x - s0 if k == 0 else s1 - x) + CLIMB
-    return (TS + BED) * min(1, max(0, q / CLIMB)) if q <= CLIMB + s1 - s0 else 0.0
+    return -DIP * min(1, max(0, q / CLIMB)) if q <= CLIMB + s1 - s0 else 0.0
 
 
-def water_path(k, back, on):
+def gutter_run(k, back, on):
     """The metal the gutter's water runs over at seam k → [(x, z)] from `back` mm before the lap to `on` mm past its edge, in the
-    direction of flow, with the bead's slope; and the level the water stands at there once the flow stops."""
+    direction of flow, with the bead's slope."""
     (s0, s1), d = SEAMS[k], 1 if k == 0 else -1
     lap, edge = (s0, s1) if k == 0 else (s1, s0)
     n = int(2 * (back + s1 - s0))
     xs = [lap - d * back + d * i * (back + s1 - s0) / n for i in range(n + 1)]
-    run = [(x, gutter(x, 0) + lift(k, x)) for x in xs] + [(edge + d * q, gutter(edge + d * q, 0) + (0.1 if q == BEAD else 0)) for q in (BEAD, BEAD + 0.5, on)]
-    level, top = [], -1e9
-    for x, z in reversed(run):
-        top = max(top, z)
-        level.append((x, top))
-    return run, level[::-1]
+    return [(x, gutter(x, 0, False) + lift(k, x)) for x in xs] + [(edge + d * q, gutter(edge + d * q, 0, True) + (0.1 if q == BEAD else 0)) for q in (BEAD, BEAD + 0.5, on)]
 
 
-def held(k):
-    """→ (depth mm, length mm, liters) of the water that stays behind seam k's lap."""
-    run, level = water_path(k, 1300, 60)
-    deep = [w - z for (_, z), (_, w) in zip(run, level)]
-    wet = [x for (x, _), q in zip(run, deep) if q > 0.01]
-    area = sum((a + b) / 2 * abs(p[0] - q[0]) for a, b, p, q in zip(deep, deep[1:], run, run[1:]))
-    return max(deep), (max(wet) - min(wet) if wet else 0), area * (t.PROC_TRAY_GUTTER_W_END - 2 * TS) / 1e6
+def water_top(run, deep=t.PROC_TRAY_GUTTER_FLOW):
+    """The moving water's surface over that run: `deep` over the metal, rounding off where it drops from the lap."""
+    zs = [z for _, z in run]
+    return [(x, deep + sum(zs[max(0, i - 6):i + 7]) / len(zs[max(0, i - 6):i + 7])) for i, (x, _) in enumerate(run)]
+
+
+for _k in (0, 1):
+    _z = [z for _, z in gutter_run(_k, 1000, 200)]
+    assert all(q <= p for p, q in zip(_z, _z[1:])), f"seam {_k + 1}: the metal rises on the gutter water's way, so the lap dams it"
 
 
 def ear(x, sx, y, sy):
     """Pinch corner: the corner square folded into a doubled triangle, laid flat outside the near or far rim."""
-    z0, z1 = (gutter(x, y) if sy < 0 else floor(x, y)), rim_z(x, y)
+    z0, z1 = (gutter(x, y, False) if sy < 0 else floor(x, y, False)), rim_z(x, y, False)
     return K.bar([(x, y - sy * 0.2, z0), (x, y - sy * 0.2, z1), (x + sx * (z1 - z0), y - sy * 0.2, z1)], (0, sy * (2 * TS + 0.2), 0))
 
 
@@ -127,7 +130,7 @@ def bed(k):
     """Silicone between the two sheets of a lap, and the bead along the end panel's cut edge."""
     s0, s1 = SEAMS[k]
     e, d = (s1, 1) if k == 0 else (s0, -1)
-    out = []
+    out, floor, gutter = [], on(globals()["floor"], True), on(globals()["gutter"], True)
     xs = sorted((e, e + d * BEAD))
     out += [between([s0, s1], [YE, YE + BED], gutter, floor), between(xs, [YE - TS, YE + BED], gutter, floor)]      # between the two steps
     for f, ys in ((floor, [YE, YG, YB, YF - TS]), (gutter, [YN + TS, YE])):
@@ -144,9 +147,21 @@ def bridge(xc):
     return K.bar([(x0, a, b) for a, b in side], (w, 0, 0))
 
 
+THICK = t.PROC_TRAY_SHIM_THICK_L                         # the outer strip at each end of the gutter carries a ⅛in strip under its ½in
+
+
 def gutter_shims():
-    a, b = (XL + W0 - TS) / 2, (XR + W1 + TS) / 2
-    return [(XL, a), (a, W0 - TS), (W1 + TS, b), (b, XR)]
+    """Six strips: at each end one of two layers and one of ½in under the end panel, then one under the middle panel to the well."""
+    a, b = SEAMS[0][0], SEAMS[1][1]
+    return [(XL, XL + THICK), (XL + THICK, a), (a, W0 - TS), (W1 + TS, b), (b, XR - THICK), (XR - THICK, XR)]
+
+
+def gutter_shim(a, b):
+    """One strip; under an end panel its last CLIMB mm before the lap is planed down by DIP."""
+    mid = t.tray_on_middle((a + b) / 2)
+    k = 0 if b < WX else 1
+    xs = sorted({a, b, *(() if mid else (q for q in (SEAMS[0][0] - CLIMB, SEAMS[1][1] + CLIMB) if a < q < b))})
+    return between(xs, [YN, YG], lambda x, y: 0.0, lambda x, y: gutter(x, y, mid) - TS + (0 if mid else lift(k, x)))
 
 
 def tray():
@@ -156,7 +171,7 @@ def tray():
     for k, x in enumerate(t.PROC_TRAY_SHIM_XS):
         add(f"shim-slope-{k + 1}", "Slope shim, tapered", between([x, x + t.PROC_TRAY_SHIM_W], [YG, YB, YF], zero, lambda x, y: floor(x, y) - TS), "HDPE", "tray-hdpe-shim", HDPE)
     for k, (a, b) in enumerate(gutter_shims()):
-        add(f"shim-gutter-{k + 1}", "Gutter shim, tapered", between([a, b], [YN, YG], zero, lambda x, y: gutter(x, y) - TS), "HDPE", "tray-gutter-shim", "#CBBE9F")
+        add(f"shim-gutter-{k + 1}", "Gutter shim, tapered", gutter_shim(a, b), "HDPE", "tray-gutter-shim", "#CBBE9F")
     for k, (key, name, color) in enumerate((("panel-l", "Tray panel, left end", SS), ("panel-m", "Tray panel, middle", "#B4C2CC"), ("panel-r", "Tray panel, right end", SS))):
         add(key, name, panel(k), "stainless", "tray-ss-sheet", color)
     for k in (0, 1):
@@ -172,7 +187,7 @@ GRIP = 2 * TS + BED                                       # sheet, bed, sheet
 def joints():
     J = []
     for k, x in enumerate(SEAM_X):
-        P.bolt_row(J, [(x, y, t.tray_sheet_z(x, y) + BED + TS) for y in YDS], f"Seam {k + 1} bolt", "93635A210", "bolt-m6-tray", (0, 0, -1),
+        P.bolt_row(J, [(x, y, t.tray_sheet_z(x, y, True) + BED + TS) for y in YDS], f"Seam {k + 1} bolt", "93635A210", "bolt-m6-tray", (0, 0, -1),
                    ["panel-l" if k == 0 else "panel-r", f"bed-{k + 1}", "panel-m"], GRIP, hole=t.SPRAY_CARRIAGE_HOLE_D, back=("95211A160", "94205A250"))
     return J
 

@@ -38,20 +38,20 @@ def sheet8():
     x, y, k = 66, 208, 4
     v = s.view(x, y, 420, 128, k, bx - 58, -8, None, look="far")
     s.title(x + 210, y + 152, "TRAY SEAM LAP JOINT (×2 SEAMS) — SECTION ACROSS SEAM 1 IN THE GUTTER\n(4:1, true thickness: the gutter plane at Yd 50mm, through the gutter bolt, looking from the near rim · SEAM 2 mirrors it)")
-    v.cut(gy, ["panel-l", "panel-m", "bed-1", "shim-gutter-2", "ground"])
-    top = lambda q: T.gutter(q, gy) + 2 * T.TS + T.BED
-    v.dh(s0, s1, y + 107, f"{fmt_mm(t.PROC_TRAY_SEAM_LAP)} LAP", ref=(gz + 3, gz + 5))
-    v.dh(bx, s1, y + 95, f"{fmt_mm(t.PROC_TRAY_SEAM_BOLT_EDGE)}", ref=(gz + 10, gz + 5))
+    v.cut(gy, ["panel-l", "panel-m", "bed-1", "shim-gutter-2", "shim-gutter-3", "ground"])
+    top = lambda q: T.gutter(q, gy, True) + T.TS + T.BED
+    v.dh(s0, s1, y + 110, f"{fmt_mm(t.PROC_TRAY_SEAM_LAP)} LAP", ref=(gz + 3, gz + 5))
+    v.dh(bx, s1, y + 100, f"{fmt_mm(t.PROC_TRAY_SEAM_BOLT_EDGE)}", ref=(gz + 10, gz + 5))
     mz = T.gutter(bx + 40, gy)
     v.dv(x + 425, mz - T.TS, mz, fmt_mm(T.TS), ref=bx + 46, right=True)
-    v.dv(x - 6, 0, gz, f"Z{gz:.1f}", ref=bx - 55)
+    v.dv(x - 20, 0, gz, f"Z{gz:.1f}", ref=bx - 55)
     arrow(v, bx - 48, 25.4, bx + 40, 24.4, color=WATER, lw=1.8)
-    run, level = T.water_path(0, 58, 60)
-    v.poly(run + level[::-1], fc="#7FA8DB", ec="none", zorder=6)
-    deep, long, vol = T.held(0)
-    v.text(bx - 4, 27, f"GUTTER WATER → toward the center pickup (1:400), over the lap and down off its edge; {deep:.2f}mm stays behind it (decision 129)", color=WATER)
-    v.lead(bx - 48, gz + 1.4, x + 20, y + 92, "END PANEL (outer)\nlaps OVER — shingle")
-    v.lead(bx + 36, mz - 0.4, x + 350, y + 90, "MIDDLE PANEL\n(laid first)")
+    run = T.gutter_run(0, 38, 60)
+    v.poly(run + T.water_top(run)[::-1], fc="#A9C6EA", ec="none", zorder=3)
+    v.dv(x - 6, T.gutter(bx - 58, gy, True), T.gutter(bx - 58, gy, False), f"{fmt_mm(t.PROC_TRAY_LAP_DROP)} STEP", ref=bx - 55)
+    v.text(bx - 4, 27, "GUTTER WATER → toward the center pickup (1:400), over the lap and down off its edge: a weir, nothing stays behind it", color=WATER)
+    v.lead(bx - 48, gz + 1.4, x + 20, y + 106, "END PANEL (outer)\nlaps OVER — shingle")
+    v.lead(bx + 40, mz - T.TS + 0.2, x + 350, y + 46, "MIDDLE PANEL\n(laid first)")
     v.lead(s1 + 1.4, gz + 1.2, x + 350, y + 108, "SILICONE BED (lap)\n+ top bead (step)", color="#A04A38")
     v.lead(bx - 5, top(bx) + 2, x + 140, y + 116, "M6×16 316 SS, head UP + 316\nwasher + nyloc under — 12 per seam", ha="right")
     v.text(bx - 42, 4, "GUTTER SHIM", bg=True)
@@ -59,7 +59,7 @@ def sheet8():
 
     x, y, k = 66, 62, 1.5
     w = s.view(x, y, 235 * k, 72 * k, k, YN - 6, -4, "SECTION ALONG SEAM 1, ON THE BOLT ROW (1.5:1) — near rim, gutter offset, first two bolts", look="left")
-    w.cut(bx, ["panel-l", "panel-m", "bed-1", "shim-gutter-2", "ground"])
+    w.cut(bx, ["panel-l", "panel-m", "bed-1", "shim-gutter-2", "shim-gutter-3", "ground"])
     a, b = T.YDS[0], T.YDS[1]
     w.dh(YN, a, y + 86, f"{fmt_mm(a - YN)}", ref=(60, 20))
     w.dh(YN, b, y + 96, f"{fmt_mm(b - YN)}", ref=(60, 30))
@@ -67,16 +67,16 @@ def sheet8():
     w.dh(YN, T.YE, y - 4, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} END PANEL", ref=8, above=False)
     w.lead(YN + 1, 50, x + 14, y + 74, "MIDDLE PANEL'S RIM runs through;\nthe end panel's is notched at the lap", ha="left")
     w.lead(YG - 1, 14, x + 214, y + 62, f"{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} OFFSET, both panels; the END panel's step\nis one sheet + the bed nearer the rim, so they nest")
-    w.lead(YN + 200, T.floor(bx, YN + 200) + 2, x + 290, y + 74, "1:200 floor →")
+    w.lead(YN + 200, T.floor(bx, YN + 200) - T.DIP, x + 290, y + 74, "1:200 floor →")
     w.lead(YN + 224, T.floor(bx, YN + 224) - 1.2, x + 290, y + 16, "no shim on the seam line:\nthe slope shims stand clear of it", color=GRAY)
     (a0, a1), (b0, b1) = T.SEAMS
     s.notes(["TRAY SEAM NOTES:",
              f"1. The pan is 3 × 16 ga (0.060in) 316 or 304 SS panels, each from one 60 × 120in sheet, joined in the field at 2 laps of {fmt_mm(t.PROC_TRAY_SEAM_LAP)}: SEAM 1 at container X{fmt_num(a0)}–{fmt_num(a1)}, SEAM 2 at X{fmt_num(b0)}–{fmt_num(b1)}.",
-             f"2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs toward the center pickup and steps down off each lap edge, but the end panel first climbs {fmt_mm(T.TS + T.BED)} onto the lap, so {deep:.2f}mm of water stays behind it (Tray Slope Sheet 4). SEAM 2 mirrors SEAM 1 (right end panel over, water running right → left).",
+             f"2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs toward the center pickup and drops {fmt_mm(T.TS + T.BED)} off each lap's edge. The end panels, floor and gutter, lie {fmt_mm(t.PROC_TRAY_LAP_DROP)} higher than the middle one, on thicker shims, so the metal never rises on the water's way (Tray Slope Sheet 4). Step between the two gutter shims 3.0 ±0.3mm; bed 1.0 ±0.3mm, set with 1mm spacers. SEAM 2 mirrors SEAM 1 (right end panel over, water running right → left).",
              "3. On the main floor the 1:200 fall runs ALONG the seams (Yd, toward the near rim), so the lap edge is not a dam."],
-            ["SEAL + BOLTS:", "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the over-panel's rim notch at each seam end is silicone-filled.",
+            ["SEAL + BOLTS:", "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the bead is tooled flush, sloping down from the edge and never above it; the over-panel's rim notch at each seam end is silicone-filled.",
              f"5. 12× M6×16 316 SS per seam (24 total), head UP, 316 washer + nyloc underneath; Ø6.6 holes in a row {fmt_mm(t.PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd 50 (gutter floor), 140, 335 … 2090mm from the near rim (195mm pitch). Grip ≈ {fmt_mm(T.GRIP)} (2 × 1.5mm sheet + bed).",
-             f"6. Gutter step: {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} from the near edge on the END panels, {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE one, so the two nest with silicone between. No joggle: the end panel is folded flat and its sheet flexes up onto the lap over about {fmt_mm(t.PROC_TRAY_LAP_CLIMB)}."])
+             f"6. Gutter step: {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} from the near edge on the END panels, {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE one, so the two nest with silicone between. No joggle: the end panel is folded flat and its sheet bends down {fmt_mm(T.DIP)} onto the lap over its last {fmt_mm(t.PROC_TRAY_LAP_CLIMB)}, where the gutter shim is planed down as much."])
     return s
 
 
@@ -265,7 +265,7 @@ def sheet11():
     lead = lambda *a, **q: v.lead(*a, **q)
     lead(s0 + 20, T.YF + 25, x + 96, y + 136, "RIM NOTCH 42 × 50mm at each seam end (×4): the end\npanel's rim stops at the lap, the middle panel's\nrim runs through · silicone-filled", ha="right")
     lead(s0 + 10, 1500, x + 96, y + 104, "SEAM 1 — 42mm SHINGLE LAP: LEFT END panel\nOVER the middle · silicone bed + top bead\n12× M6×16 316 SS, head UP, 316\nwasher + nyloc under — SHEET 8", ha="right")
-    lead(xl + 1370, T.YN + 80, x + 96, y + 60, f"NEAR-RIM GUTTER — 7mm OFFSET, press brake:\n{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} on the END panels, {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE · falls 1:400\nto the well on a tapered HDPE shim — SECTION C-C", ha="right")
+    lead(xl + 1370, T.YN + 80, x + 96, y + 60, f"NEAR-RIM GUTTER — {fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} OFFSET, press brake:\n{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} on the END panels, {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE · falls 1:400\nto the well on a tapered HDPE shim — SECTION C-C", ha="right")
     lead(T.WHEELS[0], T.YN + 60, x + 70, y + 36, f"GUTTER WHEEL BRIDGE ×2 (LOOSE), 60 × 123.5mm\ntop, one per wheel track · LEFT CL {T.WHEELS[0] - xl + 0.01:.1f}mm\nfrom the datum (container X{T.WHEELS[0] + 0.01:.1f}) — DETAIL B", ha="right")
     lead(T.W1 - 3, T.YN + 80, x + 121, y + 48, "PRESSED PICKUP WELL 180 × 100mm — MIDDLE PANEL\n6.4mm DEEP below the gutter floor, bottom on Z0\nCL 2106mm from the datum · Yd 0–100mm — SECTION A-A")
     lead(sx + 6, Y[-1], x + 240, y + 134, "Ø6.6 seam holes, 12 per\nseam (24 total), row 20mm\nin from the over-panel's\ncut edge (both seams)")
@@ -295,9 +295,9 @@ def sheet11():
     a.dv(x - 1, z(T.TS), z(gz), "6.4mm\nWELL", ref=T.YN)
     a.dh(T.YG, T.YB, y + 44, "500mm BLEND", ref=(z(ez), z(T.floor(T.WX, T.YB))))
     a.dv(x + 152, z(T.floor(T.WX, T.YF)), z(T.rim_z(T.WX, T.YF)), "50mm RIM", ref=T.YF, right=True)
-    a.lead(T.YN + 2, z(66), x + 14, y + 90, "NEAR RIM — top Z70 (50mm above the floor line)")
-    a.lead(1750, z(T.floor(T.WX, 1750)), x + 60, y + 66, "PAN FLOOR — 1:200 Yd fall toward the near rim,\nlevel across X (Z31 at the far rim)")
-    a.lead(T.YG + 40, z(ez + 0.5), x + 26, y + 54, "FLOOR EDGE dips with the gutter (Z14.9 here)\nand blends back to the 1:200 floor")
+    a.lead(T.YN + 2, z(66), x + 14, y + 90, f"NEAR RIM — top Z{T.rim_z(T.WX, T.YN):.0f} (50mm above the floor line;\nthe end panels' 3mm higher)")
+    a.lead(1750, z(T.floor(T.WX, 1750)), x + 60, y + 66, "PAN FLOOR — 1:200 Yd fall toward the near rim,\nlevel across X (Z28 at the far rim, 3mm below the end panels)")
+    a.lead(T.YG + 40, z(ez + 0.5), x + 26, y + 54, "FLOOR EDGE dips with the gutter (Z11.9 here)\nand blends back to the 1:200 floor")
     a.lead(1300, z(10), x + 60, y - 6, "TAPERED HDPE SLOPE SHIMS (×5) — set the floor fall")
     a.lead(T.YN + 60, z(1), x + 6, y - 14, "PRESSED WELL, bottom on Z0 · gutter floor Z7.9\n(line beyond the well) · CONTAINER FLOOR Z0")
     a.line([T.YN, T.YG], [z(gz)] * 2, ls="--", lw=0.8)
@@ -305,21 +305,21 @@ def sheet11():
     x, y = 386, 178
     b = s.view(x, y, 164, 74, 1, T.YN - 10, -4, None, look="left")
     s.title(x + 78, y + 92, "DETAIL B — WHEEL BRIDGE at the right track (container X4583.8)\nYd × Z, TRUE SCALE (1:1) · left bridge identical", fs=8)
-    b.s = Only(s, [p for p in pan if p.key.startswith(("panel-r", "bridge-r", "shim-gutter-4", "shim-slope-5"))])
+    b.s = Only(s, [p for p in pan if p.key.startswith(("panel-r", "bridge-r", "shim-gutter-6", "shim-slope-5"))])
     wx = T.WHEELS[1]
     b.cut(wx, fasteners=False)
     b.line([T.YN - 10, T.YN + 140], [0, 0], lw=1.4)
     go, fo = T.gutter(wx, 0), T.floor(wx, T.YG)
     r = t.SPRAY_BAR_WHEEL_DIA / 2
     b.circle(T.YG + 34, T.floor(wx, T.YG + 34) + r, r, ls="--")
-    b.dv(x + 1, go, go + t.PROC_TRAY_GUTTER_OFFSET, "7mm\nOFFSET", ref=T.YE)
+    b.dv(x + 1, go, go + t.PROC_TRAY_GUTTER_OFFSET, f"{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)}\nOFFSET", ref=T.YE)
     b.dh(T.YN, T.YE, y - 3, f"{fmt_mm(t.PROC_TRAY_GUTTER_W_END)} GUTTER (END PANEL)", ref=go, above=False)
     b.dh(T.YN + T.TS, T.YN + T.TS + t.PROC_TRAY_BRIDGE_L, y - 11, "123.5mm BRIDGE TOP", ref=fo, above=False)
     b.dh(T.YE, T.YE + t.PROC_TRAY_BRIDGE_LAP, y + 34, f"{fmt_mm(t.PROC_TRAY_BRIDGE_LAP)} LAP", ref=fo + 2)
     b.lead(T.YN + 1, 60, x + 20, y + 72, "NEAR RIM, top Z70 · 16 ga (0.060in) 316/304 SS, 1.5mm")
-    b.lead(T.YN + 60, fo + 1.4, x + 20, y + 56, "WHEEL BRIDGE (loose, ×2) — 16 ga 316/304 formed, 60mm\nwide (X) on the wheel track; ONE leg against the near rim:\n7mm clear under the top (= the offset), 8.5mm overall;\nfeather the floor-side lead edge")
+    b.lead(T.YN + 60, fo + 1.4, x + 20, y + 56, f"WHEEL BRIDGE (loose, ×2) — 16 ga 316/304 formed, 60mm\nwide (X) on the wheel track; ONE leg against the near rim:\n{fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} clear under the top (= the offset), {fmt_mm(t.PROC_TRAY_GUTTER_OFFSET + T.TS)} overall;\nfeather the floor-side lead edge")
     s.text(x + 144, y + 70, "Ø32 WHEEL climbs\nonly the 1.5mm sheet", ha="center", fs=6)
-    b.lead(T.YN + 25, 6, x + 10, y - 20, "TAPERED HDPE GUTTER SHIM (1:400 in X)")
+    b.lead(T.YN + 25, 6, x + 10, y - 20, "TAPERED HDPE GUTTER SHIM (1:400 in X), ½in on ⅛in here")
     b.lead(T.YN + 85, go, x + 84, y - 26, "gutter water flows UNDER the bridge\n(into the page → pickup)", color=WATER)
 
     x, y = 72, 92
@@ -343,9 +343,9 @@ def sheet11():
     s.notes(["DATUMS, TOLERANCES & FABRICATION:", "1. Datum: near-rim LEFT corner = the near + left rim bend lines (container X280 / Yd80); X along the near rim, Yd toward the far rim.",
              "2. Material: 16 ga (0.060in) 316 or 304 SS 2B (whichever quotes cheaper), 1.5mm — 3 blanks, each from one 60 × 120in sheet (the 120in in Yd): all 1511 × 2300mm (2 END + 1 MIDDLE), squared off the 1524mm sheet width.",
              "3. General linear ±1.0mm; bend lines, seam holes and well location ±0.5mm."],
-            ["FORMING + LAY-UP:", f"4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the seam holes; notch the END panels' rims 42 × 50mm at the seam ends; brake the 7mm gutter offset in from the near edge, {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} on the END panels and {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE one (SHEET 8); then the 50mm rims with dog-ear (pinch) corners — no cut, no weld.",
-             f"5. Lay-up: MIDDLE panel first, both END panels lap 42mm OVER it, flexing up onto the lap over about {fmt_mm(t.PROC_TRAY_LAP_CLIMB)}; silicone bed + top bead, 24× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
-             f"6. Set on tapered HDPE shims: {t.PROC_TRAY_SHIM_N} slope shims at {fmt_mm(t.PROC_TRAY_SHIM_PITCH)} spacing give the 1:200 Yd floor fall; the gutter shim gives the 1:400 gutter fall (Z13.5 → Z7.9); the sheet flexes to follow; the well bottom rests on Z0.",
+            ["FORMING + LAY-UP:", f"4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the seam holes; notch the END panels' rims 42 × 50mm at the seam ends; brake the {fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} gutter offset in from the near edge, {fmt_mm(t.PROC_TRAY_GUTTER_W_END)} on the END panels and {fmt_mm(t.PROC_TRAY_GUTTER_W)} on the MIDDLE one (SHEET 8); then the 50mm rims with dog-ear (pinch) corners — no cut, no weld.",
+             f"5. Lay-up: MIDDLE panel first, both END panels lap 42mm OVER it and lie {fmt_mm(t.PROC_TRAY_LAP_DROP)} higher, bending down {fmt_mm(T.DIP)} onto the lap over the last {fmt_mm(t.PROC_TRAY_LAP_CLIMB)}: the gutter water drops off each lap's edge; silicone bed + top bead, 24× M6×16 316 SS head UP + 316 washer + nyloc under — SHEET 8.",
+             f"6. Set on tapered HDPE shims: {t.PROC_TRAY_SHIM_N} slope shims at {fmt_mm(t.PROC_TRAY_SHIM_PITCH)} spacing give the 1:200 Yd floor fall, the one under the middle panel {fmt_mm(t.PROC_TRAY_LAP_DROP)} thinner; the gutter shims give the 1:400 gutter fall (Z{t.PROC_TRAY_GUTTER_Z_END:.1f} at the end → Z{t.PROC_TRAY_GUTTER_Z_CENTER:.1f} at the well, with the {fmt_mm(t.PROC_TRAY_LAP_DROP)} step at each seam); the sheet flexes to follow; the well bottom rests on Z0.",
              "7. Gutter wheel bridges ×2, LOOSE — one per wheel track (container X324.3 / X4583.8), DETAIL B."])
     return s
 

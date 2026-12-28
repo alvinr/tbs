@@ -16,7 +16,7 @@ from tbs_drawing import fmt_mm, fmt_num
 SKID, SUCTION, FLOOR = "#C05000", "#5A3A1E", "#8B6A2F"
 WET = ("Spray Bar/", "Plumbing Panel/", "Water Plumbing/", "Water Hookups/", "IBC Stack/")
 YD_FALL = t.PROC_TRAY_FLOOR_Z_HIGH - t.tray_floor_z(T.WX, T.YN)
-GUTTER_FALL = t.PROC_TRAY_GUTTER_Z_END - t.PROC_TRAY_GUTTER_Z_CENTER
+GUTTER_FALL = t.PROC_TRAY_GUTTER_Z_END - t.PROC_TRAY_LAP_DROP - t.PROC_TRAY_GUTTER_Z_CENTER
 SLOPE, GUTTER_SLOPE = round(1 / t.PROC_TRAY_SLOPE), round(1 / t.PROC_TRAY_GUTTER_SLOPE)
 WELL = f"{t.PROC_TRAY_SUMP_W} × {fmt_mm(t.PROC_TRAY_SUMP_D)}"
 FLOOD = 6                                                    # mm of water on the floor, drawn on the pickup detail
@@ -109,7 +109,7 @@ def drainage():
     v.text((T.XL + T.XR) / 2, T.YF - 60, "FAR RIM (HIGH)", color="#1565C0", bold=True, fs=8, bg=True)
     v.text(1250, 250, "NEAR-RIM GUTTER (LOW)", color=WARN, bold=True, fs=8, bg=True)
     v.text((T.XL + T.XR) / 2, 1305, f"FLOOR FALLS 1:{SLOPE}, far rim to near rim\n({fmt_mm(YD_FALL)} over {fmt_mm(T.YF - T.YN)}), level across X", color="#0D47A1", bold=True, fs=7.5, bg=True)
-    v.text(1250, 390, f"GUTTER ({fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} below the floor's edge) falls 1:{GUTTER_SLOPE} to the well\n({fmt_mm(GUTTER_FALL)} over the longer side, {fmt_mm(max(T.WX - T.XL, T.XR - T.WX))})", color="#0D47A1", bg=True)
+    v.text(1250, 390, f"GUTTER ({fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} below the floor's edge) falls 1:{GUTTER_SLOPE} to the well\n({fmt_mm(GUTTER_FALL)} over the longer side, {fmt_mm(max(T.WX - T.XL, T.XR - T.WX))}, plus {fmt_mm(t.PROC_TRAY_LAP_DROP)} at the seam)", color="#0D47A1", bg=True)
     v.lead(T.W1 - 20, T.YG - 20, x + 236, y + 53, f"PICKUP WELL {WELL},\n{fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter: the low point", color=WARN, lbl_bg=True)
     v.lead(2800, 47, x + 262, y - 12, "P-04 SUCTION, 1/2in PVC: straight up from the well through the walkway,\nthen along the pinhole wall and up to P-04", color=SUCTION)
     v.lead(3300, 110, x + 330, y + 40, f"PUMP P-04 on the\nfilter board, {fmt_num(t.PWP_SROW_Z0)}mm up", color=SKID, lbl_bg=True)
@@ -123,7 +123,7 @@ def drainage():
     v.dh(T.XL, T.WX, y - 6, f"{fmt_mm(T.WX - T.XL)} from the left edge", ref=T.YN, above=False)
     v.dv(x - 6, T.YN, T.YF, fmt_mm(T.YF - T.YN), ref=T.XL)
     s.notes(["FALL", f"1. The floor falls only toward the near rim. The gutter, a {fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} press-brake step, carries the water from both ends to the one well at X={fmt_mm(T.WX)}, Yd={fmt_mm(t.PROC_TRAY_PICKUP_YD)}.",
-             f"2. The longest way falls {fmt_mm(YD_FALL)} down the floor and {fmt_mm(GUTTER_FALL)} along the gutter."],
+             f"2. The longest way falls {fmt_mm(YD_FALL)} down the floor {fmt_mm(GUTTER_FALL)} along the gutter and {fmt_mm(t.PROC_TRAY_LAP_DROP)} at the seam."],
             ["PICKUP", f"3. The well's bottom rests on the container floor. The suction leaves upward: nothing goes through the tray's floor.",
              "4. The walkway hangs from the wall, so no leg stands in the tray near the pickup."],
             ["TRAY", f"5. 304 SS, {fmt_mm(t.PROC_TRAY_RIM)} rim, {t.PROC_TRAY_PANEL_N} panels bolted at {t.PROC_TRAY_PANEL_N - 1} seam laps, on tapered HDPE strips.",

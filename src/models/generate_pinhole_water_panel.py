@@ -35,7 +35,7 @@ from tbs_constants import SKID_BLOCK_SCREW_L, SKID_BLOCK_SCREW_D, SKID_BLOCK_SCR
 from tbs_constants import BB_CAP_OD, FILTER_STANDOFF_T, FILTER_EAR_T, FILTER_STANDOFF_H, FILTER_EAR_H, FILTER_BRACKET_W
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, tray_gutter_floor_z, tray_rim_top_z
 from tbs_constants import (PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, PROC_TRAY_SEAMS_X, PROC_TRAY_SEAM_BOLT_YDS,
-                           PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_sheet_z)
+                           PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_SEAM_BED, PROC_TRAY_LAP_DROP, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_sheet_z)
 from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, PWP_JOINT_X, FILTER_BRACKET_W
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
@@ -147,7 +147,8 @@ def processing_tray(alpha=None):
     """Processing tray — RAISED 304 SS pan (3 panels, 2 bolted shingle laps) on tapered HDPE shims, holding a translucent
     chemistry bath. The floor falls 1:200 in Yd only (far rim high → near rim low, level across X; ov.tray_floor_z). A
     near-rim GUTTER — a constant press-brake offset (PROC_TRAY_GUTTER_OFFSET) — collects that fall and falls inward on its
-    tapered shim (tray_gutter_floor_z) to a shallow well pressed at X=PROC_TRAY_DRAIN_X, bottom on the container floor (Z0).
+    tapered shim (tray_gutter_floor_z) to a shallow well pressed at X=PROC_TRAY_DRAIN_X, bottom on the container floor (Z0). The middle panel lies PROC_TRAY_LAP_DROP
+    lower than the end panels, so the gutter's water drops off each lap's edge.
     The sheet follows the gutter, so the floor edge dips toward the pickup and blends back to the Yd slope (tray_sheet_z).
     A loose 16 ga bridge carries each carriage's wheels across the gutter at the tray ends.
 
@@ -160,49 +161,59 @@ def processing_tray(alpha=None):
     cx = ov.PROC_TRAY_DRAIN_X
     yg = yn + PROC_TRAY_GUTTER_W                       # gutter inboard edge — the floor starts here
     yb = yg + PROC_TRAY_DIP_BLEND                      # the floor edge's dip has blended out by here
-    edge = lambda x: tray_gutter_floor_z(x) + PROC_TRAY_GUTTER_OFFSET   # floor top along the gutter edge (follows the offset)
+    (s0, s1), (r0, r1) = PROC_TRAY_SEAMS_X
+    panels = (("left", xl, s0, False), ("middle", s0, r1, True), ("right", r1, xr, False))   # the middle panel lies PROC_TRAY_LAP_DROP lower
     w0, w1 = cx - PROC_TRAY_SUMP_W / 2, cx + PROC_TRAY_SUMP_W / 2
     gz = tray_gutter_floor_z
+    edge = lambda x, mid=False: gz(x, mid) + PROC_TRAY_GUTTER_OFFSET   # floor top along the gutter edge (follows the offset)
     a_shim = 0.9 if alpha is None else alpha         # ghost mode fades every part uniformly
     a_bath = 0.45 if alpha is None else alpha
-    # gutter sheet along X (x, z): its top falls to the well, the well floor sits on Z0; `under` = its underside
-    top = [(xl, gz(xl)), (w0, gz(w0)), (w0, t), (w1, t), (w1, gz(w1)), (xr, gz(xr))]
-    under = [(xr, gz(xr) - t), (w1 + t, gz(w1 + t) - t), (w1 + t, 0), (w0 - t, 0), (w0 - t, gz(w0 - t) - t), (xl, gz(xl) - t)]
+
+    def run(a, b, mid):
+        """The gutter sheet's top along X over one panel; the middle one drops to the well floor on Z0."""
+        return [(a, gz(a, mid)), *([(w0, gz(w0, mid)), (w0, t), (w1, t), (w1, gz(w1, mid))] if mid else []), (b, gz(b, mid))]
+
+    def under(a, b, mid):
+        well = [(w1 + t, gz(w1 + t, mid) - t), (w1 + t, 0), (w0 - t, 0), (w0 - t, gz(w0 - t, mid) - t)] if mid else []
+        return [(b, gz(b, mid) - t), *well, (a, gz(a, mid) - t)]
 
     parts = []
     # Tapered HDPE shims — under the floor (the blend band follows the dipped edge), and the gutter wedges either side of the well
-    parts.append(draw.ruby_box("Tray Shim Base", xl, yb, 0, tray_w, yf - yb, ov.tray_floor_z(xl, yb) - t, color="#D8CFBC", alpha=a_shim))
-    parts.append(draw.ruby_prism("Tray Shim Base (blend)", [(xl, 0), (xr, 0), (xr, edge(xr) - t), (cx, edge(cx) - t), (xl, edge(xl) - t)],
-                                 yg, PROC_TRAY_DIP_BLEND, color="#D8CFBC", alpha=a_shim, axis="y"))
-    parts.append(draw.ruby_prism("Tray Shim Base (gutter, left)", [(xl, 0), (w0 - t, 0), under[4], under[5]], yn,
-                                 PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=a_shim, axis="y"))
-    parts.append(draw.ruby_prism("Tray Shim Base (gutter, right)", [(w1 + t, 0), (xr, 0), under[0], under[1]], yn,
-                                 PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=a_shim, axis="y"))
-    # Pan FLOOR — the blend band (edge dips toward the pickup, level by yb) then the Yd-sloped plane to the far rim
-    zb = ov.tray_floor_z(xl, yb)
-    n_l, n_c, n_r = [xl, yg, edge(xl)], [cx, yg, edge(cx)], [xr, yg, edge(xr)]
-    b_l, b_c, b_r = [xl, yb, zb], [cx, yb, zb], [xr, yb, zb]
-    for i, (p1, p2, p3) in enumerate(((n_l, n_c, b_c), (n_l, b_c, b_l), (n_c, n_r, b_r), (n_c, b_r, b_c))):
-        parts.append(draw.ruby_tri(f"Processing Tray Floor (blend {i + 1})", p1, p2, p3, -t, color=draw.C_TRAY, alpha=alpha))
-    c_fr = [xr, yf, ov.tray_floor_z(xr, yf)]
-    c_fl = [xl, yf, ov.tray_floor_z(xl, yf)]
-    parts.append(draw.ruby_tri("Processing Tray Floor A", b_l, b_r, c_fr, -t, color=draw.C_TRAY, alpha=alpha))
-    parts.append(draw.ruby_tri("Processing Tray Floor B", b_l, c_fr, c_fl, -t, color=draw.C_TRAY, alpha=alpha))
-    # Near-rim gutter: its floor + the pressed pickup well, and the offset step up to the floor
-    parts.append(draw.ruby_prism("Processing Tray Gutter", top + under, yn + rim_t, PROC_TRAY_GUTTER_W - rim_t - t,
-                                 color=draw.C_TRAY, alpha=alpha, axis="y"))
-    parts.append(draw.ruby_prism("Processing Tray Gutter Step", [(xl, edge(xl)), (cx, edge(cx)), (xr, edge(xr))] + under, yg - t, t,
-                                 color=draw.C_TRAY, alpha=alpha, axis="y"))
-    # Seam laps (the over-panel edge, one sheet proud) + the M6 seam-bolt heads along each
+    for nm, a, b, mid in panels:
+        drop, xs = PROC_TRAY_LAP_DROP if mid else 0, [a, cx, b] if mid else [a, b]
+        zb = ov.tray_floor_z(a, yb) - drop
+        parts.append(draw.ruby_box(f"Tray Shim Base ({nm})", a, yb, 0, b - a, yf - yb, zb - t, color="#D8CFBC", alpha=a_shim))
+        parts.append(draw.ruby_prism(f"Tray Shim Base (blend, {nm})", [(a, 0), (b, 0), *((x, edge(x, mid) - t) for x in reversed(xs))],
+                                     yg, PROC_TRAY_DIP_BLEND, color="#D8CFBC", alpha=a_shim, axis="y"))
+        for i, (p, q) in enumerate([(a, w0 - t), (w1 + t, b)] if mid else [(a, b)], 1):
+            parts.append(draw.ruby_prism(f"Tray Shim Base (gutter, {nm}{f' {i}' if mid else ''})", [(p, 0), (q, 0), (q, gz(q, mid) - t), (p, gz(p, mid) - t)], yn,
+                                         PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=a_shim, axis="y"))
+        # Pan FLOOR — the blend band (edge dips toward the pickup, level by yb) then the Yd-sloped plane to the far rim
+        tri = [((p, yg, edge(p, mid)), (q, yg, edge(q, mid)), (q, yb, zb)) for p, q in zip(xs, xs[1:])]
+        tri += [((p, yg, edge(p, mid)), (q, yb, zb), (p, yb, zb)) for p, q in zip(xs, xs[1:])]
+        for i, (p1, p2, p3) in enumerate(tri, 1):
+            parts.append(draw.ruby_tri(f"Processing Tray Floor ({nm}, blend {i})", list(p1), list(p2), list(p3), -t, color=draw.C_TRAY, alpha=alpha))
+        zf = ov.tray_floor_z(a, yf) - drop
+        parts.append(draw.ruby_tri(f"Processing Tray Floor A ({nm})", [a, yb, zb], [b, yb, zb], [b, yf, zf], -t, color=draw.C_TRAY, alpha=alpha))
+        parts.append(draw.ruby_tri(f"Processing Tray Floor B ({nm})", [a, yb, zb], [b, yf, zf], [a, yf, zf], -t, color=draw.C_TRAY, alpha=alpha))
+        # Near-rim gutter: its floor + the pressed pickup well, the offset step up to the floor, and the near + far rims
+        parts.append(draw.ruby_prism(f"Processing Tray Gutter ({nm})", run(a, b, mid) + under(a, b, mid), yn + rim_t, PROC_TRAY_GUTTER_W - rim_t - t,
+                                     color=draw.C_TRAY, alpha=alpha, axis="y"))
+        parts.append(draw.ruby_prism(f"Processing Tray Gutter Step ({nm})", [(x, edge(x, mid)) for x in xs] + under(a, b, mid), yg - t, t,
+                                     color=draw.C_TRAY, alpha=alpha, axis="y"))
+        zr = ov.tray_floor_z(a, yn) + ov.PROC_TRAY_RIM - drop
+        parts.append(draw.ruby_prism(f"Tray Rim Near ({nm})", [(a, zr), (b, zr)] + under(a, b, mid), yn, rim_t, color=draw.C_TRAY, alpha=alpha, axis="y"))
+        parts.append(draw.ruby_box(f"Tray Rim Far ({nm})", a, yf - rim_t, zf, b - a, rim_t, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
+    # Seam laps (the end panel's edge on the middle panel and its silicone bed) + the M6 seam-bolt heads along each
     for k_, (sx0, sx1) in enumerate(PROC_TRAY_SEAMS_X, 1):
         ys = [yn + rim_t, yg - 8, yg + 8] + [yg + PROC_TRAY_DIP_BLEND * f for f in (0.25, 0.5, 0.75, 1.0)] + [yf - rim_t]
-        prof = [(y, tray_sheet_z(sx0, y)) for y in ys]
+        prof = [(y, tray_sheet_z(sx0, y, True) + PROC_TRAY_SEAM_BED) for y in ys]
         prof = [(y, z) for y, z in prof] + [(y, z + t) for y, z in reversed(prof)]
         parts.append(draw.ruby_prism(f"Tray Seam Lap {k_}", prof, sx0, sx1 - sx0, color=draw.C_TRAY, alpha=alpha, axis="x"))
         bx = (sx0 + PROC_TRAY_SEAM_BOLT_EDGE) if sx0 > cx else (sx1 - PROC_TRAY_SEAM_BOLT_EDGE)   # in from the end panel's cut edge
         for j, byd in enumerate(PROC_TRAY_SEAM_BOLT_YDS):
             y = yn + byd
-            parts.append(draw.ruby_cylinder(f"Tray Seam {k_} bolt head M6 {j + 1}", bx, y, tray_sheet_z(bx, y) + t, 5, 4,
+            parts.append(draw.ruby_cylinder(f"Tray Seam {k_} bolt head M6 {j + 1}", bx, y, tray_sheet_z(bx, y, True) + PROC_TRAY_SEAM_BED + t, 5, 4,
                                             color=draw.C_STEEL, alpha=alpha, n=6))
     # Gutter wheel bridges — top on the floor past the offset, one leg in the gutter against the near rim
     for nm, wx in (("Left", SPRAY_WHEEL_X_L), ("Right", SPRAY_WHEEL_X_R)):
@@ -211,12 +222,8 @@ def processing_tray(alpha=None):
                                    color=draw.C_STEEL, alpha=alpha))
         parts.append(draw.ruby_box(f"Gutter Wheel Bridge {nm} leg", bx0, yn + rim_t, gz(wx), PROC_TRAY_BRIDGE_W, t, zt - gz(wx),
                                    color=draw.C_STEEL, alpha=alpha))
-    # Rims — walls on the raised pan, riding the sloped floor; the near + side rims drop to the gutter floor
+    # Side rims — walls on the raised end panels, riding the sloped floor and dropping to the gutter floor
     rim_top = tray_rim_top_z
-    parts.append(draw.ruby_prism("Tray Rim Near", [(xl, rim_top(xl, yn)), (xr, rim_top(xr, yn))] + under, yn, rim_t,
-                                 color=draw.C_TRAY, alpha=alpha, axis="y"))
-    zfr = ov.tray_floor_z((xl + xr) / 2, yf)
-    parts.append(draw.ruby_box("Tray Rim Far", xl, yf - rim_t, zfr, tray_w, rim_t, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
     for nm, rx in (("Left", xl), ("Right", xr - rim_t)):
         ze = gz(rx) - t
         parts.append(draw.ruby_prism(f"Tray Rim {nm}", [(yn, ze), (yg, ze), (yg, edge(rx) - t), (yf, ov.tray_floor_z(rx, yf) - t),

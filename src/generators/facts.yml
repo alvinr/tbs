@@ -481,6 +481,11 @@ tray_gutter_offset_mm:
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
+tray_lap_drop_mm:
+  constant: PROC_TRAY_LAP_DROP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
 tray_gutter_fall_ratio:
   constant: PROC_TRAY_GUTTER_FALL
   unit: ratio

@@ -2782,9 +2782,13 @@ def tray_floor_z(x, yd):
     dyd = yd - PROC_TRAY_YD_NEAR          # 0 at the near/low rim, +D toward the far rim
     return PROC_TRAY_FLOOR_Z_LOW + dyd * PROC_TRAY_SLOPE
 
+def tray_on_middle(x):
+    """Whether the MIDDLE panel is the sheet on top at X: between the two end panels' cut edges."""
+    return PROC_TRAY_SEAMS_X[0][1] < x < PROC_TRAY_SEAMS_X[1][0]
+
 def tray_rim_top_z(x, yd):
-    """Top-of-rim Z (mm) — the rigid pan's 50mm wall rides on the sloped floor."""
-    return tray_floor_z(x, yd) + PROC_TRAY_RIM
+    """Top-of-rim Z (mm) — each pan panel's 50mm wall rides on its own sloped floor (the middle panel's stands PROC_TRAY_LAP_DROP lower)."""
+    return tray_floor_z(x, yd) + PROC_TRAY_RIM - (PROC_TRAY_LAP_DROP if tray_on_middle(x) else 0)
 
 # Convenience extremes (for labels / quick clearance checks):
 PROC_TRAY_FLOOR_Z_HIGH = PROC_TRAY_FLOOR_Z_LOW + PROC_TRAY_D * PROC_TRAY_SLOPE  # far rim ≈ 31mm (Yd-only fall)
@@ -2792,55 +2796,64 @@ PROC_TRAY_FLOOR_Z_HIGH = PROC_TRAY_FLOOR_Z_LOW + PROC_TRAY_D * PROC_TRAY_SLOPE  
 # ── Near-rim collection gutter — self-draining to a SINGLE center pickup ──────────
 # The Yd-only surface sheets to the near rim; a gutter along the near rim collects it and falls
 # INWARD (from both ends) to one center pickup at X=PROC_TRAY_DRAIN_X.  The gutter is a press-brake
-# OFFSET (joggle) of constant depth PROC_TRAY_GUTTER_OFFSET in each pan panel; its fall comes from a
+# OFFSET (joggle) of constant depth PROC_TRAY_GUTTER_OFFSET in each pan panel; the middle panel lies PROC_TRAY_LAP_DROP
+# lower than the two end panels, so each seam lap is a weir: the water runs off the upper sheet's edge and never climbs.  Its fall comes from a
 # tapered HDPE gutter shim beneath it, and the 16 ga sheet flexes to follow, so the floor edge beside
 # the gutter dips with it toward the center and blends back to the Yd slope over PROC_TRAY_DIP_BLEND
 # (tray_sheet_z).  At the tray ends the floor edge is the level Yd slope (where the carriage wheels run,
 # on the gutter bridges).  A shallow well is PRESSED below the gutter low point, its bottom on the
 # container floor (Z0).  See generate_tray_slope_diagram.py.
 PROC_TRAY_GUTTER_W        = 100     # gutter width in Yd (mm) — the offset band along the near rim
-PROC_TRAY_GUTTER_OFFSET   = 7       # brake offset depth (mm), constant along each panel — gutter floor below the floor edge
+PROC_TRAY_GUTTER_OFFSET   = 4       # brake offset depth (mm), constant along each panel — gutter floor below the floor edge
+PROC_TRAY_LAP_DROP        = 3       # the middle panel, floor and gutter, lies this far below the end panels (mm): one sheet + the silicone bed + 0.5 for building errors
+PROC_TRAY_GUTTER_FLOW     = 4       # depth of the water running over the seam laps with the spray jets on (mm), a plain-channel sum
 PROC_TRAY_GUTTER_FALL     = 400     # the gutter falls 1:PROC_TRAY_GUTTER_FALL inward (each side → center); 1:400 leaves depth for the pressed well
 PROC_TRAY_GUTTER_SLOPE    = 1.0 / PROC_TRAY_GUTTER_FALL
 _GUTTER_RUN_MAX           = max(PROC_TRAY_DRAIN_X - PROC_TRAY_X_L, PROC_TRAY_X_R - PROC_TRAY_DRAIN_X)   # 2243mm — the longer end→pickup run
-PROC_TRAY_GUTTER_Z_END    = round(tray_floor_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W) - PROC_TRAY_GUTTER_OFFSET, 2)   # 13.5 — gutter floor at the (right) tray end
-PROC_TRAY_GUTTER_Z_CENTER = round(PROC_TRAY_GUTTER_Z_END - _GUTTER_RUN_MAX * PROC_TRAY_GUTTER_SLOPE, 2)                               # ≈ 7.9 — at the pickup
+PROC_TRAY_GUTTER_Z_END    = round(tray_floor_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W) - PROC_TRAY_GUTTER_OFFSET, 2)   # 16.5 — gutter floor at the (right) tray end
+PROC_TRAY_GUTTER_Z_CENTER = round(PROC_TRAY_GUTTER_Z_END - PROC_TRAY_LAP_DROP - _GUTTER_RUN_MAX * PROC_TRAY_GUTTER_SLOPE, 2)          # ≈ 7.9 — at the pickup
 PROC_TRAY_SHEET_T         = 1.5     # pan sheet: 16 ga (0.0598in) 304 SS (parts tray-ss-sheet)
 PROC_TRAY_WELL_DEPTH      = round(PROC_TRAY_GUTTER_Z_CENTER - PROC_TRAY_SHEET_T, 1)   # ≈ 6.4 — pressed well below the gutter low point, bottom on Z0
 PROC_TRAY_SEAM_BED        = 1.0     # silicone between the two sheets of a seam lap (mm)
+PROC_TRAY_SHIM_THICK_L    = 920     # the outer end of each gutter shim, thicker than ½in HDPE: a ⅛in strip bonded under it (mm)
 PROC_TRAY_GUTTER_W_END    = PROC_TRAY_GUTTER_W - (PROC_TRAY_SHEET_T + PROC_TRAY_SEAM_BED)   # 97.5 — end panels: their step nests outside the middle panel's, one sheet + the bed nearer the rim
-PROC_TRAY_LAP_CLIMB       = 60      # X run (mm) over which an end panel's flat sheet flexes up onto the lap (no joggle)
+PROC_TRAY_LAP_CLIMB       = 60      # X run (mm) over which an end panel's flat sheet bends down PROC_TRAY_LAP_DIP onto the lap (no joggle)
+PROC_TRAY_LAP_DIP         = PROC_TRAY_LAP_DROP - PROC_TRAY_SHEET_T - PROC_TRAY_SEAM_BED   # 0.5 — so the lap still falls when the shims are a little off
+assert PROC_TRAY_LAP_DIP > 0, "the end panels climb onto the seam lap: it dams the gutter"
 PROC_TRAY_DIP_BLEND       = 500     # Yd run (mm) over which the floor edge's dip beside the gutter blends back to the level Yd slope
 
 def tray_gutter_w(x):
     """Gutter width (mm) of the panel on top at X: the end panels' step is bent nearer the rim than the middle panel's."""
-    return PROC_TRAY_GUTTER_W if PROC_TRAY_SEAMS_X[0][1] < x < PROC_TRAY_SEAMS_X[1][0] else PROC_TRAY_GUTTER_W_END
+    return PROC_TRAY_GUTTER_W if tray_on_middle(x) else PROC_TRAY_GUTTER_W_END
 
 
-def tray_gutter_floor_z(x):
-    """Gutter floor Z (mm) along the near rim — falls inward (PROC_TRAY_GUTTER_SLOPE) from each end to the center pickup."""
+def tray_gutter_floor_z(x, middle=None):
+    """Gutter floor Z (mm) along the near rim — falls inward (PROC_TRAY_GUTTER_SLOPE) from each end to the center pickup, and drops
+    PROC_TRAY_LAP_DROP at each seam onto the middle panel. `middle` picks the panel under a lap; by default the sheet on top."""
     cx = PROC_TRAY_DRAIN_X
-    return PROC_TRAY_GUTTER_Z_CENTER + abs(x - cx) * PROC_TRAY_GUTTER_SLOPE
+    return PROC_TRAY_GUTTER_Z_CENTER + abs(x - cx) * PROC_TRAY_GUTTER_SLOPE + (0 if (tray_on_middle(x) if middle is None else middle) else PROC_TRAY_LAP_DROP)
 
 
-def tray_sheet_z(x, yd):
+def tray_sheet_z(x, yd, middle=None):
     """Top of the pan SHEET (mm) at (x, yd): the gutter (+ pressed well) along the near rim, and the floor whose
-    edge follows the gutter offset down toward the pickup, blending back to tray_floor_z over PROC_TRAY_DIP_BLEND.
+    edge follows the gutter offset down toward the pickup, blending back to tray_floor_z over PROC_TRAY_DIP_BLEND. The middle
+    panel lies PROC_TRAY_LAP_DROP lower; `middle` picks the panel under a lap, by default the sheet on top.
     tray_floor_z stays the level-across-X wheel track (the rigid spray beam rides it at the tray ends)."""
     yg = PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W
     if yd <= yg:
         if abs(x - PROC_TRAY_DRAIN_X) <= PROC_TRAY_SUMP_W / 2 and yd <= PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_D:
             return PROC_TRAY_SHEET_T
-        return tray_gutter_floor_z(x)
-    dip = tray_floor_z(x, yg) - (tray_gutter_floor_z(x) + PROC_TRAY_GUTTER_OFFSET)
-    return tray_floor_z(x, yd) - max(0.0, dip) * max(0.0, 1 - (yd - yg) / PROC_TRAY_DIP_BLEND)
+        return tray_gutter_floor_z(x, middle)
+    drop = PROC_TRAY_LAP_DROP if (tray_on_middle(x) if middle is None else middle) else 0
+    dip = tray_floor_z(x, yg) - drop - (tray_gutter_floor_z(x, middle) + PROC_TRAY_GUTTER_OFFSET)
+    return tray_floor_z(x, yd) - drop - max(0.0, dip) * max(0.0, 1 - (yd - yg) / PROC_TRAY_DIP_BLEND)
 
 # ── Pan panels — 3 sheets, field-bolted at 2 shingle laps (2026-12-20; re-split for 60in sheets 2026-12-23) ──
 # Each panel is one 60 × 120in 304 sheet blank (the 120in length runs in Yd across the near/far rims); 72in-wide 16 ga
 # is rarely stocked. All three BLANKS are the same width: an end panel's blank also carries its folded side rim, so the
 # end panels are a rim narrower on the floor than the middle one. 2 laps keep both seams clear of the pickup well. In the
 # gutter the water runs toward the well, so each END panel laps OVER the middle one (the middle panel goes down first).
-# On the floor the fall runs ALONG the seams, so the lap holds no water there. In the gutter it does.
+# On the floor the fall runs ALONG the seams. The middle panel lies PROC_TRAY_LAP_DROP lower, so in the gutter the water drops off each lap's edge.
 PROC_TRAY_PANEL_N       = 3
 PROC_TRAY_SEAM_LAP_MIN  = 40
 PROC_TRAY_SHEET_STOCK   = (60 * 25.4, 120 * 25.4)   # 304 sheet as purchased, W × L (mm)

@@ -245,7 +245,7 @@ def f3():
     v.dv(402, load, gz[0], fmt_mm(gz[0] - load), ref=(ax[1], b.py), right=True)
     v.dv(402, *gz, fmt_mm(gz[1] - gz[0]), ref=b.py, right=True)
     v.lead(ax[1] + 6, keep + 1, 432, 382, "4× Ø6.6, 90° csk Ø12.4 on the OUTER face\n(M6 flat-head → axle; 2 load + 2 keeper)")
-    v.lead(b.py + 2.8, gz[1] - 1, 432, 316, f"2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)} thru on the plate center — guide bracket\n(M4×{t.FP_GUIDE_SCREW_L} flat-head → J1 spacer, Detail G)")
+    v.lead(b.py - 1.6, gz[0] - 1.6, v.x + (x0 + 4 - v.x0) * v.k, v.y + (load - 21 - v.z0) * v.k, f"2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)} thru on\nthe plate center:\nguide bracket (M4×{t.FP_GUIDE_SCREW_L}\nflat-head → J1\nspacer, Detail G)", ha="left")
     v.lead(b.bc + 4.5, j1[1], 432, 258, "J1: 3× Ø9 in one column, 90° csk Ø18 on the RAIL-side\nface (M8×20 flat-head → J1 spacer, Sheet F4)")
     v.lead(*[(j.at[1] + 1.7, j.at[2]) for j in J if j.name == "BL brake seat screw"][1], 432, 398, f"2× M4 match-drilled for the rail-brake seat:\nBL + BR as shown; TR {fmt_mm(seat['TR'][0][0] - x0)} and {fmt_mm(seat['TR'][1][0] - x0)}\nfrom the same edge, same height; TL none", ha="right")
     # G: guide bracket

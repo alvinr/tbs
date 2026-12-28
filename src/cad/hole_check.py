@@ -28,10 +28,12 @@ FAB = {
 ELSEWHERE = [                                             # (start of the PNG name, part key, diameter or None): holes a note or another view locates
     ("film-plane-f2", r"-rl-rail$|-rl-stub$", 3.4),       # match-drilled from the stop; the text under Detail S gives where they come
     ("film-plane-f2", r"-rl-(rail|stub)$", 9.0), ("film-plane-f2", r"-rl-stub$", 6.6),          # "on its centerline"
+    ("film-plane-f2", r"-rl-removable$", 5.0),            # the thumb screw's tap: "on its centerline"
     ("film-plane-f2", r"-rl-removable$", 8.2),            # "9mm inboard of its centerline"
     ("film-plane-f3", r"-axle$", None),                   # on the axle's own axis
     ("film-plane-f8", r"^frame-fr-(left|right)$", 3.3),   # View C's "25mm (all 28)"
     ("film-plane-f9", r"^TL-rl-saddle-near-back$", None), # the same plate as View A's
+    ("spray-bar-sheet13", r"^cl-saddle-", 6.6),           # across the strap on the blank, View B; 32mm apart on View A
 ]
 NEAR = 0.25                                               # mm of paper
 
@@ -57,6 +59,8 @@ def check(job):
     S.Sheet.SHORTEN = False
     s = importlib.import_module(system + "_sheets").SHEETS[png]()
 
+    at_holes = {}                                                # (part key, axis): the centers of its holes there
+
     def located(key, axis, q):
         for v, keys in views:
             for w, i, n in (("h", 0, 0), ("v", 2, 1)):
@@ -67,10 +71,16 @@ def check(job):
                 rule = [a[n] for u, a in lines if u is v and abs(a[n] - a[n + 2]) < 0.01]
                 if any(abs(at - e) < NEAR for d in ends for e in d) or any(abs(q - e) * v.k < NEAR for e in rule):
                     return True
-                if any(b - a > 1 and abs((at - a) / (b - a) - round((at - a) / (b - a))) * (b - a) < NEAR for a, b in ends):
+                on = [v.x + v.sx * (c - v.x0) * v.k if w == "h" else v.y + v.sz * (c - v.z0) * v.k for c in at_holes[key, axis]]
+                pitch = [(a, b) for a, b in ends if b - a > 1 and all(any(abs(e - c) < NEAR for c in on) for e in (a, b))]
+                if any(abs((at - a) / (b - a) - round((at - a) / (b - a))) * (b - a) < NEAR for a, b in pitch):
                     return True
         return False
     out = set()
+    for p in seen:
+        if p.make not in ("bought", "context"):
+            got = [(n, c) for n in range(3) for c, _ in K.holes(p.solid, n)]
+            at_holes.update({(p.key, k): {round(c[k], 2) for n, c in got if k != n} for k in range(3)})
     for p in {p.key: p for p in seen if p.make not in ("bought", "context")}.values():
         for n in range(3):
             for c, r in K.holes(p.solid, n):

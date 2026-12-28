@@ -156,7 +156,7 @@ Each has a before/after picture; the path is under *Details*.
 | 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | **To be redone with every connector drawn.** Was: Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | **To be redone with every connector drawn.** Was: Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 125 | On all four totes the dip tube can't be fitted as drawn: a Ø21.3mm pipe through a ½in threaded hole of about Ø18.4mm. Nothing else is shown holding it | Tap the bushing's hole from below as well, and screw the dip tube up into it with a ½in adapter | approved for the bottom totes, why can't the top topes be the same? "125, why can't the top totes be the same? approved for the pipes inside the tote, bottom and top approved if they both run under the ibc frame" (2026-12-27) |
-| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | |
+| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | |
 | 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob | |
 
 ### Adopting build123d
@@ -2221,15 +2221,27 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 | **B** | one M5×25 and a Ø5 steel pin | 2.8mm to the pin | 2.7mm | 1,150N, 1/5.6 |
 
 - **Recommended:** A. Two screws hold the bracket if one works loose, and it needs no reamed hole through three parts. The holes in the spacer are tapped 8mm deep, so they end 1mm short of the M6 holes from the other side.
-- **Rack-back stop:** two M3, 8.4mm apart, leaves 2mm between the heads. The block grows from 13mm to 15mm tall. The rollers then pass it with 1.5mm instead of 2.1mm. It is weaker: one stop takes a push of about 295N (30kg) at the carriage plate before its screws stretch, against about 515N today. Keeping M4 needs a 17mm block, and the roller gap falls to under 1mm.
+- **Rack-back stop, what limits it:** the carriage pushes on the block 49mm out from the screws, so the block works as a lever on them. A block laid the other way, 25.4mm along the rail, doesn't fit: the steel plate at the wall stands only 7.9mm behind today's block, and 1.6mm behind it at the top right.
+- **Rack-back stop, options.** The push is what one stop takes at the carriage plate:
+
+| | Change | Push one stop takes | Limited by |
+|---|---|---|---|
+| Today | two M4 countersunk, heads overlap | about 515N | the screws |
+| **A** | pack the space behind the block out to that steel plate; two M3, 8.4mm apart; block 15mm tall | about 2,000N | the plastic face |
+| **B** | two M4 button heads, 8.4mm apart, no countersink; block 15mm tall. Nothing passes the web's outer face there | about 515N | the screws |
+| **C** | two M3 only, no packing | about 295N | the screws |
+
+- **What it has to stand:** a hard push by hand on one corner, about 500N. Or the plane's own weight: 56kg rolled back at 0.25m/s and stopped within 1mm gives about 880N on each of the four stops. Today's stop falls short of that, and so do B and C.
+- **Recommended for the stop:** A. The push goes straight into the steel at the wall, and the screws only hold the block in place. Both left rails and the bottom right get a second ¼in piece and a 1/16in packer. The top right gets the packer only, because the seat's upstand stands closer there. The packer is filed to fit once the rail is in, so the stop's face stays where it is today.
+- **Rollers:** with the 15mm block they pass it with 1.5mm instead of 2.1mm. The wall bolts stay 3.9mm clear of the packing.
 - **Left stub:** move one M6 by 1mm, to 15mm apart. That gives 2.6mm.
-- **Not checked:** how hard the film frame hits the stops when someone pushes it back fast. The M4×20 countersunk screw has no part number yet and needs a source. The M3×10 is on the list already (`fp-rail-lip-screw`).
-- **Cost, estimated:** one pack of M4×20 in place of the M5×25 pack (`fp-guide-screw`), so little or no change.
+- **Not checked:** the 500N, the 0.25m/s and the 1mm are my assumptions. The plastic's strength (21MPa) is a typical figure, not from our data sheet. The M4×20 countersunk screw has no part number yet and needs a source. The M3×10 is on the list already (`fp-rail-lip-screw`).
+- **Cost, estimated:** one pack of M4×20 in place of the M5×25 pack (`fp-guide-screw`), so little or no change. The packing needs a second 1ft length of the stop's bar (`fp-rack-stop`, $5.19) and a strip of 1/16in aluminum, a few dollars.
 - **Changes if yes:** Sheets F3, F4, E5 and the rail sheets, the 3D, the parts list and costs, the film plane report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/126-countersinks.png`
 - **Now:** nothing changed.
 - **OK to use two M4 on the guide brackets (A)?**
-- **OK to use two M3 and the 15mm block on the stops?**
+- **OK to pack the stops out to the steel at the wall, with two M3 and the 15mm block (A)?**
 - **OK to move the left stub's screw 1mm?**
 
 ### 127. The left seats' side plate
@@ -2246,7 +2258,10 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
     - Lift-out rail: it drops in from above, on the other side of the side plate, so its path doesn't change.
     - Wall bolts: 26mm to the nearest head.
 - **Far left seats (Sheet F10):** they don't have this fault. They have no side plate, and the seat sits on the middle of a much wider plate.
-- **Not checked:** the strength of the shorter weld by calculation. The seat carries the rail's weight; the side plate only holds the rail in place sideways.
+- **Weld strength, calculated for A:** the two 38mm lengths and the plate's end weld on the upstand together.
+    - The thumb screw tightened hard by hand, about 1,700N: 14MPa.
+    - A 500N sideways knock on the top of the rail, with no help from the two dowels: 17MPa.
+    - The weld may carry 145MPa, so there is more than 8 times in hand.
 - **Cost:** none expected. The two seats are cut from the same plate, whose layout has to be checked.
 - **Changes if yes:** Sheet F9, the 3D, the plate's cut list, the film plane report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/127-seat-side-plate.png`

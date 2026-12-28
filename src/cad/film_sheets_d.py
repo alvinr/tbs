@@ -69,15 +69,16 @@ def f5():
         b.line([y0, sy0], [xz + q] * 2, zorder=8, **HID)
     b.dh(y0, y1, 384, fmt_mm(y1 - y0), ref=z1)
     b.dh(c.hy0, y1, 376, fmt_mm(y1 - c.hy0), ref=z1)
-    b.dh(y0, sy0, 258, fmt_mm(sy0 - y0), ref=z0, above=False)
-    b.dh(sy0, sy1, 258, f"{fmt_mm(sy1 - sy0)}*", ref=z0, above=False)
+    b.dh(y0, sy0, 257, fmt_mm(sy0 - y0), ref=z0, above=False)
+    b.dh(sy0, sy1, 257, f"{fmt_mm(sy1 - sy0)}*", ref=z0, above=False)
     b.dv(352, z0, z1, fmt_mm(z1 - z0), ref=y0)
     b.dv(364, z0, sz0, fmt_mm(sz0 - z0), ref=sy0)
     b.dv(364, sz0, sz1, f"SLOT {fmt_mm(t.XSLIDE_X_SLOT_H)}", ref=sy0)
     b.dv(364, sz1, z1, fmt_mm(z1 - sz1), ref=sy0)
     b.dv(474, z0, mid, f"{fmt_mm(mid - z0)} (M5 row)", ref=y1, right=True)
+    b.dh(y0, gy, 266, f"{fmt_mm(gy - y0)} (gib)", ref=z0, above=False)
     b.dv(490, z0, xz, f"{fmt_mm(xz - z0)} (X lock)", ref=y0, right=True)
-    b.lead(gy + 2.5, z0 + 1.6, 474, 268, "2× M6 THRU,\ngib screws")
+    b.lead(gy + 2.5, z0 + 1.6, 474, 272, "2× M6 THRU,\ngib screws")
     b.lead(y0 + 2, xz + 2.5, 340, 350, "M6 tapped THRU\n(5mm wall)", ha="right")
     b.lead(c.hy0 - 8, mid + 2.1, 474, 362, "M5 × 10mm thread, Ø4.2mm drill\n× 12mm (118° tip)")
     b.lead(c.hy0, z1 - 8, 474, 344, "notch (dashed) runs\nthe full height")
@@ -206,7 +207,7 @@ def f7():
 def f8():
     P, J = D.build((), rails=False, muslin=False)
     P2, J2 = D.build(("BL",), rails=False, muslin=False)
-    s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief", "A 1:12 · B 1:1 · C + D 2:1 (mm)", P, J)
+    s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief", "A 1:12 · B 1:1.4 · C + D 2:1 (mm)", P, J)
     x0, x1, z0, z1, F = t.FP_FRAME_X_L, t.FP_FRAME_X_R, t.FP_FRAME_Z0, t.FP_FRAME_Z1, ["frame-fr-bottom", "frame-fr-top", "frame-fr-left", "frame-fr-right"]
     k = 1 / 12
     a = about(s, 60, 214, 380, 180, k, (x0 + x1) / 2, (z0 + z1) / 2, "A — FRAME FRONT ELEVATION, from the pinhole side  (1:12; fixed-size rigid rectangle)")
@@ -226,11 +227,22 @@ def f8():
     a.text((x0 + x1) / 2, (z0 + z1) / 2, f"Splice-free cut plan from 3× 16 ft lengths: 2 → horizontal edges\n({fmt_mm(t.FP_FRAME_W)} each) · 1 → both verticals ×2 ({fmt_mm(t.FP_FRAME_H)} each).\nNo mid-span splices — only the 4 corners join", ha="center", fs=7)
     m = t.FP_ANGLE_LEG
     s.show(P2, J2)
-    b = s.view(60, 90, 130, 100, 1, x0 - 15, z0 - 12, "B — WELDED CORNER (1:1, from the pinhole side)")
+    b = s.view(74, 92, 116, 104, 0.7, x0 - 15, z0 - 8)
+    s.title(206, 197, "B — WELDED CORNER (1:1.4, from the pinhole side)")
     b.see(["frame-fr-bottom", "frame-fr-left"], fasteners=False)
     b.line([x0, x0 + m], [z0, z0 + m], lw=2.4, zorder=9)
     b.lead(x0 + 30, z0 + 30, 200, 172, "MITER + fillet weld all-round\n(4 corners identical)")
-    b.dv(66, z0, z0 + m, f"{fmt_stock(m)} leg", ref=x0)
+    b.dv(65, z0, z0 + m, f"{fmt_stock(m)} leg", ref=x0)
+    low, up = (sorted(q[::2] for q, _ in K.holes(s.by[f"frame-fr-{e}"].solid, 1) if q[0] < x0 + 200 and q[2] < z0 + 170) for e in ("bottom", "left"))
+    for n, (x, z) in enumerate(low):
+        b.dh(x0, x, 88 - 8 * n, fmt_mm(x - x0), ref=(z0, z), above=False)
+    up.sort(key=lambda q: q[1])
+    for n, (x, z) in enumerate(up):
+        b.dv((74, 56, 47)[n], z0, z, fmt_mm(z - z0), ref=(x0, x))
+    b.dv(186, z0, low[0][1], fmt_mm(low[0][1] - z0), ref=low[0][0], right=True)
+    b.dv(194, z0, low[-1][1], f"{fmt_mm(low[-1][1] - z0)} (Ø{D.PRESS_D})", ref=low[-1][0], right=True)
+    b.dh(x0, up[0][0], 200, fmt_mm(up[0][0] - x0), ref=up[0][1])
+    b.dh(x0, up[-1][0], 208, f"{fmt_mm(up[-1][0] - x0)} (Ø{D.PRESS_D})", ref=up[-1][1])
     q = D.j5(D.Corner("BL"))[0]
     b.lead(q[0] + D.PRESS_D / 2, q[1], 200, 130, f"press-fit nut M6 in Ø{D.PRESS_D},\n2 per member (gusset, F7)")
     r = s.view(466, 84, 34, 64, 2, D.PARK - 7.5, q[1] - 16, "D — J5 RELIEF IN THE ACM (2:1)", look="left")
@@ -245,7 +257,7 @@ def f8():
     ty = D.PARK
     g.dv(304, z1 - m, z1, fmt_stock(m), ref=ty - t.FP_ANGLE_T)
     g.dh(ty - m, ty, 198, fmt_stock(m), ref=z1)
-    g.dv(440, z1 - i, z1, fmt_mm(i), ref=ty, right=True)
+    g.dv(440, z1 - i, z1, f"{fmt_mm(i)} (all {len(J)})", ref=ty, right=True)
     g.dh(ty - t.FP_ANGLE_T, ty, 88, fmt_in(t.FP_ANGLE_T), ref=z1 - m, above=False)
     g.lead(ty, z1 - i, 452, 168, f"M4 TAPPED THRU the flat leg, {len(J)} in all:\ntop member {len(xs)} at {fmt_mm(xs[1] - xs[0])}, each side {len(zs)} at {fmt_mm(zs[1] - zs[0])},\n"
            f"first + last {fmt_mm(xs[0])} from each member end (clear of\nthe corner gusset); bottom member none.\nDrill the ACM to match (Ø4.5, 90° countersink).")
@@ -277,6 +289,7 @@ def f9():
     a.dv(164, bot, hz[0], fmt_mm(hz[0] - bot), ref=(x0, hx[0]), right=True)
     a.dv(164, *hz, fmt_mm(hz[1] - hz[0]), ref=hx[0], right=True)
     a.lead(hx[0] - 5, hz[1] + 5, 160, 382, "4× Ø13.5 (M12)")
+    a.cl(c.cx, seat - st - 4, c.cx, seat + 8)
     f, proj = pt, t.FP_CORNER_SEAT_PROJ
     b = s.view(206, 216, 120, 160, k, -14, bot - 12, look="left")
     s.title(262, 399, "B — WELDMENT SIDE")
@@ -294,7 +307,7 @@ def f9():
     b.dv(322, bot, seat - st, f"gusset {fmt_mm(seat - st - bot)}", ref=f + proj, right=True)
     b.dv(322, seat - st, seat, fmt_in(st), ref=f + proj, right=True)
     b.lead(f + pt, top - 12, 262, 372, "the rail END butts the upstand")
-    b.lead(e2 + 4, seat - 4, 262, 356, "2× M8 tapped THRU the seat\n(rail screwed down, F2)")
+    b.lead(e2 + 4, seat - 4, 262, 356, "2× M8 tapped THRU the seat, on its\ncenterline (rail screwed down, F2)")
     b.lead(f + 34, bot + 62, 262, 232, "gusset 5/16in, on the\nseat centerline")
     zx = top - t.FP_SADDLE_EXT_H
     d = about(s, 390, 262, 125, 115, k, c.cx, (zx + top) / 2, look="near")
@@ -356,7 +369,7 @@ def f10():
     s.title(110, 408, "A — L BRACKET, horizontal leg (plan)")
     A.see(L, fasteners=False, mono=True)
     A.cl(x0 - 6, cut, x1 + 8, cut)
-    A.text(x1 + 13, cut, "CUT", fs=6.6)
+    A.text(x1 + 10, cut + 1.6, "CUT", fs=6.6)
     sy, sx, (ty, tx) = [cut + y for y in t.FP_BRIDGE_SCREW_YD_BOT], c.cx, (cut + t.FP_LIFT_THUMB_YD, c.cx + t.FP_LIFT_FAR_THUMB_X)
     for y in sy:
         A.thread_end(sx, y, 6)
@@ -452,7 +465,7 @@ def f11():
     a.dh(x0, s0, 380, fmt_mm(s0 - x0), ref=(z1, c.zb))
     a.dv(44, z0, z1, fmt_mm(z1 - z0), ref=x0)
     a.dv(54, z0, t.RWK_ARM_TOP, f"{fmt_mm(t.RWK_ARM_TOP - z0)} (arm top)", ref=x0)
-    a.lead(x0 + 12, t.RWK_ARM_TOP, 100, 268, f"walkway beam {fmt_stock(t.RWK_ARM_TOP - t.RWK_ARM_BOT)} deep,\ndashed", ha="left", bbox=dict(fc="white", ec="none", pad=1))
+    a.lead(x0 + 12, t.RWK_ARM_TOP, 100, 246, f"walkway beam {fmt_stock(t.RWK_ARM_TOP - t.RWK_ARM_BOT)} deep,\ndashed", ha="left", bbox=dict(fc="white", ec="none", pad=1))
     a.dv(222, z0, hz[0], fmt_mm(hz[0] - z0), ref=(x1, hx[1]), right=True)
     a.dv(222, *hz, fmt_mm(hz[1] - hz[0]), ref=hx[1], right=True)
     a.dv(210, z0, rs, fmt_mm(rs - z0), ref=(x1, s1), right=True)
@@ -462,6 +475,7 @@ def f11():
     a.lead(s1 - 4, rs + 4, 232, 250, "BR RAIL SEAT")
     a.lead(s0 + 40, c.zb, 232, 290, "BR rail sits on the seat, end\nbutting the plate; 2× M8 flat-head\ndown into the seat (Sheet F2)")
     a.lead(hx[1] + 5, hz[1] + 5, 232, 356, "4× Ø13.5 (M12)")
+    a.dh(s0, c.cx, y0 + (rs - z0) * k - 12, f"{fmt_mm(c.cx - s0)} (M8)", ref=rs, above=False)
     b = s.view(318, y0, 78, 206, k, t.C_WID - 88, (z0 + z1) / 2 - 103 * 1.4, look="left")
     s.title(357, 392, "B — SIDE")
     b.see([g + q for q in ("plate", "cleat", "seat", "weld")], fasteners=False)

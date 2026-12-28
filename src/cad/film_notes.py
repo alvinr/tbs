@@ -3,7 +3,7 @@
 """film_notes.py — the notes block of each film-plane sheet; every number comes from the constants or the definition."""
 import film_def as D
 import fp_corner_load as fl
-from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG
+from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG, FP_ZBAR_TAP, FP_ZBAR_DRILL
 from tbs_constants import FP_RACK_STOP_ROLLER_CLR, FP_RACK_STOP_SCREW_CLR_D, FP_RACK_STOP_SCREW_CSK, FP_SADDLE_LEDGE, FP_SADDLE_W, FP_SIDE_WELD_GAP
 from tbs_constants import (FP_LOCK_STUD_L, FP_LOCK_PAD_HOLE_D, FP_XLOCK_REACH, FP_ZLOCK_REACH, FP_BR_SEAT_DX, FP_BR_SEAT_FILLET, FP_BR_SEAT_W, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CORNER_PLATE_CUT, CORNER_PLATE_HOLE_EDGE,
                            CORNER_PLATE_HOLE_P0, CORNER_PLATE_HOLE_SP, CORNER_PLATE_LEG, CORNER_PLATE_T, C_WID, FP_BRAKE_SEAT_SCREW_L,
@@ -202,7 +202,7 @@ def f4():
     return [
         "CROSS-SLIDE STACK — 1 per corner (8 bars total):",
         f"HOLES: Z bar 3× Ø6.6, 90° csk Ø12.4 on the FRONT (carriage) face — the heads sit flush where the Z carriage's pad slides; ±0.3mm. "
-        f"X bar plain. J1 spacer {len(FP_J1_SCREW_Z)}× M8 tapped from the back (plate side, Sheet F3) + 3× M6 tapped through the bar holes at assembly.",
+        f"X bar plain. J1 spacer {len(FP_J1_SCREW_Z)}× M8 tapped from the back (plate side, Sheet F3) + 3× M6 through the bar holes at assembly, tapped {FP_ZBAR_TAP}mm and drilled {FP_ZBAR_DRILL}mm deep: no deeper, the guide bracket's M4 holes come from the other side.",
         f"1. 304 SS flat bar {fmt_in(XSLIDE_BAR_T)} × {fmt_in(XSLIDE_BAR_W)} ({fmt_mm(XSLIDE_BAR_T)} × {fmt_mm(XSLIDE_BAR_W)}): 4× {XSLIDE_Z_BAR_LEN}mm Z (tilt) + 4× {XSLIDE_X_BAR_LEN}mm X "
         f"(swing). ≈{4 * (XSLIDE_Z_BAR_LEN + XSLIDE_X_BAR_LEN) / 1000:.2f}m cut → 2× 8 ft lengths (Metal Supermarkets $134.73/8ft).",
         f"2. MOUNT DEEP — the {fmt_stock(XSLIDE_BAR_W)} bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{XBAR_SF[0]:.1f} deep at W/2 vs "

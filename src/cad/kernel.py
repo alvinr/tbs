@@ -264,6 +264,32 @@ def rounds(body):
     return sorted(out)
 
 
+def gap(a, b):
+    """The least distance between two solids, 0 where they meet."""
+    return a.distance_to(b)
+
+
+def holes(body, n):
+    """The full round holes that run along axis n (0 to 2): [(center, radius)]; a rounded corner or a slot's end is none."""
+    got = {}
+    for f in body.faces():
+        ax = f.axis_of_rotation if f.geom_type.name == "CYLINDER" else None
+        if ax is None or abs(tuple(ax.direction)[n]) < 0.999:
+            continue
+        p, d, mid = ax.position, ax.direction, f.position_at(0.5, 0.5)
+        if f.normal_at(mid).dot(p + d * (mid - p).dot(d) - mid) <= 0:
+            continue
+        along = [tuple(v.center())[n] for v in f.vertices()]
+        c = tuple(round(q, 2) for k, q in enumerate(tuple(p)) if k != n)
+        got.setdefault((c, round(f.radius, 3)), []).append((f.area, min(along), max(along)))
+    out = []
+    for (c, r), faces in got.items():
+        long = max(b for _, _, b in faces) - min(a for _, a, _ in faces)
+        if sum(a for a, _, _ in faces) > 0.7 * 2 * math.pi * r * long:                # 0.7: a cross hole takes some of the wall away
+            out.append((c[:n] + (0,) + c[n:], r))
+    return out
+
+
 def coaxial(one, two, near=0.05):
     """Do two axes, each (a point on it, its direction), lie on one line?"""
     (p, d), (q, e) = ((Vector(*a), Vector(*b)) for a, b in (one, two))

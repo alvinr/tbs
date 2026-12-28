@@ -14,6 +14,7 @@
              taken for plywood of the lowest grade), short of the far face in metal. A joint that carries more than its own part's weight needs its own sum
     BREAKS   the tip of a wood screw comes nearer than 1mm to the far face of the wood or plastic it bites into
     CROWD    less than 2mm of metal between a countersink and the next countersink, screw head or hole
+    THIN     less than 1.5mm of metal between two holes in one part, whichever way they run: a thread at its outer diameter, a blind hole to its drill's depth
 """
 import argparse
 import importlib
@@ -31,6 +32,7 @@ from part import CATALOG, POINT, move, shank, thick
 
 PULL = 2850 * 0.42 ** 2 * 4.448 / 25.4 ** 2                  # N of safe pull per mm of diameter and mm of full thread
 EDGE, PROUD, GRACE = 1.5, 25.0, 1.0                          # diameters · mm · mm off the edge rule, for a hole exactly on it
+THIN = 1.5                                                   # mm of metal between two holes in one part
 CROWD, SINK = 2.0, 0.4                                       # mm of metal beside a countersink · how much wider it is than its screw's head
 DEFS = ("disc_def", "drum_def", "electrical_def", "electrical_pan_def", "electrical_trunk_def", "film_def", "ibc_def", "panel_def", "shelf_def", "spray_def", "spray_tray_def",
         "vent_def", "vent_fan_a_def", "vent_fan_b_def", "walkway_def", "waterpanel_def", "waterpanel_skid_def")
@@ -57,6 +59,7 @@ KNOWN = [       # (kind, fastener, part, reason)
     ("PROUD", r"^Clip block screw", "", "from the back of the board into a pipe clip's ply block, which water_clips_def draws"),
 ]
 WAITING = [     # real faults, not yet decided: printed on every run
+    ("THIN", r"^Beam lock screw, cleat", r"^Grate clip", "decision 131: the lock screw and the grate clip stand 3mm apart in the top of the right walkway's inner beam"),
     ("MISSES", r"^Louver box screw", "", "decision 35: the ridge the box sits on is found when the container is measured"),
 ]
 
@@ -141,11 +144,38 @@ def crowd(name, J):
     return out
 
 
+def thin(name, J, by):
+    """Pairs of holes in one part with too little metal between them."""
+    out, holes = [], {}
+    for j in J:
+        if j.cat["kind"] in ("rivet", "eye"):
+            continue
+        for key in j.through:
+            holes.setdefault(key, []).append((j, move(j.at, j.d, -1), j.grip + 2))
+        if j.into:
+            holes.setdefault(j.into, []).append((j, move(j.at, j.d, j.grip), j.tap + j.lead if j.tap else max(j.wall or j.cat["L"] - j.grip, 1)))
+    for key, got in holes.items():
+        if by[key].make == "bought":
+            continue
+        for n, (a, p, long) in enumerate(got):
+            for b, q, wide in got[n + 1:]:
+                room = own(a) + own(b) + THIN
+                if any(abs((x + d * long / 2) - (y + e * wide / 2)) > (long * abs(d) + wide * abs(e)) / 2 + room for x, y, d, e in zip(p, q, a.d, b.d)):
+                    continue
+                left = K.gap(K.rod(p, a.d, own(a), long), K.rod(q, b.d, own(b), wide))
+                turn = sum(x * y for x, y in zip(a.d, b.d))
+                same = abs(abs(turn) - 1) < 1e-3 and math.dist(p, move(q, a.d, sum((x - y) * d for x, y, d in zip(p, q, a.d)))) < 0.5
+                if left < THIN - 0.05 and not same:
+                    out.append(("THIN", name, f"{a.name}: {a.spec}", f"{b.name}: {b.spec} in {by[key].name}", left, THIN))
+    return out
+
+
 def check(name):
     """→ [(kind, definition, fastener, part, value, limit)], the number of fasteners, and the pointed screws whose last part another definition draws."""
     D = importlib.import_module(name)
     P, J = D.build(with_drum=True) if name == "panel_def" else D.build()
     by, out, cache, far = {p.key: p for p in P}, crowd(name, J), {}, []
+    out += thin(name, J, {**by, **{key: of() for key, of in NEIGHBORS.items()}})
     for key, of in NEIGHBORS.items():
         if any(key in (*j.through, j.into) for j in J):
             by[key] = of()

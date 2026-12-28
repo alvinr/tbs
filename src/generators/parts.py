@@ -63,7 +63,7 @@ from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD,
 from tbs_constants import IBC_CJ_SLEEVE_L  # CJ crush sleeve cut
 from tbs_constants import FP_RACK_STOP_SCREW_CLR_D, FP_RACK_STOP_SCREW_CSK, FP_RACK_STOP_SCREW_L, FP_RACK_PACKER_T, FP_SADDLE_W, FP_RAIL_FLANGE, FP_RAIL_WEB_T, FP_GUIDE_SCREW_CSK, FP_GUIDE_SCREW_CLR_D
 from tbs_constants import SKATE_ROLLER_SP, SKATE_KEEPER_W, SKATE_KEEPER_CLR, FP_RACK_STOP_ZC, FP_GUIDE_PLAY_SET, FP_GUIDE_C0, FP_GUIDE_PIN_L, FP_GUIDE_ARM_W, FP_GUIDE_ARM_T, FP_GUIDE_SCREW_L, FP_GUIDE_SCREW_TAP  # skate guide rollers
-from tbs_constants import CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_AXLE_END, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, FP_LIP_YD0, FP_LIP_YD1, FP_LIP_SCREW_L, FP_LIP_SCREW_END, FP_LIP_SCREW_PITCH, FP_LIP_SPACER_CLR, FP_RAIL_WALL_T, lip_pieces, lip_screw_yds  # film-plane skate plate, J1, rail lip
+from tbs_constants import FP_GUIDE_SCREW_TAP, FP_ZBAR_TAP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_AXLE_END, FP_J1_SCREW_L, FP_J1_TAP_DEPTH, FP_J1_SCREW_ENGAGE, FP_LIP_YD0, FP_LIP_YD1, FP_LIP_SCREW_L, FP_LIP_SCREW_END, FP_LIP_SCREW_PITCH, FP_LIP_SPACER_CLR, FP_RAIL_WALL_T, lip_pieces, lip_screw_yds  # film-plane skate plate, J1, rail lip
 from tbs_constants import IBC_BREATHER_HOLE_D, IBC_BREATHER_HEAD_D, IBC_BREATHER_HEAD_H, IBC_BREATHER_OFF
 from tbs_constants import (PROC_TRAY_PANEL_W_END, PROC_TRAY_PANEL_W_MID, PROC_TRAY_BLANK_W, PROC_TRAY_BLANK_D, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SEAM_BOLT_N, PROC_TRAY_SEAM_LAP, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_SHEET_T, PROC_TRAY_GUTTER_SLOPE)  # tray pan
 from tbs_constants import LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_LSTUB_BOLT_N, LT_LSTUB_PCD, LT_STUB_BOT_L, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO, LT_STUB_BAR_D, LT_STUB_FILLET_R, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_STUB_FLANGE_BOLT_N, LT_STUB_FLANGE_BOLT_D, LT_DRUM_HEIGHT  # drum hub
@@ -1637,7 +1637,7 @@ PARTS: list[Part] = [
          note="2026-12-22: no squaring to size (stock section kept) — est. $40–80 → $30–65 a carriage"),
     Part("fp-j1-spacer-fab", "J1 spacers — cut 4 + drill/tap (Sheet F4 View F)", "fabrication-labor",
          "film", 4, "ea", 10, 20, "Local fab",
-         spec=f"Fab, est. — quote pending. Cut 4 × {FP_J1_SPACER_L}mm from fp-j1-spacer, face the ends; 3× M8 tapped {FP_J1_TAP_DEPTH}mm deep from the back (J1, one column) and 3× M6 transfer-tapped through the Z bar at assembly."),
+         spec=f"Fab, est. — quote pending. Cut 4 × {FP_J1_SPACER_L}mm from fp-j1-spacer, face the ends; 3× M8 tapped {FP_J1_TAP_DEPTH}mm deep from the back (J1, one column), 2× M4 tapped {FP_GUIDE_SCREW_TAP}mm from the back (guide bracket) and 3× M6 tapped {FP_ZBAR_TAP}mm through the Z bar's holes at assembly."),
     Part("fp-liftout-bracket-fab", "Left-rail lift-out L brackets — cut 2 + trim + drill (Sheet F10)", "fabrication-labor",
          "film", 2, "ea", 15, 30, "Local fab",
          spec=f"Fab, est. — quote pending. From fp-liftout-angle: cut 2 × {FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]}mm, trim the horizontal leg to {FP_LIFT_L_W}mm and the vertical leg to {FP_LIFT_L_UP}mm, "

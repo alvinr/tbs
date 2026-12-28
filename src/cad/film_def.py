@@ -241,7 +241,7 @@ def lift_out(c, P, J):
     prof = [(x0, z0), (x0 + t.FP_LIFT_L_W, z0), (x0 + t.FP_LIFT_L_W, z0 + a), (x0 + a, z0 + a), (x0 + a, z0 + t.FP_LIFT_L_UP), (x0, z0 + t.FP_LIFT_L_UP)]
     y0, y1 = (cut + q for q in t.FP_LIFT_L_YD)
     P.append(Part(g + "L", f"Rail joint L bracket ({c.tag})", across("y", prof, y0, y1 - y0), "stainless", "fp-liftout-angle", SS))
-    bolt_row(J, [(c.cx, cut + y, c.zb + t.FP_RAIL_WALL_T) for y in t.FP_BRIDGE_SCREW_YD_BOT], f"{c.tag} bridge screw", "93395A354", "fp-axle-screw", (0, 0, -1), [g + "stub"], t.FP_RAIL_WALL_T, g + "L", moves=False)
+    bolt_row(J, [(c.cx, cut + y, c.zb + t.FP_RAIL_WALL_T) for y in t.FP_BRIDGE_SCREW_YD_BOT], f"{c.tag} bridge screw", "93395A354", "fp-axle-screw", (0, 0, -1), [g + "stub"], t.FP_RAIL_WALL_T, g + "L", moves=False, hole=6.6)
     J.append(Joint(f"{c.tag} far thumb screw", "96016A501", "fp-liftout-thumb-screw", (c.cx + t.FP_LIFT_FAR_THUMB_X, cut + t.FP_LIFT_THUMB_YD, z0), (0, 0, 1), [g + "L"], a, g + "removable", hole=6.6, moves=False))
 
 
@@ -322,12 +322,12 @@ def skate(c, P, J):
         add(f"guide-{name}", f"Guide roller 6001-2RS ({name})", ring, "stainless", "fp-guide-bearing", SS, make="bought")
         add(f"shim-{name}", "Guide shim", cyl("z", gx, c.py, z + q * half, 9, q * sh, t.FP_GUIDE_ID / 2), "stainless", "fp-guide-shim", SS, make="bought")
         add(f"pin-{name}", f"Guide pin Ø12 ({name})", cyl("z", gx, c.py, min(away, end), t.FP_GUIDE_ID / 2, abs(end - away)), "stainless", "fp-guide-pin-rod", ST, plain=True)
-    bolt_row(J, [(sp, c.py, c.zc + z) for z in t.FP_GUIDE_SCREW_Z], f"{c.tag} guide screw", "M4x20-flat", "fp-guide-screw", (s, 0, 0), [g + "bracket", g + "plate"], t.FP_GUIDE_SPINE_T + t.CARRIAGE_PLATE_T, g + "spacer", tap=t.FP_GUIDE_SCREW_TAP)
+    bolt_row(J, [(sp, c.py, c.zc + z) for z in t.FP_GUIDE_SCREW_Z], f"{c.tag} guide screw", "M4x20-flat", "fp-guide-screw", (s, 0, 0), [g + "bracket", g + "plate"], t.FP_GUIDE_SPINE_T + t.CARRIAGE_PLATE_T, g + "spacer", tap=t.FP_GUIDE_SCREW_TAP, lead=t.FP_GUIDE_SCREW_DRILL - t.FP_GUIDE_SCREW_TAP)
     # J1 spacer and the green way
     add("spacer", f"J1 spacer ({c.tag})", bx(c.pout, c.go, c.bc - t.FP_J1_SPACER_W / 2, c.bc + t.FP_J1_SPACER_W / 2, c.spz, c.spz + t.FP_J1_SPACER_L), "6061", "fp-j1-spacer", CAR)
     bolt_row(J, [(c.pin, c.bc, c.spz + z) for z in t.FP_J1_SCREW_Z], f"{c.tag} J1 screw", "92125A284", "fp-j1-screw", (s, 0, 0), [g + "plate"], t.CARRIAGE_PLATE_T, g + "spacer", tap=t.FP_J1_TAP_DEPTH)
     add("zway", f"Z (tilt) way ({c.tag})", bx(c.go, c.gi, c.gy0, c.gy0 + t.XSLIDE_BAR_W, c.g0, c.g1), "stainless", "fp-cross-slide", GREEN)
-    bolt_row(J, [(c.gi, c.bc, c.g0 + c.sz * z) for z in t.FP_ZBAR_SCREW_Z], f"{c.tag} Z-way screw", "93395A354", "fp-axle-screw", (-s, 0, 0), [g + "zway"], t.XSLIDE_BAR_T, g + "spacer", tap=ZBAR_TAP, hole=6.6)
+    bolt_row(J, [(c.gi, c.bc, c.g0 + c.sz * z) for z in t.FP_ZBAR_SCREW_Z], f"{c.tag} Z-way screw", "93395A354", "fp-axle-screw", (-s, 0, 0), [g + "zway"], t.XSLIDE_BAR_T, g + "spacer", tap=t.FP_ZBAR_TAP, lead=t.FP_ZBAR_DRILL - t.FP_ZBAR_TAP, hole=6.6)
     bolt_row(J, [(c.go, c.bc, z) for z in (c.g0 + c.sz * t.FP_STOP_EDGE, c.g1 - c.sz * t.FP_STOP_EDGE)], f"{c.tag} Z-way stop", "92605A127", "fp-way-stop-screw", (s, 0, 0), [g + "zway"], t.XSLIDE_BAR_T)
     if c.tag == "TR":
         knob_brake(c, P, J)
@@ -335,7 +335,7 @@ def skate(c, P, J):
         toggle_brake(c, P, J)
 
 
-ZBAR_TAP = 10
+
 
 
 def seat_screws(c, J, leg, y0, y1):

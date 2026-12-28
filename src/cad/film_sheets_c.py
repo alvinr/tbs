@@ -22,7 +22,7 @@ def f2():
     s = Sheet("F2", "Depth rail (3×1½in 6061-T6 U-channel) — cut list: 6 pieces + dowel, tapped + countersunk screw holes", "A 1:5 · N/F/K 1:1.5 · S 1.2:1 · L 1:1.05 (mm)", P, J)
     k, x = 1 / 5, 70
     s.title(x, 402, "A — CUT LIST  (1:5, near end at the left; right rails show the web face, left rails the open side; section = 795M51 catalog profile, no fab)", ha="left")
-    csk = "BOTTOM flange, countersunk from INSIDE the channel (flush)"
+    csk = "BOTTOM flange, on its centerline, countersunk from INSIDE the channel (flush)"
     a, b = t.FP_BR_SEAT_SCREW_YD
     c0, c1 = t.FP_BRIDGE_SCREW_YD_BOT
     for n, (tag, key, name, count, both) in enumerate((("BR", "rail", "BR — bottom-right rail", 1, 1), ("TR", "rail", "TR — top-right rail", 1, 1), ("TL", "removable", "BL/TL — left REMOVABLE", 2, 0), ("TL", "stub", "BL/TL — left STUB", 2, 0))):
@@ -99,16 +99,22 @@ def f2():
         tap(v, x0, bz + q * t.FP_RACK_STOP_SCREW_DZ, 3, t.FP_RACK_STOP_SCREW_TAP_D, t.FP_RACK_STOP_SCREW_DEPTH, dirx=1)
     v.dh(x0, x1, y + 43, fmt_mm(x1 - x0), ref=bz)
     v.dv(110, bz - t.FP_RACK_STOP_H / 2, bz + t.FP_RACK_STOP_H / 2, fmt_mm(t.FP_RACK_STOP_H), ref=x1, right=True)
-    v.dv(32, bz - t.FP_RACK_STOP_SCREW_DZ, bz + t.FP_RACK_STOP_SCREW_DZ, fmt_mm(2 * t.FP_RACK_STOP_SCREW_DZ), ref=x0)
+    v.dv(28, bz - t.FP_RACK_STOP_SCREW_DZ, bz + t.FP_RACK_STOP_SCREW_DZ, fmt_mm(2 * t.FP_RACK_STOP_SCREW_DZ), ref=x0)
+    v.dv(20, bz - t.FP_RACK_STOP_H / 2, bz - t.FP_RACK_STOP_SCREW_DZ, fmt_mm(t.FP_RACK_STOP_H / 2 - t.FP_RACK_STOP_SCREW_DZ), ref=x0)
     v = s.view(34, y - 8, 76, 28, k, x0 - 4, by - 3, look="top")
     v.see([g], fasteners=False)
     v.dv(110, by, by + t.XSLIDE_UHMW_T, fmt_mm(t.XSLIDE_UHMW_T), ref=x1, right=True)
     v.dv(122, by + t.XSLIDE_UHMW_T, by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T, fmt_in(t.FP_RACK_STOP_T), ref=x1, right=True)
     p0 = by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T
+    tap(v, x0, p0 - t.FP_RACK_STOP_T / 2, 3, t.FP_RACK_STOP_SCREW_TAP_D, t.FP_RACK_STOP_SCREW_DEPTH, dirx=1)
+    v.dv(28, p0 - t.FP_RACK_STOP_T, p0 - t.FP_RACK_STOP_T / 2, fmt_mm(t.FP_RACK_STOP_T / 2), ref=x0)
     v.dv(110, p0, p0 + t.FP_RACK_STOP_T, fmt_in(t.FP_RACK_STOP_T), ref=x1, right=True)
     v.lead(x0 + 24, p0 + t.FP_RACK_STOP_T + t.FP_RACK_PACKER_T / 2, 60, y + 21, "packer, 1/16in, filed to fit")
+    ends, hole = {q: K.bounds(s.by[f"{q}-rl-rail"].solid)[1][1] for q in ("BR", "TR")}, by + t.XSLIDE_UHMW_T + t.FP_RACK_STOP_T / 2
     s.text(12, y - 11, f"S2 plan, pinhole at the bottom: UHMW, block (2× M3 tapped {t.FP_RACK_STOP_SCREW_DEPTH}mm deep),\n"
-           f"second ¼in piece, packer. TR: packer only, {fmt_mm(tl.cx + t.FP_SADDLE_W / 2 - x0)} long, no second piece", fs=6.2)
+           f"second ¼in piece, packer. TR: packer only, {fmt_mm(tl.cx + t.FP_SADDLE_W / 2 - x0)} long, no second piece.\n"
+           f"Their holes in the rail's web are match-drilled (note 4); for reference they come {fmt_mm(ends['BR'] - hole)} from the rail's far end\n"
+           f"(TR {fmt_mm(ends['TR'] - hole)}), {fmt_mm(bz - t.FP_RACK_STOP_SCREW_DZ - zb)} and {fmt_mm(bz + t.FP_RACK_STOP_SCREW_DZ - zb)} above its bottom face", fs=6.2)
     # L: lips
     v = s.view(222, y - 30, 72, 84, 0.95, tl.wo - 8, zb - 6)
     s.title(210, y + 58, "DETAIL L — RAIL LIPS ×12 (2 per rail): section on a lip screw", ha="left")
@@ -185,6 +191,7 @@ def f3():
     v.dh(by - w, by - w + e, y - 4, fmt_mm(e), ref=(low, low + up), above=False)
     v.dh(by - w + e, by + w - e, y - 4, fmt_mm(2 * (w - e)), ref=low + up, above=False)
     v.dv(182, low, low + up, fmt_mm(up), ref=(by + w, by + w - e), right=True)
+    v.cl(by, stop - 8, by, stop + 3)
     # C3
     low, led = c.zt - t.FP_BRAKE_SEAT_DROP, c.zt + t.FP_RAIL_BRAKE_LEDGE_H
     lo, hi = K.bounds(next(p.solid for p in P if p.key == "BR-sk-brake-seat"))
@@ -194,11 +201,17 @@ def f3():
     for m in (-1, 1):
         for d in (-1.65, 1.65):
             v.line([c.brake_x + m * t.FP_CLAMP_HOLE_DX / 2 + d] * 2, [led - t.FP_BRAKE_SEAT_T, led], zorder=8, **HID)
-    v.dh(c.pin, c.pin + t.FP_BRAKE_SEAT_LEG, y + 34, fmt_stock(t.FP_BRAKE_SEAT_LEG), ref=led)
+    v.dh(c.pin, c.pin + t.FP_BRAKE_SEAT_LEG, y + 43, fmt_stock(t.FP_BRAKE_SEAT_LEG), ref=led)
+    h0, h1 = sorted(c.brake_x + m * t.FP_CLAMP_HOLE_DX / 2 for m in (-1, 1))
+    v.dh(c.pin, h0, y + 34, fmt_mm(h0 - c.pin), ref=led)
+    v.dh(h0, h1, y + 34, fmt_mm(h1 - h0), ref=led)
     v.dv(194, low, led, fmt_mm(led - low), ref=c.pin)
     v2 = s.view(196, y - 44, 58, 28, k, lo[1] - 5, low - 3, look="left")
     v2.see(["BR-sk-brake-seat"], fasteners=False, mono=True)
-    v2.dh(lo[1], hi[1], y - 19, fmt_mm(hi[1] - lo[1]), ref=led)
+    v2.dv(192, low, low + up, fmt_mm(up), ref=(lo[1], lo[1] + e))
+    v2.dh(lo[1], hi[1], y - 11, fmt_mm(hi[1] - lo[1]), ref=led)
+    hy = next(q[1] for q, r in K.holes(s.by["BR-sk-brake-seat"].solid, 2))
+    v2.dh(lo[1], hy, y - 19, f"{fmt_mm(hy - lo[1])} (ledge M4)", ref=led)
     v2.dh(lo[1], lo[1] + e, y - 46, fmt_mm(e), ref=low + up, above=False)
     v2.dh(lo[1] + e, hi[1] - e, y - 46, fmt_mm(hi[1] - lo[1] - 2 * e), ref=low + up, above=False)
     s.text(196, y - 56, "1½ × 1½ × ⅛in 304 angle (8993K151), leg face\ntrimmed, ledge uncut; ledge tapped 2× M4 THRU\n"
@@ -207,15 +220,20 @@ def f3():
     # B: carriage plate
     b, k, y = D.Corner("BL"), 1, 214
     v = s.view(296, y, 100, 182, k, b.py - 50, b.ptop - t.CARRIAGE_PLATE_H - 6, look="left")
-    s.title(346, 402, "B — CARRIAGE PLATE  (¼in 6061-T6; datum = bottom-left, all dims to hole centers)")
+    s.title(346, 412, "B — CARRIAGE PLATE  (¼in 6061-T6; datum = bottom-left, all dims to hole centers)")
     v.see(["BL-sk-plate"], fasteners=False, mono=True)
     x0, x1, z0, z1 = b.py - t.CARRIAGE_PLATE_W / 2, b.py + t.CARRIAGE_PLATE_W / 2, b.ptop - t.CARRIAGE_PLATE_H, b.ptop
     ax, load, keep = (b.py - t.SKATE_ROLLER_SP / 2, b.py + t.SKATE_ROLLER_SP / 2), b.zc + t.SKATE_LOAD_Z, b.zc + t.SKATE_KEEPER_Z
     j1, gz = [b.spz + q for q in t.FP_J1_SCREW_Z], [b.zc + q for q in t.FP_GUIDE_SCREW_Z]
     for z in j1:
         v.circle(b.bc, z, 9, zorder=8, **HID)
-    v.dh(x0, ax[0], y + 184, fmt_mm(ax[0] - x0), ref=(z1, keep))
-    v.dh(*ax, y + 184, fmt_mm(ax[1] - ax[0]), ref=keep)
+    v.dh(x0, ax[0], y + 193, fmt_mm(ax[0] - x0), ref=(z1, keep))
+    v.dh(*ax, y + 193, fmt_mm(ax[1] - ax[0]), ref=keep)
+    seat = {q: sorted(j.at[1:] for j in J if j.name == f"{q} brake seat screw") for q in ("BL", "TR")}
+    (b0, bz), (b1, _) = seat["BL"]
+    v.dh(x0, b0, y + 184, fmt_mm(b0 - x0), ref=(z1, bz))
+    v.dh(b0, b1, y + 184, fmt_mm(b1 - b0), ref=bz)
+    v.dv(290, bz, z1, fmt_mm(z1 - bz), ref=(b0, x0))
     v.dh(x0, b.bc, y - 1, fmt_mm(b.bc - x0), ref=(z0, j1[0]), above=False)
     v.dh(x0, b.py, y - 9, f"{fmt_mm(b.py - x0)} (guide screws)", ref=(z0, gz[0]), above=False)
     v.dh(x0, x1, y - 17, fmt_mm(x1 - x0), ref=z0, above=False)
@@ -229,7 +247,7 @@ def f3():
     v.lead(ax[1] + 6, keep + 1, 432, 382, "4× Ø6.6, 90° csk Ø12.4 on the OUTER face\n(M6 flat-head → axle; 2 load + 2 keeper)")
     v.lead(b.py + 2.8, gz[1] - 1, 432, 316, f"2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)} thru on the plate center — guide bracket\n(M4×{t.FP_GUIDE_SCREW_L} flat-head → J1 spacer, Detail G)")
     v.lead(b.bc + 4.5, j1[1], 432, 258, "J1: 3× Ø9 in one column, 90° csk Ø18 on the RAIL-side\nface (M8×20 flat-head → J1 spacer, Sheet F4)")
-    v.lead(*[(j.at[1] + 1.7, j.at[2]) for j in J if j.name == "BL brake seat screw"][1], 432, 398, "2× M4 match-drilled for the rail-brake seat (BL, BR, TR)")
+    v.lead(*[(j.at[1] + 1.7, j.at[2]) for j in J if j.name == "BL brake seat screw"][1], 432, 398, f"2× M4 match-drilled for the rail-brake seat:\nBL + BR as shown; TR {fmt_mm(seat['TR'][0][0] - x0)} and {fmt_mm(seat['TR'][1][0] - x0)}\nfrom the same edge, same height; TL none", ha="right")
     # G: guide bracket
     k, y = 1.2, 94
     zlo, zhi, gx = c.zc + t.FP_GUIDE_Z_BOT, c.zc + t.FP_GUIDE_Z_TOP, c.cx + c.cin * t.FP_GUIDE_X
@@ -245,10 +263,11 @@ def f3():
     v.dv(388, z0, z0 + t.FP_GUIDE_ARM_T, fmt_mm(t.FP_GUIDE_ARM_T), ref=end, right=True)
     v.dv(388, z0 + t.FP_GUIDE_ARM_T, z1 - t.FP_GUIDE_ARM_T, fmt_mm(z1 - z0 - 2 * t.FP_GUIDE_ARM_T), ref=end, right=True)
     v.dv(372, c.zc + t.FP_GUIDE_SCREW_Z[0], c.zc + t.FP_GUIDE_SCREW_Z[1], fmt_mm(t.FP_GUIDE_SCREW_Z[1] - t.FP_GUIDE_SCREW_Z[0]), ref=c.pin + 8, right=True)
+    v.dv(372, z0, c.zc + t.FP_GUIDE_SCREW_Z[0], fmt_mm(c.zc + t.FP_GUIDE_SCREW_Z[0] - z0), ref=(end, c.pin + 8), right=True)
     s.text(406, y + 82, f"6061-T6 C bracket ×4, a {t.FP_GUIDE_ARM_W}mm slice of 2 × 2in bar;\narm ends R8 about the pin bore.\nPin bores Ø12.00 +0.02/+0.05 thru the arms; Ø12 h9 304\n"
            f"pins {fmt_mm(t.FP_GUIDE_PIN_L)} long, bonded in (Loctite 638), flush with\nthe arm's far face.\nGuides 6001-2RS (12 × 28 × 8, 440C), inner ring bonded on\n"
            f"the pin (Loctite 641) over a {t.FP_GUIDE_SHIM_T:g}mm 12 × 18 shim\n(98089A344; drill the ID to Ø12.2 if tight).\nSpine: 2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)}, 90° csk {fmt_dia(t.FP_GUIDE_SCREW_CSK)} on the channel face;\n"
-           f"M4×{t.FP_GUIDE_SCREW_L} flat-heads through the plate into the J1 spacer,\ntapped M4 {t.FP_GUIDE_SCREW_TAP}mm deep, bottoming tap (F4 View F).\n"
+           f"M4×{t.FP_GUIDE_SCREW_L} flat-heads through the plate into the J1 spacer,\ntapped M4 {t.FP_GUIDE_SCREW_TAP}mm deep, drilled {t.FP_GUIDE_SCREW_DRILL}mm (F4 View F).\n"
            f"Bottom guide {t.FP_GUIDE_BOT_GAP:g}mm over the bottom flange, top guide\n{t.FP_GUIDE_TOP_GAP:g}mm under the top flange (E5 A-A).", fs=6.2)
     s.notes(N.f3())
     return s
@@ -330,7 +349,7 @@ def f4():
     # F
     k, y, z0 = 1.4, 172, c.spz
     v = s.view(464, y, 44, 216, k, c.bc - 16, z0 - 3, look="left")
-    s.title(552, 408, f"F — J1 SPACER · 6061, {fmt_stock(t.FP_J1_SPACER_T)} thick ×4", ha="right")
+    s.title(552, 416, f"F — J1 SPACER · 6061, {fmt_stock(t.FP_J1_SPACER_T)} thick ×4", ha="right")
     v.see(["BL-sk-spacer"], fasteners=False)
     w = t.FP_J1_SPACER_W / 2
     v.cl(c.bc, z0 - 4, c.bc, z0 + t.FP_J1_SPACER_L + 4)
@@ -340,11 +359,14 @@ def f4():
     for z in m4:
         v.circle(c.py, z, t.FP_GUIDE_SCREW_D / 2, zorder=8, **HID | {"ec": GUIDE, "color": GUIDE})
     v.dv(462, z0, z0 + t.FP_J1_SPACER_L, fmt_mm(t.FP_J1_SPACER_L), ref=c.bc - w)
-    v.dh(c.bc - w, c.bc + w, y - 1, fmt_stock(2 * w), ref=z0, above=False)
+    v.dh(c.bc - w, c.bc, y - 1, fmt_mm(w), ref=z0, above=False)
+    v.dh(c.bc - w, c.bc + w, y - 9, fmt_stock(2 * w), ref=z0, above=False)
+    v.dh(c.bc - w, c.py, y + 218, f"{fmt_mm(c.py - c.bc + w)} (M4)", ref=(z0 + t.FP_J1_SPACER_L, m4[-1]))
     for px, run, note, name, color in ((510, m8, "", "M8 (J1)", "#404040"), (524, m6, " (ref)", "M6 (ref)", "#404040"), (538, m4, "", "M4 (G)", GUIDE)):
         for a, b in zip([z0, *run], run):
             v.dv(px, a, b, fmt_mm(b - a) + note, ref=(c.bc + w if a == z0 else c.bc, c.bc), right=True, fs=5.8)
         s.text(px, y - 2, name, fs=5.4, ha="center", color=color)
-    s.text(456, 404, f"3× M8 tapped {t.FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed);\n2× M4 tapped {t.FP_GUIDE_SCREW_TAP}mm deep from the BACK (guide bracket,\nF3 G); 3× M6 transfer-tapped from the bar face (solid)", fs=5.8)
+    s.text(424, 409, f"From the BACK (dashed): 3× M8 tapped {t.FP_J1_TAP_DEPTH}mm deep (J1); 2× M4 tapped {t.FP_GUIDE_SCREW_TAP}mm, drilled {t.FP_GUIDE_SCREW_DRILL}mm (guide bracket,\nF3 G). "
+           f"From the BAR face (solid): 3× M6 through the bar's holes, tapped {t.FP_ZBAR_TAP}mm, drilled\n{t.FP_ZBAR_DRILL}mm deep, no deeper (note 4). Top corners: each M6 3mm lower than drawn", fs=5.6)
     s.notes(N.f4())
     return s

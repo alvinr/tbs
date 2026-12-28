@@ -28,7 +28,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
-from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG
+from tbs_constants import FP_FAR_BOLT_TORQUE, FP_FAR_EXT_T, FP_FAR_THREAD_ENG, FP_ZBAR_TAP, FP_ZBAR_DRILL
 from tbs_constants import CONTAINER_FLAT_X, CONTAINER_CORR_PITCH
 from tbs_constants import FP_BR_RAIL_SEAT_T, FP_BR_BEAM_SEAT_T, FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
@@ -3074,14 +3074,14 @@ def sheet_f4():
     draw_dim_v(axF, wx_g, 0, gzs[0], fmt_mm(gzs[0]), fs=4.6, font=FONT, right=True)
     draw_dim_v(axF, wx_g, gzs[0], gzs[1], fmt_mm(gzs[1] - gzs[0]), fs=4.6, font=FONT, right=True)
     axF.text(sW + 48, -14, "M4 (G)", fontsize=4.6, color=C_GUIDE, ha="center", **FONT)
-    axF.text(0, sL + 5, f"3× M8 tapped {FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed); 2× M4 tapped {FP_GUIDE_SCREW_TAP}mm\ndeep from the BACK (guide bracket, F3 G); 3× M6 transfer-tapped from the bar face (solid)", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
+    axF.text(0, sL + 5, f"3× M8 tapped {FP_J1_TAP_DEPTH}mm deep from the BACK (J1, dashed); 2× M4 tapped {FP_GUIDE_SCREW_TAP}mm\ndeep from the BACK (guide bracket, F3 G); 3× M6 from the bar face (solid), tapped {FP_ZBAR_TAP}mm deep", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.88, 0.20]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
     draw_notes(ax_n, [
         "CROSS-SLIDE STACK — 1 per corner (8 bars total):",
         f"HOLES: Z bar 3× Ø6.6, 90° csk Ø12.4 on the FRONT (carriage) face — the heads sit flush where the Z carriage's pad slides; ±0.3mm. "
-        f"X bar plain. J1 spacer {len(FP_J1_SCREW_Z)}× M8 tapped from the back (plate side, Sheet F3) + 3× M6 tapped through the bar holes at assembly.",
+        f"X bar plain. J1 spacer {len(FP_J1_SCREW_Z)}× M8 tapped from the back (plate side, Sheet F3) + 3× M6 through the bar holes at assembly, tapped {FP_ZBAR_TAP}mm and drilled {FP_ZBAR_DRILL}mm deep: no deeper, the guide bracket's M4 holes come from the other side.",
         f"1. 304 SS flat bar {fmt_in(XSLIDE_BAR_T)} × {fmt_in(XSLIDE_BAR_W)} ({fmt_mm(XSLIDE_BAR_T)} × {fmt_mm(XSLIDE_BAR_W)}): 4× {XSLIDE_Z_BAR_LEN}mm Z (tilt) + 4× {XSLIDE_X_BAR_LEN}mm X "
         f"(swing). ≈{4 * (XSLIDE_Z_BAR_LEN + XSLIDE_X_BAR_LEN) / 1000:.2f}m cut → 2× 8 ft lengths (Metal Supermarkets $134.73/8ft).",
         f"2. MOUNT DEEP — the {fmt_stock(XSLIDE_BAR_W)} bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{_XBAR_SF[0]:.1f} deep at W/2 vs "

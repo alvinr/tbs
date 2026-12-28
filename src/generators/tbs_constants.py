@@ -435,7 +435,8 @@ FP_GUIDE_SPINE_T  = 6.35   # bracket spine thickness (X), on the carriage plate'
 FP_GUIDE_PIN_D    = FP_GUIDE_ID
 FP_GUIDE_PIN_L    = FP_GUIDE_ARM_T + FP_GUIDE_SHIM_T + FP_GUIDE_W   # 20.5 — Ø12 h9 304 pin (1272T43), bonded into the arm (Loctite 638), inner ring bonded on it (641) (mm)
 FP_GUIDE_SCREW_L  = 20     # 2× M4 flat-head, spine → through the plate → J1 spacer tapped M4 (mm)
-FP_GUIDE_SCREW_TAP = 8     # M4 tapped depth in the J1 spacer (mm): 1mm short of the M6 holes from its other side
+FP_GUIDE_SCREW_TAP = 8     # M4 tapped depth in the J1 spacer, from its back (mm)
+FP_GUIDE_SCREW_DRILL = 9.5 # its drill depth, with a bottoming tap (mm)
 FP_GUIDE_SCREW_D, FP_GUIDE_SCREW_CLR_D, FP_GUIDE_SCREW_TAP_D, FP_GUIDE_SCREW_CSK = 4, 4.5, 3.3, 8.4   # M4 screw · clearance hole · tap drill · countersink (mm)
 FP_GUIDE_SCREW_Z  = (-5.0, 6.0)   # spine screws, Z from the web centre: between the arms, 2.6mm between the countersinks (mm)
 FP_GUIDE_PLAY_SET = (0.1, 0.2)    # guide play set at assembly by match-drilling the lips with the guides in place (mm)
@@ -506,6 +507,11 @@ FP_J1_SCREW_L          = 20           # J1 M8 flat-head length incl. the head (m
 FP_J1_TAP_DEPTH        = 16           # J1 M8 tapped depth from the spacer's back face (mm)
 FP_J1_SCREW_ENGAGE     = FP_J1_SCREW_L - CARRIAGE_PLATE_T   # 13.65 thread in the spacer
 assert 1.5 * 8 <= FP_J1_SCREW_ENGAGE < FP_J1_TAP_DEPTH < FP_J1_SPACER_T, "J1 M8: ≥1.5d thread in 6061, blind in the spacer"
+FP_ZBAR_SCREW_L        = 12           # green bar → spacer: M6 flat-head length incl. the head (mm)
+FP_ZBAR_TAP            = 6.5          # its M6 thread in the spacer, from the bar's side (mm): the screw reaches 5.65
+FP_ZBAR_DRILL          = 8            # its drill depth, with a bottoming tap (mm)
+assert FP_ZBAR_SCREW_L - XSLIDE_BAR_T + 0.5 <= FP_ZBAR_TAP and FP_GUIDE_SCREW_L - FP_GUIDE_SPINE_T - CARRIAGE_PLATE_T + 0.5 <= FP_GUIDE_SCREW_TAP, "spacer taps: 0.5mm of thread past each screw's tip"
+assert FP_J1_SPACER_T - FP_ZBAR_DRILL - FP_GUIDE_SCREW_DRILL >= 1.5, "J1 spacer: metal between the floors of the M6 and M4 holes, which stand 3mm apart at the top corners"
 FP_ZBAR_YD             = 28           # green-bar centreline (= the J1 column) past the corner's backing-side Y `ty` (mm) — sets the whole Y stack of the cross-slides
 FP_J1_COL_X            = FP_ZBAR_YD - FP_SKATE_YC + CARRIAGE_PLATE_W / 2   # 43 — J1 column from the carriage plate's frame-side edge (mm)
 FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)

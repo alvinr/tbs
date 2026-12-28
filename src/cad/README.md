@@ -32,6 +32,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `fit_check.py` | every round part in a round hole: a pair that turns or slides has the gap its fit needs, and one with no gap has a reason not to move (about 1 min) |
 | `sweep.py` | the hinged panel's full swing against the container and everything left in it for transport |
 | `joint_check.py` | every bolt, screw and rivet on the solids: holds something, 1.5 diameters from an edge, long enough for its nut, not standing far out; a pointed screw with enough full thread in the wood, its tip 1mm or more inside it; 2mm of metal between a countersink and the next head or hole (about 40 s) |
+| `hole_check.py` | every hole of every part on the fab sheets: its center has a dimension, or a center line, across and up (film plane 1 min, all systems 3 min) |
 | `line_check.py` | every pipe, duct and cable: room for its real elbows and bends, tees on their ports, one-way valves in a straight, clips on a pipe, no more than 500mm between supports (about 20 s) |
 | `contact_rules.py`, `swing_rules.py` | which contacts are meant, and which parts move, stay or come out for the swing; the old checks in `src/models` read them from here |
 | `turn.py` | the drum's full turn in its housing: the least distance of every pair over all angles, with no angle step |

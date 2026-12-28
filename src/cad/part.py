@@ -106,6 +106,7 @@ class Joint:
     grip: float                   # that face → far face of the last part it passes through
     into: str = None              # tapped part, or the wall a rivet nut sits in
     tap: float = 0                # full-thread depth in `into`; 0 = tapped right through
+    lead: float = 2               # how much deeper than the full thread a blind hole is drilled
     nut: str = None               # rivet nut set in `into`
     washer: float = 0             # backup washer under a formed rivet tail, part of the grip
     moves: bool = True
@@ -210,7 +211,7 @@ def drill(j):
         out.append((j.into, pilot(j.spec, j.at, j.d, j.grip)))
     elif j.into:
         core = TAP_DRILL.get(c["d"], c["d"] * 0.8)
-        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 0.5), j.d, core / 2, (j.tap + 2 if j.tap else 40) + 0.5)))
+        out.append((j.into, K.rod(move(j.at, j.d, j.grip - 0.5), j.d, core / 2, (j.tap + j.lead if j.tap else 40) + 0.5)))
     return out
 
 

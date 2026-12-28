@@ -2413,7 +2413,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/3392T51_Medium Duty Chain.pdf"),
     Part("shelf-eye-bolt", "M8 galvanized steel eye bolt (McMaster 4843T13) — shelf front-corner chain anchor", "fasteners-hardware",
          "shelf", 2, "ea", 7.80, 7.80, "McMaster-Carr", part_no="4843T13", url="https://www.mcmaster.com/4843T13/", datasheet="eng-specs/4843T13_Galvanized Steel Eyebolt - for Lifting.pdf",
-         spec=f"The same M8 eye bolt as the chain's wall anchor (shelf-wall-eye-bolt), threaded down into an M8 pronged tee-nut (shelf-tnut-m8) at each front corner; its 32mm thread is cut to {SHELF_EYE_CUT_BOARD}mm, flush with the ply underside, and the cut end touched up with zinc paint. Rated 900 lb vertical (McMaster product page), taken at 30% for the ~45° stay pull (chem_shelf_load.py). $7.80 ea (checked 2026-12-19).",
+         spec=f"The same M8 eye bolt as the chain's wall anchor (shelf-wall-eye-bolt), threaded down into an M8 pronged tee-nut (shelf-tnut-m8) at each front corner; its 32mm thread is cut to {SHELF_EYE_CUT_BOARD}mm, flush with the ply underside, and the cut end touched up with zinc paint. Rated 900 lb vertical (McMaster product page), taken at 30% for the stay pull, 39° off its axis (chem_shelf_load.py). $7.80 ea (checked 2026-12-19).",
          note="2026-12-19: M8 4843T13 (was 1/4-20 3014T45; M6 shoulder eye bolt rejected)"),
     Part("shelf-tnut-m8", "M8 pronged tee-nut, zinc (shelf front-corner eye bolts)", "fasteners-hardware",
          "shelf", 1, "pack-10", 5.78, 5.78, "McMaster-Carr", part_no="98965A106", url="https://www.mcmaster.com/98965A106/", datasheet="eng-specs/98965A106_Zinc-Plated Steel Tee Nut Inserts for Wood.pdf",

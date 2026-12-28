@@ -264,7 +264,7 @@ def sheet4(parts, js):
     p.rect(0, -12.5, 400, 25, fc=D.AL)
     arc = [math.radians(q - 180 - 40) * D.CR for q in D.rim_degs(D.SHELL_RIVETS)[:6]]
     for q in arc:
-        p.circle(q, 0, 4, fill=True, fc=WELD, ec=WELD)
+        p.circle(q, 0, 4, fill=True, fc="white")
     p.dh(arc[1], arc[2], 226, r1(arc[2] - arc[1]), ref=0)
     p.dh(0, arc[0], 226, r1(arc[0]), ref=0)
     s.text(455, 208, f"developed rim at the cap's radius ({fmt_mm(D.CR)}), from the opening edge — rivet pitch (1:2.5)", ha="center", fs=6.2, color=C_DIM)

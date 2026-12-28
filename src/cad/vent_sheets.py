@@ -99,10 +99,10 @@ def sheet2():
     pins(a, "Bracket screw", "Louver box screw")
     for u in ((X(-t.END_WALL_T - t.FAN_A_BOX_D + t.FAN_A_BOX_T), yc + t.LOUVRE_STUD_PX / 2),):
         a.lead(*u, x + 100, y + 58, "6× 1/4in louver studs →\nØ7 holes in the face, nuts\n" + f"inside the box (stud ends\n{fmt_mm(t.FAN_A_BOX_D - t.LOUVRE_STUD_L)} short of the wall)", fs=6.2)
-    a.lead(X(2.5), yc + 90, x - 8, y + 40, f"Wall mounting BRACKET,\n{fmt_in(D.LEG_T)} plate: wraps around\nthe hole edge", ha="right", fs=6.2)
+    a.lead(X(2.5), yc + 90, x - 8, y + 24, f"Wall mounting BRACKET,\n{fmt_in(D.LEG_T)} plate: wraps around\nthe hole edge", ha="right", fs=6.2)
     a.lead(X(9), yc + D.CORNER, x - 8, y + 66, "4× #12 × 3/4in drilling\nscrews into the wall\n(NO through-bolt)", ha="right", fs=6.2)
     a.lead(X(-20), yc + D.BORE + 3, x + 100, y + 14, "lip through the wall hole,\n" + f"so the hole is cut {fmt_dia(round(t.FAN_DIAM + 2 * D.LEG_T))}", fs=6.2)
-    a.lead(X(D.U0 + 0.4), yc + 111, x - 8, y + 20, f"duct wall turned out {fmt_mm(t.DUCT_LIP_W)},\n8× M4×8 into the bracket's\nthreads (Sheet 3)", ha="right", fs=6.2)
+    a.lead(X(D.U0 + 0.4), yc + 111, x - 8, y + 48, f"duct wall turned out {fmt_mm(t.DUCT_LIP_W)},\n8× M4×8 into the bracket's\nthreads (Sheet 3)", ha="right", fs=6.2)
     a.lead(X(0) + 1, yc + 150, x + 100, y + 96, "inner flat of the\ncorrugation", fs=6.2)
     k, x, y = 2, 420, 78
     b = s.view(x, y, 88, 112, k, X(q.u2) - 10, yc + 76, "DETAIL B — DUCT MOUTH (2:1)", look="top")
@@ -130,7 +130,6 @@ def sheet2():
 def sheet3():
     parts, J = D.assembly("b")
     s = Sheet(3, "FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)", "SECTIONS 1:2 · ELEVATION 1:4 · DETAILS 1.5:1, 3:1", parts, J)
-    s.MONO = True
     q, z, yc = D.FAN_B, t.FAN_B_H, t.FAN_B_YD
     X, k = q.x, 1 / 2
     x, y = 100, 208
@@ -199,8 +198,8 @@ def sheet3():
     e.dh(yc - R, yc + R, y - 9.5, f"{fmt_mm(2 * R)}", ref=z - P, above=False)
     e.dv(x - 16, z - R, z + R, f"{fmt_mm(2 * R)}", ref=yc - P)
     e.dv(x - 5, z - P, z + P, f"{fmt_mm(2 * P)}", ref=yc - R)
-    e.lead(yc + R, z + P, x + 72, y + 62, "8× M4×8 (92005A218)", fs=6.2)
-    e.lead(yc + t.DUCT_LIP_NOTCH, z + D.CORNER - 4, x + 72, y + 50, f"lip cut away {fmt_mm(2 * t.DUCT_LIP_NOTCH)} at\nthe M8 bolts (Fan B)", fs=6.2)
+    e.lead(yc + R, z + P, x + 72, y + 48, "8× M4×8 (92005A218)", fs=6.2)
+    e.lead(yc + t.DUCT_LIP_NOTCH, z + D.CORNER - 4, x + 72, y + 64, f"lip cut away {fmt_mm(2 * t.DUCT_LIP_NOTCH)} at\nthe M8 bolts (Fan B)", fs=6.2)
     e.lead(yc + t.DUCT_LIP_HALF, z - R, x + 72, y + 12, f"lip {fmt_mm(2 * t.DUCT_LIP_HALF)} long a side,\ncorners cut away\n(Fan A's #12 screws)", fs=6.2)
     k, x, y = 3, 420, 62
     f = s.view(x, y, 60, 66, k, 13, yc + 97, "DUCT SCREW, SAME ON BOTH FANS (3:1)", look="top")
@@ -395,13 +394,13 @@ def sheet1():
     v.text(a.x(D.BOX_FACE) + 500, az, "HOT AIR\nOUT", color=HOT, bold=True, fs=7.5)
     air(v, (cx + 40, D.BZ1 + 20), (cx + 40, D.BZ1 + 110), (cx + 330, D.BZ1 + 60), lw=1.6)
     v.text(b.x(b.u3) + 100, bz + 170, "B", fs=10, bold=True, bg=True)
-    v.text(a.x(a.u3) - 80, az - 160, "A", fs=10, bold=True, bg=True)
+    v.text(a.x(D.U0 + 150), az - 190, "A", fs=10, bold=True, bg=True)
     spec = f"{t.FAN_FRAME_W}×{t.FAN_FRAME_H}×{fmt_mm(t.FAN_BODY_D)}"
     clear = t.FAN_B_MARGIN
     X = lambda q: x + (q - x0) * k
     v.lead(b.x(b.u3), bz + 60, X(1700), y + 30, f"FAN B — LOW POSITION, {fmt_mm(t.FAN_B_H)} AFF\nCct B  |  Orion OD172SAP-12HHB axial fan\n{spec} · 10A / 12 AWG (16 AWG swing flex) / {t.FAN_DRAW_W:g}W / {t.FAN_CFM} CFM\n{fmt_mm(clear)} clear of the cone at Yd {fmt_mm(t.FAN_B_YD)}")
     v.lead(a.x(a.u3) + 25, az - 78, X(4250), y + 104, f"FAN A — HIGH POSITION, {fmt_mm(t.FAN_A_H)} AFF\nCct A  |  Orion OD172SAP-12HHB axial fan\n{spec} · 10A / 12 AWG / {t.FAN_DRAW_W:g}W / {t.FAN_CFM} CFM")
-    v.lead(b.x(D.U0 + b.depth / 2), bz - 100, X(420), y - 10, "BAFFLE DUCT, louver outside (Sheet 3)")
+    v.lead(b.x(D.U0 + b.depth / 2), bz - 100, X(-60), y + 14, "BAFFLE DUCT, louver\noutside (Sheet 3)", ha="right")
     v.lead(a.x(D.U0 + 150), az + 100, X(4500), y + 168, "BAFFLE DUCT, louver box outside (Sheet 2)")
     v.lead(cx + 110, D.IN_Z - 60, X(2180), y + 132, f"Light-safe baffled intake\n({fmt_dia(t.EVAP_DUCT_D)}, HIGH — Z={fmt_mm(t.EVAP_DUCT_Z)}; Sheet 5)")
     v.lead(cx + r, 1000, X(2180), y + 112, "flex duct (up the exterior wall)", color="#4A5A66")

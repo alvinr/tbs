@@ -44,7 +44,7 @@ def sheet1():
     cone = [t.cone_left(q) for q in (0, 560)]
     v.line(cone, [0, 560], color="#CC4444", lw=1.1, ls="--", zorder=12)
     v.text(t.cone_left(330) + 22, 330, "OPTICAL CONE\nLEFT BOUNDARY", color="#CC4444", fs=6.4, ha="left", bg=True)
-    v.text(1480, 160, f"CHEM SHELF\n{fmt_num(t.SHELF_W)}×{fmt_mm(t.SHELF_DEPTH)}\n(deployed)", bold=True, color="#5a4a18", fs=7.5)
+    v.text(1530, 160, f"CHEM SHELF\n{fmt_num(t.SHELF_W)}×{fmt_mm(t.SHELF_DEPTH)}\n(deployed)", bold=True, color="#5a4a18", fs=7.5)
     v.text(2330, 468, f"WIDENED NEAR WALKWAY ({fmt_mm(w)})", color=C_DIM, bg=True)
     v.text(1904, 150, "BATTERY\nBANK", fs=6.4, bg=True)
     v.lead(920, -28, 66, 150, "PINHOLE WALL (Yd=0)", ha="right")

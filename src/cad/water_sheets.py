@@ -156,7 +156,7 @@ def pickup():
     v.lead(300, 130, R, y + 128, "WALKWAY GRATING, hung from the wall", color="#6D4C41")
     v.lead(t.TRUNK_WALL_YD + 6, t.SPRAY_BAR_FEED_Z + 6, x - 58, y + 82, "Blue supply trunk\n(1/2in PVC)", color=BLUE)
     v.lead(118, 30, R, y + 106, "1/2in SLIP COUPLING", color=GRAY)
-    v.lead(126, 7, R, y + 78, f"STRAINER, Lifegard R441008, face down,\n{t.PICKUP_STRAINER_GAP:g}mm off the well's bottom; measure it at receipt", color=GRAY)
+    v.lead(126, 7, R, y + 78, f"STRAINER, Lifegard R441008,\nface down, {t.PICKUP_STRAINER_GAP:g}mm off the well's\nbottom; measure it at receipt", color=GRAY)
     v.lead(330, T.floor(T.WX, 330) + FLOOD, R, y + 56, f"WATER, {FLOOD}mm on the floor", color=WATER)
     v.lead(260, T.floor(T.WX, 260), R, y + 42, f"FLOOR falls 1:{SLOPE}. Its edge dips to Z{e:.1f}\nbeside the well (Z{t.PROC_TRAY_SUMP_Z:g} at the tray's ends)", color=FLOOR)
     v.lead(370, 8, R, y + 22, f"HDPE STRIP, {fmt_mm(t.PROC_TRAY_SHIM_W)} wide, tapered", color=GRAY)
@@ -187,7 +187,7 @@ def pickup():
     c.dv(x - 6, 0, t.PROC_TRAY_PICKUP_YD, fmt_mm(t.PROC_TRAY_PICKUP_YD), ref=T.WX)
     c.lead(T.WX + 24, t.PROC_TRAY_PICKUP_YD - 10, x + 44, y + 44, "PICKUP in the well", color=GRAY, lbl_bg=True)
     c.lead(2800, 56, x + 96, y + 32, "SUCTION in the wall lane, outside the tray's rim", color=SUCTION, lbl_bg=True)
-    c.lead(t.PWP_FILTER_X1 + 30, 150, x + 206, y + 52, "P-04", color=SKID, lbl_bg=True)
+    c.lead(t.PWP_FILTER_X1 + 30, 150, x + 206, y + 52, "P-04", color=SKID)
     s.text(x + 125, y - 4, "PINHOLE WALL (Yd=0)", ha="center", bold=True)
     s.notes(["PICKUP", f"1. The well's bottom sits on the container floor (Z0), {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter. The pickup lifts out for cleaning, without tools. A tapered strip under the gutter sets the gutter's fall.",
              "2. P-04 is a Shurflo 2088, 12V DC, self-priming, on the filter board."],

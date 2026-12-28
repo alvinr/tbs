@@ -21,6 +21,7 @@ import water_parts as WP
 import waterpanel_def as W
 from ibc_sheets_a import BASE, BROWN, BX, FX, GREY, SQ, TOP, YF, YN, Z1, Z2, Z3, Z4
 from part import PLY, Part
+from shop_views import chain, face, mm, small
 from tbs_constants import C_CL, C_DIM, C_OUT
 from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num
 
@@ -37,7 +38,7 @@ BLUE, RECYCLE, WASTE = t.C_PIPE_FRESH, t.C_PIPE_RECYCLE, t.C_PIPE_WASTE
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE, DOC = 6, "IBC STACKING & SECURING", "TBS-001"
+    SHEETS, TITLE, DOC = 7, "IBC STACKING & SECURING", "TBS-001"
 
 
 def pale(parts, f):
@@ -465,4 +466,56 @@ def sheet6():
     s.title(410, 180, "ORDER OF WORK, EACH DRAW PORT")
     s.table(296, 172, (0, 8), ("", ""), N.DIP_ORDER, w=232)
     s.notes(N.DIP)
+    return s
+
+
+def sheet7():
+    P, J = parts()
+    s = Sheet(7, "X-PORT RECESS BOX — SHOP SHEET", "1:2.5", P, J)
+    s.MONO = True
+    k, y, th, f, name = 1 / 2.5, 104, t.XPORT_BOX_T, t.XPORT_BOX_FLANGE, "X-port box "
+    y0, y1, z0, z1 = A.XPORT_BOX_Y0 - th, A.XPORT_BOX_Y1 + th, t.XPORT_BOX_Z0 - th, t.XPORT_BOX_Z1 + th
+    top, back, skin = y + (z1 - z0 + 2 * f) * k, A.XPORT_BACK_X, t.C_LEN + t.END_WALL_T
+    G = f"11 ga ({t.XPORT_BOX_T / 25.4:.4f}in) A36 sheet"
+    v = small(s, 76, y + f * k, k, name + "back plate", "left", "BACK PLATE — 1 OFF", "from outside · " + G)
+    v.lead(A.COL_R + t.XPORT_BULK_HOLE_D / 2 * 0.94, t.EXT_DRAIN_4_H + 13, 148, 262, f"3× {fmt_dia(t.XPORT_BULK_HOLE_D)} (3in)\nTHROUGH", fs=6)
+    x, mid = 212, 212 + (y1 - y0 + 2 * f) * k / 2
+    v = face(s, x, y, k, name + "flange", "left", None, under=14, side=14)
+    s.title(mid, top + 8, "WELD FLANGE — 4 STRIPS", fs=7.6)
+    s.text(mid, top + 4, "from outside · " + G, fs=5.8, ha="center", va="bottom")
+    for q in (y0, y1):
+        for a, b in ((z0 - f, z0), (z1, z1 + f)):
+            v.line([q, q], [a, b], lw=0.9)
+    chain(v, [y0 - f, y0, y1, y1 + f], y - 6, z0 - f, above=False)
+    chain(v, [z0 - f, z0, z1, z1 + f], x - 6, y0 - f, up=True)
+    x = 344
+    v = s.view(x, y - 2, (skin + th - back + th + 20) * k, top - y + 4, k, back - th - 10, z0 - f - 5, None, look="far")
+    v.cut(A.COL_R, only=["X-port box"], fasteners=False)
+    for x0, z, q in ((back, z0 + th, 1), (back, z1 - th, -1), (skin, z0, -1), (skin, z1, 1)):
+        e = 4 if x0 == back else -4
+        v.poly([(x0, z), (x0 + e, z), (x0, z + 4 * q)], fc=S.WELD, lw=0.5, zorder=9)
+    v.dh(back - th, skin + th, y - 14, mm(skin + 2 * th - back), ref=(z0, z0 - f), above=False, fs=5.4)
+    v.dh(back, skin, y - 6, mm(skin - back), ref=(z0, z0 - f), above=False, fs=5.4)
+    s.title(x + 27, top + 8, "THE BOX WELDED UP", fs=7.6)
+    s.text(x + 27, top + 4, "section through the holes", fs=5.8, ha="center", va="bottom")
+    v.lead(back - 1, (t.EXT_FILL_1_H + t.EXT_DRAIN_4_H) / 2, x + 60, 296, "back plate", fs=6)
+    v.lead(back + 60, z1 - 1.5, x + 60, 326, "top wall", fs=6)
+    v.lead(skin + 1.5, z0 - 12, x + 60, 116, "flange strip", fs=6)
+    x, w = 436, (skin - back) * k
+    face(s, x, y + (f + th) * k, k, name + "wall (near)", "far", None, under=6, side=5)
+    s.title(x + w / 2, top - (f + th) * k + 8, "SIDE WALL — 2 OFF", fs=7.6)
+    s.text(x + w / 2, top - (f + th) * k + 4, G, fs=5.8, ha="center", va="bottom")
+    x, y = 505, 230
+    v = s.view(x, y, w, (y1 - y0) * k, k, back, y0, None, look="top")
+    v.rect(back, y0, skin - back, y1 - y0, lw=1.0)
+    v.dh(back, skin, y - 6, mm(skin - back), ref=y0, above=False)
+    v.dv(x - 5, y0, y1, mm(y1 - y0), ref=back)
+    s.title(x + w / 2 - 2, y + (y1 - y0) * k + 8, "TOP AND BOTTOM\nWALL — 2 OFF", fs=7.6)
+    s.text(x + w / 2 - 2, y + (y1 - y0) * k + 4, G, fs=5.8, ha="center", va="bottom")
+    s.notes(["NOTES", "1. Hole positions are to the hole's center. The holes take the Banjo TF200 bulkhead fittings: 3in is from suppliers' listings, the maker's drawing gives none. Check it on the fitting before you cut.",
+             "2. The row of holes stands off the plate's middle line, as dimensioned: keep the plate the right way round, seen from outside.",
+             "3. All pieces, the flange strips too, come out of one 24 × 24in sheet."],
+            ["WELDING",
+             "4. The side walls stand between the top and the bottom wall. Weld the walls to the back plate and to each other, watertight. The back plate stays flat round the holes: the gaskets sit there.",
+             f"5. The flange strips lap the end wall's skin {fmt_mm(f)} all round. Weld them to the walls, then to the skin all round; paint to match (Sheet 3)."])
     return s

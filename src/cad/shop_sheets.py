@@ -15,7 +15,7 @@ lighttrap-sheet2
 hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9
 walkway-sheet9 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
 spray-bar-sheet10 spray-bar-sheet12 spray-bar-sheet13
-ibc-frame-sheet6 ibc-frame-sheet9 ibc-plate-schedule-sheet1
+ibc-frame-sheet6 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-stacking-sheet7
 electrical-sheet13 electrical-sheet14
 ventilation-sheet4 ventilation-sheet6 ventilation-sheet7
 """.split()

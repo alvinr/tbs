@@ -9,4 +9,4 @@ import ibc_sheets_s as T
 GENERATOR = ["generate_ibc_frame_drawing.py", "generate_ibc_plate_schedule.py", "generate_ibc_stacking_diagram.py"]
 SHEETS = {f"ibc-frame-sheet{n}.png": getattr(m, f"sheet{n}") for m, ns in ((A, (1, 2, 3, 4, 5)), (B, (6, 8, 9))) for n in ns}
 SHEETS |= {f"ibc-plate-schedule-sheet{n}.png": getattr(P, f"sheet{n}") for n in (1, 2, 3)}
-SHEETS |= {f"ibc-stacking-sheet{n}.png": getattr(T, f"sheet{n}") for n in (1, 2, 3, 4, 5, 6)}
+SHEETS |= {f"ibc-stacking-sheet{n}.png": getattr(T, f"sheet{n}") for n in (1, 2, 3, 4, 5, 6, 7)}

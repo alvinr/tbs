@@ -119,7 +119,7 @@ def ports():
     P, th, f, xb = [], t.XPORT_BOX_T, t.XPORT_BOX_FLANGE, cp.XPORT_BACK_X
     y0, y1, z0, z1, xo = cp.XPORT_BOX_Y0, cp.XPORT_BOX_Y1, t.XPORT_BOX_Z0, t.XPORT_BOX_Z1, t.C_LEN + cp.END_WALL_T
     lines = (("X3 Brown drain", t.EXT_DRAIN_3_H), ("X4 Waste drain", t.EXT_DRAIN_4_H), ("X1 fill", t.EXT_FILL_1_H))
-    wide, tall, deep, r = y1 - y0 + 2 * th, z1 - z0 + 2 * th, xo - xb, t.XPORT_BULK_FLANGE_D / 2 - 11
+    wide, tall, deep, r = y1 - y0 + 2 * th, z1 - z0 + 2 * th, xo - xb, t.XPORT_BULK_HOLE_D / 2
     for name, body in (("back plate", K.cut(K.box(xb - th, y0 - th, z0 - th, th, wide, tall), *(K.rod((xb - th - 1, cp.COL_R, z), E, r, th + 2) for _, z in lines))),
                        ("wall (bottom)", K.box(xb, y0 - th, z0 - th, deep, wide, th)), ("wall (top)", K.box(xb, y0 - th, z1, deep, wide, th)),
                        ("wall (near)", K.box(xb, y0 - th, z0, deep, th, z1 - z0)), ("wall (far)", K.box(xb, y1, z0, deep, th, z1 - z0)),

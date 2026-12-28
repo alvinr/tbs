@@ -164,6 +164,7 @@ Each has a before/after picture; the path is under *Details*.
 | 129 | The end panels of the tray climb 2.5mm onto the lap, so 2.35mm of water stays behind each join after every wash | The joins as weirs: the end panels' gutter 3mm higher and the middle panel's floor 3mm lower. The beam and the pickup stay where they are |  |
 | 130 | The spray jets: the jet on the parts list is not the jet drawn. Turned down it leaves 35mm dry between jets, and 40 of them get about 2.5 PSI where the maker asks for 15 | Same 40 places, another jet: the half-circle black Mini-Jet, DripWorks MSBL180. Wet all along the bar, about 9 PSI |  |
 | 131 | Right walkway, inner beam, both ends: the screw that locks the beam to its wall cleat and the screw of a grating clip stand 3mm apart, so their holes cut into each other | Move the lock screw from 27mm to 45mm from the wall | "approved" (2026-12-27). Built |
+| 132 | The left walkway's floor plate has no steel under it on the nominal sizes, so its screws hold nothing. The legs' foot plates are also too weak | Screw the same plate into the floor ply, 48 screws, all from above. Add a rib to each foot |  |
 
 ### Adopting build123d
 
@@ -512,9 +513,9 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 36. Floor sub-plate screws: recount after measuring the floor
 
-- **Problem:** On a 305mm grid the IBC plate crosses two cross-members, giving 4 to 6 screws; the parts list says about 12. The walkway plate misses the first cross-member by 2.5mm and catches only the door sill; its report says about 20.
+- **Problem:** On a 305mm grid the IBC plate crosses two cross-members, giving 4 to 6 screws; the parts list says about 12. The walkway plate crosses no steel at all: the door sill ends where the plate starts (X0), and the first cross-member starts 2.5mm past its other edge. Its report says about 20 screws. See question 132.
 - **Choices:** (a) recount after the survey; (b) keep the counts as spares; (c) widen the walkway plate.
-- **Recommendation:** (a), and (c) if the real grid is no better.
+- **Recommendation:** (a), and (c) if the real grid is no better. For the walkway plate, question 132 replaces this.
 - **Now:** agreed, waiting for the container. Drawn on the nominal grid.
 - **Measuring:** on nominal sizes until [checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), so nothing waits for it.
 
@@ -2428,6 +2429,37 @@ These are the numbers for today's routes. The new routes will need fewer elbows 
 - **Changes if yes:** walkway Sheet 11, the 3D, the walkway report.
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/131-beam-lock-screw.png`
 - **Answer (2026-12-27): "approved". Built:** the 3D, walkway Sheet 11, the walkway report. A grating bar that meets the screw's head is notched over it.
+
+### 132. The left walkway's floor plate
+
+- **Your question:** yes, the anchors go into the plywood. They should have gone on into steel, and there is none: the plate covers X0 to X280, the door sill ends at X0 and the first cross-member starts at X282.5. The strength table counts on steel that isn't there.
+- **What it must hold:** 300 lb on the end of a long arm lifts the door side of the plate with 3.6 kN per leg. On the road the hinged panel's pivot post adds 2.6 kN sideways and 0.48 kN·m.
+- **Getting underneath:** not on level ground. The members stand 27mm above it.
+
+| | (a) Run the plate on to X330 | (b) Bolt through to plates underneath | (c) Steel under the ply, sill to member | **(d) Screw the plate into the ply** |
+|---|---|---|---|---|
+| Hold-down per leg | screws only 25mm from the tipping edge: 29 kN | 1.7 kN on each outer bolt, 1.3 on each inner | same bolts, into steel | **3.6 kN over 8 screws, 0.45 kN each** |
+| Result | fails | holds | holds | **holds, 5 times over** |
+| Members elsewhere | fails either way | a member may stand where a plate goes | cut again to suit | **no effect** |
+| Fitted from | above, tray out | below, box lifted or blocked up | below, box lifted or blocked up | **above** |
+| Under the tray | plate and screw heads need 14mm; there is 11.5mm at the gutter, 18 to 29mm elsewhere | nothing | nothing | **nothing** |
+| Cost (my estimates) | +$40 to $80 | +$30 to $60 | +$60 to $120 | **about $0: new screws replace the 20 listed** |
+
+- **(a) only works** if the plate reaches a second member, 355mm under the tray, and then only at that spacing.
+- **Recommended, (d):** same plate, same place. 48 hex-head #14 × 1¼in sheet-metal screws in drilled holes: a row of 40 at X55, just inside the apron, and 8 along the tray edge. They stop 4mm short of the ply's underside, so a member below never matters.
+- **Why ply is enough:** the American plywood association pulled #14 screws out of plywood at 525 lb (2.3 kN) with ¾in of thread, and advises using a fifth of that
+  ([APA E830](https://files.engineering.com/files/3225d882-23a3-409b-a309-bd00274857cf/E830.pdf), Table 3, opened). Ours carry 0.45 kN with 0.9in in the ply. On the road the pivot end needs 0.27 kN per screw.
+- **The screws listed today won't do for this:** they are self-drillers, whose tip bores the ply out for a steel thread.
+- **What it leans on:** the floor sheet itself, which must run on in one piece past the first member. It bends at about 16 MPa under that load. I found no published strength for container floor ply. New lines for checkpoint 2: the sheet's joints, its condition at the doors, and a pull test on one screw.
+- **If the floor is rotten or jointed there:** (c), while the box is still on the crane or blocks.
+
+**Also found: the foot plates are too weak.** With 300 lb on a long arm the 5/16in foot bends up between its bolts and the post at 666 MPa, and the steel yields at 250. The short legs reach 336. The strength table never checked it. This holds for every option above.
+- **Fix:** a 5/16in rib, 110 × 60mm, welded between post and foot, down the middle of the bolts. The foot becomes 80mm wide, was 70, and the bolts stand 44mm apart, was 36, to make room. Stress drops to 53 MPa.
+- **Changes if yes:** constants, 3D, Walkway Sheets 4, 6, 9 and the support details, the floor map, report §5.2 and §9, parts and costs, checkpoint 2, construction step 1.8, Hinged Panel report §5.5 (the plate its post stands on).
+- **Not known:** the real sill and members; a part number for the screw.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/132-floor-plate-options.png`
+- **OK to screw the plate into the ply, (d)?**
+- **OK to add the rib to the five feet?**
 
 ## Errors found in today's drawings and models
 

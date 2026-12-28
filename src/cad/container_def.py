@@ -136,7 +136,8 @@ def doors(add, stand="closed"):
 
 def anchors():
     """The self-drilling screws of the IBC sub-plate on the sample cross-members it crosses, two in each. The walkway plate crosses
-    none but the door sill on the nominal grid. The stations are set on the container that is bought."""
+    no steel on the nominal grid: the door sill ends at X0, where it starts, and the first member starts 2.5mm past its other edge.
+    The stations are set on the container that is bought."""
     top, grip = t.FLOOR_PLATE_T, t.FLOOR_PLATE_T + PLY
     mid = (ibc_def.YN + ibc_def.YF) / 2
     return [Joint("Sub-plate screw (FA1)", "90822A536", "ibcf-floor-tek", (x, mid + q, top), (0, 0, -1), ["sub", "ply"], grip, f"member-{MEMBERS.index(x)}", hole=7, wall=MEMBER_T)

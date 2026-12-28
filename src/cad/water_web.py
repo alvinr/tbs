@@ -22,7 +22,10 @@ from webmodel import Model, pick
 
 FAINT = (0.65, 0.18)                                          # what is not water: this far toward gray, and this see-through
 THIN = r"MC4|PV feed|PV[+-] |Solar busbar|Lug: solar|E-stop (trip|parallel)"              # the solar wiring and the stop's thin leads, which the water model leaves out
-PLY = {"Plywood": r".*(\(\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board)"}         # a tag of its own: the Plumbing scene shows the lines without the boards
+# a tag of its own, with the screws and brackets that hold only boards: the Plumbing scene shows the lines without them
+PLY = {"Plywood": r".*(\(\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board)"
+                  r"|(RP1|RP3|SP1|SP2|Spine cleat|Clip block|Skid block) screw|Wall-standoff .*(block (CD weld stud|flange nut)|ledge screw)"
+                  r"|Support L-bracket|Rear-panel bracket|Weld W7"}
 TAGS = ["Backing", "Backing Solid", "Context", "Corridor Drains", "Corridor Equipment", "Corridor Frame", "Corridor Panel", "Corridor Plumbing", "Film Plane", "IBC", "IBC Frame", "IBC Outlet Adapters",
         "IBC Top Caps", "Kit", "Labels", "Labels Context", "Pinhole", "Pinhole Equipment", "Power", "Processing Tray", "Ribbon Supports", "Scale", "Spray Bar", "Supply", "Walkway", "Walkway Perimeter", "Plywood"]
 
@@ -62,7 +65,7 @@ def model():
     m.add("Other pinhole-wall equipment", "Pinhole Equipment", pack)
     m.add("Other pinhole-wall equipment", "Pinhole Equipment", [p for p in board if p not in pack], bolts, EL.D.RHO, faint=FAINT, also=PLY)
     m.add("Corridor frame (deep box)", "Corridor Frame", *frame, I.RHO, faint=FAINT)
-    m.add("Corridor rear-panel brackets", "Corridor Panel", *brackets, I.RHO)
+    m.add("Corridor rear-panel brackets", "Corridor Panel", *brackets, I.RHO, also=PLY)
     ours = [p for p in runs if re.match(ours, p.name)] + clips
     trunk = [p for p in ours if p.name.startswith("Cable")]
     m.add("Circuit-C power + cabling (both panels)", "Power", [p for p in ours if p not in trunk])

@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- - **Water 3D model, Plumbing scene:** the screws, studs, brackets and welds that hold only plywood now disappear with it. Build checkpoint 3 has a new line: measure the X-port bulkhead fittings before cutting their holes.
 - - **Light trap Sheet 14, a shop sheet:** the drum-lock receiver block, handle stile with a hole table, stile end plugs and the upper bearing's end-retainer plate.
 - - **IBC stacking Sheet 7, a shop sheet:** the X-port recess box: back plate with its three 3in holes, walls, the four flange strips and the welded box in section.
 - - **Chemistry shelf, front lip screws (decision 141):** the outer two moved from 25mm to 55mm in from the lip's ends, 20mm beside the corner eye bolts. Shelf Sheet 4 cuts each kind of fastener on its own, so nothing looks as if it touches.

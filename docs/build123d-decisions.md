@@ -156,8 +156,9 @@ Each has a before/after picture; the path is under *Details*.
 | 123 | In nine places the last elbow stands 6 to 17mm into the port, valve or cap it leads to | **To be redone with every connector drawn.** Was: Elbows with a thread on one side, screwed straight into the port: seven with a male thread, two with a female one | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 124 | Real elbow hubs also touch the right walkway's grating, one valve and three pipe clips, by 3 to 13mm | **To be redone with every connector drawn.** Was: Lower four pipe ends 3.5mm, one loop 7mm, and move the clips 4 to 20mm along their pipes | The 2d schematic don't include all the pipe connectors, so I can't approve, the proposal look no more builable |
 | 125 | On all four totes the dip tube can't be fitted as drawn: a Ø21.3mm pipe through a ½in threaded hole of about Ø18.4mm. Nothing else is shown holding it | Tap the bushing's hole from below as well, and screw the dip tube up into it with a ½in adapter | approved for the bottom totes, why can't the top topes be the same? "125, why can't the top totes be the same? approved for the pipes inside the tote, bottom and top approved if they both run under the ibc frame" (2026-12-27) |
-| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart | |
-| 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob | |
+| 126 | Film plane: the two countersunk screws of each guide bracket (Sheet F3, Detail G) and of each rack-back stop are so close that their heads overlap by 1.4mm | Guide bracket: two M4, 11mm apart. Stop: pack the block out to the steel plate at the wall, so its screws no longer take the push; two M3, 8.4mm apart, in a block 2mm taller. Left stub: its two M6 1mm further apart |yes to all three: "1-4 yes" (2026-12-27) |
+| 127 | Film plane: the side plate of the two left seats (Sheet F9, Detail D) hangs 1.4mm over the seat's edge, so the weld asked for along its bottom has nothing to sit on | Make the seat 8mm wider on that side, and weld in two lengths with a gap under the thumb screw's knob |yes: "1-4 yes" (2026-12-27) |
+| 128 | Pipe lines with every connector drawn: of 25 lines only 2 can be made as drawn, and no listed part joins a hose to a pump | Approve one sample line first, P-03 to the X4 port: a swivel elbow and a hose at the pump, then one straight pipe. The other lines follow the same way | |
 
 ### Adopting build123d
 
@@ -2269,6 +2270,78 @@ I measured all 659 round fits in the container, and compared the flat slides' ga
 - **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/127-seat-side-plate.png`
 - **Now:** nothing changed.
 - **OK to make the two left seats 8mm wider (A)?**
+
+### 128. The pipe lines with every connector drawn
+
+- **Problem:** the drawings and the 3D leave out most connectors. With each one at its real size, 23 of the 25 lines have a leg that is too short, 40 legs in all.
+- **Real or drawing?** Real. The lines can't be put together as drawn.
+- **The hose and the pumps:** no part on the list joins them.
+    - The pump's port has a male thread (Shurflo's sheet, on file: `Shurflow-2088-554-144.pdf`). The listed adapter (`pvc-adapter-half`) is male too.
+    - The listed pump barb (`pump-flex-barb`) has a barb on both ends and no thread. Rain Bird makes it for drip tubing.
+    - The tote barbs (`ibc-flex-barb-m`, `ibc-flex-barb-f`) are Ø16.5mm, "for 1/2 pipe size" on their drawings. The hose (`braided-hose`) has a 12.7mm bore, so it would have to stretch by 30%.
+- **The hose jumpers:** drawn 24mm long at the pumps and 90mm at the totes. The connectors alone take 175mm, before any free hose. 9 of the 18 don't fit their leg.
+
+**Sample line: P-03 to the X4 port**
+
+- **Recommended:** pump, swivel elbow pointing down, about 360mm of hose, barb, then one straight pipe of 515mm to the port. Four elbows and three short pipes go.
+- **Why:** the hose replaces the three legs that are too short. The pump comes off by hand, and nothing is glued near it.
+- **What else changes:** a notch in the pump's board (26mm high, 34mm in from its edge), the spine board 8mm shorter, and the last clip moved 30mm toward the pump. The spine board and the clip need this in any case: the 2in bushing at X4 was never drawn, and it meets both.
+- **Two parts are not on the list yet:**
+    - the pump maker's own swivel elbow, [Shurflo 244-3926](https://www.pentair.com/en-us/commercial-filtration/products/replacement-parts-and-accessories/elbow-fittings.html), ½in female thread to ½in barb (page opened: it lists the part, without sizes)
+    - a barb for ½in hose, [Banjo HB050](https://www.zoro.com/banjo-12-barbed-x-mnpt-adapter-hb050/i/G1234572/) (address and its 2⅝in length from a search; page not opened)
+- **Checked:** the proposed line in 3D against the whole container. Apart from the changes above it touches nothing.
+- **Not proven:** the elbow's sizes, how the barb divides into barb, hex and thread, and the hose's least bend. I took 76mm; the hose's sheet gives none. The elbow's nut may be Ø32mm at most, because of the blue pipe beside it. The elbow should be measured before this is built.
+- **Picture:** `/Users/alvinrichards/Downloads/tbs-build123d-review/proposals/128-p03-sample.png`
+
+**All the lines**
+
+"Needs / has" is in mm, corner to corner, with every connector pushed or screwed fully home and no pipe showing between them. Legs count from the first name. Joints shared by two lines, and the pairs of 45° elbows already drawn at their real size, are not counted as faults. The TAP-01 line and the spray riser are not in the table yet.
+
+| Line | Connectors | Legs too short, needs / has | Fits? |
+|---|---|---|---|
+| X1 fill → IBC-1 top cap | 9 elbows, 2 at 45°, 1 tee, 1 valve, 1 check valve, 1 2in bushing, 1 hose jumper, 8 male adapters | leg 6: 64 / 34; leg 12: 58 / 45 | **no** |
+| Fill tee → IBC-2 top cap | 3 elbows, 1 tee, 1 valve, 1 hose jumper, 5 male adapters | leg 4: 58 / 45 | **no** |
+| IBC-1 dip tube → draw tee | 4 elbows, 1 tee, 1 valve, 1 hose jumper, 5 male adapters | leg 1: 58 / 45 | **no** |
+| IBC-2 dip tube → draw tee | 4 elbows, 1 tee, 1 valve, 1 hose jumper, 5 male adapters | leg 1: 58 / 45 | **no** |
+| Draw tee → P-01 suction | 6 elbows, 1 tee, 1 valve, 1 hose jumper, 4 male adapters, 1 female adapter | leg 1: 57 / 38; leg 2: 279 / 109 | **no** |
+| P-01 → ACC-01 (in) | 2 elbows, 1 hose jumper, 2 male adapters, 2 female adapters | leg 1: 57 / 51; leg 3: 57 / 21 | **no** |
+| Blue supply trunk → spray bar / TAP-01 (off-panel) | 4 elbows, 1 female adapter | leg 1: 57 / 20 | **no** |
+| IBC-3 dip tube → BV-14 → P-02/P-05 tee | 7 elbows, 2 at 45°, 1 tee, 1 valve, 1 hose jumper, 5 male adapters | leg 1: 58 / 26 | **no** |
+| IBC-3 tee → P-02 suction | 6 elbows, 1 tee, 1 valve, 1 hose jumper, 4 male adapters, 1 female adapter | leg 1: 57 / 38; leg 5: 182 / 140; leg 2: 279 / 168 | **no** |
+| Brown tap → P-05 inlet | 7 elbows, 1 valve, 1 hose jumper, 4 male adapters, 1 female adapter | leg 1: 57 / 38; leg 8: 51 / 35; leg 2: 279 / 233 | **no** |
+| P-05 → X3 end-wall port | 1 elbow, 2 at 45°, 1 2in bushing, 1 hose jumper, 3 male adapters, 1 female adapter | leg 1: 57 / 39 | **no** |
+| Waste merge → IBC-4 top cap | 5 elbows, 1 tee, 1 hose jumper, 3 male adapters | leg 6: 58 / 26; leg 3: 279 / 150 | **no** |
+| IBC-4 dip tube → BV-15 → P-03 | 10 elbows, 2 valves, 2 hose jumpers, 9 male adapters, 1 female adapter | leg 1: 57 / 38; leg 11: 58 / 26; leg 2: 279 / 233 | **no** |
+| P-03 → X4 end-wall port | 4 elbows, 1 2in bushing, 1 hose jumper, 3 male adapters, 1 female adapter | leg 1: 57 / 39; leg 3: 64 / 42; leg 2: 279 / 106 | **no** |
+| Tray sump → P-04 suction | 5 elbows, 1 coupling, 1 hose jumper, 2 male adapters, 1 female adapter | leg 6: 57 / 40, with the hose 272 | **no** |
+| P-04 → SV-02 | 1 hose jumper, 2 male adapters, 1 female adapter | leg 1: 260 / 237 | **no**, the hose only |
+| SV-02 → DV-02 | 1 male adapter | none | yes |
+| DV-02 feed → F1 (recycle) | 4 elbows, 1 reducer, 2 male adapters | leg 3: 64 / 29 | **no** |
+| F3 → SV-01 (wall-mounted drop) | 4 elbows | leg 2: 64 / 57 | **no** |
+| DV-01 recycle → IBC-3 top cap | 8 elbows, 1 hose jumper, 3 male adapters | leg 1: 51 / 42; leg 2: 64 / 42; leg 9: 58 / 26 | **no** |
+| DV-01 → IBC-4 merge | 2 elbows, 1 tee, 1 check valve, 2 male adapters | leg 1: 51 / 34 | **no** |
+| Blue trunk: corridor → ribbon → outside-rim strip | 4 elbows, 2 at 45° | none | yes |
+| P-02 → ACC-02 (recycle spray) | 8 elbows, 2 at 45°, 1 hose jumper, 2 male adapters, 2 female adapters | leg 1: 57 / 39; leg 2: 279 / 103 | **no** |
+| SV-01 → DV-01 (single filtered line) | 5 elbows, 4 at 45° | leg 11: 64 / 52 | **no** |
+| DV-02 waste → IBC-4 | 8 elbows, 4 at 45°, 1 tee, 1 check valve, 3 male adapters | leg 4: 64 / 23; leg 14: 64 / 50; leg 15: 180 / 132 | **no** |
+
+**Connectors: needed by these 25 lines, against the parts list**
+
+| Part | Needed | On the list | |
+|---|---|---|---|
+| Male adapters (`pvc-adapter-half`) | 81, with the 4 in the totes | 51 | 30 short |
+| Female adapters (`pvc-female-adapter-half`) | 17: 10 pump ports, 3 tank ports, 4 at the sampling valves | 4 | 13 short |
+| Hose barbs | 36 | 16 for the totes, 20 couplings for the pumps | right number, wrong parts |
+| Hose clamps | 36 | 16 + 20 | enough |
+| 2in bushings (`ibc-npt-bushing`) | 11 | 11 | enough |
+| 90° elbows (`elbow-half`) | 120 | 139 | enough; the TAP-01 and spray lines come on top |
+
+These are the numbers for today's routes. The new routes will need fewer elbows and other adapters, so nothing on the parts list has changed yet.
+
+- **Measured, from makers' sheets on file:** adapters, tote barbs, 2in bushing, elbows, hose, pump and bulkhead.
+- **Estimated or without a sheet:** pump barbs, both kinds of clamp, the tee's length (taken as an elbow's), the reducer at filter F1 (8mm), and 40mm of free hose in each jumper, which is my own least length. A valve is taken as 66mm and a check valve as 64mm, as drawn.
+- **Now:** nothing changed. 121 to 124 wait for this.
+- **OK to build P-03 to X4 this way, once the elbow's sizes are confirmed, and to work out the other lines the same way?**
 
 ## Errors found in today's drawings and models
 

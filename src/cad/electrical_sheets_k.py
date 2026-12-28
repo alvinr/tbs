@@ -13,7 +13,7 @@ from tbs_constants import C_OUT
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
 mm = lambda q: fmt_mm(round(q, 1))
-PILOT = {4.17: ("#8", 3), 3.51: ("#6", 2.5), 4.83: ("#10", 3.8), 6.15: ("#14", t.SMS14_PILOT_D)}
+PILOT = {4.17: ("#8", 3), 3.51: ("#6", 2.5), 4.83: ("#10", t.WS10_PILOT_D), 6.15: ("#14", t.SMS14_PILOT_D)}
 FOR = {"Lip screw": "backboard screw", "Shelf angle screw": "battery shelf angle", "Contactor block screw": "contactor block", "Inverter foot screw": "inverter foot",
        "Fuse block screw #8": "4-way fuse block", "Fuse block screw #10": "main fuse block", "Clip screw, lip": "cross-member clip", "Clip screw, cross-member": "clip to the lip",
        "Fascia screw, splash wall": "fascia screw", "Fascia screw, far lip": "fascia screw", "MPPT foot screw": "solar charger", "Relay tab screw": "relay tab", "Converter screw": "fan converter",
@@ -134,7 +134,7 @@ def sheet13():
             ["CUT-OUTS",
              f"4. Backboard: a groove {fmt_mm(t.BA_STRAP_GROOVE)} deep and {fmt_mm(t.BA_STRAP_SLOT_H)} high across its back joins each pair of strap slots (dashed). Shelf-side lip: the same groove runs across its inside face at both heights.",
              f"5. Rebates for the two cross-members: {fmt_mm(D.T18)} wide, {fmt_mm(D.REBATE)} deep, in the inside face of both lips.",
-             "6. The #10 pilots are the width of the thread's root: no larger."])
+             "6. Drill the pilots no larger than the table says, or the thread has little plywood to bite on."])
     return s
 
 
@@ -191,7 +191,7 @@ def sheet14():
     s.notes(["NOTES",
              "1. Hole positions are to the hole's center, from the left end and the lower edge of the part as drawn here. Small holes are drawn larger than they are: drill to the table.",
              "2. The fascia's two windows are placed on Sheet 10. The contactor block and the fuse box are on Sheet 10 too.",
-             "3. The #10 pilots are the width of the thread's root: no larger. Only 3mm of plywood is left between a battery switch's screw and its hole."],
+             "3. Drill the pilots no larger than the table says, or the thread has little plywood to bite on. Only 3mm of plywood is left between a battery switch's screw and its hole."],
             ["ANGLES AND PLATES",
              f"4. Clips and shelf angles: 1 × 1 × 3/16in steel angle, every hole {fmt_dia(t.SMS14_CLR_D)} and {toe} from the leg's free edge.",
              f"5. E-stop and fan switch plates: {fmt_mm(t.ESTOP_PLATE_T)} steel. Solar charger sheet: 1/8in 5052 aluminum.",

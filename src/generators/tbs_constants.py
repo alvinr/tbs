@@ -2608,6 +2608,7 @@ assert SHELF_CLEAT_BOLT_TAIL_MAX <= 0 and SHELF_CLEAT_BOLT_ENGAGE >= 0.8 * 8, "s
 # plate. #8 × 1-1/4in flat-head wood (90031A201): pump feet, shirt spacer blocks (RP3), apron battens, Fan-B cleat. Datasheet sizes (mm).
 SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3
 SMS14_CLR_D, SMS14_PILOT_D = 6.8, 4.4                    # clearance hole (= the P-clip tab's 0.266in) · 11/64in pilot in ply
+WS10_PILOT_D = 3.2                                       # #10 wood screw's pilot in ply, 1/8in: the hardwood size of both charts the electrical report links
 WS8_D, WS8_L, WS8_HEAD_D = 4.17, 31.75, 8.43
 WS8_L_SHORT = 25.4   # #8 × 1in, same family (90031A199)
 assert EQPANEL_T - (WS10_L - ANL_BASE_T) >= 3 and EQPANEL_T - (WS8_L_SHORT - FUSE4_EAR_H) >= 3   # the fuse blocks' screws stop inside the backboard

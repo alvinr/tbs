@@ -168,6 +168,7 @@ def datum(v, x, z, letter, dx, dz):
 def sheet4():
     parts, J = D.build()
     s = Sheet(4, f"BOARD FABRICATION — {fmt_mm(t.SHELF_T)} UV-PLY (cut + tee-nut drill)", "TOP VIEW 1:2 · SECTIONS 1:1", parts, J)
+    s.MONO = True
     k, x, y = 1 / 2, 70, 212
     x0, y0 = D.X0 - 10, D.PIN_Y - 6
     v = s.view(x, y, 310, 125, k, x0, y0, "BOARD WITH ITS LIPS — TOP VIEW (1:2), bare holes", look="top")
@@ -187,7 +188,18 @@ def sheet4():
     v.dv(x - 5, Y, Y + D.GAUGE, fmt_mm(D.GAUGE), ref=(D.X0, D.XS[0]))
     v.dv(x - 17, Y, D.EYE_Y, fmt_mm(t.SHELF_DEPTH - D.EYE_IN[1]), ref=(D.X0, D.EYE_X[0]))
     v.dv(x - 29, Y, D.FRONT, fmt_mm(t.SHELF_DEPTH), ref=D.X0)
-    top = y + 129
+    L0, L1, ys = D.X0 - t.SHELF_LIP_T, D.X1 + t.SHELF_LIP_T, D.lip_xs(Y + D.LEAF, D.FRONT)
+    e, bx = t.SHELF_LIP_SCREW_END, D.lip_xs(D.X0, D.X1)
+    step = lambda q: f"{len(q) - 1}× {fmt_mm(round(q[1] - q[0], 1))} = {fmt_mm(round(q[-1] - q[0], 1))}"
+    fx, back = D.lip_xs(L0, L1), Y + D.LEAF + t.SHELF_BACK_LIP_T / 2
+    v.dh(L0, fx[0], y + 134, fmt_mm(e), ref=D.FRONT + t.SHELF_LIP_T)
+    v.dh(fx[0], fx[-1], y + 134, f"{step(fx)} (front lip screws)", ref=D.FRONT + t.SHELF_LIP_T, shift=-85)
+    v.dh(D.X0, bx[0], y + 45, fmt_mm(e), ref=back, lbl_bg=True)
+    v.dh(bx[0], bx[-1], y + 45, f"{step(bx)} (back lip screws)", ref=back, lbl_bg=True)
+    v.dv(x + 200, Y, back, fmt_mm(round(back - Y, 1)), ref=bx[2], right=True, lbl_bg=True)
+    v.dv(x + 311, Y + D.LEAF, ys[0], fmt_mm(e), ref=L1, right=True)
+    v.dv(x + 311, ys[0], ys[1], fmt_mm(round(ys[1] - ys[0], 1)), ref=L1, right=True)
+    top = y + 124
     v.dh(D.X0, D.EYE_X[0], top, fmt_mm(D.EYE_IN[0]), ref=(D.FRONT, D.EYE_Y))
     v.dh(D.EYE_X[1], D.X1, top, fmt_mm(D.EYE_IN[0]), ref=(D.EYE_Y, D.FRONT))
     R = x + 322
@@ -204,8 +216,9 @@ def sheet4():
     a = D.XS[0]
     p = s.view(60, y, 262, 88, 1, D.PIN_Y - 12, D.BOT - 16, f"SECTION THROUGH THE BOARD (1:1) — lip screws and eye bolt turned into the cut", look="left")
     p.cut(a, ["board", "lip"], pull=60)
-    p.dv(332, D.BOT, D.TOP, fmt_mm(t.SHELF_T), ref=D.FRONT, right=True)
-    p.dv(344, D.BOT, D.TOP + t.SHELF_LIP_H, fmt_mm(t.SHELF_LIP_EDGE_H), ref=D.FRONT + t.SHELF_LIP_T, right=True)
+    p.dv(332, D.BOT, D.BOT + t.SHELF_T / 2, fmt_mm(t.SHELF_T / 2), ref=D.FRONT + t.SHELF_LIP_T, right=True)
+    p.dv(342, D.BOT, D.TOP, fmt_mm(t.SHELF_T), ref=D.FRONT, right=True)
+    p.dv(352, D.BOT, D.TOP + t.SHELF_LIP_H, fmt_mm(t.SHELF_LIP_EDGE_H), ref=D.FRONT + t.SHELF_LIP_T, right=True)
     p.dh(D.PIN_Y, D.PIN_Y + D.LEAF, y - 2, f"{fmt_stock(D.LEAF)} hinge leaf", ref=D.BOT, above=False)
     p.dh(D.PIN_Y + D.LEAF, D.PIN_Y + D.LEAF + t.SHELF_BACK_LIP_T, y + 62, fmt_stock(t.SHELF_BACK_LIP_T), ref=D.TOP + 15)
     p.lead(D.PIN_Y + D.LEAF + 6.4, D.BOT + 6, 150, y + 2, f"#8 × 1-1/4in flat-head (90031A201), up through\nthe ply, {fmt_mm(t.SHELF_BACK_LIP_BITE)} into the lip")
@@ -222,6 +235,7 @@ def sheet4():
 def sheet5():
     parts, J = D.build()
     s = Sheet(5, "WALL PLATES + HINGE CLEAT + PIANO HINGE DRILLING", "ALL VIEWS 1:2", parts, J)
+    s.MONO = True
     k, x = 1 / 2, 70
     X = [D.X1, *reversed(D.XS), D.X0]                      # left to right on the page
 

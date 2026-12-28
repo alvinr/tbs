@@ -190,12 +190,13 @@ def sheet3():
 
 def bead(v, y, z, sy, sz, leg=3):
     """Sealant fillet at a corner."""
-    v.poly([(y, z), (y + sy * leg, z), (y, z + sz * leg)], fc="#2E6B3A", ec="#2E6B3A", lw=0.4, zorder=12)
+    v.poly([(y, z), (y + sy * leg, z), (y, z + sz * leg)], ec=C_OUT, lw=0.6, zorder=12)
 
 
 def sheet4():
     P, J = parts()
     s = Sheet(4, "FABRICATION DETAILS — WALL HANGER + BAR CLEAT", "A 1:1.25 · B 1.5:1 · FRONT VIEW 1:1", P, J)
+    s.MONO = True
     # A: the far hanger, so that the outside is at the left as you look toward the sealed end
     k, i = 1 / 1.25, 3
     lo, hi, p0, p1 = D.wh_z(i)
@@ -222,6 +223,11 @@ def sheet4():
     v.lead(y - D.HT - cl.SCREW_YD_W[1] - 3, Z3 + 30, 206, 297, f"{t.IBC_BC_SCREW_N}× #12-14 × {fmt_in(t.IBC_BC_SCREW_L)}\nself-drillers (BC-W),\nhead-on: front plate\n→ bar front wall", va="bottom")
     v.lead(y - D.HT - 2, Z3 - D.LT - 2, 200, 238, "L-cleat ↔ inside\nplate weld (W5)")
     v.lead(y + 0.8, lo + 25, 200, 214, f"wall skin {fmt_mm(t.CONTAINER_WALL_SHEET_T)}\n(inner flat); outer\nflat beyond (dashed)")
+    a, b = (y - D.HT - o for o in cl.SCREW_YD_W)
+    v.dh(y - D.HT, a, 300, fmt_mm(cl.SCREW_YD_W[0]), ref=Z3 + D.BAR_H)
+    v.dh(a, b, 300, fmt_mm(cl.SCREW_YD_W[1] - cl.SCREW_YD_W[0]), ref=Z3 + D.BAR_H)
+    v.dv(238, Z3, Z3 + D.BAR_H / 2, fmt_mm(D.BAR_H / 2), ref=(y - 160, b), right=True)
+    v.text(y - 60, p0 - 32, "far wall; the near end is the mirror", fs=6.4, color=C_DIM)
     v.dh(y - D.HT, y - D.HT - t.IBC_WH_CLEAT_LEN, 262, f"{fmt_mm(t.IBC_WH_CLEAT_LEN)}", ref=Z3 - D.LT, above=False)
     # B: along the bar, cut at a screw
     at = YN - cl.SCREW_YD_C[1]
@@ -242,7 +248,9 @@ def sheet4():
     f.text(YN - 45, Z3 + 8, "on the bar", fs=6.4, color=C_DIM)
     f.lead(YN + max(cl.SCREW_YD_U) + 3, Z3 + max(cl.SCREW_Z_U) + 2, 318, 226, f"{t.IBC_BU_N}× #12-14 × {fmt_in(t.IBC_BU_SCREW_L)}\nself-drillers (BC-U)\ninto the upright,\nafter the totes", va="top")
     u, w = (YN + o for o in cl.SCREW_YD_U)
+    f.dh(YN + SQ, w, 133, fmt_mm(round(SQ - cl.SCREW_YD_U[1], 1)), ref=Z3 + cl.SCREW_Z_U[0], above=False)
     f.dh(w, u, 203, fmt_mm(t.IBC_BU_PITCH_YD), ref=Z3 + D.BAR_H)
+    f.dv(322, Z3 - D.LT, Z3 + cl.SCREW_Z_U[0], fmt_mm(round(D.LT + cl.SCREW_Z_U[0], 1)), ref=w)
     for lo, hi in zip(cl.SCREW_Z_U, cl.SCREW_Z_U[1:]):
         f.dv(322, Z3 + lo, Z3 + hi, fmt_mm(t.IBC_BU_PITCH_Z), ref=w)
     a, b = (YN - o for o in cl.SCREW_YD_C)
@@ -251,6 +259,8 @@ def sheet4():
     f.dh(YN, YN - t.IBC_BC_CLEAT_LEN, 126, fmt_mm(t.IBC_BC_CLEAT_LEN), ref=Z3 - D.LT, above=False)
     f.dh(YN + SQ, YN, 126, fmt_stock(SQ), ref=Z3 - D.LT, above=False)
     f.dh(YN + SQ, YN - t.IBC_BC_CLEAT_LEN, 114, f"{fmt_mm(cl.CLEAT_FP_LEN_C)} FRONT PLATE", ref=Z3 - D.LT, above=False)
+    f.dv(490, Z3, Z3 + D.BAR_H / 2, fmt_mm(D.BAR_H / 2), ref=(YN - t.IBC_BC_CLEAT_LEN, b), right=True)
+    f.text(YN - 45, Z3 - 15, "near column; the far one is the mirror", fs=6.4, color=C_DIM)
     f.dv(500, Z3 - D.LT, Z3 + D.BAR_H, fmt_mm(D.BAR_H + D.LT), ref=YN - t.IBC_BC_CLEAT_LEN, right=True)
     s.notes(N.BAR_ENDS)
     return s
@@ -259,6 +269,7 @@ def sheet4():
 def sheet5():
     P, J = parts()
     s = Sheet(5, "WALKWAY CANTILEVER ARM — FABRICATION (×2, off the IBC front uprights)", "VIEW A, PLAN, END-PLATE 1:1.25 · HALF-LAP 2:1", P, J)
+    s.MONO = True
     k = 1 / 1.25
     x0, xe, xu = t.RWK_X_L, t.RWK_X_UP - D.EP, t.RWK_X_UP
     z0, z1 = t.RWK_ARM_BOT, t.RWK_ARM_TOP
@@ -297,6 +308,7 @@ def sheet5():
         p.thread_end(m, c, t.RWK_HL_SCREW_D)
         p.dh(a, m, 158, fmt_mm(t.RWK_BEARER_W / 2), ref=YN, above=False)
         p.text(m, YN + 40, q, fs=6.4, color=C_DIM)
+    p.cl(x0, c, xe, c)
     p.text(4323, c, "TIP", fs=6.4, color=C_DIM)
     p.text(xu + SQ / 2, YN + 60, "POST", fs=6.4, color=C_DIM)
     p.lead(laps[0][0] + 27, c - 2, 108, 176, "M5 tapped\n(1 per notch)")
@@ -306,7 +318,7 @@ def sheet5():
     e = s.view(436, 256, 72, 162, k, c + 45, D.EP_Z0 - 8, "END-PLATE + REAR BACKING PLATE (×2)\n2× M12 ABOVE the arm", look="right")
     e.see(["cj-end-n"], fasteners=False)
     e.hidden("up-nf", "rail-bot-x-n", "cj-back-n")
-    e.rect(c - t.RWK_ARM_W / 2, z0, t.RWK_ARM_W, z1 - z0, fc="#D9D2CF", ec=S.WELD, lw=1.6, zorder=5)
+    e.rect(c - t.RWK_ARM_W / 2, z0, t.RWK_ARM_W, z1 - z0, ec=C_OUT, lw=1.6, zorder=5)
     e.text(c, (z0 + z1) / 2, f"arm weld {fmt_in(t.RWK_ARM_W)[:-2]}×{fmt_in(t.RWK_AH)}\nW8 {t.IBC_WELD_LEG['W8']}mm ALL ROUND", fs=5.6)
     for z in t.RWK_J6_BOLT_ZS:
         e.cross(c, z, 12)

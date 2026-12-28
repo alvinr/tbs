@@ -23,7 +23,7 @@ LEG, SIDE_LEG = t.STEEL_ANGLE_LEG, t.SIDE_ANGLE_LEG
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE, DOC = 3, "IBC SUPPORT FRAME", "TBS-001"
+    SHEETS, TITLE, DOC, MONO = 3, "IBC SUPPORT FRAME", "TBS-001", True
 
 
 @functools.cache
@@ -89,6 +89,7 @@ def sheet1():
     v.dh(a, b, 330, fmt_stock(b - a), ref=d)
     v.dv(210, c, d, fmt_stock(d - c), ref=b, right=True)
     p = t.IBC_FOOT_BOLT_PCD / 2
+    v.dh(a, cx - p, 202, fmt_mm(round(cx - p - a, 1)), ref=(c, r), above=False)
     v.dh(cx - p, cx + p, 202, fmt_mm(2 * p), ref=r, above=False)
     v.dv(40, c, r, fmt_mm(r - c), ref=a)
     s.text(124, 342, "TOTE SIDE (upright outer face)", fs=6.4, ha="center", color=C_DIM)
@@ -112,7 +113,9 @@ def sheet1():
     v.dv(458, c, d, fmt_mm(d - c), ref=b, right=True)
     v.dh(a, b, 122, fmt_mm(b - a), ref=c, above=False)
     v.dv(382, lo, hi, fmt_mm(hi - lo), ref=D.WX)
-    s.text(420, 346, "INSIDE-PLATE FACE", fs=7, ha="center", bold=True)
+    v.dv(382, hi, d, fmt_mm(d - hi), ref=a)
+    v.dh(a, D.WX, 340, fmt_mm(D.WX - a), ref=hi)
+    s.text(420, 351, "INSIDE-PLATE FACE", fs=7, ha="center", bold=True)
     s.text(420, 111, f"2× {fmt_dia(cl.HOLE_CLR)} (WH) — same stock as Plate 2;\nL-cleat dashed", fs=6.4, ha="center", color=C_DIM)
     v, (a, b, c, d) = face(s, "wh-fp-f-3", 478, 204, "right")
     holes(v, 5, "BC-W screw f-3")
@@ -171,7 +174,8 @@ def sheet2():
     v, (a, b, c, d) = face(s, "rpb-n-2", 456, 284, "left")
     holes(v, 7, "RP1 screw n-2")
     v.dv(496, c, d, fmt_mm(d - c), ref=b, right=True)
-    v.dh(a, b, 352, fmt_stock(LEG), ref=d)
+    v.dh(a, a + LEG / 2, 350, fmt_in(LEG / 2), ref=(d - D.RP1_DOWN, d))
+    v.dh(a, b, 359, fmt_stock(LEG), ref=d)
     v.dv(448, d - D.RP1_DOWN, d, fmt_mm(D.RP1_DOWN), ref=(a + LEG / 2, a))
     s.text(469, 278, "TAB face", fs=6.4, ha="center", color=C_DIM)
     plate(s, 250, 240 - 10, 6, "SIDE-PANEL L-BRACKET", f"{SIDE_ANGLE} · {fmt_mm(cl.SIDE_BRK_H)} long · ×{G['n_side_brk']}")
@@ -192,9 +196,13 @@ def sheet2():
     v, (a, b, c, d) = face(s, "sp-angle", 424, 126, "left")
     holes(v, 6, "SP2")
     v.dv(414, c, d, fmt_mm(d - c), ref=a)
+    m, q = y + (t.STEEL_ANGLE_T + SIDE_LEG) / 2, (z - h / 4, z + h / 4)
+    v.dv(419, c, q[0], fmt_mm(h / 4), ref=(a, m))
+    v.dv(419, *q, fmt_mm(h / 2), ref=(a, m))
+    v.dh(y, m, 122, fmt_mm(m - y), ref=(c, q[0]), above=False)
     v.lead(y + (t.STEEL_ANGLE_T + SIDE_LEG) / 2 + 4, z + h / 4 + 3, 466, 176, f"2× {fmt_dia(t.SP2_CLEAR_D)} (F) + 82° csk to\n{fmt_dia(t.SP2_SCREW_HEAD_D)} (SP2), {fmt_mm(h / 4)} from each\n"
            f"end, {fmt_mm((t.STEEL_ANGLE_T + SIDE_LEG) / 2)} from the heel;\n#1 pilot on through the post\nwall — drilled in place", va="top")
-    s.text(437, 117, "screw leg — face", fs=6.4, ha="center", color=C_DIM)
+    s.text(437, 113, "screw leg — face", fs=6.4, ha="center", color=C_DIM)
     bar(s, 125, 110)
     s.notes(N.PLATES_2)
     return s
@@ -276,12 +284,15 @@ def sheet3():
     v.dv(414, c, d, fmt_mm(d - c), ref=b)
     v.dv(470, m - dz, m + dz, fmt_mm(2 * dz), ref=(a + b) / 2, right=True)
     v.dv(470, c, c + e0, fmt_mm(e0), ref=a, right=True)
-    v.dh(b, a, 63, fmt_in(b - a), ref=c, above=False)
+    v.dh(b, (a + b) / 2, 63, fmt_in((b - a) / 2), ref=(c, c + e0), above=False)
+    v.dh(b, a, 55, fmt_in(b - a), ref=c, above=False)
     v.lead((a + b) / 2, m + t.LT_STAY_RING_BASE_L / 2, 408, 234, f"3028T31 clip, W4 ({fmt_in(t.LT_STAY_RING_BASE_L)} side along the plate)")
-    s.text(443, 54, "INSIDE PLATE —\n2 holes on the CL", fs=6.4, ha="center", color=C_DIM)
+    s.text(443, 47, "INSIDE PLATE —\n2 holes on the CL", fs=6.4, ha="center", color=C_DIM)
     v, (a, b, c, d) = face(s, "dr-back-1", 486, 70, "right")
     holes(v, 9, "End-wall D-ring bolt 1")
     yd = t.IBC_ENDWALL_DRING_YDS[0]
+    v.dv(554, c, c + e0, fmt_mm(e0), ref=(a, yd), right=True)
+    v.dv(554, m - dz, m + dz, fmt_mm(2 * dz), ref=(a, yd), right=True)
     v.dh(yd, a, 63, fmt_mm(yd - a), ref=(c + e0, c), above=False)
     v.dh(b, a, 53, fmt_stock(b - a), ref=c, above=False)
     s.text(518, 230, "BACKING PLATE — corner-side\nedge at the right", fs=6.4, ha="center", color=C_DIM)

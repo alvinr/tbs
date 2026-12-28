@@ -23,6 +23,7 @@ class Sheet(S.Sheet):
 
 def air(v, *pts, color=AIR, lw=1.8, **k):
     """An airflow path through points in part mm, with a head on its last leg."""
+    color = C_OUT if v.s.MONO else color
     if len(pts) > 2:
         v.line([p[0] for p in pts[:-1]], [p[1] for p in pts[:-1]], color=color, lw=lw, zorder=25, clip=False)
     v.ax.annotate("", xy=pts[-1], xytext=pts[-2], zorder=25, annotation_clip=False,
@@ -129,6 +130,7 @@ def sheet2():
 def sheet3():
     parts, J = D.assembly("b")
     s = Sheet(3, "FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)", "SECTIONS 1:2 · ELEVATION 1:4 · DETAILS 1.5:1, 3:1", parts, J)
+    s.MONO = True
     q, z, yc = D.FAN_B, t.FAN_B_H, t.FAN_B_YD
     X, k = q.x, 1 / 2
     x, y = 100, 208
@@ -145,9 +147,10 @@ def sheet3():
     air(v, (X(8), yc + 30), (b1 - 8, yc + 62), lw=1.6)
     air(v, (b1 + 8, yc + 62), (b1 + 50, yc + 20), (b2 - 8, yc - 62), lw=1.6)
     air(v, (b2 + 8, yc - 62), (X(q.u1) - 12, yc - 40), lw=1.6)
-    air(v, (X(q.u3) + 4, yc - 25), (X(q.u3) + 60, yc - 25), lw=2.4)
-    s.text(x - 52, y + 84, "OUTSIDE\nAIR IN", fs=7, color=AIR, bold=True, ha="center")
-    s.text(x + 236, y + 90, "INTO\nCONTAINER", fs=7, color=AIR, bold=True, ha="center")
+    air(v, (X(q.u3) + 36, yc - 25), (X(q.u3) + 92, yc - 25), lw=2.4)
+    v.dv(x + (X(q.u3) + 20 + 20) * k, yc - D.CORNER, yc + D.CORNER, f"{fmt_mm(2 * D.CORNER)}\nmouth bolts", ref=X(q.u2) + 8, right=True, shift=-30)
+    s.text(x - 52, y + 84, "OUTSIDE\nAIR IN", fs=7, color=C_OUT, bold=True, ha="center")
+    s.text(x + 236, y + 90, "INTO\nCONTAINER", fs=7, color=C_OUT, bold=True, ha="center")
     v.text((b1 + b2) / 2, yc - 30, "BAFFLE DUCT\nFLAT BLACK\n(light-tight\nS-path)", color="#707070", fs=6.4, bg=True, style="italic")
     v.lead(ply / 2, yc + 178, x + 40, y + 186, f"{fmt_mm(ply)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)")
     v.lead(-8.6, yc + 90, L, y + 178, "McMaster 5708N17 louver\n" + f"({fmt_num(t.LOUVRE_W)}mm × {fmt_stock(t.LOUVRE_H)}, mesh\nfilter behind the hoods) bolted on the\nbench to the adapter plate", ha="right")
@@ -190,8 +193,11 @@ def sheet3():
     e = s.view(x, y, 65, 65, k, yc - D.FLANGE / 2, z - D.FLANGE / 2, "DUCT LIP ON ITS FLANGE, FROM INSIDE (1:4)", look="left")
     e.see(["b-flange", "b-duct"], past=X(D.U0 + 9))
     e.cut(X(D.U0 + 9), only=["b-duct"], fasteners=False)
-    e.dh(yc - P, yc + P, y - 4, f"{fmt_mm(2 * P)}", ref=z - R, above=False)
-    e.dv(x - 16, z - R, z + R, f"{fmt_mm(2 * R)}\neach way", ref=yc - P)
+    e.cl(yc, z - D.FLANGE / 2 - 8, yc, z + D.FLANGE / 2 + 8)
+    e.cl(yc - D.FLANGE / 2 - 8, z, yc + D.FLANGE / 2 + 8, z)
+    e.dh(yc - P, yc + P, y - 2, f"{fmt_mm(2 * P)}", ref=z - R, above=False)
+    e.dh(yc - R, yc + R, y - 9.5, f"{fmt_mm(2 * R)}", ref=z - P, above=False)
+    e.dv(x - 16, z - R, z + R, f"{fmt_mm(2 * R)}", ref=yc - P)
     e.dv(x - 5, z - P, z + P, f"{fmt_mm(2 * P)}", ref=yc - R)
     e.lead(yc + R, z + P, x + 72, y + 62, "8× M4×8 (92005A218)", fs=6.2)
     e.lead(yc + t.DUCT_LIP_NOTCH, z + D.CORNER - 4, x + 72, y + 50, f"lip cut away {fmt_mm(2 * t.DUCT_LIP_NOTCH)} at\nthe M8 bolts (Fan B)", fs=6.2)
@@ -216,6 +222,7 @@ def sheet3():
 def sheet4():
     parts, J = D.assembly("a", on_wall=False)
     s = Sheet(4, "FAN-A LOUVER BOX FRAME", "FRONT VIEW 1:1.5 · SECTION A–A 1:1.5 · DETAIL 2:1", parts, J)
+    s.MONO = True
     q, z, yc, k = D.FAN_A, t.FAN_A_H, t.FAN_A_YD, 1 / 1.5
     fl, fc, bd, bt = t.FAN_A_EXT_FRAME / 2, t.FAN_A_BOX_FACE / 2, t.FAN_A_BOX_D, t.FAN_A_BOX_T
     cw, ch = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2
@@ -232,6 +239,7 @@ def sheet4():
         v.dh(yc - a, yc + a, y - py, txt, ref=ref, above=False)
     v.dv(x - 16, z - ch, z + ch, fmt_mm(2 * ch), ref=yc - cw)
     v.dv(x - 30, z - pz, z + pz, fmt_mm(2 * pz), ref=yc - px)
+    v.dv(x - 44, z - tek, z + tek, f"{fmt_mm(2 * tek)} TEK", ref=yc - tek)
     v.dv(x - 2, z, z + pz, fmt_mm(pz), ref=yc - px)
     v.lead(yc + px + 2.8, z + pz + 2, x + 270, y + 236, "6× Ø7 THROUGH — louver 1/4in studs\n(nuts inside the box)")
     v.lead(yc + tek, z - tek, x + 270, y + 22, "4× Ø5.5 — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)")
@@ -266,6 +274,7 @@ def sheet4():
 def sheet5():
     parts, J = D.assembly("cooler")
     s = Sheet(5, "COOLER-INLET LIGHT-TRAP BAFFLE BOX", "SECTION + FRONT VIEW 1:2.5 · DETAIL 1.5:1", parts, J)
+    s.MONO = True
     k, x, y = 1 / 2.5, 116, 74
     z0, z1, zi, xi = D.BZ0, D.BZ1, D.IN_Z, D.IN_X
     yb, d = t.EVAP_BOX_YD0, t.EVAP_BOX_D
@@ -280,7 +289,7 @@ def sheet5():
     air(v, (yb + 40, zi - 120), (yb + 40, z0 + 45), (by + 40, z0 + 40))
     air(v, (by + 52, z0 + 90), (by + 52, z1 + 40))
     L, R = x - 6, x + 122
-    v.text(by + 50, z1 + 56, "AIR OUT (top slot)", color=AIR, fs=6.6)
+    v.text(by + 50, z1 + 56, "AIR OUT (top slot)", color=C_OUT, fs=6.6)
     v.dh(yb, yb + d, y - 6, fmt_mm(d), ref=z0, above=False)
     v.dh(0, t.EVAP_BOX_FRONT_YD, y - 18, f"{fmt_mm(t.EVAP_BOX_FRONT_YD)} WALL → FRONT", ref=(z0 - 40, z0), above=False)
     v.dh(yb, by, y + h + 2, fmt_mm(t.EVAP_BAFFLE_YD), ref=z1)
@@ -317,10 +326,11 @@ def sheet5():
     b = t.EVAP_WALL_BOLT_DX
     w.dh(D.BOX_X + b, D.BOX_X - b, y + h + 4, fmt_mm(2 * b), ref=z1 + 12)
     w.dv(x + 148, z0, zi, fmt_mm(zi - z0), ref=(D.BX0, xi - 100), right=True)
+    w.dv(x + 148, z1, z1 + D.FL / 2, fmt_mm(D.FL / 2), ref=(D.BX0, D.BOX_X - b), right=True)
     w.dv(x + 160, z1, z1 + D.FL, f"{fmt_mm(D.FL)} FLANGE", ref=D.BX0, right=True)
     w.dv(x + 160, z0 - D.FL, z0 - D.FL / 2, fmt_mm(D.FL / 2), ref=(D.BX0, D.BOX_X - b), right=True)
     w.dv(x + 176, z0 - D.FL, z1 + D.FL, f"{fmt_mm(D.BH + 2 * D.FL)} BACK PLATE", ref=D.BX0, right=True)
-    w.text(D.BOX_X, z1 - 30, f"TOP SLOT {fmt_num(D.BW - 2 * t.EVAP_BOX_T)} × {fmt_mm(slot)}\n(front half of the top)", color=AIR, bg=True)
+    w.text(D.BOX_X, z1 - 30, f"TOP SLOT {fmt_num(D.BW - 2 * t.EVAP_BOX_T)} × {fmt_mm(slot)}\n(front half of the top)", color=C_OUT, bg=True)
     k, x3, y3 = 1.5, 246, 92
     e = s.view(x3, y3, 62, 58, k, -14, z0 - 33, "BOLT, 1.5:1", look="left")
     e.cut(xi, fasteners=False)

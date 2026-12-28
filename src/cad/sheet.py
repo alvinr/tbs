@@ -20,9 +20,10 @@ import numpy as np                                                          # no
 from matplotlib.artist import Artist                                          # noqa: E402
 from matplotlib.axes import Axes                                              # noqa: E402
 from matplotlib.collections import LineCollection                           # noqa: E402
-from matplotlib.colors import to_rgb                                        # noqa: E402
+from matplotlib.colors import to_rgb, to_rgba                                        # noqa: E402
 from matplotlib.figure import Figure                                          # noqa: E402
-from matplotlib.patches import Circle, PathPatch, Polygon, Rectangle        # noqa: E402
+from matplotlib.lines import Line2D                                          # noqa: E402
+from matplotlib.patches import Circle, Patch, PathPatch, Polygon, Rectangle  # noqa: E402
 from matplotlib.path import Path                                            # noqa: E402
 from matplotlib.transforms import Bbox                                      # noqa: E402
 from matplotlib.text import Annotation, Text                                # noqa: E402
@@ -122,6 +123,7 @@ class Sheet:
         self.by = {p.key: p for p in parts}
         self.d, self.said, self.moved, self.breaks = (0, 0), [], [], []
         self.dims, self.bare, self.hatched = [], set(), {}
+        self.tinted = set()                             # views of a black and white sheet that keep their colors: whole assemblies
         self.gratings = []                              # (outline, axes) of every deck drawn with its bars: a label there cuts a slot in them
         self.symbolic = False                           # True once a thread is drawn with fewer lines than it has turns
         self.fig = plt.figure(figsize=(self.w * MM, self.h * MM), facecolor="white")
@@ -389,9 +391,29 @@ class Sheet:
         c = to_rgb(color)
         return min(_contrast(c, g[k]), _contrast(c, g[-1 - k]))
 
+    def _black_and_white(self):
+        """A shop drawing's own marks: colored outlines, lines and words in black, colored faces white; center lines and titles stay blue."""
+        colored = lambda c: (q := to_rgba(c))[3] > 0 and max(q[:3]) - min(q[:3]) > 0.05 and not any(np.allclose(q[:3], to_rgb(b), atol=0.01) for b in (C_CL, TITLE))
+        for ax in self.fig.axes:
+            if ax in self.tinted or ax is self.block:
+                continue
+            for q in ax.findobj(lambda q: isinstance(q, (Text, Line2D, Patch))):
+                if not isinstance(q, Patch):
+                    if colored(q.get_color()):
+                        q.set_color(C_OUT)
+                    if getattr(q, "arrow_patch", None) is not None and colored(q.arrow_patch.get_edgecolor()):
+                        q.arrow_patch.set_color(C_OUT)
+                    continue
+                if colored(q.get_edgecolor()):
+                    q.set_edgecolor(C_OUT)
+                if colored(q.get_facecolor()):
+                    q.set_facecolor("white")
+
     def finish(self):
         """Notes under the lowest view, title block under the notes, page closed up to its content; the scales stay true."""
         self.block.set_visible(False)
+        if self.MONO:
+            self._black_and_white()
         if self.SHORTEN:
             self.moved = self.needless(fix=True)
             self.unbox()
@@ -600,7 +622,7 @@ class View:
         return patch
 
     def poly(self, pts, fc="white", ec=C_OUT, lw=0.8, zorder=4, **k):
-        fc = "white" if self.s.MONO and fc != "none" else fc
+        fc = "white" if self.s.MONO and fc not in ("none", C_OUT) else fc
         return self.add(Polygon(pts, closed=True, fc=fc, ec=ec, lw=lw, zorder=zorder, **k))
 
     def rect(self, x, z, w, h, **k):

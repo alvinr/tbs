@@ -73,6 +73,7 @@ def sheet6():
 def sheet8():
     P, J = parts(boards=True)
     s = Sheet(8, "FABRICATION DETAILS — LASH RINGS + PANEL BRACKETS", "A 1.3:1, bar face 1:4 · B 1.3:1 · C 1.25:1 · D 1.6:1", P, J)
+    s.MONO = True
     y1, y2 = t.IBC_LASH_RING_YDS[:2]
     n_ring, L = len(t.IBC_LASH_RING_YDS), t.STEEL_ANGLE_LEG
     a = s.view(72, 238, 84, 160, 1.3, 4632, 1440, f"DETAIL A — LASH RINGS\n(2/bar, top tier, ×{n_ring}, W4) — END SECTION", look="far")
@@ -87,6 +88,7 @@ def sheet8():
     f.see(["bar-n-3", "lash-ring-1", "lash-ring-2", "lash-clip-1", "lash-clip-2", "bc-fp-n-3", "bc-pk-n-3", "bc-leg-n-3", "up-nf", "wh-plate-n-3", "wh-fp-n-3", "wh-leg-n-3"])
     for p, q in ((D.HT, y1), (y1, y2), (y2, YN)):
         f.dh(q, p, 122, fmt_mm(q - p), ref=1500, above=False)
+    s.text(20, 113, "Screw + bolt holes: bar ends, cleats and upright on Sheet 4; hanger plate on Plate Schedule Sheet 1,\nside-panel bracket on Plate Schedule Sheet 2.", fs=6.4, color=C_DIM)
     f.text(D.HT + 4, 1566, "inside plate", fs=6.2, color=C_DIM, ha="right", va="bottom")
     f.text(YN - 3, 1566, "upright face", fs=6.2, color=C_DIM, ha="left", va="bottom")
     b = s.view(182, 238, 160, 160, 1.3, y1 + 61.5, 1440, "DETAIL B — LASHING RING, W4 (1.3:1)", look="right")

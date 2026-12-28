@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Electrical Sheet 6 shows what is behind the two covers**, after the owner's review: the cooler's duplex outlet and the male shore inlet, each under a see-through cover. The covers at the main panel are drawn the same way.
 - **Processing tray, the joins as weirs.** The end panels, floor and gutter, now lie 3mm higher than the middle panel, and the gutter is 4mm deep on all three. In the gutter the water runs over each join and drops 2.5mm off its edge; it used to climb 2.5mm, and 2.35mm stayed behind each join after every wash. Wheels, beam and pickup stay where they were. New checkpoint: pour 1 L at each end of the gutter before the shims are bonded. +$12, mixing nozzles.
 - **Walkway sheets after the owner's first review**: Sheet 8 marks the wall's outside and inside, names it as one folded sheet with its hollows going outward, and labels the exterior plate's weld. Sheet 11 is black and white, its hole dimensions below the plates. Labels no longer stand on the gratings or in white boxes on Sheets 1, 3, 5, 6, 8, 9 and 11 and Routing Sections 1 to 3, 5 and 6. The sheet check now finds both faults, on pale parts too.
 - **Right walkway beam locks moved to 45mm from the wall (decision 131)**, were 27mm: the lock screw through the inner beam's end and the corner grating clip's rivet nut stood 3mm apart and cut into each other. Now 15mm between holes. A grating bar that meets the screw's head is notched over it. Walkway Sheet 11, 3D and report; no cost.

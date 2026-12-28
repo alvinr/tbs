@@ -714,18 +714,20 @@ class View:
                 if off > 0.6 and fasteners:
                     self.turned.add(j.name)
 
-    def see(self, only=None, skip=(), past=None, depth=None, fasteners=True, faint=False, mono=False, solids=(), lw=0.7, zorder=2, alpha=1):
+    def see(self, only=None, skip=(), past=None, depth=None, fasteners=True, faint=False, mono=False, solids=(), lw=0.7, zorder=2, alpha=1, glass=()):
         """Elevation with hidden lines removed: the parts' own colors (or white, mono) and the edges a viewer would see.
-        `past`: only what lies beyond this coordinate, `depth` mm of it. `solids`: extra (solid, color) pairs. `alpha`: under 1 = see-through."""
+        `past`: only what lies beyond this coordinate, `depth` mm of it. `solids`: extra (solid, color) pairs. `alpha`: under 1 = see-through.
+        `glass`: parts drawn see-through, their outlines and what stands behind them both shown."""
         h, sh, v, sv, n, sg = self.look
-        items = [(p.solid, p.color) for p in self._picked(only, skip) if p.alpha > 0.3]
+        panes = [(p.solid, p.color) for p in self._picked(only, skip) if any(p.key.startswith(q) for q in glass)]
+        items = [(p.solid, p.color) for p in self._picked(only, skip) if p.alpha > 0.3 and not any(p.key.startswith(q) for q in glass)]
         if fasteners:
             keys = {p.key for p in self._picked(only, skip)}
             items += [(j.solid, j.cat.get("color", "#D0D3D8")) for j in self.s.js if set(j.through) & keys]
         x0, x1 = sorted((self.x0, self.x1))
         z0, z1 = sorted((self.z0, self.z1))
         keep = []
-        for body, color in [*items, *solids]:
+        for body, color in [*items, *solids, *panes]:
             lo, hi = K.bounds(body)
             near, far = (lo[n], hi[n]) if sg > 0 else (-hi[n], -lo[n])           # distance along the look, small = close to the viewer
             a = None if past is None else past * sg
@@ -734,7 +736,12 @@ class View:
             keep.append((body, color))
         if not keep:
             return
-        img, segs = _hidden_line(keep, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)
+        shot = lambda some: _hidden_line(some, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)   # noqa: E731
+        img, segs = shot(keep)
+        through = [(body, color) for body, color in keep if not any(body is q for q, _ in panes)]
+        if len(through) < len(keep) and through:
+            inner, more = shot(through)
+            img, segs = np.where(inner[..., 3:] > 0, 0.72 * inner + 0.28 * img, img), [*segs, *more]
         if mono or self.s.MONO:
             weld = (np.abs(img[..., :3] / np.maximum(img[..., :3].max(axis=2, keepdims=True), 1e-9) - np.array(to_rgb(WELD)) / max(to_rgb(WELD))) < 0.02).all(axis=2) & (img[..., 3] > 0)
             img[..., :3] = 1

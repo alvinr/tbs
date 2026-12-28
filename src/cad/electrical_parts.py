@@ -23,6 +23,9 @@ WHERE = (("Solar Array", "Solar Array", r"Solar Panel|Tilt Frame|PV cable"),
 SOLAR_INSIDE = r"MC4 PV.*inner|Solar busbar|PV[+-] pigtail|Lug: solar"          # behind the power panel, not on the board
 
 
+COVERS = ("WR duplex in-use cover", "NEMA inlet weatherproof cover", "Shore charger outlet cover", "Cct E inlet cover")     # drawn see-through
+
+
 def component(p):
     return next(comp for comp, _, names in WHERE if re.match(names, p.name))
 

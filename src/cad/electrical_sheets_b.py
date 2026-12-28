@@ -2,6 +2,7 @@
 # © 2026 Alvin Richards
 """electrical_sheets_b.py — electrical Sheets 6, 8 and 9: the external power panel, from electrical_def.pan()."""
 import functools
+import math
 import re
 
 import electrical_def as D
@@ -79,6 +80,49 @@ def schematic(s, x, y):
     s.text(col[3] + 46, got[2][2], "main +", fs=5.6)
 
 
+SOCKET, PIN = "#3A3A3A", "#C9A24A"
+
+
+def outlet_faces(v, cx, cz):
+    """The two sockets of the W5320 on its side, their ground holes to the left; shapes scaled from Leviton's drawing."""
+    T = lambda a, b: (cx + b, cz - a)                                                     # noqa: E731
+    r, flat = t.OUTLET_W / 2, 14
+    for mid in (-19.5, 19.5):
+        arc = [(r * math.cos(q), r * math.sin(q)) for q in (math.radians(k) for k in range(0, 360, 4))]
+        v.poly([T(a, mid + max(-flat, min(flat, b))) for a, b in arc], fc="#FFF6DD", zorder=12)
+        for a, w, tall in ((-6.35, 2.2, 9.5), (6.35, 2.2, 8)):
+            v.poly([T(a + i * w / 2, mid + 3.2 + j * tall / 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fc=SOCKET, lw=0.4, zorder=13)
+        hole = [(3 * math.cos(q), -3 * math.sin(q)) for q in (math.radians(k) for k in range(0, 181, 12))]
+        v.poly([T(a, mid - 8.4 + b) for a, b in [(3, 2.8), *hole, (-3, 2.8)]], fc=SOCKET, lw=0.4, zorder=13)
+    for b in (-t.OUTLET_SCREW_PITCH / 2, 0, t.OUTLET_SCREW_PITCH / 2):
+        v.circle(*T(0, b), 3, fill=True, fc="#D0D3D8", zorder=13)
+        v.line([T(-2, b)[0], T(2, b)[0]], [T(-2, b)[1], T(2, b)[1]], lw=0.8, zorder=14)
+
+
+def inlet_face(v, cx, cz):
+    """The 5278-CWP on its side, hinge to the left: flange, four screws, the inlet's male blades and ground pin, and its flip cover drawn
+    see-through. Shapes scaled from Leviton's drawing."""
+    T = lambda a, b: (cx - b, cz + a)                                                     # noqa: E731
+    box = lambda a, b, w, tall, **k: v.poly([T(a + i * w / 2, b + j * tall / 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], **k)   # noqa: E731
+    (long, wide), (sl, sw) = t.PP_INLET_COVER, t.PP_INLET_SCREWS
+    box(0, 0, wide, long, fc="#D9DDE2", zorder=12)
+    for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        v.circle(*T(i * sw / 2, j * sl / 2), 3.4, fill=True, fc="#B0B4BA", zorder=13)
+        x, z = T(i * sw / 2, j * sl / 2)
+        v.line([x - 2.2, x + 2.2], [z, z], lw=0.7, zorder=14)
+        v.line([x, x], [z - 2.2, z + 2.2], lw=0.7, zorder=14)
+    for r, fc in ((31, "#C3C8CE"), (22, "#8A8F96"), (18.3, "#4A4E54")):
+        v.circle(cx, cz, r, fill=True, fc=fc, zorder=13)
+    for a in (-6.35, 6.35):
+        box(a, -3.4, 1.6, 6.4, fc=PIN, lw=0.4, zorder=14)
+    v.circle(*T(0, 8.5), 2.4, fill=True, fc=PIN, lw=0.4, zorder=14)
+    lid = dict(fc=(0.84, 0.90, 0.96, 0.28), lw=0.9, zorder=16)
+    box(0, 0, 69.5, 69, **lid)
+    for a in (-13.6, 13.6):
+        box(a, 39.5, 11.3, 35, **lid)
+    box(0, -39.5, 31, 30, **lid)
+
+
 def sheet6():
     parts, J = assembly()
     s = Sheet(6, "EXTERNAL POWER PANEL — PENETRATION BOX: SOLAR + SHORE INPUT · COOLER OUTPUT · WIRING SCHEMATIC", "ELEVATION 1:2 · SECTION 1:1.75", parts, J)
@@ -87,7 +131,9 @@ def sheet6():
     v = s.view(x, y, 225, 168, k, D.RIM[0] - 22, D.RIM[2] - 15, None, look="far")
     s.title(x + 112, y + 182, "VIEW A — FRONT ELEVATION, EXTERIOR FACE (1:2)")
     s.text(x + 112, y + 179, "from outside, looking in through the pinhole wall (+Yd)", fs=6.4, color=C_DIM, ha="center")
-    v.see(past=-60)
+    v.see(past=-60, skip=EP.COVERS[1:2], glass=EP.COVERS)
+    outlet_faces(v, D.PX + t.PP_DUPLEX[0], D.PZ + t.PP_DUPLEX[1])
+    inlet_face(v, D.PX + t.PP_INLET[0], D.PZ + t.PP_INLET[1])
     px, pz = D.PX, D.PZ
     for zf in t.PP_MC4_ZS:
         for q, c in zip(t.PP_MC4_XS, ("white", C_OUT)):
@@ -102,7 +148,7 @@ def sheet6():
     v.lead(ex + 12, ez - 8, R, y + 34, f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 8382K265 · 22mm mount ·\n{fmt_in(t.ESTOP_BTN_D)} button · OPENS BATTERY CONTACTOR", color=RED)
     v.lead(px + D.PW - D.STUD_IN, pz + D.PH - D.STUD_IN, R, y + 158, "M6 COVER-HOOD RODS (×4):\ncap nut on a sealing washer", color=C_DIM)
     ix, iy = t.PP_INLET
-    v.lead(px + ix + t.PP_INLET_COVER[0] / 2, pz + iy, R, y + 128, "NEMA 5-15P INLET, on its side\n(Leviton 5278-CWP), 120V AC SHORE\nPOWER, under its flip cover", color=AMBER)
+    v.lead(px + ix + t.PP_INLET_COVER[0] / 2, pz + iy, R, y + 128, "NEMA 5-15P INLET, on its side\n(Leviton 5278-CWP), 120V AC SHORE\nPOWER, male blades; its gray flip\ncover is drawn see-through", color=AMBER)
     v.lead(px + t.PP_DUPLEX[0] + t.PP_DUPLEX_COVER[0] / 2, pz + t.PP_DUPLEX[1], R, y + 86, "WEATHERPROOF AC OUTLET (120V WR duplex\non its side; GFCI at inverter), CIRCUIT E\nCOOLER, under its clear in-use cover:\ncover off, travel plate on for transport", color=AMBER)
     v.lead(D.RIM[1] - 10, D.RIM[2] + 12, R, y + 14, f"PAN FLANGE {fmt_mm(D.FL)}, on the wall skin", color=C_DIM)
     v.lead(D.RIM[0] - 8, pz + 20, L, y + 10, "corrugated\ncontainer wall", ha="right", color=C_DIM)
@@ -114,8 +160,11 @@ def sheet6():
     w = s.view(x2 - 7, y - 14, 115, 184, k2, D.SKIN - 38, D.RIM[2] - 5, None, look="left")
     s.title(x2 + 50, y + 190, "VIEW B — CROSS-SECTION, RECESSED PAN (1:1.75)")
     s.text(x2 + 50, y + 187, f"vertical cut through the inlet and the outlet (X{fmt_num(cut_x)}), looking toward the cargo doors", fs=6.4, color=C_DIM, ha="center")
-    w.see(past=cut_x, depth=250, skip=("hull",), faint=False)
+    w.see(past=cut_x, depth=250, skip=("hull",), faint=False, glass=EP.COVERS)
     w.cut(cut_x, skip=("NEMA inlet", "WR duplex in"), fasteners=False)
+    for z in (-6.35, 6.35):
+        w.rect(D.FACE_Y - 16, pz + iy + z - 0.8, 16, 1.6, fc=PIN, lw=0.6, zorder=14)
+    w.rect(D.FACE_Y - 19, pz + iy - 2.4, 19, 4.8, fc=PIN, lw=0.6, zorder=13)
     top = y + 174
     s.text(x2 - 6, top + 6, "EXTERIOR", fs=7.4, bold=True, color=C_DIM, ha="center")
     s.text(x2 + 78, top + 6, "INTERIOR", fs=7.4, bold=True, color=C_DIM, ha="center")

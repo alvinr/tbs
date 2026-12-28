@@ -73,6 +73,7 @@ TIP_REACH = 1.2                                       # sheet mm round a leader'
 EDGE, EDGE_SHARE, COVERED = 40, 0.015, 0.03             # a label across a part's edge: how far two colors must differ (of 255), the share of the label on the second · the share of a label something may cover
 PAPER, BOX_SHARE = 248, 0.01                                      # share of a white box that may stand on parts
 LINE_W, PART_SHARE, READS, FAINT = 1.6, 0.08, 4, 3.3          # a label on a part: mm, the widest thing that counts as a line · share of its box on parts · contrast it is set for · contrast that is a fault
+LEAD_CLEAR = 0.6                                      # sheet mm a leader keeps from other labels
 LINE_COST, LABEL_GAP = 6, 6                                 # mm of leader that crossing one drawn line is worth · mm between labels side by side
 
 
@@ -87,6 +88,19 @@ def _name(q):
 
 def _over(p, b):
     return ((p[:, 0] > b[0]) & (p[:, 0] < b[2]) & (p[:, 1] > b[1]) & (p[:, 1] < b[3])).any()
+
+
+def _through(a, z, b, clear):
+    """Does the line from a to z come within `clear` of the box b? (clipped against the box's four sides)"""
+    lo, hi = 0.0, 1.0
+    for p, d, u, v in ((a[0], z[0] - a[0], b.x0 - clear, b.x1 + clear), (a[1], z[1] - a[1], b.y0 - clear, b.y1 + clear)):
+        if abs(d) < 1e-9:
+            if not u < p < v:
+                return False
+            continue
+        s, e = sorted(((u - p) / d, (v - p) / d))
+        lo, hi = max(lo, s), min(hi, e)
+    return lo < hi
 
 
 def _crossing(a, b, c, d):
@@ -526,6 +540,19 @@ class Sheet:
                 out.append(f"white box on a pale part: {name(q)}")
         return out
 
+    def _crossed(self, R, texts, box, name):
+        """Leaders that run over a label (its white box included), nearer than LEAD_CLEAR to one, or over another leader."""
+        px, out, seen = MM * self.fig.dpi, [], []
+        for q in self._leaders():
+            p = q.arrow_patch.get_transform().transform(q.arrow_patch.get_path().vertices)
+            a, z = p[0], np.array(q._get_position_xy(R))
+            for m, b in zip(texts, box):
+                if m is not q and _through(a, z, b, LEAD_CLEAR * px):
+                    out.append(f"leader of '{name(q)}' crosses: {name(m)}")
+            out += [f"leader of '{name(q)}' crosses the leader of '{who}'" for who, c, d in seen if _crossing(a, z, c, d)]
+            seen.append((name(q), a, z))
+        return out
+
     def faults(self):
         """Labels that overlap each other, sit on the drawing without a white backing, leave the page or stand needlessly far from their feature."""
         self.fig.canvas.draw()
@@ -541,13 +568,7 @@ class Sheet:
                 b = box[k]
                 if min(a.x1, b.x1) - max(a.x0, b.x0) > 1.5 and min(a.y1, b.y1) - max(a.y0, b.y0) > 1.5:
                     ink.append(f"overlap: {name(texts[i])} | {name(texts[k])}")
-        for q in texts:
-            if isinstance(q, Annotation) and q.arrow_patch is not None:
-                p = q.arrow_patch.get_path().interpolated(40).vertices
-                p = q.arrow_patch.get_transform().transform(p) if q.arrow_patch.get_transform() is not None else p
-                for m, b in zip(texts, box):
-                    if m is not q and ((p[:, 0] > b.x0 + 2) & (p[:, 0] < b.x1 - 2) & (p[:, 1] > b.y0 + 2) & (p[:, 1] < b.y1 - 2)).any():
-                        ink.append(f"leader of '{name(q)}' crosses: {name(m)}")
+        ink += self._crossed(R, texts, box, name)
         ink += [f"a longer dimension stands inside a shorter one: {a} inside {b}" for a, b in self.nested()]
         ink += [f"bought part without its thread (threads.py): {q}" for q in sorted(self.bare)]
         ink += [f"long leader ({mm:.0f}mm, a clear spot stands {spot:.0f}mm away): {name}" for name, mm, spot in self.needless()]

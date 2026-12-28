@@ -56,7 +56,7 @@ def sheet15():
     v.dv(486, 0, t.WALKWAY_WIDE_BRACKET_H, f"{fmt_mm(t.WALKWAY_WIDE_BRACKET_H)} leg", ref=W, right=True)
     v.dv(497, 0, ZS, f"{fmt_mm(ZS)} side", ref=W, right=True)
     v.dv(x0 + (YJ - 40) * k, ZC, ZS, f"{fmt_mm(ZS - ZC)} step", right=False, lbl_bg=True, shift=-7)
-    v.dv(x0 + (t.DRUM_CAGE_YD_R + 160) * k, arm, t.LT_CAGE_BOT, fmt_mm(t.LT_CAGE_BOT - arm), ref=t.DRUM_CAGE_YD_R, right=True, lbl_bg=True, perpendicular=False)
+    v.dv(x0 + (t.DRUM_CAGE_YD_R + 160) * k, arm, t.LT_CAGE_BOT, fmt_mm(t.LT_CAGE_BOT - arm), ref=t.DRUM_CAGE_YD_R, right=True, perpendicular=False, shift=7)
     v.dh(0, YJ, y0 - 4, f"{r1(YJ)} near corner — STEP UP", ref=ZS, above=False)
     v.dh(YJ, YR, y0 - 4, f"{r1(YR - YJ)} center (Z{fmt_num(ZC)})", ref=ZC, above=False)
     v.dh(YR, W, y0 - 4, f"{r1(W - YR)} far corner — STEP UP", ref=ZS, above=False)
@@ -300,9 +300,10 @@ def sheet18():
     f.cl(ye, ZS - 1, ye, ZS + R + 1)
     f.dh(ye + t.LT_STAY_EYE_W / 2, ye - t.LT_STAY_EYE_W / 2, 399, fmt_mm(t.LT_STAY_EYE_W), ref=ze)
     f.dv(X - 4, ZS, ZS + R, fmt_stock(R), ref=ye + 70, right=False)
+    lip = min((j.at for j in s.js if j.name == "Lip screw"), key=lambda q: q[1])
     f.dv(X + 80, ZS, ze, "1in (25.4mm)", ref=ye - 26, right=True)
-    b = s.view(X, 298, 76, 58, k, ye + 76, -104, look="deck")
-    s.text(X + 38, 362, "PLAN (transport, jaw pinned)", fs=6.4, ha="center", bold=True)
+    b = s.view(X, 298, 76, 62, k, ye + 76, -104, look="deck")
+    s.text(X + 24, 363, "PLAN (transport, jaw pinned)", fs=6.4, ha="center", bold=True)
     b.cut(ze, ["lf-beam-near-bot", "pe-bot", "w-pe-bot"], fasteners=False)
     deg = -t.SWING_LOCK_DEG
     b.turned_part("ty-jaw-panel-bot", deg, ze + 20, alpha=0.75, zorder=8)
@@ -313,6 +314,10 @@ def sheet18():
     u = 0.12
     b.line([ye, ye + (wall_[1] - ye) * u], [eye_[0], eye_[0] + (wall_[0] - eye_[0]) * u], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=12)
     b.cl(ye, 4, ye, -100)
+    b.hidden("lf-beam-near-bot", lw=0.7)
+    b.dh(lip[1], D.YS1, 367, r1(lip[1] - D.YS1), ref=(lip[0], lip[0]))
+    b.dv(X - 4, 0, lip[0], r1(lip[0]), ref=lip[1], right=False)
+    b.lead(lip[1], lip[0], X + 89, 372, "Ø10 up into the bottom wall, bottom\nbeam only: lip cleat (Sheet 16)")
     b.dv(X - 4, -t.LT_STAY_EYE_PIN, 0, fmt_mm(t.LT_STAY_EYE_PIN), ref=(ye, ye + 70), right=False)
     b.lead(ye - 28, -2, X + 84, 352, "3mm fillet all round, E70\n(the most the 0.120in wall takes)", color=WELD)
     b.lead(ye - 22, -62, X + 84, 332, "3001T514 JAW, ears 16mm\noff the beam")
@@ -512,7 +517,13 @@ def sheet19():
     tx = t.DOOR_TAB_X0
     p.dh(tx, tx + t.DOOR_TAB_L, y + 74, f"{fmt_mm(t.DOOR_TAB_L)} TAB", ref=t.DOOR_TAB_T)
     p.dh(*t.DOOR_TAB_BOLT_X_RANGE, y + 64, f"BOLT LINE X{t.DOOR_TAB_BOLT_X_RANGE[0]}–{t.DOOR_TAB_BOLT_X_RANGE[1]}: on a wall flat", ref=t.DOOR_TAB_T, lbl_bg=True)
-    p.dv(X - 4, 0, D.FY, f"{fmt_mm(D.FY)} BOX", ref=0, right=False)
+    p.hidden("bn-bot", lw=0.7)
+    lip = sorted(j.at for j in s.js if j.name == "Fixed lip screw")
+    for a, b in ((0, lip[0][1]), (lip[0][1], lip[1][1])):
+        p.dv(X - 4, a, b, r1(b - a), ref=lip[0][0], right=False)
+    p.dh(0, lip[0][0], y + 126, r1(lip[0][0]), ref=D.FY)
+    p.lead(lip[1][0], lip[1][1], X + 30, y + 142, "2× Ø5 in the box's bottom plate,\nfor the fixed lip cleat's screws")
+    p.dv(X - 13, 0, D.FY, f"{fmt_mm(D.FY)} BOX", ref=0, right=False)
     arrow(p, (tx - 8, t.HP_LATCH_YD), (tx + 28, t.HP_LATCH_YD), color="#C02020")
     G = X + 82
     p.text(tx + 34, t.HP_LATCH_YD + 8, "cam-latch pull,\n1 kN (assumed)", color="#C02020", fs=6.2)

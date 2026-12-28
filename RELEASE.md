@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Leader check:** it now finds a leader that clips the corner of a label or crosses another leader, on every sheet. Hinged panel Sheet 1 is cleared of its five.
+- **Color by purpose:** a sheet or view a shop makes a part from is black and white; one that shows how parts fit together is in color. Hinged panel 8, 9 and part of 14 are black and white, 12 is back in color, and the three lip-screw holes are located on 18 and 19.
 - **Weld check:** every weld against the two parts it joins and every welded stud against the wall. Its finds are decisions 134 to 136; nothing is changed yet.
 - **Every hole located, IBC frame, plate schedule, shelf and ventilation shop drawings**, which are now black and white too, and so are the light trap's and the hinged panel's, with the turnbuckle's thread drawn and the shorter dimension always nearer the part. The hole check is stricter: a chain of dimensions has to start at an edge or a center line, and a sheet that points to another one passes only when that sheet locates the hole.
 - **Walkway Sheets 4 and 6 are one sheet**, the floor-leg bracket above the butt joint and the panel's sweep. The set is 10 sheets; old Sheets 7 to 11 are now 6 to 10.

@@ -4,7 +4,7 @@
 import kernel as K
 import panel_def as D
 import tbs_constants as t
-from sheet import symbol
+from sheet import WELD, symbol
 from panel_draw import (C_CL, C_DIM, C_OUT, INT, EXT, RHS2, Sheet, arrow, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock, r1, row)
 
 R, W, ZT, ZC, ZS, H = D.R, t.C_WID, t.PANEL_Z_TOP, t.PANEL_FLOOR_GAP, t.PANEL_FLOOR_GAP_SIDE, t.C_HGT
@@ -24,6 +24,7 @@ def span(s, key, n):
 def frame_ga(n, look, subtitle, scale, head):
     """The frame in elevation, from the darkroom (Sheet 8) or from outside (Sheet 9): the same labels on mirrored sides."""
     s = Sheet(n, subtitle, scale)
+    s.MONO = True
     k, inside = 1 / 9, look == "left"
     s.title(279, 398, head, fs=10.5)
     y0 = 92
@@ -56,14 +57,14 @@ def frame_ga(n, look, subtitle, scale, head):
     v.text(mid, 1330, "CENTER-ZONE JAMB (both sides) — butts +\nwelds to the drum-cage back post's\noutboard face (cage + frame = one\nweldment); pull handle bolts here (Sheet 5)", fs=6.6)
     arrow(v, (mid - 330, 1400), (YJ + 30, 1500), color=C_OUT, lw=0.7)
     # weld marks: stitches as they are laid out, corner fillets as wedges
-    tag = lambda y, z, q: v.text(y, z, q, fs=7, color="#C03030", bold=True, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#C03030", lw=0.8))
+    tag = lambda y, z, q: v.text(y, z, q, fs=7, bold=True, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=C_OUT, lw=0.8))
     for p in s.parts:
         if p.key.startswith("w-stitch"):
             lo, hi = K.bounds(p.solid)
             v.line([(lo[1] + hi[1]) / 2] * 2, [lo[2], hi[2]], color="#C03030", lw=2.2, zorder=12)
         elif p.key.startswith(("w-top", "w-beam", "w-jamb")):
             lo, hi = K.bounds(p.solid)
-            v.circle((lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2, 13, fill=True, fc="#C03030", ec="none", zorder=12)
+            v.circle((lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2, 13, fill=True, fc=WELD, ec="none", zorder=12)
     for y in ((D.YS1 + YJ) / 2, (YJ2 + R + D.YP0) / 2):
         tag(y, ZT - 12, "W1")
         tag(y, D.ZH - 45, "W3")
@@ -254,7 +255,6 @@ def sheet11():
 
 def sheet12():
     s = Sheet(12, "DOOR-FRAME HARDWARE — CAM LATCH · HEADER PLATE", "ENLARGED DETAILS 1.2:1 AND 1:1 · VIEW 1:2")
-    s.MONO = True
     y, k, z = 128, 1.2, t.HP_LATCH_ZS[0]
     s.title(164, 402, "DETAIL A — LIFT-AND-TURN CAM LATCH (McMaster 1619A74) ON A BRIDGE TAB")
     s.text(164, 400, "plan section at a latch (looking down) · 1.2:1 · exterior/door LEFT → interior RIGHT", fs=6.6, ha="center", color=C_DIM)
@@ -370,7 +370,7 @@ def sheet13():
 def sheet14():
     s = Sheet(14, "FRAME → PIVOT-POST CONNECTION (hub hinge bracket)", "ELEVATION 1:8 · DETAIL 1:1 · BRACKET FACE 1:2")
     k, y0 = 1 / 8, 84
-    v = s.view(120, y0, 52, 300, k, 385, -60, "ELEVATION — 3 brackets up the hub", look="near")
+    v = s.view(120, y0, 52, 300, k, 385, -60, "ELEVATION — 3 brackets up the hub", look="near", shop="elevation")
     v.see(["pv-post", "hb-", "lf-pivot"], fasteners=False)
     v.line([385, -31], [0, 0], lw=1.4)
     v.cl(PX, -55, PX, 2330)
@@ -396,7 +396,7 @@ def sheet14():
     d.lead(25, D.YP0, 460, y + 146, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)")
     d.lead(PX - 10, PY + 42, 340, y - 10, "FIXED post 3½in (Ø88.9)")
     d.lead(105, 2255, 384, y + 146, "hinge bracket, solid steel")
-    e = s.view(x + 60, 92, 130, 76, 0.5, 246, t.HP_HINGE_BRKT_ZS[1] - 40, "BRACKET AND ITS WELDS, FROM THE NEAR WALL (1:2)", look="near")
+    e = s.view(x + 60, 92, 130, 76, 0.5, 246, t.HP_HINGE_BRKT_ZS[1] - 40, "BRACKET AND ITS WELDS, FROM THE NEAR WALL (1:2)", look="near", shop="bracket and welds")
     e.see(["hb-", "lf-pivot", "w-"], skip=("w-st", "w-tab", "w-beam", "w-jamb", "w-top", "w-la", "w-pe", "w-ear", "w-post", "w-df"), fasteners=False)
     e.dv(x + 196, t.HP_HINGE_BRKT_ZS[1], t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=100, right=True)
     e.lead(54, t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H + 2, x + 206, 158, "W6 fillet welds along the\nbracket's top and bottom edges", color="#B03010")

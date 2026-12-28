@@ -45,16 +45,14 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 ## The Technology
 
 **The front board doesn't move — all the perspective control is in the film plane.**
-The pinhole disc clamps against a neoprene light-seal washer under a retaining ring on four star knobs, so carriers swap in seconds: a different pinhole, or a large-format lens board (Copal/Compur) on the same Ø80 carrier. Why fixed? A pinhole is a single point, and the image is a projection *through* that point — so tilting it doesn't change the perspective. This is not a view camera, so all the perspective control is in the the film plane, which is not fixed.
+The pinhole disc clamps against a neoprene light-seal washer under a retaining ring on four star knobs, so carriers swap in seconds: a different pinhole, or a large-format lens board (Copal/Compur) on the same Ø80 carrier. Why fixed? A pinhole is a single point, and the image is a projection *through* that point — so tilting it doesn't change the perspective. This is not a view camera, so all the perspective control is in the film plane, which is not fixed.
 
 **The film plane is where it earns its keep (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing).**
-Its four corners move independently — each can slide by hand in an aluminum depth rail and lock with a clamp — which buys the full vocabulary of a large-format view camera at pinhole focal lengths: Scheimpflug focus, twisted-plane projections, convergence control. The [distortion renders](distortion-renders.md) show what that looks like — geometry you can't get any other way.
+The panel is rigid, and each of its four corners slides by hand in an aluminum depth rail and locks with a clamp — which buys the full vocabulary of a large-format view camera at pinhole focal lengths: tilt, swing and convergence control. The [distortion renders](distortion-renders.md) show what that looks like — geometry you can't get any other way.
 
 Every number here traces to a peer-reviewed source or a datasheet. The optics aren't approximated.
 
-**It runs off-grid.** A self-contained three-circuit water system covers ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints between resupply runs, recycling 40% of its water, all on 12V DC. No power connection needed.
-
-**It runs off-grid.** A self-contained three-circuit water system covers ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints between resupply runs, recycling 40% of its water. Everything runs on 12V DC from one or two 100Ah battery, topped up by a 600W solar array — solar-positive in full sun, so it generates more than it uses and keeps running indefinitely. No power or water connection needed to operate.
+**It runs off-grid.** A self-contained three-circuit water system covers ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints between resupply runs, with recycling that adds about <!-- BEGIN fact:recycle_supply_gain_pct -->50<!-- END fact:recycle_supply_gain_pct -->% to its supply. Everything runs on 12V DC from a 100Ah battery (a second is optional), topped up by a 600W solar array — solar-positive in full sun, so it generates more than it uses and keeps running indefinitely. No power or water connection needed to operate.
 
 
 ---

@@ -7,15 +7,19 @@ generate_brochure.py -- Build a TBS brochure PDF.
 Reads mkdocs.yml for page order, converts each .md source to HTML via the
 `markdown` library, then renders a combined PDF via fpdf2.
 
-Both editions write into published/assets/ (gitignored build output, not the repo root):
+All editions write into published/assets/ (gitignored build output, not the repo root):
   tbs001 (default) -- the full engineering prospectus -> published/assets/tbs-brochure.pdf
   tbs002           -- a standalone classroom brochure (teacher quick-reference
                       page + the two mini-TBS docs) -> published/assets/tbs-002-brochure.pdf
+  proposal         -- a purpose-written summary for funding applications, held under a page
+                      limit (docs/proposal-brochure.md) -> published/assets/tbs-proposal-brochure.pdf
 
-Usage:  python3 generate_brochure.py [--edition tbs001|tbs002]
+Usage:  python3 generate_brochure.py [--edition tbs001|tbs002|proposal]
 """
 
 import argparse
+import functools
+import io
 import logging
 import os
 import re
@@ -49,6 +53,8 @@ PROJECT_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__f
 MKDOCS_YML   = os.path.join(PROJECT_ROOT, "mkdocs.yml")
 DIAGRAMS_DIR = os.path.join(PROJECT_ROOT, "docs", "assets")
 ASSETS_DIR   = os.path.join(PROJECT_ROOT, "docs", "assets")
+PROPOSAL_ASSETS_DIR = os.path.join(ASSETS_DIR, "proposal")
+SITE_URL     = "https://thebigshoebox.org"
 
 # index.md in mkdocs nav is sourced from project-summary.md
 NAV_SOURCE_OVERRIDE = {"index.md": "project-summary.md"}
@@ -82,11 +88,13 @@ BROCHURE_EXCLUDE = {
 }
 
 # ── Brochure editions ────────────────────────────────────────────────────────
-# The same pipeline builds two PDFs. `--edition` selects which:
+# The same pipeline builds three PDFs. `--edition` selects which:
 #   tbs001 — the full engineering prospectus, from the mkdocs nav.
 #   tbs002 — a standalone classroom brochure: a teacher quick-reference page + the
 #            two mini-TBS docs (which still live on the site and in the TBS-001
 #            nav, but are dropped from the TBS-001 PDF via `exclude`).
+#   proposal — one source file whose level-1 headings are the chapters; the build stops if it
+#            passes `max_pages` or `max_mb` (the funder's limits).
 # The cover title is shared; each edition sets its subtitle, spec line, output, and
 # page source.
 COVER_TITLE = "The Big Shoebox Project"
@@ -105,10 +113,23 @@ EDITIONS = {
         "spec":         "Cardboard Box Camera  ·  Ø0.794mm Pinhole  ·  f/576  ·  457mm Focal Length",
         "source":       "explicit",
         "pages": [
-            {"title": "A Pinhole Camera for the Classroom", "src": "mini-tbs/mini-tbs.md",           "section": "TBS-002"},
-            {"title": "Shopping List",                      "src": "mini-tbs/mini-tbs-shopping-list.md", "section": "TBS-002"},
+            {"title": "A Pinhole Camera for the Classroom", "src": "docs/mini-tbs/mini-tbs.md",           "section": "TBS-002"},
+            {"title": "Shopping List",                      "src": "docs/mini-tbs/mini-tbs-shopping-list.md", "section": "TBS-002"},
         ],
         "teacher_page": True,
+    },
+    "proposal": {
+        "output":       "tbs-proposal-brochure.pdf",
+        "subtitle":     "A Room-Sized Pinhole Camera That Travels",
+        "spec":         f"20 ft ISO Container  ·  Ø{PH_D}mm Pinhole  ·  f/{PH_FNO}  ·  {PH_F:,.0f}mm Focal Length",
+        "source":       "chapters",
+        "src":          "docs/proposal-brochure.md",
+        "teacher_page": False,
+        "max_pages":    75,
+        "max_mb":       100,
+        "body_pt":      10.5,
+        "table_pt":     8.5,
+        "link_color":   (25, 80, 150),
     },
 }
 
@@ -385,12 +406,53 @@ _MD = markdown.Markdown(
     extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists"],
 )
 
+def _read_doc(name):
+    with open(os.path.join(PROJECT_ROOT, "docs", name), encoding="utf-8") as f:
+        return f.read()
+
+
+def expand_proposal_directives(text):
+    """Fill `proposal:section FILE | HEADING` with that level-2 section of docs/FILE, and
+    `proposal:value FILE | KEY` with the text between KEY's BEGIN/END markers there. A heading or
+    key that no longer exists stops the build. `proposal:table` keeps only the table rows of a value."""
+    def _section(m):
+        name, heading = m.group(1), m.group(2)
+        body = re.search(r"(?ms)^## " + re.escape(heading) + r"[ \t]*$(.*?)(?=^## |\Z)", _read_doc(name))
+        if not body:
+            sys.exit(f"ERROR: section '{heading}' not found in docs/{name}")
+        return re.sub(r"(?m)^---[ \t]*$", "", body.group(1)).strip()
+
+    def _value(m):
+        name, key = m.group(1), re.escape(m.group(2))
+        val = re.search(rf"<!-- BEGIN {key} -->(.*?)<!-- END {key} -->", _read_doc(name), re.DOTALL)
+        if not val:
+            sys.exit(f"ERROR: value '{m.group(2)}' not found in docs/{name}")
+        return val.group(1)
+
+    text = re.sub(r"<!-- proposal:section (\S+) \| (.+?) -->", _section, text)
+    text = re.sub(r"<!-- proposal:table (\S+) \| (\S+) -->",
+                  lambda m: "\n".join(ln for ln in _value(m).split("\n") if ln.startswith("|")), text)
+    return re.sub(r"<!-- proposal:value (\S+) \| (\S+) -->", _value, text)
+
+
+def proposal_chapters(md_path):
+    """Split the proposal source at its level-1 headings into {title, text} chapters."""
+    with open(md_path, encoding="utf-8") as f:
+        parts = re.split(r"(?m)^# (.+)$", expand_proposal_directives(f.read()))
+    return [{"title": parts[i].strip(), "text": parts[i + 1], "src": md_path, "section": None}
+            for i in range(1, len(parts), 2)]
+
+
 def md_to_html(md_path):
     """Read a .md file, return converted HTML body string."""
     if not os.path.exists(md_path):
         return f"<p><em>Source file not found: {md_path}</em></p>"
     with open(md_path, encoding="utf-8") as f:
         text = f.read()
+    return md_text_to_html(text)
+
+
+def md_text_to_html(text):
     # Brochure-only condensation: drop regions wrapped in
     #   <!-- brochure:skip -->  …detail the prospectus omits…  <!-- brochure:endskip -->
     # from the PDF only. The markers are HTML comments, so mkdocs renders the FULL content on the
@@ -408,11 +470,26 @@ def md_to_html(md_path):
 
 def resolve_image(name):
     """Return absolute path for an image basename, or None."""
-    for d in [DIAGRAMS_DIR, ASSETS_DIR, PROJECT_ROOT]:
+    for d in [DIAGRAMS_DIR, ASSETS_DIR, PROPOSAL_ASSETS_DIR, PROJECT_ROOT]:
         candidate = os.path.join(d, name)
         if os.path.exists(candidate):
             return candidate
     return None
+
+
+def site_links(html):
+    """Point links between reports at the published site, so they work from a PDF."""
+    return re.sub(r'href="([\w./-]+?)\.md(#[^"]*)?"',
+                  lambda m: f'href="{SITE_URL}/{m.group(1)}/{m.group(2) or ""}"', html)
+
+
+def figure_info(html):
+    """{image path: (caption, full page?)} from each image's alt text and `"full"` title."""
+    out = {}
+    for tag in re.findall(r"<img\b[^>]*>", html):
+        attrs = dict(re.findall(r'(\w+)="([^"]*)"', tag))
+        out[attrs.get("src")] = (_decode_html(attrs.get("alt", "")), attrs.get("title") == "full")
+    return out
 
 
 def strip_embeds(html):
@@ -521,7 +598,7 @@ def _parse_table_html(table_html):
 
     for tr_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", body_html,
                             flags=re.DOTALL | re.IGNORECASE):
-        if thead_m and tr_m.start() < thead_m.end() and tr_m.end() <= thead_m.end():
+        if thead_m and not tbody_m and tr_m.end() <= thead_m.end():
             continue
         cells = []
         imgs = []
@@ -656,6 +733,42 @@ def _clean_html_for_fpdf(html):
     return html
 
 
+# -- Print images --------------------------------------------------------------
+
+def _flatten(img):
+    """RGB copy of an image, transparency on white."""
+    from PIL import Image as PILImage
+    if img.mode == "P":
+        img = img.convert("RGBA")
+    if img.mode in ("RGBA", "LA"):
+        bg = PILImage.new("RGB", img.size, (255, 255, 255))
+        bg.paste(img, mask=img.split()[-1])
+        return bg
+    return img.convert("RGB")
+
+
+def _image_size(path):
+    from PIL import Image as PILImage
+    PILImage.MAX_IMAGE_PIXELS = None
+    with PILImage.open(path) as img:
+        return img.size
+
+
+@functools.lru_cache(maxsize=None)
+def _print_image(path, width_mm, dpi=300):
+    """The image at no more than `dpi` for its printed width: JPEG stays JPEG, drawings stay lossless."""
+    from PIL import Image as PILImage
+    img = PILImage.open(path)
+    fmt = "JPEG" if img.format == "JPEG" else "PNG"
+    img = _flatten(img)
+    w = round(width_mm / 25.4 * dpi)
+    if img.width > w:
+        img = img.resize((w, round(img.height * w / img.width)), PILImage.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, format=fmt, **({"quality": 90} if fmt == "JPEG" else {}))
+    return buf.getvalue()
+
+
 # -- PDF builder ---------------------------------------------------------------
 
 from fpdf.html import HTML2FPDF as _HTML2FPDF
@@ -702,7 +815,12 @@ class BrochurePDF(FPDF):
         self.set_auto_page_break(auto=True, margin=M_B)
         self._current_chapter = ""
         self._suppress_chrome = False   # when True, suppress header/footer
+        self._suppress_header = False   # when True, no header on the page being started
         self.edition = EDITIONS["tbs001"]   # cover strings; overridden per edition in main()
+        self.figures = {}       # image path -> (caption, full page?); empty = caption by file name
+        self._floats = []       # full-page figures waiting for the next page break
+        self.toc_log = []       # (level, title, page) as rendered
+        self.toc_pages = []     # toc_log of the previous pass, printed in the contents
 
         # Register Unicode fonts if available
         # All four variants must be registered so write_html never hits
@@ -730,6 +848,40 @@ class BrochurePDF(FPDF):
                 self.add_font("Mono", "I",  UNICODE_MONO_PATH)
                 self.add_font("Mono", "BI", UNICODE_MONO_PATH)
 
+    # -- Full-page figures -----------------------------------------------------
+
+    def add_page(self, *args, **kwargs):
+        """Place any waiting full-page figures before starting the next page, so a drawing never
+        leaves the text page before it half empty."""
+        if self._floats:
+            font = (self.font_family, self.font_style, self.font_size_pt)
+            self.flush_floats()
+            self.set_font(*font)
+            self.set_text_color(*C_BODY)
+            kwargs.setdefault("orientation", "P")
+        super().add_page(*args, **kwargs)
+
+    def flush_floats(self):
+        queue, self._floats = self._floats, []
+        for path, caption in queue:
+            self._render_full_page(path, caption)
+
+    def _render_full_page(self, path, caption):
+        w_px, h_px = _image_size(path)
+        self._suppress_header = True
+        super().add_page(orientation="L" if w_px > h_px else "P")
+        self._suppress_header = False
+        self.set_auto_page_break(auto=False)
+        box_w, box_h = self.w - 24, self.h - FOOTER_H - 24
+        scale = min(box_w / w_px, box_h / h_px)
+        w, h = w_px * scale, h_px * scale
+        self.image(io.BytesIO(_print_image(path, w)), x=(self.w - w) / 2, y=10 + (box_h - h) / 2, w=w, h=h)
+        self.set_xy(M_L, self.h - FOOTER_H - 11)
+        self.set_font(FONT_BODY, "I", 9)
+        self.set_text_color(*C_MUTED)
+        self.multi_cell(self.w - M_L - M_R, 4.5, _safe(caption), align="C")
+        self.set_auto_page_break(auto=True, margin=M_B)
+
     # -- Auto page break override ---------------------------------------------
 
     def accept_page_break(self):
@@ -744,7 +896,7 @@ class BrochurePDF(FPDF):
 
     def header(self):
         """Draw within HEADER ZONE [y=0 .. HEADER_H]. Content starts below."""
-        if self._suppress_chrome:
+        if self._suppress_chrome or self._suppress_header:
             return
         # Text at y=4, rule at y=HEADER_H-3 (leaves 3mm gap before content)
         self.set_font(FONT_BODY, "I", 7)
@@ -862,6 +1014,10 @@ class BrochurePDF(FPDF):
         self.cell(BODY_W, 12, "Table of Contents", align="L")
 
         self.set_y(34)
+        if self.toc_pages:
+            self._toc_with_pages()
+            self._suppress_chrome = False
+            return
         current_section = None
         ch_num = 0
 
@@ -891,6 +1047,18 @@ class BrochurePDF(FPDF):
                       new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
         self._suppress_chrome = False
+
+    def _toc_with_pages(self):
+        for level, title, page in self.toc_pages:
+            top = level == 1
+            if top:
+                self.ln(2.5)
+            self.set_font(FONT_BODY, "B" if top else "", 10.5 if top else 9.5)
+            self.set_text_color(*(C_DARK if top else C_BODY))
+            self.set_x(M_L + (0 if top else 5))
+            link = self.add_link(page=page)
+            self.cell(BODY_W - 20 - (0 if top else 5), 5, _safe(title), align="L", link=link)
+            self.cell(20, 5, str(page), align="R", link=link, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # -- "For Teachers" quick-reference page (TBS-002 edition only) -------------
 
@@ -1005,10 +1173,13 @@ class BrochurePDF(FPDF):
     # -- Chapter header --------------------------------------------------------
 
     def chapter_header(self, num, title, section):
-        self._current_chapter = title
-        self._suppress_chrome = True    # no header on chapter title pages
+        # add_page() draws the footer of the page being left: a dark section page must not get one
+        self._suppress_chrome = bool(section)
+        self._suppress_header = True    # no header on chapter title pages
         self.add_page()
-        self._suppress_chrome = False
+        self._suppress_chrome = self._suppress_header = False
+        self._current_chapter = title
+        self.toc_log.append((1, title, self.page_no()))
         self.set_y(M_T + 2)
 
         if section:
@@ -1084,7 +1255,11 @@ class BrochurePDF(FPDF):
 
             # ── full-page image ───────────────────────────────────────────────
             if img_path:
-                self._render_image_page(img_path)
+                caption, full = self.figures.get(img_path, (None, False))
+                if full:
+                    self._floats.append((img_path, caption))
+                else:
+                    self._render_image_page(img_path, caption=caption)
 
     # -- Heading-aware HTML renderer -------------------------------------------
 
@@ -1124,7 +1299,7 @@ class BrochurePDF(FPDF):
         # of leaving a big gap between the two titles.
         merged = []
         for frag in fragments:
-            if merged and self._HEADING_SPLIT_RE.match(frag):
+            if merged and self._HEADING_SPLIT_RE.match(merged[-1]) and self._HEADING_SPLIT_RE.match(frag):
                 prev_body = re.sub(r"<h[1-6][^>]*>.*?</h[1-6]>", "", merged[-1],
                                    flags=re.DOTALL | re.IGNORECASE).strip()
                 if not prev_body:
@@ -1133,7 +1308,7 @@ class BrochurePDF(FPDF):
             merged.append(frag)
         fragments = merged
 
-        tag_styles = _build_tag_styles()
+        tag_styles = _build_tag_styles(self.body_pt, self.edition.get("link_color", C_BODY))
         page_bottom = PAGE_H - FOOTER_H
 
         for frag in fragments:
@@ -1154,8 +1329,15 @@ class BrochurePDF(FPDF):
                 # ensure minimum keep space for the heading itself
                 elif remaining < self._HEADING_KEEP_MM:
                     self.add_page()
+                h2 = re.match(r"<h2[^>]*>(.*?)</h2>", frag, re.DOTALL | re.IGNORECASE)
+                if h2:
+                    self.toc_log.append((2, _decode_html(_TAG_RE.sub("", h2.group(1))), self.page_no()))
 
             self._render_paras(frag, tag_styles)
+
+    @property
+    def body_pt(self):
+        return self.edition.get("body_pt", 9)
 
     def _render_paras(self, html, tag_styles):
         """
@@ -1190,7 +1372,7 @@ class BrochurePDF(FPDF):
                 # Break unless para won't fit even on a fresh page
                 if para_h <= CONTENT_H:
                     self.add_page()
-            self.set_font(FONT_BODY, "", 9)
+            self.set_font(FONT_BODY, "", self.body_pt)
             self.set_text_color(*C_BODY)
             self.set_x(M_L)
             try:
@@ -1202,7 +1384,7 @@ class BrochurePDF(FPDF):
                 plain = re.sub(r"\s+", " ", plain).strip()
                 if self.page == 0:
                     self.add_page()
-                self.set_font(FONT_BODY, "", 9)
+                self.set_font(FONT_BODY, "", self.body_pt)
                 self.set_text_color(*C_BODY)
                 self.set_x(M_L)
                 self.multi_cell(BODY_W, 5, plain[:8000])
@@ -1223,10 +1405,10 @@ class BrochurePDF(FPDF):
         if not plain:
             return 0
         # Measure total text width
-        self.set_font(FONT_BODY, "", 9)
+        self.set_font(FONT_BODY, "", self.body_pt)
         tw = self.get_string_width(plain)
         n_lines = max(1, int(tw / BODY_W + 0.99))
-        line_h = 5.0  # approximate line height for 9pt
+        line_h = 5.0 * self.body_pt / 9  # approximate line height
         # Add height for headings (larger font + spacing)
         n_headings = len(re.findall(r"<h[1-6][\s>]", html_frag, re.IGNORECASE))
         heading_extra = n_headings * 8  # extra space per heading
@@ -1260,10 +1442,10 @@ class BrochurePDF(FPDF):
             return
 
         all_rows = ([header] if header else []) + rows
-        FONT_SZ = 7
-        PAD_X = 1.0      # horizontal cell padding (mm)
-        PAD_Y = 0.5      # vertical cell padding (mm)
-        LINE_H = 3.2     # line height within cells (mm)
+        FONT_SZ = self.edition.get("table_pt", 7)
+        PAD_X = FONT_SZ / 7       # horizontal cell padding (mm)
+        PAD_Y = FONT_SZ / 14      # vertical cell padding (mm)
+        LINE_H = 3.2 * FONT_SZ / 7   # line height within cells (mm)
 
         # -- Measure column widths using actual font metrics -------------------
         self.set_font(FONT_BODY, "B", FONT_SZ)
@@ -1377,6 +1559,10 @@ class BrochurePDF(FPDF):
             self.set_y(M_T + 4)
 
         if header:
+            first = _row_height(rows[0]) if rows else 0
+            if self.get_y() + _row_height(header, bold=True) + first > PAGE_H - M_B:
+                self.add_page()
+                self.set_y(M_T + 4)
             _draw_row(header, is_header=True)
 
         row_images = tdata.get("row_images", [])
@@ -1397,36 +1583,33 @@ class BrochurePDF(FPDF):
 
         self.ln(2)
 
+    def _full_size_png(self, img_path):
+        """Flatten an image to a temporary RGB PNG: (path to embed, aspect, temp file or None)."""
+        import tempfile
+        try:
+            from PIL import Image as PILImage
+            img = PILImage.open(img_path)
+            aspect = img.size[0] / img.size[1]
+            fd, tmp_path = tempfile.mkstemp(suffix=".png", prefix="tbs_img_")
+            os.close(fd)
+            _flatten(img).save(tmp_path, format="PNG")
+            return tmp_path, aspect, tmp_path
+        except Exception as e:
+            print(f"  [warn] PIL error for {img_path}: {e}", file=sys.stderr)
+            return img_path, 1.5, None
+
     def _render_image_page(self, img_path, caption=None):
         """Render an image INLINE in the text flow, capped to BODY_W x MAX_IMG_H so it does not
         dominate a page (was one dedicated full page per image, which ballooned the PDF). A page
         break happens only when the image + caption will not fit in the remaining content zone."""
         MAX_IMG_H = 118   # mm — cap so ~2 diagrams share a page; still readable
-        import tempfile
         _tmp_file = None
-        try:
-            from PIL import Image as PILImage
-            img = PILImage.open(img_path)
-            img_w_px, img_h_px = img.size
-            aspect = img_w_px / img_h_px
-            if img.mode != "RGB":
-                if img.mode == "P":
-                    img = img.convert("RGBA")
-                if img.mode in ("RGBA", "LA"):
-                    bg = PILImage.new("RGB", img.size, (255, 255, 255))
-                    bg.paste(img, mask=img.split()[-1])
-                    img = bg
-                else:
-                    img = img.convert("RGB")
-            fd, tmp_path = tempfile.mkstemp(suffix=".png", prefix="tbs_img_")
-            os.close(fd)
-            img.save(tmp_path, format="PNG")
-            embed_src = tmp_path
-            _tmp_file = tmp_path
-        except Exception as e:
-            print(f"  [warn] PIL error for {img_path}: {e}", file=sys.stderr)
-            embed_src = img_path
-            aspect = 1.5
+        if img_path in self.figures:
+            w_px, h_px = _image_size(img_path)
+            aspect = w_px / h_px
+            embed_src = io.BytesIO(_print_image(img_path, min(BODY_W, MAX_IMG_H * aspect)))
+        else:
+            embed_src, aspect, _tmp_file = self._full_size_png(img_path)
 
         # Scale to fit BODY_W x MAX_IMG_H, preserving aspect.
         fit_w = BODY_W
@@ -1434,7 +1617,8 @@ class BrochurePDF(FPDF):
         if fit_h > MAX_IMG_H:
             fit_h = MAX_IMG_H
             fit_w = fit_h * aspect
-        caption_h = 6
+        caption_pt = self.edition.get("table_pt", 7)
+        caption_h = 6 if img_path not in self.figures else 16
 
         # Break to a new page if the figure + caption won't fit. Disable auto-break during placement
         # so fpdf never reflows the explicitly-positioned image, and clamp the top into the content
@@ -1455,10 +1639,10 @@ class BrochurePDF(FPDF):
         if not caption:
             caption = os.path.splitext(os.path.basename(img_path))[0]
         self.set_x(M_L)
-        self.set_font(FONT_BODY, "I", 7)
+        self.set_font(FONT_BODY, "I", caption_pt)
         self.set_text_color(*C_MUTED)
-        self.cell(BODY_W, 4, _safe(caption), align="C")
-        self.ln(6)
+        self.multi_cell(BODY_W, 4, _safe(caption), align="C")
+        self.ln(2)
         self.set_text_color(*C_BODY)
 
 
@@ -1506,7 +1690,7 @@ def _split_at_images(html):
     return cleaned
 
 
-def _build_tag_styles():
+def _build_tag_styles(body_pt=9, link_color=C_BODY):
     """Return tag_styles dict for write_html (uses fpdf2 FontFace API)."""
     from fpdf.fonts import FontFace, TextStyle
     from fpdf.html import DEFAULT_TAG_STYLES
@@ -1529,10 +1713,10 @@ def _build_tag_styles():
     # code/pre: monospace so code/config reads as FIXED-WIDTH (the styling the reports need).
     code_font = FONT_MONO   # "Mono" (Andale Mono / Monaco / DejaVu Mono) or Courier (ASCII fallback)
     return {
-        "h1": hts("B",  15, C_ACCENT, "h1"),
-        "h2": hts("B",  13, C_DARK,   "h2"),
-        "h3": hts("B",  11, C_DARK,   "h3"),
-        "h4": hts("BI", 10, C_DARK,   "h4"),
+        "h1": hts("B",  15 + body_pt - 9, C_ACCENT, "h1"),
+        "h2": hts("B",  13 + body_pt - 9, C_DARK,   "h2"),
+        "h3": hts("B",  11 + body_pt - 9, C_DARK,   "h3"),
+        "h4": hts("BI", 10 + body_pt - 9, C_DARK,   "h4"),
         "h5": hts("BI",  9, C_DARK,   "h5"),
         "h6": hts("I",   9, C_MUTED,  "h6"),
         "code": FontFace(
@@ -1543,45 +1727,23 @@ def _build_tag_styles():
             family=code_font, size_pt=7, color=C_BODY,
             fill_color=(235, 235, 240),
         ),
-        "ol":         ts("",   9, C_BODY),
-        "ul":         ts("",   9, C_BODY),
-        "li":         ts("",   9, C_BODY),
-        "p":          ts("",   9, C_BODY),
-        "blockquote": ts("",   9, C_BODY),
-        "a":          ts("",   9, C_BODY),
-        "em":         ts("I",  9, C_BODY),
-        "strong":     ts("B",  9, C_BODY),
+        "ol":         ts("",   body_pt, C_BODY),
+        "ul":         ts("",   body_pt, C_BODY),
+        "li":         ts("",   body_pt, C_BODY),
+        "p":          ts("",   body_pt, C_BODY),
+        "blockquote": ts("",   body_pt, C_BODY),
+        "a":          ts("",   body_pt, link_color),
+        "em":         ts("I",  body_pt, C_BODY),
+        "strong":     ts("B",  body_pt, C_BODY),
     }
 
 
 # -- Main ----------------------------------------------------------------------
 
-def main():
-    ap = argparse.ArgumentParser(description="Build a TBS brochure PDF.")
-    ap.add_argument("--edition", choices=sorted(EDITIONS), default="tbs001",
-                    help="tbs001 = full engineering prospectus (default); "
-                         "tbs002 = standalone classroom brochure")
-    args = ap.parse_args()
-    cfg = EDITIONS[args.edition]
-    # Generated brochures are build artifacts — write them into published/assets/ (gitignored),
-    # not the repo root. The TBS-002 booklet is served from there; publish.sh keeps the big
-    # TBS-001 prospectus out of the deployed site (generated after the build, stale copy cleared
-    # before it) so it stays a local-only artifact.
-    out_dir = os.path.join(PROJECT_ROOT, "published", "assets")
-    os.makedirs(out_dir, exist_ok=True)
-    output_pdf = os.path.join(out_dir, cfg["output"])
-
-    if cfg["source"] == "nav":
-        print(f"Parsing navigation from {MKDOCS_YML}...")
-        pages = parse_nav(MKDOCS_YML, cfg.get("exclude", frozenset()))
-    else:
-        pages = [{"title": p["title"],
-                  "src": os.path.join(PROJECT_ROOT, p["src"]),
-                  "section": p["section"]} for p in cfg["pages"]]
-    print(f"  {len(pages)} unique pages found ({args.edition})")
-
+def build_pdf(cfg, pages, toc_pages=()):
     pdf = BrochurePDF()
     pdf.edition = cfg
+    pdf.toc_pages = list(toc_pages)
 
     print("Building cover page...")
     pdf.cover_page(pages)
@@ -1606,22 +1768,67 @@ def main():
             pdf.section_break(section)
         prev_section = section
 
-        html_body = md_to_html(src)
-        html_body = rewrite_image_srcs(html_body)
-        # Strip first h1 — already rendered by chapter_header
-        html_body = re.sub(r'<h1[^>]*>.*?</h1>\s*', '', html_body,
-                           count=1, flags=re.DOTALL)
+        if "text" in page:
+            html_body = rewrite_image_srcs(site_links(md_text_to_html(page["text"])))
+            # One paragraph per bullet: the shared <br> list layout sets wrapped lines too tight at this body size.
+            html_body = re.sub(r"<li>(.*?)</li>", r"<p>•  \1</p>", html_body, flags=re.DOTALL)
+            html_body = re.sub(r"</?ul>", "", html_body)
+            pdf.figures.update(figure_info(html_body))
+        else:
+            html_body = rewrite_image_srcs(md_to_html(src))
+            # Strip first h1 — already rendered by chapter_header
+            html_body = re.sub(r'<h1[^>]*>.*?</h1>\s*', '', html_body,
+                               count=1, flags=re.DOTALL)
 
         pdf.chapter_header(i, title, section)
         pdf.chapter_body(html_body)
+        pdf.flush_floats()
 
         print(f"  [{i:2d}/{len(pages)}] {title}  ({basename})  "
               f"pp {page_before+1}-{pdf.page_no()}")
+    return pdf
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Build a TBS brochure PDF.")
+    ap.add_argument("--edition", choices=sorted(EDITIONS), default="tbs001",
+                    help="tbs001 = full engineering prospectus (default); "
+                         "tbs002 = standalone classroom brochure; "
+                         "proposal = page-limited summary for funding applications")
+    args = ap.parse_args()
+    cfg = EDITIONS[args.edition]
+    # Generated brochures are build artifacts — write them into published/assets/ (gitignored),
+    # not the repo root. The TBS-002 booklet is served from there; publish.sh keeps the big
+    # TBS-001 prospectus out of the deployed site (generated after the build, stale copy cleared
+    # before it) so it stays a local-only artifact.
+    out_dir = os.path.join(PROJECT_ROOT, "published", "assets")
+    os.makedirs(out_dir, exist_ok=True)
+    output_pdf = os.path.join(out_dir, cfg["output"])
+
+    if cfg["source"] == "chapters":
+        pages = proposal_chapters(os.path.join(PROJECT_ROOT, cfg["src"]))
+    elif cfg["source"] == "nav":
+        print(f"Parsing navigation from {MKDOCS_YML}...")
+        pages = parse_nav(MKDOCS_YML, cfg.get("exclude", frozenset()))
+    else:
+        pages = [{"title": p["title"],
+                  "src": os.path.join(PROJECT_ROOT, p["src"]),
+                  "section": p["section"]} for p in cfg["pages"]]
+    print(f"  {len(pages)} unique pages found ({args.edition})")
+
+    pdf = build_pdf(cfg, pages)
+    if cfg["source"] == "chapters":
+        pdf = build_pdf(cfg, pages, toc_pages=pdf.toc_log)     # second pass: page numbers in the contents
+        if pdf.page_no() > cfg["max_pages"]:
+            sys.exit(f"ERROR: {pdf.page_no()} pages; the {args.edition} edition is limited to {cfg['max_pages']}")
 
     print(f"\nWriting {output_pdf}...")
     pdf.output(output_pdf)
 
     size_mb = os.path.getsize(output_pdf) / 1_048_576
+    if size_mb > cfg.get("max_mb", float("inf")):
+        os.unlink(output_pdf)
+        sys.exit(f"ERROR: {size_mb:.1f} MB; the {args.edition} edition is limited to {cfg['max_mb']} MB")
     print(f"Done. {pdf.page_no()} pages, {size_mb:.1f} MB -> {output_pdf}")
 
 

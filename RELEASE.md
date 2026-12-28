@@ -31,6 +31,9 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
+- **Proposal brochure (new PDF edition):** a 55-page summary for funding applications, built with `generate_brochure.py --edition proposal` from `docs/proposal-brochure.md` (vision, optics, each system with a 3D view, chemistry, building, budget, drawings). The build stops above 75 pages. It is not part of the site.
+- **PDF builder fixes, all editions:** some tables lost their first row; the classroom booklet printed "Source file not found" in place of its two chapters; a table header could be left alone at the foot of a page.
+- **Funding Proposal and Home page:** recycling adds about 50% to the water supply (both said 40%); one battery, second optional; the film panel is described as rigid; Home's repeated off-grid paragraph removed.
 - **Funding Proposal corrected:** "largest portable" replaces "largest operative", with the earlier room-scale cameras named and linked; print size reads 13'7" × 6'4" throughout (one copy had a broken marker and said 14'5"); film corners described with their rod ends, not the retired U-joint (cost tables too); duplicate exposure paragraph removed; license wording matches AGPLv3.
 - **Parallel-branch working set-up.** Each git worktree is pinned to one branch (`tbs.branch`), and the
   commit hook refuses a commit on any other branch. `publish.sh` deploys and `release.sh` releases only

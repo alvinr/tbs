@@ -88,11 +88,11 @@ The image is a central projection through the pinhole point. Tilt and swing are 
 
 The holder passes full light to about 54° off the axis on the diagonals through the star knobs and 58° or more elsewhere. The racked-back film lies well inside that, but a film rolled forward, or tilted or swung at mid-rail, reaches past it. Depths are from the pinhole wall:
 
-- **Flat:** the whole picture gets full light with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back. Nearer, the edges darken; nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1200<!-- END fact:fp_lit_corner_mm -->mm the corners go black.
-- **Tilted or swung at mid-rail:** the edge toward the pinhole goes black (8% of the picture at 20° tilt, 14% at 12° swing).
-- **Tilted or swung, then rolled fully back:** the whole picture is lit up to 30° tilt or 12° swing alone. At 40° tilt 1% goes black, at 20° swing 9%.
+- **Flat:** the whole picture gets full light with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back. Nearer, the edges darken; nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1170<!-- END fact:fp_lit_corner_mm -->mm the corners go black.
+- **Tilted or swung at mid-rail:** the edge toward the pinhole goes black (7% of the picture at 20° tilt, 14% at 12° swing).
+- **Tilted or swung, then rolled fully back:** the whole picture is lit up to 30° tilt or 12° swing alone. At 40° tilt 1% goes black, at 20° swing 8%.
 
-What makes the black areas depends on the direction. To the sides it is the edge of the cut in the container wall, from 61° off the axis. On the diagonals it is the star knobs, from 55°. Above and below it is the pinhole carrier, from about 65°; the aperture plate behind it would stop the light 1° later, so a wider countersink would gain almost nothing. Light also falls off naturally toward the edges, as it does from any pinhole.
+What makes the black areas depends on the direction. To the sides it is the edge of the cut in the container wall, from 62° off the axis. On the diagonals it is the star knobs, from 55°. Above and below it is the pinhole carrier, from about 65°; the aperture plate behind it would stop the light 1° later, so a wider countersink would gain almost nothing. Light also falls off naturally toward the edges, as it does from any pinhole.
 
 ![Image Coverage — light on the picture by film position](assets/image-coverage.png)
 
@@ -108,7 +108,7 @@ The neoprene washer, seated on the floor of the Ø82 seat (the aperture plate's 
 
 ## 6. Wall Mounting
 
-The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø150 aperture** cut through the corrugation. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in [Appendix A](#appendix-a-fabrication-drawings).
+The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->170<!-- END fact:pdh_wall_apt_mm -->mm aperture** cut through the corrugation, whose edge stands 7mm outside the M6 holes and leaves 35mm of wall behind the adapter's rim all round. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 

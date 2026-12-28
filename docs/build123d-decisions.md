@@ -25,10 +25,12 @@ a sign-off is never out of date without showing it.
 | Water system (`water`) | 3 | Not reviewed yet | | | | |
 | Water panel (`waterpanel`) | 4 | Not reviewed yet | | | | |
 | Spray bar and tray (`spray`) | 18 | Reviewed 2026-12-27, six points, **not signed off** | | "1. sheet 3- show the walkway with a lower alpha so the whole varriage can be seen 2. sheet 7 - nozzel connection, show as a barbed connection 3. sheet4 - show nozzel as a barded connection 4. sheet 5 - show an extra cable tie between the last barb and the pipe terminator 5. sheet 10 - whould be black and whie 6. tray=slope sheet 3/4 - not clear how the water rides over the join". On point 6: "water flowing over, the lapped plates shoudl form a cascade, like a wier, nit a dam" | To do | |
-| Tote frame (`ibc`) | 16 | Not reviewed yet | | | | |
+| IBC frame (`ibc`) | 8: `ibc-frame-sheet1` to `6`, `8` and `9` | Signed off by the owner, no changes asked for | 2026-12-27 | "ibc frame feedback - approved" | | None yet. To come: Sheets 4, 5 and 8 in black and white, as the owner approved for every fab sheet. Any other change to these sheets goes to the owner first |
+| IBC plate schedule (`ibc`) | 3: `ibc-plate-schedule-sheet1` to `3` | Not reviewed yet | | | | |
+| IBC stacking (`ibc`) | 6: `ibc-stacking-sheet1` to `6` | Not reviewed yet | | | | |
 | Electrical (`electrical`) | 12 | Not reviewed yet | | | | |
 | Ventilation (`vent`) | 5 | Not reviewed yet | | | | |
-| Pinhole disc holder (`disc`) | 5 | Reviewed 2026-12-27, one point, **not signed off** | | "1. need to have dim enstions for all the hole centers re-do and I will review again" | Done 2026-12-27: Sheets 1, 2 and 5 dimension every hole center, across and up, hole to hole and from the centerlines; Sheets 2 and 5 are black and white; two pointers moved on Sheets 1 and 3. Ready for a second look | |
+| Pinhole disc holder (`disc`) | 5: `pinhole-disc-holder-sheet1` to `5` | Signed off by the owner, after a second review with its one change in | 2026-12-27 | First review: "1. need to have dim enstions for all the hole centers re-do and I will review again". Second review: "1. sheet3/4 - seat deatil, cut the corrugated wall shorter so that its clear of the plate bolt hole can be signed off when that is done" | First review: Sheets 1, 2 and 5 dimension every hole center, across and up, hole to hole and from the centerlines; Sheets 2 and 5 are black and white; two pointers moved on Sheets 1 and 3 (`d9dc6d150`). Second review: the hole in the corrugated wall is Ø170, was Ø150, so its edge stands 7mm clear of the adapter's M6 holes: Sheets 3, 4 and 5, the 3D model and the two reports | None |
 | Shelf (`shelf`) | 5 | Not reviewed yet | | | | |
 | Container (`container`) | 8 | Not reviewed yet | | | | |
 | Mini TBS (`mini`) | 1 | Not reviewed yet | | | | |
@@ -260,7 +262,7 @@ Each has a before/after picture; the path is under *Details*.
 
 ### 2. The pinhole adapter does not close against the wall
 
-- **Problem:** drawn at true size, the Ø240 adapter touches the wall only on the inner flat, which is 72mm wide. The Ø150 cut removes that flat at pinhole height,
+- **Problem:** drawn at true size, the Ø240 adapter touches the wall only on the inner flat, which is 72mm wide. The Ø170 cut removes that flat at pinhole height,
   so the two sides of the adapter stand up to 30mm off the wall, and daylight and rain can come in around it. Today's Sheet 3 draws the wall with its axial scale stretched and
   its folds shrunk, which hides this. No report describes a seal there.
 - **Choices:** (a) weld two formed closure strips from the adapter's rim to the corrugation; (b) use a square adapter wide enough to reach the next inner flats
@@ -2380,7 +2382,7 @@ The fixes belong on `tidy-up`.
 | E3 | `film-plane-mechanism` and `overview` labels | "Film plane 4174 x 1985": the frame is 4174 × 1973mm |
 | E4 | `electrical` model, Cct C2 feed | **Fixed with decision 94.** Two cable bends have a 3.5mm radius on a cable drawn 12mm thick, so they cannot be bent as drawn |
 | E5 | `water` model, all scenes | **Fixed.** A 52° lens, as in the other models. Was: The camera asks for a parallel view 52 units tall where a 52° lens was probably meant; the web viewer sizes the view to the parts instead |
-| E6 | `pinhole-report.md`, wall aperture section | Says the Ø150 cut clears "the front board's Ø110 scene-side taper bore": the board now has a straight Ø72 bore |
+| E6 | `pinhole-report.md`, wall aperture section | **Fixed.** Was: Said the Ø150 cut clears "the front board's Ø110 scene-side taper bore": the board now has a straight Ø72 bore |
 | E7 | Spray Bar Sheet 3; `generate_spray_bar_diagram.py` | Walkway slits are drawn 220 and 218mm long. The decks stand 10mm off the wall and the near one is 500mm wide there, so they are 430 and 228mm. The walkway model has no slit at all |
 | E8 | `generate_pinhole_water_panel.py:213` | **Fixed.** The bolts are at X1721 and X3188. Was: Tray seam bolts are measured from the wrong panel edge (X1719 / 3190); the drawings and the constant give X1721 / 3188 |
 | E9 | Spray bar in the 3D models | **Fixed.** The bar is drawn 6mm higher, its wheels on the floor at mid-tray. Was: The bar sits about 5.5mm low: its wheels are at Z20 but the tray floor at mid-tray is Z25 to 26 |

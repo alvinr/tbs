@@ -268,7 +268,7 @@ def draw_sheet3():
         inner = [(x + wt, yy) for (x, yy) in reversed(ext)]
         axsec.add_patch(mpatches.Polygon(ext + inner, closed=True, fc='#C9C9C9', ec=C_OUT, lw=1.0, hatch='xx', zorder=3))
     for sgn in (-1, 1):
-        # corrugated wall (Ø150 aperture) — trapezoid flute; adapter welds to the interior crests
+        # corrugated wall, cut PDH_WALL_APT — trapezoid flute; adapter welds to the interior crests
         y0, y1 = (ry + sgn * sy(PDH_WALL_APT / 2), ry + sgn * rad)
         corr_sheet(y0, y1)
         # adapter (Ø120 aperture) — steel, welded

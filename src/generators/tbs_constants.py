@@ -688,10 +688,11 @@ assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_TS_PCD - PDH_TS_KNOB_D) / 2 >= 
 PDH_ADAPT_OD      = 240   # adapter plate Ø (A36 steel, welded to the wall crests)
 PDH_ADAPT_T       = 0.25 * 25.4   # 6.35 — 1/4in A36 hot-rolled plate (imperial stock)
 PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the clear cone (pdh_ray_r)
-PDH_WALL_APT      = 150   # aperture cut through the corrugated container wall (> the adapter aperture)
+PDH_WALL_APT      = 170   # aperture cut through the corrugated container wall: outside the adapter's M6 holes, so its edge crosses none of them
+assert (PDH_WALL_APT - PDH_MOUNT_BC - 6) / 2 >= 5, "the wall cut stands at least 5mm clear of the adapter's M6 holes"
+assert (PDH_ADAPT_OD - PDH_WALL_APT) / 2 >= 30, "at least 30mm of wall behind the adapter's rim"
 # Mount-bolt grip: thread in the tapped adapter = length − washer − plates − gasket. It must reach ≥0.8·D (4.8mm for
-# M6) with the gasket free, and must not pass the adapter's wall-side face, where the Ø150 wall cut runs along the
-# bolt circle, with the gasket clamped.
+# M6) with the gasket free, and must not pass the adapter's wall-side face with the gasket clamped.
 PDH_MOUNT_ENGAGE  = round(PDH_MOUNT_BOLT_L - PDH_MOUNT_WASHER_T - PDH_PLATE_T - PDH_GASKET_T, 2)   # = 5.14 (gasket free)
 PDH_MOUNT_ENGAGE_MAX = round(PDH_MOUNT_BOLT_L - PDH_MOUNT_WASHER_T - PDH_PLATE_T - PDH_GASKET_T_INST, 2)   # = 5.5 (clamped)
 assert 0.8 * 6 <= PDH_MOUNT_ENGAGE and PDH_MOUNT_ENGAGE_MAX <= PDH_ADAPT_T, f"M6×{PDH_MOUNT_BOLT_L} mount bolt: {PDH_MOUNT_ENGAGE}–{PDH_MOUNT_ENGAGE_MAX}mm of thread in the {PDH_ADAPT_T}mm adapter"
@@ -784,7 +785,7 @@ WALL_T            = CONTAINER_CORRUGATION_DEPTH   # container wall depth (mm) dr
 
 
 # Film flat: how far back it must stand for the pinhole to light the picture (Yd, mm; traced and checked by src/cad/image_light.py).
-FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1370, 1200             # full light all over · no black corner
+FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1370, 1170             # full light all over · no black corner
 
 
 def pdh_ray_r(d):

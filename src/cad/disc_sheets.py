@@ -180,7 +180,7 @@ def sheet3():
     for q in (-1, 1):                                         # the weld all round the adapter's rim, at the size today's sheet shows
         v.poly([(D.AD0, q * a), (D.AD0, q * (a + 4)), (D.AD0 + 4, q * a)], fc=S.WELD, zorder=9)
     lead = lambda x, z, px, py, q, **k: v.lead(x, z, px, py, q, **k)
-    lead(D.AD0 - 0.8, 112, 62, 352, f"CORRUGATED WALL\n{fmt_dia(t.PDH_WALL_APT)} CUT", ha="right")
+    lead(D.AD0 - 0.8, 112, 62, 352, f"CORRUGATED WALL\n{fmt_dia(t.PDH_WALL_APT)} CUT, {fmt_mm((t.PDH_WALL_APT - t.PDH_MOUNT_BC - 6) / 2)} CLEAR\nOF THE M6 HOLES", ha="right")
     lead(-D.GT / 2, -t.PDH_PLATE_OD / 2 + 6, 62, 150, f"3/32in NEOPRENE GASKET\n(full face, {fmt_dia(t.PDH_GASKET_ID)} bore)", ha="right")
     right = 182
     lead(D.AD0 + 4, 104, right, 366, f"WALL-FRAME ADAPTER (welded)\n{fmt_dia(t.PDH_ADAPT_APT)} apt · {t.PDH_MOUNT_N}× M6 TAP @ {fmt_dia(t.PDH_MOUNT_BC)}")
@@ -258,7 +258,7 @@ def sheet5():
     a.lead(-m - 2, m + 2, 176, y + 134, f"{t.PDH_MOUNT_N}× M6 TAP THRU\non {fmt_dia(mount)} B.C. at 45°")
     a.text(a.sx * 28, -16, f"{fmt_dia(t.PDH_ADAPT_APT)} THRU\naperture", fs=6.2, color=C_DIM)
     a.dh(-t.PDH_ADAPT_OD / 2, t.PDH_ADAPT_OD / 2, y - 15, f"{fmt_dia(t.PDH_ADAPT_OD)} OD", above=False, ref=0)
-    s.text(102, y - 48, f"A36 steel plate · {fmt_dia(t.PDH_ADAPT_OD)} × {fmt_stock(t.PDH_ADAPT_T)} · welded to the corrugation\nthe wall's {fmt_dia(t.PDH_WALL_APT)} cut runs behind the bolt circle", ha="center", color=C_DIM)
+    s.text(102, y - 48, f"A36 steel plate · {fmt_dia(t.PDH_ADAPT_OD)} × {fmt_stock(t.PDH_ADAPT_T)} · welded to the corrugation\nthe wall's {fmt_dia(t.PDH_WALL_APT)} cut stands {fmt_mm((t.PDH_WALL_APT - t.PDH_MOUNT_BC - 6) / 2)} outside the M6 holes", ha="center", color=C_DIM)
     b.see(["board"], fasteners=False)
     axes(b, 44)
     for d in (t.PDH_LENS_COPAL0, t.PDH_LENS_COPAL3):

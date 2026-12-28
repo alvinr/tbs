@@ -1275,6 +1275,11 @@ container_corr_valley_mm:
   constant: CONTAINER_CORR_VALLEY
   unit: mm
   owner: build-checkpoints.md
+# INJECTION-ONLY
+pdh_wall_apt_mm:
+  constant: PDH_WALL_APT
+  unit: mm
+  owner: pinhole-report.md
 ph_h_mm:
   constant: PH_H
   unit: mm

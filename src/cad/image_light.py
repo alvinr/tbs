@@ -28,9 +28,9 @@ POSES = {"square, racked back": (0, 0, t.FP_Y), "square, Yd 1850": (0, 0, 1850),
          "tilt -40°": (-t.MAX_TILT_DEG, 0, MID), "tilt 40°, swing 17°": (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT, MID)}
 EYE = np.array([t.PH_X, t.PH_INBOARD, t.PH_H])
 FRONT = -F.LT - t.DIBOND_T - t.MAG_TAPE_T - t.MUSLIN_T       # the muslin's face, from the frame's back
-LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 0), "square, mid-rail": (0.2, 7.8), "square, fully forward": (87.0, 90.6),
-       "swing 12°": (14.3, 17.5), "swing -12°": (14.3, 17.5), "swing 28°": (23.4, 25.5), "swing -28°": (23.4, 25.5), "tilt 20°": (8.4, 12.6), "tilt 40°": (15.0, 18.0), "tilt -40°": (15.0, 18.0),
-       "tilt 40°, swing 17°": (15.7, 19.2)}              # % of the picture with no light, and with less than full, as designed
+LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 0), "square, mid-rail": (0, 6.3), "square, fully forward": (86.9, 90.5),
+       "swing 12°": (13.6, 17.1), "swing -12°": (13.6, 17.1), "swing 28°": (23.1, 25.4), "swing -28°": (23.1, 25.4), "tilt 20°": (7.1, 11.8), "tilt 40°": (13.9, 17.4), "tilt -40°": (13.9, 17.4),
+       "tilt 40°, swing 17°": (14.7, 18.9)}              # % of the picture with no light, and with less than full, as designed
 KEPT = os.path.join(os.path.dirname(t.__file__), "image_coverage.npz")
 ROLLED = [(10, 0), (20, 0), (30, 0), (t.MAX_TILT_DEG, 0), (0, 5), (0, 12), (0, 20), (0, t.MAX_SWING_DEG), (10, 10), (20, 10), (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT)]
 STOP_SHORT = 50                                                             # mm short of its rack-back stop the first skate halts (operating manual, 1.9)

@@ -84,7 +84,7 @@ def long_section():
     v.dv(px(-960), 0, t.PH_H, f"PH H={fmt_num(t.PH_H)}mm", ref=(0, t.PH_X))
     v.dv(px(6060), 0, zlo, f"Rail offset\n{fmt_num(zlo)}mm", ref=t.RAIL_X_R, right=True)
     v.dv(px(6060), zhi, H, f"Rail offset\n{fmt_num(H - zhi)}mm", ref=t.RAIL_X_R, right=True)
-    v.lead(t.PH_X + 95, t.PH_H - 20, px(2905), y + 133, f"Pinhole {PH}\nX={fmt_mm(t.PH_X)}\nH={fmt_num(t.PH_H)}mm", color=RED, **WHITE)
+    v.lead(t.PH_X + 60, t.PH_H - 65, px(2600), y + 72, f"Pinhole {PH}\nX={fmt_mm(t.PH_X)}\nH={fmt_num(t.PH_H)}mm", color=RED, **WHITE)
     v.lead(t.EVAP_DUCT_X - 80, t.EVAP_DUCT_Z - 60, px(520), y + 110, f"DUCT\n{fmt_dia(t.EVAP_DUCT_D)}", **WHITE)
     s.text(14, 150, "DRAWING REFERENCE", bold=True, fs=8)
     for half in (0, 1):
@@ -160,8 +160,8 @@ def floor_plan():
     v.text(3760, 262, f"WALKWAY {fmt_mm(t.WALKWAY_W)}", fs=6, **WHITE)
     v.text(2780, 380, "WIDENED\n500mm", fs=6, **WHITE)
     v.text(430, 800, f"EGRESS PATH\n{fmt_mm(W)} CLEAR\n(FULL WIDTH)", fs=6, color=GREEN, rotation=90, **WHITE)
-    v.lead(2500, 640, px(2780), py(620), "Spray bar's arm and pole", fs=6, **WHITE)
-    v.lead(WD.SLIT[0], 440, px(2230), py(440), "Slit for the pole,\nnear and far deck", ha="right", fs=6, **WHITE)
+    v.lead(t.SPRAY_BAR_SLIT_X + t.SPRAY_POLE_OD / 2, 580, px(2620), py(590), "Spray bar's arm and pole", fs=6, **WHITE)
+    v.lead(WD.SLIT[1], 250, px(2600), py(250), "Slit for the pole,\nnear and far deck", fs=6, **WHITE)
     v.text(730, 1720, f"DRUM-EXIT\nPUNCH-OUT\n{fmt_mm(t.WALKWAY_LEFT_WIDE_W)}", fs=6, **WHITE)
     # transport pose
     leaf = [swung(*q) for q in ((0, t.PANEL_CUT_YD), (0, t.DRUM_CAGE_YD_L), (t.BAY_FRONT_X, t.DRUM_CAGE_YD_L), (t.BAY_FRONT_X, t.DRUM_CAGE_YD_R), (0, t.DRUM_CAGE_YD_R), (0, t.PIVOT_YD), (t.HP_CORNER_X1, t.PIVOT_YD), (t.HP_CORNER_X1, t.PANEL_CUT_YD))]

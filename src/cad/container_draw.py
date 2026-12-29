@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """container_draw.py — what the whole-container drawings share: the parts worth drawing, zone bands, legends, labels on things."""
+import re
+
 import container_all as A
 import container_def as C
 import kernel as K
@@ -19,13 +21,16 @@ PH = f"Ø{t.PH_D}mm"
 WHITE = dict(bbox=dict(fc="white", ec="none", pad=1.0))
 OUTSIDE = ("Solar Array/", "Image Cone/", "Optical Cone/")                  # stands in front of the doors · the image and its rays
 LOOKS = {"Muslin": "#E4ECF4", "ACM backing": "#B8D4E8", "Depth rail": None, "Rail lip": None}
+RUN = re.compile(r"elbow|hose|cord|cable|wire|line|supply|ground|loop|trunk", re.I)     # one long run built from short pieces
+FITTING = re.compile(r"clamp|clip|screw|stud|nut|bolt|washer|rivet|tie|strap|lug|gland|anchor", re.I)
 
 
 def contents(small=40):
-    """The assembled parts worth drawing at a scale of about 1:15."""
+    """The assembled parts worth drawing at a scale of about 1:15. A run of hose or wire keeps its short pieces, or it shows gaps."""
     out = []
     for p in A.contents():
-        if p.key.startswith(OUTSIDE) or max(b - a for a, b in zip(*K.bounds(p.solid))) < small:
+        run = RUN.search(p.name) and not FITTING.search(p.name)
+        if p.key.startswith(OUTSIDE) or not run and max(b - a for a, b in zip(*K.bounds(p.solid))) < small:
             continue
         if p.alpha <= 0.35:                                  # what the 3D view shows see-through is left off, so that the gear behind it shows
             p.alpha = 0.3

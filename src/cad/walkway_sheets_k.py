@@ -72,9 +72,14 @@ def sheet5():
     s.MONO = True
     k, y, faint = 1 / 6.5, 82, dict(color="#555555", lw=0.6, ls=(0, (4, 2.5)), zorder=8)
     cuts, (y0, y1), sz = cp.SHIRT_CUTS, (WP.YN, WP.YN + cp.YW_CUT), cp.SHIRT_Z0
-    v = face(s, 46, y, k, "rear", "right", "REAR BOARD\n1 OFF (1:6.5)", side=10)
+    v = face(s, 46, y, k, "rear", "right", "REAR BOARD\n1 OFF (1:6.5)", side=16)
     for q in (y0 + t.W7_PLY_CHAMFER, y1 - t.W7_PLY_CHAMFER):
         v.line([q, q], [t.CPANEL_Z0, K.bounds(s.by["rear"].solid)[1][2]], **faint)
+    (a, b, c, d), z0, r = cp.REAR_CUTS[0], t.CPANEL_Z0, cp.X3_HOLE_R
+    v.dv(39, z0, c, mm(c - z0), ref=b, fs=5.2)
+    v.dv(39, c, d, mm(d - c), ref=b, fs=5.2)
+    v.dh(b, a - r, y + (c - z0) * k - 3, mm(b - a + r), ref=c, above=False, fs=5, shift=9)
+    v.lead(a - r, (c + d) / 2, 73.5, y + ((c + d) / 2 - z0) * k + 9, f"NOTCH FOR THE\nX3 HOSE: {fmt_dia(2 * r)}\nhole, sawn\nopen to\nthe edge", ha="left", fs=5)
     rows = [["C · Rear board"], *HT.holes(s, v, "rear", "C", made, fs=4.8)]
     v = face(s, 104, y, k, "shirt", "right", "PUMP-MOUNT SHIRT\n1 OFF (1:6.5)", side=16, under=23)
     a, b = (sorted(c for c in cuts if (c[0] > y0 and c[1] < y1)), sorted((c for c in cuts if c[1] >= y1), key=lambda c: c[2]))

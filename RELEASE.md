@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Corridor rear board:** the X3 drain hose passes in a notch open to the board's edge, in place of a 36mm hole that left 2.8mm of wood beside it.
 - **Support detail Sheets 4 and 5, shop sheets:** the pinhole backing boards with every hole in a table; the corridor's rear board, pump-mount shirt, spines, mouth board, cleats and blocks. Sheet 3 now gives each window's size and place, and Plywood cut Sheet 2 draws the electrical boards finished and names the sheet that dimensions each board.
 - **Walkway Sheets 11 and 12, shop sheets:** the left floor plate with its 24 holes in a table, the exterior and bearing plates; the long beams with their notches, the drilled arms and end seats, and a cut list for the rest.
 - **Build order, new step 3.10:** the pinhole wall hole is cut and its adapter welded on at the end of Phase 3, before any electrics, with the order of work against sparks and heat. A blank plate from an offcut closes the hole until the pinhole goes in at 5.1 (decision 144).

@@ -57,6 +57,7 @@ def corridor():
     hx = lambda board_x, holes: [K.rod((board_x - 1, y, z), (1, 0, 0), r, E + 2) for y, z, r in holes]
     ply = "corridor-panel-ply-18"
     add("rear", "Rear panel (18mm exterior ply)", K.cut(K.prism(cp.REAR_OUTLINE, t.CPANEL_Z0, cp.PH_CUT), *hx(cp.BACK_X, cp.REAR_HOLES),
+                                                        *(K.box(cp.BACK_X - 1, a, c, E + 2, b - a + 1, d - c) for a, b, c, d in cp.REAR_CUTS),
                                                         *(corner_cut(y, s) for y, s in ((YN, 1), (YN + cp.YW_CUT, -1)))), ply)
     add("shirt", "Pump-mount ply shirt (18mm)", K.cut(K.box(cp.SHIRT_X, YN, cp.SHIRT_Z0, E, cp.YW_CUT, cp.PANEL_TOP_Z - cp.SHIRT_Z0), *hx(cp.SHIRT_X, cp.SHIRT_HOLES),
                                                     *(K.box(cp.SHIRT_X - 1, a, c, E + 2, b - a, d - c) for a, b, c, d in cp.SHIRT_CUTS)),

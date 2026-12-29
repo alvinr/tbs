@@ -124,8 +124,8 @@ Each rule was also given a part made wrong on purpose, and reported it.
    - Light trap 14: drum fittings. IBC stacking 6 and 7: the second is the X-port recess box. Ventilation 6 and 7: adapter plates, fan ducts.
    - Walkway 11 and 12: floor plates; arms, beams and posts. Support detail 4 and 5: pinhole backings; corridor boards.
    Add all 17 to
-   `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after Sheet 9, and
-   `docs/electrical-report.md` where it describes them.
+   `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after the set's
+   last sheet, and the set's report where it describes them.
 3. `src/generators/dependencies.yml`: name `src/cad/<system>_sheets.py` as the script of each sheet it draws. `lint.py --cascade` and the missing-cascade
    check then have to follow imports into `src/cad`. `generate_water_system.py` has no entry
    there today, so the checks do not know its four sheets; add them.

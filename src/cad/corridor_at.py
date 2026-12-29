@@ -513,7 +513,7 @@ def _band_v(u):                                        # half-width of ACC-01's 
 
 ACC_SHIRT_SLOTS = [tuple(sorted(CTR_Y + s * v for v in (ACC_BAND_HALF - 2, math.ceil(_band_v(SHIRT_X - PXC) + HOSE_CLAMP_BAND_T + 1))))
                    + (ACC_Z0 + ACC_BODY_H / 2 - ACC_SLOT_H / 2, ACC_Z0 + ACC_BODY_H / 2 + ACC_SLOT_H / 2) for s in (-1, 1)]   # (Yd0, Yd1, Z0, Z1): beside the bottom spacer blocks
-X3_HOLE_R = 18                                                                        # P-05's hose, 3mm clear all round where it still bends
+X3_HOLE_R = 18                                                                        # P-05's hose, 3mm clear where it still bends: the rear board's notch ends in this round
 X4_NOTCH = (COL_R - 15, YD_NEAR + S + YW_CUT, EXT_DRAIN_4_H - 15, EXT_DRAIN_4_H + 17)   # (Yd0, Yd1, Z0, Z1): P-03's hose turns into it from above
 X3_NOTCH = (COL_R - 4, YD_NEAR + S + YW_CUT, EXT_DRAIN_3_H - 16, EXT_DRAIN_3_H + 16)   # open at the shirt's far edge; P-05's hose crosses it on the slant
 SHIRT_CUTS = [*ACC_SHIRT_SLOTS, X3_NOTCH, X4_NOTCH]
@@ -522,6 +522,7 @@ SHIRT_HOLES = [(IBC4_DRAW_YD, X4_WRAP_Z, RPH),    # X4 Waste (P-03) pickup
                (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
                (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
                (CTR_Y, 705, CBH)]    # Cct-C pump bus (P-01 elbow tap)
+REAR_CUTS = [(COL_R, YD_NEAR + S + YW_CUT, EXT_DRAIN_3_H - X3_HOLE_R, EXT_DRAIN_3_H + X3_HOLE_R)]   # the X3 hole opened to the board's far edge: a ring of 2.8mm would not hold
 REAR_OUTLINE = [(BACK_X, YD_NEAR + S), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S), (BACK_X + EQT, YD_NEAR + S + W7_PLY_CHAMFER),
                 (BACK_X + EQT, YD_NEAR + S + YW_CUT - W7_PLY_CHAMFER), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S + YW_CUT), (BACK_X, YD_NEAR + S + YW_CUT)]   # both back edges chamfered over the W7 bracket fillets
 REAR_HOLES = [(DV01_WASTE_YD, MOUTH_WASTE_Z, RPH),      # DV-01 -> IBC-4 merge

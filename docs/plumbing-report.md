@@ -61,7 +61,8 @@ F-03 (carbon) → SV-01 sample tap → 3W-DV-01. The tray-drain skid row (P-04·
 sits directly under the filters; ACC-02 (the recycle-spray damper for P-02) is at the
 panel's center-bottom.
 
-**Pinhole Wall Filter Skid — Front elevation: **
+**Pinhole Wall Filter Skid — Front elevation**
+
 ![TBS-001 — Pinhole Wall Plumbing Panel Layout](assets/pinhole-panel.png)
 
 | Stage | Media | Housing |
@@ -110,6 +111,7 @@ P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 an
 column), and P-03 draws IBC-4's dip tube (far column).
 
 **Corridor Plumbing Panel — Front elevation: the four transfer pumps (P-01/P-02/P-03/P-05), ACC-01, and full pipe routing**
+
 ![TBS-001 — Corridor Plumbing Panel Layout](assets/panel-layout.png)
 
 **Spine side-sections (corridor side section) — two sheets, opposite
@@ -127,12 +129,14 @@ through BV-15, up the lower spine), the
 DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
 along the upper spine to its riser, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
 far face beside the X3 / X4 lines, with CV-1 sitting in a notch in its top edge.
+
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
 
 **Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
 black (P-03) pump discharges running along the upper spine to the sealed end-wall
 ports, P-01 → ACC-01, P-02 → ACC-02 (down the far board to the under-walkway
 ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
+
 ![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
 
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)

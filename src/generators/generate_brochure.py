@@ -1532,6 +1532,8 @@ class BrochurePDF(FPDF):
                 else:
                     self.set_font(FONT_BODY, "", FONT_SZ)
                     self.set_text_color(*C_BODY)
+                # A cell holding only a fallback glyph (☐) leaves fpdf2 believing the page font is set: the next cell comes out garbled
+                self.current_font_is_set_on_page = False
 
                 self.set_xy(x + PAD_X, y0 + PAD_Y)
                 self.multi_cell(w - 2 * PAD_X, LINE_H, text, align="L")

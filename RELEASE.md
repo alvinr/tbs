@@ -98,6 +98,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- Brochure and site repairs: the engineering PDF shows 27 drawings it had left out and its checklist tables can be read again; a screw size on the Chemistry Prep Shelves page no longer prints as a heading; the license link in the footer works on the Mini-TBS pages.
 - **Every drawing on the site is now cut from the part definitions that make the 3D models:** 165 sheets replace the old scripts' drawings. Seven sheets without part geometry keep their old script.
 - Captions on the drawing pages follow the sheets they stand under: old scales, part names and sheet titles corrected, and the report pages no longer name SketchUp files.
 - The title block of every sheet and the brochure read "© 2026-2027".

@@ -78,8 +78,8 @@ no glue bonds it, so screws hold every lip. The front and both ends are 3/16in �
 sheet) on the board's edge faces, underside flush, each fixed sideways into the ply edge with #6 × 5/8in rounded-head screws
 (McMaster 91070A252) at up to 150 mm. The front strip's outer two screws are 55 mm in from its ends, about 20 mm beside the
 corner eye bolts' tee-nuts; on the end strips and the back lip it is 25 mm. The back lip can't sit on an edge, because it butts the hinge leaf ~38 mm in. It is a
-½in × 15 mm HDPE strip (an offcut of the tray's ½in shim sheet) standing on the top, screwed up through the ply with
-#8 × 1-1/4in flat heads (McMaster 90031A201) on a bead of Sikaflex-1a, which seals the joint.
+½in × 15 mm HDPE strip (an offcut of the tray's ½in shim sheet) standing on the top, screwed up through the ply
+with #8 × 1-1/4in flat heads (McMaster 90031A201) on a bead of Sikaflex-1a, which seals the joint.
 
 ### 3.2 Fold-Down Mechanism
 

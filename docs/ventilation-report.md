@@ -46,6 +46,7 @@ For operator comfort during processing in warm conditions, but also to ensure th
 Longitudinal section showing the cross-flow ventilation path: Fan B intake at the cargo door panel (low position), diagonal airflow up through the container volume, Fan A exhaust at the sealed end wall (high, in the plumbing corridor above the X1 fill port). Evaporative cooler intake duct on the pinhole wall.
 
 **Sheet 1 — Container Ventilation Section**
+
 ![TBS-001 Ventilation — Sheet 1: Container Longitudinal Section](assets/ventilation-sheet1.png)
 
 

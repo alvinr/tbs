@@ -13,6 +13,7 @@ time without opening the panel or breaking the light seal. For emergency egress,
 The body of the report covers what the panel and light lock are and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
 
 **Sheet 1 — Front Elevation: Panel Dimensions, Drum, Hinges, Latches (exterior view; interior-face hardware dashed)**
+
 ![TBS-001 Hinged Panel — Sheet 1: Front Elevation](assets/hingepanel-sheet1.png)
 
 **Design goals:**
@@ -44,6 +45,7 @@ The panel has three thickness zones to accommodate the revolving drum in the cen
 while keeping the corners flush with the container walls.
 
 **Sheet 2 — Plan Cross-Section: Housed Revolving Door — Housing, Drum & Light-Tight Geometry**
+
 ![TBS-001 Hinged Panel — Sheet 2: Plan Cross-Section](assets/hingepanel-sheet2.png)
 
 | Zone | Width (mm) | Thickness (mm) | Construction |
@@ -240,6 +242,7 @@ sized for a single operator and light-tight by geometry (§3.5). It is custom-bu
 commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 
 **Sheet 3 — Drum Vertical Section Elevation (Section A-A): Walking-height orientation confirmation + Details B & C (panel bottom & top light seals)**
+
 ![TBS-001 Hinged Panel — Sheet 3: Drum Elevation](assets/hingepanel-sheet3.png)
 
 ### 3.1 Housing and Drum
@@ -424,6 +427,7 @@ near-deck section lift out** before the swing; all are re-seated to datum afterw
 ### 5.1 Panel Positions
 
 **Sheet 4 — Rotating transport + swing clearance: panel swings <!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->° about the pivot (camera vs swung), removable left rails**
+
 ![TBS-001 Hinged Panel — Sheet 4: Rotating Transport + Swing Clearance](assets/hingepanel-sheet4.png)
 
 | Position | Bay front-right corner X | Container doors clear? |
@@ -460,6 +464,7 @@ The transport lock is drawn on **Sheet 17** — the general arrangement, the sta
 Checked to [AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) §D5 and §J7 with A36 properties (Fy 250 MPa, Fu 400 MPa, [ASTM A36](https://www.astm.org/a0036_a0036m-19.html)), each eye's pin bearing governs at 68 kN (tension rupture 133 kN, shear rupture 144 kN). The proportions meet §D5.2 (23.5mm of plate beyond the hole against 23.3mm required; 52mm wide against 50.9mm), and the bearing allowable (34 kN at Ω = 2.0) exceeds the turnbuckle's rating, so the eye is never the weak link. At the wall, push and pull take the same path: the preloaded plate pair stays clamped either way, and the sleeves carry the force across the hollow.
 
 **Sheet 17 — Transport Lock: general arrangement + stay locations + near-wall anchor locations**
+
 ![TBS-001 Hinged Panel — Sheet 17: Transport Lock](assets/hingepanel-sheet17.png)
 
 ### 5.3 Floor Gap
@@ -493,6 +498,7 @@ would have fouled the tray. The 217mm floor gap is closed in the operational pos
 (transport-swing bottom-clearance section).
 
 **Sheet 15 — Transport-Swing Bottom-Clearance Section (Yd–Z): drum-cage underside vs the fixed floor-leg posts + tray rim, walkway grate lifted out**
+
 ![TBS-001 Hinged Panel — Sheet 15: Bottom-Clearance Section](assets/hingepanel-sheet15.png)
 
 The gap would otherwise be a straight light path, so it is closed by the **pull-out corner apron**
@@ -590,6 +596,7 @@ its bearings, and the frame→hub bracket still require a **structural sign-off*
 The hinge-bracket weldment is Sheet 14 and the floor mount plate and roof bracket Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore; Detail F: the roof bracket) ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Sheet 10 — Pivot-Post Assembly (section on the swing axis)**
+
 ![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Assembly](assets/hingepanel-sheet10.png)
 
 ---
@@ -612,6 +619,7 @@ inside the container with all seals engaged, after every mode conversion
 ([Operating Manual §1.4 and §1.8](operating-manual.md)).
 
 **Sheet 16 — Pull-Out Corner Apron: fixed full-width base + removable corner strips closing the floor gap (Section A + Details D–G: chamfer, leaf lip register, 1590A13 draw latch, apron brush)**
+
 ![TBS-001 Hinged Panel — Sheet 16: Pull-Out Corner Apron](assets/hingepanel-sheet16.png)
 
 ---
@@ -761,39 +769,51 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | Light-Trap 14 | Small parts | Handle stile, end plugs, receiver block, end-retainer plate, mullion tie, L-clip, jamb-edge channel and filler strip |
 
 **Sheet 5 — Interior Pull Handle: mounting detail (handle on rivet-nuts in the RHS frame jamb)**
+
 ![TBS-001 Hinged Panel — Sheet 5: Pull Handle Mounting Detail](assets/hingepanel-sheet5.png)
 
 **Sheet 6 — HDPE Surround Flat-Pattern Cut Sheets (9 pieces)**
+
 ![TBS-001 Hinged Panel — Sheet 6: HDPE Surround Cut Sheets](assets/hingepanel-sheet6.png)
 
 **Sheet 7 — HDPE Surround: Housing Join & Frame Rivet Details**
+
 ![TBS-001 Hinged Panel — Sheet 7: Surround Join & Rivet Details](assets/hingepanel-sheet7.png)
 
 **Sheet 8 — Steel Frame General Arrangement (interior front elevation): member sizes, weld schedule, corner detail**
+
 ![TBS-001 Hinged Panel — Sheet 8: Steel Frame GA (interior)](assets/hingepanel-sheet8.png)
 
 **Sheet 9 — Steel Frame General Arrangement (exterior mirror): fastener/hardware face**
+
 ![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA (exterior mirror)](assets/hingepanel-sheet9.png)
 
 **Sheet 11 — Fan-B Mount Band: Fabrication (louver opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
+
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
 **Sheet 12 — Door-Frame Hardware: cam-latch keeper + header plate (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.
+
 ![TBS-001 Hinged Panel — Sheet 12: Door-Frame Hardware](assets/hingepanel-sheet12.png)
 
 **Sheet 13 — Fan-B Ply Band: frame tabs (Detail B) + the near skins' bottom edge on the band (Detail C)**
+
 ![TBS-001 Hinged Panel — Sheet 13: Fan-B Ply Band](assets/hingepanel-sheet13.png)
 
 **Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the leaf's pivot-edge stile**
+
 ![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
 
 **Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay eye on the panel, near-wall anchor plate, stay eye, floor-plate bolt, pivot roof bracket**
+
 ![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates](assets/hingepanel-sheet18.png)
 
 **Sheet 19 — Fixed door frame: cut list, welds, header plate, M10 anchor + M8 box-bolt drilling, seals at the top corners and the side-wall folds**
+
 ![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling](assets/hingepanel-sheet19.png)
 
 **Sheet 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in Al U-channel, one vertical Al angle rib per skin riveted through slots**
+
 ![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins](assets/hingepanel-sheet20.png)
 
 **Sheet 21 — Pivot post and hub**

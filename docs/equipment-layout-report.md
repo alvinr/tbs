@@ -34,6 +34,7 @@ the zone boundaries to scale. This section gives only *what* goes in each zone a
 read the positions off the drawing.
 
 **Floor plan**
+
 ![TBS-001 Container Floor Plan — End-Zone Layout](assets/container-floorplan.png)
 
 ### 2.1 Left End Zone — the door-end entry
@@ -80,6 +81,7 @@ back uprights. The restraint frame, tote roles, stacking, and water balance are 
 ## 3. Line-of-Sight Verification
 
 **Optical line-of-sight**
+
 ![TBS-001 Optical Line-of-Sight Clearance](assets/line-of-sight.png)
 
 No equipment stands in the optical cone. In the side elevation the electrical panel, chemistry prep shelf and

@@ -194,7 +194,7 @@ def f3():
         f"bottoms on the ledge with the stack at {fmt_mm(FP_TR_BRAKE_SPRING_H)} = {FP_TR_BRAKE_FORCE} N (C4); check at the bench with a scale, shim the pad to set. "
         f"Seat legs: 2× M4×{FP_BRAKE_SEAT_SCREW_L} flat-head each, head flush; match-drill + tap M4 into the carriage plate {fmt_mm(FP_BRAKE_SEAT_SCREW_UP)} above the leg bottom.",
         f"7. GUIDE ROLLERS (Detail G): 2× 6001-2RS (440C, McMaster 4648K202) on Ø12 h9 304 pins bonded into the 6061 C bracket's arms (Loctite 638), inner rings bonded on the pins (Loctite 641), "
-        f"a {FP_GUIDE_SHIM_T:g}mm shim under each. Fit the bracket into the channel through the opening (2× M4×{FP_GUIDE_SCREW_L} flat-head → J1 spacer, Loctite 243), then match-drill the lips (F2 Detail L).",
+        f"a {FP_GUIDE_SHIM_T:g}mm shim under each. Fit the bracket into the channel through the opening (2× M4×{FP_GUIDE_SCREW_L} flat-head → J1 spacer, Loctite 243), then match-drill the lips (F2 Detail L). RIGHT RAILS: leave the skate on: with both lips on it can't go in or out, so TR and BR go up with their skates.",
     ]
 
 

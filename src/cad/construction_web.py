@@ -21,6 +21,9 @@ def at_tote(n):
     return [(comp, names) for comp in (*CORRIDOR, "Pinhole-Wall Kit")]
 
 
+SKATE = "(?!.*zway).*@{}R-sk-"                                # a right skate goes on its rail on the bench: with both lips on the rail it can't go in later
+
+
 # (step, tag, what goes in, the components it is made of). A component with a pattern gives only the parts whose "name @key" fits (a fastener's keys
 # are the parts it goes through, then what it goes into); a component without one gives all that no pattern asks for.
 STEPS = (
@@ -52,8 +55,8 @@ STEPS = (
      ("Skid plumbing", "Ribbon Support Cross-beams", "Pinhole-Wall Kit", "Skid row (P-04 · SV-02 · DV-02)", ("Corridor Equipment", "Clip block screw.*@back"))),
     ("3.5", "P3 Pinhole Plumbing", "Extend plumbing to the pinhole-wall panel",
      ("TAP-01 + Spray Supply",)),
-    ("3.6", "P3 Film-Plane Top Beams", "Film-plane top beams (left stub onto its far-left flange of 1.9), before the tray is in the way",
-     (("Film Plane Mechanism", "(?!.*-stop).*@T[LR]-rl-"),)),
+    ("3.6", "P3 Film-Plane Top Beams", "Film-plane top beams (left stub onto its far-left flange of 1.9; the right one with its skate already on it), before the tray is in the way",
+     (("Film Plane Mechanism", "(?!.*-stop).*@T[LR]-rl-|" + SKATE.format("T")),)),
     ("3.7", "P3 Processing Tray", "Processing tray",
      ("Processing Tray",)),
     ("3.8", "P3 Left Cantilevers", "Left-walkway floor-leg cantilevers (bolt onto the Phase-1 sub-plate)",
@@ -72,9 +75,9 @@ STEPS = (
      ("Fans A & B", "Fan Wiring", "Chemistry Shelf")),
     ("5.1", "P5 Pinhole", "Pinhole mechanism (wall adapter + O-ring + plate + ring + aperture)",
      ("Pinhole Assembly",)),
-    ("5.2", "P5 Film-Plane Bottom Beams", "Film-plane bottom beams (left stub onto its far-left flange of 1.9, right beam onto the combined corner plates of 3.2)",
-     (("Film Plane Mechanism", "(?!.*-stop).*@B[LR]-rl-"), ("FP Combined Corner Plates", "BR seat screw"))),
-    ("5.3", "P5 Film Plane", "Film plane + carriages (screen + frame) + rack-back stops",
+    ("5.2", "P5 Film-Plane Bottom Beams", "Film-plane bottom beams (left stub onto its far-left flange of 1.9, right beam, its skate already on it, onto the combined corner plates of 3.2)",
+     (("Film Plane Mechanism", "(?!.*-stop).*@B[LR]-rl-|" + SKATE.format("B")), ("FP Combined Corner Plates", "BR seat screw"))),
+    ("5.3", "P5 Film Plane", "Film plane + left skates + cross-slides (screen + frame) + rack-back stops",
      ("Film Plane Mechanism",)),
     ("5.4", "P5 Drum Cage", "Light-trap drum support cage + axle beams + SKF 6215 bearings + mount plates + floor HDPE",
      ("Light-Trap Cage", ("Light-Trap Bay", "Bay floor"))),

@@ -24,7 +24,7 @@ lists what to measure at each point in the build, and what changes if a measurem
 | 2 | [After delivery](#3-checkpoint-2-after-delivery) | Before cutting or ordering anything that touches the container | Fabrication quotes, wall and floor fixings, construction Phase 1 |
 | 3 | [As parts arrive](#4-checkpoint-3-as-parts-arrive) | Before each part is fitted | Fitting that part |
 | 4 | [Both ends laid out](#5-checkpoint-4-both-ends-laid-out) | Construction Phase 2 | Cutting the Phase 3 parts |
-| 5 | [Framing complete](#6-checkpoint-5-framing-complete) | End of construction Phase 3; its last rows after steps 5.2 and 5.3 | Electrical and the photo system |
+| 5 | [Framing complete](#6-checkpoint-5-framing-complete) | End of construction Phase 3; its last rows after steps 5.2 to 5.7 | Electrical and the photo system |
 | 6 | [Before the first exposure](#7-checkpoint-6-before-the-first-exposure) | End of construction Phase 5 | The first print |
 
 **Reading the tables.** X runs along the container from the light-trap panel’s plane, 55mm inside the closed cargo
@@ -206,13 +206,10 @@ Before the electrical work and the photo system go in ([Construction Report §6]
 | ☐ | Image center, **before the wall hole is cut** (step 5.1) | The marked pinhole position against the two top rails and the seats already up for the bottom ones: BL’s far flange (step 1.9) and BR’s two corner plates (step 3.2). Across: halfway between the left and right rail lines, <!-- BEGIN fact:ph_rail_dx_mm -->2,182<!-- END fact:ph_rail_dx_mm -->mm from each. Up: <!-- BEGIN fact:ph_under_top_rail_mm -->1046.5<!-- END fact:ph_under_top_rail_mm -->mm below the top rails’ centers, <!-- BEGIN fact:ph_over_bot_seat_mm -->1021.5<!-- END fact:ph_over_bot_seat_mm -->mm above the bottom rails’ seats. Mark the BL near saddle on the pinhole wall at the same time: level with BL’s far seat, straight below TL | X<!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm, Z<!-- BEGIN fact:ph_h_mm -->1253.5<!-- END fact:ph_h_mm -->mm | | **No action set yet.** Settle it before the wall hole is cut |
 | ☐ | Tray fall | Water poured at the far rim; level across the width | Falls <!-- BEGIN fact:proc_tray_shim_h_mm -->11<!-- END fact:proc_tray_shim_h_mm -->mm to the near rim; level across | | Correct the shims before they are bonded ([Tray & Spray Bar §2.2](processing-tray-and-spray-bar.md#22-slope-support-tapered-hdpe-shim-strips)) |
 | ☐ | Tray joins as weirs | Shims set but not bonded, laps bolted on 1mm spacers and taped underneath against leaks: pour 1 L at each end of the gutter and wait five minutes | No water stands behind either join; the end gutter shim is <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm higher than the middle one, ±0.3mm | | Plane the end shim’s last 60mm, or raise the end shims, until the gutter falls right to the lap’s edge ([Tray & Spray Bar §2.6](processing-tray-and-spray-bar.md#26-permanent-installation)) |
-| ☐ | Tray drain against the spray bar | Spray bar on, P-04 running through its filters: watch the level in the tray for six minutes, and time 15 gal through the bar | The level settles; 15 gal in about 6 minutes | | Level keeps rising: clean the filters, or close BV-06 a little and wash longer. Another time: correct `SPRAY_FLOW_GPM` and the wash passes in the [Operating Manual §4.2](operating-manual.md) |
-| ☐ | Spray beam clearance | Roll the beam end to end under all the walkway arms | Beam <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm off the tray floor; at least 5.1mm below the right walkway beams ([Walkway §4.1](walkway-report.md#41-the-cantilever-rectangle)) | | Recheck the beam arch (checkpoint 3) and the tray shims first. If both are right: **no action set yet** |
-| ☐ | Light-trap cage clearances | Cage bottom over the left walkway frame and tray rim, through the full swing | Cage bottom Z<!-- BEGIN fact:lt_cage_bot_mm -->140<!-- END fact:lt_cage_bot_mm -->mm | | Re-run the swing check with the measured heights |
 
-### 6.1 After the Bottom Beams and the Film Plane
+### 6.1 During Construction Phase 5
 
-The bottom film rails go in after the pinhole, so their rows wait for them ([Construction Report §8](construction-report.md#8-phase-5-photo-system)).
+These rows measure parts that go in with the photo system ([Construction Report §8](construction-report.md#8-phase-5-photo-system)).
 
 **After step 5.2, before the carriages go on:**
 
@@ -229,6 +226,19 @@ The bottom film rails go in after the pinhole, so their rows wait for them ([Con
 |:-:|---|---|---|---|---|
 | ☐ | Rack-back stops | Pinhole wall face to each of the four stops | <!-- BEGIN fact:fp_y_mm -->2,262<!-- END fact:fp_y_mm -->mm film-plane depth, equal at all four | | All off by the same amount: set `FP_Y`; the focal length and exposure tables follow. Unequal: **no action set yet** |
 | ☐ | Rack-back stops: packing | At each of the four, the carriage plate on the stop at FP_Y: the space between the block's back and the steel at the wall, at both ends of the block | 7.9mm at BL, TL and BR, 1.6mm at TR | | File the 1/16in packer until the stack just slides in, then bond it. More space: a thicker packer. Never move the stop's face |
+
+**After step 5.4, with the drum cage in:**
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | Light-trap cage clearances | Cage bottom over the left walkway frame and tray rim, through the full swing | Cage bottom Z<!-- BEGIN fact:lt_cage_bot_mm -->140<!-- END fact:lt_cage_bot_mm -->mm | | Re-run the swing check with the measured heights |
+
+**After step 5.7, with the spray bar in:**
+
+| ☐ | Measure | Where and how | Drawn as | Measured | If it differs |
+|:-:|---|---|---|---|---|
+| ☐ | Tray drain against the spray bar | Spray bar on, P-04 running through its filters: watch the level in the tray for six minutes, and time 15 gal through the bar | The level settles; 15 gal in about 6 minutes | | Level keeps rising: clean the filters, or close BV-06 a little and wash longer. Another time: correct `SPRAY_FLOW_GPM` and the wash passes in the [Operating Manual §4.2](operating-manual.md) |
+| ☐ | Spray beam clearance | Roll the beam end to end under all the walkway arms | Beam <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm off the tray floor; at least 5.1mm below the right walkway beams ([Walkway §4.1](walkway-report.md#41-the-cantilever-rectangle)) | | Recheck the beam arch (checkpoint 3) and the tray shims first. If both are right: **no action set yet** |
 
 ---
 

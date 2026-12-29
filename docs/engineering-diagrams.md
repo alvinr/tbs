@@ -50,9 +50,9 @@ There are detailed construction reports for each of the major systems and their 
 
 Two general-arrangement fabrication sheets dimension the whole installation for a builder — a long-section elevation through the length of the container, and an end elevation at the cargo-door end.
 
-![Assembly Fab Sheet 1 — Long-Section Elevation (1:50)](assets/assembly-fab-sheet1.png)
+![Assembly Fab Sheet 1 — Long-Section Elevation](assets/assembly-fab-sheet1.png)
 
-![Assembly Fab Sheet 2 — End Elevation, Cargo Door (1:20)](assets/assembly-fab-sheet2.png)
+![Assembly Fab Sheet 2 — End Elevation, Cargo Door](assets/assembly-fab-sheet2.png)
 
 ## 2. See Also
 

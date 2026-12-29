@@ -929,7 +929,7 @@ class BrochurePDF(FPDF):
         y = rule_y + 2
         self.set_xy(M_L, y)
         self.cell(cur_body_w, 5,
-                  _safe("© 2026 Alvin Richards — Released under GNU AGPLv3"), align="L")
+                  _safe("© 2026-2027 Alvin Richards — Released under GNU AGPLv3"), align="L")
         if BROCHURE_VERSION:
             self.set_xy(M_L, y)
             self.cell(cur_body_w, 5, _safe(f"v{BROCHURE_VERSION}"), align="C")

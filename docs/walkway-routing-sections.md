@@ -13,7 +13,7 @@ plumbing corridor, so the routing envelope at each depth, and where the ribbon s
 structure, are visible.
 
 These sections are the companion to the [Plumbing](plumbing-report.md) report; the pipe
-positions are read off the 3D water model (`water.skp`) and drawn 1:1.
+positions come from the same part definitions as the 3D water model.
 
 ## 1. How to Read These
 
@@ -73,9 +73,8 @@ beam is omitted between the two cantilever arms, so there is no beam to cross); 
 ![TBS-001 — Walkway Routing Elevation E-E: corridor plumbing, pump-column bay](assets/walkway-sections-sheet4.png)
 
 Unlike the thin cuts B‑B…D‑D, E‑E is a full **X–Z elevation of the corridor pump‑column bay** —
-every real pipe run in the corridor, **projected from the 3D model looking +Yd**. The paths are
-captured **live from the `water.skp` builders** at render time, so this sheet tracks the 3D model
-automatically and cannot drift from it.
+every real pipe run in the corridor, **seen looking +Yd**. The sheet is cut from the same part
+definitions as the 3D model, so the two cannot drift apart.
 
 Reading it: a run that goes **into the page** (a pure‑Yd move — e.g. a riser stepping across to its
 port lane) collapses to a point, so on the sheet a **vertical is a real Z rise and a horizontal a
@@ -111,7 +110,7 @@ under the left grate.
 
 ## 8. Clearances
 
-Drawn 1:1 against `water.skp`, the sections show the clearances the plan views do not:
+The sections show the clearances the plan views do not:
 
 1. **Ribbon close under the grate, clear of the spray beam** — the lanes' crowns are 3.6mm below
    the grate underside, and their soffits 15 to 20mm above the tray rim. Riding that high keeps the whole over‑tray run

@@ -163,7 +163,7 @@ support arms the beam clears — see the sections below.
 
 ![Tray drainage — Section B-B: gutter to center pickup + beam clearance](assets/tray-slope-sheet3.png)
 
-![Tray drainage — Details: near-rim fall-off + gutter inward slope](assets/tray-slope-sheet4.png)
+![Tray drainage — Details: pickup well + gutter inward fall](assets/tray-slope-sheet4.png)
 
 ### 2.8 Muslin Fit
 

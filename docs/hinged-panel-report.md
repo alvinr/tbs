@@ -12,7 +12,7 @@ time without opening the panel or breaking the light seal. For emergency egress,
 
 The body of the report covers what the panel and light lock are and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
 
-**Sheet 1 — Front Elevation (1:20): Panel Dimensions, Drum, Hinges, Latches (exterior view; interior-face hardware dashed)**
+**Sheet 1 — Front Elevation: Panel Dimensions, Drum, Hinges, Latches (exterior view; interior-face hardware dashed)**
 ![TBS-001 Hinged Panel — Sheet 1: Front Elevation](assets/hingepanel-sheet1.png)
 
 **Design goals:**
@@ -43,7 +43,7 @@ The body of the report covers what the panel and light lock are and why; the sho
 The panel has three thickness zones to accommodate the revolving drum in the center
 while keeping the corners flush with the container walls.
 
-**Sheet 2 — Plan Cross-Section (1:10 horiz / 1:1 depth): Housed Revolving Door — Housing, Drum & Light-Tight Geometry**
+**Sheet 2 — Plan Cross-Section: Housed Revolving Door — Housing, Drum & Light-Tight Geometry**
 ![TBS-001 Hinged Panel — Sheet 2: Plan Cross-Section](assets/hingepanel-sheet2.png)
 
 | Zone | Width (mm) | Thickness (mm) | Construction |
@@ -296,6 +296,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 **Light-Trap Sheet 13 — Cut list.** Every stock member of the light trap: cage posts and rails, axle beams, mount plates, rivet-ring segments, H-mullions and their ties, opening-edge channels and rim angles.
 
 ![TBS-001 Light-Trap — Sheet 13: Cut List](assets/lighttrap-sheet13.png)
+
+**Light-Trap Sheet 14 — Small parts.** Handle stile, end plugs, receiver block, end-retainer plate, mullion tie, L-clip, jamb-edge channel and filler strip, each with its holes.
+
+![TBS-001 Light-Trap — Sheet 14: Small Parts (fabrication)](assets/lighttrap-sheet14.png)
 
 ### 3.4 Drum Hardware
 
@@ -735,7 +739,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | 5 | Interior pull handle mount | McMaster 1871A65 handle as bought on 4 × M6 rivet nuts in the 2×2 RHS center-zone jamb: section along the jamb + face view |
-| 6 | HDPE surround | Flat-pattern cut sheets for the six 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps) |
+| 6 | HDPE surround | Flat-pattern cut sheets for the nine 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps, three slot strips) |
 | 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
 | 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |
 | 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
@@ -744,6 +748,9 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile; the plate welded into each end of that stile |
 | 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay eye on a near bay beam; Detail C: near-wall anchor plate; Detail D: the stay eye; Detail E: floor-plate bolt section; Detail F: pivot roof bracket — outlines, hole patterns, thicknesses and welds |
+| 21 | Pivot post and hub | Fixed post, hub tube with its bored lower end, thrust collar and the post's tapped end plug. The post's journal bands and the hub are on hold until their bushings are settled |
+| 22 | Frame fittings and fixed boxes | The walls, plywood and bottom plate of the two fixed boxes, the wall tabs and their outside plates, the strike doubler, latch bridge tab, stand-off bar and Fan B's frame tabs |
+| 23 | Corner apron | Every plywood piece of the apron and its HDPE backing, each hole in a table, and the 45° seat's two edges |
 | Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
 | Light-Trap 3 | Drum shell | C-shell flat pattern (single 80° opening) — cutting and rolling template — with the rivet line for the jamb-edge Al U-channels; detail: channel over the end brush-holder flange |
 | Light-Trap 4 | Drum shell-to-cap joint | Rolled rim-angle lip, stainless blind-rivet pattern and DP8010 bond; inset: middle brush-holder mount |
@@ -751,6 +758,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | Light-Trap 8 | Drum support cage | Welded steel box cage carrying the bearings and housing: axle beams, Ø240×12 mount plates, H-mullion ties, welds |
 | Light-Trap 9 | Housing → frame attachment | Housing skin riveted to the rolled steel rivet ring welded to the top and bottom axle beams (Section A–A + plan); Detail B: opening-edge H-mullion; Detail C: the tie and L-clip that hold each mullion end to the cage rail |
 | Light-Trap 11 | Drum pull-handle mount | Stile end plugs, set screws and cap screws (View A); handle on the stile (View B) |
+| Light-Trap 14 | Small parts | Handle stile, end plugs, receiver block, end-retainer plate, mullion tie, L-clip, jamb-edge channel and filler strip |
 
 **Sheet 5 — Interior Pull Handle: mounting detail (handle on rivet-nuts in the RHS frame jamb)**
 ![TBS-001 Hinged Panel — Sheet 5: Pull Handle Mounting Detail](assets/hingepanel-sheet5.png)
@@ -771,15 +779,15 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
 **Sheet 12 — Door-Frame Hardware: cam-latch keeper + header plate (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.
-![TBS-001 Hinged Panel — Sheet 12: Frame Hardware Attachments](assets/hingepanel-sheet12.png)
+![TBS-001 Hinged Panel — Sheet 12: Door-Frame Hardware](assets/hingepanel-sheet12.png)
 
 **Sheet 13 — Fan-B Ply Band: frame tabs (Detail B) + the near skins' bottom edge on the band (Detail C)**
-![TBS-001 Hinged Panel — Sheet 13: Plywood → Frame Attachment](assets/hingepanel-sheet13.png)
+![TBS-001 Hinged Panel — Sheet 13: Fan-B Ply Band](assets/hingepanel-sheet13.png)
 
-**Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the center-zone jamb**
+**Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the leaf's pivot-edge stile**
 ![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
 
-**Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay eye on the panel, near-wall anchor plate, stay eye**
+**Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay eye on the panel, near-wall anchor plate, stay eye, floor-plate bolt, pivot roof bracket**
 ![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates](assets/hingepanel-sheet18.png)
 
 **Sheet 19 — Fixed door frame: cut list, welds, header plate, M10 anchor + M8 box-bolt drilling, seals at the top corners and the side-wall folds**
@@ -787,6 +795,18 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 
 **Sheet 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in Al U-channel, one vertical Al angle rib per skin riveted through slots**
 ![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins](assets/hingepanel-sheet20.png)
+
+**Sheet 21 — Pivot post and hub**
+
+![TBS-001 Hinged Panel — Sheet 21: Pivot Post and Hub (fabrication)](assets/hingepanel-sheet21.png)
+
+**Sheet 22 — Frame fittings and fixed boxes**
+
+![TBS-001 Hinged Panel — Sheet 22: Frame Fittings and Fixed Boxes (fabrication)](assets/hingepanel-sheet22.png)
+
+**Sheet 23 — Corner apron: every plywood piece, its holes and its 45° seat**
+
+![TBS-001 Hinged Panel — Sheet 23: Corner Apron — Every Plywood Piece (fabrication)](assets/hingepanel-sheet23.png)
 
 **Light-Trap Sheet 2 — Housing cut sheet.**
 

@@ -878,7 +878,7 @@ its own product page; the **Supplier consolidation** table above gives every sup
 | **[Metal Supermarkets](https://www.metalsupermarkets.com)** | Structural steel and aluminum, cut to length | Anaheim · Van Nuys · San Diego |
 | **[US Plastic Corp](https://www.usplastic.com)** | Ball and diverter valves, bulkheads, HDPE sheet | Online |
 | **[Amazon](https://www.amazon.com)** | Pumps, filters, fittings, electrical, consumables | Online |
-| **[Grainger](https://www.grainger.com)** | Banjo valves, depth-rail channel, U-joints, industrial supply | SoCal branches |
+| **[Grainger](https://www.grainger.com)** | Banjo valves, depth-rail channel, industrial supply | SoCal branches |
 | **[Artcraft Chemicals](https://artcraftchemicals.com)** | Ferric ammonium oxalate, potassium ferricyanide | Online |
 | **[Waytek Wire](https://www.waytekwire.com)** | Deutsch DT connectors, marine wire, PV disconnect | Online |
 | **[Online Metals](https://www.onlinemetals.com)** | Stainless sheet, aluminum plate, angle and channel | Online |

@@ -102,7 +102,7 @@ set the length, and with it the level. Each stay takes about 230 mm of chain, so
 60 mm piece of 2-1/2in steel angle welded under the chain-anchor bar, at X1,410 mm, its handle toward the room. Handle down, its cam lies 12 mm over the
 board's edge, on a strip of 1.5 mm felt under the board; a quarter turn puts the cam level and the board folds past it with 3 mm to spare (Sheets 3 and 5).
 
-![Chemistry Prep Shelf — Sheet 3: Hinge + stay detail](assets/shelf-sheet3.png)
+![Chemistry Prep Shelf — Sheet 3: Hinge + stay + transport latch](assets/shelf-sheet3.png)
 
 ### 3.3 Load Rating
 
@@ -213,8 +213,8 @@ Shop drawings for the fabricated shelf parts: cut sizes, hole positions, tapping
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | 4 | Shelf board | 18 mm UV-coated ply cut, hinge-row and front-corner tee-nut positions, HDPE spill lip, tolerances and datums |
-| 5 | Wall plates, hinge cleat, piano hinge | 5/16in hinge-backing plate and chain-anchor bar (tapped M8), ¼in hinge cleat, and the drilling of both leaves of the blank 14835A33 hinge |
+| 5 | Wall plates, hinge cleat, latch angle, piano hinge | 5/16in hinge-backing plate and chain-anchor bar (tapped M8), ¼in hinge cleat, the transport latch's angle, and the drilling of both leaves of the blank 14835A33 hinge |
 
 ![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
 
-![Chemistry Prep Shelf — Sheet 5: Wall plate + anchor bar + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)
+![Chemistry Prep Shelf — Sheet 5: Wall plate + anchor bar + hinge cleat + latch angle + piano hinge drilling](assets/shelf-sheet5.png)

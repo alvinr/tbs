@@ -66,7 +66,7 @@ Because the plane is a **fixed-size rigid rectangle**, its physical height stays
 
 ## 4. Mechanism Design
 
-> **Note:** The drawings and the [distortion renders](distortion-renders.md) show **axis tilt/swing**: the rigid plane rotates about its center and **foreshortens** (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat at the far wall is the longest focal length). The renders and the §5 pose table are generated from the same poses. The interactive 3D model `models/film-plane-mechanism.skp` also reflects this.
+> **Note:** The drawings and the [distortion renders](distortion-renders.md) show **axis tilt/swing**: the rigid plane rotates about its center and **foreshortens** (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat at the far wall is the longest focal length). The renders and the §5 pose table are generated from the same poses. The interactive 3D model above shows the same.
 
 ### 4.1 Four-Corner Frame
 
@@ -276,7 +276,7 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 | F2 | Depth rail | 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks — with the dowel, tapped and countersunk holes and the top rails' end cope |
 | F3 | Acetal skate + rail-brake seats | Tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end), the 6061 carriage-plate hole coordinates, the 304 rail-brake seats and TR spring cup, and the TR disc-spring load curve |
 | F4 | Cross-slide parts | Z (tilt) and X (swing) 304 flat bars, brass gib, UHMW pads, J1 spacer |
-| F5 | X + Z carriages | Notched X block, open-U Z block, slots, J2 weld, lever tapping |
+| F5 | X + Z carriages | Notched X block, C-slot Z block, slots, J2 weld, lever tapping |
 | F6 | Hanger plate | ⅜in 304 plate with the Ø13 rod-end shank hole |
 | F7 | Corner gusset | Laser-cut ¼" 304 flat L-plate profile and drilling — the clevis mount |
 | F8 | Frame weldment | 2×2×⅛" 6061 angle frame, the 4 corner welds, member section with ACM backing |
@@ -291,9 +291,9 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 
 ![Sheet F3 — Acetal skate: tapped Ø10 axles + 6061 carriage-plate hole coordinates](assets/film-plane-f3.png)
 
-![Sheet F4 — Cross-slide stack: Z + X 304 flat bars, deep-mount section, gib, stroke](assets/film-plane-f4.png)
+![Sheet F4 — Cross-slide parts: Z + X 304 flat bars, brass gib, UHMW pads, J1 spacer](assets/film-plane-f4.png)
 
-![Sheet F5 — X + Z carriages: notched X block, open-U Z block, J2 weld](assets/film-plane-f5.png)
+![Sheet F5 — X + Z carriages: notched X block, C-slot Z block, J2 weld](assets/film-plane-f5.png)
 
 ![Sheet F6 — X-carriage hanger plate](assets/film-plane-f6.png)
 

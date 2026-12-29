@@ -203,7 +203,7 @@ def title_block(ax, sheet_label, *, drawing_title="", subtitle="",
          dict(fontweight="bold", color=_C_OUT)),
         (f"{doc_id or 'TBS-001'}  ·  v{_VERSION}" if _VERSION else (doc_id or "TBS-001"),
          row_mid, fs_body, dict(color=_C_DIM)),
-        ("© 2026 Alvin Richards — GNU AGPLv3", row_bot, fs_small,
+        ("© 2026-2027 Alvin Richards — GNU AGPLv3", row_bot, fs_small,
          dict(color=_C_DIM, style="italic")),
     ]
     for txt, yy, fs, kw in left_rows:

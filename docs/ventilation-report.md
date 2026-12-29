@@ -146,7 +146,7 @@ The cooler is stowed inside the container for transport; the stowage and securin
 
 Walkway Sheet 1 shows the stowage position: the teal rectangle on the near walkway's widened section, held by two ratchet straps to the bracket arms.
 
-![TBS-001 Walkway — Sheet 1: Equipment Location](assets/walkway-sheet1.png)
+![TBS-001 Walkway — Sheet 1: Plan View](assets/walkway-sheet1.png)
 
 | Parameter | Value |
 |-----------|-------|
@@ -241,13 +241,19 @@ Session checks are in [Operating Manual §1.6](operating-manual.md), transport p
 
 ## Appendix A. Fabrication Drawings
 
-Shop drawings for the two fabricated light-safe parts: the Fan-A louver frame and the cooler-inlet baffle box. The fan baffle duct and the Fan B mount are drawn as assemblies on Sheets 2 and 3.
+Shop drawings for the fabricated parts: the Fan-A louver frame, the cooler-inlet baffle box, the fan and louver adapter plates, and the two fan ducts with their baffles and wall plates. Sheets 2 and 3 show the ducts assembled.
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | 4 | Fan-A louver box frame | 1/8in 5052-H32 aluminum hat section, 25mm deep: 380mm square back flange with 4× #12 drilling-screw corner holes, 340mm square face with the six 1/4in louver-stud holes and the 197 × 159mm face opening (the louver's 7¾ × 6¼in opening, to whole mm) |
 | 5 | Cooler-inlet light-trap baffle box | 290 × 600 × 172mm box in 1mm galvanized sheet: section and front view (75mm back channel, 80mm gap under the lid-hung baffle, top slot), the flanged back plate on its 2 welded wall bars and 4 M8 bolts, the Ø8in inlet stub and its outside seal, and the cut list |
+| 6 | Fan and louver adapter plates | The fan plate, two alike: bore, four taps for the fan and four countersunk corner holes. Fan B's louver plate: opening, six stud holes and four corner holes |
+| 7 | Fan ducts, their baffles and wall plates | Each duct's walls with folds, holes and baffle lines, the four baffles, Fan A's wall bracket with its rolled lip, and Fan B's mounting flange |
 
 ![TBS-001 Ventilation — Sheet 4: Fan-A Louver Box Frame (fab blueprint)](assets/ventilation-sheet4.png)
 
 ![TBS-001 Ventilation — Sheet 5: Cooler-Inlet Light-Trap Baffle Box (fab blueprint)](assets/ventilation-sheet5.png)
+
+![TBS-001 Ventilation — Sheet 6: Fan and Louver Adapter Plates (fabrication)](assets/ventilation-sheet6.png)
+
+![TBS-001 Ventilation — Sheet 7: Fan Ducts, Their Baffles and Wall Plates (fabrication)](assets/ventilation-sheet7.png)

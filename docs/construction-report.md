@@ -12,7 +12,7 @@ precision optical system goes in last, once the real, as-built space is known. L
 fabricated and ordered only after the **geometry is established**.
 
 The sequence is checked in a **phased 3D construction model** (§9): one scene per phase, with a
-click-through that reveals each step in order, so the order can be walked before any part is
+button that brings in each step in order, so the order can be walked before any part is
 bought or steel is cut.
 
 ---
@@ -47,7 +47,7 @@ bought or steel is cut.
   sealants](https://www.mcmaster.com/products/polyurethane/sealants-2~/)). The pinhole wall hole (3.10) gets its bead from outside,
   where the wall's cut edge meets the adapter, after the welds are cold.
 - **No trapped work.** Each step leaves access for the next (e.g. plumb before the walkway
-  caps the corridor). Dependency conflicts surface in the §9 click-through, not on site.
+  caps the corridor). Dependency conflicts surface in the §9 model, not on site.
 
 ---
 
@@ -170,7 +170,7 @@ as the Overview 3D model, staged by install order:
 
 - **One scene per built phase** (Phases 1, 3, 4, 5) — the model shown at the end of that phase. Phase 2
   (re-measure) adds no geometry, so it has no scene; its state is the Phase-1 scene (what you measure).
-- **Click-to-build within a scene** — **Next step** adds each step's parts in
+- **Step by step within a scene** — **Next step** adds each step's parts in
   install order, so the assembly can be watched building up and the sequence checked for
   trapped work / access conflicts before the real build.
 

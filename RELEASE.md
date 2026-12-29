@@ -98,6 +98,10 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Every drawing on the site is now cut from the part definitions that make the 3D models:** 165 sheets replace the old scripts' drawings. Seven sheets without part geometry keep their old script.
+- Captions on the drawing pages follow the sheets they stand under: old scales, part names and sheet titles corrected, and the report pages no longer name SketchUp files.
+- The title block of every sheet and the brochure read "© 2026-2027".
+- **17 new sheets on the site**, each in its report and the gallery: Electrical 10 to 14 (the main panel's boards, converters, light hoods and every hole), Hinged Panel 21 to 23 (pivot post and hub, frame fittings and fixed boxes, apron), Light Trap 14 (small parts), IBC Stacking 6 and 7 (tote cap, X-port recess box), Ventilation 6 and 7 (adapter plates, fan ducts), Walkway 11 and 12 (plates, cut tube) and Support Detail 4 and 5 (pinhole backings, corridor boards).
 - The construction page opens its 3D model on Phase 5 with every step in place (`&step=last` in the viewer's address), and *Next step* goes on from wherever the slider stands. The labels on parts that move, in the film plane, disc holder and classroom camera models, now say double-click, which is what the viewer needs.
 - **Publish script:** no longer checks the retired SketchUp files against their scripts. It checks the site's own 3D models instead: a model out of date, or a page that opens a model or scene that doesn't exist, stops the publish.
 - **The 3D models on the site are the project's own.** The 11 pages that showed a Sketchfab model now open the same model in the viewer in `docs/models3d/`, on the same scene, with a full-screen link; moving parts have a button and a slider. The brochure leaves the new frames out. `lint.py --verify-web` checks that every model matches its definitions and that every page opens a model and a scene that exist; `publish.sh` runs it and stops a deploy on a fault.

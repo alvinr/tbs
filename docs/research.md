@@ -30,8 +30,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [ ] **At the merge:** point the container, tote and receipt measuring lists in `docs/TODO.md` at `docs/build-checkpoints.md`, which replaces them.
 - [ ] **Answer the rest of the decisions** in `docs/build123d-decisions.md`, then fix its list of errors in today's drawings and models on `tidy-up`.
 - [x] **Fan holes at the merge** (decision 32): `src/cad/vent_def.py` reads the shared `FAN_HOLES` (`4da61e7f4`).
-- [ ] **Copyright year** (owner, 2026-12-29): visible credits read "© 2026-2027". Done: the 3D viewer, the site footer, the licensing page and the README. Still to do when
-  all sheets are redrawn into `docs/assets`: `tbs_title_block.py`, then the brochure (`generate_brochure.py`, `generate_proposal_images.py`). File headers stay as they are.
+- [x] **Copyright year** (owner, 2026-12-29): every visible credit reads "© 2026-2027": the 3D viewer, the site footer, the licensing page, the README, the title block of every sheet and the brochure.
+  File headers stay as they are.
 - [x] **Own viewer** (decision 46), 2026-12-29: all 11 models are packed in `docs/models3d/`, and the 11 pages that held a Sketchfab embed open them, checked in a local
   build. After the merge run `lint.py --verify-web`; rebuild any model it names with `viewer.py <model> --site`.
 - [ ] **`bd_warehouse` behind our fastener layer** (decision 1): starts when a release accepts build123d 0.15. The layer stays the interface; its
@@ -113,21 +113,19 @@ Each rule was also given a part made wrong on purpose, and reported it.
 | `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
 | `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
 | `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
-| `docs/assets/`: the 148 sheets that have a new version still hold the old scripts' drawings | Every sheet on the site and in the brochure | The 165 new sheets, drawn by `sheets.py` from the merged tree. See the steps below |
+| `docs/assets/`: the drawings | Every sheet on the site and in the brochure | Done 2026-12-29: the 165 sheets drawn by `sheets.py`. See the steps below |
 
-**Putting the new sheets in place.** Nothing in `docs/assets/` is new yet. In one commit, on the merged tree:
+**Putting the new sheets in place:**
 
-1. Draw all 14 systems: `python src/cad/sheets.py <system> --out docs/assets` for `container disc drum electrical film ibc mini panel shelf spray vent walkway water
+1. **Done 2026-12-29: all 14 systems drawn into `docs/assets`,** and the 24 pictures an old script still makes redrawn with the new copyright year. To draw them again: `python src/cad/sheets.py <system> --out docs/assets` for `container disc drum electrical film ibc mini panel shelf spray vent walkway water
    waterpanel`. Every sheet must report 0 label faults. 148 files replace the old ones under the same names, so pages and links stay as they are.
-2. 17 sheets have no old version. Each goes in its set's report, after the set's last sheet there today:
+2. **Done 2026-12-29: 17 sheets have no old version.** Each is in its set's report, after the set's last sheet there:
    - Electrical 10 to 14: the main panel's boards and fuse box, its fan converters and switches, the hoods over its lights, then two shop sheets of its holes.
    - Hinged panel 21 to 23: pivot post and hub, frame fittings and fixed boxes, apron.
    - Light trap 14: drum fittings. IBC stacking 6 and 7: the second is the X-port recess box. Ventilation 6 and 7: adapter plates, fan ducts.
    - Walkway 11 and 12: floor plates; arms, beams and posts. Support detail 4 and 5: pinhole backings; corridor boards.
      Walkway 11 and 12, Support detail 3 to 5 and Plywood 2 were signed off on 2026-12-28.
-   Add all 17 to
-   `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after the set's
-   last sheet, and the set's report where it describes them.
+   All 17 are in `scripts/publish.sh`, `setup_docs.py`, `docs/all-diagrams.md` and `dependencies.yml`.
 3. **Done 2026-12-29: `src/generators/dependencies.yml`** names `src/cad/<system>_sheets.py` as the script of each sheet it draws, and `lint.py --cascade` and the missing-cascade
    check follow imports into `src/cad`. A check that has to redraw such a sheet runs `src/cad/sheets.py` with the interpreter named in `TBS_CAD_PYTHON`, as it needs
    build123d; without one it reports the sheet instead of passing it. `scripts/regenerate_diagrams.sh`, which a release runs, does the same and skips the replaced scripts.
@@ -141,7 +139,7 @@ Each rule was also given a part made wrong on purpose, and reported it.
    `lint.py`'s support-board gate still reads that last one.
 5. **Done 2026-12-29: second rivet row on the drum's two end brush holders** (decision 116, option A): 15 each through the inner flange, 97525A425 with a washer inside, midway between the
    channel's 16. In the definition, Light Trap Sheets 3, 4 and 7, `parts.py` and the hinged panel report. `light_check.py --region door` is dark at all 8 drum positions.
-6. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.
+6. **Captions done 2026-12-29:** each follows the sheet it stands under. Then check the whole site with a local build.
 7. **Done 2026-12-29: "louver" everywhere** (it stood the British way in 162 places), with the 14 `LOUVER_*` constants, and `editorial_lint.py`'s spelling gate holds it.
    The part names inside the old SketchUp scripts keep the old spelling, as a change there would alter the generated Ruby; they go with the scripts. `docs/TODO.md` has two lines left.
 
@@ -161,6 +159,7 @@ Each rule was also given a part made wrong on purpose, and reported it.
   Break the hatching round the label in the part's own color; white text on dark parts, dark text on light ones. `src/cad` sheets do this when drawn. A label stands wholly on a part or wholly off it: one that runs
   across a part's edge, or that something covers, is a fault."
 - Also `README.md` (*The 3D SketchUp models*), `.gitignore`, and `component-dependency-map.md`.
+- `film-plane-corner-rationale.md` needs rewriting: it argues for a U-joint and against a rod end, and the corner is a rod end (6960T25).
 
 ### Licenses of the replacements
 

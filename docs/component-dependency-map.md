@@ -89,8 +89,8 @@ interchangeable pinhole/lens plate.*
 aluminum** angle frame (expendable) + corner L-brackets, 4× **3×1.5 6061 Al U-channel** depth rails
 (Grainger 795M51, ceiling + floor), 4× **4-wheel acetal skates** (Ø32 load + Ø20 keeper rollers
 on Ø10 304 axle pins), **8× 304 flat-bar cross-slides (Z tilt + X swing) on UHMW self-lube pads +
-adjustable gibs** (the 2-axis corner stage that absorbs the rigid-rotation arc travel), 4× **Belden
-SSNBUJ750x3/8KB U-joints** (stainless, factory-booted (integral)), 12× cam-lever rail clamps, **single rigid ACM
+adjustable gibs** (the 2-axis corner stage that absorbs the rigid-rotation arc travel), 4× **super-swivel
+rod ends** (McMaster-Carr 6960T25, booted), 12× cam-lever rail clamps, **single rigid ACM
 backing panel**, <!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> threaded encased magnets
 at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip (muslin mount, all four edges). The plane stays a fixed-size flat rectangle — it does not
 stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*

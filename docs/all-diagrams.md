@@ -16,9 +16,9 @@
 
 ## 2. Assembly Fabrication
 
-![TBS-001 — Assembly Fab Sheet 1: Long-Section Elevation (1:50)](assets/assembly-fab-sheet1.png)
+![TBS-001 — Assembly Fab Sheet 1: Long-Section Elevation](assets/assembly-fab-sheet1.png)
 
-![TBS-001 — Assembly Fab Sheet 2: End Elevation, Cargo Door (1:20)](assets/assembly-fab-sheet2.png)
+![TBS-001 — Assembly Fab Sheet 2: End Elevation, Cargo Door](assets/assembly-fab-sheet2.png)
 
 ---
 
@@ -52,9 +52,9 @@
 
 ![TBS-001 Film Plane — Sheet E4: Movement Specification](assets/film-plane-e4.png)
 
-![TBS-001 Film Plane — Sheet E5: Corner Mechanism (skate, ways, U-joint, spin bearing)](assets/film-plane-e5.png)
+![TBS-001 Film Plane — Sheet E5: Corner Mechanism (skate, ways, rod end, rail brakes)](assets/film-plane-e5.png)
 
-![TBS-001 Film Plane — Sheet E6: Corner Connection — U-joint in the Corner Plate, Ways Outside the Frame Sweep](assets/film-plane-e6.png)
+![TBS-001 Film Plane — Sheet E6: Corner Connection — Rod End on a Clevis U, Ways Outside the Frame Sweep](assets/film-plane-e6.png)
 
 ![TBS-001 Film Plane — Sheet E7: Rail Mounting + Transport Drop-In](assets/film-plane-e7.png)
 
@@ -86,7 +86,7 @@
 
 ![TBS-001 Film Plane — Sheet F9: Wall-Seat Saddle (ICP-11)](assets/film-plane-f9.png)
 
-![TBS-001 Film Plane — Sheet F10: Left-Rail Drop-In Hardware + Far-Left Fixing](assets/film-plane-f10.png)
+![TBS-001 Film Plane — Sheet F10: Left-Rail Lift-Out Hardware + Far-Left Fixing](assets/film-plane-f10.png)
 
 ![TBS-001 Film Plane — Sheet F11: BR Combined Corner Plate](assets/film-plane-f11.png)
 
@@ -102,15 +102,15 @@
 
 ## 7. Pinhole Disc Holder (Front Board)
 
-![TBS-001 Pinhole Disc Holder — Sheet 1: Assembly + Section A-A](assets/pinhole-disc-holder-sheet1.png)
+![TBS-001 Pinhole Disc Holder — Sheet 1: General Arrangement](assets/pinhole-disc-holder-sheet1.png)
 
-![TBS-001 Pinhole Disc Holder — Sheet 2: Fabrication (front plate · retaining ring · disc)](assets/pinhole-disc-holder-sheet2.png)
+![TBS-001 Pinhole Disc Holder — Sheet 2: Fabrication (seat plate · aperture plate · retaining ring · carrier)](assets/pinhole-disc-holder-sheet2.png)
 
 ![TBS-001 Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
 ![TBS-001 Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Mount](assets/pinhole-disc-holder-sheet4.png)
 
-![TBS-001 Pinhole Disc Holder — Sheet 5: Fabrication (wall-frame adapter · lens board)](assets/pinhole-disc-holder-sheet5.png)
+![TBS-001 Pinhole Disc Holder — Sheet 5: Fabrication (wall-frame adapter · lens board · gaskets)](assets/pinhole-disc-holder-sheet5.png)
 
 ![TBS-001 Image Coverage — light on the picture by film position](assets/image-coverage.png)
 
@@ -120,7 +120,7 @@
 
 ![TBS-001 Water System — Sheet 1: System Overview and Flow Diagram](assets/water-system-sheet1.png)
 
-![TBS-001 Water System — Sheet 2: Component Layout and Bill of Materials](assets/water-system-sheet2.png)
+![TBS-001 Water System — Sheet 2: Equipment Layout](assets/water-system-sheet2.png)
 
 ![TBS-001 Water System — Sheet 3: Processing Tray Drainage Plan](assets/water-system-sheet3.png)
 
@@ -146,7 +146,17 @@
 
 ![TBS-001 Electrical — Sheet 8: External Power Panel — Face Plate Fabrication](assets/electrical-sheet8.png)
 
-![TBS-001 Electrical — Sheet 9: External Power Panel — Box Assembly & Wall Mount](assets/electrical-sheet9.png)
+![TBS-001 Electrical — Sheet 9: External Power Panel — Recessed Pan & Wall Mount](assets/electrical-sheet9.png)
+
+![TBS-001 Electrical — Sheet 10: Main Panel — Boards, Fuse Box Drilling and Fixings](assets/electrical-sheet10.png)
+
+![TBS-001 Electrical — Sheet 11: Main Panel — Fan Converters and Fan Switches](assets/electrical-sheet11.png)
+
+![TBS-001 Electrical — Sheet 12: Main Panel — Hoods over the Units' Lights](assets/electrical-sheet12.png)
+
+![TBS-001 Electrical — Sheet 13: Main Panel — Backboard and Side Lips, Holes and Cut-Outs (fabrication)](assets/electrical-sheet13.png)
+
+![TBS-001 Electrical — Sheet 14: Main Panel — Fascia, Cross-Members and Small Parts, Holes (fabrication)](assets/electrical-sheet14.png)
 
 ---
 
@@ -161,6 +171,10 @@
 ![TBS-001 Ventilation — Sheet 4: Fan-A Louver Box Frame (fab blueprint)](assets/ventilation-sheet4.png)
 
 ![TBS-001 Ventilation — Sheet 5: Cooler-Inlet Light-Trap Baffle Box (fab blueprint)](assets/ventilation-sheet5.png)
+
+![TBS-001 Ventilation — Sheet 6: Fan and Louver Adapter Plates (fabrication)](assets/ventilation-sheet6.png)
+
+![TBS-001 Ventilation — Sheet 7: Fan Ducts, Their Baffles and Wall Plates (fabrication)](assets/ventilation-sheet7.png)
 
 ---
 
@@ -188,13 +202,13 @@
 
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
-![TBS-001 Hinged Panel — Sheet 12: Frame Hardware — Cam Latch, Transport Stay, Brush Strip](assets/hingepanel-sheet12.png)
+![TBS-001 Hinged Panel — Sheet 12: Door-Frame Hardware — Cam Latch + Header Plate](assets/hingepanel-sheet12.png)
 
-![TBS-001 Hinged Panel — Sheet 13: Plywood → Frame Attachment (Welded Tab + Captive Tee-Nut)](assets/hingepanel-sheet13.png)
+![TBS-001 Hinged Panel — Sheet 13: Fan-B Ply Band — Frame Tabs + the Near Skins' Bottom Edge](assets/hingepanel-sheet13.png)
 
 ![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
 
-![TBS-001 Hinged Panel — Sheet 15: Bottom Clearance Cross-Section (walkway/cantilever envelope)](assets/hingepanel-sheet15.png)
+![TBS-001 Hinged Panel — Sheet 15: Transport-Swing Bottom Clearance](assets/hingepanel-sheet15.png)
 
 ![TBS-001 Hinged Panel — Sheet 16: Pull-Out Corner Apron + Fixed Full-Width Base](assets/hingepanel-sheet16.png)
 
@@ -205,6 +219,12 @@
 ![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling (fabrication)](assets/hingepanel-sheet19.png)
 
 ![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins (fabrication)](assets/hingepanel-sheet20.png)
+
+![TBS-001 Hinged Panel — Sheet 21: Pivot Post and Hub (fabrication)](assets/hingepanel-sheet21.png)
+
+![TBS-001 Hinged Panel — Sheet 22: Frame Fittings and Fixed Boxes (fabrication)](assets/hingepanel-sheet22.png)
+
+![TBS-001 Hinged Panel — Sheet 23: Corner Apron — Every Plywood Piece (fabrication)](assets/hingepanel-sheet23.png)
 
 ---
 
@@ -222,7 +242,7 @@
 
 ![TBS-001 Walkway — Sheet 5: Left Walkway Support + Drum-Exit Punch-Out](assets/walkway-sheet5.png)
 
-![TBS-001 Walkway — Sheet 6: Widened Bracket Cross-Section + Bolt Pattern](assets/walkway-sheet6.png)
+![TBS-001 Walkway — Sheet 6: Widened-Bracket Cross-Section](assets/walkway-sheet6.png)
 
 ![TBS-001 Walkway — Sheet 7: Width Transition Detail](assets/walkway-sheet7.png)
 
@@ -231,6 +251,10 @@
 ![TBS-001 Walkway — Sheet 9: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet9.png)
 
 ![TBS-001 Walkway — Sheet 10: Bracket + Foot Plates (fabrication)](assets/walkway-sheet10.png)
+
+![TBS-001 Walkway — Sheet 11: Floor and Exterior Plates (fabrication)](assets/walkway-sheet11.png)
+
+![TBS-001 Walkway — Sheet 12: Arms, Beams, Seats and Posts (fabrication)](assets/walkway-sheet12.png)
 
 ---
 
@@ -244,13 +268,17 @@
 
 ![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
 
-![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near / near-upper)](assets/support-detail-sheet1.png)
+![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far-lower / far-upper / near-lower / near-upper)](assets/support-detail-sheet1.png)
 
 ![TBS-001 — Pump-Run Support Detail — Sheet 2: L-Bracket Flush-Mount Section + P-Clip + Schedule](assets/support-detail-sheet2.png)
 
 ![TBS-001 — Pump-Run Support Detail — Sheet 3: P-Clip Setting-Out](assets/support-detail-sheet3.png)
 
-![TBS-001 — Walkway Routing Section B-B: near-rim strip under the right walkway](assets/walkway-sections-sheet1.png)
+![TBS-001 — Pump-Run Support Detail — Sheet 4: Pinhole Wall Backings (fabrication)](assets/support-detail-sheet4.png)
+
+![TBS-001 — Pump-Run Support Detail — Sheet 5: Corridor Boards, Spines and Blocks (fabrication)](assets/support-detail-sheet5.png)
+
+![TBS-001 — Walkway Routing Section B-B: near-end ribbon under the right walkway](assets/walkway-sections-sheet1.png)
 
 ![TBS-001 — Walkway Routing Section C-C: midway, mid-tray](assets/walkway-sections-sheet2.png)
 
@@ -275,6 +303,10 @@
 ![TBS-001 IBC Stacking — Sheet 4: Internal Plumbing Plan View](assets/ibc-stacking-sheet4.png)
 
 ![TBS-001 IBC Stacking — Sheet 5: Internal Plumbing Elevation](assets/ibc-stacking-sheet5.png)
+
+![TBS-001 IBC Stacking — Sheet 6: Tote Cap — Bushings and Dip Tube](assets/ibc-stacking-sheet6.png)
+
+![TBS-001 IBC Stacking — Sheet 7: X-Port Recess Box (fabrication)](assets/ibc-stacking-sheet7.png)
 
 ![Floor Anchoring — Sub-Plate (Strongback) Standard: cross-member map + plate footprints + anchor stack](assets/floor-anchor-map.png)
 
@@ -304,7 +336,7 @@
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 2: Angle Brackets](assets/ibc-plate-schedule-sheet2.png)
 
-![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall-End L-Cleat, Floor Sub-Plate + Ribbon Cross-Beam](assets/ibc-plate-schedule-sheet3.png)
+![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall-End L-Cleat, Floor Sub-Plate, Ribbon Cross-Beam + End-Wall D-Ring Plates](assets/ibc-plate-schedule-sheet3.png)
 
 ![TBS-001 IBC Frame — Load Case (49 CFR 393.102)](assets/ibc-frame-load-case.png)
 
@@ -316,11 +348,11 @@
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-![Chemistry Prep Shelf — Sheet 3: Hinge + stay detail](assets/shelf-sheet3.png)
+![Chemistry Prep Shelf — Sheet 3: Hinge + stay + transport latch](assets/shelf-sheet3.png)
 
 ![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
 
-![Chemistry Prep Shelf — Sheet 5: Wall plates + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)
+![Chemistry Prep Shelf — Sheet 5: Wall plate + anchor bar + hinge cleat + latch angle + piano hinge drilling](assets/shelf-sheet5.png)
 
 ---
 
@@ -332,7 +364,7 @@
 
 ![TBS-001 — Spray Bar Plan View](assets/spray-bar-sheet3.png)
 
-![TBS-001 — Spray Bar Detail A: Beam End](assets/spray-bar-sheet4.png)
+![TBS-001 — Spray Bar Detail A: Manifold End](assets/spray-bar-sheet4.png)
 
 ![TBS-001 — Spray Bar Detail C: Wheel Attachment](assets/spray-bar-sheet5.png)
 
@@ -340,7 +372,7 @@
 
 ![TBS-001 — Spray Bar Detail B: Center Feed Connection](assets/spray-bar-sheet7.png)
 
-![TBS-001 — Processing Tray Detail C: Seam Shingle-Lap Joint](assets/spray-bar-sheet8.png)
+![TBS-001 — Processing Tray: Seam Shingle-Lap Joint](assets/spray-bar-sheet8.png)
 
 ![TBS-001 — Spray Beam + Manifold Layout (Sheet 9)](assets/spray-bar-sheet9.png)
 
@@ -348,7 +380,7 @@
 
 ![TBS-001 — Processing-Tray Pan Fabrication (Sheet 11)](assets/spray-bar-sheet11.png)
 
-![TBS-001 — Beam Clamp Plates + Spacer Blocks Fabrication (Sheet 12)](assets/spray-bar-sheet12.png)
+![TBS-001 — Carriage Cheeks + Crush Tubes Fabrication (Sheet 12)](assets/spray-bar-sheet12.png)
 
 ![TBS-001 — Carriage Small Parts: Axle Saddle, Acetal Wheel, Axle + Cotter (Sheet 13)](assets/spray-bar-sheet13.png)
 
@@ -362,7 +394,7 @@
 
 ![TBS-001 — Tray drainage Section B-B: gutter to center pickup + beam clearance](assets/tray-slope-sheet3.png)
 
-![TBS-001 — Tray drainage details: near-rim fall-off + gutter inward slope](assets/tray-slope-sheet4.png)
+![TBS-001 — Tray drainage details: pickup well + gutter inward fall](assets/tray-slope-sheet4.png)
 
 **Tray material research (decision record — evaluated, not adopted):**
 
@@ -444,9 +476,11 @@
 
 ![TBS-001 Light-Trap — Sheet 11: Pull-Handle Mount](assets/lighttrap-sheet11.png)
 
-![TBS-001 Light-Trap — Sheet 12: Seal Details (enlarged)](assets/lighttrap-sheet12.png)
+![TBS-001 Light-Trap — Sheet 12: Top-End Seal Detail (enlarged)](assets/lighttrap-sheet12.png)
 
 ![TBS-001 Light-Trap — Sheet 13: Cut List (fabrication)](assets/lighttrap-sheet13.png)
+
+![TBS-001 Light-Trap — Sheet 14: Small Parts (fabrication)](assets/lighttrap-sheet14.png)
 
 ---
 

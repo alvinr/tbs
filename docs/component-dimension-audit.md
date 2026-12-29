@@ -115,11 +115,8 @@ listed for completeness; confirm the drawn size equals the catalog dimension:
 | **Spray beam** | resize to a sourceable imperial square (metric 40×25 not stock) | 38.1×38.1 (1½×1½×0.062in) | `SPRAY_BAR_BEAM_W/H` 40/25→38.1; span→4,399 (full width) | Metals Depot 17ft4in $183 (was 40×25 $153.80); nozzles 4→5×10-pk (44) | ✅ done |
 | **Evap cooler** | 120 V AC cooler + 12V→120V inverter (no good 12 V DC ground unit exists) | 508×254×711 (Hessaire MC18M) | `EVAP_*` 600×350×800→508×254×711; `INVERTER_*` added | Circuit E re-based 80→<!-- BEGIN fact:evap_cooler_w_bus -->93<!-- END fact:evap_cooler_w_bus --> W; AC isolation/GFCI/bonding [Electrical §7.6](electrical-report.md#ac-safety) | ✅ done |
 
-**3D re-sends — done.** The earlier audit batch (filter Ø + ACC + battery) was sent and
-`overview.skp` re-saved 2026-06-15; the evap-box re-dimension (Hessaire MC18M) + Circuit-E
-inverter box followed (overview re-saved in `1872583b`, inverter leader label in `99ec629c`).
-`generate_sketchup_model.py` builds the evap at `EVAP_W×EVAP_D×EVAP_H` + the inverter. Only the
-manual Sketchfab re-uploads (a manual step, same model IDs) may remain.
+**3D model — done.** The filters, accumulator, battery, evaporative cooler (Hessaire MC18M) and inverter are in the
+whole-container model at the sizes above.
 
 **Cost re-sum CLOSED (2026-06-15):** the held bundle (fan −~$70, filter, evap cooler + inverter)
 is now re-summed. Cooler subsystem (cooler $130 + inverter $210 + DC protection $40 + AC outlet $25)

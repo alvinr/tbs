@@ -468,6 +468,14 @@ and both panels only as loads the stacking frame carries.
 
 ![TBS-001 IBC Stacking — Sheet 5: Internal Plumbing Elevation](assets/ibc-stacking-sheet5.png)
 
+Each tote's top cap takes two bushings: the inflow port as bought, the draw port tapped from below to hold the dip tube. The sheet gives the section, the cut length of the tube and the order of work.
+
+![TBS-001 IBC Stacking — Sheet 6: Tote Cap — Bushings and Dip Tube](assets/ibc-stacking-sheet6.png)
+
+The recess box of the external ports ([§6](#6-external-bulkhead-ports)): back plate with its three holes, four walls and the weld flange's strips.
+
+![TBS-001 IBC Stacking — Sheet 7: X-Port Recess Box (fabrication)](assets/ibc-stacking-sheet7.png)
+
 ---
 
 ## 8. Parts List
@@ -532,7 +540,7 @@ Shop drawings for the restraint frame: joint details, the walkway cantilever arm
 | Frame Sheet 9 | Datums + welds | Datums A/B/C and functional tolerances, DETAIL A corner joint (W1), material + fabrication notes |
 | Plate Schedule Sheet 1 | Plates 1–3 | 1:1 PLATE 1 floor foot, PLATE 2 wall-hanger exterior backing plate, PLATE 3 wall hanger (inside plate + welded L-cleat) — outline dims, hole Ø + centers, thickness, material, qty |
 | Plate Schedule Sheet 2 | Plates 4–6 | 1:1 PLATE 4 bar-end L-cleat (corridor, BC-C), PLATE 5 rear-panel tab, PLATE 6 side-panel L-bracket — L-section end + drilled-leg face for each |
-| Plate Schedule Sheet 3 | Plates 7–9 | 1:1 PLATE 7 bar-end L-cleat (wall, BC-W), PLATE 8 floor-anchor sub-plate (tapped FA2 holes located off its edges, with the FA2 anchor section through the floor-ply relief hole), PLATE 9 ribbon cross-beam |
+| Plate Schedule Sheet 3 | Plates 7–9 | 1:1 PLATE 7 bar-end L-cleat (wall, BC-W), PLATE 8 floor-anchor sub-plate (tapped FA2 holes located off its edges, with the FA2 anchor section through the floor-ply relief hole), PLATE 9 ribbon cross-beam, and the end-wall D-ring plates |
 
 ![TBS-001 IBC Frame — Sheet 4: Fabrication Details — Wall Hanger + Bar Cleat](assets/ibc-frame-sheet4.png)
 
@@ -550,4 +558,4 @@ Shop drawings for the restraint frame: joint details, the walkway cantilever arm
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 2: Bar-End L-Cleat + Angle Brackets](assets/ibc-plate-schedule-sheet2.png)
 
-![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall L-Cleat, Sub-Plate + Ribbon Cross-Beam](assets/ibc-plate-schedule-sheet3.png)
+![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall L-Cleat, Sub-Plate, Ribbon Cross-Beam + End-Wall D-Ring Plates](assets/ibc-plate-schedule-sheet3.png)

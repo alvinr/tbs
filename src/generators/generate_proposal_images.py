@@ -637,7 +637,7 @@ def title_block(d, sheet, title, sub):
     bold, plain, italic = 1, 0, 2
     for cx, lines in (
             ((x0 + a) / 2, (("THE BIG SHOEBOX PROJECT", 40, bold), (f"TBS-001  ·  v{current_version()}", 34, plain),
-                            ("© 2026 Alvin Richards — GNU AGPLv3", 34, italic))),
+                            ("© 2026-2027 Alvin Richards — GNU AGPLv3", 34, italic))),
             ((a + b) / 2, ((title.upper(), 42, bold), (sub, 34, plain),
                            ("Released under GNU AGPLv3 · thebigshoebox.org/licensing", 34, plain))),
             ((b + x1) / 2, ((f"SHEET {sheet} OF {len(SHEETS)}", 40, bold), None, ("NOT TO SCALE", 34, plain)))):

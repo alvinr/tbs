@@ -11,7 +11,7 @@ The camera operates in remote locations with no municipal water or drainage. Thi
 - Holds all waste water in a closed IBC, pumped out through an end-wall port for off-site disposal
 - Runs entirely on 12V DC from the solar/battery system
 
-![Water System — Sheet 2: Overview](assets/water-system-sheet2.png)
+![Water System — Sheet 2: Equipment Layout](assets/water-system-sheet2.png)
 
 **Three circuits:**
 
